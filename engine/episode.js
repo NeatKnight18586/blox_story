@@ -414,6 +414,11 @@ const applyLift = shot => { const f = spec.actorLift !== undefined ? 1 : ['night
 // {word, nth}, intensity, target, facing, hold}] + spec.talk [{actor, line, gesture?, stress?}] compile into per-actor tracks
 // (engine/acting6.js); the KEY of each verb lands on its time / word start. Specs without `acting: 6` never load it.
 const ACT6 = spec.acting === 6 ? await import('./acting6.js') : null, R6 = RIG6 && ACT6 ? await import('./r6.js') : null;
+// L3 (format 8 R6, owner rule PRODUCTION §B1–B4): limbs rotate only about their real R6 joints (engine/r6.js joint mode) and every actor without
+// an acting track plays the movement library (engine/r6clips.js; cast `clips: [[t, clip, {face, blend}]]`, `stress: [t]`; legacy `keys` map by name, else idle)
+const RJ = RIG6 && (spec.format ?? 0) >= 8 ? {...await import('./r6.js'), ...await import('./r6clips.js')} : null;
+let RJ_SLOTS = null; const rjSlot = name => { RJ_SLOTS ??= (() => { const ns = Object.keys(cast).filter(n => !cast[n].beast && !cast[n].dog && !cast[n].dragon), sl = RJ.crowdSlots(ns.length); return Object.fromEntries(ns.map((n, k) => [n, sl[k]])); })(); return RJ_SLOTS[name] ?? {}; };   // crowd rule: distinct variant + phase per actor
+const rjTrack = c => c.clips ?? (c.keys ?? [[0, c.action ?? 'idle']]).map(k => [k[0], RJ.CLIPS[k[1]] ? k[1] : 'idle']);
 const actTracks = ACT6 ? await (async () => {
   const get = async u => { try { const r = await fetch(new URL('../' + u, import.meta.url)); return r.ok ? await r.json() : null; } catch { return null; } };
   const cues = await get(spec.cues ?? `stories/${spec.slug}/cues.json`) ?? await get(`stories/${spec.slug}/build/cues.json`), env = await get(`stories/${spec.slug}/build/envelope.json`);
@@ -490,11 +495,13 @@ function poseOne(name, x, t, out) {
       if (x.dog) driveDog(a, t, {keys: c.keys ?? [[0, 'idle']], origin: {position: at, yaw}});
       else if (dragon) driveDragon(a, t, {keys: c.keys ?? [[0, 'perch']], origin: {position: at, yaw}});
       else if (actTracks?.[name] && (a.body === 'v6' || R6)) {   // P3 acting v6: the track's sample, faces on their words, props in the hands
-        const tr = actTracks[name], [pos, y2] = actingOrigin(name, tq, atq, yaw), still = M6 && shots.findLast(s => Math.round(t * FPS) >= s.start)?.still, tS = still ? shots.findLast(s => Math.round(t * FPS) >= s.start).start / FPS + .001 : tq, act = (R6 ?? ACT6)[R6 ? 'sampleActingR6' : 'sampleActing'](tr, tS, {seed: a.blinkSeed ?? 1, build: a.build});   // P5b `still` shot (moods only): ambient motion off = the track sampled at the shot's first frame
+        const tr = actTracks[name], [pos, y2] = actingOrigin(name, tq, atq, yaw), still = M6 && shots.findLast(s => Math.round(t * FPS) >= s.start)?.still, tS = still ? shots.findLast(s => Math.round(t * FPS) >= s.start).start / FPS + .001 : tq, act = RJ ? RJ.sampleActingR6J(tr, tS, {seed: a.blinkSeed ?? 1, build: a.build}) : (R6 ?? ACT6)[R6 ? 'sampleActingR6' : 'sampleActing'](tr, tS, {seed: a.blinkSeed ?? 1, build: a.build});   // P5b `still` shot (moods only): ambient motion off = the track sampled at the shot's first frame
         driveActor(a, tq, {keys: [[0, 'idle']], acting: () => act.sample, faces: tr.faces.length ? [[0, c.faces?.[0]?.[1] ?? a.preset.face ?? 'smile'], ...tr.faces] : c.faces, origin: {position: pos, yaw: y2}, tags: c.tags, fps: FPS, visible: c.visible, blinkSuppress: blinkOff(t) || !!still, talk: talkOf(name, tq), ...(spec.faceLife && !still ? {faceLife: true} : {})});
         for (const [id, pr] of Object.entries(act.props)) { const o = scene.getObjectByName(id); if (!o || !pr) continue; const k = a.root.scale.x, cy = Math.cos(y2), sy = Math.sin(y2);
           o.position.set(pos[0] + (pr.p[0] * cy + pr.p[2] * sy) * k, pos[1] + pr.p[1] * k, pos[2] + (-pr.p[0] * sy + pr.p[2] * cy) * k); }
       }
+      else if (RJ) { const trk = rjTrack(c), cl = RJ.sampleClips(trk, tq, {seed: a.blinkSeed ?? 1, build: a.build, ...rjSlot(name), stress: c.stress ?? []}), cf = RJ.clipFaces(trk), fs = cf.length ? [...(c.faces ?? [[0, a.preset.face ?? 'smile']]), ...cf].sort((p, q) => p[0] - q[0]) : c.faces;   // L3: faces land on the clip's start frame
+        driveActor(a, tq, {keys: [[0, 'idle']], acting: () => cl.sample, faces: fs, origin: {position: atq, yaw}, tags: c.tags, fps: FPS, tools: c.tools, toolsLeft: c.toolsLeft, stat: c.stat, bubble: c.bubble, visible: c.visible, kit: c.kit, blinkSuppress: blinkOff(t), talk: talkOf(name, tq), ...(spec.faceLife ? {faceLife: true} : {})}); }
       else driveActor(a, tq, {keys: c.keys ?? [[0, c.action ?? 'idle']], faces: c.faces, ambient: !!c.ambient,
         origin: {position: atq, yaw}, tags: c.tags, fps: FPS, tools: c.tools, toolsLeft: c.toolsLeft, stat: c.stat, bubble: c.bubble, visible: c.visible, kit: c.kit, blinkSuppress: blinkOff(t), talk: talkOf(name, tq), ...(M5B ? {m5b: M5B} : {}), ...(spec.faceLife ? {faceLife: true} : {})});   // P2: faces v6 life (opt-in)
       if (v2 && spec.decorate) WMOD?.poseActor?.(a, name, t, c);   // Touch Grass E1 (opt-in): per-frame dress state, pure in t

@@ -73,6 +73,8 @@ engine/fixtures/flight/rail-test-cues.json — nominal words for the gates (no v
 engine/fixtures/flight/rail-test.json — CAMERA V2 flight rail test (engine/fixtures/flight/make-rail-test.js). No story: placeholder troupe, nominal words (stop.word) at stop.t.
 engine/fixtures/kit1/demo.json — Kit 1 demo: HDRI backdrop (venice_sunset), lowWide -> scaleReveal -> povScope, 60 fps, realism street via parts/location.js. No captions, no
 engine/fixtures/kit1/world.js — Kit 1 demo world: the Phase R realism street (street-procedural.json) built by parts/location.js.
+engine/fixtures/look3/acting3-cues.json — nominal words (no voice)
+engine/fixtures/look3/acting3.json — L3 acting proof (scripts/v2/acting3-sheet.js): look v3 night campfire, 4 campers on movement-library clips + an arms-up close-up
 engine/fixtures/look3/look3-cues.json — nominal words (no voice)
 engine/fixtures/look3/look3-day.json — LOOK V3 test scene look3-day (engine/fixtures/look3/make-look3.js)
 engine/fixtures/look3/look3-dayB.json — look B twin of look3-day (cityDay2 + outline classic + faces v6 + the old cone fire)
@@ -177,6 +179,7 @@ engine/powersrt.js — tuft 2B POWERS + PROPS, the renderer side (three). Maths:
 engine/puff.js — tuft 2B PUFF (pure: no three, no DOM, no clock). Sizes, the grow / deflate curves and the `puff:` / `glow:` vocab.
 engine/r6-stage.js — plain set for the R6 key-pose sheet (scripts/v2/r6-sheet.js): HERO + LITTLE + ADULT_F (hourglass) posed by engine/r6.js from acting6 verbs.
 engine/r6.js — rigid classic R6 rig (opt-in spec `rig: 'r6'`, owner 2026-11-24): AUTHORED R6 key poses (engine/r6keys.js) on acting6 timing,
+engine/r6clips.js — L3 ROBLOX MOVEMENT LIBRARY (owner 2026-12-02, PRODUCTION §B2–B4). Pure data clips on the JOINT-FIXED R6 rig
 engine/r6keys.js — authored classic R6 key poses (owner 2026-11-24: rigid R6, no bends). Data only: acting6 P() specs on
 engine/readcheck.js — owner readability checks (egg preview pass 2, 2026-11-14): they judge the RENDERED frame, not the
 engine/ruleui.js — rule UI anywhere (Amendment A4 C). Any tag, stat, bar, icon, card, checklist or plate attaches to ANY
@@ -351,6 +354,7 @@ scripts/studio-characters-capture.js — Studio V2 character gate: lineup frames
 scripts/studio-lookdev-capture.js — Native look-gate capture: legacy vs studio look, wide + Leo close-up, at 1080×1920.
 scripts/studio-sequence-render.js — Render the studio sequence as native PNG frames (resumable, sharded across workers).
 scripts/studio-town-capture.js — Town kit gate: native 1080×1920 street and plaza frames, timings, determinism.
+scripts/v2/acting3-sheet.js — L3 acting proof frames (engine/fixtures/look3/acting3.json: look v3 night campfire, 4 campers on
 scripts/v2/acting6-gates.js — P3 acting v6 gates → review/acting6/gates.json (run scripts/v2/acting6-sheet.js first: it writes
 scripts/v2/acting6-sheet.js — P3 acting v6 review material → review/acting6/ (raw frames in renders/acting6/, never committed):
 scripts/v2/acting6-solve.js — authoring-time pose search for acting v6 (P3b). Not part of the render path: it prints pose numbers that are
@@ -400,6 +404,7 @@ scripts/v2/hero-gates.js — format v4 Phase 1b hero checks → review/v4/hero-g
 scripts/v2/hero-sheet.js — format v4 review sheets (390 px phone width; Phase 1b redo):
 scripts/v2/hero6-gates.js — P1/P1b gates for Actor v6 (iconic R15) → review/hero6/gates.json (node + three, no browser; the seam
 scripts/v2/hero6-sheet.js — P1b review sheets for Actor v6 (iconic blocky R15), the hero (cast/hero6.json HERO = variant B)
+scripts/v2/joints.js — L3 R6 JOINT GATE (owner rule PRODUCTION §B1): every authored R6 key (engine/r6keys.js, key / settle / antic),
 scripts/v2/kit2-fixtures.js — tuft 2B kit fixtures → engine/fixtures/beasts2/*.json (+ picks.json): every shot on camera 'cine'
 scripts/v2/kit2-gates.js — tuft 2B gates (browser + numbers) → review/beasts/kit2-gates.json (sections merged by --only).
 scripts/v2/kit2-sheet.js — tuft 2B: ONE sheet + phone read + demo → review/beasts/kit2.png (≤ 1600 px), kit2-390.png, demo2.mp4.

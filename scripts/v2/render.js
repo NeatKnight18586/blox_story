@@ -27,6 +27,7 @@ const width = Number(arg('width', final ? 1440 : 1080)), height = Number(arg('he
 const every = Number(arg('every', 1));
 
 const spec = JSON.parse(readFileSync(specPath, 'utf8')), fps = spec.fps ?? 30;
+if ((spec.format ?? 0) >= 8 && spec.rig === 'r6') { const j = (await import('./joints.js')).jointsReport(); if (!j.pass) { console.error(`v2:joints FAIL (max gap ${j.maxGap}, max penetration ${j.maxPen}, pop ${j.maxPopDeg}°): no format 8 render until the R6 joints pass (PRODUCTION §B1)`); process.exit(1); } }   // L3
 const shots = layoutShots(spec);            // `at` cut times or `frames` (engine/timeline.js)
 const total = totalFrames(shots);
 const from = Number(arg('from', 0)), to = Math.min(Number(arg('to', total)), total);

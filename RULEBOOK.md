@@ -6,7 +6,8 @@ Where an older doc (now in docs/archive/) conflicts, this list wins. Read this, 
 - One phase per session; report ≤ 20 lines (numbers + PASS/FAIL + 5 weakest items), then STOP.
 - Find code via CODEMAP.md + grep -n; never explore the repo; never read evidence/; look only at contact sheets ≤ 1600 px.
 - Reuse before build (docs/LIBRARY.md); every new reusable piece gets one LIBRARY.md line the same session.
-- Episode sessions never touch engine code (npm run ep:check must pass). Engine work only in an owner-approved ENGINE slot (max one per week, only when an episode needs it).
+- Episode sessions never touch engine code (npm run ep:check must pass).
+- ENGINE FREEZE: Engine frozen from 2026-12-02 for 6 episodes; only an owner-approved fix may change engine/. Episode assets (sets, creatures, props) are data and are allowed.
 - Never promise a feature the engine lacks: verify with a 1-frame-per-shot smoke render before building on it.
 - A measured check that fails after two fix passes: stop and report the number; never loosen it.
 - Scripts, picture locks and story decisions are made by the owner in chat. Claude Code never writes or edits script.txt, PICTURE_LOCK.md or BRIEF.md content.
@@ -22,16 +23,22 @@ Where an older doc (now in docs/archive/) conflicts, this list wins. Read this, 
 - Every world/town built for an episode is saved as a reusable set (parts/locations/ + one LIBRARY.md line).
 - The city: parts/city/ (plan.json is the source of truth).
 - Some episodes leave a permanent mark on the town; record it in docs/CONTINUITY.md and apply it as a world flag.
-- Look = Roblox Studio: crisp, bright, saturated plastic; CC0 kitbash (Poly Haven etc. via the farm) for textures, skies, rocks, trees, props; Claude places and arranges, never hand-models what a CC0 asset can supply. No film grain, haze near camera or moody grade. Depth blur only on close-up inserts.
+- Look v3 (format 8, `lookV3: true`; outline OFF everywhere, owner 2026-12-02): real CC0 textures (Poly Haven etc. via the farm), natural warm palette, soft + contact shadows, rim light, DOF by shot size (wides crisp); Claude places and arranges, never hand-models what a CC0 asset can supply. No film grain or moody grade.
+- Spectacle budget: ONE hero asset per episode gets hyperreal materials and the only real animation (holds a 100 % crop); everything else is plain plastic.
 - Crowds: posed or looping instanced crowds may be large (hundreds); only acting characters are costly.
 
 ## 3. Cast
-- Recurring hero (cast/hero.json): current look and flaw, adult-sized, first-person narrator. The GOVERNOR: recurring comic rule-maker (design pending). Rigid classic R6, characters on twos at 24 fps, no name tags or labels ever.
-- STILL WORLD, MOVING CAMERA: characters mostly posed; acting only for the hero and the Governor at key beats.
+- Recurring hero (cast/hero.json): current look and flaw, adult-sized, first-person narrator. The GOVERNOR: recurring comic rule-maker. Rigid classic R6, no name tags or labels ever.
+- R6 bodies (format 8): every limb rotates only about its real shoulder / hip / neck joint (engine/r6.js joint mode); `npm run v2:joints` FAIL blocks any render. 60 fps on every frame (no twos).
+- People hold natural poses with a seeded idle sway and move like real Roblox (movement library engine/r6clips.js: walk, run, jump, sit, wave, cheer, cower …) only when the line needs it. Clips blend 0.15–0.25 s; only a shock SNAPs (0.10 s). A stressed word = a 0.3-stud bounce. Faces swap on the frame the pose changes.
+- Crowd rule: actors in one frame never share a pose or a clip phase (seeded variants + phases).
 
 ## 4. Story + hook
 - Every rule has a CLOCK: a recurring visible event every 2–4 s (fast clock) or an episode-level cycle/counter (slow clock).
-- Hook: world-first montage of the rule's consequences (one shot per spoken noun); the hero on screen by 0:10; the established pattern is BROKEN within the first 12 s. Hook formulas rotate (owner reviews each).
+- Hook ladder (format 8 default; may vary): frame 0 = mid-action spectacle, no setup shot → the rule + its visible clock → a strange concrete object → personal stakes by 10 s; one odd-one-out clue in the first 10 s that the ending explains; every strange image is explained by the next line within ~2 s. Hero on screen by 0:10.
+- Frame 0 = the clue the twist re-explains. A seamless loop line is the default; drop it when it weakens the twist line.
+- Escalation: the stakes jump a size every ~8 s. Each hook noun gets its own picture (≤ 0.6 s).
+- Checks: `scriptcheck --format 8` (WARN: no concrete noun in lines 1–3, stakes after 10 s); PICTURE_LOCK rows carry a `clue` column; `scripts/v2/lock2brief.py --story <slug>` FAILS without a clue row in the first 10 s.
 - The rule object stays visible across shots and sits in a fixed screen zone (anchor lock).
 - One "watched" shot per episode (rule object or a character looks into the lens). 1–2 readable in-world signs / a 0.3 s flashed detail as rewind bait.
 - Ending: cut on the twist (end ≈ 0.5 s after the last word), final shot a close-up or two-shot. An open mystery is optional, never default.
@@ -39,6 +46,7 @@ Where an older doc (now in docs/archive/) conflicts, this list wins. Read this, 
 - Length A/B: SHORT 60–75 s vs LONG 85–100 s (alternate for the next 6 episodes, then decide from data).
 
 ## 5. Camera
+- Format 8 = camera v2 flight rail (engine/flight.js, shot `flight` stops in narration order, one direction, never a dead still frame); look v3; 60 fps.
 - Shots use named templates only (engine/camtpl.js), chosen by what the sentence does: rule → establish/insert; feeling → mcu/cu; action → wide/track; reveal/twist → snap or crashZoom to cu; dialogue → ots/two. The noun being spoken is the biggest thing in frame. Default people angle: low worm's-eye, slow push.
 - One authored WOW shot per episode, picked from 2–3 rendered candidates. Never hand-typed coordinates.
 - Cut mid-motion (motion blur on whips/snaps).
@@ -52,7 +60,7 @@ Where an older doc (now in docs/archive/) conflicts, this list wins. Read this, 
   normalised = ratio × 0.068 s (the reference's tuft-1A time); PASS = normalised ≤ 0.62 s/frame (raw s/frame, ratio and normalised are all reported; 0.62 is never loosened).
 
 ## 7. Brand + safety
-- Never show the Roblox logo/wordmark or imply official. Family-safe (no gore, no on-screen death, no romance, no real brands). Steal methods, never another creator's rule, names, images or twists.
+- Never show the Roblox logo/wordmark or imply official. Family-safe: taken / lost / found / scared off; never hurt or dead (no gore, no romance, no real brands). Steal methods, never another creator's rule, names, images or twists.
 - Banned rules (already used in the niche): battery percentage, no frowning, never step on the ground, giant mouth, never go outside, luck number, Simon says, five-second floor, hide from the Seeker, crying turns you into your pet, photo day.
 - Borrow the engine of a famous story, never its characters, names, imagery or beats. Monsters are scared off, bonked or out-thought, never killed.
 - A new episode differs from the previous three in ≥ 5 of 8 SERIES_LOG.md columns (setting, rule type, hook form, twist type, ending type, palette, landmark, ground plan).
@@ -61,7 +69,7 @@ Where an older doc (now in docs/archive/) conflicts, this list wins. Read this, 
 - Log 48 h numbers per episode in docs/RESULTS.md: views, stayed %, avg % viewed, ret@0:10, ret@end, shares/1k, subs/1k, length variant.
 
 ## 9. Commands (only ones that exist; npm run … from the repo root)
-- `codemap` → CODEMAP.md (regenerate after adding files) · `test` (node-only, must stay green) · `v2:test` (pure-logic) · `v2:preflight`.
+- `codemap` → CODEMAP.md (regenerate after adding files) · `test` (node-only, must stay green) · `v2:test` (pure-logic) · `v2:preflight` · `v2:joints` (R6 joint gate: gap ≤ 0.02, penetration ≤ 0.10 studs; run by v2:plan / v2:render on format 8 R6 specs).
 - `ep -- --story <slug> --stage <align|spec|plan|animatic|final>`: chains a stage's commands, logs to stories/<slug>/logs/, ≤ 20 lines, stops at the first FAIL.
 - `ep:check -- --story <slug>`: engine freeze; diff vs stories/<slug>/BASE (first commit writes BASE) may touch only stories/<slug>/, beasts/*.json, parts/locations/*.json, cast/*.json.
 - `v2:align -- --story <slug>` (voice → build/cues.json; copy to stories/<slug>/cues.json) · `v2:plan -- --story <slug>` (§5.2 gate, exit 1 on error).

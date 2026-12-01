@@ -1,0 +1,40 @@
+{
+ "pass": true,
+ "samples": 11420,
+ "maxGap": 0,
+ "maxPen": 0.0799,
+ "maxPopDeg": 1.72,
+ "legacyMaxGap": 1.371,
+ "worst": {
+  "gap": "clip idle v2 f105 dummy",
+  "pen": "key hug_s.key youth rightArm",
+  "pop": "wave @1.19 adult_m"
+ },
+ "perClip": {
+  "idle": 0,
+  "walk": 0,
+  "run": 0,
+  "jump": 0,
+  "fall": 0,
+  "climb": 0,
+  "sit": 0,
+  "sleep": 0,
+  "crouchTendFire": 0,
+  "carryLog": 0.0007,
+  "carryLogWalk": 0,
+  "throw": 0,
+  "wave": 0,
+  "point": 0,
+  "cheer": 0,
+  "cower": 0.0649,
+  "shrug": 0,
+  "lookAround": 0,
+  "hug": 0.0712,
+  "shock": 0
+ },
+ "limits": {
+  "gap": 0.02,
+  "pen": 0.1,
+  "popDeg": 8
+ }
+}

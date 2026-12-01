@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """scripts/v2/sheet.py — contact sheets for review (docs/V2_BRIEF.md §9, §2.3).
 
-  python3 scripts/v2/sheet.py <frames dir | video.mp4> [--out sheet.png] [--fps 30] [--every-sec 1]
+  python3 scripts/v2/sheet.py <frames dir | video.mp4> [--out sheet.png] [--fps auto] [--every-sec 1]
                               [--frames 0,12,24] [--labels shots.json] [--stats] [--max 60] [--long 1600]
 
 Default: one cell per second of footage (frame 0, 30, 60, ...), at most 60 cells per sheet (extra sheets
@@ -22,6 +22,20 @@ def frames_from_video(video, idx, tmp):
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', video, '-vf', f'select=eq(n\\,{i})', '-vframes', '1', p], check=True)
         out.append(p)
     return out
+
+
+def real_fps(video=None, spec=None):
+    """The footage's frame rate: ffprobe's avg_frame_rate of the video, else the spec's fps, else 30 (pure fallback order)."""
+    if video:
+        r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=avg_frame_rate', '-of', 'csv=p=0', video], capture_output=True, text=True).stdout.strip()
+        try:
+            a, b = (r.split('/') + ['1'])[:2]; f = float(a) / float(b)
+            if f > 0: return f
+        except (ValueError, ZeroDivisionError): pass
+    if spec:
+        try: return float(json.load(open(spec)).get('fps', 30))
+        except (OSError, ValueError): pass
+    return 30.0
 
 
 def stats(im):
@@ -47,7 +61,7 @@ def biggest_change_check(cells, shots, ids):
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument('src'); a.add_argument('--out'); a.add_argument('--fps', type=float, default=30)
+    a.add_argument('src'); a.add_argument('--out'); a.add_argument('--fps', type=float, default=None, help='label fps (default: the video\'s real rate, else --spec fps, else 30)')
     a.add_argument('--every-sec', type=float, default=1.0); a.add_argument('--frames')
     a.add_argument('--labels', help='JSON list of {start, frames, id} shots to label cells with')
     a.add_argument('--spec', help='episode.json: with --stats and --labels, warn unless twist/moneyShot holds the largest change')
@@ -60,6 +74,7 @@ def main():
     else:
         files = sorted(glob.glob(os.path.join(o.src, 'frame-*.png'))); n = len(files)
     if not n: sys.exit('no frames')
+    if o.fps is None: o.fps = real_fps(o.src if video else None, o.spec)   # L3: labels use the footage's real fps (a 60 fps video is never labelled at 30)
     idx = [int(x) for x in o.frames.split(',')] if o.frames else list(range(0, n, max(1, round(o.fps * o.every_sec))))
     shots = json.load(open(o.labels)) if o.labels else None
     label = lambda i: next((f"{s['id']} " for s in shots if s['start'] <= i < s['start'] + s['frames']), '') if shots else ''
