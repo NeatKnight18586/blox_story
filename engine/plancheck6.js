@@ -94,6 +94,7 @@ export function checkMoods({shots, cues, spec = {}, fps = 30, heads = [], means 
   // a. mood present + length range (+ move / size / fov ranges as warnings)
   { const f = [], w = [];
     for (const s of lenShots ?? shots) {   // L1-FIX: format 8 passes its per-STOP shots here (length rules per stop, not per flight)
+      if (s.stopType === 'crash') continue;   // owner C (2026-12-01): a crash-ending stop is a transition (like a whip), not judged on length
       if (!MOOD_NAMES.includes(s.mood)) { f.push(`${s.id}: no mood (${s.mood === undefined ? 'missing' : `unknown "${s.mood}"`})`); continue; }
       const m = MOODS[s.mood], v = lenVerdict(dur(s), s.mood), txt = `${dur(s).toFixed(2)} s vs ${m.len[0]}–${m.len[1]} s (${s.mood}, ${(v.dev * 100).toFixed(0)} % out)`;
       if (v.level === 'fail') f.push(`${s.id}: length ${txt}`); else if (v.level === 'warn') w.push(`${s.id}: length ${txt}`);

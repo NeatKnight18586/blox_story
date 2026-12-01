@@ -7,7 +7,7 @@ import path from 'node:path';
 import {layoutShots} from '../../engine/timeline.js';
 
 export const LEAK_MAX = .10;
-export const leakJudge = (rows, max = LEAK_MAX) => rows.map(r => ({...r, ok: r.cover <= max + 1e-9})).map(r => ({...r, msg: `${r.id ?? 'f' + r.frame}: ` + (r.stop !== undefined ? `stop ${r.stop} (${r.type}${r.subject ? ' ' + r.subject : ''}): ${r.exempt ? 'EXEMPT ' + r.exempt : r.skipped ? 'skipped, ' + r.skipped : `occlusion of the subject's box ${(r.cover * 100).toFixed(1)} % (≤ ${max * 100} %, ground excluded)`}` : `non-subject cover of the middle third ${(r.cover * 100).toFixed(1)} % (≤ ${max * 100} %)`) + `${r.hits?.length ? ' — ' + r.hits.join(', ') : ''}`}));   // format 8 rows carry `stop` (L1-FIX: the subject's screen box only; ground excluded; a declared reveal is exempt)
+export const leakJudge = (rows, max = LEAK_MAX) => rows.map(r => ({...r, ok: r.cover <= max + 1e-9})).map(r => ({...r, msg: `${r.id ?? 'f' + r.frame}: ` + (r.stop !== undefined ? `stop ${r.stop} (${r.type}${r.subject ? ' ' + r.subject : ''}): ${r.exempt ? 'EXEMPT ' + r.exempt : r.skipped ? (r.offscreen ? 'OFF-SCREEN ' : 'skipped, ') + r.skipped : `occlusion of the subject's box ${(r.cover * 100).toFixed(1)} % (≤ ${max * 100} %, ground excluded)`}` : `non-subject cover of the middle third ${(r.cover * 100).toFixed(1)} % (≤ ${max * 100} %)`) + `${r.hits?.length ? ' — ' + r.hits.join(', ') : ''}`}));   // format 8 rows carry `stop` (L1-FIX: the subject's screen box only; ground excluded; a declared reveal is exempt)
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const {startServer} = await import('./server.js'), {launch} = await import('./browser.js');
