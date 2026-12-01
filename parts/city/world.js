@@ -13,7 +13,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {PLAN, corridors, inCorridor, groundY, terrainY, terraceW, stairY, standY, districtAt, anchor, ANCHOR_NAMES, roadPaths, landmarkSlots, toWorld, coastDist, polyDist, rockY, COAST} from './plan.js';
 import {downtown, mainStreetLots, placeBuilding} from './downtown.js';
 import {west, westReserves, houseLot, housePicker} from './west.js';
-import {setKitTextures, kitMat, recolorMap, LIGHT_WOOD, cityWindows} from './kit/mats.js';
+import {setKitTextures, setKitPalette, kitMat, recolorMap, LIGHT_WOOD, cityWindows} from './kit/mats.js';
 import {cityProps, LAMP_HEADS} from './kit/props.js';
 import {livingTown, keyArtProps} from './living.js';
 import {keyArt} from './plan.js';
@@ -146,7 +146,8 @@ export function piers() {
 // ---- build ------------------------------------------------------------------------------------------------------------------------
 export function build(scene, {M, V, TR, look, spec, look4}) {
   const t0 = performance.now(), stats = {}, R = rng(11);
-  setKitTextures(ASSETS.tex, M); const DT = !spec?.cityBlockout;   // Phase 1B: Downtown + kit buildings (spec cityBlockout: true = the 1A blockout)
+  setKitTextures(ASSETS.tex, M); setKitPalette(spec?.kitPalette ?? null);   // LOOK V3 (opt-in spec kitPalette 'natural')
+  const DT = !spec?.cityBlockout;   // Phase 1B: Downtown + kit buildings (spec cityBlockout: true = the 1A blockout)
   const A = ANCHOR_NAMES.map(n => anchor(n)), AXZ = A.map(a => [a.position[0], a.position[2]]), slots = landmarkSlots();
   const cityRoot = new T.Group(); cityRoot.name = 'city'; scene.add(cityRoot);
   // -- terrain (live: lit in real time; per-vertex colour = surface class)
@@ -278,7 +279,7 @@ export function build(scene, {M, V, TR, look, spec, look4}) {
     const wz = TRC.rect[3], wl = [], cp = [], seg = (x0, x1) => { const w = x1 - x0; wl.push(sx(boxAt(w, TRC.y - base, 1.2, (x0 + x1) / 2, base, wz + .6, 0))); cp.push(boxAt(w, .4, TRC.coping, (x0 + x1) / 2, TRC.y, wz + .6 - .1, 0)); };
     seg(TRC.rect[0], ST.x - hw - 1.2); seg(ST.x + hw + 1.2, TRC.rect[2]);
     for (const [geos, mat, nm] of [[wl, brick, 'terraceWall'], [cp, cap, 'terraceCoping']]) { const m = new T.Mesh(mergeGeometries(geos.map(g => { g = g.toNonIndexed(); boxUV(g, 4); return g; })), mat); m.name = nm; m.userData.live = !DT; G('plaza').add(m); } }
-  const wd = DT ? wild({groundY}) : null;   // Phase 1E: the wild edge (stone head + waterfall, trail + signposts, rope bridge, campsite, lookout, cave + cart)
+  const wd = DT ? wild({groundY, campFire: spec?.campFire !== false}) : null;   // Phase 1E: the wild edge (stone head + waterfall, trail + signposts, rope bridge, campsite, lookout, cave + cart)
   if (wd) { G('wild').add(wd.group); stats.wild = wd.stats; }
   // -- cave mouth (wild edge): dark recess at the cliff foot, facing south (Phase 1E: the rocky arch of wild.js replaces it)
   if (!wd) { const [cx, cz] = PLAN.cliff.cave, y = groundY(cx, cz + 3), cave = new T.Mesh(boxAt(9, 7, 4, cx, y - .5, cz - 1, Math.atan2(PLAN.cliff.to[1] - PLAN.cliff.from[1], PLAN.cliff.to[0] - PLAN.cliff.from[0]) * -1), new T.MeshBasicMaterial({color: '#17130f'}));
@@ -345,7 +346,7 @@ export function build(scene, {M, V, TR, look, spec, look4}) {
   // Phase 1D: actors stand on decks (quay, piers, beach pier, key-art boats), not on the sea floor under them
   const decks = DT ? [...harborDecks(), ...wd.decks] : []; for (const n of (spec?.cityKeyArt ? (spec.cityKeyArt === true ? ANCHOR_NAMES.filter(n => !keyArt(n).auto) : spec.cityKeyArt) : [])) { const f = keyArt(n).fg; if (f?.kind === 'boat') decks.push({x: f.at[0], z: f.at[2], len: f.len - 3, w: (f.w ?? 7.6) - .6, yaw: f.yaw, y: f.y}); }
   const groundYD = decks.length ? (x, z) => { const d = deckAt(decks, x, z); return d ?? groundY(x, z); } : groundY;
-  return {anchors, groundY: groundYD, treePoints: treePts, decks, places: Object.fromEntries(slots.map(s => ['slot' + s.id, {at: [s.at[0], s.base, s.at[1]]}])), slots, stats, bakeGroups: spec?.look4 ? bakeGroups : undefined,
+  return {anchors, groundY: groundYD, tex: ASSETS.tex, treePoints: treePts, decks, places: Object.fromEntries(slots.map(s => ['slot' + s.id, {at: [s.at[0], s.base, s.at[1]]}])), slots, stats, bakeGroups: spec?.look4 ? bakeGroups : undefined,
     onCamera(p, camera) { field?.onCamera(p, camera); wd?.onCamera(p); cull(p); terrainLod(p); propCull(p); if (stars) stars.position.set(p[0], 0, p[2]); for (const h of halos) h.visible = h.position.distanceTo(new T.Vector3(...p)) < PROPS_R + 40; if (look?.sky) look.sky.position.set(p[0], 0, p[2]); for (const b of kitB) setLOD(b, lodFor(Math.hypot(p[0] - b.at[0], p[2] - b.at[2]) / (b.lodScale ?? 1), KIT_LOD)); },
     update(t) { WATER?.update(t); for (const x of wildMovers) x.update(t); forest.update?.(t); dt?.update(t); hb?.update(t); LIV?.update(t); }, living: LIV, harbor: hb,
     setState(k, v) { return (dt?.setState(k, v) || hb?.setState(k, v)) ?? false; }, downtown: dt, kitBuildings: kitB};

@@ -73,6 +73,18 @@ engine/fixtures/flight/rail-test-cues.json — nominal words for the gates (no v
 engine/fixtures/flight/rail-test.json — CAMERA V2 flight rail test (engine/fixtures/flight/make-rail-test.js). No story: placeholder troupe, nominal words (stop.word) at stop.t.
 engine/fixtures/kit1/demo.json — Kit 1 demo: HDRI backdrop (venice_sunset), lowWide -> scaleReveal -> povScope, 60 fps, realism street via parts/location.js. No captions, no
 engine/fixtures/kit1/world.js — Kit 1 demo world: the Phase R realism street (street-procedural.json) built by parts/location.js.
+engine/fixtures/look3/look3-cues.json — nominal words (no voice)
+engine/fixtures/look3/look3-day.json — LOOK V3 test scene look3-day (engine/fixtures/look3/make-look3.js)
+engine/fixtures/look3/look3-dayB.json — look B twin of look3-day (cityDay2 + outline classic + faces v6 + the old cone fire)
+engine/fixtures/look3/look3-faces.json — LOOK V3 test scene look3-faces (engine/fixtures/look3/make-look3.js)
+engine/fixtures/look3/look3-head-day.json — LOOK V3 test scene look3-head-day (engine/fixtures/look3/make-look3.js)
+engine/fixtures/look3/look3-head-fire.json — LOOK V3 test scene look3-head-fire (engine/fixtures/look3/make-look3.js)
+engine/fixtures/look3/look3-hook.json — LOOK V3 test scene look3-hook (engine/fixtures/look3/make-look3.js)
+engine/fixtures/look3/look3-night.json — LOOK V3 test scene look3-night (engine/fixtures/look3/make-look3.js)
+engine/fixtures/look3/look3-rain.json — LOOK V3 test scene look3-rain (engine/fixtures/look3/make-look3.js)
+engine/fixtures/look3/look3-town.json — LOOK V3 test scene look3-town (engine/fixtures/look3/make-look3.js)
+engine/fixtures/look3/look3-townB.json — look B twin of look3-town
+engine/fixtures/look3/make-look3.js — LOOK V3 test scenes (owner 2026-12-02): the wild-edge CAMPSITE deep in the forest, town NOT visible.
 engine/fixtures/looktest/egg-new.json — A4 look test: egg base town at night
 engine/fixtures/looktest/egg-old.json — A4 look test: egg base town at night
 engine/fixtures/looktest/egg.js — Look test (Amendment A4, Session 8): the `egg` base town at night — the first episode world, built so it carries over.
@@ -132,8 +144,10 @@ engine/fixtures/village/villageStreet-day.json — tuft P3 village look-dev fixt
 engine/fixtures/village/villageStreet-night.json — tuft P3 village look-dev fixture (scripts/v2/village-fixtures.js): villageStreet, night; one 1 s static shot per location view.
 engine/flight.js — CAMERA V2 "FLIGHT RAIL" (format 8, opt-in shot `flight`). Pure: no three, no DOM, no clock, no Math.random.
 engine/fpsframes.js — Kit 1: frame-counted timings are authored at 24 fps and stay time-based at high frame rates (pure).
+engine/fx3.js — LOOK V3 cheap effects as DATA presets (opt-in spec `fx3: [{kind, id, at, …}]`, any format; lit by look v3 practicals).
 engine/governor-stage.js — plain studio set for THE GOVERNOR's review sheet (scripts/v2/governor-sheet.js; Phase 1F).
 engine/hairgate.js — page for scripts/v2/hair-gates.js (Amendment A5 §A5). Flat-colour orthographic renders of one head
+engine/hero3.js — LOOK V3 spectacle rule (owner 2026-12-02, opt-in spec `heroAssets: [{name, hero: true, wet .6, moss 1}]`): the ONE hero asset
 engine/hero6.js — P1 lookdev stage for Actor v6 (R15): a neutral studio (warm-grey floor, soft grey backdrop, key + fill +
 engine/heroread.js — hero readability without tags (owner rule for Season 1, after §2c "no labels"). Pure.
 engine/lipflap.js — lip flaps from the owner's voice (format v4 Phase 1). Pure. The voice file is only read (decoded by
@@ -143,6 +157,7 @@ engine/look4.js — format v4 Phase 2 look (opt-in: a world exporting LOOK4 or a
 engine/look5b.js — Look 5b: separate the characters from the world (opt-in: spec `look5b`; data: looks4.json `<preset>.v5b`).
 engine/look6.js — Look 6: after-hours light states (opt-in: spec `look6`; data: looks4.json `<preset>.v6`).
 engine/looks4.json — Format v4 Phase 2 look presets (data, not code). base = the createLook preset fields; v4 = tone mapping, env, bake, glow, grade. Tuning pass
+engine/lookv3.js — LOOK V3 (owner 2026-12-02, opt-in: format 8 spec `lookV3: true` + a looks4 preset carrying a `v3` block).
 engine/lumagate.js — A5 §E Decision 2: measure the character, not a box (pure; Node-testable).
 engine/mood6.js — format 6 moods (P4), pure. Data: engine/mood6.json. A shot's `mood` sets defaults (move, fov, light) that
 engine/mood6.json — Format 6 moods (P4). len [min, max] s · moves (first = default) · fov [min, max] deg · light: ev (stops, exposure × 2^ev), sat (saturation ×
@@ -205,6 +220,7 @@ parts/city/downtown.js — Phase 1B: Downtown, fully detailed, built from the Ci
 parts/city/harbor.js — Phase 1D: the east arm, fully detailed (data: plan.json "harbor"; owner decisions, do not change):
 parts/city/kit/building.js — City Building Kit (Phase 1B): pure data in → meshes out, seeded, three LODs, merged by material.
 parts/city/kit/mats.js — City Building Kit materials (Phase 1B). One cached material per (kind, colour).
+parts/city/kit/natural.json — LOOK V3 palette `natural` (owner 2026-12-02, opt-in spec kitPalette: 'natural'; look v3 turns it on). Every kit colour is repainted toward a
 parts/city/kit/presets.json — City Building Kit presets (Phase 1B). Each entry is a building() spec (parts/city/kit/building.js); a placement may override any field (foot
 parts/city/kit/props.js — City kit street props (Phase 1B), data in → one merged group per material.
 parts/city/living.js — Look Signature: the LIVING TOWN layer (one-time kit, data in plan.json "living") + key-art foregrounds.
@@ -392,6 +408,7 @@ scripts/v2/lib6.js — the set library as brief2spec sees it (P4): which locatio
 scripts/v2/look-ab4.js — format v4 Phase 2 sheet: review/v4/look-ab-390.png. The v4look fixture, today vs v4, comedy and
 scripts/v2/look-gate.js — Look Signature gate (city): cityDay2 × outline off / classic / classicPlus on the four key-art cameras,
 scripts/v2/look-gates.js — measured look gates (Amendment A5 §E night brightness, §F framing). Exit 1 on failure.
+scripts/v2/look3-gate.js — LOOK V3 review frames + measures (owner 2026-12-02). Renders the look3 test scenes (engine/fixtures/look3/) at
 scripts/v2/look6-gates.js — Look 6 gates → review/toyhouse/look6-gates.json (fixture engine/fixtures/toyhouse/set6.json).
 scripts/v2/matcap4.js — format v4 2b: writes each look preset's 256 px actor matcap to the disk cache
 scripts/v2/midshots.js — node scripts/v2/midshots.js --spec <episode.json> --out <dir> [--shots S01,S19] [--at .5] [--read] [--w 390 --h 693]

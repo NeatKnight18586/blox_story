@@ -18,7 +18,26 @@ export function setKitTextures(tex, materials) { TEX = tex ?? {}; M = materials 
 export const textureSource = kind => TEX[KINDS[kind]?.[0]]?.map ? 'cc0:' + KINDS[kind][0] : KINDS[kind]?.[1] ? 'procedural:' + KINDS[kind][1] : 'plain';
 export const tileOf = kind => KINDS[kind]?.[2] ?? 1;
 
-export function kitMat(kind, color = '#ffffff', {emissive = null, light = false} = {}) {   // Phase 1E (opt-in light): the CC0 map re-tinted by luminance (light weathered planks)
+// LOOK V3 (opt-in): the `natural` palette (parts/city/kit/natural.json). setKitPalette('natural') before the world builds; building() marks
+// landmark presets with withKeep(true, fn). natColor is pure.
+import NATURAL from './natural.json' with {type: 'json'};
+let PALETTE = null, KEEP = false;
+export function setKitPalette(name) { PALETTE = name === 'natural' ? NATURAL : null; cache.clear(); }
+export const kitPalette = () => PALETTE ? 'natural' : null;
+export function withKeep(keep, fn) { const k = KEEP; KEEP = !!keep; try { return fn(); } finally { KEEP = k; } }
+export const isKeep = id => !!PALETTE && PALETTE.keep.includes(id);
+export function natColor(hex, keep = false, N = NATURAL) {
+  const c = new T.Color(hex), hsl = {}; c.getHSL(hsl);
+  if (hsl.l >= N.whites.from) return keep ? '#f1ebe0' : N.whites.to;
+  let h = hsl.h * 360, dh = ((N.warmHue - h + 540) % 360) - 180; if (!keep) h += dh * N.warmK;
+  const s = hsl.s * (keep ? N.keepSat : N.sat), l = Math.min(N.light[1], Math.max(N.light[0], hsl.l * (keep ? .97 : .92)));
+  return '#' + new T.Color().setHSL(((h % 360) + 360) % 360 / 360, s, l).getHexString();
+}
+export function kitMat(kind, color = '#ffffff', o = {}) {
+  if (PALETTE && !PALETTE.untouched.includes(kind) && !o.raw) { kind = kind === 'plastic' ? PALETTE.kinds.plastic : kind; color = natColor(color, KEEP); o = {...o, raw: true}; }
+  return kitMat0(kind, color, o);
+}
+function kitMat0(kind, color = '#ffffff', {emissive = null, light = false} = {}) {   // Phase 1E (opt-in light): the CC0 map re-tinted by luminance (light weathered planks)
   const key = kind + color + (emissive ?? '') + (light ? ':light' : ''); if (cache.has(key)) return cache.get(key);
   if (kind === 'glass') { const m = glassMat(); cache.set(key, m); return m; }
   const [slot, pattern, , gloss] = KINDS[kind] ?? KINDS.plastic, t = slot && TEX[slot];
@@ -35,6 +54,8 @@ export function kitMat(kind, color = '#ffffff', {emissive = null, light = false}
 export const LIGHT_WOOD = {bias: .62, gain: .62};
 // Live (never baked) materials: glass, lit displays, water.
 export function liveMat(kind, color, o = {}) {
+  if (PALETTE && kind !== 'basic' && !o.raw) { color = natColor(color, KEEP); }   // LOOK V3: the natural palette reaches live street colours too (lit windows = basic, untouched)
+  else if (o.raw) { o = {...o}; delete o.raw; }
   const key = 'live' + kind + color + JSON.stringify(o); if (cache.has(key)) return cache.get(key);
   const m = kind === 'basic' ? new T.MeshBasicMaterial({color, ...o}) : new T.MeshStandardMaterial({color, roughness: .08, metalness: .1, envMapIntensity: 1.2, ...o});
   m.userData.live = true; m.name = 'kitLive:' + kind + ':' + color; cache.set(key, m); return m;

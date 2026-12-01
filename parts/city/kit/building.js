@@ -13,7 +13,7 @@ import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {bevelBoxGeometry} from '../../sets4/look5.js';
 import {textPlate} from '../../sets4/common.js';
-import {kitMat, liveMat, kitBoxUV, tileOf, dialTexture} from './mats.js';
+import {kitMat, liveMat, kitBoxUV, tileOf, dialTexture, withKeep, isKeep, kitPalette} from './mats.js';
 
 const BODY = {brick: 'brick', plaster: 'plaster', candy: 'plastic', wood: 'wood', civic: 'plaster'};
 const DEF = {floors: 2, floorH: 3.6, style: 'plaster', windows: {rhythm: 0, type: 'sash'}, ground: 'door', awning: null, sign: null, roof: 'flat-parapet', seed: 1, sink: .8};
@@ -66,7 +66,10 @@ export function resolve(spec) {
 }
 
 export {bins, bevel, pbox, prism, pyramid, window1};
-export function building(spec) {
+// LOOK V3 (opt-in kit palette 'natural'): landmark presets keep their identity hue (withKeep); plastic roofs become shingle (roofKindOf)
+export function building(spec) { return withKeep(isKeep(spec?.id) || spec?.landmark, () => building0(spec)); }
+const roofKindOf = k => kitPalette() && k === 'plastic' ? 'shingle' : k;
+function building0(spec) {
   const s = resolve(spec), {w, d, h, palette: P} = s, R = rng(s.seed), F = d / 2;
   const bodyKind = BODY[s.style] ?? 'plaster', bodyMat = kitMat(bodyKind, P.body), trim = kitMat('plastic', P.trim), roofKind = s.roof === 'flat-parapet' ? 'concrete' : 'shingle';
   const roofMat = kitMat(roofKind, P.roof), glass = kitMat('glass', '#2f4a6b'), accent = kitMat('gloss', P.accent), dark = kitMat('plastic', '#3a3f47');
@@ -152,8 +155,8 @@ export function building(spec) {
   for (const sg of signs) { const c = new T.Mesh(sg.geometry, sg.material); c.position.copy(sg.position); c.name = sg.name; c.userData = {...sg.userData}; mid.add(c); }
   // ---------- FAR: a box ----------
   const Fb = bins(); Fb.add(kitMat('plastic', P.body), pbox(w, h + s.sink, d, 0, -s.sink, 0));
-  if (s.roof === 'gambrel') Fb.add(kitMat('plastic', P.roof), gambrel(w + .6, Math.min(w, d) * .44, d + .6).translate(0, h, 0));   // Phase 1E
-  if (s.roof === 'gable' || s.roof === 'hip' || s.roof === 'mansard') Fb.add(kitMat('plastic', P.roof), s.roof === 'gable' ? prism(w + .6, Math.min(w, d) * .35, d + .6).translate(0, h, 0) : pyramid(w + .6, d + .6, Math.min(w, d) * .3, s.roof === 'mansard' ? .55 : .08).translate(0, h, 0));
+  if (s.roof === 'gambrel') Fb.add(kitMat(roofKindOf('plastic'), P.roof), gambrel(w + .6, Math.min(w, d) * .44, d + .6).translate(0, h, 0));   // Phase 1E
+  if (s.roof === 'gable' || s.roof === 'hip' || s.roof === 'mansard') Fb.add(kitMat(roofKindOf('plastic'), P.roof), s.roof === 'gable' ? prism(w + .6, Math.min(w, d) * .35, d + .6).translate(0, h, 0) : pyramid(w + .6, d + .6, Math.min(w, d) * .3, s.roof === 'mansard' ? .55 : .08).translate(0, h, 0));
   if (s.garage) { const g = s.garage; Fb.add(kitMat('plastic', P.body), pbox(g.w, g.h ?? 4.4, d - 1.5, g.side * (w / 2 + g.w / 2), -s.sink, -.75)); }
   const far = Fb.build('far');
   if (s.lift) { near.position.y = mid.position.y = far.position.y = s.lift; }   // steps raise the floor; the body already sinks `lift` deeper

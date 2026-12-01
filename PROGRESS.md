@@ -165,3 +165,16 @@ apostrophe); ensure_show borrows ≤ 30 ms for leftovers; holds are cut before a
 new PASSES (0 missing, 0 out of order, max onset 45 ms, shortest 70 ms). Tests: tests/v2/test_captions.py MergeShort (4). Row 6: split at the end of the rise (gapped 31 %), 6b high
 three-quarter on the pillar top, Pickles gasp_step_back ×2 + scream face (no cling/hug pose exists; engine pose needed to hug). Final: final.sh (45 frames re-rendered, rest cache),
 qc PASS, gaps G1 −12.2 / G2 −20.8 / G3 −19.3 dB; master + proxy audio identical per window.
+
+## LOOK V3 + NIGHT/FIRELIGHT (ENGINE slot, Opus; branch claude/look-v3-night-firelight; NOT merged — owner review)
+Speed (L1 rail-test, 1080×1920, local SwiftShader 4 cores, every 5th frame): cause = format 8 flight motion blur rendered 8 FULL-RES sub-frames (+ outline MRT)
+on 201/900 frames (22 %, speeds 2–28 % width/frame) = ~5.0 s each ≈ 2/3 of render time (+ ~21 s shader compile on each page's first frame). Fix: sub-frames at
+half resolution (linear upsample; mean diff 0.5–1.0/255 vs the old blur) + count = ceil(speed × width / 4 px), 3–8 (`flightBlur: 'fixed'` = old). 1.674 → 0.901 s/frame
+(wall 1.85 → 1.08). Could not reproduce the owner's 3.2 s/frame exactly (likely the farm's 2-core runner + the same blur cost).
+Built: engine/lookv3.js (post: HDR + depth, emitter-only bloom, DOF by shot size with no-halo gather + bilateral upsample, Neutral tone, FXAA; practical lights
+patch incl. baked statics; rain wetness; actor plastic + rim; night star sky), looks4 v3Day / v3ForestNight / v3Sacred, engine/fx3.js (campfire + embers + smoke +
+fireOut, smoke, eyeGlow, orb, ring), engine/hero3.js (stone head), faces6 FACES_CLASSIC (8), kit palette natural (+ liveMat), outline draw(…, only) for the
+per-class strip, wild campFire opt-out, test scenes engine/fixtures/look3/, gate scripts/v2/look3-gate.js, sheet review/look3/look-sheet.png, assets.yml `look3` farm job.
+Numbers: look v3 s/frame (blur frames excluded) day 0.761 · night 0.805 · rain 0.804 (with blur ≈ 1.0–1.04); npm test green; v2:test 387 JS + 89 py green.
+Open: CC0 textures only on the farm (Poly Haven blocked here: local sheet = procedural fallback); Main St natural palette change is weak (signs / cars keep colour);
+night ground next to the fire reads yellow-green; flames read pinkish-white at the lens; B1 limb gaps = known L3 rig bug (not touched).

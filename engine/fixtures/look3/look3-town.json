@@ -1,0 +1,51 @@
+{
+ "slug": "_look3-town",
+ "note": "LOOK V3 test scene look3-town (engine/fixtures/look3/make-look3.js)",
+ "fps": 60,
+ "format": 8,
+ "world": "parts/city/world.js",
+ "location": "city",
+ "rig": "r6",
+ "faceStyle": "v6",
+ "acting": 6,
+ "labels": false,
+ "end": 2,
+ "lookV3": true,
+ "shots": [
+  {
+   "id": "TOWN",
+   "at": 0,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     104,
+     17.0125,
+     0
+    ],
+    "target": [
+     68.69999999999999,
+     27,
+     -18.80000000000001
+    ],
+    "fov": 55
+   },
+   "to": {
+    "position": [
+     102.588,
+     17.412,
+     -0.7520000000000004
+    ],
+    "target": [
+     68.69999999999999,
+     27,
+     -18.80000000000001
+    ],
+    "fov": 55
+   },
+   "see": []
+  }
+ ],
+ "look4": "v3Day",
+ "outlineStrip": true
+}

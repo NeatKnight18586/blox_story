@@ -52,6 +52,11 @@ const spec = stripLabels(await (await fetch(specUrl)).json());   // owner rule �
 const CINE_LOOK = spec.post === 'cine', CINE_CAM = spec.camera === 'cine';
 const CINE = CINE_CAM || CINE_LOOK ? await import('./cine.js') : null;
 const FPS = spec.fps ?? 30;
+// LOOK V3 (owner 2026-12-02, opt-in: format 8 + spec lookV3 + a looks4 preset with a `v3` block; engine/lookv3.js): natural world, plain
+// classic people, no outline, practical lights, DOF by shot size, classic faces, the `natural` kit palette, fx3 presets, hero materials.
+const LV3 = !!spec.lookV3 && (spec.format ?? 0) >= 8 ? await import('./lookv3.js') : null;
+if (LV3) { spec.kitPalette ??= 'natural'; if (spec.fx3?.some(e => e.kind === 'campfire' && e.replaceCamp)) spec.campFire = false;
+  if ((spec.faceSet ?? 'classic') === 'classic') (await import('../avatar-style/faces6.js')).setFaceSet6('classic'); }
 const FL8 = (spec.format ?? 0) >= 8 && (spec.shots ?? []).some(s => s.flight) ? await import('./flight.js') : null;   // CAMERA V2 flight rail (format 8, opt-in shot `flight`; engine/flight.js)
 
 // Shots on the frame timeline: each shot owns [start, start + frames) (timeline.js: `at` cut times or `frames`).
@@ -139,11 +144,12 @@ if (spec.world) {
 }
 // Kit 1 (opt-in spec.backdrop {hdri, height 5, radius 400, intensity .7, rotation 0}): a grounded photo sky from assets/hdri/<hdri> (parts/location.js
 // groundedSky). It becomes scene.environment only when the look has none. Specs without "backdrop" take none of this.
+if (LV3 && !spec.backdrop) { const v3 = look?.presets?.[spec.look4]?.v3; if (v3?.sky === 'hdri') spec.backdrop = {hdri: v3.hdri, intensity: v3.hdriIntensity ?? .85, rotation: v3.hdriRotation ?? 0, height: v3.hdriHeight ?? 6, radius: 420, y: v3.hdriY ?? 0}; }   // LOOK V3: the photo sky
 let BD = null;   // Kit 1c: per-frame backdrop hooks (sky follows the camera, distance cull, per-actor rim)
 if (spec.backdrop) {
   const bd = {height: 5, radius: 400, intensity: .7, rotation: 0, ...spec.backdrop}, {sky, hdr} = await groundedSky(T, renderer, new URL('../assets/hdri/' + bd.hdri, import.meta.url).href, bd);
   camera.far = 500; camera.updateProjectionMatrix();   // Kit 1c: sky radius 400 follows the camera; world meshes > 160 from it are hidden per frame
-  BD = {sky, cull: [], rims: {}}; scene.add(sky); if (!scene.environment) { scene.environment = new T.PMREMGenerator(renderer).fromEquirectangular(hdr).texture; scene.environmentRotation.y = bd.rotation * Math.PI / 180; }
+  BD = {sky, cull: [], rims: {}}; scene.add(sky); if (LV3) BD.env = new T.PMREMGenerator(renderer).fromEquirectangular(hdr).texture; if (!scene.environment) { scene.environment = new T.PMREMGenerator(renderer).fromEquirectangular(hdr).texture; scene.environmentRotation.y = bd.rotation * Math.PI / 180; }
 }
 const anchors = world?.anchors ?? {};
 // Anchor-relative vectors: {anchor: 'square', offset: [x, y, z]} → world position.
@@ -287,7 +293,7 @@ function apply6(shot, t) { if (!LOOK6) return; const v6 = look.presets[shot.look
 if (Object.values(cast).some(x => x.v2)) await loadFont();
 // Format v4 2b: baked actor light. Every actor and crowd mesh gets MeshMatcapMaterial with the preset's matcap (colour ×
 // 1 / MC_LIGHT, the matcap's light scale); the close shot's subject may keep its MeshStandard (shot `heroLit`, default on).
-const MATCAP = spec.look4 ? (await look.preloadMatcap(new URL('../', import.meta.url), spec.look4), look.matcap(spec.look4)) : null;
+const MATCAP = spec.look4 && !LV3 ? (await look.preloadMatcap(new URL('../', import.meta.url), spec.look4), look.matcap(spec.look4)) : null;
 const mcCache = new Map();
 const toMatcap = m => { if (Array.isArray(m)) return m.map(toMatcap); if (!m || m.isMeshBasicMaterial || m.isSpriteMaterial || m.isMeshMatcapMaterial) return m;
   if (!mcCache.has(m)) { const x = new T.MeshMatcapMaterial({matcap: MATCAP, color: (m.color ?? new T.Color('#ffffff')).clone().multiplyScalar(1 / look.MC_LIGHT), map: m.map ?? null, transparent: m.transparent, opacity: m.opacity, side: m.side, vertexColors: m.vertexColors});
@@ -316,7 +322,7 @@ if (LOOK5B) {
   for (const [name, x] of Object.entries(cast)) if (x.v2) { const w = 4.2 * x.a.root.scale.x, b = L5B.contactBlob(P5B(spec.look4).blob.radius * w, P5B(spec.look4).blob.opacity); b.visible = false; scene.add(b); blobs5b[name] = b; }
 }
 // Kit 1: under a backdrop every actor gets the look5b fresnel rim (strength .6) and the +0.3 EV actor lift (look5b DEFAULTS.actorEV), per-actor material clones.
-if (spec.backdrop && !LOOK5B) {
+if (spec.backdrop && !LOOK5B && !LV3) {
   const p = L5B.params(null), own = new Map();   // Kit 1c: per-actor uniforms, so a scaleReveal subject gets rim .9 and the others .6
   for (const [name, x] of Object.entries(cast)) if (x.v2) {
     const U = L5B.makeUniforms({...p, rim: {...p.rim, strength: .6}}); BD.rims[name] = U.uRim;
@@ -329,7 +335,7 @@ if (BD) {   // Kit 1c: world meshes (not actors, sky, catcher) with their world 
   scene.updateMatrixWorld(true);
   scene.traverse(o => { if (!o.isMesh || o === BD.sky || o.name === 'shadowCatcher' || o.name === 'groundedSkybox' || o.userData.live || inActor(o)) return;
     if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); BD.cull.push({o, c: o.geometry.boundingSphere.center.clone().applyMatrix4(o.matrixWorld)}); });
-  BD.pre = (cam, shot) => { BD.sky.position.x = cam.position.x; BD.sky.position.z = cam.position.z; const hid = [];
+  BD.pre = (cam, shot) => { BD.sky.position.x = cam.position.x; BD.sky.position.z = cam.position.z; if (LV3) BD.sky.position.y = (world?.groundY?.(cam.position.x, cam.position.z) ?? 0) + (spec.backdrop.height ?? 6) - 2; const hid = [];   // LOOK V3: the photo sky's ground sits just under the local ground
     for (const e of BD.cull) if (e.o.visible && e.c.distanceTo(cam.position) > 160) { e.o.visible = false; hid.push(e.o); }
     for (const [n, u] of Object.entries(BD.rims)) u.value = shot?.move === 'scaleReveal' && (shot.subject ?? shot.actor) === n ? .9 : .6;
     return () => { for (const o of hid) o.visible = true; }; };
@@ -540,8 +546,8 @@ function aimRim(shot, camPos) {
 }
 const ui = createRuleUI(spec.ui ?? [], {scene, resolveTarget, fps: FPS});
 // Look Signature (opt-in): the outline pass (engine/outline.js) when the spec or its look4 preset names a mode (off | classic | classicPlus)
-const OL_MODE = spec.outline ?? (spec.look4 ? look?.presets?.[spec.look4]?.v4?.outline : undefined);
-const OUTLINE = OL_MODE ? (await import('./outline.js')).createOutline(renderer, scene, {mode: OL_MODE}) : null;
+const OL_MODE = spec.outline ?? (LV3 ? undefined : spec.look4 ? look?.presets?.[spec.look4]?.v4?.outline : undefined);   // LOOK V3: no outline unless the spec names one
+const OUTLINE = OL_MODE || (LV3 && spec.outlineStrip) ? (await import('./outline.js')).createOutline(renderer, scene, {mode: OL_MODE ?? 'off', ...(LV3 ? {mrt: false} : {})}) : null;   // LOOK V3: two-pass only (the strip)
 if (OUTLINE) { const cr = []; scene.traverse(o => { if (/^crowd_/.test(o.name)) cr.push(o); }); OUTLINE.markChars([...Object.values(cast).map(x => x.a?.root), ...cr]); }
 const fill = spec.fill ? createFill(scene, spec.fill, {groundY: world?.groundY ?? (() => 0)}) : null;   // format v5: ~200 instanced fill kids
 if (LOOK5B) { const roots = Object.values(cast).map(x => x.a.root), skip = o => { for (let p = o; p; p = p.parent) if (roots.includes(p)) return true; return o.name === 'contactBlob'; };
@@ -595,6 +601,56 @@ if (spec.props?.length) { const {toyProp} = await import('../parts/sets4/props4.
 const glowCubes = (spec.glowCubes ?? []).map((g, i) => { const m = new T.Mesh(new T.BoxGeometry(g.size ?? 1.2, g.size ?? 1.2, g.size ?? 1.2), new T.MeshBasicMaterial({color: g.color ?? '#7fe8ff'}));
   m.material.userData.glow = 1; if (g.hdr) m.material.userData.glowHDR = g.hdr; m.position.set(...g.at); m.userData.live = true; m.name = 'glowCube_' + i; scene.add(m); return m; });
 const CL = CINE_LOOK ? (await import('./cinelook.js')).createCineLook({renderer, scene, spec, aa: q.get('aa') !== '0'}) : null, CINE_OPTS = {bloom: true, grain: true, actorLight: true};
+
+// ---- LOOK V3 setup (opt-in, see the LV3 flag): material patch (practicals, wet, rim), plastic actors, night sky, fx3, hero assets, post --------
+const V3S = LV3 ? (() => {
+  const PV = look.presets[spec.look4]?.v3 ?? {}, U = LV3.makeUniforms(), roots = Object.values(cast).map(x => x.a?.root).filter(Boolean);
+  const fx = spec.fx3 ? null : null;
+  const inActor = o => { for (let p = o; p; p = p.parent) if (roots.includes(p)) return true; return false; };
+  renderer.shadowMap.type = T.PCFSoftShadowMap; if (look.sun?.shadow) { look.sun.shadow.mapSize.set(2048, 2048); look.sun.shadow.radius = 3; }
+  let sky = null; if (PV.sky === 'night') { sky = LV3.nightSky(PV.night ?? {}); scene.add(sky); look.sky.visible = false; }
+  if (look.clouds) look.clouds.visible = false;
+  return {PV, U, sky, roots, inActor, post: LV3.createPost(renderer), fx3: null, hero: [], pv: name => look.presets[name]?.v3 ?? PV};
+})() : null;
+if (V3S) {
+  const {createFx3} = await import('./fx3.js'); V3S.fx3 = createFx3(scene, spec.fx3 ?? [], {groundY: world?.groundY ?? (() => 0)});
+  if (spec.heroAssets) V3S.hero = (await import('./hero3.js')).applyHeroAssets(scene, spec.heroAssets, {tex: world?.tex ?? {}});
+  const pl = V3S.PV.plastic ?? {}, seen = new Set();
+  for (const x of Object.values(cast)) if (x.v2) x.a.root.traverse(o => { if (!o.isMesh) return;
+    for (const m of [].concat(o.material)) { if (!m || seen.has(m)) continue; seen.add(m);
+      if (o.name === 'face_decal') { LV3.patchMaterial(m, V3S.U, 'decal'); continue; }
+      if (m.isMeshStandardMaterial && !m.userData.hero) { m.roughness = pl.roughness ?? .5; m.metalness = 0; m.envMapIntensity = pl.envMapIntensity ?? .5; }   // classic plastic: soft gloss, slight roughness
+      LV3.patchMaterial(m, V3S.U, 'actor'); } o.castShadow = true; });
+  scene.traverse(o => { if (!(o.isMesh || o.isInstancedMesh) || V3S.inActor(o) || o === V3S.sky || o.name === 'groundedSkybox') return;
+    for (const m of [].concat(o.material)) if (m && !seen.has(m)) { seen.add(m); LV3.patchMaterial(m, V3S.U, m.userData?.baked ? 'baked' : 'lit', {natural: !/kit|hero3|fx3/.test(m.name ?? '') && !o.userData?.hero}); } });
+  V3S.blobs = {}; for (const [name, x] of Object.entries(cast)) if (x.v2) { const b = L5B.contactBlob(.62 * 4.2 * x.a.root.scale.x * .5, .55); b.visible = false; scene.add(b); V3S.blobs[name] = b; }   // a soft contact shadow under every actor
+  V3S.rays = [];   // sacred god rays: additive soft shafts along the sun direction, placed around the subject on hookLight shots
+  { const c = document.createElement('canvas'); c.width = 64; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 64, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 256);
+    const v = g.createLinearGradient(0, 0, 0, 256); v.addColorStop(0, 'rgba(0,0,0,1)'); v.addColorStop(.15, 'rgba(0,0,0,0)'); v.addColorStop(.7, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,1)'); g.globalCompositeOperation = 'destination-out'; g.fillStyle = v; g.fillRect(0, 0, 64, 256);
+    const tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace;
+    for (let i = 0; i < 8; i++) { const r = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({map: tex, color: '#ffd08a', transparent: true, opacity: .2, blending: T.AdditiveBlending, depthWrite: false, fog: false, side: T.DoubleSide, toneMapped: false}));
+      r.visible = false; r.userData.live = true; r.name = 'godRay' + i; scene.add(r); V3S.rays.push(r); } }
+}
+// per frame (drawFrame): the shot's v3 preset (hookLight → v3Sacred), rim, practicals, rain wetness, fx3, blobs, god rays
+function v3Frame(shot, t, camPos, tgt) {
+  const name = shot.hookLight ? (spec.hookLook ?? 'v3Sacred') : (shot.look ?? spec.look4), PV = V3S.pv(name), U = V3S.U, rain = spec.rain ? LV3.fadeAt(t, {at: spec.rain.at ?? 0, dur: spec.rain.dur ?? 1, from: 0, to: spec.rain.level ?? 1}) : 0;
+  U.uRimCol.value.set(shot.rim?.color ?? PV.rim?.color ?? '#ffffff'); U.uRim.value = shot.rim?.strength ?? PV.rim?.strength ?? .3; U.uActorLift.value = PV.actorLift ?? 1;
+  U.uWet.value = rain * (PV.rain?.wet ?? 1); U.uNat.value = PV.natural ?? 1; U.uWorldTint.value.set(...(PV.worldTint ?? [1, 1, 1])); if (PV.naturalTint) U.uNatTint.value.set(...PV.naturalTint);
+  LV3.setPracticals(U, LV3.practicalsAt(V3S.fx3.practicals, t, {rain, fireDim: PV.rain?.fireDim ?? .35, k: PV.practicalK ?? 1}));
+  V3S.fx3.update(t, {cam: camPos, rain, fireOut: LV3.fireOutAt});
+  if (V3S.sky) V3S.sky.position.set(camPos[0], camPos[1], camPos[2]);
+  for (const [n, b] of Object.entries(V3S.blobs)) { const m = markPos[n], vis = cast[n].a.root.visible && m; b.visible = !!vis; if (vis) b.position.set(m[0], (world?.groundY?.(m[0], m[2]) ?? m[1]) + .06, m[2]); }
+  const GR = PV.godRays, show = !!(shot.hookLight && GR); V3S.rays.forEach((r, i) => { r.visible = show && i < (GR?.n ?? 0); if (!r.visible) return;
+    const P = look.presets[name].base, sd = sunDir(P.sunEl, P.sunAz), c = tgt, h = (k, s) => { const x = Math.sin(k * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
+    const hz = Math.hypot(sd[0], sd[2]) || 1, d = new T.Vector3(sd[0] / hz * .6, 1, sd[2] / hz * .6).normalize().toArray();   // shafts fall from the sun side, ~30° off vertical
+    const bk = [c[0] - camPos[0], 0, c[2] - camPos[2]], bl = Math.hypot(bk[0], bk[2]) || 1, sx = [-bk[2] / bl, 0, bk[0] / bl], dist = 9 + 14 * h(i, 2), lat = (h(i, 4) - .5) * 22;   // behind the subject, spread across the frame
+    const L = GR.length ?? 70, w = (GR.width?.[0] ?? 2.5) + h(i, 1) * ((GR.width?.[1] ?? 6) - (GR.width?.[0] ?? 2.5));
+    r.position.set(c[0] + bk[0] / bl * dist + sx[0] * lat + d[0] * L * .3, c[1] - 2 + d[1] * L * .3, c[2] + bk[2] / bl * dist + sx[2] * lat + d[2] * L * .3); r.scale.set(w, L, 1);
+    const view = new T.Vector3(camPos[0] - r.position.x, camPos[1] - r.position.y, camPos[2] - r.position.z), ax = new T.Vector3(...d);
+    const side = new T.Vector3().crossVectors(ax, view).normalize(), nrm = new T.Vector3().crossVectors(side, ax).normalize(); r.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(side, ax, nrm));
+    r.material.opacity = (GR.opacity ?? .2) * (.6 + .4 * h(i, 5)); r.material.color.set(GR.color ?? '#ffd08a').multiplyScalar(GR.hdr ?? 1.6); });
+  return {PV, rain, name};
+}
 // 1B fix: each actor's head centre above its root at load (rest pose, root yaw ignored: the head sits over the root axis)
 const CINE_HEAD = {}; if (CINE_CAM || FL8) for (const [n, x] of Object.entries(cast)) if (x.v2) { x.a.root.updateMatrixWorld(true); const b = new T.Box3().setFromObject(x.a.pivots.head, true), c = b.getCenter(new T.Vector3()); CINE_HEAD[n] = [0, c.y - x.a.root.position.y, 0]; }
 if (PF) for (const [n, x] of Object.entries(cast)) { if (x.beast || !x.a?.pivots?.head) continue; const ev = shots.flatMap(sh => (sh.puffs ?? []).filter(e => e.actor === n).map(e => ({size: e.size, t: sh.start / FPS + (e.at ?? 0), ...(e.pose ? {pose: e.pose} : {})}))).sort((a, b) => a.t - b.t);
@@ -653,8 +709,9 @@ export function renderFrame(n, width = 720, height = 1280, nudge = 0) {
   if (lastSize !== `${width}x${height}`) { renderer.setPixelRatio(1); renderer.setSize(width, height, false); lastSize = `${width}x${height}`; }
   const shot = shots.findLast(s => n >= s.start), mf = motionFrame(n, shot, FPS), offs = LOOK5B ? blurOffsets(shot.move, P5B(shot.look ?? spec.look4).motionBlur) : [0];   // format v5: freeze / impact / step (shots without them: mf.anim = n)
   if (FL8 && shot.flight && !offs[1]) { const lt0 = Math.max(0, (mf.cam - shot.start) / FPS), fc = flightCamAt(shot, lt0, width / height);   // format 8: 8-sub-frame accumulation ONLY where the screen speed > 2 % of the width per frame
-    if (fc.blur) { const so = FL8.blurSubframes(); so.forEach((o, i) => { drawFrame(shot, mf, o, width, height, nudge); flightGrab(i, width, height); }); flightBlend(so.length);
-      FLIGHTSTATE.blurred++; effects.overlay(mf.anim / FPS, camera, width / height); const r = finishFrame(n, shot, t0); r.blur = so.length; r.speed = +fc.speed.toFixed(4); return r; } }
+    if (fc.blur) { const fixed = spec.flightBlur === 'fixed', so = FL8.blurSubframes(fixed ? undefined : FL8.blurCount(fc.speed, width)), sw = fixed ? width : Math.round(width / 2), sh = fixed ? height : Math.round(height / 2);   // LOOK V3 speed fix: half-res sub-frames (the ≥ 2 %-width streak hides it), adaptive count
+      if (!fixed) renderer.setSize(sw, sh, false); so.forEach((o, i) => { drawFrame(shot, mf, o, sw, sh, nudge); flightGrab(i, sw, sh); }); if (!fixed) renderer.setSize(width, height, false); flightBlend(so.length);
+      FLIGHTSTATE.blurred++; effects.overlay(mf.anim / FPS, camera, width / height); const r = finishFrame(n, shot, t0); r.blur = so.length; r.speed = +fc.speed.toFixed(4); return r; } }   // LOOK V3 speed fix: adaptive sub-frame count (flight.js blurCount; spec flightBlur 'fixed' = the old 8)
   if (offs.length > 1) { const rts = offs.map((o, i) => blurTarget(i, width, height)); let c;
     offs.forEach((o, i) => { renderer.setRenderTarget(rts[i]); c = drawFrame(shot, mf, o, width, height, nudge); }); renderer.setRenderTarget(null); blendTargets(rts);
     effects.overlay((mf.anim) / FPS, camera, width / height); return finishFrame(n, shot, t0); }
@@ -698,8 +755,9 @@ function drawFrame(shot, mf, off, width, height, nudge) {
   if (ALOCK) ALOCK.apply(shot, camera);   // Phase 1F anchor lock (opt-in spec.anchorLock): re-aim so the rule object sits in its fixed screen zone
   if (nudge) { const k = nudge / Math.sqrt(3); camera.translateX(k); camera.translateY(k); camera.translateZ(k); }
   world?.onCamera?.(camera.position.toArray(), camera);   // format v5 3b-R (opt-in): a world may hide what this camera cannot see (hall ↔ street)
-  if (look) { fx.look ? look.apply(...fx.look) : look.apply(shot.look ?? spec.look ?? 'day'); if (shot.key) look.apply(keyPreset(look.preset, camera.position.toArray(), tgt, shot.key));   // E1b (opt-in shot.key {el, offset}): key light from the camera side
+  if (look) { fx.look ? look.apply(...fx.look) : look.apply(V3S ? (shot.hookLight ? (spec.hookLook ?? 'v3Sacred') : (shot.look ?? spec.look4)) : (shot.look ?? spec.look ?? 'day')); if (V3S && BD?.env) scene.environment = BD.env; if (shot.key) look.apply(keyPreset(look.preset, camera.position.toArray(), tgt, shot.key));   // E1b (opt-in shot.key {el, offset}): key light from the camera side
     const sf = shotShadow(shot); poseCast(t); look.frameFixed(sf.centre, sf.radius, camera.position); look.update(tw); }
+  const v3f = V3S ? v3Frame(shot, t, camera.position.toArray(), tgt) : null;   // LOOK V3 per frame
   apply5b(shot); apply6(shot, t); applyMood(shot, mf.anim);
   scene.updateMatrixWorld(true); effects.apply(t, camera); fitTags(scene, camera, {maxFrac: shot.tagMaxFrac ?? .06});
   if (spec.readableUi ?? !!look?.v3) { scene.updateMatrixWorld(true); enforceReadable(scene, camera, {focus: shot.focusUi ?? []}); }   // A5 §C: min text size + safe area (v3 worlds; "Nobody" untouched)
@@ -710,10 +768,19 @@ function drawFrame(shot, mf, off, width, height, nudge) {
     return x.a?.root?.visible === false ? [] : [{p: headOf(x).toArray(), r: .9 * (x.a?.root?.scale?.x ?? 1) + 1.5}]; }));
   const undoBD = BD?.pre(camera, shot);
   const exDark = CREATURES?.dark ? renderer.toneMappingExposure : null; if (exDark != null) renderer.toneMappingExposure = exDark * CREATURES.dark;   // Phase 1G: inside the dome (near-black)
-  if (c.split) renderSplit(c.split, width, height); else if (CL) cineRender(shot, mf, off, lt, width, height); else if (OUTLINE) OUTLINE.frame(camera, width, height); else renderer.render(scene, camera);
+  if (c.split) renderSplit(c.split, width, height); else if (CL) cineRender(shot, mf, off, lt, width, height); else if (V3S) v3Render(shot, c, lt, v3f, width, height); else if (OUTLINE) OUTLINE.frame(camera, width, height); else renderer.render(scene, camera);
   if (exDark != null) renderer.toneMappingExposure = exDark;
   undoBD?.();
   return c;
+}
+
+// LOOK V3 render: HDR + depth → bloom → DOF (strength by the shot size / flight stop, focus = the look target) → Neutral → FXAA
+function v3Render(shot, c, lt, v3f, width, height) {
+  const k = shot.dof ?? (shot.flight ? LV3.dofAtStops(shot.flight.stops, lt) : LV3.dofOfSize(shot.size)), focus = c.position && c.target ? Math.hypot(...c.target.map((v, i) => v - c.position[i])) : 8;
+  const PV = v3f.PV, ex = (PV.exposure ?? 1) * (v3f.rain ? 1 + ((PV.rain?.exposure ?? 1) - 1) * v3f.rain : 1);
+  V3S.last = {dof: +k.toFixed(3), focus: +focus.toFixed(2), exposure: ex};
+  V3S.post.render(scene, camera, {w: width, h: height, exposure: ex, dofK: spec.dofOff ? 0 : k, focus, bloom: PV.bloom ?? 1, threshold: PV.threshold, fxaa: q.get('aa') !== '0'});
+  if (OUTLINE && OUTLINE.mode !== 'off') OUTLINE.draw(camera, width, height, V3S.olOnly);   // the owner's outline strip: optional class-restricted outline over the v3 frame
 }
 // format 8 FLIGHT RAIL (engine/flight.js): a pure ctx — heads on the marks (rest-pose head offsets), story props on their timelines + their pure
 // `pathAt` (a thrown stick), ground from the world, clearance = the nearest STATIC geometry (cast, sprites, transparent parts, tree cards, far LOD tiers excluded;
@@ -774,7 +841,7 @@ const flTex = [], flQuad = (() => { const n = 8, m = new T.ShaderMaterial({unifo
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
   fragmentShader: `${Array.from({length: n}, (_, i) => `uniform sampler2D s${i};`).join('')} uniform float k; varying vec2 vUv; void main(){ vec4 a = vec4(0.); ${Array.from({length: n}, (_, i) => `if (k > ${i}.5) a += texture2D(s${i}, vUv);`).join(' ')} gl_FragColor = a / k; }`,
   depthTest: false, depthWrite: false, toneMapped: false}); const q = new T.Mesh(new T.PlaneGeometry(2, 2), m); q.frustumCulled = false; const sc = new T.Scene(); sc.add(q); return {m, sc, cam: new T.OrthographicCamera(-1, 1, 1, -1, 0, 1)}; })();
-function flightGrab(i, w, h) { if (!flTex[i] || flTex[i].image.width !== w || flTex[i].image.height !== h) { flTex[i]?.dispose(); flTex[i] = new T.FramebufferTexture(w, h); } renderer.setRenderTarget(null); renderer.copyFramebufferToTexture(flTex[i]); }   // display-encoded frames: averaged as they are (no second tone map)
+function flightGrab(i, w, h) { if (!flTex[i] || flTex[i].image.width !== w || flTex[i].image.height !== h) { flTex[i]?.dispose(); flTex[i] = new T.FramebufferTexture(w, h); flTex[i].minFilter = flTex[i].magFilter = T.LinearFilter; } renderer.setRenderTarget(null); renderer.copyFramebufferToTexture(flTex[i]); }   // display-encoded frames: averaged as they are (no second tone map)   // LOOK V3: linear filtering (half-res sub-frames upsample smoothly)
 function flightBlend(n) { for (let i = 0; i < 8; i++) flQuad.m.uniforms['s' + i].value = flTex[Math.min(i, n - 1)]; flQuad.m.uniforms.k.value = n; const cs = renderer.outputColorSpace; renderer.setRenderTarget(null); renderer.render(flQuad.sc, flQuad.cam); renderer.outputColorSpace = cs; }
 // tuft 1B: the cine camera for a shot at local time lt (engine/cine.js; actors on their marks for the follow / framing simulation)
 function cineCtx(shot, aspect) {
@@ -1261,4 +1328,6 @@ function cineMeasure(names = Object.keys(cast)) {
     out[n] = {x0, x1, y0, y1, behind, v: 2 * z * Math.tan(camera.fov * Math.PI / 360) / (5.3 * x.a.root.scale.y), z}; }
   return out; }
 if (FACEAIM_ON && look?.primeHaze) look.primeHaze(spec.look4, [scene.getObjectByName('creatures'), scene.getObjectByName('clockFx'), ...Object.values(cast).map(x => x.a?.root)].filter(Boolean));   // fearbell ENGINE fix A1 (format 7): seek-safe haze
-window.__episode = {flight: FL8 ? {bg: flightBg, passAt: flightPass, pan: flightPan, sil: flightSilhouette, state: FLIGHTSTATE, cam: (n, w = 1080, h = 1920) => { const sh = shots.findLast(s => n >= s.start); if (!sh?.flight) return null; const c = flightCamAt(sh, (n - sh.start) / FPS, w / h); return {shot: sh.id, position: c.position, target: c.target, fov: c.fov, roll: c.roll, blur: c.blur, speed: c.speed}; }, marks: n => Object.fromEntries(Object.entries(cast).filter(([, x]) => x.a && !x.beast).map(([k, x]) => [k, markAt(x.c, n / FPS)])), shots: () => shots.filter(s => s.flight).map(s => ({id: s.id, start: s.start, frames: s.frames})), probe: (p, cap = 3) => FL_DIRS.flatMap(v => { flRay.set(new T.Vector3(...p), new T.Vector3(...v)); flRay.near = 0; flRay.far = cap; const h = flRay.intersectObjects(flBlockers(), false)[0]; return h ? [{dir: v.map(x => +x.toFixed(2)), d: +h.distance.toFixed(2), name: h.object.name, parent: h.object.parent?.name ?? null, visible: visibleChain(h.object)}] : []; }), report: id => FLIGHTSTATE.reports[id] ?? null, blurAt: (n, w = 1080, h = 1920) => { const sh = shots.findLast(s => n >= s.start); if (!sh?.flight) return null; const c = flightCamAt(sh, (n - sh.start) / FPS, w / h); return {blur: c.blur, speed: c.speed}; }} : null, objectBox, clock: CLOCK, creatures: CREATURES, anchorLock: ALOCK, outline: OUTLINE, castRoots: () => Object.fromEntries(Object.entries(cast).map(([n, x]) => [n, x.a?.root ?? null])), world, cityLiving: world?.living ?? null, tpl: CTPL ? {state: TPLSTATE, measure: tplMeasure, eyes: tplEyes} : null, beasts: BEASTS, cine: CL ? {state: CL.state, opts: CINE_OPTS, glowCount: CL.glowCount, setGlow: CL.setGlow, glowDebug: CL.glowDebug, measure: cineMeasure} : null, story6: S6, clearedNow: () => CLEARED.map(r => r.name), actingPlan: () => actPlans.map(p => /^hug/.test(p.verb) ? {...p, cam: hugCam(p)} : p), groundFix: () => GROUNDFIX, sepMeasure, ceilingLuma, classHaze, satMeasure, depthLuma, lumaProbe, debug: {scene, renderer, camera, look, pool: U5B?.poolOf ?? null}, bake: BAKE, matcapBytes: MATCAP ? (n => Array.from(look.matcapBytes(n ?? spec.look4))) : null, breakdown, measureFrame, seasonMeasure, actorMask, readMeasure, leakMeasure, faceAimLast: () => FACEAIM.last ?? null, gateMeasure, placesAt, lumaAt, inspectFrame, shotSpeed, END: FRAMES / FPS, anchors: Object.fromEntries(Object.entries(anchors).filter(([, a]) => a.camera).map(([k]) => [k, true])), renderAnchor, renderAnchorNudged, renderCamera, FPS, FRAMES, shots: shots.map(({id, start, frames, size, move, loc, subject, see, openHit, at, why, captionY, fit, spectacle, look: lk}) => ({id, start, frames, size, move, loc, subject, see, openHit: !!openHit, at, why, captionY, fit, spectacle: !!spectacle, look: lk})), renderFrame};
+const V3CLS = {characters: o => V3S.inActor(o), ground: o => flGround(o), buildings: o => !flGround(o) && [].concat(o.material).some(m => /kit:(brick|plaster|wood|shingle|concrete|stone|terracotta|plastic|paving)/.test(m?.name ?? '')) && !V3S.inActor(o),
+  props: o => !V3S.inActor(o) && !flGround(o) && !/sky|cloud|godRay|fx3/i.test(o.name) && ![].concat(o.material).some(m => /kit:(brick|plaster|wood|shingle|concrete|stone|terracotta|plastic|paving)/.test(m?.name ?? ''))};
+window.__episode = {v3: V3S ? {last: () => V3S.last, hero: V3S.hero, practicals: t => LV3.practicalsAt(V3S.fx3.practicals, t, {}), setOutline(mode, cls) { OUTLINE?.set(mode); V3S.olOnly = cls ? V3CLS[cls] : null; return !!OUTLINE; }} : null, flight: FL8 ? {bg: flightBg, passAt: flightPass, pan: flightPan, sil: flightSilhouette, state: FLIGHTSTATE, cam: (n, w = 1080, h = 1920) => { const sh = shots.findLast(s => n >= s.start); if (!sh?.flight) return null; const c = flightCamAt(sh, (n - sh.start) / FPS, w / h); return {shot: sh.id, position: c.position, target: c.target, fov: c.fov, roll: c.roll, blur: c.blur, speed: c.speed}; }, marks: n => Object.fromEntries(Object.entries(cast).filter(([, x]) => x.a && !x.beast).map(([k, x]) => [k, markAt(x.c, n / FPS)])), shots: () => shots.filter(s => s.flight).map(s => ({id: s.id, start: s.start, frames: s.frames})), probe: (p, cap = 3) => FL_DIRS.flatMap(v => { flRay.set(new T.Vector3(...p), new T.Vector3(...v)); flRay.near = 0; flRay.far = cap; const h = flRay.intersectObjects(flBlockers(), false)[0]; return h ? [{dir: v.map(x => +x.toFixed(2)), d: +h.distance.toFixed(2), name: h.object.name, parent: h.object.parent?.name ?? null, visible: visibleChain(h.object)}] : []; }), report: id => FLIGHTSTATE.reports[id] ?? null, blurAt: (n, w = 1080, h = 1920) => { const sh = shots.findLast(s => n >= s.start); if (!sh?.flight) return null; const c = flightCamAt(sh, (n - sh.start) / FPS, w / h); return {blur: c.blur, speed: c.speed}; }} : null, objectBox, clock: CLOCK, creatures: CREATURES, anchorLock: ALOCK, outline: OUTLINE, castRoots: () => Object.fromEntries(Object.entries(cast).map(([n, x]) => [n, x.a?.root ?? null])), world, cityLiving: world?.living ?? null, tpl: CTPL ? {state: TPLSTATE, measure: tplMeasure, eyes: tplEyes} : null, beasts: BEASTS, cine: CL ? {state: CL.state, opts: CINE_OPTS, glowCount: CL.glowCount, setGlow: CL.setGlow, glowDebug: CL.glowDebug, measure: cineMeasure} : null, story6: S6, clearedNow: () => CLEARED.map(r => r.name), actingPlan: () => actPlans.map(p => /^hug/.test(p.verb) ? {...p, cam: hugCam(p)} : p), groundFix: () => GROUNDFIX, sepMeasure, ceilingLuma, classHaze, satMeasure, depthLuma, lumaProbe, debug: {scene, renderer, camera, look, pool: U5B?.poolOf ?? null}, bake: BAKE, matcapBytes: MATCAP ? (n => Array.from(look.matcapBytes(n ?? spec.look4))) : null, breakdown, measureFrame, seasonMeasure, actorMask, readMeasure, leakMeasure, faceAimLast: () => FACEAIM.last ?? null, gateMeasure, placesAt, lumaAt, inspectFrame, shotSpeed, END: FRAMES / FPS, anchors: Object.fromEntries(Object.entries(anchors).filter(([, a]) => a.camera).map(([k]) => [k, true])), renderAnchor, renderAnchorNudged, renderCamera, FPS, FRAMES, shots: shots.map(({id, start, frames, size, move, loc, subject, see, openHit, at, why, captionY, fit, spectacle, look: lk}) => ({id, start, frames, size, move, loc, subject, see, openHit: !!openHit, at, why, captionY, fit, spectacle: !!spectacle, look: lk})), renderFrame};

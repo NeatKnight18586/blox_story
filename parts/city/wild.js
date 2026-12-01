@@ -88,7 +88,7 @@ export function signpost(A, at, yaw, cols = ['#e8b04a', '#d98a3a']) { const post
   arrow(a, kitMat('wood', cols[0]), 2.6, yaw); arrow(a, kitMat('wood', cols[1]), 1.85, yaw + 2.4, 1.9);
   const g = B.build('sign'); g.position.set(x, y, z); g.updateMatrixWorld(true); for (const m of g.children) A(m.material, m.geometry.clone().applyMatrix4(m.matrixWorld)); }
 
-export function wild({groundY}) {
+export function wild({groundY, campFire = true}) {   // LOOK V3 (opt-in campFire: false): no cone flames / smoke at the camp (an fx3 campfire takes the ring)
   const group = new T.Group(); group.name = 'wildEdge'; let B = bins(), A = B.add; const stats = {}, sections = [['wildHead', B]], sect = n => { B = bins(); A = B.add; sections.push([n, B]); }, decks = [], trees = [], movers = [], R = rng(57);
   const dirt = kitMat('plastic', '#c79a62'), wood = kitMat('wood', '#a8774a'), dk = kitMat('wood', '#7a5a3c'), rope = kitMat('plastic', '#d9c38c'), iron = kitMat('metal', '#4a4f57'), rockM = kitMat('plastic', '#9a958a'), rockD = kitMat('plastic', '#7d786f');
   // -- stone head (slot 7) + pool + waterfall from the ear
@@ -132,10 +132,11 @@ export function wild({groundY}) {
     for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; A(i % 2 ? rockM : rockD, rock(.34, fx + Math.sin(a) * 1.25, fy + .1, fz + Math.cos(a) * 1.25, 40 + i, .75)); }
     for (let i = 0; i < 4; i++) A(dk, new T.CylinderGeometry(.13, .13, 1.6, 6).rotateZ(Math.PI / 2).rotateY(i * Math.PI / 4).translate(fx, fy + .22 + (i % 2) * .12, fz));
     for (const [x, z, a] of C.logs) { const y = groundY(x, z); A(kitMat('wood', '#8a6038'), new T.CylinderGeometry(.42, .42, 3, 9).rotateZ(Math.PI / 2).rotateY(a * D2R).translate(x, y + .38, z)); A(kitMat('plastic', '#e8c48a'), new T.CircleGeometry(.36, 9).rotateY(Math.PI / 2).translate(1.51, 0, 0).rotateY(a * D2R).translate(x, y + .38, z)); }
+    if (campFire) {
     const fire = new T.Group(), fm = [new T.MeshBasicMaterial({color: '#ff7a1a', toneMapped: false}), new T.MeshBasicMaterial({color: '#ffd23f', toneMapped: false})];
     const fl = [0, 1, 2, 3].map(i => { const m = new T.Mesh(new T.ConeGeometry(.35 - i * .05, 1.1 - i * .12, 5), fm[i % 2]); m.position.set(fx + (i % 2 - .5) * .3, fy + .75, fz + (i > 1 ? .2 : -.2)); fire.add(m); return m; });
     const sm = smoke({at: [fx, fy + 1.5, fz], n: 8, rise: 7, period: 4, seed: 3, color: '#e4e6ea'}); fire.add(sm.object); fire.traverse(o => { o.userData.live = true; });
-    movers.push({name: 'campSmoke', obj: fire, update(t) { sm.update(t); fl.forEach((m, i) => { m.scale.y = 1 + .25 * Math.sin(t * 9 + i * 2); m.rotation.y = t * 2 + i; }); }}); }
+    movers.push({name: 'campSmoke', obj: fire, update(t) { sm.update(t); fl.forEach((m, i) => { m.scale.y = 1 + .25 * Math.sin(t * 9 + i * 2); m.rotation.y = t * 2 + i; }); }}); } }
   sect('wildLookout');
   // -- cliff lookout: deck on posts over the north slope, railing (3 sides), a bench, a coin telescope
   { const Lk = WD.lookout, [lx, lz] = Lk.at, a = Lk.yaw * D2R, F = [Math.sin(a), Math.cos(a)], Rt = [Math.cos(a), -Math.sin(a)], bx = lx - F[0] * Lk.d / 2, bz = lz - F[1] * Lk.d / 2, ly = groundY(bx, bz) + .45;

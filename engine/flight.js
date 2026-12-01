@@ -29,7 +29,7 @@ export const FLIGHT = {
   reveal: {dur: .9, behind: 1.4, dwell: .6},
   follow: {back: 3.6, up: 1.0, side: 1.2, ahead: .6, blend: .35},
   framedBox: .6, lookHold: .6, framedWin: [0, .6], speedCap: 26, turnMax: 120, speedJump: 2, clearance: .6, arcUp: [1, 2, 4, 7, 11], arcSide: [1.5, -1.5, 3, -3, 6, -6], sampleHz: 30,
-  blur: {speed: .02, sub: 8},
+  blur: {speed: .02, sub: 8, min: 3, stepPx: 4},
   dutch: {h: 1.2, roll: 11, rollRange: [8, 15], fov: 85, fovRange: [80, 90]},
   punch: {k: .12, kRange: [.10, .15], rise: .10, settle: .4, slow: .01},
 };
@@ -431,6 +431,9 @@ export function screenSpeed(camA, camB, aspect = 9 / 16) {
 export const blurOn = speed => speed > FLIGHT.blur.speed;
 // sub-frame offsets (fraction of a frame, centred on the frame) for the 8-sample accumulation
 export const blurSubframes = (n = FLIGHT.blur.sub) => Array.from({length: n}, (_, i) => (i + .5) / n - .5);
+// LOOK V3 speed fix (owner 2026-12-02): the sub-frame count follows the streak length — ceil(speed × width / step px), at least `min`, at most
+// FLIGHT.blur.sub (8). A foreground pass-by at a slow camera (speed ≈ 0.001–0.01) no longer renders 8 near-identical full frames; a whip (≥ 4 %) keeps 8.
+export const blurCount = (speed, width = 1080, {min = FLIGHT.blur.min, step = FLIGHT.blur.stepPx} = {}) => Math.max(min, Math.min(FLIGHT.blur.sub, Math.ceil(speed * width / step)));
 
 // ---- FOV punch on a stressed word (only inside a slow drift) ----------------------------------------------------------------------------
 // times: shot-local word times; slowAt(t) → bool. Returns the fov scale at t (1 = none): −k over FLIGHT.punch.rise, back over FLIGHT.punch.settle.

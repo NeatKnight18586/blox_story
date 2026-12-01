@@ -1,0 +1,119 @@
+{
+ "slug": "_look3-head-day",
+ "note": "LOOK V3 test scene look3-head-day (engine/fixtures/look3/make-look3.js)",
+ "fps": 60,
+ "format": 8,
+ "world": "parts/city/world.js",
+ "location": "city",
+ "rig": "r6",
+ "faceStyle": "v6",
+ "acting": 6,
+ "labels": false,
+ "hero": "c1",
+ "end": 6,
+ "cues": "engine/fixtures/look3/look3-cues.json",
+ "cast": {
+  "c1": {
+   "troupe": "LEAD",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    84.65,
+    85,
+    -165.05
+   ],
+   "yaw": 164.2,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "shock"
+    ]
+   ]
+  }
+ },
+ "lookV3": true,
+ "heroAssets": [
+  {
+   "name": "slot:7:skull",
+   "hero": true,
+   "wet": 0.6
+  }
+ ],
+ "look4": "v3Day",
+ "shots": [
+  {
+   "id": "HEAD",
+   "at": 0,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     80.66,
+     90,
+     -155.73
+    ],
+    "target": [
+     86.71221639908192,
+     91.92,
+     -177.25904465275624
+    ],
+    "fov": 72
+   },
+   "to": {
+    "position": [
+     81.07,
+     89,
+     -159.98
+    ],
+    "target": [
+     86.71221639908192,
+     91.92,
+     -177.25904465275624
+    ],
+    "fov": 70
+   },
+   "see": [
+    "c1"
+   ]
+  },
+  {
+   "id": "HEADCU",
+   "at": 3,
+   "move": "push",
+   "size": "medium",
+   "from": {
+    "position": [
+     81.07,
+     89,
+     -159.98
+    ],
+    "target": [
+     84.01583426018442,
+     94.92,
+     -178.5741580931235
+    ],
+    "fov": 34
+   },
+   "to": {
+    "position": [
+     81.72755672018361,
+     89,
+     -161.32819106944874
+    ],
+    "target": [
+     84.01583426018442,
+     94.92,
+     -178.5741580931235
+    ],
+    "fov": 32
+   },
+   "see": []
+  }
+ ]
+}
