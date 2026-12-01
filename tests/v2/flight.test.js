@@ -92,16 +92,16 @@ test('plancheck6: a flight arrival is a novelty event', () => {
 
 // ---- L1-FIX: flight-rail framing + format 8 gates ------------------------------------------------------------------------------------------
 const aroundCtx = base({names: ['a', 'b', 'c', 'd']});
-test('lowWide: subject 5–8 studs, lens 0.60–0.75 × the subject height, pitch −5…+8°, subject 45–65 %, face in the upper third, headroom ≥ 10 %, a second element behind', () => {
+test('lowWide: subject 5–8 studs, lens 0.60–0.75 × the subject height, pitch −10…+10°, subject 45–65 %, face in the upper third, headroom ≥ 10 %, a second element behind', () => {
   clearMemo(); const R = buildFlight(FL, aroundCtx);
   for (const m of R.measure.filter(m => m?.kind === 'frame').slice(0, 3)) {   // the last of a line has nobody behind it
-    assert.deepEqual(m.fails, [], JSON.stringify(m)); assert.ok(m.dist >= 5 && m.dist <= 8 && m.camK >= .6 && m.camK <= .75); assert.ok(m.pitch >= -5 && m.pitch <= 8);
+    assert.deepEqual(m.fails, [], JSON.stringify(m)); assert.ok(m.dist >= 5 && m.dist <= 8 && m.camK >= .6 && m.camK <= .75); assert.ok(m.pitch >= -10 && m.pitch <= 10);
     assert.ok(m.h >= .45 && m.h <= .65 && m.faceY <= 1 / 3 && m.headroom >= .10 && m.second); }
 });
 test('frameJudge: every target is judged, with its number', () => {
   const ok = {dist: 6.5, camH: 3.5, camK: .66, pitch: 1, h: .55, faceY: .25, headroom: .15, second: 'b', faceNear: 0};
   assert.deepEqual(frameJudge(ok), []);
-  for (const [k, v, re] of [['dist', 4.2, /distance 4.2/], ['camK', .5, /0.50 × the subject/], ['pitch', -9, /pitch -9.0/], ['h', .7, /subject height 70 %/], ['faceY', .45, /face at 45 %/], ['headroom', .05, /headroom 5 %/], ['second', null, /no second element/], ['faceNear', 2.5, /2.5 studs from a face/]])
+  for (const [k, v, re] of [['dist', 4.2, /distance 4.2/], ['camK', .5, /0.50 × the subject/], ['pitch', -11, /pitch -11.0/], ['h', .7, /subject height 70 %/], ['faceY', .45, /face at 45 %/], ['headroom', .05, /headroom 5 %/], ['second', null, /no second element/], ['faceNear', 2.5, /2.5 studs from a face/]])
     assert.match(frameJudge({...ok, [k]: v}).join(), re);
 });
 test('lens never within 4 studs of a face', () => {

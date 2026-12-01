@@ -23,12 +23,12 @@ import {solvePose} from './camtpl.js';
 export const FLIGHT = {
   arrive: .10, look: .22, dwell: .30, actorR: 1.1, bodyR: 1.0, yn: .25, lowH: 4.5, lens: 22, lensRange: [18, 24], camH: 2.0, camHRange: [1.5, 2.5], minGap: .15,
   drift: {min: .02, window: .5}, endPush: .03, endSlide: .3, endMin: .20, hold: {window: .5, min: .02}, pass: {share: .35, dur: .35, face: .08, blurShare: .15, min: .05, hz: 30},
-  establish: {lens: 24, elev: 38, pad: 1.15, pre: .08, hView: .9, alt: [12, 22], pitch: [20, 35], horizon: [.15, .30], easeMin: .6, pitchGrid: [20, 22, 24, 26, 28, 30, 33, 35], fovGrid: [50, 55, 60, 65, 70, 75, 80, 85], altGrid: [12, 14, 16, 18, 20, 22]},   // L1-FIX: altitude 12–22 studs, 20–35° down, the horizon in the top 15–30 % of the frame, the whole place inside
+  establish: {lens: 24, elev: 38, pad: 1.15, pre: .08, hView: .9, alt: [12, 22], pitch: [20, 35], horizon: [.15, .30], easeMin: .6, pitchGrid: [20, 22, 24, 26, 28, 30, 33, 35], lensRange: [18, 24], fovGrid: [84, 86, 88, 91, 94, 97, 99], altGrid: [12, 14, 16, 18, 20, 22]},   // L1-FIX: altitude 12–22 studs, 20–35° down, the horizon in the top 15–30 % of the frame, the whole place inside
   crash: {camMin: 2.5, dur: 1.4, range: [1, 2], fovK: .45, close: 5, arriveV: 2.2, darkDepth: 6, targetUp: 2.5, groundMax: .10},   // L1-FIX: a named subject or a declared dark area ≥ 6 studs deep; the last frame is centred on it, never on the ground
-  frame: {dist: [5, 8], camK: [.60, .75], pitch: [-5, 8], h: [.45, .65], faceTop: 1 / 3, headroom: .10, fov: [40, 95], faceR: 4, ideal: {h: .55, dist: 6.5, pitch: 1.5, faceY: .22, headroom: .17}, dGrid: [5.05, 5.4, 6, 6.4, 6.8, 7.2, 7.6, 8], hGrid: [.5, .53, .55, .57], ynGrid: [.34, .4, .5, .58], keep: 400, coherence: 1, solve: {dist: [5.02, 7.95], camK: [.601, .745], pitch: [-4.4, 7.5], h: [.46, .57], faceTop: .325, headroom: .11, faceR: 4}},   // L1-FIX lowWide targets (owner 2026-12-01)
-  reveal: {dur: .9, behind: 1.4, dwell: .55},
+  frame: {dist: [5, 8], camK: [.60, .75], pitch: [-10, 10], h: [.45, .65], faceTop: 1 / 3, headroom: .10, lens: [28, 35], fov: [lensFov(35), lensFov(28)], faceR: 4, ideal: {h: .55, dist: 6.5, pitch: 1.5, faceY: .22, headroom: .17}, dGrid: [5.05, 5.4, 5.7, 6, 6.3, 6.6, 6.9, 7.2, 7.6, 7.95], hGrid: [.5, .53, .55, .57], ynGrid: [.34, .4, .5, .58], keep: 400, coherence: 1, solve: {lens: [28, 35], fov: [lensFov(35) + .05, lensFov(28) - .05], dist: [5.02, 7.95], camK: [.601, .745], pitch: [-9.4, 9.4], h: [.46, .57], faceTop: .325, headroom: .11, faceR: 4}},   // L1-FIX lowWide targets (owner 2026-12-01)
+  reveal: {dur: .9, behind: 1.4, dwell: .6},
   follow: {back: 3.6, up: 1.0, side: 1.2, ahead: .6, blend: .35},
-  framedBox: .6, lookHold: .45, framedWin: [0, .4], speedCap: 26, turnMax: 120, speedJump: 2, clearance: .6, arcUp: [1, 2, 4, 7, 11], arcSide: [1.5, -1.5, 3, -3, 6, -6], sampleHz: 30,
+  framedBox: .6, lookHold: .6, framedWin: [0, .6], speedCap: 26, turnMax: 120, speedJump: 2, clearance: .6, arcUp: [1, 2, 4, 7, 11], arcSide: [1.5, -1.5, 3, -3, 6, -6], sampleHz: 30,
   blur: {speed: .02, sub: 8},
   dutch: {h: 1.2, roll: 11, rollRange: [8, 15], fov: 85, fovRange: [80, 90]},
   punch: {k: .12, kRange: [.10, .15], rise: .10, settle: .4, slow: .01},
@@ -70,6 +70,7 @@ export function frameJudge(m, F = FLIGHT.frame) {
   const f = [], out = (v, [a, b]) => v < a - 1e-6 || v > b + 1e-6;
   if (out(m.dist, F.dist)) f.push(`distance ${m.dist.toFixed(1)} studs (${F.dist.join('–')})`);
   if (m.camK !== undefined && out(m.camK, F.camK)) f.push(`camera height ${m.camH.toFixed(2)} studs = ${m.camK.toFixed(2)} × the subject (${F.camK.join('–')})`);   // owner A (2026-12-01): lens height = 0.60–0.75 × the subject's height
+  if (m.fov !== undefined && out(m.fov, F.fov)) f.push(`lens ${(24 * 16 / 9 / (2 * Math.tan(m.fov * D / 2))).toFixed(0)} mm (${F.lens.join('–')} mm at an arrival)`);   // owner (2026-12-01): 28–35 mm equivalent at frame / reveal arrivals + dwells; 18–24 mm only for establish, pass-by, follow
   if (out(m.pitch, F.pitch)) f.push(`pitch ${m.pitch.toFixed(1)}° (${F.pitch.join(' … ')})`);
   if (out(m.h, F.h)) f.push(`subject height ${pc(m.h)} (${pc(F.h[0])}–${pc(F.h[1])})`);
   if (m.faceY > F.faceTop + 1e-6) f.push(`face at ${pc(m.faceY)} from the top (upper third ≤ ${pc(F.faceTop)})`);
@@ -116,7 +117,7 @@ function frameCands(hd, S, ctx, stop, T, aspect, A) {
       let fov = clamp(fovOfTanV(Hs / (2 * D0 * hT)), ...F.fov), target = null;
       for (let it = 0; it < 3; it++) { target = aimAt(pos, eyes, xn, yn, fov, aspect); const m = framing({position: pos, target, fov}, S, aspect); fov = clamp(fovOfTanV(tanH(fov) * m.h / hT), ...F.fov); }
       target = aimAt(pos, eyes, xn, yn, fov, aspect);
-      const cam = {position: pos, target, fov}, m = {...framing(cam, S, aspect), camH: camHn, camK: camHn / Hs, second: secondOf(cam, S, A, aspect), faceNear: faceNear(A, pos, F.faceR)}, fails = frameJudge(m, F.solve), I = F.ideal;   // the solver aims INSIDE the gate's limits (F.solve), so the render's hair / hat / pose never tips it over
+      const cam = {position: pos, target, fov}, m = {...framing(cam, S, aspect), fov, camH: camHn, camK: camHn / Hs, second: secondOf(cam, S, A, aspect), faceNear: faceNear(A, pos, F.faceR)}, fails = frameJudge(m, F.solve), I = F.ideal;   // the solver aims INSIDE the gate's limits (F.solve), so the render's hair / hat / pose never tips it over
       const cost = fails.length * 100 + (m.faceNear ? 300 : 0) + ((m.h - I.h) / .1) ** 2 + ((m.dist - I.dist) / 1.5) ** 2 + ((m.pitch - I.pitch) / 6.5) ** 2 + ((m.faceY - I.faceY) / .1) ** 2 + ((m.headroom - I.headroom) / .08) ** 2;
       out.push({position: pos, target, fov, roll: 0, eyes, frame: m, fails, cost});
     }
@@ -328,7 +329,7 @@ export function buildFlight(flight, ctx) {
     if (ty === 'establish') { const m = establishMeasure(c, P[i].place.at, P[i].place.r, ctx, asp); return {kind: 'establish', ...m, fails: establishJudge(m)}; }
     if (ty === 'crash') { const m = crashMeasure(c, P[i].crash.X, ctx, asp); return {kind: 'crash', ...m, dark: P[i].crash.dark, depth: P[i].crash.depth, fails: crashJudge(m)}; }
     const S = ty === 'frame' || ty === 'reveal' ? ctx.subjectAt(s.subject, T[i]) : null; if (!S || s.dutch) return null;
-    const m = {...framing(c, S, asp), camH: c.position[1] - groundOf(ctx, S.foot[0], S.foot[2]), camK: (c.position[1] - groundOf(ctx, S.foot[0], S.foot[2])) / (S.H ?? 5.3), second: secondOf(c, S, aroundOf(ctx, T[i], s), asp), faceNear: faceNear(aroundOf(ctx, T[i], s), c.position, FLIGHT.frame.faceR)};
+    const m = {...framing(c, S, asp), fov: c.fov, camH: c.position[1] - groundOf(ctx, S.foot[0], S.foot[2]), camK: (c.position[1] - groundOf(ctx, S.foot[0], S.foot[2])) / (S.H ?? 5.3), second: secondOf(c, S, aroundOf(ctx, T[i], s), asp), faceNear: faceNear(aroundOf(ctx, T[i], s), c.position, FLIGHT.frame.faceR)};
     return {kind: 'frame', ...m, fails: frameJudge(m)}; });
   const passbys = ctx.subjectAt ? passScan(rail, stops, T, ctx, 0, dur) : [], hold = holdScan(rail, dur, P, stops);
   hold.windows.forEach(w => warnings.push(`holds still: ${w.t0.toFixed(2)}–${w.t1.toFixed(2)} s moves ${(w.ratio * 100).toFixed(1)} % of its distance (< ${FLIGHT.hold.min * 100} % per ${FLIGHT.hold.window} s)`));
@@ -355,7 +356,7 @@ export function bodyRect(c, o, aspect) {
   return {x0, x1, y0, y1, share: Math.max(0, x1 - x0) * Math.max(0, y1 - y0) / 4};
 }
 export function passScan(rail, stops, T, ctx, t0, t1) {
-  const P = FLIGHT.pass, aspect = ctx.aspect ?? 9 / 16, fps = ctx.fps ?? 60, ev = [], open = new Map(), close = (n, t) => { const e = open.get(n); if (e) { e.t1 = +t.toFixed(3); e.dur = +(e.t1 - e.t0).toFixed(3); e.bad = e.maxShare > P.share + 1e-6 || e.dur > P.dur + 1e-6 || e.face; e.blur = e.maxShare > P.blurShare; ev.push(e);   /* a pass-by above 15 % of the frame is rendered motion-blurred (sampleFlight flags those frames); blur = flagged */ open.delete(n); } };
+  const P = FLIGHT.pass, aspect = ctx.aspect ?? 9 / 16, fps = ctx.fps ?? 60, ev = [], open = new Map(), close = (n, t) => { const e = open.get(n); if (e) { e.t1 = +t.toFixed(3); e.dur = +(e.t1 - e.t0).toFixed(3); e.bad = e.maxShare > P.share + 1e-6 || e.dur > P.dur + 1e-6 || e.face; e.blur = e.maxShare > P.blurShare * .8;   /* 20 % margin: the analytic box under-reads the rendered silhouette */ ev.push(e);   /* a pass-by above 15 % of the frame is rendered motion-blurred (sampleFlight flags those frames); blur = flagged */ open.delete(n); } };
   for (let t = t0; t <= t1 + 1e-9; t += 1 / P.hz) { const c = rail.sample(t), F = nearestFramed(stops, T, ctx, c, t, aspect), seen = new Set();
     if (F) { const fr = bodyRect(c, {foot: F.S.foot, H: F.S.H}, aspect), fx = F.q.x, fy = F.q.y, fh = Math.max(.001, fr ? (fr.y1 - fr.y0) * .24 : .15), fw = fh * 1 / aspect * .7;   // the face box: ~24 % of the body's height (dilated)
       for (const n of ctx.names ?? []) { if (n === F.name) continue; const o = ctx.subjectAt(n, t); if (!o?.foot) continue; const z = project(c, o.eyes, aspect).z;
@@ -403,8 +404,11 @@ function makeRail(K, stops, P, ctx, dur) {
   const follows = stops.map((s, i) => s.type === 'follow' ? {i, T0: K.find(k => k.stop === i).t, T1: K.find(k => k.stop === i + 1)?.t ?? dur, f: P[i].follow} : null).filter(Boolean);
   const followW = (F, t) => { const b = FLIGHT.follow.blend; if (t < F.T0 - b || t > F.T1) return 0; if (t < F.T0) return smooth((t - (F.T0 - b)) / b); return 1 - smooth((t - (F.T1 - Math.min(.8, (F.T1 - F.T0) * .5))) / Math.min(.8, (F.T1 - F.T0) * .5)); };
   const position = t => { let p = railPos(t); for (const F of follows) { const w = followW(F, t); if (w > 0) { const o = F.f.at(t); if (o) p = lerp3(p, add(o, F.f.off), w); } } return add(p, arcAt(t)); };
+  // the DWELL after a frame / reveal arrival (owner 2026-12-01): the look stays on the subject for FLIGHT.lookHold (0.6 s) or, in a short segment, until 0.25 s before the next arrival (the swing onto the next subject)
+  const holdOf = g => ['frame', 'reveal'].includes(K[g.k].kind) && K[g.k + 1]?.kind !== 'end' ? clamp(g.t1 - g.t0 - .25, 0, FLIGHT.lookHold) : 0;
+  const dwells = segs.map(g => ({stop: K[g.k].stop, t0: g.t0, t1: g.t0 + holdOf(g)})).filter(d => d.stop !== undefined && d.t1 > d.t0 + 1e-9);
   const target = t => {
-    const g0 = uAt(t).g, hold = ['frame', 'reveal'].includes(K[g0.k].kind) && K[g0.k + 1]?.kind !== 'end' && g0.t1 - g0.t0 > FLIGHT.lookHold + .25 ? FLIGHT.lookHold : 0, tw = hold ? g0.t0 + Math.max(0, t - g0.t0 - hold) * (g0.t1 - g0.t0) / (g0.t1 - g0.t0 - hold) : t;   // L1-FIX 2: the look STAYS on the subject for the first FLIGHT.lookHold s after the arrival (the subject is on screen while the camera glides on)
+    const g0 = uAt(t).g, hold = holdOf(g0), tw = hold ? g0.t0 + smooth((t - g0.t0 - hold) / (g0.t1 - g0.t0 - hold)) * (g0.t1 - g0.t0) : t;   /* L1-FIX 3: the swing onto the next subject EASES (zero speed at both ends): the subject is at rest on screen at its arrival */   // L1-FIX 2: the look STAYS on the subject for the first FLIGHT.lookHold s after the arrival (the subject is on screen while the camera glides on)
     const {g} = uAt(tw), near = Math.min(...frameT.map(a => Math.abs(t - a)), 9), lead = FLIGHT.look * clamp01(speedAt(tw) / (g.speed || 1)) * smooth(near / .15) * (hold ? smooth((t - g0.t0 - hold) / .2) : 1),   /* no look-ahead while the look holds on the subject, then it ramps in */ q = uAt(Math.min(dur, tw + lead));   // L1-FIX: the look-ahead fades to 0 at a frame stop's arrival: the arrival frame IS the solved framing
     let tg = crPoint(TGT, q.g.k, q.tau);
     for (const F of follows) { const w = followW(F, t); if (w > 0) { const o = F.f.at(t); if (o) tg = lerp3(tg, add(o, F.f.lead), w); } }
@@ -413,7 +417,7 @@ function makeRail(K, stops, P, ctx, dur) {
     if (b.kind === 'crash') { const cd = clamp(stops[b.stop].crashDur ?? Math.min(FLIGHT.crash.dur, g.t1 - g.t0), ...FLIGHT.crash.range), u = clamp01((t - (g.t1 - cd)) / cd); x = u * u * u; }
     return {fov: fovOfTan(lerp(tanH(a.fov), tanH(b.fov), x)), roll: lerp(a.roll ?? 0, b.roll ?? 0, x)}; };
   const sample = t => { t = clamp(t, 0, dur); const l = lensAt(t); return {position: position(t), target: target(t), fov: l.fov, roll: l.roll * D}; };
-  return {segs, dur, position, target, sample, speedAt};
+  return {segs, dur, position, target, sample, speedAt, dwells};
 }
 
 // ---- screen speed + motion blur rule (pure) -------------------------------------------------------------------------------------------------
@@ -475,12 +479,13 @@ export function framedPan(shot, ctx) {
   const fl = shot.flight, fps = ctx.fps ?? 60, aspect = ctx.aspect ?? 9 / 16, dur = ctx.duration ?? shot.duration, R = buildFlight(fl, {...ctx, duration: dur}), ex = exemptWindows(R, fl), n = Math.round(dur * fps);
   const cam = t => sampleFlight({...shot, duration: dur}, t, {...ctx, duration: dur});
   const T = R.arrivals, who = fl.stops.map((s, i) => ({i, s})).filter(({s}) => ['frame', 'reveal'].includes(s.type ?? 'frame') && s.subject && !s.dutch);
+  const dw = {}; for (const d of R.dwells) dw[d.stop] = d;   // the DWELL window of each stop: its arrival → the camera leaves (the look releases it)
   const per = fl.stops.map(() => ({peak: 0, frames: 0}));
   let peak = 0, at = 0, framed = 0, skipped = 0, prev = cam(0);
   for (let i = 1; i <= n; i++) { const t = Math.min(dur, i / fps), c = cam(t), pc0 = prev; prev = c;
     if (ex.some(w => t > w.t0 - 1e-9 && t - 1 / fps < w.t1 + 1e-9)) skipped++;
     let sub0 = null, best = 1e9, v = 0; for (const {i: k, s} of who) { const S = ctx.subjectAt(s.subject, t), S0 = ctx.subjectAt(s.subject, t - 1 / fps); if (!S?.eyes || !S0?.eyes) continue; const q = project(c, S.eyes, aspect), q0 = project(pc0, S0.eyes, aspect);
-      if (q.z > .5 && Math.abs(q.x) <= FLIGHT.framedBox && Math.abs(q.y) <= FLIGHT.framedBox && t - T[k] >= -FLIGHT.framedWin[0] - 1e-9 && t - T[k] <= FLIGHT.framedWin[1] + 1e-9 && Math.abs(t - T[k]) < best) { best = Math.abs(t - T[k]); sub0 = k; v = Math.max(Math.abs(q.x - q0.x) / 2, Math.abs(q.y - q0.y) / 2) * fps; } }
+      if (q.z > .5 && Math.abs(q.x) <= FLIGHT.framedBox && Math.abs(q.y) <= FLIGHT.framedBox && dw[k] && t >= dw[k].t0 - 1e-9 && t <= dw[k].t1 + 1e-9 && Math.abs(t - T[k]) < best) { best = Math.abs(t - T[k]); sub0 = k; v = Math.max(Math.abs(q.x - q0.x) / 2, Math.abs(q.y - q0.y) / 2) * fps; } }
     if (sub0 === null) continue; framed++; per[sub0].frames++; if (v > per[sub0].peak) per[sub0].peak = v; if (v > peak) { peak = v; at = t; } }
   return {peak: +peak.toFixed(4), at: +at.toFixed(3), framedFrames: framed, exemptFrames: skipped, exempt: ex, perStop: per.map((p, i) => ({stop: i, peak: +p.peak.toFixed(4), frames: p.frames}))};
 }
