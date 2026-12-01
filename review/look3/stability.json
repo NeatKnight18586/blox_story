@@ -6,10 +6,10 @@
  "limit": 0.3,
  "views": 31,
  "worst": {
-  "view": "@ka_cliffLookout",
+  "view": "@ka_beach",
   "frame": null,
-  "pct": 0.03,
-  "raw": 0.139
+  "pct": 0.13,
+  "raw": 0.699
  },
  "failing": [],
  "errors": [],
@@ -18,188 +18,188 @@
   {
    "view": "@ka_stoneHead",
    "frame": null,
-   "pct": 0.001,
-   "raw": 0.03
+   "pct": 0.002,
+   "raw": 0.186
   },
   {
    "view": "@ka_forestTrail",
    "frame": null,
-   "pct": 0.002,
-   "raw": 0.031
+   "pct": 0.009,
+   "raw": 0.471
   },
   {
    "view": "@ka_ropeBridge",
    "frame": null,
-   "pct": 0,
-   "raw": 0.001
+   "pct": 0.028,
+   "raw": 0.656
   },
   {
    "view": "@ka_cliffLookout",
    "frame": null,
-   "pct": 0.03,
-   "raw": 0.139
+   "pct": 0.055,
+   "raw": 0.849
   },
   {
    "view": "@ka_campsite",
    "frame": null,
-   "pct": 0.006,
-   "raw": 0.082
+   "pct": 0.015,
+   "raw": 0.459
   },
   {
    "view": "@ka_caveMouth",
    "frame": null,
-   "pct": 0.001,
-   "raw": 0.03
+   "pct": 0.005,
+   "raw": 0.183
   },
   {
    "view": "@ka_plazaSouth",
    "frame": null,
    "pct": 0,
-   "raw": 0.002
+   "raw": 0.195
   },
   {
    "view": "@ka_plazaNorth",
    "frame": null,
-   "pct": 0.001,
-   "raw": 0.049
+   "pct": 0.025,
+   "raw": 0.47
   },
   {
    "view": "@ka_bayNorth",
    "frame": null,
-   "pct": 0,
-   "raw": 0.007
+   "pct": 0.008,
+   "raw": 0.22
   },
   {
    "view": "@ka_stairBottom",
    "frame": null,
-   "pct": 0.001,
-   "raw": 0.016
+   "pct": 0.007,
+   "raw": 0.251
   },
   {
    "view": "@ka_boardwalk",
    "frame": null,
-   "pct": 0,
-   "raw": 0.012
+   "pct": 0.011,
+   "raw": 0.343
   },
   {
    "view": "@ka_suburbStreet",
    "frame": null,
-   "pct": 0.001,
-   "raw": 0.017
+   "pct": 0.021,
+   "raw": 0.384
   },
   {
    "view": "@ka_schoolYard",
    "frame": null,
-   "pct": 0.008,
-   "raw": 0.072
+   "pct": 0.025,
+   "raw": 0.229
   },
   {
    "view": "@ka_mainSt",
    "frame": null,
-   "pct": 0,
-   "raw": 0.037
+   "pct": 0.021,
+   "raw": 0.412
   },
   {
    "view": "@ka_plazaWide",
    "frame": null,
-   "pct": 0.001,
-   "raw": 0.028
+   "pct": 0.009,
+   "raw": 0.247
   },
   {
    "view": "@ka_hallBalcony",
    "frame": null,
-   "pct": 0.005,
-   "raw": 0.062
+   "pct": 0.027,
+   "raw": 0.493
   },
   {
    "view": "@ka_acrossBay",
    "frame": null,
    "pct": 0,
-   "raw": 0.002
+   "raw": 0.024
   },
   {
    "view": "@ka_schoolFront",
    "frame": null,
-   "pct": 0,
-   "raw": 0.02
+   "pct": 0.006,
+   "raw": 0.198
   },
   {
    "view": "@ka_heroHouse",
    "frame": null,
-   "pct": 0.003,
-   "raw": 0.031
+   "pct": 0.032,
+   "raw": 0.481
   },
   {
    "view": "@ka_upsideDown",
    "frame": null,
-   "pct": 0.005,
-   "raw": 0.061
+   "pct": 0.017,
+   "raw": 0.301
   },
   {
    "view": "@ka_harborDock",
    "frame": null,
-   "pct": 0,
-   "raw": 0.01
+   "pct": 0.124,
+   "raw": 0.679
   },
   {
    "view": "@ka_beach",
    "frame": null,
-   "pct": 0.003,
-   "raw": 0.079
+   "pct": 0.13,
+   "raw": 0.699
   },
   {
    "view": "@ka_diner",
    "frame": null,
-   "pct": 0.003,
-   "raw": 0.047
+   "pct": 0.006,
+   "raw": 0.137
   },
   {
    "view": "@ka_duckClose",
    "frame": null,
-   "pct": 0.001,
-   "raw": 0.044
+   "pct": 0.003,
+   "raw": 0.118
   },
   {
    "view": "@ka_hillsLookout",
    "frame": null,
-   "pct": 0.002,
-   "raw": 0.025
+   "pct": 0.018,
+   "raw": 0.162
   },
   {
    "view": "CAMP:first",
    "frame": 0,
-   "pct": 0.004,
-   "raw": 0.057
+   "pct": 0.003,
+   "raw": 0.296
   },
   {
    "view": "CAMP:mid",
    "frame": 216,
-   "pct": 0.007,
-   "raw": 0.081
+   "pct": 0.012,
+   "raw": 0.69
   },
   {
    "view": "CAMP:last",
    "frame": 431,
-   "pct": 0,
-   "raw": 0
+   "pct": 0.003,
+   "raw": 0.385
   },
   {
    "view": "CAVE:first",
    "frame": 432,
    "pct": 0.001,
-   "raw": 0.006
+   "raw": 0.124
   },
   {
    "view": "CAVE:mid",
    "frame": 666,
-   "pct": 0,
-   "raw": 0.066
+   "pct": 0.002,
+   "raw": 0.718
   },
   {
    "view": "CAVE:last",
    "frame": 899,
-   "pct": 0.011,
-   "raw": 0.162
+   "pct": 0.008,
+   "raw": 0.673
   }
  ]
 }

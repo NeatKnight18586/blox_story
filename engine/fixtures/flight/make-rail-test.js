@@ -42,7 +42,9 @@ const shots = [
 const words = [...shots.flatMap(sh => sh.flight.stops.map(st => ({w: st.word, start: +(sh.at + st.t).toFixed(3), end: +(sh.at + st.t + .35).toFixed(3)}))), {w: 'then', start: CUT, end: CUT + .3}].sort((a, b) => a.start - b.start);   // 'then': the cut lands on a word
 writeFileSync(new URL('./rail-test-cues.json', import.meta.url), JSON.stringify({note: 'nominal words for the gates (no voice)', duration: END - .5, lines: [{line: 1, text: words.map(w => w.w).join(' '), words}]}, null, 1) + '\n');
 for (const sh of shots) sh.arrivals = sh.flight.stops.map(st => +Math.max(0, st.t - .1).toFixed(3));   // plancheck6: each arrival is a novelty event
-const spec = {slug: '_railtest', cues: 'engine/fixtures/flight/rail-test-cues.json', moods: true, fps: 60, format: 8, world: 'parts/city/world.js', look4: 'cityDay2', location: 'city', rig: 'r6', faceStyle: 'v6', acting: 6, labels: false, hero: 'c1', end: END,
+const spec = {slug: '_railtest', cues: 'engine/fixtures/flight/rail-test-cues.json', fps: 60, format: 8, world: 'parts/city/world.js', look4: 'cityDay2', location: 'city', rig: 'r6', faceStyle: 'v6', acting: 6, labels: false, hero: 'c1', end: END,
   note: 'CAMERA V2 flight rail test (engine/fixtures/flight/make-rail-test.js). No story: placeholder troupe, nominal words (stop.word) at stop.t.', cast, props: [stick], shots};
 writeFileSync(new URL('./rail-test.json', import.meta.url), JSON.stringify(spec, null, 1) + '\n');
+// the plan / pace gate copy: identical except `moods: true` (plancheck6 runs only on mood specs; mood light blacks out the city world, so the render spec has none)
+writeFileSync(new URL('./rail-test-gates.json', import.meta.url), JSON.stringify({...spec, moods: true}, null, 1) + '\n');
 console.log('wrote engine/fixtures/flight/rail-test.json', shots.length, 'shots', END, 's');

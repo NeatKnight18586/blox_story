@@ -1,7 +1,6 @@
 {
  "slug": "_railtest",
  "cues": "engine/fixtures/flight/rail-test-cues.json",
- "moods": true,
  "fps": 60,
  "format": 8,
  "world": "parts/city/world.js",
