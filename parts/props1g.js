@@ -140,5 +140,17 @@ export function cheeseburger() {
   for (let i = 0; i < 16; i++) { const a = i * 2.4, r = .15 + .45 * ((i * 7) % 6) / 6, yy = y + .5 * Math.sqrt(Math.max(0, 1 - (r / .76) ** 2)); g.add(mesh(new T.SphereGeometry(.045, 6, 4), mat('#fff6dc'), [Math.cos(a) * r, yy, Math.sin(a) * r], [0, a, 0], [1.6, .7, 1])); }
   g.userData.size = {w: 1.84, h: y + .5}; return g;
 }
-export const PROPS1G = {burger, plate, flashlight, mailBurst, spaghetti, plush, bellRope, donut, wateringCan, juiceCup, leaf, mouse, cheeseburger};
+// camera v2 (format 8 test): a thrown stick. p.throw {to: [dx, dy, dz] landing offset from the prop's pos, apex (studs above the straight line), dur (s), spins}.
+// stickPath(u, p) (pure): offset from the prop's pos u s after animAt (held still before, lying at `to` after) + spin (rad); the flight rail follows the same path.
+export function stickPath(u, p = {}) { const th = p.throw ?? {to: [0, 0, -10], apex: 3, dur: 1}, x = Math.max(0, Math.min(1, (u ?? 0) / th.dur));
+  return {off: [th.to[0] * x, th.to[1] * x + 4 * (th.apex ?? 3) * x * (1 - x), th.to[2] * x], spin: (th.spins ?? 2.5) * 2 * Math.PI * x}; }
+export function stick(o = {}) {
+  const g = new T.Group(), body = new T.Group(); g.add(body); const bark = mat('#8a5a2b', {roughness: .8}), L = o.length ?? 1.8;
+  body.add(mesh(new T.CylinderGeometry(.07, .09, L, 8), bark, [0, 0, 0], [0, 0, Math.PI / 2])); body.add(mesh(new T.CylinderGeometry(.04, .05, .5, 6), bark, [.35, .16, 0], [0, 0, Math.PI / 2 - .7]));
+  body.add(mesh(new T.SphereGeometry(.12, 8, 6), mat('#4fbf3a'), [.57, .33, 0], [0, 0, 0], [1, .6, 1]));   // a leaf tuft: readable at phone size
+  g.userData.pathAt = (u, p) => stickPath(u, p).off;
+  g.userData.anim = (u, p) => { const s = stickPath(u, p), k = g.scale.x || 1; body.position.set(...s.off.map(v => v / k));   /* the path is in world studs: the prop's scale must not stretch it */ body.rotation.set(0, Math.atan2(-(p.throw?.to?.[0] ?? 0), -(p.throw?.to?.[2] ?? -1)), s.spin); };
+  return g;
+}
+export const PROPS1G = {burger, plate, flashlight, mailBurst, spaghetti, plush, bellRope, donut, wateringCan, juiceCup, leaf, mouse, cheeseburger, stick};
 export const tris = o => { let n = 0; o.traverse(m => { if (m.isMesh) { const g = m.geometry, k = (g.index ? g.index.count : g.attributes.position.count) / 3; n += k * (m.isInstancedMesh ? m.count : 1); } }); return n; };

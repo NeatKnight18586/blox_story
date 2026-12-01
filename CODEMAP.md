@@ -68,6 +68,10 @@ engine/fixtures/fearbell/gate1g-react.json — Phase 1G gate: one reaction frame
 engine/fixtures/fearbell/seek-dome.json — fearbell ENGINE fix A1 seek test: addon-dome (roll, shrink to Lulu's palm, inside view with rim lights) as format 7 (seek-safe haze). npm ru
 engine/fixtures/fix3b/demo-tb.json — tuft P3B demo2 piece: TITAN on the ground before the mountain at night, low 3/4 on the chained forelegs: roar → break (chains snap, links fa
 engine/fixtures/fix3b/titan-hero.json — tuft P3B TITAN hero fixture: titanCave night ground in front of the mountain, TITAN idle / roar, low ¾ camera (lit night ¾ hero render).
+engine/fixtures/flight/_smoke.json — (no header)
+engine/fixtures/flight/make-rail-test.js — writes engine/fixtures/flight/rail-test.json: the format 8 FLIGHT RAIL test scene (no story, troupe
+engine/fixtures/flight/rail-test-cues.json — nominal words for the gates (no voice)
+engine/fixtures/flight/rail-test.json — CAMERA V2 flight rail test (engine/fixtures/flight/make-rail-test.js). No story: placeholder troupe, nominal words (stop.word) at stop.t.
 engine/fixtures/kit1/demo.json — Kit 1 demo: HDRI backdrop (venice_sunset), lowWide -> scaleReveal -> povScope, 60 fps, realism street via parts/location.js. No captions, no
 engine/fixtures/kit1/world.js — Kit 1 demo world: the Phase R realism street (street-procedural.json) built by parts/location.js.
 engine/fixtures/looktest/egg-new.json — A4 look test: egg base town at night
@@ -127,6 +131,7 @@ engine/fixtures/village/moon-heroes.json — tuft P3 night readability fixture: 
 engine/fixtures/village/titanCave-night.json — tuft P3 village look-dev fixture (scripts/v2/village-fixtures.js): titanCave, night; one 1 s static shot per location view.
 engine/fixtures/village/villageStreet-day.json — tuft P3 village look-dev fixture (scripts/v2/village-fixtures.js): villageStreet, day; one 1 s static shot per location view.
 engine/fixtures/village/villageStreet-night.json — tuft P3 village look-dev fixture (scripts/v2/village-fixtures.js): villageStreet, night; one 1 s static shot per location view.
+engine/flight.js — CAMERA V2 "FLIGHT RAIL" (format 8, opt-in shot `flight`). Pure: no three, no DOM, no clock, no Math.random.
 engine/fpsframes.js — Kit 1: frame-counted timings are authored at 24 fps and stay time-based at high frame rates (pure).
 engine/governor-stage.js — plain studio set for THE GOVERNOR's review sheet (scripts/v2/governor-sheet.js; Phase 1F).
 engine/hairgate.js — page for scripts/v2/hair-gates.js (Amendment A5 §A5). Flat-colour orthographic renders of one head
@@ -397,6 +402,7 @@ scripts/v2/pose-gates.js — format v5 snappy poses: measured distinctness (geom
 scripts/v2/preflight.js — npm run v2:preflight — re-checks the environment facts in docs/V2_BRIEF.md §3 (~10 s) and prints one JSON object.
 scripts/v2/probe-cams.js — node scripts/v2/probe-cams.js --spec <episode.json> --in probes.json : for each {n, cam?: {position, target, fov}} renders frame n
 scripts/v2/r6-sheet.js — R6 rig key-pose sheet → review/r6/verbs.png (≤ 1600 px) + verbs-390.png (390 px phone width): the 24 acting6 verbs at their KEY on HERO, LIT
+scripts/v2/railreport.js — CAMERA V2 flight rail report for a format 8 spec (engine/flight.js through engine/episode.js, the real scene's
 scripts/v2/read.js — npm run v2:read -- --story <slug> [--spec <episode.json>] [--out <json>]   (owner readability checks, egg preview pass 2)
 scripts/v2/realism.js — Phase R spike measure: for each location (street-procedural, street-cc0) renders the 3 test shots,
 scripts/v2/render.js — render an episode's frames (docs/V2_BRIEF.md §5.4).

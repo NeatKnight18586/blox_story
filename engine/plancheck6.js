@@ -16,7 +16,7 @@ export function actionTime(a, shot, words, fps) {
   return shot.start / fps;
 }
 const STILL = ['static-drift', 'static', 'topDown'];
-// Novelty events (s): cut · move (a camera move starts or changes) · punch (punch-in, snap, crashZoom) · expr · verb · effect.
+// Novelty events (s): cut · move (a camera move starts or changes) · arrive (format 8: a flight reaches its next stop) · punch (punch-in, snap, crashZoom) · expr · verb · effect.
 export function noveltyEvents({shots, cues, spec = {}, fps}) {
   const words = cueWords(cues), ev = [];
   shots.forEach((s, i) => {
@@ -24,6 +24,8 @@ export function noveltyEvents({shots, cues, spec = {}, fps}) {
     if (i > 0) add(t0, 'cut');
     if (s.move && !STILL.includes(s.move)) add(t0, 'move');
     for (const t of s.camEvents ?? []) add(t0 + t, 'move');
+    for (const t of s.arrivals ?? []) add(t0 + t, 'arrive');
+    for (const t of s.flight?.punch ?? []) add(t0 + t, 'punch');   // format 8: flight FOV punches (engine/flight.js applies them only inside a slow drift; railreport lists which fired)   // format 8 flight rail: the camera ARRIVING at a new stop is a novelty event (shot-local s)
     if (s.move === 'crashZoom') add(t0, 'punch');
     if (s.move === 'snap') add(t0 + (s.snapAt ?? 0), 'punch');
     for (const t of s.punch ?? []) add(t0 + t, 'punch');

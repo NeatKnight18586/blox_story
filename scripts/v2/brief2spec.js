@@ -31,7 +31,7 @@ export const SIZES6 = ['wide', 'medium', 'close', 'insert', 'ecu'], EFFECTS6 = [
 const FACE_ALIAS = {awe_small: 'o_small'};
 const SLOT_SCALE = {LITTLE: .62, LEAD: .82, SECOND: .82, RIVAL: .95};   // E2: partner scale picks the carry (cast/troupe6.json)   // Brief vocabulary → faces6 name (the small round-mouth wonder face)
 const PROP_H = {streetLamp: 5.2, crate: 1.2, porch: 3.5, shack: 5, deadTree: 6, birdhouse: 1.5, powerLine: 9};   // library prop heights (insert camera fit)
-export const FLAG_KEYS = ['format', 'season', 'acting', 'rig', 'twos', 'post', 'camera', 'grade', 'faceLife', 'beastPlace', 'lengthVariant'];   // 4C-2: beastPlace (beasts honour later place: marks)   // SPEC FLAGS keys (+ `night look <name>`)
+export const FLAG_KEYS = ['format', 'season', 'acting', 'rig', 'twos', 'post', 'camera', 'grade', 'faceLife', 'beastPlace', 'lengthVariant', 'fps'];   // camera v2: `fps: 60` (format 8 defaults to it)   // 4C-2: beastPlace (beasts honour later place: marks)   // SPEC FLAGS keys (+ `night look <name>`)
 export const P2B = ['spider', 'toaster', 'spaghettiPlates', 'giantCage', 'chains', 'lanternSea'];   // engine/powersrt.js props2b kinds
 const P2B_H = {spider: .25, toaster: 1, spaghettiPlates: .5, chains: 6, dinnerTable: 3.4};   // insert camera fit heights (giantCage / lanternSea / locations use the location view)
 const NIGHTS = ['night', 'nightBright', 'storm', 'fireNight', 'moonlit'], LOOKS_IN = [...LOOKS, 'moonlit', 'dusk', 'dawn'];
@@ -93,6 +93,42 @@ function camera(shot, {size, move, mood, fov, pos, subjects, stand, ecu, aim, ai
     default: out.follow = subjects[0]; out.heading = 20; out.distance = d; out.height = 3;   // gamecam / scaleReveal / …: the move's own defaults
   }
   return out;
+}
+
+// format 8 (CAMERA V2 flight rail, opt-in SPEC FLAGS `format: 8`): consecutive rows in the same place and time become ONE flight shot (row = stop,
+// engine/flight.js); the first stop of a new place is an `establish`; a place / time change is a hard cut, or a 0.2 s whip-in when that row's notes
+// say `whip`; `cut` forces a cut. Row notes may name the stop type (`establish`, `follow`, `reveal`, `crash`, `dutch` = lowDutch); move crashZoom →
+// crash, track → follow; tpl from `tpl:` or the size. Stop t = the row's first *emphasis* word (else its first word), flight-local s. Pure.
+export const TPL_OF_SIZE = {wide: 'wide', medium: 'ms', close: 'mcu', insert: 'insert', ecu: 'ecu'}, WHIP_IN = .2;
+export function flightGroups(shots, rows, emphasis = []) {
+  const tok = r => (r?.notes ?? '').split(/[;,·]/).map(x => x.trim()).filter(Boolean), placeOf = sh => `${sh.loc ?? ''}|${sh.cityAnchor ?? ''}`, timeOf = sh => sh.look ?? 'day';
+  const out = [], idOf = {}; let cur = null;
+  shots.forEach((sh, i) => {
+    const r = rows.find(x => `S${String(x['#']).padStart(2, '0')}` === sh.id) ?? rows[i], tk = tok(r), prev = shots[i - 1];
+    const newPlace = !prev || placeOf(prev) !== placeOf(sh), newTime = !!prev && timeOf(prev) !== timeOf(sh), cut = !cur || newPlace || newTime || tk.includes('cut');
+    if (cut) { const whip = !!cur && tk.includes('whip') && (newPlace || newTime), at = whip ? +Math.max(cur.at + .3, sh.at - WHIP_IN).toFixed(3) : sh.at;
+      cur = {id: sh.id, at, move: 'flight', mood: sh.mood, size: sh.size, loc: sh.loc, ...(sh.look ? {look: sh.look} : {}), ...(sh.cityAnchor !== undefined ? {cityAnchor: sh.cityAnchor} : {}), subject: sh.subject, see: [], rows: [], cue: [...sh.cue], vo: '', flight: {stops: [], ...(whip ? {whipIn: +(sh.at - at).toFixed(3)} : {})}};
+      if (sh.openHit) cur.openHit = true; out.push(cur); }
+    const off = +(sh.at - cur.at).toFixed(3), em = emphasis.find(e => e.shot === sh.id), t = +Math.max(cur.flight.stops.length ? 0 : .1, (em ? em.t : sh.at) - cur.at).toFixed(3);
+    const type = tk.find(x => ['establish', 'follow', 'reveal', 'crash'].includes(x)) ?? (sh.move === 'crashZoom' ? 'crash' : sh.move === 'track' ? 'follow' : cut && newPlace ? 'establish' : 'frame');
+    const subj = sh.subject ?? (sh.prop ? String(sh.prop).replace(/^prop2?b?_/, '') : null), stop = {type, t, word: em?.word ?? (sh.vo ?? '').split(/\s+/)[0] ?? null, row: r?.['#'] ?? null};
+    if (type === 'establish') stop.place = {at: sh.from?.target ?? [0, 0, 0], r: 14}; else stop.subject = subj;
+    if (type === 'frame' || type === 'reveal') stop.tpl = sh.tpl?.kind ?? sh.tplKind ?? TPL_OF_SIZE[sh.ecu ? 'ecu' : sh.size] ?? 'ms';
+    if (type === 'crash') stop.point = sh.from?.target ?? null;
+    if (tk.includes('dutch')) stop.dutch = {};
+    if (type === 'reveal') { const g = tk.map(x => /^reveal\s*:\s*(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)$/.exec(x)).find(Boolean); if (g) stop.fg = [+g[1], +g[2], +g[3]]; }
+    cur.flight.stops.push(stop); cur.rows.push(sh.id); cur.cue[1] = sh.cue[1]; cur.vo = (cur.vo + ' ' + (sh.vo ?? '')).trim();
+    for (const x of sh.see ?? []) if (!cur.see.includes(x)) cur.see.push(x);
+    for (const a of sh.actions ?? []) (cur.actions ??= []).push(typeof a.at === 'number' ? {...a, at: +(a.at + off).toFixed(3)} : a);
+    if (sh.impact !== undefined) { (cur.impacts ??= []).push(+(sh.impact + off).toFixed(3)); cur.impact = cur.impacts[0]; }
+    if (sh.freeze && !cur.freeze) cur.freeze = [+(sh.freeze[0] + off).toFixed(3), sh.freeze[1]];
+    for (const p of sh.punch ?? []) (cur.flight.punch ??= []).push(+(p + off).toFixed(3));
+    for (const k of ['twist', 'gag', 'loopOpen', 'loopClose', 'cross']) if (sh[k] !== undefined && cur[k] === undefined) cur[k] = sh[k];
+    if (sh.mood === 'payoff') cur.mood = 'payoff';
+    idOf[sh.id] = cur.id;
+  });
+  for (const f of out) f.arrivals = f.flight.stops.map(s => +Math.max(0, s.t - .1).toFixed(3));   // plancheck6: each arrival is a novelty event
+  return {shots: out, idOf};
 }
 
 const look4Of = (name, e, flags = {}) => NIGHTS.includes(name) ? (flags.nightLook ?? 'moonlit') : name === 'dusk' || name === 'goldenHour' ? (e.lookMap?.dusk ?? 'dusk') : name === 'dawn' ? 'dawn' : (e.lookMap?.day ?? 'comedy');
@@ -324,6 +360,7 @@ export function briefToSpec(brief, cues, lib, {slug, root = '.'} = {}) {
     for (const e of emphasis6) if (e.row === r['#']) e.shot = sh.id;
     shots.push(sh);
   });
+  if ((+(flags.format ?? 6)) >= 8) { const fg = flightGroups(shots, rows, emphasis6); shots.splice(0, shots.length, ...fg.shots); for (const e of emphasis6) if (e.shot) e.shot = fg.idOf[e.shot] ?? e.shot; }   // format 8: flights
   for (const sh of shots) locFirstLook[sh.loc] ??= VIL ? sh.look : null;
   for (const c of cageRows.filter(c => c.key === 'cage')) ensure2b('giantCage', c.loc, c.from - .05, Math.max(...cageRows.filter(q => q.key === 'chains').map(q => q.until), c.until) + .1);
   for (const c of cageRows.filter(c => c.key === 'chains')) ensure2b('chains', c.loc, c.from - .05, c.until + .05);
@@ -331,7 +368,7 @@ export function briefToSpec(brief, cues, lib, {slug, root = '.'} = {}) {
   if (variant !== undefined && !['short', 'long'].includes(variant)) errors.push(`SPEC FLAGS: lengthVariant: ${variant} (short | long)`);
   const end = +(cues.duration + (fmt >= 7 ? .5 : .85)).toFixed(3);
   const used = [...new Set(shots.map(x => x.loc).filter(Boolean))];
-  const spec = {slug, fps: 30, format: 6, ...(fmt >= 7 ? {lengthVariant: variant ?? 'short', captionStyle: 'pop-shorts-v7'} : {}), moods: true, body: 'v6', faceStyle: 'v6', acting: 6, labels: false, hero: 'hero', world: worldMod, look: 'day', cues: `stories/${slug}/cues.json`, end,
+  const spec = {slug, fps: fmt >= 8 ? 60 : 30, format: 6, ...(fmt >= 7 ? {lengthVariant: variant ?? 'short', captionStyle: 'pop-shorts-v7'} : {}), moods: true, body: 'v6', faceStyle: 'v6', acting: 6, labels: false, hero: 'hero', world: worldMod, look: 'day', cues: `stories/${slug}/cues.json`, end,
     note: `Written by scripts/v2/brief2spec.js from stories/${slug}/BRIEF.md (${shots.length} shots). Edit the Brief, not this file.`,
     brief: {title: meta.title, ruleLine: brief.premise['rule line'], palette: world.palette, colourScript: world['colour script'], setting: world.setting, props, payoff: brief.payoff},
     cast, ...(props7.length ? {props: props7} : {}), ...(p2b.length ? {props2b: p2b} : {}), ...(worldObjs.size ? {worldObjects: [...worldObjs]} : {}), emphasis6: emphasis6.map(({row, ...e}) => e), effects, shots};

@@ -1,0 +1,77 @@
+{
+ "note": "nominal words for the gates (no voice)",
+ "duration": 14.5,
+ "lines": [
+  {
+   "line": 1,
+   "text": "campsite Mia Jay Pip Rex stick trees then cave Rex Pip Jay Mia",
+   "words": [
+    {
+     "w": "campsite",
+     "start": 0.6,
+     "end": 0.95
+    },
+    {
+     "w": "Mia",
+     "start": 2,
+     "end": 2.35
+    },
+    {
+     "w": "Jay",
+     "start": 2.9,
+     "end": 3.25
+    },
+    {
+     "w": "Pip",
+     "start": 3.8,
+     "end": 4.15
+    },
+    {
+     "w": "Rex",
+     "start": 4.7,
+     "end": 5.05
+    },
+    {
+     "w": "stick",
+     "start": 5.7,
+     "end": 6.05
+    },
+    {
+     "w": "trees",
+     "start": 6.9,
+     "end": 7.25
+    },
+    {
+     "w": "then",
+     "start": 7.2,
+     "end": 7.5
+    },
+    {
+     "w": "cave",
+     "start": 7.8,
+     "end": 8.15
+    },
+    {
+     "w": "Rex",
+     "start": 8.9,
+     "end": 9.25
+    },
+    {
+     "w": "Pip",
+     "start": 9.8,
+     "end": 10.15
+    },
+    {
+     "w": "Jay",
+     "start": 10.8,
+     "end": 11.15
+    },
+    {
+     "w": "Mia",
+     "start": 11.8,
+     "end": 12.15
+    }
+   ]
+  }
+ ]
+}

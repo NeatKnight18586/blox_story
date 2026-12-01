@@ -52,6 +52,7 @@ const spec = stripLabels(await (await fetch(specUrl)).json());   // owner rule �
 const CINE_LOOK = spec.post === 'cine', CINE_CAM = spec.camera === 'cine';
 const CINE = CINE_CAM || CINE_LOOK ? await import('./cine.js') : null;
 const FPS = spec.fps ?? 30;
+const FL8 = (spec.format ?? 0) >= 8 && (spec.shots ?? []).some(s => s.flight) ? await import('./flight.js') : null;   // CAMERA V2 flight rail (format 8, opt-in shot `flight`; engine/flight.js)
 
 // Shots on the frame timeline: each shot owns [start, start + frames) (timeline.js: `at` cut times or `frames`).
 // P4 moods (opt-in spec.moods, format 6): a shot's `mood` fills move / fov defaults here; its light is applied per frame as shared uniforms
@@ -577,7 +578,7 @@ function frustumTriangles() {
 const shadowFit = new Map();
 function shotShadow(shot) {
   if (shadowFit.has(shot.id)) return shadowFit.get(shot.id);
-  const pts = [0, .25, .5, .75, 1].map(u => { const tt = (shot.start + u * (shot.frames - 1)) / FPS; return sampleCamera({...shot, fps: FPS, openHit: false}, u * (shot.frames - 1) / FPS, poseCast(tt)).target; });
+  const pts = [0, .25, .5, .75, 1].map(u => { const tt = (shot.start + u * (shot.frames - 1)) / FPS; return FL8 && shot.flight ? flightCamAt(shot, u * (shot.frames - 1) / FPS, 9 / 16).target : sampleCamera({...shot, fps: FPS, openHit: false}, u * (shot.frames - 1) / FPS, poseCast(tt)).target; });
   const lo = [0, 1, 2].map(i => Math.min(...pts.map(p => p[i]))), hi = [0, 1, 2].map(i => Math.max(...pts.map(p => p[i])));
   let len = 0; for (let i = 1; i < pts.length; i++) len += Math.hypot(...pts[i].map((v, k) => v - pts[i - 1][k]));
   const fit = {centre: new T.Vector3((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2), radius: (shot.shadowRadius ?? 34) + len / 2};
@@ -594,7 +595,7 @@ const glowCubes = (spec.glowCubes ?? []).map((g, i) => { const m = new T.Mesh(ne
   m.material.userData.glow = 1; if (g.hdr) m.material.userData.glowHDR = g.hdr; m.position.set(...g.at); m.userData.live = true; m.name = 'glowCube_' + i; scene.add(m); return m; });
 const CL = CINE_LOOK ? (await import('./cinelook.js')).createCineLook({renderer, scene, spec, aa: q.get('aa') !== '0'}) : null, CINE_OPTS = {bloom: true, grain: true, actorLight: true};
 // 1B fix: each actor's head centre above its root at load (rest pose, root yaw ignored: the head sits over the root axis)
-const CINE_HEAD = {}; if (CINE_CAM) for (const [n, x] of Object.entries(cast)) if (x.v2) { x.a.root.updateMatrixWorld(true); const b = new T.Box3().setFromObject(x.a.pivots.head, true), c = b.getCenter(new T.Vector3()); CINE_HEAD[n] = [0, c.y - x.a.root.position.y, 0]; }
+const CINE_HEAD = {}; if (CINE_CAM || FL8) for (const [n, x] of Object.entries(cast)) if (x.v2) { x.a.root.updateMatrixWorld(true); const b = new T.Box3().setFromObject(x.a.pivots.head, true), c = b.getCenter(new T.Vector3()); CINE_HEAD[n] = [0, c.y - x.a.root.position.y, 0]; }
 if (PF) for (const [n, x] of Object.entries(cast)) { if (x.beast || !x.a?.pivots?.head) continue; const ev = shots.flatMap(sh => (sh.puffs ?? []).filter(e => e.actor === n).map(e => ({size: e.size, t: sh.start / FPS + (e.at ?? 0), ...(e.pose ? {pose: e.pose} : {})}))).sort((a, b) => a.t - b.t);
   if (!ev.length) continue; PUFFERS.push(n); PUFFEV[n] = ev.map(e => ({...e, size: e.size}));
   const tm = x.a.parts.torso?.material, col = tm?.color ? tm.color.clone() : new T.Color('#2b2f38'), JB = spec.puffBall?.jacket, ball = JB ? jacketBall(JB, spec.puffBall.key ?? .55) : new T.Mesh(new T.IcosahedronGeometry(1, 2), new T.MeshStandardMaterial({color: col, roughness: .55, flatShading: true}));
@@ -650,6 +651,9 @@ export function renderFrame(n, width = 720, height = 1280, nudge = 0) {
   const t0 = performance.now();
   if (lastSize !== `${width}x${height}`) { renderer.setPixelRatio(1); renderer.setSize(width, height, false); lastSize = `${width}x${height}`; }
   const shot = shots.findLast(s => n >= s.start), mf = motionFrame(n, shot, FPS), offs = LOOK5B ? blurOffsets(shot.move, P5B(shot.look ?? spec.look4).motionBlur) : [0];   // format v5: freeze / impact / step (shots without them: mf.anim = n)
+  if (FL8 && shot.flight && !offs[1]) { const lt0 = Math.max(0, (mf.cam - shot.start) / FPS), fc = flightCamAt(shot, lt0, width / height);   // format 8: 8-sub-frame accumulation ONLY where the screen speed > 2 % of the width per frame
+    if (fc.blur) { const so = FL8.blurSubframes(); so.forEach((o, i) => { drawFrame(shot, mf, o, width, height, nudge); flightGrab(i, width, height); }); flightBlend(so.length);
+      FLIGHTSTATE.blurred++; effects.overlay(mf.anim / FPS, camera, width / height); const r = finishFrame(n, shot, t0); r.blur = so.length; r.speed = +fc.speed.toFixed(4); return r; } }
   if (offs.length > 1) { const rts = offs.map((o, i) => blurTarget(i, width, height)); let c;
     offs.forEach((o, i) => { renderer.setRenderTarget(rts[i]); c = drawFrame(shot, mf, o, width, height, nudge); }); renderer.setRenderTarget(null); blendTargets(rts);
     effects.overlay((mf.anim) / FPS, camera, width / height); return finishFrame(n, shot, t0); }
@@ -673,7 +677,7 @@ function drawFrame(shot, mf, off, width, height, nudge) {
   const t = (mf.anim + off) / FPS;
   if (CLEARED.length) unclear();
   setHeroLit(shot); const actors = poseCast(t);
-  const lt = M6 && shot.still ? 0 : Math.max(0, (mf.cam + off - shot.start) / FPS), c = CINE_CAM ? cineCamAt(shot, lt, width / height, t) : sampleCamera({...shot, fps: FPS}, lt, actors);   // P5b `still` (moods only): the camera is locked at its first frame
+  const lt = M6 && shot.still ? 0 : Math.max(0, (mf.cam + off - shot.start) / FPS), c = FL8 && shot.flight ? flightCamAt(shot, lt, width / height) : CINE_CAM ? cineCamAt(shot, lt, width / height, t) : sampleCamera({...shot, fps: FPS}, lt, actors);   // P5b `still` (moods only): the camera is locked at its first frame
   lensActs(t, c.position); { const cA = faceAimCam(shot, c, width / height); c.target = cA.target; c.fov = cA.fov; }   // fearbell pass 2: lookAtLens turns, then the A1 face aim (both opt-in)
   if (mf.shake.some(v => v)) c.position = c.position.map((v, i) => v + mf.shake[i]);
   if (shot.shake && BEASTS) { const who = typeof shot.shake === 'string' && cast[shot.shake]?.beast ? shot.shake : shot.subject, sh = (await0 => BEASTSHAKE(BEASTS.footfallsOf(who), t))(); c.position = c.position.map((v, i) => v + sh[i]); }   // tuft 2B: shot `shake` (true | beast name) shudders the camera on each footfall
@@ -710,6 +714,35 @@ function drawFrame(shot, mf, off, width, height, nudge) {
   undoBD?.();
   return c;
 }
+// format 8 FLIGHT RAIL (engine/flight.js): a pure ctx — heads on the marks (rest-pose head offsets), story props on their timelines + their pure
+// `pathAt` (a thrown stick), ground from the world, clearance = the nearest STATIC geometry (cast, sprites, transparent parts, tree cards, far LOD tiers excluded;
+// the world's tree points as trunk + crown solids) on 14 rays, so the rail is the same in any render order (seek-safe).
+const FLIGHTSTATE = {blurred: 0, reports: {}}, flRay = new T.Raycaster(), FL_DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1], ...[-1, 1].flatMap(a => [-1, 1].flatMap(b => [-1, 1].map(c => [a, b, c].map(v => v / Math.sqrt(3)))))];
+let flBlk = null;
+function flBlockers() { if (flBlk) return flBlk; const own = new Set(); for (const x of Object.values(cast)) x.a?.root?.traverse(o => own.add(o)); for (const {g} of storyProps) g.traverse(o => own.add(o)); flBlk = [];
+  scene.traverse(o => { if (!o.isMesh || o.isSprite || own.has(o) || o.name === 'contactBlob' || /^tree|wildflowers|waterfall|smoke|sky|cloud|lod_far|lod_mid|_far$|_lo$/i.test(o.name)) return; const ms = [].concat(o.material); if (ms.some(m => !m || m.transparent || m.isSpriteMaterial || m.side === T.BackSide)) return; flBlk.push(o); });
+  return flBlk; }
+function flClearance(p, cap = 3) { scene.updateMatrixWorld(true); let d = cap; const g = world?.groundY?.(p[0], p[2]); if (g !== undefined) d = Math.min(d, p[1] - g);
+  for (const v of FL_DIRS) { flRay.set(new T.Vector3(...p), new T.Vector3(...v)); flRay.near = 0; flRay.far = d; const h = flRay.intersectObjects(flBlockers(), false)[0]; if (h) d = Math.min(d, h.distance); }
+  for (const tr of world?.treePoints ?? []) { const dx = p[0] - tr.x, dz = p[2] - tr.z, hd = Math.hypot(dx, dz); if (hd > 12) continue; const h = tr.h ?? 10, y = p[1] - tr.y;
+    if (y > -1 && y < .45 * h) d = Math.min(d, hd - .8); const cy = .62 * h, cr = .4 * h; d = Math.min(d, Math.hypot(hd, (y - cy) * 1.3) - cr); }   // conservative crown (the rendered species are wider than their kind)
+  return d; }
+function flightCtx(shot, aspect) {
+  const t0 = shot.start / FPS, hoff = n => { const x = cast[n]; return CINE_HEAD[n] ?? [0, 4.6 * x.a.root.scale.y, 0]; };
+  const subjectAt = (n, lt) => { const x = cast[n]; if (!x?.a) return null; const mk = markAt(x.c, t0 + lt), o = hoff(n), s = x.a.root.scale.x, yw = (markOf(x.c, t0 + lt).yaw ?? 0) * Math.PI / 180;
+    return {eyes: [mk[0] + o[0], mk[1] + o[1], mk[2] + o[2]], headH: 1.2 * s, H: 5.3 * s, foot: [...mk], face: [Math.sin(yw), Math.cos(yw)]}; };
+  const propAt = (n, lt) => { const sp = storyProps.find(q => q.p.id === n); if (!sp) return null; const t = t0 + lt, p = vecAt(sp.p.pos, t, [0, 0, 0]), o = sp.g.userData.pathAt ? sp.g.userData.pathAt(t - (sp.p.animAt ?? 0), sp.p) : [0, 0, 0];
+    return {centre: [p[0] + o[0], p[1] + o[1], p[2] + o[2]], H: .5}; };
+  return {fps: FPS, aspect, duration: shot.frames / FPS, cacheKey: `fl|${shot.id}|${shot.start}|${aspect.toFixed(4)}`, subjectAt, propAt, names: Object.keys(cast).filter(n => cast[n].a && !cast[n].beast), groundAt: (x, z) => world?.groundY?.(x, z) ?? 0, clearance: flClearance,
+    clear: (a, b, ignore) => { const d = b.map((v, i) => v - a[i]), l = Math.hypot(...d); flRay.set(new T.Vector3(...a), new T.Vector3(...d).normalize()); flRay.near = .05; flRay.far = l; return !flRay.intersectObjects(flBlockers(), false).length; }};
+}
+function flightCamAt(shot, lt, aspect) { const ctx = flightCtx(shot, aspect), c = FL8.sampleFlight(shot, lt, ctx); FLIGHTSTATE.reports[shot.id] ??= FL8.buildFlight(shot.flight, ctx).report; return c; }
+const flTex = [], flQuad = (() => { const n = 8, m = new T.ShaderMaterial({uniforms: {...Object.fromEntries(Array.from({length: n}, (_, i) => ['s' + i, {value: null}])), k: {value: n}},
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+  fragmentShader: `${Array.from({length: n}, (_, i) => `uniform sampler2D s${i};`).join('')} uniform float k; varying vec2 vUv; void main(){ vec4 a = vec4(0.); ${Array.from({length: n}, (_, i) => `if (k > ${i}.5) a += texture2D(s${i}, vUv);`).join(' ')} gl_FragColor = a / k; }`,
+  depthTest: false, depthWrite: false, toneMapped: false}); const q = new T.Mesh(new T.PlaneGeometry(2, 2), m); q.frustumCulled = false; const sc = new T.Scene(); sc.add(q); return {m, sc, cam: new T.OrthographicCamera(-1, 1, 1, -1, 0, 1)}; })();
+function flightGrab(i, w, h) { if (!flTex[i] || flTex[i].image.width !== w || flTex[i].image.height !== h) { flTex[i]?.dispose(); flTex[i] = new T.FramebufferTexture(w, h); } renderer.setRenderTarget(null); renderer.copyFramebufferToTexture(flTex[i]); }   // display-encoded frames: averaged as they are (no second tone map)
+function flightBlend(n) { for (let i = 0; i < 8; i++) flQuad.m.uniforms['s' + i].value = flTex[Math.min(i, n - 1)]; flQuad.m.uniforms.k.value = n; const cs = renderer.outputColorSpace; renderer.setRenderTarget(null); renderer.render(flQuad.sc, flQuad.cam); renderer.outputColorSpace = cs; }
 // tuft 1B: the cine camera for a shot at local time lt (engine/cine.js; actors on their marks for the follow / framing simulation)
 function cineCtx(shot, aspect) {
   const t0 = shot.start / FPS, subj = shot.subject && cast[shot.subject]?.v2 ? cast[shot.subject] : null;
@@ -861,7 +894,7 @@ function faceAimCam(shot, c, aspect) {
 const headOf = ({a, v2, dragon, beast}) => { const v = new T.Vector3(); if (beast) v.copy(a.head.position); else if (dragon) { const w = new T.Vector3(); a.eyes[0].getWorldPosition(v); a.eyes[1].getWorldPosition(w); v.add(w).multiplyScalar(.5); } else if (v2) { a.pivots.head.getWorldPosition(v); v.y += .6 * a.root.scale.y; } else v.copy(a.root.position).add(new T.Vector3(0, 4.6, 0)); return v; };
 export function inspectFrame(n, width = 540, height = 960) {
   const shot = shots.findLast(s => n >= s.start), t = n / FPS, actors = poseCast(t);
-  const c = CINE_CAM ? cineCamAt(shot, (n - shot.start) / FPS, width / height, t) : sampleCamera({...shot, fps: FPS}, (n - shot.start) / FPS, actors);   // tuft 4C: plan measures the camera the frame is rendered with
+  const c = FL8 && shot.flight ? flightCamAt(shot, (n - shot.start) / FPS, width / height) : CINE_CAM ? cineCamAt(shot, (n - shot.start) / FPS, width / height, t) : sampleCamera({...shot, fps: FPS}, (n - shot.start) / FPS, actors);   // format 8: the flight rail · tuft 4C: plan measures the camera the frame is rendered with
   lensActs(t, c.position); { const cA = faceAimCam(shot, c, width / height); c.target = cA.target; c.fov = cA.fov; }   // fearbell pass 2 (opt-in)
   applyWorldState(shot, t); updateExtras(t); effects.apply(t, camera);
   camera.fov = c.fov; camera.aspect = width / height; camera.position.fromArray(c.position); camera.up.set(0, 1, 0); camera.lookAt(...c.target); camera.updateProjectionMatrix();
@@ -1067,7 +1100,7 @@ export function placesAt(n) { const t = n / FPS; poseCast(t); if (storyProps.len
 export function shotSpeed(i) {   // Toy House final fix: props first (kart riders); the metric's end sample (t = duration) is the next shot's first frame, so the
   const s = shots[i], P = tt => { const t = s.start / FPS + tt; if (storyProps.length) updateProps(t); return JSON.parse(JSON.stringify(poseCast(t))); }, last = (s.frames - 1) / FPS;   // actors there are extrapolated from the shot's last two frames
   return maxTargetSpeed({...s, fps: FPS, openHit: false}, tt => { if (tt <= last + 1e-9) return P(tt); const a = P(last - 1 / FPS), b = P(last), k = (tt - last) * FPS; for (const n of Object.keys(b)) if (a[n]) b[n] = b[n].map((v, q) => v + (v - a[n][q]) * k); return b; }, FPS,
-    CINE_CAM ? tt => { const t = s.start / FPS + Math.min(tt, last); P(Math.min(tt, last)); return cineCamAt(s, tt, 9 / 16, t); } : null); }   // tuft 4C: camera 'cine' → the cine / template camera
+    FL8 && s.flight ? tt => flightCamAt(s, Math.min(tt, last), 9 / 16) : CINE_CAM ? tt => { const t = s.start / FPS + Math.min(tt, last); P(Math.min(tt, last)); return cineCamAt(s, tt, 9 / 16, t); } : null); }   // format 8: the flight rail   // tuft 4C: camera 'cine' → the cine / template camera
 
 // format v5 3b-R gates (scripts/v2/toy5-gates.js), all after renderFrame(n):
 //   satMeasure: mean HSL saturation of subject pixels (cast actors + every object tagged userData.story, the silhouette mask path)
@@ -1167,4 +1200,4 @@ function cineMeasure(names = Object.keys(cast)) {
     out[n] = {x0, x1, y0, y1, behind, v: 2 * z * Math.tan(camera.fov * Math.PI / 360) / (5.3 * x.a.root.scale.y), z}; }
   return out; }
 if (FACEAIM_ON && look?.primeHaze) look.primeHaze(spec.look4, [scene.getObjectByName('creatures'), scene.getObjectByName('clockFx'), ...Object.values(cast).map(x => x.a?.root)].filter(Boolean));   // fearbell ENGINE fix A1 (format 7): seek-safe haze
-window.__episode = {objectBox, clock: CLOCK, creatures: CREATURES, anchorLock: ALOCK, outline: OUTLINE, castRoots: () => Object.fromEntries(Object.entries(cast).map(([n, x]) => [n, x.a?.root ?? null])), world, cityLiving: world?.living ?? null, tpl: CTPL ? {state: TPLSTATE, measure: tplMeasure, eyes: tplEyes} : null, beasts: BEASTS, cine: CL ? {state: CL.state, opts: CINE_OPTS, glowCount: CL.glowCount, setGlow: CL.setGlow, glowDebug: CL.glowDebug, measure: cineMeasure} : null, story6: S6, clearedNow: () => CLEARED.map(r => r.name), actingPlan: () => actPlans.map(p => /^hug/.test(p.verb) ? {...p, cam: hugCam(p)} : p), groundFix: () => GROUNDFIX, sepMeasure, ceilingLuma, classHaze, satMeasure, depthLuma, lumaProbe, debug: {scene, renderer, camera, look, pool: U5B?.poolOf ?? null}, bake: BAKE, matcapBytes: MATCAP ? (n => Array.from(look.matcapBytes(n ?? spec.look4))) : null, breakdown, measureFrame, seasonMeasure, actorMask, readMeasure, leakMeasure, faceAimLast: () => FACEAIM.last ?? null, gateMeasure, placesAt, lumaAt, inspectFrame, shotSpeed, END: FRAMES / FPS, anchors: Object.fromEntries(Object.entries(anchors).filter(([, a]) => a.camera).map(([k]) => [k, true])), renderAnchor, renderAnchorNudged, renderCamera, FPS, FRAMES, shots: shots.map(({id, start, frames, size, move, loc, subject, see, openHit, at, why, captionY, fit, spectacle, look: lk}) => ({id, start, frames, size, move, loc, subject, see, openHit: !!openHit, at, why, captionY, fit, spectacle: !!spectacle, look: lk})), renderFrame};
+window.__episode = {flight: FL8 ? {state: FLIGHTSTATE, cam: (n, w = 1080, h = 1920) => { const sh = shots.findLast(s => n >= s.start); if (!sh?.flight) return null; const c = flightCamAt(sh, (n - sh.start) / FPS, w / h); return {shot: sh.id, position: c.position, target: c.target, fov: c.fov, roll: c.roll, blur: c.blur, speed: c.speed}; }, marks: n => Object.fromEntries(Object.entries(cast).filter(([, x]) => x.a && !x.beast).map(([k, x]) => [k, markAt(x.c, n / FPS)])), shots: () => shots.filter(s => s.flight).map(s => ({id: s.id, start: s.start, frames: s.frames})), probe: (p, cap = 3) => FL_DIRS.flatMap(v => { flRay.set(new T.Vector3(...p), new T.Vector3(...v)); flRay.near = 0; flRay.far = cap; const h = flRay.intersectObjects(flBlockers(), false)[0]; return h ? [{dir: v.map(x => +x.toFixed(2)), d: +h.distance.toFixed(2), name: h.object.name, parent: h.object.parent?.name ?? null, visible: visibleChain(h.object)}] : []; }), report: id => FLIGHTSTATE.reports[id] ?? null, blurAt: (n, w = 1080, h = 1920) => { const sh = shots.findLast(s => n >= s.start); if (!sh?.flight) return null; const c = flightCamAt(sh, (n - sh.start) / FPS, w / h); return {blur: c.blur, speed: c.speed}; }} : null, objectBox, clock: CLOCK, creatures: CREATURES, anchorLock: ALOCK, outline: OUTLINE, castRoots: () => Object.fromEntries(Object.entries(cast).map(([n, x]) => [n, x.a?.root ?? null])), world, cityLiving: world?.living ?? null, tpl: CTPL ? {state: TPLSTATE, measure: tplMeasure, eyes: tplEyes} : null, beasts: BEASTS, cine: CL ? {state: CL.state, opts: CINE_OPTS, glowCount: CL.glowCount, setGlow: CL.setGlow, glowDebug: CL.glowDebug, measure: cineMeasure} : null, story6: S6, clearedNow: () => CLEARED.map(r => r.name), actingPlan: () => actPlans.map(p => /^hug/.test(p.verb) ? {...p, cam: hugCam(p)} : p), groundFix: () => GROUNDFIX, sepMeasure, ceilingLuma, classHaze, satMeasure, depthLuma, lumaProbe, debug: {scene, renderer, camera, look, pool: U5B?.poolOf ?? null}, bake: BAKE, matcapBytes: MATCAP ? (n => Array.from(look.matcapBytes(n ?? spec.look4))) : null, breakdown, measureFrame, seasonMeasure, actorMask, readMeasure, leakMeasure, faceAimLast: () => FACEAIM.last ?? null, gateMeasure, placesAt, lumaAt, inspectFrame, shotSpeed, END: FRAMES / FPS, anchors: Object.fromEntries(Object.entries(anchors).filter(([, a]) => a.camera).map(([k]) => [k, true])), renderAnchor, renderAnchorNudged, renderCamera, FPS, FRAMES, shots: shots.map(({id, start, frames, size, move, loc, subject, see, openHit, at, why, captionY, fit, spectacle, look: lk}) => ({id, start, frames, size, move, loc, subject, see, openHit: !!openHit, at, why, captionY, fit, spectacle: !!spectacle, look: lk})), renderFrame};

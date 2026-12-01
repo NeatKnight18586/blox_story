@@ -39,7 +39,7 @@ export const wordOnsets = cues => cues.lines.flatMap(l => l.words.map(w => w.sta
 
 // Voice / episode length per format: format 6 (docs/season1/FORMAT_V6.md, default for new episodes) ends voice + 0.85 s,
 // hard max 125 s, no minimum (never padded); format v5 runs 75–90 s; older formats keep a 100–168 s voice.
-export const lengthRule = (format, variant = 'short') => format === 7 ? {voice: [0, +(MAX_END7[variant] - TAIL7).toFixed(2)], end: [0, MAX_END7[variant]], tail: TAIL7}
+export const lengthRule = (format, variant = 'short') => format === 7 || format === 8 ? {voice: [0, +(MAX_END7[variant] - TAIL7).toFixed(2)], end: [0, MAX_END7[variant]], tail: TAIL7}
   : format === 6 ? {voice: [0, +(MAX_END6 - TAIL).toFixed(2)], end: [0, MAX_END6], tail: TAIL}
   : format === 5 ? {voice: [75, 90], end: [75, 90]} : {voice: [100, 168], end: null};
 // FORMAT_V6 rule 5 (pure): the hero's first shot (subject, fit actor or in `see`) starts by 5.0 s.
@@ -64,14 +64,14 @@ export function finalShotIssues(shots, format = 6) {
   return out;
 }
 export function checkPlan({shots, cues, fps = 30, end, info = [], format, hero, lengthVariant = 'short'}) {
-  const V5 = format === 5 || format === 6 || format === 7;   // format v5/v6: length, cuts and shot sizes follow engine/plancheck5.js (cut on any word; no size/location/openHit rules)
+  const V5 = format === 5 || format === 6 || format === 7 || format === 8;   // format 8 (camera v2 flight rail) is judged by the format 7 rules   // format v5/v6: length, cuts and shot sizes follow engine/plancheck5.js (cut on any word; no size/location/openHit rules)
   const errors = [], warnings = [], L = LIMITS, onsetF = phraseOnsets(cues).map(t => Math.round(t * fps)), wordF = wordOnsets(cues).map(t => Math.round(t * fps));
   const nearWord = f => Math.min(...wordF.map(o => Math.abs(o - f))) <= framesFor(L.cutTol, fps);
   let beatRun = 0;
   const voiceEnd = cues.duration, err = (s, m) => errors.push(`${s.id}: ${m}`), warn = (s, m) => warnings.push(`${s.id}: ${m}`);
   const nearOnset = f => Math.min(...onsetF.map(o => Math.abs(o - f))) <= framesFor(L.cutTol, fps);
   const want = episodeEnd(voiceEnd), last = shots.at(-1), endS = (last.start + last.frames) / fps;
-  if (format === 6 || format === 7) { const R = lengthRule(format, lengthVariant), wantE = voiceEnd + R.tail, F = `(format ${format})`;
+  if (format === 6 || format === 7 || format === 8) { const R = lengthRule(format, lengthVariant), wantE = voiceEnd + R.tail, F = `(format ${format})`;
     if (voiceEnd > R.voice[1] + 1e-6) errors.push(`voice ${voiceEnd.toFixed(2)} s > ${R.voice[1]} s: the episode would pass the ${R.end[1]} s hard max ${F}`);
     if (Math.abs(endS - wantE) > 1.5 / fps) errors.push(`last frame ends at ${endS.toFixed(2)} s, want voice + ${R.tail} = ${wantE.toFixed(2)} s ${F}`);
     if (endS > R.end[1] + 1e-6) errors.push(`length ${endS.toFixed(2)} s > ${R.end[1]} s hard max ${F}`);
