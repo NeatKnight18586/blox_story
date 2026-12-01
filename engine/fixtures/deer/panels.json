@@ -41,8 +41,12 @@
    456
   ],
   [
+   "hero POV (kid eye height)",
+   708
+  ],
+  [
    "eyes only (unlit)",
-   594
+   828
   ]
  ],
  "day": [
@@ -68,27 +72,35 @@
   ],
   [
    "stalkWalk 1",
-   366
+   384
   ],
   [
    "stalkWalk 2",
-   393
+   423
   ],
   [
    "stalkWalk 3",
-   420
+   462
   ],
   [
    "stalkWalk 4",
-   447
+   501
   ],
   [
    "sil shown",
-   522
+   570
+  ],
+  [
+   "sil side",
+   630
   ],
   [
    "sil hidden",
-   582
+   690
+  ],
+  [
+   "sil side hidden",
+   750
   ]
  ]
 }

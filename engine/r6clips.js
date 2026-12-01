@@ -15,7 +15,7 @@ const TAU = 2 * Math.PI, smooth = x => { x = Math.min(1, Math.max(0, x)); return
 const P = (o = {}) => ({lS: [0, 0, 0], rS: [0, 0, 0], lH: [0, 0, 0], rH: [0, 0, 0], head: [0, 0, 0], lean: 0, roll: 0, yaw: 0, dy: 0, ...o});
 const LIMBS = ['lS', 'rS', 'lH', 'rH', 'head'], SCAL = ['lean', 'roll', 'yaw', 'dy'];
 // XLIMBS (opt-in, creature6 JSON clips only: elbows / knees / antlers): mixed only when a pose carries them, so R6 poses are untouched
-const XLIMBS = ['lE', 'rE', 'lK', 'rK', 'antl'], Z3 = [0, 0, 0];
+const XLIMBS = ['lE', 'rE', 'lK', 'rK', 'lHk', 'rHk', 'neck', 'antl'], Z3 = [0, 0, 0];
 const mix = (a, b, w) => { const o = {}; for (const k of LIMBS) o[k] = a[k].map((v, i) => v + (b[k][i] - v) * w); for (const k of SCAL) o[k] = a[k] + (b[k] - a[k]) * w;
   for (const k of XLIMBS) if (a[k] || b[k]) o[k] = (a[k] ?? Z3).map((v, i) => v + ((b[k] ?? Z3)[i] - v) * w); return o; };
 const addP = (a, d) => { const o = {...a}; for (const k of LIMBS) if (d[k]) o[k] = a[k].map((v, i) => v + d[k][i]); for (const k of SCAL) if (d[k]) o[k] = a[k] + d[k]; return o; };
@@ -67,7 +67,7 @@ export const BLEND = [.15, .25], SNAP = .10, STRESS = {h: .3, dur: .2};
 export const slotOf = (seed, {variant = null, phase = null, mirror = false} = {}) => ({variant: variant ?? Math.floor(hash(seed, 1) * IDLE_VARIANTS.length), phase: phase ?? hash(seed, 2), mirror, tk: .88 + .24 * hash(seed, 3)});
 // left ↔ right mirror of a pose (z / y / roll / yaw flip sign)
 const mirrorP = p => { const m = v => [v[0], -v[1], -v[2]], o = {...p, lS: m(p.rS), rS: m(p.lS), lH: m(p.rH), rH: m(p.lH), head: m(p.head), roll: -p.roll, yaw: -p.yaw};
-  if (p.lE || p.rE) { o.lE = m(p.rE ?? Z3); o.rE = m(p.lE ?? Z3); } if (p.lK || p.rK) { o.lK = m(p.rK ?? Z3); o.rK = m(p.lK ?? Z3); } if (p.antl) o.antl = m(p.antl); return o; };
+  if (p.lE || p.rE) { o.lE = m(p.rE ?? Z3); o.rE = m(p.lE ?? Z3); } if (p.lK || p.rK) { o.lK = m(p.rK ?? Z3); o.rK = m(p.lK ?? Z3); } if (p.lHk || p.rHk) { o.lHk = m(p.rHk ?? Z3); o.rHk = m(p.lHk ?? Z3); } if (p.neck) o.neck = m(p.neck); if (p.antl) o.antl = m(p.antl); return o; };
 // the bare clip pose at local time lt (seconds since the clip started), with the idle sway layered on
 export function clipPose(name, lt, slot, reg = CLIPS) {   // reg (opt-in): a clip registry (creature6: CLIPS + JSON clips)
   const c = reg[name] ?? reg.idle ?? CLIPS.idle, v = slot.variant;
@@ -99,7 +99,7 @@ export function stressBounce(t, stress = []) {
 export function toChannels(p) {
   const ch = {'root.lean': p.lean, 'root.roll': p.roll, 'root.yaw': p.yaw, 'root.dx': 0, 'root.dy': p.dy, 'root.dz': 0, 'root.cy': 2, 'root.cz': 0, 'torso.sq': 0};
   for (const [k, j] of [['lS', 'leftShoulder'], ['rS', 'rightShoulder'], ['lH', 'leftHip'], ['rH', 'rightHip'], ['head', 'head']]) ['x', 'y', 'z'].forEach((a, i) => { ch[`${j}.${a}`] = p[k][i]; });
-  for (const [k, j] of [['lE', 'leftElbow'], ['rE', 'rightElbow'], ['lK', 'leftKnee'], ['rK', 'rightKnee'], ['antl', 'antlers']]) if (p[k]) ['x', 'y', 'z'].forEach((a, i) => { ch[`${j}.${a}`] = p[k][i]; });   // creature6 only
+  for (const [k, j] of [['lE', 'leftElbow'], ['rE', 'rightElbow'], ['lK', 'leftKnee'], ['rK', 'rightKnee'], ['lHk', 'leftHock'], ['rHk', 'rightHock'], ['neck', 'neck'], ['antl', 'antlers']]) if (p[k]) ['x', 'y', 'z'].forEach((a, i) => { ch[`${j}.${a}`] = p[k][i]; });   // creature6 only
   return ch;
 }
 // the track's sample at t: blended clip pose → joint-fixed R6 sample (planted; jump / climb / bounce ride on dy)

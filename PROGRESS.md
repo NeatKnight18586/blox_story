@@ -192,3 +192,9 @@ Opt-in `creature6` path only (cast/*.json bodyKind "creature6"): engine/creature
 r6clips opt-ins (registry / solver / extra channels; `keyed` exported), episode.js 4 opt-in hooks, joints.js creature + carry rows. Data: cast/deer.json, cast/clips/deer.json + cradled.json.
 Guardrail: rail-test f300 + acting3 f117 (540×960) pixel-identical before / after; human v2:joints line identical. Sheet review/99nights/deer-sheet.png.
 Open: night body very dark (creature materials take practicals, no actor rim); bark = procedural hero3 fallback here (CC0 bark only on the farm); carry left arm barely reads; shoulder carry gate-only.
+
+## E2-A1b — DEER REDESIGN v2 (owner verdict on v1: too small, not bizarre; Opus, branch claude/quirky-dijkstra-b4rc9w)
+4× hero (21.0–21.4 studs to the antler tips): deer skull with snout on a forward neck, hunched ribcage + hump on thin limbs, digitigrade legs (hock joint in creature6
++ v2:joints), arms past the knees, 10-point racks (span 11 = 1.8× shoulders) with moss + hanging lichen, vertical cracked bark, pinpoint red eyes, creature rim light.
+Guardrail rail f300 / acting3 f117 pixel-identical; R6 joints line identical. Sheet review/99nights/deer-sheet.png (+ v1 mask review/99nights/deer-v1-mask.png).
+Open: ribcage still reads egg-round from the front; side silhouette crops the rack tip; stalkWalk phases read subtle at sheet size.

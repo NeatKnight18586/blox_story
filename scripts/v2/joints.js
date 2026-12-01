@@ -50,7 +50,7 @@ export const creatureFiles = (dir = 'cast') => readdirSync(dir).filter(f => f.en
 export function creatureReport({files = creatureFiles()} = {}) {
   const out = {pass: true, creatures: {}};
   for (const file of files) {
-    const data = JSON.parse(readFileSync(file, 'utf8')), L = C6.creatureLayout(data), json = data.clipsFile ? C6.jsonClips(JSON.parse(readFileSync(data.clipsFile, 'utf8'))) : {}, reg = {...CLIPS, ...json};
+    const data = JSON.parse(readFileSync(file, 'utf8')), L = C6.creatureLayout(data), json = data.clipsFile ? C6.jsonClips(JSON.parse(readFileSync(data.clipsFile, 'utf8'))) : {}, reg = C6.creatureRegistry(data, CLIPS, json);
     let gap = 0, pen = 0, pop = 0, n = 0; const worst = {gap: '', pen: '', pop: ''}, perClip = {};
     const check = (tag, s, clip) => { n++; const g = Math.max(...Object.values(C6.creatureGaps(s, L))), p = C6.creaturePenetration(s, L);
       if (g > gap) { gap = g; worst.gap = tag; } if (p.max > pen) { pen = p.max; worst.pen = `${tag} ${p.at}`; } perClip[clip] = Math.max(perClip[clip] ?? 0, p.max); };

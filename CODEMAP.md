@@ -57,8 +57,8 @@ engine/fixtures/city/gate1f-tod-cityGoldenHour.json — Phase 1F gate: time of d
 engine/fixtures/city/gate1f-tod-cityNight.json — Phase 1F gate: time of day cityNight (bayNorth + crops).
 engine/fixtures/city/look.json — (no header)
 engine/fixtures/city/overview.json — Phase 1A overview: terrain tinted by district (spec cityOverview).
-engine/fixtures/deer/deer-day.json — THE DEER sheet, day (engine/fixtures/deer/make-deer.js)
-engine/fixtures/deer/deer-night.json — THE DEER sheet, night (engine/fixtures/deer/make-deer.js)
+engine/fixtures/deer/deer-day.json — THE DEER v2 sheet, day (engine/fixtures/deer/make-deer.js)
+engine/fixtures/deer/deer-night.json — THE DEER v2 sheet, night (engine/fixtures/deer/make-deer.js)
 engine/fixtures/deer/make-deer.js — THE DEER sheet scenes (E2-A1, creature6): the wild-edge camp (parts/city world), look v3.
 engine/fixtures/deer/panels.json — (no header)
 engine/fixtures/eight-moves.json — Session 1 test clip: 3 s, one shot per camera move, one legacy avatar walking across a ground plate.
@@ -482,8 +482,8 @@ beasts/TITAN.json — tuft 3B TITAN (scripts/v2/titan-preset.js, owner spec): bu
 beasts/TUFT.json — tuft 2B TUFT (scripts/v2/tuft-preset.js): palm-sized moon-white puffball, big glossy eyes, small feet, layered faceted quill clusters tipped
 beasts/VOLT.json — tuft 2A BEAST KIT (2B fix): VOLT, the storm wolf (quad). Dark storm-grey faceted body (value \u2264 .45) so the ELECTRIC-YELLOW seams pop (s
 cast/clips/cradled.json — A kid CRADLED in a creature's arm (creature6 carry): seated, thighs over the forearm, arms resting forward, head resting a little to one sid
-cast/clips/deer.json — THE DEER key poses (degrees, engine/r6clips.js conventions: shoulder / hip / elbow x < 0 = forward, knee x > 0 = shin back, head x > 0 = nod
-cast/deer.json — THE DEER (99nights, our own design): tall forest spirit, 2.4x hero height with antlers. Long legs, arms to the knee, narrow waist, slight hu
+cast/clips/deer.json — THE DEER v2 key poses (degrees, DELTAS on top of cast/deer.json body.rest: the digitigrade bend + the forward neck). r6clips conventions: sh
+cast/deer.json — THE DEER v2 (99nights, E2-A1b, our own design): a forest spirit 4x hero height to the antler tips. A long bleached deer SKULL (snout, nasal 
 cast/governor.json — Phase 1F (owner-approved design, a mix of A + B): THE GOVERNOR, recurring comic rule-maker, slot GOVERNOR. Rigid classic R6 (Actor v5, satin
 cast/hero.json — Format v4 (owner, 2026-11-15): the hero, slot HERO, in every episode from 2 on. Actor v5 (classic R6), first-person narrator. Bare yellow he
 cast/hero6.json — P1b (owner, 2026-11-20): the hero on Actor v6 (iconic blocky R15, body6.js). HERO = variant B, the default: charcoal sleeve over UpperArm + 

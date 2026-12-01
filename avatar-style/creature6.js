@@ -59,12 +59,13 @@ function barkPlates(p, M) {
   return xf(merge(list), p.box.c, p.box.rot ?? [0, 0, 0]);
 }
 function limb(p, M) {
-  const r = rng(p.seed ?? 1), R0 = p.t / 2, R1 = R0 * (p.taper ?? .8), g = new T.CylinderGeometry(R0, R1, p.length, 11, 7, false).translate(0, -p.length / 2, 0), pos = g.attributes.position, base = col(M.color), crack = col(M.crack);
+  const r = rng(p.seed ?? 1), R0 = p.t / 2, R1 = R0 * (p.taper ?? .8), g = new T.CylinderGeometry(R0, R1, p.length, 11, Math.max(7, Math.round(p.length * 2.2)), !!p.open).translate(0, -p.length / 2, 0), pos = g.attributes.position, base = col(M.color), crack = col(M.crack), moss = col(M.moss ?? M.color);
   const ph = [r() * 6, r() * 6, r() * 6], grooves = new Float32Array(pos.count);
   for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), a = Math.atan2(z, x), rr = Math.hypot(x, z); if (rr < 1e-4) continue;
     const rid = Math.pow(Math.abs(Math.sin(a * 3.5 + ph[0] + y * .35)), .6), knot = .06 * Math.sin(y * 2.1 + ph[1]) * Math.cos(a * 2 + ph[2]), k = 1 + .16 * rid - .1 + knot; grooves[i] = rid;
     pos.setXYZ(i, x * k, y, z * k); }
-  g.computeVertexNormals(); paint(g, (q, n, i) => grooves[i] < .28 ? crack.clone() : base.clone().multiplyScalar(.85 + .3 * grooves[i]));
+  g.computeVertexNormals(); paint(g, (q, n, i) => grooves[i] < .28 ? (Math.sin(q.y * 1.7 + ph[1]) > .35 && p.mossK !== 0 ? moss.clone().multiplyScalar(.7 + .3 * r()) : crack.clone()) : base.clone().multiplyScalar(.85 + .3 * grooves[i]));   // moss in the hollows
+  if (p.dir === 1) g.rotateX(Math.PI);   // grows up (+y) from its joint (the neck)
   const list = [g];
   if (p.cap) list.push(paint(new T.IcosahedronGeometry(R0 * 1.18, 1), () => base.clone().multiplyScalar(.95)));   // shoulder / hip cap over the hinge
   if (p.knuckle) list.push(paint(new T.IcosahedronGeometry(R0 * 1.12, 1), () => base.clone().multiplyScalar(.9)));   // elbow / knee knot
@@ -134,6 +135,80 @@ function antler(p, M, Mm, Ml) {
   const lichG = lichen.length && Ml ? merge(lichen.map(g => g.applyMatrix4(sc))) : null;
   return {geo, tuftG, lichG};
 }
+// ---- E2-A1b generators -------------------------------------------------------------------------------------------------------------
+// bark hull: an ellipsoid body mass with VERTICAL cracked bark ridges (deep narrow cracks, broad ridges, moss in the hollows) + optional ribs
+function barkHull(p, M) {
+  const r = rng(p.seed ?? 1), [W, H, Dp] = p.size, g = new T.SphereGeometry(1, p.seg?.[0] ?? 36, p.seg?.[1] ?? 26), pos = g.attributes.position, base = col(M.color), crack = col(M.crack), moss = col(M.moss), N = p.ridges ?? 22;
+  const cr = new Float32Array(pos.count), ph = Array.from({length: 4}, () => r() * 6.28);
+  for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), th = Math.atan2(z, x);
+    const f = th / (2 * Math.PI) * N + .35 * Math.sin(y * 3.1 + ph[0]) + .15 * Math.sin(y * 7.3 + ph[1]), fr = f - Math.floor(f), dc = Math.min(fr, 1 - fr);
+    const c = Math.max(0, 1 - dc / .15), ridge = .5 + .5 * Math.sin(f * Math.PI * 2 + ph[2]) * Math.sin(y * 4 + ph[3]); cr[i] = c;
+    let d = .11 * ridge - .3 * c * c; if (p.ribs) d += p.ribs * Math.pow(Math.max(0, Math.sin(y * (p.ribN ?? 5) * Math.PI)), 6) * Math.max(0, Math.abs(x) - .3);
+    const k = 1 + d / (Math.min(W, Dp) / 2), tp = 1 + (p.taper ?? 0) * y; pos.setXYZ(i, x * W / 2 * k * tp, y * H / 2 * (1 + d * .3 / (H / 2)), z * Dp / 2 * k * (1 + (p.taper ?? 0) * .4 * y)); }   // taper: wider at the top (a barrel ribcage)
+  g.computeVertexNormals();
+  paint(g, (q, n, i) => cr[i] > .45 ? ((n.y > -.3 && Math.sin(q.y * 2.3 + q.x * 1.7 + ph[0]) > -.1) ? moss.clone().multiplyScalar(.6 + .35 * cr[i]) : crack.clone()) : base.clone().multiplyScalar(.82 + .3 * (1 - cr[i]) * (.7 + .3 * Math.sin(q.y * 5 + q.x))));
+  return xf(g, p.c, p.rot ?? [0, 0, 0]);
+}
+// the deer SKULL (head frame: long axis +z, cranium at the origin): a lofted bone mass with a real snout (elongated muzzle, nasal ridge,
+// cheekbones), small deep sockets (→ eye points at their floor), dark nasal openings; no jaw / no mouth
+function skull(p, M) {
+  const NZ = p.nz ?? 48, NS = p.ns ?? 32, L = p.length, z0 = -p.back, base = col(M.color), grain = col(M.grain), sock = col(M.socket), S = p.sockets;
+  const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, bump = (x, c, w) => Math.exp(-(((x - c) / w) ** 2));
+  const prof = t => { const back = t < .16 ? Math.sqrt(Math.max(0, 1 - ((.16 - t) / .16) ** 2)) : 1, tip = t > .93 ? Math.sqrt(Math.max(0, 1 - ((t - .93) / .07) ** 2)) : 1;
+    const w = (p.w * (1 - .62 * sm(.35, .9, t)) + p.cheek * bump(t, .36, .09)) * Math.max(.02, Math.min(back, tip));
+    const h = (p.h * (1 - .6 * sm(.3, .92, t)) - .08 * bump(t, .43, .05)) * Math.max(.02, Math.min(back, tip));
+    return {w, h, yc: -p.drop * sm(.25, 1, t) + .1 * bump(t, .12, .12)}; };
+  const P = [], C = [], idx = [], ring = [];
+  const sockets = [-1, 1].map(sx => { const t = S.t, f = prof(t), th = S.theta; return {sx, c: new T.Vector3(sx * f.w / 2 * Math.cos(th), f.yc + f.h / 2 * Math.sin(th), z0 + t * L),
+    n: new T.Vector3(sx * Math.cos(th) * 2 / f.w, Math.sin(th) * 2 / f.h, S.fwd ?? .45).normalize()}; });   // the socket's own outward normal (cut along it)
+  for (let j = 0; j <= NZ; j++) { const t = j / NZ, f = prof(t), z = z0 + t * L, row = [];
+    for (let i = 0; i < NS; i++) { const th = i / NS * Math.PI * 2, c = Math.cos(th), sn = Math.sin(th);
+      let x = f.w / 2 * c, y = f.yc + f.h / 2 * sn * (sn < 0 ? .72 : 1);
+      y += .09 * Math.pow(Math.max(0, sn), 10) * sm(.35, .6, t);   // the nasal ridge
+      x *= 1 + .1 * bump(t, .5, .1) * Math.pow(Math.abs(c), 4) * (sn > -.3 ? 1 : 0);   // cheekbones
+      let v = new T.Vector3(x, y, z), dark = 0;
+      for (const so of sockets) { const q = v.distanceTo(so.c); if (q < S.r * 1.25) { const k = sm(S.r * 1.1, S.r * .3, q); v.addScaledVector(so.n, -S.depth * k); dark = Math.max(dark, sm(S.r, S.r * .5, q)); } }
+      const nas = t > .9 && sn > -.2 && sn < .5 && Math.abs(c) < .55 ? sm(.9, .97, t) : 0;   // nostril hollows (dark), no mouth
+      row.push(P.length / 3); P.push(v.x, v.y, v.z);
+      let cc = base.clone().lerp(grain, (.5 + .5 * Math.sin(th * 7 + t * 40)) * .35 + .25 * bump(t, .3, .015) + .3 * (Math.abs(sn - .98) < .03 && t < .45 ? 1 : 0));
+      if (dark || nas) cc = cc.lerp(sock, Math.max(dark, nas * .85)); C.push(cc.r, cc.g, cc.b); }
+    ring.push(row); }
+  for (let j = 0; j < NZ; j++) for (let i = 0; i < NS; i++) { const a = ring[j][i], b = ring[j][(i + 1) % NS], c = ring[j + 1][(i + 1) % NS], d = ring[j + 1][i]; idx.push(a, c, d, a, b, c); }   // outward winding
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const eyes = sockets.map(so => so.c.clone().addScaledVector(so.n, -S.depth * (1 - (S.eyeLift ?? .35))));
+  return {geo: g, eyes, eyeDir: sockets.map(so => so.n.clone())};
+}
+// a deer RACK: a main beam sweeping out and back then up and forward, a forward brow tine, `tines` upright points (some forked) —
+// `tips` counted; moss tufts at the forks, lichen discs and HANGING lichen cards (uv kept for the strand texture); spread = outward reach
+function rack(p, M) {
+  const r = rng(p.seed ?? 1), s = p.side, base = col(M.color), crack = col(M.crack), moss = col(M.moss), segs = [], tufts = [], hang = [], discs = []; let tips = 0;
+  const seg = (a, b, r0, r1) => { const dir = new T.Vector3().subVectors(b, a), L = dir.length(), g = new T.CylinderGeometry(r1, r0, L, 6, 2, true).translate(0, L / 2, 0), up = dir.clone().normalize(), mossy = up.y > .3 && r() < .3;
+    paint(g, (q, n) => mossy && n.y > -.1 && q.y > L * .3 ? moss.clone().multiplyScalar(.8 + .3 * r()) : (Math.abs(Math.sin(Math.atan2(n.z, n.x) * 3 + q.y * 5)) < .2 ? crack : base).clone().multiplyScalar(.88 + .22 * r()));
+    g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), up)).translate(a.x, a.y, a.z); segs.push(g);
+    segs.push(paint(new T.IcosahedronGeometry(r0 * 1.04, 0).translate(a.x, a.y, a.z), () => base.clone().multiplyScalar(.9)));
+    if (r() < .35) { const t = r(), pt = a.clone().lerp(b, t), sd = new T.Vector3(r() - .5, r() - .5, r() - .5).cross(up).normalize(), c = new T.CircleGeometry(.05 + .06 * r(), 6); c.lookAt(sd); c.translate(...pt.clone().addScaledVector(sd, (r0 + (r1 - r0) * t) * 1.03).toArray()); discs.push(c); } };
+  const tip = (p0, d, rad) => { segs.push(paint(new T.ConeGeometry(rad, rad * 3.5, 5).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d)).translate(...p0.clone().addScaledVector(d, rad * 1.75).toArray()), () => base.clone())); tips++; };
+  const tine = (a, d0, L, r0, depth) => { let q = a.clone(), d = d0.clone().normalize(), rad = r0, n = depth ? 2 : 3;
+    for (let i = 0; i < n; i++) { d.add(new T.Vector3((r() - .5) * .18, .1, (r() - .5) * .18 + .04)).normalize(); const q1 = q.clone().addScaledVector(d, L / n * (.85 + .3 * r())), r1 = rad * .74; seg(q, q1, rad, r1);
+      if (!depth && i === 1 && r() < (p.fork ?? .35)) tine(q1, d.clone().lerp(new T.Vector3(s, .6, (r() - .5)), .5), L * .45, r1 * .8, 1);
+      q = q1; rad = r1; }
+    tip(q, d, rad); };
+  // the beam
+  let q = new T.Vector3(...p.at), d = new T.Vector3(s * 1, .3, -.5).normalize(), rad = p.r; const n = p.steps ?? 10, Lb = p.length;
+  const slots = new Set(); const want = Math.max(1, (p.tines ?? 8) - 1); for (let k = 0; k < want; k++) slots.add(2 + Math.round(k * (n - 3) / Math.max(1, want - 1)));
+  for (let i = 0; i < n; i++) { d.add(new T.Vector3(-s * .025, .1, .085).add(new T.Vector3((r() - .5) * .08, (r() - .5) * .05, (r() - .5) * .06))).normalize();
+    const q1 = q.clone().addScaledVector(d, Lb / n * (.9 + .2 * r())), r1 = Math.max(p.r * .4, rad * .93); seg(q, q1, rad, r1);
+    if (i === 1) tine(q1, new T.Vector3(s * .2, .35, 1), Lb * .28, r1 * .8, 0);   // the brow tine, forward
+    if (slots.has(i)) { const bell = Math.sin(Math.PI * Math.min(1, (i + 1) / (n + 1))); tine(q1, d.clone().multiplyScalar(.2).add(new T.Vector3(s * .2, 1, .05 + (r() - .5) * .4)), Lb * (.26 + .34 * bell) * (.8 + .4 * r()), r1 * .78, 0); if (r() < .6) tufts.push(q1.clone()); }
+    if (r() < (p.hang ?? .5)) hang.push({at: q1.clone(), L: .7 + r() * 1.5, w: .3 + r() * .25, a: r() * Math.PI});
+    q = q1; rad = r1; }
+  tip(q, d, rad);
+  const geo = merge(segs), box = new T.Box3().setFromBufferAttribute(geo.attributes.position), span = Math.abs(s > 0 ? box.max.x : box.min.x), k = p.spread / span, sc = new T.Matrix4().makeScale(k, 1, 1); geo.applyMatrix4(sc);
+  const tuftG = tufts.length ? merge(tufts.map(t => { const g = new T.IcosahedronGeometry(.2 + .16 * r(), 1), ps = g.attributes.position; for (let j = 0; j < ps.count; j++) ps.setXYZ(j, ps.getX(j) * (1 + .35 * (r() - .5)), ps.getY(j) * .7, ps.getZ(j) * (1 + .35 * (r() - .5))); g.computeVertexNormals(); return g.translate(t.x * k, t.y + .06, t.z); })) : null;
+  const discG = discs.length ? merge(discs.map(g => g.applyMatrix4(sc))) : null;
+  const hangG = hang.length ? merge(hang.flatMap(h => [0, Math.PI / 2].map(a2 => { const g = new T.PlaneGeometry(h.w, h.L, 1, 2).translate(0, -h.L / 2, 0); g.rotateY(h.a + a2); return g.translate(h.at.x * k, h.at.y, h.at.z); })), ['position', 'normal', 'uv']) : null;
+  return {geo, tuftG, discG, hangG, tips};
+}
 function mossStrands(p) {
   const r = rng(p.seed ?? 1), list = [];
   for (let i = 0; i < p.n; i++) { const a = i / p.n * Math.PI * 2 + r() * .5, L = p.length[0] + r() * (p.length[1] - p.length[0]), w = p.w * (.8 + .4 * r());
@@ -147,8 +222,11 @@ export function buildCreature6(data, {name = data.name ?? 'creature', tex = {}, 
   const L = creatureLayout(data), root = new T.Group(); root.name = name; root.scale.setScalar(scale);
   const pivots = {torso: root}, mats = Object.fromEntries(Object.entries(data.materials).map(([k, m]) => [k, makeMaterial(k, m, tex)])), body = [];
   const grp = (nm, par, at) => { const g = new T.Group(); g.name = nm; g.position.set(...at); par.add(g); pivots[nm] = g; return g; };
-  grp('head', root, L.J.head); grp('antlers', pivots.head, L.J.antlers);
-  for (const s of SIDES) { grp(s + 'Shoulder', root, L.J[s + 'Shoulder']); grp(s + 'Hip', root, L.J[s + 'Hip']); grp(s + 'Elbow', pivots[s + 'Shoulder'], L.J[s + 'Elbow']); grp(s + 'Knee', pivots[s + 'Hip'], L.J[s + 'Knee']); }
+  grp('neck', root, L.J.neck); grp('head', pivots.neck, L.J.head); grp('antlers', pivots.head, L.J.antlers);
+  for (const s of SIDES) { grp(s + 'Shoulder', root, L.J[s + 'Shoulder']); grp(s + 'Hip', root, L.J[s + 'Hip']); grp(s + 'Elbow', pivots[s + 'Shoulder'], L.J[s + 'Elbow']); grp(s + 'Knee', pivots[s + 'Hip'], L.J[s + 'Knee']); grp(s + 'Hock', pivots[s + 'Knee'], L.J[s + 'Hock']); }
+  const rim = {uCRimMoon: {value: new T.Color(0, 0, 0)}, uCRimFire: {value: new T.Color(0, 0, 0)}, uCFirePos: {value: new T.Vector3(0, -999, 0)}};   // E2-A1b: creature rim (moon + nearest fire), set per frame by engine/creature6rt.js
+  for (const [k, m] of Object.entries(mats)) addRim(m, rim, data.materials[k].bone ?? 0);
+  let tips = 0;
   const add = (joint, geo, mat, nm, cast = true) => { const m = new T.Mesh(geo, mat); m.name = `${name}:${nm}`; m.castShadow = cast; m.receiveShadow = true; m.userData.creature6 = true; pivots[joint].add(m); body.push(m); return m; };
   let eyeAt = null, eyeRot = [0, 0, 0];
   data.parts.forEach((p, i) => {
@@ -159,6 +237,9 @@ export function buildCreature6(data, {name = data.name ?? 'creature', tex = {}, 
     else if (p.gen === 'facePlate') { const f = facePlate(p, M); add(p.joint, f.geo, mat, nm); eyeAt = f.eyes; eyeRot = f.rot; }
     else if (p.gen === 'antler') { const a = antler(p, M, data.materials[p.moss], data.materials[p.lichen]); add(p.joint, a.geo, mat, nm); if (a.tuftG) add(p.joint, a.tuftG, mats[p.moss], nm + 'moss'); if (a.lichG) add(p.joint, a.lichG, mats[p.lichen], nm + 'lichen', false); }
     else if (p.gen === 'mossStrands') add(p.joint, mossStrands(p), mat, nm, false);
+    else if (p.gen === 'barkHull') add(p.joint, barkHull(p, M), mat, nm);
+    else if (p.gen === 'skull') { const k = skull(p, M); add(p.joint, xf(k.geo, p.at ?? [0, 0, 0], p.rot ?? [0, 0, 0]), mat, nm); const m4 = new T.Matrix4().compose(new T.Vector3(...(p.at ?? [0, 0, 0])), new T.Quaternion().setFromEuler(new T.Euler(...(p.rot ?? [0, 0, 0]).map(v => v * D2R))), new T.Vector3(1, 1, 1)); eyeAt = k.eyes.map(v => v.applyMatrix4(m4)); eyeRot = p.rot ?? [0, 0, 0]; }
+    else if (p.gen === 'rack') { const a = rack(p, M); tips += a.tips; add(p.joint, a.geo, mat, nm); if (a.tuftG) add(p.joint, a.tuftG, mats[p.moss], nm + 'moss'); if (a.discG) add(p.joint, a.discG, mats[p.lichen], nm + 'lichen', false); if (a.hangG) add(p.joint, a.hangG, mats[p.hangMat], nm + 'hang', false); }
     else { const sz = p.size, g = p.mesh === 'box' ? new T.BoxGeometry(...sz) : p.mesh === 'cyl' ? new T.CylinderGeometry(sz[0], sz[2] ?? sz[0], sz[1], 10) : p.mesh === 'cone' ? new T.CylinderGeometry(sz[0], sz[2] ?? 0, sz[1], 8)
         : p.mesh === 'ext' ? new T.ExtrudeGeometry(new T.Shape(p.shape.map(([x, y]) => new T.Vector2(x, y))), {depth: sz?.[2] ?? .1, bevelEnabled: false}) : new T.PlaneGeometry(sz[0], sz[1]);
       const m = add(p.joint, g, mat, nm, p.mesh !== 'card' && p.mesh !== 'plane'); m.position.set(...(p.offset ?? [0, 0, 0])); m.rotation.set(...(p.rot ?? [0, 0, 0]).map(v => v * D2R));
@@ -168,16 +249,30 @@ export function buildCreature6(data, {name = data.name ?? 'creature', tex = {}, 
   const E = data.eyes, eyes = [], eyeMats = [], halos = [], dot = dotTexture();
   (eyeAt ?? E.at.map(a => new T.Vector3(...a))).forEach((q, i) => {
     const em = new T.MeshBasicMaterial({color: '#ff2a1f', fog: false, toneMapped: false}); em.name = 'hero3:creature6-eye'; em.userData.creature6Eye = true;
-    const e = new T.Mesh(new T.SphereGeometry(E.size, 14, 10).scale(1, .82, .55), em); e.name = `${name}:eye${i}`; e.position.copy(q); e.rotation.set(...eyeRot.map(v => v * D2R)); pivots[E.joint].add(e); eyes.push(e); eyeMats.push(em);
-    if (dot) { const h = new T.Sprite(new T.SpriteMaterial({map: dot, color: '#ff2a1f', transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false})); h.name = `${name}:halo${i}`; h.position.copy(q).add(new T.Vector3(0, 0, .06)); h.scale.setScalar(E.size * E.halo); h.renderOrder = 7; pivots[E.joint].add(h); halos.push(h); }
+    const e = new T.Mesh(new T.SphereGeometry(E.size, 12, 8), em); e.name = `${name}:eye${i}`; e.position.copy(q); e.rotation.set(...eyeRot.map(v => v * D2R)); pivots[E.joint].add(e); eyes.push(e); eyeMats.push(em);
+    if (dot) { const h = new T.Sprite(new T.SpriteMaterial({map: dot, color: '#ff2a1f', transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false})); h.name = `${name}:halo${i}`; h.position.copy(q); h.scale.setScalar(E.size * E.halo); h.renderOrder = 7; pivots[E.joint].add(h); halos.push(h); }
   });
   const black = new T.MeshBasicMaterial({color: '#000000', fog: false}); black.name = 'creature6:unlit';
   for (const m of body) m.userData.mat0 = m.material;
   let unlit = false;
   const tris = () => body.concat(eyes).reduce((s, m) => s + (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3, 0);
-  return {root, pivots, body, eyes, halos, mats, layout: L, data, scale, kind: 'creature6', tris,
-    setEyes({color, hdr}) { for (const m of eyeMats) m.color.setRGB(...color).multiplyScalar(hdr); for (const h of halos) h.material.color.setRGB(...color).multiplyScalar(1.15); },
+  return {root, pivots, body, eyes, halos, mats, layout: L, data, scale, kind: 'creature6', tris, tips: () => tips, rim,
+    setEyes({color, hdr, scale: k = 1}) { for (const m of eyeMats) m.color.setRGB(...color).multiplyScalar(hdr); for (const e of eyes) e.scale.setScalar(k);
+      for (const h of halos) { h.material.color.setRGB(...color).multiplyScalar(E.haloK ?? 1.15); h.scale.setScalar(E.size * E.halo * k * k); } },
+    setRim(moon, fire, firePos) { rim.uCRimMoon.value.setRGB(...moon); rim.uCRimFire.value.setRGB(...fire); rim.uCFirePos.value.set(...firePos); },
     setUnlit(on) { if (on === unlit) return; unlit = on; for (const m of body) m.material = on ? black : m.userData.mat0; }};
+}
+// E2-A1b creature rim: a fresnel edge from above (moon) + an edge / wrap from the nearest fire (the bone skull, `bone` k, catches the fire)
+function addRim(m, U, bone = 0) {
+  if (m.isMeshBasicMaterial) return; const prev = m.onBeforeCompile, key0 = m.customProgramCacheKey?.bind(m), B = {value: bone};
+  m.onBeforeCompile = function (sh, r) { prev?.call(this, sh, r); Object.assign(sh.uniforms, U, {uCBone: B});
+    sh.fragmentShader = 'uniform vec3 uCRimMoon; uniform vec3 uCRimFire; uniform vec3 uCFirePos; uniform float uCBone;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', `{
+  vec3 nC = normalize(normal), vC = normalize(vViewPosition); float frC = pow(1.0 - clamp(abs(dot(nC, vC)), 0.0, 1.0), 2.2);
+  vec3 nW = normalize((vec4(nC, 0.0) * viewMatrix).xyz), wP = cameraPosition + transpose(mat3(viewMatrix)) * (-vViewPosition), toF = uCFirePos - wP; float dF = length(toF);
+  float fF = max(dot(nW, toF / max(dF, 1e-3)), 0.0) / (1.0 + dF * dF * 0.012);
+  gl_FragColor.rgb += uCRimMoon * frC * (0.35 + 0.65 * smoothstep(-0.3, 0.6, nW.y)) + uCRimFire * fF * (frC * 1.6 + uCBone); }
+#include <dithering_fragment>`); };
+  m.customProgramCacheKey = () => (key0?.() ?? '') + '|crim' + bone;
 }
 let dotTex = null;
 function dotTexture() {
