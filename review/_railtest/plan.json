@@ -1,0 +1,212 @@
+{
+ "spec": "engine/fixtures/flight/rail-test.json",
+ "cues": "engine/fixtures/flight/rail-test-cues.json",
+ "shots": [
+  {
+   "id": "CAMP",
+   "beat": false,
+   "t": 0,
+   "dur": 7.2,
+   "size": "wide",
+   "move": "flight",
+   "speed": 281,
+   "subject": "",
+   "why": "flight: establish the camp, glide past the campers, follow the stick, crash into the tree line"
+  },
+  {
+   "id": "CAVE",
+   "beat": false,
+   "t": 7.2,
+   "dur": 7.8,
+   "size": "medium",
+   "move": "flight",
+   "speed": 563,
+   "subject": "",
+   "why": "flight: establish the cave mouth, two campers, reveal from behind the cart, the camper at the mouth"
+  }
+ ],
+ "meanShot": 7.25,
+ "end": 15,
+ "gamecam": 0,
+ "wides": 1,
+ "partners": [],
+ "format5": {
+  "lengthS": 15,
+  "averageShotS": 1.25,
+  "insertH": {}
+ },
+ "season": false,
+ "framing": [],
+ "uiItems": 0,
+ "eggs": [],
+ "overlaps": 0,
+ "pan": {
+  "CAMP": {
+   "peak": 2.8107,
+   "at": 3.8,
+   "framedFrames": 127,
+   "exemptFrames": 293,
+   "exempt": [
+    {
+     "t0": 0,
+     "t1": 0.5,
+     "why": "establish-descent"
+    },
+    {
+     "t0": 0.5,
+     "t1": 1.9,
+     "why": "establish-descent"
+    },
+    {
+     "t0": 4.25,
+     "t1": 5.6,
+     "why": "follow"
+    },
+    {
+     "t0": 5.6,
+     "t1": 6.8,
+     "why": "crash"
+    },
+    {
+     "t0": 6.8,
+     "t1": 7.2,
+     "why": "crash"
+    }
+   ],
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    },
+    {
+     "stop": 1,
+     "peak": 1.9322,
+     "frames": 9
+    },
+    {
+     "stop": 2,
+     "peak": 1.5013,
+     "frames": 53
+    },
+    {
+     "stop": 3,
+     "peak": 2.8107,
+     "frames": 51
+    },
+    {
+     "stop": 4,
+     "peak": 0.3133,
+     "frames": 14
+    },
+    {
+     "stop": 5,
+     "peak": 0,
+     "frames": 0
+    },
+    {
+     "stop": 6,
+     "peak": 0,
+     "frames": 0
+    }
+   ]
+  },
+  "CAVE": {
+   "peak": 5.6282,
+   "at": 3.133,
+   "framedFrames": 371,
+   "exemptFrames": 97,
+   "exempt": [
+    {
+     "t0": 0,
+     "t1": 0.5,
+     "why": "establish-descent"
+    },
+    {
+     "t0": 0.5,
+     "t1": 1.6,
+     "why": "establish-descent"
+    }
+   ],
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    },
+    {
+     "stop": 1,
+     "peak": 0.5815,
+     "frames": 4
+    },
+    {
+     "stop": 2,
+     "peak": 3.9228,
+     "frames": 54
+    },
+    {
+     "stop": 3,
+     "peak": 5.6282,
+     "frames": 85
+    },
+    {
+     "stop": 4,
+     "peak": 1.9218,
+     "frames": 228
+    }
+   ]
+  }
+ },
+ "moods": {
+  "a": "FAIL",
+  "b": "PASS",
+  "c": "PASS",
+  "d": "FAIL",
+  "e": "PASS",
+  "f": "PASS",
+  "g": "PASS",
+  "h": "WARN",
+  "m": "WARN",
+  "t": "PASS",
+  "v": "WARN"
+ },
+ "errors": [
+  "CAMP: pan speed 281 %/s > 35 %",
+  "CAVE: pan speed 563 %/s > 35 %",
+  "a. mood + length: CAMP.6: length 0.40 s vs 1.2–2.2 s (fun, 67 % out)",
+  "d. breath + payoff: no shot is marked twist: true",
+  "d. breath + payoff: no payoff shot (mood: payoff)"
+ ],
+ "warnings": [
+  "a. mood + length: CAMP.0: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: CAMP.1: length 0.90 s vs 1.2–2.2 s (fun, 25 % out)",
+  "a. mood + length: CAMP.1: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: CAMP.2: length 0.90 s vs 1.2–2.2 s (fun, 25 % out)",
+  "a. mood + length: CAMP.2: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: CAMP.3: length 0.90 s vs 1.2–2.2 s (fun, 25 % out)",
+  "a. mood + length: CAMP.3: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: CAMP.4: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: CAMP.5: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: CAMP.6: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: CAVE.0: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: CAVE.1: length 0.90 s vs 1.2–2.2 s (fun, 25 % out)",
+  "a. mood + length: CAVE.1: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: CAVE.2: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: CAVE.3: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: CAVE.4: length 3.30 s vs 1.2–2.2 s (fun, 50 % out)",
+  "a. mood + length: CAVE.4: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "h. pacing curve: 0–10 s: 1 cuts/10 s (opening wants 5–7)",
+  "h. pacing curve: 10–15 s: 0 cuts/10 s (opening wants 5–7)",
+  "m. moodSeparation: no moodmeans.json: render, run stories/<slug>/measure.py, then plan again",
+  "v. voiceGap: silence of 1.05 s at 0.95 s (> 0.4 s between words)",
+  "v. voiceGap: silence of 0.55 s at 2.35 s (> 0.4 s between words)",
+  "v. voiceGap: silence of 0.55 s at 3.25 s (> 0.4 s between words)",
+  "v. voiceGap: silence of 0.55 s at 4.15 s (> 0.4 s between words)",
+  "v. voiceGap: silence of 0.65 s at 5.05 s (> 0.4 s between words)",
+  "v. voiceGap: silence of 0.85 s at 6.05 s (> 0.4 s between words)",
+  "v. voiceGap: silence of 0.75 s at 8.15 s (> 0.4 s between words)",
+  "v. voiceGap: silence of 0.55 s at 9.25 s (> 0.4 s between words)",
+  "v. voiceGap: silence of 0.65 s at 10.15 s (> 0.4 s between words)",
+  "v. voiceGap: silence of 0.65 s at 11.15 s (> 0.4 s between words)"
+ ]
+}
