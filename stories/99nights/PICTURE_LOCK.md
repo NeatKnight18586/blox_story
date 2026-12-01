@@ -1,6 +1,6 @@
 # PICTURE LOCK: "99 Nights" (E2, format 8)
 
-Owner-approved script (stories/99nights/script.txt), LONG variant. VO: `voice.wav` (1.7_AATROX.WAV), 91.6 s raw, ≈ 96 s after 3 meme gaps.
+Owner-approved script (stories/99nights/script.txt), LONG variant. VO: `voice.wav` (1.7_AATROX.WAV), 91.6 s, no meme gaps (owner, 2026-12-02).
 Rows are anchored to WORDS (times come from cues.json). Format 8: camera v2 flight rail, look v3 (outline OFF), 60 fps, R6 joint mode + r6clips.
 Read docs/PRODUCTION.md first: this lock was written to it (fair-play mystery, clue planted twice, every setup pays off).
 
@@ -21,12 +21,7 @@ C1 frame 0: a faint orange glow deep in the forest behind the Deer (tiny, almost
 Second fair clue: row 6 "chewing" = Kevin eating marshmallows (paid off row 30).
 
 ## Audio
-VO words never cut/overlapped/ducked. Meme gaps only at these word boundaries (gap = clip + 0.15 s, 20 ms fades). Owner picks the clips.
-| Gap | After the word | Clip |
-|---|---|---|
-| G1 | "chewing." (row 6) | owner's pick (comic) |
-| G2 | "Long story." (row 8) | owner's pick (deadpan beat) |
-| G3 | "on his third." (row 30) | owner's pick (callback to G1) |
+VO plays straight through: no meme clips, no gaps, no ducking, no overlaps. Owner rule (2026-12-02): no meme clips in any episode from now on.
 No stingers. Video ends 0.5 s after "home." (row 42).
 
 ## Cast
@@ -40,9 +35,9 @@ HERO (narrator) · LULU (LITTLE) · KEVIN (SECOND) · MIA (troupe, first victim)
 | 3 | Let it go out... and you're gone by morning. | Dawn: an empty tent, flap blowing; sleeping bag; a half-toasted marshmallow on a stick, still smoking | gone | hard cut (time) → `establish` slow push | camp, dawn | | strange concrete object |
 | 4 | Every year, some kids vanish. | A tree trunk covered in hand-drawn MISSING flyers (kid doodle portraits) | vanish | glide up the trunk | trail | | readable sign = rewind bait |
 | 5 | Everyone says the Deer eats them. | Kids whispering around the fire, one mimes big chomping hands; Lulu clings to the hero | eats | F2 glide | camp | | |
-| 6 | Kevin swears he heard chewing. | KEVIN deadpan, eyes wide, nodding slowly | chewing | `frame` mcu | camp | fair clue 2 | + G1 |
+| 6 | Kevin swears he heard chewing. | KEVIN deadpan, eyes wide, nodding slowly | chewing | `frame` mcu | camp | fair clue 2 | |
 | 7 | I'm not scared of the Deer. | HERO calm, arms crossed, by his fire | scared | `frame` | camp | | hero on screen by ~9 s |
-| 8 | I'm only scared of cheeseburgers. Long story. | Hero looks INTO THE LENS, deadpan (the one 4th-wall beat) | cheeseburgers | push-in cu | camp | | Fear Bell callback + G2 |
+| 8 | I'm only scared of cheeseburgers. Long story. | Hero looks INTO THE LENS, deadpan (the one 4th-wall beat) | cheeseburgers | push-in cu | camp | | Fear Bell callback |
 | 9 | My little sister, Lulu, is scared of everything else. | Lulu hiding under a sleeping bag, one eye peeking; an owl hoots, she dives deeper | scared | `frame` | camp | | stakes set |
 | 10 | Night ten. Mia's fire died in the wind. | Tally NIGHT 10 → gust; Mia's small fire shrinks to smoke (fireOut) | died | hard cut (board) → `follow` the smoke | Mia's tent | | |
 | 11 | Red eyes came out of the trees. | Two red eyes open in the black treeline beyond Mia's tent | eyes | slow push into the dark | Mia's tent | | never show contact |
@@ -64,7 +59,7 @@ HERO (narrator) · LULU (LITTLE) · KEVIN (SECOND) · MIA (troupe, first victim)
 | 27 | A cave, with a fire as big as a house. | Cave mouth opens into a huge chamber; a bonfire taller than a house | house | `reveal` past the rock edge → establish | cave | | SET PIECE 2 |
 | 28 | And around it... every missing kid. | Mia + the 3 tent kids + others sitting around it, warm, cozy | kid | glide around the circle | cave | | |
 | 29 | Warm. Safe. Toasting marshmallows. | Kids toasting marshmallows, smiling; Lulu set down among them | Safe | glide | cave | | |
-| 30 | Kevin was on his third. | Kevin chewing, cheeks full, marshmallow stick in each hand | third | `frame` mcu | cave | pays off row 6 | + G3 |
+| 30 | Kevin was on his third. | Kevin chewing, cheeks full, marshmallow stick in each hand | third | `frame` mcu | cave | pays off row 6 | |
 | 31 | The Deer was never eating us. | The Deer sitting quietly behind the kids at the fire | never | slow push | cave | | |
 | 32 | It carried cold kids to the one fire that never dies. | Flash-back image: the Deer carrying a shivering kid through the cold, dark forest | carried | `follow` | forest | fair: all shots agree | |
 | 33 | But a Deer can't swing an axe. | The Deer fumbling an axe with its long fingers; it drops it | axe | `frame` | cave | | gentle comedy |
