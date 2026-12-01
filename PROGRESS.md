@@ -166,7 +166,7 @@ new PASSES (0 missing, 0 out of order, max onset 45 ms, shortest 70 ms). Tests: 
 three-quarter on the pillar top, Pickles gasp_step_back ×2 + scream face (no cling/hug pose exists; engine pose needed to hug). Final: final.sh (45 frames re-rendered, rest cache),
 qc PASS, gaps G1 −12.2 / G2 −20.8 / G3 −19.3 dB; master + proxy audio identical per window.
 
-## LOOK V3 + NIGHT/FIRELIGHT (ENGINE slot, Opus; branch claude/look-v3-night-firelight; NOT merged — owner review)
+## LOOK V3 + NIGHT/FIRELIGHT (ENGINE slot, Opus; branch claude/sharp-goodall-7i974n; NOT merged — owner review)
 Speed (L1 rail-test, 1080×1920, local SwiftShader 4 cores, every 5th frame): cause = format 8 flight motion blur rendered 8 FULL-RES sub-frames (+ outline MRT)
 on 201/900 frames (22 %, speeds 2–28 % width/frame) = ~5.0 s each ≈ 2/3 of render time (+ ~21 s shader compile on each page's first frame). Fix: sub-frames at
 half resolution (linear upsample; mean diff 0.5–1.0/255 vs the old blur) + count = ceil(speed × width / 4 px), 3–8 (`flightBlur: 'fixed'` = old). 1.674 → 0.901 s/frame
