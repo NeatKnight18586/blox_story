@@ -1,11 +1,11 @@
 ┌─────────┬────────┬───────┬─────┬─────┬──────────┬──────────┬───────────┬───────┬─────────┐
 │ (index) │ id     │ beat  │ t   │ dur │ size     │ move     │ loc       │ speed │ subject │
 ├─────────┼────────┼───────┼─────┼─────┼──────────┼──────────┼───────────┼───────┼─────────┤
-│ 0       │ 'CAMP' │ false │ 0   │ 7.2 │ 'wide'   │ 'flight' │ undefined │ 281   │ ''      │
-│ 1       │ 'CAVE' │ false │ 7.2 │ 7.8 │ 'medium' │ 'flight' │ undefined │ 563   │ ''      │
+│ 0       │ 'CAMP' │ false │ 0   │ 7.2 │ 'wide'   │ 'flight' │ undefined │ 57    │ ''      │
+│ 1       │ 'CAVE' │ false │ 7.2 │ 7.8 │ 'medium' │ 'flight' │ undefined │ 141   │ ''      │
 └─────────┴────────┴───────┴─────┴─────┴──────────┴──────────┴───────────┴───────┴─────────┘
-pan CAMP: framed peak 281.1 %/s at 3.8 s over 127 framed frames (limit 35); exempt 293 frames: establish-descent 0–0.5 s, establish-descent 0.5–1.9 s, follow 4.25–5.6 s, crash 5.6–6.8 s, crash 6.8–7.2 s
-pan CAVE: framed peak 562.8 %/s at 3.133 s over 371 framed frames (limit 35); exempt 97 frames: establish-descent 0–0.5 s, establish-descent 0.5–1.6 s
+pan CAMP: framed peak 57.0 %/s at 3.7 s over 97 framed frames (limit 35); exempt 293 frames: establish-descent 0–0.5 s, establish-descent 0.5–1.9 s, follow 4.25–5.6 s, crash 5.6–6.8 s, crash 6.8–7.2 s
+pan CAVE: framed peak 140.7 %/s at 3.5 s over 87 framed frames (limit 35); exempt 97 frames: establish-descent 0–0.5 s, establish-descent 0.5–1.6 s
 WARN  a. mood + length: CAMP.0: move flight is not a fun move (track, orbit, snap, gamecam)
 WARN  a. mood + length: CAMP.1: length 0.90 s vs 1.2–2.2 s (fun, 25 % out)
 WARN  a. mood + length: CAMP.1: move flight is not a fun move (track, orbit, snap, gamecam)
@@ -15,7 +15,6 @@ WARN  a. mood + length: CAMP.3: length 0.90 s vs 1.2–2.2 s (fun, 25 % out)
 WARN  a. mood + length: CAMP.3: move flight is not a fun move (track, orbit, snap, gamecam)
 WARN  a. mood + length: CAMP.4: move flight is not a fun move (track, orbit, snap, gamecam)
 WARN  a. mood + length: CAMP.5: move flight is not a fun move (track, orbit, snap, gamecam)
-WARN  a. mood + length: CAMP.6: move flight is not a fun move (track, orbit, snap, gamecam)
 WARN  a. mood + length: CAVE.0: move flight is not a fun move (track, orbit, snap, gamecam)
 WARN  a. mood + length: CAVE.1: length 0.90 s vs 1.2–2.2 s (fun, 25 % out)
 WARN  a. mood + length: CAVE.1: move flight is not a fun move (track, orbit, snap, gamecam)
@@ -36,13 +35,11 @@ WARN  v. voiceGap: silence of 0.75 s at 8.15 s (> 0.4 s between words)
 WARN  v. voiceGap: silence of 0.55 s at 9.25 s (> 0.4 s between words)
 WARN  v. voiceGap: silence of 0.65 s at 10.15 s (> 0.4 s between words)
 WARN  v. voiceGap: silence of 0.65 s at 11.15 s (> 0.4 s between words)
-ERROR CAMP: pan speed 281 %/s > 35 %
-ERROR CAVE: pan speed 563 %/s > 35 %
-ERROR a. mood + length: CAMP.6: length 0.40 s vs 1.2–2.2 s (fun, 67 % out)
+ERROR CAMP: pan speed 57 %/s > 35 %
+ERROR CAVE: pan speed 141 %/s > 35 %
 ERROR d. breath + payoff: no shot is marked twist: true
 ERROR d. breath + payoff: no payoff shot (mood: payoff)
-FAIL a. mood + length
-       FAIL CAMP.6: length 0.40 s vs 1.2–2.2 s (fun, 67 % out)
+WARN a. mood + length
        WARN CAMP.0: move flight is not a fun move (track, orbit, snap, gamecam)
        WARN CAMP.1: length 0.90 s vs 1.2–2.2 s (fun, 25 % out)
        WARN CAMP.1: move flight is not a fun move (track, orbit, snap, gamecam)
@@ -52,7 +49,6 @@ FAIL a. mood + length
        WARN CAMP.3: move flight is not a fun move (track, orbit, snap, gamecam)
        WARN CAMP.4: move flight is not a fun move (track, orbit, snap, gamecam)
        WARN CAMP.5: move flight is not a fun move (track, orbit, snap, gamecam)
-       WARN CAMP.6: move flight is not a fun move (track, orbit, snap, gamecam)
        WARN CAVE.0: move flight is not a fun move (track, orbit, snap, gamecam)
        WARN CAVE.1: length 0.90 s vs 1.2–2.2 s (fun, 25 % out)
        WARN CAVE.1: move flight is not a fun move (track, orbit, snap, gamecam)
@@ -89,4 +85,4 @@ WARN v. voiceGap
 cuts per 10 s (pacing curve)
     0–10    s |█         |    1  opening 5–7  WARN
    10–15    s |          |    0  opening 5–7  WARN
-{"shots":2,"meanShot":7.25,"end":15,"gamecam":0,"wides":1,"partners":[],"format5":{"lengthS":15,"averageShotS":1.25,"insertH":{}},"season":false,"framing":[],"uiItems":0,"eggs":[],"overlaps":0,"pan":{"CAMP":{"peak":2.8107,"at":3.8,"framedFrames":127,"exemptFrames":293,"exempt":[{"t0":0,"t1":0.5,"why":"establish-descent"},{"t0":0.5,"t1":1.9,"why":"establish-descent"},{"t0":4.25,"t1":5.6,"why":"follow"},{"t0":5.6,"t1":6.8,"why":"crash"},{"t0":6.8,"t1":7.2,"why":"crash"}],"perStop":[{"stop":0,"peak":0,"frames":0},{"stop":1,"peak":1.9322,"frames":9},{"stop":2,"peak":1.5013,"frames":53},{"stop":3,"peak":2.8107,"frames":51},{"stop":4,"peak":0.3133,"frames":14},{"stop":5,"peak":0,"frames":0},{"stop":6,"peak":0,"frames":0}]},"CAVE":{"peak":5.6282,"at":3.133,"framedFrames":371,"exemptFrames":97,"exempt":[{"t0":0,"t1":0.5,"why":"establish-descent"},{"t0":0.5,"t1":1.6,"why":"establish-descent"}],"perStop":[{"stop":0,"peak":0,"frames":0},{"stop":1,"peak":0.5815,"frames":4},{"stop":2,"peak":3.9228,"frames":54},{"stop":3,"peak":5.6282,"frames":85},{"stop":4,"peak":1.9218,"frames":228}]}},"moods":{"a":"FAIL","b":"PASS","c":"PASS","d":"FAIL","e":"PASS","f":"PASS","g":"PASS","h":"WARN","m":"WARN","t":"PASS","v":"WARN"},"errors":5,"warnings":30,"result":"FAIL"}
+{"shots":2,"meanShot":7.25,"end":15,"gamecam":0,"wides":1,"partners":[],"format5":{"lengthS":15,"averageShotS":1.25,"insertH":{}},"season":false,"framing":[],"uiItems":0,"eggs":[],"overlaps":0,"pan":{"CAMP":{"peak":0.5703,"at":3.7,"framedFrames":97,"exemptFrames":293,"exempt":[{"t0":0,"t1":0.5,"why":"establish-descent"},{"t0":0.5,"t1":1.9,"why":"establish-descent"},{"t0":4.25,"t1":5.6,"why":"follow"},{"t0":5.6,"t1":6.8,"why":"crash"},{"t0":6.8,"t1":7.2,"why":"crash"}],"perStop":[{"stop":0,"peak":0,"frames":0},{"stop":1,"peak":0.3728,"frames":22},{"stop":2,"peak":0.5026,"frames":25},{"stop":3,"peak":0.5703,"frames":25},{"stop":4,"peak":0.453,"frames":25},{"stop":5,"peak":0,"frames":0},{"stop":6,"peak":0,"frames":0}]},"CAVE":{"peak":1.4065,"at":3.5,"framedFrames":87,"exemptFrames":97,"exempt":[{"t0":0,"t1":0.5,"why":"establish-descent"},{"t0":0.5,"t1":1.6,"why":"establish-descent"}],"perStop":[{"stop":0,"peak":0,"frames":0},{"stop":1,"peak":0.245,"frames":25},{"stop":2,"peak":0.4831,"frames":19},{"stop":3,"peak":1.4065,"frames":18},{"stop":4,"peak":0.0121,"frames":25}]}},"moods":{"a":"WARN","b":"PASS","c":"PASS","d":"FAIL","e":"PASS","f":"PASS","g":"PASS","h":"WARN","m":"WARN","t":"PASS","v":"WARN"},"errors":4,"warnings":29,"result":"FAIL"}

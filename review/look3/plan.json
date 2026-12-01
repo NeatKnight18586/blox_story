@@ -9,7 +9,7 @@
    "dur": 7.2,
    "size": "wide",
    "move": "flight",
-   "speed": 281,
+   "speed": 57,
    "subject": "",
    "why": "flight: establish the camp, glide past the campers, follow the stick, crash into the tree line"
   },
@@ -20,7 +20,7 @@
    "dur": 7.8,
    "size": "medium",
    "move": "flight",
-   "speed": 563,
+   "speed": 141,
    "subject": "",
    "why": "flight: establish the cave mouth, two campers, reveal from behind the cart, the camper at the mouth"
   }
@@ -42,9 +42,9 @@
  "overlaps": 0,
  "pan": {
   "CAMP": {
-   "peak": 2.8107,
-   "at": 3.8,
-   "framedFrames": 127,
+   "peak": 0.5703,
+   "at": 3.7,
+   "framedFrames": 97,
    "exemptFrames": 293,
    "exempt": [
     {
@@ -81,23 +81,23 @@
     },
     {
      "stop": 1,
-     "peak": 1.9322,
-     "frames": 9
+     "peak": 0.3728,
+     "frames": 22
     },
     {
      "stop": 2,
-     "peak": 1.5013,
-     "frames": 53
+     "peak": 0.5026,
+     "frames": 25
     },
     {
      "stop": 3,
-     "peak": 2.8107,
-     "frames": 51
+     "peak": 0.5703,
+     "frames": 25
     },
     {
      "stop": 4,
-     "peak": 0.3133,
-     "frames": 14
+     "peak": 0.453,
+     "frames": 25
     },
     {
      "stop": 5,
@@ -112,9 +112,9 @@
    ]
   },
   "CAVE": {
-   "peak": 5.6282,
-   "at": 3.133,
-   "framedFrames": 371,
+   "peak": 1.4065,
+   "at": 3.5,
+   "framedFrames": 87,
    "exemptFrames": 97,
    "exempt": [
     {
@@ -136,29 +136,29 @@
     },
     {
      "stop": 1,
-     "peak": 0.5815,
-     "frames": 4
+     "peak": 0.245,
+     "frames": 25
     },
     {
      "stop": 2,
-     "peak": 3.9228,
-     "frames": 54
+     "peak": 0.4831,
+     "frames": 19
     },
     {
      "stop": 3,
-     "peak": 5.6282,
-     "frames": 85
+     "peak": 1.4065,
+     "frames": 18
     },
     {
      "stop": 4,
-     "peak": 1.9218,
-     "frames": 228
+     "peak": 0.0121,
+     "frames": 25
     }
    ]
   }
  },
  "moods": {
-  "a": "FAIL",
+  "a": "WARN",
   "b": "PASS",
   "c": "PASS",
   "d": "FAIL",
@@ -171,9 +171,8 @@
   "v": "WARN"
  },
  "errors": [
-  "CAMP: pan speed 281 %/s > 35 %",
-  "CAVE: pan speed 563 %/s > 35 %",
-  "a. mood + length: CAMP.6: length 0.40 s vs 1.2–2.2 s (fun, 67 % out)",
+  "CAMP: pan speed 57 %/s > 35 %",
+  "CAVE: pan speed 141 %/s > 35 %",
   "d. breath + payoff: no shot is marked twist: true",
   "d. breath + payoff: no payoff shot (mood: payoff)"
  ],
@@ -187,7 +186,6 @@
   "a. mood + length: CAMP.3: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: CAMP.4: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: CAMP.5: move flight is not a fun move (track, orbit, snap, gamecam)",
-  "a. mood + length: CAMP.6: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: CAVE.0: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: CAVE.1: length 0.90 s vs 1.2–2.2 s (fun, 25 % out)",
   "a. mood + length: CAVE.1: move flight is not a fun move (track, orbit, snap, gamecam)",

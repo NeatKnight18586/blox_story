@@ -5,9 +5,9 @@
    5,
    8
   ],
-  "camH": [
-   2.5,
-   3.2
+  "camK": [
+   0.6,
+   0.75
   ],
   "pitch": [
    -5,
@@ -32,8 +32,8 @@
    "headroom": 0.17
   },
   "dGrid": [
-   5.2,
-   5.6,
+   5.05,
+   5.4,
    6,
    6.4,
    6.8,
@@ -43,9 +43,9 @@
   ],
   "hGrid": [
    0.5,
-   0.54,
-   0.57,
-   0.59
+   0.53,
+   0.55,
+   0.57
   ],
   "ynGrid": [
    0.34,
@@ -57,20 +57,20 @@
   "coherence": 1,
   "solve": {
    "dist": [
-    5.2,
-    7.9
+    5.02,
+    7.95
    ],
-   "camH": [
-    2.5,
-    3.2
+   "camK": [
+    0.601,
+    0.745
    ],
    "pitch": [
-    -5,
-    8
+    -4.4,
+    7.5
    ],
    "h": [
     0.46,
-    0.59
+    0.57
    ],
    "faceTop": 0.325,
    "headroom": 0.11,
@@ -108,31 +108,36 @@
    "t": 1.9,
    "m": {
     "kind": "frame",
-    "dist": 7.2,
-    "pitch": -4.511,
-    "h": 0.59,
-    "faceY": 0.25,
-    "headroom": 0.155,
+    "dist": 7.6,
+    "pitch": -5.157,
+    "h": 0.57,
+    "faceY": 0.3,
+    "headroom": 0.182,
     "faceX": -0.12,
-    "depth": 6.943,
-    "camH": 2.5,
+    "depth": 7.433,
+    "camH": 2.744,
+    "camK": 0.605,
     "second": "c2",
     "faceNear": 0,
-    "fails": []
+    "fails": [
+     "pitch -5.2° (-5 … 8)"
+    ]
    },
    "box": {
-    "y0": 0.1615,
-    "y1": 0.7604,
-    "h": 0.599,
+    "y0": 0.1875,
+    "y1": 0.7682,
+    "h": 0.5807,
     "clipped": false
    },
    "head": {
-    "y0": 0.1616,
-    "y1": 0.3713
+    "y0": 0.1921,
+    "y1": 0.3853
    },
-   "fails": [],
+   "fails": [
+    "pitch -5.2° (-5 … 8)"
+   ],
    "judged": true,
-   "ok": true
+   "ok": false
   },
   {
    "shot": "CAMP",
@@ -145,35 +150,31 @@
    "m": {
     "kind": "frame",
     "dist": 7.6,
-    "pitch": -8.673,
-    "h": 0.54,
+    "pitch": -3.82,
+    "h": 0.57,
     "faceY": 0.3,
-    "headroom": 0.117,
+    "headroom": 0.203,
     "faceX": -0.12,
-    "depth": 7.426,
-    "camH": 2.5,
+    "depth": 7.446,
+    "camH": 2.629,
+    "camK": 0.605,
     "second": "c3",
     "faceNear": 0,
-    "fails": [
-     "pitch -8.7° (-5 … 8)"
-    ]
+    "fails": []
    },
    "box": {
-    "y0": 0.0885,
-    "y1": 0.6641,
-    "h": 0.5755,
+    "y0": 0.1771,
+    "y1": 0.7839,
+    "h": 0.6068,
     "clipped": false
    },
    "head": {
-    "y0": 0.091,
-    "y1": 0.2704
+    "y0": 0.1796,
+    "y1": 0.3581
    },
-   "fails": [
-    "pitch -8.7° (-5 … 8)",
-    "rendered headroom 9 % (≥ 10 %)"
-   ],
+   "fails": [],
    "judged": true,
-   "ok": false
+   "ok": true
   },
   {
    "shot": "CAMP",
@@ -185,32 +186,33 @@
    "t": 3.7,
    "m": {
     "kind": "frame",
-    "dist": 6.8,
-    "pitch": -6.61,
-    "h": 0.59,
+    "dist": 7.2,
+    "pitch": -6.123,
+    "h": 0.5,
     "faceY": 0.3,
-    "headroom": 0.189,
+    "headroom": 0.187,
     "faceX": -0.12,
-    "depth": 6.697,
-    "camH": 2.5,
-    "second": "gear1",
+    "depth": 7.062,
+    "camH": 2.124,
+    "camK": 0.605,
+    "second": "c4",
     "faceNear": 0,
     "fails": [
-     "pitch -6.6° (-5 … 8)"
+     "pitch -6.1° (-5 … 8)"
     ]
    },
    "box": {
     "y0": 0.1797,
-    "y1": 0.7995,
-    "h": 0.6198,
+    "y1": 0.6953,
+    "h": 0.5156,
     "clipped": false
    },
    "head": {
-    "y0": 0.2321,
-    "y1": 0.3961
+    "y0": 0.2161,
+    "y1": 0.3618
    },
    "fails": [
-    "pitch -6.6° (-5 … 8)"
+    "pitch -6.1° (-5 … 8)"
    ],
    "judged": true,
    "ok": false
@@ -226,30 +228,35 @@
    "m": {
     "kind": "frame",
     "dist": 6.8,
-    "pitch": -2.923,
+    "pitch": -6.814,
     "h": 0.57,
-    "faceY": 0.25,
-    "headroom": 0.158,
+    "faceY": 0.3,
+    "headroom": 0.175,
     "faceX": 0.1,
-    "depth": 6.397,
-    "camH": 2.5,
+    "depth": 6.552,
+    "camH": 3.197,
+    "camK": 0.605,
     "second": "stick",
     "faceNear": 0,
-    "fails": []
+    "fails": [
+     "pitch -6.8° (-5 … 8)"
+    ]
    },
    "box": {
-    "y0": 0.1536,
-    "y1": 0.7552,
-    "h": 0.6016,
+    "y0": 0.1719,
+    "y1": 0.7786,
+    "h": 0.6068,
     "clipped": false
    },
    "head": {
-    "y0": 0.1573,
-    "y1": 0.3572
+    "y0": 0.1912,
+    "y1": 0.3707
    },
-   "fails": [],
+   "fails": [
+    "pitch -6.8° (-5 … 8)"
+   ],
    "judged": true,
-   "ok": true
+   "ok": false
   },
   {
    "shot": "CAMP",
@@ -317,30 +324,35 @@
    "m": {
     "kind": "frame",
     "dist": 7.2,
-    "pitch": -2.772,
+    "pitch": -6.466,
     "h": 0.57,
-    "faceY": 0.25,
-    "headroom": 0.158,
+    "faceY": 0.3,
+    "headroom": 0.176,
     "faceX": -0.12,
-    "depth": 6.818,
-    "camH": 2.5,
+    "depth": 6.963,
+    "camH": 3.197,
+    "camK": 0.605,
     "second": "c2",
     "faceNear": 0,
-    "fails": []
+    "fails": [
+     "pitch -6.5° (-5 … 8)"
+    ]
    },
    "box": {
-    "y0": 0.1536,
-    "y1": 0.7552,
-    "h": 0.6016,
+    "y0": 0.1693,
+    "y1": 0.7865,
+    "h": 0.6172,
     "clipped": false
    },
    "head": {
-    "y0": 0.1629,
-    "y1": 0.3757
+    "y0": 0.1888,
+    "y1": 0.3871
    },
-   "fails": [],
+   "fails": [
+    "pitch -6.5° (-5 … 8)"
+   ],
    "judged": true,
-   "ok": true
+   "ok": false
   },
   {
    "shot": "CAVE",
@@ -353,31 +365,32 @@
    "m": {
     "kind": "frame",
     "dist": 7.6,
-    "pitch": -7.522,
+    "pitch": -5.811,
     "h": 0.5,
     "faceY": 0.3,
-    "headroom": 0.206,
+    "headroom": 0.187,
     "faceX": -0.12,
-    "depth": 7.471,
-    "camH": 2.5,
+    "depth": 7.469,
+    "camH": 2.124,
+    "camK": 0.605,
     "second": "c2",
     "faceNear": 0,
     "fails": [
-     "pitch -7.5° (-5 … 8)"
+     "pitch -5.8° (-5 … 8)"
     ]
    },
    "box": {
-    "y0": 0.2005,
-    "y1": 0.7292,
-    "h": 0.5286,
+    "y0": 0.1823,
+    "y1": 0.7057,
+    "h": 0.5234,
     "clipped": false
    },
    "head": {
-    "y0": 0.2457,
-    "y1": 0.3805
+    "y0": 0.2213,
+    "y1": 0.3603
    },
    "fails": [
-    "pitch -7.5° (-5 … 8)"
+    "pitch -5.8° (-5 … 8)"
    ],
    "judged": true,
    "ok": false
@@ -392,36 +405,32 @@
    "t": 3.5,
    "m": {
     "kind": "frame",
-    "dist": 6.4,
-    "pitch": -10.3,
-    "h": 0.54,
+    "dist": 6.8,
+    "pitch": -4.24,
+    "h": 0.57,
     "faceY": 0.3,
-    "headroom": 0.113,
+    "headroom": 0.203,
     "faceX": 0,
-    "depth": 6.199,
-    "camH": 2.5,
+    "depth": 6.633,
+    "camH": 2.629,
+    "camK": 0.605,
     "second": "c1",
     "faceNear": 0,
-    "fails": [
-     "pitch -10.3° (-5 … 8)"
-    ]
+    "fails": []
    },
    "box": {
-    "y0": 0.0911,
-    "y1": 0.6823,
-    "h": 0.5911,
+    "y0": 0.1849,
+    "y1": 0.8073,
+    "h": 0.6224,
     "clipped": false
    },
    "head": {
-    "y0": 0.091,
-    "y1": 0.2716
+    "y0": 0.1859,
+    "y1": 0.3595
    },
-   "fails": [
-    "pitch -10.3° (-5 … 8)",
-    "rendered headroom 9 % (≥ 10 %)"
-   ],
+   "fails": [],
    "judged": true,
-   "ok": false
+   "ok": true
   },
   {
    "shot": "CAVE",
@@ -434,30 +443,514 @@
    "m": {
     "kind": "frame",
     "dist": 7.2,
-    "pitch": -4.514,
-    "h": 0.59,
-    "faceY": 0.25,
-    "headroom": 0.155,
+    "pitch": -6.636,
+    "h": 0.57,
+    "faceY": 0.3,
+    "headroom": 0.18,
     "faceX": -0.12,
-    "depth": 6.943,
-    "camH": 2.5,
+    "depth": 7.026,
+    "camH": 2.902,
+    "camK": 0.64,
     "second": "gear2",
     "faceNear": 0,
-    "fails": []
+    "fails": [
+     "pitch -6.6° (-5 … 8)"
+    ]
    },
    "box": {
-    "y0": 0.1536,
-    "y1": 0.776,
-    "h": 0.6224,
+    "y0": 0.1797,
+    "y1": 0.7865,
+    "h": 0.6068,
     "clipped": false
    },
    "head": {
-    "y0": 0.1495,
-    "y1": 0.3693
+    "y0": 0.1822,
+    "y1": 0.3823
    },
-   "fails": [],
+   "fails": [
+    "pitch -6.6° (-5 … 8)"
+   ],
    "judged": true,
+   "ok": false
+  }
+ ],
+ "dwell": [
+  {
+   "shot": "CAMP",
+   "stop": 1,
+   "subject": "c1",
+   "t": 2.4,
+   "onScreen": true,
    "ok": true
+  },
+  {
+   "shot": "CAMP",
+   "stop": 2,
+   "subject": "c2",
+   "t": 3.3,
+   "onScreen": true,
+   "ok": true
+  },
+  {
+   "shot": "CAMP",
+   "stop": 3,
+   "subject": "c3",
+   "t": 4.2,
+   "onScreen": true,
+   "ok": true
+  },
+  {
+   "shot": "CAMP",
+   "stop": 4,
+   "subject": "c4",
+   "t": 5.1,
+   "onScreen": true,
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 1,
+   "subject": "c4",
+   "t": 2.1,
+   "onScreen": true,
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 2,
+   "subject": "c3",
+   "t": 3,
+   "onScreen": false,
+   "ok": false
+  },
+  {
+   "shot": "CAVE",
+   "stop": 3,
+   "subject": "c2",
+   "t": 4,
+   "onScreen": true,
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 4,
+   "subject": "c1",
+   "t": 5,
+   "onScreen": true,
+   "ok": true
+  }
+ ],
+ "hold": [
+  {
+   "shot": "CAMP",
+   "min": 0.0933,
+   "at": 0.1,
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "min": 0.0697,
+   "at": 6.7,
+   "ok": true
+  }
+ ],
+ "bg": [
+  {
+   "shot": "CAMP",
+   "stop": 1,
+   "subject": "c1",
+   "frame": 114,
+   "t": 1.9,
+   "ground": 0.725,
+   "topNonGround": 0.84,
+   "fails": [],
+   "ok": true
+  },
+  {
+   "shot": "CAMP",
+   "stop": 1,
+   "subject": "c1",
+   "frame": 134,
+   "t": 2.23,
+   "ground": 0.831,
+   "topNonGround": 0.519,
+   "fails": [
+    "ground fills 83 % behind the subject (≤ 75 %)"
+   ],
+   "ok": false
+  },
+  {
+   "shot": "CAMP",
+   "stop": 2,
+   "subject": "c2",
+   "frame": 168,
+   "t": 2.8,
+   "ground": 0.698,
+   "topNonGround": 0.762,
+   "fails": [],
+   "ok": true
+  },
+  {
+   "shot": "CAMP",
+   "stop": 2,
+   "subject": "c2",
+   "frame": 188,
+   "t": 3.13,
+   "ground": 0.701,
+   "topNonGround": 0.823,
+   "fails": [],
+   "ok": true
+  },
+  {
+   "shot": "CAMP",
+   "stop": 3,
+   "subject": "c3",
+   "frame": 222,
+   "t": 3.7,
+   "ground": 0.856,
+   "topNonGround": 0.405,
+   "fails": [
+    "ground fills 86 % behind the subject (≤ 75 %)",
+    "only 41 % of the top 30 % is background (≥ 50 %)"
+   ],
+   "ok": false
+  },
+  {
+   "shot": "CAMP",
+   "stop": 3,
+   "subject": "c3",
+   "frame": 242,
+   "t": 4.03,
+   "ground": 0.862,
+   "topNonGround": 0.393,
+   "fails": [
+    "ground fills 86 % behind the subject (≤ 75 %)",
+    "only 39 % of the top 30 % is background (≥ 50 %)"
+   ],
+   "ok": false
+  },
+  {
+   "shot": "CAMP",
+   "stop": 4,
+   "subject": "c4",
+   "frame": 276,
+   "t": 4.6,
+   "ground": 0.67,
+   "topNonGround": 0.846,
+   "fails": [],
+   "ok": true
+  },
+  {
+   "shot": "CAMP",
+   "stop": 4,
+   "subject": "c4",
+   "frame": 296,
+   "t": 4.93,
+   "ground": 0.875,
+   "topNonGround": 0.384,
+   "fails": [
+    "ground fills 88 % behind the subject (≤ 75 %)",
+    "only 38 % of the top 30 % is background (≥ 50 %)"
+   ],
+   "ok": false
+  },
+  {
+   "shot": "CAVE",
+   "stop": 1,
+   "subject": "c4",
+   "frame": 528,
+   "t": 1.6,
+   "ground": 0.953,
+   "topNonGround": 0.148,
+   "fails": [
+    "ground fills 95 % behind the subject (≤ 75 %)",
+    "only 15 % of the top 30 % is background (≥ 50 %)"
+   ],
+   "ok": false
+  },
+  {
+   "shot": "CAVE",
+   "stop": 1,
+   "subject": "c4",
+   "frame": 548,
+   "t": 1.93,
+   "ground": 0.883,
+   "topNonGround": 0.372,
+   "fails": [
+    "ground fills 88 % behind the subject (≤ 75 %)",
+    "only 37 % of the top 30 % is background (≥ 50 %)"
+   ],
+   "ok": false
+  },
+  {
+   "shot": "CAVE",
+   "stop": 2,
+   "subject": "c3",
+   "frame": 582,
+   "t": 2.5,
+   "ground": 1,
+   "topNonGround": 0,
+   "fails": [
+    "ground fills 100 % behind the subject (≤ 75 %)",
+    "only 0 % of the top 30 % is background (≥ 50 %)"
+   ],
+   "ok": false
+  },
+  {
+   "shot": "CAVE",
+   "stop": 2,
+   "subject": "c3",
+   "frame": 602,
+   "t": 2.83,
+   "ground": 0.857,
+   "topNonGround": 0.427,
+   "fails": [
+    "ground fills 86 % behind the subject (≤ 75 %)",
+    "only 43 % of the top 30 % is background (≥ 50 %)"
+   ],
+   "ok": false
+  },
+  {
+   "shot": "CAVE",
+   "stop": 3,
+   "subject": "c2",
+   "frame": 642,
+   "t": 3.5,
+   "ground": 1,
+   "topNonGround": 0,
+   "fails": [
+    "ground fills 100 % behind the subject (≤ 75 %)",
+    "only 0 % of the top 30 % is background (≥ 50 %)"
+   ],
+   "ok": false
+  },
+  {
+   "shot": "CAVE",
+   "stop": 3,
+   "subject": "c2",
+   "frame": 662,
+   "t": 3.83,
+   "ground": 1,
+   "topNonGround": 0,
+   "fails": [
+    "ground fills 100 % behind the subject (≤ 75 %)",
+    "only 0 % of the top 30 % is background (≥ 50 %)"
+   ],
+   "ok": false
+  },
+  {
+   "shot": "CAVE",
+   "stop": 4,
+   "subject": "c1",
+   "frame": 702,
+   "t": 4.5,
+   "ground": 1,
+   "topNonGround": 0,
+   "fails": [
+    "ground fills 100 % behind the subject (≤ 75 %)",
+    "only 0 % of the top 30 % is background (≥ 50 %)"
+   ],
+   "ok": false
+  },
+  {
+   "shot": "CAVE",
+   "stop": 4,
+   "subject": "c1",
+   "frame": 722,
+   "t": 4.83,
+   "ground": 1,
+   "topNonGround": 0,
+   "fails": [
+    "ground fills 100 % behind the subject (≤ 75 %)",
+    "only 0 % of the top 30 % is background (≥ 50 %)"
+   ],
+   "ok": false
+  },
+  {
+   "shot": "CAVE",
+   "stop": 4,
+   "subject": "c1",
+   "frame": 732,
+   "t": 5,
+   "ground": 1,
+   "topNonGround": 0,
+   "fails": [
+    "ground fills 100 % behind the subject (≤ 75 %)",
+    "only 0 % of the top 30 % is background (≥ 50 %)"
+   ],
+   "ok": false
+  },
+  {
+   "shot": "CAVE",
+   "stop": 4,
+   "subject": "c1",
+   "frame": 762,
+   "t": 5.5,
+   "ground": 1,
+   "topNonGround": 0,
+   "fails": [
+    "ground fills 100 % behind the subject (≤ 75 %)",
+    "only 0 % of the top 30 % is background (≥ 50 %)"
+   ],
+   "ok": false
+  },
+  {
+   "shot": "CAVE",
+   "stop": 4,
+   "subject": "c1",
+   "frame": 792,
+   "t": 6,
+   "ground": 1,
+   "topNonGround": 0,
+   "fails": [
+    "ground fills 100 % behind the subject (≤ 75 %)",
+    "only 0 % of the top 30 % is background (≥ 50 %)"
+   ],
+   "ok": false
+  },
+  {
+   "shot": "CAVE",
+   "stop": 4,
+   "subject": "c1",
+   "frame": 822,
+   "t": 6.5,
+   "ground": 1,
+   "topNonGround": 0,
+   "fails": [
+    "ground fills 100 % behind the subject (≤ 75 %)",
+    "only 0 % of the top 30 % is background (≥ 50 %)"
+   ],
+   "ok": false
+  },
+  {
+   "shot": "CAVE",
+   "stop": 4,
+   "subject": "c1",
+   "frame": 852,
+   "t": 7,
+   "ground": 0.994,
+   "topNonGround": 0.017,
+   "fails": [
+    "ground fills 99 % behind the subject (≤ 75 %)",
+    "only 2 % of the top 30 % is background (≥ 50 %)"
+   ],
+   "ok": false
+  },
+  {
+   "shot": "CAVE",
+   "stop": 4,
+   "subject": "c1",
+   "frame": 882,
+   "t": 7.5,
+   "ground": 0.969,
+   "topNonGround": 0.09,
+   "fails": [
+    "ground fills 97 % behind the subject (≤ 75 %)",
+    "only 9 % of the top 30 % is background (≥ 50 %)"
+   ],
+   "ok": false
+  }
+ ],
+ "pass": [
+  {
+   "shot": "CAMP",
+   "stop": 1,
+   "subject": "c1",
+   "runs": []
+  },
+  {
+   "shot": "CAMP",
+   "stop": 2,
+   "subject": "c2",
+   "runs": [
+    {
+     "t0": 2.5,
+     "max": 0.1836,
+     "face": true,
+     "blur": true,
+     "n": 7,
+     "t1": 2.7,
+     "dur": 0.233,
+     "fails": [
+      "touches the face box"
+     ],
+     "ok": false
+    }
+   ]
+  },
+  {
+   "shot": "CAMP",
+   "stop": 3,
+   "subject": "c3",
+   "runs": [
+    {
+     "t0": 3.4,
+     "max": 0.1926,
+     "face": true,
+     "blur": true,
+     "n": 4,
+     "t1": 3.5,
+     "dur": 0.133,
+     "fails": [
+      "touches the face box"
+     ],
+     "ok": false
+    }
+   ]
+  },
+  {
+   "shot": "CAMP",
+   "stop": 4,
+   "subject": "c4",
+   "runs": []
+  },
+  {
+   "shot": "CAVE",
+   "stop": 1,
+   "subject": "c4",
+   "runs": []
+  },
+  {
+   "shot": "CAVE",
+   "stop": 2,
+   "subject": "c3",
+   "runs": [
+    {
+     "t0": 2.2,
+     "max": 0.2044,
+     "face": false,
+     "blur": true,
+     "n": 4,
+     "t1": 2.3,
+     "dur": 0.133,
+     "fails": [],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "shot": "CAVE",
+   "stop": 3,
+   "subject": "c2",
+   "runs": []
+  },
+  {
+   "shot": "CAVE",
+   "stop": 4,
+   "subject": "c1",
+   "runs": [
+    {
+     "t0": 4.2,
+     "max": 0.0831,
+     "face": false,
+     "blur": true,
+     "n": 1,
+     "t1": 4.2,
+     "dur": 0.033,
+     "fails": [],
+     "ok": true
+    }
+   ]
   }
  ]
 }
