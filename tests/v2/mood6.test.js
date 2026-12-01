@@ -127,3 +127,19 @@ test('tripCheck: freeze ≥ 8 frames and ground hold ≥ 0.6 s, else FAIL', () =
   const ok = {id: 'S3', freeze: [.9, 8], actions: [{verb: 'trip_fall', hold: .6}]}; assert.equal(tripCheck({shots: [ok]}).level, 'PASS'); assert.match(tripCheck({shots: [ok]}).items[0], /freeze 8 f .* hold 0\.60 s/);
   assert.equal(tripCheck({shots: [{...ok, freeze: [.9, 4]}]}).level, 'FAIL'); assert.equal(tripCheck({shots: [{...ok, actions: [{verb: 'trip_fall'}]}]}).level, 'FAIL');
 });
+
+// L1-FIX: the pace gate (dead stretch + voiceGap) is independent of `moods`; moods must bind its shader uniforms (a world without post 'cine' rendered black)
+import {checkPace} from '../../engine/plancheck6.js';
+import {readFileSync as rf} from 'node:fs';
+test('pace gate runs without moods (format 8): a dead stretch fails, voice gaps warn', () => {
+  const shots = [{id: 'A', start: 0, frames: 600, move: 'flight', arrivals: [1, 5]}], cues = {lines: [{line: 1, words: [{w: 'one', start: .2, end: .5}, {w: 'two', start: 1.5, end: 1.8}]}]};
+  const r = checkPace({shots, cues, spec: {format: 8, fps: 60}, fps: 60});
+  assert.equal(r.checks.b.level, 'FAIL'); assert.match(r.errors.join(), /dead stretch/); assert.equal(r.checks.v.level, 'WARN');
+  const ok = checkPace({shots: [{id: 'A', start: 0, frames: 600, move: 'flight', arrivals: [.5, 1.2, 2.2, 3.2, 4.2, 5.2, 6.2, 7.2, 8.2, 9.2]}], cues: {lines: []}, spec: {format: 8, fps: 60}, fps: 60});
+  assert.equal(ok.checks.b.level, 'PASS');
+});
+test('moods world lighting: the shader term binds its uniforms (Object.assign(sh.uniforms, MOODU) is code, not a comment)', () => {
+  const src = rf(new URL('../../engine/episode.js', import.meta.url), 'utf8').split('\n');
+  const i = src.findIndex(l => l.includes('Object.assign(sh.uniforms, MOODU)')); assert.ok(i >= 0, 'the binding exists');
+  assert.ok(!/\/\/.*Object\.assign\(sh\.uniforms, MOODU\)/.test(src[i]), 'not inside a // comment: ' + src[i].slice(0, 80));
+});

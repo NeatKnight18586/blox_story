@@ -1,0 +1,35 @@
+{
+ "render": {
+  "size": "1080x1920",
+  "fps": 60,
+  "frames": 900,
+  "blurredFrames": 122,
+  "secPerFrameNormal": 0.569,
+  "secPerFrameBlurred8x": 4.892,
+  "wallSec2workers": 550.7,
+  "projection75s": {
+   "frames": 4500,
+   "blurShare": 0.136,
+   "singlePageMin": 86.6,
+   "twoWorkersMin": 45.9
+  }
+ },
+ "gates": {
+  "seek": "PASS 9 probes",
+  "stability": "PASS 31 views worst 0.13 %",
+  "fgleak": "FAIL 9/14 (terrain under a 2-stud camera + establish ground + the reveal cart)",
+  "planPace": "b. no dead stretch PASS; plan FAIL on per-shot rules (pan 308/435 %/s > 35, flight 7.2/7.8 s vs 1.2\u20135) + no twist/payoff (no story)"
+ },
+ "warnings": [
+  "CAMP: speed \u00d70.35 at 1.90 s (17.4 \u2192 6.2 studs/s)",
+  "CAVE: speed \u00d70.33 at 1.60 s (20.2 \u2192 6.6 studs/s)"
+ ],
+ "clearanceFixes": [
+  "CAMP: clearance 0.05 studs (a person) on segment 2 (1.90\u20132.80 s): arced right 1.5 \u2192 1.07",
+  "CAMP: clearance 0.24 studs (a person) on segment 3 (2.80\u20133.70 s): arced right 1.5 \u2192 1.22",
+  "CAMP: clearance -0.31 studs (a person) on segment 4 (3.70\u20134.60 s): arced right 1.5 \u2192 1.02",
+  "CAMP: clearance 0.51 studs (a person) on segment 5 (4.60\u20135.60 s): arced right 1.5 \u2192 1.63",
+  "CAVE: clearance 0.55 studs (a person) on segment 2 (1.60\u20132.50 s): arced right 1.5 \u2192 1.70",
+  "CAVE: clearance 0.06 studs (a person) on segment 5 (3.50\u20134.50 s): arced right 1.5 \u2192 1.59"
+ ]
+}

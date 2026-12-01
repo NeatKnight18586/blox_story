@@ -1,0 +1,402 @@
+{
+ "spec": "engine/fixtures/flight/rail-test.json",
+ "max": 0.1,
+ "rows": [
+  {
+   "frame": 30,
+   "stop": 0,
+   "type": "establish",
+   "subject": null,
+   "cover": 0,
+   "skipped": "establish: no subject box",
+   "hits": [],
+   "id": "CAMP",
+   "ok": true,
+   "msg": "CAMP: stop 0 (establish): skipped, establish: no subject box"
+  },
+  {
+   "frame": 50,
+   "stop": 0,
+   "type": "establish",
+   "subject": null,
+   "cover": 0,
+   "skipped": "establish: no subject box",
+   "hits": [],
+   "id": "CAMP",
+   "ok": true,
+   "msg": "CAMP: stop 0 (establish): skipped, establish: no subject box"
+  },
+  {
+   "frame": 114,
+   "stop": 1,
+   "type": "frame",
+   "subject": "c1",
+   "cover": 0,
+   "far": 6.51,
+   "box": [
+    -0.1323,
+    0.1196,
+    1.0547,
+    0.7505
+   ],
+   "hits": [],
+   "id": "CAMP",
+   "ok": true,
+   "msg": "CAMP: stop 1 (frame c1): occlusion of the subject's box 0.0 % (≤ 10 %, ground excluded)"
+  },
+  {
+   "frame": 134,
+   "stop": 1,
+   "type": "frame",
+   "subject": "c1",
+   "cover": 0,
+   "far": 6.87,
+   "box": [
+    0.0252,
+    0.1532,
+    1.0041,
+    0.742
+   ],
+   "hits": [],
+   "id": "CAMP",
+   "ok": true,
+   "msg": "CAMP: stop 1 (frame c1): occlusion of the subject's box 0.0 % (≤ 10 %, ground excluded)"
+  },
+  {
+   "frame": 171,
+   "stop": 2,
+   "type": "frame",
+   "subject": "c2",
+   "cover": 0,
+   "far": 6.12,
+   "box": [
+    -0.0205,
+    0.1477,
+    0.992,
+    0.7694
+   ],
+   "hits": [],
+   "id": "CAMP",
+   "ok": true,
+   "msg": "CAMP: stop 2 (frame c2): occlusion of the subject's box 0.0 % (≤ 10 %, ground excluded)"
+  },
+  {
+   "frame": 191,
+   "stop": 2,
+   "type": "frame",
+   "subject": "c2",
+   "cover": 0,
+   "far": 5.81,
+   "box": [
+    0.0156,
+    0.1281,
+    1.0353,
+    0.7893
+   ],
+   "hits": [],
+   "id": "CAMP",
+   "ok": true,
+   "msg": "CAMP: stop 2 (frame c2): occlusion of the subject's box 0.0 % (≤ 10 %, ground excluded)"
+  },
+  {
+   "frame": 228,
+   "stop": 3,
+   "type": "frame",
+   "subject": "c3",
+   "cover": 0,
+   "far": 5.28,
+   "box": [
+    -0.0354,
+    0.1331,
+    0.897,
+    0.7141
+   ],
+   "hits": [],
+   "id": "CAMP",
+   "ok": true,
+   "msg": "CAMP: stop 3 (frame c3): occlusion of the subject's box 0.0 % (≤ 10 %, ground excluded)"
+  },
+  {
+   "frame": 248,
+   "stop": 3,
+   "type": "frame",
+   "subject": "c3",
+   "cover": 0,
+   "far": 5.57,
+   "box": [
+    0.0228,
+    0.1774,
+    0.9265,
+    0.7147
+   ],
+   "hits": [],
+   "id": "CAMP",
+   "ok": true,
+   "msg": "CAMP: stop 3 (frame c3): occlusion of the subject's box 0.0 % (≤ 10 %, ground excluded)"
+  },
+  {
+   "frame": 285,
+   "stop": 4,
+   "type": "frame",
+   "subject": "c4",
+   "cover": 0.0286,
+   "far": 6.37,
+   "box": [
+    -0.1158,
+    0.103,
+    1.0028,
+    0.8126
+   ],
+   "hits": [],
+   "id": "CAMP",
+   "ok": true,
+   "msg": "CAMP: stop 4 (frame c4): occlusion of the subject's box 2.9 % (≤ 10 %, ground excluded)"
+  },
+  {
+   "frame": 305,
+   "stop": 4,
+   "type": "frame",
+   "subject": "c4",
+   "cover": 0,
+   "far": 5.35,
+   "box": [
+    -0.1993,
+    0.0597,
+    1.2019,
+    0.8769
+   ],
+   "hits": [],
+   "id": "CAMP",
+   "ok": true,
+   "msg": "CAMP: stop 4 (frame c4): occlusion of the subject's box 0.0 % (≤ 10 %, ground excluded)"
+  },
+  {
+   "frame": 357,
+   "stop": 5,
+   "type": "follow",
+   "subject": "stick",
+   "cover": 0,
+   "far": 3.46,
+   "box": [
+    0.3986,
+    0.3244,
+    0.6273,
+    0.7034
+   ],
+   "hits": [],
+   "id": "CAMP",
+   "ok": true,
+   "msg": "CAMP: stop 5 (follow stick): occlusion of the subject's box 0.0 % (≤ 10 %, ground excluded)"
+  },
+  {
+   "frame": 377,
+   "stop": 5,
+   "type": "follow",
+   "subject": "stick",
+   "cover": 0,
+   "far": 3.45,
+   "box": [
+    0.128,
+    0.4628,
+    0.8251,
+    0.6217
+   ],
+   "hits": [],
+   "id": "CAMP",
+   "ok": true,
+   "msg": "CAMP: stop 5 (follow stick): occlusion of the subject's box 0.0 % (≤ 10 %, ground excluded)"
+  },
+  {
+   "frame": 408,
+   "stop": 6,
+   "type": "crash",
+   "subject": null,
+   "cover": 0,
+   "skipped": "crash: no subject box",
+   "hits": [],
+   "id": "CAMP",
+   "ok": true,
+   "msg": "CAMP: stop 6 (crash): skipped, crash: no subject box"
+  },
+  {
+   "frame": 428,
+   "stop": 6,
+   "type": "crash",
+   "subject": null,
+   "cover": 0,
+   "skipped": "crash: no subject box",
+   "hits": [],
+   "id": "CAMP",
+   "ok": true,
+   "msg": "CAMP: stop 6 (crash): skipped, crash: no subject box"
+  },
+  {
+   "frame": 462,
+   "stop": 0,
+   "type": "establish",
+   "subject": null,
+   "cover": 0,
+   "skipped": "establish: no subject box",
+   "hits": [],
+   "id": "CAVE",
+   "ok": true,
+   "msg": "CAVE: stop 0 (establish): skipped, establish: no subject box"
+  },
+  {
+   "frame": 482,
+   "stop": 0,
+   "type": "establish",
+   "subject": null,
+   "cover": 0,
+   "skipped": "establish: no subject box",
+   "hits": [],
+   "id": "CAVE",
+   "ok": true,
+   "msg": "CAVE: stop 0 (establish): skipped, establish: no subject box"
+  },
+  {
+   "frame": 528,
+   "stop": 1,
+   "type": "frame",
+   "subject": "c4",
+   "cover": 0,
+   "far": 5.56,
+   "box": [
+    -0.0507,
+    0.0141,
+    1.1004,
+    0.8722
+   ],
+   "hits": [],
+   "id": "CAVE",
+   "ok": true,
+   "msg": "CAVE: stop 1 (frame c4): occlusion of the subject's box 0.0 % (≤ 10 %, ground excluded)"
+  },
+  {
+   "frame": 548,
+   "stop": 1,
+   "type": "frame",
+   "subject": "c4",
+   "cover": 0,
+   "far": 5.11,
+   "box": [
+    -0.457,
+    0.0049,
+    1.3344,
+    0.8804
+   ],
+   "hits": [],
+   "id": "CAVE",
+   "ok": true,
+   "msg": "CAVE: stop 1 (frame c4): occlusion of the subject's box 0.0 % (≤ 10 %, ground excluded)"
+  },
+  {
+   "frame": 582,
+   "stop": 2,
+   "type": "frame",
+   "subject": "c3",
+   "cover": 0,
+   "far": 4.75,
+   "box": [
+    -0.0857,
+    0.1024,
+    1,
+    0.7519
+   ],
+   "hits": [],
+   "id": "CAVE",
+   "ok": true,
+   "msg": "CAVE: stop 2 (frame c3): occlusion of the subject's box 0.0 % (≤ 10 %, ground excluded)"
+  },
+  {
+   "frame": 602,
+   "stop": 2,
+   "type": "frame",
+   "subject": "c3",
+   "cover": 0,
+   "far": 5.8,
+   "box": [
+    -0.08,
+    0.1689,
+    0.9746,
+    0.6951
+   ],
+   "hits": [],
+   "id": "CAVE",
+   "ok": true,
+   "msg": "CAVE: stop 2 (frame c3): occlusion of the subject's box 0.0 % (≤ 10 %, ground excluded)"
+  },
+  {
+   "frame": 672,
+   "stop": 3,
+   "type": "reveal",
+   "subject": "c2",
+   "cover": 0,
+   "far": 5.06,
+   "box": [
+    -0.0082,
+    0.0866,
+    1.0997,
+    0.8409
+   ],
+   "hits": [],
+   "id": "CAVE",
+   "ok": true,
+   "msg": "CAVE: stop 3 (reveal c2): occlusion of the subject's box 0.0 % (≤ 10 %, ground excluded)"
+  },
+  {
+   "frame": 692,
+   "stop": 3,
+   "type": "reveal",
+   "subject": "c2",
+   "cover": 0,
+   "far": 4.9,
+   "box": [
+    -0.1041,
+    0.0502,
+    1.2707,
+    0.8546
+   ],
+   "hits": [],
+   "id": "CAVE",
+   "ok": true,
+   "msg": "CAVE: stop 3 (reveal c2): occlusion of the subject's box 0.0 % (≤ 10 %, ground excluded)"
+  },
+  {
+   "frame": 729,
+   "stop": 4,
+   "type": "frame",
+   "subject": "c1",
+   "cover": 0,
+   "far": 6.22,
+   "box": [
+    -0.0969,
+    0.1044,
+    1.0281,
+    0.7679
+   ],
+   "hits": [],
+   "id": "CAVE",
+   "ok": true,
+   "msg": "CAVE: stop 4 (frame c1): occlusion of the subject's box 0.0 % (≤ 10 %, ground excluded)"
+  },
+  {
+   "frame": 749,
+   "stop": 4,
+   "type": "frame",
+   "subject": "c1",
+   "cover": 0,
+   "far": 6.23,
+   "box": [
+    -0.1494,
+    0.0991,
+    1.0606,
+    0.7651
+   ],
+   "hits": [],
+   "id": "CAVE",
+   "ok": true,
+   "msg": "CAVE: stop 4 (frame c1): occlusion of the subject's box 0.0 % (≤ 10 %, ground excluded)"
+  }
+ ]
+}

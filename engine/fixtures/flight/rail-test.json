@@ -1,0 +1,639 @@
+{
+ "slug": "_railtest",
+ "cues": "engine/fixtures/flight/rail-test-cues.json",
+ "fps": 60,
+ "format": 8,
+ "moods": true,
+ "world": "parts/city/world.js",
+ "look4": "cityDay2",
+ "location": "city",
+ "rig": "r6",
+ "faceStyle": "v6",
+ "acting": 6,
+ "labels": false,
+ "hero": "c1",
+ "end": 15,
+ "note": "CAMERA V2 flight rail test (engine/fixtures/flight/make-rail-test.js). No story: placeholder troupe, nominal words (stop.word) at stop.t.",
+ "cast": {
+  "c1": {
+   "troupe": "LEAD",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -28.5,
+    62.887,
+    -172.5
+   ],
+   "yaw": 172,
+   "marks": [
+    [
+     0,
+     {
+      "origin": [
+       -28.5,
+       62.887,
+       -172.5
+      ],
+      "yaw": 172
+     }
+    ],
+    [
+     7.2,
+     {
+      "origin": [
+       -113,
+       13.787,
+       -105.5
+      ],
+      "yaw": 182
+     }
+    ]
+   ],
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ]
+  },
+  "c2": {
+   "troupe": "SECOND",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -35.5,
+    62.887,
+    -172.5
+   ],
+   "yaw": 188,
+   "marks": [
+    [
+     0,
+     {
+      "origin": [
+       -35.5,
+       62.887,
+       -172.5
+      ],
+      "yaw": 188
+     }
+    ],
+    [
+     7.2,
+     {
+      "origin": [
+       -120.5,
+       13.787,
+       -105.5
+      ],
+      "yaw": 174
+     }
+    ]
+   ],
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ]
+  },
+  "c3": {
+   "troupe": "LITTLE",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -42.5,
+    62.887,
+    -172.5
+   ],
+   "yaw": 176,
+   "marks": [
+    [
+     0,
+     {
+      "origin": [
+       -42.5,
+       62.887,
+       -172.5
+      ],
+      "yaw": 176
+     }
+    ],
+    [
+     7.2,
+     {
+      "origin": [
+       -128,
+       13.787,
+       -105.5
+      ],
+      "yaw": 186
+     }
+    ]
+   ],
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ]
+  },
+  "c4": {
+   "troupe": "RIVAL",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -49.5,
+    62.881,
+    -172.5
+   ],
+   "yaw": 184,
+   "marks": [
+    [
+     0,
+     {
+      "origin": [
+       -49.5,
+       62.881,
+       -172.5
+      ],
+      "yaw": 184
+     }
+    ],
+    [
+     7.2,
+     {
+      "origin": [
+       -135.5,
+       13.787,
+       -105.5
+      ],
+      "yaw": 178
+     }
+    ]
+   ],
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ]
+  }
+ },
+ "props": [
+  {
+   "id": "stick",
+   "set": "props1g",
+   "prop": "stick",
+   "scale": 1.5,
+   "pos": [
+    [
+     0,
+     [
+      -49.3,
+      67.481,
+      -173
+     ]
+    ]
+   ],
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     4.4,
+     true
+    ],
+    [
+     7.2,
+     false
+    ]
+   ],
+   "animAt": 5.15,
+   "throw": {
+    "to": [
+     -0.3,
+     -2.116,
+     -19.4
+    ],
+    "apex": 3.2,
+    "dur": 1.15,
+    "spins": 2.5
+   }
+  },
+  {
+   "id": "camp_c1",
+   "set": "props1g",
+   "prop": "plush",
+   "scale": 2.2,
+   "pos": [
+    [
+     0,
+     [
+      -28.5,
+      62.825,
+      -169
+     ]
+    ]
+   ],
+   "visible": [
+    [
+     0,
+     true
+    ],
+    [
+     7.2,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "camp_c2",
+   "set": "props1g",
+   "prop": "donut",
+   "scale": 2.4,
+   "pos": [
+    [
+     0,
+     [
+      -35.5,
+      62.887,
+      -169
+     ]
+    ]
+   ],
+   "visible": [
+    [
+     0,
+     true
+    ],
+    [
+     7.2,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "camp_c3",
+   "set": "props1g",
+   "prop": "wateringCan",
+   "scale": 1.8,
+   "pos": [
+    [
+     0,
+     [
+      -42.5,
+      62.887,
+      -169
+     ]
+    ]
+   ],
+   "visible": [
+    [
+     0,
+     true
+    ],
+    [
+     7.2,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "cave_c4",
+   "set": "props1g",
+   "prop": "donut",
+   "scale": 2.4,
+   "pos": [
+    [
+     0,
+     [
+      -135.5,
+      13.787,
+      -102
+     ]
+    ]
+   ],
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     7.2,
+     true
+    ]
+   ]
+  },
+  {
+   "id": "cave_c3",
+   "set": "props1g",
+   "prop": "wateringCan",
+   "scale": 1.8,
+   "pos": [
+    [
+     0,
+     [
+      -128,
+      13.787,
+      -102
+     ]
+    ]
+   ],
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     7.2,
+     true
+    ]
+   ]
+  },
+  {
+   "id": "cave_c2",
+   "set": "props1g",
+   "prop": "juiceCup",
+   "scale": 2.4,
+   "pos": [
+    [
+     0,
+     [
+      -120.5,
+      13.787,
+      -102
+     ]
+    ]
+   ],
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     7.2,
+     true
+    ]
+   ]
+  },
+  {
+   "id": "cave_c1",
+   "set": "props1g",
+   "prop": "plush",
+   "scale": 2.2,
+   "pos": [
+    [
+     0,
+     [
+      -113,
+      13.787,
+      -102
+     ]
+    ]
+   ],
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     7.2,
+     true
+    ]
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "id": "CAMP",
+   "at": 0,
+   "move": "flight",
+   "size": "wide",
+   "mood": "fun",
+   "openHit": true,
+   "why": "flight: establish the camp, glide past the campers, follow the stick, crash into the tree line",
+   "see": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "stick"
+   ],
+   "impact": 6.3,
+   "actions": [
+    {
+     "actor": "c1",
+     "verb": "cheer",
+     "at": 1.2
+    },
+    {
+     "actor": "c2",
+     "verb": "point",
+     "at": 2.9
+    },
+    {
+     "actor": "c3",
+     "verb": "shrug",
+     "at": 3.85
+    },
+    {
+     "actor": "c4",
+     "verb": "throw",
+     "at": 4.95
+    }
+   ],
+   "flight": {
+    "stops": [
+     {
+      "type": "establish",
+      "t": 0.6,
+      "word": "campsite",
+      "yaw": 90,
+      "place": {
+       "at": [
+        -38,
+        62.9,
+        -176
+       ],
+       "r": 14
+      }
+     },
+     {
+      "t": 2,
+      "word": "Mia",
+      "subject": "c1",
+      "tpl": "ms",
+      "side": -1,
+      "dist": 7.5,
+      "second": "camp_c1",
+      "xn": -0.12
+     },
+     {
+      "t": 2.95,
+      "word": "Jay",
+      "subject": "c2",
+      "tpl": "ms",
+      "side": -1,
+      "dist": 7.5,
+      "second": "camp_c2",
+      "xn": -0.12
+     },
+     {
+      "t": 3.9,
+      "word": "Pip",
+      "subject": "c3",
+      "tpl": "ms",
+      "side": -1,
+      "dist": 6.2,
+      "second": "camp_c3",
+      "xn": -0.12
+     },
+     {
+      "t": 4.85,
+      "word": "Rex",
+      "subject": "c4",
+      "tpl": "ms",
+      "side": -1,
+      "dist": 7.5,
+      "second": "stick",
+      "xn": -0.12
+     },
+     {
+      "type": "follow",
+      "t": 6.05,
+      "word": "stick",
+      "subject": "stick",
+      "side": 1
+     },
+     {
+      "type": "crash",
+      "t": 6.9,
+      "word": "trees",
+      "dark": {
+       "at": [
+        -50,
+        70.16499999999999,
+        -192.8
+       ],
+       "depth": 8,
+       "label": "the tree line"
+      },
+      "close": 4
+     }
+    ]
+   },
+   "arrivals": [
+    0.5,
+    1.9,
+    2.85,
+    3.8,
+    4.75,
+    5.95,
+    6.8
+   ]
+  },
+  {
+   "id": "CAVE",
+   "at": 7.2,
+   "move": "flight",
+   "size": "medium",
+   "mood": "fun",
+   "why": "flight: establish the cave mouth, two campers, reveal from behind the cart, the camper at the mouth",
+   "see": [
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "actions": [
+    {
+     "actor": "c4",
+     "verb": "cheer",
+     "at": 1.2
+    },
+    {
+     "actor": "c2",
+     "verb": "point",
+     "at": 6.4
+    }
+   ],
+   "flight": {
+    "punch": [
+     6
+    ],
+    "stops": [
+     {
+      "type": "establish",
+      "t": 0.6,
+      "word": "cave",
+      "yaw": -90,
+      "place": {
+       "at": [
+        -124,
+        14.5,
+        -108
+       ],
+       "r": 15
+      }
+     },
+     {
+      "t": 1.7,
+      "word": "Rex",
+      "subject": "c4",
+      "tpl": "ms",
+      "side": -1,
+      "dist": 7.5,
+      "second": "cave_c4",
+      "xn": -0.12
+     },
+     {
+      "t": 2.6,
+      "word": "Pip",
+      "subject": "c3",
+      "tpl": "ms",
+      "side": -1,
+      "dist": 6.2,
+      "second": "cave_c3",
+      "xn": -0.12
+     },
+     {
+      "type": "reveal",
+      "t": 4.1,
+      "word": "Jay",
+      "subject": "c2",
+      "tpl": "ms",
+      "side": -1,
+      "dist": 7.5,
+      "second": "cave_c2",
+      "fg": [
+       -126.5,
+       14.687000000000001,
+       -112
+      ],
+      "revealDur": 1
+     },
+     {
+      "t": 5.05,
+      "word": "Mia",
+      "subject": "c1",
+      "tpl": "ms",
+      "side": -1,
+      "dist": 7.5,
+      "second": "cave_c1",
+      "xn": -0.12
+     }
+    ]
+   },
+   "arrivals": [
+    0.5,
+    1.6,
+    2.5,
+    3.1,
+    4,
+    4.95
+   ]
+  }
+ ]
+}

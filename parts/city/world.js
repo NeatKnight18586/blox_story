@@ -298,12 +298,12 @@ export function build(scene, {M, V, TR, look, spec, look4}) {
   vegGroup.add(town.group);
   if (dt) streetT.push(...dt.trees); if (wst) streetT.push(...wst.trees); if (hb) streetT.push(...hb.trees);   // Phase 1C: Main St + west arm trees (plan.json data)
   if (DT) for (let i = streetT.length - 1; i >= 0; i--) if (!streetT[i].keep && AXZ.some(a => Math.hypot(streetT[i].x - a[0], streetT[i].z - a[1]) < 8)) streetT.splice(i, 1);   // no trunk in a camera anchor's face
-  let field = null;
+  let field = null, treePts = [];   // camera v2 (format 8): the placed tree points feed the flight rail's clearance test (world.treePoints)
   if (HERO) {
     const species = ASSETS.trees ?? proceduralSpecies(), atlases = bakeImpostors(species, {cached: ASSETS.impostors ?? {}}), KA = ANCHOR_NAMES.map(n => keyArt(n));
     const pts = [...forestPoints(wd, KA), ...streetT.filter(p => !p.palm).map((p, i) => ({...p, kind: p.kind ?? 'leafy', h: p.h ?? TREES.heights.street * p.s, s: 1})), ...(wd?.trees ?? []).map(p => ({...p, h: TREES.heights.onHead}))];
     const clearKA = p => p.keep || p.onHead || !KA.some(k => Math.hypot(k.position[0] - p.x, k.position[2] - p.z) < 6 || Math.hypot(k.subject[0] - p.x, k.subject[2] - p.z) < 10 || polyDist(p.x, p.z, [[k.position[0], k.position[2]], [k.subject[0], k.subject[2]]]) < 5);   // no tree in a key-art lens or on its subject group
-    field = treeField(pts.filter(clearKA), {species, atlases}); vegGroup.add(field.group);
+    treePts = pts.filter(clearKA); field = treeField(treePts, {species, atlases}); vegGroup.add(field.group);
     vegGroup.add(instTrees(V, streetT.filter(p => p.palm), 'palm', 23, AXZ));
     stats.trees = pts.length + streetT.filter(p => p.palm).length; stats.trees4 = {...field.stats, species: Object.fromEntries(Object.entries(species).map(([k, v]) => [k, {source: v.source, tris: v.tris, rawTris: v.rawTris ?? null, height: +v.height.toFixed(2)}])), atlases: Object.fromEntries(Object.entries(atlases).map(([k, a]) => [k, {w: a.w, h: a.h, views: a.views, baked: !!a.baked}]))};
     if (typeof window !== 'undefined') window.__impostorAtlases = atlases;
@@ -345,7 +345,7 @@ export function build(scene, {M, V, TR, look, spec, look4}) {
   // Phase 1D: actors stand on decks (quay, piers, beach pier, key-art boats), not on the sea floor under them
   const decks = DT ? [...harborDecks(), ...wd.decks] : []; for (const n of (spec?.cityKeyArt ? (spec.cityKeyArt === true ? ANCHOR_NAMES.filter(n => !keyArt(n).auto) : spec.cityKeyArt) : [])) { const f = keyArt(n).fg; if (f?.kind === 'boat') decks.push({x: f.at[0], z: f.at[2], len: f.len - 3, w: (f.w ?? 7.6) - .6, yaw: f.yaw, y: f.y}); }
   const groundYD = decks.length ? (x, z) => { const d = deckAt(decks, x, z); return d ?? groundY(x, z); } : groundY;
-  return {anchors, groundY: groundYD, decks, places: Object.fromEntries(slots.map(s => ['slot' + s.id, {at: [s.at[0], s.base, s.at[1]]}])), slots, stats, bakeGroups: spec?.look4 ? bakeGroups : undefined,
+  return {anchors, groundY: groundYD, treePoints: treePts, decks, places: Object.fromEntries(slots.map(s => ['slot' + s.id, {at: [s.at[0], s.base, s.at[1]]}])), slots, stats, bakeGroups: spec?.look4 ? bakeGroups : undefined,
     onCamera(p, camera) { field?.onCamera(p, camera); wd?.onCamera(p); cull(p); terrainLod(p); propCull(p); if (stars) stars.position.set(p[0], 0, p[2]); for (const h of halos) h.visible = h.position.distanceTo(new T.Vector3(...p)) < PROPS_R + 40; if (look?.sky) look.sky.position.set(p[0], 0, p[2]); for (const b of kitB) setLOD(b, lodFor(Math.hypot(p[0] - b.at[0], p[2] - b.at[2]) / (b.lodScale ?? 1), KIT_LOD)); },
     update(t) { WATER?.update(t); for (const x of wildMovers) x.update(t); forest.update?.(t); dt?.update(t); hb?.update(t); LIV?.update(t); }, living: LIV, harbor: hb,
     setState(k, v) { return (dt?.setState(k, v) || hb?.setState(k, v)) ?? false; }, downtown: dt, kitBuildings: kitB};

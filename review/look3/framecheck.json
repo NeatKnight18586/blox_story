@@ -1,0 +1,942 @@
+{
+ "spec": "engine/fixtures/flight/rail-test.json",
+ "limits": {
+  "dist": [
+   5,
+   8
+  ],
+  "camK": [
+   0.6,
+   0.75
+  ],
+  "pitch": [
+   -10,
+   10
+  ],
+  "h": [
+   0.45,
+   0.65
+  ],
+  "faceTop": 0.3333333333333333,
+  "headroom": 0.1,
+  "lens": [
+   28,
+   35
+  ],
+  "fov": [
+   62.72660442790012,
+   74.60789655596685
+  ],
+  "faceR": 4,
+  "ideal": {
+   "h": 0.55,
+   "dist": 6.5,
+   "pitch": 1.5,
+   "faceY": 0.22,
+   "headroom": 0.17
+  },
+  "dGrid": [
+   5.05,
+   5.4,
+   5.7,
+   6,
+   6.3,
+   6.6,
+   6.9,
+   7.2,
+   7.6,
+   7.95
+  ],
+  "hGrid": [
+   0.5,
+   0.53,
+   0.55,
+   0.57
+  ],
+  "ynGrid": [
+   0.34,
+   0.4,
+   0.5,
+   0.58
+  ],
+  "keep": 400,
+  "coherence": 1,
+  "solve": {
+   "lens": [
+    28,
+    35
+   ],
+   "fov": [
+    62.77660442790012,
+    74.55789655596685
+   ],
+   "dist": [
+    5.02,
+    7.95
+   ],
+   "camK": [
+    0.601,
+    0.745
+   ],
+   "pitch": [
+    -9.4,
+    9.4
+   ],
+   "h": [
+    0.46,
+    0.57
+   ],
+   "faceTop": 0.325,
+   "headroom": 0.11,
+   "faceR": 4
+  }
+ },
+ "rows": [
+  {
+   "shot": "CAMP",
+   "stop": 0,
+   "type": "establish",
+   "word": "campsite",
+   "subject": null,
+   "frame": 30,
+   "t": 0.5,
+   "m": {
+    "kind": "establish",
+    "alt": 16,
+    "pitch": 24,
+    "horizonTop": 0.253,
+    "placeInside": true,
+    "fails": []
+   },
+   "fails": [],
+   "judged": true,
+   "ok": true
+  },
+  {
+   "shot": "CAMP",
+   "stop": 1,
+   "type": "frame",
+   "word": "Mia",
+   "subject": "c1",
+   "frame": 114,
+   "t": 1.9,
+   "m": {
+    "kind": "frame",
+    "dist": 7.5,
+    "pitch": -6.885,
+    "h": 0.5,
+    "faceY": 0.3,
+    "headroom": 0.195,
+    "faceX": -0.12,
+    "depth": 7.281,
+    "fov": 62.727,
+    "camH": 2.744,
+    "camK": 0.605,
+    "second": "camp_c1",
+    "faceNear": 0,
+    "fails": []
+   },
+   "box": {
+    "y0": 0.2005,
+    "y1": 0.7083,
+    "h": 0.5078,
+    "clipped": false
+   },
+   "head": {
+    "y0": 0.2059,
+    "y1": 0.3749
+   },
+   "fails": [],
+   "judged": true,
+   "ok": true
+  },
+  {
+   "shot": "CAMP",
+   "stop": 2,
+   "type": "frame",
+   "word": "Jay",
+   "subject": "c2",
+   "frame": 171,
+   "t": 2.85,
+   "m": {
+    "kind": "frame",
+    "dist": 7.5,
+    "pitch": -6.005,
+    "h": 0.48,
+    "faceY": 0.3,
+    "headroom": 0.217,
+    "faceX": -0.12,
+    "depth": 7.281,
+    "fov": 62.727,
+    "camH": 2.629,
+    "camK": 0.605,
+    "second": "camp_c2",
+    "faceNear": 0,
+    "fails": []
+   },
+   "box": {
+    "y0": 0.2031,
+    "y1": 0.7109,
+    "h": 0.5078,
+    "clipped": false
+   },
+   "head": {
+    "y0": 0.2031,
+    "y1": 0.362
+   },
+   "fails": [],
+   "judged": true,
+   "ok": true
+  },
+  {
+   "shot": "CAMP",
+   "stop": 3,
+   "type": "frame",
+   "word": "Pip",
+   "subject": "c3",
+   "frame": 228,
+   "t": 3.8,
+   "m": {
+    "kind": "frame",
+    "dist": 6.2,
+    "pitch": -7.926,
+    "h": 0.469,
+    "faceY": 0.3,
+    "headroom": 0.192,
+    "faceX": -0.12,
+    "depth": 6.019,
+    "fov": 62.727,
+    "camH": 2.124,
+    "camK": 0.605,
+    "second": "camp_c3",
+    "faceNear": 0,
+    "fails": []
+   },
+   "box": {
+    "y0": 0.1823,
+    "y1": 0.6823,
+    "h": 0.5,
+    "clipped": false
+   },
+   "head": {
+    "y0": 0.2208,
+    "y1": 0.3608
+   },
+   "fails": [],
+   "judged": true,
+   "ok": true
+  },
+  {
+   "shot": "CAMP",
+   "stop": 4,
+   "type": "frame",
+   "word": "Rex",
+   "subject": "c4",
+   "frame": 285,
+   "t": 4.75,
+   "m": {
+    "kind": "frame",
+    "dist": 7.5,
+    "pitch": -6.224,
+    "h": 0.57,
+    "faceY": 0.3,
+    "headroom": 0.177,
+    "faceX": -0.12,
+    "depth": 7.272,
+    "fov": 63.801,
+    "camH": 3.197,
+    "camK": 0.605,
+    "second": "stick",
+    "faceNear": 0,
+    "fails": []
+   },
+   "box": {
+    "y0": 0.1589,
+    "y1": 0.7708,
+    "h": 0.612,
+    "clipped": false
+   },
+   "head": {
+    "y0": 0.198,
+    "y1": 0.3678
+   },
+   "fails": [],
+   "judged": true,
+   "ok": true
+  },
+  {
+   "shot": "CAMP",
+   "stop": 5,
+   "type": "follow",
+   "word": "stick",
+   "subject": "stick",
+   "frame": 357,
+   "t": 5.95,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "CAMP",
+   "stop": 6,
+   "type": "crash",
+   "word": "trees",
+   "subject": null,
+   "frame": 408,
+   "t": 6.8,
+   "m": {
+    "kind": "crash",
+    "centreErr": 0,
+    "pitch": 4.289,
+    "targetUp": 4.511,
+    "groundShare": 0,
+    "dark": true,
+    "depth": 8,
+    "fails": []
+   },
+   "fails": [],
+   "judged": true,
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 0,
+   "type": "establish",
+   "word": "cave",
+   "subject": null,
+   "frame": 462,
+   "t": 0.5,
+   "m": {
+    "kind": "establish",
+    "alt": 16,
+    "pitch": 24.001,
+    "horizonTop": 0.281,
+    "placeInside": true,
+    "fails": []
+   },
+   "fails": [],
+   "judged": true,
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 1,
+   "type": "frame",
+   "word": "Rex",
+   "subject": "c4",
+   "frame": 528,
+   "t": 1.6,
+   "m": {
+    "kind": "frame",
+    "dist": 7.5,
+    "pitch": -6.223,
+    "h": 0.57,
+    "faceY": 0.3,
+    "headroom": 0.177,
+    "faceX": -0.12,
+    "depth": 7.272,
+    "fov": 63.801,
+    "camH": 3.197,
+    "camK": 0.605,
+    "second": "cave_c4",
+    "faceNear": 0,
+    "fails": []
+   },
+   "box": {
+    "y0": 0.1719,
+    "y1": 0.7786,
+    "h": 0.6068,
+    "clipped": false
+   },
+   "head": {
+    "y0": 0.1947,
+    "y1": 0.3869
+   },
+   "fails": [],
+   "judged": true,
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 2,
+   "type": "frame",
+   "word": "Pip",
+   "subject": "c3",
+   "frame": 582,
+   "t": 2.5,
+   "m": {
+    "kind": "frame",
+    "dist": 6.2,
+    "pitch": -7.929,
+    "h": 0.469,
+    "faceY": 0.3,
+    "headroom": 0.192,
+    "faceX": -0.12,
+    "depth": 6.019,
+    "fov": 62.727,
+    "camH": 2.124,
+    "camK": 0.605,
+    "second": "cave_c3",
+    "faceNear": 0,
+    "fails": []
+   },
+   "box": {
+    "y0": 0.1823,
+    "y1": 0.6797,
+    "h": 0.4974,
+    "clipped": false
+   },
+   "head": {
+    "y0": 0.2238,
+    "y1": 0.3579
+   },
+   "fails": [],
+   "judged": true,
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 3,
+   "type": "reveal",
+   "word": "Jay",
+   "subject": "c2",
+   "frame": 672,
+   "t": 4,
+   "m": {
+    "kind": "frame",
+    "dist": 7.5,
+    "pitch": -6.013,
+    "h": 0.479,
+    "faceY": 0.3,
+    "headroom": 0.217,
+    "faceX": 0,
+    "depth": 7.287,
+    "fov": 62.727,
+    "camH": 2.629,
+    "camK": 0.605,
+    "second": "cave_c2",
+    "faceNear": 0,
+    "fails": []
+   },
+   "box": {
+    "y0": 0.1953,
+    "y1": 0.7161,
+    "h": 0.5208,
+    "clipped": false
+   },
+   "head": {
+    "y0": 0.2016,
+    "y1": 0.3499
+   },
+   "fails": [],
+   "judged": true,
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 4,
+   "type": "frame",
+   "word": "Mia",
+   "subject": "c1",
+   "frame": 729,
+   "t": 4.95,
+   "m": {
+    "kind": "frame",
+    "dist": 7.5,
+    "pitch": -6.888,
+    "h": 0.5,
+    "faceY": 0.3,
+    "headroom": 0.195,
+    "faceX": -0.12,
+    "depth": 7.281,
+    "fov": 62.727,
+    "camH": 2.744,
+    "camK": 0.605,
+    "second": "cave_c1",
+    "faceNear": 0,
+    "fails": []
+   },
+   "box": {
+    "y0": 0.1979,
+    "y1": 0.7083,
+    "h": 0.5104,
+    "clipped": false
+   },
+   "head": {
+    "y0": 0.2122,
+    "y1": 0.3746
+   },
+   "fails": [],
+   "judged": true,
+   "ok": true
+  }
+ ],
+ "dwell": [
+  {
+   "shot": "CAMP",
+   "stop": 1,
+   "subject": "c1",
+   "t": 2.4,
+   "onScreen": true,
+   "ok": true
+  },
+  {
+   "shot": "CAMP",
+   "stop": 2,
+   "subject": "c2",
+   "t": 3.35,
+   "onScreen": true,
+   "ok": true
+  },
+  {
+   "shot": "CAMP",
+   "stop": 3,
+   "subject": "c3",
+   "t": 4.3,
+   "onScreen": true,
+   "ok": true
+  },
+  {
+   "shot": "CAMP",
+   "stop": 4,
+   "subject": "c4",
+   "t": 5.25,
+   "onScreen": true,
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 1,
+   "subject": "c4",
+   "t": 2.1,
+   "onScreen": true,
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 2,
+   "subject": "c3",
+   "t": 3,
+   "onScreen": true,
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 3,
+   "subject": "c2",
+   "t": 4.5,
+   "onScreen": true,
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 4,
+   "subject": "c1",
+   "t": 5.45,
+   "onScreen": true,
+   "ok": true
+  }
+ ],
+ "hold": [
+  {
+   "shot": "CAMP",
+   "min": 0.1,
+   "at": 0,
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "min": 0.082,
+   "at": 6.8,
+   "ok": true
+  }
+ ],
+ "bg": [
+  {
+   "shot": "CAMP",
+   "stop": 1,
+   "subject": "c1",
+   "frame": 114,
+   "t": 1.9,
+   "ground": 0.512,
+   "topNonGround": 1,
+   "fails": [],
+   "ok": true
+  },
+  {
+   "shot": "CAMP",
+   "stop": 1,
+   "subject": "c1",
+   "frame": 134,
+   "t": 2.23,
+   "ground": 0.521,
+   "topNonGround": 1,
+   "fails": [],
+   "ok": true
+  },
+  {
+   "shot": "CAMP",
+   "stop": 2,
+   "subject": "c2",
+   "frame": 171,
+   "t": 2.85,
+   "ground": 0.514,
+   "topNonGround": 1,
+   "fails": [],
+   "ok": true
+  },
+  {
+   "shot": "CAMP",
+   "stop": 2,
+   "subject": "c2",
+   "frame": 191,
+   "t": 3.18,
+   "ground": 0.531,
+   "topNonGround": 1,
+   "fails": [],
+   "ok": true
+  },
+  {
+   "shot": "CAMP",
+   "stop": 3,
+   "subject": "c3",
+   "frame": 228,
+   "t": 3.8,
+   "ground": 0.538,
+   "topNonGround": 1,
+   "fails": [],
+   "ok": true
+  },
+  {
+   "shot": "CAMP",
+   "stop": 3,
+   "subject": "c3",
+   "frame": 248,
+   "t": 4.13,
+   "ground": 0.541,
+   "topNonGround": 1,
+   "fails": [],
+   "ok": true
+  },
+  {
+   "shot": "CAMP",
+   "stop": 4,
+   "subject": "c4",
+   "frame": 285,
+   "t": 4.75,
+   "ground": 0.502,
+   "topNonGround": 1,
+   "fails": [],
+   "ok": true
+  },
+  {
+   "shot": "CAMP",
+   "stop": 4,
+   "subject": "c4",
+   "frame": 305,
+   "t": 5.08,
+   "ground": 0.576,
+   "topNonGround": 1,
+   "fails": [],
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 1,
+   "subject": "c4",
+   "frame": 528,
+   "t": 1.6,
+   "ground": 0.65,
+   "topNonGround": 1,
+   "fails": [],
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 1,
+   "subject": "c4",
+   "frame": 548,
+   "t": 1.93,
+   "ground": 0.474,
+   "topNonGround": 1,
+   "fails": [],
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 2,
+   "subject": "c3",
+   "frame": 582,
+   "t": 2.5,
+   "ground": 0.609,
+   "topNonGround": 1,
+   "fails": [],
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 2,
+   "subject": "c3",
+   "frame": 602,
+   "t": 2.83,
+   "ground": 0.592,
+   "topNonGround": 1,
+   "fails": [],
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 3,
+   "subject": "c2",
+   "frame": 672,
+   "t": 4,
+   "ground": 0.614,
+   "topNonGround": 1,
+   "fails": [],
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 3,
+   "subject": "c2",
+   "frame": 692,
+   "t": 4.33,
+   "ground": 0.627,
+   "topNonGround": 1,
+   "fails": [],
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 4,
+   "subject": "c1",
+   "frame": 729,
+   "t": 4.95,
+   "ground": 0.653,
+   "topNonGround": 1,
+   "fails": [],
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 4,
+   "subject": "c1",
+   "frame": 749,
+   "t": 5.28,
+   "ground": 0.65,
+   "topNonGround": 1,
+   "fails": [],
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 4,
+   "subject": "c1",
+   "frame": 759,
+   "t": 5.45,
+   "ground": 0.65,
+   "topNonGround": 1,
+   "fails": [],
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 4,
+   "subject": "c1",
+   "frame": 789,
+   "t": 5.95,
+   "ground": 0.646,
+   "topNonGround": 1,
+   "fails": [],
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 4,
+   "subject": "c1",
+   "frame": 819,
+   "t": 6.45,
+   "ground": 0.639,
+   "topNonGround": 1,
+   "fails": [],
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 4,
+   "subject": "c1",
+   "frame": 849,
+   "t": 6.95,
+   "ground": 0.629,
+   "topNonGround": 1,
+   "fails": [],
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "stop": 4,
+   "subject": "c1",
+   "frame": 879,
+   "t": 7.45,
+   "ground": 0.623,
+   "topNonGround": 1,
+   "fails": [],
+   "ok": true
+  }
+ ],
+ "pan": [
+  {
+   "shot": "CAMP",
+   "peak": 0.2208,
+   "at": 1.9,
+   "framed": 148,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    },
+    {
+     "stop": 1,
+     "peak": 0.2208,
+     "frames": 37
+    },
+    {
+     "stop": 2,
+     "peak": 0.1037,
+     "frames": 37
+    },
+    {
+     "stop": 3,
+     "peak": 0.1544,
+     "frames": 37
+    },
+    {
+     "stop": 4,
+     "peak": 0.1755,
+     "frames": 37
+    },
+    {
+     "stop": 5,
+     "peak": 0,
+     "frames": 0
+    },
+    {
+     "stop": 6,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "CAVE",
+   "peak": 0.3399,
+   "at": 4,
+   "framed": 96,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    },
+    {
+     "stop": 1,
+     "peak": 0.2103,
+     "frames": 37
+    },
+    {
+     "stop": 2,
+     "peak": 0.1309,
+     "frames": 22
+    },
+    {
+     "stop": 3,
+     "peak": 0.3399,
+     "frames": 37
+    },
+    {
+     "stop": 4,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  }
+ ],
+ "pass": [
+  {
+   "shot": "CAMP",
+   "stop": 1,
+   "subject": "c1",
+   "runs": []
+  },
+  {
+   "shot": "CAMP",
+   "stop": 2,
+   "subject": "c2",
+   "runs": []
+  },
+  {
+   "shot": "CAMP",
+   "stop": 3,
+   "subject": "c3",
+   "runs": []
+  },
+  {
+   "shot": "CAMP",
+   "stop": 4,
+   "subject": "c4",
+   "runs": []
+  },
+  {
+   "shot": "CAVE",
+   "stop": 1,
+   "subject": "c4",
+   "runs": []
+  },
+  {
+   "shot": "CAVE",
+   "stop": 2,
+   "subject": "c3",
+   "runs": [
+    {
+     "t0": 2.2,
+     "max": 0.0714,
+     "face": false,
+     "blur": true,
+     "n": 1,
+     "t1": 2.2,
+     "dur": 0.033,
+     "fails": [],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "shot": "CAVE",
+   "stop": 3,
+   "subject": "c2",
+   "runs": []
+  },
+  {
+   "shot": "CAVE",
+   "stop": 4,
+   "subject": "c1",
+   "runs": [
+    {
+     "t0": 4.65,
+     "max": 0.0957,
+     "face": false,
+     "blur": true,
+     "n": 2,
+     "t1": 4.683,
+     "dur": 0.067,
+     "fails": [],
+     "ok": true
+    }
+   ]
+  }
+ ]
+}
