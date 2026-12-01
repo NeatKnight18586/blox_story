@@ -186,3 +186,9 @@ clearTorso also slid pivots out (a translation). Fix (format 8 R6 only; formats 
 a cutting limb rotates out. Built: engine/r6.js joint mode, engine/r6clips.js (20 clips + crowd slots), episode.js format 8 wiring (cast `clips` / `stress`),
 scripts/v2/joints.js (`npm run v2:joints`, in v2:plan + v2:render for format 8 R6), scriptcheck --format 8, scripts/v2/lock2brief.py (clue gate), sheet.py real fps,
 RULEBOOK format 8 rules, proof review/look3/acting-sheet.png (+ joints.json).
+
+## E2-A1 — THE DEER, creature-on-R6 data path (owner engine exception, Opus; branch claude/quirky-dijkstra-b4rc9w)
+Opt-in `creature6` path only (cast/*.json bodyKind "creature6"): engine/creature6.js (pure rig + gate + clips + eyes + carry), engine/creature6rt.js, avatar-style/creature6.js,
+r6clips opt-ins (registry / solver / extra channels; `keyed` exported), episode.js 4 opt-in hooks, joints.js creature + carry rows. Data: cast/deer.json, cast/clips/deer.json + cradled.json.
+Guardrail: rail-test f300 + acting3 f117 (540×960) pixel-identical before / after; human v2:joints line identical. Sheet review/99nights/deer-sheet.png.
+Open: night body very dark (creature materials take practicals, no actor rim); bark = procedural hero3 fallback here (CC0 bark only on the farm); carry left arm barely reads; shoulder carry gate-only.

@@ -15,6 +15,8 @@ engine/cinelook.js — tuft 1B Look Pack (opt-in spec `post: 'cine'`; spec.look 
 engine/classes.js — the class reveal (Amendment A3) as pure data and pure maths. No THREE, no DOM.
 engine/clear6.js — E3b owner decision D1 "clean the foreground" (opt-in: shot.clear, written by brief2spec from the Brief's
 engine/clockfx.js — RULE-CLOCK EFFECT KIT (Phase 1F; reusable for every episode's clock). Opt-in spec `clock`:
+engine/creature6.js — CREATURE6: a creature on the R6 joint rig, driven by cast DATA (owner E2-A1 engine exception, opt-in only:
+engine/creature6rt.js — episode runtime for CREATURE6 cast entries (opt-in, E2-A1): a cast entry {creature6: 'cast/deer.json', origin | at,
 engine/crowd.js — instanced background crowds (Amendment A4 B3): up to 60 low-detail block bodies per shot.
 engine/effects.js — the whole effects budget (docs/V2_BRIEF.md §5.3): fadeColor, flash, ghost, glow,
 engine/episode.js — story-agnostic v2 renderer (docs/V2_BRIEF.md §5.1).
@@ -55,6 +57,10 @@ engine/fixtures/city/gate1f-tod-cityGoldenHour.json — Phase 1F gate: time of d
 engine/fixtures/city/gate1f-tod-cityNight.json — Phase 1F gate: time of day cityNight (bayNorth + crops).
 engine/fixtures/city/look.json — (no header)
 engine/fixtures/city/overview.json — Phase 1A overview: terrain tinted by district (spec cityOverview).
+engine/fixtures/deer/deer-day.json — THE DEER sheet, day (engine/fixtures/deer/make-deer.js)
+engine/fixtures/deer/deer-night.json — THE DEER sheet, night (engine/fixtures/deer/make-deer.js)
+engine/fixtures/deer/make-deer.js — THE DEER sheet scenes (E2-A1, creature6): the wild-edge camp (parts/city world), look v3.
+engine/fixtures/deer/panels.json — (no header)
 engine/fixtures/eight-moves.json — Session 1 test clip: 3 s, one shot per camera move, one legacy avatar walking across a ground plate.
 engine/fixtures/fearbell/addon-dome.json — fearbell ENGINE add-on: dome shrink lands in Lulu's open palm (shrink {toActor, hand}, Lulu keys toolHold = palm up) + inside-dome rim light
 engine/fixtures/fearbell/gate1g-bench.json — Phase 1G bench: plazaWide key art + the dome over the plaza + 10 extras.
@@ -197,6 +203,7 @@ avatar-style/body.js — the v2 block avatar (docs/V2_BRIEF.md §6.1, opt-in `st
 avatar-style/body5.js — Actor v5 (format v4 Phase 1, opt-in preset `body: 'v5'` / cast `style: 'v5'`). Classic R6: six rigid
 avatar-style/body6.js — Actor v6 (opt-in preset `body: 'v6'`; default for format-6 specs): the iconic blocky R15 body with
 avatar-style/clothing.js — clothing is paint (docs/V2_BRIEF.md §6.4): small canvas textures per
+avatar-style/creature6.js — builds a CREATURE6 body (engine/creature6.js) from cast data (opt-in: cast/*.json `bodyKind: "creature6"`).
 avatar-style/deltae.js — pure sRGB → Lab and CIEDE2000 (E4 G2 rank-colour gate). No three, node-testable.
 avatar-style/dog.js — E4 (unranked) DOG: a blocky golden dog on the v6 look (rounded satin blocks), our own design. Chest-high to a
 avatar-style/dragon.js — the episode's dragon (docs/V2_BRIEF.md §11.3), built from parts in the same
@@ -377,6 +384,7 @@ scripts/v2/city1e-measure.js — Phase 1E: the in-page key-art measures shared b
 scripts/v2/city1e-tune.js — Phase 1E data tuner (writes plan.json key-art DATA only, never code): for every key-art anchor
 scripts/v2/city1f-gate.js — Phase 1F gate (look B = cityDay2 + outline classic; CC0 on the farm).
 scripts/v2/class-sheet.js — Amendment A3 review sheet: the six class swords.
+scripts/v2/deer-sheet.js — THE DEER sheet frames (E2-A1): renders the panel frames of engine/fixtures/deer/deer-{night,day}.json
 scripts/v2/e2-gates.js — E2 gates → review/e2/gates.json
 scripts/v2/e3b-gates.js — node scripts/v2/e3b-gates.js --spec stories/lastcolor/episode.json [--payoff-t 114.6] [--out review/lastcolor/g2a.json]
 scripts/v2/envelope.js — the loudness envelope (at the spec's fps: 30, or 24 for format v5) of a story's voice file for lip flaps (format v4 Phase 1).
@@ -473,6 +481,9 @@ beasts/NIGHTFANG.json — tuft 2A BEAST KIT (2B redo): NIGHTFANG, the dragon. Ne
 beasts/TITAN.json — tuft 3B TITAN (scripts/v2/titan-preset.js, owner spec): bull-gorilla mountain ×12 kid: hunched hump = highest point, low forward head (flat 
 beasts/TUFT.json — tuft 2B TUFT (scripts/v2/tuft-preset.js): palm-sized moon-white puffball, big glossy eyes, small feet, layered faceted quill clusters tipped
 beasts/VOLT.json — tuft 2A BEAST KIT (2B fix): VOLT, the storm wolf (quad). Dark storm-grey faceted body (value \u2264 .45) so the ELECTRIC-YELLOW seams pop (s
+cast/clips/cradled.json — A kid CRADLED in a creature's arm (creature6 carry): seated, thighs over the forearm, arms resting forward, head resting a little to one sid
+cast/clips/deer.json — THE DEER key poses (degrees, engine/r6clips.js conventions: shoulder / hip / elbow x < 0 = forward, knee x > 0 = shin back, head x > 0 = nod
+cast/deer.json — THE DEER (99nights, our own design): tall forest spirit, 2.4x hero height with antlers. Long legs, arms to the knee, narrow waist, slight hu
 cast/governor.json — Phase 1F (owner-approved design, a mix of A + B): THE GOVERNOR, recurring comic rule-maker, slot GOVERNOR. Rigid classic R6 (Actor v5, satin
 cast/hero.json — Format v4 (owner, 2026-11-15): the hero, slot HERO, in every episode from 2 on. Actor v5 (classic R6), first-person narrator. Bare yellow he
 cast/hero6.json — P1b (owner, 2026-11-20): the hero on Actor v6 (iconic blocky R15, body6.js). HERO = variant B, the default: charcoal sleeve over UpperArm + 

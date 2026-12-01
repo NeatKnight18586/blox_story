@@ -1,0 +1,76 @@
+{
+ "name": "DEER",
+ "bodyKind": "creature6",
+ "note": "THE DEER (99nights, our own design): tall forest spirit, 2.4x hero height with antlers. Long legs, arms to the knee, narrow waist, slight hunch; bleached driftwood face-plate (long, gentle, two deep round sockets, no mouth); branch antlers wider than the shoulders with moss + lichen; dark layered bark plates with cracks; moss strands from shoulders and forearms; 4 knuckled root fingers per hand; hooves. Values: body darkest, face-plate brightest, eyes the only saturated colour (red is reserved for its eyes).",
+ "height": 12.48,
+ "clipsFile": "cast/clips/deer.json",
+ "scale": 1,
+ "body": {
+  "hinge": 0.42,
+  "leg": {"upper": 2.7, "lower": 2.45, "t": 0.74, "tl": 0.6, "x": 0.5},
+  "torso": [
+   {"name": "pelvis", "c": [0, 5.45, 0], "size": [1.5, 0.9, 1.0]},
+   {"name": "waist", "c": [0, 6.25, 0.04], "size": [0.96, 1.0, 0.76], "rot": [6, 0, 0]},
+   {"name": "chest", "c": [0, 7.62, 0.26], "size": [2.3, 2.05, 1.3], "rot": [17, 0, 0]}
+  ],
+  "shoulder": {"x": 1.54, "y": 8.25, "z": 0.5},
+  "arm": {"upper": 2.55, "lower": 2.15, "hand": 1.05, "t": 0.62, "tl": 0.52},
+  "neck": {"at": [0, 8.58, 0.78]},
+  "head": {"c": [0, 0.95, 0.32], "size": [1.0, 1.7, 1.0]},
+  "antlers": {"at": [0, 1.68, -0.05]}
+ },
+ "materials": {
+  "bark": {"kind": "hero3", "color": "#28241f", "crack": "#0a0908", "moss": "#3e5a22", "wet": 0.45, "mossK": 0.28},
+  "barkLimb": {"kind": "hero3", "color": "#24211c", "crack": "#090807", "moss": "#3e5a22", "wet": 0.45},
+  "antler": {"kind": "hero3", "color": "#5f564b", "crack": "#2f2822", "moss": "#4f6e27", "wet": 0.3},
+  "drift": {"kind": "drift", "color": "#ddd5c3", "grain": "#b3a993", "socket": "#0d0a08"},
+  "hoof": {"kind": "std", "color": "#17120f", "roughness": 0.6},
+  "under": {"kind": "std", "color": "#130f0c", "roughness": 0.95},
+  "moss": {"kind": "card", "color": "#4d6b25", "tip": "#7b8f3a", "strands": true},
+  "mossTuft": {"kind": "std", "color": "#47652a", "roughness": 1},
+  "lichen": {"kind": "std", "color": "#a9b49a", "roughness": 1}
+ },
+ "parts": [
+  {"joint": "torso", "mesh": "box", "size": [1.36, 0.8, 0.9], "offset": [0, 5.45, 0], "material": "under"},
+  {"joint": "torso", "mesh": "cyl", "size": [0.44, 1.05, 0.36], "offset": [0, 6.25, 0.04], "rot": [6, 0, 0], "material": "under"},
+  {"joint": "torso", "mesh": "box", "size": [2.1, 1.9, 1.16], "offset": [0, 7.62, 0.26], "rot": [17, 0, 0], "material": "under"},
+  {"gen": "barkPlates", "joint": "torso", "box": {"c": [0, 7.62, 0.26], "size": [2.3, 2.05, 1.3], "rot": [17, 0, 0]}, "rows": 3, "cols": 7, "faces": ["front", "back", "left", "right", "top"], "material": "bark", "seed": 11},
+  {"gen": "barkPlates", "joint": "torso", "box": {"c": [0, 6.25, 0.04], "size": [0.96, 1.0, 0.76], "rot": [6, 0, 0]}, "rows": 2, "cols": 4, "faces": ["front", "back", "left", "right"], "material": "bark", "seed": 12},
+  {"gen": "barkPlates", "joint": "torso", "box": {"c": [0, 5.45, 0], "size": [1.5, 0.9, 1.0]}, "rows": 2, "cols": 5, "faces": ["front", "back", "left", "right", "bottom"], "material": "bark", "seed": 13},
+  {"gen": "limb", "joint": "leftShoulder", "length": 2.55, "t": 0.62, "taper": 0.85, "material": "barkLimb", "under": "under", "seed": 21, "cap": true},
+  {"gen": "limb", "joint": "rightShoulder", "length": 2.55, "t": 0.62, "taper": 0.85, "material": "barkLimb", "under": "under", "seed": 22, "cap": true},
+  {"gen": "limb", "joint": "leftElbow", "length": 2.15, "t": 0.52, "taper": 0.8, "material": "barkLimb", "under": "under", "seed": 23, "knuckle": true},
+  {"gen": "limb", "joint": "rightElbow", "length": 2.15, "t": 0.52, "taper": 0.8, "material": "barkLimb", "under": "under", "seed": 24, "knuckle": true},
+  {"gen": "fingers", "joint": "leftElbow", "at": [0, -2.15, 0], "n": 4, "length": 1.05, "t": 0.15, "spread": 0.36, "curl": 16, "material": "barkLimb", "seed": 25},
+  {"gen": "fingers", "joint": "rightElbow", "at": [0, -2.15, 0], "n": 4, "length": 1.05, "t": 0.15, "spread": 0.36, "curl": 16, "material": "barkLimb", "seed": 26},
+  {"gen": "limb", "joint": "leftHip", "length": 2.7, "t": 0.74, "taper": 0.82, "material": "barkLimb", "under": "under", "seed": 31, "cap": true},
+  {"gen": "limb", "joint": "rightHip", "length": 2.7, "t": 0.74, "taper": 0.82, "material": "barkLimb", "under": "under", "seed": 32, "cap": true},
+  {"gen": "limb", "joint": "leftKnee", "length": 2.1, "t": 0.6, "taper": 0.62, "material": "barkLimb", "under": "under", "seed": 33, "knuckle": true},
+  {"gen": "limb", "joint": "rightKnee", "length": 2.1, "t": 0.6, "taper": 0.62, "material": "barkLimb", "under": "under", "seed": 34, "knuckle": true},
+  {"joint": "leftKnee", "mesh": "cone", "size": [0.34, 0.4, 0.46], "offset": [0, -2.25, 0.05], "material": "hoof"},
+  {"joint": "rightKnee", "mesh": "cone", "size": [0.34, 0.4, 0.46], "offset": [0, -2.25, 0.05], "material": "hoof"},
+  {"joint": "head", "mesh": "cyl", "size": [0.26, 0.9, 0.32], "offset": [0, 0.3, -0.02], "rot": [-8, 0, 0], "material": "under"},
+  {"gen": "barkPlates", "joint": "head", "box": {"c": [0, 0.35, -0.05], "size": [0.62, 0.8, 0.66], "rot": [-8, 0, 0]}, "rows": 2, "cols": 2, "faces": ["back", "left", "right"], "material": "bark", "seed": 41},
+  {"joint": "head", "mesh": "box", "size": [0.66, 0.56, 0.5], "offset": [0, 1.12, -0.3], "rot": [-10, 0, 0], "material": "bark"},
+  {"gen": "facePlate", "joint": "head", "at": [0, 0.98, 0.26], "rot": [-24, 0, 0], "w": 0.94, "h": 1.8, "d": 0.5, "taper": 0.5, "sockets": {"y": 0.38, "x": 0.21, "r": 0.135, "depth": 0.22}, "material": "drift", "seed": 42},
+  {"gen": "antler", "joint": "antlers", "side": -1, "at": [-0.3, 0, 0], "length": 2.6, "r": 0.2, "spread": 3.3, "tines": 4, "material": "antler", "moss": "mossTuft", "lichen": "lichen", "seed": 51},
+  {"gen": "antler", "joint": "antlers", "side": 1, "at": [0.3, 0, 0], "length": 2.6, "r": 0.2, "spread": 3.3, "tines": 4, "material": "antler", "moss": "mossTuft", "lichen": "lichen", "seed": 52},
+  {"gen": "mossStrands", "joint": "leftShoulder", "at": [0, 0.2, 0], "n": 5, "length": [1.1, 2.0], "w": 0.34, "ring": 0.36, "material": "moss", "seed": 61},
+  {"gen": "mossStrands", "joint": "rightShoulder", "at": [0, 0.2, 0], "n": 5, "length": [1.1, 2.0], "w": 0.34, "ring": 0.36, "material": "moss", "seed": 62},
+  {"gen": "mossStrands", "joint": "leftElbow", "at": [0, -0.6, 0], "n": 3, "length": [0.8, 1.4], "w": 0.28, "ring": 0.27, "material": "moss", "seed": 63},
+  {"gen": "mossStrands", "joint": "rightElbow", "at": [0, -0.6, 0], "n": 3, "length": [0.8, 1.4], "w": 0.28, "ring": 0.27, "material": "moss", "seed": 64}
+ ],
+ "eyes": {
+  "joint": "head",
+  "at": [[-0.21, 1.33, 0.36], [0.21, 1.33, 0.36]],
+  "rot": [-24, 0, 0],
+  "size": 0.085,
+  "halo": 5.5,
+  "transition": 2.0,
+  "states": {"red": {"color": "#FF2A1F", "hdr": 5.0}, "gold": {"color": "#FFC23A", "hdr": 4.2}}
+ },
+ "carries": {
+  "cradle": {"joint": "rightElbow", "offset": [0, -1.5, 0], "nudge": [0.6, 0, 0.25], "yaw": 0, "deerClip": "carry", "kidClip": "cradled", "note": "row 22: the kid sits on the right forearm (held across the belly), facing out, the left arm curled over her; she is dropped onto the forearm by carrySolve (never floats, never cuts in)"},
+  "shoulder": {"joint": "rightShoulder", "offset": [0, 0.2, 0], "nudge": [0.15, 0, -0.1], "yaw": 0, "deerClip": "stalkWalk", "kidClip": "cradled", "note": "row 23: the kid rides on the right shoulder as it walks away (seat follows the shoulder joint)"}
+ }
+}

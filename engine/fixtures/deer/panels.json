@@ -1,0 +1,94 @@
+{
+ "night": [
+  [
+   "night front",
+   30
+  ],
+  [
+   "night threeQ",
+   90
+  ],
+  [
+   "night side",
+   150
+  ],
+  [
+   "night back",
+   210
+  ],
+  [
+   "eyes red",
+   252
+  ],
+  [
+   "eyes 0.5 s",
+   288
+  ],
+  [
+   "eyes 1.0 s",
+   318
+  ],
+  [
+   "eyes 1.5 s",
+   348
+  ],
+  [
+   "eyes gold",
+   402
+  ],
+  [
+   "carry Lulu",
+   456
+  ],
+  [
+   "eyes only (unlit)",
+   594
+  ]
+ ],
+ "day": [
+  [
+   "day front",
+   30
+  ],
+  [
+   "day threeQ",
+   90
+  ],
+  [
+   "day side",
+   150
+  ],
+  [
+   "day back",
+   210
+  ],
+  [
+   "scale lineup",
+   270
+  ],
+  [
+   "stalkWalk 1",
+   366
+  ],
+  [
+   "stalkWalk 2",
+   393
+  ],
+  [
+   "stalkWalk 3",
+   420
+  ],
+  [
+   "stalkWalk 4",
+   447
+  ],
+  [
+   "sil shown",
+   522
+  ],
+  [
+   "sil hidden",
+   582
+  ]
+ ]
+}

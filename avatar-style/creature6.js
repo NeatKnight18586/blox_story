@@ -1,0 +1,194 @@
+// avatar-style/creature6.js — builds a CREATURE6 body (engine/creature6.js) from cast data (opt-in: cast/*.json `bodyKind: "creature6"`).
+// Joint groups keep the R6 names (head, left/rightShoulder, left/rightHip) + creature joints (left/rightElbow, left/rightKnee, antlers);
+// every part is a child of its joint (it only ever rotates about that joint). Parts from data: {joint, mesh: box|cyl|cone|plane|card|ext,
+// size, offset, rot°, material, seed} and seeded generators {gen: barkPlates | limb | fingers | facePlate | antler | mossStrands}.
+// Materials: kind 'hero3' = engine/hero3.js heroMaterial (bark: vertex-colour cracks + moss mask, wet in rain), 'drift' (bleached
+// driftwood, vertex-colour grain + dark sockets), 'card' (alpha moss strands), 'std'. Eyes: HDR glow + halo parented to the head joint,
+// coloured per frame by engine/creature6.js eyeState (red ↔ gold); `setUnlit(true)` = body black, eyes only.
+import * as T from 'three';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {heroMaterial} from '../engine/hero3.js';
+import {creatureLayout, SIDES} from '../engine/creature6.js';
+
+const D2R = Math.PI / 180;
+const rng = seed => { let a = (seed * 2654435761) >>> 0 || 1; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+const col = h => new T.Color(h);
+const paint = (g, fn) => { const p = g.attributes.position, n = g.attributes.normal, c = new Float32Array(p.count * 3), v = new T.Vector3(), w = new T.Vector3();
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); if (n) w.fromBufferAttribute(n, i); const k = fn(v, w, i); c.set([k.r, k.g, k.b], i * 3); } g.setAttribute('color', new T.BufferAttribute(c, 3)); return g; };
+const plain = (g, keep = ['position', 'normal', 'color']) => { const o = g.index ? g.toNonIndexed() : g; for (const k of Object.keys(o.attributes)) if (!keep.includes(k)) o.deleteAttribute(k); o.clearGroups(); return o; };
+const xf = (g, pos = [0, 0, 0], rot = [0, 0, 0], scl = [1, 1, 1]) => g.applyMatrix4(new T.Matrix4().compose(new T.Vector3(...pos), new T.Quaternion().setFromEuler(new T.Euler(...rot.map(v => v * D2R))), new T.Vector3(...scl)));
+const merge = (list, keep) => mergeGeometries(list.map(g => plain(g, keep)), false);
+
+// ---- materials -----------------------------------------------------------------------------------------------------------------
+let strandTex = null;
+function strandTexture() {
+  if (strandTex || typeof document === 'undefined') return strandTex; const c = document.createElement('canvas'); c.width = 64; c.height = 256; const g = c.getContext('2d'), r = rng(7);
+  for (let s = 0; s < 11; s++) { const x0 = 6 + r() * 52, L = 120 + r() * 130, w = 2 + r() * 3.5; g.beginPath(); g.moveTo(x0, 0);
+    for (let y = 0; y <= L; y += 8) g.lineTo(x0 + Math.sin(y * .05 + s) * 4 + (y / L) * (r() - .5) * 6, y);
+    g.strokeStyle = `rgba(${150 + r() * 60 | 0},${185 + r() * 50 | 0},${95 + r() * 40 | 0},1)`; g.lineWidth = w; g.lineCap = 'round'; g.stroke(); }
+  g.globalCompositeOperation = 'destination-in'; const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(.75, 'rgba(0,0,0,.9)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 256);
+  strandTex = new T.CanvasTexture(c); strandTex.colorSpace = T.SRGBColorSpace; return strandTex;
+}
+function makeMaterial(name, m, tex) {
+  let out;
+  if (m.kind === 'hero3') out = heroMaterial(null, {tex, wet: m.wet ?? .45, moss: 1});
+  else if (m.kind === 'drift') out = new T.MeshStandardMaterial({color: '#ffffff', vertexColors: true, roughness: .84, metalness: 0, envMapIntensity: .5});
+  else if (m.kind === 'card') out = new T.MeshStandardMaterial({color: m.color, map: strandTexture(), alphaTest: .42, side: T.DoubleSide, roughness: 1, metalness: 0});
+  else out = new T.MeshStandardMaterial({color: m.color, roughness: m.roughness ?? .9, metalness: 0, flatShading: !!m.flat});
+  out.name = 'hero3:creature6-' + name; out.userData = {...out.userData, hero: true, creature6: true}; return out;
+}
+
+// ---- generators (geometry in the joint's frame, vertex-coloured) -------------------------------------------------------------------
+const FACES = {front: [[1, 0, 0], [0, 1, 0], [0, 0, 1], 0, 1, 2], back: [[-1, 0, 0], [0, 1, 0], [0, 0, -1], 0, 1, 2], left: [[0, 0, 1], [0, 1, 0], [-1, 0, 0], 2, 1, 0], right: [[0, 0, -1], [0, 1, 0], [1, 0, 0], 2, 1, 0],
+  top: [[1, 0, 0], [0, 0, -1], [0, 1, 0], 0, 2, 1], bottom: [[1, 0, 0], [0, 0, 1], [0, -1, 0], 0, 2, 1]};
+function barkPlates(p, M) {
+  const r = rng(p.seed ?? 1), S = p.box.size, base = col(M.color), crack = col(M.crack), moss = col(M.moss), list = [];
+  for (const face of p.faces) { const [u, v, n, iu, iv, in_] = FACES[face], W = S[iu], H = S[iv], d = S[in_] / 2, rows = face === 'top' || face === 'bottom' ? 2 : p.rows, cols = face === 'left' || face === 'right' ? Math.max(1, p.cols - 1) : p.cols;
+    for (let ri = 0; ri < rows; ri++) for (let ci = 0; ci < cols; ci++) {
+      const cw = W / cols, ch = H / rows, pw = cw * (1.0 + .25 * r()), ph = ch * (1.25 + .4 * r()), np = 6 + (r() * 3 | 0), pts = [];
+      for (let k = 0; k < np; k++) { const a = k / np * Math.PI * 2 + r() * .35, c = Math.cos(a), sn = Math.sin(a), sq = 1 / Math.max(Math.abs(c), Math.abs(sn)) * .9;   // squarish, jagged slab
+        pts.push(new T.Vector2(c * sq * pw / 2 * (.78 + .22 * r()), sn * sq * ph / 2 * (.8 + .2 * r()))); }
+      const dep = .05 + .05 * r(), g = new T.ExtrudeGeometry(new T.Shape(pts), {depth: dep, bevelEnabled: true, bevelThickness: .015, bevelSize: .02, bevelSegments: 1, steps: 1});
+      const jit = .82 + .32 * r(), mossy = (face === 'top' || ri === rows - 1) && r() < (M.mossK ?? .3), cracked = r() < .55, cu = (r() - .5) * pw * .6;
+      paint(g, (q, nn) => { const side = Math.abs(nn.z) < .55; let c = side ? crack.clone() : base.clone().multiplyScalar(jit * (.88 + .24 * Math.abs(Math.sin(q.x * 9 + q.y * 3))));
+        if (!side && cracked && Math.abs(q.x - cu) < .035) c = crack.clone();   // a split down the plate
+        if (!side && mossy && q.y > ph * .22 && nn.z > 0) c = moss.clone().multiplyScalar(.75 + .3 * r()); return c; });
+      const cu0 = (ci + .5) / cols * W - W / 2 + (r() - .5) * cw * .25, cv0 = (ri + .5) / rows * H - H / 2 + (r() - .5) * ch * .2, out = d - .015 + ri * .014 + r() * .012;
+      const m = new T.Matrix4().makeBasis(new T.Vector3(...u), new T.Vector3(...v), new T.Vector3(...n)), tilt = new T.Matrix4().makeRotationFromEuler(new T.Euler(-(.1 + .12 * r()), (r() - .5) * .12, (r() - .5) * .16));
+      g.applyMatrix4(new T.Matrix4().multiplyMatrices(m, tilt)); const c3 = new T.Vector3(...u).multiplyScalar(cu0).add(new T.Vector3(...v).multiplyScalar(cv0)).add(new T.Vector3(...n).multiplyScalar(out)); g.translate(c3.x, c3.y, c3.z); list.push(g); } }
+  return xf(merge(list), p.box.c, p.box.rot ?? [0, 0, 0]);
+}
+function limb(p, M) {
+  const r = rng(p.seed ?? 1), R0 = p.t / 2, R1 = R0 * (p.taper ?? .8), g = new T.CylinderGeometry(R0, R1, p.length, 11, 7, false).translate(0, -p.length / 2, 0), pos = g.attributes.position, base = col(M.color), crack = col(M.crack);
+  const ph = [r() * 6, r() * 6, r() * 6], grooves = new Float32Array(pos.count);
+  for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), a = Math.atan2(z, x), rr = Math.hypot(x, z); if (rr < 1e-4) continue;
+    const rid = Math.pow(Math.abs(Math.sin(a * 3.5 + ph[0] + y * .35)), .6), knot = .06 * Math.sin(y * 2.1 + ph[1]) * Math.cos(a * 2 + ph[2]), k = 1 + .16 * rid - .1 + knot; grooves[i] = rid;
+    pos.setXYZ(i, x * k, y, z * k); }
+  g.computeVertexNormals(); paint(g, (q, n, i) => grooves[i] < .28 ? crack.clone() : base.clone().multiplyScalar(.85 + .3 * grooves[i]));
+  const list = [g];
+  if (p.cap) list.push(paint(new T.IcosahedronGeometry(R0 * 1.18, 1), () => base.clone().multiplyScalar(.95)));   // shoulder / hip cap over the hinge
+  if (p.knuckle) list.push(paint(new T.IcosahedronGeometry(R0 * 1.12, 1), () => base.clone().multiplyScalar(.9)));   // elbow / knee knot
+  return merge(list);
+}
+function fingers(p, M) {
+  const r = rng(p.seed ?? 1), base = col(M.color), crack = col(M.crack), list = [], segL = [.4, .33, .27];
+  list.push(paint(new T.IcosahedronGeometry(p.t * 2.3, 1).scale(1.1, .8, .9).translate(...p.at), () => base.clone().multiplyScalar(.9)));   // the wrist knot
+  for (let k = 0; k < p.n; k++) {
+    const u = k / (p.n - 1) - .5, m = new T.Matrix4().makeTranslation(p.at[0] + u * p.spread * 1.2, p.at[1] - .06, p.at[2] + (Math.abs(u) - .25) * .12);
+    m.multiply(new T.Matrix4().makeRotationFromEuler(new T.Euler(-(p.curl * .5 + r() * 6) * D2R, (r() - .5) * .2, u * .55)));   // splay outward, a little forward
+    let rad = p.t * (1.05 - .1 * Math.abs(u));
+    for (let s = 0; s < 3; s++) { const L = p.length * segL[s] * (.9 + .2 * r()), g = new T.CylinderGeometry(rad, rad * .78, L, 6, 1, false).translate(0, -L / 2, 0);
+      paint(g, (q, n) => (Math.abs(Math.sin(Math.atan2(n.z, n.x) * 2 + s)) < .25 ? crack : base).clone()); g.applyMatrix4(m); list.push(g);
+      list.push(paint(new T.IcosahedronGeometry(rad * 1.3, 0), () => base.clone().multiplyScalar(.95)).applyMatrix4(m));   // the knuckle
+      m.multiply(new T.Matrix4().makeTranslation(0, -L, 0)).multiply(new T.Matrix4().makeRotationFromEuler(new T.Euler(-(p.curl + r() * 10) * D2R, 0, (r() - .5) * .25))); rad *= .78; }
+    list.push(paint(new T.ConeGeometry(rad, rad * 3, 5).rotateX(Math.PI).translate(0, -rad * 1.5, 0), () => crack.clone().lerp(base, .5)).applyMatrix4(m));   // root tip
+  }
+  return merge(list);
+}
+// the face-plate: a long gentle shield (front grid bulged + sockets dented deep, flat back, side walls); returns {geo, eyes: [local pts]}
+function facePlate(p, M) {
+  const NU = 34, NV = 56, {w, h, d} = p, tp = p.taper ?? .5, S = p.sockets, r = rng(p.seed ?? 1), base = col(M.color), grain = col(M.grain), sock = col(M.socket);
+  const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const hw = v => { const b = tp + (1 - tp) * sm(0, .62, v), cap = v > .7 ? Math.sqrt(Math.max(0, 1 - ((v - .7) / .3) ** 2)) : 1, bot = v < .07 ? Math.sqrt(Math.max(0, 1 - ((.07 - v) / .07) ** 2)) : 1; return w / 2 * b * Math.max(.1, Math.min(cap, bot)); };
+  const sockets = [-1, 1].map(s => [s * S.x, S.y]), cracks = Array.from({length: 7}, () => [(r() - .5) * 1.6, r(), .25 + r() * .5]);
+  const front = (u, v) => { const x = u * hw(v), y = (v - .5) * h; let z = d * .55 * Math.sqrt(Math.max(0, 1 - u * u)) * (.7 + .3 * v) + .05 * Math.max(0, 1 - Math.abs(u) * 3.5) * sm(.1, .5, v);
+    for (const [sx, sy] of sockets) { const q = Math.hypot(x - sx, (y - sy) * .95); z -= S.depth * sm(S.r, S.r * .55, q); z += .028 * Math.exp(-(((q - S.r * 1.12) / .045) ** 2)); }
+    return [x, y, z]; };
+  const back = (u, v) => [u * hw(v) * .96, (v - .5) * h * .985, -d * .4];
+  const P = [], C = [], idx = [], push = (p3, c) => { P.push(...p3); C.push(c.r, c.g, c.b); return P.length / 3 - 1; };
+  const colorAt = (x, y, z, u, v) => { let q = Infinity; for (const [sx, sy] of sockets) q = Math.min(q, Math.hypot(x - sx, y - sy)); if (q < S.r * .82) return sock.clone().lerp(base, Math.max(0, (q / S.r - .55)) * .5);
+    let c = base.clone().lerp(grain, .5 + .5 * Math.sin(u * 34 + Math.sin(v * 7 + u * 3) * 1.6) > .8 ? .55 : .12 * Math.abs(Math.sin(u * 61 + v * 4)));
+    for (const [cu, cv, cl] of cracks) if (Math.abs(u - cu * .55 - (v - cv) * .08) < .018 && Math.abs(v - cv) < cl * .5) c = c.lerp(sock, .7);
+    return c.multiplyScalar(.93 + .07 * (1 - Math.abs(u))); };
+  const F = [], B = [];
+  for (let j = 0; j <= NV; j++) for (let i = 0; i <= NU; i++) { const u = i / NU * 2 - 1, v = j / NV, f = front(u, v), b = back(u, v); F.push(push(f, colorAt(...f, u, v))); B.push(push(b, base.clone().multiplyScalar(.55))); }
+  const id = (i, j) => j * (NU + 1) + i;
+  for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) { const a = id(i, j), b = id(i + 1, j), c = id(i + 1, j + 1), e = id(i, j + 1); idx.push(F[a], F[b], F[c], F[a], F[c], F[e], B[a], B[c], B[b], B[a], B[e], B[c]); }
+  const rim = []; for (let j = 0; j <= NV; j++) rim.push(id(NU, j)); for (let i = NU - 1; i >= 0; i--) rim.push(id(i, NV)); for (let j = NV - 1; j >= 0; j--) rim.push(id(0, j)); for (let i = 1; i <= NU; i++) rim.push(id(i, 0));
+  for (let k = 0; k < rim.length - 1; k++) { const a = rim[k], b = rim[k + 1]; idx.push(F[a], B[a], B[b], F[a], B[b], F[b]); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const m = new T.Matrix4().compose(new T.Vector3(...p.at), new T.Quaternion().setFromEuler(new T.Euler(...(p.rot ?? [0, 0, 0]).map(v => v * D2R))), new T.Vector3(1, 1, 1));
+  g.applyMatrix4(m); const eyes = sockets.map(([sx, sy]) => new T.Vector3(sx, sy, front(sx / Math.max(.01, hw(sy / h + .5)), sy / h + .5)[2] + (S.eyeLift ?? .14)).applyMatrix4(m));
+  return {geo: g, eyes, rot: p.rot ?? [0, 0, 0]};
+}
+function antler(p, M, Mm, Ml) {
+  const r = rng(p.seed ?? 1), s = p.side, base = col(M.color), crack = col(M.crack), moss = col(M.moss), segs = [], tufts = [], lichen = [];
+  const seg = (a, b, r0, r1) => { const dir = new T.Vector3().subVectors(b, a), L = dir.length(), g = new T.CylinderGeometry(r1, r0, L, 6, 2, true).translate(0, L / 2, 0), up = dir.clone().normalize();
+    const mossy = up.y > .35 && r() < .35; paint(g, (q, n) => { if (mossy && n.y > -.1 && q.y > L * .3) return moss.clone().multiplyScalar(.85 + .3 * r()); return (Math.abs(Math.sin(Math.atan2(n.z, n.x) * 3 + q.y * 4)) < .2 ? crack : base).clone().multiplyScalar(.9 + .2 * r()); });
+    g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), up)).translate(a.x, a.y, a.z); segs.push(g);
+    segs.push(paint(new T.IcosahedronGeometry(r0 * 1.05, 0).translate(a.x, a.y, a.z), () => base.clone().multiplyScalar(.9)));
+    if (r() < .4) { const t = r(), pt = a.clone().lerp(b, t), side = new T.Vector3(r() - .5, r() - .5, r() - .5).cross(up).normalize(), c = new T.CircleGeometry(.035 + .045 * r(), 6); c.lookAt(side); c.translate(...pt.clone().addScaledVector(side, (r0 + (r1 - r0) * t) * 1.02).toArray()); lichen.push(c); } };
+  const branch = (a, dir, L, n, r0, rEnd, depth) => { let p0 = a.clone(), d = dir.clone().normalize(), rad = r0;
+    for (let i = 0; i < n; i++) { const L1 = L / n * (.85 + .3 * r()); d.add(new T.Vector3(s * .05 + (r() - .5) * .22, .04 + (r() - .5) * .12, -.03 + (r() - .5) * .14)).normalize();
+      const p1 = p0.clone().addScaledVector(d, L1), r1 = Math.max(rEnd, rad * (.82 - .04 * depth)); seg(p0, p1, rad, r1);
+      if (depth < 2 && i >= 1 && i < n - 1 && r() < (depth === 0 ? .8 : .45)) { const td = d.clone().lerp(new T.Vector3(s * (r() < .5 ? .25 : .9), 1, (r() - .5) * .7), depth === 0 ? .6 : .45).normalize();   // tines, and twigs on the tines
+        branch(p1, td, L * (depth === 0 ? .46 - .04 * i : .45) * (.8 + .4 * r()), depth === 0 ? 3 : 2, r1 * .78, rEnd * .75, depth + 1); if (depth === 0 && r() < .7) tufts.push(p1.clone()); }
+      p0 = p1; rad = r1; }
+    segs.push(paint(new T.ConeGeometry(rad, rad * 3, 5).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d)).translate(...p0.clone().addScaledVector(d, rad * 1.5).toArray()), () => base.clone()));
+    if (depth === 0) tufts.push(p0.clone().lerp(a, .5)); };
+  branch(new T.Vector3(...p.at), new T.Vector3(s * .8, 1, -.12), p.length, 7, p.r, p.r * .3, 0);
+  const geo = merge(segs), box = new T.Box3().setFromBufferAttribute(geo.attributes.position), span = Math.abs(s > 0 ? box.max.x : box.min.x), k = (p.spread / span);   // the beam's outward reach = spread
+  const sc = new T.Matrix4().makeScale(k, 1, 1); geo.applyMatrix4(sc);
+  const tuftG = tufts.length && Mm ? merge(tufts.map((q, i) => { const g = new T.IcosahedronGeometry(.14 + .12 * r(), 1), pos = g.attributes.position; for (let j = 0; j < pos.count; j++) pos.setXYZ(j, pos.getX(j) * (1 + .3 * (r() - .5)), pos.getY(j) * .7, pos.getZ(j) * (1 + .3 * (r() - .5)));
+    g.computeVertexNormals(); return g.translate(q.x * k, q.y + .05, q.z); })) : null;
+  const lichG = lichen.length && Ml ? merge(lichen.map(g => g.applyMatrix4(sc))) : null;
+  return {geo, tuftG, lichG};
+}
+function mossStrands(p) {
+  const r = rng(p.seed ?? 1), list = [];
+  for (let i = 0; i < p.n; i++) { const a = i / p.n * Math.PI * 2 + r() * .5, L = p.length[0] + r() * (p.length[1] - p.length[0]), w = p.w * (.8 + .4 * r());
+    const g = new T.PlaneGeometry(w, L, 1, 3).translate(0, -L / 2, 0); const pos = g.attributes.position; for (let j = 0; j < pos.count; j++) { const y = pos.getY(j); pos.setZ(j, (y / L) * (y / L) * -.12); }   // a soft outward curl
+    g.rotateY(-a + Math.PI / 2); g.translate(p.at[0] + Math.cos(a) * p.ring, p.at[1] - r() * .2, p.at[2] + Math.sin(a) * p.ring); g.computeVertexNormals(); list.push(g); }
+  return merge(list, ['position', 'normal', 'uv']);   // the strand texture needs its uv
+}
+
+// ---- the body -------------------------------------------------------------------------------------------------------------------
+export function buildCreature6(data, {name = data.name ?? 'creature', tex = {}, scale = data.scale ?? 1} = {}) {
+  const L = creatureLayout(data), root = new T.Group(); root.name = name; root.scale.setScalar(scale);
+  const pivots = {torso: root}, mats = Object.fromEntries(Object.entries(data.materials).map(([k, m]) => [k, makeMaterial(k, m, tex)])), body = [];
+  const grp = (nm, par, at) => { const g = new T.Group(); g.name = nm; g.position.set(...at); par.add(g); pivots[nm] = g; return g; };
+  grp('head', root, L.J.head); grp('antlers', pivots.head, L.J.antlers);
+  for (const s of SIDES) { grp(s + 'Shoulder', root, L.J[s + 'Shoulder']); grp(s + 'Hip', root, L.J[s + 'Hip']); grp(s + 'Elbow', pivots[s + 'Shoulder'], L.J[s + 'Elbow']); grp(s + 'Knee', pivots[s + 'Hip'], L.J[s + 'Knee']); }
+  const add = (joint, geo, mat, nm, cast = true) => { const m = new T.Mesh(geo, mat); m.name = `${name}:${nm}`; m.castShadow = cast; m.receiveShadow = true; m.userData.creature6 = true; pivots[joint].add(m); body.push(m); return m; };
+  let eyeAt = null, eyeRot = [0, 0, 0];
+  data.parts.forEach((p, i) => {
+    const M = data.materials[p.material], mat = mats[p.material], nm = `${p.gen ?? p.mesh}${i}`;
+    if (p.gen === 'barkPlates') add(p.joint, barkPlates(p, M), mat, nm);
+    else if (p.gen === 'limb') add(p.joint, limb(p, M), mat, nm);
+    else if (p.gen === 'fingers') add(p.joint, fingers(p, M), mat, nm);
+    else if (p.gen === 'facePlate') { const f = facePlate(p, M); add(p.joint, f.geo, mat, nm); eyeAt = f.eyes; eyeRot = f.rot; }
+    else if (p.gen === 'antler') { const a = antler(p, M, data.materials[p.moss], data.materials[p.lichen]); add(p.joint, a.geo, mat, nm); if (a.tuftG) add(p.joint, a.tuftG, mats[p.moss], nm + 'moss'); if (a.lichG) add(p.joint, a.lichG, mats[p.lichen], nm + 'lichen', false); }
+    else if (p.gen === 'mossStrands') add(p.joint, mossStrands(p), mat, nm, false);
+    else { const sz = p.size, g = p.mesh === 'box' ? new T.BoxGeometry(...sz) : p.mesh === 'cyl' ? new T.CylinderGeometry(sz[0], sz[2] ?? sz[0], sz[1], 10) : p.mesh === 'cone' ? new T.CylinderGeometry(sz[0], sz[2] ?? 0, sz[1], 8)
+        : p.mesh === 'ext' ? new T.ExtrudeGeometry(new T.Shape(p.shape.map(([x, y]) => new T.Vector2(x, y))), {depth: sz?.[2] ?? .1, bevelEnabled: false}) : new T.PlaneGeometry(sz[0], sz[1]);
+      const m = add(p.joint, g, mat, nm, p.mesh !== 'card' && p.mesh !== 'plane'); m.position.set(...(p.offset ?? [0, 0, 0])); m.rotation.set(...(p.rot ?? [0, 0, 0]).map(v => v * D2R));
+      if (M.kind === 'hero3') paint(g, () => col(M.color)); }
+  });
+  // eyes: HDR glow (the only saturated colour) + additive halo, parented to the head joint, deep in the sockets
+  const E = data.eyes, eyes = [], eyeMats = [], halos = [], dot = dotTexture();
+  (eyeAt ?? E.at.map(a => new T.Vector3(...a))).forEach((q, i) => {
+    const em = new T.MeshBasicMaterial({color: '#ff2a1f', fog: false, toneMapped: false}); em.name = 'hero3:creature6-eye'; em.userData.creature6Eye = true;
+    const e = new T.Mesh(new T.SphereGeometry(E.size, 14, 10).scale(1, .82, .55), em); e.name = `${name}:eye${i}`; e.position.copy(q); e.rotation.set(...eyeRot.map(v => v * D2R)); pivots[E.joint].add(e); eyes.push(e); eyeMats.push(em);
+    if (dot) { const h = new T.Sprite(new T.SpriteMaterial({map: dot, color: '#ff2a1f', transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false})); h.name = `${name}:halo${i}`; h.position.copy(q).add(new T.Vector3(0, 0, .06)); h.scale.setScalar(E.size * E.halo); h.renderOrder = 7; pivots[E.joint].add(h); halos.push(h); }
+  });
+  const black = new T.MeshBasicMaterial({color: '#000000', fog: false}); black.name = 'creature6:unlit';
+  for (const m of body) m.userData.mat0 = m.material;
+  let unlit = false;
+  const tris = () => body.concat(eyes).reduce((s, m) => s + (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3, 0);
+  return {root, pivots, body, eyes, halos, mats, layout: L, data, scale, kind: 'creature6', tris,
+    setEyes({color, hdr}) { for (const m of eyeMats) m.color.setRGB(...color).multiplyScalar(hdr); for (const h of halos) h.material.color.setRGB(...color).multiplyScalar(1.15); },
+    setUnlit(on) { if (on === unlit) return; unlit = on; for (const m of body) m.material = on ? black : m.userData.mat0; }};
+}
+let dotTex = null;
+function dotTexture() {
+  if (dotTex || typeof document === 'undefined') return dotTex; const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.25, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); dotTex = new T.CanvasTexture(c); return dotTex;
+}
+// pose a built creature from an engine/creature6.js sample at an origin {position, yaw} (same convention as engine/poses.js applyPoseSample)
+export function applyCreatureSample(cr, s, origin = {position: [0, 0, 0], yaw: 0}) {
+  const yaw = (origin.yaw ?? 0) + s.root.yaw, c = Math.cos(yaw), sn = Math.sin(yaw), k = cr.root.scale.y, {dx, dy, dz} = s.root;
+  cr.root.position.set(origin.position[0] + (dx * c + dz * sn) * k, origin.position[1] + dy * k, origin.position[2] + (-dx * sn + dz * c) * k);
+  cr.root.rotation.set(s.root.lean, yaw, s.root.roll, 'YXZ');
+  for (const [j, rot] of Object.entries(s.pivots)) cr.pivots[j]?.rotation.set(...rot);
+  return cr;
+}

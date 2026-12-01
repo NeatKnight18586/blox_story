@@ -1,0 +1,10 @@
+{
+ "rig": "r6",
+ "note": "A kid CRADLED in a creature's arm (creature6 carry): seated, thighs over the forearm, arms resting forward, head resting a little to one side. Limp-safe: every limb stays clear of the torso (v2:joints).",
+ "clips": {
+  "cradled": {"dur": 0.4, "held": true, "keys": [
+   [0.0, {"lH": [-70, 0, -4], "rH": [-66, 0, 4], "lS": [-30, 0, 10], "rS": [-30, 0, -10], "head": [8, -14, -8], "lean": 2}],
+   [0.4, {"lH": [-70, 0, -4], "rH": [-66, 0, 4], "lS": [-30, 0, 10], "rS": [-30, 0, -10], "head": [8, -14, -8], "lean": 2}]
+  ]}
+ }
+}
