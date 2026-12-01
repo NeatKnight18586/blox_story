@@ -32,12 +32,12 @@
    "type": "frame",
    "subject": "c1",
    "cover": 0,
-   "far": 4.97,
+   "far": 5.36,
    "box": [
-    -0.2864,
-    -0.03,
-    1.1001,
-    0.9226
+    -0.2461,
+    -0.0034,
+    1.0653,
+    0.8704
    ],
    "hits": [],
    "id": "CAMP",
@@ -50,12 +50,12 @@
    "type": "frame",
    "subject": "c1",
    "cover": 0,
-   "far": 3.75,
+   "far": 3.92,
    "box": [
-    -2.0133,
-    -0.4878,
-    0.8697,
-    1.3576
+    -1.8253,
+    -0.4186,
+    0.8486,
+    1.2521
    ],
    "hits": [],
    "id": "CAMP",
@@ -67,18 +67,18 @@
    "stop": 2,
    "type": "frame",
    "subject": "c2",
-   "cover": 0.0199,
+   "cover": 0.0128,
    "far": 5.12,
    "box": [
-    -0.065,
-    -0.0108,
-    1.1749,
-    0.8432
+    -0.0602,
+    -0.0412,
+    1.1664,
+    0.7977
    ],
    "hits": [],
    "id": "CAMP",
    "ok": true,
-   "msg": "CAMP: stop 2 (frame c2): occlusion of the subject's box 2.0 % (≤ 10 %, ground excluded)"
+   "msg": "CAMP: stop 2 (frame c2): occlusion of the subject's box 1.3 % (≤ 10 %, ground excluded)"
   },
   {
    "frame": 188,
@@ -86,12 +86,12 @@
    "type": "frame",
    "subject": "c2",
    "cover": 0,
-   "far": 3.81,
+   "far": 3.79,
    "box": [
-    -0.9562,
-    -0.2813,
-    0.8646,
-    1.2258
+    -1.288,
+    -0.359,
+    0.8122,
+    1.2052
    ],
    "hits": [],
    "id": "CAMP",
@@ -104,12 +104,12 @@
    "type": "frame",
    "subject": "c3",
    "cover": 0,
-   "far": 5.65,
+   "far": 5.37,
    "box": [
-    -0.3221,
-    0.1173,
-    1.2114,
-    1.0095
+    -0.2911,
+    0.1041,
+    1.2116,
+    0.9133
    ],
    "hits": [],
    "id": "CAMP",
@@ -124,10 +124,10 @@
    "cover": 0,
    "far": 4.45,
    "box": [
-    -1.402,
-    0.0343,
-    0.6451,
-    1.2553
+    -1.7463,
+    0.0409,
+    0.448,
+    1.1469
    ],
    "hits": [],
    "id": "CAMP",
@@ -142,10 +142,10 @@
    "cover": 0,
    "far": 4.48,
    "box": [
-    0.0681,
-    -0.0396,
-    1.1686,
-    0.9325
+    0.1069,
+    -0.0193,
+    1.1188,
+    0.8605
    ],
    "hits": [],
    "id": "CAMP",
@@ -158,12 +158,12 @@
    "type": "frame",
    "subject": "c4",
    "cover": 0,
-   "far": 3.34,
+   "far": 3.33,
    "box": [
-    -0.6383,
-    0.1794,
-    1.2874,
-    1.9037
+    -0.5019,
+    0.1871,
+    1.2264,
+    1.7592
    ],
    "hits": [],
    "id": "CAMP",
@@ -260,12 +260,12 @@
    "type": "frame",
    "subject": "c4",
    "cover": 0,
-   "far": 4.82,
+   "far": 4.91,
    "box": [
-    -0.2546,
-    -0.0716,
-    0.9919,
-    0.9134
+    -0.2488,
+    -0.0738,
+    0.8695,
+    0.8641
    ],
    "hits": [],
    "id": "CAVE",
@@ -278,12 +278,12 @@
    "type": "frame",
    "subject": "c4",
    "cover": 0,
-   "far": 1.8,
+   "far": 3.69,
    "box": [
-    -2.2332,
-    -2.7819,
-    1.0297,
-    2.2812
+    -1.5712,
+    -0.9158,
+    0.8481,
+    1.1983
    ],
    "hits": [],
    "id": "CAVE",
@@ -295,13 +295,13 @@
    "stop": 2,
    "type": "frame",
    "subject": "c3",
-   "cover": 0,
-   "far": 5.93,
+   "cover": 0.0004,
+   "far": 5.94,
    "box": [
-    0.1674,
-    0.1373,
-    0.6497,
-    0.9615
+    -0.121,
+    0.1411,
+    0.9117,
+    0.8092
    ],
    "hits": [],
    "id": "CAVE",
@@ -313,18 +313,18 @@
    "stop": 2,
    "type": "frame",
    "subject": "c3",
-   "cover": 0,
-   "far": 0.97,
+   "cover": 1,
+   "far": 3.23,
    "box": [
-    0.0634,
-    -3.096,
-    9.3192,
-    2.2615
+    -13.2963,
+    -2.2517,
+    0,
+    2.5718
    ],
    "hits": [],
    "id": "CAVE",
-   "ok": true,
-   "msg": "CAVE: stop 2 (frame c3): occlusion of the subject's box 0.0 % (≤ 10 %, ground excluded)"
+   "ok": false,
+   "msg": "CAVE: stop 2 (frame c3): occlusion of the subject's box 100.0 % (≤ 10 %, ground excluded)"
   },
   {
    "frame": 642,
@@ -332,12 +332,12 @@
    "type": "reveal",
    "subject": "c2",
    "cover": 0,
-   "far": 5.24,
+   "far": 4.46,
    "box": [
-    0.0902,
-    0.0224,
-    1.2732,
-    0.8097
+    0.0956,
+    -0.0367,
+    1.2868,
+    0.7776
    ],
    "hits": [],
    "id": "CAVE",
@@ -350,12 +350,12 @@
    "type": "reveal",
    "subject": "c2",
    "cover": 0,
-   "far": 4.18,
+   "far": 2.77,
    "box": [
-    0.3757,
-    0.2351,
-    1.7786,
-    1.2117
+    0.0022,
+    0.1673,
+    2.16,
+    1.4415
    ],
    "hits": [],
    "id": "CAVE",
@@ -367,31 +367,31 @@
    "stop": 4,
    "type": "frame",
    "subject": "c1",
-   "cover": 0,
-   "far": 3.38,
+   "cover": 0.0087,
+   "far": 4.5,
    "box": [
-    -0.1765,
-    -0.2104,
-    1.2428,
-    1.0917
+    -0.4526,
+    -0.0789,
+    0.9031,
+    0.9411
    ],
    "hits": [],
    "id": "CAVE",
    "ok": true,
-   "msg": "CAVE: stop 4 (frame c1): occlusion of the subject's box 0.0 % (≤ 10 %, ground excluded)"
+   "msg": "CAVE: stop 4 (frame c1): occlusion of the subject's box 0.9 % (≤ 10 %, ground excluded)"
   },
   {
    "frame": 722,
    "stop": 4,
    "type": "frame",
    "subject": "c1",
-   "cover": 0,
-   "far": 3.21,
+   "cover": 0.0001,
+   "far": 4.52,
    "box": [
-    -0.2101,
-    -0.2445,
-    1.2822,
-    1.1239
+    -0.4544,
+    -0.078,
+    0.9193,
+    0.9421
    ],
    "hits": [],
    "id": "CAVE",

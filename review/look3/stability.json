@@ -42,8 +42,8 @@
   {
    "view": "@ka_campsite",
    "frame": null,
-   "pct": 0.015,
-   "raw": 0.459
+   "pct": 0.016,
+   "raw": 0.461
   },
   {
    "view": "@ka_caveMouth",
@@ -168,38 +168,38 @@
   {
    "view": "CAMP:first",
    "frame": 0,
-   "pct": 0.003,
-   "raw": 0.296
+   "pct": 0.005,
+   "raw": 0.448
   },
   {
    "view": "CAMP:mid",
    "frame": 216,
-   "pct": 0.012,
-   "raw": 0.69
+   "pct": 0.018,
+   "raw": 0.914
   },
   {
    "view": "CAMP:last",
    "frame": 431,
-   "pct": 0.003,
-   "raw": 0.385
+   "pct": 0.007,
+   "raw": 0.804
   },
   {
    "view": "CAVE:first",
    "frame": 432,
-   "pct": 0.001,
-   "raw": 0.124
+   "pct": 0.002,
+   "raw": 0.146
   },
   {
    "view": "CAVE:mid",
    "frame": 666,
-   "pct": 0.002,
-   "raw": 0.718
+   "pct": 0.017,
+   "raw": 1.04
   },
   {
    "view": "CAVE:last",
    "frame": 899,
-   "pct": 0.008,
-   "raw": 0.673
+   "pct": 0.003,
+   "raw": 0.47
   }
  ]
 }

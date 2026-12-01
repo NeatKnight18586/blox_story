@@ -54,6 +54,7 @@
    0.58
   ],
   "keep": 400,
+  "coherence": 1,
   "solve": {
    "dist": [
     5.2,
@@ -88,7 +89,7 @@
    "m": {
     "kind": "establish",
     "alt": 22,
-    "pitch": 23.998,
+    "pitch": 24,
     "horizonTop": 0.257,
     "placeInside": true,
     "fails": []
@@ -107,27 +108,27 @@
    "t": 1.9,
    "m": {
     "kind": "frame",
-    "dist": 6.8,
-    "pitch": -4.761,
+    "dist": 7.2,
+    "pitch": -4.511,
     "h": 0.59,
     "faceY": 0.25,
     "headroom": 0.155,
     "faceX": -0.12,
-    "depth": 6.528,
+    "depth": 6.943,
     "camH": 2.5,
     "second": "c2",
     "faceNear": 0,
     "fails": []
    },
    "box": {
-    "y0": 0.1563,
-    "y1": 0.7786,
-    "h": 0.6224,
+    "y0": 0.1615,
+    "y1": 0.7604,
+    "h": 0.599,
     "clipped": false
    },
    "head": {
-    "y0": 0.1575,
-    "y1": 0.372
+    "y0": 0.1616,
+    "y1": 0.3713
    },
    "fails": [],
    "judged": true,
@@ -158,9 +159,9 @@
     ]
    },
    "box": {
-    "y0": 0.0964,
-    "y1": 0.6771,
-    "h": 0.5807,
+    "y0": 0.0885,
+    "y1": 0.6641,
+    "h": 0.5755,
     "clipped": false
    },
    "head": {
@@ -169,7 +170,7 @@
    },
    "fails": [
     "pitch -8.7° (-5 … 8)",
-    "rendered headroom 10 % (≥ 10 %)"
+    "rendered headroom 9 % (≥ 10 %)"
    ],
    "judged": true,
    "ok": false
@@ -184,18 +185,18 @@
    "t": 3.7,
    "m": {
     "kind": "frame",
-    "dist": 6.4,
-    "pitch": -6.999,
+    "dist": 6.8,
+    "pitch": -6.61,
     "h": 0.59,
     "faceY": 0.3,
     "headroom": 0.189,
     "faceX": -0.12,
-    "depth": 6.291,
+    "depth": 6.697,
     "camH": 2.5,
     "second": "gear1",
     "faceNear": 0,
     "fails": [
-     "pitch -7.0° (-5 … 8)"
+     "pitch -6.6° (-5 … 8)"
     ]
    },
    "box": {
@@ -205,11 +206,11 @@
     "clipped": false
    },
    "head": {
-    "y0": 0.2331,
-    "y1": 0.3956
+    "y0": 0.2321,
+    "y1": 0.3961
    },
    "fails": [
-    "pitch -7.0° (-5 … 8)"
+    "pitch -6.6° (-5 … 8)"
    ],
    "judged": true,
    "ok": false
@@ -315,13 +316,13 @@
    "t": 1.6,
    "m": {
     "kind": "frame",
-    "dist": 6.8,
-    "pitch": -2.926,
+    "dist": 7.2,
+    "pitch": -2.772,
     "h": 0.57,
     "faceY": 0.25,
     "headroom": 0.158,
     "faceX": -0.12,
-    "depth": 6.395,
+    "depth": 6.818,
     "camH": 2.5,
     "second": "c2",
     "faceNear": 0,
@@ -329,13 +330,13 @@
    },
    "box": {
     "y0": 0.1536,
-    "y1": 0.7604,
-    "h": 0.6068,
+    "y1": 0.7552,
+    "h": 0.6016,
     "clipped": false
    },
    "head": {
-    "y0": 0.158,
-    "y1": 0.3723
+    "y0": 0.1629,
+    "y1": 0.3757
    },
    "fails": [],
    "judged": true,
@@ -391,33 +392,33 @@
    "t": 3.5,
    "m": {
     "kind": "frame",
-    "dist": 6.8,
-    "pitch": -9.692,
+    "dist": 6.4,
+    "pitch": -10.3,
     "h": 0.54,
     "faceY": 0.3,
-    "headroom": 0.114,
+    "headroom": 0.113,
     "faceX": 0,
-    "depth": 6.611,
+    "depth": 6.199,
     "camH": 2.5,
     "second": "c1",
     "faceNear": 0,
     "fails": [
-     "pitch -9.7° (-5 … 8)"
+     "pitch -10.3° (-5 … 8)"
     ]
    },
    "box": {
-    "y0": 0.0964,
+    "y0": 0.0911,
     "y1": 0.6823,
-    "h": 0.5859,
+    "h": 0.5911,
     "clipped": false
    },
    "head": {
-    "y0": 0.0954,
-    "y1": 0.2712
+    "y0": 0.091,
+    "y1": 0.2716
    },
    "fails": [
-    "pitch -9.7° (-5 … 8)",
-    "rendered headroom 10 % (≥ 10 %)"
+    "pitch -10.3° (-5 … 8)",
+    "rendered headroom 9 % (≥ 10 %)"
    ],
    "judged": true,
    "ok": false
