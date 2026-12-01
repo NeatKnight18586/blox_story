@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """scripts/v2/scriptcheck.py — the Season 1 script checker (Amendment A4 §I). Exit 1 on any failure.
 
-  python3 scripts/v2/scriptcheck.py --story <slug> [--card-file docs/season1/SEASON_1.md] [--json]
+  python3 scripts/v2/scriptcheck.py --story <slug> [--card-file docs/season1/SEASON_1.md] [--json] [--variant short|long] [--format 8]
+  --format 8 adds WARNINGS: a line of the first 3 without a concrete noun; the first stakes word after 10 s (cues.json times, else 2.6 words/s).
 
 Checks `stories/<slug>/script.txt` (FORMAT v6, docs/season1/FORMAT_V6.md) against its card in SEASON_1.md §6:
   1. 300–400 words target: > 400 FAILS, < 300 is a WARNING (owner Decision 1, 2026-11-20);  2. no sentence over 12 words;  3. first line ≤ 9 words;  4. the last line does NOT repeat or paraphrase
@@ -137,6 +138,40 @@ def check(script, card, variant=None):
             'firstLineWords': len(tokens(first)), 'lastLineOverlap': round(overlap(first, last), 2), 'grade': round(grade, 2), 'keyNouns': len(key_nouns(card)), 'missing': miss}}
 
 
+# ---------------- format 8 (L3, owner 2026-12-02: hook ladder; WARNINGS only, reported to the owner) ----------------
+ABSTRACT = set('''rule rules fear fears love idea ideas reason truth luck magic life secret secrets problem problems chance trouble moment
+moments world nobody anybody everybody minute minutes second seconds hour hours year years night today tonight tomorrow yesterday name names way'''.split())
+STAKES = set('''lose lost losing taken take takes gone forever vanish vanished vanishes disappear disappeared disappears missing mom mum dad sister
+brother grandma grandpa baby puppy dog home family friend best only last never again'''.split())
+WPS = 2.6   # words per second when no cues.json (≈ 156 wpm narration)
+
+
+def concrete_nouns(line):
+    """Candidate concrete nouns of a line (pure heuristic): 3+ letter content words minus function words, generic, abstract, -ly."""
+    return [w for w in tokens(line) if len(w) >= 3 and not w.isdigit() and w not in STOP and w not in GENERIC and w not in ABSTRACT
+            and w not in FIRST_PERSON and not w.endswith('ly') and not w.endswith("n't")]
+
+
+def word_times(script, cues=None):
+    """[(token, start s)] for the script: the cues' words when given (same order), else WPS pacing (pure)."""
+    toks = tokens(script)
+    if cues:
+        W = [w for l in cues.get('lines', []) for w in l.get('words', [])]
+        if len(W) >= len(toks): return [(t, W[i]['start']) for i, t in enumerate(toks)]
+    return [(t, i / WPS) for i, t in enumerate(toks)]
+
+
+def format8_warnings(script, cues=None, stakes_by=10.0):
+    """→ [warning] (pure): each of the first 3 lines needs a concrete noun; personal stakes words by 10 s."""
+    W = []
+    for i, l in enumerate(lines(script)[:3]):
+        if not concrete_nouns(l): W.append(f'format 8 hook: line {i + 1} has no concrete noun ("{l}"); the hook ladder wants a strange concrete object early')
+    hit = next(((t, ts) for t, ts in word_times(script, cues) if t in STAKES), None)
+    if not hit: W.append('format 8 hook: no personal stakes word (lose / taken / mom / sister / forever …) anywhere; stakes due by 10 s')
+    elif hit[1] > stakes_by: W.append(f'format 8 hook: first stakes word "{hit[0]}" at {hit[1]:.1f} s (> {stakes_by:.0f} s); personal stakes due by 10 s')
+    return W
+
+
 # ---------------- card file ----------------
 def is_format7(brief_md):
     """fearbell pass 2 (owner A5): the Brief's SPEC FLAGS say format 7 (pure)."""
@@ -157,9 +192,13 @@ def card_for(slug, md, optional=False):
 
 def main():
     a = argparse.ArgumentParser(); a.add_argument('--story', required=True); a.add_argument('--card-file', default='docs/season1/SEASON_1.md'); a.add_argument('--json', action='store_true')
-    a.add_argument('--variant', choices=sorted(VARIANT_WORDS), help='format 7: short 200–250 words, long 280–330 (default: 300–400)'); o = a.parse_args()
-    bp = f'stories/{o.story}/BRIEF.md'; f7 = is_format7(open(bp).read()) if os.path.exists(bp) else False
-    r = check(open(f'stories/{o.story}/script.txt').read(), card_for(o.story, open(o.card_file).read(), optional=f7), o.variant)
+    a.add_argument('--variant', choices=sorted(VARIANT_WORDS), help='format 7: short 200–250 words, long 280–330 (default: 300–400)')
+    a.add_argument('--format', type=int, default=None, help='8: also the hook-ladder warnings (concrete noun in lines 1–3, stakes by 10 s)'); o = a.parse_args()
+    bp = f'stories/{o.story}/BRIEF.md'; f7 = (o.format or 0) >= 7 or (is_format7(open(bp).read()) if os.path.exists(bp) else False)
+    text = open(f'stories/{o.story}/script.txt').read()
+    r = check(text, card_for(o.story, open(o.card_file).read(), optional=f7), o.variant)
+    if (o.format or 0) >= 8:
+        cp = f'stories/{o.story}/cues.json'; r['warnings'] += format8_warnings(text, json.load(open(cp)) if os.path.exists(cp) else None)
     if o.json: print(json.dumps(r, ensure_ascii=False))
     else:
         print(json.dumps(r['numbers'], ensure_ascii=False))

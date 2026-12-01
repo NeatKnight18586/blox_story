@@ -197,3 +197,82 @@ export function r6Hand(s, side, build = 'adult_m') {
 // ---- twos (spec `twos: true`, 24 fps): actor poses and face swaps hold each pose 2 frames; camera, FX, light stay on ones ---------
 export const twosFrame = n => n - (n % 2);
 export const twosTime = (t, fps = 24) => twosFrame(Math.floor(t * fps + 1e-6)) / fps;
+
+// ---- L3 JOINT FIX (owner rule PRODUCTION §B1, opt-in `joints: true`; format 8 R6 episodes turn it on) ---------------------------
+// Real R6 Motor6D joints: shoulder = Torso C0 (±1, 0.5, 0) / Arm C1 (∓0.5, 0.5, 0) → on the torso's side face, 0.5 below the top, at
+// the arm's inner face (a raised arm stays flush against the torso side, never floats above it); hip = the leg's top centre at the
+// torso bottom; neck = the torso top centre. A limb ROTATES about its joint and never translates: the actor rig keeps its pivot
+// groups at the old top-centre points, so `offsets` = (R − I)(P − J) re-centres the rotation on J (pure rotation about J, no slide).
+// The legacy clearTorso pivot push (a translation) is never used in joint mode; a limb that would cut into the torso rotates out.
+export const JOINT_PEN = .10, JOINT_GAP = .02, HINGE_R = .55;   // gates (studs); HINGE_R = the rounded joint cap (R6 parts overlap there by design)
+export function r6Joints(build = 'adult_m') {
+  const L = r6Layout(build), out = {};
+  for (const side of ['left', 'right']) { const sx = side === 'left' ? -1 : 1;
+    out[side + 'Shoulder'] = {P: [sx * L.shX, L.shY, 0], J: [sx * (L.shX - .5), L.shY - .5, 0], part: side + 'Arm'};
+    out[side + 'Hip'] = {P: [sx * L.hipX, 2, 0], J: [sx * L.hipX, 2, 0], part: side + 'Leg'}; }
+  out.head = {P: [0, L.headY, 0], J: [0, L.headY, 0], part: 'head'};
+  return out;
+}
+// offsets that turn the rig's pivot rotation into a rotation about the real joint (root-local, unscaled)
+export function setJointOffsets(s, build = 'adult_m') {
+  const JT = r6Joints(build); s.offsets = {};
+  for (const [name, {P, J}] of Object.entries(JT)) { if (P.every((v, i) => v === J[i])) continue;
+    const R = EXYZ(s.pivots[name]), d = sub(P, J); s.offsets[name] = sub(mv(R, d), d); }
+  return s;
+}
+// the joint's attachment point measured on the LIMB (its frame + the joint's local point) vs the socket on the TORSO (root frame)
+export function jointGaps(s, build = 'adult_m') {
+  const f = r6Fk(s, build), JT = r6Joints(build), out = {};
+  for (const [name, {P, J}] of Object.entries(JT)) { const g = f[name], onLimb = add(g.p, mv(g.R, sub(J, P))), socket = add(f.root.p, mv(f.root.R, J)); out[name] = len(sub(onLimb, socket)); }
+  return out;
+}
+// penetration of each limb into the torso box: the deepest limb SURFACE point (7×7×7 lattice) outside the joint's hinge slab (points
+// within HINGE_R of the joint ALONG the limb's long axis = the rounded joint end, which overlaps the torso in real R6 by design)
+const inside = (b, p) => { const q = mv(tr(b.R), sub(p, b.c)); return Math.min(...q.map((v, i) => b.h[i] - Math.abs(v))); };
+export function limbPenetration(s, build = 'adult_m', only = null) {
+  const bx = r6Boxes(s, build), f = r6Fk(s, build), JT = r6Joints(build), parts = {}; let max = 0, at = '';
+  for (const [name, {P, J}] of Object.entries(JT)) { const part = JT[name].part; if (only && part !== only) continue;
+    const b = bx[part], jy = (J[1] - P[1]) - (name === 'head' ? HEAD_BOX / 2 : -1); let d = 0;   // the joint's height in the box frame
+    for (let i = 0; i <= 6; i++) for (let k = 0; k <= 6; k++) for (let m = 0; m <= 6; m++) { if (![i, k, m].some(v => v === 0 || v === 6)) continue;
+      const y = (k / 3 - 1) * b.h[1]; if (Math.abs(y - jy) <= HINGE_R) continue;
+      const dep = inside(bx.torso, add(b.c, mv(b.R, [(i / 3 - 1) * b.h[0], y, (m / 3 - 1) * b.h[2]]))); if (dep > d) d = dep; }
+    parts[part] = d; if (d > max) { max = d; at = part; } }
+  return {max, at, parts};
+}
+// joint mode: offsets from the joints; a limb that cuts > 0.8 × JOINT_PEN into the torso ROTATES out (arms: outward about their own
+// z, legs / head: eased toward rest), never slides. Mutates and returns the sample.
+export function r6Jointize(s, build = 'adult_m') {
+  setJointOffsets(s, build); let pen = limbPenetration(s, build);
+  for (let it = 0; it < 120 && pen.max > JOINT_PEN * .8; it++) {
+    const part = pen.at, nm = part === 'head' ? 'head' : part.replace('Arm', 'Shoulder').replace('Leg', 'Hip'), p0 = s.pivots[nm]; let best = null;
+    for (const [ax, sg] of [[0, 1], [0, -1], [1, 1], [1, -1], [2, 1], [2, -1]]) { s.pivots[nm] = p0.map((v, i) => i === ax ? v + sg * 2 * D : v); setJointOffsets(s, build);
+      const d = limbPenetration(s, build, part).parts[part]; if (!best || d < best.d) best = {d, piv: s.pivots[nm]}; }
+    s.pivots[nm] = best.piv; setJointOffsets(s, build); pen = limbPenetration(s, build); }
+  return s;
+}
+// joint-mode channel sample (acting6 / r6clips channels, degrees): rotation about the real joints, planted on the floor
+export function r6FromChannelsJ(ch, build = 'adult_m', {plant = true} = {}) {
+  const lean = ch['root.lean'] * D, roll = ch['root.roll'] * D, yaw = ch['root.yaw'] * D, R0 = RYXZ({lean, roll, yaw}), c = [0, ch['root.cy'] ?? 0, ch['root.cz'] ?? 0];
+  const p = add([ch['root.dx'] ?? 0, ch['root.dy'] ?? 0, ch['root.dz'] ?? 0], sub(c, mv(R0, c))), cy = Math.cos(yaw), sy = Math.sin(yaw), piv = j => ['x', 'y', 'z'].map(a => (ch[`${j}.${a}`] ?? 0) * D);
+  const s = {pivots: Object.fromEntries(['head', 'leftShoulder', 'rightShoulder', 'leftHip', 'rightHip'].map(j => [j, piv(j)])),
+    root: {dx: p[0] * cy - p[2] * sy, dy: p[1], dz: p[0] * sy + p[2] * cy, lean, roll, yaw}, offsets: {}, squash: ch['torso.sq'] ?? 0};
+  r6Jointize(s, build); if (plant) s.root.dy += Math.max(0, ch['root.dy'] ?? 0) - lowestR6(s, build);
+  return s;
+}
+// joint-mode versions of the verb / track samplers (format 8): the same acting6 timing and R6 keys, joints instead of the pivot push
+export function sampleVerbR6J(name, t, opts = {}) { const b = withR6(() => sampleVerb(name, t, opts)); return {...b, sample: r6FromChannelsJ(b.ch, opts.build, {plant: !UNPLANTED.has(name)})}; }
+export function sampleActingR6J(tr, t, {seed = 1, build = 'adult_m'} = {}) {
+  const base = withR6(() => sampleActing(tr, t, {seed, build})), it = tr.items.findLast(x => x.start <= t); let s = r6FromChannelsJ(base.ch, build, {plant: !UNPLANTED.has(it?.verb)});
+  let i = -1; for (let k = 0; k < tr.items.length; k++) if (tr.items[k].start <= t) i = k;
+  const cy = tr.cycles.find(c => t >= c.start && t < c.until && (i < 0 || tr.items[i].start < c.start));
+  if (cy && R6CYCLE[cy.name]) { const cyc = r6CycleJ(cy.name, t - cy.start, {build}); s = mixS(s, {...cyc, offsets: {}}, smooth((t - cy.start) / .15)); s.offsets = {}; const dy = s.root.dy; r6Jointize(s, build); s.root.dy = dy; }
+  const at = tt => { const b = withR6(() => trackChannels(tr, tt, {seed, build})), k = tr.items.findLast(x => x.start <= tt); return r6FromChannelsJ(b, build, {plant: !UNPLANTED.has(k?.verb)}); };
+  return {...base, sample: s, props: tr.props.length ? withR6(() => actingProps(tr, t, s, {seed, build, hand: (x, side) => r6Hand(x, side, build), sampleAt: at})) : base.props};
+}
+export function r6CycleJ(name, t, {build = 'adult_m', intensity = 1} = {}) {
+  const c = R6CYCLE[name], T = CYCLES[name].T, ph = 2 * Math.PI * t / T, I = Math.min(1.5, Math.max(.5, intensity)), A = c.amp * D * I, sw = Math.sin(ph);
+  const s = {pivots: {leftHip: [-A * sw, 0, 0], rightHip: [A * sw, 0, 0], leftShoulder: [A * sw, 0, -.05], rightShoulder: [-A * sw, 0, .05], head: [(c.head ?? 0) * D, 0, 0]},
+    root: {dx: 0, dy: 0, dz: 0, lean: c.lean * D, roll: 0, yaw: 0}, squash: 0};
+  r6Jointize(s, build); s.root.dy = c.bob * (1 + Math.cos(2 * ph)) / 2 - lowestR6(s, build);
+  return s;
+}

@@ -178,3 +178,11 @@ per-class strip, wild campFire opt-out, test scenes engine/fixtures/look3/, gate
 Numbers: look v3 s/frame (blur frames excluded) day 0.761 · night 0.805 · rain 0.804 (with blur ≈ 1.0–1.04); npm test green; v2:test 387 JS + 89 py green.
 Open: CC0 textures only on the farm (Poly Haven blocked here: local sheet = procedural fallback); Main St natural palette change is weak (signs / cars keep colour);
 night ground next to the fire reads yellow-green; flames read pinkish-white at the lens; B1 limb gaps = known L3 rig bug (not touched).
+
+## L3 — R6 JOINT FIX + ROBLOX MOVEMENT LIBRARY + FORMAT 8 RULES + FREEZE (ENGINE slot, Opus; branch claude/upbeat-carson-yvxo5w)
+ENGINE FREEZE: Engine frozen from 2026-12-02 for 6 episodes; only an owner-approved fix may change engine/. Episode assets (sets, creatures, props) are data and are allowed.
+Cause of the B1 gap: Actor v5 arm pivots sit at the arm's TOP CENTRE (±1.51, 4.02), so a raised arm swung up and clear of the shoulder (pre-fix gap up to 1.37 studs);
+clearTorso also slid pivots out (a translation). Fix (format 8 R6 only; formats 6/7 byte-identical): rotation about the real R6 joints via pivot offsets (R − I)(P − J),
+a cutting limb rotates out. Built: engine/r6.js joint mode, engine/r6clips.js (20 clips + crowd slots), episode.js format 8 wiring (cast `clips` / `stress`),
+scripts/v2/joints.js (`npm run v2:joints`, in v2:plan + v2:render for format 8 R6), scriptcheck --format 8, scripts/v2/lock2brief.py (clue gate), sheet.py real fps,
+RULEBOOK format 8 rules, proof review/look3/acting-sheet.png (+ joints.json).
