@@ -76,12 +76,24 @@ export function voiceGaps(cues, max = VOICE_GAP7) {
   for (let i = 1; i < w.length; i++) { const g = w[i].start - w[i - 1].end; if (g > max + 1e-6) out.push({t: w[i - 1].end, gap: g}); }
   return out;
 }
-export function checkMoods({shots, cues, spec = {}, fps = 30, heads = [], means = null}) {
+// L1-FIX: the PACE gate (b. no dead stretch + voiceGap) on its own: it runs on EVERY format 8 spec, with or without `moods`. checkMoods uses the same function for its b / v rows.
+export function checkPace({shots, cues, spec = {}, fps = 30}) {
+  const ev = noveltyEvents({shots, cues, spec, fps}), end = (shots.at(-1).start + shots.at(-1).frames) / fps, c = {};
+  { const items = [], pts = [0, ...ev.map(e => e.t), end].sort((x, y) => x - y);
+    for (let i = 0; i + 1 < pts.length; i++) {
+      const g = pts[i + 1] - pts[i], s = shots.findLast(x => Math.round(pts[i] * fps) >= x.start) ?? shots[0], W = LONG_MOODS.includes(s.mood) ? WINDOW_LONG : windowFor(pts[i], spec.format);
+      if (g > W + 1e-6) items.push(`${s.id}: dead stretch ${pts[i].toFixed(2)}–${pts[i + 1].toFixed(2)} s (${g.toFixed(2)} s > ${W} s, nothing happens)`);
+    }
+    c.b = res('no dead stretch', items); }
+  if (spec.format >= 7) c.v = res('voiceGap', voiceGaps(cues).map(g => `silence of ${g.gap.toFixed(2)} s at ${g.t.toFixed(2)} s (> ${VOICE_GAP7} s between words)`), false);
+  return {checks: c, errors: Object.values(c).filter(x => x.level === 'FAIL').flatMap(x => x.items), warnings: Object.values(c).filter(x => x.level === 'WARN').flatMap(x => x.items)};
+}
+export function checkMoods({shots, cues, spec = {}, fps = 30, heads = [], means = null, lenShots = null}) {
   const dur = s => s.frames / fps, ev = noveltyEvents({shots, cues, spec, fps}), end = (shots.at(-1).start + shots.at(-1).frames) / fps, words = cueWords(cues);
   const c = {};
   // a. mood present + length range (+ move / size / fov ranges as warnings)
   { const f = [], w = [];
-    for (const s of shots) {
+    for (const s of lenShots ?? shots) {   // L1-FIX: format 8 passes its per-STOP shots here (length rules per stop, not per flight)
       if (!MOOD_NAMES.includes(s.mood)) { f.push(`${s.id}: no mood (${s.mood === undefined ? 'missing' : `unknown "${s.mood}"`})`); continue; }
       const m = MOODS[s.mood], v = lenVerdict(dur(s), s.mood), txt = `${dur(s).toFixed(2)} s vs ${m.len[0]}–${m.len[1]} s (${s.mood}, ${(v.dev * 100).toFixed(0)} % out)`;
       if (v.level === 'fail') f.push(`${s.id}: length ${txt}`); else if (v.level === 'warn') w.push(`${s.id}: length ${txt}`);
@@ -91,13 +103,7 @@ export function checkMoods({shots, cues, spec = {}, fps = 30, heads = [], means 
       if (m.noFinal && s === shots.at(-1) && m.noFinal.includes(s.move)) f.push(`${s.id}: ${s.move} is not allowed as the final shot (${s.mood})`);
     }
     c.a = {name: 'mood + length', level: f.length ? 'FAIL' : w.length ? 'WARN' : 'PASS', items: [...f.map(x => 'FAIL ' + x), ...w.map(x => 'WARN ' + x)]}; }
-  // b. no dead stretch: a novelty event in every 1.5 s window (3.0 s inside emotion / awe shots)
-  { const items = [], pts = [0, ...ev.map(e => e.t), end].sort((x, y) => x - y);
-    for (let i = 0; i + 1 < pts.length; i++) {
-      const g = pts[i + 1] - pts[i], s = shots.findLast(x => Math.round(pts[i] * fps) >= x.start) ?? shots[0], W = LONG_MOODS.includes(s.mood) ? WINDOW_LONG : windowFor(pts[i], spec.format);
-      if (g > W + 1e-6) items.push(`${s.id}: dead stretch ${pts[i].toFixed(2)}–${pts[i + 1].toFixed(2)} s (${g.toFixed(2)} s > ${W} s, nothing happens)`);
-    }
-    c.b = res('no dead stretch', items); }
+  c.b = checkPace({shots, cues, spec, fps}).checks.b;
   // c. emphasis: every *word* has a punch-in, crashZoom, expression change or verb key frame within ±3 frames
   { const items = [], tol = EMPH_TOL / fps;
     for (const e of spec.emphasis6 ?? []) {

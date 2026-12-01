@@ -1,0 +1,21 @@
+┌─────────┬────────┬───────┬─────┬─────┬──────────┬──────────┬───────────┬───────┬─────────┐
+│ (index) │ id     │ beat  │ t   │ dur │ size     │ move     │ loc       │ speed │ subject │
+├─────────┼────────┼───────┼─────┼─────┼──────────┼──────────┼───────────┼───────┼─────────┤
+│ 0       │ 'CAMP' │ false │ 0   │ 7.2 │ 'wide'   │ 'flight' │ undefined │ 288   │ ''      │
+│ 1       │ 'CAVE' │ false │ 7.2 │ 7.8 │ 'medium' │ 'flight' │ undefined │ 418   │ ''      │
+└─────────┴────────┴───────┴─────┴─────┴──────────┴──────────┴───────────┴───────┴─────────┘
+pan CAMP: framed peak 288.2 %/s at 3.8 s over 129 framed frames (limit 35); exempt 293 frames: establish-descent 0–0.5 s, establish-descent 0.5–1.9 s, follow 4.25–5.6 s, crash 5.6–6.8 s, crash 6.8–7.2 s
+pan CAVE: framed peak 417.7 %/s at 2.6 s over 371 framed frames (limit 35); exempt 97 frames: establish-descent 0–0.5 s, establish-descent 0.5–1.6 s
+WARN  pace v. silence of 1.05 s at 0.95 s (> 0.4 s between words)
+WARN  pace v. silence of 0.55 s at 2.35 s (> 0.4 s between words)
+WARN  pace v. silence of 0.55 s at 3.25 s (> 0.4 s between words)
+WARN  pace v. silence of 0.55 s at 4.15 s (> 0.4 s between words)
+WARN  pace v. silence of 0.65 s at 5.05 s (> 0.4 s between words)
+WARN  pace v. silence of 0.85 s at 6.05 s (> 0.4 s between words)
+WARN  pace v. silence of 0.75 s at 8.15 s (> 0.4 s between words)
+WARN  pace v. silence of 0.55 s at 9.25 s (> 0.4 s between words)
+WARN  pace v. silence of 0.65 s at 10.15 s (> 0.4 s between words)
+WARN  pace v. silence of 0.65 s at 11.15 s (> 0.4 s between words)
+ERROR CAMP: pan speed 288 %/s > 35 %
+ERROR CAVE: pan speed 418 %/s > 35 %
+{"shots":2,"meanShot":7.25,"end":15,"gamecam":0,"wides":1,"partners":[],"format5":{"lengthS":15,"averageShotS":1.25,"insertH":{}},"pace":{"b":"PASS","v":"WARN"},"season":false,"framing":[],"uiItems":0,"eggs":[],"overlaps":0,"pan":{"CAMP":{"peak":2.8824,"at":3.8,"framedFrames":129,"exemptFrames":293,"exempt":[{"t0":0,"t1":0.5,"why":"establish-descent"},{"t0":0.5,"t1":1.9,"why":"establish-descent"},{"t0":4.25,"t1":5.6,"why":"follow"},{"t0":5.6,"t1":6.8,"why":"crash"},{"t0":6.8,"t1":7.2,"why":"crash"}],"perStop":[{"stop":0,"peak":0,"frames":0},{"stop":1,"peak":1.9713,"frames":10},{"stop":2,"peak":1.4873,"frames":52},{"stop":3,"peak":2.8824,"frames":51},{"stop":4,"peak":0.3401,"frames":16},{"stop":5,"peak":0,"frames":0},{"stop":6,"peak":0,"frames":0}]},"CAVE":{"peak":4.1766,"at":2.6,"framedFrames":371,"exemptFrames":97,"exempt":[{"t0":0,"t1":0.5,"why":"establish-descent"},{"t0":0.5,"t1":1.6,"why":"establish-descent"}],"perStop":[{"stop":0,"peak":0,"frames":0},{"stop":1,"peak":1.1915,"frames":8},{"stop":2,"peak":4.0176,"frames":50},{"stop":3,"peak":4.1766,"frames":84},{"stop":4,"peak":1.6904,"frames":229}]}},"errors":2,"warnings":10,"result":"FAIL"}

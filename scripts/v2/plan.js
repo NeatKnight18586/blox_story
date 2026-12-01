@@ -11,7 +11,8 @@ import {checkPlan} from '../../engine/plancheck.js';
 import {checkSeason} from '../../engine/seasoncheck.js';
 import {labelIssues} from '../../engine/nolabels.js';
 import {layoutShots, MAX_END7} from '../../engine/timeline.js';
-import {checkMoods} from '../../engine/plancheck6.js';
+import {checkMoods, checkPace} from '../../engine/plancheck6.js';
+import {stopShots} from '../../engine/flight.js';
 import {spawnSync} from 'node:child_process';
 import {segmentPlan} from './segments.js';
 
@@ -36,8 +37,8 @@ try {
     const E = window.__episode, at = f => E.inspectFrame(Math.min(s.start + s.frames - 1, Math.max(s.start, f)));
     const cards = [];   // A3: class cards sampled every 3rd frame
     for (let f = s.start; f < s.start + s.frames; f += 3) { const r = E.inspectFrame(f); if (r.cards.length) cards.push({frame: f, cards: r.cards}); }
-    return {speed: E.shotSpeed(i), first: at(s.start), early: at(s.start + 6), mid: at(s.start + Math.floor(s.frames / 2)), last: at(s.start + s.frames - 1), cards};
-  }), idx.map(i => ({start: shots[i].start, frames: shots[i].frames, i}))); idx.forEach((i, k) => { info[i] = part[k]; });
+    return {speed: E.shotSpeed(i), pan: E.flight?.pan(s.id) ?? null, first: at(s.start), early: at(s.start + 6), mid: at(s.start + Math.floor(s.frames / 2)), last: at(s.start + s.frames - 1), cards};
+  }), idx.map(i => ({start: shots[i].start, frames: shots[i].frames, i, id: shots[i].id}))); idx.forEach((i, k) => { info[i] = part[k]; });
   // A4 §E season gates + A5 framing/uiSize: season episodes and v3 worlds (rendered at 360×640, first/middle/last frame)
   const probe = await page.evaluate(() => window.__episode.seasonMeasure(0));
   if (spec.season || probe.v3) { const pm = await page.evaluate(list => list.map(s => [s.start, s.start + Math.floor(s.frames / 2), s.start + s.frames - 1].map(f => window.__episode.seasonMeasure(f, s.objects))),
@@ -53,6 +54,7 @@ try {
   }   // P3b: partner meeting marks (engine/acting6.js partnerPlan)
 } finally { await browser.close(); await server.close(); }
 
+const lenShots = shots.flatMap(s => spec.format >= 8 && s.flight ? stopShots(s, fps) : [s]);   // L1-FIX (format 8): length rules (shot length, average, mood length) apply per STOP, not per flight
 const hero = spec.hero ?? Object.entries(spec.cast ?? {}).find(([, c]) => c.troupe === 'HERO')?.[0];   // FORMAT_V6 rule 5
 const r = checkPlan({shots, cues, fps, end: spec.end, info, format: spec.format, hero, lengthVariant: spec.lengthVariant});
 const sz = checkSeason({spec, shots, cues, fps, end: spec.end, info, meas});
@@ -60,13 +62,17 @@ r.errors.push(...sz.errors, ...labelIssues(spec));
 if (actingPlans.length) { const {partnerIssues} = await import('../../engine/acting6.js'); r.errors.push(...partnerIssues(actingPlans), ...(await import('../../engine/acting6.js')).hugAngleIssues(actingPlans)); }   // P3b owner Decision 3: partners start ≤ 0.5 studs from the mark, or walk in
 r.stats.partners = actingPlans.map(p => ({partner: p.partner, verb: p.verb, dist: p.dist, walkIn: p.walk ? p.walk.dur : null, ok: p.ok}));
 if (spec.format >= 5 && spec.format <= 8) { const pushOf = Object.fromEntries(shots.map((s, i) => { const d = c => Math.hypot(...c.position.map((v, k) => v - c.target[k])), a = d(info[i].first.camera), b = d(info[i].last.camera); return [s.id, a > 0 ? 1 - b / a : 0]; }));   // P4b: measured slow push (fraction of the camera distance)
-  const p5 = plan5(shots, {fps, cues, insertH, end: spec.end, ...(spec.format >= 7 ? {len: [0, MAX_END7[spec.lengthVariant ?? 'short']]} : spec.format >= 6 ? {len: [0, 125]} : {}), ...(spec.moods && spec.format >= 6 ? {moods: true, pushOf} : {})}); r.errors.push(...p5.errors); r.stats.format5 = {lengthS: p5.lengthS, averageShotS: p5.averageShotS, insertH}; }   // format v5 rules   // owner rule §2c: noLabels (Season 1 / labels: false)
+  const p5 = plan5(spec.format >= 8 ? lenShots : shots, {fps, cues, insertH, end: spec.end, ...(spec.format >= 7 ? {len: [0, MAX_END7[spec.lengthVariant ?? 'short']]} : spec.format >= 6 ? {len: [0, 125]} : {}), ...(spec.moods && spec.format >= 6 ? {moods: true, pushOf} : {})}); r.errors.push(...p5.errors); r.stats.format5 = {lengthS: p5.lengthS, averageShotS: p5.averageShotS, insertH}; }   // format v5 rules   // owner rule §2c: noLabels (Season 1 / labels: false)
+let pace = null;   // L1-FIX: the pace gate (dead stretch + voiceGap) runs on EVERY format 8 spec, with or without `moods`
+if (spec.format >= 8 && !(spec.moods && spec.format >= 6)) { pace = checkPace({shots, cues, spec, fps}); r.errors.push(...pace.errors.map(x => `pace b. no dead stretch: ${x}`)); r.warnings.push(...pace.warnings.map(x => `pace v. ${x}`)); r.stats.pace = Object.fromEntries(Object.entries(pace.checks).map(([k, c]) => [k, c.level])); }
 let moods = null;   // P4 (opt-in `moods: true`, format 6): mood lengths, dead stretches, emphasis, breath, escalation, 180°, loops, pacing curve
-if (spec.moods && spec.format >= 6) { moods = checkMoods({shots, cues, spec, fps, heads: info.map(i => i.mid.heads), means: (() => { try { return JSON.parse(readFileSync(`stories/${story ?? spec.slug}/moodmeans.json`, 'utf8')); } catch { return null; } })()});; /* P5b: per-shot mean colour for moodSeparation (stories/<slug>/moodmeans.json, optional) */ r.errors.push(...moods.errors); r.warnings.push(...moods.warnings); }
+if (spec.moods && spec.format >= 6) { moods = checkMoods({shots, lenShots: spec.format >= 8 ? lenShots : null, cues, spec, fps, heads: info.map(i => i.mid.heads), means: (() => { try { return JSON.parse(readFileSync(`stories/${story ?? spec.slug}/moodmeans.json`, 'utf8')); } catch { return null; } })()});; /* P5b: per-shot mean colour for moodSeparation (stories/<slug>/moodmeans.json, optional) */ r.errors.push(...moods.errors); r.warnings.push(...moods.warnings); }
 r.warnings.push(...sz.warnings); r.stats.season = !!spec.season; r.stats.framing = sz.stats.framing; r.stats.uiItems = sz.stats.ui; r.stats.eggs = sz.stats.eggs; r.stats.overlaps = sz.stats.overlaps; r.stats.crowdCover = sz.stats.cover; r.stats.clockBoard = sz.stats.clockBoard;
 const table = shots.map((s, i) => ({id: s.id, beat: !!s.beat, t: +(s.start / fps).toFixed(2), dur: +(s.frames / fps).toFixed(2), size: s.size, move: s.move, loc: s.loc, speed: +(info[i].speed * 100).toFixed(0),
   subject: s.subject ? `${s.subject}@${(info[i].mid.heads[s.subject]?.x * 100).toFixed(0)},${(info[i].mid.heads[s.subject]?.y * 100).toFixed(0)}` : '', why: s.why}));
 console.table(table.map(({why, ...x}) => x));
+r.stats.pan = Object.fromEntries(shots.flatMap((s, i) => info[i].pan ? [[s.id, info[i].pan]] : []));
+for (const [i, s] of shots.entries()) if (info[i].pan) { const p = info[i].pan; console.log(`pan ${s.id}: framed peak ${(p.peak * 100).toFixed(1)} %/s at ${p.at} s over ${p.framedFrames} framed frames (limit 35); exempt ${p.exemptFrames} frames: ${p.exempt.map(w => `${w.why} ${w.t0}–${w.t1} s`).join(', ') || 'none'}`); }
 for (const w of r.warnings) console.log('WARN ', w);
 for (const e of r.errors) console.log('ERROR', e);
 const slug = story ?? spec.slug;

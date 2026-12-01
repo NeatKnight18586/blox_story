@@ -3,6 +3,7 @@
  "cues": "engine/fixtures/flight/rail-test-cues.json",
  "fps": 60,
  "format": 8,
+ "moods": true,
  "world": "parts/city/world.js",
  "look4": "cityDay2",
  "location": "city",
@@ -220,6 +221,58 @@
     "dur": 1.15,
     "spins": 2.5
    }
+  },
+  {
+   "id": "gear1",
+   "set": "props1g",
+   "prop": "plush",
+   "scale": 2.2,
+   "pos": [
+    [
+     0,
+     [
+      -46.5,
+      62.887,
+      -180.5
+     ]
+    ]
+   ],
+   "visible": [
+    [
+     0,
+     true
+    ],
+    [
+     7.2,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "gear2",
+   "set": "props1g",
+   "prop": "plush",
+   "scale": 2.2,
+   "pos": [
+    [
+     0,
+     [
+      -134.5,
+      21.756,
+      -121.5
+     ]
+    ]
+   ],
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     7.2,
+     true
+    ]
+   ]
   }
  ],
  "shots": [
@@ -298,6 +351,7 @@
       "subject": "c3",
       "tpl": "ms",
       "side": -1,
+      "second": "gear1",
       "xn": -0.12
      },
      {
@@ -307,6 +361,7 @@
       "tpl": "ms",
       "side": -1,
       "behind": true,
+      "second": "stick",
       "xn": 0.1
      },
      {
@@ -320,12 +375,15 @@
       "type": "crash",
       "t": 6.9,
       "word": "trees",
-      "subject": "stick",
-      "point": [
-       -50,
-       66.265,
-       -192.8
-      ],
+      "dark": {
+       "at": [
+        -50,
+        68.315,
+        -192.8
+       ],
+       "depth": 8,
+       "label": "the tree line"
+      },
       "close": 4
      }
     ]
@@ -419,6 +477,7 @@
       "subject": "c1",
       "tpl": "ms",
       "side": -1,
+      "second": "gear2",
       "xn": -0.12
      }
     ]

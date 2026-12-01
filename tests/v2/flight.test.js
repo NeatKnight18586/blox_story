@@ -1,7 +1,7 @@
 // tests/v2/flight.test.js — CAMERA V2 flight rail (engine/flight.js), brief2spec format 8 grouping, plancheck6 arrivals. Pure, node only.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {buildFlight, sampleFlight, clearMemo, screenSpeed, blurOn, blurSubframes, punchK, FLIGHT, crPoint} from '../../engine/flight.js';
+import {buildFlight, sampleFlight, clearMemo, screenSpeed, blurOn, blurSubframes, punchK, FLIGHT, crPoint, framing, frameJudge, establishJudge, crashJudge, framedPan, exemptWindows, stopShots} from '../../engine/flight.js';
 import {flightGroups} from '../../scripts/v2/brief2spec.js';
 import {noveltyEvents} from '../../engine/plancheck6.js';
 
@@ -10,7 +10,7 @@ const subjectAt = n => { const p = actors[n]; return p ? {eyes: [p[0], 4.6, p[2]
 const propAt = (n, t) => n === 'ball' ? {centre: [9 + 2 * Math.max(0, t - 6), 2 + 3 * Math.max(0, t - 6), -28 - 8 * Math.max(0, t - 6)], H: .3} : null;
 const base = (o = {}) => ({fps: 60, aspect: 9 / 16, duration: 9, subjectAt, propAt, groundAt: () => 0, names: Object.keys(actors), ...o});
 const FL = {stops: [{type: 'establish', t: .6, place: {at: [4, 0, -19], r: 14}}, {t: 2, subject: 'a', side: -1}, {t: 3, subject: 'b', side: -1}, {t: 4, subject: 'c', side: -1},
-  {t: 5, subject: 'd', side: -1}, {type: 'follow', t: 6.3, subject: 'ball'}, {type: 'crash', t: 7.6, subject: 'ball', point: [14, 3, -42]}]};
+  {t: 5, subject: 'd', side: -1}, {type: 'follow', t: 6.3, subject: 'ball'}, {type: 'crash', t: 7.6, dark: {at: [14, 3.5, -42], depth: 8}}]};
 const D = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
 test('arrivals land 0.10 s before the word, on the solved stop pose', () => {
@@ -18,10 +18,10 @@ test('arrivals land 0.10 s before the word, on the solved stop pose', () => {
   assert.deepEqual(R.arrivals, FL.stops.map(s => +(s.t - .1).toFixed(3)));
   R.arrivals.forEach((t, i) => assert.ok(D(R.sample(t).position, R.poses[i].position) < 1e-6, `stop ${i}`));
 });
-test('it never fully stops; frame stops are low (1.5–2.5) and wide (18–24 mm)', () => {
+test('it never fully stops; frame stops are chest-high (2.5–3.2 above the feet) and wide', () => {
   clearMemo(); const R = buildFlight(FL, base());
   for (let f = 1; f < 9 * 60 - 1; f++) assert.ok(R.speedAt(f / 60) > 1e-3, `stopped at frame ${f}`);
-  for (const s of R.report.stops.filter(s => s.type === 'frame')) { assert.ok(s.camY >= 1.5 - 1e-9 && s.camY <= 2.5 + 1e-9, `camY ${s.camY}`); assert.ok(s.fov >= 83 && s.fov <= 100, `fov ${s.fov}`); }
+  for (const s of R.report.stops.filter(s => s.type === 'frame')) { assert.ok(s.camY >= 2.5 - 1e-9 && s.camY <= 3.2 + 1e-9, `camY ${s.camY}`); assert.ok(s.fov >= 40 && s.fov <= 95, `fov ${s.fov}`); }
   for (const [i, s] of R.report.stops.entries()) if (s.type === 'frame') assert.ok(s.drift >= FLIGHT.drift.min, `drift stop ${i} ${s.drift}`);
 });
 test('pure + seek-safe: any order, any rebuild, same camera', () => {
@@ -88,4 +88,52 @@ test('format 8: consecutive rows in one place = one flight; a new place cuts (es
 test('plancheck6: a flight arrival is a novelty event', () => {
   const ev = noveltyEvents({shots: [{id: 'F', start: 0, frames: 600, move: 'flight', arrivals: [.5, 1.4, 2.3]}], cues: {lines: []}, spec: {}, fps: 60});
   assert.deepEqual(ev.filter(e => e.type === 'arrive').map(e => e.t), [.5, 1.4, 2.3]);
+});
+
+// ---- L1-FIX: flight-rail framing + format 8 gates ------------------------------------------------------------------------------------------
+const aroundCtx = base({names: ['a', 'b', 'c', 'd']});
+test('lowWide: subject 5–8 studs, lens 2.5–3.2 up, pitch −5…+8°, subject 45–65 %, face in the upper third, headroom ≥ 10 %, a second element behind', () => {
+  clearMemo(); const R = buildFlight(FL, aroundCtx);
+  for (const m of R.measure.filter(m => m?.kind === 'frame').slice(0, 3)) {   // the last of a line has nobody behind it
+    assert.deepEqual(m.fails, [], JSON.stringify(m)); assert.ok(m.dist >= 5 && m.dist <= 8 && m.camH >= 2.5 && m.camH <= 3.2); assert.ok(m.pitch >= -5 && m.pitch <= 8);
+    assert.ok(m.h >= .45 && m.h <= .65 && m.faceY <= 1 / 3 && m.headroom >= .10 && m.second); }
+});
+test('frameJudge: every target is judged, with its number', () => {
+  const ok = {dist: 6.5, camH: 2.8, pitch: 1, h: .55, faceY: .25, headroom: .15, second: 'b', faceNear: 0};
+  assert.deepEqual(frameJudge(ok), []);
+  for (const [k, v, re] of [['dist', 4.2, /distance 4.2/], ['camH', 2.0, /camera height 2.00/], ['pitch', -9, /pitch -9.0/], ['h', .7, /subject height 70 %/], ['faceY', .45, /face at 45 %/], ['headroom', .05, /headroom 5 %/], ['second', null, /no second element/], ['faceNear', 2.5, /2.5 studs from a face/]])
+    assert.match(frameJudge({...ok, [k]: v}).join(), re);
+});
+test('lens never within 4 studs of a face', () => {
+  clearMemo(); const R = buildFlight(FL, aroundCtx);
+  for (const [i, s] of FL.stops.entries()) if (s.subject && !s.type) for (const n of Object.keys(actors)) assert.ok(D(R.poses[i].position, subjectAt(n).eyes) >= 4 - 1e-6, `stop ${i} ${n}`);
+});
+test('establish: 12–22 studs up, 20–35° down, horizon in the top 15–30 %, the whole place in frame; the descent eases into the first glide (≥ 0.6)', () => {
+  clearMemo(); const R = buildFlight(FL, aroundCtx), m = R.measure[0];
+  assert.equal(m.kind, 'establish'); assert.deepEqual(m.fails, [], JSON.stringify(m)); assert.ok(m.alt >= 12 && m.alt <= 22 && m.pitch >= 20 && m.pitch <= 35 && m.horizonTop >= .15 && m.horizonTop <= .30 && m.placeInside);
+  assert.ok(R.descent.ratio >= FLIGHT.establish.easeMin, JSON.stringify(R.descent)); assert.ok(!R.warnings.some(w => /descent/.test(w)), R.warnings.join());
+  assert.match(establishJudge({alt: 30, pitch: 50, horizonTop: .05, placeInside: false}).join(), /altitude 30.0.*pitch 50.0.*horizon at 5 %.*place/);
+});
+test('crash: a named subject or a declared dark area ≥ 6 studs deep; the last frame is centred on it, never on the ground', () => {
+  clearMemo(); const R = buildFlight(FL, aroundCtx), m = R.measure.at(-1);
+  assert.equal(m.kind, 'crash'); assert.deepEqual(m.fails, [], JSON.stringify(m)); assert.ok(m.centreErr < .05 && m.targetUp >= 2.5 && m.groundShare <= .10);
+  const bare = {stops: [...FL.stops.slice(0, 2), {type: 'crash', t: 4, point: [14, 3.5, -42]}]};
+  assert.throws(() => buildFlight(bare, base({cacheKey: 'x1'})), /named subject or a declared dark area/);
+  assert.throws(() => buildFlight({stops: [...FL.stops.slice(0, 2), {type: 'crash', t: 4, dark: {at: [14, 3.5, -42], depth: 4}}]}, base({cacheKey: 'x2'})), /depth ≥ 6/);
+  assert.throws(() => buildFlight({stops: [...FL.stops.slice(0, 2), {type: 'crash', t: 4, dark: {at: [14, .5, -42], depth: 8}}]}, base({cacheKey: 'x3'})), /never the ground plane/);
+  assert.match(crashJudge({centreErr: .2, targetUp: 1, groundShare: .4}).join(), /off the frame centre.*over the ground.*ground fills/);
+});
+test('format 8 pan gate: measured only while a subject is framed; whip / follow / crash / establish-descent segments are exempt and listed', () => {
+  clearMemo(); const shot = {id: 'S', flight: FL, duration: 9}, ctx = {...aroundCtx, cacheKey: 'pan', duration: 9}, P = framedPan(shot, ctx);
+  assert.ok(P.framedFrames > 30, `framed ${P.framedFrames}`); assert.ok(Number.isFinite(P.peak) && P.peak >= 0);
+  const why = P.exempt.map(w => w.why); for (const w of ['establish-descent', 'follow', 'crash']) assert.ok(why.includes(w), `${w} in ${why}`);
+  assert.ok(P.exemptFrames > 100);
+  const R = buildFlight(FL, ctx); assert.deepEqual(exemptWindows(R, FL), P.exempt);
+});
+test('format 8 length rules apply per STOP: the flight is judged as one virtual shot per stop', () => {
+  const sh = {id: 'F', start: 120, frames: 540, move: 'flight', mood: 'fun', openHit: true, flight: FL, arrivals: [1]}, parts = stopShots(sh, 60);
+  assert.equal(parts.length, FL.stops.length); assert.equal(parts.reduce((a, p) => a + p.frames, 0), 540); assert.equal(parts[0].start, 120); assert.ok(parts[0].openHit && !parts[1].openHit);
+  for (let i = 1; i < parts.length; i++) assert.equal(parts[i].start, parts[i - 1].start + parts[i - 1].frames);
+  assert.ok(Math.max(...parts.map(p => p.frames / 60)) < 3.3, 'every stop is a 1–2 s shot');
+  assert.equal(stopShots({id: 'N', start: 0, frames: 60}, 60).length, 1);
 });

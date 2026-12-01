@@ -68,7 +68,6 @@ engine/fixtures/fearbell/gate1g-react.json — Phase 1G gate: one reaction frame
 engine/fixtures/fearbell/seek-dome.json — fearbell ENGINE fix A1 seek test: addon-dome (roll, shrink to Lulu's palm, inside view with rim lights) as format 7 (seek-safe haze). npm ru
 engine/fixtures/fix3b/demo-tb.json — tuft P3B demo2 piece: TITAN on the ground before the mountain at night, low 3/4 on the chained forelegs: roar → break (chains snap, links fa
 engine/fixtures/fix3b/titan-hero.json — tuft P3B TITAN hero fixture: titanCave night ground in front of the mountain, TITAN idle / roar, low ¾ camera (lit night ¾ hero render).
-engine/fixtures/flight/_smoke.json — (no header)
 engine/fixtures/flight/make-rail-test.js — writes engine/fixtures/flight/rail-test.json: the format 8 FLIGHT RAIL test scene (no story, troupe
 engine/fixtures/flight/rail-test-cues.json — nominal words for the gates (no voice)
 engine/fixtures/flight/rail-test.json — CAMERA V2 flight rail test (engine/fixtures/flight/make-rail-test.js). No story: placeholder troupe, nominal words (stop.word) at stop.t.
@@ -374,6 +373,7 @@ scripts/v2/fgleak.js — npm run v2:fgleak -- --spec <episode.json> [--frames a,
 scripts/v2/fix3b-gates.js — tuft P3B gate sections for scripts/v2/village-gates.js (imported; each {sec, run(ctx)}); numbers via
 scripts/v2/fix3b-sheet.js — tuft P3B: ONE before / after sheet + phone read + demo → review/village/fix.png (≤ 1600 px), fix-390.png, demo2.mp4.
 scripts/v2/flicker.js — pure pixel comparison for the stability gate (Amendment A1).
+scripts/v2/framecheck.js — npm run v2:framecheck -- --spec <format 8 episode.json> [--out <json>]   (L1-FIX, owner 2026-12-01) MEASURED framing of every flight stop's 
 scripts/v2/frames-at.js — render a list of (spec, frame) pairs at one size to PNGs (any checkout: run it with that checkout as cwd).
 scripts/v2/governor-sheet.js — Phase 1F: THE GOVERNOR's review cells (engine/governor.html): turntable (front, ¾, side, back),
 scripts/v2/grab.js — render chosen frames of a spec to PNGs (one browser load): look-dev / before-after captures for sheets and gates.
