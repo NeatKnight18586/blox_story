@@ -168,38 +168,38 @@
   {
    "view": "CAMP:first",
    "frame": 0,
-   "pct": 0.005,
-   "raw": 0.448
+   "pct": 0.006,
+   "raw": 0.47
   },
   {
    "view": "CAMP:mid",
    "frame": 216,
-   "pct": 0.018,
-   "raw": 0.914
+   "pct": 0.017,
+   "raw": 0.838
   },
   {
    "view": "CAMP:last",
    "frame": 431,
-   "pct": 0.007,
-   "raw": 0.804
+   "pct": 0.008,
+   "raw": 0.819
   },
   {
    "view": "CAVE:first",
    "frame": 432,
    "pct": 0.002,
-   "raw": 0.146
+   "raw": 0.19
   },
   {
    "view": "CAVE:mid",
    "frame": 666,
-   "pct": 0.017,
-   "raw": 1.04
+   "pct": 0,
+   "raw": 0.115
   },
   {
    "view": "CAVE:last",
    "frame": 899,
-   "pct": 0.003,
-   "raw": 0.47
+   "pct": 0.009,
+   "raw": 0.545
   }
  ]
 }

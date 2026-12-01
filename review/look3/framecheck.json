@@ -572,10 +572,11 @@
    "subject": "c1",
    "frame": 134,
    "t": 2.23,
-   "ground": 0.831,
-   "topNonGround": 0.519,
+   "ground": 0.88,
+   "topNonGround": 0.419,
    "fails": [
-    "ground fills 83 % behind the subject (≤ 75 %)"
+    "ground fills 88 % behind the subject (≤ 75 %)",
+    "only 42 % of the top 30 % is background (≥ 50 %)"
    ],
    "ok": false
   },
@@ -596,8 +597,8 @@
    "subject": "c2",
    "frame": 188,
    "t": 3.13,
-   "ground": 0.701,
-   "topNonGround": 0.823,
+   "ground": 0.691,
+   "topNonGround": 0.833,
    "fails": [],
    "ok": true
   },
@@ -621,11 +622,11 @@
    "subject": "c3",
    "frame": 242,
    "t": 4.03,
-   "ground": 0.862,
-   "topNonGround": 0.393,
+   "ground": 0.859,
+   "topNonGround": 0.404,
    "fails": [
     "ground fills 86 % behind the subject (≤ 75 %)",
-    "only 39 % of the top 30 % is background (≥ 50 %)"
+    "only 40 % of the top 30 % is background (≥ 50 %)"
    ],
    "ok": false
   },
@@ -646,11 +647,11 @@
    "subject": "c4",
    "frame": 296,
    "t": 4.93,
-   "ground": 0.875,
-   "topNonGround": 0.384,
+   "ground": 0.887,
+   "topNonGround": 0.372,
    "fails": [
-    "ground fills 88 % behind the subject (≤ 75 %)",
-    "only 38 % of the top 30 % is background (≥ 50 %)"
+    "ground fills 89 % behind the subject (≤ 75 %)",
+    "only 37 % of the top 30 % is background (≥ 50 %)"
    ],
    "ok": false
   },
@@ -674,13 +675,10 @@
    "subject": "c4",
    "frame": 548,
    "t": 1.93,
-   "ground": 0.883,
-   "topNonGround": 0.372,
-   "fails": [
-    "ground fills 88 % behind the subject (≤ 75 %)",
-    "only 37 % of the top 30 % is background (≥ 50 %)"
-   ],
-   "ok": false
+   "ground": 0.593,
+   "topNonGround": 0.953,
+   "fails": [],
+   "ok": true
   },
   {
    "shot": "CAVE",
@@ -865,7 +863,7 @@
    "runs": [
     {
      "t0": 2.5,
-     "max": 0.1836,
+     "max": 0.1943,
      "face": true,
      "blur": true,
      "n": 7,
@@ -885,7 +883,7 @@
    "runs": [
     {
      "t0": 3.4,
-     "max": 0.1926,
+     "max": 0.2043,
      "face": true,
      "blur": true,
      "n": 4,
@@ -917,12 +915,12 @@
    "runs": [
     {
      "t0": 2.2,
-     "max": 0.2044,
+     "max": 0.1327,
      "face": false,
      "blur": true,
-     "n": 4,
-     "t1": 2.3,
-     "dur": 0.133,
+     "n": 3,
+     "t1": 2.267,
+     "dur": 0.1,
      "fails": [],
      "ok": true
     }

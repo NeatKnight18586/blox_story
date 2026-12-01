@@ -1,0 +1,51 @@
+PASS CAMP#0 establish campsite  t 0.5  alt 22 pitch 24° horizon 25.7% inside true
+FAIL CAMP#1 frame     Mia       t 1.9  dist 7.6 camH 2.74 pitch -5.16° h 57% (sil 58.07%) face 30% (head 28.87%) headroom 18.2% (sil 18.75%) second c2
+     pitch -5.2° (-5 … 8)
+PASS CAMP#2 frame     Jay       t 2.8  dist 7.6 camH 2.63 pitch -3.82° h 57% (sil 60.68%) face 30% (head 26.88%) headroom 20.3% (sil 17.71%) second c3
+FAIL CAMP#3 frame     Pip       t 3.7  dist 7.2 camH 2.12 pitch -6.12° h 50% (sil 51.56%) face 30% (head 28.89%) headroom 18.7% (sil 17.97%) second c4
+     pitch -6.1° (-5 … 8)
+FAIL CAMP#4 frame     Rex       t 4.6  dist 6.8 camH 3.2 pitch -6.81° h 57% (sil 60.68%) face 30% (head 28.09%) headroom 17.5% (sil 17.19%) second stick
+     pitch -6.8° (-5 … 8)
+PASS CAMP#5 follow    stick     t 5.6  (not judged: prop / dutch)
+PASS CAMP#6 crash     trees     t 6.8  centre err 0% up 2.66 ground 0% dark true
+PASS CAVE#0 establish cave      t 0.5  alt 18 pitch 24° horizon 23.5% inside true
+FAIL CAVE#1 frame     Rex       t 1.6  dist 7.2 camH 3.2 pitch -6.47° h 57% (sil 61.72%) face 30% (head 28.79%) headroom 17.6% (sil 16.93%) second c2
+     pitch -6.5° (-5 … 8)
+FAIL CAVE#2 frame     Pip       t 2.5  dist 7.6 camH 2.12 pitch -5.81° h 50% (sil 52.34%) face 30% (head 29.08%) headroom 18.7% (sil 18.23%) second c2
+     pitch -5.8° (-5 … 8)
+PASS CAVE#3 reveal    Jay       t 3.5  dist 6.8 camH 2.63 pitch -4.24° h 57% (sil 62.24%) face 30% (head 27.27%) headroom 20.3% (sil 18.49%) second c1
+FAIL CAVE#4 frame     Mia       t 4.5  dist 7.2 camH 2.9 pitch -6.64° h 57% (sil 60.68%) face 30% (head 28.23%) headroom 18% (sil 17.97%) second gear2
+     pitch -6.6° (-5 … 8)
+PASS dwell CAMP#1 c1: on screen at 2.4 s (0.5 s after arrival)
+PASS dwell CAMP#2 c2: on screen at 3.3 s (0.5 s after arrival)
+PASS dwell CAMP#3 c3: on screen at 4.2 s (0.5 s after arrival)
+PASS dwell CAMP#4 c4: on screen at 5.1 s (0.5 s after arrival)
+PASS dwell CAVE#1 c4: on screen at 2.1 s (0.5 s after arrival)
+FAIL dwell CAVE#2 c3: OFF-SCREEN at 3 s (0.5 s after arrival)
+PASS dwell CAVE#3 c2: on screen at 4 s (0.5 s after arrival)
+PASS dwell CAVE#4 c1: on screen at 5 s (0.5 s after arrival)
+PASS hold CAMP: least camera travel in any 0.5 s window 9.3 % of its distance at 0.1 s (≥ 2 %)
+PASS hold CAVE: least camera travel in any 0.5 s window 7.0 % of its distance at 6.7 s (≥ 2 %)
+FAIL background CAMP#1 c1 t 2.23: ground fills 88 % behind the subject (≤ 75 %); only 42 % of the top 30 % is background (≥ 50 %)
+FAIL background CAMP#3 c3 t 3.7: ground fills 86 % behind the subject (≤ 75 %); only 41 % of the top 30 % is background (≥ 50 %)
+FAIL background CAMP#3 c3 t 4.03: ground fills 86 % behind the subject (≤ 75 %); only 40 % of the top 30 % is background (≥ 50 %)
+FAIL background CAMP#4 c4 t 4.93: ground fills 89 % behind the subject (≤ 75 %); only 37 % of the top 30 % is background (≥ 50 %)
+FAIL background CAVE#1 c4 t 1.6: ground fills 95 % behind the subject (≤ 75 %); only 15 % of the top 30 % is background (≥ 50 %)
+FAIL background CAVE#2 c3 t 2.5: ground fills 100 % behind the subject (≤ 75 %); only 0 % of the top 30 % is background (≥ 50 %)
+FAIL background CAVE#2 c3 t 2.83: ground fills 86 % behind the subject (≤ 75 %); only 43 % of the top 30 % is background (≥ 50 %)
+FAIL background CAVE#3 c2 t 3.5: ground fills 100 % behind the subject (≤ 75 %); only 0 % of the top 30 % is background (≥ 50 %)
+FAIL background CAVE#3 c2 t 3.83: ground fills 100 % behind the subject (≤ 75 %); only 0 % of the top 30 % is background (≥ 50 %)
+FAIL background CAVE#4 c1 t 4.5: ground fills 100 % behind the subject (≤ 75 %); only 0 % of the top 30 % is background (≥ 50 %)
+FAIL background CAVE#4 c1 t 4.83: ground fills 100 % behind the subject (≤ 75 %); only 0 % of the top 30 % is background (≥ 50 %)
+FAIL background CAVE#4 c1 t 5: ground fills 100 % behind the subject (≤ 75 %); only 0 % of the top 30 % is background (≥ 50 %)
+FAIL background CAVE#4 c1 t 5.5: ground fills 100 % behind the subject (≤ 75 %); only 0 % of the top 30 % is background (≥ 50 %)
+FAIL background CAVE#4 c1 t 6: ground fills 100 % behind the subject (≤ 75 %); only 0 % of the top 30 % is background (≥ 50 %)
+FAIL background CAVE#4 c1 t 6.5: ground fills 100 % behind the subject (≤ 75 %); only 0 % of the top 30 % is background (≥ 50 %)
+FAIL background CAVE#4 c1 t 7: ground fills 99 % behind the subject (≤ 75 %); only 2 % of the top 30 % is background (≥ 50 %)
+FAIL background CAVE#4 c1 t 7.5: ground fills 97 % behind the subject (≤ 75 %); only 9 % of the top 30 % is background (≥ 50 %)
+background: 5/22 frames PASS (worst ground 100 %, least top-30 % background 0 %)
+FAIL pass-by CAMP#2 c2: 2.5–2.7 s covers 19 % for 0.233 s, touches the face, blurred → touches the face box
+FAIL pass-by CAMP#3 c3: 3.4–3.5 s covers 20 % for 0.133 s, touches the face, blurred → touches the face box
+PASS pass-by CAVE#2 c3: 2.2–2.267 s covers 13 % for 0.1 s, blurred
+PASS pass-by CAVE#4 c1: 4.2–4.2 s covers 8 % for 0.033 s, blurred
+{"stops":12,"judged":11,"fail":6,"extraFail":20,"result":"FAIL"}
