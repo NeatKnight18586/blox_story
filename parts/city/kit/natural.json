@@ -1,0 +1,33 @@
+{
+ "note": "LOOK V3 palette `natural` (owner 2026-12-02, opt-in spec kitPalette: 'natural'; look v3 turns it on). Every kit colour is repainted toward a warm, real-material value (saturation \u00d7 sat, hue pulled toward warmHue by warmK, lightness clamped to light), candy/plastic walls become CC0 plaster, plastic roofs become shingle. Landmarks in `keep` keep their identity hue (only lightly toned) but still get the real materials. Shapes never change.",
+ "sat": 0.5,
+ "warmHue": 32,
+ "warmK": 0.22,
+ "light": [
+  0.22,
+  0.8
+ ],
+ "whites": {
+  "from": 0.9,
+  "to": "#e6dccb"
+ },
+ "keepSat": 0.85,
+ "keep": [
+  "heroHouse",
+  "upsideHouse",
+  "school",
+  "fireStation",
+  "hospital",
+  "police"
+ ],
+ "kinds": {
+  "plastic": "plaster",
+  "candyBody": "plaster",
+  "plasticRoof": "shingle"
+ },
+ "untouched": [
+  "gold",
+  "glass",
+  "metal"
+ ]
+}

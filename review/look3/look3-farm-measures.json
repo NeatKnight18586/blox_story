@@ -1,0 +1,566 @@
+{
+ "scenes": {
+  "day": {
+   "spec": "look3-day",
+   "load": 8.014,
+   "firstFrameMs": 6942,
+   "frames": [
+    {
+     "f": 40,
+     "ms": 6942,
+     "blur": 0,
+     "tris": 110855,
+     "calls": 192,
+     "v3": {
+      "dof": 0,
+      "focus": 28.25,
+      "exposure": 1
+     }
+    },
+    {
+     "f": 190,
+     "ms": 1842,
+     "blur": 0,
+     "tris": 103417,
+     "calls": 158,
+     "v3": {
+      "dof": 0.75,
+      "focus": 7.03,
+      "exposure": 1
+     }
+    },
+    {
+     "f": 262,
+     "ms": 1366,
+     "blur": 3,
+     "tris": 103565,
+     "calls": 155,
+     "v3": {
+      "dof": 0.857,
+      "focus": 6.68,
+      "exposure": 1
+     }
+    },
+    {
+     "f": 330,
+     "ms": 1523,
+     "blur": 3,
+     "tris": 99667,
+     "calls": 152,
+     "v3": {
+      "dof": 0.3,
+      "focus": 7.41,
+      "exposure": 1
+     }
+    }
+   ],
+   "hero": [],
+   "strip": {
+    "characters": {
+     "f": 190,
+     "ms": 2068,
+     "blur": 0,
+     "tris": 205278,
+     "calls": 276,
+     "v3": {
+      "dof": 0.75,
+      "focus": 7.03,
+      "exposure": 1
+     }
+    },
+    "props": {
+     "f": 40,
+     "ms": 1329,
+     "blur": 0,
+     "tris": 220052,
+     "calls": 339,
+     "v3": {
+      "dof": 0,
+      "focus": 28.25,
+      "exposure": 1
+     }
+    },
+    "ground": {
+     "f": 40,
+     "ms": 1349,
+     "blur": 0,
+     "tris": 220052,
+     "calls": 339,
+     "v3": {
+      "dof": 0,
+      "focus": 28.25,
+      "exposure": 1
+     }
+    }
+   },
+   "timing": {
+    "sampled": 48,
+    "every": 8,
+    "secPerFrame": 1.497,
+    "secPerFrameWithBlur": 1.847,
+    "blurFrames": 33,
+    "maxNonBlur": 1.968
+   }
+  },
+  "dayB": {
+   "spec": "look3-dayB",
+   "load": 8.473,
+   "firstFrameMs": 5817,
+   "frames": [
+    {
+     "f": 40,
+     "ms": 5817,
+     "blur": 0,
+     "tris": 60087,
+     "calls": 169,
+     "v3": null
+    },
+    {
+     "f": 190,
+     "ms": 1270,
+     "blur": 0,
+     "tris": 52907,
+     "calls": 138,
+     "v3": null
+    },
+    {
+     "f": 330,
+     "ms": 1223,
+     "blur": 3,
+     "tris": 50457,
+     "calls": 138,
+     "v3": null
+    }
+   ],
+   "hero": null,
+   "timing": {
+    "sampled": 48,
+    "every": 8,
+    "secPerFrame": 1.131,
+    "secPerFrameWithBlur": 1.345,
+    "blurFrames": 33,
+    "maxNonBlur": 1.431
+   }
+  },
+  "night": {
+   "spec": "look3-night",
+   "load": 6.126,
+   "firstFrameMs": 6531,
+   "frames": [
+    {
+     "f": 40,
+     "ms": 6531,
+     "blur": 0,
+     "tris": 49059,
+     "calls": 201,
+     "v3": {
+      "dof": 0,
+      "focus": 28.25,
+      "exposure": 1.35
+     }
+    },
+    {
+     "f": 190,
+     "ms": 1983,
+     "blur": 0,
+     "tris": 41873,
+     "calls": 167,
+     "v3": {
+      "dof": 0.75,
+      "focus": 7.03,
+      "exposure": 1.35
+     }
+    },
+    {
+     "f": 262,
+     "ms": 1478,
+     "blur": 3,
+     "tris": 42369,
+     "calls": 164,
+     "v3": {
+      "dof": 0.857,
+      "focus": 6.68,
+      "exposure": 1.35
+     }
+    },
+    {
+     "f": 330,
+     "ms": 1528,
+     "blur": 3,
+     "tris": 39431,
+     "calls": 163,
+     "v3": {
+      "dof": 0.3,
+      "focus": 7.41,
+      "exposure": 1.35
+     }
+    }
+   ],
+   "hero": [],
+   "timing": {
+    "sampled": 48,
+    "every": 8,
+    "secPerFrame": 1.513,
+    "secPerFrameWithBlur": 1.839,
+    "blurFrames": 33,
+    "maxNonBlur": 1.996
+   }
+  },
+  "rain": {
+   "spec": "look3-rain",
+   "load": 6.161,
+   "firstFrameMs": 7033,
+   "frames": [
+    {
+     "f": 190,
+     "ms": 7033,
+     "blur": 0,
+     "tris": 43675,
+     "calls": 169,
+     "v3": {
+      "dof": 0.75,
+      "focus": 7.03,
+      "exposure": 1.2420000000000002
+     }
+    },
+    {
+     "f": 252,
+     "ms": 1641,
+     "blur": 3,
+     "tris": 44473,
+     "calls": 168,
+     "v3": {
+      "dof": 0.9,
+      "focus": 6.84,
+      "exposure": 1.2420000000000002
+     }
+    },
+    {
+     "f": 276,
+     "ms": 3569,
+     "blur": 8,
+     "tris": 44361,
+     "calls": 176,
+     "v3": {
+      "dof": 0.621,
+      "focus": 6.75,
+      "exposure": 1.2420000000000002
+     }
+    },
+    {
+     "f": 300,
+     "ms": 1539,
+     "blur": 3,
+     "tris": 40759,
+     "calls": 164,
+     "v3": {
+      "dof": 0.3,
+      "focus": 8,
+      "exposure": 1.2420000000000002
+     }
+    }
+   ],
+   "hero": [],
+   "timing": {
+    "sampled": 48,
+    "every": 8,
+    "secPerFrame": 1.554,
+    "secPerFrameWithBlur": 1.91,
+    "blurFrames": 33,
+    "maxNonBlur": 2.022
+   }
+  },
+  "hook": {
+   "spec": "look3-hook",
+   "load": 6.588,
+   "firstFrameMs": 9593,
+   "frames": [
+    {
+     "f": 190,
+     "ms": 9593,
+     "blur": 0,
+     "tris": 103449,
+     "calls": 174,
+     "v3": {
+      "dof": 0.75,
+      "focus": 7.03,
+      "exposure": 1.05
+     }
+    }
+   ],
+   "hero": [],
+   "timing": {
+    "sampled": 48,
+    "every": 8,
+    "secPerFrame": 1.562,
+    "secPerFrameWithBlur": 1.949,
+    "blurFrames": 33,
+    "maxNonBlur": 2.054
+   }
+  },
+  "headDay": {
+   "spec": "look3-head-day",
+   "load": 6.333,
+   "firstFrameMs": 4876,
+   "frames": [
+    {
+     "f": 150,
+     "ms": 4876,
+     "blur": 0,
+     "tris": 94704,
+     "calls": 74,
+     "v3": {
+      "dof": 0,
+      "focus": 18.48,
+      "exposure": 1
+     }
+    },
+    {
+     "f": 300,
+     "ms": 1523,
+     "blur": 0,
+     "tris": 90318,
+     "calls": 62,
+     "v3": {
+      "dof": 0.3,
+      "focus": 18.58,
+      "exposure": 1
+     }
+    }
+   ],
+   "hero": [
+    "slot:7:skull",
+    "slot:7:skullFar"
+   ],
+   "timing": {
+    "sampled": 45,
+    "every": 8,
+    "secPerFrame": 1.495,
+    "secPerFrameWithBlur": 1.495,
+    "blurFrames": 0,
+    "maxNonBlur": 1.634
+   }
+  },
+  "headFire": {
+   "spec": "look3-head-fire",
+   "load": 6.342,
+   "firstFrameMs": 3250,
+   "frames": [
+    {
+     "f": 150,
+     "ms": 3250,
+     "blur": 0,
+     "tris": 32640,
+     "calls": 106,
+     "v3": {
+      "dof": 0,
+      "focus": 18.48,
+      "exposure": 1.35
+     }
+    },
+    {
+     "f": 300,
+     "ms": 1475,
+     "blur": 0,
+     "tris": 28094,
+     "calls": 75,
+     "v3": {
+      "dof": 0.3,
+      "focus": 18.58,
+      "exposure": 1.35
+     }
+    }
+   ],
+   "hero": [
+    "slot:7:skull",
+    "slot:7:skullFar"
+   ],
+   "timing": {
+    "sampled": 45,
+    "every": 8,
+    "secPerFrame": 1.473,
+    "secPerFrameWithBlur": 1.473,
+    "blurFrames": 0,
+    "maxNonBlur": 1.604
+   }
+  },
+  "town": {
+   "spec": "look3-town",
+   "load": 6.356,
+   "firstFrameMs": 4720,
+   "frames": [
+    {
+     "f": 60,
+     "ms": 4720,
+     "blur": 0,
+     "tris": 104468,
+     "calls": 203,
+     "v3": {
+      "dof": 0,
+      "focus": 40.4,
+      "exposure": 1
+     }
+    }
+   ],
+   "hero": [],
+   "strip": {
+    "buildings": {
+     "f": 60,
+     "ms": 1625,
+     "blur": 0,
+     "tris": 206326,
+     "calls": 382,
+     "v3": {
+      "dof": 0,
+      "focus": 40.4,
+      "exposure": 1
+     }
+    }
+   },
+   "timing": {
+    "sampled": 15,
+    "every": 8,
+    "secPerFrame": 1.272,
+    "secPerFrameWithBlur": 1.272,
+    "blurFrames": 0,
+    "maxNonBlur": 1.325
+   }
+  },
+  "townB": {
+   "spec": "look3-townB",
+   "load": 8.259,
+   "firstFrameMs": 1870,
+   "frames": [
+    {
+     "f": 60,
+     "ms": 1870,
+     "blur": 0,
+     "tris": 52830,
+     "calls": 205,
+     "v3": null
+    }
+   ],
+   "hero": null,
+   "timing": {
+    "sampled": 15,
+    "every": 8,
+    "secPerFrame": 0.924,
+    "secPerFrameWithBlur": 0.924,
+    "blurFrames": 0,
+    "maxNonBlur": 0.961
+   }
+  },
+  "faces": {
+   "spec": "look3-faces",
+   "load": 6.252,
+   "firstFrameMs": 4142,
+   "frames": [
+    {
+     "f": 15,
+     "ms": 4142,
+     "blur": 0,
+     "tris": 80703,
+     "calls": 79,
+     "v3": {
+      "dof": 0.9,
+      "focus": 5.21,
+      "exposure": 1
+     }
+    },
+    {
+     "f": 45,
+     "ms": 1432,
+     "blur": 0,
+     "tris": 80701,
+     "calls": 78,
+     "v3": {
+      "dof": 0.9,
+      "focus": 5.21,
+      "exposure": 1
+     }
+    },
+    {
+     "f": 75,
+     "ms": 1423,
+     "blur": 0,
+     "tris": 80699,
+     "calls": 77,
+     "v3": {
+      "dof": 0.9,
+      "focus": 5.21,
+      "exposure": 1
+     }
+    },
+    {
+     "f": 105,
+     "ms": 1345,
+     "blur": 0,
+     "tris": 80699,
+     "calls": 77,
+     "v3": {
+      "dof": 0.9,
+      "focus": 5.21,
+      "exposure": 1
+     }
+    },
+    {
+     "f": 135,
+     "ms": 1298,
+     "blur": 0,
+     "tris": 80701,
+     "calls": 78,
+     "v3": {
+      "dof": 0.9,
+      "focus": 5.21,
+      "exposure": 1
+     }
+    },
+    {
+     "f": 165,
+     "ms": 1332,
+     "blur": 0,
+     "tris": 80699,
+     "calls": 77,
+     "v3": {
+      "dof": 0.9,
+      "focus": 5.21,
+      "exposure": 1
+     }
+    },
+    {
+     "f": 195,
+     "ms": 1371,
+     "blur": 0,
+     "tris": 80701,
+     "calls": 78,
+     "v3": {
+      "dof": 0.9,
+      "focus": 5.21,
+      "exposure": 1
+     }
+    },
+    {
+     "f": 225,
+     "ms": 1316,
+     "blur": 0,
+     "tris": 80699,
+     "calls": 77,
+     "v3": {
+      "dof": 0.9,
+      "focus": 5.21,
+      "exposure": 1
+     }
+    }
+   ],
+   "hero": [],
+   "timing": {
+    "sampled": 30,
+    "every": 8,
+    "secPerFrame": 1.292,
+    "secPerFrameWithBlur": 1.292,
+    "blurFrames": 0,
+    "maxNonBlur": 1.359
+   }
+  }
+ }
+}

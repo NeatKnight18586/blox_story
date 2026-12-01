@@ -1,0 +1,37 @@
+{
+ "note": "nominal words (no voice)",
+ "duration": 6.4,
+ "lines": [
+  {
+   "line": 1,
+   "text": "campfire Mia Jay Pip Rex",
+   "words": [
+    {
+     "w": "campfire",
+     "start": 0.6,
+     "end": 0.95
+    },
+    {
+     "w": "Mia",
+     "start": 1.8,
+     "end": 2.15
+    },
+    {
+     "w": "Jay",
+     "start": 2.9,
+     "end": 3.25
+    },
+    {
+     "w": "Pip",
+     "start": 4,
+     "end": 4.35
+    },
+    {
+     "w": "Rex",
+     "start": 5.1,
+     "end": 5.449999999999999
+    }
+   ]
+  }
+ ]
+}

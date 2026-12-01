@@ -113,7 +113,27 @@ export const GOV_FAMILY6 = {gov_smug: 'happy', gov_announce: 'angry', gov_panic:
 export const FACES_FB = {deadpan: {brows: [['s', SW, -.25, .1, -.06, .1], ['s', SW, .06, .1, .25, .1]], eyes: [['s', .1, -.15, .055, -.15, .015], ['s', .1, .15, .055, .15, .015]],
   mouth: [['s', SW, -.1, MY - .04, .1, MY - .04]], fills: []}};
 export const GOV_FACES = Object.keys(FACES_GOV);
-const faceDef6 = n => FACES6[n] ?? FACES_GOV[n] ?? FACES_FB[n];
+// LOOK V3 (owner 2026-12-02, opt-in setFaceSet6('classic'); look v3 turns it on): the CLASSIC set of 8 simple Roblox faces — black capsule
+// eyes, thin ink mouths, no fills, no glints. Same keys as v6 (neutral, smile, sad_soft = frown, shock = O-mouth, terrified = scared,
+// smirk = smug, rage = angry, deadpan); every other v6 name draws its nearest classic face (CLASSIC_OF), so specs map 1:1.
+const CE = (dy = 0, h = .1, w = .092, dx = .135) => [['s', w, -dx, .03 + dy, -dx, .03 + dy + h], ['s', w, dx, .03 + dy, dx, .03 + dy + h]];
+export const FACES_CLASSIC = {
+  neutral: {eyes: CE(), mouth: [['s', SW, -.1, MY - .03, .1, MY - .03]], fills: []},
+  smile: {eyes: CE(), mouth: [['c', SW, -.2, MY + .05, -.09, MY - .11, .09, MY - .11, .2, MY + .05]], fills: []},
+  sad_soft: {brows: [['s', SW * .9, -.24, .2, -.07, .24], ['s', SW * .9, .07, .24, .24, .2]], eyes: CE(-.01, .085), mouth: [['c', SW, -.15, MY - .1, -.07, MY - .01, .07, MY - .01, .15, MY - .1]], fills: []},
+  shock: {brows: [['c', SW * .9, -.25, .24, -.2, .3, -.1, .3, -.06, .25], ['c', SW * .9, .06, .25, .1, .3, .2, .3, .25, .24]], eyes: CE(0, .12, .1), mouth: [['o', 0, 0, MY - .07, .075, .095]], fills: []},
+  terrified: {brows: [['s', SW * .9, -.25, .2, -.07, .26], ['s', SW * .9, .07, .26, .25, .2]], eyes: CE(0, .11, .085), mouth: [['p', SW, ...Array.from({length: 13}, (_, i) => { const u = i / 12; return [-.15 + .3 * u, MY - .05 + .022 * Math.sin(u * 4 * Math.PI)]; }).flat()]], fills: []},
+  smirk: {eyes: [['s', .092, -.135, .03, -.135, .085], ['s', .092, .135, .03, .135, .085], ['s', SW, -.2, .1, -.07, .1], ['s', SW, .07, .1, .2, .1]], mouth: [['c', SW, -.08, MY - .05, .02, MY - .09, .12, MY - .08, .19, MY + .01]], fills: []},
+  rage: {brows: [['s', SW * 1.3, -.26, .23, -.06, .15], ['s', SW * 1.3, .06, .15, .26, .23]], eyes: CE(-.015, .08), mouth: [['c', SW, -.13, MY - .09, -.05, MY - .03, .05, MY - .03, .13, MY - .09]], fills: []},
+  deadpan: {eyes: [['s', .07, -.17, .06, -.09, .06], ['s', .07, .09, .06, .17, .06]], mouth: [['s', SW, -.11, MY - .04, .11, MY - .04]], fills: []},
+};
+export const CLASSIC_KEYS = Object.keys(FACES_CLASSIC);
+export const CLASSIC_OF = {grin: 'smile', laugh: 'smile', wink: 'smile', warm: 'smile', relief: 'smile', embarrassed: 'smile', nervous_laugh: 'smile', awe: 'shock', gasp: 'shock',
+  scheme: 'smirk', panic: 'terrified', cry: 'sad_soft', determined: 'rage', yell: 'rage', sleepy: 'neutral', thinking: 'neutral', disgust: 'neutral', gov_smug: 'smirk', gov_announce: 'rage', gov_panic: 'terrified', gov_oops: 'terrified'};
+let SET6 = 'v6';
+export function setFaceSet6(set = 'v6') { if (!['v6', 'classic'].includes(set)) throw Error('face set ' + set); SET6 = set; }
+export const faceSet6 = () => SET6;
+const faceDef6 = n => (SET6 === 'classic' ? FACES_CLASSIC[n] ?? FACES_CLASSIC[CLASSIC_OF[n]] : null) ?? FACES6[n] ?? FACES_GOV[n] ?? FACES_FB[n];
 // faces5 names → nearest v6 face (old shot lists keep working)
 export const ALIAS6 = {hero_wink: 'wink', hero_grin: 'grin', hero_shock: 'shock', hero_panic: 'panic', hero_scheme: 'scheme', hero_cry: 'cry', hero_rage: 'rage', hero_soft: 'warm',
   happy: 'smile', content: 'warm', wink_soft: 'wink', wink_shine: 'wink', laugh_xd: 'laugh', xd_laugh: 'laugh', xd_grin: 'laugh', beam: 'grin', beam2: 'grin', beam3: 'grin', o_small: 'gasp',

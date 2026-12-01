@@ -1,0 +1,119 @@
+{
+ "slug": "_look3-faces",
+ "note": "LOOK V3 test scene look3-faces (engine/fixtures/look3/make-look3.js)",
+ "fps": 60,
+ "format": 8,
+ "world": "parts/city/world.js",
+ "location": "city",
+ "rig": "r6",
+ "faceStyle": "v6",
+ "acting": 6,
+ "labels": false,
+ "hero": "c1",
+ "end": 4,
+ "cast": {
+  "c2": {
+   "troupe": "SECOND",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -41.55,
+    62.887,
+    -180.7
+   ],
+   "yaw": 14.9,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "neutral"
+    ],
+    [
+     0.5,
+     "smile"
+    ],
+    [
+     1,
+     "sad_soft"
+    ],
+    [
+     1.5,
+     "shock"
+    ],
+    [
+     2,
+     "terrified"
+    ],
+    [
+     2.5,
+     "smirk"
+    ],
+    [
+     3,
+     "rage"
+    ],
+    [
+     3.5,
+     "deadpan"
+    ]
+   ]
+  }
+ },
+ "lookV3": true,
+ "look4": "v3Day",
+ "fx3": [
+  {
+   "kind": "campfire",
+   "id": "campfire",
+   "at": [
+    -40,
+    62.927,
+    -178
+   ],
+   "seed": 3,
+   "replaceCamp": true
+  }
+ ],
+ "shots": [
+  {
+   "id": "FACES",
+   "at": 0,
+   "move": "push",
+   "size": "cu",
+   "from": {
+    "position": [
+     -40.21,
+     66.69,
+     -175.67
+    ],
+    "target": [
+     -41.55,
+     66.59,
+     -180.7
+    ],
+    "fov": 30
+   },
+   "to": {
+    "position": [
+     -40.21,
+     66.69,
+     -175.67
+    ],
+    "target": [
+     -41.55,
+     66.59,
+     -180.7
+    ],
+    "fov": 30
+   },
+   "see": [
+    "c2"
+   ]
+  }
+ ]
+}
