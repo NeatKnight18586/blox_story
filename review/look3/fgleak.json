@@ -1,0 +1,123 @@
+{
+ "spec": "engine/fixtures/flight/rail-test.json",
+ "max": 0.1,
+ "rows": [
+  {
+   "frame": 30,
+   "cover": 0,
+   "far": 32.67,
+   "hits": [],
+   "id": "CAMP",
+   "ok": true,
+   "msg": "CAMP: non-subject cover of the middle third 0.0 % (≤ 10 %)"
+  },
+  {
+   "frame": 114,
+   "cover": 0,
+   "far": 3.38,
+   "hits": [],
+   "id": "CAMP",
+   "ok": true,
+   "msg": "CAMP: non-subject cover of the middle third 0.0 % (≤ 10 %)"
+  },
+  {
+   "frame": 168,
+   "cover": 0,
+   "far": 3.5,
+   "hits": [],
+   "id": "CAMP",
+   "ok": true,
+   "msg": "CAMP: non-subject cover of the middle third 0.0 % (≤ 10 %)"
+  },
+  {
+   "frame": 222,
+   "cover": 0,
+   "far": 2.74,
+   "hits": [],
+   "id": "CAMP",
+   "ok": true,
+   "msg": "CAMP: non-subject cover of the middle third 0.0 % (≤ 10 %)"
+  },
+  {
+   "frame": 276,
+   "cover": 0,
+   "far": 4,
+   "hits": [],
+   "id": "CAMP",
+   "ok": true,
+   "msg": "CAMP: non-subject cover of the middle third 0.0 % (≤ 10 %)"
+  },
+  {
+   "frame": 336,
+   "cover": 0,
+   "far": 4.03,
+   "hits": [],
+   "id": "CAMP",
+   "ok": true,
+   "msg": "CAMP: non-subject cover of the middle third 0.0 % (≤ 10 %)"
+  },
+  {
+   "frame": 408,
+   "cover": 0,
+   "far": 3.61,
+   "hits": [],
+   "id": "CAMP",
+   "ok": true,
+   "msg": "CAMP: non-subject cover of the middle third 0.0 % (≤ 10 %)"
+  },
+  {
+   "frame": 462,
+   "cover": 0,
+   "far": 26.14,
+   "hits": [],
+   "id": "CAVE",
+   "ok": true,
+   "msg": "CAVE: non-subject cover of the middle third 0.0 % (≤ 10 %)"
+  },
+  {
+   "frame": 528,
+   "cover": 0,
+   "far": 3.92,
+   "hits": [],
+   "id": "CAVE",
+   "ok": true,
+   "msg": "CAVE: non-subject cover of the middle third 0.0 % (≤ 10 %)"
+  },
+  {
+   "frame": 582,
+   "cover": 0,
+   "far": 2.84,
+   "hits": [],
+   "id": "CAVE",
+   "ok": true,
+   "msg": "CAVE: non-subject cover of the middle third 0.0 % (≤ 10 %)"
+  },
+  {
+   "frame": 642,
+   "cover": 0,
+   "far": 3.39,
+   "hits": [],
+   "id": "CAVE",
+   "ok": true,
+   "msg": "CAVE: non-subject cover of the middle third 0.0 % (≤ 10 %)"
+  },
+  {
+   "frame": 702,
+   "cover": 0,
+   "far": 3.37,
+   "hits": [],
+   "id": "CAVE",
+   "ok": true,
+   "msg": "CAVE: non-subject cover of the middle third 0.0 % (≤ 10 %)"
+  },
+  {
+   "frame": 800,
+   "cover": 0,
+   "far": 3.28,
+   "hits": [],
+   "id": "CAVE",
+   "ok": true,
+   "msg": "CAVE: non-subject cover of the middle third 0.0 % (≤ 10 %)"
+  }
+ ]
+}

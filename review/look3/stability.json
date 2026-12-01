@@ -1,0 +1,205 @@
+{
+ "spec": "engine/fixtures/flight/rail-test.json",
+ "size": "540x960",
+ "nudge": 0.004,
+ "threshold": 40,
+ "limit": 0.3,
+ "views": 31,
+ "worst": {
+  "view": "@ka_cliffLookout",
+  "frame": null,
+  "pct": 0.03,
+  "raw": 0.139
+ },
+ "failing": [],
+ "errors": [],
+ "result": "PASS",
+ "rows": [
+  {
+   "view": "@ka_stoneHead",
+   "frame": null,
+   "pct": 0.001,
+   "raw": 0.03
+  },
+  {
+   "view": "@ka_forestTrail",
+   "frame": null,
+   "pct": 0.002,
+   "raw": 0.031
+  },
+  {
+   "view": "@ka_ropeBridge",
+   "frame": null,
+   "pct": 0,
+   "raw": 0.001
+  },
+  {
+   "view": "@ka_cliffLookout",
+   "frame": null,
+   "pct": 0.03,
+   "raw": 0.139
+  },
+  {
+   "view": "@ka_campsite",
+   "frame": null,
+   "pct": 0.006,
+   "raw": 0.082
+  },
+  {
+   "view": "@ka_caveMouth",
+   "frame": null,
+   "pct": 0.001,
+   "raw": 0.03
+  },
+  {
+   "view": "@ka_plazaSouth",
+   "frame": null,
+   "pct": 0,
+   "raw": 0.002
+  },
+  {
+   "view": "@ka_plazaNorth",
+   "frame": null,
+   "pct": 0.001,
+   "raw": 0.049
+  },
+  {
+   "view": "@ka_bayNorth",
+   "frame": null,
+   "pct": 0,
+   "raw": 0.007
+  },
+  {
+   "view": "@ka_stairBottom",
+   "frame": null,
+   "pct": 0.001,
+   "raw": 0.016
+  },
+  {
+   "view": "@ka_boardwalk",
+   "frame": null,
+   "pct": 0,
+   "raw": 0.012
+  },
+  {
+   "view": "@ka_suburbStreet",
+   "frame": null,
+   "pct": 0.001,
+   "raw": 0.017
+  },
+  {
+   "view": "@ka_schoolYard",
+   "frame": null,
+   "pct": 0.008,
+   "raw": 0.072
+  },
+  {
+   "view": "@ka_mainSt",
+   "frame": null,
+   "pct": 0,
+   "raw": 0.037
+  },
+  {
+   "view": "@ka_plazaWide",
+   "frame": null,
+   "pct": 0.001,
+   "raw": 0.028
+  },
+  {
+   "view": "@ka_hallBalcony",
+   "frame": null,
+   "pct": 0.005,
+   "raw": 0.062
+  },
+  {
+   "view": "@ka_acrossBay",
+   "frame": null,
+   "pct": 0,
+   "raw": 0.002
+  },
+  {
+   "view": "@ka_schoolFront",
+   "frame": null,
+   "pct": 0,
+   "raw": 0.02
+  },
+  {
+   "view": "@ka_heroHouse",
+   "frame": null,
+   "pct": 0.003,
+   "raw": 0.031
+  },
+  {
+   "view": "@ka_upsideDown",
+   "frame": null,
+   "pct": 0.005,
+   "raw": 0.061
+  },
+  {
+   "view": "@ka_harborDock",
+   "frame": null,
+   "pct": 0,
+   "raw": 0.01
+  },
+  {
+   "view": "@ka_beach",
+   "frame": null,
+   "pct": 0.003,
+   "raw": 0.079
+  },
+  {
+   "view": "@ka_diner",
+   "frame": null,
+   "pct": 0.003,
+   "raw": 0.047
+  },
+  {
+   "view": "@ka_duckClose",
+   "frame": null,
+   "pct": 0.001,
+   "raw": 0.044
+  },
+  {
+   "view": "@ka_hillsLookout",
+   "frame": null,
+   "pct": 0.002,
+   "raw": 0.025
+  },
+  {
+   "view": "CAMP:first",
+   "frame": 0,
+   "pct": 0.004,
+   "raw": 0.057
+  },
+  {
+   "view": "CAMP:mid",
+   "frame": 216,
+   "pct": 0.007,
+   "raw": 0.081
+  },
+  {
+   "view": "CAMP:last",
+   "frame": 431,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "CAVE:first",
+   "frame": 432,
+   "pct": 0.001,
+   "raw": 0.006
+  },
+  {
+   "view": "CAVE:mid",
+   "frame": 666,
+   "pct": 0,
+   "raw": 0.066
+  },
+  {
+   "view": "CAVE:last",
+   "frame": 899,
+   "pct": 0.011,
+   "raw": 0.162
+  }
+ ]
+}

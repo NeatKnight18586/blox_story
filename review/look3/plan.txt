@@ -1,0 +1,65 @@
+┌─────────┬────────┬───────┬─────┬─────┬──────────┬──────────┬───────────┬───────┬─────────┐
+│ (index) │ id     │ beat  │ t   │ dur │ size     │ move     │ loc       │ speed │ subject │
+├─────────┼────────┼───────┼─────┼─────┼──────────┼──────────┼───────────┼───────┼─────────┤
+│ 0       │ 'CAMP' │ false │ 0   │ 7.2 │ 'wide'   │ 'flight' │ undefined │ 308   │ ''      │
+│ 1       │ 'CAVE' │ false │ 7.2 │ 7.8 │ 'medium' │ 'flight' │ undefined │ 435   │ ''      │
+└─────────┴────────┴───────┴─────┴─────┴──────────┴──────────┴───────────┴───────┴─────────┘
+WARN  a. mood + length: CAMP: move flight is not a fun move (track, orbit, snap, gamecam)
+WARN  a. mood + length: CAVE: move flight is not a fun move (track, orbit, snap, gamecam)
+WARN  h. pacing curve: 0–10 s: 1 cuts/10 s (opening wants 5–7)
+WARN  h. pacing curve: 10–15 s: 0 cuts/10 s (opening wants 5–7)
+WARN  m. moodSeparation: no moodmeans.json: render, run stories/<slug>/measure.py, then plan again
+WARN  v. voiceGap: silence of 1.05 s at 0.95 s (> 0.4 s between words)
+WARN  v. voiceGap: silence of 0.55 s at 2.35 s (> 0.4 s between words)
+WARN  v. voiceGap: silence of 0.55 s at 3.25 s (> 0.4 s between words)
+WARN  v. voiceGap: silence of 0.55 s at 4.15 s (> 0.4 s between words)
+WARN  v. voiceGap: silence of 0.65 s at 5.05 s (> 0.4 s between words)
+WARN  v. voiceGap: silence of 0.85 s at 6.05 s (> 0.4 s between words)
+WARN  v. voiceGap: silence of 0.75 s at 8.15 s (> 0.4 s between words)
+WARN  v. voiceGap: silence of 0.55 s at 9.25 s (> 0.4 s between words)
+WARN  v. voiceGap: silence of 0.65 s at 10.15 s (> 0.4 s between words)
+WARN  v. voiceGap: silence of 0.65 s at 11.15 s (> 0.4 s between words)
+ERROR CAMP: pan speed 308 %/s > 35 %
+ERROR CAVE: pan speed 435 %/s > 35 %
+ERROR average shot 7.50 s outside 1.2–2.2 s
+ERROR CAMP: moving shot 7.20 s > 3.30 (fun limit, mood6.json)
+ERROR CAVE: moving shot 7.80 s > 3.30 (fun limit, mood6.json)
+ERROR a. mood + length: CAMP: length 7.20 s vs 1.2–2.2 s (fun, 227 % out)
+ERROR a. mood + length: CAVE: length 7.80 s vs 1.2–2.2 s (fun, 255 % out)
+ERROR d. breath + payoff: no shot is marked twist: true
+ERROR d. breath + payoff: no payoff shot (mood: payoff)
+FAIL a. mood + length
+       FAIL CAMP: length 7.20 s vs 1.2–2.2 s (fun, 227 % out)
+       FAIL CAVE: length 7.80 s vs 1.2–2.2 s (fun, 255 % out)
+       WARN CAMP: move flight is not a fun move (track, orbit, snap, gamecam)
+       WARN CAVE: move flight is not a fun move (track, orbit, snap, gamecam)
+PASS b. no dead stretch
+PASS c. emphasis
+FAIL d. breath + payoff
+       no shot is marked twist: true
+       no payoff shot (mood: payoff)
+PASS e. escalation
+PASS f. 180° rule
+PASS g. open loops
+WARN h. pacing curve
+       0–10 s: 1 cuts/10 s (opening wants 5–7)
+       10–15 s: 0 cuts/10 s (opening wants 5–7)
+WARN m. moodSeparation
+       no moodmeans.json: render, run stories/<slug>/measure.py, then plan again
+PASS t. trip freeze + ground hold
+WARN v. voiceGap
+       silence of 1.05 s at 0.95 s (> 0.4 s between words)
+       silence of 0.55 s at 2.35 s (> 0.4 s between words)
+       silence of 0.55 s at 3.25 s (> 0.4 s between words)
+       silence of 0.55 s at 4.15 s (> 0.4 s between words)
+       silence of 0.65 s at 5.05 s (> 0.4 s between words)
+       silence of 0.85 s at 6.05 s (> 0.4 s between words)
+       silence of 0.75 s at 8.15 s (> 0.4 s between words)
+       silence of 0.55 s at 9.25 s (> 0.4 s between words)
+       silence of 0.65 s at 10.15 s (> 0.4 s between words)
+       silence of 0.65 s at 11.15 s (> 0.4 s between words)
+
+cuts per 10 s (pacing curve)
+    0–10    s |█         |    1  opening 5–7  WARN
+   10–15    s |          |    0  opening 5–7  WARN
+{"shots":2,"meanShot":7.25,"end":15,"gamecam":0,"wides":1,"partners":[],"format5":{"lengthS":15,"averageShotS":7.5,"insertH":{}},"season":false,"framing":[],"uiItems":0,"eggs":[],"overlaps":0,"moods":{"a":"FAIL","b":"PASS","c":"PASS","d":"FAIL","e":"PASS","f":"PASS","g":"PASS","h":"WARN","m":"WARN","t":"PASS","v":"WARN"},"errors":9,"warnings":15,"result":"FAIL"}

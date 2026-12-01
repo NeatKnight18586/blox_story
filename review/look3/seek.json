@@ -1,0 +1,74 @@
+{
+ "spec": "engine/fixtures/flight/rail-test.json",
+ "size": "270x480",
+ "limit": 0.05,
+ "probes": 9,
+ "failing": [],
+ "errors": [],
+ "result": "PASS",
+ "rows": [
+  {
+   "view": "CAMP@0",
+   "frame": 0,
+   "objects": 0,
+   "pct": 0,
+   "culprits": ""
+  },
+  {
+   "view": "CAMP@90",
+   "frame": 90,
+   "objects": 0,
+   "pct": 0,
+   "culprits": ""
+  },
+  {
+   "view": "CAMP@114",
+   "frame": 114,
+   "objects": 0,
+   "pct": 0,
+   "culprits": ""
+  },
+  {
+   "view": "CAMP@355",
+   "frame": 355,
+   "objects": 0,
+   "pct": 0,
+   "culprits": ""
+  },
+  {
+   "view": "CAMP@431",
+   "frame": 431,
+   "objects": 0,
+   "pct": 0,
+   "culprits": ""
+  },
+  {
+   "view": "CAVE@432",
+   "frame": 432,
+   "objects": 0,
+   "pct": 0,
+   "culprits": ""
+  },
+  {
+   "view": "CAVE@500",
+   "frame": 500,
+   "objects": 0,
+   "pct": 0,
+   "culprits": ""
+  },
+  {
+   "view": "CAVE@642",
+   "frame": 642,
+   "objects": 0,
+   "pct": 0,
+   "culprits": ""
+  },
+  {
+   "view": "CAVE@899",
+   "frame": 899,
+   "objects": 0,
+   "pct": 0,
+   "culprits": ""
+  }
+ ]
+}
