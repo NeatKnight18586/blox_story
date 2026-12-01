@@ -1,0 +1,40 @@
+# PRODUCTION STANDARD: "plays like a studio made it" (owner, 2026-12-01)
+Every episode, every session (chat or Claude Code), story and picture. Read with RULEBOOK.md. If a frame or a line would
+look like a cheap Roblox animation, it fails this doc even when every measured gate passes.
+
+## A. Story (checked in chat before the owner voices the script)
+1. Fair-play mystery: every misleading clue must ALSO be true under the twist. Rewatching must show the ending was set up,
+   never cheated (e.g. "Kevin heard chewing" = Kevin eating marshmallows).
+2. One key clue planted twice, the second time wider (frame 0 small, mid-episode big). Frame 0 holds the clue.
+3. Every setup pays off; every joke lands twice (setup, then a callback that changes meaning).
+4. A cast with jobs: the loved one = stakes; the comic one = relief who becomes proof; a first victim = shows the rule's threat.
+   No character appears without a job. Recurring cast keeps continuity (docs/CONTINUITY.md, earlier episodes' traits).
+5. Three acts + two set pieces (one spectacle moment mid-story, one reveal at the climax). Turn at ~60 % of the runtime.
+6. Humour comes from character and timing (deadpan, understatement, callback), never inserted gags or random memes.
+7. Escalation: each beat is bigger than the last; no joke or image repeats unchanged.
+8. Emotional turn shown as one image (e.g. red eyes turning gold), not explained by narration.
+9. Last line twists the opening rule's wording. Family-safe: taken / lost / scared off / found, never hurt or dead.
+10. Hook ladder (RULEBOOK §4): frame 0 mid-action spectacle, the rule, a strange concrete object, stakes by 10 s.
+
+## B. Picture: characters (checked on every look/acting sheet)
+1. R6 bodies are ONE connected figure: arms, legs and head rotate only around their shoulder/hip/neck pivots. A limb never
+   translates, detaches, floats, gaps from the torso or intersects it in any pose or move. Any visible gap = FAIL.
+2. Movement looks like real Roblox: the classic stiff-limbed R6 walk/run/jump/climb/sit and emotes. Natural held poses with a
+   slight idle sway; a specific action only when the line needs it, never forced acting. Snaps only for shock reactions.
+3. Every crowd member has a different pose; no clones in the same frame.
+4. 60 fps on every frame (no animation on twos).
+5. Faces: classic simple Roblox faces (look v3 set), swapped on the beat.
+
+## C. Picture: camera, world, light
+1. Camera = flight rail (RULEBOOK §5): each place opens with an establish, the move is motivated (follow a moving thing or
+   glide to the next named subject), one direction, no backtracking, never a dead still frame. Cuts on place/time change.
+2. Subjects are staged along the camera path in narration order (flight plan in the picture lock). The camera never hunts.
+3. Every frame has depth: a foreground layer, the subject, a lit background. Blur by shot size; wides stay crisp.
+4. Look v3: no outlines, real textures, natural warm palette, soft shadows + contact shadows, rim light on characters.
+5. Light is a story tool: hook light differs from story light; night = moonlight + practical light (fire, lanterns) on faces.
+6. ONE hero spectacle asset per episode gets hyperreal materials and the only real animation; it must hold a 100 % crop.
+7. No floating props, no z-fighting, no visible seams, no empty frame edges, no labels, no Roblox logo, no UI.
+
+## D. Review gate (every PREVIS / ANIMATIC / FINAL report)
+Before reporting, check the sheet against A–C and list any FAIL by item number (e.g. "B1 FAIL S12: left arm gap").
+A B1 or C7 failure blocks the next stage.

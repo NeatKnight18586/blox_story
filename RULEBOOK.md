@@ -2,6 +2,7 @@
 Where an older doc (now in docs/archive/) conflicts, this list wins. Read this, then only the files your prompt names.
 
 ## 0. Session habits
+- Every episode meets docs/PRODUCTION.md (story + picture standard; R6 limbs never detach). Every stage report runs its §D gate. Keep this line in any RULEBOOK rewrite.
 - One phase per session; report ≤ 20 lines (numbers + PASS/FAIL + 5 weakest items), then STOP.
 - Find code via CODEMAP.md + grep -n; never explore the repo; never read evidence/; look only at contact sheets ≤ 1600 px.
 - Reuse before build (docs/LIBRARY.md); every new reusable piece gets one LIBRARY.md line the same session.
