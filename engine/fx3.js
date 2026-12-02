@@ -14,20 +14,24 @@ const D2R = Math.PI / 180, hash = (i, s) => { const x = Math.sin(i * 127.1 + s *
 const smooth = u => (u = Math.min(1, Math.max(0, u)), u * u * (3 - 2 * u));
 const hdrCol = (c, k) => new T.Color(c).multiplyScalar(k);
 export const FX3_KINDS = ['campfire', 'smoke', 'eyeGlow', 'orb', 'ring'];
-export const CAMPFIRE = {flames: 6, embers: 36, light: {color: [1, .5, .2], i: 2.4, range: 9, up: 1.1}, flameH: 1.35, flameW: .75, hdr: 2.4, emberRise: 4.5, smoke: {n: 9, rise: 6, period: 3.6, size: [.9, 2.6], color: '#6f737a', opacity: .28}};
+export const CAMPFIRE = {flames: 6, embers: 36, light: {color: [1, .4, .12], i: 1.15, range: 8, up: 1}, flameH: 1.35, flameW: .75, hdr: 1.3, emberRise: 4.5, smoke: {n: 9, rise: 6, period: 3.6, size: [.9, 2.6], color: '#6f737a', opacity: .28}};
 
 let flameTex = null, dotTex = null;
-function canvasTex(draw, w = 64, h = 128) { if (typeof document === 'undefined') return null; const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; }
+function canvasTex(draw, w = 64, h = 128, linear = false) { if (typeof document === 'undefined') return null; const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.colorSpace = linear ? T.NoColorSpace : T.SRGBColorSpace; return t; }
 // soft sprite smoke (pure in t): n puffs rising on their own loop, growing and fading; `burst` adds the fire-out puff
 export function smokePuffAt(t, i, seed, S) { const P = S.period * (.8 + .4 * hash(i, seed + 21)), u = ((t + hash(i, seed + 22) * P) % P) / P, a0 = hash(i, seed + 23) * 6.28;
   return {pos: [Math.cos(a0) * .3 + u * 1.2 * Math.sin(seed + i), u * S.rise, Math.sin(a0) * .3 + u * .6 * Math.cos(seed + i)], size: S.size[0] + (S.size[1] - S.size[0]) * u, a: Math.sin(Math.PI * u) * (1 - u * .4)}; }
 function spriteSmoke(g, S, seed, y0) { const ms = Array.from({length: S.n}, () => { const m = new T.Sprite(new T.SpriteMaterial({map: dotTexture(), color: S.color, transparent: true, opacity: 0, depthWrite: false})); m.renderOrder = 4; g.add(m); return m; });
   return (t, k = 1) => ms.forEach((m, i) => { const p = smokePuffAt(t, i, seed, S); m.position.set(p.pos[0], y0 + p.pos[1], p.pos[2]); m.scale.setScalar(p.size); m.material.opacity = S.opacity * p.a * k; m.visible = m.material.opacity > .005; }); }
-const flameTexture = () => flameTex ??= canvasTex((g, w, h) => {   // teardrop: white-yellow core → orange → transparent red edge
+const vnoise = (x, y, s) => { const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy), h = (a, b) => hash(a * 7 + b * 13, s);
+  return (h(xi, yi) * (1 - u) + h(xi + 1, yi) * u) * (1 - v) + (h(xi, yi + 1) * (1 - u) + h(xi + 1, yi + 1) * u) * v; };
+const flameTexture = () => flameTex ??= canvasTex((g, w, h) => {   // E2-A2 fix: teardrop, deep orange edge → orange → yellow-orange body; noise-ragged tongues, NO white / pink core
   const img = g.createImageData(w, h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const u = (x + .5) / w * 2 - 1, v = 1 - (y + .5) / h;   // v 0 bottom → 1 tip
-    const half = .95 * Math.pow(Math.sin(Math.PI * Math.min(1, v * .92 + .04)), .8) * (1 - v * .55), r = Math.abs(u) / Math.max(.02, half), a = r >= 1 ? 0 : Math.pow(1 - r, .9) * smooth(v * 6) * (1 - smooth((v - .7) / .3) * .6);
-    const core = Math.max(0, 1 - r * 1.6) * (1 - v), i = (y * w + x) * 4; img.data[i] = 255; img.data[i + 1] = Math.round(255 * Math.min(1, .45 + .55 * core + .2 * (1 - v))); img.data[i + 2] = Math.round(255 * Math.min(1, .12 + .7 * core)); img.data[i + 3] = Math.round(255 * a); }
-  g.putImageData(img, 0, 0); });
+    const n = .6 * vnoise(x / 6, y / 9, 3) + .4 * vnoise(x / 3, y / 4, 8), half = .95 * Math.pow(Math.sin(Math.PI * Math.min(1, v * .92 + .04)), .8) * (1 - v * .55) * (.8 + .4 * n), r = Math.abs(u) / Math.max(.02, half),
+      a = r >= 1 ? 0 : Math.pow(1 - r, .9) * smooth(v * 6) * (1 - smooth((v - .7) / .3) * .6) * (.7 + .5 * n);
+    const body = Math.max(0, 1 - r * 1.3) * (1 - v * .6), i = (y * w + x) * 4;   // LINEAR texel (colorSpace none): colour never leaves orange → yellow-orange (B stays low)
+    img.data[i] = 255; img.data[i + 1] = Math.round(255 * Math.min(.7, .3 + .4 * body)); img.data[i + 2] = Math.round(255 * Math.min(.12, .03 + .09 * body)); img.data[i + 3] = Math.round(255 * Math.min(1, a)); }
+  g.putImageData(img, 0, 0); }, 64, 128, true);
 const dotTexture = () => dotTex ??= canvasTex((g, w) => { const gr = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.35, 'rgba(255,255,255,.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, w); }, 32, 32);
 
 // Pure: a flame card's shape at t (height / width scale, sway) — seeded per card
@@ -53,11 +57,12 @@ export function createFx3(scene, list = [], {groundY = () => 0} = {}) {
     const g = new T.Group(); g.name = 'fx3:' + (e.id ?? e.kind); g.userData.live = true; const at = e.at ?? [0, 0, 0]; g.position.set(...at); scene.add(g);
     if (e.kind === 'campfire') {
       const s = e.scale ?? 1, seed = e.seed ?? 1, C = CAMPFIRE, cards = [];
-      const fm = new T.MeshBasicMaterial({map: flameTexture(), color: hdrCol('#ff9d45', C.hdr), transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false, side: T.DoubleSide, toneMapped: false});
+      const fm = new T.MeshBasicMaterial({map: flameTexture(), color: hdrCol('#ffffff', C.hdr), transparent: true, depthWrite: false, fog: false, side: T.DoubleSide, toneMapped: false, opacity: .92}); fm.userData.v3 = 'fx';   // v3 'fx' = the world tint / practical patch skips the flame (the night blue tint turned it pink)
+      // normal blending: overlapping cards stay orange (additive stacking went pale pink)
       for (let i = 0; i < C.flames; i++) { const m = new T.Mesh(new T.PlaneGeometry(1, 1).translate(0, .5, 0), fm); const a = i / C.flames * Math.PI * 2, r = i === 0 ? 0 : .18 * s;
         m.position.set(Math.cos(a) * r, .15 * s, Math.sin(a) * r); m.userData.base = [C.flameW * s * (i === 0 ? 1.15 : .8), C.flameH * s * (i === 0 ? 1.25 : .85)]; m.renderOrder = 6; g.add(m); cards.push(m); }
-      const glow = new T.Sprite(new T.SpriteMaterial({map: dotTexture(), color: hdrCol('#ff8a3a', 1.6), transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false}));
-      glow.position.y = .5 * s; glow.scale.setScalar(2.6 * s); glow.renderOrder = 5; g.add(glow);
+      const glow = new T.Sprite(new T.SpriteMaterial({map: dotTexture(), color: hdrCol('#ff5e1a', .62 / (1 + .07 * Math.max(0, s - 1))), transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false}));
+      glow.position.y = .5 * s; glow.scale.setScalar(2.2 * s / (1 + .08 * Math.max(0, s - 1))); glow.renderOrder = 5; g.add(glow);
       const eg = new T.BufferGeometry(), ep = new Float32Array(C.embers * 3), ec = new Float32Array(C.embers * 3); eg.setAttribute('position', new T.BufferAttribute(ep, 3)); eg.setAttribute('color', new T.BufferAttribute(ec, 3));
       const pts = new T.Points(eg, new T.PointsMaterial({map: dotTexture(), size: .07 * s, vertexColors: true, transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false})); pts.frustumCulled = false; g.add(pts);
       const smk = spriteSmoke(g, {...C.smoke, rise: C.smoke.rise * s, size: C.smoke.size.map(v => v * s)}, seed + 3, 1.3 * s), puff = spriteSmoke(g, {n: 10, rise: 3 * s, period: 1.5, size: [.35 * s, 1.5 * s], color: '#a9acb2', opacity: .5}, seed + 7, .4 * s);
@@ -67,7 +72,7 @@ export function createFx3(scene, list = [], {groundY = () => 0} = {}) {
         cards.forEach((m, i) => { const f = flameCardAt(t, i, seed, k), [bw, bh] = m.userData.base; m.scale.set(Math.max(1e-3, bw * f.w), Math.max(1e-3, bh * f.h), 1); m.rotation.z = f.sway; m.visible = k > .02;
           m.rotation.y = Math.atan2(ctx.cam[0] - at[0], ctx.cam[2] - at[2]) + (i - 2) * .35; });
         glow.material.opacity = Math.min(1, k * (.85 + .15 * Math.sin(t * 11 + seed))); glow.visible = k > .02;
-        for (let i = 0; i < C.embers; i++) { const em = emberAt(t, i, seed); ep.set([em.pos[0] * s, .3 * s + em.pos[1] * s, em.pos[2] * s], i * 3); const a = em.a * k; ec.set([1.8 * a, .75 * a, .2 * a], i * 3); }
+        for (let i = 0; i < C.embers; i++) { const em = emberAt(t, i, seed); ep.set([em.pos[0] * s, .3 * s + em.pos[1] * s, em.pos[2] * s], i * 3); const a = em.a * k; ec.set([1.5 * a, .55 * a, .1 * a], i * 3); }
         eg.attributes.position.needsUpdate = eg.attributes.color.needsUpdate = true; pts.visible = k > .02;
         smk(t, (.45 + .55 * k) * (1 + .6 * rain)); puff(t, out.smoke);
       }});

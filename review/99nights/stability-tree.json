@@ -1,0 +1,67 @@
+{
+ "spec": "stories/99nights/fixtures/set-tree.json",
+ "size": "540x960",
+ "nudge": 0.004,
+ "threshold": 40,
+ "limit": 0.3,
+ "views": 8,
+ "worst": {
+  "view": "tree:first",
+  "frame": 0,
+  "pct": 0.089,
+  "raw": 0.266
+ },
+ "failing": [],
+ "errors": [],
+ "result": "PASS",
+ "rows": [
+  {
+   "view": "@camp",
+   "frame": null,
+   "pct": 0.001,
+   "raw": 0.002
+  },
+  {
+   "view": "@tree",
+   "frame": null,
+   "pct": 0.001,
+   "raw": 0.013
+  },
+  {
+   "view": "@cliff",
+   "frame": null,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "@cave",
+   "frame": null,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "@caveInside",
+   "frame": null,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "tree:first",
+   "frame": 0,
+   "pct": 0.089,
+   "raw": 0.266
+  },
+  {
+   "view": "tree:mid",
+   "frame": 0,
+   "pct": 0.016,
+   "raw": 0.158
+  },
+  {
+   "view": "tree:last",
+   "frame": 0,
+   "pct": 0.016,
+   "raw": 0.158
+  }
+ ]
+}

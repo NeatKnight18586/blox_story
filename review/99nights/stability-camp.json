@@ -1,0 +1,103 @@
+{
+ "spec": "stories/99nights/fixtures/set-camp.json",
+ "size": "540x960",
+ "nudge": 0.004,
+ "threshold": 40,
+ "limit": 0.3,
+ "views": 14,
+ "worst": {
+  "view": "camp_est:first",
+  "frame": 0,
+  "pct": 0.014,
+  "raw": 0.225
+ },
+ "failing": [],
+ "errors": [],
+ "result": "PASS",
+ "rows": [
+  {
+   "view": "@camp",
+   "frame": null,
+   "pct": 0.001,
+   "raw": 0.005
+  },
+  {
+   "view": "@tree",
+   "frame": null,
+   "pct": 0,
+   "raw": 0.005
+  },
+  {
+   "view": "@cliff",
+   "frame": null,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "@cave",
+   "frame": null,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "@caveInside",
+   "frame": null,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "camp_est:first",
+   "frame": 0,
+   "pct": 0.014,
+   "raw": 0.225
+  },
+  {
+   "view": "camp_est:mid",
+   "frame": 0,
+   "pct": 0.014,
+   "raw": 0.225
+  },
+  {
+   "view": "camp_est:last",
+   "frame": 0,
+   "pct": 0.014,
+   "raw": 0.225
+  },
+  {
+   "view": "camp_low:first",
+   "frame": 1,
+   "pct": 0.007,
+   "raw": 0.099
+  },
+  {
+   "view": "camp_low:mid",
+   "frame": 1,
+   "pct": 0.007,
+   "raw": 0.099
+  },
+  {
+   "view": "camp_low:last",
+   "frame": 1,
+   "pct": 0.007,
+   "raw": 0.099
+  },
+  {
+   "view": "camp_hi:first",
+   "frame": 2,
+   "pct": 0.001,
+   "raw": 0.039
+  },
+  {
+   "view": "camp_hi:mid",
+   "frame": 2,
+   "pct": 0.001,
+   "raw": 0.039
+  },
+  {
+   "view": "camp_hi:last",
+   "frame": 2,
+   "pct": 0.001,
+   "raw": 0.039
+  }
+ ]
+}

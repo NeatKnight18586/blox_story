@@ -1,0 +1,405 @@
+{
+ "slug": "_99n-wave",
+ "note": "99 Nights sets sheet, night (stories/99nights/make-sets.js)",
+ "fps": 60,
+ "format": 8,
+ "world": "stories/99nights/world.js",
+ "rig": "r6",
+ "faceStyle": "v6",
+ "acting": 6,
+ "labels": false,
+ "lookV3": true,
+ "look4": "v3ForestNight",
+ "cast": {
+  "k0": {
+   "troupe": "LEAD",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -3.6,
+    0,
+    1.6
+   ],
+   "yaw": 113.96,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "smile"
+    ]
+   ]
+  },
+  "k1": {
+   "troupe": "SECOND",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    3.8,
+    0,
+    1.2
+   ],
+   "yaw": -107.53,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "terrified"
+    ]
+   ]
+  },
+  "k2": {
+   "troupe": "LITTLE",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -1.2,
+    0,
+    4.4
+   ],
+   "yaw": 164.74,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "shock"
+    ]
+   ]
+  },
+  "k3": {
+   "troupe": "RIVAL",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    1.8,
+    0,
+    -3.9
+   ],
+   "yaw": -24.78,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "neutral"
+    ]
+   ]
+  },
+  "DEER": {
+   "creature6": "cast/deer.json",
+   "origin": [
+    -12.5,
+    0,
+    0
+   ],
+   "yaw": 90,
+   "clips": [
+    [
+     0,
+     "hunchIdle"
+    ]
+   ],
+   "eyes": [
+    [
+     0,
+     "red"
+    ]
+   ]
+  },
+  "c0": {
+   "troupe": "LEAD",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -260,
+    0,
+    9
+   ],
+   "yaw": 180,
+   "keys": [
+    [
+     0,
+     "cheer"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "smile"
+    ]
+   ]
+  },
+  "c1": {
+   "troupe": "SECOND",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -254.71,
+    0,
+    7.28
+   ],
+   "yaw": -144,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "smile"
+    ]
+   ]
+  },
+  "c2": {
+   "troupe": "LITTLE",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -251.44,
+    0,
+    2.78
+   ],
+   "yaw": -107.99,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "neutral"
+    ]
+   ]
+  },
+  "c3": {
+   "troupe": "RIVAL",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -251.44,
+    0,
+    -2.78
+   ],
+   "yaw": -72.01,
+   "keys": [
+    [
+     0,
+     "cheer"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "smile"
+    ]
+   ]
+  },
+  "c4": {
+   "troupe": "LEAD",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -254.71,
+    0,
+    -7.28
+   ],
+   "yaw": -36,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "deadpan"
+    ]
+   ]
+  },
+  "c5": {
+   "troupe": "SECOND",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -260,
+    0,
+    -9
+   ],
+   "yaw": 0,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "smile"
+    ]
+   ]
+  },
+  "c6": {
+   "troupe": "LITTLE",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -265.29,
+    0,
+    -7.28
+   ],
+   "yaw": 36,
+   "keys": [
+    [
+     0,
+     "cheer"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "smirk"
+    ]
+   ]
+  },
+  "c7": {
+   "troupe": "RIVAL",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -268.56,
+    0,
+    -2.78
+   ],
+   "yaw": 72.01,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "smile"
+    ]
+   ]
+  },
+  "c8": {
+   "troupe": "LEAD",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -268.56,
+    0,
+    2.78
+   ],
+   "yaw": 107.99,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "neutral"
+    ]
+   ]
+  },
+  "c9": {
+   "troupe": "SECOND",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -265.29,
+    0,
+    7.28
+   ],
+   "yaw": 144,
+   "keys": [
+    [
+     0,
+     "cheer"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "smile"
+    ]
+   ]
+  }
+ },
+ "fx3": [],
+ "end": 0.016666666666666666,
+ "worldState": {
+  "wave": [
+   [
+    0,
+    {
+     "t0": -1.2
+    }
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "id": "wave1",
+   "frames": 1,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     340,
+     44,
+     -6
+    ],
+    "target": [
+     334,
+     0,
+     150
+    ],
+    "fov": 74
+   },
+   "to": {
+    "position": [
+     340,
+     44,
+     -6
+    ],
+    "target": [
+     334,
+     0,
+     150
+    ],
+    "fov": 74
+   },
+   "see": []
+  }
+ ]
+}
