@@ -19,9 +19,9 @@ const info = rows.map(r => { const p = picks[r.row]; if (!p) throw Error(`row ${
 const groups = []; for (const x of info) { const g = groups.at(-1); if (g && g.key === x.key) g.items.push(x); else groups.push({key: x.key, items: [x]}); }
 const shots = groups.map((g, gi) => { const first = g.items[0], at0 = first.r.f0 / F, stops = [], arrivals = g.items.map(x => r3(x.r.f0 / F - at0));
   for (const x of g.items) { const {r, p} = x, s0 = r.f0 / F - at0, s1 = r.f1 / F - at0, row = String(r.row);
-    if (p.crane && p.rhymeEnd) {
-      for (const f of p.flight) stops.push({type: 'fixed', t: r3(Math.max(.1, f.at * .74)), row, pose: f.pose});
-      stops.push({type: 'fixed', t: r3(s1 - .1), row, pose: p.rhymeEnd}); continue; }
+    if (p.crane) {
+      const k = p.rhymeEnd ? .74 : 1; for (const f of p.flight) stops.push({type: 'fixed', t: r3(Math.max(.1, f.at * k)), row, pose: f.pose});
+      if (p.rhymeEnd) stops.push({type: 'fixed', t: r3(s1 - .1), row, pose: p.rhymeEnd}); continue; }
     const t0 = Math.max(.1, s0 + .12), t1 = s1 - .05; stops.push({type: 'fixed', t: r3(t0), row, pose: p.pose});
     if (t1 - t0 > .4) stops.push({type: 'fixed', t: r3(t1), row, pose: drift(p.pose, t1 - t0), drift: true}); }
   const b = first.b, last = g.items.at(-1), dur = (last.r.f1 - first.r.f0) / F;

@@ -222,6 +222,8 @@ const setApp = (nm, n0, n1, o) => { const c = CH[nm]; if (!c) return; reblock(n0
   for (const a of CH.DEER.apps) if (a.n0 === 31 && a.n1 === 31) { a.pos = P(VX + 9, VZ + 2.5); a.yaw = yawTo(a.pos, [CAVE_ARC.c[0], 0, CAVE_ARC.c[2] + 12]); a.clips = [[S0(31), 'kneel']]; } }
 // 42 close two-shot (director): the kneeling Deer leans ~6 studs forward, so for row 42 it kneels 9 studs further back (behind the hero from the fire side)
 { const sp = P(CX + 3.4, CZ + 5.0), dp = P(sp[0] + .6, sp[2] + 3.4), o = [dp[0] / Math.hypot(dp[0], dp[2]), dp[2] / Math.hypot(dp[0], dp[2])], p2 = P(dp[0] + o[0] * 9, dp[2] + o[1] * 9); setApp('DEER', 42, 42, {pos: p2, yaw: yawTo(p2, [0, 0, 0])}); }
+// 40 (rhyme close-up): the kneeling Deer turns its face toward the top-down camera so the gold eyes read from above
+{ const sp = P(CX + 3.4, CZ + 5.0), dp = P(sp[0] + .6, sp[2] + 3.4); setApp('DEER', 40, 40, {pos: dp, yaw: yawTo(dp, [1.8, 0, -1.5])}); }
 // 35 a LINE of 4 kids passing logs to the fire, in PROFILE (they face the fire, −z; the camera sits on the +x side), the hero leading nearest the fire
 ['hero', 'e0', 'e1', 'e2'].forEach((nm, i) => setApp(nm, 35, 36, {pos: P(VX - 1.5, VZ + 7.5 + i * 3.8), yaw: 180, keys: [[S0(35), 'carryLog']], faces: [[S0(35), 'determined']]}));
 // 38 dawn: the kids walk out of the trees on the clear path (world.js EDGE_PATH) toward the camera, faces front

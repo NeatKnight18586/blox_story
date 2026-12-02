@@ -2709,6 +2709,17 @@
        0,
        8.4
       ],
+      "yaw": -167.471
+     }
+    ],
+    [
+     87.099,
+     {
+      "origin": [
+       4,
+       0,
+       8.4
+      ],
       "yaw": -154.537
      }
     ],
@@ -2790,6 +2801,10 @@
      "kneel"
     ],
     [
+     87.099,
+     "kneel"
+    ],
+    [
      89.642,
      "kneel"
     ]
@@ -2837,6 +2852,10 @@
     ],
     [
      85.917,
+     "gold"
+    ],
+    [
+     87.099,
      "gold"
     ],
     [
@@ -2915,6 +2934,10 @@
     ],
     [
      85.917,
+     true
+    ],
+    [
+     87.099,
      true
     ],
     [
@@ -3255,7 +3278,7 @@
      0.76,
      0.5
     ],
-    "i": 800,
+    "i": 400,
     "range": 120,
     "up": 0
    },
@@ -3286,7 +3309,7 @@
      0.76,
      0.5
     ],
-    "i": 600,
+    "i": 300,
     "range": 70,
     "up": 0
    },
@@ -4104,7 +4127,7 @@
     "stops": [
      {
       "type": "fixed",
-      "t": 0.111,
+      "t": 0.15,
       "row": "1",
       "pose": {
        "position": [
@@ -4122,7 +4145,7 @@
      },
      {
       "type": "fixed",
-      "t": 1.202,
+      "t": 1.625,
       "row": "1",
       "pose": {
        "position": [
@@ -4140,7 +4163,7 @@
      },
      {
       "type": "fixed",
-      "t": 2.294,
+      "t": 3.1,
       "row": "1",
       "pose": {
        "position": [
@@ -4154,25 +4177,6 @@
         0
        ],
        "lens": 24
-      }
-     },
-     {
-      "type": "fixed",
-      "t": 3.65,
-      "row": "1",
-      "pose": {
-       "position": [
-        1.8,
-        30,
-        -13.7
-       ],
-       "target": [
-        1.8,
-        0,
-        3.6
-       ],
-       "lens": 30,
-       "label": "top-down 60° (rhyme, pulled back so the kneeling Deer head is in frame)"
       }
      },
      {
@@ -4707,17 +4711,17 @@
       "row": "12",
       "pose": {
        "position": [
-        5.709,
-        11,
-        24.445
+        4.543,
+        2.6,
+        27.4
        ],
        "target": [
-        3.782,
-        0.1,
-        16.916
+        5.2,
+        0,
+        21
        ],
-       "lens": 32,
-       "label": "hoofprints lead to the tent 0.5 0 11 32mm"
+       "lens": 24,
+       "label": "tilt 1"
       }
      },
      {
@@ -4726,17 +4730,17 @@
       "row": "12",
       "pose": {
        "position": [
-        5.555,
-        10.129,
-        23.844
+        4.595,
+        2.392,
+        26.889
        ],
        "target": [
-        3.782,
-        0.1,
-        16.916
+        5.2,
+        0,
+        21
        ],
-       "lens": 32,
-       "label": "hoofprints lead to the tent 0.5 0 11 32mm"
+       "lens": 24,
+       "label": "tilt 1"
       },
       "drift": true
      }
@@ -5938,9 +5942,9 @@
       "row": "35",
       "pose": {
        "position": [
-        -251,
-        3.4,
-        4
+        -248.4,
+        3.2,
+        3
        ],
        "target": [
         -264,
@@ -5948,7 +5952,7 @@
         9
        ],
        "lens": 28,
-       "label": "log line ¾ + Deer 9 4 28mm"
+       "label": "log line pulled back 20 % 9 4 28mm"
       }
      },
      {
@@ -5957,9 +5961,9 @@
       "row": "35",
       "pose": {
        "position": [
-        -252.073,
-        3.483,
-        4.413
+        -249.688,
+        3.299,
+        3.495
        ],
        "target": [
         -264,
@@ -5967,7 +5971,7 @@
         9
        ],
        "lens": 28,
-       "label": "log line ¾ + Deer 9 4 28mm"
+       "label": "log line pulled back 20 % 9 4 28mm"
       },
       "drift": true
      }
@@ -6270,16 +6274,16 @@
       "pose": {
        "position": [
         1.8,
-        30,
-        -13.7
+        21.65,
+        -2.5
        ],
        "target": [
         1.8,
         0,
-        3.6
+        10
        ],
        "lens": 30,
-       "label": "top-down 60° (rhyme, pulled back so the kneeling Deer head is in frame)"
+       "label": "top-down 60° closer c"
       }
      },
      {
@@ -6289,16 +6293,16 @@
       "pose": {
        "position": [
         1.8,
-        28.784,
-        -12.999
+        20.772,
+        -1.993
        ],
        "target": [
         1.8,
         0,
-        3.6
+        10
        ],
        "lens": 30,
-       "label": "top-down 60° (rhyme, pulled back so the kneeling Deer head is in frame)"
+       "label": "top-down 60° closer c"
       },
       "drift": true
      }

@@ -119,21 +119,7 @@
      }
     }
    ],
-   "rhymeEnd": {
-    "position": [
-     1.8,
-     30,
-     -13.7
-    ],
-    "target": [
-     1.8,
-     0,
-     3.6
-    ],
-    "lens": 30,
-    "label": "top-down 60\u00b0 (rhyme, pulled back so the kneeling Deer head is in frame)"
-   },
-   "rhymeNote": "row 1 ends on the same pulled-back 60 deg camera as row 40 (E5 rhyme); crane stops retimed x0.74"
+   "note": "approved K1 crane end restored exactly (stops 0.15 / 1.625 / 3.1)"
   },
   "2": {
    "pick": "F",
@@ -551,25 +537,25 @@
   },
   "12": {
    "pick": "X2",
-   "label": "hoofprints lead to the tent 0.5 0 11 32mm",
+   "label": "tilt 1",
    "warnings": [
-    "R3 blob 53 %"
+    "R3 blob 39 %"
    ],
    "t": 27.467,
    "place": "camp",
    "pose": {
     "position": [
-     5.709,
-     11,
-     24.445
+     4.543,
+     2.6,
+     27.4
     ],
     "target": [
-     3.782,
-     0.1,
-     16.916
+     5.2,
+     0,
+     21
     ],
-    "lens": 32,
-    "label": "hoofprints lead to the tent 0.5 0 11 32mm"
+    "lens": 24,
+    "label": "tilt 1"
    },
    "flight": [
     {
@@ -577,21 +563,21 @@
      "at": 27.467,
      "pose": {
       "position": [
-       5.709,
-       11,
-       24.445
+       4.543,
+       2.6,
+       27.4
       ],
       "target": [
-       3.782,
-       0.1,
-       16.916
+       5.2,
+       0,
+       21
       ],
-      "lens": 32,
-      "label": "hoofprints lead to the tent 0.5 0 11 32mm"
+      "lens": 24,
+      "label": "tilt 1"
      }
     }
    ],
-   "note": "high oblique over the camp, the hoofprints lead up to the empty tent, warm rim on the prints"
+   "note": "farm C (hoofprints leading away) tilted: prints in the lower half, tent in the upper third"
   },
   "13": {
    "pick": "X1",
@@ -1514,18 +1500,18 @@
    "note": "A: small fire, Deer behind, no blank wall (local candidate; the farm B drifted to the wall)"
   },
   "35": {
-   "pick": "X8",
-   "label": "log line \u00be + Deer 9 4 28mm",
+   "pick": "X2",
+   "label": "log line pulled back 20 % 9 4 28mm",
    "warnings": [
-    "R3 blob 26 %"
+    "R3 blob 29 %"
    ],
    "t": 74.983,
    "place": "cave",
    "pose": {
     "position": [
-     -251,
-     3.4,
-     4
+     -248.4,
+     3.2,
+     3
     ],
     "target": [
      -264,
@@ -1533,7 +1519,7 @@
      9
     ],
     "lens": 28,
-    "label": "log line \u00be + Deer 9 4 28mm"
+    "label": "log line pulled back 20 % 9 4 28mm"
    },
    "flight": [
     {
@@ -1541,9 +1527,9 @@
      "at": 74.983,
      "pose": {
       "position": [
-       -251,
-       3.4,
-       4
+       -248.4,
+       3.2,
+       3
       ],
       "target": [
        -264,
@@ -1551,12 +1537,12 @@
        9
       ],
       "lens": 28,
-      "label": "log line \u00be + Deer 9 4 28mm"
+      "label": "log line pulled back 20 % 9 4 28mm"
      }
     }
    ],
    "unlit": true,
-   "note": "Deer unlit (eyes only) behind the kid line; kids hold logs (world.js held)"
+   "note": "pulled back 20 %: hero fully in frame at the front of the log line, Deer silhouette behind"
   },
   "36": {
    "pick": "B",
@@ -1727,27 +1713,27 @@
    ]
   },
   "40": {
-   "pick": "F",
-   "label": "top-down 60\u00b0 (rhyme, pulled back so the kneeling Deer head is in frame)",
+   "pick": "F3",
+   "label": "top-down 60\u00b0 closer c",
    "warnings": [
-    "R3 blob 67 %",
-    "lum 0.20"
+    "R3 blob 39 %",
+    "lum 0.21"
    ],
    "t": 86.617,
    "place": "camp",
    "pose": {
     "position": [
      1.8,
-     30,
-     -13.7
+     21.65,
+     -2.5
     ],
     "target": [
      1.8,
      0,
-     3.6
+     10
     ],
     "lens": 30,
-    "label": "top-down 60\u00b0 (rhyme, pulled back so the kneeling Deer head is in frame)"
+    "label": "top-down 60\u00b0 closer c"
    },
    "flight": [
     {
@@ -1756,21 +1742,21 @@
      "pose": {
       "position": [
        1.8,
-       30,
-       -13.7
+       21.65,
+       -2.5
       ],
       "target": [
        1.8,
        0,
-       3.6
+       10
       ],
       "lens": 30,
-      "label": "top-down 60\u00b0 (rhyme, pulled back so the kneeling Deer head is in frame)"
+      "label": "top-down 60\u00b0 closer c"
      }
     }
    ],
    "cut": true,
-   "note": "own shot: hard cuts either side, no blur on the rhyme stop; pulled-back 60 deg camera shared with row 1 end"
+   "note": "own shot, no blur; same 60 deg angle / direction as the old rhyme camera but closer; the kneeling Deer faces the camera"
   },
   "41": {
    "pick": "F",
