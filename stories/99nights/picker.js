@@ -74,8 +74,8 @@ const REDO = (() => { const t1 = TENTS[1], bag = [t1.x + Math.sin(t1.yaw * D2R) 
     9: {subject: 'lulu', custom: X(...[0, 16, -16].map(r => { const dir = [toF[0] * Math.cos(r * D2R) + toF[2] * Math.sin(r * D2R), 0, -toF[0] * Math.sin(r * D2R) + toF[2] * Math.cos(r * D2R)];
       return {position: [bag[0] + dir[0] * 6.5, 2.6, bag[2] + dir[2] * 6.5], target: mix([bag[0], 2.4, bag[2]], owl, .32), lens: 28, label: `Lulu + owl ${r}°`}; }))},
     11: {subject: 'eyes:DEER', unlit: true, custom: X(...[[5, 0, 35], [5, 3, 35], [5, -3, 35], [7, 1.8, 32], [7, -4.5, 32], [4, -1.8, 38], [9, 6, 30], [9, -6, 30]].map(([d, sd, lens]) => { const c = side([t0.x - out0[0] * d, 3.0, t0.z - out0[2] * d], out0, sd); return {position: c, target: deer11, lens, label: `eyes in the trees ${d}`}; }))},
-    12: {subject: 'anchor:hoof', custom: X(...[[.47, 0, 1.8, 26], [.47, 1.5, 1.8, 26], [.47, -1.5, 2.2, 26], [.52, 0, 1.6, 24], [.52, 1.2, 2, 28], [.42, 0, 2, 26], [.5, -1, 1.5, 24], [.55, 0, 2.4, 26]].map(([a, sd, h, lens]) => { const f0 = [t0.x * .72, t0.z * .72 + 1], e0 = [t0.x + 6, t0.z + 24], L = Math.hypot(e0[0] - f0[0], e0[1] - f0[1]), u = [(e0[0] - f0[0]) / L, (e0[1] - f0[1]) / L], P = k => [f0[0] + (e0[0] - f0[0]) * k, f0[1] + (e0[1] - f0[1]) * k];
-      return {position: [P(a)[0] + u[1] * sd, h, P(a)[1] - u[0] * sd], target: [P(.27)[0], .1, P(.27)[1]], lens, label: `hoofprints lead to the tent ${a} ${sd} ${lens}mm`}; }))},
+    12: {subject: 'anchor:hoof', maxR: 34, custom: X(...[[.58, 0, 4.5, 30], [.58, 1.5, 4.5, 30], [.58, -1.5, 4, 30], [.62, 0, 5, 32], [.55, 0, 3.6, 28], [.66, 0, 5.5, 34], [.6, 2.5, 4.2, 30], [.6, -2.5, 4.2, 30]].map(([a, sd, h, lens]) => { const f0 = [t0.x * .72, t0.z * .72 + 1], e0 = [t0.x + 6, t0.z + 24], L = Math.hypot(e0[0] - f0[0], e0[1] - f0[1]), u = [(e0[0] - f0[0]) / L, (e0[1] - f0[1]) / L], P = k => [f0[0] + (e0[0] - f0[0]) * k, f0[1] + (e0[1] - f0[1]) * k];
+      return {position: [P(a)[0] + u[1] * sd, h, P(a)[1] - u[0] * sd], target: [P(.22)[0], .1, P(.22)[1]], lens, label: `hoofprints lead to the tent ${a} ${sd} ${h} ${lens}mm`}; }))},
     13: {subject: 'kevin', custom: X(...[[6, 0], [7.5, 20], [7.5, -20]].map(([d, rot]) => ({aimOf: 'kevin', at: 'eyes', d, h: 2.8, rot, lens: 30, label: `Kevin asleep ${rot}°`})))},
     14: {sameAs: 13},
     15: {subject: 'anchor:tents3', custom: X(...[[4, 5.2, 24], [6, 6.5, 22], [2.5, 4.2, 26]].map(([back, h, lens]) => ({position: [-u15[0] * back, h, -u15[2] * back], target: [mid15[0], 2.2, mid15[2]], lens, label: `three tents ${lens}mm`})))},
@@ -90,13 +90,13 @@ const REDO = (() => { const t1 = TENTS[1], bag = [t1.x + Math.sin(t1.yaw * D2R) 
       custom: X(...[[9, 0, 18, 34], [10, 0, 19.5, 34], [11, 0, 21, 34], [10, 0, 18, 30], [12, 0, 19, 30], [9, 2.5, 18, 34], [9, -2.5, 18, 34], [11, 0, 18, 36]].map(([d, sd, y, lens]) => ({position: [-257 + sd, y, -7.1 + d], target: [-257, 17.6, -7.1], lens, look: 'v3RobloxEyes', label: `medium CU antlers ${d} ${sd} ${y} ${lens}mm`})))},
     38: {subject: 'hero', group: ['hero', 'e0', 'e1', 'e2', 'e3', 'e4'], custom: X(...[[23, 0, 3.4, 30], [25, 1.5, 3.8, 34], [21, -1.5, 3.2, 28]].map(([k, sd, h, lens]) => { const c = along(k), tg = along(9);
       return {position: [c[0] + pd[1] * sd, h, c[1] - pd[0] * sd], target: [tg[0], 3.4, tg[1]], lens, label: `path toward camera ${lens}mm`}; }))},
-    40: {lights: [{at: [3.6, 13, 5], i: 22, range: 16, color: [1, .76, .5]}, {at: [4, 14.5, 9], i: 12, range: 14, color: [1, .76, .5]}]},
+    40: {lights: [{at: [1.8, 6, 3], i: 16, range: 9, color: [1, .76, .5]}, {at: [4, 2, 8], i: 10, range: 7, color: [1, .76, .5]}]},
     42: {react: {kid: 'hero', head: .24, headroom: .1, kidX: .12, deerX: -.08}, lights: [{at: [.2, 5.2, 1.6], i: 1.3, range: 10, color: [1, .76, .5]}]}}; })();
 // R4 (insert read): the world object behind each insert anchor (picker masks it), and the small practical lights that make the failing inserts read (owner: rows 12, 13, 14b, 33, 41)
 AN.board.whole = 'bottom-ok';   // row 13: the board fully in frame ("NIGHT 30" readable)
 const OBJ = {board: ['tallyBoard', 3], axeCamp: ['axe', 2.5], axeCave: ['axe', 5], hoof: ['hoofprints', 30], tent0: ['tent', 2.5], tents3: ['tent', 9], trunk: ['flyerTree', 4], marshmallow: ['marshmallowStick', 4], sleepingBag: ['sleepingBag', 2.5]};
 for (const [k, [obj, objR]] of Object.entries(OBJ)) Object.assign(AN[k], {obj, objR});
-const WARM = [1, .8, .55], LIGHTS = {12: [{at: [AN.hoof.p[0], 2.4, AN.hoof.p[2]], i: 2.4, range: 6, color: WARM}], 13: [{at: [5.36, 5.6, -11.4], i: 2.4, range: 4.5, color: WARM}],
+const WARM = [1, .8, .55], LIGHTS = {12: [{at: [AN.hoof.p[0], 2.4, AN.hoof.p[2]], i: 3.6, range: 12, color: WARM}], 13: [{at: [5.36, 5.6, -11.4], i: 2.4, range: 4.5, color: WARM}],
   14: [{at: [-8.6, 1.8, 3.2], i: 2.6, range: 4, color: WARM}], 33: [{at: [VX + 3.9, 1.8, VZ - 7.3], i: 2.6, range: 4, color: WARM}], 41: [{at: [5.3, 2.8, 5.8], i: 2.2, range: 3.5, color: WARM}],
   21: [{at: [-9.2, 1.0, 1.4], i: 3.2, range: 4.5, color: [.7, .82, 1]}]};   // 21: the cool rim behind the hooves (camera on the +x side)
 const ACT = {campfire: AN.campfire.p, tentfire0: AN.tentfire0.p, glowFar: GLOW_FAR, bonfire: AN.bonfire.p, axeCave: AN.axeCave.p, glowCampDir: [-30, 3, -60]};
