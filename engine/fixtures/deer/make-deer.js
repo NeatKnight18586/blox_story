@@ -18,7 +18,7 @@ const data = JSON.parse(readFileSync('cast/deer.json', 'utf8')), L = C.creatureL
 const jointWorld = (track, t, joint, local, origin, yaw = 0) => { const s = C.sampleCreature(track, t, L, reg, {seed: 5, variant: 0}).sample, f = C.creatureFk(s, L), j = f[joint];
   const p = j.p.map((v, i) => v + j.R[i][0] * local[0] + j.R[i][1] * local[1] + j.R[i][2] * local[2]), c = Math.cos(yaw * D2R), sn = Math.sin(yaw * D2R);
   return [origin[0] + p[0] * c + p[2] * sn, origin[1] + p[1], origin[2] - p[0] * sn + p[2] * c]; };
-const EYE = [0, data.eyes.at[0][1], data.eyes.at[0][2]];   // between the eyes, head frame
+const EYE = [0, .92, .914];   // the face point (between the sockets, E2-A1g eye line; fixed so staging stays locked)
 const cam = (pos, tgt, fov) => ({position: pos.map(r2), target: tgt.map(r2), fov});
 const shot = (id, t0, c, extra = {}) => ({id, at: t0, move: 'push', size: extra.size ?? 'wide', from: c, to: c, see: extra.see ?? ['DEER'], ...extra});
 const base = {fps: FPS, format: 8, world: 'parts/city/world.js', location: 'city', rig: 'r6', faceStyle: 'v6', acting: 6, labels: false, lookV3: true};
@@ -46,8 +46,8 @@ function bodyMid() { const s = C.sampleCreature([[0, 'hunchIdle']], 0, L, reg, {
   const CB = [LP[0] + 3.0, LP[1] + KID, LP[2] + 2.4];
   // E2-A1g (b): the skull fills the frame — a low lens under the lowered face (the fire below lights it), 40° lens
   const face = (dir, dist) => { const n = Math.hypot(...dir), F = [0, EYE[1] - .2, EYE[2] + .9]; return [jointWorld([[0, 'headLower']], 3, 'head', F.map((v, i) => v + dir[i] / n * dist), DB, YD), jointWorld([[0, 'headLower']], 3, 'head', F, DB, YD)]; };
-  const FB = [0, EYE[1] - .35, EYE[2] + .6], tB = jointWorld([[0, 'stillWatch']], 1, 'head', FB, DB, YD), pB = jointWorld([[0, 'stillWatch']], 1, 'head', [FB[0], FB[1] + 1.1, FB[2] + 5.2], DB, YD);   // on the face's own axis, a little below: it looks DOWN into the lens, firelit from below
-  shots.push(shot('N_skull', tH, cam(pB, tB, 40), {see: ['DEER'], size: 'ecu'})); frames.push(['(b) skull ECU', Math.round((tH + 2.7) * FPS)]); t += 3.0;
+  const FB = [0, EYE[1] - .35, EYE[2] + .6], tB = jointWorld([[0, 'stillWatch']], 1, 'head', FB, DB, YD), pB = jointWorld([[0, 'stillWatch']], 1, 'head', [FB[0], FB[1] + 1.3, FB[2] + 9.6], DB, YD);   // on the face's own axis, a little below: it looks DOWN into the lens, firelit from below
+  shots.push(shot('N_skull', tH, cam(pB, tB, 24), {see: ['DEER'], size: 'ecu'})); frames.push(['(b) skull ECU', Math.round((tH + 2.7) * FPS)]); t += 3.0;
   // (d) gold eyes, head tilted, carrying Lulu (cradle on the right forearm), ¾ front
   // E2-A1g (d): centred two-shot — the Deer 6 studs west of the fire facing it (Lulu on the forearm, firelit), the lens square-on, 40° lens
   const tC = t + 1.6, DC = at(FX - 6.5, FZ - 1.5); marks.push([tC - 1.4, {origin: DC, yaw: YD}]); track.push([tC - 1.4, 'carry']);

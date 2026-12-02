@@ -321,7 +321,7 @@ export function buildCreature6(data, {name = data.name ?? 'creature', tex = {}, 
 }
 // E2-A1b creature rim: a fresnel edge from above (moon) + an edge / wrap from the nearest fire (the bone skull, `bone` k, catches the fire)
 // E2-A1g `boneWhite` [r, g, b] (opt-in per material): at night the moonlight's blue cast is neutralised (desaturated) and a soft warm rim +
-// lift is added, so the skull stays bone-white and the brightest thing in frame
+// lift (× the vertex colour, so cracks / sockets stay dark) is added, so the skull stays bone-white and the brightest thing in frame
 function addRim(m, U, bone = 0, warm = null) {
   if (m.isMeshBasicMaterial) return; const prev = m.onBeforeCompile, key0 = m.customProgramCacheKey?.bind(m), B = {value: bone}, Wm = {value: new T.Color(...(warm ?? [0, 0, 0]))};
   m.onBeforeCompile = function (sh, r) { prev?.call(this, sh, r); Object.assign(sh.uniforms, U, {uCBone: B, uCWarm: Wm});
@@ -330,7 +330,11 @@ function addRim(m, U, bone = 0, warm = null) {
   vec3 nW = normalize((vec4(nC, 0.0) * viewMatrix).xyz), wP = cameraPosition + transpose(mat3(viewMatrix)) * (-vViewPosition), toF = uCFirePos - wP; float dF = length(toF);
   float fF = max(dot(nW, toF / max(dF, 1e-3)), 0.0) / (1.0 + dF * dF * 0.012);
   gl_FragColor.rgb += uCRimMoon * frC * (0.35 + 0.65 * smoothstep(-0.3, 0.6, nW.y)) + uCRimFire * fF * (frC * 1.6 + uCBone);${warm ? `
-  float lC = dot(gl_FragColor.rgb, vec3(0.3, 0.59, 0.11)); gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(lC), uCNight * 0.85) + uCWarm * uCNight * (0.55 + 1.6 * frC);` : ''} }
+  float lC = dot(gl_FragColor.rgb, vec3(0.3, 0.59, 0.11)); vec3 aC = vec3(1.0);
+#ifdef USE_COLOR
+  aC = vColor.rgb;
+#endif
+  gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(lC), uCNight * 0.85) + uCWarm * uCNight * (0.55 + 1.6 * frC) * aC * 1.4;` : ''} }
 #include <dithering_fragment>`); };
   m.customProgramCacheKey = () => (key0?.() ?? '') + '|crim' + bone + (warm ? '|bw' : '');
 }

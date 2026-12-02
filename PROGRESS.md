@@ -219,3 +219,7 @@ stalkWalk / headLower / reachDown (new). At night the skull's `boneWhite` lift c
 tips (rise 21.1), span 11.7, 57k tris. headLower now bottoms out at eye height 6.7 (64° spine bend). Gates: guardrail rail f300 / acting3 f117
 pixel-identical before/after on this machine (0ed583be / de899bca md5); v2:joints PASS (R6 line identical; Deer pen 0.077, carry seat 0.03);
 npm test, v2:test 394/394. Sheet review/99nights/deer-sheet.png. Open: the muzzle still reads a little soft/"cute" in the (b) close-up.
+E2-A1h skull-only fix (body / fur / rack / stance / clips locked; cast/clips/deer.json unchanged): hard-bone skull — boxy planes (superellipse 3–4),
+sharp socket rims, brow, cheekbones and zygomatic arches, dark grooves (loft bumps `ao`), muzzle ~60 % of the cranium width with a squared tip and
+two front nostril holes, 30 cracks + brown staining; small red points deep in the sockets (size .065), gold halos ~half; the night `boneWhite`
+lift now scales with the vertex colour so recesses stay dark. Re-rendered (b), (d), day front / ¾. Guardrail identical; v2:joints PASS; tests green.

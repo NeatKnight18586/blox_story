@@ -108,20 +108,23 @@ FUR('neck', 'furA', [0, .3, -.05], [1.2, 1.0, 1.15], {n: 140, cover: 140, len: [
 // ---- the SKULL (`mesh: 'loft'`, head frame: +z snout, +y up; studs): a bleached deer skull — cranium + occipital crest,
 // brow ridges over deep EMPTY black sockets (a red glow point deep in each), cheekbones, a long tapered snout with a nasal ridge, a
 // closed jaw seam (no opening, no teeth), nostril notches; slight asymmetry, fine cracks, AO into the sockets and cracks
-const SOCK = [-1, 1].map(sx => ({at: [r3(sx * .82), .94, 1.04], dir: r4([sx * .42, .14, .9].map((v, i, a) => v / Math.hypot(...a))), r: .38, depth: .6, ao: 1, rim: .07}));   // big round sockets, turned ~25° to the FRONT
-// E2-A1g-fix: a BLUNT deer skull (not a beak): wide cranium, heavy brow, the sockets on the face, a short snout (~1.3× the cranium
-// height) ending in a WIDE square-rounded muzzle, a dark nasal opening on top; closed (no jaw opening, no teeth)
-parts.push({joint: 'head', mesh: 'loft', material: 'skull', spine: [[0, .62, -.9], [0, .68, .4], [0, .44, 1.6], [0, .18, 3.3]], segs: [96, 72], asym: 1.02,
-  sections: [{t: 0, w: .6, h: .5}, {t: .06, w: 1.7, h: 1.5, sq: 2.2}, {t: .16, w: 2.15, h: 1.75, sq: 2.4}, {t: .28, w: 2.3, h: 1.75, sq: 2.6}, {t: .43, w: 2.26, h: 1.62, sq: 2.8},
-    {t: .47, w: 1.5, h: 1.2, oy: -.04, sq: 2.8}, {t: .53, w: 1.06, h: 1.0, oy: -.08, sq: 2.8}, {t: .7, w: 1.04, h: .94, oy: -.08, sq: 3}, {t: .86, w: 1.04, h: .86, oy: -.07, sq: 3}, {t: .94, w: 1.0, h: .78, oy: -.06, sq: 2.8}, {t: .98, w: .86, h: .62, oy: -.07, sq: 2.4}, {t: 1, w: .4, h: .3, oy: -.08}],   // a wide, rounded (closed) muzzle
-  bumps: [{t: .425, th: 58, wt: .03, wth: 26, amp: .16, mirror: true, asym: .9}, {t: .43, th: 90, wt: .05, wth: 14, amp: -.05}, {t: .54, th: -12, wt: .06, wth: 22, amp: .1, mirror: true},
-    {t: .07, th: 90, wt: .04, wth: 30, amp: .09}, {t: .22, th: -90, wt: .1, wth: 40, amp: -.14}, {t: .3, th: 5, wt: .06, wth: 26, amp: -.07, mirror: true},
-    {t: .72, th: 90, wt: .18, wth: 10, amp: .04}, {t: .75, th: -42, wt: .2, wth: 5, amp: -.035, mirror: true}],
-  dents: SOCK.concat([{at: [0, .64, 2.95], dir: [0, .96, .28], r: .26, depth: .14, ao: 1}]),   // the nasal opening, on top of the muzzle
-  noise: {amp: .03, freq: 2.2, seed: 5}, cracks: {n: 12, seed: 13, depth: .028, width: .005, len: .03, steps: 9, ao: .7, t0: .04, t1: .9}, grain: .06,
-  mottle: {amp: .22, freq: 1.4, color: '#C2B69C'}, aoColor: '#050403', aoK: .97});
+const SOCK = [-1, 1].map(sx => ({at: [r3(sx * .84), 1.02, 1.04], dir: r4([sx * .42, .14, .9].map((v, i, a) => v / Math.hypot(...a))), r: .42, depth: .8, ao: 1, rim: .12}));   // deep sockets turned ~25° to the FRONT, sharp rims
+// E2-A1h HARD BONE skull: boxy flat planes (superellipse 3–4), sharp socket rims / brow / cheekbones / zygomatic arches (narrow ridges), dark
+// grooves (bump `ao`), a squared muzzle ~60 % of the cranium width with TWO dark nostril holes at the front; cracks, brown staining; closed, no teeth
+parts.push({joint: 'head', mesh: 'loft', material: 'skull', spine: [[0, .62, -.9], [0, .68, .4], [0, .44, 1.6], [0, .2, 3.3]], segs: [128, 96], asym: 1.02,
+  sections: [{t: 0, w: .7, h: .55, sq: 3}, {t: .06, w: 1.75, h: 1.5, sq: 3}, {t: .16, w: 2.18, h: 1.75, sq: 3.2}, {t: .28, w: 2.3, h: 1.75, sq: 3.4}, {t: .43, w: 2.26, h: 1.62, sq: 3.6},
+    {t: .47, w: 1.6, h: 1.22, oy: -.05, sq: 3.6}, {t: .53, w: 1.38, h: 1.04, oy: -.08, sq: 3.8}, {t: .7, w: 1.34, h: .94, oy: -.08, sq: 4}, {t: .86, w: 1.3, h: .86, oy: -.07, sq: 4.2},
+    {t: .95, w: 1.26, h: .8, oy: -.07, sq: 4.4}, {t: .99, w: 1.16, h: .72, oy: -.07, sq: 4}, {t: 1, w: .9, h: .52, oy: -.07, sq: 3.4}],   // a SQUARED muzzle tip
+  bumps: [{t: .425, th: 56, wt: .022, wth: 20, amp: .18, mirror: true, asym: .9}, {t: .44, th: 90, wt: .04, wth: 12, amp: -.07, ao: .7},   // brow ridge (sharp) + the groove between
+    {t: .52, th: -8, wt: .025, wth: 10, amp: .17, mirror: true}, {t: .4, th: -4, wt: .09, wth: 7, amp: .1, mirror: true},   // cheekbone points + zygomatic arches
+    {t: .33, th: 10, wt: .05, wth: 22, amp: -.12, mirror: true, ao: .75}, {t: .22, th: -90, wt: .1, wth: 40, amp: -.14, ao: .5}, {t: .07, th: 90, wt: .025, wth: 22, amp: .1},   // temporal hollows, under the cranium, occipital crest
+    {t: .7, th: 90, wt: .2, wth: 6, amp: .05}, {t: .72, th: 70, wt: .2, wth: 5, amp: -.04, mirror: true, ao: .5}, {t: .75, th: -40, wt: .22, wth: 4, amp: -.05, mirror: true, ao: .8},   // nasal ridge + flanking grooves, the closed jaw seam
+    {t: .62, th: 25, wt: .05, wth: 14, amp: -.06, mirror: true, ao: .6}],   // the maxillary pits
+  dents: SOCK.concat([-1, 1].map(sx => ({at: [r3(sx * .24), .16, 3.32], dir: [r3(sx * .15), 0, 1], r: .15, depth: .3, ao: 1}))),   // TWO nostril holes at the front
+  noise: {amp: .045, freq: 3.4, seed: 5}, cracks: {n: 30, seed: 13, depth: .045, width: .006, len: .032, steps: 11, ao: .95, t0: .03, t1: .97}, grain: .1,
+  mottle: {amp: .75, freq: 2.0, color: '#8C7556'}, aoColor: '#000000', aoK: 1});
 for (const sx of [-1, 1]) LOFT('head', 'skull', [[sx * .56, 1.25, .22], [sx * .64, 1.55, .22], [sx * .7, 1.78, .22]], [{t: 0, w: .52, h: .52}, {t: .7, w: .42, h: .42}, {t: 1, w: .46, h: .46}], {segs: [8, 14], noise: {amp: .02, freq: 6, seed: 7 + sx}});   // pedicles
-const EYE_AT = SOCK.map(k => k.at.map((v, i) => r3(v - k.dir[i] * .14)));   // the glow points, deep in the empty sockets
+const EYE_AT = SOCK.map(k => k.at.map((v, i) => r3(v - k.dir[i] * .46)));   // small red points DEEP in the black sockets   // the glow points, deep in the empty sockets
 
 // ---- antlers (antler frame = head frame, at the pedicles): a large classic branching rack, organic loft tines, brown-bone fading to
 // pale tips, span 12, hanging moss + lichen (our signature)
@@ -165,7 +168,7 @@ const data = {
     legskin: {kind: 'organic', pattern: 'bark', color: '#16120F', roughness: .9, bone: 0, repeat: [1, 3], bump: 1.0},
     bark: {kind: 'organic', pattern: 'bark', color: '#231B15', roughness: .9, bone: 0, repeat: [2, 2], bump: 1.4},
     rib: {kind: 'organic', pattern: 'bone', color: '#C9BDA6', roughness: .85, bone: .25, repeat: [1, 1], bump: .8},
-    skull: {kind: 'organic', pattern: 'bone', color: '#DDD5C4', roughness: .92, bone: .32, boneWhite: [.34, .29, .22], cc0: ['plaster', 'city_plaster'], repeat: [2, 3], bump: 1.4},
+    skull: {kind: 'organic', pattern: 'bone', color: '#DDD5C4', roughness: .95, bone: .32, boneWhite: [.26, .22, .17], cc0: ['plaster', 'city_plaster'], repeat: [3, 4], bump: 2.4},
     antler: {kind: 'organic', pattern: 'bark', color: '#8A7358', roughness: .82, bone: .2, repeat: [1, 1], bump: 1.0},
     furA: {kind: 'card', color: '#161210', strands: 'fur', alphaTest: .45},
     furB: {kind: 'card', color: '#221B15', strands: 'fur', alphaTest: .45},
@@ -174,8 +177,8 @@ const data = {
     hoof: {kind: 'std', color: '#0B0908', roughness: .6},
     moss: {kind: 'std', color: '#3E5A22', roughness: 1}},
   parts,
-  eyes: {joint: 'head', at: EYE_AT, size: .12, halo: 3.4, haloK: .9, transition: 2.0,
-    states: {red: {color: '#FF2A1F', hdr: 7.0, scale: 1.0}, gold: {color: '#FFC23A', hdr: 3.0, scale: 1.7}}},
+  eyes: {joint: 'head', at: EYE_AT, size: .065, halo: 3.2, haloK: .75, transition: 2.0,
+    states: {red: {color: '#FF2A1F', hdr: 7.0, scale: 1.0}, gold: {color: '#FFC23A', hdr: 3.0, scale: 1.4}}},
   carries: {
     cradle: {joint: 'rightElbow', offset: [0, -2.3, .1], nudge: [0, 0, 0], yaw: -90, deerClip: 'carry', kidClip: 'cradled', note: 'Lulu sits on the long right forearm, held across the chest; dropped onto it by carrySolve (never floats, never cuts in)'}}};
 
@@ -209,7 +212,7 @@ const world = (s, joint, local) => { const f = C.creatureFk(s, L)[joint]; return
 const pts = (s, joint, list) => list.map(q => world(s, joint, q));
 const antTips = parts.filter(p => p.joint === 'antlers' && p.material === 'antler').map(p => p.spine.at(-1));   // loft tine ends
 const topY = s => Math.max(...pts(s, 'antlers', antTips).map(p => p[1]), ...pts(s, 'head', [[0, 1.5, .3]]).map(p => p[1]));
-const eyeMid = s => pts(s, 'head', [[0, EYE_AT[0][1], EYE_AT[0][2]]])[0];
+const eyeMid = s => pts(s, 'head', [[0, .92, .914]])[0];   // the E2-A1g eye line (fixed: clips + stance are locked)
 const footZ = s => (world(s, 'leftHock', [0, -leg.cannon, 0])[2] + world(s, 'rightHock', [0, -leg.cannon, 0])[2]) / 2;
 
 // solve headLower: neck + head + lean + legs (crouch) so the eye line sits at 3.2, the skull pitched ~12° down, feet not sliding

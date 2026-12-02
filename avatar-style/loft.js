@@ -4,7 +4,8 @@
 //   sections  [{t, w, h, ox, oy, sq, rot}]  t ∈ 0..1 along the spine; full width / height; offset in the section plane; superellipse
 //             exponent `sq` (2 = ellipse, > 2 boxier); smoothly interpolated (monotone cubic in t)
 //   segs      [along, around]; `caps` true closes both ends (poles); `asym` x-scale of the +x side (slight asymmetry)
-//   bumps     [{t, th°, wt, wth°, amp, side}] gaussian ridges in (t, θ) (θ 0 = +x, 90 = +y); `side` ±1 mirrors to the other side when 0
+//   bumps     [{t, th°, wt, wth°, amp, mirror, asym, ao}] gaussian ridges in (t, θ) (θ 0 = +x, 90 = +y); `mirror` adds the other side;
+//             `ao` darkens the bump's footprint (a groove / recess)
 //   dents     [{at [x,y,z], dir [x,y,z], r, depth, ao, rim}] smooth spherical cavities pushed along −dir (sockets); `ao` darkens them;
 //             `rim` raises a ring at the cavity's edge (an orbital rim)
 //   noise     {amp, freq, seed} 3D value noise along the normal (weathering); cracks {n, seed, depth, width, len, ao} random walks in (t, θ)
@@ -57,11 +58,11 @@ export function loftGeometry(p) {
     const o = F.pos[j], X = F.bin[j], Y = F.nor[j], row = [];
     for (let i = 0; i <= NR; i++) { const th = i / NR * Math.PI * 2, c = Math.cos(th), s = Math.sin(th), e = 2 / sq;
       let x = w * Math.sign(c) * Math.pow(Math.abs(c), e), y = h * Math.sign(s) * Math.pow(Math.abs(s), e); if (x > 0) x *= asym;
-      let rad = 1; for (const b of p.bumps ?? []) for (const sd of (b.mirror ? [1, -1] : [1])) { const bth = (sd > 0 ? b.th : 180 - b.th) * Math.PI / 180, dth = Math.atan2(Math.sin(th - bth), Math.cos(th - bth));
-        rad += b.amp * (sd > 0 || !b.asym ? 1 : b.asym) * Math.exp(-(((t - b.t) / b.wt) ** 2) - ((dth / (b.wth * Math.PI / 180)) ** 2)) / Math.max(.05, Math.hypot(w, h)); }
+      let rad = 1, aoB = 0; for (const b of p.bumps ?? []) for (const sd of (b.mirror ? [1, -1] : [1])) { const bth = (sd > 0 ? b.th : 180 - b.th) * Math.PI / 180, dth = Math.atan2(Math.sin(th - bth), Math.cos(th - bth));
+        const gk = Math.exp(-(((t - b.t) / b.wt) ** 2) - ((dth / (b.wth * Math.PI / 180)) ** 2)); rad += b.amp * (sd > 0 || !b.asym ? 1 : b.asym) * gk / Math.max(.05, Math.hypot(w, h)); if (b.ao) aoB = Math.max(aoB, b.ao * gk); }
       x *= rad; y *= rad; const cr = Math.cos(rt), sr = Math.sin(rt), xr = x * cr - y * sr + ox, yr = x * sr + y * cr + oy;
       const v = o.clone().addScaledVector(X, xr).addScaledVector(Y, yr), radial = X.clone().multiplyScalar(xr - ox).addScaledVector(Y, yr - oy).normalize();
-      let ao = 0;
+      let ao = aoB;
       if (nz) v.addScaledVector(radial, nz.amp * fbm(v.x * nz.freq, v.y * nz.freq, v.z * nz.freq, nz.seed ?? 3) * sm(0, .04, t) * sm(1, .96, t));
       const ck = p.cracks ? crackAt(t, th) : 0; if (ck) { v.addScaledVector(radial, -(p.cracks.depth ?? .03) * ck); ao = Math.max(ao, ck * (p.cracks.ao ?? .9)); }
       for (const d of dents) { const q = v.distanceTo(d.c); if (q < d.r * 1.8) { const k = sm(d.r * 1.15, d.r * .2, q); v.addScaledVector(d.n, -d.depth * k + (d.rim ?? 0) * Math.exp(-(((q - d.r) / (d.r * .28)) ** 2))); ao = Math.max(ao, (d.ao ?? 1) * sm(d.r * 1.05, d.r * .35, q)); } }
