@@ -221,7 +221,8 @@ const A = n => 'anchor:' + n;
 const stopsOf = n => absStops.filter(x => +x.row === n).map(st => { const ri = rowInfo[n] ?? {}, subj = ri.la?.[0] ?? st.subject; let o = {...st};
   if (n === 1) { o.type = 'frame'; delete o.place; o.tpl = 'ms'; o.subject = 'hero'; }
   else if (o.type === 'establish') { o.subject = A(n === 19 ? 'estWave' : 'est' + (ri.set ?? 'camp')[0].toUpperCase() + (ri.set ?? 'camp').slice(1)); o.place = {r: n === 19 ? 70 : ri.set === 'cliff' ? 18 : 14}; }   // owner-approved `anchor:<name>` (world.js anchors); the place radius rides on the stop
-  else if (n === 21) { o.type = 'frame'; o.subject = 'lulu'; o.tpl = 'wide'; delete o.dutch; }   // a reveal / lowDutch on the Deer solved to a null pose: frame the kid, the Deer stays behind her
+  else if (n === 21) { o.type = 'reveal'; o.subject = 'DEER'; o.tpl = 'wide'; o.dutch = {}; }   // the 22-stud Deer, lowDutch (solves; the earlier null pose was row 22's two-shot, not this)
+  else if (n === 22) { o.tpl = 'ms'; }   // 'two' on the carried Lulu has no partner actor (the Deer is a creature, not in ctx.names): zero candidates → null pose
   else if (n === 39) { o.subject = A('hoof'); o.tpl = 'insert'; }
   else if (n === 33) { o.type = 'frame'; o.tpl = 'ms'; o.subject = 'DEER'; delete o.place; }
   else if (o.type === 'crash') { o.subject = 'DEER'; }
@@ -236,7 +237,7 @@ const extra = (n, t, o) => rowsAbs.push({n, abs: t, type: 'frame', tpl: 'ms', wo
 { const r34 = rowsAbs.find(x => x.n === 34), r36 = rowsAbs.find(x => x.n === 36); extra(34, CUT_AT[34] + .02, {subject: 'hero', side: -1}); extra(36, CUT_AT[36] + .02, {tpl: 'wide', subject: 'hero', side: -1}); void r34; void r36; }
 // owner-approved world anchors (world.js `anchors`, flight `anchor:<name>`): the closing frame an establish solves from, the tally board, the axe, the hoofprints
 const BOARD_ROWS = [10, 13, 15, 18, 38];
-for (const n of BOARD_ROWS) { for (const x of rowsAbs) if (x.n === n && x.abs < S0(n) + .6 && x.type !== 'establish') x.abs = r3(S0(n) + .6); if (n === 38) { const e = rowsAbs.findIndex(x => x.n === 38 && x.type === 'establish'); if (e >= 0) rowsAbs.splice(e, 1); }
+for (const n of BOARD_ROWS) { for (const x of rowsAbs) if (x.n === n && x.abs < S0(n) + .6) x.abs = r3(S0(n) + .6); if (n === 38) { const e = rowsAbs.findIndex(x => x.n === 38 && x.type === 'establish'); if (e >= 0) rowsAbs.splice(e, 1); }
   extra(n, r3(S0(n) + .02), {type: 'frame', tpl: 'insert', subject: A('board')}); }
 extra(38, r3(S0(38) + 1.3), {subject: 'hero', tpl: 'ms'});
 extra(3, r3(S0(3) + 1.4), {tpl: 'insert', subject: A('tent0')}); extra(4, r3(S0(4) + 1.1), {tpl: 'insert', subject: A('trunk')}); extra(12, r3(S0(12) + 1.1), {tpl: 'insert', subject: A('hoof')});

@@ -4205,8 +4205,16 @@
       "t": 4.512
      },
      {
+      "type": "frame",
+      "tpl": "insert",
+      "word": "",
+      "row": "15",
+      "subject": "anchor:board",
+      "t": 5.27
+     },
+     {
       "type": "establish",
-      "t": 5.25,
+      "t": 5.85,
       "word": "Night",
       "row": "15",
       "tpl": "wide",
@@ -4218,14 +4226,6 @@
        ],
        "r": 14
       }
-     },
-     {
-      "type": "frame",
-      "tpl": "insert",
-      "word": "",
-      "row": "15",
-      "subject": "anchor:board",
-      "t": 5.27
      },
      {
       "type": "frame",
@@ -4242,8 +4242,8 @@
     0.5,
     2.712,
     4.412,
-    5.15,
     5.17,
+    5.75,
     7.732
    ]
   },
@@ -4396,6 +4396,7 @@
    "subject": "lulu",
    "see": [
     "lulu",
+    "DEER",
     "e0",
     "hero"
    ],
@@ -4423,12 +4424,13 @@
       "tpl": "cu"
      },
      {
-      "type": "frame",
+      "type": "reveal",
       "t": 0.911,
       "word": "And",
       "row": "21",
-      "subject": "lulu",
-      "tpl": "wide"
+      "subject": "DEER",
+      "tpl": "wide",
+      "dutch": {}
      },
      {
       "type": "frame",
@@ -4436,7 +4438,7 @@
       "word": "It",
       "row": "22",
       "subject": "lulu",
-      "tpl": "two"
+      "tpl": "ms"
      },
      {
       "type": "frame",
