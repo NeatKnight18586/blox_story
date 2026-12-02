@@ -8,7 +8,7 @@ import argparse, json, os, textwrap
 from PIL import Image, ImageDraw, ImageFont
 a = argparse.ArgumentParser(); a.add_argument('--rows', required=True); a.add_argument('--per', type=int, default=7); o = a.parse_args()
 cfg = json.load(open(o.rows)); OUT, REV = cfg['out'], cfg['review']; scores = json.load(open(f'{OUT}/scores.json')); picks = json.load(open(f'{REV}/picks.json'))['picks']
-TW, TH, GAP, LW, SH, HEAD = 112, 199, 5, 330, 30, 34; RH = TH + SH + 4; TYPES = 'ABCDEFG'; NAMES = {'A': 'wide', 'B': '3/4 MS', 'C': 'low hero', 'D': 'OTS', 'E': 'insert', 'F': 'group', 'G': 'reaction'}
+TW, TH, GAP, LW, SH, HEAD = 106, 188, 5, 330, 30, 34; RH = TH + SH + 4; TYPES = 'ABCDEFG'; NAMES = {'A': 'wide', 'B': '3/4 MS', 'C': 'low hero', 'D': 'OTS', 'E': 'insert', 'F': 'group', 'G': 'reaction'}
 f12, f13, f15, f17 = (ImageFont.load_default(size=s) for s in (12, 13, 15, 17)); rows = cfg['rows']; os.makedirs(REV, exist_ok=True); n = 0
 cell = lambda r, t: f"{OUT}/cands/r{r:02d}-{t}.png"
 for k in range(0, len(rows), o.per):

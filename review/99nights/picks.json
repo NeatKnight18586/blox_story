@@ -1,101 +1,74 @@
 {
- "note": "SHOT PICKER pre-picks (scripts/v2/shotpick.js): row → candidate (A wide · B front ¾ MS · C low hero · D OTS · E insert · F group); `stop` = the opt-in flight fixed stop (engine/flight.js). Owner reviews picks-N.png and may swap a letter.",
+ "note": "SHOT PICKER picks (scripts/v2/shotpick.js): HARD rejects R1–R4 (scripts/v2/shotreject.js) before scoring; row → candidate (A wide · B ¾ MS · C low hero · D OTS · E insert · F group · G reaction); `flight` = fixed stops; `practicals` = anchor lights (first in fx3).",
  "picks": {
   "1": {
-   "pick": "C",
-   "stops": "A→C",
-   "score": 6,
-   "forced": true,
-   "prefer": [
-    "B",
-    "F"
-   ],
-   "best": 8,
-   "why": [
-    "tilt -82°",
-    "person 11 % high (35–55)"
-   ],
+   "pick": "E",
+   "score": 10,
+   "rejected": [],
+   "failed": "C rejected",
+   "best": 10,
+   "why": [],
    "t": 3.1,
    "place": "camp",
    "pose": {
     "position": [
-     1.8,
-     21,
-     0.6
+     -2.079,
+     2.893,
+     2.969
     ],
     "target": [
-     1.8,
      0,
-     3.6
+     0.8,
+     0
     ],
-    "lens": 35,
-    "label": "top-down (rhyme)"
+    "lens": 50
    },
    "flight": [
     {
      "type": "fixed",
-     "at": 0.15,
+     "at": 3.1,
      "pose": {
       "position": [
-       35,
-       42,
-       75
+       -2.079,
+       2.893,
+       2.969
       ],
       "target": [
        0,
-       3,
+       0.8,
        0
       ],
-      "lens": 24,
-      "label": "crane start"
-     }
-    },
-    {
-     "type": "fixed",
-     "at": 3.55,
-     "pose": {
-      "position": [
-       1.8,
-       21,
-       0.6
-      ],
-      "target": [
-       1.8,
-       0,
-       3.6
-      ],
-      "lens": 35,
-      "label": "top-down (rhyme)"
+      "lens": 50
      }
     }
    ]
   },
   "2": {
-   "pick": "F",
-   "score": 5.6,
-   "forced": false,
-   "prefer": [
-    "F"
-   ],
-   "best": 7.4,
+   "pick": "G",
+   "score": 5,
+   "rejected": [],
+   "failed": null,
+   "best": 5,
    "why": [
-    "lum 0.22",
-    "4 backs of head"
+    "lum 0.27",
+    "Deer fills 40 % of the frame"
    ],
    "t": 5.667,
    "place": "camp",
    "pose": {
     "position": [
-     12.498,
-     4.5,
-     -3.482
+     0.265,
+     4.244,
+     0.034
     ],
     "target": [
-     -0.446,
-     6,
-     0.833
+     -4.834,
+     6.639,
+     -0.441
     ],
-    "lens": 26
+    "lens": 28,
+    "label": "reaction e4",
+    "kid": "e4"
    },
    "flight": [
     {
@@ -103,44 +76,47 @@
      "at": 5.667,
      "pose": {
       "position": [
-       12.498,
-       4.5,
-       -3.482
+       0.265,
+       4.244,
+       0.034
       ],
       "target": [
-       -0.446,
-       6,
-       0.833
+       -4.834,
+       6.639,
+       -0.441
       ],
-      "lens": 26
+      "lens": 28,
+      "label": "reaction e4",
+      "kid": "e4"
      }
     }
    ]
   },
   "3": {
-   "pick": "E",
-   "score": 10,
-   "forced": true,
-   "prefer": [
-    "A",
-    "C"
+   "pick": "A",
+   "score": 0,
+   "rejected": [
+    "R3 blob 56 %"
    ],
-   "best": 10,
-   "why": [],
+   "failed": "nothing survived",
+   "best": 0,
+   "why": [
+    "lum 0.24"
+   ],
    "t": 7.667,
    "place": "camp",
    "pose": {
     "position": [
-     9.302,
-     4.258,
-     2.836
+     -5.26,
+     14.25,
+     0.199
     ],
     "target": [
-     4.3,
-     1.8,
-     6.3
+     1.465,
+     2,
+     6.459
     ],
-    "lens": 70
+    "lens": 22
    },
    "flight": [
     {
@@ -148,45 +124,45 @@
      "at": 7.667,
      "pose": {
       "position": [
-       9.302,
-       4.258,
-       2.836
+       -5.26,
+       14.25,
+       0.199
       ],
       "target": [
-       4.3,
-       1.8,
-       6.3
+       1.465,
+       2,
+       6.459
       ],
-      "lens": 70
+      "lens": 22
      }
     }
    ]
   },
   "4": {
-   "pick": "E",
-   "score": 8.9,
-   "forced": true,
-   "prefer": [
-    "F"
+   "pick": "A",
+   "score": 0,
+   "rejected": [
+    "R3 blob 53 %"
    ],
-   "best": 9.2,
+   "failed": "nothing survived",
+   "best": 0,
    "why": [
-    "lum 0.26"
+    "lum 0.28"
    ],
    "t": 10.133,
    "place": "tree",
    "pose": {
     "position": [
-     151.116,
-     11.886,
-     7.5
+     158.883,
+     12,
+     5.575
     ],
     "target": [
-     174.2,
-     4,
+     173.1,
+     2,
      0
     ],
-    "lens": 70
+    "lens": 22
    },
    "flight": [
     {
@@ -194,28 +170,29 @@
      "at": 10.133,
      "pose": {
       "position": [
-       151.116,
-       11.886,
-       7.5
+       158.883,
+       12,
+       5.575
       ],
       "target": [
-       174.2,
-       4,
+       173.1,
+       2,
        0
       ],
-      "lens": 70
+      "lens": 22
      }
     }
    ]
   },
   "5": {
    "pick": "A",
-   "score": 10,
-   "forced": false,
-   "prefer": [
-    "F"
+   "score": 0,
+   "rejected": [
+    "R2 hero 59 % visible",
+    "R3 blob 41 %"
    ],
-   "best": 10,
+   "failed": "nothing survived",
+   "best": 0,
    "why": [],
    "t": 12.1,
    "place": "camp",
@@ -253,28 +230,29 @@
    ]
   },
   "6": {
-   "pick": "B",
-   "score": 10,
-   "forced": false,
-   "prefer": [
-    "B"
+   "pick": "A",
+   "score": 0,
+   "rejected": [
+    "R2 kevin 64 % visible",
+    "R3 blob 28 %"
    ],
-   "best": 10,
+   "failed": "nothing survived",
+   "best": 0,
    "why": [],
    "t": 14.267,
    "place": "camp",
    "pose": {
     "position": [
-     -3.181,
-     2.871,
-     -4.764
+     8.184,
+     14.25,
+     -14.025
     ],
     "target": [
-     -3.181,
-     1.058,
-     2.206
+     -1.59,
+     2,
+     1.103
     ],
-    "lens": 28
+    "lens": 22
    },
    "flight": [
     {
@@ -282,16 +260,16 @@
      "at": 14.267,
      "pose": {
       "position": [
-       -3.181,
-       2.871,
-       -4.764
+       8.184,
+       14.25,
+       -14.025
       ],
       "target": [
-       -3.181,
-       1.058,
-       2.206
+       -1.59,
+       2,
+       1.103
       ],
-      "lens": 28
+      "lens": 22
      }
     }
    ]
@@ -299,10 +277,8 @@
   "7": {
    "pick": "C",
    "score": 10,
-   "forced": false,
-   "prefer": [
-    "B"
-   ],
+   "rejected": [],
+   "failed": null,
    "best": 10,
    "why": [],
    "t": 15.267,
@@ -343,11 +319,8 @@
   "8": {
    "pick": "F",
    "score": 10,
-   "forced": false,
-   "prefer": [
-    "E",
-    "F"
-   ],
+   "rejected": [],
+   "failed": null,
    "best": 10,
    "why": [],
    "t": 17.017,
@@ -386,30 +359,33 @@
    ]
   },
   "9": {
-   "pick": "E",
-   "score": 9.4,
-   "forced": true,
-   "prefer": [
-    "B"
+   "pick": "A",
+   "score": 0,
+   "rejected": [
+    "R1 back hero 167°",
+    "R2 lulu 52 % visible",
+    "R3 blob 72 %"
    ],
-   "best": 10,
+   "failed": "nothing survived",
+   "best": 0,
    "why": [
-    "lum 0.32"
+    "subject 5 % high",
+    "tilt -64°"
    ],
    "t": 20.067,
    "place": "camp",
    "pose": {
     "position": [
-     7.364,
-     3.429,
-     4.275
+     1.633,
+     14.25,
+     6.349
     ],
     "target": [
-     15.16,
-     0.5,
-     8.802
+     7.329,
+     2,
+     4.339
     ],
-    "lens": 70
+    "lens": 22
    },
    "flight": [
     {
@@ -417,46 +393,46 @@
      "at": 20.067,
      "pose": {
       "position": [
-       7.364,
-       3.429,
-       4.275
+       1.633,
+       14.25,
+       6.349
       ],
       "target": [
-       15.16,
-       0.5,
-       8.802
+       7.329,
+       2,
+       4.339
       ],
-      "lens": 70
+      "lens": 22
      }
     }
    ]
   },
   "10": {
-   "pick": "E",
-   "score": 7.4,
-   "forced": true,
-   "prefer": [
-    "C",
-    "D"
+   "pick": "A",
+   "score": 0,
+   "rejected": [
+    "R3 blob 70 %"
    ],
-   "best": 10,
+   "failed": "nothing survived",
+   "best": 0,
    "why": [
-    "lum 0.06"
+    "subject 5 % high",
+    "lum 0.24"
    ],
    "t": 23.667,
    "place": "camp",
    "pose": {
     "position": [
-     -0.96,
-     8.905,
-     -18.704
+     -7.033,
+     14.25,
+     -4.837
     ],
     "target": [
-     5.87,
-     5.3,
-     -9.96
+     1.065,
+     2,
+     4.7
     ],
-    "lens": 70
+    "lens": 22
    },
    "flight": [
     {
@@ -464,46 +440,47 @@
      "at": 23.667,
      "pose": {
       "position": [
-       -0.96,
-       8.905,
-       -18.704
+       -7.033,
+       14.25,
+       -4.837
       ],
       "target": [
-       5.87,
-       5.3,
-       -9.96
+       1.065,
+       2,
+       4.7
       ],
-      "lens": 70
+      "lens": 22
      }
     }
    ]
   },
   "11": {
-   "pick": "C",
-   "score": 8.2,
-   "forced": false,
-   "prefer": [
-    "C",
-    "F"
+   "pick": "A",
+   "score": 0,
+   "rejected": [
+    "R3 blob 60 %"
    ],
-   "best": 8.2,
+   "failed": "nothing survived",
+   "best": 0,
    "why": [
-    "lum 0.16"
+    "MUST SEE off screen",
+    "lum -1.00",
+    "tilt -65°"
    ],
    "t": 24.533,
    "place": "camp",
    "pose": {
     "position": [
-     17.676,
-     0.7,
-     10.085
+     5.269,
+     14.25,
+     20.873
     ],
     "target": [
-     8.69,
-     13.456,
-     30.27
+     4.345,
+     2,
+     15.135
     ],
-    "lens": 24
+    "lens": 22
    },
    "flight": [
     {
@@ -511,183 +488,276 @@
      "at": 24.533,
      "pose": {
       "position": [
-       17.676,
-       0.7,
-       10.085
+       5.269,
+       14.25,
+       20.873
       ],
       "target": [
-       8.69,
-       13.456,
-       30.27
+       4.345,
+       2,
+       15.135
       ],
-      "lens": 24
+      "lens": 22
      }
     }
    ]
   },
   "12": {
-   "pick": "E",
-   "score": 9.8,
-   "forced": true,
-   "prefer": [
-    "A"
+   "pick": "A",
+   "score": 0,
+   "rejected": [
+    "R3 blob 43 %"
    ],
-   "best": 9.8,
+   "failed": "nothing survived",
+   "best": 0,
    "why": [
-    "lum 0.37"
+    "subject 8 % high"
    ],
    "t": 27.467,
    "place": "camp",
    "pose": {
     "position": [
-     7.431,
-     3.117,
-     32.941
+     3.435,
+     14.25,
+     14.707
     ],
     "target": [
      5.709,
-     0.3,
+     1,
      24.445
     ],
-    "lens": 70
+    "lens": 22
    },
+   "practicals": [
+    {
+     "kind": "campfire",
+     "id": "pick_12_0",
+     "at": [
+      5.709,
+      2.4,
+      24.4454
+     ],
+     "scale": 0.01,
+     "seed": 1,
+     "light": {
+      "color": [
+       1,
+       0.8,
+       0.55
+      ],
+      "i": 240,
+      "range": 60,
+      "up": 0
+     },
+     "fade": {
+      "at": 26.067,
+      "from": 0,
+      "to": 1,
+      "dur": 0.04
+     },
+     "out": {
+      "at": 28.233,
+      "dur": 0.04
+     }
+    }
+   ],
    "flight": [
     {
      "type": "fixed",
      "at": 27.467,
      "pose": {
       "position": [
-       7.431,
-       3.117,
-       32.941
+       3.435,
+       14.25,
+       14.707
       ],
       "target": [
        5.709,
-       0.3,
+       1,
        24.445
       ],
-      "lens": 70
+      "lens": 22
      }
     }
    ]
   },
   "13": {
    "pick": "E",
-   "score": 7.5,
-   "forced": true,
-   "prefer": [
-    "F"
-   ],
+   "score": 10,
+   "rejected": [],
+   "failed": null,
    "best": 10,
-   "why": [
-    "lum 0.07"
-   ],
+   "why": [],
    "t": 29.7,
    "place": "camp",
    "pose": {
     "position": [
-     -0.96,
-     8.905,
-     -18.704
+     3.933,
+     7.941,
+     -15.283
     ],
     "target": [
      5.87,
      5.3,
      -9.96
     ],
-    "lens": 70
+    "lens": 50
    },
+   "practicals": [
+    {
+     "kind": "campfire",
+     "id": "pick_13_0",
+     "at": [
+      5.36,
+      5.6,
+      -11.4
+     ],
+     "scale": 0.01,
+     "seed": 1,
+     "light": {
+      "color": [
+       1,
+       0.8,
+       0.55
+      ],
+      "i": 240,
+      "range": 45,
+      "up": 0
+     },
+     "fade": {
+      "at": 28.233,
+      "from": 0,
+      "to": 1,
+      "dur": 0.04
+     },
+     "out": {
+      "at": 31.05,
+      "dur": 0.04
+     }
+    }
+   ],
    "flight": [
     {
      "type": "fixed",
      "at": 29.7,
      "pose": {
       "position": [
-       -0.96,
-       8.905,
-       -18.704
+       3.933,
+       7.941,
+       -15.283
       ],
       "target": [
        5.87,
        5.3,
        -9.96
       ],
-      "lens": 70
+      "lens": 50
      }
     }
    ]
   },
   "14": {
-   "pick": "E",
-   "score": 8,
-   "forced": true,
-   "prefer": [
-    "B"
+   "pick": "A",
+   "score": 0,
+   "rejected": [
+    "R3 blob 67 %"
    ],
-   "best": 8.1,
+   "failed": "nothing survived",
+   "best": 0,
    "why": [
-    "lum 0.14"
+    "subject 4 % high"
    ],
    "t": 33.25,
    "place": "camp",
    "pose": {
     "position": [
-     -3.4,
-     2.253,
-     1.265
+     4.468,
+     14.25,
+     -7.925
     ],
     "target": [
-     -8.6,
-     0.45,
-     3.2
+     -4.3,
+     2,
+     1.6
     ],
-    "lens": 70
+    "lens": 22
    },
+   "practicals": [
+    {
+     "kind": "campfire",
+     "id": "pick_14_0",
+     "at": [
+      -8.6,
+      1.8,
+      3.2
+     ],
+     "scale": 0.01,
+     "seed": 1,
+     "light": {
+      "color": [
+       1,
+       0.8,
+       0.55
+      ],
+      "i": 260,
+      "range": 40,
+      "up": 0
+     },
+     "fade": {
+      "at": 31.05,
+      "from": 0,
+      "to": 1,
+      "dur": 0.04
+     },
+     "out": {
+      "at": 33.483,
+      "dur": 0.04
+     }
+    }
+   ],
    "flight": [
     {
      "type": "fixed",
      "at": 33.25,
      "pose": {
       "position": [
-       -3.4,
-       2.253,
-       1.265
+       4.468,
+       14.25,
+       -7.925
       ],
       "target": [
-       -8.6,
-       0.45,
-       3.2
+       -4.3,
+       2,
+       1.6
       ],
-      "lens": 70
+      "lens": 22
      }
     }
    ]
   },
   "15": {
-   "pick": "E",
-   "score": 7.5,
-   "forced": true,
-   "prefer": [
-    "F"
-   ],
-   "best": 8.9,
+   "pick": "F",
+   "score": 8.7,
+   "rejected": [],
+   "failed": "E rejected",
+   "best": 8.7,
    "why": [
-    "lum 0.07"
+    "lum 0.23"
    ],
    "t": 34.6,
    "place": "camp",
    "pose": {
     "position": [
-     -0.96,
-     8.905,
-     -18.704
+     5.271,
+     3.4,
+     2.036
     ],
     "target": [
-     5.87,
-     5.3,
-     -9.96
+     12.797,
+     4.5,
+     1.1
     ],
-    "lens": 70
+    "lens": 26
    },
    "flight": [
     {
@@ -695,43 +765,41 @@
      "at": 34.6,
      "pose": {
       "position": [
-       -0.96,
-       8.905,
-       -18.704
+       5.271,
+       3.4,
+       2.036
       ],
       "target": [
-       5.87,
-       5.3,
-       -9.96
+       12.797,
+       4.5,
+       1.1
       ],
-      "lens": 70
+      "lens": 26
      }
     }
    ]
   },
   "16": {
-   "pick": "B",
+   "pick": "D",
    "score": 10,
-   "forced": false,
-   "prefer": [
-    "B"
-   ],
+   "rejected": [],
+   "failed": null,
    "best": 10,
    "why": [],
    "t": 38.183,
    "place": "camp",
    "pose": {
     "position": [
-     1.796,
-     3.25,
-     10.474
+     4.342,
+     5.011,
+     6.099
     ],
     "target": [
-     4.234,
-     1.198,
-     2.97
+     -30,
+     3,
+     -60
     ],
-    "lens": 28
+    "lens": 30
    },
    "flight": [
     {
@@ -739,32 +807,31 @@
      "at": 38.183,
      "pose": {
       "position": [
-       1.796,
-       3.25,
-       10.474
+       4.342,
+       5.011,
+       6.099
       ],
       "target": [
-       4.234,
-       1.198,
-       2.97
+       -30,
+       3,
+       -60
       ],
-      "lens": 28
+      "lens": 30
      }
     }
    ]
   },
   "17": {
    "pick": "A",
-   "score": 8.2,
-   "forced": false,
-   "prefer": [
-    "A",
-    "B"
+   "score": 0,
+   "rejected": [
+    "R3 blob 33 %"
    ],
-   "best": 9,
+   "failed": "nothing survived",
+   "best": 0,
    "why": [
     "subject 4 % high",
-    "lum 0.27"
+    "lum 0.28"
    ],
    "t": 40.983,
    "place": "cliff",
@@ -802,30 +869,28 @@
    ]
   },
   "18": {
-   "pick": "E",
-   "score": 7.5,
-   "forced": true,
-   "prefer": [
-    "F"
+   "pick": "A",
+   "score": 0,
+   "rejected": [
+    "R3 blob 63 %"
    ],
-   "best": 10,
-   "why": [
-    "lum 0.07"
-   ],
+   "failed": "nothing survived",
+   "best": 0,
+   "why": [],
    "t": 42.667,
    "place": "camp",
    "pose": {
     "position": [
-     -0.96,
-     8.905,
-     -18.704
+     -11.44,
+     14.25,
+     -11.608
     ],
     "target": [
-     5.87,
-     5.3,
-     -9.96
+     0.656,
+     2,
+     1.795
     ],
-    "lens": 70
+    "lens": 22
    },
    "flight": [
     {
@@ -833,28 +898,28 @@
      "at": 42.667,
      "pose": {
       "position": [
-       -0.96,
-       8.905,
-       -18.704
+       -11.44,
+       14.25,
+       -11.608
       ],
       "target": [
-       5.87,
-       5.3,
-       -9.96
+       0.656,
+       2,
+       1.795
       ],
-      "lens": 70
+      "lens": 22
      }
     }
    ]
   },
   "19": {
    "pick": "A",
-   "score": 8.6,
-   "forced": false,
-   "prefer": [
-    "A"
+   "score": 0,
+   "rejected": [
+    "R3 blob 21 %"
    ],
-   "best": 8.6,
+   "failed": "nothing survived",
+   "best": 0,
    "why": [
     "lum 0.22"
    ],
@@ -894,30 +959,28 @@
    ]
   },
   "20": {
-   "pick": "A",
-   "score": 9.4,
-   "forced": false,
-   "prefer": [
-    "E"
-   ],
+   "pick": "E",
+   "score": 10,
+   "rejected": [],
+   "failed": null,
    "best": 10,
    "why": [
-    "subject 5 % high"
+    "lum 0.40"
    ],
    "t": 45.25,
    "place": "camp",
    "pose": {
     "position": [
-     -16.648,
-     14.25,
-     -5.604
+     -0.056,
+     3.059,
+     0.867
     ],
     "target": [
-     1.078,
-     2,
-     0.997
+     2.157,
+     2.751,
+     1.994
     ],
-    "lens": 22
+    "lens": 50
    },
    "flight": [
     {
@@ -925,117 +988,124 @@
      "at": 45.25,
      "pose": {
       "position": [
-       -16.648,
-       14.25,
-       -5.604
+       -0.056,
+       3.059,
+       0.867
       ],
       "target": [
-       1.078,
-       2,
-       0.997
+       2.157,
+       2.751,
+       1.994
       ],
-      "lens": 22
+      "lens": 50
      }
     }
    ]
   },
   "21": {
-   "pick": "B",
-   "stops": "A→B",
-   "score": 3.4,
-   "forced": true,
-   "prefer": [
-    "C"
-   ],
-   "best": 7.2,
+   "pick": "D",
+   "score": 4.1,
+   "rejected": [],
+   "failed": "B rejected",
+   "best": 4.1,
    "why": [
-    "lum 0.05",
-    "Deer fills 36 % of the frame"
+    "lum 0.15",
+    "Deer fills 42 % of the frame"
    ],
    "t": 47.767,
    "place": "camp",
    "pose": {
     "position": [
-     16.473,
-     4,
-     -4.78
+     4.419,
+     3.499,
+     4.157
     ],
     "target": [
      -2.845,
-     13.606,
+     9.227,
      0.397
     ],
-    "lens": 50,
-    "label": "eyes (tilt end)",
-    "look": "v3RobloxEyes"
+    "lens": 30
    },
-   "flight": [
+   "practicals": [
     {
-     "type": "fixed",
-     "at": 46.217,
-     "pose": {
-      "position": [
-       16.473,
-       4,
-       -4.78
+     "kind": "campfire",
+     "id": "pick_21_0",
+     "at": [
+      -9.2,
+      1,
+      1.4
+     ],
+     "scale": 0.01,
+     "seed": 1,
+     "light": {
+      "color": [
+       0.7,
+       0.82,
+       1
       ],
-      "target": [
-       -2.845,
-       0.843,
-       0.397
-      ],
-      "lens": 85,
-      "label": "hooves (tilt start)",
-      "look": "v3RobloxEyes"
+      "i": 320,
+      "range": 45,
+      "up": 0
+     },
+     "fade": {
+      "at": 46.067,
+      "from": 0,
+      "to": 1,
+      "dur": 0.04
+     },
+     "out": {
+      "at": 48.25,
+      "dur": 0.04
      }
-    },
+    }
+   ],
+   "flight": [
     {
      "type": "fixed",
      "at": 47.767,
      "pose": {
       "position": [
-       16.473,
-       4,
-       -4.78
+       4.419,
+       3.499,
+       4.157
       ],
       "target": [
        -2.845,
-       13.606,
+       9.227,
        0.397
       ],
-      "lens": 50,
-      "label": "eyes (tilt end)",
-      "look": "v3RobloxEyes"
+      "lens": 30
      }
     }
    ]
   },
   "22": {
-   "pick": "F",
-   "score": 8.2,
-   "forced": false,
-   "prefer": [
-    "F",
-    "B"
+   "pick": "A",
+   "score": 0,
+   "rejected": [
+    "R2 DEER 84 % visible",
+    "R3 blob 54 %"
    ],
-   "best": 8.9,
+   "failed": "nothing survived",
+   "best": 0,
    "why": [
-    "lum 0.16"
+    "lum 0.25"
    ],
    "t": 49.25,
    "place": "camp",
    "pose": {
     "position": [
-     11.432,
-     4.5,
-     -0.173
+     16.068,
+     14.25,
+     -5.953
     ],
     "target": [
-     -1.923,
-     6,
-     -0.658
+     -1.462,
+     2,
+     0.48
     ],
-    "lens": 26
+    "lens": 22
    },
    "flight": [
     {
@@ -1043,30 +1113,28 @@
      "at": 49.25,
      "pose": {
       "position": [
-       11.432,
-       4.5,
-       -0.173
+       16.068,
+       14.25,
+       -5.953
       ],
       "target": [
-       -1.923,
-       6,
-       -0.658
+       -1.462,
+       2,
+       0.48
       ],
-      "lens": 26
+      "lens": 22
      }
     }
    ]
   },
   "23": {
    "pick": "C",
-   "score": 8.1,
-   "forced": false,
-   "prefer": [
-    "F"
-   ],
-   "best": 8.1,
+   "score": 8.2,
+   "rejected": [],
+   "failed": null,
+   "best": 8.2,
    "why": [
-    "lum 0.15"
+    "lum 0.16"
    ],
    "t": 51.167,
    "place": "camp",
@@ -1104,28 +1172,28 @@
    ]
   },
   "24": {
-   "pick": "E",
-   "score": 10,
-   "forced": false,
-   "prefer": [
-    "F"
+   "pick": "A",
+   "score": 0,
+   "rejected": [
+    "R3 blob 62 %"
    ],
-   "best": 10,
+   "failed": "nothing survived",
+   "best": 0,
    "why": [],
    "t": 52.133,
    "place": "camp",
    "pose": {
     "position": [
-     3.332,
-     4.558,
-     0.942
+     -10.375,
+     14.25,
+     6.268
     ],
     "target": [
-     6.847,
-     4.105,
+     3.423,
+     2,
      0
     ],
-    "lens": 50
+    "lens": 22
    },
    "flight": [
     {
@@ -1133,44 +1201,44 @@
      "at": 52.133,
      "pose": {
       "position": [
-       3.332,
-       4.558,
-       0.942
+       -10.375,
+       14.25,
+       6.268
       ],
       "target": [
-       6.847,
-       4.105,
+       3.423,
+       2,
        0
       ],
-      "lens": 50
+      "lens": 22
      }
     }
    ]
   },
   "25": {
-   "pick": "B",
-   "score": 10,
-   "forced": false,
-   "prefer": [
-    "C",
-    "D"
+   "pick": "D",
+   "score": 8,
+   "rejected": [],
+   "failed": null,
+   "best": 8,
+   "why": [
+    "no face",
+    "lum 0.40"
    ],
-   "best": 10,
-   "why": [],
    "t": 53.5,
    "place": "camp",
    "pose": {
     "position": [
-     -18.017,
-     3.297,
-     6.224
+     -8.457,
+     5.071,
+     3.4
     ],
     "target": [
-     -11.257,
-     1.223,
+     -23.257,
+     4.621,
      2
     ],
-    "lens": 28
+    "lens": 30
    },
    "flight": [
     {
@@ -1178,29 +1246,29 @@
      "at": 53.5,
      "pose": {
       "position": [
-       -18.017,
-       3.297,
-       6.224
+       -8.457,
+       5.071,
+       3.4
       ],
       "target": [
-       -11.257,
-       1.223,
+       -23.257,
+       4.621,
        2
       ],
-      "lens": 28
+      "lens": 30
      }
     }
    ]
   },
   "26": {
    "pick": "A",
-   "score": 10,
-   "forced": false,
-   "prefer": [
-    "C",
-    "D"
+   "score": 0,
+   "rejected": [
+    "R2 hero 83 % visible",
+    "R3 blob 43 %"
    ],
-   "best": 10,
+   "failed": "nothing survived",
+   "best": 0,
    "why": [],
    "t": 55.7,
    "place": "trail",
@@ -1239,13 +1307,12 @@
   },
   "27": {
    "pick": "A",
-   "score": 10,
-   "forced": false,
-   "prefer": [
-    "A",
-    "F"
+   "score": 0,
+   "rejected": [
+    "R3 blob 38 %"
    ],
-   "best": 10,
+   "failed": "nothing survived",
+   "best": 0,
    "why": [],
    "t": 58.217,
    "place": "cave",
@@ -1283,28 +1350,32 @@
    ]
   },
   "28": {
-   "pick": "B",
-   "score": 10,
-   "forced": false,
-   "prefer": [
-    "F"
+   "pick": "A",
+   "score": 0,
+   "rejected": [
+    "R1 back kevin 127°",
+    "R1 back mia 153°",
+    "R3 blob 18 %"
    ],
-   "best": 10,
-   "why": [],
+   "failed": "nothing survived",
+   "best": 0,
+   "why": [
+    "no face"
+   ],
    "t": 60.333,
    "place": "cave",
    "pose": {
     "position": [
-     -263.534,
-     2.732,
-     3.478
+     -257,
+     7.5,
+     15
     ],
     "target": [
-     -260.018,
-     1.007,
-     9.104
+     -260,
+     5.5,
+     -6
     ],
-    "lens": 28
+    "lens": 20
    },
    "flight": [
     {
@@ -1312,43 +1383,48 @@
      "at": 60.333,
      "pose": {
       "position": [
-       -263.534,
-       2.732,
-       3.478
+       -257,
+       7.5,
+       15
       ],
       "target": [
-       -260.018,
-       1.007,
-       9.104
+       -260,
+       5.5,
+       -6
       ],
-      "lens": 28
+      "lens": 20
      }
     }
    ]
   },
   "29": {
-   "pick": "C",
-   "score": 10,
-   "forced": false,
-   "prefer": [
-    "F"
+   "pick": "A",
+   "score": 0,
+   "rejected": [
+    "R1 back kevin 127°",
+    "R1 back mia 153°",
+    "R3 blob 19 %"
    ],
-   "best": 10,
-   "why": [],
+   "failed": "nothing survived",
+   "best": 0,
+   "why": [
+    "MUST SEE off screen",
+    "lum -1.00"
+   ],
    "t": 61.75,
    "place": "cave",
    "pose": {
     "position": [
-     -264.149,
-     1.8,
-     3.233
+     -257,
+     7.5,
+     15
     ],
     "target": [
-     -268.544,
-     1.011,
-     2.771
+     -260,
+     5.5,
+     -6
     ],
-    "lens": 24
+    "lens": 20
    },
    "flight": [
     {
@@ -1356,43 +1432,47 @@
      "at": 61.75,
      "pose": {
       "position": [
-       -264.149,
-       1.8,
-       3.233
+       -257,
+       7.5,
+       15
       ],
       "target": [
-       -268.544,
-       1.011,
-       2.771
+       -260,
+       5.5,
+       -6
       ],
-      "lens": 24
+      "lens": 20
      }
     }
    ]
   },
   "30": {
-   "pick": "E",
-   "score": 10,
-   "forced": false,
-   "prefer": [
-    "B"
+   "pick": "A",
+   "score": 0,
+   "rejected": [
+    "R1 back kevin 127°",
+    "R1 back mia 153°",
+    "R3 blob 16 %"
    ],
-   "best": 10,
-   "why": [],
+   "failed": "nothing survived",
+   "best": 0,
+   "why": [
+    "no face"
+   ],
    "t": 64.5,
    "place": "cave",
    "pose": {
     "position": [
-     -257.226,
-     4.045,
-     5.235
+     -257,
+     7.5,
+     15
     ],
     "target": [
-     -254.675,
-     3.637,
-     7.3
+     -260,
+     5.5,
+     -6
     ],
-    "lens": 50
+    "lens": 20
    },
    "flight": [
     {
@@ -1400,46 +1480,44 @@
      "at": 64.5,
      "pose": {
       "position": [
-       -257.226,
-       4.045,
-       5.235
+       -257,
+       7.5,
+       15
       ],
       "target": [
-       -254.675,
-       3.637,
-       7.3
+       -260,
+       5.5,
+       -6
       ],
-      "lens": 50
+      "lens": 20
      }
     }
    ]
   },
   "31": {
-   "pick": "D",
-   "score": 9,
-   "forced": false,
-   "prefer": [
-    "C",
-    "F"
-   ],
-   "best": 9,
+   "pick": "B",
+   "score": 4.3,
+   "rejected": [],
+   "failed": null,
+   "best": 4.3,
    "why": [
-    "lum 0.27"
+    "lum 0.17",
+    "Deer fills 39 % of the frame"
    ],
    "t": 65.867,
    "place": "cave",
    "pose": {
     "position": [
-     -255.639,
-     4.502,
-     10.329
+     -251.941,
+     4.017,
+     0.596
     ],
     "target": [
      -256.978,
-     15.991,
+     10.672,
      -7.464
     ],
-    "lens": 30
+    "lens": 32
    },
    "flight": [
     {
@@ -1447,46 +1525,44 @@
      "at": 65.867,
      "pose": {
       "position": [
-       -255.639,
-       4.502,
-       10.329
+       -251.941,
+       4.017,
+       0.596
       ],
       "target": [
        -256.978,
-       15.991,
+       10.672,
        -7.464
       ],
-      "lens": 30
+      "lens": 32
      }
     }
    ]
   },
   "32": {
-   "pick": "A",
-   "score": 8.3,
-   "forced": false,
-   "prefer": [
-    "C",
-    "D"
-   ],
-   "best": 8.3,
+   "pick": "B",
+   "score": 4,
+   "rejected": [],
+   "failed": null,
+   "best": 4,
    "why": [
-    "lum 0.17"
+    "lum 0.13",
+    "Deer fills 37 % of the frame"
    ],
    "t": 67.1,
    "place": "forest",
    "pose": {
     "position": [
-     1.783,
-     12,
-     20.676
+     -3.572,
+     4.017,
+     15.386
     ],
     "target": [
-     -13.141,
-     2,
-     11.778
+     -12.283,
+     10.43,
+     12.556
     ],
-    "lens": 22
+    "lens": 32
    },
    "flight": [
     {
@@ -1494,91 +1570,124 @@
      "at": 67.1,
      "pose": {
       "position": [
-       1.783,
-       12,
-       20.676
+       -3.572,
+       4.017,
+       15.386
       ],
       "target": [
-       -13.141,
-       2,
-       11.778
+       -12.283,
+       10.43,
+       12.556
       ],
-      "lens": 22
+      "lens": 32
      }
     }
    ]
   },
   "33": {
-   "pick": "E",
-   "score": 7.9,
-   "forced": true,
-   "prefer": [
-    "B"
-   ],
-   "best": 8.9,
+   "pick": "B",
+   "score": 0,
+   "rejected": [],
+   "failed": "E rejected",
+   "best": 0,
    "why": [
-    "lum 0.12"
+    "lum 0.24",
+    "15 % within 1.5 studs",
+    "Deer fills 56 % of the frame"
    ],
    "t": 71.717,
    "place": "cave",
    "pose": {
     "position": [
-     -258.714,
-     2.253,
-     -2.407
+     -253.06,
+     3.928,
+     4.286
     ],
     "target": [
-     -256.1,
-     0.45,
-     -7.3
+     -257.222,
+     9.428,
+     -2.376
     ],
-    "lens": 70
+    "lens": 32
    },
+   "practicals": [
+    {
+     "kind": "campfire",
+     "id": "pick_33_0",
+     "at": [
+      -256.1,
+      1.8,
+      -7.3
+     ],
+     "scale": 0.01,
+     "seed": 1,
+     "light": {
+      "color": [
+       1,
+       0.8,
+       0.55
+      ],
+      "i": 260,
+      "range": 40,
+      "up": 0
+     },
+     "fade": {
+      "at": 70.2,
+      "from": 0,
+      "to": 1,
+      "dur": 0.04
+     },
+     "out": {
+      "at": 71.917,
+      "dur": 0.04
+     }
+    }
+   ],
    "flight": [
     {
      "type": "fixed",
      "at": 71.717,
      "pose": {
       "position": [
-       -258.714,
-       2.253,
-       -2.407
+       -253.06,
+       3.928,
+       4.286
       ],
       "target": [
-       -256.1,
-       0.45,
-       -7.3
+       -257.222,
+       9.428,
+       -2.376
       ],
-      "lens": 70
+      "lens": 32
      }
     }
    ]
   },
   "34": {
-   "pick": "D",
-   "score": 9.3,
-   "forced": false,
-   "prefer": [
-    "F"
+   "pick": "A",
+   "score": 0,
+   "rejected": [
+    "R3 blob 39 %"
    ],
-   "best": 9.3,
+   "failed": "nothing survived",
+   "best": 0,
    "why": [
-    "lum 0.30"
+    "lum 0.25"
    ],
    "t": 73.067,
    "place": "cave",
    "pose": {
     "position": [
-     -249.073,
-     3.3,
-     13.023
+     -257,
+     7.5,
+     15
     ],
     "target": [
      -260,
-     5,
-     0
+     5.5,
+     -6
     ],
-    "lens": 30
+    "lens": 20
    },
    "flight": [
     {
@@ -1586,43 +1695,46 @@
      "at": 73.067,
      "pose": {
       "position": [
-       -249.073,
-       3.3,
-       13.023
+       -257,
+       7.5,
+       15
       ],
       "target": [
        -260,
-       5,
-       0
+       5.5,
+       -6
       ],
-      "lens": 30
+      "lens": 20
      }
     }
    ]
   },
   "35": {
-   "pick": "F",
-   "score": 10,
-   "forced": false,
-   "prefer": [
-    "F"
+   "pick": "A",
+   "score": 0,
+   "rejected": [
+    "R3 blob 30 %"
    ],
-   "best": 10,
-   "why": [],
+   "failed": "nothing survived",
+   "best": 0,
+   "why": [
+    "MUST SEE off screen",
+    "lum -1.00"
+   ],
    "t": 74.983,
    "place": "cave",
    "pose": {
     "position": [
-     -250.791,
-     3.4,
-     8.88
+     -257,
+     7.5,
+     15
     ],
     "target": [
-     -261.937,
-     2.688,
-     11.249
+     -260,
+     5.5,
+     -6
     ],
-    "lens": 26
+    "lens": 20
    },
    "flight": [
     {
@@ -1630,43 +1742,43 @@
      "at": 74.983,
      "pose": {
       "position": [
-       -250.791,
-       3.4,
-       8.88
+       -257,
+       7.5,
+       15
       ],
       "target": [
-       -261.937,
-       2.688,
-       11.249
+       -260,
+       5.5,
+       -6
       ],
-      "lens": 26
+      "lens": 20
      }
     }
    ]
   },
   "36": {
-   "pick": "B",
-   "score": 10,
-   "forced": false,
-   "prefer": [
-    "F"
+   "pick": "A",
+   "score": 0,
+   "rejected": [
+    "R3 blob 34 %"
    ],
-   "best": 10,
+   "failed": "nothing survived",
+   "best": 0,
    "why": [],
    "t": 78.3,
    "place": "cave",
    "pose": {
     "position": [
-     -250.991,
-     6.164,
-     14.417
+     -257,
+     7.5,
+     15
     ],
     "target": [
      -260,
-     1.742,
-     0
+     5.5,
+     -6
     ],
-    "lens": 28
+    "lens": 20
    },
    "flight": [
     {
@@ -1674,49 +1786,44 @@
      "at": 78.3,
      "pose": {
       "position": [
-       -250.991,
-       6.164,
-       14.417
+       -257,
+       7.5,
+       15
       ],
       "target": [
        -260,
-       1.742,
-       0
+       5.5,
+       -6
       ],
-      "lens": 28
+      "lens": 20
      }
     }
    ]
   },
   "37": {
-   "pick": "E",
-   "score": 3.7,
-   "forced": true,
-   "prefer": [
-    "E",
-    "C"
+   "pick": "A",
+   "score": 0,
+   "rejected": [
+    "R2 DEER 67 % visible",
+    "R3 blob 41 %"
    ],
-   "best": 10,
-   "why": [
-    "lum 0.10",
-    "Deer fills 97 % of the frame"
-   ],
+   "failed": "nothing survived",
+   "best": 0,
+   "why": [],
    "t": 80.667,
    "place": "cave",
    "pose": {
     "position": [
-     -252.114,
-     15.396,
-     -4.462
+     -257,
+     7.5,
+     15
     ],
     "target": [
-     -257.029,
-     15.396,
-     -7.904
+     -260,
+     5.5,
+     -6
     ],
-    "lens": 60,
-    "label": "eyes ECU, dark",
-    "look": "v3RobloxEyes"
+    "lens": 20
    },
    "flight": [
     {
@@ -1724,47 +1831,46 @@
      "at": 80.667,
      "pose": {
       "position": [
-       -252.114,
-       15.396,
-       -4.462
+       -257,
+       7.5,
+       15
       ],
       "target": [
-       -257.029,
-       15.396,
-       -7.904
+       -260,
+       5.5,
+       -6
       ],
-      "lens": 60,
-      "label": "eyes ECU, dark",
-      "look": "v3RobloxEyes"
+      "lens": 20
      }
     }
    ]
   },
   "38": {
-   "pick": "E",
-   "score": 8.8,
-   "forced": false,
-   "prefer": [
-    "A"
+   "pick": "A",
+   "score": 0,
+   "rejected": [
+    "R2 hero 0 % visible"
    ],
-   "best": 10,
+   "failed": "nothing survived",
+   "best": 0,
    "why": [
-    "lum 0.24"
+    "MUST SEE off screen",
+    "lum -1.00"
    ],
    "t": 83.067,
    "place": "edge",
    "pose": {
     "position": [
-     -0.96,
-     8.905,
-     -18.704
+     -21.648,
+     12,
+     27.031
     ],
     "target": [
-     5.87,
-     5.3,
-     -9.96
+     -17.182,
+     2,
+     39.773
     ],
-    "lens": 70
+    "lens": 22
    },
    "flight": [
     {
@@ -1772,46 +1878,44 @@
      "at": 83.067,
      "pose": {
       "position": [
-       -0.96,
-       8.905,
-       -18.704
+       -21.648,
+       12,
+       27.031
       ],
       "target": [
-       5.87,
-       5.3,
-       -9.96
+       -17.182,
+       2,
+       39.773
       ],
-      "lens": 70
+      "lens": 22
      }
     }
    ]
   },
   "39": {
-   "pick": "A",
-   "score": 8.8,
-   "forced": false,
-   "prefer": [
-    "C",
-    "F"
-   ],
-   "best": 8.8,
+   "pick": "B",
+   "score": 4,
+   "rejected": [],
+   "failed": null,
+   "best": 4,
    "why": [
-    "lum 0.23"
+    "lum 0.13",
+    "Deer fills 52 % of the frame"
    ],
    "t": 84.45,
    "place": "camp",
    "pose": {
     "position": [
-     9.091,
-     14.25,
-     -6.171
+     -1.107,
+     4.03,
+     -4.185
     ],
     "target": [
-     -3.86,
-     2,
-     -0.026
+     -7.72,
+     9.489,
+     -0.053
     ],
-    "lens": 22
+    "lens": 32
    },
    "flight": [
     {
@@ -1819,48 +1923,44 @@
      "at": 84.45,
      "pose": {
       "position": [
-       9.091,
-       14.25,
-       -6.171
+       -1.107,
+       4.03,
+       -4.185
       ],
       "target": [
-       -3.86,
-       2,
-       -0.026
+       -7.72,
+       9.489,
+       -0.053
       ],
-      "lens": 22
+      "lens": 32
      }
     }
    ]
   },
   "40": {
-   "pick": "F",
-   "score": 7.6,
-   "forced": true,
-   "prefer": [
-    "F",
-    "B"
-   ],
-   "best": 8.2,
+   "pick": "D",
+   "score": 3.7,
+   "rejected": [],
+   "failed": "F rejected",
+   "best": 4,
    "why": [
-    "lum 0.34",
-    "tilt -82°"
+    "lum 0.10",
+    "Deer fills 53 % of the frame"
    ],
    "t": 86.617,
    "place": "camp",
    "pose": {
     "position": [
-     1.8,
-     21,
-     0.6
+     -0.252,
+     5.047,
+     2.786
     ],
     "target": [
-     1.8,
-     0,
-     3.6
+     1.975,
+     7.872,
+     6.151
     ],
-    "lens": 35,
-    "label": "top-down (rhyme)"
+    "lens": 30
    },
    "flight": [
     {
@@ -1868,65 +1968,93 @@
      "at": 86.617,
      "pose": {
       "position": [
-       1.8,
-       21,
-       0.6
+       -0.252,
+       5.047,
+       2.786
       ],
       "target": [
-       1.8,
-       0,
-       3.6
+       1.975,
+       7.872,
+       6.151
       ],
-      "lens": 35,
-      "label": "top-down (rhyme)"
+      "lens": 30
      }
     }
    ]
   },
   "41": {
-   "pick": "E",
-   "score": 6.9,
-   "forced": true,
-   "prefer": [
-    "C",
-    "F"
+   "pick": "A",
+   "score": 0,
+   "rejected": [
+    "R3 blob 54 %"
    ],
-   "best": 10,
-   "why": [
-    "lum 0.26",
-    "2 backs of head"
-   ],
+   "failed": "nothing survived",
+   "best": 0,
+   "why": [],
    "t": 87.933,
    "place": "camp",
    "pose": {
     "position": [
-     9.302,
-     4.258,
-     2.836
+     -8.854,
+     14.25,
+     -10.497
     ],
     "target": [
-     4.3,
-     1.8,
-     6.3
+     0.599,
+     2,
+     2.766
     ],
-    "lens": 70
+    "lens": 22
    },
+   "practicals": [
+    {
+     "kind": "campfire",
+     "id": "pick_41_0",
+     "at": [
+      5.3,
+      2.8,
+      5.8
+     ],
+     "scale": 0.01,
+     "seed": 1,
+     "light": {
+      "color": [
+       1,
+       0.8,
+       0.55
+      ],
+      "i": 220,
+      "range": 35,
+      "up": 0
+     },
+     "fade": {
+      "at": 87.1,
+      "from": 0,
+      "to": 1,
+      "dur": 0.04
+     },
+     "out": {
+      "at": 89.65,
+      "dur": 0.04
+     }
+    }
+   ],
    "flight": [
     {
      "type": "fixed",
      "at": 87.933,
      "pose": {
       "position": [
-       9.302,
-       4.258,
-       2.836
+       -8.854,
+       14.25,
+       -10.497
       ],
       "target": [
-       4.3,
-       1.8,
-       6.3
+       0.599,
+       2,
+       2.766
       ],
-      "lens": 70
+      "lens": 22
      }
     }
    ]
@@ -1934,11 +2062,8 @@
   "42": {
    "pick": "F",
    "score": 10,
-   "forced": false,
-   "prefer": [
-    "E",
-    "F"
-   ],
+   "rejected": [],
+   "failed": null,
    "best": 10,
    "why": [],
    "t": 91.3,
