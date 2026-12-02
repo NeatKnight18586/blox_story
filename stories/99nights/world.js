@@ -48,6 +48,21 @@ const live = g => { g.traverse(o => { o.userData.live = true; }); return g; };
 
 import {createFx3} from '../../engine/fx3.js';
 
+// FARM CC0 (director 2026-12-02): when the farm asset cache exists (renders/cache/assets/manifest.json, assets/realism.json slots), the forest floor,
+// bark and rock materials take real Poly Haven CC0 maps (albedo + normal + roughness) instead of the procedural patterns; locally (no cache) nothing changes.
+let CC0 = null;
+export async function preload(base) {
+  try { const r = await fetch(new URL('renders/cache/assets/manifest.json', base)); if (!r.ok) return; const man = await r.json(), L = new T.TextureLoader();
+    const load = async slot => { const e = man.materials?.[slot]; if (!e?.maps) return null; const out = {};
+      for (const k of ['albedo', 'normal', 'rough']) { const f = e.maps[k]; if (!f) continue; const t = await L.loadAsync(new URL(`renders/cache/assets/${e.id}/${f}`, base).href); t.wrapS = t.wrapT = T.RepeatWrapping; if (k === 'albedo') t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; out[k] = t; }
+      return out.albedo ? {...out, id: e.id} : null; };
+    CC0 = {floor: await load('city_forest'), bark: await load('bark'), rock: await load('city_cliff')};
+    console.log('99nights CC0 ' + JSON.stringify(Object.fromEntries(Object.entries(CC0).map(([k, v]) => [k, v?.id ?? null])))); } catch (e) { console.log('99nights CC0 none: ' + e.message); } }
+const CC0_OF = {mud: 'floor', grass: 'floor', moss: 'floor', bark: 'bark', rock: 'rock'}, CC0_TINT = {floor: '#9c9886', bark: '#a39282', rock: '#aaa7a2'};
+function applyCC0(scene) { if (!CC0) return; const seen = new Set();
+  scene.traverse(o => { if (!o.isMesh && !o.isInstancedMesh) return; for (const m of [].concat(o.material ?? [])) { if (!m || seen.has(m) || !m.isMeshStandardMaterial) continue; seen.add(m);
+    const slot = CC0_OF[m.userData?.pattern], c = slot && CC0[slot]; if (!c) continue; m.map = c.albedo; if (c.normal) m.normalMap = c.normal; if (c.rough) { m.roughnessMap = c.rough; m.roughness = 1; } m.color.set(CC0_TINT[slot]); m.userData.cc0 = c.id; m.needsUpdate = true; } }); }
+
 export function build(scene, {P, B, A, M, PR, TR, BI, V, W, look, spec}) {
   const state = {wave: null, night: 10, glowCamp: 1}, anchors = {}, movers = [], R = B.rng(99);
   const std = (pattern, color, o = {}) => M.std(pattern, color, {hero: false, ...o});
@@ -287,5 +302,10 @@ export function build(scene, {P, B, A, M, PR, TR, BI, V, W, look, spec}) {
   for (const e of spec?.fireWin ?? []) { const fx = createFx3(scene, [{kind: 'campfire', id: e.id, at: e.at, scale: e.scale ?? 1, seed: e.seed ?? 1, ...(e.logs ? {logs: true} : {})}], {groundY}), g = scene.getObjectByName('fx3:' + e.id); if (g) FW.push({e, fx, g}); }
   if (FW.length) movers.push({update(t) { for (const f of FW) { const w = f.e.win.find(([a, b]) => t >= a && t < b); f.g.visible = !!w; if (!w) continue; const dur = f.e.dur ?? .6;
     f.fx.update(t, {cam: lastCam, rain: 0, fireOut: tt => { if (w[1] > 1e8) return {k: 1, smoke: 0}; const x = (tt - (w[1] - dur)) / dur; return x <= 0 ? {k: 1, smoke: 0} : {k: 1 - smooth(x), smoke: 0}; }}); } }});
-  return {anchors, groundY, PROPS, update(t) { for (const m of movers) m.update?.(t); }, onCamera(p) { lastCam = p; }, setState, tex: {}};
+  applyCC0(scene);
+  // row 11 black square (picker trace): a cast hair mesh carries a ZERO-LENGTH normal → NaN in the lit shader → bloom smears it into a black screen block.
+  // Story-local repair (the hair module stays frozen): once, every mesh named 'hair' gets its degenerate normals set to +y.
+  let hairFixed = false; const fixHair = () => { if (hairFixed) return; hairFixed = true; scene.traverse(o => { if (!o.isMesh || o.name !== 'hair') return; const n = o.geometry?.attributes?.normal; if (!n) return; let k = 0;
+    for (let i = 0; i < n.count; i++) if (!(Math.hypot(n.getX(i), n.getY(i), n.getZ(i)) > 1e-6)) { n.setXYZ(i, 0, 1, 0); k++; } if (k) n.needsUpdate = true; }); };
+  return {anchors, groundY, PROPS, update(t) { fixHair(); for (const m of movers) m.update?.(t); }, onCamera(p) { lastCam = p; }, setState, tex: {}};
 }

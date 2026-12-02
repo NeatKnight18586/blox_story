@@ -135,6 +135,15 @@
       ],
       "search": "forest"
     },
+    "bark": {
+      "candidates": [
+        "bark_brown_02",
+        "bark_willow_02",
+        "pine_bark",
+        "bark_brown_01"
+      ],
+      "search": "bark"
+    },
     "city_cliff": {
       "candidates": [
         "rock_face",

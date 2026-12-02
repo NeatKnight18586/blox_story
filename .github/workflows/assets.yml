@@ -29,7 +29,7 @@ concurrency:
 jobs:
   assets:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 180   # 99nights shot picker (~500 candidates with CC0 maps)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -156,8 +156,34 @@ jobs:
           git config user.name "blox-farm"; git config user.email "actions@users.noreply.github.com"
           git add review/look3/look-sheet-farm.png review/look3/look3-farm-measures.json
           git diff --cached --quiet || { git commit -m "LOOK V3: farm sheet with CC0 textures (run ${{ github.run_id }})"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
+      - name: 99nights SHOT PICKER with CC0 textures (director pass 2026-12-02; survivors + warnings, picks-N sheets)
+        if: github.event_name == 'push' && contains(steps.req.outputs.line, 'shotpick99')
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
+          pip install --break-system-packages pillow >/dev/null 2>&1 || pip install pillow
+          node scripts/v2/tex4.js; node scripts/v2/matcap4.js
+          cp stories/99nights/episode.json /tmp/episode.json
+          python3 scripts/v2/lock2brief.py --story 99nights
+          node scripts/v2/brief2spec.js --story 99nights
+          node stories/99nights/previs.js
+          cmp stories/99nights/episode.json /tmp/episode.json || { echo "::warning::previs regeneration differs from the committed episode.json; the committed one is kept"; cp /tmp/episode.json stories/99nights/episode.json; }
+          node stories/99nights/picker.js
+          t0=$(date +%s); node scripts/v2/shotpick.js --rows stories/99nights/build/pick-rows.json | tee shotpick.log | tail -3; t1=$(date +%s)
+          grep -m1 "99nights CC0" shotpick.log || echo "no CC0 line"
+          python3 scripts/v2/picksheet.py --rows stories/99nights/build/pick-rows.json
+          python3 - "$((t1 - t0))" "${{ github.run_id }}" <<'PY'
+          import json, sys, re
+          log = open('shotpick.log').read(); cc0 = re.search(r'99nights CC0 (\{.*\})', log)
+          json.dump({'pickerSeconds': int(sys.argv[1]), 'run': sys.argv[2], 'cc0': json.loads(cc0.group(1)) if cc0 else None}, open('review/99nights/farm-run.json', 'w'), indent=1)
+          PY
+          cat review/99nights/farm-run.json
+          git config user.name "blox-farm"; git config user.email "actions@users.noreply.github.com"
+          git add review/99nights/picks-*.png review/99nights/candidates.json review/99nights/farm-run.json
+          git rm -q --cached --ignore-unmatch review/99nights/picks-only.png review/99nights/picks.json review/99nights/framecheck-picks.json
+          git diff --cached --quiet || { git commit -m "99nights SHOT PICKER: farm candidates with CC0 textures (run ${{ github.run_id }})"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: Realism spike (farm numbers + sheet)
-        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3')) || inputs.measure
+        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'shotpick99')) || inputs.measure
         run: |
           npm ci
           npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
@@ -168,7 +194,7 @@ jobs:
           python3 scripts/v2/realism-ab.py
           cat review/realism/realism.json | head -c 4000
       - name: Blender headless bake probe
-        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3')) || inputs.blender
+        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'shotpick99')) || inputs.blender
         run: |
           t0=$(date +%s); sudo apt-get update -qq && sudo apt-get install -y -qq blender >/dev/null; t1=$(date +%s)
           blender --version | head -1
@@ -185,7 +211,7 @@ jobs:
         if: always()
         with: {name: realism, path: 'review/realism/', retention-days: 14}
       - name: Commit review material (never the assets)
-        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3')) || inputs.measure || inputs.blender
+        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'shotpick99')) || inputs.measure || inputs.blender
         run: |
           git config user.name "blox-farm"; git config user.email "actions@users.noreply.github.com"
           git add review/realism assets/LICENSES.md

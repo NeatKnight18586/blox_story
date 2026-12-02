@@ -7,7 +7,9 @@
 // Thresholds are fixed (never lowered to make a row pass: report the row).
 import {gunzipSync, gzipSync} from 'node:zlib';
 
-export const REJECT = {backDeg: 100, visible: .85, flatStd: .02, blob: .15, insertArea: .20, insertLum: .40, insertRing: .12, ringPx: 20, refW: 270};
+export const REJECT = {backDeg: 100, visible: .85, flatStd: .02, blob: .15, insertArea: .20, insertLum: .40, insertRing: .12, ringPx: 20, refW: 270,
+  deerH: .60, skullLum: .30, skullArea: .10, flare: .04, flareLum: .98, subjectLum: .40};   // director pass: Deer ≤ 60 % of the frame height, skull dark + never filling, no fire flare
+// R3 (dead blob) and subject luminance < 0.40 are WARNINGS (director 2026-12-02), shown on the sheet; R1, R2, R4 + the Deer / G / flare / whole-insert checks are HARD.
 const D2R = Math.PI / 180;
 // R1: facing = [sin yaw, cos yaw] (yaw in degrees, the spec convention), from subject foot to camera on the ground plane
 export function backAngle(yawDeg, subj, cam) { const f = [Math.sin(yawDeg * D2R), Math.cos(yawDeg * D2R)], v = [cam[0] - subj[0], cam[2] - subj[2]], l = Math.hypot(...v) || 1;
@@ -44,9 +46,20 @@ export function rejects(x) { const fails = [], m = {};
   for (const b of x.backs ?? []) { m['R1:' + b.name] = +b.angle.toFixed(1); if (!judgeR1(b.angle, b)) fails.push(`R1 back ${b.name} ${b.angle.toFixed(0)}°`); }
   for (const o of x.occl ?? []) { const v = visibleShare(o.alone, o.scene); m['R2:' + o.name] = +v.toFixed(3); if (o.alone.some(Boolean) && !judgeR2(v)) fails.push(`R2 ${o.name} ${(v * 100).toFixed(0)} % visible`); }
   const B = x.blob ?? (x.luma && x.sky ? {luma: x.luma, sky: x.sky, w: x.w, h: x.h} : null);   // R3 on the full frame when given
-  if (B) { const b = deadBlob(B.luma, B.sky, B.w, B.h); m.R3 = +b.toFixed(3); if (!judgeR3(b)) fails.push(`R3 blob ${(b * 100).toFixed(0)} %`); }
+  const warns = []; if (B) { const b = deadBlob(B.luma, B.sky, B.w, B.h); m.R3 = +b.toFixed(3); if (!judgeR3(b)) warns.push(`R3 blob ${(b * 100).toFixed(0)} %`); }
   if (x.insert) { const q = insertRead(x.insert, x.luma, x.w, x.h); Object.assign(m, {R4area: +q.area.toFixed(3), R4lum: +q.lum.toFixed(3), R4ring: +q.contrast.toFixed(3)}); if (!judgeR4(q)) fails.push(`R4 insert area ${(q.area * 100).toFixed(0)} % lum ${q.lum.toFixed(2)} ring Δ ${q.contrast.toFixed(2)}`); }
-  return {ok: !fails.length, fails, m}; }
+  if (x.subjectLum != null && x.subjectLum >= 0 && x.subjectLum < REJECT.subjectLum) warns.push(`lum ${x.subjectLum.toFixed(2)}`);
+  if (x.whole && x.insertAlone) { const t = edgesTouched(x.insertAlone, x.w, x.h).filter(e => !(x.whole === 'bottom-ok' && e === 'bottom')); if (t.length) fails.push(`R4 insert not whole (cut at the ${t.join(' + ')})`); }   // 'bottom-ok': a prop on posts (the board) may lose its posts
+  if (x.deer) { const e = extent(x.deer, x.w, x.h); m.deerH = +e.hShare.toFixed(3); if (e.n && e.hShare > REJECT.deerH) fails.push(`DEER ${(e.hShare * 100).toFixed(0)} % of frame height (≤ 60)`); }
+  if (x.skull && x.luma) { let n = 0, s = 0; for (let i = 0; i < x.skull.length; i++) if (x.skull[i]) { n++; s += x.luma[i]; } const a = n / (x.w * x.h), l = n ? s / n : 0; m.skullArea = +a.toFixed(3); m.skullLum = +l.toFixed(3);
+    if (n > 4 && l > REJECT.skullLum) fails.push(`SKULL lit (lum ${l.toFixed(2)})`); if (a > REJECT.skullArea) fails.push(`SKULL fills ${(a * 100).toFixed(0)} %`); }
+  if (x.kidHead) { const e = extent(x.kidHead, x.w, x.h); if (!e.n || e.y0 <= 0 || e.x0 <= 0 || e.x1 >= x.w - 1 || e.y1 >= x.h - 1) fails.push('G kid head not whole'); }
+  if (x.luma) { let b = 0; for (const v of x.luma) if (v >= REJECT.flareLum) b++; m.blown = +(b / x.luma.length).toFixed(3); if (b / x.luma.length > REJECT.flare) fails.push(`FLARE ${(b / x.luma.length * 100).toFixed(0)} % blown`); }
+  return {ok: !fails.length, fails, warns, m}; }
+export function extent(mask, w, h) { let n = 0, x0 = w, x1 = -1, y0 = h, y1 = -1; for (let i = 0; i < mask.length; i++) if (mask[i]) { n++; const x = i % w, y = (i / w) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  return {n, x0, x1, y0, y1, hShare: n ? (y1 - y0 + 1) / h : 0}; }
+export function edgesTouched(mask, w, h) { const e = extent(mask, w, h); if (!e.n) return ['nowhere']; return [e.y0 <= 0 && 'top', e.y1 >= h - 1 && 'bottom', e.x0 <= 0 && 'left', e.x1 >= w - 1 && 'right'].filter(Boolean); }
+export function touchesEdge(mask, w, h) { const e = extent(mask, w, h); if (!e.n) return 'nowhere'; return e.y0 <= 0 ? 'top' : e.y1 >= h - 1 ? 'bottom' : e.x0 <= 0 ? 'left' : e.x1 >= w - 1 ? 'right' : null; }
 // packing (browser → node, fixtures): masks as bits, luminance as bytes, base64 + gzip for fixtures
 export const unpackBits = (b64, n) => { const b = Buffer.from(b64, 'base64'), out = new Uint8Array(n); for (let i = 0; i < n; i++) out[i] = (b[i >> 3] >> (i & 7)) & 1; return out; };
 export const unpackLuma = b64 => Float32Array.from(Buffer.from(b64, 'base64'), v => v / 255);

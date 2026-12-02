@@ -267,7 +267,7 @@
   "rib": {
    "kind": "organic",
    "pattern": "bone",
-   "color": "#C9BDA6",
+   "color": "#5A5348",
    "roughness": 0.85,
    "bone": 0.25,
    "repeat": [
@@ -279,13 +279,13 @@
   "skull": {
    "kind": "organic",
    "pattern": "bone",
-   "color": "#DDD5C4",
+   "color": "#5C564C",
    "roughness": 0.95,
    "bone": 0.32,
    "boneWhite": [
-    0.26,
-    0.22,
-    0.17
+    0.02,
+    0.018,
+    0.015
    ],
    "cc0": [
     "plaster",

@@ -56,6 +56,7 @@ const AUTHORED = (n, f0) => ({1: {custom: {A: CRANE0, B: CRANE1, C: TOPDOWN}, fo
   21: {custom: {A: REVEAL0, B: REVEAL1}, force: 'B', stops: [['A', r3(f0 / F + .15)], ['B', null]]}, 37: {custom: {E: EYES}, force: 'E'},
   38: {force: 'B'}})[n] ?? (FORCE_E.includes(n) ? {force: 'E'} : {});
 // R4 (insert read): the world object behind each insert anchor (picker masks it), and the small practical lights that make the failing inserts read (owner: rows 12, 13, 14b, 33, 41)
+AN.board.whole = 'bottom-ok';   // row 13: the board fully in frame ("NIGHT 30" readable)
 const OBJ = {board: ['tallyBoard', 3], axeCamp: ['axe', 2.5], axeCave: ['axe', 5], hoof: ['hoofprints', 30], tent0: ['tent', 2.5], tents3: ['tent', 9], trunk: ['flyerTree', 4], marshmallow: ['marshmallowStick', 4], sleepingBag: ['sleepingBag', 2.5]};
 for (const [k, [obj, objR]] of Object.entries(OBJ)) Object.assign(AN[k], {obj, objR});
 const WARM = [1, .8, .55], LIGHTS = {12: [{at: [AN.hoof.p[0], 2.4, AN.hoof.p[2]], i: 2.4, range: 6, color: WARM}], 13: [{at: [5.36, 5.6, -11.4], i: 2.4, range: 4.5, color: WARM}],

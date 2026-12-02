@@ -21,7 +21,7 @@ const tanH = lens => Math.tan(lensFov(lens) * D2R / 2);   // half-height of the 
 // ---------- pure: subjects, poses, projection, score, pick ----------
 export function subjectOf(ref, geo, anchors, eyesK = {}) {
   if (!ref) return null;
-  if (ref.startsWith('anchor:')) { const a = anchors[ref.slice(7)]; return a ? {kind: 'anchor', name: ref, p: a.p, H: a.H, face: a.face ? hz([a.face[0], 0, a.face[1]]) : null, from: a.from ?? null, elev: a.elev ?? null, obj: a.obj ?? null, objR: a.objR ?? 3, foot: [a.p[0], a.p[1] - a.H / 2, a.p[2]]} : null; }
+  if (ref.startsWith('anchor:')) { const a = anchors[ref.slice(7)]; return a ? {kind: 'anchor', name: ref, p: a.p, H: a.H, face: a.face ? hz([a.face[0], 0, a.face[1]]) : null, from: a.from ?? null, elev: a.elev ?? null, whole: a.whole ?? false, obj: a.obj ?? null, objR: a.objR ?? 3, foot: [a.p[0], a.p[1] - a.H / 2, a.p[2]]} : null; }
   const [mode, nm] = ref.includes(':') ? ref.split(':') : ['body', ref], g = geo[nm]; if (!g?.visible) return null;
   const h = g.max[1] - g.min[1], k = eyesK[nm] ?? .87, c = [(g.min[0] + g.max[0]) / 2, 0, (g.min[2] + g.max[2]) / 2], eyes = [c[0], g.min[1] + h * k, c[2]], fwd = g.yaw != null ? [Math.sin(g.yaw * D2R), 0, Math.cos(g.yaw * D2R)] : hz(g.fwd);   // facing = the spec yaw (R1)
   if (mode === 'face') return {kind: 'face', name: nm, actor: nm, p: eyes, H: Math.max(.9, h * (nm === 'DEER' ? .2 : .3)), face: fwd, foot: [c[0], g.min[1], c[2]], eyes, h};
@@ -67,13 +67,13 @@ export function candidates(row, geo, anchors, eyesK) {
     out.E = o(f, 85); out.F = o(add(f, [0, 2, 0]), 20); return custom(clampAll(out, row), row, geo, anchors, eyesK); }
   const H0 = S.h ?? S.H, foot = S.foot, big = H0 > 12;   // big = the Deer (22 studs)
   // B: front ¾ medium shot (waist-up of a kid; head + chest of the Deer), camera near eye height of a kid
-  if (big) { const lens = 32, vis = H0 * .55, d = vis / (2 * tanH(lens)) + .6, dir = rotY(faceDir, 32), aim = foot[1] + H0 * .7;
+  if (big) { const lens = 32, vis = H0 / .5, d = vis / (2 * tanH(lens)) + .6, dir = rotY(faceDir, 32), aim = foot[1] + H0 * .5;   // director: the Deer ≤ 60 % of the frame height
     const p = add([foot[0], 0, foot[2]], scl(dir, d)); p[1] = foot[1] + 4; out.B = pose(p, clampPitch(p, [foot[0], aim, foot[2]]), lens); }
   else { const f = FR.B, top = foot[1] + H0, q = clearestRot(r => frameOn(foot, top, foot[1], f.yT, f.yT + f.h, rotY(faceDir, r), foot[1] + H0 * .62, f.lens), S, geo, [32, -32, 55, -55, 0, 80, -80]); out.B = pose(q.position, q.target, f.lens); }   // sits back: the environment plane behind
   // C: low-angle hero: lens 24, camera 0.7 above the ground, the whole body, tilt up ≤ +35°
   if (!big) { const f = FR.C, q = clearestRot(r => frameOn(foot, foot[1] + H0, foot[1], f.yT, f.yT + f.h, rotY(faceDir, r), groundAt(row) + 1.8, f.lens), S, geo, [-24, 24, -50, 50, 0, 75, -75]); out.C = pose(q.position, q.target, f.lens); }
   else { const lens = 24, vis = H0 * 1.25, dir = rotY(faceDir, -24); let d = vis / (2 * tanH(lens)) * .8; const aim = foot[1] + H0 * .62, ch = groundAt(row) + .7;
-    if (big) d = Math.max(d, (aim - ch) / Math.tan(30 * D2R));   // the Deer: tilt ≤ 30° at the aim point (+35° max at the eyes)
+    if (big) d = Math.max(d, (aim - ch) / Math.tan(30 * D2R), H0 / .5 / (2 * tanH(lens)));   // the Deer: tilt ≤ 30° at the aim point (+35° max at the eyes)
     const p = add([foot[0], 0, foot[2]], scl(dir, d)); p[1] = ch; out.C = pose(p, clampPitch(p, [foot[0], aim, foot[2]]), lens); }
   // D: over-the-shoulder toward the action: behind a near group member (not the subject) looking at the subject; else over the subject toward the action
   { const lens = 30, F2 = G.filter(x => x.name !== S.name && x.kind === 'actor' && x.name !== 'DEER').sort((a, b) => len(sub(a.foot, foot)) - len(sub(b.foot, foot)))[0];
@@ -91,10 +91,10 @@ export function candidates(row, geo, anchors, eyesK) {
   { const lens = 26, M = G.length >= 2 ? G : [S, ...G.filter(x => x.name !== S.name)].slice(0, 2); const pts = M.map(x => x.foot);
     const cen = scl(pts.reduce((a, b) => add(a, b), [0, 0, 0]), 1 / pts.length), fsum = M.reduce((a, x) => add(a, x.face ?? [0, 0, 0]), [0, 0, 0]);
     const dir = person ? hz(add(scl(faceDir, 1.5), scl(fsum, 1 / M.length))) : len(fsum) > .3 ? hz(fsum) : faceDir, right = [dir[2], 0, -dir[0]], spread = Math.max(2, ...pts.map(q => Math.abs((q[0] - cen[0]) * right[0] + (q[2] - cen[2]) * right[2])) ) * 2 + 3;
-    const hmax = Math.max(...M.map(x => x.h ?? x.H)), d = Math.max(spread / (2 * tanH(lens) * ASP), hmax * 1.15 / (2 * tanH(lens))), p = add([cen[0], 0, cen[2]], scl(rotY(dir, 12), d));
+    const hmax = Math.max(...M.map(x => x.h ?? x.H)), d = Math.max(spread / (2 * tanH(lens) * ASP), hmax * (hmax > 12 ? 2 : 1.15) / (2 * tanH(lens))), p = add([cen[0], 0, cen[2]], scl(rotY(dir, 12), d));
     p[1] = g0 + (hmax > 12 ? 4.5 : 3.4); out.F = pose(p, clampPitch(p, [cen[0], g0 + Math.min(hmax * .5, 6), cen[2]]), lens); }
   // insert variants (R4: the object must fill ≥ 20 % and read): five framings of an anchor object; the best surviving one becomes E
-  if (I.kind === 'anchor' && !I.from) { const base0 = I.face ?? hz(sub(C, I.p)); [[0, 25, .6], [35, 30, .7], [-35, 30, .7], [0, 55, .75], [70, 35, .65]].forEach(([az, el, fill], k) => {
+  if (I.kind === 'anchor' && !I.from) { const base0 = I.face ?? hz(sub(C, I.p)); [[0, 25, .6], [35, 30, .7], [-35, 30, .7], [0, 55, .75], [70, 35, .65], [0, 15, .32], [25, 22, .4]].forEach(([az, el, fill], k) => {
       const lens = 50, d = I.H / (fill * 2 * tanH(lens)), dir = rotY(base0, az), q = add(I.p, add(scl(dir, d * Math.cos(el * D2R)), [0, d * Math.sin(el * D2R), 0])); q[1] = Math.max(q[1], g0 + .6);
       out['E' + (k + 1)] = pose(q, I.p, lens); }); }
   // G: reaction two-shot on Deer rows: a kid's face front / ¾ in the foreground (head 15–25 % of the frame), the Deer's eyes behind them
@@ -104,6 +104,8 @@ export function candidates(row, geo, anchors, eyesK) {
       for (let th = -180; th < 180; th += 10) { const dir = rotY(K.face, th), c = add(head, scl(dir, d)); c[1] = head[1] + .2; if (c[1] < g0 + .8) continue;
         for (const s of [.25, .4, .55]) { const tg = add(head, scl(sub(Dr.eyes, head), s)), P = pose(c, tg, lens), qk = project(P, head), qd = project(P, Dr.eyes);
           if (qk.z <= 0 || qd.z <= qk.z + 2 || Math.abs(qk.x) > .8 || Math.abs(qk.y) > .8 || Math.abs(qd.x) > .85 || Math.abs(qd.y) > .9) continue;
+          const qt = project(P, [head[0], head[1] + headH * .7, head[2]]), qb = project(P, [head[0], head[1] - headH * .6, head[2]]), qf = project(P, Dr.foot), qtop = project(P, [Dr.foot[0], Dr.foot[1] + Dr.h, Dr.foot[2]]);
+          if (Math.abs(qt.y) > .92 || Math.abs(qb.y) > .92 || (Math.min(1, qtop.y) - Math.max(-1, qf.y)) / 2 > .6) continue;   // the kid's whole head in frame; the Deer ≤ 60 % of the frame height
           const kidA = Math.abs(th), deerV = hz(sub(c, Dr.foot)), deerA = Math.acos(Math.max(-1, Math.min(1, Dr.face[0] * deerV[0] + Dr.face[2] * deerV[2]))) / D2R, sep = Math.abs(qk.x - qd.x);
           if (kidA > 100 || deerA > 100) continue; const sc = Math.max(kidA, deerA) - 30 * Math.min(.5, sep);
           if (!best || sc < best.sc) best = {sc, P: {...P, label: `reaction ${K.name}`, kid: K.name}}; } } }
@@ -148,20 +150,20 @@ export function prePick(rows, scores, bonus = (i, t) => ((rows[i].prefer ?? []).
   let t = Object.entries(best[n - 1]).sort((a, b) => b[1] - a[1])[0][0]; const out = new Array(n); for (let i = n - 1; i >= 0; i--) { out[i] = t; t = from[i][t]; } return out; }
 
 // ---------- browser ----------
-export const KEYS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'E1', 'E2', 'E3', 'E4', 'E5'];   // E1–E5: insert variants (the best surviving one is shown / picked as E)
+export const KEYS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7'];   // E1–E5: insert variants (the best surviving one is shown / picked as E)
 const MW = 135, MH = 240;   // measure resolution (masks, luminance): half the thumbnail
 const SC = .01, lightEntry = (id, L, t0, t1) => ({kind: 'campfire', id, at: L.at, scale: SC, seed: 1, light: {color: L.color ?? [1, .85, .65], i: r3(L.i / SC), range: r3(L.range / Math.sqrt(SC)), up: 0}, fade: {at: r3(t0), from: 0, to: 1, dur: .04}, out: {at: r3(t1), dur: .04}});
 const rowLights = rows => rows.flatMap(r => (r.lights ?? []).map((L, k) => lightEntry(`pick_${r.row}_${k}`, L, r.f0 / 60, r.f1 / 60)));   // FIRST in fx3: look v3 lights only the first 4 active practicals
 const shotOf = (id, frames, p, o = {}) => ({id, frames, move: 'push', size: o.size ?? 'medium', from: {position: p.position, target: p.target, fov: r3(p.fov ?? lensFov(p.lens))}, to: {position: p.position, target: p.target, fov: r3(p.fov ?? lensFov(p.lens))}, see: [], ...(o.hookLight ? {hookLight: true} : {}), ...(o.look ? {look: o.look} : {})});
 function specWith(base, rows, posesOf) {   // one static shot per candidate frame (rows: f0 … frame … frame+k … f1); every frame of the episode covered
-  const shots = []; let f = 0; const SZ = {A: 'wide', E: 'insert', E1: 'insert', E2: 'insert', E3: 'insert', E4: 'insert', E5: 'insert'};
+  const shots = []; let f = 0; const SZ = {A: 'wide', E: 'insert', E1: 'insert', E2: 'insert', E3: 'insert', E4: 'insert', E5: 'insert', E6: 'insert', E7: 'insert'};
   for (const r of rows) { if (r.f0 !== f) throw Error(`row ${r.row}: frames not contiguous (${r.f0} ≠ ${f})`); const P = posesOf(r), o = {hookLight: r.hookLight, look: r.look}, first = P.A ?? Object.values(P)[0];
     if (r.frame > r.f0) shots.push(shotOf(`p${r.row}_pre`, r.frame - r.f0, first, o));
     KEYS.forEach(t => shots.push(shotOf(`p${r.row}${t}`, 1, P[t] ?? first, {...o, size: SZ[t] ?? 'medium', ...(P[t]?.look ? {look: P[t].look} : {})})));
     if (r.f1 > r.frame + KEYS.length) shots.push(shotOf(`p${r.row}_post`, r.f1 - r.frame - KEYS.length, first, o)); f = r.f1; }
   const {shots: _s, ...rest} = base; return {...rest, fx3: [...rowLights(rows), ...(base.fx3 ?? [])], shots, note: 'SHOT PICKER candidate spec (scripts/v2/shotpick.js): static single-frame candidates, not an episode'}; }
 export async function openSpec(browser, server, file) {
-  const page = await browser.newPage(), errs = []; page.on('pageerror', e => errs.push(e.message));
+  const page = await browser.newPage(), errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { const t = m.text(); if (/^99nights CC0/.test(t)) console.log(t); });   // the world reports its CC0 maps (farm)
   await page.goto(`${server.url}/engine/episode.html?spec=${encodeURIComponent(file)}&aa=1`);
   await page.waitForFunction(() => window.__episode || document.title === 'error', null, {timeout: 600000});
   if (!(await page.evaluate(() => !!window.__episode))) throw Error(file + ': ' + errs.join('; ')); return page; }
@@ -175,19 +177,21 @@ export const MEASURE = async ([f, W, H, w, h, items, aloneKeys, png0]) => { cons
   const L = E.lumaAt(f, w, h), sc = E.debug.scene, cam = E.debug.camera, rd = E.debug.renderer, roots = E.castRoots();
   let Basic = null, Col = null; sc.traverse(o => { for (const m of [].concat(o.material ?? [])) { if (!Basic && m?.isMeshBasicMaterial) Basic = m.constructor; if (!Col && m?.color?.isColor) Col = m.color.constructor; } });
   const boxD = (o, p) => { let b = null; o.updateWorldMatrix(true, true); o.traverse(x => { if (!x.isMesh) return; if (!x.geometry.boundingBox) x.geometry.computeBoundingBox(); const m = x.geometry.boundingBox.clone().applyMatrix4(x.matrixWorld); b = b ? b.union(m) : m; }); if (!b) return 1e9; return Math.hypot(...[0, 1, 2].map(i => Math.max(b.min.getComponent(i) - p[i], 0, p[i] - b.max.getComponent(i)))); };
-  const owner = new Map(); items.forEach((it, i) => { const objs = it.kind === 'actor' ? [roots[it.name]].filter(Boolean) : []; if (it.kind === 'obj') sc.traverse(o => { if (o.name === it.name && !objs.some(q => { for (let p = o.parent; p; p = p.parent) if (p === q) return true; return false; }) && boxD(o, it.near) < (it.r ?? 3)) objs.push(o); });
-    for (const o of objs) o.traverse(x => { if (x.isMesh && !owner.has(x)) owner.set(x, i); }); });
-  const meshes = [], hid = []; sc.traverseVisible(o => { if (o.isSprite || o.isPoints || o.isLine || o.name === 'nightSky' || (o.isMesh && [].concat(o.material).some(m => m && m.transparent))) { hid.push(o); return; } if (o.isMesh) meshes.push(o); });
+  const owner = new Map(), sub0 = (root, test) => { const L = []; root?.traverse(o => { if (test(o)) L.push(o); }); return L; };
+  items.forEach((it, i) => { const objs = it.kind === 'actor' ? [roots[it.name]].filter(Boolean) : it.kind === 'face' ? sub0(roots[it.name], o => o.name === 'face_decal') : it.kind === 'head' ? sub0(roots[it.name], o => o.name === 'head').slice(0, 1) : it.kind === 'mat' ? sub0(roots[it.name], o => o.isMesh && [].concat(o.material).some(m => m?.name === it.mat)) : []; if (it.kind === 'obj') sc.traverse(o => { if (o.name === it.name && !objs.some(q => { for (let p = o.parent; p; p = p.parent) if (p === q) return true; return false; }) && boxD(o, it.near) < (it.r ?? 3)) objs.push(o); });
+    for (const o of objs) o.traverse(x => { if (x.isMesh && (!owner.has(x) || it.kind !== 'actor')) owner.set(x, i); }); });
+  const inCast = o => { for (let p = o; p; p = p.parent) if (Object.values(roots).includes(p)) return true; return false; };   // director: every actor part (hair cards included) is an occluder
+  const meshes = [], hid = []; sc.traverseVisible(o => { if (o.isSprite || o.isPoints || o.isLine || o.name === 'nightSky' || (o.isMesh && [].concat(o.material).some(m => m && m.transparent) && !inCast(o))) { hid.push(o); return; } if (o.isMesh) meshes.push(o); });
   for (const o of hid) o.visible = false; const mats = meshes.map(m => m.material), bg = sc.background, fog = sc.fog, ocs = rd.outputColorSpace; sc.fog = null; rd.setRenderTarget(null);
   const gl = rd.getContext(), px = new Uint8Array(w * h * 4), read = () => { gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px); const o = new Uint8Array(w * h * 4); for (let y = 0; y < h; y++) o.set(px.subarray((h - 1 - y) * w * 4, (h - y) * w * 4), y * w * 4); return o; };
   const pack = fn => { const b = new Uint8Array(Math.ceil(w * h / 8)); for (let i = 0; i < w * h; i++) if (fn(i)) b[i >> 3] |= 1 << (i & 7); let s = ''; for (const v of b) s += String.fromCharCode(v); return btoa(s); };
-  const mat = (r, g, b) => { const m = new Basic({color: new Col().setRGB(r, g, b)}); m.toneMapped = false; return m; }, K = mat(0, 0, 0), Wt = mat(1, 1, 1), ID = items.map((_, i) => mat((i + 1) / 255, 1, 0));
+  const mat = (r, g, b) => { const m = new Basic({color: new Col().setRGB(r, g, b)}); m.toneMapped = false; return m; }, K = mat(0, 0, 0), Wt = mat(1, 1, 1), ID = items.map((it, i) => { const m = mat((i + 1) / 255, 1, 0); if (it.kind === 'face') { m.polygonOffset = true; m.polygonOffsetFactor = -4; m.polygonOffsetUnits = -4; } return m; });
   rd.outputColorSpace = 'srgb-linear';
   sc.background = new Col().setRGB(0, 0, 1); meshes.forEach(m => { const i = owner.get(m); m.material = i === undefined ? K : ID[i]; }); rd.render(sc, cam); const idp = read();
   const scene = {}; items.forEach((it, i) => { scene[it.key] = pack(j => idp[j * 4] === i + 1 && idp[j * 4 + 1] === 255); }); const sky = pack(j => idp[j * 4 + 2] === 255 && idp[j * 4] === 0 && idp[j * 4 + 1] === 0);
   const area = {}; items.forEach((it, i) => { let n = 0; for (let j = 0; j < w * h; j++) if (idp[j * 4] === i + 1 && idp[j * 4 + 1] === 255) n++; area[it.key] = n / (w * h); });
   sc.background = new Col().setRGB(0, 0, 0); const alone = {};
-  for (const key of aloneKeys) { const i = items.findIndex(x => x.key === key); meshes.forEach(m => { m.visible = owner.get(m) === i; m.material = Wt; }); rd.render(sc, cam); const a = read(); alone[key] = pack(j => a[j * 4] > 127); }
+  for (const key of aloneKeys) { const i = items.findIndex(x => x.key === key); const it = items[i], inIt = m => owner.get(m) === i || (it?.kind === 'actor' && items[owner.get(m)]?.name === it.name && items[owner.get(m)]?.kind !== 'actor'); meshes.forEach(m => { m.visible = inIt(m); m.material = Wt; }); rd.render(sc, cam); const a = read(); alone[key] = pack(j => a[j * 4] > 127); }
   meshes.forEach((m, k) => { m.material = mats[k]; m.visible = true; }); rd.outputColorSpace = ocs;
   // lens clearance: what lies within 1.5 / 3 studs
   const n0 = cam.near, f0 = cam.far, cnt = () => { const a = read(); let n = 0; for (let i = 0; i < a.length; i += 4) if (a[i] + a[i + 1] + a[i + 2] > 6) n++; return n / (w * h); };
@@ -202,20 +206,27 @@ export function itemsFor(r, t, S, I0, P, geo, anchors) {
   const people = Object.keys(geo).filter(n => geo[n]?.visible), items = people.map(n => ({key: n, kind: 'actor', name: n}));
   const ins = I0?.kind === 'anchor' && I0.obj ? {key: 'INS', kind: 'obj', name: I0.obj, near: I0.p, r: I0.objR} : null, sub = S?.kind === 'anchor' && S.obj ? {key: 'SUB', kind: 'obj', name: S.obj, near: S.p, r: S.objR} : null;
   if (ins) items.push(ins); if (sub && (!ins || sub.near !== ins.near)) items.push(sub);
-  const r2 = t === 'G' && P.kid ? [P.kid, 'DEER'] : t.startsWith('E') && I0 ? [I0.actor ?? (ins ? 'INS' : null)] : [S?.actor ?? (sub ? 'SUB' : null)];
-  return {items, aloneKeys: r2.filter(k => k && items.some(x => x.key === k))}; }
+  const faceIns = t.startsWith('E') && I0?.kind === 'face' && I0.actor !== 'DEER' ? {key: 'FACE:' + I0.actor, kind: 'face', name: I0.actor} : null; if (faceIns) items.push(faceIns);   // a people insert is judged on the FACE (hair / heads in front occlude it)
+  const deer = geo.DEER?.visible; if (deer) items.push({key: 'SKULL', kind: 'mat', name: 'DEER', mat: 'hero3:creature6-skull'});
+  const kidHead = t === 'G' && P.kid ? {key: 'HEAD:' + P.kid, kind: 'head', name: P.kid} : null; if (kidHead) items.push(kidHead);
+  const r2 = t === 'G' && P.kid ? [P.kid, 'DEER'] : faceIns ? [faceIns.key] : t.startsWith('E') && I0 ? [I0.actor ?? (ins ? 'INS' : null)] : [S?.actor ?? (sub ? 'SUB' : null)];
+  const extra = [...(deer ? ['DEER', 'SKULL'] : []), ...(kidHead ? [kidHead.key] : [])];
+  return {items, aloneKeys: [...new Set([...r2, ...extra].filter(k => k && items.some(x => x.key === k)))]}; }
 export function judge(r, t, mm, S, I0, P, base, allowBack) {
-  const n = MW * MH, luma = unpackLuma(mm.luma), sky = unpackBits(mm.sky, n), sceneOf = k => mm.scene[k] ? unpackBits(mm.scene[k], n) : null, T = r.frame / 60;
-  const subj = t.startsWith('E') && I0 ? I0 : S, ots = t === 'D', tgtOn = ots && subj?.actor ? (mm.area[subj.actor] ?? 0) > .002 : ots;
-  const backs = []; for (const [k, a] of Object.entries(mm.area)) { if (k === 'INS' || k === 'SUB') continue; const prominent = a >= .03, isSubj = subj?.actor === k || (t === 'G' && (k === P.kid || k === 'DEER'));
+  const n = MW * MH, luma = unpackLuma(mm.luma), sky = unpackBits(mm.sky, n), subs = k => [k, 'FACE:' + k, 'HEAD:' + k, ...(k === 'DEER' ? ['SKULL'] : [])].filter(q => mm.scene[q]), T = r.frame / 60;
+  const sceneOf = k => { const L = (k.includes(':') || k === 'SKULL' || k === 'INS' || k === 'SUB' ? [k] : subs(k)).filter(q => mm.scene[q]).map(q => unpackBits(mm.scene[q], n)); if (!L.length) return null; return L.reduce((a, b) => a.map((v, i) => v || b[i] ? 1 : 0)); };
+  const areaOf = k => subs(k).reduce((a, q) => a + (mm.area[q] ?? 0), 0);
+  const subj = t.startsWith('E') && I0 ? I0 : S, ots = t === 'D', tgtOn = ots && subj?.actor ? ((mm.area[subj.actor] ?? 0) + (mm.area['FACE:' + subj.actor] ?? 0) + (mm.area['HEAD:' + subj.actor] ?? 0) + (mm.area.SKULL ?? 0)) > .002 : ots;
+  const backs = []; for (const k of Object.keys(mm.area)) { if (k === 'INS' || k === 'SUB' || k.includes(':') || k === 'SKULL') continue; const a = areaOf(k); const prominent = a >= .03, isSubj = subj?.actor === k || (t === 'G' && (k === P.kid || k === 'DEER'));
     if (!prominent && !isSubj) continue; if (a < .001) continue; if (t.startsWith('E') && !isSubj) continue;   // an insert is judged on its object
     const y = yawAt(base.cast, k, T), g = r.geo[k]; if (y == null || !g) continue; const foot = [(g.min[0] + g.max[0]) / 2, 0, (g.min[2] + g.max[2]) / 2];
     backs.push({name: k, angle: backAngle(y, foot, mm.cam), allowBack, ots, targetOnScreen: tgtOn && k !== subj?.actor}); }
-  const occl = Object.entries(mm.alone).map(([k, b]) => ({name: k, alone: unpackBits(b, n), scene: sceneOf(k)}));
+  const r2keys = t === 'G' && P.kid ? [P.kid, 'DEER'] : t.startsWith('E') && I0?.kind === 'face' && I0.actor !== 'DEER' ? ['FACE:' + I0.actor] : t.startsWith('E') && I0 ? [I0.actor ?? 'INS'] : [subj?.actor ?? 'SUB'];
+  const occl = Object.entries(mm.alone).filter(([k]) => r2keys.includes(k)).map(([k, b]) => ({name: k, alone: unpackBits(b, n), scene: sceneOf(k)}));
   const ins = t.startsWith('E') && mm.scene.INS && mm.alone.INS ? (() => { const a = unpackBits(mm.alone.INS, n), sc = sceneOf('INS'); return a.map((v, i) => v && sc[i] ? 1 : 0); })() : null;
   const lf = mm.lumaFull ? unpackLuma(mm.lumaFull) : null, skyF = lf ? Uint8Array.from({length: W * H}, (_, i) => sky[((((i / W) | 0) * MH / H) | 0) * MW + (((i % W) * MW / W) | 0)]) : null;
-  const R = rejects({backs, occl, luma, sky, w: MW, h: MH, insert: ins, ...(lf ? {blob: {luma: lf, sky: skyF, w: W, h: H}} : {})});
-  if (t.startsWith('E') && I0?.kind === 'anchor' && !I0.obj) R.m.R4 = 'n/a (light effect)';
+  const R0 = {backs, occl, luma, sky, w: MW, h: MH, insert: ins, ...(lf ? {blob: {luma: lf, sky: skyF, w: W, h: H}} : {}), insertAlone: mm.alone.INS ? unpackBits(mm.alone.INS, n) : null, whole: t.startsWith('E') ? I0?.whole ?? false : false,
+    deer: mm.alone.DEER ? unpackBits(mm.alone.DEER, n) : null, skull: mm.scene.SKULL ? sceneOf('SKULL') : null, kidHead: t === 'G' && P.kid && mm.alone['HEAD:' + P.kid] ? unpackBits(mm.alone['HEAD:' + P.kid], n) : null};
   // score measures from the masks: subject visible mask, height share, headroom, luminance
   const key = subj?.actor ?? (ins ? 'INS' : null), sm = key ? (key === 'INS' ? ins : sceneOf(key)) : null; let k = 0, s = 0, y0 = MH, y1 = -1;
   if (sm) for (let i = 0; i < n; i++) if (sm[i]) { k++; s += luma[i]; const y = (i / MW) | 0; if (y < y0) y0 = y; if (y > y1) y1 = y; }
@@ -226,6 +237,7 @@ export function judge(r, t, mm, S, I0, P, base, allowBack) {
   if (subj?.kind === 'face' || subj?.kind === 'feet') { const q = project(P, subj.p); on = on && q.z > 0 && Math.abs(q.x) < .95 && Math.abs(q.y) < .95; hShare = Math.max(hShare * (subj.kind === 'face' ? 1 : .5), subj.H / (2 * q.z * q.th)); }
   const person = !!(subj?.actor && subj.actor !== 'DEER' && k > 8), headCut = person && subj.kind !== 'feet' && y0 <= 0, face = subj?.actor && subj.actor !== 'DEER' ? (backs.find(b => b.name === subj.actor)?.angle ?? 0) <= 100 : null;
   let gs = 0; for (let i = Math.floor(MH * .6) * MW; i < n; i++) gs += luma[i];
+  const R = rejects({...R0, subjectLum: on ? lum : null}); if (t.startsWith('E') && I0?.kind === 'anchor' && !I0.obj) R.m.R4 = 'n/a (light effect)';
   const m = {on, hShare, face, lum, near: mm.near, near3: mm.near3, ground: gs / (n - Math.floor(MH * .6) * MW), person, headCut, headroom: person ? y0 / MH : null, backs: 0, pitch: pitchOf(P), deerArea: mm.area.DEER ?? 0, deerLum: 0};
   return {R, m}; }
 
@@ -249,13 +261,21 @@ async function main() {
         const mm = await page.evaluate(MEASURE, [r.frame + k, W, H, MW, MH, items, aloneKeys, true]);
         writeFileSync(`${OUT}/cands/r${String(r.row).padStart(2, '0')}-${t}.png`, Buffer.from(mm.png.split(',')[1], 'base64'));
         const {R, m} = judge(r, t, mm, S0, I0, P, base, allowBack.has(r.row)), sc = scoreOf(m, t[0]);
-        res[r.row][t] = {...sc, score: R.ok ? sc.score : 0, rejected: R.fails, rm: R.m, m: Object.fromEntries(Object.entries(m).map(([a, b]) => [a, typeof b === 'number' ? +b.toFixed(3) : b])), pose: P};
-        console.log(`row ${r.row} ${t} ${R.ok ? res[r.row][t].score : 'REJECT ' + R.fails.join('; ')} ${R.ok ? sc.why.join('; ') : ''}`); }
+        res[r.row][t] = {...sc, score: R.ok ? sc.score : 0, rejected: R.fails, warnings: R.warns, rm: R.m, m: Object.fromEntries(Object.entries(m).map(([a, b]) => [a, typeof b === 'number' ? +b.toFixed(3) : b])), pose: P};
+        console.log(`row ${r.row} ${t} ${R.ok ? 'OK ' + R.warns.join('; ') : 'REJECT ' + R.fails.join('; ')}`); }
       // E = the best insert variant: survivors first, then the score
-      const ev = ['E', 'E1', 'E2', 'E3', 'E4', 'E5'].filter(t => res[r.row][t]).sort((a, b) => (res[r.row][b].rejected.length ? 0 : 1) - (res[r.row][a].rejected.length ? 0 : 1) || res[r.row][b].score - res[r.row][a].score)[0];
+      const ev = ['E', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7'].filter(t => res[r.row][t]).sort((a, b) => (res[r.row][b].rejected.length ? 0 : 1) - (res[r.row][a].rejected.length ? 0 : 1) || res[r.row][b].score - res[r.row][a].score)[0];
       if (ev && ev !== 'E') { res[r.row].E = {...res[r.row][ev], variant: ev}; try { writeFileSync(`${OUT}/cands/r${String(r.row).padStart(2, '0')}-E.png`, readFileSync(`${OUT}/cands/r${String(r.row).padStart(2, '0')}-${ev}.png`)); } catch {} } }
     await page.close(); } writeFileSync(`${OUT}/scores.json`, JSON.stringify(res, null, 1)); }
     const res = JSON.parse(readFileSync(`${OUT}/scores.json`, 'utf8')), SHOW = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+    // director 2026-12-02: NO pre-pick. Every SURVIVING candidate (A–G and every insert variant E1–E7) per row, with its warnings, for a pick by eye.
+    { const cand = {}, ALL = KEYS.filter(k => k !== 'E'), rjc = {};
+      for (const r of rows.filter(x => res[x.row])) { const L = ALL.filter(t => res[r.row][t] && !res[r.row][t].rejected?.length).map(t => ({key: t, label: res[r.row][t].pose?.label ?? null, warnings: res[r.row][t].warnings ?? [], pose: res[r.row][t].pose}));
+        cand[r.row] = {survivors: L, rejected: ALL.filter(t => res[r.row][t]?.rejected?.length).map(t => `${t}: ${res[r.row][t].rejected.join('; ')}`)};
+        for (const t of ALL) for (const f of res[r.row][t]?.rejected ?? []) { const k = f.split(' ')[0]; rjc[k] = (rjc[k] ?? 0) + 1; } }
+      mkdirSync(REV, {recursive: true}); writeFileSync(`${REV}/candidates.json`, JSON.stringify({note: 'SHOT PICKER survivors (scripts/v2/shotpick.js, director pass): HARD rejects R1 back, R2 occlusion (every actor incl. hair occludes; people inserts judged on the face), R4 insert read (+ whole board), DEER ≤ 60 % of the frame height, SKULL dark and ≤ 10 %, G kid head whole, FLARE; WARNINGS R3 blob, subject luminance < 0.40. No pre-pick: the director picks by eye from picks-N.png.', cc0: cfg.cc0 ?? null, rejects: rjc, rows: cand}, null, 1) + '\n');
+      console.log(JSON.stringify({rejects: rjc, fewSurvivors: Object.entries(cand).filter(([, v]) => v.survivors.length < 2).map(([k, v]) => `${k}:${v.survivors.length}`)})); }
+    if (!argv.includes('--pick')) return;
     // a rejected candidate is never picked; a forced type that was rejected falls back to the best survivor (the row is reported)
     const alive = (r, t) => res[r.row][t] && !res[r.row][t].rejected?.length, failed = {};
     for (const r of rows) { const surv = SHOW.filter(t => alive(r, t)); r.allow = () => { let L = surv; if (r.override) L = L.filter(t => !(r.override.exclude ?? []).includes(t) && (!r.override.near3 || (res[r.row][t]?.m?.near3 ?? 1) === 0));
