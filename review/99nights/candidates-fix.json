@@ -3,7 +3,7 @@
  "cc0": null,
  "rejects": {
   "R2": 36,
-  "SKULL": 16,
+  "SKULL": 15,
   "G": 1,
   "R4": 7,
   "DEER": 8,
@@ -251,181 +251,139 @@
     },
     {
      "key": "X1",
-     "label": "hoofprints lead to the tent 0.47 0 26mm",
+     "label": "hoofprints lead to the tent 0.5 0 8 30mm",
      "warnings": [
-      "R3 blob 19 %"
+      "R3 blob 59 %"
      ],
      "pose": {
       "position": [
-       5.503,
-       1.8,
-       23.639
+       5.709,
+       8,
+       24.445
       ],
       "target": [
-       4.126,
+       3.782,
        0.1,
-       18.261
+       16.916
       ],
-      "lens": 26,
-      "label": "hoofprints lead to the tent 0.47 0 26mm"
+      "lens": 30,
+      "label": "hoofprints lead to the tent 0.5 0 8 30mm"
      }
     },
     {
      "key": "X2",
-     "label": "hoofprints lead to the tent 0.47 1.5 26mm",
+     "label": "hoofprints lead to the tent 0.5 0 11 32mm",
+     "warnings": [
+      "R3 blob 53 %"
+     ],
+     "pose": {
+      "position": [
+       5.709,
+       11,
+       24.445
+      ],
+      "target": [
+       3.782,
+       0.1,
+       16.916
+      ],
+      "lens": 32,
+      "label": "hoofprints lead to the tent 0.5 0 11 32mm"
+     }
+    },
+    {
+     "key": "X3",
+     "label": "hoofprints lead to the tent 0.56 0.8 11 30mm",
+     "warnings": [
+      "R3 blob 54 %"
+     ],
+     "pose": {
+      "position": [
+       6.897,
+       11,
+       25.86
+      ],
+      "target": [
+       3.782,
+       0.1,
+       16.916
+      ],
+      "lens": 30,
+      "label": "hoofprints lead to the tent 0.56 0.8 11 30mm"
+     }
+    },
+    {
+     "key": "X4",
+     "label": "hoofprints lead to the tent 0.6 0 14 34mm",
      "warnings": [
       "R3 blob 43 %"
      ],
      "pose": {
       "position": [
-       6.956,
-       1.8,
-       23.267
+       6.397,
+       14,
+       27.134
       ],
       "target": [
-       4.126,
+       3.782,
        0.1,
-       18.261
+       16.916
       ],
-      "lens": 26,
-      "label": "hoofprints lead to the tent 0.47 1.5 26mm"
+      "lens": 34,
+      "label": "hoofprints lead to the tent 0.6 0 14 34mm"
      }
     },
     {
-     "key": "X3",
-     "label": "hoofprints lead to the tent 0.47 -1.5 26mm",
+     "key": "X5",
+     "label": "hoofprints lead to the tent 0.5 2 9 30mm",
      "warnings": [
-      "R3 blob 39 %"
+      "R3 blob 46 %"
      ],
      "pose": {
       "position": [
-       4.049,
-       2.2,
-       24.011
+       7.647,
+       9,
+       23.95
       ],
       "target": [
-       4.126,
+       3.782,
        0.1,
-       18.261
+       16.916
       ],
-      "lens": 26,
-      "label": "hoofprints lead to the tent 0.47 -1.5 26mm"
+      "lens": 30,
+      "label": "hoofprints lead to the tent 0.5 2 9 30mm"
      }
     },
     {
-     "key": "X4",
-     "label": "hoofprints lead to the tent 0.52 0 24mm",
+     "key": "X6",
+     "label": "hoofprints lead to the tent 0.5 0 3.8 28mm",
      "warnings": [
       "R3 blob 25 %"
      ],
      "pose": {
       "position": [
-       5.847,
-       1.6,
-       24.983
+       5.709,
+       3.8,
+       24.445
       ],
       "target": [
-       4.126,
+       3.782,
        0.1,
-       18.261
-      ],
-      "lens": 24,
-      "label": "hoofprints lead to the tent 0.52 0 24mm"
-     }
-    },
-    {
-     "key": "X5",
-     "label": "hoofprints lead to the tent 0.52 1.2 28mm",
-     "warnings": [
-      "R3 blob 26 %"
-     ],
-     "pose": {
-      "position": [
-       7.009,
-       2,
-       24.686
-      ],
-      "target": [
-       4.126,
-       0.1,
-       18.261
+       16.916
       ],
       "lens": 28,
-      "label": "hoofprints lead to the tent 0.52 1.2 28mm"
-     }
-    },
-    {
-     "key": "X6",
-     "label": "hoofprints lead to the tent 0.42 0 26mm",
-     "warnings": [
-      "R3 blob 43 %"
-     ],
-     "pose": {
-      "position": [
-       5.158,
-       2,
-       22.294
-      ],
-      "target": [
-       4.126,
-       0.1,
-       18.261
-      ],
-      "lens": 26,
-      "label": "hoofprints lead to the tent 0.42 0 26mm"
-     }
-    },
-    {
-     "key": "X7",
-     "label": "hoofprints lead to the tent 0.5 -1 24mm",
-     "warnings": [
-      "R3 blob 37 %"
-     ],
-     "pose": {
-      "position": [
-       4.74,
-       1.5,
-       24.693
-      ],
-      "target": [
-       4.126,
-       0.1,
-       18.261
-      ],
-      "lens": 24,
-      "label": "hoofprints lead to the tent 0.5 -1 24mm"
-     }
-    },
-    {
-     "key": "X8",
-     "label": "hoofprints lead to the tent 0.55 0 26mm",
-     "warnings": [
-      "R3 blob 22 %"
-     ],
-     "pose": {
-      "position": [
-       6.053,
-       2.4,
-       25.79
-      ],
-      "target": [
-       4.126,
-       0.1,
-       18.261
-      ],
-      "lens": 26,
-      "label": "hoofprints lead to the tent 0.55 0 26mm"
+      "label": "hoofprints lead to the tent 0.5 0 3.8 28mm"
      }
     }
    ],
    "rejected": [
-    "E1: R2 INS 75 % visible; R4 insert area 8 % lum 0.41 ring Δ 0.10",
-    "E2: R4 insert area 15 % lum 0.40 ring Δ 0.11",
-    "E3: R4 insert area 4 % lum 0.40 ring Δ 0.15",
-    "E4: R4 insert area 13 % lum 0.41 ring Δ 0.14",
-    "E5: R4 insert area 8 % lum 0.41 ring Δ 0.13",
-    "E6: R2 INS 77 % visible; R4 insert area 7 % lum 0.37 ring Δ 0.12",
-    "E7: R2 INS 85 % visible; R4 insert area 6 % lum 0.39 ring Δ 0.11"
+    "E1: R2 INS 75 % visible; R4 insert area 8 % lum 0.59 ring Δ 0.03",
+    "E2: R4 insert area 15 % lum 0.57 ring Δ 0.00",
+    "E3: R4 insert area 4 % lum 0.63 ring Δ 0.03",
+    "E4: R4 insert area 13 % lum 0.59 ring Δ 0.02",
+    "E5: R4 insert area 8 % lum 0.59 ring Δ 0.01",
+    "E6: R2 INS 77 % visible; R4 insert area 7 % lum 0.55 ring Δ 0.02",
+    "E7: R2 INS 85 % visible; R4 insert area 6 % lum 0.59 ring Δ 0.02"
    ]
   },
   "29": {
@@ -1166,6 +1124,69 @@
       "lens": 30,
       "label": "log line ¾ + Deer 6 5 30mm"
      }
+    },
+    {
+     "key": "X7",
+     "label": "log line ¾ + Deer 8 3 28mm",
+     "warnings": [
+      "R3 blob 26 %"
+     ],
+     "pose": {
+      "position": [
+       -252,
+       3.2,
+       3
+      ],
+      "target": [
+       -264,
+       4.2,
+       10
+      ],
+      "lens": 28,
+      "label": "log line ¾ + Deer 8 3 28mm"
+     }
+    },
+    {
+     "key": "X8",
+     "label": "log line ¾ + Deer 9 4 28mm",
+     "warnings": [
+      "R3 blob 26 %"
+     ],
+     "pose": {
+      "position": [
+       -251,
+       3.4,
+       4
+      ],
+      "target": [
+       -264,
+       4.4,
+       9
+      ],
+      "lens": 28,
+      "label": "log line ¾ + Deer 9 4 28mm"
+     }
+    },
+    {
+     "key": "X9",
+     "label": "log line ¾ + Deer 10 5 26mm",
+     "warnings": [
+      "R3 blob 31 %"
+     ],
+     "pose": {
+      "position": [
+       -250,
+       3.6,
+       5
+      ],
+      "target": [
+       -265,
+       4.6,
+       9
+      ],
+      "lens": 26,
+      "label": "log line ¾ + Deer 10 5 26mm"
+     }
     }
    ],
    "rejected": [
@@ -1215,13 +1236,35 @@
    ]
   },
   "40": {
-   "survivors": [],
+   "survivors": [
+    {
+     "key": "F",
+     "label": "top-down 60° (rhyme, pulled back so the kneeling Deer head is in frame)",
+     "warnings": [
+      "R3 blob 67 %",
+      "lum 0.20"
+     ],
+     "pose": {
+      "position": [
+       1.8,
+       30,
+       -13.7
+      ],
+      "target": [
+       1.8,
+       0,
+       3.6
+      ],
+      "lens": 30,
+      "label": "top-down 60° (rhyme, pulled back so the kneeling Deer head is in frame)"
+     }
+    }
+   ],
    "rejected": [
-    "A: SKULL lit (lum 0.35)",
-    "B: SKULL lit (lum 0.38)",
-    "C: R2 DEER 78 % visible; SKULL lit (lum 0.56)",
-    "D: DEER 100 % of frame height with the skull lit (≤ 60); SKULL lit (lum 0.79)",
-    "F: SKULL lit (lum 0.30)"
+    "A: SKULL lit (lum 0.34)",
+    "B: SKULL lit (lum 0.35)",
+    "C: R2 DEER 78 % visible; SKULL lit (lum 0.41)",
+    "D: DEER 100 % of frame height with the skull lit (≤ 60); SKULL lit (lum 0.45)"
    ]
   }
  }

@@ -122,8 +122,8 @@
    "rhymeEnd": {
     "position": [
      1.8,
-     18,
-     -6.8
+     30,
+     -13.7
     ],
     "target": [
      1.8,
@@ -131,9 +131,9 @@
      3.6
     ],
     "lens": 30,
-    "label": "top-down 60\u00b0 (rhyme)"
+    "label": "top-down 60\u00b0 (rhyme, pulled back so the kneeling Deer head is in frame)"
    },
-   "rhymeNote": "row 1 ends on the same top-down camera as row 40 (E5 rhyme); crane stops are retimed x0.74 so the top-down arrives at row end"
+   "rhymeNote": "row 1 ends on the same pulled-back 60 deg camera as row 40 (E5 rhyme); crane stops retimed x0.74"
   },
   "2": {
    "pick": "F",
@@ -550,23 +550,26 @@
    "unlit": true
   },
   "12": {
-   "pick": "C",
-   "label": null,
-   "warnings": [],
+   "pick": "X2",
+   "label": "hoofprints lead to the tent 0.5 0 11 32mm",
+   "warnings": [
+    "R3 blob 53 %"
+   ],
    "t": 27.467,
    "place": "camp",
    "pose": {
     "position": [
-     4.543,
-     1.8,
-     26.422
-    ],
-    "target": [
      5.709,
-     0,
+     11,
      24.445
     ],
-    "lens": 24
+    "target": [
+     3.782,
+     0.1,
+     16.916
+    ],
+    "lens": 32,
+    "label": "hoofprints lead to the tent 0.5 0 11 32mm"
    },
    "flight": [
     {
@@ -574,19 +577,21 @@
      "at": 27.467,
      "pose": {
       "position": [
-       4.543,
-       1.8,
-       26.422
-      ],
-      "target": [
        5.709,
-       0,
+       11,
        24.445
       ],
-      "lens": 24
+      "target": [
+       3.782,
+       0.1,
+       16.916
+      ],
+      "lens": 32,
+      "label": "hoofprints lead to the tent 0.5 0 11 32mm"
      }
     }
-   ]
+   ],
+   "note": "high oblique over the camp, the hoofprints lead up to the empty tent, warm rim on the prints"
   },
   "13": {
    "pick": "X1",
@@ -1296,25 +1301,26 @@
    "override": "director: Lulu 84 % visible accepted for this row only (R2 rule unchanged)"
   },
   "30": {
-   "pick": "B",
-   "label": null,
+   "pick": "X7",
+   "label": "Kevin MCU sticks 4 0\u00b0 22mm",
    "warnings": [
-    "R3 blob 46 %"
+    "lum 0.39"
    ],
    "t": 64.5,
    "place": "cave",
    "pose": {
     "position": [
-     -250.089,
-     2.882,
-     8
+     -257.242,
+     2.985,
+     10.208
     ],
     "target": [
-     -255.604,
-     1.062,
-     3.692
+     -256.6,
+     3,
+     6.2
     ],
-    "lens": 28
+    "lens": 22,
+    "label": "Kevin MCU sticks 4 0\u00b0 22mm"
    },
    "flight": [
     {
@@ -1322,25 +1328,27 @@
      "at": 64.5,
      "pose": {
       "position": [
-       -250.089,
-       2.882,
-       8
+       -257.242,
+       2.985,
+       10.208
       ],
       "target": [
-       -255.604,
-       1.062,
-       3.692
+       -256.6,
+       3,
+       6.2
       ],
-      "lens": 28
+      "lens": 22,
+      "label": "Kevin MCU sticks 4 0\u00b0 22mm"
      }
     }
-   ]
+   ],
+   "note": "Kevin MCU: cheek puffs + a toasted marshmallow stick in each hand (world.js held)"
   },
   "31": {
    "pick": "F",
    "label": null,
    "warnings": [
-    "lum 0.32"
+    "lum 0.18"
    ],
    "t": 65.867,
    "place": "cave",
@@ -1376,7 +1384,7 @@
      }
     }
    ],
-   "fill": "data lights (picker.js REDO) for subject lum >= 0.30"
+   "fill": "kids fill + one low Deer fill (halved); kids face lum measured (faceLums)"
   },
   "32": {
    "pick": "B",
@@ -1463,26 +1471,26 @@
    ]
   },
   "34": {
-   "pick": "B",
+   "pick": "A",
    "label": null,
    "warnings": [
-    "R3 blob 49 %",
-    "lum 0.16"
+    "R3 blob 35 %",
+    "lum 0.26"
    ],
    "t": 73.067,
    "place": "cave",
    "pose": {
     "position": [
-     -250.991,
-     6.164,
-     14.417
+     -257,
+     7.5,
+     15
     ],
     "target": [
      -260,
-     1.742,
-     0
+     5.5,
+     -6
     ],
-    "lens": 28
+    "lens": 20
    },
    "flight": [
     {
@@ -1490,40 +1498,42 @@
      "at": 73.067,
      "pose": {
       "position": [
-       -250.991,
-       6.164,
-       14.417
+       -257,
+       7.5,
+       15
       ],
       "target": [
        -260,
-       1.742,
-       0
+       5.5,
+       -6
       ],
-      "lens": 28
+      "lens": 20
      }
     }
-   ]
+   ],
+   "note": "A: small fire, Deer behind, no blank wall (local candidate; the farm B drifted to the wall)"
   },
   "35": {
-   "pick": "C",
-   "label": null,
+   "pick": "X8",
+   "label": "log line \u00be + Deer 9 4 28mm",
    "warnings": [
-    "R3 blob 33 %"
+    "R3 blob 26 %"
    ],
    "t": 74.983,
    "place": "cave",
    "pose": {
     "position": [
-     -258.842,
-     1.8,
-     1.231
+     -251,
+     3.4,
+     4
     ],
     "target": [
-     -261.492,
-     1.412,
-     7.182
+     -264,
+     4.4,
+     9
     ],
-    "lens": 24
+    "lens": 28,
+    "label": "log line \u00be + Deer 9 4 28mm"
    },
    "flight": [
     {
@@ -1531,19 +1541,22 @@
      "at": 74.983,
      "pose": {
       "position": [
-       -258.842,
-       1.8,
-       1.231
+       -251,
+       3.4,
+       4
       ],
       "target": [
-       -261.492,
-       1.412,
-       7.182
+       -264,
+       4.4,
+       9
       ],
-      "lens": 24
+      "lens": 28,
+      "label": "log line \u00be + Deer 9 4 28mm"
      }
     }
-   ]
+   ],
+   "unlit": true,
+   "note": "Deer unlit (eyes only) behind the kid line; kids hold logs (world.js held)"
   },
   "36": {
    "pick": "B",
@@ -1587,51 +1600,51 @@
    ]
   },
   "37": {
-   "pick": "X19",
-   "label": "eyes ECU 7 0\u00b0 80mm",
+   "pick": "X1",
+   "label": "medium CU antlers 9 0 18 34mm",
    "warnings": [
-    "R3 blob 63 %",
-    "lum 0.18"
+    "R3 blob 33 %",
+    "lum 0.07"
    ],
-   "t": 80.567,
+   "t": 80.667,
    "place": "cave",
    "pose": {
     "position": [
-     -257.029,
-     16.321,
-     -0.904
+     -257,
+     18,
+     1.9
     ],
     "target": [
-     -257.042,
-     16.321,
-     -7.114
+     -257,
+     17.6,
+     -7.1
     ],
-    "lens": 80,
-    "label": "eyes ECU 7 0\u00b0 80mm",
+    "lens": 34,
+    "label": "medium CU antlers 9 0 18 34mm",
     "look": "v3RobloxEyes"
    },
    "flight": [
     {
      "type": "fixed",
-     "at": 80.567,
+     "at": 80.667,
      "pose": {
       "position": [
-       -257.029,
-       16.321,
-       -0.904
+       -257,
+       18,
+       1.9
       ],
       "target": [
-       -257.042,
-       16.321,
-       -7.114
+       -257,
+       17.6,
+       -7.1
       ],
-      "lens": 80,
-      "label": "eyes ECU 7 0\u00b0 80mm",
+      "lens": 34,
+      "label": "medium CU antlers 9 0 18 34mm",
       "look": "v3RobloxEyes"
      }
     }
    ],
-   "glow": "eye glow radius x3 (cast/deer-99n.json halo 9.6); glow share measured each eye"
+   "note": "medium close-up: antlers + skull outline, eyes gold, rim lights (picker.js)"
   },
   "38": {
    "pick": "C",
@@ -1715,18 +1728,18 @@
   },
   "40": {
    "pick": "F",
-   "label": "top-down 60\u00b0 (rhyme)",
+   "label": "top-down 60\u00b0 (rhyme, pulled back so the kneeling Deer head is in frame)",
    "warnings": [
-    "R3 blob 41 %",
-    "lum 0.34"
+    "R3 blob 67 %",
+    "lum 0.20"
    ],
    "t": 86.617,
    "place": "camp",
    "pose": {
     "position": [
      1.8,
-     18,
-     -6.8
+     30,
+     -13.7
     ],
     "target": [
      1.8,
@@ -1734,7 +1747,7 @@
      3.6
     ],
     "lens": 30,
-    "label": "top-down 60\u00b0 (rhyme)"
+    "label": "top-down 60\u00b0 (rhyme, pulled back so the kneeling Deer head is in frame)"
    },
    "flight": [
     {
@@ -1743,8 +1756,8 @@
      "pose": {
       "position": [
        1.8,
-       18,
-       -6.8
+       30,
+       -13.7
       ],
       "target": [
        1.8,
@@ -1752,11 +1765,12 @@
        3.6
       ],
       "lens": 30,
-      "label": "top-down 60\u00b0 (rhyme)"
+      "label": "top-down 60\u00b0 (rhyme, pulled back so the kneeling Deer head is in frame)"
      }
     }
    ],
-   "fill": "data lights (picker.js REDO) for subject lum >= 0.30"
+   "cut": true,
+   "note": "own shot: hard cuts either side, no blur on the rhyme stop; pulled-back 60 deg camera shared with row 1 end"
   },
   "41": {
    "pick": "F",
