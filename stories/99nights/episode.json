@@ -3758,6 +3758,41 @@
    "dur": 0.05
   }
  ],
+ "props": [
+  {
+   "id": "anchor_camp",
+   "set": "props1g",
+   "prop": "stick",
+   "scale": 1.2,
+   "pos": [
+    2.5,
+    0.05,
+    3
+   ]
+  },
+  {
+   "id": "anchor_tree",
+   "set": "props1g",
+   "prop": "stick",
+   "scale": 1.2,
+   "pos": [
+    172.5,
+    0.05,
+    3
+   ]
+  },
+  {
+   "id": "anchor_cliff",
+   "set": "props1g",
+   "prop": "stick",
+   "scale": 1.2,
+   "pos": [
+    342.5,
+    26.05,
+    3
+   ]
+  }
+ ],
  "worldState": {
   "night": [
    [
@@ -3903,8 +3938,10 @@
    "mood": "fun",
    "size": "wide",
    "loc": "n99camp",
-   "subject": "hero",
-   "see": [],
+   "subject": "anchor_camp",
+   "see": [
+    "anchor_camp"
+   ],
    "rows": [
     "S03"
    ],
@@ -3928,11 +3965,20 @@
        ],
        "r": 14
       }
+     },
+     {
+      "type": "frame",
+      "tpl": "insert",
+      "subject": "anchor_camp",
+      "word": "",
+      "row": "3",
+      "t": 1.579
      }
     ]
    },
    "arrivals": [
-    0
+    0,
+    1.479
    ],
    "hookLight": true
   },
@@ -3943,9 +3989,9 @@
    "mood": "fun",
    "size": "medium",
    "loc": "n99camp",
-   "subject": "hero",
+   "subject": "anchor_tree",
    "see": [
-    "hero"
+    "anchor_tree"
    ],
    "rows": [
     "S04"
@@ -3958,17 +4004,33 @@
    "flight": {
     "stops": [
      {
-      "type": "frame",
+      "type": "establish",
       "t": 0.1,
       "word": "Every",
       "row": "4",
-      "subject": "hero",
-      "tpl": "ms"
+      "tpl": "ms",
+      "place": {
+       "at": [
+        170,
+        3,
+        0
+       ],
+       "r": 14
+      }
+     },
+     {
+      "type": "frame",
+      "tpl": "insert",
+      "subject": "anchor_tree",
+      "word": "",
+      "row": "4",
+      "t": 1.219
      }
     ]
    },
    "arrivals": [
-    0
+    0,
+    1.119
    ]
   },
   {
@@ -4075,8 +4137,10 @@
    "mood": "fun",
    "size": "wide",
    "loc": "n99camp",
-   "subject": "hero",
-   "see": [],
+   "subject": "anchor_camp",
+   "see": [
+    "anchor_camp"
+   ],
    "rows": [
     "S12"
    ],
@@ -4100,11 +4164,20 @@
        ],
        "r": 14
       }
+     },
+     {
+      "type": "frame",
+      "tpl": "insert",
+      "subject": "anchor_camp",
+      "word": "",
+      "row": "12",
+      "t": 1.326
      }
     ]
    },
    "arrivals": [
-    0
+    0,
+    1.226
    ],
    "hookLight": true
   },
@@ -4150,12 +4223,19 @@
       "tpl": "ms"
      },
      {
-      "type": "frame",
+      "type": "establish",
       "t": 5.25,
       "word": "Night",
       "row": "15",
-      "subject": "hero",
-      "tpl": "wide"
+      "tpl": "wide",
+      "place": {
+       "at": [
+        0,
+        2.7,
+        0
+       ],
+       "r": 14
+      }
      },
      {
       "type": "frame",
@@ -4181,8 +4261,10 @@
    "mood": "fun",
    "size": "wide",
    "loc": "n99camp",
-   "subject": "hero",
-   "see": [],
+   "subject": "anchor_cliff",
+   "see": [
+    "anchor_cliff"
+   ],
    "rows": [
     "S17"
    ],
@@ -4206,11 +4288,20 @@
        ],
        "r": 18
       }
+     },
+     {
+      "type": "frame",
+      "tpl": "insert",
+      "subject": "anchor_cliff",
+      "word": "",
+      "row": "17",
+      "t": 1.875
      }
     ]
    },
    "arrivals": [
-    0
+    0,
+    1.775
    ]
   },
   {
@@ -4255,8 +4346,10 @@
    "mood": "fun",
    "size": "wide",
    "loc": "n99camp",
-   "subject": "hero",
-   "see": [],
+   "subject": "anchor_cliff",
+   "see": [
+    "anchor_cliff"
+   ],
    "rows": [
     "S19"
    ],
@@ -4280,11 +4373,20 @@
        ],
        "r": 18
       }
+     },
+     {
+      "type": "frame",
+      "tpl": "insert",
+      "subject": "anchor_cliff",
+      "word": "",
+      "row": "19",
+      "t": 1.072
      }
     ]
    },
    "arrivals": [
-    0
+    0,
+    0.972
    ]
   },
   {
@@ -4297,8 +4399,8 @@
    "subject": "lulu",
    "see": [
     "lulu",
-    "hero",
-    "e0"
+    "e0",
+    "hero"
    ],
    "rows": [
     "S20",
@@ -4328,9 +4430,10 @@
       "t": 0.911,
       "word": "And",
       "row": "21",
-      "subject": "hero",
+      "subject": "lulu",
       "tpl": "wide",
-      "dutch": {}
+      "dutch": {},
+      "fixedFrom": "hero"
      },
      {
       "type": "frame",
@@ -4415,12 +4518,12 @@
    "mood": "fun",
    "size": "wide",
    "loc": "n99camp",
-   "subject": "hero",
+   "subject": "mia",
    "see": [
-    "hero",
     "mia",
     "lulu",
-    "kevin"
+    "kevin",
+    "hero"
    ],
    "rows": [
     "S27",
@@ -4437,12 +4540,19 @@
    "flight": {
     "stops": [
      {
-      "type": "reveal",
+      "type": "establish",
       "t": 0.1,
       "word": "A",
       "row": "27",
-      "subject": "hero",
-      "tpl": "wide"
+      "tpl": "wide",
+      "place": {
+       "at": [
+        -260,
+        4,
+        0
+       ],
+       "r": 14
+      }
      },
      {
       "type": "frame",
@@ -4493,9 +4603,9 @@
    "mood": "fun",
    "size": "wide",
    "loc": "n99camp",
-   "subject": "hero",
+   "subject": "e1",
    "see": [
-    "hero"
+    "e1"
    ],
    "rows": [
     "S32"
@@ -4512,7 +4622,8 @@
       "t": 0.1,
       "word": "It",
       "row": "32",
-      "subject": "hero"
+      "subject": "e1",
+      "fixedFrom": "hero"
      }
     ]
    },
@@ -4527,9 +4638,9 @@
    "mood": "fun",
    "size": "medium",
    "loc": "n99camp",
-   "subject": "hero",
+   "subject": "DEER",
    "see": [
-    "hero"
+    "DEER"
    ],
    "rows": [
     "S33",
@@ -4547,7 +4658,7 @@
       "t": 0.1,
       "word": "But",
       "row": "33",
-      "subject": "hero",
+      "subject": "DEER",
       "tpl": "ms"
      },
      {
@@ -4555,8 +4666,9 @@
       "t": 1.719,
       "word": "Its",
       "row": "34",
-      "subject": "hero",
-      "tpl": "ms"
+      "subject": "DEER",
+      "tpl": "ms",
+      "fixedFrom": "hero"
      }
     ]
    },
@@ -4679,8 +4791,10 @@
    "mood": "fun",
    "size": "wide",
    "loc": "n99camp",
-   "subject": "hero",
-   "see": [],
+   "subject": "anchor_camp",
+   "see": [
+    "anchor_camp"
+   ],
    "rows": [
     "S38"
    ],
@@ -4704,11 +4818,20 @@
        ],
        "r": 14
       }
+     },
+     {
+      "type": "frame",
+      "tpl": "insert",
+      "subject": "anchor_camp",
+      "word": "",
+      "row": "38",
+      "t": 1.453
      }
     ]
    },
    "arrivals": [
-    0
+    0,
+    1.353
    ],
    "hookLight": true
   },

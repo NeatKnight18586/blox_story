@@ -220,11 +220,15 @@ const CUT_AT = {34: T(34), 36: T(36)};   // rows 34 / 36: CUT on the sync word t
 const stopsOf = n => absStops.filter(x => +x.row === n).map(st => { const ri = rowInfo[n] ?? {}, subj = ri.la?.[0] ?? st.subject; let o = {...st};
   if (n === 1) { o.type = 'frame'; delete o.place; o.tpl = 'ms'; o.subject = 'hero'; }
   else if (o.type === 'establish') { o.place = {at: PLACE[ri.set] ?? PLACE.camp, r: ri.set === 'cliff' ? 18 : 14}; }
+  else if (n === 33) { o.type = 'frame'; o.tpl = 'ms'; o.subject = 'DEER'; delete o.place; }
   else if (o.type === 'crash') { o.subject = 'DEER'; }
   else if (o.type === 'follow') { o.subject = subj ?? o.subject; }
   else if (o.type !== 'establish') { o.subject = subj ?? o.subject; if (o.subject === 'DEER') o.subject = (ri.la?.[0]) ?? 'hero'; }
   return o; });
-const rowsAbs = []; for (const n of ROWS.map(r => r.n)) for (const st of stopsOf(n)) rowsAbs.push({...st, n});
+const visAt = (name, t) => { const v = cast[name]?.visible ?? []; let r = false; for (const [t0, b] of v) if (t0 <= t + 1e-6) r = b; return r; };
+const fixSubj = st => { if (st.type === 'establish' || st.tpl === 'insert' || !st.subject || visAt(st.subject, st.abs + .05)) return st; const alt = ['hero', 'lulu', 'kevin', 'mia', 'e0', 'e1', 'e2', 'e3', 'e4', 'e5', 'DEER'].find(n => visAt(n, st.abs + .05));
+  return alt ? {...st, subject: alt, fixedFrom: st.subject} : {...st, type: 'establish', place: {at: PLACE[rowInfo[+st.row]?.set ?? 'camp'], r: 14}, subject: undefined}; };
+const rowsAbs = []; for (const n of ROWS.map(r => r.n)) for (const st of stopsOf(n)) rowsAbs.push({...fixSubj(st), n});
 const extra = (n, t, o) => rowsAbs.push({n, abs: t, type: 'frame', tpl: 'ms', word: '', row: String(n), ...o});
 { const r34 = rowsAbs.find(x => x.n === 34), r36 = rowsAbs.find(x => x.n === 36); extra(34, CUT_AT[34] + .02, {subject: 'hero', side: -1}); extra(36, CUT_AT[36] + .02, {tpl: 'wide', subject: 'hero', side: -1}); void r34; void r36; }
 rowsAbs.sort((a, b) => a.abs - b.abs);
@@ -234,6 +238,10 @@ const moodOf = n => BASE.shots.find(b => b.rows.includes(`S${String(n).padStart(
 const aShots = groups.map((g, i) => { const start = i === 0 ? 0 : (g.stops[0].n === ROWS.find(r => r.n === g.stops[0].n).n && g.stops[0].abs >= CUT_AT[34] - .01 && [CUT_AT[34] + .02, CUT_AT[36] + .02].includes(g.stops[0].abs) ? g.stops[0].abs - .02 : S0(g.stops[0].n)),
     end = i + 1 < groups.length ? null : END; return {g, start, end}; });
 aShots.forEach((x, i) => { x.end = x.end ?? aShots[i + 1].start; });
+// an establish solves from the NEXT stop's pose: a shot that ends on an establish gets a closing insert on a small anchor prop (a stick, props1g) laid at the place
+const ANCH = {}, GY = {camp: 0, tree: 0, cliff: CLIFF_Y, cave: 0};
+for (const x of aShots) { const last = x.g.stops.at(-1); if (last.type !== 'establish') continue; const set = rowInfo[last.n]?.set ?? 'camp', id = 'anchor_' + set; ANCH[id] ??= {id, set: 'props1g', prop: 'stick', scale: 1.2, pos: [PLACE[set][0] + 2.5, GY[set] + .05, PLACE[set][2] + 3]};
+  x.g.stops.push({n: last.n, abs: r3(Math.max(last.abs + 1.0, x.end - .85)), type: 'frame', tpl: 'insert', subject: id, word: '', row: String(last.n)}); }
 const allRows = x => [...new Set(x.g.stops.map(s => s.n))];
 const spShots = aShots.map(({g, start, end}) => { const rows = allRows({g}), first = g.stops[0], dawn = g.k.includes('D');
   const stops = g.stops.map((s, j) => { const {abs, n, mood, size0, ...rest} = s; return {...rest, t: r3(Math.max(j ? 0 : .1, abs - start)), row: String(n)}; });
@@ -254,7 +262,7 @@ const keysW = keyWins.map(w => ({...keyEntry(w), fade: {at: w.t0, from: 0, to: 1
 const fx3All = [...keysW, ...fireLights, ...FX3.tree.map(e => ({...e, fade: {at: S0(4) - .2, from: 0, to: 1, dur: .05}}))];
 const dawnShot = x => x.hookLight;
 const animatic = {...baseRest, slug: '99nights', fps: F, rig: 'r6', twos: false, lookV3: true, look4: 'v3ForestNight', hookLook: 'v3Sacred', labels: false, world: 'stories/99nights/world.js', end: END, cast: {...BASE.cast, ...cast}, fx3: fx3All,
-  fireWin: FIREWIN.map(({L, ...e}) => e), worldState, rain: {at: S0(18) + .2, dur: 1.0}, shots: spShots,
+  fireWin: FIREWIN.map(({L, ...e}) => e), props: Object.values(ANCH), worldState, rain: {at: S0(18) + .2, dur: 1.0}, shots: spShots,
   note: 'ANIMATIC spec: brief2spec stops (word times) regrouped by place + look, subjects from the previs blocking (stories/99nights/previs.js); fires = world.js fireWin + light-only fx3 windows.'};
 writeFileSync(`${D}/episode.json`, JSON.stringify(animatic, null, 1) + '\n');
 console.log(JSON.stringify({rows: ROWS.length, shotsInSpec: sh.length, frames: f, end: END, cast: Object.keys(cast).length, see: see.length, animaticShots: spShots.map(x => x.id + ':' + x.flight.stops.length).join(' ')}));
