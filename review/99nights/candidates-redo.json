@@ -3,11 +3,12 @@
  "cc0": null,
  "rejects": {
   "R1": 22,
-  "R2": 90,
+  "R2": 87,
   "R4": 50,
-  "DEER": 5,
-  "SKULL": 8,
-  "G": 1
+  "DEER": 6,
+  "SKULL": 9,
+  "G": 1,
+  "EYES": 17
  },
  "rows": {
   "9": {
@@ -721,68 +722,218 @@
   "22": {
    "survivors": [
     {
-     "key": "X11",
-     "label": "Lulu cradled 120° ",
+     "key": "X6",
+     "label": "Lulu cradled -30° ",
+     "warnings": [],
+     "pose": {
+      "position": [
+       5.209,
+       10.223,
+       -0.386
+      ],
+      "target": [
+       -1.396,
+       10.223,
+       -2.704
+      ],
+      "lens": 35,
+      "label": "Lulu cradled -30° "
+     }
+    },
+    {
+     "key": "X7",
+     "label": "Lulu cradled 0° ",
      "warnings": [
-      "R3 blob 21 %"
+      "R3 blob 24 %"
      ],
      "pose": {
       "position": [
-       6.047,
-       12.529,
-       -2.932
+       5.483,
+       10.223,
+       -3.999
       ],
       "target": [
-       -0.922,
-       12.529,
-       -2.276
+       -1.396,
+       10.223,
+       -2.704
       ],
       "lens": 35,
-      "label": "Lulu cradled 120° "
+      "label": "Lulu cradled 0° "
+     }
+    },
+    {
+     "key": "X8",
+     "label": "Lulu cradled 30° ",
+     "warnings": [],
+     "pose": {
+      "position": [
+       3.914,
+       10.223,
+       -7.265
+      ],
+      "target": [
+       -1.396,
+       10.223,
+       -2.704
+      ],
+      "lens": 35,
+      "label": "Lulu cradled 30° "
+     }
+    },
+    {
+     "key": "X18",
+     "label": "Lulu cradled -30° high",
+     "warnings": [],
+     "pose": {
+      "position": [
+       5.209,
+       12.023,
+       -0.386
+      ],
+      "target": [
+       -1.396,
+       10.223,
+       -2.704
+      ],
+      "lens": 35,
+      "label": "Lulu cradled -30° high"
+     }
+    },
+    {
+     "key": "X19",
+     "label": "Lulu cradled 0° high",
+     "warnings": [
+      "R3 blob 29 %"
+     ],
+     "pose": {
+      "position": [
+       5.483,
+       12.023,
+       -3.999
+      ],
+      "target": [
+       -1.396,
+       10.223,
+       -2.704
+      ],
+      "lens": 35,
+      "label": "Lulu cradled 0° high"
+     }
+    },
+    {
+     "key": "X20",
+     "label": "Lulu cradled 30° high",
+     "warnings": [
+      "R3 blob 32 %"
+     ],
+     "pose": {
+      "position": [
+       3.914,
+       12.023,
+       -7.265
+      ],
+      "target": [
+       -1.396,
+       10.223,
+       -2.704
+      ],
+      "lens": 35,
+      "label": "Lulu cradled 30° high"
+     }
+    },
+    {
+     "key": "X30",
+     "label": "Lulu cradled -30° low",
+     "warnings": [],
+     "pose": {
+      "position": [
+       5.209,
+       9.023,
+       -0.386
+      ],
+      "target": [
+       -1.396,
+       10.223,
+       -2.704
+      ],
+      "lens": 35,
+      "label": "Lulu cradled -30° low"
+     }
+    },
+    {
+     "key": "X31",
+     "label": "Lulu cradled 0° low",
+     "warnings": [
+      "R3 blob 19 %"
+     ],
+     "pose": {
+      "position": [
+       5.483,
+       9.023,
+       -3.999
+      ],
+      "target": [
+       -1.396,
+       10.223,
+       -2.704
+      ],
+      "lens": 35,
+      "label": "Lulu cradled 0° low"
+     }
+    },
+    {
+     "key": "X32",
+     "label": "Lulu cradled 30° low",
+     "warnings": [],
+     "pose": {
+      "position": [
+       3.914,
+       9.023,
+       -7.265
+      ],
+      "target": [
+       -1.396,
+       10.223,
+       -2.704
+      ],
+      "lens": 35,
+      "label": "Lulu cradled 30° low"
      }
     }
    ],
    "rejected": [
-    "A: R2 FACE:lulu 4 % visible",
-    "B: R2 FACE:lulu 0 % visible",
-    "C: R2 FACE:lulu 0 % visible",
-    "D: R2 FACE:lulu 50 % visible",
-    "F: R2 FACE:lulu 6 % visible",
-    "X1: R2 FACE:lulu not visible (turned away)",
-    "X2: R2 FACE:lulu 20 % visible",
-    "X3: R1 back DEER 103°",
-    "X4: R1 back DEER 125°; R2 FACE:lulu 51 % visible",
-    "X5: R1 back DEER 153°; R2 FACE:lulu 4 % visible",
-    "X6: R1 back DEER 168°; R2 FACE:lulu 0 % visible",
-    "X7: R1 back DEER 106°; R2 FACE:lulu 0 % visible",
-    "X8: R2 FACE:lulu 0 % visible",
-    "X9: R2 FACE:lulu 2 % visible",
-    "X10: R2 FACE:lulu 63 % visible",
-    "X12: R2 FACE:lulu 11 % visible",
-    "X13: R2 FACE:lulu not visible (turned away)",
-    "X14: R2 FACE:lulu 30 % visible",
-    "X15: R1 back DEER 103°",
-    "X16: R1 back DEER 125°; R2 FACE:lulu 64 % visible",
-    "X17: R1 back DEER 153°; R2 FACE:lulu 0 % visible",
-    "X18: R1 back DEER 168°; R2 FACE:lulu 0 % visible",
-    "X19: R1 back DEER 106°; R2 FACE:lulu 0 % visible",
-    "X20: R2 FACE:lulu 0 % visible",
-    "X21: R2 FACE:lulu 0 % visible",
-    "X22: R2 FACE:lulu 76 % visible",
-    "X23: R2 FACE:lulu 64 % visible",
-    "X24: R2 FACE:lulu not visible (turned away)",
-    "X25: R2 FACE:lulu not visible (turned away)",
-    "X26: R2 FACE:lulu 29 % visible",
-    "X27: R1 back DEER 103°",
-    "X28: R1 back DEER 125°; R2 FACE:lulu 33 % visible",
-    "X29: R1 back DEER 153°; R2 FACE:lulu 25 % visible",
-    "X30: R1 back DEER 168°; R2 FACE:lulu 0 % visible",
-    "X31: R1 back DEER 106°; R2 FACE:lulu 0 % visible",
-    "X32: R2 FACE:lulu 0 % visible",
-    "X33: R2 FACE:lulu 70 % visible",
-    "X34: R2 FACE:lulu 60 % visible",
-    "X35: R2 FACE:lulu 72 % visible",
-    "X36: R2 FACE:lulu 13 % visible"
+    "A: R2 FACE:lulu 80 % visible",
+    "B: R2 FACE:lulu 51 % visible",
+    "C: R2 FACE:lulu 29 % visible",
+    "D: R2 FACE:lulu not visible (turned away)",
+    "F: R2 FACE:lulu 65 % visible",
+    "X1: R1 back DEER 156°; R2 FACE:lulu not visible (turned away)",
+    "X2: R1 back DEER 167°; R2 FACE:lulu 8 % visible",
+    "X3: R1 back DEER 105°; R2 FACE:lulu 76 % visible",
+    "X4: R2 FACE:lulu 38 % visible",
+    "X5: R2 FACE:lulu 68 % visible; DEER 100 % of frame height with the skull lit (≤ 60); SKULL lit (lum 0.31)",
+    "X9: R2 FACE:lulu 65 % visible",
+    "X10: R2 FACE:lulu 56 % visible",
+    "X11: R1 back DEER 109°",
+    "X12: R1 back DEER 130°; R2 FACE:lulu 0 % visible",
+    "X13: R1 back DEER 156°; R2 FACE:lulu not visible (turned away)",
+    "X14: R1 back DEER 167°; R2 FACE:lulu 0 % visible",
+    "X15: R1 back DEER 105°; R2 FACE:lulu 0 % visible",
+    "X16: R2 FACE:lulu 0 % visible",
+    "X17: R2 FACE:lulu 83 % visible",
+    "X21: R2 FACE:lulu 72 % visible",
+    "X22: R2 FACE:lulu 53 % visible",
+    "X23: R1 back DEER 109°",
+    "X24: R1 back DEER 130°; R2 FACE:lulu 0 % visible",
+    "X25: R1 back DEER 156°; R2 FACE:lulu not visible (turned away)",
+    "X26: R1 back DEER 167°; R2 FACE:lulu 0 % visible",
+    "X27: R1 back DEER 105°; R2 FACE:lulu 10 % visible",
+    "X28: R2 FACE:lulu 58 % visible",
+    "X29: R2 FACE:lulu 67 % visible",
+    "X33: R2 FACE:lulu 69 % visible",
+    "X34: R2 FACE:lulu 44 % visible",
+    "X35: R1 back DEER 109°; R2 FACE:lulu 67 % visible",
+    "X36: R1 back DEER 130°; R2 FACE:lulu 0 % visible"
    ]
   },
   "26": {
@@ -989,14 +1140,14 @@
   "29": {
    "survivors": [],
    "rejected": [
-    "A: R2 lulu 26 % visible",
-    "B: R2 lulu 35 % visible",
-    "C: R2 lulu 31 % visible",
-    "D: R2 lulu 8 % visible",
-    "F: R2 lulu 32 % visible",
-    "X1: R2 lulu 18 % visible",
-    "X2: R2 lulu 22 % visible",
-    "X3: R2 lulu 5 % visible"
+    "A: R2 lulu 67 % visible",
+    "B: R2 lulu 84 % visible",
+    "C: R2 lulu 85 % visible",
+    "D: R2 lulu 19 % visible",
+    "F: R2 lulu 82 % visible",
+    "X1: R2 lulu 80 % visible",
+    "X2: R2 lulu 82 % visible",
+    "X3: R2 lulu 0 % visible"
    ]
   },
   "31": {
@@ -1202,42 +1353,25 @@
    ]
   },
   "37": {
-   "survivors": [
-    {
-     "key": "X1",
-     "label": "eyes ECU 0°",
-     "warnings": [
-      "R3 blob 52 %",
-      "lum 0.09"
-     ],
-     "pose": {
-      "position": [
-       -257.029,
-       16.321,
-       -2.404
-      ],
-      "target": [
-       -257.042,
-       16.321,
-       -7.114
-      ],
-      "lens": 35,
-      "label": "eyes ECU 0°",
-      "look": "v3RobloxEyes"
-     }
-    }
-   ],
+   "survivors": [],
    "rejected": [
-    "A: R2 EYES:DEER 0 % visible",
-    "B: R2 EYES:DEER 50 % visible",
-    "C: SKULL lit (lum 0.77)",
-    "D: R2 EYES:DEER 0 % visible",
-    "F: R2 EYES:DEER 0 % visible",
-    "X2: R2 EYES:DEER 57 % visible",
-    "X3: R2 EYES:DEER 57 % visible",
-    "X4: R2 EYES:DEER 62 % visible",
-    "X5: R2 EYES:DEER 36 % visible",
-    "X6: R2 EYES:DEER 27 % visible"
+    "A: R2 EYES:DEER 0 % visible; EYES 0.1 % each (≥ 3)",
+    "B: R2 EYES:DEER 50 % visible; EYES 0.0 % each (≥ 3)",
+    "C: SKULL lit (lum 0.77); EYES 0.7 % each (≥ 3)",
+    "D: R2 EYES:DEER 0 % visible; EYES 0.1 % each (≥ 3)",
+    "F: R2 EYES:DEER 0 % visible; EYES 0.0 % each (≥ 3)",
+    "X1: R2 EYES:DEER 57 % visible; EYES 0.5 % each (≥ 3)",
+    "X2: EYES 0.0 % each (≥ 3)",
+    "X3: R2 EYES:DEER 68 % visible; EYES 0.8 % each (≥ 3)",
+    "X4: EYES 0.1 % each (≥ 3)",
+    "X5: R2 EYES:DEER 0 % visible; EYES 0.1 % each (≥ 3)",
+    "X6: R2 EYES:DEER 0 % visible; EYES 0.1 % each (≥ 3)",
+    "X7: EYES 1.1 % each (≥ 3)",
+    "X8: R2 EYES:DEER 79 % visible; EYES 0.7 % each (≥ 3)",
+    "X9: R2 EYES:DEER 55 % visible; EYES 0.8 % each (≥ 3)",
+    "X10: R2 EYES:DEER 85 % visible; EYES 0.9 % each (≥ 3)",
+    "X11: R2 EYES:DEER 55 % visible; EYES 0.8 % each (≥ 3)",
+    "X12: R2 EYES:DEER 0 % visible; EYES 0.1 % each (≥ 3)"
    ]
   },
   "38": {
@@ -1393,7 +1527,7 @@
      "key": "A",
      "label": null,
      "warnings": [
-      "R3 blob 54 %"
+      "R3 blob 55 %"
      ],
      "pose": {
       "position": [
@@ -1413,13 +1547,13 @@
      "key": "B",
      "label": null,
      "warnings": [
-      "R3 blob 28 %"
+      "R3 blob 32 %"
      ],
      "pose": {
       "position": [
-       3.84,
+       -4.25,
        3.269,
-       -1.775
+       -0.041
       ],
       "target": [
        1.182,
@@ -1433,7 +1567,7 @@
      "key": "C",
      "label": null,
      "warnings": [
-      "R3 blob 17 %"
+      "R3 blob 25 %"
      ],
      "pose": {
       "position": [
@@ -1455,14 +1589,14 @@
      "warnings": [],
      "pose": {
       "position": [
-       -0.184,
+       0.544,
        5.016,
-       2.748
+       2.5
       ],
       "target": [
-       3.716,
-       9.328,
-       7.514
+       5.22,
+       11.609,
+       10.674
       ],
       "lens": 30
      }
@@ -1471,20 +1605,40 @@
      "key": "F",
      "label": null,
      "warnings": [
-      "R3 blob 25 %"
+      "R3 blob 24 %"
      ],
      "pose": {
       "position": [
-       -7.797,
+       -7.045,
        4.5,
-       -12.63
+       -11.05
       ],
       "target": [
-       2.098,
+       2.85,
        6,
-       6.996
+       8.576
       ],
       "lens": 26
+     }
+    },
+    {
+     "key": "G",
+     "label": "reaction hero",
+     "warnings": [],
+     "pose": {
+      "position": [
+       0.651,
+       4.766,
+       3.089
+      ],
+      "target": [
+       1.505,
+       5.358,
+       5.974
+      ],
+      "lens": 20,
+      "label": "reaction hero",
+      "kid": "hero"
      }
     }
    ],

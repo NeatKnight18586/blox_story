@@ -1,10 +1,10 @@
 {
- "pickerSeconds": 224,
- "run": "46933366926",
+ "pickerSeconds": 186,
+ "run": "46934122276",
  "cc0": {
   "floor": "forrest_ground_01",
   "bark": "bark_brown_02",
   "rock": "rock_face"
  },
- "request": "shotpick99 rows=9,11,13,14,15,22,26,28,29,31,35,37,38,40,42 tag=redo  # director re-block, 2026-12-02T1727"
+ "request": "shotpick99 rows=9,11,13,14,15,22,26,28,29,31,35,37,38,40,42 tag=redo  # director calls 22 / 37 / 42 (+29 fix), 2026-12-02T1739"
 }
