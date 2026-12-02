@@ -1,5 +1,5 @@
 {
- "note": "DIRECTOR-LOCKED picks (2026-12-02, after the full-size review of picks-1..6): row \u2192 candidate key from review/99nights/candidates.json (farm run 46930247500, CC0); `flight` = the fixed stops (row 1: the K1 crane start \u2192 via \u2192 end). Rows 9, 11, 13, 14, 15, 22, 26, 28, 29, 31, 35, 37, 38, 40, 42 are re-blocked (picks-redo).",
+ "note": "DIRECTOR-LOCKED picks (2026-12-02, after the full-size review of picks-1..6): row \u2192 candidate key from review/99nights/candidates.json (farm run 46930247500, CC0); `flight` = the fixed stops (row 1: the K1 crane start \u2192 via \u2192 end). ALL 42 rows locked (2026-12-02 redo lock: 9 X3, 11 C unlit eyes-only, 13/14/15 X1, 22 X6, 26 B, 28 B, 29 B override, 31 F, 35 C, 37 X19 glow x3, 38 C, 40 F top-down rhyme, 42 G).",
  "locked": {
   "1": {
    "pick": "K1",
@@ -118,7 +118,22 @@
       "lens": 24
      }
     }
-   ]
+   ],
+   "rhymeEnd": {
+    "position": [
+     1.8,
+     18,
+     -6.8
+    ],
+    "target": [
+     1.8,
+     0,
+     3.6
+    ],
+    "lens": 30,
+    "label": "top-down 60\u00b0 (rhyme)"
+   },
+   "rhymeNote": "row 1 ends on the same top-down camera as row 40 (E5 rhyme); crane stops are retimed x0.74 so the top-down arrives at row end"
   },
   "2": {
    "pick": "F",
@@ -408,6 +423,47 @@
     }
    ]
   },
+  "9": {
+   "pick": "X3",
+   "label": "Lulu + owl -16\u00b0",
+   "warnings": [],
+   "t": 20.067,
+   "place": "camp",
+   "pose": {
+    "position": [
+     10.656,
+     2.6,
+     4.115
+    ],
+    "target": [
+     15.672,
+     3.744,
+     8.034
+    ],
+    "lens": 28,
+    "label": "Lulu + owl -16\u00b0"
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 20.067,
+     "pose": {
+      "position": [
+       10.656,
+       2.6,
+       4.115
+      ],
+      "target": [
+       15.672,
+       3.744,
+       8.034
+      ],
+      "lens": 28,
+      "label": "Lulu + owl -16\u00b0"
+     }
+    }
+   ]
+  },
   "10": {
    "pick": "B",
    "label": null,
@@ -450,6 +506,49 @@
     }
    ]
   },
+  "11": {
+   "pick": "C",
+   "label": null,
+   "warnings": [
+    "R3 blob 21 %",
+    "lum 0.02"
+   ],
+   "t": 24.533,
+   "place": "camp",
+   "pose": {
+    "position": [
+     18.608,
+     0.7,
+     7.992
+    ],
+    "target": [
+     8.69,
+     13.456,
+     30.27
+    ],
+    "lens": 24
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 24.533,
+     "pose": {
+      "position": [
+       18.608,
+       0.7,
+       7.992
+      ],
+      "target": [
+       8.69,
+       13.456,
+       30.27
+      ],
+      "lens": 24
+     }
+    }
+   ],
+   "unlit": true
+  },
   "12": {
    "pick": "C",
    "label": null,
@@ -485,6 +584,132 @@
        24.445
       ],
       "lens": 24
+     }
+    }
+   ]
+  },
+  "13": {
+   "pick": "X1",
+   "label": "Kevin asleep 0\u00b0",
+   "warnings": [],
+   "t": 29.7,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -2.593,
+     2.8,
+     0.969
+    ],
+    "target": [
+     -8.216,
+     3.165,
+     3.062
+    ],
+    "lens": 30,
+    "label": "Kevin asleep 0\u00b0"
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 29.7,
+     "pose": {
+      "position": [
+       -2.593,
+       2.8,
+       0.969
+      ],
+      "target": [
+       -8.216,
+       3.165,
+       3.062
+      ],
+      "lens": 30,
+      "label": "Kevin asleep 0\u00b0"
+     }
+    }
+   ]
+  },
+  "14": {
+   "pick": "X1",
+   "label": "Kevin asleep 0\u00b0 = row 13",
+   "warnings": [],
+   "t": 33.183,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -2.593,
+     2.8,
+     0.969
+    ],
+    "target": [
+     -8.216,
+     3.165,
+     3.062
+    ],
+    "lens": 30,
+    "label": "Kevin asleep 0\u00b0 = row 13"
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 33.183,
+     "pose": {
+      "position": [
+       -2.593,
+       2.8,
+       0.969
+      ],
+      "target": [
+       -8.216,
+       3.165,
+       3.062
+      ],
+      "lens": 30,
+      "label": "Kevin asleep 0\u00b0 = row 13"
+     }
+    }
+   ]
+  },
+  "15": {
+   "pick": "X1",
+   "label": "three tents 24mm",
+   "warnings": [
+    "R3 blob 33 %",
+    "lum 0.28"
+   ],
+   "t": 34.6,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -3.985,
+     5.2,
+     -0.343
+    ],
+    "target": [
+     12.797,
+     2.2,
+     1.1
+    ],
+    "lens": 24,
+    "label": "three tents 24mm"
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 34.6,
+     "pose": {
+      "position": [
+       -3.985,
+       5.2,
+       -0.343
+      ],
+      "target": [
+       12.797,
+       2.2,
+       1.1
+      ],
+      "lens": 24,
+      "label": "three tents 24mm"
      }
     }
    ]
@@ -740,6 +965,47 @@
     }
    ]
   },
+  "22": {
+   "pick": "X6",
+   "label": "Lulu cradled -30\u00b0 ",
+   "warnings": [],
+   "t": 49.25,
+   "place": "camp",
+   "pose": {
+    "position": [
+     5.209,
+     10.223,
+     -0.386
+    ],
+    "target": [
+     -1.396,
+     10.223,
+     -2.704
+    ],
+    "lens": 35,
+    "label": "Lulu cradled -30\u00b0 "
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 49.25,
+     "pose": {
+      "position": [
+       5.209,
+       10.223,
+       -0.386
+      ],
+      "target": [
+       -1.396,
+       10.223,
+       -2.704
+      ],
+      "lens": 35,
+      "label": "Lulu cradled -30\u00b0 "
+     }
+    }
+   ]
+  },
   "23": {
    "pick": "B",
    "label": null,
@@ -863,6 +1129,47 @@
     }
    ]
   },
+  "26": {
+   "pick": "B",
+   "label": null,
+   "warnings": [
+    "R3 blob 50 %"
+   ],
+   "t": 55.7,
+   "place": "trail",
+   "pose": {
+    "position": [
+     363.864,
+     3.124,
+     281.406
+    ],
+    "target": [
+     358.606,
+     1.223,
+     276.329
+    ],
+    "lens": 28
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 55.7,
+     "pose": {
+      "position": [
+       363.864,
+       3.124,
+       281.406
+      ],
+      "target": [
+       358.606,
+       1.223,
+       276.329
+      ],
+      "lens": 28
+     }
+    }
+   ]
+  },
   "27": {
    "pick": "A",
    "label": null,
@@ -905,6 +1212,89 @@
     }
    ]
   },
+  "28": {
+   "pick": "B",
+   "label": null,
+   "warnings": [
+    "R3 blob 38 %"
+   ],
+   "t": 60.333,
+   "place": "cave",
+   "pose": {
+    "position": [
+     -255.933,
+     1.982,
+     23.049
+    ],
+    "target": [
+     -258.482,
+     0.73,
+     18.968
+    ],
+    "lens": 28
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 60.333,
+     "pose": {
+      "position": [
+       -255.933,
+       1.982,
+       23.049
+      ],
+      "target": [
+       -258.482,
+       0.73,
+       18.968
+      ],
+      "lens": 28
+     }
+    }
+   ]
+  },
+  "29": {
+   "pick": "B",
+   "label": null,
+   "warnings": [
+    "R3 blob 40 %"
+   ],
+   "t": 61.75,
+   "place": "cave",
+   "pose": {
+    "position": [
+     -256.854,
+     1.637,
+     10.604
+    ],
+    "target": [
+     -253.826,
+     0.604,
+     8.028
+    ],
+    "lens": 28
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 61.75,
+     "pose": {
+      "position": [
+       -256.854,
+       1.637,
+       10.604
+      ],
+      "target": [
+       -253.826,
+       0.604,
+       8.028
+      ],
+      "lens": 28
+     }
+    }
+   ],
+   "override": "director: Lulu 84 % visible accepted for this row only (R2 rule unchanged)"
+  },
   "30": {
    "pick": "B",
    "label": null,
@@ -945,6 +1335,48 @@
      }
     }
    ]
+  },
+  "31": {
+   "pick": "F",
+   "label": null,
+   "warnings": [
+    "lum 0.32"
+   ],
+   "t": 65.867,
+   "place": "cave",
+   "pose": {
+    "position": [
+     -256.679,
+     5.586,
+     16.672
+    ],
+    "target": [
+     -256.005,
+     6,
+     10.14
+    ],
+    "lens": 26
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 65.867,
+     "pose": {
+      "position": [
+       -256.679,
+       5.586,
+       16.672
+      ],
+      "target": [
+       -256.005,
+       6,
+       10.14
+      ],
+      "lens": 26
+     }
+    }
+   ],
+   "fill": "data lights (picker.js REDO) for subject lum >= 0.30"
   },
   "32": {
    "pick": "B",
@@ -1072,6 +1504,47 @@
     }
    ]
   },
+  "35": {
+   "pick": "C",
+   "label": null,
+   "warnings": [
+    "R3 blob 33 %"
+   ],
+   "t": 74.983,
+   "place": "cave",
+   "pose": {
+    "position": [
+     -258.842,
+     1.8,
+     1.231
+    ],
+    "target": [
+     -261.492,
+     1.412,
+     7.182
+    ],
+    "lens": 24
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 74.983,
+     "pose": {
+      "position": [
+       -258.842,
+       1.8,
+       1.231
+      ],
+      "target": [
+       -261.492,
+       1.412,
+       7.182
+      ],
+      "lens": 24
+     }
+    }
+   ]
+  },
   "36": {
    "pick": "B",
    "label": null,
@@ -1109,6 +1582,92 @@
        0
       ],
       "lens": 28
+     }
+    }
+   ]
+  },
+  "37": {
+   "pick": "X19",
+   "label": "eyes ECU 7 0\u00b0 80mm",
+   "warnings": [
+    "R3 blob 63 %",
+    "lum 0.18"
+   ],
+   "t": 80.567,
+   "place": "cave",
+   "pose": {
+    "position": [
+     -257.029,
+     16.321,
+     -0.904
+    ],
+    "target": [
+     -257.042,
+     16.321,
+     -7.114
+    ],
+    "lens": 80,
+    "label": "eyes ECU 7 0\u00b0 80mm",
+    "look": "v3RobloxEyes"
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 80.567,
+     "pose": {
+      "position": [
+       -257.029,
+       16.321,
+       -0.904
+      ],
+      "target": [
+       -257.042,
+       16.321,
+       -7.114
+      ],
+      "lens": 80,
+      "label": "eyes ECU 7 0\u00b0 80mm",
+      "look": "v3RobloxEyes"
+     }
+    }
+   ],
+   "glow": "eye glow radius x3 (cast/deer-99n.json halo 9.6); glow share measured each eye"
+  },
+  "38": {
+   "pick": "C",
+   "label": null,
+   "warnings": [],
+   "t": 83.067,
+   "place": "edge",
+   "pose": {
+    "position": [
+     -12.745,
+     1.8,
+     43.783
+    ],
+    "target": [
+     -18.698,
+     1.424,
+     46.347
+    ],
+    "lens": 24
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 83.067,
+     "pose": {
+      "position": [
+       -12.745,
+       1.8,
+       43.783
+      ],
+      "target": [
+       -18.698,
+       1.424,
+       46.347
+      ],
+      "lens": 24
      }
     }
    ]
@@ -1154,6 +1713,51 @@
     }
    ]
   },
+  "40": {
+   "pick": "F",
+   "label": "top-down 60\u00b0 (rhyme)",
+   "warnings": [
+    "R3 blob 41 %",
+    "lum 0.34"
+   ],
+   "t": 86.617,
+   "place": "camp",
+   "pose": {
+    "position": [
+     1.8,
+     18,
+     -6.8
+    ],
+    "target": [
+     1.8,
+     0,
+     3.6
+    ],
+    "lens": 30,
+    "label": "top-down 60\u00b0 (rhyme)"
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 86.617,
+     "pose": {
+      "position": [
+       1.8,
+       18,
+       -6.8
+      ],
+      "target": [
+       1.8,
+       0,
+       3.6
+      ],
+      "lens": 30,
+      "label": "top-down 60\u00b0 (rhyme)"
+     }
+    }
+   ],
+   "fill": "data lights (picker.js REDO) for subject lum >= 0.30"
+  },
   "41": {
    "pick": "F",
    "label": null,
@@ -1191,6 +1795,49 @@
        5.126
       ],
       "lens": 26
+     }
+    }
+   ]
+  },
+  "42": {
+   "pick": "G",
+   "label": "reaction hero",
+   "warnings": [],
+   "t": 91.3,
+   "place": "camp",
+   "pose": {
+    "position": [
+     0.651,
+     4.766,
+     3.089
+    ],
+    "target": [
+     1.505,
+     5.358,
+     5.974
+    ],
+    "lens": 20,
+    "label": "reaction hero",
+    "kid": "hero"
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 91.3,
+     "pose": {
+      "position": [
+       0.651,
+       4.766,
+       3.089
+      ],
+      "target": [
+       1.505,
+       5.358,
+       5.974
+      ],
+      "lens": 20,
+      "label": "reaction hero",
+      "kid": "hero"
      }
     }
    ]

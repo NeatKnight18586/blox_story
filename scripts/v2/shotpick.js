@@ -163,10 +163,10 @@ export const KEYS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'E1', 'E2', 'E3', 'E4', 
 const MW = 135, MH = 240;   // measure resolution (masks, luminance): half the thumbnail
 const SC = .01, lightEntry = (id, L, t0, t1) => ({kind: 'campfire', id, at: L.at, scale: SC, seed: 1, light: {color: L.color ?? [1, .85, .65], i: r3(L.i / SC), range: r3(L.range / Math.sqrt(SC)), up: 0}, fade: {at: r3(t0), from: 0, to: 1, dur: .04}, out: {at: r3(t1), dur: .04}});
 const rowLights = rows => rows.flatMap(r => (r.lights ?? []).filter(L => Array.isArray(L.at)).map((L, k) => lightEntry(`pick_${r.row}_${k}`, L, r.f0 / 60, r.f1 / 60)));   // FIRST in fx3: look v3 lights only the first 4 active practicals
-const shotOf = (id, frames, p, o = {}) => ({id, frames, move: 'push', size: o.size ?? 'medium', from: {position: p.position, target: p.target, fov: r3(p.fov ?? lensFov(p.lens))}, to: {position: p.position, target: p.target, fov: r3(p.fov ?? lensFov(p.lens))}, see: [], ...(o.hookLight ? {hookLight: true} : {}), ...(o.look ? {look: o.look} : {})});
+const shotOf = (id, frames, p, o = {}) => ({id, frames, move: 'push', size: o.size ?? 'medium', from: {position: p.position, target: p.target, fov: r3(p.fov ?? lensFov(p.lens))}, to: {position: p.position, target: p.target, fov: r3(p.fov ?? lensFov(p.lens))}, see: [], ...(o.hookLight ? {hookLight: true} : {}), ...(o.unlit ? {unlit: true} : {}), ...(o.look ? {look: o.look} : {})});
 function specWith(base, rows, posesOf) {   // one static shot per candidate frame (rows: f0 … frame … frame+k … f1); every frame of the episode covered
   const shots = []; let f = 0; const SZ = {A: 'wide', E: 'insert', E1: 'insert', E2: 'insert', E3: 'insert', E4: 'insert', E5: 'insert', E6: 'insert', E7: 'insert'};
-  for (const r of rows) { if (r.f0 !== f) throw Error(`row ${r.row}: frames not contiguous (${r.f0} ≠ ${f})`); const P = posesOf(r), o = {hookLight: r.hookLight, look: r.look}, first = P.A ?? Object.values(P)[0];
+  for (const r of rows) { if (r.f0 !== f) throw Error(`row ${r.row}: frames not contiguous (${r.f0} ≠ ${f})`); const P = posesOf(r), o = {hookLight: r.hookLight, look: r.look, unlit: r.unlit}, first = P.A ?? Object.values(P)[0];
     if (r.frame > r.f0) shots.push(shotOf(`p${r.row}_pre`, r.frame - r.f0, first, o));
     const K = keysOf(r); if (r.frame + K.length > r.f1) throw Error(`row ${r.row}: ${K.length} candidates do not fit (${r.f1 - r.frame} frames)`);
     K.forEach(t => shots.push(shotOf(`p${r.row}${t}`, 1, P[t] ?? first, {...o, size: SZ[t] ?? 'medium', ...(P[t]?.look ? {look: P[t].look} : {})})));
@@ -254,7 +254,7 @@ export function judge(r, t, mm, S, I0, P, base, allowBack) {
   const eyeMask = mm.scene['EYES:DEER'] ? sceneOf('EYES:DEER') : null;
   let eyeA = 0;
   if (eyeMask) {
-    const rd = 6, near = new Uint8Array(n);
+    const rd = r.glowRd ?? 6, near = new Uint8Array(n);
     for (let i = 0; i < n; i++) if (eyeMask[i]) { const x = i % MW, y = (i / MW) | 0; for (let yy = Math.max(0, y - rd); yy <= Math.min(MH - 1, y + rd); yy++) for (let xx = Math.max(0, x - rd); xx <= Math.min(MW - 1, x + rd); xx++) near[yy * MW + xx] = 1; }
     let k2 = 0; for (let i = 0; i < n; i++) if (near[i] && (luma[i] >= .45 || eyeMask[i])) k2++;
     eyeA = k2 / n / 2;
@@ -318,7 +318,7 @@ async function main() {
     { const drift = P => { const d = sub(P.target, P.position), l = len(d), side = nrm([d[2], 0, -d[0]]); return {...P, position: P3(add(add(P.position, scl(d, .035)), scl(side, .025 * l)))}; };
       const sh = done.map(r => { const at0 = r.f0 / 60, dur = (r.f1 - r.f0) / 60, fl = picks[r.row].flight, last = fl.at(-1), stops = fl.map(f => ({type: 'fixed', t: +Math.max(.1, f.at - at0 + .1).toFixed(3), row: String(r.row), pose: f.pose}));
         if (dur - stops.at(-1).t > .45) stops.push({type: 'fixed', t: +(dur - .05).toFixed(3), row: String(r.row), pose: drift(last.pose), drift: true});
-        return {id: `P${String(r.row).padStart(2, '0')}`, at: +at0.toFixed(3), move: 'flight', size: 'medium', loc: r.place, see: [], rows: [`S${String(r.row).padStart(2, '0')}`], ...(r.hookLight ? {hookLight: true} : {}), ...((last.pose.look ?? r.look) ? {look: last.pose.look ?? r.look} : {}), flight: {stops}}; });
+        return {id: `P${String(r.row).padStart(2, '0')}`, at: +at0.toFixed(3), move: 'flight', size: 'medium', loc: r.place, see: [], rows: [`S${String(r.row).padStart(2, '0')}`], ...(r.hookLight ? {hookLight: true} : {}), ...(r.unlit ? {unlit: true} : {}), ...((last.pose.look ?? r.look) ? {look: last.pose.look ?? r.look} : {}), flight: {stops}}; });
       const {shots: _x, ...rest} = base; writeFileSync(`${OUT}/picks-spec.json`, JSON.stringify({...rest, fx3: [...rowLights(done), ...(base.fx3 ?? [])], shots: sh, note: 'SHOT PICKER picks as fixed flight stops + drift (scripts/v2/shotpick.js)'})); }
     mkdirSync(REV, {recursive: true}); writeFileSync(`${REV}/picks.json`, JSON.stringify({note: 'SHOT PICKER picks (scripts/v2/shotpick.js): HARD rejects R1–R4 (scripts/v2/shotreject.js) before scoring; row → candidate (A wide · B ¾ MS · C low hero · D OTS · E insert · F group · G reaction); `flight` = fixed stops; `practicals` = anchor lights (first in fx3).', picks}, null, 1) + '\n');
     const rj = {}; for (const r of done) for (const t of SHOW) for (const f of res[r.row][t]?.rejected ?? []) rj[f.slice(0, 2)] = (rj[f.slice(0, 2)] ?? 0) + 1;

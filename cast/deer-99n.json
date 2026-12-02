@@ -6819,7 +6819,7 @@
    ]
   ],
   "size": 0.065,
-  "halo": 3.2,
+  "halo": 9.6,
   "haloK": 0.75,
   "transition": 2,
   "states": {
