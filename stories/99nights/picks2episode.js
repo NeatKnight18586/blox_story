@@ -17,7 +17,7 @@ const SC = .01, lightEntry = (id, L, t0, t1) => ({kind: 'campfire', id, at: L.at
 const info = rows.map(r => { const p = picks[r.row]; if (!p) throw Error(`row ${r.row}: no locked pick`); const b = baseOf(r.row), look = p.pose.look ?? r.look ?? null;
   return {r, p, b, look, key: [b.id, r.place, look, !!p.unlit, !!r.hookLight].join('|')}; });
 const groups = []; for (const x of info) { const g = groups.at(-1); if (g && g.key === x.key) g.items.push(x); else groups.push({key: x.key, items: [x]}); }
-const shots = groups.map((g, gi) => { const first = g.items[0], at0 = first.r.f0 / F, stops = [];
+const shots = groups.map((g, gi) => { const first = g.items[0], at0 = first.r.f0 / F, stops = [], arrivals = g.items.map(x => r3(x.r.f0 / F - at0));
   for (const x of g.items) { const {r, p} = x, s0 = r.f0 / F - at0, s1 = r.f1 / F - at0, row = String(r.row);
     if (p.crane && p.rhymeEnd) {
       for (const f of p.flight) stops.push({type: 'fixed', t: r3(Math.max(.1, f.at * .74)), row, pose: f.pose});
@@ -27,7 +27,7 @@ const shots = groups.map((g, gi) => { const first = g.items[0], at0 = first.r.f0
   const b = first.b, last = g.items.at(-1), dur = (last.r.f1 - first.r.f0) / F;
   return {id: `P${String(first.r.row).padStart(2, '0')}${g.items.length > 1 ? '-' + String(last.r.row).padStart(2, '0') : ''}`, at: r3(at0), move: 'flight', mood: b.mood, size: b.size, loc: b.loc ?? 'n99camp', why: `rows ${g.items.map(x => x.r.row).join(', ')}: locked picks`,
     see: [...new Set(g.items.flatMap(x => x.b.see ?? []))], rows: g.items.map(x => `S${String(x.r.row).padStart(2, '0')}`), cue: [r3(at0), r3(at0 + dur)], ...(first.b.vo ? {vo: first.b.vo} : {}),
-    ...(first.r.hookLight ? {hookLight: true} : {}), ...(first.p.unlit ? {unlit: true} : {}), ...(first.look ? {look: first.look} : {}), ...(gi === 0 ? {openHit: true} : {}), ...(g.items.some(x => baseOf(x.r.row).twist) ? {twist: true} : {}), flight: {stops}}; });
+    ...(first.r.hookLight ? {hookLight: true} : {}), ...(first.p.unlit ? {unlit: true} : {}), ...(first.look ? {look: first.look} : {}), ...(gi === 0 ? {openHit: true} : {}), ...(g.items.some(x => baseOf(x.r.row).twist) ? {twist: true} : {}), arrivals, flight: {stops}}; });
 const lights = rows.flatMap(r => (r.lights ?? []).filter(L => Array.isArray(L.at)).map((L, k) => lightEntry(`pick_${r.row}_${k}`, L, r.f0 / F, r.f1 / F)));
 ep.fx3 = [...lights, ...(ep.fx3 ?? []).filter(f => !/^pick_/.test(f.id))]; ep.shots = shots;
 ep.note = `SHOT PICKER picks (stories/99nights/picks2episode.js): ${rows.length} locked rows as fixed flight stops + ${DRIFT * 100} %/s drift; ${shots.length} shots (hard cuts on place / look / time changes). Rebuild: previs.js, picker.js, picks2episode.js.`;

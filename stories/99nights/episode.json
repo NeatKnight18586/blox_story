@@ -14,7 +14,7 @@
  "look": "day",
  "cues": "stories/99nights/cues.json",
  "end": 92.149,
- "note": "SHOT PICKER picks (scripts/v2/picks2episode.js): 42 locked rows as fixed flight stops + 4 %/s drift; 21 shots (hard cuts on place / look / time changes). Rebuild: previs.js, picker.js, picks2episode.js.",
+ "note": "SHOT PICKER picks (stories/99nights/picks2episode.js): 42 locked rows as fixed flight stops + 4 %/s drift; 21 shots (hard cuts on place / look / time changes). Rebuild: previs.js, picker.js, picks2episode.js.",
  "brief": {
   "title": "(from the owner; not in the PICTURE_LOCK)",
   "ruleLine": "\"Keep your campfire lit, and the Deer can't reach you.\"",
@@ -3756,6 +3756,10 @@
    ],
    "vo": "In this town, every kid spends 99 nights in the forest. Keep your campfire lit, and the Deer can't reach you.",
    "openHit": true,
+   "arrivals": [
+    0,
+    3.75
+   ],
    "flight": {
     "stops": [
      {
@@ -3891,6 +3895,9 @@
    ],
    "vo": "Let it go out... and you're gone by morning.",
    "hookLight": true,
+   "arrivals": [
+    0
+   ],
    "flight": {
     "stops": [
      {
@@ -3952,6 +3959,9 @@
     10.883
    ],
    "vo": "Every year, some kids vanish.",
+   "arrivals": [
+    0
+   ],
    "flight": {
     "stops": [
      {
@@ -4021,6 +4031,14 @@
     24.3
    ],
    "vo": "Everyone says the Deer eats them. Kevin swears he heard chewing. I'm not scared of the Deer. I'm only scared of cheeseburgers. Long story. My little sister, Lulu, is scared of everything else. Night ten. Mia's fire died in the wind. Red eyes came out of the trees.",
+   "arrivals": [
+    0,
+    2.117,
+    4.067,
+    5.433,
+    8.017,
+    10.567
+   ],
    "flight": {
     "stops": [
      {
@@ -4273,6 +4291,9 @@
    ],
    "vo": "Everyone says the Deer eats them. Kevin swears he heard chewing. I'm not scared of the Deer. I'm only scared of cheeseburgers. Long story. My little sister, Lulu, is scared of everything else. Night ten. Mia's fire died in the wind. Red eyes came out of the trees.",
    "unlit": true,
+   "arrivals": [
+    0
+   ],
    "flight": {
     "stops": [
      {
@@ -4335,6 +4356,9 @@
    ],
    "vo": "By sunrise, her tent was empty.",
    "hookLight": true,
+   "arrivals": [
+    0
+   ],
    "flight": {
     "stops": [
      {
@@ -4400,6 +4424,12 @@
     38.917
    ],
    "vo": "Night thirty. Kevin fell asleep on log duty. His last words were, \"five more minutes.\" Night fifty. Three more empty tents. But every night, I saw something nobody else noticed.",
+   "arrivals": [
+    0,
+    2.817,
+    5.25,
+    7.833
+   ],
    "flight": {
     "stops": [
      {
@@ -4578,6 +4608,9 @@
     41.633
    ],
    "vo": "Far away in the forest... there was another fire.",
+   "arrivals": [
+    0
+   ],
    "flight": {
     "stops": [
      {
@@ -4639,6 +4672,9 @@
     43.233
    ],
    "vo": "Night ninety-eight, it rained.",
+   "arrivals": [
+    0
+   ],
    "flight": {
     "stops": [
      {
@@ -4700,6 +4736,9 @@
     45.15
    ],
    "vo": "Every fire in the forest hissed out.",
+   "arrivals": [
+    0
+   ],
    "flight": {
     "stops": [
      {
@@ -4764,6 +4803,9 @@
     46.067
    ],
    "vo": "Ours too. And two red eyes stepped into our camp. It picked Lulu up like she weighed nothing. And walked back into the dark. Everyone ran for the trees. I ran after the red eyes.",
+   "arrivals": [
+    0
+   ],
    "flight": {
     "stops": [
      {
@@ -4829,6 +4871,9 @@
    ],
    "vo": "Ours too. And two red eyes stepped into our camp. It picked Lulu up like she weighed nothing. And walked back into the dark. Everyone ran for the trees. I ran after the red eyes.",
    "look": "v3RobloxReveal",
+   "arrivals": [
+    0
+   ],
    "flight": {
     "stops": [
      {
@@ -4900,6 +4945,12 @@
     54.433
    ],
    "vo": "Ours too. And two red eyes stepped into our camp. It picked Lulu up like she weighed nothing. And walked back into the dark. Everyone ran for the trees. I ran after the red eyes.",
+   "arrivals": [
+    0,
+    1.917,
+    3.383,
+    4.867
+   ],
    "flight": {
     "stops": [
      {
@@ -5074,6 +5125,9 @@
     56.25
    ],
    "vo": "They led me to that faraway fire.",
+   "arrivals": [
+    0
+   ],
    "flight": {
     "stops": [
      {
@@ -5143,6 +5197,13 @@
    ],
    "vo": "A cave, with a fire as big as a house. And around it... every missing kid. Warm. Safe. Toasting marshmallows. Kevin was on his third. The Deer was never eating us.",
    "look": "v3RobloxCave",
+   "arrivals": [
+    0,
+    2.417,
+    4.667,
+    7.083,
+    8.9
+   ],
    "flight": {
     "stops": [
      {
@@ -5352,6 +5413,9 @@
     70.2
    ],
    "vo": "It carried cold kids to the one fire that never dies.",
+   "arrivals": [
+    0
+   ],
    "flight": {
     "stops": [
      {
@@ -5415,6 +5479,10 @@
    ],
    "vo": "But a Deer can't swing an axe. Its fire was down to the last log.",
    "look": "v3RobloxCave",
+   "arrivals": [
+    0,
+    1.717
+   ],
    "flight": {
     "stops": [
      {
@@ -5515,6 +5583,10 @@
    ],
    "vo": "Its fire was down to the last log. So for once, we fed the fire for it. Every kid. One Deer. Every log in the forest.",
    "look": "v3RobloxCave",
+   "arrivals": [
+    0,
+    2.233
+   ],
    "flight": {
     "stops": [
      {
@@ -5616,6 +5688,9 @@
    "vo": "Every kid. One Deer. Every log in the forest. Its red eyes turned gold.",
    "look": "v3RobloxEyes",
    "twist": true,
+   "arrivals": [
+    0
+   ],
    "flight": {
     "stops": [
      {
@@ -5682,6 +5757,9 @@
    ],
    "vo": "On night ninety-nine, we all came home.",
    "hookLight": true,
+   "arrivals": [
+    0
+   ],
    "flight": {
     "stops": [
      {
@@ -5746,6 +5824,12 @@
     92.15
    ],
    "vo": "And that night, footsteps stopped at our fire. We'd saved it a seat. Keep your campfire lit, and the Deer can't reach you. Let it go out... and it carries you home.",
+   "arrivals": [
+    0,
+    2.35,
+    3.533,
+    6.083
+   ],
    "flight": {
     "stops": [
      {
