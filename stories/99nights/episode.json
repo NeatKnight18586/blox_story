@@ -4026,13 +4026,8 @@
       "t": 0.1,
       "word": "Every",
       "row": "4",
-      "tpl": "ms",
+      "subject": "anchor:estTree",
       "place": {
-       "at": [
-        170,
-        3,
-        0
-       ],
        "r": 14
       }
      },
@@ -4369,13 +4364,8 @@
       "t": 6.45,
       "word": "Night",
       "row": "15",
-      "tpl": "wide",
+      "subject": "anchor:estCamp",
       "place": {
-       "at": [
-        0,
-        2.7,
-        0
-       ],
        "r": 14
       }
      },
@@ -4776,13 +4766,8 @@
       "t": 0.1,
       "word": "A",
       "row": "27",
-      "tpl": "wide",
+      "subject": "anchor:estCave",
       "place": {
-       "at": [
-        -260,
-        4,
-        0
-       ],
        "r": 14
       }
      },
@@ -4791,6 +4776,7 @@
       "t": 1.204,
       "word": "",
       "row": "27",
+      "subject": "anchor:estCave",
       "tpl": "insert",
       "filler": true,
       "side": -1

@@ -232,7 +232,7 @@ const stopsOf = n => absStops.filter(x => +x.row === n).map(st => { const ri = r
   return o; });
 const visAt = (name, t) => { const v = cast[name]?.visible ?? []; let r = false; for (const [t0, b] of v) if (t0 <= t + 1e-6) r = b; return r; };
 const fixSubj = st => { if (st.type === 'establish' || /^anchor:/.test(st.subject ?? '') || st.tpl === 'insert' || !st.subject || visAt(st.subject, st.abs + .05)) return st; const alt = ['hero', 'lulu', 'kevin', 'mia', 'e0', 'e1', 'e2', 'e3', 'e4', 'e5', 'DEER'].find(n => visAt(n, st.abs + .05));
-  return alt ? {...st, subject: alt, fixedFrom: st.subject} : {...st, type: 'establish', place: {at: PLACE[rowInfo[+st.row]?.set ?? 'camp'], r: 14}, subject: undefined}; };
+  const set = rowInfo[+st.row]?.set ?? 'camp'; return alt ? {...st, subject: alt, fixedFrom: st.subject} : {...st, type: 'establish', tpl: undefined, place: {r: set === 'cliff' ? 18 : 14}, subject: A('est' + set[0].toUpperCase() + set.slice(1))}; };
 const rowsAbs = []; for (const n of ROWS.map(r => r.n)) for (const st of stopsOf(n)) rowsAbs.push({...fixSubj(st), n});
 const extra = (n, t, o) => rowsAbs.push({n, abs: t, type: 'frame', tpl: 'ms', word: '', row: String(n), ...o});
 { const r34 = rowsAbs.find(x => x.n === 34), r36 = rowsAbs.find(x => x.n === 36); extra(34, CUT_AT[34] + .02, {subject: 'hero', side: -1}); extra(36, CUT_AT[36] + .02, {tpl: 'wide', subject: 'hero', side: -1}); void r34; void r36; }
@@ -255,7 +255,7 @@ aShots.forEach((x, i) => { x.end = x.end ?? aShots[i + 1].start; });
 const allRows = x => [...new Set(x.g.stops.map(s => s.n))];
 // no dead stretch (plancheck6): a new camera arrival at least every 1.0 s before 12 s and every 1.4 s after (emotion / awe rows may hold 3 s): filler stops re-frame the previous subject from the other side / lens
 for (const x of aShots) { const out = [], st = x.g.stops; const gap = t => t < 12 ? .95 : 1.4;
-  st.forEach((a, i) => { out.push(a); const nxt = st[i + 1]?.abs ?? x.end, thr = gap(a.abs), n = Math.ceil((nxt - a.abs) / thr) - 1;
+  st.forEach((a, i) => { out.push(a); if (!a.subject) return; const nxt = st[i + 1]?.abs ?? x.end, thr = gap(a.abs), n = Math.ceil((nxt - a.abs) / thr) - 1;
     for (let k = 1; k <= n; k++) { const ab = r3(a.abs + (nxt - a.abs) * k / (n + 1)); if (ab < a.abs + .6 || (st[i + 1] && ab > nxt - .6) || ab > x.end - .3) continue;
       const ins = a.tpl === 'insert', f = {...a, abs: ab, word: '', filler: true, side: (a.side ?? 1) * (k % 2 ? -1 : 1) * (a.filler ? 1 : 1)}; delete f.place; delete f.dutch; delete f.fg; delete f.punch; if (a.type !== 'frame') { f.type = 'frame'; if (a.type === 'establish') { f.tpl = 'insert'; f.subject = a.subject; } else f.tpl = a.tpl ?? 'ms'; }
       if (!ins && f.tpl === 'ms') f.tpl = k % 2 ? 'mcu' : 'ms'; else if (!ins && f.tpl === 'wide') f.tpl = 'ms'; out.push(f); } });
