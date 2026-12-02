@@ -2,11 +2,11 @@
  "note": "SHOT PICKER survivors (scripts/v2/shotpick.js, director pass): HARD rejects R1 back, R2 occlusion (every actor incl. hair occludes; people inserts judged on the face), R4 insert read (+ whole board), DEER ≤ 60 % of the frame height, SKULL dark and ≤ 10 %, G kid head whole, FLARE; WARNINGS R3 blob, subject luminance < 0.40. No pre-pick: the director picks by eye from picks-N.png.",
  "cc0": null,
  "rejects": {
-  "R2": 49,
-  "SKULL": 21,
+  "R2": 39,
+  "SKULL": 15,
   "G": 1,
   "R4": 7,
-  "DEER": 14,
+  "DEER": 8,
   "R1": 3
  },
  "rows": {
@@ -154,19 +154,17 @@
     {
      "key": "A",
      "label": null,
-     "warnings": [
-      "R3 blob 34 %"
-     ],
+     "warnings": [],
      "pose": {
       "position": [
-       3.435,
+       8.036,
        14.25,
-       14.707
+       34.171
       ],
       "target": [
-       5.709,
-       1,
-       24.445
+       2.854,
+       2,
+       12.223
       ],
       "lens": 22
      }
@@ -251,141 +249,15 @@
     },
     {
      "key": "X1",
-     "label": "hoofprints from the tent 4 0 30mm",
+     "label": "hoofprints from the tent -6 0 28mm",
      "warnings": [
-      "R3 blob 33 %"
+      "R3 blob 17 %"
      ],
      "pose": {
       "position": [
-       10.142,
-       1.8,
-       41.765
-      ],
-      "target": [
-       5.709,
-       0.3,
-       24.445
-      ],
-      "lens": 30,
-      "label": "hoofprints from the tent 4 0 30mm"
-     }
-    },
-    {
-     "key": "X2",
-     "label": "hoofprints from the tent 4 -2.5 30mm",
-     "warnings": [
-      "R3 blob 23 %"
-     ],
-     "pose": {
-      "position": [
-       7.72,
-       1.8,
-       42.385
-      ],
-      "target": [
-       5.709,
-       0.3,
-       24.445
-      ],
-      "lens": 30,
-      "label": "hoofprints from the tent 4 -2.5 30mm"
-     }
-    },
-    {
-     "key": "X3",
-     "label": "hoofprints from the tent 4 2.5 30mm",
-     "warnings": [
-      "R3 blob 39 %"
-     ],
-     "pose": {
-      "position": [
-       12.564,
-       1.8,
-       41.145
-      ],
-      "target": [
-       5.709,
-       0.3,
-       24.445
-      ],
-      "lens": 30,
-      "label": "hoofprints from the tent 4 2.5 30mm"
-     }
-    },
-    {
-     "key": "X4",
-     "label": "hoofprints from the tent 8 0 32mm",
-     "warnings": [
-      "R3 blob 40 %"
-     ],
-     "pose": {
-      "position": [
-       11.134,
-       2.2,
-       45.64
-      ],
-      "target": [
-       5.709,
-       0.3,
-       24.445
-      ],
-      "lens": 32,
-      "label": "hoofprints from the tent 8 0 32mm"
-     }
-    },
-    {
-     "key": "X5",
-     "label": "hoofprints from the tent 8 -3 32mm",
-     "warnings": [
-      "R3 blob 19 %"
-     ],
-     "pose": {
-      "position": [
-       8.227,
-       2.2,
-       46.384
-      ],
-      "target": [
-       5.709,
-       0.3,
-       24.445
-      ],
-      "lens": 32,
-      "label": "hoofprints from the tent 8 -3 32mm"
-     }
-    },
-    {
-     "key": "X6",
-     "label": "hoofprints from the tent 8 3 32mm",
-     "warnings": [
-      "R3 blob 42 %"
-     ],
-     "pose": {
-      "position": [
-       14.04,
-       2.2,
-       44.896
-      ],
-      "target": [
-       5.709,
-       0.3,
-       24.445
-      ],
-      "lens": 32,
-      "label": "hoofprints from the tent 8 3 32mm"
-     }
-    },
-    {
-     "key": "X7",
-     "label": "hoofprints from the tent 6 0 28mm",
-     "warnings": [
-      "R3 blob 40 %"
-     ],
-     "pose": {
-      "position": [
-       10.638,
-       1.4,
-       43.703
+       7.662,
+       2.4,
+       32.077
       ],
       "target": [
        5.709,
@@ -393,28 +265,152 @@
        24.445
       ],
       "lens": 28,
-      "label": "hoofprints from the tent 6 0 28mm"
+      "label": "hoofprints from the tent -6 0 28mm"
      }
     },
     {
-     "key": "X8",
-     "label": "hoofprints from the tent 6 -2 34mm",
-     "warnings": [
-      "R3 blob 30 %"
-     ],
+     "key": "X2",
+     "label": "hoofprints from the tent -6 3 28mm",
+     "warnings": [],
      "pose": {
       "position": [
-       8.7,
-       2.6,
-       44.199
+       10.569,
+       2.4,
+       31.334
       ],
       "target": [
        5.709,
        0.3,
        24.445
       ],
-      "lens": 34,
-      "label": "hoofprints from the tent 6 -2 34mm"
+      "lens": 28,
+      "label": "hoofprints from the tent -6 3 28mm"
+     }
+    },
+    {
+     "key": "X3",
+     "label": "hoofprints from the tent -6 -3 28mm",
+     "warnings": [
+      "R3 blob 31 %"
+     ],
+     "pose": {
+      "position": [
+       4.756,
+       2.4,
+       32.821
+      ],
+      "target": [
+       5.709,
+       0.3,
+       24.445
+      ],
+      "lens": 28,
+      "label": "hoofprints from the tent -6 -3 28mm"
+     }
+    },
+    {
+     "key": "X4",
+     "label": "hoofprints from the tent -3 0 28mm",
+     "warnings": [
+      "R3 blob 19 %"
+     ],
+     "pose": {
+      "position": [
+       8.406,
+       3.8,
+       34.984
+      ],
+      "target": [
+       5.709,
+       0.3,
+       24.445
+      ],
+      "lens": 28,
+      "label": "hoofprints from the tent -3 0 28mm"
+     }
+    },
+    {
+     "key": "X5",
+     "label": "hoofprints from the tent -3 3 28mm",
+     "warnings": [
+      "R3 blob 22 %"
+     ],
+     "pose": {
+      "position": [
+       11.312,
+       3.8,
+       34.24
+      ],
+      "target": [
+       5.709,
+       0.3,
+       24.445
+      ],
+      "lens": 28,
+      "label": "hoofprints from the tent -3 3 28mm"
+     }
+    },
+    {
+     "key": "X6",
+     "label": "hoofprints from the tent -3 -3 28mm",
+     "warnings": [
+      "R3 blob 31 %"
+     ],
+     "pose": {
+      "position": [
+       5.5,
+       3.8,
+       35.728
+      ],
+      "target": [
+       5.709,
+       0.3,
+       24.445
+      ],
+      "lens": 28,
+      "label": "hoofprints from the tent -3 -3 28mm"
+     }
+    },
+    {
+     "key": "X7",
+     "label": "hoofprints from the tent -8 0 26mm",
+     "warnings": [
+      "R3 blob 23 %"
+     ],
+     "pose": {
+      "position": [
+       7.166,
+       3.2,
+       30.14
+      ],
+      "target": [
+       5.709,
+       0.3,
+       24.445
+      ],
+      "lens": 26,
+      "label": "hoofprints from the tent -8 0 26mm"
+     }
+    },
+    {
+     "key": "X8",
+     "label": "hoofprints from the tent -8 3 26mm",
+     "warnings": [
+      "R3 blob 29 %"
+     ],
+     "pose": {
+      "position": [
+       10.073,
+       3.2,
+       29.396
+      ],
+      "target": [
+       5.709,
+       0.3,
+       24.445
+      ],
+      "lens": 26,
+      "label": "hoofprints from the tent -8 3 26mm"
      }
     }
    ],
@@ -526,170 +522,170 @@
     },
     {
      "key": "X1",
-     "label": "Kevin MCU 3.6 0° 50mm",
+     "label": "Kevin MCU sticks 3.4 0° 38mm",
      "warnings": [
       "R3 blob 29 %"
      ],
      "pose": {
       "position": [
-       -257.18,
-       3.185,
-       9.813
+       -257.149,
+       2.985,
+       9.616
       ],
       "target": [
-       -256.621,
-       3.185,
-       6.257
+       -256.6,
+       2.6,
+       6.2
       ],
-      "lens": 50,
-      "label": "Kevin MCU 3.6 0° 50mm"
+      "lens": 38,
+      "label": "Kevin MCU sticks 3.4 0° 38mm"
      }
     },
     {
      "key": "X2",
-     "label": "Kevin MCU 3.6 12° 50mm",
+     "label": "Kevin MCU sticks 3.4 10° 38mm",
      "warnings": [
       "R3 blob 29 %"
      ],
      "pose": {
       "position": [
-       -256.429,
-       3.185,
-       9.852
+       -256.558,
+       2.985,
+       9.656
       ],
       "target": [
-       -256.621,
-       3.185,
-       6.257
+       -256.6,
+       2.6,
+       6.2
       ],
-      "lens": 50,
-      "label": "Kevin MCU 3.6 12° 50mm"
+      "lens": 38,
+      "label": "Kevin MCU sticks 3.4 10° 38mm"
      }
     },
     {
      "key": "X3",
-     "label": "Kevin MCU 3.6 -12° 50mm",
+     "label": "Kevin MCU sticks 3.4 -10° 38mm",
      "warnings": [
-      "R3 blob 27 %"
+      "R3 blob 29 %"
      ],
      "pose": {
       "position": [
-       -257.908,
-       3.185,
-       9.619
+       -257.725,
+       2.985,
+       9.473
       ],
       "target": [
-       -256.621,
-       3.185,
-       6.257
+       -256.6,
+       2.6,
+       6.2
       ],
-      "lens": 50,
-      "label": "Kevin MCU 3.6 -12° 50mm"
+      "lens": 38,
+      "label": "Kevin MCU sticks 3.4 -10° 38mm"
      }
     },
     {
      "key": "X4",
-     "label": "Kevin MCU 4.2 0° 50mm",
+     "label": "Kevin MCU sticks 3.8 0° 42mm",
+     "warnings": [
+      "R3 blob 29 %"
+     ],
+     "pose": {
+      "position": [
+       -257.211,
+       2.985,
+       10.011
+      ],
+      "target": [
+       -256.6,
+       2.6,
+       6.2
+      ],
+      "lens": 42,
+      "label": "Kevin MCU sticks 3.8 0° 42mm"
+     }
+    },
+    {
+     "key": "X5",
+     "label": "Kevin MCU sticks 3.8 12° 42mm",
+     "warnings": [
+      "R3 blob 32 %"
+     ],
+     "pose": {
+      "position": [
+       -256.418,
+       2.985,
+       10.052
+      ],
+      "target": [
+       -256.6,
+       2.6,
+       6.2
+      ],
+      "lens": 42,
+      "label": "Kevin MCU sticks 3.8 12° 42mm"
+     }
+    },
+    {
+     "key": "X6",
+     "label": "Kevin MCU sticks 3.8 -12° 42mm",
+     "warnings": [
+      "R3 blob 28 %"
+     ],
+     "pose": {
+      "position": [
+       -257.979,
+       2.985,
+       9.806
+      ],
+      "target": [
+       -256.6,
+       2.6,
+       6.2
+      ],
+      "lens": 42,
+      "label": "Kevin MCU sticks 3.8 -12° 42mm"
+     }
+    },
+    {
+     "key": "X7",
+     "label": "Kevin MCU sticks 3 0° 34mm",
+     "warnings": [
+      "R3 blob 28 %"
+     ],
+     "pose": {
+      "position": [
+       -257.087,
+       2.985,
+       9.221
+      ],
+      "target": [
+       -256.6,
+       2.6,
+       6.2
+      ],
+      "lens": 34,
+      "label": "Kevin MCU sticks 3 0° 34mm"
+     }
+    },
+    {
+     "key": "X8",
+     "label": "Kevin MCU sticks 4.2 0° 46mm",
      "warnings": [
       "R3 blob 28 %"
      ],
      "pose": {
       "position": [
        -257.274,
-       3.185,
+       2.985,
        10.406
       ],
       "target": [
-       -256.621,
-       3.185,
-       6.257
+       -256.6,
+       2.6,
+       6.2
       ],
-      "lens": 50,
-      "label": "Kevin MCU 4.2 0° 50mm"
-     }
-    },
-    {
-     "key": "X5",
-     "label": "Kevin MCU 4.2 12° 55mm",
-     "warnings": [
-      "R3 blob 32 %"
-     ],
-     "pose": {
-      "position": [
-       -256.397,
-       3.185,
-       10.451
-      ],
-      "target": [
-       -256.621,
-       3.185,
-       6.257
-      ],
-      "lens": 55,
-      "label": "Kevin MCU 4.2 12° 55mm"
-     }
-    },
-    {
-     "key": "X6",
-     "label": "Kevin MCU 4.2 -12° 55mm",
-     "warnings": [
-      "R3 blob 30 %"
-     ],
-     "pose": {
-      "position": [
-       -258.122,
-       3.185,
-       10.18
-      ],
-      "target": [
-       -256.621,
-       3.185,
-       6.257
-      ],
-      "lens": 55,
-      "label": "Kevin MCU 4.2 -12° 55mm"
-     }
-    },
-    {
-     "key": "X7",
-     "label": "Kevin MCU 3.2 0° 45mm",
-     "warnings": [
-      "R3 blob 25 %"
-     ],
-     "pose": {
-      "position": [
-       -257.118,
-       3.185,
-       9.418
-      ],
-      "target": [
-       -256.621,
-       3.185,
-       6.257
-      ],
-      "lens": 45,
-      "label": "Kevin MCU 3.2 0° 45mm"
-     }
-    },
-    {
-     "key": "X8",
-     "label": "Kevin MCU 4.6 0° 60mm",
-     "warnings": [
-      "R3 blob 24 %"
-     ],
-     "pose": {
-      "position": [
-       -257.336,
-       3.185,
-       10.801
-      ],
-      "target": [
-       -256.621,
-       3.185,
-       6.257
-      ],
-      "lens": 60,
-      "label": "Kevin MCU 4.6 0° 60mm"
+      "lens": 46,
+      "label": "Kevin MCU sticks 4.2 0° 46mm"
      }
     }
    ],
@@ -703,7 +699,7 @@
      "key": "A",
      "label": null,
      "warnings": [
-      "lum 0.34"
+      "lum 0.13"
      ],
      "pose": {
       "position": [
@@ -999,12 +995,12 @@
       "position": [
        -265.747,
        3.307,
-       0.22
+       0.241
       ],
       "target": [
        -261.492,
        1.219,
-       7.03
+       7.051
       ],
       "lens": 28
      }
@@ -1019,27 +1015,168 @@
       "position": [
        -258.842,
        1.8,
-       1.079
+       1.1
       ],
       "target": [
        -261.492,
        1.412,
-       7.03
+       7.051
       ],
       "lens": 24
+     }
+    },
+    {
+     "key": "F",
+     "label": null,
+     "warnings": [
+      "R3 blob 30 %"
+     ],
+     "pose": {
+      "position": [
+       -265.88,
+       4.5,
+       -12.365
+      ],
+      "target": [
+       -262.782,
+       6,
+       12.759
+      ],
+      "lens": 26
+     }
+    },
+    {
+     "key": "X1",
+     "label": "log line ¾ + Deer 7 3 28mm",
+     "warnings": [
+      "R3 blob 27 %"
+     ],
+     "pose": {
+      "position": [
+       -253,
+       3.2,
+       3
+      ],
+      "target": [
+       -264,
+       4.2,
+       13
+      ],
+      "lens": 28,
+      "label": "log line ¾ + Deer 7 3 28mm"
+     }
+    },
+    {
+     "key": "X2",
+     "label": "log line ¾ + Deer 9 1 28mm",
+     "warnings": [
+      "R3 blob 29 %"
+     ],
+     "pose": {
+      "position": [
+       -251,
+       3.5,
+       1
+      ],
+      "target": [
+       -265,
+       4.5,
+       14
+      ],
+      "lens": 28,
+      "label": "log line ¾ + Deer 9 1 28mm"
+     }
+    },
+    {
+     "key": "X3",
+     "label": "log line ¾ + Deer 5 4 28mm",
+     "warnings": [
+      "R3 blob 23 %"
+     ],
+     "pose": {
+      "position": [
+       -255,
+       3,
+       4
+      ],
+      "target": [
+       -263.5,
+       4,
+       12
+      ],
+      "lens": 28,
+      "label": "log line ¾ + Deer 5 4 28mm"
+     }
+    },
+    {
+     "key": "X4",
+     "label": "log line ¾ + Deer 8 6 30mm",
+     "warnings": [
+      "R3 blob 29 %",
+      "lum 0.27"
+     ],
+     "pose": {
+      "position": [
+       -252,
+       3,
+       6
+      ],
+      "target": [
+       -264,
+       4.2,
+       14
+      ],
+      "lens": 30,
+      "label": "log line ¾ + Deer 8 6 30mm"
+     }
+    },
+    {
+     "key": "X5",
+     "label": "log line ¾ + Deer 10 2 26mm",
+     "warnings": [
+      "R3 blob 28 %"
+     ],
+     "pose": {
+      "position": [
+       -250,
+       4,
+       2
+      ],
+      "target": [
+       -266,
+       5,
+       13
+      ],
+      "lens": 26,
+      "label": "log line ¾ + Deer 10 2 26mm"
+     }
+    },
+    {
+     "key": "X6",
+     "label": "log line ¾ + Deer 6 5 30mm",
+     "warnings": [
+      "R3 blob 27 %",
+      "lum 0.30"
+     ],
+     "pose": {
+      "position": [
+       -254,
+       2.6,
+       5
+      ],
+      "target": [
+       -263,
+       3.8,
+       13
+      ],
+      "lens": 30,
+      "label": "log line ¾ + Deer 6 5 30mm"
      }
     }
    ],
    "rejected": [
-    "A: R1 back hero 151°; R1 back e0 131°; R2 hero 73 % visible",
-    "D: R1 back hero 168°; R2 hero 31 % visible",
-    "F: DEER 64 % of frame height with the skull lit (≤ 60); SKULL lit (lum 0.34)",
-    "X1: DEER 66 % of frame height with the skull lit (≤ 60); SKULL lit (lum 0.34)",
-    "X2: DEER 65 % of frame height with the skull lit (≤ 60); SKULL lit (lum 0.35)",
-    "X3: DEER 69 % of frame height with the skull lit (≤ 60); SKULL lit (lum 0.33)",
-    "X4: DEER 68 % of frame height with the skull lit (≤ 60); SKULL lit (lum 0.31)",
-    "X5: DEER 65 % of frame height with the skull lit (≤ 60); SKULL lit (lum 0.35)",
-    "X6: DEER 69 % of frame height with the skull lit (≤ 60); SKULL lit (lum 0.31)"
+    "A: R1 back hero 151°; R1 back e0 131°; R2 hero 78 % visible",
+    "D: R1 back hero 168°; R2 hero 35 % visible"
    ]
   },
   "37": {
@@ -1050,24 +1187,14 @@
     "C: R2 EYES:DEER 0 % visible; SKULL lit (lum 0.78)",
     "D: R2 EYES:DEER 0 % visible; DEER 100 % of frame height with the skull lit (≤ 60); SKULL lit (lum 0.55)",
     "F: R2 EYES:DEER 0 % visible; SKULL lit (lum 0.61)",
-    "X1: R2 EYES:DEER 21 % visible",
-    "X2: R2 EYES:DEER 23 % visible",
-    "X3: R2 EYES:DEER 42 % visible",
-    "X4: R2 EYES:DEER 42 % visible",
-    "X5: R2 EYES:DEER 42 % visible",
-    "X6: R2 EYES:DEER 46 % visible",
-    "X7: R2 EYES:DEER 29 % visible",
-    "X8: R2 EYES:DEER 52 % visible",
-    "X9: R2 EYES:DEER 37 % visible",
-    "X10: R2 EYES:DEER 50 % visible",
-    "X11: R2 EYES:DEER 30 % visible",
-    "X12: R2 EYES:DEER 50 % visible",
-    "X13: R2 EYES:DEER 37 % visible",
-    "X14: R2 EYES:DEER 39 % visible",
-    "X15: R2 EYES:DEER 32 % visible",
-    "X16: R2 EYES:DEER 37 % visible",
-    "X17: R2 EYES:DEER 29 % visible",
-    "X18: R2 EYES:DEER 34 % visible"
+    "X1: R2 EYES:DEER 58 % visible",
+    "X2: R2 EYES:DEER 57 % visible",
+    "X3: R2 EYES:DEER 39 % visible",
+    "X4: R2 EYES:DEER 27 % visible; DEER 61 % of frame height with the skull lit (≤ 60); SKULL lit (lum 0.36)",
+    "X5: R2 EYES:DEER 53 % visible",
+    "X6: R2 EYES:DEER 44 % visible",
+    "X7: R2 EYES:DEER 44 % visible",
+    "X8: R2 EYES:DEER 24 % visible"
    ]
   },
   "40": {
@@ -1076,8 +1203,8 @@
      "key": "F",
      "label": "top-down 60° (rhyme)",
      "warnings": [
-      "R3 blob 47 %",
-      "lum 0.28"
+      "R3 blob 58 %",
+      "lum 0.13"
      ],
      "pose": {
       "position": [
@@ -1096,10 +1223,10 @@
     }
    ],
    "rejected": [
-    "A: SKULL lit (lum 0.76)",
-    "B: SKULL lit (lum 0.70)",
-    "C: R2 DEER 78 % visible; SKULL lit (lum 0.87)",
-    "D: DEER 100 % of frame height with the skull lit (≤ 60); SKULL lit (lum 0.78)"
+    "A: SKULL lit (lum 0.33)",
+    "B: SKULL lit (lum 0.36)",
+    "C: R2 DEER 78 % visible; SKULL lit (lum 0.51)",
+    "D: DEER 100 % of frame height with the skull lit (≤ 60); SKULL lit (lum 0.75)"
    ]
   }
  }
