@@ -240,7 +240,7 @@ const aShots = groups.map((g, i) => { const start = i === 0 ? 0 : (g.stops[0].n 
 aShots.forEach((x, i) => { x.end = x.end ?? aShots[i + 1].start; });
 // an establish solves from the NEXT stop's pose: a shot that ends on an establish gets a closing insert on a small anchor prop (a stick, props1g) laid at the place
 const ANCH = {}, GY = {camp: 0, tree: 0, cliff: CLIFF_Y, cave: 0};
-for (const x of aShots) { const last = x.g.stops.at(-1); if (last.type !== 'establish') continue; const set = rowInfo[last.n]?.set ?? 'camp', id = 'anchor_' + set; ANCH[id] ??= {id, set: 'props1g', prop: 'stick', scale: 1.2, pos: [PLACE[set][0] + 2.5, GY[set] + .05, PLACE[set][2] + 3]};
+for (const x of aShots) { const last = x.g.stops.at(-1); if (last.type !== 'establish') continue; const set = rowInfo[last.n]?.set ?? 'camp', id = 'anchor_' + set; ANCH[id] ??= {id, set: 'props1g', prop: 'stick', scale: 1.2, pos: [[0, [PLACE[set][0] + 2.5, GY[set] + .05, PLACE[set][2] + 3]]]};
   x.g.stops.push({n: last.n, abs: r3(Math.max(last.abs + 1.0, x.end - .85)), type: 'frame', tpl: 'insert', subject: id, word: '', row: String(last.n)}); }
 const allRows = x => [...new Set(x.g.stops.map(s => s.n))];
 const spShots = aShots.map(({g, start, end}) => { const rows = allRows({g}), first = g.stops[0], dawn = g.k.includes('D');
