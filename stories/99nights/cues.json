@@ -1,0 +1,1844 @@
+{
+ "story": "99nights",
+ "audio": "voice.flac",
+ "duration": 91.649187,
+ "method": "sherpa-onnx zipformer-small-en + script DP + silence snap (scripts/v2/align.py)",
+ "lines": [
+  {
+   "line": 1,
+   "text": "In this town, every kid spends 99 nights in the forest.",
+   "start": 0.0,
+   "end": 3.331,
+   "words": [
+    {
+     "w": "In",
+     "start": 0.0,
+     "end": 0.2
+    },
+    {
+     "w": "this",
+     "start": 0.2,
+     "end": 0.44
+    },
+    {
+     "w": "town",
+     "start": 0.44,
+     "end": 0.843
+    },
+    {
+     "w": "every",
+     "start": 1.097,
+     "end": 1.4
+    },
+    {
+     "w": "kid",
+     "start": 1.4,
+     "end": 1.6
+    },
+    {
+     "w": "spends",
+     "start": 1.6,
+     "end": 2.06
+    },
+    {
+     "w": "99",
+     "start": 2.06,
+     "end": 2.52
+    },
+    {
+     "w": "nights",
+     "start": 2.52,
+     "end": 2.76
+    },
+    {
+     "w": "in",
+     "start": 2.76,
+     "end": 2.84
+    },
+    {
+     "w": "the",
+     "start": 2.84,
+     "end": 3.0
+    },
+    {
+     "w": "forest",
+     "start": 3.0,
+     "end": 3.331
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "text": "Keep your campfire lit, and the Deer can't reach you.",
+   "start": 3.753,
+   "end": 5.906,
+   "words": [
+    {
+     "w": "Keep",
+     "start": 3.753,
+     "end": 3.8
+    },
+    {
+     "w": "your",
+     "start": 3.8,
+     "end": 4.16
+    },
+    {
+     "w": "campfire",
+     "start": 4.16,
+     "end": 4.44
+    },
+    {
+     "w": "lit",
+     "start": 4.44,
+     "end": 4.72
+    },
+    {
+     "w": "and",
+     "start": 4.72,
+     "end": 4.84
+    },
+    {
+     "w": "the",
+     "start": 4.84,
+     "end": 5.0
+    },
+    {
+     "w": "Deer",
+     "start": 5.0,
+     "end": 5.28
+    },
+    {
+     "w": "can't",
+     "start": 5.28,
+     "end": 5.56
+    },
+    {
+     "w": "reach",
+     "start": 5.56,
+     "end": 5.84
+    },
+    {
+     "w": "you",
+     "start": 5.84,
+     "end": 5.906
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "text": "Let it go out... and you're gone by morning.",
+   "start": 6.379,
+   "end": 8.221,
+   "words": [
+    {
+     "w": "Let",
+     "start": 6.379,
+     "end": 6.44
+    },
+    {
+     "w": "it",
+     "start": 6.44,
+     "end": 6.56
+    },
+    {
+     "w": "go",
+     "start": 6.56,
+     "end": 6.76
+    },
+    {
+     "w": "out",
+     "start": 6.76,
+     "end": 7.006
+    },
+    {
+     "w": "and",
+     "start": 7.349,
+     "end": 7.369
+    },
+    {
+     "w": "you're",
+     "start": 7.369,
+     "end": 7.56
+    },
+    {
+     "w": "gone",
+     "start": 7.56,
+     "end": 7.76
+    },
+    {
+     "w": "by",
+     "start": 7.76,
+     "end": 8.0
+    },
+    {
+     "w": "morning",
+     "start": 8.0,
+     "end": 8.221
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "text": "Every year, some kids vanish.",
+   "start": 8.808,
+   "end": 10.442,
+   "words": [
+    {
+     "w": "Every",
+     "start": 8.808,
+     "end": 9.04
+    },
+    {
+     "w": "year",
+     "start": 9.04,
+     "end": 9.335
+    },
+    {
+     "w": "some",
+     "start": 9.542,
+     "end": 9.72
+    },
+    {
+     "w": "kids",
+     "start": 9.72,
+     "end": 10.04
+    },
+    {
+     "w": "vanish",
+     "start": 10.04,
+     "end": 10.442
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "text": "Everyone says the Deer eats them.",
+   "start": 10.877,
+   "end": 12.553,
+   "words": [
+    {
+     "w": "Everyone",
+     "start": 10.877,
+     "end": 11.24
+    },
+    {
+     "w": "says",
+     "start": 11.24,
+     "end": 11.52
+    },
+    {
+     "w": "the",
+     "start": 11.52,
+     "end": 11.68
+    },
+    {
+     "w": "Deer",
+     "start": 11.68,
+     "end": 12.0
+    },
+    {
+     "w": "eats",
+     "start": 12.0,
+     "end": 12.4
+    },
+    {
+     "w": "them",
+     "start": 12.4,
+     "end": 12.553
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "text": "Kevin swears he heard chewing.",
+   "start": 12.998,
+   "end": 14.496,
+   "words": [
+    {
+     "w": "Kevin",
+     "start": 12.998,
+     "end": 13.28
+    },
+    {
+     "w": "swears",
+     "start": 13.28,
+     "end": 13.76
+    },
+    {
+     "w": "he",
+     "start": 13.76,
+     "end": 13.92
+    },
+    {
+     "w": "heard",
+     "start": 13.92,
+     "end": 14.16
+    },
+    {
+     "w": "chewing",
+     "start": 14.16,
+     "end": 14.496
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "text": "I'm not scared of the Deer.",
+   "start": 14.952,
+   "end": 16.002,
+   "words": [
+    {
+     "w": "I'm",
+     "start": 14.952,
+     "end": 15.0
+    },
+    {
+     "w": "not",
+     "start": 15.0,
+     "end": 15.16
+    },
+    {
+     "w": "scared",
+     "start": 15.16,
+     "end": 15.48
+    },
+    {
+     "w": "of",
+     "start": 15.48,
+     "end": 15.56
+    },
+    {
+     "w": "the",
+     "start": 15.56,
+     "end": 15.72
+    },
+    {
+     "w": "Deer",
+     "start": 15.72,
+     "end": 16.002
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "text": "I'm only scared of cheeseburgers. Long story.",
+   "start": 16.309,
+   "end": 18.421,
+   "words": [
+    {
+     "w": "I'm",
+     "start": 16.309,
+     "end": 16.36
+    },
+    {
+     "w": "only",
+     "start": 16.36,
+     "end": 16.52
+    },
+    {
+     "w": "scared",
+     "start": 16.52,
+     "end": 16.8
+    },
+    {
+     "w": "of",
+     "start": 16.8,
+     "end": 16.92
+    },
+    {
+     "w": "cheeseburgers",
+     "start": 16.92,
+     "end": 17.593
+    },
+    {
+     "w": "Long",
+     "start": 17.844,
+     "end": 18.08
+    },
+    {
+     "w": "story",
+     "start": 18.08,
+     "end": 18.421
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "text": "My little sister, Lulu, is scared of everything else.",
+   "start": 18.898,
+   "end": 21.005,
+   "words": [
+    {
+     "w": "My",
+     "start": 18.898,
+     "end": 18.92
+    },
+    {
+     "w": "little",
+     "start": 18.92,
+     "end": 19.16
+    },
+    {
+     "w": "sister",
+     "start": 19.16,
+     "end": 19.48
+    },
+    {
+     "w": "Lulu",
+     "start": 19.48,
+     "end": 19.84
+    },
+    {
+     "w": "is",
+     "start": 19.84,
+     "end": 19.96
+    },
+    {
+     "w": "scared",
+     "start": 19.96,
+     "end": 20.24
+    },
+    {
+     "w": "of",
+     "start": 20.24,
+     "end": 20.36
+    },
+    {
+     "w": "everything",
+     "start": 20.36,
+     "end": 20.72
+    },
+    {
+     "w": "else",
+     "start": 20.72,
+     "end": 21.005
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "text": "Night ten. Mia's fire died in the wind.",
+   "start": 21.457,
+   "end": 23.875,
+   "words": [
+    {
+     "w": "Night",
+     "start": 21.457,
+     "end": 21.72
+    },
+    {
+     "w": "ten",
+     "start": 21.72,
+     "end": 22.047
+    },
+    {
+     "w": "Mia's",
+     "start": 22.471,
+     "end": 22.76
+    },
+    {
+     "w": "fire",
+     "start": 22.76,
+     "end": 23.12
+    },
+    {
+     "w": "died",
+     "start": 23.12,
+     "end": 23.4
+    },
+    {
+     "w": "in",
+     "start": 23.4,
+     "end": 23.48
+    },
+    {
+     "w": "the",
+     "start": 23.48,
+     "end": 23.64
+    },
+    {
+     "w": "wind",
+     "start": 23.64,
+     "end": 23.875
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "text": "Red eyes came out of the trees.",
+   "start": 24.305,
+   "end": 25.661,
+   "words": [
+    {
+     "w": "Red",
+     "start": 24.305,
+     "end": 24.44
+    },
+    {
+     "w": "eyes",
+     "start": 24.44,
+     "end": 24.72
+    },
+    {
+     "w": "came",
+     "start": 24.72,
+     "end": 24.88
+    },
+    {
+     "w": "out",
+     "start": 24.88,
+     "end": 25.04
+    },
+    {
+     "w": "of",
+     "start": 25.04,
+     "end": 25.12
+    },
+    {
+     "w": "the",
+     "start": 25.12,
+     "end": 25.28
+    },
+    {
+     "w": "trees",
+     "start": 25.28,
+     "end": 25.661
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "text": "By sunrise, her tent was empty.",
+   "start": 26.064,
+   "end": 27.677,
+   "words": [
+    {
+     "w": "By",
+     "start": 26.064,
+     "end": 26.12
+    },
+    {
+     "w": "sunrise",
+     "start": 26.12,
+     "end": 26.649
+    },
+    {
+     "w": "her",
+     "start": 26.898,
+     "end": 26.96
+    },
+    {
+     "w": "tent",
+     "start": 26.96,
+     "end": 27.2
+    },
+    {
+     "w": "was",
+     "start": 27.2,
+     "end": 27.36
+    },
+    {
+     "w": "empty",
+     "start": 27.36,
+     "end": 27.677
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "text": "Night thirty. Kevin fell asleep on log duty.",
+   "start": 28.24,
+   "end": 30.63,
+   "words": [
+    {
+     "w": "Night",
+     "start": 28.24,
+     "end": 28.48
+    },
+    {
+     "w": "thirty",
+     "start": 28.48,
+     "end": 28.834
+    },
+    {
+     "w": "Kevin",
+     "start": 28.96,
+     "end": 29.44
+    },
+    {
+     "w": "fell",
+     "start": 29.44,
+     "end": 29.6
+    },
+    {
+     "w": "asleep",
+     "start": 29.6,
+     "end": 29.96
+    },
+    {
+     "w": "on",
+     "start": 29.96,
+     "end": 30.12
+    },
+    {
+     "w": "log",
+     "start": 30.12,
+     "end": 30.4
+    },
+    {
+     "w": "duty",
+     "start": 30.4,
+     "end": 30.63
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "text": "His last words were, \"five more minutes.\"",
+   "start": 31.052,
+   "end": 33.071,
+   "words": [
+    {
+     "w": "His",
+     "start": 31.052,
+     "end": 31.12
+    },
+    {
+     "w": "last",
+     "start": 31.12,
+     "end": 31.4
+    },
+    {
+     "w": "words",
+     "start": 31.4,
+     "end": 31.72
+    },
+    {
+     "w": "were",
+     "start": 31.72,
+     "end": 31.896
+    },
+    {
+     "w": "five",
+     "start": 32.153,
+     "end": 32.4
+    },
+    {
+     "w": "more",
+     "start": 32.4,
+     "end": 32.64
+    },
+    {
+     "w": "minutes",
+     "start": 32.64,
+     "end": 33.071
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "text": "Night fifty. Three more empty tents.",
+   "start": 33.49,
+   "end": 35.708,
+   "words": [
+    {
+     "w": "Night",
+     "start": 33.49,
+     "end": 33.72
+    },
+    {
+     "w": "fifty",
+     "start": 33.72,
+     "end": 34.057
+    },
+    {
+     "w": "Three",
+     "start": 34.493,
+     "end": 34.72
+    },
+    {
+     "w": "more",
+     "start": 34.72,
+     "end": 34.96
+    },
+    {
+     "w": "empty",
+     "start": 34.96,
+     "end": 35.36
+    },
+    {
+     "w": "tents",
+     "start": 35.36,
+     "end": 35.708
+    }
+   ]
+  },
+  {
+   "line": 16,
+   "text": "But every night, I saw something nobody else noticed.",
+   "start": 36.072,
+   "end": 38.477,
+   "words": [
+    {
+     "w": "But",
+     "start": 36.072,
+     "end": 36.12
+    },
+    {
+     "w": "every",
+     "start": 36.12,
+     "end": 36.44
+    },
+    {
+     "w": "night",
+     "start": 36.44,
+     "end": 36.683
+    },
+    {
+     "w": "I",
+     "start": 36.913,
+     "end": 36.96
+    },
+    {
+     "w": "saw",
+     "start": 36.96,
+     "end": 37.16
+    },
+    {
+     "w": "something",
+     "start": 37.16,
+     "end": 37.44
+    },
+    {
+     "w": "nobody",
+     "start": 37.44,
+     "end": 37.84
+    },
+    {
+     "w": "else",
+     "start": 37.84,
+     "end": 38.08
+    },
+    {
+     "w": "noticed",
+     "start": 38.08,
+     "end": 38.477
+    }
+   ]
+  },
+  {
+   "line": 17,
+   "text": "Far away in the forest... there was another fire.",
+   "start": 38.913,
+   "end": 41.179,
+   "words": [
+    {
+     "w": "Far",
+     "start": 38.913,
+     "end": 39.04
+    },
+    {
+     "w": "away",
+     "start": 39.04,
+     "end": 39.28
+    },
+    {
+     "w": "in",
+     "start": 39.28,
+     "end": 39.4
+    },
+    {
+     "w": "the",
+     "start": 39.4,
+     "end": 39.56
+    },
+    {
+     "w": "forest",
+     "start": 39.56,
+     "end": 39.946
+    },
+    {
+     "w": "there",
+     "start": 40.291,
+     "end": 40.311
+    },
+    {
+     "w": "was",
+     "start": 40.311,
+     "end": 40.48
+    },
+    {
+     "w": "another",
+     "start": 40.48,
+     "end": 40.88
+    },
+    {
+     "w": "fire",
+     "start": 40.88,
+     "end": 41.179
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "text": "Night ninety-eight, it rained.",
+   "start": 41.638,
+   "end": 42.945,
+   "words": [
+    {
+     "w": "Night",
+     "start": 41.638,
+     "end": 42.12
+    },
+    {
+     "w": "ninety-eight",
+     "start": 42.12,
+     "end": 42.29
+    },
+    {
+     "w": "it",
+     "start": 42.5,
+     "end": 42.56
+    },
+    {
+     "w": "rained",
+     "start": 42.56,
+     "end": 42.945
+    }
+   ]
+  },
+  {
+   "line": 19,
+   "text": "Every fire in the forest hissed out.",
+   "start": 43.236,
+   "end": 44.818,
+   "words": [
+    {
+     "w": "Every",
+     "start": 43.236,
+     "end": 43.48
+    },
+    {
+     "w": "fire",
+     "start": 43.48,
+     "end": 43.76
+    },
+    {
+     "w": "in",
+     "start": 43.76,
+     "end": 43.88
+    },
+    {
+     "w": "the",
+     "start": 43.88,
+     "end": 44.0
+    },
+    {
+     "w": "forest",
+     "start": 44.0,
+     "end": 44.4
+    },
+    {
+     "w": "hissed",
+     "start": 44.4,
+     "end": 44.68
+    },
+    {
+     "w": "out",
+     "start": 44.68,
+     "end": 44.818
+    }
+   ]
+  },
+  {
+   "line": 20,
+   "text": "Ours too.",
+   "start": 45.158,
+   "end": 45.729,
+   "words": [
+    {
+     "w": "Ours",
+     "start": 45.158,
+     "end": 45.48
+    },
+    {
+     "w": "too",
+     "start": 45.48,
+     "end": 45.729
+    }
+   ]
+  },
+  {
+   "line": 21,
+   "text": "And two red eyes stepped into our camp.",
+   "start": 46.069,
+   "end": 47.893,
+   "words": [
+    {
+     "w": "And",
+     "start": 46.069,
+     "end": 46.16
+    },
+    {
+     "w": "two",
+     "start": 46.16,
+     "end": 46.4
+    },
+    {
+     "w": "red",
+     "start": 46.4,
+     "end": 46.68
+    },
+    {
+     "w": "eyes",
+     "start": 46.68,
+     "end": 46.96
+    },
+    {
+     "w": "stepped",
+     "start": 46.96,
+     "end": 47.24
+    },
+    {
+     "w": "into",
+     "start": 47.24,
+     "end": 47.44
+    },
+    {
+     "w": "our",
+     "start": 47.44,
+     "end": 47.64
+    },
+    {
+     "w": "camp",
+     "start": 47.64,
+     "end": 47.893
+    }
+   ]
+  },
+  {
+   "line": 22,
+   "text": "It picked Lulu up like she weighed nothing.",
+   "start": 48.251,
+   "end": 49.876,
+   "words": [
+    {
+     "w": "It",
+     "start": 48.251,
+     "end": 48.28
+    },
+    {
+     "w": "picked",
+     "start": 48.28,
+     "end": 48.56
+    },
+    {
+     "w": "Lulu",
+     "start": 48.56,
+     "end": 48.88
+    },
+    {
+     "w": "up",
+     "start": 48.88,
+     "end": 49.04
+    },
+    {
+     "w": "like",
+     "start": 49.04,
+     "end": 49.16
+    },
+    {
+     "w": "she",
+     "start": 49.16,
+     "end": 49.28
+    },
+    {
+     "w": "weighed",
+     "start": 49.28,
+     "end": 49.56
+    },
+    {
+     "w": "nothing",
+     "start": 49.56,
+     "end": 49.876
+    }
+   ]
+  },
+  {
+   "line": 23,
+   "text": "And walked back into the dark.",
+   "start": 50.162,
+   "end": 51.313,
+   "words": [
+    {
+     "w": "And",
+     "start": 50.162,
+     "end": 50.2
+    },
+    {
+     "w": "walked",
+     "start": 50.2,
+     "end": 50.48
+    },
+    {
+     "w": "back",
+     "start": 50.48,
+     "end": 50.72
+    },
+    {
+     "w": "into",
+     "start": 50.72,
+     "end": 50.88
+    },
+    {
+     "w": "the",
+     "start": 50.88,
+     "end": 51.04
+    },
+    {
+     "w": "dark",
+     "start": 51.04,
+     "end": 51.313
+    }
+   ]
+  },
+  {
+   "line": 24,
+   "text": "Everyone ran for the trees.",
+   "start": 51.631,
+   "end": 52.81,
+   "words": [
+    {
+     "w": "Everyone",
+     "start": 51.631,
+     "end": 51.96
+    },
+    {
+     "w": "ran",
+     "start": 51.96,
+     "end": 52.2
+    },
+    {
+     "w": "for",
+     "start": 52.2,
+     "end": 52.32
+    },
+    {
+     "w": "the",
+     "start": 52.32,
+     "end": 52.44
+    },
+    {
+     "w": "trees",
+     "start": 52.44,
+     "end": 52.81
+    }
+   ]
+  },
+  {
+   "line": 25,
+   "text": "I ran after the red eyes.",
+   "start": 53.112,
+   "end": 54.214,
+   "words": [
+    {
+     "w": "I",
+     "start": 53.112,
+     "end": 53.132
+    },
+    {
+     "w": "ran",
+     "start": 53.132,
+     "end": 53.4
+    },
+    {
+     "w": "after",
+     "start": 53.4,
+     "end": 53.64
+    },
+    {
+     "w": "the",
+     "start": 53.64,
+     "end": 53.76
+    },
+    {
+     "w": "red",
+     "start": 53.76,
+     "end": 53.96
+    },
+    {
+     "w": "eyes",
+     "start": 53.96,
+     "end": 54.214
+    }
+   ]
+  },
+  {
+   "line": 26,
+   "text": "They led me to that faraway fire.",
+   "start": 54.429,
+   "end": 55.903,
+   "words": [
+    {
+     "w": "They",
+     "start": 54.429,
+     "end": 54.48
+    },
+    {
+     "w": "led",
+     "start": 54.48,
+     "end": 54.72
+    },
+    {
+     "w": "me",
+     "start": 54.72,
+     "end": 54.84
+    },
+    {
+     "w": "to",
+     "start": 54.84,
+     "end": 54.92
+    },
+    {
+     "w": "that",
+     "start": 54.92,
+     "end": 55.28
+    },
+    {
+     "w": "faraway",
+     "start": 55.28,
+     "end": 55.6
+    },
+    {
+     "w": "fire",
+     "start": 55.6,
+     "end": 55.903
+    }
+   ]
+  },
+  {
+   "line": 27,
+   "text": "A cave, with a fire as big as a house.",
+   "start": 56.252,
+   "end": 58.406,
+   "words": [
+    {
+     "w": "A",
+     "start": 56.252,
+     "end": 56.4
+    },
+    {
+     "w": "cave",
+     "start": 56.4,
+     "end": 56.837
+    },
+    {
+     "w": "with",
+     "start": 57.064,
+     "end": 57.084
+    },
+    {
+     "w": "a",
+     "start": 57.084,
+     "end": 57.2
+    },
+    {
+     "w": "fire",
+     "start": 57.2,
+     "end": 57.52
+    },
+    {
+     "w": "as",
+     "start": 57.52,
+     "end": 57.68
+    },
+    {
+     "w": "big",
+     "start": 57.68,
+     "end": 57.84
+    },
+    {
+     "w": "as",
+     "start": 57.84,
+     "end": 57.96
+    },
+    {
+     "w": "a",
+     "start": 57.96,
+     "end": 58.12
+    },
+    {
+     "w": "house",
+     "start": 58.12,
+     "end": 58.406
+    }
+   ]
+  },
+  {
+   "line": 28,
+   "text": "And around it... every missing kid.",
+   "start": 58.66,
+   "end": 60.513,
+   "words": [
+    {
+     "w": "And",
+     "start": 58.66,
+     "end": 58.68
+    },
+    {
+     "w": "around",
+     "start": 58.68,
+     "end": 59.08
+    },
+    {
+     "w": "it",
+     "start": 59.08,
+     "end": 59.198
+    },
+    {
+     "w": "every",
+     "start": 59.464,
+     "end": 59.8
+    },
+    {
+     "w": "missing",
+     "start": 59.8,
+     "end": 60.24
+    },
+    {
+     "w": "kid",
+     "start": 60.24,
+     "end": 60.513
+    }
+   ]
+  },
+  {
+   "line": 29,
+   "text": "Warm. Safe. Toasting marshmallows.",
+   "start": 60.917,
+   "end": 63.34,
+   "words": [
+    {
+     "w": "Warm",
+     "start": 60.917,
+     "end": 61.307
+    },
+    {
+     "w": "Safe",
+     "start": 61.657,
+     "end": 62.053
+    },
+    {
+     "w": "Toasting",
+     "start": 62.416,
+     "end": 62.72
+    },
+    {
+     "w": "marshmallows",
+     "start": 62.72,
+     "end": 63.34
+    }
+   ]
+  },
+  {
+   "line": 30,
+   "text": "Kevin was on his third.",
+   "start": 63.34,
+   "end": 64.72,
+   "words": [
+    {
+     "w": "Kevin",
+     "start": 63.34,
+     "end": 63.343
+    },
+    {
+     "w": "was",
+     "start": 63.725,
+     "end": 64.08
+    },
+    {
+     "w": "on",
+     "start": 64.08,
+     "end": 64.24
+    },
+    {
+     "w": "his",
+     "start": 64.24,
+     "end": 64.4
+    },
+    {
+     "w": "third",
+     "start": 64.4,
+     "end": 64.72
+    }
+   ]
+  },
+  {
+   "line": 31,
+   "text": "The Deer was never eating us.",
+   "start": 65.15,
+   "end": 66.635,
+   "words": [
+    {
+     "w": "The",
+     "start": 65.15,
+     "end": 65.2
+    },
+    {
+     "w": "Deer",
+     "start": 65.2,
+     "end": 65.56
+    },
+    {
+     "w": "was",
+     "start": 65.56,
+     "end": 65.76
+    },
+    {
+     "w": "never",
+     "start": 65.76,
+     "end": 66.04
+    },
+    {
+     "w": "eating",
+     "start": 66.04,
+     "end": 66.44
+    },
+    {
+     "w": "us",
+     "start": 66.44,
+     "end": 66.635
+    }
+   ]
+  },
+  {
+   "line": 32,
+   "text": "It carried cold kids to the one fire that never dies.",
+   "start": 66.935,
+   "end": 69.792,
+   "words": [
+    {
+     "w": "It",
+     "start": 66.935,
+     "end": 67.0
+    },
+    {
+     "w": "carried",
+     "start": 67.0,
+     "end": 67.36
+    },
+    {
+     "w": "cold",
+     "start": 67.36,
+     "end": 67.72
+    },
+    {
+     "w": "kids",
+     "start": 67.72,
+     "end": 68.08
+    },
+    {
+     "w": "to",
+     "start": 68.08,
+     "end": 68.16
+    },
+    {
+     "w": "the",
+     "start": 68.16,
+     "end": 68.32
+    },
+    {
+     "w": "one",
+     "start": 68.32,
+     "end": 68.56
+    },
+    {
+     "w": "fire",
+     "start": 68.56,
+     "end": 68.88
+    },
+    {
+     "w": "that",
+     "start": 68.88,
+     "end": 69.08
+    },
+    {
+     "w": "never",
+     "start": 69.08,
+     "end": 69.4
+    },
+    {
+     "w": "dies",
+     "start": 69.4,
+     "end": 69.792
+    }
+   ]
+  },
+  {
+   "line": 33,
+   "text": "But a Deer can't swing an axe.",
+   "start": 70.202,
+   "end": 71.638,
+   "words": [
+    {
+     "w": "But",
+     "start": 70.202,
+     "end": 70.222
+    },
+    {
+     "w": "a",
+     "start": 70.222,
+     "end": 70.32
+    },
+    {
+     "w": "Deer",
+     "start": 70.32,
+     "end": 70.64
+    },
+    {
+     "w": "can't",
+     "start": 70.64,
+     "end": 70.92
+    },
+    {
+     "w": "swing",
+     "start": 70.92,
+     "end": 71.16
+    },
+    {
+     "w": "an",
+     "start": 71.16,
+     "end": 71.36
+    },
+    {
+     "w": "axe",
+     "start": 71.36,
+     "end": 71.638
+    }
+   ]
+  },
+  {
+   "line": 34,
+   "text": "Its fire was down to the last log.",
+   "start": 71.921,
+   "end": 73.6,
+   "words": [
+    {
+     "w": "Its",
+     "start": 71.921,
+     "end": 72.0
+    },
+    {
+     "w": "fire",
+     "start": 72.0,
+     "end": 72.32
+    },
+    {
+     "w": "was",
+     "start": 72.32,
+     "end": 72.52
+    },
+    {
+     "w": "down",
+     "start": 72.52,
+     "end": 72.72
+    },
+    {
+     "w": "to",
+     "start": 72.72,
+     "end": 72.84
+    },
+    {
+     "w": "the",
+     "start": 72.84,
+     "end": 72.96
+    },
+    {
+     "w": "last",
+     "start": 72.96,
+     "end": 73.28
+    },
+    {
+     "w": "log",
+     "start": 73.28,
+     "end": 73.6
+    }
+   ]
+  },
+  {
+   "line": 35,
+   "text": "So for once, we fed the fire for it.",
+   "start": 73.994,
+   "end": 75.922,
+   "words": [
+    {
+     "w": "So",
+     "start": 73.994,
+     "end": 74.08
+    },
+    {
+     "w": "for",
+     "start": 74.08,
+     "end": 74.28
+    },
+    {
+     "w": "once",
+     "start": 74.28,
+     "end": 74.609
+    },
+    {
+     "w": "we",
+     "start": 74.828,
+     "end": 74.88
+    },
+    {
+     "w": "fed",
+     "start": 74.88,
+     "end": 75.12
+    },
+    {
+     "w": "the",
+     "start": 75.12,
+     "end": 75.28
+    },
+    {
+     "w": "fire",
+     "start": 75.28,
+     "end": 75.6
+    },
+    {
+     "w": "for",
+     "start": 75.6,
+     "end": 75.84
+    },
+    {
+     "w": "it",
+     "start": 75.84,
+     "end": 75.922
+    }
+   ]
+  },
+  {
+   "line": 36,
+   "text": "Every kid. One Deer. Every log in the forest.",
+   "start": 76.229,
+   "end": 79.141,
+   "words": [
+    {
+     "w": "Every",
+     "start": 76.229,
+     "end": 76.56
+    },
+    {
+     "w": "kid",
+     "start": 76.56,
+     "end": 76.809
+    },
+    {
+     "w": "One",
+     "start": 77.067,
+     "end": 77.32
+    },
+    {
+     "w": "Deer",
+     "start": 77.32,
+     "end": 77.673
+    },
+    {
+     "w": "Every",
+     "start": 77.918,
+     "end": 78.2
+    },
+    {
+     "w": "log",
+     "start": 78.2,
+     "end": 78.52
+    },
+    {
+     "w": "in",
+     "start": 78.52,
+     "end": 78.6
+    },
+    {
+     "w": "the",
+     "start": 78.6,
+     "end": 78.8
+    },
+    {
+     "w": "forest",
+     "start": 78.8,
+     "end": 79.141
+    }
+   ]
+  },
+  {
+   "line": 37,
+   "text": "Its red eyes turned gold.",
+   "start": 79.558,
+   "end": 80.883,
+   "words": [
+    {
+     "w": "Its",
+     "start": 79.558,
+     "end": 79.68
+    },
+    {
+     "w": "red",
+     "start": 79.68,
+     "end": 79.92
+    },
+    {
+     "w": "eyes",
+     "start": 79.92,
+     "end": 80.2
+    },
+    {
+     "w": "turned",
+     "start": 80.2,
+     "end": 80.56
+    },
+    {
+     "w": "gold",
+     "start": 80.56,
+     "end": 80.883
+    }
+   ]
+  },
+  {
+   "line": 38,
+   "text": "On night ninety-nine, we all came home.",
+   "start": 81.269,
+   "end": 83.21,
+   "words": [
+    {
+     "w": "On",
+     "start": 81.269,
+     "end": 81.5
+    },
+    {
+     "w": "night",
+     "start": 81.5,
+     "end": 81.88
+    },
+    {
+     "w": "ninety-nine",
+     "start": 81.88,
+     "end": 82.143
+    },
+    {
+     "w": "we",
+     "start": 82.355,
+     "end": 82.44
+    },
+    {
+     "w": "all",
+     "start": 82.44,
+     "end": 82.68
+    },
+    {
+     "w": "came",
+     "start": 82.68,
+     "end": 82.96
+    },
+    {
+     "w": "home",
+     "start": 82.96,
+     "end": 83.21
+    }
+   ]
+  },
+  {
+   "line": 39,
+   "text": "And that night, footsteps stopped at our fire.",
+   "start": 83.572,
+   "end": 85.64,
+   "words": [
+    {
+     "w": "And",
+     "start": 83.572,
+     "end": 83.6
+    },
+    {
+     "w": "that",
+     "start": 83.6,
+     "end": 83.84
+    },
+    {
+     "w": "night",
+     "start": 83.84,
+     "end": 84.045
+    },
+    {
+     "w": "footsteps",
+     "start": 84.346,
+     "end": 84.8
+    },
+    {
+     "w": "stopped",
+     "start": 84.8,
+     "end": 85.08
+    },
+    {
+     "w": "at",
+     "start": 85.08,
+     "end": 85.2
+    },
+    {
+     "w": "our",
+     "start": 85.2,
+     "end": 85.36
+    },
+    {
+     "w": "fire",
+     "start": 85.36,
+     "end": 85.64
+    }
+   ]
+  },
+  {
+   "line": 40,
+   "text": "We'd saved it a seat.",
+   "start": 85.917,
+   "end": 86.739,
+   "words": [
+    {
+     "w": "We'd",
+     "start": 85.917,
+     "end": 86.04
+    },
+    {
+     "w": "saved",
+     "start": 86.04,
+     "end": 86.22
+    },
+    {
+     "w": "it",
+     "start": 86.22,
+     "end": 86.4
+    },
+    {
+     "w": "a",
+     "start": 86.4,
+     "end": 86.52
+    },
+    {
+     "w": "seat",
+     "start": 86.52,
+     "end": 86.739
+    }
+   ]
+  },
+  {
+   "line": 41,
+   "text": "Keep your campfire lit, and the Deer can't reach you.",
+   "start": 87.099,
+   "end": 89.294,
+   "words": [
+    {
+     "w": "Keep",
+     "start": 87.099,
+     "end": 87.16
+    },
+    {
+     "w": "your",
+     "start": 87.16,
+     "end": 87.52
+    },
+    {
+     "w": "campfire",
+     "start": 87.52,
+     "end": 87.84
+    },
+    {
+     "w": "lit",
+     "start": 87.84,
+     "end": 88.12
+    },
+    {
+     "w": "and",
+     "start": 88.12,
+     "end": 88.24
+    },
+    {
+     "w": "the",
+     "start": 88.24,
+     "end": 88.4
+    },
+    {
+     "w": "Deer",
+     "start": 88.4,
+     "end": 88.68
+    },
+    {
+     "w": "can't",
+     "start": 88.68,
+     "end": 88.96
+    },
+    {
+     "w": "reach",
+     "start": 88.96,
+     "end": 89.24
+    },
+    {
+     "w": "you",
+     "start": 89.24,
+     "end": 89.294
+    }
+   ]
+  },
+  {
+   "line": 42,
+   "text": "Let it go out... and it carries you home.",
+   "start": 89.642,
+   "end": 91.393,
+   "words": [
+    {
+     "w": "Let",
+     "start": 89.642,
+     "end": 89.68
+    },
+    {
+     "w": "it",
+     "start": 89.68,
+     "end": 89.84
+    },
+    {
+     "w": "go",
+     "start": 89.84,
+     "end": 90.04
+    },
+    {
+     "w": "out",
+     "start": 90.04,
+     "end": 90.199
+    },
+    {
+     "w": "and",
+     "start": 90.479,
+     "end": 90.499
+    },
+    {
+     "w": "it",
+     "start": 90.499,
+     "end": 90.64
+    },
+    {
+     "w": "carries",
+     "start": 90.64,
+     "end": 91.0
+    },
+    {
+     "w": "you",
+     "start": 91.0,
+     "end": 91.2
+    },
+    {
+     "w": "home",
+     "start": 91.2,
+     "end": 91.393
+    }
+   ]
+  }
+ ]
+}

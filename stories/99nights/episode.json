@@ -1,0 +1,2925 @@
+{
+ "slug": "99nights",
+ "fps": 60,
+ "format": 8,
+ "lengthVariant": "long",
+ "captionStyle": "pop-shorts-v7",
+ "moods": true,
+ "body": "v6",
+ "faceStyle": "v6",
+ "acting": 6,
+ "labels": false,
+ "hero": "hero",
+ "world": "stories/99nights/world.js",
+ "look": "day",
+ "cues": "stories/99nights/cues.json",
+ "end": 92.149,
+ "note": "PREVIS spec: the brief2spec output (stories/99nights/BRIEF.md) blocked by stories/99nights/previs.js (cast marks, Deer, fires, rain, board state).",
+ "brief": {
+  "title": "(from the owner; not in the PICTURE_LOCK)",
+  "ruleLine": "\"Keep your campfire lit, and the Deer can't reach you.\"",
+  "palette": "v3ForestNight, natural, no red except the Deer's eyes",
+  "colourScript": "(not in the PICTURE_LOCK)",
+  "setting": "wild-edge forest, five sets on one terrain (stories/99nights/world.js)",
+  "props": [],
+  "payoff": {
+   "shows": "row 42 — final close two-shot: hero + Deer, gold eyes, fire glow",
+   "light": "fire glow"
+  }
+ },
+ "cast": {
+  "hero": {
+   "troupe": "HERO",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    1.3,
+    0,
+    3.571
+   ],
+   "yaw": 200,
+   "marks": [
+    [
+     0,
+     {
+      "origin": [
+       1.3,
+       0,
+       3.571
+      ],
+      "yaw": 200
+     }
+    ],
+    [
+     10.877,
+     {
+      "origin": [
+       1.3,
+       0,
+       3.571
+      ],
+      "yaw": 200
+     }
+    ],
+    [
+     36.072,
+     {
+      "origin": [
+       4.2,
+       0,
+       3
+      ],
+      "yaw": 310
+     }
+    ],
+    [
+     41.638,
+     {
+      "origin": [
+       1.3,
+       0,
+       3.571
+      ],
+      "yaw": 200
+     }
+    ],
+    [
+     53.112,
+     {
+      "origin": [
+       -9,
+       0,
+       2
+      ],
+      "yaw": 270,
+      "travel": {
+       "dir": [
+        -1,
+        0
+       ],
+       "speed": 6
+      }
+     }
+    ],
+    [
+     54.429,
+     {
+      "origin": [
+       357,
+       0,
+       270
+      ],
+      "yaw": 14,
+      "travel": {
+       "dir": [
+        0.24192189559966773,
+        0.9702957262759965
+       ],
+       "speed": 5
+      }
+     }
+    ],
+    [
+     58.66,
+     {
+      "origin": [
+       -260,
+       0,
+       -9
+      ],
+      "yaw": 0
+     }
+    ],
+    [
+     73.994,
+     {
+      "origin": [
+       -265.2,
+       0,
+       15
+      ],
+      "yaw": 90
+     }
+    ],
+    [
+     81.269,
+     {
+      "origin": [
+       -17,
+       0,
+       44
+      ],
+      "yaw": 180,
+      "travel": {
+       "dir": [
+        0.25,
+        -1
+       ],
+       "speed": 1.4
+      }
+     }
+    ],
+    [
+     85.917,
+     {
+      "origin": [
+       1.2,
+       0,
+       5.6
+      ],
+      "yaw": -167.905
+     }
+    ]
+   ],
+   "visible": [
+    [
+     0,
+     true
+    ],
+    [
+     6.379,
+     false
+    ],
+    [
+     10.877,
+     true
+    ],
+    [
+     21.457,
+     false
+    ],
+    [
+     36.072,
+     true
+    ],
+    [
+     38.913,
+     false
+    ],
+    [
+     41.638,
+     true
+    ],
+    [
+     46.069,
+     false
+    ],
+    [
+     53.112,
+     true
+    ],
+    [
+     54.429,
+     true
+    ],
+    [
+     56.252,
+     false
+    ],
+    [
+     58.66,
+     true
+    ],
+    [
+     66.935,
+     false
+    ],
+    [
+     73.994,
+     true
+    ],
+    [
+     79.558,
+     false
+    ],
+    [
+     81.269,
+     true
+    ],
+    [
+     83.572,
+     false
+    ],
+    [
+     85.917,
+     true
+    ],
+    [
+     92.149,
+     false
+    ]
+   ],
+   "keys": [
+    [
+     0,
+     "idle"
+    ],
+    [
+     53.112,
+     "run"
+    ],
+    [
+     54.429,
+     "run"
+    ],
+    [
+     58.66,
+     "idle"
+    ],
+    [
+     73.994,
+     "carryLog"
+    ],
+    [
+     81.269,
+     "walk"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "nervous_laugh"
+    ],
+    [
+     10.877,
+     "neutral"
+    ],
+    [
+     36.072,
+     "thinking"
+    ],
+    [
+     41.638,
+     "nervous_laugh"
+    ],
+    [
+     53.112,
+     "determined"
+    ],
+    [
+     54.429,
+     "determined"
+    ],
+    [
+     58.66,
+     "warm"
+    ],
+    [
+     73.994,
+     "determined"
+    ],
+    [
+     81.269,
+     "smile"
+    ],
+    [
+     85.917,
+     "warm"
+    ]
+   ]
+  },
+  "lulu": {
+   "troupe": "LITTLE",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    2.527,
+    0,
+    2.275
+   ],
+   "yaw": 228,
+   "marks": [
+    [
+     0,
+     {
+      "origin": [
+       2.527,
+       0,
+       2.275
+      ],
+      "yaw": 228
+     }
+    ],
+    [
+     10.877,
+     {
+      "origin": [
+       2.3,
+       0,
+       2.771
+      ],
+      "yaw": 200
+     }
+    ],
+    [
+     18.898,
+     {
+      "origin": [
+       15.16,
+       -1.3,
+       8.802
+      ],
+      "yaw": -120.139
+     }
+    ],
+    [
+     45.158,
+     {
+      "origin": [
+       2.527,
+       0,
+       2.275
+      ],
+      "yaw": 228
+     }
+    ],
+    [
+     46.069,
+     {
+      "origin": [
+       2.527,
+       0,
+       2.275
+      ],
+      "yaw": 228
+     }
+    ],
+    [
+     60.917,
+     {
+      "origin": [
+       -268.56,
+       0,
+       2.78
+      ],
+      "yaw": 107.992
+     }
+    ],
+    [
+     85.917,
+     {
+      "origin": [
+       5.4,
+       0,
+       4.3
+      ],
+      "yaw": -128.53
+     }
+    ]
+   ],
+   "visible": [
+    [
+     0,
+     true
+    ],
+    [
+     6.379,
+     false
+    ],
+    [
+     10.877,
+     true
+    ],
+    [
+     14.952,
+     false
+    ],
+    [
+     18.898,
+     true
+    ],
+    [
+     21.457,
+     false
+    ],
+    [
+     45.158,
+     true
+    ],
+    [
+     46.069,
+     true
+    ],
+    [
+     51.631,
+     false
+    ],
+    [
+     60.917,
+     true
+    ],
+    [
+     66.935,
+     false
+    ],
+    [
+     85.917,
+     true
+    ],
+    [
+     92.149,
+     false
+    ]
+   ],
+   "keys": [
+    [
+     0,
+     "cower"
+    ],
+    [
+     10.877,
+     "hug"
+    ],
+    [
+     18.898,
+     "cower"
+    ],
+    [
+     45.158,
+     "cower"
+    ],
+    [
+     46.069,
+     "cower"
+    ],
+    [
+     48.18,
+     "cradled"
+    ],
+    [
+     60.917,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "terrified"
+    ],
+    [
+     10.877,
+     "terrified"
+    ],
+    [
+     18.898,
+     "terrified"
+    ],
+    [
+     45.158,
+     "terrified"
+    ],
+    [
+     46.069,
+     "terrified"
+    ],
+    [
+     48.28,
+     "shock"
+    ],
+    [
+     60.917,
+     "smile"
+    ],
+    [
+     85.917,
+     "smile"
+    ]
+   ],
+   "carriedBy": [
+    [
+     0,
+     null
+    ],
+    [
+     48.68,
+     {
+      "by": "DEER",
+      "carry": "cradle"
+     }
+    ],
+    [
+     51.621,
+     null
+    ]
+   ]
+  },
+  "kevin": {
+   "troupe": "LEAD",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -3.113,
+    0,
+    2.18
+   ],
+   "yaw": 125,
+   "marks": [
+    [
+     10.877,
+     {
+      "origin": [
+       -3.113,
+       0,
+       2.18
+      ],
+      "yaw": 125
+     }
+    ],
+    [
+     28.24,
+     {
+      "origin": [
+       -11.5,
+       1.3,
+       6
+      ],
+      "yaw": 90
+     }
+    ],
+    [
+     58.66,
+     {
+      "origin": [
+       -254.71,
+       0,
+       7.28
+      ],
+      "yaw": -143.996
+     }
+    ],
+    [
+     87.099,
+     {
+      "origin": [
+       6.8,
+       0,
+       7.2
+      ],
+      "yaw": -18.435
+     }
+    ]
+   ],
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     10.877,
+     true
+    ],
+    [
+     18.898,
+     false
+    ],
+    [
+     28.24,
+     true
+    ],
+    [
+     33.252,
+     false
+    ],
+    [
+     58.66,
+     true
+    ],
+    [
+     66.935,
+     false
+    ],
+    [
+     87.099,
+     true
+    ],
+    [
+     89.642,
+     false
+    ]
+   ],
+   "keys": [
+    [
+     0,
+     "idle"
+    ],
+    [
+     10.877,
+     "hug"
+    ],
+    [
+     12.998,
+     "idle"
+    ],
+    [
+     28.24,
+     "sit"
+    ],
+    [
+     58.66,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     10.877,
+     "warm"
+    ],
+    [
+     12.998,
+     "neutral"
+    ],
+    [
+     28.24,
+     "sleepy"
+    ],
+    [
+     58.66,
+     "grin"
+    ],
+    [
+     87.099,
+     "grin"
+    ]
+   ]
+  },
+  "mia": {
+   "troupe": "SECOND",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    0.53,
+    0,
+    11.4
+   ],
+   "yaw": 141.34,
+   "marks": [
+    [
+     21.457,
+     {
+      "origin": [
+       0.53,
+       0,
+       11.4
+      ],
+      "yaw": 141.34
+     }
+    ],
+    [
+     58.66,
+     {
+      "origin": [
+       -260,
+       0,
+       9
+      ],
+      "yaw": 180
+     }
+    ]
+   ],
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     21.457,
+     true
+    ],
+    [
+     26.064,
+     false
+    ],
+    [
+     58.66,
+     true
+    ],
+    [
+     66.935,
+     false
+    ]
+   ],
+   "keys": [
+    [
+     0,
+     "idle"
+    ],
+    [
+     58.66,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     21.457,
+     "neutral"
+    ],
+    [
+     23.12,
+     "sad_soft"
+    ],
+    [
+     58.66,
+     "smile"
+    ]
+   ]
+  },
+  "e0": {
+   "troupe": "RIVAL",
+   "costume": "DAX",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    3.6,
+    0,
+    0
+   ],
+   "yaw": 270,
+   "marks": [
+    [
+     0,
+     {
+      "origin": [
+       3.6,
+       0,
+       0
+      ],
+      "yaw": 270
+     }
+    ],
+    [
+     10.877,
+     {
+      "origin": [
+       3.6,
+       0,
+       0
+      ],
+      "yaw": 270
+     }
+    ],
+    [
+     51.631,
+     {
+      "origin": [
+       3.6,
+       0,
+       0
+      ],
+      "yaw": 270,
+      "travel": {
+       "dir": [
+        1,
+        6.123233995736766e-17
+       ],
+       "speed": 6
+      }
+     }
+    ],
+    [
+     58.66,
+     {
+      "origin": [
+       -251.44,
+       0,
+       2.78
+      ],
+      "yaw": -107.992
+     }
+    ],
+    [
+     73.994,
+     {
+      "origin": [
+       -263.12,
+       0,
+       12.4
+      ],
+      "yaw": 90
+     }
+    ],
+    [
+     81.269,
+     {
+      "origin": [
+       -18,
+       0,
+       40
+      ],
+      "yaw": 180,
+      "travel": {
+       "dir": [
+        0.25,
+        -1
+       ],
+       "speed": 1.4
+      }
+     }
+    ]
+   ],
+   "visible": [
+    [
+     0,
+     true
+    ],
+    [
+     6.379,
+     false
+    ],
+    [
+     10.877,
+     true
+    ],
+    [
+     14.952,
+     false
+    ],
+    [
+     51.631,
+     true
+    ],
+    [
+     53.112,
+     false
+    ],
+    [
+     58.66,
+     true
+    ],
+    [
+     66.935,
+     false
+    ],
+    [
+     73.994,
+     true
+    ],
+    [
+     79.558,
+     false
+    ],
+    [
+     81.269,
+     true
+    ],
+    [
+     83.572,
+     false
+    ]
+   ],
+   "keys": [
+    [
+     0,
+     "lookAround"
+    ],
+    [
+     10.877,
+     "lookAround"
+    ],
+    [
+     51.631,
+     "run"
+    ],
+    [
+     58.66,
+     "sit"
+    ],
+    [
+     73.994,
+     "carryLog"
+    ],
+    [
+     81.269,
+     "walk"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "nervous_laugh"
+    ],
+    [
+     10.877,
+     "nervous_laugh"
+    ],
+    [
+     51.631,
+     "terrified"
+    ],
+    [
+     58.66,
+     "smile"
+    ],
+    [
+     73.994,
+     "determined"
+    ],
+    [
+     81.269,
+     "smile"
+    ]
+   ]
+  },
+  "e1": {
+   "troupe": "LITTLE",
+   "costume": "BITSY",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    3.371,
+    0,
+    -2.828
+   ],
+   "yaw": 310,
+   "marks": [
+    [
+     0,
+     {
+      "origin": [
+       3.371,
+       0,
+       -2.828
+      ],
+      "yaw": 310
+     }
+    ],
+    [
+     10.877,
+     {
+      "origin": [
+       3.371,
+       0,
+       -2.828
+      ],
+      "yaw": 310
+     }
+    ],
+    [
+     51.631,
+     {
+      "origin": [
+       3.371,
+       0,
+       -2.828
+      ],
+      "yaw": 310,
+      "travel": {
+       "dir": [
+        0.766044443118978,
+        -0.6427876096865394
+       ],
+       "speed": 6
+      }
+     }
+    ],
+    [
+     58.66,
+     {
+      "origin": [
+       -251.44,
+       0,
+       -2.78
+      ],
+      "yaw": -72.008
+     }
+    ],
+    [
+     66.935,
+     {
+      "origin": [
+       -14,
+       0,
+       11
+      ],
+      "yaw": 40
+     }
+    ],
+    [
+     73.994,
+     {
+      "origin": [
+       -261.04,
+       0,
+       10
+      ],
+      "yaw": 90
+     }
+    ],
+    [
+     81.269,
+     {
+      "origin": [
+       -19.6,
+       0,
+       42
+      ],
+      "yaw": 180,
+      "travel": {
+       "dir": [
+        0.25,
+        -1
+       ],
+       "speed": 1.4
+      }
+     }
+    ]
+   ],
+   "visible": [
+    [
+     0,
+     true
+    ],
+    [
+     6.379,
+     false
+    ],
+    [
+     10.877,
+     true
+    ],
+    [
+     14.952,
+     false
+    ],
+    [
+     51.631,
+     true
+    ],
+    [
+     53.112,
+     false
+    ],
+    [
+     58.66,
+     true
+    ],
+    [
+     66.935,
+     true
+    ],
+    [
+     70.202,
+     false
+    ],
+    [
+     73.994,
+     true
+    ],
+    [
+     79.558,
+     false
+    ],
+    [
+     81.269,
+     true
+    ],
+    [
+     83.572,
+     false
+    ]
+   ],
+   "keys": [
+    [
+     0,
+     "idle"
+    ],
+    [
+     10.877,
+     "idle"
+    ],
+    [
+     51.631,
+     "run"
+    ],
+    [
+     58.66,
+     "idle"
+    ],
+    [
+     66.935,
+     "cradled"
+    ],
+    [
+     73.994,
+     "carryLog"
+    ],
+    [
+     81.269,
+     "walk"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "neutral"
+    ],
+    [
+     10.877,
+     "neutral"
+    ],
+    [
+     51.631,
+     "terrified"
+    ],
+    [
+     58.66,
+     "grin"
+    ],
+    [
+     66.935,
+     "terrified"
+    ],
+    [
+     73.994,
+     "determined"
+    ],
+    [
+     81.269,
+     "smile"
+    ]
+   ],
+   "carriedBy": [
+    [
+     0,
+     null
+    ],
+    [
+     66.935,
+     {
+      "by": "DEER",
+      "carry": "cradle"
+     }
+    ],
+    [
+     70.192,
+     null
+    ]
+   ]
+  },
+  "e2": {
+   "troupe": "SECOND",
+   "costume": "KID",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    0.748,
+    0,
+    -3.521
+   ],
+   "yaw": 348,
+   "marks": [
+    [
+     0,
+     {
+      "origin": [
+       0.748,
+       0,
+       -3.521
+      ],
+      "yaw": 348
+     }
+    ],
+    [
+     10.877,
+     {
+      "origin": [
+       0.748,
+       0,
+       -3.521
+      ],
+      "yaw": 348
+     }
+    ],
+    [
+     51.631,
+     {
+      "origin": [
+       0.748,
+       0,
+       -3.521
+      ],
+      "yaw": 348,
+      "travel": {
+       "dir": [
+        0.20791169081775931,
+        -0.9781476007338057
+       ],
+       "speed": 6
+      }
+     }
+    ],
+    [
+     58.66,
+     {
+      "origin": [
+       -254.71,
+       0,
+       -7.28
+      ],
+      "yaw": -36.004
+     }
+    ],
+    [
+     73.994,
+     {
+      "origin": [
+       -258.96,
+       0,
+       7.6
+      ],
+      "yaw": 90
+     }
+    ],
+    [
+     81.269,
+     {
+      "origin": [
+       -21.2,
+       0,
+       40
+      ],
+      "yaw": 180,
+      "travel": {
+       "dir": [
+        0.25,
+        -1
+       ],
+       "speed": 1.4
+      }
+     }
+    ]
+   ],
+   "visible": [
+    [
+     0,
+     true
+    ],
+    [
+     6.379,
+     false
+    ],
+    [
+     10.877,
+     true
+    ],
+    [
+     14.952,
+     false
+    ],
+    [
+     51.631,
+     true
+    ],
+    [
+     53.112,
+     false
+    ],
+    [
+     58.66,
+     true
+    ],
+    [
+     66.935,
+     false
+    ],
+    [
+     73.994,
+     true
+    ],
+    [
+     79.558,
+     false
+    ],
+    [
+     81.269,
+     true
+    ],
+    [
+     83.572,
+     false
+    ]
+   ],
+   "keys": [
+    [
+     0,
+     "cower"
+    ],
+    [
+     10.877,
+     "cower"
+    ],
+    [
+     51.631,
+     "run"
+    ],
+    [
+     58.66,
+     "cheer"
+    ],
+    [
+     73.994,
+     "carryLog"
+    ],
+    [
+     81.269,
+     "walk"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "terrified"
+    ],
+    [
+     10.877,
+     "terrified"
+    ],
+    [
+     51.631,
+     "terrified"
+    ],
+    [
+     58.66,
+     "warm"
+    ],
+    [
+     73.994,
+     "determined"
+    ],
+    [
+     81.269,
+     "smile"
+    ]
+   ]
+  },
+  "e3": {
+   "troupe": "RIVAL",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -1.36,
+    0,
+    4.185
+   ],
+   "yaw": 162,
+   "marks": [
+    [
+     0,
+     {
+      "origin": [
+       -1.36,
+       0,
+       4.185
+      ],
+      "yaw": 162
+     }
+    ],
+    [
+     10.877,
+     {
+      "origin": [
+       -1.36,
+       0,
+       4.185
+      ],
+      "yaw": 162
+     }
+    ],
+    [
+     51.631,
+     {
+      "origin": [
+       -1.36,
+       0,
+       4.185
+      ],
+      "yaw": 162,
+      "travel": {
+       "dir": [
+        -0.3090169943749474,
+        0.9510565162951535
+       ],
+       "speed": 6
+      }
+     }
+    ],
+    [
+     58.66,
+     {
+      "origin": [
+       -260,
+       0,
+       -9
+      ],
+      "yaw": 0
+     }
+    ],
+    [
+     81.269,
+     {
+      "origin": [
+       -22.8,
+       0,
+       42
+      ],
+      "yaw": 180,
+      "travel": {
+       "dir": [
+        0.25,
+        -1
+       ],
+       "speed": 1.4
+      }
+     }
+    ]
+   ],
+   "visible": [
+    [
+     0,
+     true
+    ],
+    [
+     6.379,
+     false
+    ],
+    [
+     10.877,
+     true
+    ],
+    [
+     14.952,
+     false
+    ],
+    [
+     51.631,
+     true
+    ],
+    [
+     53.112,
+     false
+    ],
+    [
+     58.66,
+     true
+    ],
+    [
+     66.935,
+     false
+    ],
+    [
+     81.269,
+     true
+    ],
+    [
+     83.572,
+     false
+    ]
+   ],
+   "keys": [
+    [
+     0,
+     "lookAround"
+    ],
+    [
+     10.877,
+     "lookAround"
+    ],
+    [
+     51.631,
+     "run"
+    ],
+    [
+     58.66,
+     "sit"
+    ],
+    [
+     81.269,
+     "walk"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "neutral"
+    ],
+    [
+     10.877,
+     "neutral"
+    ],
+    [
+     51.631,
+     "terrified"
+    ],
+    [
+     58.66,
+     "smile"
+    ],
+    [
+     81.269,
+     "smile"
+    ]
+   ]
+  },
+  "e4": {
+   "troupe": "LEAD",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -3.521,
+    0,
+    -0.748
+   ],
+   "yaw": 438,
+   "marks": [
+    [
+     0,
+     {
+      "origin": [
+       -3.521,
+       0,
+       -0.748
+      ],
+      "yaw": 438
+     }
+    ],
+    [
+     10.877,
+     {
+      "origin": [
+       -3.521,
+       0,
+       -0.748
+      ],
+      "yaw": 438
+     }
+    ],
+    [
+     51.631,
+     {
+      "origin": [
+       -3.521,
+       0,
+       -0.748
+      ],
+      "yaw": 438,
+      "travel": {
+       "dir": [
+        -0.9781476007338056,
+        -0.2079116908177598
+       ],
+       "speed": 6
+      }
+     }
+    ],
+    [
+     58.66,
+     {
+      "origin": [
+       -265.29,
+       0,
+       -7.28
+      ],
+      "yaw": 36.004
+     }
+    ],
+    [
+     81.269,
+     {
+      "origin": [
+       -24.4,
+       0,
+       40
+      ],
+      "yaw": 180,
+      "travel": {
+       "dir": [
+        0.25,
+        -1
+       ],
+       "speed": 1.4
+      }
+     }
+    ]
+   ],
+   "visible": [
+    [
+     0,
+     true
+    ],
+    [
+     6.379,
+     false
+    ],
+    [
+     10.877,
+     true
+    ],
+    [
+     14.952,
+     false
+    ],
+    [
+     51.631,
+     true
+    ],
+    [
+     53.112,
+     false
+    ],
+    [
+     58.66,
+     true
+    ],
+    [
+     66.935,
+     false
+    ],
+    [
+     81.269,
+     true
+    ],
+    [
+     83.572,
+     false
+    ]
+   ],
+   "keys": [
+    [
+     0,
+     "idle"
+    ],
+    [
+     10.877,
+     "idle"
+    ],
+    [
+     51.631,
+     "run"
+    ],
+    [
+     58.66,
+     "idle"
+    ],
+    [
+     81.269,
+     "walk"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "thinking"
+    ],
+    [
+     10.877,
+     "thinking"
+    ],
+    [
+     51.631,
+     "terrified"
+    ],
+    [
+     58.66,
+     "laugh"
+    ],
+    [
+     81.269,
+     "smile"
+    ]
+   ]
+  },
+  "e5": {
+   "troupe": "SECOND",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -1.648,
+    0,
+    4.08
+   ],
+   "yaw": 518,
+   "marks": [
+    [
+     0,
+     {
+      "origin": [
+       -1.648,
+       0,
+       4.08
+      ],
+      "yaw": 518
+     }
+    ],
+    [
+     10.877,
+     {
+      "origin": [
+       -1.648,
+       0,
+       4.08
+      ],
+      "yaw": 518
+     }
+    ],
+    [
+     51.631,
+     {
+      "origin": [
+       -1.648,
+       0,
+       4.08
+      ],
+      "yaw": 518,
+      "travel": {
+       "dir": [
+        -0.37460659341591235,
+        0.9271838545667873
+       ],
+       "speed": 6
+      }
+     }
+    ],
+    [
+     58.66,
+     {
+      "origin": [
+       -268.56,
+       0,
+       -2.78
+      ],
+      "yaw": 72.008
+     }
+    ]
+   ],
+   "visible": [
+    [
+     0,
+     true
+    ],
+    [
+     6.379,
+     false
+    ],
+    [
+     10.877,
+     true
+    ],
+    [
+     14.952,
+     false
+    ],
+    [
+     51.631,
+     true
+    ],
+    [
+     53.112,
+     false
+    ],
+    [
+     58.66,
+     true
+    ],
+    [
+     66.935,
+     false
+    ]
+   ],
+   "keys": [
+    [
+     0,
+     "cower"
+    ],
+    [
+     10.877,
+     "cower"
+    ],
+    [
+     51.631,
+     "run"
+    ],
+    [
+     58.66,
+     "sit"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "nervous_laugh"
+    ],
+    [
+     10.877,
+     "nervous_laugh"
+    ],
+    [
+     51.631,
+     "terrified"
+    ],
+    [
+     58.66,
+     "smile"
+    ]
+   ]
+  },
+  "DEER": {
+   "creature6": "cast/deer-99n.json",
+   "origin": [
+    -12.5,
+    0,
+    0
+   ],
+   "yaw": 90,
+   "marks": [
+    [
+     3.753,
+     {
+      "origin": [
+       -12.5,
+       0,
+       0
+      ],
+      "yaw": 90
+     }
+    ],
+    [
+     24.305,
+     {
+      "origin": [
+       8.65,
+       0,
+       31.39
+      ],
+      "yaw": 180
+     }
+    ],
+    [
+     46.069,
+     {
+      "origin": [
+       -6.5,
+       0,
+       0.6
+      ],
+      "yaw": 90
+     }
+    ],
+    [
+     51.14,
+     {
+      "origin": [
+       -9.2,
+       0,
+       0.6
+      ],
+      "yaw": 270
+     }
+    ],
+    [
+     53.112,
+     {
+      "origin": [
+       -34,
+       0,
+       1
+      ],
+      "yaw": 90
+     }
+    ],
+    [
+     65.15,
+     {
+      "origin": [
+       -257,
+       0,
+       -9
+      ],
+      "yaw": 0
+     }
+    ],
+    [
+     66.935,
+     {
+      "origin": [
+       -14,
+       0,
+       11
+      ],
+      "yaw": 40
+     }
+    ],
+    [
+     70.202,
+     {
+      "origin": [
+       -257,
+       0,
+       -9
+      ],
+      "yaw": 0
+     }
+    ],
+    [
+     79.558,
+     {
+      "origin": [
+       -257,
+       0,
+       -9
+      ],
+      "yaw": 0
+     }
+    ],
+    [
+     83.572,
+     {
+      "origin": [
+       -12.5,
+       0,
+       0
+      ],
+      "yaw": 90
+     }
+    ],
+    [
+     85.917,
+     {
+      "origin": [
+       4,
+       0,
+       8.4
+      ],
+      "yaw": -154.537
+     }
+    ]
+   ],
+   "clips": [
+    [
+     0,
+     "hunchIdle"
+    ],
+    [
+     3.753,
+     "stopAtLight"
+    ],
+    [
+     24.305,
+     "stillWatch"
+    ],
+    [
+     46.069,
+     "stalkWalk"
+    ],
+    [
+     47.56,
+     "stopAtLight"
+    ],
+    [
+     51.04,
+     "stalkWalk"
+    ],
+    [
+     53.112,
+     "stalkWalk"
+    ],
+    [
+     65.15,
+     "hunchIdle"
+    ],
+    [
+     66.935,
+     "carry"
+    ],
+    [
+     70.202,
+     "reachDown"
+    ],
+    [
+     79.558,
+     "stillWatch"
+    ],
+    [
+     83.572,
+     "stalkWalk"
+    ],
+    [
+     85.24600000000001,
+     "stopAtLight"
+    ],
+    [
+     85.917,
+     "hunchIdle"
+    ],
+    [
+     86.22,
+     "kneel"
+    ]
+   ],
+   "eyes": [
+    [
+     0,
+     "red"
+    ],
+    [
+     24.305,
+     "red"
+    ],
+    [
+     46.069,
+     "red"
+    ],
+    [
+     53.112,
+     "red"
+    ],
+    [
+     65.15,
+     "gold"
+    ],
+    [
+     66.935,
+     "gold"
+    ],
+    [
+     70.202,
+     "gold"
+    ],
+    [
+     79.558,
+     "red"
+    ],
+    [
+     80.46000000000001,
+     "gold",
+     {
+      "dur": 1.2
+     }
+    ],
+    [
+     83.572,
+     "gold"
+    ],
+    [
+     85.917,
+     "gold"
+    ]
+   ],
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     3.753,
+     true
+    ],
+    [
+     6.379,
+     false
+    ],
+    [
+     24.305,
+     true
+    ],
+    [
+     26.064,
+     false
+    ],
+    [
+     46.069,
+     true
+    ],
+    [
+     51.631,
+     false
+    ],
+    [
+     53.112,
+     true
+    ],
+    [
+     54.429,
+     false
+    ],
+    [
+     65.15,
+     true
+    ],
+    [
+     66.935,
+     true
+    ],
+    [
+     70.202,
+     true
+    ],
+    [
+     73.994,
+     false
+    ],
+    [
+     79.558,
+     true
+    ],
+    [
+     81.269,
+     false
+    ],
+    [
+     83.572,
+     true
+    ],
+    [
+     85.917,
+     true
+    ],
+    [
+     92.149,
+     false
+    ]
+   ]
+  }
+ },
+ "emphasis6": [],
+ "effects": [],
+ "shots": [
+  {
+   "id": "S01",
+   "at": 0,
+   "move": "flight",
+   "mood": "fun",
+   "size": "medium",
+   "loc": "n99camp",
+   "subject": "hero",
+   "see": [
+    "hero"
+   ],
+   "rows": [
+    "S01",
+    "S02"
+   ],
+   "cue": [
+    0,
+    6.38
+   ],
+   "vo": "In this town, every kid spends 99 nights in the forest. Keep your campfire lit, and the Deer can't reach you.",
+   "flight": {
+    "stops": [
+     {
+      "type": "establish",
+      "t": 0.1,
+      "word": "In",
+      "row": "1",
+      "place": {
+       "at": [
+        -6,
+        2.7,
+        4
+       ],
+       "r": 14
+      }
+     },
+     {
+      "type": "reveal",
+      "t": 3.753,
+      "word": "Keep",
+      "row": "2",
+      "subject": "hero",
+      "tpl": "wide"
+     }
+    ]
+   },
+   "openHit": true,
+   "arrivals": [
+    0,
+    3.653
+   ]
+  },
+  {
+   "id": "S03",
+   "at": 6.379,
+   "move": "flight",
+   "mood": "fun",
+   "size": "wide",
+   "loc": "n99camp",
+   "subject": "hero",
+   "see": [
+    "hero",
+    "kevin",
+    "lulu"
+   ],
+   "rows": [
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09"
+   ],
+   "cue": [
+    6.38,
+    21.46
+   ],
+   "vo": "Let it go out... and you're gone by morning. Every year, some kids vanish. Everyone says the Deer eats them. Kevin swears he heard chewing. I'm not scared of the Deer. I'm only scared of cheeseburgers. Long story. My little sister, Lulu, is scared of everything else.",
+   "flight": {
+    "stops": [
+     {
+      "type": "establish",
+      "t": 0.1,
+      "word": "Let",
+      "row": "3",
+      "place": {
+       "at": [
+        -6,
+        2.7,
+        4
+       ],
+       "r": 14
+      }
+     },
+     {
+      "type": "frame",
+      "t": 2.429,
+      "word": "Every",
+      "row": "4",
+      "subject": "hero",
+      "tpl": "ms"
+     },
+     {
+      "type": "frame",
+      "t": 4.498,
+      "word": "Everyone",
+      "row": "5",
+      "subject": "hero",
+      "tpl": "ms"
+     },
+     {
+      "type": "frame",
+      "t": 6.619,
+      "word": "Kevin",
+      "row": "6",
+      "subject": "kevin",
+      "tpl": "mcu"
+     },
+     {
+      "type": "frame",
+      "t": 8.573,
+      "word": "I'm",
+      "row": "7",
+      "subject": "hero",
+      "tpl": "ms"
+     },
+     {
+      "type": "frame",
+      "t": 9.93,
+      "word": "I'm",
+      "row": "8",
+      "subject": "hero",
+      "tpl": "cu"
+     },
+     {
+      "type": "frame",
+      "t": 12.519,
+      "word": "My",
+      "row": "9",
+      "subject": "lulu",
+      "tpl": "ms"
+     }
+    ]
+   },
+   "arrivals": [
+    0,
+    2.329,
+    4.398,
+    6.519,
+    8.473,
+    9.83,
+    12.419
+   ]
+  },
+  {
+   "id": "S10",
+   "at": 21.457,
+   "move": "flight",
+   "mood": "fun",
+   "size": "medium",
+   "loc": "n99camp",
+   "subject": "mia",
+   "see": [
+    "mia"
+   ],
+   "rows": [
+    "S10",
+    "S11",
+    "S12"
+   ],
+   "cue": [
+    21.46,
+    28.24
+   ],
+   "vo": "Night ten. Mia's fire died in the wind. Red eyes came out of the trees. By sunrise, her tent was empty.",
+   "flight": {
+    "stops": [
+     {
+      "type": "follow",
+      "t": 0.1,
+      "word": "Night",
+      "row": "10",
+      "subject": "mia"
+     },
+     {
+      "type": "frame",
+      "t": 2.848,
+      "word": "Red",
+      "row": "11",
+      "subject": "mia",
+      "tpl": "wide"
+     },
+     {
+      "type": "establish",
+      "t": 4.607,
+      "word": "By",
+      "row": "12",
+      "place": {
+       "at": [
+        6,
+        2.7,
+        0
+       ],
+       "r": 14
+      }
+     }
+    ]
+   },
+   "arrivals": [
+    0,
+    2.748,
+    4.507
+   ]
+  },
+  {
+   "id": "S13",
+   "at": 28.24,
+   "move": "flight",
+   "mood": "fun",
+   "size": "medium",
+   "loc": "n99camp",
+   "subject": "kevin",
+   "see": [
+    "kevin",
+    "hero"
+   ],
+   "rows": [
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17"
+   ],
+   "cue": [
+    28.24,
+    41.64
+   ],
+   "vo": "Night thirty. Kevin fell asleep on log duty. His last words were, \"five more minutes.\" Night fifty. Three more empty tents. But every night, I saw something nobody else noticed. Far away in the forest... there was another fire.",
+   "flight": {
+    "stops": [
+     {
+      "type": "frame",
+      "t": 0.1,
+      "word": "Night",
+      "row": "13",
+      "subject": "kevin",
+      "tpl": "ms"
+     },
+     {
+      "type": "frame",
+      "t": 2.812,
+      "word": "His",
+      "row": "14",
+      "subject": "kevin",
+      "tpl": "ms"
+     },
+     {
+      "type": "frame",
+      "t": 5.25,
+      "word": "Night",
+      "row": "15",
+      "subject": "hero",
+      "tpl": "wide"
+     },
+     {
+      "type": "frame",
+      "t": 7.832,
+      "word": "But",
+      "row": "16",
+      "subject": "hero",
+      "tpl": "ms"
+     },
+     {
+      "type": "establish",
+      "t": 10.673,
+      "word": "Far",
+      "row": "17",
+      "place": {
+       "at": [
+        -6,
+        2.7,
+        4
+       ],
+       "r": 14
+      }
+     }
+    ]
+   },
+   "arrivals": [
+    0,
+    2.712,
+    5.15,
+    7.732,
+    10.573
+   ]
+  },
+  {
+   "id": "S18",
+   "at": 41.638,
+   "move": "flight",
+   "mood": "fun",
+   "size": "medium",
+   "loc": "n99camp",
+   "subject": "hero",
+   "see": [
+    "hero",
+    "lulu",
+    "kevin"
+   ],
+   "rows": [
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S25",
+    "S26",
+    "S27",
+    "S28",
+    "S29",
+    "S30",
+    "S31",
+    "S32",
+    "S33",
+    "S34",
+    "S35",
+    "S36",
+    "S37",
+    "S38",
+    "S39",
+    "S40",
+    "S41",
+    "S42"
+   ],
+   "cue": [
+    41.64,
+    91.39
+   ],
+   "vo": "Night ninety-eight, it rained. Every fire in the forest hissed out. Ours too. And two red eyes stepped into our camp. It picked Lulu up like she weighed nothing. And walked back into the dark. Everyone ran for the trees. I ran after the red eyes. They led me to that faraway fire. A cave, with a fire as big as a house. And around it... every missing kid. Warm. Safe. Toasting marshmallows. Kevin was on his third. The Deer was never eating us. It carried cold kids to the one fire that never dies. But a Deer can't swing an axe. Its fire was down to the last log. So for once, we fed the fire for it. Every kid. One Deer. Every log in the forest. Its red eyes turned gold. On night ninety-nine, we all came home. And that night, footsteps stopped at our fire. We'd saved it a seat. Keep your campfire lit, and the Deer can't reach you. Let it go out... and it carries you home.",
+   "flight": {
+    "stops": [
+     {
+      "type": "frame",
+      "t": 0.1,
+      "word": "Night",
+      "row": "18",
+      "subject": "hero",
+      "tpl": "ms"
+     },
+     {
+      "type": "establish",
+      "t": 1.598,
+      "word": "Every",
+      "row": "19",
+      "place": {
+       "at": [
+        -6,
+        2.7,
+        4
+       ],
+       "r": 14
+      }
+     },
+     {
+      "type": "frame",
+      "t": 3.52,
+      "word": "Ours",
+      "row": "20",
+      "subject": "lulu",
+      "tpl": "cu"
+     },
+     {
+      "type": "reveal",
+      "t": 4.431,
+      "word": "And",
+      "row": "21",
+      "subject": "hero",
+      "tpl": "wide",
+      "dutch": {}
+     },
+     {
+      "type": "frame",
+      "t": 6.613,
+      "word": "It",
+      "row": "22",
+      "subject": "lulu",
+      "tpl": "two"
+     },
+     {
+      "type": "frame",
+      "t": 8.524,
+      "word": "And",
+      "row": "23",
+      "subject": "lulu",
+      "tpl": "wide"
+     },
+     {
+      "type": "frame",
+      "t": 9.993,
+      "word": "Everyone",
+      "row": "24",
+      "subject": "hero",
+      "tpl": "wide"
+     },
+     {
+      "type": "follow",
+      "t": 11.474,
+      "word": "I",
+      "row": "25",
+      "subject": "hero"
+     },
+     {
+      "type": "follow",
+      "t": 12.791,
+      "word": "They",
+      "row": "26",
+      "subject": "hero"
+     },
+     {
+      "type": "reveal",
+      "t": 14.614,
+      "word": "A",
+      "row": "27",
+      "subject": "hero",
+      "tpl": "wide"
+     },
+     {
+      "type": "frame",
+      "t": 17.022,
+      "word": "And",
+      "row": "28",
+      "subject": "hero",
+      "tpl": "ms"
+     },
+     {
+      "type": "frame",
+      "t": 19.279,
+      "word": "Warm.",
+      "row": "29",
+      "subject": "lulu",
+      "tpl": "ms"
+     },
+     {
+      "type": "frame",
+      "t": 21.702,
+      "word": "Kevin",
+      "row": "30",
+      "subject": "kevin",
+      "tpl": "mcu"
+     },
+     {
+      "type": "frame",
+      "t": 23.512,
+      "word": "The",
+      "row": "31",
+      "subject": "hero",
+      "tpl": "ms"
+     },
+     {
+      "type": "follow",
+      "t": 25.297,
+      "word": "It",
+      "row": "32",
+      "subject": "hero"
+     },
+     {
+      "type": "frame",
+      "t": 28.564,
+      "word": "But",
+      "row": "33",
+      "subject": "hero",
+      "tpl": "ms"
+     },
+     {
+      "type": "frame",
+      "t": 30.283,
+      "word": "Its",
+      "row": "34",
+      "subject": "hero",
+      "tpl": "ms"
+     },
+     {
+      "type": "frame",
+      "t": 32.356,
+      "word": "So",
+      "row": "35",
+      "subject": "hero",
+      "tpl": "ms"
+     },
+     {
+      "type": "frame",
+      "t": 34.591,
+      "word": "Every",
+      "row": "36",
+      "subject": "hero",
+      "tpl": "wide"
+     },
+     {
+      "type": "crash",
+      "t": 37.92,
+      "word": "Its",
+      "row": "37",
+      "subject": "hero",
+      "point": [
+       -6,
+       4.6,
+       4
+      ]
+     },
+     {
+      "type": "establish",
+      "t": 39.631,
+      "word": "On",
+      "row": "38",
+      "place": {
+       "at": [
+        -6,
+        2.7,
+        4
+       ],
+       "r": 14
+      }
+     },
+     {
+      "type": "frame",
+      "t": 41.934,
+      "word": "And",
+      "row": "39",
+      "subject": "hero",
+      "tpl": "insert"
+     },
+     {
+      "type": "frame",
+      "t": 44.279,
+      "word": "We'd",
+      "row": "40",
+      "subject": "hero",
+      "tpl": "two"
+     },
+     {
+      "type": "frame",
+      "t": 45.461,
+      "word": "Keep",
+      "row": "41",
+      "subject": "hero",
+      "tpl": "ms"
+     },
+     {
+      "type": "frame",
+      "t": 48.004,
+      "word": "Let",
+      "row": "42",
+      "subject": "hero",
+      "tpl": "two"
+     }
+    ]
+   },
+   "arrivals": [
+    0,
+    1.498,
+    3.42,
+    4.331,
+    6.513,
+    8.424,
+    9.893,
+    11.374,
+    12.691,
+    14.514,
+    16.922,
+    19.179,
+    21.602,
+    23.412,
+    25.197,
+    28.464,
+    30.183,
+    32.256,
+    34.491,
+    37.82,
+    39.531,
+    41.834,
+    44.179,
+    45.361,
+    47.904
+   ]
+  }
+ ],
+ "fx3": [
+  {
+   "kind": "campfire",
+   "id": "campfire",
+   "at": [
+    0,
+    0.04,
+    0
+   ],
+   "seed": 3,
+   "logs": true
+  },
+  {
+   "kind": "campfire",
+   "id": "tentfire0",
+   "at": [
+    2.13,
+    0.04,
+    9.4
+   ],
+   "scale": 0.45,
+   "seed": 11
+  },
+  {
+   "kind": "campfire",
+   "id": "tentfire1",
+   "at": [
+    10.34,
+    0.04,
+    0.8
+   ],
+   "scale": 0.45,
+   "seed": 12
+  },
+  {
+   "kind": "campfire",
+   "id": "tentfire2",
+   "at": [
+    2.1,
+    0.04,
+    -9.67
+   ],
+   "scale": 0.45,
+   "seed": 13
+  },
+  {
+   "kind": "campfire",
+   "id": "tentfire3",
+   "at": [
+    -10.86,
+    0.04,
+    -4.67
+   ],
+   "scale": 0.45,
+   "seed": 14
+  }
+ ],
+ "worldState": {
+  "night": [
+   [
+    0,
+    10
+   ],
+   [
+    21.456,
+    10
+   ],
+   [
+    21.457,
+    10
+   ],
+   [
+    28.238999999999997,
+    10
+   ],
+   [
+    28.24,
+    30
+   ],
+   [
+    33.489000000000004,
+    30
+   ],
+   [
+    33.49,
+    50
+   ],
+   [
+    41.637,
+    50
+   ],
+   [
+    41.638,
+    98
+   ],
+   [
+    81.268,
+    98
+   ],
+   [
+    81.269,
+    99
+   ]
+  ],
+  "wave": [
+   [
+    0,
+    {
+     "t0": 1000000
+    }
+   ],
+   [
+    43.215999999999994,
+    {
+     "t0": 1000000
+    }
+   ],
+   [
+    43.226,
+    {
+     "t0": 43.036
+    }
+   ]
+  ],
+  "axeDrop": [
+   [
+    0,
+    0
+   ],
+   [
+    71.05,
+    0
+   ],
+   [
+    71.06,
+    0.01
+   ],
+   [
+    71.96,
+    1,
+    "ramp"
+   ]
+  ]
+ },
+ "rain": {
+  "at": 41.838,
+  "dur": 1
+ },
+ "lookV3": true,
+ "look4": "v3ForestNight",
+ "twos": false
+}

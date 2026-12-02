@@ -1,0 +1,216 @@
+// stories/99nights/previs.js — PREVIS blocking for "99 Nights" (story-local; built assets only, no look / world polish).
+// The Brief (stories/99nights/BRIEF.md, mechanical from PICTURE_LOCK.md) → scripts/v2/brief2spec.js gives the base spec (format 8 flights, cast slots, cues);
+// this file adds the blocking brief2spec cannot know: cast marks per row, the Deer (creature6), fires, rain, tally board state, cameras.
+//   node scripts/v2/brief2spec.js --story 99nights && node stories/99nights/previs.js
+//   → episode.json (base + blocking), build/previs-<set>.json (one per set: look v3 lights only the first 4 fx3 entries), build/see.json (frame per row)
+import {readFileSync, writeFileSync, mkdirSync, existsSync} from 'node:fs';
+import {SETS, TENTS, TENT_FIRES, FX3, KID_SPOTS, CLIFF_Y, GLOW_FAR, GLOW_CAMP} from './world.js';
+import {lensFov} from '../../engine/cine.js';
+
+const D = 'stories/99nights', F = 60, D2R = Math.PI / 180, r3 = v => +v.toFixed(3);
+mkdirSync(`${D}/build`, {recursive: true});
+const cur = JSON.parse(readFileSync(`${D}/episode.json`, 'utf8'));
+if (/^Written by scripts\/v2\/brief2spec\.js/.test(cur.note ?? '')) writeFileSync(`${D}/build/brief2spec.json`, JSON.stringify(cur, null, 1) + '\n');
+else if (!existsSync(`${D}/build/brief2spec.json`)) throw Error('run node scripts/v2/brief2spec.js --story 99nights first');
+const BASE = JSON.parse(readFileSync(`${D}/build/brief2spec.json`, 'utf8')), CUES = JSON.parse(readFileSync(`${D}/cues.json`, 'utf8'));
+const LOCK = JSON.parse(readFileSync(`${D}/build/lock2brief.json`, 'utf8')).rows, W = CUES.lines.flatMap(l => l.words), END = r3(CUES.duration + .5);
+const norm = w => w.toLowerCase().replace(/[^\w']/g, '');
+const ROWS = LOCK.map((r, i) => { const start = r.start, end = i + 1 < LOCK.length ? LOCK[i + 1].start : END, sy = norm(r.sync ?? ''), w = W.find(x => x.start >= start - .01 && x.start < end && norm(x.w) === sy);
+  return {n: r.n, start, end, syncT: w?.start ?? start, line: r.line, see: r['must see'] ?? ''}; });
+const R = n => ROWS[n - 1], S0 = n => R(n).start, T = n => R(n).syncT;
+
+// ---- geometry ----
+const [CX, CZ] = SETS.camp, [VX, VZ] = SETS.cave, [KX, KZ] = SETS.cliff, [TX, TZ] = SETS.tree;
+const fwd = y => [Math.sin(y * D2R), Math.cos(y * D2R)], P = (x, z, y = 0) => [r3(x), r3(y), r3(z)];
+const yawTo = (a, b) => r3(Math.atan2(b[0] - a[0], b[2] - a[2]) / D2R);
+const look = (position, target, lens = 32) => ({position: position.map(r3), target: target.map(r3), fov: r3(lensFov(lens))});
+// camera on a point c: azimuth az (0 = camera on +z of c looking -z), distance d, camera height h, aims at height ah, lens in mm
+const orb = (c, az, d, h, ah, lens = 32, tx = 0) => { const f = fwd(az), r = [f[1], -f[0]]; return look([c[0] + f[0] * d + r[0] * tx, h, c[2] + f[1] * d + r[1] * tx], [c[0] + r[0] * tx, ah, c[2]], lens); };
+// camera in front of a character (it faces `yaw`): d ahead, `side` to its right, height h, aims at height ah
+const front = (p, yaw, {d = 4, side = 2, h = 3.4, ah = 3.6, lens = 50, tx = 0} = {}) => { const f = fwd(yaw), r = [f[1], -f[0]]; return look([p[0] + f[0] * d + r[0] * side, h, p[2] + f[1] * d + r[1] * side], [p[0] + r[0] * tx, ah, p[2] + r[1] * tx], lens); };
+const seat = (a, r = 3.8) => ({pos: P(CX + Math.sin(a * D2R) * r, CZ + Math.cos(a * D2R) * r), yaw: r3(a + 180)});
+const TENT = i => [TENTS[i].x, 0, TENTS[i].z];
+// the Deer's firelight-edge spot (radius 12.5, furthest from every tent) and its yaw toward the fire
+let best = {d: 0}; for (let a = 0; a < 360; a += 3) { const x = Math.sin(a * D2R) * 12.5, z = Math.cos(a * D2R) * 12.5, d = Math.min(...TENTS.map(t => Math.hypot(t.x - x, t.z - z))); if (d > best.d) best = {d, x, z, a}; }
+const EDGE = P(best.x, best.z), EDGE_YAW = yawTo(EDGE, [0, 0, 0]);
+
+// ---- cast: one entry per character, appearances per row ----
+const CH = {}, ap = (name, base, n0, n1, pos, yaw, o = {}) => { (CH[name] ??= {...base, apps: []}).apps.push({n0, n1, pos, yaw, ...o}); };
+const BC = BASE.cast, slot = n => ({troupe: BC[n].troupe, ...(BC[n].costume ? {costume: BC[n].costume} : {})});
+const PC = {hero: {troupe: 'HERO'}, lulu: slot('lulu'), kevin: slot('kevin'), mia: slot('mia')};
+// extras: coloured kids only (DUMMY-slot costumes CROWD / STUDENT_* / LILA are WHITE MANNEQUINS by design: the grey-kids bug of rows 32, 35, 36, 38b)
+const EXD = [['RIVAL', 'DAX'], ['LITTLE', 'BITSY'], ['SECOND', 'KID'], ['RIVAL', null], ['LEAD', null], ['SECOND', null]], EX = EXD.map((_, i) => 'x' + i), EXA = [90, 130, 168, -18, 258, 338];
+EX.forEach((c, i) => { PC['e' + i] = {troupe: EXD[i][0], ...(EXD[i][1] ? {costume: EXD[i][1]} : {})}; });
+const campRing = (n0, n1, o = {}) => { const ks = ['lookAround', 'idle', 'cower', 'lookAround', 'idle', 'cower'], fs = ['nervous_laugh', 'neutral', 'terrified', 'neutral', 'thinking', 'nervous_laugh'];
+  EX.forEach((c, i) => { const s = seat(EXA[i] + (o.rot ?? 0), 3.6 + (i % 2) * .8); ap('e' + i, PC['e' + i], n0, n1, s.pos, s.yaw, {keys: [[S0(n0), ks[i]]], faces: [[S0(n0), fs[i]]]}); }); };
+
+const KEYS = existsSync(`${D}/keys.json`) ? JSON.parse(readFileSync(`${D}/keys.json`, 'utf8')) : {}, keyWins = [];
+const shots = [], props = [], clock = [], worldState = {night: [[0, 10]]}, fx3Out = {};
+const shot = (n, cam, {to = null, size = 'medium', set = 'camp', look: lk, unlit = false, board = false, sub = '', seeAt = null, part2 = null, variant = null, key = null, warm = false, la = null} = {}) => shots.push({n, la, cam, to, size, set, look: lk, unlit, board, sub, seeAt, part2, variant: variant ?? set, key: key ?? (!unlit && ['camp', 'tree', 'cave'].includes(set)), warm});
+// night tally board (world anchor: carved NIGHT n on the camp board at (6, -9.6); the lock cuts to it on every night jump)
+const BOARD = [6, 0, -9.6], boardCam = () => look([BOARD[0] - 1.0, 3.6, BOARD[2] - 9.0], [BOARD[0], 3.5, BOARD[2]], 40);   // the board faces -z (yaw 200): read it from the -z side
+const nightKeys = worldState.night; const nightAt = (n, v) => nightKeys.push([S0(n) - .001, nightKeys.at(-1)[1]], [S0(n), v]);
+
+// =========================== rows ===========================
+const HP = seat(20, 3.8), LP = seat(48, 3.4), KP = seat(-55, 3.8);
+// 1 frame 0 mid-action: low glide past uneasy firelit kids, tents behind; C1 glow far behind the treeline
+campRing(1, 2); ap('hero', PC.hero, 1, 2, HP.pos, HP.yaw, {faces: [[S0(1), 'nervous_laugh']]});
+ap('lulu', PC.lulu, 1, 2, LP.pos, LP.yaw, {keys: [[S0(1), 'cower']], faces: [[S0(1), 'terrified']]});
+shot(1, look([7.5, 1.6, 12.0], [-0.5, 2.9, -3.0], 34), {to: look([6.0, 1.6, 10.5], [-2.0, 3.0, -5.0], 34), size: 'medium', la: ['hero']});
+// 2 the Deer's silhouette at the edge of the firelight, RED eyes (cropped: eyes + rack against the sky, tilt up, body dark)
+ap('DEER', {}, 2, 2, EDGE, EDGE_YAW, {clips: [[S0(2), 'stopAtLight']]});
+shot(2, orb(EDGE, EDGE_YAW + 20, 15.5, 1.3, 15.2, 40), {to: orb(EDGE, EDGE_YAW + 20, 15.5, 1.3, 18.8, 40), size: 'wide', unlit: true, sub: 'DEER'});
+// 3 dawn: an empty tent (the wind-blown one, tent 2), flap blowing, a half-toasted marshmallow on a stick still smoking
+shot(3, look([TENTS[2].x - 7.5, 2.4, TENTS[2].z - 5.5], [TENTS[2].x + 1.2, 2.0, TENTS[2].z + .2], 32), {variant: 'camp-dawn', size: 'wide', key: true});
+// 4 the MISSING-flyer tree (set TREE)
+shot(4, look([TX - 5, 2.8, TZ + 11], [TX + 2.6, 6.0, TZ], 40), {to: look([TX - 5, 2.8, TZ + 11], [TX + 2.6, 11.0, TZ], 40), set: 'tree', size: 'medium'});
+// 5 whispering around the fire, one mimes chomping hands, Lulu clings to the hero
+campRing(5, 6); ap('hero', PC.hero, 5, 9, HP.pos, HP.yaw, {faces: [[S0(5), 'neutral']]});
+ap('lulu', PC.lulu, 5, 6, P(HP.pos[0] + 1.0, HP.pos[2] - .8), HP.yaw, {keys: [[S0(5), 'hug']], faces: [[S0(5), 'terrified']]});
+ap('kevin', PC.kevin, 5, 8, KP.pos, KP.yaw, {keys: [[S0(5), 'hug'], [S0(6), 'idle']], faces: [[S0(5), 'warm'], [S0(6), 'neutral']]});   // row 6: deadpan
+shot(5, front(HP.pos, HP.yaw, {d: 5.6, side: 2.6, h: 3.0, ah: 4.0, lens: 28, tx: .5}), {size: 'medium', la: ['hero', 'lulu']});
+// 6 Kevin deadpan, eyes wide, nodding slowly; 7 the hero calm by his fire; 8 he looks INTO THE LENS
+shot(6, front(KP.pos, KP.yaw, {d: 3.6, side: 3.4, h: 3.5, ah: 3.9, lens: 50}), {size: 'close', la: ['kevin']});
+shot(7, orb(HP.pos, 200, 6.8, 2.2, 3.4, 34), {size: 'medium', la: ['hero']});
+shot(8, front(HP.pos, HP.yaw, {d: 4.6, side: 0, h: 4.0, ah: 4.3, lens: 55}), {to: front(HP.pos, HP.yaw, {d: 3.8, side: 0, h: 4.0, ah: 4.3, lens: 55}), size: 'close', la: ['hero']});
+// 9 Lulu under her sleeping bag (tent 1): only her head peeks over the bag (body sunk), an owl silhouette on a branch above her
+{ const t1 = TENTS[1], bag = [t1.x + Math.sin(t1.yaw * D2R) * 3.4, 0, t1.z + Math.cos(t1.yaw * D2R) * 3.4], toF = Math.atan2(-bag[0], -bag[2]) / D2R, f = fwd(toF), q = [bag[0] + f[0] * 6.2 + f[1] * 1.4, 0, bag[2] + f[1] * 6.2 - f[0] * 1.4];
+  ap('lulu', PC.lulu, 9, 9, P(bag[0], bag[2], -1.3), r3(toF), {keys: [[S0(9), 'cower']], faces: [[S0(9), 'terrified']]});
+  shot(9, look([q[0], 3.4, q[2]], [bag[0] + 1.0, 3.0, bag[2] - 1.0], 30), {size: 'medium'}); }
+// 10 night 10: Mia's fire dies in the wind (tent 0's fire); board cut first
+nightAt(10, 10); { const f = TENT_FIRES[0], m = P(f[0] - 1.6, f[2] + 2.0); fx3Out.tentfire0 = {at: T(10) + .05, dur: .8}; ap('mia', PC.mia, 10, 11, m, yawTo(m, [f[0], 0, f[2]]), {faces: [[S0(10), 'neutral'], [T(10), 'sad_soft']], la: ['lulu']});
+  shot(10, orb([f[0], 0, f[2]], 60, 8.2, 2.6, 1.6, 34), {board: true, size: 'medium', seeAt: T(10) - S0(10) + .55}); }
+// 11 two red eyes open in the black treeline beyond Mia's tent (the Deer far back in the trees, body black)
+{ const t0 = TENTS[0], deer = P(t0.x + 5.5, t0.z + 17.5); ap('DEER', {}, 11, 11, deer, 180, {clips: [[S0(11), 'stillWatch']], eyes: [[S0(11), 'red']]});
+  const f = TENT_FIRES[0]; shot(11, look([f[0] - 1, 2.6, f[2] - 2], [deer[0], 16.5, deer[2]], 34), {to: look([f[0] - 1, 2.6, f[2] - 2], [deer[0], 17.2, deer[2]], 34), unlit: true, size: 'wide', sub: 'DEER'}); }
+// 12 dawn: Mia's tent empty, a neat line of large hoofprints leading away
+shot(12, look([0.4, 3.0, 7.2], [6.2, 0.4, 27], 30), {variant: 'camp-dawn', size: 'wide', key: true});
+// 13 night 30: Kevin asleep on the log pile, axe on his lap
+nightAt(13, 30); ap('kevin', PC.kevin, 13, 14, P(-11.5, 6, 1.3), 90, {keys: [[S0(13), 'sit']], faces: [[S0(13), 'sleepy']], until: S0(14) + 2.2});
+shot(13, look([-6.0, 3.6, 10.5], [-11.2, 2.6, 6], 34), {board: true, size: 'medium', la: ['kevin']});
+// 14 "five more minutes": Kevin mumbling, then (a second later) his empty spot, the axe left behind
+shot(14, look([-4.2, 5.6, 10.8], [-11.2, 3.6, 6], 34), {size: 'medium', part2: {at: 2.2, cam: look([-5.0, 3.6, 8.6], [-9.6, 1.4, 4.6], 30)}, la: ['kevin']});
+// 15 night 50: three empty tents in a row (tents 1, 2, 3), flaps moving
+nightAt(15, 50); shot(15, look([-7, 3.2, 1.2], [14, 2.6, 1.2], 28), {board: true, size: 'wide'});
+// 16 the hero alone, awake, looking out while everyone sleeps
+ap('hero', PC.hero, 16, 16, P(4.2, 3.0), 310, {faces: [[S0(16), 'thinking']]});
+shot(16, orb(P(4.2, 3.0), 90, 6.8, 2.2, 4.4, 34), {size: 'medium', la: ['hero']});
+// 17 the cliff lookout, a long lens: the single big orange glow deep in the valley forest (C2); fire ≥ 8 % of the frame height at 390 px
+shot(17, look([KX, CLIFF_Y + 3.2, KZ - 2], [GLOW_FAR[0], GLOW_FAR[1] + 12, GLOW_FAR[2]], 85), {to: look([KX, CLIFF_Y + 3.2, KZ - 2], [GLOW_FAR[0], GLOW_FAR[1] + 16, GLOW_FAR[2]], 85), set: 'cliff', size: 'wide'});
+// 18 night 98: rain begins, hiss
+nightAt(18, 98); ap('hero', PC.hero, 18, 20, HP.pos, HP.yaw, {faces: [[S0(18), 'nervous_laugh']]});
+shot(18, orb(HP.pos, 140, 6.6, 2.2, 4.6, 34), {board: true, size: 'medium', la: ['hero']});
+// 19 the wave: campfires across the forest go out one after another (set CLIFF valley, 36 fires; lit until "out")
+worldState.wave = [[0, {t0: 1e6}], [S0(19) - .02, {t0: 1e6}], [S0(19) - .01, {t0: r3(S0(19) - .2)}]];
+shot(19, look([KX, CLIFF_Y + 18, KZ - 6], [KX - 6, 0, KZ + 150], 24), {set: 'cliff', size: 'wide', seeAt: 1.5});
+// 20 their own fire dies; Lulu's terrified face in the last glow
+ap('lulu', PC.lulu, 20, 20, LP.pos, LP.yaw, {keys: [[S0(20), 'cower']], faces: [[S0(20), 'terrified']]}); fx3Out.campfire = {at: T(20) - .25, dur: 1.4};
+shot(20, front(LP.pos, LP.yaw, {d: 4.6, side: 1.0, h: 2.8, ah: 3.1, lens: 50}), {size: 'close', la: ['lulu']});
+// 21 the Deer steps fully into camp, RED eyes, rain on its bark (first full reveal — cropped: legs → torso → eyes, tilt up)
+{ const dp = P(-6.5, 0.6); ap('DEER', {}, 21, 23, dp, 90, {clips: [[S0(21), 'stalkWalk'], [T(21) + .6, 'stopAtLight'], [T(23), 'stalkWalk']], eyes: [[S0(21), 'red']], marks2: [[T(23) + .1, P(-9.2, .6), 270]]});
+    shot(21, look([3.5, 1.0, 2.5], [dp[0], 7, dp[2]], 28), {to: look([3.5, 1.0, 2.5], [dp[0], 17.5, dp[2]], 28), size: 'wide', sub: 'DEER', unlit: true, key: true, seeAt: 1.7}); }
+// 22 it lifts Lulu GENTLY, cradled in both arms; 23 walks back into the dark with her
+ap('lulu', PC.lulu, 21, 23, LP.pos, LP.yaw, {keys: [[S0(21), 'cower'], [T(22) - .1, 'cradled']], faces: [[S0(21), 'terrified'], [T(22), 'shock']], carried: [T(22) + .4, 'cradle']});
+shot(22, look([6.2, 4.8, 5.4], [-2.2, 8.6, -1.8], 34), {size: 'medium', sub: 'DEER', seeAt: 1.0, warm: true, la: ['lulu']});   // Lulu rides at (-1.5, 9.5, -2.7) on the Deer's forearm: medium on the cradle, the skull out of frame
+shot(23, look([-1.5, 2.4, 6.0], [-11, 9.5, .6], 32), {size: 'wide', sub: 'DEER', seeAt: 1.0, la: ['lulu']});
+// 24 campers scatter
+EX.forEach((c, i) => { const s = seat(EXA[i], 3.6 + (i % 2) * .8), a = EXA[i] * D2R; ap('e' + i, PC['e' + i], 24, 24, s.pos, r3(EXA[i] + 180), {keys: [[S0(24), 'run']], faces: [[S0(24), 'terrified']], travel: {dir: [Math.sin(a), Math.cos(a)], speed: 6}}); });
+shot(24, look([-9, 3.6, 17], [1, 3.0, -1], 28), {size: 'wide', seeAt: .5, la: ['e0', 'e3']});
+// 25 the hero runs after the red eyes (the Deer far ahead in the dark, eyes only)
+ap('hero', PC.hero, 25, 25, P(-9.0, 2.0), 270, {keys: [[S0(25), 'run']], faces: [[S0(25), 'determined']], travel: {dir: [-1, 0], speed: 6}});
+ap('DEER', {}, 25, 25, P(-34, 1), 90, {clips: [[S0(25), 'stalkWalk']], eyes: [[S0(25), 'red']]});
+shot(25, look([-1.0, 3.0, 2.8], [-18, 9, 1.2], 30), {size: 'medium', unlit: true, sub: 'DEER', la: ['hero']});
+// 26 they led me to that faraway fire: the glow grows bigger ahead (valley forest, the glow column ahead)
+ap('hero', PC.hero, 26, 26, P(GLOW_FAR[0] - 38, GLOW_FAR[2] - 60), 14, {keys: [[S0(26), 'run']], faces: [[S0(26), 'determined']], travel: {dir: [Math.sin(14 * D2R), Math.cos(14 * D2R)], speed: 5}});
+shot(26, look([GLOW_FAR[0] - 38 - 2, 3.4, GLOW_FAR[2] - 60 - 7], [GLOW_FAR[0], 12, GLOW_FAR[2]], 28), {set: 'cliff', size: 'medium'});
+// 27 cave mouth opens into a huge chamber, bonfire taller than a house (reveal past the rock edge)
+shot(27, look([VX + 3, 3.2, VZ + 52], [VX, 6.5, VZ + 8], 28), {to: look([VX + 3, 3.2, VZ + 40], [VX, 7.5, VZ + 4], 28), set: 'cave', size: 'wide'});
+// 28–31 the missing kids around the bonfire; 29 Lulu set down among them; 30 Kevin on his third; 31 the Deer sits behind them
+{ const ks = KID_SPOTS(10), cl = ['sit', 'idle', 'cheer', 'sit', 'idle', 'sit', 'cheer', 'idle'], cf = ['smile', 'grin', 'warm', 'smile', 'laugh', 'smile', 'grin', 'smile'];
+  const around = i => ({pos: P(ks[i][0], ks[i][2]), yaw: yawTo(ks[i], [VX, 0, VZ])});
+  EX.forEach((c, i) => { const a = around(i + 2); ap('e' + i, PC['e' + i], 28, 31, a.pos, a.yaw, {keys: [[S0(28), cl[i]]], faces: [[S0(28), cf[i]]]}); });
+  const m = around(0), k = around(1), l = around(8), h = around(5);
+  ap('mia', PC.mia, 28, 31, m.pos, m.yaw, {keys: [[S0(28), 'idle']], faces: [[S0(28), 'smile']]}); ap('kevin', PC.kevin, 28, 31, k.pos, k.yaw, {keys: [[S0(28), 'idle']], faces: [[S0(28), 'grin']]});
+  ap('lulu', PC.lulu, 29, 31, l.pos, l.yaw, {keys: [[S0(29), 'idle']], faces: [[S0(29), 'smile']]}); ap('hero', PC.hero, 28, 31, h.pos, h.yaw, {keys: [[S0(28), 'idle']], faces: [[S0(28), 'warm']]});
+  ap('DEER', {}, 31, 31, P(VX + 3, VZ - 9), 0, {clips: [[S0(31), 'hunchIdle']], eyes: [[S0(31), 'gold']]});
+  shot(28, look([VX + 3, 4.6, VZ + 17.5], [VX - 3, 4.0, VZ - 2], 26), {set: 'cave', size: 'wide', la: ['mia', 'kevin']});
+  shot(29, front(l.pos, l.yaw, {d: 4.5, side: 3.0, h: 3.0, ah: 2.6, lens: 34}), {set: 'cave', size: 'medium', la: ['lulu']});
+  shot(30, front(k.pos, k.yaw, {d: 4.4, side: 1.4, h: 3.5, ah: 3.7, lens: 50}), {set: 'cave', size: 'close', la: ['kevin']});
+  shot(31, look([VX - 7, 3.4, VZ + 13], [VX + 3, 9, VZ - 9], 30), {to: look([VX - 6, 3.4, VZ + 12], [VX + 3, 11, VZ - 9], 30), set: 'cave', size: 'medium', unlit: true, key: true, sub: 'DEER'}); }
+// 32 flash-back image: the Deer carrying a shivering kid through the cold dark forest (camp edge, dark)
+{ const dp = P(-14, 11); ap('DEER', {}, 32, 32, dp, 40, {clips: [[S0(32), 'carry']], eyes: [[S0(32), 'gold']]}); ap('e1', PC.e1, 32, 32, dp, 40, {keys: [[S0(32), 'cradled']], faces: [[S0(32), 'terrified']], carried: [S0(32), 'cradle']});
+  shot(32, look([-5, 2.0, 25], [-14, 9, 11], 30), {size: 'wide', unlit: true, sub: 'DEER'}); }
+// 33 the Deer fumbles the axe, drops it (cave; the axe prop lives in the camp set: the previs shows the Deer reaching down)
+ap('DEER', {}, 33, 34, P(VX + 3, VZ - 9), 0, {clips: [[S0(33), 'reachDown']], eyes: [[S0(33), 'gold']]});
+worldState.axeDrop = [[0, 0], [T(33) - .31, 0], [T(33) - .3, .01], [T(33) + .6, 1, 'ramp']];
+shot(33, look([VX - 8, 3.4, VZ + 8], [VX + 4.4, 6.6, VZ - 7.6], 36), {set: 'cave', size: 'medium', unlit: true, key: true, sub: 'DEER', seeAt: T(33) - S0(33) + .35});
+// 34 the giant fire down to the last log
+shot(34, look([VX + 6, 2.6, VZ + 16], [VX, 4.5, VZ], 30), {set: 'cave', variant: 'cave-low', size: 'medium', unlit: true, key: true, sub: 'DEER'});
+// 35 the hero leads, kids pass logs along a line; 36 the bonfire roars back, sparks to the roof (crane up)
+{ const line = [[-4, 15], [-2.4, 12.4], [-.8, 10], [.8, 7.6]].map(([x, z]) => P(VX + x * 1.3, VZ + z)); ['hero', 'e0', 'e1', 'e2'].forEach((n, i) => ap(n, PC[n], 35, 36, line[i], 90, {keys: [[S0(35), 'carryLog']], faces: [[S0(35), 'determined']]}));
+  shot(35, look([VX + 5, 3.4, VZ + 17.5], [VX - 2.5, 3.4, VZ + 11.5], 30), {set: 'cave', size: 'medium', la: ['hero', 'e0']});
+  shot(36, look([VX + 1, 2.4, VZ + 17], [VX, 6.5, VZ], 22), {to: look([VX + 1, 6, VZ + 17], [VX, 12, VZ], 22), set: 'cave', variant: 'cave-roar', size: 'wide'}); }
+// 37 ECU the Deer's eyes fade RED → GOLD (eyes only, body black)
+ap('DEER', {}, 37, 37, P(VX + 3, VZ - 9), 0, {clips: [[S0(37), 'stillWatch']], eyes: [[S0(37), 'red'], [T(37) - .1, 'gold', {dur: 1.2}]]});
+shot(37, look([VX + 3, 18.0, VZ + 3.5], [VX + 3, 19.0, VZ - 9], 50), {set: 'cave', size: 'ecu', unlit: true, sub: 'DEER'});
+// 38 night 99 → morning, kids walk out of the forest together (forest edge, camp set)
+nightAt(38, 99); EX.slice(0, 5).forEach((c, i) => ap('e' + i, PC['e' + i], 38, 38, P(-18 - i * 1.6, 40 + (i % 2) * 2), 180, {keys: [[S0(38), 'walk']], faces: [[S0(38), 'smile']], travel: {dir: [.25, -1], speed: 1.4}}));
+ap('hero', PC.hero, 38, 38, P(-17, 44), 180, {keys: [[S0(38), 'walk']], faces: [[S0(38), 'smile']], travel: {dir: [.25, -1], speed: 1.4}});
+shot(38, look([-3, 3.2, 28], [-16, 4, 44], 32), {board: true, variant: 'camp-dawn', size: 'wide', key: true, la: ['hero', 'e0']});
+// 39 night, camp: big hooves stop at the edge of the firelight
+ap('DEER', {}, 39, 39, EDGE, EDGE_YAW, {clips: [[S0(39), 'stalkWalk'], [T(39) + .9, 'stopAtLight']], eyes: [[S0(39), 'gold']]});
+shot(39, orb(EDGE, EDGE_YAW + 70, 8.5, .55, 1.0, 40), {to: orb(EDGE, EDGE_YAW + 70, 8.5, .55, 1.2, 40), size: 'insert', unlit: true, sub: 'DEER'});
+// 40 an empty log seat by the fire between hero and Lulu; the Deer sits down, GOLD eyes (no sit clip in the Deer rig: it stands, hunched, behind the seat)
+{ const sp = P(CX + 3.4, CZ + 5.0), hp = P(sp[0] - 2.2, sp[2] + .6), lp = P(sp[0] + 2.0, sp[2] - .7), dp = P(sp[0] + .6, sp[2] + 3.4);
+  ap('hero', PC.hero, 40, 42, hp, yawTo(hp, [0, 0, 0]), {faces: [[S0(40), 'warm']]}); ap('lulu', PC.lulu, 40, 42, lp, yawTo(lp, [0, 0, 0]), {faces: [[S0(40), 'smile']]});
+  ap('DEER', {}, 40, 42, dp, yawTo(dp, [0, 0, 0]), {clips: [[S0(40), 'hunchIdle'], [T(40) - .3, 'kneel']], eyes: [[S0(40), 'gold']]});
+  shot(40, look([sp[0] - 1.5, 2.3, sp[2] - 9], [sp[0] + .3, 4.5, sp[2] + 1.5], 28), {size: 'medium', unlit: true, key: true, sub: 'DEER', la: ['hero', 'lulu']});
+  ap('kevin', PC.kevin, 41, 41, P(sp[0] + 3.4, sp[2] + 2.2), yawTo(P(sp[0] + 3.4, 0, sp[2] + 2.2), dp), {faces: [[S0(41), 'grin']]});
+  shot(41, look([sp[0] - 2.5, 2.3, sp[2] - 9.5], [sp[0] + 1.5, 5.0, sp[2] + 2.5], 28), {to: look([sp[0] - 1.5, 2.3, sp[2] - 9.0], [sp[0] + 1.5, 5.4, sp[2] + 2.5], 28), size: 'medium', unlit: true, key: true, sub: 'DEER', la: ['hero', 'kevin']});
+  shot(42, look([sp[0] - 6.5, 2.4, sp[2] - 8.0], [dp[0] + .2, 9.0, dp[2]], 28), {size: 'close', unlit: true, key: true, sub: 'DEER', la: ['hero']}); }
+
+// ---- assemble ----
+// shots → timeline (board rows start with a 0.45 s insert of the tally board; every spec carries ALL shots, one per row)
+const frameOf = t => Math.round(t * F); let f = 0; const sh = [], see = [], tgtOf = c => c.target, dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+for (const s of shots.sort((a, b) => a.n - b.n)) { const r = R(s.n), f0 = frameOf(r.start), f1 = s.n === ROWS.length ? frameOf(END) : frameOf(r.end);
+  if (f0 !== f) throw Error(`row ${s.n}: frames not contiguous (${f0} ≠ ${f})`);
+  const id = n => `R${String(s.n).padStart(2, '0')}${n}`; let cursor = f;
+  // one segment = one spec shot + (non-unlit camp / tree / cave shots) one moon KEY window on its subject: a cool (warm for `warm`) practical at the camera side of the aim point
+  const seg = (tag, frames, cam, to, extra = {}, keyOn = s.key) => { sh.push({id: id(tag), row: s.n, frames, move: 'push', size: s.size, from: cam, to: to ?? cam, set: s.set, variant: s.variant, ...(s.unlit ? {unlit: true} : {}), see: s.sub ? [s.sub] : [], ...extra});
+    if (keyOn) { const tg = tgtOf(cam), cp = cam.position, d = dist(cp, tg), kid = `${s.n}${tag}`; keyWins.push({id: kid, base: s.set, variant: s.variant, t0: r3(cursor / F), t1: r3((cursor + frames) / F), at: [tg[0] + (cp[0] - tg[0]) * .3, Math.max(3.0, tg[1] + 1.8), tg[2] + (cp[2] - tg[2]) * .3], range: r3(Math.max(9, d * .85 + 4)), warm: s.warm}); }
+    cursor += frames; };
+  const bf = s.board ? Math.round(.45 * F) : 0, pf = s.part2 ? Math.round(s.part2.at * F) : 0, seeFrame = (tAbs, lo, hi) => Math.max(lo, Math.min(hi, frameOf(tAbs)));
+  if (bf) { seg('a', bf, boardCam(), null, {size: 'insert', see: [], unlit: false, boardInsert: true}, s.set !== 'cliff'); see.push({row: s.n, tag: 'a', key: `${s.n}a`, frame: f + bf - 2, set: s.variant, t: r3((f + bf - 2) / F), vo: r.line, see: `NIGHT board (${r.see.split('→')[0].trim()})`}); }
+  if (pf) { seg('a', pf, s.cam, s.to); see.push({row: s.n, tag: 'a', actors: s.la, key: `${s.n}a`, frame: seeFrame(r.start + s.part2.at - .1, f, f + pf - 1), set: s.variant, t: r3((f + pf - 6) / F), vo: r.line, see: r.see.split(';')[0]}); seg('b', f1 - f0 - pf, s.part2.cam, null); see.push({row: s.n, tag: 'b', key: `${s.n}b`, frame: seeFrame(r.end - .25, f + pf, f1 - 1), set: s.variant, t: r3((f1 - 15) / F), vo: r.line, see: r.see.split(';').slice(1).join(';').trim()}); }
+  else { const tg = bf ? 'b' : ''; seg(tg, f1 - f0 - bf, s.cam, s.to);
+    const seeT = Math.min(r.end - 2 / F, Math.max(r.start + (bf ? .6 : .05), s.seeAt !== null ? r.start + s.seeAt : r.syncT + .1)), fs = Math.max(f + bf, Math.min(f1 - 1, frameOf(seeT)));
+    see.push({row: s.n, tag: tg, actors: s.la, key: s.key ? `${s.n}${tg}` : null, frame: fs, set: s.variant, t: r3(fs / F), vo: r.line, see: r.see}); }
+  f = f1; }
+// cast
+const cast = {}, hide = [[0, false]];
+for (const [name, c] of Object.entries(CH)) {
+  const apps = c.apps.sort((a, b) => a.n0 - b.n0), vis = [[0, false]], marks = [], keys = [[0, 'idle']], faces = [], clips = [], eyes = [], carried = [];
+  for (const a of apps) { const t0 = S0(a.n0), t1 = a.until ?? (a.n1 === ROWS.length ? END : R(a.n1).end); for (const m2 of a.marks2 ?? []) marks.push([m2[0], {origin: m2[1], yaw: m2[2]}]); vis.push([t0, true], [t1, false]); marks.push([t0, {origin: a.pos, yaw: a.yaw, ...(a.travel ? {travel: a.travel} : {})}]);
+    for (const k of a.keys ?? []) keys.push(k); for (const x of a.faces ?? []) faces.push(x); for (const x of a.clips ?? []) clips.push(x); for (const x of a.eyes ?? []) eyes.push(x);
+    if (a.carried) carried.push([a.carried[0], {by: 'DEER', carry: 'cradle'}], [t1 - .01, null]); }
+  const dd = v => { const m = new Map(); for (const x of v) m.set(x[0], x); return [...m.values()].sort((a, b) => a[0] - b[0]); };   // last entry wins at an equal time
+  if (name === 'DEER') cast.DEER = {creature6: 'cast/deer-99n.json', origin: apps[0].pos, yaw: apps[0].yaw, marks: dd(marks), clips: [[0, 'hunchIdle'], ...dd(clips)], eyes: [[0, 'red'], ...dd(eyes)], visible: dd(vis)};
+  else cast[name] = {troupe: c.troupe, ...(c.costume ? {costume: c.costume} : {}), style: 'v5', faceStyle: 'v6', origin: apps[0].pos, yaw: apps[0].yaw, marks: dd(marks), visible: dd(vis), keys: dd(keys), faces: dd(faces.length ? faces : [[0, 'neutral']]), ...(carried.length ? {carriedBy: [[0, null], ...carried]} : {})};
+}
+const {shots: _s, cast: _c, effects: _e, ...baseRest} = BASE;
+// spec variants: the base sets + 'camp-dawn' (look v3Sacred: low warm sun) + 'cave-low' / 'cave-roar' (bonfire scale 40 % / 160 %: fx3 has no scale keys — an animatic needs an engine add, see PROGRESS)
+const FX_OF = {camp: FX3.camp, tree: FX3.tree, cliff: [], cave: FX3.cave}, VARIANTS = {camp: {base: 'camp'}, tree: {base: 'tree'}, cliff: {base: 'cliff'}, cave: {base: 'cave'}, 'camp-dawn': {base: 'camp', look4: 'v3Sacred'},
+  'cave-low': {base: 'cave', scale: 8.5 * .4}, 'cave-roar': {base: 'cave', scale: 8.5 * 1.6}};
+const COOL = [.55, .72, 1], WARM = [1, .62, .3], KEY_I = 1.6, SC = .01;
+const keyEntry = w => ({kind: 'campfire', id: 'key_' + w.id, at: w.at.map(r3), scale: SC, seed: 1, light: {color: w.variant === 'camp-dawn' ? [1, .82, .72] : w.warm ? WARM : COOL, i: r3(KEY_I * (KEYS[w.id] ?? 1) / SC), range: r3(w.range / Math.sqrt(SC)), up: 0}, fade: {at: w.t0, dur: .02, from: 0, to: 1}, out: {at: w.t1, dur: .02}});
+const specFor = name => { const V = VARIANTS[name], keys = V.keys === false ? [] : keyWins.filter(w => w.variant === name || (w.base === V.base && V.base === name)).map(keyEntry);
+  const fx3 = [...keys, ...FX_OF[V.base].map(e => ({...e, ...(fx3Out[e.id] && V.base === 'camp' ? {out: fx3Out[e.id]} : {}), ...(V.scale && e.id === 'bonfire' ? {scale: V.scale} : {})}))];
+  return {...baseRest, slug: '99nights', fps: F, rig: 'r6', twos: false, lookV3: true, look4: V.look4 ?? 'v3ForestNight', ...(V.look4 ? {hookLook: V.look4} : {}), labels: false, world: 'stories/99nights/world.js', end: END, cast, fx3, worldState, rain: {at: S0(18) + .2, dur: 1.0},
+    note: `99 Nights PREVIS (${name}): brief2spec base + stories/99nights/previs.js blocking (hand cameras for the vo-sheet; the flight stops of the base spec are the ANIMATIC solve).`,
+    shots: sh.map(({set: _s2, row, boardInsert, variant, ...x}) => ({...x, subject: undefined, ...(V.look4 ? {hookLight: true} : {})}))}; };
+for (const name of Object.keys(VARIANTS)) writeFileSync(`${D}/build/previs-${name}.json`, JSON.stringify(specFor(name), null, 1) + '\n');
+writeFileSync(`${D}/build/see.json`, JSON.stringify(see, null, 1) + '\n');
+// the committed episode.json = the base spec (flight shots by place, cast slots, cues) + the blocked cast / fires / rain / board state; camera = the brief2spec flight stops
+writeFileSync(`${D}/episode.json`, JSON.stringify({...BASE, cast: {...BASE.cast, ...cast}, fx3: FX3.camp, worldState, rain: {at: S0(18) + .2, dur: 1.0}, lookV3: true, look4: 'v3ForestNight', twos: false,
+  note: 'PREVIS spec: the brief2spec output (stories/99nights/BRIEF.md) blocked by stories/99nights/previs.js (cast marks, Deer, fires, rain, board state).'}, null, 1) + '\n');
+console.log(JSON.stringify({rows: ROWS.length, shotsInSpec: sh.length, frames: f, end: END, cast: Object.keys(cast).length, see: see.length}));

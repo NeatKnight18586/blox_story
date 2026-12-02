@@ -1,0 +1,4 @@
+{
+ "note": "99 Nights (E2) location stub: cave chamber with the giant bonfire (-260,0). Geometry lives in stories/99nights/world.js; this file only registers the name for brief2spec.",
+ "looks": ["night", "dawn", "day", "storm"]
+}

@@ -1,0 +1,4 @@
+{
+ "note": "99 Nights (E2) location stub: valley of 36 fires seen from above (x250-430, z40-250). Geometry lives in stories/99nights/world.js; this file only registers the name for brief2spec.",
+ "looks": ["night", "dawn", "day", "storm"]
+}
