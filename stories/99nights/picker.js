@@ -47,14 +47,20 @@ const R = {
 const FORCE_E = [3, 4, 9, 10, 12, 13, 14, 15, 18, 33, 41], FRAME_TAG = {14: 'b'};   // 14b: Kevin's empty spot, the axe left behind
 // E2 + E5: row 1 = ONE crane (≤ 4 s) high over the forest → down into the camp → a TOP-DOWN on the kids' circle round the fire with one empty log seat (the log at (3.4, 5.0));
 // row 40 reuses the SAME top-down camera: the Deer kneels at that seat. Both cameras identical (TOPDOWN).
-const TOPDOWN = {position: [1.8, 21, .6], target: [1.8, 0, 3.6], lens: 35, label: 'top-down (rhyme)'};
+const TOPDOWN = {position: [1.8, 18, -6.8], target: [1.8, 0, 3.6], lens: 30, label: 'top-down 60° (rhyme)'};   // ~60° down (owner)
 const CRANE0 = {position: [35, 42, 75], target: [0, 3, 0], lens: 24, label: 'crane start'}, CRANE1 = {position: [18, 31, 38], target: [1, 1.5, 1.8], lens: 30, label: 'crane mid'};
 // E6: row 21 = hooves in the fog → slow tilt up to the red eyes against the pale horizon band (same camera, tilt + lens); row 37 = eyes ECU in darkness (per-shot look v3RobloxEyes)
-const REVEAL0 = {aimOf: 'DEER', at: 'feet', d: 20, h: 4, rot: 15, lens: 85, look: 'v3RobloxEyes', label: 'hooves (tilt start)'}, REVEAL1 = {aimOf: 'DEER', at: 'eyes', d: 20, h: 4, rot: 15, lens: 50, look: 'v3RobloxEyes', label: 'eyes (tilt end)'};   // both in darkness: a silhouette against the pale band, eyes glowing
+const REVEAL0 = {aimOf: 'DEER', at: 'feet', d: 20, h: 4, rot: 15, lens: 85, look: 'v3RobloxReveal', label: 'hooves rim-lit (tilt start)'}, REVEAL1 = {aimOf: 'DEER', at: 'eyes', d: 20, h: 4, rot: 15, lens: 50, look: 'v3RobloxReveal', label: 'eyes (tilt end)'};   // both in darkness: a silhouette against the pale band, eyes glowing
 const EYES = {aimOf: 'face:DEER', at: 'eyes', d: 6, h: 'eyes', rot: 55, lens: 60,   /* from the side away from the bonfire: never through the flames */ look: 'v3RobloxEyes', label: 'eyes ECU, dark'};
 const AUTHORED = (n, f0) => ({1: {custom: {A: CRANE0, B: CRANE1, C: TOPDOWN}, force: 'C', stops: [['A', .15], ['C', 3.55]]}, 40: {custom: {F: TOPDOWN}, force: 'F'},
   21: {custom: {A: REVEAL0, B: REVEAL1}, force: 'B', stops: [['A', r3(f0 / F + .15)], ['B', null]]}, 37: {custom: {E: EYES}, force: 'E'},
-  38: {override: {exclude: ['A'], near3: true, want: 'E'}}})[n] ?? (FORCE_E.includes(n) ? {force: 'E'} : {});
+  38: {force: 'B'}})[n] ?? (FORCE_E.includes(n) ? {force: 'E'} : {});
+// R4 (insert read): the world object behind each insert anchor (picker masks it), and the small practical lights that make the failing inserts read (owner: rows 12, 13, 14b, 33, 41)
+const OBJ = {board: ['tallyBoard', 3], axeCamp: ['axe', 2.5], axeCave: ['axe', 5], hoof: ['hoofprints', 30], tent0: ['tent', 2.5], tents3: ['tent', 9], trunk: ['flyerTree', 4], marshmallow: ['marshmallowStick', 4], sleepingBag: ['sleepingBag', 2.5]};
+for (const [k, [obj, objR]] of Object.entries(OBJ)) Object.assign(AN[k], {obj, objR});
+const WARM = [1, .8, .55], LIGHTS = {12: [{at: [AN.hoof.p[0], 2.4, AN.hoof.p[2]], i: 2.4, range: 6, color: WARM}], 13: [{at: [5.36, 5.6, -11.4], i: 2.4, range: 4.5, color: WARM}],
+  14: [{at: [-8.6, 1.8, 3.2], i: 2.6, range: 4, color: WARM}], 33: [{at: [VX + 3.9, 1.8, VZ - 7.3], i: 2.6, range: 4, color: WARM}], 41: [{at: [5.3, 2.8, 5.8], i: 2.2, range: 3.5, color: WARM}],
+  21: [{at: [-9.2, 1.0, 1.4], i: 3.2, range: 4.5, color: [.7, .82, 1]}]};   // 21: the cool rim behind the hooves (camera on the +x side)
 const ACT = {campfire: AN.campfire.p, tentfire0: AN.tentfire0.p, glowFar: GLOW_FAR, bonfire: AN.bonfire.p, axeCave: AN.axeCave.p, glowCampDir: [-30, 3, -60]};
 // the lock's camera intent → preferred candidate types (tie-break only; the auto-score decides)
 const preferOf = cam => { const c = cam.toLowerCase(), out = [];
@@ -65,7 +71,7 @@ const dawn = new Set(see.filter(s => s.set === 'camp-dawn').map(s => s.row)), ca
 const rows = LOCK.map((L, i) => { const n = L.n, r = R[n], ss = see.filter(s => s.row === n), pick = ss.find(s => FRAME_TAG[n] ? s.tag === FRAME_TAG[n] : s.actors?.length) ?? ss.at(-1), [f0, f1] = frames[i];
   const frame = Math.max(f0, Math.min(f1 - 7, pick.frame)), act = r.act && r.act !== 'DEER' && r.act !== 'heroAhead' ? ACT[r.act] : null;
   return {row: n, frame, f0, f1, t: r3(frame / F), vo: L.line, must: L['must see'], place: r.pl, ...PL[r.pl], subject: r.s, insert: r.ins.includes(':') ? r.ins : 'anchor:' + r.ins, group: r.grp ?? null, prefer: preferOf(L['camera (flight / stop)'] ?? ''), action: act ?? r.act ?? null,
-    ...(dawn.has(n) ? {hookLight: true, look4: 'v3RobloxDawn'} : {}), ...(cave.has(n) ? {look: 'v3RobloxCave'} : {}), set: pick.set, ...au(n, f0, frame)}; });
+    ...(dawn.has(n) ? {hookLight: true, look4: 'v3RobloxDawn'} : {}), ...(cave.has(n) ? {look: 'v3RobloxCave'} : {}), set: pick.set, ...au(n, f0, frame), ...(LIGHTS[n] ? {lights: LIGHTS[n]} : {})}; });
 function au(n, f0, frame) { const a = AUTHORED(n, f0); if (a.stops) a.stops = a.stops.map(([t, at]) => [t, at ?? r3(frame / F)]); return a; }
-writeFileSync(`${D}/build/pick-rows.json`, JSON.stringify({spec: `${D}/episode.json`, out: `${D}/build/pick`, review: 'review/99nights', anchors: AN, eyesK: {DEER: .74}, rows}, null, 1) + '\n');
+writeFileSync(`${D}/build/pick-rows.json`, JSON.stringify({spec: `${D}/episode.json`, out: `${D}/build/pick`, review: 'review/99nights', anchors: AN, eyesK: {DEER: .74}, allowBack: [25], rows}, null, 1) + '\n');
 console.log(rows.length, 'rows →', `${D}/build/pick-rows.json`);

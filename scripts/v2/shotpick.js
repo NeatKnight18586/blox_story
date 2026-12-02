@@ -10,6 +10,7 @@ import {readFileSync, writeFileSync, mkdirSync, existsSync} from 'node:fs';
 import {lensFov} from '../../engine/cine.js';
 import {startServer} from './server.js';
 import {launch} from './browser.js';
+import {rejects, unpackBits, unpackLuma, backAngle} from './shotreject.js';
 
 const argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : d; };
 const W = 270, H = 480, ASP = W / H, TYPES = ['A', 'B', 'C', 'D', 'E', 'F'], D2R = Math.PI / 180;
@@ -20,9 +21,9 @@ const tanH = lens => Math.tan(lensFov(lens) * D2R / 2);   // half-height of the 
 // ---------- pure: subjects, poses, projection, score, pick ----------
 export function subjectOf(ref, geo, anchors, eyesK = {}) {
   if (!ref) return null;
-  if (ref.startsWith('anchor:')) { const a = anchors[ref.slice(7)]; return a ? {kind: 'anchor', name: ref, p: a.p, H: a.H, face: a.face ? hz([a.face[0], 0, a.face[1]]) : null, from: a.from ?? null, elev: a.elev ?? null, foot: [a.p[0], a.p[1] - a.H / 2, a.p[2]]} : null; }
+  if (ref.startsWith('anchor:')) { const a = anchors[ref.slice(7)]; return a ? {kind: 'anchor', name: ref, p: a.p, H: a.H, face: a.face ? hz([a.face[0], 0, a.face[1]]) : null, from: a.from ?? null, elev: a.elev ?? null, obj: a.obj ?? null, objR: a.objR ?? 3, foot: [a.p[0], a.p[1] - a.H / 2, a.p[2]]} : null; }
   const [mode, nm] = ref.includes(':') ? ref.split(':') : ['body', ref], g = geo[nm]; if (!g?.visible) return null;
-  const h = g.max[1] - g.min[1], k = eyesK[nm] ?? .87, c = [(g.min[0] + g.max[0]) / 2, 0, (g.min[2] + g.max[2]) / 2], eyes = [c[0], g.min[1] + h * k, c[2]], fwd = hz(g.fwd);
+  const h = g.max[1] - g.min[1], k = eyesK[nm] ?? .87, c = [(g.min[0] + g.max[0]) / 2, 0, (g.min[2] + g.max[2]) / 2], eyes = [c[0], g.min[1] + h * k, c[2]], fwd = g.yaw != null ? [Math.sin(g.yaw * D2R), 0, Math.cos(g.yaw * D2R)] : hz(g.fwd);   // facing = the spec yaw (R1)
   if (mode === 'face') return {kind: 'face', name: nm, actor: nm, p: eyes, H: Math.max(.9, h * (nm === 'DEER' ? .2 : .3)), face: fwd, foot: [c[0], g.min[1], c[2]], eyes, h};
   if (mode === 'feet') return {kind: 'feet', name: nm, actor: nm, p: [c[0], g.min[1] + h * .08, c[2]], H: h * .2, face: fwd, foot: [c[0], g.min[1], c[2]], eyes, h};
   return {kind: 'actor', name: nm, actor: nm, p: [c[0], g.min[1] + h * .55, c[2]], H: h, face: fwd, foot: [c[0], g.min[1], c[2]], eyes, h};
@@ -92,6 +93,21 @@ export function candidates(row, geo, anchors, eyesK) {
     const dir = person ? hz(add(scl(faceDir, 1.5), scl(fsum, 1 / M.length))) : len(fsum) > .3 ? hz(fsum) : faceDir, right = [dir[2], 0, -dir[0]], spread = Math.max(2, ...pts.map(q => Math.abs((q[0] - cen[0]) * right[0] + (q[2] - cen[2]) * right[2])) ) * 2 + 3;
     const hmax = Math.max(...M.map(x => x.h ?? x.H)), d = Math.max(spread / (2 * tanH(lens) * ASP), hmax * 1.15 / (2 * tanH(lens))), p = add([cen[0], 0, cen[2]], scl(rotY(dir, 12), d));
     p[1] = g0 + (hmax > 12 ? 4.5 : 3.4); out.F = pose(p, clampPitch(p, [cen[0], g0 + Math.min(hmax * .5, 6), cen[2]]), lens); }
+  // insert variants (R4: the object must fill ≥ 20 % and read): five framings of an anchor object; the best surviving one becomes E
+  if (I.kind === 'anchor' && !I.from) { const base0 = I.face ?? hz(sub(C, I.p)); [[0, 25, .6], [35, 30, .7], [-35, 30, .7], [0, 55, .75], [70, 35, .65]].forEach(([az, el, fill], k) => {
+      const lens = 50, d = I.H / (fill * 2 * tanH(lens)), dir = rotY(base0, az), q = add(I.p, add(scl(dir, d * Math.cos(el * D2R)), [0, d * Math.sin(el * D2R), 0])); q[1] = Math.max(q[1], g0 + .6);
+      out['E' + (k + 1)] = pose(q, I.p, lens); }); }
+  // G: reaction two-shot on Deer rows: a kid's face front / ¾ in the foreground (head 15–25 % of the frame), the Deer's eyes behind them
+  const Dr = subjectOf('DEER', geo, anchors, eyesK); if (Dr && row.reaction !== false) { const kids = Object.keys(geo).filter(n => n !== 'DEER' && geo[n]?.visible).map(n => subjectOf(n, geo, anchors, eyesK)).filter(k => k && Math.hypot(k.foot[0] - Dr.foot[0], k.foot[2] - Dr.foot[2]) < 30);
+    let best = null; const lens = 28;
+    for (const K of kids) { const headH = K.h * .25, head = [K.foot[0], K.foot[1] + K.h * .87, K.foot[2]], d = headH / .2 / (2 * tanH(lens));
+      for (let th = -180; th < 180; th += 10) { const dir = rotY(K.face, th), c = add(head, scl(dir, d)); c[1] = head[1] + .2; if (c[1] < g0 + .8) continue;
+        for (const s of [.25, .4, .55]) { const tg = add(head, scl(sub(Dr.eyes, head), s)), P = pose(c, tg, lens), qk = project(P, head), qd = project(P, Dr.eyes);
+          if (qk.z <= 0 || qd.z <= qk.z + 2 || Math.abs(qk.x) > .8 || Math.abs(qk.y) > .8 || Math.abs(qd.x) > .85 || Math.abs(qd.y) > .9) continue;
+          const kidA = Math.abs(th), deerV = hz(sub(c, Dr.foot)), deerA = Math.acos(Math.max(-1, Math.min(1, Dr.face[0] * deerV[0] + Dr.face[2] * deerV[2]))) / D2R, sep = Math.abs(qk.x - qd.x);
+          if (kidA > 100 || deerA > 100) continue; const sc = Math.max(kidA, deerA) - 30 * Math.min(.5, sep);
+          if (!best || sc < best.sc) best = {sc, P: {...P, label: `reaction ${K.name}`, kid: K.name}}; } } }
+    if (best) out.G = best.P; }
   return custom(clampAll(out, row), row, geo, anchors, eyesK);
 }
 // row.custom {type: pose}: an authored candidate (crane, rhyme, reveal). A pose may be absolute {position, target, lens} or aimed {aimOf: actor, at: 'feet' | 'eyes', d, h ('eyes' = eye level), rot°, lens}
@@ -132,15 +148,19 @@ export function prePick(rows, scores, bonus = (i, t) => ((rows[i].prefer ?? []).
   let t = Object.entries(best[n - 1]).sort((a, b) => b[1] - a[1])[0][0]; const out = new Array(n); for (let i = n - 1; i >= 0; i--) { out[i] = t; t = from[i][t]; } return out; }
 
 // ---------- browser ----------
+export const KEYS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'E1', 'E2', 'E3', 'E4', 'E5'];   // E1–E5: insert variants (the best surviving one is shown / picked as E)
+const MW = 135, MH = 240;   // measure resolution (masks, luminance): half the thumbnail
+const SC = .01, lightEntry = (id, L, t0, t1) => ({kind: 'campfire', id, at: L.at, scale: SC, seed: 1, light: {color: L.color ?? [1, .85, .65], i: r3(L.i / SC), range: r3(L.range / Math.sqrt(SC)), up: 0}, fade: {at: r3(t0), from: 0, to: 1, dur: .04}, out: {at: r3(t1), dur: .04}});
+const rowLights = rows => rows.flatMap(r => (r.lights ?? []).map((L, k) => lightEntry(`pick_${r.row}_${k}`, L, r.f0 / 60, r.f1 / 60)));   // FIRST in fx3: look v3 lights only the first 4 active practicals
 const shotOf = (id, frames, p, o = {}) => ({id, frames, move: 'push', size: o.size ?? 'medium', from: {position: p.position, target: p.target, fov: r3(p.fov ?? lensFov(p.lens))}, to: {position: p.position, target: p.target, fov: r3(p.fov ?? lensFov(p.lens))}, see: [], ...(o.hookLight ? {hookLight: true} : {}), ...(o.look ? {look: o.look} : {})});
-function specWith(base, rows, posesOf) {   // one static shot per candidate frame (rows: f0 … frame … frame+5 … f1); every frame of the episode covered
-  const shots = []; let f = 0; const SZ = {A: 'wide', B: 'medium', C: 'medium', D: 'medium', E: 'insert', F: 'medium'};
+function specWith(base, rows, posesOf) {   // one static shot per candidate frame (rows: f0 … frame … frame+k … f1); every frame of the episode covered
+  const shots = []; let f = 0; const SZ = {A: 'wide', E: 'insert', E1: 'insert', E2: 'insert', E3: 'insert', E4: 'insert', E5: 'insert'};
   for (const r of rows) { if (r.f0 !== f) throw Error(`row ${r.row}: frames not contiguous (${r.f0} ≠ ${f})`); const P = posesOf(r), o = {hookLight: r.hookLight, look: r.look}, first = P.A ?? Object.values(P)[0];
     if (r.frame > r.f0) shots.push(shotOf(`p${r.row}_pre`, r.frame - r.f0, first, o));
-    TYPES.forEach(t => shots.push(shotOf(`p${r.row}${t}`, 1, P[t] ?? first, {...o, size: SZ[t], ...(P[t]?.look ? {look: P[t].look} : {})})));
-    if (r.f1 > r.frame + 6) shots.push(shotOf(`p${r.row}_post`, r.f1 - r.frame - 6, first, o)); f = r.f1; }
-  const {shots: _s, ...rest} = base; return {...rest, shots, note: 'SHOT PICKER candidate spec (scripts/v2/shotpick.js): static single-frame candidates, not an episode'}; }
-async function openSpec(browser, server, file) {
+    KEYS.forEach(t => shots.push(shotOf(`p${r.row}${t}`, 1, P[t] ?? first, {...o, size: SZ[t] ?? 'medium', ...(P[t]?.look ? {look: P[t].look} : {})})));
+    if (r.f1 > r.frame + KEYS.length) shots.push(shotOf(`p${r.row}_post`, r.f1 - r.frame - KEYS.length, first, o)); f = r.f1; }
+  const {shots: _s, ...rest} = base; return {...rest, fx3: [...rowLights(rows), ...(base.fx3 ?? [])], shots, note: 'SHOT PICKER candidate spec (scripts/v2/shotpick.js): static single-frame candidates, not an episode'}; }
+export async function openSpec(browser, server, file) {
   const page = await browser.newPage(), errs = []; page.on('pageerror', e => errs.push(e.message));
   await page.goto(`${server.url}/engine/episode.html?spec=${encodeURIComponent(file)}&aa=1`);
   await page.waitForFunction(() => window.__episode || document.title === 'error', null, {timeout: 600000});
@@ -149,75 +169,124 @@ const GEO = ([f, names]) => { const E = window.__episode; E.renderFrame(f, 54, 9
   for (const n of names) { const r = roots[n]; if (!r) continue; let vis = true; for (let p = r; p; p = p.parent) if (!p.visible) vis = false; if (!vis) { out[n] = {visible: false}; continue; }
     r.updateWorldMatrix(true, true); let b = null; r.traverseVisible(o => { if (!o.isMesh || o.isSprite || o.isInstancedMesh) return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const m = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld); b = b ? b.union(m) : m; });
     if (!b) { out[n] = {visible: false}; continue; } const d = r.getWorldDirection(r.position.clone()); out[n] = {visible: true, min: b.min.toArray(), max: b.max.toArray(), fwd: d.toArray()}; } return out; };
-const MEASURE = async ([f, w, h, names, deer]) => { const E = window.__episode, L = E.lumaAt(f, w, h), png = document.querySelector('canvas').toDataURL('image/png'), masks = {};
-  const stat = m => { let k = 0, s = 0, y0 = h, y1 = -1; const v = [], inner = i => m[i - 1] && m[i + 1] && m[i - w] && m[i + w];   // mean + darkest 5 % over the mask's INNER pixels (edge pixels mix with the background)
-    for (let i = w; i < m.length - w; i++) if (m[i] && inner(i)) { k++; s += L[i]; v.push(L[i]); const y = (i / w) | 0; if (y < y0) y0 = y; if (y > y1) y1 = y; } v.sort((a, b) => a - b);
-    let t0 = h, t1 = -1; for (let i = 0; i < m.length; i++) if (m[i]) { const y = (i / w) | 0; if (y < t0) t0 = y; if (y > t1) t1 = y; }   // raw silhouette rows: head cut / headroom
-    return {px: k, area: k / (w * h), lum: k ? s / k : -1, p5: k ? v[Math.floor(k * .05)] : -1, hShare: k ? (y1 - y0 + 1) / h : 0, top: t1 >= 0 ? t0 / h : null, bottom: t1 >= 0 ? (t1 + 1) / h : null}; };
-  for (const n of names) { try { masks[n] = stat(E.actorMask(n, w, h)); } catch (e) { masks[n] = {px: 0, err: String(e)}; } }
-  if (deer && !masks.DEER) { try { masks.DEER = stat(E.actorMask('DEER', w, h)); } catch (e) {} }
-  // nothing within 1.5 studs of the lens: draw only what lies in [0.05, 1.5] studs (sprites / particles / transparent sheets hidden)
-  const sc = E.debug.scene, cam = E.debug.camera, rd = E.debug.renderer, hid = []; sc.traverse(o => { if ((o.isSprite || o.isPoints || o.isLine || (o.isMesh && [].concat(o.material).some(m => m && m.transparent)) || o.name === 'nightSky') && o.visible) { hid.push(o); o.visible = false; } });
-  let Col = null; sc.traverse(o => { if (!Col && o.isMesh && o.material?.color?.isColor) Col = o.material.color.constructor; });
-  const n0 = cam.near, f0 = cam.far, bg = sc.background, fog = sc.fog; cam.near = .05; cam.far = 1.5; cam.updateProjectionMatrix(); sc.background = new Col(0, 0, 0); sc.fog = null; rd.setRenderTarget(null); rd.render(sc, cam);
-  const gl = rd.getContext(), px = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px); let near = 0; for (let i = 0; i < px.length; i += 4) if (px[i] + px[i + 1] + px[i + 2] > 6) near++;
-  cam.far = 3; cam.updateProjectionMatrix(); rd.render(sc, cam); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px); let near3 = 0; for (let i = 0; i < px.length; i += 4) if (px[i] + px[i + 1] + px[i + 2] > 6) near3++;   // the 3-stud check (row overrides)
+// one frame: beauty PNG (W×H), luminance + masks at w×h: an ID pass (people, the Deer, insert objects: scene-visible pixels; sky = background), an ALONE pass per R2 item, the lens-clearance passes
+export const MEASURE = async ([f, W, H, w, h, items, aloneKeys, png0]) => { const E = window.__episode; let png = null;
+  const LF = E.lumaAt(f, W, H); if (png0) png = document.querySelector('canvas').toDataURL('image/png');   // full-frame luminance (R3 at the candidate's own resolution)
+  const L = E.lumaAt(f, w, h), sc = E.debug.scene, cam = E.debug.camera, rd = E.debug.renderer, roots = E.castRoots();
+  let Basic = null, Col = null; sc.traverse(o => { for (const m of [].concat(o.material ?? [])) { if (!Basic && m?.isMeshBasicMaterial) Basic = m.constructor; if (!Col && m?.color?.isColor) Col = m.color.constructor; } });
+  const boxD = (o, p) => { let b = null; o.updateWorldMatrix(true, true); o.traverse(x => { if (!x.isMesh) return; if (!x.geometry.boundingBox) x.geometry.computeBoundingBox(); const m = x.geometry.boundingBox.clone().applyMatrix4(x.matrixWorld); b = b ? b.union(m) : m; }); if (!b) return 1e9; return Math.hypot(...[0, 1, 2].map(i => Math.max(b.min.getComponent(i) - p[i], 0, p[i] - b.max.getComponent(i)))); };
+  const owner = new Map(); items.forEach((it, i) => { const objs = it.kind === 'actor' ? [roots[it.name]].filter(Boolean) : []; if (it.kind === 'obj') sc.traverse(o => { if (o.name === it.name && !objs.some(q => { for (let p = o.parent; p; p = p.parent) if (p === q) return true; return false; }) && boxD(o, it.near) < (it.r ?? 3)) objs.push(o); });
+    for (const o of objs) o.traverse(x => { if (x.isMesh && !owner.has(x)) owner.set(x, i); }); });
+  const meshes = [], hid = []; sc.traverseVisible(o => { if (o.isSprite || o.isPoints || o.isLine || o.name === 'nightSky' || (o.isMesh && [].concat(o.material).some(m => m && m.transparent))) { hid.push(o); return; } if (o.isMesh) meshes.push(o); });
+  for (const o of hid) o.visible = false; const mats = meshes.map(m => m.material), bg = sc.background, fog = sc.fog, ocs = rd.outputColorSpace; sc.fog = null; rd.setRenderTarget(null);
+  const gl = rd.getContext(), px = new Uint8Array(w * h * 4), read = () => { gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px); const o = new Uint8Array(w * h * 4); for (let y = 0; y < h; y++) o.set(px.subarray((h - 1 - y) * w * 4, (h - y) * w * 4), y * w * 4); return o; };
+  const pack = fn => { const b = new Uint8Array(Math.ceil(w * h / 8)); for (let i = 0; i < w * h; i++) if (fn(i)) b[i >> 3] |= 1 << (i & 7); let s = ''; for (const v of b) s += String.fromCharCode(v); return btoa(s); };
+  const mat = (r, g, b) => { const m = new Basic({color: new Col().setRGB(r, g, b)}); m.toneMapped = false; return m; }, K = mat(0, 0, 0), Wt = mat(1, 1, 1), ID = items.map((_, i) => mat((i + 1) / 255, 1, 0));
+  rd.outputColorSpace = 'srgb-linear';
+  sc.background = new Col().setRGB(0, 0, 1); meshes.forEach(m => { const i = owner.get(m); m.material = i === undefined ? K : ID[i]; }); rd.render(sc, cam); const idp = read();
+  const scene = {}; items.forEach((it, i) => { scene[it.key] = pack(j => idp[j * 4] === i + 1 && idp[j * 4 + 1] === 255); }); const sky = pack(j => idp[j * 4 + 2] === 255 && idp[j * 4] === 0 && idp[j * 4 + 1] === 0);
+  const area = {}; items.forEach((it, i) => { let n = 0; for (let j = 0; j < w * h; j++) if (idp[j * 4] === i + 1 && idp[j * 4 + 1] === 255) n++; area[it.key] = n / (w * h); });
+  sc.background = new Col().setRGB(0, 0, 0); const alone = {};
+  for (const key of aloneKeys) { const i = items.findIndex(x => x.key === key); meshes.forEach(m => { m.visible = owner.get(m) === i; m.material = Wt; }); rd.render(sc, cam); const a = read(); alone[key] = pack(j => a[j * 4] > 127); }
+  meshes.forEach((m, k) => { m.material = mats[k]; m.visible = true; }); rd.outputColorSpace = ocs;
+  // lens clearance: what lies within 1.5 / 3 studs
+  const n0 = cam.near, f0 = cam.far, cnt = () => { const a = read(); let n = 0; for (let i = 0; i < a.length; i += 4) if (a[i] + a[i + 1] + a[i + 2] > 6) n++; return n / (w * h); };
+  cam.near = .05; cam.far = 1.5; cam.updateProjectionMatrix(); rd.render(sc, cam); const near = cnt(); cam.far = 3; cam.updateProjectionMatrix(); rd.render(sc, cam); const near3 = cnt();
   cam.near = n0; cam.far = f0; cam.updateProjectionMatrix(); sc.background = bg; sc.fog = fog; for (const o of hid) o.visible = true;
-  let gs = 0; for (let i = Math.floor(h * .6) * w; i < w * h; i++) gs += L[i];
-  return {png, masks, near: near / (w * h), near3: near3 / (w * h), ground: gs / (w * h - Math.floor(h * .6) * w), L: Array.from(L)}; };
+  const b64 = A => { let s = ''; for (const v of A) s += String.fromCharCode(Math.max(0, Math.min(255, Math.round(v * 255)))); return btoa(s); };
+  return {png, luma: b64(L), lumaFull: b64(LF), sky, scene, alone, area, near, near3, cam: cam.position.toArray()}; };
+
+// node side: the items one candidate is judged on, then R1–R4 → {ok, fails}, plus the score measures
+export const yawAt = (cast, n, t) => { let y = cast[n]?.yaw ?? null; for (const [t0, v] of cast[n]?.marks ?? []) if (t0 <= t + 1e-6 && v?.yaw != null) y = v.yaw; return y; };
+export function itemsFor(r, t, S, I0, P, geo, anchors) {
+  const people = Object.keys(geo).filter(n => geo[n]?.visible), items = people.map(n => ({key: n, kind: 'actor', name: n}));
+  const ins = I0?.kind === 'anchor' && I0.obj ? {key: 'INS', kind: 'obj', name: I0.obj, near: I0.p, r: I0.objR} : null, sub = S?.kind === 'anchor' && S.obj ? {key: 'SUB', kind: 'obj', name: S.obj, near: S.p, r: S.objR} : null;
+  if (ins) items.push(ins); if (sub && (!ins || sub.near !== ins.near)) items.push(sub);
+  const r2 = t === 'G' && P.kid ? [P.kid, 'DEER'] : t.startsWith('E') && I0 ? [I0.actor ?? (ins ? 'INS' : null)] : [S?.actor ?? (sub ? 'SUB' : null)];
+  return {items, aloneKeys: r2.filter(k => k && items.some(x => x.key === k))}; }
+export function judge(r, t, mm, S, I0, P, base, allowBack) {
+  const n = MW * MH, luma = unpackLuma(mm.luma), sky = unpackBits(mm.sky, n), sceneOf = k => mm.scene[k] ? unpackBits(mm.scene[k], n) : null, T = r.frame / 60;
+  const subj = t.startsWith('E') && I0 ? I0 : S, ots = t === 'D', tgtOn = ots && subj?.actor ? (mm.area[subj.actor] ?? 0) > .002 : ots;
+  const backs = []; for (const [k, a] of Object.entries(mm.area)) { if (k === 'INS' || k === 'SUB') continue; const prominent = a >= .03, isSubj = subj?.actor === k || (t === 'G' && (k === P.kid || k === 'DEER'));
+    if (!prominent && !isSubj) continue; if (a < .001) continue; if (t.startsWith('E') && !isSubj) continue;   // an insert is judged on its object
+    const y = yawAt(base.cast, k, T), g = r.geo[k]; if (y == null || !g) continue; const foot = [(g.min[0] + g.max[0]) / 2, 0, (g.min[2] + g.max[2]) / 2];
+    backs.push({name: k, angle: backAngle(y, foot, mm.cam), allowBack, ots, targetOnScreen: tgtOn && k !== subj?.actor}); }
+  const occl = Object.entries(mm.alone).map(([k, b]) => ({name: k, alone: unpackBits(b, n), scene: sceneOf(k)}));
+  const ins = t.startsWith('E') && mm.scene.INS && mm.alone.INS ? (() => { const a = unpackBits(mm.alone.INS, n), sc = sceneOf('INS'); return a.map((v, i) => v && sc[i] ? 1 : 0); })() : null;
+  const lf = mm.lumaFull ? unpackLuma(mm.lumaFull) : null, skyF = lf ? Uint8Array.from({length: W * H}, (_, i) => sky[((((i / W) | 0) * MH / H) | 0) * MW + (((i % W) * MW / W) | 0)]) : null;
+  const R = rejects({backs, occl, luma, sky, w: MW, h: MH, insert: ins, ...(lf ? {blob: {luma: lf, sky: skyF, w: W, h: H}} : {})});
+  if (t.startsWith('E') && I0?.kind === 'anchor' && !I0.obj) R.m.R4 = 'n/a (light effect)';
+  // score measures from the masks: subject visible mask, height share, headroom, luminance
+  const key = subj?.actor ?? (ins ? 'INS' : null), sm = key ? (key === 'INS' ? ins : sceneOf(key)) : null; let k = 0, s = 0, y0 = MH, y1 = -1;
+  if (sm) for (let i = 0; i < n; i++) if (sm[i]) { k++; s += luma[i]; const y = (i / MW) | 0; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  let on = k > 8, hShare = k ? (y1 - y0 + 1) / MH : 0, lum = k ? s / k : -1;
+  if (!key && subj) { const q = project(P, subj.p); on = q.z > 0 && Math.abs(q.x) < .95 && Math.abs(q.y) < .95; hShare = on ? Math.min(1, subj.H / (2 * q.z * q.th)) : 0;
+    const cx = Math.round((q.x * .5 + .5) * MW), cy = Math.round((.5 - q.y * .5) * MH), rr = Math.max(3, Math.round(hShare * MH * .35)); let a = 0, c = 0;
+    for (let y = Math.max(0, cy - rr); y < Math.min(MH, cy + rr); y++) for (let x = Math.max(0, cx - rr); x < Math.min(MW, cx + rr); x++) { a += luma[y * MW + x]; c++; } lum = c ? a / c : 0; }
+  if (subj?.kind === 'face' || subj?.kind === 'feet') { const q = project(P, subj.p); on = on && q.z > 0 && Math.abs(q.x) < .95 && Math.abs(q.y) < .95; hShare = Math.max(hShare * (subj.kind === 'face' ? 1 : .5), subj.H / (2 * q.z * q.th)); }
+  const person = !!(subj?.actor && subj.actor !== 'DEER' && k > 8), headCut = person && subj.kind !== 'feet' && y0 <= 0, face = subj?.actor && subj.actor !== 'DEER' ? (backs.find(b => b.name === subj.actor)?.angle ?? 0) <= 100 : null;
+  let gs = 0; for (let i = Math.floor(MH * .6) * MW; i < n; i++) gs += luma[i];
+  const m = {on, hShare, face, lum, near: mm.near, near3: mm.near3, ground: gs / (n - Math.floor(MH * .6) * MW), person, headCut, headroom: person ? y0 / MH : null, backs: 0, pitch: pitchOf(P), deerArea: mm.area.DEER ?? 0, deerLum: 0};
+  return {R, m}; }
 
 async function main() {
   const RF = arg('rows'); if (!RF) throw Error('--rows <pick-rows.json>');
-  const cfg = JSON.parse(readFileSync(RF, 'utf8')), base = JSON.parse(readFileSync(cfg.spec, 'utf8')), OUT = cfg.out, REV = cfg.review, only = arg('only') ? new Set(arg('only').split(',').map(Number)) : null;
+  const cfg = JSON.parse(readFileSync(RF, 'utf8')), base = JSON.parse(readFileSync(cfg.spec, 'utf8')), OUT = cfg.out, REV = cfg.review, only = arg('only') ? new Set(arg('only').split(',').map(Number)) : null, allowBack = new Set(cfg.allowBack ?? []);
   mkdirSync(`${OUT}/cands`, {recursive: true}); const rows = cfg.rows, names = Object.keys(base.cast);
   const server = await startServer(), browser = await launch(); let geo = {}, poses = {};
   try {
-    // pass 1: geometry (actor boxes + facing at each row's frame) from a placeholder spec
     const GF = `${OUT}/geo.json`;
     if (existsSync(GF) && argv.includes('--keep')) geo = JSON.parse(readFileSync(GF, 'utf8'));
     else { const sp0 = `${OUT}/spec-geo.json`; writeFileSync(sp0, JSON.stringify(specWith(base, rows, r => ({A: pose([r.c[0], (r.g ?? 0) + 12, r.c[2] + 20], r.c, 24)})))); const page = await openSpec(browser, server, sp0);
       for (const r of rows) geo[r.row] = await page.evaluate(GEO, [r.frame + 1, names]); await page.close(); writeFileSync(GF, JSON.stringify(geo)); }
-    for (const r of rows) poses[r.row] = candidates(r, geo[r.row], cfg.anchors, cfg.eyesK);
-    // pass 2: every candidate as one static frame (row frame + 0 … 5); --repick: only redo the picks from scores.json
+    for (const r of rows) { for (const [n, g] of Object.entries(geo[r.row])) if (g?.visible) g.yaw = yawAt(base.cast, n, r.frame / 60); r.geo = geo[r.row]; poses[r.row] = candidates(r, geo[r.row], cfg.anchors, cfg.eyesK); }
     if (!argv.includes('--repick')) {
     const res = existsSync(`${OUT}/scores.json`) ? JSON.parse(readFileSync(`${OUT}/scores.json`, 'utf8')) : {};
-    // one page per spec variant: rows with `look4` render from a spec whose global look (and its BAKE) is that look (dawn rows: the dawn bake)
     for (const vlook of [...new Set(rows.map(r => r.look4 ?? null))]) { const vrows = rows.filter(r => (r.look4 ?? null) === vlook && (!only || only.has(r.row))); if (!vrows.length) continue;
     const sp1 = `${OUT}/spec-cands${vlook ? '-' + vlook : ''}.json`; writeFileSync(sp1, JSON.stringify({...specWith(base, rows, r => poses[r.row]), ...(vlook ? {look4: vlook, hookLook: vlook} : {})})); const page = await openSpec(browser, server, sp1);
-    for (const r of vrows) { res[r.row] = {};
-      const I0 = subjectOf(r.insert, geo[r.row], cfg.anchors, cfg.eyesK), S0 = subjectOf(r.subject, geo[r.row], cfg.anchors, cfg.eyesK) ?? I0, act = [S0?.actor, I0?.actor].filter(Boolean), S = S0, deerVis = !!geo[r.row].DEER?.visible, people = Object.keys(geo[r.row]).filter(n => n !== 'DEER' && geo[r.row][n]?.visible && (!S || Math.hypot(geo[r.row][n].min[0] - S.foot[0], geo[r.row][n].min[2] - S.foot[2]) < 20));
-      for (const [k, t] of TYPES.entries()) { const P = poses[r.row][t], S = t === 'E' && I0 ? I0 : S0;   // E is judged on the insert object if (!P) { res[r.row][t] = {score: 0, why: ['no pose']}; continue; }
-        const mm = await page.evaluate(MEASURE, [r.frame + k, W, H, [...new Set([...act, ...people])], deerVis]);
+    for (const r of vrows) { res[r.row] = {}; const I0 = subjectOf(r.insert, geo[r.row], cfg.anchors, cfg.eyesK), S0 = subjectOf(r.subject, geo[r.row], cfg.anchors, cfg.eyesK) ?? I0;
+      for (const [k, t] of KEYS.entries()) { const P = poses[r.row][t]; if (!P) continue; const S = t.startsWith('E') && I0 ? I0 : S0, {items, aloneKeys} = itemsFor(r, t, S0, I0, P, geo[r.row], cfg.anchors);
+        const mm = await page.evaluate(MEASURE, [r.frame + k, W, H, MW, MH, items, aloneKeys, true]);
         writeFileSync(`${OUT}/cands/r${String(r.row).padStart(2, '0')}-${t}.png`, Buffer.from(mm.png.split(',')[1], 'base64'));
-        let on = false, hShare = 0, lum = -1, face = null;
-        if (S?.actor) { const m = mm.masks[S.actor] ?? {px: 0}; on = m.px > 40; hShare = m.hShare ?? 0; lum = m.lum ?? -1;
-          if (S.kind === 'face' || S.kind === 'feet') { const q = project(P, S.p); on = on && q.z > 0 && Math.abs(q.x) < .95 && Math.abs(q.y) < .95; hShare = Math.max(hShare * (S.kind === 'face' ? 1 : .5), S.H / (2 * q.z * q.th)); }
-          if (S.actor !== 'DEER' || S.kind === 'face') { const toCam = hz(sub(P.position, S.p)); face = (S.face[0] * toCam[0] + S.face[2] * toCam[2]) > .26; } }
-        else if (S) { const q = project(P, S.p); on = q.z > 0 && Math.abs(q.x) < .95 && Math.abs(q.y) < .95; hShare = on ? Math.min(1, S.H / (2 * q.z * q.th)) : 0;
-          const cx = Math.round((q.x * .5 + .5) * W), cy = Math.round((.5 - q.y * .5) * H), rr = Math.max(4, Math.round(hShare * H * .35)); let s = 0, n = 0;
-          for (let y = Math.max(0, cy - rr); y < Math.min(H, cy + rr); y++) for (let x = Math.max(0, cx - rr); x < Math.min(W, cx + rr); x++) { s += mm.L[y * W + x]; n++; } lum = n ? s / n : 0; }
-        const pm = people.map(n => mm.masks[n]).filter(m => m?.px > 40), chars = {lum: pm.length ? +(pm.reduce((a, m) => a + m.lum, 0) / pm.length).toFixed(3) : null, p5: pm.length ? +Math.min(...pm.map(m => m.p5)).toFixed(3) : null};
-        const backs = people.filter(n => (mm.masks[n]?.area ?? 0) > .015 && n !== S?.actor).filter(n => { const g = geo[r.row][n], c = [(g.min[0] + g.max[0]) / 2, 0, (g.min[2] + g.max[2]) / 2], tc = hz(sub(P.position, c)), f = hz(g.fwd); return f[0] * tc[0] + f[2] * tc[2] < -.25; }).length
-          + (S?.actor && S.actor !== 'DEER' && face === false && (mm.masks[S.actor]?.area ?? 0) > .015 ? 1 : 0);
-        const sm = S?.actor ? mm.masks[S.actor] : null, person = !!(S?.actor && S.actor !== 'DEER' && sm?.px > 40), headCut = person && S.kind !== 'feet' && sm.top !== null && sm.top <= 1 / H;
-        const m = {on, hShare, face, lum, near: mm.near, near3: mm.near3, ground: mm.ground, person, headCut, headroom: person ? sm.top : null, backs, pitch: pitchOf(P), deerArea: mm.masks.DEER?.area ?? 0, deerLum: mm.masks.DEER?.lum ?? 0};
-        res[r.row][t] = {...scoreOf(m, t), m: Object.fromEntries(Object.entries(m).map(([a, b]) => [a, typeof b === 'number' ? +b.toFixed(3) : b])), chars, pose: P};
-        console.log(`row ${r.row} ${t} ${res[r.row][t].score} ${res[r.row][t].why.join('; ')}`); } }
+        const {R, m} = judge(r, t, mm, S0, I0, P, base, allowBack.has(r.row)), sc = scoreOf(m, t[0]);
+        res[r.row][t] = {...sc, score: R.ok ? sc.score : 0, rejected: R.fails, rm: R.m, m: Object.fromEntries(Object.entries(m).map(([a, b]) => [a, typeof b === 'number' ? +b.toFixed(3) : b])), pose: P};
+        console.log(`row ${r.row} ${t} ${R.ok ? res[r.row][t].score : 'REJECT ' + R.fails.join('; ')} ${R.ok ? sc.why.join('; ') : ''}`); }
+      // E = the best insert variant: survivors first, then the score
+      const ev = ['E', 'E1', 'E2', 'E3', 'E4', 'E5'].filter(t => res[r.row][t]).sort((a, b) => (res[r.row][b].rejected.length ? 0 : 1) - (res[r.row][a].rejected.length ? 0 : 1) || res[r.row][b].score - res[r.row][a].score)[0];
+      if (ev && ev !== 'E') { res[r.row].E = {...res[r.row][ev], variant: ev}; try { writeFileSync(`${OUT}/cands/r${String(r.row).padStart(2, '0')}-E.png`, readFileSync(`${OUT}/cands/r${String(r.row).padStart(2, '0')}-${ev}.png`)); } catch {} } }
     await page.close(); } writeFileSync(`${OUT}/scores.json`, JSON.stringify(res, null, 1)); }
-    const res = JSON.parse(readFileSync(`${OUT}/scores.json`, 'utf8'));
-    // row overrides: `force` (a type), `stops` (a multi-stop pick: [[type, abs time]…], e.g. a crane / a tilt reveal), `override.exclude` + `override.near3` (no geometry within 3 studs)
-    for (const r of rows) if (r.override) r.allow = sc => { const L = TYPES.filter(t => !(r.override.exclude ?? []).includes(t) && (!r.override.near3 || (sc[t]?.m?.near3 ?? 1) === 0)); return r.override.want && L.includes(r.override.want) ? [r.override.want] : L; };
-    const done = rows.filter(r => res[r.row]), pk = prePick(done, done.map(r => res[r.row])), picks = {};
-    done.forEach((r, i) => { const t = pk[i], c = res[r.row][t], st = r.stops ?? [[t, r.t]];
-      picks[r.row] = {pick: t, ...(r.stops ? {stops: r.stops.map(x => x[0]).join('→')} : {}), score: c.score, forced: !!r.force, prefer: r.prefer ?? [], best: Math.max(...TYPES.map(u => res[r.row][u]?.score ?? 0)), why: c.why, t: r.t, place: r.place, pose: c.pose,
-        flight: st.map(([u, at]) => ({type: 'fixed', at, pose: res[r.row][u].pose, ...(r.subjectFrame ? {subject: r.subjectFrame} : {})}))}; });
-    // the picks as a flight spec (one flight shot per row, the chosen poses as `fixed` stops): framecheck input, and the base the animatic re-solve connects
-    { const sh = done.map(r => { const at0 = r.f0 / 60, S = subjectOf(r.subject, geo[r.row], cfg.anchors, cfg.eyesK), subj = S?.actor && S.kind === 'actor' ? S.actor : null;
-        return {id: `P${String(r.row).padStart(2, '0')}`, at: +at0.toFixed(3), move: 'flight', size: 'medium', loc: r.place, see: subj ? [subj] : [], rows: [`S${String(r.row).padStart(2, '0')}`], ...(r.hookLight ? {hookLight: true} : {}), ...(r.look ? {look: r.look} : {}),
-          flight: {stops: picks[r.row].flight.map(f => ({type: 'fixed', t: +Math.max(.1, f.at - at0 + .1).toFixed(3), row: String(r.row), pose: f.pose, ...(subj && f === picks[r.row].flight.at(-1) && 'BCDF'.includes(picks[r.row].pick) ? {subject: subj} : {})}))}}; });
-      const {shots: _x, ...rest} = base; writeFileSync(`${OUT}/picks-spec.json`, JSON.stringify({...rest, shots: sh, note: 'SHOT PICKER picks as fixed flight stops (scripts/v2/shotpick.js): framecheck input'})); }
-    mkdirSync(REV, {recursive: true}); writeFileSync(`${REV}/picks.json`, JSON.stringify({note: 'SHOT PICKER pre-picks (scripts/v2/shotpick.js): row → candidate (A wide · B front ¾ MS · C low hero · D OTS · E insert · F group); `stop` = the opt-in flight fixed stop (engine/flight.js). Owner reviews picks-N.png and may swap a letter.', picks}, null, 1) + '\n');
-    console.log(JSON.stringify({rows: done.length, low: done.filter(r => picks[r.row].best < 7).map(r => `${r.row}:${picks[r.row].best}`), repeats: done.filter((r, i) => i && pk[i] === pk[i - 1]).map(r => r.row)}));
+    const res = JSON.parse(readFileSync(`${OUT}/scores.json`, 'utf8')), SHOW = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+    // a rejected candidate is never picked; a forced type that was rejected falls back to the best survivor (the row is reported)
+    const alive = (r, t) => res[r.row][t] && !res[r.row][t].rejected?.length, failed = {};
+    for (const r of rows) { const surv = SHOW.filter(t => alive(r, t)); r.allow = () => { let L = surv; if (r.override) L = L.filter(t => !(r.override.exclude ?? []).includes(t) && (!r.override.near3 || (res[r.row][t]?.m?.near3 ?? 1) === 0));
+        const want = r.force ?? r.override?.want; if (want && L.includes(want) && (!r.stops || r.stops.every(([u]) => alive(r, u)))) return [want]; if (want) failed[r.row] = `${want} rejected`; if (!L.length) { failed[r.row] = 'nothing survived'; return [SHOW.filter(t => res[r.row][t]).sort((a, b) => res[r.row][b].score - res[r.row][a].score)[0]]; } return L; }; }
+    const fr = rows.map(r => ({...r, force: null})), done = fr.filter(r => res[r.row]), pk = prePick(done, done.map(r => res[r.row])), picks = {};
+    done.forEach((r, i) => { const t = pk[i], c = res[r.row][t], st = r.stops && r.force === t ? r.stops : [[t, r.t]];
+      picks[r.row] = {pick: t, ...(st.length > 1 ? {stops: st.map(x => x[0]).join('→')} : {}), score: c.score, rejected: c.rejected ?? [], failed: failed[r.row] ?? null, best: Math.max(...SHOW.map(u => alive(r, u) ? res[r.row][u].score : 0)), why: c.why, t: r.t, place: r.place, pose: c.pose,
+        ...(r.lights ? {practicals: rowLights([r])} : {}), flight: st.map(([u, at]) => ({type: 'fixed', at, pose: res[r.row][u].pose}))}; });
+    // the picks as a flight spec: per row the chosen pose(s) as `fixed` stops + a slow drift stop at the row's end (no dead hold); anchor practicals first in fx3
+    { const drift = P => { const d = sub(P.target, P.position), l = len(d), side = nrm([d[2], 0, -d[0]]); return {...P, position: P3(add(add(P.position, scl(d, .035)), scl(side, .025 * l)))}; };
+      const sh = done.map(r => { const at0 = r.f0 / 60, dur = (r.f1 - r.f0) / 60, fl = picks[r.row].flight, last = fl.at(-1), stops = fl.map(f => ({type: 'fixed', t: +Math.max(.1, f.at - at0 + .1).toFixed(3), row: String(r.row), pose: f.pose}));
+        if (dur - stops.at(-1).t > .45) stops.push({type: 'fixed', t: +(dur - .05).toFixed(3), row: String(r.row), pose: drift(last.pose), drift: true});
+        return {id: `P${String(r.row).padStart(2, '0')}`, at: +at0.toFixed(3), move: 'flight', size: 'medium', loc: r.place, see: [], rows: [`S${String(r.row).padStart(2, '0')}`], ...(r.hookLight ? {hookLight: true} : {}), ...((last.pose.look ?? r.look) ? {look: last.pose.look ?? r.look} : {}), flight: {stops}}; });
+      const {shots: _x, ...rest} = base; writeFileSync(`${OUT}/picks-spec.json`, JSON.stringify({...rest, fx3: [...rowLights(done), ...(base.fx3 ?? [])], shots: sh, note: 'SHOT PICKER picks as fixed flight stops + drift (scripts/v2/shotpick.js)'})); }
+    mkdirSync(REV, {recursive: true}); writeFileSync(`${REV}/picks.json`, JSON.stringify({note: 'SHOT PICKER picks (scripts/v2/shotpick.js): HARD rejects R1–R4 (scripts/v2/shotreject.js) before scoring; row → candidate (A wide · B ¾ MS · C low hero · D OTS · E insert · F group · G reaction); `flight` = fixed stops; `practicals` = anchor lights (first in fx3).', picks}, null, 1) + '\n');
+    const rj = {}; for (const r of done) for (const t of SHOW) for (const f of res[r.row][t]?.rejected ?? []) rj[f.slice(0, 2)] = (rj[f.slice(0, 2)] ?? 0) + 1;
+    console.log(JSON.stringify({rows: done.length, rejects: rj, failed, low: done.filter(r => picks[r.row].best < 7).map(r => `${r.row}:${picks[r.row].best}`), repeats: done.filter((r, i) => i && pk[i] === pk[i - 1]).map(r => r.row)}));
+    // FLIGHT CHECK: the picks flight sampled every 0.25 s, R1–R4 + framecheck-lite (head cut, 35–55 % height on B/C, headroom ≥ 10 %, luminance ≥ 0.40, lens clearance)
+    if (argv.includes('--flight')) { const fc = [], byRow = Object.fromEntries(done.map(r => [r.row, r]));
+      for (const vlook of [...new Set(done.map(r => r.look4 ?? null))]) { const sp = `${OUT}/picks-spec${vlook ? '-' + vlook : ''}.json`, spec = JSON.parse(readFileSync(`${OUT}/picks-spec.json`, 'utf8')); writeFileSync(sp, JSON.stringify({...spec, ...(vlook ? {look4: vlook, hookLook: vlook} : {})}));
+        const page = await openSpec(browser, server, sp);
+        for (const r of done.filter(x => (x.look4 ?? null) === vlook)) { const t = picks[r.row].pick, I0 = subjectOf(r.insert, geo[r.row], cfg.anchors, cfg.eyesK), S0 = subjectOf(r.subject, geo[r.row], cfg.anchors, cfg.eyesK) ?? I0, P = picks[r.row].pose;
+          for (let f = r.f0 + 3; f < r.f1 - 1; f += 15) { const {items, aloneKeys} = itemsFor(r, t, S0, I0, P, geo[r.row], cfg.anchors), mm = await page.evaluate(MEASURE, [f, W, H, MW, MH, items, aloneKeys, false]);
+            const {R, m} = judge({...r, frame: f}, t, mm, S0, I0, P, base, allowBack.has(r.row)), lite = [];
+            if (m.headCut) lite.push('head cut'); if (m.person && 'BC'.includes(t) && (m.hShare < .35 || m.hShare > .55)) lite.push(`height ${(m.hShare * 100).toFixed(0)} %`); if (m.person && m.headroom !== null && m.headroom < .10) lite.push(`headroom ${(m.headroom * 100).toFixed(0)} %`);
+            if (m.on && m.lum >= 0 && m.lum < .40) lite.push(`lum ${m.lum.toFixed(2)}`); if (mm.near > .002) lite.push(`lens ${(mm.near * 100).toFixed(0)} %`);
+            fc.push({row: r.row, frame: f, t: +(f / 60).toFixed(2), pick: t, rejects: R.fails, check: lite, ok: !R.fails.length && !lite.length}); } }
+        await page.close(); }
+      writeFileSync(`${REV}/framecheck-picks.json`, JSON.stringify({note: 'picks flight sampled every 0.25 s (scripts/v2/shotpick.js --flight): HARD rejects R1–R4 + head cut / 35–55 % (B, C) / headroom / luminance ≥ 0.40 / lens clearance', frames: fc.length, fail: fc.filter(x => !x.ok).length, rows: fc}, null, 1) + '\n');
+      const byR = {}; for (const x of fc) if (!x.ok) (byR[x.row] ??= new Set()).add([...x.rejects, ...x.check].map(s => s.split(' ')[0] + (s.startsWith('R') ? '' : ' ' + s.split(' ')[1])).join(','));
+      console.log(JSON.stringify({flightFrames: fc.length, fail: fc.filter(x => !x.ok).length, rows: Object.fromEntries(Object.entries(byR).map(([k, v]) => [k, [...v].join(' | ')]))})); }
   } finally { await browser.close(); await server.close(); }
 }
 if (import.meta.url === `file://${process.argv[1]}`) await main();

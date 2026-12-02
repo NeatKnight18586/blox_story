@@ -64,9 +64,10 @@ export function build(scene, {P, B, A, M, PR, TR, BI, V, W, look, spec}) {
     {type: 'pad', x0: vx - 30, x1: vx + 30, z0: vz - 30, z1: vz + 52, y: 0, blend: 10},
     {type: 'pad', x0: px - 40, x1: px + 40, z0: pz - 25, z1: pz + 25, y: 0, blend: 8}];
   const groundY = TR.heightFn({seed: 7, controls}), flatGroundY = (x, z) => groundY(x, z);
-  const layers = [{pattern: 'grass', color: '#2c3d26'}, {pattern: 'rock', color: '#58565a'}, {pattern: 'moss', color: '#2e3d28'}], splat = {layers, rockSlope: .66, rockSoft: .1, highY: 999, highSoft: 8};
+  // E10 (picker R3): a readable forest floor at night (spec.groundBright: false = the old dark floor)
+  const GB = spec.groundBright !== false, layers = [{pattern: 'grass', color: GB ? '#4f6a40' : '#2c3d26'}, {pattern: 'rock', color: GB ? '#7a7880' : '#58565a'}, {pattern: 'moss', color: GB ? '#56704a' : '#2e3d28'}], splat = {layers, rockSlope: .66, rockSoft: .1, highY: 999, highSoft: 8};
   scene.add(TR.buildTerrain({height: groundY, size: 960, chunk: 30, fine: 1.5, fullR: 34, centre: [80, 130], focus: [[cx, cz], [tx, tz], [kx, kz + 6], [vx, vz], [px, pz], [kx, kz + 120], [vx, vz + 28]],
-    material: std('mud', '#252a1b'), splat}));   // forest floor: dark brown-green, no pale blue-grey
+    material: std('mud', GB ? '#5a5238' : '#252a1b'), splat}));   // forest floor: dark brown-green, no pale blue-grey
   // ---- forest: conifers (near = hero mesh, far = the cheap LOD), per set, kept clear of the pads / trail ---------------------------------------------------
   const forestVeg = (area, focus, avoid, seed, o = {}) => { const biome = BI.biome('nightfield'); const veg = {...biome.vegetation, trees: ['conifer'], treeDensity: o.density ?? .55, bushes: o.bushes ?? .5, grass: o.grass ?? 1.6, flowers: 0, rocks: o.rocks ?? .35, grassColor: '#2c3a22'};
     const v = V.vegetation({height: groundY, veg, area, seed, avoid, focus, nearR: o.nearR ?? 34, shadowR: 30, waterY: -50, maxSlope: .7, cell: 60, grassCard: [1.8, .8]}); scene.add(v.group); movers.push(v); return v; };
