@@ -219,6 +219,7 @@ export function itemsFor(r, t, S, I0, P, geo, anchors) {
   const ins = I0?.kind === 'anchor' && I0.obj ? {key: 'INS', kind: 'obj', name: I0.obj, near: I0.p, r: I0.objR} : null, sub = S?.kind === 'anchor' && S.obj ? {key: 'SUB', kind: 'obj', name: S.obj, near: S.p, r: S.objR} : null;
   if (ins) items.push(ins); if (sub && (!ins || sub.near !== ins.near)) items.push(sub);
   const faceIns = t.startsWith('E') && I0?.kind === 'face' && I0.actor !== 'DEER' ? {key: 'FACE:' + I0.actor, kind: 'face', name: I0.actor} : !t.startsWith('E') && S?.kind === 'face' && S.actor !== 'DEER' ? {key: 'FACE:' + S.actor, kind: 'face', name: S.actor} : null; if (faceIns) items.push(faceIns);   // a face subject (row 22) is judged on the face in every candidate
+  for (const nm of r.faceLums ?? []) if (geo[nm]?.visible && !items.some(x => x.key === 'FACE:' + nm)) items.push({key: 'FACE:' + nm, kind: 'face', name: nm});
   const eyesIt = S?.kind === 'eyes' ? {key: 'EYES:' + S.actor, kind: 'eyesOf', name: S.actor} : null; if (eyesIt) items.push(eyesIt);   // a people insert is judged on the FACE (hair / heads in front occlude it)
   const deer = geo.DEER?.visible; if (deer) items.push({key: 'SKULL', kind: 'mat', name: 'DEER', mat: 'hero3:creature6-skull'});
   const kidHead = t === 'G' && P.kid ? {key: 'HEAD:' + P.kid, kind: 'head', name: P.kid} : null; if (kidHead) items.push(kidHead);
@@ -259,6 +260,8 @@ export function judge(r, t, mm, S, I0, P, base, allowBack) {
     let k2 = 0; for (let i = 0; i < n; i++) if (near[i] && (luma[i] >= .45 || eyeMask[i])) k2++;
     eyeA = k2 / n / 2;
   }
+  if (r.faceLums) { R.m.faceLum = {}; for (const nm of r.faceLums) { const fm = mm.scene['FACE:' + nm] ? sceneOf('FACE:' + nm) : null; let c = 0, a = 0; if (fm) for (let i = 0; i < n; i++) if (fm[i]) { c++; a += luma[i]; }
+      if (c > 8) { R.m.faceLum[nm] = +(a / c).toFixed(3); if (r.faceLumMin && a / c < r.faceLumMin) R.fails.push(`FACE ${nm} lum ${(a / c).toFixed(2)} (≥ ${r.faceLumMin})`); } } }
   if (r.eyesMin && S?.kind === 'eyes' && !t.startsWith('E') && eyeA < r.eyesMin) R.fails.push(`EYES ${(eyeA * 100).toFixed(1)} % each (≥ ${r.eyesMin * 100})`);
   if (r.eyesMin) R.m.eyeEach = +eyeA.toFixed(4);
   R.ok = !R.fails.length; if (t.startsWith('E') && I0?.kind === 'anchor' && !I0.obj) R.m.R4 = 'n/a (light effect)';

@@ -352,8 +352,8 @@ const dawnShot = x => x.hookLight;
 // world.js `held` (story-local data): props parented to an actor part inside a window [t0, t1]; chew = cheek pulse (Hz)
 const HELD = [
   ...['left', 'right'].map(side => ({id: `kevin_stick_${side}`, actor: 'kevin', part: side + 'Shoulder', prop: 'marshmallowStick', p: {state: 'toasted', len: 1.7}, pos: [0, -1.55, 1.55], rot: [0, 0, 90], scale: 1.6, win: [[S0(30), S0(31)]]})),
-  {id: 'kevin_cheeks', actor: 'kevin', part: 'head', prop: 'cheekPuff', p: {color: '#e0a77a'}, pos: [0, -.05, .35], rot: [0, 0, 0], scale: 1, win: [[S0(30), S0(31)]], chew: 3.2},
-  ...['hero', 'e0', 'e1', 'e2'].map(n => ({id: `log_${n}`, actor: n, part: 'torso', prop: 'log', p: {len: 2.3, r: .34}, pos: [0, .75, 1.6], rot: [0, 0, 0], scale: 1, win: [[S0(35), S0(37)]]}))];
+  {id: 'kevin_cheeks', actor: 'kevin', part: 'head', prop: 'cheekPuff', p: {color: '#e0a77a'}, pos: [0, -.12, .42], rot: [0, 0, 0], scale: 1, win: [[S0(30), S0(31)]], chew: 3.2},
+  ...['hero', 'e0', 'e1', 'e2'].map(n => ({id: `log_${n}`, actor: n, part: 'torso', prop: 'log', p: {len: 2.3, r: .34}, pos: [0, .2, 1.5], rot: [0, 0, 0], scale: 1, win: [[S0(35), S0(37)]]}))];
 // rain rows 18–20 (LIGHT): v3 wet sheen (spec.rain level) + thin sparse streaks (weather layer) + a few splash sparkles at the camp fire
 const RAIN0 = S0(18), RAIN1 = S0(21), RAIN_FX = [{type: 'weather', kind: 'rain', at: RAIN0, dur: r3(RAIN1 - RAIN0), density: .4, opacity: .4},
   ...Array.from({length: Math.floor((RAIN1 - RAIN0) / .8)}, (_, i) => ({type: 'particles', preset: 'splash', origin: [i % 2 ? .5 : -.4, .3, i % 3 ? -.3 : .4], at: r3(RAIN0 + .3 + i * .8), dur: .6, count: 5}))];

@@ -314,7 +314,7 @@ export function build(scene, {P, B, A, M, PR, TR, BI, V, W, look, spec}) {
   if (FW.length) movers.push({update(t) { fwT = t; fwUpdate(t); }});
   // HELD props (story-local data, spec.held [{id, actor, part, prop, p, pos, rot, scale, win, chew}]): a world builder (PROPS or cheekPuff) parented to one part of a cast
   // actor (shoulder pivot, torso, head) and shown inside its windows; chew = cheek scale pulse in Hz. Parenting means the prop rides the posed limb with no ordering issue.
-  const cheekPuff = ({color = '#e0a77a'} = {}) => { const g = new T.Group(), m = new T.MeshStandardMaterial({color, roughness: .8}); for (const x of [-1, 1]) { const c = new T.Mesh(new T.SphereGeometry(.26, 12, 10), m); c.position.set(x * .46, 0, 0); c.name = 'cheek'; g.add(c); } g.name = 'cheekPuff'; return {group: g}; };
+  const cheekPuff = ({color = '#e0a77a'} = {}) => { const g = new T.Group(), m = new T.MeshStandardMaterial({color, roughness: .8}); for (const x of [-1, 1]) { const c = new T.Mesh(new T.SphereGeometry(.34, 14, 12), m); c.position.set(x * .5, 0, 0); c.name = 'cheek'; g.add(c); } g.name = 'cheekPuff'; return {group: g}; };
   const HELD = (spec?.held ?? []).map(h => ({h, obj: null, tried: false}));
   if (HELD.length) movers.push({update(t) { for (const x of HELD) { const {h} = x;
     if (!x.obj && !x.tried) { const root = window.__episode?.castRoots?.()[h.actor], part = root?.getObjectByName(h.part); if (!part) continue; x.tried = true;
