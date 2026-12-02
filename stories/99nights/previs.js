@@ -228,6 +228,7 @@ const stopsOf = n => absStops.filter(x => +x.row === n).map(st => { const ri = r
   else if (o.type === 'crash') { o.subject = 'DEER'; }
   else if (o.type === 'follow') { o.subject = subj ?? o.subject; }
   else if (o.type !== 'establish') { o.subject = subj ?? o.subject; if (o.subject === 'DEER') o.subject = (ri.la?.[0]) ?? 'hero'; }
+  if (o.tpl === 'two') o.tpl = 'ms';   // 'two' needs a second HUMAN actor in ctx.names (the Deer is a creature): with only the Deer behind there are zero candidates → null pose (rows 22, 40, 42)
   return o; });
 const visAt = (name, t) => { const v = cast[name]?.visible ?? []; let r = false; for (const [t0, b] of v) if (t0 <= t + 1e-6) r = b; return r; };
 const fixSubj = st => { if (st.type === 'establish' || /^anchor:/.test(st.subject ?? '') || st.tpl === 'insert' || !st.subject || visAt(st.subject, st.abs + .05)) return st; const alt = ['hero', 'lulu', 'kevin', 'mia', 'e0', 'e1', 'e2', 'e3', 'e4', 'e5', 'DEER'].find(n => visAt(n, st.abs + .05));

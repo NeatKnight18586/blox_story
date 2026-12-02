@@ -4876,7 +4876,7 @@
       "word": "We'd",
       "row": "40",
       "subject": "hero",
-      "tpl": "two"
+      "tpl": "ms"
      },
      {
       "type": "frame",
@@ -4892,7 +4892,7 @@
       "word": "Let",
       "row": "42",
       "subject": "hero",
-      "tpl": "two"
+      "tpl": "ms"
      }
     ]
    },
