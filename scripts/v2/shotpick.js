@@ -110,8 +110,16 @@ export function candidates(row, geo, anchors, eyesK) {
           if (kidA > 100 || deerA > 100) continue; const sc = Math.max(kidA, deerA) - 30 * Math.min(.5, sep);
           if (!best || sc < best.sc) best = {sc, P: {...P, label: `reaction ${K.name}`, kid: K.name}}; } } }
     if (best) out.G = best.P; }
-  return custom(clampAll(out, row), row, geo, anchors, eyesK);
+  return cranes(custom(clampAll(out, row), row, geo, anchors, eyesK), row);
 }
+// row.cranes [{label, from, via?, to}] (E2 hook): K<n> = the crane's END frame (the candidate), K<n>s0…s3 = its path sampled at 0 / 25 / 50 / 75 % (start → via → end, piecewise);
+// the crane survives only if every sample passes R1 / R2 (director: every sampled frame of the hook)
+export const CRANE_S = [0, .25, .5, .75];
+const lerpP = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u);
+export function cranePose(C, u) { const pts = [C.from, ...(C.via ? [C.via] : []), C.to], segs = pts.length - 1, x = Math.min(segs - 1e-9, u * segs), k = Math.floor(x), f = x - k, e = f * f * (3 - 2 * f), A = pts[k], B = pts[k + 1];
+  return pose(lerpP(A.position, B.position, e), lerpP(A.target, B.target, e), (A.lens ?? 24) + ((B.lens ?? 24) - (A.lens ?? 24)) * e); }
+function cranes(out, row) { (row.cranes ?? []).forEach((C, k) => { out['K' + (k + 1)] = {...cranePose(C, 1), label: C.label, crane: k + 1}; CRANE_S.forEach((u, j) => { out[`K${k + 1}s${j}`] = {...cranePose(C, u), sample: k + 1}; }); }); return out; }
+const keysOf = r => [...KEYS, ...(r.cranes ?? []).flatMap((_, k) => [`K${k + 1}`, ...CRANE_S.map((_, j) => `K${k + 1}s${j}`)])];
 // row.custom {type: pose}: an authored candidate (crane, rhyme, reveal). A pose may be absolute {position, target, lens} or aimed {aimOf: actor, at: 'feet' | 'eyes', d, h ('eyes' = eye level), rot°, lens}
 function custom(out, row, geo = {}, anchors = {}, eyesK = {}) { for (const [k, P] of Object.entries(row.custom ?? {})) { let q = P;
     if (P.aimOf) { const A = subjectOf(P.aimOf, geo, anchors, eyesK); if (!A) continue; const aim = P.at === 'feet' ? [A.foot[0], A.foot[1] + A.h * .045, A.foot[2]] : A.eyes, c = add([A.foot[0], 0, A.foot[2]], scl(rotY(A.face, P.rot ?? 0), P.d));
@@ -159,8 +167,9 @@ function specWith(base, rows, posesOf) {   // one static shot per candidate fram
   const shots = []; let f = 0; const SZ = {A: 'wide', E: 'insert', E1: 'insert', E2: 'insert', E3: 'insert', E4: 'insert', E5: 'insert', E6: 'insert', E7: 'insert'};
   for (const r of rows) { if (r.f0 !== f) throw Error(`row ${r.row}: frames not contiguous (${r.f0} ≠ ${f})`); const P = posesOf(r), o = {hookLight: r.hookLight, look: r.look}, first = P.A ?? Object.values(P)[0];
     if (r.frame > r.f0) shots.push(shotOf(`p${r.row}_pre`, r.frame - r.f0, first, o));
-    KEYS.forEach(t => shots.push(shotOf(`p${r.row}${t}`, 1, P[t] ?? first, {...o, size: SZ[t] ?? 'medium', ...(P[t]?.look ? {look: P[t].look} : {})})));
-    if (r.f1 > r.frame + KEYS.length) shots.push(shotOf(`p${r.row}_post`, r.f1 - r.frame - KEYS.length, first, o)); f = r.f1; }
+    const K = keysOf(r); if (r.frame + K.length > r.f1) throw Error(`row ${r.row}: ${K.length} candidates do not fit (${r.f1 - r.frame} frames)`);
+    K.forEach(t => shots.push(shotOf(`p${r.row}${t}`, 1, P[t] ?? first, {...o, size: SZ[t] ?? 'medium', ...(P[t]?.look ? {look: P[t].look} : {})})));
+    if (r.f1 > r.frame + K.length) shots.push(shotOf(`p${r.row}_post`, r.f1 - r.frame - K.length, first, o)); f = r.f1; }
   const {shots: _s, ...rest} = base; return {...rest, fx3: [...rowLights(rows), ...(base.fx3 ?? [])], shots, note: 'SHOT PICKER candidate spec (scripts/v2/shotpick.js): static single-frame candidates, not an episode'}; }
 export async function openSpec(browser, server, file) {
   const page = await browser.newPage(), errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { const t = m.text(); if (/^99nights CC0/.test(t)) console.log(t); });   // the world reports its CC0 maps (farm)
@@ -257,20 +266,22 @@ async function main() {
     for (const vlook of [...new Set(rows.map(r => r.look4 ?? null))]) { const vrows = rows.filter(r => (r.look4 ?? null) === vlook && (!only || only.has(r.row))); if (!vrows.length) continue;
     const sp1 = `${OUT}/spec-cands${vlook ? '-' + vlook : ''}.json`; writeFileSync(sp1, JSON.stringify({...specWith(base, rows, r => poses[r.row]), ...(vlook ? {look4: vlook, hookLook: vlook} : {})})); const page = await openSpec(browser, server, sp1);
     for (const r of vrows) { res[r.row] = {}; const I0 = subjectOf(r.insert, geo[r.row], cfg.anchors, cfg.eyesK), S0 = subjectOf(r.subject, geo[r.row], cfg.anchors, cfg.eyesK) ?? I0;
-      for (const [k, t] of KEYS.entries()) { const P = poses[r.row][t]; if (!P) continue; const S = t.startsWith('E') && I0 ? I0 : S0, {items, aloneKeys} = itemsFor(r, t, S0, I0, P, geo[r.row], cfg.anchors);
+      for (const [k, t] of keysOf(r).entries()) { const P = poses[r.row][t]; if (!P) continue; const S = t.startsWith('E') && I0 ? I0 : S0, {items, aloneKeys} = itemsFor(r, t, S0, I0, P, geo[r.row], cfg.anchors);
         const mm = await page.evaluate(MEASURE, [r.frame + k, W, H, MW, MH, items, aloneKeys, true]);
         writeFileSync(`${OUT}/cands/r${String(r.row).padStart(2, '0')}-${t}.png`, Buffer.from(mm.png.split(',')[1], 'base64'));
         const {R, m} = judge(r, t, mm, S0, I0, P, base, allowBack.has(r.row)), sc = scoreOf(m, t[0]);
         res[r.row][t] = {...sc, score: R.ok ? sc.score : 0, rejected: R.fails, warnings: R.warns, rm: R.m, m: Object.fromEntries(Object.entries(m).map(([a, b]) => [a, typeof b === 'number' ? +b.toFixed(3) : b])), pose: P};
         console.log(`row ${r.row} ${t} ${R.ok ? 'OK ' + R.warns.join('; ') : 'REJECT ' + R.fails.join('; ')}`); }
+      for (const C of Object.keys(res[r.row]).filter(t => /^K\d+$/.test(t))) { const bad = CRANE_S.map((_, j) => [j, res[r.row][`${C}s${j}`]]).filter(([, x]) => x?.rejected?.some(f => /^R[12]/.test(f)));
+        if (bad.length) res[r.row][C].rejected = [...res[r.row][C].rejected, ...bad.map(([j, x]) => `crane ${CRANE_S[j] * 100} %: ${x.rejected.filter(f => /^R[12]/.test(f)).join(', ')}`)]; }
       // E = the best insert variant: survivors first, then the score
       const ev = ['E', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7'].filter(t => res[r.row][t]).sort((a, b) => (res[r.row][b].rejected.length ? 0 : 1) - (res[r.row][a].rejected.length ? 0 : 1) || res[r.row][b].score - res[r.row][a].score)[0];
       if (ev && ev !== 'E') { res[r.row].E = {...res[r.row][ev], variant: ev}; try { writeFileSync(`${OUT}/cands/r${String(r.row).padStart(2, '0')}-E.png`, readFileSync(`${OUT}/cands/r${String(r.row).padStart(2, '0')}-${ev}.png`)); } catch {} } }
     await page.close(); } writeFileSync(`${OUT}/scores.json`, JSON.stringify(res, null, 1)); }
     const res = JSON.parse(readFileSync(`${OUT}/scores.json`, 'utf8')), SHOW = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
     // director 2026-12-02: NO pre-pick. Every SURVIVING candidate (A–G and every insert variant E1–E7) per row, with its warnings, for a pick by eye.
-    { const cand = {}, ALL = KEYS.filter(k => k !== 'E'), rjc = {};
-      for (const r of rows.filter(x => res[x.row])) { const L = ALL.filter(t => res[r.row][t] && !res[r.row][t].rejected?.length).map(t => ({key: t, label: res[r.row][t].pose?.label ?? null, warnings: res[r.row][t].warnings ?? [], pose: res[r.row][t].pose}));
+    { const cand = {}, rjc = {};
+      for (const r of rows.filter(x => res[x.row])) { const ALL = keysOf(r).filter(k => k !== 'E' && !/s\d$/.test(k)), L = ALL.filter(t => res[r.row][t] && !res[r.row][t].rejected?.length).map(t => ({key: t, label: res[r.row][t].pose?.label ?? null, warnings: res[r.row][t].warnings ?? [], pose: res[r.row][t].pose}));
         cand[r.row] = {survivors: L, rejected: ALL.filter(t => res[r.row][t]?.rejected?.length).map(t => `${t}: ${res[r.row][t].rejected.join('; ')}`)};
         for (const t of ALL) for (const f of res[r.row][t]?.rejected ?? []) { const k = f.split(' ')[0]; rjc[k] = (rjc[k] ?? 0) + 1; } }
       mkdirSync(REV, {recursive: true}); writeFileSync(`${REV}/candidates.json`, JSON.stringify({note: 'SHOT PICKER survivors (scripts/v2/shotpick.js, director pass): HARD rejects R1 back, R2 occlusion (every actor incl. hair occludes; people inserts judged on the face), R4 insert read (+ whole board), DEER ≤ 60 % of the frame height, SKULL dark and ≤ 10 %, G kid head whole, FLARE; WARNINGS R3 blob, subject luminance < 0.40. No pre-pick: the director picks by eye from picks-N.png.', cc0: cfg.cc0 ?? null, rejects: rjc, rows: cand}, null, 1) + '\n');

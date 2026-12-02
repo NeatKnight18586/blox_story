@@ -52,7 +52,13 @@ const CRANE0 = {position: [35, 42, 75], target: [0, 3, 0], lens: 24, label: 'cra
 // E6: row 21 = hooves in the fog → slow tilt up to the red eyes against the pale horizon band (same camera, tilt + lens); row 37 = eyes ECU in darkness (per-shot look v3RobloxEyes)
 const REVEAL0 = {aimOf: 'DEER', at: 'feet', d: 20, h: 4, rot: 15, lens: 85, look: 'v3RobloxReveal', label: 'hooves rim-lit (tilt start)'}, REVEAL1 = {aimOf: 'DEER', at: 'eyes', d: 20, h: 4, rot: 15, lens: 50, look: 'v3RobloxReveal', label: 'eyes (tilt end)'};   // both in darkness: a silhouette against the pale band, eyes glowing
 const EYES = {aimOf: 'face:DEER', at: 'eyes', d: 6, h: 'eyes', rot: 55, lens: 60,   /* from the side away from the bonfire: never through the flames */ look: 'v3RobloxEyes', label: 'eyes ECU, dark'};
-const AUTHORED = (n, f0) => ({1: {custom: {A: CRANE0, B: CRANE1, C: TOPDOWN}, force: 'C', stops: [['A', .15], ['C', 3.55]]}, 40: {custom: {F: TOPDOWN}, force: 'F'},
+// E2 hook (director pass 2): THREE authored cranes, high over the forest → down into the camp → ending on the OPEN half-circle (previs.js E11 blocking:
+// open side east) with the fire in front, the kids' faces lit and visible, tents behind; every sampled path frame must pass R1 / R2 (shotpick `cranes`)
+const CRANES = [
+  {label: 'crane E', from: {position: [58, 44, 22], target: [0, 3, 0], lens: 24}, via: {position: [30, 24, 9], target: [-1, 2.5, 0], lens: 24}, to: {position: [12, 4.2, .6], target: [-2.5, 2.6, 0], lens: 24}},
+  {label: 'crane SE', from: {position: [46, 40, -46], target: [0, 3, 0], lens: 24}, via: {position: [24, 22, -20], target: [-1, 2.5, 0], lens: 24}, to: {position: [11, 3.6, -3.8], target: [-2.5, 2.8, .8], lens: 24}},
+  {label: 'crane NE high', from: {position: [44, 46, 48], target: [0, 3, 0], lens: 22}, via: {position: [24, 26, 22], target: [-1, 2.5, 0], lens: 22}, to: {position: [10.5, 5.6, 3.6], target: [-2.5, 2.4, -.8], lens: 22}}];
+const AUTHORED = (n, f0) => ({1: {cranes: CRANES}, 40: {custom: {F: TOPDOWN}, force: 'F'},
   21: {custom: {A: REVEAL0, B: REVEAL1}, force: 'B', stops: [['A', r3(f0 / F + .15)], ['B', null]]}, 37: {custom: {E: EYES}, force: 'E'},
   38: {force: 'B'}})[n] ?? (FORCE_E.includes(n) ? {force: 'E'} : {});
 // R4 (insert read): the world object behind each insert anchor (picker masks it), and the small practical lights that make the failing inserts read (owner: rows 12, 13, 14b, 33, 41)
@@ -69,8 +75,9 @@ const preferOf = cam => { const c = cam.toLowerCase(), out = [];
   return out.slice(0, 2); };
 const frames = LOCK.map((r, i) => [Math.round(r.start * F), i + 1 < LOCK.length ? Math.round(LOCK[i + 1].start * F) : Math.round(END * F)]);
 const dawn = new Set(see.filter(s => s.set === 'camp-dawn').map(s => s.row)), cave = new Set(see.filter(s => /^cave/.test(s.set)).map(s => s.row));
+// each row's judged frame leaves room for every candidate frame (shotpick KEYS + crane samples)
 const rows = LOCK.map((L, i) => { const n = L.n, r = R[n], ss = see.filter(s => s.row === n), pick = ss.find(s => FRAME_TAG[n] ? s.tag === FRAME_TAG[n] : s.actors?.length) ?? ss.at(-1), [f0, f1] = frames[i];
-  const frame = Math.max(f0, Math.min(f1 - 7, pick.frame)), act = r.act && r.act !== 'DEER' && r.act !== 'heroAhead' ? ACT[r.act] : null;
+  const frame = Math.max(f0, Math.min(f1 - 1 - (14 + (AUTHORED(n, f0).cranes?.length ?? 0) * 5), pick.frame)), act = r.act && r.act !== 'DEER' && r.act !== 'heroAhead' ? ACT[r.act] : null;
   return {row: n, frame, f0, f1, t: r3(frame / F), vo: L.line, must: L['must see'], place: r.pl, ...PL[r.pl], subject: r.s, insert: r.ins.includes(':') ? r.ins : 'anchor:' + r.ins, group: r.grp ?? null, prefer: preferOf(L['camera (flight / stop)'] ?? ''), action: act ?? r.act ?? null,
     ...(dawn.has(n) ? {hookLight: true, look4: 'v3RobloxDawn'} : {}), ...(cave.has(n) ? {look: 'v3RobloxCave'} : {}), set: pick.set, ...au(n, f0, frame), ...(LIGHTS[n] ? {lights: LIGHTS[n]} : {})}; });
 function au(n, f0, frame) { const a = AUTHORED(n, f0); if (a.stops) a.stops = a.stops.map(([t, at]) => [t, at ?? r3(frame / F)]); return a; }

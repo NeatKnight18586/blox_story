@@ -16,7 +16,10 @@ export function backAngle(yawDeg, subj, cam) { const f = [Math.sin(yawDeg * D2R)
   return Math.acos(Math.max(-1, Math.min(1, (f[0] * v[0] + f[1] * v[1]) / l))) / D2R; }
 export const judgeR1 = (angle, {allowBack = false, ots = false, targetOnScreen = false} = {}) => allowBack || (ots && targetOnScreen) || angle <= REJECT.backDeg;
 // R2
-export function visibleShare(alone, scene) { let a = 0, b = 0; for (let i = 0; i < alone.length; i++) if (alone[i]) { a++; if (scene[i]) b++; } return a ? b / a : 0; }
+export function visibleShare(alone, scene, w = 0) {   // over the alone mask's INTERIOR pixels when it has ≥ 20 (anti-aliased edges never match an exact ID colour)
+  const inner = i => w && alone[i - 1] && alone[i + 1] && alone[i - w] && alone[i + w]; let a = 0, b = 0, ai = 0, bi = 0;
+  for (let i = 0; i < alone.length; i++) if (alone[i]) { a++; if (scene[i]) b++; if (w && i > w && i < alone.length - w && inner(i)) { ai++; if (scene[i]) bi++; } }
+  return ai >= 20 ? bi / ai : a ? b / a : 0; }
 export const judgeR2 = v => v >= REJECT.visible;
 // R3: local std over a (2r+1)² window (r scaled so the window is ~7 px at 270 wide), flat ∧ not sky, largest 4-connected component share
 export function deadBlob(luma, sky, w, h) {
@@ -44,15 +47,16 @@ export const judgeR4 = m => m.area >= REJECT.insertArea && m.lum >= REJECT.inser
 // all rules for one measured frame → {ok, fails: ['R1 …', …], m}
 export function rejects(x) { const fails = [], m = {};
   for (const b of x.backs ?? []) { m['R1:' + b.name] = +b.angle.toFixed(1); if (!judgeR1(b.angle, b)) fails.push(`R1 back ${b.name} ${b.angle.toFixed(0)}°`); }
-  for (const o of x.occl ?? []) { const v = visibleShare(o.alone, o.scene); m['R2:' + o.name] = +v.toFixed(3); if (o.alone.some(Boolean) && !judgeR2(v)) fails.push(`R2 ${o.name} ${(v * 100).toFixed(0)} % visible`); }
+  for (const o of x.occl ?? []) { const v = visibleShare(o.alone, o.scene, x.w); m['R2:' + o.name] = +v.toFixed(3); if (o.alone.some(Boolean) && !judgeR2(v)) fails.push(`R2 ${o.name} ${(v * 100).toFixed(0)} % visible`); }
   const B = x.blob ?? (x.luma && x.sky ? {luma: x.luma, sky: x.sky, w: x.w, h: x.h} : null);   // R3 on the full frame when given
   const warns = []; if (B) { const b = deadBlob(B.luma, B.sky, B.w, B.h); m.R3 = +b.toFixed(3); if (!judgeR3(b)) warns.push(`R3 blob ${(b * 100).toFixed(0)} %`); }
   if (x.insert) { const q = insertRead(x.insert, x.luma, x.w, x.h); Object.assign(m, {R4area: +q.area.toFixed(3), R4lum: +q.lum.toFixed(3), R4ring: +q.contrast.toFixed(3)}); if (!judgeR4(q)) fails.push(`R4 insert area ${(q.area * 100).toFixed(0)} % lum ${q.lum.toFixed(2)} ring Δ ${q.contrast.toFixed(2)}`); }
   if (x.subjectLum != null && x.subjectLum >= 0 && x.subjectLum < REJECT.subjectLum) warns.push(`lum ${x.subjectLum.toFixed(2)}`);
   if (x.whole && x.insertAlone) { const t = edgesTouched(x.insertAlone, x.w, x.h).filter(e => !(x.whole === 'bottom-ok' && e === 'bottom')); if (t.length) fails.push(`R4 insert not whole (cut at the ${t.join(' + ')})`); }   // 'bottom-ok': a prop on posts (the board) may lose its posts
-  if (x.deer) { const e = extent(x.deer, x.w, x.h); m.deerH = +e.hShare.toFixed(3); if (e.n && e.hShare > REJECT.deerH) fails.push(`DEER ${(e.hShare * 100).toFixed(0)} % of frame height (≤ 60)`); }
+  let skullLit = false; if (x.skull && x.luma) { let n = 0, s = 0; for (let i = 0; i < x.skull.length; i++) if (x.skull[i]) { n++; s += x.luma[i]; } skullLit = n > 4 && s / n > REJECT.skullLum; }
+  if (x.deer) { const e = extent(x.deer, x.w, x.h); m.deerH = +e.hShare.toFixed(3); if (e.n && e.hShare > REJECT.deerH && skullLit) fails.push(`DEER ${(e.hShare * 100).toFixed(0)} % of frame height with the skull lit (≤ 60)`); }   // director: > 60 % allowed when the skull is unlit (eyes-in-darkness close-ups)
   if (x.skull && x.luma) { let n = 0, s = 0; for (let i = 0; i < x.skull.length; i++) if (x.skull[i]) { n++; s += x.luma[i]; } const a = n / (x.w * x.h), l = n ? s / n : 0; m.skullArea = +a.toFixed(3); m.skullLum = +l.toFixed(3);
-    if (n > 4 && l > REJECT.skullLum) fails.push(`SKULL lit (lum ${l.toFixed(2)})`); if (a > REJECT.skullArea) fails.push(`SKULL fills ${(a * 100).toFixed(0)} %`); }
+    if (n > 4 && l > REJECT.skullLum) fails.push(`SKULL lit (lum ${l.toFixed(2)})`); if (a > REJECT.skullArea && l > REJECT.skullLum) fails.push(`SKULL fills ${(a * 100).toFixed(0)} % lit`); }   // a dark skull may fill (close-ups); never lit
   if (x.kidHead) { const e = extent(x.kidHead, x.w, x.h); if (!e.n || e.y0 <= 0 || e.x0 <= 0 || e.x1 >= x.w - 1 || e.y1 >= x.h - 1) fails.push('G kid head not whole'); }
   if (x.luma) { let b = 0; for (const v of x.luma) if (v >= REJECT.flareLum) b++; m.blown = +(b / x.luma.length).toFixed(3); if (b / x.luma.length > REJECT.flare) fails.push(`FLARE ${(b / x.luma.length * 100).toFixed(0)} % blown`); }
   return {ok: !fails.length, fails, warns, m}; }

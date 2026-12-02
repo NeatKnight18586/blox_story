@@ -170,6 +170,34 @@ shot(39, orb(EDGE, EDGE_YAW + 70, 8.5, .55, 1.0, 40), {to: orb(EDGE, EDGE_YAW + 
   shot(41, look([sp[0] - 2.5, 2.3, sp[2] - 9.5], [sp[0] + 1.5, 5.0, sp[2] + 2.5], 28), {to: look([sp[0] - 1.5, 2.3, sp[2] - 9.0], [sp[0] + 1.5, 5.4, sp[2] + 2.5], 28), size: 'medium', unlit: true, key: true, sub: 'DEER', la: ['hero', 'kevin']});
   shot(42, look([sp[0] - 6.5, 2.4, sp[2] - 8.0], [dp[0] + .2, 9.0, dp[2]], 28), {size: 'close', unlit: true, key: true, sub: 'DEER', la: ['hero']}); }
 
+// ---- E11 BLOCKING (director 2026-12-02, PRODUCTION E11): stage FOR the camera before any camera is searched ----
+// Groups stand in an OPEN HALF-CIRCLE (arc ±95° round the far side of the fire), the open side toward the main camera side, ≥ 1.5 studs between kids
+// (centre spacing ≥ 3.6 studs), bodies cheated ~30° toward the open side; the row's subjects stand DOWNSTAGE (front of the open side, beside the fire).
+// Camp: open side east (+x) — the Deer always comes from the west (EDGE (-12.5, 0), rows 21–23), behind the kids. Cave: open side toward the mouth (+z).
+const halfCircle = ({c, open, names, front = [], r = null}) => { const back = open + 180, n = names.filter(x => !front.includes(x)).length, rr = r ?? Math.max(5, 3.7 * Math.max(1, n - 1) / (190 * D2R)), out = {};
+  const cheat = [c[0] + Math.sin(open * D2R) * rr * .5, 0, c[2] + Math.cos(open * D2R) * rr * .5];
+  names.filter(x => !front.includes(x)).forEach((nm, k) => { const a = (back - 95 + (n > 1 ? 190 * k / (n - 1) : 95)) * D2R, pos = P(c[0] + Math.sin(a) * rr, c[2] + Math.cos(a) * rr); out[nm] = {pos, yaw: yawTo(pos, cheat)}; });
+  front.forEach((nm, k) => { const off = front.length === 1 ? 50 : -50 + 100 * k / (front.length - 1), a = (open + off) * D2R, d = Math.max(rr * .55, front.length > 1 ? 1.85 / Math.sin(100 / (front.length - 1) / 2 * D2R) : 0),   /* ±50°: the fire stays visible between the downstage subjects */ pos = P(c[0] + Math.sin(a) * d, c[2] + Math.cos(a) * d);
+    out[nm] = {pos, yaw: r3(open + off * .4)}; });   // downstage: facing the open side, turned a little back toward the group
+  return out; };
+const reblock = (n0, n1, lay) => { for (const [nm, L] of Object.entries(lay)) { const c = CH[nm]; if (!c) continue; const apps = [];
+    for (const a of c.apps) { if (a.n1 < n0 || a.n0 > n1 || a.travel) { apps.push(a); continue; }
+      if (a.n0 < n0) apps.push({...a, n1: n0 - 1}); apps.push({...a, n0: Math.max(a.n0, n0), n1: Math.min(a.n1, n1), pos: L.pos, yaw: L.yaw, until: a.n1 <= n1 ? a.until : undefined}); if (a.n1 > n1) apps.push({...a, n0: n1 + 1}); }
+    c.apps = apps; } };
+{ const camp = {c: [CX, 0, CZ], open: 90}, ring = [...EX.map((_, i) => 'e' + i)];
+  reblock(1, 2, halfCircle({...camp, names: [...ring, 'hero', 'lulu'], front: ['hero', 'lulu']}));
+  reblock(5, 5, halfCircle({...camp, names: [...ring, 'hero', 'lulu', 'kevin'], front: ['e0', 'hero', 'lulu']}));   // the whisperers + the chomp mime (e0) + Lulu clinging to the hero
+  reblock(6, 6, halfCircle({...camp, names: [...ring, 'hero', 'lulu', 'kevin'], front: ['kevin']}));
+  reblock(7, 8, halfCircle({...camp, names: ['hero', 'kevin'], front: ['hero']}));
+  reblock(18, 19, halfCircle({...camp, names: ['hero'], front: ['hero']}));
+  reblock(20, 20, halfCircle({...camp, names: ['hero', 'lulu'], front: ['lulu']}));
+  const cave = {c: [VX, 0, VZ], open: 0, r: 10.5}, kids = [...EX.map((_, i) => 'e' + i), 'mia', 'kevin', 'hero'];
+  reblock(28, 28, halfCircle({...cave, names: kids, front: ['mia']}));
+  reblock(29, 29, halfCircle({...cave, names: [...kids, 'lulu'], front: ['lulu']}));
+  reblock(30, 31, halfCircle({...cave, names: [...kids, 'lulu'], front: ['kevin']}));
+  reblock(35, 36, halfCircle({...cave, names: ['hero', 'e0', 'e1', 'e2'], front: ['hero']}));
+  for (const a of CH.DEER.apps) if (a.n0 === 31 && a.n1 === 31) a.pos = P(VX + 3, VZ - 15);   // row 31: the Deer sits BEHIND the half-circle
+}
 // ---- assemble ----
 // shots → timeline (board rows start with a 0.45 s insert of the tally board; every spec carries ALL shots, one per row)
 const frameOf = t => Math.round(t * F); let f = 0; const sh = [], see = [], tgtOf = c => c.target, dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
