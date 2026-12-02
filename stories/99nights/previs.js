@@ -237,7 +237,7 @@ const rowsAbs = []; for (const n of ROWS.map(r => r.n)) for (const st of stopsOf
 const extra = (n, t, o) => rowsAbs.push({n, abs: t, type: 'frame', tpl: 'ms', word: '', row: String(n), ...o});
 { const r34 = rowsAbs.find(x => x.n === 34), r36 = rowsAbs.find(x => x.n === 36); extra(34, CUT_AT[34] + .02, {subject: 'hero', side: -1}); extra(36, CUT_AT[36] + .02, {tpl: 'wide', subject: 'hero', side: -1}); void r34; void r36; }
 // owner-approved world anchors (world.js `anchors`, flight `anchor:<name>`): the closing frame an establish solves from, the tally board, the axe, the hoofprints
-const BOARD_ROWS = [10, 13, 15, 18, 38];
+const BOARD_ROWS = [10, 13, 15, 38];   // row 18 (1.6 s) cannot hold a board insert + the rain push (each stop >= 1.2 s): reported
 for (const n of BOARD_ROWS) { for (const x of rowsAbs) if (x.n === n && x.abs < S0(n) + 1.2) x.abs = r3(S0(n) + 1.2); if (n === 38) { const e = rowsAbs.findIndex(x => x.n === 38 && x.type === 'establish'); if (e >= 0) rowsAbs.splice(e, 1); }
   extra(n, r3(S0(n) + .02), {type: 'frame', tpl: 'insert', subject: A('board')}); }
 extra(38, r3(S0(38) + 1.4), {subject: 'hero', tpl: 'ms'});
@@ -254,15 +254,15 @@ const aShots = groups.map((g, i) => { const start = i === 0 ? 0 : (g.stops[0].n 
 aShots.forEach((x, i) => { x.end = x.end ?? aShots[i + 1].start; });
 const allRows = x => [...new Set(x.g.stops.map(s => s.n))];
 // no dead stretch (plancheck6): a new camera arrival at least every 1.0 s before 12 s and every 1.4 s after (emotion / awe rows may hold 3 s): filler stops re-frame the previous subject from the other side / lens
-for (const x of aShots) { const out = [], st = x.g.stops; const gap = t => t < 12 ? .95 : 1.4;
+for (const x of aShots) { const out = [], st = x.g.stops; const gap = t => t < 12 ? .85 : 1.4;
   st.forEach((a, i) => { out.push(a); if (!a.subject) return; const nxt = st[i + 1]?.abs ?? x.end, thr = gap(a.abs), n = Math.ceil((nxt - a.abs) / thr) - 1;
     for (let k = 1; k <= n; k++) { const ab = r3(a.abs + (nxt - a.abs) * k / (n + 1)); if (ab < a.abs + .6 || (st[i + 1] && ab > nxt - .6) || ab > x.end - .3) continue;
-      const ins = a.tpl === 'insert', f = {...a, abs: ab, word: '', filler: true, side: (a.side ?? 1) * (k % 2 ? -1 : 1) * (a.filler ? 1 : 1)}; delete f.place; delete f.dutch; delete f.fg; delete f.punch; if (a.type !== 'frame') { f.type = 'frame'; if (a.type === 'establish') { f.tpl = 'insert'; f.subject = a.subject; } else f.tpl = a.tpl ?? 'ms'; }
+      const ins = a.tpl === 'insert', f = {...a, abs: ab, word: '', filler: true, side: (a.side ?? 1) * (k % 2 ? -1 : 1) * (a.filler ? 1 : 1)}; delete f.place; delete f.dutch; delete f.fg; delete f.punch; if (a.type !== 'frame' && a.type !== 'follow') { f.type = 'frame'; if (a.type === 'establish') { f.tpl = 'insert'; f.subject = a.subject; } else f.tpl = a.tpl ?? 'ms'; }
       if (!ins && f.tpl === 'ms') f.tpl = k % 2 ? 'mcu' : 'ms'; else if (!ins && f.tpl === 'wide') f.tpl = 'ms'; out.push(f); } });
   x.g.stops = out; }
 const spShots = aShots.map(({g, start, end}) => { const rows = allRows({g}), first = g.stops[0], dawn = g.k.includes('D');
   const stops = g.stops.map((s, j) => { const {abs, n, mood, size0, ...rest} = s; return {...rest, t: r3(Math.max(j ? 0 : .1, abs - start)), row: String(n)}; });
-  return {id: `A${String(rows[0]).padStart(2, '0')}${g.k.includes('cave') ? '-' + g.k.slice(-1) : ''}`, at: r3(start), move: 'flight', mood: moodOf(first.n), size: start === 0 ? 'wide' : (rowInfo[first.n]?.size ?? 'medium'), loc: 'n99camp', why: `rows ${rows.join(', ')}: ${(R(first.n).see.split(';')[0] || R(first.n).line).slice(0, 90)}`, see: [...new Set(stops.map(x => x.subject).filter(x => x && !/^anchor:/.test(x)))],
+  return {id: `A${String(rows[0]).padStart(2, '0')}${g.k.includes('cave') ? '-' + g.k.slice(-1) : ''}`, at: r3(start), move: 'flight', mood: moodOf(first.n), size: start === 0 ? 'wide' : (rowInfo[first.n]?.size ?? 'medium'), loc: 'n99camp', why: `rows ${rows.join(', ')}: ${(R(first.n).see.split(';')[0] || R(first.n).line).slice(0, 90)}`, see: (() => { const c = [...new Set(stops.map(x => x.subject).filter(x => x && !/^anchor:/.test(x)))]; return c.length ? c : [...new Set(stops.map(x => x.subject).filter(Boolean))].slice(0, 1); })(),
     rows: rows.map(n => `S${String(n).padStart(2, '0')}`), cue: [r3(start), r3(end)], vo: rows.map(n => R(n).line).join(' '), flight: {stops}, arrivals: stops.map(x => r3(Math.max(0, x.t - .1))), ...(start === 0 ? {openHit: true} : {}), ...(rows.includes(37) ? {twist: true} : {}), ...(rows.includes(42) ? {mood: 'payoff'} : {}), ...(dawn ? {hookLight: true} : {})}; });
 // fires: world-owned visuals (spec.fireWin) + light-only fx3 entries (scale .01) with on-windows
 const E9 = END + 1, win = (a, b) => [r3(a), r3(b)];

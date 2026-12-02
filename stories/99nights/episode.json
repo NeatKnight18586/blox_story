@@ -3877,7 +3877,7 @@
      },
      {
       "type": "frame",
-      "t": 1.013,
+      "t": 0.831,
       "word": "",
       "row": "1",
       "tpl": "mcu",
@@ -3887,7 +3887,7 @@
      },
      {
       "type": "frame",
-      "t": 1.927,
+      "t": 1.561,
       "word": "",
       "row": "1",
       "tpl": "ms",
@@ -3897,13 +3897,23 @@
      },
      {
       "type": "frame",
-      "t": 2.84,
+      "t": 2.292,
       "word": "",
       "row": "1",
       "tpl": "mcu",
       "subject": "hero",
       "filler": true,
       "side": -1
+     },
+     {
+      "type": "frame",
+      "t": 3.022,
+      "word": "",
+      "row": "1",
+      "tpl": "ms",
+      "subject": "hero",
+      "filler": true,
+      "side": 1
      },
      {
       "type": "reveal",
@@ -3915,7 +3925,7 @@
      },
      {
       "type": "frame",
-      "t": 4.628,
+      "t": 4.409,
       "word": "",
       "row": "2",
       "subject": "hero",
@@ -3925,24 +3935,36 @@
      },
      {
       "type": "frame",
-      "t": 5.504,
+      "t": 5.066,
       "word": "",
       "row": "2",
       "subject": "hero",
       "tpl": "ms",
       "filler": true,
       "side": 1
+     },
+     {
+      "type": "frame",
+      "t": 5.723,
+      "word": "",
+      "row": "2",
+      "subject": "hero",
+      "tpl": "ms",
+      "filler": true,
+      "side": -1
      }
     ]
    },
    "arrivals": [
     0,
-    0.913,
-    1.827,
-    2.74,
+    0.731,
+    1.461,
+    2.192,
+    2.922,
     3.653,
-    4.528,
-    5.404
+    4.309,
+    4.966,
+    5.623
    ],
    "openHit": true
   },
@@ -3954,7 +3976,9 @@
    "size": "wide",
    "loc": "n99camp",
    "why": "rows 3: Dawn: an empty tent, flap blowing",
-   "see": [],
+   "see": [
+    "anchor:estCamp"
+   ],
    "rows": [
     "S03"
    ],
@@ -4010,7 +4034,9 @@
    "size": "medium",
    "loc": "n99camp",
    "why": "rows 4: A tree trunk covered in hand-drawn MISSING flyers (kid doodle portraits)",
-   "see": [],
+   "see": [
+    "anchor:estTree"
+   ],
    "rows": [
     "S04"
    ],
@@ -4182,14 +4208,13 @@
       "subject": "mia"
      },
      {
-      "type": "frame",
+      "type": "follow",
       "t": 12.604,
       "word": "",
       "row": "10",
       "subject": "mia",
       "filler": true,
-      "side": -1,
-      "tpl": "mcu"
+      "side": -1
      },
      {
       "type": "frame",
@@ -4237,7 +4262,9 @@
    "size": "wide",
    "loc": "n99camp",
    "why": "rows 12: Dawn: Mia's tent empty",
-   "see": [],
+   "see": [
+    "anchor:estCamp"
+   ],
    "rows": [
     "S12"
    ],
@@ -4421,7 +4448,9 @@
    "size": "wide",
    "loc": "n99camp",
    "why": "rows 17: From the cliff lookout: the forest at night, a single big orange glow deep inside it",
-   "see": [],
+   "see": [
+    "anchor:estCliff"
+   ],
    "rows": [
     "S17"
    ],
@@ -4491,25 +4520,27 @@
     "stops": [
      {
       "type": "frame",
-      "tpl": "insert",
-      "word": "",
-      "row": "18",
-      "subject": "anchor:board",
-      "t": 0.1
-     },
-     {
-      "type": "frame",
-      "t": 1.2,
+      "t": 0.1,
       "word": "Night",
       "row": "18",
       "subject": "hero",
       "tpl": "ms"
+     },
+     {
+      "type": "frame",
+      "t": 0.849,
+      "word": "",
+      "row": "18",
+      "subject": "hero",
+      "tpl": "mcu",
+      "filler": true,
+      "side": -1
      }
     ]
    },
    "arrivals": [
     0,
-    1.1
+    0.749
    ]
   },
   {
@@ -4520,7 +4551,9 @@
    "size": "wide",
    "loc": "n99camp",
    "why": "rows 19: Wide: campfires across the forest going out one after another, a wave of darkness",
-   "see": [],
+   "see": [
+    "anchor:estWave"
+   ],
    "rows": [
     "S19"
    ],
@@ -4717,14 +4750,13 @@
       "subject": "hero"
      },
      {
-      "type": "frame",
+      "type": "follow",
       "t": 0.912,
       "word": "",
       "row": "26",
       "subject": "hero",
       "filler": true,
-      "side": -1,
-      "tpl": "mcu"
+      "side": -1
      }
     ]
    },
@@ -4898,26 +4930,24 @@
       "fixedFrom": "hero"
      },
      {
-      "type": "frame",
+      "type": "follow",
       "t": 1.089,
       "word": "",
       "row": "32",
       "subject": "e1",
       "fixedFrom": "hero",
       "filler": true,
-      "side": -1,
-      "tpl": "mcu"
+      "side": -1
      },
      {
-      "type": "frame",
+      "type": "follow",
       "t": 2.178,
       "word": "",
       "row": "32",
       "subject": "e1",
       "fixedFrom": "hero",
       "filler": true,
-      "side": 1,
-      "tpl": "ms"
+      "side": 1
      }
     ]
    },

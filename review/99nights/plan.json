@@ -7,11 +7,12 @@
    "beat": false,
    "t": 0,
    "dur": 6.38,
-   "size": "medium",
+   "size": "wide",
    "move": "flight",
    "loc": "n99camp",
-   "speed": 0,
-   "subject": "hero@50,30"
+   "speed": 1,
+   "subject": "",
+   "why": "rows 1, 2: FRAME 0 mid-action: low glide past uneasy firelit kids around a campfire, night"
   },
   {
    "id": "A03",
@@ -21,8 +22,9 @@
    "size": "wide",
    "move": "flight",
    "loc": "n99camp",
-   "speed": 0,
-   "subject": "anchor:estCamp@NaN,NaN"
+   "speed": 190,
+   "subject": "",
+   "why": "rows 3: Dawn: an empty tent, flap blowing"
   },
   {
    "id": "A04",
@@ -33,7 +35,8 @@
    "move": "flight",
    "loc": "n99camp",
    "speed": 0,
-   "subject": "anchor:trunk@NaN,NaN"
+   "subject": "",
+   "why": "rows 4: A tree trunk covered in hand-drawn MISSING flyers (kid doodle portraits)"
   },
   {
    "id": "A05",
@@ -43,8 +46,9 @@
    "size": "medium",
    "move": "flight",
    "loc": "n99camp",
-   "speed": 125,
-   "subject": "hero@12,-12"
+   "speed": 270,
+   "subject": "",
+   "why": "rows 5, 6, 7, 8, 9, 10, 11: Kids whispering around the fire, one mimes big chomping hands"
   },
   {
    "id": "A12",
@@ -55,7 +59,8 @@
    "move": "flight",
    "loc": "n99camp",
    "speed": 0,
-   "subject": "anchor:estCamp@NaN,NaN"
+   "subject": "",
+   "why": "rows 12: Dawn: Mia's tent empty"
   },
   {
    "id": "A13",
@@ -65,8 +70,9 @@
    "size": "medium",
    "move": "flight",
    "loc": "n99camp",
-   "speed": 226,
-   "subject": "anchor:board@NaN,NaN"
+   "speed": 240,
+   "subject": "",
+   "why": "rows 13, 14, 15, 16: NIGHT 30 → Kevin asleep sitting on the log pile, axe on his lap, fire low"
   },
   {
    "id": "A17",
@@ -76,8 +82,9 @@
    "size": "wide",
    "move": "flight",
    "loc": "n99camp",
-   "speed": 0,
-   "subject": "anchor:estCliff@NaN,NaN"
+   "speed": 18,
+   "subject": "",
+   "why": "rows 17: From the cliff lookout: the forest at night, a single big orange glow deep inside it"
   },
   {
    "id": "A18",
@@ -87,8 +94,9 @@
    "size": "medium",
    "move": "flight",
    "loc": "n99camp",
-   "speed": 247,
-   "subject": "anchor:board@NaN,NaN"
+   "speed": 76,
+   "subject": "",
+   "why": "rows 18: NIGHT 98 → rain begins, hiss"
   },
   {
    "id": "A19",
@@ -99,7 +107,8 @@
    "move": "flight",
    "loc": "n99camp",
    "speed": 0,
-   "subject": "anchor:estWave@NaN,NaN"
+   "subject": "",
+   "why": "rows 19: Wide: campfires across the forest going out one after another, a wave of darkness"
   },
   {
    "id": "A20",
@@ -109,8 +118,9 @@
    "size": "close",
    "move": "flight",
    "loc": "n99camp",
-   "speed": 235,
-   "subject": "lulu@204,-118"
+   "speed": 228,
+   "subject": "",
+   "why": "rows 20, 21, 22, 23, 24, 25: Their own fire dies"
   },
   {
    "id": "A26",
@@ -121,7 +131,8 @@
    "move": "flight",
    "loc": "n99camp",
    "speed": 0,
-   "subject": "hero@52,51"
+   "subject": "",
+   "why": "rows 26: Through trees, the orange glow grows bigger ahead"
   },
   {
    "id": "A27-0",
@@ -131,8 +142,9 @@
    "size": "wide",
    "move": "flight",
    "loc": "n99camp",
-   "speed": 1456,
-   "subject": "mia@56,48"
+   "speed": 1417,
+   "subject": "",
+   "why": "rows 27, 28, 29, 30, 31: Cave mouth opens into a huge chamber"
   },
   {
    "id": "A32",
@@ -142,8 +154,9 @@
    "size": "wide",
    "move": "flight",
    "loc": "n99camp",
-   "speed": 0,
-   "subject": "e1@105,-52"
+   "speed": 33,
+   "subject": "",
+   "why": "rows 32: Flash-back image: the Deer carrying a shivering kid through the cold, dark forest"
   },
   {
    "id": "A33-0",
@@ -154,7 +167,8 @@
    "move": "flight",
    "loc": "n99camp",
    "speed": 109,
-   "subject": "DEER@92,30"
+   "subject": "",
+   "why": "rows 33, 34: The Deer fumbling an axe with its long fingers"
   },
   {
    "id": "A34-1",
@@ -164,8 +178,9 @@
    "size": "medium",
    "move": "flight",
    "loc": "n99camp",
-   "speed": 11,
-   "subject": "hero@-19,13"
+   "speed": 47,
+   "subject": "",
+   "why": "rows 34, 35, 36: The giant fire shrinking"
   },
   {
    "id": "A36-2",
@@ -175,8 +190,9 @@
    "size": "wide",
    "move": "flight",
    "loc": "n99camp",
-   "speed": 50,
-   "subject": "hero@NaN,NaN"
+   "speed": 51,
+   "subject": "",
+   "why": "rows 36, 37: The bonfire ROARS back, sparks rise to the cave roof"
   },
   {
    "id": "A38",
@@ -186,8 +202,9 @@
    "size": "wide",
    "move": "flight",
    "loc": "n99camp",
-   "speed": 225,
-   "subject": "anchor:board@NaN,NaN"
+   "speed": 204,
+   "subject": "",
+   "why": "rows 38: NIGHT 99 → morning, kids walk out of the forest together"
   },
   {
    "id": "A39",
@@ -197,14 +214,15 @@
    "size": "insert",
    "move": "flight",
    "loc": "n99camp",
-   "speed": 58,
-   "subject": "anchor:hoof@NaN,NaN"
+   "speed": 102,
+   "subject": "",
+   "why": "rows 39, 40, 41, 42: Night, camp"
   }
  ],
  "meanShot": 5.09,
  "end": 92.15,
  "gamecam": 0,
- "wides": 8,
+ "wides": 9,
  "joints": {
   "pass": true,
   "maxGap": 0,
@@ -214,7 +232,7 @@
  "partners": [],
  "format5": {
   "lengthS": 92.15,
-  "averageShotS": 1.65,
+  "averageShotS": 1,
   "insertH": {}
  },
  "season": false,
@@ -224,34 +242,59 @@
  "overlaps": 0,
  "pan": {
   "A01": {
-   "peak": 0.0005,
-   "at": 0.6,
-   "framedFrames": 36,
+   "peak": 0.0101,
+   "at": 2.267,
+   "framedFrames": 216,
    "exemptFrames": 0,
    "exempt": [],
    "perStop": [
     {
      "stop": 0,
-     "peak": 0.0005,
+     "peak": 0.0099,
      "frames": 36
     },
     {
      "stop": 1,
+     "peak": 0.0099,
+     "frames": 36
+    },
+    {
+     "stop": 2,
+     "peak": 0.0101,
+     "frames": 36
+    },
+    {
+     "stop": 3,
+     "peak": 0.0071,
+     "frames": 36
+    },
+    {
+     "stop": 4,
+     "peak": 0.0059,
+     "frames": 36
+    },
+    {
+     "stop": 5,
+     "peak": 0.009,
+     "frames": 36
+    },
+    {
+     "stop": 6,
      "peak": 0,
      "frames": 0
     }
    ]
   },
   "A03": {
-   "peak": 0,
-   "at": 0,
-   "framedFrames": 0,
-   "exemptFrames": 79,
+   "peak": 1.8979,
+   "at": 0.65,
+   "framedFrames": 25,
+   "exemptFrames": 40,
    "exempt": [
     {
      "t0": 0,
-     "t1": 1.3,
-     "why": "establish-descent"
+     "t1": 0.65,
+     "why": "whip"
     }
    ],
    "perStop": [
@@ -262,6 +305,11 @@
     },
     {
      "stop": 1,
+     "peak": 1.8979,
+     "frames": 25
+    },
+    {
+     "stop": 2,
      "peak": 0,
      "frames": 0
     }
@@ -293,60 +341,95 @@
    ]
   },
   "A05": {
-   "peak": 1.2453,
-   "at": 10.567,
-   "framedFrames": 169,
-   "exemptFrames": 171,
+   "peak": 2.7023,
+   "at": 10.633,
+   "framedFrames": 404,
+   "exemptFrames": 143,
    "exempt": [
     {
-     "t0": 10.5,
-     "t1": 11.08,
-     "why": "whip"
+     "t0": 10.15,
+     "t1": 11.68,
+     "why": "follow"
     },
     {
-     "t0": 11.08,
-     "t1": 13.328,
+     "t0": 11.68,
+     "t1": 12.504,
      "why": "follow"
     }
    ],
    "perStop": [
     {
      "stop": 0,
-     "peak": 0.157,
-     "frames": 36
+     "peak": 0.0149,
+     "frames": 21
     },
     {
      "stop": 1,
-     "peak": 0.1355,
-     "frames": 36
+     "peak": 0.0172,
+     "frames": 27
     },
     {
      "stop": 2,
-     "peak": 0.0039,
-     "frames": 36
+     "peak": 0.3752,
+     "frames": 28
     },
     {
      "stop": 3,
-     "peak": 0.0668,
+     "peak": 0.0056,
      "frames": 36
     },
     {
      "stop": 4,
-     "peak": 0.0382,
-     "frames": 5
+     "peak": 0.0358,
+     "frames": 36
     },
     {
      "stop": 5,
-     "peak": 1.2453,
-     "frames": 20
+     "peak": 0.004,
+     "frames": 36
     },
     {
      "stop": 6,
+     "peak": 0.1237,
+     "frames": 36
+    },
+    {
+     "stop": 7,
+     "peak": 0.0508,
+     "frames": 36
+    },
+    {
+     "stop": 8,
+     "peak": 0.0977,
+     "frames": 5
+    },
+    {
+     "stop": 9,
+     "peak": 1.4847,
+     "frames": 36
+    },
+    {
+     "stop": 10,
+     "peak": 2.7023,
+     "frames": 37
+    },
+    {
+     "stop": 11,
      "peak": 0,
      "frames": 0
     },
     {
-     "stop": 7,
+     "stop": 12,
+     "peak": 0.0111,
+     "frames": 34
+    },
+    {
+     "stop": 13,
+     "peak": 0.0026,
+     "frames": 36
+    },
+    {
+     "stop": 14,
      "peak": 0,
      "frames": 0
     }
@@ -378,16 +461,11 @@
    ]
   },
   "A13": {
-   "peak": 2.2594,
-   "at": 0.05,
-   "framedFrames": 139,
-   "exemptFrames": 231,
+   "peak": 2.3971,
+   "at": 4.483,
+   "framedFrames": 269,
+   "exemptFrames": 200,
    "exempt": [
-    {
-     "t0": 0,
-     "t1": 0.5,
-     "why": "whip"
-    },
     {
      "t0": 4.412,
      "t1": 5.17,
@@ -395,11 +473,11 @@
     },
     {
      "t0": 5.17,
-     "t1": 5.75,
+     "t1": 6.35,
      "why": "whip"
     },
     {
-     "t0": 5.75,
+     "t0": 6.35,
      "t1": 7.732,
      "why": "establish-descent"
     }
@@ -407,45 +485,65 @@
    "perStop": [
     {
      "stop": 0,
-     "peak": 2.2594,
-     "frames": 15
-    },
-    {
-     "stop": 1,
-     "peak": 0.094,
-     "frames": 37
-    },
-    {
-     "stop": 2,
-     "peak": 0.0671,
+     "peak": 1.0477,
      "frames": 36
     },
     {
+     "stop": 1,
+     "peak": 0.0329,
+     "frames": 34
+    },
+    {
+     "stop": 2,
+     "peak": 0.0298,
+     "frames": 33
+    },
+    {
      "stop": 3,
-     "peak": 1.4886,
-     "frames": 31
+     "peak": 0.0281,
+     "frames": 36
     },
     {
      "stop": 4,
-     "peak": 0.8048,
+     "peak": 0.2761,
      "frames": 20
     },
     {
      "stop": 5,
+     "peak": 2.3971,
+     "frames": 31
+    },
+    {
+     "stop": 6,
+     "peak": 0.6025,
+     "frames": 36
+    },
+    {
+     "stop": 7,
      "peak": 0,
      "frames": 0
     },
     {
-     "stop": 6,
+     "stop": 8,
+     "peak": 0.0653,
+     "frames": 7
+    },
+    {
+     "stop": 9,
+     "peak": 0.0017,
+     "frames": 36
+    },
+    {
+     "stop": 10,
      "peak": 0,
      "frames": 0
     }
    ]
   },
   "A17": {
-   "peak": 0,
-   "at": 0,
-   "framedFrames": 0,
+   "peak": 0.1776,
+   "at": 1.2,
+   "framedFrames": 28,
    "exemptFrames": 73,
    "exempt": [
     {
@@ -462,22 +560,27 @@
     },
     {
      "stop": 1,
+     "peak": 0.1776,
+     "frames": 28
+    },
+    {
+     "stop": 2,
      "peak": 0,
      "frames": 0
     }
    ]
   },
   "A18": {
-   "peak": 2.4691,
-   "at": 0.1,
-   "framedFrames": 15,
+   "peak": 0.7571,
+   "at": 0.15,
+   "framedFrames": 36,
    "exemptFrames": 0,
    "exempt": [],
    "perStop": [
     {
      "stop": 0,
-     "peak": 2.4691,
-     "frames": 15
+     "peak": 0.7571,
+     "frames": 36
     },
     {
      "stop": 1,
@@ -512,13 +615,18 @@
    ]
   },
   "A20": {
-   "peak": 2.3487,
-   "at": 0.233,
-   "framedFrames": 120,
-   "exemptFrames": 196,
+   "peak": 2.2791,
+   "at": 7.283,
+   "framedFrames": 225,
+   "exemptFrames": 219,
    "exempt": [
     {
-     "t0": 6.023,
+     "t0": 0.811,
+     "t1": 1.902,
+     "why": "whip"
+    },
+    {
+     "t0": 6.763,
      "t1": 7.854,
      "why": "follow"
     },
@@ -531,8 +639,8 @@
    "perStop": [
     {
      "stop": 0,
-     "peak": 2.3487,
-     "frames": 20
+     "peak": 2.0927,
+     "frames": 19
     },
     {
      "stop": 1,
@@ -541,21 +649,41 @@
     },
     {
      "stop": 2,
-     "peak": 0.0032,
+     "peak": 0.0659,
      "frames": 36
     },
     {
      "stop": 3,
-     "peak": 0.1127,
+     "peak": 0.0144,
      "frames": 36
     },
     {
      "stop": 4,
-     "peak": 2.1561,
-     "frames": 28
+     "peak": 0.0029,
+     "frames": 36
     },
     {
      "stop": 5,
+     "peak": 0.0098,
+     "frames": 29
+    },
+    {
+     "stop": 6,
+     "peak": 0.2466,
+     "frames": 29
+    },
+    {
+     "stop": 7,
+     "peak": 0.53,
+     "frames": 29
+    },
+    {
+     "stop": 8,
+     "peak": 2.2791,
+     "frames": 11
+    },
+    {
+     "stop": 9,
      "peak": 0,
      "frames": 0
     }
@@ -565,11 +693,11 @@
    "peak": 0,
    "at": 0,
    "framedFrames": 0,
-   "exemptFrames": 109,
+   "exemptFrames": 49,
    "exempt": [
     {
      "t0": 0,
-     "t1": 1.817,
+     "t1": 0.812,
      "why": "follow"
     }
    ],
@@ -578,23 +706,48 @@
      "stop": 0,
      "peak": 0,
      "frames": 0
+    },
+    {
+     "stop": 1,
+     "peak": 0,
+     "frames": 0
     }
    ]
   },
   "A27-0": {
-   "peak": 14.5623,
-   "at": 2.417,
-   "framedFrames": 70,
-   "exemptFrames": 286,
+   "peak": 14.1658,
+   "at": 4.65,
+   "framedFrames": 226,
+   "exemptFrames": 402,
    "exempt": [
     {
      "t0": 0,
+     "t1": 1.104,
+     "why": "whip"
+    },
+    {
+     "t0": 1.104,
      "t1": 2.308,
      "why": "whip"
     },
     {
+     "t0": 2.308,
+     "t1": 3.436,
+     "why": "whip"
+    },
+    {
+     "t0": 3.436,
+     "t1": 4.565,
+     "why": "whip"
+    },
+    {
      "t0": 4.565,
-     "t1": 6.988,
+     "t1": 5.777,
+     "why": "whip"
+    },
+    {
+     "t0": 7.893,
+     "t1": 8.798,
      "why": "whip"
     }
    ],
@@ -606,41 +759,76 @@
     },
     {
      "stop": 1,
-     "peak": 14.5623,
-     "frames": 24
+     "peak": 5.4378,
+     "frames": 36
     },
     {
      "stop": 2,
-     "peak": 14.3564,
-     "frames": 10
+     "peak": 1.473,
+     "frames": 6
     },
     {
      "stop": 3,
-     "peak": 0.6543,
+     "peak": 1.5736,
      "frames": 36
     },
     {
      "stop": 4,
+     "peak": 14.1658,
+     "frames": 4
+    },
+    {
+     "stop": 5,
+     "peak": 0.3881,
+     "frames": 36
+    },
+    {
+     "stop": 6,
+     "peak": 0.0158,
+     "frames": 36
+    },
+    {
+     "stop": 7,
+     "peak": 1.4175,
+     "frames": 36
+    },
+    {
+     "stop": 8,
+     "peak": 0.0486,
+     "frames": 36
+    },
+    {
+     "stop": 9,
      "peak": 0,
      "frames": 0
     }
    ]
   },
   "A32": {
-   "peak": 0,
-   "at": 0,
-   "framedFrames": 0,
-   "exemptFrames": 196,
+   "peak": 0.3267,
+   "at": 1.367,
+   "framedFrames": 36,
+   "exemptFrames": 60,
    "exempt": [
     {
      "t0": 0,
-     "t1": 3.267,
-     "why": "follow"
+     "t1": 0.989,
+     "why": "whip"
     }
    ],
    "perStop": [
     {
      "stop": 0,
+     "peak": 0,
+     "frames": 0
+    },
+    {
+     "stop": 1,
+     "peak": 0.3267,
+     "frames": 36
+    },
+    {
+     "stop": 2,
      "peak": 0,
      "frames": 0
     }
@@ -677,34 +865,50 @@
    ]
   },
   "A34-1": {
-   "peak": 0.1077,
+   "peak": 0.4699,
    "at": 1.017,
-   "framedFrames": 41,
-   "exemptFrames": 0,
-   "exempt": [],
+   "framedFrames": 113,
+   "exemptFrames": 68,
+   "exempt": [
+    {
+     "t0": 0.934,
+     "t1": 2.052,
+     "why": "whip"
+    }
+   ],
    "perStop": [
     {
      "stop": 0,
-     "peak": 0.0116,
+     "peak": 0.0115,
      "frames": 36
     },
     {
      "stop": 1,
-     "peak": 0.1077,
+     "peak": 0.4699,
      "frames": 5
     },
     {
      "stop": 2,
+     "peak": 0.0072,
+     "frames": 36
+    },
+    {
+     "stop": 3,
+     "peak": 0.0049,
+     "frames": 36
+    },
+    {
+     "stop": 4,
      "peak": 0,
      "frames": 0
     }
    ]
   },
   "A36-2": {
-   "peak": 0.4991,
-   "at": 0.317,
-   "framedFrames": 19,
-   "exemptFrames": 184,
+   "peak": 0.5129,
+   "at": 0.6,
+   "framedFrames": 28,
+   "exemptFrames": 127,
    "exempt": [
     {
      "t0": 0,
@@ -713,39 +917,44 @@
     },
     {
      "t0": 1.258,
-     "t1": 3.067,
+     "t1": 2.113,
      "why": "crash"
     }
    ],
    "perStop": [
     {
      "stop": 0,
-     "peak": 0.4991,
-     "frames": 19
+     "peak": 0.5129,
+     "frames": 28
     },
     {
      "stop": 1,
+     "peak": 0,
+     "frames": 0
+    },
+    {
+     "stop": 2,
      "peak": 0,
      "frames": 0
     }
    ]
   },
   "A38": {
-   "peak": 2.2455,
+   "peak": 2.0421,
    "at": 0.067,
    "framedFrames": 36,
-   "exemptFrames": 73,
+   "exemptFrames": 79,
    "exempt": [
     {
      "t0": 0,
-     "t1": 1.2,
+     "t1": 1.3,
      "why": "whip"
     }
    ],
    "perStop": [
     {
      "stop": 0,
-     "peak": 2.2455,
+     "peak": 2.0421,
      "frames": 36
     },
     {
@@ -756,9 +965,9 @@
    ]
   },
   "A39": {
-   "peak": 0.5809,
-   "at": 2.35,
-   "framedFrames": 79,
+   "peak": 1.0152,
+   "at": 1.15,
+   "framedFrames": 187,
    "exemptFrames": 72,
    "exempt": [
     {
@@ -770,21 +979,36 @@
    "perStop": [
     {
      "stop": 0,
-     "peak": 0.244,
+     "peak": 0.0612,
      "frames": 36
     },
     {
      "stop": 1,
-     "peak": 0.5809,
-     "frames": 7
-    },
-    {
-     "stop": 2,
-     "peak": 0.0027,
+     "peak": 1.0152,
      "frames": 36
     },
     {
+     "stop": 2,
+     "peak": 0.7816,
+     "frames": 7
+    },
+    {
      "stop": 3,
+     "peak": 0.0255,
+     "frames": 36
+    },
+    {
+     "stop": 4,
+     "peak": 0.0074,
+     "frames": 36
+    },
+    {
+     "stop": 5,
+     "peak": 0.0075,
+     "frames": 36
+    },
+    {
+     "stop": 6,
      "peak": 0,
      "frames": 0
     }
@@ -805,92 +1029,30 @@
   "v": "WARN"
  },
  "errors": [
-  "A01: missing \"why\"",
-  "A03: missing \"why\"",
-  "A03: subject anchor:estCamp not in the scene (no actor, creature, prop or world object of that name)",
-  "A04: missing \"why\"",
-  "A04: subject anchor:trunk not in the scene (no actor, creature, prop or world object of that name)",
-  "A05: missing \"why\"",
-  "A05: pan speed 125 %/s > 35 %",
-  "A05: subject hero head at x 12 % y -12 % (want x 15–85, y 18–58)",
-  "A12: missing \"why\"",
-  "A12: subject anchor:estCamp not in the scene (no actor, creature, prop or world object of that name)",
-  "A13: missing \"why\"",
-  "A13: pan speed 226 %/s > 35 %",
-  "A13: subject anchor:board not in the scene (no actor, creature, prop or world object of that name)",
-  "A17: missing \"why\"",
-  "A17: subject anchor:estCliff not in the scene (no actor, creature, prop or world object of that name)",
-  "A18: missing \"why\"",
-  "A18: pan speed 247 %/s > 35 %",
-  "A18: subject anchor:board not in the scene (no actor, creature, prop or world object of that name)",
-  "A19: missing \"why\"",
-  "A19: subject anchor:estWave not in the scene (no actor, creature, prop or world object of that name)",
-  "A20: missing \"why\"",
-  "A20: pan speed 235 %/s > 35 %",
-  "A20: subject lulu head at x 204 % y -118 % (want x 15–85, y 18–58)",
-  "A26: missing \"why\"",
-  "A27-0: missing \"why\"",
-  "A27-0: pan speed 1456 %/s > 35 %",
-  "A27-0: subject mia head at x 56 % y 48 % (want x 15–85, y 18–58)",
-  "A32: missing \"why\"",
-  "A32: subject e1 head at x 105 % y -52 % (want x 15–85, y 18–58)",
-  "A33-0: missing \"why\"",
+  "A03: missing \"see\"",
+  "A03: pan speed 190 %/s > 35 %",
+  "A04: missing \"see\"",
+  "A05: pan speed 270 %/s > 35 %",
+  "A12: missing \"see\"",
+  "A13: pan speed 240 %/s > 35 %",
+  "A17: missing \"see\"",
+  "A18: pan speed 76 %/s > 35 %",
+  "A19: missing \"see\"",
+  "A20: pan speed 228 %/s > 35 %",
+  "A27-0: pan speed 1417 %/s > 35 %",
   "A33-0: pan speed 109 %/s > 35 %",
-  "A33-0: subject DEER head at x 92 % y 30 % (want x 15–85, y 18–58)",
-  "A34-1: missing \"why\"",
-  "A34-1: subject hero head at x -19 % y 13 % (want x 15–85, y 18–58)",
-  "A36-2: missing \"why\"",
-  "A36-2: pan speed 50 %/s > 35 %",
-  "A36-2: subject hero not in the scene at the midpoint",
-  "A38: missing \"why\"",
-  "A38: pan speed 225 %/s > 35 %",
-  "A38: subject anchor:board not in the scene (no actor, creature, prop or world object of that name)",
-  "A39: missing \"why\"",
-  "A39: pan speed 58 %/s > 35 %",
-  "A39: subject anchor:hoof not in the scene (no actor, creature, prop or world object of that name)",
-  "no wide shot in the first 6 s",
-  "A01.0: moving shot 3.65 s > 3.30 (fun limit, mood6.json)",
-  "a. mood + length: A01.0: length 3.65 s vs 1.2–2.2 s (fun, 66 % out)",
-  "a. mood + length: A05.5: length 0.58 s vs 1.2–2.2 s (fun, 51 % out)",
-  "a. mood + length: A13.0: length 0.50 s vs 1.2–2.2 s (fun, 58 % out)",
-  "a. mood + length: A13.4: length 0.58 s vs 1.2–2.2 s (fun, 51 % out)",
-  "a. mood + length: A18.0: length 0.50 s vs 1.2–2.2 s (fun, 58 % out)",
-  "b. no dead stretch: A01: dead stretch 0.00–3.65 s (3.65 s > 1 s, nothing happens)",
-  "b. no dead stretch: A01: dead stretch 3.65–6.38 s (2.73 s > 1 s, nothing happens)",
-  "b. no dead stretch: A03: dead stretch 6.38–7.68 s (1.30 s > 1 s, nothing happens)",
+  "A34-1: pan speed 47 %/s > 35 %",
+  "A36-2: pan speed 51 %/s > 35 %",
+  "A38: pan speed 204 %/s > 35 %",
+  "A39: pan speed 102 %/s > 35 %",
+  "average shot 1.00 s outside 1.2–2.2 s",
+  "a. mood + length: A18.1: length 0.50 s vs 1.2–2.2 s (fun, 58 % out)",
   "b. no dead stretch: A03: dead stretch 7.68–8.80 s (1.12 s > 1 s, nothing happens)",
   "b. no dead stretch: A04: dead stretch 9.80–10.88 s (1.08 s > 1 s, nothing happens)",
-  "b. no dead stretch: A05: dead stretch 10.88–12.90 s (2.02 s > 1 s, nothing happens)",
-  "b. no dead stretch: A05: dead stretch 13.00–14.86 s (1.86 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: A05: dead stretch 16.22–18.80 s (2.59 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: A05: dead stretch 18.90–21.38 s (2.49 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: A05: dead stretch 24.21–26.07 s (1.86 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: A13: dead stretch 28.73–30.95 s (2.21 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: A13: dead stretch 30.95–32.65 s (1.70 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: A13: dead stretch 33.98–35.97 s (1.98 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: A13: dead stretch 36.07–38.92 s (2.84 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: A17: dead stretch 40.12–41.63 s (1.52 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: A20: dead stretch 46.07–48.14 s (2.07 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: A20: dead stretch 48.28–50.05 s (1.77 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: A26: dead stretch 54.43–56.25 s (1.82 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: A27-0: dead stretch 56.25–58.56 s (2.31 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: A27-0: dead stretch 58.66–60.81 s (2.16 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: A27-0: dead stretch 60.92–63.24 s (2.32 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: A27-0: dead stretch 63.24–65.05 s (1.81 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: A27-0: dead stretch 65.05–66.93 s (1.89 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: A32: dead stretch 66.94–70.20 s (3.27 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: A34-1: dead stretch 73.99–76.14 s (2.14 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: A34-1: dead stretch 76.14–78.20 s (2.06 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: A36-2: dead stretch 79.46–81.27 s (1.81 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: A39: dead stretch 83.57–85.81 s (2.25 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: A39: dead stretch 87.10–89.54 s (2.44 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: A39: dead stretch 89.54–92.15 s (2.61 s > 1.5 s, nothing happens)",
-  "d. breath + payoff: no shot is marked twist: true",
-  "d. breath + payoff: no payoff shot (mood: payoff)"
+  "d. breath + payoff: A34-1: the shot before the twist (A36-2) is fun, not tension or emotion"
  ],
  "warnings": [
   "A03: wide shot with no tagged character in the foreground",
-  "A05: \"kevin\" (see) not in frame by frame 6",
   "A12: wide shot with no tagged character in the foreground",
   "A13: \"kevin\" (see) not in frame by frame 6",
   "A17: wide shot with no tagged character in the foreground",
@@ -902,34 +1064,72 @@
   "A32: \"e1\" (see) not in frame by frame 6",
   "A33-0: \"DEER\" (see) not in frame by frame 6",
   "A38: \"hero\" (see) not in frame by frame 6",
+  "a. mood + length: A01.0: length 0.92 s vs 1.2–2.2 s (fun, 24 % out)",
   "a. mood + length: A01.0: move flight is not a fun move (track, orbit, snap, gamecam)",
-  "a. mood + length: A01.1: length 2.73 s vs 1.2–2.2 s (fun, 24 % out)",
+  "a. mood + length: A01.1: length 0.92 s vs 1.2–2.2 s (fun, 24 % out)",
   "a. mood + length: A01.1: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A01.2: length 0.90 s vs 1.2–2.2 s (fun, 25 % out)",
+  "a. mood + length: A01.2: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A01.3: length 0.92 s vs 1.2–2.2 s (fun, 24 % out)",
+  "a. mood + length: A01.3: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A01.4: length 0.88 s vs 1.2–2.2 s (fun, 26 % out)",
+  "a. mood + length: A01.4: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A01.5: length 0.87 s vs 1.2–2.2 s (fun, 28 % out)",
+  "a. mood + length: A01.5: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A01.6: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A03.0: length 0.65 s vs 1.2–2.2 s (fun, 46 % out)",
   "a. mood + length: A03.0: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A03.1: length 0.65 s vs 1.2–2.2 s (fun, 46 % out)",
   "a. mood + length: A03.1: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A03.2: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A04.0: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A04.1: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A05.0: length 0.60 s vs 1.2–2.2 s (fun, 50 % out)",
   "a. mood + length: A05.0: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A05.1: length 0.72 s vs 1.2–2.2 s (fun, 40 % out)",
   "a. mood + length: A05.1: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A05.2: length 0.70 s vs 1.2–2.2 s (fun, 42 % out)",
   "a. mood + length: A05.2: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A05.3: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A05.4: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A05.5: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A05.6: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A05.7: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A05.8: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A05.9: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A05.10: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A05.11: length 0.82 s vs 1.2–2.2 s (fun, 32 % out)",
+  "a. mood + length: A05.11: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A05.12: length 0.83 s vs 1.2–2.2 s (fun, 31 % out)",
+  "a. mood + length: A05.12: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A05.13: length 0.87 s vs 1.2–2.2 s (fun, 28 % out)",
+  "a. mood + length: A05.13: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A05.14: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A12.0: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A12.1: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A13.0: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A13.1: length 0.80 s vs 1.2–2.2 s (fun, 33 % out)",
   "a. mood + length: A13.1: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A13.2: length 0.82 s vs 1.2–2.2 s (fun, 32 % out)",
   "a. mood + length: A13.2: move flight is not a fun move (track, orbit, snap, gamecam)",
-  "a. mood + length: A13.3: length 0.75 s vs 1.2–2.2 s (fun, 38 % out)",
+  "a. mood + length: A13.3: length 0.85 s vs 1.2–2.2 s (fun, 29 % out)",
   "a. mood + length: A13.3: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A13.4: length 0.85 s vs 1.2–2.2 s (fun, 29 % out)",
   "a. mood + length: A13.4: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A13.5: length 0.75 s vs 1.2–2.2 s (fun, 38 % out)",
   "a. mood + length: A13.5: move flight is not a fun move (track, orbit, snap, gamecam)",
-  "a. mood + length: A13.6: length 2.95 s vs 1.2–2.2 s (fun, 34 % out)",
   "a. mood + length: A13.6: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A13.7: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A13.8: length 0.95 s vs 1.2–2.2 s (fun, 21 % out)",
+  "a. mood + length: A13.8: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A13.9: length 0.95 s vs 1.2–2.2 s (fun, 21 % out)",
+  "a. mood + length: A13.9: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A13.10: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A17.0: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A17.1: length 0.72 s vs 1.2–2.2 s (fun, 40 % out)",
   "a. mood + length: A17.1: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A17.2: length 0.80 s vs 1.2–2.2 s (fun, 33 % out)",
+  "a. mood + length: A17.2: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A18.0: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A18.1: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A19.0: length 0.85 s vs 1.2–2.2 s (fun, 29 % out)",
@@ -939,17 +1139,38 @@
   "a. mood + length: A20.0: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A20.1: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A20.2: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A20.3: length 0.95 s vs 1.2–2.2 s (fun, 21 % out)",
   "a. mood + length: A20.3: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A20.4: length 0.95 s vs 1.2–2.2 s (fun, 21 % out)",
   "a. mood + length: A20.4: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A20.5: length 0.73 s vs 1.2–2.2 s (fun, 39 % out)",
   "a. mood + length: A20.5: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A20.6: length 0.73 s vs 1.2–2.2 s (fun, 39 % out)",
+  "a. mood + length: A20.6: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A20.7: length 0.75 s vs 1.2–2.2 s (fun, 38 % out)",
+  "a. mood + length: A20.7: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A20.8: length 0.73 s vs 1.2–2.2 s (fun, 39 % out)",
+  "a. mood + length: A20.8: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A20.9: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A26.0: length 0.82 s vs 1.2–2.2 s (fun, 32 % out)",
   "a. mood + length: A26.0: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A26.1: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A27-0.0: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A27-0.1: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A27-0.2: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A27-0.3: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A27-0.4: move flight is not a fun move (track, orbit, snap, gamecam)",
-  "a. mood + length: A32.0: length 3.27 s vs 1.2–2.2 s (fun, 49 % out)",
+  "a. mood + length: A27-0.5: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A27-0.6: length 0.92 s vs 1.2–2.2 s (fun, 24 % out)",
+  "a. mood + length: A27-0.6: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A27-0.7: length 0.90 s vs 1.2–2.2 s (fun, 25 % out)",
+  "a. mood + length: A27-0.7: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A27-0.8: length 0.88 s vs 1.2–2.2 s (fun, 26 % out)",
+  "a. mood + length: A27-0.8: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A27-0.9: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A32.0: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A32.1: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A32.2: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A33-0.0: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A33-0.1: length 0.62 s vs 1.2–2.2 s (fun, 49 % out)",
   "a. mood + length: A33-0.1: move flight is not a fun move (track, orbit, snap, gamecam)",
@@ -958,13 +1179,30 @@
   "a. mood + length: A34-1.0: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A34-1.1: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A34-1.2: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A34-1.3: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A34-1.4: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A36-2.0: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A36-2.2: length 0.95 s vs 1.2–2.2 s (fun, 21 % out)",
+  "a. mood + length: A36-2.2: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A38.0: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: A38.1: move flight is not a fun move (track, orbit, snap, gamecam)",
-  "a. mood + length: A39.0: move flight is not a fun move (track, orbit, snap, gamecam)",
-  "a. mood + length: A39.1: move flight is not a fun move (track, orbit, snap, gamecam)",
-  "a. mood + length: A39.2: move flight is not a fun move (track, orbit, snap, gamecam)",
-  "a. mood + length: A39.3: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: A39.0: length 1.07 s vs 1.5–2.5 s (payoff, 29 % out)",
+  "a. mood + length: A39.0: move flight is not a payoff move (heroLow, push)",
+  "a. mood + length: A39.0: size insert is not close / ecu / twoShot (payoff)",
+  "a. mood + length: A39.1: length 1.18 s vs 1.5–2.5 s (payoff, 21 % out)",
+  "a. mood + length: A39.1: move flight is not a payoff move (heroLow, push)",
+  "a. mood + length: A39.1: size insert is not close / ecu / twoShot (payoff)",
+  "a. mood + length: A39.2: length 1.18 s vs 1.5–2.5 s (payoff, 21 % out)",
+  "a. mood + length: A39.2: move flight is not a payoff move (heroLow, push)",
+  "a. mood + length: A39.2: size insert is not close / ecu / twoShot (payoff)",
+  "a. mood + length: A39.3: move flight is not a payoff move (heroLow, push)",
+  "a. mood + length: A39.3: size insert is not close / ecu / twoShot (payoff)",
+  "a. mood + length: A39.4: move flight is not a payoff move (heroLow, push)",
+  "a. mood + length: A39.4: size insert is not close / ecu / twoShot (payoff)",
+  "a. mood + length: A39.5: move flight is not a payoff move (heroLow, push)",
+  "a. mood + length: A39.5: size insert is not close / ecu / twoShot (payoff)",
+  "a. mood + length: A39.6: move flight is not a payoff move (heroLow, push)",
+  "a. mood + length: A39.6: size insert is not close / ecu / twoShot (payoff)",
   "g. open loops: no loop open from 0.0 to 92.2 s (92.2 s > 20 s)",
   "h. pacing curve: 0–10 s: 2 cuts/10 s (opening wants 5–7)",
   "h. pacing curve: 10–20 s: 1 cuts/10 s (opening wants 5–7)",
@@ -973,8 +1211,7 @@
   "h. pacing curve: 40–50 s: 3 cuts/10 s (middle wants 4–6)",
   "h. pacing curve: 50–60 s: 2 cuts/10 s (middle wants 4–6)",
   "h. pacing curve: 60–70 s: 1 cuts/10 s (middle wants 4–6)",
-  "h. pacing curve: 70–80 s: 3 cuts/10 s (middle wants 4–6)",
-  "h. pacing curve: 80–90 s: 2 cuts/10 s (middle wants 4–6)",
+  "h. pacing curve: 70–80 s: 3 cuts/10 s (climax wants 6–8)",
   "m. moodSeparation: no moodmeans.json: render, run stories/<slug>/measure.py, then plan again",
   "v. voiceGap: silence of 0.42 s at 3.33 s (> 0.4 s between words)",
   "v. voiceGap: silence of 0.47 s at 5.91 s (> 0.4 s between words)",
