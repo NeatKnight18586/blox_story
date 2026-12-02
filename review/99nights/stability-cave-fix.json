@@ -1,0 +1,175 @@
+{
+ "spec": "stories/99nights/episode.json",
+ "size": "540x960",
+ "nudge": 0.004,
+ "threshold": 40,
+ "limit": 0.3,
+ "views": 26,
+ "worst": {
+  "view": "P26:last",
+  "frame": 3374,
+  "pct": 0.245,
+  "raw": 0.538
+ },
+ "failing": [],
+ "errors": [],
+ "result": "PASS",
+ "rows": [
+  {
+   "view": "@camp",
+   "frame": null,
+   "pct": 0.007,
+   "raw": 0.052
+  },
+  {
+   "view": "@tree",
+   "frame": null,
+   "pct": 0.003,
+   "raw": 0.035
+  },
+  {
+   "view": "@cliff",
+   "frame": null,
+   "pct": 0,
+   "raw": 0.001
+  },
+  {
+   "view": "@cave",
+   "frame": null,
+   "pct": 0,
+   "raw": 0.004
+  },
+  {
+   "view": "@caveInside",
+   "frame": null,
+   "pct": 0,
+   "raw": 0.024
+  },
+  {
+   "view": "P26:first",
+   "frame": 3266,
+   "pct": 0.004,
+   "raw": 0.057
+  },
+  {
+   "view": "P26:mid",
+   "frame": 3320,
+   "pct": 0.011,
+   "raw": 0.193
+  },
+  {
+   "view": "P26:last",
+   "frame": 3374,
+   "pct": 0.245,
+   "raw": 0.538
+  },
+  {
+   "view": "P27-31:first",
+   "frame": 3375,
+   "pct": 0,
+   "raw": 0.005
+  },
+  {
+   "view": "P27-31:mid",
+   "frame": 3695,
+   "pct": 0.021,
+   "raw": 0.341
+  },
+  {
+   "view": "P27-31:last",
+   "frame": 4015,
+   "pct": 0.017,
+   "raw": 0.279
+  },
+  {
+   "view": "P32:first",
+   "frame": 4016,
+   "pct": 0,
+   "raw": 0.006
+  },
+  {
+   "view": "P32:mid",
+   "frame": 4114,
+   "pct": 0,
+   "raw": 0.029
+  },
+  {
+   "view": "P32:last",
+   "frame": 4211,
+   "pct": 0.001,
+   "raw": 0.037
+  },
+  {
+   "view": "P33-34:first",
+   "frame": 4212,
+   "pct": 0,
+   "raw": 0.012
+  },
+  {
+   "view": "P33-34:mid",
+   "frame": 4326,
+   "pct": 0,
+   "raw": 0.022
+  },
+  {
+   "view": "P33-34:last",
+   "frame": 4439,
+   "pct": 0.001,
+   "raw": 0.02
+  },
+  {
+   "view": "P35:first",
+   "frame": 4440,
+   "pct": 0.004,
+   "raw": 0.119
+  },
+  {
+   "view": "P35:mid",
+   "frame": 4507,
+   "pct": 0.008,
+   "raw": 0.11
+  },
+  {
+   "view": "P35:last",
+   "frame": 4573,
+   "pct": 0.009,
+   "raw": 0.115
+  },
+  {
+   "view": "P36:first",
+   "frame": 4574,
+   "pct": 0,
+   "raw": 0.017
+  },
+  {
+   "view": "P36:mid",
+   "frame": 4673,
+   "pct": 0,
+   "raw": 0.028
+  },
+  {
+   "view": "P36:last",
+   "frame": 4772,
+   "pct": 0.001,
+   "raw": 0.013
+  },
+  {
+   "view": "P37:first",
+   "frame": 4773,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "P37:mid",
+   "frame": 4824,
+   "pct": 0.001,
+   "raw": 0.031
+  },
+  {
+   "view": "P37:last",
+   "frame": 4875,
+   "pct": 0.001,
+   "raw": 0.026
+  }
+ ]
+}
