@@ -26,7 +26,7 @@
   {
    "from": 20,
    "to": 30,
-   "cuts": 2,
+   "cuts": 3,
    "phase": "middle",
    "target": [
     4,
@@ -48,13 +48,13 @@
   {
    "from": 40,
    "to": 50,
-   "cuts": 3,
+   "cuts": 5,
    "phase": "middle",
    "target": [
     4,
     6
    ],
-   "ok": false
+   "ok": true
   },
   {
    "from": 50,
