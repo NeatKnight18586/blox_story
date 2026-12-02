@@ -46,6 +46,8 @@ let flT = null; const flameTex = () => flT ??= (() => { const c = canvas(64, 128
 const desat = (hex, k = .7) => { const c = new T.Color(hex), h = {}; c.getHSL(h); return '#' + c.setHSL(h.h, h.s * k, h.l).getHexString(); };   // PREVIS fix: −30 % saturation (cave ceiling)
 const live = g => { g.traverse(o => { o.userData.live = true; }); return g; };
 
+import {createFx3} from '../../engine/fx3.js';
+
 export function build(scene, {P, B, A, M, PR, TR, BI, V, W, look, spec}) {
   const state = {wave: null, night: 10, glowCamp: 1}, anchors = {}, movers = [], R = B.rng(99);
   const std = (pattern, color, o = {}) => M.std(pattern, color, {hero: false, ...o});
@@ -270,5 +272,12 @@ export function build(scene, {P, B, A, M, PR, TR, BI, V, W, look, spec}) {
     propsLineup: {position: PROPS_AT}});
   Object.assign(state, {});
   const setState = (k, v) => { state[k] = v; if (k === 'night') campBoardP.setNight(v); if (k === 'lineupNight') lineBoardP.setNight(v); if (k === 'axeDrop') { /* read by the axe mover */ } if (k === 'glowCamp') glowCamp.g.visible = !!v; if (k === 'glowFar') glowFar.g.visible = !!v; };
-  return {anchors, groundY, PROPS, update(t) { for (const m of movers) m.update?.(t); }, setState, tex: {}};
+  // ANIMATIC: world-owned fx3 fires with on-windows (spec.fireWin [{id, at, scale, seed, logs, win: [[t0, t1]…], dur}]): fx3 campfires have fireOut but no fade-in, so a fire that is
+  // lit twice (the camp: out at row 20, relit at row 38) or changes size on a cut (the cave bonfire rows 34 / 36) is one entry per state; visuals live here, the practical lights are light-only spec.fx3 entries (previs.js)
+  const FW = []; let lastCam = [0, 5, 0];
+  const smooth = u => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
+  for (const e of spec?.fireWin ?? []) { const fx = createFx3(scene, [{kind: 'campfire', id: e.id, at: e.at, scale: e.scale ?? 1, seed: e.seed ?? 1, ...(e.logs ? {logs: true} : {})}], {groundY}), g = scene.getObjectByName('fx3:' + e.id); if (g) FW.push({e, fx, g}); }
+  if (FW.length) movers.push({update(t) { for (const f of FW) { const w = f.e.win.find(([a, b]) => t >= a && t < b); f.g.visible = !!w; if (!w) continue; const dur = f.e.dur ?? .6;
+    f.fx.update(t, {cam: lastCam, rain: 0, fireOut: tt => { if (w[1] > 1e8) return {k: 1, smoke: 0}; const x = (tt - (w[1] - dur)) / dur; return x <= 0 ? {k: 1, smoke: 0} : {k: 1 - smooth(x), smoke: 0}; }}); } }});
+  return {anchors, groundY, PROPS, update(t) { for (const m of movers) m.update?.(t); }, onCamera(p) { lastCam = p; }, setState, tex: {}};
 }

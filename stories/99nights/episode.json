@@ -14,7 +14,7 @@
  "look": "day",
  "cues": "stories/99nights/cues.json",
  "end": 92.149,
- "note": "PREVIS spec: the brief2spec output (stories/99nights/BRIEF.md) blocked by stories/99nights/previs.js (cast marks, Deer, fires, rain, board state).",
+ "note": "ANIMATIC spec: brief2spec stops (word times) regrouped by place + look, subjects from the previs blocking (stories/99nights/previs.js); fires = world.js fireWin + light-only fx3 windows.",
  "brief": {
   "title": "(from the owner; not in the PICTURE_LOCK)",
   "ruleLine": "\"Keep your campfire lit, and the Deer can't reach you.\"",
@@ -27,6 +27,12 @@
    "light": "fire glow"
   }
  },
+ "emphasis6": [],
+ "rig": "r6",
+ "twos": false,
+ "lookV3": true,
+ "look4": "v3ForestNight",
+ "hookLook": "v3Sacred",
  "cast": {
   "hero": {
    "troupe": "HERO",
@@ -2179,612 +2185,1457 @@
    ]
   }
  },
- "emphasis6": [],
- "effects": [],
- "shots": [
-  {
-   "id": "S01",
-   "at": 0,
-   "move": "flight",
-   "mood": "fun",
-   "size": "medium",
-   "loc": "n99camp",
-   "subject": "hero",
-   "see": [
-    "hero"
-   ],
-   "rows": [
-    "S01",
-    "S02"
-   ],
-   "cue": [
-    0,
-    6.38
-   ],
-   "vo": "In this town, every kid spends 99 nights in the forest. Keep your campfire lit, and the Deer can't reach you.",
-   "flight": {
-    "stops": [
-     {
-      "type": "establish",
-      "t": 0.1,
-      "word": "In",
-      "row": "1",
-      "place": {
-       "at": [
-        -6,
-        2.7,
-        4
-       ],
-       "r": 14
-      }
-     },
-     {
-      "type": "reveal",
-      "t": 3.753,
-      "word": "Keep",
-      "row": "2",
-      "subject": "hero",
-      "tpl": "wide"
-     }
-    ]
-   },
-   "openHit": true,
-   "arrivals": [
-    0,
-    3.653
-   ]
-  },
-  {
-   "id": "S03",
-   "at": 6.379,
-   "move": "flight",
-   "mood": "fun",
-   "size": "wide",
-   "loc": "n99camp",
-   "subject": "hero",
-   "see": [
-    "hero",
-    "kevin",
-    "lulu"
-   ],
-   "rows": [
-    "S03",
-    "S04",
-    "S05",
-    "S06",
-    "S07",
-    "S08",
-    "S09"
-   ],
-   "cue": [
-    6.38,
-    21.46
-   ],
-   "vo": "Let it go out... and you're gone by morning. Every year, some kids vanish. Everyone says the Deer eats them. Kevin swears he heard chewing. I'm not scared of the Deer. I'm only scared of cheeseburgers. Long story. My little sister, Lulu, is scared of everything else.",
-   "flight": {
-    "stops": [
-     {
-      "type": "establish",
-      "t": 0.1,
-      "word": "Let",
-      "row": "3",
-      "place": {
-       "at": [
-        -6,
-        2.7,
-        4
-       ],
-       "r": 14
-      }
-     },
-     {
-      "type": "frame",
-      "t": 2.429,
-      "word": "Every",
-      "row": "4",
-      "subject": "hero",
-      "tpl": "ms"
-     },
-     {
-      "type": "frame",
-      "t": 4.498,
-      "word": "Everyone",
-      "row": "5",
-      "subject": "hero",
-      "tpl": "ms"
-     },
-     {
-      "type": "frame",
-      "t": 6.619,
-      "word": "Kevin",
-      "row": "6",
-      "subject": "kevin",
-      "tpl": "mcu"
-     },
-     {
-      "type": "frame",
-      "t": 8.573,
-      "word": "I'm",
-      "row": "7",
-      "subject": "hero",
-      "tpl": "ms"
-     },
-     {
-      "type": "frame",
-      "t": 9.93,
-      "word": "I'm",
-      "row": "8",
-      "subject": "hero",
-      "tpl": "cu"
-     },
-     {
-      "type": "frame",
-      "t": 12.519,
-      "word": "My",
-      "row": "9",
-      "subject": "lulu",
-      "tpl": "ms"
-     }
-    ]
-   },
-   "arrivals": [
-    0,
-    2.329,
-    4.398,
-    6.519,
-    8.473,
-    9.83,
-    12.419
-   ]
-  },
-  {
-   "id": "S10",
-   "at": 21.457,
-   "move": "flight",
-   "mood": "fun",
-   "size": "medium",
-   "loc": "n99camp",
-   "subject": "mia",
-   "see": [
-    "mia"
-   ],
-   "rows": [
-    "S10",
-    "S11",
-    "S12"
-   ],
-   "cue": [
-    21.46,
-    28.24
-   ],
-   "vo": "Night ten. Mia's fire died in the wind. Red eyes came out of the trees. By sunrise, her tent was empty.",
-   "flight": {
-    "stops": [
-     {
-      "type": "follow",
-      "t": 0.1,
-      "word": "Night",
-      "row": "10",
-      "subject": "mia"
-     },
-     {
-      "type": "frame",
-      "t": 2.848,
-      "word": "Red",
-      "row": "11",
-      "subject": "mia",
-      "tpl": "wide"
-     },
-     {
-      "type": "establish",
-      "t": 4.607,
-      "word": "By",
-      "row": "12",
-      "place": {
-       "at": [
-        6,
-        2.7,
-        0
-       ],
-       "r": 14
-      }
-     }
-    ]
-   },
-   "arrivals": [
-    0,
-    2.748,
-    4.507
-   ]
-  },
-  {
-   "id": "S13",
-   "at": 28.24,
-   "move": "flight",
-   "mood": "fun",
-   "size": "medium",
-   "loc": "n99camp",
-   "subject": "kevin",
-   "see": [
-    "kevin",
-    "hero"
-   ],
-   "rows": [
-    "S13",
-    "S14",
-    "S15",
-    "S16",
-    "S17"
-   ],
-   "cue": [
-    28.24,
-    41.64
-   ],
-   "vo": "Night thirty. Kevin fell asleep on log duty. His last words were, \"five more minutes.\" Night fifty. Three more empty tents. But every night, I saw something nobody else noticed. Far away in the forest... there was another fire.",
-   "flight": {
-    "stops": [
-     {
-      "type": "frame",
-      "t": 0.1,
-      "word": "Night",
-      "row": "13",
-      "subject": "kevin",
-      "tpl": "ms"
-     },
-     {
-      "type": "frame",
-      "t": 2.812,
-      "word": "His",
-      "row": "14",
-      "subject": "kevin",
-      "tpl": "ms"
-     },
-     {
-      "type": "frame",
-      "t": 5.25,
-      "word": "Night",
-      "row": "15",
-      "subject": "hero",
-      "tpl": "wide"
-     },
-     {
-      "type": "frame",
-      "t": 7.832,
-      "word": "But",
-      "row": "16",
-      "subject": "hero",
-      "tpl": "ms"
-     },
-     {
-      "type": "establish",
-      "t": 10.673,
-      "word": "Far",
-      "row": "17",
-      "place": {
-       "at": [
-        -6,
-        2.7,
-        4
-       ],
-       "r": 14
-      }
-     }
-    ]
-   },
-   "arrivals": [
-    0,
-    2.712,
-    5.15,
-    7.732,
-    10.573
-   ]
-  },
-  {
-   "id": "S18",
-   "at": 41.638,
-   "move": "flight",
-   "mood": "fun",
-   "size": "medium",
-   "loc": "n99camp",
-   "subject": "hero",
-   "see": [
-    "hero",
-    "lulu",
-    "kevin"
-   ],
-   "rows": [
-    "S18",
-    "S19",
-    "S20",
-    "S21",
-    "S22",
-    "S23",
-    "S24",
-    "S25",
-    "S26",
-    "S27",
-    "S28",
-    "S29",
-    "S30",
-    "S31",
-    "S32",
-    "S33",
-    "S34",
-    "S35",
-    "S36",
-    "S37",
-    "S38",
-    "S39",
-    "S40",
-    "S41",
-    "S42"
-   ],
-   "cue": [
-    41.64,
-    91.39
-   ],
-   "vo": "Night ninety-eight, it rained. Every fire in the forest hissed out. Ours too. And two red eyes stepped into our camp. It picked Lulu up like she weighed nothing. And walked back into the dark. Everyone ran for the trees. I ran after the red eyes. They led me to that faraway fire. A cave, with a fire as big as a house. And around it... every missing kid. Warm. Safe. Toasting marshmallows. Kevin was on his third. The Deer was never eating us. It carried cold kids to the one fire that never dies. But a Deer can't swing an axe. Its fire was down to the last log. So for once, we fed the fire for it. Every kid. One Deer. Every log in the forest. Its red eyes turned gold. On night ninety-nine, we all came home. And that night, footsteps stopped at our fire. We'd saved it a seat. Keep your campfire lit, and the Deer can't reach you. Let it go out... and it carries you home.",
-   "flight": {
-    "stops": [
-     {
-      "type": "frame",
-      "t": 0.1,
-      "word": "Night",
-      "row": "18",
-      "subject": "hero",
-      "tpl": "ms"
-     },
-     {
-      "type": "establish",
-      "t": 1.598,
-      "word": "Every",
-      "row": "19",
-      "place": {
-       "at": [
-        -6,
-        2.7,
-        4
-       ],
-       "r": 14
-      }
-     },
-     {
-      "type": "frame",
-      "t": 3.52,
-      "word": "Ours",
-      "row": "20",
-      "subject": "lulu",
-      "tpl": "cu"
-     },
-     {
-      "type": "reveal",
-      "t": 4.431,
-      "word": "And",
-      "row": "21",
-      "subject": "hero",
-      "tpl": "wide",
-      "dutch": {}
-     },
-     {
-      "type": "frame",
-      "t": 6.613,
-      "word": "It",
-      "row": "22",
-      "subject": "lulu",
-      "tpl": "two"
-     },
-     {
-      "type": "frame",
-      "t": 8.524,
-      "word": "And",
-      "row": "23",
-      "subject": "lulu",
-      "tpl": "wide"
-     },
-     {
-      "type": "frame",
-      "t": 9.993,
-      "word": "Everyone",
-      "row": "24",
-      "subject": "hero",
-      "tpl": "wide"
-     },
-     {
-      "type": "follow",
-      "t": 11.474,
-      "word": "I",
-      "row": "25",
-      "subject": "hero"
-     },
-     {
-      "type": "follow",
-      "t": 12.791,
-      "word": "They",
-      "row": "26",
-      "subject": "hero"
-     },
-     {
-      "type": "reveal",
-      "t": 14.614,
-      "word": "A",
-      "row": "27",
-      "subject": "hero",
-      "tpl": "wide"
-     },
-     {
-      "type": "frame",
-      "t": 17.022,
-      "word": "And",
-      "row": "28",
-      "subject": "hero",
-      "tpl": "ms"
-     },
-     {
-      "type": "frame",
-      "t": 19.279,
-      "word": "Warm.",
-      "row": "29",
-      "subject": "lulu",
-      "tpl": "ms"
-     },
-     {
-      "type": "frame",
-      "t": 21.702,
-      "word": "Kevin",
-      "row": "30",
-      "subject": "kevin",
-      "tpl": "mcu"
-     },
-     {
-      "type": "frame",
-      "t": 23.512,
-      "word": "The",
-      "row": "31",
-      "subject": "hero",
-      "tpl": "ms"
-     },
-     {
-      "type": "follow",
-      "t": 25.297,
-      "word": "It",
-      "row": "32",
-      "subject": "hero"
-     },
-     {
-      "type": "frame",
-      "t": 28.564,
-      "word": "But",
-      "row": "33",
-      "subject": "hero",
-      "tpl": "ms"
-     },
-     {
-      "type": "frame",
-      "t": 30.283,
-      "word": "Its",
-      "row": "34",
-      "subject": "hero",
-      "tpl": "ms"
-     },
-     {
-      "type": "frame",
-      "t": 32.356,
-      "word": "So",
-      "row": "35",
-      "subject": "hero",
-      "tpl": "ms"
-     },
-     {
-      "type": "frame",
-      "t": 34.591,
-      "word": "Every",
-      "row": "36",
-      "subject": "hero",
-      "tpl": "wide"
-     },
-     {
-      "type": "crash",
-      "t": 37.92,
-      "word": "Its",
-      "row": "37",
-      "subject": "hero",
-      "point": [
-       -6,
-       4.6,
-       4
-      ]
-     },
-     {
-      "type": "establish",
-      "t": 39.631,
-      "word": "On",
-      "row": "38",
-      "place": {
-       "at": [
-        -6,
-        2.7,
-        4
-       ],
-       "r": 14
-      }
-     },
-     {
-      "type": "frame",
-      "t": 41.934,
-      "word": "And",
-      "row": "39",
-      "subject": "hero",
-      "tpl": "insert"
-     },
-     {
-      "type": "frame",
-      "t": 44.279,
-      "word": "We'd",
-      "row": "40",
-      "subject": "hero",
-      "tpl": "two"
-     },
-     {
-      "type": "frame",
-      "t": 45.461,
-      "word": "Keep",
-      "row": "41",
-      "subject": "hero",
-      "tpl": "ms"
-     },
-     {
-      "type": "frame",
-      "t": 48.004,
-      "word": "Let",
-      "row": "42",
-      "subject": "hero",
-      "tpl": "two"
-     }
-    ]
-   },
-   "arrivals": [
-    0,
-    1.498,
-    3.42,
-    4.331,
-    6.513,
-    8.424,
-    9.893,
-    11.374,
-    12.691,
-    14.514,
-    16.922,
-    19.179,
-    21.602,
-    23.412,
-    25.197,
-    28.464,
-    30.183,
-    32.256,
-    34.491,
-    37.82,
-    39.531,
-    41.834,
-    44.179,
-    45.361,
-    47.904
-   ]
-  }
- ],
  "fx3": [
   {
    "kind": "campfire",
+   "id": "key_1",
+   "at": [
+    1.9,
+    4.7,
+    1.5
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 4800,
+    "range": 184.92,
+    "up": 0
+   },
+   "fade": {
+    "at": 0,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 3.75,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_3",
+   "at": [
+    13.52,
+    3.8,
+    -0.36
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     1,
+     0.82,
+     0.72
+    ],
+    "i": 160,
+    "range": 128.47,
+    "up": 0
+   },
+   "fade": {
+    "at": 6.383,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 8.8,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_4",
+   "at": [
+    170.32,
+    7.8,
+    3.3
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 1518.72,
+    "range": 156.86,
+    "up": 0
+   },
+   "fade": {
+    "at": 8.8,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 10.883,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_5",
+   "at": [
+    -0.337,
+    5.8,
+    2.379
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 160,
+    "range": 91.54,
+    "up": 0
+   },
+   "fade": {
+    "at": 10.883,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 13,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_6",
+   "at": [
+    -2.813,
+    5.7,
+    0.725
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 160,
+    "range": 90,
+    "up": 0
+   },
+   "fade": {
+    "at": 13,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 14.95,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_7",
+   "at": [
+    0.602,
+    5.2,
+    1.654
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 160,
+    "range": 98.69,
+    "up": 0
+   },
+   "fade": {
+    "at": 14.95,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 16.317,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_8",
+   "at": [
+    0.828,
+    6.1,
+    2.274
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 160,
+    "range": 90,
+    "up": 0
+   },
+   "fade": {
+    "at": 16.317,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 18.9,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_9",
+   "at": [
+    14.04,
+    4.8,
+    7.531
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 3840,
+    "range": 100.64,
+    "up": 0
+   },
+   "fade": {
+    "at": 18.9,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 21.45,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_10a",
+   "at": [
+    5.7,
+    5.3,
+    -12.3
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 1210.72,
+    "range": 116.98,
+    "up": 0
+   },
+   "fade": {
+    "at": 21.45,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 21.9,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_10b",
+   "at": [
+    4.26,
+    3.4,
+    10.63
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 4329.76,
+    "range": 110.21,
+    "up": 0
+   },
+   "fade": {
+    "at": 21.9,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 24.3,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_12",
+   "at": [
+    4.46,
+    3,
+    21.06
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     1,
+     0.82,
+     0.72
+    ],
+    "i": 4800,
+    "range": 216.76,
+    "up": 0
+   },
+   "fade": {
+    "at": 26.067,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 28.233,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_13a",
+   "at": [
+    5.7,
+    5.3,
+    -12.3
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 1118.72,
+    "range": 116.98,
+    "up": 0
+   },
+   "fade": {
+    "at": 28.233,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 28.683,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_13b",
+   "at": [
+    -9.64,
+    4.4,
+    7.35
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 204.8,
+    "range": 99.07,
+    "up": 0
+   },
+   "fade": {
+    "at": 28.683,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 31.05,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_14a",
+   "at": [
+    -9.1,
+    5.4,
+    7.44
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 267.04,
+    "range": 114.12,
+    "up": 0
+   },
+   "fade": {
+    "at": 31.05,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 33.25,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_14b",
+   "at": [
+    -8.22,
+    3.2,
+    5.8
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 3840,
+    "range": 95.09,
+    "up": 0
+   },
+   "fade": {
+    "at": 33.25,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 33.483,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_15a",
+   "at": [
+    5.7,
+    5.3,
+    -12.3
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 1079.2,
+    "range": 116.98,
+    "up": 0
+   },
+   "fade": {
+    "at": 33.483,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 33.933,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_15b",
+   "at": [
+    7.7,
+    4.4,
+    1.2
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 4800,
+    "range": 218.57,
+    "up": 0
+   },
+   "fade": {
+    "at": 33.933,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 36.067,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_16",
+   "at": [
+    6.24,
+    6.2,
+    3
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 426.24,
+    "range": 100.75,
+    "up": 0
+   },
+   "fade": {
+    "at": 36.067,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 38.917,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_18a",
+   "at": [
+    5.7,
+    5.3,
+    -12.3
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 1073.76,
+    "range": 116.98,
+    "up": 0
+   },
+   "fade": {
+    "at": 41.633,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 42.083,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_18b",
+   "at": [
+    2.573,
+    6.4,
+    2.054
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 508.96,
+    "range": 99.69,
+    "up": 0
+   },
+   "fade": {
+    "at": 42.083,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 43.233,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_20",
+   "at": [
+    1.301,
+    4.9,
+    1.575
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 449.28,
+    "range": 90,
+    "up": 0
+   },
+   "fade": {
+    "at": 45.15,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 46.067,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_21",
+   "at": [
+    -3.5,
+    8.8,
+    1.17
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 3293.28,
+    "range": 140.43,
+    "up": 0
+   },
+   "fade": {
+    "at": 46.067,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 48.25,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_22",
+   "at": [
+    0.32,
+    10.4,
+    0.36
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     1,
+     0.62,
+     0.3
+    ],
+    "i": 1280,
+    "range": 139.43,
+    "up": 0
+   },
+   "fade": {
+    "at": 48.25,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 50.167,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_23",
+   "at": [
+    -8.15,
+    11.3,
+    2.22
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 1128.64,
+    "range": 150.77,
+    "up": 0
+   },
+   "fade": {
+    "at": 50.167,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 51.633,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_24",
+   "at": [
+    -2,
+    4.8,
+    4.4
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 4250.4,
+    "range": 215.1,
+    "up": 0
+   },
+   "fade": {
+    "at": 51.633,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 53.117,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_27",
+   "at": [
+    -259.1,
+    8.3,
+    21.2
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 1084,
+    "range": 415.92,
+    "up": 0
+   },
+   "fade": {
+    "at": 56.25,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 58.667,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_28",
+   "at": [
+    -261.2,
+    5.8,
+    3.85
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 3988.48,
+    "range": 213.49,
+    "up": 0
+   },
+   "fade": {
+    "at": 58.667,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 60.917,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_29",
+   "at": [
+    -267.554,
+    4.4,
+    1.507
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 199.2,
+    "range": 90,
+    "up": 0
+   },
+   "fade": {
+    "at": 60.917,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 63.333,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_30",
+   "at": [
+    -255.826,
+    5.5,
+    6.459
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 200.32,
+    "range": 90,
+    "up": 0
+   },
+   "fade": {
+    "at": 63.333,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 65.15,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_31",
+   "at": [
+    -260,
+    10.8,
+    -2.4
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 160,
+    "range": 250.85,
+    "up": 0
+   },
+   "fade": {
+    "at": 65.15,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 66.933,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_33",
+   "at": [
+    -259.32,
+    8.4,
+    -2.92
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 80,
+    "range": 211.56,
+    "up": 0
+   },
+   "fade": {
+    "at": 70.2,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 71.917,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_34",
+   "at": [
+    -258.2,
+    6.3,
+    4.8
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 4384.48,
+    "range": 186.14,
+    "up": 0
+   },
+   "fade": {
+    "at": 71.917,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 74,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_35",
+   "at": [
+    -260.25,
+    5.2,
+    13.3
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 364.96,
+    "range": 121.64,
+    "up": 0
+   },
+   "fade": {
+    "at": 74,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 76.233,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_36",
+   "at": [
+    -259.7,
+    8.3,
+    5.1
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 160,
+    "range": 188.89,
+    "up": 0
+   },
+   "fade": {
+    "at": 76.233,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 79.55,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_38a",
+   "at": [
+    5.7,
+    5.3,
+    -12.3
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     1,
+     0.82,
+     0.72
+    ],
+    "i": 1434.88,
+    "range": 116.98,
+    "up": 0
+   },
+   "fade": {
+    "at": 81.267,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 81.717,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_38b",
+   "at": [
+    -12.1,
+    5.8,
+    39.2
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     1,
+     0.82,
+     0.72
+    ],
+    "i": 268.8,
+    "range": 215.36,
+    "up": 0
+   },
+   "fade": {
+    "at": 81.717,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 83.567,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_40",
+   "at": [
+    3.16,
+    6.3,
+    3.35
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 998.24,
+    "range": 132.46,
+    "up": 0
+   },
+   "fade": {
+    "at": 85.917,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 87.1,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_41",
+   "at": [
+    3.7,
+    6.8,
+    3.9
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 1186.88,
+    "range": 149.94,
+    "up": 0
+   },
+   "fade": {
+    "at": 87.1,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 89.65,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "key_42",
+   "at": [
+    2.01,
+    10.8,
+    4.98
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.55,
+     0.72,
+     1
+    ],
+    "i": 1955.52,
+    "range": 168.01,
+    "up": 0
+   },
+   "fade": {
+    "at": 89.65,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 92.15,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "L_campfire_0",
+   "at": [
+    0,
+    1.04,
+    0
+   ],
+   "scale": 0.01,
+   "seed": 3,
+   "light": {
+    "i": 115,
+    "range": 80,
+    "up": 0
+   },
+   "out": {
+    "at": 44.108,
+    "dur": 1.4
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "L_campfire_1",
+   "at": [
+    0,
+    1.04,
+    0
+   ],
+   "scale": 0.01,
+   "seed": 3,
+   "light": {
+    "i": 115,
+    "range": 80,
+    "up": 0
+   },
+   "fade": {
+    "at": 81.269,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "L_tentfire0_0",
+   "at": [
+    2.13,
+    0.49,
+    9.4
+   ],
+   "scale": 0.01,
+   "seed": 11,
+   "light": {
+    "i": 51.75,
+    "range": 53.666,
+    "up": 0
+   },
+   "out": {
+    "at": 23.17,
+    "dur": 0.8
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "L_tentfire1_0",
+   "at": [
+    10.34,
+    0.49,
+    0.8
+   ],
+   "scale": 0.01,
+   "seed": 12,
+   "light": {
+    "i": 51.75,
+    "range": 53.666,
+    "up": 0
+   },
+   "out": {
+    "at": 44.08,
+    "dur": 0.6
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "L_tentfire2_0",
+   "at": [
+    2.1,
+    0.49,
+    -9.67
+   ],
+   "scale": 0.01,
+   "seed": 13,
+   "light": {
+    "i": 51.75,
+    "range": 53.666,
+    "up": 0
+   },
+   "out": {
+    "at": 44.08,
+    "dur": 0.6
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "L_tentfire3_0",
+   "at": [
+    -10.86,
+    0.49,
+    -4.67
+   ],
+   "scale": 0.01,
+   "seed": 14,
+   "light": {
+    "i": 51.75,
+    "range": 53.666,
+    "up": 0
+   },
+   "out": {
+    "at": 44.08,
+    "dur": 0.6
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "L_bonfireBig_0",
+   "at": [
+    -260,
+    8.54,
+    0
+   ],
+   "scale": 0.01,
+   "seed": 7,
+   "light": {
+    "i": 552.5,
+    "range": 291.548,
+    "up": 0
+   },
+   "fade": {
+    "at": 54.752,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 72.91,
+    "dur": 0.05
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "L_bonfireLow_0",
+   "at": [
+    -260,
+    3.4400000000000004,
+    0
+   ],
+   "scale": 0.01,
+   "seed": 7,
+   "light": {
+    "i": 221,
+    "range": 184.391,
+    "up": 0
+   },
+   "fade": {
+    "at": 72.96,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   },
+   "out": {
+    "at": 78.15,
+    "dur": 0.05
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "L_bonfireRoar_0",
+   "at": [
+    -260,
+    13.64,
+    0
+   ],
+   "scale": 0.01,
+   "seed": 7,
+   "light": {
+    "i": 884,
+    "range": 368.782,
+    "up": 0
+   },
+   "fade": {
+    "at": 78.2,
+    "from": 0,
+    "to": 1,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "orb",
+   "id": "treeLantern",
+   "at": [
+    172,
+    0.9,
+    3.2
+   ],
+   "r": 0.22,
+   "color": "#ffb04a",
+   "hdr": 3,
+   "lightI": 2.6,
+   "range": 9,
+   "fade": {
+    "at": 8.608,
+    "from": 0,
+    "to": 1,
+    "dur": 0.05
+   }
+  }
+ ],
+ "fireWin": [
+  {
    "id": "campfire",
    "at": [
     0,
     0.04,
     0
    ],
+   "scale": 1,
    "seed": 3,
-   "logs": true
+   "logs": true,
+   "win": [
+    [
+     0,
+     45.508
+    ],
+    [
+     81.269,
+     93.149
+    ]
+   ],
+   "dur": 1.4
   },
   {
-   "kind": "campfire",
    "id": "tentfire0",
    "at": [
     2.13,
@@ -2792,10 +3643,16 @@
     9.4
    ],
    "scale": 0.45,
-   "seed": 11
+   "seed": 11,
+   "win": [
+    [
+     0,
+     23.97
+    ]
+   ],
+   "dur": 0.8
   },
   {
-   "kind": "campfire",
    "id": "tentfire1",
    "at": [
     10.34,
@@ -2803,10 +3660,16 @@
     0.8
    ],
    "scale": 0.45,
-   "seed": 12
+   "seed": 12,
+   "win": [
+    [
+     0,
+     44.68
+    ]
+   ],
+   "dur": 0.6
   },
   {
-   "kind": "campfire",
    "id": "tentfire2",
    "at": [
     2.1,
@@ -2814,10 +3677,16 @@
     -9.67
    ],
    "scale": 0.45,
-   "seed": 13
+   "seed": 13,
+   "win": [
+    [
+     0,
+     44.68
+    ]
+   ],
+   "dur": 0.6
   },
   {
-   "kind": "campfire",
    "id": "tentfire3",
    "at": [
     -10.86,
@@ -2825,7 +3694,68 @@
     -4.67
    ],
    "scale": 0.45,
-   "seed": 14
+   "seed": 14,
+   "win": [
+    [
+     0,
+     44.68
+    ]
+   ],
+   "dur": 0.6
+  },
+  {
+   "id": "bonfireBig",
+   "at": [
+    -260,
+    0.04,
+    0
+   ],
+   "scale": 8.5,
+   "seed": 7,
+   "logs": true,
+   "win": [
+    [
+     54.752,
+     72.96
+    ]
+   ],
+   "dur": 0.05
+  },
+  {
+   "id": "bonfireLow",
+   "at": [
+    -260,
+    0.04,
+    0
+   ],
+   "scale": 3.4000000000000004,
+   "seed": 7,
+   "logs": true,
+   "win": [
+    [
+     72.96,
+     78.2
+    ]
+   ],
+   "dur": 0.05
+  },
+  {
+   "id": "bonfireRoar",
+   "at": [
+    -260,
+    0.04,
+    0
+   ],
+   "scale": 13.600000000000001,
+   "seed": 7,
+   "logs": true,
+   "win": [
+    [
+     78.2,
+     93.149
+    ]
+   ],
+   "dur": 0.05
   }
  ],
  "worldState": {
@@ -2919,8 +3849,933 @@
   "at": 41.838,
   "dur": 1
  },
- "lookV3": true,
- "look4": "v3ForestNight",
- "twos": false,
- "rig": "r6"
+ "shots": [
+  {
+   "id": "A01",
+   "at": 0,
+   "move": "flight",
+   "mood": "fun",
+   "size": "medium",
+   "loc": "n99camp",
+   "subject": "hero",
+   "see": [
+    "hero"
+   ],
+   "rows": [
+    "S01",
+    "S02"
+   ],
+   "cue": [
+    0,
+    6.379
+   ],
+   "vo": "In this town, every kid spends 99 nights in the forest. Keep your campfire lit, and the Deer can't reach you.",
+   "flight": {
+    "stops": [
+     {
+      "type": "frame",
+      "t": 0.1,
+      "word": "In",
+      "row": "1",
+      "tpl": "ms",
+      "subject": "hero"
+     },
+     {
+      "type": "reveal",
+      "t": 3.753,
+      "word": "Keep",
+      "row": "2",
+      "subject": "hero",
+      "tpl": "wide"
+     }
+    ]
+   },
+   "arrivals": [
+    0,
+    3.653
+   ],
+   "openHit": true
+  },
+  {
+   "id": "A03",
+   "at": 6.379,
+   "move": "flight",
+   "mood": "fun",
+   "size": "wide",
+   "loc": "n99camp",
+   "subject": "hero",
+   "see": [],
+   "rows": [
+    "S03"
+   ],
+   "cue": [
+    6.379,
+    8.808
+   ],
+   "vo": "Let it go out... and you're gone by morning.",
+   "flight": {
+    "stops": [
+     {
+      "type": "establish",
+      "t": 0.1,
+      "word": "Let",
+      "row": "3",
+      "place": {
+       "at": [
+        0,
+        2.7,
+        0
+       ],
+       "r": 14
+      }
+     }
+    ]
+   },
+   "arrivals": [
+    0
+   ],
+   "hookLight": true
+  },
+  {
+   "id": "A04",
+   "at": 8.808,
+   "move": "flight",
+   "mood": "fun",
+   "size": "medium",
+   "loc": "n99camp",
+   "subject": "hero",
+   "see": [
+    "hero"
+   ],
+   "rows": [
+    "S04"
+   ],
+   "cue": [
+    8.808,
+    10.877
+   ],
+   "vo": "Every year, some kids vanish.",
+   "flight": {
+    "stops": [
+     {
+      "type": "frame",
+      "t": 0.1,
+      "word": "Every",
+      "row": "4",
+      "subject": "hero",
+      "tpl": "ms"
+     }
+    ]
+   },
+   "arrivals": [
+    0
+   ]
+  },
+  {
+   "id": "A05",
+   "at": 10.877,
+   "move": "flight",
+   "mood": "fun",
+   "size": "medium",
+   "loc": "n99camp",
+   "subject": "hero",
+   "see": [
+    "hero",
+    "kevin",
+    "lulu",
+    "mia"
+   ],
+   "rows": [
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11"
+   ],
+   "cue": [
+    10.877,
+    26.064
+   ],
+   "vo": "Everyone says the Deer eats them. Kevin swears he heard chewing. I'm not scared of the Deer. I'm only scared of cheeseburgers. Long story. My little sister, Lulu, is scared of everything else. Night ten. Mia's fire died in the wind. Red eyes came out of the trees.",
+   "flight": {
+    "stops": [
+     {
+      "type": "frame",
+      "t": 0.1,
+      "word": "Everyone",
+      "row": "5",
+      "subject": "hero",
+      "tpl": "ms"
+     },
+     {
+      "type": "frame",
+      "t": 2.121,
+      "word": "Kevin",
+      "row": "6",
+      "subject": "kevin",
+      "tpl": "mcu"
+     },
+     {
+      "type": "frame",
+      "t": 4.075,
+      "word": "I'm",
+      "row": "7",
+      "subject": "hero",
+      "tpl": "ms"
+     },
+     {
+      "type": "frame",
+      "t": 5.432,
+      "word": "I'm",
+      "row": "8",
+      "subject": "hero",
+      "tpl": "cu"
+     },
+     {
+      "type": "frame",
+      "t": 8.021,
+      "word": "My",
+      "row": "9",
+      "subject": "lulu",
+      "tpl": "ms"
+     },
+     {
+      "type": "follow",
+      "t": 10.68,
+      "word": "Night",
+      "row": "10",
+      "subject": "mia"
+     },
+     {
+      "type": "frame",
+      "t": 13.428,
+      "word": "Red",
+      "row": "11",
+      "subject": "mia",
+      "tpl": "wide"
+     }
+    ]
+   },
+   "arrivals": [
+    0,
+    2.021,
+    3.975,
+    5.332,
+    7.921,
+    10.58,
+    13.328
+   ]
+  },
+  {
+   "id": "A12",
+   "at": 26.064,
+   "move": "flight",
+   "mood": "fun",
+   "size": "wide",
+   "loc": "n99camp",
+   "subject": "hero",
+   "see": [],
+   "rows": [
+    "S12"
+   ],
+   "cue": [
+    26.064,
+    28.24
+   ],
+   "vo": "By sunrise, her tent was empty.",
+   "flight": {
+    "stops": [
+     {
+      "type": "establish",
+      "t": 0.1,
+      "word": "By",
+      "row": "12",
+      "place": {
+       "at": [
+        0,
+        2.7,
+        0
+       ],
+       "r": 14
+      }
+     }
+    ]
+   },
+   "arrivals": [
+    0
+   ],
+   "hookLight": true
+  },
+  {
+   "id": "A13",
+   "at": 28.24,
+   "move": "flight",
+   "mood": "fun",
+   "size": "medium",
+   "loc": "n99camp",
+   "subject": "kevin",
+   "see": [
+    "kevin",
+    "hero"
+   ],
+   "rows": [
+    "S13",
+    "S14",
+    "S15",
+    "S16"
+   ],
+   "cue": [
+    28.24,
+    38.913
+   ],
+   "vo": "Night thirty. Kevin fell asleep on log duty. His last words were, \"five more minutes.\" Night fifty. Three more empty tents. But every night, I saw something nobody else noticed.",
+   "flight": {
+    "stops": [
+     {
+      "type": "frame",
+      "t": 0.1,
+      "word": "Night",
+      "row": "13",
+      "subject": "kevin",
+      "tpl": "ms"
+     },
+     {
+      "type": "frame",
+      "t": 2.812,
+      "word": "His",
+      "row": "14",
+      "subject": "kevin",
+      "tpl": "ms"
+     },
+     {
+      "type": "frame",
+      "t": 5.25,
+      "word": "Night",
+      "row": "15",
+      "subject": "hero",
+      "tpl": "wide"
+     },
+     {
+      "type": "frame",
+      "t": 7.832,
+      "word": "But",
+      "row": "16",
+      "subject": "hero",
+      "tpl": "ms"
+     }
+    ]
+   },
+   "arrivals": [
+    0,
+    2.712,
+    5.15,
+    7.732
+   ]
+  },
+  {
+   "id": "A17",
+   "at": 38.913,
+   "move": "flight",
+   "mood": "fun",
+   "size": "wide",
+   "loc": "n99camp",
+   "subject": "hero",
+   "see": [],
+   "rows": [
+    "S17"
+   ],
+   "cue": [
+    38.913,
+    41.638
+   ],
+   "vo": "Far away in the forest... there was another fire.",
+   "flight": {
+    "stops": [
+     {
+      "type": "establish",
+      "t": 0.1,
+      "word": "Far",
+      "row": "17",
+      "place": {
+       "at": [
+        340,
+        28,
+        0
+       ],
+       "r": 18
+      }
+     }
+    ]
+   },
+   "arrivals": [
+    0
+   ]
+  },
+  {
+   "id": "A18",
+   "at": 41.638,
+   "move": "flight",
+   "mood": "fun",
+   "size": "medium",
+   "loc": "n99camp",
+   "subject": "hero",
+   "see": [
+    "hero"
+   ],
+   "rows": [
+    "S18"
+   ],
+   "cue": [
+    41.638,
+    43.236
+   ],
+   "vo": "Night ninety-eight, it rained.",
+   "flight": {
+    "stops": [
+     {
+      "type": "frame",
+      "t": 0.1,
+      "word": "Night",
+      "row": "18",
+      "subject": "hero",
+      "tpl": "ms"
+     }
+    ]
+   },
+   "arrivals": [
+    0
+   ]
+  },
+  {
+   "id": "A19",
+   "at": 43.236,
+   "move": "flight",
+   "mood": "fun",
+   "size": "wide",
+   "loc": "n99camp",
+   "subject": "hero",
+   "see": [],
+   "rows": [
+    "S19"
+   ],
+   "cue": [
+    43.236,
+    45.158
+   ],
+   "vo": "Every fire in the forest hissed out.",
+   "flight": {
+    "stops": [
+     {
+      "type": "establish",
+      "t": 0.1,
+      "word": "Every",
+      "row": "19",
+      "place": {
+       "at": [
+        340,
+        28,
+        0
+       ],
+       "r": 18
+      }
+     }
+    ]
+   },
+   "arrivals": [
+    0
+   ]
+  },
+  {
+   "id": "A20",
+   "at": 45.158,
+   "move": "flight",
+   "mood": "fun",
+   "size": "close",
+   "loc": "n99camp",
+   "subject": "lulu",
+   "see": [
+    "lulu",
+    "hero",
+    "e0"
+   ],
+   "rows": [
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S25"
+   ],
+   "cue": [
+    45.158,
+    54.429
+   ],
+   "vo": "Ours too. And two red eyes stepped into our camp. It picked Lulu up like she weighed nothing. And walked back into the dark. Everyone ran for the trees. I ran after the red eyes.",
+   "flight": {
+    "stops": [
+     {
+      "type": "frame",
+      "t": 0.1,
+      "word": "Ours",
+      "row": "20",
+      "subject": "lulu",
+      "tpl": "cu"
+     },
+     {
+      "type": "reveal",
+      "t": 0.911,
+      "word": "And",
+      "row": "21",
+      "subject": "hero",
+      "tpl": "wide",
+      "dutch": {}
+     },
+     {
+      "type": "frame",
+      "t": 3.093,
+      "word": "It",
+      "row": "22",
+      "subject": "lulu",
+      "tpl": "two"
+     },
+     {
+      "type": "frame",
+      "t": 5.004,
+      "word": "And",
+      "row": "23",
+      "subject": "lulu",
+      "tpl": "wide"
+     },
+     {
+      "type": "frame",
+      "t": 6.473,
+      "word": "Everyone",
+      "row": "24",
+      "subject": "e0",
+      "tpl": "wide"
+     },
+     {
+      "type": "follow",
+      "t": 7.954,
+      "word": "I",
+      "row": "25",
+      "subject": "hero"
+     }
+    ]
+   },
+   "arrivals": [
+    0,
+    0.811,
+    2.993,
+    4.904,
+    6.373,
+    7.854
+   ]
+  },
+  {
+   "id": "A26",
+   "at": 54.429,
+   "move": "flight",
+   "mood": "fun",
+   "size": "medium",
+   "loc": "n99camp",
+   "subject": "hero",
+   "see": [
+    "hero"
+   ],
+   "rows": [
+    "S26"
+   ],
+   "cue": [
+    54.429,
+    56.252
+   ],
+   "vo": "They led me to that faraway fire.",
+   "flight": {
+    "stops": [
+     {
+      "type": "follow",
+      "t": 0.1,
+      "word": "They",
+      "row": "26",
+      "subject": "hero"
+     }
+    ]
+   },
+   "arrivals": [
+    0
+   ]
+  },
+  {
+   "id": "A27-0",
+   "at": 56.252,
+   "move": "flight",
+   "mood": "fun",
+   "size": "wide",
+   "loc": "n99camp",
+   "subject": "hero",
+   "see": [
+    "hero",
+    "mia",
+    "lulu",
+    "kevin"
+   ],
+   "rows": [
+    "S27",
+    "S28",
+    "S29",
+    "S30",
+    "S31"
+   ],
+   "cue": [
+    56.252,
+    66.935
+   ],
+   "vo": "A cave, with a fire as big as a house. And around it... every missing kid. Warm. Safe. Toasting marshmallows. Kevin was on his third. The Deer was never eating us.",
+   "flight": {
+    "stops": [
+     {
+      "type": "reveal",
+      "t": 0.1,
+      "word": "A",
+      "row": "27",
+      "subject": "hero",
+      "tpl": "wide"
+     },
+     {
+      "type": "frame",
+      "t": 2.408,
+      "word": "And",
+      "row": "28",
+      "subject": "mia",
+      "tpl": "ms"
+     },
+     {
+      "type": "frame",
+      "t": 4.665,
+      "word": "Warm.",
+      "row": "29",
+      "subject": "lulu",
+      "tpl": "ms"
+     },
+     {
+      "type": "frame",
+      "t": 7.088,
+      "word": "Kevin",
+      "row": "30",
+      "subject": "kevin",
+      "tpl": "mcu"
+     },
+     {
+      "type": "frame",
+      "t": 8.898,
+      "word": "The",
+      "row": "31",
+      "subject": "hero",
+      "tpl": "ms"
+     }
+    ]
+   },
+   "arrivals": [
+    0,
+    2.308,
+    4.565,
+    6.988,
+    8.798
+   ]
+  },
+  {
+   "id": "A32",
+   "at": 66.935,
+   "move": "flight",
+   "mood": "fun",
+   "size": "wide",
+   "loc": "n99camp",
+   "subject": "hero",
+   "see": [
+    "hero"
+   ],
+   "rows": [
+    "S32"
+   ],
+   "cue": [
+    66.935,
+    70.202
+   ],
+   "vo": "It carried cold kids to the one fire that never dies.",
+   "flight": {
+    "stops": [
+     {
+      "type": "follow",
+      "t": 0.1,
+      "word": "It",
+      "row": "32",
+      "subject": "hero"
+     }
+    ]
+   },
+   "arrivals": [
+    0
+   ]
+  },
+  {
+   "id": "A33-0",
+   "at": 70.202,
+   "move": "flight",
+   "mood": "fun",
+   "size": "medium",
+   "loc": "n99camp",
+   "subject": "hero",
+   "see": [
+    "hero"
+   ],
+   "rows": [
+    "S33",
+    "S34"
+   ],
+   "cue": [
+    70.202,
+    72.96
+   ],
+   "vo": "But a Deer can't swing an axe. Its fire was down to the last log.",
+   "flight": {
+    "stops": [
+     {
+      "type": "frame",
+      "t": 0.1,
+      "word": "But",
+      "row": "33",
+      "subject": "hero",
+      "tpl": "ms"
+     },
+     {
+      "type": "frame",
+      "t": 1.719,
+      "word": "Its",
+      "row": "34",
+      "subject": "hero",
+      "tpl": "ms"
+     }
+    ]
+   },
+   "arrivals": [
+    0,
+    1.619
+   ]
+  },
+  {
+   "id": "A34-1",
+   "at": 72.96,
+   "move": "flight",
+   "mood": "fun",
+   "size": "medium",
+   "loc": "n99camp",
+   "subject": "hero",
+   "see": [
+    "hero"
+   ],
+   "rows": [
+    "S34",
+    "S35",
+    "S36"
+   ],
+   "cue": [
+    72.96,
+    78.2
+   ],
+   "vo": "Its fire was down to the last log. So for once, we fed the fire for it. Every kid. One Deer. Every log in the forest.",
+   "flight": {
+    "stops": [
+     {
+      "type": "frame",
+      "tpl": "ms",
+      "word": "",
+      "row": "34",
+      "subject": "hero",
+      "side": -1,
+      "t": 0.1
+     },
+     {
+      "type": "frame",
+      "t": 1.034,
+      "word": "So",
+      "row": "35",
+      "subject": "hero",
+      "tpl": "ms"
+     },
+     {
+      "type": "frame",
+      "t": 3.269,
+      "word": "Every",
+      "row": "36",
+      "subject": "hero",
+      "tpl": "wide"
+     }
+    ]
+   },
+   "arrivals": [
+    0,
+    0.934,
+    3.169
+   ]
+  },
+  {
+   "id": "A36-2",
+   "at": 78.2,
+   "move": "flight",
+   "mood": "fun",
+   "size": "wide",
+   "loc": "n99camp",
+   "subject": "hero",
+   "see": [
+    "hero",
+    "DEER"
+   ],
+   "rows": [
+    "S36",
+    "S37"
+   ],
+   "cue": [
+    78.2,
+    81.269
+   ],
+   "vo": "Every kid. One Deer. Every log in the forest. Its red eyes turned gold.",
+   "flight": {
+    "stops": [
+     {
+      "type": "frame",
+      "tpl": "wide",
+      "word": "",
+      "row": "36",
+      "subject": "hero",
+      "side": -1,
+      "t": 0.1
+     },
+     {
+      "type": "crash",
+      "t": 1.358,
+      "word": "Its",
+      "row": "37",
+      "subject": "DEER",
+      "point": [
+       -6,
+       4.6,
+       4
+      ]
+     }
+    ]
+   },
+   "arrivals": [
+    0,
+    1.258
+   ]
+  },
+  {
+   "id": "A38",
+   "at": 81.269,
+   "move": "flight",
+   "mood": "fun",
+   "size": "wide",
+   "loc": "n99camp",
+   "subject": "hero",
+   "see": [],
+   "rows": [
+    "S38"
+   ],
+   "cue": [
+    81.269,
+    83.572
+   ],
+   "vo": "On night ninety-nine, we all came home.",
+   "flight": {
+    "stops": [
+     {
+      "type": "establish",
+      "t": 0.1,
+      "word": "On",
+      "row": "38",
+      "place": {
+       "at": [
+        0,
+        2.7,
+        0
+       ],
+       "r": 14
+      }
+     }
+    ]
+   },
+   "arrivals": [
+    0
+   ],
+   "hookLight": true
+  },
+  {
+   "id": "A39",
+   "at": 83.572,
+   "move": "flight",
+   "mood": "fun",
+   "size": "insert",
+   "loc": "n99camp",
+   "subject": "hero",
+   "see": [
+    "hero"
+   ],
+   "rows": [
+    "S39",
+    "S40",
+    "S41",
+    "S42"
+   ],
+   "cue": [
+    83.572,
+    92.149
+   ],
+   "vo": "And that night, footsteps stopped at our fire. We'd saved it a seat. Keep your campfire lit, and the Deer can't reach you. Let it go out... and it carries you home.",
+   "flight": {
+    "stops": [
+     {
+      "type": "frame",
+      "t": 0.1,
+      "word": "And",
+      "row": "39",
+      "subject": "hero",
+      "tpl": "insert"
+     },
+     {
+      "type": "frame",
+      "t": 2.345,
+      "word": "We'd",
+      "row": "40",
+      "subject": "hero",
+      "tpl": "two"
+     },
+     {
+      "type": "frame",
+      "t": 3.527,
+      "word": "Keep",
+      "row": "41",
+      "subject": "hero",
+      "tpl": "ms"
+     },
+     {
+      "type": "frame",
+      "t": 6.07,
+      "word": "Let",
+      "row": "42",
+      "subject": "hero",
+      "tpl": "two"
+     }
+    ]
+   },
+   "arrivals": [
+    0,
+    2.245,
+    3.427,
+    5.97
+   ]
+  }
+ ]
 }

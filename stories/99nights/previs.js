@@ -210,7 +210,51 @@ const specFor = name => { const V = VARIANTS[name], keys = V.keys === false ? []
     shots: sh.map(({set: _s2, row, boardInsert, variant, ...x}) => ({...x, subject: undefined, ...(V.look4 ? {hookLight: true} : {})}))}; };
 for (const name of Object.keys(VARIANTS)) writeFileSync(`${D}/build/previs-${name}.json`, JSON.stringify(specFor(name), null, 1) + '\n');
 writeFileSync(`${D}/build/see.json`, JSON.stringify(see, null, 1) + '\n');
-// the committed episode.json = the base spec (flight shots by place, cast slots, cues) + the blocked cast / fires / rain / board state; camera = the brief2spec flight stops
-writeFileSync(`${D}/episode.json`, JSON.stringify({...BASE, cast: {...BASE.cast, ...cast}, fx3: FX3.camp, worldState, rain: {at: S0(18) + .2, dur: 1.0}, rig: 'r6', lookV3: true, look4: 'v3ForestNight', twos: false,
-  note: 'PREVIS spec: the brief2spec output (stories/99nights/BRIEF.md) blocked by stories/99nights/previs.js (cast marks, Deer, fires, rain, board state).'}, null, 1) + '\n');
-console.log(JSON.stringify({rows: ROWS.length, shotsInSpec: sh.length, frames: f, end: END, cast: Object.keys(cast).length, see: see.length}));
+// ======================= ANIMATIC spec (episode.json) =======================
+// brief2spec cannot see the n99* places (parts/library6.json is outside the episode lane), so it groups all 42 rows into 5 flights. Here the flight shots are regrouped by PLACE + LOOK (cut on a change),
+// the stops come from the brief2spec stops (type / word times), the subjects from the blocking (`la`), the fires from spec.fireWin (world.js) + light-only fx3 entries with on-windows.
+const rowInfo = {}; for (const s of shots) rowInfo[s.n] = {set: s.set, dawn: s.variant === 'camp-dawn', la: s.la, sub: s.sub, size: s.size};
+const PLACE = {camp: [CX, 2.7, CZ], tree: [TX, 3, TZ], cliff: [KX, CLIFF_Y + 2, KZ], cave: [VX, 4, VZ]};
+const absStops = BASE.shots.flatMap(b => b.flight.stops.map(st => ({...st, abs: r3(b.at + st.t), mood: b.mood, size0: b.size})));
+const CUT_AT = {34: T(34), 36: T(36)};   // rows 34 / 36: CUT on the sync word to the cave-low / cave-roar fire (director): the first part of the row stays in the previous flight
+const stopsOf = n => absStops.filter(x => +x.row === n).map(st => { const ri = rowInfo[n] ?? {}, subj = ri.la?.[0] ?? st.subject; let o = {...st};
+  if (n === 1) { o.type = 'frame'; delete o.place; o.tpl = 'ms'; o.subject = 'hero'; }
+  else if (o.type === 'establish') { o.place = {at: PLACE[ri.set] ?? PLACE.camp, r: ri.set === 'cliff' ? 18 : 14}; }
+  else if (o.type === 'crash') { o.subject = 'DEER'; }
+  else if (o.type === 'follow') { o.subject = subj ?? o.subject; }
+  else if (o.type !== 'establish') { o.subject = subj ?? o.subject; if (o.subject === 'DEER') o.subject = (ri.la?.[0]) ?? 'hero'; }
+  return o; });
+const rowsAbs = []; for (const n of ROWS.map(r => r.n)) for (const st of stopsOf(n)) rowsAbs.push({...st, n});
+const extra = (n, t, o) => rowsAbs.push({n, abs: t, type: 'frame', tpl: 'ms', word: '', row: String(n), ...o});
+{ const r34 = rowsAbs.find(x => x.n === 34), r36 = rowsAbs.find(x => x.n === 36); extra(34, CUT_AT[34] + .02, {subject: 'hero', side: -1}); extra(36, CUT_AT[36] + .02, {tpl: 'wide', subject: 'hero', side: -1}); void r34; void r36; }
+rowsAbs.sort((a, b) => a.abs - b.abs);
+const keyOf = a => { const ri = rowInfo[a.n] ?? {}; const cutIx = a.abs >= CUT_AT[36] ? 2 : a.abs >= CUT_AT[34] ? 1 : 0; return `${ri.set ?? 'camp'}${ri.dawn ? 'D' : ''}${ri.set === 'cave' ? cutIx : ''}`; };
+const groups = []; for (const a of rowsAbs) { const k = keyOf(a), g = groups.at(-1); if (!g || g.k !== k) groups.push({k, stops: [a], n0: a.n}); else g.stops.push(a); }
+const moodOf = n => BASE.shots.find(b => b.rows.includes(`S${String(n).padStart(2, '0')}`))?.mood ?? 'fun';
+const aShots = groups.map((g, i) => { const start = i === 0 ? 0 : (g.stops[0].n === ROWS.find(r => r.n === g.stops[0].n).n && g.stops[0].abs >= CUT_AT[34] - .01 && [CUT_AT[34] + .02, CUT_AT[36] + .02].includes(g.stops[0].abs) ? g.stops[0].abs - .02 : S0(g.stops[0].n)),
+    end = i + 1 < groups.length ? null : END; return {g, start, end}; });
+aShots.forEach((x, i) => { x.end = x.end ?? aShots[i + 1].start; });
+const allRows = x => [...new Set(x.g.stops.map(s => s.n))];
+const spShots = aShots.map(({g, start, end}) => { const rows = allRows({g}), first = g.stops[0], dawn = g.k.includes('D');
+  const stops = g.stops.map((s, j) => { const {abs, n, mood, size0, ...rest} = s; return {...rest, t: r3(Math.max(j ? 0 : .1, abs - start)), row: String(n)}; });
+  return {id: `A${String(rows[0]).padStart(2, '0')}${g.k.includes('cave') ? '-' + g.k.slice(-1) : ''}`, at: r3(start), move: 'flight', mood: moodOf(first.n), size: rowInfo[first.n]?.size ?? 'medium', loc: 'n99camp', subject: stops.find(x => x.subject)?.subject ?? 'hero', see: [...new Set(stops.map(x => x.subject).filter(Boolean))],
+    rows: rows.map(n => `S${String(n).padStart(2, '0')}`), cue: [r3(start), r3(end)], vo: rows.map(n => R(n).line).join(' '), flight: {stops}, arrivals: stops.map(x => r3(Math.max(0, x.t - .1))), ...(start === 0 ? {openHit: true} : {}), ...(dawn ? {hookLight: true} : {})}; });
+// fires: world-owned visuals (spec.fireWin) + light-only fx3 entries (scale .01) with on-windows
+const E9 = END + 1, win = (a, b) => [r3(a), r3(b)];
+const FIREWIN = [{id: 'campfire', at: [0, .04, 0], scale: 1, seed: 3, logs: true, win: [win(0, T(20) + .35), win(S0(38), E9)], dur: 1.4, L: [1.15, 8, 1]},
+  {id: 'tentfire0', at: TENT_FIRES[0], scale: .45, seed: 11, win: [win(0, T(10) + .05 + .8)], dur: .8, L: [1.15, 8, 1]},
+  ...[1, 2, 3].map(k => ({id: 'tentfire' + k, at: TENT_FIRES[k], scale: .45, seed: 11 + k, win: [win(0, T(19))], dur: .6, L: [1.15, 8, 1]})),
+  {id: 'bonfireBig', at: [VX, .04, VZ], scale: 8.5, seed: 7, logs: true, win: [win(S0(27) - 1.5, T(34))], dur: .05, L: [.65, 10, 1]},
+  {id: 'bonfireLow', at: [VX, .04, VZ], scale: 8.5 * .4, seed: 7, logs: true, win: [win(T(34), T(36))], dur: .05, L: [.65, 10, 1]},
+  {id: 'bonfireRoar', at: [VX, .04, VZ], scale: 8.5 * 1.6, seed: 7, logs: true, win: [win(T(36), E9)], dur: .05, L: [.65, 10, 1]}];
+const lightOnly = e => e.win.map(([a, b], k) => { const s = e.scale, [li, lr, up] = e.L; return {kind: 'campfire', id: `L_${e.id}_${k}`, at: [e.at[0], e.at[1] + up * s, e.at[2]], scale: SC, seed: e.seed, light: {i: r3(li * s / SC), range: r3(lr * Math.sqrt(s) / Math.sqrt(SC)), up: 0},
+  ...(a > 0 ? {fade: {at: a, from: 0, to: 1, dur: .04}} : {}), ...(b < 1e8 / 1 && b < E9 ? {out: {at: r3(b - (e.dur ?? .6)), dur: e.dur ?? .6}} : {})}; });
+const fireLights = FIREWIN.flatMap(lightOnly);
+const keysW = keyWins.map(w => ({...keyEntry(w), fade: {at: w.t0, from: 0, to: 1, dur: .04}, out: {at: w.t1, dur: .04}}));
+const fx3All = [...keysW, ...fireLights, ...FX3.tree.map(e => ({...e, fade: {at: S0(4) - .2, from: 0, to: 1, dur: .05}}))];
+const dawnShot = x => x.hookLight;
+const animatic = {...baseRest, slug: '99nights', fps: F, rig: 'r6', twos: false, lookV3: true, look4: 'v3ForestNight', hookLook: 'v3Sacred', labels: false, world: 'stories/99nights/world.js', end: END, cast: {...BASE.cast, ...cast}, fx3: fx3All,
+  fireWin: FIREWIN.map(({L, ...e}) => e), worldState, rain: {at: S0(18) + .2, dur: 1.0}, shots: spShots,
+  note: 'ANIMATIC spec: brief2spec stops (word times) regrouped by place + look, subjects from the previs blocking (stories/99nights/previs.js); fires = world.js fireWin + light-only fx3 windows.'};
+writeFileSync(`${D}/episode.json`, JSON.stringify(animatic, null, 1) + '\n');
+console.log(JSON.stringify({rows: ROWS.length, shotsInSpec: sh.length, frames: f, end: END, cast: Object.keys(cast).length, see: see.length, animaticShots: spShots.map(x => x.id + ':' + x.flight.stops.length).join(' ')}));
