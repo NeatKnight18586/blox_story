@@ -1,0 +1,148 @@
+{
+ "slug": "_deer-t5-day",
+ "note": "Deer thumbnail t5 silhouette (make-thumbs.js)",
+ "fps": 60,
+ "format": 8,
+ "world": "parts/city/world.js",
+ "location": "city",
+ "rig": "r6",
+ "faceStyle": "v6",
+ "acting": 6,
+ "labels": false,
+ "lookV3": true,
+ "end": 2.2,
+ "look4": "v3Day",
+ "cast": {
+  "DEER": {
+   "creature6": "cast/deer-t5.json",
+   "origin": [
+    -40,
+    62.887,
+    -184.5
+   ],
+   "clips": [
+    [
+     0,
+     "idleBreath"
+    ]
+   ],
+   "eyes": [
+    [
+     0,
+     "red"
+    ]
+   ],
+   "yaw": 35,
+   "marks": [
+    [
+     0,
+     {
+      "origin": [
+       -40,
+       62.887,
+       -184.5
+      ],
+      "yaw": 35
+     }
+    ]
+   ],
+   "visible": [
+    [
+     0,
+     true
+    ],
+    [
+     1,
+     false
+    ]
+   ]
+  }
+ },
+ "fx3": [
+  {
+   "kind": "campfire",
+   "id": "campfire",
+   "at": [
+    -40,
+    62.927,
+    -178
+   ],
+   "seed": 3,
+   "replaceCamp": true
+  }
+ ],
+ "shots": [
+  {
+   "id": "SIL",
+   "at": 0,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -40,
+     71.665,
+     -163.5
+    ],
+    "target": [
+     -40,
+     74.387,
+     -184.5
+    ],
+    "fov": 78
+   },
+   "to": {
+    "position": [
+     -40,
+     71.665,
+     -163.5
+    ],
+    "target": [
+     -40,
+     74.387,
+     -184.5
+    ],
+    "fov": 78
+   },
+   "see": [
+    "DEER"
+   ],
+   "unlit": true
+  },
+  {
+   "id": "SIL0",
+   "at": 1,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -40,
+     71.665,
+     -163.5
+    ],
+    "target": [
+     -40,
+     74.387,
+     -184.5
+    ],
+    "fov": 78
+   },
+   "to": {
+    "position": [
+     -40,
+     71.665,
+     -163.5
+    ],
+    "target": [
+     -40,
+     74.387,
+     -184.5
+    ],
+    "fov": 78
+   },
+   "see": [
+    "DEER"
+   ],
+   "unlit": true
+  }
+ ]
+}

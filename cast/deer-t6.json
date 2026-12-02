@@ -1,0 +1,840 @@
+{
+ "name": "T6 CONTROL (v2, wedge torso, bone-grey skull)",
+ "bodyKind": "creature6",
+ "note": "Control: cast/deer.json v2 with the torso as tapered boxes (no egg), the skull recoloured bone-grey #9E9584, hinge balls removed, finger knots replaced by box fingers.",
+ "height": 20.8,
+ "clipsFile": "cast/clips/deer-t.json",
+ "r6Clips": [],
+ "scale": 1,
+ "body": {
+  "hinge": 0.62,
+  "leg": {
+   "upper": 3.6,
+   "lower": 4.0,
+   "cannon": 2.6,
+   "hoof": 0.5,
+   "t": 0.95,
+   "tl": 0.62,
+   "tc": 0.44,
+   "x": 0.85,
+   "z": 0.2,
+   "hipY": 9.6
+  },
+  "torso": [
+   {
+    "name": "pelvis",
+    "c": [
+     0,
+     9.95,
+     -0.35
+    ],
+    "size": [
+     2.1,
+     1.3,
+     1.7
+    ],
+    "rot": [
+     12,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "waist",
+    "c": [
+     0,
+     11.0,
+     0.15
+    ],
+    "size": [
+     1.15,
+     1.6,
+     1.1
+    ],
+    "rot": [
+     28,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "ribcage",
+    "c": [
+     0,
+     12.6,
+     1.6
+    ],
+    "size": [
+     3.4,
+     4.2,
+     4.1
+    ],
+    "rot": [
+     30,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "hump",
+    "c": [
+     0,
+     14.5,
+     1.0
+    ],
+    "size": [
+     5.8,
+     2.1,
+     2.8
+    ],
+    "rot": [
+     22,
+     0,
+     0
+    ]
+   }
+  ],
+  "shoulder": {
+   "x": 2.72,
+   "y": 13.85,
+   "z": 1.95
+  },
+  "arm": {
+   "upper": 4.6,
+   "lower": 4.2,
+   "hand": 2.1,
+   "t": 0.74,
+   "tl": 0.6
+  },
+  "neck": {
+   "at": [
+    0,
+    14.05,
+    2.85
+   ],
+   "len": 3.7,
+   "t": 1.35
+  },
+  "head": {
+   "c": [
+    0,
+    0.15,
+    1.35
+   ],
+   "size": [
+    1.7,
+    1.6,
+    4.3
+   ]
+  },
+  "antlers": {
+   "at": [
+    0,
+    0.62,
+    -0.35
+   ]
+  },
+  "rest": {
+   "neck": [
+    52,
+    0,
+    0
+   ],
+   "head": [
+    -14,
+    0,
+    0
+   ],
+   "leftHip": [
+    -28,
+    0,
+    -3
+   ],
+   "rightHip": [
+    -28,
+    0,
+    3
+   ],
+   "leftKnee": [
+    70,
+    0,
+    0
+   ],
+   "rightKnee": [
+    70,
+    0,
+    0
+   ],
+   "leftHock": [
+    -48,
+    0,
+    0
+   ],
+   "rightHock": [
+    -48,
+    0,
+    0
+   ],
+   "leftShoulder": [
+    4,
+    0,
+    -6
+   ],
+   "rightShoulder": [
+    4,
+    0,
+    6
+   ],
+   "leftElbow": [
+    -14,
+    0,
+    0
+   ],
+   "rightElbow": [
+    -14,
+    0,
+    0
+   ]
+  }
+ },
+ "rim": {
+  "moon": [
+   0.17,
+   0.23,
+   0.38
+  ],
+  "sky": [
+   0.07,
+   0.07,
+   0.07
+  ],
+  "fire": [
+   1.7,
+   0.74,
+   0.3
+  ]
+ },
+ "materials": {
+  "bark": {
+   "kind": "hero3",
+   "color": "#25211c",
+   "crack": "#080706",
+   "moss": "#33521d",
+   "wet": 0.5
+  },
+  "barkLimb": {
+   "kind": "hero3",
+   "color": "#221e19",
+   "crack": "#080706",
+   "moss": "#33521d",
+   "wet": 0.5
+  },
+  "antler": {
+   "kind": "hero3",
+   "color": "#5a5248",
+   "crack": "#2a241f",
+   "moss": "#4a6a25",
+   "wet": 0.3
+  },
+  "bone": {
+   "kind": "drift",
+   "color": "#9E9584",
+   "grain": "#7d7566",
+   "socket": "#0a0807",
+   "bone": 0.3
+  },
+  "hoof": {
+   "kind": "std",
+   "color": "#141110",
+   "roughness": 0.55
+  },
+  "moss": {
+   "kind": "card",
+   "color": "#4d6b25"
+  },
+  "lichenHang": {
+   "kind": "card",
+   "color": "#9aa88a"
+  },
+  "mossTuft": {
+   "kind": "std",
+   "color": "#42602a",
+   "roughness": 1
+  },
+  "lichen": {
+   "kind": "std",
+   "color": "#a9b49a",
+   "roughness": 1
+  }
+ },
+ "parts": [
+  {
+   "joint": "torso",
+   "mesh": "box",
+   "size": [
+    2.1,
+    1.4,
+    1.8
+   ],
+   "offset": [
+    0,
+    9.95,
+    -0.35
+   ],
+   "rot": [
+    12,
+    0,
+    0
+   ],
+   "material": "barkLimb"
+  },
+  {
+   "joint": "torso",
+   "mesh": "box",
+   "size": [
+    1.2,
+    1.9,
+    1.15
+   ],
+   "offset": [
+    0,
+    11.0,
+    0.15
+   ],
+   "rot": [
+    28,
+    0,
+    0
+   ],
+   "material": "barkLimb"
+  },
+  {
+   "joint": "torso",
+   "mesh": "ext",
+   "size": [
+    3.6,
+    4.4,
+    4.3
+   ],
+   "shape": [
+    [
+     -0.9900000000000001,
+     -2.2
+    ],
+    [
+     0.9900000000000001,
+     -2.2
+    ],
+    [
+     1.8,
+     2.2
+    ],
+    [
+     -1.8,
+     2.2
+    ]
+   ],
+   "offset": [
+    0,
+    13.675,
+    -0.262
+   ],
+   "rot": [
+    30,
+    0,
+    0
+   ],
+   "material": "barkLimb"
+  },
+  {
+   "joint": "torso",
+   "mesh": "ext",
+   "size": [
+    6.0,
+    2.3,
+    2.9
+   ],
+   "shape": [
+    [
+     -2.0999999999999996,
+     -1.15
+    ],
+    [
+     2.0999999999999996,
+     -1.15
+    ],
+    [
+     3.0,
+     1.15
+    ],
+    [
+     -3.0,
+     1.15
+    ]
+   ],
+   "offset": [
+    0,
+    15.043,
+    -0.344
+   ],
+   "rot": [
+    22,
+    0,
+    0
+   ],
+   "material": "barkLimb"
+  },
+  {
+   "gen": "limb",
+   "joint": "neck",
+   "dir": 1,
+   "open": true,
+   "length": 3.75,
+   "t": 1.6,
+   "taper": 0.45,
+   "material": "bark",
+   "seed": 15
+  },
+  {
+   "gen": "limb",
+   "joint": "leftShoulder",
+   "length": 4.6,
+   "t": 0.74,
+   "taper": 0.8,
+   "material": "barkLimb",
+   "seed": 21
+  },
+  {
+   "gen": "limb",
+   "joint": "rightShoulder",
+   "length": 4.6,
+   "t": 0.74,
+   "taper": 0.8,
+   "material": "barkLimb",
+   "seed": 22
+  },
+  {
+   "gen": "limb",
+   "joint": "leftElbow",
+   "length": 4.2,
+   "t": 0.6,
+   "taper": 0.75,
+   "material": "barkLimb",
+   "seed": 23
+  },
+  {
+   "gen": "limb",
+   "joint": "rightElbow",
+   "length": 4.2,
+   "t": 0.6,
+   "taper": 0.75,
+   "material": "barkLimb",
+   "seed": 24
+  },
+  {
+   "joint": "leftElbow",
+   "mesh": "box",
+   "size": [
+    0.32,
+    2.2,
+    0.4
+   ],
+   "offset": [
+    -0.45,
+    -5.300000000000001,
+    0.1
+   ],
+   "rot": [
+    -12,
+    0,
+    -12.0
+   ],
+   "material": "barkLimb"
+  },
+  {
+   "joint": "leftElbow",
+   "mesh": "box",
+   "size": [
+    0.32,
+    2.2,
+    0.4
+   ],
+   "offset": [
+    -0.15,
+    -5.300000000000001,
+    0.1
+   ],
+   "rot": [
+    -12,
+    0,
+    -4.0
+   ],
+   "material": "barkLimb"
+  },
+  {
+   "joint": "leftElbow",
+   "mesh": "box",
+   "size": [
+    0.32,
+    2.2,
+    0.4
+   ],
+   "offset": [
+    0.15,
+    -5.300000000000001,
+    0.1
+   ],
+   "rot": [
+    -12,
+    0,
+    4.0
+   ],
+   "material": "barkLimb"
+  },
+  {
+   "joint": "leftElbow",
+   "mesh": "box",
+   "size": [
+    0.32,
+    2.2,
+    0.4
+   ],
+   "offset": [
+    0.45,
+    -5.300000000000001,
+    0.1
+   ],
+   "rot": [
+    -12,
+    0,
+    12.0
+   ],
+   "material": "barkLimb"
+  },
+  {
+   "joint": "rightElbow",
+   "mesh": "box",
+   "size": [
+    0.32,
+    2.2,
+    0.4
+   ],
+   "offset": [
+    -0.45,
+    -5.300000000000001,
+    0.1
+   ],
+   "rot": [
+    -12,
+    0,
+    -12.0
+   ],
+   "material": "barkLimb"
+  },
+  {
+   "joint": "rightElbow",
+   "mesh": "box",
+   "size": [
+    0.32,
+    2.2,
+    0.4
+   ],
+   "offset": [
+    -0.15,
+    -5.300000000000001,
+    0.1
+   ],
+   "rot": [
+    -12,
+    0,
+    -4.0
+   ],
+   "material": "barkLimb"
+  },
+  {
+   "joint": "rightElbow",
+   "mesh": "box",
+   "size": [
+    0.32,
+    2.2,
+    0.4
+   ],
+   "offset": [
+    0.15,
+    -5.300000000000001,
+    0.1
+   ],
+   "rot": [
+    -12,
+    0,
+    4.0
+   ],
+   "material": "barkLimb"
+  },
+  {
+   "joint": "rightElbow",
+   "mesh": "box",
+   "size": [
+    0.32,
+    2.2,
+    0.4
+   ],
+   "offset": [
+    0.45,
+    -5.300000000000001,
+    0.1
+   ],
+   "rot": [
+    -12,
+    0,
+    12.0
+   ],
+   "material": "barkLimb"
+  },
+  {
+   "gen": "limb",
+   "joint": "leftHip",
+   "length": 3.6,
+   "t": 0.95,
+   "taper": 0.7,
+   "material": "barkLimb",
+   "seed": 31
+  },
+  {
+   "gen": "limb",
+   "joint": "rightHip",
+   "length": 3.6,
+   "t": 0.95,
+   "taper": 0.7,
+   "material": "barkLimb",
+   "seed": 32
+  },
+  {
+   "gen": "limb",
+   "joint": "leftKnee",
+   "length": 4.0,
+   "t": 0.62,
+   "taper": 0.6,
+   "material": "barkLimb",
+   "seed": 33
+  },
+  {
+   "gen": "limb",
+   "joint": "rightKnee",
+   "length": 4.0,
+   "t": 0.62,
+   "taper": 0.6,
+   "material": "barkLimb",
+   "seed": 34
+  },
+  {
+   "gen": "limb",
+   "joint": "leftHock",
+   "length": 2.65,
+   "t": 0.44,
+   "taper": 0.8,
+   "material": "barkLimb",
+   "seed": 35
+  },
+  {
+   "gen": "limb",
+   "joint": "rightHock",
+   "length": 2.65,
+   "t": 0.44,
+   "taper": 0.8,
+   "material": "barkLimb",
+   "seed": 36
+  },
+  {
+   "joint": "leftHock",
+   "mesh": "cone",
+   "size": [
+    0.3,
+    0.55,
+    0.48
+   ],
+   "offset": [
+    0,
+    -2.83,
+    0.12
+   ],
+   "material": "hoof"
+  },
+  {
+   "joint": "rightHock",
+   "mesh": "cone",
+   "size": [
+    0.3,
+    0.55,
+    0.48
+   ],
+   "offset": [
+    0,
+    -2.83,
+    0.12
+   ],
+   "material": "hoof"
+  },
+  {
+   "gen": "skull",
+   "joint": "head",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "nz": 64,
+   "ns": 48,
+   "length": 4.3,
+   "back": 0.85,
+   "w": 1.6,
+   "h": 1.5,
+   "cheek": 0.18,
+   "drop": 0.45,
+   "sockets": {
+    "t": 0.36,
+    "theta": 0.45,
+    "r": 0.21,
+    "depth": 0.32,
+    "eyeLift": 0.42,
+    "fwd": 0.5
+   },
+   "material": "bone"
+  },
+  {
+   "gen": "rack",
+   "joint": "antlers",
+   "side": -1,
+   "at": [
+    -0.42,
+    0,
+    0
+   ],
+   "length": 4.3,
+   "r": 0.24,
+   "spread": 5.4,
+   "tines": 7,
+   "fork": 0.3,
+   "hang": 0.5,
+   "steps": 10,
+   "material": "antler",
+   "moss": "mossTuft",
+   "lichen": "lichen",
+   "hangMat": "lichenHang",
+   "seed": 51
+  },
+  {
+   "gen": "rack",
+   "joint": "antlers",
+   "side": 1,
+   "at": [
+    0.42,
+    0,
+    0
+   ],
+   "length": 4.5,
+   "r": 0.24,
+   "spread": 5.0,
+   "tines": 8,
+   "fork": 0.25,
+   "hang": 0.5,
+   "steps": 10,
+   "material": "antler",
+   "moss": "mossTuft",
+   "lichen": "lichen",
+   "hangMat": "lichenHang",
+   "seed": 58
+  },
+  {
+   "gen": "mossStrands",
+   "joint": "leftShoulder",
+   "at": [
+    0,
+    0.3,
+    0
+   ],
+   "n": 6,
+   "length": [
+    1.8,
+    3.2
+   ],
+   "w": 0.5,
+   "ring": 0.5,
+   "material": "moss",
+   "seed": 61
+  },
+  {
+   "gen": "mossStrands",
+   "joint": "rightShoulder",
+   "at": [
+    0,
+    0.3,
+    0
+   ],
+   "n": 6,
+   "length": [
+    1.8,
+    3.2
+   ],
+   "w": 0.5,
+   "ring": 0.5,
+   "material": "moss",
+   "seed": 62
+  },
+  {
+   "gen": "mossStrands",
+   "joint": "leftElbow",
+   "at": [
+    0,
+    -1.0,
+    0
+   ],
+   "n": 4,
+   "length": [
+    1.2,
+    2.2
+   ],
+   "w": 0.4,
+   "ring": 0.36,
+   "material": "moss",
+   "seed": 63
+  },
+  {
+   "gen": "mossStrands",
+   "joint": "rightElbow",
+   "at": [
+    0,
+    -1.0,
+    0
+   ],
+   "n": 4,
+   "length": [
+    1.2,
+    2.2
+   ],
+   "w": 0.4,
+   "ring": 0.36,
+   "material": "moss",
+   "seed": 64
+  }
+ ],
+ "eyes": {
+  "joint": "head",
+  "size": 0.12,
+  "halo": 3.0,
+  "haloK": 0.9,
+  "transition": 2.0,
+  "states": {
+   "red": {
+    "color": "#FF2A1F",
+    "hdr": 7.0,
+    "scale": 1.0
+   },
+   "gold": {
+    "color": "#FFC23A",
+    "hdr": 4.0,
+    "scale": 1.45
+   }
+  }
+ }
+}

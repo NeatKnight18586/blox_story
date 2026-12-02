@@ -1,0 +1,961 @@
+{
+ "name": "T1 TOO-TALL DEER",
+ "bodyKind": "creature6",
+ "note": "Too-tall deer: plain deer head, modest 6-point rack, upright 2.2x4.0 torso, 9.0 legs, 7.0 arms, everything ~0.7 thick. Blocky SmoothPlastic, no joint balls.",
+ "clipsFile": "cast/clips/deer-t.json",
+ "r6Clips": [],
+ "scale": 1,
+ "body": {
+  "hinge": 0.62,
+  "leg": {
+   "upper": 4.0,
+   "lower": 3.5,
+   "cannon": 1.0,
+   "hoof": 0.5,
+   "t": 0.7,
+   "tl": 0.7,
+   "tc": 0.7,
+   "x": 0.55,
+   "z": 0,
+   "hipY": 9.0
+  },
+  "torso": [
+   {
+    "name": "torso",
+    "c": [
+     0,
+     11,
+     0
+    ],
+    "size": [
+     2.2,
+     4.0,
+     1.4
+    ]
+   }
+  ],
+  "shoulder": {
+   "x": 1.5,
+   "y": 12.7,
+   "z": 0
+  },
+  "arm": {
+   "upper": 3.5,
+   "lower": 2.8,
+   "hand": 0.7,
+   "t": 0.7,
+   "tl": 0.7
+  },
+  "neck": {
+   "at": [
+    0,
+    13.0,
+    0.15
+   ],
+   "len": 2.4,
+   "t": 0.9
+  },
+  "head": {
+   "c": [
+    0,
+    0.5,
+    0.9
+   ],
+   "size": [
+    1.5,
+    1.4,
+    3.4
+   ]
+  },
+  "antlers": {
+   "at": [
+    0,
+    1.2,
+    0
+   ]
+  },
+  "rest": {}
+ },
+ "rim": {
+  "moon": [
+   0.17,
+   0.23,
+   0.38
+  ],
+  "sky": [
+   0.07,
+   0.07,
+   0.07
+  ],
+  "fire": [
+   1.7,
+   0.74,
+   0.3
+  ]
+ },
+ "materials": {
+  "deer": {
+   "kind": "std",
+   "color": "#6B4A2E",
+   "roughness": 0.6
+  },
+  "dark": {
+   "kind": "std",
+   "color": "#3A2818",
+   "roughness": 0.6
+  },
+  "tan": {
+   "kind": "std",
+   "color": "#C9B48A",
+   "roughness": 0.6
+  },
+  "bone": {
+   "kind": "std",
+   "color": "#BDB3A0",
+   "roughness": 0.6
+  },
+  "moss": {
+   "kind": "std",
+   "color": "#3E5A22",
+   "roughness": 0.6
+  }
+ },
+ "parts": [
+  {
+   "joint": "leftShoulder",
+   "mesh": "box",
+   "size": [
+    0.7,
+    3.5,
+    0.7
+   ],
+   "offset": [
+    0,
+    -1.75,
+    0
+   ],
+   "material": "deer"
+  },
+  {
+   "joint": "leftElbow",
+   "mesh": "box",
+   "size": [
+    0.7,
+    2.8,
+    0.7
+   ],
+   "offset": [
+    0,
+    -1.4,
+    0
+   ],
+   "material": "deer"
+  },
+  {
+   "joint": "leftElbow",
+   "mesh": "box",
+   "size": [
+    0.95,
+    0.7,
+    0.95
+   ],
+   "offset": [
+    0,
+    -3.15,
+    0
+   ],
+   "material": "dark"
+  },
+  {
+   "joint": "leftHip",
+   "mesh": "box",
+   "size": [
+    0.7,
+    4.0,
+    0.7
+   ],
+   "offset": [
+    0,
+    -2.0,
+    0
+   ],
+   "material": "deer"
+  },
+  {
+   "joint": "leftKnee",
+   "mesh": "box",
+   "size": [
+    0.7,
+    3.5,
+    0.7
+   ],
+   "offset": [
+    0,
+    -1.75,
+    0
+   ],
+   "material": "deer"
+  },
+  {
+   "joint": "leftHock",
+   "mesh": "box",
+   "size": [
+    0.7,
+    1.0,
+    0.7
+   ],
+   "offset": [
+    0,
+    -0.5,
+    0
+   ],
+   "material": "dark"
+  },
+  {
+   "joint": "leftHock",
+   "mesh": "box",
+   "size": [
+    0.95,
+    0.5,
+    1.2
+   ],
+   "offset": [
+    0,
+    -1.25,
+    0.12
+   ],
+   "material": "dark"
+  },
+  {
+   "joint": "rightShoulder",
+   "mesh": "box",
+   "size": [
+    0.7,
+    3.5,
+    0.7
+   ],
+   "offset": [
+    0,
+    -1.75,
+    0
+   ],
+   "material": "deer"
+  },
+  {
+   "joint": "rightElbow",
+   "mesh": "box",
+   "size": [
+    0.7,
+    2.8,
+    0.7
+   ],
+   "offset": [
+    0,
+    -1.4,
+    0
+   ],
+   "material": "deer"
+  },
+  {
+   "joint": "rightElbow",
+   "mesh": "box",
+   "size": [
+    0.95,
+    0.7,
+    0.95
+   ],
+   "offset": [
+    0,
+    -3.15,
+    0
+   ],
+   "material": "dark"
+  },
+  {
+   "joint": "rightHip",
+   "mesh": "box",
+   "size": [
+    0.7,
+    4.0,
+    0.7
+   ],
+   "offset": [
+    0,
+    -2.0,
+    0
+   ],
+   "material": "deer"
+  },
+  {
+   "joint": "rightKnee",
+   "mesh": "box",
+   "size": [
+    0.7,
+    3.5,
+    0.7
+   ],
+   "offset": [
+    0,
+    -1.75,
+    0
+   ],
+   "material": "deer"
+  },
+  {
+   "joint": "rightHock",
+   "mesh": "box",
+   "size": [
+    0.7,
+    1.0,
+    0.7
+   ],
+   "offset": [
+    0,
+    -0.5,
+    0
+   ],
+   "material": "dark"
+  },
+  {
+   "joint": "rightHock",
+   "mesh": "box",
+   "size": [
+    0.95,
+    0.5,
+    1.2
+   ],
+   "offset": [
+    0,
+    -1.25,
+    0.12
+   ],
+   "material": "dark"
+  },
+  {
+   "joint": "torso",
+   "mesh": "box",
+   "size": [
+    2.2,
+    4.0,
+    1.4
+   ],
+   "offset": [
+    0,
+    11,
+    0
+   ],
+   "material": "deer"
+  },
+  {
+   "joint": "neck",
+   "mesh": "box",
+   "size": [
+    0.9,
+    2.4,
+    0.9
+   ],
+   "offset": [
+    0,
+    1.2,
+    0
+   ],
+   "material": "deer"
+  },
+  {
+   "joint": "torso",
+   "mesh": "box",
+   "size": [
+    2.0,
+    0.9,
+    1.5
+   ],
+   "offset": [
+    0,
+    9.45,
+    0.02
+   ],
+   "material": "tan"
+  },
+  {
+   "joint": "torso",
+   "mesh": "box",
+   "size": [
+    0.5,
+    1.0,
+    0.4
+   ],
+   "offset": [
+    0,
+    12.4,
+    -0.95
+   ],
+   "material": "tan",
+   "rot": [
+    20,
+    0,
+    0
+   ]
+  },
+  {
+   "joint": "head",
+   "mesh": "box",
+   "size": [
+    1.5,
+    1.4,
+    1.5
+   ],
+   "offset": [
+    0,
+    0.5,
+    0.1
+   ],
+   "material": "deer"
+  },
+  {
+   "joint": "head",
+   "mesh": "box",
+   "size": [
+    1.2,
+    1.0,
+    2.0
+   ],
+   "offset": [
+    0,
+    0.15,
+    1.85
+   ],
+   "material": "deer"
+  },
+  {
+   "joint": "head",
+   "mesh": "box",
+   "size": [
+    1.0,
+    0.55,
+    0.25
+   ],
+   "offset": [
+    0,
+    0.05,
+    2.9
+   ],
+   "material": "dark"
+  },
+  {
+   "joint": "head",
+   "mesh": "box",
+   "size": [
+    0.3,
+    1.1,
+    0.5
+   ],
+   "offset": [
+    -0.65,
+    1.25,
+    -0.25
+   ],
+   "material": "deer",
+   "rot": [
+    0,
+    0,
+    28
+   ]
+  },
+  {
+   "joint": "head",
+   "mesh": "box",
+   "size": [
+    0.3,
+    1.1,
+    0.5
+   ],
+   "offset": [
+    0.65,
+    1.25,
+    -0.25
+   ],
+   "material": "deer",
+   "rot": [
+    0,
+    0,
+    -28
+   ]
+  },
+  {
+   "joint": "head",
+   "mesh": "box",
+   "size": [
+    0.9,
+    0.6,
+    0.2
+   ],
+   "offset": [
+    0,
+    0.25,
+    1.0
+   ],
+   "material": "tan"
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.5,
+    0.84,
+    0.5
+   ],
+   "offset": [
+    -0.604,
+    0.245,
+    -0.073
+   ],
+   "material": "tan",
+   "rot": [
+    -11.696,
+    -4.854,
+    44.957
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.468,
+    0.82,
+    0.468
+   ],
+   "offset": [
+    -1.083,
+    0.753,
+    -0.197
+   ],
+   "material": "tan",
+   "rot": [
+    -8.438,
+    -3.094,
+    40.213
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.436,
+    0.787,
+    0.436
+   ],
+   "offset": [
+    -1.504,
+    1.285,
+    -0.261
+   ],
+   "material": "tan",
+   "rot": [
+    -2.159,
+    -0.702,
+    36.002
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.404,
+    0.763,
+    0.404
+   ],
+   "offset": [
+    -1.865,
+    1.829,
+    -0.237
+   ],
+   "material": "tan",
+   "rot": [
+    6.38,
+    1.756,
+    30.748
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.371,
+    0.755,
+    0.371
+   ],
+   "offset": [
+    -2.159,
+    2.38,
+    -0.118
+   ],
+   "material": "tan",
+   "rot": [
+    15.355,
+    3.303,
+    24.148
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.339,
+    0.758,
+    0.339
+   ],
+   "offset": [
+    -2.379,
+    2.938,
+    0.089
+   ],
+   "material": "tan",
+   "rot": [
+    22.65,
+    3.327,
+    16.504
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.307,
+    0.76,
+    0.307
+   ],
+   "offset": [
+    -2.51,
+    3.501,
+    0.356
+   ],
+   "material": "tan",
+   "rot": [
+    26.801,
+    1.725,
+    7.23
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.31,
+    1.822,
+    0.31
+   ],
+   "offset": [
+    -1.474,
+    1.842,
+    -0.133
+   ],
+   "material": "tan",
+   "rot": [
+    7.773,
+    0.766,
+    11.24
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.5,
+    0.3,
+    0.5
+   ],
+   "offset": [
+    -1.308,
+    1.135,
+    -0.248
+   ],
+   "material": "moss"
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.31,
+    1.579,
+    0.31
+   ],
+   "offset": [
+    -2.607,
+    3.928,
+    0.311
+   ],
+   "material": "tan",
+   "rot": [
+    7.845,
+    0.745,
+    10.838
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.3,
+    1.892,
+    0.3
+   ],
+   "offset": [
+    -0.704,
+    0.495,
+    0.727
+   ],
+   "material": "tan",
+   "rot": [
+    87.949,
+    -9.775,
+    -10.129
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.5,
+    0.864,
+    0.5
+   ],
+   "offset": [
+    0.615,
+    0.251,
+    -0.073
+   ],
+   "material": "tan",
+   "rot": [
+    -11.315,
+    4.773,
+    -45.635
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.468,
+    0.842,
+    0.468
+   ],
+   "offset": [
+    1.116,
+    0.77,
+    -0.197
+   ],
+   "material": "tan",
+   "rot": [
+    -8.177,
+    3.05,
+    -40.857
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.436,
+    0.807,
+    0.436
+   ],
+   "offset": [
+    1.557,
+    1.314,
+    -0.261
+   ],
+   "material": "tan",
+   "rot": [
+    -2.095,
+    0.693,
+    -36.604
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.404,
+    0.781,
+    0.404
+   ],
+   "offset": [
+    1.933,
+    1.87,
+    -0.237
+   ],
+   "material": "tan",
+   "rot": [
+    6.203,
+    -1.74,
+    -31.314
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.371,
+    0.771,
+    0.371
+   ],
+   "offset": [
+    2.241,
+    2.434,
+    -0.118
+   ],
+   "material": "tan",
+   "rot": [
+    14.972,
+    -3.291,
+    -24.661
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.339,
+    0.772,
+    0.339
+   ],
+   "offset": [
+    2.471,
+    3.005,
+    0.089
+   ],
+   "material": "tan",
+   "rot": [
+    22.154,
+    -3.333,
+    -16.907
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.307,
+    0.772,
+    0.307
+   ],
+   "offset": [
+    2.608,
+    3.581,
+    0.356
+   ],
+   "material": "tan",
+   "rot": [
+    26.276,
+    -1.735,
+    -7.423
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.31,
+    1.855,
+    0.31
+   ],
+   "offset": [
+    1.654,
+    1.849,
+    -0.179
+   ],
+   "material": "tan",
+   "rot": [
+    4.569,
+    -0.821,
+    -20.363
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.5,
+    0.3,
+    0.5
+   ],
+   "offset": [
+    1.352,
+    1.159,
+    -0.248
+   ],
+   "material": "moss"
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.31,
+    1.887,
+    0.31
+   ],
+   "offset": [
+    2.736,
+    4.154,
+    0.306
+   ],
+   "material": "tan",
+   "rot": [
+    6.132,
+    -0.595,
+    -11.083
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.3,
+    1.896,
+    0.3
+   ],
+   "offset": [
+    0.715,
+    0.501,
+    0.727
+   ],
+   "material": "tan",
+   "rot": [
+    88.037,
+    10.534,
+    10.899
+   ]
+  }
+ ],
+ "eyes": {
+  "joint": "head",
+  "at": [
+   [
+    -0.46,
+    0.96,
+    0.88
+   ],
+   [
+    0.46,
+    0.96,
+    0.88
+   ]
+  ],
+  "size": 0.12,
+  "halo": 3.0,
+  "haloK": 0.9,
+  "transition": 2.0,
+  "states": {
+   "red": {
+    "color": "#FF2A1F",
+    "hdr": 7.0,
+    "scale": 1.0
+   },
+   "gold": {
+    "color": "#FFC23A",
+    "hdr": 4.0,
+    "scale": 1.4
+   }
+  }
+ }
+}
