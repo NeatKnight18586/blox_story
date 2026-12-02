@@ -1,0 +1,2146 @@
+{
+ "spec": "stories/99nights/build/pick/picks-spec.json",
+ "limits": {
+  "dist": [
+   5,
+   8
+  ],
+  "camK": [
+   0.6,
+   0.75
+  ],
+  "pitch": [
+   -10,
+   10
+  ],
+  "h": [
+   0.45,
+   0.65
+  ],
+  "faceTop": 0.3333333333333333,
+  "headroom": 0.1,
+  "lens": [
+   28,
+   35
+  ],
+  "fov": [
+   62.72660442790012,
+   74.60789655596685
+  ],
+  "faceR": 4,
+  "ideal": {
+   "h": 0.55,
+   "dist": 6.5,
+   "pitch": 1.5,
+   "faceY": 0.22,
+   "headroom": 0.17
+  },
+  "dGrid": [
+   5.05,
+   5.4,
+   5.7,
+   6,
+   6.3,
+   6.6,
+   6.9,
+   7.2,
+   7.6,
+   7.95
+  ],
+  "hGrid": [
+   0.5,
+   0.53,
+   0.55,
+   0.57
+  ],
+  "ynGrid": [
+   0.34,
+   0.4,
+   0.5,
+   0.58
+  ],
+  "keep": 400,
+  "coherence": 1,
+  "solve": {
+   "lens": [
+    28,
+    35
+   ],
+   "fov": [
+    62.77660442790012,
+    74.55789655596685
+   ],
+   "dist": [
+    5.02,
+    7.95
+   ],
+   "camK": [
+    0.601,
+    0.745
+   ],
+   "pitch": [
+    -9.4,
+    9.4
+   ],
+   "h": [
+    0.46,
+    0.57
+   ],
+   "faceTop": 0.325,
+   "headroom": 0.11,
+   "faceR": 4
+  }
+ },
+ "rows": [
+  {
+   "shot": "P01",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 9,
+   "t": 0.15,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P01",
+   "stop": 1,
+   "type": "fixed",
+   "word": null,
+   "subject": "hero",
+   "frame": 213,
+   "t": 3.55,
+   "m": {
+    "kind": "frame",
+    "dist": 16.645,
+    "pitch": -81.87,
+    "h": 0.038,
+    "faceY": 0.469,
+    "headroom": 0.463,
+    "faceX": 0.088,
+    "depth": 16.626,
+    "fov": 62.727,
+    "camH": 21,
+    "camK": 3.962,
+    "second": "lulu",
+    "faceNear": 0,
+    "fails": [
+     "distance 16.6 studs (5–8)",
+     "camera height 21.00 studs = 3.96 × the subject (0.6–0.75)",
+     "pitch -81.9° (-10 … 10)",
+     "subject height 4 % (45 %–65 %)",
+     "face at 47 % from the top (upper third ≤ 33 %)"
+    ]
+   },
+   "box": {
+    "y0": 0.4349,
+    "y1": 0.5313,
+    "h": 0.0964,
+    "clipped": false
+   },
+   "head": {
+    "y0": 0.4256,
+    "y1": 0.5093
+   },
+   "fails": [
+    "distance 16.6 studs (5–8)",
+    "camera height 21.00 studs = 3.96 × the subject (0.6–0.75)",
+    "pitch -81.9° (-10 … 10)",
+    "subject height 4 % (45 %–65 %)",
+    "face at 47 % from the top (upper third ≤ 33 %)",
+    "rendered silhouette height 10 % (45 %–65 %)",
+    "rendered face centre at 47 % from the top (≤ 33 %)"
+   ],
+   "judged": true,
+   "ok": false
+  },
+  {
+   "shot": "P02",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": "DEER",
+   "frame": 340,
+   "t": 1.917,
+   "m": {
+    "kind": "frame",
+    "dist": 25.24,
+    "pitch": 6.274,
+    "h": 0.496,
+    "faceY": 0.565,
+    "headroom": 0.185,
+    "faceX": 0.404,
+    "depth": 24.678,
+    "fov": 78.739,
+    "camH": 4.5,
+    "camK": 0.214,
+    "second": null,
+    "faceNear": 0,
+    "fails": [
+     "distance 25.2 studs (5–8)",
+     "camera height 4.50 studs = 0.21 × the subject (0.6–0.75)",
+     "lens 26 mm (28–35 mm at an arrival)",
+     "face at 56 % from the top (upper third ≤ 33 %)",
+     "no second element behind the subject"
+    ]
+   },
+   "box": {
+    "y0": 0,
+    "y1": 0.6927,
+    "h": 0.6927,
+    "clipped": true
+   },
+   "head": null,
+   "fails": [
+    "distance 25.2 studs (5–8)",
+    "camera height 4.50 studs = 0.21 × the subject (0.6–0.75)",
+    "lens 26 mm (28–35 mm at an arrival)",
+    "face at 56 % from the top (upper third ≤ 33 %)",
+    "no second element behind the subject",
+    "rendered silhouette height 69 % (45 %–65 %)",
+    "rendered headroom 0 % (≥ 10 %)",
+    "head box not measured"
+   ],
+   "judged": true,
+   "ok": false
+  },
+  {
+   "shot": "P03",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 460,
+   "t": 1.284,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P04",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 608,
+   "t": 1.333,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P05",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 726,
+   "t": 1.217,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P06",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": "kevin",
+   "frame": 856,
+   "t": 1.267,
+   "m": {
+    "kind": "frame",
+    "dist": 6.986,
+    "pitch": -14.58,
+    "h": 0.441,
+    "faceY": 0.25,
+    "headroom": 0.15,
+    "faceX": -0.024,
+    "depth": 6.529,
+    "fov": 74.608,
+    "camH": 2.871,
+    "camK": 0.633,
+    "second": "mia",
+    "faceNear": 0,
+    "fails": [
+     "pitch -14.6° (-10 … 10)",
+     "subject height 44 % (45 %–65 %)"
+    ]
+   },
+   "box": {
+    "y0": 0.1458,
+    "y1": 0.6224,
+    "h": 0.4766,
+    "clipped": false
+   },
+   "head": {
+    "y0": 0.1707,
+    "y1": 0.3064
+   },
+   "fails": [
+    "pitch -14.6° (-10 … 10)",
+    "subject height 44 % (45 %–65 %)"
+   ],
+   "judged": true,
+   "ok": false
+  },
+  {
+   "shot": "P07",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": "hero",
+   "frame": 916,
+   "t": 0.317,
+   "m": {
+    "kind": "frame",
+    "dist": 7.013,
+    "pitch": -3.629,
+    "h": 0.475,
+    "faceY": 0.208,
+    "headroom": 0.145,
+    "faceX": 0.011,
+    "depth": 6.225,
+    "fov": 83.267,
+    "camH": 1.8,
+    "camK": 0.34,
+    "second": "mia",
+    "faceNear": 1.851,
+    "fails": [
+     "camera height 1.80 studs = 0.34 × the subject (0.6–0.75)",
+     "lens 24 mm (28–35 mm at an arrival)",
+     "lens 1.9 studs from a face (< 4)"
+    ]
+   },
+   "box": {
+    "y0": 0.1172,
+    "y1": 0.6406,
+    "h": 0.5234,
+    "clipped": false
+   },
+   "head": {
+    "y0": 0.101,
+    "y1": 0.2869
+   },
+   "fails": [
+    "camera height 1.80 studs = 0.34 × the subject (0.6–0.75)",
+    "lens 24 mm (28–35 mm at an arrival)",
+    "lens 1.9 studs from a face (< 4)"
+   ],
+   "judged": true,
+   "ok": false
+  },
+  {
+   "shot": "P08",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": "hero",
+   "frame": 1021,
+   "t": 0.7,
+   "m": {
+    "kind": "frame",
+    "dist": 9.514,
+    "pitch": -5.614,
+    "h": 0.348,
+    "faceY": 0.357,
+    "headroom": 0.311,
+    "faceX": -0.452,
+    "depth": 9.077,
+    "fov": 78.739,
+    "camH": 3.4,
+    "camK": 0.642,
+    "second": "mia",
+    "faceNear": 3.791,
+    "fails": [
+     "distance 9.5 studs (5–8)",
+     "lens 26 mm (28–35 mm at an arrival)",
+     "subject height 35 % (45 %–65 %)",
+     "face at 36 % from the top (upper third ≤ 33 %)",
+     "lens 3.8 studs from a face (< 4)"
+    ]
+   },
+   "box": {
+    "y0": 0.3073,
+    "y1": 0.6693,
+    "h": 0.362,
+    "clipped": false
+   },
+   "head": {
+    "y0": 0.2984,
+    "y1": 0.4028
+   },
+   "fails": [
+    "distance 9.5 studs (5–8)",
+    "lens 26 mm (28–35 mm at an arrival)",
+    "subject height 35 % (45 %–65 %)",
+    "face at 36 % from the top (upper third ≤ 33 %)",
+    "lens 3.8 studs from a face (< 4)",
+    "rendered silhouette height 36 % (45 %–65 %)",
+    "rendered face centre at 35 % from the top (≤ 33 %)"
+   ],
+   "judged": true,
+   "ok": false
+  },
+  {
+   "shot": "P09",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 1204,
+   "t": 1.167,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P10",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 1420,
+   "t": 2.217,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P11",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": "DEER",
+   "frame": 1472,
+   "t": 0.233,
+   "m": {
+    "kind": "frame",
+    "dist": 23.464,
+    "pitch": 29.999,
+    "h": 0.46,
+    "faceY": 0.71,
+    "headroom": 0.388,
+    "faceX": -0.038,
+    "depth": 21.985,
+    "fov": 83.267,
+    "camH": 0.705,
+    "camK": 0.034,
+    "second": null,
+    "faceNear": 2.921,
+    "fails": [
+     "distance 23.5 studs (5–8)",
+     "camera height 0.70 studs = 0.03 × the subject (0.6–0.75)",
+     "lens 24 mm (28–35 mm at an arrival)",
+     "pitch 30.0° (-10 … 10)",
+     "face at 71 % from the top (upper third ≤ 33 %)",
+     "no second element behind the subject",
+     "lens 2.9 studs from a face (< 4)"
+    ]
+   },
+   "box": {
+    "y0": 0.3359,
+    "y1": 0.8464,
+    "h": 0.5104,
+    "clipped": false
+   },
+   "head": null,
+   "fails": [
+    "distance 23.5 studs (5–8)",
+    "camera height 0.70 studs = 0.03 × the subject (0.6–0.75)",
+    "lens 24 mm (28–35 mm at an arrival)",
+    "pitch 30.0° (-10 … 10)",
+    "face at 71 % from the top (upper third ≤ 33 %)",
+    "no second element behind the subject",
+    "lens 2.9 studs from a face (< 4)",
+    "head box not measured"
+   ],
+   "judged": true,
+   "ok": false
+  },
+  {
+   "shot": "P12",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 1648,
+   "t": 1.4,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P13",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 1782,
+   "t": 1.467,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P14",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 1995,
+   "t": 2.2,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P15",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 2076,
+   "t": 1.117,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P16",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": "hero",
+   "frame": 2291,
+   "t": 2.116,
+   "m": {
+    "kind": "frame",
+    "dist": 7.971,
+    "pitch": -14.578,
+    "h": 0.458,
+    "faceY": 0.2,
+    "headroom": 0.133,
+    "faceX": -0.007,
+    "depth": 7.251,
+    "fov": 74.608,
+    "camH": 3.25,
+    "camK": 0.613,
+    "second": "e0",
+    "faceNear": 1.615,
+    "fails": [
+     "pitch -14.6° (-10 … 10)",
+     "lens 1.6 studs from a face (< 4)"
+    ]
+   },
+   "box": {
+    "y0": 0.1224,
+    "y1": 0.6224,
+    "h": 0.5,
+    "clipped": false
+   },
+   "head": {
+    "y0": 0.107,
+    "y1": 0.2672
+   },
+   "fails": [
+    "pitch -14.6° (-10 … 10)",
+    "lens 1.6 studs from a face (< 4)"
+   ],
+   "judged": true,
+   "ok": false
+  },
+  {
+   "shot": "P17",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 2459,
+   "t": 2.066,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P18",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 2560,
+   "t": 1.034,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P19",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 2684,
+   "t": 1.5,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P20",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 2715,
+   "t": 0.1,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P21",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 2773,
+   "t": 0.15,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P21",
+   "stop": 1,
+   "type": "fixed",
+   "word": null,
+   "subject": "DEER",
+   "frame": 2866,
+   "t": 1.7,
+   "m": {
+    "kind": "frame",
+    "dist": 23.602,
+    "pitch": 25.655,
+    "h": 1.038,
+    "faceY": 1.027,
+    "headroom": 0.291,
+    "faceX": 0.145,
+    "depth": 21.518,
+    "fov": 46.213,
+    "camH": 4,
+    "camK": 0.191,
+    "second": null,
+    "faceNear": 0,
+    "fails": [
+     "distance 23.6 studs (5–8)",
+     "camera height 4.00 studs = 0.19 × the subject (0.6–0.75)",
+     "lens 50 mm (28–35 mm at an arrival)",
+     "pitch 25.7° (-10 … 10)",
+     "subject height 104 % (45 %–65 %)",
+     "face at 103 % from the top (upper third ≤ 33 %)",
+     "no second element behind the subject"
+    ]
+   },
+   "box": {
+    "y0": 0.0156,
+    "y1": 1,
+    "h": 0.9844,
+    "clipped": true
+   },
+   "head": null,
+   "fails": [
+    "distance 23.6 studs (5–8)",
+    "camera height 4.00 studs = 0.19 × the subject (0.6–0.75)",
+    "lens 50 mm (28–35 mm at an arrival)",
+    "pitch 25.7° (-10 … 10)",
+    "subject height 104 % (45 %–65 %)",
+    "face at 103 % from the top (upper third ≤ 33 %)",
+    "no second element behind the subject",
+    "rendered silhouette height 98 % (45 %–65 %)",
+    "rendered headroom 2 % (≥ 10 %)",
+    "head box not measured"
+   ],
+   "judged": true,
+   "ok": false
+  },
+  {
+   "shot": "P22",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": "DEER",
+   "frame": 2955,
+   "t": 1,
+   "m": {
+    "kind": "frame",
+    "dist": 17.949,
+    "pitch": 6.404,
+    "h": 0.675,
+    "faceY": 0.565,
+    "headroom": 0.053,
+    "faceX": -0.173,
+    "depth": 17.792,
+    "fov": 78.739,
+    "camH": 4.5,
+    "camK": 0.214,
+    "second": "kevin",
+    "faceNear": 0,
+    "fails": [
+     "distance 17.9 studs (5–8)",
+     "camera height 4.50 studs = 0.21 × the subject (0.6–0.75)",
+     "lens 26 mm (28–35 mm at an arrival)",
+     "subject height 67 % (45 %–65 %)",
+     "face at 56 % from the top (upper third ≤ 33 %)",
+     "headroom 5 % (≥ 10 %)"
+    ]
+   },
+   "box": {
+    "y0": 0,
+    "y1": 0.7578,
+    "h": 0.7578,
+    "clipped": true
+   },
+   "head": null,
+   "fails": [
+    "distance 17.9 studs (5–8)",
+    "camera height 4.50 studs = 0.21 × the subject (0.6–0.75)",
+    "lens 26 mm (28–35 mm at an arrival)",
+    "subject height 67 % (45 %–65 %)",
+    "face at 56 % from the top (upper third ≤ 33 %)",
+    "headroom 5 % (≥ 10 %)",
+    "rendered silhouette height 76 % (45 %–65 %)",
+    "rendered headroom 0 % (≥ 10 %)",
+    "head box not measured"
+   ],
+   "judged": true,
+   "ok": false
+  },
+  {
+   "shot": "P23",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": "DEER",
+   "frame": 3070,
+   "t": 1,
+   "m": {
+    "kind": "frame",
+    "dist": 16.235,
+    "pitch": 30.002,
+    "h": 0.763,
+    "faceY": 0.851,
+    "headroom": 0.355,
+    "faceX": -0.221,
+    "depth": 13.714,
+    "fov": 83.267,
+    "camH": 5.152,
+    "camK": 0.246,
+    "second": "hero",
+    "faceNear": 0,
+    "fails": [
+     "distance 16.2 studs (5–8)",
+     "camera height 5.15 studs = 0.25 × the subject (0.6–0.75)",
+     "lens 24 mm (28–35 mm at an arrival)",
+     "pitch 30.0° (-10 … 10)",
+     "subject height 76 % (45 %–65 %)",
+     "face at 85 % from the top (upper third ≤ 33 %)"
+    ]
+   },
+   "box": {
+    "y0": 0.1042,
+    "y1": 1,
+    "h": 0.8958,
+    "clipped": true
+   },
+   "head": null,
+   "fails": [
+    "distance 16.2 studs (5–8)",
+    "camera height 5.15 studs = 0.25 × the subject (0.6–0.75)",
+    "lens 24 mm (28–35 mm at an arrival)",
+    "pitch 30.0° (-10 … 10)",
+    "subject height 76 % (45 %–65 %)",
+    "face at 85 % from the top (upper third ≤ 33 %)",
+    "rendered silhouette height 90 % (45 %–65 %)",
+    "head box not measured"
+   ],
+   "judged": true,
+   "ok": false
+  },
+  {
+   "shot": "P24",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 3128,
+   "t": 0.5,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P25",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": "hero",
+   "frame": 3210,
+   "t": 0.383,
+   "m": {
+    "kind": "frame",
+    "dist": 8.024,
+    "pitch": -14.584,
+    "h": 0.453,
+    "faceY": 0.206,
+    "headroom": 0.139,
+    "faceX": -0.012,
+    "depth": 7.322,
+    "fov": 74.608,
+    "camH": 3.297,
+    "camK": 0.622,
+    "second": "e1",
+    "faceNear": 0,
+    "fails": [
+     "distance 8.0 studs (5–8)",
+     "pitch -14.6° (-10 … 10)"
+    ]
+   },
+   "box": {
+    "y0": 0.1198,
+    "y1": 0.6172,
+    "h": 0.4974,
+    "clipped": false
+   },
+   "head": {
+    "y0": 0.1032,
+    "y1": 0.2668
+   },
+   "fails": [
+    "distance 8.0 studs (5–8)",
+    "pitch -14.6° (-10 … 10)"
+   ],
+   "judged": true,
+   "ok": false
+  },
+  {
+   "shot": "P26",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 3342,
+   "t": 1.267,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P27",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 3493,
+   "t": 1.967,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P28",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": "mia",
+   "frame": 3620,
+   "t": 1.666,
+   "m": {
+    "kind": "frame",
+    "dist": 6.618,
+    "pitch": -14.575,
+    "h": 0.448,
+    "faceY": 0.23,
+    "headroom": 0.145,
+    "faceX": -0.027,
+    "depth": 6.118,
+    "fov": 74.608,
+    "camH": 2.732,
+    "camK": 0.629,
+    "second": null,
+    "faceNear": 0,
+    "fails": [
+     "pitch -14.6° (-10 … 10)",
+     "subject height 45 % (45 %–65 %)",
+     "no second element behind the subject"
+    ]
+   },
+   "box": {
+    "y0": 0.1328,
+    "y1": 0.6198,
+    "h": 0.487,
+    "clipped": false
+   },
+   "head": {
+    "y0": 0.1439,
+    "y1": 0.2896
+   },
+   "fails": [
+    "pitch -14.6° (-10 … 10)",
+    "subject height 45 % (45 %–65 %)",
+    "no second element behind the subject"
+   ],
+   "judged": true,
+   "ok": false
+  },
+  {
+   "shot": "P29",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": "lulu",
+   "frame": 3705,
+   "t": 0.833,
+   "m": {
+    "kind": "frame",
+    "dist": 4.534,
+    "pitch": -10.123,
+    "h": 0.46,
+    "faceY": 0.271,
+    "headroom": 0.159,
+    "faceX": -0.005,
+    "depth": 4.199,
+    "fov": 83.267,
+    "camH": 1.8,
+    "camK": 0.513,
+    "second": null,
+    "faceNear": 0,
+    "fails": [
+     "distance 4.5 studs (5–8)",
+     "camera height 1.80 studs = 0.51 × the subject (0.6–0.75)",
+     "lens 24 mm (28–35 mm at an arrival)",
+     "pitch -10.1° (-10 … 10)",
+     "no second element behind the subject"
+    ]
+   },
+   "box": {
+    "y0": 0.1484,
+    "y1": 0.6406,
+    "h": 0.4922,
+    "clipped": false
+   },
+   "head": {
+    "y0": 0.1832,
+    "y1": 0.3304
+   },
+   "fails": [
+    "distance 4.5 studs (5–8)",
+    "camera height 1.80 studs = 0.51 × the subject (0.6–0.75)",
+    "lens 24 mm (28–35 mm at an arrival)",
+    "pitch -10.1° (-10 … 10)",
+    "no second element behind the subject"
+   ],
+   "judged": true,
+   "ok": false
+  },
+  {
+   "shot": "P30",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 3870,
+   "t": 1.167,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P31",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": "DEER",
+   "frame": 3952,
+   "t": 0.717,
+   "m": {
+    "kind": "frame",
+    "dist": 19.377,
+    "pitch": 32.777,
+    "h": 0.818,
+    "faceY": 0.948,
+    "headroom": 0.406,
+    "faceX": 0.014,
+    "depth": 16.345,
+    "fov": 70.834,
+    "camH": 4.502,
+    "camK": 0.215,
+    "second": null,
+    "faceNear": 3.304,
+    "fails": [
+     "distance 19.4 studs (5–8)",
+     "camera height 4.50 studs = 0.21 × the subject (0.6–0.75)",
+     "pitch 32.8° (-10 … 10)",
+     "subject height 82 % (45 %–65 %)",
+     "face at 95 % from the top (upper third ≤ 33 %)",
+     "no second element behind the subject",
+     "lens 3.3 studs from a face (< 4)"
+    ]
+   },
+   "box": {
+    "y0": 0.3542,
+    "y1": 1,
+    "h": 0.6458,
+    "clipped": true
+   },
+   "head": null,
+   "fails": [
+    "distance 19.4 studs (5–8)",
+    "camera height 4.50 studs = 0.21 × the subject (0.6–0.75)",
+    "pitch 32.8° (-10 … 10)",
+    "subject height 82 % (45 %–65 %)",
+    "face at 95 % from the top (upper third ≤ 33 %)",
+    "no second element behind the subject",
+    "lens 3.3 studs from a face (< 4)",
+    "head box not measured"
+   ],
+   "judged": true,
+   "ok": false
+  },
+  {
+   "shot": "P32",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 4026,
+   "t": 0.167,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P33",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 4303,
+   "t": 1.517,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P34",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 4384,
+   "t": 1.15,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P35",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": "hero",
+   "frame": 4499,
+   "t": 0.983,
+   "m": {
+    "kind": "frame",
+    "dist": 15.703,
+    "pitch": -3.575,
+    "h": 0.21,
+    "faceY": 0.413,
+    "headroom": 0.386,
+    "faceX": -0.425,
+    "depth": 15.26,
+    "fov": 78.739,
+    "camH": 3.4,
+    "camK": 0.642,
+    "second": null,
+    "faceNear": 0,
+    "fails": [
+     "distance 15.7 studs (5–8)",
+     "lens 26 mm (28–35 mm at an arrival)",
+     "subject height 21 % (45 %–65 %)",
+     "face at 41 % from the top (upper third ≤ 33 %)",
+     "no second element behind the subject"
+    ]
+   },
+   "box": {
+    "y0": 0.3854,
+    "y1": 0.5964,
+    "h": 0.2109,
+    "clipped": false
+   },
+   "head": {
+    "y0": 0.3812,
+    "y1": 0.4366
+   },
+   "fails": [
+    "distance 15.7 studs (5–8)",
+    "lens 26 mm (28–35 mm at an arrival)",
+    "subject height 21 % (45 %–65 %)",
+    "face at 41 % from the top (upper third ≤ 33 %)",
+    "no second element behind the subject",
+    "rendered silhouette height 21 % (45 %–65 %)",
+    "rendered face centre at 41 % from the top (≤ 33 %)"
+   ],
+   "judged": true,
+   "ok": false
+  },
+  {
+   "shot": "P36",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 4698,
+   "t": 2.067,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P37",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 4840,
+   "t": 1.117,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P38",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 4984,
+   "t": 1.8,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P39",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 5067,
+   "t": 0.883,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P40",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": "DEER",
+   "frame": 5197,
+   "t": 0.7,
+   "m": {
+    "kind": "frame",
+    "dist": 18.293,
+    "pitch": -81.87,
+    "h": 5.48,
+    "faceY": 0.244,
+    "headroom": -5.158,
+    "faceX": -0.37,
+    "depth": 17.338,
+    "fov": 62.727,
+    "camH": 21,
+    "camK": 1.001,
+    "second": "lulu",
+    "faceNear": 0,
+    "fails": [
+     "distance 18.3 studs (5–8)",
+     "camera height 21.00 studs = 1.00 × the subject (0.6–0.75)",
+     "pitch -81.9° (-10 … 10)",
+     "subject height 548 % (45 %–65 %)",
+     "headroom -516 % (≥ 10 %)"
+    ]
+   },
+   "box": {
+    "y0": 0,
+    "y1": 0.5052,
+    "h": 0.5052,
+    "clipped": true
+   },
+   "head": null,
+   "fails": [
+    "distance 18.3 studs (5–8)",
+    "camera height 21.00 studs = 1.00 × the subject (0.6–0.75)",
+    "pitch -81.9° (-10 … 10)",
+    "subject height 548 % (45 %–65 %)",
+    "headroom -516 % (≥ 10 %)",
+    "rendered headroom 0 % (≥ 10 %)",
+    "head box not measured"
+   ],
+   "judged": true,
+   "ok": false
+  },
+  {
+   "shot": "P41",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": null,
+   "frame": 5276,
+   "t": 0.833,
+   "m": null,
+   "fails": [],
+   "judged": false,
+   "ok": true
+  },
+  {
+   "shot": "P42",
+   "stop": 0,
+   "type": "fixed",
+   "word": null,
+   "subject": "hero",
+   "frame": 5478,
+   "t": 1.65,
+   "m": {
+    "kind": "frame",
+    "dist": 13.93,
+    "pitch": 6.686,
+    "h": 0.243,
+    "faceY": 0.566,
+    "headroom": 0.536,
+    "faceX": 0.033,
+    "depth": 13.848,
+    "fov": 78.739,
+    "camH": 4.5,
+    "camK": 0.849,
+    "second": "kevin",
+    "faceNear": 0,
+    "fails": [
+     "distance 13.9 studs (5–8)",
+     "camera height 4.50 studs = 0.85 × the subject (0.6–0.75)",
+     "lens 26 mm (28–35 mm at an arrival)",
+     "subject height 24 % (45 %–65 %)",
+     "face at 57 % from the top (upper third ≤ 33 %)"
+    ]
+   },
+   "box": {
+    "y0": 0.5391,
+    "y1": 0.7917,
+    "h": 0.2526,
+    "clipped": false
+   },
+   "head": {
+    "y0": 0.535,
+    "y1": 0.5959
+   },
+   "fails": [
+    "distance 13.9 studs (5–8)",
+    "camera height 4.50 studs = 0.85 × the subject (0.6–0.75)",
+    "lens 26 mm (28–35 mm at an arrival)",
+    "subject height 24 % (45 %–65 %)",
+    "face at 57 % from the top (upper third ≤ 33 %)",
+    "rendered silhouette height 25 % (45 %–65 %)",
+    "rendered face centre at 57 % from the top (≤ 33 %)"
+   ],
+   "judged": true,
+   "ok": false
+  }
+ ],
+ "dwell": [],
+ "hold": [
+  {
+   "shot": "P01",
+   "min": 0.0245,
+   "at": 0,
+   "ok": true
+  },
+  {
+   "shot": "P02",
+   "min": 0.0093,
+   "at": 1.4,
+   "ok": false
+  },
+  {
+   "shot": "P03",
+   "min": 0.0156,
+   "at": 0.8,
+   "ok": false
+  },
+  {
+   "shot": "P04",
+   "min": 0.0158,
+   "at": 0.9,
+   "ok": false
+  },
+  {
+   "shot": "P05",
+   "min": 0.0176,
+   "at": 0.8,
+   "ok": false
+  },
+  {
+   "shot": "P06",
+   "min": 0.0159,
+   "at": 0.8,
+   "ok": false
+  },
+  {
+   "shot": "P07",
+   "min": 0.0664,
+   "at": 0,
+   "ok": true
+  },
+  {
+   "shot": "P08",
+   "min": 0.0306,
+   "at": 0.4,
+   "ok": true
+  },
+  {
+   "shot": "P09",
+   "min": 0.0174,
+   "at": 0.7,
+   "ok": false
+  },
+  {
+   "shot": "P10",
+   "min": 0.0075,
+   "at": 1.7,
+   "ok": false
+  },
+  {
+   "shot": "P11",
+   "min": 0.0036,
+   "at": 1,
+   "ok": false
+  },
+  {
+   "shot": "P12",
+   "min": 0.0313,
+   "at": 1.1,
+   "ok": true
+  },
+  {
+   "shot": "P13",
+   "min": 0.0127,
+   "at": 1,
+   "ok": false
+  },
+  {
+   "shot": "P14",
+   "min": 0.0073,
+   "at": 1.7,
+   "ok": false
+  },
+  {
+   "shot": "P15",
+   "min": 0.0181,
+   "at": 0.7,
+   "ok": false
+  },
+  {
+   "shot": "P16",
+   "min": 0.0499,
+   "at": 1.9,
+   "ok": true
+  },
+  {
+   "shot": "P17",
+   "min": 0.0084,
+   "at": 1.6,
+   "ok": false
+  },
+  {
+   "shot": "P18",
+   "min": 0.0222,
+   "at": 0.6,
+   "ok": true
+  },
+  {
+   "shot": "P19",
+   "min": 0.0128,
+   "at": 1,
+   "ok": false
+  },
+  {
+   "shot": "P20",
+   "min": 0.0112,
+   "at": 0,
+   "ok": false
+  },
+  {
+   "shot": "P21",
+   "min": 0,
+   "at": 0.7,
+   "ok": false
+  },
+  {
+   "shot": "P22",
+   "min": 0.0226,
+   "at": 0.5,
+   "ok": true
+  },
+  {
+   "shot": "P23",
+   "min": 0.0226,
+   "at": 0.5,
+   "ok": true
+  },
+  {
+   "shot": "P24",
+   "min": 0.0476,
+   "at": 0,
+   "ok": true
+  },
+  {
+   "shot": "P25",
+   "min": 0.057,
+   "at": 0,
+   "ok": true
+  },
+  {
+   "shot": "P26",
+   "min": 0.0161,
+   "at": 0.8,
+   "ok": false
+  },
+  {
+   "shot": "P27",
+   "min": 0.0093,
+   "at": 1.5,
+   "ok": false
+  },
+  {
+   "shot": "P28",
+   "min": 0.011,
+   "at": 1.2,
+   "ok": false
+  },
+  {
+   "shot": "P29",
+   "min": 0.0074,
+   "at": 0.5,
+   "ok": false
+  },
+  {
+   "shot": "P30",
+   "min": 0.0228,
+   "at": 0.3,
+   "ok": true
+  },
+  {
+   "shot": "P31",
+   "min": 0.0306,
+   "at": 0.3,
+   "ok": true
+  },
+  {
+   "shot": "P32",
+   "min": 0.0667,
+   "at": 0.2,
+   "ok": true
+  },
+  {
+   "shot": "P33",
+   "min": 0.013,
+   "at": 1,
+   "ok": false
+  },
+  {
+   "shot": "P34",
+   "min": 0.0277,
+   "at": 0.3,
+   "ok": true
+  },
+  {
+   "shot": "P35",
+   "min": 0.0222,
+   "at": 0.6,
+   "ok": true
+  },
+  {
+   "shot": "P36",
+   "min": 0.0084,
+   "at": 2,
+   "ok": false
+  },
+  {
+   "shot": "P37",
+   "min": 0.0201,
+   "at": 0.6,
+   "ok": true
+  },
+  {
+   "shot": "P38",
+   "min": 0.0098,
+   "at": 1.3,
+   "ok": false
+  },
+  {
+   "shot": "P39",
+   "min": 0.0243,
+   "at": 0.5,
+   "ok": true
+  },
+  {
+   "shot": "P40",
+   "min": 0.035,
+   "at": 0.3,
+   "ok": true
+  },
+  {
+   "shot": "P41",
+   "min": 0.0257,
+   "at": 0.5,
+   "ok": true
+  },
+  {
+   "shot": "P42",
+   "min": 0.0113,
+   "at": 1.2,
+   "ok": false
+  }
+ ],
+ "bg": [],
+ "pan": [
+  {
+   "shot": "P01",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    },
+    {
+     "stop": 1,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P02",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P03",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P04",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P05",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P06",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P07",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P08",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P09",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P10",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P11",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P12",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P13",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P14",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P15",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P16",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P17",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P18",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P19",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P20",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P21",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    },
+    {
+     "stop": 1,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P22",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P23",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P24",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P25",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P26",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P27",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P28",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P29",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P30",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P31",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P32",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P33",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P34",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P35",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P36",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P37",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P38",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P39",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P40",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P41",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  },
+  {
+   "shot": "P42",
+   "peak": 0,
+   "at": 0,
+   "framed": 0,
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    }
+   ],
+   "ok": true
+  }
+ ],
+ "pass": []
+}

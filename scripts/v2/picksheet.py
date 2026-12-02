@@ -17,11 +17,11 @@ for k in range(0, len(rows), o.per):
         d.text((8, y + 2), f"ROW {r['row']}  {r['t']:.2f}s  [{r['place']}]", fill='#ffd84a', font=f17); yy = y + 24
         for l in textwrap.wrap('VO: ' + r['vo'], 52)[:4]: d.text((8, yy), l, fill='#ffffff', font=f13); yy += 16
         for l in textwrap.wrap('MUST SEE: ' + r['must'].replace('→', '->'), 52)[:max(1, (TH + SH - (yy - y)) // 16 - 1)]: d.text((8, yy), l, fill='#9fe39f', font=f13); yy += 16
-        if p: d.text((8, y + TH + SH - 14), f"pick {p['pick']} ({NAMES[p['pick']]}) {p['score']}", fill='#ffd84a', font=f13)
+        if p: lab = s.get(p['pick'], {}).get('pose', {}).get('label') or NAMES[p['pick']]; d.text((8, y + TH + SH - 14), f"pick {p.get('stops') or p['pick']} ({lab}) {p['score']}{' FORCED' if p.get('forced') else ''}", fill='#ffd84a', font=f13)
         for i, t in enumerate(TYPES):
             x = LW + GAP + i * (TW + GAP); fp = f"{OUT}/cands/r{r['row']:02d}-{t}.png"
             if os.path.exists(fp): im.paste(Image.open(fp).convert('RGB').resize((TW, TH), Image.LANCZOS), (x, y + 2))
             c = s.get(t, {}); sc = c.get('score', 0); col = '#7ee07e' if sc >= 8 else '#ffd84a' if sc >= 6 else '#ff7a6a'
-            d.text((x + 2, y + TH + 4), f"{t} {NAMES[t]}  {sc}", fill=col, font=f13)
-            if p.get('pick') == t: d.rectangle([x - 3, y - 1, x + TW + 2, y + TH + SH + 3], outline='#ffd84a', width=3)
+            d.text((x + 2, y + TH + 4), f"{t} {(c.get('pose') or {}).get('label') or NAMES[t]}"[:17] + f" {sc}", fill=col, font=f13)
+            if p.get('pick') == t or t in (p.get('stops') or '').split('→'): d.rectangle([x - 3, y - 1, x + TW + 2, y + TH + SH + 3], outline='#ffd84a', width=3)
     n += 1; im.save(f'{REV}/picks-{n}.png'); print(f'{REV}/picks-{n}.png', im.size)

@@ -332,7 +332,7 @@ export function buildFlight(flight, ctx) {
   const measure = stops.map((s, i) => { const ty = s.type ?? 'frame', c = rail.sample(T[i]), asp = ctx.aspect ?? 9 / 16;
     if (ty === 'establish') { const m = establishMeasure(c, P[i].place.at, P[i].place.r, ctx, asp); return {kind: 'establish', ...m, fails: establishJudge(m)}; }
     if (ty === 'crash') { const m = crashMeasure(c, P[i].crash.X, ctx, asp); return {kind: 'crash', ...m, dark: P[i].crash.dark, depth: P[i].crash.depth, fails: crashJudge(m)}; }
-    const S = ty === 'frame' || ty === 'reveal' ? ctx.subjectAt(s.subject, T[i]) : null; if (!S || s.dutch) return null;
+    const S = ty === 'frame' || ty === 'reveal' || (ty === 'fixed' && s.subject) ? ctx.subjectAt(s.subject, T[i]) : null; if (!S || s.dutch) return null;   // a fixed stop with a subject is MEASURED (framecheck), never re-composed
     const m = {...framing(c, S, asp), fov: c.fov, camH: c.position[1] - groundOf(ctx, S.foot[0], S.foot[2]), camK: (c.position[1] - groundOf(ctx, S.foot[0], S.foot[2])) / (S.H ?? 5.3), second: secondOf(c, S, aroundOf(ctx, T[i], s), asp), faceNear: faceNear(aroundOf(ctx, T[i], s), c.position, FLIGHT.frame.faceR)};
     return {kind: 'frame', ...m, fails: frameJudge(m)}; });
   const passbys = ctx.subjectAt ? passScan(rail, stops, T, ctx, 0, dur) : [], hold = holdScan(rail, dur, P, stops);

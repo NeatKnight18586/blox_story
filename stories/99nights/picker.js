@@ -16,7 +16,9 @@ const AN = {board: {p: [5.87, 5.3, -9.96], H: 3.2, face: [-.342, -.94]}, axeCamp
   hoof: {p: [hm[0], .3, hm[1]], H: 2.5, face: [(t0.x * .72 - hm[0]) / 30, 1]}, tent0: {p: [t0.x * .93, 2.2, t0.z * .93], H: 4.5, face: [-t0.x / tl, -t0.z / tl]},
   tentfire0: {p: [TENT_FIRES[0][0], .6, TENT_FIRES[0][2]], H: 2.2}, tents3: {p: [(TENTS[1].x + TENTS[2].x + TENTS[3].x) / 3, 2.2, (TENTS[1].z + TENTS[2].z + TENTS[3].z) / 3], H: 9},
   trunk: {p: [TX + 4.2, 4, TZ], H: 7, face: [-1, 0]}, campfire: {p: [CX, .8, CZ], H: 2.5}, bonfire: {p: [VX, 5, VZ], H: 12},
-  glowFar: {p: GLOW_FAR, H: 30, from: [KX + 4, CLIFF_Y + 4, KZ + 2]}, glowAhead: {p: GLOW_FAR, H: 30, from: [GLOW_FAR[0] - 36, 4, GLOW_FAR[2] - 66]}, waveFires: {p: [340, 1.5, 110], H: 60, from: [KX, CLIFF_Y + 9, KZ - 6]}};
+  glowFar: {p: GLOW_FAR, H: 30, from: [KX + 4, CLIFF_Y + 4, KZ + 2]}, glowAhead: {p: GLOW_FAR, H: 30, from: [GLOW_FAR[0] - 36, 4, GLOW_FAR[2] - 66]}, waveFires: {p: [340, 1.5, 110], H: 60, from: [KX, CLIFF_Y + 9, KZ - 6]},
+  // E1 (every noun gets a frame): the marshmallow sticks planted by the fire (world.js), Lulu's sleeping bag (tent 1)
+  marshmallow: {p: [4.3, 1.8, 6.3], H: 1.8, face: [1, -.3], elev: 22}   /* the marshmallow ends of the 3 planted sticks (world.js: base (2.9…3.6, 3.4…5.0), lean .55, yaw −72…−54°) */, sleepingBag: (() => { const t1 = TENTS[1], a = t1.yaw * Math.PI / 180; return {p: [r3(t1.x + Math.sin(a) * 3.4), .5, r3(t1.z + Math.cos(a) * 3.4)], H: 2.6}; })()};
 // places: centre, radius, ground y; `est` = an owner-approved world camera for the establishing candidate (cliff / wave)
 const PL = {camp: {c: [CX, 0, CZ], r: 15, g: 0, maxR: 25}, tree: {c: [TX + 2, 0, TZ], r: 12, g: 0}, cliff: {c: [KX, CLIFF_Y, KZ], r: 14, g: CLIFF_Y, est: {position: [KX - 6, CLIFF_Y + 9, KZ - 16], target: [KX + 14, CLIFF_Y - 6, KZ + 120], lens: 22}},
   wave: {c: [340, 0, 110], r: 60, g: CLIFF_Y, est: {position: [KX, CLIFF_Y + 14, KZ - 10], target: [345, 0, 120], lens: 22}},
@@ -24,12 +26,12 @@ const PL = {camp: {c: [CX, 0, CZ], r: 15, g: 0, maxR: 25}, tree: {c: [TX + 2, 0,
 // row → place, subject (MUST SEE), insert (E), group (F), action (D looks toward it)
 const R = {
   1: {pl: 'camp', s: 'hero', ins: 'campfire', grp: ['hero', 'lulu', 'e0', 'e1', 'e2'], act: 'campfire'}, 2: {pl: 'camp', s: 'DEER', ins: 'face:DEER', act: 'DEER'},
-  3: {pl: 'camp', s: 'anchor:tent0', ins: 'tent0'}, 4: {pl: 'tree', s: 'anchor:trunk', ins: 'trunk'}, 5: {pl: 'camp', s: 'hero', grp: ['hero', 'lulu', 'e0', 'e1', 'e2', 'e3'], ins: 'face:lulu', act: 'campfire'},
+  3: {pl: 'camp', s: 'anchor:tent0', ins: 'marshmallow'}, 4: {pl: 'tree', s: 'anchor:trunk', ins: 'trunk'}, 5: {pl: 'camp', s: 'hero', grp: ['hero', 'lulu', 'e0', 'e1', 'e2', 'e3'], ins: 'face:lulu', act: 'campfire'},
   6: {pl: 'camp', s: 'kevin', ins: 'face:kevin', act: 'campfire'}, 7: {pl: 'camp', s: 'hero', ins: 'face:hero', act: 'campfire'}, 8: {pl: 'camp', s: 'hero', ins: 'face:hero', act: 'campfire'},
-  9: {pl: 'camp', s: 'lulu', ins: 'face:lulu', act: 'campfire'}, 10: {pl: 'camp', s: 'anchor:tentfire0', ins: 'board', act: 'tentfire0'}, 11: {pl: 'camp', s: 'DEER', ins: 'face:DEER', act: 'DEER'},
+  9: {pl: 'camp', s: 'lulu', ins: 'sleepingBag', act: 'campfire'}, 10: {pl: 'camp', s: 'anchor:tentfire0', ins: 'board', act: 'tentfire0'}, 11: {pl: 'camp', s: 'DEER', ins: 'face:DEER', act: 'DEER'},
   12: {pl: 'camp', s: 'anchor:hoof', ins: 'hoof'}, 13: {pl: 'camp', s: 'kevin', ins: 'board', act: 'campfire'}, 14: {pl: 'camp', s: 'kevin', ins: 'axeCamp', act: 'campfire'},
   15: {pl: 'camp', s: 'anchor:tents3', ins: 'board'}, 16: {pl: 'camp', s: 'hero', ins: 'face:hero', act: 'glowCampDir'}, 17: {pl: 'cliff', s: 'anchor:glowFar', ins: 'glowFar'},
-  18: {pl: 'camp', s: 'hero', ins: 'campfire', act: 'campfire'}, 19: {pl: 'wave', s: 'anchor:waveFires', ins: 'waveFires'}, 20: {pl: 'camp', s: 'lulu', ins: 'face:lulu', act: 'campfire'},
+  18: {pl: 'camp', s: 'hero', ins: 'board', act: 'campfire'}, 19: {pl: 'wave', s: 'anchor:waveFires', ins: 'waveFires'}, 20: {pl: 'camp', s: 'lulu', ins: 'face:lulu', act: 'campfire'},
   21: {pl: 'camp', s: 'DEER', ins: 'face:DEER', act: 'DEER'}, 22: {pl: 'camp', s: 'DEER', grp: ['DEER', 'lulu'], ins: 'face:lulu', act: 'DEER'}, 23: {pl: 'camp', s: 'DEER', ins: 'face:DEER', act: 'DEER'},
   24: {pl: 'camp', s: 'e0', grp: ['e0', 'e1', 'e2', 'e3', 'e4', 'e5'], ins: 'face:e0', act: 'campfire'}, 25: {pl: 'camp', s: 'hero', ins: 'face:hero', act: 'heroAhead'},
   26: {pl: 'trail', s: 'hero', ins: 'glowAhead', act: 'glowFar'}, 27: {pl: 'cave', s: 'anchor:bonfire', ins: 'bonfire'}, 28: {pl: 'cave', s: 'mia', grp: ['mia', 'kevin', 'e0', 'e1', 'e2', 'hero'], ins: 'face:mia', act: 'bonfire'},
@@ -38,8 +40,21 @@ const R = {
   33: {pl: 'cave', s: 'DEER', ins: 'axeCave', act: 'axeCave'}, 34: {pl: 'cave', s: 'anchor:bonfire', ins: 'bonfire'}, 35: {pl: 'cave', s: 'hero', grp: ['hero', 'e0', 'e1', 'e2'], ins: 'face:hero', act: 'bonfire'},
   36: {pl: 'cave', s: 'anchor:bonfire', ins: 'bonfire', grp: ['hero', 'e0', 'e1', 'e2']}, 37: {pl: 'cave', s: 'DEER', ins: 'face:DEER', act: 'DEER'},
   38: {pl: 'edge', s: 'hero', grp: ['hero', 'e0', 'e1', 'e2', 'e3', 'e4'], ins: 'board', act: 'heroAhead'}, 39: {pl: 'camp', s: 'DEER', ins: 'feet:DEER', act: 'DEER'},
-  40: {pl: 'camp', s: 'DEER', grp: ['hero', 'lulu', 'DEER'], ins: 'face:DEER', act: 'DEER'}, 41: {pl: 'camp', s: 'hero', grp: ['hero', 'kevin', 'lulu', 'DEER'], ins: 'face:kevin', act: 'DEER'},
+  40: {pl: 'camp', s: 'DEER', grp: ['hero', 'lulu', 'DEER'], ins: 'face:DEER', act: 'DEER'}, 41: {pl: 'camp', s: 'hero', grp: ['hero', 'kevin', 'lulu', 'DEER'], ins: 'marshmallow', act: 'DEER'},
   42: {pl: 'camp', s: 'hero', grp: ['hero', 'DEER'], ins: 'face:DEER', act: 'DEER'}};
+// ---- consolidated pass (owner + director, PRODUCTION §E) ----
+// E1: the named object's insert IS the pick on these beats (row 38: see OVERRIDE)
+const FORCE_E = [3, 4, 9, 10, 12, 13, 14, 15, 18, 33, 41], FRAME_TAG = {14: 'b'};   // 14b: Kevin's empty spot, the axe left behind
+// E2 + E5: row 1 = ONE crane (≤ 4 s) high over the forest → down into the camp → a TOP-DOWN on the kids' circle round the fire with one empty log seat (the log at (3.4, 5.0));
+// row 40 reuses the SAME top-down camera: the Deer kneels at that seat. Both cameras identical (TOPDOWN).
+const TOPDOWN = {position: [1.8, 21, .6], target: [1.8, 0, 3.6], lens: 35, label: 'top-down (rhyme)'};
+const CRANE0 = {position: [35, 42, 75], target: [0, 3, 0], lens: 24, label: 'crane start'}, CRANE1 = {position: [18, 31, 38], target: [1, 1.5, 1.8], lens: 30, label: 'crane mid'};
+// E6: row 21 = hooves in the fog → slow tilt up to the red eyes against the pale horizon band (same camera, tilt + lens); row 37 = eyes ECU in darkness (per-shot look v3RobloxEyes)
+const REVEAL0 = {aimOf: 'DEER', at: 'feet', d: 20, h: 4, rot: 15, lens: 85, look: 'v3RobloxEyes', label: 'hooves (tilt start)'}, REVEAL1 = {aimOf: 'DEER', at: 'eyes', d: 20, h: 4, rot: 15, lens: 50, look: 'v3RobloxEyes', label: 'eyes (tilt end)'};   // both in darkness: a silhouette against the pale band, eyes glowing
+const EYES = {aimOf: 'face:DEER', at: 'eyes', d: 6, h: 'eyes', rot: 55, lens: 60,   /* from the side away from the bonfire: never through the flames */ look: 'v3RobloxEyes', label: 'eyes ECU, dark'};
+const AUTHORED = (n, f0) => ({1: {custom: {A: CRANE0, B: CRANE1, C: TOPDOWN}, force: 'C', stops: [['A', .15], ['C', 3.55]]}, 40: {custom: {F: TOPDOWN}, force: 'F'},
+  21: {custom: {A: REVEAL0, B: REVEAL1}, force: 'B', stops: [['A', r3(f0 / F + .15)], ['B', null]]}, 37: {custom: {E: EYES}, force: 'E'},
+  38: {override: {exclude: ['A'], near3: true, want: 'E'}}})[n] ?? (FORCE_E.includes(n) ? {force: 'E'} : {});
 const ACT = {campfire: AN.campfire.p, tentfire0: AN.tentfire0.p, glowFar: GLOW_FAR, bonfire: AN.bonfire.p, axeCave: AN.axeCave.p, glowCampDir: [-30, 3, -60]};
 // the lock's camera intent → preferred candidate types (tie-break only; the auto-score decides)
 const preferOf = cam => { const c = cam.toLowerCase(), out = [];
@@ -47,9 +62,10 @@ const preferOf = cam => { const c = cam.toLowerCase(), out = [];
   return out.slice(0, 2); };
 const frames = LOCK.map((r, i) => [Math.round(r.start * F), i + 1 < LOCK.length ? Math.round(LOCK[i + 1].start * F) : Math.round(END * F)]);
 const dawn = new Set(see.filter(s => s.set === 'camp-dawn').map(s => s.row)), cave = new Set(see.filter(s => /^cave/.test(s.set)).map(s => s.row));
-const rows = LOCK.map((L, i) => { const n = L.n, r = R[n], ss = see.filter(s => s.row === n), pick = ss.find(s => s.actors?.length) ?? ss.at(-1), [f0, f1] = frames[i];
+const rows = LOCK.map((L, i) => { const n = L.n, r = R[n], ss = see.filter(s => s.row === n), pick = ss.find(s => FRAME_TAG[n] ? s.tag === FRAME_TAG[n] : s.actors?.length) ?? ss.at(-1), [f0, f1] = frames[i];
   const frame = Math.max(f0, Math.min(f1 - 7, pick.frame)), act = r.act && r.act !== 'DEER' && r.act !== 'heroAhead' ? ACT[r.act] : null;
   return {row: n, frame, f0, f1, t: r3(frame / F), vo: L.line, must: L['must see'], place: r.pl, ...PL[r.pl], subject: r.s, insert: r.ins.includes(':') ? r.ins : 'anchor:' + r.ins, group: r.grp ?? null, prefer: preferOf(L['camera (flight / stop)'] ?? ''), action: act ?? r.act ?? null,
-    ...(dawn.has(n) ? {hookLight: true} : {}), ...(cave.has(n) ? {look: 'v3RobloxCave'} : {}), set: pick.set}; });
+    ...(dawn.has(n) ? {hookLight: true, look4: 'v3RobloxDawn'} : {}), ...(cave.has(n) ? {look: 'v3RobloxCave'} : {}), set: pick.set, ...au(n, f0, frame)}; });
+function au(n, f0, frame) { const a = AUTHORED(n, f0); if (a.stops) a.stops = a.stops.map(([t, at]) => [t, at ?? r3(frame / F)]); return a; }
 writeFileSync(`${D}/build/pick-rows.json`, JSON.stringify({spec: `${D}/episode.json`, out: `${D}/build/pick`, review: 'review/99nights', anchors: AN, eyesK: {DEER: .74}, rows}, null, 1) + '\n');
 console.log(rows.length, 'rows →', `${D}/build/pick-rows.json`);

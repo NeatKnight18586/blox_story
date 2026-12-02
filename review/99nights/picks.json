@@ -2,177 +2,216 @@
  "note": "SHOT PICKER pre-picks (scripts/v2/shotpick.js): row → candidate (A wide · B front ¾ MS · C low hero · D OTS · E insert · F group); `stop` = the opt-in flight fixed stop (engine/flight.js). Owner reviews picks-N.png and may swap a letter.",
  "picks": {
   "1": {
-   "pick": "A",
-   "score": 10,
+   "pick": "C",
+   "stops": "A→C",
+   "score": 6,
+   "forced": true,
    "prefer": [
     "B",
     "F"
    ],
-   "best": 10,
-   "why": [],
+   "best": 8,
+   "why": [
+    "tilt -82°",
+    "person 11 % high (35–55)"
+   ],
    "t": 3.1,
    "place": "camp",
    "pose": {
     "position": [
-     -11.425,
-     14.25,
-     -11.632
+     1.8,
+     21,
+     0.6
     ],
     "target": [
-     0.666,
-     2,
-     1.785
+     1.8,
+     0,
+     3.6
     ],
-    "lens": 22
+    "lens": 35,
+    "label": "top-down (rhyme)"
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -11.425,
-      14.25,
-      -11.632
-     ],
-     "target": [
-      0.666,
-      2,
-      1.785
-     ],
-     "lens": 22
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 0.15,
+     "pose": {
+      "position": [
+       35,
+       42,
+       75
+      ],
+      "target": [
+       0,
+       3,
+       0
+      ],
+      "lens": 24,
+      "label": "crane start"
+     }
+    },
+    {
+     "type": "fixed",
+     "at": 3.55,
+     "pose": {
+      "position": [
+       1.8,
+       21,
+       0.6
+      ],
+      "target": [
+       1.8,
+       0,
+       3.6
+      ],
+      "lens": 35,
+      "label": "top-down (rhyme)"
+     }
     }
-   }
+   ]
   },
   "2": {
-   "pick": "C",
-   "score": 7.3,
+   "pick": "F",
+   "score": 5.6,
+   "forced": false,
    "prefer": [
     "F"
    ],
-   "best": 7.3,
+   "best": 7.4,
    "why": [
-    "lum 0.31",
-    "2 backs of head"
+    "lum 0.22",
+    "4 backs of head"
    ],
    "t": 5.667,
    "place": "camp",
    "pose": {
     "position": [
-     9.077,
-     0.7,
-     8.535
+     12.498,
+     4.5,
+     -3.482
     ],
     "target": [
-     -8.942,
-     12.088,
-     0.512
+     -0.446,
+     6,
+     0.833
     ],
-    "lens": 24
+    "lens": 26
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      9.077,
-      0.7,
-      8.535
-     ],
-     "target": [
-      -8.942,
-      12.088,
-      0.512
-     ],
-     "lens": 24
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 5.667,
+     "pose": {
+      "position": [
+       12.498,
+       4.5,
+       -3.482
+      ],
+      "target": [
+       -0.446,
+       6,
+       0.833
+      ],
+      "lens": 26
+     }
     }
-   }
+   ]
   },
   "3": {
-   "pick": "D",
-   "score": 8.9,
+   "pick": "E",
+   "score": 10,
+   "forced": true,
    "prefer": [
     "A",
     "C"
    ],
-   "best": 8.9,
-   "why": [
-    "lum 0.26"
-   ],
+   "best": 10,
+   "why": [],
    "t": 7.667,
    "place": "camp",
    "pose": {
     "position": [
-     -4.954,
-     3.2,
-     6.929
+     9.302,
+     4.258,
+     2.836
     ],
     "target": [
-     2.929,
-     2.2,
-     12.918
+     4.3,
+     1.8,
+     6.3
     ],
-    "lens": 30
+    "lens": 70
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -4.954,
-      3.2,
-      6.929
-     ],
-     "target": [
-      2.929,
-      2.2,
-      12.918
-     ],
-     "lens": 30
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 7.667,
+     "pose": {
+      "position": [
+       9.302,
+       4.258,
+       2.836
+      ],
+      "target": [
+       4.3,
+       1.8,
+       6.3
+      ],
+      "lens": 70
+     }
     }
-   }
+   ]
   },
   "4": {
-   "pick": "A",
-   "score": 8.7,
+   "pick": "E",
+   "score": 8.9,
+   "forced": true,
    "prefer": [
     "F"
    ],
-   "best": 9.5,
+   "best": 9.2,
    "why": [
-    "lum 0.23"
+    "lum 0.26"
    ],
    "t": 10.133,
    "place": "tree",
    "pose": {
     "position": [
-     158.883,
-     12,
-     5.575
+     151.116,
+     11.886,
+     7.5
     ],
     "target": [
-     173.1,
-     2,
+     174.2,
+     4,
      0
     ],
-    "lens": 22
+    "lens": 70
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      158.883,
-      12,
-      5.575
-     ],
-     "target": [
-      173.1,
-      2,
-      0
-     ],
-     "lens": 22
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 10.133,
+     "pose": {
+      "position": [
+       151.116,
+       11.886,
+       7.5
+      ],
+      "target": [
+       174.2,
+       4,
+       0
+      ],
+      "lens": 70
+     }
     }
-   }
+   ]
   },
   "5": {
    "pick": "A",
    "score": 10,
+   "forced": false,
    "prefer": [
     "F"
    ],
@@ -193,26 +232,30 @@
     ],
     "lens": 22
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -11.423,
-      14.25,
-      -11.642
-     ],
-     "target": [
-      0.667,
-      2,
-      1.781
-     ],
-     "lens": 22
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 12.1,
+     "pose": {
+      "position": [
+       -11.423,
+       14.25,
+       -11.642
+      ],
+      "target": [
+       0.667,
+       2,
+       1.781
+      ],
+      "lens": 22
+     }
     }
-   }
+   ]
   },
   "6": {
-   "pick": "E",
+   "pick": "B",
    "score": 10,
+   "forced": false,
    "prefer": [
     "B"
    ],
@@ -222,37 +265,41 @@
    "place": "camp",
    "pose": {
     "position": [
-     -0.574,
-     4.331,
-     -1.252
+     -3.181,
+     2.871,
+     -4.764
     ],
     "target": [
      -3.181,
-     4.029,
+     1.058,
      2.206
     ],
-    "lens": 60
+    "lens": 28
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -0.574,
-      4.331,
-      -1.252
-     ],
-     "target": [
-      -3.181,
-      4.029,
-      2.206
-     ],
-     "lens": 60
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 14.267,
+     "pose": {
+      "position": [
+       -3.181,
+       2.871,
+       -4.764
+      ],
+      "target": [
+       -3.181,
+       1.058,
+       2.206
+      ],
+      "lens": 28
+     }
     }
-   }
+   ]
   },
   "7": {
-   "pick": "B",
+   "pick": "C",
    "score": 10,
+   "forced": false,
    "prefer": [
     "B"
    ],
@@ -262,37 +309,41 @@
    "place": "camp",
    "pose": {
     "position": [
-     -1.777,
-     3.465,
-     1.144
+     1.78,
+     1.8,
+     -2.828
     ],
     "target": [
      1.333,
-     3.15,
+     1.393,
      3.574
     ],
-    "lens": 32
+    "lens": 24
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -1.777,
-      3.465,
-      1.144
-     ],
-     "target": [
-      1.333,
-      3.15,
-      3.574
-     ],
-     "lens": 32
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 15.267,
+     "pose": {
+      "position": [
+       1.78,
+       1.8,
+       -2.828
+      ],
+      "target": [
+       1.333,
+       1.393,
+       3.574
+      ],
+      "lens": 24
+     }
     }
-   }
+   ]
   },
   "8": {
    "pick": "F",
    "score": 10,
+   "forced": false,
    "prefer": [
     "E",
     "F"
@@ -314,109 +365,123 @@
     ],
     "lens": 26
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -3.532,
-      3.4,
-      -4.532
-     ],
-     "target": [
-      -0.94,
-      2.626,
-      2.903
-     ],
-     "lens": 26
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 17.017,
+     "pose": {
+      "position": [
+       -3.532,
+       3.4,
+       -4.532
+      ],
+      "target": [
+       -0.94,
+       2.626,
+       2.903
+      ],
+      "lens": 26
+     }
     }
-   }
+   ]
   },
   "9": {
    "pick": "E",
-   "score": 9.5,
+   "score": 9.4,
+   "forced": true,
    "prefer": [
     "B"
    ],
-   "best": 9.7,
+   "best": 10,
    "why": [
-    "lum 0.34"
+    "lum 0.32"
    ],
    "t": 20.067,
    "place": "camp",
    "pose": {
     "position": [
-     11.438,
-     1.994,
-     7.986
+     7.364,
+     3.429,
+     4.275
     ],
     "target": [
-     14.658,
-     1.763,
-     8.679
+     15.16,
+     0.5,
+     8.802
     ],
-    "lens": 60
+    "lens": 70
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      11.438,
-      1.994,
-      7.986
-     ],
-     "target": [
-      14.658,
-      1.763,
-      8.679
-     ],
-     "lens": 60
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 20.067,
+     "pose": {
+      "position": [
+       7.364,
+       3.429,
+       4.275
+      ],
+      "target": [
+       15.16,
+       0.5,
+       8.802
+      ],
+      "lens": 70
+     }
     }
-   }
+   ]
   },
   "10": {
-   "pick": "D",
-   "score": 10,
+   "pick": "E",
+   "score": 7.4,
+   "forced": true,
    "prefer": [
     "C",
     "D"
    ],
    "best": 10,
-   "why": [],
+   "why": [
+    "lum 0.06"
+   ],
    "t": 23.667,
    "place": "camp",
    "pose": {
     "position": [
-     -2.267,
-     4.303,
-     12.604
+     -0.96,
+     8.905,
+     -18.704
     ],
     "target": [
-     2.13,
-     0.6,
-     9.4
+     5.87,
+     5.3,
+     -9.96
     ],
-    "lens": 30
+    "lens": 70
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -2.267,
-      4.303,
-      12.604
-     ],
-     "target": [
-      2.13,
-      0.6,
-      9.4
-     ],
-     "lens": 30
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 23.667,
+     "pose": {
+      "position": [
+       -0.96,
+       8.905,
+       -18.704
+      ],
+      "target": [
+       5.87,
+       5.3,
+       -9.96
+      ],
+      "lens": 70
+     }
     }
-   }
+   ]
   },
   "11": {
    "pick": "C",
    "score": 8.2,
+   "forced": false,
    "prefer": [
     "C",
     "F"
@@ -440,193 +505,214 @@
     ],
     "lens": 24
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      17.676,
-      0.7,
-      10.085
-     ],
-     "target": [
-      8.69,
-      13.456,
-      30.27
-     ],
-     "lens": 24
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 24.533,
+     "pose": {
+      "position": [
+       17.676,
+       0.7,
+       10.085
+      ],
+      "target": [
+       8.69,
+       13.456,
+       30.27
+      ],
+      "lens": 24
+     }
     }
-   }
+   ]
   },
   "12": {
-   "pick": "A",
-   "score": 7.6,
+   "pick": "E",
+   "score": 9.8,
+   "forced": true,
    "prefer": [
     "A"
    ],
-   "best": 7.7,
+   "best": 9.8,
    "why": [
-    "subject 8 % high",
-    "lum 0.10"
+    "lum 0.37"
    ],
    "t": 27.467,
    "place": "camp",
    "pose": {
     "position": [
-     3.435,
-     14.25,
-     14.707
+     7.431,
+     3.117,
+     32.941
     ],
     "target": [
      5.709,
-     1,
+     0.3,
      24.445
     ],
-    "lens": 22
+    "lens": 70
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      3.435,
-      14.25,
-      14.707
-     ],
-     "target": [
-      5.709,
-      1,
-      24.445
-     ],
-     "lens": 22
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 27.467,
+     "pose": {
+      "position": [
+       7.431,
+       3.117,
+       32.941
+      ],
+      "target": [
+       5.709,
+       0.3,
+       24.445
+      ],
+      "lens": 70
+     }
     }
-   }
+   ]
   },
   "13": {
-   "pick": "F",
-   "score": 10,
+   "pick": "E",
+   "score": 7.5,
+   "forced": true,
    "prefer": [
     "F"
    ],
    "best": 10,
-   "why": [],
+   "why": [
+    "lum 0.07"
+   ],
    "t": 29.7,
    "place": "camp",
    "pose": {
     "position": [
-     -3.624,
-     3.4,
-     4.407
+     -0.96,
+     8.905,
+     -18.704
     ],
     "target": [
-     -11.041,
-     1.819,
-     5.983
+     5.87,
+     5.3,
+     -9.96
     ],
-    "lens": 26
+    "lens": 70
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -3.624,
-      3.4,
-      4.407
-     ],
-     "target": [
-      -11.041,
-      1.819,
-      5.983
-     ],
-     "lens": 26
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 29.7,
+     "pose": {
+      "position": [
+       -0.96,
+       8.905,
+       -18.704
+      ],
+      "target": [
+       5.87,
+       5.3,
+       -9.96
+      ],
+      "lens": 70
+     }
     }
-   }
+   ]
   },
   "14": {
-   "pick": "B",
-   "score": 9.7,
+   "pick": "E",
+   "score": 8,
+   "forced": true,
    "prefer": [
     "B"
    ],
-   "best": 10,
+   "best": 8.1,
    "why": [
-    "lum 0.36"
+    "lum 0.14"
    ],
-   "t": 33.15,
+   "t": 33.25,
    "place": "camp",
    "pose": {
     "position": [
-     -8.55,
-     3.709,
-     4.442
+     -3.4,
+     2.253,
+     1.265
     ],
     "target": [
-     -11.032,
-     3.49,
-     5.993
+     -8.6,
+     0.45,
+     3.2
     ],
-    "lens": 32
+    "lens": 70
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -8.55,
-      3.709,
-      4.442
-     ],
-     "target": [
-      -11.032,
-      3.49,
-      5.993
-     ],
-     "lens": 32
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 33.25,
+     "pose": {
+      "position": [
+       -3.4,
+       2.253,
+       1.265
+      ],
+      "target": [
+       -8.6,
+       0.45,
+       3.2
+      ],
+      "lens": 70
+     }
     }
-   }
+   ]
   },
   "15": {
-   "pick": "D",
-   "score": 8.6,
+   "pick": "E",
+   "score": 7.5,
+   "forced": true,
    "prefer": [
     "F"
    ],
-   "best": 8.6,
+   "best": 8.9,
    "why": [
-    "lum 0.21"
+    "lum 0.07"
    ],
    "t": 34.6,
    "place": "camp",
    "pose": {
     "position": [
-     -1.932,
-     3.2,
-     11.447
+     -0.96,
+     8.905,
+     -18.704
     ],
     "target": [
-     12.797,
-     2.2,
-     1.1
+     5.87,
+     5.3,
+     -9.96
     ],
-    "lens": 30
+    "lens": 70
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -1.932,
-      3.2,
-      11.447
-     ],
-     "target": [
-      12.797,
-      2.2,
-      1.1
-     ],
-     "lens": 30
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 34.6,
+     "pose": {
+      "position": [
+       -0.96,
+       8.905,
+       -18.704
+      ],
+      "target": [
+       5.87,
+       5.3,
+       -9.96
+      ],
+      "lens": 70
+     }
     }
-   }
+   ]
   },
   "16": {
    "pick": "B",
    "score": 10,
+   "forced": false,
    "prefer": [
     "B"
    ],
@@ -636,45 +722,49 @@
    "place": "camp",
    "pose": {
     "position": [
-     3.016,
-     3.46,
-     6.719
+     1.796,
+     3.25,
+     10.474
     ],
     "target": [
      4.234,
-     3.145,
+     1.198,
      2.97
     ],
-    "lens": 32
+    "lens": 28
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      3.016,
-      3.46,
-      6.719
-     ],
-     "target": [
-      4.234,
-      3.145,
-      2.97
-     ],
-     "lens": 32
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 38.183,
+     "pose": {
+      "position": [
+       1.796,
+       3.25,
+       10.474
+      ],
+      "target": [
+       4.234,
+       1.198,
+       2.97
+      ],
+      "lens": 28
+     }
     }
-   }
+   ]
   },
   "17": {
    "pick": "A",
-   "score": 7.5,
+   "score": 8.2,
+   "forced": false,
    "prefer": [
     "A",
     "B"
    ],
-   "best": 8.4,
+   "best": 9,
    "why": [
     "subject 4 % high",
-    "lum 0.18"
+    "lum 0.27"
    ],
    "t": 40.983,
    "place": "cliff",
@@ -691,72 +781,82 @@
     ],
     "lens": 22
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      334,
-      35,
-      -16
-     ],
-     "target": [
-      354,
-      20,
-      120
-     ],
-     "lens": 22
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 40.983,
+     "pose": {
+      "position": [
+       334,
+       35,
+       -16
+      ],
+      "target": [
+       354,
+       20,
+       120
+      ],
+      "lens": 22
+     }
     }
-   }
+   ]
   },
   "18": {
-   "pick": "A",
-   "score": 10,
+   "pick": "E",
+   "score": 7.5,
+   "forced": true,
    "prefer": [
     "F"
    ],
    "best": 10,
-   "why": [],
+   "why": [
+    "lum 0.07"
+   ],
    "t": 42.667,
    "place": "camp",
    "pose": {
     "position": [
-     -11.44,
-     14.25,
-     -11.608
+     -0.96,
+     8.905,
+     -18.704
     ],
     "target": [
-     0.656,
-     2,
-     1.795
+     5.87,
+     5.3,
+     -9.96
     ],
-    "lens": 22
+    "lens": 70
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -11.44,
-      14.25,
-      -11.608
-     ],
-     "target": [
-      0.656,
-      2,
-      1.795
-     ],
-     "lens": 22
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 42.667,
+     "pose": {
+      "position": [
+       -0.96,
+       8.905,
+       -18.704
+      ],
+      "target": [
+       5.87,
+       5.3,
+       -9.96
+      ],
+      "lens": 70
+     }
     }
-   }
+   ]
   },
   "19": {
    "pick": "A",
-   "score": 8.3,
+   "score": 8.6,
+   "forced": false,
    "prefer": [
     "A"
    ],
-   "best": 8.3,
+   "best": 8.6,
    "why": [
-    "lum 0.17"
+    "lum 0.22"
    ],
    "t": 44.733,
    "place": "wave",
@@ -773,26 +873,30 @@
     ],
     "lens": 22
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      340,
-      40,
-      -10
-     ],
-     "target": [
-      345,
-      0,
-      120
-     ],
-     "lens": 22
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 44.733,
+     "pose": {
+      "position": [
+       340,
+       40,
+       -10
+      ],
+      "target": [
+       345,
+       0,
+       120
+      ],
+      "lens": 22
+     }
     }
-   }
+   ]
   },
   "20": {
    "pick": "A",
    "score": 9.4,
+   "forced": false,
    "prefer": [
     "E"
    ],
@@ -815,74 +919,106 @@
     ],
     "lens": 22
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -16.648,
-      14.25,
-      -5.604
-     ],
-     "target": [
-      1.078,
-      2,
-      0.997
-     ],
-     "lens": 22
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 45.25,
+     "pose": {
+      "position": [
+       -16.648,
+       14.25,
+       -5.604
+      ],
+      "target": [
+       1.078,
+       2,
+       0.997
+      ],
+      "lens": 22
+     }
     }
-   }
+   ]
   },
   "21": {
-   "pick": "C",
-   "score": 7.1,
+   "pick": "B",
+   "stops": "A→B",
+   "score": 3.4,
+   "forced": true,
    "prefer": [
     "C"
    ],
-   "best": 8.7,
+   "best": 7.2,
    "why": [
-    "lum 0.15",
-    "1 back of head"
+    "lum 0.05",
+    "Deer fills 36 % of the frame"
    ],
    "t": 47.767,
    "place": "camp",
    "pose": {
     "position": [
-     14.089,
-     0.7,
-     7.937
+     16.473,
+     4,
+     -4.78
     ],
     "target": [
      -2.845,
-     11.403,
+     13.606,
      0.397
     ],
-    "lens": 24
+    "lens": 50,
+    "label": "eyes (tilt end)",
+    "look": "v3RobloxEyes"
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      14.089,
-      0.7,
-      7.937
-     ],
-     "target": [
-      -2.845,
-      11.403,
-      0.397
-     ],
-     "lens": 24
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 46.217,
+     "pose": {
+      "position": [
+       16.473,
+       4,
+       -4.78
+      ],
+      "target": [
+       -2.845,
+       0.843,
+       0.397
+      ],
+      "lens": 85,
+      "label": "hooves (tilt start)",
+      "look": "v3RobloxEyes"
+     }
+    },
+    {
+     "type": "fixed",
+     "at": 47.767,
+     "pose": {
+      "position": [
+       16.473,
+       4,
+       -4.78
+      ],
+      "target": [
+       -2.845,
+       13.606,
+       0.397
+      ],
+      "lens": 50,
+      "label": "eyes (tilt end)",
+      "look": "v3RobloxEyes"
+     }
     }
-   }
+   ]
   },
   "22": {
    "pick": "F",
    "score": 8.2,
+   "forced": false,
    "prefer": [
     "F",
     "B"
    ],
-   "best": 8.8,
+   "best": 8.9,
    "why": [
     "lum 0.16"
    ],
@@ -901,32 +1037,36 @@
     ],
     "lens": 26
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      11.432,
-      4.5,
-      -0.173
-     ],
-     "target": [
-      -1.923,
-      6,
-      -0.658
-     ],
-     "lens": 26
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 49.25,
+     "pose": {
+      "position": [
+       11.432,
+       4.5,
+       -0.173
+      ],
+      "target": [
+       -1.923,
+       6,
+       -0.658
+      ],
+      "lens": 26
+     }
     }
-   }
+   ]
   },
   "23": {
    "pick": "C",
    "score": 8.1,
+   "forced": false,
    "prefer": [
     "F"
    ],
    "best": 8.1,
    "why": [
-    "lum 0.14"
+    "lum 0.15"
    ],
    "t": 51.167,
    "place": "camp",
@@ -943,26 +1083,30 @@
     ],
     "lens": 24
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -24.576,
-      5.152,
-      -4.583
-     ],
-     "target": [
-      -13.646,
-      12.06,
-      0.283
-     ],
-     "lens": 24
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 51.167,
+     "pose": {
+      "position": [
+       -24.576,
+       5.152,
+       -4.583
+      ],
+      "target": [
+       -13.646,
+       12.06,
+       0.283
+      ],
+      "lens": 24
+     }
     }
-   }
+   ]
   },
   "24": {
-   "pick": "B",
+   "pick": "E",
    "score": 10,
+   "forced": false,
    "prefer": [
     "F"
    ],
@@ -972,37 +1116,41 @@
    "place": "camp",
    "pose": {
     "position": [
-     3.551,
-     3.475,
-     2.059
+     3.332,
+     4.558,
+     0.942
     ],
     "target": [
      6.847,
-     3.166,
+     4.105,
      0
     ],
-    "lens": 32
+    "lens": 50
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      3.551,
-      3.475,
-      2.059
-     ],
-     "target": [
-      6.847,
-      3.166,
-      0
-     ],
-     "lens": 32
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 52.133,
+     "pose": {
+      "position": [
+       3.332,
+       4.558,
+       0.942
+      ],
+      "target": [
+       6.847,
+       4.105,
+       0
+      ],
+      "lens": 50
+     }
     }
-   }
+   ]
   },
   "25": {
-   "pick": "C",
+   "pick": "B",
    "score": 10,
+   "forced": false,
    "prefer": [
     "C",
     "D"
@@ -1013,37 +1161,41 @@
    "place": "camp",
    "pose": {
     "position": [
-     -13.978,
-     0.7,
-     0.788
+     -18.017,
+     3.297,
+     6.224
     ],
     "target": [
      -11.257,
-     2.786,
+     1.223,
      2
     ],
-    "lens": 24
+    "lens": 28
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -13.978,
-      0.7,
-      0.788
-     ],
-     "target": [
-      -11.257,
-      2.786,
-      2
-     ],
-     "lens": 24
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 53.5,
+     "pose": {
+      "position": [
+       -18.017,
+       3.297,
+       6.224
+      ],
+      "target": [
+       -11.257,
+       1.223,
+       2
+      ],
+      "lens": 28
+     }
     }
-   }
+   ]
   },
   "26": {
    "pick": "A",
    "score": 10,
+   "forced": false,
    "prefer": [
     "C",
     "D"
@@ -1065,26 +1217,30 @@
     ],
     "lens": 22
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      366.275,
-      12,
-      287.698
-     ],
-     "target": [
-      361.803,
-      2,
-      278.164
-     ],
-     "lens": 22
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 55.7,
+     "pose": {
+      "position": [
+       366.275,
+       12,
+       287.698
+      ],
+      "target": [
+       361.803,
+       2,
+       278.164
+      ],
+      "lens": 22
+     }
     }
-   }
+   ]
   },
   "27": {
    "pick": "A",
    "score": 10,
+   "forced": false,
    "prefer": [
     "A",
     "F"
@@ -1106,26 +1262,30 @@
     ],
     "lens": 20
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -257,
-      7.5,
-      15
-     ],
-     "target": [
-      -260,
-      5.5,
-      -6
-     ],
-     "lens": 20
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 58.217,
+     "pose": {
+      "position": [
+       -257,
+       7.5,
+       15
+      ],
+      "target": [
+       -260,
+       5.5,
+       -6
+      ],
+      "lens": 20
+     }
     }
-   }
+   ]
   },
   "28": {
    "pick": "B",
    "score": 10,
+   "forced": false,
    "prefer": [
     "F"
    ],
@@ -1135,37 +1295,41 @@
    "place": "cave",
    "pose": {
     "position": [
-     -261.825,
-     2.909,
-     6.212
+     -263.534,
+     2.732,
+     3.478
     ],
     "target": [
      -260.018,
-     2.644,
+     1.007,
      9.104
     ],
-    "lens": 32
+    "lens": 28
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -261.825,
-      2.909,
-      6.212
-     ],
-     "target": [
-      -260.018,
-      2.644,
-      9.104
-     ],
-     "lens": 32
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 60.333,
+     "pose": {
+      "position": [
+       -263.534,
+       2.732,
+       3.478
+      ],
+      "target": [
+       -260.018,
+       1.007,
+       9.104
+      ],
+      "lens": 28
+     }
     }
-   }
+   ]
   },
   "29": {
-   "pick": "D",
+   "pick": "C",
    "score": 10,
+   "forced": false,
    "prefer": [
     "F"
    ],
@@ -1175,37 +1339,41 @@
    "place": "cave",
    "pose": {
     "position": [
-     -258.565,
-     4.296,
-     11.894
+     -264.149,
+     1.8,
+     3.233
     ],
     "target": [
      -268.544,
-     3.102,
+     1.011,
      2.771
     ],
-    "lens": 30
+    "lens": 24
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -258.565,
-      4.296,
-      11.894
-     ],
-     "target": [
-      -268.544,
-      3.102,
-      2.771
-     ],
-     "lens": 30
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 61.75,
+     "pose": {
+      "position": [
+       -264.149,
+       1.8,
+       3.233
+      ],
+      "target": [
+       -268.544,
+       1.011,
+       2.771
+      ],
+      "lens": 24
+     }
     }
-   }
+   ]
   },
   "30": {
-   "pick": "B",
+   "pick": "E",
    "score": 10,
+   "forced": false,
    "prefer": [
     "B"
    ],
@@ -1215,44 +1383,48 @@
    "place": "cave",
    "pose": {
     "position": [
-     -257.98,
-     3.068,
-     5.965
+     -257.226,
+     4.045,
+     5.235
     ],
     "target": [
      -254.675,
-     2.789,
+     3.637,
      7.3
     ],
-    "lens": 32
+    "lens": 50
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -257.98,
-      3.068,
-      5.965
-     ],
-     "target": [
-      -254.675,
-      2.789,
-      7.3
-     ],
-     "lens": 32
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 64.5,
+     "pose": {
+      "position": [
+       -257.226,
+       4.045,
+       5.235
+      ],
+      "target": [
+       -254.675,
+       3.637,
+       7.3
+      ],
+      "lens": 50
+     }
     }
-   }
+   ]
   },
   "31": {
    "pick": "D",
-   "score": 8.9,
+   "score": 9,
+   "forced": false,
    "prefer": [
     "C",
     "F"
    ],
-   "best": 8.9,
+   "best": 9,
    "why": [
-    "lum 0.26"
+    "lum 0.27"
    ],
    "t": 65.867,
    "place": "cave",
@@ -1269,33 +1441,37 @@
     ],
     "lens": 30
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -255.639,
-      4.502,
-      10.329
-     ],
-     "target": [
-      -256.978,
-      15.991,
-      -7.464
-     ],
-     "lens": 30
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 65.867,
+     "pose": {
+      "position": [
+       -255.639,
+       4.502,
+       10.329
+      ],
+      "target": [
+       -256.978,
+       15.991,
+       -7.464
+      ],
+      "lens": 30
+     }
     }
-   }
+   ]
   },
   "32": {
    "pick": "A",
-   "score": 8.2,
+   "score": 8.3,
+   "forced": false,
    "prefer": [
     "C",
     "D"
    ],
-   "best": 8.2,
+   "best": 8.3,
    "why": [
-    "lum 0.16"
+    "lum 0.17"
    ],
    "t": 67.1,
    "place": "forest",
@@ -1312,110 +1488,122 @@
     ],
     "lens": 22
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      1.783,
-      12,
-      20.676
-     ],
-     "target": [
-      -13.141,
-      2,
-      11.778
-     ],
-     "lens": 22
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 67.1,
+     "pose": {
+      "position": [
+       1.783,
+       12,
+       20.676
+      ],
+      "target": [
+       -13.141,
+       2,
+       11.778
+      ],
+      "lens": 22
+     }
     }
-   }
+   ]
   },
   "33": {
-   "pick": "A",
-   "score": 8.8,
+   "pick": "E",
+   "score": 7.9,
+   "forced": true,
    "prefer": [
     "B"
    ],
-   "best": 8.8,
+   "best": 8.9,
    "why": [
-    "lum 0.25"
+    "lum 0.12"
    ],
    "t": 71.717,
    "place": "cave",
    "pose": {
     "position": [
-     -257,
-     7.5,
-     15
+     -258.714,
+     2.253,
+     -2.407
     ],
     "target": [
-     -260,
-     5.5,
-     -6
+     -256.1,
+     0.45,
+     -7.3
     ],
-    "lens": 20
+    "lens": 70
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -257,
-      7.5,
-      15
-     ],
-     "target": [
-      -260,
-      5.5,
-      -6
-     ],
-     "lens": 20
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 71.717,
+     "pose": {
+      "position": [
+       -258.714,
+       2.253,
+       -2.407
+      ],
+      "target": [
+       -256.1,
+       0.45,
+       -7.3
+      ],
+      "lens": 70
+     }
     }
-   }
+   ]
   },
   "34": {
-   "pick": "C",
-   "score": 9.4,
+   "pick": "D",
+   "score": 9.3,
+   "forced": false,
    "prefer": [
     "F"
    ],
-   "best": 9.4,
+   "best": 9.3,
    "why": [
-    "lum 0.32"
+    "lum 0.30"
    ],
    "t": 73.067,
    "place": "cave",
    "pose": {
     "position": [
-     -262.745,
-     0.7,
-     6.166
+     -249.073,
+     3.3,
+     13.023
     ],
     "target": [
      -260,
-     5.426,
+     5,
      0
     ],
-    "lens": 24
+    "lens": 30
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -262.745,
-      0.7,
-      6.166
-     ],
-     "target": [
-      -260,
-      5.426,
-      0
-     ],
-     "lens": 24
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 73.067,
+     "pose": {
+      "position": [
+       -249.073,
+       3.3,
+       13.023
+      ],
+      "target": [
+       -260,
+       5,
+       0
+      ],
+      "lens": 30
+     }
     }
-   }
+   ]
   },
   "35": {
    "pick": "F",
    "score": 10,
+   "forced": false,
    "prefer": [
     "F"
    ],
@@ -1436,26 +1624,30 @@
     ],
     "lens": 26
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -250.791,
-      3.4,
-      8.88
-     ],
-     "target": [
-      -261.937,
-      2.688,
-      11.249
-     ],
-     "lens": 26
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 74.983,
+     "pose": {
+      "position": [
+       -250.791,
+       3.4,
+       8.88
+      ],
+      "target": [
+       -261.937,
+       2.688,
+       11.249
+      ],
+      "lens": 26
+     }
     }
-   }
+   ]
   },
   "36": {
    "pick": "B",
    "score": 10,
+   "forced": false,
    "prefer": [
     "F"
    ],
@@ -1465,127 +1657,144 @@
    "place": "cave",
    "pose": {
     "position": [
-     -255.628,
-     6.92,
-     6.996
+     -250.991,
+     6.164,
+     14.417
     ],
     "target": [
      -260,
-     6.2,
+     1.742,
      0
     ],
-    "lens": 32
+    "lens": 28
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -255.628,
-      6.92,
-      6.996
-     ],
-     "target": [
-      -260,
-      6.2,
-      0
-     ],
-     "lens": 32
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 78.3,
+     "pose": {
+      "position": [
+       -250.991,
+       6.164,
+       14.417
+      ],
+      "target": [
+       -260,
+       1.742,
+       0
+      ],
+      "lens": 28
+     }
     }
-   }
+   ]
   },
   "37": {
-   "pick": "C",
-   "score": 9.9,
+   "pick": "E",
+   "score": 3.7,
+   "forced": true,
    "prefer": [
     "E",
     "C"
    ],
    "best": 10,
    "why": [
-    "lum 0.39"
+    "lum 0.10",
+    "Deer fills 97 % of the frame"
    ],
    "t": 80.667,
    "place": "cave",
    "pose": {
     "position": [
-     -265.625,
-     0.7,
-     11.403
+     -252.114,
+     15.396,
+     -4.462
     ],
     "target": [
      -257.029,
-     12.902,
+     15.396,
      -7.904
     ],
-    "lens": 24
+    "lens": 60,
+    "label": "eyes ECU, dark",
+    "look": "v3RobloxEyes"
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -265.625,
-      0.7,
-      11.403
-     ],
-     "target": [
-      -257.029,
-      12.902,
-      -7.904
-     ],
-     "lens": 24
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 80.667,
+     "pose": {
+      "position": [
+       -252.114,
+       15.396,
+       -4.462
+      ],
+      "target": [
+       -257.029,
+       15.396,
+       -7.904
+      ],
+      "lens": 60,
+      "label": "eyes ECU, dark",
+      "look": "v3RobloxEyes"
+     }
     }
-   }
+   ]
   },
   "38": {
-   "pick": "A",
-   "score": 9.3,
+   "pick": "E",
+   "score": 8.8,
+   "forced": false,
    "prefer": [
     "A"
    ],
-   "best": 9.3,
+   "best": 10,
    "why": [
-    "lum 0.30"
+    "lum 0.24"
    ],
    "t": 83.067,
    "place": "edge",
    "pose": {
     "position": [
-     -21.648,
-     12,
-     27.031
+     -0.96,
+     8.905,
+     -18.704
     ],
     "target": [
-     -17.182,
-     2,
-     39.773
+     5.87,
+     5.3,
+     -9.96
     ],
-    "lens": 22
+    "lens": 70
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -21.648,
-      12,
-      27.031
-     ],
-     "target": [
-      -17.182,
-      2,
-      39.773
-     ],
-     "lens": 22
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 83.067,
+     "pose": {
+      "position": [
+       -0.96,
+       8.905,
+       -18.704
+      ],
+      "target": [
+       5.87,
+       5.3,
+       -9.96
+      ],
+      "lens": 70
+     }
     }
-   }
+   ]
   },
   "39": {
    "pick": "A",
-   "score": 8.7,
+   "score": 8.8,
+   "forced": false,
    "prefer": [
     "C",
     "F"
    ],
-   "best": 8.7,
+   "best": 8.8,
    "why": [
     "lum 0.23"
    ],
@@ -1604,110 +1813,128 @@
     ],
     "lens": 22
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      9.091,
-      14.25,
-      -6.171
-     ],
-     "target": [
-      -3.86,
-      2,
-      -0.026
-     ],
-     "lens": 22
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 84.45,
+     "pose": {
+      "position": [
+       9.091,
+       14.25,
+       -6.171
+      ],
+      "target": [
+       -3.86,
+       2,
+       -0.026
+      ],
+      "lens": 22
+     }
     }
-   }
+   ]
   },
   "40": {
    "pick": "F",
-   "score": 8.2,
+   "score": 7.6,
+   "forced": true,
    "prefer": [
     "F",
     "B"
    ],
    "best": 8.2,
    "why": [
-    "lum 0.16"
+    "lum 0.34",
+    "tilt -82°"
    ],
    "t": 86.617,
    "place": "camp",
    "pose": {
     "position": [
-     -6.219,
-     4.5,
-     -5.819
+     1.8,
+     21,
+     0.6
     ],
     "target": [
-     2.849,
-     6,
-     5.349
+     1.8,
+     0,
+     3.6
     ],
-    "lens": 26
+    "lens": 35,
+    "label": "top-down (rhyme)"
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -6.219,
-      4.5,
-      -5.819
-     ],
-     "target": [
-      2.849,
-      6,
-      5.349
-     ],
-     "lens": 26
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 86.617,
+     "pose": {
+      "position": [
+       1.8,
+       21,
+       0.6
+      ],
+      "target": [
+       1.8,
+       0,
+       3.6
+      ],
+      "lens": 35,
+      "label": "top-down (rhyme)"
+     }
     }
-   }
+   ]
   },
   "41": {
-   "pick": "B",
-   "score": 10,
+   "pick": "E",
+   "score": 6.9,
+   "forced": true,
    "prefer": [
     "C",
     "F"
    ],
    "best": 10,
-   "why": [],
+   "why": [
+    "lum 0.26",
+    "2 backs of head"
+   ],
    "t": 87.933,
    "place": "camp",
    "pose": {
     "position": [
-     -1.569,
-     3.498,
-     2.674
+     9.302,
+     4.258,
+     2.836
     ],
     "target": [
-     1.199,
-     3.18,
-     5.531
+     4.3,
+     1.8,
+     6.3
     ],
-    "lens": 32
+    "lens": 70
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -1.569,
-      3.498,
-      2.674
-     ],
-     "target": [
-      1.199,
-      3.18,
-      5.531
-     ],
-     "lens": 32
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 87.933,
+     "pose": {
+      "position": [
+       9.302,
+       4.258,
+       2.836
+      ],
+      "target": [
+       4.3,
+       1.8,
+       6.3
+      ],
+      "lens": 70
+     }
     }
-   }
+   ]
   },
   "42": {
    "pick": "F",
    "score": 10,
+   "forced": false,
    "prefer": [
     "E",
     "F"
@@ -1729,22 +1956,25 @@
     ],
     "lens": 26
    },
-   "stop": {
-    "type": "fixed",
-    "pose": {
-     "position": [
-      -4.884,
-      4.5,
-      -6.93
-     ],
-     "target": [
-      0.877,
-      6,
-      4.496
-     ],
-     "lens": 26
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 91.3,
+     "pose": {
+      "position": [
+       -4.884,
+       4.5,
+       -6.93
+      ],
+      "target": [
+       0.877,
+       6,
+       4.496
+      ],
+      "lens": 26
+     }
     }
-   }
+   ]
   }
  }
 }

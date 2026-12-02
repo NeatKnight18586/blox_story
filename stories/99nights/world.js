@@ -76,7 +76,9 @@ export function build(scene, {P, B, A, M, PR, TR, BI, V, W, look, spec}) {
   forestVeg({x0: 250, x1: 460, z0: 20, z1: 380}, [[kx, kz + 60], [340, 130]], (x, z) => Math.hypot(x - GLOW_FAR[0], z - GLOW_FAR[2] + 8) < 14, 35, {density: 1.2, bushes: .8, nearR: 20, grass: .4, rocks: .15});
   forestVeg({x0: vx - 90, x1: vx + 90, z0: vz - 90, z1: vz + 110}, [[vx, vz + 30]], (x, z) => Math.hypot(x - vx, z - vz) < CAVE_R + 6 || (Math.abs(x - vx) < 9 && z > vz), 37, {density: 1.5, bushes: 1.5});
   // ---- ground fog sheets in every set (night, ≤ 2 studs, props7 groundFog) ---------------------------------------------------------------------------
-  const fog = (x, z, w, d, y, seed, op = .2) => { const f = groundFog({w, d, h: 2, layers: 3, color: '#1c2430', opacity: op * .55, seed}); f.position.set(x, y, z); scene.add(f); return f; };
+  // E7 (consolidated pass): the fog DRIFTS (alpha map scrolls, pure in t) and reads as a pale lavender band (picker look v3RobloxNight); spec.fogDrift: false = the old still sheets
+  const fog = (x, z, w, d, y, seed, op = .2) => { const drift = spec.fogDrift !== false, f = groundFog({w, d, h: drift ? 2.4 : 2, layers: 3, color: drift ? '#5a6498' : '#1c2430', opacity: op * (drift ? .5 : .55), seed}); f.position.set(x, y, z); scene.add(f);
+    if (drift) { const tex = f.children[0]?.material?.alphaMap; if (tex) movers.push({update: t => { tex.offset.set(t * .018, t * .007); }}); } return f; };
   if (spec.groundFog !== false) { fog(cx, cz, 110, 110, .2, 3); fog(tx, tz, 70, 130, .2, 5); fog(kx, 120, 190, 280, .1, 7, .22); fog(kx, -20, 60, 60, CLIFF_Y + .2, 8, .16); fog(vx, vz + 22, 60, 90, .2, 9, .12); }
 
   // ---- PROPS --------------------------------------------------------------------------------------------------------------------------------------------
