@@ -177,6 +177,7 @@ export function build(scene, {P, B, A, M, PR, TR, BI, V, W, look, spec}) {
   place(PROPS.logPile({}), -11.5, 6, 20 * D2R); place(PROPS.axe({}), -8.6, 3.2, 70 * D2R, .05);
   const campBoardP = place(PROPS.tallyBoard({night: 10}), 6, -9.6, 200 * D2R); anchors.tally = {position: [6, groundY(6, -9.6), -9.6]};
   place(PROPS.lantern({}), 2.4, -3.4, 0, 0); place(PROPS.lantern({}), -6.6, 9.2, 0, 0);
+  { const t0 = TENTS[0]; place(PROPS.hoofprints({from: [t0.x * .72, t0.z * .72 + 1], to: [t0.x + 6, t0.z + 24], n: 10, size: 2.3}), 0, 0); }   // PREVIS (row 12): the neat line of large hoofprints leading away from Mia's tent (tent 0)
   for (let i = 0; i < 3; i++) place(PROPS.marshmallowStick({state: ['plain', 'toasted', 'smoking'][i]}), 2.9 + i * .35, 3.4 + i * .8, (-72 + i * 9) * D2R, .12, .55 + i * .04);   // planted in the ground, leaning toward the fire
   place(PROPS.fallenBranches({n: 40, r: 26, at: [cx, cz]}), 0, 0); place(PROPS.fallenLogs({n: 70, at: [cx, cz], r0: 15, r1: 90}), 0, 0); place(PROPS.fallenLogs({n: 30, at: [tx, tz], r0: 8, r1: 50, seed: 63}), 0, 0); place(PROPS.fallenLogs({n: 40, at: [vx, vz], r0: 28, r1: 80, seed: 65}), 0, 0); place(PROPS.groundRocks({n: 20, r: 26, at: [cx, cz], minD: 4}), 0, 0);
   // the tally board is the only prop whose state changes: setState('night', n) / the lineup keeps its own copy
