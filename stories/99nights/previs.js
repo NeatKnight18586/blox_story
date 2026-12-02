@@ -213,7 +213,7 @@ writeFileSync(`${D}/build/see.json`, JSON.stringify(see, null, 1) + '\n');
 // ======================= ANIMATIC spec (episode.json) =======================
 // brief2spec cannot see the n99* places (parts/library6.json is outside the episode lane), so it groups all 42 rows into 5 flights. Here the flight shots are regrouped by PLACE + LOOK (cut on a change),
 // the stops come from the brief2spec stops (type / word times), the subjects from the blocking (`la`), the fires from spec.fireWin (world.js) + light-only fx3 entries with on-windows.
-const rowInfo = {}; for (const s of shots) rowInfo[s.n] = {set: s.set, dawn: s.variant === 'camp-dawn', la: s.la, sub: s.sub, size: s.size};
+const rowInfo = {}; for (const s of shots) rowInfo[s.n] = {set: s.set, dawn: s.variant === 'camp-dawn', la: s.la, sub: s.sub, size: s.size, key: s.key, warm: s.warm};
 const PLACE = {camp: [CX, 2.7, CZ], tree: [TX, 3, TZ], cliff: [KX, CLIFF_Y + 2, KZ], cave: [VX, 4, VZ]};
 const absStops = BASE.shots.flatMap(b => b.flight.stops.map(st => ({...st, abs: r3(b.at + st.t), mood: b.mood, size0: b.size})));
 const CUT_AT = {34: T(34), 36: T(36)};   // rows 34 / 36: CUT on the sync word to the cave-low / cave-roar fire (director): the first part of the row stays in the previous flight
@@ -275,7 +275,19 @@ const FIREWIN = [{id: 'campfire', at: [0, .04, 0], scale: 1, seed: 3, logs: true
 const lightOnly = e => e.win.map(([a, b], k) => { const s = e.scale, [li, lr, up] = e.L; return {kind: 'campfire', id: `L_${e.id}_${k}`, at: [e.at[0], e.at[1] + up * s, e.at[2]], scale: SC, seed: e.seed, light: {i: r3(li * s / SC), range: r3(lr * Math.sqrt(s) / Math.sqrt(SC)), up: 0},
   ...(a > 0 ? {fade: {at: a, from: 0, to: 1, dur: .04}} : {}), ...(b < 1e8 / 1 && b < E9 ? {out: {at: r3(b - (e.dur ?? .6)), dur: e.dur ?? .6}} : {})}; });
 const fireLights = FIREWIN.flatMap(lightOnly);
-const keysW = keyWins.map(w => ({...keyEntry(w), fade: {at: w.t0, from: 0, to: 1, dur: .04}, out: {at: w.t1, dur: .04}}));
+// moon KEYS for the flight cameras: one cool practical per stop window, at the camera side of the stop's subject (the hand-camera keys.json windows above only fit the previs cameras).
+// Needs build/rail.json (node scripts/v2/railreport.js --spec stories/99nights/episode.json --out stories/99nights/build/rail.json after a first previs.js run). Gains: keys-anim.json {row: gain}.
+const KA = existsSync(`${D}/keys-anim.json`) ? JSON.parse(readFileSync(`${D}/keys-anim.json`, 'utf8')) : {}, RAIL = existsSync(`${D}/build/rail.json`) ? JSON.parse(readFileSync(`${D}/build/rail.json`, 'utf8')) : null;
+const AP = {board: [5.87, 5.3, -9.96], axeCamp: [-8.6, .45, 3.2], axeCave: [VX + 3.9, .45, VZ - 7.3], hoof: [TENTS[0].x * .86 + 3, .3, TENTS[0].z * .86 + 12.5], tent0: [TENTS[0].x * .93, 2.2, TENTS[0].z * .93], trunk: [TX + 2, 1.6, TZ], glowFar: GLOW_FAR, estCamp: [CX, 3.3, CZ], estTree: [TX, 3.8, TZ], estCliff: [KX, CLIFF_Y + 2.6, KZ], estCave: [VX, 4.6, VZ], estWave: [340, 3, 110], waveFires: [340, 1.5, 110]};
+const markPos = (name, t) => { const m = cast[name]?.marks ?? []; let r = null; for (const [t0, v] of m) if (t0 <= t + 1e-6) r = v.origin; return r; };
+const subjPos = (sub, t) => /^anchor:/.test(sub ?? '') ? AP[sub.slice(7)] : (markPos(sub, t) ? [...markPos(sub, t)] : null);
+const keysStops = RAIL ? spShots.flatMap(sh => { const rs = RAIL.shots.find(x => x.id === sh.id); if (!rs) return []; const end = sh.cue[1];
+  return sh.flight.stops.flatMap((st, i) => { const n = +st.row, ri = rowInfo[n]; if (!ri?.key) return []; const arr = r3(sh.at + (rs.report.stops[i]?.arrive ?? st.t - .1)), nxt = i + 1 < sh.flight.stops.length ? r3(sh.at + (rs.report.stops[i + 1]?.arrive ?? sh.flight.stops[i + 1].t - .1)) : end;
+    const cam = rs.path[Math.min(rs.path.length - 1, Math.max(0, Math.round((arr - sh.at) * F) + 6))], sp = subjPos(st.subject, arr + .1); if (!cam || !sp) return [];
+    const tg = [sp[0], sp[1] + (/^anchor:/.test(st.subject) ? 0 : 3.2), sp[2]], d = dist(cam, tg), w = {id: `${n}_${i}_${sh.id}`, variant: ri.dawn ? 'camp-dawn' : 'x', warm: ri.warm, range: Math.max(9, d * .85 + 4),
+      at: [tg[0] + (cam[0] - tg[0]) * .3, Math.max(3.0, tg[1] + 1.8), tg[2] + (cam[2] - tg[2]) * .3], t0: arr, t1: nxt};
+    return [{...keyEntry({...w, id: String(n)}), id: 'key_' + w.id, light: {...keyEntry({...w, id: String(n)}).light, i: r3(KEY_I * (KA[n] ?? 1) / SC)}, fade: {at: arr, from: 0, to: 1, dur: .04}, out: {at: nxt, dur: .04}}]; }); }) : [];
+const keysW = RAIL ? keysStops : keyWins.map(w => ({...keyEntry(w), fade: {at: w.t0, from: 0, to: 1, dur: .04}, out: {at: w.t1, dur: .04}}));
 const fx3All = [...keysW, ...fireLights, ...FX3.tree.map(e => ({...e, fade: {at: S0(4) - .2, from: 0, to: 1, dur: .05}}))];
 const dawnShot = x => x.hookLight;
 const animatic = {...baseRest, slug: '99nights', fps: F, rig: 'r6', twos: false, lookV3: true, look4: 'v3ForestNight', hookLook: 'v3Sacred', labels: false, world: 'stories/99nights/world.js', end: END, cast: {...BASE.cast, ...cast}, fx3: fx3All,
