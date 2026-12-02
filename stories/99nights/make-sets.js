@@ -38,7 +38,8 @@ writeFileSync(OUT + 'sets-night.json', JSON.stringify({...nightSpec, shots: nigh
 writeFileSync(OUT + 'panels-night.json', JSON.stringify(panels));
 // per-set gate specs (stability etc.): each set alone, its own world state, one page (a multi-shot spec carries the previous panel's state into the first frame)
 for (const [name, idx, wv] of [['camp', [0, 1, 9], false], ['tree', [2], false], ['cliff', [3], false], ['wave', [5], {t0: -1.2}], ['cave', [7, 8], false]]) {
-  const sp = {...nightSpec, slug: '_99n-' + name, shots: idx.map(i => ({...shots[i], frames: 1})), end: idx.length / 60, worldState: {wave: [[0, wv]]}}; writeFileSync(OUT + 'set-' + name + '.json', JSON.stringify(sp, null, 1)); }
+  const sp = {...nightSpec, slug: '_99n-' + name, shots: idx.map(i => ({...shots[i], frames: 1})), end: idx.length / 60, worldState: {wave: [[0, wv]]}, fx3: {camp: FX3.camp, tree: FX3.tree, cave: FX3.cave, cliff: [], wave: []} [name]}; // look v3 lights only the first 4 fx3 entries: each set's spec lists its own fires
+  writeFileSync(OUT + 'set-' + name + '.json', JSON.stringify(sp, null, 1)); }
 // ---- PROPS (day, the lineup pad) ----------------------------------------------------------------------------------------------------------------------------
 { const sh = [], pl = [], lk = (l, p, t, fov = 40) => { pl.push([l, sh.length]); sh.push(shot('p' + sh.length, cam([PX + p[0], p[1], PZ + p[2]], [PX + t[0], t[1], PZ + t[2]], fov), [])); };   // landscape 960x540
   lk('stone-ring campfire (dirt + ash), log seat, log pile, axe', [-13, 4.2, 12], [-13, .8, 0], 52); lk('9-tent set: 3 colourways, wind-blown flap (rust, centre)', [2.6, 4.2, 15], [2.6, 1.5, -2], 50);

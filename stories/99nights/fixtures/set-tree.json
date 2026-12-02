@@ -357,61 +357,6 @@
  },
  "fx3": [
   {
-   "kind": "campfire",
-   "id": "campfire",
-   "at": [
-    0,
-    0.04,
-    0
-   ],
-   "seed": 3,
-   "logs": true
-  },
-  {
-   "kind": "campfire",
-   "id": "tentfire0",
-   "at": [
-    2.13,
-    0.04,
-    9.4
-   ],
-   "scale": 0.45,
-   "seed": 11
-  },
-  {
-   "kind": "campfire",
-   "id": "tentfire1",
-   "at": [
-    10.34,
-    0.04,
-    0.8
-   ],
-   "scale": 0.45,
-   "seed": 12
-  },
-  {
-   "kind": "campfire",
-   "id": "tentfire2",
-   "at": [
-    2.1,
-    0.04,
-    -9.67
-   ],
-   "scale": 0.45,
-   "seed": 13
-  },
-  {
-   "kind": "campfire",
-   "id": "tentfire3",
-   "at": [
-    -10.86,
-    0.04,
-    -4.67
-   ],
-   "scale": 0.45,
-   "seed": 14
-  },
-  {
    "kind": "orb",
    "id": "treeLantern",
    "at": [
@@ -424,22 +369,6 @@
    "hdr": 3,
    "lightI": 2.6,
    "range": 9
-  },
-  {
-   "kind": "campfire",
-   "id": "bonfire",
-   "at": [
-    -260,
-    0.04,
-    0
-   ],
-   "scale": 8.5,
-   "seed": 7,
-   "logs": true,
-   "light": {
-    "i": 0.3,
-    "range": 8
-   }
   }
  ],
  "end": 0.016666666666666666,

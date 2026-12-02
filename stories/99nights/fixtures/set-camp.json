@@ -410,36 +410,6 @@
    ],
    "scale": 0.45,
    "seed": 14
-  },
-  {
-   "kind": "orb",
-   "id": "treeLantern",
-   "at": [
-    172,
-    0.9,
-    3.2
-   ],
-   "r": 0.22,
-   "color": "#ffb04a",
-   "hdr": 3,
-   "lightI": 2.6,
-   "range": 9
-  },
-  {
-   "kind": "campfire",
-   "id": "bonfire",
-   "at": [
-    -260,
-    0.04,
-    0
-   ],
-   "scale": 8.5,
-   "seed": 7,
-   "logs": true,
-   "light": {
-    "i": 0.3,
-    "range": 8
-   }
   }
  ],
  "end": 0.05,

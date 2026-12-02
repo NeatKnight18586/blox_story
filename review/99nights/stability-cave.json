@@ -9,7 +9,7 @@
   "view": "cave_in:first",
   "frame": 1,
   "pct": 0.006,
-  "raw": 0.11
+  "raw": 0.133
  },
  "failing": [],
  "errors": [],
@@ -18,14 +18,14 @@
   {
    "view": "@camp",
    "frame": null,
-   "pct": 0,
-   "raw": 0.003
+   "pct": 0.001,
+   "raw": 0.002
   },
   {
    "view": "@tree",
    "frame": null,
-   "pct": 0.001,
-   "raw": 0.01
+   "pct": 0,
+   "raw": 0.005
   },
   {
    "view": "@cliff",
@@ -37,49 +37,49 @@
    "view": "@cave",
    "frame": null,
    "pct": 0,
-   "raw": 0.002
+   "raw": 0
   },
   {
    "view": "@caveInside",
    "frame": null,
    "pct": 0,
-   "raw": 0.004
+   "raw": 0.001
   },
   {
    "view": "cave_mouth:first",
    "frame": 0,
-   "pct": 0.003,
-   "raw": 0.033
+   "pct": 0.005,
+   "raw": 0.031
   },
   {
    "view": "cave_mouth:mid",
    "frame": 0,
-   "pct": 0.003,
-   "raw": 0.033
+   "pct": 0.005,
+   "raw": 0.031
   },
   {
    "view": "cave_mouth:last",
    "frame": 0,
-   "pct": 0.003,
-   "raw": 0.033
+   "pct": 0.005,
+   "raw": 0.031
   },
   {
    "view": "cave_in:first",
    "frame": 1,
    "pct": 0.006,
-   "raw": 0.11
+   "raw": 0.133
   },
   {
    "view": "cave_in:mid",
    "frame": 1,
    "pct": 0.006,
-   "raw": 0.11
+   "raw": 0.133
   },
   {
    "view": "cave_in:last",
    "frame": 1,
    "pct": 0.006,
-   "raw": 0.11
+   "raw": 0.133
   }
  ]
 }

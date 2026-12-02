@@ -15,7 +15,7 @@ import {groundFog} from '../../parts/sets4/props7.js';
 export const SETS = {camp: [0, 0], tree: [170, 0], cliff: [340, 0], cave: [-260, 0], props: [-130, 300]};
 export const CAMP_R = 30, TENT_R = 16, CLIFF_Y = 26, CAVE_R = 22;
 export const TREE_LANTERN = [SETS.tree[0] + 2.0, SETS.tree[1] + 3.2];
-export const GLOW_FAR = [395, 9, 330];       // the ONE big distant glow (the cave fire seen from the cliff); its faint twin hides behind the camp treeline
+export const GLOW_FAR = [395, 2, 330];       // the ONE big distant glow (the cave fire seen from the cliff); its faint twin hides behind the camp treeline
 export const GLOW_CAMP = [-30, 8, -170];
 export const PROPS_AT = [-130, 0, 300];
 const D2R = Math.PI / 180, hash = (i, s) => { const x = Math.sin(i * 127.1 + s * 311.7 + 13.13) * 43758.5453; return x - Math.floor(x); };
@@ -29,7 +29,7 @@ export const TENT_FIRES = [0, 2, 4, 6].map(k => { const t = TENTS[k], a = Math.a
 export const FX3 = {
   camp: [{kind: 'campfire', id: 'campfire', at: [0, .04, 0], seed: 3, logs: true}, ...TENT_FIRES.map((at, i) => ({kind: 'campfire', id: 'tentfire' + i, at, scale: .45, seed: 11 + i}))],
   tree: [{kind: 'orb', id: 'treeLantern', at: [TREE_LANTERN[0], .9, TREE_LANTERN[1]], r: .22, color: '#ffb04a', hdr: 3, lightI: 2.6, range: 9}],
-  cave: [{kind: 'campfire', id: 'bonfire', at: [SETS.cave[0], .04, SETS.cave[1]], scale: 8.5, seed: 7, logs: true, light: {i: .3, range: 8}}],   // flame 11.5 studs + sparks = taller than a house; range 5.2·√8.5 = 15 → walls via the glow props
+  cave: [{kind: 'campfire', id: 'bonfire', at: [SETS.cave[0], .04, SETS.cave[1]], scale: 8.5, seed: 7, logs: true, light: {i: .65, range: 10}}],   // flame 11.5 studs + sparks = taller than a house; range 5.2·√8.5 = 15 → walls via the glow props
 };
 export const KID_SPOTS = n => Array.from({length: n}, (_, i) => { const a = i / n * 2 * Math.PI; return [+(SETS.cave[0] + Math.sin(a) * 9).toFixed(2), 0, +(SETS.cave[1] + Math.cos(a) * 9).toFixed(2)]; });
 // wave: 36 fires across the valley forest, going out in a sweep from the north-west to the south-east (seconds after t0; + jitter)
@@ -63,17 +63,17 @@ export function build(scene, {P, B, A, M, PR, TR, BI, V, W, look, spec}) {
   const groundY = TR.heightFn({seed: 7, controls}), flatGroundY = (x, z) => groundY(x, z);
   const layers = [{pattern: 'grass', color: '#2c3d26'}, {pattern: 'rock', color: '#58565a'}, {pattern: 'moss', color: '#2e3d28'}], splat = {layers, rockSlope: .66, rockSoft: .1, highY: 999, highSoft: 8};
   scene.add(TR.buildTerrain({height: groundY, size: 960, chunk: 30, fine: 1.5, fullR: 34, centre: [80, 130], focus: [[cx, cz], [tx, tz], [kx, kz + 6], [vx, vz], [px, pz], [kx, kz + 120], [vx, vz + 28]],
-    material: std('mud', '#54432f'), splat}));
+    material: std('mud', '#252a1b'), splat}));   // forest floor: dark brown-green, no pale blue-grey
   // ---- forest: conifers (near = hero mesh, far = the cheap LOD), per set, kept clear of the pads / trail ---------------------------------------------------
-  const forestVeg = (area, focus, avoid, seed, o = {}) => { const biome = BI.biome('nightfield'); const veg = {...biome.vegetation, trees: ['conifer'], treeDensity: o.density ?? .55, bushes: o.bushes ?? .5, grass: o.grass ?? 1.6, flowers: 0, rocks: o.rocks ?? .35, grassColor: '#3c5233'};
+  const forestVeg = (area, focus, avoid, seed, o = {}) => { const biome = BI.biome('nightfield'); const veg = {...biome.vegetation, trees: ['conifer'], treeDensity: o.density ?? .55, bushes: o.bushes ?? .5, grass: o.grass ?? 1.6, flowers: 0, rocks: o.rocks ?? .35, grassColor: '#2c3a22'};
     const v = V.vegetation({height: groundY, veg, area, seed, avoid, focus, nearR: o.nearR ?? 34, shadowR: 30, waterY: -50, maxSlope: .7, cell: 60, grassCard: [1.8, .8]}); scene.add(v.group); movers.push(v); return v; };
   const inCamp = (x, z, r = CAMP_R - 2) => Math.hypot(x - cx, z - cz) < r;
-  forestVeg({x0: -130, x1: 130, z0: -190, z1: 130}, [[cx, cz]], (x, z) => inCamp(x, z, CAMP_R - 3), 31, {density: .6, nearR: 38});
-  forestVeg({x0: tx - 70, x1: tx + 70, z0: tz - 70, z1: tz + 70}, [[tx, tz]], (x, z) => Math.abs(x - tx) < 7 || Math.hypot(x - (tx + 4), z - tz) < 6, 33, {density: .6});
-  forestVeg({x0: 250, x1: 460, z0: 20, z1: 380}, [[kx, kz + 60], [340, 130]], (x, z) => Math.hypot(x - GLOW_FAR[0], z - GLOW_FAR[2] + 8) < 14, 35, {density: .5, nearR: 20, grass: .4, rocks: .15});
-  forestVeg({x0: vx - 90, x1: vx + 90, z0: vz - 90, z1: vz + 110}, [[vx, vz + 30]], (x, z) => Math.hypot(x - vx, z - vz) < CAVE_R + 6 || (Math.abs(x - vx) < 9 && z > vz), 37, {density: .5});
+  forestVeg({x0: -130, x1: 130, z0: -190, z1: 130}, [[cx, cz]], (x, z) => inCamp(x, z, CAMP_R - 3), 31, {density: 1.8, bushes: 1.8, nearR: 38, rocks: .5});
+  forestVeg({x0: tx - 70, x1: tx + 70, z0: tz - 70, z1: tz + 70}, [[tx, tz]], (x, z) => Math.abs(x - tx) < 7 || Math.hypot(x - (tx + 4), z - tz) < 6, 33, {density: 1.8, bushes: 1.6});
+  forestVeg({x0: 250, x1: 460, z0: 20, z1: 380}, [[kx, kz + 60], [340, 130]], (x, z) => Math.hypot(x - GLOW_FAR[0], z - GLOW_FAR[2] + 8) < 14, 35, {density: 1.2, bushes: .8, nearR: 20, grass: .4, rocks: .15});
+  forestVeg({x0: vx - 90, x1: vx + 90, z0: vz - 90, z1: vz + 110}, [[vx, vz + 30]], (x, z) => Math.hypot(x - vx, z - vz) < CAVE_R + 6 || (Math.abs(x - vx) < 9 && z > vz), 37, {density: 1.5, bushes: 1.5});
   // ---- ground fog sheets in every set (night, ≤ 2 studs, props7 groundFog) ---------------------------------------------------------------------------
-  const fog = (x, z, w, d, y, seed, op = .2) => { const f = groundFog({w, d, h: 2, layers: 3, color: '#4a5a80', opacity: op, seed}); f.position.set(x, y, z); scene.add(f); return f; };
+  const fog = (x, z, w, d, y, seed, op = .2) => { const f = groundFog({w, d, h: 2, layers: 3, color: '#1c2430', opacity: op * .55, seed}); f.position.set(x, y, z); scene.add(f); return f; };
   if (spec.groundFog !== false) { fog(cx, cz, 110, 110, .2, 3); fog(tx, tz, 70, 130, .2, 5); fog(kx, 120, 190, 280, .1, 7, .22); fog(kx, -20, 60, 60, CLIFF_Y + .2, 8, .16); fog(vx, vz + 22, 60, 90, .2, 9, .12); }
 
   // ---- PROPS --------------------------------------------------------------------------------------------------------------------------------------------
@@ -154,10 +154,10 @@ export function build(scene, {P, B, A, M, PR, TR, BI, V, W, look, spec}) {
     if (lit) { const halo = new T.Sprite(new T.SpriteMaterial({map: dotTex(), color: new T.Color('#ff9a3c').multiplyScalar(.9), transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false})); halo.position.y = .42; halo.scale.setScalar(2.4); g.add(halo); }
     g.name = 'lantern'; return {group: g}; };
   // hoofprint decals: a straight line of LARGE cloven prints (left / right alternating), dark soil with a raised rim, no mess
-  PROPS.hoofprints = ({from = [0, 0], to = [0, 20], n = 12, size = 1.5} = {}) => { const g = new T.Group(), dir = [to[0] - from[0], to[1] - from[1]], L = Math.hypot(...dir), u = [dir[0] / L, dir[1] / L], ang = Math.atan2(u[0], u[1]), mat = new T.MeshStandardMaterial({color: '#14100c', roughness: 1, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4}), rim = new T.MeshStandardMaterial({color: '#4a3a2b', roughness: 1, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3});
-    const half = (sx) => { const sh = new T.Shape(); for (let k = 0; k <= 20; k++) { const th = k / 20 * Math.PI * 2, ry = Math.sin(th) > 0 ? .66 : .5, x = .27 + .21 * Math.cos(th), y = ry * Math.sin(th) * (1 - .25 * Math.max(0, Math.sin(th)) * Math.abs(Math.cos(th))); k ? sh.lineTo(x, y) : sh.moveTo(x, y); } const geo = new T.ShapeGeometry(sh, 1).rotateX(-Math.PI / 2); geo.scale(sx, 1, -1); return geo; };
+  PROPS.hoofprints = ({from = [0, 0], to = [0, 20], n = 12, size = 1.5} = {}) => { const g = new T.Group(), dir = [to[0] - from[0], to[1] - from[1]], L = Math.hypot(...dir), u = [dir[0] / L, dir[1] / L], ang = Math.atan2(u[0], u[1]), mat = new T.MeshStandardMaterial({color: '#2e2418', roughness: 1, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4}), rim = new T.MeshStandardMaterial({color: '#0e0a07', roughness: 1, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3});
+    const half = (sx) => { const sh = new T.Shape(); sh.moveTo(.06, -.5); sh.lineTo(.42, -.44); sh.quadraticCurveTo(.54, .05, .3, .5); sh.quadraticCurveTo(.2, .72, .12, .7); sh.quadraticCurveTo(.05, .3, .06, -.5); const geo = new T.ShapeGeometry(sh, 6).rotateX(-Math.PI / 2); geo.scale(sx, 1, -1); return geo; };
     const prints = [], rims = []; for (let i = 0; i < n; i++) { const d = L * (i + .5) / n, side = i % 2 ? 1 : -1, x = from[0] + u[0] * d + u[1] * side * .9, z = from[1] + u[1] * d - u[0] * side * .9;
-      for (const sx of [-1, 1]) { const mk = (geo, y) => geo.scale(size * .5, 1, size * .85).translate(sx * size * .26, y, 0).rotateY(ang).translate(x, 0, z); prints.push(mk(half(sx), 0)); rims.push(mk(half(sx), 0).scale(1.16, 1, 1.12)); } }
+      for (const sx of [-1, 1]) { const mk = (geo, k) => geo.scale(size * .5 * k, 1, size * .85 * k).translate(sx * size * .26, 0, 0).rotateY(ang).translate(x, 0, z); prints.push(mk(half(sx), 1)); rims.push(mk(half(sx), 1.22)); } }
     const rm = mesh(merge(rims), rim, 'hoofRim', false), pm = mesh(merge(prints), mat, 'hoofprints', false); rm.position.y = .045; pm.position.y = .05; rm.receiveShadow = pm.receiveShadow = true; g.add(rm, pm); g.name = 'hoofprints'; g.userData.groundSnap = true; return {group: g}; };
   PROPS.fallenBranches = ({n = 30, r = 22, seed = 5, at = [0, 0]} = {}) => { const list = []; for (let i = 0; i < n; i++) { const a = hash(i, seed) * 6.283, d = 4 + hash(i, seed + 1) * r, len = 1.2 + hash(i, seed + 2) * 2.8, g = new T.CylinderGeometry(.04 + hash(i, seed + 3) * .06, .07 + hash(i, seed + 4) * .06, len, 5).rotateZ(Math.PI / 2 - .03 * hash(i, 3)).rotateY(hash(i, seed + 5) * 6.28), x = at[0] + Math.sin(a) * d, z = at[1] + Math.cos(a) * d; list.push(g.translate(x, groundY(x, z) + .1, z)); }
     const g = new T.Group(), m = mesh(merge(list), barkDk, 'fallenBranches', false); g.add(m); return {group: g}; };
@@ -165,6 +165,8 @@ export function build(scene, {P, B, A, M, PR, TR, BI, V, W, look, spec}) {
     const g = new T.Group(); g.add(mesh(merge(list), rockM, 'groundRocks')); return {group: g}; };
   const place = (p, x, z, ry = 0, dy = 0, lean = 0) => { p.group.position.x += x; p.group.position.z += z; p.group.position.y += groundY(x, z) + dy; p.group.rotation.set(0, ry, lean); scene.add(p.group); if (p.update) movers.push({update: p.update}); return p; };
 
+  PROPS.fallenLogs = ({n = 40, at = [0, 0], r0 = 14, r1 = 70, seed = 61} = {}) => { const list = []; for (let i = 0; i < n; i++) { const a = hash(i, seed) * 6.283, d = r0 + hash(i, seed + 1) * (r1 - r0), len = 3 + hash(i, seed + 2) * 5, rr = .3 + hash(i, seed + 3) * .35, x = at[0] + Math.sin(a) * d, z = at[1] + Math.cos(a) * d;
+      list.push(new T.CylinderGeometry(rr, rr * 1.08, len, 7).rotateZ(Math.PI / 2 - (hash(i, 5) - .5) * .1).rotateY(hash(i, seed + 4) * 6.28).translate(x, groundY(x, z) + rr * .8, z)); } const g = new T.Group(); g.add(mesh(merge(list), barkDk, 'fallenLogs')); return {group: g}; };
   // ---- CAMP set ------------------------------------------------------------------------------------------------------------------------------------
   let lineBoardP = null; const campProps = {}; place(PROPS.fireRing({}), cx, cz, 0, 0);
   for (const t of TENTS) { const p = place(PROPS.tent({colour: t.colour, windy: t.windy, flapOpen: .35 + .4 * hash(t.i, 2)}), t.x, t.z, t.yaw * D2R); p.group.name = 'tent' + t.i; campProps['tent' + t.i] = p;
@@ -176,12 +178,23 @@ export function build(scene, {P, B, A, M, PR, TR, BI, V, W, look, spec}) {
   const campBoardP = place(PROPS.tallyBoard({night: 10}), 6, -9.6, 200 * D2R); anchors.tally = {position: [6, groundY(6, -9.6), -9.6]};
   place(PROPS.lantern({}), 2.4, -3.4, 0, 0); place(PROPS.lantern({}), -6.6, 9.2, 0, 0);
   for (let i = 0; i < 3; i++) place(PROPS.marshmallowStick({state: ['plain', 'toasted', 'smoking'][i]}), 2.9 + i * .35, 3.4 + i * .8, (-72 + i * 9) * D2R, .12, .55 + i * .04);   // planted in the ground, leaning toward the fire
-  place(PROPS.fallenBranches({n: 40, r: 26, at: [cx, cz]}), 0, 0); place(PROPS.groundRocks({n: 20, r: 26, at: [cx, cz], minD: 4}), 0, 0);
+  place(PROPS.fallenBranches({n: 40, r: 26, at: [cx, cz]}), 0, 0); place(PROPS.fallenLogs({n: 70, at: [cx, cz], r0: 15, r1: 90}), 0, 0); place(PROPS.fallenLogs({n: 30, at: [tx, tz], r0: 8, r1: 50, seed: 63}), 0, 0); place(PROPS.fallenLogs({n: 40, at: [vx, vz], r0: 28, r1: 80, seed: 65}), 0, 0); place(PROPS.groundRocks({n: 20, r: 26, at: [cx, cz], minD: 4}), 0, 0);
   // the tally board is the only prop whose state changes: setState('night', n) / the lineup keeps its own copy
   // faint glow behind the treeline (C1, frame 0) and the BIG one (C2, cliff): additive sprites, no fog; the big one has a hot core + tall flicker
   const mkGlow = (at, size, k, seed) => { const g = new T.Group(), halo = new T.Sprite(new T.SpriteMaterial({map: dotTex(), color: new T.Color('#ff8a24').multiplyScalar(.95 * k), transparent: true, blending: T.AdditiveBlending, depthWrite: false, depthTest: true, fog: false, toneMapped: false})), core = new T.Sprite(new T.SpriteMaterial({map: dotTex(), color: new T.Color('#ffa33a').multiplyScalar(.9 * k), transparent: true, blending: T.AdditiveBlending, depthWrite: false, depthTest: true, fog: false, toneMapped: false}));
     halo.scale.set(size * .9, size * 1.25, 1); core.scale.set(size * .2, size * .34, 1); halo.renderOrder = core.renderOrder = 7; g.add(halo, core); g.position.set(...at); scene.add(g); movers.push({update: t => { const f = .9 + .1 * Math.sin(t * 7 + seed) + .05 * Math.sin(t * 13 + seed * 2); halo.scale.set(size * .9 * f, size * 1.25 * f, 1); core.scale.set(size * .2 * f, size * .34 * f, 1); }}); return {g, halo, core}; };
-  const glowCamp = mkGlow(GLOW_CAMP, 36, .6, 1), glowFar = mkGlow(GLOW_FAR, 56, 1, 3);
+  const glowCamp = mkGlow(GLOW_CAMP, 36, .6, 1);
+  // the BIG far fire (C2): a tall narrow glow column in the trees + a lit orange smoke plume + sparks, all flickering; base INSIDE the forest below the horizon line
+  const glowFar = (() => { const g = new T.Group(), mk = (col, k) => new T.Sprite(new T.SpriteMaterial({map: dotTex(), color: new T.Color(col).multiplyScalar(k), transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false})),
+      halo = mk('#ff7a1c', .8), core = mk('#ffa238', .85); halo.renderOrder = core.renderOrder = 7; g.add(halo, core);
+    const plume = Array.from({length: 9}, () => { const sp = new T.Sprite(new T.SpriteMaterial({map: dotTex(), color: '#ff8a3a', transparent: true, opacity: 0, depthWrite: false, fog: false})); sp.renderOrder = 6; g.add(sp); return sp; });
+    const N = 14, sg = new T.BufferGeometry(), sp = new Float32Array(N * 3), sc = new Float32Array(N * 3); sg.setAttribute('position', new T.BufferAttribute(sp, 3)); sg.setAttribute('color', new T.BufferAttribute(sc, 3));
+    const sparks = new T.Points(sg, new T.PointsMaterial({map: dotTex(), size: 2.2, sizeAttenuation: true, vertexColors: true, transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false})); sparks.frustumCulled = false; g.add(sparks);
+    g.position.set(GLOW_FAR[0], 2, GLOW_FAR[2]); scene.add(g);
+    movers.push({update: t => { const f = .88 + .12 * Math.sin(t * 8.3) + .07 * Math.sin(t * 15.1 + 2); halo.scale.set(11 * f, 34 * f, 1); halo.position.y = 12; core.scale.set(4.5 * f, 13 * f, 1); core.position.y = 5;
+      plume.forEach((q, i) => { const u = ((t * .16 + i / plume.length) % 1); q.position.set(Math.sin(u * 4 + i) * 2 + u * 9, 20 + u * 62, Math.cos(u * 3 + i) * 2); q.scale.setScalar(7 + u * 20); q.material.opacity = .26 * Math.sin(Math.PI * Math.min(1, u * 1.15)) * (1 - u * .55); q.material.color.setRGB(1, .52 - .3 * u, .22 - .15 * u); });
+      for (let i = 0; i < N; i++) { const P = 1.4 + hash(i, 3), u = ((t + hash(i, 4) * P) % P) / P; sp.set([Math.sin(i * 2.3 + t * .7) * 3 * u, 6 + u * 38, Math.cos(i * 1.7) * 2], i * 3); const a = Math.sin(Math.PI * u); sc.set([1.6 * a, .6 * a, .12 * a], i * 3); } sg.attributes.position.needsUpdate = sg.attributes.color.needsUpdate = true; }});
+    return {g}; })();
   glowCamp.g.name = 'glowCamp'; glowFar.g.name = 'glowFar';
 
   // ---- TREE set: the MISSING-flyer tree beside a dirt trail ------------------------------------------------------------------------------------------
@@ -198,8 +211,15 @@ export function build(scene, {P, B, A, M, PR, TR, BI, V, W, look, spec}) {
     const wall = std('rock', '#a59c8e').clone(); wall.side = T.DoubleSide; const dm = mesh(dome, wall, 'caveDome'); dm.position.set(vx, 0, vz); dm.userData.live = true; scene.add(dm);
     const boul = []; for (let i = 0; i < 26; i++) { const a = (i / 26 - .5) * 2 * (Math.PI * .9) + Math.PI, rr = R0 * (.98 + .08 * hash(i, 3)), s = 2.2 + hash(i, 4) * 3.2, ic = new T.IcosahedronGeometry(s, 1), q = ic.attributes.position; if (Math.abs(Math.atan2(Math.sin(a), Math.cos(a)) - 0) > Math.PI - .28 && false) continue; for (let j = 0; j < q.count; j++) { const k = 1 + (hash(j, i) - .5) * .4; q.setXYZ(j, q.getX(j) * k * 1.2, q.getY(j) * k * .8, q.getZ(j) * k); } ic.computeVertexNormals();
       const ax = vx + Math.sin(a) * rr, az2 = vz + Math.cos(a) * rr; if (Math.abs(Math.sin(a)) < .22 && Math.cos(a) > 0) continue; boul.push(ic.translate(ax, s * .35, az2)); }
-    for (const sgn of [-1, 1]) { const ic = new T.IcosahedronGeometry(3.2, 1); boul.push(ic.scale(1, 1.5, 1).translate(vx + sgn * 7.5, 2.8, vz + R0 - 1)); }
-    for (const [ox, oy, sc] of [[-3, 8.4, 3.2], [0, 9.6, 3.6], [3.2, 8.6, 3.1], [-5.5, 6.2, 2.6], [5.6, 6.4, 2.7]]) { const ic = new T.IcosahedronGeometry(sc, 1), q = ic.attributes.position; for (let j = 0; j < q.count; j++) { const k = 1 + (hash(j, ox + 9) - .5) * .4; q.setXYZ(j, q.getX(j) * k * 1.3, q.getY(j) * k * .85, q.getZ(j) * k * 1.1); } ic.computeVertexNormals(); boul.push(ic.translate(vx + ox, oy, vz + R0 - 1.6)); }
+    // E2-A2 fix: layered slab walls + mouth (replaces the single faceted blob): tilted rock slabs in two courses round the chamber (r 15-19, lit by the bonfire), moss caps, hanging roots
+    { const slabs = [], moss = [], roots = [], slab = (w, h, d, x, y, z, ry, tilt, seed) => { const g = new T.BoxGeometry(w, h, d, 3, 2, 3), q = g.attributes.position; for (let j = 0; j < q.count; j++) { const k = 1 + (hash(j, seed) - .5) * .22; q.setXYZ(j, q.getX(j) * k + (hash(j, seed + 1) - .5) * .5, q.getY(j) * (k * .97), q.getZ(j) * k + (hash(j, seed + 2) - .5) * .5); } g.computeVertexNormals(); g.rotateZ(tilt).rotateY(ry).translate(x, y, z); slabs.push(g);
+        if (hash(seed, 9) > .35) { const m = new T.BoxGeometry(w * .8, .3, d * .8, 2, 1, 2); m.rotateZ(tilt).rotateY(ry).translate(x, y + h / 2 + .1, z); moss.push(m); } };
+      for (let course = 0; course < 2; course++) for (let i = 0; i < 20; i++) { const a = (i / 20 + course * .025) * Math.PI * 2, az = Math.atan2(Math.sin(a), Math.cos(a)); if (Math.abs(az) < .34) continue; const rr = 16.5 + hash(i, course + 3) * 2.8 + course * 2, h = 5 + hash(i, 7 + course) * 2.5;
+        slab(6.2 + hash(i, 5) * 1.6, h, 2.4, vx + Math.sin(a) * rr, course * 5.2 + h / 2 + .2, vz + Math.cos(a) * rr, a, (hash(i, 8 + course) - .5) * .22, i + course * 31); }
+      for (const sgn of [-1, 1]) for (let k = 0; k < 3; k++) slab(3.4 - k * .4, 4.6, 3.2, vx + sgn * (6.6 + k * .2), 2.4 + k * 4.4, vz + R0 - 3 - k * .3, sgn * .15, sgn * .06 * k, 80 + k + (sgn > 0 ? 9 : 0));
+      for (let k = 0; k < 3; k++) slab(15 - k * 2.5, 2.4, 5.2, vx + (k - 1) * .6, 11.2 + k * 2.1, vz + R0 - 3.4 + k * .4, (k - 1) * .06, (k - 1) * .03, 90 + k);
+      for (let i = 0; i < 9; i++) { const x = vx - 5 + i * 1.25 + (hash(i, 4) - .5) * .8, z0 = vz + R0 - 1.4 + (hash(i, 6) - .5), len = 2.5 + hash(i, 5) * 4.5; roots.push(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(x, 10.3, z0), new T.Vector3(x + (hash(i, 7) - .5) * .8, 10.3 - len * .5, z0 + .5), new T.Vector3(x + (hash(i, 8) - .5) * 1.2, 10.3 - len, z0 + .3)]), 6, .07 + hash(i, 9) * .06, 5)); }
+      const sm = mesh(merge(slabs), std('rock', '#9a9082'), 'caveSlabs'), mm = mesh(merge(moss), std('moss', '#3b5a2c'), 'caveMoss', false), rm2 = mesh(merge(roots), barkDk, 'caveRoots', false); for (const o of [sm, mm, rm2]) { o.userData.live = true; scene.add(o); } }
     const bm = mesh(merge(boul), std('rock', '#948b7e'), 'caveBoulders'); bm.userData.live = true; scene.add(bm); anchors.caveMouth = {position: [vx, 0, vz + R0 + 6]};
     // glow patches on the walls (warm additive quads facing the fire; the practical light only reaches ~15 studs, the walls are 25 away)
     const wallGlow = new T.Group(); for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2 + .3, rr = R0 * .9, s = new T.Sprite(new T.SpriteMaterial({map: dotTex(), color: new T.Color('#ff6a18').multiplyScalar(.09), transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false})); s.position.set(vx + Math.sin(a) * rr, 4 + hash(i, 5) * 4, vz + Math.cos(a) * rr); s.scale.set(18, 9, 1); wallGlow.add(s); }

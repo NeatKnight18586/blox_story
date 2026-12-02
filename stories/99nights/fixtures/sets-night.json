@@ -437,8 +437,8 @@
    "seed": 7,
    "logs": true,
    "light": {
-    "i": 0.3,
-    "range": 8
+    "i": 0.65,
+    "range": 10
    }
   }
  ],

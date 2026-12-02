@@ -6,10 +6,10 @@
  "limit": 0.3,
  "views": 8,
  "worst": {
-  "view": "@tree",
+  "view": "@camp",
   "frame": null,
   "pct": 0.001,
-  "raw": 0.01
+  "raw": 0.002
  },
  "failing": [],
  "errors": [],
@@ -18,14 +18,14 @@
   {
    "view": "@camp",
    "frame": null,
-   "pct": 0,
-   "raw": 0.003
+   "pct": 0.001,
+   "raw": 0.002
   },
   {
    "view": "@tree",
    "frame": null,
-   "pct": 0.001,
-   "raw": 0.01
+   "pct": 0,
+   "raw": 0.005
   },
   {
    "view": "@cliff",
@@ -37,31 +37,31 @@
    "view": "@cave",
    "frame": null,
    "pct": 0,
-   "raw": 0.002
+   "raw": 0
   },
   {
    "view": "@caveInside",
    "frame": null,
    "pct": 0,
-   "raw": 0.004
+   "raw": 0
   },
   {
    "view": "cliff:first",
    "frame": 0,
    "pct": 0,
-   "raw": 0.021
+   "raw": 0.001
   },
   {
    "view": "cliff:mid",
    "frame": 0,
    "pct": 0,
-   "raw": 0.021
+   "raw": 0.001
   },
   {
    "view": "cliff:last",
    "frame": 0,
    "pct": 0,
-   "raw": 0.021
+   "raw": 0.001
   }
  ]
 }
