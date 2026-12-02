@@ -211,6 +211,6 @@ const specFor = name => { const V = VARIANTS[name], keys = V.keys === false ? []
 for (const name of Object.keys(VARIANTS)) writeFileSync(`${D}/build/previs-${name}.json`, JSON.stringify(specFor(name), null, 1) + '\n');
 writeFileSync(`${D}/build/see.json`, JSON.stringify(see, null, 1) + '\n');
 // the committed episode.json = the base spec (flight shots by place, cast slots, cues) + the blocked cast / fires / rain / board state; camera = the brief2spec flight stops
-writeFileSync(`${D}/episode.json`, JSON.stringify({...BASE, cast: {...BASE.cast, ...cast}, fx3: FX3.camp, worldState, rain: {at: S0(18) + .2, dur: 1.0}, lookV3: true, look4: 'v3ForestNight', twos: false,
+writeFileSync(`${D}/episode.json`, JSON.stringify({...BASE, cast: {...BASE.cast, ...cast}, fx3: FX3.camp, worldState, rain: {at: S0(18) + .2, dur: 1.0}, rig: 'r6', lookV3: true, look4: 'v3ForestNight', twos: false,
   note: 'PREVIS spec: the brief2spec output (stories/99nights/BRIEF.md) blocked by stories/99nights/previs.js (cast marks, Deer, fires, rain, board state).'}, null, 1) + '\n');
 console.log(JSON.stringify({rows: ROWS.length, shotsInSpec: sh.length, frames: f, end: END, cast: Object.keys(cast).length, see: see.length}));

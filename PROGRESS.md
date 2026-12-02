@@ -246,3 +246,8 @@ Root causes: (1) EXPOSURE: look v3 night has no subject key (only the 4 practica
 (5) Row 19 mid-wave (t0 = row start − .2 s); row 34 / 36 fire 40 % / 160 % via spec variants cave-low / cave-roar (fx3 has NO scale keys → an animatic needs an engine add: OWNER DECISION); row 9 owl + Lulu sunk behind the bag; hoofprints + dawn: look `v3Sacred` (low warm sun) via spec variant camp-dawn for rows 3 / 12 / 38 (pale blue-pink needs a new looks4 preset = engine json: ask); cave rock / glow −30 % saturation (`desat`).
 Gates: ep:check PASS, v2:test OK. Still < .35 subject luma (keyed rows): 1 .23 · 9 .05 · 10b .22 · 12 .14 · 14b .07 · 15b .20 · 24 .17 · 28 .12 · 34 .14 · 42 .26 (deer rows 2 / 11 / 21 / 25 / 32 / 37 / 39 and glow rows 17 / 19 / 26 are silhouettes / emitters by design).
 Row 33 axe NOT visible (claw position unverified; deer silhouette only). Row 9 only partial (Lulu on the bag, owl out of frame).
+
+## E2 "99 Nights" — ANIMATIC (Sonnet; branch claude/confident-faraday-n26fux; format 8, long, pop-shorts-v7)
+Plan: (1) scriptcheck once (reported); (2) rows 1/9/14b/28 must-read luma ≥ .35 via keys.json; row 33 axe at hooves; rows 34/36 cut to cave-low/cave-roar variants (data only, no fx3 scale keys);
+(3) npm run ep -- --stage plan (v2:plan + v2:joints) → fix data only; (4) ep --stage animatic (bench, stability, 270×480, v7 captions, assemble --animatic ≤ 10 MB);
+(5) v2:framecheck, ep:check, v2:test; phone sheet 390 px --stats; report ≤ 15 lines. Engine frozen: episode data only.

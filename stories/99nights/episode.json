@@ -2921,5 +2921,6 @@
  },
  "lookV3": true,
  "look4": "v3ForestNight",
- "twos": false
+ "twos": false,
+ "rig": "r6"
 }
