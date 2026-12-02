@@ -356,10 +356,10 @@
      {
       "origin": [
        15.16,
-       0,
+       -1.3,
        8.802
       ],
-      "yaw": 315.1
+      "yaw": -120.139
      }
     ],
     [
@@ -544,7 +544,7 @@
    ]
   },
   "kevin": {
-   "troupe": "SECOND",
+   "troupe": "LEAD",
    "style": "v5",
    "faceStyle": "v6",
    "origin": [
@@ -595,7 +595,7 @@
        0,
        7.2
       ],
-      "yaw": -16.949
+      "yaw": -18.435
      }
     ]
    ],
@@ -617,7 +617,7 @@
      true
     ],
     [
-     33.052,
+     33.252,
      false
     ],
     [
@@ -647,6 +647,10 @@
      "hug"
     ],
     [
+     12.998,
+     "idle"
+    ],
+    [
      28.24,
      "sit"
     ],
@@ -659,6 +663,10 @@
     [
      10.877,
      "warm"
+    ],
+    [
+     12.998,
+     "neutral"
     ],
     [
      28.24,
@@ -676,7 +684,6 @@
   },
   "mia": {
    "troupe": "SECOND",
-   "costume": "LILA",
    "style": "v5",
    "faceStyle": "v6",
    "origin": [
@@ -953,8 +960,8 @@
    ]
   },
   "e1": {
-   "troupe": "DUMMY",
-   "costume": "CROWD",
+   "troupe": "LITTLE",
+   "costume": "BITSY",
    "style": "v5",
    "faceStyle": "v6",
    "origin": [
@@ -1189,8 +1196,8 @@
    ]
   },
   "e2": {
-   "troupe": "DUMMY",
-   "costume": "STUDENT_A",
+   "troupe": "SECOND",
+   "costume": "KID",
    "style": "v5",
    "faceStyle": "v6",
    "origin": [
@@ -1385,8 +1392,7 @@
    ]
   },
   "e3": {
-   "troupe": "DUMMY",
-   "costume": "STUDENT_B",
+   "troupe": "RIVAL",
    "style": "v5",
    "faceStyle": "v6",
    "origin": [
@@ -1554,8 +1560,7 @@
    ]
   },
   "e4": {
-   "troupe": "DUMMY",
-   "costume": "STUDENT_C",
+   "troupe": "LEAD",
    "style": "v5",
    "faceStyle": "v6",
    "origin": [
@@ -1724,51 +1729,50 @@
   },
   "e5": {
    "troupe": "SECOND",
-   "costume": "LILA",
    "style": "v5",
    "faceStyle": "v6",
    "origin": [
-    -3.811,
+    -1.648,
     0,
-    2.2
+    4.08
    ],
-   "yaw": 480,
+   "yaw": 518,
    "marks": [
     [
      0,
      {
       "origin": [
-       -3.811,
+       -1.648,
        0,
-       2.2
+       4.08
       ],
-      "yaw": 480
+      "yaw": 518
      }
     ],
     [
      10.877,
      {
       "origin": [
-       -3.811,
+       -1.648,
        0,
-       2.2
+       4.08
       ],
-      "yaw": 480
+      "yaw": 518
      }
     ],
     [
      51.631,
      {
       "origin": [
-       -3.811,
+       -1.648,
        0,
-       2.2
+       4.08
       ],
-      "yaw": 480,
+      "yaw": 518,
       "travel": {
        "dir": [
-        -0.8660254037844386,
-        0.5000000000000001
+        -0.37460659341591235,
+        0.9271838545667873
        ],
        "speed": 6
       }
@@ -1858,7 +1862,7 @@
    ]
   },
   "DEER": {
-   "creature6": "cast/deer.json",
+   "creature6": "cast/deer-99n.json",
    "origin": [
     -12.5,
     0,
@@ -1980,11 +1984,11 @@
      85.917,
      {
       "origin": [
-       3.6,
+       4,
        0,
-       10.5
+       8.4
       ],
-      "yaw": -161.075
+      "yaw": -154.537
      }
     ]
    ],
@@ -2044,6 +2048,10 @@
     [
      85.917,
      "hunchIdle"
+    ],
+    [
+     86.22,
+     "kneel"
     ]
    ],
    "eyes": [
@@ -2875,16 +2883,35 @@
     }
    ],
    [
-    44.66,
+    43.215999999999994,
     {
      "t0": 1000000
     }
    ],
    [
-    44.67,
+    43.226,
     {
-     "t0": 44.73
+     "t0": 43.036
     }
+   ]
+  ],
+  "axeDrop": [
+   [
+    0,
+    0
+   ],
+   [
+    71.05,
+    0
+   ],
+   [
+    71.06,
+    0.01
+   ],
+   [
+    71.96,
+    1,
+    "ramp"
    ]
   ]
  },

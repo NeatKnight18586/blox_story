@@ -72,8 +72,8 @@ def main():
 ## CAST
 - HERO (fixed, `cast/hero.json`): outfit unchanged
 - lulu → LITTLE
-- kevin → SECOND
-- mia → SECOND · costume LILA
+- kevin → LEAD
+- mia → SECOND
 
 ## WORLD
 - setting: wild-edge forest, five sets on one terrain (stories/99nights/world.js)
