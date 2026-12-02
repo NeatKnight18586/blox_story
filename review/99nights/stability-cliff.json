@@ -1,0 +1,67 @@
+{
+ "spec": "stories/99nights/fixtures/set-cliff.json",
+ "size": "540x960",
+ "nudge": 0.004,
+ "threshold": 40,
+ "limit": 0.3,
+ "views": 8,
+ "worst": {
+  "view": "@tree",
+  "frame": null,
+  "pct": 0.001,
+  "raw": 0.01
+ },
+ "failing": [],
+ "errors": [],
+ "result": "PASS",
+ "rows": [
+  {
+   "view": "@camp",
+   "frame": null,
+   "pct": 0,
+   "raw": 0.003
+  },
+  {
+   "view": "@tree",
+   "frame": null,
+   "pct": 0.001,
+   "raw": 0.01
+  },
+  {
+   "view": "@cliff",
+   "frame": null,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "@cave",
+   "frame": null,
+   "pct": 0,
+   "raw": 0.002
+  },
+  {
+   "view": "@caveInside",
+   "frame": null,
+   "pct": 0,
+   "raw": 0.004
+  },
+  {
+   "view": "cliff:first",
+   "frame": 0,
+   "pct": 0,
+   "raw": 0.021
+  },
+  {
+   "view": "cliff:mid",
+   "frame": 0,
+   "pct": 0,
+   "raw": 0.021
+  },
+  {
+   "view": "cliff:last",
+   "frame": 0,
+   "pct": 0,
+   "raw": 0.021
+  }
+ ]
+}

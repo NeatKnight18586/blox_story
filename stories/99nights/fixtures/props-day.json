@@ -1,0 +1,248 @@
+{
+ "slug": "_99n-props",
+ "note": "99 Nights props lineup, day",
+ "fps": 60,
+ "format": 8,
+ "world": "stories/99nights/world.js",
+ "rig": "r6",
+ "faceStyle": "v6",
+ "acting": 6,
+ "labels": false,
+ "lookV3": true,
+ "look4": "v3Day",
+ "cast": {},
+ "end": 0.11666666666666667,
+ "shots": [
+  {
+   "id": "p0",
+   "frames": 1,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -143,
+     4.2,
+     312
+    ],
+    "target": [
+     -143,
+     0.8,
+     300
+    ],
+    "fov": 52
+   },
+   "to": {
+    "position": [
+     -143,
+     4.2,
+     312
+    ],
+    "target": [
+     -143,
+     0.8,
+     300
+    ],
+    "fov": 52
+   },
+   "see": []
+  },
+  {
+   "id": "p1",
+   "frames": 1,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -127.4,
+     4.2,
+     315
+    ],
+    "target": [
+     -127.4,
+     1.5,
+     298
+    ],
+    "fov": 50
+   },
+   "to": {
+    "position": [
+     -127.4,
+     4.2,
+     315
+    ],
+    "target": [
+     -127.4,
+     1.5,
+     298
+    ],
+    "fov": 50
+   },
+   "see": []
+  },
+  {
+   "id": "p2",
+   "frames": 1,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -126,
+     2.8,
+     311.5
+    ],
+    "target": [
+     -126,
+     0.4,
+     305.5
+    ],
+    "fov": 44
+   },
+   "to": {
+    "position": [
+     -126,
+     2.8,
+     311.5
+    ],
+    "target": [
+     -126,
+     0.4,
+     305.5
+    ],
+    "fov": 44
+   },
+   "see": []
+  },
+  {
+   "id": "p3",
+   "frames": 1,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -114.4,
+     2.2,
+     308
+    ],
+    "target": [
+     -114.4,
+     1.3,
+     303
+    ],
+    "fov": 34
+   },
+   "to": {
+    "position": [
+     -114.4,
+     2.2,
+     308
+    ],
+    "target": [
+     -114.4,
+     1.3,
+     303
+    ],
+    "fov": 34
+   },
+   "see": []
+  },
+  {
+   "id": "p4",
+   "frames": 1,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -110,
+     5.4,
+     311
+    ],
+    "target": [
+     -110,
+     5.2,
+     298
+    ],
+    "fov": 40
+   },
+   "to": {
+    "position": [
+     -110,
+     5.4,
+     311
+    ],
+    "target": [
+     -110,
+     5.2,
+     298
+    ],
+    "fov": 40
+   },
+   "see": []
+  },
+  {
+   "id": "p5",
+   "frames": 1,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -101,
+     5.5,
+     315
+    ],
+    "target": [
+     -101,
+     4.4,
+     300
+    ],
+    "fov": 52
+   },
+   "to": {
+    "position": [
+     -101,
+     5.5,
+     315
+    ],
+    "target": [
+     -101,
+     4.4,
+     300
+    ],
+    "fov": 52
+   },
+   "see": []
+  },
+  {
+   "id": "p6",
+   "frames": 1,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -108.5,
+     3.4,
+     317
+    ],
+    "target": [
+     -107.5,
+     0.2,
+     308
+    ],
+    "fov": 50
+   },
+   "to": {
+    "position": [
+     -108.5,
+     3.4,
+     317
+    ],
+    "target": [
+     -107.5,
+     0.2,
+     308
+    ],
+    "fov": 50
+   },
+   "see": []
+  }
+ ]
+}

@@ -1,0 +1,830 @@
+{
+ "slug": "_99n-sets",
+ "note": "99 Nights sets sheet, night (stories/99nights/make-sets.js)",
+ "fps": 60,
+ "format": 8,
+ "world": "stories/99nights/world.js",
+ "rig": "r6",
+ "faceStyle": "v6",
+ "acting": 6,
+ "labels": false,
+ "lookV3": true,
+ "look4": "v3ForestNight",
+ "cast": {
+  "k0": {
+   "troupe": "LEAD",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -3.6,
+    0,
+    1.6
+   ],
+   "yaw": 113.96,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "smile"
+    ]
+   ]
+  },
+  "k1": {
+   "troupe": "SECOND",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    3.8,
+    0,
+    1.2
+   ],
+   "yaw": -107.53,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "terrified"
+    ]
+   ]
+  },
+  "k2": {
+   "troupe": "LITTLE",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -1.2,
+    0,
+    4.4
+   ],
+   "yaw": 164.74,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "shock"
+    ]
+   ]
+  },
+  "k3": {
+   "troupe": "RIVAL",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    1.8,
+    0,
+    -3.9
+   ],
+   "yaw": -24.78,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "neutral"
+    ]
+   ]
+  },
+  "DEER": {
+   "creature6": "cast/deer.json",
+   "origin": [
+    -12.5,
+    0,
+    0
+   ],
+   "yaw": 90,
+   "clips": [
+    [
+     0,
+     "hunchIdle"
+    ]
+   ],
+   "eyes": [
+    [
+     0,
+     "red"
+    ]
+   ]
+  },
+  "c0": {
+   "troupe": "LEAD",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -260,
+    0,
+    9
+   ],
+   "yaw": 180,
+   "keys": [
+    [
+     0,
+     "cheer"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "smile"
+    ]
+   ]
+  },
+  "c1": {
+   "troupe": "SECOND",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -254.71,
+    0,
+    7.28
+   ],
+   "yaw": -144,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "smile"
+    ]
+   ]
+  },
+  "c2": {
+   "troupe": "LITTLE",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -251.44,
+    0,
+    2.78
+   ],
+   "yaw": -107.99,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "neutral"
+    ]
+   ]
+  },
+  "c3": {
+   "troupe": "RIVAL",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -251.44,
+    0,
+    -2.78
+   ],
+   "yaw": -72.01,
+   "keys": [
+    [
+     0,
+     "cheer"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "smile"
+    ]
+   ]
+  },
+  "c4": {
+   "troupe": "LEAD",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -254.71,
+    0,
+    -7.28
+   ],
+   "yaw": -36,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "deadpan"
+    ]
+   ]
+  },
+  "c5": {
+   "troupe": "SECOND",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -260,
+    0,
+    -9
+   ],
+   "yaw": 0,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "smile"
+    ]
+   ]
+  },
+  "c6": {
+   "troupe": "LITTLE",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -265.29,
+    0,
+    -7.28
+   ],
+   "yaw": 36,
+   "keys": [
+    [
+     0,
+     "cheer"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "smirk"
+    ]
+   ]
+  },
+  "c7": {
+   "troupe": "RIVAL",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -268.56,
+    0,
+    -2.78
+   ],
+   "yaw": 72.01,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "smile"
+    ]
+   ]
+  },
+  "c8": {
+   "troupe": "LEAD",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -268.56,
+    0,
+    2.78
+   ],
+   "yaw": 107.99,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "neutral"
+    ]
+   ]
+  },
+  "c9": {
+   "troupe": "SECOND",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -265.29,
+    0,
+    7.28
+   ],
+   "yaw": 144,
+   "keys": [
+    [
+     0,
+     "cheer"
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "smile"
+    ]
+   ]
+  }
+ },
+ "fx3": [
+  {
+   "kind": "campfire",
+   "id": "campfire",
+   "at": [
+    0,
+    0.04,
+    0
+   ],
+   "seed": 3,
+   "logs": true
+  },
+  {
+   "kind": "campfire",
+   "id": "tentfire0",
+   "at": [
+    2.13,
+    0.04,
+    9.4
+   ],
+   "scale": 0.45,
+   "seed": 11
+  },
+  {
+   "kind": "campfire",
+   "id": "tentfire1",
+   "at": [
+    10.34,
+    0.04,
+    0.8
+   ],
+   "scale": 0.45,
+   "seed": 12
+  },
+  {
+   "kind": "campfire",
+   "id": "tentfire2",
+   "at": [
+    2.1,
+    0.04,
+    -9.67
+   ],
+   "scale": 0.45,
+   "seed": 13
+  },
+  {
+   "kind": "campfire",
+   "id": "tentfire3",
+   "at": [
+    -10.86,
+    0.04,
+    -4.67
+   ],
+   "scale": 0.45,
+   "seed": 14
+  },
+  {
+   "kind": "orb",
+   "id": "treeLantern",
+   "at": [
+    172,
+    0.9,
+    3.2
+   ],
+   "r": 0.22,
+   "color": "#ffb04a",
+   "hdr": 3,
+   "lightI": 2.6,
+   "range": 9
+  },
+  {
+   "kind": "campfire",
+   "id": "bonfire",
+   "at": [
+    -260,
+    0.04,
+    0
+   ],
+   "scale": 8.5,
+   "seed": 7,
+   "logs": true,
+   "light": {
+    "i": 0.3,
+    "range": 8
+   }
+  }
+ ],
+ "end": 0.16666666666666666,
+ "worldState": {
+  "wave": [
+   [
+    -0.025,
+    false
+   ],
+   [
+    -0.008333333333333335,
+    false
+   ],
+   [
+    0.008333333333333331,
+    false
+   ],
+   [
+    0.025,
+    false
+   ],
+   [
+    0.041666666666666664,
+    {
+     "t0": 1000000
+    }
+   ],
+   [
+    0.05833333333333333,
+    {
+     "t0": -1.12
+    }
+   ],
+   [
+    0.07500000000000001,
+    {
+     "t0": -3.3
+    }
+   ],
+   [
+    0.09166666666666667,
+    false
+   ],
+   [
+    0.10833333333333334,
+    false
+   ],
+   [
+    0.125,
+    false
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "id": "camp_est",
+   "frames": 1,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     9.5,
+     3.4,
+     5
+    ],
+    "target": [
+     -9,
+     9,
+     -1
+    ],
+    "fov": 70
+   },
+   "to": {
+    "position": [
+     9.5,
+     3.4,
+     5
+    ],
+    "target": [
+     -9,
+     9,
+     -1
+    ],
+    "fov": 70
+   },
+   "see": [
+    "DEER"
+   ]
+  },
+  {
+   "id": "camp_low",
+   "frames": 1,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     4,
+     2.9,
+     12
+    ],
+    "target": [
+     -26,
+     7,
+     -150
+    ],
+    "fov": 62
+   },
+   "to": {
+    "position": [
+     4,
+     2.9,
+     12
+    ],
+    "target": [
+     -26,
+     7,
+     -150
+    ],
+    "fov": 62
+   },
+   "see": []
+  },
+  {
+   "id": "tree",
+   "frames": 1,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     165,
+     2.8,
+     12
+    ],
+    "target": [
+     172.6,
+     6,
+     0
+    ],
+    "fov": 46
+   },
+   "to": {
+    "position": [
+     165,
+     2.8,
+     12
+    ],
+    "target": [
+     172.6,
+     6,
+     0
+    ],
+    "fov": 46
+   },
+   "see": []
+  },
+  {
+   "id": "cliff",
+   "frames": 1,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     340,
+     29.2,
+     -2
+    ],
+    "target": [
+     364,
+     20,
+     200
+    ],
+    "fov": 64
+   },
+   "to": {
+    "position": [
+     340,
+     29.2,
+     -2
+    ],
+    "target": [
+     364,
+     20,
+     200
+    ],
+    "fov": 64
+   },
+   "see": []
+  },
+  {
+   "id": "wave0",
+   "frames": 1,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     340,
+     44,
+     -6
+    ],
+    "target": [
+     334,
+     0,
+     150
+    ],
+    "fov": 74
+   },
+   "to": {
+    "position": [
+     340,
+     44,
+     -6
+    ],
+    "target": [
+     334,
+     0,
+     150
+    ],
+    "fov": 74
+   },
+   "see": []
+  },
+  {
+   "id": "wave1",
+   "frames": 1,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     340,
+     44,
+     -6
+    ],
+    "target": [
+     334,
+     0,
+     150
+    ],
+    "fov": 74
+   },
+   "to": {
+    "position": [
+     340,
+     44,
+     -6
+    ],
+    "target": [
+     334,
+     0,
+     150
+    ],
+    "fov": 74
+   },
+   "see": []
+  },
+  {
+   "id": "wave2",
+   "frames": 1,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     340,
+     44,
+     -6
+    ],
+    "target": [
+     334,
+     0,
+     150
+    ],
+    "fov": 74
+   },
+   "to": {
+    "position": [
+     340,
+     44,
+     -6
+    ],
+    "target": [
+     334,
+     0,
+     150
+    ],
+    "fov": 74
+   },
+   "see": []
+  },
+  {
+   "id": "cave_mouth",
+   "frames": 1,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -257,
+     3.2,
+     52
+    ],
+    "target": [
+     -260,
+     6.5,
+     8
+    ],
+    "fov": 56
+   },
+   "to": {
+    "position": [
+     -257,
+     3.2,
+     52
+    ],
+    "target": [
+     -260,
+     6.5,
+     8
+    ],
+    "fov": 56
+   },
+   "see": []
+  },
+  {
+   "id": "cave_in",
+   "frames": 1,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -256,
+     4.2,
+     17
+    ],
+    "target": [
+     -260,
+     6.5,
+     -6
+    ],
+    "fov": 70
+   },
+   "to": {
+    "position": [
+     -256,
+     4.2,
+     17
+    ],
+    "target": [
+     -260,
+     6.5,
+     -6
+    ],
+    "fov": 70
+   },
+   "see": []
+  },
+  {
+   "id": "camp_hi",
+   "frames": 1,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -4,
+     16,
+     30
+    ],
+    "target": [
+     0,
+     1,
+     -4
+    ],
+    "fov": 62
+   },
+   "to": {
+    "position": [
+     -4,
+     16,
+     30
+    ],
+    "target": [
+     0,
+     1,
+     -4
+    ],
+    "fov": 62
+   },
+   "see": []
+  }
+ ]
+}

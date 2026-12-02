@@ -232,6 +232,7 @@ avatar-style/hair.js — chunky game hair (docs/V2_BRIEF.md §6.3). Each style i
 avatar-style/hair3.js — hair v3 (Amendment A4 G1), opt-in (`hair: {style, color, v: 3}` or preset `hairStyle: 'v3'`).
 avatar-style/hair4.js — hair v4 (Amendment A5 §A): sculpted hair. A hairstyle is a few BIG smooth volumes, not many thin
 avatar-style/hourglass.js — modest hourglass R6 torso for ADULT_F (owner 2026-11-24, `torsoShape: 'hourglass'`): waist −8 %, hips +4 %, smooth taper; adult_f only, neve
+avatar-style/loft.js — E2-A1f ORGANIC part kind `mesh: 'loft'` (opt-in, creature6 path; pure geometry, no DOM): a smooth subdivided
 avatar-style/outfit6x.js — E4 opt-in outfit extras on Actor v6, from cast `regions`:
 avatar-style/symbol.js — E4 (unranked) birth symbol, PURE data (no three): rank → size / glow, the five shapes as vector paths, the
 avatar-style/symbol3d.js — E4: the birth-symbol decal on an actor's RIGHT hand (three, browser). Emissive (MeshBasic, never lit) shape on
@@ -505,7 +506,7 @@ cast/deer-t3.json — Long neck: upright 3.0w x 5.0h torso on 6.0 legs; the 9.0 
 cast/deer-t4.json — Antler crown: 8 long vertical moss-green slabs (0.15 thick, 10-12 long) hang from the shoulders to the ground and hide the limbs; a huge rac
 cast/deer-t5.json — Too-tall deer: plain deer head, modest 6-point rack, upright 2.2x4.0 torso, 9.0 legs, 7.0 arms, everything ~0.7 thick. Blocky SmoothPlastic,
 cast/deer-t6.json — Control: cast/deer.json v2 with the torso as tapered boxes (no egg), the skull recoloured bone-grey #9E9584, hinge balls removed, finger kno
-cast/deer.json — THE DEER (99nights, E2-A1d final design, our own): a gaunt hunched forest giant in Roblox part language. Near-black blocks, a narrow wedge c
+cast/deer.json — THE DEER (99nights, E2-A1g WENDIGO-STYLE redesign, our own original build): a heavy hunched forest giant — broad shoulders and humped upper 
 cast/governor.json — Phase 1F (owner-approved design, a mix of A + B): THE GOVERNOR, recurring comic rule-maker, slot GOVERNOR. Rigid classic R6 (Actor v5, satin
 cast/hero.json — Format v4 (owner, 2026-11-15): the hero, slot HERO, in every episode from 2 on. Actor v5 (classic R6), first-person narrator. Bare yellow he
 cast/hero6.json — P1b (owner, 2026-11-20): the hero on Actor v6 (iconic blocky R15, body6.js). HERO = variant B, the default: charcoal sleeve over UpperArm + 
