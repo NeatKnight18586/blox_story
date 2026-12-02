@@ -1,0 +1,261 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Pop,Lilita One,128,&H0035E1FF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,20,4,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.16,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}In
+Dialogue: 0,0:00:00.16,0:00:00.40,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}this
+Dialogue: 0,0:00:00.40,0:00:01.06,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}town
+Dialogue: 0,0:00:01.06,0:00:01.36,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}every
+Dialogue: 0,0:00:01.36,0:00:01.56,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}kid
+Dialogue: 0,0:00:01.56,0:00:02.02,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}spends
+Dialogue: 0,0:00:02.02,0:00:02.48,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}99
+Dialogue: 0,0:00:02.48,0:00:02.72,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}nights
+Dialogue: 0,0:00:02.72,0:00:02.96,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}in the
+Dialogue: 0,0:00:02.96,0:00:03.41,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}forest
+Dialogue: 0,0:00:03.75,0:00:04.12,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Keep your
+Dialogue: 0,0:00:04.12,0:00:04.40,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}campfire
+Dialogue: 0,0:00:04.40,0:00:04.68,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}lit
+Dialogue: 0,0:00:04.68,0:00:04.80,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}and
+Dialogue: 0,0:00:04.80,0:00:04.96,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}the
+Dialogue: 0,0:00:04.96,0:00:05.24,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Deer
+Dialogue: 0,0:00:05.24,0:00:05.52,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}can't
+Dialogue: 0,0:00:05.52,0:00:05.80,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}reach
+Dialogue: 0,0:00:05.80,0:00:05.99,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}you
+Dialogue: 0,0:00:06.38,0:00:06.52,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Let it
+Dialogue: 0,0:00:06.52,0:00:06.72,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}go
+Dialogue: 0,0:00:06.72,0:00:07.31,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}out
+Dialogue: 0,0:00:07.31,0:00:07.52,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}and you're
+Dialogue: 0,0:00:07.52,0:00:07.72,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}gone
+Dialogue: 0,0:00:07.72,0:00:07.96,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}by
+Dialogue: 0,0:00:07.96,0:00:08.30,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}morning
+Dialogue: 0,0:00:08.81,0:00:09.00,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Every
+Dialogue: 0,0:00:09.00,0:00:09.50,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}year
+Dialogue: 0,0:00:09.50,0:00:09.68,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}some
+Dialogue: 0,0:00:09.68,0:00:10.00,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}kids
+Dialogue: 0,0:00:10.00,0:00:10.52,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}vanish
+Dialogue: 0,0:00:10.88,0:00:11.20,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Everyone
+Dialogue: 0,0:00:11.20,0:00:11.48,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}says
+Dialogue: 0,0:00:11.48,0:00:11.64,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}the
+Dialogue: 0,0:00:11.64,0:00:11.96,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Deer
+Dialogue: 0,0:00:11.96,0:00:12.36,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}eats
+Dialogue: 0,0:00:12.36,0:00:12.63,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}them
+Dialogue: 0,0:00:13.00,0:00:13.24,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Kevin
+Dialogue: 0,0:00:13.24,0:00:13.72,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}swears
+Dialogue: 0,0:00:13.72,0:00:13.88,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}he
+Dialogue: 0,0:00:13.88,0:00:14.12,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}heard
+Dialogue: 0,0:00:14.12,0:00:14.58,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}chewing
+Dialogue: 0,0:00:14.95,0:00:15.12,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}I'm not
+Dialogue: 0,0:00:15.12,0:00:15.44,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}scared
+Dialogue: 0,0:00:15.44,0:00:15.68,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}of the
+Dialogue: 0,0:00:15.68,0:00:16.27,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Deer
+Dialogue: 0,0:00:16.31,0:00:16.48,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}I'm only
+Dialogue: 0,0:00:16.48,0:00:16.76,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}scared
+Dialogue: 0,0:00:16.76,0:00:17.80,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}of cheeseburgers
+Dialogue: 0,0:00:17.80,0:00:18.04,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Long
+Dialogue: 0,0:00:18.04,0:00:18.50,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}story
+Dialogue: 0,0:00:18.90,0:00:19.12,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}My little
+Dialogue: 0,0:00:19.12,0:00:19.44,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}sister
+Dialogue: 0,0:00:19.44,0:00:19.80,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Lulu
+Dialogue: 0,0:00:19.80,0:00:19.92,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}is
+Dialogue: 0,0:00:19.92,0:00:20.20,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}scared
+Dialogue: 0,0:00:20.20,0:00:20.32,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}of
+Dialogue: 0,0:00:20.32,0:00:20.68,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}everything
+Dialogue: 0,0:00:20.68,0:00:21.08,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}else
+Dialogue: 0,0:00:21.46,0:00:21.68,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Night
+Dialogue: 0,0:00:21.68,0:00:22.13,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}ten
+Dialogue: 0,0:00:22.47,0:00:22.72,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Mia's
+Dialogue: 0,0:00:22.72,0:00:23.08,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}fire
+Dialogue: 0,0:00:23.08,0:00:23.36,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}died
+Dialogue: 0,0:00:23.36,0:00:23.60,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}in the
+Dialogue: 0,0:00:23.60,0:00:23.96,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}wind
+Dialogue: 0,0:00:24.30,0:00:24.68,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Red eyes
+Dialogue: 0,0:00:24.68,0:00:24.84,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}came
+Dialogue: 0,0:00:24.84,0:00:25.00,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}out
+Dialogue: 0,0:00:25.00,0:00:25.24,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}of the
+Dialogue: 0,0:00:25.24,0:00:25.74,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}trees
+Dialogue: 0,0:00:26.06,0:00:26.86,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}By sunrise
+Dialogue: 0,0:00:26.86,0:00:27.16,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}her tent
+Dialogue: 0,0:00:27.16,0:00:27.32,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}was
+Dialogue: 0,0:00:27.32,0:00:27.76,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}empty
+Dialogue: 0,0:00:28.24,0:00:28.44,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Night
+Dialogue: 0,0:00:28.44,0:00:28.92,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}thirty
+Dialogue: 0,0:00:28.92,0:00:29.40,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Kevin
+Dialogue: 0,0:00:29.40,0:00:29.56,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}fell
+Dialogue: 0,0:00:29.56,0:00:29.92,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}asleep
+Dialogue: 0,0:00:29.92,0:00:30.08,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}on
+Dialogue: 0,0:00:30.08,0:00:30.36,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}log
+Dialogue: 0,0:00:30.36,0:00:30.71,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}duty
+Dialogue: 0,0:00:31.05,0:00:31.36,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}His last
+Dialogue: 0,0:00:31.36,0:00:31.68,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}words
+Dialogue: 0,0:00:31.68,0:00:32.11,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}were
+Dialogue: 0,0:00:32.11,0:00:32.36,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}five
+Dialogue: 0,0:00:32.36,0:00:32.60,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}more
+Dialogue: 0,0:00:32.60,0:00:33.15,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}minutes
+Dialogue: 0,0:00:33.49,0:00:33.68,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Night
+Dialogue: 0,0:00:33.68,0:00:34.14,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}fifty
+Dialogue: 0,0:00:34.49,0:00:34.68,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Three
+Dialogue: 0,0:00:34.68,0:00:34.92,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}more
+Dialogue: 0,0:00:34.92,0:00:35.32,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}empty
+Dialogue: 0,0:00:35.32,0:00:35.79,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}tents
+Dialogue: 0,0:00:36.07,0:00:36.40,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}But every
+Dialogue: 0,0:00:36.40,0:00:36.87,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}night
+Dialogue: 0,0:00:36.87,0:00:37.12,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}I saw
+Dialogue: 0,0:00:37.12,0:00:37.40,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}something
+Dialogue: 0,0:00:37.40,0:00:37.80,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}nobody
+Dialogue: 0,0:00:37.80,0:00:38.04,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}else
+Dialogue: 0,0:00:38.04,0:00:38.56,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}noticed
+Dialogue: 0,0:00:38.91,0:00:39.24,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Far away
+Dialogue: 0,0:00:39.24,0:00:39.52,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}in the
+Dialogue: 0,0:00:39.52,0:00:40.25,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}forest
+Dialogue: 0,0:00:40.25,0:00:40.44,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}there was
+Dialogue: 0,0:00:40.44,0:00:40.84,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}another
+Dialogue: 0,0:00:40.84,0:00:41.26,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}fire
+Dialogue: 0,0:00:41.64,0:00:42.08,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Night
+Dialogue: 0,0:00:42.08,0:00:42.46,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}ninety-eight
+Dialogue: 0,0:00:42.46,0:00:43.20,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}it rained
+Dialogue: 0,0:00:43.24,0:00:43.44,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Every
+Dialogue: 0,0:00:43.44,0:00:43.72,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}fire
+Dialogue: 0,0:00:43.72,0:00:43.84,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}in
+Dialogue: 0,0:00:43.84,0:00:44.36,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}the forest
+Dialogue: 0,0:00:44.36,0:00:44.64,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}hissed
+Dialogue: 0,0:00:44.64,0:00:45.12,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}out
+Dialogue: 0,0:00:45.16,0:00:45.44,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Ours
+Dialogue: 0,0:00:45.44,0:00:46.03,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}too
+Dialogue: 0,0:00:46.07,0:00:46.36,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}And two
+Dialogue: 0,0:00:46.36,0:00:46.64,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}red
+Dialogue: 0,0:00:46.64,0:00:46.92,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}eyes
+Dialogue: 0,0:00:46.92,0:00:47.20,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}stepped
+Dialogue: 0,0:00:47.20,0:00:47.40,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}into
+Dialogue: 0,0:00:47.40,0:00:47.60,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}our
+Dialogue: 0,0:00:47.60,0:00:47.97,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}camp
+Dialogue: 0,0:00:48.25,0:00:48.52,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}It picked
+Dialogue: 0,0:00:48.52,0:00:48.84,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Lulu
+Dialogue: 0,0:00:48.84,0:00:49.00,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}up
+Dialogue: 0,0:00:49.00,0:00:49.24,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}like she
+Dialogue: 0,0:00:49.24,0:00:49.52,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}weighed
+Dialogue: 0,0:00:49.52,0:00:50.12,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}nothing
+Dialogue: 0,0:00:50.16,0:00:50.44,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}And walked
+Dialogue: 0,0:00:50.44,0:00:50.68,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}back
+Dialogue: 0,0:00:50.68,0:00:50.84,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}into
+Dialogue: 0,0:00:50.84,0:00:51.00,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}the
+Dialogue: 0,0:00:51.00,0:00:51.59,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}dark
+Dialogue: 0,0:00:51.63,0:00:51.92,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Everyone
+Dialogue: 0,0:00:51.92,0:00:52.16,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}ran
+Dialogue: 0,0:00:52.16,0:00:52.28,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}for
+Dialogue: 0,0:00:52.28,0:00:53.07,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}the trees
+Dialogue: 0,0:00:53.11,0:00:53.36,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}I ran
+Dialogue: 0,0:00:53.36,0:00:53.60,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}after
+Dialogue: 0,0:00:53.60,0:00:53.92,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}the red
+Dialogue: 0,0:00:53.92,0:00:54.39,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}eyes
+Dialogue: 0,0:00:54.43,0:00:54.68,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}They led
+Dialogue: 0,0:00:54.68,0:00:54.88,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}me to
+Dialogue: 0,0:00:54.88,0:00:55.24,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}that
+Dialogue: 0,0:00:55.24,0:00:55.56,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}faraway
+Dialogue: 0,0:00:55.56,0:00:56.21,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}fire
+Dialogue: 0,0:00:56.25,0:00:57.02,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}A cave
+Dialogue: 0,0:00:57.02,0:00:57.16,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}with a
+Dialogue: 0,0:00:57.16,0:00:57.48,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}fire
+Dialogue: 0,0:00:57.48,0:00:57.64,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}as
+Dialogue: 0,0:00:57.64,0:00:57.80,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}big
+Dialogue: 0,0:00:57.80,0:00:57.92,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}as
+Dialogue: 0,0:00:57.92,0:00:58.08,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}a
+Dialogue: 0,0:00:58.08,0:00:58.62,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}house
+Dialogue: 0,0:00:58.66,0:00:59.04,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}And around
+Dialogue: 0,0:00:59.04,0:00:59.42,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}it
+Dialogue: 0,0:00:59.42,0:00:59.76,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}every
+Dialogue: 0,0:00:59.76,0:01:00.20,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}missing
+Dialogue: 0,0:01:00.20,0:01:00.59,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}kid
+Dialogue: 0,0:01:00.92,0:01:01.62,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Warm
+Dialogue: 0,0:01:01.62,0:01:02.13,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Safe
+Dialogue: 0,0:01:02.42,0:01:02.68,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Toasting
+Dialogue: 0,0:01:02.68,0:01:03.34,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}marshmallows
+Dialogue: 0,0:01:03.34,0:01:04.04,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Kevin was
+Dialogue: 0,0:01:04.04,0:01:04.20,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}on
+Dialogue: 0,0:01:04.20,0:01:04.36,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}his
+Dialogue: 0,0:01:04.36,0:01:04.80,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}third
+Dialogue: 0,0:01:05.15,0:01:05.52,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}The Deer
+Dialogue: 0,0:01:05.52,0:01:05.72,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}was
+Dialogue: 0,0:01:05.72,0:01:06.00,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}never
+Dialogue: 0,0:01:06.00,0:01:06.40,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}eating
+Dialogue: 0,0:01:06.40,0:01:06.90,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}us
+Dialogue: 0,0:01:06.94,0:01:07.32,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}It carried
+Dialogue: 0,0:01:07.32,0:01:07.68,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}cold
+Dialogue: 0,0:01:07.68,0:01:08.04,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}kids
+Dialogue: 0,0:01:08.04,0:01:08.28,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}to the
+Dialogue: 0,0:01:08.28,0:01:08.52,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}one
+Dialogue: 0,0:01:08.52,0:01:08.84,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}fire
+Dialogue: 0,0:01:08.84,0:01:09.04,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}that
+Dialogue: 0,0:01:09.04,0:01:09.36,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}never
+Dialogue: 0,0:01:09.36,0:01:09.87,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}dies
+Dialogue: 0,0:01:10.20,0:01:10.28,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}But a
+Dialogue: 0,0:01:10.28,0:01:10.60,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Deer
+Dialogue: 0,0:01:10.60,0:01:10.88,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}can't
+Dialogue: 0,0:01:10.88,0:01:11.12,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}swing
+Dialogue: 0,0:01:11.12,0:01:11.32,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}an
+Dialogue: 0,0:01:11.32,0:01:11.88,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}axe
+Dialogue: 0,0:01:11.92,0:01:12.28,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Its fire
+Dialogue: 0,0:01:12.28,0:01:12.48,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}was
+Dialogue: 0,0:01:12.48,0:01:12.68,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}down
+Dialogue: 0,0:01:12.68,0:01:12.92,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}to the
+Dialogue: 0,0:01:12.92,0:01:13.24,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}last
+Dialogue: 0,0:01:13.24,0:01:13.68,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}log
+Dialogue: 0,0:01:13.99,0:01:14.24,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}So for
+Dialogue: 0,0:01:14.24,0:01:14.79,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}once
+Dialogue: 0,0:01:14.79,0:01:15.08,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}we fed
+Dialogue: 0,0:01:15.08,0:01:15.24,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}the
+Dialogue: 0,0:01:15.24,0:01:15.56,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}fire
+Dialogue: 0,0:01:15.56,0:01:15.80,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}for
+Dialogue: 0,0:01:15.80,0:01:16.19,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}it
+Dialogue: 0,0:01:16.23,0:01:16.52,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Every
+Dialogue: 0,0:01:16.52,0:01:17.03,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}kid
+Dialogue: 0,0:01:17.03,0:01:17.28,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}One
+Dialogue: 0,0:01:17.28,0:01:17.88,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Deer
+Dialogue: 0,0:01:17.88,0:01:18.16,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Every
+Dialogue: 0,0:01:18.16,0:01:18.48,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}log
+Dialogue: 0,0:01:18.48,0:01:18.76,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}in the
+Dialogue: 0,0:01:18.76,0:01:19.22,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}forest
+Dialogue: 0,0:01:19.56,0:01:19.88,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Its red
+Dialogue: 0,0:01:19.88,0:01:20.16,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}eyes
+Dialogue: 0,0:01:20.16,0:01:20.52,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}turned
+Dialogue: 0,0:01:20.52,0:01:20.96,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}gold
+Dialogue: 0,0:01:21.27,0:01:21.46,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}On
+Dialogue: 0,0:01:21.46,0:01:21.84,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}night
+Dialogue: 0,0:01:21.84,0:01:22.32,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}ninety-nine
+Dialogue: 0,0:01:22.32,0:01:22.64,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}we all
+Dialogue: 0,0:01:22.64,0:01:22.92,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}came
+Dialogue: 0,0:01:22.92,0:01:23.29,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}home
+Dialogue: 0,0:01:23.57,0:01:23.80,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:23.80,0:01:24.31,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}night
+Dialogue: 0,0:01:24.31,0:01:24.76,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}footsteps
+Dialogue: 0,0:01:24.76,0:01:25.04,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}stopped
+Dialogue: 0,0:01:25.04,0:01:25.32,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}at our
+Dialogue: 0,0:01:25.32,0:01:25.88,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}fire
+Dialogue: 0,0:01:25.92,0:01:26.18,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}We'd saved
+Dialogue: 0,0:01:26.18,0:01:26.36,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}it
+Dialogue: 0,0:01:26.36,0:01:26.48,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}a
+Dialogue: 0,0:01:26.48,0:01:26.82,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}seat
+Dialogue: 0,0:01:27.10,0:01:27.48,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Keep your
+Dialogue: 0,0:01:27.48,0:01:27.80,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}campfire
+Dialogue: 0,0:01:27.80,0:01:28.08,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}lit
+Dialogue: 0,0:01:28.08,0:01:28.20,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}and
+Dialogue: 0,0:01:28.20,0:01:28.36,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}the
+Dialogue: 0,0:01:28.36,0:01:28.64,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Deer
+Dialogue: 0,0:01:28.64,0:01:28.92,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}can't
+Dialogue: 0,0:01:28.92,0:01:29.20,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}reach
+Dialogue: 0,0:01:29.20,0:01:29.60,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}you
+Dialogue: 0,0:01:29.64,0:01:29.80,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}Let it
+Dialogue: 0,0:01:29.80,0:01:30.00,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}go
+Dialogue: 0,0:01:30.00,0:01:30.44,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}out
+Dialogue: 0,0:01:30.44,0:01:30.60,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}and it
+Dialogue: 0,0:01:30.60,0:01:30.96,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}carries
+Dialogue: 0,0:01:30.96,0:01:31.16,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}you
+Dialogue: 0,0:01:31.16,0:01:31.47,Pop,,0,0,0,,{\an5\pos(540,1250)\fs128\fscx82\fscy82\t(0,80,\fscx108\fscy108)\t(80,130,\fscx100\fscy100)}home
