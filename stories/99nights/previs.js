@@ -220,8 +220,8 @@ const CUT_AT = {34: T(34), 36: T(36)};   // rows 34 / 36: CUT on the sync word t
 const stopsOf = n => absStops.filter(x => +x.row === n).map(st => { const ri = rowInfo[n] ?? {}, subj = ri.la?.[0] ?? st.subject; let o = {...st};
   if (n === 1) { o.type = 'frame'; delete o.place; o.tpl = 'ms'; o.subject = 'hero'; }
   else if (o.type === 'establish') { o.place = {at: PLACE[ri.set] ?? PLACE.camp, r: ri.set === 'cliff' ? 18 : 14}; }
-  else if (n === 21) { o.subject = 'DEER'; }
-  else if (n === 39) { o.subject = 'anchor_camp'; o.tpl = 'insert'; }
+  else if (n === 21) { o.type = 'frame'; o.subject = 'lulu'; o.tpl = 'wide'; delete o.dutch; }   // a reveal / lowDutch on the Deer solved to a null pose: frame the kid, the Deer stays behind her
+  else if (n === 39) { o.subject = visAt('e0', st.abs + .05) ? 'e0' : 'kevin'; o.tpl = 'ms'; }
   else if (n === 33) { o.type = 'frame'; o.tpl = 'ms'; o.subject = 'DEER'; delete o.place; }
   else if (o.type === 'crash') { o.subject = 'DEER'; }
   else if (o.type === 'follow') { o.subject = subj ?? o.subject; }
