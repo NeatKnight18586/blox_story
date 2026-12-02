@@ -4414,6 +4414,7 @@
    "subject": "lulu",
    "see": [
     "lulu",
+    "DEER",
     "e0",
     "hero"
    ],
@@ -4445,10 +4446,9 @@
       "t": 0.911,
       "word": "And",
       "row": "21",
-      "subject": "lulu",
+      "subject": "DEER",
       "tpl": "wide",
-      "dutch": {},
-      "fixedFrom": "hero"
+      "dutch": {}
      },
      {
       "type": "frame",
@@ -4857,8 +4857,9 @@
    "mood": "fun",
    "size": "insert",
    "loc": "n99camp",
-   "subject": "hero",
+   "subject": "anchor_camp",
    "see": [
+    "anchor_camp",
     "hero"
    ],
    "rows": [
@@ -4879,7 +4880,7 @@
       "t": 0.1,
       "word": "And",
       "row": "39",
-      "subject": "hero",
+      "subject": "anchor_camp",
       "tpl": "insert"
      },
      {
