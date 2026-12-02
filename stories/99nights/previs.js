@@ -142,7 +142,7 @@ shot(27, look([VX + 3, 3.2, VZ + 52], [VX, 6.5, VZ + 8], 28), {to: look([VX + 3,
   shot(32, look([-5, 2.0, 25], [-14, 9, 11], 30), {size: 'wide', unlit: true, sub: 'DEER'}); }
 // 33 the Deer fumbles the axe, drops it (cave; the axe prop lives in the camp set: the previs shows the Deer reaching down)
 ap('DEER', {}, 33, 34, P(VX + 3, VZ - 9), 0, {clips: [[S0(33), 'reachDown']], eyes: [[S0(33), 'gold']]});
-worldState.axeDrop = [[0, 0], [T(33) - .31, 0], [T(33) - .3, .01], [T(33) + .6, 1, 'ramp']];
+worldState.axeDrop = [[0, 0], [S0(33) - .01, 0], [S0(33), 1]];   // owner note: the axe LIES at the Deer's hooves from the row start (no fumble clip), the claw hovers over the handle (reachDown)
 shot(33, look([VX - 8, 3.4, VZ + 8], [VX + 4.4, 6.6, VZ - 7.6], 36), {set: 'cave', size: 'medium', unlit: true, key: true, sub: 'DEER', seeAt: T(33) - S0(33) + .35});
 // 34 the giant fire down to the last log
 shot(34, look([VX + 6, 2.6, VZ + 16], [VX, 4.5, VZ], 30), {set: 'cave', variant: 'cave-low', size: 'medium', unlit: true, key: true, sub: 'DEER'});
@@ -217,22 +217,32 @@ const rowInfo = {}; for (const s of shots) rowInfo[s.n] = {set: s.set, dawn: s.v
 const PLACE = {camp: [CX, 2.7, CZ], tree: [TX, 3, TZ], cliff: [KX, CLIFF_Y + 2, KZ], cave: [VX, 4, VZ]};
 const absStops = BASE.shots.flatMap(b => b.flight.stops.map(st => ({...st, abs: r3(b.at + st.t), mood: b.mood, size0: b.size})));
 const CUT_AT = {34: T(34), 36: T(36)};   // rows 34 / 36: CUT on the sync word to the cave-low / cave-roar fire (director): the first part of the row stays in the previous flight
+const A = n => 'anchor:' + n;
 const stopsOf = n => absStops.filter(x => +x.row === n).map(st => { const ri = rowInfo[n] ?? {}, subj = ri.la?.[0] ?? st.subject; let o = {...st};
   if (n === 1) { o.type = 'frame'; delete o.place; o.tpl = 'ms'; o.subject = 'hero'; }
-  else if (o.type === 'establish') { o.place = {at: PLACE[ri.set] ?? PLACE.camp, r: ri.set === 'cliff' ? 18 : 14}; }
+  else if (o.type === 'establish') { o.subject = A(n === 19 ? 'estWave' : 'est' + (ri.set ?? 'camp')[0].toUpperCase() + (ri.set ?? 'camp').slice(1)); o.place = {r: n === 19 ? 70 : ri.set === 'cliff' ? 18 : 14}; }   // owner-approved `anchor:<name>` (world.js anchors); the place radius rides on the stop
   else if (n === 21) { o.type = 'frame'; o.subject = 'lulu'; o.tpl = 'wide'; delete o.dutch; }   // a reveal / lowDutch on the Deer solved to a null pose: frame the kid, the Deer stays behind her
-  else if (n === 39) { o.subject = visAt('e0', st.abs + .05) ? 'e0' : 'kevin'; o.tpl = 'ms'; }
+  else if (n === 39) { o.subject = A('hoof'); o.tpl = 'insert'; }
   else if (n === 33) { o.type = 'frame'; o.tpl = 'ms'; o.subject = 'DEER'; delete o.place; }
   else if (o.type === 'crash') { o.subject = 'DEER'; }
   else if (o.type === 'follow') { o.subject = subj ?? o.subject; }
   else if (o.type !== 'establish') { o.subject = subj ?? o.subject; if (o.subject === 'DEER') o.subject = (ri.la?.[0]) ?? 'hero'; }
   return o; });
 const visAt = (name, t) => { const v = cast[name]?.visible ?? []; let r = false; for (const [t0, b] of v) if (t0 <= t + 1e-6) r = b; return r; };
-const fixSubj = st => { if (st.type === 'establish' || st.tpl === 'insert' || !st.subject || visAt(st.subject, st.abs + .05)) return st; const alt = ['hero', 'lulu', 'kevin', 'mia', 'e0', 'e1', 'e2', 'e3', 'e4', 'e5', 'DEER'].find(n => visAt(n, st.abs + .05));
+const fixSubj = st => { if (st.type === 'establish' || /^anchor:/.test(st.subject ?? '') || st.tpl === 'insert' || !st.subject || visAt(st.subject, st.abs + .05)) return st; const alt = ['hero', 'lulu', 'kevin', 'mia', 'e0', 'e1', 'e2', 'e3', 'e4', 'e5', 'DEER'].find(n => visAt(n, st.abs + .05));
   return alt ? {...st, subject: alt, fixedFrom: st.subject} : {...st, type: 'establish', place: {at: PLACE[rowInfo[+st.row]?.set ?? 'camp'], r: 14}, subject: undefined}; };
 const rowsAbs = []; for (const n of ROWS.map(r => r.n)) for (const st of stopsOf(n)) rowsAbs.push({...fixSubj(st), n});
 const extra = (n, t, o) => rowsAbs.push({n, abs: t, type: 'frame', tpl: 'ms', word: '', row: String(n), ...o});
 { const r34 = rowsAbs.find(x => x.n === 34), r36 = rowsAbs.find(x => x.n === 36); extra(34, CUT_AT[34] + .02, {subject: 'hero', side: -1}); extra(36, CUT_AT[36] + .02, {tpl: 'wide', subject: 'hero', side: -1}); void r34; void r36; }
+// owner-approved world anchors (world.js `anchors`, flight `anchor:<name>`): the closing frame an establish solves from, the tally board, the axe, the hoofprints
+const BOARD_ROWS = [10, 13, 15, 18, 38];
+for (const n of BOARD_ROWS) { for (const x of rowsAbs) if (x.n === n && x.abs < S0(n) + .6 && x.type !== 'establish') x.abs = r3(S0(n) + .6); if (n === 38) { const e = rowsAbs.findIndex(x => x.n === 38 && x.type === 'establish'); if (e >= 0) rowsAbs.splice(e, 1); }
+  extra(n, r3(S0(n) + .02), {type: 'frame', tpl: 'insert', subject: A('board')}); }
+extra(38, r3(S0(38) + 1.3), {subject: 'hero', tpl: 'ms'});
+extra(3, r3(S0(3) + 1.4), {tpl: 'insert', subject: A('tent0')}); extra(4, r3(S0(4) + 1.1), {tpl: 'insert', subject: A('trunk')}); extra(12, r3(S0(12) + 1.1), {tpl: 'insert', subject: A('hoof')});
+extra(17, r3(S0(17) + 1.3), {tpl: 'insert', subject: A('glowFar')}); extra(19, r3(S0(19) + .95), {tpl: 'insert', subject: A('waveFires')});
+extra(14, r3(S0(14) + 1.7), {tpl: 'insert', subject: A('axeCamp')});
+extra(33, r3(T(33) - .05), {tpl: 'ms', subject: A('axeCave')});
 rowsAbs.sort((a, b) => a.abs - b.abs);
 const keyOf = a => { const ri = rowInfo[a.n] ?? {}; const cutIx = a.abs >= CUT_AT[36] ? 2 : a.abs >= CUT_AT[34] ? 1 : 0; return `${ri.set ?? 'camp'}${ri.dawn ? 'D' : ''}${ri.set === 'cave' ? cutIx : ''}`; };
 const groups = []; for (const a of rowsAbs) { const k = keyOf(a), g = groups.at(-1); if (!g || g.k !== k) groups.push({k, stops: [a], n0: a.n}); else g.stops.push(a); }
@@ -240,11 +250,6 @@ const moodOf = n => BASE.shots.find(b => b.rows.includes(`S${String(n).padStart(
 const aShots = groups.map((g, i) => { const start = i === 0 ? 0 : (g.stops[0].n === ROWS.find(r => r.n === g.stops[0].n).n && g.stops[0].abs >= CUT_AT[34] - .01 && [CUT_AT[34] + .02, CUT_AT[36] + .02].includes(g.stops[0].abs) ? g.stops[0].abs - .02 : S0(g.stops[0].n)),
     end = i + 1 < groups.length ? null : END; return {g, start, end}; });
 aShots.forEach((x, i) => { x.end = x.end ?? aShots[i + 1].start; });
-// an establish solves from the NEXT stop's pose: a shot that ends on an establish gets a closing insert on a small anchor prop (a stick, props1g) laid at the place
-const ANCH = {}, GY = {camp: 0, tree: 0, cliff: CLIFF_Y, cave: 0};
-for (const x of aShots) { const last = x.g.stops.at(-1); if (last.type !== 'establish') continue; const set = rowInfo[last.n]?.set ?? 'camp', id = 'anchor_' + set; ANCH[id] ??= {id, set: 'props1g', prop: 'stick', scale: 1.2, pos: [[0, [PLACE[set][0] + 2.5, GY[set] + .05, PLACE[set][2] + 3]]]};
-  x.g.stops.push({n: last.n, abs: r3(Math.max(last.abs + 1.0, x.end - .85)), type: 'frame', tpl: 'insert', subject: id, word: '', row: String(last.n)}); }
-for (const x of aShots) for (const st of x.g.stops) if (/^anchor_/.test(st.subject ?? '')) { const set = st.subject.slice(7); ANCH[st.subject] ??= {id: st.subject, set: 'props1g', prop: 'stick', scale: 1.2, pos: [[0, [PLACE[set][0] + 2.5, GY[set] + .05, PLACE[set][2] + 3]]]}; }
 const allRows = x => [...new Set(x.g.stops.map(s => s.n))];
 const spShots = aShots.map(({g, start, end}) => { const rows = allRows({g}), first = g.stops[0], dawn = g.k.includes('D');
   const stops = g.stops.map((s, j) => { const {abs, n, mood, size0, ...rest} = s; return {...rest, t: r3(Math.max(j ? 0 : .1, abs - start)), row: String(n)}; });
@@ -265,7 +270,7 @@ const keysW = keyWins.map(w => ({...keyEntry(w), fade: {at: w.t0, from: 0, to: 1
 const fx3All = [...keysW, ...fireLights, ...FX3.tree.map(e => ({...e, fade: {at: S0(4) - .2, from: 0, to: 1, dur: .05}}))];
 const dawnShot = x => x.hookLight;
 const animatic = {...baseRest, slug: '99nights', fps: F, rig: 'r6', twos: false, lookV3: true, look4: 'v3ForestNight', hookLook: 'v3Sacred', labels: false, world: 'stories/99nights/world.js', end: END, cast: {...BASE.cast, ...cast}, fx3: fx3All,
-  fireWin: FIREWIN.map(({L, ...e}) => e), props: Object.values(ANCH), worldState, rain: {at: S0(18) + .2, dur: 1.0}, shots: spShots,
+  fireWin: FIREWIN.map(({L, ...e}) => e), worldState, rain: {at: S0(18) + .2, dur: 1.0}, shots: spShots,
   note: 'ANIMATIC spec: brief2spec stops (word times) regrouped by place + look, subjects from the previs blocking (stories/99nights/previs.js); fires = world.js fireWin + light-only fx3 windows.'};
 writeFileSync(`${D}/episode.json`, JSON.stringify(animatic, null, 1) + '\n');
 console.log(JSON.stringify({rows: ROWS.length, shotsInSpec: sh.length, frames: f, end: END, cast: Object.keys(cast).length, see: see.length, animaticShots: spShots.map(x => x.id + ':' + x.flight.stops.length).join(' ')}));

@@ -237,7 +237,7 @@ export function build(scene, {P, B, A, M, PR, TR, BI, V, W, look, spec}) {
     place(PROPS.groundRocks({n: 14, r: 21, at: [vx, vz], minD: 12, seed: 27}), 0, 0); place(PROPS.logPile({rows: [4, 3, 2]}), vx - 14, vz - 4, 90 * D2R);
     for (let i = 0; i < 4; i++) place(PROPS.log({len: 3.2, seed: 40 + i}), vx + Math.sin(i * 1.57 + .8) * 12.5, vz + Math.cos(i * 1.57 + .8) * 12.5, (i * 90 + 90) * D2R); }
   // PREVIS (row 33): the axe in the Deer's claw tilts and slips to the ground; state `axeDrop` 0 = hidden, then (0, 1] = the slip (held at .01, on the ground at 1)
-  { const axe = PROPS.axe({len: 3.4}); axe.group.visible = false; scene.add(axe.group); const H = [vx + 5.3, 6.4, vz - 7.2], G = [vx + 4.4, .16, vz - 6.2];
+  { const axe = PROPS.axe({len: 3.4}); axe.group.visible = false; scene.add(axe.group); const H = [vx + 5.3, 6.4, vz - 7.2], G = [vx + 3.9, .16, vz - 7.3];
     movers.push({update: () => { const v = state.axeDrop ?? 0; axe.group.visible = v > 0; if (v <= 0) return; const u = Math.min(1, Math.max(0, (v - .01) / .99)), fall = u < .35 ? 0 : (u - .35) / .65, e = fall * fall, tilt = (u < .35 ? u / .35 * .5 : .5 + (fall) * 1.0);
       axe.group.position.set(H[0] + (G[0] - H[0]) * e, H[1] + (G[1] - H[1]) * e, H[2] + (G[2] - H[2]) * e); axe.group.rotation.set(0, .5, -tilt); }});
     anchors.axeDrop = {position: H}; }
@@ -270,6 +270,11 @@ export function build(scene, {P, B, A, M, PR, TR, BI, V, W, look, spec}) {
     cliff: {position: [kx, CLIFF_Y, kz], camera: {position: [kx, CLIFF_Y + 9, kz - 14], target: [kx + 20, CLIFF_Y - 4, kz + 160], fov: 60}},
     cave: {position: [vx, 0, vz], camera: {position: [vx, 6, vz + 60], target: [vx, 5, vz], fov: 55}}, caveInside: {position: [vx, 0, vz], camera: {position: [vx + 4, 6, vz + 20], target: [vx, 7, vz - 6], fov: 70}}, glowFar: {position: GLOW_FAR}, glowCamp: {position: GLOW_CAMP},
     propsLineup: {position: PROPS_AT}});
+  // ANIMATIC flight anchors (owner-approved engine addition: a flight stop may target `anchor:<name>`; world.anchors[name] = {position, face?})
+  { const t0 = TENTS[0], hm = [(t0.x * .72 + t0.x + 6) / 2, (t0.z * .72 + 1 + t0.z + 24) / 2], tl = Math.hypot(t0.x, t0.z), bg = gy(6, -9.6);
+    Object.assign(anchors, {estCamp: {position: [cx, 3.3, cz]}, estTree: {position: [tx, 3.8, tz]}, estCliff: {position: [kx, CLIFF_Y + 2.6, kz]}, estCave: {position: [vx, 4.6, vz]}, estWave: {position: [340, gy(340, 110) + 3, 110]}, waveFires: {position: [340, gy(340, 110) + 1.5, 110]},
+      board: {position: [5.87, bg + 5.3, -9.96], face: [-.342, -.94]}, axeCamp: {position: [-8.6, gy(-8.6, 3.2) + .45, 3.2]}, axeCave: {position: [vx + 3.9, .45, vz - 7.3]},
+      hoof: {position: [hm[0], gy(hm[0], hm[1]) + .3, hm[1]], face: [(t0.x * .72 - hm[0]) / 30, 1]}, tent0: {position: [t0.x * .93, 2.2, t0.z * .93], face: [-t0.x / tl, -t0.z / tl]}, trunk: {position: [tx + 2, 1.6, tz]}, glowFar: {position: GLOW_FAR}}); }
   Object.assign(state, {});
   const setState = (k, v) => { state[k] = v; if (k === 'night') campBoardP.setNight(v); if (k === 'lineupNight') lineBoardP.setNight(v); if (k === 'axeDrop') { /* read by the axe mover */ } if (k === 'glowCamp') glowCamp.g.visible = !!v; if (k === 'glowFar') glowFar.g.visible = !!v; };
   // ANIMATIC: world-owned fx3 fires with on-windows (spec.fireWin [{id, at, scale, seed, logs, win: [[t0, t1]…], dur}]): fx3 campfires have fireOut but no fade-in, so a fire that is
