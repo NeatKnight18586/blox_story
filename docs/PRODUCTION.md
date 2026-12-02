@@ -54,3 +54,7 @@ F2. Engine work happens BETWEEN episodes, never during one. Mid-episode gaps get
 F3. New characters/creatures: owner reference images → 6 silhouette thumbnails → pick → build. Never design by prose loops. Max 2 design rounds.
 F4. Shots are CHOSEN from rendered candidates (scripts/v2/shotpick.js, 270×480 thumbnails); the flight rail only connects chosen frames. Never let the solver compose.
 F5. One consolidated prompt per stage, continue the same session for fixes, ≤ 2 review rounds per stage, Sonnet executes, Opus only for new reusable tools. Judge thumbnails before rendering any video.
+E8. Faces, not backs: the camera sees the subject's face (camera within ±100° of where they face). Backs only when the row needs it (walking away into the dark, over-the-shoulder toward a reveal), and then the thing they look at is in frame.
+E9. Nothing blocks the lens: the subject is ≥ 85 % unoccluded; no shoulder, head, prop or tree in front of it unless it is a deliberate OTS with the subject still clear.
+E10. Zero dead or awkward frames: every shot has a motion, a face, or a reveal; no untextured/blank blob filling > 15 % of frame; no insert where the object is unlit or unreadable; the hook (first 3 s) is the strongest picture in the episode.
+F6. Review full-size pages, never shrunken montages: errors hide when thumbnails are scaled down. The reviewer (chat) and the picker both apply E8–E10 as HARD rejects before scoring.
