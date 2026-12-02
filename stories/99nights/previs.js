@@ -111,7 +111,7 @@ shot(20, front(LP.pos, LP.yaw, {d: 4.6, side: 1.0, h: 2.8, ah: 3.1, lens: 50}), 
 { const dp = P(-6.5, 0.6); ap('DEER', {}, 21, 23, dp, 90, {clips: [[S0(21), 'stalkWalk'], [T(21) + .6, 'stopAtLight'], [T(23), 'stalkWalk']], eyes: [[S0(21), 'red']], marks2: [[T(23) + .1, P(-9.2, .6), 270]]});
     shot(21, look([3.5, 1.0, 2.5], [dp[0], 7, dp[2]], 28), {to: look([3.5, 1.0, 2.5], [dp[0], 17.5, dp[2]], 28), size: 'wide', sub: 'DEER', unlit: true, key: true, seeAt: 1.7}); }
 // 22 it lifts Lulu GENTLY, cradled in both arms; 23 walks back into the dark with her
-ap('lulu', PC.lulu, 21, 23, LP.pos, LP.yaw, {keys: [[S0(21), 'cower'], [T(22) - .1, 'cradled']], faces: [[S0(21), 'terrified'], [T(22), 'shock']], carried: [T(22) + .4, 'cradle']});
+ap('lulu', PC.lulu, 21, 23, LP.pos, LP.yaw, {keys: [[S0(21), 'cower'], [T(22) - .1, 'sit']], faces: [[S0(21), 'terrified'], [T(22), 'shock']], carried: [T(22) + .4, 'cradle']});
 shot(22, look([6.2, 4.8, 5.4], [-2.2, 8.6, -1.8], 34), {size: 'medium', sub: 'DEER', seeAt: 1.0, warm: true, la: ['lulu']});   // Lulu rides at (-1.5, 9.5, -2.7) on the Deer's forearm: medium on the cradle, the skull out of frame
 shot(23, look([-1.5, 2.4, 6.0], [-11, 9.5, .6], 32), {size: 'wide', sub: 'DEER', seeAt: 1.0, la: ['lulu']});
 // 24 campers scatter
@@ -215,12 +215,12 @@ const setApp = (nm, n0, n1, o) => { const c = CH[nm]; if (!c) return; reblock(n0
   const kids = ['e0', 'e1', 'e2', 'kevin', 'hero', 'e3', 'e4', 'e5'], front = P(CAVE_ARC.c[0] + 1.5, CAVE_ARC.c[2] + 5.2);
   kids.forEach((nm, k) => setApp(nm, 28, 28, {...seat(sl[k < 4 ? k : k + 1], nm), keys: [[S0(28), 'sit']], faces: [[S0(28), 'smile']]}));
   setApp('mia', 28, 29, {pos: front, yaw: 0, keys: [[S0(28), 'sit']], faces: [[S0(28), 'smile']]});
-  [...kids.slice(0, 4), 'lulu', ...kids.slice(4)].forEach((nm, k) => setApp(nm, 29, 29, {...seat(sl[k], nm), keys: [[S0(29), nm === 'lulu' ? 'sit' : 'cheer']], faces: [[S0(29), nm === 'lulu' ? 'smile' : 'grin']]}));
+  [...kids.slice(0, 2), 'lulu', ...kids.slice(2)].forEach((nm, k) => setApp(nm, 29, 29, {...seat(sl[k], nm), keys: [[S0(29), nm === 'lulu' ? 'sit' : 'cheer']], faces: [[S0(29), nm === 'lulu' ? 'smile' : 'grin']]}));
   [...kids.slice(0, 4), 'lulu', ...kids.slice(4)].forEach((nm, k) => setApp(nm, 30, 31, {...seat(sl[k], nm), keys: [[S0(30), 'sit']], faces: [[S0(30), 'smile']]}));
   setApp('mia', 30, 31, {pos: front, yaw: 0, keys: [[S0(30), 'sit']], faces: [[S0(30), 'smile']]});
   for (const a of CH.DEER.apps) if (a.n0 === 31 && a.n1 === 31) { a.pos = P(VX + 9, VZ + 2.5); a.yaw = yawTo(a.pos, [CAVE_ARC.c[0], 0, CAVE_ARC.c[2] + 12]); a.clips = [[S0(31), 'kneel']]; } }
-// 42 close two-shot (director): the kneeling Deer leans ~6 studs forward, so for row 42 it kneels 5.5 studs further back (behind the hero from the fire side)
-{ const sp = P(CX + 3.4, CZ + 5.0), dp = P(sp[0] + .6, sp[2] + 3.4), o = [dp[0] / Math.hypot(dp[0], dp[2]), dp[2] / Math.hypot(dp[0], dp[2])], p2 = P(dp[0] + o[0] * 5.5, dp[2] + o[1] * 5.5); setApp('DEER', 42, 42, {pos: p2, yaw: yawTo(p2, [0, 0, 0])}); }
+// 42 close two-shot (director): the kneeling Deer leans ~6 studs forward, so for row 42 it kneels 9 studs further back (behind the hero from the fire side)
+{ const sp = P(CX + 3.4, CZ + 5.0), dp = P(sp[0] + .6, sp[2] + 3.4), o = [dp[0] / Math.hypot(dp[0], dp[2]), dp[2] / Math.hypot(dp[0], dp[2])], p2 = P(dp[0] + o[0] * 9, dp[2] + o[1] * 9); setApp('DEER', 42, 42, {pos: p2, yaw: yawTo(p2, [0, 0, 0])}); }
 // 35 a LINE of 4 kids passing logs to the fire, in PROFILE (they face the fire, −z; the camera sits on the +x side), the hero leading nearest the fire
 ['hero', 'e0', 'e1', 'e2'].forEach((nm, i) => setApp(nm, 35, 36, {pos: P(VX - 1.5, VZ + 7.5 + i * 3.8), yaw: 180, keys: [[S0(35), 'carryLog']], faces: [[S0(35), 'determined']]}));
 // 38 dawn: the kids walk out of the trees on the clear path (world.js EDGE_PATH) toward the camera, faces front

@@ -6848,10 +6848,10 @@
     0,
     0
    ],
-   "yaw": -90,
+   "yaw": 0,
    "deerClip": "carry",
-   "kidClip": "cradled",
-   "note": "Lulu sits on the long right forearm, held across the chest; dropped onto it by carrySolve (never floats, never cuts in)"
+   "kidClip": "sit",
+   "note": "director 2026-12-02 (row 22): Lulu SITS on the long right forearm, her back against the chest, FACING OUTWARD (same way as the Deer) so her stunned face reads; dropped onto it by carrySolve (never floats, never cuts in)"
   }
  }
 }

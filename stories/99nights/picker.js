@@ -83,11 +83,12 @@ const REDO = (() => { const t1 = TENTS[1], bag = [t1.x + Math.sin(t1.yaw * D2R) 
     29: {subject: 'lulu', custom: X(...[[0, 6, 24], [-5, 5, 26], [5, 6.5, 24]].map(([dx, h, lens]) => ({position: [VX + dx, h, 27], target: [VX + dx * .3, 3, caveC[2] - 1], lens, label: `sticks up ${dx}`})))},
     31: {subject: 'DEER', group: ['DEER', 'mia', 'kevin', 'lulu', 'e0'], custom: X(...[[0, 6, 24], [-6, 5, 24], [6, 7, 22]].map(([dx, h, lens]) => ({position: [VX + dx, h, 28], target: [VX + 4, 5.5, 6], lens, label: `Deer behind the circle ${dx}`})))},
     35: {subject: 'hero', group: ['hero', 'e0', 'e1', 'e2'], custom: X(...[[12, 4, 13, 28], [14, 5, 10, 30], [11, 3.2, 16, 26]].map(([dx, h, z, lens]) => ({position: [VX + dx, h, z], target: [VX - 1.5, 3, z], lens, label: `log line profile ${lens}mm`})))},
-    37: {subject: 'eyes:DEER', custom: X(...[[0, 35, 5.5], [12, 35, 5.5], [-12, 35, 5.5], [0, 30, 7], [20, 30, 6.5], [-20, 30, 6.5]].map(([rot, lens, d]) => ({aimOf: 'face:DEER', at: 'eyes', d, h: 'eyes', rot, lens, look: 'v3RobloxEyes', label: `eyes ECU ${rot}°`})))},
+    37: {subject: 'eyes:DEER', eyesMin: .03, lights: [{at: 'brow', i: 9, range: 3.2, color: [1, .72, .45]}],
+      custom: X(...[5, 6].flatMap(d => [0, 15, -15].flatMap(rot => [80, 100].map(lens => ({aimOf: 'face:DEER', at: 'eyes', d, h: 'eyes', rot, lens, look: 'v3RobloxEyes', label: `eyes ECU ${d} ${rot}° ${lens}mm`})))))},
     38: {subject: 'hero', group: ['hero', 'e0', 'e1', 'e2', 'e3', 'e4'], custom: X(...[[23, 0, 3.4, 30], [25, 1.5, 3.8, 34], [21, -1.5, 3.2, 28]].map(([k, sd, h, lens]) => { const c = along(k), tg = along(9);
       return {position: [c[0] + pd[1] * sd, h, c[1] - pd[0] * sd], target: [tg[0], 3.4, tg[1]], lens, label: `path toward camera ${lens}mm`}; }))},
     40: {lights: [{at: [3.6, 7.5, 6.8], i: 3.6, range: 15, color: [1, .76, .5]}]},
-    42: {react: {kid: 'hero', head: .25, kidX: .12, deerX: -.08}, lights: [{at: [2.2, 4.6, 3.6], i: 2.8, range: 10, color: [1, .76, .5]}]}}; })();
+    42: {react: {kid: 'hero', head: .24, headroom: .1, kidX: .12, deerX: -.08}, lights: [{at: [.2, 5.2, 1.6], i: 1.3, range: 10, color: [1, .76, .5]}]}}; })();
 // R4 (insert read): the world object behind each insert anchor (picker masks it), and the small practical lights that make the failing inserts read (owner: rows 12, 13, 14b, 33, 41)
 AN.board.whole = 'bottom-ok';   // row 13: the board fully in frame ("NIGHT 30" readable)
 const OBJ = {board: ['tallyBoard', 3], axeCamp: ['axe', 2.5], axeCave: ['axe', 5], hoof: ['hoofprints', 30], tent0: ['tent', 2.5], tents3: ['tent', 9], trunk: ['flyerTree', 4], marshmallow: ['marshmallowStick', 4], sleepingBag: ['sleepingBag', 2.5]};

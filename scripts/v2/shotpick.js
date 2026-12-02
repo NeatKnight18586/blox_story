@@ -100,13 +100,13 @@ export function candidates(row, geo, anchors, eyesK) {
       out['E' + (k + 1)] = pose(q, I.p, lens); }); }
   // G: reaction two-shot on Deer rows: a kid's face front / ¾ in the foreground (head 15–25 % of the frame), the Deer's eyes behind them
   const Dr = subjectOf('DEER', geo, anchors, eyesK); if (Dr && row.reaction !== false) { const kids = Object.keys(geo).filter(n => n !== 'DEER' && geo[n]?.visible).map(n => subjectOf(n, geo, anchors, eyesK)).filter(k => k && Math.hypot(k.foot[0] - Dr.foot[0], k.foot[2] - Dr.foot[2]) < 30);
-    let best = null; for (const lens of row.react ? [28, 24, 20] : [28]) {
+    let best = null; for (const lens of row.react ? [28, 24, 20, 16] : [28]) {
     const RX = row.react; for (const K of kids.filter(k => !RX?.kid || k.name === RX.kid)) { const headH = K.h * .25, head = [K.foot[0], K.foot[1] + K.h * .87, K.foot[2]], d = headH / (RX?.head ?? .2) / (2 * tanH(lens));
       for (let th = -180; th < 180; th += 10) { const dir = rotY(K.face, th), c = add(head, scl(dir, d)); c[1] = head[1] + .2; if (c[1] < g0 + .8) continue;
-        for (const s of RX ? [.25, .4, .55, .7] : [.25, .4, .55]) { const tg = add(head, scl(sub(Dr.eyes, head), s)), P = pose(c, tg, lens), qk = project(P, head), qd = project(P, Dr.eyes);
+        for (const s of RX ? [.08, .15, .25, .4] : [.25, .4, .55]) { const tg = add(head, scl(sub(Dr.eyes, head), s)), P = pose(c, tg, lens), qk = project(P, head), qd = project(P, Dr.eyes);
           if (qk.z <= 0 || qd.z <= qk.z + (RX ? .5 : 2) || Math.abs(qk.x) > .8 || Math.abs(qk.y) > .8 || Math.abs(qd.x) > .85 || Math.abs(qd.y) > .9) continue;
           const qt = project(P, [head[0], head[1] + headH * .7, head[2]]), qb = project(P, [head[0], head[1] - headH * .6, head[2]]), qf = project(P, Dr.foot), qtop = project(P, [Dr.foot[0], Dr.foot[1] + Dr.h, Dr.foot[2]]);
-          if (Math.abs(qt.y) > .92 || Math.abs(qb.y) > .92 || (!RX && (Math.min(1, qtop.y) - Math.max(-1, qf.y)) / 2 > .6)) continue;   // react rows: a close two-shot may show more Deer (the dark-skull rule judges it)   // the kid's whole head in frame; the Deer ≤ 60 % of the frame height
+          if (Math.abs(qt.y) > (RX?.headroom ? 1 - 2 * RX.headroom : .92) || Math.abs(qb.y) > .92 || (!RX && (Math.min(1, qtop.y) - Math.max(-1, qf.y)) / 2 > .6)) continue;   // react rows: a close two-shot may show more Deer (the dark-skull rule judges it)   // the kid's whole head in frame; the Deer ≤ 60 % of the frame height
           const kidA = Math.abs(th), deerV = hz(sub(c, Dr.foot)), deerA = Math.acos(Math.max(-1, Math.min(1, Dr.face[0] * deerV[0] + Dr.face[2] * deerV[2]))) / D2R, sep = Math.abs(qk.x - qd.x);
           if (kidA > 100 || deerA > 100) continue; if (RX?.kidX && (RX.kidX > 0 ? qk.x < RX.kidX : qk.x > RX.kidX)) continue; if (RX?.deerX && (RX.deerX > 0 ? qd.x < RX.deerX : qd.x > RX.deerX)) continue; const sc = Math.max(kidA, deerA) - 30 * Math.min(.5, sep);
           if (!best || sc < best.sc) best = {sc, P: {...P, label: `reaction ${K.name}`, kid: K.name}}; } } } }
@@ -162,7 +162,7 @@ export function prePick(rows, scores, bonus = (i, t) => ((rows[i].prefer ?? []).
 export const KEYS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7'];   // E1–E5: insert variants (the best surviving one is shown / picked as E)
 const MW = 135, MH = 240;   // measure resolution (masks, luminance): half the thumbnail
 const SC = .01, lightEntry = (id, L, t0, t1) => ({kind: 'campfire', id, at: L.at, scale: SC, seed: 1, light: {color: L.color ?? [1, .85, .65], i: r3(L.i / SC), range: r3(L.range / Math.sqrt(SC)), up: 0}, fade: {at: r3(t0), from: 0, to: 1, dur: .04}, out: {at: r3(t1), dur: .04}});
-const rowLights = rows => rows.flatMap(r => (r.lights ?? []).map((L, k) => lightEntry(`pick_${r.row}_${k}`, L, r.f0 / 60, r.f1 / 60)));   // FIRST in fx3: look v3 lights only the first 4 active practicals
+const rowLights = rows => rows.flatMap(r => (r.lights ?? []).filter(L => Array.isArray(L.at)).map((L, k) => lightEntry(`pick_${r.row}_${k}`, L, r.f0 / 60, r.f1 / 60)));   // FIRST in fx3: look v3 lights only the first 4 active practicals
 const shotOf = (id, frames, p, o = {}) => ({id, frames, move: 'push', size: o.size ?? 'medium', from: {position: p.position, target: p.target, fov: r3(p.fov ?? lensFov(p.lens))}, to: {position: p.position, target: p.target, fov: r3(p.fov ?? lensFov(p.lens))}, see: [], ...(o.hookLight ? {hookLight: true} : {}), ...(o.look ? {look: o.look} : {})});
 function specWith(base, rows, posesOf) {   // one static shot per candidate frame (rows: f0 … frame … frame+k … f1); every frame of the episode covered
   const shots = []; let f = 0; const SZ = {A: 'wide', E: 'insert', E1: 'insert', E2: 'insert', E3: 'insert', E4: 'insert', E5: 'insert', E6: 'insert', E7: 'insert'};
@@ -250,7 +250,18 @@ export function judge(r, t, mm, S, I0, P, base, allowBack) {
   if (subj?.kind === 'face' || subj?.kind === 'feet') { const q = project(P, subj.p); on = on && q.z > 0 && Math.abs(q.x) < .95 && Math.abs(q.y) < .95; hShare = Math.max(hShare * (subj.kind === 'face' ? 1 : .5), subj.H / (2 * q.z * q.th)); }
   const person = !!(subj?.actor && subj.actor !== 'DEER' && k > 8), headCut = person && subj.kind !== 'feet' && y0 <= 0, face = subj?.actor && subj.actor !== 'DEER' ? (backs.find(b => b.name === subj.actor)?.angle ?? 0) <= 100 : null;
   let gs = 0; for (let i = Math.floor(MH * .6) * MW; i < n; i++) gs += luma[i];
-  const R = rejects({...R0, subjectLum: on ? lum : null}); if (t.startsWith('E') && I0?.kind === 'anchor' && !I0.obj) R.m.R4 = 'n/a (light effect)';
+  const R = rejects({...R0, subjectLum: on ? lum : null});
+  const eyeMask = mm.scene['EYES:DEER'] ? sceneOf('EYES:DEER') : null;
+  let eyeA = 0;
+  if (eyeMask) {
+    const rd = 6, near = new Uint8Array(n);
+    for (let i = 0; i < n; i++) if (eyeMask[i]) { const x = i % MW, y = (i / MW) | 0; for (let yy = Math.max(0, y - rd); yy <= Math.min(MH - 1, y + rd); yy++) for (let xx = Math.max(0, x - rd); xx <= Math.min(MW - 1, x + rd); xx++) near[yy * MW + xx] = 1; }
+    let k2 = 0; for (let i = 0; i < n; i++) if (near[i] && (luma[i] >= .45 || eyeMask[i])) k2++;
+    eyeA = k2 / n / 2;
+  }
+  if (r.eyesMin && S?.kind === 'eyes' && !t.startsWith('E') && eyeA < r.eyesMin) R.fails.push(`EYES ${(eyeA * 100).toFixed(1)} % each (≥ ${r.eyesMin * 100})`);
+  if (r.eyesMin) R.m.eyeEach = +eyeA.toFixed(4);
+  R.ok = !R.fails.length; if (t.startsWith('E') && I0?.kind === 'anchor' && !I0.obj) R.m.R4 = 'n/a (light effect)';
   const m = {on, hShare, face, lum, near: mm.near, near3: mm.near3, ground: gs / (n - Math.floor(MH * .6) * MW), person, headCut, headroom: person ? y0 / MH : null, backs: 0, pitch: pitchOf(P), deerArea: mm.area.DEER ?? 0, deerLum: 0};
   return {R, m}; }
 
@@ -266,6 +277,8 @@ async function main() {
       for (const r of rows) geo[r.row] = await page.evaluate(GEO, [r.frame + 1, names]); await page.close(); writeFileSync(GF, JSON.stringify(geo)); }
     const carriedAt = (n, t) => { let c = null; for (const [t0, v] of base.cast[n]?.carriedBy ?? []) if (t0 <= t + 1e-6) c = v; return c; };   // a CARRIED actor faces where its carrier holds it: R1 uses the rendered root facing
     for (const r of rows) { for (const [n, g] of Object.entries(geo[r.row])) if (g?.visible) { g.carried = !!carriedAt(n, r.frame / 60); g.yaw = g.carried && (g.headFwd ?? g.fwd) ? Math.atan2((g.headFwd ?? g.fwd)[0], (g.headFwd ?? g.fwd)[2]) * 180 / Math.PI : yawAt(base.cast, n, r.frame / 60); } r.geo = geo[r.row]; poses[r.row] = candidates(r, geo[r.row], cfg.anchors, cfg.eyesK); }
+    // a light anchored on the brow ridge ('brow'): 1.4 studs ahead of the creature's eyes, 0.9 above (director, row 37)
+    for (const r of rows) for (const L of r.lights ?? []) if (L.at === 'brow' && geo[r.row].DEER?.eyesW) { const g = geo[r.row].DEER, y = (g.yaw ?? 0) * Math.PI / 180; L.at = [g.eyesW[0] + Math.sin(y) * 1.4, g.eyesW[1] + .9, g.eyesW[2] + Math.cos(y) * 1.4].map(r3); }
     for (const r of rows) if (r.sameAs && poses[r.sameAs]) { const own = poses[r.row]; poses[r.row] = Object.fromEntries(Object.entries(poses[r.sameAs]).map(([k, v]) => [k, /^E/.test(k) && own[k] ? own[k] : {...v, label: (v.label ? v.label + ' ' : '') + `= row ${r.sameAs}`}])); r.custom = {...(rows.find(x => x.row === r.sameAs)?.custom ?? {}), ...(r.custom ?? {})}; }   // director: "same camera as 13"
     if (!argv.includes('--repick')) {
     const res = existsSync(`${OUT}/scores.json`) ? JSON.parse(readFileSync(`${OUT}/scores.json`, 'utf8')) : {};
