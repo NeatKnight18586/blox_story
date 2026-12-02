@@ -38,3 +38,19 @@ look like a cheap Roblox animation, it fails this doc even when every measured g
 ## D. Review gate (every PREVIS / ANIMATIC / FINAL report)
 Before reporting, check the sheet against A–C and list any FAIL by item number (e.g. "B1 FAIL S12: left arm gap").
 A B1 or C7 failure blocks the next stage.
+
+## E. Craft steals (from top Roblox story Shorts; apply every episode)
+E1. Every noun gets a frame: when the VO names an object (flyer, board, axe, seat), cut to an insert of it.
+E2. Open with ONE geography move (≤4 s): wide → camp → subject, so the viewer knows the world.
+E3. Colour tiers: cold blue = danger/outside, warm amber = safety, a distant warm glow = where the answer is.
+E4. Light anchors: every dark frame has one light shape to read against (pale horizon band, moon rim, fire reflection, fog band). Night = "Roblox night": visibly night, MUST SEE subject luminance ≥ 0.40.
+E5. Visual rhyme: repeat one composition early and late (same angle, one thing changed) so the change reads as the emotion.
+E6. Reveal grammar: detail ECU (claw, glove) → slow tilt up to the face/eyes. Creatures: realistic vs blocky kids, cropped, eyes in darkness, silhouette against a pale sky; never a fully lit full-frame creature face.
+E7. Depth particles in every shot (embers, fog drift, snow, sparks); hard cuts on staccato lines; captions one word, centred.
+
+## F. Process lessons (99 Nights cost ~30 % of two weekly limits; never repeat)
+F1. Write for the camera: before the owner voices, smoke-render every lock row with EXISTING assets; any action/prop the engine can't show is rewritten or priced BEFORE voicing.
+F2. Engine work happens BETWEEN episodes, never during one. Mid-episode gaps get a data workaround or a rewritten row.
+F3. New characters/creatures: owner reference images → 6 silhouette thumbnails → pick → build. Never design by prose loops. Max 2 design rounds.
+F4. Shots are CHOSEN from rendered candidates (scripts/v2/shotpick.js, 270×480 thumbnails); the flight rail only connects chosen frames. Never let the solver compose.
+F5. One consolidated prompt per stage, continue the same session for fixes, ≤ 2 review rounds per stage, Sonnet executes, Opus only for new reusable tools. Judge thumbnails before rendering any video.
