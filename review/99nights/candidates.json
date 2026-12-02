@@ -1,0 +1,3029 @@
+{
+ "note": "SHOT PICKER survivors (scripts/v2/shotpick.js, director pass): HARD rejects R1 back, R2 occlusion (every actor incl. hair occludes; people inserts judged on the face), R4 insert read (+ whole board), DEER ≤ 60 % of the frame height, SKULL dark and ≤ 10 %, G kid head whole, FLARE; WARNINGS R3 blob, subject luminance < 0.40. No pre-pick: the director picks by eye from picks-N.png.",
+ "cc0": null,
+ "rejects": {
+  "R2": 112,
+  "R1": 39,
+  "DEER": 34,
+  "R4": 113,
+  "SKULL": 3,
+  "G": 1
+ },
+ "rows": {
+  "1": {
+   "survivors": [
+    {
+     "key": "E1",
+     "label": null,
+     "warnings": [],
+     "pose": {
+      "position": [
+       0,
+       2.864,
+       4.425
+      ],
+      "target": [
+       0,
+       0.8,
+       0
+      ],
+      "lens": 50
+     }
+    },
+    {
+     "key": "E2",
+     "label": null,
+     "warnings": [
+      "R3 blob 91 %"
+     ],
+     "pose": {
+      "position": [
+       2.079,
+       2.893,
+       2.969
+      ],
+      "target": [
+       0,
+       0.8,
+       0
+      ],
+      "lens": 50
+     }
+    },
+    {
+     "key": "E3",
+     "label": null,
+     "warnings": [],
+     "pose": {
+      "position": [
+       -2.079,
+       2.893,
+       2.969
+      ],
+      "target": [
+       0,
+       0.8,
+       0
+      ],
+      "lens": 50
+     }
+    },
+    {
+     "key": "E4",
+     "label": null,
+     "warnings": [
+      "R3 blob 16 %"
+     ],
+     "pose": {
+      "position": [
+       0,
+       4,
+       2.241
+      ],
+      "target": [
+       0,
+       0.8,
+       0
+      ],
+      "lens": 50
+     }
+    },
+    {
+     "key": "E5",
+     "label": null,
+     "warnings": [
+      "R3 blob 30 %"
+     ],
+     "pose": {
+      "position": [
+       3.469,
+       3.385,
+       1.263
+      ],
+      "target": [
+       0,
+       0.8,
+       0
+      ],
+      "lens": 50
+     }
+    },
+    {
+     "key": "E6",
+     "label": null,
+     "warnings": [
+      "R3 blob 24 %"
+     ],
+     "pose": {
+      "position": [
+       0,
+       3.17,
+       8.843
+      ],
+      "target": [
+       0,
+       0.8,
+       0
+      ],
+      "lens": 50
+     }
+    },
+    {
+     "key": "E7",
+     "label": null,
+     "warnings": [
+      "R3 blob 67 %",
+      "lum 0.17"
+     ],
+     "pose": {
+      "position": [
+       2.87,
+       3.544,
+       6.155
+      ],
+      "target": [
+       0,
+       0.8,
+       0
+      ],
+      "lens": 50
+     }
+    }
+   ],
+   "rejected": [
+    "A: R2 hero 62 % visible",
+    "B: R1 back hero 174°; R2 hero 71 % visible",
+    "C: R2 hero 76 % visible",
+    "D: R2 hero 13 % visible",
+    "F: R1 back e2 107°; R1 back e4 120°; R2 hero 53 % visible"
+   ]
+  },
+  "2": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": null,
+     "warnings": [
+      "R3 blob 34 %",
+      "lum 0.10"
+     ],
+     "pose": {
+      "position": [
+       7.288,
+       14.25,
+       -5.395
+      ],
+      "target": [
+       -4.471,
+       2,
+       0.256
+      ],
+      "lens": 22
+     }
+    }
+   ],
+   "rejected": [
+    "B: R2 DEER 57 % visible",
+    "C: R1 back hero 141°; R2 DEER 59 % visible",
+    "D: DEER 100 % of frame height (≤ 60)",
+    "F: R2 DEER 74 % visible"
+   ]
+  },
+  "3": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": null,
+     "warnings": [
+      "R3 blob 56 %",
+      "lum 0.24"
+     ],
+     "pose": {
+      "position": [
+       -5.26,
+       14.25,
+       0.199
+      ],
+      "target": [
+       1.465,
+       2,
+       6.459
+      ],
+      "lens": 22
+     }
+    },
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "R3 blob 37 %",
+      "lum 0.37"
+     ],
+     "pose": {
+      "position": [
+       -1.841,
+       2.74,
+       8.11
+      ],
+      "target": [
+       2.929,
+       0.978,
+       12.918
+      ],
+      "lens": 28
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [
+      "R3 blob 33 %",
+      "lum 0.35"
+     ],
+     "pose": {
+      "position": [
+       4.01,
+       1.8,
+       7.47
+      ],
+      "target": [
+       2.929,
+       1.179,
+       12.918
+      ],
+      "lens": 24
+     }
+    },
+    {
+     "key": "D",
+     "label": null,
+     "warnings": [
+      "R3 blob 32 %",
+      "lum 0.35"
+     ],
+     "pose": {
+      "position": [
+       -4.954,
+       3.2,
+       6.929
+      ],
+      "target": [
+       2.929,
+       2.2,
+       12.918
+      ],
+      "lens": 30
+     }
+    },
+    {
+     "key": "F",
+     "label": null,
+     "warnings": [
+      "R3 blob 29 %",
+      "lum 0.31"
+     ],
+     "pose": {
+      "position": [
+       -0.249,
+       3.4,
+       6.032
+      ],
+      "target": [
+       2.929,
+       2.25,
+       12.918
+      ],
+      "lens": 26
+     }
+    }
+   ],
+   "rejected": [
+    "E1: R4 insert area 12 % lum 0.51 ring Δ 0.15",
+    "E2: R4 insert area 15 % lum 0.50 ring Δ 0.13",
+    "E3: R4 insert area 18 % lum 0.50 ring Δ 0.15",
+    "E4: R4 insert area 17 % lum 0.57 ring Δ 0.21",
+    "E5: R4 insert area 18 % lum 0.48 ring Δ 0.10",
+    "E6: R2 INS 81 % visible; R4 insert area 5 % lum 0.42 ring Δ 0.04",
+    "E7: R4 insert area 7 % lum 0.44 ring Δ 0.08"
+   ]
+  },
+  "4": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": null,
+     "warnings": [
+      "R3 blob 52 %",
+      "lum 0.27"
+     ],
+     "pose": {
+      "position": [
+       158.883,
+       12,
+       5.575
+      ],
+      "target": [
+       173.1,
+       2,
+       0
+      ],
+      "lens": 22
+     }
+    },
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "R3 blob 44 %",
+      "lum 0.27"
+     ],
+     "pose": {
+      "position": [
+       165.265,
+       4.84,
+       5.583
+      ],
+      "target": [
+       174.2,
+       2.1,
+       0
+      ],
+      "lens": 28
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [
+      "R3 blob 31 %",
+      "lum 0.23"
+     ],
+     "pose": {
+      "position": [
+       166.734,
+       1.8,
+       -3.324
+      ],
+      "target": [
+       174.2,
+       2.229,
+       0
+      ],
+      "lens": 24
+     }
+    },
+    {
+     "key": "D",
+     "label": null,
+     "warnings": [
+      "R3 blob 31 %",
+      "lum 0.25"
+     ],
+     "pose": {
+      "position": [
+       162.403,
+       3.2,
+       9.899
+      ],
+      "target": [
+       174.2,
+       4,
+       0
+      ],
+      "lens": 30
+     }
+    },
+    {
+     "key": "F",
+     "label": null,
+     "warnings": [
+      "R3 blob 26 %",
+      "lum 0.30"
+     ],
+     "pose": {
+      "position": [
+       166.782,
+       3.4,
+       1.577
+      ],
+      "target": [
+       174.2,
+       3.5,
+       0
+      ],
+      "lens": 26
+     }
+    }
+   ],
+   "rejected": [
+    "E1: R4 insert area 42 % lum 0.29 ring Δ 0.09",
+    "E2: R4 insert area 52 % lum 0.26 ring Δ 0.07",
+    "E3: R4 insert area 52 % lum 0.19 ring Δ 0.00",
+    "E4: R4 insert area 55 % lum 0.35 ring Δ 0.16",
+    "E5: R4 insert area 47 % lum 0.15 ring Δ 0.05",
+    "E6: R2 INS 82 % visible; R4 insert area 15 % lum 0.22 ring Δ 0.06",
+    "E7: R4 insert area 24 % lum 0.23 ring Δ 0.00"
+   ]
+  },
+  "5": {
+   "survivors": [],
+   "rejected": [
+    "A: R2 hero 59 % visible",
+    "B: R1 back kevin 138°; R2 hero 0 % visible",
+    "C: R1 back e0 178°; R2 hero 40 % visible",
+    "D: R2 hero 72 % visible",
+    "F: R1 back e2 117°; R1 back e4 124°; R2 hero 45 % visible"
+   ]
+  },
+  "6": {
+   "survivors": [],
+   "rejected": [
+    "A: R2 kevin 64 % visible",
+    "B: R2 kevin 5 % visible",
+    "C: R2 kevin 43 % visible",
+    "D: R2 kevin 2 % visible",
+    "F: R1 back e0 110°; R1 back e1 162°; R1 back e2 145°; R2 kevin 8 % visible"
+   ]
+  },
+  "7": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": null,
+     "warnings": [
+      "R3 blob 42 %"
+     ],
+     "pose": {
+      "position": [
+       -11.422,
+       14.25,
+       -11.627
+      ],
+      "target": [
+       0.666,
+       2,
+       1.787
+      ],
+      "lens": 22
+     }
+    },
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "R3 blob 17 %"
+     ],
+     "pose": {
+      "position": [
+       -4.894,
+       3.255,
+       -1.291
+      ],
+      "target": [
+       1.333,
+       1.2,
+       3.574
+      ],
+      "lens": 28
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [],
+     "pose": {
+      "position": [
+       1.78,
+       1.8,
+       -2.828
+      ],
+      "target": [
+       1.333,
+       1.393,
+       3.574
+      ],
+      "lens": 24
+     }
+    },
+    {
+     "key": "F",
+     "label": null,
+     "warnings": [],
+     "pose": {
+      "position": [
+       -3.494,
+       3.4,
+       -4.535
+      ],
+      "target": [
+       -0.903,
+       2.625,
+       2.897
+      ],
+      "lens": 26
+     }
+    }
+   ],
+   "rejected": [
+    "D: R2 hero 54 % visible"
+   ]
+  },
+  "8": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": null,
+     "warnings": [
+      "R3 blob 42 %"
+     ],
+     "pose": {
+      "position": [
+       -11.45,
+       14.25,
+       -11.591
+      ],
+      "target": [
+       0.65,
+       2,
+       1.802
+      ],
+      "lens": 22
+     }
+    },
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "R3 blob 19 %"
+     ],
+     "pose": {
+      "position": [
+       -4.93,
+       3.256,
+       -1.264
+      ],
+      "target": [
+       1.299,
+       1.2,
+       3.603
+      ],
+      "lens": 28
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [],
+     "pose": {
+      "position": [
+       1.747,
+       1.8,
+       -2.801
+      ],
+      "target": [
+       1.299,
+       1.394,
+       3.603
+      ],
+      "lens": 24
+     }
+    },
+    {
+     "key": "F",
+     "label": null,
+     "warnings": [],
+     "pose": {
+      "position": [
+       -3.532,
+       3.4,
+       -4.532
+      ],
+      "target": [
+       -0.94,
+       2.626,
+       2.903
+      ],
+      "lens": 26
+     }
+    }
+   ],
+   "rejected": [
+    "D: R2 hero 54 % visible"
+   ]
+  },
+  "9": {
+   "survivors": [],
+   "rejected": [
+    "A: R1 back hero 167°; R2 lulu 52 % visible",
+    "B: R2 lulu 32 % visible",
+    "C: R2 lulu 62 % visible",
+    "D: R2 lulu 11 % visible",
+    "F: R2 lulu 0 % visible",
+    "E1: R2 INS 45 % visible; R4 insert area 8 % lum 0.17 ring Δ 0.24",
+    "E2: R2 INS 24 % visible; R4 insert area 7 % lum 0.16 ring Δ 0.20",
+    "E3: R2 INS 27 % visible; R4 insert area 7 % lum 0.17 ring Δ 0.19",
+    "E4: R2 INS 3 % visible; R4 insert area 1 % lum 0.22 ring Δ 0.26",
+    "E5: R2 INS 26 % visible; R4 insert area 11 % lum 0.13 ring Δ 0.26",
+    "E6: R2 INS 66 % visible; R4 insert area 5 % lum 0.18 ring Δ 0.13",
+    "E7: R2 INS 39 % visible; R4 insert area 5 % lum 0.18 ring Δ 0.13"
+   ]
+  },
+  "10": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": null,
+     "warnings": [
+      "R3 blob 70 %",
+      "lum 0.22"
+     ],
+     "pose": {
+      "position": [
+       -7.033,
+       14.25,
+       -4.837
+      ],
+      "target": [
+       1.065,
+       2,
+       4.7
+      ],
+      "lens": 22
+     }
+    },
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "R3 blob 35 %",
+      "lum 0.10"
+     ],
+     "pose": {
+      "position": [
+       -0.202,
+       0.864,
+       7.049
+      ],
+      "target": [
+       2.13,
+       0.003,
+       9.4
+      ],
+      "lens": 28
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [
+      "R3 blob 56 %",
+      "lum 0.16"
+     ],
+     "pose": {
+      "position": [
+       2.554,
+       1.8,
+       7.264
+      ],
+      "target": [
+       2.13,
+       0.302,
+       9.4
+      ],
+      "lens": 24
+     }
+    },
+    {
+     "key": "D",
+     "label": null,
+     "warnings": [
+      "R3 blob 23 %"
+     ],
+     "pose": {
+      "position": [
+       -2.267,
+       4.303,
+       12.604
+      ],
+      "target": [
+       2.13,
+       0.6,
+       9.4
+      ],
+      "lens": 30
+     }
+    },
+    {
+     "key": "F",
+     "label": null,
+     "warnings": [
+      "R3 blob 20 %",
+      "lum 0.26"
+     ],
+     "pose": {
+      "position": [
+       4.759,
+       3.4,
+       3.578
+      ],
+      "target": [
+       1.357,
+       2.215,
+       10.355
+      ],
+      "lens": 26
+     }
+    }
+   ],
+   "rejected": [
+    "E1: R4 insert area 78 % lum 0.05 ring Δ 0.13; R4 insert not whole (cut at the left + right)",
+    "E2: R4 insert area 87 % lum 0.05 ring Δ 0.10; R4 insert not whole (cut at the top + left + right)",
+    "E3: R4 insert area 87 % lum 0.05 ring Δ 0.16; R4 insert not whole (cut at the top + left + right)",
+    "E4: R4 insert area 74 % lum 0.05 ring Δ 0.12; R4 insert not whole (cut at the left + right)",
+    "E5: R4 insert area 63 % lum 0.04 ring Δ 0.14; R4 insert not whole (cut at the top + right)",
+    "E6: R4 insert area 41 % lum 0.05 ring Δ 0.13; R4 insert not whole (cut at the left + right)",
+    "E7: R4 insert area 53 % lum 0.05 ring Δ 0.13; R4 insert not whole (cut at the left + right)"
+   ]
+  },
+  "11": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": null,
+     "warnings": [
+      "R3 blob 72 %"
+     ],
+     "pose": {
+      "position": [
+       5.269,
+       14.25,
+       20.873
+      ],
+      "target": [
+       4.345,
+       2,
+       15.135
+      ],
+      "lens": 22
+     }
+    }
+   ],
+   "rejected": [
+    "B: R2 DEER 69 % visible",
+    "C: R2 DEER 59 % visible",
+    "D: R2 DEER 76 % visible; DEER 89 % of frame height (≤ 60)",
+    "F: R2 DEER 70 % visible",
+    "G: R2 DEER 70 % visible; SKULL lit (lum 0.35); G kid head not whole"
+   ]
+  },
+  "12": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": null,
+     "warnings": [
+      "R3 blob 41 %"
+     ],
+     "pose": {
+      "position": [
+       3.435,
+       14.25,
+       14.707
+      ],
+      "target": [
+       5.709,
+       1,
+       24.445
+      ],
+      "lens": 22
+     }
+    },
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "R3 blob 16 %"
+     ],
+     "pose": {
+      "position": [
+       7.326,
+       0.6,
+       27.843
+      ],
+      "target": [
+       5.709,
+       -0.379,
+       24.445
+      ],
+      "lens": 28
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [],
+     "pose": {
+      "position": [
+       4.543,
+       1.8,
+       26.422
+      ],
+      "target": [
+       5.709,
+       0,
+       24.445
+      ],
+      "lens": 24
+     }
+    },
+    {
+     "key": "D",
+     "label": null,
+     "warnings": [
+      "R3 blob 21 %"
+     ],
+     "pose": {
+      "position": [
+       10.671,
+       3.2,
+       31.954
+      ],
+      "target": [
+       5.709,
+       0.3,
+       24.445
+      ],
+      "lens": 30
+     }
+    },
+    {
+     "key": "F",
+     "label": null,
+     "warnings": [
+      "R3 blob 20 %"
+     ],
+     "pose": {
+      "position": [
+       6.43,
+       3.4,
+       31.994
+      ],
+      "target": [
+       5.709,
+       1.25,
+       24.445
+      ],
+      "lens": 26
+     }
+    }
+   ],
+   "rejected": [
+    "E1: R4 insert area 10 % lum 0.40 ring Δ 0.12",
+    "E2: R2 INS 83 % visible; R4 insert area 15 % lum 0.40 ring Δ 0.13",
+    "E3: R4 insert area 4 % lum 0.40 ring Δ 0.16",
+    "E4: R4 insert area 14 % lum 0.41 ring Δ 0.13",
+    "E5: R4 insert area 8 % lum 0.41 ring Δ 0.15",
+    "E6: R4 insert area 9 % lum 0.37 ring Δ 0.13",
+    "E7: R2 INS 77 % visible; R4 insert area 6 % lum 0.39 ring Δ 0.13"
+   ]
+  },
+  "13": {
+   "survivors": [],
+   "rejected": [
+    "A: R2 kevin 57 % visible",
+    "B: R2 kevin 61 % visible",
+    "C: R2 kevin 52 % visible",
+    "D: R1 back kevin 178°; R2 kevin 82 % visible",
+    "F: R2 kevin 61 % visible",
+    "E1: R4 insert not whole (cut at the left + right)",
+    "E2: R4 insert not whole (cut at the top + left + right)",
+    "E3: R4 insert not whole (cut at the top + left + right)",
+    "E4: R4 insert not whole (cut at the left + right)",
+    "E5: R4 insert area 63 % lum 0.36 ring Δ 0.17; R4 insert not whole (cut at the top + right)",
+    "E6: R4 insert not whole (cut at the left + right)",
+    "E7: R4 insert not whole (cut at the left + right)"
+   ]
+  },
+  "14": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": null,
+     "warnings": [
+      "R3 blob 67 %"
+     ],
+     "pose": {
+      "position": [
+       4.468,
+       14.25,
+       -7.925
+      ],
+      "target": [
+       -4.3,
+       2,
+       1.6
+      ],
+      "lens": 22
+     }
+    },
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [],
+     "pose": {
+      "position": [
+       -7.131,
+       0.642,
+       1.292
+      ],
+      "target": [
+       -8.6,
+       0.016,
+       3.2
+      ],
+      "lens": 28
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [],
+     "pose": {
+      "position": [
+       -8.001,
+       1.8,
+       3.238
+      ],
+      "target": [
+       -8.6,
+       -0.349,
+       3.2
+      ],
+      "lens": 24
+     }
+    },
+    {
+     "key": "D",
+     "label": null,
+     "warnings": [
+      "R3 blob 47 %"
+     ],
+     "pose": {
+      "position": [
+       -4.156,
+       3.2,
+       -4.626
+      ],
+      "target": [
+       -8.6,
+       0.45,
+       3.2
+      ],
+      "lens": 30
+     }
+    },
+    {
+     "key": "F",
+     "label": null,
+     "warnings": [
+      "R3 blob 35 %"
+     ],
+     "pose": {
+      "position": [
+       -2.198,
+       3.4,
+       -0.864
+      ],
+      "target": [
+       -8.6,
+       0.8,
+       3.2
+      ],
+      "lens": 26
+     }
+    }
+   ],
+   "rejected": [
+    "E1: R4 insert area 10 % lum 0.54 ring Δ 0.03",
+    "E2: R4 insert area 14 % lum 0.64 ring Δ 0.12",
+    "E3: R4 insert area 8 % lum 0.57 ring Δ 0.01",
+    "E4: R4 insert area 11 % lum 0.67 ring Δ 0.08",
+    "E5: R4 insert area 14 % lum 0.63 ring Δ 0.10",
+    "E6: R4 insert area 5 % lum 0.46 ring Δ 0.03",
+    "E7: R4 insert area 6 % lum 0.54 ring Δ 0.03"
+   ]
+  },
+  "15": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": null,
+     "warnings": [
+      "R3 blob 73 %",
+      "lum 0.22"
+     ],
+     "pose": {
+      "position": [
+       -2.003,
+       14.25,
+       5.09
+      ],
+      "target": [
+       6.398,
+       2,
+       0.55
+      ],
+      "lens": 22
+     }
+    },
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "lum 0.24"
+     ],
+     "pose": {
+      "position": [
+       0.736,
+       3.28,
+       7.268
+      ],
+      "target": [
+       12.797,
+       -0.243,
+       1.1
+      ],
+      "lens": 28
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [
+      "R3 blob 39 %",
+      "lum 0.25"
+     ],
+     "pose": {
+      "position": [
+       3.042,
+       1.8,
+       -4.288
+      ],
+      "target": [
+       12.797,
+       0.203,
+       1.1
+      ],
+      "lens": 24
+     }
+    },
+    {
+     "key": "D",
+     "label": null,
+     "warnings": [
+      "R3 blob 35 %",
+      "lum 0.26"
+     ],
+     "pose": {
+      "position": [
+       -1.932,
+       3.2,
+       11.447
+      ],
+      "target": [
+       12.797,
+       2.2,
+       1.1
+      ],
+      "lens": 30
+     }
+    },
+    {
+     "key": "F",
+     "label": null,
+     "warnings": [
+      "lum 0.22"
+     ],
+     "pose": {
+      "position": [
+       5.271,
+       3.4,
+       2.036
+      ],
+      "target": [
+       12.797,
+       4.5,
+       1.1
+      ],
+      "lens": 26
+     }
+    }
+   ],
+   "rejected": [
+    "E1: R4 insert area 78 % lum 0.06 ring Δ 0.12; R4 insert not whole (cut at the left + right)",
+    "E2: R4 insert area 87 % lum 0.06 ring Δ 0.09; R4 insert not whole (cut at the top + left + right)",
+    "E3: R4 insert area 87 % lum 0.06 ring Δ 0.15; R4 insert not whole (cut at the top + left + right)",
+    "E4: R4 insert area 74 % lum 0.05 ring Δ 0.11; R4 insert not whole (cut at the left + right)",
+    "E5: R4 insert area 63 % lum 0.05 ring Δ 0.14; R4 insert not whole (cut at the top + right)",
+    "E6: R4 insert area 41 % lum 0.06 ring Δ 0.12; R4 insert not whole (cut at the left + right)",
+    "E7: R4 insert area 53 % lum 0.06 ring Δ 0.12; R4 insert not whole (cut at the left + right)"
+   ]
+  },
+  "16": {
+   "survivors": [
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "R3 blob 36 %"
+     ],
+     "pose": {
+      "position": [
+       1.796,
+       3.25,
+       10.474
+      ],
+      "target": [
+       4.234,
+       1.198,
+       2.97
+      ],
+      "lens": 28
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [
+      "R3 blob 18 %"
+     ],
+     "pose": {
+      "position": [
+       -1.926,
+       1.8,
+       4.736
+      ],
+      "target": [
+       4.234,
+       1.392,
+       2.97
+      ],
+      "lens": 24
+     }
+    },
+    {
+     "key": "D",
+     "label": null,
+     "warnings": [],
+     "pose": {
+      "position": [
+       4.342,
+       5.011,
+       6.099
+      ],
+      "target": [
+       -30,
+       3,
+       -60
+      ],
+      "lens": 30
+     }
+    },
+    {
+     "key": "F",
+     "label": null,
+     "warnings": [
+      "R3 blob 27 %"
+     ],
+     "pose": {
+      "position": [
+       -0.434,
+       3.4,
+       8.946
+      ],
+      "target": [
+       4.234,
+       2.621,
+       2.97
+      ],
+      "lens": 26
+     }
+    }
+   ],
+   "rejected": [
+    "A: R2 hero 85 % visible"
+   ]
+  },
+  "17": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": null,
+     "warnings": [
+      "R3 blob 32 %",
+      "lum 0.28"
+     ],
+     "pose": {
+      "position": [
+       334,
+       35,
+       -16
+      ],
+      "target": [
+       354,
+       20,
+       120
+      ],
+      "lens": 22
+     }
+    },
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "R3 blob 23 %",
+      "lum 0.28"
+     ],
+     "pose": {
+      "position": [
+       346.964,
+       28.5,
+       1.539
+      ],
+      "target": [
+       395,
+       2,
+       330
+      ],
+      "lens": 35
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [
+      "R3 blob 30 %",
+      "lum 0.28"
+     ],
+     "pose": {
+      "position": [
+       344.384,
+       27,
+       4.47
+      ],
+      "target": [
+       395,
+       2,
+       330
+      ],
+      "lens": 28
+     }
+    },
+    {
+     "key": "D",
+     "label": null,
+     "warnings": [
+      "R3 blob 22 %",
+      "lum 0.27"
+     ],
+     "pose": {
+      "position": [
+       341.256,
+       31,
+       -2.633
+      ],
+      "target": [
+       395,
+       2,
+       330
+      ],
+      "lens": 30
+     }
+    },
+    {
+     "key": "F",
+     "label": null,
+     "warnings": [
+      "R3 blob 33 %",
+      "lum 0.27"
+     ],
+     "pose": {
+      "position": [
+       344,
+       32,
+       2
+      ],
+      "target": [
+       395,
+       2,
+       330
+      ],
+      "lens": 20
+     }
+    }
+   ],
+   "rejected": []
+  },
+  "18": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": null,
+     "warnings": [
+      "R3 blob 64 %"
+     ],
+     "pose": {
+      "position": [
+       -11.44,
+       14.25,
+       -11.608
+      ],
+      "target": [
+       0.656,
+       2,
+       1.795
+      ],
+      "lens": 22
+     }
+    },
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "R3 blob 33 %"
+     ],
+     "pose": {
+      "position": [
+       -4.931,
+       3.264,
+       -1.288
+      ],
+      "target": [
+       1.313,
+       1.203,
+       3.59
+      ],
+      "lens": 28
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [],
+     "pose": {
+      "position": [
+       1.761,
+       1.8,
+       -2.828
+      ],
+      "target": [
+       1.313,
+       1.396,
+       3.59
+      ],
+      "lens": 24
+     }
+    },
+    {
+     "key": "F",
+     "label": null,
+     "warnings": [],
+     "pose": {
+      "position": [
+       -2.706,
+       3.4,
+       -2.841
+      ],
+      "target": [
+       1.313,
+       2.632,
+       3.59
+      ],
+      "lens": 26
+     }
+    }
+   ],
+   "rejected": [
+    "D: R1 back hero 154°",
+    "E1: R4 insert area 78 % lum 0.06 ring Δ 0.08; R4 insert not whole (cut at the left + right)",
+    "E2: R4 insert area 87 % lum 0.05 ring Δ 0.04; R4 insert not whole (cut at the top + left + right)",
+    "E3: R4 insert area 87 % lum 0.06 ring Δ 0.06; R4 insert not whole (cut at the top + left + right)",
+    "E4: R4 insert area 74 % lum 0.05 ring Δ 0.04; R4 insert not whole (cut at the left + right)",
+    "E5: R4 insert area 63 % lum 0.05 ring Δ 0.09; R4 insert not whole (cut at the top + right)",
+    "E6: R4 insert area 41 % lum 0.06 ring Δ 0.08; R4 insert not whole (cut at the left + right)",
+    "E7: R4 insert area 53 % lum 0.05 ring Δ 0.09; R4 insert not whole (cut at the left + right)"
+   ]
+  },
+  "19": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": null,
+     "warnings": [
+      "R3 blob 21 %",
+      "lum 0.22"
+     ],
+     "pose": {
+      "position": [
+       340,
+       40,
+       -10
+      ],
+      "target": [
+       345,
+       0,
+       120
+      ],
+      "lens": 22
+     }
+    },
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "R3 blob 26 %",
+      "lum 0.22"
+     ],
+     "pose": {
+      "position": [
+       343,
+       33.5,
+       -6
+      ],
+      "target": [
+       340,
+       1.5,
+       110
+      ],
+      "lens": 35
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [
+      "R3 blob 23 %",
+      "lum 0.23"
+     ],
+     "pose": {
+      "position": [
+       340,
+       32,
+       -3.5
+      ],
+      "target": [
+       340,
+       1.5,
+       110
+      ],
+      "lens": 28
+     }
+    },
+    {
+     "key": "D",
+     "label": null,
+     "warnings": [
+      "R3 blob 27 %",
+      "lum 0.22"
+     ],
+     "pose": {
+      "position": [
+       338,
+       36,
+       -11
+      ],
+      "target": [
+       340,
+       1.5,
+       110
+      ],
+      "lens": 30
+     }
+    },
+    {
+     "key": "F",
+     "label": null,
+     "warnings": [
+      "R3 blob 22 %",
+      "lum 0.22"
+     ],
+     "pose": {
+      "position": [
+       340,
+       37,
+       -6
+      ],
+      "target": [
+       340,
+       1.5,
+       110
+      ],
+      "lens": 20
+     }
+    }
+   ],
+   "rejected": []
+  },
+  "20": {
+   "survivors": [
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "R3 blob 38 %"
+     ],
+     "pose": {
+      "position": [
+       -3.059,
+       2.18,
+       1.074
+      ],
+      "target": [
+       2.157,
+       0.802,
+       1.994
+      ],
+      "lens": 28
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [
+      "R3 blob 39 %"
+     ],
+     "pose": {
+      "position": [
+       0.383,
+       1.8,
+       -1.99
+      ],
+      "target": [
+       2.157,
+       0.999,
+       1.994
+      ],
+      "lens": 24
+     }
+    },
+    {
+     "key": "F",
+     "label": null,
+     "warnings": [
+      "R3 blob 32 %"
+     ],
+     "pose": {
+      "position": [
+       -4.433,
+       3.4,
+       -1.618
+      ],
+      "target": [
+       1.741,
+       2.632,
+       2.785
+      ],
+      "lens": 26
+     }
+    }
+   ],
+   "rejected": [
+    "A: R2 lulu 84 % visible",
+    "D: R2 lulu 2 % visible"
+   ]
+  },
+  "21": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": "hooves rim-lit (tilt start)",
+     "warnings": [
+      "R3 blob 36 %",
+      "lum 0.04"
+     ],
+     "pose": {
+      "position": [
+       16.473,
+       4,
+       -4.78
+      ],
+      "target": [
+       -2.845,
+       0.843,
+       0.397
+      ],
+      "lens": 85,
+      "label": "hooves rim-lit (tilt start)",
+      "look": "v3RobloxReveal"
+     }
+    }
+   ],
+   "rejected": [
+    "B: DEER 98 % of frame height (≤ 60)",
+    "C: R2 DEER 81 % visible",
+    "D: DEER 100 % of frame height (≤ 60)",
+    "F: R2 DEER 80 % visible"
+   ]
+  },
+  "22": {
+   "survivors": [],
+   "rejected": [
+    "A: R2 DEER 84 % visible",
+    "B: R2 DEER 78 % visible; DEER 63 % of frame height (≤ 60)",
+    "C: R2 DEER 79 % visible",
+    "D: R2 DEER 82 % visible; DEER 94 % of frame height (≤ 60)",
+    "F: R2 DEER 77 % visible; DEER 62 % of frame height (≤ 60)"
+   ]
+  },
+  "23": {
+   "survivors": [],
+   "rejected": [
+    "A: R1 back DEER 179°; DEER 64 % of frame height (≤ 60)",
+    "B: DEER 100 % of frame height (≤ 60)",
+    "C: DEER 94 % of frame height (≤ 60)",
+    "D: R2 DEER 80 % visible; DEER 73 % of frame height (≤ 60)",
+    "F: DEER 78 % of frame height (≤ 60)"
+   ]
+  },
+  "24": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": null,
+     "warnings": [
+      "R3 blob 63 %"
+     ],
+     "pose": {
+      "position": [
+       -10.375,
+       14.25,
+       6.268
+      ],
+      "target": [
+       3.423,
+       2,
+       0
+      ],
+      "lens": 22
+     }
+    },
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "R3 blob 44 %"
+     ],
+     "pose": {
+      "position": [
+       0.267,
+       3.269,
+       4.112
+      ],
+      "target": [
+       6.847,
+       1.251,
+       0
+      ],
+      "lens": 28
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [
+      "R3 blob 35 %"
+     ],
+     "pose": {
+      "position": [
+       1.099,
+       1.8,
+       -2.559
+      ],
+      "target": [
+       6.847,
+       1.436,
+       0
+      ],
+      "lens": 24
+     }
+    }
+   ],
+   "rejected": [
+    "D: R2 e0 66 % visible",
+    "F: R1 back e4 142°"
+   ]
+  },
+  "25": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": null,
+     "warnings": [
+      "R3 blob 69 %"
+     ],
+     "pose": {
+      "position": [
+       4.53,
+       14.25,
+       -0.805
+      ],
+      "target": [
+       -11.257,
+       1,
+       2
+      ],
+      "lens": 22
+     }
+    },
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "R3 blob 49 %"
+     ],
+     "pose": {
+      "position": [
+       -18.017,
+       3.297,
+       6.224
+      ],
+      "target": [
+       -11.257,
+       1.223,
+       2
+      ],
+      "lens": 28
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [
+      "R3 blob 40 %"
+     ],
+     "pose": {
+      "position": [
+       -17.164,
+       1.8,
+       -0.63
+      ],
+      "target": [
+       -11.257,
+       1.415,
+       2
+      ],
+      "lens": 24
+     }
+    },
+    {
+     "key": "F",
+     "label": null,
+     "warnings": [
+      "R3 blob 36 %"
+     ],
+     "pose": {
+      "position": [
+       -18.674,
+       3.4,
+       3.577
+      ],
+      "target": [
+       -11.257,
+       2.648,
+       2
+      ],
+      "lens": 26
+     }
+    }
+   ],
+   "rejected": [
+    "D: DEER 62 % of frame height (≤ 60)"
+   ]
+  },
+  "26": {
+   "survivors": [
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "R3 blob 50 %"
+     ],
+     "pose": {
+      "position": [
+       363.864,
+       3.124,
+       281.406
+      ],
+      "target": [
+       358.606,
+       1.223,
+       276.329
+      ],
+      "lens": 28
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [
+      "R3 blob 39 %"
+     ],
+     "pose": {
+      "position": [
+       357.575,
+       1.8,
+       282.178
+      ],
+      "target": [
+       358.606,
+       1.405,
+       276.329
+      ],
+      "lens": 24
+     }
+    }
+   ],
+   "rejected": [
+    "A: R2 hero 83 % visible",
+    "D: R1 back hero 174°; R2 hero 7 % visible",
+    "F: R2 hero 60 % visible"
+   ]
+  },
+  "27": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": null,
+     "warnings": [
+      "R3 blob 37 %",
+      "lum 0.39"
+     ],
+     "pose": {
+      "position": [
+       -257,
+       7.5,
+       15
+      ],
+      "target": [
+       -260,
+       5.5,
+       -6
+      ],
+      "lens": 20
+     }
+    },
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "R3 blob 50 %",
+      "lum 0.39"
+     ],
+     "pose": {
+      "position": [
+       -250.991,
+       6.164,
+       14.417
+      ],
+      "target": [
+       -260,
+       1.742,
+       0
+      ],
+      "lens": 28
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [
+      "R3 blob 41 %",
+      "lum 0.40"
+     ],
+     "pose": {
+      "position": [
+       -265.801,
+       1.8,
+       13.029
+      ],
+      "target": [
+       -260,
+       2.033,
+       0
+      ],
+      "lens": 24
+     }
+    },
+    {
+     "key": "D",
+     "label": null,
+     "warnings": [
+      "R3 blob 41 %",
+      "lum 0.38"
+     ],
+     "pose": {
+      "position": [
+       -249.073,
+       3.3,
+       13.023
+      ],
+      "target": [
+       -260,
+       5,
+       0
+      ],
+      "lens": 30
+     }
+    },
+    {
+     "key": "F",
+     "label": null,
+     "warnings": [
+      "R3 blob 25 %"
+     ],
+     "pose": {
+      "position": [
+       -258.252,
+       3.4,
+       8.226
+      ],
+      "target": [
+       -260,
+       6,
+       0
+      ],
+      "lens": 26
+     }
+    },
+    {
+     "key": "E1",
+     "label": null,
+     "warnings": [
+      "R3 blob 96 %",
+      "lum 0.08"
+     ],
+     "pose": {
+      "position": [
+       -260,
+       12.927,
+       17
+      ],
+      "target": [
+       -260,
+       5,
+       0
+      ],
+      "lens": 50
+     }
+    },
+    {
+     "key": "E2",
+     "label": null,
+     "warnings": [
+      "R3 blob 97 %",
+      "lum 0.08"
+     ],
+     "pose": {
+      "position": [
+       -250.249,
+       14.816,
+       13.925
+      ],
+      "target": [
+       -260,
+       5,
+       0
+      ],
+      "lens": 50
+     }
+    },
+    {
+     "key": "E3",
+     "label": null,
+     "warnings": [
+      "R3 blob 94 %",
+      "lum 0.08"
+     ],
+     "pose": {
+      "position": [
+       -269.751,
+       14.816,
+       13.925
+      ],
+      "target": [
+       -260,
+       5,
+       0
+      ],
+      "lens": 50
+     }
+    },
+    {
+     "key": "E4",
+     "label": null,
+     "warnings": [
+      "R3 blob 100 %",
+      "lum 0.09"
+     ],
+     "pose": {
+      "position": [
+       -260,
+       20.359,
+       10.755
+      ],
+      "target": [
+       -260,
+       5,
+       0
+      ],
+      "lens": 50
+     }
+    },
+    {
+     "key": "E5",
+     "label": null,
+     "warnings": [
+      "R3 blob 97 %",
+      "lum 0.09"
+     ],
+     "pose": {
+      "position": [
+       -244.025,
+       16.904,
+       5.814
+      ],
+      "target": [
+       -260,
+       5,
+       0
+      ],
+      "lens": 50
+     }
+    },
+    {
+     "key": "E6",
+     "label": null,
+     "warnings": [
+      "R3 blob 29 %",
+      "lum 0.38"
+     ],
+     "pose": {
+      "position": [
+       -260,
+       9.555,
+       17
+      ],
+      "target": [
+       -260,
+       5,
+       0
+      ],
+      "lens": 50
+     }
+    },
+    {
+     "key": "E7",
+     "label": null,
+     "warnings": [
+      "R3 blob 96 %",
+      "lum 0.09"
+     ],
+     "pose": {
+      "position": [
+       -252.815,
+       11.869,
+       15.407
+      ],
+      "target": [
+       -260,
+       5,
+       0
+      ],
+      "lens": 50
+     }
+    }
+   ],
+   "rejected": []
+  },
+  "28": {
+   "survivors": [
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "R3 blob 46 %"
+     ],
+     "pose": {
+      "position": [
+       -263.534,
+       2.732,
+       3.478
+      ],
+      "target": [
+       -260.018,
+       1.007,
+       9.104
+      ],
+      "lens": 28
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [
+      "R3 blob 43 %"
+     ],
+     "pose": {
+      "position": [
+       -257.806,
+       1.8,
+       4.136
+      ],
+      "target": [
+       -260.018,
+       1.202,
+       9.104
+      ],
+      "lens": 24
+     }
+    }
+   ],
+   "rejected": [
+    "A: R1 back kevin 127°; R1 back mia 153°",
+    "D: R2 mia 60 % visible",
+    "F: R1 back hero 127°; R1 back e3 132°; R2 mia 22 % visible"
+   ]
+  },
+  "29": {
+   "survivors": [
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [
+      "R3 blob 42 %"
+     ],
+     "pose": {
+      "position": [
+       -264.149,
+       1.8,
+       3.233
+      ],
+      "target": [
+       -268.544,
+       1.011,
+       2.771
+      ],
+      "lens": 24
+     }
+    }
+   ],
+   "rejected": [
+    "A: R1 back kevin 127°; R1 back mia 153°",
+    "B: R2 lulu 39 % visible",
+    "D: R2 lulu 77 % visible",
+    "F: R1 back e1 136°; R2 lulu 6 % visible"
+   ]
+  },
+  "30": {
+   "survivors": [
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "R3 blob 46 %"
+     ],
+     "pose": {
+      "position": [
+       -261.164,
+       2.882,
+       4.679
+      ],
+      "target": [
+       -254.675,
+       1.062,
+       7.3
+      ],
+      "lens": 28
+     }
+    }
+   ],
+   "rejected": [
+    "A: R1 back kevin 127°; R1 back mia 153°",
+    "C: R2 kevin 28 % visible",
+    "D: R2 kevin 29 % visible",
+    "F: R1 back e4 148°; R1 back e5 140°; R2 kevin 17 % visible"
+   ]
+  },
+  "31": {
+   "survivors": [],
+   "rejected": [
+    "A: R1 back kevin 127°; R1 back mia 153°; R2 DEER 69 % visible",
+    "B: R2 DEER 67 % visible; DEER 83 % of frame height (≤ 60)",
+    "C: R1 back mia 129°; R2 DEER 64 % visible; SKULL lit (lum 0.34)",
+    "D: R2 DEER 85 % visible; DEER 65 % of frame height (≤ 60)",
+    "F: R1 back kevin 139°; R1 back mia 148°; R2 DEER 72 % visible"
+   ]
+  },
+  "32": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": null,
+     "warnings": [
+      "R3 blob 54 %",
+      "lum 0.10"
+     ],
+     "pose": {
+      "position": [
+       1.783,
+       12,
+       20.676
+      ],
+      "target": [
+       -13.141,
+       2,
+       11.778
+      ],
+      "lens": 22
+     }
+    }
+   ],
+   "rejected": [
+    "B: R2 DEER 75 % visible",
+    "C: R2 DEER 38 % visible",
+    "D: R1 back DEER 102°; DEER 100 % of frame height (≤ 60); SKULL fills 10 %",
+    "F: R2 DEER 74 % visible"
+   ]
+  },
+  "33": {
+   "survivors": [],
+   "rejected": [
+    "A: R2 DEER 77 % visible",
+    "B: R2 DEER 78 % visible; DEER 85 % of frame height (≤ 60)",
+    "C: R2 DEER 70 % visible",
+    "D: R2 DEER 80 % visible; DEER 90 % of frame height (≤ 60)",
+    "F: R2 DEER 74 % visible; DEER 66 % of frame height (≤ 60)",
+    "E1: R2 INS 73 % visible; R4 insert area 14 % lum 0.31 ring Δ 0.09",
+    "E2: R2 INS 77 % visible; R4 insert area 17 % lum 0.33 ring Δ 0.12",
+    "E3: R2 INS 65 % visible; R4 insert area 10 % lum 0.32 ring Δ 0.07",
+    "E4: R4 insert area 19 % lum 0.28 ring Δ 0.03",
+    "E5: R2 INS 79 % visible; R4 insert area 18 % lum 0.28 ring Δ 0.05",
+    "E6: R2 INS 64 % visible; R4 insert area 4 % lum 0.34 ring Δ 0.14",
+    "E7: R2 INS 73 % visible; R4 insert area 8 % lum 0.31 ring Δ 0.14"
+   ]
+  },
+  "34": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": null,
+     "warnings": [
+      "R3 blob 38 %",
+      "lum 0.17"
+     ],
+     "pose": {
+      "position": [
+       -257,
+       7.5,
+       15
+      ],
+      "target": [
+       -260,
+       5.5,
+       -6
+      ],
+      "lens": 20
+     }
+    },
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "R3 blob 38 %",
+      "lum 0.10"
+     ],
+     "pose": {
+      "position": [
+       -250.991,
+       6.164,
+       14.417
+      ],
+      "target": [
+       -260,
+       1.742,
+       0
+      ],
+      "lens": 28
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [
+      "R3 blob 38 %",
+      "lum 0.10"
+     ],
+     "pose": {
+      "position": [
+       -265.801,
+       1.8,
+       13.029
+      ],
+      "target": [
+       -260,
+       2.033,
+       0
+      ],
+      "lens": 24
+     }
+    },
+    {
+     "key": "D",
+     "label": null,
+     "warnings": [
+      "R3 blob 49 %",
+      "lum 0.18"
+     ],
+     "pose": {
+      "position": [
+       -249.073,
+       3.3,
+       13.023
+      ],
+      "target": [
+       -260,
+       5,
+       0
+      ],
+      "lens": 30
+     }
+    },
+    {
+     "key": "E2",
+     "label": null,
+     "warnings": [
+      "R3 blob 38 %",
+      "lum 0.13"
+     ],
+     "pose": {
+      "position": [
+       -250.249,
+       14.816,
+       13.925
+      ],
+      "target": [
+       -260,
+       5,
+       0
+      ],
+      "lens": 50
+     }
+    },
+    {
+     "key": "E6",
+     "label": null,
+     "warnings": [
+      "R3 blob 96 %",
+      "lum 0.08"
+     ],
+     "pose": {
+      "position": [
+       -260,
+       9.555,
+       17
+      ],
+      "target": [
+       -260,
+       5,
+       0
+      ],
+      "lens": 50
+     }
+    }
+   ],
+   "rejected": [
+    "F: DEER 68 % of frame height (≤ 60)",
+    "E1: DEER 63 % of frame height (≤ 60)",
+    "E3: DEER 62 % of frame height (≤ 60)",
+    "E4: DEER 88 % of frame height (≤ 60)",
+    "E5: DEER 63 % of frame height (≤ 60)",
+    "E7: DEER 97 % of frame height (≤ 60)"
+   ]
+  },
+  "35": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": null,
+     "warnings": [
+      "R3 blob 29 %"
+     ],
+     "pose": {
+      "position": [
+       -257,
+       7.5,
+       15
+      ],
+      "target": [
+       -260,
+       5.5,
+       -6
+      ],
+      "lens": 20
+     }
+    },
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "R3 blob 29 %"
+     ],
+     "pose": {
+      "position": [
+       -258.072,
+       3.307,
+       10.753
+      ],
+      "target": [
+       -264.882,
+       1.219,
+       15.008
+      ],
+      "lens": 28
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [
+      "R3 blob 29 %"
+     ],
+     "pose": {
+      "position": [
+       -260.42,
+       1.703,
+       16.995
+      ],
+      "target": [
+       -264.882,
+       1.412,
+       15.008
+      ],
+      "lens": 24
+     }
+    }
+   ],
+   "rejected": [
+    "D: R2 hero 38 % visible",
+    "F: R2 hero 30 % visible"
+   ]
+  },
+  "36": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": null,
+     "warnings": [
+      "R3 blob 34 %"
+     ],
+     "pose": {
+      "position": [
+       -257,
+       7.5,
+       15
+      ],
+      "target": [
+       -260,
+       5.5,
+       -6
+      ],
+      "lens": 20
+     }
+    },
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "R3 blob 34 %"
+     ],
+     "pose": {
+      "position": [
+       -250.991,
+       6.164,
+       14.417
+      ],
+      "target": [
+       -260,
+       1.742,
+       0
+      ],
+      "lens": 28
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [
+      "R3 blob 34 %"
+     ],
+     "pose": {
+      "position": [
+       -254.199,
+       1.8,
+       13.029
+      ],
+      "target": [
+       -260,
+       2.033,
+       0
+      ],
+      "lens": 24
+     }
+    },
+    {
+     "key": "D",
+     "label": null,
+     "warnings": [
+      "R3 blob 51 %",
+      "lum 0.28"
+     ],
+     "pose": {
+      "position": [
+       -259.763,
+       4.472,
+       10.584
+      ],
+      "target": [
+       -260,
+       5,
+       0
+      ],
+      "lens": 30
+     }
+    },
+    {
+     "key": "E1",
+     "label": null,
+     "warnings": [
+      "R3 blob 33 %",
+      "lum 0.22"
+     ],
+     "pose": {
+      "position": [
+       -260,
+       12.927,
+       17
+      ],
+      "target": [
+       -260,
+       5,
+       0
+      ],
+      "lens": 50
+     }
+    },
+    {
+     "key": "E2",
+     "label": null,
+     "warnings": [
+      "R3 blob 33 %",
+      "lum 0.33"
+     ],
+     "pose": {
+      "position": [
+       -250.249,
+       14.816,
+       13.925
+      ],
+      "target": [
+       -260,
+       5,
+       0
+      ],
+      "lens": 50
+     }
+    },
+    {
+     "key": "E3",
+     "label": null,
+     "warnings": [
+      "R3 blob 96 %",
+      "lum 0.08"
+     ],
+     "pose": {
+      "position": [
+       -269.751,
+       14.816,
+       13.925
+      ],
+      "target": [
+       -260,
+       5,
+       0
+      ],
+      "lens": 50
+     }
+    },
+    {
+     "key": "E4",
+     "label": null,
+     "warnings": [
+      "R3 blob 97 %",
+      "lum 0.09"
+     ],
+     "pose": {
+      "position": [
+       -260,
+       20.359,
+       10.755
+      ],
+      "target": [
+       -260,
+       5,
+       0
+      ],
+      "lens": 50
+     }
+    },
+    {
+     "key": "E5",
+     "label": null,
+     "warnings": [
+      "R3 blob 93 %",
+      "lum 0.09"
+     ],
+     "pose": {
+      "position": [
+       -244.025,
+       16.904,
+       5.814
+      ],
+      "target": [
+       -260,
+       5,
+       0
+      ],
+      "lens": 50
+     }
+    },
+    {
+     "key": "E6",
+     "label": null,
+     "warnings": [
+      "R3 blob 75 %",
+      "lum 0.13"
+     ],
+     "pose": {
+      "position": [
+       -260,
+       9.555,
+       17
+      ],
+      "target": [
+       -260,
+       5,
+       0
+      ],
+      "lens": 50
+     }
+    },
+    {
+     "key": "E7",
+     "label": null,
+     "warnings": [
+      "R3 blob 97 %",
+      "lum 0.10"
+     ],
+     "pose": {
+      "position": [
+       -252.815,
+       11.869,
+       15.407
+      ],
+      "target": [
+       -260,
+       5,
+       0
+      ],
+      "lens": 50
+     }
+    }
+   ],
+   "rejected": [
+    "F: R1 back e2 108°"
+   ]
+  },
+  "37": {
+   "survivors": [],
+   "rejected": [
+    "A: R2 DEER 67 % visible",
+    "B: R2 DEER 67 % visible",
+    "C: R2 DEER 67 % visible",
+    "D: R2 DEER 63 % visible; DEER 84 % of frame height (≤ 60)",
+    "F: R2 DEER 66 % visible; DEER 88 % of frame height (≤ 60)"
+   ]
+  },
+  "38": {
+   "survivors": [],
+   "rejected": [
+    "A: R2 hero 0 % visible",
+    "B: R2 hero 0 % visible",
+    "C: R2 hero 0 % visible",
+    "D: R2 hero 15 % visible",
+    "F: R2 hero 45 % visible",
+    "E1: R4 insert area 0 % lum 0.00 ring Δ 0.00; R4 insert not whole (cut at the nowhere)",
+    "E2: R4 insert area 0 % lum 0.00 ring Δ 0.00; R4 insert not whole (cut at the nowhere)",
+    "E3: R4 insert area 78 % lum 0.19 ring Δ 0.12; R4 insert not whole (cut at the left + right)",
+    "E4: R4 insert area 87 % lum 0.19 ring Δ 0.04; R4 insert not whole (cut at the top + left + right)",
+    "E5: R4 insert area 87 % lum 0.20 ring Δ 0.08; R4 insert not whole (cut at the top + left + right)",
+    "E6: R4 insert area 74 % lum 0.18 ring Δ 0.05; R4 insert not whole (cut at the left + right)",
+    "E7: R4 insert area 63 % lum 0.17 ring Δ 0.17; R4 insert not whole (cut at the top + right)"
+   ]
+  },
+  "39": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": null,
+     "warnings": [
+      "R3 blob 66 %",
+      "lum 0.13"
+     ],
+     "pose": {
+      "position": [
+       9.091,
+       14.25,
+       -6.171
+      ],
+      "target": [
+       -3.86,
+       2,
+       -0.026
+      ],
+      "lens": 22
+     }
+    },
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "R3 blob 66 %",
+      "lum 0.13"
+     ],
+     "pose": {
+      "position": [
+       14.984,
+       4.03,
+       -14.24
+      ],
+      "target": [
+       -7.72,
+       8.754,
+       -0.053
+      ],
+      "lens": 32
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [
+      "R3 blob 66 %",
+      "lum 0.13"
+     ],
+     "pose": {
+      "position": [
+       10.212,
+       0.7,
+       7.931
+      ],
+      "target": [
+       -7.72,
+       10.848,
+       -0.053
+      ],
+      "lens": 24
+     }
+    }
+   ],
+   "rejected": [
+    "D: R2 DEER 59 % visible",
+    "F: R2 DEER 62 % visible; DEER 85 % of frame height (≤ 60)"
+   ]
+  },
+  "40": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": null,
+     "warnings": [
+      "R3 blob 58 %",
+      "lum 0.09"
+     ],
+     "pose": {
+      "position": [
+       -11.226,
+       14.25,
+       -6.839
+      ],
+      "target": [
+       0.988,
+       2,
+       3.075
+      ],
+      "lens": 22
+     }
+    },
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "R3 blob 55 %",
+      "lum 0.09"
+     ],
+     "pose": {
+      "position": [
+       -23.005,
+       4.366,
+       -9.786
+      ],
+      "target": [
+       1.975,
+       10.278,
+       6.151
+      ],
+      "lens": 32
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [
+      "R3 blob 55 %",
+      "lum 0.09"
+     ],
+     "pose": {
+      "position": [
+       1.386,
+       0.7,
+       -16.937
+      ],
+      "target": [
+       1.975,
+       12.742,
+       6.151
+      ],
+      "lens": 24
+     }
+    }
+   ],
+   "rejected": [
+    "D: R2 DEER 76 % visible",
+    "F: DEER 100 % of frame height (≤ 60)"
+   ]
+  },
+  "41": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": null,
+     "warnings": [
+      "R3 blob 56 %"
+     ],
+     "pose": {
+      "position": [
+       -8.854,
+       14.25,
+       -10.497
+      ],
+      "target": [
+       0.599,
+       2,
+       2.766
+      ],
+      "lens": 22
+     }
+    },
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "R3 blob 56 %"
+     ],
+     "pose": {
+      "position": [
+       8.589,
+       3.286,
+       2.531
+      ],
+      "target": [
+       1.199,
+       1.211,
+       5.531
+      ],
+      "lens": 28
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [
+      "R3 blob 56 %"
+     ],
+     "pose": {
+      "position": [
+       2.534,
+       1.8,
+       -0.803
+      ],
+      "target": [
+       1.199,
+       1.405,
+       5.531
+      ],
+      "lens": 24
+     }
+    }
+   ],
+   "rejected": [
+    "D: R2 hero 50 % visible; DEER 65 % of frame height (≤ 60)",
+    "F: R1 back lulu 152°; R1 back DEER 126°; R2 hero 62 % visible; DEER 83 % of frame height (≤ 60)",
+    "E1: R2 INS 22 % visible; R4 insert area 0 % lum 0.30 ring Δ 0.06; DEER 67 % of frame height (≤ 60)",
+    "E2: R2 INS 3 % visible; R4 insert area 0 % lum 0.33 ring Δ 0.06",
+    "E3: R2 INS 60 % visible; R4 insert area 8 % lum 0.57 ring Δ 0.18",
+    "E4: R2 INS 23 % visible; R4 insert area 4 % lum 0.59 ring Δ 0.29",
+    "E5: R2 INS 0 % visible; R4 insert area 0 % lum 0.00 ring Δ 0.00",
+    "E6: R4 insert area 17 % lum 0.62 ring Δ 0.41",
+    "E7: R2 INS 79 % visible; R4 insert area 15 % lum 0.52 ring Δ 0.25"
+   ]
+  },
+  "42": {
+   "survivors": [
+    {
+     "key": "A",
+     "label": null,
+     "warnings": [
+      "R3 blob 56 %"
+     ],
+     "pose": {
+      "position": [
+       -8.863,
+       14.25,
+       -10.451
+      ],
+      "target": [
+       0.591,
+       2,
+       2.782
+      ],
+      "lens": 22
+     }
+    },
+    {
+     "key": "B",
+     "label": null,
+     "warnings": [
+      "R3 blob 56 %"
+     ],
+     "pose": {
+      "position": [
+       8.415,
+       3.269,
+       2.629
+      ],
+      "target": [
+       1.182,
+       1.239,
+       5.565
+      ],
+      "lens": 28
+     }
+    },
+    {
+     "key": "C",
+     "label": null,
+     "warnings": [
+      "R3 blob 53 %"
+     ],
+     "pose": {
+      "position": [
+       2.488,
+       1.8,
+       -0.631
+      ],
+      "target": [
+       1.182,
+       1.426,
+       5.565
+      ],
+      "lens": 24
+     }
+    }
+   ],
+   "rejected": [
+    "D: R2 hero 50 % visible; DEER 63 % of frame height (≤ 60)",
+    "F: R1 back hero 157°; R1 back DEER 155°; DEER 100 % of frame height (≤ 60)"
+   ]
+  }
+ }
+}
