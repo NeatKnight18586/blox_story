@@ -1,52 +1,20 @@
 {
  "night": [
   [
-   "night front",
-   30
+   "(a) wide 32 studs",
+   54
   ],
   [
-   "night threeQ",
-   90
-  ],
-  [
-   "night side",
-   150
-  ],
-  [
-   "night back",
-   210
-  ],
-  [
-   "eyes red",
+   "(b) headLower",
    252
   ],
   [
-   "eyes 0.5 s",
-   288
+   "(d) gold eyes, carrying Lulu",
+   420
   ],
   [
-   "eyes 1.0 s",
-   318
-  ],
-  [
-   "eyes 1.5 s",
-   348
-  ],
-  [
-   "eyes gold",
-   402
-  ],
-  [
-   "carry Lulu",
-   456
-  ],
-  [
-   "hero POV (kid eye height)",
-   708
-  ],
-  [
-   "eyes only (unlit)",
-   828
+   "(c) eyes only (dark)",
+   546
   ]
  ],
  "day": [
@@ -55,7 +23,7 @@
    30
   ],
   [
-   "day threeQ",
+   "day 3/4",
    90
   ],
   [
@@ -67,40 +35,44 @@
    210
   ],
   [
-   "scale lineup",
-   270
-  ],
-  [
    "stalkWalk 1",
-   384
+   324
   ],
   [
    "stalkWalk 2",
-   423
+   375
   ],
   [
    "stalkWalk 3",
-   462
+   426
   ],
   [
    "stalkWalk 4",
-   501
+   477
   ],
   [
-   "sil shown",
-   570
+   "sil front",
+   546
+  ],
+  [
+   "sil front hidden",
+   726
+  ],
+  [
+   "sil 3/4",
+   606
+  ],
+  [
+   "sil 3/4 hidden",
+   786
   ],
   [
    "sil side",
-   630
-  ],
-  [
-   "sil hidden",
-   690
+   666
   ],
   [
    "sil side hidden",
-   750
+   846
   ]
  ]
 }

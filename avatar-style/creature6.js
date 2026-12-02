@@ -1,12 +1,13 @@
 // avatar-style/creature6.js — builds a CREATURE6 body (engine/creature6.js) from cast data (opt-in: cast/*.json `bodyKind: "creature6"`).
 // Joint groups keep the R6 names (head, left/rightShoulder, left/rightHip) + creature joints (left/rightElbow, left/rightKnee, antlers);
-// every part is a child of its joint (it only ever rotates about that joint). Parts from data: {joint, mesh: box|cyl|cone|plane|card|ext,
+// every part is a child of its joint (it only ever rotates about that joint). Parts from data: {joint, mesh: box|cyl|cone|plane|card|ext|blk,
 // size, offset, rot°, material, seed} and seeded generators {gen: barkPlates | limb | fingers | facePlate | antler | mossStrands}.
 // Materials: kind 'hero3' = engine/hero3.js heroMaterial (bark: vertex-colour cracks + moss mask, wet in rain), 'drift' (bleached
 // driftwood, vertex-colour grain + dark sockets), 'card' (alpha moss strands), 'std'. Eyes: HDR glow + halo parented to the head joint,
 // coloured per frame by engine/creature6.js eyeState (red ↔ gold); `setUnlit(true)` = body black, eyes only.
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {heroMaterial} from '../engine/hero3.js';
 import {creatureLayout, SIDES} from '../engine/creature6.js';
 
@@ -217,6 +218,16 @@ function mossStrands(p) {
   return merge(list, ['position', 'normal', 'uv']);   // the strand texture needs its uv
 }
 
+// E2-A1d `mesh: 'blk'` (opt-in): a Roblox part block — box `size`, edges bevelled by `bevel` (0 = sharp), tapered along its own y
+// (`bot` / `top` = [x, z] scale at the −y / +y face; [0, 1] at one end = a wedge), sheared by `skew` [dx, dz] at the +y face; `offset`, `rot`°.
+// All blk parts of one joint + material are MERGED into one mesh (hundreds of blocks, a handful of draw calls).
+function blk(p) {
+  const [w, h, d] = p.size, bv = Math.min(p.bevel ?? 0, w * .45, h * .45, d * .45), g = bv > .005 ? new RoundedBoxGeometry(w, h, d, 1, bv) : new T.BoxGeometry(w, h, d);
+  const top = p.top ?? [1, 1], bot = p.bot ?? [1, 1], sk = p.skew ?? [0, 0], pos = g.attributes.position;
+  for (let i = 0; i < pos.count; i++) { const y = pos.getY(i), f = (y + h / 2) / h; pos.setXYZ(i, pos.getX(i) * (bot[0] + (top[0] - bot[0]) * f) + sk[0] * f, y, pos.getZ(i) * (bot[1] + (top[1] - bot[1]) * f) + sk[1] * f); }
+  g.computeVertexNormals(); return xf(g, p.offset ?? [0, 0, 0], p.rot ?? [0, 0, 0]);
+}
+
 // ---- the body -------------------------------------------------------------------------------------------------------------------
 export function buildCreature6(data, {name = data.name ?? 'creature', tex = {}, scale = data.scale ?? 1} = {}) {
   const L = creatureLayout(data), root = new T.Group(); root.name = name; root.scale.setScalar(scale);
@@ -228,10 +239,11 @@ export function buildCreature6(data, {name = data.name ?? 'creature', tex = {}, 
   for (const [k, m] of Object.entries(mats)) addRim(m, rim, data.materials[k].bone ?? 0);
   let tips = 0;
   const add = (joint, geo, mat, nm, cast = true) => { const m = new T.Mesh(geo, mat); m.name = `${name}:${nm}`; m.castShadow = cast; m.receiveShadow = true; m.userData.creature6 = true; pivots[joint].add(m); body.push(m); return m; };
-  let eyeAt = null, eyeRot = [0, 0, 0];
+  let eyeAt = null, eyeRot = [0, 0, 0]; const blks = {};
   data.parts.forEach((p, i) => {
     const M = data.materials[p.material], mat = mats[p.material], nm = `${p.gen ?? p.mesh}${i}`;
-    if (p.gen === 'barkPlates') add(p.joint, barkPlates(p, M), mat, nm);
+    if (p.mesh === 'blk') (blks[p.joint + '|' + p.material] ??= []).push(blk(p));
+    else if (p.gen === 'barkPlates') add(p.joint, barkPlates(p, M), mat, nm);
     else if (p.gen === 'limb') add(p.joint, limb(p, M), mat, nm);
     else if (p.gen === 'fingers') add(p.joint, fingers(p, M), mat, nm);
     else if (p.gen === 'facePlate') { const f = facePlate(p, M); add(p.joint, f.geo, mat, nm); eyeAt = f.eyes; eyeRot = f.rot; }
@@ -245,6 +257,8 @@ export function buildCreature6(data, {name = data.name ?? 'creature', tex = {}, 
       const m = add(p.joint, g, mat, nm, p.mesh !== 'card' && p.mesh !== 'plane'); m.position.set(...(p.offset ?? [0, 0, 0])); m.rotation.set(...(p.rot ?? [0, 0, 0]).map(v => v * D2R));
       if (M.kind === 'hero3') paint(g, () => col(M.color)); }
   });
+  for (const [k, list] of Object.entries(blks)) { const [joint, mk] = k.split('|'), M = data.materials[mk], g = merge(list, ['position', 'normal', 'uv']);
+    if (M.kind === 'hero3') paint(g, () => col(M.color)); add(joint, g, mats[mk], 'blk:' + k, !M.noShadow); }
   // eyes: HDR glow (the only saturated colour) + additive halo, parented to the head joint, deep in the sockets
   const E = data.eyes, eyes = [], eyeMats = [], halos = [], dot = dotTexture();
   (eyeAt ?? E.at.map(a => new T.Vector3(...a))).forEach((q, i) => {

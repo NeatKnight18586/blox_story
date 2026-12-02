@@ -198,3 +198,13 @@ Open: night body very dark (creature materials take practicals, no actor rim); b
 + v2:joints), arms past the knees, 10-point racks (span 11 = 1.8× shoulders) with moss + hanging lichen, vertical cracked bark, pinpoint red eyes, creature rim light.
 Guardrail rail f300 / acting3 f117 pixel-identical; R6 joints line identical. Sheet review/99nights/deer-sheet.png (+ v1 mask review/99nights/deer-v1-mask.png).
 Open: ribcage still reads egg-round from the front; side silhouette crops the rack tip; stalkWalk phases read subtle at sheet size.
+
+## E2-A1d — THE DEER, FINAL DESIGN (owner direction: gaunt forest giant, part language; Opus, branch claude/quirky-dijkstra-b4rc9w)
+Roblox part language (opt-in `mesh: 'blk'` bevelled / tapered / wedge blocks, merged per joint + material; the only engine edit, creature6 builder):
+near-black #17120E body (SmoothPlastic, matte 0.76), narrow wedge chest + 6 pale rib bars + sternum, 0.8 waist, scapula blades + spine knobs, arms to
+mid-shin with 4 bone-tipped claws, digitigrade legs on hooves, 5.5 two-segment neck, blocky bone skull (closed, no jaw opening, square sockets, red
+pinpoint eyes r 0.12, gold larger/softer), bark rack span 12 (9 + 10 points) with moss strands. Hunched 17.8 / upright 22.0; 14.7k tris; 140 parts.
+Data from scripts/v2/deer-cast.js (FK-solved headLower: eyes 3.21 high, feet fixed; carry forearm across the chest). Clips: hunchIdle (= idleBreath),
+stalkWalk, headLower, stopAtLight, carry, turnHead, stillWatch, rise; dropped sitLog / axeFumble and the arm-raising r6 clips. Rim toned down
+(flat block faces lit up orange). Sheet review/99nights/deer-sheet.png. Guardrail rail f300 1513908f / acting3 f117 a16b27ae pixel-identical.
+Open: stalkWalk still subtle; (b) skull reads more "box" than "deer" up close; the rack is thin edge-on from the side.
