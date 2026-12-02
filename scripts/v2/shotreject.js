@@ -47,7 +47,8 @@ export const judgeR4 = m => m.area >= REJECT.insertArea && m.lum >= REJECT.inser
 // all rules for one measured frame → {ok, fails: ['R1 …', …], m}
 export function rejects(x) { const fails = [], m = {};
   for (const b of x.backs ?? []) { m['R1:' + b.name] = +b.angle.toFixed(1); if (!judgeR1(b.angle, b)) fails.push(`R1 back ${b.name} ${b.angle.toFixed(0)}°`); }
-  for (const o of x.occl ?? []) { const v = visibleShare(o.alone, o.scene, x.w); m['R2:' + o.name] = +v.toFixed(3); if (o.alone.some(Boolean) && !judgeR2(v)) fails.push(`R2 ${o.name} ${(v * 100).toFixed(0)} % visible`); }
+  for (const o of x.occl ?? []) { const v = visibleShare(o.alone, o.scene, x.w); m['R2:' + o.name] = +v.toFixed(3); if (o.alone.some(Boolean) && !judgeR2(v)) fails.push(`R2 ${o.name} ${(v * 100).toFixed(0)} % visible`);
+    if (/^FACE:/.test(o.name) && !o.alone.some(Boolean)) fails.push(`R2 ${o.name} not visible (turned away)`); }   // a face subject seen from behind draws no face at all
   const B = x.blob ?? (x.luma && x.sky ? {luma: x.luma, sky: x.sky, w: x.w, h: x.h} : null);   // R3 on the full frame when given
   const warns = []; if (B) { const b = deadBlob(B.luma, B.sky, B.w, B.h); m.R3 = +b.toFixed(3); if (!judgeR3(b)) warns.push(`R3 blob ${(b * 100).toFixed(0)} %`); }
   if (x.insert) { const q = insertRead(x.insert, x.luma, x.w, x.h); Object.assign(m, {R4area: +q.area.toFixed(3), R4lum: +q.lum.toFixed(3), R4ring: +q.contrast.toFixed(3)}); if (!judgeR4(q)) fails.push(`R4 insert area ${(q.area * 100).toFixed(0)} % lum ${q.lum.toFixed(2)} ring Δ ${q.contrast.toFixed(2)}`); }

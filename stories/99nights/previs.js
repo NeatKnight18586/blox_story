@@ -4,7 +4,7 @@
 //   node scripts/v2/brief2spec.js --story 99nights && node stories/99nights/previs.js
 //   → episode.json (base + blocking), build/previs-<set>.json (one per set: look v3 lights only the first 4 fx3 entries), build/see.json (frame per row)
 import {readFileSync, writeFileSync, mkdirSync, existsSync} from 'node:fs';
-import {SETS, TENTS, TENT_FIRES, FX3, KID_SPOTS, CLIFF_Y, GLOW_FAR, GLOW_CAMP} from './world.js';
+import {SETS, TENTS, TENT_FIRES, FX3, KID_SPOTS, CLIFF_Y, GLOW_FAR, GLOW_CAMP, arcSlots, CAVE_ARC, EDGE_PATH} from './world.js';
 import {lensFov} from '../../engine/cine.js';
 
 const D = 'stories/99nights', F = 60, D2R = Math.PI / 180, r3 = v => +v.toFixed(3);
@@ -87,7 +87,7 @@ nightAt(10, 10); { const f = TENT_FIRES[0], m = P(f[0] - 1.6, f[2] + 2.0); fx3Ou
 // 12 dawn: Mia's tent empty, a neat line of large hoofprints leading away
 shot(12, look([0.4, 3.0, 7.2], [6.2, 0.4, 27], 30), {variant: 'camp-dawn', size: 'wide', key: true});
 // 13 night 30: Kevin asleep on the log pile, axe on his lap
-nightAt(13, 30); ap('kevin', PC.kevin, 13, 14, P(-11.5, 6, 1.3), 90, {keys: [[S0(13), 'sit']], faces: [[S0(13), 'sleepy']], until: S0(14) + 2.2});
+nightAt(13, 30); ap('kevin', PC.kevin, 13, 14, P(-11.5, 6, 1.3), 90, {keys: [[S0(13), 'sit']], faces: [[S0(13), 'sleepy']], until: S0(14) + 1.9});   // gone before row 14's candidate frames
 shot(13, look([-6.0, 3.6, 10.5], [-11.2, 2.6, 6], 34), {board: true, size: 'medium', la: ['kevin']});
 // 14 "five more minutes": Kevin mumbling, then (a second later) his empty spot, the axe left behind
 shot(14, look([-4.2, 5.6, 10.8], [-11.2, 3.6, 6], 34), {size: 'medium', part2: {at: 2.2, cam: look([-5.0, 3.6, 8.6], [-9.6, 1.4, 4.6], 30)}, la: ['kevin']});
@@ -180,9 +180,14 @@ const halfCircle = ({c, open, names, front = [], r = null}) => { const back = op
   front.forEach((nm, k) => { const off = front.length === 1 ? 50 : -50 + 100 * k / (front.length - 1), a = (open + off) * D2R, d = Math.max(rr * .55, front.length > 1 ? 1.85 / Math.sin(100 / (front.length - 1) / 2 * D2R) : 0),   /* ±50°: the fire stays visible between the downstage subjects */ pos = P(c[0] + Math.sin(a) * d, c[2] + Math.cos(a) * d);
     out[nm] = {pos, yaw: r3(open + off * .4)}; });   // downstage: facing the open side, turned a little back toward the group
   return out; };
+// a split part keeps only its own timed keys (keys / faces / clips / eyes), and re-states the key in force at its first row (no stale key from a sibling part)
+const trimPart = (orig, part) => { const t0 = S0(part.n0), t1 = part.n1 === ROWS.length ? END : R(part.n1).end, out = {...part};
+  for (const f of ['keys', 'faces', 'clips', 'eyes']) { const L = orig[f]; if (!L) continue; const inW = L.filter(k => k[0] >= t0 - 1e-6 && k[0] < t1), prev = L.filter(k => k[0] < t0 - 1e-6).at(-1);
+    out[f] = [...(prev && !inW.some(k => Math.abs(k[0] - t0) < 1e-6) ? [[t0, ...prev.slice(1)]] : []), ...inW]; }
+  return out; };
 const reblock = (n0, n1, lay) => { for (const [nm, L] of Object.entries(lay)) { const c = CH[nm]; if (!c) continue; const apps = [];
     for (const a of c.apps) { if (a.n1 < n0 || a.n0 > n1 || a.travel) { apps.push(a); continue; }
-      if (a.n0 < n0) apps.push({...a, n1: n0 - 1}); apps.push({...a, n0: Math.max(a.n0, n0), n1: Math.min(a.n1, n1), pos: L.pos, yaw: L.yaw, until: a.n1 <= n1 ? a.until : undefined}); if (a.n1 > n1) apps.push({...a, n0: n1 + 1}); }
+      if (a.n0 < n0) apps.push(trimPart(a, {...a, n1: n0 - 1})); apps.push(trimPart(a, {...a, n0: Math.max(a.n0, n0), n1: Math.min(a.n1, n1), pos: L.pos, yaw: L.yaw, until: a.n1 <= n1 ? a.until : undefined})); if (a.n1 > n1) apps.push(trimPart(a, {...a, n0: n1 + 1})); }
     c.apps = apps; } };
 { const camp = {c: [CX, 0, CZ], open: 90}, ring = [...EX.map((_, i) => 'e' + i)];
   reblock(1, 2, halfCircle({...camp, names: [...ring, 'hero', 'lulu'], front: ['hero', 'lulu']}));
@@ -198,6 +203,30 @@ const reblock = (n0, n1, lay) => { for (const [nm, L] of Object.entries(lay)) { 
   reblock(35, 36, halfCircle({...cave, names: ['hero', 'e0', 'e1', 'e2'], front: ['hero']}));
   for (const a of CH.DEER.apps) if (a.n0 === 31 && a.n1 === 31) a.pos = P(VX + 3, VZ - 15);   // row 31: the Deer sits BEHIND the half-circle
 }
+// ---- DIRECTOR RE-BLOCK (2026-12-02, after the full-size review): rows 9, 13–14, 15, 28–31, 35, 38 ----
+const setApp = (nm, n0, n1, o) => { const c = CH[nm]; if (!c) return; reblock(n0, n1, {[nm]: {pos: o.pos, yaw: o.yaw}}); for (const a of c.apps) if (a.n0 >= n0 && a.n1 <= n1) { if (o.keys) a.keys = o.keys; if (o.faces) a.faces = o.faces; if (o.clips) a.clips = o.clips; if (o.until !== undefined) a.until = o.until; } };
+// 9 Lulu SITTING on her sleeping bag (tent 1), hugging her knees, face front (toward the fire), the owl on its branch behind her
+{ const t1 = TENTS[1], bag = [t1.x + Math.sin(t1.yaw * D2R) * 3.4, 0, t1.z + Math.cos(t1.yaw * D2R) * 3.4]; setApp('lulu', 9, 9, {pos: P(bag[0], bag[2]), yaw: yawTo(bag, [0, 0, 0]), keys: [[S0(9), 'sit']], faces: [[S0(9), 'terrified']]}); }
+// 13 Kevin sitting BESIDE the log pile (the pile behind him), the axe across his lap (he sits on the axe's spot), eyes closed, face front (toward the fire)
+{ const ax = [-8.6, 0, 3.2]; setApp('kevin', 13, 14, {pos: P(ax[0], ax[2]), yaw: yawTo(ax, [0, 0, 0]), keys: [[S0(13), 'sit']], faces: [[S0(13), 'sleepy']], until: S0(14) + 1.9}); }   // gone before row 14's candidate frames
+// 28–31 cave: the kids SIT on the 9 log seats of the open half-circle (world.js CAVE_ARC, open toward the mouth), Mia downstage; 29: Lulu among them,
+// sticks raised (cheer), smiling; 31: the Deer kneels BEHIND the half-circle (between the kids and the fire, offset so the flames never cover it)
+{ const sl = arcSlots(CAVE_ARC.c, CAVE_ARC.open, CAVE_ARC.r, CAVE_ARC.n), seat = (q, nm) => ({pos: P(q.x, q.z), yaw: yawTo([q.x, 0, q.z], [CAVE_ARC.c[0], 0, CAVE_ARC.c[2] + 14])});
+  const kids = ['e0', 'e1', 'e2', 'kevin', 'hero', 'e3', 'e4', 'e5'], front = P(CAVE_ARC.c[0] + 1.5, CAVE_ARC.c[2] + 5.2);
+  kids.forEach((nm, k) => setApp(nm, 28, 28, {...seat(sl[k < 4 ? k : k + 1], nm), keys: [[S0(28), 'sit']], faces: [[S0(28), 'smile']]}));
+  setApp('mia', 28, 29, {pos: front, yaw: 0, keys: [[S0(28), 'sit']], faces: [[S0(28), 'smile']]});
+  [...kids.slice(0, 4), 'lulu', ...kids.slice(4)].forEach((nm, k) => setApp(nm, 29, 29, {...seat(sl[k], nm), keys: [[S0(29), nm === 'lulu' ? 'sit' : 'cheer']], faces: [[S0(29), nm === 'lulu' ? 'smile' : 'grin']]}));
+  [...kids.slice(0, 4), 'lulu', ...kids.slice(4)].forEach((nm, k) => setApp(nm, 30, 31, {...seat(sl[k], nm), keys: [[S0(30), 'sit']], faces: [[S0(30), 'smile']]}));
+  setApp('mia', 30, 31, {pos: front, yaw: 0, keys: [[S0(30), 'sit']], faces: [[S0(30), 'smile']]});
+  for (const a of CH.DEER.apps) if (a.n0 === 31 && a.n1 === 31) { a.pos = P(VX + 9, VZ + 2.5); a.yaw = yawTo(a.pos, [CAVE_ARC.c[0], 0, CAVE_ARC.c[2] + 12]); a.clips = [[S0(31), 'kneel']]; } }
+// 42 close two-shot (director): the kneeling Deer leans ~6 studs forward, so for row 42 it kneels 5.5 studs further back (behind the hero from the fire side)
+{ const sp = P(CX + 3.4, CZ + 5.0), dp = P(sp[0] + .6, sp[2] + 3.4), o = [dp[0] / Math.hypot(dp[0], dp[2]), dp[2] / Math.hypot(dp[0], dp[2])], p2 = P(dp[0] + o[0] * 5.5, dp[2] + o[1] * 5.5); setApp('DEER', 42, 42, {pos: p2, yaw: yawTo(p2, [0, 0, 0])}); }
+// 35 a LINE of 4 kids passing logs to the fire, in PROFILE (they face the fire, −z; the camera sits on the +x side), the hero leading nearest the fire
+['hero', 'e0', 'e1', 'e2'].forEach((nm, i) => setApp(nm, 35, 36, {pos: P(VX - 1.5, VZ + 7.5 + i * 3.8), yaw: 180, keys: [[S0(35), 'carryLog']], faces: [[S0(35), 'determined']]}));
+// 38 dawn: the kids walk out of the trees on the clear path (world.js EDGE_PATH) toward the camera, faces front
+{ const [[ax, az], [bx, bz]] = EDGE_PATH, L = Math.hypot(bx - ax, bz - az), d = [(bx - ax) / L, (bz - az) / L], yw = r3(Math.atan2(d[0], d[1]) / D2R);
+  ['hero', 'e0', 'e1', 'e2', 'e3', 'e4'].forEach((nm, i) => { const row = Math.floor(i / 2), side = i % 2 ? 1.9 : -1.9, p = [ax + d[0] * (6 + row * 3.2) + d[1] * side, az + d[1] * (6 + row * 3.2) - d[0] * side];
+    const c = CH[nm]; if (!c) return; for (const a of c.apps) if (a.n0 === 38 && a.n1 === 38) { a.pos = P(p[0], p[1]); a.yaw = yw; a.travel = {dir: d, speed: 1.4}; } }); }
 // ---- assemble ----
 // shots → timeline (board rows start with a 0.45 s insert of the tally board; every spec carries ALL shots, one per row)
 const frameOf = t => Math.round(t * F); let f = 0; const sh = [], see = [], tgtOf = c => c.target, dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);

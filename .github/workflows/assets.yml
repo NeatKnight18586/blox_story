@@ -169,18 +169,18 @@ jobs:
           node stories/99nights/previs.js
           cmp stories/99nights/episode.json /tmp/episode.json || { echo "::warning::previs regeneration differs from the committed episode.json; the committed one is kept"; cp /tmp/episode.json stories/99nights/episode.json; }
           node stories/99nights/picker.js
-          t0=$(date +%s); node scripts/v2/shotpick.js --rows stories/99nights/build/pick-rows.json | tee shotpick.log | tail -3; t1=$(date +%s)
+          line='${{ steps.req.outputs.line }}'; only=$(echo "$line" | sed -n 's/.*rows=\([0-9,]*\).*/\1/p'); tag=$(echo "$line" | sed -n 's/.*tag=\([a-z0-9]*\).*/\1/p')
+          t0=$(date +%s); node scripts/v2/shotpick.js --rows stories/99nights/build/pick-rows.json ${only:+--only $only} ${tag:+--tag $tag} | tee shotpick.log | tail -3; t1=$(date +%s)
           grep -m1 "99nights CC0" shotpick.log || echo "no CC0 line"
-          python3 scripts/v2/picksheet.py --rows stories/99nights/build/pick-rows.json
+          python3 scripts/v2/picksheet.py --rows stories/99nights/build/pick-rows.json ${only:+--only $only} ${tag:+--tag $tag}
           python3 - "$((t1 - t0))" "${{ github.run_id }}" <<'PY'
           import json, sys, re
           log = open('shotpick.log').read(); cc0 = re.search(r'99nights CC0 (\{.*\})', log)
-          json.dump({'pickerSeconds': int(sys.argv[1]), 'run': sys.argv[2], 'cc0': json.loads(cc0.group(1)) if cc0 else None}, open('review/99nights/farm-run.json', 'w'), indent=1)
+          json.dump({'pickerSeconds': int(sys.argv[1]), 'run': sys.argv[2], 'cc0': json.loads(cc0.group(1)) if cc0 else None, 'request': open('assets/realism.request').readline().strip()}, open('review/99nights/farm-run.json', 'w'), indent=1)
           PY
           cat review/99nights/farm-run.json
           git config user.name "blox-farm"; git config user.email "actions@users.noreply.github.com"
-          git add review/99nights/picks-*.png review/99nights/candidates.json review/99nights/farm-run.json
-          git rm -q --cached --ignore-unmatch review/99nights/picks-only.png review/99nights/picks.json review/99nights/framecheck-picks.json
+          git add review/99nights/picks*.png review/99nights/candidates*.json review/99nights/farm-run.json
           git diff --cached --quiet || { git commit -m "99nights SHOT PICKER: farm candidates with CC0 textures (run ${{ github.run_id }})"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: Realism spike (farm numbers + sheet)
         if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'shotpick99')) || inputs.measure

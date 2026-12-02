@@ -1,0 +1,1199 @@
+{
+ "note": "DIRECTOR-LOCKED picks (2026-12-02, after the full-size review of picks-1..6): row \u2192 candidate key from review/99nights/candidates.json (farm run 46930247500, CC0); `flight` = the fixed stops (row 1: the K1 crane start \u2192 via \u2192 end). Rows 9, 11, 13, 14, 15, 22, 26, 28, 29, 31, 35, 37, 38, 40, 42 are re-blocked (picks-redo).",
+ "locked": {
+  "1": {
+   "pick": "K1",
+   "label": "crane E",
+   "warnings": [
+    "R3 blob 26 %"
+   ],
+   "t": 3.1,
+   "place": "camp",
+   "pose": {
+    "position": [
+     12,
+     4.2,
+     0.6
+    ],
+    "target": [
+     -2.5,
+     2.6,
+     0
+    ],
+    "lens": 24,
+    "label": "crane E",
+    "crane": 1
+   },
+   "crane": {
+    "label": "crane E",
+    "from": {
+     "position": [
+      58,
+      44,
+      22
+     ],
+     "target": [
+      0,
+      3,
+      0
+     ],
+     "lens": 24
+    },
+    "via": {
+     "position": [
+      30,
+      24,
+      9
+     ],
+     "target": [
+      -1,
+      2.5,
+      0
+     ],
+     "lens": 24
+    },
+    "to": {
+     "position": [
+      12,
+      4.2,
+      0.6
+     ],
+     "target": [
+      -2.5,
+      2.6,
+      0
+     ],
+     "lens": 24
+    }
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 0.15,
+     "pose": {
+      "position": [
+       58,
+       44,
+       22
+      ],
+      "target": [
+       0,
+       3,
+       0
+      ],
+      "lens": 24
+     }
+    },
+    {
+     "type": "fixed",
+     "at": 1.625,
+     "pose": {
+      "position": [
+       30,
+       24,
+       9
+      ],
+      "target": [
+       -1,
+       2.5,
+       0
+      ],
+      "lens": 24
+     }
+    },
+    {
+     "type": "fixed",
+     "at": 3.1,
+     "pose": {
+      "position": [
+       12,
+       4.2,
+       0.6
+      ],
+      "target": [
+       -2.5,
+       2.6,
+       0
+      ],
+      "lens": 24
+     }
+    }
+   ]
+  },
+  "2": {
+   "pick": "F",
+   "label": null,
+   "warnings": [
+    "R3 blob 24 %",
+    "lum 0.16"
+   ],
+   "t": 5.667,
+   "place": "camp",
+   "pose": {
+    "position": [
+     21.042,
+     4.5,
+     -4.906
+    ],
+    "target": [
+     -2.169,
+     6,
+     0.028
+    ],
+    "lens": 26
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 5.667,
+     "pose": {
+      "position": [
+       21.042,
+       4.5,
+       -4.906
+      ],
+      "target": [
+       -2.169,
+       6,
+       0.028
+      ],
+      "lens": 26
+     }
+    }
+   ]
+  },
+  "3": {
+   "pick": "D",
+   "label": null,
+   "warnings": [
+    "R3 blob 32 %",
+    "lum 0.35"
+   ],
+   "t": 7.667,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -4.954,
+     3.2,
+     6.929
+    ],
+    "target": [
+     2.929,
+     2.2,
+     12.918
+    ],
+    "lens": 30
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 7.667,
+     "pose": {
+      "position": [
+       -4.954,
+       3.2,
+       6.929
+      ],
+      "target": [
+       2.929,
+       2.2,
+       12.918
+      ],
+      "lens": 30
+     }
+    }
+   ]
+  },
+  "4": {
+   "pick": "F",
+   "label": null,
+   "warnings": [
+    "R3 blob 26 %",
+    "lum 0.30"
+   ],
+   "t": 10.133,
+   "place": "tree",
+   "pose": {
+    "position": [
+     166.782,
+     3.4,
+     1.577
+    ],
+    "target": [
+     174.2,
+     3.5,
+     0
+    ],
+    "lens": 26
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 10.133,
+     "pose": {
+      "position": [
+       166.782,
+       3.4,
+       1.577
+      ],
+      "target": [
+       174.2,
+       3.5,
+       0
+      ],
+      "lens": 26
+     }
+    }
+   ]
+  },
+  "5": {
+   "pick": "B",
+   "label": null,
+   "warnings": [
+    "R3 blob 37 %"
+   ],
+   "t": 12.1,
+   "place": "camp",
+   "pose": {
+    "position": [
+     11.121,
+     3.267,
+     -4.174
+    ],
+    "target": [
+     4.395,
+     1.204,
+     0.029
+    ],
+    "lens": 28
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 12.1,
+     "pose": {
+      "position": [
+       11.121,
+       3.267,
+       -4.174
+      ],
+      "target": [
+       4.395,
+       1.204,
+       0.029
+      ],
+      "lens": 28
+     }
+    }
+   ]
+  },
+  "6": {
+   "pick": "B",
+   "label": null,
+   "warnings": [
+    "R3 blob 43 %"
+   ],
+   "t": 14.267,
+   "place": "camp",
+   "pose": {
+    "position": [
+     7.008,
+     2.871,
+     -8.776
+    ],
+    "target": [
+     2.717,
+     1.058,
+     -3.283
+    ],
+    "lens": 28
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 14.267,
+     "pose": {
+      "position": [
+       7.008,
+       2.871,
+       -8.776
+      ],
+      "target": [
+       2.717,
+       1.058,
+       -3.283
+      ],
+      "lens": 28
+     }
+    }
+   ]
+  },
+  "7": {
+   "pick": "C",
+   "label": null,
+   "warnings": [
+    "R3 blob 15 %"
+   ],
+   "t": 15.267,
+   "place": "camp",
+   "pose": {
+    "position": [
+     8.167,
+     1.8,
+     -1.627
+    ],
+    "target": [
+     1.765,
+     1.393,
+     -2.074
+    ],
+    "lens": 24
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 15.267,
+     "pose": {
+      "position": [
+       8.167,
+       1.8,
+       -1.627
+      ],
+      "target": [
+       1.765,
+       1.393,
+       -2.074
+      ],
+      "lens": 24
+     }
+    }
+   ]
+  },
+  "8": {
+   "pick": "F",
+   "label": null,
+   "warnings": [],
+   "t": 17.017,
+   "place": "camp",
+   "pose": {
+    "position": [
+     5.117,
+     3.4,
+     -4.629
+    ],
+    "target": [
+     -1.576,
+     2.626,
+     -1.064
+    ],
+    "lens": 26
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 17.017,
+     "pose": {
+      "position": [
+       5.117,
+       3.4,
+       -4.629
+      ],
+      "target": [
+       -1.576,
+       2.626,
+       -1.064
+      ],
+      "lens": 26
+     }
+    }
+   ]
+  },
+  "10": {
+   "pick": "B",
+   "label": null,
+   "warnings": [
+    "R3 blob 35 %",
+    "lum 0.10"
+   ],
+   "t": 23.667,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -0.202,
+     0.864,
+     7.049
+    ],
+    "target": [
+     2.13,
+     0.003,
+     9.4
+    ],
+    "lens": 28
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 23.667,
+     "pose": {
+      "position": [
+       -0.202,
+       0.864,
+       7.049
+      ],
+      "target": [
+       2.13,
+       0.003,
+       9.4
+      ],
+      "lens": 28
+     }
+    }
+   ]
+  },
+  "12": {
+   "pick": "C",
+   "label": null,
+   "warnings": [],
+   "t": 27.467,
+   "place": "camp",
+   "pose": {
+    "position": [
+     4.543,
+     1.8,
+     26.422
+    ],
+    "target": [
+     5.709,
+     0,
+     24.445
+    ],
+    "lens": 24
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 27.467,
+     "pose": {
+      "position": [
+       4.543,
+       1.8,
+       26.422
+      ],
+      "target": [
+       5.709,
+       0,
+       24.445
+      ],
+      "lens": 24
+     }
+    }
+   ]
+  },
+  "16": {
+   "pick": "C",
+   "label": null,
+   "warnings": [
+    "R3 blob 18 %"
+   ],
+   "t": 38.183,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -1.926,
+     1.8,
+     4.736
+    ],
+    "target": [
+     4.234,
+     1.392,
+     2.97
+    ],
+    "lens": 24
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 38.183,
+     "pose": {
+      "position": [
+       -1.926,
+       1.8,
+       4.736
+      ],
+      "target": [
+       4.234,
+       1.392,
+       2.97
+      ],
+      "lens": 24
+     }
+    }
+   ]
+  },
+  "17": {
+   "pick": "B",
+   "label": null,
+   "warnings": [
+    "R3 blob 23 %",
+    "lum 0.28"
+   ],
+   "t": 40.983,
+   "place": "cliff",
+   "pose": {
+    "position": [
+     346.964,
+     28.5,
+     1.539
+    ],
+    "target": [
+     395,
+     2,
+     330
+    ],
+    "lens": 35
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 40.983,
+     "pose": {
+      "position": [
+       346.964,
+       28.5,
+       1.539
+      ],
+      "target": [
+       395,
+       2,
+       330
+      ],
+      "lens": 35
+     }
+    }
+   ]
+  },
+  "18": {
+   "pick": "C",
+   "label": null,
+   "warnings": [
+    "R3 blob 29 %"
+   ],
+   "t": 42.667,
+   "place": "camp",
+   "pose": {
+    "position": [
+     8.167,
+     1.8,
+     -1.646
+    ],
+    "target": [
+     1.749,
+     1.396,
+     -2.094
+    ],
+    "lens": 24
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 42.667,
+     "pose": {
+      "position": [
+       8.167,
+       1.8,
+       -1.646
+      ],
+      "target": [
+       1.749,
+       1.396,
+       -2.094
+      ],
+      "lens": 24
+     }
+    }
+   ]
+  },
+  "19": {
+   "pick": "B",
+   "label": null,
+   "warnings": [
+    "R3 blob 26 %",
+    "lum 0.22"
+   ],
+   "t": 44.733,
+   "place": "wave",
+   "pose": {
+    "position": [
+     343,
+     33.5,
+     -6
+    ],
+    "target": [
+     340,
+     1.5,
+     110
+    ],
+    "lens": 35
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 44.733,
+     "pose": {
+      "position": [
+       343,
+       33.5,
+       -6
+      ],
+      "target": [
+       340,
+       1.5,
+       110
+      ],
+      "lens": 35
+     }
+    }
+   ]
+  },
+  "20": {
+   "pick": "F",
+   "label": null,
+   "warnings": [],
+   "t": 45.25,
+   "place": "camp",
+   "pose": {
+    "position": [
+     5.347,
+     3.4,
+     -4.649
+    ],
+    "target": [
+     -1.346,
+     2.632,
+     -1.084
+    ],
+    "lens": 26
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 45.25,
+     "pose": {
+      "position": [
+       5.347,
+       3.4,
+       -4.649
+      ],
+      "target": [
+       -1.346,
+       2.632,
+       -1.084
+      ],
+      "lens": 26
+     }
+    }
+   ]
+  },
+  "21": {
+   "pick": "B",
+   "label": "eyes (tilt end)",
+   "warnings": [
+    "R3 blob 24 %",
+    "lum 0.05"
+   ],
+   "t": 47.767,
+   "place": "camp",
+   "pose": {
+    "position": [
+     16.473,
+     4,
+     -4.78
+    ],
+    "target": [
+     -2.845,
+     13.606,
+     0.397
+    ],
+    "lens": 50,
+    "label": "eyes (tilt end)",
+    "look": "v3RobloxReveal"
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 47.767,
+     "pose": {
+      "position": [
+       16.473,
+       4,
+       -4.78
+      ],
+      "target": [
+       -2.845,
+       13.606,
+       0.397
+      ],
+      "lens": 50,
+      "label": "eyes (tilt end)",
+      "look": "v3RobloxReveal"
+     }
+    }
+   ]
+  },
+  "23": {
+   "pick": "B",
+   "label": null,
+   "warnings": [
+    "lum 0.11"
+   ],
+   "t": 51.167,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -24.06,
+     7.377,
+     6.79
+    ],
+    "target": [
+     -13.646,
+     9.733,
+     0.283
+    ],
+    "lens": 32
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 51.167,
+     "pose": {
+      "position": [
+       -24.06,
+       7.377,
+       6.79
+      ],
+      "target": [
+       -13.646,
+       9.733,
+       0.283
+      ],
+      "lens": 32
+     }
+    }
+   ]
+  },
+  "24": {
+   "pick": "A",
+   "label": null,
+   "warnings": [
+    "R3 blob 63 %"
+   ],
+   "t": 52.133,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -10.375,
+     14.25,
+     6.268
+    ],
+    "target": [
+     3.423,
+     2,
+     0
+    ],
+    "lens": 22
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 52.133,
+     "pose": {
+      "position": [
+       -10.375,
+       14.25,
+       6.268
+      ],
+      "target": [
+       3.423,
+       2,
+       0
+      ],
+      "lens": 22
+     }
+    }
+   ]
+  },
+  "25": {
+   "pick": "D",
+   "label": null,
+   "warnings": [
+    "lum 0.40"
+   ],
+   "t": 53.5,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -8.457,
+     5.071,
+     3.4
+    ],
+    "target": [
+     -23.257,
+     4.621,
+     2
+    ],
+    "lens": 30
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 53.5,
+     "pose": {
+      "position": [
+       -8.457,
+       5.071,
+       3.4
+      ],
+      "target": [
+       -23.257,
+       4.621,
+       2
+      ],
+      "lens": 30
+     }
+    }
+   ]
+  },
+  "27": {
+   "pick": "A",
+   "label": null,
+   "warnings": [
+    "R3 blob 37 %",
+    "lum 0.39"
+   ],
+   "t": 58.217,
+   "place": "cave",
+   "pose": {
+    "position": [
+     -257,
+     7.5,
+     15
+    ],
+    "target": [
+     -260,
+     5.5,
+     -6
+    ],
+    "lens": 20
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 58.217,
+     "pose": {
+      "position": [
+       -257,
+       7.5,
+       15
+      ],
+      "target": [
+       -260,
+       5.5,
+       -6
+      ],
+      "lens": 20
+     }
+    }
+   ]
+  },
+  "30": {
+   "pick": "B",
+   "label": null,
+   "warnings": [
+    "R3 blob 46 %"
+   ],
+   "t": 64.5,
+   "place": "cave",
+   "pose": {
+    "position": [
+     -250.089,
+     2.882,
+     8
+    ],
+    "target": [
+     -255.604,
+     1.062,
+     3.692
+    ],
+    "lens": 28
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 64.5,
+     "pose": {
+      "position": [
+       -250.089,
+       2.882,
+       8
+      ],
+      "target": [
+       -255.604,
+       1.062,
+       3.692
+      ],
+      "lens": 28
+     }
+    }
+   ]
+  },
+  "32": {
+   "pick": "B",
+   "label": null,
+   "warnings": [
+    "R3 blob 22 %",
+    "lum 0.13"
+   ],
+   "t": 67.1,
+   "place": "forest",
+   "pose": {
+    "position": [
+     17.887,
+     4.017,
+     22.358
+    ],
+    "target": [
+     -12.283,
+     10.391,
+     12.556
+    ],
+    "lens": 32
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 67.1,
+     "pose": {
+      "position": [
+       17.887,
+       4.017,
+       22.358
+      ],
+      "target": [
+       -12.283,
+       10.391,
+       12.556
+      ],
+      "lens": 32
+     }
+    }
+   ]
+  },
+  "33": {
+   "pick": "C",
+   "label": null,
+   "warnings": [
+    "R3 blob 16 %",
+    "lum 0.38"
+   ],
+   "t": 71.667,
+   "place": "cave",
+   "pose": {
+    "position": [
+     -265.312,
+     0.7,
+     15.71
+    ],
+    "target": [
+     -257.213,
+     10.905,
+     -2.482
+    ],
+    "lens": 24
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 71.667,
+     "pose": {
+      "position": [
+       -265.312,
+       0.7,
+       15.71
+      ],
+      "target": [
+       -257.213,
+       10.905,
+       -2.482
+      ],
+      "lens": 24
+     }
+    }
+   ]
+  },
+  "34": {
+   "pick": "B",
+   "label": null,
+   "warnings": [
+    "R3 blob 49 %",
+    "lum 0.16"
+   ],
+   "t": 73.067,
+   "place": "cave",
+   "pose": {
+    "position": [
+     -250.991,
+     6.164,
+     14.417
+    ],
+    "target": [
+     -260,
+     1.742,
+     0
+    ],
+    "lens": 28
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 73.067,
+     "pose": {
+      "position": [
+       -250.991,
+       6.164,
+       14.417
+      ],
+      "target": [
+       -260,
+       1.742,
+       0
+      ],
+      "lens": 28
+     }
+    }
+   ]
+  },
+  "36": {
+   "pick": "B",
+   "label": null,
+   "warnings": [
+    "R3 blob 55 %"
+   ],
+   "t": 78.3,
+   "place": "cave",
+   "pose": {
+    "position": [
+     -250.991,
+     6.164,
+     14.417
+    ],
+    "target": [
+     -260,
+     1.742,
+     0
+    ],
+    "lens": 28
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 78.3,
+     "pose": {
+      "position": [
+       -250.991,
+       6.164,
+       14.417
+      ],
+      "target": [
+       -260,
+       1.742,
+       0
+      ],
+      "lens": 28
+     }
+    }
+   ]
+  },
+  "39": {
+   "pick": "C",
+   "label": null,
+   "warnings": [
+    "lum 0.14"
+   ],
+   "t": 84.45,
+   "place": "camp",
+   "pose": {
+    "position": [
+     10.212,
+     0.7,
+     7.931
+    ],
+    "target": [
+     -7.72,
+     10.848,
+     -0.053
+    ],
+    "lens": 24
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 84.45,
+     "pose": {
+      "position": [
+       10.212,
+       0.7,
+       7.931
+      ],
+      "target": [
+       -7.72,
+       10.848,
+       -0.053
+      ],
+      "lens": 24
+     }
+    }
+   ]
+  },
+  "41": {
+   "pick": "F",
+   "label": null,
+   "warnings": [
+    "R3 blob 26 %"
+   ],
+   "t": 87.933,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -8.773,
+     4.5,
+     -13.102
+    ],
+    "target": [
+     3.512,
+     6,
+     5.126
+    ],
+    "lens": 26
+   },
+   "flight": [
+    {
+     "type": "fixed",
+     "at": 87.933,
+     "pose": {
+      "position": [
+       -8.773,
+       4.5,
+       -13.102
+      ],
+      "target": [
+       3.512,
+       6,
+       5.126
+      ],
+      "lens": 26
+     }
+    }
+   ]
+  }
+ }
+}

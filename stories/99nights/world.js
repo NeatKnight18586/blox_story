@@ -24,7 +24,14 @@ const smooth = u => (u = Math.min(1, Math.max(0, u)), u * u * (3 - 2 * u));
 // ---- data (pure; used by the world and by the fixtures) ----------------------------------------------------------------------------------------------
 // 9 tents on a loose ring round the camp fire (angle°, radius, colourway, yaw offset); tents face the fire. Tent 2 (index) has the wind-blown flap.
 export const TENTS = Array.from({length: 9}, (_, i) => { const a = (i * 40 + 12 + (hash(i, 3) - .5) * 14) * D2R, r = TENT_R + (hash(i, 5) - .5) * 4;
-  return {i, x: +(Math.sin(a) * r).toFixed(2), z: +(Math.cos(a) * r).toFixed(2), yaw: +(Math.atan2(Math.cos(a), -Math.sin(a)) / D2R + (hash(i, 7) - .5) * 14).toFixed(1), colour: ['sage', 'rust', 'sand'][i % 3], windy: i === 2}; });
+  return {i, x: +(Math.sin(a) * r).toFixed(2), z: +(Math.cos(a) * r).toFixed(2), yaw: +(Math.atan2(Math.cos(a), -Math.sin(a)) / D2R + (hash(i, 7) - .5) * 14).toFixed(1), colour: ['sage', 'rust', 'sand'][i % 3], windy: [1, 2, 3].includes(i)} });   // row 15 (director): tents 1–3 (side by side) all have open, moving flaps
+// E11 cave half-circle (director, rows 28–31): 9 log seats on an open arc between the bonfire and the mouth, the open side toward the mouth (+z);
+// previs.js seats the kids on these slots (arc ±95°, centre-to-centre ≥ 3.6 studs)
+export const arcSlots = (c, open, r, n) => Array.from({length: n}, (_, k) => { const a = (open + 180 - 95 + (n > 1 ? 190 * k / (n - 1) : 95)) * D2R; return {x: +(c[0] + Math.sin(a) * r).toFixed(3), z: +(c[2] + Math.cos(a) * r).toFixed(3), a: a / D2R}; });
+export const CAVE_ARC = {c: [-260, 0, 13.5], open: 0, r: 8.5, n: 9};
+// row 38 (director): the kids walk out of the trees on a CLEAR path toward the camp (no trees within 3.5 studs of it)
+export const EDGE_PATH = [[-23, 54], [-14, 24]];
+const nearPath = (x, z, w = 3.5) => { const [[ax, az], [bx, bz]] = EDGE_PATH, dx = bx - ax, dz = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz))); return Math.hypot(x - ax - dx * t, z - az - dz * t) < w; };
 export const TENT_FIRES = [0, 2, 4, 6].map(k => { const t = TENTS[k], a = Math.atan2(t.x, t.z), r = Math.hypot(t.x, t.z) - 4.6; return [+(Math.sin(a) * r).toFixed(2), .04, +(Math.cos(a) * r).toFixed(2)]; });
 export const FX3 = {
   camp: [{kind: 'campfire', id: 'campfire', at: [0, .04, 0], seed: 3, logs: true}, ...TENT_FIRES.map((at, i) => ({kind: 'campfire', id: 'tentfire' + i, at, scale: .45, seed: 11 + i}))],
@@ -87,7 +94,7 @@ export function build(scene, {P, B, A, M, PR, TR, BI, V, W, look, spec}) {
   const forestVeg = (area, focus, avoid, seed, o = {}) => { const biome = BI.biome('nightfield'); const veg = {...biome.vegetation, trees: ['conifer'], treeDensity: o.density ?? .55, bushes: o.bushes ?? .5, grass: o.grass ?? 1.6, flowers: 0, rocks: o.rocks ?? .35, grassColor: '#2c3a22'};
     const v = V.vegetation({height: groundY, veg, area, seed, avoid, focus, nearR: o.nearR ?? 34, shadowR: 30, waterY: -50, maxSlope: .7, cell: 60, grassCard: [1.8, .8]}); scene.add(v.group); movers.push(v); return v; };
   const inCamp = (x, z, r = CAMP_R - 2) => Math.hypot(x - cx, z - cz) < r;
-  forestVeg({x0: -130, x1: 130, z0: -190, z1: 130}, [[cx, cz]], (x, z) => inCamp(x, z, CAMP_R - 3), 31, {density: 1.8, bushes: 1.8, nearR: 38, rocks: .5});
+  forestVeg({x0: -130, x1: 130, z0: -190, z1: 130}, [[cx, cz]], (x, z) => inCamp(x, z, CAMP_R - 3) || nearPath(x, z), 31, {density: 1.8, bushes: 1.8, nearR: 38, rocks: .5});
   forestVeg({x0: tx - 70, x1: tx + 70, z0: tz - 70, z1: tz + 70}, [[tx, tz]], (x, z) => Math.abs(x - tx) < 7 || Math.hypot(x - (tx + 4), z - tz) < 6, 33, {density: 1.8, bushes: 1.6});
   forestVeg({x0: 250, x1: 460, z0: 20, z1: 380}, [[kx, kz + 60], [340, 130]], (x, z) => Math.hypot(x - GLOW_FAR[0], z - GLOW_FAR[2] + 8) < 14, 35, {density: 1.2, bushes: .8, nearR: 20, grass: .4, rocks: .15});
   forestVeg({x0: vx - 90, x1: vx + 90, z0: vz - 90, z1: vz + 110}, [[vx, vz + 30]], (x, z) => Math.hypot(x - vx, z - vz) < CAVE_R + 6 || (Math.abs(x - vx) < 9 && z > vz), 37, {density: 1.5, bushes: 1.5});
@@ -200,6 +207,7 @@ export function build(scene, {P, B, A, M, PR, TR, BI, V, W, look, spec}) {
   for (const f of TENT_FIRES) place(PROPS.fireRing({r: .8, seed: 5}), f[0], f[2]);
   // log seats round the centre fire (north arc open for the Deer side stays clear), a log pile + the axe at the west edge
   [[-5.6, -1.2, 78], [-3.6, 4.8, 20], [3.4, 5.0, -25], [5.7, -1.4, -80], [0, -5.9, 0]].forEach(([x, z, a], i) => place(PROPS.log({len: 3.4, seed: i + 2}), x, z, (a + 90) * D2R));
+  for (const q of arcSlots(CAVE_ARC.c, CAVE_ARC.open, CAVE_ARC.r, CAVE_ARC.n)) place(PROPS.log({len: 2.6, seed: 40 + Math.round(q.a)}), q.x, q.z, (q.a + 90) * D2R);   // cave log seats (E11)
   place(PROPS.logPile({}), -11.5, 6, 20 * D2R); place(PROPS.axe({}), -8.6, 3.2, 70 * D2R, .05);
   const campBoardP = place(PROPS.tallyBoard({night: 10}), 6, -9.6, 200 * D2R); anchors.tally = {position: [6, groundY(6, -9.6), -9.6]};
   place(PROPS.lantern({}), 2.4, -3.4, 0, 0); place(PROPS.lantern({}), -6.6, 9.2, 0, 0);

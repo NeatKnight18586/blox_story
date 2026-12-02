@@ -4,7 +4,8 @@
 //   node stories/99nights/previs.js && node stories/99nights/picker.js && node scripts/v2/shotpick.js --rows stories/99nights/build/pick-rows.json
 //   && python3 scripts/v2/picksheet.py --rows stories/99nights/build/pick-rows.json --out review/99nights/picks
 import {readFileSync, writeFileSync} from 'node:fs';
-import {SETS, TENTS, TENT_FIRES, CLIFF_Y, GLOW_FAR} from './world.js';
+import {SETS, TENTS, TENT_FIRES, CLIFF_Y, GLOW_FAR, EDGE_PATH} from './world.js';
+const D2R = Math.PI / 180;
 
 const D = 'stories/99nights', F = 60, r3 = v => +v.toFixed(3);
 const spec = JSON.parse(readFileSync(`${D}/episode.json`, 'utf8')), see = JSON.parse(readFileSync(`${D}/build/see.json`, 'utf8'));
@@ -60,7 +61,33 @@ const CRANES = [
   {label: 'crane NE high', from: {position: [44, 46, 48], target: [0, 3, 0], lens: 22}, via: {position: [24, 26, 22], target: [-1, 2.5, 0], lens: 22}, to: {position: [10.5, 5.6, 3.6], target: [-2.5, 2.4, -.8], lens: 22}}];
 const AUTHORED = (n, f0) => ({1: {cranes: CRANES}, 40: {custom: {F: TOPDOWN}, force: 'F'},
   21: {custom: {A: REVEAL0, B: REVEAL1}, force: 'B', stops: [['A', r3(f0 / F + .15)], ['B', null]]}, 37: {custom: {E: EYES}, force: 'E'},
-  38: {force: 'B'}})[n] ?? (FORCE_E.includes(n) ? {force: 'E'} : {});
+  38: {}})[n] ?? (FORCE_E.includes(n) ? {force: 'E'} : {});
+// ---- DIRECTOR RE-BLOCK candidates (2026-12-02): rows 9, 11, 13, 14, 15, 22, 26, 28, 29, 31, 35, 37, 38, 40, 42 (previs.js re-block; all hard rules apply) ----
+const X = (...L) => Object.fromEntries(L.map((p, i) => ['X' + (i + 1), p]));
+const unit = v => { const l = Math.hypot(v[0], v[2]) || 1; return [v[0] / l, 0, v[2] / l]; };
+const REDO = (() => { const t1 = TENTS[1], bag = [t1.x + Math.sin(t1.yaw * D2R) * 3.4, 0, t1.z + Math.cos(t1.yaw * D2R) * 3.4], toF = unit([-bag[0], 0, -bag[2]]), owl = [bag[0] + 1.6, 6.6, bag[2] - 2.4];
+  const t0 = TENTS[0], out0 = unit([t0.x, 0, t0.z]), deer11 = [t0.x + 5.5, 15.4, t0.z + 17.5], mid15 = [1, 2, 3].map(i => TENTS[i]).reduce((a, t) => [a[0] + t.x / 3, 0, a[2] + t.z / 3], [0, 0, 0]), u15 = unit(mid15);
+  const [[pax, paz], [pbx, pbz]] = EDGE_PATH, pl = Math.hypot(pbx - pax, pbz - paz), pd = [(pbx - pax) / pl, (pbz - paz) / pl], along = k => [pax + pd[0] * k, paz + pd[1] * k];
+  const mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k), side = (p, d, k) => [p[0] + d[1] * k, p[1], p[2] - d[0] * k];
+  const caveC = [VX, 0, 13.5];
+  return {
+    9: {subject: 'lulu', custom: X(...[0, 16, -16].map(r => { const dir = [toF[0] * Math.cos(r * D2R) + toF[2] * Math.sin(r * D2R), 0, -toF[0] * Math.sin(r * D2R) + toF[2] * Math.cos(r * D2R)];
+      return {position: [bag[0] + dir[0] * 6.5, 2.6, bag[2] + dir[2] * 6.5], target: mix([bag[0], 2.4, bag[2]], owl, .32), lens: 28, label: `Lulu + owl ${r}°`}; }))},
+    11: {subject: 'eyes:DEER', custom: X(...[[5, 0, 35], [5, 3, 35], [5, -3, 35], [7, 1.8, 32], [7, -4.5, 32], [4, -1.8, 38], [9, 6, 30], [9, -6, 30]].map(([d, sd, lens]) => { const c = side([t0.x - out0[0] * d, 3.0, t0.z - out0[2] * d], out0, sd); return {position: c, target: deer11, lens, label: `eyes in the trees ${d}`}; }))},
+    13: {subject: 'kevin', custom: X(...[[6, 0], [7.5, 20], [7.5, -20]].map(([d, rot]) => ({aimOf: 'kevin', at: 'eyes', d, h: 2.8, rot, lens: 30, label: `Kevin asleep ${rot}°`})))},
+    14: {sameAs: 13},
+    15: {subject: 'anchor:tents3', custom: X(...[[4, 5.2, 24], [6, 6.5, 22], [2.5, 4.2, 26]].map(([back, h, lens]) => ({position: [-u15[0] * back, h, -u15[2] * back], target: [mid15[0], 2.2, mid15[2]], lens, label: `three tents ${lens}mm`})))},
+    22: {subject: 'face:lulu', custom: X(...[0, 1.8, -1.2].flatMap(dh => Array.from({length: 12}, (_, k) => k * 30 - 180).map(rot => ({aimOf: 'face:lulu', at: 'eyes', d: 7, h: 'eyes', dh, rot, lens: 35, label: `Lulu cradled ${rot}° ${dh > 0 ? 'high' : dh < 0 ? 'low' : ''}`}))))},   // a full sweep: the checks find her face
+    26: {custom: X(...[[192, 4, 4.4], [168, 4, 4.4], [180, 6, 5.2]].map(([rot, d, h]) => ({aimOf: 'hero', at: 'eyes', d, h, rot, lens: 28, lookAt: [GLOW_FAR[0], 9, GLOW_FAR[2]], label: `OTS to the glow ${rot}°`})))},
+    28: {subject: 'mia', custom: X(...[[0, 6, 24], [-5, 5, 26], [5, 6.5, 24]].map(([dx, h, lens]) => ({position: [VX + dx, h, 27], target: [VX + dx * .3, 3, caveC[2] - 1], lens, label: `half-circle from the mouth ${dx}`})))},
+    29: {subject: 'lulu', custom: X(...[[0, 6, 24], [-5, 5, 26], [5, 6.5, 24]].map(([dx, h, lens]) => ({position: [VX + dx, h, 27], target: [VX + dx * .3, 3, caveC[2] - 1], lens, label: `sticks up ${dx}`})))},
+    31: {subject: 'DEER', group: ['DEER', 'mia', 'kevin', 'lulu', 'e0'], custom: X(...[[0, 6, 24], [-6, 5, 24], [6, 7, 22]].map(([dx, h, lens]) => ({position: [VX + dx, h, 28], target: [VX + 4, 5.5, 6], lens, label: `Deer behind the circle ${dx}`})))},
+    35: {subject: 'hero', group: ['hero', 'e0', 'e1', 'e2'], custom: X(...[[12, 4, 13, 28], [14, 5, 10, 30], [11, 3.2, 16, 26]].map(([dx, h, z, lens]) => ({position: [VX + dx, h, z], target: [VX - 1.5, 3, z], lens, label: `log line profile ${lens}mm`})))},
+    37: {subject: 'eyes:DEER', custom: X(...[[0, 35, 5.5], [12, 35, 5.5], [-12, 35, 5.5], [0, 30, 7], [20, 30, 6.5], [-20, 30, 6.5]].map(([rot, lens, d]) => ({aimOf: 'face:DEER', at: 'eyes', d, h: 'eyes', rot, lens, look: 'v3RobloxEyes', label: `eyes ECU ${rot}°`})))},
+    38: {subject: 'hero', group: ['hero', 'e0', 'e1', 'e2', 'e3', 'e4'], custom: X(...[[23, 0, 3.4, 30], [25, 1.5, 3.8, 34], [21, -1.5, 3.2, 28]].map(([k, sd, h, lens]) => { const c = along(k), tg = along(9);
+      return {position: [c[0] + pd[1] * sd, h, c[1] - pd[0] * sd], target: [tg[0], 3.4, tg[1]], lens, label: `path toward camera ${lens}mm`}; }))},
+    40: {lights: [{at: [3.6, 7.5, 6.8], i: 3.6, range: 15, color: [1, .76, .5]}]},
+    42: {react: {kid: 'hero', head: .25, kidX: .12, deerX: -.08}, lights: [{at: [2.2, 4.6, 3.6], i: 2.8, range: 10, color: [1, .76, .5]}]}}; })();
 // R4 (insert read): the world object behind each insert anchor (picker masks it), and the small practical lights that make the failing inserts read (owner: rows 12, 13, 14b, 33, 41)
 AN.board.whole = 'bottom-ok';   // row 13: the board fully in frame ("NIGHT 30" readable)
 const OBJ = {board: ['tallyBoard', 3], axeCamp: ['axe', 2.5], axeCave: ['axe', 5], hoof: ['hoofprints', 30], tent0: ['tent', 2.5], tents3: ['tent', 9], trunk: ['flyerTree', 4], marshmallow: ['marshmallowStick', 4], sleepingBag: ['sleepingBag', 2.5]};
@@ -77,9 +104,9 @@ const frames = LOCK.map((r, i) => [Math.round(r.start * F), i + 1 < LOCK.length 
 const dawn = new Set(see.filter(s => s.set === 'camp-dawn').map(s => s.row)), cave = new Set(see.filter(s => /^cave/.test(s.set)).map(s => s.row));
 // each row's judged frame leaves room for every candidate frame (shotpick KEYS + crane samples)
 const rows = LOCK.map((L, i) => { const n = L.n, r = R[n], ss = see.filter(s => s.row === n), pick = ss.find(s => FRAME_TAG[n] ? s.tag === FRAME_TAG[n] : s.actors?.length) ?? ss.at(-1), [f0, f1] = frames[i];
-  const frame = Math.max(f0, Math.min(f1 - 1 - (14 + (AUTHORED(n, f0).cranes?.length ?? 0) * 5), pick.frame)), act = r.act && r.act !== 'DEER' && r.act !== 'heroAhead' ? ACT[r.act] : null;
+  const frame = Math.max(f0, Math.min(f1 - 1 - (14 + (AUTHORED(n, f0).cranes?.length ?? 0) * 5 + Object.keys(REDO[n]?.custom ?? {}).length + Object.keys(REDO[REDO[n]?.sameAs]?.custom ?? {}).length), pick.frame)), act = r.act && r.act !== 'DEER' && r.act !== 'heroAhead' ? ACT[r.act] : null;
   return {row: n, frame, f0, f1, t: r3(frame / F), vo: L.line, must: L['must see'], place: r.pl, ...PL[r.pl], subject: r.s, insert: r.ins.includes(':') ? r.ins : 'anchor:' + r.ins, group: r.grp ?? null, prefer: preferOf(L['camera (flight / stop)'] ?? ''), action: act ?? r.act ?? null,
-    ...(dawn.has(n) ? {hookLight: true, look4: 'v3RobloxDawn'} : {}), ...(cave.has(n) ? {look: 'v3RobloxCave'} : {}), set: pick.set, ...au(n, f0, frame), ...(LIGHTS[n] ? {lights: LIGHTS[n]} : {})}; });
-function au(n, f0, frame) { const a = AUTHORED(n, f0); if (a.stops) a.stops = a.stops.map(([t, at]) => [t, at ?? r3(frame / F)]); return a; }
-writeFileSync(`${D}/build/pick-rows.json`, JSON.stringify({spec: `${D}/episode.json`, out: `${D}/build/pick`, review: 'review/99nights', anchors: AN, eyesK: {DEER: .74}, allowBack: [25], rows}, null, 1) + '\n');
+    ...(dawn.has(n) ? {hookLight: true, look4: 'v3RobloxDawn'} : {}), ...(cave.has(n) ? {look: 'v3RobloxCave'} : {}), set: pick.set, ...au(n, f0, frame)}; });
+function au(n, f0, frame) { const a = {...AUTHORED(n, f0), ...(REDO[n] ?? {})}; const lt = [...(LIGHTS[n] ?? []), ...(REDO[n]?.lights ?? [])]; if (lt.length) a.lights = lt; else delete a.lights; if (a.stops) a.stops = a.stops.map(([t, at]) => [t, at ?? r3(frame / F)]); return a; }
+writeFileSync(`${D}/build/pick-rows.json`, JSON.stringify({spec: `${D}/episode.json`, out: `${D}/build/pick`, review: 'review/99nights', anchors: AN, eyesK: {DEER: .74}, allowBack: [25, 26], rows}, null, 1) + '\n');
 console.log(rows.length, 'rows →', `${D}/build/pick-rows.json`);

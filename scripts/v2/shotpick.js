@@ -23,8 +23,9 @@ export function subjectOf(ref, geo, anchors, eyesK = {}) {
   if (!ref) return null;
   if (ref.startsWith('anchor:')) { const a = anchors[ref.slice(7)]; return a ? {kind: 'anchor', name: ref, p: a.p, H: a.H, face: a.face ? hz([a.face[0], 0, a.face[1]]) : null, from: a.from ?? null, elev: a.elev ?? null, whole: a.whole ?? false, obj: a.obj ?? null, objR: a.objR ?? 3, foot: [a.p[0], a.p[1] - a.H / 2, a.p[2]]} : null; }
   const [mode, nm] = ref.includes(':') ? ref.split(':') : ['body', ref], g = geo[nm]; if (!g?.visible) return null;
-  const h = g.max[1] - g.min[1], k = eyesK[nm] ?? .87, c = [(g.min[0] + g.max[0]) / 2, 0, (g.min[2] + g.max[2]) / 2], eyes = [c[0], g.min[1] + h * k, c[2]], fwd = g.yaw != null ? [Math.sin(g.yaw * D2R), 0, Math.cos(g.yaw * D2R)] : hz(g.fwd);   // facing = the spec yaw (R1)
+  const h = g.max[1] - g.min[1], k = eyesK[nm] ?? .87, c = [(g.min[0] + g.max[0]) / 2, 0, (g.min[2] + g.max[2]) / 2], eyes = g.eyesW ? [...g.eyesW] : [c[0], g.min[1] + h * k, c[2]], fwd = g.yaw != null ? [Math.sin(g.yaw * D2R), 0, Math.cos(g.yaw * D2R)] : hz(g.fwd);   // facing = the spec yaw (R1)
   if (mode === 'face') return {kind: 'face', name: nm, actor: nm, p: eyes, H: Math.max(.9, h * (nm === 'DEER' ? .2 : .3)), face: fwd, foot: [c[0], g.min[1], c[2]], eyes, h};
+  if (mode === 'eyes') return {kind: 'eyes', name: nm, actor: nm, p: eyes, H: Math.max(.6, h * .06), face: fwd, foot: [c[0], g.min[1], c[2]], eyes, h};   // director: R2 measured on the eyes (rows 11, 37)
   if (mode === 'feet') return {kind: 'feet', name: nm, actor: nm, p: [c[0], g.min[1] + h * .08, c[2]], H: h * .2, face: fwd, foot: [c[0], g.min[1], c[2]], eyes, h};
   return {kind: 'actor', name: nm, actor: nm, p: [c[0], g.min[1] + h * .55, c[2]], H: h, face: fwd, foot: [c[0], g.min[1], c[2]], eyes, h};
 }
@@ -99,16 +100,16 @@ export function candidates(row, geo, anchors, eyesK) {
       out['E' + (k + 1)] = pose(q, I.p, lens); }); }
   // G: reaction two-shot on Deer rows: a kid's face front / ¾ in the foreground (head 15–25 % of the frame), the Deer's eyes behind them
   const Dr = subjectOf('DEER', geo, anchors, eyesK); if (Dr && row.reaction !== false) { const kids = Object.keys(geo).filter(n => n !== 'DEER' && geo[n]?.visible).map(n => subjectOf(n, geo, anchors, eyesK)).filter(k => k && Math.hypot(k.foot[0] - Dr.foot[0], k.foot[2] - Dr.foot[2]) < 30);
-    let best = null; const lens = 28;
-    for (const K of kids) { const headH = K.h * .25, head = [K.foot[0], K.foot[1] + K.h * .87, K.foot[2]], d = headH / .2 / (2 * tanH(lens));
+    let best = null; for (const lens of row.react ? [28, 24, 20] : [28]) {
+    const RX = row.react; for (const K of kids.filter(k => !RX?.kid || k.name === RX.kid)) { const headH = K.h * .25, head = [K.foot[0], K.foot[1] + K.h * .87, K.foot[2]], d = headH / (RX?.head ?? .2) / (2 * tanH(lens));
       for (let th = -180; th < 180; th += 10) { const dir = rotY(K.face, th), c = add(head, scl(dir, d)); c[1] = head[1] + .2; if (c[1] < g0 + .8) continue;
-        for (const s of [.25, .4, .55]) { const tg = add(head, scl(sub(Dr.eyes, head), s)), P = pose(c, tg, lens), qk = project(P, head), qd = project(P, Dr.eyes);
-          if (qk.z <= 0 || qd.z <= qk.z + 2 || Math.abs(qk.x) > .8 || Math.abs(qk.y) > .8 || Math.abs(qd.x) > .85 || Math.abs(qd.y) > .9) continue;
+        for (const s of RX ? [.25, .4, .55, .7] : [.25, .4, .55]) { const tg = add(head, scl(sub(Dr.eyes, head), s)), P = pose(c, tg, lens), qk = project(P, head), qd = project(P, Dr.eyes);
+          if (qk.z <= 0 || qd.z <= qk.z + (RX ? .5 : 2) || Math.abs(qk.x) > .8 || Math.abs(qk.y) > .8 || Math.abs(qd.x) > .85 || Math.abs(qd.y) > .9) continue;
           const qt = project(P, [head[0], head[1] + headH * .7, head[2]]), qb = project(P, [head[0], head[1] - headH * .6, head[2]]), qf = project(P, Dr.foot), qtop = project(P, [Dr.foot[0], Dr.foot[1] + Dr.h, Dr.foot[2]]);
-          if (Math.abs(qt.y) > .92 || Math.abs(qb.y) > .92 || (Math.min(1, qtop.y) - Math.max(-1, qf.y)) / 2 > .6) continue;   // the kid's whole head in frame; the Deer ≤ 60 % of the frame height
+          if (Math.abs(qt.y) > .92 || Math.abs(qb.y) > .92 || (!RX && (Math.min(1, qtop.y) - Math.max(-1, qf.y)) / 2 > .6)) continue;   // react rows: a close two-shot may show more Deer (the dark-skull rule judges it)   // the kid's whole head in frame; the Deer ≤ 60 % of the frame height
           const kidA = Math.abs(th), deerV = hz(sub(c, Dr.foot)), deerA = Math.acos(Math.max(-1, Math.min(1, Dr.face[0] * deerV[0] + Dr.face[2] * deerV[2]))) / D2R, sep = Math.abs(qk.x - qd.x);
-          if (kidA > 100 || deerA > 100) continue; const sc = Math.max(kidA, deerA) - 30 * Math.min(.5, sep);
-          if (!best || sc < best.sc) best = {sc, P: {...P, label: `reaction ${K.name}`, kid: K.name}}; } } }
+          if (kidA > 100 || deerA > 100) continue; if (RX?.kidX && (RX.kidX > 0 ? qk.x < RX.kidX : qk.x > RX.kidX)) continue; if (RX?.deerX && (RX.deerX > 0 ? qd.x < RX.deerX : qd.x > RX.deerX)) continue; const sc = Math.max(kidA, deerA) - 30 * Math.min(.5, sep);
+          if (!best || sc < best.sc) best = {sc, P: {...P, label: `reaction ${K.name}`, kid: K.name}}; } } } }
     if (best) out.G = best.P; }
   return cranes(custom(clampAll(out, row), row, geo, anchors, eyesK), row);
 }
@@ -119,11 +120,11 @@ const lerpP = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u);
 export function cranePose(C, u) { const pts = [C.from, ...(C.via ? [C.via] : []), C.to], segs = pts.length - 1, x = Math.min(segs - 1e-9, u * segs), k = Math.floor(x), f = x - k, e = f * f * (3 - 2 * f), A = pts[k], B = pts[k + 1];
   return pose(lerpP(A.position, B.position, e), lerpP(A.target, B.target, e), (A.lens ?? 24) + ((B.lens ?? 24) - (A.lens ?? 24)) * e); }
 function cranes(out, row) { (row.cranes ?? []).forEach((C, k) => { out['K' + (k + 1)] = {...cranePose(C, 1), label: C.label, crane: k + 1}; CRANE_S.forEach((u, j) => { out[`K${k + 1}s${j}`] = {...cranePose(C, u), sample: k + 1}; }); }); return out; }
-const keysOf = r => [...KEYS, ...(r.cranes ?? []).flatMap((_, k) => [`K${k + 1}`, ...CRANE_S.map((_, j) => `K${k + 1}s${j}`)])];
+const keysOf = r => [...KEYS, ...(r.cranes ?? []).flatMap((_, k) => [`K${k + 1}`, ...CRANE_S.map((_, j) => `K${k + 1}s${j}`)]), ...Object.keys(r.custom ?? {}).filter(k => !KEYS.includes(k))];
 // row.custom {type: pose}: an authored candidate (crane, rhyme, reveal). A pose may be absolute {position, target, lens} or aimed {aimOf: actor, at: 'feet' | 'eyes', d, h ('eyes' = eye level), rot°, lens}
 function custom(out, row, geo = {}, anchors = {}, eyesK = {}) { for (const [k, P] of Object.entries(row.custom ?? {})) { let q = P;
     if (P.aimOf) { const A = subjectOf(P.aimOf, geo, anchors, eyesK); if (!A) continue; const aim = P.at === 'feet' ? [A.foot[0], A.foot[1] + A.h * .045, A.foot[2]] : A.eyes, c = add([A.foot[0], 0, A.foot[2]], scl(rotY(A.face, P.rot ?? 0), P.d));
-      c[1] = P.h === 'eyes' ? A.eyes[1] : (row.g ?? 0) + P.h; q = {...P, position: c, target: aim}; }
+      c[1] = P.h === 'eyes' ? A.eyes[1] + (P.dh ?? 0) : (row.g ?? 0) + P.h; q = {...P, position: c, target: P.lookAt ?? aim}; }
     out[k] = pose(q.position, q.target, q.lens ?? 30, {...(q.fov ? {fov: q.fov} : {}), ...(q.label ? {label: q.label} : {}), ...(q.look ? {look: q.look} : {})}); } return out; }
 // a place with walls (row.maxR): a camera further than maxR from the centre slides along its view ray toward the target until inside
 function clampAll(out, row) { if (!row.maxR) return out; for (const [k, P] of Object.entries(out)) { if (row.est && k === 'A') continue; const c = row.c, dd = q => Math.hypot(q[0] - c[0], q[2] - c[2]);
@@ -179,7 +180,9 @@ export async function openSpec(browser, server, file) {
 const GEO = ([f, names]) => { const E = window.__episode; E.renderFrame(f, 54, 96); const roots = E.castRoots(), out = {};
   for (const n of names) { const r = roots[n]; if (!r) continue; let vis = true; for (let p = r; p; p = p.parent) if (!p.visible) vis = false; if (!vis) { out[n] = {visible: false}; continue; }
     r.updateWorldMatrix(true, true); let b = null; r.traverseVisible(o => { if (!o.isMesh || o.isSprite || o.isInstancedMesh) return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const m = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld); b = b ? b.union(m) : m; });
-    if (!b) { out[n] = {visible: false}; continue; } const d = r.getWorldDirection(r.position.clone()); out[n] = {visible: true, min: b.min.toArray(), max: b.max.toArray(), fwd: d.toArray()}; } return out; };
+    if (!b) { out[n] = {visible: false}; continue; } const d = r.getWorldDirection(r.position.clone()); out[n] = {visible: true, min: b.min.toArray(), max: b.max.toArray(), fwd: d.toArray()};
+    const ey = []; r.traverse(o => { if (o.isMesh && /:eye\d+$/.test(o.name)) ey.push(o.getWorldPosition(o.position.clone()).toArray()); }); if (ey.length) out[n].eyesW = [0, 1, 2].map(i => ey.reduce((a, q) => a + q[i], 0) / ey.length);
+    let hd = null; r.traverse(o => { if (!hd && o.name === 'head' && !o.isMesh) hd = o; }); if (hd) out[n].headFwd = hd.getWorldDirection(hd.position.clone()).toArray(); } return out; };   // the head's facing (a carried kid's face)   // the creature's real eye position (a kneeling / reaching body skews its box)
 // one frame: beauty PNG (W×H), luminance + masks at w×h: an ID pass (people, the Deer, insert objects: scene-visible pixels; sky = background), an ALONE pass per R2 item, the lens-clearance passes
 export const MEASURE = async ([f, W, H, w, h, items, aloneKeys, png0]) => { const E = window.__episode; let png = null;
   const LF = E.lumaAt(f, W, H); if (png0) png = document.querySelector('canvas').toDataURL('image/png');   // full-frame luminance (R3 at the candidate's own resolution)
@@ -187,7 +190,7 @@ export const MEASURE = async ([f, W, H, w, h, items, aloneKeys, png0]) => { cons
   let Basic = null, Col = null; sc.traverse(o => { for (const m of [].concat(o.material ?? [])) { if (!Basic && m?.isMeshBasicMaterial) Basic = m.constructor; if (!Col && m?.color?.isColor) Col = m.color.constructor; } });
   const boxD = (o, p) => { let b = null; o.updateWorldMatrix(true, true); o.traverse(x => { if (!x.isMesh) return; if (!x.geometry.boundingBox) x.geometry.computeBoundingBox(); const m = x.geometry.boundingBox.clone().applyMatrix4(x.matrixWorld); b = b ? b.union(m) : m; }); if (!b) return 1e9; return Math.hypot(...[0, 1, 2].map(i => Math.max(b.min.getComponent(i) - p[i], 0, p[i] - b.max.getComponent(i)))); };
   const owner = new Map(), sub0 = (root, test) => { const L = []; root?.traverse(o => { if (test(o)) L.push(o); }); return L; };
-  items.forEach((it, i) => { const objs = it.kind === 'actor' ? [roots[it.name]].filter(Boolean) : it.kind === 'face' ? sub0(roots[it.name], o => o.name === 'face_decal') : it.kind === 'head' ? sub0(roots[it.name], o => o.name === 'head').slice(0, 1) : it.kind === 'mat' ? sub0(roots[it.name], o => o.isMesh && [].concat(o.material).some(m => m?.name === it.mat)) : []; if (it.kind === 'obj') sc.traverse(o => { if (o.name === it.name && !objs.some(q => { for (let p = o.parent; p; p = p.parent) if (p === q) return true; return false; }) && boxD(o, it.near) < (it.r ?? 3)) objs.push(o); });
+  items.forEach((it, i) => { const objs = it.kind === 'actor' ? [roots[it.name]].filter(Boolean) : it.kind === 'face' ? sub0(roots[it.name], o => o.name === 'face_decal') : it.kind === 'head' ? sub0(roots[it.name], o => o.name === 'head').slice(0, 1) : it.kind === 'mat' ? sub0(roots[it.name], o => o.isMesh && [].concat(o.material).some(m => m?.name === it.mat)) : it.kind === 'eyesOf' ? sub0(roots[it.name], o => o.isMesh && /:eye\d+$/.test(o.name)) : []; if (it.kind === 'obj') sc.traverse(o => { if (o.name === it.name && !objs.some(q => { for (let p = o.parent; p; p = p.parent) if (p === q) return true; return false; }) && boxD(o, it.near) < (it.r ?? 3)) objs.push(o); });
     for (const o of objs) o.traverse(x => { if (x.isMesh && (!owner.has(x) || it.kind !== 'actor')) owner.set(x, i); }); });
   const inCast = o => { for (let p = o; p; p = p.parent) if (Object.values(roots).includes(p)) return true; return false; };   // director: every actor part (hair cards included) is an occluder
   const meshes = [], hid = []; sc.traverseVisible(o => { if (o.isSprite || o.isPoints || o.isLine || o.name === 'nightSky' || (o.isMesh && [].concat(o.material).some(m => m && m.transparent) && !inCast(o))) { hid.push(o); return; } if (o.isMesh) meshes.push(o); });
@@ -215,22 +218,23 @@ export function itemsFor(r, t, S, I0, P, geo, anchors) {
   const people = Object.keys(geo).filter(n => geo[n]?.visible), items = people.map(n => ({key: n, kind: 'actor', name: n}));
   const ins = I0?.kind === 'anchor' && I0.obj ? {key: 'INS', kind: 'obj', name: I0.obj, near: I0.p, r: I0.objR} : null, sub = S?.kind === 'anchor' && S.obj ? {key: 'SUB', kind: 'obj', name: S.obj, near: S.p, r: S.objR} : null;
   if (ins) items.push(ins); if (sub && (!ins || sub.near !== ins.near)) items.push(sub);
-  const faceIns = t.startsWith('E') && I0?.kind === 'face' && I0.actor !== 'DEER' ? {key: 'FACE:' + I0.actor, kind: 'face', name: I0.actor} : null; if (faceIns) items.push(faceIns);   // a people insert is judged on the FACE (hair / heads in front occlude it)
+  const faceIns = t.startsWith('E') && I0?.kind === 'face' && I0.actor !== 'DEER' ? {key: 'FACE:' + I0.actor, kind: 'face', name: I0.actor} : !t.startsWith('E') && S?.kind === 'face' && S.actor !== 'DEER' ? {key: 'FACE:' + S.actor, kind: 'face', name: S.actor} : null; if (faceIns) items.push(faceIns);   // a face subject (row 22) is judged on the face in every candidate
+  const eyesIt = S?.kind === 'eyes' ? {key: 'EYES:' + S.actor, kind: 'eyesOf', name: S.actor} : null; if (eyesIt) items.push(eyesIt);   // a people insert is judged on the FACE (hair / heads in front occlude it)
   const deer = geo.DEER?.visible; if (deer) items.push({key: 'SKULL', kind: 'mat', name: 'DEER', mat: 'hero3:creature6-skull'});
   const kidHead = t === 'G' && P.kid ? {key: 'HEAD:' + P.kid, kind: 'head', name: P.kid} : null; if (kidHead) items.push(kidHead);
-  const r2 = t === 'G' && P.kid ? [P.kid, 'DEER'] : faceIns ? [faceIns.key] : t.startsWith('E') && I0 ? [I0.actor ?? (ins ? 'INS' : null)] : [S?.actor ?? (sub ? 'SUB' : null)];
+  const r2 = t === 'G' && P.kid ? [P.kid, 'DEER'] : faceIns ? [faceIns.key] : eyesIt && !t.startsWith('E') ? [eyesIt.key] : t.startsWith('E') && I0 ? [I0.actor ?? (ins ? 'INS' : null)] : [S?.actor ?? (sub ? 'SUB' : null)];
   const extra = [...(deer ? ['DEER', 'SKULL'] : []), ...(kidHead ? [kidHead.key] : [])];
   return {items, aloneKeys: [...new Set([...r2, ...extra].filter(k => k && items.some(x => x.key === k)))]}; }
 export function judge(r, t, mm, S, I0, P, base, allowBack) {
-  const n = MW * MH, luma = unpackLuma(mm.luma), sky = unpackBits(mm.sky, n), subs = k => [k, 'FACE:' + k, 'HEAD:' + k, ...(k === 'DEER' ? ['SKULL'] : [])].filter(q => mm.scene[q]), T = r.frame / 60;
+  const n = MW * MH, luma = unpackLuma(mm.luma), sky = unpackBits(mm.sky, n), subs = k => [k, 'FACE:' + k, 'HEAD:' + k, 'EYES:' + k, ...(k === 'DEER' ? ['SKULL'] : [])].filter(q => mm.scene[q]), T = r.frame / 60;
   const sceneOf = k => { const L = (k.includes(':') || k === 'SKULL' || k === 'INS' || k === 'SUB' ? [k] : subs(k)).filter(q => mm.scene[q]).map(q => unpackBits(mm.scene[q], n)); if (!L.length) return null; return L.reduce((a, b) => a.map((v, i) => v || b[i] ? 1 : 0)); };
   const areaOf = k => subs(k).reduce((a, q) => a + (mm.area[q] ?? 0), 0);
   const subj = t.startsWith('E') && I0 ? I0 : S, ots = t === 'D', tgtOn = ots && subj?.actor ? ((mm.area[subj.actor] ?? 0) + (mm.area['FACE:' + subj.actor] ?? 0) + (mm.area['HEAD:' + subj.actor] ?? 0) + (mm.area.SKULL ?? 0)) > .002 : ots;
   const backs = []; for (const k of Object.keys(mm.area)) { if (k === 'INS' || k === 'SUB' || k.includes(':') || k === 'SKULL') continue; const a = areaOf(k); const prominent = a >= .03, isSubj = subj?.actor === k || (t === 'G' && (k === P.kid || k === 'DEER'));
     if (!prominent && !isSubj) continue; if (a < .001) continue; if (t.startsWith('E') && !isSubj) continue;   // an insert is judged on its object
-    const y = yawAt(base.cast, k, T), g = r.geo[k]; if (y == null || !g) continue; const foot = [(g.min[0] + g.max[0]) / 2, 0, (g.min[2] + g.max[2]) / 2];
+    const g = r.geo[k], y = g?.yaw ?? yawAt(base.cast, k, T); if (g?.carried && mm.alone['FACE:' + k]) continue; if (y == null || !g) continue; const foot = [(g.min[0] + g.max[0]) / 2, 0, (g.min[2] + g.max[2]) / 2];   // a carried kid (face up in the Deer's arm): its FACE visibility (R2) is the back test
     backs.push({name: k, angle: backAngle(y, foot, mm.cam), allowBack, ots, targetOnScreen: tgtOn && k !== subj?.actor}); }
-  const r2keys = t === 'G' && P.kid ? [P.kid, 'DEER'] : t.startsWith('E') && I0?.kind === 'face' && I0.actor !== 'DEER' ? ['FACE:' + I0.actor] : t.startsWith('E') && I0 ? [I0.actor ?? 'INS'] : [subj?.actor ?? 'SUB'];
+  const r2keys = t === 'G' && P.kid ? [P.kid, 'DEER'] : t.startsWith('E') && I0?.kind === 'face' && I0.actor !== 'DEER' ? ['FACE:' + I0.actor] : !t.startsWith('E') && S?.kind === 'face' && S.actor !== 'DEER' ? ['FACE:' + S.actor] : S?.kind === 'eyes' && !t.startsWith('E') ? ['EYES:' + S.actor] : t.startsWith('E') && I0 ? [I0.actor ?? 'INS'] : [subj?.actor ?? 'SUB'];
   const occl = Object.entries(mm.alone).filter(([k]) => r2keys.includes(k)).map(([k, b]) => ({name: k, alone: unpackBits(b, n), scene: sceneOf(k)}));
   const ins = t.startsWith('E') && mm.scene.INS && mm.alone.INS ? (() => { const a = unpackBits(mm.alone.INS, n), sc = sceneOf('INS'); return a.map((v, i) => v && sc[i] ? 1 : 0); })() : null;
   const lf = mm.lumaFull ? unpackLuma(mm.lumaFull) : null, skyF = lf ? Uint8Array.from({length: W * H}, (_, i) => sky[((((i / W) | 0) * MH / H) | 0) * MW + (((i % W) * MW / W) | 0)]) : null;
@@ -260,7 +264,9 @@ async function main() {
     if (existsSync(GF) && argv.includes('--keep')) geo = JSON.parse(readFileSync(GF, 'utf8'));
     else { const sp0 = `${OUT}/spec-geo.json`; writeFileSync(sp0, JSON.stringify(specWith(base, rows, r => ({A: pose([r.c[0], (r.g ?? 0) + 12, r.c[2] + 20], r.c, 24)})))); const page = await openSpec(browser, server, sp0);
       for (const r of rows) geo[r.row] = await page.evaluate(GEO, [r.frame + 1, names]); await page.close(); writeFileSync(GF, JSON.stringify(geo)); }
-    for (const r of rows) { for (const [n, g] of Object.entries(geo[r.row])) if (g?.visible) g.yaw = yawAt(base.cast, n, r.frame / 60); r.geo = geo[r.row]; poses[r.row] = candidates(r, geo[r.row], cfg.anchors, cfg.eyesK); }
+    const carriedAt = (n, t) => { let c = null; for (const [t0, v] of base.cast[n]?.carriedBy ?? []) if (t0 <= t + 1e-6) c = v; return c; };   // a CARRIED actor faces where its carrier holds it: R1 uses the rendered root facing
+    for (const r of rows) { for (const [n, g] of Object.entries(geo[r.row])) if (g?.visible) { g.carried = !!carriedAt(n, r.frame / 60); g.yaw = g.carried && (g.headFwd ?? g.fwd) ? Math.atan2((g.headFwd ?? g.fwd)[0], (g.headFwd ?? g.fwd)[2]) * 180 / Math.PI : yawAt(base.cast, n, r.frame / 60); } r.geo = geo[r.row]; poses[r.row] = candidates(r, geo[r.row], cfg.anchors, cfg.eyesK); }
+    for (const r of rows) if (r.sameAs && poses[r.sameAs]) { const own = poses[r.row]; poses[r.row] = Object.fromEntries(Object.entries(poses[r.sameAs]).map(([k, v]) => [k, /^E/.test(k) && own[k] ? own[k] : {...v, label: (v.label ? v.label + ' ' : '') + `= row ${r.sameAs}`}])); r.custom = {...(rows.find(x => x.row === r.sameAs)?.custom ?? {}), ...(r.custom ?? {})}; }   // director: "same camera as 13"
     if (!argv.includes('--repick')) {
     const res = existsSync(`${OUT}/scores.json`) ? JSON.parse(readFileSync(`${OUT}/scores.json`, 'utf8')) : {};
     for (const vlook of [...new Set(rows.map(r => r.look4 ?? null))]) { const vrows = rows.filter(r => (r.look4 ?? null) === vlook && (!only || only.has(r.row))); if (!vrows.length) continue;
@@ -284,7 +290,7 @@ async function main() {
       for (const r of rows.filter(x => res[x.row])) { const ALL = keysOf(r).filter(k => k !== 'E' && !/s\d$/.test(k)), L = ALL.filter(t => res[r.row][t] && !res[r.row][t].rejected?.length).map(t => ({key: t, label: res[r.row][t].pose?.label ?? null, warnings: res[r.row][t].warnings ?? [], pose: res[r.row][t].pose}));
         cand[r.row] = {survivors: L, rejected: ALL.filter(t => res[r.row][t]?.rejected?.length).map(t => `${t}: ${res[r.row][t].rejected.join('; ')}`)};
         for (const t of ALL) for (const f of res[r.row][t]?.rejected ?? []) { const k = f.split(' ')[0]; rjc[k] = (rjc[k] ?? 0) + 1; } }
-      mkdirSync(REV, {recursive: true}); writeFileSync(`${REV}/candidates.json`, JSON.stringify({note: 'SHOT PICKER survivors (scripts/v2/shotpick.js, director pass): HARD rejects R1 back, R2 occlusion (every actor incl. hair occludes; people inserts judged on the face), R4 insert read (+ whole board), DEER ≤ 60 % of the frame height, SKULL dark and ≤ 10 %, G kid head whole, FLARE; WARNINGS R3 blob, subject luminance < 0.40. No pre-pick: the director picks by eye from picks-N.png.', cc0: cfg.cc0 ?? null, rejects: rjc, rows: cand}, null, 1) + '\n');
+      mkdirSync(REV, {recursive: true}); writeFileSync(`${REV}/candidates${arg('tag') ? '-' + arg('tag') : ''}.json`, JSON.stringify({note: 'SHOT PICKER survivors (scripts/v2/shotpick.js, director pass): HARD rejects R1 back, R2 occlusion (every actor incl. hair occludes; people inserts judged on the face), R4 insert read (+ whole board), DEER ≤ 60 % of the frame height, SKULL dark and ≤ 10 %, G kid head whole, FLARE; WARNINGS R3 blob, subject luminance < 0.40. No pre-pick: the director picks by eye from picks-N.png.', cc0: cfg.cc0 ?? null, rejects: rjc, rows: cand}, null, 1) + '\n');
       console.log(JSON.stringify({rejects: rjc, fewSurvivors: Object.entries(cand).filter(([, v]) => v.survivors.length < 2).map(([k, v]) => `${k}:${v.survivors.length}`)})); }
     if (!argv.includes('--pick')) return;
     // a rejected candidate is never picked; a forced type that was rejected falls back to the best survivor (the row is reported)
