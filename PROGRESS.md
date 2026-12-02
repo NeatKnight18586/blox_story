@@ -186,3 +186,40 @@ clearTorso also slid pivots out (a translation). Fix (format 8 R6 only; formats 
 a cutting limb rotates out. Built: engine/r6.js joint mode, engine/r6clips.js (20 clips + crowd slots), episode.js format 8 wiring (cast `clips` / `stress`),
 scripts/v2/joints.js (`npm run v2:joints`, in v2:plan + v2:render for format 8 R6), scriptcheck --format 8, scripts/v2/lock2brief.py (clue gate), sheet.py real fps,
 RULEBOOK format 8 rules, proof review/look3/acting-sheet.png (+ joints.json).
+
+## E2-A1 — THE DEER, creature-on-R6 data path (owner engine exception, Opus; branch claude/quirky-dijkstra-b4rc9w)
+Opt-in `creature6` path only (cast/*.json bodyKind "creature6"): engine/creature6.js (pure rig + gate + clips + eyes + carry), engine/creature6rt.js, avatar-style/creature6.js,
+r6clips opt-ins (registry / solver / extra channels; `keyed` exported), episode.js 4 opt-in hooks, joints.js creature + carry rows. Data: cast/deer.json, cast/clips/deer.json + cradled.json.
+Guardrail: rail-test f300 + acting3 f117 (540×960) pixel-identical before / after; human v2:joints line identical. Sheet review/99nights/deer-sheet.png.
+Open: night body very dark (creature materials take practicals, no actor rim); bark = procedural hero3 fallback here (CC0 bark only on the farm); carry left arm barely reads; shoulder carry gate-only.
+
+## E2-A1b — DEER REDESIGN v2 (owner verdict on v1: too small, not bizarre; Opus, branch claude/quirky-dijkstra-b4rc9w)
+4× hero (21.0–21.4 studs to the antler tips): deer skull with snout on a forward neck, hunched ribcage + hump on thin limbs, digitigrade legs (hock joint in creature6
++ v2:joints), arms past the knees, 10-point racks (span 11 = 1.8× shoulders) with moss + hanging lichen, vertical cracked bark, pinpoint red eyes, creature rim light.
+Guardrail rail f300 / acting3 f117 pixel-identical; R6 joints line identical. Sheet review/99nights/deer-sheet.png (+ v1 mask review/99nights/deer-v1-mask.png).
+Open: ribcage still reads egg-round from the front; side silhouette crops the rack tip; stalkWalk phases read subtle at sheet size.
+
+## E2-A1d — THE DEER, FINAL DESIGN (owner direction: gaunt forest giant, part language; Opus, branch claude/quirky-dijkstra-b4rc9w)
+Roblox part language (opt-in `mesh: 'blk'` bevelled / tapered / wedge blocks, merged per joint + material; the only engine edit, creature6 builder):
+near-black #17120E body (SmoothPlastic, matte 0.76), narrow wedge chest + 6 pale rib bars + sternum, 0.8 waist, scapula blades + spine knobs, arms to
+mid-shin with 4 bone-tipped claws, digitigrade legs on hooves, 5.5 two-segment neck, blocky bone skull (closed, no jaw opening, square sockets, red
+pinpoint eyes r 0.12, gold larger/softer), bark rack span 12 (9 + 10 points) with moss strands. Hunched 17.8 / upright 22.0; 14.7k tris; 140 parts.
+Data from scripts/v2/deer-cast.js (FK-solved headLower: eyes 3.21 high, feet fixed; carry forearm across the chest). Clips: hunchIdle (= idleBreath),
+stalkWalk, headLower, stopAtLight, carry, turnHead, stillWatch, rise; dropped sitLog / axeFumble and the arm-raising r6 clips. Rim toned down
+(flat block faces lit up orange). Sheet review/99nights/deer-sheet.png. Guardrail rail f300 1513908f / acting3 f117 a16b27ae pixel-identical.
+Open: stalkWalk still subtle; (b) skull reads more "box" than "deer" up close; the rack is thin edge-on from the side.
+
+### E2-A1g THE DEER, wendigo-style redesign (creature6, opt-in)
+Owner redirect after E2-A1f (the real-eyeball face was dropped as too uncanny; the loft part kind kept). A heavy, TALL forest creature (our own build):
+broad shoulders + shaggy two-tone fur mantle (`gen: 'fur'` strand cards), narrow waist, sinewy loft arms to the knees, barked forearms, big 5-claw
+hands, thick dark-furred digitigrade legs on hooves, bone ribs sculpted on the chest (sampled from the torso loft); a blunt bleached deer skull
+(`mesh: 'loft'`: wide cranium, heavy brow, big round sockets turned to the FRONT with red glow points, short wide rounded muzzle, nasal opening on
+top; closed, no teeth); a brown-bone rack fading to pale tips + moss / lichen. Stands nearly upright (spine ≤ 12°, chin down); hunch only in
+stalkWalk / headLower / reachDown (new). At night the skull's `boneWhite` lift cancels the moon tint and adds a warm rim. Idle 21.8 to the antler
+tips (rise 21.1), span 11.7, 57k tris. headLower now bottoms out at eye height 6.7 (64° spine bend). Gates: guardrail rail f300 / acting3 f117
+pixel-identical before/after on this machine (0ed583be / de899bca md5); v2:joints PASS (R6 line identical; Deer pen 0.077, carry seat 0.03);
+npm test, v2:test 394/394. Sheet review/99nights/deer-sheet.png. Open: the muzzle still reads a little soft/"cute" in the (b) close-up.
+E2-A1h skull-only fix (body / fur / rack / stance / clips locked; cast/clips/deer.json unchanged): hard-bone skull — boxy planes (superellipse 3–4),
+sharp socket rims, brow, cheekbones and zygomatic arches, dark grooves (loft bumps `ao`), muzzle ~60 % of the cranium width with a squared tip and
+two front nostril holes, 30 cracks + brown staining; small red points deep in the sockets (size .065), gold halos ~half; the night `boneWhite`
+lift now scales with the vertex colour so recesses stay dark. Re-rendered (b), (d), day front / ¾. Guardrail identical; v2:joints PASS; tests green.

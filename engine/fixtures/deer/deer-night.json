@@ -1,0 +1,340 @@
+{
+ "slug": "_deer-night",
+ "note": "THE DEER final design sheet, night (engine/fixtures/deer/make-deer.js)",
+ "fps": 60,
+ "format": 8,
+ "world": "parts/city/world.js",
+ "location": "city",
+ "rig": "r6",
+ "faceStyle": "v6",
+ "acting": 6,
+ "labels": false,
+ "lookV3": true,
+ "end": 9.7,
+ "look4": "v3ForestNight",
+ "cast": {
+  "DEER": {
+   "creature6": "cast/deer.json",
+   "origin": [
+    -53,
+    62.775,
+    -181
+   ],
+   "yaw": 0,
+   "marks": [
+    [
+     0,
+     {
+      "origin": [
+       -53,
+       62.775,
+       -181
+      ],
+      "yaw": 92.68
+     }
+    ],
+    [
+     1.5,
+     {
+      "origin": [
+       -52.26394997244177,
+       62.968,
+       -183.99010667883996
+      ],
+      "yaw": 90
+     }
+    ],
+    [
+     4.699999999999999,
+     {
+      "origin": [
+       -46.5,
+       62.887,
+       -179.5
+      ],
+      "yaw": 90
+     }
+    ],
+    [
+     7.699999999999999,
+     {
+      "origin": [
+       -52,
+       63.05,
+       -185
+      ],
+      "yaw": 90
+     }
+    ]
+   ],
+   "clips": [
+    [
+     0,
+     "hunchIdle"
+    ],
+    [
+     1.5,
+     "stillWatch"
+    ],
+    [
+     4.699999999999999,
+     "carry"
+    ],
+    [
+     7.699999999999999,
+     "hunchIdle"
+    ]
+   ],
+   "eyes": [
+    [
+     0,
+     "red"
+    ],
+    [
+     4.8,
+     "gold",
+     {
+      "dur": 2
+     }
+    ],
+    [
+     7.6,
+     "red",
+     {
+      "dur": 0.05
+     }
+    ]
+   ]
+  },
+  "LULU": {
+   "troupe": "LITTLE",
+   "costume": "LULU",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -27.5,
+    62.887,
+    -180.8
+   ],
+   "yaw": -100,
+   "marks": [
+    [
+     1.5,
+     {
+      "origin": [
+       -36,
+       62.887,
+       -184
+      ],
+      "yaw": -90
+     }
+    ]
+   ],
+   "faces": [
+    [
+     0,
+     "shock"
+    ],
+    [
+     4.8,
+     "smile"
+    ]
+   ],
+   "clips": [
+    [
+     0,
+     "idle"
+    ],
+    [
+     4.8,
+     "cradled"
+    ]
+   ],
+   "carriedBy": [
+    [
+     4.8,
+     {
+      "by": "DEER",
+      "carry": "cradle"
+     }
+    ]
+   ],
+   "visible": [
+    [
+     0,
+     true
+    ],
+    [
+     7.499999999999999,
+     false
+    ]
+   ]
+  }
+ },
+ "fx3": [
+  {
+   "kind": "campfire",
+   "id": "campfire",
+   "at": [
+    -40,
+    62.927,
+    -178
+   ],
+   "seed": 3,
+   "replaceCamp": true,
+   "light": {
+    "i": 3.4,
+    "range": 14
+   },
+   "out": {
+    "at": 6.8999999999999995,
+    "dur": 0.6
+   }
+  }
+ ],
+ "shots": [
+  {
+   "id": "N_wide",
+   "at": 0,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -21,
+     67.51,
+     -182.5
+    ],
+    "target": [
+     -51,
+     70.17,
+     -180.6
+    ],
+    "fov": 74
+   },
+   "to": {
+    "position": [
+     -21,
+     67.51,
+     -182.5
+    ],
+    "target": [
+     -51,
+     70.17,
+     -180.6
+    ],
+    "fov": 74
+   },
+   "see": [
+    "DEER",
+    "LULU"
+   ]
+  },
+  {
+   "id": "N_skull",
+   "at": 1.5,
+   "move": "push",
+   "size": "ecu",
+   "from": {
+    "position": [
+     -40.51,
+     75.63,
+     -184.21
+    ],
+    "target": [
+     -49.74,
+     78.56,
+     -184
+    ],
+    "fov": 24
+   },
+   "to": {
+    "position": [
+     -40.51,
+     75.63,
+     -184.21
+    ],
+    "target": [
+     -49.74,
+     78.56,
+     -184
+    ],
+    "fov": 24
+   },
+   "see": [
+    "DEER"
+   ]
+  },
+  {
+   "id": "N_carry",
+   "at": 6.1,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -32.97,
+     75.91,
+     -169.66
+    ],
+    "target": [
+     -43.47,
+     76.01,
+     -179.16
+    ],
+    "fov": 46
+   },
+   "to": {
+    "position": [
+     -32.97,
+     75.91,
+     -169.66
+    ],
+    "target": [
+     -43.47,
+     76.01,
+     -179.16
+    ],
+    "fov": 46
+   },
+   "see": [
+    "DEER",
+    "LULU"
+   ]
+  },
+  {
+   "id": "N_unlit",
+   "at": 7.699999999999999,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -36.93,
+     66.09,
+     -185.3
+    ],
+    "target": [
+     -49.93,
+     76.07,
+     -185.3
+    ],
+    "fov": 74
+   },
+   "to": {
+    "position": [
+     -36.93,
+     66.09,
+     -185.3
+    ],
+    "target": [
+     -49.93,
+     76.07,
+     -185.3
+    ],
+    "fov": 74
+   },
+   "see": [
+    "DEER"
+   ],
+   "unlit": true
+  }
+ ]
+}

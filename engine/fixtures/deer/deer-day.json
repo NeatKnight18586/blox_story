@@ -1,0 +1,586 @@
+{
+ "slug": "_deer-day",
+ "note": "THE DEER final design sheet, day (engine/fixtures/deer/make-deer.js)",
+ "fps": 60,
+ "format": 8,
+ "world": "parts/city/world.js",
+ "location": "city",
+ "rig": "r6",
+ "faceStyle": "v6",
+ "acting": 6,
+ "labels": false,
+ "lookV3": true,
+ "end": 14.6,
+ "look4": "v3Day",
+ "cast": {
+  "DEER": {
+   "creature6": "cast/deer.json",
+   "origin": [
+    -51.71,
+    62.937,
+    -184
+   ],
+   "yaw": 90,
+   "marks": [
+    [
+     0,
+     {
+      "origin": [
+       -51.71,
+       62.937,
+       -184
+      ],
+      "yaw": 90
+     }
+    ],
+    [
+     1,
+     {
+      "origin": [
+       -51.309935997733454,
+       62.89,
+       -182.900833187436
+      ],
+      "yaw": 130
+     }
+    ],
+    [
+     2,
+     {
+      "origin": [
+       -50,
+       62.887,
+       -182.29
+      ],
+      "yaw": 180
+     }
+    ],
+    [
+     3,
+     {
+      "origin": [
+       -48.29,
+       62.887,
+       -184
+      ],
+      "yaw": 270
+     }
+    ],
+    [
+     4.2,
+     {
+      "origin": [
+       -50,
+       62.887,
+       -182.29
+      ],
+      "yaw": 180
+     }
+    ],
+    [
+     8.6,
+     {
+      "origin": [
+       -51.71,
+       62.937,
+       -184
+      ],
+      "yaw": 90
+     }
+    ],
+    [
+     9.6,
+     {
+      "origin": [
+       -51.309935997733454,
+       62.89,
+       -182.900833187436
+      ],
+      "yaw": 130
+     }
+    ],
+    [
+     10.6,
+     {
+      "origin": [
+       -50,
+       62.887,
+       -182.29
+      ],
+      "yaw": 180
+     }
+    ],
+    [
+     11.6,
+     {
+      "origin": [
+       -51.71,
+       62.937,
+       -184
+      ],
+      "yaw": 90
+     }
+    ],
+    [
+     12.6,
+     {
+      "origin": [
+       -51.309935997733454,
+       62.89,
+       -182.900833187436
+      ],
+      "yaw": 130
+     }
+    ],
+    [
+     13.6,
+     {
+      "origin": [
+       -50,
+       62.887,
+       -182.29
+      ],
+      "yaw": 180
+     }
+    ]
+   ],
+   "clips": [
+    [
+     0,
+     "stillWatch"
+    ],
+    [
+     4.2,
+     "stalkWalk"
+    ],
+    [
+     8.3,
+     "stillWatch"
+    ]
+   ],
+   "phase": 0,
+   "eyes": [
+    [
+     0,
+     "red"
+    ]
+   ],
+   "visible": [
+    [
+     0,
+     true
+    ],
+    [
+     11.6,
+     false
+    ]
+   ]
+  }
+ },
+ "fx3": [
+  {
+   "kind": "campfire",
+   "id": "campfire",
+   "at": [
+    -40,
+    62.927,
+    -178
+   ],
+   "seed": 3,
+   "replaceCamp": true
+  }
+ ],
+ "shots": [
+  {
+   "id": "D_front",
+   "at": 0,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -23,
+     71.82,
+     -184
+    ],
+    "target": [
+     -50,
+     71.97,
+     -184
+    ],
+    "fov": 60
+   },
+   "to": {
+    "position": [
+     -23,
+     71.82,
+     -184
+    ],
+    "target": [
+     -50,
+     71.97,
+     -184
+    ],
+    "fov": 60
+   },
+   "see": [
+    "DEER"
+   ]
+  },
+  {
+   "id": "D_3/4",
+   "at": 1,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -23,
+     71.82,
+     -184
+    ],
+    "target": [
+     -50,
+     71.97,
+     -184
+    ],
+    "fov": 60
+   },
+   "to": {
+    "position": [
+     -23,
+     71.82,
+     -184
+    ],
+    "target": [
+     -50,
+     71.97,
+     -184
+    ],
+    "fov": 60
+   },
+   "see": [
+    "DEER"
+   ]
+  },
+  {
+   "id": "D_side",
+   "at": 2,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -23,
+     71.82,
+     -184
+    ],
+    "target": [
+     -50,
+     71.97,
+     -184
+    ],
+    "fov": 60
+   },
+   "to": {
+    "position": [
+     -23,
+     71.82,
+     -184
+    ],
+    "target": [
+     -50,
+     71.97,
+     -184
+    ],
+    "fov": 60
+   },
+   "see": [
+    "DEER"
+   ]
+  },
+  {
+   "id": "D_back",
+   "at": 3,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -23,
+     71.82,
+     -184
+    ],
+    "target": [
+     -50,
+     71.97,
+     -184
+    ],
+    "fov": 60
+   },
+   "to": {
+    "position": [
+     -23,
+     71.82,
+     -184
+    ],
+    "target": [
+     -50,
+     71.97,
+     -184
+    ],
+    "fov": 60
+   },
+   "see": [
+    "DEER"
+   ]
+  },
+  {
+   "id": "D_walk",
+   "at": 4,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -23,
+     71.82,
+     -184
+    ],
+    "target": [
+     -50,
+     71.97,
+     -184
+    ],
+    "fov": 60
+   },
+   "to": {
+    "position": [
+     -23,
+     71.82,
+     -184
+    ],
+    "target": [
+     -50,
+     71.97,
+     -184
+    ],
+    "fov": 60
+   },
+   "see": [
+    "DEER"
+   ]
+  },
+  {
+   "id": "D_sil0",
+   "at": 8.6,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -19,
+     71.82,
+     -184
+    ],
+    "target": [
+     -50,
+     71.97,
+     -184
+    ],
+    "fov": 60
+   },
+   "to": {
+    "position": [
+     -19,
+     71.82,
+     -184
+    ],
+    "target": [
+     -50,
+     71.97,
+     -184
+    ],
+    "fov": 60
+   },
+   "see": [
+    "DEER"
+   ],
+   "unlit": true
+  },
+  {
+   "id": "D_sil1",
+   "at": 9.6,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -19,
+     71.82,
+     -184
+    ],
+    "target": [
+     -50,
+     71.97,
+     -184
+    ],
+    "fov": 60
+   },
+   "to": {
+    "position": [
+     -19,
+     71.82,
+     -184
+    ],
+    "target": [
+     -50,
+     71.97,
+     -184
+    ],
+    "fov": 60
+   },
+   "see": [
+    "DEER"
+   ],
+   "unlit": true
+  },
+  {
+   "id": "D_sil2",
+   "at": 10.6,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -19,
+     71.82,
+     -184
+    ],
+    "target": [
+     -50,
+     71.97,
+     -184
+    ],
+    "fov": 60
+   },
+   "to": {
+    "position": [
+     -19,
+     71.82,
+     -184
+    ],
+    "target": [
+     -50,
+     71.97,
+     -184
+    ],
+    "fov": 60
+   },
+   "see": [
+    "DEER"
+   ],
+   "unlit": true
+  },
+  {
+   "id": "D_silh0",
+   "at": 11.6,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -19,
+     71.82,
+     -184
+    ],
+    "target": [
+     -50,
+     71.97,
+     -184
+    ],
+    "fov": 60
+   },
+   "to": {
+    "position": [
+     -19,
+     71.82,
+     -184
+    ],
+    "target": [
+     -50,
+     71.97,
+     -184
+    ],
+    "fov": 60
+   },
+   "see": [
+    "DEER"
+   ],
+   "unlit": true
+  },
+  {
+   "id": "D_silh1",
+   "at": 12.6,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -19,
+     71.82,
+     -184
+    ],
+    "target": [
+     -50,
+     71.97,
+     -184
+    ],
+    "fov": 60
+   },
+   "to": {
+    "position": [
+     -19,
+     71.82,
+     -184
+    ],
+    "target": [
+     -50,
+     71.97,
+     -184
+    ],
+    "fov": 60
+   },
+   "see": [
+    "DEER"
+   ],
+   "unlit": true
+  },
+  {
+   "id": "D_silh2",
+   "at": 13.6,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -19,
+     71.82,
+     -184
+    ],
+    "target": [
+     -50,
+     71.97,
+     -184
+    ],
+    "fov": 60
+   },
+   "to": {
+    "position": [
+     -19,
+     71.82,
+     -184
+    ],
+    "target": [
+     -50,
+     71.97,
+     -184
+    ],
+    "fov": 60
+   },
+   "see": [
+    "DEER"
+   ],
+   "unlit": true
+  }
+ ]
+}

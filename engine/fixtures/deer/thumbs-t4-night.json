@@ -1,0 +1,130 @@
+{
+ "slug": "_deer-t4-night",
+ "note": "Deer thumbnail t4 night stage (make-thumbs.js)",
+ "fps": 60,
+ "format": 8,
+ "world": "parts/city/world.js",
+ "location": "city",
+ "rig": "r6",
+ "faceStyle": "v6",
+ "acting": 6,
+ "labels": false,
+ "lookV3": true,
+ "end": 2,
+ "look4": "v3ForestNight",
+ "cast": {
+  "DEER": {
+   "creature6": "cast/deer-t4.json",
+   "origin": [
+    -40,
+    62.887,
+    -184.5
+   ],
+   "clips": [
+    [
+     0,
+     "idleBreath"
+    ]
+   ],
+   "eyes": [
+    [
+     0,
+     "red"
+    ]
+   ],
+   "yaw": 10,
+   "marks": [
+    [
+     0,
+     {
+      "origin": [
+       -40,
+       62.887,
+       -184.5
+      ],
+      "yaw": 10
+     }
+    ]
+   ]
+  },
+  "LULU": {
+   "troupe": "LITTLE",
+   "costume": "LULU",
+   "style": "v5",
+   "faceStyle": "v6",
+   "origin": [
+    -41.5,
+    62.887,
+    -177
+   ],
+   "yaw": 180,
+   "faces": [
+    [
+     0,
+     "shock"
+    ]
+   ],
+   "clips": [
+    [
+     0,
+     "idle"
+    ]
+   ]
+  }
+ },
+ "fx3": [
+  {
+   "kind": "campfire",
+   "id": "campfire",
+   "at": [
+    -40,
+    62.927,
+    -177
+   ],
+   "seed": 3,
+   "replaceCamp": true,
+   "light": {
+    "i": 3.2,
+    "range": 8
+   }
+  }
+ ],
+ "shots": [
+  {
+   "id": "NIGHT",
+   "at": 0,
+   "move": "push",
+   "size": "wide",
+   "from": {
+    "position": [
+     -40,
+     66.087,
+     -170.5
+    ],
+    "target": [
+     -40,
+     68.05,
+     -184.5
+    ],
+    "fov": 69.4
+   },
+   "to": {
+    "position": [
+     -40,
+     66.087,
+     -170.5
+    ],
+    "target": [
+     -40,
+     68.05,
+     -184.5
+    ],
+    "fov": 69.4
+   },
+   "see": [
+    "DEER",
+    "LULU"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "night": [
+  [
+   "(a) wide 32 studs",
+   54
+  ],
+  [
+   "(b) skull ECU",
+   252
+  ],
+  [
+   "(d) gold eyes, carrying Lulu",
+   420
+  ],
+  [
+   "(c) eyes only (dark)",
+   546
+  ]
+ ],
+ "day": [
+  [
+   "day front",
+   30
+  ],
+  [
+   "day 3/4",
+   90
+  ],
+  [
+   "day side",
+   150
+  ],
+  [
+   "day back",
+   210
+  ],
+  [
+   "stalkWalk 1",
+   324
+  ],
+  [
+   "stalkWalk 2",
+   375
+  ],
+  [
+   "stalkWalk 3",
+   426
+  ],
+  [
+   "stalkWalk 4",
+   477
+  ],
+  [
+   "sil front",
+   546
+  ],
+  [
+   "sil front hidden",
+   726
+  ],
+  [
+   "sil 3/4",
+   606
+  ],
+  [
+   "sil 3/4 hidden",
+   786
+  ],
+  [
+   "sil side",
+   666
+  ],
+  [
+   "sil side hidden",
+   846
+  ]
+ ]
+}

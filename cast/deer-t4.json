@@ -1,0 +1,986 @@
+{
+ "name": "T4 ANTLER CROWN",
+ "bodyKind": "creature6",
+ "note": "Antler crown: 8 long vertical moss-green slabs (0.15 thick, 10-12 long) hang from the shoulders to the ground and hide the limbs; a huge rack (span 14) on a short dark head; only the eyes show.",
+ "clipsFile": "cast/clips/deer-t.json",
+ "r6Clips": [],
+ "scale": 1,
+ "body": {
+  "hinge": 0.62,
+  "leg": {
+   "upper": 3.0,
+   "lower": 3.0,
+   "cannon": 1.0,
+   "hoof": 0.5,
+   "t": 0.7,
+   "tl": 0.7,
+   "tc": 0.6,
+   "x": 0.6,
+   "z": 0,
+   "hipY": 7.5
+  },
+  "torso": [
+   {
+    "name": "torso",
+    "c": [
+     0,
+     9.75,
+     0
+    ],
+    "size": [
+     2.0,
+     4.5,
+     1.6
+    ]
+   }
+  ],
+  "shoulder": {
+   "x": 1.4,
+   "y": 11.7,
+   "z": 0
+  },
+  "arm": {
+   "upper": 4.0,
+   "lower": 3.5,
+   "hand": 1.0,
+   "t": 0.7,
+   "tl": 0.7
+  },
+  "neck": {
+   "at": [
+    0,
+    12.0,
+    0.2
+   ],
+   "len": 1.2,
+   "t": 1.0
+  },
+  "head": {
+   "c": [
+    0,
+    0.5,
+    0.4
+   ],
+   "size": [
+    1.5,
+    1.4,
+    1.6
+   ]
+  },
+  "antlers": {
+   "at": [
+    0,
+    1.2,
+    0.2
+   ]
+  },
+  "rest": {}
+ },
+ "rim": {
+  "moon": [
+   0.17,
+   0.23,
+   0.38
+  ],
+  "sky": [
+   0.07,
+   0.07,
+   0.07
+  ],
+  "fire": [
+   1.7,
+   0.74,
+   0.3
+  ]
+ },
+ "materials": {
+  "deer": {
+   "kind": "std",
+   "color": "#6B4A2E",
+   "roughness": 0.6
+  },
+  "dark": {
+   "kind": "std",
+   "color": "#3A2818",
+   "roughness": 0.6
+  },
+  "tan": {
+   "kind": "std",
+   "color": "#C9B48A",
+   "roughness": 0.6
+  },
+  "bone": {
+   "kind": "std",
+   "color": "#BDB3A0",
+   "roughness": 0.6
+  },
+  "moss": {
+   "kind": "std",
+   "color": "#3E5A22",
+   "roughness": 0.6
+  }
+ },
+ "parts": [
+  {
+   "joint": "torso",
+   "mesh": "box",
+   "size": [
+    1.75,
+    10.5,
+    0.15
+   ],
+   "offset": [
+    0.842,
+    6.85,
+    2.033
+   ],
+   "material": "moss",
+   "rot": [
+    0,
+    22.5,
+    0
+   ]
+  },
+  {
+   "joint": "torso",
+   "mesh": "box",
+   "size": [
+    1.75,
+    11.5,
+    0.15
+   ],
+   "offset": [
+    1.802,
+    6.35,
+    0.746
+   ],
+   "material": "moss",
+   "rot": [
+    0,
+    67.5,
+    0
+   ]
+  },
+  {
+   "joint": "torso",
+   "mesh": "box",
+   "size": [
+    1.75,
+    12,
+    0.15
+   ],
+   "offset": [
+    2.033,
+    6.1,
+    -0.842
+   ],
+   "material": "moss",
+   "rot": [
+    0,
+    112.5,
+    0
+   ]
+  },
+  {
+   "joint": "torso",
+   "mesh": "box",
+   "size": [
+    1.75,
+    11,
+    0.15
+   ],
+   "offset": [
+    0.746,
+    6.6,
+    -1.802
+   ],
+   "material": "moss",
+   "rot": [
+    0,
+    157.5,
+    0
+   ]
+  },
+  {
+   "joint": "torso",
+   "mesh": "box",
+   "size": [
+    1.75,
+    12,
+    0.15
+   ],
+   "offset": [
+    -0.842,
+    6.1,
+    -2.033
+   ],
+   "material": "moss",
+   "rot": [
+    0,
+    202.5,
+    0
+   ]
+  },
+  {
+   "joint": "torso",
+   "mesh": "box",
+   "size": [
+    1.75,
+    10.8,
+    0.15
+   ],
+   "offset": [
+    -1.802,
+    6.7,
+    -0.746
+   ],
+   "material": "moss",
+   "rot": [
+    0,
+    247.5,
+    0
+   ]
+  },
+  {
+   "joint": "torso",
+   "mesh": "box",
+   "size": [
+    1.75,
+    11.7,
+    0.15
+   ],
+   "offset": [
+    -2.033,
+    6.25,
+    0.842
+   ],
+   "material": "moss",
+   "rot": [
+    0,
+    292.5,
+    0
+   ]
+  },
+  {
+   "joint": "torso",
+   "mesh": "box",
+   "size": [
+    1.75,
+    12,
+    0.15
+   ],
+   "offset": [
+    -0.746,
+    6.1,
+    1.802
+   ],
+   "material": "moss",
+   "rot": [
+    0,
+    337.5,
+    0
+   ]
+  },
+  {
+   "joint": "torso",
+   "mesh": "box",
+   "size": [
+    2.0,
+    4.5,
+    1.6
+   ],
+   "offset": [
+    0,
+    9.75,
+    0
+   ],
+   "material": "dark"
+  },
+  {
+   "joint": "neck",
+   "mesh": "box",
+   "size": [
+    1.0,
+    1.2,
+    1.0
+   ],
+   "offset": [
+    0,
+    0.6,
+    0
+   ],
+   "material": "dark"
+  },
+  {
+   "joint": "head",
+   "mesh": "box",
+   "size": [
+    1.5,
+    1.4,
+    1.6
+   ],
+   "offset": [
+    0,
+    0.5,
+    0.4
+   ],
+   "material": "dark"
+  },
+  {
+   "joint": "head",
+   "mesh": "box",
+   "size": [
+    1.0,
+    0.5,
+    0.15
+   ],
+   "offset": [
+    0,
+    0.15,
+    1.25
+   ],
+   "material": "dark"
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.6,
+    1.85,
+    0.6
+   ],
+   "offset": [
+    -1.161,
+    0.379,
+    -0.16
+   ],
+   "material": "tan",
+   "rot": [
+    -10.7,
+    -6.479,
+    62.297
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.561,
+    1.716,
+    0.561
+   ],
+   "offset": [
+    -2.598,
+    1.164,
+    -0.44
+   ],
+   "material": "tan",
+   "rot": [
+    -8.741,
+    -4.882,
+    58.307
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.523,
+    1.565,
+    0.523
+   ],
+   "offset": [
+    -3.863,
+    1.986,
+    -0.612
+   ],
+   "material": "tan",
+   "rot": [
+    -4.066,
+    -2.096,
+    54.541
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.484,
+    1.422,
+    0.484
+   ],
+   "offset": [
+    -4.944,
+    2.826,
+    -0.627
+   ],
+   "material": "tan",
+   "rot": [
+    3.146,
+    1.442,
+    49.25
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.446,
+    1.304,
+    0.446
+   ],
+   "offset": [
+    -5.826,
+    3.678,
+    -0.469
+   ],
+   "material": "tan",
+   "rot": [
+    11.989,
+    4.528,
+    41.261
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.407,
+    1.213,
+    0.407
+   ],
+   "offset": [
+    -6.487,
+    4.541,
+    -0.154
+   ],
+   "material": "tan",
+   "rot": [
+    20.711,
+    5.599,
+    29.961
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.369,
+    1.138,
+    0.369
+   ],
+   "offset": [
+    -6.879,
+    5.411,
+    0.269
+   ],
+   "material": "tan",
+   "rot": [
+    27.047,
+    3.322,
+    13.752
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.372,
+    2.558,
+    0.372
+   ],
+   "offset": [
+    -3.515,
+    2.753,
+    -0.397
+   ],
+   "material": "tan",
+   "rot": [
+    7.735,
+    0.769,
+    11.342
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.5,
+    0.3,
+    0.5
+   ],
+   "offset": [
+    -3.275,
+    1.689,
+    -0.561
+   ],
+   "material": "moss"
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.372,
+    2.775,
+    0.372
+   ],
+   "offset": [
+    -4.72,
+    3.698,
+    -0.556
+   ],
+   "material": "tan",
+   "rot": [
+    4.618,
+    0.473,
+    11.697
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.372,
+    2.121,
+    0.372
+   ],
+   "offset": [
+    -5.751,
+    4.196,
+    -0.507
+   ],
+   "material": "tan",
+   "rot": [
+    4.855,
+    0.781,
+    18.275
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.5,
+    0.3,
+    0.5
+   ],
+   "offset": [
+    -5.437,
+    3.37,
+    -0.592
+   ],
+   "material": "moss"
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.372,
+    2.089,
+    0.372
+   ],
+   "offset": [
+    -6.508,
+    5.044,
+    -0.265
+   ],
+   "material": "tan",
+   "rot": [
+    4.765,
+    0.725,
+    17.29
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.372,
+    1.632,
+    0.372
+   ],
+   "offset": [
+    -6.953,
+    5.697,
+    0.141
+   ],
+   "material": "tan",
+   "rot": [
+    7.836,
+    1.029,
+    14.944
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.5,
+    0.3,
+    0.5
+   ],
+   "offset": [
+    -6.759,
+    5.094,
+    0.038
+   ],
+   "material": "moss"
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.36,
+    2.464,
+    0.36
+   ],
+   "offset": [
+    -1.261,
+    0.629,
+    0.64
+   ],
+   "material": "tan",
+   "rot": [
+    73.208,
+    -31.233,
+    -41.244
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.6,
+    1.88,
+    0.6
+   ],
+   "offset": [
+    1.172,
+    0.39,
+    -0.16
+   ],
+   "material": "tan",
+   "rot": [
+    -10.512,
+    6.331,
+    -62.026
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.561,
+    1.746,
+    0.561
+   ],
+   "offset": [
+    2.632,
+    1.198,
+    -0.44
+   ],
+   "material": "tan",
+   "rot": [
+    -8.579,
+    4.76,
+    -57.986
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.523,
+    1.593,
+    0.523
+   ],
+   "offset": [
+    3.915,
+    2.044,
+    -0.612
+   ],
+   "material": "tan",
+   "rot": [
+    -3.986,
+    2.039,
+    -54.17
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.484,
+    1.449,
+    0.484
+   ],
+   "offset": [
+    5.013,
+    2.909,
+    -0.627
+   ],
+   "material": "tan",
+   "rot": [
+    3.081,
+    -1.4,
+    -48.859
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.446,
+    1.33,
+    0.446
+   ],
+   "offset": [
+    5.908,
+    3.787,
+    -0.469
+   ],
+   "material": "tan",
+   "rot": [
+    11.725,
+    -4.387,
+    -40.914
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.407,
+    1.237,
+    0.407
+   ],
+   "offset": [
+    6.579,
+    4.674,
+    -0.154
+   ],
+   "material": "tan",
+   "rot": [
+    20.233,
+    -5.421,
+    -29.721
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.369,
+    1.161,
+    0.369
+   ],
+   "offset": [
+    6.977,
+    5.57,
+    0.269
+   ],
+   "material": "tan",
+   "rot": [
+    26.399,
+    -3.215,
+    -13.648
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.372,
+    3.221,
+    0.372
+   ],
+   "offset": [
+    3.615,
+    3.112,
+    -0.286
+   ],
+   "material": "tan",
+   "rot": [
+    10.209,
+    -0.989,
+    -11.039
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.5,
+    0.3,
+    0.5
+   ],
+   "offset": [
+    3.319,
+    1.736,
+    -0.561
+   ],
+   "material": "moss"
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.372,
+    2.976,
+    0.372
+   ],
+   "offset": [
+    4.975,
+    3.806,
+    -0.446
+   ],
+   "material": "tan",
+   "rot": [
+    8.758,
+    -1.461,
+    -18.907
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.372,
+    2.448,
+    0.372
+   ],
+   "offset": [
+    5.796,
+    4.459,
+    -0.407
+   ],
+   "material": "tan",
+   "rot": [
+    9.121,
+    -1.127,
+    -14.062
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.5,
+    0.3,
+    0.5
+   ],
+   "offset": [
+    5.513,
+    3.465,
+    -0.592
+   ],
+   "material": "moss"
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.372,
+    1.788,
+    0.372
+   ],
+   "offset": [
+    6.552,
+    5.012,
+    -0.205
+   ],
+   "material": "tan",
+   "rot": [
+    9.748,
+    -1.487,
+    -17.312
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.372,
+    1.559,
+    0.372
+   ],
+   "offset": [
+    7.03,
+    5.804,
+    0.18
+   ],
+   "material": "tan",
+   "rot": [
+    11.356,
+    -1.405,
+    -14.062
+   ]
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.5,
+    0.3,
+    0.5
+   ],
+   "offset": [
+    6.855,
+    5.24,
+    0.038
+   ],
+   "material": "moss"
+  },
+  {
+   "joint": "antlers",
+   "mesh": "box",
+   "size": [
+    0.36,
+    2.48,
+    0.36
+   ],
+   "offset": [
+    1.272,
+    0.64,
+    0.64
+   ],
+   "material": "tan",
+   "rot": [
+    72.937,
+    31.719,
+    42.051
+   ]
+  }
+ ],
+ "eyes": {
+  "joint": "head",
+  "at": [
+   [
+    -0.42,
+    0.62,
+    1.22
+   ],
+   [
+    0.42,
+    0.62,
+    1.22
+   ]
+  ],
+  "size": 0.12,
+  "halo": 3.0,
+  "haloK": 0.9,
+  "transition": 2.0,
+  "states": {
+   "red": {
+    "color": "#FF2A1F",
+    "hdr": 7.0,
+    "scale": 1.0
+   },
+   "gold": {
+    "color": "#FFC23A",
+    "hdr": 4.0,
+    "scale": 1.4
+   }
+  }
+ }
+}
