@@ -1,0 +1,55 @@
+// stories/99nights/picker.js — SHOT PICKER rows for "99 Nights" (story-local data): one entry per PICTURE_LOCK row = the frame to judge, the place,
+// the MUST SEE subject (cast name | anchor), the insert object, the group, the action point. Then scripts/v2/shotpick.js renders 6 candidates per row,
+// scores them and pre-picks; scripts/v2/picksheet.py draws review/99nights/picks-N.png.
+//   node stories/99nights/previs.js && node stories/99nights/picker.js && node scripts/v2/shotpick.js --rows stories/99nights/build/pick-rows.json
+//   && python3 scripts/v2/picksheet.py --rows stories/99nights/build/pick-rows.json --out review/99nights/picks
+import {readFileSync, writeFileSync} from 'node:fs';
+import {SETS, TENTS, TENT_FIRES, CLIFF_Y, GLOW_FAR} from './world.js';
+
+const D = 'stories/99nights', F = 60, r3 = v => +v.toFixed(3);
+const spec = JSON.parse(readFileSync(`${D}/episode.json`, 'utf8')), see = JSON.parse(readFileSync(`${D}/build/see.json`, 'utf8'));
+const LOCK = JSON.parse(readFileSync(`${D}/build/lock2brief.json`, 'utf8')).rows, END = spec.end;
+const [CX, CZ] = SETS.camp, [VX, VZ] = SETS.cave, [KX, KZ] = SETS.cliff, [TX, TZ] = SETS.tree;
+// MUST SEE objects (world.js anchors + previs.js AP): p = the point, H = its size (studs), face = the side it shows (x, z), from = a fixed viewpoint for the insert
+const t0 = TENTS[0], hm = [(t0.x * .72 + t0.x + 6) / 2, (t0.z * .72 + 1 + t0.z + 24) / 2], tl = Math.hypot(t0.x, t0.z);
+const AN = {board: {p: [5.87, 5.3, -9.96], H: 3.2, face: [-.342, -.94]}, axeCamp: {p: [-8.6, .45, 3.2], H: 1.6}, axeCave: {p: [VX + 3.9, .45, VZ - 7.3], H: 1.6},
+  hoof: {p: [hm[0], .3, hm[1]], H: 2.5, face: [(t0.x * .72 - hm[0]) / 30, 1]}, tent0: {p: [t0.x * .93, 2.2, t0.z * .93], H: 4.5, face: [-t0.x / tl, -t0.z / tl]},
+  tentfire0: {p: [TENT_FIRES[0][0], .6, TENT_FIRES[0][2]], H: 2.2}, tents3: {p: [(TENTS[1].x + TENTS[2].x + TENTS[3].x) / 3, 2.2, (TENTS[1].z + TENTS[2].z + TENTS[3].z) / 3], H: 9},
+  trunk: {p: [TX + 4.2, 4, TZ], H: 7, face: [-1, 0]}, campfire: {p: [CX, .8, CZ], H: 2.5}, bonfire: {p: [VX, 5, VZ], H: 12},
+  glowFar: {p: GLOW_FAR, H: 30, from: [KX + 4, CLIFF_Y + 4, KZ + 2]}, glowAhead: {p: GLOW_FAR, H: 30, from: [GLOW_FAR[0] - 36, 4, GLOW_FAR[2] - 66]}, waveFires: {p: [340, 1.5, 110], H: 60, from: [KX, CLIFF_Y + 9, KZ - 6]}};
+// places: centre, radius, ground y; `est` = an owner-approved world camera for the establishing candidate (cliff / wave)
+const PL = {camp: {c: [CX, 0, CZ], r: 15, g: 0, maxR: 25}, tree: {c: [TX + 2, 0, TZ], r: 12, g: 0}, cliff: {c: [KX, CLIFF_Y, KZ], r: 14, g: CLIFF_Y, est: {position: [KX - 6, CLIFF_Y + 9, KZ - 16], target: [KX + 14, CLIFF_Y - 6, KZ + 120], lens: 22}},
+  wave: {c: [340, 0, 110], r: 60, g: CLIFF_Y, est: {position: [KX, CLIFF_Y + 14, KZ - 10], target: [345, 0, 120], lens: 22}},
+  trail: {c: [GLOW_FAR[0] - 30, 0, GLOW_FAR[2] - 50], r: 12, g: 0}, cave: {c: [VX, 0, VZ], r: 13, g: 0, maxR: 17, view: [0, 1], est: {position: [VX + 3, 7.5, VZ + 15], target: [VX, 5.5, VZ - 6], lens: 20}}, forest: {c: [-14, 0, 11], r: 12, g: 0}, edge: {c: [-18, 0, 38], r: 12, g: 0}};
+// row → place, subject (MUST SEE), insert (E), group (F), action (D looks toward it)
+const R = {
+  1: {pl: 'camp', s: 'hero', ins: 'campfire', grp: ['hero', 'lulu', 'e0', 'e1', 'e2'], act: 'campfire'}, 2: {pl: 'camp', s: 'DEER', ins: 'face:DEER', act: 'DEER'},
+  3: {pl: 'camp', s: 'anchor:tent0', ins: 'tent0'}, 4: {pl: 'tree', s: 'anchor:trunk', ins: 'trunk'}, 5: {pl: 'camp', s: 'hero', grp: ['hero', 'lulu', 'e0', 'e1', 'e2', 'e3'], ins: 'face:lulu', act: 'campfire'},
+  6: {pl: 'camp', s: 'kevin', ins: 'face:kevin', act: 'campfire'}, 7: {pl: 'camp', s: 'hero', ins: 'face:hero', act: 'campfire'}, 8: {pl: 'camp', s: 'hero', ins: 'face:hero', act: 'campfire'},
+  9: {pl: 'camp', s: 'lulu', ins: 'face:lulu', act: 'campfire'}, 10: {pl: 'camp', s: 'anchor:tentfire0', ins: 'board', act: 'tentfire0'}, 11: {pl: 'camp', s: 'DEER', ins: 'face:DEER', act: 'DEER'},
+  12: {pl: 'camp', s: 'anchor:hoof', ins: 'hoof'}, 13: {pl: 'camp', s: 'kevin', ins: 'board', act: 'campfire'}, 14: {pl: 'camp', s: 'kevin', ins: 'axeCamp', act: 'campfire'},
+  15: {pl: 'camp', s: 'anchor:tents3', ins: 'board'}, 16: {pl: 'camp', s: 'hero', ins: 'face:hero', act: 'glowCampDir'}, 17: {pl: 'cliff', s: 'anchor:glowFar', ins: 'glowFar'},
+  18: {pl: 'camp', s: 'hero', ins: 'campfire', act: 'campfire'}, 19: {pl: 'wave', s: 'anchor:waveFires', ins: 'waveFires'}, 20: {pl: 'camp', s: 'lulu', ins: 'face:lulu', act: 'campfire'},
+  21: {pl: 'camp', s: 'DEER', ins: 'face:DEER', act: 'DEER'}, 22: {pl: 'camp', s: 'DEER', grp: ['DEER', 'lulu'], ins: 'face:lulu', act: 'DEER'}, 23: {pl: 'camp', s: 'DEER', ins: 'face:DEER', act: 'DEER'},
+  24: {pl: 'camp', s: 'e0', grp: ['e0', 'e1', 'e2', 'e3', 'e4', 'e5'], ins: 'face:e0', act: 'campfire'}, 25: {pl: 'camp', s: 'hero', ins: 'face:hero', act: 'heroAhead'},
+  26: {pl: 'trail', s: 'hero', ins: 'glowAhead', act: 'glowFar'}, 27: {pl: 'cave', s: 'anchor:bonfire', ins: 'bonfire'}, 28: {pl: 'cave', s: 'mia', grp: ['mia', 'kevin', 'e0', 'e1', 'e2', 'hero'], ins: 'face:mia', act: 'bonfire'},
+  29: {pl: 'cave', s: 'lulu', grp: ['lulu', 'mia', 'kevin', 'e0', 'e1'], ins: 'face:lulu', act: 'bonfire'}, 30: {pl: 'cave', s: 'kevin', ins: 'face:kevin', act: 'bonfire'},
+  31: {pl: 'cave', s: 'DEER', grp: ['DEER', 'mia', 'kevin', 'lulu'], ins: 'face:DEER', act: 'bonfire'}, 32: {pl: 'forest', s: 'DEER', grp: ['DEER', 'e1'], ins: 'face:e1', act: 'DEER'},
+  33: {pl: 'cave', s: 'DEER', ins: 'axeCave', act: 'axeCave'}, 34: {pl: 'cave', s: 'anchor:bonfire', ins: 'bonfire'}, 35: {pl: 'cave', s: 'hero', grp: ['hero', 'e0', 'e1', 'e2'], ins: 'face:hero', act: 'bonfire'},
+  36: {pl: 'cave', s: 'anchor:bonfire', ins: 'bonfire', grp: ['hero', 'e0', 'e1', 'e2']}, 37: {pl: 'cave', s: 'DEER', ins: 'face:DEER', act: 'DEER'},
+  38: {pl: 'edge', s: 'hero', grp: ['hero', 'e0', 'e1', 'e2', 'e3', 'e4'], ins: 'board', act: 'heroAhead'}, 39: {pl: 'camp', s: 'DEER', ins: 'feet:DEER', act: 'DEER'},
+  40: {pl: 'camp', s: 'DEER', grp: ['hero', 'lulu', 'DEER'], ins: 'face:DEER', act: 'DEER'}, 41: {pl: 'camp', s: 'hero', grp: ['hero', 'kevin', 'lulu', 'DEER'], ins: 'face:kevin', act: 'DEER'},
+  42: {pl: 'camp', s: 'hero', grp: ['hero', 'DEER'], ins: 'face:DEER', act: 'DEER'}};
+const ACT = {campfire: AN.campfire.p, tentfire0: AN.tentfire0.p, glowFar: GLOW_FAR, bonfire: AN.bonfire.p, axeCave: AN.axeCave.p, glowCampDir: [-30, 3, -60]};
+// the lock's camera intent → preferred candidate types (tie-break only; the auto-score decides)
+const preferOf = cam => { const c = cam.toLowerCase(), out = [];
+  for (const [re, t] of [[/ecu|crash|push-in cu|\bcu\b/, 'E'], [/establish/, 'A'], [/two|three-shot|group|around the circle|along the line|lateral/, 'F'], [/low/, 'C'], [/follow|behind/, 'D'], [/mcu|`frame`|frame/, 'B'], [/glide|drift|push|reveal|whip|crane/, 'F']]) if (re.test(c) && !out.includes(t)) out.push(t);
+  return out.slice(0, 2); };
+const frames = LOCK.map((r, i) => [Math.round(r.start * F), i + 1 < LOCK.length ? Math.round(LOCK[i + 1].start * F) : Math.round(END * F)]);
+const dawn = new Set(see.filter(s => s.set === 'camp-dawn').map(s => s.row)), cave = new Set(see.filter(s => /^cave/.test(s.set)).map(s => s.row));
+const rows = LOCK.map((L, i) => { const n = L.n, r = R[n], ss = see.filter(s => s.row === n), pick = ss.find(s => s.actors?.length) ?? ss.at(-1), [f0, f1] = frames[i];
+  const frame = Math.max(f0, Math.min(f1 - 7, pick.frame)), act = r.act && r.act !== 'DEER' && r.act !== 'heroAhead' ? ACT[r.act] : null;
+  return {row: n, frame, f0, f1, t: r3(frame / F), vo: L.line, must: L['must see'], place: r.pl, ...PL[r.pl], subject: r.s, insert: r.ins.includes(':') ? r.ins : 'anchor:' + r.ins, group: r.grp ?? null, prefer: preferOf(L['camera (flight / stop)'] ?? ''), action: act ?? r.act ?? null,
+    ...(dawn.has(n) ? {hookLight: true} : {}), ...(cave.has(n) ? {look: 'v3RobloxCave'} : {}), set: pick.set}; });
+writeFileSync(`${D}/build/pick-rows.json`, JSON.stringify({spec: `${D}/episode.json`, out: `${D}/build/pick`, review: 'review/99nights', anchors: AN, eyesK: {DEER: .74}, rows}, null, 1) + '\n');
+console.log(rows.length, 'rows →', `${D}/build/pick-rows.json`);

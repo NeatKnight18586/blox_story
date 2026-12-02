@@ -33,7 +33,10 @@ export const FLIGHT = {
   dutch: {h: 1.2, roll: 11, rollRange: [8, 15], fov: 85, fovRange: [80, 90]},
   punch: {k: .12, kRange: [.10, .15], rise: .10, settle: .4, slow: .01},
 };
-export const STOP_TYPES = ['establish', 'frame', 'follow', 'reveal', 'crash'];
+export const STOP_TYPES = ['establish', 'frame', 'follow', 'reveal', 'crash', 'fixed'];
+// opt-in `fixed` stop (E2 99nights shot picker): an explicit pose CHOSEN from rendered candidates, {type: 'fixed', t, pose: {position, target, lens | fov, roll?}};
+// the solver does not compose it, the rail only connects it to its neighbours (no other stop type changes).
+export const fixedPose = s => { const q = s.pose ?? {}; if (!q.position || !q.target) throw Error('flight stop: a fixed stop needs pose.position + pose.target'); return {position: [...q.position], target: [...q.target], fov: q.fov ?? lensFov(q.lens ?? FLIGHT.lens), roll: q.roll ?? 0, fixed: true}; };
 const D = Math.PI / 180, add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], scl = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
 const len = a => Math.hypot(a[0], a[1], a[2]), lerp = (a, b, t) => a + (b - a) * t, lerp3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), clamp01 = x => clamp(x, 0, 1), smooth = x => { x = clamp01(x); return x * x * (3 - 2 * x); };
@@ -258,6 +261,7 @@ export function buildFlight(flight, ctx) {
   for (let i = 1; i < T.length; i++) if (T[i] < T[i - 1] + FLIGHT.minGap) throw Error(`flight stop ${i}: arrives ${T[i].toFixed(2)} s, < ${FLIGHT.minGap} s after stop ${i - 1}`);
   // poses: frames / follows first, establishes from the next pose, crashes from the previous one
   const P = new Array(stops.length).fill(null);
+  stops.forEach((s, i) => { if (s.type === 'fixed') P[i] = fixedPose(s); });
   stops.forEach((s, i) => { const ty = s.type ?? 'frame'; if (ty === 'frame' || ty === 'reveal') P[i] = solveFrame(s, ctx, T[i], i, P.slice(0, i).findLast(Boolean) ?? null); else if (ty === 'follow') P[i] = solveFollow(s, ctx, T[i], i); });
   for (let sweep = 0; sweep < 2; sweep++) stops.forEach((s, i) => { const ty = s.type ?? 'frame'; if (ty === 'frame' || ty === 'reveal') P[i] = solveFrame(s, ctx, T[i], i, P.slice(0, i).findLast(Boolean) ?? null, P.slice(i + 1).find(Boolean) ?? null); });   // relaxation: each frame stop re-solved with both neighbours' offsets (parallel glides)
   for (let i = stops.length - 1; i >= 0; i--) if ((stops[i].type ?? 'frame') === 'establish') P[i] = solveEstablish(stops[i], ctx, T[i], P.slice(i + 1).find(Boolean));

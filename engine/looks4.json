@@ -2631,5 +2631,298 @@
    "base": {"skyTop": "#030a22", "skyHorizon": "#13265a", "fog": "#0b1636", "fogNear": 30, "fogFar": 230, "hemiSky": "#3a5aa8", "hemiGround": "#0e1220", "hemi": 0.42, "sun": "#a9c2ff", "sunI": 0.75, "sunEl": 34, "sunAz": -35, "rim": "#ffffff", "rimI": 0, "cloud": "#ffffff", "exposure": 1.0, "windows": 0},
    "v4": {"toneMapping": "Neutral", "envIntensity": 0.18, "clouds": null, "heightFog": null, "shadowCatcher": 0.3, "glass": {"color": "#9fc4e8", "reflect": 0.9}, "bake": {"sun": [0.5, 0.62, 1.0], "sunI": 0.3, "sky": [0.26, 0.36, 0.72], "skyI": 0.34, "ground": [0.08, 0.08, 0.12], "groundI": 0.05, "aoDist": 4, "lights": false}, "staticReflect": 0.06, "city": {"stars": 0, "lamps": 0, "windows": 0}},
    "v3": {"sky": "night", "night": {"zenith": [0.004, 0.009, 0.036], "horizon": [0.035, 0.062, 0.14], "moon": [-0.45, 0.42, -0.78], "moonR": 1.6, "stars": 1}, "exposure": 1.35, "rim": {"color": "#8fb2ff", "strength": 0.55}, "actorLift": 1.25, "bloom": 1.0, "threshold": 1.8, "plastic": {"roughness": 0.5, "envMapIntensity": 0.3}, "shadowSoft": true, "practicalK": 1, "natural": 0.8, "rain": {"fireDim": 0.35, "wet": 1.0, "exposure": 0.92}}
+  },
+ "v3RobloxNight": {
+  "note": "LOOK V3 `robloxNight` (owner 2026-12-02, 99nights shot picker): ROBLOX night, not a dark film night. Sky gradient #0B1736 → #1E2F5C with stars and a bright moon; strong cool hemisphere fill so faces read (character mean luminance ≥ 0.40, darkest pixels ≥ 0.12); shadows blue, never black; fires stay warm accents; no god rays.",
+  "base": {
+   "skyTop": "#0B1736",
+   "skyHorizon": "#1E2F5C",
+   "fog": "#1c2c58",
+   "fogNear": 45,
+   "fogFar": 300,
+   "hemiSky": "#9db4f0",
+   "hemiGround": "#7888c8",
+   "hemi": 5.4,
+   "sun": "#c8d6ff",
+   "sunI": 0.6,
+   "sunEl": 34,
+   "sunAz": -35,
+   "rim": "#ffffff",
+   "rimI": 0,
+   "cloud": "#ffffff",
+   "exposure": 1.0,
+   "windows": 0
+  },
+  "v4": {
+   "toneMapping": "Neutral",
+   "envIntensity": 0.45,
+   "clouds": null,
+   "heightFog": null,
+   "shadowCatcher": 0.3,
+   "glass": {
+    "color": "#9fc4e8",
+    "reflect": 0.9
+   },
+   "bake": {
+    "sun": [
+     0.5,
+     0.62,
+     1.0
+    ],
+    "sunI": 0.55,
+    "sky": [
+     0.26,
+     0.36,
+     0.72
+    ],
+    "skyI": 0.75,
+    "ground": [
+     0.16,
+     0.2,
+     0.36
+    ],
+    "groundI": 0.25,
+    "aoDist": 4,
+    "lights": false
+   },
+   "staticReflect": 0.06,
+   "city": {
+    "stars": 0,
+    "lamps": 0,
+    "windows": 0
+   }
+  },
+  "v3": {
+   "sky": "night",
+   "night": {
+    "zenith": [
+     0.0033,
+     0.0086,
+     0.0369
+    ],
+    "horizon": [
+     0.013,
+     0.0284,
+     0.107
+    ],
+    "moon": [
+     -0.45,
+     0.42,
+     -0.78
+    ],
+    "moonR": 3.2,
+    "stars": 1.3
+   },
+   "exposure": 1.5,
+   "rim": {
+    "color": "#a8c4ff",
+    "strength": 0.5
+   },
+   "actorLift": 1.55,
+   "bloom": 1.0,
+   "threshold": 1.8,
+   "plastic": {
+    "roughness": 0.5,
+    "envMapIntensity": 0.3
+   },
+   "shadowSoft": true,
+   "practicalK": 1,
+   "natural": 0.8,
+   "rain": {
+    "fireDim": 0.35,
+    "wet": 1.0,
+    "exposure": 0.92
+   }
   }
+ },
+ "v3RobloxCave": {
+  "note": "LOOK V3 `robloxCave` (99nights picker): the cave interior: warm bonfire fill, readable warm rock walls (no black), same Roblox night sky outside.",
+  "base": {
+   "skyTop": "#0B1736",
+   "skyHorizon": "#1E2F5C",
+   "fog": "#2a1c14",
+   "fogNear": 40,
+   "fogFar": 200,
+   "hemiSky": "#e8bc94",
+   "hemiGround": "#a07858",
+   "hemi": 2.2,
+   "sun": "#ffd2a0",
+   "sunI": 0.6,
+   "sunEl": 34,
+   "sunAz": -35,
+   "rim": "#ffffff",
+   "rimI": 0,
+   "cloud": "#ffffff",
+   "exposure": 1.0,
+   "windows": 0
+  },
+  "v4": {
+   "toneMapping": "Neutral",
+   "envIntensity": 0.45,
+   "clouds": null,
+   "heightFog": null,
+   "shadowCatcher": 0.3,
+   "glass": {
+    "color": "#9fc4e8",
+    "reflect": 0.9
+   },
+   "bake": {
+    "sun": [
+     0.5,
+     0.62,
+     1.0
+    ],
+    "sunI": 0.55,
+    "sky": [
+     0.7,
+     0.5,
+     0.32
+    ],
+    "skyI": 0.75,
+    "ground": [
+     0.4,
+     0.26,
+     0.16
+    ],
+    "groundI": 0.25,
+    "aoDist": 4,
+    "lights": false
+   },
+   "staticReflect": 0.06,
+   "city": {
+    "stars": 0,
+    "lamps": 0,
+    "windows": 0
+   }
+  },
+  "v3": {
+   "sky": "night",
+   "night": {
+    "zenith": [
+     0.0033,
+     0.0086,
+     0.0369
+    ],
+    "horizon": [
+     0.013,
+     0.0284,
+     0.107
+    ],
+    "moon": [
+     -0.45,
+     0.42,
+     -0.78
+    ],
+    "moonR": 3.2,
+    "stars": 1.3
+   },
+   "exposure": 1.5,
+   "rim": {
+    "color": "#ffc080",
+    "strength": 0.45
+   },
+   "actorLift": 1.9,
+   "bloom": 1.0,
+   "threshold": 1.8,
+   "plastic": {
+    "roughness": 0.5,
+    "envMapIntensity": 0.3
+   },
+   "shadowSoft": true,
+   "practicalK": 1,
+   "natural": 0.8,
+   "rain": {
+    "fireDim": 0.35,
+    "wet": 1.0,
+    "exposure": 0.92
+   },
+   "worldTint": [
+    1.04,
+    0.98,
+    0.9
+   ]
+  }
+ },
+ "v3RobloxDawn": {
+  "note": "LOOK V3 `robloxDawn` (99nights picker): v3Sacred without god rays (owner: remove god rays), a softer warm tint.",
+  "base": {
+   "skyTop": "#6f8fc4",
+   "skyHorizon": "#ffd29a",
+   "fog": "#e9c08a",
+   "fogNear": 25,
+   "fogFar": 300,
+   "hemiSky": "#ffd9b8",
+   "hemiGround": "#8a7a90",
+   "hemi": 2.6,
+   "sun": "#ffb766",
+   "sunI": 3.6,
+   "sunEl": 12,
+   "sunAz": 40,
+   "rim": "#ffd9a8",
+   "rimI": 0,
+   "cloud": "#ffd6b0",
+   "exposure": 1.25,
+   "windows": 0
+  },
+  "v4": {
+   "toneMapping": "Neutral",
+   "envIntensity": 0.55,
+   "clouds": null,
+   "heightFog": null,
+   "shadowCatcher": 0.45,
+   "glass": {
+    "color": "#9fc4e8",
+    "reflect": 0.9
+   },
+   "bake": {
+    "sun": [
+     1,
+     0.75,
+     0.45
+    ],
+    "sunI": 1.55,
+    "sky": [
+     0.7,
+     0.6,
+     0.5
+    ],
+    "skyI": 0.45,
+    "ground": [
+     0.6,
+     0.45,
+     0.3
+    ],
+    "groundI": 0.2,
+    "aoDist": 4.5,
+    "lights": false
+   },
+   "staticReflect": 0.1
+  },
+  "v3": {
+   "sky": "hdri",
+   "hdri": "venice_sunset_1k.hdr",
+   "hdriIntensity": 0.9,
+   "hdriRotation": 0,
+   "exposure": 2.6,
+   "rim": {
+    "color": "#ffc98a",
+    "strength": 0.55
+   },
+   "actorLift": 1.5,
+   "bloom": 0.9,
+   "threshold": 2.0,
+   "plastic": {
+    "roughness": 0.5,
+    "envMapIntensity": 0.5
+   },
+   "practicalK": 0.4,
+   "natural": 1,
+   "worldTint": [
+    1.6,
+    1.42,
+    1.2
+   ],
+   "shadowSoft": true
+  }
+ }
 }

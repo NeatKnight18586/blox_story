@@ -7,7 +7,7 @@ const argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf(`--
 const D = 'stories/99nights', OUT = `${D}/build/vo`, w = +arg('w', 360), h = +arg('h', 640), tune = argv.includes('--tune'), only = arg('rows') ? new Set(arg('rows').split(',').map(Number)) : null;
 mkdirSync(OUT, {recursive: true});
 const see = JSON.parse(readFileSync(`${D}/build/see.json`, 'utf8')).filter(s => !only || only.has(s.row));
-const KEYS_F = `${D}/keys.json`, keys = existsSync(KEYS_F) ? JSON.parse(readFileSync(KEYS_F, 'utf8')) : {}, M = existsSync(`${OUT}/measure.json`) ? JSON.parse(readFileSync(`${OUT}/measure.json`, 'utf8')) : {};
+const KEYS_F = null, keys = {},   /* PICKER pass: keys.json deleted (--tune is a no-op) */ M = existsSync(`${OUT}/measure.json`) ? JSON.parse(readFileSync(`${OUT}/measure.json`, 'utf8')) : {};
 const LUMA_GOAL = .42, LUMA_MIN = .35, LUMA_MAX = .7;   // owner: the MUST SEE subject's mean luminance >= .35 (0-1); the aim point sits at the frame centre, so the subject box = the centre 35 % x 35 %
 const server = await startServer(), browser = await launch();
 try {
@@ -29,4 +29,4 @@ try {
     await page.close();
   }
 } finally { await browser.close(); await server.close(); }
-writeFileSync(`${OUT}/measure.json`, JSON.stringify(M, null, 1)); if (tune) writeFileSync(KEYS_F, JSON.stringify(keys, null, 1) + '\n');
+writeFileSync(`${OUT}/measure.json`, JSON.stringify(M, null, 1)); 

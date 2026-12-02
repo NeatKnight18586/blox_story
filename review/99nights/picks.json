@@ -1,0 +1,1750 @@
+{
+ "note": "SHOT PICKER pre-picks (scripts/v2/shotpick.js): row → candidate (A wide · B front ¾ MS · C low hero · D OTS · E insert · F group); `stop` = the opt-in flight fixed stop (engine/flight.js). Owner reviews picks-N.png and may swap a letter.",
+ "picks": {
+  "1": {
+   "pick": "A",
+   "score": 10,
+   "prefer": [
+    "B",
+    "F"
+   ],
+   "best": 10,
+   "why": [],
+   "t": 3.1,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -11.425,
+     14.25,
+     -11.632
+    ],
+    "target": [
+     0.666,
+     2,
+     1.785
+    ],
+    "lens": 22
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -11.425,
+      14.25,
+      -11.632
+     ],
+     "target": [
+      0.666,
+      2,
+      1.785
+     ],
+     "lens": 22
+    }
+   }
+  },
+  "2": {
+   "pick": "C",
+   "score": 7.3,
+   "prefer": [
+    "F"
+   ],
+   "best": 7.3,
+   "why": [
+    "lum 0.31",
+    "2 backs of head"
+   ],
+   "t": 5.667,
+   "place": "camp",
+   "pose": {
+    "position": [
+     9.077,
+     0.7,
+     8.535
+    ],
+    "target": [
+     -8.942,
+     12.088,
+     0.512
+    ],
+    "lens": 24
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      9.077,
+      0.7,
+      8.535
+     ],
+     "target": [
+      -8.942,
+      12.088,
+      0.512
+     ],
+     "lens": 24
+    }
+   }
+  },
+  "3": {
+   "pick": "D",
+   "score": 8.9,
+   "prefer": [
+    "A",
+    "C"
+   ],
+   "best": 8.9,
+   "why": [
+    "lum 0.26"
+   ],
+   "t": 7.667,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -4.954,
+     3.2,
+     6.929
+    ],
+    "target": [
+     2.929,
+     2.2,
+     12.918
+    ],
+    "lens": 30
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -4.954,
+      3.2,
+      6.929
+     ],
+     "target": [
+      2.929,
+      2.2,
+      12.918
+     ],
+     "lens": 30
+    }
+   }
+  },
+  "4": {
+   "pick": "A",
+   "score": 8.7,
+   "prefer": [
+    "F"
+   ],
+   "best": 9.5,
+   "why": [
+    "lum 0.23"
+   ],
+   "t": 10.133,
+   "place": "tree",
+   "pose": {
+    "position": [
+     158.883,
+     12,
+     5.575
+    ],
+    "target": [
+     173.1,
+     2,
+     0
+    ],
+    "lens": 22
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      158.883,
+      12,
+      5.575
+     ],
+     "target": [
+      173.1,
+      2,
+      0
+     ],
+     "lens": 22
+    }
+   }
+  },
+  "5": {
+   "pick": "A",
+   "score": 10,
+   "prefer": [
+    "F"
+   ],
+   "best": 10,
+   "why": [],
+   "t": 12.1,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -11.423,
+     14.25,
+     -11.642
+    ],
+    "target": [
+     0.667,
+     2,
+     1.781
+    ],
+    "lens": 22
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -11.423,
+      14.25,
+      -11.642
+     ],
+     "target": [
+      0.667,
+      2,
+      1.781
+     ],
+     "lens": 22
+    }
+   }
+  },
+  "6": {
+   "pick": "E",
+   "score": 10,
+   "prefer": [
+    "B"
+   ],
+   "best": 10,
+   "why": [],
+   "t": 14.267,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -0.574,
+     4.331,
+     -1.252
+    ],
+    "target": [
+     -3.181,
+     4.029,
+     2.206
+    ],
+    "lens": 60
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -0.574,
+      4.331,
+      -1.252
+     ],
+     "target": [
+      -3.181,
+      4.029,
+      2.206
+     ],
+     "lens": 60
+    }
+   }
+  },
+  "7": {
+   "pick": "B",
+   "score": 10,
+   "prefer": [
+    "B"
+   ],
+   "best": 10,
+   "why": [],
+   "t": 15.267,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -1.777,
+     3.465,
+     1.144
+    ],
+    "target": [
+     1.333,
+     3.15,
+     3.574
+    ],
+    "lens": 32
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -1.777,
+      3.465,
+      1.144
+     ],
+     "target": [
+      1.333,
+      3.15,
+      3.574
+     ],
+     "lens": 32
+    }
+   }
+  },
+  "8": {
+   "pick": "F",
+   "score": 10,
+   "prefer": [
+    "E",
+    "F"
+   ],
+   "best": 10,
+   "why": [],
+   "t": 17.017,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -3.532,
+     3.4,
+     -4.532
+    ],
+    "target": [
+     -0.94,
+     2.626,
+     2.903
+    ],
+    "lens": 26
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -3.532,
+      3.4,
+      -4.532
+     ],
+     "target": [
+      -0.94,
+      2.626,
+      2.903
+     ],
+     "lens": 26
+    }
+   }
+  },
+  "9": {
+   "pick": "E",
+   "score": 9.5,
+   "prefer": [
+    "B"
+   ],
+   "best": 9.7,
+   "why": [
+    "lum 0.34"
+   ],
+   "t": 20.067,
+   "place": "camp",
+   "pose": {
+    "position": [
+     11.438,
+     1.994,
+     7.986
+    ],
+    "target": [
+     14.658,
+     1.763,
+     8.679
+    ],
+    "lens": 60
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      11.438,
+      1.994,
+      7.986
+     ],
+     "target": [
+      14.658,
+      1.763,
+      8.679
+     ],
+     "lens": 60
+    }
+   }
+  },
+  "10": {
+   "pick": "D",
+   "score": 10,
+   "prefer": [
+    "C",
+    "D"
+   ],
+   "best": 10,
+   "why": [],
+   "t": 23.667,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -2.267,
+     4.303,
+     12.604
+    ],
+    "target": [
+     2.13,
+     0.6,
+     9.4
+    ],
+    "lens": 30
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -2.267,
+      4.303,
+      12.604
+     ],
+     "target": [
+      2.13,
+      0.6,
+      9.4
+     ],
+     "lens": 30
+    }
+   }
+  },
+  "11": {
+   "pick": "C",
+   "score": 8.2,
+   "prefer": [
+    "C",
+    "F"
+   ],
+   "best": 8.2,
+   "why": [
+    "lum 0.16"
+   ],
+   "t": 24.533,
+   "place": "camp",
+   "pose": {
+    "position": [
+     17.676,
+     0.7,
+     10.085
+    ],
+    "target": [
+     8.69,
+     13.456,
+     30.27
+    ],
+    "lens": 24
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      17.676,
+      0.7,
+      10.085
+     ],
+     "target": [
+      8.69,
+      13.456,
+      30.27
+     ],
+     "lens": 24
+    }
+   }
+  },
+  "12": {
+   "pick": "A",
+   "score": 7.6,
+   "prefer": [
+    "A"
+   ],
+   "best": 7.7,
+   "why": [
+    "subject 8 % high",
+    "lum 0.10"
+   ],
+   "t": 27.467,
+   "place": "camp",
+   "pose": {
+    "position": [
+     3.435,
+     14.25,
+     14.707
+    ],
+    "target": [
+     5.709,
+     1,
+     24.445
+    ],
+    "lens": 22
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      3.435,
+      14.25,
+      14.707
+     ],
+     "target": [
+      5.709,
+      1,
+      24.445
+     ],
+     "lens": 22
+    }
+   }
+  },
+  "13": {
+   "pick": "F",
+   "score": 10,
+   "prefer": [
+    "F"
+   ],
+   "best": 10,
+   "why": [],
+   "t": 29.7,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -3.624,
+     3.4,
+     4.407
+    ],
+    "target": [
+     -11.041,
+     1.819,
+     5.983
+    ],
+    "lens": 26
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -3.624,
+      3.4,
+      4.407
+     ],
+     "target": [
+      -11.041,
+      1.819,
+      5.983
+     ],
+     "lens": 26
+    }
+   }
+  },
+  "14": {
+   "pick": "B",
+   "score": 9.7,
+   "prefer": [
+    "B"
+   ],
+   "best": 10,
+   "why": [
+    "lum 0.36"
+   ],
+   "t": 33.15,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -8.55,
+     3.709,
+     4.442
+    ],
+    "target": [
+     -11.032,
+     3.49,
+     5.993
+    ],
+    "lens": 32
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -8.55,
+      3.709,
+      4.442
+     ],
+     "target": [
+      -11.032,
+      3.49,
+      5.993
+     ],
+     "lens": 32
+    }
+   }
+  },
+  "15": {
+   "pick": "D",
+   "score": 8.6,
+   "prefer": [
+    "F"
+   ],
+   "best": 8.6,
+   "why": [
+    "lum 0.21"
+   ],
+   "t": 34.6,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -1.932,
+     3.2,
+     11.447
+    ],
+    "target": [
+     12.797,
+     2.2,
+     1.1
+    ],
+    "lens": 30
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -1.932,
+      3.2,
+      11.447
+     ],
+     "target": [
+      12.797,
+      2.2,
+      1.1
+     ],
+     "lens": 30
+    }
+   }
+  },
+  "16": {
+   "pick": "B",
+   "score": 10,
+   "prefer": [
+    "B"
+   ],
+   "best": 10,
+   "why": [],
+   "t": 38.183,
+   "place": "camp",
+   "pose": {
+    "position": [
+     3.016,
+     3.46,
+     6.719
+    ],
+    "target": [
+     4.234,
+     3.145,
+     2.97
+    ],
+    "lens": 32
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      3.016,
+      3.46,
+      6.719
+     ],
+     "target": [
+      4.234,
+      3.145,
+      2.97
+     ],
+     "lens": 32
+    }
+   }
+  },
+  "17": {
+   "pick": "A",
+   "score": 7.5,
+   "prefer": [
+    "A",
+    "B"
+   ],
+   "best": 8.4,
+   "why": [
+    "subject 4 % high",
+    "lum 0.18"
+   ],
+   "t": 40.983,
+   "place": "cliff",
+   "pose": {
+    "position": [
+     334,
+     35,
+     -16
+    ],
+    "target": [
+     354,
+     20,
+     120
+    ],
+    "lens": 22
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      334,
+      35,
+      -16
+     ],
+     "target": [
+      354,
+      20,
+      120
+     ],
+     "lens": 22
+    }
+   }
+  },
+  "18": {
+   "pick": "A",
+   "score": 10,
+   "prefer": [
+    "F"
+   ],
+   "best": 10,
+   "why": [],
+   "t": 42.667,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -11.44,
+     14.25,
+     -11.608
+    ],
+    "target": [
+     0.656,
+     2,
+     1.795
+    ],
+    "lens": 22
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -11.44,
+      14.25,
+      -11.608
+     ],
+     "target": [
+      0.656,
+      2,
+      1.795
+     ],
+     "lens": 22
+    }
+   }
+  },
+  "19": {
+   "pick": "A",
+   "score": 8.3,
+   "prefer": [
+    "A"
+   ],
+   "best": 8.3,
+   "why": [
+    "lum 0.17"
+   ],
+   "t": 44.733,
+   "place": "wave",
+   "pose": {
+    "position": [
+     340,
+     40,
+     -10
+    ],
+    "target": [
+     345,
+     0,
+     120
+    ],
+    "lens": 22
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      340,
+      40,
+      -10
+     ],
+     "target": [
+      345,
+      0,
+      120
+     ],
+     "lens": 22
+    }
+   }
+  },
+  "20": {
+   "pick": "A",
+   "score": 9.4,
+   "prefer": [
+    "E"
+   ],
+   "best": 10,
+   "why": [
+    "subject 5 % high"
+   ],
+   "t": 45.25,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -16.648,
+     14.25,
+     -5.604
+    ],
+    "target": [
+     1.078,
+     2,
+     0.997
+    ],
+    "lens": 22
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -16.648,
+      14.25,
+      -5.604
+     ],
+     "target": [
+      1.078,
+      2,
+      0.997
+     ],
+     "lens": 22
+    }
+   }
+  },
+  "21": {
+   "pick": "C",
+   "score": 7.1,
+   "prefer": [
+    "C"
+   ],
+   "best": 8.7,
+   "why": [
+    "lum 0.15",
+    "1 back of head"
+   ],
+   "t": 47.767,
+   "place": "camp",
+   "pose": {
+    "position": [
+     14.089,
+     0.7,
+     7.937
+    ],
+    "target": [
+     -2.845,
+     11.403,
+     0.397
+    ],
+    "lens": 24
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      14.089,
+      0.7,
+      7.937
+     ],
+     "target": [
+      -2.845,
+      11.403,
+      0.397
+     ],
+     "lens": 24
+    }
+   }
+  },
+  "22": {
+   "pick": "F",
+   "score": 8.2,
+   "prefer": [
+    "F",
+    "B"
+   ],
+   "best": 8.8,
+   "why": [
+    "lum 0.16"
+   ],
+   "t": 49.25,
+   "place": "camp",
+   "pose": {
+    "position": [
+     11.432,
+     4.5,
+     -0.173
+    ],
+    "target": [
+     -1.923,
+     6,
+     -0.658
+    ],
+    "lens": 26
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      11.432,
+      4.5,
+      -0.173
+     ],
+     "target": [
+      -1.923,
+      6,
+      -0.658
+     ],
+     "lens": 26
+    }
+   }
+  },
+  "23": {
+   "pick": "C",
+   "score": 8.1,
+   "prefer": [
+    "F"
+   ],
+   "best": 8.1,
+   "why": [
+    "lum 0.14"
+   ],
+   "t": 51.167,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -24.576,
+     5.152,
+     -4.583
+    ],
+    "target": [
+     -13.646,
+     12.06,
+     0.283
+    ],
+    "lens": 24
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -24.576,
+      5.152,
+      -4.583
+     ],
+     "target": [
+      -13.646,
+      12.06,
+      0.283
+     ],
+     "lens": 24
+    }
+   }
+  },
+  "24": {
+   "pick": "B",
+   "score": 10,
+   "prefer": [
+    "F"
+   ],
+   "best": 10,
+   "why": [],
+   "t": 52.133,
+   "place": "camp",
+   "pose": {
+    "position": [
+     3.551,
+     3.475,
+     2.059
+    ],
+    "target": [
+     6.847,
+     3.166,
+     0
+    ],
+    "lens": 32
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      3.551,
+      3.475,
+      2.059
+     ],
+     "target": [
+      6.847,
+      3.166,
+      0
+     ],
+     "lens": 32
+    }
+   }
+  },
+  "25": {
+   "pick": "C",
+   "score": 10,
+   "prefer": [
+    "C",
+    "D"
+   ],
+   "best": 10,
+   "why": [],
+   "t": 53.5,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -13.978,
+     0.7,
+     0.788
+    ],
+    "target": [
+     -11.257,
+     2.786,
+     2
+    ],
+    "lens": 24
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -13.978,
+      0.7,
+      0.788
+     ],
+     "target": [
+      -11.257,
+      2.786,
+      2
+     ],
+     "lens": 24
+    }
+   }
+  },
+  "26": {
+   "pick": "A",
+   "score": 10,
+   "prefer": [
+    "C",
+    "D"
+   ],
+   "best": 10,
+   "why": [],
+   "t": 55.7,
+   "place": "trail",
+   "pose": {
+    "position": [
+     366.275,
+     12,
+     287.698
+    ],
+    "target": [
+     361.803,
+     2,
+     278.164
+    ],
+    "lens": 22
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      366.275,
+      12,
+      287.698
+     ],
+     "target": [
+      361.803,
+      2,
+      278.164
+     ],
+     "lens": 22
+    }
+   }
+  },
+  "27": {
+   "pick": "A",
+   "score": 10,
+   "prefer": [
+    "A",
+    "F"
+   ],
+   "best": 10,
+   "why": [],
+   "t": 58.217,
+   "place": "cave",
+   "pose": {
+    "position": [
+     -257,
+     7.5,
+     15
+    ],
+    "target": [
+     -260,
+     5.5,
+     -6
+    ],
+    "lens": 20
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -257,
+      7.5,
+      15
+     ],
+     "target": [
+      -260,
+      5.5,
+      -6
+     ],
+     "lens": 20
+    }
+   }
+  },
+  "28": {
+   "pick": "B",
+   "score": 10,
+   "prefer": [
+    "F"
+   ],
+   "best": 10,
+   "why": [],
+   "t": 60.333,
+   "place": "cave",
+   "pose": {
+    "position": [
+     -261.825,
+     2.909,
+     6.212
+    ],
+    "target": [
+     -260.018,
+     2.644,
+     9.104
+    ],
+    "lens": 32
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -261.825,
+      2.909,
+      6.212
+     ],
+     "target": [
+      -260.018,
+      2.644,
+      9.104
+     ],
+     "lens": 32
+    }
+   }
+  },
+  "29": {
+   "pick": "D",
+   "score": 10,
+   "prefer": [
+    "F"
+   ],
+   "best": 10,
+   "why": [],
+   "t": 61.75,
+   "place": "cave",
+   "pose": {
+    "position": [
+     -258.565,
+     4.296,
+     11.894
+    ],
+    "target": [
+     -268.544,
+     3.102,
+     2.771
+    ],
+    "lens": 30
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -258.565,
+      4.296,
+      11.894
+     ],
+     "target": [
+      -268.544,
+      3.102,
+      2.771
+     ],
+     "lens": 30
+    }
+   }
+  },
+  "30": {
+   "pick": "B",
+   "score": 10,
+   "prefer": [
+    "B"
+   ],
+   "best": 10,
+   "why": [],
+   "t": 64.5,
+   "place": "cave",
+   "pose": {
+    "position": [
+     -257.98,
+     3.068,
+     5.965
+    ],
+    "target": [
+     -254.675,
+     2.789,
+     7.3
+    ],
+    "lens": 32
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -257.98,
+      3.068,
+      5.965
+     ],
+     "target": [
+      -254.675,
+      2.789,
+      7.3
+     ],
+     "lens": 32
+    }
+   }
+  },
+  "31": {
+   "pick": "D",
+   "score": 8.9,
+   "prefer": [
+    "C",
+    "F"
+   ],
+   "best": 8.9,
+   "why": [
+    "lum 0.26"
+   ],
+   "t": 65.867,
+   "place": "cave",
+   "pose": {
+    "position": [
+     -255.639,
+     4.502,
+     10.329
+    ],
+    "target": [
+     -256.978,
+     15.991,
+     -7.464
+    ],
+    "lens": 30
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -255.639,
+      4.502,
+      10.329
+     ],
+     "target": [
+      -256.978,
+      15.991,
+      -7.464
+     ],
+     "lens": 30
+    }
+   }
+  },
+  "32": {
+   "pick": "A",
+   "score": 8.2,
+   "prefer": [
+    "C",
+    "D"
+   ],
+   "best": 8.2,
+   "why": [
+    "lum 0.16"
+   ],
+   "t": 67.1,
+   "place": "forest",
+   "pose": {
+    "position": [
+     1.783,
+     12,
+     20.676
+    ],
+    "target": [
+     -13.141,
+     2,
+     11.778
+    ],
+    "lens": 22
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      1.783,
+      12,
+      20.676
+     ],
+     "target": [
+      -13.141,
+      2,
+      11.778
+     ],
+     "lens": 22
+    }
+   }
+  },
+  "33": {
+   "pick": "A",
+   "score": 8.8,
+   "prefer": [
+    "B"
+   ],
+   "best": 8.8,
+   "why": [
+    "lum 0.25"
+   ],
+   "t": 71.717,
+   "place": "cave",
+   "pose": {
+    "position": [
+     -257,
+     7.5,
+     15
+    ],
+    "target": [
+     -260,
+     5.5,
+     -6
+    ],
+    "lens": 20
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -257,
+      7.5,
+      15
+     ],
+     "target": [
+      -260,
+      5.5,
+      -6
+     ],
+     "lens": 20
+    }
+   }
+  },
+  "34": {
+   "pick": "C",
+   "score": 9.4,
+   "prefer": [
+    "F"
+   ],
+   "best": 9.4,
+   "why": [
+    "lum 0.32"
+   ],
+   "t": 73.067,
+   "place": "cave",
+   "pose": {
+    "position": [
+     -262.745,
+     0.7,
+     6.166
+    ],
+    "target": [
+     -260,
+     5.426,
+     0
+    ],
+    "lens": 24
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -262.745,
+      0.7,
+      6.166
+     ],
+     "target": [
+      -260,
+      5.426,
+      0
+     ],
+     "lens": 24
+    }
+   }
+  },
+  "35": {
+   "pick": "F",
+   "score": 10,
+   "prefer": [
+    "F"
+   ],
+   "best": 10,
+   "why": [],
+   "t": 74.983,
+   "place": "cave",
+   "pose": {
+    "position": [
+     -250.791,
+     3.4,
+     8.88
+    ],
+    "target": [
+     -261.937,
+     2.688,
+     11.249
+    ],
+    "lens": 26
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -250.791,
+      3.4,
+      8.88
+     ],
+     "target": [
+      -261.937,
+      2.688,
+      11.249
+     ],
+     "lens": 26
+    }
+   }
+  },
+  "36": {
+   "pick": "B",
+   "score": 10,
+   "prefer": [
+    "F"
+   ],
+   "best": 10,
+   "why": [],
+   "t": 78.3,
+   "place": "cave",
+   "pose": {
+    "position": [
+     -255.628,
+     6.92,
+     6.996
+    ],
+    "target": [
+     -260,
+     6.2,
+     0
+    ],
+    "lens": 32
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -255.628,
+      6.92,
+      6.996
+     ],
+     "target": [
+      -260,
+      6.2,
+      0
+     ],
+     "lens": 32
+    }
+   }
+  },
+  "37": {
+   "pick": "C",
+   "score": 9.9,
+   "prefer": [
+    "E",
+    "C"
+   ],
+   "best": 10,
+   "why": [
+    "lum 0.39"
+   ],
+   "t": 80.667,
+   "place": "cave",
+   "pose": {
+    "position": [
+     -265.625,
+     0.7,
+     11.403
+    ],
+    "target": [
+     -257.029,
+     12.902,
+     -7.904
+    ],
+    "lens": 24
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -265.625,
+      0.7,
+      11.403
+     ],
+     "target": [
+      -257.029,
+      12.902,
+      -7.904
+     ],
+     "lens": 24
+    }
+   }
+  },
+  "38": {
+   "pick": "A",
+   "score": 9.3,
+   "prefer": [
+    "A"
+   ],
+   "best": 9.3,
+   "why": [
+    "lum 0.30"
+   ],
+   "t": 83.067,
+   "place": "edge",
+   "pose": {
+    "position": [
+     -21.648,
+     12,
+     27.031
+    ],
+    "target": [
+     -17.182,
+     2,
+     39.773
+    ],
+    "lens": 22
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -21.648,
+      12,
+      27.031
+     ],
+     "target": [
+      -17.182,
+      2,
+      39.773
+     ],
+     "lens": 22
+    }
+   }
+  },
+  "39": {
+   "pick": "A",
+   "score": 8.7,
+   "prefer": [
+    "C",
+    "F"
+   ],
+   "best": 8.7,
+   "why": [
+    "lum 0.23"
+   ],
+   "t": 84.45,
+   "place": "camp",
+   "pose": {
+    "position": [
+     9.091,
+     14.25,
+     -6.171
+    ],
+    "target": [
+     -3.86,
+     2,
+     -0.026
+    ],
+    "lens": 22
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      9.091,
+      14.25,
+      -6.171
+     ],
+     "target": [
+      -3.86,
+      2,
+      -0.026
+     ],
+     "lens": 22
+    }
+   }
+  },
+  "40": {
+   "pick": "F",
+   "score": 8.2,
+   "prefer": [
+    "F",
+    "B"
+   ],
+   "best": 8.2,
+   "why": [
+    "lum 0.16"
+   ],
+   "t": 86.617,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -6.219,
+     4.5,
+     -5.819
+    ],
+    "target": [
+     2.849,
+     6,
+     5.349
+    ],
+    "lens": 26
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -6.219,
+      4.5,
+      -5.819
+     ],
+     "target": [
+      2.849,
+      6,
+      5.349
+     ],
+     "lens": 26
+    }
+   }
+  },
+  "41": {
+   "pick": "B",
+   "score": 10,
+   "prefer": [
+    "C",
+    "F"
+   ],
+   "best": 10,
+   "why": [],
+   "t": 87.933,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -1.569,
+     3.498,
+     2.674
+    ],
+    "target": [
+     1.199,
+     3.18,
+     5.531
+    ],
+    "lens": 32
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -1.569,
+      3.498,
+      2.674
+     ],
+     "target": [
+      1.199,
+      3.18,
+      5.531
+     ],
+     "lens": 32
+    }
+   }
+  },
+  "42": {
+   "pick": "F",
+   "score": 10,
+   "prefer": [
+    "E",
+    "F"
+   ],
+   "best": 10,
+   "why": [],
+   "t": 91.3,
+   "place": "camp",
+   "pose": {
+    "position": [
+     -4.884,
+     4.5,
+     -6.93
+    ],
+    "target": [
+     0.877,
+     6,
+     4.496
+    ],
+    "lens": 26
+   },
+   "stop": {
+    "type": "fixed",
+    "pose": {
+     "position": [
+      -4.884,
+      4.5,
+      -6.93
+     ],
+     "target": [
+      0.877,
+      6,
+      4.496
+     ],
+     "lens": 26
+    }
+   }
+  }
+ }
+}

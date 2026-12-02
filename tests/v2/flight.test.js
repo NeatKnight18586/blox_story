@@ -163,3 +163,14 @@ test('pass-by scan: a body nearer than the subject that covers > 35 % or touches
   clearMemo(); const ctx = {...aroundCtx, cacheKey: 'pb'}, R = buildFlight(FL, ctx), ev = R.passbys; assert.ok(Array.isArray(ev));
   for (const e of ev) assert.equal(e.bad, e.maxShare > .35 + 1e-6 || e.dur > .35 + 1e-6 || e.face);
 });
+
+test('fixed stop (opt-in, shot picker): the rail passes exactly through the chosen pose; frame stops unchanged', () => {
+  clearMemo(); const pose = {position: [2, 3, 5], target: [0, 4, -10], lens: 28};
+  const R = buildFlight({stops: [{t: 1, subject: 'a', side: -1}, {type: 'fixed', t: 3, pose}, {t: 5, subject: 'c', side: -1}]}, base({duration: 6}));
+  const c = sampleFlight({flight: {stops: R.stops}, id: 'x'}, R.arrivals[1], base({duration: 6, cacheKey: null}));
+  assert.deepEqual(R.poses[1].position, pose.position); assert.ok(R.poses[1].fixed);
+  assert.ok(Math.hypot(...c.position.map((v, i) => v - pose.position[i])) < 1e-6);
+  clearMemo(); const A = buildFlight({stops: [{t: 1, subject: 'a', side: -1}, {t: 5, subject: 'c', side: -1}]}, base({duration: 6})), B = buildFlight({stops: [{t: 1, subject: 'a', side: -1}, {t: 5, subject: 'c', side: -1}]}, base({duration: 6}));
+  assert.deepEqual(A.poses[0].position, B.poses[0].position);
+  assert.throws(() => buildFlight({stops: [{type: 'fixed', t: 1, pose: {}}]}, base()), /pose.position/);
+});

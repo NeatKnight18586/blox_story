@@ -9,6 +9,7 @@ import {lensFov} from '../../engine/cine.js';
 
 const D = 'stories/99nights', F = 60, D2R = Math.PI / 180, r3 = v => +v.toFixed(3);
 mkdirSync(`${D}/build`, {recursive: true});
+const LOOK = {night: 'v3RobloxNight', dawn: 'v3RobloxDawn', cave: 'v3RobloxCave'};   // PICKER pass (owner): "Roblox night" global look, no god rays, warm readable cave (engine/looks4.json)
 const cur = JSON.parse(readFileSync(`${D}/episode.json`, 'utf8'));
 if (/^Written by scripts\/v2\/brief2spec\.js/.test(cur.note ?? '')) writeFileSync(`${D}/build/brief2spec.json`, JSON.stringify(cur, null, 1) + '\n');
 else if (!existsSync(`${D}/build/brief2spec.json`)) throw Error('run node scripts/v2/brief2spec.js --story 99nights first');
@@ -44,7 +45,7 @@ EX.forEach((c, i) => { PC['e' + i] = {troupe: EXD[i][0], ...(EXD[i][1] ? {costum
 const campRing = (n0, n1, o = {}) => { const ks = ['lookAround', 'idle', 'cower', 'lookAround', 'idle', 'cower'], fs = ['nervous_laugh', 'neutral', 'terrified', 'neutral', 'thinking', 'nervous_laugh'];
   EX.forEach((c, i) => { const s = seat(EXA[i] + (o.rot ?? 0), 3.6 + (i % 2) * .8); ap('e' + i, PC['e' + i], n0, n1, s.pos, s.yaw, {keys: [[S0(n0), ks[i]]], faces: [[S0(n0), fs[i]]]}); }); };
 
-const KEYS = existsSync(`${D}/keys.json`) ? JSON.parse(readFileSync(`${D}/keys.json`, 'utf8')) : {}, keyWins = [];
+const KEYS = {}, keyWins = [];   // PICKER pass: no moon key lights (keys.json / keys-anim.json deleted): the global look `v3RobloxNight` fills every face
 const shots = [], props = [], clock = [], worldState = {night: [[0, 10]]}, fx3Out = {};
 const shot = (n, cam, {to = null, size = 'medium', set = 'camp', look: lk, unlit = false, board = false, sub = '', seeAt = null, part2 = null, variant = null, key = null, warm = false, la = null} = {}) => shots.push({n, la, cam, to, size, set, look: lk, unlit, board, sub, seeAt, part2, variant: variant ?? set, key: key ?? (!unlit && ['camp', 'tree', 'cave'].includes(set)), warm});
 // night tally board (world anchor: carved NIGHT n on the camp board at (6, -9.6); the lock cuts to it on every night jump)
@@ -199,13 +200,13 @@ for (const [name, c] of Object.entries(CH)) {
 }
 const {shots: _s, cast: _c, effects: _e, ...baseRest} = BASE;
 // spec variants: the base sets + 'camp-dawn' (look v3Sacred: low warm sun) + 'cave-low' / 'cave-roar' (bonfire scale 40 % / 160 %: fx3 has no scale keys — an animatic needs an engine add, see PROGRESS)
-const FX_OF = {camp: FX3.camp, tree: FX3.tree, cliff: [], cave: FX3.cave}, VARIANTS = {camp: {base: 'camp'}, tree: {base: 'tree'}, cliff: {base: 'cliff'}, cave: {base: 'cave'}, 'camp-dawn': {base: 'camp', look4: 'v3Sacred'},
+const FX_OF = {camp: FX3.camp, tree: FX3.tree, cliff: [], cave: FX3.cave}, VARIANTS = {camp: {base: 'camp'}, tree: {base: 'tree'}, cliff: {base: 'cliff'}, cave: {base: 'cave'}, 'camp-dawn': {base: 'camp', look4: LOOK.dawn},
   'cave-low': {base: 'cave', scale: 8.5 * .4}, 'cave-roar': {base: 'cave', scale: 8.5 * 1.6}};
 const COOL = [.55, .72, 1], WARM = [1, .62, .3], KEY_I = 1.6, SC = .01;
 const keyEntry = w => ({kind: 'campfire', id: 'key_' + w.id, at: w.at.map(r3), scale: SC, seed: 1, light: {color: w.variant === 'camp-dawn' ? [1, .82, .72] : w.warm ? WARM : COOL, i: r3(KEY_I * (KEYS[w.id] ?? 1) / SC), range: r3(w.range / Math.sqrt(SC)), up: 0}, fade: {at: w.t0, dur: .02, from: 0, to: 1}, out: {at: w.t1, dur: .02}});
-const specFor = name => { const V = VARIANTS[name], keys = V.keys === false ? [] : keyWins.filter(w => w.variant === name || (w.base === V.base && V.base === name)).map(keyEntry);
+const specFor = name => { const V = VARIANTS[name], keys = [];
   const fx3 = [...keys, ...FX_OF[V.base].map(e => ({...e, ...(fx3Out[e.id] && V.base === 'camp' ? {out: fx3Out[e.id]} : {}), ...(V.scale && e.id === 'bonfire' ? {scale: V.scale} : {})}))];
-  return {...baseRest, slug: '99nights', fps: F, rig: 'r6', twos: false, lookV3: true, look4: V.look4 ?? 'v3ForestNight', ...(V.look4 ? {hookLook: V.look4} : {}), labels: false, world: 'stories/99nights/world.js', end: END, cast, fx3, worldState, rain: {at: S0(18) + .2, dur: 1.0},
+  return {...baseRest, slug: '99nights', fps: F, rig: 'r6', twos: false, lookV3: true, look4: V.look4 ?? LOOK.night, ...(V.look4 ? {hookLook: V.look4} : {}), labels: false, world: 'stories/99nights/world.js', end: END, cast, fx3, worldState, rain: {at: S0(18) + .2, dur: 1.0},
     note: `99 Nights PREVIS (${name}): brief2spec base + stories/99nights/previs.js blocking (hand cameras for the vo-sheet; the flight stops of the base spec are the ANIMATIC solve).`,
     shots: sh.map(({set: _s2, row, boardInsert, variant, ...x}) => ({...x, subject: undefined, ...(V.look4 ? {hookLight: true} : {})}))}; };
 for (const name of Object.keys(VARIANTS)) writeFileSync(`${D}/build/previs-${name}.json`, JSON.stringify(specFor(name), null, 1) + '\n');
@@ -263,7 +264,7 @@ for (const x of aShots) { const out = [], st = x.g.stops; const gap = t => t < 1
 const spShots = aShots.map(({g, start, end}) => { const rows = allRows({g}), first = g.stops[0], dawn = g.k.includes('D');
   const stops = g.stops.map((s, j) => { const {abs, n, mood, size0, ...rest} = s; return {...rest, t: r3(Math.max(j ? 0 : .1, abs - start)), row: String(n)}; });
   return {id: `A${String(rows[0]).padStart(2, '0')}${g.k.includes('cave') ? '-' + g.k.slice(-1) : ''}`, at: r3(start), move: 'flight', mood: moodOf(first.n), size: start === 0 ? 'wide' : (rowInfo[first.n]?.size ?? 'medium'), loc: 'n99camp', why: `rows ${rows.join(', ')}: ${(R(first.n).see.split(';')[0] || R(first.n).line).slice(0, 90)}`, see: (() => { const c = [...new Set(stops.map(x => x.subject).filter(x => x && !/^anchor:/.test(x)))]; return c.length ? c : [...new Set(stops.map(x => x.subject).filter(Boolean))].slice(0, 1); })(),
-    rows: rows.map(n => `S${String(n).padStart(2, '0')}`), cue: [r3(start), r3(end)], vo: rows.map(n => R(n).line).join(' '), flight: {stops}, arrivals: stops.map(x => r3(Math.max(0, x.t - .1))), ...(start === 0 ? {openHit: true} : {}), ...(rows.includes(37) ? {twist: true} : {}), ...(rows.includes(42) ? {mood: 'payoff'} : {}), ...(dawn ? {hookLight: true} : {})}; });
+    rows: rows.map(n => `S${String(n).padStart(2, '0')}`), cue: [r3(start), r3(end)], vo: rows.map(n => R(n).line).join(' '), flight: {stops}, arrivals: stops.map(x => r3(Math.max(0, x.t - .1))), ...(start === 0 ? {openHit: true} : {}), ...(rows.includes(37) ? {twist: true} : {}), ...(rows.includes(42) ? {mood: 'payoff'} : {}), ...(dawn ? {hookLight: true} : {}), ...(g.k.startsWith('cave') ? {look: LOOK.cave} : {})}; });
 // fires: world-owned visuals (spec.fireWin) + light-only fx3 entries (scale .01) with on-windows
 const E9 = END + 1, win = (a, b) => [r3(a), r3(b)];
 const FIREWIN = [{id: 'campfire', at: [0, .04, 0], scale: 1, seed: 3, logs: true, win: [win(0, T(20) + .35), win(S0(38), E9)], dur: 1.4, L: [1.15, 8, 1]},
@@ -277,7 +278,7 @@ const lightOnly = e => e.win.map(([a, b], k) => { const s = e.scale, [li, lr, up
 const fireLights = FIREWIN.flatMap(lightOnly);
 // moon KEYS for the flight cameras: one cool practical per stop window, at the camera side of the stop's subject (the hand-camera keys.json windows above only fit the previs cameras).
 // Needs build/rail.json (node scripts/v2/railreport.js --spec stories/99nights/episode.json --out stories/99nights/build/rail.json after a first previs.js run). Gains: keys-anim.json {row: gain}.
-const KA = existsSync(`${D}/keys-anim.json`) ? JSON.parse(readFileSync(`${D}/keys-anim.json`, 'utf8')) : {}, RAIL = existsSync(`${D}/build/rail.json`) ? JSON.parse(readFileSync(`${D}/build/rail.json`, 'utf8')) : null;
+const KA = {}, RAIL = null;   // PICKER pass: key lights off
 const AP = {board: [5.87, 5.3, -9.96], axeCamp: [-8.6, .45, 3.2], axeCave: [VX + 3.9, .45, VZ - 7.3], hoof: [TENTS[0].x * .86 + 3, .3, TENTS[0].z * .86 + 12.5], tent0: [TENTS[0].x * .93, 2.2, TENTS[0].z * .93], trunk: [TX + 2, 1.6, TZ], glowFar: GLOW_FAR, estCamp: [CX, 3.3, CZ], estTree: [TX, 3.8, TZ], estCliff: [KX, CLIFF_Y + 2.6, KZ], estCave: [VX, 4.6, VZ], estWave: [340, 3, 110], waveFires: [340, 1.5, 110]};
 const markPos = (name, t) => { const m = cast[name]?.marks ?? []; let r = null; for (const [t0, v] of m) if (t0 <= t + 1e-6) r = v.origin; return r; };
 const subjPos = (sub, t) => /^anchor:/.test(sub ?? '') ? AP[sub.slice(7)] : (markPos(sub, t) ? [...markPos(sub, t)] : null);
@@ -287,10 +288,10 @@ const keysStops = RAIL ? spShots.flatMap(sh => { const rs = RAIL.shots.find(x =>
     const tg = [sp[0], sp[1] + (/^anchor:/.test(st.subject) ? 0 : 3.2), sp[2]], d = dist(cam, tg), w = {id: `${n}_${i}_${sh.id}`, variant: ri.dawn ? 'camp-dawn' : 'x', warm: ri.warm, range: Math.max(9, d * .85 + 4),
       at: [tg[0] + (cam[0] - tg[0]) * .3, Math.max(3.0, tg[1] + 1.8), tg[2] + (cam[2] - tg[2]) * .3], t0: arr, t1: nxt};
     return [{...keyEntry({...w, id: String(n)}), id: 'key_' + w.id, light: {...keyEntry({...w, id: String(n)}).light, i: r3(KEY_I * (KA[n] ?? 1) / SC)}, fade: {at: arr, from: 0, to: 1, dur: .04}, out: {at: nxt, dur: .04}}]; }); }) : [];
-const keysW = RAIL ? keysStops : keyWins.map(w => ({...keyEntry(w), fade: {at: w.t0, from: 0, to: 1, dur: .04}, out: {at: w.t1, dur: .04}}));
+const keysW = [];
 const fx3All = [...keysW, ...fireLights, ...FX3.tree.map(e => ({...e, fade: {at: S0(4) - .2, from: 0, to: 1, dur: .05}}))];
 const dawnShot = x => x.hookLight;
-const animatic = {...baseRest, slug: '99nights', fps: F, rig: 'r6', twos: false, lookV3: true, look4: 'v3ForestNight', hookLook: 'v3Sacred', labels: false, world: 'stories/99nights/world.js', end: END, cast: {...BASE.cast, ...cast}, fx3: fx3All,
+const animatic = {...baseRest, slug: '99nights', fps: F, rig: 'r6', twos: false, lookV3: true, look4: LOOK.night, hookLook: LOOK.dawn, labels: false, world: 'stories/99nights/world.js', end: END, cast: {...BASE.cast, ...cast}, fx3: fx3All,
   fireWin: FIREWIN.map(({L, ...e}) => e), worldState, rain: {at: S0(18) + .2, dur: 1.0}, shots: spShots,
   note: 'ANIMATIC spec: brief2spec stops (word times) regrouped by place + look, subjects from the previs blocking (stories/99nights/previs.js); fires = world.js fireWin + light-only fx3 windows.'};
 writeFileSync(`${D}/episode.json`, JSON.stringify(animatic, null, 1) + '\n');
