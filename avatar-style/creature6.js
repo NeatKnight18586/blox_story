@@ -1,7 +1,7 @@
 // avatar-style/creature6.js — builds a CREATURE6 body (engine/creature6.js) from cast data (opt-in: cast/*.json `bodyKind: "creature6"`).
 // Joint groups keep the R6 names (head, left/rightShoulder, left/rightHip) + creature joints (left/rightElbow, left/rightKnee, antlers);
-// every part is a child of its joint (it only ever rotates about that joint). Parts from data: {joint, mesh: box|cyl|cone|plane|card|ext|blk,
-// size, offset, rot°, material, seed} and seeded generators {gen: barkPlates | limb | fingers | facePlate | antler | mossStrands}.
+// every part is a child of its joint (it only ever rotates about that joint). Parts from data: {joint, mesh: box|cyl|cone|plane|card|ext|blk|loft,
+// size, offset, rot°, material, seed} and seeded generators {gen: barkPlates | limb | fingers | facePlate | antler | mossStrands | fur}.
 // Materials: kind 'hero3' = engine/hero3.js heroMaterial (bark: vertex-colour cracks + moss mask, wet in rain), 'drift' (bleached
 // driftwood, vertex-colour grain + dark sockets), 'card' (alpha moss strands), 'std'. Eyes: HDR glow + halo parented to the head joint,
 // coloured per frame by engine/creature6.js eyeState (red ↔ gold); `setUnlit(true)` = body black, eyes only.
@@ -10,6 +10,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {heroMaterial} from '../engine/hero3.js';
 import {creatureLayout, SIDES} from '../engine/creature6.js';
+import {loftGeometry, vnoise} from './loft.js';
 
 const D2R = Math.PI / 180;
 const rng = seed => { let a = (seed * 2654435761) >>> 0 || 1; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
@@ -21,22 +22,43 @@ const xf = (g, pos = [0, 0, 0], rot = [0, 0, 0], scl = [1, 1, 1]) => g.applyMatr
 const merge = (list, keep) => mergeGeometries(list.map(g => plain(g, keep)), false);
 
 // ---- materials -----------------------------------------------------------------------------------------------------------------
-let strandTex = null;
-function strandTexture() {
-  if (strandTex || typeof document === 'undefined') return strandTex; const c = document.createElement('canvas'); c.width = 64; c.height = 256; const g = c.getContext('2d'), r = rng(7);
-  for (let s = 0; s < 11; s++) { const x0 = 6 + r() * 52, L = 120 + r() * 130, w = 2 + r() * 3.5; g.beginPath(); g.moveTo(x0, 0);
-    for (let y = 0; y <= L; y += 8) g.lineTo(x0 + Math.sin(y * .05 + s) * 4 + (y / L) * (r() - .5) * 6, y);
-    g.strokeStyle = `rgba(${150 + r() * 60 | 0},${185 + r() * 50 | 0},${95 + r() * 40 | 0},1)`; g.lineWidth = w; g.lineCap = 'round'; g.stroke(); }
+const strandTex = {};
+function strandTexture(kind = 'moss') {   // E2-A1f: + 'fur' (dense neutral-grey hair strands, tinted by the material colour)
+  if (strandTex[kind] || typeof document === 'undefined') return strandTex[kind] ?? null; const fur = kind === 'fur', c = document.createElement('canvas'); c.width = 64; c.height = 256; const g = c.getContext('2d'), r = rng(fur ? 11 : 7);
+  for (let s = 0; s < (fur ? 34 : 11); s++) { const x0 = 3 + r() * 58, L = (fur ? 150 : 120) + r() * (fur ? 106 : 130), w = fur ? 1.5 + r() * 2.5 : 2 + r() * 3.5; g.beginPath(); g.moveTo(x0, 0);
+    for (let y = 0; y <= L; y += 8) g.lineTo(x0 + Math.sin(y * .05 + s) * (fur ? 2.5 : 4) + (y / L) * (r() - .5) * 6, y);
+    const k = 150 + r() * 105 | 0; g.strokeStyle = fur ? `rgba(${k},${k},${k},1)` : `rgba(${150 + r() * 60 | 0},${185 + r() * 50 | 0},${95 + r() * 40 | 0},1)`; g.lineWidth = w; g.lineCap = 'round'; g.stroke(); }
   g.globalCompositeOperation = 'destination-in'; const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(.75, 'rgba(0,0,0,.9)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 256);
-  strandTex = new T.CanvasTexture(c); strandTex.colorSpace = T.SRGBColorSpace; return strandTex;
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return (strandTex[kind] = t);
 }
 function makeMaterial(name, m, tex) {
   let out;
   if (m.kind === 'hero3') out = heroMaterial(null, {tex, wet: m.wet ?? .45, moss: 1});
   else if (m.kind === 'drift') out = new T.MeshStandardMaterial({color: '#ffffff', vertexColors: true, roughness: .84, metalness: 0, envMapIntensity: .5});
-  else if (m.kind === 'card') out = new T.MeshStandardMaterial({color: m.color, map: strandTexture(), alphaTest: .42, side: T.DoubleSide, roughness: 1, metalness: 0});
+  else if (m.kind === 'card') out = new T.MeshStandardMaterial({color: m.color, map: strandTexture(m.strands ?? 'moss'), alphaTest: m.alphaTest ?? .42, side: T.DoubleSide, roughness: 1, metalness: 0});
+  else if (m.kind === 'organic') out = organicMaterial(m, tex);   // E2-A1f: loft parts (vertex colour = tint × AO), CC0 farm map else procedural
   else out = new T.MeshStandardMaterial({color: m.color, roughness: m.roughness ?? .9, metalness: 0, flatShading: !!m.flat});
   out.name = 'hero3:creature6-' + name; out.userData = {...out.userData, hero: true, creature6: true}; return out;
+}
+
+// E2-A1f organic material: `pattern` 'bone' (pores, fine lines, mottling) | 'bark' (vertical weathered streaks); a CC0 farm slot
+// (`cc0: [slot, …]`, world tex {map, normalMap, roughnessMap}) replaces the procedural map when cached; `repeat` [u, v] on the loft uv
+const orgTex = {};
+function organicTexture(kind) {
+  if (orgTex[kind] || typeof document === 'undefined') return orgTex[kind] ?? null; const N = 256, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'), im = g.createImageData(N, N);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const u = x / N * 8, v = y / N * 8; let k;
+    if (kind === 'bark') k = .78 + .16 * vnoise(u * 3, v * .4, 0, 5) + .1 * vnoise(u * 9, v * 1.2, 1, 6) - .22 * Math.max(0, vnoise(u * 5, v * .6, 2, 7) - .45) * 3;
+    else k = .9 + .06 * vnoise(u, v, 0, 2) + .05 * vnoise(u * 4, v * 4, 1, 3) + .03 * vnoise(u * 11, v * 11, 5, 9) - .16 * Math.max(0, vnoise(u * 22, v * 22, 2, 4) - .6) * 4;   // mottling + fine pores (cracks are geometry)
+    const i = (y * N + x) * 4, b = Math.max(0, Math.min(255, k * 255)); im.data[i] = b; im.data[i + 1] = b; im.data[i + 2] = b; im.data[i + 3] = 255; }   // tileable enough at this scale (the loft uv wraps once around)
+  g.putImageData(im, 0, 0); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.colorSpace = T.SRGBColorSpace; return (orgTex[kind] = t);
+}
+function organicMaterial(m, tex) {
+  const slot = (m.cc0 ?? []).map(k => tex?.[k]).find(x => x?.map), rep = m.repeat ?? [2, 3];
+  const map = slot ? slot.map.clone() : organicTexture(m.pattern ?? 'bone'), bump = slot ? null : map;
+  for (const t of [map, slot?.normalMap ? slot.normalMap.clone() : null]) if (t) { t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(...rep); t.needsUpdate = true; }
+  const o = new T.MeshStandardMaterial({color: '#ffffff', vertexColors: true, roughness: m.roughness ?? .8, metalness: 0, map, bumpMap: bump, bumpScale: m.bump ?? 1.2, envMapIntensity: m.env ?? .7});
+  if (slot?.normalMap) { o.normalMap = slot.normalMap.clone(); o.normalMap.wrapS = o.normalMap.wrapT = T.RepeatWrapping; o.normalMap.repeat.set(...rep); o.normalScale.set(.6, .6); }
+  if (slot) o.color.set(m.tint ?? '#ffffff'); o.userData.organic = slot ? 'cc0' : 'procedural'; return o;
 }
 
 // ---- generators (geometry in the joint's frame, vertex-coloured) -------------------------------------------------------------------
@@ -218,6 +240,23 @@ function mossStrands(p) {
   return merge(list, ['position', 'normal', 'uv']);   // the strand texture needs its uv
 }
 
+// E2-A1f `gen: 'fur'` (opt-in): layered alpha strand cards rooted on an ellipsoid patch {c, r [rx, ry, rz], rot°} — `cover`° from the
+// ellipsoid's +y (90 = upper half), `n` cards, `len` [min, max], `w`, `droop` 0 (lie along the surface) … 1 (hang straight down),
+// `lift` outward tilt, `seed`; uv kept for the strand texture (material kind 'card', `strands: 'fur'`)
+function fur(p) {
+  const r = rng(p.seed ?? 1), [rx, ry, rz] = p.r, P = [], N = [], UV = [], I = [], M = new T.Matrix4().compose(new T.Vector3(...(p.c ?? [0, 0, 0])), new T.Quaternion().setFromEuler(new T.Euler(...(p.rot ?? [0, 0, 0]).map(v => v * D2R))), new T.Vector3(1, 1, 1));
+  const Mi = new T.Matrix3().setFromMatrix4(M), down = new T.Vector3(0, -1, 0).applyMatrix3(Mi.clone().transpose()).normalize(), cover = (p.cover ?? 90) * D2R;
+  for (let k = 0; k < p.n; k++) { const ph = Math.acos(1 - r() * (1 - Math.cos(cover))), th = r() * Math.PI * 2, d = new T.Vector3(Math.sin(ph) * Math.cos(th), Math.cos(ph), Math.sin(ph) * Math.sin(th));
+    if (p.front && d.z * p.front < -.2) continue;   // `front` ±1: only that side of the patch
+    const pos = new T.Vector3(d.x * rx, d.y * ry, d.z * rz), n = new T.Vector3(d.x / rx, d.y / ry, d.z / rz).normalize();
+    let tg = down.clone().sub(n.clone().multiplyScalar(down.dot(n))); if (tg.lengthSq() < 1e-3) tg = n.clone().negate(); tg.normalize();
+    const h = tg.lerp(down, p.droop ?? .5).addScaledVector(n, p.lift ?? .25).normalize(), L = p.len[0] + r() * (p.len[1] - p.len[0]), w = (p.w ?? .3) * (.75 + .5 * r()), x = h.clone().cross(n).normalize();
+    const a = pos.clone().addScaledVector(n, -.03), b = a.clone().addScaledVector(h, L), i0 = P.length / 3;
+    for (const [q, u, v] of [[a.clone().addScaledVector(x, -w / 2), 0, 1], [a.clone().addScaledVector(x, w / 2), 1, 1], [b.clone().addScaledVector(x, w / 2), 1, 0], [b.clone().addScaledVector(x, -w / 2), 0, 0]]) { P.push(q.x, q.y, q.z); N.push(n.x, n.y, n.z); UV.push(u, v); }
+    I.push(i0, i0 + 1, i0 + 2, i0, i0 + 2, i0 + 3); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(UV, 2)); g.setIndex(I);
+  return g.applyMatrix4(M);
+}
 // E2-A1d `mesh: 'blk'` (opt-in): a Roblox part block — box `size`, edges bevelled by `bevel` (0 = sharp), tapered along its own y
 // (`bot` / `top` = [x, z] scale at the −y / +y face; [0, 1] at one end = a wedge), sheared by `skew` [dx, dz] at the +y face; `offset`, `rot`°.
 // All blk parts of one joint + material are MERGED into one mesh (hundreds of blocks, a handful of draw calls).
@@ -235,14 +274,16 @@ export function buildCreature6(data, {name = data.name ?? 'creature', tex = {}, 
   const grp = (nm, par, at) => { const g = new T.Group(); g.name = nm; g.position.set(...at); par.add(g); pivots[nm] = g; return g; };
   grp('neck', root, L.J.neck); grp('head', pivots.neck, L.J.head); grp('antlers', pivots.head, L.J.antlers);
   for (const s of SIDES) { grp(s + 'Shoulder', root, L.J[s + 'Shoulder']); grp(s + 'Hip', root, L.J[s + 'Hip']); grp(s + 'Elbow', pivots[s + 'Shoulder'], L.J[s + 'Elbow']); grp(s + 'Knee', pivots[s + 'Hip'], L.J[s + 'Knee']); grp(s + 'Hock', pivots[s + 'Knee'], L.J[s + 'Hock']); }
-  const rim = {uCRimMoon: {value: new T.Color(0, 0, 0)}, uCRimFire: {value: new T.Color(0, 0, 0)}, uCFirePos: {value: new T.Vector3(0, -999, 0)}};   // E2-A1b: creature rim (moon + nearest fire), set per frame by engine/creature6rt.js
-  for (const [k, m] of Object.entries(mats)) addRim(m, rim, data.materials[k].bone ?? 0);
+  const rim = {uCRimMoon: {value: new T.Color(0, 0, 0)}, uCRimFire: {value: new T.Color(0, 0, 0)}, uCFirePos: {value: new T.Vector3(0, -999, 0)}, uCNight: {value: 0}};   // E2-A1b: creature rim (moon + nearest fire), set per frame by engine/creature6rt.js
+  for (const [k, m] of Object.entries(mats)) addRim(m, rim, data.materials[k].bone ?? 0, data.materials[k].boneWhite ?? null);
   let tips = 0;
   const add = (joint, geo, mat, nm, cast = true) => { const m = new T.Mesh(geo, mat); m.name = `${name}:${nm}`; m.castShadow = cast; m.receiveShadow = true; m.userData.creature6 = true; pivots[joint].add(m); body.push(m); return m; };
-  let eyeAt = null, eyeRot = [0, 0, 0]; const blks = {};
+  let eyeAt = null, eyeRot = [0, 0, 0]; const blks = {}, lofts = {}, furs = {};
   data.parts.forEach((p, i) => {
     const M = data.materials[p.material], mat = mats[p.material], nm = `${p.gen ?? p.mesh}${i}`;
     if (p.mesh === 'blk') (blks[p.joint + '|' + p.material] ??= []).push(blk(p));
+    else if (p.gen === 'fur') (furs[p.joint + '|' + p.material] ??= []).push(fur(p));   // E2-A1f
+    else if (p.mesh === 'loft') (lofts[p.joint + '|' + p.material] ??= []).push(xf(loftGeometry({...p, color: p.color ?? M.color}), p.offset ?? [0, 0, 0], p.rot ?? [0, 0, 0]));   // E2-A1f
     else if (p.gen === 'barkPlates') add(p.joint, barkPlates(p, M), mat, nm);
     else if (p.gen === 'limb') add(p.joint, limb(p, M), mat, nm);
     else if (p.gen === 'fingers') add(p.joint, fingers(p, M), mat, nm);
@@ -259,6 +300,8 @@ export function buildCreature6(data, {name = data.name ?? 'creature', tex = {}, 
   });
   for (const [k, list] of Object.entries(blks)) { const [joint, mk] = k.split('|'), M = data.materials[mk], g = merge(list, ['position', 'normal', 'uv']);
     if (M.kind === 'hero3') paint(g, () => col(M.color)); add(joint, g, mats[mk], 'blk:' + k, !M.noShadow); }
+  for (const [k, list] of Object.entries(furs)) { const [joint, mk] = k.split('|'); add(joint, list.length > 1 ? mergeGeometries(list, false) : list[0], mats[mk], 'fur:' + k, false); }
+  for (const [k, list] of Object.entries(lofts)) { const [joint, mk] = k.split('|'); add(joint, list.length > 1 ? mergeGeometries(list, false) : list[0], mats[mk], 'loft:' + k); }   // E2-A1f: merged per joint + material
   // eyes: HDR glow (the only saturated colour) + additive halo, parented to the head joint, deep in the sockets
   const E = data.eyes, eyes = [], eyeMats = [], halos = [], dot = dotTexture();
   (eyeAt ?? E.at.map(a => new T.Vector3(...a))).forEach((q, i) => {
@@ -273,20 +316,23 @@ export function buildCreature6(data, {name = data.name ?? 'creature', tex = {}, 
   return {root, pivots, body, eyes, halos, mats, layout: L, data, scale, kind: 'creature6', tris, tips: () => tips, rim,
     setEyes({color, hdr, scale: k = 1}) { for (const m of eyeMats) m.color.setRGB(...color).multiplyScalar(hdr); for (const e of eyes) e.scale.setScalar(k);
       for (const h of halos) { h.material.color.setRGB(...color).multiplyScalar(E.haloK ?? 1.15); h.scale.setScalar(E.size * E.halo * k * k); } },
-    setRim(moon, fire, firePos) { rim.uCRimMoon.value.setRGB(...moon); rim.uCRimFire.value.setRGB(...fire); rim.uCFirePos.value.set(...firePos); },
+    setRim(moon, fire, firePos, night = 0) { rim.uCRimMoon.value.setRGB(...moon); rim.uCRimFire.value.setRGB(...fire); rim.uCFirePos.value.set(...firePos); rim.uCNight.value = night; },
     setUnlit(on) { if (on === unlit) return; unlit = on; for (const m of body) m.material = on ? black : m.userData.mat0; }};
 }
 // E2-A1b creature rim: a fresnel edge from above (moon) + an edge / wrap from the nearest fire (the bone skull, `bone` k, catches the fire)
-function addRim(m, U, bone = 0) {
-  if (m.isMeshBasicMaterial) return; const prev = m.onBeforeCompile, key0 = m.customProgramCacheKey?.bind(m), B = {value: bone};
-  m.onBeforeCompile = function (sh, r) { prev?.call(this, sh, r); Object.assign(sh.uniforms, U, {uCBone: B});
-    sh.fragmentShader = 'uniform vec3 uCRimMoon; uniform vec3 uCRimFire; uniform vec3 uCFirePos; uniform float uCBone;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', `{
+// E2-A1g `boneWhite` [r, g, b] (opt-in per material): at night the moonlight's blue cast is neutralised (desaturated) and a soft warm rim +
+// lift is added, so the skull stays bone-white and the brightest thing in frame
+function addRim(m, U, bone = 0, warm = null) {
+  if (m.isMeshBasicMaterial) return; const prev = m.onBeforeCompile, key0 = m.customProgramCacheKey?.bind(m), B = {value: bone}, Wm = {value: new T.Color(...(warm ?? [0, 0, 0]))};
+  m.onBeforeCompile = function (sh, r) { prev?.call(this, sh, r); Object.assign(sh.uniforms, U, {uCBone: B, uCWarm: Wm});
+    sh.fragmentShader = 'uniform vec3 uCRimMoon; uniform vec3 uCRimFire; uniform vec3 uCFirePos; uniform float uCBone; uniform float uCNight; uniform vec3 uCWarm;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', `{
   vec3 nC = normalize(normal), vC = normalize(vViewPosition); float frC = pow(1.0 - clamp(abs(dot(nC, vC)), 0.0, 1.0), 2.2);
   vec3 nW = normalize((vec4(nC, 0.0) * viewMatrix).xyz), wP = cameraPosition + transpose(mat3(viewMatrix)) * (-vViewPosition), toF = uCFirePos - wP; float dF = length(toF);
   float fF = max(dot(nW, toF / max(dF, 1e-3)), 0.0) / (1.0 + dF * dF * 0.012);
-  gl_FragColor.rgb += uCRimMoon * frC * (0.35 + 0.65 * smoothstep(-0.3, 0.6, nW.y)) + uCRimFire * fF * (frC * 1.6 + uCBone); }
+  gl_FragColor.rgb += uCRimMoon * frC * (0.35 + 0.65 * smoothstep(-0.3, 0.6, nW.y)) + uCRimFire * fF * (frC * 1.6 + uCBone);${warm ? `
+  float lC = dot(gl_FragColor.rgb, vec3(0.3, 0.59, 0.11)); gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(lC), uCNight * 0.85) + uCWarm * uCNight * (0.55 + 1.6 * frC);` : ''} }
 #include <dithering_fragment>`); };
-  m.customProgramCacheKey = () => (key0?.() ?? '') + '|crim' + bone;
+  m.customProgramCacheKey = () => (key0?.() ?? '') + '|crim' + bone + (warm ? '|bw' : '');
 }
 let dotTex = null;
 function dotTexture() {

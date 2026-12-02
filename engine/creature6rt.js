@@ -23,7 +23,7 @@ export async function createCreatures6({spec, scene, base, tex = {}}) {
   const rimAt = (cr, at, t, sh) => { const R = cr.data.rim ?? {}, night = /night/i.test(sh?.look ?? spec.look4 ?? ''), moon = (night ? R.moon : R.sky) ?? (night ? [.32, .42, .66] : [.08, .08, .08]);
     let best = null; for (const e of fires) { const d = Math.hypot(e.at[0] - at[0], e.at[2] - at[2]); if (!best || d < best.d) best = {e, d}; }
     const e = best?.e, k = !e ? 0 : e.out && t >= e.out.at ? 1 - sm((t - e.out.at) / (e.out.dur ?? .6)) : 1, fl = 1 + .08 * Math.sin(t * 9.1) + .05 * Math.sin(t * 15.7), f = (R.fire ?? [1.6, .72, .3]).map(v => v * k * fl * (night ? 1 : .25));
-    cr.setRim(moon, f, e ? [e.at[0], e.at[1] + 1.1 * (e.scale ?? 1), e.at[2]] : [0, -999, 0]); };
+    cr.setRim(moon, f, e ? [e.at[0], e.at[1] + 1.1 * (e.scale ?? 1), e.at[2]] : [0, -999, 0], night ? 1 : 0); };   // night: the boneWhite skull lift (E2-A1g)
   const last = {};
   return {
     names: Object.keys(C), get: n => C[n],

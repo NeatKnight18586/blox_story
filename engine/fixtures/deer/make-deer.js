@@ -1,7 +1,7 @@
 // engine/fixtures/deer/make-deer.js — THE DEER sheet scenes (E2-A1d final design, creature6): the wild-edge camp (parts/city world), look v3.
 //   deer-night  v3ForestNight + campfire, every camera at kid eye height (3.2) with a 24 mm lens (vertical fov 74°):
-//               (a) wide 32 studs out, the Deer hunched at the firelight edge, Lulu foreground · (b) headLower: the skull 3 studs from
-//               Lulu's face, red eyes in the upper third · (d) gold eyes, head tilted, carrying Lulu · (c) eyes only in the dark (fire out, unlit)
+//               (a) wide 32 studs out, the Deer hunched at the firelight edge, Lulu foreground · (b) E2-A1g: the skull fills the frame
+//               (headLower, low lens, firelit from below) · (d) gold eyes carrying Lulu, centred two-shot by the fire · (c) eyes only (fire out, unlit)
 //   deer-day    v3Day: turntable front / ¾ / side / back (whole body), stalkWalk 4 frames (side), silhouette masks front / ¾ / side
 //               (unlit body shown vs hidden, same camera)
 // Cameras are fixed per panel (push with from = to): a lookdev sheet, not an episode. Panel frames: PANELS (read by scripts/v2/deer-sheet.js).
@@ -37,18 +37,22 @@ function bodyMid() { const s = C.sampleCreature([[0, 'hunchIdle']], 0, L, reg, {
   const ZL = FZ - 6, LP = at(FX + 4, ZL), YD = 90;
   // (a) wide: the lens 7 studs behind Lulu, the Deer 32 studs from the lens at the edge of the firelight
   let t = 0; const DA = at(FX - 13, FZ - 3), CA = at(FX + 19, FZ - 4.5, KID), LA = at(FX + 12.5, FZ - 2.8);   // the Deer 11 studs from the fire; the lens 32.6 out
-  marks.push([0, {origin: DA, yaw: YD + 28}]); lmarks.push([0, {origin: LA, yaw: -100}]);
+  marks.push([0, {origin: DA, yaw: r2(Math.atan2(CA[0] - DA[0], CA[2] - DA[2]) / D2R)}]);   // E2-A1g-fix: the face toward the lens lmarks.push([0, {origin: LA, yaw: -100}]);
   shots.push(shot('N_wide', t, cam(CA, [DA[0] + 2, DA[1] + 7.4, DA[2] + .4], LENS24), {see: ['DEER', 'LULU']})); frames.push(['(a) wide 32 studs', Math.round((t + .9) * FPS)]); t += 1.5;
   // (b) headLower: the Deer's eyes stop 3 studs from Lulu's face (eye line 3.2); the lens over her shoulder at 3.2
   const tH = t, hl = jointWorld([[0, 'headLower']], 3, 'head', EYE, [0, 0, 0], YD);   // the eye point relative to the root (yawed) at the end
   const DB = at(LP[0] - 3.25 - hl[0], ZL - hl[2]), eyeB = [DB[0] + hl[0], DB[1] + hl[1], DB[2] + hl[2]];
-  marks.push([tH, {origin: DB, yaw: YD}]); lmarks.push([tH, {origin: LP, yaw: -90}]); track.push([tH, 'headLower']);
+  marks.push([tH, {origin: DB, yaw: YD}]); lmarks.push([tH, {origin: LP, yaw: -90}]); track.push([tH, 'stillWatch']);
   const CB = [LP[0] + 3.0, LP[1] + KID, LP[2] + 2.4];
-  shots.push(shot('N_headLower', tH, cam(CB, [eyeB[0] + .4, eyeB[1] - 2.9, eyeB[2] + .9], LENS24), {see: ['DEER', 'LULU'], size: 'mcu'})); frames.push(['(b) headLower', Math.round((tH + 2.7) * FPS)]); t += 3.0;
+  // E2-A1g (b): the skull fills the frame — a low lens under the lowered face (the fire below lights it), 40° lens
+  const face = (dir, dist) => { const n = Math.hypot(...dir), F = [0, EYE[1] - .2, EYE[2] + .9]; return [jointWorld([[0, 'headLower']], 3, 'head', F.map((v, i) => v + dir[i] / n * dist), DB, YD), jointWorld([[0, 'headLower']], 3, 'head', F, DB, YD)]; };
+  const FB = [0, EYE[1] - .35, EYE[2] + .6], tB = jointWorld([[0, 'stillWatch']], 1, 'head', FB, DB, YD), pB = jointWorld([[0, 'stillWatch']], 1, 'head', [FB[0], FB[1] + 1.1, FB[2] + 5.2], DB, YD);   // on the face's own axis, a little below: it looks DOWN into the lens, firelit from below
+  shots.push(shot('N_skull', tH, cam(pB, tB, 40), {see: ['DEER'], size: 'ecu'})); frames.push(['(b) skull ECU', Math.round((tH + 2.7) * FPS)]); t += 3.0;
   // (d) gold eyes, head tilted, carrying Lulu (cradle on the right forearm), ¾ front
-  const tC = t + 1.6, DC = at(FX - 9, ZL - 1); marks.push([tC - 1.4, {origin: DC, yaw: YD}]); track.push([tC - 1.4, 'carry']);
-  const chest = jointWorld([[0, 'carry']], 3, 'rightElbow', [0, -2.3, 0], DC, YD);
-  shots.push(shot('N_carry', tC, cam(at(chest[0] + 9.5, chest[2] + 4.6, KID), [chest[0] + .6, chest[1] + 2.3, chest[2]], LENS24), {see: ['DEER', 'LULU']}));
+  // E2-A1g (d): centred two-shot — the Deer 6 studs west of the fire facing it (Lulu on the forearm, firelit), the lens square-on, 40° lens
+  const tC = t + 1.6, DC = at(FX - 6.5, FZ - 1.5); marks.push([tC - 1.4, {origin: DC, yaw: YD}]); track.push([tC - 1.4, 'carry']);
+  const chest = jointWorld([[0, 'carry']], 3, 'rightElbow', [0, -2.3, 0], DC, YD), skullD = jointWorld([[0, 'carry']], 3, 'head', EYE, DC, YD), midD = [(chest[0] + skullD[0]) / 2, (chest[1] + skullD[1]) / 2, (chest[2] + skullD[2]) / 2];
+  shots.push(shot('N_carry', tC, cam([midD[0] + 10.5, midD[1] + .4, midD[2] + 9.5], [midD[0], midD[1] + .5, midD[2]], 46), {see: ['DEER', 'LULU']}));
   frames.push(['(d) gold eyes, carrying Lulu', Math.round((tC + .9) * FPS)]); t = tC + 1.6;
   // (c) eyes only in the dark: fire out, shot unlit → body black, eyes only
   const tU = t, DU = at(FX - 12, ZL - 1); marks.push([tU, {origin: DU, yaw: YD}]); track.push([tU, 'hunchIdle']);

@@ -208,3 +208,14 @@ Data from scripts/v2/deer-cast.js (FK-solved headLower: eyes 3.21 high, feet fix
 stalkWalk, headLower, stopAtLight, carry, turnHead, stillWatch, rise; dropped sitLog / axeFumble and the arm-raising r6 clips. Rim toned down
 (flat block faces lit up orange). Sheet review/99nights/deer-sheet.png. Guardrail rail f300 1513908f / acting3 f117 a16b27ae pixel-identical.
 Open: stalkWalk still subtle; (b) skull reads more "box" than "deer" up close; the rack is thin edge-on from the side.
+
+### E2-A1g THE DEER, wendigo-style redesign (creature6, opt-in)
+Owner redirect after E2-A1f (the real-eyeball face was dropped as too uncanny; the loft part kind kept). A heavy, TALL forest creature (our own build):
+broad shoulders + shaggy two-tone fur mantle (`gen: 'fur'` strand cards), narrow waist, sinewy loft arms to the knees, barked forearms, big 5-claw
+hands, thick dark-furred digitigrade legs on hooves, bone ribs sculpted on the chest (sampled from the torso loft); a blunt bleached deer skull
+(`mesh: 'loft'`: wide cranium, heavy brow, big round sockets turned to the FRONT with red glow points, short wide rounded muzzle, nasal opening on
+top; closed, no teeth); a brown-bone rack fading to pale tips + moss / lichen. Stands nearly upright (spine ≤ 12°, chin down); hunch only in
+stalkWalk / headLower / reachDown (new). At night the skull's `boneWhite` lift cancels the moon tint and adds a warm rim. Idle 21.8 to the antler
+tips (rise 21.1), span 11.7, 57k tris. headLower now bottoms out at eye height 6.7 (64° spine bend). Gates: guardrail rail f300 / acting3 f117
+pixel-identical before/after on this machine (0ed583be / de899bca md5); v2:joints PASS (R6 line identical; Deer pen 0.077, carry seat 0.03);
+npm test, v2:test 394/394. Sheet review/99nights/deer-sheet.png. Open: the muzzle still reads a little soft/"cute" in the (b) close-up.
