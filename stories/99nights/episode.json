@@ -14,7 +14,7 @@
  "look": "day",
  "cues": "stories/99nights/cues.json",
  "end": 92.149,
- "note": "SHOT PICKER picks (stories/99nights/picks2episode.js): 42 locked rows as fixed flight stops + 4 %/s drift; 24 shots (hard cuts on place / look / time changes). Rebuild: previs.js, picker.js, picks2episode.js.",
+ "note": "SHOT PICKER picks (stories/99nights/picks2episode.js): 42 locked rows as fixed flight stops + 4 %/s drift; 23 shots (hard cuts on place / look / time changes). Rebuild: previs.js, picker.js, picks2episode.js.",
  "brief": {
   "title": "(from the owner; not in the PICTURE_LOCK)",
   "ruleLine": "\"Keep your campfire lit, and the Deer can't reach you.\"",
@@ -39,21 +39,32 @@
    "style": "v5",
    "faceStyle": "v6",
    "origin": [
-    1.972,
+    -0.948,
     0,
-    2.35
+    2.918
    ],
-   "yaw": 70,
+   "yaw": 12,
    "marks": [
     [
      0,
      {
       "origin": [
-       1.972,
+       -0.948,
        0,
-       2.35
+       2.918
       ],
-      "yaw": 70
+      "yaw": 12
+     }
+    ],
+    [
+     3.753,
+     {
+      "origin": [
+       -0.948,
+       0,
+       2.918
+      ],
+      "yaw": 12
      }
     ],
     [
@@ -235,6 +246,17 @@
      85.917,
      {
       "origin": [
+       -1.2,
+       0,
+       5.6
+      ],
+      "yaw": 167.905
+     }
+    ],
+    [
+     87.099,
+     {
+      "origin": [
        1.2,
        0,
        5.6
@@ -246,6 +268,10 @@
    "visible": [
     [
      0,
+     true
+    ],
+    [
+     3.753,
      true
     ],
     [
@@ -341,6 +367,10 @@
      true
     ],
     [
+     87.099,
+     true
+    ],
+    [
      92.149,
      false
     ]
@@ -382,6 +412,10 @@
    "faces": [
     [
      0,
+     "warm"
+    ],
+    [
+     3.753,
      "nervous_laugh"
     ],
     [
@@ -443,6 +477,10 @@
     [
      85.917,
      "warm"
+    ],
+    [
+     87.099,
+     "warm"
     ]
    ]
   },
@@ -451,21 +489,32 @@
    "style": "v5",
    "faceStyle": "v6",
    "origin": [
-    1.972,
+    3.038,
     0,
-    -2.35
+    0.427
    ],
-   "yaw": 110,
+   "yaw": 52,
    "marks": [
     [
      0,
      {
       "origin": [
-       1.972,
+       3.038,
        0,
-       -2.35
+       0.427
       ],
-      "yaw": 110
+      "yaw": 52
+     }
+    ],
+    [
+     3.753,
+     {
+      "origin": [
+       3.038,
+       0,
+       0.427
+      ],
+      "yaw": 52
      }
     ],
     [
@@ -549,6 +598,17 @@
      85.917,
      {
       "origin": [
+       7.8,
+       0,
+       4.3
+      ],
+      "yaw": -118.867
+     }
+    ],
+    [
+     87.099,
+     {
+      "origin": [
        5.4,
        0,
        4.3
@@ -560,6 +620,10 @@
    "visible": [
     [
      0,
+     true
+    ],
+    [
+     3.753,
      true
     ],
     [
@@ -615,6 +679,10 @@
      true
     ],
     [
+     87.099,
+     true
+    ],
+    [
      92.149,
      false
     ]
@@ -622,6 +690,10 @@
    "keys": [
     [
      0,
+     "idle"
+    ],
+    [
+     3.753,
      "cower"
     ],
     [
@@ -660,6 +732,10 @@
    "faces": [
     [
      0,
+     "warm"
+    ],
+    [
+     3.753,
      "terrified"
     ],
     [
@@ -696,6 +772,10 @@
     ],
     [
      85.917,
+     "smile"
+    ],
+    [
+     87.099,
      "smile"
     ]
    ],
@@ -1065,21 +1145,32 @@
    "style": "v5",
    "faceStyle": "v6",
    "origin": [
-    0.486,
+    4.971,
     0,
-    -5.558
+    -2.533
    ],
-   "yaw": 22.511,
+   "yaw": -35.49,
    "marks": [
     [
      0,
      {
       "origin": [
-       0.486,
+       4.971,
        0,
-       -5.558
+       -2.533
       ],
-      "yaw": 22.511
+      "yaw": -35.49
+     }
+    ],
+    [
+     3.753,
+     {
+      "origin": [
+       4.971,
+       0,
+       -2.533
+      ],
+      "yaw": -35.49
      }
     ],
     [
@@ -1191,6 +1282,10 @@
      true
     ],
     [
+     3.753,
+     true
+    ],
+    [
      6.379,
      false
     ],
@@ -1250,6 +1345,10 @@
    "keys": [
     [
      0,
+     "idle"
+    ],
+    [
+     3.753,
      "lookAround"
     ],
     [
@@ -1288,6 +1387,10 @@
    "faces": [
     [
      0,
+     "smile"
+    ],
+    [
+     3.753,
      "nervous_laugh"
     ],
     [
@@ -1330,21 +1433,32 @@
    "style": "v5",
    "faceStyle": "v6",
    "origin": [
-    -3.038,
+    2.358,
     0,
-    -4.679
+    -5.056
    ],
-   "yaw": 51.238,
+   "yaw": -6.761,
    "marks": [
     [
      0,
      {
       "origin": [
-       -3.038,
+       2.358,
        0,
-       -4.679
+       -5.056
       ],
-      "yaw": 51.238
+      "yaw": -6.761
+     }
+    ],
+    [
+     3.753,
+     {
+      "origin": [
+       2.358,
+       0,
+       -5.056
+      ],
+      "yaw": -6.761
      }
     ],
     [
@@ -1467,6 +1581,10 @@
      true
     ],
     [
+     3.753,
+     true
+    ],
+    [
      6.379,
      false
     ],
@@ -1533,6 +1651,10 @@
      "idle"
     ],
     [
+     3.753,
+     "idle"
+    ],
+    [
      10.877,
      "idle"
     ],
@@ -1572,6 +1694,10 @@
    "faces": [
     [
      0,
+     "smile"
+    ],
+    [
+     3.753,
      "neutral"
     ],
     [
@@ -1635,21 +1761,32 @@
    "style": "v5",
    "faceStyle": "v6",
    "origin": [
-    -5.275,
+    -1.255,
     0,
-    -1.816
+    -5.436
    ],
-   "yaw": 77.309,
+   "yaw": 19.307,
    "marks": [
     [
      0,
      {
       "origin": [
-       -5.275,
+       -1.255,
        0,
-       -1.816
+       -5.436
       ],
-      "yaw": 77.309
+      "yaw": 19.307
+     }
+    ],
+    [
+     3.753,
+     {
+      "origin": [
+       -1.255,
+       0,
+       -5.436
+      ],
+      "yaw": 19.307
      }
     ],
     [
@@ -1761,6 +1898,10 @@
      true
     ],
     [
+     3.753,
+     true
+    ],
+    [
      6.379,
      false
     ],
@@ -1820,6 +1961,10 @@
    "keys": [
     [
      0,
+     "idle"
+    ],
+    [
+     3.753,
      "cower"
     ],
     [
@@ -1858,6 +2003,10 @@
    "faces": [
     [
      0,
+     "smile"
+    ],
+    [
+     3.753,
      "terrified"
     ],
     [
@@ -1899,21 +2048,32 @@
    "style": "v5",
    "faceStyle": "v6",
    "origin": [
-    -5.275,
+    -4.336,
     0,
-    1.816
+    -3.511
    ],
-   "yaw": 102.691,
+   "yaw": 44.694,
    "marks": [
     [
      0,
      {
       "origin": [
-       -5.275,
+       -4.336,
        0,
-       1.816
+       -3.511
       ],
-      "yaw": 102.691
+      "yaw": 44.694
+     }
+    ],
+    [
+     3.753,
+     {
+      "origin": [
+       -4.336,
+       0,
+       -3.511
+      ],
+      "yaw": 44.694
      }
     ],
     [
@@ -2014,6 +2174,10 @@
      true
     ],
     [
+     3.753,
+     true
+    ],
+    [
      6.379,
      false
     ],
@@ -2065,6 +2229,10 @@
    "keys": [
     [
      0,
+     "idle"
+    ],
+    [
+     3.753,
      "lookAround"
     ],
     [
@@ -2099,6 +2267,10 @@
    "faces": [
     [
      0,
+     "smile"
+    ],
+    [
+     3.753,
      "neutral"
     ],
     [
@@ -2136,21 +2308,32 @@
    "style": "v5",
    "faceStyle": "v6",
    "origin": [
-    -3.038,
+    -5.578,
     0,
-    4.679
+    -0.097
    ],
-   "yaw": 128.762,
+   "yaw": 70.761,
    "marks": [
     [
      0,
      {
       "origin": [
-       -3.038,
+       -5.578,
        0,
-       4.679
+       -0.097
       ],
-      "yaw": 128.762
+      "yaw": 70.761
+     }
+    ],
+    [
+     3.753,
+     {
+      "origin": [
+       -5.578,
+       0,
+       -0.097
+      ],
+      "yaw": 70.761
      }
     ],
     [
@@ -2251,6 +2434,10 @@
      true
     ],
     [
+     3.753,
+     true
+    ],
+    [
      6.379,
      false
     ],
@@ -2305,6 +2492,10 @@
      "idle"
     ],
     [
+     3.753,
+     "idle"
+    ],
+    [
      10.877,
      "idle"
     ],
@@ -2336,6 +2527,10 @@
    "faces": [
     [
      0,
+     "smile"
+    ],
+    [
+     3.753,
      "thinking"
     ],
     [
@@ -2373,21 +2568,32 @@
    "style": "v5",
    "faceStyle": "v6",
    "origin": [
-    0.486,
+    -4.455,
     0,
-    5.558
+    3.357
    ],
-   "yaw": 157.489,
+   "yaw": 99.487,
    "marks": [
     [
      0,
      {
       "origin": [
-       0.486,
+       -4.455,
        0,
-       5.558
+       3.357
       ],
-      "yaw": 157.489
+      "yaw": 99.487
+     }
+    ],
+    [
+     3.753,
+     {
+      "origin": [
+       -4.455,
+       0,
+       3.357
+      ],
+      "yaw": 99.487
      }
     ],
     [
@@ -2470,6 +2676,10 @@
      true
     ],
     [
+     3.753,
+     true
+    ],
+    [
      6.379,
      false
     ],
@@ -2513,6 +2723,10 @@
    "keys": [
     [
      0,
+     "idle"
+    ],
+    [
+     3.753,
      "cower"
     ],
     [
@@ -2543,6 +2757,10 @@
    "faces": [
     [
      0,
+     "smile"
+    ],
+    [
+     3.753,
      "nervous_laugh"
     ],
     [
@@ -2580,6 +2798,17 @@
    ],
    "yaw": 90,
    "marks": [
+    [
+     0,
+     {
+      "origin": [
+       -12.5,
+       0,
+       0
+      ],
+      "yaw": 90
+     }
+    ],
     [
      3.753,
      {
@@ -2705,11 +2934,11 @@
      85.917,
      {
       "origin": [
-       4,
+       3.4,
        0,
-       8.4
+       5.4
       ],
-      "yaw": -167.471
+      "yaw": 180
      }
     ],
     [
@@ -2739,6 +2968,10 @@
     [
      0,
      "hunchIdle"
+    ],
+    [
+     0,
+     "stillWatch"
     ],
     [
      3.753,
@@ -2815,6 +3048,10 @@
      "red"
     ],
     [
+     0,
+     "red"
+    ],
+    [
      24.305,
      "red"
     ],
@@ -2866,7 +3103,7 @@
    "visible": [
     [
      0,
-     false
+     true
     ],
     [
      3.753,
@@ -2952,6 +3189,68 @@
   }
  },
  "fx3": [
+  {
+   "kind": "campfire",
+   "id": "pick_1_0",
+   "at": [
+    -18,
+    23,
+    4
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.7,
+     0.82,
+     1
+    ],
+    "i": 60,
+    "range": 160,
+    "up": 0
+   },
+   "fade": {
+    "at": 0,
+    "from": 0.35,
+    "to": 1,
+    "dur": 2.8
+   },
+   "out": {
+    "at": 3.75,
+    "dur": 0.04
+   }
+  },
+  {
+   "kind": "campfire",
+   "id": "pick_1_1",
+   "at": [
+    -18,
+    23,
+    -4
+   ],
+   "scale": 0.01,
+   "seed": 1,
+   "light": {
+    "color": [
+     0.7,
+     0.82,
+     1
+    ],
+    "i": 60,
+    "range": 160,
+    "up": 0
+   },
+   "fade": {
+    "at": 0,
+    "from": 0.35,
+    "to": 1,
+    "dur": 2.8
+   },
+   "out": {
+    "at": 3.75,
+    "dur": 0.04
+   }
+  },
   {
    "kind": "campfire",
    "id": "pick_12_0",
@@ -3266,7 +3565,7 @@
    "kind": "campfire",
    "id": "pick_40_0",
    "at": [
-    1.8,
+    3.4,
     9,
     2
    ],
@@ -3278,8 +3577,8 @@
      0.76,
      0.5
     ],
-    "i": 400,
-    "range": 120,
+    "i": 300,
+    "range": 140,
     "up": 0
    },
    "fade": {
@@ -3297,9 +3596,9 @@
    "kind": "campfire",
    "id": "pick_40_1",
    "at": [
+    3.4,
     4,
-    3,
-    8
+    3
    ],
    "scale": 0.01,
    "seed": 1,
@@ -3309,8 +3608,8 @@
      0.76,
      0.5
     ],
-    "i": 300,
-    "range": 70,
+    "i": 250,
+    "range": 90,
     "up": 0
    },
    "fade": {
@@ -4127,56 +4426,74 @@
     "stops": [
      {
       "type": "fixed",
-      "t": 0.15,
+      "t": 0.1,
       "row": "1",
       "pose": {
        "position": [
-        58,
-        44,
-        22
+        4.8,
+        12.5,
+        12.6
        ],
        "target": [
-        0,
-        3,
-        0
+        -8.5,
+        16.3,
+        0.5
        ],
-       "lens": 24
+       "lens": 30
       }
      },
      {
       "type": "fixed",
-      "t": 1.625,
+      "t": 1.5,
       "row": "1",
       "pose": {
        "position": [
-        30,
-        24,
-        9
+        10,
+        14,
+        20
        ],
        "target": [
-        -1,
-        2.5,
-        0
+        -5,
+        12.5,
+        -0.5
        ],
-       "lens": 24
+       "lens": 28
       }
      },
      {
       "type": "fixed",
-      "t": 3.1,
+      "t": 2.9,
       "row": "1",
       "pose": {
        "position": [
-        12,
-        4.2,
-        0.6
+        13,
+        14,
+        23
        ],
        "target": [
-        -2.5,
-        2.6,
-        0
+        -3,
+        9.5,
+        -0.75
        ],
-       "lens": 24
+       "lens": 28
+      }
+     },
+     {
+      "type": "fixed",
+      "t": 3.2,
+      "row": "1",
+      "pose": {
+       "position": [
+        12.76,
+        13.932,
+        22.644
+       ],
+       "target": [
+        -3,
+        9.5,
+        -0.75
+       ],
+       "lens": 28
       }
      },
      {
@@ -5982,7 +6299,7 @@
    "id": "P36",
    "at": 76.233,
    "move": "flight",
-   "mood": "fun",
+   "mood": "tension",
    "size": "medium",
    "loc": "n99camp",
    "why": "rows 36: locked picks",
@@ -6183,7 +6500,7 @@
    "id": "P39",
    "at": 83.567,
    "move": "flight",
-   "mood": "payoff",
+   "mood": "tension",
    "size": "insert",
    "loc": "n99camp",
    "why": "rows 39: locked picks",
@@ -6244,26 +6561,30 @@
    }
   },
   {
-   "id": "P40",
+   "id": "P40-42",
    "at": 85.917,
    "move": "flight",
    "mood": "payoff",
    "size": "insert",
    "loc": "n99camp",
-   "why": "rows 40: locked picks",
+   "why": "rows 40, 41, 42: locked picks",
    "see": [
     "hero"
    ],
    "rows": [
-    "S40"
+    "S40",
+    "S41",
+    "S42"
    ],
    "cue": [
     85.917,
-    87.1
+    92.15
    ],
    "vo": "And that night, footsteps stopped at our fire. We'd saved it a seat. Keep your campfire lit, and the Deer can't reach you. Let it go out... and it carries you home.",
    "arrivals": [
-    0
+    0,
+    1.183,
+    3.733
    ],
    "flight": {
     "stops": [
@@ -6273,17 +6594,17 @@
       "row": "40",
       "pose": {
        "position": [
-        1.8,
-        21.65,
-        -2.5
+        -6,
+        13,
+        -15
        ],
        "target": [
-        1.8,
-        0,
-        10
+        3.4,
+        6.2,
+        5
        ],
-       "lens": 30,
-       "label": "top-down 60° closer c"
+       "lens": 24,
+       "label": "rhyme e"
       }
      },
      {
@@ -6292,52 +6613,23 @@
       "row": "40",
       "pose": {
        "position": [
-        1.8,
-        20.772,
-        -1.993
+        -5.619,
+        12.724,
+        -14.189
        ],
        "target": [
-        1.8,
-        0,
-        10
+        3.4,
+        6.2,
+        5
        ],
-       "lens": 30,
-       "label": "top-down 60° closer c"
+       "lens": 24,
+       "label": "rhyme e"
       },
       "drift": true
-     }
-    ]
-   }
-  },
-  {
-   "id": "P41-42",
-   "at": 87.1,
-   "move": "flight",
-   "mood": "payoff",
-   "size": "insert",
-   "loc": "n99camp",
-   "why": "rows 41, 42: locked picks",
-   "see": [
-    "hero"
-   ],
-   "rows": [
-    "S41",
-    "S42"
-   ],
-   "cue": [
-    87.1,
-    92.15
-   ],
-   "vo": "And that night, footsteps stopped at our fire. We'd saved it a seat. Keep your campfire lit, and the Deer can't reach you. Let it go out... and it carries you home.",
-   "arrivals": [
-    0,
-    2.55
-   ],
-   "flight": {
-    "stops": [
+     },
      {
       "type": "fixed",
-      "t": 0.12,
+      "t": 1.303,
       "row": "41",
       "pose": {
        "position": [
@@ -6355,7 +6647,7 @@
      },
      {
       "type": "fixed",
-      "t": 2.5,
+      "t": 3.683,
       "row": "41",
       "pose": {
        "position": [
@@ -6374,7 +6666,7 @@
      },
      {
       "type": "fixed",
-      "t": 2.67,
+      "t": 3.853,
       "row": "42",
       "pose": {
        "position": [
@@ -6394,7 +6686,7 @@
      },
      {
       "type": "fixed",
-      "t": 5,
+      "t": 6.183,
       "row": "42",
       "pose": {
        "position": [

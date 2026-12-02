@@ -3,123 +3,139 @@
  "locked": {
   "1": {
    "pick": "K1",
-   "label": "crane E",
+   "label": "hook E (E12)",
    "warnings": [
-    "R3 blob 26 %"
+    "R3 blob 22 %",
+    "lum 0.15"
    ],
    "t": 3.1,
    "place": "camp",
    "pose": {
     "position": [
-     12,
-     4.2,
-     0.6
+     13,
+     14,
+     23
     ],
     "target": [
-     -2.5,
-     2.6,
-     0
+     -3,
+     9.5,
+     -0.75
     ],
-    "lens": 24,
-    "label": "crane E",
-    "crane": 1
+    "lens": 28
    },
    "crane": {
-    "label": "crane E",
+    "label": "hook E",
     "from": {
      "position": [
-      58,
-      44,
-      22
+      4.8,
+      12.5,
+      12.6
      ],
      "target": [
-      0,
-      3,
-      0
+      -8.5,
+      16.3,
+      0.5
      ],
-     "lens": 24
+     "lens": 30
     },
     "via": {
      "position": [
-      30,
-      24,
-      9
+      10,
+      14,
+      20
      ],
      "target": [
-      -1,
-      2.5,
-      0
+      -5,
+      12.5,
+      -0.5
      ],
-     "lens": 24
+     "lens": 28
     },
     "to": {
      "position": [
-      12,
-      4.2,
-      0.6
+      13,
+      14,
+      23
      ],
      "target": [
-      -2.5,
-      2.6,
-      0
+      -3,
+      9.5,
+      -0.75
      ],
-     "lens": 24
+     "lens": 28
     }
    },
    "flight": [
     {
      "type": "fixed",
-     "at": 0.15,
+     "at": 0.1,
      "pose": {
       "position": [
-       58,
-       44,
-       22
+       4.8,
+       12.5,
+       12.6
       ],
       "target": [
-       0,
-       3,
-       0
+       -8.5,
+       16.3,
+       0.5
       ],
-      "lens": 24
+      "lens": 30
      }
     },
     {
      "type": "fixed",
-     "at": 1.625,
+     "at": 1.5,
      "pose": {
       "position": [
-       30,
-       24,
-       9
+       10,
+       14,
+       20
       ],
       "target": [
-       -1,
-       2.5,
-       0
+       -5,
+       12.5,
+       -0.5
       ],
-      "lens": 24
+      "lens": 28
      }
     },
     {
      "type": "fixed",
-     "at": 3.1,
+     "at": 2.9,
      "pose": {
       "position": [
-       12,
-       4.2,
-       0.6
+       13,
+       14,
+       23
       ],
       "target": [
-       -2.5,
-       2.6,
-       0
+       -3,
+       9.5,
+       -0.75
       ],
-      "lens": 24
+      "lens": 28
+     }
+    },
+    {
+     "type": "fixed",
+     "at": 3.2,
+     "pose": {
+      "position": [
+       12.76,
+       13.932,
+       22.644
+      ],
+      "target": [
+       -3,
+       9.5,
+       -0.75
+      ],
+      "lens": 28
      }
     }
    ],
-   "note": "approved K1 crane end restored exactly (stops 0.15 / 1.625 / 3.1)"
+   "note": "E12 hook: the Deer on screen at frame 0 (red eyes, skull + antlers rim-lit), pull-back + rise 0-2.8 s to the kids half-circle, settle 2.8-3.1 s; every sampled frame passes R1/R2/skull"
   },
   "2": {
    "pick": "F",
@@ -1713,27 +1729,27 @@
    ]
   },
   "40": {
-   "pick": "F3",
-   "label": "top-down 60\u00b0 closer c",
+   "pick": "F5",
+   "label": "rhyme e",
    "warnings": [
-    "R3 blob 39 %",
-    "lum 0.21"
+    "R3 blob 27 %",
+    "lum 0.19"
    ],
    "t": 86.617,
    "place": "camp",
    "pose": {
     "position": [
-     1.8,
-     21.65,
-     -2.5
+     -6,
+     13,
+     -15
     ],
     "target": [
-     1.8,
-     0,
-     10
+     3.4,
+     6.2,
+     5
     ],
-    "lens": 30,
-    "label": "top-down 60\u00b0 closer c"
+    "lens": 24,
+    "label": "rhyme e"
    },
    "flight": [
     {
@@ -1741,22 +1757,22 @@
      "at": 86.617,
      "pose": {
       "position": [
-       1.8,
-       21.65,
-       -2.5
+       -6,
+       13,
+       -15
       ],
       "target": [
-       1.8,
-       0,
-       10
+       3.4,
+       6.2,
+       5
       ],
-      "lens": 30,
-      "label": "top-down 60\u00b0 closer c"
+      "lens": 24,
+      "label": "rhyme e"
      }
     }
    ],
    "cut": true,
-   "note": "own shot, no blur; same 60 deg angle / direction as the old rhyme camera but closer; the kneeling Deer faces the camera"
+   "note": "rhyme: the Deer kneels AT the saved seat inside the circle, facing the camera; own shot start (hard cut before it, no blur)"
   },
   "41": {
    "pick": "F",

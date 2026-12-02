@@ -161,7 +161,7 @@ export function prePick(rows, scores, bonus = (i, t) => ((rows[i].prefer ?? []).
 // ---------- browser ----------
 export const KEYS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7'];   // E1–E5: insert variants (the best surviving one is shown / picked as E)
 const MW = 135, MH = 240;   // measure resolution (masks, luminance): half the thumbnail
-const SC = .01, lightEntry = (id, L, t0, t1) => ({kind: 'campfire', id, at: L.at, scale: SC, seed: 1, light: {color: L.color ?? [1, .85, .65], i: r3(L.i / SC), range: r3(L.range / Math.sqrt(SC)), up: 0}, fade: {at: r3(t0), from: 0, to: 1, dur: .04}, out: {at: r3(t1), dur: .04}});
+const SC = .01, lightEntry = (id, L, t0, t1) => ({kind: 'campfire', id, at: L.at, scale: SC, seed: 1, light: {color: L.color ?? [1, .85, .65], i: r3(L.i / SC), range: r3(L.range / Math.sqrt(SC)), up: 0}, fade: L.fade ? {at: r3(t0), ...L.fade} : {at: r3(t0), from: 0, to: 1, dur: .04}, out: {at: r3(t1), dur: .04}});
 const rowLights = rows => rows.flatMap(r => (r.lights ?? []).filter(L => Array.isArray(L.at)).map((L, k) => lightEntry(`pick_${r.row}_${k}`, L, r.f0 / 60, r.f1 / 60)));   // FIRST in fx3: look v3 lights only the first 4 active practicals
 const shotOf = (id, frames, p, o = {}) => ({id, frames, move: 'push', size: o.size ?? 'medium', from: {position: p.position, target: p.target, fov: r3(p.fov ?? lensFov(p.lens))}, to: {position: p.position, target: p.target, fov: r3(p.fov ?? lensFov(p.lens))}, see: [], ...(o.hookLight ? {hookLight: true} : {}), ...(o.unlit ? {unlit: true} : {}), ...(o.look ? {look: o.look} : {})});
 function specWith(base, rows, posesOf) {   // one static shot per candidate frame (rows: f0 … frame … frame+k … f1); every frame of the episode covered

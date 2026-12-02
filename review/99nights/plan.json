@@ -207,16 +207,28 @@
    "why": "rows 33, 34: locked picks"
   },
   {
-   "id": "P35-36",
+   "id": "P35",
    "beat": false,
    "t": 74,
-   "dur": 5.55,
+   "dur": 2.23,
    "size": "medium",
    "move": "flight",
    "loc": "n99camp",
    "speed": 0,
    "subject": "",
-   "why": "rows 35, 36: locked picks"
+   "why": "rows 35: locked picks"
+  },
+  {
+   "id": "P36",
+   "beat": false,
+   "t": 76.23,
+   "dur": 3.32,
+   "size": "medium",
+   "move": "flight",
+   "loc": "n99camp",
+   "speed": 0,
+   "subject": "",
+   "why": "rows 36: locked picks"
   },
   {
    "id": "P37",
@@ -243,19 +255,31 @@
    "why": "rows 38: locked picks"
   },
   {
-   "id": "P39-42",
+   "id": "P39",
    "beat": false,
    "t": 83.57,
-   "dur": 8.58,
+   "dur": 2.35,
    "size": "insert",
    "move": "flight",
    "loc": "n99camp",
    "speed": 0,
    "subject": "",
-   "why": "rows 39, 40, 41, 42: locked picks"
+   "why": "rows 39: locked picks"
+  },
+  {
+   "id": "P40-42",
+   "beat": false,
+   "t": 85.92,
+   "dur": 6.23,
+   "size": "insert",
+   "move": "flight",
+   "loc": "n99camp",
+   "speed": 0,
+   "subject": "",
+   "why": "rows 40, 41, 42: locked picks"
   }
  ],
- "meanShot": 4.36,
+ "meanShot": 3.98,
  "end": 92.15,
  "gamecam": 0,
  "wides": 9,
@@ -281,20 +305,10 @@
    "peak": 0,
    "at": 0,
    "framedFrames": 0,
-   "exemptFrames": 147,
+   "exemptFrames": 42,
    "exempt": [
     {
-     "t0": 0.011,
-     "t1": 1.102,
-     "why": "whip"
-    },
-    {
-     "t0": 1.102,
-     "t1": 2.194,
-     "why": "whip"
-    },
-    {
-     "t0": 3.55,
+     "t0": 3.1,
      "t1": 3.77,
      "why": "whip"
     }
@@ -736,7 +750,7 @@
    "peak": 0,
    "at": 0,
    "framedFrames": 0,
-   "exemptFrames": 46,
+   "exemptFrames": 34,
    "exempt": [
     {
      "t0": 2.267,
@@ -746,11 +760,6 @@
     {
      "t0": 4.517,
      "t1": 4.687,
-     "why": "whip"
-    },
-    {
-     "t0": 6.933,
-     "t1": 7.103,
      "why": "whip"
     },
     {
@@ -866,18 +875,12 @@
     }
    ]
   },
-  "P35-36": {
+  "P35": {
    "peak": 0,
    "at": 0,
    "framedFrames": 0,
-   "exemptFrames": 12,
-   "exempt": [
-    {
-     "t0": 2.083,
-     "t1": 2.253,
-     "why": "whip"
-    }
-   ],
+   "exemptFrames": 0,
+   "exempt": [],
    "perStop": [
     {
      "stop": 0,
@@ -888,14 +891,23 @@
      "stop": 1,
      "peak": 0,
      "frames": 0
-    },
+    }
+   ]
+  },
+  "P36": {
+   "peak": 0,
+   "at": 0,
+   "framedFrames": 0,
+   "exemptFrames": 0,
+   "exempt": [],
+   "perStop": [
     {
-     "stop": 2,
+     "stop": 0,
      "peak": 0,
      "frames": 0
     },
     {
-     "stop": 3,
+     "stop": 1,
      "peak": 0,
      "frames": 0
     }
@@ -939,25 +951,39 @@
     }
    ]
   },
-  "P39-42": {
+  "P39": {
    "peak": 0,
    "at": 0,
    "framedFrames": 0,
-   "exemptFrames": 36,
+   "exemptFrames": 0,
+   "exempt": [],
+   "perStop": [
+    {
+     "stop": 0,
+     "peak": 0,
+     "frames": 0
+    },
+    {
+     "stop": 1,
+     "peak": 0,
+     "frames": 0
+    }
+   ]
+  },
+  "P40-42": {
+   "peak": 0,
+   "at": 0,
+   "framedFrames": 0,
+   "exemptFrames": 24,
    "exempt": [
     {
-     "t0": 2.2,
-     "t1": 2.37,
+     "t0": 1.033,
+     "t1": 1.203,
      "why": "whip"
     },
     {
-     "t0": 3.383,
-     "t1": 3.553,
-     "why": "whip"
-    },
-    {
-     "t0": 5.933,
-     "t1": 6.103,
+     "t0": 3.583,
+     "t1": 3.753,
      "why": "whip"
     }
    ],
@@ -991,16 +1017,6 @@
      "stop": 5,
      "peak": 0,
      "frames": 0
-    },
-    {
-     "stop": 6,
-     "peak": 0,
-     "frames": 0
-    },
-    {
-     "stop": 7,
-     "peak": 0,
-     "frames": 0
     }
    ]
   }
@@ -1009,7 +1025,7 @@
   "a": "FAIL",
   "b": "FAIL",
   "c": "PASS",
-  "d": "FAIL",
+  "d": "PASS",
   "e": "PASS",
   "f": "PASS",
   "g": "WARN",
@@ -1020,7 +1036,7 @@
  },
  "errors": [
   "average shot 1.07 s outside 1.2–2.2 s",
-  "a. mood + length: P01-02.3: length 0.22 s vs 1.2–2.2 s (fun, 82 % out)",
+  "a. mood + length: P01-02.2: length 0.30 s vs 1.2–2.2 s (fun, 75 % out)",
   "a. mood + length: P01-02.5: length 0.15 s vs 1.2–2.2 s (fun, 88 % out)",
   "a. mood + length: P03.1: length 0.15 s vs 1.2–2.2 s (fun, 88 % out)",
   "a. mood + length: P04.1: length 0.15 s vs 1.2–2.2 s (fun, 88 % out)",
@@ -1054,14 +1070,14 @@
   "a. mood + length: P32.1: length 0.15 s vs 1.2–2.2 s (fun, 88 % out)",
   "a. mood + length: P33-34.1: length 0.17 s vs 1.2–2.2 s (fun, 86 % out)",
   "a. mood + length: P33-34.3: length 0.15 s vs 1.2–2.2 s (fun, 88 % out)",
-  "a. mood + length: P35-36.1: length 0.17 s vs 1.2–2.2 s (fun, 86 % out)",
-  "a. mood + length: P35-36.3: length 0.15 s vs 1.2–2.2 s (fun, 88 % out)",
+  "a. mood + length: P35.1: length 0.15 s vs 1.2–2.2 s (fun, 88 % out)",
+  "a. mood + length: P36.1: length 0.15 s vs 1.5–2.5 s (tension, 90 % out)",
   "a. mood + length: P37.1: length 0.15 s vs 1.2–2.2 s (fun, 88 % out)",
   "a. mood + length: P38.1: length 0.15 s vs 1.2–2.2 s (fun, 88 % out)",
-  "a. mood + length: P39-42.1: length 0.17 s vs 1.5–2.5 s (payoff, 89 % out)",
-  "a. mood + length: P39-42.3: length 0.17 s vs 1.5–2.5 s (payoff, 89 % out)",
-  "a. mood + length: P39-42.5: length 0.17 s vs 1.5–2.5 s (payoff, 89 % out)",
-  "a. mood + length: P39-42.7: length 0.15 s vs 1.5–2.5 s (payoff, 90 % out)",
+  "a. mood + length: P39.1: length 0.15 s vs 1.5–2.5 s (tension, 90 % out)",
+  "a. mood + length: P40-42.1: length 0.17 s vs 1.5–2.5 s (payoff, 89 % out)",
+  "a. mood + length: P40-42.3: length 0.17 s vs 1.5–2.5 s (payoff, 89 % out)",
+  "a. mood + length: P40-42.5: length 0.15 s vs 1.5–2.5 s (payoff, 90 % out)",
   "b. no dead stretch: P01-02: dead stretch 0.00–3.75 s (3.75 s > 1 s, nothing happens)",
   "b. no dead stretch: P01-02: dead stretch 3.75–6.38 s (2.63 s > 1 s, nothing happens)",
   "b. no dead stretch: P03: dead stretch 6.38–8.80 s (2.42 s > 1 s, nothing happens)",
@@ -1078,8 +1094,6 @@
   "b. no dead stretch: P13-16: dead stretch 33.48–36.07 s (2.58 s > 1.5 s, nothing happens)",
   "b. no dead stretch: P13-16: dead stretch 36.07–38.92 s (2.84 s > 1.5 s, nothing happens)",
   "b. no dead stretch: P17: dead stretch 38.92–41.63 s (2.72 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: P18: dead stretch 41.64–43.23 s (1.60 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: P19: dead stretch 43.23–45.15 s (1.92 s > 1.5 s, nothing happens)",
   "b. no dead stretch: P21: dead stretch 46.07–48.18 s (2.11 s > 1.5 s, nothing happens)",
   "b. no dead stretch: P22-25: dead stretch 48.28–50.17 s (1.89 s > 1.5 s, nothing happens)",
   "b. no dead stretch: P26: dead stretch 54.43–56.25 s (1.82 s > 1.5 s, nothing happens)",
@@ -1091,16 +1105,16 @@
   "b. no dead stretch: P32: dead stretch 66.94–70.20 s (3.27 s > 1.5 s, nothing happens)",
   "b. no dead stretch: P33-34: dead stretch 70.20–71.92 s (1.72 s > 1.5 s, nothing happens)",
   "b. no dead stretch: P33-34: dead stretch 71.92–73.99 s (2.08 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: P35-36: dead stretch 74.00–76.23 s (2.23 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: P35-36: dead stretch 76.23–79.55 s (3.32 s > 1.5 s, nothing happens)",
+  "b. no dead stretch: P35: dead stretch 74.00–76.23 s (2.23 s > 1.5 s, nothing happens)",
+  "b. no dead stretch: P36: dead stretch 76.23–79.55 s (3.32 s > 1.5 s, nothing happens)",
   "b. no dead stretch: P37: dead stretch 79.55–81.27 s (1.72 s > 1.5 s, nothing happens)",
   "b. no dead stretch: P38: dead stretch 81.27–83.57 s (2.30 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: P39-42: dead stretch 83.57–85.92 s (2.35 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: P39-42: dead stretch 87.10–89.65 s (2.55 s > 1.5 s, nothing happens)",
-  "b. no dead stretch: P39-42: dead stretch 89.65–92.15 s (2.50 s > 1.5 s, nothing happens)",
-  "d. breath + payoff: P35-36: the shot before the twist (P37) is fun, not tension or emotion"
+  "b. no dead stretch: P39: dead stretch 83.57–85.92 s (2.35 s > 1.5 s, nothing happens)",
+  "b. no dead stretch: P40-42: dead stretch 87.10–89.65 s (2.55 s > 1.5 s, nothing happens)",
+  "b. no dead stretch: P40-42: dead stretch 89.65–92.15 s (2.50 s > 1.5 s, nothing happens)"
  ],
  "warnings": [
+  "P01-02: \"hero\" (see) not in frame by frame 6",
   "P03: wide shot with no tagged character in the foreground",
   "P05-10: \"lulu\" (see) not in frame by frame 6",
   "P11: \"mia\" (see) not in frame by frame 6",
@@ -1111,11 +1125,13 @@
   "P21: \"DEER\" (see) not in frame by frame 6",
   "P22-25: \"lulu\" (see) not in frame by frame 6",
   "P22-25: \"DEER\" (see) not in frame by frame 6",
+  "P36: \"hero\" (see) not in frame by frame 6",
   "P37: \"DEER\" (see) not in frame by frame 6",
   "P37: wide shot with no tagged character in the foreground",
   "a. mood + length: P01-02.0: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: P01-02.1: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: P01-02.2: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: P01-02.3: length 0.67 s vs 1.2–2.2 s (fun, 44 % out)",
   "a. mood + length: P01-02.3: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: P01-02.4: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: P01-02.5: move flight is not a fun move (track, orbit, snap, gamecam)",
@@ -1188,32 +1204,30 @@
   "a. mood + length: P33-34.1: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: P33-34.2: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: P33-34.3: move flight is not a fun move (track, orbit, snap, gamecam)",
-  "a. mood + length: P35-36.0: move flight is not a fun move (track, orbit, snap, gamecam)",
-  "a. mood + length: P35-36.1: move flight is not a fun move (track, orbit, snap, gamecam)",
-  "a. mood + length: P35-36.2: length 3.15 s vs 1.2–2.2 s (fun, 43 % out)",
-  "a. mood + length: P35-36.2: move flight is not a fun move (track, orbit, snap, gamecam)",
-  "a. mood + length: P35-36.3: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: P35.0: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: P35.1: move flight is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: P36.0: length 3.17 s vs 1.5–2.5 s (tension, 27 % out)",
+  "a. mood + length: P36.0: move flight is not a tension move (lowAuthority, push, tiltUp, static-drift)",
+  "a. mood + length: P36.1: move flight is not a tension move (lowAuthority, push, tiltUp, static-drift)",
   "a. mood + length: P37.0: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: P37.1: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: P38.0: move flight is not a fun move (track, orbit, snap, gamecam)",
   "a. mood + length: P38.1: move flight is not a fun move (track, orbit, snap, gamecam)",
-  "a. mood + length: P39-42.0: move flight is not a payoff move (heroLow, push)",
-  "a. mood + length: P39-42.0: size insert is not close / ecu / twoShot (payoff)",
-  "a. mood + length: P39-42.1: move flight is not a payoff move (heroLow, push)",
-  "a. mood + length: P39-42.1: size insert is not close / ecu / twoShot (payoff)",
-  "a. mood + length: P39-42.2: length 1.02 s vs 1.5–2.5 s (payoff, 32 % out)",
-  "a. mood + length: P39-42.2: move flight is not a payoff move (heroLow, push)",
-  "a. mood + length: P39-42.2: size insert is not close / ecu / twoShot (payoff)",
-  "a. mood + length: P39-42.3: move flight is not a payoff move (heroLow, push)",
-  "a. mood + length: P39-42.3: size insert is not close / ecu / twoShot (payoff)",
-  "a. mood + length: P39-42.4: move flight is not a payoff move (heroLow, push)",
-  "a. mood + length: P39-42.4: size insert is not close / ecu / twoShot (payoff)",
-  "a. mood + length: P39-42.5: move flight is not a payoff move (heroLow, push)",
-  "a. mood + length: P39-42.5: size insert is not close / ecu / twoShot (payoff)",
-  "a. mood + length: P39-42.6: move flight is not a payoff move (heroLow, push)",
-  "a. mood + length: P39-42.6: size insert is not close / ecu / twoShot (payoff)",
-  "a. mood + length: P39-42.7: move flight is not a payoff move (heroLow, push)",
-  "a. mood + length: P39-42.7: size insert is not close / ecu / twoShot (payoff)",
+  "a. mood + length: P39.0: move flight is not a tension move (lowAuthority, push, tiltUp, static-drift)",
+  "a. mood + length: P39.1: move flight is not a tension move (lowAuthority, push, tiltUp, static-drift)",
+  "a. mood + length: P40-42.0: length 1.03 s vs 1.5–2.5 s (payoff, 31 % out)",
+  "a. mood + length: P40-42.0: move flight is not a payoff move (heroLow, push)",
+  "a. mood + length: P40-42.0: size insert is not close / ecu / twoShot (payoff)",
+  "a. mood + length: P40-42.1: move flight is not a payoff move (heroLow, push)",
+  "a. mood + length: P40-42.1: size insert is not close / ecu / twoShot (payoff)",
+  "a. mood + length: P40-42.2: move flight is not a payoff move (heroLow, push)",
+  "a. mood + length: P40-42.2: size insert is not close / ecu / twoShot (payoff)",
+  "a. mood + length: P40-42.3: move flight is not a payoff move (heroLow, push)",
+  "a. mood + length: P40-42.3: size insert is not close / ecu / twoShot (payoff)",
+  "a. mood + length: P40-42.4: move flight is not a payoff move (heroLow, push)",
+  "a. mood + length: P40-42.4: size insert is not close / ecu / twoShot (payoff)",
+  "a. mood + length: P40-42.5: move flight is not a payoff move (heroLow, push)",
+  "a. mood + length: P40-42.5: size insert is not close / ecu / twoShot (payoff)",
   "g. open loops: no loop open from 0.0 to 92.2 s (92.2 s > 20 s)",
   "h. pacing curve: 0–10 s: 2 cuts/10 s (opening wants 5–7)",
   "h. pacing curve: 10–20 s: 1 cuts/10 s (opening wants 5–7)",
@@ -1221,7 +1235,8 @@
   "h. pacing curve: 30–40 s: 1 cuts/10 s (middle wants 4–6)",
   "h. pacing curve: 50–60 s: 2 cuts/10 s (middle wants 4–6)",
   "h. pacing curve: 60–70 s: 1 cuts/10 s (middle wants 4–6)",
-  "h. pacing curve: 70–80 s: 3 cuts/10 s (climax wants 6–8)",
+  "h. pacing curve: 70–80 s: 4 cuts/10 s (climax wants 6–8)",
+  "h. pacing curve: 80–90 s: 3 cuts/10 s (climax wants 6–8)",
   "m. moodSeparation: no moodmeans.json: render, run stories/<slug>/measure.py, then plan again",
   "v. voiceGap: silence of 0.42 s at 3.33 s (> 0.4 s between words)",
   "v. voiceGap: silence of 0.47 s at 5.91 s (> 0.4 s between words)",

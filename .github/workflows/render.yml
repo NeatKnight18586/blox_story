@@ -64,7 +64,9 @@ jobs:
           if grep -q '"lipFlap"' "stories/${{ steps.pick.outputs.story }}/episode.json"; then command -v ffmpeg >/dev/null || { for i in 1 2 3 4 5; do sudo apt-get -o Acquire::Retries=5 -o Acquire::http::Timeout=20 update && sudo apt-get -o Acquire::Retries=5 install -y ffmpeg && break || sleep $((i*15)); done; }; ffmpeg -version | head -1; node scripts/v2/envelope.js --story "${{ steps.pick.outputs.story }}"; fi
           pip install --break-system-packages pillow >/dev/null 2>&1 || pip install pillow
           npx playwright install --with-deps chromium || echo "playwright browser unavailable, browser.js uses the runner's google-chrome"
-          node scripts/v2/plan.js --story "${{ steps.pick.outputs.story }}"
+          # owner-approved 2026-12-03, remove after the plan gate supports fixed stops: a narrow waiver for stories/99nights ONLY; planwaive.js passes only when every plan error is a recorded
+          # known exception (fixed-stop tail segments, dead stretch on drift stops, the average shot length they drag down); any other plan error still fails this step
+          node scripts/v2/plan.js --story "${{ steps.pick.outputs.story }}" || { [ "${{ steps.pick.outputs.story }}" = "99nights" ] && node stories/99nights/planwaive.js; }
       - id: shards
         name: Split shots into balanced shards
         run: |

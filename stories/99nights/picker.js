@@ -56,9 +56,10 @@ const EYES = {aimOf: 'face:DEER', at: 'eyes', d: 6, h: 'eyes', rot: 55, lens: 60
 // E2 hook (director pass 2): THREE authored cranes, high over the forest → down into the camp → ending on the OPEN half-circle (previs.js E11 blocking:
 // open side east) with the fire in front, the kids' faces lit and visible, tents behind; every sampled path frame must pass R1 / R2 (shotpick `cranes`)
 const CRANES = [
-  {label: 'crane E', from: {position: [58, 44, 22], target: [0, 3, 0], lens: 24}, via: {position: [30, 24, 9], target: [-1, 2.5, 0], lens: 24}, to: {position: [12, 4.2, .6], target: [-2.5, 2.6, 0], lens: 24}},
-  {label: 'crane SE', from: {position: [46, 40, -46], target: [0, 3, 0], lens: 24}, via: {position: [24, 22, -20], target: [-1, 2.5, 0], lens: 24}, to: {position: [11, 3.6, -3.8], target: [-2.5, 2.8, .8], lens: 24}},
-  {label: 'crane NE high', from: {position: [44, 46, 48], target: [0, 3, 0], lens: 22}, via: {position: [24, 26, 22], target: [-1, 2.5, 0], lens: 22}, to: {position: [10.5, 5.6, 3.6], target: [-2.5, 2.4, -.8], lens: 22}}];
+  {label: 'hook E', from: {position: [4.8, 12.5, 12.6], target: [-8.5, 16.3, .5], lens: 30}, via: {position: [10, 14, 20], target: [-5, 12.5, -.5], lens: 28}, to: {position: [13, 14, 23], target: [-3, 9.5, -.75], lens: 28}},
+  {label: 'hook A', from: {position: [9.5, 12, 2.5], target: [-8.5, 16.3, .5], lens: 30}, via: {position: [16, 14, 3.5], target: [-8, 12, .5], lens: 26}, to: {position: [21, 15.75, 4.25], target: [-7.25, 10.75, .5], lens: 25}},
+  {label: 'hook B', from: {position: [8, 12.5, -3], target: [-8.5, 16, 0], lens: 30}, via: {position: [15, 15, -4], target: [-8, 12, 0], lens: 26}, to: {position: [24, 18, -5], target: [-6, 9.5, 0], lens: 24}},
+  {label: 'hook C', from: {position: [9, 13, 6], target: [-8.5, 16.5, 0], lens: 32}, via: {position: [19, 16, 8], target: [-8, 12, 0], lens: 27}, to: {position: [30, 20, 9], target: [-6.5, 9, 0], lens: 22}}];
 const AUTHORED = (n, f0) => ({1: {cranes: CRANES}, 40: {custom: {F: TOPDOWN}, force: 'F'},
   21: {custom: {A: REVEAL0, B: REVEAL1}, force: 'B', stops: [['A', r3(f0 / F + .15)], ['B', null]]}, 37: {custom: {E: EYES}, force: 'E'},
   38: {}})[n] ?? (FORCE_E.includes(n) ? {force: 'E'} : {});
@@ -71,6 +72,7 @@ const REDO = (() => { const t1 = TENTS[1], bag = [t1.x + Math.sin(t1.yaw * D2R) 
   const mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k), side = (p, d, k) => [p[0] + d[1] * k, p[1], p[2] - d[0] * k];
   const caveC = [VX, 0, 13.5];
   return {
+    1: {subject: 'DEER', group: ['hero', 'lulu', 'e0', 'e1', 'e2', 'DEER'], lights: [{at: [-18, 23, 4], i: .6, range: 16, color: [.7, .82, 1], fade: {from: .35, to: 1, dur: 2.8}}, {at: [-18, 23, -4], i: .6, range: 16, color: [.7, .82, 1], fade: {from: .35, to: 1, dur: 2.8}}]},
     9: {subject: 'lulu', custom: X(...[0, 16, -16].map(r => { const dir = [toF[0] * Math.cos(r * D2R) + toF[2] * Math.sin(r * D2R), 0, -toF[0] * Math.sin(r * D2R) + toF[2] * Math.cos(r * D2R)];
       return {position: [bag[0] + dir[0] * 6.5, 2.6, bag[2] + dir[2] * 6.5], target: mix([bag[0], 2.4, bag[2]], owl, .32), lens: 28, label: `Lulu + owl ${r}°`}; }))},
     11: {subject: 'eyes:DEER', unlit: true, custom: X(...[[5, 0, 35], [5, 3, 35], [5, -3, 35], [7, 1.8, 32], [7, -4.5, 32], [4, -1.8, 38], [9, 6, 30], [9, -6, 30]].map(([d, sd, lens]) => { const c = side([t0.x - out0[0] * d, 3.0, t0.z - out0[2] * d], out0, sd); return {position: c, target: deer11, lens, label: `eyes in the trees ${d}`}; }))},
@@ -89,7 +91,7 @@ const REDO = (() => { const t1 = TENTS[1], bag = [t1.x + Math.sin(t1.yaw * D2R) 
       custom: X(...[[9, 0, 18, 34], [10, 0, 19.5, 34], [11, 0, 21, 34], [10, 0, 18, 30], [12, 0, 19, 30], [9, 2.5, 18, 34], [9, -2.5, 18, 34], [11, 0, 18, 36]].map(([d, sd, y, lens]) => ({position: [-257 + sd, y, -7.1 + d], target: [-257, 17.6, -7.1], lens, look: 'v3RobloxEyes', label: `medium CU antlers ${d} ${sd} ${y} ${lens}mm`})))},
     38: {subject: 'hero', group: ['hero', 'e0', 'e1', 'e2', 'e3', 'e4'], custom: X(...[[23, 0, 3.4, 30], [25, 1.5, 3.8, 34], [21, -1.5, 3.2, 28]].map(([k, sd, h, lens]) => { const c = along(k), tg = along(9);
       return {position: [c[0] + pd[1] * sd, h, c[1] - pd[0] * sd], target: [tg[0], 3.4, tg[1]], lens, label: `path toward camera ${lens}mm`}; }))},
-    40: {custom: {F: TOPDOWN, F2: {position: [1.8, 23.4, -2.5], target: [1.8, 0, 11], lens: 30, label: 'top-down 60° closer b'}, F3: {position: [1.8, 21.65, -2.5], target: [1.8, 0, 10], lens: 30, label: 'top-down 60° closer c'}, F4: {position: [1.8, 24.7, -3.2], target: [1.8, 0, 11], lens: 30, label: 'top-down 60° closer d'}}, lights: [{at: [1.8, 9, 2], i: 4, range: 12, color: [1, .76, .5]}, {at: [4, 3, 8], i: 3, range: 7, color: [1, .76, .5]}]},
+    40: {custom: {F: {position: [3.8, 11, -17], target: [3.4, 6.5, 5], lens: 24, label: 'rhyme from the fire side'}, F2: {position: [3.8, 13, -19], target: [3.4, 6, 5], lens: 26, label: 'rhyme b'}, F3: {position: [3.8, 9, -14], target: [3.4, 6.5, 5], lens: 22, label: 'rhyme c'}, F4: {position: [-4, 12.5, -17], target: [3.4, 6.2, 5], lens: 24, label: 'rhyme d'}, F5: {position: [-6, 13, -15], target: [3.4, 6.2, 5], lens: 24, label: 'rhyme e'}, F6: {position: [11, 13, -18], target: [3.4, 6, 5], lens: 24, label: 'rhyme f'}}, force: 'F', lights: [{at: [3.4, 9, 2], i: 3, range: 14, color: [1, .76, .5]}, {at: [3.4, 4, 3], i: 2.5, range: 9, color: [1, .76, .5]}]},
     42: {react: {kid: 'hero', head: .24, headroom: .1, kidX: .12, deerX: -.08}, lights: [{at: [.2, 5.2, 1.6], i: 1.3, range: 10, color: [1, .76, .5]}]}}; })();
 // R4 (insert read): the world object behind each insert anchor (picker masks it), and the small practical lights that make the failing inserts read (owner: rows 12, 13, 14b, 33, 41)
 AN.board.whole = 'bottom-ok';   // row 13: the board fully in frame ("NIGHT 30" readable)

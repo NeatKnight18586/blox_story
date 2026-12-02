@@ -81,7 +81,7 @@
   {
    "from": 70,
    "to": 80,
-   "cuts": 3,
+   "cuts": 4,
    "phase": "climax",
    "target": [
     6,
@@ -92,13 +92,13 @@
   {
    "from": 80,
    "to": 90,
-   "cuts": 2,
-   "phase": "payoff",
+   "cuts": 3,
+   "phase": "climax",
    "target": [
-    2,
-    3
+    6,
+    8
    ],
-   "ok": true
+   "ok": false
   }
  ]
 }
