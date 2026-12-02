@@ -14,7 +14,7 @@
  "look": "day",
  "cues": "stories/99nights/cues.json",
  "end": 92.149,
- "note": "SHOT PICKER picks (stories/99nights/picks2episode.js): 42 locked rows as fixed flight stops + 4 %/s drift; 21 shots (hard cuts on place / look / time changes). Rebuild: previs.js, picker.js, picks2episode.js.",
+ "note": "ANIMATIC spec: brief2spec stops (word times) regrouped by place + look, subjects from the previs blocking (stories/99nights/previs.js); fires = world.js fireWin + light-only fx3 windows.",
  "brief": {
   "title": "(from the owner; not in the PICTURE_LOCK)",
   "ruleLine": "\"Keep your campfire lit, and the Deer can't reach you.\"",
@@ -2669,6 +2669,17 @@
      }
     ],
     [
+     73.994,
+     {
+      "origin": [
+       -269,
+       0,
+       12
+      ],
+      "yaw": 90
+     }
+    ],
+    [
      79.558,
      {
       "origin": [
@@ -2755,6 +2766,10 @@
      "reachDown"
     ],
     [
+     73.994,
+     "stillWatch"
+    ],
+    [
      79.558,
      "stillWatch"
     ],
@@ -2809,15 +2824,12 @@
      "gold"
     ],
     [
-     79.558,
-     "red"
+     73.994,
+     "gold"
     ],
     [
-     80.46000000000001,
-     "gold",
-     {
-      "dur": 1.2
-     }
+     79.558,
+     "gold"
     ],
     [
      83.572,
@@ -2883,6 +2895,10 @@
     ],
     [
      73.994,
+     true
+    ],
+    [
+     76.229,
      false
     ],
     [
@@ -2913,378 +2929,6 @@
   }
  },
  "fx3": [
-  {
-   "kind": "campfire",
-   "id": "pick_12_0",
-   "at": [
-    5.709,
-    2.4,
-    24.4454
-   ],
-   "scale": 0.01,
-   "seed": 1,
-   "light": {
-    "color": [
-     1,
-     0.8,
-     0.55
-    ],
-    "i": 240,
-    "range": 60,
-    "up": 0
-   },
-   "fade": {
-    "at": 26.067,
-    "from": 0,
-    "to": 1,
-    "dur": 0.04
-   },
-   "out": {
-    "at": 28.233,
-    "dur": 0.04
-   }
-  },
-  {
-   "kind": "campfire",
-   "id": "pick_13_0",
-   "at": [
-    5.36,
-    5.6,
-    -11.4
-   ],
-   "scale": 0.01,
-   "seed": 1,
-   "light": {
-    "color": [
-     1,
-     0.8,
-     0.55
-    ],
-    "i": 240,
-    "range": 45,
-    "up": 0
-   },
-   "fade": {
-    "at": 28.233,
-    "from": 0,
-    "to": 1,
-    "dur": 0.04
-   },
-   "out": {
-    "at": 31.05,
-    "dur": 0.04
-   }
-  },
-  {
-   "kind": "campfire",
-   "id": "pick_14_0",
-   "at": [
-    -8.6,
-    1.8,
-    3.2
-   ],
-   "scale": 0.01,
-   "seed": 1,
-   "light": {
-    "color": [
-     1,
-     0.8,
-     0.55
-    ],
-    "i": 260,
-    "range": 40,
-    "up": 0
-   },
-   "fade": {
-    "at": 31.05,
-    "from": 0,
-    "to": 1,
-    "dur": 0.04
-   },
-   "out": {
-    "at": 33.483,
-    "dur": 0.04
-   }
-  },
-  {
-   "kind": "campfire",
-   "id": "pick_21_0",
-   "at": [
-    -9.2,
-    1,
-    1.4
-   ],
-   "scale": 0.01,
-   "seed": 1,
-   "light": {
-    "color": [
-     0.7,
-     0.82,
-     1
-    ],
-    "i": 320,
-    "range": 45,
-    "up": 0
-   },
-   "fade": {
-    "at": 46.067,
-    "from": 0,
-    "to": 1,
-    "dur": 0.04
-   },
-   "out": {
-    "at": 48.25,
-    "dur": 0.04
-   }
-  },
-  {
-   "kind": "campfire",
-   "id": "pick_31_0",
-   "at": [
-    -260,
-    4,
-    21
-   ],
-   "scale": 0.01,
-   "seed": 1,
-   "light": {
-    "color": [
-     1,
-     0.76,
-     0.5
-    ],
-    "i": 2000,
-    "range": 140,
-    "up": 0
-   },
-   "fade": {
-    "at": 65.15,
-    "from": 0,
-    "to": 1,
-    "dur": 0.04
-   },
-   "out": {
-    "at": 66.933,
-    "dur": 0.04
-   }
-  },
-  {
-   "kind": "campfire",
-   "id": "pick_31_1",
-   "at": [
-    -257,
-    3,
-    -3
-   ],
-   "scale": 0.01,
-   "seed": 1,
-   "light": {
-    "color": [
-     1,
-     0.76,
-     0.5
-    ],
-    "i": 28000,
-    "range": 110,
-    "up": 0
-   },
-   "fade": {
-    "at": 65.15,
-    "from": 0,
-    "to": 1,
-    "dur": 0.04
-   },
-   "out": {
-    "at": 66.933,
-    "dur": 0.04
-   }
-  },
-  {
-   "kind": "campfire",
-   "id": "pick_31_2",
-   "at": [
-    -257,
-    9,
-    -2
-   ],
-   "scale": 0.01,
-   "seed": 1,
-   "light": {
-    "color": [
-     1,
-     0.76,
-     0.5
-    ],
-    "i": 28000,
-    "range": 80,
-    "up": 0
-   },
-   "fade": {
-    "at": 65.15,
-    "from": 0,
-    "to": 1,
-    "dur": 0.04
-   },
-   "out": {
-    "at": 66.933,
-    "dur": 0.04
-   }
-  },
-  {
-   "kind": "campfire",
-   "id": "pick_33_0",
-   "at": [
-    -256.1,
-    1.8,
-    -7.3
-   ],
-   "scale": 0.01,
-   "seed": 1,
-   "light": {
-    "color": [
-     1,
-     0.8,
-     0.55
-    ],
-    "i": 260,
-    "range": 40,
-    "up": 0
-   },
-   "fade": {
-    "at": 70.2,
-    "from": 0,
-    "to": 1,
-    "dur": 0.04
-   },
-   "out": {
-    "at": 71.917,
-    "dur": 0.04
-   }
-  },
-  {
-   "kind": "campfire",
-   "id": "pick_40_0",
-   "at": [
-    3.6,
-    7.5,
-    6.8
-   ],
-   "scale": 0.01,
-   "seed": 1,
-   "light": {
-    "color": [
-     1,
-     0.76,
-     0.5
-    ],
-    "i": 8000,
-    "range": 150,
-    "up": 0
-   },
-   "fade": {
-    "at": 85.917,
-    "from": 0,
-    "to": 1,
-    "dur": 0.04
-   },
-   "out": {
-    "at": 87.1,
-    "dur": 0.04
-   }
-  },
-  {
-   "kind": "campfire",
-   "id": "pick_40_1",
-   "at": [
-    3.4,
-    15.5,
-    3
-   ],
-   "scale": 0.01,
-   "seed": 1,
-   "light": {
-    "color": [
-     1,
-     0.76,
-     0.5
-    ],
-    "i": 9000,
-    "range": 120,
-    "up": 0
-   },
-   "fade": {
-    "at": 85.917,
-    "from": 0,
-    "to": 1,
-    "dur": 0.04
-   },
-   "out": {
-    "at": 87.1,
-    "dur": 0.04
-   }
-  },
-  {
-   "kind": "campfire",
-   "id": "pick_41_0",
-   "at": [
-    5.3,
-    2.8,
-    5.8
-   ],
-   "scale": 0.01,
-   "seed": 1,
-   "light": {
-    "color": [
-     1,
-     0.8,
-     0.55
-    ],
-    "i": 220,
-    "range": 35,
-    "up": 0
-   },
-   "fade": {
-    "at": 87.1,
-    "from": 0,
-    "to": 1,
-    "dur": 0.04
-   },
-   "out": {
-    "at": 89.65,
-    "dur": 0.04
-   }
-  },
-  {
-   "kind": "campfire",
-   "id": "pick_42_0",
-   "at": [
-    0.2,
-    5.2,
-    1.6
-   ],
-   "scale": 0.01,
-   "seed": 1,
-   "light": {
-    "color": [
-     1,
-     0.76,
-     0.5
-    ],
-    "i": 130,
-    "range": 100,
-    "up": 0
-   },
-   "fade": {
-    "at": 89.65,
-    "from": 0,
-    "to": 1,
-    "dur": 0.04
-   },
-   "out": {
-    "at": 92.15,
-    "dur": 0.04
-   }
-  },
   {
    "kind": "campfire",
    "id": "L_campfire_0",
@@ -3732,17 +3376,279 @@
  },
  "rain": {
   "at": 41.838,
-  "dur": 1
+  "dur": 1,
+  "level": 0.45
  },
+ "effects": [
+  {
+   "type": "weather",
+   "kind": "rain",
+   "at": 41.638,
+   "dur": 4.431,
+   "density": 0.4,
+   "opacity": 0.4
+  },
+  {
+   "type": "particles",
+   "preset": "splash",
+   "origin": [
+    -0.4,
+    0.3,
+    0.4
+   ],
+   "at": 41.938,
+   "dur": 0.6,
+   "count": 5
+  },
+  {
+   "type": "particles",
+   "preset": "splash",
+   "origin": [
+    0.5,
+    0.3,
+    -0.3
+   ],
+   "at": 42.738,
+   "dur": 0.6,
+   "count": 5
+  },
+  {
+   "type": "particles",
+   "preset": "splash",
+   "origin": [
+    -0.4,
+    0.3,
+    -0.3
+   ],
+   "at": 43.538,
+   "dur": 0.6,
+   "count": 5
+  },
+  {
+   "type": "particles",
+   "preset": "splash",
+   "origin": [
+    0.5,
+    0.3,
+    0.4
+   ],
+   "at": 44.338,
+   "dur": 0.6,
+   "count": 5
+  },
+  {
+   "type": "particles",
+   "preset": "splash",
+   "origin": [
+    -0.4,
+    0.3,
+    -0.3
+   ],
+   "at": 45.138,
+   "dur": 0.6,
+   "count": 5
+  }
+ ],
+ "held": [
+  {
+   "id": "kevin_stick_left",
+   "actor": "kevin",
+   "part": "leftShoulder",
+   "prop": "marshmallowStick",
+   "p": {
+    "state": "toasted",
+    "len": 1.7
+   },
+   "pos": [
+    0,
+    -1.55,
+    1.55
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "scale": 1.6,
+   "win": [
+    [
+     63.34,
+     65.15
+    ]
+   ]
+  },
+  {
+   "id": "kevin_stick_right",
+   "actor": "kevin",
+   "part": "rightShoulder",
+   "prop": "marshmallowStick",
+   "p": {
+    "state": "toasted",
+    "len": 1.7
+   },
+   "pos": [
+    0,
+    -1.55,
+    1.55
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "scale": 1.6,
+   "win": [
+    [
+     63.34,
+     65.15
+    ]
+   ]
+  },
+  {
+   "id": "kevin_cheeks",
+   "actor": "kevin",
+   "part": "head",
+   "prop": "cheekPuff",
+   "p": {
+    "color": "#e0a77a"
+   },
+   "pos": [
+    0,
+    -0.05,
+    0.35
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "win": [
+    [
+     63.34,
+     65.15
+    ]
+   ],
+   "chew": 3.2
+  },
+  {
+   "id": "log_hero",
+   "actor": "hero",
+   "part": "torso",
+   "prop": "log",
+   "p": {
+    "len": 2.3,
+    "r": 0.34
+   },
+   "pos": [
+    0,
+    0.75,
+    1.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "win": [
+    [
+     73.994,
+     79.558
+    ]
+   ]
+  },
+  {
+   "id": "log_e0",
+   "actor": "e0",
+   "part": "torso",
+   "prop": "log",
+   "p": {
+    "len": 2.3,
+    "r": 0.34
+   },
+   "pos": [
+    0,
+    0.75,
+    1.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "win": [
+    [
+     73.994,
+     79.558
+    ]
+   ]
+  },
+  {
+   "id": "log_e1",
+   "actor": "e1",
+   "part": "torso",
+   "prop": "log",
+   "p": {
+    "len": 2.3,
+    "r": 0.34
+   },
+   "pos": [
+    0,
+    0.75,
+    1.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "win": [
+    [
+     73.994,
+     79.558
+    ]
+   ]
+  },
+  {
+   "id": "log_e2",
+   "actor": "e2",
+   "part": "torso",
+   "prop": "log",
+   "p": {
+    "len": 2.3,
+    "r": 0.34
+   },
+   "pos": [
+    0,
+    0.75,
+    1.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "win": [
+    [
+     73.994,
+     79.558
+    ]
+   ]
+  }
+ ],
  "shots": [
   {
-   "id": "P01-02",
+   "id": "A01",
    "at": 0,
    "move": "flight",
    "mood": "fun",
    "size": "wide",
    "loc": "n99camp",
-   "why": "rows 1, 2: locked picks",
+   "why": "rows 1, 2: FRAME 0 mid-action: low glide past uneasy firelit kids around a campfire, night",
    "see": [
     "hero"
    ],
@@ -3752,137 +3658,120 @@
    ],
    "cue": [
     0,
-    6.383
+    6.379
    ],
    "vo": "In this town, every kid spends 99 nights in the forest. Keep your campfire lit, and the Deer can't reach you.",
-   "openHit": true,
-   "arrivals": [
-    0,
-    3.75
-   ],
    "flight": {
     "stops": [
      {
-      "type": "fixed",
-      "t": 0.111,
+      "type": "frame",
+      "t": 0.1,
+      "word": "In",
       "row": "1",
-      "pose": {
-       "position": [
-        58,
-        44,
-        22
-       ],
-       "target": [
-        0,
-        3,
-        0
-       ],
-       "lens": 24
-      }
+      "tpl": "ms",
+      "subject": "hero"
      },
      {
-      "type": "fixed",
-      "t": 1.202,
+      "type": "frame",
+      "t": 0.831,
+      "word": "",
       "row": "1",
-      "pose": {
-       "position": [
-        30,
-        24,
-        9
-       ],
-       "target": [
-        -1,
-        2.5,
-        0
-       ],
-       "lens": 24
-      }
+      "tpl": "mcu",
+      "subject": "hero",
+      "filler": true,
+      "side": -1
      },
      {
-      "type": "fixed",
-      "t": 2.294,
+      "type": "frame",
+      "t": 1.561,
+      "word": "",
       "row": "1",
-      "pose": {
-       "position": [
-        12,
-        4.2,
-        0.6
-       ],
-       "target": [
-        -2.5,
-        2.6,
-        0
-       ],
-       "lens": 24
-      }
+      "tpl": "ms",
+      "subject": "hero",
+      "filler": true,
+      "side": 1
      },
      {
-      "type": "fixed",
-      "t": 3.65,
+      "type": "frame",
+      "t": 2.292,
+      "word": "",
       "row": "1",
-      "pose": {
-       "position": [
-        1.8,
-        18,
-        -6.8
-       ],
-       "target": [
-        1.8,
-        0,
-        3.6
-       ],
-       "lens": 30,
-       "label": "top-down 60° (rhyme)"
-      }
+      "tpl": "mcu",
+      "subject": "hero",
+      "filler": true,
+      "side": -1
      },
      {
-      "type": "fixed",
-      "t": 3.87,
+      "type": "frame",
+      "t": 3.022,
+      "word": "",
+      "row": "1",
+      "tpl": "ms",
+      "subject": "hero",
+      "filler": true,
+      "side": 1
+     },
+     {
+      "type": "reveal",
+      "t": 3.753,
+      "word": "Keep",
       "row": "2",
-      "pose": {
-       "position": [
-        21.042,
-        4.5,
-        -4.906
-       ],
-       "target": [
-        -2.169,
-        6,
-        0.028
-       ],
-       "lens": 26
-      }
+      "subject": "hero",
+      "tpl": "wide"
      },
      {
-      "type": "fixed",
-      "t": 6.333,
+      "type": "frame",
+      "t": 4.409,
+      "word": "",
       "row": "2",
-      "pose": {
-       "position": [
-        18.755,
-        4.648,
-        -4.42
-       ],
-       "target": [
-        -2.169,
-        6,
-        0.028
-       ],
-       "lens": 26
-      },
-      "drift": true
+      "subject": "hero",
+      "tpl": "ms",
+      "filler": true,
+      "side": -1
+     },
+     {
+      "type": "frame",
+      "t": 5.066,
+      "word": "",
+      "row": "2",
+      "subject": "hero",
+      "tpl": "ms",
+      "filler": true,
+      "side": 1
+     },
+     {
+      "type": "frame",
+      "t": 5.723,
+      "word": "",
+      "row": "2",
+      "subject": "hero",
+      "tpl": "ms",
+      "filler": true,
+      "side": -1
      }
     ]
-   }
+   },
+   "arrivals": [
+    0,
+    0.731,
+    1.461,
+    2.192,
+    2.922,
+    3.653,
+    4.309,
+    4.966,
+    5.623
+   ],
+   "openHit": true
   },
   {
-   "id": "P03",
-   "at": 6.383,
+   "id": "A03",
+   "at": 6.379,
    "move": "flight",
    "mood": "fun",
    "size": "wide",
    "loc": "n99camp",
-   "why": "rows 3: locked picks",
+   "why": "rows 3: Dawn: an empty tent, flap blowing",
    "see": [
     "anchor:estCamp"
    ],
@@ -3890,64 +3779,57 @@
     "S03"
    ],
    "cue": [
-    6.383,
-    8.8
+    6.379,
+    8.808
    ],
    "vo": "Let it go out... and you're gone by morning.",
-   "hookLight": true,
-   "arrivals": [
-    0
-   ],
    "flight": {
     "stops": [
      {
-      "type": "fixed",
-      "t": 0.12,
+      "type": "establish",
+      "t": 0.1,
+      "word": "Let",
       "row": "3",
-      "pose": {
-       "position": [
-        -4.954,
-        3.2,
-        6.929
-       ],
-       "target": [
-        2.929,
-        2.2,
-        12.918
-       ],
-       "lens": 30
-      }
+      "place": {
+       "r": 14
+      },
+      "subject": "anchor:estCamp"
      },
      {
-      "type": "fixed",
-      "t": 2.367,
+      "type": "frame",
+      "t": 0.75,
+      "word": "",
       "row": "3",
-      "pose": {
-       "position": [
-        -4.246,
-        3.11,
-        7.467
-       ],
-       "target": [
-        2.929,
-        2.2,
-        12.918
-       ],
-       "lens": 30
-      },
-      "drift": true
+      "subject": "anchor:estCamp",
+      "filler": true,
+      "side": -1,
+      "tpl": "insert"
+     },
+     {
+      "type": "frame",
+      "tpl": "insert",
+      "word": "",
+      "row": "3",
+      "subject": "anchor:tent0",
+      "t": 1.4
      }
     ]
-   }
+   },
+   "arrivals": [
+    0,
+    0.65,
+    1.3
+   ],
+   "hookLight": true
   },
   {
-   "id": "P04",
-   "at": 8.8,
+   "id": "A04",
+   "at": 8.808,
    "move": "flight",
    "mood": "fun",
    "size": "medium",
    "loc": "n99camp",
-   "why": "rows 4: locked picks",
+   "why": "rows 4: A tree trunk covered in hand-drawn MISSING flyers (kid doodle portraits)",
    "see": [
     "anchor:estTree"
    ],
@@ -3955,63 +3837,45 @@
     "S04"
    ],
    "cue": [
-    8.8,
-    10.883
+    8.808,
+    10.877
    ],
    "vo": "Every year, some kids vanish.",
-   "arrivals": [
-    0
-   ],
    "flight": {
     "stops": [
      {
-      "type": "fixed",
-      "t": 0.12,
+      "type": "establish",
+      "t": 0.1,
+      "word": "Every",
       "row": "4",
-      "pose": {
-       "position": [
-        166.782,
-        3.4,
-        1.577
-       ],
-       "target": [
-        174.2,
-        3.5,
-        0
-       ],
-       "lens": 26
+      "subject": "anchor:estTree",
+      "place": {
+       "r": 14
       }
      },
      {
-      "type": "fixed",
-      "t": 2.033,
+      "type": "frame",
+      "tpl": "insert",
+      "word": "",
       "row": "4",
-      "pose": {
-       "position": [
-        167.35,
-        3.408,
-        1.456
-       ],
-       "target": [
-        174.2,
-        3.5,
-        0
-       ],
-       "lens": 26
-      },
-      "drift": true
+      "subject": "anchor:trunk",
+      "t": 1.1
      }
     ]
-   }
+   },
+   "arrivals": [
+    0,
+    1
+   ]
   },
   {
-   "id": "P05-10",
-   "at": 10.883,
+   "id": "A05",
+   "at": 10.877,
    "move": "flight",
    "mood": "fun",
    "size": "medium",
    "loc": "n99camp",
-   "why": "rows 5, 6, 7, 8, 9, 10: locked picks",
+   "why": "rows 5, 6, 7, 8, 9, 10, 11: Kids whispering around the fire, one mimes big chomping hands",
    "see": [
     "hero",
     "kevin",
@@ -4024,326 +3888,176 @@
     "S07",
     "S08",
     "S09",
-    "S10"
-   ],
-   "cue": [
-    10.883,
-    24.3
-   ],
-   "vo": "Everyone says the Deer eats them. Kevin swears he heard chewing. I'm not scared of the Deer. I'm only scared of cheeseburgers. Long story. My little sister, Lulu, is scared of everything else. Night ten. Mia's fire died in the wind. Red eyes came out of the trees.",
-   "arrivals": [
-    0,
-    2.117,
-    4.067,
-    5.433,
-    8.017,
-    10.567
-   ],
-   "flight": {
-    "stops": [
-     {
-      "type": "fixed",
-      "t": 0.12,
-      "row": "5",
-      "pose": {
-       "position": [
-        11.121,
-        3.267,
-        -4.174
-       ],
-       "target": [
-        4.395,
-        1.204,
-        0.029
-       ],
-       "lens": 28
-      }
-     },
-     {
-      "type": "fixed",
-      "t": 2.067,
-      "row": "5",
-      "pose": {
-       "position": [
-        10.597,
-        3.106,
-        -3.847
-       ],
-       "target": [
-        4.395,
-        1.204,
-        0.029
-       ],
-       "lens": 28
-      },
-      "drift": true
-     },
-     {
-      "type": "fixed",
-      "t": 2.237,
-      "row": "6",
-      "pose": {
-       "position": [
-        7.008,
-        2.871,
-        -8.776
-       ],
-       "target": [
-        2.717,
-        1.058,
-        -3.283
-       ],
-       "lens": 28
-      }
-     },
-     {
-      "type": "fixed",
-      "t": 4.017,
-      "row": "6",
-      "pose": {
-       "position": [
-        6.702,
-        2.742,
-        -8.385
-       ],
-       "target": [
-        2.717,
-        1.058,
-        -3.283
-       ],
-       "lens": 28
-      },
-      "drift": true
-     },
-     {
-      "type": "fixed",
-      "t": 4.187,
-      "row": "7",
-      "pose": {
-       "position": [
-        8.167,
-        1.8,
-        -1.627
-       ],
-       "target": [
-        1.765,
-        1.393,
-        -2.074
-       ],
-       "lens": 24
-      }
-     },
-     {
-      "type": "fixed",
-      "t": 5.383,
-      "row": "7",
-      "pose": {
-       "position": [
-        7.861,
-        1.781,
-        -1.648
-       ],
-       "target": [
-        1.765,
-        1.393,
-        -2.074
-       ],
-       "lens": 24
-      },
-      "drift": true
-     },
-     {
-      "type": "fixed",
-      "t": 5.553,
-      "row": "8",
-      "pose": {
-       "position": [
-        5.117,
-        3.4,
-        -4.629
-       ],
-       "target": [
-        -1.576,
-        2.626,
-        -1.064
-       ],
-       "lens": 26
-      }
-     },
-     {
-      "type": "fixed",
-      "t": 7.967,
-      "row": "8",
-      "pose": {
-       "position": [
-        4.471,
-        3.325,
-        -4.285
-       ],
-       "target": [
-        -1.576,
-        2.626,
-        -1.064
-       ],
-       "lens": 26
-      },
-      "drift": true
-     },
-     {
-      "type": "fixed",
-      "t": 8.137,
-      "row": "9",
-      "pose": {
-       "position": [
-        10.656,
-        2.6,
-        4.115
-       ],
-       "target": [
-        15.672,
-        3.744,
-        8.034
-       ],
-       "lens": 28,
-       "label": "Lulu + owl -16°"
-      }
-     },
-     {
-      "type": "fixed",
-      "t": 10.517,
-      "row": "9",
-      "pose": {
-       "position": [
-        11.134,
-        2.709,
-        4.488
-       ],
-       "target": [
-        15.672,
-        3.744,
-        8.034
-       ],
-       "lens": 28,
-       "label": "Lulu + owl -16°"
-      },
-      "drift": true
-     },
-     {
-      "type": "fixed",
-      "t": 10.687,
-      "row": "10",
-      "pose": {
-       "position": [
-        -0.202,
-        0.864,
-        7.049
-       ],
-       "target": [
-        2.13,
-        0.003,
-        9.4
-       ],
-       "lens": 28
-      }
-     },
-     {
-      "type": "fixed",
-      "t": 13.367,
-      "row": "10",
-      "pose": {
-       "position": [
-        0.048,
-        0.772,
-        7.301
-       ],
-       "target": [
-        2.13,
-        0.003,
-        9.4
-       ],
-       "lens": 28
-      },
-      "drift": true
-     }
-    ]
-   }
-  },
-  {
-   "id": "P11",
-   "at": 24.3,
-   "move": "flight",
-   "mood": "fun",
-   "size": "medium",
-   "loc": "n99camp",
-   "why": "rows 11: locked picks",
-   "see": [
-    "hero",
-    "kevin",
-    "lulu",
-    "mia"
-   ],
-   "rows": [
+    "S10",
     "S11"
    ],
    "cue": [
-    24.3,
-    26.067
+    10.877,
+    26.064
    ],
    "vo": "Everyone says the Deer eats them. Kevin swears he heard chewing. I'm not scared of the Deer. I'm only scared of cheeseburgers. Long story. My little sister, Lulu, is scared of everything else. Night ten. Mia's fire died in the wind. Red eyes came out of the trees.",
-   "unlit": true,
-   "arrivals": [
-    0
-   ],
    "flight": {
     "stops": [
      {
-      "type": "fixed",
-      "t": 0.12,
-      "row": "11",
-      "pose": {
-       "position": [
-        18.608,
-        0.7,
-        7.992
-       ],
-       "target": [
-        8.69,
-        13.456,
-        30.27
-       ],
-       "lens": 24
-      }
+      "type": "frame",
+      "t": 0.1,
+      "word": "Everyone",
+      "row": "5",
+      "subject": "hero",
+      "tpl": "ms"
      },
      {
-      "type": "fixed",
-      "t": 1.717,
+      "type": "frame",
+      "t": 0.707,
+      "word": "",
+      "row": "5",
+      "subject": "hero",
+      "tpl": "mcu",
+      "filler": true,
+      "side": -1
+     },
+     {
+      "type": "frame",
+      "t": 1.414,
+      "word": "",
+      "row": "5",
+      "subject": "hero",
+      "tpl": "ms",
+      "filler": true,
+      "side": 1
+     },
+     {
+      "type": "frame",
+      "t": 2.121,
+      "word": "Kevin",
+      "row": "6",
+      "subject": "kevin",
+      "tpl": "mcu"
+     },
+     {
+      "type": "frame",
+      "t": 3.098,
+      "word": "",
+      "row": "6",
+      "subject": "kevin",
+      "tpl": "mcu",
+      "filler": true,
+      "side": -1
+     },
+     {
+      "type": "frame",
+      "t": 4.075,
+      "word": "I'm",
+      "row": "7",
+      "subject": "hero",
+      "tpl": "ms"
+     },
+     {
+      "type": "frame",
+      "t": 5.432,
+      "word": "I'm",
+      "row": "8",
+      "subject": "hero",
+      "tpl": "cu"
+     },
+     {
+      "type": "frame",
+      "t": 6.727,
+      "word": "",
+      "row": "8",
+      "subject": "hero",
+      "tpl": "cu",
+      "filler": true,
+      "side": -1
+     },
+     {
+      "type": "frame",
+      "t": 8.021,
+      "word": "My",
+      "row": "9",
+      "subject": "lulu",
+      "tpl": "ms"
+     },
+     {
+      "type": "frame",
+      "t": 9.311,
+      "word": "",
+      "row": "9",
+      "subject": "lulu",
+      "tpl": "mcu",
+      "filler": true,
+      "side": -1
+     },
+     {
+      "type": "frame",
+      "tpl": "insert",
+      "word": "",
+      "row": "10",
+      "subject": "anchor:board",
+      "t": 10.6
+     },
+     {
+      "type": "follow",
+      "t": 11.78,
+      "word": "Night",
+      "row": "10",
+      "subject": "mia"
+     },
+     {
+      "type": "follow",
+      "t": 12.604,
+      "word": "",
+      "row": "10",
+      "subject": "mia",
+      "filler": true,
+      "side": -1
+     },
+     {
+      "type": "frame",
+      "t": 13.428,
+      "word": "Red",
       "row": "11",
-      "pose": {
-       "position": [
-        17.975,
-        1.515,
-        9.415
-       ],
-       "target": [
-        8.69,
-        13.456,
-        30.27
-       ],
-       "lens": 24
-      },
-      "drift": true
+      "subject": "mia",
+      "tpl": "wide"
+     },
+     {
+      "type": "frame",
+      "t": 14.307,
+      "word": "",
+      "row": "11",
+      "subject": "mia",
+      "tpl": "ms",
+      "filler": true,
+      "side": -1
      }
     ]
-   }
+   },
+   "arrivals": [
+    0,
+    0.607,
+    1.314,
+    2.021,
+    2.998,
+    3.975,
+    5.332,
+    6.627,
+    7.921,
+    9.211,
+    10.5,
+    11.68,
+    12.504,
+    13.328,
+    14.207
+   ]
   },
   {
-   "id": "P12",
-   "at": 26.067,
+   "id": "A12",
+   "at": 26.064,
    "move": "flight",
    "mood": "fun",
    "size": "wide",
    "loc": "n99camp",
-   "why": "rows 12: locked picks",
+   "why": "rows 12: Dawn: Mia's tent empty",
    "see": [
     "anchor:estCamp"
    ],
@@ -4351,64 +4065,46 @@
     "S12"
    ],
    "cue": [
-    26.067,
-    28.233
+    26.064,
+    28.24
    ],
    "vo": "By sunrise, her tent was empty.",
-   "hookLight": true,
-   "arrivals": [
-    0
-   ],
    "flight": {
     "stops": [
      {
-      "type": "fixed",
-      "t": 0.12,
+      "type": "establish",
+      "t": 0.1,
+      "word": "By",
       "row": "12",
-      "pose": {
-       "position": [
-        4.543,
-        1.8,
-        26.422
-       ],
-       "target": [
-        5.709,
-        0,
-        24.445
-       ],
-       "lens": 24
-      }
+      "place": {
+       "r": 14
+      },
+      "subject": "anchor:estCamp"
      },
      {
-      "type": "fixed",
-      "t": 2.117,
+      "type": "frame",
+      "tpl": "insert",
+      "word": "",
       "row": "12",
-      "pose": {
-       "position": [
-        4.636,
-        1.656,
-        26.264
-       ],
-       "target": [
-        5.709,
-        0,
-        24.445
-       ],
-       "lens": 24
-      },
-      "drift": true
+      "subject": "anchor:hoof",
+      "t": 1.1
      }
     ]
-   }
+   },
+   "arrivals": [
+    0,
+    1
+   ],
+   "hookLight": true
   },
   {
-   "id": "P13-16",
-   "at": 28.233,
+   "id": "A13",
+   "at": 28.24,
    "move": "flight",
    "mood": "fun",
    "size": "medium",
    "loc": "n99camp",
-   "why": "rows 13, 14, 15, 16: locked picks",
+   "why": "rows 13, 14, 15, 16: NIGHT 30 → Kevin asleep sitting on the log pile, axe on his lap, fire low",
    "see": [
     "kevin",
     "hero"
@@ -4420,183 +4116,134 @@
     "S16"
    ],
    "cue": [
-    28.233,
-    38.917
+    28.24,
+    38.913
    ],
    "vo": "Night thirty. Kevin fell asleep on log duty. His last words were, \"five more minutes.\" Night fifty. Three more empty tents. But every night, I saw something nobody else noticed.",
-   "arrivals": [
-    0,
-    2.817,
-    5.25,
-    7.833
-   ],
    "flight": {
     "stops": [
      {
-      "type": "fixed",
-      "t": 0.12,
+      "type": "frame",
+      "tpl": "insert",
+      "word": "",
       "row": "13",
-      "pose": {
-       "position": [
-        -2.593,
-        2.8,
-        0.969
-       ],
-       "target": [
-        -8.216,
-        3.165,
-        3.062
-       ],
-       "lens": 30,
-       "label": "Kevin asleep 0°"
-      }
+      "subject": "anchor:board",
+      "t": 0.1
      },
      {
-      "type": "fixed",
-      "t": 2.767,
+      "type": "frame",
+      "t": 1.2,
+      "word": "Night",
       "row": "13",
-      "pose": {
-       "position": [
-        -3.188,
-        2.839,
-        1.191
-       ],
-       "target": [
-        -8.216,
-        3.165,
-        3.062
-       ],
-       "lens": 30,
-       "label": "Kevin asleep 0°"
-      },
-      "drift": true
+      "subject": "kevin",
+      "tpl": "ms"
      },
      {
-      "type": "fixed",
-      "t": 2.937,
+      "type": "frame",
+      "t": 2.006,
+      "word": "",
+      "row": "13",
+      "subject": "kevin",
+      "tpl": "mcu",
+      "filler": true,
+      "side": -1
+     },
+     {
+      "type": "frame",
+      "t": 2.812,
+      "word": "His",
       "row": "14",
-      "pose": {
-       "position": [
-        -2.593,
-        2.8,
-        0.969
-       ],
-       "target": [
-        -8.216,
-        3.165,
-        3.062
-       ],
-       "lens": 30,
-       "label": "Kevin asleep 0° = row 13"
-      }
+      "subject": "kevin",
+      "tpl": "ms"
      },
      {
-      "type": "fixed",
-      "t": 5.2,
+      "type": "frame",
+      "t": 3.662,
+      "word": "",
       "row": "14",
-      "pose": {
-       "position": [
-        -3.102,
-        2.833,
-        1.158
-       ],
-       "target": [
-        -8.216,
-        3.165,
-        3.062
-       ],
-       "lens": 30,
-       "label": "Kevin asleep 0° = row 13"
-      },
-      "drift": true
+      "subject": "kevin",
+      "tpl": "mcu",
+      "filler": true,
+      "side": -1
      },
      {
-      "type": "fixed",
-      "t": 5.37,
+      "type": "frame",
+      "tpl": "insert",
+      "word": "",
+      "row": "14",
+      "subject": "anchor:axeCamp",
+      "t": 4.512
+     },
+     {
+      "type": "frame",
+      "tpl": "insert",
+      "word": "",
       "row": "15",
-      "pose": {
-       "position": [
-        -3.985,
-        5.2,
-        -0.343
-       ],
-       "target": [
-        12.797,
-        2.2,
-        1.1
-       ],
-       "lens": 24,
-       "label": "three tents 24mm"
+      "subject": "anchor:board",
+      "t": 5.27
+     },
+     {
+      "type": "establish",
+      "t": 6.45,
+      "word": "Night",
+      "row": "15",
+      "subject": "anchor:estCamp",
+      "place": {
+       "r": 14
       }
      },
      {
-      "type": "fixed",
-      "t": 7.783,
-      "row": "15",
-      "pose": {
-       "position": [
-        -2.365,
-        4.91,
-        -0.204
-       ],
-       "target": [
-        12.797,
-        2.2,
-        1.1
-       ],
-       "lens": 24,
-       "label": "three tents 24mm"
-      },
-      "drift": true
+      "type": "frame",
+      "t": 7.832,
+      "word": "But",
+      "row": "16",
+      "subject": "hero",
+      "tpl": "ms"
      },
      {
-      "type": "fixed",
-      "t": 7.953,
+      "type": "frame",
+      "t": 8.779,
+      "word": "",
       "row": "16",
-      "pose": {
-       "position": [
-        -1.926,
-        1.8,
-        4.736
-       ],
-       "target": [
-        4.234,
-        1.392,
-        2.97
-       ],
-       "lens": 24
-      }
+      "subject": "hero",
+      "tpl": "mcu",
+      "filler": true,
+      "side": -1
      },
      {
-      "type": "fixed",
-      "t": 10.633,
+      "type": "frame",
+      "t": 9.726,
+      "word": "",
       "row": "16",
-      "pose": {
-       "position": [
-        -1.266,
-        1.756,
-        4.547
-       ],
-       "target": [
-        4.234,
-        1.392,
-        2.97
-       ],
-       "lens": 24
-      },
-      "drift": true
+      "subject": "hero",
+      "tpl": "ms",
+      "filler": true,
+      "side": 1
      }
     ]
-   }
+   },
+   "arrivals": [
+    0,
+    1.1,
+    1.906,
+    2.712,
+    3.562,
+    4.412,
+    5.17,
+    6.35,
+    7.732,
+    8.679,
+    9.626
+   ]
   },
   {
-   "id": "P17",
-   "at": 38.917,
+   "id": "A17",
+   "at": 38.913,
    "move": "flight",
    "mood": "fun",
    "size": "wide",
    "loc": "n99camp",
-   "why": "rows 17: locked picks",
+   "why": "rows 17: From the cliff lookout: the forest at night, a single big orange glow deep inside it",
    "see": [
     "anchor:estCliff"
    ],
@@ -4604,63 +4251,56 @@
     "S17"
    ],
    "cue": [
-    38.917,
-    41.633
+    38.913,
+    41.638
    ],
    "vo": "Far away in the forest... there was another fire.",
-   "arrivals": [
-    0
-   ],
    "flight": {
     "stops": [
      {
-      "type": "fixed",
-      "t": 0.12,
+      "type": "establish",
+      "t": 0.1,
+      "word": "Far",
       "row": "17",
-      "pose": {
-       "position": [
-        346.964,
-        28.5,
-        1.539
-       ],
-       "target": [
-        395,
-        2,
-        330
-       ],
-       "lens": 35
-      }
+      "place": {
+       "r": 18
+      },
+      "subject": "anchor:estCliff"
      },
      {
-      "type": "fixed",
-      "t": 2.667,
+      "type": "frame",
+      "tpl": "insert",
+      "word": "",
       "row": "17",
-      "pose": {
-       "position": [
-        351.857,
-        25.801,
-        34.998
-       ],
-       "target": [
-        395,
-        2,
-        330
-       ],
-       "lens": 35
-      },
-      "drift": true
+      "subject": "anchor:glowFar",
+      "t": 1.3
+     },
+     {
+      "type": "frame",
+      "tpl": "insert",
+      "word": "",
+      "row": "17",
+      "subject": "anchor:glowFar",
+      "filler": true,
+      "side": -1,
+      "t": 2.012
      }
     ]
-   }
+   },
+   "arrivals": [
+    0,
+    1.2,
+    1.912
+   ]
   },
   {
-   "id": "P18",
-   "at": 41.633,
+   "id": "A18",
+   "at": 41.638,
    "move": "flight",
    "mood": "fun",
    "size": "medium",
    "loc": "n99camp",
-   "why": "rows 18: locked picks",
+   "why": "rows 18: NIGHT 98 → rain begins, hiss",
    "see": [
     "hero"
    ],
@@ -4668,63 +4308,45 @@
     "S18"
    ],
    "cue": [
-    41.633,
-    43.233
+    41.638,
+    43.236
    ],
    "vo": "Night ninety-eight, it rained.",
-   "arrivals": [
-    0
-   ],
    "flight": {
     "stops": [
      {
-      "type": "fixed",
-      "t": 0.12,
+      "type": "frame",
+      "t": 0.1,
+      "word": "Night",
       "row": "18",
-      "pose": {
-       "position": [
-        8.167,
-        1.8,
-        -1.646
-       ],
-       "target": [
-        1.749,
-        1.396,
-        -2.094
-       ],
-       "lens": 24
-      }
+      "subject": "hero",
+      "tpl": "ms"
      },
      {
-      "type": "fixed",
-      "t": 1.55,
+      "type": "frame",
+      "t": 0.849,
+      "word": "",
       "row": "18",
-      "pose": {
-       "position": [
-        7.8,
-        1.777,
-        -1.672
-       ],
-       "target": [
-        1.749,
-        1.396,
-        -2.094
-       ],
-       "lens": 24
-      },
-      "drift": true
+      "subject": "hero",
+      "tpl": "mcu",
+      "filler": true,
+      "side": -1
      }
     ]
-   }
+   },
+   "arrivals": [
+    0,
+    0.749
+   ]
   },
   {
-   "id": "P19",
-   "at": 43.233,
+   "id": "A19",
+   "at": 43.236,
    "move": "flight",
    "mood": "fun",
    "size": "wide",
    "loc": "n99camp",
-   "why": "rows 19: locked picks",
+   "why": "rows 19: Wide: campfires across the forest going out one after another, a wave of darkness",
    "see": [
     "anchor:estWave"
    ],
@@ -4732,130 +4354,45 @@
     "S19"
    ],
    "cue": [
-    43.233,
-    45.15
+    43.236,
+    45.158
    ],
    "vo": "Every fire in the forest hissed out.",
-   "arrivals": [
-    0
-   ],
    "flight": {
     "stops": [
      {
-      "type": "fixed",
-      "t": 0.12,
+      "type": "establish",
+      "t": 0.1,
+      "word": "Every",
       "row": "19",
-      "pose": {
-       "position": [
-        343,
-        33.5,
-        -6
-       ],
-       "target": [
-        340,
-        1.5,
-        110
-       ],
-       "lens": 35
-      }
+      "place": {
+       "r": 70
+      },
+      "subject": "anchor:estWave"
      },
      {
-      "type": "fixed",
-      "t": 1.867,
+      "type": "frame",
+      "tpl": "insert",
+      "word": "",
       "row": "19",
-      "pose": {
-       "position": [
-        342.79,
-        31.264,
-        2.105
-       ],
-       "target": [
-        340,
-        1.5,
-        110
-       ],
-       "lens": 35
-      },
-      "drift": true
+      "subject": "anchor:waveFires",
+      "t": 0.95
      }
     ]
-   }
-  },
-  {
-   "id": "P20",
-   "at": 45.15,
-   "move": "flight",
-   "mood": "fun",
-   "size": "close",
-   "loc": "n99camp",
-   "why": "rows 20: locked picks",
-   "see": [
-    "lulu",
-    "DEER",
-    "e0",
-    "hero"
-   ],
-   "rows": [
-    "S20"
-   ],
-   "cue": [
-    45.15,
-    46.067
-   ],
-   "vo": "Ours too. And two red eyes stepped into our camp. It picked Lulu up like she weighed nothing. And walked back into the dark. Everyone ran for the trees. I ran after the red eyes.",
+   },
    "arrivals": [
-    0
-   ],
-   "flight": {
-    "stops": [
-     {
-      "type": "fixed",
-      "t": 0.12,
-      "row": "20",
-      "pose": {
-       "position": [
-        5.347,
-        3.4,
-        -4.649
-       ],
-       "target": [
-        -1.346,
-        2.632,
-        -1.084
-       ],
-       "lens": 26
-      }
-     },
-     {
-      "type": "fixed",
-      "t": 0.867,
-      "row": "20",
-      "pose": {
-       "position": [
-        5.147,
-        3.377,
-        -4.543
-       ],
-       "target": [
-        -1.346,
-        2.632,
-        -1.084
-       ],
-       "lens": 26
-      },
-      "drift": true
-     }
-    ]
-   }
+    0,
+    0.85
+   ]
   },
   {
-   "id": "P21",
-   "at": 46.067,
+   "id": "A20",
+   "at": 45.158,
    "move": "flight",
    "mood": "fun",
    "size": "close",
    "loc": "n99camp",
-   "why": "rows 21: locked picks",
+   "why": "rows 20, 21, 22, 23, 24, 25: Their own fire dies",
    "see": [
     "lulu",
     "DEER",
@@ -4863,257 +4400,131 @@
     "hero"
    ],
    "rows": [
-    "S21"
-   ],
-   "cue": [
-    46.067,
-    48.25
-   ],
-   "vo": "Ours too. And two red eyes stepped into our camp. It picked Lulu up like she weighed nothing. And walked back into the dark. Everyone ran for the trees. I ran after the red eyes.",
-   "look": "v3RobloxReveal",
-   "arrivals": [
-    0
-   ],
-   "flight": {
-    "stops": [
-     {
-      "type": "fixed",
-      "t": 0.12,
-      "row": "21",
-      "pose": {
-       "position": [
-        16.473,
-        4,
-        -4.78
-       ],
-       "target": [
-        -2.845,
-        13.606,
-        0.397
-       ],
-       "lens": 50,
-       "label": "eyes (tilt end)",
-       "look": "v3RobloxReveal"
-      }
-     },
-     {
-      "type": "fixed",
-      "t": 2.133,
-      "row": "21",
-      "pose": {
-       "position": [
-        14.917,
-        4.774,
-        -4.363
-       ],
-       "target": [
-        -2.845,
-        13.606,
-        0.397
-       ],
-       "lens": 50,
-       "label": "eyes (tilt end)",
-       "look": "v3RobloxReveal"
-      },
-      "drift": true
-     }
-    ]
-   }
-  },
-  {
-   "id": "P22-25",
-   "at": 48.25,
-   "move": "flight",
-   "mood": "fun",
-   "size": "close",
-   "loc": "n99camp",
-   "why": "rows 22, 23, 24, 25: locked picks",
-   "see": [
-    "lulu",
-    "DEER",
-    "e0",
-    "hero"
-   ],
-   "rows": [
+    "S20",
+    "S21",
     "S22",
     "S23",
     "S24",
     "S25"
    ],
    "cue": [
-    48.25,
-    54.433
+    45.158,
+    54.429
    ],
    "vo": "Ours too. And two red eyes stepped into our camp. It picked Lulu up like she weighed nothing. And walked back into the dark. Everyone ran for the trees. I ran after the red eyes.",
-   "arrivals": [
-    0,
-    1.917,
-    3.383,
-    4.867
-   ],
    "flight": {
     "stops": [
      {
-      "type": "fixed",
-      "t": 0.12,
+      "type": "frame",
+      "t": 0.1,
+      "word": "Ours",
+      "row": "20",
+      "subject": "lulu",
+      "tpl": "cu"
+     },
+     {
+      "type": "reveal",
+      "t": 0.911,
+      "word": "And",
+      "row": "21",
+      "subject": "DEER",
+      "tpl": "wide",
+      "dutch": {}
+     },
+     {
+      "type": "frame",
+      "t": 2.002,
+      "word": "",
+      "row": "21",
+      "subject": "DEER",
+      "tpl": "ms",
+      "filler": true,
+      "side": -1
+     },
+     {
+      "type": "frame",
+      "t": 3.093,
+      "word": "It",
       "row": "22",
-      "pose": {
-       "position": [
-        5.209,
-        10.223,
-        -0.386
-       ],
-       "target": [
-        -1.396,
-        10.223,
-        -2.704
-       ],
-       "lens": 35,
-       "label": "Lulu cradled -30° "
-      }
+      "subject": "lulu",
+      "tpl": "ms"
      },
      {
-      "type": "fixed",
-      "t": 1.867,
+      "type": "frame",
+      "t": 4.048,
+      "word": "",
       "row": "22",
-      "pose": {
-       "position": [
-        4.748,
-        10.223,
-        -0.548
-       ],
-       "target": [
-        -1.396,
-        10.223,
-        -2.704
-       ],
-       "lens": 35,
-       "label": "Lulu cradled -30° "
-      },
-      "drift": true
+      "subject": "lulu",
+      "tpl": "mcu",
+      "filler": true,
+      "side": -1
      },
      {
-      "type": "fixed",
-      "t": 2.037,
+      "type": "frame",
+      "t": 5.004,
+      "word": "And",
       "row": "23",
-      "pose": {
-       "position": [
-        -24.06,
-        7.377,
-        6.79
-       ],
-       "target": [
-        -13.646,
-        9.733,
-        0.283
-       ],
-       "lens": 32
-      }
+      "subject": "lulu",
+      "tpl": "wide"
      },
      {
-      "type": "fixed",
-      "t": 3.333,
+      "type": "frame",
+      "t": 5.739,
+      "word": "",
       "row": "23",
-      "pose": {
-       "position": [
-        -23.52,
-        7.499,
-        6.453
-       ],
-       "target": [
-        -13.646,
-        9.733,
-        0.283
-       ],
-       "lens": 32
-      },
-      "drift": true
+      "subject": "lulu",
+      "tpl": "ms",
+      "filler": true,
+      "side": -1
      },
      {
-      "type": "fixed",
-      "t": 3.503,
+      "type": "frame",
+      "t": 6.473,
+      "word": "Everyone",
       "row": "24",
-      "pose": {
-       "position": [
-        -10.375,
-        14.25,
-        6.268
-       ],
-       "target": [
-        3.423,
-        2,
-        0
-       ],
-       "lens": 22
-      }
+      "subject": "e0",
+      "tpl": "wide"
      },
      {
-      "type": "fixed",
-      "t": 4.817,
+      "type": "frame",
+      "t": 7.213,
+      "word": "",
       "row": "24",
-      "pose": {
-       "position": [
-        -9.65,
-        13.606,
-        5.939
-       ],
-       "target": [
-        3.423,
-        2,
-        0
-       ],
-       "lens": 22
-      },
-      "drift": true
+      "subject": "e0",
+      "tpl": "ms",
+      "filler": true,
+      "side": -1
      },
      {
-      "type": "fixed",
-      "t": 4.987,
+      "type": "follow",
+      "t": 7.954,
+      "word": "I",
       "row": "25",
-      "pose": {
-       "position": [
-        -8.457,
-        5.071,
-        3.4
-       ],
-       "target": [
-        -23.257,
-        4.621,
-        2
-       ],
-       "lens": 30
-      }
-     },
-     {
-      "type": "fixed",
-      "t": 6.133,
-      "row": "25",
-      "pose": {
-       "position": [
-        -9.136,
-        5.05,
-        3.336
-       ],
-       "target": [
-        -23.257,
-        4.621,
-        2
-       ],
-       "lens": 30
-      },
-      "drift": true
+      "subject": "hero"
      }
     ]
-   }
+   },
+   "arrivals": [
+    0,
+    0.811,
+    1.902,
+    2.993,
+    3.948,
+    4.904,
+    5.639,
+    6.373,
+    7.113,
+    7.854
+   ]
   },
   {
-   "id": "P26",
-   "at": 54.433,
+   "id": "A26",
+   "at": 54.429,
    "move": "flight",
    "mood": "fun",
    "size": "medium",
    "loc": "n99camp",
-   "why": "rows 26: locked picks",
+   "why": "rows 26: Through trees, the orange glow grows bigger ahead",
    "see": [
     "hero"
    ],
@@ -5121,63 +4532,43 @@
     "S26"
    ],
    "cue": [
-    54.433,
-    56.25
+    54.429,
+    56.252
    ],
    "vo": "They led me to that faraway fire.",
-   "arrivals": [
-    0
-   ],
    "flight": {
     "stops": [
      {
-      "type": "fixed",
-      "t": 0.12,
+      "type": "follow",
+      "t": 0.1,
+      "word": "They",
       "row": "26",
-      "pose": {
-       "position": [
-        363.864,
-        3.124,
-        281.406
-       ],
-       "target": [
-        358.606,
-        1.223,
-        276.329
-       ],
-       "lens": 28
-      }
+      "subject": "hero"
      },
      {
-      "type": "fixed",
-      "t": 1.767,
+      "type": "follow",
+      "t": 0.912,
+      "word": "",
       "row": "26",
-      "pose": {
-       "position": [
-        363.518,
-        2.999,
-        281.072
-       ],
-       "target": [
-        358.606,
-        1.223,
-        276.329
-       ],
-       "lens": 28
-      },
-      "drift": true
+      "subject": "hero",
+      "filler": true,
+      "side": -1
      }
     ]
-   }
+   },
+   "arrivals": [
+    0,
+    0.812
+   ]
   },
   {
-   "id": "P27-31",
-   "at": 56.25,
+   "id": "A27-0",
+   "at": 56.252,
    "move": "flight",
    "mood": "fun",
    "size": "wide",
    "loc": "n99camp",
-   "why": "rows 27, 28, 29, 30, 31: locked picks",
+   "why": "rows 27, 28, 29, 30, 31: Cave mouth opens into a huge chamber",
    "see": [
     "mia",
     "lulu",
@@ -5192,216 +4583,128 @@
     "S31"
    ],
    "cue": [
-    56.25,
-    66.933
+    56.252,
+    66.935
    ],
    "vo": "A cave, with a fire as big as a house. And around it... every missing kid. Warm. Safe. Toasting marshmallows. Kevin was on his third. The Deer was never eating us.",
-   "look": "v3RobloxCave",
-   "arrivals": [
-    0,
-    2.417,
-    4.667,
-    7.083,
-    8.9
-   ],
    "flight": {
     "stops": [
      {
-      "type": "fixed",
-      "t": 0.12,
+      "type": "establish",
+      "t": 0.1,
+      "word": "A",
       "row": "27",
-      "pose": {
-       "position": [
-        -257,
-        7.5,
-        15
-       ],
-       "target": [
-        -260,
-        5.5,
-        -6
-       ],
-       "lens": 20
+      "subject": "anchor:estCave",
+      "place": {
+       "r": 14
       }
      },
      {
-      "type": "fixed",
-      "t": 2.367,
+      "type": "frame",
+      "t": 1.204,
+      "word": "",
       "row": "27",
-      "pose": {
-       "position": [
-        -257.27,
-        7.32,
-        13.113
-       ],
-       "target": [
-        -260,
-        5.5,
-        -6
-       ],
-       "lens": 20
-      },
-      "drift": true
+      "subject": "anchor:estCave",
+      "tpl": "insert",
+      "filler": true,
+      "side": -1
      },
      {
-      "type": "fixed",
-      "t": 2.537,
+      "type": "frame",
+      "t": 2.408,
+      "word": "And",
       "row": "28",
-      "pose": {
-       "position": [
-        -255.933,
-        1.982,
-        23.049
-       ],
-       "target": [
-        -258.482,
-        0.73,
-        18.968
-       ],
-       "lens": 28
-      }
+      "subject": "mia",
+      "tpl": "ms"
      },
      {
-      "type": "fixed",
-      "t": 4.617,
+      "type": "frame",
+      "t": 3.536,
+      "word": "",
       "row": "28",
-      "pose": {
-       "position": [
-        -256.145,
-        1.878,
-        22.709
-       ],
-       "target": [
-        -258.482,
-        0.73,
-        18.968
-       ],
-       "lens": 28
-      },
-      "drift": true
+      "subject": "mia",
+      "tpl": "mcu",
+      "filler": true,
+      "side": -1
      },
      {
-      "type": "fixed",
-      "t": 4.787,
+      "type": "frame",
+      "t": 4.665,
+      "word": "Warm.",
       "row": "29",
-      "pose": {
-       "position": [
-        -256.854,
-        1.637,
-        10.604
-       ],
-       "target": [
-        -253.826,
-        0.604,
-        8.028
-       ],
-       "lens": 28
-      }
+      "subject": "lulu",
+      "tpl": "ms"
      },
      {
-      "type": "fixed",
-      "t": 7.033,
+      "type": "frame",
+      "t": 5.877,
+      "word": "",
       "row": "29",
-      "pose": {
-       "position": [
-        -256.582,
-        1.544,
-        10.373
-       ],
-       "target": [
-        -253.826,
-        0.604,
-        8.028
-       ],
-       "lens": 28
-      },
-      "drift": true
+      "subject": "lulu",
+      "tpl": "mcu",
+      "filler": true,
+      "side": -1
      },
      {
-      "type": "fixed",
-      "t": 7.203,
+      "type": "frame",
+      "t": 7.088,
+      "word": "Kevin",
       "row": "30",
-      "pose": {
-       "position": [
-        -250.089,
-        2.882,
-        8
-       ],
-       "target": [
-        -255.604,
-        1.062,
-        3.692
-       ],
-       "lens": 28
-      }
+      "subject": "kevin",
+      "tpl": "mcu"
      },
      {
-      "type": "fixed",
-      "t": 8.85,
+      "type": "frame",
+      "t": 7.993,
+      "word": "",
       "row": "30",
-      "pose": {
-       "position": [
-        -250.452,
-        2.762,
-        7.716
-       ],
-       "target": [
-        -255.604,
-        1.062,
-        3.692
-       ],
-       "lens": 28
-      },
-      "drift": true
+      "subject": "kevin",
+      "tpl": "mcu",
+      "filler": true,
+      "side": -1
      },
      {
-      "type": "fixed",
-      "t": 9.02,
+      "type": "frame",
+      "t": 8.898,
+      "word": "The",
       "row": "31",
-      "pose": {
-       "position": [
-        -256.679,
-        5.586,
-        16.672
-       ],
-       "target": [
-        -256.005,
-        6,
-        10.14
-       ],
-       "lens": 26
-      }
+      "subject": "hero",
+      "tpl": "ms"
      },
      {
-      "type": "fixed",
-      "t": 10.633,
+      "type": "frame",
+      "t": 9.791,
+      "word": "",
       "row": "31",
-      "pose": {
-       "position": [
-        -256.636,
-        5.613,
-        16.25
-       ],
-       "target": [
-        -256.005,
-        6,
-        10.14
-       ],
-       "lens": 26
-      },
-      "drift": true
+      "subject": "hero",
+      "tpl": "mcu",
+      "filler": true,
+      "side": -1
      }
     ]
-   }
+   },
+   "arrivals": [
+    0,
+    1.104,
+    2.308,
+    3.436,
+    4.565,
+    5.777,
+    6.988,
+    7.893,
+    8.798,
+    9.691
+   ],
+   "look": "v3RobloxCave"
   },
   {
-   "id": "P32",
-   "at": 66.933,
+   "id": "A32",
+   "at": 66.935,
    "move": "flight",
    "mood": "fun",
    "size": "wide",
    "loc": "n99camp",
-   "why": "rows 32: locked picks",
+   "why": "rows 32: Flash-back image: the Deer carrying a shivering kid through the cold, dark forest",
    "see": [
     "e1"
    ],
@@ -5409,63 +4712,56 @@
     "S32"
    ],
    "cue": [
-    66.933,
-    70.2
+    66.935,
+    70.202
    ],
    "vo": "It carried cold kids to the one fire that never dies.",
-   "arrivals": [
-    0
-   ],
    "flight": {
     "stops": [
      {
-      "type": "fixed",
-      "t": 0.12,
+      "type": "follow",
+      "t": 0.1,
+      "word": "It",
       "row": "32",
-      "pose": {
-       "position": [
-        17.887,
-        4.017,
-        22.358
-       ],
-       "target": [
-        -12.283,
-        10.391,
-        12.556
-       ],
-       "lens": 32
-      }
+      "subject": "e1",
+      "fixedFrom": "hero"
      },
      {
-      "type": "fixed",
-      "t": 3.217,
+      "type": "follow",
+      "t": 1.089,
+      "word": "",
       "row": "32",
-      "pose": {
-       "position": [
-        14.15,
-        4.807,
-        21.144
-       ],
-       "target": [
-        -12.283,
-        10.391,
-        12.556
-       ],
-       "lens": 32
-      },
-      "drift": true
+      "subject": "e1",
+      "fixedFrom": "hero",
+      "filler": true,
+      "side": -1
+     },
+     {
+      "type": "follow",
+      "t": 2.178,
+      "word": "",
+      "row": "32",
+      "subject": "e1",
+      "fixedFrom": "hero",
+      "filler": true,
+      "side": 1
      }
     ]
-   }
+   },
+   "arrivals": [
+    0,
+    0.989,
+    2.078
+   ]
   },
   {
-   "id": "P33-34",
-   "at": 70.2,
+   "id": "A33-0",
+   "at": 70.202,
    "move": "flight",
    "mood": "fun",
    "size": "medium",
    "loc": "n99camp",
-   "why": "rows 33, 34: locked picks",
+   "why": "rows 33, 34: The Deer fumbling an axe with its long fingers",
    "see": [
     "DEER"
    ],
@@ -5474,277 +4770,202 @@
     "S34"
    ],
    "cue": [
-    70.2,
-    74
+    70.202,
+    72.96
    ],
    "vo": "But a Deer can't swing an axe. Its fire was down to the last log.",
-   "look": "v3RobloxCave",
-   "arrivals": [
-    0,
-    1.717
-   ],
    "flight": {
     "stops": [
      {
-      "type": "fixed",
-      "t": 0.12,
+      "type": "frame",
+      "t": 0.1,
+      "word": "But",
       "row": "33",
-      "pose": {
-       "position": [
-        -265.312,
-        0.7,
-        15.71
-       ],
-       "target": [
-        -257.213,
-        10.905,
-        -2.482
-       ],
-       "lens": 24
-      }
+      "subject": "DEER",
+      "tpl": "ms"
      },
      {
-      "type": "fixed",
-      "t": 1.667,
+      "type": "frame",
+      "tpl": "ms",
+      "word": "",
       "row": "33",
-      "pose": {
-       "position": [
-        -264.811,
-        1.331,
-        14.585
-       ],
-       "target": [
-        -257.213,
-        10.905,
-        -2.482
-       ],
-       "lens": 24
-      },
-      "drift": true
+      "subject": "anchor:axeCave",
+      "t": 1.108
      },
      {
-      "type": "fixed",
-      "t": 1.837,
+      "type": "frame",
+      "t": 1.719,
+      "word": "Its",
       "row": "34",
-      "pose": {
-       "position": [
-        -250.991,
-        6.164,
-        14.417
-       ],
-       "target": [
-        -260,
-        1.742,
-        0
-       ],
-       "lens": 28
-      }
-     },
-     {
-      "type": "fixed",
-      "t": 3.75,
-      "row": "34",
-      "pose": {
-       "position": [
-        -251.68,
-        5.826,
-        13.314
-       ],
-       "target": [
-        -260,
-        1.742,
-        0
-       ],
-       "lens": 28
-      },
-      "drift": true
+      "subject": "DEER",
+      "tpl": "ms",
+      "fixedFrom": "hero"
      }
     ]
-   }
+   },
+   "arrivals": [
+    0,
+    1.008,
+    1.619
+   ],
+   "look": "v3RobloxCave"
   },
   {
-   "id": "P35-36",
-   "at": 74,
+   "id": "A34-1",
+   "at": 72.96,
    "move": "flight",
    "mood": "fun",
    "size": "medium",
    "loc": "n99camp",
-   "why": "rows 35, 36: locked picks",
+   "why": "rows 34, 35, 36: The giant fire shrinking",
    "see": [
     "hero"
    ],
    "rows": [
+    "S34",
     "S35",
     "S36"
    ],
    "cue": [
-    74,
-    79.55
+    72.96,
+    78.2
    ],
    "vo": "Its fire was down to the last log. So for once, we fed the fire for it. Every kid. One Deer. Every log in the forest.",
-   "look": "v3RobloxCave",
-   "arrivals": [
-    0,
-    2.233
-   ],
    "flight": {
     "stops": [
      {
-      "type": "fixed",
-      "t": 0.12,
+      "type": "frame",
+      "tpl": "ms",
+      "word": "",
+      "row": "34",
+      "subject": "hero",
+      "side": -1,
+      "t": 0.1
+     },
+     {
+      "type": "frame",
+      "t": 1.034,
+      "word": "So",
       "row": "35",
-      "pose": {
-       "position": [
-        -258.842,
-        1.8,
-        1.231
-       ],
-       "target": [
-        -261.492,
-        1.412,
-        7.182
-       ],
-       "lens": 24
-      }
+      "subject": "hero",
+      "tpl": "ms"
      },
      {
-      "type": "fixed",
-      "t": 2.183,
+      "type": "frame",
+      "t": 2.152,
+      "word": "",
       "row": "35",
-      "pose": {
-       "position": [
-        -259.061,
-        1.768,
-        1.722
-       ],
-       "target": [
-        -261.492,
-        1.412,
-        7.182
-       ],
-       "lens": 24
-      },
-      "drift": true
+      "subject": "hero",
+      "tpl": "mcu",
+      "filler": true,
+      "side": -1
      },
      {
-      "type": "fixed",
-      "t": 2.353,
+      "type": "frame",
+      "t": 3.269,
+      "word": "Every",
       "row": "36",
-      "pose": {
-       "position": [
-        -250.991,
-        6.164,
-        14.417
-       ],
-       "target": [
-        -260,
-        1.742,
-        0
-       ],
-       "lens": 28
-      }
+      "subject": "hero",
+      "tpl": "wide"
      },
      {
-      "type": "fixed",
-      "t": 5.5,
+      "type": "frame",
+      "t": 4.255,
+      "word": "",
       "row": "36",
-      "pose": {
-       "position": [
-        -252.125,
-        5.607,
-        12.602
-       ],
-       "target": [
-        -260,
-        1.742,
-        0
-       ],
-       "lens": 28
-      },
-      "drift": true
+      "subject": "hero",
+      "tpl": "ms",
+      "filler": true,
+      "side": -1
      }
     ]
-   }
+   },
+   "arrivals": [
+    0,
+    0.934,
+    2.052,
+    3.169,
+    4.155
+   ],
+   "look": "v3RobloxCave"
   },
   {
-   "id": "P37",
-   "at": 79.55,
+   "id": "A36-2",
+   "at": 78.2,
    "move": "flight",
    "mood": "fun",
    "size": "wide",
    "loc": "n99camp",
-   "why": "rows 37: locked picks",
+   "why": "rows 36, 37: The bonfire ROARS back, sparks rise to the cave roof",
    "see": [
     "hero",
     "DEER"
    ],
    "rows": [
+    "S36",
     "S37"
    ],
    "cue": [
-    79.55,
-    81.267
+    78.2,
+    81.269
    ],
    "vo": "Every kid. One Deer. Every log in the forest. Its red eyes turned gold.",
-   "look": "v3RobloxEyes",
-   "twist": true,
-   "arrivals": [
-    0
-   ],
    "flight": {
     "stops": [
      {
-      "type": "fixed",
-      "t": 0.12,
-      "row": "37",
-      "pose": {
-       "position": [
-        -257.029,
-        16.321,
-        -0.904
-       ],
-       "target": [
-        -257.042,
-        16.321,
-        -7.114
-       ],
-       "lens": 80,
-       "label": "eyes ECU 7 0° 80mm",
-       "look": "v3RobloxEyes"
-      }
+      "type": "frame",
+      "tpl": "wide",
+      "word": "",
+      "row": "36",
+      "subject": "hero",
+      "side": -1,
+      "t": 0.1
      },
      {
-      "type": "fixed",
-      "t": 1.667,
+      "type": "crash",
+      "t": 1.358,
+      "word": "Its",
       "row": "37",
-      "pose": {
-       "position": [
-        -257.03,
-        16.321,
-        -1.288
-       ],
-       "target": [
-        -257.042,
-        16.321,
-        -7.114
-       ],
-       "lens": 80,
-       "label": "eyes ECU 7 0° 80mm",
-       "look": "v3RobloxEyes"
-      },
-      "drift": true
+      "subject": "DEER",
+      "point": [
+       -6,
+       4.6,
+       4
+      ]
+     },
+     {
+      "type": "frame",
+      "t": 2.213,
+      "word": "",
+      "row": "37",
+      "subject": "DEER",
+      "point": [
+       -6,
+       4.6,
+       4
+      ],
+      "filler": true,
+      "side": -1,
+      "tpl": "mcu"
      }
     ]
-   }
+   },
+   "arrivals": [
+    0,
+    1.258,
+    2.113
+   ],
+   "twist": true,
+   "look": "v3RobloxCave"
   },
   {
-   "id": "P38",
-   "at": 81.267,
+   "id": "A38",
+   "at": 81.269,
    "move": "flight",
    "mood": "fun",
    "size": "wide",
    "loc": "n99camp",
-   "why": "rows 38: locked picks",
+   "why": "rows 38: NIGHT 99 → morning, kids walk out of the forest together",
    "see": [
     "hero"
    ],
@@ -5752,64 +4973,44 @@
     "S38"
    ],
    "cue": [
-    81.267,
-    83.567
+    81.269,
+    83.572
    ],
    "vo": "On night ninety-nine, we all came home.",
-   "hookLight": true,
-   "arrivals": [
-    0
-   ],
    "flight": {
     "stops": [
      {
-      "type": "fixed",
-      "t": 0.12,
+      "type": "frame",
+      "tpl": "insert",
+      "word": "",
       "row": "38",
-      "pose": {
-       "position": [
-        -12.745,
-        1.8,
-        43.783
-       ],
-       "target": [
-        -18.698,
-        1.424,
-        46.347
-       ],
-       "lens": 24
-      }
+      "subject": "anchor:board",
+      "t": 0.1
      },
      {
-      "type": "fixed",
-      "t": 2.25,
+      "type": "frame",
+      "tpl": "ms",
+      "word": "",
       "row": "38",
-      "pose": {
-       "position": [
-        -13.252,
-        1.768,
-        44.001
-       ],
-       "target": [
-        -18.698,
-        1.424,
-        46.347
-       ],
-       "lens": 24
-      },
-      "drift": true
+      "subject": "hero",
+      "t": 1.4
      }
     ]
-   }
+   },
+   "arrivals": [
+    0,
+    1.3
+   ],
+   "hookLight": true
   },
   {
-   "id": "P39-42",
-   "at": 83.567,
+   "id": "A39",
+   "at": 83.572,
    "move": "flight",
    "mood": "payoff",
    "size": "insert",
    "loc": "n99camp",
-   "why": "rows 39, 40, 41, 42: locked picks",
+   "why": "rows 39, 40, 41, 42: Night, camp",
    "see": [
     "hero"
    ],
@@ -5820,174 +5021,85 @@
     "S42"
    ],
    "cue": [
-    83.567,
-    92.15
+    83.572,
+    92.149
    ],
    "vo": "And that night, footsteps stopped at our fire. We'd saved it a seat. Keep your campfire lit, and the Deer can't reach you. Let it go out... and it carries you home.",
-   "arrivals": [
-    0,
-    2.35,
-    3.533,
-    6.083
-   ],
    "flight": {
     "stops": [
      {
-      "type": "fixed",
-      "t": 0.12,
+      "type": "frame",
+      "t": 0.1,
+      "word": "And",
       "row": "39",
-      "pose": {
-       "position": [
-        10.212,
-        0.7,
-        7.931
-       ],
-       "target": [
-        -7.72,
-        10.848,
-        -0.053
-       ],
-       "lens": 24
-      }
+      "subject": "anchor:hoof",
+      "tpl": "insert"
      },
      {
-      "type": "fixed",
-      "t": 2.3,
+      "type": "frame",
+      "t": 1.173,
+      "word": "",
       "row": "39",
-      "pose": {
-       "position": [
-        8.648,
-        1.585,
-        7.235
-       ],
-       "target": [
-        -7.72,
-        10.848,
-        -0.053
-       ],
-       "lens": 24
-      },
-      "drift": true
+      "subject": "anchor:hoof",
+      "tpl": "insert",
+      "filler": true,
+      "side": -1
      },
      {
-      "type": "fixed",
-      "t": 2.47,
+      "type": "frame",
+      "t": 2.345,
+      "word": "We'd",
       "row": "40",
-      "pose": {
-       "position": [
-        1.8,
-        18,
-        -6.8
-       ],
-       "target": [
-        1.8,
-        0,
-        3.6
-       ],
-       "lens": 30,
-       "label": "top-down 60° (rhyme)"
-      }
+      "subject": "hero",
+      "tpl": "ms"
      },
      {
-      "type": "fixed",
-      "t": 3.483,
-      "row": "40",
-      "pose": {
-       "position": [
-        1.8,
-        17.27,
-        -6.378
-       ],
-       "target": [
-        1.8,
-        0,
-        3.6
-       ],
-       "lens": 30,
-       "label": "top-down 60° (rhyme)"
-      },
-      "drift": true
-     },
-     {
-      "type": "fixed",
-      "t": 3.653,
+      "type": "frame",
+      "t": 3.527,
+      "word": "Keep",
       "row": "41",
-      "pose": {
-       "position": [
-        -8.773,
-        4.5,
-        -13.102
-       ],
-       "target": [
-        3.512,
-        6,
-        5.126
-       ],
-       "lens": 26
-      }
+      "subject": "hero",
+      "tpl": "ms"
      },
      {
-      "type": "fixed",
-      "t": 6.033,
+      "type": "frame",
+      "t": 4.798,
+      "word": "",
       "row": "41",
-      "pose": {
-       "position": [
-        -7.603,
-        4.643,
-        -11.367
-       ],
-       "target": [
-        3.512,
-        6,
-        5.126
-       ],
-       "lens": 26
-      },
-      "drift": true
+      "subject": "hero",
+      "tpl": "mcu",
+      "filler": true,
+      "side": -1
      },
      {
-      "type": "fixed",
-      "t": 6.203,
+      "type": "frame",
+      "t": 6.07,
+      "word": "Let",
       "row": "42",
-      "pose": {
-       "position": [
-        0.651,
-        4.766,
-        3.089
-       ],
-       "target": [
-        1.505,
-        5.358,
-        5.974
-       ],
-       "lens": 20,
-       "label": "reaction hero",
-       "kid": "hero"
-      }
+      "subject": "hero",
+      "tpl": "ms"
      },
      {
-      "type": "fixed",
-      "t": 8.533,
+      "type": "frame",
+      "t": 7.323,
+      "word": "",
       "row": "42",
-      "pose": {
-       "position": [
-        0.731,
-        4.821,
-        3.358
-       ],
-       "target": [
-        1.505,
-        5.358,
-        5.974
-       ],
-       "lens": 20,
-       "label": "reaction hero",
-       "kid": "hero"
-      },
-      "drift": true
+      "subject": "hero",
+      "tpl": "mcu",
+      "filler": true,
+      "side": -1
      }
     ]
-   }
+   },
+   "arrivals": [
+    0,
+    1.073,
+    2.245,
+    3.427,
+    4.698,
+    5.97,
+    7.223
+   ]
   }
  ]
 }

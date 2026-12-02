@@ -308,12 +308,23 @@ export function build(scene, {P, B, A, M, PR, TR, BI, V, W, look, spec}) {
   const FW = []; let lastCam = [0, 5, 0];
   const smooth = u => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
   for (const e of spec?.fireWin ?? []) { const fx = createFx3(scene, [{kind: 'campfire', id: e.id, at: e.at, scale: e.scale ?? 1, seed: e.seed ?? 1, ...(e.logs ? {logs: true} : {})}], {groundY}), g = scene.getObjectByName('fx3:' + e.id); if (g) FW.push({e, fx, g}); }
-  if (FW.length) movers.push({update(t) { for (const f of FW) { const w = f.e.win.find(([a, b]) => t >= a && t < b); f.g.visible = !!w; if (!w) continue; const dur = f.e.dur ?? .6;
-    f.fx.update(t, {cam: lastCam, rain: 0, fireOut: tt => { if (w[1] > 1e8) return {k: 1, smoke: 0}; const x = (tt - (w[1] - dur)) / dur; return x <= 0 ? {k: 1, smoke: 0} : {k: 1 - smooth(x), smoke: 0}; }}); } }});
+  let fwT = null;
+  const fwUpdate = t => { for (const f of FW) { const w = f.e.win.find(([a, b]) => t >= a && t < b); f.g.visible = !!w; if (!w) continue; const dur = f.e.dur ?? .6;
+    f.fx.update(t, {cam: lastCam, rain: 0, fireOut: tt => { if (w[1] > 1e8) return {k: 1, smoke: 0}; const x = (tt - (w[1] - dur)) / dur; return x <= 0 ? {k: 1, smoke: 0} : {k: 1 - smooth(x), smoke: 0}; }}); } };
+  if (FW.length) movers.push({update(t) { fwT = t; fwUpdate(t); }});
+  // HELD props (story-local data, spec.held [{id, actor, part, prop, p, pos, rot, scale, win, chew}]): a world builder (PROPS or cheekPuff) parented to one part of a cast
+  // actor (shoulder pivot, torso, head) and shown inside its windows; chew = cheek scale pulse in Hz. Parenting means the prop rides the posed limb with no ordering issue.
+  const cheekPuff = ({color = '#e0a77a'} = {}) => { const g = new T.Group(), m = new T.MeshStandardMaterial({color, roughness: .8}); for (const x of [-1, 1]) { const c = new T.Mesh(new T.SphereGeometry(.26, 12, 10), m); c.position.set(x * .46, 0, 0); c.name = 'cheek'; g.add(c); } g.name = 'cheekPuff'; return {group: g}; };
+  const HELD = (spec?.held ?? []).map(h => ({h, obj: null, tried: false}));
+  if (HELD.length) movers.push({update(t) { for (const x of HELD) { const {h} = x;
+    if (!x.obj && !x.tried) { const root = window.__episode?.castRoots?.()[h.actor], part = root?.getObjectByName(h.part); if (!part) continue; x.tried = true;
+      const b = (h.prop === 'cheekPuff' ? cheekPuff : PROPS[h.prop])(h.p ?? {}); x.obj = b.group; x.upd = b.update; x.obj.position.set(...(h.pos ?? [0, 0, 0])); x.obj.rotation.set(...(h.rot ?? [0, 0, 0]).map(v => v * D2R)); x.obj.scale.setScalar(h.scale ?? 1); x.base = x.obj.scale.x; part.add(x.obj); }
+    if (!x.obj) continue; const on = h.win.some(([a, c]) => t >= a && t < c); x.obj.visible = on; if (!on) continue; x.upd?.(t);
+    if (h.chew) { const k = 1 + .14 * Math.max(0, Math.sin(t * h.chew * Math.PI * 2)); x.obj.scale.setScalar(x.base * k); } } }});
   applyCC0(scene);
   // row 11 black square (picker trace): a cast hair mesh carries a ZERO-LENGTH normal → NaN in the lit shader → bloom smears it into a black screen block.
   // Story-local repair (the hair module stays frozen): once, every mesh named 'hair' gets its degenerate normals set to +y.
   let hairFixed = false; const fixHair = () => { if (hairFixed) return; hairFixed = true; scene.traverse(o => { if (!o.isMesh || o.name !== 'hair') return; const n = o.geometry?.attributes?.normal; if (!n) return; let k = 0;
     for (let i = 0; i < n.count; i++) if (!(Math.hypot(n.getX(i), n.getY(i), n.getZ(i)) > 1e-6)) { n.setXYZ(i, 0, 1, 0); k++; } if (k) n.needsUpdate = true; }); };
-  return {anchors, groundY, PROPS, update(t) { fixHair(); for (const m of movers) m.update?.(t); }, onCamera(p) { lastCam = p; }, setState, tex: {}};
+  return {anchors, groundY, PROPS, update(t) { fixHair(); for (const m of movers) m.update?.(t); }, onCamera(p) { lastCam = p; if (FW.length && fwT !== null) fwUpdate(fwT); }, setState, tex: {}};
 }

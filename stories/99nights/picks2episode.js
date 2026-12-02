@@ -3,7 +3,7 @@
 // Reads review/<slug>/picks.json (locked: row → pose) + stories/<slug>/build/pick-rows.json (rows: frames, place, look, lights, unlit) + the
 // animatic episode.json (previs.js output: mood / size / cue per base shot). Every pick = a `fixed` flight stop at its row start + a slow DRIFT stop
 // (a dolly toward the target, DRIFT of its distance per second) at the row end. Consecutive rows of the same base shot + place + look + unlit + hookLight
-// are ONE flight (the rail connects the picks); a place / look / time change is a HARD CUT (a new shot). Row 1 ends on its `rhymeEnd` pose (row 40's camera).
+// are ONE flight (the rail connects the picks); a place / look / time change is a HARD CUT (a new shot). A pick with `cut: true` is its own shot (a hard cut either side: row 40, no blur on the rhyme stop). Row 1 ends on its `rhymeEnd` pose (row 40's camera).
 import {readFileSync, writeFileSync} from 'node:fs';
 const argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : d; };
 const slug = arg('story', '99nights'), DRIFT = +arg('drift', .04), F = 60, r3 = v => +v.toFixed(3);
@@ -15,7 +15,7 @@ const drift = (P, dt) => { const d = sub(P.target, P.position); return {...P, po
 const baseOf = n => ep.shots.find(s => s.rows?.includes(`S${String(n).padStart(2, '0')}`));
 const SC = .01, lightEntry = (id, L, t0, t1) => ({kind: 'campfire', id, at: L.at, scale: SC, seed: 1, light: {color: L.color ?? [1, .85, .65], i: r3(L.i / SC), range: r3(L.range / Math.sqrt(SC)), up: 0}, fade: {at: r3(t0), from: 0, to: 1, dur: .04}, out: {at: r3(t1), dur: .04}});
 const info = rows.map(r => { const p = picks[r.row]; if (!p) throw Error(`row ${r.row}: no locked pick`); const b = baseOf(r.row), look = p.pose.look ?? r.look ?? null;
-  return {r, p, b, look, key: [b.id, r.place, look, !!p.unlit, !!r.hookLight].join('|')}; });
+  return {r, p, b, look, key: [b.id, r.place, look, !!p.unlit, !!r.hookLight, p.cut ? 'cut' + r.row : ''].join('|')}; });
 const groups = []; for (const x of info) { const g = groups.at(-1); if (g && g.key === x.key) g.items.push(x); else groups.push({key: x.key, items: [x]}); }
 const shots = groups.map((g, gi) => { const first = g.items[0], at0 = first.r.f0 / F, stops = [], arrivals = g.items.map(x => r3(x.r.f0 / F - at0));
   for (const x of g.items) { const {r, p} = x, s0 = r.f0 / F - at0, s1 = r.f1 / F - at0, row = String(r.row);

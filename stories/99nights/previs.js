@@ -131,7 +131,7 @@ shot(27, look([VX + 3, 3.2, VZ + 52], [VX, 6.5, VZ + 8], 28), {to: look([VX + 3,
   const around = i => ({pos: P(ks[i][0], ks[i][2]), yaw: yawTo(ks[i], [VX, 0, VZ])});
   EX.forEach((c, i) => { const a = around(i + 2); ap('e' + i, PC['e' + i], 28, 31, a.pos, a.yaw, {keys: [[S0(28), cl[i]]], faces: [[S0(28), cf[i]]]}); });
   const m = around(0), k = around(1), l = around(8), h = around(5);
-  ap('mia', PC.mia, 28, 31, m.pos, m.yaw, {keys: [[S0(28), 'idle']], faces: [[S0(28), 'smile']]}); ap('kevin', PC.kevin, 28, 31, k.pos, k.yaw, {keys: [[S0(28), 'idle']], faces: [[S0(28), 'grin']]});
+  ap('mia', PC.mia, 28, 31, m.pos, m.yaw, {keys: [[S0(28), 'idle']], faces: [[S0(28), 'smile']]}); ap('kevin', PC.kevin, 28, 31, k.pos, k.yaw, {keys: [[S0(28), 'idle'], [S0(30), 'carryLog'], [S0(31), 'idle']], faces: [[S0(28), 'grin'], [S0(30), 'smile'], [S0(31), 'grin']]});
   ap('lulu', PC.lulu, 29, 31, l.pos, l.yaw, {keys: [[S0(29), 'idle']], faces: [[S0(29), 'smile']]}); ap('hero', PC.hero, 28, 31, h.pos, h.yaw, {keys: [[S0(28), 'idle']], faces: [[S0(28), 'warm']]});
   ap('DEER', {}, 31, 31, P(VX + 3, VZ - 9), 0, {clips: [[S0(31), 'hunchIdle']], eyes: [[S0(31), 'gold']]});
   shot(28, look([VX + 3, 4.6, VZ + 17.5], [VX - 3, 4.0, VZ - 2], 26), {set: 'cave', size: 'wide', la: ['mia', 'kevin']});
@@ -149,10 +149,11 @@ shot(33, look([VX - 8, 3.4, VZ + 8], [VX + 4.4, 6.6, VZ - 7.6], 36), {set: 'cave
 shot(34, look([VX + 6, 2.6, VZ + 16], [VX, 4.5, VZ], 30), {set: 'cave', variant: 'cave-low', size: 'medium', unlit: true, key: true, sub: 'DEER'});
 // 35 the hero leads, kids pass logs along a line; 36 the bonfire roars back, sparks to the roof (crane up)
 { const line = [[-4, 15], [-2.4, 12.4], [-.8, 10], [.8, 7.6]].map(([x, z]) => P(VX + x * 1.3, VZ + z)); ['hero', 'e0', 'e1', 'e2'].forEach((n, i) => ap(n, PC[n], 35, 36, line[i], 90, {keys: [[S0(35), 'carryLog']], faces: [[S0(35), 'determined']]}));
+  ap('DEER', {}, 35, 35, P(VX - 9, VZ + 12), 90, {clips: [[S0(35), 'stillWatch']], eyes: [[S0(35), 'gold']]});
   shot(35, look([VX + 5, 3.4, VZ + 17.5], [VX - 2.5, 3.4, VZ + 11.5], 30), {set: 'cave', size: 'medium', la: ['hero', 'e0']});
   shot(36, look([VX + 1, 2.4, VZ + 17], [VX, 6.5, VZ], 22), {to: look([VX + 1, 6, VZ + 17], [VX, 12, VZ], 22), set: 'cave', variant: 'cave-roar', size: 'wide'}); }
 // 37 ECU the Deer's eyes fade RED → GOLD (eyes only, body black)
-ap('DEER', {}, 37, 37, P(VX + 3, VZ - 9), 0, {clips: [[S0(37), 'stillWatch']], eyes: [[S0(37), 'red'], [T(37) - .1, 'gold', {dur: 1.2}]]});
+ap('DEER', {}, 37, 37, P(VX + 3, VZ - 9), 0, {clips: [[S0(37), 'stillWatch']], eyes: [[S0(37), 'gold']]});
 shot(37, look([VX + 3, 18.0, VZ + 3.5], [VX + 3, 19.0, VZ - 9], 50), {set: 'cave', size: 'ecu', unlit: true, sub: 'DEER'});
 // 38 night 99 → morning, kids walk out of the forest together (forest edge, camp set)
 nightAt(38, 99); EX.slice(0, 5).forEach((c, i) => ap('e' + i, PC['e' + i], 38, 38, P(-18 - i * 1.6, 40 + (i % 2) * 2), 180, {keys: [[S0(38), 'walk']], faces: [[S0(38), 'smile']], travel: {dir: [.25, -1], speed: 1.4}}));
@@ -348,8 +349,16 @@ const keysStops = RAIL ? spShots.flatMap(sh => { const rs = RAIL.shots.find(x =>
 const keysW = [];
 const fx3All = [...keysW, ...fireLights, ...FX3.tree.map(e => ({...e, fade: {at: S0(4) - .2, from: 0, to: 1, dur: .05}}))];
 const dawnShot = x => x.hookLight;
+// world.js `held` (story-local data): props parented to an actor part inside a window [t0, t1]; chew = cheek pulse (Hz)
+const HELD = [
+  ...['left', 'right'].map(side => ({id: `kevin_stick_${side}`, actor: 'kevin', part: side + 'Shoulder', prop: 'marshmallowStick', p: {state: 'toasted', len: 1.7}, pos: [0, -1.55, 1.55], rot: [0, 0, 90], scale: 1.6, win: [[S0(30), S0(31)]]})),
+  {id: 'kevin_cheeks', actor: 'kevin', part: 'head', prop: 'cheekPuff', p: {color: '#e0a77a'}, pos: [0, -.05, .35], rot: [0, 0, 0], scale: 1, win: [[S0(30), S0(31)]], chew: 3.2},
+  ...['hero', 'e0', 'e1', 'e2'].map(n => ({id: `log_${n}`, actor: n, part: 'torso', prop: 'log', p: {len: 2.3, r: .34}, pos: [0, .75, 1.6], rot: [0, 0, 0], scale: 1, win: [[S0(35), S0(37)]]}))];
+// rain rows 18–20 (LIGHT): v3 wet sheen (spec.rain level) + thin sparse streaks (weather layer) + a few splash sparkles at the camp fire
+const RAIN0 = S0(18), RAIN1 = S0(21), RAIN_FX = [{type: 'weather', kind: 'rain', at: RAIN0, dur: r3(RAIN1 - RAIN0), density: .4, opacity: .4},
+  ...Array.from({length: Math.floor((RAIN1 - RAIN0) / .8)}, (_, i) => ({type: 'particles', preset: 'splash', origin: [i % 2 ? .5 : -.4, .3, i % 3 ? -.3 : .4], at: r3(RAIN0 + .3 + i * .8), dur: .6, count: 5}))];
 const animatic = {...baseRest, slug: '99nights', fps: F, rig: 'r6', twos: false, lookV3: true, look4: LOOK.night, hookLook: LOOK.dawn, labels: false, world: 'stories/99nights/world.js', end: END, cast: {...BASE.cast, ...cast}, fx3: fx3All,
-  fireWin: FIREWIN.map(({L, ...e}) => e), worldState, rain: {at: S0(18) + .2, dur: 1.0}, shots: spShots,
+  fireWin: FIREWIN.map(({L, ...e}) => e), worldState, rain: {at: S0(18) + .2, dur: 1.0, level: .45}, effects: RAIN_FX, held: HELD, shots: spShots,
   note: 'ANIMATIC spec: brief2spec stops (word times) regrouped by place + look, subjects from the previs blocking (stories/99nights/previs.js); fires = world.js fireWin + light-only fx3 windows.'};
 writeFileSync(`${D}/episode.json`, JSON.stringify(animatic, null, 1) + '\n');
 console.log(JSON.stringify({rows: ROWS.length, shotsInSpec: sh.length, frames: f, end: END, cast: Object.keys(cast).length, see: see.length, animaticShots: spShots.map(x => x.id + ':' + x.flight.stops.length).join(' ')}));
