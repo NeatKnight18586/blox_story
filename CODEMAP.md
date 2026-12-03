@@ -21,6 +21,7 @@ engine/crowd.js — instanced background crowds (Amendment A4 B3): up to 60 low-
 engine/crowd5.js — S1b crowd kit for look5 (owner review 2026-12-03: "400 tilted confetti boxes"). Opt-in; look5.buildCrowd is unchanged.
 engine/effects.js — the whole effects budget (docs/V2_BRIEF.md §5.3): fadeColor, flash, ghost, glow,
 engine/episode.js — story-agnostic v2 renderer (docs/V2_BRIEF.md §5.1).
+engine/facepack.js — R2a D11 FACE PACK loader (owner 2026-12-03): AltiWyre's Face Pack (Creator Store asset 6557969904) is the face set of everyone.
 engine/facepage.js — page for scripts/v2/face-gates.js and the face sheets (Faces v3). Draws a face decal on a
 engine/fill.js — format v5 (Phase 3b) instanced FILL crowd: ~200 tiny kids that read as people from above, one draw call.
 engine/fixtures/acting6/cues.json — (no header)
@@ -76,6 +77,7 @@ engine/fixtures/deer/thumbs-t5-night.json — Deer thumbnail t5 night stage (mak
 engine/fixtures/deer/thumbs-t6-day.json — Deer thumbnail t6 silhouette (make-thumbs.js)
 engine/fixtures/deer/thumbs-t6-night.json — Deer thumbnail t6 night stage (make-thumbs.js)
 engine/fixtures/eight-moves.json — Session 1 test clip: 3 s, one shot per camera move, one legacy avatar walking across a ground plate.
+engine/fixtures/faces/faces.js — R2a D11 FACE SHEET (scripts/v2/facesheet.js drives it): every expression of AltiWyre's Face Pack (data/roblox.json faces.map, images from th
 engine/fixtures/fearbell/addon-dome.json — fearbell ENGINE add-on: dome shrink lands in Lulu's open palm (shrink {toActor, hand}, Lulu keys toolHold = palm up) + inside-dome rim light
 engine/fixtures/fearbell/gate1g-bench.json — Phase 1G bench: plazaWide key art + the dome over the plaza + 10 extras.
 engine/fixtures/fearbell/gate1g-cast.json — Phase 1G gate: the Fear Bell extras + Lulu + Kevin (+ hero, Governor) on the plaza.
@@ -431,6 +433,7 @@ scripts/v2/faces-phone.js — Faces v3 at phone size: twelve presets on troupe b
 scripts/v2/faces5-sheet.js — Faces v5 at phone size: the hero, Mo and Pip (Toy House cast, Actor v5) at the 390 px close shot,
 scripts/v2/faces6-gates.js — P2 / P2b Faces v6 gates → review/faces6/gates.json (node + PIL raster, no browser):
 scripts/v2/faces6-sheet.js — P2 Faces v6 review sheets on the R15 hero (cast/hero6.json HERO, faceStyle v6) → review/faces6/:
+scripts/v2/facesheet.js — R2a D11 FACE SHEET (engine/fixtures/faces): review/faces/face-sheet.png = every mapped expression of AltiWyre's Face Pack on the HERO's head
 scripts/v2/fearbell1g-gate.js — Phase 1G gate (Fear Bell cast, creatures, props, interiors; look B = cityDay2 + outline classic; CC0 on the farm).
 scripts/v2/fgleak.js — npm run v2:fgleak -- --spec <episode.json> [--frames a,b,…] [--out <json>]   (fearbell pass 2, owner A2: NO FOREGROUND LEAK plan check)
 scripts/v2/fix3b-gates.js — tuft P3B gate sections for scripts/v2/village-gates.js (imported; each {sec, run(ctx)}); numbers via
