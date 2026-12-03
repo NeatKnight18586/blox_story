@@ -4,7 +4,7 @@
  "shots": [
   {
    "shot": "G1_superwide",
-   "sPerFrame": 2.942,
+   "sPerFrame": 4.035,
    "pos": [
     -2.64,
     30,
@@ -41,19 +41,19 @@
   },
   {
    "shot": "G2_volzeCU",
-   "sPerFrame": 4.392,
+   "sPerFrame": 6.085,
    "pos": [
     -2,
-    4.34,
-    28.58
+    4.32,
+    28.96
    ],
    "look": [
     -2,
-    4.05,
+    4,
     24.5
    ],
    "triangles": 1489452,
-   "headFrac": 0.35,
+   "headFrac": 0.32,
    "palette": {
     "kind": "volzeCU",
     "fov": 46.21,
@@ -63,12 +63,12 @@
      "kind": "volzeCU",
      "pitch": -4.09,
      "fov": 46.2127,
-     "face": 0.35,
+     "face": 0.3201,
      "eyeY": 0.3333,
      "faceX": 0.5,
      "headInside": true,
      "bodyInside": false,
-     "subjectDepth": 4.0483,
+     "subjectDepth": 4.4277,
      "turn": 35,
      "layers": 3,
      "crowdInFrame": 135,
@@ -78,7 +78,7 @@
   },
   {
    "shot": "G3_highDrone",
-   "sPerFrame": 2.674,
+   "sPerFrame": 3.818,
    "pos": [
     -2.32,
     34,
@@ -114,7 +114,7 @@
    }
   }
  ],
- "loadSeconds": 1.361,
+ "loadSeconds": 1.527,
  "build": {
   "fallbacks": [
    "prop golden_flag: coded"
@@ -131,14 +131,14 @@
   "bake": {
    "meshes": 489,
    "vertices": 40664,
-   "ms": 126
+   "ms": 138
   },
   "props": {
    "models": 38,
    "coded": 3
   },
   "prims": 494,
-  "ms": 494,
+  "ms": 534,
   "horizon": [
    0.378,
    0.449,
@@ -179,16 +179,16 @@
   "frames": 360,
   "w": 270,
   "h": 480,
-  "seconds": 617.048,
+  "seconds": 757.758,
   "blurFrames": 64,
   "blur": [
    [
     107,
-    8
+    7
    ],
    [
     108,
-    16
+    14
    ],
    [
     109,
@@ -244,7 +244,7 @@
    ],
    [
     122,
-    9
+    8
    ],
    [
     236,
@@ -260,7 +260,7 @@
    ],
    [
     239,
-    7
+    8
    ],
    [
     240,
@@ -436,7 +436,7 @@
    ],
    [
     283,
-    3
+    4
    ]
   ],
   "mp4": "review/golden/S2-flight.mp4"

@@ -1,14 +1,14 @@
 PASS still G1_superwide superWide: {"face":0.0158,"eyeY":0.7535,"faceX":0.5,"turn":36.7,"layers":2,"pitch":-24.81,"sky":0.24,"anchorY":0.3184,"crowdInFrame":371,"body":{"x0":0.4558,"x1":0.5467,"y0":0.7257,"y1":0.8336}} blob 0.7 % stability 0.005 %
      WARN (retired lowWide) distance 30.6 studs (5–8); lens 24 mm (28–35 mm at an arrival); pitch -24.8° (-10 … 10); subject height 11 % (45 %–65 %); face at 75 % from the top (upper third ≤ 33 %)
-PASS still G2_volzeCU volzeCU: {"face":0.35,"eyeY":0.3333,"faceX":0.5,"turn":35,"layers":3,"pitch":-4.09,"sky":0.4162,"crowdInFrame":135,"body":{"x0":-0.5289,"x1":1.5289,"y0":0.0285,"y1":2.086}} blob 15.0 % stability 0.003 %
-     WARN (retired lowWide) distance 4.0 studs (5–8); lens 50 mm (28–35 mm at an arrival); subject height 206 % (45 %–65 %); headroom 3 % (≥ 10 %)
+PASS still G2_volzeCU volzeCU: {"face":0.3201,"eyeY":0.3333,"faceX":0.5,"turn":35,"layers":3,"pitch":-4.09,"sky":0.4162,"crowdInFrame":135,"body":{"x0":-0.4015,"x1":1.4015,"y0":0.0663,"y1":1.8925}} blob 12.0 % stability 0.012 %
+     WARN (retired lowWide) distance 4.4 studs (5–8); lens 50 mm (28–35 mm at an arrival); subject height 183 % (45 %–65 %); headroom 7 % (≥ 10 %)
 PASS still G3_highDrone highDrone: {"face":0.0061,"eyeY":0.7736,"faceX":0.5,"turn":38.8,"layers":1,"pitch":-62,"sky":0,"anchorY":0.2,"crowdInFrame":154,"body":{"x0":0.4274,"x1":0.5757,"y0":0.7282,"y1":0.8325}} blob 2.7 % stability 0.005 %
      WARN (retired lowWide) distance 28.3 studs (5–8); pitch -62.0° (-10 … 10); subject height 10 % (45 %–65 %); face at 77 % from the top (upper third ≤ 33 %)
 PASS flight palette: 289/289 dwell frames inside their bands
 PASS flight faceCut: 0 frames with the face cut by an edge (71 transition frames exempt)
 PASS flight hold: least travel in any 0.5 s 2.6 % of the distance at 1.3 s (≥ 2 %)
-FAIL flight blob: worst 15.7 % over 48 frames (≤ 15 %)
+PASS flight blob: worst 12.6 % over 48 frames (≤ 15 %)
 PASS flight occlusion: 0/72 frames with the face hidden or > 1 torso point hidden
-PASS flight stability: superWide 0.015 %, volzeCU 0.012 %, highDrone 0.002 % (≤ 0.3 %)
+PASS flight stability: superWide 0.015 %, volzeCU 0.008 %, highDrone 0.002 % (≤ 0.3 %)
 PASS joints: R6 gate gap 0 pen 0.0799; PASS crowd 404 members gap 0.0012 tilt 0°
-{"stills":3,"flightFrames":360,"fail":1,"warn":3,"result":"FAIL"}
+{"stills":3,"flightFrames":360,"fail":0,"warn":3,"result":"PASS"}
