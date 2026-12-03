@@ -9,19 +9,19 @@
   "skin": "#E3B9A2"
  },
  "before": {
-  "sweater": "#D4CFC7",
-  "trim": "#CBC4BA",
-  "cuff": "#CDC5BC",
-  "skin": "#D1B9AB",
-  "pants": "#394A3D",
-  "shoe": "#594031",
-  "sole": "#443024",
-  "head": "#D0B8A9"
+  "sweater": "#D9D4CD",
+  "trim": "#D0C9C0",
+  "cuff": "#D2CBC2",
+  "skin": "#D6BFB2",
+  "pants": "#3E5043",
+  "shoe": "#5F4536",
+  "sole": "#4A3528",
+  "head": "#D5BEB0"
  },
  "after": {
   "sweater": "#DFDDD6",
   "trim": "#DAD2C4",
-  "cuff": "#DBD3C6",
+  "cuff": "#DCD3C6",
   "skin": "#E2C1AE",
   "pants": "#31433A",
   "shoe": "#4F3B2F",
@@ -39,7 +39,7 @@
  "material": {
   "paint": {
    "sweater": "#FFFFED",
-   "trim": "#F4E4C5",
+   "trim": "#F5E5C6",
    "skin": "#FEBA98",
    "pants": "#24352E",
    "waist": "#24352E",
@@ -63,7 +63,7 @@
    },
    "rendered": {
     "sweater": "#D4CFC7",
-    "trim": "#CBC4BA",
+    "trim": "#CBC3BA",
     "cuff": "#CDC5BC",
     "skin": "#D1B9AB",
     "pants": "#394A3D",
@@ -73,7 +73,7 @@
    },
    "de": {
     "sweater": 6.26,
-    "trim": 4.6,
+    "trim": 5.02,
     "pants": 3.78,
     "shoe": 4.17,
     "sole": 3.04,
@@ -85,7 +85,7 @@
    "it": 1,
    "spec": {
     "sweater": "#FFFBE4",
-    "trim": "#EBDDC4",
+    "trim": "#EBDEC4",
     "skin": "#F4BA9C",
     "pants": "#24352E",
     "waist": "#24352E",
@@ -94,18 +94,18 @@
    },
    "rendered": {
     "sweater": "#DAD7CE",
-    "trim": "#D2C9BE",
+    "trim": "#D1C9BD",
     "cuff": "#D3CBBF",
     "skin": "#D8BAA9",
-    "pants": "#2C3E35",
+    "pants": "#2C3D35",
     "shoe": "#48352A",
     "sole": "#392B20",
     "head": "#D8B9A7"
    },
    "de": {
     "sweater": 4.91,
-    "trim": 3.4,
-    "pants": 0.7,
+    "trim": 3.11,
+    "pants": 1.17,
     "shoe": 0.83,
     "sole": 0.95,
     "skin": 3.34
@@ -116,7 +116,7 @@
    "it": 2,
    "spec": {
     "sweater": "#FFFFEB",
-    "trim": "#F4E4C5",
+    "trim": "#F5E5C6",
     "skin": "#FEBA98",
     "pants": "#24352E",
     "waist": "#24352E",
@@ -126,9 +126,9 @@
    "rendered": {
     "sweater": "#DAD8D0",
     "trim": "#D5CCBE",
-    "cuff": "#D6CEC0",
+    "cuff": "#D7CEC0",
     "skin": "#DDBBA7",
-    "pants": "#2C3E35",
+    "pants": "#2C3D35",
     "shoe": "#48352A",
     "sole": "#392B20",
     "head": "#DCB9A5"
@@ -136,7 +136,7 @@
    "de": {
     "sweater": 5.2,
     "trim": 2,
-    "pants": 0.7,
+    "pants": 1.17,
     "shoe": 0.83,
     "sole": 0.95,
     "skin": 2.06
@@ -147,7 +147,7 @@
    "it": 3,
    "spec": {
     "sweater": "#FFFFF0",
-    "trim": "#F4E4C5",
+    "trim": "#F5E5C6",
     "skin": "#FEBA98",
     "pants": "#24352E",
     "waist": "#24352E",
@@ -157,9 +157,9 @@
    "rendered": {
     "sweater": "#DAD8D2",
     "trim": "#D5CCBE",
-    "cuff": "#D6CEC0",
+    "cuff": "#D7CEC0",
     "skin": "#DDBBA7",
-    "pants": "#2C3E35",
+    "pants": "#2C3D35",
     "shoe": "#48352A",
     "sole": "#392B20",
     "head": "#DCB9A5"
@@ -167,7 +167,7 @@
    "de": {
     "sweater": 5.68,
     "trim": 2,
-    "pants": 0.7,
+    "pants": 1.17,
     "shoe": 0.83,
     "sole": 0.95,
     "skin": 2.06
@@ -178,7 +178,7 @@
    "it": 4,
    "spec": {
     "sweater": "#FFFFF4",
-    "trim": "#F4E4C5",
+    "trim": "#F5E5C6",
     "skin": "#FEBA98",
     "pants": "#24352E",
     "waist": "#24352E",
@@ -188,9 +188,9 @@
    "rendered": {
     "sweater": "#DAD8D4",
     "trim": "#D5CCBE",
-    "cuff": "#D6CEC0",
+    "cuff": "#D7CEC0",
     "skin": "#DDBBA7",
-    "pants": "#2C3E35",
+    "pants": "#2C3D35",
     "shoe": "#48352A",
     "sole": "#392B20",
     "head": "#DCB9A5"
@@ -198,7 +198,7 @@
    "de": {
     "sweater": 6.29,
     "trim": 2,
-    "pants": 0.7,
+    "pants": 1.17,
     "shoe": 0.83,
     "sole": 0.95,
     "skin": 2.06
@@ -209,7 +209,7 @@
    "it": 5,
    "spec": {
     "sweater": "#FFFFF6",
-    "trim": "#F4E4C5",
+    "trim": "#F5E5C6",
     "skin": "#FEBA98",
     "pants": "#24352E",
     "waist": "#24352E",
@@ -219,9 +219,9 @@
    "rendered": {
     "sweater": "#DAD8D4",
     "trim": "#D5CCBE",
-    "cuff": "#D6CEC0",
+    "cuff": "#D7CEC0",
     "skin": "#DDBBA7",
-    "pants": "#2C3E35",
+    "pants": "#2C3D35",
     "shoe": "#48352A",
     "sole": "#392B20",
     "head": "#DCB9A5"
@@ -229,7 +229,7 @@
    "de": {
     "sweater": 6.29,
     "trim": 2,
-    "pants": 0.7,
+    "pants": 1.17,
     "shoe": 0.83,
     "sole": 0.95,
     "skin": 2.06
@@ -240,7 +240,7 @@
    "it": 6,
    "spec": {
     "sweater": "#FFFFF8",
-    "trim": "#F4E4C5",
+    "trim": "#F5E5C6",
     "skin": "#FEBA98",
     "pants": "#24352E",
     "waist": "#24352E",
@@ -250,9 +250,9 @@
    "rendered": {
     "sweater": "#DAD8D5",
     "trim": "#D5CCBE",
-    "cuff": "#D6CEC0",
+    "cuff": "#D7CEC0",
     "skin": "#DDBBA7",
-    "pants": "#2C3E35",
+    "pants": "#2C3D35",
     "shoe": "#48352A",
     "sole": "#392B20",
     "head": "#DCB9A5"
@@ -260,7 +260,7 @@
    "de": {
     "sweater": 6.65,
     "trim": 2,
-    "pants": 0.7,
+    "pants": 1.17,
     "shoe": 0.83,
     "sole": 0.95,
     "skin": 2.06
@@ -271,7 +271,7 @@
    "it": 0,
    "spec": {
     "sweater": "#FFFFF9",
-    "trim": "#F4E4C5",
+    "trim": "#F5E5C6",
     "skin": "#FEBA98",
     "pants": "#24352E",
     "waist": "#24352E",
@@ -281,7 +281,7 @@
    "rendered": {
     "sweater": "#DFDDDA",
     "trim": "#DAD2C4",
-    "cuff": "#DBD3C6",
+    "cuff": "#DCD3C6",
     "skin": "#E2C1AE",
     "pants": "#31433A",
     "shoe": "#4F3B2F",
@@ -302,7 +302,7 @@
    "it": 1,
    "spec": {
     "sweater": "#FFFFF5",
-    "trim": "#F4E4C5",
+    "trim": "#F5E5C6",
     "skin": "#FEBA98",
     "pants": "#24352E",
     "waist": "#24352E",
@@ -312,7 +312,7 @@
    "rendered": {
     "sweater": "#DFDDD9",
     "trim": "#DAD2C4",
-    "cuff": "#DBD3C6",
+    "cuff": "#DCD3C6",
     "skin": "#E2C1AE",
     "pants": "#31433A",
     "shoe": "#4F3B2F",
@@ -333,7 +333,7 @@
    "it": 2,
    "spec": {
     "sweater": "#FFFFF2",
-    "trim": "#F4E4C5",
+    "trim": "#F5E5C6",
     "skin": "#FEBA98",
     "pants": "#24352E",
     "waist": "#24352E",
@@ -343,7 +343,7 @@
    "rendered": {
     "sweater": "#DFDDD8",
     "trim": "#DAD2C4",
-    "cuff": "#DBD3C6",
+    "cuff": "#DCD3C6",
     "skin": "#E2C1AE",
     "pants": "#31433A",
     "shoe": "#4F3B2F",
@@ -364,7 +364,7 @@
    "it": 3,
    "spec": {
     "sweater": "#FFFFF0",
-    "trim": "#F4E4C5",
+    "trim": "#F5E5C6",
     "skin": "#FEBA98",
     "pants": "#24352E",
     "waist": "#24352E",
@@ -374,7 +374,7 @@
    "rendered": {
     "sweater": "#DFDDD7",
     "trim": "#DAD2C4",
-    "cuff": "#DBD3C6",
+    "cuff": "#DCD3C6",
     "skin": "#E2C1AE",
     "pants": "#31433A",
     "shoe": "#4F3B2F",
@@ -395,7 +395,7 @@
    "it": 4,
    "spec": {
     "sweater": "#FFFFEF",
-    "trim": "#F4E4C5",
+    "trim": "#F5E5C6",
     "skin": "#FEBA98",
     "pants": "#24352E",
     "waist": "#24352E",
@@ -405,7 +405,7 @@
    "rendered": {
     "sweater": "#DFDDD7",
     "trim": "#DAD2C4",
-    "cuff": "#DBD3C6",
+    "cuff": "#DCD3C6",
     "skin": "#E2C1AE",
     "pants": "#31433A",
     "shoe": "#4F3B2F",
@@ -426,7 +426,7 @@
    "it": 5,
    "spec": {
     "sweater": "#FFFFEE",
-    "trim": "#F4E4C5",
+    "trim": "#F5E5C6",
     "skin": "#FEBA98",
     "pants": "#24352E",
     "waist": "#24352E",
@@ -436,7 +436,7 @@
    "rendered": {
     "sweater": "#DFDDD7",
     "trim": "#DAD2C4",
-    "cuff": "#DBD3C6",
+    "cuff": "#DCD3C6",
     "skin": "#E2C1AE",
     "pants": "#31433A",
     "shoe": "#4F3B2F",
@@ -457,7 +457,7 @@
    "it": 6,
    "spec": {
     "sweater": "#FFFFED",
-    "trim": "#F4E4C5",
+    "trim": "#F5E5C6",
     "skin": "#FEBA98",
     "pants": "#24352E",
     "waist": "#24352E",
@@ -467,7 +467,7 @@
    "rendered": {
     "sweater": "#DFDDD6",
     "trim": "#DAD2C4",
-    "cuff": "#DBD3C6",
+    "cuff": "#DCD3C6",
     "skin": "#E2C1AE",
     "pants": "#31433A",
     "shoe": "#4F3B2F",

@@ -4,7 +4,7 @@
  "shots": [
   {
    "shot": "G1_superwide",
-   "sPerFrame": 3.918,
+   "sPerFrame": 6.68,
    "pos": [
     -2.66,
     30,
@@ -49,7 +49,7 @@
   },
   {
    "shot": "G2_volzeCU",
-   "sPerFrame": 5.775,
+   "sPerFrame": 10.078,
    "pos": [
     -2,
     4.36,
@@ -92,7 +92,7 @@
   },
   {
    "shot": "G3_highDrone",
-   "sPerFrame": 3.766,
+   "sPerFrame": 6.319,
    "pos": [
     -2.32,
     34,
@@ -134,7 +134,7 @@
    }
   }
  ],
- "loadSeconds": 1.425,
+ "loadSeconds": 2.685,
  "build": {
   "fallbacks": [
    "prop golden_flag: coded"
@@ -151,14 +151,14 @@
   "bake": {
    "meshes": 489,
    "vertices": 40664,
-   "ms": 125
+   "ms": 193
   },
   "props": {
    "models": 38,
    "coded": 3
   },
   "prims": 494,
-  "ms": 477,
+  "ms": 878,
   "horizon": [
    0.378,
    0.449,
@@ -217,21 +217,21 @@
      "drop": 0.12,
      "scale": 0.92,
      "before": {
-      "pokes": 215,
-      "worst": 0.853
+      "pokes": 159,
+      "worst": 0.72
      },
      "after": {
-      "pokes": 88,
-      "worst": 0.657
+      "pokes": 52,
+      "worst": 0.524
      },
      "pass": false
     },
     "seat": {
-     "rimY": 0.108,
-     "crownY": 1.337,
-     "rimInnerR": 0.698,
+     "rimY": 0.242,
+     "crownY": 1.397,
+     "rimInnerR": 0.656,
      "rimVerts": 35,
-     "gap": 0.098
+     "gap": 0.056
     }
    },
    "height": 6.02,
