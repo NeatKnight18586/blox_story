@@ -1,0 +1,1080 @@
+{
+ "hairs": [
+  {
+   "id": 119537025570923,
+   "name": "Accessory (hair)",
+   "attachment": "HairAttachment",
+   "tris": 2296,
+   "tone": "#543d30",
+   "tile": "renders/roblox/hair/0.png"
+  },
+  {
+   "id": 14770789212,
+   "name": "Two-Tone Clipped Messy Hair Bun",
+   "attachment": "HairAttachment",
+   "tris": 3436,
+   "tone": "#6d564a",
+   "tile": "renders/roblox/hair/1.png"
+  },
+  {
+   "id": 106533599599015,
+   "name": "Accessory (blach hair)",
+   "attachment": "HairAttachment",
+   "tris": 3829,
+   "tone": "#0e0e0e",
+   "tile": "renders/roblox/hair/2.png"
+  },
+  {
+   "id": 11111488248,
+   "name": "Meshes/HAIRAccessory",
+   "attachment": "HairAttachment",
+   "tris": 3982,
+   "tone": "#141414",
+   "tile": "renders/roblox/hair/3.png"
+  },
+  {
+   "id": 15280099803,
+   "name": "Accessory (BuzzCutBase)",
+   "attachment": "HairAttachment",
+   "tris": 1624,
+   "tone": "#422d20",
+   "tile": "renders/roblox/hair/4.png"
+  },
+  {
+   "id": 10154313766,
+   "name": "MeshPartAccessory",
+   "attachment": "HairAttachment",
+   "tris": 2286,
+   "tone": "#52382f",
+   "tile": "renders/roblox/hair/5.png"
+  },
+  {
+   "id": 6794704014,
+   "name": "MeshPartAccessory",
+   "attachment": "HairAttachment",
+   "tris": 1960,
+   "tone": "#191919",
+   "tile": "renders/roblox/hair/6.png"
+  },
+  {
+   "id": 74692916709346,
+   "name": "Accessory (Short Layered Anime Girl Bob Hair (x))",
+   "attachment": "HairAttachment",
+   "tris": 4000,
+   "tone": "#721218",
+   "tile": "renders/roblox/hair/7.png"
+  },
+  {
+   "id": 63690008,
+   "name": "Pal Hair",
+   "attachment": "HairAttachment",
+   "tris": 1562,
+   "tone": "#673503",
+   "tile": "renders/roblox/hair/8.png"
+  },
+  {
+   "id": 15069727041,
+   "name": "Accessory (Cube.012_Cube.018Accessory)",
+   "attachment": "HairAttachment",
+   "tris": 3996,
+   "tone": "#859588",
+   "tile": "renders/roblox/hair/9.png"
+  },
+  {
+   "id": 139952763739095,
+   "name": "Accessory (a)",
+   "attachment": "HairAttachment",
+   "tris": 3897,
+   "tone": "#0e0e0e",
+   "tile": "renders/roblox/hair/10.png"
+  },
+  {
+   "id": 5645317235,
+   "name": "Sam HairAccessory",
+   "attachment": "HairAttachment",
+   "tris": 2381,
+   "tone": "#c69967",
+   "tile": "renders/roblox/hair/11.png"
+  },
+  {
+   "id": 112754742554681,
+   "name": "Accessory (Spring Floral Bun Hair Accessory)",
+   "attachment": "HairAttachment",
+   "tris": 3958,
+   "tone": "#0e0e0e",
+   "tile": "renders/roblox/hair/12.png"
+  },
+  {
+   "id": 78195816190825,
+   "name": "Accessory (MeshPartAccessory)",
+   "attachment": "HairAttachment",
+   "tris": 1942,
+   "tone": "#141517",
+   "tile": "renders/roblox/hair/13.png"
+  },
+  {
+   "id": 10376960504,
+   "name": "Messy Hair",
+   "attachment": "HairAttachment",
+   "tris": 2172,
+   "tone": "#4f3320",
+   "tile": "renders/roblox/hair/14.png"
+  },
+  {
+   "id": 376548738,
+   "name": "BrownCharmerHair",
+   "attachment": "HairAttachment",
+   "tris": 1978,
+   "tone": "#442010",
+   "tile": "renders/roblox/hair/15.png"
+  },
+  {
+   "id": 62724852,
+   "name": "Kate Hair",
+   "attachment": "HairAttachment",
+   "tris": 1026,
+   "tone": "#8d1f0a",
+   "tile": "renders/roblox/hair/16.png"
+  },
+  {
+   "id": 2956239660,
+   "name": "LongRedHair",
+   "attachment": "HairAttachment",
+   "tris": 1330,
+   "tone": "#6f1b02",
+   "tile": "renders/roblox/hair/17.png"
+  },
+  {
+   "id": 16630147,
+   "name": "Ultra-Fabulous Hair",
+   "attachment": "HairAttachment",
+   "tris": 424,
+   "tone": "#12120a",
+   "tile": "renders/roblox/hair/18.png"
+  },
+  {
+   "id": 376526888,
+   "name": "LongStraightHair",
+   "attachment": "HairAttachment",
+   "tris": 1048,
+   "tone": "#c3a143",
+   "tile": "renders/roblox/hair/19.png"
+  }
+ ],
+ "props": [
+  {
+   "id": 14874085291,
+   "name": "Park Bench",
+   "creator": "Tammy5632",
+   "height": 3,
+   "size": [
+    4.84,
+    3,
+    4.84
+   ],
+   "tris": 5584,
+   "tile": "renders/roblox/props/0.png"
+  },
+  {
+   "id": 393609716,
+   "name": "Picnic Bench",
+   "creator": "AeliteOfficial",
+   "height": 2.8,
+   "size": [
+    7,
+    2.8,
+    6.16
+   ],
+   "tris": 0,
+   "tile": "renders/roblox/props/1.png"
+  },
+  {
+   "id": 14212653287,
+   "name": "Street Lamp",
+   "creator": "9bsts",
+   "height": 12,
+   "size": [
+    1.3,
+    12,
+    1.22
+   ],
+   "tris": 378,
+   "tile": "renders/roblox/props/2.png"
+  },
+  {
+   "id": 9523877223,
+   "name": "Park Trash Can",
+   "creator": "Disruptive Industries",
+   "height": 3.4,
+   "size": [
+    2.66,
+    3.4,
+    2.66
+   ],
+   "tris": 4284,
+   "tile": "renders/roblox/props/3.png"
+  },
+  {
+   "id": 7492027100,
+   "name": "Metal Trash Can",
+   "creator": "TacoMcRocco",
+   "height": 3.4,
+   "size": [
+    2.72,
+    3.4,
+    2.72
+   ],
+   "tris": 876,
+   "tile": "renders/roblox/props/4.png"
+  },
+  {
+   "id": 14003564911,
+   "name": "Old Wooden Table",
+   "creator": "zzz_1551",
+   "height": 2.7,
+   "size": [
+    4.39,
+    2.7,
+    2.56
+   ],
+   "tris": 7312,
+   "tile": "renders/roblox/props/5.png"
+  },
+  {
+   "id": 4141528973,
+   "name": "Wooden Chair",
+   "creator": "bearduckmonkey",
+   "height": 3.6,
+   "size": [
+    1.92,
+    3.6,
+    1.65
+   ],
+   "tris": 1184,
+   "tile": "renders/roblox/props/6.png"
+  },
+  {
+   "id": 10297434383,
+   "name": "Mailbox",
+   "creator": "SplatooonGO",
+   "height": 4.2,
+   "size": [
+    0.84,
+    4.2,
+    2.08
+   ],
+   "tris": 1080,
+   "tile": "renders/roblox/props/7.png"
+  },
+  {
+   "id": 115166383514065,
+   "name": "Picket Fence",
+   "creator": "charlotttEridge801",
+   "height": 3.2,
+   "size": [
+    13.51,
+    3.2,
+    0.5
+   ],
+   "tris": 0,
+   "tile": "renders/roblox/props/8.png"
+  },
+  {
+   "id": 16528184461,
+   "name": "Wooden Fence",
+   "creator": "2races",
+   "height": 6,
+   "size": [
+    8.29,
+    6,
+    0.53
+   ],
+   "tris": 7552,
+   "tile": "renders/roblox/props/9.png"
+  },
+  {
+   "id": 8419520099,
+   "name": "Wooden Crate",
+   "creator": "TicTacimabigmac",
+   "height": 2.6,
+   "size": [
+    3.41,
+    2.6,
+    4.26
+   ],
+   "tris": 6538,
+   "tile": "renders/roblox/props/10.png"
+  },
+  {
+   "id": 13018691172,
+   "name": "Barrels and Crates",
+   "creator": "Ashbashthesmash",
+   "height": 5,
+   "size": [
+    9.83,
+    5,
+    9.67
+   ],
+   "tris": 27984,
+   "tile": "renders/roblox/props/11.png"
+  },
+  {
+   "id": 8704290264,
+   "name": "Potted Plant",
+   "creator": "d_ytme",
+   "height": 4.5,
+   "size": [
+    2.86,
+    4.5,
+    2.75
+   ],
+   "tris": 2660,
+   "tile": "renders/roblox/props/12.png"
+  },
+  {
+   "id": 13549877423,
+   "name": "Potted Tree",
+   "creator": "Chuba7",
+   "height": 7,
+   "size": [
+    5.95,
+    7,
+    5.83
+   ],
+   "tris": 4579,
+   "tile": "renders/roblox/props/13.png"
+  },
+  {
+   "id": 11935183890,
+   "name": "Wooden Sign Post (blank)",
+   "creator": "ImAvafe",
+   "height": 6,
+   "size": [
+    3.78,
+    6,
+    0.27
+   ],
+   "tris": 188,
+   "tile": "renders/roblox/props/14.png"
+  },
+  {
+   "id": 470991413,
+   "name": "Fire Hydrant",
+   "creator": "Beyond The Block Development",
+   "height": 2.6,
+   "size": [
+    1.54,
+    2.6,
+    1.47
+   ],
+   "tris": 6968,
+   "tile": "renders/roblox/props/15.png"
+  },
+  {
+   "id": 2210667961,
+   "name": "Planter with Flowers",
+   "creator": "FizzyKitty28",
+   "height": 3,
+   "size": [
+    6.72,
+    3,
+    3.22
+   ],
+   "tris": 16800,
+   "tile": "renders/roblox/props/16.png"
+  }
+ ],
+ "clips": [
+  {
+   "name": "idle",
+   "length": 1,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 21,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "look",
+   "length": 2,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 5,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "walk",
+   "length": 0.667,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 22,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "jump",
+   "length": 0.625,
+   "loop": false,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 19,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "fall",
+   "length": 0.65,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 15,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "sit",
+   "length": 2,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 2,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "wave",
+   "length": 1.5,
+   "loop": false,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 47,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "point",
+   "length": 1.125,
+   "loop": false,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 34,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "cheer",
+   "length": 1.042,
+   "loop": false,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 32,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "laugh",
+   "length": 1.125,
+   "loop": false,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 34,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "dance",
+   "length": 1.15,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 25,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "climb",
+   "length": 0.458,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 11,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "hold",
+   "length": 0.5,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 3,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "dance2",
+   "length": 2.167,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 45,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "dance3",
+   "length": 0.958,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 21,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "slash",
+   "length": 0.5,
+   "loop": false,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 4,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "lunge",
+   "length": 1.5,
+   "loop": false,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 3,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "confused",
+   "length": 4.267,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 129,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "relief",
+   "length": 3.9,
+   "loop": false,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 118,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "whoa",
+   "length": 3.3,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 100,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "clap",
+   "length": 3.8,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 115,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "biglaugh",
+   "length": 7.8,
+   "loop": false,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 469,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "hello",
+   "length": 1.9,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 7,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "skip",
+   "length": 1.233,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 38,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "takel",
+   "length": 0.8,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 25,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "run",
+   "length": 0.533,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 17,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "sneak",
+   "length": 1.267,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 77,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "crouch",
+   "length": 1.367,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 16,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "sadwalk",
+   "length": 4,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 5,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "chair",
+   "length": 1.733,
+   "loop": false,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 3,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "sleep",
+   "length": 4.5,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 5,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "eat",
+   "length": 2.933,
+   "loop": false,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 7,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "drink",
+   "length": 1,
+   "loop": false,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 13,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "jump (Animate)",
+   "length": 0.625,
+   "loop": false,
+   "parts": [
+    "Head",
+    "HumanoidRootPart",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 19,
+   "source": "id 125750702"
+  },
+  {
+   "name": "wave (Animate)",
+   "length": 1.5,
+   "loop": false,
+   "parts": [
+    "Head",
+    "HumanoidRootPart",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 47,
+   "source": "id 128777973"
+  },
+  {
+   "name": "point (Animate)",
+   "length": 1.125,
+   "loop": false,
+   "parts": [
+    "Head",
+    "HumanoidRootPart",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 34,
+   "source": "id 128853357"
+  },
+  {
+   "name": "cheer (Animate)",
+   "length": 1.042,
+   "loop": false,
+   "parts": [
+    "Head",
+    "HumanoidRootPart",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 32,
+   "source": "id 129423030"
+  },
+  {
+   "name": "laugh (Animate)",
+   "length": 1.125,
+   "loop": false,
+   "parts": [
+    "Head",
+    "HumanoidRootPart",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 34,
+   "source": "id 129423131"
+  },
+  {
+   "name": "sit (Animate)",
+   "length": 2,
+   "loop": true,
+   "parts": [
+    "Head",
+    "HumanoidRootPart",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 2,
+   "source": "id 178130996"
+  },
+  {
+   "name": "walk (Animate)",
+   "length": 0.667,
+   "loop": true,
+   "parts": [
+    "Head",
+    "HumanoidRootPart",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 22,
+   "source": "id 180426354"
+  },
+  {
+   "name": "idle (Animate)",
+   "length": 1,
+   "loop": true,
+   "parts": [
+    "Head",
+    "HumanoidRootPart",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 21,
+   "source": "id 180435571"
+  },
+  {
+   "name": "fall (Animate)",
+   "length": 0.65,
+   "loop": true,
+   "parts": [
+    "Head",
+    "HumanoidRootPart",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 15,
+   "source": "id 180436148"
+  },
+  {
+   "name": "climb (Animate)",
+   "length": 0.458,
+   "loop": true,
+   "parts": [
+    "Head",
+    "HumanoidRootPart",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 11,
+   "source": "id 180436334"
+  },
+  {
+   "name": "toolnone (Animate)",
+   "length": 0.5,
+   "loop": true,
+   "parts": [
+    "HumanoidRootPart",
+    "Right Arm",
+    "Torso"
+   ],
+   "keys": 3,
+   "source": "id 182393478"
+  },
+  {
+   "name": "dance (Animate)",
+   "length": 1.15,
+   "loop": true,
+   "parts": [
+    "Head",
+    "HumanoidRootPart",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 25,
+   "source": "id 182435998"
+  }
+ ],
+ "surface": {
+  "materials": 120,
+  "bad": []
+ },
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "tile": 390
+}

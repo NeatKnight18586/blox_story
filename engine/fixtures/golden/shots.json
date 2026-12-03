@@ -1,5 +1,5 @@
 {
- "note": "S2b golden set (owner 2026-12-03, docs/STUDY_VOLZE.md §9 S2): three 1080x1920 stills SOLVED by the camtpl.js shot palette (never typed coordinates) from the hero's head/feet, the anchor module's box (plaza.json) and the crowd, plus G5 = a 6 s 60 fps flight superWide → whip → volzeCU → lift → highDrone. Crowd mode 'crowd' (owner: background crowds shoulder to shoulder, gap 0.3, no intersection). size → DOF, focusAt 'hero', rim = sky rim light on the hero's head. S1b pos/look stills are kept in git history (review/golden/S1b-phone-390.png). S2b (owner 2026-12-03, STUDY_VOLZE V10): characters are solid-colour smooth plastic with zero surface texture (hero.fabric / hero.vinyl / crowd.fabrics are opt-in flags, absent here); crowd colours = classic Roblox colours (sat .35-.70); G2 re-solved at the palette's face aim. S2c: crowd palette = Volze calm (CALM bags: ~89 % neutrals, <= 15 % red / yellow / green accents, none within 20 studs of the hero).",
+ "note": "S2b golden set (owner 2026-12-03, docs/STUDY_VOLZE.md \u00a79 S2): three 1080x1920 stills SOLVED by the camtpl.js shot palette (never typed coordinates) from the hero's head/feet, the anchor module's box (plaza.json) and the crowd, plus G5 = a 6 s 60 fps flight superWide \u2192 whip \u2192 volzeCU \u2192 lift \u2192 highDrone. Crowd mode 'crowd' (owner: background crowds shoulder to shoulder, gap 0.3, no intersection). size \u2192 DOF, focusAt 'hero', rim = sky rim light on the hero's head. S1b pos/look stills are kept in git history (review/golden/S1b-phone-390.png). S2b (owner 2026-12-03, STUDY_VOLZE V10): characters are solid-colour smooth plastic with zero surface texture (hero.fabric / hero.vinyl / crowd.fabrics are opt-in flags, absent here); crowd colours = classic Roblox colours (sat .35-.70); G2 re-solved at the palette's face aim. S2c: crowd palette = Volze calm (CALM bags: ~89 % neutrals, <= 15 % red / yellow / green accents, none within 20 studs of the hero).",
  "hero": {
   "preset": "HERO",
   "at": [
@@ -318,7 +318,7 @@
    "size": "ews",
    "focusAt": "hero",
    "minCrowd": 350,
-   "note": "crowd sea: the hero full figure in the bottom third, the crowd rows facing the Hall, Hall + sky stacked above (sky ≤ 30 %)"
+   "note": "crowd sea: the hero full figure in the bottom third, the crowd rows facing the Hall, Hall + sky stacked above (sky \u2264 30 %)"
   },
   {
    "id": "G2_volzeCU",
@@ -334,7 +334,7 @@
     "color": "#e4eeff",
     "intensity": 7.0
    },
-   "note": "Volze CU: face 30–40 % of the height, eyes on the third, centred, 3/4 turn, crowd + Hall soft behind",
+   "note": "Volze CU: face 30\u201340 % of the height, eyes on the third, centred, 3/4 turn, crowd + Hall soft behind",
    "key": {
     "from": [
      2.5,
@@ -351,7 +351,7 @@
    "anchor": "fountain",
    "size": "ws",
    "focusAt": "hero",
-   "note": "high drone 62° down: the fountain in the upper third, the crowd in rows facing the Hall around it, the hero readable at the crowd's back"
+   "note": "high drone 62\u00b0 down: the fountain in the upper third, the crowd in rows facing the Hall around it, the hero readable at the crowd's back"
   }
  ],
  "agxLook": {
@@ -440,6 +440,40 @@
     ],
     "drift": "slide",
     "k": 0.16
+   }
+  ]
+ },
+ "roblox": {
+  "note": "R1 ROBLOX (owner D8/D9): curated Roblox hair on every crowd member with hair (data/roblox.json `use`, picked by seed; the hero keeps ours, D7) + 3 Roblox props at real height around the hero (the crowd clears them).",
+  "hair": true,
+  "hairSeed": 5,
+  "props": [
+   {
+    "id": 14212653287,
+    "at": [
+     -7.5,
+     18.5
+    ],
+    "yaw": 20,
+    "clear": 1.6
+   },
+   {
+    "id": 14874085291,
+    "at": [
+     5.2,
+     19.6
+    ],
+    "yaw": -150,
+    "clear": 2.8
+   },
+   {
+    "id": 9523877223,
+    "at": [
+     -4.6,
+     21.4
+    ],
+    "yaw": 0,
+    "clear": 1.9
    }
   ]
  }

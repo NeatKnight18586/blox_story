@@ -1,0 +1,591 @@
+{
+ "_doc": "R1 ROBLOX ASSET LAYER manifest (owner D5-D10, docs/STUDY_VOLZE.md \u00a710). IDS AND NAMES ONLY: the files live in the farm cache + gitignored assets/roblox/ (D6). hair = crowd + side characters only (D7/D8); props at real-world height in studs (D9); animations listed, R2 plays them. scripts/v2/roblox-fetch.js downloads; engine/roblox.js loads.",
+ "tse": {
+  "repo": "https://github.com/CocajolaOffical/town-story-engine",
+  "commit": "709befbdfc002d8065014fffa1e86fe174f5b930"
+ },
+ "verify": {
+  "hair": 376548738,
+  "prop": 14874085291,
+  "animation": 180435571
+ },
+ "hair": [
+  {
+   "id": 119537025570923,
+   "source": "tse",
+   "use": true,
+   "name": "curly brown",
+   "tone": "#543d30"
+  },
+  {
+   "id": 14770789212,
+   "source": "tse",
+   "use": true,
+   "name": "Two-Tone Clipped Messy Hair Bun",
+   "tone": "#6d564a"
+  },
+  {
+   "id": 106533599599015,
+   "source": "tse",
+   "use": true,
+   "name": "black bob",
+   "tone": "#0e0e0e"
+  },
+  {
+   "id": 11111488248,
+   "source": "tse",
+   "use": true,
+   "name": "black spiky",
+   "tone": "#141414"
+  },
+  {
+   "id": 15280099803,
+   "source": "tse",
+   "use": true,
+   "name": "buzz cut",
+   "tone": "#422d20"
+  },
+  {
+   "id": 10154313766,
+   "source": "tse",
+   "use": true,
+   "name": "long brown",
+   "tone": "#52382f"
+  },
+  {
+   "id": 6794704014,
+   "source": "tse",
+   "use": true,
+   "name": "black side part",
+   "tone": "#191919"
+  },
+  {
+   "id": 74692916709346,
+   "source": "tse",
+   "use": true,
+   "name": "red layered bob",
+   "tone": "#721218"
+  },
+  {
+   "id": 63690008,
+   "source": "tse",
+   "use": true,
+   "name": "Pal Hair",
+   "tone": "#673503",
+   "creator": "Roblox"
+  },
+  {
+   "id": 15069727041,
+   "source": "tse",
+   "use": true,
+   "name": "black curly afro",
+   "tone": "#1a1a1a"
+  },
+  {
+   "id": 139952763739095,
+   "source": "tse",
+   "use": true,
+   "name": "black messy",
+   "tone": "#0e0e0e"
+  },
+  {
+   "id": 5645317235,
+   "source": "tse",
+   "use": true,
+   "name": "Sam Hair",
+   "tone": "#c69967"
+  },
+  {
+   "id": 112754742554681,
+   "source": "tse",
+   "use": true,
+   "name": "black floral bun",
+   "tone": "#0e0e0e"
+  },
+  {
+   "id": 78195816190825,
+   "source": "tse",
+   "use": true,
+   "name": "black wavy",
+   "tone": "#141517"
+  },
+  {
+   "id": 10376960504,
+   "source": "tse",
+   "use": true,
+   "name": "Messy Hair",
+   "tone": "#4f3320"
+  },
+  {
+   "id": 376548738,
+   "name": "Brown Charmer Hair",
+   "creator": "Roblox",
+   "source": "catalog",
+   "use": true,
+   "tone": "#442010"
+  },
+  {
+   "id": 62724852,
+   "name": "Kate Hair",
+   "creator": "Roblox",
+   "source": "catalog",
+   "use": true,
+   "tone": "#8d1f0a"
+  },
+  {
+   "id": 2956239660,
+   "name": "Belle Of Belfast Long Red Hair",
+   "creator": "Roblox",
+   "source": "catalog",
+   "use": true,
+   "tone": "#6f1b02"
+  },
+  {
+   "id": 16630147,
+   "name": "Beautiful Hair for Beautiful People",
+   "creator": "Roblox",
+   "source": "catalog",
+   "use": true,
+   "tone": "#12120a"
+  },
+  {
+   "id": 376526888,
+   "name": "Straight Blonde Hair",
+   "creator": "Roblox",
+   "source": "catalog",
+   "use": true,
+   "tone": "#c3a143"
+  },
+  {
+   "id": 106851539565182,
+   "source": "tse",
+   "use": false,
+   "tone": "#000000"
+  },
+  {
+   "id": 90827338006970,
+   "source": "tse",
+   "use": false,
+   "tone": "#1da9af"
+  },
+  {
+   "id": 86095903432829,
+   "source": "tse",
+   "use": false,
+   "tone": "#858585"
+  },
+  {
+   "id": 5919566275,
+   "source": "tse",
+   "use": false,
+   "tone": "#4d6f3e"
+  },
+  {
+   "id": 16768366082,
+   "source": "tse",
+   "use": false,
+   "name": "red braids",
+   "tone": "#6a1a14"
+  },
+  {
+   "id": 74671705389941,
+   "source": "tse",
+   "use": false,
+   "tone": "#533221"
+  },
+  {
+   "id": 17844708555,
+   "source": "tse",
+   "use": false,
+   "tone": "#a19590"
+  },
+  {
+   "id": 14603381296,
+   "source": "tse",
+   "use": false,
+   "name": "blond spiky",
+   "tone": "#cfae93"
+  },
+  {
+   "id": 76933646020995,
+   "source": "tse",
+   "use": false,
+   "tone": "#eec2a6"
+  },
+  {
+   "id": 114139072462798,
+   "source": "tse",
+   "use": false,
+   "tone": "#6f706e"
+  },
+  {
+   "id": 1080951,
+   "source": "tse",
+   "use": false
+  },
+  {
+   "id": 89711929575333,
+   "source": "tse",
+   "use": false,
+   "tone": "#706f14"
+  },
+  {
+   "id": 101712749746998,
+   "source": "tse",
+   "use": false,
+   "tone": "#7e7e7e"
+  },
+  {
+   "id": 91787485086383,
+   "source": "tse",
+   "use": false,
+   "tone": "#efefef"
+  },
+  {
+   "id": 84479358119746,
+   "source": "tse",
+   "use": false,
+   "tone": "#4f4f50"
+  },
+  {
+   "id": 95848089772705,
+   "source": "tse",
+   "use": false,
+   "tone": "#c40b0d"
+  },
+  {
+   "id": 18612807700,
+   "source": "tse",
+   "use": false,
+   "tone": "#301c15"
+  },
+  {
+   "id": 1081366,
+   "source": "tse",
+   "use": false,
+   "tone": "#9e8aa4"
+  },
+  {
+   "id": 96968594526885,
+   "source": "tse",
+   "use": false,
+   "tone": "#d6d6d6"
+  },
+  {
+   "id": 71242032892085,
+   "source": "tse",
+   "use": false,
+   "tone": "#1bacca"
+  },
+  {
+   "id": 97923423950017,
+   "source": "tse",
+   "use": false
+  },
+  {
+   "id": 13395037201,
+   "source": "tse",
+   "use": false,
+   "tone": "#313232"
+  },
+  {
+   "id": 120285082486114,
+   "source": "tse",
+   "use": false,
+   "tone": "#f5d9c8"
+  },
+  {
+   "id": 129917196677493,
+   "source": "tse",
+   "use": false,
+   "tone": "#090909"
+  },
+  {
+   "id": 115390884320053,
+   "source": "tse",
+   "use": false,
+   "tone": "#d93e3e"
+  },
+  {
+   "id": 9343077757,
+   "source": "tse",
+   "use": false,
+   "tone": "#eeeded"
+  },
+  {
+   "id": 6413944746,
+   "source": "tse",
+   "use": false,
+   "tone": "#cc787b"
+  },
+  {
+   "id": 12596049503,
+   "source": "tse",
+   "use": false,
+   "tone": "#3c2011"
+  },
+  {
+   "id": 14921100234,
+   "source": "tse",
+   "use": false,
+   "tone": "#717171"
+  },
+  {
+   "id": 82104552249669,
+   "source": "tse",
+   "use": false,
+   "tone": "#232323"
+  },
+  {
+   "id": 10934249985,
+   "source": "tse",
+   "use": false,
+   "tone": "#e7bd2c"
+  },
+  {
+   "id": 82563746282309,
+   "source": "tse",
+   "use": false,
+   "name": "pink hair buns",
+   "tone": "#e59dac"
+  },
+  {
+   "id": 451220849,
+   "name": "Lavender Updo",
+   "creator": "Roblox",
+   "source": "catalog",
+   "use": false,
+   "tone": "#e691e0"
+  },
+  {
+   "id": 451221329,
+   "name": "True Blue Hair",
+   "creator": "Roblox",
+   "source": "catalog",
+   "use": false,
+   "tone": "#192565"
+  }
+ ],
+ "props": [
+  {
+   "id": 14874085291,
+   "name": "Park Bench",
+   "creator": "Tammy5632",
+   "height": 3.0,
+   "source": "store",
+   "use": true
+  },
+  {
+   "id": 393609716,
+   "name": "Picnic Bench",
+   "creator": "AeliteOfficial",
+   "height": 2.8,
+   "source": "tse",
+   "use": true
+  },
+  {
+   "id": 14212653287,
+   "name": "Street Lamp",
+   "creator": "9bsts",
+   "height": 12.0,
+   "source": "store",
+   "use": true
+  },
+  {
+   "id": 9523877223,
+   "name": "Park Trash Can",
+   "creator": "Disruptive Industries",
+   "height": 3.4,
+   "source": "tse",
+   "use": true
+  },
+  {
+   "id": 7492027100,
+   "name": "Metal Trash Can",
+   "creator": "TacoMcRocco",
+   "height": 3.4,
+   "source": "store",
+   "use": true
+  },
+  {
+   "id": 14003564911,
+   "name": "Old Wooden Table",
+   "creator": "zzz_1551",
+   "height": 2.7,
+   "source": "store",
+   "use": true
+  },
+  {
+   "id": 4141528973,
+   "name": "Wooden Chair",
+   "creator": "bearduckmonkey",
+   "height": 3.6,
+   "source": "store",
+   "use": true
+  },
+  {
+   "id": 10297434383,
+   "name": "Mailbox",
+   "creator": "SplatooonGO",
+   "height": 4.2,
+   "source": "store",
+   "use": true
+  },
+  {
+   "id": 115166383514065,
+   "name": "Picket Fence",
+   "creator": "charlotttEridge801",
+   "height": 3.2,
+   "source": "tse",
+   "use": true
+  },
+  {
+   "id": 16528184461,
+   "name": "Wooden Fence",
+   "creator": "2races",
+   "height": 6.0,
+   "source": "store",
+   "use": true
+  },
+  {
+   "id": 8419520099,
+   "name": "Wooden Crate",
+   "creator": "TicTacimabigmac",
+   "height": 2.6,
+   "source": "store",
+   "use": true
+  },
+  {
+   "id": 13018691172,
+   "name": "Barrels and Crates",
+   "creator": "Ashbashthesmash",
+   "height": 5.0,
+   "source": "store",
+   "use": true
+  },
+  {
+   "id": 8704290264,
+   "name": "Potted Plant",
+   "creator": "d_ytme",
+   "height": 4.5,
+   "source": "store",
+   "use": true
+  },
+  {
+   "id": 13549877423,
+   "name": "Potted Tree",
+   "creator": "Chuba7",
+   "height": 7.0,
+   "source": "store",
+   "use": true
+  },
+  {
+   "id": 11935183890,
+   "name": "Wooden Sign Post (blank)",
+   "creator": "ImAvafe",
+   "height": 6.0,
+   "source": "store",
+   "use": true
+  },
+  {
+   "id": 470991413,
+   "name": "Fire Hydrant",
+   "creator": "Beyond The Block Development",
+   "height": 2.6,
+   "source": "store",
+   "use": true
+  },
+  {
+   "id": 2210667961,
+   "name": "Planter with Flowers",
+   "creator": "FizzyKitty28",
+   "height": 3.0,
+   "source": "store",
+   "use": true
+  }
+ ],
+ "animations": {
+  "r6json": "anims/r6.json",
+  "ids": [
+   {
+    "id": 180435571,
+    "name": "idle (Animate)",
+    "source": "catalog"
+   },
+   {
+    "id": 180426354,
+    "name": "walk (Animate)",
+    "source": "catalog"
+   },
+   {
+    "id": 128777973,
+    "name": "wave (Animate)",
+    "source": "catalog"
+   },
+   {
+    "id": 125750702,
+    "name": "jump (Animate)",
+    "creator": "Roblox",
+    "source": "catalog"
+   },
+   {
+    "id": 180436148,
+    "name": "fall (Animate)",
+    "creator": "Roblox",
+    "source": "catalog"
+   },
+   {
+    "id": 180436334,
+    "name": "climb (Animate)",
+    "creator": "Roblox",
+    "source": "catalog"
+   },
+   {
+    "id": 178130996,
+    "name": "sit (Animate)",
+    "creator": "Roblox",
+    "source": "catalog"
+   },
+   {
+    "id": 182393478,
+    "name": "toolnone (Animate)",
+    "creator": "Roblox",
+    "source": "catalog"
+   },
+   {
+    "id": 129423030,
+    "name": "cheer (Animate)",
+    "creator": "Roblox",
+    "source": "catalog"
+   },
+   {
+    "id": 182435998,
+    "name": "dance (Animate)",
+    "creator": "Roblox",
+    "source": "catalog"
+   },
+   {
+    "id": 129423131,
+    "name": "laugh (Animate)",
+    "creator": "Roblox",
+    "source": "catalog"
+   },
+   {
+    "id": 128853357,
+    "name": "point (Animate)",
+    "creator": "Roblox",
+    "source": "catalog"
+   }
+  ],
+  "note": "R6 clips: the Town Story Engine set (anims/r6.json, 33 clips) + Roblox's classic R6 Animate KeyframeSequences by id (key route). Listed by engine/roblox.js robloxClipList; R2 plays them."
+ },
+ "discover": {
+  "hairSearch": [
+   "https://catalog.roblox.com/v2/search/items/details?Category=11&Subcategory=20&CreatorName=Roblox&SortType=1&Limit=30",
+   "https://catalog.roblox.com/v2/search/items/details?Category=11&Subcategory=20&SortType=1&Limit=30",
+   "https://catalog.roblox.com/v1/search/items?category=11&subcategory=20&creatorName=Roblox&sortType=1&limit=30",
+   "https://catalog.roblox.com/v1/search/items/details?Category=11&Subcategory=20&CreatorName=Roblox&SortType=1&Limit=30"
+  ],
+  "propKeywords": []
+ }
+}

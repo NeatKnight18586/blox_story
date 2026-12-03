@@ -200,7 +200,9 @@ function faceTexture(T, only = null) {   // classic smile, the look5 face (black
 // crowd brows: the member's hair colour, a little darker (hairless: a dark skin tone)
 export const browColour = m => { const c = new (class { constructor(h) { const n = parseInt(h.replace('#', ''), 16); this.r = (n >> 16 & 255); this.g = (n >> 8 & 255); this.b = (n & 255); } })(m.hairStyle ? m.hairColor : '#4a3a30'); return '#' + [c.r, c.g, c.b].map(v => Math.round(v * .78).toString(16).padStart(2, '0')).join(''); };
 // members from crowdRows → Group of InstancedMeshes: lathe heads, curved faces, hair per style, torso/arms/legs per fabric, skin arms.
-export async function buildCrowd5(T, members, {bevel = LOOK5.bevel, hairTier = 'mid', fabrics = false, brows = false, paint = false} = {}) {
+// R1 (opt-in `robloxHair`: [{id, geo, mat}] from engine/roblox.js robloxHair, owner D8): each member with hair wears a real Roblox hair
+// accessory picked by seed (roblox.js hairPick, own hash: layouts unchanged), welded at the classic head frame; hairless members stay bald.
+export async function buildCrowd5(T, members, {bevel = LOOK5.bevel, hairTier = 'mid', fabrics = false, brows = false, paint = false, robloxHair = null, hairSeed = 5} = {}) {
   const {RoundedBoxGeometry} = await import('three/addons/geometries/RoundedBoxGeometry.js'), {headGeometry, HEAD} = await import('../avatar-style/body.js'), {hair4Geometry} = await import('../avatar-style/hair4.js');
   const group = new T.Group(); group.name = 'crowd5b'; const M = new T.Matrix4(), M2 = new T.Matrix4(), C = new T.Color(), C2 = new T.Color(), n = members.length;
   const plasticM = () => new T.MeshPhysicalMaterial({roughness: LOOK5.plastic.roughness, metalness: 0, envMapIntensity: LOOK5.plastic.envMapIntensity, specularIntensity: LOOK5.plastic.specularIntensity, clearcoat: 0}), cloth = (k, rep) => fabrics ? fabricMaterial(T, k, rep) : plasticM();
@@ -223,18 +225,21 @@ export async function buildCrowd5(T, members, {bevel = LOOK5.bevel, hairTier = '
   const legs = Object.fromEntries(kinds(pk).map(k => [k, mk('legs:' + k, box(R6P.limb), cloth(k, 1.5), 2 * members.filter(m => pk(m) === k).length)]));
   const skinArms = mk('arms:skin', box(R6P.limb), plasticM(), 2 * members.filter(m => !m.sleeve).length);
   const hairMat = plasticM();   // S2b: one solid colour per head (the instance colour), no strand shading
-  const hair = Object.fromEntries(kinds(m => m.hairStyle).filter(Boolean).map(k => { const g = hair4Geometry(k, '#a8a8a8', hairTier).clone(); g.deleteAttribute('color'); return [k, mk('hair:' + k, g, hairMat, members.filter(m => m.hairStyle === k).length)]; }));
+  const rbx = robloxHair?.length ? (await import('./roblox.js')).hairPick : null, rbxOf = new Map();
+  if (rbx) members.forEach((m, i) => { if (m.hairStyle) rbxOf.set(m, rbx(robloxHair, i, hairSeed)); });
+  const rbxInst = Object.fromEntries((robloxHair ?? []).map(h => [h.id, mk('roblox-hair:' + h.id, h.geo, h.mat, [...rbxOf.values()].filter(x => x === h).length)]));
+  const hair = rbx ? {} : Object.fromEntries(kinds(m => m.hairStyle).filter(Boolean).map(k => { const g = hair4Geometry(k, '#a8a8a8', hairTier).clone(); g.deleteAttribute('color'); return [k, mk('hair:' + k, g, hairMat, members.filter(m => m.hairStyle === k).length)]; }));
   members.forEach(m => {
     const P = memberParts({...m, hair: null}), s = m.scale;
     // head: rotation from the head box matrix, uniform member scale, centre .58 above the torso top (classic head pivot)
     M.fromArray(P.head); const e = M.elements; for (let c = 0; c < 3; c++) { const L = Math.hypot(e[c * 4], e[c * 4 + 1], e[c * 4 + 2]); for (let r = 0; r < 3; r++) e[c * 4 + r] *= s / L; }
-    e[13] = (4 + HEAD.centre) * s; add(heads, M, m.skin); add(faces, M, '#ffffff'); if (browInst) add(browInst, M, browColour(m)); if (m.hairStyle) add(hair[m.hairStyle], M, m.hairColor);
+    e[13] = (4 + HEAD.centre) * s; add(heads, M, m.skin); add(faces, M, '#ffffff'); if (browInst) add(browInst, M, browColour(rbxOf.get(m)?.tone ? {...m, hairColor: rbxOf.get(m).tone} : m)); if (rbxOf.has(m)) add(rbxInst[rbxOf.get(m).id], M, '#ffffff'); else if (m.hairStyle) add(hair[m.hairStyle], M, m.hairColor);
     M2.fromArray(P.torso); add(torso[tk(m)], M2, m.paint?.tone === 'light' ? C2.set(m.shirt).multiplyScalar(toneGain('light')) : m.shirt);
     for (const k of ['armL', 'armR']) { M2.fromArray(P[k]); if (m.sleeve) add(sleeves[sk(m)], M2, m.shirt); else add(skinArms, M2, m.skin); }
     for (const k of ['legL', 'legR']) { M2.fromArray(P[k]); add(legs[pk(m)], M2, m.pants); }
   });
   group.traverse(im => { if (!im.isInstancedMesh) return; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.computeBoundingSphere(); im.frustumCulled = false; });
-  group.userData = {members: n, draws: group.children.length, hairStyles: Object.keys(hair).length, shirtFabrics: Object.keys(torso).length, pantFabrics: Object.keys(legs).length,
+  group.userData = {members: n, draws: group.children.length, hairStyles: Object.keys(hair).length, robloxHairs: rbx ? new Set([...rbxOf.values()].map(h => h.id)).size : 0, shirtFabrics: Object.keys(torso).length, pantFabrics: Object.keys(legs).length,
     outfits: new Set(members.map(m => m.shirtFab + '/' + m.pantFab + '/' + m.shirt + '/' + m.pants)).size, paint: paint ? {details: members.filter(m => m.paint).length, variants: kinds(tk).length} : null};
   return group;
 }

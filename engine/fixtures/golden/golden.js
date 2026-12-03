@@ -20,6 +20,7 @@ import * as B from '../../beast.js';
 import {solvePalette, paletteMeasure, paletteJudge, whipPose, PALETTE} from '../../camtpl.js';
 import {aimAt, lensFov} from '../../cine.js';
 import {screenSpeed, blurOn, blurCount, FLIGHT} from '../../flight.js';
+import {robloxMapAllowed} from '../../roblox.js';
 
 const q = new URLSearchParams(location.search), here = new URL('./', import.meta.url), base = new URL('../../../', import.meta.url);
 const json = async u => (await fetch(u)).json();
@@ -57,8 +58,18 @@ const headBox = (() => { let hb = null; hero.root.traverse(o => { if (o.isMesh &
 // instanced posed crowd (muted), scaled to the hero's height
 // S1b (S.crowd.kit 'rows'): engine/crowd5.js formation facing the Hall, hair4 meshes, fabric outfits; else the S1 look5 crowd
 const kH = heroH / R6P.H, rows = S.crowd.kit === 'rows';
-const members = rows ? crowdRows({...S.crowd, paint: !!S.crowd.paint, scale: (S.crowd.scale ?? [.86, 1]).map(v => v * kH)}) : crowdLayout({...S.crowd}).map(m => ({...m, scale: +(m.scale * kH).toFixed(4)}));
-const crowd = rows ? await buildCrowd5(T, members, {fabrics: !!S.crowd.fabrics, brows: true, paint: !!S.crowd.paint}) : await buildCrowd(T, members); scene.add(crowd);
+// R1 ROBLOX (opt-in shots.json `roblox`, owner D8 / D9): curated Roblox hair on the crowd (never the hero, D7) + Roblox props at real height;
+// the crowd clears each prop (an avoid circle), items load from the gitignored cache assets/roblox/ (engine/roblox.js)
+const RB = S.roblox ? await import('../../roblox.js') : null, RBM = RB ? await RB.loadManifest(base) : null, rbProps = S.roblox?.props ?? [];
+const crowdAvoid = [...(S.crowd.avoid ?? []), ...rbProps.map(p => ({at: [p.at[0], p.at[1]], r: p.clear ?? 2.2}))];
+const members = rows ? crowdRows({...S.crowd, avoid: crowdAvoid, paint: !!S.crowd.paint, scale: (S.crowd.scale ?? [.86, 1]).map(v => v * kH)}) : crowdLayout({...S.crowd}).map(m => ({...m, scale: +(m.scale * kH).toFixed(4)}));
+const rbHair = [], rbStats = {hairs: 0, props: [], missing: []};
+if (RB && S.roblox.hair) for (const h of RBM.hair.filter(h => h.use)) { const it = await RB.loadItem(base, h.id); if (it?.ok && it.mesh) rbHair.push({...RB.robloxHair(T, base, it), tone: h.tone ?? null}); else rbStats.missing.push(h.id); }
+const crowd = rows ? await buildCrowd5(T, members, {fabrics: !!S.crowd.fabrics, brows: true, paint: !!S.crowd.paint, robloxHair: rbHair, hairSeed: S.roblox?.hairSeed ?? 5}) : await buildCrowd(T, members); scene.add(crowd);
+const rbGroup = new T.Group(); rbGroup.name = 'roblox-props'; scene.add(rbGroup);
+for (const p of rbProps) { const row = RBM.props.find(q => q.id === p.id) ?? {}, it = await RB.loadItem(base, p.id); if (!it?.ok) { rbStats.missing.push(p.id); continue; }
+  const g = RB.robloxProp(T, base, it, {height: p.height ?? row.height}); g.position.set(p.at[0], p.y ?? 0, p.at[1]); g.rotation.y = (p.yaw ?? 0) * Math.PI / 180; rbGroup.add(g); rbStats.props.push({id: p.id, name: row.name ?? it.name, size: g.userData.size.map(v => +v.toFixed(2))}); }
+rbStats.hairs = crowd.userData?.robloxHairs ?? 0;
 
 // spectacle bust (V7): the DEER kit's head, hyperreal
 // (S1b: G4 dropped by the owner — the bust is built only when shots.json still has a spectacle)
@@ -193,7 +204,9 @@ const actorMeshes = () => { const out = []; for (const r of actorRoots) r.traver
 function surfaceAudit() {
   const bad = [], seen = new Set(), paints = [], R = LOOK5.plastic.roughnessRange; let n = 0, meshes = 0;
   for (const o of actorMeshes()) { if (isDecal(o)) continue; meshes++;
-    for (const m of [].concat(o.material)) { if (!m || seen.has(m)) continue; seen.add(m); n++; const f = [], maps = MAP_SLOTS.filter(k => m[k] && !(k === 'map' && m.map.userData?.paint));
+    for (const m of [].concat(o.material)) { if (!m || seen.has(m)) continue; seen.add(m); n++; const f = [], hero = heroMeshes.has(o), maps = MAP_SLOTS.filter(k => m[k] && !(k === 'map' && m.map.userData?.paint) && !robloxMapAllowed(m, k, {hero}));
+      // R1: a Roblox texture map is allowed on hair / accessory / prop meshes from the Roblox cache only (engine/roblox.js robloxMapAllowed); never on the hero (D7)
+      if (m.userData?.roblox && hero) f.push('roblox item on the hero (D7)');
       if (m.map?.userData?.paint) { const r = paintMapFails(m.map); paints.push({mesh: o.name || o.parent?.name || '?', colours: r.colours, noise: r.noise}); for (const x of r.fails) f.push('paint: ' + x); }   // H1d: a clothing PAINT map passes only on its own pixels (≤ 12 flat colours, no noise)
      
       if (maps.length) f.push('maps: ' + maps.join(', ')); if (m.vertexColors) f.push('vertexColors'); if (o.geometry?.attributes?.color) f.push('colour attribute');
@@ -224,7 +237,7 @@ function headSpan() { const c = headBox.getCenter(new T.Vector3()), f = face ? f
 function headFrac(i) { frame(i, 1080, 1920); camera.updateMatrixWorld(); return +headSpan().toFixed(3); }
 function triangles() { let t = 0; scene.traverse(o => { if (o.isMesh && o.visible) { const g = o.geometry, n = (g.index ? g.index.count : g.attributes.position.count) / 3; t += o.isInstancedMesh ? n * o.count : n; } }); return t; }
 renderer.compile(scene, camera);
-window.__golden = {loc: loc.name, shots: S.shots, stats: {...L.stats, hero: {...heroInfo, height: +heroH.toFixed(2), head: headBox.getSize(new T.Vector3()).toArray().map(v => +v.toFixed(2))}, crowd: members.length, crowdKit: crowd.userData, crowdMinGap: rows ? +minGap(members).toFixed(3) : null, bust: {eyes: bust.userData.eyes, box: bustBox.getSize(new T.Vector3()).toArray().map(v => +v.toFixed(1))}},
+window.__golden = {loc: loc.name, shots: S.shots, stats: {...L.stats, roblox: RB ? rbStats : null, hero: {...heroInfo, height: +heroH.toFixed(2), head: headBox.getSize(new T.Vector3()).toArray().map(v => +v.toFixed(2))}, crowd: members.length, crowdKit: crowd.userData, crowdMinGap: rows ? +minGap(members).toFixed(3) : null, bust: {eyes: bust.userData.eyes, box: bustBox.getSize(new T.Vector3()).toArray().map(v => +v.toFixed(1))}},
   render, frame, headFrac, triangles, png: (i, w, h) => { render(i, w, h); return renderer.domElement.toDataURL('image/png'); },
   surface: surfaceAudit,
   palette, members: () => members.map(m => ({x: m.x, z: m.z, yaw: m.yaw, scale: m.scale, pose: m.pose})),

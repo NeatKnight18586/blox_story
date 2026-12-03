@@ -64,3 +64,16 @@ The farm run of `.github/workflows/assets.yml` resolves each slot (first candida
 | city_palm | glTF model 1k | island_tree_02, island_tree_03 / "palm" | harbour + beach palms |
 | city_bush | glTF model 1k | shrub_sorrel_01, shrub_01, shrub_02 / "shrub" | 1B+ dressing |
 | city_rock | glTF model 1k | boulder_01, rock_moss_set_01, namaqualand_boulder_02 / "boulder" | 1B+ dressing |
+
+## Roblox items (R1, owner D5–D10)
+Real Roblox catalog hair and Creator Store props/animations, listed by id, name and creator in `data/roblox.json`. The files are downloaded
+on the farm (Open Cloud key route or the Town Story Engine fallback) into an actions/cache entry and the gitignored `assets/roblox/`; they
+are never committed (D6). Items are used under the Roblox Terms of Use; no item with a brand logo or text mark is curated (D5); the Roblox
+logo / wordmark never appears.
+
+## Code credits (R1)
+- **BlockRig** by dimasma0305, MIT (https://github.com/dimasma0305/blockrig, commit c44baf2): the Roblox file readers (.mesh, .rbxm/.rbxmx,
+  CSG unions, BrickColor) vendored in `third_party/blockrig/` with its LICENSE.
+- **Town Story Engine** by its contributors, MIT (https://github.com/CocajolaOffical/town-story-engine, commit 709befb): the Open Cloud key
+  route (rbx/fetch.py, ported to scripts/v2/roblox-fetch.js) and its bundled Roblox files used as a build-time fallback (never committed);
+  LICENSE in `third_party/town-story-engine/`.
