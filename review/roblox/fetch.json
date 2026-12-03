@@ -93,598 +93,77 @@
   }
  },
  "discover": {
-  "hair": [],
-  "prop": [
+  "hair": [
    {
-    "id": 741384218,
-    "keyword": "park bench",
-    "name": "The Generic Park Bench with Seats",
-    "creator": "FoxyTheSaphradite",
-    "verified": false,
-    "type": 10,
-    "desc": "This is not my bench I just added seats."
-   },
-   {
-    "id": 393609716,
-    "keyword": "park bench",
-    "name": "Park Bench",
-    "creator": "AeliteOfficial",
-    "verified": false,
-    "type": 10,
-    "desc": "Casual park bench for your game."
-   },
-   {
-    "id": 77762841375058,
-    "keyword": "park bench",
-    "name": "Park Bench",
-    "creator": "4XN",
-    "verified": false,
-    "type": 10,
-    "desc": "Park Bench"
-   },
-   {
-    "id": 14874085291,
-    "keyword": "park bench",
-    "name": "Park Bench (with seats)",
-    "creator": "Tammy5632",
-    "verified": false,
-    "type": 10,
-    "desc": "a normal park benche with seats"
-   },
-   {
-    "id": 15472204631,
-    "keyword": "street lamp",
-    "name": "Street Lamp Light",
-    "creator": "BryanROBLOXgamer10",
-    "verified": false,
-    "type": 10,
-    "desc": "A Street lamp for using in your games, enjoy! <3"
-   },
-   {
-    "id": 14212653287,
-    "keyword": "street lamp",
-    "name": "Street Lamp",
-    "creator": "9bsts",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 11146095708,
-    "keyword": "street lamp",
-    "name": "Street Lamp",
-    "creator": "BryanROBLOXgamer10",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 120540236673911,
-    "keyword": "street lamp",
-    "name": "Street and Park Lamps Pack",
-    "creator": "Hyper_verse",
-    "verified": false,
-    "type": 10,
-    "desc": "Street and Park Lamps Pack"
-   },
-   {
-    "id": 7492027100,
-    "keyword": "trash can",
-    "name": "Trash can",
-    "creator": "TacoMcRocco",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 17561363845,
-    "keyword": "trash can",
-    "name": "Trash Can!",
-    "creator": "TheBRYCER103",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 11508587471,
-    "keyword": "trash can",
-    "name": "Trash Can",
-    "creator": "RTopix",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 10902303038,
-    "keyword": "trash can",
-    "name": "Trash can (Removed Virus)",
-    "creator": "Superyeti2802",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 192553836,
-    "keyword": "wooden table",
-    "name": "Wooden Table",
-    "creator": "relaaxation",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 14003564911,
-    "keyword": "wooden table",
-    "name": "Old Wooden Table",
-    "creator": "zzz_1551",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 9854108197,
-    "keyword": "wooden table",
-    "name": "Realistic Wooden Table",
-    "creator": "OKION12345",
-    "verified": false,
-    "type": 10,
-    "desc": "A Realistic Wooden Table"
-   },
-   {
-    "id": 1458975532,
-    "keyword": "wooden table",
-    "name": "Wooden Table and Chair set",
-    "creator": "FunkyGreenJean",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 5158346011,
-    "keyword": "wooden chair",
-    "name": "Wooden Chair",
-    "creator": "CougarDaBoss",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 4141528973,
-    "keyword": "wooden chair",
-    "name": "Wooden Chair (Mesh)",
-    "creator": "bearduckmonkey",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 16041491017,
-    "keyword": "wooden chair",
-    "name": "Old Wooden Chair",
-    "creator": "1likeflow3rs",
-    "verified": false,
-    "type": 10,
-    "desc": "This is a old Wooden Chair that I made."
-   },
-   {
-    "id": 81846432663858,
-    "keyword": "wooden chair",
-    "name": "Realistic Wooden Chair Seatable",
-    "creator": "UncIeTripleTSahur",
-    "verified": false,
-    "type": 10,
-    "desc": "BIG UPDATE AT 20 VOTES!\n\nTags: Realistic Wooden Chair Seatable, Wooden Chair, Re"
-   },
-   {
-    "id": 10297434383,
-    "keyword": "mailbox",
-    "name": "Mailbox",
-    "creator": "SplatooonGO",
-    "verified": false,
-    "type": 10,
-    "desc": "Mailbox"
-   },
-   {
-    "id": 4893515655,
-    "keyword": "mailbox",
-    "name": "Classic Mailbox",
-    "creator": "emil411s",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 16368315268,
-    "keyword": "mailbox",
-    "name": "Stud MailBox",
-    "creator": "Trustedd2k",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 5170465677,
-    "keyword": "mailbox",
-    "name": "Old Art Mailbox (Hello Neighbor)",
-    "creator": "KaiDatGuyyy",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 8092188374,
-    "keyword": "wooden fence",
-    "name": "Mesh Wooden Fence",
-    "creator": "logoffkid",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 16528184461,
-    "keyword": "wooden fence",
-    "name": "Wooden Fence",
-    "creator": "2races",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 9670876396,
-    "keyword": "wooden fence",
-    "name": "Wooden Fence",
-    "creator": "Depried",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 3630530894,
-    "keyword": "wooden fence",
-    "name": "Wooden Fence",
-    "creator": "Eikezan",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 66229919,
-    "keyword": "wooden crate",
-    "name": "Wooden Crate / Box",
-    "creator": "DJKK",
-    "verified": false,
-    "type": 10,
-    "desc": "Just a Wooden Box"
-   },
-   {
-    "id": 182451181,
-    "keyword": "wooden crate",
-    "name": "Wooden Crate",
-    "creator": "Quenty",
+    "id": 63690008,
+    "name": "Pal Hair",
+    "creator": "Roblox",
     "verified": true,
-    "type": 10,
-    "desc": "This guy is fully responsive to physics. He'll float, and twist, tumble and fall"
+    "type": 41,
+    "desc": "Yeah buddy!  Pal hair for the win."
    },
    {
-    "id": 137577456185908,
-    "keyword": "wooden crate",
-    "name": "Wooden Crates",
-    "creator": "moarterstudios",
-    "verified": false,
-    "type": 10,
-    "desc": "five wooden crates"
+    "id": 2956239660,
+    "name": "Belle Of Belfast Long Red Hair",
+    "creator": "Roblox",
+    "verified": true,
+    "type": 41,
+    "desc": "Rock your red locks!"
    },
    {
-    "id": 8419520099,
-    "keyword": "wooden crate",
-    "name": "realistic wooden crate",
-    "creator": "TicTacimabigmac",
-    "verified": false,
-    "type": 10,
-    "desc": ""
+    "id": 451221329,
+    "name": "True Blue Hair",
+    "creator": "Roblox",
+    "verified": true,
+    "type": 41,
+    "desc": "I like you best because you're true blue."
    },
    {
-    "id": 8704290264,
-    "keyword": "potted plant",
-    "name": "Potted Plant",
-    "creator": "d_ytme",
-    "verified": false,
-    "type": 10,
-    "desc": "Combination of two other free models into a nicer plant that blends in more."
+    "id": 1103003368,
+    "name": "Orange Beanie with Black Hair",
+    "creator": "Roblox",
+    "verified": true,
+    "type": 41,
+    "desc": "She doesn't need a reason to love the Halloween season."
    },
    {
-    "id": 10758068779,
-    "keyword": "potted plant",
-    "name": "Potted Plant",
-    "creator": "PuggleyCake",
-    "verified": false,
-    "type": 10,
-    "desc": ""
+    "id": 16630147,
+    "name": "Beautiful Hair for Beautiful People",
+    "creator": "Roblox",
+    "verified": true,
+    "type": 41,
+    "desc": "You are all beautiful to me."
    },
    {
-    "id": 13549877423,
-    "keyword": "potted plant",
-    "name": "Potted plant",
-    "creator": "Chuba7",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 13218937353,
-    "keyword": "potted plant",
-    "name": "Potted Plant",
-    "creator": "maadhouse",
-    "verified": false,
-    "type": 10,
-    "desc": "A fully-textured potted plant for any use. "
-   },
-   {
-    "id": 11935183890,
-    "keyword": "sign post",
-    "name": "Wooden Sign Post",
-    "creator": "ImAvafe",
-    "verified": false,
-    "type": 10,
-    "desc": "Asset made for Devcember 2022."
-   },
-   {
-    "id": 1386630147,
-    "keyword": "sign post",
-    "name": "Sign Post",
-    "creator": "PeerlesslyHinged",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 4756645545,
-    "keyword": "sign post",
-    "name": "Wooden sign post like always",
-    "creator": "ProGuesty123",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 91421400235201,
-    "keyword": "sign post",
-    "name": "FREE Blank Street Sign Post - Low Poly (AD Supply)",
-    "creator": "dean_beastmode",
-    "verified": false,
-    "type": 10,
-    "desc": "Free. Steel sign pole with two crossed blank street-name blades and a blank whit"
-   },
-   {
-    "id": 11090194940,
-    "keyword": "barrel",
-    "name": "barrel fire",
-    "creator": "Garcello_jackson8791",
-    "verified": false,
-    "type": 10,
-    "desc": "sitting with the homies at the campfire just chilling nothing bad is gonna happe"
-   },
-   {
-    "id": 72979078684159,
-    "keyword": "barrel",
-    "name": "Barrel, Crates, Lights [Silvergarden]",
-    "creator": "Earthdall",
-    "verified": false,
-    "type": 10,
-    "desc": "Barrel, Crates, Lights [Silvergarden] -- 50 Models\nCommon medieval town props fr"
-   },
-   {
-    "id": 3678395320,
-    "keyword": "barrel",
-    "name": "Wood Barrel",
-    "creator": "littleboy55555",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 13018691172,
-    "keyword": "barrel",
-    "name": "Barrels and Crates",
-    "creator": "Ashbashthesmash",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 470991413,
-    "keyword": "fire hydrant",
-    "name": "Fire Hydrant",
-    "creator": "Beyond The Block Development",
-    "verified": false,
-    "type": 10,
-    "desc": "Don't forget to join Beyond The Block development! Developed by ############ for"
-   },
-   {
-    "id": 8220444536,
-    "keyword": "fire hydrant",
-    "name": "fire hydrant",
-    "creator": "LoganPlayz907",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 10202368997,
-    "keyword": "fire hydrant",
-    "name": "Fire Hydrant",
-    "creator": "N00BLANCE",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 11686440158,
-    "keyword": "fire hydrant",
-    "name": "Fire Hydrant",
-    "creator": "4w4qz",
-    "verified": false,
-    "type": 10,
-    "desc": ""
-   },
-   {
-    "id": 83875161606266,
-    "keyword": "planter",
-    "name": "Planter Pot Set",
-    "creator": "Turtlepla",
-    "verified": false,
-    "type": 10,
-    "desc": "Modern Wood Planter Pot set, originally created as a bloxburg decor submission. "
-   },
-   {
-    "id": 129911623862094,
-    "keyword": "planter",
-    "name": "15 Fantasy Plant Pots & Planters Pack",
-    "creator": "Zelgraz",
-    "verified": false,
-    "type": 10,
-    "desc": "Bring your environments to life with our 15 Fantasy Plant Pots & Planters Pack! "
-   },
-   {
-    "id": 136283521658288,
-    "keyword": "planter",
-    "name": "Pots And Planter Boxes Made By Zelgraz",
-    "creator": "Zelgraz",
-    "verified": false,
-    "type": 10,
-    "desc": "Add detail to gardens, homes, shops, streets, courtyards, and village environmen"
-   },
-   {
-    "id": 2210667961,
-    "keyword": "planter",
-    "name": "Planter with Violet Bushes (with flowers)",
-    "creator": "FizzyKitty28",
-    "verified": false,
-    "type": 10,
-    "desc": "A beautiful planter with Violet Bushes, and flowers! Make sure to enjoy!! :)"
-   },
-   {
-    "id": 89443275950579,
-    "keyword": "bollard",
-    "name": "Automatic Bollard System",
-    "creator": "TjeerdoBoy112",
-    "verified": false,
-    "type": 10,
-    "desc": "Automatic Bollard System\n\n- Teams restricted or Public access\n- Custom model sup"
-   },
-   {
-    "id": 80601099354527,
-    "keyword": "bollard",
-    "name": "CONCRETE BOLLARD [BARRIER] - THEDARKNUT01",
-    "creator": "TheDarkNut01",
-    "verified": false,
-    "type": 10,
-    "desc": "[MODEL]\nA realistic concrete bollard designed to protect pedestrian areas and bl"
-   },
-   {
-    "id": 5173525917,
-    "keyword": "bollard",
-    "name": "Bollard",
-    "creator": "2664k",
-    "verified": false,
-    "type": 10,
-    "desc": "yes"
-   },
-   {
-    "id": 115942669533764,
-    "keyword": "bollard",
-    "name": "Bollard Pack V1",
-    "creator": "sirnolag",
-    "verified": false,
-    "type": 10,
-    "desc": "Low poly PBR Bollard pack - 11 total, city bollards and industrial bollards."
+    "id": 376526888,
+    "name": "Straight Blonde Hair",
+    "creator": "Roblox",
+    "verified": true,
+    "type": 41,
+    "desc": "Bright and ready for the day!"
    }
   ],
+  "prop": [],
   "tries": [
    {
-    "url": "https://catalog.roblox.com/v1/search/items?category=Accessories&subcategory=HairAccessories&creatorName=Roblox&sortType=1&limit=30",
+    "url": "https://catalog.roblox.com/v2/search/items/details?Category=11&Subcategory=20&CreatorName=Roblox&SortType=1&Limit=30",
+    "http": 200,
+    "n": 30
+   },
+   {
+    "url": "https://catalog.roblox.com/v2/search/items/details?Category=11&Subcategory=20&SortType=1&Limit=30",
+    "http": 200,
+    "n": 30
+   },
+   {
+    "url": "https://catalog.roblox.com/v1/search/items?category=11&subcategory=20&creatorName=Roblox&sortType=1&limit=30",
     "http": 400,
     "n": 0
    },
    {
-    "url": "https://catalog.roblox.com/v1/search/items?category=Accessories&subcategory=HairAccessories&creatorType=User&creatorTargetId=1&sortType=2&limit=30",
+    "url": "https://catalog.roblox.com/v1/search/items/details?Category=11&Subcategory=20&CreatorName=Roblox&SortType=1&Limit=30",
     "http": 400,
     "n": 0
-   },
-   {
-    "url": "https://catalog.roblox.com/v1/search/items?category=Accessories&subcategory=HairAccessories&sortType=1&limit=30",
-    "http": 400,
-    "n": 0
-   },
-   {
-    "kw": "park bench",
-    "http": 200,
-    "n": 6
-   },
-   {
-    "kw": "street lamp",
-    "http": 200,
-    "n": 6
-   },
-   {
-    "kw": "trash can",
-    "http": 200,
-    "n": 6
-   },
-   {
-    "kw": "wooden table",
-    "http": 200,
-    "n": 6
-   },
-   {
-    "kw": "wooden chair",
-    "http": 200,
-    "n": 6
-   },
-   {
-    "kw": "mailbox",
-    "http": 200,
-    "n": 6
-   },
-   {
-    "kw": "wooden fence",
-    "http": 200,
-    "n": 6
-   },
-   {
-    "kw": "wooden crate",
-    "http": 200,
-    "n": 6
-   },
-   {
-    "kw": "potted plant",
-    "http": 200,
-    "n": 6
-   },
-   {
-    "kw": "sign post",
-    "http": 200,
-    "n": 6
-   },
-   {
-    "kw": "barrel",
-    "http": 200,
-    "n": 6
-   },
-   {
-    "kw": "fire hydrant",
-    "http": 200,
-    "n": 6
-   },
-   {
-    "kw": "planter",
-    "http": 200,
-    "n": 6
-   },
-   {
-    "kw": "bollard",
-    "http": 200,
-    "n": 6
    }
   ]
  },
@@ -1266,6 +745,42 @@
    "candidate": false
   },
   {
+   "id": 451220849,
+   "kind": "hair",
+   "name": "LavanderHair",
+   "creator": "Roblox",
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": 1026,
+   "source": "catalog",
+   "candidate": false
+  },
+  {
+   "id": 451221329,
+   "kind": "hair",
+   "name": "CoolBoyHair",
+   "creator": "Roblox",
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": 694,
+   "source": "catalog",
+   "candidate": false
+  },
+  {
+   "id": 62724852,
+   "kind": "hair",
+   "name": "Kate Hair",
+   "creator": "Roblox",
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": 1026,
+   "source": "catalog",
+   "candidate": false
+  },
+  {
    "id": 14874085291,
    "kind": "prop",
    "name": "Park Bench",
@@ -1274,13 +789,13 @@
    "ok": true,
    "why": null,
    "tris": 5584,
-   "source": "tse",
+   "source": "store",
    "candidate": false
   },
   {
    "id": 393609716,
    "kind": "prop",
-   "name": "Picnic bench",
+   "name": "Picnic Bench",
    "creator": "AeliteOfficial",
    "unionBoxes": 0,
    "ok": true,
@@ -1290,15 +805,15 @@
    "candidate": false
   },
   {
-   "id": 15077974482,
+   "id": 14212653287,
    "kind": "prop",
-   "name": "StreetLamp_A",
-   "creator": "BaNaNpO10",
+   "name": "Street Lamp",
+   "creator": "9bsts",
    "unionBoxes": 0,
    "ok": true,
    "why": null,
-   "tris": 1860,
-   "source": "tse",
+   "tris": 378,
+   "source": "store",
    "candidate": false
   },
   {
@@ -1314,21 +829,57 @@
    "candidate": false
   },
   {
-   "id": 16368315268,
+   "id": 7492027100,
    "kind": "prop",
-   "name": "MailBox",
-   "creator": "Trustedd2k",
+   "name": "Metal Trash Can",
+   "creator": "TacoMcRocco",
    "unionBoxes": 0,
    "ok": true,
    "why": null,
-   "tris": 158,
-   "source": "tse",
+   "tris": 876,
+   "source": "store",
+   "candidate": false
+  },
+  {
+   "id": 14003564911,
+   "kind": "prop",
+   "name": "Old Wooden Table",
+   "creator": "zzz_1551",
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": 7312,
+   "source": "store",
+   "candidate": false
+  },
+  {
+   "id": 4141528973,
+   "kind": "prop",
+   "name": "Wooden Chair",
+   "creator": "bearduckmonkey",
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": 1184,
+   "source": "store",
+   "candidate": false
+  },
+  {
+   "id": 10297434383,
+   "kind": "prop",
+   "name": "Mailbox",
+   "creator": "SplatooonGO",
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": 1080,
+   "source": "store",
    "candidate": false
   },
   {
    "id": 115166383514065,
    "kind": "prop",
-   "name": "Picket fence",
+   "name": "Picket Fence",
    "creator": "charlotttEridge801",
    "unionBoxes": 0,
    "ok": true,
@@ -1338,111 +889,99 @@
    "candidate": false
   },
   {
-   "id": 14355085874,
+   "id": 16528184461,
    "kind": "prop",
-   "name": "Hedge_Bush_Long",
-   "creator": "IhanAckerman",
+   "name": "Wooden Fence",
+   "creator": "2races",
    "unionBoxes": 0,
    "ok": true,
    "why": null,
-   "tris": 1147,
-   "source": "tse",
+   "tris": 7552,
+   "source": "store",
    "candidate": false
   },
   {
-   "id": 1353190583,
+   "id": 8419520099,
    "kind": "prop",
-   "name": "Flower Bush",
-   "creator": "Catmen126",
+   "name": "Wooden Crate",
+   "creator": "TicTacimabigmac",
    "unionBoxes": 0,
    "ok": true,
    "why": null,
-   "tris": 4676,
-   "source": "tse",
+   "tris": 6538,
+   "source": "store",
    "candidate": false
   },
   {
-   "id": 5003870763,
+   "id": 13018691172,
    "kind": "prop",
-   "name": "Bush",
-   "creator": "Exp_p",
+   "name": "Barrels and Crates",
+   "creator": "Ashbashthesmash",
    "unionBoxes": 0,
    "ok": true,
    "why": null,
-   "tris": 60,
-   "source": "tse",
+   "tris": 27984,
+   "source": "store",
    "candidate": false
   },
   {
-   "id": 9053621191,
+   "id": 8704290264,
    "kind": "prop",
-   "name": "Flower Bed",
-   "creator": "DijoHuZIO",
+   "name": "Potted Plant",
+   "creator": "d_ytme",
    "unionBoxes": 0,
    "ok": true,
    "why": null,
-   "tris": 59616,
-   "source": "tse",
+   "tris": 2660,
+   "source": "store",
    "candidate": false
   },
   {
-   "id": 14012601044,
+   "id": 13549877423,
    "kind": "prop",
-   "name": "School Cafeteria Table",
-   "creator": "zzz_1551",
+   "name": "Potted Tree",
+   "creator": "Chuba7",
    "unionBoxes": 0,
    "ok": true,
    "why": null,
-   "tris": 8056,
-   "source": "tse",
+   "tris": 4579,
+   "source": "store",
    "candidate": false
   },
   {
-   "id": 13060448511,
+   "id": 11935183890,
    "kind": "prop",
-   "name": "School Chair and Desk",
-   "creator": "YaraNuumanSaadPlays",
+   "name": "Wooden Sign Post (blank)",
+   "creator": "ImAvafe",
    "unionBoxes": 0,
    "ok": true,
    "why": null,
-   "tris": 640,
-   "source": "tse",
+   "tris": 188,
+   "source": "store",
    "candidate": false
   },
   {
-   "id": 15077805709,
+   "id": 470991413,
    "kind": "prop",
-   "name": "Bookshelf",
-   "creator": "cool_robbie11111",
+   "name": "Fire Hydrant",
+   "creator": "Beyond The Block Development",
    "unionBoxes": 0,
    "ok": true,
    "why": null,
-   "tris": 21048,
-   "source": "tse",
+   "tris": 6968,
+   "source": "store",
    "candidate": false
   },
   {
-   "id": 10904552162,
+   "id": 2210667961,
    "kind": "prop",
-   "name": "SnackVendingMachine",
-   "creator": "Ligij",
+   "name": "Planter with Flowers",
+   "creator": "FizzyKitty28",
    "unionBoxes": 0,
    "ok": true,
    "why": null,
-   "tris": 5206,
-   "source": "tse",
-   "candidate": false
-  },
-  {
-   "id": 118079122259276,
-   "kind": "prop",
-   "name": "Playground",
-   "creator": "Dekkco5495",
-   "unionBoxes": 30,
-   "ok": true,
-   "why": null,
-   "tris": 58704,
-   "source": "tse",
+   "tris": 16800,
+   "source": "store",
    "candidate": false
   },
   {
@@ -1482,829 +1021,151 @@
    "candidate": false
   },
   {
-   "id": 741384218,
-   "kind": "prop",
-   "name": "The Generic Park Bench with Seats",
-   "creator": "FoxyTheSaphradite",
-   "unionBoxes": 1,
-   "ok": true,
-   "why": null,
-   "tris": 5644,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 77762841375058,
-   "kind": "prop",
-   "name": "Park Bench",
-   "creator": "4XN",
-   "unionBoxes": 0,
-   "ok": false,
-   "why": "not downloaded",
-   "tris": null,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 15472204631,
-   "kind": "prop",
-   "name": "Street Lamp Light",
-   "creator": "BryanROBLOXgamer10",
+   "id": 2956239660,
+   "kind": "hair",
+   "name": "LongRedHair",
+   "creator": "Roblox",
    "unionBoxes": 0,
    "ok": true,
    "why": null,
-   "tris": 744,
+   "tris": 1330,
    "source": null,
    "candidate": true
   },
   {
-   "id": 14212653287,
-   "kind": "prop",
-   "name": "Street Lamp",
-   "creator": "9bsts",
+   "id": 1103003368,
+   "kind": "hair",
+   "name": "RedBeanieWithHair",
+   "creator": "Roblox",
    "unionBoxes": 0,
    "ok": true,
    "why": null,
-   "tris": 378,
+   "tris": 2117,
    "source": null,
    "candidate": true
   },
   {
-   "id": 11146095708,
-   "kind": "prop",
-   "name": "Street Lamp",
-   "creator": "BryanROBLOXgamer10",
+   "id": 16630147,
+   "kind": "hair",
+   "name": "Ultra-Fabulous Hair",
+   "creator": "Roblox",
    "unionBoxes": 0,
    "ok": true,
    "why": null,
-   "tris": 744,
+   "tris": 424,
    "source": null,
    "candidate": true
   },
   {
-   "id": 120540236673911,
-   "kind": "prop",
-   "name": "Street and Park Lamps Pack",
-   "creator": "Hyper_verse",
-   "unionBoxes": 0,
-   "ok": false,
-   "why": "not downloaded",
-   "tris": null,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 7492027100,
-   "kind": "prop",
-   "name": "Trash can",
-   "creator": "TacoMcRocco",
+   "id": 376526888,
+   "kind": "hair",
+   "name": "LongStraightHair",
+   "creator": "Roblox",
    "unionBoxes": 0,
    "ok": true,
    "why": null,
-   "tris": 876,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 17561363845,
-   "kind": "prop",
-   "name": "Trash Can!",
-   "creator": "TheBRYCER103",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 20000,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 11508587471,
-   "kind": "prop",
-   "name": "Trash Can",
-   "creator": "RTopix",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 4284,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 10902303038,
-   "kind": "prop",
-   "name": "Trash can (Removed Virus)",
-   "creator": "Superyeti2802",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 2208,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 192553836,
-   "kind": "prop",
-   "name": "Wooden Table",
-   "creator": "relaaxation",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 0,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 14003564911,
-   "kind": "prop",
-   "name": "Old Wooden Table",
-   "creator": "zzz_1551",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 7312,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 9854108197,
-   "kind": "prop",
-   "name": "Realistic Wooden Table",
-   "creator": "OKION12345",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 8564,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 1458975532,
-   "kind": "prop",
-   "name": "Wooden Table and Chair set",
-   "creator": "FunkyGreenJean",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 118,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 5158346011,
-   "kind": "prop",
-   "name": "Wooden Chair",
-   "creator": "CougarDaBoss",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 1846,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 4141528973,
-   "kind": "prop",
-   "name": "Wooden Chair (Mesh)",
-   "creator": "bearduckmonkey",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 1184,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 16041491017,
-   "kind": "prop",
-   "name": "Old Wooden Chair",
-   "creator": "1likeflow3rs",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 58462,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 81846432663858,
-   "kind": "prop",
-   "name": "Realistic Wooden Chair Seatable",
-   "creator": "UncIeTripleTSahur",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 0,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 10297434383,
-   "kind": "prop",
-   "name": "Mailbox",
-   "creator": "SplatooonGO",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 1080,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 4893515655,
-   "kind": "prop",
-   "name": "Classic Mailbox",
-   "creator": "emil411s",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 806,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 5170465677,
-   "kind": "prop",
-   "name": "Old Art Mailbox (Hello Neighbor)",
-   "creator": "KaiDatGuyyy",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 344,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 8092188374,
-   "kind": "prop",
-   "name": "Mesh Wooden Fence",
-   "creator": "logoffkid",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 3436,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 16528184461,
-   "kind": "prop",
-   "name": "Wooden Fence",
-   "creator": "2races",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 7552,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 9670876396,
-   "kind": "prop",
-   "name": "Wooden Fence",
-   "creator": "Depried",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 0,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 3630530894,
-   "kind": "prop",
-   "name": "Wooden Fence",
-   "creator": "Eikezan",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 320,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 66229919,
-   "kind": "prop",
-   "name": "Wooden Crate / Box",
-   "creator": "DJKK",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 0,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 182451181,
-   "kind": "prop",
-   "name": "Wooden Crate",
-   "creator": "Quenty",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 0,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 137577456185908,
-   "kind": "prop",
-   "name": "Wooden Crates",
-   "creator": "moarterstudios",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 540,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 8419520099,
-   "kind": "prop",
-   "name": "realistic wooden crate",
-   "creator": "TicTacimabigmac",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 6538,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 8704290264,
-   "kind": "prop",
-   "name": "Potted Plant",
-   "creator": "d_ytme",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 2660,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 10758068779,
-   "kind": "prop",
-   "name": "Potted Plant",
-   "creator": "PuggleyCake",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 4482,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 13549877423,
-   "kind": "prop",
-   "name": "Potted plant",
-   "creator": "Chuba7",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 4579,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 13218937353,
-   "kind": "prop",
-   "name": "Potted Plant",
-   "creator": "maadhouse",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 52661,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 11935183890,
-   "kind": "prop",
-   "name": "Wooden Sign Post",
-   "creator": "ImAvafe",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 188,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 1386630147,
-   "kind": "prop",
-   "name": "Sign Post",
-   "creator": "PeerlesslyHinged",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 4158,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 4756645545,
-   "kind": "prop",
-   "name": "Wooden sign post like always",
-   "creator": "ProGuesty123",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 118,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 91421400235201,
-   "kind": "prop",
-   "name": "FREE Blank Street Sign Post - Low Poly (AD Supply)",
-   "creator": "dean_beastmode",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 0,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 11090194940,
-   "kind": "prop",
-   "name": "barrel fire",
-   "creator": "Garcello_jackson8791",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 10400,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 72979078684159,
-   "kind": "prop",
-   "name": "Barrel, Crates, Lights [Silvergarden]",
-   "creator": "Earthdall",
-   "unionBoxes": 0,
-   "ok": false,
-   "why": "not downloaded",
-   "tris": null,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 3678395320,
-   "kind": "prop",
-   "name": "Wood Barrel",
-   "creator": "littleboy55555",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 2444,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 13018691172,
-   "kind": "prop",
-   "name": "Barrels and Crates",
-   "creator": "Ashbashthesmash",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 27984,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 470991413,
-   "kind": "prop",
-   "name": "Fire Hydrant",
-   "creator": "Beyond The Block Development",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 6968,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 8220444536,
-   "kind": "prop",
-   "name": "fire hydrant",
-   "creator": "LoganPlayz907",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 0,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 10202368997,
-   "kind": "prop",
-   "name": "Fire Hydrant",
-   "creator": "N00BLANCE",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 51440,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 11686440158,
-   "kind": "prop",
-   "name": "Fire Hydrant",
-   "creator": "4w4qz",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 1864,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 83875161606266,
-   "kind": "prop",
-   "name": "Planter Pot Set",
-   "creator": "Turtlepla",
-   "unionBoxes": 0,
-   "ok": false,
-   "why": "not downloaded",
-   "tris": null,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 129911623862094,
-   "kind": "prop",
-   "name": "15 Fantasy Plant Pots & Planters Pack",
-   "creator": "Zelgraz",
-   "unionBoxes": 0,
-   "ok": false,
-   "why": "not downloaded",
-   "tris": null,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 136283521658288,
-   "kind": "prop",
-   "name": "Pots And Planter Boxes Made By Zelgraz",
-   "creator": "Zelgraz",
-   "unionBoxes": 0,
-   "ok": false,
-   "why": "not downloaded",
-   "tris": null,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 2210667961,
-   "kind": "prop",
-   "name": "Planter with Violet Bushes (with flowers)",
-   "creator": "FizzyKitty28",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 16800,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 89443275950579,
-   "kind": "prop",
-   "name": "Automatic Bollard System",
-   "creator": "TjeerdoBoy112",
-   "unionBoxes": 0,
-   "ok": false,
-   "why": "not downloaded",
-   "tris": null,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 80601099354527,
-   "kind": "prop",
-   "name": "CONCRETE BOLLARD [BARRIER] - THEDARKNUT01",
-   "creator": "TheDarkNut01",
-   "unionBoxes": 0,
-   "ok": false,
-   "why": "not downloaded",
-   "tris": null,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 5173525917,
-   "kind": "prop",
-   "name": "Bollard",
-   "creator": "2664k",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 0,
-   "source": null,
-   "candidate": true
-  },
-  {
-   "id": 115942669533764,
-   "kind": "prop",
-   "name": "Bollard Pack V1",
-   "creator": "sirnolag",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 0,
+   "tris": 1048,
    "source": null,
    "candidate": true
   }
  ],
  "routes": [
   {
+   "id": 451220849,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 4058
+  },
+  {
+   "id": 81642452,
+   "why": "451220849 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 232258
+  },
+  {
+   "id": 6858318826,
+   "why": "451220849 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 42544
+  },
+  {
+   "id": 62724852,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 4055
+  },
+  {
+   "id": 6858317942,
+   "why": "62724852 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 82229
+  },
+  {
    "id": 14874085291,
    "why": "union",
    "error": "blockrig: CSGK data is the union's physics/collision data, not its render mesh (MeshData)"
   },
   {
-   "id": 118079122259276,
-   "why": "union",
-   "error": "blockrig: CSGK data is the union's physics/collision data, not its render mesh (MeshData)"
+   "id": 16630147,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxmx",
+   "bytes": 4291
   },
   {
-   "id": 118079122259276,
-   "why": "union",
-   "error": "blockrig: CSGK data is the union's physics/collision data, not its render mesh (MeshData)"
+   "id": 16627529,
+   "why": "16630147 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 100543
   },
   {
-   "id": 118079122259276,
-   "why": "union",
-   "error": "blockrig: CSGK data is the union's physics/collision data, not its render mesh (MeshData)"
+   "id": 16627494,
+   "why": "16630147 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 40951
   },
   {
-   "id": 118079122259276,
-   "why": "union",
-   "error": "blockrig: CSGK data is the union's physics/collision data, not its render mesh (MeshData)"
+   "id": 376526888,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxmx",
+   "bytes": 5464
   },
   {
-   "id": 741384218,
-   "why": "union",
-   "error": "blockrig: CSGK data is the union's physics/collision data, not its render mesh (MeshData)"
+   "id": 319354652,
+   "why": "376526888 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 243427
   },
   {
-   "id": 77762841375058,
-   "why": "prop",
-   "route": "none",
-   "keyHttp": 200,
-   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
-  },
-  {
-   "id": 120540236673911,
-   "why": "prop",
-   "route": "none",
-   "keyHttp": 200,
-   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
-  },
-  {
-   "id": 81864679853161,
-   "why": "81846432663858 part mesh",
-   "route": "none",
-   "keyHttp": 200,
-   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
-  },
-  {
-   "id": 123957523583515,
-   "why": "81846432663858 part mesh",
-   "route": "none",
-   "keyHttp": 200,
-   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
-  },
-  {
-   "id": 132217131553292,
-   "why": "81846432663858 part mesh",
-   "route": "none",
-   "keyHttp": 200,
-   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
-  },
-  {
-   "id": 137746236321923,
-   "why": "81846432663858 part mesh",
-   "route": "none",
-   "keyHttp": 200,
-   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
-  },
-  {
-   "id": 120877188061262,
-   "why": "81846432663858 part mesh",
-   "route": "none",
-   "keyHttp": 200,
-   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
-  },
-  {
-   "id": 80906074833687,
-   "why": "81846432663858 part mesh",
-   "route": "none",
-   "keyHttp": 200,
-   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
-  },
-  {
-   "id": 72979078684159,
-   "why": "prop",
-   "route": "none",
-   "keyHttp": 200,
-   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
-  },
-  {
-   "id": 83875161606266,
-   "why": "prop",
-   "route": "none",
-   "keyHttp": 200,
-   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
-  },
-  {
-   "id": 129911623862094,
-   "why": "prop",
-   "route": "none",
-   "keyHttp": 200,
-   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
-  },
-  {
-   "id": 136283521658288,
-   "why": "prop",
-   "route": "none",
-   "keyHttp": 200,
-   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
-  },
-  {
-   "id": 89443275950579,
-   "why": "prop",
-   "route": "none",
-   "keyHttp": 200,
-   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
-  },
-  {
-   "id": 80601099354527,
-   "why": "prop",
-   "route": "none",
-   "keyHttp": 200,
-   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
-  },
-  {
-   "id": 81995978131607,
-   "why": "115942669533764 part mesh",
-   "error": "mesh: blockrig: mesh v7 is Draco-compressed; pass options.decodeDraco"
-  },
-  {
-   "id": 72712171431400,
-   "why": "115942669533764 part mesh",
-   "error": "mesh: blockrig: mesh v7 is Draco-compressed; pass options.decodeDraco"
-  },
-  {
-   "id": 74330227859583,
-   "why": "115942669533764 part mesh",
-   "error": "mesh: blockrig: mesh v7 is Draco-compressed; pass options.decodeDraco"
-  },
-  {
-   "id": 111366584972332,
-   "why": "115942669533764 part mesh",
-   "error": "mesh: blockrig: mesh v7 is Draco-compressed; pass options.decodeDraco"
-  },
-  {
-   "id": 113872402007434,
-   "why": "115942669533764 part mesh",
-   "error": "mesh: blockrig: mesh v7 is Draco-compressed; pass options.decodeDraco"
-  },
-  {
-   "id": 75836721637173,
-   "why": "115942669533764 part mesh",
-   "error": "mesh: blockrig: mesh v7 is Draco-compressed; pass options.decodeDraco"
-  },
-  {
-   "id": 117335837593763,
-   "why": "115942669533764 part mesh",
-   "error": "mesh: blockrig: mesh v7 is Draco-compressed; pass options.decodeDraco"
-  },
-  {
-   "id": 114145542549752,
-   "why": "115942669533764 part mesh",
-   "error": "mesh: blockrig: mesh v7 is Draco-compressed; pass options.decodeDraco"
-  },
-  {
-   "id": 133227409105363,
-   "why": "115942669533764 part mesh",
-   "error": "mesh: blockrig: mesh v7 is Draco-compressed; pass options.decodeDraco"
-  },
-  {
-   "id": 109952853610274,
-   "why": "115942669533764 part mesh",
-   "error": "mesh: blockrig: mesh v7 is Draco-compressed; pass options.decodeDraco"
-  },
-  {
-   "id": 119374501345452,
-   "why": "115942669533764 part mesh",
-   "error": "mesh: blockrig: mesh v7 is Draco-compressed; pass options.decodeDraco"
+   "id": 376186990,
+   "why": "376526888 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 76261
   }
  ],
  "byRoute": {
-  "undefined": 17,
-  "none": 14
+  "key": 11,
+  "undefined": 1
  }
 }
