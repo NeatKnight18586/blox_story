@@ -109,7 +109,7 @@ async function digestAccessory(id, roots, meta) {
   return {id, kind: 'accessory', name: a.name, ok: true, attachment: a.attachment?.name ?? 'legacy', tex, color: tex ? tint : c3(h?.props ?? {}), tris: g.idx.length / 3, mesh: g};
 }
 async function digestModel(id, roots, meta) {
-  const parts = [], meshes = [], skipped = {}; let tris = 0;
+  const parts = [], meshes = [], skipped = {}; let tris = 0, unionBoxes = 0;
   const walk = list => { for (const x of list) { const p = x.props; if (p.CFrame && (p.size || p.Size) && /Part$|Operation$|^Seat$|^SpawnLocation$|^VehicleSeat$/.test(x.className)) parts.push(x); if (!/^(Decal|Texture|SurfaceGui|BillboardGui|Script|LocalScript|ModuleScript)$/.test(x.className)) walk(x.children); else skipped[x.className] = (skipped[x.className] ?? 0) + 1; } };
   walk(roots);
   // D5: decals, textures and GUIs (where text and logos live) are never drawn
@@ -127,6 +127,7 @@ async function digestModel(id, roots, meta) {
       let u = null; const aid = assetId(p.AssetId);
       try { if (p.MeshData && (p.MeshData.length ?? p.MeshData.byteLength)) u = decodeCsgMesh(p.MeshData);
         else if (aid) { const b = await getAsset(aid, {why: `${id} union`}); if (b) { const r = parseRbxm(b, {zstd}); const op = findInstance(r, y => y.props.MeshData != null); if (op) u = decodeCsgMesh(op.props.MeshData); } } } catch (e) { log.push({id, why: 'union', error: e.message}); }
+      if (!u) unionBoxes++;
       if (u) { const made = p.InitialSize ?? meshBounds(u).size, k = size.map((s, i) => s / (made[i] || 1)); g = bake(u, {scale: k, cf}); }
       if (u && u.colors && !p.UsePartColor) base.vcol = true;
     }
@@ -136,7 +137,7 @@ async function digestModel(id, roots, meta) {
     tris += g.idx.length / 3; meshes.push({...base, tex, tint, ...g});
   }
   const name = meta.name ?? roots[0]?.props.Name ?? 'Model';
-  return {id, kind: 'model', ok: meshes.length > 0, name, meshes, tris, skipped};
+  return {id, kind: 'model', ok: meshes.length > 0, name, meshes, tris, unionBoxes, skipped};
 }
 // KeyframeSequence → {length, loop, priority, times, tracks: {part: [[x, y, z, r00…r22] per time]}} (raw Pose CFrames = Motor6D.Transform; R2 plays them)
 export function digestKeyframes(roots) {
@@ -164,14 +165,19 @@ function tseModel(id, meta) {
 }
 
 // ---- discovery (farm: public catalog + toolbox search, no key) ----------------------------------------------------------------------
-async function getJson(url) { try { const r = await fetch(url, {headers: {'User-Agent': 'blox-story-farm', Accept: 'application/json'}}); return {http: r.status, j: r.ok ? await r.json() : null}; } catch (e) { return {http: 0, err: e.code}; } }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+// public catalog / economy JSON, with a back-off on 429 (the economy API rate-limits at a few calls a second)
+async function getJson(url) { for (let k = 0; k < 5; k++) { try { const r = await fetch(url, {headers: {'User-Agent': 'blox-story-farm', Accept: 'application/json'}}); if (r.status === 429) { await sleep(1500 * 2 ** k); continue; } return {http: r.status, j: r.ok ? await r.json() : null}; } catch (e) { return {http: 0, err: e.code}; } } return {http: 429}; }
 async function details(id) { const r = await getJson(`https://economy.roblox.com/v2/assets/${id}/details`); return r.j ? {name: r.j.Name, creator: r.j.Creator?.Name, verified: !!r.j.Creator?.HasVerifiedBadge, type: r.j.AssetTypeId, desc: (r.j.Description ?? '').slice(0, 80)} : {http: r.http}; }
 async function discover(M) {
   const out = {hair: [], prop: [], tries: []};
-  for (const url of M.discover.hairSearch) { const r = await getJson(url); out.tries.push({url, http: r.http, n: r.j?.data?.length ?? 0}); for (const d of r.j?.data ?? []) out.hair.push({id: d.id, name: d.name, creator: d.creatorName}); }
+  for (const url of M.discover.hairSearch) { const r = await getJson(url); out.tries.push({url, http: r.http, n: r.j?.data?.length ?? 0});
+    for (const d of r.j?.data ?? []) if (!d.itemType || d.itemType === 'Asset') out.hair.push({id: d.id, name: d.name, creator: d.creatorName}); }
+  // keep hair accessories only (AssetTypeId 41), with their real names + creators
+  const hairs = []; for (const h of out.hair.slice(0, 40)) { await sleep(350); const d = await details(h.id); if (d.type === 41) hairs.push({...h, ...d}); } out.hair = hairs;
   for (const kw of M.discover.propKeywords) {
     const r = await getJson(`https://apis.roblox.com/toolbox-service/v1/marketplace/10?keyword=${encodeURIComponent(kw)}&limit=6`); out.tries.push({kw, http: r.http, n: r.j?.data?.length ?? 0});
-    for (const d of (r.j?.data ?? []).slice(0, 4)) out.prop.push({id: d.id, keyword: kw, ...(await details(d.id))});
+    for (const d of (r.j?.data ?? []).slice(0, 4)) { await sleep(350); out.prop.push({id: d.id, keyword: kw, ...(await details(d.id))}); }
   }
   const seen = new Set(); out.hair = out.hair.filter(h => !seen.has(h.id) && seen.add(h.id)).slice(0, 40);
   return out;
@@ -195,11 +201,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const want = [...M.hair.map(h => ({...h, kind: 'hair'})), ...M.props.map(p => ({...p, kind: 'prop'})), ...M.animations.ids.map(a => ({...a, kind: 'animation'}))];
   if (flag('--candidates') && existsSync(join(CACHE, 'candidates.json'))) { const C = JSON.parse(readFileSync(join(CACHE, 'candidates.json'), 'utf8')); const have = new Set(want.map(w => w.id));
     for (const h of C.hair) if (!have.has(h.id)) want.push({...h, kind: 'hair', candidate: true}); for (const p of C.prop) if (!have.has(p.id)) want.push({...p, kind: 'prop', candidate: true}); }
+  if (flag('--discover')) for (const w of want) if (w.kind === 'prop' && !w.creator && !w.candidate) { await sleep(350); const d = await details(w.id); if (d.creator) Object.assign(w, {creator: d.creator, storeName: d.name}); }
   report.items = [];
   for (const w of want) {
     let d = existsSync(join(CACHE, 'items', `${w.id}.json`)) ? JSON.parse(readFileSync(join(CACHE, 'items', `${w.id}.json`), 'utf8')) : null;
     if (!d) { d = await digest(w.id, w); if (!d.ok && w.kind === 'prop') d = tseModel(w.id, w) ?? d; if (d.ok) writeFileSync(join(CACHE, 'items', `${w.id}.json`), JSON.stringify(d)); }
-    report.items.push({id: w.id, kind: w.kind, name: d.name ?? w.name, ok: d.ok, why: d.why ?? null, tris: d.tris ?? null, source: d.source ?? null, candidate: !!w.candidate});
+    report.items.push({id: w.id, kind: w.kind, name: d.name ?? w.name, creator: w.creator ?? d.creator ?? null, unionBoxes: d.unionBoxes ?? 0, ok: d.ok, why: d.why ?? null, tris: d.tris ?? null, source: d.source ?? null, candidate: !!w.candidate});
   }
   // the R6 animation set of the Town Story Engine (fallback; clips listed, R2 plays them)
   if (TSE && existsSync(join(TSE, 'assets/anims/r6.json'))) copyFileSync(join(TSE, 'assets/anims/r6.json'), join(CACHE, 'anims', 'r6.json'));

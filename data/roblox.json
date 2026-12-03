@@ -319,8 +319,9 @@
  },
  "discover": {
   "hairSearch": [
-   "https://catalog.roblox.com/v2/search/items/details?Category=4&Subcategory=20&CreatorName=Roblox&SortType=1&Limit=30",
-   "https://catalog.roblox.com/v1/search/items/details?Category=4&Subcategory=20&CreatorName=Roblox&SortType=1&Limit=30"
+   "https://catalog.roblox.com/v1/search/items?category=Accessories&subcategory=HairAccessories&creatorName=Roblox&sortType=1&limit=30",
+   "https://catalog.roblox.com/v1/search/items?category=Accessories&subcategory=HairAccessories&creatorType=User&creatorTargetId=1&sortType=2&limit=30",
+   "https://catalog.roblox.com/v1/search/items?category=Accessories&subcategory=HairAccessories&sortType=1&limit=30"
   ],
   "propKeywords": [
    "park bench",
