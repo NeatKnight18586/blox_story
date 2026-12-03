@@ -3,86 +3,85 @@
   "faces": 28,
   "bad": []
  },
+ "browHair": {
+  "drop": 0.23,
+  "faces": {
+   "worried": {
+    "brow": [
+     0,
+     162
+    ],
+    "eye": [
+     0,
+     162
+    ]
+   },
+   "scared": {
+    "brow": [
+     0,
+     162
+    ],
+    "eye": [
+     0,
+     162
+    ]
+   },
+   "determined": {
+    "brow": [
+     0,
+     162
+    ],
+    "eye": [
+     0,
+     162
+    ]
+   },
+   "shocked": {
+    "brow": [
+     0,
+     162
+    ],
+    "eye": [
+     0,
+     162
+    ]
+   },
+   "smug": {
+    "brow": [
+     0,
+     162
+    ],
+    "eye": [
+     0,
+     162
+    ]
+   },
+   "neutral": {
+    "brow": [
+     0,
+     162
+    ],
+    "eye": [
+     0,
+     162
+    ]
+   }
+  },
+  "worstHiddenFraction": {
+   "brow": 0,
+   "eye": 0
+  },
+  "pass": true
+ },
  "surface": {
-  "materials": 28,
-  "meshes": 56,
+  "materials": 20,
+  "meshes": 29,
   "bad": []
  },
  "attach": {
-  "meshes": 32,
-  "worst": 0.66,
-  "gaps": [
-   {
-    "part": "torso",
-    "mesh": "pocket_slit",
-    "gap": 0.065
-   },
-   {
-    "part": "torso",
-    "mesh": "pocket_slit",
-    "gap": 0.065
-   },
-   {
-    "part": "leftArm",
-    "mesh": "cuff",
-    "gap": 0.66
-   },
-   {
-    "part": "rightArm",
-    "mesh": "cuff",
-    "gap": 0.66
-   },
-   {
-    "part": "leftLeg",
-    "mesh": "cargo_pocket",
-    "gap": 0.08
-   },
-   {
-    "part": "leftLeg",
-    "mesh": "cargo_flap",
-    "gap": 0.065
-   },
-   {
-    "part": "leftLeg",
-    "mesh": "fold_knee_front",
-    "gap": 0.086
-   },
-   {
-    "part": "leftLeg",
-    "mesh": "fold_hem",
-    "gap": 0.129
-   },
-   {
-    "part": "leftLeg",
-    "mesh": "sneaker_sole",
-    "gap": 0.165
-   },
-   {
-    "part": "rightLeg",
-    "mesh": "cargo_pocket",
-    "gap": 0.08
-   },
-   {
-    "part": "rightLeg",
-    "mesh": "cargo_flap",
-    "gap": 0.065
-   },
-   {
-    "part": "rightLeg",
-    "mesh": "fold_knee_front",
-    "gap": 0.086
-   },
-   {
-    "part": "rightLeg",
-    "mesh": "fold_hem",
-    "gap": 0.129
-   },
-   {
-    "part": "rightLeg",
-    "mesh": "sneaker_sole",
-    "gap": 0.165
-   }
-  ]
+  "meshes": 5,
+  "worst": 0,
+  "gaps": []
  },
  "joints": {
   "pass": true,
@@ -92,9 +91,10 @@
  },
  "gates": {
   "surface": true,
-  "attach": false,
+  "attach": true,
   "joints": true,
-  "brows": true
+  "brows": true,
+  "browsClear": true
  },
- "pass": false
+ "pass": true
 }
