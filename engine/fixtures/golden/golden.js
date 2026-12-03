@@ -59,13 +59,29 @@ const kitBox = (() => { const b = new T.Box3(); hero.root.traverse(o => { if (o.
 const headBox = (() => { let hb = null; hero.root.traverse(o => { if (o.isMesh && /head/i.test(o.name + (o.parent?.name ?? '')) && o.name !== 'face_decal' && !inKit(o)) { const b = new T.Box3().setFromObject(o); hb = hb ? hb.union(b) : b; } });
   return hb ?? new T.Box3().setFromCenterAndSize(face ? face.getWorldPosition(new T.Vector3()) : new T.Vector3(...S.hero.at).add(new T.Vector3(0, heroH - .6, 0)), new T.Vector3(1.2, 1.2, 1.2)); })();
 
+const V = (a) => new T.Vector3(...a);
+const modBox = name => { const b = new T.Box3(); for (const e of loc.layout) if (e.module === name) for (const p of loc.modules[name].parts) {
+    const at = new T.Vector3(...p.at).add(V(e.at)); if (p.box) b.union(new T.Box3().setFromCenterAndSize(at, V(p.box))); else if (p.cyl) b.union(new T.Box3().setFromCenterAndSize(at, V([2 * p.cyl[0], p.cyl[1], 2 * p.cyl[0]]))); }
+  return {min: b.min.toArray(), max: b.max.toArray()}; };
+// the 8 corners of the kit box + its top centre (world), re-read each call (the hero is moved per shot)
+const kitPts = () => { hero.root.updateMatrixWorld(true); const v = new T.Vector3(), P = []; hero.root.traverse(o => { if (o.isMesh && o.name !== 'face_decal' && inKit(o)) { const a = o.geometry.attributes.position; for (let i = 0; i < a.count; i += 2) P.push(v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld).toArray()); } });
+  const dirs = []; for (let i = 0; i < 48; i++) { const y = 1 - 2 * (i + .5) / 48, r = Math.sqrt(1 - y * y), th = i * 2.399963; dirs.push([r * Math.cos(th), y, r * Math.sin(th)]); }   // 48 extreme points of the kit's vertices (a convex-hull sample)
+  return [...new Set(dirs.map(d => { let b = P[0], bv = -1e9; for (const p of P) { const t = p[0] * d[0] + p[1] * d[1] + p[2] * d[2]; if (t > bv) { bv = t; b = p; } } return P.indexOf(b); }))].map(i => P[i]); };
+// R2a kit framing: the kit cameras are solved BEFORE the crowd (hero as built, hall layers only), so the crowd leaves the lens position + the sight line to the hero clear
+// (an avoid disc every 1.4 studs along the camera -> hero line, r 1.2, and one at the lens, r 2.4); solved() below hands these poses back (same numbers, nothing re-solved).
+const PRE = new Map(), kitClear = [];
+{ const kitShots = [...S.shots.filter(s => s.kit), ...(S.flight?.segs ?? []).filter(g => g.kit).map(g => ({...g, id: 'flight:' + g.id}))];
+  if (kitShots.length && kitBox) { const hall = modBox('hall'); hero.root.updateMatrixWorld(true);
+    for (const s of kitShots) { const Sx = {...subjectNow(), kit: kitPts()}, P = solvePalette('volzeCU', {subject: Sx, layers: [{name: 'hall', p: [(hall.min[0] + hall.max[0]) / 2, (hall.min[1] + hall.max[1]) / 2, hall.max[2]]}, {name: 'hallTop', p: [(hall.min[0] + hall.max[0]) / 2, hall.max[1], (hall.min[2] + hall.max[2]) / 2]}], ...(s.opts ?? {})}, {aspect: 9 / 16, ...(s.opts ?? {})});
+      PRE.set(s.id, P); const a = P.position, b = Sx.eyes, L = Math.hypot(b[0] - a[0], b[2] - a[2]);
+      kitClear.push({at: [a[0], a[2]], r: 2.4}); for (let d = 1.4; d < L - 1.6; d += 1.4) kitClear.push({at: [a[0] + (b[0] - a[0]) * d / L, a[2] + (b[2] - a[2]) * d / L], r: 1.2}); } } }
 // instanced posed crowd (muted), scaled to the hero's height
 // S1b (S.crowd.kit 'rows'): engine/crowd5.js formation facing the Hall, hair4 meshes, fabric outfits; else the S1 look5 crowd
 const kH = heroH / R6P.H, rows = S.crowd.kit === 'rows';
 // R1 ROBLOX (opt-in shots.json `roblox`, owner D8 / D9): curated Roblox hair on the crowd (never the hero, D7) + Roblox props at real height;
 // the crowd clears each prop (an avoid circle), items load from the gitignored cache assets/roblox/ (engine/roblox.js)
 const RB = S.roblox ? await import('../../roblox.js') : null, RBM = RB ? await RB.loadManifest(base) : null, rbProps = S.roblox?.props ?? [];
-const crowdAvoid = [...(S.crowd.avoid ?? []), ...rbProps.map(p => ({at: [p.at[0], p.at[1]], r: p.clear ?? 2.2}))];
+const crowdAvoid = [...(S.crowd.avoid ?? []), ...kitClear, ...rbProps.map(p => ({at: [p.at[0], p.at[1]], r: p.clear ?? 2.2}))];
 const members = rows ? crowdRows({...S.crowd, avoid: crowdAvoid, paint: !!S.crowd.paint, scale: (S.crowd.scale ?? [.86, 1]).map(v => v * kH)}) : crowdLayout({...S.crowd}).map(m => ({...m, scale: +(m.scale * kH).toFixed(4)}));
 const rbHair = [], rbStats = {hairs: 0, props: [], missing: []};
 if (RB && S.roblox.hair) for (const h of RBM.hair.filter(h => h.use)) { const it = await RB.loadItem(base, h.id); if (it?.ok && it.mesh) rbHair.push({...RB.robloxHair(T, base, it), tone: h.tone ?? null}); else rbStats.missing.push(h.id); }
@@ -94,7 +110,6 @@ const lightOn = (Lt, spec, def) => { const hc = headBox.getCenter(new T.Vector3(
 
 // static props/world receive no real-time map; actors, crowd, props and the bust cast onto the catcher (contact shadows)
 const post = createPost(renderer);
-const V = (a) => new T.Vector3(...a);
 function frame(i, w, h) {
   const s = S.shots[i]; camera.fov = s.fov; camera.aspect = w / h; camera.up.set(...(s.up ?? [0, 1, 0]));
   heroAt(s.hero?.at ?? hero0.at, s.hero?.yaw ?? hero0.yaw);
@@ -116,13 +131,7 @@ function frame(i, w, h) {
 }
 
 // ---- S2 palette scene descriptor: everything from positions (hero head / feet, plaza.json module boxes, crowd members) ----
-const modBox = name => { const b = new T.Box3(); for (const e of loc.layout) if (e.module === name) for (const p of loc.modules[name].parts) {
-    const at = new T.Vector3(...p.at).add(V(e.at)); if (p.box) b.union(new T.Box3().setFromCenterAndSize(at, V(p.box))); else if (p.cyl) b.union(new T.Box3().setFromCenterAndSize(at, V([2 * p.cyl[0], p.cyl[1], 2 * p.cyl[0]]))); }
-  return {min: b.min.toArray(), max: b.max.toArray()}; };
-// the 8 corners of the kit box + its top centre (world), re-read each call (the hero is moved per shot)
-const kitPts = () => { hero.root.updateMatrixWorld(true); const v = new T.Vector3(), P = []; hero.root.traverse(o => { if (o.isMesh && o.name !== 'face_decal' && inKit(o)) { const a = o.geometry.attributes.position; for (let i = 0; i < a.count; i += 2) P.push(v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld).toArray()); } });
-  const dirs = []; for (let i = 0; i < 48; i++) { const y = 1 - 2 * (i + .5) / 48, r = Math.sqrt(1 - y * y), th = i * 2.399963; dirs.push([r * Math.cos(th), y, r * Math.sin(th)]); }   // 48 extreme points of the kit's vertices (a convex-hull sample)
-  return [...new Set(dirs.map(d => { let b = P[0], bv = -1e9; for (const p of P) { const t = p[0] * d[0] + p[1] * d[1] + p[2] * d[2]; if (t > bv) { bv = t; b = p; } } return P.indexOf(b); }))].map(i => P[i]); };
+
 function subjectNow() {
   const hb = headBox, c = hb.getCenter(new T.Vector3()), f = face ? face.getWorldPosition(new T.Vector3()) : c, yaw = hero.root.rotation.y;
   return {foot: hero.root.position.toArray(), top: [f.x, hb.max.y, f.z], chin: [f.x, hb.min.y, f.z], eyes: [c.x, f.y + (hero.preset?.faceDrop ? .08 : 0), c.z], face: [Math.sin(yaw), Math.cos(yaw)], headW: hb.max.x - hb.min.x, H: heroH};
@@ -137,6 +146,7 @@ const fitOf = s => s.fit ? {at: s.fit, r: s.fitR ?? 20} : s.palette === 'volzeCU
 const SOLVED = new Map();
 function solved(s) {   // the palette pose for a still / a flight segment (memoised per id: the hero is placed first)
   if (SOLVED.has(s.id)) return SOLVED.get(s.id);
+  if (PRE.has(s.id)) { SOLVED.set(s.id, PRE.get(s.id)); return PRE.get(s.id); }
   const sc = sceneFor(s), P = solvePalette(s.palette, sc, {aspect: 9 / 16, minCrowd: s.minCrowd, ...(s.opts ?? {})}); SOLVED.set(s.id, P); return P;
 }
 function palette(i) { const s = S.shots[i]; heroAt(s.hero?.at ?? hero0.at, s.hero?.yaw ?? hero0.yaw); if (!s.palette) return null; const P = solved(s), sc = sceneFor(s), m = paletteMeasure(s.palette, P, sc, 9 / 16);
@@ -184,7 +194,7 @@ function flightRender(n, w = 270, h = 480) {   // one 60 fps frame, motion-blurr
 function flightPng(n, w = 270, h = 480) { const r = flightRender(n, w, h), cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').putImageData(new ImageData(r.rgba, w, h), 0, 0); return {png: cv.toDataURL('image/png'), blur: r.blur, sub: r.sub, speed: r.speed}; }
 // per frame numbers for the S2 framecheck (pure camera + projected boxes): kind, transition, distance to the hero's eyes, head + body boxes, palette fails
 function flightMeasure(n) {
-  flightSetup(); const c = flightCam(n / FL.fps), sc = sceneFor({anchor: (FL.segs.find(g => g.id === c.seg) ?? {}).anchor}), kind = c.transition ? null : c.kind, m = paletteMeasure(kind ?? 'whip', c, sc, 9 / 16);
+  flightSetup(); const c = flightCam(n / FL.fps), sc = sceneFor({anchor: (FL.segs.find(g => g.id === c.seg) ?? {}).anchor, kit: (FL.segs.find(g => g.id === c.seg) ?? {}).kit}), kind = c.transition ? null : c.kind, m = paletteMeasure(kind ?? 'whip', c, sc, 9 / 16);
   return {n, t: +(n / FL.fps).toFixed(4), seg: c.seg, kind: c.kind, transition: !!c.transition, position: c.position, dist: Math.hypot(...S3(sc.subject.eyes, c.position)), head: strip(m.head), body: strip(m.body), fails: kind ? paletteJudge(kind, m, {dof: c.dof}) : [], measure: strip(m)};
 }
 // subject occlusion (fgleak): rays from the camera to the hero's head (5 points) + torso (3 points); a hit nearer than the point (not the hero) = occluded
