@@ -5,11 +5,15 @@
 //   facePackOff()                       → back to the drawn set
 import {setFacePack6} from '../avatar-style/faces6.js';
 const img = url => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = url; });
+// a map entry is one decal id (a whole face) or a list of ids = LAYERS drawn in order on one 1024 canvas (eyes, brows, mouth: the pack's parts share one UV)
+const load1 = async (base, id) => { for (const ext of ['png', 'jpg']) { const im = await img(new URL(`assets/roblox/tex/${id}.${ext}`, base).href); if (im) return im; } return null; };
 export async function loadFacePack(base, {manifest = null, names = null} = {}) {
   const M = manifest ?? await (await fetch(new URL('data/roblox.json', base))).json(), map = M.faces?.map ?? {}, out = {}, missing = [];
-  await Promise.all(Object.entries(map).filter(([n]) => !names || names.includes(n)).map(async ([n, id]) => {
-    let im = null; for (const ext of ['png', 'jpg']) { im = await img(new URL(`assets/roblox/tex/${id}.${ext}`, base).href); if (im) break; }
-    if (im) out[n] = im; else missing.push(n); }));
+  await Promise.all(Object.entries(map).filter(([n]) => !names || names.includes(n)).map(async ([n, e]) => {
+    const ids = [].concat(e), ims = await Promise.all(ids.map(id => load1(base, id)));
+    if (ims.some(i => !i)) { missing.push(n); return; }
+    if (ims.length === 1) { out[n] = ims[0]; return; }
+    const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); for (const im of ims) g.drawImage(im, 0, 0, 1024, 1024); out[n] = c; }));
   setFacePack6(out); return {loaded: Object.keys(out).length, missing, names: Object.keys(out)};
 }
 export const facePackOff = () => setFacePack6(null);
