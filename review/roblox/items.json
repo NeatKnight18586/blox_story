@@ -1,0 +1,1809 @@
+{
+ "hairs": [
+  {
+   "id": 119537025570923,
+   "name": "Accessory (hair)",
+   "attachment": "HairAttachment",
+   "tris": 2296,
+   "tone": "#543d30",
+   "tile": "renders/roblox/hair/0.png"
+  },
+  {
+   "id": 14770789212,
+   "name": "Two-Tone Clipped Messy Hair Bun",
+   "attachment": "HairAttachment",
+   "tris": 3436,
+   "tone": "#6d564a",
+   "tile": "renders/roblox/hair/1.png"
+  },
+  {
+   "id": 106533599599015,
+   "name": "Accessory (blach hair)",
+   "attachment": "HairAttachment",
+   "tris": 3829,
+   "tone": "#0e0e0e",
+   "tile": "renders/roblox/hair/2.png"
+  },
+  {
+   "id": 106851539565182,
+   "name": "Accessory (gv)",
+   "attachment": "HatAttachment",
+   "tris": 1056,
+   "tone": "#000000",
+   "tile": "renders/roblox/hair/3.png"
+  },
+  {
+   "id": 90827338006970,
+   "name": "Accessory (MeshPartAccessory)",
+   "attachment": "HatAttachment",
+   "tris": 372,
+   "tone": "#1da8ad",
+   "tile": "renders/roblox/hair/4.png"
+  },
+  {
+   "id": 11111488248,
+   "name": "Meshes/HAIRAccessory",
+   "attachment": "HairAttachment",
+   "tris": 3982,
+   "tone": "#141414",
+   "tile": "renders/roblox/hair/5.png"
+  },
+  {
+   "id": 15280099803,
+   "name": "Accessory (BuzzCutBase)",
+   "attachment": "HairAttachment",
+   "tris": 1624,
+   "tone": "#422d20",
+   "tile": "renders/roblox/hair/6.png"
+  },
+  {
+   "id": 86095903432829,
+   "name": "Accessory (GrayOfficerStache)",
+   "attachment": "FaceFrontAttachment",
+   "tris": 884,
+   "tone": "#878787",
+   "tile": "renders/roblox/hair/7.png"
+  },
+  {
+   "id": 5919566275,
+   "name": "Santa Hat",
+   "attachment": "HatAttachment",
+   "tris": 800,
+   "tone": "#4e6f3f",
+   "tile": "renders/roblox/hair/8.png"
+  },
+  {
+   "id": 16768366082,
+   "name": "Accessory (Hair2Accessory)",
+   "attachment": "HairAttachment",
+   "tris": 3972,
+   "tone": "#6b1b15",
+   "tile": "renders/roblox/hair/9.png"
+  },
+  {
+   "id": 74671705389941,
+   "name": "Accessory (Jesus Long Hair & BeardAccessory)",
+   "attachment": "HairAttachment",
+   "tris": 1161,
+   "tone": "#543322",
+   "tile": "renders/roblox/hair/10.png"
+  },
+  {
+   "id": 17844708555,
+   "name": "Accessory (Hair)",
+   "attachment": "HairAttachment",
+   "tris": 3006,
+   "tone": "#a39791",
+   "tile": "renders/roblox/hair/11.png"
+  },
+  {
+   "id": 10154313766,
+   "name": "MeshPartAccessory",
+   "attachment": "HairAttachment",
+   "tris": 2286,
+   "tone": "#52382f",
+   "tile": "renders/roblox/hair/12.png"
+  },
+  {
+   "id": 14603381296,
+   "name": "MeshPartAccessory",
+   "attachment": "FaceCenterAttachment",
+   "tris": 3996,
+   "tone": "#d0ae93",
+   "tile": "renders/roblox/hair/13.png"
+  },
+  {
+   "id": 6794704014,
+   "name": "MeshPartAccessory",
+   "attachment": "HairAttachment",
+   "tris": 1960,
+   "tone": "#191919",
+   "tile": "renders/roblox/hair/14.png"
+  },
+  {
+   "id": 76933646020995,
+   "name": "Accessory (Swirly Playful Ponytail (Blonde))",
+   "attachment": "HairAttachment",
+   "tris": 3769,
+   "tone": "#efc3a7",
+   "tile": "renders/roblox/hair/15.png"
+  },
+  {
+   "id": 74692916709346,
+   "name": "Accessory (Short Layered Anime Girl Bob Hair (x))",
+   "attachment": "HairAttachment",
+   "tris": 4000,
+   "tone": "#721218",
+   "tile": "renders/roblox/hair/16.png"
+  },
+  {
+   "id": 114139072462798,
+   "name": "Accessory (MeshPart)",
+   "attachment": "HatAttachment",
+   "tris": 3991,
+   "tone": "#717170",
+   "tile": "renders/roblox/hair/17.png"
+  },
+  {
+   "id": 1080951,
+   "name": "BCHardHat",
+   "attachment": "HatAttachment",
+   "tris": 336,
+   "tone": "#93c6a5",
+   "tile": "renders/roblox/hair/18.png"
+  },
+  {
+   "id": 63690008,
+   "name": "Pal Hair",
+   "attachment": "HairAttachment",
+   "tris": 1562,
+   "tone": "#673503",
+   "tile": "renders/roblox/hair/19.png"
+  },
+  {
+   "id": 15069727041,
+   "name": "Accessory (Cube.012_Cube.018Accessory)",
+   "attachment": "HairAttachment",
+   "tris": 3996,
+   "tone": "#859588",
+   "tile": "renders/roblox/hair/20.png"
+  },
+  {
+   "id": 89711929575333,
+   "name": "Accessory (Meshes/z (302)Accessory)",
+   "attachment": "HatAttachment",
+   "tris": 2396,
+   "tone": "#717015",
+   "tile": "renders/roblox/hair/21.png"
+  },
+  {
+   "id": 101712749746998,
+   "name": "Accessory (wispy messy space buns)",
+   "attachment": "HairAttachment",
+   "tris": 3978,
+   "tone": "#7f7f7f",
+   "tile": "renders/roblox/hair/22.png"
+  },
+  {
+   "id": 91787485086383,
+   "name": "Accessory (hair buns)",
+   "attachment": "HairAttachment",
+   "tris": 3893,
+   "tone": "#f2f2f2",
+   "tile": "renders/roblox/hair/23.png"
+  },
+  {
+   "id": 84479358119746,
+   "name": "Accessory (glasses)",
+   "attachment": "FaceFrontAttachment",
+   "tris": 3510,
+   "tone": "#515152",
+   "tile": "renders/roblox/hair/24.png"
+  },
+  {
+   "id": 95848089772705,
+   "name": "Accessory (Red Cap)",
+   "attachment": "HatAttachment",
+   "tris": 2712,
+   "tone": "#c60c0e",
+   "tile": "renders/roblox/hair/25.png"
+  },
+  {
+   "id": 18612807700,
+   "name": "Accessory (Shipley Beard)",
+   "attachment": "FaceFrontAttachment",
+   "tris": 3978,
+   "tone": "#311d15",
+   "tile": "renders/roblox/hair/26.png"
+  },
+  {
+   "id": 1081366,
+   "name": "AstronautHelmet",
+   "attachment": "HatAttachment",
+   "tris": 839,
+   "tone": "#9e8aa4",
+   "tile": "renders/roblox/hair/27.png"
+  },
+  {
+   "id": 96968594526885,
+   "name": "Accessory (Chef Hat)",
+   "attachment": "HatAttachment",
+   "tris": 3940,
+   "tone": "#d7d7d7",
+   "tile": "renders/roblox/hair/28.png"
+  },
+  {
+   "id": 71242032892085,
+   "name": "Accessory (Anime Pigtails Doll Bangs Hair Girl)",
+   "attachment": "HairAttachment",
+   "tris": 3995,
+   "tone": "#1cadcc",
+   "tile": "renders/roblox/hair/29.png"
+  },
+  {
+   "id": 139952763739095,
+   "name": "Accessory (a)",
+   "attachment": "HairAttachment",
+   "tris": 3897,
+   "tone": "#0e0e0e",
+   "tile": "renders/roblox/hair/30.png"
+  },
+  {
+   "id": 97923423950017,
+   "name": "Accessory (SantaHat)",
+   "attachment": "HatAttachment",
+   "tris": 2002,
+   "tone": "#926161",
+   "tile": "renders/roblox/hair/31.png"
+  },
+  {
+   "id": 5645317235,
+   "name": "Sam HairAccessory",
+   "attachment": "HairAttachment",
+   "tris": 2381,
+   "tone": "#c69967",
+   "tile": "renders/roblox/hair/32.png"
+  },
+  {
+   "id": 13395037201,
+   "name": "BlackMetalSlickGlassesGrey",
+   "attachment": "HatAttachment",
+   "tris": 2621,
+   "tone": "#333333",
+   "tile": "renders/roblox/hair/33.png"
+  },
+  {
+   "id": 112754742554681,
+   "name": "Accessory (Spring Floral Bun Hair Accessory)",
+   "attachment": "HairAttachment",
+   "tris": 3958,
+   "tone": "#0e0e0e",
+   "tile": "renders/roblox/hair/34.png"
+  },
+  {
+   "id": 120285082486114,
+   "name": "Accessory (1.0 Kawaii Pink Bear Mailman Bag)",
+   "attachment": "BodyFrontAttachment",
+   "tris": 3096,
+   "tone": "#f5dac9",
+   "tile": "renders/roblox/hair/35.png"
+  },
+  {
+   "id": 129917196677493,
+   "name": "Accessory (mustache)",
+   "attachment": "FaceCenterAttachment",
+   "tris": 1132,
+   "tone": "#0a0a0a",
+   "tile": "renders/roblox/hair/36.png"
+  },
+  {
+   "id": 115390884320053,
+   "name": "Accessory (MeshPartAccessory)",
+   "attachment": "HatAttachment",
+   "tris": 2076,
+   "tone": "#da3e3f",
+   "tile": "renders/roblox/hair/37.png"
+  },
+  {
+   "id": 9343077757,
+   "name": "Kami Whitebeard\n",
+   "attachment": "FaceFrontAttachment",
+   "tris": 2022,
+   "tone": "#efeeee",
+   "tile": "renders/roblox/hair/38.png"
+  },
+  {
+   "id": 78195816190825,
+   "name": "Accessory (MeshPartAccessory)",
+   "attachment": "HairAttachment",
+   "tris": 1942,
+   "tone": "#141517",
+   "tile": "renders/roblox/hair/39.png"
+  },
+  {
+   "id": 6413944746,
+   "name": "Red Bear Beanie",
+   "attachment": "HatAttachment",
+   "tris": 1813,
+   "tone": "#cd787b",
+   "tile": "renders/roblox/hair/40.png"
+  },
+  {
+   "id": 10376960504,
+   "name": "Messy Hair",
+   "attachment": "HairAttachment",
+   "tris": 2172,
+   "tone": "#4f3320",
+   "tile": "renders/roblox/hair/41.png"
+  },
+  {
+   "id": 12596049503,
+   "name": "CatBraidAccessory",
+   "attachment": "HatAttachment",
+   "tris": 3994,
+   "tone": "#3d2113",
+   "tile": "renders/roblox/hair/42.png"
+  },
+  {
+   "id": 14921100234,
+   "name": "Horn.002Accessory",
+   "attachment": "HairAttachment",
+   "tris": 1354,
+   "tone": "#717171",
+   "tile": "renders/roblox/hair/43.png"
+  },
+  {
+   "id": 82104552249669,
+   "name": "Accessory (round glasses)",
+   "attachment": "HatAttachment",
+   "tris": 1358,
+   "tone": "#242424",
+   "tile": "renders/roblox/hair/44.png"
+  },
+  {
+   "id": 10934249985,
+   "name": "Rain Protection Hat",
+   "attachment": "HatAttachment",
+   "tris": 2044,
+   "tone": "#e8bd2d",
+   "tile": "renders/roblox/hair/45.png"
+  },
+  {
+   "id": 82563746282309,
+   "name": "Accessory (Hair Buns)",
+   "attachment": "HairAttachment",
+   "tris": 3810,
+   "tone": "#e69ead",
+   "tile": "renders/roblox/hair/46.png"
+  },
+  {
+   "id": 376548738,
+   "name": "BrownCharmerHair",
+   "attachment": "HairAttachment",
+   "tris": 1978,
+   "tone": "#442010",
+   "tile": "renders/roblox/hair/47.png"
+  }
+ ],
+ "props": [
+  {
+   "id": 14874085291,
+   "name": "Park Bench",
+   "creator": "Tammy5632",
+   "height": 2.9,
+   "size": [
+    4.68,
+    2.9,
+    4.68
+   ],
+   "tris": 5584,
+   "tile": "renders/roblox/props/0.png"
+  },
+  {
+   "id": 393609716,
+   "name": "Picnic bench",
+   "creator": "AeliteOfficial",
+   "height": 2.8,
+   "size": [
+    7,
+    2.8,
+    6.16
+   ],
+   "tris": 0,
+   "tile": "renders/roblox/props/1.png"
+  },
+  {
+   "id": 15077974482,
+   "name": "StreetLamp_A",
+   "creator": "BaNaNpO10",
+   "height": 12,
+   "size": [
+    1.1,
+    12,
+    2.94
+   ],
+   "tris": 1860,
+   "tile": "renders/roblox/props/2.png"
+  },
+  {
+   "id": 9523877223,
+   "name": "Park Trash Can",
+   "creator": "Disruptive Industries",
+   "height": 3.4,
+   "size": [
+    2.66,
+    3.4,
+    2.66
+   ],
+   "tris": 4284,
+   "tile": "renders/roblox/props/3.png"
+  },
+  {
+   "id": 16368315268,
+   "name": "MailBox",
+   "creator": "Trustedd2k",
+   "height": 4.2,
+   "size": [
+    1.91,
+    4.2,
+    1.34
+   ],
+   "tris": 158,
+   "tile": "renders/roblox/props/4.png"
+  },
+  {
+   "id": 115166383514065,
+   "name": "Picket fence",
+   "creator": "charlotttEridge801",
+   "height": 3.2,
+   "size": [
+    13.51,
+    3.2,
+    0.5
+   ],
+   "tris": 0,
+   "tile": "renders/roblox/props/5.png"
+  },
+  {
+   "id": 14355085874,
+   "name": "Hedge_Bush_Long",
+   "creator": "IhanAckerman",
+   "height": 3.4,
+   "size": [
+    6.04,
+    3.4,
+    1.35
+   ],
+   "tris": 1147,
+   "tile": "renders/roblox/props/6.png"
+  },
+  {
+   "id": 1353190583,
+   "name": "Flower Bush",
+   "creator": "Catmen126",
+   "height": 2.6,
+   "size": [
+    2.95,
+    2.6,
+    3.17
+   ],
+   "tris": 4676,
+   "tile": "renders/roblox/props/7.png"
+  },
+  {
+   "id": 5003870763,
+   "name": "Bush",
+   "creator": "Exp_p",
+   "height": 3.2,
+   "size": [
+    4.41,
+    3.2,
+    5.68
+   ],
+   "tris": 60,
+   "tile": "renders/roblox/props/8.png"
+  },
+  {
+   "id": 9053621191,
+   "name": "Flower Bed",
+   "creator": "DijoHuZIO",
+   "height": 1.6,
+   "size": [
+    2.89,
+    1.6,
+    7.09
+   ],
+   "tris": 59616,
+   "tile": "renders/roblox/props/9.png"
+  },
+  {
+   "id": 14012601044,
+   "name": "School Cafeteria Table",
+   "creator": "zzz_1551",
+   "height": 2.6,
+   "size": [
+    12.74,
+    2.6,
+    4.51
+   ],
+   "tris": 8056,
+   "tile": "renders/roblox/props/10.png"
+  },
+  {
+   "id": 13060448511,
+   "name": "School Chair and Desk",
+   "creator": "YaraNuumanSaadPlays",
+   "height": 2.8,
+   "size": [
+    2.37,
+    2.8,
+    2.64
+   ],
+   "tris": 640,
+   "tile": "renders/roblox/props/11.png"
+  },
+  {
+   "id": 15077805709,
+   "name": "Bookshelf",
+   "creator": "cool_robbie11111",
+   "height": 6,
+   "size": [
+    4,
+    6,
+    1.46
+   ],
+   "tris": 21048,
+   "tile": "renders/roblox/props/12.png"
+  },
+  {
+   "id": 10904552162,
+   "name": "SnackVendingMachine",
+   "creator": "Ligij",
+   "height": 6.4,
+   "size": [
+    2.78,
+    6.4,
+    3.2
+   ],
+   "tris": 5206,
+   "tile": "renders/roblox/props/13.png"
+  },
+  {
+   "id": 118079122259276,
+   "name": "Playground",
+   "creator": "Dekkco5495",
+   "height": 9,
+   "size": [
+    38.98,
+    9,
+    32.47
+   ],
+   "tris": 58704,
+   "tile": "renders/roblox/props/14.png"
+  },
+  {
+   "id": 741384218,
+   "name": "The Generic Park Bench with Seats",
+   "creator": "FoxyTheSaphradite",
+   "height": null,
+   "size": [
+    7.62,
+    4.54,
+    2.82
+   ],
+   "tris": 5644,
+   "tile": "renders/roblox/props/15.png"
+  },
+  {
+   "id": 393609716,
+   "name": "Park Bench",
+   "creator": "AeliteOfficial",
+   "height": null,
+   "size": [
+    10,
+    4,
+    8.8
+   ],
+   "tris": 0,
+   "tile": "renders/roblox/props/16.png"
+  },
+  {
+   "id": 77762841375058,
+   "name": "Park Bench",
+   "missing": true
+  },
+  {
+   "id": 14874085291,
+   "name": "Park Bench (with seats)",
+   "creator": "Tammy5632",
+   "height": null,
+   "size": [
+    7.32,
+    4.54,
+    7.32
+   ],
+   "tris": 5584,
+   "tile": "renders/roblox/props/18.png"
+  },
+  {
+   "id": 15472204631,
+   "name": "Street Lamp Light",
+   "creator": "BryanROBLOXgamer10",
+   "height": null,
+   "size": [
+    3.45,
+    38,
+    20.73
+   ],
+   "tris": 744,
+   "tile": "renders/roblox/props/19.png"
+  },
+  {
+   "id": 14212653287,
+   "name": "Street Lamp",
+   "creator": "9bsts",
+   "height": null,
+   "size": [
+    1.78,
+    16.37,
+    1.66
+   ],
+   "tris": 378,
+   "tile": "renders/roblox/props/20.png"
+  },
+  {
+   "id": 11146095708,
+   "name": "Street Lamp",
+   "creator": "BryanROBLOXgamer10",
+   "height": null,
+   "size": [
+    12,
+    22,
+    2
+   ],
+   "tris": 744,
+   "tile": "renders/roblox/props/21.png"
+  },
+  {
+   "id": 120540236673911,
+   "name": "Street and Park Lamps Pack",
+   "missing": true
+  },
+  {
+   "id": 7492027100,
+   "name": "Trash can",
+   "creator": "TacoMcRocco",
+   "height": null,
+   "size": [
+    3.39,
+    4.23,
+    3.39
+   ],
+   "tris": 876,
+   "tile": "renders/roblox/props/23.png"
+  },
+  {
+   "id": 17561363845,
+   "name": "Trash Can!",
+   "creator": "TheBRYCER103",
+   "height": null,
+   "size": [
+    2.25,
+    2.58,
+    2.25
+   ],
+   "tris": 20000,
+   "tile": "renders/roblox/props/24.png"
+  },
+  {
+   "id": 11508587471,
+   "name": "Trash Can",
+   "creator": "RTopix",
+   "height": null,
+   "size": [
+    2.7,
+    3.45,
+    2.7
+   ],
+   "tris": 4284,
+   "tile": "renders/roblox/props/25.png"
+  },
+  {
+   "id": 10902303038,
+   "name": "Trash can (Removed Virus)",
+   "creator": "Superyeti2802",
+   "height": null,
+   "size": [
+    5.68,
+    6.91,
+    8.74
+   ],
+   "tris": 2208,
+   "tile": "renders/roblox/props/26.png"
+  },
+  {
+   "id": 192553836,
+   "name": "Wooden Table",
+   "creator": "relaaxation",
+   "height": null,
+   "size": [
+    3.68,
+    2.64,
+    7.53
+   ],
+   "tris": 0,
+   "tile": "renders/roblox/props/27.png"
+  },
+  {
+   "id": 14003564911,
+   "name": "Old Wooden Table",
+   "creator": "zzz_1551",
+   "height": null,
+   "size": [
+    4.39,
+    2.7,
+    2.56
+   ],
+   "tris": 7312,
+   "tile": "renders/roblox/props/28.png"
+  },
+  {
+   "id": 9854108197,
+   "name": "Realistic Wooden Table",
+   "creator": "OKION12345",
+   "height": null,
+   "size": [
+    5.85,
+    3.89,
+    5.87
+   ],
+   "tris": 8564,
+   "tile": "renders/roblox/props/29.png"
+  },
+  {
+   "id": 1458975532,
+   "name": "Wooden Table and Chair set",
+   "creator": "FunkyGreenJean",
+   "height": null,
+   "size": [
+    5,
+    4.58,
+    9.98
+   ],
+   "tris": 118,
+   "tile": "renders/roblox/props/30.png"
+  },
+  {
+   "id": 5158346011,
+   "name": "Wooden Chair",
+   "creator": "CougarDaBoss",
+   "height": null,
+   "size": [
+    2.16,
+    4.68,
+    2.33
+   ],
+   "tris": 1846,
+   "tile": "renders/roblox/props/31.png"
+  },
+  {
+   "id": 4141528973,
+   "name": "Wooden Chair (Mesh)",
+   "creator": "bearduckmonkey",
+   "height": null,
+   "size": [
+    2.13,
+    4,
+    1.84
+   ],
+   "tris": 1184,
+   "tile": "renders/roblox/props/32.png"
+  },
+  {
+   "id": 16041491017,
+   "name": "Old Wooden Chair",
+   "creator": "1likeflow3rs",
+   "height": null,
+   "size": [
+    2.38,
+    5.36,
+    2.35
+   ],
+   "tris": 58462,
+   "tile": "renders/roblox/props/33.png"
+  },
+  {
+   "id": 81846432663858,
+   "name": "Realistic Wooden Chair Seatable",
+   "creator": "UncIeTripleTSahur",
+   "height": null,
+   "size": [
+    2.3,
+    4,
+    1.91
+   ],
+   "tris": 0,
+   "tile": "renders/roblox/props/34.png"
+  },
+  {
+   "id": 10297434383,
+   "name": "Mailbox",
+   "creator": "SplatooonGO",
+   "height": null,
+   "size": [
+    1.04,
+    5.21,
+    2.58
+   ],
+   "tris": 1080,
+   "tile": "renders/roblox/props/35.png"
+  },
+  {
+   "id": 4893515655,
+   "name": "Classic Mailbox",
+   "creator": "emil411s",
+   "height": null,
+   "size": [
+    1.07,
+    4.79,
+    1.85
+   ],
+   "tris": 806,
+   "tile": "renders/roblox/props/36.png"
+  },
+  {
+   "id": 16368315268,
+   "name": "Stud MailBox",
+   "creator": "Trustedd2k",
+   "height": null,
+   "size": [
+    2.2,
+    4.85,
+    1.55
+   ],
+   "tris": 158,
+   "tile": "renders/roblox/props/37.png"
+  },
+  {
+   "id": 5170465677,
+   "name": "Old Art Mailbox (Hello Neighbor)",
+   "creator": "KaiDatGuyyy",
+   "height": null,
+   "size": [
+    0.98,
+    5.97,
+    2.39
+   ],
+   "tris": 344,
+   "tile": "renders/roblox/props/38.png"
+  },
+  {
+   "id": 8092188374,
+   "name": "Mesh Wooden Fence",
+   "creator": "logoffkid",
+   "height": null,
+   "size": [
+    1.05,
+    3.25,
+    11.42
+   ],
+   "tris": 3436,
+   "tile": "renders/roblox/props/39.png"
+  },
+  {
+   "id": 16528184461,
+   "name": "Wooden Fence",
+   "creator": "2races",
+   "height": null,
+   "size": [
+    9.94,
+    7.2,
+    0.64
+   ],
+   "tris": 7552,
+   "tile": "renders/roblox/props/40.png"
+  },
+  {
+   "id": 9670876396,
+   "name": "Wooden Fence",
+   "creator": "Depried",
+   "height": null,
+   "size": [
+    0.75,
+    4.5,
+    8.25
+   ],
+   "tris": 0,
+   "tile": "renders/roblox/props/41.png"
+  },
+  {
+   "id": 3630530894,
+   "name": "Wooden Fence",
+   "creator": "Eikezan",
+   "height": null,
+   "size": [
+    0.73,
+    5.8,
+    19.6
+   ],
+   "tris": 320,
+   "tile": "renders/roblox/props/42.png"
+  },
+  {
+   "id": 66229919,
+   "name": "Wooden Crate / Box",
+   "creator": "DJKK",
+   "height": null,
+   "size": [
+    4,
+    4,
+    4
+   ],
+   "tris": 0,
+   "tile": "renders/roblox/props/43.png"
+  },
+  {
+   "id": 182451181,
+   "name": "Wooden Crate",
+   "creator": "Quenty",
+   "height": null,
+   "size": [
+    4,
+    4,
+    4
+   ],
+   "tris": 0,
+   "tile": "renders/roblox/props/44.png"
+  },
+  {
+   "id": 137577456185908,
+   "name": "Wooden Crates",
+   "creator": "moarterstudios",
+   "height": null,
+   "size": [
+    4.49,
+    6.78,
+    12.16
+   ],
+   "tris": 540,
+   "tile": "renders/roblox/props/45.png"
+  },
+  {
+   "id": 8419520099,
+   "name": "realistic wooden crate",
+   "creator": "TicTacimabigmac",
+   "height": null,
+   "size": [
+    8.59,
+    6.54,
+    10.72
+   ],
+   "tris": 6538,
+   "tile": "renders/roblox/props/46.png"
+  },
+  {
+   "id": 8704290264,
+   "name": "Potted Plant",
+   "creator": "d_ytme",
+   "height": null,
+   "size": [
+    3.75,
+    5.9,
+    3.6
+   ],
+   "tris": 2660,
+   "tile": "renders/roblox/props/47.png"
+  },
+  {
+   "id": 10758068779,
+   "name": "Potted Plant",
+   "creator": "PuggleyCake",
+   "height": null,
+   "size": [
+    6.17,
+    11.75,
+    5.92
+   ],
+   "tris": 4482,
+   "tile": "renders/roblox/props/48.png"
+  },
+  {
+   "id": 13549877423,
+   "name": "Potted plant",
+   "creator": "Chuba7",
+   "height": null,
+   "size": [
+    7.79,
+    9.16,
+    7.62
+   ],
+   "tris": 4579,
+   "tile": "renders/roblox/props/49.png"
+  },
+  {
+   "id": 13218937353,
+   "name": "Potted Plant",
+   "creator": "maadhouse",
+   "height": null,
+   "size": [
+    2.93,
+    5.72,
+    2.93
+   ],
+   "tris": 52661,
+   "tile": "renders/roblox/props/50.png"
+  },
+  {
+   "id": 11935183890,
+   "name": "Wooden Sign Post",
+   "creator": "ImAvafe",
+   "height": null,
+   "size": [
+    5.04,
+    8,
+    0.36
+   ],
+   "tris": 188,
+   "tile": "renders/roblox/props/51.png"
+  },
+  {
+   "id": 1386630147,
+   "name": "Sign Post",
+   "creator": "PeerlesslyHinged",
+   "height": null,
+   "size": [
+    0.1,
+    6.8,
+    0.4
+   ],
+   "tris": 4158,
+   "tile": "renders/roblox/props/52.png"
+  },
+  {
+   "id": 4756645545,
+   "name": "Wooden sign post like always",
+   "creator": "ProGuesty123",
+   "height": null,
+   "size": [
+    2.26,
+    12.62,
+    9.35
+   ],
+   "tris": 118,
+   "tile": "renders/roblox/props/53.png"
+  },
+  {
+   "id": 91421400235201,
+   "name": "FREE Blank Street Sign Post - Low Poly (AD Supply)",
+   "creator": "dean_beastmode",
+   "height": null,
+   "size": [
+    2.6,
+    11.5,
+    2.6
+   ],
+   "tris": 0,
+   "tile": "renders/roblox/props/54.png"
+  },
+  {
+   "id": 11090194940,
+   "name": "barrel fire",
+   "creator": "Garcello_jackson8791",
+   "height": null,
+   "size": [
+    4.3,
+    4.77,
+    4.26
+   ],
+   "tris": 10400,
+   "tile": "renders/roblox/props/55.png"
+  },
+  {
+   "id": 72979078684159,
+   "name": "Barrel, Crates, Lights [Silvergarden]",
+   "missing": true
+  },
+  {
+   "id": 3678395320,
+   "name": "Wood Barrel",
+   "creator": "littleboy55555",
+   "height": null,
+   "size": [
+    3.99,
+    4.42,
+    3.99
+   ],
+   "tris": 2444,
+   "tile": "renders/roblox/props/57.png"
+  },
+  {
+   "id": 13018691172,
+   "name": "Barrels and Crates",
+   "creator": "Ashbashthesmash",
+   "height": null,
+   "size": [
+    12.27,
+    6.24,
+    12.07
+   ],
+   "tris": 27984,
+   "tile": "renders/roblox/props/58.png"
+  },
+  {
+   "id": 470991413,
+   "name": "Fire Hydrant",
+   "creator": "Beyond The Block Development",
+   "height": null,
+   "size": [
+    1.66,
+    2.8,
+    1.58
+   ],
+   "tris": 6968,
+   "tile": "renders/roblox/props/59.png"
+  },
+  {
+   "id": 8220444536,
+   "name": "fire hydrant",
+   "creator": "LoganPlayz907",
+   "height": null,
+   "size": [
+    2.4,
+    4.1,
+    2.4
+   ],
+   "tris": 0,
+   "tile": "renders/roblox/props/60.png"
+  },
+  {
+   "id": 10202368997,
+   "name": "Fire Hydrant",
+   "creator": "N00BLANCE",
+   "height": null,
+   "size": [
+    1.32,
+    2.41,
+    0.64
+   ],
+   "tris": 51440,
+   "tile": "renders/roblox/props/61.png"
+  },
+  {
+   "id": 11686440158,
+   "name": "Fire Hydrant",
+   "creator": "4w4qz",
+   "height": null,
+   "size": [
+    1.87,
+    3.97,
+    2.28
+   ],
+   "tris": 1864,
+   "tile": "renders/roblox/props/62.png"
+  },
+  {
+   "id": 83875161606266,
+   "name": "Planter Pot Set",
+   "missing": true
+  },
+  {
+   "id": 129911623862094,
+   "name": "15 Fantasy Plant Pots & Planters Pack",
+   "missing": true
+  },
+  {
+   "id": 136283521658288,
+   "name": "Pots And Planter Boxes Made By Zelgraz",
+   "missing": true
+  },
+  {
+   "id": 2210667961,
+   "name": "Planter with Violet Bushes (with flowers)",
+   "creator": "FizzyKitty28",
+   "height": null,
+   "size": [
+    13.58,
+    6.06,
+    6.5
+   ],
+   "tris": 16800,
+   "tile": "renders/roblox/props/66.png"
+  },
+  {
+   "id": 89443275950579,
+   "name": "Automatic Bollard System",
+   "missing": true
+  },
+  {
+   "id": 80601099354527,
+   "name": "CONCRETE BOLLARD [BARRIER] - THEDARKNUT01",
+   "missing": true
+  },
+  {
+   "id": 5173525917,
+   "name": "Bollard",
+   "creator": "2664k",
+   "height": null,
+   "size": [
+    0.91,
+    5.58,
+    1
+   ],
+   "tris": 0,
+   "tile": "renders/roblox/props/69.png"
+  },
+  {
+   "id": 115942669533764,
+   "name": "Bollard Pack V1",
+   "creator": "sirnolag",
+   "height": null,
+   "size": [
+    3.67,
+    3.75,
+    6.4
+   ],
+   "tris": 0,
+   "tile": "renders/roblox/props/70.png"
+  }
+ ],
+ "clips": [
+  {
+   "name": "idle",
+   "length": 1,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 21,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "look",
+   "length": 2,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 5,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "walk",
+   "length": 0.667,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 22,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "jump",
+   "length": 0.625,
+   "loop": false,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 19,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "fall",
+   "length": 0.65,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 15,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "sit",
+   "length": 2,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 2,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "wave",
+   "length": 1.5,
+   "loop": false,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 47,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "point",
+   "length": 1.125,
+   "loop": false,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 34,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "cheer",
+   "length": 1.042,
+   "loop": false,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 32,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "laugh",
+   "length": 1.125,
+   "loop": false,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 34,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "dance",
+   "length": 1.15,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 25,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "climb",
+   "length": 0.458,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 11,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "hold",
+   "length": 0.5,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 3,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "dance2",
+   "length": 2.167,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 45,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "dance3",
+   "length": 0.958,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 21,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "slash",
+   "length": 0.5,
+   "loop": false,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 4,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "lunge",
+   "length": 1.5,
+   "loop": false,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 3,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "confused",
+   "length": 4.267,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 129,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "relief",
+   "length": 3.9,
+   "loop": false,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 118,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "whoa",
+   "length": 3.3,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 100,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "clap",
+   "length": 3.8,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 115,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "biglaugh",
+   "length": 7.8,
+   "loop": false,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 469,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "hello",
+   "length": 1.9,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 7,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "skip",
+   "length": 1.233,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 38,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "takel",
+   "length": 0.8,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 25,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "run",
+   "length": 0.533,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 17,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "sneak",
+   "length": 1.267,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 77,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "crouch",
+   "length": 1.367,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 16,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "sadwalk",
+   "length": 4,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 5,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "chair",
+   "length": 1.733,
+   "loop": false,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 3,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "sleep",
+   "length": 4.5,
+   "loop": true,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 5,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "eat",
+   "length": 2.933,
+   "loop": false,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 7,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "drink",
+   "length": 1,
+   "loop": false,
+   "parts": [
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 13,
+   "source": "tse r6.json"
+  },
+  {
+   "name": "wave (Animate)",
+   "length": 1.5,
+   "loop": false,
+   "parts": [
+    "Head",
+    "HumanoidRootPart",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 47,
+   "source": "id 128777973"
+  },
+  {
+   "name": "walk (Animate)",
+   "length": 0.667,
+   "loop": true,
+   "parts": [
+    "Head",
+    "HumanoidRootPart",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 22,
+   "source": "id 180426354"
+  },
+  {
+   "name": "idle (Animate)",
+   "length": 1,
+   "loop": true,
+   "parts": [
+    "Head",
+    "HumanoidRootPart",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 21,
+   "source": "id 180435571"
+  }
+ ],
+ "surface": {
+  "materials": 288,
+  "bad": []
+ },
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "tile": 390
+}
