@@ -4,7 +4,7 @@
  "shots": [
   {
    "shot": "G1_superwide",
-   "sPerFrame": 2.23,
+   "sPerFrame": 1.582,
    "pos": [
     -0.6,
     4.7,
@@ -19,7 +19,7 @@
   },
   {
    "shot": "G2_heroCU",
-   "sPerFrame": 3.402,
+   "sPerFrame": 2.441,
    "pos": [
     9.3,
     3.95,
@@ -35,7 +35,7 @@
   },
   {
    "shot": "G3_drone",
-   "sPerFrame": 1.202,
+   "sPerFrame": 0.852,
    "pos": [
     0,
     52,
@@ -49,7 +49,7 @@
    "triangles": 729146
   }
  ],
- "loadSeconds": 2.341,
+ "loadSeconds": 1.427,
  "build": {
   "fallbacks": [
    "prop golden_flag: coded"
@@ -66,14 +66,14 @@
   "bake": {
    "meshes": 489,
    "vertices": 36520,
-   "ms": 217
+   "ms": 140
   },
   "props": {
    "models": 38,
    "coded": 3
   },
   "prims": 494,
-  "ms": 843,
+  "ms": 565,
   "horizon": [
    0.378,
    0.449,
