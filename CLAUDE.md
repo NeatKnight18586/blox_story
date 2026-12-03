@@ -1,5 +1,5 @@
 # CLAUDE.md — blox_story engine
-Read RULEBOOK.md first, then docs/PRODUCTION.md (the studio-quality standard, every episode), then only the files your prompt names. Old briefs/specs are in docs/archive/ (reference only).
+Read NEXT.md (current state + what we are building) first, then RULEBOOK.md, then docs/PRODUCTION.md (the studio-quality standard, every episode), then only the files your prompt names. Old briefs/specs are in docs/archive/ (reference only).
 
 - Find code via CODEMAP.md (`npm run codemap`) + `grep -n`; reusable pieces: docs/LIBRARY.md (add one line per new piece).
 - Frozen: `stories/names100/**`, `production/render.js`, existing module behaviour; extend via new opt-in options. `npm test` stays green.
