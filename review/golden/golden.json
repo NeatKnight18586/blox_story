@@ -4,93 +4,97 @@
  "shots": [
   {
    "shot": "G1_superwide",
-   "sPerFrame": 2.782,
+   "sPerFrame": 3.444,
    "pos": [
-    -2.64,
-    30,
-    46.49
+    -2.5,
+    26.5,
+    41.49
    ],
    "look": [
-    -2.38,
-    25.8,
-    37.42
+    -2.23,
+    22.3,
+    32.42
    ],
-   "triangles": 1490892,
+   "triangles": 1058722,
    "palette": {
     "kind": "superWide",
     "fov": 83.27,
     "dof": 0.12,
-    "fails": [],
+    "fails": [
+     "183 people in frame (≥ 350)"
+    ],
     "measure": {
      "kind": "superWide",
      "pitch": -24.81,
      "fov": 83.2671,
-     "face": 0.0158,
-     "eyeY": 0.7535,
-     "faceX": 0.5,
+     "face": 0.0226,
+     "eyeY": 0.793,
+     "faceX": 0.4977,
      "head": {
-      "x0": 0.473,
-      "x1": 0.5269,
-      "y0": 0.7455,
-      "y1": 0.7614
+      "x0": 0.4454,
+      "x1": 0.55,
+      "y0": 0.7775,
+      "y1": 0.8001
      },
      "headInside": true,
      "bodyInside": true,
-     "subjectDepth": 30.6144,
-     "turn": 36.7,
-     "anchorY": 0.3184,
+     "subjectDepth": 24.7759,
+     "turn": 36.5,
+     "anchorY": 0.2973,
      "layers": 2,
-     "crowdInFrame": 371,
+     "crowdInFrame": 183,
      "sky": 0.24
     }
    }
   },
   {
    "shot": "G2_volzeCU",
-   "sPerFrame": 3.644,
+   "sPerFrame": 4.733,
    "pos": [
-    -2,
-    4.36,
-    28.36
+    -2.46,
+    4.06,
+    29.11
    ],
    "look": [
-    -2,
-    4.08,
-    24.5
+    -2.05,
+    3.73,
+    24.42
    ],
-   "triangles": 1490892,
+   "triangles": 1058722,
    "headFrac": 0.37,
    "palette": {
     "kind": "volzeCU",
     "fov": 46.21,
     "dof": 0.8,
-    "fails": [],
+    "fails": [
+     "the face is cut by a frame edge"
+    ],
     "measure": {
      "kind": "volzeCU",
      "pitch": -4.09,
      "fov": 46.2127,
-     "face": 0.37,
+     "face": 0.3701,
      "eyeY": 0.3333,
      "faceX": 0.5,
      "head": {
-      "x0": 0.051,
-      "x1": 0.949,
-      "y0": 0.1462,
-      "y1": 0.5163
+      "x0": -0.0901,
+      "x1": 1.0623,
+      "y0": 0.0544,
+      "y1": 0.4245
      },
-     "headInside": true,
+     "headInside": false,
      "bodyInside": false,
-     "subjectDepth": 3.8295,
-     "turn": 35,
-     "layers": 4,
-     "crowdInFrame": 134,
+     "subjectDepth": 4.6713,
+     "turn": 40,
+     "layers": 3,
+     "crowdInFrame": 68,
      "sky": 0.4162
     }
    }
   },
   {
    "shot": "G3_highDrone",
-   "sPerFrame": 2.448,
+   "sPerFrame": 2.938,
    "pos": [
     -2.32,
     34,
@@ -101,7 +105,7 @@
     25.17,
     24.75
    ],
-   "triangles": 1490892,
+   "triangles": 1058722,
    "palette": {
     "kind": "highDrone",
     "fov": 62.73,
@@ -111,28 +115,28 @@
      "kind": "highDrone",
      "pitch": -62,
      "fov": 62.7266,
-     "face": 0.0061,
-     "eyeY": 0.7736,
-     "faceX": 0.5,
+     "face": 0.0073,
+     "eyeY": 0.7726,
+     "faceX": 0.497,
      "head": {
-      "x0": 0.4575,
-      "x1": 0.5425,
-      "y0": 0.7705,
+      "x0": 0.4307,
+      "x1": 0.5631,
+      "y0": 0.7693,
       "y1": 0.7766
      },
      "headInside": true,
      "bodyInside": true,
-     "subjectDepth": 28.2537,
-     "turn": 38.8,
+     "subjectDepth": 28.4984,
+     "turn": 38.1,
      "anchorY": 0.2,
      "layers": 1,
-     "crowdInFrame": 154,
+     "crowdInFrame": 75,
      "sky": 0
     }
    }
   }
  ],
- "loadSeconds": 1.035,
+ "loadSeconds": 1.22,
  "build": {
   "fallbacks": [
    "prop golden_flag: coded"
@@ -149,40 +153,40 @@
   "bake": {
    "meshes": 489,
    "vertices": 40664,
-   "ms": 135
+   "ms": 140
   },
   "props": {
    "models": 38,
    "coded": 3
   },
   "prims": 494,
-  "ms": 493,
+  "ms": 553,
   "horizon": [
    0.378,
    0.449,
    0.633
   ],
   "hero": {
-   "beveled": 5,
-   "materials": 6,
+   "beveled": 0,
+   "materials": 20,
    "strippedMaps": 0,
-   "height": 5.23,
+   "height": 6.42,
    "head": [
-    1.65,
-    1.2,
-    1.65
+    2.59,
+    1.43,
+    2.53
    ]
   },
-  "crowd": 404,
+  "crowd": 205,
   "crowdKit": {
-   "members": 404,
-   "draws": 31,
+   "members": 205,
+   "draws": 32,
    "hairStyles": 12,
    "shirtFabrics": 6,
    "pantFabrics": 4,
-   "outfits": 306
+   "outfits": 180
   },
-  "crowdMinGap": 0.317,
+  "crowdMinGap": 0.311,
   "bust": {
    "box": [
     0,
@@ -196,20 +200,16 @@
   "frames": 360,
   "w": 270,
   "h": 480,
-  "seconds": 581.841,
+  "seconds": 541.494,
   "blurFrames": 65,
   "blur": [
    [
-    106,
-    3
-   ],
-   [
     107,
-    8
+    6
    ],
    [
     108,
-    16
+    11
    ],
    [
     109,
@@ -265,7 +265,7 @@
    ],
    [
     122,
-    9
+    7
    ],
    [
     236,
@@ -277,11 +277,11 @@
    ],
    [
     238,
-    6
+    7
    ],
    [
     239,
-    7
+    8
    ],
    [
     240,
@@ -341,11 +341,11 @@
    ],
    [
     254,
-    7
+    8
    ],
    [
     255,
-    6
+    7
    ],
    [
     256,
@@ -353,7 +353,7 @@
    ],
    [
     257,
-    5
+    6
    ],
    [
     258,
@@ -365,7 +365,7 @@
    ],
    [
     260,
-    5
+    6
    ],
    [
     261,
@@ -417,7 +417,7 @@
    ],
    [
     273,
-    5
+    6
    ],
    [
     274,
@@ -441,7 +441,7 @@
    ],
    [
     279,
-    4
+    5
    ],
    [
     280,
@@ -457,10 +457,14 @@
    ],
    [
     283,
+    4
+   ],
+   [
+    284,
     3
    ]
   ],
-  "mp4": "review/golden/S2-flight.mp4"
+  "mp4": "review/golden/H1b-flight.mp4"
  },
  "errors": [
   "Failed to load resource: the server responded with a status of 404 (Not Found)"
