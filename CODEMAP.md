@@ -93,7 +93,8 @@ engine/fixtures/flight/rail-test-cues.json — nominal words for the gates (no v
 engine/fixtures/flight/rail-test.json — CAMERA V2 flight rail test (engine/fixtures/flight/make-rail-test.js). No story: placeholder troupe, nominal words (stop.word) at stop.t.
 engine/fixtures/golden/golden.js — S1 LOOK golden set (docs/STUDY_VOLZE.md §9): the Downtown plaza in look5 (code = glue; the plaza is data).
 engine/fixtures/golden/plaza.json — S1 LOOK golden set (docs/STUDY_VOLZE.md §9): Downtown plaza + Governor's Hall as a parts/location.js location. Every surface the golden came
-engine/fixtures/golden/shots.json — S2b golden set (owner 2026-12-03, docs/STUDY_VOLZE.md §9 S2): three 1080x1920 stills SOLVED by the camtpl.js shot palette (never typed coord
+engine/fixtures/golden/shots.json — S2b golden set (owner 2026-12-03, docs/STUDY_VOLZE.md \u00a79 S2): three 1080x1920 stills SOLVED by the camtpl.js shot palette (never typed 
+engine/fixtures/hero/body.js — HERO v2 BODY turntable + face set (docs/hero/HERO_V2.md; driven by scripts/v2/herobody.js).
 engine/fixtures/hero/head.js — HERO v2 HEAD turntable (docs/hero/HERO_V2.md; driven by scripts/v2/herohead.js).
 engine/fixtures/kit1/demo.json — Kit 1 demo: HDRI backdrop (venice_sunset), lowWide -> scaleReveal -> povScope, 60 fps, realism street via parts/location.js. No captions, no
 engine/fixtures/kit1/world.js — Kit 1 demo world: the Phase R realism street (street-procedural.json) built by parts/location.js.
@@ -123,6 +124,7 @@ engine/fixtures/realism/street-cc0.json — CC0 version: Poly Haven photo-scan p
 engine/fixtures/realism/street-layout.json — Phase R test street: shared modules + layout (data). Street runs along -z, ground y 0, facades x = +-9; actor ~4.2 tall.
 engine/fixtures/realism/street-procedural.json — Today's procedural version: generated 512 px patterns (parts/materials.js std), gradient sky dome + its env, same light rig.
 engine/fixtures/realism/street.js — Phase R test scene (code = generic glue only; the street is data).
+engine/fixtures/roblox/sheet.js — R1 ROBLOX review page (scripts/v2/roblox-sheet.js drives it): every curated (or candidate) Roblox
 engine/fixtures/segments/beastYard.json — tuft 4A: beastYard alone (reference for the segment)
 engine/fixtures/segments/festivalPlaza.json — tuft 4A: festivalPlaza alone (reference for the segment)
 engine/fixtures/segments/homeDining.json — tuft 4A: homeDining alone (reference for the segment)
@@ -193,6 +195,7 @@ engine/motion5b.js — Look 5b motion (pure maths; the renderer applies it). Opt
 engine/nolabels.js — owner rule "no labels" (docs/season1/SEASON_1.md §2c; permanent from episode 1). Pure.
 engine/outline.js — Look Signature outline pass (opt-in: looks4.json `<preset>.v4.outline` or spec `outline`: off | classic | classicPlus).
 engine/overhead.js — in-game overlays of our own design (docs/V2_BRIEF.md §6.6): camera-facing
+engine/paint5.js — H1d CLOTHING PAINT (owner 2026-12-03, STUDY_VOLZE V10 amended): characters wear classic Roblox clothing paint, like a shirt / pants
 engine/pile6.json — E2b frozen pile (scripts/v2/pile-solve.js): one soft mound of R15 bodies dropped into place; every pair ≤ 0.1 interpenetration.
 engine/plancheck.js — the shot-plan rules of docs/V2_BRIEF.md §5.2 as a pure function (scripts/v2/plan.js
 engine/plancheck5.js — format v5 plan rules (pure), run by v2:plan for `format: 5` and `format: 6` specs. Errors are strings.
@@ -207,6 +210,7 @@ engine/r6.js — rigid classic R6 rig (opt-in spec `rig: 'r6'`, owner 2026-11-24
 engine/r6clips.js — L3 ROBLOX MOVEMENT LIBRARY (owner 2026-12-02, PRODUCTION §B2–B4). Pure data clips on the JOINT-FIXED R6 rig
 engine/r6keys.js — authored classic R6 key poses (owner 2026-11-24: rigid R6, no bends). Data only: acting6 P() specs on
 engine/readcheck.js — owner readability checks (egg preview pass 2, 2026-11-14): they judge the RENDERED frame, not the
+engine/roblox.js — R1 ROBLOX ASSET LAYER (owner D5–D10, docs/STUDY_VOLZE.md §10). Opt-in; nothing loads it unless a spec / fixture asks.
 engine/ruleui.js — rule UI anywhere (Amendment A4 C). Any tag, stat, bar, icon, card, checklist or plate attaches to ANY
 engine/seasoncheck.js — Amendment A4 §E season gates + the A5 framing and uiSize gates, as a pure function.
 engine/stage1g.js — plain studio stage for the Phase 1G review cells (scripts/v2/fearbell1g-gate.js): creatures (parts/creatures.js),
@@ -237,6 +241,7 @@ avatar-style/governor.js — THE GOVERNOR's kit (Phase 1F, owner-approved design
 avatar-style/hair.js — chunky game hair (docs/V2_BRIEF.md §6.3). Each style is ONE merged,
 avatar-style/hair3.js — hair v3 (Amendment A4 G1), opt-in (`hair: {style, color, v: 3}` or preset `hairStyle: 'v3'`).
 avatar-style/hair4.js — hair v4 (Amendment A5 §A): sculpted hair. A hairstyle is a few BIG smooth volumes, not many thin
+avatar-style/herobody.js — HERO v2 BODY kits (docs/hero/HERO_V2.md BODY; opt-in preset `bodyKit: 'hero2'` = Casual (shipped) | 'hero2-hoodie' (library), Actor v5 / R6)
 avatar-style/herohead.js — HERO v2 HEAD kit (docs/hero/HERO_V2.md HEAD, owner design 2026-12-03; opt-in preset `headKit: 'hero2'`).
 avatar-style/hourglass.js — modest hourglass R6 torso for ADULT_F (owner 2026-11-24, `torsoShape: 'hourglass'`): waist −8 %, hips +4 %, smooth taper; adult_f only, neve
 avatar-style/loft.js — E2-A1f ORGANIC part kind `mesh: 'loft'` (opt-in, creature6 path; pure geometry, no DOM): a smooth subdivided
@@ -444,6 +449,9 @@ scripts/v2/hero-gates.js — format v4 Phase 1b hero checks → review/v4/hero-g
 scripts/v2/hero-sheet.js — format v4 review sheets (390 px phone width; Phase 1b redo):
 scripts/v2/hero6-gates.js — P1/P1b gates for Actor v6 (iconic R15) → review/hero6/gates.json (node + three, no browser; the seam
 scripts/v2/hero6-sheet.js — P1b review sheets for Actor v6 (iconic blocky R15), the hero (cast/hero6.json HERO = variant B)
+scripts/v2/herobody.js — HERO v2 BODY + FACES gates and stills (docs/hero/HERO_V2.md BODY + Face set; engine/fixtures/hero/body.html):
+scripts/v2/herobrows.js — HERO v2 brow gate (owner H1b review): no brow (and no eye) sample is hidden by the hair or the hat from any turntable angle.
+scripts/v2/herocolour.js — HERO v2 RENDERED-colour calibration (owner H1b round 2): the sweater and the pants must LOOK like the owner's Casual reference in the
 scripts/v2/herohead.js — HERO v2 HEAD gate + turntable (docs/hero/HERO_V2.md HEAD; engine/fixtures/hero):
 scripts/v2/joints.js — L3 R6 JOINT GATE (owner rule PRODUCTION §B1): every authored R6 key (engine/r6keys.js, key / settle / antic),
 scripts/v2/kit2-fixtures.js — tuft 2B kit fixtures → engine/fixtures/beasts2/*.json (+ picks.json): every shot on camera 'cine'
@@ -469,7 +477,9 @@ scripts/v2/railreport.js — CAMERA V2 flight rail report for a format 8 spec (e
 scripts/v2/read.js — npm run v2:read -- --story <slug> [--spec <episode.json>] [--out <json>]   (owner readability checks, egg preview pass 2)
 scripts/v2/realism.js — Phase R spike measure: for each location (street-procedural, street-cc0) renders the 3 test shots,
 scripts/v2/render.js — render an episode's frames (docs/V2_BRIEF.md §5.4).
+scripts/v2/roblox-fetch.js — R1 ROBLOX ASSET LAYER (owner D5–D10, docs/STUDY_VOLZE.md §10): download the Roblox items listed in
 scripts/v2/roblox-gates.js — tuft 4C gates for `grade: 'roblox'` (engine/cinelook.js ROBLOX) → review/tuft/roblox-gates.json.
+scripts/v2/roblox-sheet.js — R1 ROBLOX review material (engine/fixtures/roblox): every curated Roblox hair on a classic R6 crowd head
 scripts/v2/seekcheck.js — npm run v2:seek -- --story <slug> | --spec <episode.json> [--shots S38,S49] [--frames 1200,1300] [--fresh]
 scripts/v2/segments-fixture.js — tuft 4A test fixture: engine/fixtures/segments/{three,<loc>}.json. `three` = beastYard → homeDining → festivalPlaza
 scripts/v2/segments.js — multi-location episodes by SEGMENTS (tuft 4A). A spec with `locations: [..]` is NOT one merged world:
@@ -527,8 +537,9 @@ cast/deer-t5.json — Too-tall deer: plain deer head, modest 6-point rack, uprig
 cast/deer-t6.json — Control: cast/deer.json v2 with the torso as tapered boxes (no egg), the skull recoloured bone-grey #9E9584, hinge balls removed, finger kno
 cast/deer.json — THE DEER (99nights, E2-A1g WENDIGO-STYLE redesign, our own original build): a heavy hunched forest giant — broad shoulders and humped upper 
 cast/governor.json — Phase 1F (owner-approved design, a mix of A + B): THE GOVERNOR, recurring comic rule-maker, slot GOVERNOR. Rigid classic R6 (Actor v5, satin
-cast/hero-v2.json — HERO v2 (owner-approved design 2026-12-03, docs/hero/HERO_V2.md). H1a: the HEAD only (skin, bucket hat + propeller, Blender hair GLB; headKi
-cast/hero.json — Format v4 (owner, 2026-11-15): the hero, slot HERO, in every episode from 2 on. Actor v5 (classic R6), first-person narrator. Bare yellow he
+cast/hero-v1.json — Format v4 (owner, 2026-11-15): the hero, slot HERO, in every episode from 2 on. Actor v5 (classic R6), first-person narrator. Bare yellow he
+cast/hero-v2.json — Alias of cast/hero.json (the shipped hero since H1b); kept so H1a fixtures keep working.
+cast/hero.json — HERO v2 (owner-approved 2026-12-03, docs/hero/HERO_V2.md): the shipped hero. Actor v5 (classic R6). Head kit 'hero2' (bucket hat, propeller,
 cast/hero6.json — P1b (owner, 2026-11-20): the hero on Actor v6 (iconic blocky R15, body6.js). HERO = variant B, the default: charcoal sleeve over UpperArm + 
 cast/touchgrass.json — Touch Grass cast (E0): body v5, faces v5, hair v4; generated by scripts/v2/touchgrass-cast.py. Real-world LEO/TOWN colours have saturation <
 cast/toyhouse.json — Format v5 Phase 3b: the Toy House cast (body5, faces v5, hair v4), generated by scripts/v2/toycast.js. Outfits are snapped ≥ 90 RGB from the
