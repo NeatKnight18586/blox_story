@@ -108,7 +108,7 @@ export const plasticSpec = (m, P = LOOK5.plastic) => ({roughness: P.roughness, m
 export async function plastic5(T, root, {hero = false, bevel = LOOK5.bevel, keepMaps = false} = {}) {
   const {RoundedBoxGeometry} = await import('three/addons/geometries/RoundedBoxGeometry.js'), done = new Map(); let beveled = 0, stripped = 0;
   const phys = m => { if (done.has(m)) return done.get(m); if (!m || !m.isMeshStandardMaterial) { done.set(m, m); return m; }
-    const keep = keepMaps ? Object.fromEntries(MAP_SLOTS.filter(k => m[k]).map(k => [k, m[k]])) : {}; if (!keepMaps) stripped += MAP_SLOTS.filter(k => m[k]).length;
+    const isPaint = !!m.map?.userData?.paint, keep = keepMaps ? Object.fromEntries(MAP_SLOTS.filter(k => m[k]).map(k => [k, m[k]])) : isPaint ? {map: m.map} : {}; if (!keepMaps) stripped += MAP_SLOTS.filter(k => m[k] && !(isPaint && k === 'map')).length;   // H1d: a clothing PAINT map (userData.paint) survives; the character-surface gate judges its pixels
     const c = new T.MeshPhysicalMaterial({...plasticSpec(m), ...keep, side: m.side, transparent: m.transparent, opacity: m.opacity, name: m.name || 'plastic'}); c.color = m.color.clone();
     if (!hero && c.color) c.color.set(muted('#' + c.color.getHexString())); done.set(m, c); return c; };
   root.traverse(o => {

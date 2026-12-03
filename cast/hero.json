@@ -1,44 +1,44 @@
 {
- "note": "Format v4 (owner, 2026-11-15): the hero, slot HERO, in every episode from 2 on. Actor v5 (classic R6), first-person narrator. Bare yellow head, no hair: the signature. Open charcoal jacket (#2B2D33, lapel and collar edges #4A4E57) over a royal-blue strip, no logo or text; charcoal sleeves and yellow hands; sage trousers with flat black shoes. Our own design. Recurring in every episode (owner, 2026-11-20).",
+ "note": "HERO v2 (owner-approved 2026-12-03, docs/hero/HERO_V2.md): the shipped hero. Actor v5 (classic R6). Head kit 'hero2' (bucket hat, propeller, silver hair GLB: await preloadHeroHair() before buildActor; approved as is). H1d (owner): the CASUAL outfit is classic Roblox clothing PAINT (engine/paint5.js CASUAL, `paint: 'casual'`) on plain R6 blocks, NO clothing geometry; `regions` below are colour data only (gates, crowd avoidance), no sub-blocks are built while `paint` is set. The geometry Casual (collar ring + V, cuff rings, sole line) stays in avatar-style/herobody.js as an opt-in library kit: remove `paint` and set bodyKit 'hero2'. Faces: classic set + setDashBrows6(true); browStyle 'hero' = thin warm-grey brows; faceDrop lowers the face into the clear band under the fringe. Previous hero = cast/hero-v1.json; the hoodie + cargo look = bodyKit 'hero2-hoodie' (library).",
  "HERO": {
   "tier": "hero",
   "body": "v5",
   "scale": 1,
-  "skin": "#FFD542",
+  "skin": "#E3B9A2",
   "hair": null,
-  "faceStyle": "v5",
-  "face": "hero_wink",
+  "headKit": "hero2",
+  "bodyKit": "paint",
+  "propeller": {
+   "state": "idle"
+  },
+  "faceStyle": "v6",
+  "face": "neutral",
+  "browStyle": "hero",
+  "faceDrop": 0.23,
   "regions": {
    "torso": {
-    "main": "#2B2D33",
-    "strip": "#0D7CD4",
-    "stripW": 0.6,
-    "lapel": "#2B2D33",
-    "lapelW": 0.14,
-    "edge": "#4A4E57",
-    "edgeW": 0.05
+    "main": "#808BBB"
    },
    "arms": {
-    "upper": "#2B2D33",
-    "lower": "#FFD542",
-    "split": 0.5
+    "upper": "#808BBB",
+    "lower": "#EECEBF",
+    "split": 0.85
    },
    "legs": {
-    "main": "#73985E",
-    "shoes": "#161616",
-    "shoeFrac": 0.2
+    "main": "#CBBDB3",
+    "shoes": "#F1F0F2",
+    "shoeFrac": 0.12
    }
   },
   "expressions": [
-   "hero_wink",
-   "hero_grin",
-   "hero_shock",
-   "hero_panic",
-   "hero_scheme",
-   "hero_cry",
-   "hero_rage",
-   "hero_soft"
+   "neutral",
+   "worried",
+   "scared",
+   "determined",
+   "shocked",
+   "smug"
   ],
-  "build": "adult_m"
+  "build": "adult_m",
+  "paint": "casual"
  }
 }

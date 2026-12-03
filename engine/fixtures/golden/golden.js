@@ -10,11 +10,12 @@ import * as T from 'three';
 import {buildLocation, mergeLocation} from '../../../parts/location.js';
 import {buildActor} from '../../actors.js';
 import {samplePose, applyPoseSample} from '../../poses.js';
-import {setFaceSet6} from '../../../avatar-style/faces6.js';
+import {setFaceSet6, setDashBrows6} from '../../../avatar-style/faces6.js';
+import {preloadHeroHair, HAIR_GLB} from '../../../avatar-style/herohead.js';
 import {createPost} from '../../lookv3.js';
 import {LOOK5, dof5, plastic5, buildCrowd, crowdLayout, beastBust, R6P, MAP_SLOTS} from '../../look5.js';
 import {crowdRows, buildCrowd5, fabric5, minGap, vinyl5} from '../../crowd5.js';
-import {paintActor, paintJudge, CASUAL} from '../../paint5.js';   // H1d clothing paint
+import {paintMapFails} from '../../paint5.js';   // H1d clothing paint
 import * as B from '../../beast.js';
 import {solvePalette, paletteMeasure, paletteJudge, whipPose, PALETTE} from '../../camtpl.js';
 import {aimAt, lensFov} from '../../cine.js';
@@ -38,23 +39,26 @@ const L = await buildLocation(scene, renderer, loc, {base, manifest}); L.sun.sha
 L.stats.fallbacks.unshift(...fallbacks);
 
 // hero: saturated (V2), soft plastic + bevel, classic face unchanged
-setFaceSet6('classic');
-const heroCast = (await json(new URL(S.hero.cast ?? 'cast/hero.json', base))).HERO;   // H1d: shots.json hero.cast 'cast/hero-casual.json' = the painted Casual hero
+setFaceSet6('classic'); setDashBrows6(true);   // H1b: dash eyebrows on every face (hero + crowd)
+const heroCast = (await json(new URL('cast/hero.json', base))).HERO;
+if (heroCast.headKit === 'hero2') await preloadHeroHair(new URL(HAIR_GLB, base).href);   // H1b: the shipped hero is HERO v2 (cast/hero.json)
 const hero = buildActor({...heroCast, faceStyle: 'v6', face: S.hero.face ?? 'smile'}, 'hero');
 applyPoseSample(hero, samplePose('idle', 0), {position: S.hero.at, yaw: 0}); hero.root.rotation.y = (S.hero.yaw ?? 0) * Math.PI / 180;
 // S2b (STUDY_VOLZE V10): solid-colour plastic, every map stripped; fabric5 / vinyl5 only when shots.json asks (hero.fabric / hero.vinyl), never by default
 const heroInfo = await plastic5(T, hero.root, {hero: true}); if (S.hero.fabric) Object.assign(heroInfo, fabric5(T, hero.root, S.hero.fabric, S.hero.fabricOpts)); if (S.hero.vinyl) Object.assign(heroInfo, vinyl5(T, hero.root, S.hero.vinyl === true ? {} : S.hero.vinyl)); scene.add(hero.root); hero.root.updateMatrixWorld(true);
-if (heroCast.paint) Object.assign(heroInfo, paintActor(T, hero.root, null, CASUAL));   // H1d: classic clothing PAINT on the plain R6 blocks (after plastic5: own plastic material + map per part)
-const heroBox = new T.Box3().setFromObject(hero.root), heroH = heroBox.max.y - heroBox.min.y;
+// H1b: the head kit (hat + propeller + hair) is NOT part of the body height or of the head box: it would scale the crowd and pull the camera, and the close-up
+// must frame the FACE (eyes + mouth), never the hat. Hat / propeller may be cropped at the top, the face never.
+const inKit = o => { for (let p = o; p; p = p.parent) if (p.name === 'hero2_head') return true; return false; };
+const heroBox = new T.Box3(); hero.root.traverse(o => { if (o.isMesh && o.name !== 'face_decal' && !inKit(o)) heroBox.union(new T.Box3().setFromObject(o)); }); const heroH = heroBox.max.y - heroBox.min.y;
 let face = null; hero.root.traverse(o => { if (o.name === 'face_decal' && !face) face = o; });
-const headBox = (() => { let hb = null; hero.root.traverse(o => { if (o.isMesh && /head/i.test(o.name + (o.parent?.name ?? '')) && o.name !== 'face_decal') { const b = new T.Box3().setFromObject(o); hb = hb ? hb.union(b) : b; } });
+const headBox = (() => { let hb = null; hero.root.traverse(o => { if (o.isMesh && /head/i.test(o.name + (o.parent?.name ?? '')) && o.name !== 'face_decal' && !inKit(o)) { const b = new T.Box3().setFromObject(o); hb = hb ? hb.union(b) : b; } });
   return hb ?? new T.Box3().setFromCenterAndSize(face ? face.getWorldPosition(new T.Vector3()) : new T.Vector3(...S.hero.at).add(new T.Vector3(0, heroH - .6, 0)), new T.Vector3(1.2, 1.2, 1.2)); })();
 
 // instanced posed crowd (muted), scaled to the hero's height
 // S1b (S.crowd.kit 'rows'): engine/crowd5.js formation facing the Hall, hair4 meshes, fabric outfits; else the S1 look5 crowd
 const kH = heroH / R6P.H, rows = S.crowd.kit === 'rows';
 const members = rows ? crowdRows({...S.crowd, paint: !!S.crowd.paint, scale: (S.crowd.scale ?? [.86, 1]).map(v => v * kH)}) : crowdLayout({...S.crowd}).map(m => ({...m, scale: +(m.scale * kH).toFixed(4)}));
-const crowd = rows ? await buildCrowd5(T, members, {fabrics: !!S.crowd.fabrics, paint: !!S.crowd.paint}) : await buildCrowd(T, members); scene.add(crowd);
+const crowd = rows ? await buildCrowd5(T, members, {fabrics: !!S.crowd.fabrics, brows: true, paint: !!S.crowd.paint}) : await buildCrowd(T, members); scene.add(crowd);
 
 // spectacle bust (V7): the DEER kit's head, hyperreal
 // (S1b: G4 dropped by the owner — the bust is built only when shots.json still has a spectacle)
@@ -65,7 +69,7 @@ if (S.spectacle) { const P = await json(new URL(`beasts/${S.spectacle.beast}.jso
   bustBox = new T.Box3().setFromObject(bust); }
 // S1b per-shot hero placement (shot.hero {at, yaw}) + sky rim light (shot.rim {from: offset from the head, color, intensity})
 const heroAt = (at, yaw) => { hero.root.position.set(...at); hero.root.rotation.y = yaw * Math.PI / 180; hero.root.updateMatrixWorld(true);
-  const hb = new T.Box3(); hero.root.traverse(o => { if (o.isMesh && /head/i.test(o.name + (o.parent?.name ?? '')) && o.name !== 'face_decal') hb.union(new T.Box3().setFromObject(o)); }); if (!hb.isEmpty()) headBox.copy(hb); };
+  const hb = new T.Box3(); hero.root.traverse(o => { if (o.isMesh && /head/i.test(o.name + (o.parent?.name ?? '')) && o.name !== 'face_decal' && !inKit(o)) hb.union(new T.Box3().setFromObject(o)); }); if (!hb.isEmpty()) headBox.copy(hb); };
 const hero0 = {at: hero.root.position.toArray(), yaw: S.hero.yaw ?? 0};
 const rim = new T.DirectionalLight('#dfeaff', 0); rim.name = 'skyRim'; scene.add(rim, rim.target);
 // S2: a per-shot KEY light on the hero's head (shot.key {from: offset from the head, color, intensity}): close-ups get real light shaping (a lit side, a terminator, a highlight)
@@ -102,7 +106,7 @@ const modBox = name => { const b = new T.Box3(); for (const e of loc.layout) if 
   return {min: b.min.toArray(), max: b.max.toArray()}; };
 function subjectNow() {
   const hb = headBox, c = hb.getCenter(new T.Vector3()), f = face ? face.getWorldPosition(new T.Vector3()) : c, yaw = hero.root.rotation.y;
-  return {foot: hero.root.position.toArray(), top: [f.x, hb.max.y, f.z], chin: [f.x, hb.min.y, f.z], eyes: [c.x, f.y, c.z], face: [Math.sin(yaw), Math.cos(yaw)], headW: hb.max.x - hb.min.x, H: heroH};
+  return {foot: hero.root.position.toArray(), top: [f.x, hb.max.y, f.z], chin: [f.x, hb.min.y, f.z], eyes: [c.x, f.y + (hero.preset?.faceDrop ? .08 : 0), c.z], face: [Math.sin(yaw), Math.cos(yaw)], headW: hb.max.x - hb.min.x, H: heroH};
 }
 const crowdHeads = members.map(m => [m.x, 4.6 * m.scale, m.z]);
 function sceneFor(s) {
@@ -183,21 +187,20 @@ function stillRgba(i, w, h, nudge = null) { if (size !== `${w}x${h}`) { renderer
 function grab(w, h) { const gl = renderer.getContext(), px = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px); const out = new Uint8ClampedArray(w * h * 4); for (let y = 0; y < h; y++) out.set(px.subarray((h - 1 - y) * w * 4, (h - y) * w * 4), y * w * 4); return out; }
 
 // ---- S2b: character-surface audit + actor id mask --------------------------------------------------------------------------------
-const actorRoots = [hero.root, crowd, bust], isDecal = o => o.name === 'face_decal' || /:faces$/.test(o.name);
+const actorRoots = [hero.root, crowd, bust], isDecal = o => o.name === 'face_decal' || /:(faces|brows)$/.test(o.name);
 const actorMeshes = () => { const out = []; for (const r of actorRoots) r.traverse(o => { if (o.isMesh) out.push(o); }); return out; };
 // FAIL "character surface": any map other than the face decal on an actor material, vertex colours / a colour attribute (strand shading), or a material off the spec (roughness .55–.60, metalness 0, no clearcoat, specular ≤ .3)
 function surfaceAudit() {
   const bad = [], seen = new Set(), paints = [], R = LOOK5.plastic.roughnessRange; let n = 0, meshes = 0;
   for (const o of actorMeshes()) { if (isDecal(o)) continue; meshes++;
     for (const m of [].concat(o.material)) { if (!m || seen.has(m)) continue; seen.add(m); n++; const f = [], maps = MAP_SLOTS.filter(k => m[k] && !(k === 'map' && m.map.userData?.paint));
-      if (m.map?.userData?.paint) { const r = paintAudit(m.map); paints.push({mesh: o.name || o.parent?.name || '?', colours: r.colours, noise: r.noise}); for (const x of r.fails) f.push('paint: ' + x); }   // H1d: a clothing PAINT map passes only on its own pixels (≤ 12 flat colours, no noise)
+      if (m.map?.userData?.paint) { const r = paintMapFails(m.map); paints.push({mesh: o.name || o.parent?.name || '?', colours: r.colours, noise: r.noise}); for (const x of r.fails) f.push('paint: ' + x); }   // H1d: a clothing PAINT map passes only on its own pixels (≤ 12 flat colours, no noise)
      
       if (maps.length) f.push('maps: ' + maps.join(', ')); if (m.vertexColors) f.push('vertexColors'); if (o.geometry?.attributes?.color) f.push('colour attribute');
       if (m.roughness < R[0] - 1e-6 || m.roughness > R[1] + 1e-6) f.push('roughness ' + m.roughness); if (m.metalness) f.push('metalness ' + m.metalness); if ((m.clearcoat ?? 0) > 0) f.push('clearcoat'); if ((m.specularIntensity ?? 1) > LOOK5.plastic.specularIntensity + 1e-6) f.push('specular ' + m.specularIntensity);
       if (f.length) bad.push({mesh: o.name || o.parent?.name || '?', material: m.name || m.type, fails: f}); } }
   return {materials: n, meshes, bad, paints};
 }
-function paintAudit(t) { const im = t.image, c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(im, 0, 0); return paintJudge(x.getImageData(0, 0, c.width, c.height).data, c.width, c.height); }
 // actor id mask at the current camera (frame() / flightFrame() first): 1 = an actor pixel (hero, crowd, hair, face decals), top row first. Flat white vs black basic materials, no fog / sky / post.
 function actorMask(w, h) {
   if (size !== `${w}x${h}`) { renderer.setSize(w, h, false); size = `${w}x${h}`; }

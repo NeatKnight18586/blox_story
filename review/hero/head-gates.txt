@@ -1,0 +1,4 @@
+PASS character surface (18 materials, 0 bad)
+PASS hair fit: 35 clumps, worst gap 0.0149, skin px 0/1/0/0/0/0/0/1, eyes covered 0/8 0/8 0/0 0/0 0/0 0/0 0/0 0/8
+PASS hair GLB 3896 tris (≤ 4000), hat 7966 tris
+PASS R6 joints (gap 0, pen 0.0799)

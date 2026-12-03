@@ -6,6 +6,10 @@ import {createActor, SKINS, BUILDS, buildError} from '../avatar-style/body.js';
 import {dress} from '../avatar-style/clothing.js';
 import {attachHair, attachHair3, attachHair4} from '../avatar-style/hair.js';
 import {attachAccessory} from '../avatar-style/accessories.js';
+import {attachHeroHead} from '../avatar-style/herohead.js';
+import {attachHeroBody} from '../avatar-style/herobody.js';
+import * as T from 'three';
+import {paintActor, CASUAL as PAINT_CASUAL} from './paint5.js';   // H1d: clothing PAINT (preset `paint: 'casual'`)
 import {setFace} from '../avatar-style/faces2.js';
 import {setFace3, faceError, blinkClosed} from '../avatar-style/faces3.js';
 import {setFace4, faceError4, isHeld} from '../avatar-style/faces4.js';
@@ -27,16 +31,19 @@ export function buildActor(preset, name = 'actor') {
   const tier = preset.tier ?? 'hero', skin = preset.skin ?? SKINS[0];
   const err = buildError({...preset, name}); if (err) throw Error('build: ' + err);   // A5 Decision 5: never an adult build under 18
   const mk = preset.body === 'v6' ? createActor6 : preset.body === 'v5' ? createActor5 : createActor;   // P1: Actor v6 (R15), opt-in   // format v4: Actor v5 (classic R6, satin), opt-in
-  const a = mk({tier, skin, scale: preset.scale ?? 1, name, build: preset.build ?? null, regions: preset.regions ?? null, ...(preset.torsoShape ? {torsoShape: preset.torsoShape} : {}), materials: preset.outfit ? dress(preset.outfit, skin, tier, {fitted: !!BUILDS[preset.build]?.profile}) : {}});
+  const a = mk({tier, skin, scale: preset.scale ?? 1, name, build: preset.build ?? null, regions: preset.paint ? null : preset.regions ?? null, ...(preset.torsoShape ? {torsoShape: preset.torsoShape} : {}), materials: preset.outfit ? dress(preset.outfit, skin, tier, {fitted: !!BUILDS[preset.build]?.profile}) : {}});
   if (preset.body === 'v6' && (preset.regions?.skirt || preset.regions?.apron)) addExtras(a, preset.regions);   // E4 (opt-in): skirt / apron on Actor v6
   if (preset.hair) (preset.hair.v === 4 ? attachHair4(a, preset.hair.style, preset.hair.color, preset.hairTier ?? null)   // A5: v4 sculpted (Season 1)
     : preset.hair.v === 3 || preset.hairStyle === 'v3' ? attachHair3(a, preset.hair.style, preset.hair.color, {streak: preset.hair.streak}) : attachHair(a, preset.hair.style, preset.hair.color));
+  if (preset.headKit === 'hero2') attachHeroHead(a, preset);   // HERO v2 (opt-in): bucket hat + propeller + Blender hair GLB (preloadHeroHair first)
+  if (preset.bodyKit === 'hero2' || preset.bodyKit === 'hero2-hoodie') attachHeroBody(a, preset.bodyKit);   // HERO v2 (opt-in): hoodie + cargo pants + sneakers as children of the R6 parts
+  if (preset.paint === 'casual' && typeof document !== 'undefined') paintActor(T, a.root, null, PAINT_CASUAL);   // H1d: classic clothing PAINT on the plain R6 blocks (no collar / cuff / shoe geometry); browser only (canvas)
   for (const acc of preset.accessories ?? []) typeof acc === 'string' ? attachAccessory(a, acc) : attachAccessory(a, acc.name, acc);
   if (preset.tool) typeof preset.tool === 'string' ? attachTool(a, preset.tool) : attachTool(a, preset.tool.name, preset.tool);
   if (preset.opacity !== undefined && preset.opacity < 1) a.ghost = preset.opacity;
   if (preset.faceStyle === 'v6') {   // P2 Faces v6 (opt-in): faces5 linework + restrained colour fills
     const fe = faceError6(preset.face ?? 'smile'); if (fe) throw Error('face: ' + fe);
-    a.faceStyle = 'v6'; a.blinkSeed = [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 9973, 7); setFace6(a, preset.face ?? 'smile');
+    a.faceStyle = 'v6'; if (preset.browStyle) a.browStyle = preset.browStyle; if (preset.faceDrop) a.faceDrop = preset.faceDrop; a.blinkSeed = [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 9973, 7); setFace6(a, preset.face ?? 'smile');
   } else if (preset.faceStyle === 'v5') {   // Faces v5 (owner's face sheet): the default on Actor v5
     const fe = faceError5(preset.face ?? 'smile'); if (fe) throw Error('face: ' + fe);
     a.faceStyle = 'v5'; a.blinkSeed = [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 9973, 7); setFace5(a, preset.face ?? 'smile');
@@ -87,7 +94,8 @@ export function townsperson(seed) {
 //   bubble = [[t0, text | null]]                        chat bubble (≤ 4 words) beside the head
 //   visible = [[t0, bool]]
 export function driveActor(a, t, {keys, faces, tags, origin = {position: [0, 0, 0], yaw: 0}, ambient = false, fps = 30,
-  tools, toolsLeft, stat, bubble, visible, kit, blinkSuppress = false, talk = null, m5b = null, faceLife = false, acting = null} = {}) {
+  tools, toolsLeft, stat, bubble, visible, kit, blinkSuppress = false, talk = null, m5b = null, faceLife = false, acting = null, propeller = null} = {}) {
+  if (a.heroHead) a.heroHead.update(t, propeller ?? a.heroHead.spec);   // HERO v2: propeller {state, rpm} | [[t0, state]] (idle drift · spin · stop)
   if (visible) { let v = true; for (const [t0, x] of visible) if (t >= t0) v = x; a.root.visible = v; }
   const v6 = a.body === 'v6', tl = m5b?.overshoot ? {overshoot: m5b.overshoot} : undefined, sampleAt = v6   // P1: R15 actors take the v6 sampler (R6 poses lifted, R15 key poses)
     ? tt => ambient ? liftR6(ambientPose(a.preset.seed ?? 1, tt), tt, 'idle') : sampleTimeline6(keys ?? [[0, 'idle']], a.preset.freeze ?? tt, {...tl, build: a.build, sole: a.preset?.regions?.legs?.sole ? (a.preset.regions.legs.soleH ?? .06) : 0})

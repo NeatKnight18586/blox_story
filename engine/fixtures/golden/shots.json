@@ -2,14 +2,13 @@
  "note": "S2b golden set (owner 2026-12-03, docs/STUDY_VOLZE.md §9 S2): three 1080x1920 stills SOLVED by the camtpl.js shot palette (never typed coordinates) from the hero's head/feet, the anchor module's box (plaza.json) and the crowd, plus G5 = a 6 s 60 fps flight superWide → whip → volzeCU → lift → highDrone. Crowd mode 'crowd' (owner: background crowds shoulder to shoulder, gap 0.3, no intersection). size → DOF, focusAt 'hero', rim = sky rim light on the hero's head. S1b pos/look stills are kept in git history (review/golden/S1b-phone-390.png). S2b (owner 2026-12-03, STUDY_VOLZE V10): characters are solid-colour smooth plastic with zero surface texture (hero.fabric / hero.vinyl / crowd.fabrics are opt-in flags, absent here); crowd colours = classic Roblox colours (sat .35-.70); G2 re-solved at the palette's face aim. S2c: crowd palette = Volze calm (CALM bags: ~89 % neutrals, <= 15 % red / yellow / green accents, none within 20 studs of the hero).",
  "hero": {
   "preset": "HERO",
-  "cast": "cast/hero-casual.json",
   "at": [
    -2.0,
    0,
    24.5
   ],
   "yaw": 35,
-  "face": "smile"
+  "face": "neutral"
  },
  "crowd": {
   "kit": "rows",

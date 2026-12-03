@@ -152,3 +152,6 @@ export function crowdPaintTextures(T) {
   for (const kind of CROWD_DETAILS) for (const tone of Object.keys(CROWD_TONES)) out.set(kind + ':' + tone, paintTexture(T, paintCanvas(crowdPaint(kind, tone), DIMS.torso)));
   return out;
 }
+
+// the gate's view of one paint map: read the real pixels of its canvas → paintJudge {colours, noise, fails}
+export function paintMapFails(t) { const im = t.image, c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(im, 0, 0); return paintJudge(x.getImageData(0, 0, c.width, c.height).data, c.width, c.height); }

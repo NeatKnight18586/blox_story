@@ -9,7 +9,7 @@ import {sampleVerbR6} from './r6.js';
 import {FACE} from './acting6-reel.js';
 
 const load = async u => (await fetch(new URL('../' + u, import.meta.url))).json();
-const hero = (await load('cast/hero.json')).HERO, tr = await load('cast/troupe-r6.json');
+const hero = (await load('cast/hero-v1.json')).HERO, tr = await load('cast/troupe-r6.json');
 const preset = p => ({...p, body: 'v5', faceStyle: 'v6', rig: 'r6', tag: null});
 const CAST = [['HERO', preset(hero), -5.2], ['LITTLE', preset(tr.troupe.LITTLE), 0], ['ADULT_F', preset(tr.troupe.ADULT_F), 5.2]];
 const r = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); r.outputColorSpace = T.SRGBColorSpace; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; document.body.appendChild(r.domElement);

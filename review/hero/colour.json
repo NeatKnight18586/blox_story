@@ -1,0 +1,28 @@
+{
+ "target": {
+  "sweater": "#8F98BA",
+  "pants": "#CBBDB3"
+ },
+ "before": {
+  "sweater": "#949EBB",
+  "pants": "#C5BBB4"
+ },
+ "after": {
+  "sweater": "#949EBB",
+  "pants": "#C5BBB4"
+ },
+ "material": {
+  "sweater": "#808BBB",
+  "pants": "#CBBDB3"
+ },
+ "iterations": [],
+ "beforeDE": {
+  "sweater": 2.47,
+  "pants": 1.99
+ },
+ "afterDE": {
+  "sweater": 2.47,
+  "pants": 1.99
+ },
+ "pass": true
+}

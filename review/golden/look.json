@@ -2,10 +2,10 @@
  "n": 3,
  "median": {
   "luma": 0.43196133906237394,
-  "rms_contrast": 0.20955838136081276,
-  "tonal_range": 0.6274509803921569,
-  "colourfulness": 41.62193935725431,
-  "saturation": 0.297084896715888,
+  "rms_contrast": 0.20212340664156137,
+  "tonal_range": 0.6235294117647059,
+  "colourfulness": 41.08515297863483,
+  "saturation": 0.2443107500201727,
   "detail": 1952.753413351458
  },
  "reference": {
