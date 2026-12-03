@@ -41,6 +41,8 @@ L.stats.fallbacks.unshift(...fallbacks);
 
 // hero: saturated (V2), soft plastic + bevel, classic face unchanged
 setFaceSet6('classic'); setDashBrows6(true);   // H1b: dash eyebrows on every face (hero + crowd)
+// R2a D11 (shots.json `facePack: true`): AltiWyre's Face Pack is the face set of everyone, hero included (engine/facepack.js; images from the cache only, D6)
+const FPK = S.facePack ? await (await import('../../facepack.js')).loadFacePack(base) : null;
 const heroCast = (await json(new URL('cast/hero.json', base))).HERO;
 if (heroCast.headKit === 'hero2') await preloadHeroHair(new URL(HAIR_GLB, base).href);   // H1b: the shipped hero is HERO v2 (cast/hero.json)
 const hero = buildActor({...heroCast, faceStyle: 'v6', face: S.hero.face ?? 'smile'}, 'hero');
@@ -67,7 +69,7 @@ const crowdAvoid = [...(S.crowd.avoid ?? []), ...rbProps.map(p => ({at: [p.at[0]
 const members = rows ? crowdRows({...S.crowd, avoid: crowdAvoid, paint: !!S.crowd.paint, scale: (S.crowd.scale ?? [.86, 1]).map(v => v * kH)}) : crowdLayout({...S.crowd}).map(m => ({...m, scale: +(m.scale * kH).toFixed(4)}));
 const rbHair = [], rbStats = {hairs: 0, props: [], missing: []};
 if (RB && S.roblox.hair) for (const h of RBM.hair.filter(h => h.use)) { const it = await RB.loadItem(base, h.id); if (it?.ok && it.mesh) rbHair.push({...RB.robloxHair(T, base, it), tone: h.tone ?? null}); else rbStats.missing.push(h.id); }
-const crowd = rows ? await buildCrowd5(T, members, {fabrics: !!S.crowd.fabrics, brows: true, paint: !!S.crowd.paint, robloxHair: rbHair, hairSeed: S.roblox?.hairSeed ?? 5}) : await buildCrowd(T, members); scene.add(crowd);
+const crowd = rows ? await buildCrowd5(T, members, {fabrics: !!S.crowd.fabrics, brows: true, paint: !!S.crowd.paint, robloxHair: rbHair, hairSeed: S.roblox?.hairSeed ?? 5, facePack: FPK?.loaded ? {faces: FPK.faces, mix: FPK.mix, seed: 5} : null}) : await buildCrowd(T, members); scene.add(crowd);
 const rbGroup = new T.Group(); rbGroup.name = 'roblox-props'; scene.add(rbGroup);
 for (const p of rbProps) { const row = RBM.props.find(q => q.id === p.id) ?? {}, it = await RB.loadItem(base, p.id); if (!it?.ok) { rbStats.missing.push(p.id); continue; }
   const g = RB.robloxProp(T, base, it, {height: p.height ?? row.height}); g.position.set(p.at[0], p.y ?? 0, p.at[1]); g.rotation.y = (p.yaw ?? 0) * Math.PI / 180; rbGroup.add(g); rbStats.props.push({id: p.id, name: row.name ?? it.name, size: g.userData.size.map(v => +v.toFixed(2))}); }
@@ -243,7 +245,7 @@ function headSpan() { const c = headBox.getCenter(new T.Vector3()), f = face ? f
 function headFrac(i) { frame(i, 1080, 1920); camera.updateMatrixWorld(); return +headSpan().toFixed(3); }
 function triangles() { let t = 0; scene.traverse(o => { if (o.isMesh && o.visible) { const g = o.geometry, n = (g.index ? g.index.count : g.attributes.position.count) / 3; t += o.isInstancedMesh ? n * o.count : n; } }); return t; }
 renderer.compile(scene, camera);
-window.__golden = {loc: loc.name, shots: S.shots, stats: {...L.stats, roblox: RB ? rbStats : null, hero: {...heroInfo, height: +heroH.toFixed(2), head: headBox.getSize(new T.Vector3()).toArray().map(v => +v.toFixed(2))}, crowd: members.length, crowdKit: crowd.userData, crowdMinGap: rows ? +minGap(members).toFixed(3) : null, bust: {eyes: bust.userData.eyes, box: bustBox.getSize(new T.Vector3()).toArray().map(v => +v.toFixed(1))}},
+window.__golden = {loc: loc.name, shots: S.shots, stats: {...L.stats, roblox: RB ? rbStats : null, facePack: FPK ? {loaded: FPK.loaded, missing: FPK.missing, names: FPK.names} : null, hero: {...heroInfo, height: +heroH.toFixed(2), head: headBox.getSize(new T.Vector3()).toArray().map(v => +v.toFixed(2))}, crowd: members.length, crowdKit: crowd.userData, crowdMinGap: rows ? +minGap(members).toFixed(3) : null, bust: {eyes: bust.userData.eyes, box: bustBox.getSize(new T.Vector3()).toArray().map(v => +v.toFixed(1))}},
   render, frame, headFrac, triangles, png: (i, w, h) => { render(i, w, h); return renderer.domElement.toDataURL('image/png'); },
   surface: surfaceAudit,
   palette, members: () => members.map(m => ({x: m.x, z: m.z, yaw: m.yaw, scale: m.scale, pose: m.pose})),

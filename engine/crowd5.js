@@ -202,7 +202,7 @@ export const browColour = m => { const c = new (class { constructor(h) { const n
 // members from crowdRows → Group of InstancedMeshes: lathe heads, curved faces, hair per style, torso/arms/legs per fabric, skin arms.
 // R1 (opt-in `robloxHair`: [{id, geo, mat}] from engine/roblox.js robloxHair, owner D8): each member with hair wears a real Roblox hair
 // accessory picked by seed (roblox.js hairPick, own hash: layouts unchanged), welded at the classic head frame; hairless members stay bald.
-export async function buildCrowd5(T, members, {bevel = LOOK5.bevel, hairTier = 'mid', fabrics = false, brows = false, paint = false, robloxHair = null, hairSeed = 5} = {}) {
+export async function buildCrowd5(T, members, {bevel = LOOK5.bevel, hairTier = 'mid', fabrics = false, brows = false, paint = false, robloxHair = null, hairSeed = 5, facePack = null} = {}) {
   const {RoundedBoxGeometry} = await import('three/addons/geometries/RoundedBoxGeometry.js'), {headGeometry, HEAD} = await import('../avatar-style/body.js'), {hair4Geometry} = await import('../avatar-style/hair4.js');
   const group = new T.Group(); group.name = 'crowd5b'; const M = new T.Matrix4(), M2 = new T.Matrix4(), C = new T.Color(), C2 = new T.Color(), n = members.length;
   const plasticM = () => new T.MeshPhysicalMaterial({roughness: LOOK5.plastic.roughness, metalness: 0, envMapIntensity: LOOK5.plastic.envMapIntensity, specularIntensity: LOOK5.plastic.specularIntensity, clearcoat: 0}), cloth = (k, rep) => fabrics ? fabricMaterial(T, k, rep) : plasticM();
@@ -213,7 +213,14 @@ export async function buildCrowd5(T, members, {bevel = LOOK5.bevel, hairTier = '
   const hg = headGeometry('hero').clone(); const heads = mk('head', hg, plasticM(), n);
   const fg = new T.CylinderGeometry(HEAD.radius + .012, HEAD.radius + .012, .78, 16, 1, true, -50 * Math.PI / 180, 100 * Math.PI / 180); fg.scale(1, 1, HEAD.depth);
   const faces = mk('faces', fg, new T.MeshStandardMaterial({map: faceTexture(T), transparent: true, roughness: .6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2}), n); faces.castShadow = false;
-  const browInst = brows ? mk('brows', fg, new T.MeshStandardMaterial({map: faceTexture(T, 'brows'), transparent: true, roughness: .6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3}), n) : null; if (browInst) browInst.castShadow = false;
+  // R2a D11 (opt-in `facePack: {faces: {name: image}, mix: [[name, weight]], seed}`): each member wears one face of AltiWyre's Face Pack (engine/facepack.js), picked by a seeded hash
+  // from the weighted mix (mostly calm neutral); the pack faces carry their own brows, so the dash-brow layer is skipped. Layouts unchanged (own hash).
+  const fpNames = facePack ? facePack.mix.map(x => x[0]).filter(k => facePack.faces[k]) : [], fpW = facePack ? facePack.mix.filter(x => facePack.faces[x[0]]) : [], fpTot = fpW.reduce((a, x) => a + x[1], 0);
+  const fpOf = i => { let h = ((i + 1) * 2654435761 + (facePack.seed ?? 5) * 40503) >>> 0; h = ((h ^ (h >>> 15)) * 2246822519) >>> 0; let u = (h % 10007) / 10007 * fpTot; for (const [k, w] of fpW) { if (u < w) return k; u -= w; } return fpW[0][0]; };
+  const fpCount = k => members.filter((m, i) => fpOf(i) === k).length, fpTex = k => { const t = new T.CanvasTexture(facePack.faces[k]); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; };
+  const fpInst = facePack ? Object.fromEntries([...new Set(fpNames)].map(k => [k, mk('faces:' + k, fg, new T.MeshStandardMaterial({map: fpTex(k), transparent: true, roughness: .6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2}), fpCount(k))])) : null;
+  if (fpInst) { faces.visible = false; for (const k in fpInst) fpInst[k].castShadow = false; }
+  const browInst = brows && !facePack ? mk('brows', fg, new T.MeshStandardMaterial({map: faceTexture(T, 'brows'), transparent: true, roughness: .6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3}), n) : null; if (browInst) browInst.castShadow = false;
   const kinds = s => [...new Set(members.map(s))];
   // H1d clothing PAINT (opt-in): torsos split by printed detail (`kind:tone`, or 'plain' = solid base); each variant owns one atlas texture (engine/paint5.js, ≥ 128 px / stud);
   // sleeves and trousers stay solid-colour paint. The instance colour tints the (grey) paint; the light tone is gained back so the shirt keeps its colour.
@@ -229,11 +236,11 @@ export async function buildCrowd5(T, members, {bevel = LOOK5.bevel, hairTier = '
   if (rbx) members.forEach((m, i) => { if (m.hairStyle) rbxOf.set(m, rbx(robloxHair, i, hairSeed)); });
   const rbxInst = Object.fromEntries((robloxHair ?? []).map(h => [h.id, mk('roblox-hair:' + h.id, h.geo, h.mat, [...rbxOf.values()].filter(x => x === h).length)]));
   const hair = rbx ? {} : Object.fromEntries(kinds(m => m.hairStyle).filter(Boolean).map(k => { const g = hair4Geometry(k, '#a8a8a8', hairTier).clone(); g.deleteAttribute('color'); return [k, mk('hair:' + k, g, hairMat, members.filter(m => m.hairStyle === k).length)]; }));
-  members.forEach(m => {
+  members.forEach((m, mi) => {
     const P = memberParts({...m, hair: null}), s = m.scale;
     // head: rotation from the head box matrix, uniform member scale, centre .58 above the torso top (classic head pivot)
     M.fromArray(P.head); const e = M.elements; for (let c = 0; c < 3; c++) { const L = Math.hypot(e[c * 4], e[c * 4 + 1], e[c * 4 + 2]); for (let r = 0; r < 3; r++) e[c * 4 + r] *= s / L; }
-    e[13] = (4 + HEAD.centre) * s; add(heads, M, m.skin); add(faces, M, '#ffffff'); if (browInst) add(browInst, M, browColour(rbxOf.get(m)?.tone ? {...m, hairColor: rbxOf.get(m).tone} : m)); if (rbxOf.has(m)) add(rbxInst[rbxOf.get(m).id], M, '#ffffff'); else if (m.hairStyle) add(hair[m.hairStyle], M, m.hairColor);
+    e[13] = (4 + HEAD.centre) * s; add(heads, M, m.skin); if (fpInst) add(fpInst[fpOf(mi)], M, '#ffffff'); else add(faces, M, '#ffffff'); if (browInst) add(browInst, M, browColour(rbxOf.get(m)?.tone ? {...m, hairColor: rbxOf.get(m).tone} : m)); if (rbxOf.has(m)) add(rbxInst[rbxOf.get(m).id], M, '#ffffff'); else if (m.hairStyle) add(hair[m.hairStyle], M, m.hairColor);
     M2.fromArray(P.torso); add(torso[tk(m)], M2, m.paint?.tone === 'light' ? C2.set(m.shirt).multiplyScalar(toneGain('light')) : m.shirt);
     for (const k of ['armL', 'armR']) { M2.fromArray(P[k]); if (m.sleeve) add(sleeves[sk(m)], M2, m.shirt); else add(skinArms, M2, m.skin); }
     for (const k of ['legL', 'legR']) { M2.fromArray(P[k]); add(legs[pk(m)], M2, m.pants); }

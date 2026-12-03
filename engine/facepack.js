@@ -14,6 +14,6 @@ export async function loadFacePack(base, {manifest = null, names = null} = {}) {
     if (ims.some(i => !i)) { missing.push(n); return; }
     if (ims.length === 1) { out[n] = ims[0]; return; }
     const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); for (const im of ims) g.drawImage(im, 0, 0, 1024, 1024); out[n] = c; }));
-  setFacePack6(out); return {loaded: Object.keys(out).length, missing, names: Object.keys(out)};
+  setFacePack6(out); return {loaded: Object.keys(out).length, missing, names: Object.keys(out), faces: out, mix: M.faces?.crowdMix ?? [['neutral', 1]]};
 }
 export const facePackOff = () => setFacePack6(null);
