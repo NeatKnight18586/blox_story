@@ -53,7 +53,10 @@ export function minGap(members) { let g = Infinity; const R = 6.5;
 // `pitch[0]` (front, loose) to `pitch[1]` (back, dense); seats along a row every `seat[0]` → `seat[1]` studs (× scale), alternate rows
 // staggered by half a seat; small jitter; a seat is dropped unless its footprint clears every placed one by `gap`, the `avoid` discs
 // and the rect. Everyone faces the target along the row axis, turned `aim` toward it. turnBack = {rows, share}: in the last `rows` rows that share looks back (yaw toward `lookBack` [x, z]).
-export function crowdRows({n = 9999, rect, face, gap = 1.2, pitch = [3.3, 2.3], seat = [6.0, 5.2], scale = [.86, 1], avoid = [], seed = 5, turnBack = null, lookBack = null, aim = .12, poses = null, sat = LOOK5.crowdSat}) {
+// S2 (owner decision 2026-12-03): mode 'crowd' = a BACKGROUND crowd packed shoulder to shoulder: gap 0.3 studs (never an intersection,
+// footGap > 0), tighter rows / seats and smaller jitter (CROWD_MODE); the default mode 'staged' keeps the 1.2-stud gap for acting groups (E11).
+export const CROWD_MODE = {staged: {gap: 1.2, pitch: [3.3, 2.3], seat: [6.0, 5.2], jitter: [.07, .35, .16]}, crowd: {gap: .3, pitch: [1.55, 1.45], seat: [4.4, 4.25], jitter: [.03, .08, .08]}};
+export function crowdRows({mode = 'staged', n = 9999, rect, face, gap = CROWD_MODE[mode].gap, pitch = CROWD_MODE[mode].pitch, seat = CROWD_MODE[mode].seat, jitter = CROWD_MODE[mode].jitter, scale = [.86, 1], avoid = [], seed = 5, turnBack = null, lookBack = null, aim = .12, poses = null, sat = LOOK5.crowdSat}) {
   const R = rng(seed), out = [], pick = a => a[Math.floor(R() * a.length)];
   const P = poses ?? {idle: 6, cheer: 2, wave: 1, point: 1, phone: 1, hips: 1}, bag = Object.entries(P).flatMap(([k, w]) => Array(w).fill(k));
   const depth = rect.z1 - rect.z0; let z = rect.z0 + 1, row = 0; const rowsZ = [];
@@ -63,12 +66,12 @@ export function crowdRows({n = 9999, rect, face, gap = 1.2, pitch = [3.3, 2.3], 
   for (const rz of rowsZ) {
     const k = (rz - rect.z0) / depth, step = seat[0] + (seat[1] - seat[0]) * k, off = (row % 2) * step / 2 + (R() - .5) * step * .3, back = turnBack && row >= rowsZ.length - turnBack.rows;
     for (let x = rect.x0 + step / 2 + off; x < rect.x1 - step / 4; x += step) {
-      const s = +(scale[0] + R() * (scale[1] - scale[0])).toFixed(3), px = x + (R() - .5) * step * .07, pz = rz + (R() - .5) * .35;
+      const s = +(scale[0] + R() * (scale[1] - scale[0])).toFixed(3), px = x + (R() - .5) * step * jitter[0], pz = rz + (R() - .5) * jitter[1];
       const turn = back && R() < turnBack.share;
       const to = turn && lookBack ? lookBack : face, full = Math.atan2(to[0] - px, to[1] - pz), axis = Math.atan2(face[0] - (rect.x0 + rect.x1) / 2, face[1] - rz);
       // rows square to the target: everyone faces the row axis, turned `aim` of the way toward the target itself (keeps the rows clear)
       const ax = turn ? axis + Math.PI : axis;   // turned: about face, square to the row, then `aim` toward lookBack
-      const yaw = ax + aim * Math.atan2(Math.sin(full - ax), Math.cos(full - ax)) + (R() - .5) * .16;
+      const yaw = ax + aim * Math.atan2(Math.sin(full - ax), Math.cos(full - ax)) + (R() - .5) * jitter[2];
       const fit = pick(OUTFITS), hairless = R() < .08;
       const m = {x: +px.toFixed(3), z: +pz.toFixed(3), yaw: +yaw.toFixed(4), scale: s, row, pose: turn ? 'idle' : pick(bag), turned: !!turn,
         skin: pick(CROWD_SKINS), shirtFab: fit[0], shirt: muted(pick(fit[1]), sat), pantFab: fit[2], pants: muted(pick(fit[3]), sat), sleeve: R() < fit[4],
@@ -194,4 +197,40 @@ export async function buildCrowd5(T, members, {bevel = LOOK5.bevel, hairTier = '
   group.userData = {members: n, draws: group.children.length, hairStyles: Object.keys(hair).length, shirtFabrics: Object.keys(torso).length, pantFabrics: Object.keys(legs).length,
     outfits: new Set(members.map(m => m.shirtFab + '/' + m.pantFab + '/' + m.shirt + '/' + m.pants)).size};
   return group;
+}
+
+// ---- S2: vinyl skin (opt-in) ----------------------------------------------------------------------------------------------------
+// The hero's untextured plastic (head, arms, legs in skin colour) gets a real moulded-vinyl surface: low-frequency mottling + a fine
+// orange-peel grain + a mid-frequency moulding grain in the albedo (±5 %), the same grain as a normal map and a roughness map with soft smudges. Breaks the CU's flat
+// yellow blob (S2 blob gate: no untextured area > 15 % of the frame; V2: every visible surface carries a texture). Classic face decal untouched.
+const VINYL = {};
+export function vinylTextures(T, {N = 512, seed = 29} = {}) {
+  if (VINYL[N]) return VINYL[N];
+  const R = rng(seed), G = 64, noise = Array.from({length: G * G}, () => R());
+  const nz = (x, y, f) => { const u = x / N * f, v = y / N * f, i = Math.floor(u), j = Math.floor(v), fu = u - i, fv = v - j, s = t => t * t * (3 - 2 * t), a = s(fu), b = s(fv), g = (p, q) => noise[((q % G + G) % G) * G + ((p % G + G) % G)];
+    const A = g(i, j) + (g(i + 1, j) - g(i, j)) * a, B = g(i, j + 1) + (g(i + 1, j + 1) - g(i, j + 1)) * a; return A + (B - A) * b; };
+  const h = new Float32Array(N * N), al = new Float32Array(N * N), ro = new Float32Array(N * N);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x, peel = .55 * nz(x, y, 64) + .3 * nz(x + 7, y + 3, 128) + .15 * nz(x, y, 32), mott = nz(x + 101, y + 57, 6) * .6 + nz(x, y, 14) * .4, grain = .6 * nz(x + 13, y + 41, 40) + .4 * nz(x + 77, y + 5, 80);
+    h[i] = .6 * peel + .4 * grain; al[i] = .93 + .07 * mott + .07 * (grain - .5) + .03 * (peel - .5); ro[i] = .38 + .16 * nz(x + 33, y + 91, 9) + .05 * peel; }
+  const mk = fill => { const c = document.createElement('canvas'); c.width = c.height = N; const ctx = c.getContext('2d'), im = ctx.createImageData(N, N); fill(im.data); ctx.putImageData(im, 0, 0); return c; };
+  const H = (x, y) => h[((y + N) % N) * N + ((x + N) % N)];
+  const albedo = mk(d => { for (let i = 0; i < N * N; i++) { const v = Math.min(255, Math.round(232 * al[i])); d[4 * i] = d[4 * i + 1] = d[4 * i + 2] = v; d[4 * i + 3] = 255; } });
+  const normal = mk(d => { for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const dx = (H(x + 1, y) - H(x - 1, y)) * 3, dy = (H(x, y + 1) - H(x, y - 1)) * 3, l = Math.hypot(dx, dy, 1), i = 4 * (y * N + x);
+    d[i] = (-dx / l * .5 + .5) * 255; d[i + 1] = (dy / l * .5 + .5) * 255; d[i + 2] = (1 / l * .5 + .5) * 255; d[i + 3] = 255; } });
+  const rough = mk(d => { for (let i = 0; i < N * N; i++) { const v = Math.round(255 * ro[i]); d[4 * i] = d[4 * i + 1] = d[4 * i + 2] = v; d[4 * i + 3] = 255; } });
+  const map = new T.CanvasTexture(albedo), nmap = new T.CanvasTexture(normal), rmap = new T.CanvasTexture(rough);
+  map.colorSpace = T.SRGBColorSpace; nmap.colorSpace = rmap.colorSpace = T.NoColorSpace; for (const t of [map, nmap, rmap]) { t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; }
+  return (VINYL[N] = {map, normalMap: nmap, roughnessMap: rmap});
+}
+// vinyl on an actor's materials whose colour is one of `skins` (hex list) — or, with no list, every plain (map-less) material that
+// fabric5 did not dress; the face decal is skipped. → {vinyl: n materials}
+export function vinyl5(T, root, {skins = null, repeat = 1.5, normal = .35} = {}) {
+  const V = vinylTextures(T), want = skins && new Set(skins.map(k => k.toLowerCase().replace('#', ''))), done = new Map();
+  root.traverse(o => { if (!o.isMesh || o.name === 'face_decal') return;
+    const swap = m => { if (!m?.isMeshStandardMaterial || !m.color || m.map || String(m.name).startsWith('fabric:')) return m; if (want && !want.has(m.color.getHexString())) return m;
+      if (!done.has(m)) { const c = m.clone(), mp = V.map.clone(), nm = V.normalMap.clone(), rm = V.roughnessMap.clone(); for (const t of [mp, nm, rm]) { t.repeat.set(repeat, repeat); t.needsUpdate = true; }
+        Object.assign(c, {map: mp, normalMap: nm, roughnessMap: rm, roughness: 1}); c.normalScale = new T.Vector2(normal, normal); c.color.multiplyScalar(255 / 232); c.name = 'vinyl'; c.needsUpdate = true; done.set(m, c); }
+      return done.get(m); };
+    o.material = Array.isArray(o.material) ? o.material.map(swap) : swap(o.material); });
+  return {vinyl: done.size};
 }

@@ -1,6 +1,6 @@
 {
  "name": "downtown-plaza-golden",
- "note": "S1 LOOK golden set (docs/STUDY_VOLZE.md \u00a79): Downtown plaza + Governor's Hall as a parts/location.js location. Every surface the golden cameras see carries a CC0 PBR set (cobblestone, red brick, plaster, roof tiles, wood planks, grass, sandstone); props are CC0 glTF (`props`, coded `fallback` module only when no model was downloaded). Late-morning HDRI grounded sky, sun from the HDRI, AO x sun bake.",
+ "note": "S1 LOOK golden set (docs/STUDY_VOLZE.md §9): Downtown plaza + Governor's Hall as a parts/location.js location. Every surface the golden cameras see carries a CC0 PBR set (cobblestone, red brick, plaster, roof tiles, wood planks, grass, sandstone); props are CC0 glTF (`props`, coded `fallback` module only when no model was downloaded). Late-morning HDRI grounded sky, sun from the HDRI, AO x sun bake. S2: every roof / pediment prism sits 0.03 studs above its trim box (the coplanar faces z-fought when the drone cameras saw the roofs: nudge flicker 0.38 % → 0.04 %).",
  "groundY": 0,
  "backdrop": {
   "type": "groundedSkybox",
@@ -238,7 +238,7 @@
      ],
      "at": [
       0,
-      16.45,
+      16.48,
       0
      ],
      "rotY": 90,
@@ -461,7 +461,7 @@
      ],
      "at": [
       0,
-      15.1,
+      15.13,
       12.4
      ],
      "mat": "plaster"
@@ -653,7 +653,7 @@
      ],
      "at": [
       0,
-      14.8,
+      14.83,
       0
      ],
      "mat": "roof"
@@ -793,7 +793,7 @@
      ],
      "at": [
       0,
-      11.8,
+      11.83,
       0
      ],
      "mat": "roof"
@@ -933,7 +933,7 @@
      ],
      "at": [
       0,
-      12.8,
+      12.83,
       0
      ],
      "mat": "roof"
@@ -1073,7 +1073,7 @@
      ],
      "at": [
       0,
-      15.8,
+      15.83,
       0
      ],
      "mat": "roof"

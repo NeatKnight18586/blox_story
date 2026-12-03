@@ -1,3 +1,5 @@
+// S2 CAMERA (owner D2, 2026-12-03): the lowWide targets below are RETIRED → reported as WARN; FAIL stays for establish / crash, dwell, hold, background,
+// pan, pass-bys, and is added for the face cut by a frame edge + an untextured / single-colour blob > 15 % (blobShare). `--golden` = the S2 golden check (framecheck5.js).
 // npm run v2:framecheck -- --spec <format 8 episode.json> [--out <json>]   (L1-FIX, owner 2026-12-01) MEASURED framing of every flight stop's ARRIVAL frame.
 //   frame / reveal stop (actor): the rendered subject box (readMeasure): height share 45–65 %, face (head box centre) in the upper third, headroom ≥ 10 %;
 //     plus the camera numbers (distance 5–8, camera height 2.5–3.2, pitch −10…+10°, lens 28–35 mm equivalent at the arrival (owner 2026-12-01), a second element behind the subject, no lens inside 4 studs of a face).
@@ -31,8 +33,12 @@ export function passJudge(frames, fps) {
   return runs;
 }
 
+export {BLOB, blobShare, faceCut} from './blob5.js';
+import {BLOB, blobShare} from './blob5.js';
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : d; }, specPath = arg('spec');
+  if (argv.includes('--golden')) { const {goldenCheck} = await import('./framecheck5.js'); const R = await goldenCheck({out: arg('out', 'review/golden/framecheck.json'), quick: argv.includes('--quick')}); process.exit(R.result === 'PASS' ? 0 : 1); }   // S2 CAMERA: the golden stills + G5 flight
   if (!specPath) { console.error('usage: framecheck.js --spec <format 8 episode.json> [--out file.json]'); process.exit(2); }
   const spec = JSON.parse(readFileSync(specPath, 'utf8')), server = await startServer(), browser = await launch(); let rows, extra;
   try {
@@ -45,6 +51,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
           if (st.measure?.kind === 'frame' && st.subject) { const r = E.readMeasure(n, {subject: st.subject}), sl = F.sil(n, st.subject); row.box = sl ? {y0: sl.top, y1: sl.bottom, h: sl.h, clipped: sl.clippedTop || sl.clippedBottom} : null; row.head = r.head?.box ? {y0: r.head.box.y0, y1: r.head.box.y1} : null; }
           out.push(row); } }
       return out; });
+    if (rows) for (const r of rows) if (['frame', 'reveal'].includes(r.type)) { const px = await page.evaluate(n => { const E = window.__episode; E.renderFrame(n, 270, 480); const src = document.querySelector('canvas'), c = document.createElement('canvas'); c.width = 270; c.height = 480; const x = c.getContext('2d'); x.drawImage(src, 0, 0, 270, 480);
+        const d = x.getImageData(0, 0, 270, 480).data; let s = ''; for (let i = 0; i < d.length; i += 32768) s += String.fromCharCode(...d.subarray(i, i + 32768)); return btoa(s); }, r.frame); r.blob = blobShare(Buffer.from(px, 'base64'), 270, 480); }
     extra = await page.evaluate(() => { const E = window.__episode, F = E.flight, out = {bg: [], pass: [], dwell: [], hold: [], pan: []};
       for (const s of F.shots()) { F.cam(s.start); const rep = F.report(s.id), st = rep.stops, fps = E.FPS; out.hold.push({shot: s.id, ...rep.hold}); { const p = E.flight.pan(s.id); out.pan.push({shot: s.id, peak: p.peak, at: p.at, framed: p.framedFrames, perStop: p.perStop}); }
         st.forEach((x, k) => { if (!['frame', 'reveal'].includes(x.type) || !x.subject) return; const n0 = s.start + Math.round(x.arrive * fps), nxt = st[k + 1] ? s.start + Math.round(st[k + 1].arrive * fps) : s.start + s.frames - 1, nEnd = Math.min(s.start + s.frames - 1, k === st.length - 1 ? nxt : nxt - 18);
@@ -55,9 +63,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   } finally { await browser.close(); await server.close(); }
   if (!rows) { console.error('not a format 8 flight spec'); process.exit(1); }
   const fmt = v => typeof v === 'number' ? +v.toFixed(2) : v;
-  for (const r of rows) { r.fails = [...(r.m?.fails ?? []), ...(r.m?.kind === 'frame' && r.box !== undefined ? boxJudge(r.box, r.head) : [])]; r.judged = !!r.m; r.ok = r.fails.length === 0; }
-  for (const r of rows) console.log(`${r.ok ? 'PASS' : r.judged ? 'FAIL' : 'n/a '} ${r.shot}#${r.stop} ${r.type.padEnd(9)} ${String(r.word ?? '').padEnd(9)} t ${r.t}  ` + (r.m ? (r.m.kind === 'frame' ? `dist ${fmt(r.m.dist)} camH ${fmt(r.m.camH)} pitch ${fmt(r.m.pitch)}° lens ${fmt(24 * 16 / 9 / (2 * Math.tan(r.m.fov * Math.PI / 360)))} mm h ${fmt(r.m.h * 100)}% (sil ${r.box ? fmt(r.box.h * 100) : '-'}%) face ${fmt(r.m.faceY * 100)}% (head ${r.head ? fmt((r.head.y0 + r.head.y1) * 50) : '-'}%) headroom ${fmt(r.m.headroom * 100)}% (sil ${r.box ? fmt(r.box.y0 * 100) : '-'}%) second ${r.m.second ?? 'NONE'}`
-    : r.m.kind === 'establish' ? `alt ${fmt(r.m.alt)} pitch ${fmt(r.m.pitch)}° horizon ${fmt(r.m.horizonTop * 100)}% inside ${r.m.placeInside}` : `centre err ${fmt(r.m.centreErr * 100)}% up ${fmt(r.m.targetUp)} ground ${fmt(r.m.groundShare * 100)}% dark ${r.m.dark}`) : '(not judged: prop / dutch)') + (r.fails.length ? '\n     ' + r.fails.join('; ') : ''));
+  // S2 (owner D2, 2026-12-03): the lowWide targets (frame stops: frameJudge + the rendered-silhouette boxJudge) are RETIRED → WARN; the face cut by a frame edge and an
+  // untextured / single-colour blob > 15 % of the arrival frame are FAIL; establish / crash rows keep their FAIL judges
+  for (const r of rows) { const lw = r.m?.kind === 'frame' ? [...(r.m?.fails ?? []), ...(r.box !== undefined ? boxJudge(r.box, r.head) : [])] : []; r.warn = lw;
+    r.fails = r.m?.kind === 'frame' ? [] : [...(r.m?.fails ?? [])]; if (r.m?.kind === 'frame' && r.head && (r.head.y0 < 0 || r.head.y1 > 1)) r.fails.push('the face is cut by a frame edge');
+    if (r.blob && !r.blob.ok) r.fails.push(`an untextured / single-colour area covers ${(r.blob.share * 100).toFixed(1)} % (≤ ${BLOB.max * 100} %)`); r.judged = !!r.m; r.ok = r.fails.length === 0; }
+  for (const r of rows) console.log(`${r.ok ? (r.warn?.length ? 'WARN' : 'PASS') : r.judged ? 'FAIL' : 'n/a '} ${r.shot}#${r.stop} ${r.type.padEnd(9)} ${String(r.word ?? '').padEnd(9)} t ${r.t}  ` + (r.m ? (r.m.kind === 'frame' ? `dist ${fmt(r.m.dist)} camH ${fmt(r.m.camH)} pitch ${fmt(r.m.pitch)}° lens ${fmt(24 * 16 / 9 / (2 * Math.tan(r.m.fov * Math.PI / 360)))} mm h ${fmt(r.m.h * 100)}% (sil ${r.box ? fmt(r.box.h * 100) : '-'}%) face ${fmt(r.m.faceY * 100)}% (head ${r.head ? fmt((r.head.y0 + r.head.y1) * 50) : '-'}%) headroom ${fmt(r.m.headroom * 100)}% (sil ${r.box ? fmt(r.box.y0 * 100) : '-'}%) second ${r.m.second ?? 'NONE'}`
+    : r.m.kind === 'establish' ? `alt ${fmt(r.m.alt)} pitch ${fmt(r.m.pitch)}° horizon ${fmt(r.m.horizonTop * 100)}% inside ${r.m.placeInside}` : `centre err ${fmt(r.m.centreErr * 100)}% up ${fmt(r.m.targetUp)} ground ${fmt(r.m.groundShare * 100)}% dark ${r.m.dark}`) : '(not judged: prop / dutch)') + (r.fails.length ? '\n     ' + r.fails.join('; ') : '') + (r.warn?.length ? '\n     WARN (retired lowWide) ' + r.warn.join('; ') : ''));
   const ex = {dwell: extra.dwell.map(d => ({...d, ok: d.onScreen})), hold: extra.hold.map(h => ({...h, ok: h.min >= FLIGHT.hold.min - 1e-9})), bg: extra.bg.map(b => ({...b, fails: bgJudge(b), ok: !bgJudge(b).length})),
     pan: extra.pan.map(p => ({...p, ok: p.peak <= .35 + 1e-9})), pass: extra.pass.map(p => ({shot: p.shot, stop: p.stop, subject: p.subject, runs: passJudge(p.frames, 30).map(r => ({...r, ok: !r.fails.length}))}))};
   for (const d of ex.dwell) console.log(`${d.ok ? 'PASS' : 'FAIL'} dwell ${d.shot}#${d.stop} ${d.subject}: ${d.onScreen ? 'on screen' : 'OFF-SCREEN'} at ${d.t} s (0.5 s after arrival)`);

@@ -18,6 +18,7 @@ engine/clockfx.js — RULE-CLOCK EFFECT KIT (Phase 1F; reusable for every episod
 engine/creature6.js — CREATURE6: a creature on the R6 joint rig, driven by cast DATA (owner E2-A1 engine exception, opt-in only:
 engine/creature6rt.js — episode runtime for CREATURE6 cast entries (opt-in, E2-A1): a cast entry {creature6: 'cast/deer.json', origin | at,
 engine/crowd.js — instanced background crowds (Amendment A4 B3): up to 60 low-detail block bodies per shot.
+engine/crowd5.js — S1b crowd kit for look5 (owner review 2026-12-03: "400 tilted confetti boxes"). Opt-in; look5.buildCrowd is unchanged.
 engine/effects.js — the whole effects budget (docs/V2_BRIEF.md §5.3): fadeColor, flash, ghost, glow,
 engine/episode.js — story-agnostic v2 renderer (docs/V2_BRIEF.md §5.1).
 engine/facepage.js — page for scripts/v2/face-gates.js and the face sheets (Faces v3). Draws a face decal on a
@@ -90,6 +91,9 @@ engine/fixtures/fix3b/titan-hero.json — tuft P3B TITAN hero fixture: titanCave
 engine/fixtures/flight/make-rail-test.js — writes engine/fixtures/flight/rail-test.json: the format 8 FLIGHT RAIL test scene (no story, troupe
 engine/fixtures/flight/rail-test-cues.json — nominal words for the gates (no voice)
 engine/fixtures/flight/rail-test.json — CAMERA V2 flight rail test (engine/fixtures/flight/make-rail-test.js). No story: placeholder troupe, nominal words (stop.word) at stop.t.
+engine/fixtures/golden/golden.js — S1 LOOK golden set (docs/STUDY_VOLZE.md §9): the Downtown plaza in look5 (code = glue; the plaza is data).
+engine/fixtures/golden/plaza.json — S1 LOOK golden set (docs/STUDY_VOLZE.md §9): Downtown plaza + Governor's Hall as a parts/location.js location. Every surface the golden came
+engine/fixtures/golden/shots.json — S2 golden set (owner 2026-12-03, docs/STUDY_VOLZE.md §9 S2): three 1080x1920 stills SOLVED by the camtpl.js shot palette (never typed coordi
 engine/fixtures/kit1/demo.json — Kit 1 demo: HDRI backdrop (venice_sunset), lowWide -> scaleReveal -> povScope, 60 fps, realism street via parts/location.js. No captions, no
 engine/fixtures/kit1/world.js — Kit 1 demo world: the Phase R realism street (street-procedural.json) built by parts/location.js.
 engine/fixtures/look3/acting3-cues.json — nominal words (no voice)
@@ -175,6 +179,7 @@ engine/lipflap.js — lip flaps from the owner's voice (format v4 Phase 1). Pure
 engine/lod.js — E1b crowd level of detail (pure). lodPick(dists, near, max): the indices that get the full-detail actor:
 engine/look.js — lighting/sky presets (docs/V2_BRIEF.md §7.2, §7.3.8): day, goldenHour, night, storm,
 engine/look4.js — format v4 Phase 2 look (opt-in: a world exporting LOOK4 or a spec `look4`; older specs never load it).
+engine/look5.js — S1 LOOK "look5" (owner 2026-12-03, docs/STUDY_VOLZE.md §9 S1, opt-in spec `look5: true`; old specs never load it).
 engine/look5b.js — Look 5b: separate the characters from the world (opt-in: spec `look5b`; data: looks4.json `<preset>.v5b`).
 engine/look6.js — Look 6: after-hours light states (opt-in: spec `look6`; data: looks4.json `<preset>.v6`).
 engine/looks4.json — Format v4 Phase 2 look presets (data, not code). base = the createLook preset fields; v4 = tone mapping, env, bake, glow, grade. Tuning pass
@@ -273,6 +278,12 @@ parts/locations/festivalPlaza.json — tuft P3 BEAST VILLAGE location: festivalP
 parts/locations/heroHouse.json — Phase 1C: the hero's house, a named reusable location (recurs in many episodes). It lives in the city world (parts/city/world.js, built by p
 parts/locations/homeBedroom.json — tuft P3 BEAST VILLAGE location: homeBedroom \u2014 the small attic room (~10 \u00d7 10) with the ROUND window (our house), bed, the hood hoo
 parts/locations/homeDining.json — tuft P3 BEAST VILLAGE location: homeDining \u2014 warm timber dining room: a long table, 3 chairs, a small hatch window, the right wall is a
+parts/locations/n99camp.json — 99 Nights (E2) location stub: deep-forest campsite (0,0). Geometry lives in stories/99nights/world.js; this file only registers the name for
+parts/locations/n99cave.json — 99 Nights (E2) location stub: cave chamber with the giant bonfire (-260,0). Geometry lives in stories/99nights/world.js; this file only regi
+parts/locations/n99cliff.json — 99 Nights (E2) location stub: cliff lookout plateau y26 over the valley (340,0). Geometry lives in stories/99nights/world.js; this file only
+parts/locations/n99forest.json — 99 Nights (E2) location stub: forest trail between camp and cave (anchors on the camp terrain). Geometry lives in stories/99nights/world.js;
+parts/locations/n99tree.json — 99 Nights (E2) location stub: the MISSING-flyer tree on the trail (170,0). Geometry lives in stories/99nights/world.js; this file only regis
+parts/locations/n99wave.json — 99 Nights (E2) location stub: valley of 36 fires seen from above (x250-430, z40-250). Geometry lives in stories/99nights/world.js; this file
 parts/locations/space.json — Touch Grass VR 3: near-black navy dome, 2400 point stars in 3 sizes, glowing sunSphere (core + additive glow), far ringed planet, ships x2.5
 parts/locations/titanCave.json — tuft P3 BEAST VILLAGE location: titanCave \u2014 insert only: the cave mouth on TITAN's mountain, darkness inside, a TITAN head just inside 
 parts/locations/villageStreet.json — tuft P3 BEAST VILLAGE location (parts/village/world.js + kit): villageStreet \u2014 night cobbles, OUR house (round attic window, left, near
@@ -386,6 +397,7 @@ scripts/v2/beast-gates.js — tuft 2A BEAST KIT browser gates → review/beasts/
 scripts/v2/beast-sheet.js — tuft 2A BEAST KIT look-dev sheet → review/beasts/kit.png (≤ 1600 px), kit-390.png, demo.mp4.
 scripts/v2/bench.js — npm run v2:bench -- --story <slug> | --spec <episode.json>   (docs/V2_BRIEF.md §5.4)
 scripts/v2/benchref.js — RELATIVE speed gate (owner ENGINE add-on, fearbell PREVIS session; RULEBOOK §6).
+scripts/v2/blob5.js — S2 CAMERA pure image judges shared by framecheck.js (episode mode) and framecheck5.js (golden mode).
 scripts/v2/brief2spec.js — node scripts/v2/brief2spec.js --story <slug> [--brief f] [--cues f] [--out f]
 scripts/v2/browser.js — one place that finds and launches the browser (docs/V2_BRIEF.md §3).
 scripts/v2/build-gates.js — measured gate for the adult_f torso (owner 2026-11-14). Exit 1 on any failure.
@@ -417,8 +429,10 @@ scripts/v2/fgleak.js — npm run v2:fgleak -- --spec <episode.json> [--frames a,
 scripts/v2/fix3b-gates.js — tuft P3B gate sections for scripts/v2/village-gates.js (imported; each {sec, run(ctx)}); numbers via
 scripts/v2/fix3b-sheet.js — tuft P3B: ONE before / after sheet + phone read + demo → review/village/fix.png (≤ 1600 px), fix-390.png, demo2.mp4.
 scripts/v2/flicker.js — pure pixel comparison for the stability gate (Amendment A1).
-scripts/v2/framecheck.js — npm run v2:framecheck -- --spec <format 8 episode.json> [--out <json>]   (L1-FIX, owner 2026-12-01) MEASURED framing of every flight stop's 
+scripts/v2/framecheck.js — S2 CAMERA (owner D2, 2026-12-03): the lowWide targets below are RETIRED → reported as WARN; FAIL stays for establish / crash, dwell, hold, b
+scripts/v2/framecheck5.js — S2 CAMERA framecheck for the golden fixture (engine/fixtures/golden): `npm run v2:framecheck -- --golden [--out review/golden/framecheck.jso
 scripts/v2/frames-at.js — render a list of (spec, frame) pairs at one size to PNGs (any checkout: run it with that checkout as cwd).
+scripts/v2/golden.js — S1 LOOK golden set (docs/STUDY_VOLZE.md §9): renders the four 1080×1920 stills of engine/fixtures/golden
 scripts/v2/governor-sheet.js — Phase 1F: THE GOVERNOR's review cells (engine/governor.html): turntable (front, ¾, side, back),
 scripts/v2/grab.js — render chosen frames of a spec to PNGs (one browser load): look-dev / before-after captures for sheets and gates.
 scripts/v2/hair-gates.js — measured gates for hair v4 (Amendment A5 §A5). Exit 1 on any failure.
@@ -500,6 +514,8 @@ beasts/VOLT.json — tuft 2A BEAST KIT (2B fix): VOLT, the storm wolf (quad). Da
 cast/clips/cradled.json — A kid CRADLED in a creature's arm (creature6 carry): seated, thighs over the forearm, arms resting forward, head resting a little to one sid
 cast/clips/deer-t.json — E2-A1c thumbnail clips: a near-still breath + a held watch (deltas on body.rest)
 cast/clips/deer.json — THE DEER clips (E2-A1d, scripts/v2/deer-cast.js): degrees added to the cast rest pose.
+cast/deer-99n-clips.json — THE DEER clips (E2-A1d, scripts/v2/deer-cast.js): degrees added to the cast rest pose. PREVIS fix (99nights): + kneel (rows 40-42).
+cast/deer-99n.json — THE DEER (99nights, E2-A1g WENDIGO-STYLE redesign, our own o | 99nights copy: + kneel clip
 cast/deer-t1.json — Too-tall deer: plain deer head, modest 6-point rack, upright 2.2x4.0 torso, 9.0 legs, 7.0 arms, everything ~0.7 thick. Blocky SmoothPlastic,
 cast/deer-t2.json — Stood-up deer: a deer barrel 2.4w x 2.6d x 5.5 long held vertical on two thin hind legs (8.0, backward hock); the front legs (6.0) hang limp
 cast/deer-t3.json — Long neck: upright 3.0w x 5.0h torso on 6.0 legs; the 9.0 neck arches forward and DOWN so the plain deer head hangs at ~5 studs in front of 

@@ -12,7 +12,9 @@ export const LOOK5 = {
   plastic: {roughness: .45, metalness: 0, envMapIntensity: 1, specularIntensity: 1, clearcoat: .25, clearcoatRoughness: .3},
   bevel: .07,                 // bevel radius as a fraction of the part's smallest side
   crowdSat: .45,              // max HSL saturation of crowd clothes
-  vignette: 0, maxVignette: .04, tone: 'agx', agxLook: 'punchy', grain: 0, outline: false,
+  vignette: 0, maxVignette: .04, tone: 'agx', grain: 0, outline: false,
+  agxLook: {gain: 1.04, power: 1.25, sat: 1.0},   // S2 owner decision (2026-12-03): the S1b gentle AgX curve is look5's default grade; 'punchy' (crushed mids, oversaturated) stays opt-in: agxLook: LOOK5.agxPunchy
+  agxPunchy: 'punchy',
   dof: DOF_SIZE,
 };
 export const dof5 = size => LOOK5.dof[size] ?? 0;

@@ -7,9 +7,10 @@ Owner: Mark. He gives the idea and approves every decision; Claude proposes opti
 
 ## Where we are (update this block every session)
 - Last shipped: E2 "99 Nights in the Forest" (2026-12-03). 60 % stayed-to-watch, felt boring → post-mortem in PRODUCTION §G2–G3.
-- NOW: look/camera sprint S1–S3 (docs/STUDY_VOLZE.md §9), engine freeze lifted for it. S1 LOOK = revive the three.js realism path, golden set must pass scripts/v2/lookmetrics.py.
+- NOW: look/camera sprint S1–S3 (docs/STUDY_VOLZE.md §9), engine freeze lifted for it. S1 LOOK + S1b done; S2 CAMERA built (below); next S3 DENSITY + HOOK.
 - S1 LOOK built (2026-12-03): opt-in `spec.look5` (engine/look5.js) + golden fixture engine/fixtures/golden (farm: `assets/realism.request` line `golden`). S1 = LOOK FAIL; owner review: confetti crowd, sock-puppet creature.
 - S1b (2026-12-03, merged to main with owner approval): crowd kit engine/crowd5.js (rows facing the Hall, ≥ 1.2-stud gaps, hair4 meshes, 12 fabric outfits, look5 shoulder-joint fix), G1 kid-eye super-wide / G2 Volze CU in the cast outfit / G3 drone 65°, G4 dropped, gentler AgX look (opt-in), plaza ground bug fixed (cobble never rendered in S1). Farm: LOOK PASS 6/6 (luma .409, contrast .195, tonal .620, colour 35.4, sat .304, detail 2397). review/golden/S1b-review.png = old vs new. Next: owner side-by-side vs a matched Volze frame (PRODUCTION H3), then S2 CAMERA.
+- S2 CAMERA (2026-12-03, branch claude/friendly-gates-yv7yqw): shot palette in engine/camtpl.js (volzeCU · ecu · highDrone · topDown · dronePass · throughObject · superWide · whip, solved from positions), lowWide gates → WARN, framecheck FAILs face cut + blob > 15 % (`v2:framecheck -- --golden`), crowd mode (0.3-stud gap, 404 people), look5 default grade = gentle AgX. Golden re-shot: G1 superWide / G2 volzeCU / G3 highDrone + G5 6 s flight (review/golden/S2-review.png, S2-flight.mp4). Awaiting owner review + approval to merge to main.
 - Then E3, built around the plot of "Fool Night" (Netflix anime, Nov 2026). Stage: IDEA (chat).
 - Open debt: plan gate support for `fixed` flight stops (then remove stories/99nights/planwaive.js + render.yml waiver); add the frame-0 thumbnail test to episode intake.
 

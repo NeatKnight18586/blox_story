@@ -1,13 +1,16 @@
 // scripts/v2/golden.js — S1 LOOK golden set (docs/STUDY_VOLZE.md §9): renders the four 1080×1920 stills of engine/fixtures/golden
 // (look5: CC0 PBR plaza, HDRI sky, instanced crowd, hyperreal spectacle bust, AgX + DOF), s/frame per still (warm-up + n timed frames),
 // G2 head fraction, build stats (fallbacks = maps/models the farm cache did not have) → <stills>/G*.png + <out>/golden.json.
-//   node scripts/v2/golden.js [--out review/golden] [--stills renders/golden] [--n 3] [--w 1080 --h 1920]
+//   node scripts/v2/golden.js [--out review/golden] [--stills renders/golden] [--n 3] [--w 1080 --h 1920] [--flight renders/golden-flight --mp4 review/golden/S2-flight.mp4]
+// S2: --flight renders the G5 flight (engine/fixtures/golden shots.json `flight`: 270×480, 60 fps, motion-blurred transitions) to <dir>/F0000.png…
+// and, with --mp4, encodes it (ffmpeg, H.264 yuv420p, crf 18); golden.json gets the palette numbers of every still + the flight's blur frames.
 import {writeFileSync, mkdirSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import {launch} from './browser.js';
 import {startServer} from './server.js';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const OUT = arg('--out', 'review/golden'), STILLS = arg('--stills', 'renders/golden'), N = +arg('--n', 3), W = +arg('--w', 1080), H = +arg('--h', 1920), ONLY = arg('--only', null);
+const FLIGHT_DIR = arg('--flight', null), MP4 = arg('--mp4', null), OUT = arg('--out', 'review/golden'), STILLS = arg('--stills', 'renders/golden'), N = +arg('--n', 3), W = +arg('--w', 1080), H = +arg('--h', 1920), ONLY = arg('--only', null);
 mkdirSync(OUT, {recursive: true}); mkdirSync(STILLS, {recursive: true});
 const server = await startServer(process.cwd()), browser = await launch(), report = {w: W, h: H, shots: []};
 try {
@@ -24,8 +27,16 @@ try {
     const png = await page.evaluate(([i, w, h]) => window.__golden.png(i, w, h), [i, W, H]);
     writeFileSync(`${STILLS}/${info.shots[i]}.png`, Buffer.from(png.split(',')[1], 'base64'));
     const sf = r.ms.reduce((a, b) => a + b, 0) / r.ms.length / 1000;
-    report.shots.push({shot: info.shots[i], sPerFrame: +sf.toFixed(3), pos: r.pos, look: r.look, triangles: Math.round(r.tris), ...(info.shots[i].startsWith('G2') ? {headFrac: r.headFrac} : {})});
+    const pal = await page.evaluate(i => window.__golden.palette(i), i);
+    report.shots.push({shot: info.shots[i], sPerFrame: +sf.toFixed(3), pos: r.pos, look: r.look, triangles: Math.round(r.tris), ...(info.shots[i].startsWith('G2') ? {headFrac: r.headFrac} : {}), ...(pal ? {palette: {kind: pal.kind, fov: pal.fov, dof: pal.dof, fails: pal.fails, measure: Object.fromEntries(Object.entries(pal.measure).filter(([k]) => !['head', 'body', 'anchor', 'layerNames'].includes(k)))}} : {})});
     console.log(info.shots[i], 's/frame', sf.toFixed(3), info.shots[i].startsWith('G2') ? 'headFrac ' + r.headFrac : '');
+  }
+  if (FLIGHT_DIR) {
+    mkdirSync(FLIGHT_DIR, {recursive: true}); const F = await page.evaluate(() => ({fps: window.__golden.flight.fps, frames: window.__golden.flight.frames})), t1 = Date.now(), blur = [];
+    for (let n = 0; n < F.frames; n++) { const r = await page.evaluate(n => window.__golden.flight.png(n, 270, 480), n); writeFileSync(`${FLIGHT_DIR}/F${String(n).padStart(4, '0')}.png`, Buffer.from(r.png.split(',')[1], 'base64')); if (r.blur) blur.push([n, r.sub]); }
+    report.flight = {fps: F.fps, frames: F.frames, w: 270, h: 480, seconds: (Date.now() - t1) / 1000, blurFrames: blur.length, blur};
+    console.log('flight', F.frames, 'frames', report.flight.seconds, 's', blur.length, 'blurred');
+    if (MP4) { execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(F.fps), '-i', `${FLIGHT_DIR}/F%04d.png`, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', MP4]); report.flight.mp4 = MP4; }
   }
   report.errors = errors.slice(0, 8);
 } finally { await browser.close(); await server.close(); }

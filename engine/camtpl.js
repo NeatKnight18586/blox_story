@@ -220,3 +220,148 @@ export function sampleTpl(shot, lt, ctx) {
   if (ctx.faceAim && FACE_AIM.kinds.includes(shot.tpl.kind) && pose.heads?.length) { const fa = faceAim(pose, pose.heads.map(h => ({c: h.eyes, top: add(h.eyes, [0, FIT_UP * h.headH, 0])})), ctx.aspect ?? 9 / 16); pose = {...pose, target: fa.target, fov: fa.fov}; }   // A1 (opt-in)
   return {position: pose.position, target: pose.target, fov: pose.fov, roll: 0, noise: [0, 0, 0], lens: TPL[shot.tpl.kind].lens, tpl: {kind: shot.tpl.kind, swing: P.swing, pull: P.pull, safety: k, ok: pose.ok, share: pose.share ?? null, clear: poseClear(pose, ctx)}};
 }
+
+// ==== S2 CAMERA: the SHOT PALETTE (owner 2026-12-03, docs/STUDY_VOLZE.md §3 C1–C6, §8 V4, §10 D2) ===================================
+// Opt-in and additive: the templates above are untouched. Every palette pose is SOLVED from subject / anchor positions (never typed
+// coordinates) and judged by the same pure numbers the S2 framecheck reports (paletteMeasure + paletteJudge). Bands are the spec; never loosen.
+//   volzeCU      head + shoulders + upper chest: face (head top → chin) 30–40 % of the frame height, eyes on the upper-third line (±3 %),
+//                face centred ±10 %, a 3/4 turn (25–50° between the face and the lens), ≥ 2 depth layers behind (in frame), shallow DOF
+//   ecu          eyes / face / object fills ≥ 60 % of the frame (its larger side)
+//   highDrone    55–70° down, the anchor object in the upper third, the subject readable (whole body inside, ≥ 3.5 % of the height)
+//   topDown      90° down (patterns only): the whole pattern inside, screen-up = the bearing
+//   dronePass    a moving pass over rooftops / a crowd: clearance above every roof under the path, 25–45° down, never a dead frame
+//   throughObject the lens passes between two foreground objects (gap ≥ 2 × the lens clearance) on its way to the subject
+//   superWide    the crowd sea: sky ≤ 30 % (above-horizon share, an upper bound of the sky), the subject's full figure in the bottom third,
+//                not cut by an edge, the anchor (Hall) whole above it
+//   whip         a motion-blurred pan between two places, 0.25–0.40 s
+// scene descriptor (all world points): subject {foot, top (head top), chin, eyes, face: [x, z] facing, headW, H}; anchor {min, max} box;
+// layers [{name, p}] (behind-the-subject features); pattern {centre, r}; roofs [{min, max}] (dronePass); crowd [[x, y, z]] (counted in frame).
+export const PALETTE_KINDS = ['volzeCU', 'ecu', 'highDrone', 'topDown', 'dronePass', 'throughObject', 'superWide', 'whip'];
+export const PALETTE = {
+  volzeCU: {lens: 50, face: [.30, .40], faceAim: .35, eyeLine: 1 / 3, eyeTol: .03, centre: .10, turn: [25, 50], turnAim: 35, rise: -4, layers: 2, layerGap: 3, layerSep: 1.3, dof: [.5, 1], dofAim: .8},
+  ecu: {lens: 85, fill: .60, fillAim: .68, dof: .7},
+  highDrone: {lens: 35, pitch: [55, 70], pitchAim: 62, anchorY: [.04, 1 / 3], anchorAim: .2, subjectH: .035, subjectAim: .78, inside: .06, alt: [14, 120], dof: 0},
+  topDown: {lens: 35, pitch: 89.5, pad: 1.1, dof: 0},
+  dronePass: {lens: 24, clear: 6, pitch: [25, 45], pitchAim: 34, dof: 0},
+  throughObject: {lens: 28, clear: .6, dof: .2},
+  superWide: {lens: 24, sky: .30, skyAim: .24, heroTop: 2 / 3, heroBottom: .97, inside: .05, heroAim: [.72, .93], anchorTop: .02, anchorAim: .06, dof: .12},
+  whip: {dur: [.25, .40], durAim: .32},
+};
+const P_D = Math.PI / 180, nrm = a => scl(a, 1 / (len(a) || 1)), dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const fracY = q => (1 - q.y) / 2, fracX = q => (q.x + 1) / 2;   // NDC → fraction of the frame from the top / the left
+const boxPts = b => [0, 1, 2, 3, 4, 5, 6, 7].map(i => [i & 1 ? b.max[0] : b.min[0], i & 2 ? b.max[1] : b.min[1], i & 4 ? b.max[2] : b.min[2]]);
+const bodyPts = S => { const r = (S.headW ?? 1.5) / 2 + .5; return [-1, 1].flatMap(a => [-1, 1].flatMap(b => [[S.foot[0] + a * r, S.foot[1], S.foot[2] + b * r], [S.foot[0] + a * r, S.top[1], S.foot[2] + b * r]])); };
+const pitchOf = cam => { const d = sub(cam.target, cam.position); return Math.asin(Math.max(-1, Math.min(1, d[1] / (len(d) || 1)))) / P_D; };
+const yawTo = (a, b) => Math.atan2(b[0] - a[0], b[2] - a[2]) / P_D;
+const ext = (pts, cam, aspect) => { const q = pts.map(p => project(cam, p, aspect)); return {q, ok: q.every(v => v.z > .05), x0: Math.min(...q.map(fracX)), x1: Math.max(...q.map(fracX)), y0: Math.min(...q.map(fracY)), y1: Math.max(...q.map(fracY))}; };
+// the share of the frame above the horizon (pitch p, vertical fov): an upper bound of the visible sky
+export const aboveHorizon = (pitchDeg, fov) => Math.max(0, Math.min(1, (1 - Math.tan(-pitchDeg * P_D) / Math.tan(fov * P_D / 2)) / 2));
+// the numbers every palette judge reads, for one camera {position, target, fov} on a scene descriptor
+export function paletteMeasure(kind, cam, sc, aspect = 9 / 16) {
+  const m = {kind, pitch: +pitchOf(cam).toFixed(2), fov: cam.fov}, S = sc.subject;
+  if (S) { const hd = ext([S.top, S.chin, ...[-1, 1].map(a => add(S.eyes, [a * (S.headW ?? 1.5) / 2, 0, 0]))], cam, aspect), e = project(cam, S.eyes, aspect), body = ext(bodyPts(S), cam, aspect);
+    Object.assign(m, {face: +(fracY(project(cam, S.chin, aspect)) - fracY(project(cam, S.top, aspect))).toFixed(4), eyeY: +fracY(e).toFixed(4), faceX: +fracX(e).toFixed(4), head: hd, body,
+      headInside: hd.ok && hd.x0 >= 0 && hd.x1 <= 1 && hd.y0 >= 0 && hd.y1 <= 1, bodyInside: body.ok && body.x0 >= 0 && body.x1 <= 1 && body.y0 >= 0 && body.y1 <= 1, subjectDepth: e.z});
+    if (S.face) { const to = nrm([cam.position[0] - S.eyes[0], 0, cam.position[2] - S.eyes[2]]), f = nrm([S.face[0], 0, S.face[1]]); m.turn = +(Math.acos(Math.max(-1, Math.min(1, dot3(to, f)))) / P_D).toFixed(1); } }
+  if (sc.anchor) { const a = ext(boxPts(sc.anchor), cam, aspect); m.anchor = a; m.anchorY = +fracY(project(cam, scl(add(sc.anchor.min, sc.anchor.max), .5), aspect)).toFixed(4); }
+  if (sc.layers && S) { const zs = sc.layers.map(L => ({n: L.name, q: project(cam, L.p, aspect)})).filter(L => L.q.z > m.subjectDepth + (PALETTE.volzeCU.layerGap) && Math.abs(L.q.x) <= 1 && Math.abs(L.q.y) <= 1).sort((a, b) => a.q.z - b.q.z);
+    let n = 0, last = 0; for (const L of zs) if (!n || L.q.z >= last * PALETTE.volzeCU.layerSep) { n++; last = L.q.z; } m.layers = n; m.layerNames = zs.map(L => L.n); }
+  if (sc.target) { const t = ext(sc.target, cam, aspect); m.fill = +Math.max(Math.min(1, t.x1) - Math.max(0, t.x0), Math.min(1, t.y1) - Math.max(0, t.y0)).toFixed(4); }
+  if (sc.pattern) { const c = sc.pattern.centre, r = sc.pattern.r, p = ext([0, 1, 2, 3].map(i => add(c, [Math.cos(i * Math.PI / 2) * r, 0, Math.sin(i * Math.PI / 2) * r])), cam, aspect); m.patternInside = p.ok && p.x0 >= 0 && p.x1 <= 1 && p.y0 >= 0 && p.y1 <= 1; }
+  if (sc.crowd) m.crowdInFrame = sc.crowd.filter(p => { const q = project(cam, p, aspect); return q.z > .05 && Math.abs(q.x) <= 1 && Math.abs(q.y) <= 1; }).length;
+  m.sky = +aboveHorizon(m.pitch, cam.fov).toFixed(4);
+  return m;
+}
+const outB = (v, [a, b]) => v < a - 1e-6 || v > b + 1e-6, pcS = v => `${(v * 100).toFixed(0)} %`;
+// m (paletteMeasure) → the failed palette targets (empty = PASS)
+export function paletteJudge(kind, m, o = {}) {
+  const K = PALETTE[kind], f = [];
+  if (kind === 'volzeCU') {
+    if (outB(m.face, K.face)) f.push(`face ${pcS(m.face)} of the height (${pcS(K.face[0])}–${pcS(K.face[1])})`);
+    if (Math.abs(m.eyeY - K.eyeLine) > K.eyeTol + 1e-6) f.push(`eyes at ${pcS(m.eyeY)} from the top (upper-third line ±${pcS(K.eyeTol)})`);
+    if (Math.abs(m.faceX - .5) > K.centre + 1e-6) f.push(`face centre at ${pcS(m.faceX)} across (50 % ±${pcS(K.centre)})`);
+    if (m.turn !== undefined && outB(m.turn, K.turn)) f.push(`turn ${m.turn}° (3/4: ${K.turn.join('–')}°)`);
+    if ((m.layers ?? 0) < K.layers) f.push(`${m.layers ?? 0} depth layers behind (≥ ${K.layers})`);
+    if (o.dof !== undefined && outB(o.dof, K.dof)) f.push(`DOF ${o.dof} (shallow ${K.dof.join('–')})`);
+    if (!m.headInside) f.push('the face is cut by a frame edge'); }
+  if (kind === 'ecu' && !(m.fill >= K.fill - 1e-6)) f.push(`fills ${pcS(m.fill ?? 0)} (≥ ${pcS(K.fill)})`);
+  if (kind === 'highDrone') {
+    if (outB(-m.pitch, K.pitch)) f.push(`pitch ${(-m.pitch).toFixed(1)}° down (${K.pitch.join('–')}°)`);
+    if (m.anchorY === undefined || outB(m.anchorY, K.anchorY)) f.push(`anchor at ${pcS(m.anchorY ?? -1)} from the top (upper third)`);
+    if (m.body && (!m.bodyInside || m.body.y1 - m.body.y0 < K.subjectH)) f.push(`subject not readable (inside ${!!m.bodyInside}, ${pcS(m.body.y1 - m.body.y0)} tall, ≥ ${pcS(K.subjectH)})`); }
+  if (kind === 'topDown') { if (-m.pitch < K.pitch - 1e-3) f.push(`pitch ${(-m.pitch).toFixed(1)}° (top-down ≥ ${K.pitch}°)`); if (m.patternInside === false) f.push('pattern cut by the frame'); }
+  if (kind === 'dronePass' && outB(-m.pitch, K.pitch)) f.push(`pitch ${(-m.pitch).toFixed(1)}° down (${K.pitch.join('–')}°)`);
+  if (kind === 'superWide') {
+    if (m.sky > K.sky + 1e-6) f.push(`sky ${pcS(m.sky)} (≤ ${pcS(K.sky)})`);
+    if (m.body) { if (!m.bodyInside || m.body.x0 < K.inside || m.body.x1 > 1 - K.inside || m.body.y1 > K.heroBottom) f.push('subject cut by a frame edge'); if (m.body.y0 < K.heroTop - 1e-6) f.push(`subject top at ${pcS(m.body.y0)} from the top (bottom third ≥ ${pcS(K.heroTop)})`); }
+    if (m.anchor && (!m.anchor.ok || m.anchor.y0 < K.anchorTop || m.anchor.y1 > (m.body?.y0 ?? 1))) f.push('anchor not whole above the subject');
+    if (o.minCrowd && (m.crowdInFrame ?? 0) < o.minCrowd) f.push(`${m.crowdInFrame ?? 0} people in frame (≥ ${o.minCrowd})`); }
+  if (kind === 'whip' && outB(o.dur, K.dur)) f.push(`whip ${o.dur} s (${K.dur.join('–')} s)`);
+  return f;
+}
+// ---- palette solvers (pure): → {kind, position, target, fov, up?, dof, measure, fails} ----
+const done = (kind, cam, sc, aspect, o = {}) => { const m = paletteMeasure(kind, cam, sc, aspect), dof = o.dof ?? PALETTE[kind]?.dofAim ?? PALETTE[kind]?.dof ?? 0; return {kind, ...cam, dof, measure: m, fails: paletteJudge(kind, m, {dof, ...o})}; };
+const bisect = (f, lo, hi, n = 48) => { for (let i = 0; i < n; i++) { const m = (lo + hi) / 2; if (f(m)) lo = m; else hi = m; } return (lo + hi) / 2; };   // f true below the root
+export function solvePalette(kind, sc, o = {}) {
+  const K = PALETTE[kind], aspect = o.aspect ?? 9 / 16, fov = o.fov ?? lensFov(o.lens ?? K.lens), S = sc.subject;
+  if (kind === 'volzeCU') {   // the bearing that keeps the face at the 3/4 aim with the most layers behind; distance bisected on the face share; eyes on the third
+    const fy = Math.atan2(S.face[0], S.face[1]) / P_D, cands = [];
+    for (const tw of [K.turnAim, K.turnAim - 5, K.turnAim + 5, K.turnAim - 10, K.turnAim + 10]) for (const sd of [1, -1]) {
+      const b = (fy + sd * tw) * P_D, at = d => { const pos = [S.eyes[0] + Math.sin(b) * d * Math.cos(K.rise * P_D), S.eyes[1] + d * Math.sin(K.rise * P_D), S.eyes[2] + Math.cos(b) * d * Math.cos(K.rise * P_D)]; return {position: pos, target: aimAt(pos, S.eyes, 0, 1 - 2 * K.eyeLine, fov, aspect), fov}; };
+      const d = bisect(d => paletteMeasure(kind, at(d), {subject: S}, aspect).face > (o.face ?? K.faceAim), .5, 80), cam = at(d), m = paletteMeasure(kind, cam, sc, aspect);
+      cands.push({cam, m, cost: -10 * Math.min(m.layers ?? 0, 3) + Math.abs(tw - K.turnAim) / 10}); }
+    cands.sort((a, b) => a.cost - b.cost); return done(kind, cands[0].cam, sc, aspect, o);
+  }
+  if (kind === 'ecu') {   // sc.target: the points to fill (eyes / face / object); the lens on the bearing o.bearing (deg) or the subject's facing
+    const c = scl(sc.target.reduce((a, p) => add(a, p), [0, 0, 0]), 1 / sc.target.length), b = (o.bearing ?? (S?.face ? Math.atan2(S.face[0], S.face[1]) / P_D : 0)) * P_D;
+    const at = d => { const pos = add(c, [Math.sin(b) * d, 0, Math.cos(b) * d]); return {position: pos, target: aimAt(pos, c, 0, 0, fov, aspect), fov}; };
+    const d = bisect(d => paletteMeasure(kind, at(d), sc, aspect).fill > K.fillAim, .2, 60); return done(kind, at(d), sc, aspect, o);
+  }
+  if (kind === 'highDrone') {   // on the anchor → subject bearing: for each altitude, the distance that puts the anchor at anchorAim; the altitude whose subject lands nearest subjectAim
+    const A = scl(add(sc.anchor.min, sc.anchor.max), .5), b = yawTo(A, S.foot) * P_D, p = (o.pitch ?? K.pitchAim) * P_D, best = {cost: Infinity};
+    for (let h = K.alt[0]; h <= K.alt[1]; h += 1) {
+      const at = s => { const pos = [S.foot[0] + Math.sin(b) * s, S.foot[1] + h, S.foot[2] + Math.cos(b) * s], fw = [-Math.sin(b) * Math.cos(p), -Math.sin(p), -Math.cos(b) * Math.cos(p)]; return {position: pos, target: add(pos, scl(fw, 10)), fov}; };
+      const s = bisect(s => fracY(project(at(s), A, aspect)) > K.anchorAim, -h * 2, h * 2), cam = at(s), m = paletteMeasure(kind, cam, sc, aspect);
+      const cost = Math.abs((m.body ? (m.body.y0 + m.body.y1) / 2 : 0) - K.subjectAim) + (m.bodyInside ? 0 : 10) + (m.body && m.body.y1 > 1 - K.inside ? 5 : 0);
+      if (cost < best.cost) Object.assign(best, {cost, cam}); }
+    return done(kind, best.cam, sc, aspect, o);
+  }
+  if (kind === 'topDown') {   // straight down onto the pattern; screen-up = the bearing (deg) so the frame keeps the story's direction
+    const c = sc.pattern.centre, b = (o.bearing ?? 180) * P_D, up = [Math.sin(b), 0, Math.cos(b)], half = Math.atan(Math.tan(fov * P_D / 2) * aspect), h = sc.pattern.r * K.pad / Math.tan(half);
+    const pos = add(c, [-up[0] * h * Math.cos(K.pitch * P_D), h, -up[2] * h * Math.cos(K.pitch * P_D)]); return {...done(kind, {position: pos, target: c, fov}, sc, aspect, o), up};
+  }
+  if (kind === 'superWide') {   // behind the subject on the anchor axis: pitch from the sky aim, then the (distance, height) whose subject lands in heroAim with the anchor whole above
+    const A = scl(add(sc.anchor.min, sc.anchor.max), .5), b = yawTo(A, S.foot) * P_D + (o.yawOff ?? 0) * P_D, pd = Math.atan(Math.tan(fov * P_D / 2) * (1 - 2 * (o.sky ?? K.skyAim))), best = {cost: Infinity};
+    for (let d = 4; d <= 60; d += .5) for (let h = 2; h <= 30; h += .5) {
+      const pos = [S.foot[0] + Math.sin(b) * d, S.foot[1] + h, S.foot[2] + Math.cos(b) * d], yaw = Math.atan2(A[0] - pos[0], A[2] - pos[2]), fw = [Math.sin(yaw) * Math.cos(pd), -Math.sin(pd), Math.cos(yaw) * Math.cos(pd)], cam = {position: pos, target: add(pos, scl(fw, 10)), fov};
+      const m = paletteMeasure(kind, cam, {subject: S, anchor: sc.anchor, crowd: o.minCrowd ? sc.crowd : undefined}, aspect); if (!m.body.ok || !m.anchor.ok) continue;
+      const fails = paletteJudge(kind, m, o), mid = (m.body.y0 + m.body.y1) / 2, cost = fails.length * 10 + Math.abs(m.body.y0 - K.heroAim[0]) + Math.abs(m.body.y1 - K.heroAim[1]) + .002 * d + 4 * Math.max(0, K.anchorAim - m.anchor.y0) + (o.minCrowd ? 3 * Math.max(0, 1 - m.crowdInFrame / (o.minCrowd * 1.06)) : 0);
+      if (cost < best.cost) Object.assign(best, {cost, cam, mid}); }
+    return done(kind, best.cam, sc, aspect, o);
+  }
+  throw Error(`solvePalette: ${kind} is a move (palettePath)`);
+}
+// ---- moving palette pieces (pure): pose(u), u ∈ [0, 1] ----
+// whip: a fast motion-blurred pan between pose A and pose B (dur 0.25–0.40 s): the view direction swings on the great circle with an
+// ease-in-out, position + fov follow; blur = true on every frame (the renderer's sub-frame accumulation reads it)
+export function whipPose(A, B, u) {
+  const e = EASE.inOutCubic(clamp01(u)), fa = nrm(sub(A.target, A.position)), fb = nrm(sub(B.target, B.position)), om = Math.acos(Math.max(-1, Math.min(1, dot3(fa, fb))));
+  const f = om < 1e-4 ? fa : add(scl(fa, Math.sin((1 - e) * om) / Math.sin(om)), scl(fb, Math.sin(e * om) / Math.sin(om))), pos = add(A.position, scl(sub(B.position, A.position), e));
+  const fov = 2 / P_D * Math.atan(Math.tan(A.fov * P_D / 2) + (Math.tan(B.fov * P_D / 2) - Math.tan(A.fov * P_D / 2)) * e);
+  return {position: pos, target: add(pos, scl(f, Math.max(len(sub(B.target, B.position)), 1))), fov, blur: true};
+}
+// dronePass: from `from` to `to` (ground points) at roofs' clearance above the highest roof the straight path crosses (+ K.clear), the
+// lens leading the move at pitchAim down; a pure function of u
+export function dronePassPose(from, to, roofs, u, o = {}) {
+  const K = PALETTE.dronePass, fov = o.fov ?? lensFov(K.lens); let top = Math.max(from[1], to[1]);
+  for (let i = 0; i <= 40; i++) { const p = add(from, scl(sub(to, from), i / 40)); for (const r of roofs ?? []) if (p[0] >= r.min[0] && p[0] <= r.max[0] && p[2] >= r.min[2] && p[2] <= r.max[2]) top = Math.max(top, r.max[1]); }
+  const h = top + K.clear, p = add(from, scl(sub(to, from), clamp01(u))), pos = [p[0], h, p[2]], dir = nrm([to[0] - from[0], 0, to[2] - from[2]]), pd = (o.pitch ?? K.pitchAim) * P_D;
+  return {position: pos, target: add(pos, [dir[0] * Math.cos(pd) * 10, -Math.sin(pd) * 10, dir[2] * Math.cos(pd) * 10]), fov, alt: h};
+}
+// throughObject: the lens slides through the gap between foreground objects a and b (world points at lens height) toward the subject
+// point s: start `back` studs before the gap, end `past` studs after it; the gap must be ≥ 2 × clear (else null)
+export function throughPose(a, b, s, u, o = {}) {
+  const K = PALETTE.throughObject, fov = o.fov ?? lensFov(K.lens), mid = scl(add(a, b), .5), gap = len(sub(a, b)); if (gap < 2 * K.clear) return null;
+  const ax = nrm([s[0] - mid[0], 0, s[2] - mid[2]]), back = o.back ?? 3, past = o.past ?? 2, e = EASE.inOutCubic(clamp01(u)), pos = add(mid, scl(ax, -back + (back + past) * e));
+  return {position: pos, target: s, fov, gap};
+}
