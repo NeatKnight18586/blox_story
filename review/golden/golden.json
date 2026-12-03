@@ -4,52 +4,117 @@
  "shots": [
   {
    "shot": "G1_superwide",
-   "sPerFrame": 3.56,
+   "sPerFrame": 3.965,
    "pos": [
-    -0.6,
-    4.7,
-    31
+    -2.64,
+    30,
+    46.49
    ],
    "look": [
-    1.5,
-    21.18,
-    -50
+    -2.38,
+    25.8,
+    37.42
    ],
-   "triangles": 825066
+   "triangles": 1489452,
+   "palette": {
+    "kind": "superWide",
+    "fov": 83.27,
+    "dof": 0.12,
+    "fails": [],
+    "measure": {
+     "kind": "superWide",
+     "pitch": -24.81,
+     "fov": 83.2671,
+     "face": 0.0158,
+     "eyeY": 0.7535,
+     "faceX": 0.5,
+     "headInside": true,
+     "bodyInside": true,
+     "subjectDepth": 30.6144,
+     "turn": 36.7,
+     "anchorY": 0.3184,
+     "layers": 2,
+     "crowdInFrame": 371,
+     "sky": 0.24
+    }
+   }
   },
   {
-   "shot": "G2_heroCU",
-   "sPerFrame": 5.482,
+   "shot": "G2_volzeCU",
+   "sPerFrame": 6.021,
    "pos": [
-    9.3,
-    3.95,
-    19.64
+    -2,
+    4.34,
+    28.58
    ],
    "look": [
-    9.3,
-    4.01,
-    14
+    -2,
+    4.05,
+    24.5
    ],
-   "triangles": 825066,
-   "headFrac": 0.37
+   "triangles": 1489452,
+   "headFrac": 0.35,
+   "palette": {
+    "kind": "volzeCU",
+    "fov": 46.21,
+    "dof": 0.8,
+    "fails": [],
+    "measure": {
+     "kind": "volzeCU",
+     "pitch": -4.09,
+     "fov": 46.2127,
+     "face": 0.35,
+     "eyeY": 0.3333,
+     "faceX": 0.5,
+     "headInside": true,
+     "bodyInside": false,
+     "subjectDepth": 4.0483,
+     "turn": 35,
+     "layers": 3,
+     "crowdInFrame": 135,
+     "sky": 0.4162
+    }
+   }
   },
   {
-   "shot": "G3_drone",
-   "sPerFrame": 3.068,
+   "shot": "G3_highDrone",
+   "sPerFrame": 3.765,
    "pos": [
-    0,
-    52,
-    30.2
+    -2.32,
+    34,
+    29.43
    ],
    "look": [
-    0,
-    0,
-    6
+    -2.02,
+    25.17,
+    24.75
    ],
-   "triangles": 825066
+   "triangles": 1489452,
+   "palette": {
+    "kind": "highDrone",
+    "fov": 62.73,
+    "dof": 0,
+    "fails": [],
+    "measure": {
+     "kind": "highDrone",
+     "pitch": -62,
+     "fov": 62.7266,
+     "face": 0.0061,
+     "eyeY": 0.7736,
+     "faceX": 0.5,
+     "headInside": true,
+     "bodyInside": true,
+     "subjectDepth": 28.2537,
+     "turn": 38.8,
+     "anchorY": 0.2,
+     "layers": 1,
+     "crowdInFrame": 154,
+     "sky": 0
+    }
+   }
   }
  ],
- "loadSeconds": 2.585,
+ "loadSeconds": 1.8,
  "build": {
   "fallbacks": [
    "prop golden_flag: coded"
@@ -66,14 +131,14 @@
   "bake": {
    "meshes": 489,
    "vertices": 40664,
-   "ms": 311
+   "ms": 141
   },
   "props": {
    "models": 38,
    "coded": 3
   },
   "prims": 494,
-  "ms": 1107,
+  "ms": 560,
   "horizon": [
    0.378,
    0.449,
@@ -83,23 +148,24 @@
    "beveled": 5,
    "materials": 6,
    "fabrics": 5,
+   "vinyl": 1,
    "height": 5.23,
    "head": [
-    1.52,
+    1.65,
     1.2,
-    1.52
+    1.65
    ]
   },
-  "crowd": 111,
+  "crowd": 404,
   "crowdKit": {
-   "members": 111,
+   "members": 404,
    "draws": 31,
    "hairStyles": 12,
    "shirtFabrics": 6,
    "pantFabrics": 4,
-   "outfits": 49
+   "outfits": 60
   },
-  "crowdMinGap": 1.237,
+  "crowdMinGap": 0.317,
   "bust": {
    "box": [
     0,
@@ -107,6 +173,273 @@
     0
    ]
   }
+ },
+ "flight": {
+  "fps": 60,
+  "frames": 360,
+  "w": 270,
+  "h": 480,
+  "seconds": 753.416,
+  "blurFrames": 64,
+  "blur": [
+   [
+    107,
+    8
+   ],
+   [
+    108,
+    15
+   ],
+   [
+    109,
+    16
+   ],
+   [
+    110,
+    16
+   ],
+   [
+    111,
+    16
+   ],
+   [
+    112,
+    16
+   ],
+   [
+    113,
+    16
+   ],
+   [
+    114,
+    16
+   ],
+   [
+    115,
+    16
+   ],
+   [
+    116,
+    16
+   ],
+   [
+    117,
+    16
+   ],
+   [
+    118,
+    16
+   ],
+   [
+    119,
+    16
+   ],
+   [
+    120,
+    16
+   ],
+   [
+    121,
+    16
+   ],
+   [
+    122,
+    9
+   ],
+   [
+    236,
+    4
+   ],
+   [
+    237,
+    5
+   ],
+   [
+    238,
+    6
+   ],
+   [
+    239,
+    8
+   ],
+   [
+    240,
+    8
+   ],
+   [
+    241,
+    9
+   ],
+   [
+    242,
+    10
+   ],
+   [
+    243,
+    10
+   ],
+   [
+    244,
+    11
+   ],
+   [
+    245,
+    11
+   ],
+   [
+    246,
+    11
+   ],
+   [
+    247,
+    11
+   ],
+   [
+    248,
+    11
+   ],
+   [
+    249,
+    11
+   ],
+   [
+    250,
+    10
+   ],
+   [
+    251,
+    10
+   ],
+   [
+    252,
+    9
+   ],
+   [
+    253,
+    8
+   ],
+   [
+    254,
+    7
+   ],
+   [
+    255,
+    6
+   ],
+   [
+    256,
+    6
+   ],
+   [
+    257,
+    5
+   ],
+   [
+    258,
+    5
+   ],
+   [
+    259,
+    5
+   ],
+   [
+    260,
+    5
+   ],
+   [
+    261,
+    5
+   ],
+   [
+    262,
+    6
+   ],
+   [
+    263,
+    6
+   ],
+   [
+    264,
+    6
+   ],
+   [
+    265,
+    6
+   ],
+   [
+    266,
+    6
+   ],
+   [
+    267,
+    6
+   ],
+   [
+    268,
+    6
+   ],
+   [
+    269,
+    6
+   ],
+   [
+    270,
+    6
+   ],
+   [
+    271,
+    6
+   ],
+   [
+    272,
+    6
+   ],
+   [
+    273,
+    5
+   ],
+   [
+    274,
+    5
+   ],
+   [
+    275,
+    5
+   ],
+   [
+    276,
+    5
+   ],
+   [
+    277,
+    5
+   ],
+   [
+    278,
+    5
+   ],
+   [
+    279,
+    5
+   ],
+   [
+    280,
+    4
+   ],
+   [
+    281,
+    4
+   ],
+   [
+    282,
+    4
+   ],
+   [
+    283,
+    3
+   ]
+  ],
+  "mp4": "review/golden/S2-flight.mp4"
  },
  "errors": [
   "Failed to load resource: the server responded with a status of 404 (Not Found)"
