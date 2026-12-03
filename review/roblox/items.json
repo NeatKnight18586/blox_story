@@ -57,28 +57,12 @@
    "tile": "renders/roblox/hair/6.png"
   },
   {
-   "id": 74692916709346,
-   "name": "Accessory (Short Layered Anime Girl Bob Hair (x))",
-   "attachment": "HairAttachment",
-   "tris": 4000,
-   "tone": "#721218",
-   "tile": "renders/roblox/hair/7.png"
-  },
-  {
-   "id": 63690008,
-   "name": "Pal Hair",
-   "attachment": "HairAttachment",
-   "tris": 1562,
-   "tone": "#673503",
-   "tile": "renders/roblox/hair/8.png"
-  },
-  {
    "id": 15069727041,
    "name": "Accessory (Cube.012_Cube.018Accessory)",
    "attachment": "HairAttachment",
    "tris": 3996,
    "tone": "#859588",
-   "tile": "renders/roblox/hair/9.png"
+   "tile": "renders/roblox/hair/7.png"
   },
   {
    "id": 139952763739095,
@@ -86,7 +70,7 @@
    "attachment": "HairAttachment",
    "tris": 3897,
    "tone": "#0e0e0e",
-   "tile": "renders/roblox/hair/10.png"
+   "tile": "renders/roblox/hair/8.png"
   },
   {
    "id": 5645317235,
@@ -94,7 +78,7 @@
    "attachment": "HairAttachment",
    "tris": 2381,
    "tone": "#c69967",
-   "tile": "renders/roblox/hair/11.png"
+   "tile": "renders/roblox/hair/9.png"
   },
   {
    "id": 112754742554681,
@@ -102,7 +86,7 @@
    "attachment": "HairAttachment",
    "tris": 3958,
    "tone": "#0e0e0e",
-   "tile": "renders/roblox/hair/12.png"
+   "tile": "renders/roblox/hair/10.png"
   },
   {
    "id": 78195816190825,
@@ -110,7 +94,7 @@
    "attachment": "HairAttachment",
    "tris": 1942,
    "tone": "#141517",
-   "tile": "renders/roblox/hair/13.png"
+   "tile": "renders/roblox/hair/11.png"
   },
   {
    "id": 10376960504,
@@ -118,7 +102,7 @@
    "attachment": "HairAttachment",
    "tris": 2172,
    "tone": "#4f3320",
-   "tile": "renders/roblox/hair/14.png"
+   "tile": "renders/roblox/hair/12.png"
   },
   {
    "id": 376548738,
@@ -126,23 +110,7 @@
    "attachment": "HairAttachment",
    "tris": 1978,
    "tone": "#442010",
-   "tile": "renders/roblox/hair/15.png"
-  },
-  {
-   "id": 62724852,
-   "name": "Kate Hair",
-   "attachment": "HairAttachment",
-   "tris": 1026,
-   "tone": "#8d1f0a",
-   "tile": "renders/roblox/hair/16.png"
-  },
-  {
-   "id": 2956239660,
-   "name": "LongRedHair",
-   "attachment": "HairAttachment",
-   "tris": 1330,
-   "tone": "#6f1b02",
-   "tile": "renders/roblox/hair/17.png"
+   "tile": "renders/roblox/hair/13.png"
   },
   {
    "id": 16630147,
@@ -150,7 +118,7 @@
    "attachment": "HairAttachment",
    "tris": 424,
    "tone": "#12120a",
-   "tile": "renders/roblox/hair/18.png"
+   "tile": "renders/roblox/hair/14.png"
   },
   {
    "id": 376526888,
@@ -158,7 +126,7 @@
    "attachment": "HairAttachment",
    "tris": 1048,
    "tone": "#c3a143",
-   "tile": "renders/roblox/hair/19.png"
+   "tile": "renders/roblox/hair/15.png"
   }
  ],
  "props": [
@@ -1070,7 +1038,7 @@
   }
  ],
  "surface": {
-  "materials": 120,
+  "materials": 96,
   "bad": []
  },
  "errors": [
