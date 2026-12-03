@@ -4,67 +4,52 @@
  "shots": [
   {
    "shot": "G1_superwide",
-   "sPerFrame": 1.485,
+   "sPerFrame": 2.23,
    "pos": [
-    3,
-    17,
-    52
+    -0.6,
+    4.7,
+    31
    ],
    "look": [
-    0,
-    13,
+    1.5,
+    21.18,
     -50
    ],
-   "triangles": 1679508
+   "triangles": 729146
   },
   {
    "shot": "G2_heroCU",
-   "sPerFrame": 1.963,
+   "sPerFrame": 3.402,
    "pos": [
-    5.85,
-    4.18,
-    20.65
+    9.3,
+    3.95,
+    19.64
    ],
    "look": [
-    6,
-    4.53,
-    22
-   ],
-   "triangles": 1679508,
-   "headFrac": 0.501
-  },
-  {
-   "shot": "G3_topdown",
-   "sPerFrame": 1.121,
-   "pos": [
-    2,
-    58,
+    9.3,
+    4.01,
     14
    ],
-   "look": [
-    2,
-    0,
-    13.9
-   ],
-   "triangles": 1679508
+   "triangles": 729146,
+   "headFrac": 0.37
   },
   {
-   "shot": "G4_spectacle",
-   "sPerFrame": 0.792,
+   "shot": "G3_drone",
+   "sPerFrame": 1.202,
    "pos": [
-    1,
-    35,
-    104
+    0,
+    52,
+    30.2
    ],
    "look": [
-    -8,
-    32.8,
-    123
+    0,
+    0,
+    6
    ],
-   "triangles": 1679508
+   "triangles": 729146
   }
  ],
- "loadSeconds": 1.587,
+ "loadSeconds": 2.341,
  "build": {
   "fallbacks": [
    "prop golden_flag: coded"
@@ -81,14 +66,14 @@
   "bake": {
    "meshes": 489,
    "vertices": 36520,
-   "ms": 127
+   "ms": 217
   },
   "props": {
    "models": 38,
    "coded": 3
   },
   "prims": 494,
-  "ms": 547,
+  "ms": 843,
   "horizon": [
    0.378,
    0.449,
@@ -97,6 +82,7 @@
   "hero": {
    "beveled": 5,
    "materials": 6,
+   "fabrics": 5,
    "height": 5.23,
    "head": [
     1.52,
@@ -104,13 +90,21 @@
     1.52
    ]
   },
-  "crowd": 400,
+  "crowd": 111,
+  "crowdKit": {
+   "members": 111,
+   "draws": 31,
+   "hairStyles": 12,
+   "shirtFabrics": 6,
+   "pantFabrics": 4,
+   "outfits": 49
+  },
+  "crowdMinGap": 1.237,
   "bust": {
-   "eyes": 2,
    "box": [
-    13.9,
-    26.7,
-    20.5
+    0,
+    0,
+    0
    ]
   }
  },
