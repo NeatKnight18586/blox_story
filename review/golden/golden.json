@@ -4,71 +4,67 @@
  "shots": [
   {
    "shot": "G1_superwide",
-   "sPerFrame": 3.444,
+   "sPerFrame": 3.975,
    "pos": [
-    -2.5,
-    26.5,
-    41.49
+    -2.64,
+    30,
+    46.49
    ],
    "look": [
-    -2.23,
-    22.3,
-    32.42
+    -2.38,
+    25.8,
+    37.42
    ],
-   "triangles": 1058722,
+   "triangles": 1514938,
    "palette": {
     "kind": "superWide",
     "fov": 83.27,
     "dof": 0.12,
-    "fails": [
-     "183 people in frame (≥ 350)"
-    ],
+    "fails": [],
     "measure": {
      "kind": "superWide",
      "pitch": -24.81,
      "fov": 83.2671,
-     "face": 0.0226,
-     "eyeY": 0.793,
-     "faceX": 0.4977,
+     "face": 0.0158,
+     "eyeY": 0.7556,
+     "faceX": 0.5,
      "head": {
-      "x0": 0.4454,
-      "x1": 0.55,
-      "y0": 0.7775,
-      "y1": 0.8001
+      "x0": 0.4731,
+      "x1": 0.5269,
+      "y0": 0.7455,
+      "y1": 0.7614
      },
      "headInside": true,
      "bodyInside": true,
-     "subjectDepth": 24.7759,
-     "turn": 36.5,
-     "anchorY": 0.2973,
+     "subjectDepth": 30.6807,
+     "turn": 36.7,
+     "anchorY": 0.3184,
      "layers": 2,
-     "crowdInFrame": 183,
+     "crowdInFrame": 371,
      "sky": 0.24
     }
    }
   },
   {
    "shot": "G2_volzeCU",
-   "sPerFrame": 4.733,
+   "sPerFrame": 5.617,
    "pos": [
-    -2.46,
-    4.06,
-    29.11
+    -2,
+    4.2,
+    28.38
    ],
    "look": [
-    -2.05,
-    3.73,
-    24.42
+    -2,
+    3.92,
+    24.5
    ],
-   "triangles": 1058722,
+   "triangles": 1514938,
    "headFrac": 0.37,
    "palette": {
     "kind": "volzeCU",
     "fov": 46.21,
     "dof": 0.8,
-    "fails": [
-     "the face is cut by a frame edge"
-    ],
+    "fails": [],
     "measure": {
      "kind": "volzeCU",
      "pitch": -4.09,
@@ -77,24 +73,24 @@
      "eyeY": 0.3333,
      "faceX": 0.5,
      "head": {
-      "x0": -0.0901,
-      "x1": 1.0623,
-      "y0": 0.0544,
-      "y1": 0.4245
+      "x0": 0.0536,
+      "x1": 0.9464,
+      "y0": 0.0977,
+      "y1": 0.4677
      },
-     "headInside": false,
+     "headInside": true,
      "bodyInside": false,
-     "subjectDepth": 4.6713,
-     "turn": 40,
-     "layers": 3,
-     "crowdInFrame": 68,
+     "subjectDepth": 3.852,
+     "turn": 35,
+     "layers": 4,
+     "crowdInFrame": 134,
      "sky": 0.4162
     }
    }
   },
   {
    "shot": "G3_highDrone",
-   "sPerFrame": 2.938,
+   "sPerFrame": 3.623,
    "pos": [
     -2.32,
     34,
@@ -105,7 +101,7 @@
     25.17,
     24.75
    ],
-   "triangles": 1058722,
+   "triangles": 1514938,
    "palette": {
     "kind": "highDrone",
     "fov": 62.73,
@@ -115,28 +111,28 @@
      "kind": "highDrone",
      "pitch": -62,
      "fov": 62.7266,
-     "face": 0.0073,
-     "eyeY": 0.7726,
-     "faceX": 0.497,
+     "face": 0.0061,
+     "eyeY": 0.7744,
+     "faceX": 0.5,
      "head": {
-      "x0": 0.4307,
-      "x1": 0.5631,
-      "y0": 0.7693,
+      "x0": 0.4577,
+      "x1": 0.5423,
+      "y0": 0.7705,
       "y1": 0.7766
      },
      "headInside": true,
      "bodyInside": true,
-     "subjectDepth": 28.4984,
-     "turn": 38.1,
+     "subjectDepth": 28.3932,
+     "turn": 38.8,
      "anchorY": 0.2,
      "layers": 1,
-     "crowdInFrame": 75,
+     "crowdInFrame": 154,
      "sky": 0
     }
    }
   }
  ],
- "loadSeconds": 1.22,
+ "loadSeconds": 1.675,
  "build": {
   "fallbacks": [
    "prop golden_flag: coded"
@@ -153,14 +149,14 @@
   "bake": {
    "meshes": 489,
    "vertices": 40664,
-   "ms": 140
+   "ms": 180
   },
   "props": {
    "models": 38,
    "coded": 3
   },
   "prims": 494,
-  "ms": 553,
+  "ms": 723,
   "horizon": [
    0.378,
    0.449,
@@ -170,23 +166,23 @@
    "beveled": 0,
    "materials": 20,
    "strippedMaps": 0,
-   "height": 6.42,
+   "height": 5.23,
    "head": [
-    2.59,
-    1.43,
-    2.53
+    1.65,
+    1.2,
+    1.65
    ]
   },
-  "crowd": 205,
+  "crowd": 404,
   "crowdKit": {
-   "members": 205,
+   "members": 404,
    "draws": 32,
    "hairStyles": 12,
    "shirtFabrics": 6,
    "pantFabrics": 4,
-   "outfits": 180
+   "outfits": 306
   },
-  "crowdMinGap": 0.311,
+  "crowdMinGap": 0.317,
   "bust": {
    "box": [
     0,
@@ -200,16 +196,20 @@
   "frames": 360,
   "w": 270,
   "h": 480,
-  "seconds": 541.494,
+  "seconds": 843.213,
   "blurFrames": 65,
   "blur": [
    [
+    106,
+    3
+   ],
+   [
     107,
-    6
+    8
    ],
    [
     108,
-    11
+    16
    ],
    [
     109,
@@ -265,7 +265,7 @@
    ],
    [
     122,
-    7
+    9
    ],
    [
     236,
@@ -341,11 +341,11 @@
    ],
    [
     254,
-    8
+    7
    ],
    [
     255,
-    7
+    6
    ],
    [
     256,
@@ -353,7 +353,7 @@
    ],
    [
     257,
-    6
+    5
    ],
    [
     258,
@@ -365,7 +365,7 @@
    ],
    [
     260,
-    6
+    5
    ],
    [
     261,
@@ -417,7 +417,7 @@
    ],
    [
     273,
-    6
+    5
    ],
    [
     274,
@@ -457,10 +457,6 @@
    ],
    [
     283,
-    4
-   ],
-   [
-    284,
     3
    ]
   ],
