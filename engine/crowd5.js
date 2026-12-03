@@ -41,6 +41,17 @@ export const CLASSIC_PANTS = ['#143c78', '#1f5a3a', '#5a4632', '#6e4c8c', '#3a3a
 export function classicColour(hex, range = LOOK5.crowdSatRange, light = LOOK5.crowdLight) { const [h, s, l] = hexToHsl(hex), L = Math.min(light[1], Math.max(light[0], l)); let t = 0, out;   // 8-bit rounding can step off the band on dark colours: nudge the saturation inward until the HEX is inside
   for (; t < 12; t++) { const pad = .006 + t * .006, S = Math.min(range[1] - pad, Math.max(range[0] + pad, s)); out = hslToHex([h, S, L]); const q = hexToHsl(out)[1]; if (q >= range[0] && q <= range[1]) break; } return out; }
 
+// S2c (owner 2026-12-03): crowd palette = Volze calm, not candy. ~85 % whites / light greys / navy + mid blues / denim / browns / tans / black, skin tones varied (no yellow:
+// the hero's head is the yellow), ≤ 15 % bright accents (red, yellow, green; never purple, pink, lime). Weighted bags (one draw per pick: the layout never changes);
+// `calmAround` [{at: [x, z], r}] turns every accent inside the discs into a neutral (the hero is the brightest, cleanest figure: nothing saturated beside or behind him).
+export const CALM = {
+  shirts: [['#e8e6e0', 14], ['#b8bbbe', 12], ['#26344f', 12], ['#4a6f9e', 12], ['#46648a', 10], ['#6b4a34', 10], ['#b99a72', 10], ['#22232a', 9], ['#b03a30', 4], ['#d4ae3a', 4], ['#3e8a52', 3]],
+  pants: [['#1f2026', 18], ['#25324a', 18], ['#3d5a82', 18], ['#5a4230', 14], ['#a58b66', 14], ['#6e7278', 12], ['#d6d3cb', 3], ['#3e8a52', 3]],
+  accents: ['#b03a30', '#d4ae3a', '#3e8a52'], skins: ['#e8b98f', '#c58c5c', '#8d5a3b', '#f2d3b3', '#d9a066', '#6b4630', '#f0c8a0', '#b9835a'],
+};
+const bag = list => list.flatMap(([c, w]) => Array(w).fill(c));
+const CALM_SHIRT_BAG = bag(CALM.shirts), CALM_PANT_BAG = bag(CALM.pants), CALM_NEUTRAL_SHIRTS = CALM.shirts.filter(([c]) => !CALM.accents.includes(c)).map(([c]) => c), CALM_NEUTRAL_PANTS = CALM.pants.filter(([c]) => !CALM.accents.includes(c)).map(([c]) => c);
+
 // ---- formation (pure) ---------------------------------------------------------------------------------------------------------
 // Footprint of a member: the R6 shoulder line (4 studs incl. arms) × body depth (1 stud), scaled, oriented by yaw.
 export const FOOT = {w: 4, d: 1};
@@ -65,7 +76,7 @@ export function minGap(members) { let g = Infinity; const R = 6.5;
 // S2 (owner decision 2026-12-03): mode 'crowd' = a BACKGROUND crowd packed shoulder to shoulder: gap 0.3 studs (never an intersection,
 // footGap > 0), tighter rows / seats and smaller jitter (CROWD_MODE); the default mode 'staged' keeps the 1.2-stud gap for acting groups (E11).
 export const CROWD_MODE = {staged: {gap: 1.2, pitch: [3.3, 2.3], seat: [6.0, 5.2], jitter: [.07, .35, .16]}, crowd: {gap: .3, pitch: [1.55, 1.45], seat: [4.4, 4.25], jitter: [.03, .08, .08]}};
-export function crowdRows({mode = 'staged', colors = 'classic', satRange = LOOK5.crowdSatRange, n = 9999, rect, face, gap = CROWD_MODE[mode].gap, pitch = CROWD_MODE[mode].pitch, seat = CROWD_MODE[mode].seat, jitter = CROWD_MODE[mode].jitter, scale = [.86, 1], avoid = [], seed = 5, turnBack = null, lookBack = null, aim = .12, poses = null, sat = LOOK5.crowdSat}) {
+export function crowdRows({mode = 'staged', colors = 'calm', calmAround = [], satRange = LOOK5.crowdSatRange, n = 9999, rect, face, gap = CROWD_MODE[mode].gap, pitch = CROWD_MODE[mode].pitch, seat = CROWD_MODE[mode].seat, jitter = CROWD_MODE[mode].jitter, scale = [.86, 1], avoid = [], seed = 5, turnBack = null, lookBack = null, aim = .12, poses = null, sat = LOOK5.crowdSat}) {
   const R = rng(seed), out = [], pick = a => a[Math.floor(R() * a.length)];
   const P = poses ?? {idle: 6, cheer: 2, wave: 1, point: 1, phone: 1, hips: 1}, bag = Object.entries(P).flatMap(([k, w]) => Array(w).fill(k));
   const depth = rect.z1 - rect.z0; let z = rect.z0 + 1, row = 0; const rowsZ = [];
@@ -83,8 +94,10 @@ export function crowdRows({mode = 'staged', colors = 'classic', satRange = LOOK5
       const yaw = ax + aim * Math.atan2(Math.sin(full - ax), Math.cos(full - ax)) + (R() - .5) * jitter[2];
       const fit = pick(OUTFITS), hairless = R() < .08;
       const m = {x: +px.toFixed(3), z: +pz.toFixed(3), yaw: +yaw.toFixed(4), scale: s, row, pose: turn ? 'idle' : pick(bag), turned: !!turn,
-        skin: pick(CROWD_SKINS), shirtFab: fit[0], shirt: colors === 'classic' ? classicColour(pick(CLASSIC_SHIRTS), satRange) : muted(pick(fit[1]), sat), pantFab: fit[2], pants: colors === 'classic' ? classicColour(pick(CLASSIC_PANTS), satRange) : muted(pick(fit[3]), sat), sleeve: R() < fit[4],
+        skin: pick(colors === 'calm' ? CALM.skins : CROWD_SKINS), shirtFab: fit[0], shirt: colors === 'calm' ? pick(CALM_SHIRT_BAG) : colors === 'classic' ? classicColour(pick(CLASSIC_SHIRTS), satRange) : muted(pick(fit[1]), sat), pantFab: fit[2], pants: colors === 'calm' ? pick(CALM_PANT_BAG) : colors === 'classic' ? classicColour(pick(CLASSIC_PANTS), satRange) : muted(pick(fit[3]), sat), sleeve: R() < fit[4],
         hairStyle: hairless ? null : pick(HAIR_STYLES), hairColor: pick(HAIR_COLOURS), hair: null, hat: false};
+      if (colors === 'calm' && calmAround.some(a => Math.hypot(m.x - a.at[0], m.z - a.at[1]) < a.r)) { const k = out.length; if (CALM.accents.includes(m.shirt)) m.shirt = CALM_NEUTRAL_SHIRTS[k % CALM_NEUTRAL_SHIRTS.length]; if (CALM.accents.includes(m.pants)) m.pants = CALM_NEUTRAL_PANTS[k % CALM_NEUTRAL_PANTS.length]; }
+      m.accent = colors === 'calm' && (CALM.accents.includes(m.shirt) || CALM.accents.includes(m.pants));
       const cs = corners(m);
       if (cs.some(([cx, cz]) => cx < rect.x0 || cx > rect.x1 || cz < rect.z0 || cz > rect.z1)) continue;
       if (avoid.some(a => cs.concat([[m.x, m.z]]).some(([cx, cz]) => Math.hypot(cx - a.at[0], cz - a.at[1]) < a.r))) continue;

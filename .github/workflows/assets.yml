@@ -167,7 +167,7 @@ jobs:
           python3 -c "import json; m=json.load(open('renders/cache/assets/manifest.json')); print({k: v['id'] for k, v in m.get('models', {}).items()}); print({k: [c['id'] for c in v[:6]] for k, v in m.get('modelsConsidered', {}).items() if k.startswith('golden')})"
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
           node scripts/v2/golden.js --out review/golden --stills renders/golden --flight renders/golden-flight --mp4 review/golden/S2-flight.mp4
-          python3 scripts/v2/golden-sheet.py --dir renders/golden --out review/golden --n 3 --old review/golden/S2-phone-390.png --review S2b-review.png --crop-still G2
+          python3 scripts/v2/golden-sheet.py --dir renders/golden --out review/golden --n 3 --old review/golden/S2b-phone-390.png --review S2c-review.png --crop-still G2
           python3 scripts/v2/lookmetrics.py review/golden/golden-sheet.png --tiles 3x1 --json review/golden/look.json || true
           node scripts/v2/framecheck.js --golden --out review/golden/framecheck.json | tee review/golden/framecheck.txt || true
           git config user.name "blox-farm"; git config user.email "actions@users.noreply.github.com"
