@@ -1,0 +1,1 @@
+PASS face pack loaded (11 expressions, 0 missing) PASS character surface (face decal = pack texture) PASS R6 joints (gap 0, pen 0.0799)

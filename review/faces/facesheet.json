@@ -1,0 +1,32 @@
+{
+ "names": [
+  "neutral",
+  "happy",
+  "worried",
+  "scared",
+  "shocked",
+  "smug",
+  "determined",
+  "sad",
+  "angry",
+  "talk_a",
+  "talk_o"
+ ],
+ "missing": [],
+ "crowdHairs": 16,
+ "surface": {
+  "bad": [],
+  "faceDecalIsPack": true
+ },
+ "errors": [],
+ "pass": {
+  "packLoaded": true,
+  "surface": true,
+  "joints": true
+ },
+ "joints": {
+  "pass": true,
+  "maxGap": 0,
+  "maxPen": 0.0799
+ }
+}
