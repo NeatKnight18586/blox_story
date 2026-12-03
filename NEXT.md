@@ -7,7 +7,8 @@ Owner: Mark. He gives the idea and approves every decision; Claude proposes opti
 
 ## Where we are (update this block every session)
 - Last shipped: E2 "99 Nights in the Forest" (2026-12-03). 60 % stayed-to-watch, felt boring → post-mortem in PRODUCTION §G2–G3.
-- Next episode: E3, built around the plot of "Fool Night" (owner says it is becoming famous). Stage: IDEA. Owner sends a link or plot summary first.
+- NOW: look/camera sprint S1–S3 (docs/STUDY_VOLZE.md §9), engine freeze lifted for it. S1 LOOK = revive the three.js realism path, golden set must pass scripts/v2/lookmetrics.py.
+- Then E3, built around the plot of "Fool Night" (Netflix anime, Nov 2026). Stage: IDEA (chat).
 - Open debt: plan gate support for `fixed` flight stops (then remove stories/99nights/planwaive.js + render.yml waiver); add the frame-0 thumbnail test to episode intake.
 
 ## Pipeline (one stage per session, ≤2 review rounds per stage)
@@ -19,5 +20,5 @@ Owner: Mark. He gives the idea and approves every decision; Claude proposes opti
 6. Owner uploads, sends 48 h numbers + retention graph → docs/RESULTS.md, lessons → PRODUCTION.md.
 
 ## Rules for every session
-Read: this file → RULEBOOK.md → docs/PRODUCTION.md §A–G → last 3 rows of docs/RESULTS.md → only the files the task names.
+Read: this file → RULEBOOK.md → docs/PRODUCTION.md §A–H → docs/STUDY_VOLZE.md §0 + §8 → last 3 rows of docs/RESULTS.md → only the files the task names.
 Before ending: update "Where we are" above and add any new lesson as one numbered line in PRODUCTION.md. Commit and push to main.

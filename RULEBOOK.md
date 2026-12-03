@@ -8,6 +8,8 @@ Where an older doc (now in docs/archive/) conflicts, this list wins. Read this, 
 - Reuse before build (docs/LIBRARY.md); every new reusable piece gets one LIBRARY.md line the same session.
 - Episode sessions never touch engine code (npm run ep:check must pass).
 - ENGINE FREEZE: Engine frozen from 2026-12-02 for 6 episodes; only an owner-approved fix may change engine/. Episode assets (sets, creatures, props) are data and are allowed.
+  Owner 2026-12-03: the freeze is LIFTED for the look/camera sprint S1–S3 in docs/STUDY_VOLZE.md §9 (before Fool Night), then re-freezes (V9).
+- Read docs/STUDY_VOLZE.md §0 + §8 every session: V1 look gate (scripts/v2/lookmetrics.py) blocks any episode that fails it.
 - Never promise a feature the engine lacks: verify with a 1-frame-per-shot smoke render before building on it.
 - A measured check that fails after two fix passes: stop and report the number; never loosen it.
 - Scripts, picture locks and story decisions are made by the owner in chat. Claude Code never writes or edits script.txt, PICTURE_LOCK.md or BRIEF.md content.
@@ -34,6 +36,7 @@ Where an older doc (now in docs/archive/) conflicts, this list wins. Read this, 
 - Crowd rule: actors in one frame never share a pose or a clip phase (seeded variants + phases).
 
 ## 4. Story + hook
+- Frame 0 = the bizarre creature / impossible thing; its scale is revealed by 3 s (STUDY_VOLZE V3, owner D3). Life-under-the-rule montage in the first 15 s (V8).
 - Every rule has a CLOCK: a recurring visible event every 2–4 s (fast clock) or an episode-level cycle/counter (slow clock).
 - Hook ladder (format 8 default; may vary): frame 0 = mid-action spectacle, no setup shot → the rule + its visible clock → a strange concrete object → personal stakes by 10 s; one odd-one-out clue in the first 10 s that the ending explains; every strange image is explained by the next line within ~2 s. Hero on screen by 0:10.
 - Frame 0 = the clue the twist re-explains. A seamless loop line is the default; drop it when it weakens the twist line.
@@ -46,6 +49,8 @@ Where an older doc (now in docs/archive/) conflicts, this list wins. Read this, 
 - Length A/B: SHORT 60–75 s vs LONG 85–100 s (alternate for the next 6 episodes, then decide from data).
 
 ## 5. Camera
+- Owner 2026-12-03 (STUDY_VOLZE D2): the format-8 lowWide gates in §9 (A) are RETIRED; S2 replaces them with a shot palette (ECU, top-down, drone pass,
+  through-object, super-wide crowd, whip). Camera flies, cuts only on place/time change; sizes are bimodal (V4).
 - Format 8 = camera v2 flight rail (engine/flight.js, shot `flight` stops in narration order, one direction, never a dead still frame); look v3; 60 fps.
 - Shots use named templates only (engine/camtpl.js), chosen by what the sentence does: rule → establish/insert; feeling → mcu/cu; action → wide/track; reveal/twist → snap or crashZoom to cu; dialogue → ots/two. The noun being spoken is the biggest thing in frame. Default people angle: low worm's-eye, slow push.
 - One authored WOW shot per episode, picked from 2–3 rendered candidates. Never hand-typed coordinates.
