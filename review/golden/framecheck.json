@@ -48,7 +48,7 @@
     ],
     "sky": 0.2375,
     "ok": true,
-    "actor": 0.168
+    "actor": 0.17
    },
    "occlusion": {
     "face": 0,
@@ -99,7 +99,7 @@
    },
    "fails": [],
    "blob": {
-    "share": 0.0152,
+    "share": 0.0153,
     "lab": [
      29.5,
      1.3,
@@ -122,7 +122,7 @@
     "bodyN": 1,
     "by": []
    },
-   "stability": 0.014,
+   "stability": 0.016,
    "lowWide": [
     "distance 3.9 studs (5–8)",
     "lens 50 mm (28–35 mm at an arrival)",
@@ -178,7 +178,7 @@
     ],
     "sky": 0,
     "ok": true,
-    "actor": 0.291
+    "actor": 0.295
    },
    "occlusion": {
     "face": 0,
@@ -7529,56 +7529,56 @@
    {
     "n": 126,
     "seg": "volzeCU",
-    "share": 0.0151,
+    "share": 0.0152,
     "sky": 0.0046,
     "ok": true
    },
    {
     "n": 132,
     "seg": "volzeCU",
-    "share": 0.0156,
+    "share": 0.0158,
     "sky": 0.0046,
     "ok": true
    },
    {
     "n": 138,
     "seg": "volzeCU",
-    "share": 0.016,
+    "share": 0.0162,
     "sky": 0.0046,
     "ok": true
    },
    {
     "n": 144,
     "seg": "volzeCU",
-    "share": 0.0163,
+    "share": 0.0164,
     "sky": 0.0047,
     "ok": true
    },
    {
     "n": 150,
     "seg": "volzeCU",
-    "share": 0.0156,
+    "share": 0.0157,
     "sky": 0.0047,
     "ok": true
    },
    {
     "n": 156,
     "seg": "volzeCU",
-    "share": 0.0142,
+    "share": 0.0144,
     "sky": 0.0047,
     "ok": true
    },
    {
     "n": 162,
     "seg": "volzeCU",
-    "share": 0.0133,
+    "share": 0.0134,
     "sky": 0.0048,
     "ok": true
    },
    {
     "n": 168,
     "seg": "volzeCU",
-    "share": 0.0121,
+    "share": 0.0122,
     "sky": 0.0047,
     "ok": true
    },
@@ -8463,12 +8463,12 @@
    {
     "n": 53,
     "seg": "superWide",
-    "pct": 0.017
+    "pct": 0.015
    },
    {
     "n": 179,
     "seg": "volzeCU",
-    "pct": 0.01
+    "pct": 0.012
    },
    {
     "n": 323,
@@ -8500,9 +8500,86 @@
  ],
  "fail": [],
  "surface": {
-  "materials": 39,
-  "meshes": 59,
-  "bad": []
+  "materials": 35,
+  "meshes": 47,
+  "bad": [],
+  "paints": [
+   {
+    "mesh": "torso",
+    "colours": 3,
+    "noise": 0
+   },
+   {
+    "mesh": "leftArm",
+    "colours": 3,
+    "noise": 0
+   },
+   {
+    "mesh": "rightArm",
+    "colours": 3,
+    "noise": 0
+   },
+   {
+    "mesh": "leftLeg",
+    "colours": 4,
+    "noise": 0
+   },
+   {
+    "mesh": "rightLeg",
+    "colours": 4,
+    "noise": 0
+   },
+   {
+    "mesh": "crowd5b:torso:band:light",
+    "colours": 2,
+    "noise": 0
+   },
+   {
+    "mesh": "crowd5b:torso:pocket:light",
+    "colours": 2,
+    "noise": 0
+   },
+   {
+    "mesh": "crowd5b:torso:diamond:light",
+    "colours": 2,
+    "noise": 0
+   },
+   {
+    "mesh": "crowd5b:torso:pocket:dark",
+    "colours": 2,
+    "noise": 0
+   },
+   {
+    "mesh": "crowd5b:torso:diamond:dark",
+    "colours": 2,
+    "noise": 0
+   },
+   {
+    "mesh": "crowd5b:torso:dot:light",
+    "colours": 2,
+    "noise": 0
+   },
+   {
+    "mesh": "crowd5b:torso:hem:light",
+    "colours": 2,
+    "noise": 0
+   },
+   {
+    "mesh": "crowd5b:torso:dot:dark",
+    "colours": 2,
+    "noise": 0
+   },
+   {
+    "mesh": "crowd5b:torso:hem:dark",
+    "colours": 2,
+    "noise": 0
+   },
+   {
+    "mesh": "crowd5b:torso:band:dark",
+    "colours": 2,
+    "noise": 0
+   }
+  ]
  },
  "joints": {
   "r6": {

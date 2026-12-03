@@ -12,6 +12,7 @@
  },
  "crowd": {
   "kit": "rows",
+  "paint": true,
   "rect": {
    "x0": -24.6,
    "x1": 24.6,

@@ -8,6 +8,8 @@ import {attachHair, attachHair3, attachHair4} from '../avatar-style/hair.js';
 import {attachAccessory} from '../avatar-style/accessories.js';
 import {attachHeroHead} from '../avatar-style/herohead.js';
 import {attachHeroBody} from '../avatar-style/herobody.js';
+import * as T from 'three';
+import {paintActor, CASUAL as PAINT_CASUAL} from './paint5.js';   // H1d: clothing PAINT (preset `paint: 'casual'`)
 import {setFace} from '../avatar-style/faces2.js';
 import {setFace3, faceError, blinkClosed} from '../avatar-style/faces3.js';
 import {setFace4, faceError4, isHeld} from '../avatar-style/faces4.js';
@@ -29,12 +31,13 @@ export function buildActor(preset, name = 'actor') {
   const tier = preset.tier ?? 'hero', skin = preset.skin ?? SKINS[0];
   const err = buildError({...preset, name}); if (err) throw Error('build: ' + err);   // A5 Decision 5: never an adult build under 18
   const mk = preset.body === 'v6' ? createActor6 : preset.body === 'v5' ? createActor5 : createActor;   // P1: Actor v6 (R15), opt-in   // format v4: Actor v5 (classic R6, satin), opt-in
-  const a = mk({tier, skin, scale: preset.scale ?? 1, name, build: preset.build ?? null, regions: preset.regions ?? null, ...(preset.torsoShape ? {torsoShape: preset.torsoShape} : {}), materials: preset.outfit ? dress(preset.outfit, skin, tier, {fitted: !!BUILDS[preset.build]?.profile}) : {}});
+  const a = mk({tier, skin, scale: preset.scale ?? 1, name, build: preset.build ?? null, regions: preset.paint ? null : preset.regions ?? null, ...(preset.torsoShape ? {torsoShape: preset.torsoShape} : {}), materials: preset.outfit ? dress(preset.outfit, skin, tier, {fitted: !!BUILDS[preset.build]?.profile}) : {}});
   if (preset.body === 'v6' && (preset.regions?.skirt || preset.regions?.apron)) addExtras(a, preset.regions);   // E4 (opt-in): skirt / apron on Actor v6
   if (preset.hair) (preset.hair.v === 4 ? attachHair4(a, preset.hair.style, preset.hair.color, preset.hairTier ?? null)   // A5: v4 sculpted (Season 1)
     : preset.hair.v === 3 || preset.hairStyle === 'v3' ? attachHair3(a, preset.hair.style, preset.hair.color, {streak: preset.hair.streak}) : attachHair(a, preset.hair.style, preset.hair.color));
   if (preset.headKit === 'hero2') attachHeroHead(a, preset);   // HERO v2 (opt-in): bucket hat + propeller + Blender hair GLB (preloadHeroHair first)
   if (preset.bodyKit === 'hero2' || preset.bodyKit === 'hero2-hoodie') attachHeroBody(a, preset.bodyKit);   // HERO v2 (opt-in): hoodie + cargo pants + sneakers as children of the R6 parts
+  if (preset.paint === 'casual' && typeof document !== 'undefined') paintActor(T, a.root, null, PAINT_CASUAL);   // H1d: classic clothing PAINT on the plain R6 blocks (no collar / cuff / shoe geometry); browser only (canvas)
   for (const acc of preset.accessories ?? []) typeof acc === 'string' ? attachAccessory(a, acc) : attachAccessory(a, acc.name, acc);
   if (preset.tool) typeof preset.tool === 'string' ? attachTool(a, preset.tool) : attachTool(a, preset.tool.name, preset.tool);
   if (preset.opacity !== undefined && preset.opacity < 1) a.ghost = preset.opacity;

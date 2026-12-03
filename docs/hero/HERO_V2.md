@@ -69,3 +69,7 @@ Our classic face: small tall black oval eyes, small thin mouth. NEW: dash eyebro
   no skin visible through the hair from any turntable angle, hair never covers the eyes), lookmetrics PASS on the golden re-render,
   framecheck 0 FAIL.
 - Crowd rule: no crowd member wears a hat with a propeller, a bucket hat in these colours, or silver-white hair.
+
+
+## H1d amendment (owner, 2026-12-03, binding): CLOTHING IS PAINT
+No clothing geometry on the hero (no collar ring / V, cuff rings, shoe blocks, pockets, folds): smooth R6 blocks wearing classic shirt/pants PAINT (engine/paint5.js, cast/hero.json `paint: 'casual'`). Casual: sweater #808BBB, painted V-neck (#6C77A7 band .08, .25 deep, skin inside), cuffs #6C77A7, pants #CBBDB3 + waistband #B9AC9F, shoe band #F1F0F2 + sole #DAD8DC. The H1b geometry Casual (collar ring + V, cuff rings, sole line) and the hoodie kit stay in avatar-style/herobody.js as opt-in library parts, never on the hero.

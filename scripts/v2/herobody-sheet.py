@@ -37,6 +37,11 @@ def main():
     S.paste(tiles[3], (GAP, 24 + th + GAP)); S.paste(concept, (2 * GAP + T, 24 + th + GAP))
     d.text((3 * GAP + 2 * T, 24 + th + GAP + 8), 'left: ours, back view.\nmiddle: owner Casual figure\n(docs/hero/ref/hero-v2-casual.png).\nours: no star, no collar buttons.', fill='#cfcfcf', font=font(13))
     S.save(f'{a.out}/hero-turntable.png'); print('wrote hero-turntable.png', S.size)
+    # H1d paint-turntable: the painted hero (hat + hair on) front | 3/4 | side | back at 390 px beside the Casual reference
+    ref = sheet.crop((815, 360, 960, 585)); ref = ref.resize((int(ref.size[0] * th / ref.size[1]), th), Image.LANCZOS)
+    S = Image.new('RGB', (4 * T + ref.size[0] + 6 * GAP, th + 2 * GAP + 24), BG); d = ImageDraw.Draw(S); d.text((GAP, 4), 'HERO v2 clothing PAINT (H1d): front | 3/4 | side | back | Casual ref   ' + g, fill='#e8e8e8', font=f)
+    for i, t in enumerate(tiles): S.paste(t, (GAP + i * (T + GAP), 24))
+    S.paste(ref, (GAP + 4 * (T + GAP), 24)); S.save(f'{a.out}/paint-turntable.png'); print('wrote paint-turntable.png', S.size)
     # faces
     fs = [Image.open(f'{a.dir}/F-{n}.png').convert('RGB').resize((T, T), Image.LANCZOS) for n in FACES]
     S = Image.new('RGB', (3 * T + 4 * GAP, 2 * T + 3 * GAP + 24), BG); d = ImageDraw.Draw(S); d.text((GAP, 4), 'HERO v2 faces: neutral | worried | scared / determined | shocked | smug', fill='#e8e8e8', font=f)

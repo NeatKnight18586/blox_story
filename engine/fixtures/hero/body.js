@@ -12,6 +12,7 @@ import {buildActor} from '../../actors.js';
 import {samplePose, applyPoseSample} from '../../poses.js';
 import {setFaceSet6, setDashBrows6, HERO_FACES} from '../../../avatar-style/faces6.js';
 import {LOOK5, plastic5, MAP_SLOTS} from '../../look5.js';
+import {paintMapFails} from '../../paint5.js';
 import {setFace6} from '../../../avatar-style/faces6.js';
 import {preloadHeroHair, HAIR_GLB} from '../../../avatar-style/herohead.js';
 
@@ -58,13 +59,14 @@ function render(mode, angle, px = 780, face = null) {
   if (face) setFace6(hero, face); place(mode, angle, px); hero.heroHead.update(Number(q.get('t') ?? 0)); composer.render(); return renderer.domElement.toDataURL('image/png');
 }
 function surface() {
-  const bad = [], seen = new Set(), R = LOOK5.plastic.roughnessRange; let n = 0, meshes = 0;
+  const bad = [], seen = new Set(), paints = [], R = LOOK5.plastic.roughnessRange; let n = 0, meshes = 0;
   hero.root.traverse(o => { if (!o.isMesh || o.name === 'face_decal') return; meshes++;
-    for (const m of [].concat(o.material)) { if (!m || seen.has(m)) continue; seen.add(m); n++; const f = [], maps = MAP_SLOTS.filter(k => m[k]);
+    for (const m of [].concat(o.material)) { if (!m || seen.has(m)) continue; seen.add(m); n++; const f = [], maps = MAP_SLOTS.filter(k => m[k] && !(k === 'map' && m.map.userData?.paint));
+      if (m.map?.userData?.paint) { const r = paintMapFails(m.map); paints.push({mesh: o.name, colours: r.colours, noise: r.noise}); for (const x of r.fails) f.push('paint: ' + x); }   // H1d: paint rule on the real pixels
       if (maps.length) f.push('maps: ' + maps.join(', ')); if (m.vertexColors) f.push('vertexColors'); if (o.geometry?.attributes?.color) f.push('colour attribute');
       if (m.roughness < R[0] - 1e-6 || m.roughness > R[1] + 1e-6) f.push('roughness ' + m.roughness); if (m.metalness) f.push('metalness ' + m.metalness); if ((m.clearcoat ?? 0) > 0) f.push('clearcoat'); if ((m.specularIntensity ?? 1) > LOOK5.plastic.specularIntensity + 1e-6) f.push('specular ' + m.specularIntensity);
       if (f.length) bad.push({mesh: o.name || o.parent?.name || '?', material: m.name || m.type, fails: f}); } });
-  return {materials: n, meshes, bad};
+  return {materials: n, meshes, bad, paints};
 }
 // attachment audit: every body-kit mesh must touch its host (distance between boxes in the R6 part's frame, studs): the part's full limb / torso box, except
 // pocket details (host = the pocket panel) and cargo pockets / folds (host = the pants shell). Gate: ≤ .02.
@@ -77,7 +79,7 @@ function attach() {
       const host = /^(cargo|fold)/.test(o.name) && pants ? box(pants) : /^pocket_/.test(o.name) && pocket ? box(pocket) : /^aglet/.test(o.name) ? box(o.parent.children[0]) : full, b = box(o);
       const gap = Math.max(0, host.min.x - b.max.x, b.min.x - host.max.x, host.min.y - b.max.y, b.min.y - host.max.y, host.min.z - b.max.z, b.min.z - host.max.z);
       out.push({part: k, mesh: o.name, gap: +gap.toFixed(3)}); }); }
-  return {meshes: out.length, worst: Math.max(...out.map(o => o.gap)), gaps: out.filter(o => o.gap > .02)};
+  return {meshes: out.length, worst: out.length ? Math.max(...out.map(o => o.gap)) : 0, gaps: out.filter(o => o.gap > .02)};
 }
 // colour calibration (scripts/v2/herocolour.js): recolour every hero material that currently has colour `from` to `to` (sRGB hex), returns how many
 function setColour(from, to) { const seen = new Set(); let n = 0; hero.root.traverse(o => { if (!o.isMesh || o.name === 'face_decal') return; for (const m of [].concat(o.material)) { if (!m?.color || seen.has(m)) continue; seen.add(m); if ('#' + m.color.getHexString() === from.toLowerCase()) { m.color.set(to); n++; } } }); return n; }
