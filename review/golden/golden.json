@@ -4,7 +4,7 @@
  "shots": [
   {
    "shot": "G1_superwide",
-   "sPerFrame": 7.106,
+   "sPerFrame": 4.201,
    "pos": [
     -2.69,
     30,
@@ -15,7 +15,7 @@
     25.8,
     38.92
    ],
-   "triangles": 2271161,
+   "triangles": 2219767,
    "palette": {
     "kind": "superWide",
     "fov": 83.27,
@@ -47,7 +47,7 @@
   },
   {
    "shot": "G2_volzeCU",
-   "sPerFrame": 9.427,
+   "sPerFrame": 5.8,
    "pos": [
     -2,
     4.23,
@@ -58,7 +58,7 @@
     5.01,
     24.54
    ],
-   "triangles": 2271161,
+   "triangles": 2219767,
    "headFrac": 0.254,
    "palette": {
     "kind": "volzeCU",
@@ -98,7 +98,7 @@
   },
   {
    "shot": "G3_highDrone",
-   "sPerFrame": 6.708,
+   "sPerFrame": 3.993,
    "pos": [
     -2.32,
     34,
@@ -109,7 +109,7 @@
     25.17,
     24.75
    ],
-   "triangles": 2271161,
+   "triangles": 2219767,
    "palette": {
     "kind": "highDrone",
     "fov": 62.73,
@@ -140,7 +140,7 @@
    }
   }
  ],
- "loadSeconds": 3.159,
+ "loadSeconds": 1.796,
  "build": {
   "fallbacks": [
    "prop golden_flag: coded"
@@ -157,14 +157,14 @@
   "bake": {
    "meshes": 489,
    "vertices": 40664,
-   "ms": 240
+   "ms": 122
   },
   "props": {
    "models": 38,
    "coded": 3
   },
   "prims": 494,
-  "ms": 982,
+  "ms": 467,
   "horizon": [
    0.378,
    0.449,
@@ -207,8 +207,8 @@
    "loaded": 18,
    "missing": [],
    "names": [
-    "neutral",
     "happy",
+    "neutral",
     "worried",
     "scared",
     "shocked",
@@ -241,7 +241,7 @@
   "crowd": 392,
   "crowdKit": {
    "members": 392,
-   "draws": 40,
+   "draws": 39,
    "hairStyles": 0,
    "robloxHairs": 15,
    "shirtFabrics": 11,
