@@ -4,7 +4,7 @@
  "shots": [
   {
    "shot": "G1_superwide",
-   "sPerFrame": 4.201,
+   "sPerFrame": 4.239,
    "pos": [
     -2.69,
     30,
@@ -47,7 +47,7 @@
   },
   {
    "shot": "G2_volzeCU",
-   "sPerFrame": 5.8,
+   "sPerFrame": 5.843,
    "pos": [
     -2,
     4.23,
@@ -98,7 +98,7 @@
   },
   {
    "shot": "G3_highDrone",
-   "sPerFrame": 3.993,
+   "sPerFrame": 4.004,
    "pos": [
     -2.32,
     34,
@@ -140,7 +140,7 @@
    }
   }
  ],
- "loadSeconds": 1.796,
+ "loadSeconds": 1.693,
  "build": {
   "fallbacks": [
    "prop golden_flag: coded"
@@ -157,14 +157,14 @@
   "bake": {
    "meshes": 489,
    "vertices": 40664,
-   "ms": 122
+   "ms": 130
   },
   "props": {
    "models": 38,
    "coded": 3
   },
   "prims": 494,
-  "ms": 467,
+  "ms": 509,
   "horizon": [
    0.378,
    0.449,
@@ -208,8 +208,8 @@
    "missing": [],
    "names": [
     "happy",
-    "neutral",
     "worried",
+    "neutral",
     "scared",
     "shocked",
     "smug",
