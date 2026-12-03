@@ -12,9 +12,9 @@ export async function attachCandidateHead(T, base, actor, cand) {
   if (cand.robloxHair && !(hi?.ok && hi.mesh)) rep.missing.push(cand.robloxHair.id); if (cand.robloxHat && !(ai?.ok && ai.mesh)) rep.missing.push(cand.robloxHat.id);
   let hair = null, hat = null;
   if (hi?.ok && hi.mesh) { const h = robloxHair(T, base, hi, {role: 'hair', candidate: true}); hair = new T.Mesh(h.geo, h.mat); hair.name = 'cand_hair'; hair.castShadow = hair.receiveShadow = true; rep.hair = {id: hi.id, name: hi.name, tris: hi.tris}; }
-  if (ai?.ok && ai.mesh) { const h = robloxHair(T, base, ai, {role: 'accessory', candidate: true}); hat = new T.Mesh(h.geo, h.mat); hat.name = 'cand_hat'; hat.castShadow = hat.receiveShadow = true; hat.position.y = cand.robloxHat.lift ?? 0; rep.hat = {id: ai.id, name: ai.name, tris: ai.tris}; }
+  if (ai?.ok && ai.mesh) { const h = robloxHair(T, base, ai, {role: 'accessory', candidate: true}); hat = new T.Mesh(h.geo, h.mat); hat.name = 'cand_hat'; hat.castShadow = hat.receiveShadow = true; hat.scale.setScalar(cand.robloxHat.scale ?? 1); hat.position.y = cand.robloxHat.lift ?? 0; rep.hat = {id: ai.id, name: ai.name, tris: ai.tris}; }
   if (hair && hat) {   // fit the hair under the hat (positions in the head frame, the hat's own lift included)
-    const hp = hair.geometry.attributes.position.array, tp = Float32Array.from(hat.geometry.attributes.position.array); for (let i = 1; i < tp.length; i += 3) tp[i] += hat.position.y;
+    const hp = hair.geometry.attributes.position.array, tp = Float32Array.from(hat.geometry.attributes.position.array), hs = hat.scale.x; for (let i = 0; i < tp.length; i += 3) { tp[i] *= hs; tp[i + 1] = tp[i + 1] * hs + hat.position.y; tp[i + 2] *= hs; }
     const f = fitHairUnderHat(hp, tp, cand.fit ?? {}); rep.fit = f; rep.seat = hatSeat(tp);
     hair.position.y = -f.drop; hair.scale.setScalar(f.scale);
   } else if (hat) rep.seat = hatSeat(hat.geometry.attributes.position.array);
