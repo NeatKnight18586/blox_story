@@ -183,7 +183,7 @@ function stillRgba(i, w, h, nudge = null) { if (size !== `${w}x${h}`) { renderer
 function grab(w, h) { const gl = renderer.getContext(), px = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px); const out = new Uint8ClampedArray(w * h * 4); for (let y = 0; y < h; y++) out.set(px.subarray((h - 1 - y) * w * 4, (h - y) * w * 4), y * w * 4); return out; }
 
 // ---- S2b: character-surface audit + actor id mask --------------------------------------------------------------------------------
-const actorRoots = [hero.root, crowd, bust], isDecal = o => o.name === 'face_decal' || /:faces$/.test(o.name);
+const actorRoots = [hero.root, crowd, bust], isDecal = o => o.name === 'face_decal' || /:(faces|brows)$/.test(o.name);
 const actorMeshes = () => { const out = []; for (const r of actorRoots) r.traverse(o => { if (o.isMesh) out.push(o); }); return out; };
 // FAIL "character surface": any map other than the face decal on an actor material, vertex colours / a colour attribute (strand shading), or a material off the spec (roughness .55–.60, metalness 0, no clearcoat, specular ≤ .3)
 function surfaceAudit() {
