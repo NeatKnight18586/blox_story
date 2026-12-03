@@ -71,7 +71,7 @@ let size = '';
 function render(i, w = 540, h = 960) {
   const t0 = performance.now(); if (size !== `${w}x${h}`) { renderer.setSize(w, h, false); size = `${w}x${h}`; }
   const f = frame(i, w, h), s = f.s;
-  post.render(scene, camera, {w, h, exposure: s.exposure ?? S.exposure ?? 1, dofK: dof5(s.size), focus: f.focus, bloom: .5, tone: LOOK5.tone, vignette: LOOK5.vignette, fxaa: q.get('aa') !== '0'});
+  post.render(scene, camera, {w, h, exposure: s.exposure ?? S.exposure ?? 1, dofK: s.dof ?? dof5(s.size), focus: f.focus, bloom: .5, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: q.get('aa') !== '0'});
   const gl = renderer.getContext(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); return performance.now() - t0;
 }
 // fraction of the frame height the hero's head covers: its front centre line (top → chin) projected, for the G2 solve + check

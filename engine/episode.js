@@ -794,7 +794,7 @@ function v3Render(shot, c, lt, v3f, width, height) {
   const k = shot.dof ?? (shot.flight ? LV3.dofAtStops(shot.flight.stops, lt) : LV3.dofOfSize(shot.size)), focus = c.position && c.target ? Math.hypot(...c.target.map((v, i) => v - c.position[i])) : 8;
   const PV = v3f.PV, ex = (PV.exposure ?? 1) * (v3f.rain ? 1 + ((PV.rain?.exposure ?? 1) - 1) * v3f.rain : 1);
   V3S.last = {dof: +k.toFixed(3), focus: +focus.toFixed(2), exposure: ex};
-  V3S.post.render(scene, camera, {w: width, h: height, exposure: ex, dofK: spec.dofOff ? 0 : k, focus, bloom: PV.bloom ?? 1, threshold: PV.threshold, fxaa: q.get('aa') !== '0', ...(LV5 ? {tone: LV5.LOOK5.tone, vignette: LV5.LOOK5.vignette} : {})});
+  V3S.post.render(scene, camera, {w: width, h: height, exposure: ex, dofK: spec.dofOff ? 0 : k, focus, bloom: PV.bloom ?? 1, threshold: PV.threshold, fxaa: q.get('aa') !== '0', ...(LV5 ? {tone: LV5.LOOK5.tone, agxLook: LV5.LOOK5.agxLook, vignette: LV5.LOOK5.vignette} : {})});
   if (OUTLINE && OUTLINE.mode !== 'off') OUTLINE.draw(camera, width, height, V3S.olOnly);   // the owner's outline strip: optional class-restricted outline over the v3 frame
 }
 // format 8 FLIGHT RAIL (engine/flight.js): a pure ctx — heads on the marks (rest-pose head offsets), story props on their timelines + their pure
