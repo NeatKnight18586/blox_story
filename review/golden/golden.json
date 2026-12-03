@@ -4,50 +4,52 @@
  "shots": [
   {
    "shot": "G1_superwide",
-   "sPerFrame": 6.262,
+   "sPerFrame": 3.92,
    "pos": [
-    -2.69,
+    -2.66,
     30,
-    47.99
+    46.99
    ],
    "look": [
-    -2.42,
+    -2.39,
     25.8,
-    38.92
+    37.92
    ],
-   "triangles": 2251963,
+   "triangles": 1772423,
    "palette": {
     "kind": "superWide",
     "fov": 83.27,
     "dof": 0.12,
-    "fails": [],
+    "fails": [
+     "262 people in frame (≥ 350)"
+    ],
     "measure": {
      "kind": "superWide",
      "pitch": -24.81,
      "fov": 83.2671,
-     "face": 0.0155,
-     "eyeY": 0.7337,
+     "face": 0.0157,
+     "eyeY": 0.7481,
      "faceX": 0.5,
      "head": {
-      "x0": 0.4742,
-      "x1": 0.5257,
-      "y0": 0.7238,
-      "y1": 0.7394
+      "x0": 0.4735,
+      "x1": 0.5265,
+      "y0": 0.7381,
+      "y1": 0.7538
      },
      "headInside": true,
      "bodyInside": true,
-     "subjectDepth": 32.0422,
+     "subjectDepth": 31.1345,
      "turn": 36.7,
-     "anchorY": 0.3172,
+     "anchorY": 0.318,
      "layers": 2,
-     "crowdInFrame": 368,
+     "crowdInFrame": 262,
      "sky": 0.24
     }
    }
   },
   {
    "shot": "G2_volzeCU",
-   "sPerFrame": 10.022,
+   "sPerFrame": 5.751,
    "pos": [
     -2,
     4.2,
@@ -58,7 +60,7 @@
     3.92,
     24.5
    ],
-   "triangles": 2251963,
+   "triangles": 1772423,
    "headFrac": 0.37,
    "palette": {
     "kind": "volzeCU",
@@ -83,14 +85,14 @@
      "subjectDepth": 3.852,
      "turn": 35,
      "layers": 4,
-     "crowdInFrame": 134,
+     "crowdInFrame": 102,
      "sky": 0.4162
     }
    }
   },
   {
    "shot": "G3_highDrone",
-   "sPerFrame": 5.867,
+   "sPerFrame": 3.737,
    "pos": [
     -2.32,
     34,
@@ -101,7 +103,7 @@
     25.17,
     24.75
    ],
-   "triangles": 2251963,
+   "triangles": 1772423,
    "palette": {
     "kind": "highDrone",
     "fov": 62.73,
@@ -126,13 +128,13 @@
      "turn": 38.8,
      "anchorY": 0.2,
      "layers": 1,
-     "crowdInFrame": 146,
+     "crowdInFrame": 105,
      "sky": 0
     }
    }
   }
  ],
- "loadSeconds": 2.216,
+ "loadSeconds": 1.25,
  "build": {
   "fallbacks": [
    "prop golden_flag: coded"
@@ -149,14 +151,14 @@
   "bake": {
    "meshes": 489,
    "vertices": 40664,
-   "ms": 219
+   "ms": 124
   },
   "props": {
    "models": 38,
    "coded": 3
   },
   "prims": 494,
-  "ms": 805,
+  "ms": 464,
   "horizon": [
    0.378,
    0.449,
@@ -199,28 +201,28 @@
    "beveled": 0,
    "materials": 19,
    "strippedMaps": 0,
-   "height": 5.23,
+   "height": 6.02,
    "head": [
-    1.65,
-    1.2,
-    1.65
+    1.23,
+    1.16,
+    1.09
    ]
   },
-  "crowd": 395,
+  "crowd": 282,
   "crowdKit": {
-   "members": 395,
+   "members": 282,
    "draws": 37,
    "hairStyles": 0,
    "robloxHairs": 20,
    "shirtFabrics": 11,
    "pantFabrics": 1,
-   "outfits": 300,
+   "outfits": 232,
    "paint": {
-    "details": 124,
+    "details": 87,
     "variants": 11
    }
   },
-  "crowdMinGap": 0.317,
+  "crowdMinGap": 0.304,
   "bust": {
    "box": [
     0,
