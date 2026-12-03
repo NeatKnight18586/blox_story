@@ -92,81 +92,6 @@
    "refs": []
   }
  },
- "discover": {
-  "hair": [
-   {
-    "id": 63690008,
-    "name": "Pal Hair",
-    "creator": "Roblox",
-    "verified": true,
-    "type": 41,
-    "desc": "Yeah buddy!  Pal hair for the win."
-   },
-   {
-    "id": 2956239660,
-    "name": "Belle Of Belfast Long Red Hair",
-    "creator": "Roblox",
-    "verified": true,
-    "type": 41,
-    "desc": "Rock your red locks!"
-   },
-   {
-    "id": 451221329,
-    "name": "True Blue Hair",
-    "creator": "Roblox",
-    "verified": true,
-    "type": 41,
-    "desc": "I like you best because you're true blue."
-   },
-   {
-    "id": 1103003368,
-    "name": "Orange Beanie with Black Hair",
-    "creator": "Roblox",
-    "verified": true,
-    "type": 41,
-    "desc": "She doesn't need a reason to love the Halloween season."
-   },
-   {
-    "id": 16630147,
-    "name": "Beautiful Hair for Beautiful People",
-    "creator": "Roblox",
-    "verified": true,
-    "type": 41,
-    "desc": "You are all beautiful to me."
-   },
-   {
-    "id": 376526888,
-    "name": "Straight Blonde Hair",
-    "creator": "Roblox",
-    "verified": true,
-    "type": 41,
-    "desc": "Bright and ready for the day!"
-   }
-  ],
-  "prop": [],
-  "tries": [
-   {
-    "url": "https://catalog.roblox.com/v2/search/items/details?Category=11&Subcategory=20&CreatorName=Roblox&SortType=1&Limit=30",
-    "http": 200,
-    "n": 30
-   },
-   {
-    "url": "https://catalog.roblox.com/v2/search/items/details?Category=11&Subcategory=20&SortType=1&Limit=30",
-    "http": 200,
-    "n": 30
-   },
-   {
-    "url": "https://catalog.roblox.com/v1/search/items?category=11&subcategory=20&creatorName=Roblox&sortType=1&limit=30",
-    "http": 400,
-    "n": 0
-   },
-   {
-    "url": "https://catalog.roblox.com/v1/search/items/details?Category=11&Subcategory=20&CreatorName=Roblox&SortType=1&Limit=30",
-    "http": 400,
-    "n": 0
-   }
-  ]
- },
  "items": [
   {
    "id": 119537025570923,
@@ -205,30 +130,6 @@
    "candidate": false
   },
   {
-   "id": 106851539565182,
-   "kind": "hair",
-   "name": "Accessory (gv)",
-   "creator": null,
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 1056,
-   "source": "tse",
-   "candidate": false
-  },
-  {
-   "id": 90827338006970,
-   "kind": "hair",
-   "name": "Accessory (MeshPartAccessory)",
-   "creator": null,
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 372,
-   "source": "tse",
-   "candidate": false
-  },
-  {
    "id": 11111488248,
    "kind": "hair",
    "name": "Meshes/HAIRAccessory",
@@ -249,6 +150,210 @@
    "ok": true,
    "why": null,
    "tris": 1624,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 10154313766,
+   "kind": "hair",
+   "name": "MeshPartAccessory",
+   "creator": null,
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": 2286,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 6794704014,
+   "kind": "hair",
+   "name": "MeshPartAccessory",
+   "creator": null,
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": 1960,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 74692916709346,
+   "kind": "hair",
+   "name": "Accessory (Short Layered Anime Girl Bob Hair (x))",
+   "creator": null,
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": 4000,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 63690008,
+   "kind": "hair",
+   "name": "Pal Hair",
+   "creator": "Roblox",
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": 1562,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 15069727041,
+   "kind": "hair",
+   "name": "Accessory (Cube.012_Cube.018Accessory)",
+   "creator": null,
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": 3996,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 139952763739095,
+   "kind": "hair",
+   "name": "Accessory (a)",
+   "creator": null,
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": 3897,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 5645317235,
+   "kind": "hair",
+   "name": "Sam HairAccessory",
+   "creator": null,
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": 2381,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 112754742554681,
+   "kind": "hair",
+   "name": "Accessory (Spring Floral Bun Hair Accessory)",
+   "creator": null,
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": 3958,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 78195816190825,
+   "kind": "hair",
+   "name": "Accessory (MeshPartAccessory)",
+   "creator": null,
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": 1942,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 10376960504,
+   "kind": "hair",
+   "name": "Messy Hair",
+   "creator": null,
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": 2172,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 376548738,
+   "kind": "hair",
+   "name": "BrownCharmerHair",
+   "creator": "Roblox",
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": 1978,
+   "source": "catalog",
+   "candidate": false
+  },
+  {
+   "id": 62724852,
+   "kind": "hair",
+   "name": "Kate Hair",
+   "creator": "Roblox",
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": 1026,
+   "source": "catalog",
+   "candidate": false
+  },
+  {
+   "id": 2956239660,
+   "kind": "hair",
+   "name": "LongRedHair",
+   "creator": "Roblox",
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": 1330,
+   "source": "catalog",
+   "candidate": false
+  },
+  {
+   "id": 16630147,
+   "kind": "hair",
+   "name": "Ultra-Fabulous Hair",
+   "creator": "Roblox",
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": 424,
+   "source": "catalog",
+   "candidate": false
+  },
+  {
+   "id": 376526888,
+   "kind": "hair",
+   "name": "LongStraightHair",
+   "creator": "Roblox",
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": 1048,
+   "source": "catalog",
+   "candidate": false
+  },
+  {
+   "id": 106851539565182,
+   "kind": "hair",
+   "name": "Accessory (gv)",
+   "creator": null,
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": 1056,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 90827338006970,
+   "kind": "hair",
+   "name": "Accessory (MeshPartAccessory)",
+   "creator": null,
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": 372,
    "source": "tse",
    "candidate": false
   },
@@ -313,18 +418,6 @@
    "candidate": false
   },
   {
-   "id": 10154313766,
-   "kind": "hair",
-   "name": "MeshPartAccessory",
-   "creator": null,
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 2286,
-   "source": "tse",
-   "candidate": false
-  },
-  {
    "id": 14603381296,
    "kind": "hair",
    "name": "MeshPartAccessory",
@@ -337,18 +430,6 @@
    "candidate": false
   },
   {
-   "id": 6794704014,
-   "kind": "hair",
-   "name": "MeshPartAccessory",
-   "creator": null,
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 1960,
-   "source": "tse",
-   "candidate": false
-  },
-  {
    "id": 76933646020995,
    "kind": "hair",
    "name": "Accessory (Swirly Playful Ponytail (Blonde))",
@@ -357,18 +438,6 @@
    "ok": true,
    "why": null,
    "tris": 3769,
-   "source": "tse",
-   "candidate": false
-  },
-  {
-   "id": 74692916709346,
-   "kind": "hair",
-   "name": "Accessory (Short Layered Anime Girl Bob Hair (x))",
-   "creator": null,
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 4000,
    "source": "tse",
    "candidate": false
   },
@@ -393,30 +462,6 @@
    "ok": true,
    "why": null,
    "tris": 336,
-   "source": "tse",
-   "candidate": false
-  },
-  {
-   "id": 63690008,
-   "kind": "hair",
-   "name": "Pal Hair",
-   "creator": null,
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 1562,
-   "source": "tse",
-   "candidate": false
-  },
-  {
-   "id": 15069727041,
-   "kind": "hair",
-   "name": "Accessory (Cube.012_Cube.018Accessory)",
-   "creator": null,
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 3996,
    "source": "tse",
    "candidate": false
   },
@@ -529,18 +574,6 @@
    "candidate": false
   },
   {
-   "id": 139952763739095,
-   "kind": "hair",
-   "name": "Accessory (a)",
-   "creator": null,
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 3897,
-   "source": "tse",
-   "candidate": false
-  },
-  {
    "id": 97923423950017,
    "kind": "hair",
    "name": "Accessory (SantaHat)",
@@ -553,18 +586,6 @@
    "candidate": false
   },
   {
-   "id": 5645317235,
-   "kind": "hair",
-   "name": "Sam HairAccessory",
-   "creator": null,
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 2381,
-   "source": "tse",
-   "candidate": false
-  },
-  {
    "id": 13395037201,
    "kind": "hair",
    "name": "BlackMetalSlickGlassesGrey",
@@ -573,18 +594,6 @@
    "ok": true,
    "why": null,
    "tris": 2621,
-   "source": "tse",
-   "candidate": false
-  },
-  {
-   "id": 112754742554681,
-   "kind": "hair",
-   "name": "Accessory (Spring Floral Bun Hair Accessory)",
-   "creator": null,
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 3958,
    "source": "tse",
    "candidate": false
   },
@@ -637,18 +646,6 @@
    "candidate": false
   },
   {
-   "id": 78195816190825,
-   "kind": "hair",
-   "name": "Accessory (MeshPartAccessory)",
-   "creator": null,
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 1942,
-   "source": "tse",
-   "candidate": false
-  },
-  {
    "id": 6413944746,
    "kind": "hair",
    "name": "Red Bear Beanie",
@@ -657,18 +654,6 @@
    "ok": true,
    "why": null,
    "tris": 1813,
-   "source": "tse",
-   "candidate": false
-  },
-  {
-   "id": 10376960504,
-   "kind": "hair",
-   "name": "Messy Hair",
-   "creator": null,
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 2172,
    "source": "tse",
    "candidate": false
   },
@@ -733,18 +718,6 @@
    "candidate": false
   },
   {
-   "id": 376548738,
-   "kind": "hair",
-   "name": "BrownCharmerHair",
-   "creator": "Roblox",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 1978,
-   "source": "catalog",
-   "candidate": false
-  },
-  {
    "id": 451220849,
    "kind": "hair",
    "name": "LavanderHair",
@@ -765,18 +738,6 @@
    "ok": true,
    "why": null,
    "tris": 694,
-   "source": "catalog",
-   "candidate": false
-  },
-  {
-   "id": 62724852,
-   "kind": "hair",
-   "name": "Kate Hair",
-   "creator": "Roblox",
-   "unionBoxes": 0,
-   "ok": true,
-   "why": null,
-   "tris": 1026,
    "source": "catalog",
    "candidate": false
   },
@@ -1021,151 +982,195 @@
    "candidate": false
   },
   {
-   "id": 2956239660,
-   "kind": "hair",
-   "name": "LongRedHair",
+   "id": 125750702,
+   "kind": "animation",
+   "name": "jump (Animate)",
    "creator": "Roblox",
    "unionBoxes": 0,
    "ok": true,
    "why": null,
-   "tris": 1330,
-   "source": null,
-   "candidate": true
+   "tris": null,
+   "source": "catalog",
+   "candidate": false
   },
   {
-   "id": 1103003368,
-   "kind": "hair",
-   "name": "RedBeanieWithHair",
+   "id": 180436148,
+   "kind": "animation",
+   "name": "fall (Animate)",
    "creator": "Roblox",
    "unionBoxes": 0,
    "ok": true,
    "why": null,
-   "tris": 2117,
-   "source": null,
-   "candidate": true
+   "tris": null,
+   "source": "catalog",
+   "candidate": false
   },
   {
-   "id": 16630147,
-   "kind": "hair",
-   "name": "Ultra-Fabulous Hair",
+   "id": 180436334,
+   "kind": "animation",
+   "name": "climb (Animate)",
    "creator": "Roblox",
    "unionBoxes": 0,
    "ok": true,
    "why": null,
-   "tris": 424,
-   "source": null,
-   "candidate": true
+   "tris": null,
+   "source": "catalog",
+   "candidate": false
   },
   {
-   "id": 376526888,
-   "kind": "hair",
-   "name": "LongStraightHair",
+   "id": 178130996,
+   "kind": "animation",
+   "name": "sit (Animate)",
    "creator": "Roblox",
    "unionBoxes": 0,
    "ok": true,
    "why": null,
-   "tris": 1048,
-   "source": null,
-   "candidate": true
+   "tris": null,
+   "source": "catalog",
+   "candidate": false
+  },
+  {
+   "id": 182393478,
+   "kind": "animation",
+   "name": "toolnone (Animate)",
+   "creator": "Roblox",
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": null,
+   "source": "catalog",
+   "candidate": false
+  },
+  {
+   "id": 129423030,
+   "kind": "animation",
+   "name": "cheer (Animate)",
+   "creator": "Roblox",
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": null,
+   "source": "catalog",
+   "candidate": false
+  },
+  {
+   "id": 182435998,
+   "kind": "animation",
+   "name": "dance (Animate)",
+   "creator": "Roblox",
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": null,
+   "source": "catalog",
+   "candidate": false
+  },
+  {
+   "id": 129423131,
+   "kind": "animation",
+   "name": "laugh (Animate)",
+   "creator": "Roblox",
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": null,
+   "source": "catalog",
+   "candidate": false
+  },
+  {
+   "id": 128853357,
+   "kind": "animation",
+   "name": "point (Animate)",
+   "creator": "Roblox",
+   "unionBoxes": 0,
+   "ok": true,
+   "why": null,
+   "tris": null,
+   "source": "catalog",
+   "candidate": false
   }
  ],
  "routes": [
-  {
-   "id": 451220849,
-   "why": "hair",
-   "route": "key",
-   "http": 200,
-   "kind": "rbxm",
-   "bytes": 4058
-  },
-  {
-   "id": 81642452,
-   "why": "451220849 mesh",
-   "route": "key",
-   "http": 200,
-   "kind": "mesh",
-   "bytes": 232258
-  },
-  {
-   "id": 6858318826,
-   "why": "451220849 texture",
-   "route": "key",
-   "http": 200,
-   "kind": "png",
-   "bytes": 42544
-  },
-  {
-   "id": 62724852,
-   "why": "hair",
-   "route": "key",
-   "http": 200,
-   "kind": "rbxm",
-   "bytes": 4055
-  },
-  {
-   "id": 6858317942,
-   "why": "62724852 texture",
-   "route": "key",
-   "http": 200,
-   "kind": "png",
-   "bytes": 82229
-  },
   {
    "id": 14874085291,
    "why": "union",
    "error": "blockrig: CSGK data is the union's physics/collision data, not its render mesh (MeshData)"
   },
   {
-   "id": 16630147,
-   "why": "hair",
+   "id": 125750702,
+   "why": "animation",
    "route": "key",
    "http": 200,
    "kind": "rbxmx",
-   "bytes": 4291
+   "bytes": 77680
   },
   {
-   "id": 16627529,
-   "why": "16630147 mesh",
+   "id": 180436148,
+   "why": "animation",
    "route": "key",
    "http": 200,
-   "kind": "mesh",
-   "bytes": 100543
+   "kind": "rbxm",
+   "bytes": 4680
   },
   {
-   "id": 16627494,
-   "why": "16630147 texture",
+   "id": 180436334,
+   "why": "animation",
    "route": "key",
    "http": 200,
-   "kind": "png",
-   "bytes": 40951
+   "kind": "rbxm",
+   "bytes": 3708
   },
   {
-   "id": 376526888,
-   "why": "hair",
+   "id": 178130996,
+   "why": "animation",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 801
+  },
+  {
+   "id": 182393478,
+   "why": "animation",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 796
+  },
+  {
+   "id": 129423030,
+   "why": "animation",
    "route": "key",
    "http": 200,
    "kind": "rbxmx",
-   "bytes": 5464
+   "bytes": 130764
   },
   {
-   "id": 319354652,
-   "why": "376526888 mesh",
+   "id": 182435998,
+   "why": "animation",
    "route": "key",
    "http": 200,
-   "kind": "mesh",
-   "bytes": 243427
+   "kind": "rbxm",
+   "bytes": 7030
   },
   {
-   "id": 376186990,
-   "why": "376526888 texture",
+   "id": 129423131,
+   "why": "animation",
    "route": "key",
    "http": 200,
-   "kind": "png",
-   "bytes": 76261
+   "kind": "rbxmx",
+   "bytes": 138752
+  },
+  {
+   "id": 128853357,
+   "why": "animation",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxmx",
+   "bytes": 138894
   }
  ],
  "byRoute": {
-  "key": 11,
-  "undefined": 1
+  "undefined": 1,
+  "key": 9
  }
 }

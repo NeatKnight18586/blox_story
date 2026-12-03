@@ -129,19 +129,19 @@
    "tile": "renders/roblox/hair/15.png"
   },
   {
+   "id": 62724852,
+   "name": "Kate Hair",
+   "attachment": "HairAttachment",
+   "tris": 1026,
+   "tone": "#8d1f0a",
+   "tile": "renders/roblox/hair/16.png"
+  },
+  {
    "id": 2956239660,
    "name": "LongRedHair",
    "attachment": "HairAttachment",
    "tris": 1330,
    "tone": "#6f1b02",
-   "tile": "renders/roblox/hair/16.png"
-  },
-  {
-   "id": 1103003368,
-   "name": "RedBeanieWithHair",
-   "attachment": "HatAttachment",
-   "tris": 2117,
-   "tone": "#3d1e11",
    "tile": "renders/roblox/hair/17.png"
   },
   {
@@ -159,30 +159,6 @@
    "tris": 1048,
    "tone": "#c3a143",
    "tile": "renders/roblox/hair/19.png"
-  },
-  {
-   "id": 451220849,
-   "name": "LavanderHair",
-   "attachment": "HairAttachment",
-   "tris": 1026,
-   "tone": "#e691e0",
-   "tile": "renders/roblox/hair/20.png"
-  },
-  {
-   "id": 451221329,
-   "name": "CoolBoyHair",
-   "attachment": "HairAttachment",
-   "tris": 694,
-   "tone": "#192565",
-   "tile": "renders/roblox/hair/21.png"
-  },
-  {
-   "id": 62724852,
-   "name": "Kate Hair",
-   "attachment": "HairAttachment",
-   "tris": 1026,
-   "tone": "#8d1f0a",
-   "tile": "renders/roblox/hair/22.png"
   }
  ],
  "props": [
@@ -905,6 +881,22 @@
    "source": "tse r6.json"
   },
   {
+   "name": "jump (Animate)",
+   "length": 0.625,
+   "loop": false,
+   "parts": [
+    "Head",
+    "HumanoidRootPart",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 19,
+   "source": "id 125750702"
+  },
+  {
    "name": "wave (Animate)",
    "length": 1.5,
    "loop": false,
@@ -919,6 +911,70 @@
    ],
    "keys": 47,
    "source": "id 128777973"
+  },
+  {
+   "name": "point (Animate)",
+   "length": 1.125,
+   "loop": false,
+   "parts": [
+    "Head",
+    "HumanoidRootPart",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 34,
+   "source": "id 128853357"
+  },
+  {
+   "name": "cheer (Animate)",
+   "length": 1.042,
+   "loop": false,
+   "parts": [
+    "Head",
+    "HumanoidRootPart",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 32,
+   "source": "id 129423030"
+  },
+  {
+   "name": "laugh (Animate)",
+   "length": 1.125,
+   "loop": false,
+   "parts": [
+    "Head",
+    "HumanoidRootPart",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 34,
+   "source": "id 129423131"
+  },
+  {
+   "name": "sit (Animate)",
+   "length": 2,
+   "loop": true,
+   "parts": [
+    "Head",
+    "HumanoidRootPart",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 2,
+   "source": "id 178130996"
   },
   {
    "name": "walk (Animate)",
@@ -951,10 +1007,70 @@
    ],
    "keys": 21,
    "source": "id 180435571"
+  },
+  {
+   "name": "fall (Animate)",
+   "length": 0.65,
+   "loop": true,
+   "parts": [
+    "Head",
+    "HumanoidRootPart",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 15,
+   "source": "id 180436148"
+  },
+  {
+   "name": "climb (Animate)",
+   "length": 0.458,
+   "loop": true,
+   "parts": [
+    "Head",
+    "HumanoidRootPart",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 11,
+   "source": "id 180436334"
+  },
+  {
+   "name": "toolnone (Animate)",
+   "length": 0.5,
+   "loop": true,
+   "parts": [
+    "HumanoidRootPart",
+    "Right Arm",
+    "Torso"
+   ],
+   "keys": 3,
+   "source": "id 182393478"
+  },
+  {
+   "name": "dance (Animate)",
+   "length": 1.15,
+   "loop": true,
+   "parts": [
+    "Head",
+    "HumanoidRootPart",
+    "Left Arm",
+    "Left Leg",
+    "Right Arm",
+    "Right Leg",
+    "Torso"
+   ],
+   "keys": 25,
+   "source": "id 182435998"
   }
  ],
  "surface": {
-  "materials": 138,
+  "materials": 120,
   "bad": []
  },
  "errors": [
