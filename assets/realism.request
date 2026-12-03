@@ -1,1 +1,1 @@
-golden  # S1b fix round 1: gentler AgX look (gain 1.04, power 1.25, sat 1), sun 5.0 warm, cobble albedo warm, G2 rim 7 2026-12-03
+golden  # S1b fix round 2: plaza ground + verge planes were 1-stud strips ([w, 1, d] read as [w, d]) — the CC0 cobble now renders 2026-12-03
