@@ -1,16 +1,15 @@
 FAIL character surface: 58 actor materials on 59 meshes, 8 off-spec → crowd5b:faces:neutral / MeshStandardMaterial: maps: map, specular undefined; crowd5b:faces:happy / MeshStandardMaterial: maps: map, specular undefined; crowd5b:faces:worried / MeshStandardMaterial: maps: map, specular undefined; crowd5b:faces:smug / MeshStandardMaterial: maps: map, specular undefined; crowd5b:faces:determined / MeshStandardMaterial: maps: map, specular undefined; crowd5b:faces:sad / MeshStandardMaterial: maps: map, specular undefined; crowd5b:faces:shocked / MeshStandardMaterial: maps: map, specular undefined; crowd5b:faces:scared / MeshStandardMaterial: maps: map, specular undefined
-PASS still G1_superwide superWide: {"face":0.0155,"eyeY":0.7318,"faceX":0.5,"turn":36.7,"layers":2,"pitch":-24.81,"sky":0.24,"anchorY":0.3172,"crowdInFrame":368,"body":{"x0":0.4578,"x1":0.5446,"y0":0.7057,"y1":0.8088}} blob 0.7 % stability 0.009 %
+PASS still G1_superwide superWide: {"face":0.0155,"eyeY":0.7318,"faceX":0.5,"turn":36.7,"layers":2,"pitch":-24.81,"sky":0.24,"anchorY":0.3172,"crowdInFrame":365,"body":{"x0":0.4578,"x1":0.5446,"y0":0.7057,"y1":0.8088}} blob 0.7 % stability 0.009 %
      WARN (retired lowWide) distance 32.0 studs (5–8); lens 24 mm (28–35 mm at an arrival); pitch -24.8° (-10 … 10); subject height 10 % (45 %–65 %); face at 73 % from the top (upper third ≤ 33 %)
-FAIL still G2_volzeCU volzeCU: {"face":0.2536,"eyeY":0.5841,"faceX":0.5077,"turn":35,"layers":3,"pitch":8.1,"sky":0.6668,"crowdInFrame":135,"body":{"x0":-0.2609,"x1":1.2811,"y0":0.3922,"y1":2.0666}} blob 12.4 % stability 3.007 %
-     occlusion: 5/5 face points, 3/3 torso points hidden (by crowd5b:roblox-hair:15280099803); stability: 3.007 % flicker (≤ 0.3)
+PASS still G2_volzeCU volzeCU: {"face":0.2536,"eyeY":0.5841,"faceX":0.5077,"turn":35,"layers":3,"pitch":8.1,"sky":0.6668,"crowdInFrame":135,"body":{"x0":-0.2609,"x1":1.2811,"y0":0.3922,"y1":2.0666}} blob 7.7 % stability 0.02 %
      WARN (retired lowWide) lens 50 mm (28–35 mm at an arrival); subject height 167 % (45 %–65 %); face at 58 % from the top (upper third ≤ 33 %)
-PASS still G3_highDrone highDrone: {"face":0.0061,"eyeY":0.7736,"faceX":0.5,"turn":38.8,"layers":1,"pitch":-62,"sky":0,"anchorY":0.2,"crowdInFrame":146,"body":{"x0":0.4274,"x1":0.5757,"y0":0.7282,"y1":0.8325}} blob 2.8 % stability 0.008 %
+PASS still G3_highDrone highDrone: {"face":0.0061,"eyeY":0.7736,"faceX":0.5,"turn":38.8,"layers":1,"pitch":-62,"sky":0,"anchorY":0.2,"crowdInFrame":144,"body":{"x0":0.4274,"x1":0.5757,"y0":0.7282,"y1":0.8325}} blob 2.8 % stability 0.008 %
      WARN (retired lowWide) distance 28.3 studs (5–8); pitch -62.0° (-10 … 10); subject height 10 % (45 %–65 %); face at 77 % from the top (upper third ≤ 33 %)
-FAIL flight palette: 180/289 dwell frames inside their bands (first 125 volzeCU: face 26 % of the height (30 %–40 %))
+FAIL flight palette: 180/289 dwell frames inside their bands (first 125 volzeCU: hat + propeller not whole in frame with the world on both sides (x 2 %–97 %, top -11 %); torso 54 % of the height (≤ 30 %))
 PASS flight faceCut: 0 frames with the face cut by an edge (71 transition frames exempt)
 PASS flight hold: least travel in any 0.5 s 2.6 % of the distance at 1.3 s (≥ 2 %)
-FAIL flight blob: worst 34.0 % over 48 frames (≤ 15 %)
-FAIL flight occlusion: 10/72 frames with the face hidden or > 1 torso point hidden
-PASS flight stability: superWide 0.01 %, volzeCU 0.015 %, highDrone 0.005 % (≤ 0.3 %)
-PASS joints: R6 gate gap 0 pen 0.0799; PASS crowd 395 members gap 0.0012 tilt 0°
-{"stills":3,"flightFrames":360,"fail":5,"warn":3,"result":"FAIL"}
+PASS flight blob: worst 4.2 % over 48 frames (≤ 15 %)
+PASS flight occlusion: 0/72 frames with the face hidden or > 1 torso point hidden
+PASS flight stability: superWide 0.011 %, volzeCU 0.015 %, highDrone 0.005 % (≤ 0.3 %)
+PASS joints: R6 gate gap 0 pen 0.0799; PASS crowd 392 members gap 0.0012 tilt 0°
+{"stills":3,"flightFrames":360,"fail":2,"warn":3,"result":"FAIL"}

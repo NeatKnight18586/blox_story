@@ -4,7 +4,7 @@
  "shots": [
   {
    "shot": "G1_superwide",
-   "sPerFrame": 5.556,
+   "sPerFrame": 4.184,
    "pos": [
     -2.69,
     30,
@@ -15,7 +15,7 @@
     25.8,
     38.92
    ],
-   "triangles": 2278885,
+   "triangles": 2271161,
    "palette": {
     "kind": "superWide",
     "fov": 83.27,
@@ -40,14 +40,14 @@
      "turn": 36.7,
      "anchorY": 0.3172,
      "layers": 2,
-     "crowdInFrame": 368,
+     "crowdInFrame": 365,
      "sky": 0.24
     }
    }
   },
   {
    "shot": "G2_volzeCU",
-   "sPerFrame": 7.975,
+   "sPerFrame": 5.238,
    "pos": [
     -2,
     4.23,
@@ -58,7 +58,7 @@
     5.01,
     24.54
    ],
-   "triangles": 2278885,
+   "triangles": 2271161,
    "headFrac": 0.254,
    "palette": {
     "kind": "volzeCU",
@@ -98,7 +98,7 @@
   },
   {
    "shot": "G3_highDrone",
-   "sPerFrame": 5.229,
+   "sPerFrame": 3.934,
    "pos": [
     -2.32,
     34,
@@ -109,7 +109,7 @@
     25.17,
     24.75
    ],
-   "triangles": 2278885,
+   "triangles": 2271161,
    "palette": {
     "kind": "highDrone",
     "fov": 62.73,
@@ -134,13 +134,13 @@
      "turn": 38.8,
      "anchorY": 0.2,
      "layers": 1,
-     "crowdInFrame": 146,
+     "crowdInFrame": 144,
      "sky": 0
     }
    }
   }
  ],
- "loadSeconds": 1.822,
+ "loadSeconds": 1.727,
  "build": {
   "fallbacks": [
    "prop golden_flag: coded"
@@ -157,14 +157,14 @@
   "bake": {
    "meshes": 489,
    "vertices": 40664,
-   "ms": 140
+   "ms": 125
   },
   "props": {
    "models": 38,
    "coded": 3
   },
   "prims": 494,
-  "ms": 548,
+  "ms": 464,
   "horizon": [
    0.378,
    0.449,
@@ -211,13 +211,13 @@
     "happy",
     "worried",
     "scared",
-    "talk_o",
     "shocked",
     "smug",
     "determined",
     "sad",
     "angry",
     "talk_a",
+    "talk_o",
     "smile",
     "sad_soft",
     "shock",
@@ -238,17 +238,17 @@
     1.65
    ]
   },
-  "crowd": 395,
+  "crowd": 392,
   "crowdKit": {
-   "members": 395,
+   "members": 392,
    "draws": 40,
    "hairStyles": 0,
    "robloxHairs": 15,
    "shirtFabrics": 11,
    "pantFabrics": 1,
-   "outfits": 300,
+   "outfits": 295,
    "paint": {
-    "details": 124,
+    "details": 123,
     "variants": 11
    }
   },
