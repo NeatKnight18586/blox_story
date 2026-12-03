@@ -594,6 +594,130 @@
  },
  "faces": {
   "pack": 6557969904,
-  "creator": "AltiWyre"
+  "creator": "AltiWyre",
+  "_doc": "D11 (owner 2026-12-03): AltiWyre's Face Pack (Creator Store asset 6557969904, public, key-fetchable) is the face set of EVERYONE, hero included. The pack is a PARTS kit: every face = LAYERS drawn in order on one 1000 px decal UV [eye R, eye L, brow R, brow L, mouth] (single-eye decals E1 = big white eye + pupil (_1 pupil in, _3 pupil down-in), E3 = half-lidded slit; brow pairs: flat (thin, inner ends level), worried (inner up), arch (raised), angry (inner down), wavy; mouths MS# stills, MP# speech visemes). IDS ONLY (D6): the images are fetched into the cache by scripts/v2/roblox-fetch.js --facepack. Our drawn brow faces (avatar-style/faces6.js) stay in the library as opt-in (setFacePack6(null)).",
+  "map": {
+   "neutral": [
+    17874662431,
+    17874663621,
+    105228583816918,
+    107122592412335,
+    89140185128766
+   ],
+   "happy": [
+    17874662431,
+    17874663621,
+    105228583816918,
+    107122592412335,
+    116925972104855
+   ],
+   "worried": [
+    17874662056,
+    17874663326,
+    89195322650436,
+    81622232223420,
+    90695522503962
+   ],
+   "scared": [
+    17874662431,
+    17874663621,
+    89195322650436,
+    81622232223420,
+    127216690622415
+   ],
+   "shocked": [
+    17874662431,
+    17874663621,
+    116814851004264,
+    138243501725815,
+    76816364949563
+   ],
+   "smug": [
+    17875129418,
+    17875130651,
+    117204492742548,
+    115732075982663,
+    115728860440352
+   ],
+   "determined": [
+    17874662431,
+    17874663621,
+    106948597500495,
+    83812537237678,
+    130818386559252
+   ],
+   "sad": [
+    17874662056,
+    17874663326,
+    89195322650436,
+    81622232223420,
+    81071326822492
+   ],
+   "angry": [
+    17874662431,
+    17874663621,
+    106948597500495,
+    83812537237678,
+    72424757357388
+   ],
+   "talk_a": [
+    17874662431,
+    17874663621,
+    105228583816918,
+    107122592412335,
+    125679210111856
+   ],
+   "talk_o": [
+    17874662431,
+    17874663621,
+    105228583816918,
+    107122592412335,
+    76816364949563
+   ]
+  },
+  "aliases": {
+   "smile": "happy",
+   "sad_soft": "worried",
+   "shock": "shocked",
+   "terrified": "scared",
+   "smirk": "smug",
+   "rage": "angry",
+   "deadpan": "neutral"
+  },
+  "crowdMix": [
+   [
+    "neutral",
+    0.62
+   ],
+   [
+    "happy",
+    0.14
+   ],
+   [
+    "worried",
+    0.06
+   ],
+   [
+    "smug",
+    0.05
+   ],
+   [
+    "determined",
+    0.05
+   ],
+   [
+    "sad",
+    0.04
+   ],
+   [
+    "shocked",
+    0.02
+   ],
+   [
+    "scared",
+    0.02
+   ]
+  ],
+  "heroDrop": 0.09
  }
 }

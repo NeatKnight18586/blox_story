@@ -327,8 +327,8 @@ export function drawFace6(g2, f, {px, skin = '#f6c9a0', blink = false, talk = nu
 // R2a D11 FACE PACK (owner 2026-12-03): AltiWyre's Face Pack is the face set of EVERYONE. The decal images live only in the farm cache / gitignored assets/roblox (D6);
 // setFacePack6({name: image}) (engine/facepack.js loads them) makes every face NAME resolve to a pack image (exact name, then the classic / v6 family of the name);
 // names the pack does not cover fall back to our drawn faces. null = off (the drawn set, opt-in 'brow' faces stay in the library).
-let PACK6 = null;
-export function setFacePack6(map) { PACK6 = map && Object.keys(map).length ? map : null; cache6.clear(); }
+let PACK6 = null, PACK_DROP = null;
+export function setFacePack6(map, {heroDrop = null} = {}) { PACK6 = map && Object.keys(map).length ? map : null; PACK_DROP = heroDrop; cache6.clear(); }
 export const facePack6 = () => PACK6;
 export const packImage6 = f => typeof f !== 'string' || !PACK6 ? null : PACK6[f] ?? PACK6[CLASSIC_OF[f]] ?? PACK6[ALIAS6[f]] ?? null;
 const cache6 = new Map();
@@ -348,5 +348,5 @@ export function faceMaterial6(f, tier = 'hero', skin = '#f6c9a0', {blink = false
 export function setFace6(actor, f, {blink = false, talk = null} = {}) {
   const tier = actor.tier === 'hero' ? 'hero' : 'mid', skin = actor.skin ?? '#f6c9a0', o = {browStyle: actor.browStyle ?? null};
   if (!actor.faceLayer) { const m = new T.Mesh(decalGeometry5(), faceMaterial6(f, tier, skin, o)); m.name = 'face_decal'; m.renderOrder = 2; m.position.y = HEAD.centre - (actor.faceDrop ?? 0); actor.pivots.head.add(m); actor.faceLayer = m; }
-  actor.faceLayer.material = faceMaterial6(f, tier, skin, {blink, talk, ...o}); actor.face = f; actor.faceBlink = blink; actor.faceTalk = talk; return actor;
+  actor.faceLayer.material = faceMaterial6(f, tier, skin, {blink, talk, ...o}); actor.faceLayer.position.y = HEAD.centre - (PACK_DROP != null && actor.faceDrop && packImage6(f) ? PACK_DROP : actor.faceDrop ?? 0);   // R2a: the pack's eyes / brows sit in the clear band under the fringe with a smaller drop actor.face = f; actor.faceBlink = blink; actor.faceTalk = talk; return actor;
 }
