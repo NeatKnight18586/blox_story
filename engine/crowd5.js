@@ -147,12 +147,12 @@ function fabricMaterial(T, kind, repeat = 3) {
   m.color.setScalar(GAIN); m.name = 'fabric:' + kind; return m;
 }
 // Fabric on an actor's clothing materials by colour: map = {'#2b2d33': 'wool', …} (hex, case-free); skin colours are left plastic.
-export function fabric5(T, root, map, {repeat = 2.5} = {}) {
+export function fabric5(T, root, map, {repeat = 2.5, normal = .8} = {}) {   // S2: normal (opt-in) deepens the weave
   const want = Object.fromEntries(Object.entries(map).map(([k, v]) => [k.toLowerCase().replace('#', ''), v])), done = new Map(); let n = 0;
   root.traverse(o => { if (!o.isMesh || o.name === 'face_decal') return;
     const swap = m => { if (!m?.isMeshStandardMaterial || !m.color) return m; const k = want[m.color.getHexString()]; if (!k) return m;
       if (!done.has(m)) { const F = fabricTextures(T, k), c = m.clone(), mp = F.map.clone(), nm = F.normalMap.clone(); mp.repeat.set(repeat, repeat); nm.repeat.set(repeat, repeat); mp.needsUpdate = nm.needsUpdate = true;
-        Object.assign(c, {map: mp, normalMap: nm, roughness: F.roughness, metalness: 0}); c.normalScale = new T.Vector2(.8, .8); c.color.multiplyScalar(GAIN); c.name = 'fabric:' + k; c.needsUpdate = true; done.set(m, c); n++; }
+        Object.assign(c, {map: mp, normalMap: nm, roughness: F.roughness, metalness: 0}); c.normalScale = new T.Vector2(normal, normal); c.color.multiplyScalar(GAIN); c.name = 'fabric:' + k; c.needsUpdate = true; done.set(m, c); n++; }
       return done.get(m); };
     o.material = Array.isArray(o.material) ? o.material.map(swap) : swap(o.material); });
   return {fabrics: n};
@@ -211,7 +211,7 @@ export function vinylTextures(T, {N = 512, seed = 29} = {}) {
     const A = g(i, j) + (g(i + 1, j) - g(i, j)) * a, B = g(i, j + 1) + (g(i + 1, j + 1) - g(i, j + 1)) * a; return A + (B - A) * b; };
   const h = new Float32Array(N * N), al = new Float32Array(N * N), ro = new Float32Array(N * N);
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x, peel = .55 * nz(x, y, 64) + .3 * nz(x + 7, y + 3, 128) + .15 * nz(x, y, 32), mott = nz(x + 101, y + 57, 6) * .6 + nz(x, y, 14) * .4, grain = .6 * nz(x + 13, y + 41, 40) + .4 * nz(x + 77, y + 5, 80);
-    h[i] = .6 * peel + .4 * grain; al[i] = .93 + .07 * mott + .07 * (grain - .5) + .03 * (peel - .5); ro[i] = .38 + .16 * nz(x + 33, y + 91, 9) + .05 * peel; }
+    h[i] = .6 * peel + .4 * grain; al[i] = .92 + .07 * mott + .10 * (grain - .5) + .03 * (peel - .5); ro[i] = .38 + .16 * nz(x + 33, y + 91, 9) + .05 * peel; }
   const mk = fill => { const c = document.createElement('canvas'); c.width = c.height = N; const ctx = c.getContext('2d'), im = ctx.createImageData(N, N); fill(im.data); ctx.putImageData(im, 0, 0); return c; };
   const H = (x, y) => h[((y + N) % N) * N + ((x + N) % N)];
   const albedo = mk(d => { for (let i = 0; i < N * N; i++) { const v = Math.min(255, Math.round(232 * al[i])); d[4 * i] = d[4 * i + 1] = d[4 * i + 2] = v; d[4 * i + 3] = 255; } });

@@ -16,7 +16,11 @@
    "#73985E": "chino",
    "#161616": "leather"
   },
-  "vinyl": true
+  "vinyl": true,
+  "fabricOpts": {
+   "repeat": 1.0,
+   "normal": 2.0
+  }
  },
  "crowd": {
   "kit": "rows",
@@ -334,12 +338,12 @@
    "note": "Volze CU: face 30–40 % of the height, eyes on the third, centred, 3/4 turn, crowd + Hall soft behind",
    "key": {
     "from": [
-     4,
-     3.5,
-     3
+     2.5,
+     4.0,
+     4.0
     ],
     "color": "#fff1dc",
-    "intensity": 4.0
+    "intensity": 5.0
    }
   },
   {
@@ -397,8 +401,8 @@
      3.9
     ],
     "drift": "orbit",
-    "k": 10,
-    "push": 0.06,
+    "k": -8,
+    "push": 0.0,
     "rim": {
      "from": [
       -2.5,
@@ -410,13 +414,14 @@
     },
     "key": {
      "from": [
-      4,
-      3.5,
-      3
+      2.5,
+      4.0,
+      4.0
      ],
      "color": "#fff1dc",
-     "intensity": 4.0
-    }
+     "intensity": 5.0
+    },
+    "bias": 0.5
    },
    {
     "id": "lift",

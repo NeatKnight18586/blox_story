@@ -41,7 +41,7 @@ setFaceSet6('classic');
 const heroCast = (await json(new URL('cast/hero.json', base))).HERO;
 const hero = buildActor({...heroCast, faceStyle: 'v6', face: S.hero.face ?? 'smile'}, 'hero');
 applyPoseSample(hero, samplePose('idle', 0), {position: S.hero.at, yaw: 0}); hero.root.rotation.y = (S.hero.yaw ?? 0) * Math.PI / 180;
-const heroInfo = await plastic5(T, hero.root, {hero: true}); if (S.hero.fabric) Object.assign(heroInfo, fabric5(T, hero.root, S.hero.fabric)); if (S.hero.vinyl) Object.assign(heroInfo, vinyl5(T, hero.root, S.hero.vinyl === true ? {} : S.hero.vinyl)); scene.add(hero.root); hero.root.updateMatrixWorld(true);
+const heroInfo = await plastic5(T, hero.root, {hero: true}); if (S.hero.fabric) Object.assign(heroInfo, fabric5(T, hero.root, S.hero.fabric, S.hero.fabricOpts)); if (S.hero.vinyl) Object.assign(heroInfo, vinyl5(T, hero.root, S.hero.vinyl === true ? {} : S.hero.vinyl)); scene.add(hero.root); hero.root.updateMatrixWorld(true);
 const heroBox = new T.Box3().setFromObject(hero.root), heroH = heroBox.max.y - heroBox.min.y;
 let face = null; hero.root.traverse(o => { if (o.name === 'face_decal' && !face) face = o; });
 const headBox = (() => { let hb = null; hero.root.traverse(o => { if (o.isMesh && /head/i.test(o.name + (o.parent?.name ?? '')) && o.name !== 'face_decal') { const b = new T.Box3().setFromObject(o); hb = hb ? hb.union(b) : b; } });
@@ -67,6 +67,7 @@ const hero0 = {at: hero.root.position.toArray(), yaw: S.hero.yaw ?? 0};
 const rim = new T.DirectionalLight('#dfeaff', 0); rim.name = 'skyRim'; scene.add(rim, rim.target);
 // S2: a per-shot KEY light on the hero's head (shot.key {from: offset from the head, color, intensity}): close-ups get real light shaping (a lit side, a terminator, a highlight)
 const key = new T.DirectionalLight('#fff1dc', 0); key.name = 'heroKey'; scene.add(key, key.target);
+const fill = new T.DirectionalLight('#dfe6f2', 0); fill.name = 'heroFill'; scene.add(fill, fill.target);   // S2 fix 1: shot.fill lifts the shadow side (the charcoal jacket's weave read as one flat blob)
 const lightOn = (Lt, spec, def) => { const hc = headBox.getCenter(new T.Vector3()); Lt.intensity = spec?.intensity ?? 0; Lt.color.set(spec?.color ?? def); Lt.position.copy(hc).add(V(spec?.from ?? [0, 8, -8])); Lt.target.position.copy(hc); Lt.target.updateMatrixWorld(); };
 
 // static props/world receive no real-time map; actors, crowd, props and the bust cast onto the catcher (contact shadows)
@@ -75,7 +76,7 @@ const V = (a) => new T.Vector3(...a);
 function frame(i, w, h) {
   const s = S.shots[i]; camera.fov = s.fov; camera.aspect = w / h; camera.up.set(...(s.up ?? [0, 1, 0]));
   heroAt(s.hero?.at ?? hero0.at, s.hero?.yaw ?? hero0.yaw);
-  lightOn(rim, s.rim, '#dfeaff'); lightOn(key, s.key, '#fff1dc');
+  lightOn(rim, s.rim, '#dfeaff'); lightOn(key, s.key, '#fff1dc'); lightOn(fill, s.fill, '#dfe6f2');
   if (s.palette || s.cam) { const c = s.cam ?? solved(s); camera.fov = c.fov; camera.up.set(...(c.up ?? [0, 1, 0])); const pos = V(c.position), look = V(c.target);
     camera.position.copy(pos); camera.lookAt(look); camera.updateProjectionMatrix(); bust.visible = false; const F = fitOf(s); L.fit(V(F.at), F.r);
     return {s: {...s, dof: c.dof, size: s.size}, focus: s.focusAt === 'anchor' ? pos.distanceTo(look) : pos.distanceTo(headBox.getCenter(new T.Vector3())), pos: c.position.map(v => +v.toFixed(2)), look: c.target.map(v => +v.toFixed(2))}; }
@@ -123,7 +124,7 @@ const ease = x => x < .5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2, A3 = (a, b
 function segPose(g, u) {   // u ∈ [0, 1] inside a palette segment
   const P = solved({...g, id: 'flight:' + g.id}), Sx = subjectNow(), x = u - .5, f = S3(P.target, P.position), fl = Math.hypot(f[0], f[2]) || 1, fh = [f[0] / fl, 0, f[2] / fl], right = [-fh[2], 0, fh[0]], dist = Math.hypot(...S3(Sx.eyes, P.position));
   if (g.drift === 'truck') { const d = A3(M3(right, x * g.k * dist), [0, x * .3 * g.k * dist, 0]); return {...P, position: A3(P.position, d), target: A3(P.target, d)}; }
-  if (g.drift === 'orbit') { const a = x * g.k * Math.PI / 180, r = S3(P.position, Sx.eyes), c = Math.cos(a), sn = Math.sin(a), push = 1 - x * (g.push ?? .06), rr = [(r[0] * c + r[2] * sn) * push, r[1] * push, (-r[0] * sn + r[2] * c) * push], pos = A3(Sx.eyes, rr);
+  if (g.drift === 'orbit') { const a = (x + (g.bias ?? 0)) * g.k * Math.PI / 180, r = S3(P.position, Sx.eyes), c = Math.cos(a), sn = Math.sin(a), push = 1 - x * (g.push ?? .06), rr = [(r[0] * c + r[2] * sn) * push, r[1] * push, (-r[0] * sn + r[2] * c) * push], pos = A3(Sx.eyes, rr);
     return {...P, position: pos, target: aimAt(pos, Sx.eyes, 0, 1 - 2 * PALETTE.volzeCU.eyeLine, P.fov, 9 / 16)}; }
   if (g.drift === 'slide') { const d = A3(M3(fh, x * g.k * dist), M3(right, x * .4 * g.k * dist)); return {...P, position: A3(P.position, d), target: A3(P.target, d)}; }
   return P;
@@ -142,7 +143,7 @@ let flightHero = false;
 function flightSetup() { heroAt(FL.hero?.at ?? hero0.at, FL.hero?.yaw ?? hero0.yaw); flightHero = true; }
 function flightFrame(n, w, h, dt = 0) {   // place the camera for frame n (+ dt s for a blur sub-frame)
   flightSetup(); const c = flightCam(n / FL.fps + dt); camera.fov = c.fov; camera.aspect = w / h; camera.up.set(0, 1, 0); camera.position.set(...c.position); camera.lookAt(V(c.target)); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
-  bust.visible = false; const g = FL.segs.find(x => x.id === c.seg); lightOn(rim, g?.rim, '#dfeaff'); lightOn(key, g?.key, '#fff1dc');
+  bust.visible = false; const g = FL.segs.find(x => x.id === c.seg); lightOn(rim, g?.rim, '#dfeaff'); lightOn(key, g?.key, '#fff1dc'); lightOn(fill, g?.fill, '#dfe6f2');
   L.fit(V(c.fitOf.at), c.fitOf.r); return c; }
 const accum = {buf: null, gl: null};
 function flightRender(n, w = 270, h = 480) {   // one 60 fps frame, motion-blurred (sub-frame average) when the screen speed > FLIGHT.blur.speed
