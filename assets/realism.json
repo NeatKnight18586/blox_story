@@ -201,7 +201,13 @@
     },
     "city_tree_pine": {"pick": "lightest", "candidates": ["pine_sapling_small"], "search": ""},
     "city_tree_fir": {"pick": "lightest", "candidates": ["fir_sapling"], "search": ""},
-    "city_bush_round": {"pick": "lightest", "candidates": ["shrub_01", "shrub_02", "shrub_03", "shrub_04"], "search": ""}
+    "city_bush_round": {"pick": "lightest", "candidates": ["shrub_01", "shrub_02", "shrub_03", "shrub_04"], "search": ""},
+    "golden_lamp": {"pick": "lightest", "candidates": ["street_lamp_01", "street_lamp_02", "vintage_street_lamp"], "search": "street lamp|streetlight|street_lamp|lamp post|lamppost", "exclude": ["desk", "table", "ceiling", "wall", "floor"]},
+    "golden_bench": {"pick": "lightest", "candidates": ["park_bench_01", "wooden_bench_01", "outdoor_bench"], "search": "bench", "exclude": ["work", "lab", "piano"]},
+    "golden_barrel": {"pick": "lightest", "candidates": ["Barrel_01", "wine_barrel_01", "barrel_01"], "search": "barrel", "exclude": ["gun", "rifle", "cannon"]},
+    "golden_crate": {"pick": "lightest", "candidates": ["wooden_crate_01", "wooden_crate_02"], "search": "crate"},
+    "golden_plant": {"pick": "lightest", "candidates": ["shrub_01", "shrub_02", "potted_plant_01", "potted_plant_02"], "search": "shrub|potted"},
+    "golden_flag": {"pick": "lightest", "candidates": [], "search": "flag", "exclude": ["flagstone", "flagpole_base"]}
   },
   "modelFormat": "gltf",
   "maxModelBytes": 25000000,

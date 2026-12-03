@@ -133,6 +133,7 @@ export function buildGeometry(P, tier = 'hero') {
     } }
   return {pos: Float32Array.from(pos), seg: Float32Array.from(seg), glow: Float32Array.from(glow), col: Float32Array.from(col), tris: pos.length / 9, segNames: sk.order, sk}; }
 export const beastTris = (P, tier) => buildGeometry(P, tier).tris;
+export const partTrisOf = p => partTris(p);   // S1 look5 (read-only): one part's triangles in its segment frame (the spectacle bust sculpts from them)
 // unique vertices per segment (plant / bounds)
 export function supportPoints(geo) { const seen = new Set(), out = [];
   for (let i = 0; i < geo.pos.length / 3; i++) { const k = `${geo.seg[i]}|${geo.pos[3 * i].toFixed(3)}|${geo.pos[3 * i + 1].toFixed(3)}|${geo.pos[3 * i + 2].toFixed(3)}`; if (seen.has(k)) continue; seen.add(k); out.push([geo.seg[i], geo.pos[3 * i], geo.pos[3 * i + 1], geo.pos[3 * i + 2]]); }

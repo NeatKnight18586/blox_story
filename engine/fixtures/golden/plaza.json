@@ -1,0 +1,1916 @@
+{
+ "name": "downtown-plaza-golden",
+ "note": "S1 LOOK golden set (docs/STUDY_VOLZE.md \u00a79): Downtown plaza + Governor's Hall as a parts/location.js location. Every surface the golden cameras see carries a CC0 PBR set (cobblestone, red brick, plaster, roof tiles, wood planks, grass, sandstone); props are CC0 glTF (`props`, coded `fallback` module only when no model was downloaded). Late-morning HDRI grounded sky, sun from the HDRI, AO x sun bake.",
+ "groundY": 0,
+ "backdrop": {
+  "type": "groundedSkybox",
+  "hdri": "city_late_morning",
+  "height": 6,
+  "radius": 420,
+  "rotation": 205,
+  "intensity": 0.9
+ },
+ "env": {
+  "intensity": 0.9
+ },
+ "exposure": 1.0,
+ "fog": {
+  "color": "auto",
+  "k": 0.85,
+  "near": 90,
+  "far": 520
+ },
+ "sun": {
+  "intensity": 3.2,
+  "color": "#fff0dc",
+  "minEl": 38,
+  "shadow": {
+   "size": 4096
+  },
+  "shadowOpacity": 0.5
+ },
+ "bake": {
+  "cell": 0.6,
+  "aoDist": 5,
+  "aoMin": 0.38,
+  "shadow": 0.42,
+  "seg": 2.0
+ },
+ "materials": {
+  "cobble": {
+   "set": "cobblestone",
+   "tile": 4,
+   "fallback": "cobble",
+   "procColor": "#9c958a",
+   "color": "#d8d2c8"
+  },
+  "grass": {
+   "set": "city_grass",
+   "tile": 5,
+   "fallback": "grass",
+   "procColor": "#6f7a4a",
+   "color": "#c8ccb0"
+  },
+  "stone": {
+   "set": "city_stone",
+   "tile": 5,
+   "fallback": "plaster",
+   "procColor": "#c9c0ae",
+   "color": "#e8e0d2"
+  },
+  "brick": {
+   "set": "city_brick",
+   "tile": 6,
+   "fallback": "brick",
+   "procColor": "#a65a44",
+   "color": "#e8d8d0"
+  },
+  "brick2": {
+   "set": "brick",
+   "tile": 6,
+   "fallback": "brick",
+   "procColor": "#8d5a48",
+   "color": "#c8b8b0"
+  },
+  "plaster": {
+   "set": "plaster",
+   "tile": 7,
+   "fallback": "plaster",
+   "procColor": "#e6dcc8",
+   "color": "#efe6d6"
+  },
+  "plaster2": {
+   "set": "city_plaster",
+   "tile": 7,
+   "fallback": "plaster",
+   "procColor": "#d9c7a6",
+   "color": "#e3d2b2"
+  },
+  "trim": {
+   "set": "city_plaster",
+   "tile": 5,
+   "fallback": "plaster",
+   "procColor": "#efe8da",
+   "color": "#f4efe6"
+  },
+  "roof": {
+   "set": "city_terracotta",
+   "tile": 5,
+   "fallback": "slate",
+   "procColor": "#9a5a40",
+   "color": "#d8c4b8"
+  },
+  "planks": {
+   "set": "planks",
+   "tile": 3,
+   "fallback": "woodPlanks",
+   "procColor": "#8a6a4a",
+   "color": "#c8b8a4"
+  },
+  "door": {
+   "set": "planks",
+   "tile": 3,
+   "fallback": "woodPlanks",
+   "procColor": "#6a4a32",
+   "color": "#8a6a50"
+  },
+  "glass": {
+   "color": "#26323c",
+   "roughness": 0.06,
+   "metalness": 0.0
+  },
+  "dark": {
+   "color": "#1a1716",
+   "roughness": 0.9
+  },
+  "water": {
+   "color": "#3e5866",
+   "roughness": 0.04,
+   "metalness": 0.0
+  },
+  "metal": {
+   "color": "#2a2c2f",
+   "roughness": 0.4,
+   "metalness": 0.7
+  },
+  "lampGlass": {
+   "color": "#fff2d6",
+   "roughness": 0.3
+  },
+  "gold": {
+   "color": "#d9a640",
+   "roughness": 0.28,
+   "metalness": 1.0
+  },
+  "band": {
+   "color": "#7a1e1e",
+   "roughness": 0.5
+  },
+  "awning": {
+   "color": "#6f5a48",
+   "roughness": 0.85
+  },
+  "flag": {
+   "color": "#b43c2e",
+   "roughness": 0.8
+  }
+ },
+ "modules": {
+  "ground": {
+   "parts": [
+    {
+     "plane": [
+      110,
+      1,
+      150
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "mat": "cobble"
+    }
+   ]
+  },
+  "verge": {
+   "parts": [
+    {
+     "plane": [
+      420,
+      1,
+      420
+     ],
+     "at": [
+      0,
+      -0.02,
+      0
+     ],
+     "mat": "grass",
+     "bake": false
+    }
+   ]
+  },
+  "hall": {
+   "parts": [
+    {
+     "box": [
+      42,
+      2.4,
+      17
+     ],
+     "at": [
+      0,
+      1.2,
+      0
+     ],
+     "mat": "stone"
+    },
+    {
+     "box": [
+      40,
+      13,
+      16
+     ],
+     "at": [
+      0,
+      8.9,
+      0
+     ],
+     "mat": "brick"
+    },
+    {
+     "box": [
+      41.6,
+      1.1,
+      17.2
+     ],
+     "at": [
+      0,
+      15.9,
+      0
+     ],
+     "mat": "trim"
+    },
+    {
+     "prism": [
+      17.4,
+      7,
+      42.4
+     ],
+     "at": [
+      0,
+      16.45,
+      0
+     ],
+     "rotY": 90,
+     "mat": "roof"
+    },
+    {
+     "box": [
+      2.6,
+      4.4,
+      0.5
+     ],
+     "at": [
+      -16.5,
+      7.6,
+      8.05
+     ],
+     "mat": "glass",
+     "grid": {
+      "n": [
+       4,
+       2
+      ],
+      "u": [
+       4.2,
+       0,
+       0
+      ],
+      "v": [
+       0,
+       5.4,
+       0
+      ]
+     }
+    },
+    {
+     "box": [
+      2.6,
+      4.4,
+      0.5
+     ],
+     "at": [
+      4,
+      7.6,
+      8.05
+     ],
+     "mat": "glass",
+     "grid": {
+      "n": [
+       4,
+       2
+      ],
+      "u": [
+       4.2,
+       0,
+       0
+      ],
+      "v": [
+       0,
+       5.4,
+       0
+      ]
+     }
+    },
+    {
+     "box": [
+      3.2,
+      5.0,
+      0.3
+     ],
+     "at": [
+      -16.5,
+      7.6,
+      8.0
+     ],
+     "mat": "trim",
+     "grid": {
+      "n": [
+       4,
+       2
+      ],
+      "u": [
+       4.2,
+       0,
+       0
+      ],
+      "v": [
+       0,
+       5.4,
+       0
+      ]
+     }
+    },
+    {
+     "box": [
+      3.2,
+      5.0,
+      0.3
+     ],
+     "at": [
+      4,
+      7.6,
+      8.0
+     ],
+     "mat": "trim",
+     "grid": {
+      "n": [
+       4,
+       2
+      ],
+      "u": [
+       4.2,
+       0,
+       0
+      ],
+      "v": [
+       0,
+       5.4,
+       0
+      ]
+     }
+    },
+    {
+     "box": [
+      26,
+      0.8,
+      9
+     ],
+     "at": [
+      0,
+      2.8,
+      12
+     ],
+     "mat": "stone"
+    },
+    {
+     "box": [
+      28,
+      0.6,
+      11
+     ],
+     "at": [
+      0,
+      2.1,
+      12.5
+     ],
+     "mat": "stone"
+    },
+    {
+     "box": [
+      30,
+      0.6,
+      13
+     ],
+     "at": [
+      0,
+      1.5,
+      13
+     ],
+     "mat": "stone"
+    },
+    {
+     "box": [
+      32,
+      0.6,
+      15
+     ],
+     "at": [
+      0,
+      0.3,
+      13.5
+     ],
+     "mat": "stone"
+    },
+    {
+     "cyl": [
+      0.75,
+      10.6
+     ],
+     "at": [
+      -10,
+      8.5,
+      15.2
+     ],
+     "mat": "trim",
+     "grid": {
+      "n": [
+       6,
+       1
+      ],
+      "u": [
+       4,
+       0,
+       0
+      ],
+      "v": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "box": [
+      25,
+      1.3,
+      7.6
+     ],
+     "at": [
+      0,
+      14.45,
+      12.4
+     ],
+     "mat": "trim"
+    },
+    {
+     "prism": [
+      25.6,
+      4.2,
+      7.8
+     ],
+     "at": [
+      0,
+      15.1,
+      12.4
+     ],
+     "mat": "plaster"
+    },
+    {
+     "box": [
+      4.4,
+      7.2,
+      0.5
+     ],
+     "at": [
+      0,
+      6.7,
+      8.1
+     ],
+     "mat": "door"
+    },
+    {
+     "box": [
+      8,
+      13,
+      8
+     ],
+     "at": [
+      0,
+      25.5,
+      -1
+     ],
+     "mat": "plaster"
+    },
+    {
+     "box": [
+      8.6,
+      0.8,
+      8.6
+     ],
+     "at": [
+      0,
+      32.4,
+      -1
+     ],
+     "mat": "trim"
+    },
+    {
+     "box": [
+      2.2,
+      4.2,
+      8.2
+     ],
+     "at": [
+      -2.2,
+      27.5,
+      -1
+     ],
+     "mat": "dark",
+     "grid": {
+      "n": [
+       2,
+       1
+      ],
+      "u": [
+       4.4,
+       0,
+       0
+      ],
+      "v": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "box": [
+      8.2,
+      4.2,
+      2.2
+     ],
+     "at": [
+      0,
+      27.5,
+      -3.2
+     ],
+     "mat": "dark",
+     "grid": {
+      "n": [
+       1,
+       2
+      ],
+      "u": [
+       0,
+       0,
+       0
+      ],
+      "v": [
+       0,
+       0,
+       4.4
+      ]
+     }
+    },
+    {
+     "cyl": [
+      4.6,
+      0.5
+     ],
+     "at": [
+      0,
+      33.1,
+      -1
+     ],
+     "mat": "gold",
+     "bake": false
+    },
+    {
+     "cyl": [
+      3.0,
+      5.0
+     ],
+     "at": [
+      0,
+      35.6,
+      -1
+     ],
+     "mat": "gold",
+     "bake": false
+    },
+    {
+     "cyl": [
+      3.06,
+      0.8
+     ],
+     "at": [
+      0,
+      33.9,
+      -1
+     ],
+     "mat": "band",
+     "bake": false
+    }
+   ]
+  },
+  "houseB": {
+   "parts": [
+    {
+     "box": [
+      12,
+      2.2,
+      11.6
+     ],
+     "at": [
+      0,
+      1.1,
+      0
+     ],
+     "mat": "stone"
+    },
+    {
+     "box": [
+      12,
+      13,
+      11.6
+     ],
+     "at": [
+      0,
+      7.6,
+      0
+     ],
+     "mat": "brick"
+    },
+    {
+     "box": [
+      12.6,
+      0.7,
+      12.0
+     ],
+     "at": [
+      0,
+      14.45,
+      0
+     ],
+     "mat": "trim"
+    },
+    {
+     "prism": [
+      13.4,
+      5,
+      11.8
+     ],
+     "at": [
+      0,
+      14.8,
+      0
+     ],
+     "mat": "roof"
+    },
+    {
+     "box": [
+      0.5,
+      3.2,
+      2.2
+     ],
+     "at": [
+      6.05,
+      5.2,
+      -3.4
+     ],
+     "mat": "glass",
+     "grid": {
+      "n": [
+       3,
+       3
+      ],
+      "u": [
+       0,
+       0,
+       3.4
+      ],
+      "v": [
+       0,
+       4.6,
+       0
+      ]
+     }
+    },
+    {
+     "box": [
+      0.3,
+      3.8,
+      2.8
+     ],
+     "at": [
+      6.0,
+      5.2,
+      -3.4
+     ],
+     "mat": "trim",
+     "grid": {
+      "n": [
+       3,
+       3
+      ],
+      "u": [
+       0,
+       0,
+       3.4
+      ],
+      "v": [
+       0,
+       4.6,
+       0
+      ]
+     }
+    },
+    {
+     "box": [
+      0.5,
+      4.2,
+      2.4
+     ],
+     "at": [
+      6.05,
+      2.3,
+      3.9
+     ],
+     "mat": "door"
+    },
+    {
+     "box": [
+      2.4,
+      0.3,
+      11.6
+     ],
+     "at": [
+      7.0,
+      3.3,
+      0
+     ],
+     "mat": "awning"
+    }
+   ]
+  },
+  "houseP": {
+   "parts": [
+    {
+     "box": [
+      12,
+      2.2,
+      11.6
+     ],
+     "at": [
+      0,
+      1.1,
+      0
+     ],
+     "mat": "stone"
+    },
+    {
+     "box": [
+      12,
+      10,
+      11.6
+     ],
+     "at": [
+      0,
+      6.1,
+      0
+     ],
+     "mat": "plaster"
+    },
+    {
+     "box": [
+      12.6,
+      0.7,
+      12.0
+     ],
+     "at": [
+      0,
+      11.45,
+      0
+     ],
+     "mat": "trim"
+    },
+    {
+     "prism": [
+      13.4,
+      4.5,
+      11.8
+     ],
+     "at": [
+      0,
+      11.8,
+      0
+     ],
+     "mat": "roof"
+    },
+    {
+     "box": [
+      0.5,
+      3.2,
+      2.2
+     ],
+     "at": [
+      6.05,
+      5.2,
+      -3.4
+     ],
+     "mat": "glass",
+     "grid": {
+      "n": [
+       3,
+       2
+      ],
+      "u": [
+       0,
+       0,
+       3.4
+      ],
+      "v": [
+       0,
+       4.6,
+       0
+      ]
+     }
+    },
+    {
+     "box": [
+      0.3,
+      3.8,
+      2.8
+     ],
+     "at": [
+      6.0,
+      5.2,
+      -3.4
+     ],
+     "mat": "trim",
+     "grid": {
+      "n": [
+       3,
+       2
+      ],
+      "u": [
+       0,
+       0,
+       3.4
+      ],
+      "v": [
+       0,
+       4.6,
+       0
+      ]
+     }
+    },
+    {
+     "box": [
+      0.5,
+      4.2,
+      2.4
+     ],
+     "at": [
+      6.05,
+      2.3,
+      3.9
+     ],
+     "mat": "door"
+    },
+    {
+     "box": [
+      2.4,
+      0.3,
+      11.6
+     ],
+     "at": [
+      7.0,
+      3.3,
+      0
+     ],
+     "mat": "awning"
+    }
+   ]
+  },
+  "houseB2": {
+   "parts": [
+    {
+     "box": [
+      12,
+      2.2,
+      11.6
+     ],
+     "at": [
+      0,
+      1.1,
+      0
+     ],
+     "mat": "stone"
+    },
+    {
+     "box": [
+      12,
+      11,
+      11.6
+     ],
+     "at": [
+      0,
+      6.6,
+      0
+     ],
+     "mat": "brick2"
+    },
+    {
+     "box": [
+      12.6,
+      0.7,
+      12.0
+     ],
+     "at": [
+      0,
+      12.45,
+      0
+     ],
+     "mat": "trim"
+    },
+    {
+     "prism": [
+      13.4,
+      4.5,
+      11.8
+     ],
+     "at": [
+      0,
+      12.8,
+      0
+     ],
+     "mat": "roof"
+    },
+    {
+     "box": [
+      0.5,
+      3.2,
+      2.2
+     ],
+     "at": [
+      6.05,
+      5.2,
+      -3.4
+     ],
+     "mat": "glass",
+     "grid": {
+      "n": [
+       3,
+       2
+      ],
+      "u": [
+       0,
+       0,
+       3.4
+      ],
+      "v": [
+       0,
+       4.6,
+       0
+      ]
+     }
+    },
+    {
+     "box": [
+      0.3,
+      3.8,
+      2.8
+     ],
+     "at": [
+      6.0,
+      5.2,
+      -3.4
+     ],
+     "mat": "trim",
+     "grid": {
+      "n": [
+       3,
+       2
+      ],
+      "u": [
+       0,
+       0,
+       3.4
+      ],
+      "v": [
+       0,
+       4.6,
+       0
+      ]
+     }
+    },
+    {
+     "box": [
+      0.5,
+      4.2,
+      2.4
+     ],
+     "at": [
+      6.05,
+      2.3,
+      3.9
+     ],
+     "mat": "door"
+    },
+    {
+     "box": [
+      2.4,
+      0.3,
+      11.6
+     ],
+     "at": [
+      7.0,
+      3.3,
+      0
+     ],
+     "mat": "awning"
+    }
+   ]
+  },
+  "houseP2": {
+   "parts": [
+    {
+     "box": [
+      12,
+      2.2,
+      11.6
+     ],
+     "at": [
+      0,
+      1.1,
+      0
+     ],
+     "mat": "stone"
+    },
+    {
+     "box": [
+      12,
+      14,
+      11.6
+     ],
+     "at": [
+      0,
+      8.1,
+      0
+     ],
+     "mat": "plaster2"
+    },
+    {
+     "box": [
+      12.6,
+      0.7,
+      12.0
+     ],
+     "at": [
+      0,
+      15.45,
+      0
+     ],
+     "mat": "trim"
+    },
+    {
+     "prism": [
+      13.4,
+      5.5,
+      11.8
+     ],
+     "at": [
+      0,
+      15.8,
+      0
+     ],
+     "mat": "roof"
+    },
+    {
+     "box": [
+      0.5,
+      3.2,
+      2.2
+     ],
+     "at": [
+      6.05,
+      5.2,
+      -3.4
+     ],
+     "mat": "glass",
+     "grid": {
+      "n": [
+       3,
+       3
+      ],
+      "u": [
+       0,
+       0,
+       3.4
+      ],
+      "v": [
+       0,
+       4.6,
+       0
+      ]
+     }
+    },
+    {
+     "box": [
+      0.3,
+      3.8,
+      2.8
+     ],
+     "at": [
+      6.0,
+      5.2,
+      -3.4
+     ],
+     "mat": "trim",
+     "grid": {
+      "n": [
+       3,
+       3
+      ],
+      "u": [
+       0,
+       0,
+       3.4
+      ],
+      "v": [
+       0,
+       4.6,
+       0
+      ]
+     }
+    },
+    {
+     "box": [
+      0.5,
+      4.2,
+      2.4
+     ],
+     "at": [
+      6.05,
+      2.3,
+      3.9
+     ],
+     "mat": "door"
+    },
+    {
+     "box": [
+      2.4,
+      0.3,
+      11.6
+     ],
+     "at": [
+      7.0,
+      3.3,
+      0
+     ],
+     "mat": "awning"
+    }
+   ]
+  },
+  "fountain": {
+   "parts": [
+    {
+     "cyl": [
+      6.5,
+      1.0
+     ],
+     "at": [
+      0,
+      0.5,
+      0
+     ],
+     "mat": "stone"
+    },
+    {
+     "cyl": [
+      5.8,
+      0.2
+     ],
+     "at": [
+      0,
+      0.95,
+      0
+     ],
+     "mat": "water",
+     "bake": false
+    },
+    {
+     "cyl": [
+      1.0,
+      4.2
+     ],
+     "at": [
+      0,
+      2.1,
+      0
+     ],
+     "mat": "stone"
+    },
+    {
+     "cyl": [
+      2.6,
+      0.5
+     ],
+     "at": [
+      0,
+      4.0,
+      0
+     ],
+     "mat": "stone"
+    }
+   ]
+  },
+  "planter": {
+   "parts": [
+    {
+     "box": [
+      4,
+      1.2,
+      4
+     ],
+     "at": [
+      0,
+      0.6,
+      0
+     ],
+     "mat": "planks"
+    },
+    {
+     "plane": [
+      3.6,
+      1,
+      3.6
+     ],
+     "at": [
+      0,
+      1.22,
+      0
+     ],
+     "mat": "grass"
+    }
+   ]
+  },
+  "lampC": {
+   "parts": [
+    {
+     "cyl": [
+      0.18,
+      7
+     ],
+     "at": [
+      0,
+      3.5,
+      0
+     ],
+     "mat": "metal"
+    },
+    {
+     "box": [
+      0.9,
+      1.2,
+      0.9
+     ],
+     "at": [
+      0,
+      7.4,
+      0
+     ],
+     "mat": "lampGlass"
+    }
+   ]
+  },
+  "benchC": {
+   "parts": [
+    {
+     "box": [
+      4,
+      0.25,
+      1.2
+     ],
+     "at": [
+      0,
+      1.3,
+      0
+     ],
+     "mat": "planks"
+    },
+    {
+     "box": [
+      4,
+      1,
+      0.2
+     ],
+     "at": [
+      0,
+      2.0,
+      -0.55
+     ],
+     "mat": "planks"
+    },
+    {
+     "box": [
+      0.25,
+      1.3,
+      1.1
+     ],
+     "at": [
+      -1.7,
+      0.65,
+      0
+     ],
+     "mat": "metal"
+    },
+    {
+     "box": [
+      0.25,
+      1.3,
+      1.1
+     ],
+     "at": [
+      1.7,
+      0.65,
+      0
+     ],
+     "mat": "metal"
+    }
+   ]
+  },
+  "barrelC": {
+   "parts": [
+    {
+     "cyl": [
+      0.8,
+      2.2
+     ],
+     "at": [
+      0,
+      1.1,
+      0
+     ],
+     "mat": "planks"
+    }
+   ]
+  },
+  "crateC": {
+   "parts": [
+    {
+     "box": [
+      1.8,
+      1.8,
+      1.8
+     ],
+     "at": [
+      0,
+      0.9,
+      0
+     ],
+     "mat": "planks"
+    }
+   ]
+  },
+  "bushC": {
+   "parts": [
+    {
+     "cyl": [
+      1.4,
+      1.6
+     ],
+     "at": [
+      0,
+      0.8,
+      0
+     ],
+     "mat": "grass"
+    }
+   ]
+  },
+  "flagC": {
+   "parts": [
+    {
+     "cyl": [
+      0.12,
+      12
+     ],
+     "at": [
+      0,
+      6,
+      0
+     ],
+     "mat": "metal"
+    },
+    {
+     "box": [
+      3.6,
+      2.2,
+      0.06
+     ],
+     "at": [
+      1.9,
+      10.6,
+      0
+     ],
+     "mat": "flag"
+    }
+   ]
+  }
+ },
+ "layout": [
+  {
+   "module": "verge",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "module": "ground",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "module": "hall",
+   "at": [
+    0,
+    0,
+    -50
+   ]
+  },
+  {
+   "module": "houseB",
+   "at": [
+    -31,
+    0,
+    -30
+   ]
+  },
+  {
+   "module": "houseB2",
+   "at": [
+    31,
+    0,
+    -30
+   ],
+   "rotY": 180
+  },
+  {
+   "module": "houseP",
+   "at": [
+    -31,
+    0,
+    -18
+   ]
+  },
+  {
+   "module": "houseP2",
+   "at": [
+    31,
+    0,
+    -18
+   ],
+   "rotY": 180
+  },
+  {
+   "module": "houseB2",
+   "at": [
+    -31,
+    0,
+    -6
+   ]
+  },
+  {
+   "module": "houseB",
+   "at": [
+    31,
+    0,
+    -6
+   ],
+   "rotY": 180
+  },
+  {
+   "module": "houseP2",
+   "at": [
+    -31,
+    0,
+    6
+   ]
+  },
+  {
+   "module": "houseP",
+   "at": [
+    31,
+    0,
+    6
+   ],
+   "rotY": 180
+  },
+  {
+   "module": "houseB",
+   "at": [
+    -31,
+    0,
+    18
+   ]
+  },
+  {
+   "module": "houseB2",
+   "at": [
+    31,
+    0,
+    18
+   ],
+   "rotY": 180
+  },
+  {
+   "module": "houseP",
+   "at": [
+    -31,
+    0,
+    30
+   ]
+  },
+  {
+   "module": "houseP2",
+   "at": [
+    31,
+    0,
+    30
+   ],
+   "rotY": 180
+  },
+  {
+   "module": "houseB2",
+   "at": [
+    -31,
+    0,
+    42
+   ]
+  },
+  {
+   "module": "houseB",
+   "at": [
+    31,
+    0,
+    42
+   ],
+   "rotY": 180
+  },
+  {
+   "module": "houseP",
+   "at": [
+    -30,
+    0,
+    78
+   ],
+   "rotY": 90
+  },
+  {
+   "module": "houseB2",
+   "at": [
+    -18,
+    0,
+    78
+   ],
+   "rotY": 90
+  },
+  {
+   "module": "houseP2",
+   "at": [
+    -6,
+    0,
+    78
+   ],
+   "rotY": 90
+  },
+  {
+   "module": "houseB",
+   "at": [
+    6,
+    0,
+    78
+   ],
+   "rotY": 90
+  },
+  {
+   "module": "houseP",
+   "at": [
+    18,
+    0,
+    78
+   ],
+   "rotY": 90
+  },
+  {
+   "module": "houseB2",
+   "at": [
+    30,
+    0,
+    78
+   ],
+   "rotY": 90
+  },
+  {
+   "module": "fountain",
+   "at": [
+    0,
+    0,
+    -6
+   ]
+  },
+  {
+   "module": "planter",
+   "at": [
+    -20,
+    0,
+    -30
+   ]
+  },
+  {
+   "module": "planter",
+   "at": [
+    20,
+    0,
+    -30
+   ]
+  },
+  {
+   "module": "planter",
+   "at": [
+    -21,
+    0,
+    8
+   ]
+  },
+  {
+   "module": "planter",
+   "at": [
+    21,
+    0,
+    8
+   ]
+  },
+  {
+   "module": "planter",
+   "at": [
+    -21,
+    0,
+    30
+   ]
+  },
+  {
+   "module": "planter",
+   "at": [
+    21,
+    0,
+    30
+   ]
+  },
+  {
+   "module": "planter",
+   "at": [
+    -12,
+    0,
+    44
+   ]
+  },
+  {
+   "module": "planter",
+   "at": [
+    12,
+    0,
+    44
+   ]
+  }
+ ],
+ "props": [
+  {
+   "model": "golden_lamp",
+   "at": [
+    -21,
+    0,
+    -34
+   ],
+   "height": 7.5,
+   "fallback": "lampC",
+   "row": {
+    "n": 7,
+    "step": [
+     0,
+     0,
+     13
+    ]
+   }
+  },
+  {
+   "model": "golden_lamp",
+   "at": [
+    21,
+    0,
+    -34
+   ],
+   "height": 7.5,
+   "fallback": "lampC",
+   "row": {
+    "n": 7,
+    "step": [
+     0,
+     0,
+     13
+    ]
+   }
+  },
+  {
+   "model": "golden_bench",
+   "at": [
+    -23.2,
+    0,
+    -20
+   ],
+   "height": 2.6,
+   "rotY": 90,
+   "fallback": "benchC",
+   "row": {
+    "n": 4,
+    "step": [
+     0,
+     0,
+     14
+    ]
+   }
+  },
+  {
+   "model": "golden_bench",
+   "at": [
+    23.2,
+    0,
+    -20
+   ],
+   "height": 2.6,
+   "rotY": -90,
+   "fallback": "benchC",
+   "row": {
+    "n": 4,
+    "step": [
+     0,
+     0,
+     14
+    ]
+   }
+  },
+  {
+   "model": "golden_barrel",
+   "at": [
+    -23.6,
+    0,
+    33
+   ],
+   "height": 2.4,
+   "fallback": "barrelC",
+   "row": {
+    "n": 3,
+    "step": [
+     0,
+     0,
+     1.8
+    ]
+   }
+  },
+  {
+   "model": "golden_crate",
+   "at": [
+    23.6,
+    0,
+    33
+   ],
+   "height": 1.8,
+   "fallback": "crateC",
+   "row": {
+    "n": 3,
+    "step": [
+     0,
+     0,
+     2.1
+    ],
+    "rotStep": 17
+   }
+  },
+  {
+   "model": "golden_crate",
+   "at": [
+    -23.6,
+    0,
+    -8
+   ],
+   "height": 1.8,
+   "fallback": "crateC",
+   "row": {
+    "n": 2,
+    "step": [
+     0,
+     0,
+     2.1
+    ],
+    "rotStep": 23
+   }
+  },
+  {
+   "model": "golden_plant",
+   "at": [
+    -20,
+    1.2,
+    -30
+   ],
+   "height": 2.6,
+   "fallback": "bushC"
+  },
+  {
+   "model": "golden_plant",
+   "at": [
+    20,
+    1.2,
+    -30
+   ],
+   "height": 2.6,
+   "fallback": "bushC"
+  },
+  {
+   "model": "golden_plant",
+   "at": [
+    -21,
+    1.2,
+    8
+   ],
+   "height": 2.6,
+   "fallback": "bushC"
+  },
+  {
+   "model": "golden_plant",
+   "at": [
+    21,
+    1.2,
+    8
+   ],
+   "height": 2.6,
+   "fallback": "bushC"
+  },
+  {
+   "model": "golden_plant",
+   "at": [
+    -21,
+    1.2,
+    30
+   ],
+   "height": 2.6,
+   "fallback": "bushC"
+  },
+  {
+   "model": "golden_plant",
+   "at": [
+    21,
+    1.2,
+    30
+   ],
+   "height": 2.6,
+   "fallback": "bushC"
+  },
+  {
+   "model": "golden_plant",
+   "at": [
+    -12,
+    1.2,
+    44
+   ],
+   "height": 2.6,
+   "fallback": "bushC"
+  },
+  {
+   "model": "golden_plant",
+   "at": [
+    12,
+    1.2,
+    44
+   ],
+   "height": 2.6,
+   "fallback": "bushC"
+  },
+  {
+   "model": "golden_flag",
+   "at": [
+    -14,
+    0,
+    -36
+   ],
+   "fallback": "flagC",
+   "row": {
+    "n": 3,
+    "step": [
+     14,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

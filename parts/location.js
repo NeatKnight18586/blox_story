@@ -22,8 +22,8 @@ export function expandLayout(loc) {
       const [nu, nv] = p.grid?.n ?? [1, 1], U = p.grid?.u ?? [0, 0, 0], V = p.grid?.v ?? [0, 0, 0];
       for (let gv = 0; gv < nv; gv++) for (let gu = 0; gu < nu; gu++) {
         const local = [0, 1, 2].map(k => (p.at[k] + gu * U[k] + gv * V[k]) * sc[k]);
-        const kind = p.box ? 'box' : p.cyl ? 'cyl' : p.plane ? 'plane' : null; if (!kind) throw Error(`module ${item.module} part ${j}: no shape`);
-        const size = p.box ? [p.box[0] * sc[0], p.box[1] * sc[1], p.box[2] * sc[2]] : p.cyl ? [p.cyl[0] * sc[0], p.cyl[1] * sc[1]] : [p.plane[0] * sc[0], p.plane[1] * sc[2]];
+        const kind = p.box ? 'box' : p.cyl ? 'cyl' : p.plane ? 'plane' : p.prism ? 'prism' : null; if (!kind) throw Error(`module ${item.module} part ${j}: no shape`);   // S1 (opt-in): `prism` [w, h, d] = gable roof, ridge along local z
+        const size = p.box ? [p.box[0] * sc[0], p.box[1] * sc[1], p.box[2] * sc[2]] : p.prism ? [p.prism[0] * sc[0], p.prism[1] * sc[1], p.prism[2] * sc[2]] : p.cyl ? [p.cyl[0] * sc[0], p.cyl[1] * sc[1]] : [p.plane[0] * sc[0], p.plane[1] * sc[2]];
         out.push({kind, size, at: add(item.at, rotY(local, a)), rotY: a + (p.rotY ?? 0) * deg, mat: mats[p.mat] ?? p.mat, name: `${item.module}_${i}_${j}`, live: !!p.live, bake: p.bake !== false});
       }
     }
@@ -136,6 +136,7 @@ export async function buildLocation(scene, renderer, loc, {base, manifest}) {
   for (const p of prims) {
     const {mat, tile} = mats[p.mat] ?? (() => { throw Error('unknown material ' + p.mat); })();
     let g = p.kind === 'box' ? new T.BoxGeometry(p.size[0], p.size[1], p.size[2], Math.max(1, Math.ceil(p.size[0] / seg)), Math.max(1, Math.ceil(p.size[1] / seg)), Math.max(1, Math.ceil(p.size[2] / seg)))
+      : p.kind === 'prism' ? prismGeometry(T, p.size)
       : p.kind === 'cyl' ? new T.CylinderGeometry(p.size[0], p.size[0], p.size[1], 16, Math.max(1, Math.ceil(p.size[1] / seg)))
       : new T.PlaneGeometry(p.size[0], p.size[1], Math.max(1, Math.ceil(p.size[0] / seg)), Math.max(1, Math.ceil(p.size[1] / seg))).rotateX(-Math.PI / 2);
     g.rotateY(p.rotY); g.translate(...p.at);
@@ -174,10 +175,53 @@ export async function buildLocation(scene, renderer, loc, {base, manifest}) {
   if (cheap) { const swap = new Map(); for (const m of statics) { const o = m.material; if (o.metalness > .3 || o.roughness < .2 || glows(o)) continue;
     if (!swap.has(o)) { const n = new T.MeshBasicMaterial({map: o.map, aoMap: o.aoMap, aoMapIntensity: o.aoMapIntensity, color: o.color, vertexColors: true});
       n.name = 'static:' + B.material; swap.set(o, n); } m.material = swap.get(o); } }
+  if (loc.props?.length) stats.props = await placeProps(T, root, loc, {base, manifest, mats, stats});   // S1 (opt-in): CC0 glTF props, coded module fallback
   stats.prims = prims.length; stats.ms = Math.round(performance.now() - t0); stats.horizon = horizon?.map(v => +v.toFixed(3));
   // actors' shadow catcher (statics never receive the real-time map)
   const catcher = new T.Mesh(new T.PlaneGeometry(1, 1), new T.ShadowMaterial({opacity: S.shadowOpacity ?? .45})); catcher.rotation.x = -Math.PI / 2; catcher.receiveShadow = true; catcher.name = 'shadowCatcher'; root.add(catcher);
   return {root, stats, sun, sunDir, mats,
     fit(centre, r = 8) { sun.position.copy(centre).addScaledVector(sunDir, 60); sun.target.position.copy(centre); const c = sun.shadow.camera; c.left = c.bottom = -r; c.right = c.top = r; c.near = 1; c.far = 140; c.updateProjectionMatrix();
       catcher.position.set(centre.x, (loc.groundY ?? 0) + .015, centre.z); catcher.scale.setScalar(r * 2); }};
+}
+
+// ---- S1 LOOK (opt-in) -----------------------------------------------------------------------------------------------------------
+// Gable roof prism [w, h, d] centred at its base: ridge along z at height h. Indexed (the bake walks the index), 2 slopes + 2 gables + base.
+function prismGeometry(T, [w, h, d]) {
+  const x = w / 2, z = d / 2, P = [], N = [], I = [];
+  const quad = (a, b, c, e, n) => { const o = P.length / 3; P.push(...a, ...b, ...c, ...e); for (let k = 0; k < 4; k++) N.push(...n); I.push(o, o + 1, o + 2, o, o + 2, o + 3); };
+  const tri = (a, b, c, n) => { const o = P.length / 3; P.push(...a, ...b, ...c); for (let k = 0; k < 3; k++) N.push(...n); I.push(o, o + 1, o + 2); };
+  const s = Math.hypot(x, h), nl = [-h / s, x / s, 0], nr = [h / s, x / s, 0];
+  quad([-x, 0, z], [-x, 0, -z], [0, h, -z], [0, h, z], nl); quad([x, 0, -z], [x, 0, z], [0, h, z], [0, h, -z], nr);
+  tri([-x, 0, z], [0, h, z], [x, 0, z], [0, 0, 1]); tri([x, 0, -z], [0, h, -z], [-x, 0, -z], [0, 0, -1]);
+  quad([-x, 0, -z], [-x, 0, z], [x, 0, z], [x, 0, -z], [0, -1, 0]);
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3));
+  g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(P.length / 3 * 2), 2)); g.setIndex(I); return g;
+}
+// Pure: the prop instances of a location `props` list → [{slot, at, rotY (rad), height, fallback}] (a `row` repeats along a step vector).
+export function propInstances(loc) {
+  const out = [];
+  for (const p of loc.props ?? []) { const n = p.row?.n ?? 1, st = p.row?.step ?? [0, 0, 0];
+    for (let i = 0; i < n; i++) out.push({slot: p.model, at: [0, 1, 2].map(k => p.at[k] + st[k] * i), rotY: ((p.rotY ?? 0) + (p.row?.rotStep ?? 0) * i) * deg, height: p.height ?? null, scale: p.scale ?? 1, fallback: p.fallback ?? null}); }
+  return out;
+}
+// Browser: CC0 glTF props from the asset cache (manifest.models[slot]); a slot that was not downloaded uses its `fallback` module (coded
+// geometry, materials from the palette) and is reported in stats.fallbacks. Height-normalised when `height` is given; props cast real-time shadows.
+async function placeProps(T, root, loc, {base, manifest, mats, stats}) {
+  const {GLTFLoader} = await import('three/addons/loaders/GLTFLoader.js'), loader = new GLTFLoader(), cache = {}, out = {models: 0, coded: 0};
+  const load = async slot => { const m = manifest?.models?.[slot]; if (!m) return null;
+    if (!(slot in cache)) cache[slot] = loader.loadAsync(new URL(`renders/cache/assets/${m.id}/${m.file}`, base).href).then(g => g.scene).catch(e => (stats.fallbacks.push(`prop ${slot}: ${e.message ?? e}`), null));
+    return cache[slot]; };
+  for (const p of propInstances(loc)) {
+    const src = await load(p.slot); let o;
+    if (src) { o = src.clone(true); const b = new T.Box3().setFromObject(o), sz = b.getSize(new T.Vector3()); const k = (p.height ? p.height / Math.max(1e-3, sz.y) : 1) * p.scale;
+      o.scale.setScalar(k); o.position.y = -b.min.y * k; const g = new T.Group(); g.add(o); o = g; out.models++;
+      o.traverse(c => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; for (const m of [].concat(c.material)) if (m.map) m.map.anisotropy = 8; } }); }
+    else if (p.fallback && loc.modules?.[p.fallback]) { o = new T.Group(); if (!stats.fallbacks.includes(`prop ${p.slot}: coded`)) stats.fallbacks.push(`prop ${p.slot}: coded`);
+      for (const q of expandLayout({modules: loc.modules, layout: [{module: p.fallback, at: [0, 0, 0]}]})) {
+        const geo = q.kind === 'box' ? new T.BoxGeometry(...q.size) : q.kind === 'cyl' ? new T.CylinderGeometry(q.size[0], q.size[0], q.size[1], 16) : q.kind === 'prism' ? prismGeometry(T, q.size) : new T.PlaneGeometry(q.size[0], q.size[1]).rotateX(-Math.PI / 2);
+        const mm = new T.Mesh(geo, (mats[q.mat] ?? mats[Object.keys(mats)[0]]).mat); mm.position.set(...q.at); mm.rotation.y = q.rotY; mm.castShadow = true; o.add(mm); } out.coded++; }
+    else continue;
+    o.position.set(...p.at); o.rotation.y = p.rotY; o.name = 'prop:' + p.slot; o.userData.live = true; root.add(o);
+  }
+  return out;
 }

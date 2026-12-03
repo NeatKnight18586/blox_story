@@ -114,6 +114,11 @@ const NEUTRAL = `vec3 neutralTM(vec3 color) { const float startCompression = 0.8
   float peak = max(color.r, max(color.g, color.b)); if (peak < startCompression) return color;
   const float d = 1. - startCompression; float newPeak = 1. - d * d / (peak + d - startCompression); color *= newPeak / peak;
   float g = 1. - 1. / (desaturation * (peak - newPeak) + 1.); return mix(color, vec3(newPeak), g); }
+const mat3 AGX_IN = mat3(vec3(.856627153315983, .137318972929847, .11189821299995), vec3(.0951212405381588, .761241990602591, .0767994186031903), vec3(.0482516061458583, .101439036467562, .811302368396859));
+const mat3 AGX_OUT = mat3(vec3(1.1271005818144368, -.1413297634984383, -.14132976349843826), vec3(-.11060664309660323, 1.157823702216272, -.11060664309660294), vec3(-.016493938717834573, -.016493938717834257, 1.2519364065950405));
+const mat3 S2R = mat3(vec3(.6274, .0691, .0164), vec3(.3293, .9195, .0880), vec3(.0433, .0113, .8956)); const mat3 R2S = mat3(vec3(1.6605, -.1246, -.0182), vec3(-.5876, 1.1329, -.1006), vec3(-.0728, -.0083, 1.1187));
+vec3 agxTM(vec3 c){ c = AGX_IN * (S2R * c); c = clamp((log2(max(c, 1e-10)) + 12.47393) / 16.499999, 0., 1.); vec3 x2 = c * c, x4 = x2 * x2;
+  c = 15.5 * x4 * x2 - 40.14 * x4 * c + 31.96 * x4 - 6.868 * x2 * c + .4298 * x2 + .1191 * c - .00232; c = AGX_OUT * c; return clamp(R2S * pow(max(vec3(0.), c), vec3(2.2)), 0., 1.); }
 vec3 toSRGB(vec3 c){ c = clamp(c, 0., 1.); return mix(c * 12.92, 1.055 * pow(c, vec3(1. / 2.4)) - .055, step(.0031308, c)); }`;
 export function createPost(renderer) {
   const quad = new T.Mesh(new T.PlaneGeometry(2, 2)); quad.frustumCulled = false; const qs = new T.Scene(); qs.add(quad); const qc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -144,8 +149,8 @@ export function createPost(renderer) {
         acc += texture2D(tCol, uv).rgb * w; wsum += w; }
       gl_FragColor = vec4(acc / wsum, d0); }`, dofU);
   const finU = {tCol: {value: null}, tDep: {value: null}, tDof: {value: null}, tB1: {value: null}, tB2: {value: null}, cNear: {value: .3}, cFar: {value: 900}, uF: {value: 8}, uK: {value: 0}, uMax: {value: V3.dof.maxCoC},
-    uNear: {value: V3.dof.near}, uBloom: {value: V3.bloom.strength}, uExp: {value: 1}, uHalf: {value: new T.Vector2()}, uW: {value: 1080}};
-  const fin = mk(`uniform sampler2D tCol; uniform sampler2D tDep; uniform sampler2D tDof; uniform sampler2D tB1; uniform sampler2D tB2; uniform float uF; uniform float uK; uniform float uMax; uniform float uNear; uniform float uBloom; uniform float uExp; uniform vec2 uHalf; uniform float uW; varying vec2 vUv; ${DEPTH}
+    uNear: {value: V3.dof.near}, uBloom: {value: V3.bloom.strength}, uExp: {value: 1}, uHalf: {value: new T.Vector2()}, uW: {value: 1080}, uAgx: {value: 0}, uVig: {value: 0}};
+  const fin = mk(`uniform sampler2D tCol; uniform sampler2D tDep; uniform sampler2D tDof; uniform sampler2D tB1; uniform sampler2D tB2; uniform float uF; uniform float uK; uniform float uMax; uniform float uNear; uniform float uBloom; uniform float uExp; uniform vec2 uHalf; uniform float uW; uniform float uAgx; uniform float uVig; varying vec2 vUv; ${DEPTH}
     ${NEUTRAL}
     float coc(float d){ float c = d >= uF ? 1. - uF / d : (uF / d - 1.) * uNear; return clamp(c * 1.6, 0., 1.) * uK * uMax; }
     void main(){ vec3 c = texture2D(tCol, vUv).rgb;
@@ -155,7 +160,8 @@ export function createPost(renderer) {
           float w = (o.x > .5 ? f.x : 1. - f.x) * (o.y > .5 ? f.y : 1. - f.y) * exp(-abs(t.a - d) / max(.05 * d, .02)) + 1e-5; s += t.rgb * w; ws += w; }
         c = mix(c, s / ws, smoothstep(.5, 2.5, px)); } }
       c += (texture2D(tB1, vUv).rgb + texture2D(tB2, vUv).rgb * .8) * uBloom;
-      gl_FragColor = vec4(toSRGB(neutralTM(c * uExp)), 1.); }`, finU);
+      c *= uExp; if (uVig > 0.) { vec2 vq = vUv - .5; c *= 1. - uVig * smoothstep(.2, .75, dot(vq, vq) * 2.); }
+      gl_FragColor = vec4(toSRGB(uAgx > .5 ? agxTM(c) : neutralTM(c)), 1.); }`, finU);
   const fx = mk(`uniform sampler2D tSrc; uniform vec2 uTx; varying vec2 vUv;
     float L(vec3 c){ return dot(c, vec3(.299, .587, .114)); }
     void main(){ vec3 m = texture2D(tSrc, vUv).rgb; float nw = L(texture2D(tSrc, vUv + vec2(-1., 1.) * uTx).rgb), ne = L(texture2D(tSrc, vUv + vec2(1., 1.) * uTx).rgb),
@@ -168,7 +174,7 @@ export function createPost(renderer) {
   const stats = {ms: {}};
   return {
     stats, get target() { return hdr; },
-    // scene → canvas. o: {w, h, exposure, dofK (0…1), focus (view depth, studs), bloom (strength × V3), fxaa}
+    // scene → canvas. o: {w, h, exposure, dofK (0…1), focus (view depth, studs), bloom (strength × V3), fxaa, tone ('agx' opt-in, S1 look5; default Neutral), vignette (≤ .04)}
     render(scene, camera, o) {
       alloc(o.w, o.h); const prevT = renderer.getRenderTarget(), ac = renderer.autoClear, tm = renderer.toneMapping;
       renderer.toneMapping = T.NoToneMapping; renderer.setRenderTarget(hdr); renderer.clear(); renderer.render(scene, camera);
@@ -179,7 +185,7 @@ export function createPost(renderer) {
       dofU.uAsp.value = o.w / o.h;
       if (k > 0) { dofU.tCol.value = hdr.texture; dofU.tDep.value = hdr.depthTexture; pass(dof, dofT); }
       thr.uniforms.uThr.value = o.threshold ?? V3.bloom.threshold; finU.tCol.value = hdr.texture; finU.tDep.value = hdr.depthTexture; finU.tDof.value = dofT.texture; finU.tB1.value = bA.texture; finU.tB2.value = bB.texture;
-      finU.uBloom.value = V3.bloom.strength * (o.bloom ?? 1); finU.uExp.value = o.exposure ?? 1; finU.uHalf.value.set(1 / dofT.width, 1 / dofT.height); finU.uW.value = o.w;
+      finU.uBloom.value = V3.bloom.strength * (o.bloom ?? 1); finU.uExp.value = o.exposure ?? 1; finU.uAgx.value = o.tone === 'agx' ? 1 : 0; finU.uVig.value = Math.min(.04, o.vignette ?? 0); finU.uHalf.value.set(1 / dofT.width, 1 / dofT.height); finU.uW.value = o.w;
       if (o.fxaa === false) pass(fin, null); else { pass(fin, ldr); fx.uniforms.tSrc.value = ldr.texture; fx.uniforms.uTx.value.set(1 / o.w, 1 / o.h); pass(fx, null); }
       renderer.setRenderTarget(prevT); renderer.autoClear = ac; renderer.toneMapping = tm;
     },

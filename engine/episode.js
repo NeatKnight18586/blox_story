@@ -54,7 +54,8 @@ const CINE = CINE_CAM || CINE_LOOK ? await import('./cine.js') : null;
 const FPS = spec.fps ?? 30;
 // LOOK V3 (owner 2026-12-02, opt-in: format 8 + spec lookV3 + a looks4 preset with a `v3` block; engine/lookv3.js): natural world, plain
 // classic people, no outline, practical lights, DOF by shot size, classic faces, the `natural` kit palette, fx3 presets, hero materials.
-const LV3 = !!spec.lookV3 && (spec.format ?? 0) >= 8 ? await import('./lookv3.js') : null;
+const LV3 = (!!spec.lookV3 || !!spec.look5) && (spec.format ?? 0) >= 8 ? await import('./lookv3.js') : null;
+const LV5 = LV3 && spec.look5 ? await import('./look5.js') : null;   // S1 LOOK (opt-in spec look5, implies the v3 path): bevelled soft-plastic R6, muted crowd clothes, AgX
 if (LV3) { spec.kitPalette ??= 'natural'; if (spec.fx3?.some(e => e.kind === 'campfire' && e.replaceCamp)) spec.campFire = false;
   if ((spec.faceSet ?? 'classic') === 'classic') (await import('../avatar-style/faces6.js')).setFaceSet6('classic'); }
 const FL8 = (spec.format ?? 0) >= 8 && (spec.shots ?? []).some(s => s.flight) ? await import('./flight.js') : null;   // CAMERA V2 flight rail (format 8, opt-in shot `flight`; engine/flight.js)
@@ -627,7 +628,8 @@ const V3S = LV3 ? (() => {
 if (V3S) {
   const {createFx3} = await import('./fx3.js'); V3S.fx3 = createFx3(scene, spec.fx3 ?? [], {groundY: world?.groundY ?? (() => 0)});
   if (spec.heroAssets) V3S.hero = (await import('./hero3.js')).applyHeroAssets(scene, spec.heroAssets, {tex: world?.tex ?? {}});
-  const pl = V3S.PV.plastic ?? {}, seen = new Set();
+  if (LV5) { const accents = new Set(spec.look5Accents ?? ['hero', 'HERO']); for (const [name, x] of Object.entries(cast)) if (x.v2) await LV5.plastic5(T, x.a.root, {hero: accents.has(name)}); }
+  const pl = V3S.PV.plastic ?? (LV5 ? {roughness: LV5.LOOK5.plastic.roughness, envMapIntensity: LV5.LOOK5.plastic.envMapIntensity} : {}), seen = new Set();
   for (const x of Object.values(cast)) if (x.v2) x.a.root.traverse(o => { if (!o.isMesh) return;
     for (const m of [].concat(o.material)) { if (!m || seen.has(m)) continue; seen.add(m);
       if (o.name === 'face_decal') { LV3.patchMaterial(m, V3S.U, 'decal'); continue; }
@@ -792,7 +794,7 @@ function v3Render(shot, c, lt, v3f, width, height) {
   const k = shot.dof ?? (shot.flight ? LV3.dofAtStops(shot.flight.stops, lt) : LV3.dofOfSize(shot.size)), focus = c.position && c.target ? Math.hypot(...c.target.map((v, i) => v - c.position[i])) : 8;
   const PV = v3f.PV, ex = (PV.exposure ?? 1) * (v3f.rain ? 1 + ((PV.rain?.exposure ?? 1) - 1) * v3f.rain : 1);
   V3S.last = {dof: +k.toFixed(3), focus: +focus.toFixed(2), exposure: ex};
-  V3S.post.render(scene, camera, {w: width, h: height, exposure: ex, dofK: spec.dofOff ? 0 : k, focus, bloom: PV.bloom ?? 1, threshold: PV.threshold, fxaa: q.get('aa') !== '0'});
+  V3S.post.render(scene, camera, {w: width, h: height, exposure: ex, dofK: spec.dofOff ? 0 : k, focus, bloom: PV.bloom ?? 1, threshold: PV.threshold, fxaa: q.get('aa') !== '0', ...(LV5 ? {tone: LV5.LOOK5.tone, vignette: LV5.LOOK5.vignette} : {})});
   if (OUTLINE && OUTLINE.mode !== 'off') OUTLINE.draw(camera, width, height, V3S.olOnly);   // the owner's outline strip: optional class-restricted outline over the v3 frame
 }
 // format 8 FLIGHT RAIL (engine/flight.js): a pure ctx — heads on the marks (rest-pose head offsets), story props on their timelines + their pure

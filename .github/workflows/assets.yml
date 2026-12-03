@@ -16,6 +16,7 @@ on:
       city1f: {description: 'Phase 1F: Governor + clock kit + anchor lock + time-of-day look fixes, look B (commits review/city/1F-*)', type: boolean, default: false}
       fearbell1g: {description: 'Phase 1G: Fear Bell cast, creatures, props, interiors, dome + fx clips, bench, look B (commits review/fearbell/1G-*)', type: boolean, default: false}
       look3: {description: 'LOOK V3: campsite day / night / rain + fireOut, stone head, faces, outline strip, timing, with CC0 textures (commits review/look3/look-sheet-farm.png + look3-farm-measures.json)', type: boolean, default: false}
+      golden: {description: 'S1 LOOK golden set: four 1080x1920 look5 stills of the Downtown plaza + sheet + phone sheet + lookmetrics (commits review/golden/*)', type: boolean, default: false}
   push:
     paths: ['assets/realism.request']
 
@@ -46,7 +47,7 @@ jobs:
           find renders/cache/assets -type f -size +25M -print -exec false {} +   # textures ≤ 5 MB (fetch-assets), glTF model files ≤ 25 MB (Phase 1E)
           du -sh renders/cache/assets; cat renders/cache/assets/manifest.json
       - id: req
-        name: Read the request line (a first line containing `city1b`, `city1c`, `looksig`, `city1d`, `city1e`, `city1f`, `fearbell1g` or `look3` runs only that gate)
+        name: Read the request line (a first line containing `city1b`, `city1c`, `looksig`, `city1d`, `city1e`, `city1f`, `fearbell1g`, `look3` or `golden` runs only that gate)
         run: echo "line=$(head -n1 assets/realism.request 2>/dev/null | tr -d '\r')" >> "$GITHUB_OUTPUT"
       - name: City 1B gate with CC0 textures (farm stills + sheet)
         if: inputs.city || (github.event_name == 'push' && contains(steps.req.outputs.line, 'city1b'))
@@ -156,8 +157,22 @@ jobs:
           git config user.name "blox-farm"; git config user.email "actions@users.noreply.github.com"
           git add review/look3/look-sheet-farm.png review/look3/look3-farm-measures.json
           git diff --cached --quiet || { git commit -m "LOOK V3: farm sheet with CC0 textures (run ${{ github.run_id }})"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
+      - name: S1 LOOK golden set with CC0 textures + models (look5 stills 1080x1920, s/frame, sheets, lookmetrics)
+        if: inputs.golden || (github.event_name == 'push' && contains(steps.req.outputs.line, 'golden'))
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
+          pip install --break-system-packages pillow numpy opencv-python-headless >/dev/null 2>&1 || pip install pillow numpy opencv-python-headless
+          node scripts/v2/tex4.js; node scripts/v2/matcap4.js
+          python3 -c "import json; m=json.load(open('renders/cache/assets/manifest.json')); print({k: v['id'] for k, v in m.get('models', {}).items()}); print({k: [c['id'] for c in v[:6]] for k, v in m.get('modelsConsidered', {}).items() if k.startswith('golden')})"
+          node scripts/v2/golden.js --out review/golden --stills renders/golden
+          python3 scripts/v2/golden-sheet.py --dir renders/golden --out review/golden
+          python3 scripts/v2/lookmetrics.py review/golden/golden-sheet.png --tiles 4x1 --json review/golden/look.json || true
+          git config user.name "blox-farm"; git config user.email "actions@users.noreply.github.com"
+          git add review/golden assets/LICENSES.md
+          git diff --cached --quiet || { git commit -m "S1 LOOK: farm golden set (look5) with CC0 textures + models (run ${{ github.run_id }})"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: Realism spike (farm numbers + sheet)
-        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3')) || inputs.measure
+        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden')) || inputs.measure
         run: |
           npm ci
           npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
@@ -168,7 +183,7 @@ jobs:
           python3 scripts/v2/realism-ab.py
           cat review/realism/realism.json | head -c 4000
       - name: Blender headless bake probe
-        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3')) || inputs.blender
+        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden')) || inputs.blender
         run: |
           t0=$(date +%s); sudo apt-get update -qq && sudo apt-get install -y -qq blender >/dev/null; t1=$(date +%s)
           blender --version | head -1
@@ -185,7 +200,7 @@ jobs:
         if: always()
         with: {name: realism, path: 'review/realism/', retention-days: 14}
       - name: Commit review material (never the assets)
-        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3')) || inputs.measure || inputs.blender
+        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden')) || inputs.measure || inputs.blender
         run: |
           git config user.name "blox-farm"; git config user.email "actions@users.noreply.github.com"
           git add review/realism assets/LICENSES.md

@@ -1,0 +1,186 @@
+{
+ "note": "S1 LOOK golden set (docs/STUDY_VOLZE.md \u00a79): four 1080x1920 stills of the Downtown plaza. pos/look world units, fov vertical deg, size \u2192 DOF (engine/lookv3.js DOF_SIZE), fit = shadow-map centre + radius, show = spectacle visible.",
+ "hero": {
+  "preset": "HERO",
+  "at": [
+   6,
+   0,
+   22
+  ],
+  "yaw": 200,
+  "face": "smile"
+ },
+ "crowd": {
+  "n": 400,
+  "rect": {
+   "x0": -22.5,
+   "x1": 22.5,
+   "z0": -36,
+   "z1": 50
+  },
+  "spacing": 2.3,
+  "seed": 5,
+  "face": [
+   0,
+   -50
+  ],
+  "avoid": [
+   {
+    "at": [
+     0,
+     -6
+    ],
+    "r": 8
+   },
+   {
+    "at": [
+     6,
+     22
+    ],
+    "r": 3.2
+   },
+   {
+    "at": [
+     0,
+     -38
+    ],
+    "r": 2
+   },
+   {
+    "at": [
+     -23,
+     -14
+    ],
+    "r": 0
+   }
+  ]
+ },
+ "spectacle": {
+  "beast": "DEER",
+  "scale": 14,
+  "at": [
+   -8,
+   34,
+   130
+  ],
+  "yaw": 180
+ },
+ "exposure": 1.0,
+ "shots": [
+  {
+   "id": "G1_superwide",
+   "size": "ews",
+   "fov": 60,
+   "pos": [
+    3,
+    17,
+    52
+   ],
+   "look": [
+    0,
+    13,
+    -50
+   ],
+   "fit": [
+    0,
+    0,
+    4
+   ],
+   "fitR": 56,
+   "show": false,
+   "note": "super-wide: plaza + Governor's Hall, 380 instanced posed people, sky in the top third"
+  },
+  {
+   "id": "G2_heroCU",
+   "size": "cu",
+   "fov": 78,
+   "pos": [
+    6.2,
+    3.85,
+    18.9
+   ],
+   "look": [
+    6.6,
+    4.75,
+    22.4
+   ],
+   "fit": [
+    6,
+    0,
+    22
+   ],
+   "fitR": 12,
+   "show": false,
+   "focusOn": "hero",
+   "note": "hero CU, worm's-eye, wide lens close to the face (face ~50 % of the frame height), plaza soft behind",
+   "headFrac": 0.5,
+   "lookOff": [
+    0,
+    -0.1,
+    0
+   ]
+  },
+  {
+   "id": "G3_topdown",
+   "size": "ws",
+   "fov": 50,
+   "pos": [
+    2,
+    58,
+    14
+   ],
+   "look": [
+    2,
+    0,
+    13.9
+   ],
+   "up": [
+    0,
+    0,
+    -1
+   ],
+   "fit": [
+    2,
+    0,
+    14
+   ],
+   "fitR": 36,
+   "show": false,
+   "note": "top-down from drone height onto the crowd and cobblestones"
+  },
+  {
+   "id": "G4_spectacle",
+   "size": "ecu",
+   "fov": 28,
+   "look": [
+    0,
+    0,
+    1
+   ],
+   "fit": [
+    -8,
+    0,
+    130
+   ],
+   "fitR": 30,
+   "show": true,
+   "focusOn": "spectacle",
+   "note": "spectacle ECU: the DEER kit's head, hyperreal, cropped, eyes catching the light, against a pale sky",
+   "rel": [
+    9,
+    1,
+    -26
+   ],
+   "lookOff": [
+    0,
+    1.5,
+    -7
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}
