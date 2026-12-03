@@ -30,12 +30,12 @@ def main():
     names = [('B000', 'front'), ('B045', '3/4'), ('B090', 'side'), ('B180', 'back')]
     tiles = [crop_fig(Image.open(f'{a.dir}/{n}.png').convert('RGB')) for n, _ in names]
     th = max(t.size[1] for t in tiles)
-    concept = Image.open('docs/hero/ref/hero-v2-concept.png').convert('RGB').resize((T, T), Image.LANCZOS)
+    sheet = Image.open('docs/hero/ref/hero-v2-casual.png').convert('RGB'); cas = sheet.crop((815, 360, 960, 585)); concept = Image.new('RGB', (T, T), '#7f9bd0'); cas = cas.resize((int(cas.size[0] * T / cas.size[1]), T), Image.LANCZOS); concept.paste(cas, ((T - cas.size[0]) // 2, 0))   # the owner's 'Casual' figure
     W = 3 * T + 4 * GAP; H = 2 * th + 3 * GAP + 24
-    S = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(S); d.text((GAP, 4), 'HERO v2 body (H1b): front | 3/4 | side / back | concept   ' + g, fill='#e8e8e8', font=f)
+    S = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(S); d.text((GAP, 4), 'HERO v2 body (H1b): front | 3/4 | side / back | Casual ref   ' + g, fill='#e8e8e8', font=f)
     for i, t in enumerate(tiles[:3]): S.paste(t, (GAP + i * (T + GAP), 24))
     S.paste(tiles[3], (GAP, 24 + th + GAP)); S.paste(concept, (2 * GAP + T, 24 + th + GAP))
-    d.text((3 * GAP + 2 * T, 24 + th + GAP + 8), 'left: ours, back view.\nmiddle: owner concept.\nstar removed on purpose.', fill='#cfcfcf', font=font(13))
+    d.text((3 * GAP + 2 * T, 24 + th + GAP + 8), 'left: ours, back view.\nmiddle: owner 'Casual' figure\n(docs/hero/ref/hero-v2-casual.png).\nours: no star, no collar buttons.', fill='#cfcfcf', font=font(13))
     S.save(f'{a.out}/hero-turntable.png'); print('wrote hero-turntable.png', S.size)
     # faces
     fs = [Image.open(f'{a.dir}/F-{n}.png').convert('RGB').resize((T, T), Image.LANCZOS) for n in FACES]

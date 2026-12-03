@@ -13,19 +13,21 @@
   },
   "faceStyle": "v6",
   "face": "neutral",
+  "browStyle": "hero",
+  "faceDrop": 0.23,
   "regions": {
    "torso": {
-    "main": "#F1ECEB"
+    "main": "#8F98BA"
    },
    "arms": {
-    "upper": "#F1ECEB",
-    "lower": "#F6CF68",
-    "split": 0.5
+    "upper": "#8F98BA",
+    "lower": "#EECEBF",
+    "split": 0.85
    },
    "legs": {
-    "main": "#2E2A2B",
+    "main": "#CBBDB3",
     "shoes": "#F1F0F2",
-    "shoeFrac": 0.15
+    "shoeFrac": 0.12
    }
   },
   "expressions": [

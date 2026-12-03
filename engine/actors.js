@@ -34,13 +34,13 @@ export function buildActor(preset, name = 'actor') {
   if (preset.hair) (preset.hair.v === 4 ? attachHair4(a, preset.hair.style, preset.hair.color, preset.hairTier ?? null)   // A5: v4 sculpted (Season 1)
     : preset.hair.v === 3 || preset.hairStyle === 'v3' ? attachHair3(a, preset.hair.style, preset.hair.color, {streak: preset.hair.streak}) : attachHair(a, preset.hair.style, preset.hair.color));
   if (preset.headKit === 'hero2') attachHeroHead(a, preset);   // HERO v2 (opt-in): bucket hat + propeller + Blender hair GLB (preloadHeroHair first)
-  if (preset.bodyKit === 'hero2') attachHeroBody(a);   // HERO v2 (opt-in): hoodie + cargo pants + sneakers as children of the R6 parts
+  if (preset.bodyKit === 'hero2' || preset.bodyKit === 'hero2-hoodie') attachHeroBody(a, preset.bodyKit);   // HERO v2 (opt-in): hoodie + cargo pants + sneakers as children of the R6 parts
   for (const acc of preset.accessories ?? []) typeof acc === 'string' ? attachAccessory(a, acc) : attachAccessory(a, acc.name, acc);
   if (preset.tool) typeof preset.tool === 'string' ? attachTool(a, preset.tool) : attachTool(a, preset.tool.name, preset.tool);
   if (preset.opacity !== undefined && preset.opacity < 1) a.ghost = preset.opacity;
   if (preset.faceStyle === 'v6') {   // P2 Faces v6 (opt-in): faces5 linework + restrained colour fills
     const fe = faceError6(preset.face ?? 'smile'); if (fe) throw Error('face: ' + fe);
-    a.faceStyle = 'v6'; if (preset.browShell) a.browShell = preset.browShell; a.blinkSeed = [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 9973, 7); setFace6(a, preset.face ?? 'smile');
+    a.faceStyle = 'v6'; if (preset.browStyle) a.browStyle = preset.browStyle; if (preset.faceDrop) a.faceDrop = preset.faceDrop; a.blinkSeed = [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 9973, 7); setFace6(a, preset.face ?? 'smile');
   } else if (preset.faceStyle === 'v5') {   // Faces v5 (owner's face sheet): the default on Actor v5
     const fe = faceError5(preset.face ?? 'smile'); if (fe) throw Error('face: ' + fe);
     a.faceStyle = 'v5'; a.blinkSeed = [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 9973, 7); setFace5(a, preset.face ?? 'smile');

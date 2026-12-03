@@ -1,5 +1,5 @@
 {
- "note": "HERO v2 (owner-approved 2026-12-03, docs/hero/HERO_V2.md): the shipped hero. Actor v5 (classic R6); head kit 'hero2' (bucket hat 30\u00b0 brim / 7\u00b0 tilt, propeller, silver hair GLB: await preloadHeroHair() before buildActor); body kit 'hero2' (white hoodie with hood roll, drawstrings, kangaroo pocket, 3-band arms; charcoal wide-leg cargo pants; chunky white sneakers); dash-brow face set (classic set + setDashBrows6(true)). The previous hero (yellow head, charcoal jacket) is cast/hero-v1.json.",
+ "note": "HERO v2 (owner-approved 2026-12-03, docs/hero/HERO_V2.md): the shipped hero. Actor v5 (classic R6). Head kit 'hero2' (bucket hat, propeller, silver hair GLB: await preloadHeroHair() before buildActor; approved as is). Body kit 'hero2' = the CASUAL outfit (owner H1b review): periwinkle crewneck, rib collar + cuffs, skin hands, straight khaki pants on normal legs, plain white sneakers. Faces: classic set + setDashBrows6(true); browStyle 'hero' = thin warm-grey brows; faceDrop lowers the face into the clear band under the fringe. Previous hero = cast/hero-v1.json; the hoodie + cargo look = bodyKit 'hero2-hoodie' (library).",
  "HERO": {
   "tier": "hero",
   "body": "v5",
@@ -13,19 +13,21 @@
   },
   "faceStyle": "v6",
   "face": "neutral",
+  "browStyle": "hero",
+  "faceDrop": 0.23,
   "regions": {
    "torso": {
-    "main": "#F1ECEB"
+    "main": "#8F98BA"
    },
    "arms": {
-    "upper": "#F1ECEB",
-    "lower": "#F6CF68",
-    "split": 0.5
+    "upper": "#8F98BA",
+    "lower": "#EECEBF",
+    "split": 0.85
    },
    "legs": {
-    "main": "#2E2A2B",
+    "main": "#CBBDB3",
     "shoes": "#F1F0F2",
-    "shoeFrac": 0.15
+    "shoeFrac": 0.12
    }
   },
   "expressions": [

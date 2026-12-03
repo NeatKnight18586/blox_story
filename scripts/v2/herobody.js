@@ -8,6 +8,7 @@ import {writeFileSync, mkdirSync} from 'node:fs';
 import {launch} from './browser.js';
 import {startServer} from './server.js';
 import {jointsReport} from './joints.js';
+import {browReport} from './herobrows.js';
 import {faceItems6, setFaceSet6, setDashBrows6, HERO_FACES, FACE_NAMES6, DASH} from '../../avatar-style/faces6.js';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
@@ -25,6 +26,7 @@ for (const n of NAMES) { const brows = faceItems6(n).filter(i => i.kind === 'bro
     const by = Math.min(...b.line.map(p => p[1])) - b.w / 2, ey = Math.max(...eyes.flatMap(e => e.line ? e.line.map(p => p[1] + e.w / 2) : e.pts?.map(p => p[1]) ?? []));
     if (by <= ey + 1e-4) bad.push(n + ': brow touches the eye'); } }
 R.brows = {faces: NAMES.length, bad};
+R.browHair = browReport();   // no brow / eye sample hidden by hair or hat from any turntable angle (owner H1b review)
 const server = await startServer(process.cwd()), browser = await launch();
 try {
   const page = await browser.newPage({viewport: {width: 400, height: 400}}), errors = []; page.on('pageerror', e => errors.push(e.message)); page.on('console', m => m.type() === 'error' && errors.push(m.text()));
@@ -37,7 +39,7 @@ try {
   if (errors.length) R.errors = errors;
 } finally { await browser.close(); server.close?.(); }
 const j = jointsReport(); R.joints = {pass: j.pass, maxGap: j.maxGap, maxPen: j.maxPen, maxPopDeg: j.maxPopDeg};
-R.gates = {surface: !R.surface.bad.length, attach: !R.attach.gaps.length, joints: R.joints.pass, brows: !R.brows.bad.length};
+R.gates = {surface: !R.surface.bad.length, attach: !R.attach.gaps.length, joints: R.joints.pass, brows: !R.brows.bad.length, browsClear: R.browHair.pass};
 R.pass = Object.values(R.gates).every(Boolean);
 writeFileSync(`${OUT}/body.json`, JSON.stringify(R, null, 1));
 console.log(`${R.gates.surface ? 'PASS' : 'FAIL'} character surface (${R.surface.materials} materials, ${R.surface.bad.length} bad)`, R.surface.bad.slice(0, 3));
@@ -45,4 +47,5 @@ console.log(`${R.gates.attach ? 'PASS' : 'FAIL'} kit attachment (${R.attach.mesh
 console.log(`${R.gates.joints ? 'PASS' : 'FAIL'} R6 joints (gap ${R.joints.maxGap}, pen ${R.joints.maxPen})`);
 console.log(`${R.gates.brows ? 'PASS' : 'FAIL'} dash brows on ${R.brows.faces} faces`, R.brows.bad.slice(0, 5));
 if (R.errors) console.log('page errors:', R.errors.slice(0, 5));
+console.log(`${R.gates.browsClear ? 'PASS' : 'FAIL'} hero brows + eyes clear of hair / hat (worst hidden fraction brow ${R.browHair.worstHiddenFraction.brow}, eye ${R.browHair.worstHiddenFraction.eye}; faceDrop ${R.browHair.drop})`);
 process.exit(R.pass ? 0 : 1);
