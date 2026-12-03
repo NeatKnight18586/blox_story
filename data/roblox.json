@@ -79,9 +79,10 @@
   {
    "id": 15069727041,
    "source": "tse",
-   "use": true,
+   "use": false,
    "name": "black curly afro",
-   "tone": "#1a1a1a"
+   "tone": "#1a1a1a",
+   "dropped": "R2b shape: spiky-shard afro mesh reads as shards at 390 px"
   },
   {
    "id": 139952763739095,
@@ -581,7 +582,64 @@
     "source": "catalog"
    }
   ],
-  "note": "R6 clips: the Town Story Engine set (anims/r6.json, 33 clips) + Roblox's classic R6 Animate KeyframeSequences by id (key route). Listed by engine/roblox.js robloxClipList; R2 plays them."
+  "note": "R6 clips: the Town Story Engine set (anims/r6.json, 33 clips) + Roblox's classic R6 Animate KeyframeSequences by id (key route). Listed by engine/roblox.js robloxClipList; R2 plays them.",
+  "play": {
+   "_doc": "R2b: the R1 clips we PLAY on our R6 rig (engine/rbxclips.js): our name -> source clip (tse = Town Story Engine anims/r6.json at the pinned commit, read from the farm cache; id = the Roblox KeyframeSequence digested by the BlockRig reader, fallback). Rotations only, through the shoulder / hip / neck joints (+ the root lean / roll / yaw); limb translations dropped.",
+   "rbx_idle": {
+    "tse": "idle",
+    "id": 180435571,
+    "role": "idle (+ slight sway)"
+   },
+   "rbx_walk": {
+    "tse": "walk",
+    "id": 180426354,
+    "role": "walk (ground speed matched to the stride)"
+   },
+   "rbx_run": {
+    "tse": "run",
+    "role": "run (ground speed matched)"
+   },
+   "rbx_jump": {
+    "tse": "jump",
+    "id": 125750702,
+    "role": "jump (+ our 2.2-stud arc)"
+   },
+   "rbx_sit": {
+    "tse": "sit",
+    "id": 178130996,
+    "role": "sit (floor)"
+   },
+   "rbx_climb": {
+    "tse": "climb",
+    "id": 180436334,
+    "role": "climb"
+   },
+   "rbx_wave": {
+    "tse": "wave",
+    "id": 128777973,
+    "role": "wave"
+   },
+   "rbx_point": {
+    "tse": "point",
+    "id": 128853357,
+    "role": "point"
+   },
+   "rbx_cheer": {
+    "tse": "cheer",
+    "id": 129423030,
+    "role": "emote cheer"
+   },
+   "rbx_dance": {
+    "tse": "dance",
+    "id": 182435998,
+    "role": "emote dance"
+   },
+   "rbx_laugh": {
+    "tse": "laugh",
+    "id": 129423131,
+    "role": "emote laugh"
+   }
+  }
  },
  "discover": {
   "hairSearch": [
@@ -612,8 +670,8 @@
     116925972104855
    ],
    "worried": [
-    17874662056,
-    17874663326,
+    17874662431,
+    17874663621,
     89195322650436,
     81622232223420,
     90695522503962
@@ -647,8 +705,8 @@
     130818386559252
    ],
    "sad": [
-    17874662056,
-    17874663326,
+    17874662431,
+    17874663621,
     89195322650436,
     81622232223420,
     81071326822492
@@ -658,14 +716,14 @@
     17874663621,
     106948597500495,
     83812537237678,
-    72424757357388
+    85419066109200
    ],
    "talk_a": [
     17874662431,
     17874663621,
     105228583816918,
     107122592412335,
-    125679210111856
+    102663034882288
    ],
    "talk_o": [
     17874662431,
@@ -718,6 +776,16 @@
     0.02
    ]
   ],
-  "heroDrop": 0.09
+  "heroDrop": 0.09,
+  "visemes": {
+   "_doc": "R2b mouth flaps (opt-in talk:true): mouth-only layers drawn over the current expression's eyes + brows (engine/facepack.js packFace). ids = pack SPEECH (MP#) / STILLS (MS#) mouths, picked from the farm text renderings (R2a run 47145399017).",
+   "rest": 89140185128766,
+   "mbp": 130726473229108,
+   "o": 76816364949563,
+   "a": 102663034882288,
+   "e": 130803857863704,
+   "u": 129295374216520
+  },
+  "_r2b": "R2b (owner 2026-12-03): angry = MP28 open shout (own mouth, never the scared teeth MS14); talk_a = MP14 open relaxed; worried + sad eyes = E1 _1 FORWARD pupils (were _3 down-in = cross-eyed); visemes = 6 mouths (rest MS4, mbp MP16, o MP30, a MP14, e MP4, u MP1)."
  }
 }

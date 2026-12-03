@@ -14,7 +14,7 @@ import {loadFacePack} from '../../facepack.js';
 
 const base = new URL('../../../', import.meta.url), q = new URLSearchParams(location.search);
 setFaceSet6('classic'); setDashBrows6(true);
-const FP = await loadFacePack(base), names = FP.mapped;   // the mapped expressions (not the alias copies)
+const FP = await loadFacePack(base), names = [...FP.mapped, ...(q.get('visemes') ? (FP.visemes ?? []).map(v => 'neutral|' + v) : [])];   // R2b ?visemes=1: + the 6 mouth-flap mouths on the neutral eyes   // the mapped expressions (not the alias copies)
 const renderer = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); renderer.setPixelRatio(1); renderer.toneMapping = T.AgXToneMapping; renderer.toneMappingExposure = 1.15;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; document.body.appendChild(renderer.domElement);
 const scene = new T.Scene(), camera = new T.PerspectiveCamera(26, 1, .1, 100);

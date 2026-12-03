@@ -192,4 +192,7 @@ D11 FACES (owner 2026-12-03, R2a): AltiWyre's Face Pack (Creator Store asset 655
    (calm, not angry). Our drawn brow faces stay in the library, opt-in (setFacePack6(null)). The face decal may be a Roblox texture from the cache (character-surface gate: the decal was always exempt).
 D12 CROWD HAIR CALM (owner 2026-12-03, R2a): crowd hair colours follow the calm palette: >= 85 % black / dark-mid-light brown / blonde / grey, <= 15 % accents, red / orange / auburn <= 5 % and never next to
    the hero. data/roblox.json drops the 4 reds / auburn (use:false + dropped); the used set is 16 hairs, 100 % calm, 0 % red (tests/crowdhair.js in npm test).
-
+   AMENDED R2b (owner 2026-12-03): no GREY crowd hair either: the hero owns silver (tests/crowdhair.js asserts grey 0 %). Crowd skin: no grey-white
+   (every crowd skin warm, HSL lightness <= .78, saturation >= .3; the pale #f2d3b3 / #f0c8a0 became #ebc29c / #e2b48e).
+D13 CLOSE-UP FRAMING (owner 2026-12-03, R2b; answers the R2a question): volzeCU keeps the WHOLE hat + propeller in frame, so the face lands at about
+   24-27 % of the frame height (the kit framing of R2a stands). The emotion shot is the ecu (eyes + mouth fill the frame, hat may crop).

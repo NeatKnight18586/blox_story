@@ -209,10 +209,28 @@ jobs:
           python3 scripts/v2/golden-sheet.py --dir renders/golden --out review/golden --n 3 --old review/golden/H1d-phone-390.png --review R2a-review.png --crop-still G2
           python3 scripts/v2/lookmetrics.py review/golden/golden-sheet.png --tiles 3x1 --json review/golden/look.json || true
           node scripts/v2/framecheck.js --golden --out review/golden/framecheck.json | tee review/golden/framecheck.txt || true
-          if ${{ contains(steps.req.outputs.line, 'facesheet') }}; then mkdir -p review/faces; node scripts/v2/facesheet.js --out review/faces | tee review/faces/facesheet.txt || true; fi
+          if ${{ contains(steps.req.outputs.line, 'facesheet') }}; then mkdir -p review/faces; node scripts/v2/facesheet.js --out review/faces ${{ contains(steps.req.outputs.line, 'movesheet') && '--px 260 --cols 6 --visemes' || '' }} | tee review/faces/facesheet.txt || true; fi
           git config user.name "blox-farm"; git config user.email "actions@users.noreply.github.com"
           git add review/golden assets/LICENSES.md; [ -d review/faces ] && git add review/faces
           git diff --cached --quiet || { git commit -m "S2 CAMERA: farm golden set (palette stills + G5 flight) with CC0 textures + models (run ${{ github.run_id }})"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
+      - name: R2b MOVEMENT review (Roblox clips on our R6 rig + spring story poses; move sheet, 10 s 60 fps phone clip, gates; request line `roblox movesheet`)
+        if: github.event_name == 'push' && contains(steps.req.outputs.line, 'movesheet')
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
+          pip install --break-system-packages pillow numpy opencv-python-headless >/dev/null 2>&1 || pip install pillow numpy opencv-python-headless
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          node scripts/v2/tex4.js; node scripts/v2/matcap4.js
+          mkdir -p review/move
+          node scripts/v2/movegate.js --json review/move/movegate.json | tee review/move/movegate.txt || true
+          node scripts/v2/movesheet.js --out review/move --frames renders/move-clip | tee review/move/move.txt || true
+          python3 scripts/v2/sheet.py renders/move-clip --fps 60 --every-sec 1 --out review/move/move-test-sheet.png || true
+          mkdir -p renders/move-look; for f in 0030 0090 0150 0210 0270 0330 0390 0450 0510 0570; do cp renders/move-clip/F$f.png renders/move-look/ 2>/dev/null || true; done
+          python3 scripts/v2/lookmetrics.py renders/move-look --json review/move/look.json | tee review/move/look.txt || true
+          git config user.name "blox-farm"; git config user.email "actions@users.noreply.github.com"
+          git add review/move
+          if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
+          git diff --cached --quiet || { git commit -m "R2b MOVEMENT: farm move sheet + phone clip + gates (run ${{ github.run_id }})"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: HERO v2 hair authored in Blender (bpy script → one GLB) + head gates + turntable sheet
         if: inputs.herohair || (github.event_name == 'push' && contains(steps.req.outputs.line, 'herohair'))
         run: |

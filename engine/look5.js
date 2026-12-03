@@ -52,7 +52,7 @@ export const CROWD_POSES = {   // arm raise (z, deg, outward) + swing (x, deg, f
   phone: {aL: [0, 4], aR: [10, -70], lL: 0, lR: 0},
   hips: {aL: [35, 5], aR: [35, 5], lL: 0, lR: 0},
 };
-const SKINS = ['#f5cd30', '#f5cd30', '#f5cd30', '#e8b98f', '#c58c5c', '#8d5a3b', '#f2d3b3'];
+const SKINS = ['#f5cd30', '#f5cd30', '#f5cd30', '#e8b98f', '#c58c5c', '#8d5a3b', '#ebc29c'];
 const CLOTH = ['#6b7a8f', '#8a6f5a', '#5f7258', '#7d6a8a', '#9a8a70', '#4f5d6b', '#8c5b52', '#6e7f7a', '#a39882', '#58606e', '#7a5c44', '#3f4a56', '#b0a898', '#6a5a72'];
 // n people on a rectangle {x0, x1, z0, z1} (jittered grid by `spacing`), away from `avoid` discs [{at: [x, z], r}];
 // facing `face` [x, z] (± jitter) → [{x, z, yaw, pose, skin, shirt, pants, hair, hat, scale}] (all clothes ≤ crowdSat)

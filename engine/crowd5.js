@@ -40,7 +40,7 @@ export function crowdRuleViolations(members, R = HERO_RULE) {
   return members.flatMap((m, i) => [...(m.hat || m.propeller ? [{i, why: 'hat'}] : []), ...(m.hairColor && hsl(m.hairColor).l >= R.hairMinLight && hsl(m.hairColor).s <= R.hairMaxSat ? [{i, why: 'silver-white hair ' + m.hairColor}] : [])]);
 }
 export const HAIR_COLOURS = ['#2a1f18', '#3b2a1e', '#1b1b1d', '#5e4128', '#7a5a36', '#9a7a52', '#4a3a30'];
-export const CROWD_SKINS = ['#e8b98f', '#c58c5c', '#8d5a3b', '#f2d3b3', '#d9a066', '#6b4630', '#e3c25a', '#e3c25a'];   // a quarter classic yellow, muted
+export const CROWD_SKINS = ['#e8b98f', '#c58c5c', '#8d5a3b', '#ebc29c', '#d9a066', '#6b4630', '#e3c25a', '#e3c25a'];   // a quarter classic yellow, muted
 
 // S2b classic Roblox colours (BrickColor-like), pushed into HSL sat .35–.70 and lightness .24–.56 by classicColour; shirts bright, trousers darker
 export const CLASSIC_SHIRTS = ['#c4281c', '#0d69ac', '#f5cd30', '#4b974b', '#da8541', '#6b327c', '#008f9c', '#e29cc8', '#c06a4a', '#3a7bd5', '#9c3d3d', '#2c8c7e'];
@@ -54,7 +54,7 @@ export function classicColour(hex, range = LOOK5.crowdSatRange, light = LOOK5.cr
 export const CALM = {
   shirts: [['#e8e6e0', 14], ['#b8bbbe', 12], ['#26344f', 12], ['#4a6f9e', 12], ['#46648a', 10], ['#6b4a34', 10], ['#b99a72', 10], ['#22232a', 9], ['#b03a30', 4], ['#d4ae3a', 4], ['#3e8a52', 3]],
   pants: [['#1f2026', 18], ['#25324a', 18], ['#3d5a82', 18], ['#5a4230', 14], ['#a58b66', 14], ['#6e7278', 12], ['#d6d3cb', 3], ['#3e8a52', 3]],
-  accents: ['#b03a30', '#d4ae3a', '#3e8a52'], skins: ['#e8b98f', '#c58c5c', '#8d5a3b', '#f2d3b3', '#d9a066', '#6b4630', '#f0c8a0', '#b9835a'],
+  accents: ['#b03a30', '#d4ae3a', '#3e8a52'], skins: ['#e8b98f', '#c58c5c', '#8d5a3b', '#ebc29c', '#d9a066', '#6b4630', '#e2b48e', '#b9835a'],
 };
 const bag = list => list.flatMap(([c, w]) => Array(w).fill(c));
 const CALM_SHIRT_BAG = bag(CALM.shirts), CALM_PANT_BAG = bag(CALM.pants), CALM_NEUTRAL_SHIRTS = CALM.shirts.filter(([c]) => !CALM.accents.includes(c)).map(([c]) => c), CALM_NEUTRAL_PANTS = CALM.pants.filter(([c]) => !CALM.accents.includes(c)).map(([c]) => c);
