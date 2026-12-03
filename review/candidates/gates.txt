@@ -1,0 +1,9 @@
+PASS character surface (8 materials) []
+PASS R6 joints (gap 0, pen 0.0799)
+FAIL accessory fit: hair fit {"drop":0.12,"scale":0.92,"pokes":88,"pass":false}, seat {"rimY":0.108,"crownY":1.337,"rimInnerR":0.698,"rimVerts":35,"gap":0.098}, eyes hidden 37,162, brows hidden 162,162, missing []
+PASS no Roblox files tracked (0)
+PASS colours within dE 6 {"sweater":4.81,"trim":1.76,"pants":1.42,"shoe":1.44,"sole":2.09,"skin":2.66}
+G1_superwide s/frame 3.918 
+G2_volzeCU s/frame 5.775 headFrac 0.37
+G3_highDrone s/frame 3.766 
+{"fallbacks":["prop golden_flag: coded"],"props":{"models":38,"coded":3},"crowd":282,"errors":["Failed to load resource: the server responded with a status of 404 (Not Found)"]}
