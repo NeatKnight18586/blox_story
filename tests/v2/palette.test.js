@@ -25,6 +25,13 @@ test('volzeCU: face 30–40 %, eyes on the third, centred, 3/4 turn, ≥ 2 layer
   assert.ok(m.face >= .30 && m.face <= .40, 'face ' + m.face); assert.ok(Math.abs(m.eyeY - 1 / 3) <= .03); assert.ok(Math.abs(m.faceX - .5) <= .10);
   assert.ok(m.turn >= 25 && m.turn <= 50, 'turn ' + m.turn); assert.ok(m.layers >= 2); assert.ok(P.dof >= .5); assert.ok(m.headInside);
 });
+test('volzeCU kit framing (R2a): the whole hat + propeller in frame, the world at both sides, torso <= 30 %, no eye-line rule', () => {
+  // a head kit box wider than the head: brim radius 1.15, propeller top 2.6 above the chin line (extreme points of a bucket hat + stem)
+  const kit = []; for (let a = 0; a < 360; a += 30) { const r = a * Math.PI / 180; kit.push([-2 + Math.cos(r) * 1.15, 5.3, 24.5 + Math.sin(r) * 1.15], [-2 + Math.cos(r) * .9, 5.9, 24.5 + Math.sin(r) * .9]); } kit.push([-2, 6.6, 24.5]);
+  const P = solvePalette('volzeCU', {subject: {...subject, kit}, layers}), m = P.measure;
+  assert.deepEqual(P.fails, []); assert.ok(m.kit.ok && m.kit.x0 >= .02 && m.kit.x1 <= .98 && m.kit.y0 >= .03, JSON.stringify(m.kit)); assert.ok(m.torso <= .30 + 1e-6, 'torso ' + m.torso); assert.ok(m.face >= .24 && m.face <= .32, 'face ' + m.face);
+  assert.ok(paletteJudge('volzeCU', {...m, kit: {...m.kit, x0: -.05}}).some(f => f.startsWith('hat + propeller')), 'a cut hat fails');
+});
 test('superWide: sky ≤ 30 %, hero whole in the bottom third, the Hall whole above, ≥ 350 people in frame', () => {
   const P = solvePalette('superWide', {subject, anchor: hall, crowd}, {minCrowd: 350}), m = P.measure;
   assert.deepEqual(P.fails, []); assert.ok(m.sky <= .30); assert.ok(m.body.y0 >= 2 / 3 && m.body.y1 <= .97 && m.body.x0 >= .05 && m.body.x1 <= .95); assert.ok(m.anchor.y0 >= .02 && m.anchor.y1 <= m.body.y0);

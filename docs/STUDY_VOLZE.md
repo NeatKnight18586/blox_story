@@ -185,3 +185,11 @@ D7 The hero keeps OUR hat, hair, face and Casual paint outfit: no Roblox item on
 D8 Crowd + side characters wear real Roblox hair (data/roblox.json `use`, picked by seed); their clothing stays our flat paint (paint5).
 D9 Roblox PROPS may be placed in our realistic CC0 world, at real-world height. No whole Roblox maps.
 D10 The renderer stays three.js (Roblox files are read by the vendored BlockRig readers, third_party/blockrig, MIT).
+D11 FACES (owner 2026-12-03, R2a): AltiWyre's Face Pack (Creator Store asset 6557969904, public, fetchable with ROBLOX_API_KEY on the farm) is the face set of EVERYONE, hero included. It is a PARTS kit
+   (798 decals: single eyes E1-E10 each with 6 pupil variants + lashes, 6 brow pairs, 44 mouth stills, 30 speech visemes, 27 additions, plus an old 82-face "Full Faces" set), so a face = LAYERS
+   [eye R, eye L, brow R, brow L, mouth] on one 1000 px decal UV. Never commit its images (D6): scripts/v2/roblox-fetch.js --facepack fills the cache; data/roblox.json `faces.map` holds the ids and the
+   mapping (neutral, happy, worried, scared, shocked, smug, determined, sad, angry, talk_a, talk_o; our classic names alias to them). The hero's default neutral = big soft eyes, thin flat brows, a thin flat mouth
+   (calm, not angry). Our drawn brow faces stay in the library, opt-in (setFacePack6(null)). The face decal may be a Roblox texture from the cache (character-surface gate: the decal was always exempt).
+D12 CROWD HAIR CALM (owner 2026-12-03, R2a): crowd hair colours follow the calm palette: >= 85 % black / dark-mid-light brown / blonde / grey, <= 15 % accents, red / orange / auburn <= 5 % and never next to
+   the hero. data/roblox.json drops the 4 reds / auburn (use:false + dropped); the used set is 16 hairs, 100 % calm, 0 % red (tests/crowdhair.js in npm test).
+
