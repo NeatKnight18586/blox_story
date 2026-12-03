@@ -10,10 +10,16 @@
   "sad",
   "angry",
   "talk_a",
-  "talk_o"
+  "talk_o",
+  "neutral|rest",
+  "neutral|o",
+  "neutral|a",
+  "neutral|mbp",
+  "neutral|u",
+  "neutral|e"
  ],
  "missing": [],
- "crowdHairs": 16,
+ "crowdHairs": 15,
  "surface": {
   "bad": [],
   "faceDecalIsPack": true
