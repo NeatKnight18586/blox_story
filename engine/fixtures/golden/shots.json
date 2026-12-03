@@ -1,28 +1,43 @@
 {
- "note": "S1 LOOK golden set (docs/STUDY_VOLZE.md \u00a79): four 1080x1920 stills of the Downtown plaza. pos/look world units, fov vertical deg, size \u2192 DOF (engine/lookv3.js DOF_SIZE), fit = shadow-map centre + radius, show = spectacle visible.",
+ "note": "S1b golden set (owner review 2026-12-03, docs/STUDY_VOLZE.md \u00a79): three 1080x1920 stills of the Downtown plaza (G4 dropped: the hyperreal creature comes from a real 3D model at creature design time). pos/look world units, fov vertical deg, size \u2192 DOF (engine/lookv3.js DOF_SIZE), fit = shadow-map centre + radius, hero = per-shot hero placement, focusAt 'hero' = focus on the hero's head, rim = sky rim light on the hero's head.",
  "hero": {
   "preset": "HERO",
   "at": [
-   6,
+   -2.0,
    0,
-   22
+   24.5
   ],
-  "yaw": 200,
-  "face": "smile"
+  "yaw": 20,
+  "face": "smile",
+  "fabric": {
+   "#2B2D33": "wool",
+   "#4A4E57": "wool",
+   "#0D7CD4": "jersey",
+   "#73985E": "chino",
+   "#161616": "leather"
+  }
  },
  "crowd": {
-  "n": 400,
+  "kit": "rows",
   "rect": {
-   "x0": -22.5,
-   "x1": 22.5,
-   "z0": -36,
-   "z1": 50
+   "x0": -22,
+   "x1": 22,
+   "z0": -34,
+   "z1": 21.5
   },
-  "spacing": 2.3,
-  "seed": 5,
   "face": [
    0,
    -50
+  ],
+  "gap": 1.2,
+  "seed": 5,
+  "turnBack": {
+   "rows": 3,
+   "share": 0.5
+  },
+  "lookBack": [
+   -2.0,
+   24.5
   ],
   "avoid": [
    {
@@ -34,154 +49,276 @@
    },
    {
     "at": [
-     6,
-     22
+     9,
+     14
     ],
-    "r": 3.2
+    "r": 3.4
    },
    {
     "at": [
-     0,
-     -38
+     9,
+     19
     ],
-    "r": 2
+    "r": 3.0
    },
    {
     "at": [
-     -23,
-     -14
+     12,
+     44
     ],
-    "r": 0
+    "r": 2.6
+   },
+   {
+    "at": [
+     -12,
+     44
+    ],
+    "r": 2.6
+   },
+   {
+    "at": [
+     -20,
+     -30
+    ],
+    "r": 2.6
+   },
+   {
+    "at": [
+     20,
+     -30
+    ],
+    "r": 2.6
+   },
+   {
+    "at": [
+     -21,
+     8
+    ],
+    "r": 2.4
+   },
+   {
+    "at": [
+     21,
+     8
+    ],
+    "r": 2.4
+   },
+   {
+    "at": [
+     -21,
+     30
+    ],
+    "r": 2.4
+   },
+   {
+    "at": [
+     21,
+     30
+    ],
+    "r": 2.4
+   },
+   {
+    "at": [
+     -21,
+     -34
+    ],
+    "r": 1.0
+   },
+   {
+    "at": [
+     -21,
+     -21
+    ],
+    "r": 1.0
+   },
+   {
+    "at": [
+     -21,
+     -8
+    ],
+    "r": 1.0
+   },
+   {
+    "at": [
+     -21,
+     5
+    ],
+    "r": 1.0
+   },
+   {
+    "at": [
+     -21,
+     18
+    ],
+    "r": 1.0
+   },
+   {
+    "at": [
+     -21,
+     31
+    ],
+    "r": 1.0
+   },
+   {
+    "at": [
+     -21,
+     44
+    ],
+    "r": 1.0
+   },
+   {
+    "at": [
+     21,
+     -34
+    ],
+    "r": 1.0
+   },
+   {
+    "at": [
+     21,
+     -21
+    ],
+    "r": 1.0
+   },
+   {
+    "at": [
+     21,
+     -8
+    ],
+    "r": 1.0
+   },
+   {
+    "at": [
+     21,
+     5
+    ],
+    "r": 1.0
+   },
+   {
+    "at": [
+     21,
+     18
+    ],
+    "r": 1.0
+   },
+   {
+    "at": [
+     21,
+     31
+    ],
+    "r": 1.0
+   },
+   {
+    "at": [
+     21,
+     44
+    ],
+    "r": 1.0
    }
-  ]
- },
- "spectacle": {
-  "beast": "DEER",
-  "scale": 14,
-  "at": [
-   -8,
-   34,
-   130
   ],
-  "yaw": 180
+  "scale": [
+   0.78,
+   0.95
+  ]
  },
  "exposure": 1.0,
  "shots": [
   {
    "id": "G1_superwide",
    "size": "ews",
-   "fov": 60,
+   "fov": 62,
    "pos": [
-    3,
-    17,
-    52
+    -0.6,
+    4.7,
+    31
    ],
    "look": [
-    0,
-    13,
+    1.5,
+    21.18,
     -50
    ],
    "fit": [
     0,
     0,
-    4
+    0
    ],
-   "fitR": 56,
+   "fitR": 50,
    "show": false,
-   "note": "super-wide: plaza + Governor's Hall, 380 instanced posed people, sky in the top third"
+   "focusAt": "hero",
+   "dof": 0.12,
+   "note": "super-wide at kid eye height: sky / Governor's Hall / the crowd in rows facing it / ground in the bottom 15 %; the hero sharp in the bottom third, back rows turned to look at him"
   },
   {
    "id": "G2_heroCU",
    "size": "cu",
-   "fov": 78,
+   "fov": 32,
    "pos": [
-    6.2,
-    3.85,
-    18.9
+    9,
+    4.62,
+    21
    ],
    "look": [
-    6.6,
-    4.75,
-    22.4
+    9,
+    4.7,
+    14
    ],
    "fit": [
-    6,
+    9,
     0,
-    22
+    14
    ],
-   "fitR": 12,
+   "fitR": 14,
    "show": false,
    "focusOn": "hero",
-   "note": "hero CU, worm's-eye, wide lens close to the face (face ~50 % of the frame height), plaza soft behind",
-   "headFrac": 0.5,
+   "focusAt": "hero",
+   "headFrac": 0.37,
    "lookOff": [
-    0,
-    -0.1,
+    0.3,
+    -0.62,
     0
    ],
-   "dof": 0.4
+   "dof": 0.6,
+   "hero": {
+    "at": [
+     9,
+     0,
+     14
+    ],
+    "yaw": 325
+   },
+   "rim": {
+    "from": [
+     -4,
+     7,
+     -9
+    ],
+    "color": "#e4eeff",
+    "intensity": 3.0
+   },
+   "note": "Volze close-up: head + shoulders + chest, face ~37 % of the frame height, hero three-quarters to the lens, slight low angle; crowd, plaza and Hall soft behind; sky rim on the head"
   },
   {
-   "id": "G3_topdown",
+   "id": "G3_drone",
    "size": "ws",
    "fov": 50,
    "pos": [
-    2,
-    58,
-    14
+    0,
+    52,
+    30.2
    ],
    "look": [
-    2,
-    0,
-    13.9
-   ],
-   "up": [
     0,
     0,
-    -1
+    6
    ],
    "fit": [
-    2,
     0,
-    14
+    0,
+    -4
    ],
-   "fitR": 36,
+   "fitR": 46,
    "show": false,
-   "note": "top-down from drone height onto the crowd and cobblestones"
-  },
-  {
-   "id": "G4_spectacle",
-   "size": "ecu",
-   "fov": 28,
-   "look": [
-    0,
-    0,
-    1
-   ],
-   "fit": [
-    -8,
-    0,
-    130
-   ],
-   "fitR": 30,
-   "show": true,
-   "focusOn": "spectacle",
-   "note": "spectacle ECU: the DEER kit's head, hyperreal, cropped, eyes catching the light, against a pale sky",
-   "rel": [
-    9,
-    1,
-    -26
-   ],
-   "lookOff": [
-    0,
-    -1.2,
-    -7
-   ],
-   "pos": [
-    0,
-    0,
-    0
-   ]
+   "note": "drone high angle 65 deg: the fountain anchors the upper third, the crowd in rows around it, warm-grey sunlit cobbles"
   }
  ]
 }

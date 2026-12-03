@@ -41,8 +41,8 @@
    "set": "cobblestone",
    "tile": 4,
    "fallback": "cobble",
-   "procColor": "#9c958a",
-   "color": "#d8d2c8"
+   "procColor": "#a49582",
+   "color": "#e8d6bc"
   },
   "grass": {
    "set": "city_grass",

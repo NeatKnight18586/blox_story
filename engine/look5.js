@@ -72,16 +72,18 @@ export const R6P = {head: [1.25, 1.2, 1.2], torso: [2, 2, 1], limb: [1, 2, 1], h
 export function memberParts(m) {
   const P = CROWD_POSES[m.pose] ?? CROWD_POSES.idle, s = m.scale, c = Math.cos(m.yaw), sn = Math.sin(m.yaw), D = Math.PI / 180, I = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
   const W = (lx, ly, lz) => [m.x + (c * lx + sn * lz) * s, ly * s, m.z + (-sn * lx + c * lz) * s];
-  // a limb hanging 1 stud below its pivot: raise about z (outward, toward the pivot's side), then swing about x (negative = tip forward, +z)
-  const limb = (pivot, raise, swing) => {
+  // a limb whose centre hangs `hang` studs below its joint: raise about z (outward, toward the joint's side), then swing about x
+  // (negative = tip forward, +z). Hips: joint = leg top centre (hang 1). Shoulders (S1b fix, owner review): the R6 shoulder joint sits
+  // 0.5 below the arm top on the torso side (hang .5), so a resting arm's top is flush with the torso top (was .15 low: a shoulder step).
+  const limb = (pivot, raise, swing, hang = 1) => {
     const rz = raise * D * (pivot[0] < 0 ? -1 : 1), rx = swing * D, cz = Math.cos(rz), sz = Math.sin(rz), cx = Math.cos(rx), sx = Math.sin(rx);
     const R = [[cz, -sz * cx, sz * sx], [sz, cz * cx, -cz * sx], [0, sx, cx]];   // Rz · Rx
-    return {at: W(pivot[0] - R[0][1], pivot[1] - R[1][1], pivot[2] - R[2][1]), R, size: R6P.limb};
+    return {at: W(pivot[0] - R[0][1] * hang, pivot[1] - R[1][1] * hang, pivot[2] - R[2][1] * hang), R, size: R6P.limb};
   };
   const parts = {
     legL: limb([-.5, 2, 0], 0, P.lL), legR: limb([.5, 2, 0], 0, P.lR),
     torso: {at: W(0, 3, 0), R: I, size: R6P.torso}, head: {at: W(0, 4.6, 0), R: I, size: R6P.head},
-    armL: limb([-1.5, 3.85, 0], P.aL[0], P.aL[1]), armR: limb([1.5, 3.85, 0], P.aR[0], P.aR[1]),
+    armL: limb([-1.5, 3.5, 0], P.aL[0], P.aL[1], .5), armR: limb([1.5, 3.5, 0], P.aR[0], P.aR[1], .5),
   };
   if (m.hair) parts.hair = m.hat ? {at: W(0, 5.3, 0), R: I, size: R6P.hat} : {at: W(0, 5.12, -.05), R: I, size: R6P.hair};
   const out = {};

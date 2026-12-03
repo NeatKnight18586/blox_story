@@ -25,7 +25,8 @@ test('member parts: finite matrices; limbs hang from their pivots (shoulder / hi
     for (const k of ['head', 'torso', 'armL', 'armR', 'legL', 'legR', 'hair']) assert.ok(P[k].every(Number.isFinite), pose + k);
     const top = (M, pv) => { const c = [M[12] + M[4] * .5, M[13] + M[5] * .5, M[14] + M[6] * .5]; return Math.hypot(c[0] - pv[0], c[1] - pv[1], c[2] - pv[2]); };   // limb's top centre vs the pivot (world)
     const W = (lx, ly, lz) => [m.x + Math.cos(m.yaw) * lx + Math.sin(m.yaw) * lz, ly, m.z - Math.sin(m.yaw) * lx + Math.cos(m.yaw) * lz];
-    assert.ok(top(P.armR, W(1.5, 3.85, 0)) < 1e-6 && top(P.armL, W(-1.5, 3.85, 0)) < 1e-6 && top(P.legL, W(-.5, 2, 0)) < 1e-6, pose);
+    const at = (M, k, pv) => { const c = [M[12] + M[4] * k, M[13] + M[5] * k, M[14] + M[6] * k]; return Math.hypot(c[0] - pv[0], c[1] - pv[1], c[2] - pv[2]); };   // S1b: shoulder joint .5 below the arm top
+    assert.ok(at(P.armR, .25, W(1.5, 3.5, 0)) < 1e-6 && at(P.armL, .25, W(-1.5, 3.5, 0)) < 1e-6 && top(P.legL, W(-.5, 2, 0)) < 1e-6, pose);
   }
 });
 test('location: prism parts expand (opt-in shape), props rows expand; golden plaza fixture is valid', () => {
@@ -33,5 +34,5 @@ test('location: prism parts expand (opt-in shape), props rows expand; golden pla
   const prims = expandLayout(loc); assert.ok(prims.some(p => p.kind === 'prism')); assert.ok(prims.every(p => loc.materials[p.mat]), 'every part has a palette material');
   const props = propInstances(loc); assert.ok(props.length >= 30); assert.ok(props.every(p => loc.modules[p.fallback]), 'every prop has a coded fallback module');
   for (const k of ['cobble', 'brick', 'plaster', 'roof', 'planks', 'grass']) assert.ok(loc.materials[k].set, k + ' is a CC0 set');
-  const shots = JSON.parse(readFileSync(new URL('../../engine/fixtures/golden/shots.json', import.meta.url))); assert.deepEqual(shots.shots.map(s => s.id.slice(0, 2)), ['G1', 'G2', 'G3', 'G4']); assert.ok(shots.crowd.n >= 300);
+  const shots = JSON.parse(readFileSync(new URL('../../engine/fixtures/golden/shots.json', import.meta.url))); assert.deepEqual(shots.shots.map(s => s.id.slice(0, 2)), ['G1', 'G2', 'G3']); assert.equal(shots.crowd.kit, 'rows');   // S1b: G4 dropped (owner), crowd5 rows
 });

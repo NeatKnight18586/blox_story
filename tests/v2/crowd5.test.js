@@ -1,0 +1,33 @@
+// S1b crowd kit (engine/crowd5.js, owner review 2026-12-03): formation with a reason, ≥ 1.2-stud gaps, assembled members,
+// outfit / hair variety, muted clothes.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {crowdRows, footGap, minGap, memberJoints, OUTFITS, HAIR_STYLES, SHIRT_FABRICS, PANT_FABRICS} from '../../engine/crowd5.js';
+import {hexToHsl, CROWD_POSES} from '../../engine/look5.js';
+
+const RECT = {x0: -22, x1: 22, z0: -34, z1: 21.5}, FACE = [0, -50];
+const crowd = crowdRows({rect: RECT, face: FACE, seed: 5, avoid: [{at: [0, -6], r: 8}], turnBack: {rows: 3, share: .5}, lookBack: [-2.6, 25]});
+
+test('footGap: side by side 5.2 apart = 1.2; overlapping = 0', () => {
+  const a = {x: 0, z: 0, yaw: 0, scale: 1}; assert.ok(Math.abs(footGap(a, {...a, x: 5.2}) - 1.2) < 1e-9); assert.equal(footGap(a, {...a, x: 1}), 0);
+  assert.ok(Math.abs(footGap(a, {...a, z: 2.2}) - 1.2) < 1e-9);
+});
+test('rows face the Hall, ≥ 1.2 studs apart, denser at the back, ≥ 100 people, nobody in the fountain', () => {
+  assert.ok(crowd.length >= 100, 'n ' + crowd.length); assert.ok(minGap(crowd) >= 1.2 - 1e-9, 'gap ' + minGap(crowd));
+  const front = crowd.filter(m => m.z < -20).length / 14, back = crowd.filter(m => m.z > 7.5).length / 14; assert.ok(back > front * 1.1, `density front ${front} back ${back}`);
+  for (const m of crowd) assert.ok(Math.hypot(m.x, m.z + 6) >= 8);
+  const off = m => Math.abs(((m.yaw - (m.turned ? 0 : Math.PI)) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI);   // vs facing the Hall (−z) / turned round (+z)
+  assert.ok(Math.max(...crowd.map(off)) < .3, 'max yaw off the row axis ' + Math.max(...crowd.map(off)));
+  assert.ok(crowd.filter(m => m.turned).length >= 4);
+  const rows = Math.max(...crowd.map(m => m.row)); assert.ok(crowd.filter(m => m.turned).every(m => m.row >= rows - 2));
+});
+test('every member assembled: joints on, no tilt (all poses)', () => {
+  for (const pose of Object.keys(CROWD_POSES)) for (const m of crowd.slice(0, 40)) { const j = memberJoints({...m, pose}); assert.ok(j.gap < .01, pose + ' gap ' + j.gap); assert.ok(j.tilt < .01, pose + ' tilt ' + j.tilt); }
+});
+test('variety: ≥ 8 outfit combos, ≥ 6 hair styles, clothes saturation ≤ .45', () => {
+  assert.ok(OUTFITS.length >= 8 && HAIR_STYLES.length >= 6);
+  const combos = new Set(crowd.map(m => m.shirtFab + '/' + m.pantFab)); assert.ok(combos.size >= 8, 'combos ' + combos.size);
+  assert.ok(new Set(crowd.map(m => m.hairStyle).filter(Boolean)).size >= 6);
+  assert.ok(new Set(crowd.map(m => m.shirtFab)).size === SHIRT_FABRICS.length && new Set(crowd.map(m => m.pantFab)).size === PANT_FABRICS.length);
+  for (const m of crowd) for (const c of [m.shirt, m.pants]) assert.ok(hexToHsl(c)[1] <= .4501, c);
+});
