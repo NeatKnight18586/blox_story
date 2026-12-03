@@ -98,8 +98,8 @@ if (MODE === 'clip') {
   const manifest = await json(new URL('renders/cache/assets/manifest.json', base)).catch(() => ({materials: {}, hdri: {}, models: {}})), S = await json(new URL('shots.json', gdir)), fallbacks = [];
   if ((loc.backdrop?.type === 'groundedSkybox' || loc.backdrop?.type === 'hdri') && !manifest.hdri?.[loc.backdrop.hdri]) { fallbacks.push('hdri: gradient sky'); loc.backdrop = {type: 'sky', top: '#6f9fd8', horizon: '#dfe8ef', ground: '#8a8478'}; loc.sun = {...loc.sun, az: 200, el: 48}; }
   const L = await buildLocation(scene, renderer, loc, {base, manifest}); L.sun.shadow.radius = 3;
-  // R2b fix 1: the dark crowd fills the phone frame (luma .316 < .38 at the golden exposure), so the clip lifts exposure
-  const CLIP_EXPOSURE = 1.45;
+  // R2b fix 1: the dark crowd fills the phone frame (luma .316 at 1.0, .379 at 1.45, floor .38), so the clip lifts exposure
+  const CLIP_EXPOSURE = 1.75;
   const post = createPost(renderer), FPS = 60, DUR = 10, MARK = [-2, 0, 24.5];
   // ---- the hero's performance (times in seconds). The narration line is a test line; its word timings drive the pose and the flaps.
   const cues = {lines: [{line: 1, text: 'In this town, nobody waves back.', start: 2.5, end: 4.6, words: [['In', 2.5, 2.62], ['this', 2.62, 2.84], ['town,', 2.84, 3.2], ['nobody', 3.36, 3.82], ['waves', 3.82, 4.16], ['back.', 4.16, 4.6]].map(([w, s, e]) => ({w, start: s, end: e}))}]};
