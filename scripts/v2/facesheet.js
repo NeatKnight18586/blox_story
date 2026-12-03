@@ -17,7 +17,8 @@ try {
   const order = ['neutral', 'happy', 'worried', 'scared', 'shocked', 'smug', 'determined', 'sad', 'angry'].filter(n => info.names.includes(n)), pick = i => order.length ? order[i % order.length] : info.names[i % info.names.length];
   const crowdPng = await page.evaluate(async ([px, picks]) => { const F = window.__faces, tiles = []; for (let i = 0; i < 6; i++) tiles.push({label: `crowd ${i + 1} · ${picks[i]}`, png: await F.crowd(i, picks[i], px)}); return F.sheet(tiles, px, 3); }, [PX, Array.from({length: 6}, (_, i) => pick(i))]);
   writeFileSync(`${OUT}/face-sheet.png`, Buffer.from(heroSheet.png.split(',')[1], 'base64')); writeFileSync(`${OUT}/face-crowd.png`, Buffer.from(crowdPng.split(',')[1], 'base64'));
-  const R = {names: info.names, missing: info.missing.filter(m => !m.startsWith('vis:') || VIS), crowdHairs: info.hairs, surface: heroSheet.surface, errors: errors.slice(0, 5), pass: {packLoaded: info.names.length > 0 && !R_missing.length, surface: !heroSheet.surface.bad.length && heroSheet.surface.faceDecalIsPack}};
+  const R_missing = info.missing.filter(m => !m.startsWith('vis:') || VIS);
+  const R = {names: info.names, missing: R_missing, crowdHairs: info.hairs, surface: heroSheet.surface, errors: errors.slice(0, 5), pass: {packLoaded: info.names.length > 0 && !R_missing.length, surface: !heroSheet.surface.bad.length && heroSheet.surface.faceDecalIsPack}};
   const j = jointsReport(); R.joints = {pass: j.pass, maxGap: j.maxGap, maxPen: j.maxPen}; R.pass.joints = j.pass;
   writeFileSync(`${OUT}/facesheet.json`, JSON.stringify(R, null, 1)); console.log(`${R.pass.packLoaded ? 'PASS' : 'FAIL'} face pack loaded (${info.names.length} expressions, ${info.missing.length} missing)`, `${R.pass.surface ? 'PASS' : 'FAIL'} character surface (face decal = pack texture)`, `${j.pass ? 'PASS' : 'FAIL'} R6 joints (gap ${j.maxGap}, pen ${j.maxPen})`);
 } finally { await browser.close(); server.close?.(); }

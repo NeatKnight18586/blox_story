@@ -98,6 +98,8 @@ if (MODE === 'clip') {
   const manifest = await json(new URL('renders/cache/assets/manifest.json', base)).catch(() => ({materials: {}, hdri: {}, models: {}})), S = await json(new URL('shots.json', gdir)), fallbacks = [];
   if ((loc.backdrop?.type === 'groundedSkybox' || loc.backdrop?.type === 'hdri') && !manifest.hdri?.[loc.backdrop.hdri]) { fallbacks.push('hdri: gradient sky'); loc.backdrop = {type: 'sky', top: '#6f9fd8', horizon: '#dfe8ef', ground: '#8a8478'}; loc.sun = {...loc.sun, az: 200, el: 48}; }
   const L = await buildLocation(scene, renderer, loc, {base, manifest}); L.sun.shadow.radius = 3;
+  // R2b fix 1: the dark crowd fills the phone frame (luma .316 < .38 at the golden exposure), so the clip lifts exposure
+  const CLIP_EXPOSURE = 1.45;
   const post = createPost(renderer), FPS = 60, DUR = 10, MARK = [-2, 0, 24.5];
   // ---- the hero's performance (times in seconds). The narration line is a test line; its word timings drive the pose and the flaps.
   const cues = {lines: [{line: 1, text: 'In this town, nobody waves back.', start: 2.5, end: 4.6, words: [['In', 2.5, 2.62], ['this', 2.62, 2.84], ['town,', 2.84, 3.2], ['nobody', 3.36, 3.82], ['waves', 3.82, 4.16], ['back.', 4.16, 4.6]].map(([w, s, e]) => ({w, start: s, end: e}))}]};
@@ -127,7 +129,7 @@ if (MODE === 'clip') {
     heroLog.push({n, x: +x.toFixed(3), clip: r.clip, posing: r.posing, face: talking && v ? faceName(expr, v) : expr, moving: movingAt(tracks, t)});
     return {t, clip: r.clip};
   }
-  function png(n, w = 540, h = 960) { setFrame(n); if (renderer.domElement.width !== w || renderer.domElement.height !== h) renderer.setSize(w, h, false); post.render(scene, camera, {w, h, exposure: S.exposure ?? 1, dofK: 0, focus: camera.position.distanceTo(hero.root.position), bloom: .5, tone: LOOK5.tone, agxLook: S.agxLook ?? LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true});
+  function png(n, w = 540, h = 960) { setFrame(n); if (renderer.domElement.width !== w || renderer.domElement.height !== h) renderer.setSize(w, h, false); post.render(scene, camera, {w, h, exposure: (S.exposure ?? 1) * CLIP_EXPOSURE, dofK: 0, focus: camera.position.distanceTo(hero.root.position), bloom: .5, tone: LOOK5.tone, agxLook: S.agxLook ?? LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true});
     return renderer.domElement.toDataURL('image/png'); }
   window.__move = {mode: MODE, have: HAVE, sources: REG._sources, pack: {loaded: FP.loaded, missing: FP.missing, visemes: FP.visemes ?? []}, fallbacks: [...fallbacks, ...L.stats.fallbacks], clip: {fps: FPS, frames: DUR * FPS, png, setFrame}, gates, log: () => heroLog, crowdMax: () => Math.max(...heroLog.map(x => x.moving)), cap: Math.floor(.1 * N), walk: {D, speed: walk?.speed ?? null}};
 }
