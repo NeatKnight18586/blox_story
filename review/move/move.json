@@ -200,9 +200,9 @@
     "rest",
     "o",
     "a",
-    "mbp",
+    "u",
     "e",
-    "u"
+    "mbp"
    ]
   },
   "gates": {
@@ -214,7 +214,7 @@
    "bad": [],
    "faceDecalIsPack": true
   },
-  "seconds": 7.133,
+  "seconds": 7.115,
   "errors": []
  },
  "clip": {
@@ -280,7 +280,7 @@
    "9.5 rbx_idle happy"
   ],
   "frames": 600,
-  "seconds": 653.955,
+  "seconds": 649.711,
   "errors": []
  },
  "pass": {
