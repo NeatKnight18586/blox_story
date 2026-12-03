@@ -21,8 +21,8 @@
   "far": 520
  },
  "sun": {
-  "intensity": 3.2,
-  "color": "#fff0dc",
+  "intensity": 5.0,
+  "color": "#ffe6c8",
   "minEl": 38,
   "shadow": {
    "size": 4096
@@ -42,7 +42,7 @@
    "tile": 4,
    "fallback": "cobble",
    "procColor": "#a49582",
-   "color": "#e8d6bc"
+   "color": "#f2dcc0"
   },
   "grass": {
    "set": "city_grass",

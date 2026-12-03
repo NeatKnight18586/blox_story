@@ -1,5 +1,5 @@
 {
- "note": "S1b golden set (owner review 2026-12-03, docs/STUDY_VOLZE.md \u00a79): three 1080x1920 stills of the Downtown plaza (G4 dropped: the hyperreal creature comes from a real 3D model at creature design time). pos/look world units, fov vertical deg, size \u2192 DOF (engine/lookv3.js DOF_SIZE), fit = shadow-map centre + radius, hero = per-shot hero placement, focusAt 'hero' = focus on the hero's head, rim = sky rim light on the hero's head.",
+ "note": "S1b golden set (owner review 2026-12-03, docs/STUDY_VOLZE.md \u00a79): three 1080x1920 stills of the Downtown plaza (G4 dropped: the hyperreal creature comes from a real 3D model at creature design time). pos/look world units, fov vertical deg, size \u2192 DOF (engine/lookv3.js DOF_SIZE), fit = shadow-map centre + radius, hero = per-shot hero placement, focusAt 'hero' = focus on the hero's head, rim = sky rim light on the hero's head. agxLook = the S1b gentler AgX look (gain, power, sat after the base curve; replaces look5 'punchy' here, which crushed mids and oversaturated).",
  "hero": {
   "preset": "HERO",
   "at": [
@@ -288,12 +288,12 @@
    },
    "rim": {
     "from": [
-     -4,
-     7,
-     -9
+     -2.5,
+     5,
+     -6
     ],
     "color": "#e4eeff",
-    "intensity": 3.0
+    "intensity": 7.0
    },
    "note": "Volze close-up: head + shoulders + chest, face ~37 % of the frame height, hero three-quarters to the lens, slight low angle; crowd, plaza and Hall soft behind; sky rim on the head"
   },
@@ -320,5 +320,10 @@
    "show": false,
    "note": "drone high angle 65 deg: the fountain anchors the upper third, the crowd in rows around it, warm-grey sunlit cobbles"
   }
- ]
+ ],
+ "agxLook": {
+  "gain": 1.04,
+  "power": 1.25,
+  "sat": 1.0
+ }
 }
