@@ -1,0 +1,4451 @@
+{
+ "id": 6557969904,
+ "route": null,
+ "details": {
+  "name": "AltiWyre's Face Pack",
+  "creator": "AltiWyre",
+  "verified": false,
+  "type": 10,
+  "desc": "This pack includes faces I've used in most of my animations, I've decided to put"
+ },
+ "kind": "rbxm",
+ "bytes": 64341,
+ "ok": true,
+ "classes": {
+  "Model": 3,
+  "Folder": 35,
+  "Part": 881,
+  "Decal": 798,
+  "SurfaceGui": 55,
+  "TextBox": 55,
+  "SpecialMesh": 1,
+  "Attachment": 19,
+  "Weld": 6,
+  "Motor6D": 6,
+  "Snap": 2,
+  "Humanoid": 1,
+  "HumanoidDescription": 1,
+  "BodyPartDescription": 6,
+  "MeshPart": 1,
+  "Shirt": 1,
+  "Pants": 1,
+  "Camera": 1
+ },
+ "rootNames": [
+  "ALTIWYRE'S FACEPACK [UNGROUP]"
+ ],
+ "refCount": 797,
+ "items": 400,
+ "fetched": 400,
+ "sizes": [
+  "420x420",
+  "1000x1000",
+  "810x810",
+  "1024x1024",
+  "800x800",
+  "512x512",
+  "115x115"
+ ],
+ "list": [
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6443746699,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 10151062442,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6375867280,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6557910673,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6443758038,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/sus",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6443736604,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 7802853180,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 7802852757,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6553092869,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6443709778,
+   "size": [
+    810,
+    810
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6553092722,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 10779051519,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6375865873,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 7802853826,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6375861436,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6557885985,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 7802853361,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 7802852651,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6553092811,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6443770957,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6375867177,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6443708593,
+   "size": [
+    800,
+    800
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6443708937,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 7802851314,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6443708470,
+   "size": [
+    800,
+    800
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 10150888210,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Amgry",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 92092797392686,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 10779046350,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6443708320,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6375862182,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 7802851702,
+   "size": [
+    810,
+    810
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 10150887225,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 10685555224,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 10151317201,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/eyesarewatching",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 72824588786187,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 7802851014,
+   "size": [
+    810,
+    810
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 10150915673,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 10685557118,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17409745904,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6443709163,
+   "size": [
+    810,
+    810
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 10150887492,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 10150909824,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 10151306474,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6443717181,
+   "size": [
+    810,
+    810
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 10151323452,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6375863850,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6443709454,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6443709029,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17752918814,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 7802853058,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 7802852346,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 10151306767,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 10685556781,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/babything",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 128721343133483,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/gentlemen",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 112001529103107,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Thebrain",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 130533428494511,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/idontundersand",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 95131873738430,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/bully",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 79009384184896,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/bigbusiness",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 72790099869278,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/notright",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 78139893453635,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 7802852009,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6443732008,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6443709309,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6375861873,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6557917952,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6557922777,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 10685555492,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 10685556584,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/NOOO",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 89618083857656,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/exciting",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 110050691120420,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/dazzling",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 78884481018433,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/snooze",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 118871014422268,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/openly",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 103371234480503,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/yawn",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 74666805906715,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/idk",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 93490526233476,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/flabbergasted",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 132291071282220,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/arrow",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 71399862690967,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 10685556025,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6443708849,
+   "size": [
+    810,
+    810
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/teeth",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 118808229283867,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/i c 2 my left",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 84672668579268,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/mememe",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 79544007897614,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6443709596,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6443708737,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6511108957,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 7802851861,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 7802852507,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 7802851503,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/grind",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 83468249646042,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6375862389,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6511105730,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 10685556184,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6375861659,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 10685555064,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 10685555777,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Insanity",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 139519139420731,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/caught1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 98789916228983,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/mou",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 95974376818858,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/i c 2 my right",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 79739184826206,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/dawg",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 89826007790166,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/sideteeth1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 78056758297724,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/sideteeth",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 137259549474101,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/durrr1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 78381074807715,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/zigzag",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 93403617114188,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/mmm",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 119340356181032,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/chuckles",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 100817458905898,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/mindblown",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 86372641254448,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/tongue",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 73091722563625,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6375864169,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/GETOUTOFMYHEAD",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6443754080,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6375863539,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6443747109,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 7802852853,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 10685557363,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 10779047338,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Caught2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 78325032479055,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/nerve1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 96927806253431,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/cutesy",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 117512847315949,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/durrr",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 118460855567965,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/robloxsmile",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 95137806618692,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17298422911,
+   "size": [
+    512,
+    512
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17298422524,
+   "size": [
+    512,
+    512
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17305357277,
+   "size": [
+    512,
+    512
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17308334920,
+   "size": [
+    512,
+    512
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17333279445,
+   "size": [
+    512,
+    512
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17333293370,
+   "size": [
+    512,
+    512
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17375956965,
+   "size": [
+    512,
+    512
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17376146916,
+   "size": [
+    512,
+    512
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17398031539,
+   "size": [
+    512,
+    512
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17324661952,
+   "size": [
+    512,
+    512
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17304015946,
+   "size": [
+    512,
+    512
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17298422755,
+   "size": [
+    512,
+    512
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17304029182,
+   "size": [
+    512,
+    512
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17304942316,
+   "size": [
+    512,
+    512
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17305861996,
+   "size": [
+    512,
+    512
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17305929634,
+   "size": [
+    512,
+    512
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17399426778,
+   "size": [
+    512,
+    512
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17399508543,
+   "size": [
+    512,
+    512
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17298406592,
+   "size": [
+    512,
+    512
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17752918944,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "FH/Mouth",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 105036955521912,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "FH/RightEye",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17874662431,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "FH/LeftEye",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17874663621,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "FH/RightBrow",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 105228583816918,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "FH/LeftBrow",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 107122592412335,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376348743,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376349647,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376347747,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376348817,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376347851,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376348888,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376348978,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376349202,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376349072,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376348188,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376349471,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376349296,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376349376,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376349544,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376350286,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376348278,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376348643,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376350182,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6383004553,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376347949,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376350097,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376350007,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376349928,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376348039,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6383004707,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376349841,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376348131,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6376349741,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E1R1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 86127031223880,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E1R2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 129743696024787,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E1L2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 130492831171105,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E1L1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 98695014776710,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E3R4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 114689313284970,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E3R3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 117368949588614,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E3R1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 138588772409574,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E3R2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 73060445157472,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E2L1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 85711787234149,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E2L4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 94088539428001,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E2L2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 100865652892361,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E2L3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 74649661836517,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E2R1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 131607254220020,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E2R4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 128547781932831,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E2R2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 124194775144772,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E2R3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 125502645110652,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E1L3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 112303306772117,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E1L4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 108186255957833,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E1R4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 133028886737271,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E1R3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 76277397895129,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E4R6",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 99477645657824,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E4L6",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 97721596682804,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E4L5",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 129407996462276,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E4R2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 108532357417069,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E4R1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 102221090610941,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E4L4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 103186673300433,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E4R5",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 95184868052577,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E4R4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 140435453333099,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E4L2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 119402068851178,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E4L3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 121663129323862,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E4L1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 125369003848936,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E4R3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 115710891333706,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E3L5",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 103051847687850,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E3L4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 119970648999994,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E3L3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 126748985201263,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E3L2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 117169295307139,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E3L6",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 106207184761953,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E3L1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 87940707713737,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E3R5",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 134613117264638,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E3R6",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 76253118290144,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E2L6",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 105681564278719,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E2L5",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 75871707056082,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E2R6",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 121638100189650,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E2R5",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 90595730069621,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E1L5",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 75743341813458,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E1L6",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 124757713624706,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E1R5",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 134183001661762,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E1R6",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 116254978846210,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E6R1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 78425150452713,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E6R5",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 74327726587275,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E6R4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 94658675779663,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E6R2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 109979304737973,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E6R3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 108798465027772,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E5L1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 111534197114318,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E5L4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 119533334043734,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E6R6",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 119437319039591,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E5L2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 87290974671059,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E5R6",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 112317004026307,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E5L3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 105944581160281,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E5L6",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 111646198647255,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E5L5",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 108023087828637,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E6R1G",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 100181918404446,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E5R1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 101546208218457,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E5R3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 94828513320342,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E5R2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 102262565968619,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E5R4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 88427332458267,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E5R1G",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 120434960464700,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E5L1G",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 75770011635386,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E5R5",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 133718181503787,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E4R1G",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 118186335935812,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E4L1G",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 109642604671048,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E3L1G",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 106904699187984,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E3R1G",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 87086018590235,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E2L1G",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 115784712933815,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E2R1G",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 94979569453036,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E1L1G",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 117875358538842,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E1R1G",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 115273131287149,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E14R3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 89761537328602,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E14R2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 107039575256078,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E14R1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 90496356053991,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E6L2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 101687850350746,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E6L1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 136698646975400,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E6L3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 100369432786387,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E14R4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 103415671513528,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E6L4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 138685600865682,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E14R5",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 104688147414678,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E6L5",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 92228385224554,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E14R6",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 132805962583466,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E6L6",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 108113875590901,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E14L6",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 104799452654898,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E6L1G",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 98993370891496,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E14L1G",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 108629291663546,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E14R1G",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 138468330264626,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E9R1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 107106525547008,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E9L1G",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 91237120379386,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E14L1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 79059276528802,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E7R1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 83820545548314,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E14L2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 97918054683368,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E14L3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 76364422751001,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E8R1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 100844384111922,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E14L4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 128482783643544,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E14L5",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 133697958070168,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E10R1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 83947962950512,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E11R1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 83888945440485,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E12R1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 132686596977850,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E12L1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 75473322490142,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E9L1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 94185283699374,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E9R1G",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 115880939337945,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E7L1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 115636590741558,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E8L1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 73828825458696,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E10L1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 134372093183574,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E11L1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 113552235959927,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E13R1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 113447961508823,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E13L1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 90405892504906,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/LB3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 90461869124934,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/RB3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 102789440198257,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/RB6",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 111508808985859,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/LB6",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 75607149441684,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/LB5",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 106999907403112,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/RB5",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 113408829228447,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/RB2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 90784156593839,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/LB2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 111984639268562,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/LB1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 76792255984678,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/RB1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 96023397618999,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/RB4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 138417718250576,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/LB4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 115957459863474,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6375862286,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6375863986,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6557748195,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6557669168,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6557748104,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 4725489079,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6557490345,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6557747959,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6557758138,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6557496811,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6557500522,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6557791513,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 7803544260,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6557500423,
+   "size": [
+    1024,
+    1024
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 6557565075,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Decal",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 7803544470,
+   "size": [
+    420,
+    420
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/scar1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 87675252955013,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/scar2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 117991292185639,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Anger",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 100433833502784,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/sidesquint",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 125886009307274,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Stitch2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 93591619246972,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Stitch3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 123818607885176,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Red",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 92243783056479,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Red1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 101315605215260,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Stitch4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 71517347125044,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/slightbags",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 138041919035775,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/mark1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 80162744255075,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Red3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 96019323896814,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/freckles",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 73496604672942,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Red6",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 89090203467659,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Red7",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 97579518073406,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/xeye",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 92660193216747,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/blush1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 107580941291665,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Mark",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 110587183031918,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Stitch1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 75017195314191,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/Red4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 125572052571566,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/bruise",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 78432891266248,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/bruise2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 86255072071408,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/blush2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 109568221139373,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EP1_R",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 88193597276663,
+   "size": [
+    115,
+    115
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EP1_L",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 86409566780362,
+   "size": [
+    115,
+    115
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EP2_L",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 111066892195034,
+   "size": [
+    115,
+    115
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EP2_R",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 133369868637401,
+   "size": [
+    115,
+    115
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EP3_R",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 96241285239903,
+   "size": [
+    115,
+    115
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EP4_R",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 132623518948156,
+   "size": [
+    115,
+    115
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EP5_R",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 106820634465563,
+   "size": [
+    115,
+    115
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EP5_L",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 86617542290145,
+   "size": [
+    115,
+    115
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EP4_L",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 80795301279143,
+   "size": [
+    115,
+    115
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EP3_L",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 86161103558171,
+   "size": [
+    115,
+    115
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EP6_R",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 86548290776438,
+   "size": [
+    115,
+    115
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EP7_R",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 122074037500665,
+   "size": [
+    115,
+    115
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EP7_L",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 77342139643959,
+   "size": [
+    115,
+    115
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EP6_L",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 79847931062181,
+   "size": [
+    115,
+    115
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EP8_L",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 132951599411960,
+   "size": [
+    115,
+    115
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EP8_R",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 117383844762525,
+   "size": [
+    115,
+    115
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EP9_L",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 112666242540826,
+   "size": [
+    115,
+    115
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EP9_R",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 99787850651778,
+   "size": [
+    115,
+    115
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EBL5",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 79636295222860,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EBR5",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 73255006011565,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EBL3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 83812537237678,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EBR3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 106948597500495,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EBR4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 117204492742548,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EBL4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 115732075982663,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EBL1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 81622232223420,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EBR1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 89195322650436,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EBR2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 116814851004264,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/EBL2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 138243501725815,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/ELB_4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17876035310,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/ERB_3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17876034727,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/ERB_4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17876034552,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/ELB_3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17876035473,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E10R_Lash",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875451221,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E10R_6",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875451352,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E10R_1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875452308,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E10L_6",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875452720,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E10L_Lash",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875452529,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E10L_1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875453438,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/ERB_2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17876034892,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/ELB_2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17876035642,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E9R_Lash",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875436047,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E9R_6",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875436264,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E9R_3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875436642,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E9R_2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875436790,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E9L_6",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875437268,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E9L_Lash",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875437081,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E9L_3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875437867,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E9L_2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875438001,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E10R_4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875451693,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E10L_4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875453017,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/ERB_1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17876035121,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/ELB_1",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17876035832,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E8R_Lash",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875425735,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E8R_4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875426120,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E8R_3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875426294,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E8L_5",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875427088,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E8L_Lash",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875426768,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E8L_4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875427220,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E8L_3",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875427414,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E8L_2",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875427539,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E9R_4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875436521,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  },
+  {
+   "name": "Part/E9L_4",
+   "cls": "Decal",
+   "prop": "Texture",
+   "id": 17875437668,
+   "size": [
+    1000,
+    1000
+   ],
+   "ok": true
+  }
+ ]
+}
