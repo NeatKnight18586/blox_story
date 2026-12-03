@@ -1,0 +1,46 @@
+{
+ "n": 10,
+ "median": {
+  "luma": 0.31639415900104895,
+  "rms_contrast": 0.19458910484901534,
+  "tonal_range": 0.6274509803921569,
+  "colourfulness": 35.70833205539827,
+  "saturation": 0.34658839667554264,
+  "detail": 744.7970350622139
+ },
+ "reference": {
+  "luma": 0.52,
+  "rms_contrast": 0.194,
+  "tonal_range": 0.64,
+  "colourfulness": 39,
+  "saturation": 0.25,
+  "detail": 664
+ },
+ "bands": {
+  "luma": [
+   0.38,
+   0.62
+  ],
+  "rms_contrast": [
+   0.17,
+   0.26
+  ],
+  "tonal_range": [
+   0.58,
+   0.8
+  ],
+  "colourfulness": [
+   28,
+   60
+  ],
+  "saturation": [
+   0.18,
+   0.38
+  ],
+  "detail": [
+   400,
+   99999
+  ]
+ },
+ "fails": 1
+}

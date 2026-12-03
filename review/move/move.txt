@@ -1,0 +1,16 @@
+frame 0 4 s
+frame 60 69 s
+frame 120 133 s
+frame 180 197 s
+frame 240 262 s
+frame 300 327 s
+frame 360 391 s
+frame 420 456 s
+frame 480 521 s
+frame 540 585 s
+PASS joints (every rendered frame: gap 0.0000, pen 0.0792)
+PASS moveGate (slide {"rbx_walk":{"speed":8.94,"maxCm":0.87,"meanCm":0.22,"brushCm":10.9},"rbx_run":{"speed":9.88,"maxCm":1.77,"meanCm":0.57,"brushCm":16.4}})
+PASS surface
+PASS clips (11)
+PASS crowd (3/3)
+PASS pack (visemes 6)

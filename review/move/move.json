@@ -1,0 +1,294 @@
+{
+ "gate": {
+  "found": true,
+  "sources": {
+   "rbx_idle": "tse idle",
+   "rbx_walk": "tse walk",
+   "rbx_run": "tse run",
+   "rbx_jump": "tse jump",
+   "rbx_sit": "tse sit",
+   "rbx_climb": "tse climb",
+   "rbx_wave": "tse wave",
+   "rbx_point": "tse point",
+   "rbx_cheer": "tse cheer",
+   "rbx_dance": "tse dance",
+   "rbx_laugh": "tse laugh"
+  },
+  "clips": {
+   "rbx_idle": {
+    "gap": 0,
+    "pen": 0,
+    "source": "tse idle"
+   },
+   "rbx_walk": {
+    "gap": 0,
+    "pen": 0,
+    "source": "tse walk"
+   },
+   "rbx_run": {
+    "gap": 0,
+    "pen": 0.0786,
+    "source": "tse run",
+    "worst": "adult_f f67"
+   },
+   "rbx_jump": {
+    "gap": 0,
+    "pen": 0.0195,
+    "source": "tse jump",
+    "worst": "adult_f f82"
+   },
+   "rbx_sit": {
+    "gap": 0,
+    "pen": 0,
+    "source": "tse sit"
+   },
+   "rbx_climb": {
+    "gap": 0,
+    "pen": 0.0668,
+    "source": "tse climb",
+    "worst": "adult_m f73"
+   },
+   "rbx_wave": {
+    "gap": 0,
+    "pen": 0.0277,
+    "source": "tse wave",
+    "worst": "adult_m f112"
+   },
+   "rbx_point": {
+    "gap": 0,
+    "pen": 0.0204,
+    "source": "tse point",
+    "worst": "adult_f f60"
+   },
+   "rbx_cheer": {
+    "gap": 0,
+    "pen": 0.0791,
+    "source": "tse cheer",
+    "worst": "youth f112"
+   },
+   "rbx_dance": {
+    "gap": 0,
+    "pen": 0.0798,
+    "source": "tse dance",
+    "worst": "adult_f f100"
+   },
+   "rbx_laugh": {
+    "gap": 0,
+    "pen": 0.0796,
+    "source": "tse laugh",
+    "worst": "adult_f f41"
+   }
+  },
+  "poses": {
+   "point": {
+    "gap": 0,
+    "pen": 0
+   },
+   "shrug": {
+    "gap": 0,
+    "pen": 0.0494
+   },
+   "handsUp": {
+    "gap": 0,
+    "pen": 0.0051
+   },
+   "fistPump": {
+    "gap": 0,
+    "pen": 0
+   },
+   "present": {
+    "gap": 0,
+    "pen": 0.0332
+   },
+   "lookBack": {
+    "gap": 0,
+    "pen": 0
+   },
+   "headDown": {
+    "gap": 0,
+    "pen": 0
+   },
+   "leanIn": {
+    "gap": 0,
+    "pen": 0
+   },
+   "armsWide": {
+    "gap": 0,
+    "pen": 0.0752
+   },
+   "recoil": {
+    "gap": 0,
+    "pen": 0.0237
+   }
+  },
+  "slide": {
+   "rbx_walk": {
+    "speed": 8.94,
+    "maxCm": 0.87,
+    "meanCm": 0.22,
+    "brushCm": 10.9
+   },
+   "rbx_run": {
+    "speed": 9.88,
+    "maxCm": 1.77,
+    "meanCm": 0.57,
+    "brushCm": 16.4
+   }
+  },
+  "fails": [],
+  "crowd": {
+   "n": 40,
+   "maxMoving": 4,
+   "cap": 4
+  },
+  "pass": true
+ },
+ "sheet": {
+  "items": [
+   "rbx_idle",
+   "rbx_walk",
+   "rbx_run",
+   "rbx_jump",
+   "rbx_sit",
+   "rbx_climb",
+   "rbx_wave",
+   "rbx_point",
+   "rbx_cheer",
+   "rbx_dance",
+   "rbx_laugh",
+   "pose point",
+   "pose shrug",
+   "pose handsUp",
+   "pose fistPump",
+   "pose present",
+   "pose lookBack",
+   "pose headDown",
+   "pose leanIn",
+   "pose armsWide",
+   "pose recoil"
+  ],
+  "have": [
+   "rbx_idle",
+   "rbx_walk",
+   "rbx_run",
+   "rbx_jump",
+   "rbx_sit",
+   "rbx_climb",
+   "rbx_wave",
+   "rbx_point",
+   "rbx_cheer",
+   "rbx_dance",
+   "rbx_laugh"
+  ],
+  "sources": {
+   "rbx_idle": "tse idle",
+   "rbx_walk": "tse walk",
+   "rbx_run": "tse run",
+   "rbx_jump": "tse jump",
+   "rbx_sit": "tse sit",
+   "rbx_climb": "tse climb",
+   "rbx_wave": "tse wave",
+   "rbx_point": "tse point",
+   "rbx_cheer": "tse cheer",
+   "rbx_dance": "tse dance",
+   "rbx_laugh": "tse laugh"
+  },
+  "pack": {
+   "loaded": 18,
+   "missing": [],
+   "visemes": [
+    "rest",
+    "o",
+    "a",
+    "mbp",
+    "e",
+    "u"
+   ]
+  },
+  "gates": {
+   "gap": 9.930136612989092e-16,
+   "pen": 0.07900297378814924,
+   "frames": 168
+  },
+  "surface": {
+   "bad": [],
+   "faceDecalIsPack": true
+  },
+  "seconds": 7.135,
+  "errors": []
+ },
+ "clip": {
+  "have": [
+   "rbx_idle",
+   "rbx_walk",
+   "rbx_run",
+   "rbx_jump",
+   "rbx_sit",
+   "rbx_climb",
+   "rbx_wave",
+   "rbx_point",
+   "rbx_cheer",
+   "rbx_dance",
+   "rbx_laugh"
+  ],
+  "pack": {
+   "loaded": 18,
+   "missing": [],
+   "visemes": [
+    "rest",
+    "o",
+    "a",
+    "mbp",
+    "e",
+    "u"
+   ]
+  },
+  "fallbacks": [
+   "prop golden_flag: coded"
+  ],
+  "gates": {
+   "gap": 1.7902648837571973e-15,
+   "pen": 0.07921998552962617,
+   "frames": 4200
+  },
+  "crowdMax": 3,
+  "cap": 3,
+  "walk": {
+   "D": 15.49991349581309,
+   "speed": 8.939320302212131
+  },
+  "timeline": [
+   "0.0 rbx_idle neutral",
+   "0.5 rbx_walk neutral",
+   "1.0 rbx_walk neutral",
+   "1.5 rbx_walk neutral",
+   "2.0 rbx_idle neutral",
+   "2.5 rbx_idle neutral|e",
+   "3.0 rbx_idle neutral|rest",
+   "3.5 rbx_idle +pose determined|mbp",
+   "4.0 rbx_idle +pose determined|a",
+   "4.5 rbx_idle +pose determined|e",
+   "5.0 rbx_idle +pose determined",
+   "5.5 rbx_wave happy",
+   "6.0 rbx_wave happy",
+   "6.5 rbx_wave happy",
+   "7.0 rbx_wave happy",
+   "7.5 rbx_wave happy",
+   "8.0 rbx_idle happy",
+   "8.5 rbx_idle happy",
+   "9.0 rbx_idle happy",
+   "9.5 rbx_idle happy"
+  ],
+  "frames": 600,
+  "seconds": 653.43,
+  "errors": []
+ },
+ "pass": {
+  "joints": true,
+  "moveGate": true,
+  "surface": true,
+  "clips": true,
+  "crowd": true,
+  "pack": true
+ }
+}
