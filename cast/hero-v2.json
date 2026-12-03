@@ -1,0 +1,43 @@
+{
+ "note": "Alias of cast/hero.json (the shipped hero since H1b); kept so H1a fixtures keep working.",
+ "HERO": {
+  "tier": "hero",
+  "body": "v5",
+  "scale": 1,
+  "skin": "#E3B9A2",
+  "hair": null,
+  "headKit": "hero2",
+  "bodyKit": "hero2",
+  "propeller": {
+   "state": "idle"
+  },
+  "faceStyle": "v6",
+  "face": "neutral",
+  "browStyle": "hero",
+  "faceDrop": 0.23,
+  "regions": {
+   "torso": {
+    "main": "#808BBB"
+   },
+   "arms": {
+    "upper": "#808BBB",
+    "lower": "#EECEBF",
+    "split": 0.85
+   },
+   "legs": {
+    "main": "#CBBDB3",
+    "shoes": "#F1F0F2",
+    "shoeFrac": 0.12
+   }
+  },
+  "expressions": [
+   "neutral",
+   "worried",
+   "scared",
+   "determined",
+   "shocked",
+   "smug"
+  ],
+  "build": "adult_m"
+ }
+}

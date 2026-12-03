@@ -1,0 +1,100 @@
+{
+ "brows": {
+  "faces": 28,
+  "bad": []
+ },
+ "browHair": {
+  "drop": 0.23,
+  "faces": {
+   "worried": {
+    "brow": [
+     0,
+     162
+    ],
+    "eye": [
+     0,
+     162
+    ]
+   },
+   "scared": {
+    "brow": [
+     0,
+     162
+    ],
+    "eye": [
+     0,
+     162
+    ]
+   },
+   "determined": {
+    "brow": [
+     0,
+     162
+    ],
+    "eye": [
+     0,
+     162
+    ]
+   },
+   "shocked": {
+    "brow": [
+     0,
+     162
+    ],
+    "eye": [
+     0,
+     162
+    ]
+   },
+   "smug": {
+    "brow": [
+     0,
+     162
+    ],
+    "eye": [
+     0,
+     162
+    ]
+   },
+   "neutral": {
+    "brow": [
+     0,
+     162
+    ],
+    "eye": [
+     0,
+     162
+    ]
+   }
+  },
+  "worstHiddenFraction": {
+   "brow": 0,
+   "eye": 0
+  },
+  "pass": true
+ },
+ "surface": {
+  "materials": 20,
+  "meshes": 29,
+  "bad": []
+ },
+ "attach": {
+  "meshes": 5,
+  "worst": 0,
+  "gaps": []
+ },
+ "joints": {
+  "pass": true,
+  "maxGap": 0,
+  "maxPen": 0.0799,
+  "maxPopDeg": 1.72
+ },
+ "gates": {
+  "surface": true,
+  "attach": true,
+  "joints": true,
+  "brows": true,
+  "browsClear": true
+ },
+ "pass": true
+}

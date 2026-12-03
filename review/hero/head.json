@@ -1,0 +1,131 @@
+{
+ "glb": {
+  "file": "avatar-style/hero/hero-hair.glb",
+  "meshes": [
+   {
+    "name": "hair_clumps",
+    "material": "hair_clumps",
+    "triangles": 3624,
+    "attributes": [
+     "POSITION",
+     "NORMAL"
+    ]
+   },
+   {
+    "name": "hair_shell",
+    "material": "hair_shell",
+    "triangles": 272,
+    "attributes": [
+     "POSITION",
+     "NORMAL"
+    ]
+   }
+  ],
+  "textures": 0,
+  "images": 0,
+  "triangles": 3896,
+  "pass": true
+ },
+ "fit": {
+  "clumps": 35,
+  "worst": 0.0149,
+  "floating": [],
+  "pass": true
+ },
+ "surface": {
+  "materials": 18,
+  "meshes": 24,
+  "bad": [],
+  "kitMeshes": [
+   "hat_crown_F5585A",
+   "hat_crown_A9E36F",
+   "hat_crown_6FCDF5",
+   "hat_brim",
+   "hat_button",
+   "prop_stem",
+   "prop_bead_0",
+   "prop_bead_1",
+   "prop_bead_2",
+   "prop_hub",
+   "prop_blade",
+   "prop_blade",
+   "hair_shell",
+   "hair_clumps"
+  ]
+ },
+ "tris": {
+  "hat": 7966,
+  "hair": 3896
+ },
+ "angles": [
+  {
+   "angle": 0,
+   "skinCovered": 0,
+   "headPx": 12245,
+   "eyesFacing": 8,
+   "eyesCovered": 0
+  },
+  {
+   "angle": 45,
+   "skinCovered": 1,
+   "headPx": 10211,
+   "eyesFacing": 8,
+   "eyesCovered": 0
+  },
+  {
+   "angle": 90,
+   "skinCovered": 0,
+   "headPx": 6538,
+   "eyesFacing": 0,
+   "eyesCovered": 0
+  },
+  {
+   "angle": 135,
+   "skinCovered": 0,
+   "headPx": 4854,
+   "eyesFacing": 0,
+   "eyesCovered": 0
+  },
+  {
+   "angle": 180,
+   "skinCovered": 0,
+   "headPx": 4578,
+   "eyesFacing": 0,
+   "eyesCovered": 0
+  },
+  {
+   "angle": 225,
+   "skinCovered": 0,
+   "headPx": 4821,
+   "eyesFacing": 0,
+   "eyesCovered": 0
+  },
+  {
+   "angle": 270,
+   "skinCovered": 0,
+   "headPx": 6560,
+   "eyesFacing": 0,
+   "eyesCovered": 0
+  },
+  {
+   "angle": 315,
+   "skinCovered": 1,
+   "headPx": 10133,
+   "eyesFacing": 8,
+   "eyesCovered": 0
+  }
+ ],
+ "joints": {
+  "pass": true,
+  "maxGap": 0,
+  "maxPen": 0.0799,
+  "maxPopDeg": 1.72
+ },
+ "gates": {
+  "surface": true,
+  "hairFit": true,
+  "hairGlb": true,
+  "joints": true
+ },
+ "pass": true
+}

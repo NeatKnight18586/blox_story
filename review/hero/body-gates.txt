@@ -1,0 +1,5 @@
+PASS character surface (20 materials, 0 bad) []
+PASS kit attachment (5 meshes, worst gap 0) []
+PASS R6 joints (gap 0, pen 0.0799)
+PASS dash brows on 28 faces []
+PASS hero brows + eyes clear of hair / hat (worst hidden fraction brow 0, eye 0; faceDrop 0.23)

@@ -195,3 +195,4 @@ export function createPost(renderer) {
     },
   };
 }
+export {NEUTRAL as GRADE_GLSL};   // HERO v2 head turntable (engine/fixtures/hero): the same Neutral / AgX + look grade outside createPost
