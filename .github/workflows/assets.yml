@@ -224,7 +224,7 @@ jobs:
           mkdir -p review/move
           node scripts/v2/movegate.js --json review/move/movegate.json | tee review/move/movegate.txt || true
           node scripts/v2/movesheet.js --out review/move --frames renders/move-clip | tee review/move/move.txt || true
-          python3 scripts/v2/sheet.py renders/move-clip --fps 60 --every-sec 1 --out review/move/move-test-sheet.png || true
+          python3 scripts/v2/sheet.py review/move/move-test.mp4 --every-sec 1 --out review/move/move-test-sheet.png || true
           mkdir -p renders/move-look; for f in 0030 0090 0150 0210 0270 0330 0390 0450 0510 0570; do cp renders/move-clip/F$f.png renders/move-look/ 2>/dev/null || true; done
           python3 scripts/v2/lookmetrics.py renders/move-look --json review/move/look.json | tee review/move/look.txt || true
           git config user.name "blox-farm"; git config user.email "actions@users.noreply.github.com"
