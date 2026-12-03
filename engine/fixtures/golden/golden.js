@@ -52,6 +52,8 @@ const heroInfo = await plastic5(T, hero.root, {hero: true}); if (S.hero.fabric) 
 const inKit = o => { for (let p = o; p; p = p.parent) if (p.name === 'hero2_head') return true; return false; };
 const heroBox = new T.Box3(); hero.root.traverse(o => { if (o.isMesh && o.name !== 'face_decal' && !inKit(o)) heroBox.union(new T.Box3().setFromObject(o)); }); const heroH = heroBox.max.y - heroBox.min.y;
 let face = null; hero.root.traverse(o => { if (o.name === 'face_decal' && !face) face = o; });
+// R2a: the whole head kit (hat + propeller + hair) box, for the volzeCU kit framing (the hat + propeller stay whole in frame)
+const kitBox = (() => { const b = new T.Box3(); hero.root.traverse(o => { if (o.isMesh && o.name !== 'face_decal' && inKit(o)) b.union(new T.Box3().setFromObject(o)); }); return b.isEmpty() ? null : b; })();
 const headBox = (() => { let hb = null; hero.root.traverse(o => { if (o.isMesh && /head/i.test(o.name + (o.parent?.name ?? '')) && o.name !== 'face_decal' && !inKit(o)) { const b = new T.Box3().setFromObject(o); hb = hb ? hb.union(b) : b; } });
   return hb ?? new T.Box3().setFromCenterAndSize(face ? face.getWorldPosition(new T.Vector3()) : new T.Vector3(...S.hero.at).add(new T.Vector3(0, heroH - .6, 0)), new T.Vector3(1.2, 1.2, 1.2)); })();
 
@@ -115,6 +117,10 @@ function frame(i, w, h) {
 const modBox = name => { const b = new T.Box3(); for (const e of loc.layout) if (e.module === name) for (const p of loc.modules[name].parts) {
     const at = new T.Vector3(...p.at).add(V(e.at)); if (p.box) b.union(new T.Box3().setFromCenterAndSize(at, V(p.box))); else if (p.cyl) b.union(new T.Box3().setFromCenterAndSize(at, V([2 * p.cyl[0], p.cyl[1], 2 * p.cyl[0]]))); }
   return {min: b.min.toArray(), max: b.max.toArray()}; };
+// the 8 corners of the kit box + its top centre (world), re-read each call (the hero is moved per shot)
+const kitPts = () => { hero.root.updateMatrixWorld(true); const v = new T.Vector3(), P = []; hero.root.traverse(o => { if (o.isMesh && o.name !== 'face_decal' && inKit(o)) { const a = o.geometry.attributes.position; for (let i = 0; i < a.count; i += 2) P.push(v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld).toArray()); } });
+  const dirs = []; for (let i = 0; i < 160; i++) { const y = 1 - 2 * (i + .5) / 160, r = Math.sqrt(1 - y * y), th = i * 2.399963; dirs.push([r * Math.cos(th), y, r * Math.sin(th)]); }   // 160 extreme points of the kit's vertices (a convex-hull sample)
+  return [...new Set(dirs.map(d => { let b = P[0], bv = -1e9; for (const p of P) { const t = p[0] * d[0] + p[1] * d[1] + p[2] * d[2]; if (t > bv) { bv = t; b = p; } } return P.indexOf(b); }))].map(i => P[i]); };
 function subjectNow() {
   const hb = headBox, c = hb.getCenter(new T.Vector3()), f = face ? face.getWorldPosition(new T.Vector3()) : c, yaw = hero.root.rotation.y;
   return {foot: hero.root.position.toArray(), top: [f.x, hb.max.y, f.z], chin: [f.x, hb.min.y, f.z], eyes: [c.x, f.y + (hero.preset?.faceDrop ? .08 : 0), c.z], face: [Math.sin(yaw), Math.cos(yaw)], headW: hb.max.x - hb.min.x, H: heroH};
@@ -123,7 +129,7 @@ const crowdHeads = members.map(m => [m.x, 4.6 * m.scale, m.z]);
 function sceneFor(s) {
   const S0 = subjectNow(), anchor = s.anchor ? modBox(s.anchor) : null, hall = modBox('hall');
   const near = crowdHeads.filter(p => Math.hypot(p[0] - S0.foot[0], p[2] - S0.foot[2]) < 14).slice(0, 40);
-  return {subject: S0, anchor, crowd: crowdHeads, layers: [...near.map((p, k) => ({name: 'crowd' + k, p})), {name: 'hall', p: [(hall.min[0] + hall.max[0]) / 2, (hall.min[1] + hall.max[1]) / 2, hall.max[2]]}, {name: 'hallTop', p: [(hall.min[0] + hall.max[0]) / 2, hall.max[1], (hall.min[2] + hall.max[2]) / 2]}]};
+  return {subject: s.kit && kitBox ? {...S0, kit: kitPts()} : S0, anchor, crowd: crowdHeads, layers: [...near.map((p, k) => ({name: 'crowd' + k, p})), {name: 'hall', p: [(hall.min[0] + hall.max[0]) / 2, (hall.min[1] + hall.max[1]) / 2, hall.max[2]]}, {name: 'hallTop', p: [(hall.min[0] + hall.max[0]) / 2, hall.max[1], (hall.min[2] + hall.max[2]) / 2]}]};
 }
 const fitOf = s => s.fit ? {at: s.fit, r: s.fitR ?? 20} : s.palette === 'volzeCU' || s.palette === 'ecu' ? {at: hero.root.position.toArray(), r: 14} : {at: [0, 0, -4], r: 50};
 const SOLVED = new Map();

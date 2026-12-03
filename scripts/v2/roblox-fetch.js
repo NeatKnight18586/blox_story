@@ -197,9 +197,16 @@ async function facepack(M) {
     const walk = (l, path) => l.forEach(x => { classes[x.className] = (classes[x.className] ?? 0) + 1; const here = [...path, x.props.Name ?? x.className];
       for (const [k, v] of Object.entries(x.props)) { const a = typeof v === 'string' ? assetId(v) : null; if (a && a !== id && /Texture|Image|Color|Map|Decal/i.test(k)) refs.push({path: here.join('/'), cls: x.className, prop: k, id: a}); }
       walk(x.children, here); });
-    walk(roots, []); rep.classes = classes; rep.rootNames = roots.map(r => r.props.Name ?? r.className).slice(0, 10); rep.refCount = refs.length;
+    walk(roots, []);
+    // the pack's structure (names + label text only, no pixels): every Part with its folder path, its TextBox labels and its Decal ids / names
+    const tree = []; const tw = (l, path) => l.forEach(x => { const here = [...path, x.props.Name ?? x.className];
+      if (x.className === 'Part' || x.className === 'MeshPart') { const texts = [], decals = []; const sub = ll => ll.forEach(y => { if (y.className === 'TextBox' || y.className === 'TextLabel') texts.push(String(y.props.Text ?? '')); if (y.className === 'Decal') decals.push({n: y.props.Name, id: assetId(y.props.Texture), face: y.props.Face}); sub(y.children); }); sub(x.children);
+        tree.push({p: here.slice(1).join('/'), t: texts.filter(Boolean), d: decals, size: x.props.Size ?? x.props.size ?? null}); }
+      else tw(x.children, here); });
+    tw(roots, []); rep.tree = tree;
+    rep.classes = classes; rep.rootNames = roots.map(r => r.props.Name ?? r.className).slice(0, 10); rep.refCount = refs.length;
     const seen = new Set();
-    for (const r of refs) { if (seen.has(r.id)) continue; seen.add(r.id); if (items.length >= 400) break; await sleep(120);
+    for (const r of refs) { if (seen.has(r.id)) continue; seen.add(r.id); if (items.length >= 900) break; await sleep(120);
       const t = await texture(r.id, 'face pack image'); const f = t ? readFileSync(join(CACHE, t.file)) : null;
       items.push({name: r.path.split('/').slice(-2).join('/'), cls: r.cls, prop: r.prop, id: r.id, file: t?.file ?? null, size: f ? pngSize(f) : null, ok: !!t}); }
   } else rep.why = 'unexpected kind ' + rep.kind;
@@ -222,7 +229,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       report.verify[kind] = row; console.log(`verify ${kind} ${id}: ${row.ok ? 'OK ' + row.kind + ' ' + row.bytes + ' B' : 'NO http ' + row.http + ' ' + row.why}`, row.refs ? row.refs.map(r => `${r.id}:${r.ok ? r.kind : 'NO ' + r.http}`).join(' ') : '');
     }
   }
-  if (flag('--facepack')) { report.facepack = await facepack(M); const f = report.facepack; console.log('facepack', f.id, f.ok ? `${f.kind} ${f.bytes} B, ${f.items} image refs, ${f.fetched} fetched, sizes ${f.sizes.join(' ')}, classes ${JSON.stringify(f.classes)}` : 'NO ' + f.why); mkdirSync('review/faces', {recursive: true}); writeFileSync('review/faces/facepack.json', JSON.stringify(f, null, 1)); }
+  if (flag('--facepack')) { report.facepack = await facepack(M); const f = report.facepack; console.log('facepack', f.id, f.ok ? `${f.kind} ${f.bytes} B, ${f.items} image refs, ${f.fetched} fetched, sizes ${f.sizes.join(' ')}, classes ${JSON.stringify(f.classes)}` : 'NO ' + f.why); mkdirSync('review/faces', {recursive: true}); { const {tree, list, ...rest} = f; writeFileSync('review/faces/facepack.json', JSON.stringify(rest, null, 1)); writeFileSync('review/faces/facepack-tree.json', JSON.stringify({tree, list})); } }
   if (flag('--discover')) { report.discover = await discover(M); writeFileSync(join(CACHE, 'candidates.json'), JSON.stringify(report.discover, null, 1)); console.log('discover', report.discover.hair.length, 'hairs', report.discover.prop.length, 'props', JSON.stringify(report.discover.tries)); }
   const want = [...M.hair.map(h => ({...h, kind: 'hair'})), ...M.props.map(p => ({...p, kind: 'prop'})), ...M.animations.ids.map(a => ({...a, kind: 'animation'}))];
   if (flag('--candidates') && existsSync(join(CACHE, 'candidates.json'))) { const C = JSON.parse(readFileSync(join(CACHE, 'candidates.json'), 'utf8')); const have = new Set(want.map(w => w.id));

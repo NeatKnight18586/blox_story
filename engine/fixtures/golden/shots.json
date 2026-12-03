@@ -334,7 +334,7 @@
     "color": "#e4eeff",
     "intensity": 7.0
    },
-   "note": "Volze CU: face 30\u201340 % of the height, eyes on the third, centred, 3/4 turn, crowd + Hall soft behind",
+   "note": "Volze CU, R2a kit framing: the WHOLE hat + propeller in frame (frame = hat + head + shoulders), face 28-32 % of the height, torso <= 30 %, the world visible on both sides, 3/4 turn, crowd + Hall soft behind",
    "key": {
     "from": [
      2.5,
@@ -343,7 +343,8 @@
     ],
     "color": "#fff1dc",
     "intensity": 5.0
-   }
+   },
+   "kit": true
   },
   {
    "id": "G3_highDrone",
@@ -420,7 +421,8 @@
      "color": "#fff1dc",
      "intensity": 5.0
     },
-    "bias": 0.5
+    "bias": 0.5,
+    "kit": true
    },
    {
     "id": "lift",

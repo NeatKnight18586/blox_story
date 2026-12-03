@@ -1,5 +1,5 @@
 {
- "_doc": "R1 ROBLOX ASSET LAYER manifest (owner D5-D10, docs/STUDY_VOLZE.md \u00a710). IDS AND NAMES ONLY: the files live in the farm cache + gitignored assets/roblox/ (D6). hair = crowd + side characters only (D7/D8); props at real-world height in studs (D9); animations listed, R2 plays them. scripts/v2/roblox-fetch.js downloads; engine/roblox.js loads.",
+ "_doc": "R1 ROBLOX ASSET LAYER manifest (owner D5-D10, docs/STUDY_VOLZE.md \u00a710). IDS AND NAMES ONLY: the files live in the farm cache + gitignored assets/roblox/ (D6). hair = crowd + side characters only (D7/D8); props at real-world height in studs (D9); animations listed, R2 plays them. scripts/v2/roblox-fetch.js downloads; engine/roblox.js loads. D12 (calm crowd hair): hairs flagged use:false + dropped are not drawn; the used set is black / brown / blonde only, red-orange-auburn 0 %.",
  "tse": {
   "repo": "https://github.com/CocajolaOffical/town-story-engine",
   "commit": "709befbdfc002d8065014fffa1e86fe174f5b930"
@@ -62,17 +62,19 @@
   {
    "id": 74692916709346,
    "source": "tse",
-   "use": true,
+   "use": false,
    "name": "red layered bob",
-   "tone": "#721218"
+   "tone": "#721218",
+   "dropped": "D12 calm crowd hair: red"
   },
   {
    "id": 63690008,
    "source": "tse",
-   "use": true,
+   "use": false,
    "name": "Pal Hair",
    "tone": "#673503",
-   "creator": "Roblox"
+   "creator": "Roblox",
+   "dropped": "D12 calm crowd hair: orange-auburn"
   },
   {
    "id": 15069727041,
@@ -129,16 +131,18 @@
    "name": "Kate Hair",
    "creator": "Roblox",
    "source": "catalog",
-   "use": true,
-   "tone": "#8d1f0a"
+   "use": false,
+   "tone": "#8d1f0a",
+   "dropped": "D12 calm crowd hair: red"
   },
   {
    "id": 2956239660,
    "name": "Belle Of Belfast Long Red Hair",
    "creator": "Roblox",
    "source": "catalog",
-   "use": true,
-   "tone": "#6f1b02"
+   "use": false,
+   "tone": "#6f1b02",
+   "dropped": "D12 calm crowd hair: red"
   },
   {
    "id": 16630147,
