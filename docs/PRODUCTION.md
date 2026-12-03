@@ -61,6 +61,7 @@ F6. Review full-size pages, never shrunken montages: errors hide when thumbnails
 E11. Stage FOR the camera (blocking before cameras): groups sit/stand in an open half-circle with the open side to camera (theatre staging), ≥ 1.5 studs between kids, faces cheated toward the lens; actors may be re-blocked per row. Cameras are searched only after blocking. A row with no clean candidate means re-block, not re-rule.
 F7. Code style (repeat bug, cost many fix loops): never put a `//` comment at the end of a code line, in JS or GLSL; comments go on their own line. After every edit, grep the changed lines for code after `//`.
 F8. Roblox items (R1): verify every Roblox id on the farm and judge it on a 390 px sheet before curating; the Open Cloud key refuses some Creator Store items (403) and some unions arrive physics-only, so curate from what actually renders, never from names. Roblox files never enter git (D6).
+F9. Walking R6 actors: never set ground speed by hand; the root travels with the planted foot (engine/rbxclips.js stride travel, gate scripts/v2/movegate.js ≤ 2 cm/frame). A crowd that fills a phone frame darkens it: run lookmetrics on every new clip, not only on stills.
 E12. Frame 0 = the spectacle: the episode's bizarre asset (creature, giant, impossible image) is on screen in the FIRST frame, shocking or curious within 1 s (e.g. ECU of its eyes → pull back to reveal scale, characters unaware). Cold viewers swipe by 2–3 s; never make them wait.
 
 ## G. Quality bar + 99 Nights post-mortem (owner, 2026-12-03; read before EVERY episode)
