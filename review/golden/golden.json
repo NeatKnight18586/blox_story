@@ -4,7 +4,7 @@
  "shots": [
   {
    "shot": "G1_superwide",
-   "sPerFrame": 2.732,
+   "sPerFrame": 2.801,
    "pos": [
     -2.64,
     30,
@@ -28,6 +28,12 @@
      "face": 0.0158,
      "eyeY": 0.7535,
      "faceX": 0.5,
+     "head": {
+      "x0": 0.473,
+      "x1": 0.5269,
+      "y0": 0.7455,
+      "y1": 0.7614
+     },
      "headInside": true,
      "bodyInside": true,
      "subjectDepth": 30.6144,
@@ -41,7 +47,7 @@
   },
   {
    "shot": "G2_volzeCU",
-   "sPerFrame": 3.625,
+   "sPerFrame": 3.729,
    "pos": [
     -2,
     4.36,
@@ -66,6 +72,12 @@
      "face": 0.37,
      "eyeY": 0.3333,
      "faceX": 0.5,
+     "head": {
+      "x0": 0.051,
+      "x1": 0.949,
+      "y0": 0.1462,
+      "y1": 0.5163
+     },
      "headInside": true,
      "bodyInside": false,
      "subjectDepth": 3.8295,
@@ -78,7 +90,7 @@
   },
   {
    "shot": "G3_highDrone",
-   "sPerFrame": 2.419,
+   "sPerFrame": 2.481,
    "pos": [
     -2.32,
     34,
@@ -102,6 +114,12 @@
      "face": 0.0061,
      "eyeY": 0.7736,
      "faceX": 0.5,
+     "head": {
+      "x0": 0.4575,
+      "x1": 0.5425,
+      "y0": 0.7705,
+      "y1": 0.7766
+     },
      "headInside": true,
      "bodyInside": true,
      "subjectDepth": 28.2537,
@@ -114,7 +132,7 @@
    }
   }
  ],
- "loadSeconds": 1.08,
+ "loadSeconds": 1.103,
  "build": {
   "fallbacks": [
    "prop golden_flag: coded"
@@ -131,14 +149,14 @@
   "bake": {
    "meshes": 489,
    "vertices": 40664,
-   "ms": 152
+   "ms": 128
   },
   "props": {
    "models": 38,
    "coded": 3
   },
   "prims": 494,
-  "ms": 485,
+  "ms": 500,
   "horizon": [
    0.378,
    0.449,
@@ -162,7 +180,7 @@
    "hairStyles": 12,
    "shirtFabrics": 6,
    "pantFabrics": 4,
-   "outfits": 338
+   "outfits": 306
   },
   "crowdMinGap": 0.317,
   "bust": {
@@ -178,7 +196,7 @@
   "frames": 360,
   "w": 270,
   "h": 480,
-  "seconds": 581.617,
+  "seconds": 595.821,
   "blurFrames": 65,
   "blur": [
    [
