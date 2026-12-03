@@ -28,3 +28,6 @@ evidence/studio-characters/hair/
 stories/*/build/
 .cache/
 stories/*/logs/
+
+# R1 ROBLOX (owner D6, public repo): Roblox meshes, textures, animations and models live only in the farm cache + here
+assets/roblox/

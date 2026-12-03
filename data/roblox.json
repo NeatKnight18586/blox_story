@@ -1,0 +1,342 @@
+{
+ "_doc": "R1 ROBLOX ASSET LAYER manifest (owner D5-D10, docs/STUDY_VOLZE.md \u00a710). IDS AND NAMES ONLY: the files live in the farm cache + gitignored assets/roblox/ (D6). hair = crowd + side characters only (D7/D8); props at real-world height in studs (D9); animations listed, R2 plays them. scripts/v2/roblox-fetch.js downloads; engine/roblox.js loads.",
+ "tse": {
+  "repo": "https://github.com/CocajolaOffical/town-story-engine",
+  "commit": "709befbdfc002d8065014fffa1e86fe174f5b930"
+ },
+ "verify": {
+  "hair": 376548738,
+  "prop": 14874085291,
+  "animation": 180435571
+ },
+ "hair": [
+  {
+   "id": 119537025570923,
+   "source": "tse"
+  },
+  {
+   "id": 14770789212,
+   "source": "tse"
+  },
+  {
+   "id": 106533599599015,
+   "source": "tse"
+  },
+  {
+   "id": 106851539565182,
+   "source": "tse"
+  },
+  {
+   "id": 90827338006970,
+   "source": "tse"
+  },
+  {
+   "id": 11111488248,
+   "source": "tse"
+  },
+  {
+   "id": 15280099803,
+   "source": "tse"
+  },
+  {
+   "id": 86095903432829,
+   "source": "tse"
+  },
+  {
+   "id": 5919566275,
+   "source": "tse"
+  },
+  {
+   "id": 16768366082,
+   "source": "tse"
+  },
+  {
+   "id": 74671705389941,
+   "source": "tse"
+  },
+  {
+   "id": 17844708555,
+   "source": "tse"
+  },
+  {
+   "id": 10154313766,
+   "source": "tse"
+  },
+  {
+   "id": 14603381296,
+   "source": "tse"
+  },
+  {
+   "id": 6794704014,
+   "source": "tse"
+  },
+  {
+   "id": 76933646020995,
+   "source": "tse"
+  },
+  {
+   "id": 74692916709346,
+   "source": "tse"
+  },
+  {
+   "id": 114139072462798,
+   "source": "tse"
+  },
+  {
+   "id": 1080951,
+   "source": "tse"
+  },
+  {
+   "id": 63690008,
+   "source": "tse"
+  },
+  {
+   "id": 15069727041,
+   "source": "tse"
+  },
+  {
+   "id": 89711929575333,
+   "source": "tse"
+  },
+  {
+   "id": 101712749746998,
+   "source": "tse"
+  },
+  {
+   "id": 91787485086383,
+   "source": "tse"
+  },
+  {
+   "id": 84479358119746,
+   "source": "tse"
+  },
+  {
+   "id": 95848089772705,
+   "source": "tse"
+  },
+  {
+   "id": 18612807700,
+   "source": "tse"
+  },
+  {
+   "id": 1081366,
+   "source": "tse"
+  },
+  {
+   "id": 96968594526885,
+   "source": "tse"
+  },
+  {
+   "id": 71242032892085,
+   "source": "tse"
+  },
+  {
+   "id": 139952763739095,
+   "source": "tse"
+  },
+  {
+   "id": 97923423950017,
+   "source": "tse"
+  },
+  {
+   "id": 5645317235,
+   "source": "tse"
+  },
+  {
+   "id": 13395037201,
+   "source": "tse"
+  },
+  {
+   "id": 112754742554681,
+   "source": "tse"
+  },
+  {
+   "id": 120285082486114,
+   "source": "tse"
+  },
+  {
+   "id": 129917196677493,
+   "source": "tse"
+  },
+  {
+   "id": 115390884320053,
+   "source": "tse"
+  },
+  {
+   "id": 9343077757,
+   "source": "tse"
+  },
+  {
+   "id": 78195816190825,
+   "source": "tse"
+  },
+  {
+   "id": 6413944746,
+   "source": "tse"
+  },
+  {
+   "id": 10376960504,
+   "source": "tse"
+  },
+  {
+   "id": 12596049503,
+   "source": "tse"
+  },
+  {
+   "id": 14921100234,
+   "source": "tse"
+  },
+  {
+   "id": 82104552249669,
+   "source": "tse"
+  },
+  {
+   "id": 10934249985,
+   "source": "tse"
+  },
+  {
+   "id": 82563746282309,
+   "source": "tse"
+  },
+  {
+   "id": 376548738,
+   "name": "Brown Charmer Hair",
+   "creator": "Roblox",
+   "source": "catalog"
+  }
+ ],
+ "props": [
+  {
+   "id": 14874085291,
+   "name": "Park Bench",
+   "height": 2.9,
+   "source": "tse"
+  },
+  {
+   "id": 393609716,
+   "name": "Picnic bench",
+   "height": 2.8,
+   "source": "tse"
+  },
+  {
+   "id": 15077974482,
+   "name": "StreetLamp_A",
+   "height": 12,
+   "source": "tse"
+  },
+  {
+   "id": 9523877223,
+   "name": "Park Trash Can",
+   "height": 3.4,
+   "source": "tse"
+  },
+  {
+   "id": 16368315268,
+   "name": "MailBox",
+   "height": 4.2,
+   "source": "tse"
+  },
+  {
+   "id": 115166383514065,
+   "name": "Picket fence",
+   "height": 3.2,
+   "source": "tse"
+  },
+  {
+   "id": 14355085874,
+   "name": "Hedge_Bush_Long",
+   "height": 3.4,
+   "source": "tse"
+  },
+  {
+   "id": 1353190583,
+   "name": "Flower Bush",
+   "height": 2.6,
+   "source": "tse"
+  },
+  {
+   "id": 5003870763,
+   "name": "Bush",
+   "height": 3.2,
+   "source": "tse"
+  },
+  {
+   "id": 9053621191,
+   "name": "Flower Bed",
+   "height": 1.6,
+   "source": "tse"
+  },
+  {
+   "id": 14012601044,
+   "name": "School Cafeteria Table",
+   "height": 2.6,
+   "source": "tse"
+  },
+  {
+   "id": 13060448511,
+   "name": "School Chair and Desk",
+   "height": 2.8,
+   "source": "tse"
+  },
+  {
+   "id": 15077805709,
+   "name": "Bookshelf",
+   "height": 6.0,
+   "source": "tse"
+  },
+  {
+   "id": 10904552162,
+   "name": "SnackVendingMachine",
+   "height": 6.4,
+   "source": "tse"
+  },
+  {
+   "id": 118079122259276,
+   "name": "Playground",
+   "height": 9.0,
+   "source": "tse"
+  }
+ ],
+ "animations": {
+  "r6json": "anims/r6.json",
+  "ids": [
+   {
+    "id": 180435571,
+    "name": "idle (Animate)",
+    "source": "catalog"
+   },
+   {
+    "id": 180426354,
+    "name": "walk (Animate)",
+    "source": "catalog"
+   },
+   {
+    "id": 128777973,
+    "name": "wave (Animate)",
+    "source": "catalog"
+   }
+  ]
+ },
+ "discover": {
+  "hairSearch": [
+   "https://catalog.roblox.com/v2/search/items/details?Category=4&Subcategory=20&CreatorName=Roblox&SortType=1&Limit=30",
+   "https://catalog.roblox.com/v1/search/items/details?Category=4&Subcategory=20&CreatorName=Roblox&SortType=1&Limit=30"
+  ],
+  "propKeywords": [
+   "park bench",
+   "street lamp",
+   "trash can",
+   "wooden table",
+   "wooden chair",
+   "mailbox",
+   "wooden fence",
+   "wooden crate",
+   "potted plant",
+   "sign post",
+   "barrel",
+   "fire hydrant",
+   "planter",
+   "bollard"
+  ]
+ }
+}
