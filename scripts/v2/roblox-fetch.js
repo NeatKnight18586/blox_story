@@ -23,7 +23,6 @@ const argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf(k);
 const MANIFEST = arg('--manifest', 'data/roblox.json'), CACHE = arg('--cache', 'assets/roblox'), TSE = arg('--tse', null), REPORT = arg('--report', null);
 const KEY = process.env.ROBLOX_API_KEY || '';
 const zstd = (b, n) => { if (!zlib.zstdDecompressSync) throw new Error('this Node has no zstd (need ≥ 22.15)'); return new Uint8Array(zlib.zstdDecompressSync(b)); };
-for (const d of ['cache', 'items', 'tex', 'anims']) mkdirSync(join(CACHE, d), {recursive: true});
 
 // ---- download routes ------------------------------------------------------------------------------------------------------------
 const log = [];
@@ -185,6 +184,7 @@ async function discover(M) {
 
 // ---- main ---------------------------------------------------------------------------------------------------------------------
 if (import.meta.url === `file://${process.argv[1]}`) {
+  for (const d of ['cache', 'items', 'tex', 'anims']) mkdirSync(join(CACHE, d), {recursive: true});
   const M = JSON.parse(readFileSync(MANIFEST, 'utf8')), report = {key: KEY ? 'present' : 'absent', node: process.version, zstd: !!zlib.zstdDecompressSync};
   if (flag('--verify')) {
     report.verify = {};

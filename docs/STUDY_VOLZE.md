@@ -176,3 +176,12 @@ D2 camera: the format-8 lowWide gates (lens 0.60–0.75 × subject height, 5–8
 D3 hook: frame 0 = the bizarre creature / impossible thing; its scale revealed by 3 s. (Owner read "hero" as the creature; the
    recurring hero's own on-screen time stays at RULEBOOK §4's 10 s until the owner decides.)
 D4 time of day: decided per episode; V1 brightness still applies at night.
+D5 Roblox items (owner 2026-12-03): we use real Roblox items (owner's call); never items with brand logos or text marks (Decals, Textures and
+   GUIs are never digested, so a prop never draws its printed text; each curated item is checked on review/roblox/*.png).
+D6 NEVER COMMIT ROBLOX FILES (the repo is public): Roblox meshes, textures, animations and models live only in the farm cache (actions/cache
+   `roblox-*`) and the gitignored assets/roblox/. The repo holds our code + data/roblox.json (ids, names, creators, heights). `npm test` runs
+   tests/roblox-tracked.js: FAIL if any file under assets/roblox/ (or any .rbxm/.rbxmx/.mesh) is tracked.
+D7 The hero keeps OUR hat, hair, face and Casual paint outfit: no Roblox item on the hero (the character-surface gate FAILs one).
+D8 Crowd + side characters wear real Roblox hair (data/roblox.json `use`, picked by seed); their clothing stays our flat paint (paint5).
+D9 Roblox PROPS may be placed in our realistic CC0 world, at real-world height. No whole Roblox maps.
+D10 The renderer stays three.js (Roblox files are read by the vendored BlockRig readers, third_party/blockrig, MIT).

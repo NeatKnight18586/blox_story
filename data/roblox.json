@@ -12,289 +12,467 @@
  "hair": [
   {
    "id": 119537025570923,
-   "source": "tse"
+   "source": "tse",
+   "use": true,
+   "name": "curly brown",
+   "tone": "#533c2e"
   },
   {
    "id": 14770789212,
-   "source": "tse"
+   "source": "tse",
+   "use": true,
+   "name": "Two-Tone Clipped Messy Hair Bun",
+   "tone": "#6c5449"
   },
   {
    "id": 106533599599015,
-   "source": "tse"
+   "source": "tse",
+   "use": true,
+   "name": "black bob",
+   "tone": "#0d0d0d"
   },
   {
    "id": 106851539565182,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#000000"
   },
   {
    "id": 90827338006970,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#1da9af"
   },
   {
    "id": 11111488248,
-   "source": "tse"
+   "source": "tse",
+   "use": true,
+   "name": "black spiky",
+   "tone": "#131313"
   },
   {
    "id": 15280099803,
-   "source": "tse"
+   "source": "tse",
+   "use": true,
+   "name": "buzz cut",
+   "tone": "#412c1f"
   },
   {
    "id": 86095903432829,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#858585"
   },
   {
    "id": 5919566275,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#4d6f3e"
   },
   {
    "id": 16768366082,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "name": "red braids",
+   "tone": "#6a1a14"
   },
   {
    "id": 74671705389941,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#533221"
   },
   {
    "id": 17844708555,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#a19590"
   },
   {
    "id": 10154313766,
-   "source": "tse"
+   "source": "tse",
+   "use": true,
+   "name": "long brown",
+   "tone": "#51372e"
   },
   {
    "id": 14603381296,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "name": "blond spiky",
+   "tone": "#cfae93"
   },
   {
    "id": 6794704014,
-   "source": "tse"
+   "source": "tse",
+   "use": true,
+   "name": "black side part",
+   "tone": "#181818"
   },
   {
    "id": 76933646020995,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#eec2a6"
   },
   {
    "id": 74692916709346,
-   "source": "tse"
+   "source": "tse",
+   "use": true,
+   "name": "red layered bob",
+   "tone": "#701116"
   },
   {
    "id": 114139072462798,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#6f706e"
   },
   {
    "id": 1080951,
-   "source": "tse"
+   "source": "tse",
+   "use": false
   },
   {
    "id": 63690008,
-   "source": "tse"
+   "source": "tse",
+   "use": true,
+   "name": "Pal Hair",
+   "tone": "#663403"
   },
   {
    "id": 15069727041,
-   "source": "tse"
+   "source": "tse",
+   "use": true,
+   "name": "black curly afro",
+   "tone": "#1a1a1a"
   },
   {
    "id": 89711929575333,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#706f14"
   },
   {
    "id": 101712749746998,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#7e7e7e"
   },
   {
    "id": 91787485086383,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#efefef"
   },
   {
    "id": 84479358119746,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#4f4f50"
   },
   {
    "id": 95848089772705,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#c40b0d"
   },
   {
    "id": 18612807700,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#301c15"
   },
   {
    "id": 1081366,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#9e8aa4"
   },
   {
    "id": 96968594526885,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#d6d6d6"
   },
   {
    "id": 71242032892085,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#1bacca"
   },
   {
    "id": 139952763739095,
-   "source": "tse"
+   "source": "tse",
+   "use": true,
+   "name": "black messy",
+   "tone": "#0d0d0d"
   },
   {
    "id": 97923423950017,
-   "source": "tse"
+   "source": "tse",
+   "use": false
   },
   {
    "id": 5645317235,
-   "source": "tse"
+   "source": "tse",
+   "use": true,
+   "name": "Sam Hair",
+   "tone": "#c59866"
   },
   {
    "id": 13395037201,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#313232"
   },
   {
    "id": 112754742554681,
-   "source": "tse"
+   "source": "tse",
+   "use": true,
+   "name": "black floral bun",
+   "tone": "#0d0d0d"
   },
   {
    "id": 120285082486114,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#f5d9c8"
   },
   {
    "id": 129917196677493,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#090909"
   },
   {
    "id": 115390884320053,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#d93e3e"
   },
   {
    "id": 9343077757,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#eeeded"
   },
   {
    "id": 78195816190825,
-   "source": "tse"
+   "source": "tse",
+   "use": true,
+   "name": "black wavy",
+   "tone": "#131416"
   },
   {
    "id": 6413944746,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#cc787b"
   },
   {
    "id": 10376960504,
-   "source": "tse"
+   "source": "tse",
+   "use": true,
+   "name": "Messy Hair",
+   "tone": "#4e331f"
   },
   {
    "id": 12596049503,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#3c2011"
   },
   {
    "id": 14921100234,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#717171"
   },
   {
    "id": 82104552249669,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#232323"
   },
   {
    "id": 10934249985,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "tone": "#e7bd2c"
   },
   {
    "id": 82563746282309,
-   "source": "tse"
+   "source": "tse",
+   "use": false,
+   "name": "pink hair buns",
+   "tone": "#e59dac"
   },
   {
    "id": 376548738,
    "name": "Brown Charmer Hair",
    "creator": "Roblox",
-   "source": "catalog"
+   "source": "catalog",
+   "use": true
+  },
+  {
+   "id": 451220849,
+   "name": "Lavender Updo",
+   "creator": "Roblox",
+   "source": "catalog",
+   "use": false
+  },
+  {
+   "id": 451221329,
+   "name": "True Blue Hair",
+   "creator": "Roblox",
+   "source": "catalog",
+   "use": false
+  },
+  {
+   "id": 62724852,
+   "name": "Chestnut Bun",
+   "creator": "Roblox",
+   "source": "catalog",
+   "use": false
   }
  ],
  "props": [
   {
    "id": 14874085291,
    "name": "Park Bench",
-   "height": 2.9,
-   "source": "tse"
+   "creator": "Tammy5632",
+   "height": 3.0,
+   "source": "store",
+   "use": true
   },
   {
    "id": 393609716,
-   "name": "Picnic bench",
+   "name": "Picnic Bench",
+   "creator": "AeliteOfficial",
    "height": 2.8,
-   "source": "tse"
+   "source": "tse",
+   "use": true
   },
   {
-   "id": 15077974482,
-   "name": "StreetLamp_A",
-   "height": 12,
-   "source": "tse"
+   "id": 14212653287,
+   "name": "Street Lamp",
+   "creator": "9bsts",
+   "height": 12.0,
+   "source": "store",
+   "use": true
   },
   {
    "id": 9523877223,
    "name": "Park Trash Can",
+   "creator": "Disruptive Industries",
    "height": 3.4,
-   "source": "tse"
+   "source": "tse",
+   "use": true
   },
   {
-   "id": 16368315268,
-   "name": "MailBox",
+   "id": 7492027100,
+   "name": "Metal Trash Can",
+   "creator": "TacoMcRocco",
+   "height": 3.4,
+   "source": "store",
+   "use": true
+  },
+  {
+   "id": 14003564911,
+   "name": "Old Wooden Table",
+   "creator": "zzz_1551",
+   "height": 2.7,
+   "source": "store",
+   "use": true
+  },
+  {
+   "id": 4141528973,
+   "name": "Wooden Chair",
+   "creator": "bearduckmonkey",
+   "height": 3.6,
+   "source": "store",
+   "use": true
+  },
+  {
+   "id": 10297434383,
+   "name": "Mailbox",
+   "creator": "SplatooonGO",
    "height": 4.2,
-   "source": "tse"
+   "source": "store",
+   "use": true
   },
   {
    "id": 115166383514065,
-   "name": "Picket fence",
+   "name": "Picket Fence",
+   "creator": "charlotttEridge801",
    "height": 3.2,
-   "source": "tse"
+   "source": "tse",
+   "use": true
   },
   {
-   "id": 14355085874,
-   "name": "Hedge_Bush_Long",
-   "height": 3.4,
-   "source": "tse"
-  },
-  {
-   "id": 1353190583,
-   "name": "Flower Bush",
-   "height": 2.6,
-   "source": "tse"
-  },
-  {
-   "id": 5003870763,
-   "name": "Bush",
-   "height": 3.2,
-   "source": "tse"
-  },
-  {
-   "id": 9053621191,
-   "name": "Flower Bed",
-   "height": 1.6,
-   "source": "tse"
-  },
-  {
-   "id": 14012601044,
-   "name": "School Cafeteria Table",
-   "height": 2.6,
-   "source": "tse"
-  },
-  {
-   "id": 13060448511,
-   "name": "School Chair and Desk",
-   "height": 2.8,
-   "source": "tse"
-  },
-  {
-   "id": 15077805709,
-   "name": "Bookshelf",
+   "id": 16528184461,
+   "name": "Wooden Fence",
+   "creator": "2races",
    "height": 6.0,
-   "source": "tse"
+   "source": "store",
+   "use": true
   },
   {
-   "id": 10904552162,
-   "name": "SnackVendingMachine",
-   "height": 6.4,
-   "source": "tse"
+   "id": 8419520099,
+   "name": "Wooden Crate",
+   "creator": "TicTacimabigmac",
+   "height": 2.6,
+   "source": "store",
+   "use": true
   },
   {
-   "id": 118079122259276,
-   "name": "Playground",
-   "height": 9.0,
-   "source": "tse"
+   "id": 13018691172,
+   "name": "Barrels and Crates",
+   "creator": "Ashbashthesmash",
+   "height": 5.0,
+   "source": "store",
+   "use": true
+  },
+  {
+   "id": 8704290264,
+   "name": "Potted Plant",
+   "creator": "d_ytme",
+   "height": 4.5,
+   "source": "store",
+   "use": true
+  },
+  {
+   "id": 13549877423,
+   "name": "Potted Tree",
+   "creator": "Chuba7",
+   "height": 7.0,
+   "source": "store",
+   "use": true
+  },
+  {
+   "id": 11935183890,
+   "name": "Wooden Sign Post (blank)",
+   "creator": "ImAvafe",
+   "height": 6.0,
+   "source": "store",
+   "use": true
+  },
+  {
+   "id": 470991413,
+   "name": "Fire Hydrant",
+   "creator": "Beyond The Block Development",
+   "height": 2.6,
+   "source": "store",
+   "use": true
+  },
+  {
+   "id": 2210667961,
+   "name": "Planter with Flowers",
+   "creator": "FizzyKitty28",
+   "height": 3.0,
+   "source": "store",
+   "use": true
   }
  ],
  "animations": {
@@ -319,25 +497,11 @@
  },
  "discover": {
   "hairSearch": [
-   "https://catalog.roblox.com/v1/search/items?category=Accessories&subcategory=HairAccessories&creatorName=Roblox&sortType=1&limit=30",
-   "https://catalog.roblox.com/v1/search/items?category=Accessories&subcategory=HairAccessories&creatorType=User&creatorTargetId=1&sortType=2&limit=30",
-   "https://catalog.roblox.com/v1/search/items?category=Accessories&subcategory=HairAccessories&sortType=1&limit=30"
+   "https://catalog.roblox.com/v2/search/items/details?Category=11&Subcategory=20&CreatorName=Roblox&SortType=1&Limit=30",
+   "https://catalog.roblox.com/v2/search/items/details?Category=11&Subcategory=20&SortType=1&Limit=30",
+   "https://catalog.roblox.com/v1/search/items?category=11&subcategory=20&creatorName=Roblox&sortType=1&limit=30",
+   "https://catalog.roblox.com/v1/search/items/details?Category=11&Subcategory=20&CreatorName=Roblox&SortType=1&Limit=30"
   ],
-  "propKeywords": [
-   "park bench",
-   "street lamp",
-   "trash can",
-   "wooden table",
-   "wooden chair",
-   "mailbox",
-   "wooden fence",
-   "wooden crate",
-   "potted plant",
-   "sign post",
-   "barrel",
-   "fire hydrant",
-   "planter",
-   "bollard"
-  ]
+  "propKeywords": []
  }
 }

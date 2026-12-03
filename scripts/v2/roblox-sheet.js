@@ -8,14 +8,14 @@ import {execFileSync} from 'node:child_process';
 import {launch} from './browser.js';
 import {startServer} from './server.js';
 
-const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; }, CAND = process.argv.includes('--candidates');
+const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; }, CAND = process.argv.includes('--candidates') ? (process.argv[process.argv.indexOf('--candidates') + 1] === 'hair' ? 'hair' : '1') : null;
 const OUT = arg('--out', 'review/roblox'), TILES = arg('--tiles', 'renders/roblox'), S = 390;
 mkdirSync(OUT, {recursive: true}); mkdirSync(`${TILES}/hair`, {recursive: true}); mkdirSync(`${TILES}/props`, {recursive: true});
 const server = await startServer(process.cwd()), browser = await launch(), errors = [];
 let R;
 try {
   const page = await browser.newPage({viewport: {width: 400, height: 400}}); page.on('pageerror', e => errors.push(e.message)); page.on('console', m => m.type() === 'error' && errors.push(m.text()));
-  await page.goto(`${server.url}/engine/fixtures/roblox/index.html${CAND ? '?candidates=1' : ''}`); await page.waitForFunction(() => window.__rbx || null, null, {timeout: 600000});
+  await page.goto(`${server.url}/engine/fixtures/roblox/index.html${CAND ? '?candidates=' + CAND : ''}`); await page.waitForFunction(() => window.__rbx || null, null, {timeout: 600000});
   R = await page.evaluate(() => ({hairs: window.__rbx.hairs, props: window.__rbx.props, clips: window.__rbx.clips, surface: window.__rbx.surface()}));
   for (let i = 0; i < R.hairs.length; i++) {
     const png = await page.evaluate(([i, s]) => window.__rbx.hair(i, s, s), [i, S]); writeFileSync(`${TILES}/hair/${i}.png`, Buffer.from(png.split(',')[1], 'base64'));

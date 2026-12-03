@@ -10,9 +10,9 @@ import {setFaceSet6, setDashBrows6} from '../../../avatar-style/faces6.js';
 import {loadManifest, loadItem, robloxHair, robloxProp, robloxClipList, robloxMapAllowed, ROBLOX_DIR} from '../../roblox.js';
 
 const q = new URLSearchParams(location.search), base = new URL('../../../', import.meta.url);
-const M = await loadManifest(base), cands = q.get('candidates') === '1' ? await fetch(new URL(ROBLOX_DIR + 'candidates.json', base)).then(r => r.json()).catch(() => ({hair: [], prop: []})) : {hair: [], prop: []};
-const hairIds = q.get('ids') ? q.get('ids').split(',').map(Number) : [...M.hair.filter(h => h.use !== false).map(h => h.id), ...cands.hair.map(h => h.id)];
-const propRows = q.get('props') ? q.get('props').split(',').map(id => ({id: +id})) : [...M.props.filter(p => p.use !== false), ...cands.prop];
+const M = await loadManifest(base), cands = q.get('candidates') ? await fetch(new URL(ROBLOX_DIR + 'candidates.json', base)).then(r => r.json()).catch(() => ({hair: [], prop: []})) : {hair: [], prop: []};
+const hairIds = q.get('ids') ? q.get('ids').split(',').map(Number) : [...M.hair.filter(h => h.use).map(h => h.id), ...cands.hair.filter(h => !M.hair.some(x => x.id === h.id)).map(h => h.id), ...(q.get('candidates') ? M.hair.filter(h => !h.use && h.source === 'catalog').map(h => h.id) : [])];
+const propRows = q.get('props') ? q.get('props').split(',').map(id => ({id: +id})) : [...M.props.filter(p => p.use !== false), ...(q.get('candidates') === 'hair' ? [] : cands.prop)];
 setFaceSet6('classic'); setDashBrows6(true);
 
 const renderer = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); renderer.setPixelRatio(1);

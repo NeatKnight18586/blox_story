@@ -71,12 +71,12 @@ jobs:
           pip install --break-system-packages numpy pillow >/dev/null 2>&1 || pip install numpy pillow
           node -v; mkdir -p review/roblox
           rm -f assets/roblox/items/*.json
-          node scripts/v2/roblox-fetch.js --tse "$TSE" --verify --discover --candidates --report review/roblox/fetch.json
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --verify ${{ contains(steps.req.outputs.line, 'candidates') && '--discover --candidates' || '' }} --report review/roblox/fetch.json
           du -sh assets/roblox; find assets/roblox -type f | wc -l
           if [ -f scripts/v2/roblox-sheet.js ]; then
             npm ci
             npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
-            node scripts/v2/roblox-sheet.js --out review/roblox ${{ contains(steps.req.outputs.line, 'candidates') && '--candidates' || '' }} || true
+            node scripts/v2/roblox-sheet.js --out review/roblox ${{ contains(steps.req.outputs.line, 'candidates') && '--candidates hair' || '' }} || true
           fi
           git config user.name "blox-farm"; git config user.email "actions@users.noreply.github.com"
           git add review/roblox
@@ -199,8 +199,8 @@ jobs:
           node scripts/v2/tex4.js; node scripts/v2/matcap4.js
           python3 -c "import json; m=json.load(open('renders/cache/assets/manifest.json')); print({k: v['id'] for k, v in m.get('models', {}).items()}); print({k: [c['id'] for c in v[:6]] for k, v in m.get('modelsConsidered', {}).items() if k.startswith('golden')})"
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
-          node scripts/v2/golden.js --out review/golden --stills renders/golden --flight renders/golden-flight --mp4 review/golden/H1b-flight.mp4
-          python3 scripts/v2/golden-sheet.py --dir renders/golden --out review/golden --n 3 --old review/golden/S2b-phone-390.png --review H1b-review.png --crop-still G2
+          node scripts/v2/golden.js --out review/golden --stills renders/golden
+          python3 scripts/v2/golden-sheet.py --dir renders/golden --out review/golden --n 3 --old review/golden/H1d-phone-390.png --review R1-review.png --crop-still G2
           python3 scripts/v2/lookmetrics.py review/golden/golden-sheet.png --tiles 3x1 --json review/golden/look.json || true
           node scripts/v2/framecheck.js --golden --out review/golden/framecheck.json | tee review/golden/framecheck.txt || true
           git config user.name "blox-farm"; git config user.email "actions@users.noreply.github.com"
