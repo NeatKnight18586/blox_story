@@ -2,6 +2,7 @@
 Reference: docs/hero/ref/hero-v2-concept.png (front + back + side) and hero-v2-sheet.png. Match the reference; the owner judges
 the turntable side by side with it at 390 px. Differences from the reference (owner): NO star on the hoodie; the FACE is ours
 (classic oval eyes + the new dash eyebrows below), not the reference's anime eyes.
+**Approved (owner, 2026-12-03): the H1a head at b91a23b is approved AS IS: bowl-cut silver hair, hat brim flaring 30°, hat tilted back 7°, the current hat colours. Hair, hat and propeller are frozen; do not touch them.** (This replaces the 20° brim / tilt numbers in the HEAD section below with the shipped 30° / 7°.)
 All parts obey STUDY_VOLZE V10: smooth solid-colour plastic, NO texture/normal/roughness maps, no vertex colours. Form comes from
 geometry + light (AO, contact shadows, DOF). Two solid colours on one part are allowed only as separate meshes/material groups.
 
@@ -25,7 +26,7 @@ geometry + light (AO, contact shadows, DOF). Two solid colours on one part are a
 HEAD (the hard part; build and approve it FIRST)
 - Head: classic R6 head silhouette, soft rounded bevel, skin colour; face decal on the front.
 - Bucket hat: 6-panel dome crown (panels meet at a small top button), shallow geometry grooves at the seams, a wide brim flaring
-  down ~20° all round (the brim is the silhouette). Hat sits low: brim front edge at eyebrow height, so the hair spills out under it.
+  down 30° all round (shipped, approved) (the brim is the silhouette). Hat tilted back 7° (shipped, approved). Hat sits low: brim front edge at eyebrow height, so the hair spills out under it.
 - Propeller: short stem, 3 stacked beads, red hub cap, 2 rounded blades. Actor param `propeller: {state: 'idle'|'spin'|'stop', rpm}`:
   idle = slow drift, spin = fast (excitement, figuring out the loophole), stop = dead still (fear).
 - Hair (authored ONCE in Blender via a bpy script on the farm, exported as one GLB, ≤ 4k triangles):

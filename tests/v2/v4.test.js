@@ -7,7 +7,7 @@ import * as F4 from '../../avatar-style/faces4.js';
 import * as L from '../../engine/lipflap.js';
 import {resolveTroupe} from '../../engine/troupe.js';
 
-const hero = JSON.parse(readFileSync('cast/hero.json', 'utf8')).HERO, troupe = JSON.parse(readFileSync('cast/troupe.json', 'utf8'));
+const hero = JSON.parse(readFileSync('cast/hero-v1.json', 'utf8')).HERO, troupe = JSON.parse(readFileSync('cast/troupe.json', 'utf8'));
 
 test('v5 body: six rigid parts, R6 sizes, bevel .04, shared satin per colour, classic head in 1×1×1', () => {
   const a = B5.createActor5({skin: '#FFD542', name: 'h', regions: hero.regions});

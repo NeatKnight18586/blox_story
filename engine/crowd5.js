@@ -32,6 +32,12 @@ export const OUTFITS = [
   ['stripe', ['#7a8a7a', '#c0b8a8'], 'corduroy', ['#5a4a3c', '#4e4034'], .2],
 ];
 export const HAIR_STYLES = ['messy_fringe', 'side_part', 'quiff', 'curtains', 'fade_textured', 'curly_top', 'shaggy_mop', 'long_layered', 'high_ponytail', 'wavy_bob', 'messy_bun', 'buzz'];
+// HERO v2 crowd rule (docs/hero/HERO_V2.md): nobody in the crowd wears a propeller hat, a bucket hat in the hero's colours, or silver-white hair (the hero is findable at a glance).
+export const HERO_RULE = {hat: false, hairMinLight: .72, hairMaxSat: .25};
+export function crowdRuleViolations(members, R = HERO_RULE) {
+  const hsl = c => { const n = parseInt(c.replace('#', ''), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn; return {l, s: d ? d / (1 - Math.abs(2 * l - 1)) : 0}; };
+  return members.flatMap((m, i) => [...(m.hat || m.propeller ? [{i, why: 'hat'}] : []), ...(m.hairColor && hsl(m.hairColor).l >= R.hairMinLight && hsl(m.hairColor).s <= R.hairMaxSat ? [{i, why: 'silver-white hair ' + m.hairColor}] : [])]);
+}
 export const HAIR_COLOURS = ['#2a1f18', '#3b2a1e', '#1b1b1d', '#5e4128', '#7a5a36', '#9a7a52', '#4a3a30'];
 export const CROWD_SKINS = ['#e8b98f', '#c58c5c', '#8d5a3b', '#f2d3b3', '#d9a066', '#6b4630', '#e3c25a', '#e3c25a'];   // a quarter classic yellow, muted
 
@@ -181,14 +187,15 @@ export function fabric5(T, root, map, {repeat = 2.5, normal = .8} = {}) {   // S
 }
 
 // ---- browser: instanced crowd -------------------------------------------------------------------------------------------------
-function faceTexture(T) {   // classic smile, the look5 face (black eyes + arc), transparent
-  const c = document.createElement('canvas'); c.width = 256; c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#141414';
-  x.beginPath(); x.ellipse(100, 50, 9, 15, 0, 0, Math.PI * 2); x.ellipse(156, 50, 9, 15, 0, 0, Math.PI * 2); x.fill();
-  x.lineWidth = 8; x.lineCap = 'round'; x.strokeStyle = '#141414'; x.beginPath(); x.arc(128, 66, 30, .18 * Math.PI, .82 * Math.PI); x.stroke();
+function faceTexture(T, brows = false) {   // classic smile, the look5 face (black eyes + arc), transparent; brows = HERO v2 dash eyebrows (length 1.6 × eye width, thickness .45 ×, gap one eye height)
+  const c = document.createElement('canvas'); c.width = 256; c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#141414'; const dy = brows ? 14 : 0;   // brows: the face sits lower to leave room above the eyes
+  x.beginPath(); x.ellipse(100, 50 + dy, 9, 15, 0, 0, Math.PI * 2); x.ellipse(156, 50 + dy, 9, 15, 0, 0, Math.PI * 2); x.fill();
+  x.lineWidth = 8; x.lineCap = 'round'; x.strokeStyle = '#141414'; x.beginPath(); x.arc(128, 66 + dy, 30, .18 * Math.PI, .82 * Math.PI); x.stroke();
+  if (brows) { const ew = 18, len = 1.6 * ew, th = .45 * ew, cy = 50 + dy - 15 - 30 * .7 - th / 2; x.lineWidth = th; for (const cx of [100, 156]) { x.beginPath(); x.moveTo(cx - (len - th) / 2, cy); x.lineTo(cx + (len - th) / 2, cy); x.stroke(); } }
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 // members from crowdRows → Group of InstancedMeshes: lathe heads, curved faces, hair per style, torso/arms/legs per fabric, skin arms.
-export async function buildCrowd5(T, members, {bevel = LOOK5.bevel, hairTier = 'mid', fabrics = false} = {}) {
+export async function buildCrowd5(T, members, {bevel = LOOK5.bevel, hairTier = 'mid', fabrics = false, brows = false} = {}) {
   const {RoundedBoxGeometry} = await import('three/addons/geometries/RoundedBoxGeometry.js'), {headGeometry, HEAD} = await import('../avatar-style/body.js'), {hair4Geometry} = await import('../avatar-style/hair4.js');
   const group = new T.Group(); group.name = 'crowd5b'; const M = new T.Matrix4(), M2 = new T.Matrix4(), C = new T.Color(), n = members.length;
   const plasticM = () => new T.MeshPhysicalMaterial({roughness: LOOK5.plastic.roughness, metalness: 0, envMapIntensity: LOOK5.plastic.envMapIntensity, specularIntensity: LOOK5.plastic.specularIntensity, clearcoat: 0}), cloth = (k, rep) => fabrics ? fabricMaterial(T, k, rep) : plasticM();
@@ -198,7 +205,7 @@ export async function buildCrowd5(T, members, {bevel = LOOK5.bevel, hairTier = '
   // heads: classic lathe head (head-centre origin, radius .625) — the member's head part matrix minus its box scale
   const hg = headGeometry('hero').clone(); const heads = mk('head', hg, plasticM(), n);
   const fg = new T.CylinderGeometry(HEAD.radius + .012, HEAD.radius + .012, .78, 16, 1, true, -50 * Math.PI / 180, 100 * Math.PI / 180); fg.scale(1, 1, HEAD.depth);
-  const faces = mk('faces', fg, new T.MeshStandardMaterial({map: faceTexture(T), transparent: true, roughness: .6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2}), n); faces.castShadow = false;
+  const faces = mk('faces', fg, new T.MeshStandardMaterial({map: faceTexture(T, brows), transparent: true, roughness: .6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2}), n); faces.castShadow = false;
   const kinds = s => [...new Set(members.map(s))];
   const torso = Object.fromEntries(kinds(m => m.shirtFab).map(k => [k, mk('torso:' + k, box(R6P.torso), cloth(k, 2), members.filter(m => m.shirtFab === k).length)]));
   const sleeves = Object.fromEntries(kinds(m => m.shirtFab).map(k => [k, mk('arms:' + k, box(R6P.limb), cloth(k, 1.5), 2 * members.filter(m => m.shirtFab === k && m.sleeve).length)]));

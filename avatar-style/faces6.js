@@ -130,19 +130,52 @@ export const FACES_CLASSIC = {
 export const CLASSIC_KEYS = Object.keys(FACES_CLASSIC);
 export const CLASSIC_OF = {grin: 'smile', laugh: 'smile', wink: 'smile', warm: 'smile', relief: 'smile', embarrassed: 'smile', nervous_laugh: 'smile', awe: 'shock', gasp: 'shock',
   scheme: 'smirk', panic: 'terrified', cry: 'sad_soft', determined: 'rage', yell: 'rage', sleepy: 'neutral', thinking: 'neutral', disgust: 'neutral', gov_smug: 'smirk', gov_announce: 'rage', gov_panic: 'terrified', gov_oops: 'terrified'};
+
+// HERO v2 face set (docs/hero/HERO_V2.md "Face set", opt-in by name; FACE_NAMES6 stays the 24): the six hero expressions on the classic oval eyes.
+// Emotion lives in the brows (see dashBrows6), the mouth second. Default = neutral deadpan (the classic neutral). Classic set only (v6 names and aliases are untouched);
+// looked up before the classic mapping so `determined` is its own face.
+export const FACES_HERO = {
+  worried: {eyes: CE(-.01, .09), mouth: [['c', SW, -.13, MY - .09, -.06, MY - .01, .06, MY - .01, .13, MY - .09]], fills: []},
+  scared: {eyes: CE(0, .11, .085), mouth: [['r', SW, 0, MY - .06, .045, .05]], fills: []},
+  determined: {eyes: CE(-.01, .085), mouth: [['s', SW, -.1, MY - .03, .1, MY - .03]], fills: []},
+  shocked: {eyes: CE(0, .12, .1), mouth: [['o', 0, 0, MY - .07, .07, .09]], fills: []},
+  smug: {eyes: CE(), mouth: [['c', SW, -.08, MY - .05, .02, MY - .09, .12, MY - .08, .19, MY + .01]], fills: []},
+};
+export const HERO_FACES = Object.keys(FACES_HERO);
+export const HERO_FAMILY6 = {worried: 'sad', scared: 'sad', determined: 'neutral', shocked: 'neutral', smug: 'neutral'};
+// dash eyebrows (Volze formula, our own drawing; opt-in setDashBrows6(true), look v3 turns it on): a rounded dash, length 1.6 × eye width, thickness .45 × eye width,
+// solid ink, a gap of one eye height above the eye, never touching it. tilt = degrees the INNER end sits above (+) / below (−) the outer end; raise lifts the dash (cell units).
+// `L` / `R` override one side (smug raises one brow). The table is keyed by the classic face a name resolves to, so every face in the library gets brows.
+export const DASH = {len: 1.6, thick: .45, gap: 1, eyeW: .092, dx: .135};
+export const BROW_OF = {neutral: {tilt: 0}, smile: {tilt: 0, raise: .01}, sad_soft: {tilt: 16}, worried: {tilt: 16}, terrified: {tilt: 22, raise: .035}, scared: {tilt: 22, raise: .035},
+  rage: {tilt: -16}, determined: {tilt: -16}, shock: {tilt: 0, raise: .075}, shocked: {tilt: 0, raise: .075}, smirk: {tilt: 0, L: {tilt: -6}, R: {tilt: 8, raise: .06}}, smug: {tilt: 0, L: {tilt: -6}, R: {tilt: 8, raise: .06}}, deadpan: {tilt: 0}};
+export function dashBrows6(def, key) {
+  const o = BROW_OF[key] ?? BROW_OF[CLASSIC_OF[key]] ?? BROW_OF.neutral, D = DASH, ew = D.eyeW, w = ew * D.thick, span = (ew * D.len - w) / 2;
+  let top = null, h = 0;   // the eye capsules ('s' prims of eye width): top edge and height
+  for (const p of def.eyes ?? []) if (p[0] === 's' && p[1] >= .08 && Math.abs(p[4] - p[2]) < .02) { const t = Math.max(p[3], p[5]) + p[1] / 2; if (top === null || t > top) { top = t; h = Math.abs(p[5] - p[3]) + p[1]; } }
+  top ??= .176; h ||= .192;
+  return [-1, 1].map(side => { const s = {...o, ...(side < 0 ? o.L : o.R)}, a = (s.tilt ?? 0) * Math.PI / 180, cy = top + h * D.gap + w / 2 + (s.raise ?? 0), cx = side * D.dx,
+    // inner end = toward x = 0; the left brow's inner end is at +x
+    ix = -side * Math.cos(a) * span, iy = Math.sin(a) * span;
+    return ['s', w, cx - ix, cy - iy, cx + ix, cy + iy]; });
+}
+let DASH6 = false;
+export function setDashBrows6(on = true) { DASH6 = !!on; }
+export const dashBrows6On = () => DASH6;
 let SET6 = 'v6';
 export function setFaceSet6(set = 'v6') { if (!['v6', 'classic'].includes(set)) throw Error('face set ' + set); SET6 = set; }
 export const faceSet6 = () => SET6;
-const faceDef6 = n => (SET6 === 'classic' ? FACES_CLASSIC[n] ?? FACES_CLASSIC[CLASSIC_OF[n]] : null) ?? FACES6[n] ?? FACES_GOV[n] ?? FACES_FB[n];
+const faceDefBase6 = n => (SET6 === 'classic' ? FACES_HERO[n] : null) ?? (SET6 === 'classic' ? FACES_CLASSIC[n] ?? FACES_CLASSIC[CLASSIC_OF[n]] : null) ?? FACES6[n] ?? FACES_GOV[n] ?? FACES_FB[n];
+const faceDef6 = n => { const F = faceDefBase6(n); if (!DASH6 || !F) return F; const key = (SET6 === 'classic' && FACES_HERO[n]) || BROW_OF[n] ? n : CLASSIC_OF[n] ?? 'neutral'; return {...F, brows: dashBrows6(F, key)}; };
 // faces5 names → nearest v6 face (old shot lists keep working)
 export const ALIAS6 = {hero_wink: 'wink', hero_grin: 'grin', hero_shock: 'shock', hero_panic: 'panic', hero_scheme: 'scheme', hero_cry: 'cry', hero_rage: 'rage', hero_soft: 'warm',
   happy: 'smile', content: 'warm', wink_soft: 'wink', wink_shine: 'wink', laugh_xd: 'laugh', xd_laugh: 'laugh', xd_grin: 'laugh', beam: 'grin', beam2: 'grin', beam3: 'grin', o_small: 'gasp',
   stare_o: 'shock', worried: 'sad_soft', worried2: 'sad_soft', frown: 'sad_soft', sad: 'sad_soft', sweat_frown: 'panic', side_eye: 'scheme', smug: 'smirk', angry: 'rage', flat_brows: 'determined',
   sparkle: 'awe', starry: 'awe', wonder: 'awe', blush_smile: 'embarrassed', sweat_smile: 'nervous_laugh', sleep: 'sleepy', confused: 'thinking', tongue: 'disgust', xd_shout: 'yell', scream: 'yell',
   shout: 'yell', blank: 'neutral', sob: 'cry', crying: 'cry', calm: 'warm', polite: 'warm', steady: 'neutral', brave: 'determined', curious: 'thinking', sheepish: 'nervous_laugh', nervous: 'panic'};
-export const name6 = f => typeof f === 'string' ? (FACES6[f] || FACES_GOV[f] || FACES_FB[f] ? f : ALIAS6[f] && FACES6[ALIAS6[f]] ? ALIAS6[f] : null) : null;
+export const name6 = f => typeof f === 'string' ? ((SET6 === 'classic' && FACES_HERO[f]) || FACES6[f] || FACES_GOV[f] || FACES_FB[f] ? f : ALIAS6[f] && FACES6[ALIAS6[f]] ? ALIAS6[f] : null) : null;
 export const faceError6 = f => { if (name6(f)) return null; try { resolveFace5(f); return null; } catch (e) { return e.message; } };
-export const family6 = f => talkFamily6(name6(f)) ?? GOV_FAMILY6[name6(f)] ?? (FACES_FB[name6(f)] ? 'neutral' : null);
+export const family6 = f => (SET6 === 'classic' ? HERO_FAMILY6[name6(f)] : null) ?? talkFamily6(name6(f)) ?? GOV_FAMILY6[name6(f)] ?? (FACES_FB[name6(f)] ? 'neutral' : null);
 export const isHeld6 = f => { const n = name6(f); return n ? false : isHeld5(f); };   // P2b: every v6 expression talks (all 24 are in a family)
 
 // ---- talk sets (cell units): four families × closed · small · open · wide (engine/lipflap.js FAMILY6 says which) --------------------
@@ -232,11 +265,12 @@ function limitColours(list) {
   }
   return cur;
 }
-export function faceItems6(f, {talk = null, blink = false, box = K} = {}) {
+export function faceItems6(f, {talk = null, blink = false, box = K, part = 'all'} = {}) {   // part: 'all' | 'noBrows' | 'brows' (the brow shell, see setFace6)
+  if (part !== 'all') { const all = faceItems6(f, {talk, blink, box}); return all.filter(i => (i.kind === 'brow') === (part === 'brows')); }
   const n = name6(f);
   if (!n) return faceItems5(f, {talk, blink, box});   // any other faces5 name: its own linework, no fills
   const F = faceDef6(n), items = [], ink = (prims, kind) => prims.forEach(p => { const it = p[0] === 'q2' ? {line: roundBox(p), w: SW, closed: true} : p[0] === 'poly' ? {line: p[2], w: p[1], closed: true} : primItem(p); items.push({...it, kind, color: INK}); });
-  const fam = talkFamily6(n) ?? GOV_FAMILY6[n], t = talk !== null ? TALK6[talkSet6(fam)][talk] : null;
+  const fam = family6(f) ?? talkFamily6(n) ?? GOV_FAMILY6[n], t = talk !== null ? TALK6[talkSet6(fam)][talk] : null;
   let mouth = F.mouth, fills = F.fills;
   if (t) { mouth = [t.mouth]; fills = [...F.fills.filter(([r]) => !['mouth', 'teeth', 'tongue'].includes(r)), ...t.fills]; }   // a talk shape owns the mouth fills; the glint etc. stay
   const eyes = blink ? null : F.eyes;
@@ -276,10 +310,10 @@ export function popAt6(t, changes = [], {fps = 24} = {}) {
 }
 
 // ---- browser ------------------------------------------------------------------------------------------------------------------
-export function drawFace6(g2, f, {px, skin = '#f6c9a0', blink = false, talk = null, box = K} = {}) {
+export function drawFace6(g2, f, {px, skin = '#f6c9a0', blink = false, talk = null, box = K, part = 'all'} = {}) {
   const edge = darkSkin(skin), X = x => (x + .5) * px, Y = y => (.5 - y) * px;
   const path = (p, close) => { const q = new Path2D(); p.forEach(([x, y], i) => i ? q.lineTo(X(x), Y(y)) : q.moveTo(X(x), Y(y))); if (close) q.closePath(); return q; };
-  for (const it of faceItems6(f, {talk, blink, box})) {
+  for (const it of faceItems6(f, {talk, blink, box, part})) {
     g2.save(); g2.lineCap = 'round'; g2.lineJoin = 'round';
     if (it.clip) g2.clip(path(it.clip, true));
     if (it.pts) { const p = path(it.pts, true); for (const h of [...(it.more ?? []), ...(it.holes ?? [])]) p.addPath(path(h, true));
@@ -290,17 +324,26 @@ export function drawFace6(g2, f, {px, skin = '#f6c9a0', blink = false, talk = nu
   }
 }
 const cache6 = new Map();
-export function faceMaterial6(f, tier = 'hero', skin = '#f6c9a0', {blink = false, talk = null} = {}) {
-  const key = JSON.stringify([f, tier, darkSkin(skin), blink, talk]); if (cache6.has(key)) return cache6.get(key);
+export function faceMaterial6(f, tier = 'hero', skin = '#f6c9a0', {blink = false, talk = null, part = 'all'} = {}) {
+  const key = JSON.stringify(part === 'all' ? [f, tier, darkSkin(skin), blink, talk] : [f, tier, darkSkin(skin), blink, talk, part]); if (cache6.has(key)) return cache6.get(key);
   let mat;
   if (typeof document === 'undefined') mat = new T.MeshBasicMaterial({transparent: true, opacity: 0});
-  else { const px = TIER_PX[tier] ?? 512, c = document.createElement('canvas'); c.width = c.height = px; drawFace6(c.getContext('2d'), f, {px, skin, blink, talk});
+  else { const px = TIER_PX[tier] ?? 512, c = document.createElement('canvas'); c.width = c.height = px; drawFace6(c.getContext('2d'), f, {px, skin, blink, talk, part});
     const tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 8;
     mat = new T.MeshBasicMaterial({map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2}); }
-  mat.name = 'face6_' + (typeof f === 'string' ? f : 'custom'); cache6.set(key, mat); return mat;
+  mat.name = 'face6_' + (typeof f === 'string' ? f : 'custom') + (part === 'all' ? '' : '_' + part); cache6.set(key, mat); return mat;
 }
+// Brow shell (HERO v2, opt-in actor.browShell = studs in front of the face decal): the hero's silver fringe hangs over the brow line, so the dash brows are
+// a second decal (depth-tested, so the hat brim still hides it from above) lifted in front of the hair; the face decal itself is drawn without brows.
+let shellGeo = new Map();
+const shellGeometry = d => { if (!shellGeo.has(d)) { const g = decalGeometry5().clone(), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) + d); shellGeo.set(d, g); } return shellGeo.get(d); };
 export function setFace6(actor, f, {blink = false, talk = null} = {}) {
-  const tier = actor.tier === 'hero' ? 'hero' : 'mid', skin = actor.skin ?? '#f6c9a0';
+  const tier = actor.tier === 'hero' ? 'hero' : 'mid', skin = actor.skin ?? '#f6c9a0', shell = actor.browShell && DASH6 ? 'noBrows' : 'all';
   if (!actor.faceLayer) { const m = new T.Mesh(decalGeometry5(), faceMaterial6(f, tier, skin)); m.name = 'face_decal'; m.renderOrder = 2; m.position.y = HEAD.centre; actor.pivots.head.add(m); actor.faceLayer = m; }
-  actor.faceLayer.material = faceMaterial6(f, tier, skin, {blink, talk}); actor.face = f; actor.faceBlink = blink; actor.faceTalk = talk; return actor;
+  actor.faceLayer.material = faceMaterial6(f, tier, skin, {blink, talk, part: shell});
+  if (shell === 'noBrows') {
+    if (!actor.browLayer) { const b = new T.Mesh(shellGeometry(actor.browShell), faceMaterial6(f, tier, skin, {part: 'brows'})); b.name = 'face_decal'; b.renderOrder = 3; b.position.y = HEAD.centre; actor.pivots.head.add(b); actor.browLayer = b; }
+    actor.browLayer.material = faceMaterial6(f, tier, skin, {blink, talk, part: 'brows'});
+  }
+  actor.face = f; actor.faceBlink = blink; actor.faceTalk = talk; return actor;
 }

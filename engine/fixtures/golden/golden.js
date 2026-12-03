@@ -10,7 +10,8 @@ import * as T from 'three';
 import {buildLocation, mergeLocation} from '../../../parts/location.js';
 import {buildActor} from '../../actors.js';
 import {samplePose, applyPoseSample} from '../../poses.js';
-import {setFaceSet6} from '../../../avatar-style/faces6.js';
+import {setFaceSet6, setDashBrows6} from '../../../avatar-style/faces6.js';
+import {preloadHeroHair, HAIR_GLB} from '../../../avatar-style/herohead.js';
 import {createPost} from '../../lookv3.js';
 import {LOOK5, dof5, plastic5, buildCrowd, crowdLayout, beastBust, R6P, MAP_SLOTS} from '../../look5.js';
 import {crowdRows, buildCrowd5, fabric5, minGap, vinyl5} from '../../crowd5.js';
@@ -37,8 +38,9 @@ const L = await buildLocation(scene, renderer, loc, {base, manifest}); L.sun.sha
 L.stats.fallbacks.unshift(...fallbacks);
 
 // hero: saturated (V2), soft plastic + bevel, classic face unchanged
-setFaceSet6('classic');
+setFaceSet6('classic'); setDashBrows6(true);   // H1b: dash eyebrows on every face (hero + crowd)
 const heroCast = (await json(new URL('cast/hero.json', base))).HERO;
+if (heroCast.headKit === 'hero2') await preloadHeroHair(new URL(HAIR_GLB, base).href);   // H1b: the shipped hero is HERO v2 (cast/hero.json)
 const hero = buildActor({...heroCast, faceStyle: 'v6', face: S.hero.face ?? 'smile'}, 'hero');
 applyPoseSample(hero, samplePose('idle', 0), {position: S.hero.at, yaw: 0}); hero.root.rotation.y = (S.hero.yaw ?? 0) * Math.PI / 180;
 // S2b (STUDY_VOLZE V10): solid-colour plastic, every map stripped; fabric5 / vinyl5 only when shots.json asks (hero.fabric / hero.vinyl), never by default
@@ -52,7 +54,7 @@ const headBox = (() => { let hb = null; hero.root.traverse(o => { if (o.isMesh &
 // S1b (S.crowd.kit 'rows'): engine/crowd5.js formation facing the Hall, hair4 meshes, fabric outfits; else the S1 look5 crowd
 const kH = heroH / R6P.H, rows = S.crowd.kit === 'rows';
 const members = rows ? crowdRows({...S.crowd, scale: (S.crowd.scale ?? [.86, 1]).map(v => v * kH)}) : crowdLayout({...S.crowd}).map(m => ({...m, scale: +(m.scale * kH).toFixed(4)}));
-const crowd = rows ? await buildCrowd5(T, members, {fabrics: !!S.crowd.fabrics}) : await buildCrowd(T, members); scene.add(crowd);
+const crowd = rows ? await buildCrowd5(T, members, {fabrics: !!S.crowd.fabrics, brows: true}) : await buildCrowd(T, members); scene.add(crowd);
 
 // spectacle bust (V7): the DEER kit's head, hyperreal
 // (S1b: G4 dropped by the owner — the bust is built only when shots.json still has a spectacle)

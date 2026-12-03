@@ -1,5 +1,5 @@
 {
- "note": "HERO v2 (owner-approved design 2026-12-03, docs/hero/HERO_V2.md). H1a: the HEAD only (skin, bucket hat + propeller, Blender hair GLB; headKit 'hero2', preloadHeroHair() before buildActor). Body regions are a placeholder in the v2 palette until the BODY session; the face is the current classic face until the brow face set. cast/hero.json stays the shipped hero until the owner switches.",
+ "note": "Alias of cast/hero.json (the shipped hero since H1b); kept so H1a fixtures keep working.",
  "HERO": {
   "tier": "hero",
   "body": "v5",
@@ -7,14 +7,35 @@
   "skin": "#E3B9A2",
   "hair": null,
   "headKit": "hero2",
-  "propeller": {"state": "idle"},
+  "bodyKit": "hero2",
+  "propeller": {
+   "state": "idle"
+  },
   "faceStyle": "v6",
   "face": "neutral",
   "regions": {
-   "torso": {"main": "#F1ECEB"},
-   "arms": {"upper": "#F1ECEB", "lower": "#F6CF68", "split": 0.5},
-   "legs": {"main": "#2E2A2B", "shoes": "#F1F0F2", "shoeFrac": 0.15}
+   "torso": {
+    "main": "#F1ECEB"
+   },
+   "arms": {
+    "upper": "#F1ECEB",
+    "lower": "#F6CF68",
+    "split": 0.5
+   },
+   "legs": {
+    "main": "#2E2A2B",
+    "shoes": "#F1F0F2",
+    "shoeFrac": 0.15
+   }
   },
+  "expressions": [
+   "neutral",
+   "worried",
+   "scared",
+   "determined",
+   "shocked",
+   "smug"
+  ],
   "build": "adult_m"
  }
 }

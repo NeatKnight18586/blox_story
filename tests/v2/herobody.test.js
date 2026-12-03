@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {faceItems6, setFaceSet6, setDashBrows6, HERO_FACES, FACE_NAMES6, DASH, faceError6} from '../../avatar-style/faces6.js';
+import {crowdRuleViolations, crowdRows, HAIR_COLOURS} from '../../engine/crowd5.js';
+import {flaredBox, BODY} from '../../avatar-style/herobody.js';
+
+test('dash brows: every face has 2 brows, 1.6 x eye width long, .45 x thick, clear of the eye', () => {
+  setFaceSet6('classic'); setDashBrows6(true);
+  try {
+    for (const n of [...HERO_FACES, ...FACE_NAMES6]) {
+      const it = faceItems6(n), brows = it.filter(i => i.kind === 'brow'), eyes = it.filter(i => i.kind === 'eye');
+      assert.equal(brows.length, 2, n); assert.ok(!faceError6(n), n);
+      for (const b of brows) { const len = Math.hypot(b.line[1][0] - b.line[0][0], b.line[1][1] - b.line[0][1]) + b.w, ew = DASH.eyeW * .8;
+        assert.ok(Math.abs(len - DASH.len * ew) < 1e-3 && Math.abs(b.w - DASH.thick * ew) < 1e-3, n);
+        assert.ok(Math.min(...b.line.map(p => p[1])) - b.w / 2 > Math.max(...eyes.flatMap(e => (e.line ? e.line.map(p => p[1] + e.w / 2) : [])), -1) - 1e-6, n + ' touches the eye'); }
+    }
+  } finally { setDashBrows6(false); setFaceSet6('v6'); }
+});
+test('brow tilt: worried / scared inner ends up, determined inner ends down, smug raises one brow', () => {
+  setFaceSet6('classic'); setDashBrows6(true);
+  try { const tilt = n => { const [l, r] = faceItems6(n).filter(i => i.kind === 'brow'); return [l.line[1][1] - l.line[0][1], r.line[1][1] - r.line[0][1]]; };   // inner end minus outer end, left / right
+    for (const n of ['worried', 'scared']) tilt(n).forEach(v => assert.ok(v > 0, n)); tilt('determined').forEach(v => assert.ok(v < 0)); tilt('neutral').forEach(v => assert.ok(Math.abs(v) < 1e-9));
+    const mid = n => faceItems6(n).filter(i => i.kind === 'brow').map(b => (b.line[0][1] + b.line[1][1]) / 2); assert.ok(Math.abs(mid('smug')[0] - mid('smug')[1]) > .02);
+    assert.ok(Math.min(...mid('scared')) > Math.min(...mid('neutral'))); }
+  finally { setDashBrows6(false); setFaceSet6('v6'); }
+});
+test('dash brows are opt-in: off by default, the v6 set is unchanged', () => { setFaceSet6('v6'); assert.ok(!faceItems6('neutral').some(i => i.kind === 'brow')); });
+test('hero cast: v2 is shipped, v1 kept', () => {
+  const h = JSON.parse(readFileSync('cast/hero.json', 'utf8')).HERO, v1 = JSON.parse(readFileSync('cast/hero-v1.json', 'utf8')).HERO;
+  assert.equal(h.headKit, 'hero2'); assert.equal(h.bodyKit, 'hero2'); assert.equal(h.skin, '#E3B9A2'); assert.equal(h.face, 'neutral'); assert.equal(h.regions.legs.main, '#2E2A2B'); assert.equal(v1.skin, '#FFD542');
+});
+test('crowd rule: no hats, no propeller, no silver-white hair', () => {
+  const rows = crowdRows({rect: {x0: -40, x1: 40, z0: 0, z1: 40}, face: [0, -30], seed: 3}); assert.deepEqual(crowdRuleViolations(rows), []);
+  assert.ok(HAIR_COLOURS.every(c => !crowdRuleViolations([{hairColor: c}]).length));
+  assert.equal(crowdRuleViolations([{hat: true}, {hairColor: '#F1EDF0'}, {hairColor: '#2a1f18'}]).length, 2);
+});
+test('pants: flared (hem wider than the top), hem covers the sneaker top', () => {
+  const g = flaredBox(BODY.pants); g.computeBoundingBox(); const w = g.boundingBox.max.x - g.boundingBox.min.x; assert.ok(w > BODY.pants.top + .3 && w <= BODY.pants.hemW);
+  const hem = BODY.pants.y - BODY.pants.h / 2, N = BODY.sneaker, shoeTop = N.y + N.soleH / 2 + N.h / 2; assert.ok(hem < shoeTop);
+});

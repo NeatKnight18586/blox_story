@@ -18,7 +18,7 @@ import {layout6, SEG6, slotPreset6} from '../../avatar-style/body6.js';
 
 const out = 'review/hero6', raw = 'renders/hero6';
 await mkdir(out, {recursive: true}); await mkdir(raw, {recursive: true});
-const h6 = JSON.parse(await readFile('cast/hero6.json', 'utf8')), hero = JSON.parse(await readFile('cast/hero.json', 'utf8')).HERO, t6 = JSON.parse(await readFile('cast/troupe6.json', 'utf8'));
+const h6 = JSON.parse(await readFile('cast/hero6.json', 'utf8')), hero = JSON.parse(await readFile('cast/hero-v1.json', 'utf8')).HERO, t6 = JSON.parse(await readFile('cast/troupe6.json', 'utf8'));
 const SLOTS6 = ['LEAD', 'SECOND', 'LITTLE', 'RIVAL', 'ELDER', 'AFK'];
 const cast = {R6: hero, B: h6.HERO, A: h6.HERO_A_REF, REF: {tier: 'hero', body: 'v6', scale: 1, skin: '#a9a9a9', hair: null, faceStyle: 'v5', face: 'smile', build: 'adult_m'},
   ...Object.fromEntries(SLOTS6.map(k => [k, slotPreset6(k, t6)]))};

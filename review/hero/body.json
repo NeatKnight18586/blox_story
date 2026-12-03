@@ -1,0 +1,100 @@
+{
+ "brows": {
+  "faces": 28,
+  "bad": []
+ },
+ "surface": {
+  "materials": 28,
+  "meshes": 56,
+  "bad": []
+ },
+ "attach": {
+  "meshes": 32,
+  "worst": 0.66,
+  "gaps": [
+   {
+    "part": "torso",
+    "mesh": "pocket_slit",
+    "gap": 0.065
+   },
+   {
+    "part": "torso",
+    "mesh": "pocket_slit",
+    "gap": 0.065
+   },
+   {
+    "part": "leftArm",
+    "mesh": "cuff",
+    "gap": 0.66
+   },
+   {
+    "part": "rightArm",
+    "mesh": "cuff",
+    "gap": 0.66
+   },
+   {
+    "part": "leftLeg",
+    "mesh": "cargo_pocket",
+    "gap": 0.08
+   },
+   {
+    "part": "leftLeg",
+    "mesh": "cargo_flap",
+    "gap": 0.065
+   },
+   {
+    "part": "leftLeg",
+    "mesh": "fold_knee_front",
+    "gap": 0.086
+   },
+   {
+    "part": "leftLeg",
+    "mesh": "fold_hem",
+    "gap": 0.129
+   },
+   {
+    "part": "leftLeg",
+    "mesh": "sneaker_sole",
+    "gap": 0.165
+   },
+   {
+    "part": "rightLeg",
+    "mesh": "cargo_pocket",
+    "gap": 0.08
+   },
+   {
+    "part": "rightLeg",
+    "mesh": "cargo_flap",
+    "gap": 0.065
+   },
+   {
+    "part": "rightLeg",
+    "mesh": "fold_knee_front",
+    "gap": 0.086
+   },
+   {
+    "part": "rightLeg",
+    "mesh": "fold_hem",
+    "gap": 0.129
+   },
+   {
+    "part": "rightLeg",
+    "mesh": "sneaker_sole",
+    "gap": 0.165
+   }
+  ]
+ },
+ "joints": {
+  "pass": true,
+  "maxGap": 0,
+  "maxPen": 0.0799,
+  "maxPopDeg": 1.72
+ },
+ "gates": {
+  "surface": true,
+  "attach": false,
+  "joints": true,
+  "brows": true
+ },
+ "pass": false
+}
