@@ -16,6 +16,7 @@ on:
       city1f: {description: 'Phase 1F: Governor + clock kit + anchor lock + time-of-day look fixes, look B (commits review/city/1F-*)', type: boolean, default: false}
       fearbell1g: {description: 'Phase 1G: Fear Bell cast, creatures, props, interiors, dome + fx clips, bench, look B (commits review/fearbell/1G-*)', type: boolean, default: false}
       look3: {description: 'LOOK V3: campsite day / night / rain + fireOut, stone head, faces, outline strip, timing, with CC0 textures (commits review/look3/look-sheet-farm.png + look3-farm-measures.json)', type: boolean, default: false}
+      herohair: {description: 'HERO v2 H1a: author the hero hair GLB in Blender (scripts/v2/hero-hair.py), head gates + turntable sheet (commits avatar-style/hero/hero-hair.glb + review/hero/*)', type: boolean, default: false}
       golden: {description: 'S1 LOOK / S2 CAMERA golden set: three 1080x1920 look5 palette stills + the G5 flight (mp4) + sheets + lookmetrics + framecheck --golden (commits review/golden/*)', type: boolean, default: false}
   push:
     paths: ['assets/realism.request']
@@ -173,8 +174,23 @@ jobs:
           git config user.name "blox-farm"; git config user.email "actions@users.noreply.github.com"
           git add review/golden assets/LICENSES.md
           git diff --cached --quiet || { git commit -m "S2 CAMERA: farm golden set (palette stills + G5 flight) with CC0 textures + models (run ${{ github.run_id }})"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
+      - name: HERO v2 hair authored in Blender (bpy script → one GLB) + head gates + turntable sheet
+        if: inputs.herohair || (github.event_name == 'push' && contains(steps.req.outputs.line, 'herohair'))
+        run: |
+          for i in 1 2 3; do sudo apt-get -o Acquire::Retries=5 update -qq && sudo apt-get -o Acquire::Retries=5 install -y -qq blender >/dev/null && break || sleep $((i*15)); done
+          blender --version | head -1
+          mkdir -p review/hero
+          blender -b --factory-startup --python scripts/v2/hero-hair.py -- avatar-style/hero/hero-hair.glb review/hero/hair-blender.json
+          npm ci
+          npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
+          pip install --break-system-packages pillow >/dev/null 2>&1 || pip install pillow
+          node scripts/v2/herohead.js --out review/hero --stills renders/hero | tee review/hero/head-gates.txt || true
+          python3 scripts/v2/herohead-sheet.py --dir renders/hero --json review/hero/head.json --out review/hero/head-turntable.png
+          git config user.name "blox-farm"; git config user.email "actions@users.noreply.github.com"
+          git add avatar-style/hero/hero-hair.glb review/hero
+          git diff --cached --quiet || { git commit -m "HERO v2 H1a: hair GLB authored in Blender on the farm + head gates + turntable (run ${{ github.run_id }})"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: Realism spike (farm numbers + sheet)
-        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden')) || inputs.measure
+        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair')) || inputs.measure
         run: |
           npm ci
           npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
@@ -185,7 +201,7 @@ jobs:
           python3 scripts/v2/realism-ab.py
           cat review/realism/realism.json | head -c 4000
       - name: Blender headless bake probe
-        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden')) || inputs.blender
+        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair')) || inputs.blender
         run: |
           t0=$(date +%s); sudo apt-get update -qq && sudo apt-get install -y -qq blender >/dev/null; t1=$(date +%s)
           blender --version | head -1
@@ -202,7 +218,7 @@ jobs:
         if: always()
         with: {name: realism, path: 'review/realism/', retention-days: 14}
       - name: Commit review material (never the assets)
-        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden')) || inputs.measure || inputs.blender
+        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair')) || inputs.measure || inputs.blender
         run: |
           git config user.name "blox-farm"; git config user.email "actions@users.noreply.github.com"
           git add review/realism assets/LICENSES.md
