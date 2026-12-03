@@ -10,13 +10,13 @@ import {launch} from './browser.js';
 import {startServer} from './server.js';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const FLIGHT_DIR = arg('--flight', null), MP4 = arg('--mp4', null), OUT = arg('--out', 'review/golden'), STILLS = arg('--stills', 'renders/golden'), N = +arg('--n', 3), W = +arg('--w', 1080), H = +arg('--h', 1920), ONLY = arg('--only', null);
+const FLIGHT_DIR = arg('--flight', null), MP4 = arg('--mp4', null), OUT = arg('--out', 'review/golden'), STILLS = arg('--stills', 'renders/golden'), N = +arg('--n', 3), W = +arg('--w', 1080), H = +arg('--h', 1920), ONLY = arg('--only', null), HERO = arg('--hero', null);   // --hero cast/candidates/beanie.json: C1 test candidate in place of the hero
 mkdirSync(OUT, {recursive: true}); mkdirSync(STILLS, {recursive: true});
 const server = await startServer(process.cwd()), browser = await launch(), report = {w: W, h: H, shots: []};
 try {
   const page = await browser.newPage({viewport: {width: 360, height: 640}}), errors = []; page.on('pageerror', e => errors.push(e.message)); page.on('console', m => m.type() === 'error' && errors.push(m.text()));
   const t0 = Date.now();
-  await page.goto(`${server.url}/engine/fixtures/golden/index.html`); await page.waitForFunction(() => window.__golden || null, null, {timeout: 1800000});
+  await page.goto(`${server.url}/engine/fixtures/golden/index.html${HERO ? '?hero=' + encodeURIComponent(HERO) : ''}`); await page.waitForFunction(() => window.__golden || null, null, {timeout: 1800000});
   report.loadSeconds = (Date.now() - t0) / 1000;
   const info = await page.evaluate(() => ({stats: window.__golden.stats, shots: window.__golden.shots.map(s => s.id)}));
   report.build = info.stats;

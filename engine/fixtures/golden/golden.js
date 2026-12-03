@@ -41,12 +41,14 @@ L.stats.fallbacks.unshift(...fallbacks);
 
 // hero: saturated (V2), soft plastic + bevel, classic face unchanged
 setFaceSet6('classic'); setDashBrows6(true);   // H1b: dash eyebrows on every face (hero + crowd)
-const heroCast = (await json(new URL('cast/hero.json', base))).HERO;
+// C1 (opt-in `?hero=cast/candidates/beanie.json`): a test candidate stands in for the hero in this render only (Roblox hair + hat via engine/cand5.js; the shipped hero is untouched)
+const CANDP = new URLSearchParams(location.search).get('hero'); let heroCast = (await json(new URL(CANDP ?? 'cast/hero.json', base)))[CANDP ? 'CAND' : 'HERO'];
+if (CANDP) { const col = await fetch(new URL('review/candidates/colour.json', base)).then(r => r.ok ? r.json() : null).catch(() => null); if (col?.material) heroCast = {...heroCast, paintSpec: {...heroCast.paintSpec, ...col.material.paint}, skin: col.material.skin ?? heroCast.skin}; }
 if (heroCast.headKit === 'hero2') await preloadHeroHair(new URL(HAIR_GLB, base).href);   // H1b: the shipped hero is HERO v2 (cast/hero.json)
-const hero = buildActor({...heroCast, faceStyle: 'v6', face: S.hero.face ?? 'smile'}, 'hero');
+const hero = buildActor({...heroCast, faceStyle: 'v6', face: CANDP ? heroCast.face ?? 'neutral' : S.hero.face ?? 'smile'}, 'hero');
 applyPoseSample(hero, samplePose('idle', 0), {position: S.hero.at, yaw: 0}); hero.root.rotation.y = (S.hero.yaw ?? 0) * Math.PI / 180;
 // S2b (STUDY_VOLZE V10): solid-colour plastic, every map stripped; fabric5 / vinyl5 only when shots.json asks (hero.fabric / hero.vinyl), never by default
-const heroInfo = await plastic5(T, hero.root, {hero: true}); if (S.hero.fabric) Object.assign(heroInfo, fabric5(T, hero.root, S.hero.fabric, S.hero.fabricOpts)); if (S.hero.vinyl) Object.assign(heroInfo, vinyl5(T, hero.root, S.hero.vinyl === true ? {} : S.hero.vinyl)); scene.add(hero.root); hero.root.updateMatrixWorld(true);
+const heroInfo = await plastic5(T, hero.root, {hero: true}); if (CANDP) heroInfo.candidate = await (await import('../../cand5.js')).attachCandidateHead(T, base, hero, heroCast);   // C1: kit after plastic5 (Roblox maps kept) if (S.hero.fabric) Object.assign(heroInfo, fabric5(T, hero.root, S.hero.fabric, S.hero.fabricOpts)); if (S.hero.vinyl) Object.assign(heroInfo, vinyl5(T, hero.root, S.hero.vinyl === true ? {} : S.hero.vinyl)); scene.add(hero.root); hero.root.updateMatrixWorld(true);
 // H1b: the head kit (hat + propeller + hair) is NOT part of the body height or of the head box: it would scale the crowd and pull the camera, and the close-up
 // must frame the FACE (eyes + mouth), never the hat. Hat / propeller may be cropped at the top, the face never.
 const inKit = o => { for (let p = o; p; p = p.parent) if (p.name === 'hero2_head') return true; return false; };
@@ -206,7 +208,7 @@ function surfaceAudit() {
   for (const o of actorMeshes()) { if (isDecal(o)) continue; meshes++;
     for (const m of [].concat(o.material)) { if (!m || seen.has(m)) continue; seen.add(m); n++; const f = [], hero = heroMeshes.has(o), maps = MAP_SLOTS.filter(k => m[k] && !(k === 'map' && m.map.userData?.paint) && !robloxMapAllowed(m, k, {hero}));
       // R1: a Roblox texture map is allowed on hair / accessory / prop meshes from the Roblox cache only (engine/roblox.js robloxMapAllowed); never on the hero (D7)
-      if (m.userData?.roblox && hero) f.push('roblox item on the hero (D7)');
+      if (m.userData?.roblox && hero && !m.userData.roblox.candidate) f.push('roblox item on the hero (D7)');
       if (m.map?.userData?.paint) { const r = paintMapFails(m.map); paints.push({mesh: o.name || o.parent?.name || '?', colours: r.colours, noise: r.noise}); for (const x of r.fails) f.push('paint: ' + x); }   // H1d: a clothing PAINT map passes only on its own pixels (≤ 12 flat colours, no noise)
      
       if (maps.length) f.push('maps: ' + maps.join(', ')); if (m.vertexColors) f.push('vertexColors'); if (o.geometry?.attributes?.color) f.push('colour attribute');

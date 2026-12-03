@@ -1,5 +1,5 @@
 {
- "_doc": "R1 ROBLOX ASSET LAYER manifest (owner D5-D10, docs/STUDY_VOLZE.md \u00a710). IDS AND NAMES ONLY: the files live in the farm cache + gitignored assets/roblox/ (D6). hair = crowd + side characters only (D7/D8); props at real-world height in studs (D9); animations listed, R2 plays them. scripts/v2/roblox-fetch.js downloads; engine/roblox.js loads.",
+ "_doc": "R1 ROBLOX ASSET LAYER manifest (owner D5-D10, docs/STUDY_VOLZE.md §10). IDS AND NAMES ONLY: the files live in the farm cache + gitignored assets/roblox/ (D6). hair = crowd + side characters only (D7/D8); props at real-world height in studs (D9); animations listed, R2 plays them. scripts/v2/roblox-fetch.js downloads; engine/roblox.js loads. C1: `candidates` = the cand_beanie test character's hair + beanie (cast/candidates/beanie.json; opt-in, never the shipped hero).",
  "tse": {
   "repo": "https://github.com/CocajolaOffical/town-story-engine",
   "commit": "709befbdfc002d8065014fffa1e86fe174f5b930"
@@ -587,5 +587,20 @@
    "https://catalog.roblox.com/v1/search/items/details?Category=11&Subcategory=20&CreatorName=Roblox&SortType=1&Limit=30"
   ],
   "propKeywords": []
- }
+ },
+ "candidates": [
+  {
+   "id": 14921100234,
+   "name": "Horn.002Accessory",
+   "kind": "hair",
+   "tone": "#3a2c24",
+   "test": "C1 cand_beanie (hair)"
+  },
+  {
+   "id": 6413944746,
+   "name": "Red Bear Beanie",
+   "kind": "accessory",
+   "test": "C1 cand_beanie (hat, over the hair)"
+  }
+ ]
 }

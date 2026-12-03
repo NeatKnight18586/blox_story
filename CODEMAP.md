@@ -10,6 +10,7 @@ engine/beastrt.js — tuft 2A BEAST KIT, the renderer side (three). The maths is
 engine/buildgate.js — page for scripts/v2/build-gates.js (owner 2026-11-14, adult_f). One actor, front, orthographic,
 engine/camera.js — pure camera sampler for v2 episodes (docs/V2_BRIEF.md §5.2, §5.3 openHit).
 engine/camtpl.js — tuft 4C camera TEMPLATES (opt-in shot `tpl` under spec camera 'cine'; Brief notes `tpl: <kind> [args]`).
+engine/cand5.js — C1 CHARACTER CANDIDATE kit (opt-in; cast/candidates/*.json): a Roblox hair + a Roblox hat worn over it on a classic R6 head.
 engine/cine.js — tuft 1B cinematic camera (opt-in spec `camera: 'cine'`). Pure: no three, no DOM, no clock, no Math.random.
 engine/cinelook.js — tuft 1B Look Pack (opt-in spec `post: 'cine'`; spec.look / look4 stay the look preset). "Made in Blender" on our
 engine/classes.js — the class reveal (Amendment A3) as pure data and pure maths. No THREE, no DOM.
@@ -38,6 +39,7 @@ engine/fixtures/beasts2/powers.json — tuft 2B POWERS + PROPS fixture (scripts/
 engine/fixtures/beasts2/titan.json — tuft 2B TITAN fixture (scripts/v2/kit2-fixtures.js): night street, caged / roar / chains snap / stomp (shake) / flinch / flee from colossal 
 engine/fixtures/beasts2/titancave.json — tuft 2B titanCave insert: two molten eyes fade up in darkness (TITAN state ignite).
 engine/fixtures/beasts2/tuft.json — tuft 2B TUFT + PUFF fixture (scripts/v2/kit2-fixtures.js): day street, hook ECU on the glowing eye, states, hood ride, tuft ball/room/coloss
+engine/fixtures/candidate/cand.js — C1 CHARACTER CANDIDATE turntable (driven by scripts/v2/candidate.js): ?who=cand (cast/candidates/beanie.json) or ?who=hero (cast/hero.json) 
 engine/fixtures/cine/before.json — tuft 1B fixture, BEFORE (current engine): the same spec without look/camera 'cine'.
 engine/fixtures/cine/bloomgate.json — tuft 1B bloom gate (scripts/v2/cine-gates.js): a white DUMMY (non-emissive) under the street lamp, the brightest lit spot of the night set, 
 engine/fixtures/cine/episode.json — tuft 1B (+ 1B fix) Look Pack + cinematic camera fixture: 6 shots ~12 s on the v4look street at night (look4 mystery: lit windows, lamp), HER
@@ -409,6 +411,7 @@ scripts/v2/brief2spec.js — node scripts/v2/brief2spec.js --story <slug> [--bri
 scripts/v2/browser.js — one place that finds and launches the browser (docs/V2_BRIEF.md §3).
 scripts/v2/build-gates.js — measured gate for the adult_f torso (owner 2026-11-14). Exit 1 on any failure.
 scripts/v2/builds-sheet.js — A5 Decision 5 review sheet: the four body builds side by side (front + three-quarter, full body)
+scripts/v2/candidate.js — C1 CHARACTER CANDIDATE test (cand_beanie, cast/candidates/beanie.json; the shipped hero is untouched). Farm / local with the Roblox cache.
 scripts/v2/cine-gates.js — tuft 1B (+ 1B fix) Look Pack gates (browser) → review/cine/gates.json:
 scripts/v2/city-gate.js — Phase 1A city gate: specs from the plan's anchors (never hand-typed), phone stills, measured sightlines,
 scripts/v2/city1d-gate.js — Phase 1D city gate (look B = cityDay2 + outline classic, the city default): every key-art anchor once at
@@ -524,6 +527,7 @@ beasts/NIGHTFANG.json — tuft 2A BEAST KIT (2B redo): NIGHTFANG, the dragon. Ne
 beasts/TITAN.json — tuft 3B TITAN (scripts/v2/titan-preset.js, owner spec): bull-gorilla mountain ×12 kid: hunched hump = highest point, low forward head (flat 
 beasts/TUFT.json — tuft 2B TUFT (scripts/v2/tuft-preset.js): palm-sized moon-white puffball, big glossy eyes, small feet, layered faceted quill clusters tipped
 beasts/VOLT.json — tuft 2A BEAST KIT (2B fix): VOLT, the storm wolf (quad). Dark storm-grey faceted body (value \u2264 .45) so the ELECTRIC-YELLOW seams pop (s
+cast/candidates/beanie.json — C1 CHARACTER CANDIDATE (test only, opt-in; the shipped hero cast/hero.json is unchanged): cand_beanie. Classic R6 head, skin #E3B9A2, the de
 cast/clips/cradled.json — A kid CRADLED in a creature's arm (creature6 carry): seated, thighs over the forearm, arms resting forward, head resting a little to one sid
 cast/clips/deer-t.json — E2-A1c thumbnail clips: a near-still breath + a held watch (deltas on body.rest)
 cast/clips/deer.json — THE DEER clips (E2-A1d, scripts/v2/deer-cast.js): degrees added to the cast rest pose.
