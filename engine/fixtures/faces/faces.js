@@ -14,7 +14,7 @@ import {loadFacePack} from '../../facepack.js';
 
 const base = new URL('../../../', import.meta.url), q = new URLSearchParams(location.search);
 setFaceSet6('classic'); setDashBrows6(true);
-const FP = await loadFacePack(base), names = FP.names;
+const FP = await loadFacePack(base), names = FP.mapped;   // the mapped expressions (not the alias copies)
 const renderer = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); renderer.setPixelRatio(1); renderer.toneMapping = T.AgXToneMapping; renderer.toneMappingExposure = 1.15;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; document.body.appendChild(renderer.domElement);
 const scene = new T.Scene(), camera = new T.PerspectiveCamera(26, 1, .1, 100);
@@ -34,7 +34,7 @@ for (const h of M.hair.filter(h => h.use)) { const it = await loadItem(base, h.i
 const kids = crowdRows({rect: {x0: 0, x1: 400, z0: 0, z1: 2.4}, face: [200, 100], n: 400, colors: 'calm', paint: true, seed: 11}).filter(m => m.hairStyle), crowdG = new Map();
 async function crowdGroup(i, face) {
   const key = i + '|' + face; if (crowdG.has(key)) return crowdG.get(key);
-  const m = {...kids[(i * 7) % kids.length], x: 0, z: 0, yaw: 0, pose: 'idle', scale: 1}, g = await buildCrowd5(T, [m], {brows: true, paint: true, robloxHair: [rbHair[(i * 5 + 2) % rbHair.length]], facePack: {faces: {[face]: FP.faces[face]}, mix: [[face, 1]], seed: 5}});
+  const m = {...kids[(i * 7) % kids.length], x: 0, z: 0, yaw: 0, pose: 'idle', scale: 1}, g = await buildCrowd5(T, [m], {brows: true, paint: true, robloxHair: rbHair.length ? [rbHair[(i * 5 + 2) % rbHair.length]] : null, facePack: {faces: {[face]: FP.faces[face]}, mix: [[face, 1]], seed: 5}});
   g.visible = false; scene.add(g); crowdG.set(key, g); return g;
 }
 const png = px => { if (renderer.domElement.width !== px) renderer.setSize(px, px, false); renderer.render(scene, camera); return renderer.domElement.toDataURL('image/png'); };

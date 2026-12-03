@@ -15,6 +15,6 @@ export async function loadFacePack(base, {manifest = null, names = null} = {}) {
     if (ims.length === 1) { out[n] = ims[0]; return; }
     const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); for (const im of ims) g.drawImage(im, 0, 0, 1024, 1024); out[n] = c; }));
   for (const [k, v] of Object.entries(M.faces?.aliases ?? {})) if (!out[k] && out[v]) out[k] = out[v];   // our classic names resolve to the mapped expression
-  setFacePack6(out, {heroDrop: M.faces?.heroDrop}); return {loaded: Object.keys(out).length, missing, names: Object.keys(out), faces: out, mix: M.faces?.crowdMix ?? [['neutral', 1]]};
+  setFacePack6(out, {heroDrop: M.faces?.heroDrop}); return {loaded: Object.keys(out).length, missing, names: Object.keys(out), mapped: Object.keys(map).filter(n => out[n]), faces: out, mix: M.faces?.crowdMix ?? [['neutral', 1]]};
 }
 export const facePackOff = () => setFacePack6(null);
