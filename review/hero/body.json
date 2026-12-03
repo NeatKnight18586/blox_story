@@ -74,12 +74,39 @@
   "pass": true
  },
  "surface": {
-  "materials": 20,
-  "meshes": 29,
-  "bad": []
+  "materials": 19,
+  "meshes": 20,
+  "bad": [],
+  "paints": [
+   {
+    "mesh": "torso",
+    "colours": 3,
+    "noise": 0
+   },
+   {
+    "mesh": "leftArm",
+    "colours": 3,
+    "noise": 0
+   },
+   {
+    "mesh": "rightArm",
+    "colours": 3,
+    "noise": 0
+   },
+   {
+    "mesh": "leftLeg",
+    "colours": 4,
+    "noise": 0
+   },
+   {
+    "mesh": "rightLeg",
+    "colours": 4,
+    "noise": 0
+   }
+  ]
  },
  "attach": {
-  "meshes": 5,
+  "meshes": 0,
   "worst": 0,
   "gaps": []
  },
