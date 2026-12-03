@@ -8,6 +8,7 @@ Owner: Mark. He gives the idea and approves every decision; Claude proposes opti
 ## Where we are (update this block every session)
 - Last shipped: E2 "99 Nights in the Forest" (2026-12-03). 60 % stayed-to-watch, felt boring → post-mortem in PRODUCTION §G2–G3.
 - NOW: look/camera sprint S1–S3 (docs/STUDY_VOLZE.md §9), engine freeze lifted for it. S1 LOOK = revive the three.js realism path, golden set must pass scripts/v2/lookmetrics.py.
+- S1 LOOK built (2026-12-03): opt-in `spec.look5` (engine/look5.js; bevelled soft-plastic R6, muted instanced crowd, sculpted DEER bust, AgX punchy) + golden fixture engine/fixtures/golden (farm: `assets/realism.request` line `golden`). Golden set after 2 fix rounds = LOOK FAIL 1/6: detail 353 (≥ 400); luma .405, contrast .192, tonal .586, colour 45.6, sat .363 pass. Low-detail tiles = G2 (smooth plastic face, 271) and G4 (sky + smooth bust, 64). Awaiting owner side-by-side + decision: Blender Cycles spike (D1) or reframe G2/G4. review/golden/. Branch claude/s1-look-exact-spec-s8vbfc (not yet on main).
 - Then E3, built around the plot of "Fool Night" (Netflix anime, Nov 2026). Stage: IDEA (chat).
 - Open debt: plan gate support for `fixed` flight stops (then remove stories/99nights/planwaive.js + render.yml waiver); add the frame-0 thumbnail test to episode intake.
 
