@@ -1,0 +1,120 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "shots": [
+  {
+   "shot": "G1_superwide",
+   "sPerFrame": 2.119,
+   "pos": [
+    3,
+    17,
+    52
+   ],
+   "look": [
+    0,
+    13,
+    -50
+   ],
+   "triangles": 1679508
+  },
+  {
+   "shot": "G2_heroCU",
+   "sPerFrame": 2.774,
+   "pos": [
+    5.85,
+    4.18,
+    20.65
+   ],
+   "look": [
+    6,
+    4.53,
+    22
+   ],
+   "triangles": 1679508,
+   "headFrac": 0.501
+  },
+  {
+   "shot": "G3_topdown",
+   "sPerFrame": 1.605,
+   "pos": [
+    2,
+    58,
+    14
+   ],
+   "look": [
+    2,
+    0,
+    13.9
+   ],
+   "triangles": 1679508
+  },
+  {
+   "shot": "G4_spectacle",
+   "sPerFrame": 1.078,
+   "pos": [
+    1,
+    35,
+    104
+   ],
+   "look": [
+    -8,
+    35.5,
+    123
+   ],
+   "triangles": 1679508
+  }
+ ],
+ "loadSeconds": 2.348,
+ "build": {
+  "fallbacks": [
+   "prop golden_flag: coded"
+  ],
+  "textures": 44,
+  "textureBytes": 246065820,
+  "hdriBytes": 8388608,
+  "fog": "#9aa6c2",
+  "sunDir": [
+   -0.661,
+   0.743,
+   -0.108
+  ],
+  "bake": {
+   "meshes": 489,
+   "vertices": 36520,
+   "ms": 199
+  },
+  "props": {
+   "models": 38,
+   "coded": 3
+  },
+  "prims": 494,
+  "ms": 942,
+  "horizon": [
+   0.378,
+   0.449,
+   0.633
+  ],
+  "hero": {
+   "beveled": 5,
+   "materials": 6,
+   "height": 5.23,
+   "head": [
+    1.52,
+    1.2,
+    1.52
+   ]
+  },
+  "crowd": 400,
+  "bust": {
+   "eyes": 2,
+   "box": [
+    13.9,
+    26.7,
+    20.5
+   ]
+  }
+ },
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ]
+}

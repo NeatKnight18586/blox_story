@@ -29,6 +29,11 @@ They are downloaded by the farm job `.github/workflows/assets.yml` into a cache 
 | city_tree_pine | Pine Sapling Small (`pine_sapling_small`) | model (glTF) | 21891339 | https://polyhaven.com/a/pine_sapling_small |
 | city_tree_fir | Fir Sapling (`fir_sapling`) | model (glTF) | 25423602 | https://polyhaven.com/a/fir_sapling |
 | city_bush_round | Shrub 03 (`shrub_03`) | model (glTF) | 1628793 | https://polyhaven.com/a/shrub_03 |
+| golden_lamp | Street Lamp 02 (`street_lamp_02`) | model (glTF) | 1870246 | https://polyhaven.com/a/street_lamp_02 |
+| golden_bench | Painted Wooden Bench (`painted_wooden_bench`) | model (glTF) | 1989639 | https://polyhaven.com/a/painted_wooden_bench |
+| golden_barrel | Barrel 02 (`Barrel_02`) | model (glTF) | 421518 | https://polyhaven.com/a/Barrel_02 |
+| golden_crate | CheeseBox_01 (`CheeseBox_01`) | model (glTF) | 493852 | https://polyhaven.com/a/CheeseBox_01 |
+| golden_plant | Grass Medium 02 (`grass_medium_02`) | model (glTF) | 801474 | https://polyhaven.com/a/grass_medium_02 |
 
 ## HDRI backdrops (Kit 1, `assets/hdri/`, committed; 1k)
 
