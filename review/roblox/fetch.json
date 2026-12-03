@@ -1,0 +1,5874 @@
+{
+ "key": "present",
+ "node": "v22.23.5",
+ "zstd": true,
+ "verify": {
+  "hair": {
+   "id": 376548738,
+   "http": 200,
+   "ok": true,
+   "kind": "rbxmx",
+   "bytes": 5486,
+   "why": null,
+   "classes": [
+    "Accessory",
+    "Part",
+    "SpecialMesh",
+    "Attachment",
+    "Camera"
+   ],
+   "refs": [
+    {
+     "id": 74878559,
+     "http": 200,
+     "ok": true,
+     "kind": "mesh",
+     "why": null
+    },
+    {
+     "id": 382682502,
+     "http": 200,
+     "ok": true,
+     "kind": "png",
+     "why": null
+    }
+   ]
+  },
+  "prop": {
+   "id": 14874085291,
+   "http": 200,
+   "ok": true,
+   "kind": "rbxm",
+   "bytes": 39188,
+   "why": null,
+   "classes": [
+    "Model",
+    "UnionOperation",
+    "Seat"
+   ],
+   "refs": [
+    {
+     "id": 14874084967,
+     "http": 200,
+     "ok": true,
+     "kind": "rbxm",
+     "why": null
+    },
+    {
+     "id": 14874085043,
+     "http": 200,
+     "ok": true,
+     "kind": "rbxm",
+     "why": null
+    },
+    {
+     "id": 14874084994,
+     "http": 200,
+     "ok": true,
+     "kind": "rbxm",
+     "why": null
+    },
+    {
+     "id": 14874084925,
+     "http": 200,
+     "ok": true,
+     "kind": "rbxm",
+     "why": null
+    }
+   ]
+  },
+  "animation": {
+   "id": 180435571,
+   "http": 200,
+   "ok": true,
+   "kind": "rbxm",
+   "bytes": 4369,
+   "why": null,
+   "classes": [
+    "KeyframeSequence",
+    "Keyframe",
+    "Pose"
+   ],
+   "refs": []
+  }
+ },
+ "discover": {
+  "hair": [
+   {
+    "id": 239,
+    "name": "Woman",
+    "creator": "Roblox"
+   },
+   {
+    "id": 3576823880,
+    "name": "Point2",
+    "creator": "Roblox"
+   },
+   {
+    "id": 3576968026,
+    "name": "Shrug",
+    "creator": "Roblox"
+   },
+   {
+    "id": 3576686446,
+    "name": "Hello",
+    "creator": "Roblox"
+   },
+   {
+    "id": 238,
+    "name": "Man   ",
+    "creator": "Roblox"
+   },
+   {
+    "id": 126,
+    "name": "John",
+    "creator": "Roblox"
+   },
+   {
+    "id": 667,
+    "name": "Oldschool Animation Pack",
+    "creator": "Roblox"
+   },
+   {
+    "id": 3360686498,
+    "name": "Stadium",
+    "creator": "Roblox"
+   },
+   {
+    "id": 109,
+    "name": "ROBLOX Boy",
+    "creator": "Roblox"
+   },
+   {
+    "id": 83,
+    "name": "Stylish Animation Pack",
+    "creator": "Roblox"
+   },
+   {
+    "id": 192,
+    "name": "Korblox Deathspeaker",
+    "creator": "Roblox"
+   },
+   {
+    "id": 144076358,
+    "name": "Blue and Black Motorcycle Shirt",
+    "creator": "Roblox"
+   },
+   {
+    "id": 43,
+    "name": "Toy Animation Pack",
+    "creator": "Roblox"
+   },
+   {
+    "id": 144076760,
+    "name": "Dark Green Jeans",
+    "creator": "Roblox"
+   },
+   {
+    "id": 63690008,
+    "name": "Pal Hair",
+    "creator": "Roblox"
+   },
+   {
+    "id": 2956239660,
+    "name": "Belle Of Belfast Long Red Hair",
+    "creator": "Roblox"
+   },
+   {
+    "id": 607785314,
+    "name": "ROBLOX Jacket",
+    "creator": "Roblox"
+   },
+   {
+    "id": 589,
+    "name": "Junkbot",
+    "creator": "Roblox"
+   },
+   {
+    "id": 311,
+    "name": "Robloxian 2.0",
+    "creator": "Roblox"
+   },
+   {
+    "id": 451221329,
+    "name": "True Blue Hair",
+    "creator": "Roblox"
+   },
+   {
+    "id": 125,
+    "name": "Oakley",
+    "creator": "Roblox"
+   },
+   {
+    "id": 1103003368,
+    "name": "Orange Beanie with Black Hair",
+    "creator": "Roblox"
+   },
+   {
+    "id": 398634487,
+    "name": "Beautiful You Jeans",
+    "creator": "Roblox"
+   },
+   {
+    "id": 1192464705,
+    "name": "Bear Face Mask",
+    "creator": "Roblox"
+   },
+   {
+    "id": 338,
+    "name": "Knights of Redcliff: Paladin",
+    "creator": "Roblox"
+   },
+   {
+    "id": 398633812,
+    "name": "Black Jeans with White Shoes",
+    "creator": "Roblox"
+   },
+   {
+    "id": 398633584,
+    "name": "Denim Jacket with White Hoodie",
+    "creator": "Roblox"
+   },
+   {
+    "id": 82,
+    "name": "Robot Animation Pack",
+    "creator": "Roblox"
+   },
+   {
+    "id": 3716636630,
+    "name": "Monkey",
+    "creator": "Roblox"
+   },
+   {
+    "id": 3360689775,
+    "name": "Salute",
+    "creator": "Roblox"
+   }
+  ],
+  "prop": [
+   {
+    "id": 741384218,
+    "keyword": "park bench",
+    "name": "The Generic Park Bench with Seats",
+    "creator": "FoxyTheSaphradite",
+    "verified": false,
+    "type": 10,
+    "desc": "This is not my bench I just added seats."
+   },
+   {
+    "id": 393609716,
+    "keyword": "park bench",
+    "name": "Park Bench",
+    "creator": "AeliteOfficial",
+    "verified": false,
+    "type": 10,
+    "desc": "Casual park bench for your game."
+   },
+   {
+    "id": 77762841375058,
+    "keyword": "park bench",
+    "http": 429
+   },
+   {
+    "id": 14874085291,
+    "keyword": "park bench",
+    "http": 429
+   },
+   {
+    "id": 15472204631,
+    "keyword": "street lamp",
+    "http": 429
+   },
+   {
+    "id": 14212653287,
+    "keyword": "street lamp",
+    "name": "Street Lamp",
+    "creator": "9bsts",
+    "verified": false,
+    "type": 10,
+    "desc": ""
+   },
+   {
+    "id": 11146095708,
+    "keyword": "street lamp",
+    "name": "Street Lamp",
+    "creator": "BryanROBLOXgamer10",
+    "verified": false,
+    "type": 10,
+    "desc": ""
+   },
+   {
+    "id": 120540236673911,
+    "keyword": "street lamp",
+    "http": 429
+   },
+   {
+    "id": 7492027100,
+    "keyword": "trash can",
+    "http": 429
+   },
+   {
+    "id": 17561363845,
+    "keyword": "trash can",
+    "http": 429
+   },
+   {
+    "id": 11508587471,
+    "keyword": "trash can",
+    "http": 429
+   },
+   {
+    "id": 10902303038,
+    "keyword": "trash can",
+    "http": 429
+   },
+   {
+    "id": 192553836,
+    "keyword": "wooden table",
+    "http": 429
+   },
+   {
+    "id": 14003564911,
+    "keyword": "wooden table",
+    "http": 429
+   },
+   {
+    "id": 9854108197,
+    "keyword": "wooden table",
+    "http": 429
+   },
+   {
+    "id": 1458975532,
+    "keyword": "wooden table",
+    "http": 429
+   },
+   {
+    "id": 5158346011,
+    "keyword": "wooden chair",
+    "name": "Wooden Chair",
+    "creator": "CougarDaBoss",
+    "verified": false,
+    "type": 10,
+    "desc": ""
+   },
+   {
+    "id": 4141528973,
+    "keyword": "wooden chair",
+    "name": "Wooden Chair (Mesh)",
+    "creator": "bearduckmonkey",
+    "verified": false,
+    "type": 10,
+    "desc": ""
+   },
+   {
+    "id": 16041491017,
+    "keyword": "wooden chair",
+    "http": 429
+   },
+   {
+    "id": 81846432663858,
+    "keyword": "wooden chair",
+    "http": 429
+   },
+   {
+    "id": 10297434383,
+    "keyword": "mailbox",
+    "http": 429
+   },
+   {
+    "id": 4893515655,
+    "keyword": "mailbox",
+    "http": 429
+   },
+   {
+    "id": 16368315268,
+    "keyword": "mailbox",
+    "http": 429
+   },
+   {
+    "id": 5170465677,
+    "keyword": "mailbox",
+    "http": 429
+   },
+   {
+    "id": 8092188374,
+    "keyword": "wooden fence",
+    "http": 429
+   },
+   {
+    "id": 16528184461,
+    "keyword": "wooden fence",
+    "http": 429
+   },
+   {
+    "id": 9670876396,
+    "keyword": "wooden fence",
+    "http": 429
+   },
+   {
+    "id": 3630530894,
+    "keyword": "wooden fence",
+    "http": 429
+   },
+   {
+    "id": 66229919,
+    "keyword": "wooden crate",
+    "name": "Wooden Crate / Box",
+    "creator": "DJKK",
+    "verified": false,
+    "type": 10,
+    "desc": "Just a Wooden Box"
+   },
+   {
+    "id": 182451181,
+    "keyword": "wooden crate",
+    "name": "Wooden Crate",
+    "creator": "Quenty",
+    "verified": true,
+    "type": 10,
+    "desc": "This guy is fully responsive to physics. He'll float, and twist, tumble and fall"
+   },
+   {
+    "id": 137577456185908,
+    "keyword": "wooden crate",
+    "http": 429
+   },
+   {
+    "id": 8419520099,
+    "keyword": "wooden crate",
+    "http": 429
+   },
+   {
+    "id": 8704290264,
+    "keyword": "potted plant",
+    "http": 429
+   },
+   {
+    "id": 10758068779,
+    "keyword": "potted plant",
+    "http": 429
+   },
+   {
+    "id": 13549877423,
+    "keyword": "potted plant",
+    "http": 429
+   },
+   {
+    "id": 13218937353,
+    "keyword": "potted plant",
+    "http": 429
+   },
+   {
+    "id": 11935183890,
+    "keyword": "sign post",
+    "http": 429
+   },
+   {
+    "id": 1386630147,
+    "keyword": "sign post",
+    "http": 429
+   },
+   {
+    "id": 4756645545,
+    "keyword": "sign post",
+    "http": 429
+   },
+   {
+    "id": 91421400235201,
+    "keyword": "sign post",
+    "name": "FREE Blank Street Sign Post - Low Poly (AD Supply)",
+    "creator": "dean_beastmode",
+    "verified": false,
+    "type": 10,
+    "desc": "Free. Steel sign pole with two crossed blank street-name blades and a blank whit"
+   },
+   {
+    "id": 11090194940,
+    "keyword": "barrel",
+    "name": "barrel fire",
+    "creator": "Garcello_jackson8791",
+    "verified": false,
+    "type": 10,
+    "desc": "sitting with the homies at the campfire just chilling nothing bad is gonna happe"
+   },
+   {
+    "id": 72979078684159,
+    "keyword": "barrel",
+    "http": 429
+   },
+   {
+    "id": 3678395320,
+    "keyword": "barrel",
+    "http": 429
+   },
+   {
+    "id": 13018691172,
+    "keyword": "barrel",
+    "http": 429
+   },
+   {
+    "id": 470991413,
+    "keyword": "fire hydrant",
+    "http": 429
+   },
+   {
+    "id": 8220444536,
+    "keyword": "fire hydrant",
+    "http": 429
+   },
+   {
+    "id": 10202368997,
+    "keyword": "fire hydrant",
+    "http": 429
+   },
+   {
+    "id": 11686440158,
+    "keyword": "fire hydrant",
+    "http": 429
+   },
+   {
+    "id": 83875161606266,
+    "keyword": "planter",
+    "http": 429
+   },
+   {
+    "id": 129911623862094,
+    "keyword": "planter",
+    "http": 429
+   },
+   {
+    "id": 136283521658288,
+    "keyword": "planter",
+    "http": 429
+   },
+   {
+    "id": 2210667961,
+    "keyword": "planter",
+    "http": 429
+   },
+   {
+    "id": 89443275950579,
+    "keyword": "bollard",
+    "name": "Automatic Bollard System",
+    "creator": "TjeerdoBoy112",
+    "verified": false,
+    "type": 10,
+    "desc": "Automatic Bollard System\n\n- Teams restricted or Public access\n- Custom model sup"
+   },
+   {
+    "id": 80601099354527,
+    "keyword": "bollard",
+    "name": "CONCRETE BOLLARD [BARRIER] - THEDARKNUT01",
+    "creator": "TheDarkNut01",
+    "verified": false,
+    "type": 10,
+    "desc": "[MODEL]\nA realistic concrete bollard designed to protect pedestrian areas and bl"
+   },
+   {
+    "id": 5173525917,
+    "keyword": "bollard",
+    "http": 429
+   },
+   {
+    "id": 115942669533764,
+    "keyword": "bollard",
+    "http": 429
+   }
+  ],
+  "tries": [
+   {
+    "url": "https://catalog.roblox.com/v2/search/items/details?Category=4&Subcategory=20&CreatorName=Roblox&SortType=1&Limit=30",
+    "http": 200,
+    "n": 30
+   },
+   {
+    "url": "https://catalog.roblox.com/v1/search/items/details?Category=4&Subcategory=20&CreatorName=Roblox&SortType=1&Limit=30",
+    "http": 400,
+    "n": 0
+   },
+   {
+    "kw": "park bench",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "street lamp",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "trash can",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "wooden table",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "wooden chair",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "mailbox",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "wooden fence",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "wooden crate",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "potted plant",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "sign post",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "barrel",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "fire hydrant",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "planter",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "bollard",
+    "http": 200,
+    "n": 6
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": 119537025570923,
+   "kind": "hair",
+   "name": "Accessory (hair)",
+   "ok": true,
+   "why": null,
+   "tris": 2296,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 14770789212,
+   "kind": "hair",
+   "name": "Two-Tone Clipped Messy Hair Bun",
+   "ok": true,
+   "why": null,
+   "tris": 3436,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 106533599599015,
+   "kind": "hair",
+   "name": "Accessory (blach hair)",
+   "ok": true,
+   "why": null,
+   "tris": 3829,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 106851539565182,
+   "kind": "hair",
+   "name": "Accessory (gv)",
+   "ok": true,
+   "why": null,
+   "tris": 1056,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 90827338006970,
+   "kind": "hair",
+   "name": "Accessory (MeshPartAccessory)",
+   "ok": true,
+   "why": null,
+   "tris": 372,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 11111488248,
+   "kind": "hair",
+   "name": "Meshes/HAIRAccessory",
+   "ok": true,
+   "why": null,
+   "tris": 3982,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 15280099803,
+   "kind": "hair",
+   "name": "Accessory (BuzzCutBase)",
+   "ok": true,
+   "why": null,
+   "tris": 1624,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 86095903432829,
+   "kind": "hair",
+   "name": "Accessory (GrayOfficerStache)",
+   "ok": true,
+   "why": null,
+   "tris": 884,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 5919566275,
+   "kind": "hair",
+   "name": "Santa Hat",
+   "ok": true,
+   "why": null,
+   "tris": 800,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 16768366082,
+   "kind": "hair",
+   "name": "Accessory (Hair2Accessory)",
+   "ok": true,
+   "why": null,
+   "tris": 3972,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 74671705389941,
+   "kind": "hair",
+   "name": "Accessory (Jesus Long Hair & BeardAccessory)",
+   "ok": true,
+   "why": null,
+   "tris": 1161,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 17844708555,
+   "kind": "hair",
+   "name": "Accessory (Hair)",
+   "ok": true,
+   "why": null,
+   "tris": 3006,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 10154313766,
+   "kind": "hair",
+   "name": "MeshPartAccessory",
+   "ok": true,
+   "why": null,
+   "tris": 2286,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 14603381296,
+   "kind": "hair",
+   "name": "MeshPartAccessory",
+   "ok": true,
+   "why": null,
+   "tris": 3996,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 6794704014,
+   "kind": "hair",
+   "name": "MeshPartAccessory",
+   "ok": true,
+   "why": null,
+   "tris": 1960,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 76933646020995,
+   "kind": "hair",
+   "name": "Accessory (Swirly Playful Ponytail (Blonde))",
+   "ok": true,
+   "why": null,
+   "tris": 3769,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 74692916709346,
+   "kind": "hair",
+   "name": "Accessory (Short Layered Anime Girl Bob Hair (x))",
+   "ok": true,
+   "why": null,
+   "tris": 4000,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 114139072462798,
+   "kind": "hair",
+   "name": "Accessory (MeshPart)",
+   "ok": true,
+   "why": null,
+   "tris": 3991,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 1080951,
+   "kind": "hair",
+   "name": "BCHardHat",
+   "ok": true,
+   "why": null,
+   "tris": 336,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 63690008,
+   "kind": "hair",
+   "name": "Pal Hair",
+   "ok": true,
+   "why": null,
+   "tris": 1562,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 15069727041,
+   "kind": "hair",
+   "name": "Accessory (Cube.012_Cube.018Accessory)",
+   "ok": true,
+   "why": null,
+   "tris": 3996,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 89711929575333,
+   "kind": "hair",
+   "name": "Accessory (Meshes/z (302)Accessory)",
+   "ok": true,
+   "why": null,
+   "tris": 2396,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 101712749746998,
+   "kind": "hair",
+   "name": "Accessory (wispy messy space buns)",
+   "ok": true,
+   "why": null,
+   "tris": 3978,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 91787485086383,
+   "kind": "hair",
+   "name": "Accessory (hair buns)",
+   "ok": true,
+   "why": null,
+   "tris": 3893,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 84479358119746,
+   "kind": "hair",
+   "name": "Accessory (glasses)",
+   "ok": true,
+   "why": null,
+   "tris": 3510,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 95848089772705,
+   "kind": "hair",
+   "name": "Accessory (Red Cap)",
+   "ok": true,
+   "why": null,
+   "tris": 2712,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 18612807700,
+   "kind": "hair",
+   "name": "Accessory (Shipley Beard)",
+   "ok": true,
+   "why": null,
+   "tris": 3978,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 1081366,
+   "kind": "hair",
+   "name": "AstronautHelmet",
+   "ok": true,
+   "why": null,
+   "tris": 839,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 96968594526885,
+   "kind": "hair",
+   "name": "Accessory (Chef Hat)",
+   "ok": true,
+   "why": null,
+   "tris": 3940,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 71242032892085,
+   "kind": "hair",
+   "name": "Accessory (Anime Pigtails Doll Bangs Hair Girl)",
+   "ok": true,
+   "why": null,
+   "tris": 3995,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 139952763739095,
+   "kind": "hair",
+   "name": "Accessory (a)",
+   "ok": true,
+   "why": null,
+   "tris": 3897,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 97923423950017,
+   "kind": "hair",
+   "name": "Accessory (SantaHat)",
+   "ok": true,
+   "why": null,
+   "tris": 2002,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 5645317235,
+   "kind": "hair",
+   "name": "Sam HairAccessory",
+   "ok": true,
+   "why": null,
+   "tris": 2381,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 13395037201,
+   "kind": "hair",
+   "name": "BlackMetalSlickGlassesGrey",
+   "ok": true,
+   "why": null,
+   "tris": 2621,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 112754742554681,
+   "kind": "hair",
+   "name": "Accessory (Spring Floral Bun Hair Accessory)",
+   "ok": true,
+   "why": null,
+   "tris": 3958,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 120285082486114,
+   "kind": "hair",
+   "name": "Accessory (1.0 Kawaii Pink Bear Mailman Bag)",
+   "ok": true,
+   "why": null,
+   "tris": 3096,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 129917196677493,
+   "kind": "hair",
+   "name": "Accessory (mustache)",
+   "ok": true,
+   "why": null,
+   "tris": 1132,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 115390884320053,
+   "kind": "hair",
+   "name": "Accessory (MeshPartAccessory)",
+   "ok": true,
+   "why": null,
+   "tris": 2076,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 9343077757,
+   "kind": "hair",
+   "name": "Kami Whitebeard\n",
+   "ok": true,
+   "why": null,
+   "tris": 2022,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 78195816190825,
+   "kind": "hair",
+   "name": "Accessory (MeshPartAccessory)",
+   "ok": true,
+   "why": null,
+   "tris": 1942,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 6413944746,
+   "kind": "hair",
+   "name": "Red Bear Beanie",
+   "ok": true,
+   "why": null,
+   "tris": 1813,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 10376960504,
+   "kind": "hair",
+   "name": "Messy Hair",
+   "ok": true,
+   "why": null,
+   "tris": 2172,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 12596049503,
+   "kind": "hair",
+   "name": "CatBraidAccessory",
+   "ok": true,
+   "why": null,
+   "tris": 3994,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 14921100234,
+   "kind": "hair",
+   "name": "Horn.002Accessory",
+   "ok": true,
+   "why": null,
+   "tris": 1354,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 82104552249669,
+   "kind": "hair",
+   "name": "Accessory (round glasses)",
+   "ok": true,
+   "why": null,
+   "tris": 1358,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 10934249985,
+   "kind": "hair",
+   "name": "Rain Protection Hat",
+   "ok": true,
+   "why": null,
+   "tris": 2044,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 82563746282309,
+   "kind": "hair",
+   "name": "Accessory (Hair Buns)",
+   "ok": true,
+   "why": null,
+   "tris": 3810,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 376548738,
+   "kind": "hair",
+   "name": "BrownCharmerHair",
+   "ok": true,
+   "why": null,
+   "tris": 1978,
+   "source": "catalog",
+   "candidate": false
+  },
+  {
+   "id": 14874085291,
+   "kind": "prop",
+   "name": "Park Bench",
+   "ok": true,
+   "why": null,
+   "tris": 5584,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 393609716,
+   "kind": "prop",
+   "name": "Picnic bench",
+   "ok": true,
+   "why": null,
+   "tris": 0,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 15077974482,
+   "kind": "prop",
+   "name": "StreetLamp_A",
+   "ok": true,
+   "why": null,
+   "tris": 1860,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 9523877223,
+   "kind": "prop",
+   "name": "Park Trash Can",
+   "ok": true,
+   "why": null,
+   "tris": 4284,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 16368315268,
+   "kind": "prop",
+   "name": "MailBox",
+   "ok": true,
+   "why": null,
+   "tris": 158,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 115166383514065,
+   "kind": "prop",
+   "name": "Picket fence",
+   "ok": true,
+   "why": null,
+   "tris": 0,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 14355085874,
+   "kind": "prop",
+   "name": "Hedge_Bush_Long",
+   "ok": true,
+   "why": null,
+   "tris": 1147,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 1353190583,
+   "kind": "prop",
+   "name": "Flower Bush",
+   "ok": true,
+   "why": null,
+   "tris": 4676,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 5003870763,
+   "kind": "prop",
+   "name": "Bush",
+   "ok": true,
+   "why": null,
+   "tris": 60,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 9053621191,
+   "kind": "prop",
+   "name": "Flower Bed",
+   "ok": true,
+   "why": null,
+   "tris": 59616,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 14012601044,
+   "kind": "prop",
+   "name": "School Cafeteria Table",
+   "ok": true,
+   "why": null,
+   "tris": 8056,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 13060448511,
+   "kind": "prop",
+   "name": "School Chair and Desk",
+   "ok": true,
+   "why": null,
+   "tris": 640,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 15077805709,
+   "kind": "prop",
+   "name": "Bookshelf",
+   "ok": true,
+   "why": null,
+   "tris": 21048,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 10904552162,
+   "kind": "prop",
+   "name": "SnackVendingMachine",
+   "ok": true,
+   "why": null,
+   "tris": 5206,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 118079122259276,
+   "kind": "prop",
+   "name": "Playground",
+   "ok": true,
+   "why": null,
+   "tris": 58704,
+   "source": "tse",
+   "candidate": false
+  },
+  {
+   "id": 180435571,
+   "kind": "animation",
+   "name": "idle (Animate)",
+   "ok": true,
+   "why": null,
+   "tris": null,
+   "source": "catalog",
+   "candidate": false
+  },
+  {
+   "id": 180426354,
+   "kind": "animation",
+   "name": "walk (Animate)",
+   "ok": true,
+   "why": null,
+   "tris": null,
+   "source": "catalog",
+   "candidate": false
+  },
+  {
+   "id": 128777973,
+   "kind": "animation",
+   "name": "wave (Animate)",
+   "ok": true,
+   "why": null,
+   "tris": null,
+   "source": "catalog",
+   "candidate": false
+  },
+  {
+   "id": 239,
+   "kind": "hair",
+   "name": "Woman",
+   "ok": false,
+   "why": "not downloaded",
+   "tris": null,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 3576823880,
+   "kind": "hair",
+   "name": "Point2",
+   "ok": false,
+   "why": null,
+   "tris": 0,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 3576968026,
+   "kind": "hair",
+   "name": "Shrug",
+   "ok": false,
+   "why": null,
+   "tris": 0,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 3576686446,
+   "kind": "hair",
+   "name": "Hello",
+   "ok": false,
+   "why": null,
+   "tris": 0,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 238,
+   "kind": "hair",
+   "name": "Man   ",
+   "ok": false,
+   "why": "not downloaded",
+   "tris": null,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 126,
+   "kind": "hair",
+   "name": "John",
+   "ok": false,
+   "why": "not downloaded",
+   "tris": null,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 667,
+   "kind": "hair",
+   "name": "Oldschool Animation Pack",
+   "ok": false,
+   "why": "not downloaded",
+   "tris": null,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 3360686498,
+   "kind": "hair",
+   "name": "Stadium",
+   "ok": false,
+   "why": null,
+   "tris": 0,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 109,
+   "kind": "hair",
+   "name": "ROBLOX Boy",
+   "ok": false,
+   "why": "not downloaded",
+   "tris": null,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 83,
+   "kind": "hair",
+   "name": "Stylish Animation Pack",
+   "ok": false,
+   "why": "not downloaded",
+   "tris": null,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 192,
+   "kind": "hair",
+   "name": "Korblox Deathspeaker",
+   "ok": false,
+   "why": "not downloaded",
+   "tris": null,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 144076358,
+   "kind": "hair",
+   "name": "Blue and Black Motorcycle Shirt",
+   "ok": false,
+   "why": null,
+   "tris": 0,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 43,
+   "kind": "hair",
+   "name": "Toy Animation Pack",
+   "ok": false,
+   "why": "not downloaded",
+   "tris": null,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 144076760,
+   "kind": "hair",
+   "name": "Dark Green Jeans",
+   "ok": false,
+   "why": null,
+   "tris": 0,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 2956239660,
+   "kind": "hair",
+   "name": "LongRedHair",
+   "ok": true,
+   "why": null,
+   "tris": 1330,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 607785314,
+   "kind": "hair",
+   "name": "ROBLOX Jacket",
+   "ok": false,
+   "why": null,
+   "tris": 0,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 589,
+   "kind": "hair",
+   "name": "Junkbot",
+   "ok": false,
+   "why": "not downloaded",
+   "tris": null,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 311,
+   "kind": "hair",
+   "name": "Robloxian 2.0",
+   "ok": false,
+   "why": "not downloaded",
+   "tris": null,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 451221329,
+   "kind": "hair",
+   "name": "CoolBoyHair",
+   "ok": true,
+   "why": null,
+   "tris": 694,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 125,
+   "kind": "hair",
+   "name": "Oakley",
+   "ok": false,
+   "why": "not downloaded",
+   "tris": null,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 1103003368,
+   "kind": "hair",
+   "name": "RedBeanieWithHair",
+   "ok": true,
+   "why": null,
+   "tris": 2117,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 398634487,
+   "kind": "hair",
+   "name": "Beautiful You Jeans",
+   "ok": false,
+   "why": null,
+   "tris": 0,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 1192464705,
+   "kind": "hair",
+   "name": "BearMask",
+   "ok": true,
+   "why": null,
+   "tris": 604,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 338,
+   "kind": "hair",
+   "name": "Knights of Redcliff: Paladin",
+   "ok": false,
+   "why": "not downloaded",
+   "tris": null,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 398633812,
+   "kind": "hair",
+   "name": "Black Jeans with White Shoes",
+   "ok": false,
+   "why": null,
+   "tris": 0,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 398633584,
+   "kind": "hair",
+   "name": "Denim Jacket with White Hoodie",
+   "ok": false,
+   "why": null,
+   "tris": 0,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 82,
+   "kind": "hair",
+   "name": "Robot Animation Pack",
+   "ok": false,
+   "why": "not downloaded",
+   "tris": null,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 3716636630,
+   "kind": "hair",
+   "name": "Monkey",
+   "ok": false,
+   "why": null,
+   "tris": 0,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 3360689775,
+   "kind": "hair",
+   "name": "Salute",
+   "ok": false,
+   "why": null,
+   "tris": 0,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 741384218,
+   "kind": "prop",
+   "name": "The Generic Park Bench with Seats",
+   "ok": true,
+   "why": null,
+   "tris": 5644,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 77762841375058,
+   "kind": "prop",
+   "ok": false,
+   "why": "not downloaded",
+   "tris": null,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 15472204631,
+   "kind": "prop",
+   "name": "ThumbnailCamera",
+   "ok": true,
+   "why": null,
+   "tris": 744,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 14212653287,
+   "kind": "prop",
+   "name": "Street Lamp",
+   "ok": true,
+   "why": null,
+   "tris": 378,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 11146095708,
+   "kind": "prop",
+   "name": "Street Lamp",
+   "ok": true,
+   "why": null,
+   "tris": 744,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 120540236673911,
+   "kind": "prop",
+   "ok": false,
+   "why": "not downloaded",
+   "tris": null,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 7492027100,
+   "kind": "prop",
+   "name": "P2",
+   "ok": true,
+   "why": null,
+   "tris": 876,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 17561363845,
+   "kind": "prop",
+   "name": "default",
+   "ok": true,
+   "why": null,
+   "tris": 20000,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 11508587471,
+   "kind": "prop",
+   "name": "Trash Can",
+   "ok": true,
+   "why": null,
+   "tris": 4284,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 10902303038,
+   "kind": "prop",
+   "name": "P2",
+   "ok": true,
+   "why": null,
+   "tris": 2208,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 192553836,
+   "kind": "prop",
+   "name": "Wooden Table",
+   "ok": true,
+   "why": null,
+   "tris": 0,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 14003564911,
+   "kind": "prop",
+   "name": "Old Wooden Table",
+   "ok": true,
+   "why": null,
+   "tris": 7312,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 9854108197,
+   "kind": "prop",
+   "name": "MeshPart",
+   "ok": true,
+   "why": null,
+   "tris": 8564,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 1458975532,
+   "kind": "prop",
+   "name": "Table and chair set",
+   "ok": true,
+   "why": null,
+   "tris": 118,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 5158346011,
+   "kind": "prop",
+   "name": "Wooden Chair",
+   "ok": true,
+   "why": null,
+   "tris": 1846,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 4141528973,
+   "kind": "prop",
+   "name": "Wooden Chair (Mesh)",
+   "ok": true,
+   "why": null,
+   "tris": 1184,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 16041491017,
+   "kind": "prop",
+   "name": "Bar chair",
+   "ok": true,
+   "why": null,
+   "tris": 58462,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 81846432663858,
+   "kind": "prop",
+   "name": "Chair",
+   "ok": true,
+   "why": null,
+   "tris": 0,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 10297434383,
+   "kind": "prop",
+   "name": "Mailbox",
+   "ok": true,
+   "why": null,
+   "tris": 1080,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 4893515655,
+   "kind": "prop",
+   "name": "Mailbox",
+   "ok": true,
+   "why": null,
+   "tris": 806,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 5170465677,
+   "kind": "prop",
+   "name": "MeshPart",
+   "ok": true,
+   "why": null,
+   "tris": 344,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 8092188374,
+   "kind": "prop",
+   "name": "Mesh Wooden Fence",
+   "ok": true,
+   "why": null,
+   "tris": 3436,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 16528184461,
+   "kind": "prop",
+   "name": "Wooden Fence",
+   "ok": true,
+   "why": null,
+   "tris": 7552,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 9670876396,
+   "kind": "prop",
+   "name": "Fence",
+   "ok": true,
+   "why": null,
+   "tris": 0,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 3630530894,
+   "kind": "prop",
+   "name": "Model",
+   "ok": true,
+   "why": null,
+   "tris": 320,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 66229919,
+   "kind": "prop",
+   "name": "Wooden Crate / Box",
+   "ok": true,
+   "why": null,
+   "tris": 0,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 182451181,
+   "kind": "prop",
+   "name": "Wooden Crate",
+   "ok": true,
+   "why": null,
+   "tris": 0,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 137577456185908,
+   "kind": "prop",
+   "name": "Crates",
+   "ok": true,
+   "why": null,
+   "tris": 540,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 8419520099,
+   "kind": "prop",
+   "name": "wooden_crate",
+   "ok": true,
+   "why": null,
+   "tris": 6538,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 8704290264,
+   "kind": "prop",
+   "name": "Model",
+   "ok": true,
+   "why": null,
+   "tris": 2660,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 10758068779,
+   "kind": "prop",
+   "name": "Potted Plant",
+   "ok": true,
+   "why": null,
+   "tris": 4482,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 13549877423,
+   "kind": "prop",
+   "name": "Model",
+   "ok": true,
+   "why": null,
+   "tris": 4579,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 13218937353,
+   "kind": "prop",
+   "name": "Plant",
+   "ok": true,
+   "why": null,
+   "tris": 52661,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 11935183890,
+   "kind": "prop",
+   "name": "WoodenSignpost",
+   "ok": true,
+   "why": null,
+   "tris": 188,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 1386630147,
+   "kind": "prop",
+   "name": "Sign Post",
+   "ok": true,
+   "why": null,
+   "tris": 4158,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 4756645545,
+   "kind": "prop",
+   "name": "Wooden sign post",
+   "ok": true,
+   "why": null,
+   "tris": 118,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 91421400235201,
+   "kind": "prop",
+   "name": "FREE Blank Street Sign Post - Low Poly (AD Supply)",
+   "ok": true,
+   "why": null,
+   "tris": 0,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 11090194940,
+   "kind": "prop",
+   "name": "barrel fire",
+   "ok": true,
+   "why": null,
+   "tris": 10400,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 72979078684159,
+   "kind": "prop",
+   "ok": false,
+   "why": "not downloaded",
+   "tris": null,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 3678395320,
+   "kind": "prop",
+   "name": "Wooden Barrel",
+   "ok": true,
+   "why": null,
+   "tris": 2444,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 13018691172,
+   "kind": "prop",
+   "name": "Model",
+   "ok": true,
+   "why": null,
+   "tris": 27984,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 470991413,
+   "kind": "prop",
+   "name": "BTB Hydrant",
+   "ok": true,
+   "why": null,
+   "tris": 6968,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 8220444536,
+   "kind": "prop",
+   "name": "fire hydrant",
+   "ok": true,
+   "why": null,
+   "tris": 0,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 10202368997,
+   "kind": "prop",
+   "name": "Fire Hydrant",
+   "ok": true,
+   "why": null,
+   "tris": 51440,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 11686440158,
+   "kind": "prop",
+   "name": "Fire Hydrant",
+   "ok": true,
+   "why": null,
+   "tris": 1864,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 83875161606266,
+   "kind": "prop",
+   "ok": false,
+   "why": "not downloaded",
+   "tris": null,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 129911623862094,
+   "kind": "prop",
+   "ok": false,
+   "why": "not downloaded",
+   "tris": null,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 136283521658288,
+   "kind": "prop",
+   "ok": false,
+   "why": "not downloaded",
+   "tris": null,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 2210667961,
+   "kind": "prop",
+   "name": "Part",
+   "ok": true,
+   "why": null,
+   "tris": 16800,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 89443275950579,
+   "kind": "prop",
+   "name": "Automatic Bollard System",
+   "ok": false,
+   "why": "not downloaded",
+   "tris": null,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 80601099354527,
+   "kind": "prop",
+   "name": "CONCRETE BOLLARD [BARRIER] - THEDARKNUT01",
+   "ok": false,
+   "why": "not downloaded",
+   "tris": null,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 5173525917,
+   "kind": "prop",
+   "name": "Model",
+   "ok": true,
+   "why": null,
+   "tris": 0,
+   "source": null,
+   "candidate": true
+  },
+  {
+   "id": 115942669533764,
+   "kind": "prop",
+   "name": "Bollard Pack V1",
+   "ok": true,
+   "why": null,
+   "tris": 0,
+   "source": null,
+   "candidate": true
+  }
+ ],
+ "routes": [
+  {
+   "id": 119537025570923,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 4348
+  },
+  {
+   "id": 100910145906914,
+   "why": "119537025570923 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 213901
+  },
+  {
+   "id": 91478943045216,
+   "why": "119537025570923 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 43988
+  },
+  {
+   "id": 14770789212,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 6392
+  },
+  {
+   "id": 14756605133,
+   "why": "14770789212 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 326597
+  },
+  {
+   "id": 14720826225,
+   "why": "14770789212 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 135147
+  },
+  {
+   "id": 106533599599015,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5550
+  },
+  {
+   "id": 97905386598580,
+   "why": "106533599599015 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 386005
+  },
+  {
+   "id": 111992540456867,
+   "why": "106533599599015 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 12300
+  },
+  {
+   "id": 106851539565182,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5507
+  },
+  {
+   "id": 122787075585584,
+   "why": "106851539565182 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 106877
+  },
+  {
+   "id": 95526206241796,
+   "why": "106851539565182 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 3548
+  },
+  {
+   "id": 90827338006970,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5451
+  },
+  {
+   "id": 108557348658081,
+   "why": "90827338006970 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 30529
+  },
+  {
+   "id": 75177037729624,
+   "why": "90827338006970 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 208
+  },
+  {
+   "id": 11111488248,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 4816
+  },
+  {
+   "id": 11111449787,
+   "why": "11111488248 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 534357
+  },
+  {
+   "id": 11111449891,
+   "why": "11111488248 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 35909
+  },
+  {
+   "id": 15280099803,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5457
+  },
+  {
+   "id": 15104936614,
+   "why": "15280099803 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 177373
+  },
+  {
+   "id": 15280090419,
+   "why": "15280099803 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 1584733
+  },
+  {
+   "id": 86095903432829,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5472
+  },
+  {
+   "id": 13622507993,
+   "why": "86095903432829 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 88105
+  },
+  {
+   "id": 109124194174628,
+   "why": "86095903432829 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 490110
+  },
+  {
+   "id": 5919566275,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 4497
+  },
+  {
+   "id": 5907042707,
+   "why": "5919566275 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 76433
+  },
+  {
+   "id": 5907277816,
+   "why": "5919566275 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 81792
+  },
+  {
+   "id": 16768366082,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5498
+  },
+  {
+   "id": 16767592496,
+   "why": "16768366082 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 268049
+  },
+  {
+   "id": 16768144603,
+   "why": "16768366082 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 403238
+  },
+  {
+   "id": 74671705389941,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5537
+  },
+  {
+   "id": 76519371173983,
+   "why": "74671705389941 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 112369
+  },
+  {
+   "id": 113365037680613,
+   "why": "74671705389941 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 323683
+  },
+  {
+   "id": 17844708555,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5459
+  },
+  {
+   "id": 17843257474,
+   "why": "17844708555 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 287245
+  },
+  {
+   "id": 13923807637,
+   "why": "17844708555 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 399238
+  },
+  {
+   "id": 10154313766,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 4752
+  },
+  {
+   "id": 10154303932,
+   "why": "10154313766 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 220757
+  },
+  {
+   "id": 9192610902,
+   "why": "10154313766 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 28195
+  },
+  {
+   "id": 14603381296,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 6372
+  },
+  {
+   "id": 14603372843,
+   "why": "14603381296 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 232793
+  },
+  {
+   "id": 14603372948,
+   "why": "14603381296 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 69085
+  },
+  {
+   "id": 6794704014,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 4648
+  },
+  {
+   "id": 6794683173,
+   "why": "6794704014 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 187489
+  },
+  {
+   "id": 6519344256,
+   "why": "6794704014 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 30846
+  },
+  {
+   "id": 76933646020995,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5462
+  },
+  {
+   "id": 89683016108522,
+   "why": "76933646020995 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 364957
+  },
+  {
+   "id": 101072733509419,
+   "why": "76933646020995 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 172620
+  },
+  {
+   "id": 74692916709346,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5560
+  },
+  {
+   "id": 138491939314029,
+   "why": "74692916709346 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 390101
+  },
+  {
+   "id": 101742660415439,
+   "why": "74692916709346 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 489940
+  },
+  {
+   "id": 114139072462798,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5465
+  },
+  {
+   "id": 101840106983833,
+   "why": "114139072462798 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 512273
+  },
+  {
+   "id": 113626039651806,
+   "why": "114139072462798 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 633697
+  },
+  {
+   "id": 1080951,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxmx",
+   "bytes": 4388
+  },
+  {
+   "id": 1073659,
+   "why": "1080951 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 78592
+  },
+  {
+   "id": 112346870,
+   "why": "1080951 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 941
+  },
+  {
+   "id": 63690008,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 4054
+  },
+  {
+   "id": 83293901,
+   "why": "63690008 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 367724
+  },
+  {
+   "id": 6858317867,
+   "why": "63690008 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 78261
+  },
+  {
+   "id": 15069727041,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5391
+  },
+  {
+   "id": 14806327810,
+   "why": "15069727041 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 496817
+  },
+  {
+   "id": 14806330702,
+   "why": "15069727041 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 799367
+  },
+  {
+   "id": 89711929575333,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5527
+  },
+  {
+   "id": 94982050631854,
+   "why": "89711929575333 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 307657
+  },
+  {
+   "id": 120351388890341,
+   "why": "89711929575333 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 554051
+  },
+  {
+   "id": 101712749746998,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5484
+  },
+  {
+   "id": 93450676038599,
+   "why": "101712749746998 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 473529
+  },
+  {
+   "id": 121063718909140,
+   "why": "101712749746998 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 182109
+  },
+  {
+   "id": 91787485086383,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5507
+  },
+  {
+   "id": 72411954269923,
+   "why": "91787485086383 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 372577
+  },
+  {
+   "id": 81900783158556,
+   "why": "91787485086383 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 96119
+  },
+  {
+   "id": 84479358119746,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5514
+  },
+  {
+   "id": 123235584065881,
+   "why": "84479358119746 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 317285
+  },
+  {
+   "id": 85363534386945,
+   "why": "84479358119746 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 551702
+  },
+  {
+   "id": 95848089772705,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5539
+  },
+  {
+   "id": 78424419525793,
+   "why": "95848089772705 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 137929
+  },
+  {
+   "id": 108754678279490,
+   "why": "95848089772705 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 981278
+  },
+  {
+   "id": 18612807700,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5486
+  },
+  {
+   "id": 18612208433,
+   "why": "18612807700 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 518941
+  },
+  {
+   "id": 18612487778,
+   "why": "18612807700 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 29623
+  },
+  {
+   "id": 1081366,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 4438
+  },
+  {
+   "id": 126681288510067,
+   "why": "1081366 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 77809
+  },
+  {
+   "id": 1079903,
+   "why": "1081366 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 18258
+  },
+  {
+   "id": 96968594526885,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5458
+  },
+  {
+   "id": 88750881662780,
+   "why": "96968594526885 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 178789
+  },
+  {
+   "id": 114391412789144,
+   "why": "96968594526885 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 318906
+  },
+  {
+   "id": 71242032892085,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5488
+  },
+  {
+   "id": 89539484183668,
+   "why": "71242032892085 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 380013
+  },
+  {
+   "id": 138678160250301,
+   "why": "71242032892085 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 186961
+  },
+  {
+   "id": 139952763739095,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5455
+  },
+  {
+   "id": 94266528500400,
+   "why": "139952763739095 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 368733
+  },
+  {
+   "id": 15597927644,
+   "why": "139952763739095 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 329247
+  },
+  {
+   "id": 97923423950017,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5492
+  },
+  {
+   "id": 122979049270695,
+   "why": "97923423950017 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 94081
+  },
+  {
+   "id": 92517641666903,
+   "why": "97923423950017 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 434635
+  },
+  {
+   "id": 5645317235,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 3459
+  },
+  {
+   "id": 4986982422,
+   "why": "5645317235 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 327509
+  },
+  {
+   "id": 5634721162,
+   "why": "5645317235 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 73418
+  },
+  {
+   "id": 13395037201,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5123
+  },
+  {
+   "id": 13365439040,
+   "why": "13395037201 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 230645
+  },
+  {
+   "id": 13395021535,
+   "why": "13395037201 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 385732
+  },
+  {
+   "id": 112754742554681,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5555
+  },
+  {
+   "id": 110115902666775,
+   "why": "112754742554681 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 406653
+  },
+  {
+   "id": 119021461093385,
+   "why": "112754742554681 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 79216
+  },
+  {
+   "id": 120285082486114,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5566
+  },
+  {
+   "id": 18549883541,
+   "why": "120285082486114 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 255961
+  },
+  {
+   "id": 18549883695,
+   "why": "120285082486114 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 351138
+  },
+  {
+   "id": 129917196677493,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5507
+  },
+  {
+   "id": 91723115545797,
+   "why": "129917196677493 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 111149
+  },
+  {
+   "id": 140354134857471,
+   "why": "129917196677493 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 107272
+  },
+  {
+   "id": 115390884320053,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5495
+  },
+  {
+   "id": 97069982569683,
+   "why": "115390884320053 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 259541
+  },
+  {
+   "id": 126418824056610,
+   "why": "115390884320053 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 182963
+  },
+  {
+   "id": 9343077757,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 4765
+  },
+  {
+   "id": 9342994759,
+   "why": "9343077757 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 119689
+  },
+  {
+   "id": 9342993837,
+   "why": "9343077757 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 36006
+  },
+  {
+   "id": 78195816190825,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5481
+  },
+  {
+   "id": 123590592011054,
+   "why": "78195816190825 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 121993
+  },
+  {
+   "id": 84833289400712,
+   "why": "78195816190825 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 341993
+  },
+  {
+   "id": 6413944746,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 4591
+  },
+  {
+   "id": 6413890552,
+   "why": "6413944746 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 202177
+  },
+  {
+   "id": 6369998633,
+   "why": "6413944746 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 49703
+  },
+  {
+   "id": 10376960504,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 4720
+  },
+  {
+   "id": 10376867505,
+   "why": "10376960504 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 205645
+  },
+  {
+   "id": 10376741783,
+   "why": "10376960504 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 40210
+  },
+  {
+   "id": 12596049503,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5237
+  },
+  {
+   "id": 12595934134,
+   "why": "12596049503 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 381837
+  },
+  {
+   "id": 12595093753,
+   "why": "12596049503 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 415654
+  },
+  {
+   "id": 14921100234,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5461
+  },
+  {
+   "id": 14921060463,
+   "why": "14921100234 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 192553
+  },
+  {
+   "id": 14921094620,
+   "why": "14921100234 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 64023
+  },
+  {
+   "id": 82104552249669,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5538
+  },
+  {
+   "id": 84417970000593,
+   "why": "82104552249669 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 132609
+  },
+  {
+   "id": 97190657869050,
+   "why": "82104552249669 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 34882
+  },
+  {
+   "id": 10934249985,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 4811
+  },
+  {
+   "id": 10934230394,
+   "why": "10934249985 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 180877
+  },
+  {
+   "id": 8120615053,
+   "why": "10934249985 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 54478
+  },
+  {
+   "id": 82563746282309,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5474
+  },
+  {
+   "id": 124652305182630,
+   "why": "82563746282309 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 522829
+  },
+  {
+   "id": 110263392827565,
+   "why": "82563746282309 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 124762
+  },
+  {
+   "id": 376548738,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxmx",
+   "bytes": 5486
+  },
+  {
+   "id": 74878559,
+   "why": "376548738 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 465102
+  },
+  {
+   "id": 382682502,
+   "why": "376548738 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 53348
+  },
+  {
+   "id": 14874085291,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 39188
+  },
+  {
+   "id": 14874084967,
+   "why": "14874085291 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 77018
+  },
+  {
+   "id": 14874085043,
+   "why": "14874085291 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 142928
+  },
+  {
+   "id": 14874084994,
+   "why": "14874085291 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 102709
+  },
+  {
+   "id": 14874085291,
+   "why": "union",
+   "error": "blockrig: CSGK data is the union's physics/collision data, not its render mesh (MeshData)"
+  },
+  {
+   "id": 14874084978,
+   "why": "14874085291 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 28573
+  },
+  {
+   "id": 14874084971,
+   "why": "14874085291 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 29289
+  },
+  {
+   "id": 393609716,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 9323
+  },
+  {
+   "id": 15077974482,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 29546
+  },
+  {
+   "id": 11260751984,
+   "why": "15077974482 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 111005
+  },
+  {
+   "id": 11378933379,
+   "why": "15077974482 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 684564
+  },
+  {
+   "id": 11260751975,
+   "why": "15077974482 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 10429
+  },
+  {
+   "id": 11260751969,
+   "why": "15077974482 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 2969
+  },
+  {
+   "id": 9523877223,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 3841
+  },
+  {
+   "id": 503414741,
+   "why": "9523877223 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 307225
+  },
+  {
+   "id": 503414493,
+   "why": "9523877223 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 122425
+  },
+  {
+   "id": 503414606,
+   "why": "9523877223 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 84505
+  },
+  {
+   "id": 16368315268,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 20931
+  },
+  {
+   "id": 16368315025,
+   "why": "16368315268 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 7946
+  },
+  {
+   "id": 115166383514065,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxmx",
+   "bytes": 146953
+  },
+  {
+   "id": 14355085874,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 36127
+  },
+  {
+   "id": 10087798044,
+   "why": "14355085874 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 62765
+  },
+  {
+   "id": 10191891746,
+   "why": "14355085874 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 384697
+  },
+  {
+   "id": 10087669315,
+   "why": "14355085874 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 4973
+  },
+  {
+   "id": 1353190583,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 7059
+  },
+  {
+   "id": 514529431,
+   "why": "1353190583 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 31225
+  },
+  {
+   "id": 111796999,
+   "why": "1353190583 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 276031
+  },
+  {
+   "id": 5003870763,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 11844
+  },
+  {
+   "id": 5003626535,
+   "why": "5003870763 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 6025
+  },
+  {
+   "id": 9053621191,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 9035
+  },
+  {
+   "id": 1091940,
+   "why": "9053621191 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 210350
+  },
+  {
+   "id": 1091942,
+   "why": "9053621191 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "jpg",
+   "bytes": 44883
+  },
+  {
+   "id": 14012601044,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 45452
+  },
+  {
+   "id": 14012420582,
+   "why": "14012601044 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 459493
+  },
+  {
+   "id": 14012420856,
+   "why": "14012601044 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 1444349
+  },
+  {
+   "id": 13060448511,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 28771
+  },
+  {
+   "id": 431113105,
+   "why": "13060448511 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 24505
+  },
+  {
+   "id": 5719970778,
+   "why": "13060448511 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 7823
+  },
+  {
+   "id": 15077805709,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 23454
+  },
+  {
+   "id": 320965901,
+   "why": "15077805709 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 47958
+  },
+  {
+   "id": 6385037683,
+   "why": "15077805709 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 6678
+  },
+  {
+   "id": 10904552162,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 41413
+  },
+  {
+   "id": 10896379676,
+   "why": "10904552162 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 19361
+  },
+  {
+   "id": 10896406157,
+   "why": "10904552162 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 715226
+  },
+  {
+   "id": 10896382116,
+   "why": "10904552162 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 226261
+  },
+  {
+   "id": 10896398838,
+   "why": "10904552162 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 410336
+  },
+  {
+   "id": 10896386672,
+   "why": "10904552162 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 284837
+  },
+  {
+   "id": 10896472012,
+   "why": "10904552162 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 185172
+  },
+  {
+   "id": 118079122259276,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 201988
+  },
+  {
+   "id": 16606212,
+   "why": "118079122259276 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 205592
+  },
+  {
+   "id": 498839394,
+   "why": "118079122259276 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 17785
+  },
+  {
+   "id": 498835387,
+   "why": "118079122259276 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 420265
+  },
+  {
+   "id": 498837448,
+   "why": "118079122259276 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 65305
+  },
+  {
+   "id": 499033762,
+   "why": "118079122259276 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 5065
+  },
+  {
+   "id": 498838193,
+   "why": "118079122259276 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 26425
+  },
+  {
+   "id": 497195270,
+   "why": "118079122259276 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 73465
+  },
+  {
+   "id": 497195683,
+   "why": "118079122259276 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 22825
+  },
+  {
+   "id": 497196057,
+   "why": "118079122259276 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 96985
+  },
+  {
+   "id": 497204293,
+   "why": "118079122259276 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 25465
+  },
+  {
+   "id": 502237500,
+   "why": "118079122259276 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 44665
+  },
+  {
+   "id": 118079122259276,
+   "why": "union",
+   "error": "blockrig: CSGK data is the union's physics/collision data, not its render mesh (MeshData)"
+  },
+  {
+   "id": 118079122259276,
+   "why": "union",
+   "error": "blockrig: CSGK data is the union's physics/collision data, not its render mesh (MeshData)"
+  },
+  {
+   "id": 502238673,
+   "why": "118079122259276 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 78265
+  },
+  {
+   "id": 118079122259276,
+   "why": "union",
+   "error": "blockrig: CSGK data is the union's physics/collision data, not its render mesh (MeshData)"
+  },
+  {
+   "id": 118079122259276,
+   "why": "union",
+   "error": "blockrig: CSGK data is the union's physics/collision data, not its render mesh (MeshData)"
+  },
+  {
+   "id": 502238572,
+   "why": "118079122259276 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 114025
+  },
+  {
+   "id": 503554056,
+   "why": "118079122259276 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 73465
+  },
+  {
+   "id": 501661283,
+   "why": "118079122259276 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 430105
+  },
+  {
+   "id": 180435571,
+   "why": "animation",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 4369
+  },
+  {
+   "id": 180426354,
+   "why": "animation",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 6086
+  },
+  {
+   "id": 128777973,
+   "why": "animation",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxmx",
+   "bytes": 191776
+  },
+  {
+   "id": 239,
+   "why": "hair",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":404,\"message\":\"Request asset was not found\",\"customErrorCode\":14}]"
+  },
+  {
+   "id": 3576823880,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 852
+  },
+  {
+   "id": 3576968026,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 850
+  },
+  {
+   "id": 3576686446,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 856
+  },
+  {
+   "id": 238,
+   "why": "hair",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":404,\"message\":\"Request asset was not found\",\"customErrorCode\":14}]"
+  },
+  {
+   "id": 126,
+   "why": "hair",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":404,\"message\":\"Request asset was not found\",\"customErrorCode\":14}]"
+  },
+  {
+   "id": 667,
+   "why": "hair",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":404,\"message\":\"Request asset was not found\",\"customErrorCode\":14}]"
+  },
+  {
+   "id": 3360686498,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 852
+  },
+  {
+   "id": 109,
+   "why": "hair",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":404,\"message\":\"Request asset was not found\",\"customErrorCode\":14}]"
+  },
+  {
+   "id": 83,
+   "why": "hair",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":404,\"message\":\"Request asset was not found\",\"customErrorCode\":14}]"
+  },
+  {
+   "id": 192,
+   "why": "hair",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":404,\"message\":\"Request asset was not found\",\"customErrorCode\":14}]"
+  },
+  {
+   "id": 144076358,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxmx",
+   "bytes": 546
+  },
+  {
+   "id": 43,
+   "why": "hair",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":404,\"message\":\"Request asset was not found\",\"customErrorCode\":14}]"
+  },
+  {
+   "id": 144076760,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxmx",
+   "bytes": 546
+  },
+  {
+   "id": 2956239660,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxmx",
+   "bytes": 6044
+  },
+  {
+   "id": 2907183829,
+   "why": "2956239660 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 49505
+  },
+  {
+   "id": 2907184367,
+   "why": "2956239660 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 66230
+  },
+  {
+   "id": 607785314,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxmx",
+   "bytes": 546
+  },
+  {
+   "id": 589,
+   "why": "hair",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":404,\"message\":\"Request asset was not found\",\"customErrorCode\":14}]"
+  },
+  {
+   "id": 311,
+   "why": "hair",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":404,\"message\":\"Request asset was not found\",\"customErrorCode\":14}]"
+  },
+  {
+   "id": 451221329,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxmx",
+   "bytes": 5355
+  },
+  {
+   "id": 188004660,
+   "why": "451221329 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 163435
+  },
+  {
+   "id": 451217406,
+   "why": "451221329 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 53831
+  },
+  {
+   "id": 125,
+   "why": "hair",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":404,\"message\":\"Request asset was not found\",\"customErrorCode\":14}]"
+  },
+  {
+   "id": 1103003368,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxmx",
+   "bytes": 5607
+  },
+  {
+   "id": 220855121,
+   "why": "1103003368 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 487443
+  },
+  {
+   "id": 1102816925,
+   "why": "1103003368 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 74166
+  },
+  {
+   "id": 398634487,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxmx",
+   "bytes": 546
+  },
+  {
+   "id": 1192464705,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxmx",
+   "bytes": 6043
+  },
+  {
+   "id": 1192459566,
+   "why": "1192464705 mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 142739
+  },
+  {
+   "id": 1192457668,
+   "why": "1192464705 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 20489
+  },
+  {
+   "id": 338,
+   "why": "hair",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":404,\"message\":\"Request asset was not found\",\"customErrorCode\":14}]"
+  },
+  {
+   "id": 398633812,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxmx",
+   "bytes": 546
+  },
+  {
+   "id": 398633584,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxmx",
+   "bytes": 546
+  },
+  {
+   "id": 82,
+   "why": "hair",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":404,\"message\":\"Request asset was not found\",\"customErrorCode\":14}]"
+  },
+  {
+   "id": 3716636630,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 851
+  },
+  {
+   "id": 3360689775,
+   "why": "hair",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 851
+  },
+  {
+   "id": 741384218,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 752659
+  },
+  {
+   "id": 741384218,
+   "why": "union",
+   "error": "blockrig: CSGK data is the union's physics/collision data, not its render mesh (MeshData)"
+  },
+  {
+   "id": 77762841375058,
+   "why": "prop",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
+  },
+  {
+   "id": 15472204631,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 25504
+  },
+  {
+   "id": 498788302,
+   "why": "15472204631 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 89305
+  },
+  {
+   "id": 498788336,
+   "why": "15472204631 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 875652
+  },
+  {
+   "id": 14212653287,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 8925
+  },
+  {
+   "id": 2492718189,
+   "why": "14212653287 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 24529
+  },
+  {
+   "id": 2492713048,
+   "why": "14212653287 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 2377
+  },
+  {
+   "id": 11146095708,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 22193
+  },
+  {
+   "id": 120540236673911,
+   "why": "prop",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
+  },
+  {
+   "id": 7492027100,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 2967
+  },
+  {
+   "id": 93047436,
+   "why": "7492027100 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 198739
+  },
+  {
+   "id": 93048885,
+   "why": "7492027100 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 89941
+  },
+  {
+   "id": 17561363845,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 107799
+  },
+  {
+   "id": 8351096407,
+   "why": "17561363845 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 1540385
+  },
+  {
+   "id": 11508587471,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 41375
+  },
+  {
+   "id": 10902303038,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 2993
+  },
+  {
+   "id": 93054682,
+   "why": "10902303038 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 509489
+  },
+  {
+   "id": 93054830,
+   "why": "10902303038 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 69696
+  },
+  {
+   "id": 192553836,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 3945
+  },
+  {
+   "id": 14003564911,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 41476
+  },
+  {
+   "id": 13990686352,
+   "why": "14003564911 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 423333
+  },
+  {
+   "id": 13990688422,
+   "why": "14003564911 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 1451142
+  },
+  {
+   "id": 9854108197,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 62232
+  },
+  {
+   "id": 9854102158,
+   "why": "9854108197 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 414981
+  },
+  {
+   "id": 9854102624,
+   "why": "9854108197 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 1612047
+  },
+  {
+   "id": 1458975532,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 8022
+  },
+  {
+   "id": 253455970,
+   "why": "1458975532 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 20394
+  },
+  {
+   "id": 5158346011,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 29866
+  },
+  {
+   "id": 922977049,
+   "why": "5158346011 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 104833
+  },
+  {
+   "id": 1346353953,
+   "why": "5158346011 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 83729
+  },
+  {
+   "id": 4141528973,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 24525
+  },
+  {
+   "id": 3168714597,
+   "why": "4141528973 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 43789
+  },
+  {
+   "id": 3168697224,
+   "why": "4141528973 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 1221606
+  },
+  {
+   "id": 16041491017,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 357499
+  },
+  {
+   "id": 16041434690,
+   "why": "16041491017 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 761949
+  },
+  {
+   "id": 16041434494,
+   "why": "16041491017 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 148637
+  },
+  {
+   "id": 16041434590,
+   "why": "16041491017 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 489029
+  },
+  {
+   "id": 16041434335,
+   "why": "16041491017 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 52053
+  },
+  {
+   "id": 16041434681,
+   "why": "16041491017 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 912425
+  },
+  {
+   "id": 16041434451,
+   "why": "16041491017 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 287965
+  },
+  {
+   "id": 81846432663858,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 70267
+  },
+  {
+   "id": 81864679853161,
+   "why": "81846432663858 part mesh",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
+  },
+  {
+   "id": 123957523583515,
+   "why": "81846432663858 part mesh",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
+  },
+  {
+   "id": 132217131553292,
+   "why": "81846432663858 part mesh",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
+  },
+  {
+   "id": 137746236321923,
+   "why": "81846432663858 part mesh",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
+  },
+  {
+   "id": 120877188061262,
+   "why": "81846432663858 part mesh",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
+  },
+  {
+   "id": 80906074833687,
+   "why": "81846432663858 part mesh",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
+  },
+  {
+   "id": 10297434383,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 32352
+  },
+  {
+   "id": 4919372879,
+   "why": "10297434383 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 9462
+  },
+  {
+   "id": 4919372984,
+   "why": "10297434383 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 17782
+  },
+  {
+   "id": 4919373038,
+   "why": "10297434383 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 36503
+  },
+  {
+   "id": 4919373087,
+   "why": "10297434383 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 40223
+  },
+  {
+   "id": 4893515655,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 9993
+  },
+  {
+   "id": 4890310712,
+   "why": "4893515655 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 70367
+  },
+  {
+   "id": 5170465677,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 11177
+  },
+  {
+   "id": 1090151109,
+   "why": "5170465677 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 18153
+  },
+  {
+   "id": 1090151155,
+   "why": "5170465677 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 501445
+  },
+  {
+   "id": 8092188374,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 49650
+  },
+  {
+   "id": 6165177553,
+   "why": "8092188374 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 211045
+  },
+  {
+   "id": 16528184461,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 28678
+  },
+  {
+   "id": 16528090696,
+   "why": "16528184461 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 429997
+  },
+  {
+   "id": 16528090754,
+   "why": "16528184461 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 1520051
+  },
+  {
+   "id": 9670876396,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 8713
+  },
+  {
+   "id": 3630530894,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 6151
+  },
+  {
+   "id": 3630530775,
+   "why": "3630530894 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5548
+  },
+  {
+   "id": 66229919,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxmx",
+   "bytes": 4433
+  },
+  {
+   "id": 182451181,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 7029
+  },
+  {
+   "id": 137577456185908,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 54255
+  },
+  {
+   "id": 117062295676404,
+   "why": "137577456185908 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 10757
+  },
+  {
+   "id": 79127641360958,
+   "why": "137577456185908 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 263390
+  },
+  {
+   "id": 98133881802674,
+   "why": "137577456185908 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 10469
+  },
+  {
+   "id": 96867073698186,
+   "why": "137577456185908 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 10129
+  },
+  {
+   "id": 78624709015743,
+   "why": "137577456185908 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 10469
+  },
+  {
+   "id": 106017717918114,
+   "why": "137577456185908 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 10709
+  },
+  {
+   "id": 8419520099,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 3440
+  },
+  {
+   "id": 8419500495,
+   "why": "8419520099 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 270201
+  },
+  {
+   "id": 8419505900,
+   "why": "8419520099 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 1575409
+  },
+  {
+   "id": 8704290264,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 18476
+  },
+  {
+   "id": 138889962,
+   "why": "8704290264 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 67372
+  },
+  {
+   "id": 7686192636,
+   "why": "8704290264 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 7497
+  },
+  {
+   "id": 10758068779,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 29540
+  },
+  {
+   "id": 3801739699,
+   "why": "10758068779 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 211861
+  },
+  {
+   "id": 13549877423,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 57878
+  },
+  {
+   "id": 2703045065,
+   "why": "13549877423 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 37880
+  },
+  {
+   "id": 2703045075,
+   "why": "13549877423 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 22642
+  },
+  {
+   "id": 740992164,
+   "why": "13549877423 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 151561
+  },
+  {
+   "id": 740989711,
+   "why": "13549877423 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 1800838
+  },
+  {
+   "id": 740991432,
+   "why": "13549877423 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 187333
+  },
+  {
+   "id": 740989141,
+   "why": "13549877423 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 620971
+  },
+  {
+   "id": 13218937353,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 159622
+  },
+  {
+   "id": 13210946865,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87493
+  },
+  {
+   "id": 13210946926,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210947033,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 86905
+  },
+  {
+   "id": 13210947080,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210947190,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87589
+  },
+  {
+   "id": 13210947244,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210947378,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87709
+  },
+  {
+   "id": 13210947423,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210947547,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87481
+  },
+  {
+   "id": 13210947590,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210947708,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 86797
+  },
+  {
+   "id": 13210947746,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210947876,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87421
+  },
+  {
+   "id": 13210947933,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210948093,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87013
+  },
+  {
+   "id": 13210948141,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210948246,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87349
+  },
+  {
+   "id": 13210948288,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210948386,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87565
+  },
+  {
+   "id": 13210948425,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210948556,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87433
+  },
+  {
+   "id": 13210948608,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210948808,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87385
+  },
+  {
+   "id": 13210948896,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210949059,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87241
+  },
+  {
+   "id": 13210949154,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210949355,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87541
+  },
+  {
+   "id": 13210949436,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210949640,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87553
+  },
+  {
+   "id": 13210949698,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210949841,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87493
+  },
+  {
+   "id": 13210949916,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210950086,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87241
+  },
+  {
+   "id": 13210950150,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210950294,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87225
+  },
+  {
+   "id": 13210950343,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210950564,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87661
+  },
+  {
+   "id": 13210950612,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210950725,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87493
+  },
+  {
+   "id": 13210950768,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210950895,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87493
+  },
+  {
+   "id": 13210950944,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210951131,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87541
+  },
+  {
+   "id": 13210951193,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210951381,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87565
+  },
+  {
+   "id": 13210951425,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210951557,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87357
+  },
+  {
+   "id": 13210951586,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210951691,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 86905
+  },
+  {
+   "id": 13210951803,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210951944,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87445
+  },
+  {
+   "id": 13210951997,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210952206,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87505
+  },
+  {
+   "id": 13210952283,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210952436,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87565
+  },
+  {
+   "id": 13210952467,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210952575,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87325
+  },
+  {
+   "id": 13210952650,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210952796,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 87517
+  },
+  {
+   "id": 13210952838,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 290737
+  },
+  {
+   "id": 13210939706,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 51145
+  },
+  {
+   "id": 13210939798,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 23249
+  },
+  {
+   "id": 13210940569,
+   "why": "13218937353 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 45937
+  },
+  {
+   "id": 13210940654,
+   "why": "13218937353 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 250533
+  },
+  {
+   "id": 11935183890,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 13332
+  },
+  {
+   "id": 11809902236,
+   "why": "11935183890 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 12061
+  },
+  {
+   "id": 11809902374,
+   "why": "11935183890 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 2113
+  },
+  {
+   "id": 11809887413,
+   "why": "11935183890 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 1577
+  },
+  {
+   "id": 1386630147,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 1427806
+  },
+  {
+   "id": 4756645545,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 9892
+  },
+  {
+   "id": 357572389,
+   "why": "4756645545 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 8270
+  },
+  {
+   "id": 357572396,
+   "why": "4756645545 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 8073
+  },
+  {
+   "id": 91421400235201,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 4837
+  },
+  {
+   "id": 11090194940,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 33527
+  },
+  {
+   "id": 689879827,
+   "why": "11090194940 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 211225
+  },
+  {
+   "id": 471113192,
+   "why": "11090194940 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 288025
+  },
+  {
+   "id": 72979078684159,
+   "why": "prop",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
+  },
+  {
+   "id": 3678395320,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 31380
+  },
+  {
+   "id": 218555294,
+   "why": "3678395320 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 260857
+  },
+  {
+   "id": 13018691172,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 76886
+  },
+  {
+   "id": 13018691035,
+   "why": "13018691172 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 135539
+  },
+  {
+   "id": 13018691095,
+   "why": "13018691172 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 216754
+  },
+  {
+   "id": 470991413,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 69654
+  },
+  {
+   "id": 470576251,
+   "why": "470991413 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 153257
+  },
+  {
+   "id": 470576252,
+   "why": "470991413 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 65488
+  },
+  {
+   "id": 470576250,
+   "why": "470991413 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 53494
+  },
+  {
+   "id": 470576244,
+   "why": "470991413 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 72679
+  },
+  {
+   "id": 470576253,
+   "why": "470991413 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 118239
+  },
+  {
+   "id": 8220444536,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 5467
+  },
+  {
+   "id": 10202368997,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 62770
+  },
+  {
+   "id": 1132560264,
+   "why": "10202368997 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 152089
+  },
+  {
+   "id": 514528170,
+   "why": "10202368997 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 143545
+  },
+  {
+   "id": 10202462416,
+   "why": "10202368997 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 113153
+  },
+  {
+   "id": 514528390,
+   "why": "10202368997 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 36025
+  },
+  {
+   "id": 10202462592,
+   "why": "10202368997 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 19324
+  },
+  {
+   "id": 10202462711,
+   "why": "10202368997 union",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 65476
+  },
+  {
+   "id": 514527908,
+   "why": "10202368997 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 16825
+  },
+  {
+   "id": 11686440158,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 2996
+  },
+  {
+   "id": 836974542,
+   "why": "11686440158 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 246073
+  },
+  {
+   "id": 836974725,
+   "why": "11686440158 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 48006
+  },
+  {
+   "id": 83875161606266,
+   "why": "prop",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
+  },
+  {
+   "id": 129911623862094,
+   "why": "prop",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
+  },
+  {
+   "id": 136283521658288,
+   "why": "prop",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
+  },
+  {
+   "id": 2210667961,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 4219
+  },
+  {
+   "id": 16659363,
+   "why": "2210667961 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 286182
+  },
+  {
+   "id": 16659355,
+   "why": "2210667961 texture",
+   "route": "key",
+   "http": 200,
+   "kind": "png",
+   "bytes": 80719
+  },
+  {
+   "id": 89443275950579,
+   "why": "prop",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
+  },
+  {
+   "id": 80601099354527,
+   "why": "prop",
+   "route": "none",
+   "keyHttp": 200,
+   "error": "[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"
+  },
+  {
+   "id": 5173525917,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 2745
+  },
+  {
+   "id": 115942669533764,
+   "why": "prop",
+   "route": "key",
+   "http": 200,
+   "kind": "rbxm",
+   "bytes": 15370
+  },
+  {
+   "id": 81995978131607,
+   "why": "115942669533764 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 6294
+  },
+  {
+   "id": 81995978131607,
+   "why": "115942669533764 part mesh",
+   "error": "mesh: blockrig: mesh v7 is Draco-compressed; pass options.decodeDraco"
+  },
+  {
+   "id": 72712171431400,
+   "why": "115942669533764 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 16710
+  },
+  {
+   "id": 72712171431400,
+   "why": "115942669533764 part mesh",
+   "error": "mesh: blockrig: mesh v7 is Draco-compressed; pass options.decodeDraco"
+  },
+  {
+   "id": 74330227859583,
+   "why": "115942669533764 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 4557
+  },
+  {
+   "id": 74330227859583,
+   "why": "115942669533764 part mesh",
+   "error": "mesh: blockrig: mesh v7 is Draco-compressed; pass options.decodeDraco"
+  },
+  {
+   "id": 111366584972332,
+   "why": "115942669533764 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 6428
+  },
+  {
+   "id": 111366584972332,
+   "why": "115942669533764 part mesh",
+   "error": "mesh: blockrig: mesh v7 is Draco-compressed; pass options.decodeDraco"
+  },
+  {
+   "id": 113872402007434,
+   "why": "115942669533764 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 2622
+  },
+  {
+   "id": 113872402007434,
+   "why": "115942669533764 part mesh",
+   "error": "mesh: blockrig: mesh v7 is Draco-compressed; pass options.decodeDraco"
+  },
+  {
+   "id": 75836721637173,
+   "why": "115942669533764 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 3133
+  },
+  {
+   "id": 75836721637173,
+   "why": "115942669533764 part mesh",
+   "error": "mesh: blockrig: mesh v7 is Draco-compressed; pass options.decodeDraco"
+  },
+  {
+   "id": 117335837593763,
+   "why": "115942669533764 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 2482
+  },
+  {
+   "id": 117335837593763,
+   "why": "115942669533764 part mesh",
+   "error": "mesh: blockrig: mesh v7 is Draco-compressed; pass options.decodeDraco"
+  },
+  {
+   "id": 114145542549752,
+   "why": "115942669533764 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 19962
+  },
+  {
+   "id": 114145542549752,
+   "why": "115942669533764 part mesh",
+   "error": "mesh: blockrig: mesh v7 is Draco-compressed; pass options.decodeDraco"
+  },
+  {
+   "id": 133227409105363,
+   "why": "115942669533764 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 20723
+  },
+  {
+   "id": 133227409105363,
+   "why": "115942669533764 part mesh",
+   "error": "mesh: blockrig: mesh v7 is Draco-compressed; pass options.decodeDraco"
+  },
+  {
+   "id": 109952853610274,
+   "why": "115942669533764 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 26468
+  },
+  {
+   "id": 109952853610274,
+   "why": "115942669533764 part mesh",
+   "error": "mesh: blockrig: mesh v7 is Draco-compressed; pass options.decodeDraco"
+  },
+  {
+   "id": 119374501345452,
+   "why": "115942669533764 part mesh",
+   "route": "key",
+   "http": 200,
+   "kind": "mesh",
+   "bytes": 3490
+  },
+  {
+   "id": 119374501345452,
+   "why": "115942669533764 part mesh",
+   "error": "mesh: blockrig: mesh v7 is Draco-compressed; pass options.decodeDraco"
+  }
+ ],
+ "byRoute": {
+  "key": 432,
+  "undefined": 17,
+  "none": 27
+ }
+}
