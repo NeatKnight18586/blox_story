@@ -15,21 +15,146 @@
    "source": "tse",
    "use": true,
    "name": "curly brown",
-   "tone": "#533c2e"
+   "tone": "#543d30"
   },
   {
    "id": 14770789212,
    "source": "tse",
    "use": true,
    "name": "Two-Tone Clipped Messy Hair Bun",
-   "tone": "#6c5449"
+   "tone": "#6d564a"
   },
   {
    "id": 106533599599015,
    "source": "tse",
    "use": true,
    "name": "black bob",
-   "tone": "#0d0d0d"
+   "tone": "#0e0e0e"
+  },
+  {
+   "id": 11111488248,
+   "source": "tse",
+   "use": true,
+   "name": "black spiky",
+   "tone": "#141414"
+  },
+  {
+   "id": 15280099803,
+   "source": "tse",
+   "use": true,
+   "name": "buzz cut",
+   "tone": "#422d20"
+  },
+  {
+   "id": 10154313766,
+   "source": "tse",
+   "use": true,
+   "name": "long brown",
+   "tone": "#52382f"
+  },
+  {
+   "id": 6794704014,
+   "source": "tse",
+   "use": true,
+   "name": "black side part",
+   "tone": "#191919"
+  },
+  {
+   "id": 74692916709346,
+   "source": "tse",
+   "use": true,
+   "name": "red layered bob",
+   "tone": "#721218"
+  },
+  {
+   "id": 63690008,
+   "source": "tse",
+   "use": true,
+   "name": "Pal Hair",
+   "tone": "#673503",
+   "creator": "Roblox"
+  },
+  {
+   "id": 15069727041,
+   "source": "tse",
+   "use": true,
+   "name": "black curly afro",
+   "tone": "#1a1a1a"
+  },
+  {
+   "id": 139952763739095,
+   "source": "tse",
+   "use": true,
+   "name": "black messy",
+   "tone": "#0e0e0e"
+  },
+  {
+   "id": 5645317235,
+   "source": "tse",
+   "use": true,
+   "name": "Sam Hair",
+   "tone": "#c69967"
+  },
+  {
+   "id": 112754742554681,
+   "source": "tse",
+   "use": true,
+   "name": "black floral bun",
+   "tone": "#0e0e0e"
+  },
+  {
+   "id": 78195816190825,
+   "source": "tse",
+   "use": true,
+   "name": "black wavy",
+   "tone": "#141517"
+  },
+  {
+   "id": 10376960504,
+   "source": "tse",
+   "use": true,
+   "name": "Messy Hair",
+   "tone": "#4f3320"
+  },
+  {
+   "id": 376548738,
+   "name": "Brown Charmer Hair",
+   "creator": "Roblox",
+   "source": "catalog",
+   "use": true,
+   "tone": "#442010"
+  },
+  {
+   "id": 62724852,
+   "name": "Kate Hair",
+   "creator": "Roblox",
+   "source": "catalog",
+   "use": true,
+   "tone": "#8d1f0a"
+  },
+  {
+   "id": 2956239660,
+   "name": "Belle Of Belfast Long Red Hair",
+   "creator": "Roblox",
+   "source": "catalog",
+   "use": true,
+   "tone": "#6f1b02"
+  },
+  {
+   "id": 16630147,
+   "name": "Beautiful Hair for Beautiful People",
+   "creator": "Roblox",
+   "source": "catalog",
+   "use": true,
+   "tone": "#12120a"
+  },
+  {
+   "id": 376526888,
+   "name": "Straight Blonde Hair",
+   "creator": "Roblox",
+   "source": "catalog",
+   "use": true,
+   "tone": "#c3a143"
   },
   {
    "id": 106851539565182,
@@ -42,20 +167,6 @@
    "source": "tse",
    "use": false,
    "tone": "#1da9af"
-  },
-  {
-   "id": 11111488248,
-   "source": "tse",
-   "use": true,
-   "name": "black spiky",
-   "tone": "#131313"
-  },
-  {
-   "id": 15280099803,
-   "source": "tse",
-   "use": true,
-   "name": "buzz cut",
-   "tone": "#412c1f"
   },
   {
    "id": 86095903432829,
@@ -89,13 +200,6 @@
    "tone": "#a19590"
   },
   {
-   "id": 10154313766,
-   "source": "tse",
-   "use": true,
-   "name": "long brown",
-   "tone": "#51372e"
-  },
-  {
    "id": 14603381296,
    "source": "tse",
    "use": false,
@@ -103,24 +207,10 @@
    "tone": "#cfae93"
   },
   {
-   "id": 6794704014,
-   "source": "tse",
-   "use": true,
-   "name": "black side part",
-   "tone": "#181818"
-  },
-  {
    "id": 76933646020995,
    "source": "tse",
    "use": false,
    "tone": "#eec2a6"
-  },
-  {
-   "id": 74692916709346,
-   "source": "tse",
-   "use": true,
-   "name": "red layered bob",
-   "tone": "#701116"
   },
   {
    "id": 114139072462798,
@@ -132,20 +222,6 @@
    "id": 1080951,
    "source": "tse",
    "use": false
-  },
-  {
-   "id": 63690008,
-   "source": "tse",
-   "use": true,
-   "name": "Pal Hair",
-   "tone": "#663403"
-  },
-  {
-   "id": 15069727041,
-   "source": "tse",
-   "use": true,
-   "name": "black curly afro",
-   "tone": "#1a1a1a"
   },
   {
    "id": 89711929575333,
@@ -202,36 +278,15 @@
    "tone": "#1bacca"
   },
   {
-   "id": 139952763739095,
-   "source": "tse",
-   "use": true,
-   "name": "black messy",
-   "tone": "#0d0d0d"
-  },
-  {
    "id": 97923423950017,
    "source": "tse",
    "use": false
-  },
-  {
-   "id": 5645317235,
-   "source": "tse",
-   "use": true,
-   "name": "Sam Hair",
-   "tone": "#c59866"
   },
   {
    "id": 13395037201,
    "source": "tse",
    "use": false,
    "tone": "#313232"
-  },
-  {
-   "id": 112754742554681,
-   "source": "tse",
-   "use": true,
-   "name": "black floral bun",
-   "tone": "#0d0d0d"
   },
   {
    "id": 120285082486114,
@@ -258,24 +313,10 @@
    "tone": "#eeeded"
   },
   {
-   "id": 78195816190825,
-   "source": "tse",
-   "use": true,
-   "name": "black wavy",
-   "tone": "#131416"
-  },
-  {
    "id": 6413944746,
    "source": "tse",
    "use": false,
    "tone": "#cc787b"
-  },
-  {
-   "id": 10376960504,
-   "source": "tse",
-   "use": true,
-   "name": "Messy Hair",
-   "tone": "#4e331f"
   },
   {
    "id": 12596049503,
@@ -309,32 +350,20 @@
    "tone": "#e59dac"
   },
   {
-   "id": 376548738,
-   "name": "Brown Charmer Hair",
-   "creator": "Roblox",
-   "source": "catalog",
-   "use": true
-  },
-  {
    "id": 451220849,
    "name": "Lavender Updo",
    "creator": "Roblox",
    "source": "catalog",
-   "use": false
+   "use": false,
+   "tone": "#e691e0"
   },
   {
    "id": 451221329,
    "name": "True Blue Hair",
    "creator": "Roblox",
    "source": "catalog",
-   "use": false
-  },
-  {
-   "id": 62724852,
-   "name": "Chestnut Bun",
-   "creator": "Roblox",
-   "source": "catalog",
-   "use": false
+   "use": false,
+   "tone": "#192565"
   }
  ],
  "props": [
@@ -492,8 +521,63 @@
     "id": 128777973,
     "name": "wave (Animate)",
     "source": "catalog"
+   },
+   {
+    "id": 125750702,
+    "name": "jump (Animate)",
+    "creator": "Roblox",
+    "source": "catalog"
+   },
+   {
+    "id": 180436148,
+    "name": "fall (Animate)",
+    "creator": "Roblox",
+    "source": "catalog"
+   },
+   {
+    "id": 180436334,
+    "name": "climb (Animate)",
+    "creator": "Roblox",
+    "source": "catalog"
+   },
+   {
+    "id": 178130996,
+    "name": "sit (Animate)",
+    "creator": "Roblox",
+    "source": "catalog"
+   },
+   {
+    "id": 182393478,
+    "name": "toolnone (Animate)",
+    "creator": "Roblox",
+    "source": "catalog"
+   },
+   {
+    "id": 129423030,
+    "name": "cheer (Animate)",
+    "creator": "Roblox",
+    "source": "catalog"
+   },
+   {
+    "id": 182435998,
+    "name": "dance (Animate)",
+    "creator": "Roblox",
+    "source": "catalog"
+   },
+   {
+    "id": 129423131,
+    "name": "laugh (Animate)",
+    "creator": "Roblox",
+    "source": "catalog"
+   },
+   {
+    "id": 128853357,
+    "name": "point (Animate)",
+    "creator": "Roblox",
+    "source": "catalog"
    }
-  ]
+  ],
+  "note": "R6 clips: the Town Story Engine set (anims/r6.json, 33 clips) + Roblox's classic R6 Animate KeyframeSequences by id (key route). Listed by engine/roblox.js robloxClipList; R2 plays them."
  },
  "discover": {
   "hairSearch": [
