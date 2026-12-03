@@ -14,6 +14,7 @@ import {setFaceSet6} from '../../../avatar-style/faces6.js';
 import {createPost} from '../../lookv3.js';
 import {LOOK5, dof5, plastic5, buildCrowd, crowdLayout, beastBust, R6P, MAP_SLOTS} from '../../look5.js';
 import {crowdRows, buildCrowd5, fabric5, minGap, vinyl5} from '../../crowd5.js';
+import {paintActor, paintJudge, CASUAL} from '../../paint5.js';   // H1d clothing paint
 import * as B from '../../beast.js';
 import {solvePalette, paletteMeasure, paletteJudge, whipPose, PALETTE} from '../../camtpl.js';
 import {aimAt, lensFov} from '../../cine.js';
@@ -38,11 +39,12 @@ L.stats.fallbacks.unshift(...fallbacks);
 
 // hero: saturated (V2), soft plastic + bevel, classic face unchanged
 setFaceSet6('classic');
-const heroCast = (await json(new URL('cast/hero.json', base))).HERO;
+const heroCast = (await json(new URL(S.hero.cast ?? 'cast/hero.json', base))).HERO;   // H1d: shots.json hero.cast 'cast/hero-casual.json' = the painted Casual hero
 const hero = buildActor({...heroCast, faceStyle: 'v6', face: S.hero.face ?? 'smile'}, 'hero');
 applyPoseSample(hero, samplePose('idle', 0), {position: S.hero.at, yaw: 0}); hero.root.rotation.y = (S.hero.yaw ?? 0) * Math.PI / 180;
 // S2b (STUDY_VOLZE V10): solid-colour plastic, every map stripped; fabric5 / vinyl5 only when shots.json asks (hero.fabric / hero.vinyl), never by default
 const heroInfo = await plastic5(T, hero.root, {hero: true}); if (S.hero.fabric) Object.assign(heroInfo, fabric5(T, hero.root, S.hero.fabric, S.hero.fabricOpts)); if (S.hero.vinyl) Object.assign(heroInfo, vinyl5(T, hero.root, S.hero.vinyl === true ? {} : S.hero.vinyl)); scene.add(hero.root); hero.root.updateMatrixWorld(true);
+if (heroCast.paint) Object.assign(heroInfo, paintActor(T, hero.root, null, CASUAL));   // H1d: classic clothing PAINT on the plain R6 blocks (after plastic5: own plastic material + map per part)
 const heroBox = new T.Box3().setFromObject(hero.root), heroH = heroBox.max.y - heroBox.min.y;
 let face = null; hero.root.traverse(o => { if (o.name === 'face_decal' && !face) face = o; });
 const headBox = (() => { let hb = null; hero.root.traverse(o => { if (o.isMesh && /head/i.test(o.name + (o.parent?.name ?? '')) && o.name !== 'face_decal') { const b = new T.Box3().setFromObject(o); hb = hb ? hb.union(b) : b; } });
@@ -51,8 +53,8 @@ const headBox = (() => { let hb = null; hero.root.traverse(o => { if (o.isMesh &
 // instanced posed crowd (muted), scaled to the hero's height
 // S1b (S.crowd.kit 'rows'): engine/crowd5.js formation facing the Hall, hair4 meshes, fabric outfits; else the S1 look5 crowd
 const kH = heroH / R6P.H, rows = S.crowd.kit === 'rows';
-const members = rows ? crowdRows({...S.crowd, scale: (S.crowd.scale ?? [.86, 1]).map(v => v * kH)}) : crowdLayout({...S.crowd}).map(m => ({...m, scale: +(m.scale * kH).toFixed(4)}));
-const crowd = rows ? await buildCrowd5(T, members, {fabrics: !!S.crowd.fabrics}) : await buildCrowd(T, members); scene.add(crowd);
+const members = rows ? crowdRows({...S.crowd, paint: !!S.crowd.paint, scale: (S.crowd.scale ?? [.86, 1]).map(v => v * kH)}) : crowdLayout({...S.crowd}).map(m => ({...m, scale: +(m.scale * kH).toFixed(4)}));
+const crowd = rows ? await buildCrowd5(T, members, {fabrics: !!S.crowd.fabrics, paint: !!S.crowd.paint}) : await buildCrowd(T, members); scene.add(crowd);
 
 // spectacle bust (V7): the DEER kit's head, hyperreal
 // (S1b: G4 dropped by the owner — the bust is built only when shots.json still has a spectacle)
@@ -185,14 +187,17 @@ const actorRoots = [hero.root, crowd, bust], isDecal = o => o.name === 'face_dec
 const actorMeshes = () => { const out = []; for (const r of actorRoots) r.traverse(o => { if (o.isMesh) out.push(o); }); return out; };
 // FAIL "character surface": any map other than the face decal on an actor material, vertex colours / a colour attribute (strand shading), or a material off the spec (roughness .55–.60, metalness 0, no clearcoat, specular ≤ .3)
 function surfaceAudit() {
-  const bad = [], seen = new Set(), R = LOOK5.plastic.roughnessRange; let n = 0, meshes = 0;
+  const bad = [], seen = new Set(), paints = [], R = LOOK5.plastic.roughnessRange; let n = 0, meshes = 0;
   for (const o of actorMeshes()) { if (isDecal(o)) continue; meshes++;
-    for (const m of [].concat(o.material)) { if (!m || seen.has(m)) continue; seen.add(m); n++; const f = [], maps = MAP_SLOTS.filter(k => m[k]);
+    for (const m of [].concat(o.material)) { if (!m || seen.has(m)) continue; seen.add(m); n++; const f = [], maps = MAP_SLOTS.filter(k => m[k] && !(k === 'map' && m.map.userData?.paint));
+      if (m.map?.userData?.paint) { const r = paintAudit(m.map); paints.push({mesh: o.name || o.parent?.name || '?', colours: r.colours, noise: r.noise}); for (const x of r.fails) f.push('paint: ' + x); }   // H1d: a clothing PAINT map passes only on its own pixels (≤ 12 flat colours, no noise)
+     
       if (maps.length) f.push('maps: ' + maps.join(', ')); if (m.vertexColors) f.push('vertexColors'); if (o.geometry?.attributes?.color) f.push('colour attribute');
       if (m.roughness < R[0] - 1e-6 || m.roughness > R[1] + 1e-6) f.push('roughness ' + m.roughness); if (m.metalness) f.push('metalness ' + m.metalness); if ((m.clearcoat ?? 0) > 0) f.push('clearcoat'); if ((m.specularIntensity ?? 1) > LOOK5.plastic.specularIntensity + 1e-6) f.push('specular ' + m.specularIntensity);
       if (f.length) bad.push({mesh: o.name || o.parent?.name || '?', material: m.name || m.type, fails: f}); } }
-  return {materials: n, meshes, bad};
+  return {materials: n, meshes, bad, paints};
 }
+function paintAudit(t) { const im = t.image, c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(im, 0, 0); return paintJudge(x.getImageData(0, 0, c.width, c.height).data, c.width, c.height); }
 // actor id mask at the current camera (frame() / flightFrame() first): 1 = an actor pixel (hero, crowd, hair, face decals), top row first. Flat white vs black basic materials, no fog / sky / post.
 function actorMask(w, h) {
   if (size !== `${w}x${h}`) { renderer.setSize(w, h, false); size = `${w}x${h}`; }

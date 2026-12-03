@@ -133,6 +133,7 @@ V7. One hyperreal/sculpted spectacle asset per episode, deliberately NOT Roblox-
 V8. Life-under-the-rule montage (3–5 vignettes of 1–2 s) inside the first 15 s.
 V9. Style lock: once the golden set passes V1 and the owner approves, the look, hero, captions and camera kit freeze. Episodes change the world only.
 V10. Characters: smooth solid-colour plastic with zero surface texture; realism comes from light, AO, shadows and DOF only. The world carries the texture.
+    Allowed maps on characters: the face decal and the clothing PAINT layer (classic Roblox shirt/pants template, engine/paint5.js). Paint = flat colours + crisp shapes only (≤ 12 distinct colours per part after anti-aliasing, no noise, gradient, fabric or photo texture; ≥ 128 px/stud). Any other map FAILS the character-surface gate. Clothing is paint, never geometry; held / worn flat items (photos, badges, signs) are separate thin props, never paint.
 
 ## 9. Sprint plan (between episodes; owner chose rework BEFORE Fool Night, 2026-12-03)
 Each phase = one new Claude Code session, paste-only prompt, ≤ 20-line report, STOP for owner review, ≤ 2 review rounds.

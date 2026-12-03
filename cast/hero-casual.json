@@ -1,0 +1,15 @@
+{
+ "note": "H1d (owner 2026-12-03): the hero in the Casual outfit as classic Roblox clothing PAINT (engine/paint5.js CASUAL: sweater #808BBB + painted V-neck and cuffs, pants #CBBDB3 + waistband line, white shoe band + sole line). No clothing geometry: plain R6 blocks, no regions (no collar / cuff / shoe blocks). Same slot / face set as cast/hero.json.",
+ "HERO": {
+  "tier": "hero",
+  "body": "v5",
+  "scale": 1,
+  "skin": "#EECEBF",
+  "hair": null,
+  "faceStyle": "v5",
+  "face": "hero_wink",
+  "paint": "casual",
+  "expressions": ["hero_wink", "hero_grin", "hero_shock", "hero_panic", "hero_scheme", "hero_cry", "hero_rage", "hero_soft"],
+  "build": "adult_m"
+ }
+}

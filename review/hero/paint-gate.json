@@ -1,0 +1,87 @@
+{
+ "stats": {
+  "beveled": 0,
+  "materials": 1,
+  "strippedMaps": 0,
+  "painted": 5,
+  "parts": {
+   "torso": [
+    "torso"
+   ],
+   "arm": [
+    "leftArm",
+    "rightArm"
+   ],
+   "leg": [
+    "leftLeg",
+    "rightLeg"
+   ]
+  },
+  "px": 128,
+  "height": 5.23
+ },
+ "parts": [
+  {
+   "mesh": "torso",
+   "size": [
+    768,
+    512
+   ],
+   "roughness": 0.58,
+   "specular": 0.3,
+   "colours": 3,
+   "noise": 0,
+   "fails": []
+  },
+  {
+   "mesh": "leftArm",
+   "size": [
+    512,
+    512
+   ],
+   "roughness": 0.58,
+   "specular": 0.3,
+   "colours": 3,
+   "noise": 0,
+   "fails": []
+  },
+  {
+   "mesh": "rightArm",
+   "size": [
+    512,
+    512
+   ],
+   "roughness": 0.58,
+   "specular": 0.3,
+   "colours": 3,
+   "noise": 0,
+   "fails": []
+  },
+  {
+   "mesh": "leftLeg",
+   "size": [
+    512,
+    512
+   ],
+   "roughness": 0.58,
+   "specular": 0.3,
+   "colours": 4,
+   "noise": 0,
+   "fails": []
+  },
+  {
+   "mesh": "rightLeg",
+   "size": [
+    512,
+    512
+   ],
+   "roughness": 0.58,
+   "specular": 0.3,
+   "colours": 4,
+   "noise": 0,
+   "fails": []
+  }
+ ],
+ "pass": true,
+ "errors": []
+}
