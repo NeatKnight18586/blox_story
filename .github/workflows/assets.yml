@@ -71,7 +71,7 @@ jobs:
           pip install --break-system-packages numpy pillow >/dev/null 2>&1 || pip install numpy pillow
           node -v; mkdir -p review/roblox
           rm -f assets/roblox/items/*.json
-          node scripts/v2/roblox-fetch.js --tse "$TSE" --verify ${{ contains(steps.req.outputs.line, 'candidates') && '--discover --candidates' || '' }} --report review/roblox/fetch.json
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --verify ${{ contains(steps.req.outputs.line, 'facepack') && '--facepack' || '' }} ${{ contains(steps.req.outputs.line, 'candidates') && '--discover --candidates' || '' }} --report review/roblox/fetch.json
           du -sh assets/roblox; find assets/roblox -type f | wc -l
           if [ -f scripts/v2/roblox-sheet.js ]; then
             npm ci
@@ -79,7 +79,7 @@ jobs:
             node scripts/v2/roblox-sheet.js --out review/roblox ${{ contains(steps.req.outputs.line, 'candidates') && '--candidates hair' || '' }} || true
           fi
           git config user.name "blox-farm"; git config user.email "actions@users.noreply.github.com"
-          git add review/roblox
+          git add review/roblox; [ -d review/faces ] && git add review/faces
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
           git diff --cached --quiet || { git commit -m "R1 ROBLOX: farm fetch report + sheets (run ${{ github.run_id }})"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: City 1B gate with CC0 textures (farm stills + sheet)

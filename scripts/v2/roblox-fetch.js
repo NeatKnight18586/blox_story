@@ -182,6 +182,31 @@ async function discover(M) {
   return out;
 }
 
+
+// ---- D11 FACE PACK (owner 2026-12-03): AltiWyre's Face Pack = the face set of everyone. Fetch the asset by key, list what it holds (face parts
+// or whole faces, how many), follow every Decal / Texture / image reference into tex/<id>.<ext> (cache only, D6) and write
+// assets/roblox/faces.json (digest, gitignored) + the report (ids, names, sizes only: no pixels) for the review ----------------------------------
+const pngSize = b => (b[0] === 0x89 ? [(b[16] << 24 | b[17] << 16 | b[18] << 8 | b[19]) >>> 0, (b[20] << 24 | b[21] << 16 | b[22] << 8 | b[23]) >>> 0] : null);
+async function facepack(M) {
+  const id = M.faces?.pack ?? 6557969904, rep = {id, route: null}, d = await details(id); rep.details = d;
+  const b = await getAsset(id, {why: 'face pack'}); if (!b) { rep.ok = false; rep.why = 'not downloadable (key route: ' + JSON.stringify(log.at(-1)) + ')'; return rep; }
+  rep.kind = kindOf(b); rep.bytes = b.length; rep.ok = true; const items = [];
+  if (rep.kind === 'png' || rep.kind === 'jpg') { const out = join(CACHE, 'tex', `${id}.${rep.kind}`); writeFileSync(out, b); items.push({name: 'image', id, file: `tex/${id}.${rep.kind}`, size: rep.kind === 'png' ? pngSize(b) : null}); }
+  else if (rep.kind === 'rbxm' || rep.kind === 'rbxmx') {
+    const roots = parseRbxm(rep.kind === 'rbxmx' ? Buffer.from(b).toString('utf8') : b, {zstd}); const classes = {}, refs = [];
+    const walk = (l, path) => l.forEach(x => { classes[x.className] = (classes[x.className] ?? 0) + 1; const here = [...path, x.props.Name ?? x.className];
+      for (const [k, v] of Object.entries(x.props)) { const a = typeof v === 'string' ? assetId(v) : null; if (a && a !== id && /Texture|Image|Color|Map|Decal/i.test(k)) refs.push({path: here.join('/'), cls: x.className, prop: k, id: a}); }
+      walk(x.children, here); });
+    walk(roots, []); rep.classes = classes; rep.rootNames = roots.map(r => r.props.Name ?? r.className).slice(0, 10); rep.refCount = refs.length;
+    const seen = new Set();
+    for (const r of refs) { if (seen.has(r.id)) continue; seen.add(r.id); if (items.length >= 400) break; await sleep(120);
+      const t = await texture(r.id, 'face pack image'); const f = t ? readFileSync(join(CACHE, t.file)) : null;
+      items.push({name: r.path.split('/').slice(-2).join('/'), cls: r.cls, prop: r.prop, id: r.id, file: t?.file ?? null, size: f ? pngSize(f) : null, ok: !!t}); }
+  } else rep.why = 'unexpected kind ' + rep.kind;
+  rep.items = items.length; rep.fetched = items.filter(i => i.file).length; rep.sizes = [...new Set(items.map(i => i.size?.join('x')).filter(Boolean))];
+  writeFileSync(join(CACHE, 'faces.json'), JSON.stringify({id, items})); rep.list = items.map(({file, ...r}) => r); return rep;
+}
+
 // ---- main ---------------------------------------------------------------------------------------------------------------------
 if (import.meta.url === `file://${process.argv[1]}`) {
   for (const d of ['cache', 'items', 'tex', 'anims']) mkdirSync(join(CACHE, d), {recursive: true});
@@ -197,6 +222,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       report.verify[kind] = row; console.log(`verify ${kind} ${id}: ${row.ok ? 'OK ' + row.kind + ' ' + row.bytes + ' B' : 'NO http ' + row.http + ' ' + row.why}`, row.refs ? row.refs.map(r => `${r.id}:${r.ok ? r.kind : 'NO ' + r.http}`).join(' ') : '');
     }
   }
+  if (flag('--facepack')) { report.facepack = await facepack(M); const f = report.facepack; console.log('facepack', f.id, f.ok ? `${f.kind} ${f.bytes} B, ${f.items} image refs, ${f.fetched} fetched, sizes ${f.sizes.join(' ')}, classes ${JSON.stringify(f.classes)}` : 'NO ' + f.why); mkdirSync('review/faces', {recursive: true}); writeFileSync('review/faces/facepack.json', JSON.stringify(f, null, 1)); }
   if (flag('--discover')) { report.discover = await discover(M); writeFileSync(join(CACHE, 'candidates.json'), JSON.stringify(report.discover, null, 1)); console.log('discover', report.discover.hair.length, 'hairs', report.discover.prop.length, 'props', JSON.stringify(report.discover.tries)); }
   const want = [...M.hair.map(h => ({...h, kind: 'hair'})), ...M.props.map(p => ({...p, kind: 'prop'})), ...M.animations.ids.map(a => ({...a, kind: 'animation'}))];
   if (flag('--candidates') && existsSync(join(CACHE, 'candidates.json'))) { const C = JSON.parse(readFileSync(join(CACHE, 'candidates.json'), 'utf8')); const have = new Set(want.map(w => w.id));
