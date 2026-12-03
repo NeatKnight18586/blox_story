@@ -4,7 +4,7 @@
  "shots": [
   {
    "shot": "G1_superwide",
-   "sPerFrame": 4.035,
+   "sPerFrame": 2.732,
    "pos": [
     -2.64,
     30,
@@ -15,7 +15,7 @@
     25.8,
     37.42
    ],
-   "triangles": 1489452,
+   "triangles": 1490892,
    "palette": {
     "kind": "superWide",
     "fov": 83.27,
@@ -41,19 +41,19 @@
   },
   {
    "shot": "G2_volzeCU",
-   "sPerFrame": 6.085,
+   "sPerFrame": 3.625,
    "pos": [
     -2,
-    4.32,
-    28.96
+    4.36,
+    28.36
    ],
    "look": [
     -2,
-    4,
+    4.08,
     24.5
    ],
-   "triangles": 1489452,
-   "headFrac": 0.32,
+   "triangles": 1490892,
+   "headFrac": 0.37,
    "palette": {
     "kind": "volzeCU",
     "fov": 46.21,
@@ -63,22 +63,22 @@
      "kind": "volzeCU",
      "pitch": -4.09,
      "fov": 46.2127,
-     "face": 0.3201,
+     "face": 0.37,
      "eyeY": 0.3333,
      "faceX": 0.5,
      "headInside": true,
      "bodyInside": false,
-     "subjectDepth": 4.4277,
+     "subjectDepth": 3.8295,
      "turn": 35,
-     "layers": 3,
-     "crowdInFrame": 135,
+     "layers": 4,
+     "crowdInFrame": 134,
      "sky": 0.4162
     }
    }
   },
   {
    "shot": "G3_highDrone",
-   "sPerFrame": 3.818,
+   "sPerFrame": 2.419,
    "pos": [
     -2.32,
     34,
@@ -89,7 +89,7 @@
     25.17,
     24.75
    ],
-   "triangles": 1489452,
+   "triangles": 1490892,
    "palette": {
     "kind": "highDrone",
     "fov": 62.73,
@@ -114,7 +114,7 @@
    }
   }
  ],
- "loadSeconds": 1.527,
+ "loadSeconds": 1.08,
  "build": {
   "fallbacks": [
    "prop golden_flag: coded"
@@ -131,14 +131,14 @@
   "bake": {
    "meshes": 489,
    "vertices": 40664,
-   "ms": 138
+   "ms": 152
   },
   "props": {
    "models": 38,
    "coded": 3
   },
   "prims": 494,
-  "ms": 534,
+  "ms": 485,
   "horizon": [
    0.378,
    0.449,
@@ -147,8 +147,7 @@
   "hero": {
    "beveled": 5,
    "materials": 6,
-   "fabrics": 5,
-   "vinyl": 1,
+   "strippedMaps": 0,
    "height": 5.23,
    "head": [
     1.65,
@@ -163,7 +162,7 @@
    "hairStyles": 12,
    "shirtFabrics": 6,
    "pantFabrics": 4,
-   "outfits": 60
+   "outfits": 338
   },
   "crowdMinGap": 0.317,
   "bust": {
@@ -179,16 +178,20 @@
   "frames": 360,
   "w": 270,
   "h": 480,
-  "seconds": 757.758,
-  "blurFrames": 64,
+  "seconds": 581.617,
+  "blurFrames": 65,
   "blur": [
    [
+    106,
+    3
+   ],
+   [
     107,
-    7
+    8
    ],
    [
     108,
-    14
+    16
    ],
    [
     109,
@@ -244,7 +247,7 @@
    ],
    [
     122,
-    8
+    9
    ],
    [
     236,
@@ -260,7 +263,7 @@
    ],
    [
     239,
-    8
+    7
    ],
    [
     240,
@@ -420,7 +423,7 @@
    ],
    [
     279,
-    5
+    4
    ],
    [
     280,
@@ -436,7 +439,7 @@
    ],
    [
     283,
-    4
+    3
    ]
   ],
   "mp4": "review/golden/S2-flight.mp4"
