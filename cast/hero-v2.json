@@ -17,10 +17,10 @@
   "faceDrop": 0.23,
   "regions": {
    "torso": {
-    "main": "#8F98BA"
+    "main": "#808BBB"
    },
    "arms": {
-    "upper": "#8F98BA",
+    "upper": "#808BBB",
     "lower": "#EECEBF",
     "split": 0.85
    },

@@ -1,0 +1,59 @@
+{
+ "target": {
+  "sweater": "#8F98BA",
+  "pants": "#CBBDB3"
+ },
+ "before": {
+  "sweater": "#A0A7B9",
+  "pants": "#C5BBB4"
+ },
+ "after": {
+  "sweater": "#949EBB",
+  "pants": "#C5BBB4"
+ },
+ "material": {
+  "sweater": "#808BBB",
+  "pants": "#CBBDB3"
+ },
+ "iterations": [
+  {
+   "it": 0,
+   "material": {
+    "sweater": "#8F98BA",
+    "pants": "#CBBDB3"
+   },
+   "rendered": {
+    "sweater": "#A0A7B9",
+    "pants": "#C5BBB4"
+   },
+   "de": {
+    "sweater": 7.13,
+    "pants": 1.99
+   }
+  },
+  {
+   "it": 1,
+   "material": {
+    "sweater": "#808BBB",
+    "pants": "#CBBDB3"
+   },
+   "rendered": {
+    "sweater": "#949EBB",
+    "pants": "#C5BBB4"
+   },
+   "de": {
+    "sweater": 2.47,
+    "pants": 1.99
+   }
+  }
+ ],
+ "beforeDE": {
+  "sweater": 7.13,
+  "pants": 1.99
+ },
+ "afterDE": {
+  "sweater": 2.47,
+  "pants": 1.99
+ },
+ "pass": true
+}

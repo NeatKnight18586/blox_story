@@ -45,9 +45,12 @@ const hero = buildActor({...heroCast, faceStyle: 'v6', face: S.hero.face ?? 'smi
 applyPoseSample(hero, samplePose('idle', 0), {position: S.hero.at, yaw: 0}); hero.root.rotation.y = (S.hero.yaw ?? 0) * Math.PI / 180;
 // S2b (STUDY_VOLZE V10): solid-colour plastic, every map stripped; fabric5 / vinyl5 only when shots.json asks (hero.fabric / hero.vinyl), never by default
 const heroInfo = await plastic5(T, hero.root, {hero: true}); if (S.hero.fabric) Object.assign(heroInfo, fabric5(T, hero.root, S.hero.fabric, S.hero.fabricOpts)); if (S.hero.vinyl) Object.assign(heroInfo, vinyl5(T, hero.root, S.hero.vinyl === true ? {} : S.hero.vinyl)); scene.add(hero.root); hero.root.updateMatrixWorld(true);
-const heroBox = new T.Box3().setFromObject(hero.root), heroH = heroBox.max.y - heroBox.min.y;
+// H1b: the head kit (hat + propeller + hair) is NOT part of the body height or of the head box: it would scale the crowd and pull the camera, and the close-up
+// must frame the FACE (eyes + mouth), never the hat. Hat / propeller may be cropped at the top, the face never.
+const inKit = o => { for (let p = o; p; p = p.parent) if (p.name === 'hero2_head') return true; return false; };
+const heroBox = new T.Box3(); hero.root.traverse(o => { if (o.isMesh && o.name !== 'face_decal' && !inKit(o)) heroBox.union(new T.Box3().setFromObject(o)); }); const heroH = heroBox.max.y - heroBox.min.y;
 let face = null; hero.root.traverse(o => { if (o.name === 'face_decal' && !face) face = o; });
-const headBox = (() => { let hb = null; hero.root.traverse(o => { if (o.isMesh && /head/i.test(o.name + (o.parent?.name ?? '')) && o.name !== 'face_decal') { const b = new T.Box3().setFromObject(o); hb = hb ? hb.union(b) : b; } });
+const headBox = (() => { let hb = null; hero.root.traverse(o => { if (o.isMesh && /head/i.test(o.name + (o.parent?.name ?? '')) && o.name !== 'face_decal' && !inKit(o)) { const b = new T.Box3().setFromObject(o); hb = hb ? hb.union(b) : b; } });
   return hb ?? new T.Box3().setFromCenterAndSize(face ? face.getWorldPosition(new T.Vector3()) : new T.Vector3(...S.hero.at).add(new T.Vector3(0, heroH - .6, 0)), new T.Vector3(1.2, 1.2, 1.2)); })();
 
 // instanced posed crowd (muted), scaled to the hero's height
@@ -65,7 +68,7 @@ if (S.spectacle) { const P = await json(new URL(`beasts/${S.spectacle.beast}.jso
   bustBox = new T.Box3().setFromObject(bust); }
 // S1b per-shot hero placement (shot.hero {at, yaw}) + sky rim light (shot.rim {from: offset from the head, color, intensity})
 const heroAt = (at, yaw) => { hero.root.position.set(...at); hero.root.rotation.y = yaw * Math.PI / 180; hero.root.updateMatrixWorld(true);
-  const hb = new T.Box3(); hero.root.traverse(o => { if (o.isMesh && /head/i.test(o.name + (o.parent?.name ?? '')) && o.name !== 'face_decal') hb.union(new T.Box3().setFromObject(o)); }); if (!hb.isEmpty()) headBox.copy(hb); };
+  const hb = new T.Box3(); hero.root.traverse(o => { if (o.isMesh && /head/i.test(o.name + (o.parent?.name ?? '')) && o.name !== 'face_decal' && !inKit(o)) hb.union(new T.Box3().setFromObject(o)); }); if (!hb.isEmpty()) headBox.copy(hb); };
 const hero0 = {at: hero.root.position.toArray(), yaw: S.hero.yaw ?? 0};
 const rim = new T.DirectionalLight('#dfeaff', 0); rim.name = 'skyRim'; scene.add(rim, rim.target);
 // S2: a per-shot KEY light on the hero's head (shot.key {from: offset from the head, color, intensity}): close-ups get real light shaping (a lit side, a terminator, a highlight)
@@ -102,7 +105,7 @@ const modBox = name => { const b = new T.Box3(); for (const e of loc.layout) if 
   return {min: b.min.toArray(), max: b.max.toArray()}; };
 function subjectNow() {
   const hb = headBox, c = hb.getCenter(new T.Vector3()), f = face ? face.getWorldPosition(new T.Vector3()) : c, yaw = hero.root.rotation.y;
-  return {foot: hero.root.position.toArray(), top: [f.x, hb.max.y, f.z], chin: [f.x, hb.min.y, f.z], eyes: [c.x, f.y, c.z], face: [Math.sin(yaw), Math.cos(yaw)], headW: hb.max.x - hb.min.x, H: heroH};
+  return {foot: hero.root.position.toArray(), top: [f.x, hb.max.y, f.z], chin: [f.x, hb.min.y, f.z], eyes: [c.x, f.y + (hero.preset?.faceDrop ? .08 : 0), c.z], face: [Math.sin(yaw), Math.cos(yaw)], headW: hb.max.x - hb.min.x, H: heroH};
 }
 const crowdHeads = members.map(m => [m.x, 4.6 * m.scale, m.z]);
 function sceneFor(s) {

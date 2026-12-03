@@ -16,8 +16,8 @@ geometry + light (AO, contact shadows, DOF). Two solid colours on one part are a
 | hat brim (wide, flared) | butter yellow #F5CB4A |
 | propeller blades | green #8CC56A; hub cap red #F5585A |
 | bead stack (bottom → top) | yellow #F2C94C, green #7CC25A, blue #4BB3DD |
-| CASUAL crewneck sweatshirt (torso + full-length sleeves) | dusty periwinkle #8F98BA |
-| ribbed collar ring + cuff rings (geometry) | #7B84A6 |
+| CASUAL crewneck sweatshirt (torso + full-length sleeves) | dusty periwinkle #8F98BA as RENDERED (material #808BBB; calibrated, scripts/v2/herocolour.js, ΔE <= 6 in the hero turntable) |
+| ribbed collar ring + cuff rings (geometry; collar dips into a shallow V, .25 deep, at the centre front, round at the back) | #7B84A6 rendered (material #6C77A7, same calibration shift) |
 | hands | skin #EECEBF |
 | pants (straight, normal R6 legs) | stone khaki #CBBDB3 |
 | sneakers (plain white, classic leg-bottom proportions) | #F1F0F2, sole line #DAD8DC |

@@ -68,9 +68,22 @@ function buildCargoLeg(leg, side) {   // side: -1 = the hero's right (x < 0 at r
 // CASUAL outfit (owner H1b review, the "Casual" figure of docs/hero/ref/hero-v2-casual.png; the shipped hero): dusty periwinkle crewneck sweatshirt (torso + full-length
 // sleeves from cast regions), a slightly darker ribbed collar ring + cuff rings (geometry), skin hands, straight stone-khaki pants on NORMAL R6 legs (no flare, no
 // pockets, no folds: the rule for the hero and the whole cast), plain white sneakers = the classic leg bottom in white + a thin darker sole line.
-export const CASUAL = {sweat: '#8F98BA', rib: '#7B84A6', hands: '#EECEBF', pants: '#CBBDB3', shoe: '#F1F0F2', sole: '#DAD8DC'};
-export const CASUAL_GEO = {collar: {R: .47, tube: .075, y: 1.005, squash: .72}, cuff: {w: 1.05, h: .2, d: 1.05, y: -.64}, sole: {w: 1.02, h: .07, d: 1.04, y: -.965}};
-function buildCasualTorso(torso) { const C = CASUAL_GEO.collar, g = new T.TorusGeometry(C.R, C.tube, 10, 36); g.rotateX(Math.PI / 2); const o = mesh(g, mat('rib', CASUAL.rib), 'collar_ring', [0, C.y, 0]); o.scale.z = C.squash; torso.add(o); }
+// material values are calibrated so the RENDERED colour (hero turntable front, lit mid-torso) lands within ΔE2000 <= 6 of the owner's #8F98BA / #7B84A6 (scripts/v2/herocolour.js: sweater #8F98BA reads #A0A7B9 uncorrected, ΔE 7.1)
+export const CASUAL = {sweat: '#808BBB', rib: '#6C77A7', target: {sweat: '#8F98BA', rib: '#7B84A6'}, hands: '#EECEBF', pants: '#CBBDB3', shoe: '#F1F0F2', sole: '#DAD8DC'};
+export const CASUAL_GEO = {collar: {R: .47, tube: .075, y: 1.005, squash: .72, vDepth: .25, vHalf: .3}, cuff: {w: 1.05, h: .2, d: 1.05, y: -.64}, sole: {w: 1.02, h: .07, d: 1.04, y: -.965}};
+// crewneck collar path (pure): round at the back and sides (an ellipse R × R·squash), a shallow V at the centre front: from the top-front corners (±vHalf) down to
+// the apex (0, y − vDepth) lying on the torso front face. Returns closed polyline points [x, y, z] (torso frame: y = top of the torso at `y`, front face z = .5).
+export function collarPath(C = CASUAL_GEO.collar, n = 40) {
+  const pts = [], zf = .5 + C.tube * .55, vs = 8;
+  for (let i = 0; i <= vs; i++) { const u = i / vs, x = -C.vHalf + 2 * C.vHalf * u, d = 1 - Math.abs(x) / C.vHalf; pts.push([x, C.y - C.vDepth * Math.max(0, d), zf + .02 * (1 - d)]); }   // left corner → apex → right corner, on the front face
+  const f0 = Math.asin(Math.min(1, C.vHalf / C.R));   // the ellipse resumes behind the corners, over the top face
+  for (let i = 1; i < n; i++) { const f = f0 + (2 * Math.PI - 2 * f0) * i / n; pts.push([Math.sin(f) * C.R, C.y, Math.cos(f) * C.R * C.squash]); }
+  return pts;
+}
+function buildCasualTorso(torso) {
+  const C = CASUAL_GEO.collar, curve = new T.CatmullRomCurve3(collarPath(C).map(p => new T.Vector3(...p)), true, 'centripetal'), g = new T.TubeGeometry(curve, 96, C.tube, 10, true);
+  torso.add(mesh(g, mat('rib', CASUAL.rib), 'collar_ring', [0, 0, 0]));
+}
 function buildCasualArm(arm) { const C = CASUAL_GEO.cuff; arm.add(mesh(rb(C.w, C.h, C.d, .06), mat('rib', CASUAL.rib), 'cuff_ring', [0, C.y, 0])); }
 function buildCasualLeg(leg) { const C = CASUAL_GEO.sole; leg.add(mesh(rb(C.w, C.h, C.d, .03, 2), mat('sole', CASUAL.sole), 'sneaker_sole', [0, C.y, 0])); }
 // Mount a body kit on an actor built from cast/hero.json (Actor v5): 'hero2' = Casual (default, shipped); 'hero2-hoodie' = the opt-in white hoodie + wide cargo pants + chunky sneakers (library only).

@@ -79,4 +79,6 @@ function attach() {
       out.push({part: k, mesh: o.name, gap: +gap.toFixed(3)}); }); }
   return {meshes: out.length, worst: Math.max(...out.map(o => o.gap)), gaps: out.filter(o => o.gap > .02)};
 }
-window.__hero = {render, surface, attach, faces: HERO_FACES};
+// colour calibration (scripts/v2/herocolour.js): recolour every hero material that currently has colour `from` to `to` (sRGB hex), returns how many
+function setColour(from, to) { const seen = new Set(); let n = 0; hero.root.traverse(o => { if (!o.isMesh || o.name === 'face_decal') return; for (const m of [].concat(o.material)) { if (!m?.color || seen.has(m)) continue; seen.add(m); if ('#' + m.color.getHexString() === from.toLowerCase()) { m.color.set(to); n++; } } }); return n; }
+window.__hero = {render, surface, attach, faces: HERO_FACES, setColour};
