@@ -115,9 +115,6 @@
    "eyesCovered": 0
   }
  ],
- "errors": [
-  "Failed to load resource: the server responded with a status of 404 (Not Found)"
- ],
  "joints": {
   "pass": true,
   "maxGap": 0,
