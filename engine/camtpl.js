@@ -536,11 +536,11 @@ export function solvePalette(kind, sc, o = {}) {
   if (kind === 'volzeCU') {   // the bearing that keeps the face at the 3/4 aim with the most layers behind; distance bisected on the face share; eyes on the third
     const fy = Math.atan2(S.face[0], S.face[1]) / P_D, cands = [], Q = PALETTE.volzeCUkit, kit = !!S.kit;
     // kit framing: for a distance, the vertical aim that puts the kit top on kitTopAim; the distance bisected on the face aim (28–32 %)
-    const kitAim = (pos, kp) => { const lo = bisect(v => fracY(project({position: pos, target: aimAt(pos, S.eyes, 0, v, fov, aspect), fov}, kp, aspect)) < 1 - Q.torsoAim, -2, 2); return aimAt(pos, S.eyes, 0, lo, fov, aspect); };
+    const kitAim = (pos, kp) => { const lo = bisect(v => fracY(project({position: pos, target: aimAt(pos, S.eyes, 0, v, fov, aspect), fov}, kp, aspect)) < 1 - Q.torsoAim, -2, 2, 26); return aimAt(pos, S.eyes, 0, lo, fov, aspect); };
     const kitTopPt = kit ? S.chin : null, kitW = c => { const k = ext(S.kit, c, aspect); return k.x1 - k.x0; };
     for (const tw of [K.turnAim, K.turnAim - 5, K.turnAim + 5, K.turnAim - 10, K.turnAim + 10]) for (const sd of [1, -1]) {
       const b = (fy + sd * tw) * P_D, at = d => { const pos = [S.eyes[0] + Math.sin(b) * d * Math.cos(K.rise * P_D), S.eyes[1] + d * Math.sin(K.rise * P_D), S.eyes[2] + Math.cos(b) * d * Math.cos(K.rise * P_D)]; return {position: pos, target: kit ? kitAim(pos, kitTopPt) : aimAt(pos, S.eyes, 0, 1 - 2 * K.eyeLine, fov, aspect), fov}; };
-      const d = bisect(d => kit ? kitW(at(d)) > (o.kitWidth ?? Q.width) : paletteMeasure(kind, at(d), {subject: S}, aspect).face > (o.face ?? K.faceAim), .5, 80), cam = at(d), m = paletteMeasure(kind, cam, sc, aspect);
+      const d = bisect(d => kit ? kitW(at(d)) > (o.kitWidth ?? Q.width) : paletteMeasure(kind, at(d), {subject: S}, aspect).face > (o.face ?? K.faceAim), .5, 80, kit ? 30 : 48), cam = at(d), m = paletteMeasure(kind, cam, sc, aspect);
       cands.push({cam, m, cost: -10 * Math.min(m.layers ?? 0, 3) + Math.abs(tw - K.turnAim) / 10}); }
     cands.sort((a, b) => a.cost - b.cost); return done(kind, cands[0].cam, sc, aspect, o);
   }

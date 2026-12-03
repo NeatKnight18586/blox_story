@@ -119,7 +119,7 @@ const modBox = name => { const b = new T.Box3(); for (const e of loc.layout) if 
   return {min: b.min.toArray(), max: b.max.toArray()}; };
 // the 8 corners of the kit box + its top centre (world), re-read each call (the hero is moved per shot)
 const kitPts = () => { hero.root.updateMatrixWorld(true); const v = new T.Vector3(), P = []; hero.root.traverse(o => { if (o.isMesh && o.name !== 'face_decal' && inKit(o)) { const a = o.geometry.attributes.position; for (let i = 0; i < a.count; i += 2) P.push(v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld).toArray()); } });
-  const dirs = []; for (let i = 0; i < 160; i++) { const y = 1 - 2 * (i + .5) / 160, r = Math.sqrt(1 - y * y), th = i * 2.399963; dirs.push([r * Math.cos(th), y, r * Math.sin(th)]); }   // 160 extreme points of the kit's vertices (a convex-hull sample)
+  const dirs = []; for (let i = 0; i < 48; i++) { const y = 1 - 2 * (i + .5) / 48, r = Math.sqrt(1 - y * y), th = i * 2.399963; dirs.push([r * Math.cos(th), y, r * Math.sin(th)]); }   // 48 extreme points of the kit's vertices (a convex-hull sample)
   return [...new Set(dirs.map(d => { let b = P[0], bv = -1e9; for (const p of P) { const t = p[0] * d[0] + p[1] * d[1] + p[2] * d[2]; if (t > bv) { bv = t; b = p; } } return P.indexOf(b); }))].map(i => P[i]); };
 function subjectNow() {
   const hb = headBox, c = hb.getCenter(new T.Vector3()), f = face ? face.getWorldPosition(new T.Vector3()) : c, yaw = hero.root.rotation.y;

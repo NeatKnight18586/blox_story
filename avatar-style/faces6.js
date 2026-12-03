@@ -324,11 +324,20 @@ export function drawFace6(g2, f, {px, skin = '#f6c9a0', blink = false, talk = nu
     g2.restore();
   }
 }
+// R2a D11 FACE PACK (owner 2026-12-03): AltiWyre's Face Pack is the face set of EVERYONE. The decal images live only in the farm cache / gitignored assets/roblox (D6);
+// setFacePack6({name: image}) (engine/facepack.js loads them) makes every face NAME resolve to a pack image (exact name, then the classic / v6 family of the name);
+// names the pack does not cover fall back to our drawn faces. null = off (the drawn set, opt-in 'brow' faces stay in the library).
+let PACK6 = null;
+export function setFacePack6(map) { PACK6 = map && Object.keys(map).length ? map : null; cache6.clear(); }
+export const facePack6 = () => PACK6;
+export const packImage6 = f => typeof f !== 'string' || !PACK6 ? null : PACK6[f] ?? PACK6[CLASSIC_OF[f]] ?? PACK6[ALIAS6[f]] ?? null;
 const cache6 = new Map();
 export function faceMaterial6(f, tier = 'hero', skin = '#f6c9a0', {blink = false, talk = null, browStyle = null} = {}) {
-  const key = JSON.stringify(browStyle ? [f, tier, darkSkin(skin), blink, talk, browStyle, DASH6] : [f, tier, darkSkin(skin), blink, talk, DASH6]); if (cache6.has(key)) return cache6.get(key);
-  let mat;
-  if (typeof document === 'undefined') mat = new T.MeshBasicMaterial({transparent: true, opacity: 0});
+  const key = (packImage6(f) ? 'pack|' : '') + JSON.stringify(browStyle ? [f, tier, darkSkin(skin), blink, talk, browStyle, DASH6] : [f, tier, darkSkin(skin), blink, talk, DASH6]); if (cache6.has(key)) return cache6.get(key);
+  let mat; const pk = packImage6(f);
+  if (pk && typeof document !== 'undefined') { const px = TIER_PX[tier] ?? 512, c = document.createElement('canvas'); c.width = c.height = px; c.getContext('2d').drawImage(pk, 0, 0, px, px);
+    const tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 8; mat = new T.MeshBasicMaterial({map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2}); mat.userData.facePack = true; }
+  else if (typeof document === 'undefined') mat = new T.MeshBasicMaterial({transparent: true, opacity: 0});
   else { const px = TIER_PX[tier] ?? 512, c = document.createElement('canvas'); c.width = c.height = px; drawFace6(c.getContext('2d'), f, {px, skin, blink, talk, browStyle});
     const tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 8;
     mat = new T.MeshBasicMaterial({map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2}); }
