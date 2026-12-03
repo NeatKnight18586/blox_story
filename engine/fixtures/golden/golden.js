@@ -161,6 +161,7 @@ function segPose(g, u) {   // u ∈ [0, 1] inside a palette segment
   const P = solved({...g, id: 'flight:' + g.id}), Sx = subjectNow(), x = u - .5, f = S3(P.target, P.position), fl = Math.hypot(f[0], f[2]) || 1, fh = [f[0] / fl, 0, f[2] / fl], right = [-fh[2], 0, fh[0]], dist = Math.hypot(...S3(Sx.eyes, P.position));
   if (g.drift === 'truck') { const d = A3(M3(right, x * g.k * dist), [0, x * .3 * g.k * dist, 0]); return {...P, position: A3(P.position, d), target: A3(P.target, d)}; }
   if (g.drift === 'orbit') { const a = (x + (g.bias ?? 0)) * g.k * Math.PI / 180, r = S3(P.position, Sx.eyes), c = Math.cos(a), sn = Math.sin(a), push = 1 - x * (g.push ?? .06), rr = [(r[0] * c + r[2] * sn) * push, r[1] * push, (-r[0] * sn + r[2] * c) * push], pos = A3(Sx.eyes, rr);
+    if (g.kit) { const t = S3(P.target, Sx.eyes), tr = [(t[0] * c + t[2] * sn) * push, t[1] * push, (-t[0] * sn + t[2] * c) * push]; return {...P, position: pos, target: A3(Sx.eyes, tr)}; }   // R2a kit framing: the solved aim turns with the orbit (the hat stays whole)
     return {...P, position: pos, target: aimAt(pos, Sx.eyes, 0, 1 - 2 * PALETTE.volzeCU.eyeLine, P.fov, 9 / 16)}; }
   if (g.drift === 'slide') { const d = A3(M3(fh, x * g.k * dist), M3(right, x * .4 * g.k * dist)); return {...P, position: A3(P.position, d), target: A3(P.target, d)}; }
   return P;
@@ -216,7 +217,7 @@ function stillRgba(i, w, h, nudge = null) { if (size !== `${w}x${h}`) { renderer
 function grab(w, h) { const gl = renderer.getContext(), px = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px); const out = new Uint8ClampedArray(w * h * 4); for (let y = 0; y < h; y++) out.set(px.subarray((h - 1 - y) * w * 4, (h - y) * w * 4), y * w * 4); return out; }
 
 // ---- S2b: character-surface audit + actor id mask --------------------------------------------------------------------------------
-const actorRoots = [hero.root, crowd, bust], isDecal = o => o.name === 'face_decal' || /:(faces|brows)$/.test(o.name);
+const actorRoots = [hero.root, crowd, bust], isDecal = o => o.name === 'face_decal' || /:(faces|brows)(:|$)/.test(o.name);
 const actorMeshes = () => { const out = []; for (const r of actorRoots) r.traverse(o => { if (o.isMesh) out.push(o); }); return out; };
 // FAIL "character surface": any map other than the face decal on an actor material, vertex colours / a colour attribute (strand shading), or a material off the spec (roughness .55–.60, metalness 0, no clearcoat, specular ≤ .3)
 function surfaceAudit() {
