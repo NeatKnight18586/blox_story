@@ -4,7 +4,7 @@
  "shots": [
   {
    "shot": "G1_superwide",
-   "sPerFrame": 3.975,
+   "sPerFrame": 2.739,
    "pos": [
     -2.64,
     30,
@@ -47,7 +47,7 @@
   },
   {
    "shot": "G2_volzeCU",
-   "sPerFrame": 5.617,
+   "sPerFrame": 3.882,
    "pos": [
     -2,
     4.2,
@@ -90,7 +90,7 @@
   },
   {
    "shot": "G3_highDrone",
-   "sPerFrame": 3.623,
+   "sPerFrame": 2.434,
    "pos": [
     -2.32,
     34,
@@ -132,7 +132,7 @@
    }
   }
  ],
- "loadSeconds": 1.675,
+ "loadSeconds": 1.005,
  "build": {
   "fallbacks": [
    "prop golden_flag: coded"
@@ -149,14 +149,14 @@
   "bake": {
    "meshes": 489,
    "vertices": 40664,
-   "ms": 180
+   "ms": 125
   },
   "props": {
    "models": 38,
    "coded": 3
   },
   "prims": 494,
-  "ms": 723,
+  "ms": 485,
   "horizon": [
    0.378,
    0.449,
@@ -196,7 +196,7 @@
   "frames": 360,
   "w": 270,
   "h": 480,
-  "seconds": 843.213,
+  "seconds": 591.38,
   "blurFrames": 65,
   "blur": [
    [
