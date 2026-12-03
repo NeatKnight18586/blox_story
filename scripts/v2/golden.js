@@ -28,7 +28,7 @@ try {
     writeFileSync(`${STILLS}/${info.shots[i]}.png`, Buffer.from(png.split(',')[1], 'base64'));
     const sf = r.ms.reduce((a, b) => a + b, 0) / r.ms.length / 1000;
     const pal = await page.evaluate(i => window.__golden.palette(i), i);
-    report.shots.push({shot: info.shots[i], sPerFrame: +sf.toFixed(3), pos: r.pos, look: r.look, triangles: Math.round(r.tris), ...(info.shots[i].startsWith('G2') ? {headFrac: r.headFrac} : {}), ...(pal ? {palette: {kind: pal.kind, fov: pal.fov, dof: pal.dof, fails: pal.fails, measure: Object.fromEntries(Object.entries(pal.measure).filter(([k]) => !['body', 'anchor', 'layerNames'].includes(k)).map(([k, v]) => k === 'head' ? [k, {x0: v.x0, x1: v.x1, y0: v.y0, y1: v.y1}] : [k, v]))}}   // S2c: `head` = the head box in frame fractions (top-left origin) for the 1:1 crop : {})});
+    report.shots.push({shot: info.shots[i], sPerFrame: +sf.toFixed(3), pos: r.pos, look: r.look, triangles: Math.round(r.tris), ...(info.shots[i].startsWith('G2') ? {headFrac: r.headFrac} : {}), ...(pal ? {palette: {kind: pal.kind, fov: pal.fov, dof: pal.dof, fails: pal.fails, measure: Object.fromEntries(Object.entries(pal.measure).filter(([k]) => !['body', 'anchor', 'layerNames'].includes(k)).map(([k, v]) => k === 'head' ? [k, {x0: v.x0, x1: v.x1, y0: v.y0, y1: v.y1}] : [k, v]))}} : {})});
     console.log(info.shots[i], 's/frame', sf.toFixed(3), info.shots[i].startsWith('G2') ? 'headFrac ' + r.headFrac : '');
   }
   if (FLIGHT_DIR) {
