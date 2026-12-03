@@ -36,13 +36,15 @@ export async function goldenCheck({out = 'review/golden/framecheck.json', quick 
     await page.goto(`${server.url}/engine/fixtures/golden/index.html?aa=1`); await page.waitForFunction(() => window.__golden || null, null, {timeout: 1800000});
     const info = await page.evaluate(() => ({shots: window.__golden.shots.map(s => ({id: s.id, palette: s.palette ?? null})), members: window.__golden.members(), flight: !!window.__golden.flight, heroH: window.__golden.stats.hero.height})); members = info.members;
     const getRgba = async (expr, args) => Uint8ClampedArray.from(Buffer.from(await page.evaluate(([e, a]) => { const r = new Function('G', 'a', `return ${e}`)(window.__golden, a); const px = r.rgba ?? r; let s = ''; for (let i = 0; i < px.length; i += 32768) s += String.fromCharCode(...px.subarray(i, i + 32768)); return btoa(s); }, [expr, args]), 'base64'));
+    const getMask = async (expr, args) => Uint8Array.from(Buffer.from(await page.evaluate(([e, a]) => { const r = new Function('G', 'a', `return ${e}`)(window.__golden, a); let s = ''; for (let i = 0; i < r.length; i += 32768) s += String.fromCharCode(...r.subarray(i, i + 32768)); return btoa(s); }, [expr, args]), 'base64'));
+    R.surface = await page.evaluate(() => window.__golden.surface()); console.log(`${surfaceJudge(R.surface).length ? 'FAIL' : 'PASS'} character surface: ${R.surface.materials} actor materials on ${R.surface.meshes} meshes, ${R.surface.bad.length} off-spec${surfaceJudge(R.surface).length ? ' → ' + surfaceJudge(R.surface).join('; ') : ' (solid colour, roughness .55–.60, metalness 0, specular ≤ .3, no clearcoat, no map other than the face decal)'}`);
     const stab = async expr => { const r = await page.evaluate(e => { const p = new Function('G', `return ${e}`)(window.__golden); const f = x => { let s = ''; for (let i = 0; i < x.length; i += 32768) s += String.fromCharCode(...x.subarray(i, i + 32768)); return btoa(s); }; return {a: f(p.a), b: f(p.b)}; }, expr);
       const a = Buffer.from(r.a, 'base64'), b = Buffer.from(r.b, 'base64'), c = flickerCount(a, b, 540, 960); return +c.gate.toFixed(3); };
     // ---- stills ----
     for (let i = 0; i < info.shots.length; i++) { const s = info.shots[i]; if (!s.palette) continue;
       const p = await page.evaluate(i => window.__golden.palette(i), i), m = p.measure, row = {id: s.id, kind: p.kind, position: p.position, target: p.target, fov: p.fov, dof: p.dof, measure: {face: m.face, eyeY: m.eyeY, faceX: m.faceX, turn: m.turn, layers: m.layers, pitch: m.pitch, sky: m.sky, anchorY: m.anchorY, crowdInFrame: m.crowdInFrame, body: boxOf(m.body)}, fails: [...p.fails]};
       if (faceCut(boxOf(m.head))) row.fails.push('faceCut: the face is cut by a frame edge');
-      const rgba = await getRgba('G.still.rgba(a, 540, 960)', i), b = blobShare(downsample(rgba, 540, 960, 2), 270, 480); row.blob = b; if (!b.ok) row.fails.push(`blob: an untextured / single-colour area covers ${(b.share * 100).toFixed(1)} % (≤ 15 %)`);
+      const rgba = await getRgba('G.still.rgba(a, 540, 960)', i), mask = await getMask('G.still.mask(a, 270, 480)', i), b = blobShare(downsample(rgba, 540, 960, 2), 270, 480, undefined, mask); b.actor = +(mask.reduce((x, v) => x + v, 0) / mask.length).toFixed(3); row.blob = b; if (!b.ok) row.fails.push(`blob: an untextured / single-colour area covers ${(b.share * 100).toFixed(1)} % (≤ 15 %)`);
       const o = await page.evaluate(i => window.__golden.still.occlusion(i), i); row.occlusion = o; if (o.face > 0 || o.body > S2.occBody) row.fails.push(`occlusion: ${o.face}/${o.faceN} face points, ${o.body}/${o.bodyN} torso points hidden (by ${o.by.join(', ')})`);
       row.stability = await stab(`G.still.nudge(${i}, 540, 960)`); if (row.stability > S2.stability) row.fails.push(`stability: ${row.stability} % flicker (≤ ${S2.stability})`);
       const cam = {position: p.position, target: p.target, fov: p.fov};
@@ -55,7 +57,7 @@ export async function goldenCheck({out = 'review/golden/framecheck.json', quick 
       R.flight.palette = {frames: fr.filter(f => !f.transition).length, fail: pal.length, first: pal[0] ? {n: pal[0].n, seg: pal[0].seg, fails: pal[0].fails} : null};
       R.flight.faceCut = {frames: fr.filter(f => !f.transition).length, fail: cut.length, first: cut[0]?.n ?? null, exempt: fr.filter(f => f.transition).length};
       R.flight.hold = holdJudge(fr, F.fps);
-      for (let n = 0; n < F.frames; n += quick ? 30 : S2.blobEvery) { if (fr[n].transition) continue; const b = blobShare(await getRgba('G.flight.rgba(a, 270, 480)', n), 270, 480); R.flight.blob.push({n, seg: fr[n].seg, share: b.share, sky: b.sky, ok: b.ok}); }
+      for (let n = 0; n < F.frames; n += quick ? 30 : S2.blobEvery) { if (fr[n].transition) continue; const b = blobShare(await getRgba('G.flight.rgba(a, 270, 480)', n), 270, 480, undefined, await getMask('G.flight.mask(a, 270, 480)', n)); R.flight.blob.push({n, seg: fr[n].seg, share: b.share, sky: b.sky, ok: b.ok}); }
       for (let n = 0; n < F.frames; n += quick ? 30 : S2.occEvery) { if (fr[n].transition) continue; const o = await page.evaluate(n => window.__golden.flight.occlusion(n), n); R.flight.occ.push({n, seg: fr[n].seg, ...o, ok: o.face === 0 && o.body <= S2.occBody}); }
       for (const g of F.segs.filter(g => g.palette)) { const n = Math.round((g.t[0] + g.t[1]) / 2 * F.fps); R.flight.stab.push({n, seg: g.id, pct: await stab(`G.flight.nudge(${n}, 540, 960)`)}); }
       const fb = R.flight.blob.filter(b => !b.ok), fo = R.flight.occ.filter(o => !o.ok), fs = R.flight.stab.filter(s => s.pct > S2.stability);
@@ -72,6 +74,7 @@ export async function goldenCheck({out = 'review/golden/framecheck.json', quick 
   // ---- joints ----
   const J = jointsReport(); R.joints = {r6: {pass: J.pass, maxGap: J.maxGap, maxPen: J.maxPen}, crowd: crowdJoints(members)};
   for (const s of R.stills) if (s.fails.length) R.fail.push(s.id);
+  if (surfaceJudge(R.surface).length) R.fail.push('character surface');
   if (!J.pass) R.fail.push('joints r6'); if (!R.joints.crowd.ok) R.fail.push('joints crowd');
   console.log(`${J.pass ? 'PASS' : 'FAIL'} joints: R6 gate gap ${J.maxGap} pen ${J.maxPen}; ${R.joints.crowd.ok ? 'PASS' : 'FAIL'} crowd ${R.joints.crowd.n} members gap ${R.joints.crowd.maxGap} tilt ${R.joints.crowd.maxTilt}°`);
   R.warn = R.stills.filter(s => s.lowWide.length).map(s => `${s.id}: ${s.lowWide.length} retired lowWide targets`);
@@ -80,6 +83,8 @@ export async function goldenCheck({out = 'review/golden/framecheck.json', quick 
   console.log(JSON.stringify({stills: R.stills.length, flightFrames: R.flight.frames.length, fail: R.fail.length, warn: R.warn.length, result: R.result}));
   return R;
 }
+// S2b FAIL "character surface": the audit (golden.js surfaceAudit) lists actor materials with any map besides the face decal, vertex colours, or an off-spec material
+export const surfaceJudge = a => !a ? ['character surface not audited'] : a.bad.map(b => `${b.mesh} / ${b.material}: ${b.fails.join(', ')}`);
 export function crowdJoints(members) { let gap = 0, tilt = 0; for (const m of members) { const j = memberJoints(m); gap = Math.max(gap, j.gap); tilt = Math.max(tilt, j.tilt); } return {n: members.length, maxGap: +gap.toFixed(4), maxTilt: +tilt.toFixed(3), ok: gap <= S2.jointGap && tilt <= S2.tilt}; }
 // the retired format-8 lowWide targets for one camera on the hero (WARN only, owner D2)
 export function lowWideWarn(cam, m, H) {

@@ -93,7 +93,7 @@ engine/fixtures/flight/rail-test-cues.json — nominal words for the gates (no v
 engine/fixtures/flight/rail-test.json — CAMERA V2 flight rail test (engine/fixtures/flight/make-rail-test.js). No story: placeholder troupe, nominal words (stop.word) at stop.t.
 engine/fixtures/golden/golden.js — S1 LOOK golden set (docs/STUDY_VOLZE.md §9): the Downtown plaza in look5 (code = glue; the plaza is data).
 engine/fixtures/golden/plaza.json — S1 LOOK golden set (docs/STUDY_VOLZE.md §9): Downtown plaza + Governor's Hall as a parts/location.js location. Every surface the golden came
-engine/fixtures/golden/shots.json — S2 golden set (owner 2026-12-03, docs/STUDY_VOLZE.md §9 S2): three 1080x1920 stills SOLVED by the camtpl.js shot palette (never typed coordi
+engine/fixtures/golden/shots.json — S2b golden set (owner 2026-12-03, docs/STUDY_VOLZE.md §9 S2): three 1080x1920 stills SOLVED by the camtpl.js shot palette (never typed coord
 engine/fixtures/kit1/demo.json — Kit 1 demo: HDRI backdrop (venice_sunset), lowWide -> scaleReveal -> povScope, 60 fps, realism street via parts/location.js. No captions, no
 engine/fixtures/kit1/world.js — Kit 1 demo world: the Phase R realism street (street-procedural.json) built by parts/location.js.
 engine/fixtures/look3/acting3-cues.json — nominal words (no voice)

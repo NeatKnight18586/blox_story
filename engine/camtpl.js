@@ -238,7 +238,7 @@ export function sampleTpl(shot, lt, ctx) {
 // layers [{name, p}] (behind-the-subject features); pattern {centre, r}; roofs [{min, max}] (dronePass); crowd [[x, y, z]] (counted in frame).
 export const PALETTE_KINDS = ['volzeCU', 'ecu', 'highDrone', 'topDown', 'dronePass', 'throughObject', 'superWide', 'whip'];
 export const PALETTE = {
-  volzeCU: {lens: 50, face: [.30, .40], faceAim: .35, eyeLine: 1 / 3, eyeTol: .03, centre: .10, turn: [25, 50], turnAim: 35, rise: -4, layers: 2, layerGap: 3, layerSep: 1.3, dof: [.5, 1], dofAim: .8},
+  volzeCU: {lens: 50, face: [.30, .40], faceAim: .37, eyeLine: 1 / 3, eyeTol: .03, centre: .10, turn: [25, 50], turnAim: 35, rise: -4, layers: 2, layerGap: 3, layerSep: 1.3, dof: [.5, 1], dofAim: .8},
   ecu: {lens: 85, fill: .60, fillAim: .68, dof: .7},
   highDrone: {lens: 35, pitch: [55, 70], pitchAim: 62, anchorY: [.04, 1 / 3], anchorAim: .2, subjectH: .035, subjectAim: .78, inside: .06, alt: [14, 120], dof: 0},
   topDown: {lens: 35, pitch: 89.5, pad: 1.1, dof: 0},

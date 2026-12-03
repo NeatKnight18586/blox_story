@@ -9,9 +9,13 @@
 import {DOF_SIZE} from './lookv3.js';
 
 export const LOOK5 = {
-  plastic: {roughness: .45, metalness: 0, envMapIntensity: 1, specularIntensity: 1, clearcoat: .25, clearcoatRoughness: .3},
-  bevel: .07,                 // bevel radius as a fraction of the part's smallest side
-  crowdSat: .45,              // max HSL saturation of crowd clothes
+  // S2b (owner review 2026-12-03, STUDY_VOLZE V10): characters are smooth SOLID-colour plastic with ZERO surface texture (no map / normal / roughness map);
+  // shape comes from sky light + AO + contact shadows. Roughness .55–.60, metalness 0, low specular (.3), no clearcoat.
+  plastic: {roughness: .58, roughnessRange: [.55, .60], metalness: 0, envMapIntensity: .8, specularIntensity: .3, clearcoat: 0},
+  bevel: .08,                 // bevel radius as a fraction of the part's smallest side (smooth Roblox plastic, not sharp boxes)
+  crowdSat: .45,              // legacy max HSL saturation of crowd clothes (crowdLayout / 'outfit' colours)
+  crowdSatRange: [.35, .70],  // S2b: crowd clothes = solid classic Roblox colours, HSL saturation in this range; lightness ≤ crowdLight so the hero stays the brightest figure
+  crowdLight: [.24, .56],
   vignette: 0, maxVignette: .04, tone: 'agx', grain: 0, outline: false,
   agxLook: {gain: 1.04, power: 1.25, sat: 1.0},   // S2 owner decision (2026-12-03): the S1b gentle AgX curve is look5's default grade; 'punchy' (crushed mids, oversaturated) stays opt-in: agxLook: LOOK5.agxPunchy
   agxPunchy: 'punchy',
@@ -96,24 +100,29 @@ const yawMul = (yaw, R) => { const c = Math.cos(yaw), s = Math.sin(yaw), Y = [[c
 const compose = (t, R, sc) => [R[0][0] * sc[0], R[1][0] * sc[0], R[2][0] * sc[0], 0, R[0][1] * sc[1], R[1][1] * sc[1], R[2][1] * sc[1], 0, R[0][2] * sc[2], R[1][2] * sc[2], R[2][2] * sc[2], 0, t[0], t[1], t[2], 1];
 
 // ---- browser ------------------------------------------------------------------------------------------------------------------
-// Bevel every plain box part of an actor (same size, RoundedBox, groups kept for multi-material parts); soft plastic on every
-// standard material; non-hero actors' colours muted to ≤ crowdSat. Face decals untouched (classic faces unchanged).
-export async function plastic5(T, root, {hero = false, bevel = LOOK5.bevel} = {}) {
-  const {RoundedBoxGeometry} = await import('three/addons/geometries/RoundedBoxGeometry.js'), seen = new Set(); let beveled = 0;
+// Bevel every plain box part of an actor (same size, RoundedBox, groups kept for multi-material parts); SOLID-colour smooth plastic on every
+// standard material (S2b: every map is stripped unless `keepMaps`; MeshPhysicalMaterial for the low specular); non-hero actors' colours muted to
+// ≤ crowdSat. Face decals untouched (classic faces unchanged).
+export const MAP_SLOTS = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'bumpMap', 'aoMap', 'emissiveMap', 'alphaMap', 'displacementMap', 'lightMap', 'envMap', 'clearcoatMap', 'clearcoatNormalMap', 'clearcoatRoughnessMap', 'specularIntensityMap', 'specularColorMap', 'sheenColorMap', 'sheenRoughnessMap', 'transmissionMap', 'thicknessMap', 'iridescenceMap', 'anisotropyMap'];
+export const plasticSpec = (m, P = LOOK5.plastic) => ({roughness: P.roughness, metalness: 0, envMapIntensity: P.envMapIntensity, specularIntensity: P.specularIntensity, clearcoat: 0, color: m.color});
+export async function plastic5(T, root, {hero = false, bevel = LOOK5.bevel, keepMaps = false} = {}) {
+  const {RoundedBoxGeometry} = await import('three/addons/geometries/RoundedBoxGeometry.js'), done = new Map(); let beveled = 0, stripped = 0;
+  const phys = m => { if (done.has(m)) return done.get(m); if (!m || !m.isMeshStandardMaterial) { done.set(m, m); return m; }
+    const keep = keepMaps ? Object.fromEntries(MAP_SLOTS.filter(k => m[k]).map(k => [k, m[k]])) : {}; if (!keepMaps) stripped += MAP_SLOTS.filter(k => m[k]).length;
+    const c = new T.MeshPhysicalMaterial({...plasticSpec(m), ...keep, side: m.side, transparent: m.transparent, opacity: m.opacity, name: m.name || 'plastic'}); c.color = m.color.clone();
+    if (!hero && c.color) c.color.set(muted('#' + c.color.getHexString())); done.set(m, c); return c; };
   root.traverse(o => {
     if (!o.isMesh || o.name === 'face_decal') return;
     const g = o.geometry, p = g?.parameters;
     if (g?.type === 'BoxGeometry' && p && !o.userData.noBevel) {
-      const r = Math.min(p.width, p.height, p.depth) * bevel, rb = new RoundedBoxGeometry(p.width, p.height, p.depth, 2, r);
+      const r = Math.min(p.width, p.height, p.depth) * bevel, rb = new RoundedBoxGeometry(p.width, p.height, p.depth, 3, r);
       if (g.groups?.length && Array.isArray(o.material)) { rb.clearGroups(); const per = rb.index.count / 6; for (let i = 0; i < 6; i++) rb.addGroup(i * per, per, g.groups[i]?.materialIndex ?? i); }
       o.geometry = rb; beveled++;
     }
-    for (const m of [].concat(o.material)) { if (!m || seen.has(m) || !m.isMeshStandardMaterial) continue; seen.add(m);
-      Object.assign(m, {roughness: LOOK5.plastic.roughness, metalness: 0, envMapIntensity: LOOK5.plastic.envMapIntensity});
-      if (!hero && m.color) m.color.set(muted('#' + m.color.getHexString())); m.needsUpdate = true; }
+    o.material = Array.isArray(o.material) ? o.material.map(phys) : phys(o.material);
     o.castShadow = true;
   });
-  return {beveled, materials: seen.size};
+  return {beveled, materials: done.size, strippedMaps: stripped};
 }
 function faceTexture(T) {   // classic smile (black eyes + arc), transparent
   const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#111';
@@ -124,7 +133,7 @@ function faceTexture(T) {   // classic smile (black eyes + arc), transparent
 // Instanced R6 crowd: 7 InstancedMeshes (head, torso, arms, legs, hair, faces) whatever the head count; soft plastic, muted clothes.
 export async function buildCrowd(T, members, {bevel = LOOK5.bevel} = {}) {
   const {RoundedBoxGeometry} = await import('three/addons/geometries/RoundedBoxGeometry.js'), group = new T.Group(); group.name = 'crowd5';
-  const mat = () => new T.MeshStandardMaterial({roughness: LOOK5.plastic.roughness, metalness: 0, envMapIntensity: LOOK5.plastic.envMapIntensity});
+  const mat = () => new T.MeshPhysicalMaterial({roughness: LOOK5.plastic.roughness, metalness: 0, envMapIntensity: LOOK5.plastic.envMapIntensity, specularIntensity: LOOK5.plastic.specularIntensity, clearcoat: 0});
   const box = s => new RoundedBoxGeometry(1, 1, 1, 2, bevel * Math.min(...s) / Math.max(...s));
   const n = members.length, M = new T.Matrix4(), C = new T.Color();
   const mk = (name, geo, count) => { const im = new T.InstancedMesh(geo, mat(), count); im.name = 'crowd5:' + name; im.castShadow = true; im.receiveShadow = false; group.add(im); return im; };

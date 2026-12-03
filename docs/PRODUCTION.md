@@ -75,3 +75,4 @@ G7. Open debt from 99 Nights: plan gate must support `fixed` flight stops (then 
 H1. docs/STUDY_VOLZE.md §8 (V1–V9) is part of this standard. V1 look gate: `python3 scripts/v2/lookmetrics.py <sheet> --tiles CxR` must PASS on every look, previs and animatic sheet; a LOOK FAIL blocks the next stage like B1/C7.
 H2. A gate that passes a cheap-looking frame is a broken gate: report it, never trust it (27/27 city frames passed and looked like a browser game).
 H3. lookmetrics is a veto, never an approval: S1 passed 5/6 with confetti crowds and a sock-puppet creature. The owner's side-by-side against a matched Volze frame decides.
+H4. A gate must never push texture onto characters: the S2 blob gate made the hero's head look like felt.

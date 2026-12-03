@@ -9,8 +9,8 @@ test('muted caps HSL saturation, keeps hue + lightness; already-muted colours un
   for (const c of ['#0d7cd4', '#ff0000', '#2bd45a', '#ffd542']) { const [h0, , l0] = hexToHsl(c), [h, s, l] = hexToHsl(muted(c)); assert.ok(s <= LOOK5.crowdSat + .01, c); assert.ok(Math.abs(h - h0) < 2 && Math.abs(l - l0) < .01, c); }
   assert.equal(muted('#6b7a8f'), '#6b7a8f');
 });
-test('look5 constants: plastic .45, no grain / outline, vignette ≤ .04, AgX, wides crisp + ECU strongest DOF', () => {
-  assert.equal(LOOK5.plastic.roughness, .45); assert.equal(LOOK5.grain, 0); assert.equal(LOOK5.outline, false); assert.ok(LOOK5.vignette <= LOOK5.maxVignette && LOOK5.maxVignette <= .04); assert.equal(LOOK5.tone, 'agx');
+test('look5 constants: plastic .55–.60 (S2b), no grain / outline, vignette ≤ .04, AgX, wides crisp + ECU strongest DOF', () => {
+  assert.ok(LOOK5.plastic.roughness >= .55 && LOOK5.plastic.roughness <= .60); assert.equal(LOOK5.plastic.metalness, 0); assert.ok(LOOK5.plastic.specularIntensity <= .3 && LOOK5.plastic.clearcoat === 0); assert.equal(LOOK5.bevel, .08); assert.equal(LOOK5.grain, 0); assert.equal(LOOK5.outline, false); assert.ok(LOOK5.vignette <= LOOK5.maxVignette && LOOK5.maxVignette <= .04); assert.equal(LOOK5.tone, 'agx');
   assert.equal(dof5('ews'), 0); assert.equal(dof5('ws'), 0); assert.ok(dof5('ecu') >= dof5('cu') && dof5('cu') > dof5('ms'));
 });
 test('crowd layout: n people, deterministic, inside the rect, clear of avoid discs, clothes ≤ crowdSat', () => {

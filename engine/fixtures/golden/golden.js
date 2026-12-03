@@ -12,7 +12,7 @@ import {buildActor} from '../../actors.js';
 import {samplePose, applyPoseSample} from '../../poses.js';
 import {setFaceSet6} from '../../../avatar-style/faces6.js';
 import {createPost} from '../../lookv3.js';
-import {LOOK5, dof5, plastic5, buildCrowd, crowdLayout, beastBust, R6P} from '../../look5.js';
+import {LOOK5, dof5, plastic5, buildCrowd, crowdLayout, beastBust, R6P, MAP_SLOTS} from '../../look5.js';
 import {crowdRows, buildCrowd5, fabric5, minGap, vinyl5} from '../../crowd5.js';
 import * as B from '../../beast.js';
 import {solvePalette, paletteMeasure, paletteJudge, whipPose, PALETTE} from '../../camtpl.js';
@@ -41,6 +41,7 @@ setFaceSet6('classic');
 const heroCast = (await json(new URL('cast/hero.json', base))).HERO;
 const hero = buildActor({...heroCast, faceStyle: 'v6', face: S.hero.face ?? 'smile'}, 'hero');
 applyPoseSample(hero, samplePose('idle', 0), {position: S.hero.at, yaw: 0}); hero.root.rotation.y = (S.hero.yaw ?? 0) * Math.PI / 180;
+// S2b (STUDY_VOLZE V10): solid-colour plastic, every map stripped; fabric5 / vinyl5 only when shots.json asks (hero.fabric / hero.vinyl), never by default
 const heroInfo = await plastic5(T, hero.root, {hero: true}); if (S.hero.fabric) Object.assign(heroInfo, fabric5(T, hero.root, S.hero.fabric, S.hero.fabricOpts)); if (S.hero.vinyl) Object.assign(heroInfo, vinyl5(T, hero.root, S.hero.vinyl === true ? {} : S.hero.vinyl)); scene.add(hero.root); hero.root.updateMatrixWorld(true);
 const heroBox = new T.Box3().setFromObject(hero.root), heroH = heroBox.max.y - heroBox.min.y;
 let face = null; hero.root.traverse(o => { if (o.name === 'face_decal' && !face) face = o; });
@@ -51,7 +52,7 @@ const headBox = (() => { let hb = null; hero.root.traverse(o => { if (o.isMesh &
 // S1b (S.crowd.kit 'rows'): engine/crowd5.js formation facing the Hall, hair4 meshes, fabric outfits; else the S1 look5 crowd
 const kH = heroH / R6P.H, rows = S.crowd.kit === 'rows';
 const members = rows ? crowdRows({...S.crowd, scale: (S.crowd.scale ?? [.86, 1]).map(v => v * kH)}) : crowdLayout({...S.crowd}).map(m => ({...m, scale: +(m.scale * kH).toFixed(4)}));
-const crowd = rows ? await buildCrowd5(T, members) : await buildCrowd(T, members); scene.add(crowd);
+const crowd = rows ? await buildCrowd5(T, members, {fabrics: !!S.crowd.fabrics}) : await buildCrowd(T, members); scene.add(crowd);
 
 // spectacle bust (V7): the DEER kit's head, hyperreal
 // (S1b: G4 dropped by the owner — the bust is built only when shots.json still has a spectacle)
@@ -178,6 +179,30 @@ function nudgePair(draw, w, h) { const gl = renderer.getContext(), a = new Uint8
 function stillRgba(i, w, h, nudge = null) { if (size !== `${w}x${h}`) { renderer.setSize(w, h, false); size = `${w}x${h}`; } const f = frame(i, w, h), s = f.s; if (nudge) { camera.position.add(nudge); camera.updateMatrixWorld(true); }
   post.render(scene, camera, {w, h, exposure: s.exposure ?? S.exposure ?? 1, dofK: s.dof ?? dof5(s.size), focus: f.focus, bloom: .5, tone: LOOK5.tone, agxLook: S.agxLook ?? LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: q.get('aa') !== '0'}); }
 function grab(w, h) { const gl = renderer.getContext(), px = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px); const out = new Uint8ClampedArray(w * h * 4); for (let y = 0; y < h; y++) out.set(px.subarray((h - 1 - y) * w * 4, (h - y) * w * 4), y * w * 4); return out; }
+
+// ---- S2b: character-surface audit + actor id mask --------------------------------------------------------------------------------
+const actorRoots = [hero.root, crowd, bust], isDecal = o => o.name === 'face_decal' || /:faces$/.test(o.name);
+const actorMeshes = () => { const out = []; for (const r of actorRoots) r.traverse(o => { if (o.isMesh) out.push(o); }); return out; };
+// FAIL "character surface": any map other than the face decal on an actor material, vertex colours / a colour attribute (strand shading), or a material off the spec (roughness .55–.60, metalness 0, no clearcoat, specular ≤ .3)
+function surfaceAudit() {
+  const bad = [], seen = new Set(), R = LOOK5.plastic.roughnessRange; let n = 0, meshes = 0;
+  for (const o of actorMeshes()) { if (isDecal(o)) continue; meshes++;
+    for (const m of [].concat(o.material)) { if (!m || seen.has(m)) continue; seen.add(m); n++; const f = [], maps = MAP_SLOTS.filter(k => m[k]);
+      if (maps.length) f.push('maps: ' + maps.join(', ')); if (m.vertexColors) f.push('vertexColors'); if (o.geometry?.attributes?.color) f.push('colour attribute');
+      if (m.roughness < R[0] - 1e-6 || m.roughness > R[1] + 1e-6) f.push('roughness ' + m.roughness); if (m.metalness) f.push('metalness ' + m.metalness); if ((m.clearcoat ?? 0) > 0) f.push('clearcoat'); if ((m.specularIntensity ?? 1) > LOOK5.plastic.specularIntensity + 1e-6) f.push('specular ' + m.specularIntensity);
+      if (f.length) bad.push({mesh: o.name || o.parent?.name || '?', material: m.name || m.type, fails: f}); } }
+  return {materials: n, meshes, bad};
+}
+// actor id mask at the current camera (frame() / flightFrame() first): 1 = an actor pixel (hero, crowd, hair, face decals), top row first. Flat white vs black basic materials, no fog / sky / post.
+function actorMask(w, h) {
+  if (size !== `${w}x${h}`) { renderer.setSize(w, h, false); size = `${w}x${h}`; }
+  const act = new Set(actorMeshes()), saved = [], white = new T.MeshBasicMaterial({color: '#fff', fog: false, toneMapped: false, side: T.DoubleSide}), black = new T.MeshBasicMaterial({color: '#000', fog: false, toneMapped: false, side: T.DoubleSide});
+  scene.traverse(o => { if (o.isMesh) { saved.push([o, o.material, o.visible]); o.material = act.has(o) ? white : black; } });
+  const bg = scene.background, fog = scene.fog, env = scene.environment, tm = renderer.toneMapping, cc = renderer.getClearColor(new T.Color()), ca = renderer.getClearAlpha(); scene.background = null; scene.fog = null; scene.environment = null; renderer.toneMapping = T.NoToneMapping; renderer.setClearColor('#000', 1);
+  renderer.render(scene, camera); const gl = renderer.getContext(), px = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  for (const [o, m, v] of saved) { o.material = m; o.visible = v; } scene.background = bg; scene.fog = fog; scene.environment = env; renderer.toneMapping = tm; renderer.setClearColor(cc, ca);
+  const out = new Uint8Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) out[y * w + x] = px[4 * ((h - 1 - y) * w + x)] > 127 ? 1 : 0; return out;
+}
 let size = '';
 function render(i, w = 540, h = 960) {
   const t0 = performance.now(); if (size !== `${w}x${h}`) { renderer.setSize(w, h, false); size = `${w}x${h}`; }
@@ -193,9 +218,10 @@ function triangles() { let t = 0; scene.traverse(o => { if (o.isMesh && o.visibl
 renderer.compile(scene, camera);
 window.__golden = {loc: loc.name, shots: S.shots, stats: {...L.stats, hero: {...heroInfo, height: +heroH.toFixed(2), head: headBox.getSize(new T.Vector3()).toArray().map(v => +v.toFixed(2))}, crowd: members.length, crowdKit: crowd.userData, crowdMinGap: rows ? +minGap(members).toFixed(3) : null, bust: {eyes: bust.userData.eyes, box: bustBox.getSize(new T.Vector3()).toArray().map(v => +v.toFixed(1))}},
   render, frame, headFrac, triangles, png: (i, w, h) => { render(i, w, h); return renderer.domElement.toDataURL('image/png'); },
+  surface: surfaceAudit,
   palette, members: () => members.map(m => ({x: m.x, z: m.z, yaw: m.yaw, scale: m.scale, pose: m.pose})),
-  still: {rgba: (i, w, h) => { stillRgba(i, w, h); return grab(w, h); }, occlusion: i => { frame(i, 1080, 1920); return occlusion(); },
+  still: {rgba: (i, w, h) => { stillRgba(i, w, h); return grab(w, h); }, mask: (i, w, h) => { frame(i, w, h); return actorMask(w, h); }, occlusion: i => { frame(i, 1080, 1920); return occlusion(); },
     nudge: (i, w, h) => nudgePair(d => stillRgba(i, w, h, d), w, h)},
-  flight: FL && {fps: FL.fps, dur: FL.dur, frames: Math.round(FL.dur * FL.fps), segs: FL.segs, png: flightPng, rgba: (n, w, h) => flightRender(n, w, h), measure: flightMeasure,
+  flight: FL && {mask: (n, w, h) => { flightFrame(n, w, h); return actorMask(w, h); }, fps: FL.fps, dur: FL.dur, frames: Math.round(FL.dur * FL.fps), segs: FL.segs, png: flightPng, rgba: (n, w, h) => flightRender(n, w, h), measure: flightMeasure,
     occlusion: n => { flightFrame(n, 270, 480); return occlusion(); }, nudge: (n, w, h) => nudgePair(d => { if (size !== `${w}x${h}`) { renderer.setSize(w, h, false); size = `${w}x${h}`; } const c = flightFrame(n, w, h); if (d) { camera.position.add(d); camera.updateMatrixWorld(true); }
       post.render(scene, camera, {w, h, exposure: S.exposure ?? 1, dofK: c.dof ?? 0, focus: camera.position.distanceTo(headBox.getCenter(new T.Vector3())), bloom: .5, tone: LOOK5.tone, agxLook: S.agxLook ?? LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: q.get('aa') !== '0'}); }, w, h)}};

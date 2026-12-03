@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {solvePalette, paletteMeasure, paletteJudge, whipPose, dronePassPose, throughPose, aboveHorizon, PALETTE, PALETTE_KINDS, KINDS} from '../../engine/camtpl.js';
 import {crowdRows, minGap, CROWD_MODE} from '../../engine/crowd5.js';
 import {blobShare, faceCut, BLOB} from '../../scripts/v2/blob5.js';
-import {holdJudge} from '../../scripts/v2/framecheck5.js';
+import {holdJudge, surfaceJudge} from '../../scripts/v2/framecheck5.js';
 import {LOOK5} from '../../engine/look5.js';
 
 // a hero 5.2 studs tall at (-2, 0, 24.5) turned 35°, the Hall box beyond, the fountain in between
@@ -71,4 +71,14 @@ test('face cut + hold judges', () => {
 });
 test("look5's default grade is the gentle AgX curve; punchy stays opt-in", () => {
   assert.deepEqual(LOOK5.agxLook, {gain: 1.04, power: 1.25, sat: 1.0}); assert.equal(LOOK5.agxPunchy, 'punchy');
+});
+
+test('S2b: the blob gate judges the WORLD only (actor mask); character surface is judged', () => {
+  const w = 270, h = 480, a = new Uint8ClampedArray(w * h * 4), mask = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = 4 * (y * w + x), flat = x > 40 && x < 230 && y > 100 && y < 300; const v = flat ? 0 : 60 + ((x * 7 + y * 13) % 120); a[i] = flat ? 220 : v; a[i + 1] = flat ? 190 : v; a[i + 2] = flat ? 60 : v; a[i + 3] = 255; if (flat) mask[y * w + x] = 1; }
+  assert.ok(!blobShare(a, w, h).ok, 'a flat patch is a blob'); const m = blobShare(a, w, h, undefined, mask); assert.ok(m.ok && m.share < .15, 'an ACTOR-covered flat patch is not judged: ' + m.share);
+  assert.deepEqual(surfaceJudge({materials: 3, meshes: 3, bad: []}), []); assert.equal(surfaceJudge({materials: 3, meshes: 3, bad: [{mesh: 'torso', material: 'fabric:wool', fails: ['maps: map, normalMap']}]}).length, 1); assert.equal(surfaceJudge(undefined).length, 1);
+});
+test('S2b: look5 characters = solid plastic constants (roughness .55–.60, specular ≤ .3, no clearcoat, bevel .08, crowd sat .35–.70)', () => {
+  assert.deepEqual(LOOK5.plastic.roughnessRange, [.55, .60]); assert.ok(LOOK5.plastic.roughness >= .55 && LOOK5.plastic.roughness <= .60); assert.equal(LOOK5.plastic.clearcoat, 0); assert.equal(LOOK5.bevel, .08); assert.deepEqual(LOOK5.crowdSatRange, [.35, .70]);
 });

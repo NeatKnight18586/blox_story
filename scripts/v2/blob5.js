@@ -6,17 +6,20 @@
 // is reported as `sky` and governed by the palette's sky band instead. FAIL when the largest other blob covers > BLOB.max of the frame.
 // Calibrated on the S1/S1b phone tiles: the S1b G2 flat yellow head = 15.3 % (FAIL), S1 G2 = 22 %, textured cobbles from a drone = 3 %. Self-contained (page.evaluate-safe).
 export const BLOB = {max: .15, cell: 3, flat: 3, step: 3.5, family: 18, single: 4, skyB: -8};
-export function blobShare(rgba, w, h, B = {max: .15, cell: 3, flat: 3, step: 3.5, family: 18, single: 4, skyB: -8}) {
+// S2b (owner 2026-12-03): `mask` (Uint8 w × h, 1 = an ACTOR pixel, from the renderer's actor id pass) excludes characters: a cell with ≥ half its pixels on an actor cannot
+// belong to a blob (smooth solid-colour plastic is meant to be untextured: V10); only the WORLD is judged.
+export function blobShare(rgba, w, h, B = {max: .15, cell: 3, flat: 3, step: 3.5, family: 18, single: 4, skyB: -8}, mask = null) {
   const c = B.cell, W = Math.floor(w / c), H = Math.floor(h / c), N = W * H, L = new Float32Array(N), A = new Float32Array(N), Bb = new Float32Array(N), sd = new Float32Array(N);
   const lin = v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, fl = t => t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116;
   for (let gy = 0; gy < H; gy++) for (let gx = 0; gx < W; gx++) { let r = 0, g = 0, b = 0, s1 = 0, s2 = 0, n = 0;
     for (let y = gy * c; y < gy * c + c; y++) for (let x = gx * c; x < gx * c + c; x++) { const i = 4 * (y * w + x), R = rgba[i], G = rgba[i + 1], Bl = rgba[i + 2], Y = .299 * R + .587 * G + .114 * Bl; r += R; g += G; b += Bl; s1 += Y; s2 += Y * Y; n++; }
     r = lin(r / n * 1); g = lin(g / n); b = lin(b / n); const X = (.4124 * r + .3576 * g + .1805 * b) / .9505, Yy = .2126 * r + .7152 * g + .0722 * b, Z = (.0193 * r + .1192 * g + .9505 * b) / 1.089;
     const k = gy * W + gx, fy = fl(Yy); L[k] = 116 * fy - 16; A[k] = 500 * (fl(X) - fy); Bb[k] = 200 * (fy - fl(Z)); sd[k] = Math.sqrt(Math.max(0, s2 / n - (s1 / n) ** 2)); }
+  const actor = new Uint8Array(N); if (mask) for (let gy = 0; gy < H; gy++) for (let gx = 0; gx < W; gx++) { let a = 0; for (let y = gy * c; y < gy * c + c; y++) for (let x = gx * c; x < gx * c + c; x++) a += mask[y * w + x]; if (a * 2 >= c * c) actor[gy * W + gx] = 1; }
   const dE = (i, j) => Math.hypot(L[i] - L[j], A[i] - A[j], Bb[i] - Bb[j]), seen = new Uint8Array(N); let best = {n: 0}, sky = 0;
-  for (let s = 0; s < N; s++) { if (seen[s]) continue; seen[s] = 1; const q = [s], reg = []; let x0 = W, x1 = 0, y0 = H, y1 = 0;
+  for (let s = 0; s < N; s++) { if (seen[s]) continue; seen[s] = 1; if (actor[s]) continue; const q = [s], reg = []; let x0 = W, x1 = 0, y0 = H, y1 = 0;
     while (q.length) { const i = q.pop(); reg.push(i); const x = i % W, y = (i / W) | 0; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
-      for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, y > 0 ? i - W : -1, y < H - 1 ? i + W : -1]) { if (j < 0 || seen[j]) continue;
+      for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, y > 0 ? i - W : -1, y < H - 1 ? i + W : -1]) { if (j < 0 || seen[j] || actor[j]) continue;
         const ds = dE(j, s); if ((sd[i] < B.flat && sd[j] < B.flat && dE(i, j) <= B.step && ds <= B.family) || (ds <= B.single && sd[j] < 2 * B.flat)) { seen[j] = 1; q.push(j); } } }
     if (reg.length < 8) continue; let l = 0, a = 0, bb = 0; for (const i of reg) { l += L[i]; a += A[i]; bb += Bb[i]; } const lab = [l / reg.length, a / reg.length, bb / reg.length];
     if (y0 === 0 && lab[2] < B.skyB) { sky += reg.length; continue; }

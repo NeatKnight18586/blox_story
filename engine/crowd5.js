@@ -7,8 +7,11 @@
 //     twill, denim, chino, corduroy, canvas — our own canvas textures: weave albedo + normal), muted (HSL sat ≤ .45);
 //   · fabric5(): the same fabrics on an actor's clothing materials by colour (the hero's real cast outfit: charcoal wool jacket,
 //     royal-blue knit strip, sage chino trousers, leather shoes); skin untouched.
+// S2b (owner 2026-12-03, STUDY_VOLZE V10): characters are smooth solid-colour plastic with ZERO surface texture. buildCrowd5 builds solid materials by default
+// (`fabrics: true` = the S1b woven fabrics, opt-in), hair meshes carry no vertex shading (one solid colour each), crowd colours are solid classic Roblox colours
+// (crowdRows `colors: 'classic'`, HSL sat .35–.70). fabric5 / vinyl5 stay as opt-in flags (golden shots.json hero.fabric / hero.vinyl) and are never applied by default.
 // Pure helpers (Node-testable) first; browser builders take the three module as T.
-import {LOOK5, muted, rng, memberParts, R6P} from './look5.js';
+import {LOOK5, muted, rng, memberParts, R6P, hexToHsl, hslToHex} from './look5.js';
 
 // ---- outfits (pure data) ------------------------------------------------------------------------------------------------------
 export const SHIRT_FABRICS = ['jersey', 'plaid', 'stripe', 'oxford', 'fleece', 'wool'];
@@ -31,6 +34,12 @@ export const OUTFITS = [
 export const HAIR_STYLES = ['messy_fringe', 'side_part', 'quiff', 'curtains', 'fade_textured', 'curly_top', 'shaggy_mop', 'long_layered', 'high_ponytail', 'wavy_bob', 'messy_bun', 'buzz'];
 export const HAIR_COLOURS = ['#2a1f18', '#3b2a1e', '#1b1b1d', '#5e4128', '#7a5a36', '#9a7a52', '#4a3a30'];
 export const CROWD_SKINS = ['#e8b98f', '#c58c5c', '#8d5a3b', '#f2d3b3', '#d9a066', '#6b4630', '#e3c25a', '#e3c25a'];   // a quarter classic yellow, muted
+
+// S2b classic Roblox colours (BrickColor-like), pushed into HSL sat .35–.70 and lightness .24–.56 by classicColour; shirts bright, trousers darker
+export const CLASSIC_SHIRTS = ['#c4281c', '#0d69ac', '#f5cd30', '#4b974b', '#da8541', '#6b327c', '#008f9c', '#e29cc8', '#c06a4a', '#3a7bd5', '#9c3d3d', '#2c8c7e'];
+export const CLASSIC_PANTS = ['#143c78', '#1f5a3a', '#5a4632', '#6e4c8c', '#3a3a4a', '#7a6a4a', '#2a4a6a', '#6b2a2a'];
+export function classicColour(hex, range = LOOK5.crowdSatRange, light = LOOK5.crowdLight) { const [h, s, l] = hexToHsl(hex), L = Math.min(light[1], Math.max(light[0], l)); let t = 0, out;   // 8-bit rounding can step off the band on dark colours: nudge the saturation inward until the HEX is inside
+  for (; t < 12; t++) { const pad = .006 + t * .006, S = Math.min(range[1] - pad, Math.max(range[0] + pad, s)); out = hslToHex([h, S, L]); const q = hexToHsl(out)[1]; if (q >= range[0] && q <= range[1]) break; } return out; }
 
 // ---- formation (pure) ---------------------------------------------------------------------------------------------------------
 // Footprint of a member: the R6 shoulder line (4 studs incl. arms) × body depth (1 stud), scaled, oriented by yaw.
@@ -56,7 +65,7 @@ export function minGap(members) { let g = Infinity; const R = 6.5;
 // S2 (owner decision 2026-12-03): mode 'crowd' = a BACKGROUND crowd packed shoulder to shoulder: gap 0.3 studs (never an intersection,
 // footGap > 0), tighter rows / seats and smaller jitter (CROWD_MODE); the default mode 'staged' keeps the 1.2-stud gap for acting groups (E11).
 export const CROWD_MODE = {staged: {gap: 1.2, pitch: [3.3, 2.3], seat: [6.0, 5.2], jitter: [.07, .35, .16]}, crowd: {gap: .3, pitch: [1.55, 1.45], seat: [4.4, 4.25], jitter: [.03, .08, .08]}};
-export function crowdRows({mode = 'staged', n = 9999, rect, face, gap = CROWD_MODE[mode].gap, pitch = CROWD_MODE[mode].pitch, seat = CROWD_MODE[mode].seat, jitter = CROWD_MODE[mode].jitter, scale = [.86, 1], avoid = [], seed = 5, turnBack = null, lookBack = null, aim = .12, poses = null, sat = LOOK5.crowdSat}) {
+export function crowdRows({mode = 'staged', colors = 'classic', satRange = LOOK5.crowdSatRange, n = 9999, rect, face, gap = CROWD_MODE[mode].gap, pitch = CROWD_MODE[mode].pitch, seat = CROWD_MODE[mode].seat, jitter = CROWD_MODE[mode].jitter, scale = [.86, 1], avoid = [], seed = 5, turnBack = null, lookBack = null, aim = .12, poses = null, sat = LOOK5.crowdSat}) {
   const R = rng(seed), out = [], pick = a => a[Math.floor(R() * a.length)];
   const P = poses ?? {idle: 6, cheer: 2, wave: 1, point: 1, phone: 1, hips: 1}, bag = Object.entries(P).flatMap(([k, w]) => Array(w).fill(k));
   const depth = rect.z1 - rect.z0; let z = rect.z0 + 1, row = 0; const rowsZ = [];
@@ -74,7 +83,7 @@ export function crowdRows({mode = 'staged', n = 9999, rect, face, gap = CROWD_MO
       const yaw = ax + aim * Math.atan2(Math.sin(full - ax), Math.cos(full - ax)) + (R() - .5) * jitter[2];
       const fit = pick(OUTFITS), hairless = R() < .08;
       const m = {x: +px.toFixed(3), z: +pz.toFixed(3), yaw: +yaw.toFixed(4), scale: s, row, pose: turn ? 'idle' : pick(bag), turned: !!turn,
-        skin: pick(CROWD_SKINS), shirtFab: fit[0], shirt: muted(pick(fit[1]), sat), pantFab: fit[2], pants: muted(pick(fit[3]), sat), sleeve: R() < fit[4],
+        skin: pick(CROWD_SKINS), shirtFab: fit[0], shirt: colors === 'classic' ? classicColour(pick(CLASSIC_SHIRTS), satRange) : muted(pick(fit[1]), sat), pantFab: fit[2], pants: colors === 'classic' ? classicColour(pick(CLASSIC_PANTS), satRange) : muted(pick(fit[3]), sat), sleeve: R() < fit[4],
         hairStyle: hairless ? null : pick(HAIR_STYLES), hairColor: pick(HAIR_COLOURS), hair: null, hat: false};
       const cs = corners(m);
       if (cs.some(([cx, cz]) => cx < rect.x0 || cx > rect.x1 || cz < rect.z0 || cz > rect.z1)) continue;
@@ -166,10 +175,10 @@ function faceTexture(T) {   // classic smile, the look5 face (black eyes + arc),
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 // members from crowdRows → Group of InstancedMeshes: lathe heads, curved faces, hair per style, torso/arms/legs per fabric, skin arms.
-export async function buildCrowd5(T, members, {bevel = LOOK5.bevel, hairTier = 'mid'} = {}) {
+export async function buildCrowd5(T, members, {bevel = LOOK5.bevel, hairTier = 'mid', fabrics = false} = {}) {
   const {RoundedBoxGeometry} = await import('three/addons/geometries/RoundedBoxGeometry.js'), {headGeometry, HEAD} = await import('../avatar-style/body.js'), {hair4Geometry} = await import('../avatar-style/hair4.js');
   const group = new T.Group(); group.name = 'crowd5b'; const M = new T.Matrix4(), M2 = new T.Matrix4(), C = new T.Color(), n = members.length;
-  const plasticM = () => new T.MeshStandardMaterial({roughness: LOOK5.plastic.roughness, metalness: 0, envMapIntensity: LOOK5.plastic.envMapIntensity});
+  const plasticM = () => new T.MeshPhysicalMaterial({roughness: LOOK5.plastic.roughness, metalness: 0, envMapIntensity: LOOK5.plastic.envMapIntensity, specularIntensity: LOOK5.plastic.specularIntensity, clearcoat: 0}), cloth = (k, rep) => fabrics ? fabricMaterial(T, k, rep) : plasticM();
   const box = s => new RoundedBoxGeometry(1, 1, 1, 2, bevel * Math.min(...s) / Math.max(...s));
   const mk = (name, geo, mat, count) => { const im = new T.InstancedMesh(geo, mat, Math.max(1, count)); im.name = 'crowd5b:' + name; im.castShadow = true; im.receiveShadow = true; im.count = 0; group.add(im); return im; };
   const add = (im, mat, col) => { im.setMatrixAt(im.count, mat); im.setColorAt(im.count, C.set(col)); im.count++; };
@@ -178,12 +187,12 @@ export async function buildCrowd5(T, members, {bevel = LOOK5.bevel, hairTier = '
   const fg = new T.CylinderGeometry(HEAD.radius + .012, HEAD.radius + .012, .78, 16, 1, true, -50 * Math.PI / 180, 100 * Math.PI / 180); fg.scale(1, 1, HEAD.depth);
   const faces = mk('faces', fg, new T.MeshStandardMaterial({map: faceTexture(T), transparent: true, roughness: .6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2}), n); faces.castShadow = false;
   const kinds = s => [...new Set(members.map(s))];
-  const torso = Object.fromEntries(kinds(m => m.shirtFab).map(k => [k, mk('torso:' + k, box(R6P.torso), fabricMaterial(T, k, 2), members.filter(m => m.shirtFab === k).length)]));
-  const sleeves = Object.fromEntries(kinds(m => m.shirtFab).map(k => [k, mk('arms:' + k, box(R6P.limb), fabricMaterial(T, k, 1.5), 2 * members.filter(m => m.shirtFab === k && m.sleeve).length)]));
-  const legs = Object.fromEntries(kinds(m => m.pantFab).map(k => [k, mk('legs:' + k, box(R6P.limb), fabricMaterial(T, k, 1.5), 2 * members.filter(m => m.pantFab === k).length)]));
+  const torso = Object.fromEntries(kinds(m => m.shirtFab).map(k => [k, mk('torso:' + k, box(R6P.torso), cloth(k, 2), members.filter(m => m.shirtFab === k).length)]));
+  const sleeves = Object.fromEntries(kinds(m => m.shirtFab).map(k => [k, mk('arms:' + k, box(R6P.limb), cloth(k, 1.5), 2 * members.filter(m => m.shirtFab === k && m.sleeve).length)]));
+  const legs = Object.fromEntries(kinds(m => m.pantFab).map(k => [k, mk('legs:' + k, box(R6P.limb), cloth(k, 1.5), 2 * members.filter(m => m.pantFab === k).length)]));
   const skinArms = mk('arms:skin', box(R6P.limb), plasticM(), 2 * members.filter(m => !m.sleeve).length);
-  const hairMat = new T.MeshStandardMaterial({vertexColors: true, roughness: .62, metalness: 0, envMapIntensity: .8}); hairMat.color.setScalar(1 / .66);
-  const hair = Object.fromEntries(kinds(m => m.hairStyle).filter(Boolean).map(k => { const g = hair4Geometry(k, '#a8a8a8', hairTier).clone(); return [k, mk('hair:' + k, g, hairMat, members.filter(m => m.hairStyle === k).length)]; }));
+  const hairMat = plasticM();   // S2b: one solid colour per head (the instance colour), no strand shading
+  const hair = Object.fromEntries(kinds(m => m.hairStyle).filter(Boolean).map(k => { const g = hair4Geometry(k, '#a8a8a8', hairTier).clone(); g.deleteAttribute('color'); return [k, mk('hair:' + k, g, hairMat, members.filter(m => m.hairStyle === k).length)]; }));
   members.forEach(m => {
     const P = memberParts({...m, hair: null}), s = m.scale;
     // head: rotation from the head box matrix, uniform member scale, centre .58 above the torso top (classic head pivot)

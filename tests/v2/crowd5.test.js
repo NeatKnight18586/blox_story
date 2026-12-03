@@ -24,10 +24,12 @@ test('rows face the Hall, ≥ 1.2 studs apart, denser at the back, ≥ 100 peopl
 test('every member assembled: joints on, no tilt (all poses)', () => {
   for (const pose of Object.keys(CROWD_POSES)) for (const m of crowd.slice(0, 40)) { const j = memberJoints({...m, pose}); assert.ok(j.gap < .01, pose + ' gap ' + j.gap); assert.ok(j.tilt < .01, pose + ' tilt ' + j.tilt); }
 });
-test('variety: ≥ 8 outfit combos, ≥ 6 hair styles, clothes saturation ≤ .45', () => {
+test('variety: ≥ 8 outfit combos, ≥ 6 hair styles, solid classic clothes (HSL sat .35–.70, S2b)', () => {
   assert.ok(OUTFITS.length >= 8 && HAIR_STYLES.length >= 6);
   const combos = new Set(crowd.map(m => m.shirtFab + '/' + m.pantFab)); assert.ok(combos.size >= 8, 'combos ' + combos.size);
   assert.ok(new Set(crowd.map(m => m.hairStyle).filter(Boolean)).size >= 6);
   assert.ok(new Set(crowd.map(m => m.shirtFab)).size === SHIRT_FABRICS.length && new Set(crowd.map(m => m.pantFab)).size === PANT_FABRICS.length);
-  for (const m of crowd) for (const c of [m.shirt, m.pants]) assert.ok(hexToHsl(c)[1] <= .4501, c);
+  for (const m of crowd) for (const c of [m.shirt, m.pants]) { const sat = hexToHsl(c)[1]; assert.ok(sat >= .349 && sat <= .701, c + ' ' + sat); }
+  const outfit = crowdRows({rect: RECT, face: FACE, seed: 5, colors: 'outfit', avoid: [{at: [0, -6], r: 8}]}); for (const m of outfit) for (const c of [m.shirt, m.pants]) assert.ok(hexToHsl(c)[1] <= .4501, c);   // the S1b muted outfits stay opt-in
+  assert.equal(outfit.length, crowd.length > 0 ? crowdRows({rect: RECT, face: FACE, seed: 5, avoid: [{at: [0, -6], r: 8}]}).length : 0);   // same layout either way
 });
