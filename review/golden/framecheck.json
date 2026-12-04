@@ -48,7 +48,7 @@
     ],
     "sky": 0.2369,
     "ok": true,
-    "actor": 0.244
+    "actor": 0.356
    },
    "occlusion": {
     "face": 0,
@@ -57,7 +57,14 @@
     "bodyN": 3,
     "by": []
    },
-   "stability": 0.009,
+   "hero": {
+    "ratio": 1,
+    "frac": 0.00722,
+    "sweater": "#8e99b3",
+    "widthPx": 36,
+    "deltaE": 3.02
+   },
+   "stability": 0.01,
    "lowWide": [
     "distance 32.0 studs (5–8)",
     "lens 24 mm (28–35 mm at an arrival)",
@@ -113,7 +120,7 @@
     ],
     "sky": 0.1762,
     "ok": true,
-    "actor": 0.554
+    "actor": 0.582
    },
    "occlusion": {
     "face": 0,
@@ -122,7 +129,14 @@
     "bodyN": 3,
     "by": []
    },
-   "stability": 0.021,
+   "hero": {
+    "ratio": 1,
+    "frac": 0.53408,
+    "sweater": "#8c94af",
+    "widthPx": 545,
+    "deltaE": 2.6
+   },
+   "stability": 0.02,
    "lowWide": [
     "lens 50 mm (28–35 mm at an arrival)",
     "subject height 167 % (45 %–65 %)",
@@ -177,7 +191,7 @@
     ],
     "sky": 0,
     "ok": true,
-    "actor": 0.425
+    "actor": 0.597
    },
    "occlusion": {
     "face": 0,
@@ -186,7 +200,13 @@
     "bodyN": 3,
     "by": []
    },
-   "stability": 0.007,
+   "hero": {
+    "ratio": 1,
+    "frac": 0.01049,
+    "sweater": "#c3a1a4",
+    "widthPx": 56
+   },
+   "stability": 0.006,
    "lowWide": [
     "distance 28.3 studs (5–8)",
     "pitch -62.0° (-10 … 10)",
@@ -8467,12 +8487,12 @@
    {
     "n": 179,
     "seg": "volzeCU",
-    "pct": 0.026
+    "pct": 0.024
    },
    {
     "n": 323,
     "seg": "highDrone",
-    "pct": 0.003
+    "pct": 0.004
    }
   ],
   "palette": {
@@ -8490,7 +8510,177 @@
    "min": 0.0236,
    "at": 2.0667,
    "ok": true
-  }
+  },
+  "heroVis": [
+   {
+    "n": 0,
+    "seg": "superWide",
+    "ratio": 1,
+    "frac": 0.00718,
+    "ok": true
+   },
+   {
+    "n": 12,
+    "seg": "superWide",
+    "ratio": 1,
+    "frac": 0.0072,
+    "ok": true
+   },
+   {
+    "n": 24,
+    "seg": "superWide",
+    "ratio": 1,
+    "frac": 0.00718,
+    "ok": true
+   },
+   {
+    "n": 36,
+    "seg": "superWide",
+    "ratio": 1,
+    "frac": 0.00721,
+    "ok": true
+   },
+   {
+    "n": 48,
+    "seg": "superWide",
+    "ratio": 1,
+    "frac": 0.00728,
+    "ok": true
+   },
+   {
+    "n": 60,
+    "seg": "superWide",
+    "ratio": 1,
+    "frac": 0.00721,
+    "ok": true
+   },
+   {
+    "n": 72,
+    "seg": "superWide",
+    "ratio": 1,
+    "frac": 0.00731,
+    "ok": true
+   },
+   {
+    "n": 84,
+    "seg": "superWide",
+    "ratio": 1,
+    "frac": 0.00725,
+    "ok": true
+   },
+   {
+    "n": 96,
+    "seg": "superWide",
+    "ratio": 1,
+    "frac": 0.00729,
+    "ok": true
+   },
+   {
+    "n": 132,
+    "seg": "volzeCU",
+    "ratio": 1,
+    "frac": 0.53397,
+    "ok": true
+   },
+   {
+    "n": 144,
+    "seg": "volzeCU",
+    "ratio": 1,
+    "frac": 0.53383,
+    "ok": true
+   },
+   {
+    "n": 156,
+    "seg": "volzeCU",
+    "ratio": 1,
+    "frac": 0.53368,
+    "ok": true
+   },
+   {
+    "n": 168,
+    "seg": "volzeCU",
+    "ratio": 1,
+    "frac": 0.53349,
+    "ok": true
+   },
+   {
+    "n": 180,
+    "seg": "volzeCU",
+    "ratio": 1,
+    "frac": 0.53333,
+    "ok": true
+   },
+   {
+    "n": 192,
+    "seg": "volzeCU",
+    "ratio": 1,
+    "frac": 0.53318,
+    "ok": true
+   },
+   {
+    "n": 204,
+    "seg": "volzeCU",
+    "ratio": 1,
+    "frac": 0.53312,
+    "ok": true
+   },
+   {
+    "n": 216,
+    "seg": "volzeCU",
+    "ratio": 1,
+    "frac": 0.53297,
+    "ok": true
+   },
+   {
+    "n": 228,
+    "seg": "volzeCU",
+    "ratio": 1,
+    "frac": 0.53283,
+    "ok": true
+   },
+   {
+    "n": 288,
+    "seg": "highDrone",
+    "ratio": 1,
+    "frac": 0.01011,
+    "ok": true
+   },
+   {
+    "n": 300,
+    "seg": "highDrone",
+    "ratio": 1,
+    "frac": 0.01023,
+    "ok": true
+   },
+   {
+    "n": 312,
+    "seg": "highDrone",
+    "ratio": 1,
+    "frac": 0.01032,
+    "ok": true
+   },
+   {
+    "n": 324,
+    "seg": "highDrone",
+    "ratio": 1,
+    "frac": 0.0105,
+    "ok": true
+   },
+   {
+    "n": 336,
+    "seg": "highDrone",
+    "ratio": 1,
+    "frac": 0.0107,
+    "ok": true
+   },
+   {
+    "n": 348,
+    "seg": "highDrone",
+    "ratio": 1,
+    "frac": 0.01099,
+    "ok": true
+   }
+  ]
  },
  "warn": [
   "G1_superwide: 5 retired lowWide targets",

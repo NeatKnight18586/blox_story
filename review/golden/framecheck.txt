@@ -1,15 +1,16 @@
 PASS character surface: 49 actor materials on 50 meshes, 0 off-spec (solid colour, roughness .55–.60, metalness 0, specular ≤ .3, no clearcoat, no map other than the face decal)
-PASS still G1_superwide superWide: {"face":0.0155,"eyeY":0.7318,"faceX":0.5,"turn":36.7,"layers":2,"pitch":-24.81,"sky":0.24,"anchorY":0.3172,"crowdInFrame":365,"body":{"x0":0.4578,"x1":0.5446,"y0":0.7057,"y1":0.8088}} blob 0.7 % stability 0.009 %
+PASS still G1_superwide superWide: {"face":0.0155,"eyeY":0.7318,"faceX":0.5,"turn":36.7,"layers":2,"pitch":-24.81,"sky":0.24,"anchorY":0.3172,"crowdInFrame":365,"body":{"x0":0.4578,"x1":0.5446,"y0":0.7057,"y1":0.8088}} blob 0.7 % stability 0.01 %
      WARN (retired lowWide) distance 32.0 studs (5–8); lens 24 mm (28–35 mm at an arrival); pitch -24.8° (-10 … 10); subject height 10 % (45 %–65 %); face at 73 % from the top (upper third ≤ 33 %)
-PASS still G2_volzeCU volzeCU: {"face":0.2536,"eyeY":0.5841,"faceX":0.5077,"turn":35,"layers":3,"pitch":8.1,"sky":0.6668,"crowdInFrame":135,"body":{"x0":-0.2609,"x1":1.2811,"y0":0.3922,"y1":2.0666}} blob 7.7 % stability 0.021 %
+PASS still G2_volzeCU volzeCU: {"face":0.2536,"eyeY":0.5841,"faceX":0.5077,"turn":35,"layers":3,"pitch":8.1,"sky":0.6668,"crowdInFrame":135,"body":{"x0":-0.2609,"x1":1.2811,"y0":0.3922,"y1":2.0666}} blob 7.7 % stability 0.02 %
      WARN (retired lowWide) lens 50 mm (28–35 mm at an arrival); subject height 167 % (45 %–65 %); face at 58 % from the top (upper third ≤ 33 %)
-PASS still G3_highDrone highDrone: {"face":0.0061,"eyeY":0.7736,"faceX":0.5,"turn":38.8,"layers":1,"pitch":-62,"sky":0,"anchorY":0.2,"crowdInFrame":144,"body":{"x0":0.4274,"x1":0.5757,"y0":0.7282,"y1":0.8325}} blob 2.7 % stability 0.007 %
+PASS still G3_highDrone highDrone: {"face":0.0061,"eyeY":0.7736,"faceX":0.5,"turn":38.8,"layers":1,"pitch":-62,"sky":0,"anchorY":0.2,"crowdInFrame":144,"body":{"x0":0.4274,"x1":0.5757,"y0":0.7282,"y1":0.8325}} blob 2.7 % stability 0.006 %
      WARN (retired lowWide) distance 28.3 studs (5–8); pitch -62.0° (-10 … 10); subject height 10 % (45 %–65 %); face at 77 % from the top (upper third ≤ 33 %)
 PASS flight palette: 289/289 dwell frames inside their bands
 PASS flight faceCut: 0 frames with the face cut by an edge (71 transition frames exempt)
 PASS flight hold: least travel in any 0.5 s 2.4 % of the distance at 2.0667 s (≥ 2 %)
 PASS flight blob: worst 10.8 % over 48 frames (≤ 15 %)
 PASS flight occlusion: 0/72 frames with the face hidden or > 1 torso point hidden
-PASS flight stability: superWide 0.011 %, volzeCU 0.026 %, highDrone 0.003 % (≤ 0.3 %)
+PASS flight heroVisible: 24/24 dwell frames with ≥ 85 % of the hero visible (least 100 %)
+PASS flight stability: superWide 0.011 %, volzeCU 0.024 %, highDrone 0.004 % (≤ 0.3 %)
 PASS joints: R6 gate gap 0 pen 0.0799; PASS crowd 392 members gap 0.0012 tilt 0°
 {"stills":3,"flightFrames":360,"fail":0,"warn":3,"result":"PASS"}
