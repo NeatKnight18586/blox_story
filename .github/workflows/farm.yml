@@ -138,7 +138,7 @@ jobs:
       - name: Stage the move results (artifact root = the repo root; the gate files are the gates job's)
         if: always()
         run: |
-          mkdir -p out && cp --parents review/move/move* review/move/look.* review/move/walk-side.png renders/move-keep/*.png out/ 2>/dev/null || true
+          mkdir -p out && cp --parents review/move/move.json review/move/move.txt review/move/move-* review/move/look.* review/move/walk-side.png renders/move-keep/*.png out/ 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: move-out, path: out, retention-days: 3}
