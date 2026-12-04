@@ -215,10 +215,14 @@ function strideTravel(reg, name, L, N = 600, K = null, amp = 1) {
 // plays on top; where the stance foot's backward speed in the root frame is not constant, the clip's TIME is warped inside the cycle (never its pose), by w ∈ [0, 1]:
 // the time spent per unit of phase ∝ (1 − w) + w · v(phase) / mean, so w = 1 makes the stance foot's speed exactly constant (slide 0, apart from the swing floor).
 // The smallest w whose planted-foot slide stays ≤ 90 % of SLIDE_MAX_CM_R2C (3 cm / frame) wins; the cycle's mean rate is untouched (the gait scales it with the speed).
+// circular Gaussian blur (sigma in samples): the stance / swing edges of the foot speed would kink the time warp (a joint-acceleration pop)
+const CONST_BLUR = .03;
+function blurCirc(a, sg) { if (sg < 1) return a; const n = a.length, W = sg * 3, g = Array.from({length: 2 * W + 1}, (_, k) => Math.exp(-((k - W) ** 2) / (2 * sg * sg))), gs = g.reduce((x, y) => x + y, 0);
+  return a.map((_, i) => g.reduce((acc, w, k) => acc + w * a[((i + k - W) % n + n) % n], 0) / gs); }
 function strideConstant(reg, name, L, N = 600) {
   const z = [], dt = L / N; for (let i = 0; i <= N; i++) { const s = sampleClips([[0, name]], i * dt, {seed: 3, clips: reg, variant: 0, phase: 0}).sample, k = r6Fk(s); z.push({L: k.leftFoot.p, R: k.rightFoot.p}); }
   const v = []; for (let i = 0; i < N; i++) { const a = z[i], b = z[i + 1], lo = Math.min(a.L[1], a.R[1]); v.push(Math.max(0, ...['L', 'R'].filter(k => a[k][1] - lo <= SHARE && b[k][1] - Math.min(b.L[1], b.R[1]) <= SHARE).map(k => -(b[k][2] - a[k][2]) / dt))); }
-  const mean0 = v.reduce((x, y) => x + y, 0) / N, vf = v.map(x => Math.max(x, TRAVEL_FLOOR * mean0)), mean = vf.reduce((x, y) => x + y, 0) / N, G = mean * L, base = reg[name].fn;
+  const mean0 = v.reduce((x, y) => x + y, 0) / N, vf = blurCirc(v.map(x => Math.max(x, TRAVEL_FLOOR * mean0)), Math.round(N * CONST_BLUR)), mean = vf.reduce((x, y) => x + y, 0) / N, G = mean * L, base = reg[name].fn;
   if (!(mean > 1e-6)) return strideTravel(reg, name, L);   // a clip with no stance travel (not a walk)
   const warp = w => { const d = vf.map(x => 1 - w + w * x / mean), S = d.reduce((x, y) => x + y, 0), ta = [0]; d.forEach(x => ta.push(ta[ta.length - 1] + x / S));
     return u => { u -= Math.floor(u); let lo = 0, hi = N; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ta[m] <= u) lo = m; else hi = m; } return (lo + (u - ta[lo]) / (ta[lo + 1] - ta[lo])) / N; }; };

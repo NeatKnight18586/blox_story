@@ -62,8 +62,8 @@ const measure = (s, build) => { gates.frames++; gates.gap = Math.max(gates.gap, 
 if (MODE === 'sheet') {
   scene.background = new T.Color('#b9c6d3'); scene.environment = new T.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .5;
   renderer.toneMapping = T.AgXToneMapping; renderer.toneMappingExposure = 1.15;
-  scene.add(new T.HemisphereLight('#e4f0ff', '#c4b2a3', 1.2));
-  const sun = new T.DirectionalLight('#fff3e2', 2.4); sun.position.set(-4, 9, 8); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, {left: -6, right: 6, top: 8, bottom: -2, near: .5, far: 40}); scene.add(sun, sun.target);
+  scene.add(new T.HemisphereLight('#e4f0ff', '#c4b2a3', 1.55));
+  const sun = new T.DirectionalLight('#fff3e2', 2.7); sun.position.set(-4, 9, 8); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, {left: -6, right: 6, top: 8, bottom: -2, near: .5, far: 40}); scene.add(sun, sun.target);
   const floor = new T.Mesh(new T.PlaneGeometry(60, 60), new T.MeshStandardMaterial({color: '#a7a297', roughness: .9})); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
   const kid = await crowdActor(1, {dark: true}); scene.add(kid.root);   // the sheet crowd actor in a mid / dark outfit (reads against the backdrop)
   hero.root.traverse(o => { if (o.isMesh) o.castShadow = true; }); kid.root.traverse(o => { if (o.isMesh) o.castShadow = true; });
