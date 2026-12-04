@@ -1,8 +1,8 @@
-S1_duskXW       FAIL blob 23.6 % blob 23.6 % horizon 1.89 ΔE
-S2_nightXW      PASS blob 2.8 % horizon 1.35 ΔE
-S3_morningCU    FAIL blob 18.0 % blob 18.0 % 
-S4_underXW      FAIL blob 41.7 % blob 41.7 % 
-S5_transition   PASS blob 14.1 % 
-S6_turnTop      PASS blob 6.3 % 
-dive 360 frames: luma continuity FAIL {"worst":1.223,"at":281,"fails":2} blob max 0.814
-OCEAN GATE FAIL: S1_duskXW: blob 23.6 % · S3_morningCU: blob 18.0 % · S4_underXW: blob 41.7 % · dive F0: blob 20.7 % · dive F12: blob 24.1 % · dive F18: blob 26.1 % · dive F24: blob 23.2 % · dive F30: blob 23.9 % · dive F42: blob 18.4 % · dive F48: blob 19.0 % · dive F54: blob 21.7 % · dive F60: blob 15.3 % · dive F66: blob 26.2 % · dive F72: blob 16.4 % · dive F78: blob 26.6 % · dive F84: blob 19.6 % · dive F90: blob 20.3 % · dive F96: blob 24.4 % · dive F102: blob 25.4 % · dive F192: blob 81.2 % · dive F198: blob 81.4 % · dive F204: blob 79.4 % · dive F210: blob 77.6 % · dive F216: blob 66.7 % · dive F222: blob 69.8 % · dive F228: blob 36.9 % · dive F234: blob 35.5 % · dive F240: blob 33.4 % · dive F246: blob 30.5 % · dive F252: blob 28.6 % · dive F258: blob 28.1 % · dive F264: blob 34.5 % · dive F270: blob 18.2 % · dive F276: blob 45.5 % · dive F282: blob 20.4 % · dive F288: blob 19.1 % · dive F294: blob 27.8 % · dive F300: blob 66.8 % · dive F306: blob 24.3 % · dive F312: blob 23.7 % · dive F318: blob 22.6 % · dive F324: blob 21.7 % · dive F330: blob 24.7 % · dive F336: blob 19.7 % · dive F342: blob 20.3 % · dive F348: blob 23.1 % · dive F354: blob 22.2 % · dive luma jump 1.223x at frame 281
+S1_duskXW       FAIL blob 24.1 % blob 24.1 % horizon 1.89 ΔE
+S2_nightXW      PASS blob 2.8 % horizon 1.84 ΔE
+S3_morningCU    FAIL blob 23.0 % blob 23.0 % 
+S4_underXW      FAIL blob 34.5 % blob 34.5 % 
+S5_transition   PASS blob 12.1 % 
+S6_turnTop      PASS blob 5.0 % 
+dive 360 frames: luma continuity FAIL {"worst":1.592,"at":292,"fails":2} blob max 0.812
+OCEAN GATE FAIL: S1_duskXW: blob 24.1 % · S3_morningCU: blob 23.0 % · S4_underXW: blob 34.5 % · dive F0: blob 20.2 % · dive F12: blob 24.3 % · dive F18: blob 26.2 % · dive F24: blob 24.1 % · dive F30: blob 21.4 % · dive F36: blob 20.5 % · dive F48: blob 17.9 % · dive F54: blob 16.5 % · dive F60: blob 15.2 % · dive F72: blob 15.9 % · dive F84: blob 17.4 % · dive F90: blob 18.7 % · dive F96: blob 18.8 % · dive F102: blob 38.6 % · dive F108: blob 39.4 % · dive F192: blob 81.0 % · dive F198: blob 81.2 % · dive F204: blob 79.0 % · dive F210: blob 77.8 % · dive F216: blob 66.3 % · dive F222: blob 66.5 % · dive F228: blob 37.0 % · dive F234: blob 35.4 % · dive F240: blob 33.3 % · dive F246: blob 31.1 % · dive F252: blob 35.4 % · dive F258: blob 61.6 % · dive F264: blob 68.0 % · dive F270: blob 45.1 % · dive F276: blob 37.6 % · dive F282: blob 23.8 % · dive F288: blob 27.9 % · dive F294: blob 26.6 % · dive F300: blob 15.4 % · dive F306: blob 15.8 % · dive F318: blob 20.8 % · dive F324: blob 18.7 % · dive F330: blob 25.0 % · dive F336: blob 16.4 % · dive F348: blob 28.5 % · dive F354: blob 16.4 % · dive luma jump 1.592x at frame 292

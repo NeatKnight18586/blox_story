@@ -1,5 +1,5 @@
 {
- "loadSeconds": 0.218,
+ "loadSeconds": 0.665,
  "stats": {
   "triangles": 122880,
   "ships": 23,
@@ -10,7 +10,7 @@
    "id": "S1_duskXW",
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 1.187,
+   "sPerFrame": 3.352,
    "cam": {
     "p": [
      58,
@@ -35,7 +35,7 @@
    "id": "S2_nightXW",
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 0.893,
+   "sPerFrame": 2.851,
    "cam": {
     "p": [
      -38,
@@ -60,7 +60,7 @@
    "id": "S3_morningCU",
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 1.129,
+   "sPerFrame": 5.32,
    "cam": {
     "p": [
      -34.64467095049915,
@@ -85,7 +85,7 @@
    "id": "S4_underXW",
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 0.985,
+   "sPerFrame": 3.284,
    "cam": {
     "p": [
      -6,
@@ -110,7 +110,7 @@
    "id": "S5_transition",
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 0.83,
+   "sPerFrame": 4.638,
    "cam": {
     "p": [
      95,
@@ -135,7 +135,7 @@
    "id": "S6_turnTop",
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 1.779,
+   "sPerFrame": 4.108,
    "cam": {
     "p": [
      0,
@@ -8446,7 +8446,7 @@
     "mode": 1
    }
   },
-  "seconds": 602.358
+  "seconds": 1681.217
  },
  "errors": [
   "Failed to load resource: the server responded with a status of 404 (Not Found)"
