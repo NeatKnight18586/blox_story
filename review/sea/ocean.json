@@ -1,5 +1,5 @@
 {
- "loadSeconds": 0.874,
+ "loadSeconds": 0.914,
  "stats": {
   "triangles": 122880,
   "ships": 47,
@@ -17,7 +17,7 @@
    "id": "T1_duskHigh",
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 4.747,
+   "sPerFrame": 4.717,
    "cam": {
     "p": [
      0,
@@ -42,7 +42,7 @@
    "id": "T2_duskMid",
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 6.404,
+   "sPerFrame": 6.324,
    "cam": {
     "p": [
      -38,
@@ -67,7 +67,7 @@
    "id": "T3_duskNear",
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 5.827,
+   "sPerFrame": 5.766,
    "cam": {
     "p": [
      7.403734589322775,
@@ -92,7 +92,7 @@
    "id": "T4_nightHigh",
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 5.107,
+   "sPerFrame": 5.093,
    "cam": {
     "p": [
      0,
@@ -117,7 +117,7 @@
    "id": "T5_nightMid",
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 6.673,
+   "sPerFrame": 6.714,
    "cam": {
     "p": [
      -38,
@@ -142,7 +142,7 @@
    "id": "T6_nightNear",
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 6.396,
+   "sPerFrame": 6.451,
    "cam": {
     "p": [
      20.78986370468079,
@@ -167,7 +167,7 @@
    "id": "T7_nightDrop",
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 4.814,
+   "sPerFrame": 4.859,
    "cam": {
     "p": [
      -16,
@@ -192,7 +192,7 @@
    "id": "T8_duskTentacle",
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 4.026,
+   "sPerFrame": 4.051,
    "cam": {
     "p": [
      -4,
@@ -217,7 +217,7 @@
    "id": "T9_duskWide",
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 4.124,
+   "sPerFrame": 4.178,
    "cam": {
     "p": [
      58,
@@ -12668,7 +12668,7 @@
     "mode": 1
    }
   },
-  "seconds": 4246.162
+  "seconds": 4199.522
  },
  "errors": [
   "Failed to load resource: the server responded with a status of 404 (Not Found)"
