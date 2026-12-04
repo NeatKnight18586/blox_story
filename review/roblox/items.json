@@ -119,6 +119,46 @@
    "tris": 1048,
    "tone": "#c3a143",
    "tile": "renders/roblox/hair/14.png"
+  },
+  {
+   "id": 1103003368,
+   "name": "RedBeanieWithHair",
+   "attachment": "HatAttachment",
+   "tris": 2117,
+   "tone": "#3d1e11",
+   "tile": "renders/roblox/hair/15.png"
+  },
+  {
+   "id": 62724852,
+   "name": "Kate Hair",
+   "attachment": "HairAttachment",
+   "tris": 1026,
+   "tone": "#8d1f0a",
+   "tile": "renders/roblox/hair/16.png"
+  },
+  {
+   "id": 2956239660,
+   "name": "LongRedHair",
+   "attachment": "HairAttachment",
+   "tris": 1330,
+   "tone": "#6f1b02",
+   "tile": "renders/roblox/hair/17.png"
+  },
+  {
+   "id": 451220849,
+   "name": "LavanderHair",
+   "attachment": "HairAttachment",
+   "tris": 1026,
+   "tone": "#e691e0",
+   "tile": "renders/roblox/hair/18.png"
+  },
+  {
+   "id": 451221329,
+   "name": "CoolBoyHair",
+   "attachment": "HairAttachment",
+   "tris": 694,
+   "tone": "#192565",
+   "tile": "renders/roblox/hair/19.png"
   }
  ],
  "props": [
@@ -1030,7 +1070,7 @@
   }
  ],
  "surface": {
-  "materials": 90,
+  "materials": 120,
   "bad": []
  },
  "errors": [
