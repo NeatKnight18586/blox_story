@@ -1,100 +1,68 @@
-# PICTURE_LOCK — sea-rope "The Sea Takes One Rope" (owner-approved script 2026-12-04, 391 words, ~1:59)
+# PICTURE_LOCK v2 — sea-rope "The Sea Takes One Rope" (script owner-approved 2026-12-04, 391 words, ~1:59)
 
-Read docs/STORY_CRAFT.md first. One row per sentence. MUST SEE = what the viewer must see; SYNC = the word the action lands on.
-Camera = engine/camtpl.js palette (superWide, highDrone, topDown, dronePass, throughObject, volzeCU, ecu, whip) or AUTH
-(authored, picked from rendered candidates). Sizes: XW super-wide, W wide, M medium, CU close-up, ECU extreme close-up.
-Voice: calm, natural, steady narration. NO whispers, NO exaggerated emotion tags (owner rule); stress = slight emphasis only.
+Read docs/STORY_CRAFT.md and docs/STUDY_VOLZE.md §C + V4/V5 first. v1 (72 separate shots, mediums, a cut every ~1.6 s) was
+REJECTED by the owner as not Volze. This version follows the Volze camera rules:
 
-Locations: SPIRAL (the roped fleet from above), DECK (hero's ship deck + neighbours), SIDE (hull, rope, waterline),
-UNDER (below the surface), WHIRL (the whirlpool centre), FOG (the horizon fog + lanterns).
-Status: OK = exists in docs/LIBRARY.md; BUILD = on the build list below.
+- **FLIGHTS, not shots.** 16 continuous camera flights. Hard cuts ONLY on a time or place change (~12); whips connect
+  places (~10). Average ~5 s between cuts (Volze: 1–9 cuts per 13–23 s). Within a flight the camera passes the subjects
+  in narration order; each sentence = the moment the camera REACHES its MUST SEE on the SYNC word.
+- **BIMODAL SIZES.** ECU/CU or XW (super-wide). No mediums except one comedy two-shot (row 66–68).
+- **FULL FRAMES.** XW: the fleet fills the frame edge to edge (crewed decks, washing lines, lanterns, flags, sails), open
+  sea ≤ 30 % of the frame, ropes or lines crossing the foreground for depth. ECU/CU: one subject fills the frame (knot, eye,
+  rope, face). Something new enters the frame at least every 1.5 s. Never an empty deck, never three kids in a row.
+- **LITERAL.** Every sentence is shown as it is said.
+- Voice: calm, natural, steady narration. NO whispers, NO exaggerated emotion (owner rule).
 
-| # | VO | MUST SEE | SYNC | Camera | Size | Loc | Status |
-|---|---|---|---|---|---|---|---|
-| 1 | Every night, the sea takes one rope. | FRAME 0: dusk, the whole spiral fleet, the kraken's tentacle rising in the middle lifting one taut rope off the water, whirlpool faint below; hero on his deck in frame | rope | topDown→highDrone | XW | SPIRAL | BUILD |
-| 2 | Whoever's on the other end is gone. | the rope goes slack, a small ship drifts out of the spiral into fog | gone | dronePass | W | SPIRAL | BUILD |
-| 3 | Tonight, it's my little sister's rope. | hero (red bear beanie) at the rail, follows the rope to the next ship: little sister on her deck | rope | volzeCU | CU | DECK | BUILD |
-| 4 | Our whole town is ships, roped together in a spiral. | flight over the fleet: 3–4 ropes per ship, gangplanks, washing lines, varied ships | spiral | dronePass | XW | SPIRAL | BUILD |
-| 5 | Babies sleep in nets. | a baby in a rope net hammock swaying | nets | volzeCU | M | DECK | BUILD (net prop) |
-| 6 | Their first word is "tight." | a toddler tugs a rope, proud | tight | ecu | CU | DECK | OK |
-| 7 | A wedding is two families tying their ships together. | two ships pulled side by side, families cheer, a rope tied between them | together | highDrone | W | SPIRAL | BUILD |
-| 8 | Dinner comes ship to ship on the washing line. | a soup pot slides along a washing line between two ships | line | throughObject | M | DECK | BUILD (line rig) |
-| 9 | School is knot class. | kids in a row on a deck, each with a rope | class | volzeCU | M | DECK | OK |
-| 10 | Every kid ties perfect knots blindfolded. | blindfolded kids, perfect knots | blindfolded | ecu | CU | DECK | BUILD (knot prop) |
-| 11 | I tie the worst knot on the whole sea. | hero's knot: a messy lump | worst | ecu | ECU | DECK | BUILD (knot prop) |
-| 12 | Mine always slips. | it falls apart in his hands | slips | ecu | ECU | DECK | BUILD |
-| 13 | My little sister ties the best one. | sister ties a perfect knot in one move, grins | best | volzeCU | CU | DECK | BUILD |
-| 14 | We call her Minnow. | sister waves from her ship's rail | Minnow | volzeCU | CU | DECK | OK |
-| 15 | Every night, she tugs our rope twice. | night, the rope between their ships twitches twice | twice | ecu | ECU | SIDE | BUILD |
-| 16 | "Still here?" | sister at her rail, lantern light | here | volzeCU | CU | DECK | OK |
-| 17 | I tug back twice. | hero's hands tug twice | twice | ecu | ECU | SIDE | BUILD |
-| 18 | "Still tied." | hero smiles in his hammock | tied | volzeCU | CU | DECK | OK |
-| 19 | Minnow has one wish. | sister on her bow looking out | wish | AUTH | M | DECK | OK |
-| 20 | To see what's past the fog. | over her shoulder: the fog wall on the horizon | fog | superWide | XW | FOG | BUILD |
-| 21 | Every dusk, the Knotmaster checks every knot. | a stern old sailor walks the gangplanks, yanking ropes | knot | dronePass | W | SPIRAL | BUILD |
-| 22 | "Tight knots, safe ships," he says. | the Knotmaster to camera, hard face | safe | volzeCU | CU | DECK | OK |
-| 23 | Nobody looks over the side at night. | night, everyone turns away from the rails, lanterns | side | highDrone | W | SPIRAL | BUILD |
-| 24 | Some mornings, one rope hangs loose. | a rope dangling into the water, morning | loose | throughObject | M | SIDE | BUILD |
-| 25 | A ship is gone. | an empty gap in the spiral | gone | topDown | W | SPIRAL | BUILD |
-| 26 | We say it sailed on. | families wave at the empty gap | sailed | volzeCU | M | DECK | OK |
-| 27 | On clear nights, a new star blinks on the horizon. | night sky, one low light blinks on at the horizon | blinks | superWide | XW | FOG | BUILD |
-| 28 | Nobody counts them. | crowd asleep in hammocks | counts | highDrone | W | DECK | OK |
-| 29 | I do. | hero awake, counting on his fingers | do | ecu | CU | DECK | OK |
-| 30 | One star for every ship. | the horizon lights (CLUE #1), a few visible | ship | superWide | XW | FOG | BUILD |
-| 31 | This morning, Minnow's knot was picked half open. | her knot half undone, wet suction marks on the rope | open | ecu | ECU | SIDE | BUILD |
-| 32 | The Knotmaster tied it tighter. | the Knotmaster yanks it tight | tighter | volzeCU | M | DECK | OK |
-| 33 | So tonight, I do the one thing nobody does. | night, hero creeps to the rail | nobody | AUTH | M | DECK | OK |
-| 34 | I look over the side. | hero leans over (TABOO, 51 %) | side | throughObject | CU | SIDE | BUILD |
-| 35 | An eye looks back. | a huge kraken eye opens under the water | eye | ecu | ECU | UNDER | BUILD (kraken) |
-| 36 | It's bigger than our whole town. | pull out underwater: the kraken under the whole fleet | town | superWide | XW | UNDER | BUILD |
-| 37 | A tentacle curls around Minnow's rope. | tentacle rises, wraps her rope gently | rope | volzeCU | M | SIDE | BUILD |
-| 38 | It isn't pulling. | the rope stays slack | pulling | ecu | CU | SIDE | BUILD |
-| 39 | It's untying. | the tentacle tip picks at the knot (CLUE #2) | untying | ecu | ECU | SIDE | BUILD |
-| 40 | Under us, the water is turning. | the sea surface slowly rotating around the fleet (rumble starts) | turning | topDown | XW | SPIRAL | BUILD |
-| 41 | At midnight, the middle of our spiral starts to sink. | centre ships tilt down | sink | highDrone | W | WHIRL | BUILD |
-| 42 | A whirlpool opens under the oldest ships. | the whirlpool funnel opens, spray, lanterns swinging | opens | superWide | XW | WHIRL | BUILD (whirlpool) |
-| 43 | We circle down, rope by rope. | the spiral fleet circles inward, ropes snapping taut | rope | dronePass | XW | WHIRL | BUILD |
-| 44 | "Tighter!" the Knotmaster shouts. | the Knotmaster on a mast, yelling | Tighter | volzeCU | CU | DECK | OK |
-| 45 | The tentacle tugs at Minnow's knot. | tentacle pulls at her knot | tugs | ecu | CU | SIDE | BUILD |
-| 46 | It won't open. | the perfect knot holds | open | ecu | ECU | SIDE | BUILD |
-| 47 | She ties the best knot on the sea. | sister clinging to her rail, scared | best | volzeCU | CU | DECK | OK |
-| 48 | Her ship tips toward the middle. | her ship tilts toward the whirlpool | middle | highDrone | W | WHIRL | BUILD |
-| 49 | I count the stars one more time. | SLOW LINE, music out: hero looks up at the horizon | stars | volzeCU | CU | DECK | OK |
-| 50 | Forty-one. | the horizon full of lights | Forty-one | superWide | XW | FOG | BUILD |
-| 51 | Forty-one ships. All lit. | the lights are ship lanterns, in a calm cluster (CLUE #1 wider) | lit | whip→superWide | XW | FOG | BUILD |
-| 52 | The sea never took a ship. | the tentacle under a drifting ship, nudging it outward | ship | AUTH | W | UNDER | BUILD |
-| 53 | It only ever took the rope. | a loose rope sinking, ship safe above (TWIST) | rope | throughObject | M | UNDER | BUILD |
-| 54 | I cut Minnow's knot. | hero cuts her tight knot | cut | ecu | CU | SIDE | BUILD |
-| 55 | I tie mine instead. | hero ties his messy knot | mine | ecu | ECU | SIDE | BUILD |
-| 56 | The worst knot on the whole sea. | the lumpy knot, held up | worst | ecu | ECU | SIDE | BUILD |
-| 57 | "Pull!" | hero shouts across | Pull | volzeCU | CU | DECK | OK |
-| 58 | She pulls. | sister yanks the rope | pulls | volzeCU | M | DECK | OK |
-| 59 | It slips. | the knot falls open | slips | ecu | ECU | SIDE | BUILD |
-| 60 | Her ship spins free, past the whirlpool, into the fog. | her ship spins out of the spiral, tentacle guiding it, into fog | fog | dronePass | XW | WHIRL→FOG | BUILD |
-| 61 | Two tugs. | the slack rope in his hands twitches twice | tugs | ecu | ECU | SIDE | BUILD |
-| 62 | Then the rope goes slack. | the rope goes still | slack | ecu | CU | SIDE | BUILD |
-| 63 | I run ship to ship, tying my knot on every rope. | hero running gangplanks, tying knots | rope | dronePass | W | SPIRAL | BUILD |
-| 64 | "Pull!" | the whole fleet pulls | Pull | highDrone | W | SPIRAL | BUILD |
-| 65 | The whole town lets go. | every rope slips at once | go | topDown | XW | SPIRAL | BUILD |
-| 66 | Except the Knotmaster. | his ship still tied, sliding in | Except | volzeCU | M | DECK | OK |
-| 67 | His knot is too good. | he yanks, nothing (LAUGH) | good | ecu | CU | DECK | BUILD |
-| 68 | I tie him a bad one. | hero ties it, it slips, he drifts free | bad | volzeCU | M | DECK | OK |
-| 69 | Our spiral opens like a flower. | PAYOFF: top-down, the lantern spiral blooms outward (mirrors frame 0) | flower | topDown | XW | SPIRAL | BUILD |
-| 70 | The whirlpool closes behind us. | the funnel closes, the kraken sinks home | closes | superWide | XW | WHIRL | BUILD |
-| 71 | Every night, the sea took one rope. | hero on his deck holding the empty rope | rope | volzeCU | CU | DECK | OK |
-| 72 | Tonight, we gave it all of them. | FINAL: hero's face lit, a lantern blinks twice in the fog behind him | them | volzeCU | CU | DECK/FOG | BUILD |
+Locations: SPIRAL (fleet from above), DECK, SIDE (hull/rope/waterline), UNDER, WHIRL, FOG. Status: OK = in docs/LIBRARY.md,
+BUILD = build list below. Camera names = engine/camtpl.js palette; a flight chains them as one continuous path.
+
+| Flight | Rows | In | Path (one continuous move) | Sizes | Status |
+|---|---|---|---|---|---|
+| F1 HOOK | 1–4 | open | FRAME 0 top-down XW at dusk: the whole spiral fleet, a tentacle rising in the centre lifting one taut rope, faint turning water, the hero tiny on his deck → dive down along the rope as it goes slack (2: a small ship drifts out into fog) → land CU on the hero at his rail, the rope in his hand runs to his sister's ship (3) → rise off him into a low pass over the fleet: 3–4 ropes per ship, gangplanks, washing lines (4) | XW→CU→XW | BUILD |
+| F2 LIFE | 5–10 | continuous | low dolly threading ship to ship along a washing line: a baby asleep in a rope net passes close (5) → a toddler tugs a rope (6) → two ships pull together, families cheering, rope tied (7) → a soup pot slides along the line ahead of the lens and we follow it (8) → it arrives over knot class (9) → blindfolded kids, perfect knots, hands fill the frame (10) | CU/XW passes | BUILD |
+| F3 KNOTS | 11–14 | whip | ECU the hero's lumpy knot fills the frame (11), it falls apart (12) → whip across the gap to the sister's hands: one perfect knot (13) → pull back to her grinning CU at her rail, hero's shoulder in the foreground (14) | ECU→CU | BUILD |
+| F4 RITUAL | 15–18 | CUT (night) | ECU the rope between the ships twitches twice → the lens travels along the rope from her lantern-lit face (16 "Still here?") to his hands tugging twice (17) to his smile in his hammock (18) | ECU→CU→ECU→CU | BUILD |
+| F5 WISH | 19–20 | continuous | from her CU at the bow, rise over her shoulder and fly out over the sea to the fog wall on the horizon | CU→XW | BUILD |
+| F6 KNOTMASTER | 21–23 | CUT (dusk) | top-down XW: one stern figure walking the gangplanks, yanking ropes (21) → dive to his CU (22 "safe ships") → rise: every family turns away from the rails, lanterns on (23) | XW→CU→XW | BUILD |
+| F7 MORNING | 24–26 | CUT (morning) | through-object at the waterline: a rope dangles into the water (24) → rise up it to top-down XW: an empty gap in the spiral (25) → families at the gap's edge waving (26) | CU→XW | BUILD |
+| F8 STARS | 27–30 | CUT (night) | XW horizon, one low light blinks on (27) → track back across a fleet of sleeping hammocks (28) → land CU on the hero awake, counting on his fingers (29) → whip back to the horizon: a few lights (30, CLUE #1) | XW→CU→XW | BUILD |
+| F9 TABOO | 31–34 | CUT (morning→night) | ECU her knot half undone, wet suction marks (31) → the Knotmaster's hands yank it tight (32) → CUT night: over the hero's shoulder as he creeps to the rail (33) → the lens tips over the side with him (34, 51 %) | ECU→CU | BUILD |
+| F10 UNDER (showpiece) | 35–39 | continuous, no cut | keep going over the side and under the surface: ECU a huge eye opens (35) → pull back underwater: the kraken under every hull of the fleet (36, XW) → rise up a tentacle to Minnow's rope (37) → the rope stays slack (38) → ECU the tentacle tip picking at the knot (39, CLUE #2) | ECU→XW→ECU | BUILD |
+| F11 WHIRLPOOL | 40–43 | continuous | out of the water to top-down XW: the sea turning around the fleet, rumble (40) → centre ships tilt (41) → the funnel opens, spray, lanterns swinging (42) → drone pass as the spiral circles inward, ropes snapping taut (43) | XW | BUILD |
+| F12 CRISIS | 44–48 | whips | whip: the Knotmaster CU on a mast, "Tighter!" (44) → whip: ECU tentacle tugging her knot (45), it holds (46) → whip: the sister CU clinging to her rail (47) → pull up XW: her ship tips toward the funnel (48) | CU/ECU→XW | BUILD |
+| F13 TWIST | 49–53 | continuous | HELD CU of the hero looking up, music out (49) → slow push past his head to the horizon XW: forty-one lights (50) → they resolve into ship lanterns, a calm cluster (51, CLUE #1 wider) → dive under the far ships: a tentacle nudging a drifting ship outward (52) → a loose rope sinking, the ship safe above (53, TWIST) | CU→XW→XW | BUILD |
+| F14 RESCUE | 54–62 | whip | ECU hands cut her knot (54) → tie his lumpy one (55) → hold it up (56) → whip CU hero "Pull!" (57) → whip CU sister pulls (58) → ECU it slips (59) → rise XW: her ship spins out past the whirlpool into the fog, a tentacle guiding it (60) → drop to ECU the slack rope in his hands: two tugs (61), then still (62) | ECU→CU→XW→ECU | BUILD |
+| F15 LET GO | 63–68 | continuous | drone follow: the hero running gangplanks tying knots (63) → rise top-down XW: the whole fleet pulls (64), every rope slips at once (65) → drop to a two-shot M: the Knotmaster's ship still tied (66), he yanks, nothing (67, LAUGH), the hero ties him a bad one, he drifts free (68) | XW→M | BUILD |
+| F16 PAYOFF | 69–72 | CUT | top-down XW mirroring frame 0: the lantern spiral blooms outward like a flower (69, brightest frame) → the funnel closes, the kraken sinks home (70) → dive to the hero CU holding the empty rope (71) → FINAL CU: his face lit, a lantern blinks twice in the fog behind him (72) | XW→CU | BUILD |
+
+## Row → MUST SEE index (SYNC word in caps)
+1 tentacle lifts one taut ROPE · 2 slack rope, ship drifts, GONE · 3 hero, rope to sister's ship, ROPE · 4 the SPIRAL fleet ·
+5 baby in a NETS hammock · 6 toddler tugs, TIGHT · 7 ships tied TOGETHER · 8 soup pot on the LINE · 9 knot CLASS ·
+10 BLINDFOLDED kids · 11 lumpy knot, WORST · 12 it SLIPS · 13 perfect knot, BEST · 14 sister grins, MINNOW · 15 two twitches,
+TWICE · 16 her face, HERE · 17 his tug, TWICE · 18 his smile, TIED · 19 her at the bow, WISH · 20 the FOG wall ·
+21 Knotmaster yanks a KNOT · 22 his face, SAFE · 23 backs to the rails, SIDE · 24 rope hangs LOOSE · 25 the gap, GONE ·
+26 waving, SAILED · 27 a light BLINKS · 28 sleeping fleet, COUNTS · 29 hero counting, DO · 30 the lights, SHIP ·
+31 picked knot, OPEN · 32 yanked TIGHTER · 33 creeping, NOBODY · 34 over the SIDE · 35 the EYE · 36 kraken under the TOWN ·
+37 tentacle on her ROPE · 38 slack, PULLING · 39 picking the knot, UNTYING · 40 water TURNING · 41 centre SINK ·
+42 funnel OPENS · 43 circling, ROPE · 44 TIGHTER · 45 TUGS · 46 holds, OPEN · 47 sister clinging, BEST · 48 tips, MIDDLE ·
+49 hero looks up, STARS · 50 FORTY-ONE lights · 51 lanterns, LIT · 52 nudged SHIP · 53 sinking ROPE · 54 CUT · 55 MINE ·
+56 WORST knot held up · 57 PULL · 58 PULLS · 59 SLIPS · 60 ship into the FOG · 61 TUGS · 62 SLACK · 63 tying every ROPE ·
+64 PULL · 65 GO · 66 EXCEPT · 67 yank, GOOD · 68 BAD knot, free · 69 FLOWER · 70 CLOSES · 71 empty ROPE ·
+72 lantern blinks twice, THEM.
 
 ## Build list (priced; everything else reuses the locked library)
-1. OCEAN kit: moving waves, foam, spray, wakes, fog horizon, night + dusk light (Opus once; reusable).
+1. OCEAN kit: moving waves, foam, spray, wakes, fog horizon, dusk/night/morning light, an underwater view (Opus once).
 2. SHIP kit (Blender on the farm): one hull family with swappable bow/figurehead, stern, 1–3 masts, sail cuts, deck themes
-   (bakery, school, chickens, garden, nets), wear; seeded fleet layout = spiral, 3–4 ropes per ship, gangplanks, washing
-   lines (Opus once; reusable).
-3. KRAKEN + WHIRLPOOL: eye, tentacle rig (curl, wrap, pick a knot), body silhouette under water, the whirlpool funnel that
-   opens/closes and pulls ships in (Opus once; reusable).
-4. Props: rope (taut/slack, sag), two knot states (perfect, lumpy) + slip animation, rope net hammock, lanterns, soup pot
-   on a line, blindfolds (Sonnet).
+   (bakery, school, chickens, garden, nets), wear; seeded spiral fleet, 3–4 ropes per ship, gangplanks, washing lines;
+   no two neighbours share bow + masts + sails (Opus once).
+3. KRAKEN + WHIRLPOOL: eye, tentacle rig (curl, wrap, pick a knot, nudge a hull), body under the fleet, the funnel that
+   opens/closes and pulls ships (Opus once).
+4. Props: rope (taut/slack/sag/twitch), perfect + lumpy knot + slip, net hammocks, lanterns, soup pot on a line,
+   blindfolds (Sonnet).
 5. Cast: hero (red bear beanie, deckhand outfit), sister, the Knotmaster, crew in Roblox outfits (D17) (Sonnet).
+6. Camera: flights as chained camtpl moves with an underwater pass (F10) — a new opt-in camera option, owner-approved.
 
-## FORMAT checks
-Hero by 0:05 (row 1 + 3) PASS · final shot CU PASS · rule-setting before the hero ≤ 2 lines PASS · last line echoes and
-inverts line 1 PASS · loop: row 72 lantern + row 1 tentacle rope (dusk → night → dusk) · video ends 0.85 s after "them".
+## Checks
+Hero by 0:05 (F1) · final shot CU · ≤ 2 rule lines before the hero · last line echoes + inverts line 1 · loop: F16 top-down
+spiral mirrors F1 frame 0 · hard cuts ≈ 12 (time changes only) + whips ≈ 10 · mediums: 1 (comedy) · video ends 0.85 s
+after "them".
