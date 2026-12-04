@@ -1,8 +1,14 @@
-S1_duskXW s/frame 3.352 {"y":62,"h":-1.0070448520205826,"d":63.007044852020584,"mode":0}
-S2_nightXW s/frame 2.851 {"y":11,"h":0.5926375881366813,"d":10.40736241186332,"mode":0}
-S3_morningCU s/frame 5.320 {"y":1.0743044040901266,"h":-0.004983072825476845,"d":1.0792874769156036,"mode":-1}
-S4_underXW s/frame 3.284 {"y":-15,"h":-0.6886055780968826,"d":-14.311394421903117,"mode":1}
-S5_transition s/frame 4.638 {"y":-0.668702066029028,"h":-0.668702066029028,"d":0,"mode":-1}
-S6_turnTop s/frame 4.108 {"y":330,"h":-0.3626409622990199,"d":330.362640962299,"mode":0}
-flight frames 0-1000000 1681.217 s
-{"stats":{"triangles":122880,"ships":23,"skyFallback":null},"errors":["Failed to load resource: the server responded with a status of 404 (Not Found)"]}
+T1_duskHigh s/frame 10.620 {"y":235,"h":0.3916701038594689,"d":234.60832989614053,"mode":0}
+T2_duskMid s/frame 10.527 {"y":78,"h":-0.26989863384706014,"d":78.26989863384706,"mode":0}
+T3_duskNear s/frame 10.376 {"y":46.91474144177901,"h":-1.4628345868564026,"d":48.37757602863541,"mode":0}
+T4_nightHigh s/frame 11.778 {"y":235,"h":1.0304130938341898,"d":233.9695869061658,"mode":0}
+T5_nightMid s/frame 11.697 {"y":78,"h":0.003151992831853117,"d":77.99684800716814,"mode":0}
+T6_nightNear s/frame 11.517 {"y":47.0953677193806,"h":-0.8900185778784148,"d":47.98538629725901,"mode":0}
+T7_nightDrop s/frame 8.649 {"y":6.5,"h":1.2340958264368802,"d":5.26590417356312,"mode":0}
+T8_duskTentacle s/frame 7.093 {"y":7,"h":0.2057526566306563,"d":6.794247343369344,"mode":0}
+T9_duskWide s/frame 7.598 {"y":40,"h":-1.4755345323673106,"d":41.47553453236731,"mode":0}
+flight frames 0-1000000 1950.165 s
+water-only stills 9
+stateless frame 150 IDENTICAL
+stateless frame 420 IDENTICAL
+{"stats":{"triangles":122880,"ships":24,"skyFallback":null},"errors":["Failed to load resource: the server responded with a status of 404 (Not Found)"]}
