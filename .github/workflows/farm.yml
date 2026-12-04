@@ -167,8 +167,10 @@ jobs:
         if: always()
         with: {name: lock-out, path: out, retention-days: 3}
 
-  # SEA-1 OCEAN KIT (keyword `ocean`): 9 stills 1080x1920 (+ open-water copies at phone size, the stateless render test) + the 9 s 60 fps dive at 540x960
-  # (3 s top-down hold + the dive; the mp4 is 540x960) (engine/fixtures/ocean), sheet + mp4, lookmetrics on the 3x3 grid, frame gates.
+  # SEA-1 OCEAN KIT (keyword `ocean`). SEA-1d: the Tessendorf FFT shading bake comes first in every ocean job (scripts/v2/ocean-bake.py, seed 7, ~1 s,
+  # cache never committed); 9 stills 1080x1920 (+ open-water copies at phone size, F1 open water full size, the stateless render test) in `ocean`;
+  # the 9 s 60 fps dive (3 s hold on the F1 framing + the dive) at 1080x1920 in 4 shards (`ocean-flight`); `ocean-gate` joins the frames: the
+  # mp4 at 1080x1920, the F1 sheet, lookmetrics (D-OCEAN-NIGHT), oceangate --frames, oceanspec (motion spectrum + shimmer on open water, tile repeat).
   ocean:
     needs: [plan, gates]
     if: needs.plan.outputs.run_ocean == 'true'
@@ -178,24 +180,74 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/farm-setup
         with: {roblox: 'false'}
-      - name: Ocean stills + dive + sheet + mp4 + lookmetrics + frame gates
+      - name: Ocean bake + stills + open water + stateless
         run: |
           mkdir -p review/sea; rc=0
-          [ -f review/sea/oceangate.json ] || node scripts/v2/oceangate.js --maths --out review/sea/oceangate.json || rc=1
-          node scripts/v2/ocean.js --stills renders/ocean --w 1080 --h 1920 --water renders/ocean-water --stateless 150,420 --flight renders/ocean-flight --fw 540 --fh 960 --json review/sea/ocean.json | tee review/sea/ocean.txt
-          python3 scripts/v2/ocean-sheet.py --stills renders/ocean --out review/sea/ocean-sheet.png --grid renders/ocean-grid.png --flight renders/ocean-flight --mp4 review/sea/ocean-flight.mp4
-          python3 scripts/v2/lookmetrics.py renders/ocean-grid.png --tiles 3x3 --json review/sea/look.json | tee review/sea/look.txt || rc=1
+          python3 scripts/v2/ocean-bake.py
+          node scripts/v2/oceangate.js --maths --out review/sea/oceangate.json | tee review/sea/oceangate-maths.txt || rc=1
+          node scripts/v2/ocean.js --stills renders/ocean --w 1080 --h 1920 --water renders/ocean-water --waterbig renders/ocean-waterbig --stateless 150,420 --json review/sea/ocean.json | tee review/sea/ocean.txt
+          exit $rc
+      - name: Stage the ocean stills (artifact root = the repo root)
+        if: always()
+        run: mkdir -p out && cp --parents -r review/sea renders/ocean renders/ocean-water renders/ocean-waterbig out/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: ocean-stills, path: out, retention-days: 3}
+
+  ocean-flight:
+    needs: [plan, gates]
+    if: needs.plan.outputs.run_ocean == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      matrix: {shard: [0, 1, 2, 3]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - name: Ocean dive shard (135 of 540 frames, 1080x1920)
+        run: |
+          python3 scripts/v2/ocean-bake.py
+          A=$(( ${{ matrix.shard }} * 135 )); B=$(( A + 135 ))
+          node scripts/v2/ocean.js --flight renders/ocean-flight --fw 1080 --fh 1920 --range $A-$B --json renders/ocean-flight-meta-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with: {name: 'oceanframes-${{ matrix.shard }}', path: 'renders/ocean-flight*', retention-days: 2}
+
+  ocean-gate:
+    needs: [plan, ocean, ocean-flight]
+    if: always() && !cancelled() && needs.plan.outputs.run_ocean == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - uses: actions/download-artifact@v4
+        with: {path: art}
+      - name: Join the shards; mp4 1080x1920; sheet; lookmetrics; frame gates; spectrum gates
+        run: |
+          rc=0; sha256sum review/sea/ocean-flight.mp4 | tee review/sea/ocean-flight.old.sha256 || true
+          [ -d art/ocean-stills ] && cp -a art/ocean-stills/. ./ || rc=1
+          mkdir -p renders/ocean-flight; for d in art/oceanframes-*/; do cp -a "$d." renders/; done
+          ls renders/ocean-flight | wc -l
+          node -e "const fs=require('fs'),J='review/sea/ocean.json',R=JSON.parse(fs.readFileSync(J,'utf8'));let F=null;for(let k=0;k<4;k++){const p='renders/ocean-flight-meta-'+k+'.json';if(!fs.existsSync(p))continue;const m=JSON.parse(fs.readFileSync(p,'utf8')).flight;if(!F)F={...m,state:{},seconds:0};Object.assign(F.state,m.state);F.seconds+=m.seconds;}if(F){R.flight=F;fs.writeFileSync(J,JSON.stringify(R,null,1));}"
+          python3 scripts/v2/ocean-sheet.py --stills renders/ocean --f1 --waterbig renders/ocean-waterbig --out review/sea/ocean-sheet.png --grid renders/ocean-grid.png --flight renders/ocean-flight --mp4 review/sea/ocean-flight.mp4 --size 1080x1920
+          sha256sum review/sea/ocean-flight.mp4 | tee review/sea/ocean-flight.sha256
+          python3 scripts/v2/lookmetrics.py renders/ocean-grid.png --tiles 3x3 --night --json review/sea/look.json | tee review/sea/look.txt || rc=1
           node scripts/v2/oceangate.js --frames --stills renders/ocean --water renders/ocean-water --flight renders/ocean-flight --json review/sea/ocean.json --out review/sea/oceangate.json | tee review/sea/oceangate.txt || rc=1
+          python3 scripts/v2/oceanspec.py --frames renders/ocean-flight --label below --region 0,.74,1,1 --json review/sea/oceanspec-below.json | tee review/sea/oceanspec.txt || rc=1
+          python3 scripts/v2/oceanspec.py --frames renders/ocean-flight --label above --region 0,.12,1,.24 --json review/sea/oceanspec-above.json | tee -a review/sea/oceanspec.txt || rc=1
+          python3 scripts/v2/oceanspec.py --tile renders/ocean-waterbig/T1_duskHigh.png --json review/sea/oceanspec-tile.json | tee -a review/sea/oceanspec.txt || rc=1
           exit $rc
       - name: Stage the ocean results (artifact root = the repo root)
         if: always()
-        run: mkdir -p out && cp --parents review/sea/*.json review/sea/*.txt review/sea/*.png review/sea/*.mp4 out/ 2>/dev/null || true
+        run: mkdir -p out && cp --parents review/sea/*.json review/sea/*.txt review/sea/*.png review/sea/*.mp4 review/sea/*.sha256 out/ 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: ocean-out, path: out, retention-days: 3}
 
   collect:
-    needs: [plan, gates, golden, flight, move, lock, ocean]
+    needs: [plan, gates, golden, flight, move, lock, ocean, ocean-flight, ocean-gate]
     if: always() && !cancelled() && needs.plan.outputs.collect == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -210,7 +262,7 @@ jobs:
       - name: Put the artifacts back in the tree; encode the flight
         run: |
           ls art 2>/dev/null || true
-          for d in art/*/; do case "$d" in art/flight-*) ;; *) cp -a "$d." ./ ;; esac; done
+          for d in art/*/; do case "$d" in art/flight-*|art/oceanframes-*|art/ocean-stills/) ;; *) cp -a "$d." ./ ;; esac; done
           if ls art/flight-*/ >/dev/null 2>&1; then mkdir -p renders/golden-flight; for d in art/flight-*/; do cp -a "$d." renders/golden-flight/; done
             ls renders/golden-flight | wc -l
             ffmpeg -y -loglevel error -framerate 60 -i renders/golden-flight/F%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart review/golden/S2-flight.mp4; fi
@@ -227,7 +279,7 @@ jobs:
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           git add review/golden review/move; [ -d review/sea ] && git add review/sea
-          [ "${{ needs.ocean.result }}" = success ] && node scripts/v2/farminputs.js stamp ocean
+          [ "${{ needs.ocean.result }}" = success ] && [ "${{ needs.ocean-gate.result }}" = success ] && node scripts/v2/farminputs.js stamp ocean
           [ "${{ needs.golden.result }}" = success ] && [ "${{ needs.flight.result }}" = success ] && node scripts/v2/farminputs.js stamp golden
           [ "${{ needs.move.result }}" = success ] && node scripts/v2/farminputs.js stamp move
           [ "${{ needs.lock.result }}" = success ] && node scripts/v2/farminputs.js stamp lock
@@ -240,5 +292,5 @@ jobs:
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
           git diff --cached --quiet || { git commit -m "R2c farm: golden + move + style lock results (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: Red when any job failed
-        if: needs.gates.result == 'failure' || needs.golden.result == 'failure' || needs.flight.result == 'failure' || needs.move.result == 'failure' || needs.lock.result == 'failure' || needs.ocean.result == 'failure'
+        if: needs.gates.result == 'failure' || needs.golden.result == 'failure' || needs.flight.result == 'failure' || needs.move.result == 'failure' || needs.lock.result == 'failure' || needs.ocean.result == 'failure' || needs.ocean-flight.result == 'failure' || needs.ocean-gate.result == 'failure'
         run: echo "a farm job failed - see its log and the committed review files" && exit 1

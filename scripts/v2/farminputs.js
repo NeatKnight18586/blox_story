@@ -18,7 +18,7 @@ export const JOBS = {
   lock: {stamp: 'review/golden/.inputs-lock', files: [...CORE, 'scripts/v2/golden.js', 'scripts/v2/golden-sheet.py', 'scripts/v2/framecheck.js', 'scripts/v2/framecheck5.js', 'scripts/v2/lookmetrics.py', 'scripts/v2/goldencheck.js', 'scripts/v2/goldendiff.py', 'scripts/v2/camgate.js', 'review/golden/baseline/']},
 };
 // SEA-1 (opt-in, outside plan() so the R2c plan stays as it is): the ocean kit review job, keyword `ocean`; no Roblox cache needed
-export const JOBS_OPT = {ocean: {stamp: 'review/sea/.inputs-ocean', files: [...CORE, 'scripts/v2/ocean.js', 'scripts/v2/oceangate.js', 'scripts/v2/ocean-sheet.py', 'scripts/v2/lookmetrics.py', 'scripts/v2/blob5.js', 'scripts/v2/camgate.js', 'scripts/v2/smoothgate.js', 'assets/hdri/']}};
+export const JOBS_OPT = {ocean: {stamp: 'review/sea/.inputs-ocean', files: [...CORE, 'scripts/v2/ocean.js', 'scripts/v2/oceangate.js', 'scripts/v2/ocean-sheet.py', 'scripts/v2/ocean-bake.py', 'scripts/v2/oceanspec.py', 'scripts/v2/lookmetrics.py', 'scripts/v2/blob5.js', 'scripts/v2/camgate.js', 'scripts/v2/smoothgate.js', 'assets/hdri/']}};
 export function planOpt(line, now, stamped) { const force = /\bforce\b/.test(line), want = /\bocean\b/.test(line), run = want && (force || !stamped.ocean || stamped.ocean !== now.ocean);
   return {want, run, why: !want ? 'not requested' : run ? (force ? 'force' : !stamped.ocean ? 'no earlier result' : 'inputs changed') : 'inputs unchanged: the committed result stands'}; }
 const WANT = {golden: /^(?!.*\bherobody\b).*\bgolden\b/, move: /\bmovesheet\b/, lock: /\b(lock|r2c|goldencheck)\b/};

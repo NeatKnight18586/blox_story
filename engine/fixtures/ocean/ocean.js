@@ -2,7 +2,8 @@
 // shots, a box hull dropping into the calm zone, a tentacle stand-in with drip rings, a splash during the dive's top-down hold; every frame stateless.
 // window.__ocean = {shots, stats, render(i, w, h) → ms, png(i, w, h), cam(i), flight: {fps, frames, cam(n), png(n, w, h), state(n)}, ships(t)}
 import * as T from 'three';
-import {createOcean, floatPose, hullPoint} from '../../../parts/ocean.js';
+import {createOcean, floatPose, hullPoint, OCEAN} from '../../../parts/ocean.js';
+import {spiralLayout} from '../../../parts/fleet.js';
 import {halo} from '../../look4.js';
 import {std} from '../../../parts/materials.js';
 import {createPost} from '../../lookv3.js';
@@ -37,11 +38,23 @@ function makeShip(at, yaw, speed = 0, L = null) {
   const top = new T.Vector3(0, sh.free + mastH - .4, sh.L * .08), rope = mat('#2b2420');
   for (const end of [[sh.B / 2, sh.free, sh.L * .08 + 2], [-sh.B / 2, sh.free, sh.L * .08 + 2], [sh.B / 2, sh.free, sh.L * .08 - 3], [-sh.B / 2, sh.free, sh.L * .08 - 3], [0, sh.free + .6, sh.L / 2 + sh.B * .8], [0, sh.free + 1, -sh.L / 2 + .3]]) {
     const e = new T.Vector3(...end), d = e.clone().sub(top), m = new T.Mesh(new T.BoxGeometry(.09, .09, d.length()), rope); m.position.copy(top).addScaledVector(d, .5); m.lookAt(e.clone().add(g.position)); g.add(m); m.lookAt(e); }
-  sh.lanterns = [[0, sh.free + 2.8, -sh.L / 2 + .6], [sh.B / 2 - .3, sh.free + 1, sh.L * .3]].map(p => { const box = new T.Mesh(new T.BoxGeometry(.45, .6, .45), new T.MeshBasicMaterial({color: '#ffd08a'})); OC.patch(box.material); box.position.set(...p); g.add(box);
+  sh.lanterns = (F.layout ? [[lanAt[1], lanAt[2], lanAt[0]]] : [[0, sh.free + 2.8, -sh.L / 2 + .6], [sh.B / 2 - .3, sh.free + 1, sh.L * .3]]).map(p => { const box = new T.Mesh(new T.BoxGeometry(.45, .6, .45), new T.MeshBasicMaterial({color: '#ffd08a'})); OC.patch(box.material); box.position.set(...p); g.add(box);
     const h = halo([0, 0, 0], '#ffb35c', 3.2, .7); h.position.set(...p); g.add(h); return {p, box, h}; });
   sh.group = g; scene.add(g); ships.push(sh); return sh;
 }
-for (let i = 0; i < F.n; i++) { const a = i * F.da, r = F.r0 + i * F.dr; makeShip([Math.cos(a) * r, Math.sin(a) * r], (-a * 180 / Math.PI) + (rnd() - .5) * 20); }
+// SEA-1d: `fleet.layout` = a parts/fleet.js preset (the F1 spiral: even gaps, bows along the spiral, rope lines, one lantern per ship); else the SEA-1 spiral
+const LAY = F.layout ? spiralLayout(F.layout) : null, lanAt = LAY ? LAY.params.lantern : null;
+if (LAY) { Object.assign(F, {L: LAY.params.L, B: LAY.params.B, draft: LAY.params.draft, freeboard: LAY.params.freeboard}); for (const s of LAY.ships) makeShip(s.at, s.yaw, 0, LAY.params.L); }
+else for (let i = 0; i < F.n; i++) { const a = i * F.da, r = F.r0 + i * F.dr; makeShip([Math.cos(a) * r, Math.sin(a) * r], (-a * 180 / Math.PI) + (rnd() - .5) * 20); }
+// rope lines between neighbours: each rope = 2 thin dark boxes sagging to a midpoint, re-posed every frame from the two floating hulls (stateless)
+const RP = LAY?.params.ropes, ropeMesh = LAY ? new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), mat(RP.color), LAY.ropes.length * 2) : null;
+if (ropeMesh) { ropeMesh.frustumCulled = false; scene.add(ropeMesh); }
+const _m = new T.Matrix4(), _q = new T.Quaternion(), _z = new T.Vector3(0, 0, 1);
+function placeRopes() { if (!ropeMesh) return; let k = 0;
+  for (const r of LAY.ropes) { const A = ships[r.a], B = ships[r.b], pa = new T.Vector3(...hullPoint({...A, yaw: A.yawNow ?? A.yaw}, A.pose, ...r.from)), pb = new T.Vector3(...hullPoint({...B, yaw: B.yawNow ?? B.yaw}, B.pose, ...r.to));
+    const mid = pa.clone().add(pb).multiplyScalar(.5); mid.y -= RP.sag;
+    for (const [p, q] of [[pa, mid], [mid, pb]]) { const d = q.clone().sub(p), l = d.length(); _q.setFromUnitVectors(_z, d.normalize()); _m.compose(p.clone().add(q).multiplyScalar(.5), _q, new T.Vector3(RP.thick, RP.thick, l)); ropeMesh.setMatrixAt(k++, _m); } }
+  ropeMesh.instanceMatrix.needsUpdate = true; }
 const drifter = F.drifter ? makeShip(F.drifter.at, F.drifter.yaw, F.drifter.speed) : null;
 // SEA-1b: a box hull that drops into the calm water (`drop` shots) and a tentacle stand-in (a cylinder lifting out, `tentacle` shots); both hidden otherwise
 const dropper = F.dropper ? makeShip(F.dropper.at, F.dropper.yaw, 0, F.dropper.L) : null; if (dropper) { dropper.bob = false; dropper.group.visible = false; }
@@ -67,7 +80,7 @@ function setDrama(s, t) { drop = s?.drop ?? null; tentacle = s?.tentacle ?? null
 OC.setShips(ships);
 const E = new T.Euler(0, 0, 0, 'YXZ');
 function placeShips(t) {
-  const lan = [];
+  const lan = [], cp0 = camera.position; st.centre = [Math.round(cp0.x / 2) * 2, Math.round(cp0.z / 2) * 2];   // SEA-1d stateless: the poses read heightAt with THIS frame's centre (OC.update's snap)
   for (const sh of ships) {
     if (sh.speed) { const y = sh.yaw * Math.PI / 180; sh.at = [sh.at0[0] + Math.sin(y) * sh.speed * t, sh.at0[1] + Math.cos(y) * sh.speed * t]; }
     if (st.swirl?.strength > 0) { const [vx, vz] = st.swirlAt(sh.at0[0], sh.at0[1]), r = Math.hypot(sh.at0[0] - st.swirl.at[0], sh.at0[1] - st.swirl.at[1]), w = Math.hypot(vx, vz) / Math.max(r, 1), a0 = Math.atan2(sh.at0[1] - st.swirl.at[1], sh.at0[0] - st.swirl.at[0]), a = a0 + w * (t - (st.swirl.t0 ?? 0));
@@ -81,19 +94,20 @@ function placeShips(t) {
     sh.group.rotation.copy(E);
     for (const l of sh.lanterns) { const w = l.box.getWorldPosition(new T.Vector3()); lan.push({p: w.toArray(), color: '#ffb766', I: 1}); }
   }
+  placeRopes();
   OC.setShips(ships.filter(s => s !== dropper || (drop && t >= drop.tI)));
   if (drop && dropper && t >= drop.tI) dropSplashes(dropper).forEach(e => OC.splash(e.x, e.z, e.strength, e.t0));
   const cp = camera.position; lan.sort((a, b) => Math.hypot(a.p[0] - cp.x, a.p[2] - cp.z) - Math.hypot(b.p[0] - cp.x, b.p[2] - cp.z)); OC.setLanterns(lan);
   scene.updateMatrixWorld(true);
 }
 const lightNow = {name: null};
-async function useLight(name) { if (lightNow.name !== name) { await OC.setLight(name); lightNow.name = name; }
+async function useLight(name, fog = null) { const key = name + JSON.stringify(fog); if (lightNow.name !== key) { await OC.setLight(fog ? {...OCEAN.lights[name], base: name, fog: {...OCEAN.lights[name].fog, ...fog}} : name); lightNow.name = key; }
   const night = name === 'night'; for (const sh of ships) for (const l of sh.lanterns) { l.h.material.opacity = night ? .95 : name === 'dusk' ? .6 : .25; l.box.material.color.set(night ? '#ffe0a8' : '#e8c48a'); } }
 function aimCam(pos, target, fov, up = null) { camera.position.set(...pos); camera.fov = fov; if (up) camera.up.set(...up); else camera.up.set(0, 1, 0); camera.lookAt(...target); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); }
 function setPitchYaw(pos, pitch, yaw, fov) { camera.position.set(...pos); camera.fov = fov; camera.rotation.set(pitch * Math.PI / 180, yaw * Math.PI / 180, 0, 'YXZ'); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); }
 // a still: light, swirl, time, camera
 async function stage(i) {
-  const s = S.shots[i]; await useLight(s.light); OC.setSwirl(s.swirl ? {at: [0, 0], radius: 90, t0: 0, ...s.swirl} : null); const t = s.t; OC.state.t = t;
+  const s = S.shots[i]; await useLight(s.light, s.fog); OC.setSwirl(s.swirl ? {at: [0, 0], radius: 90, t0: 0, ...s.swirl} : null); const t = s.t; OC.state.t = t;
   setDrama(s, t); placeShips(t);
   if (s.ship != null) { const sh = ships[s.ship], s2 = {...sh, yaw: sh.yawNow ?? sh.yaw}, c = hullPoint(s2, sh.pose, ...s.camLocal), a = hullPoint(s2, sh.pose, ...s.aimLocal);
     c[1] = Math.max(c[1], st.heightAt(c[0], c[2], t) + .45); aimCam(c, a, s.fov); }
@@ -104,15 +118,15 @@ async function stage(i) {
 }
 const size = (w, h) => { renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
 const FL = S.flight, FLO = (await import('../../../parts/ocean.js')).oceanState({...S.ocean, swirl: {at: [0, 0], radius: 90, t0: 0, ...FL.swirl}}), flightCam = flightPath(FL, FLO);   // the dive rides the same sea
-async function stageFlight(n) { await useLight(FL.light); OC.setSwirl({at: [0, 0], radius: 90, t0: 0, ...FL.swirl}); const t = FL.t0 + n / FL.fps, c = flightCam(n); OC.state.t = t;
+async function stageFlight(n) { await useLight(FL.light, FL.fog); OC.setSwirl({at: [0, 0], radius: 90, t0: 0, ...FL.swirl}); const t = FL.t0 + n / FL.fps, c = flightCam(n); OC.state.t = t;
   setPitchYaw(c.p, c.pitch, FL.yaw, 60); setDrama({splashes: FL.splashes}, t); placeShips(t); const cs = OC.update(t, camera); return {t, cam: c, ...cs}; }
 const shot = () => renderer.domElement.toDataURL('image/png');
 // open water only (the flat-area rule's water-detail check): the same shot with every hull, lantern, prop and their water marks removed
-function waterOnly() { for (const sh of ships) sh.group.visible = false; tent.visible = false; OC.setShips([]); OC.setLanterns([]); OC.clearSplashes(); OC.spray.visible = false; OC.update(OC.state.t, camera); }
-function restoreShips() { for (const sh of ships) sh.group.visible = sh !== dropper; OC.spray.visible = true; }
+function waterOnly() { for (const sh of ships) sh.group.visible = false; if (ropeMesh) ropeMesh.visible = false; tent.visible = false; OC.setShips([]); OC.setLanterns([]); OC.clearSplashes(); OC.spray.visible = false; OC.update(OC.state.t, camera); }
+function restoreShips() { for (const sh of ships) sh.group.visible = sh !== dropper; if (ropeMesh) ropeMesh.visible = true; OC.spray.visible = true; }
 window.__ocean = {
   shots: S.shots, flight: {fps: FL.fps, frames: Math.round(FL.seconds * FL.fps), cam: n => flightCam(n), async png(n, w, h) { size(w, h); const s = await stageFlight(n); draw(w, h); return {png: shot(), ...s}; }},
-  stats: {triangles: OC.triangles(), ships: ships.length, skyFallback: st.skyFallback},
+  stats: {triangles: OC.triangles(), ships: ships.length, ropes: LAY?.ropes.length ?? 0, skyFallback: st.skyFallback, fft: st.fft ? {n: st.fft.n, frames: st.fft.frames, seed: st.fft.seed} : null, fftFallback: st.fftFallback ?? null},
   async render(i, w, h) { size(w, h); await stage(i); const t0 = performance.now(); draw(w, h, S.shots[i].size, S.shots[i].focus); renderer.getContext().readPixels(0, 0, 1, 1, renderer.getContext().RGBA, renderer.getContext().UNSIGNED_BYTE, new Uint8Array(4)); return performance.now() - t0; },
   async png(i, w, h, {water = false} = {}) { size(w, h); await stage(i); if (water) waterOnly(); draw(w, h, S.shots[i].size, S.shots[i].focus);
     const r = {png: shot(), cam: {p: camera.position.toArray(), fwd: camera.getWorldDirection(new T.Vector3()).toArray(), fov: camera.fov, under: OC.cam()}, fallback: st.skyFallback}; if (water) restoreShips(); return r; },

@@ -47,6 +47,14 @@ export const OCEAN = {
   // variance the footprint filters away = Toksvig), crest / trough ramp, foam from folding remembered over ~2 s, hull contact / shadow / reflection.
   detail: {n: 256, comps: 120, layers: [{tile: 27, ang: 11, steep: .11, speed: .45}, {tile: 9.5, ang: -17, steep: .085, speed: .5}, {tile: 3.3, ang: 4, steep: .06, speed: .55}]},
   look: {sat: .55, glintFoot: .35, reflMin: .17, rough: .07, lanRough: .16, crest: 1, foamMemory: [0, .5, 1.05, 1.7], foamFade: 1.15},
+  // SEA-1d CORE TRANSPLANT (opt-in spec `fft: {bake}`): shading detail = a baked Tessendorf FFT ocean (scripts/v2/ocean-bake.py, looping, tiling) sampled at
+  // two scales + rotations (anti-tiling), modulated by low-frequency world masks (slicks, gusts, windrows; studs, slow drift). Fine detail (scale B) only
+  // inside the sun / moon / lantern glint path; elsewhere `outside`. Geometry, heightAt, floating, wakes, ripples, calm zone are untouched.
+  fft: {tiles: [{size: 151, ang: 0, t: 0}, {size: 57.3, ang: 23, t: .37}], slick: 560, gust: 330, row: [1400, 90], drift: [.6, .25], outside: .3, rows: .35,
+    path: [.93, .995], lanPath: [.9, .99], cap: [.8, .97], kA: .5, kB: .35, lanReach: 45, hullReach: 18},
+  // SEA-1d muted Volze water (opt-in `look.palette`): deep navy-teal; nights dark (lanterns + moon carry the light)
+  palettes: {volze: {dusk: {deep: '#132a35', scatter: '#3d5e63', foam: '#d9dcd6'}, night: {deep: '#08131b', scatter: '#24404a', foam: '#8f9aa6', amb: .8},
+    morning: {deep: '#1a3540', scatter: '#4b6d6c', foam: '#e8e9e4'}}},
   ripple: {life: 5, speed: 2.6, speedK: .8},   // splash rings: front speed studs/s (+ speedK × strength), life s
   calm: {k: .3},                               // calm zone: wave amplitude × k inside (smooth edge from .6 radius to the radius)
 };
@@ -175,6 +183,15 @@ export function autoSplashes(ships, t, {keep = 3} = {}) {
         out.push({x: cx, z: cz, t0: t0 + (end < 0 ? P / 2 : 0), strength: (sh.bobK ?? .35) * (.75 + .5 * hash(i * 13 + k * 3 + end))}); } } });
   return out.filter(e => e.t0 <= t);
 }
+// SEA-1d (pure): order items into spatially compact groups of 8 (greedy nearest chain) → {order, groups: [[x, z, radius + reach, count]]}
+export function groups8(items, pos, reach) {
+  const left = items.map((it, k) => k), order = []; let cur = left.length ? left.shift() : -1;
+  while (cur >= 0) { order.push(cur); if (!left.length) break; const p = pos(items[cur]); let bi = 0, bd = 1e18;
+    left.forEach((k, j) => { const q = pos(items[k]), d = (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2; if (d < bd) { bd = d; bi = j; } }); cur = left.splice(bi, 1)[0]; }
+  const out = []; for (let g = 0; g < order.length; g += 8) { const m = order.slice(g, g + 8).map(k => items[k]), c = [0, 0]; m.forEach(it => { const p = pos(it); c[0] += p[0] / m.length; c[1] += p[1] / m.length; });
+    out.push([c[0], c[1], Math.max(...m.map(it => { const p = pos(it); return Math.hypot(p[0] - c[0], p[1] - c[1]) + reach(it); })), m.length]); }
+  return {order: order.map(k => items[k]), groups: out};
+}
 // the polar grid: ring radii (geometric spacing = distance LOD)
 export const polarRings = (M = OCEAN.mesh) => Array.from({length: M.rings}, (_, i) => M.a * (Math.exp(M.b * i) - 1));
 // every splash event live at t: the state's list (spec `splashes` + ocean.splash) and the hull bob of the ships (pure in t)
@@ -258,6 +275,28 @@ uniform float ocSat; uniform float ocGlintFoot; uniform sampler2D ocDetail; unif
 uniform vec4 ocSp[OC_MAXS]; uniform int ocSpN; uniform vec3 ocRip;
 varying vec3 vW; varying vec2 vP0;
 float ocD(float x) { return x * x; }
+#ifdef OC_FFT
+// SEA-1d: lanterns, hulls and splash events arrive ordered into spatially compact groups of 8 with a bounding circle (x, z, radius incl. reach, count):
+// a pixel walks only the groups it lies in (the default path keeps the plain loop)
+uniform vec4 ocLanG[OC_MAXL / 8 + 1]; uniform vec4 ocWkG[OC_MAXK / 8 + 1]; uniform vec4 ocSpG[OC_MAXS / 8 + 1];
+#define OC_FOR(N, CNT, GRP) for (int gi = 0; gi <= N / 8; gi++) { vec4 G_ = GRP[gi]; if (G_.w <= 0.) break; if (length(vW.xz - G_.xy) > G_.z) continue; for (int jj = 0; jj < 8; jj++) { int i = gi * 8 + jj; if (i >= CNT) break;
+#define OC_END } }
+#else
+#define OC_FOR(N, CNT, GRP) for (int i = 0; i < N; i++) { if (i >= CNT) break;
+#define OC_END }
+#endif
+#ifdef OC_FFT
+precision highp sampler2DArray;
+uniform float ocFLr; uniform float ocFWr;   // SEA-1d culls: lantern reach (studs), extra hull reach for still hulls (contact foam, shadow, reflection)
+uniform sampler2DArray ocFFT; uniform vec4 ocFT[2]; uniform vec4 ocFTp; uniform vec4 ocFM; uniform vec4 ocFM2; uniform vec4 ocFK; uniform vec4 ocFK2;
+// ocFT[j] = (tile studs, cos, sin, time offset) · ocFTp = (loop period s, frames, slopeK, slope variance) · ocFM = (slick, gust, row length, row width studs)
+// ocFM2 = (drift u, drift v, outside K, windrow foam) · ocFK = (path lo, hi, whitecap lo, hi) · ocFK2 = (lantern path lo, hi, gain A, gain B)
+// one scale of the baked looping FFT field in the wind frame: slopes rotated back, foam (Jacobian), height. Stateless: the layer is a pure function of t.
+vec4 ocFftS(vec2 wq, int j) { vec4 L = ocFT[j]; vec2 uv = vec2(L.y * wq.x - L.z * wq.y, L.z * wq.x + L.y * wq.y) / L.x;
+  float ph = fract(ocTime / ocFTp.x + L.w) * ocFTp.y, l0 = floor(ph), a = ph - l0, l1 = mod(l0 + 1., ocFTp.y);
+  vec4 s = mix(texture(ocFFT, vec3(uv, l0)), texture(ocFFT, vec3(uv, l1)), a); vec2 g = (s.xy * 2. - 1.) * ocFTp.z;
+  return vec4(L.y * g.x + L.z * g.y, -L.z * g.x + L.y * g.y, s.z, s.w); }
+#endif
 // folding of the swell at time tt (the Jacobian of the horizontal Gerstner displacement; chop excluded: its regular lattice is not foam) + the height there
 vec2 ocFold(float tt, float f, float ck) { float Jx = 1., Jz = 1., Jxz = 0., h = 0.;
   for (int ph = 0; ph < 2; ph++) { float wt = ocSwirl.z <= 0. ? float(1 - ph) : (ph == 0 ? ocSwirlT.z : 1. - ocSwirlT.z); if (wt <= 0.) continue; vec2 qq = ocSwirl.z <= 0. ? vP0 : ocWarpT(vP0, ph == 0 ? ocSwirlT.x : ocSwirlT.y);
@@ -276,37 +315,63 @@ float ocHullHit(vec3 o, vec3 d, int i) { vec4 w = ocWake[i], w2 = ocWake2[i]; ve
 void main() {
   vec2 q = ocWarp(vP0); float f = ocFade(vP0), ck = ocCalmK(vP0), fw = length(fwidth(vP0)); vec3 Tx = vec3(1., 0., 0.), Tz = vec3(0., 0., 1.);
   for (int ph = 0; ph < 2; ph++) { float wt = ocSwirl.z <= 0. ? float(1 - ph) : (ph == 0 ? ocSwirlT.z : 1. - ocSwirlT.z); if (wt <= 0.) continue; vec2 qq = ocSwirl.z <= 0. ? vP0 : ocWarpT(vP0, ph == 0 ? ocSwirlT.x : ocSwirlT.y);
-  for (int i = 0; i < OC_MAXW; i++) { if (i >= ocN) break; vec4 a = ocW[i], b = ocW2[i]; float k = a.z; float g = wt * ck * (b.w > .5 ? f * .3 : 1.) * (1. - smoothstep(1.2, 3.6, fw * k));   // chop normals at .3: the broadband detail layers carry that scale (no corduroy)
+  for (int i = 0; i < OC_MAXW; i++) { if (i >= ocN) break; vec4 a = ocW[i], b = ocW2[i];
+    #ifdef OC_FFT
+    if (b.w > .5) continue;   // SEA-1d: the chop's regular trains never shade (the stripe); the FFT field carries that scale
+    #endif
+    float k = a.z; float g = wt * ck * (b.w > .5 ? f * .3 : 1.) * (1. - smoothstep(1.2, 3.6, fw * k));   // chop normals at .3: the broadband detail layers carry that scale (no corduroy)
     float th = k * dot(a.xy, qq) - b.y * ocTime + b.z; float c = cos(th), s = sin(th);
     Tx += g * vec3(-b.x * a.x * a.x * k * s, a.w * k * a.x * c, -b.x * a.x * a.y * k * s); Tz += g * vec3(-b.x * a.x * a.y * k * s, a.w * k * a.y * c, -b.x * a.y * a.y * k * s); } }
   vec3 N = normalize(cross(Tz, Tx)), N0 = N;   // N0: the swell alone (diffuse bands); N: + detail + rings (reflection, glints)
   // 1. detail normals: 3 wind-aligned scrolling layers of the baked field; a layer fades out where the pixel footprint can no longer hold its waves and
   //    the slope variance it carried moves into the glint roughness (Toksvig), so glints stay stable instead of sparkling (no fireflies)
   vec2 wd = normalize(ocW[0].xy), wq = vec2(dot(q, wd), dot(q, vec2(-wd.y, wd.x))); vec2 sl = vec2(0.); float lost = 0., lace = 0.;
+  #ifdef OC_FFT
+  vec2 dr = ocFM2.xy * ocTime; vec3 V0 = normalize(cameraPosition - vW);
+  float slick = smoothstep(.56, .76, texture2D(ocRippleU, (wq + dr) / ocFM.x).z), gust = smoothstep(.5, .72, texture2D(ocRippleU, (vec2(wq.y, -wq.x) + dr * .7) / ocFM.y + .31).z) * (1. - slick);
+  float row = texture2D(ocRippleU, vec2((wq.x + dr.x * 2.) / ocFM.z, wq.y / ocFM.w) + .53).z;
+  vec4 fA = ocFftS(wq, 0), fB = ocFftS(wq, 1);
+  float kA = 1. - smoothstep(ocFT[0].x / 256. * 1.5, ocFT[0].x / 256. * 6., fw), kB = 1. - smoothstep(ocFT[1].x / 256. * 1.5, ocFT[1].x / 256. * 6., fw);
+  float path = smoothstep(ocFK.x, ocFK.y, dot(N0, normalize(ocKeyDir + V0))) * step(0., ocKeyDir.y);   // the key's glint path on the swell (a wide lobe)
+  OC_FOR(OC_MAXL, ocLanN, ocLanG) vec3 Ld = ocLan[i].xyz - vW; float dl = length(Ld); if (dl > ocFLr) continue; path = max(path, smoothstep(ocFK2.x, ocFK2.y, dot(N0, normalize(Ld / dl + V0))) / (1. + dl * dl * .0015)); OC_END
+  float amp = mix(1., .3, slick) * mix(1., 1.4, gust) * ck, fine = mix(ocFM2.z, 1., path);
+  sl = (fA.xy * kA * ocFK2.z + fB.xy * kB * fine * ocFK2.w) * amp;
+  lost = ((1. - kA * kA) * ocD(ocFK2.z) + (1. - kB * kB) * ocD(ocFK2.w * fine)) * ocFTp.w * amp * amp;
+  #else
   for (int j = 0; j < 3; j++) { vec4 L = ocDL[j], L2 = ocDL2[j]; vec2 uv = vec2(L.y * wq.x - L.z * wq.y, L.z * wq.x + L.y * wq.y) / L.x - vec2(L2.x * ocTime / L.x, 0.);
     float keep = 1. - smoothstep(L.x / 200., L.x / 64., fw); vec4 tx = texture2D(ocDetail, uv); vec2 s2 = (tx.xy * 2. - 1.) * L.w * ck;
     s2 = vec2(L.y * s2.x + L.z * s2.y, -L.z * s2.x + L.y * s2.y); sl += s2 * keep;   // SEA-1c: shortest wavelength in the bake = tile/32 → keep 1 above ~6 px, 0 below 2 px of footprint lost += (1. - keep * keep) * L.w * L.w * ck * ck * ocDVar.x;
   }
+  #endif
   lace = texture2D(ocRippleU, vec2(wq.x / 64., wq.y / 17.)).z * .65 + texture2D(ocRippleU, vec2(wq.x / 19., wq.y / 6.) + .37).z * .35;   // foam break-up: tiling isotropic noise stretched along the wind, anchored to the water (q)
   vec2 slw = sl.x * wd + sl.y * vec2(-wd.y, wd.x);
   // 6. splash rings (closed form, stateless): their slope bends the normal, so they bend the reflections and the glints
   float crown = 0.;
-  for (int i = 0; i < OC_MAXS; i++) { if (i >= ocSpN) break; vec4 e = ocSp[i]; float a = ocTime - e.z; if (a <= 0. || a > ocRip.x) continue; vec2 d = vW.xz - e.xy; float r = length(d), R = (ocRip.y + ocRip.z * e.w) * a; if (r > R + 6.) continue;
+  OC_FOR(OC_MAXS, ocSpN, ocSpG) vec4 e = ocSp[i]; float a = ocTime - e.z; if (a <= 0. || a > ocRip.x) continue; vec2 d = vW.xz - e.xy; float r = length(d), R = (ocRip.y + ocRip.z * e.w) * a; if (r > R + 6.) continue;
     float lam = .8 + .9 * e.w + .35 * a, k = 6.2831853 / lam, w = .45 + .35 * e.w + .3 * a, X = r - R, wb = X > 0. ? w : w * 2.6, env = exp(-(X * X) / (wb * wb)), denv = -2. * X / (wb * wb) * env;
     float amp = e.w * .16 * exp(-.75 * a) / (1. + .2 * r) * smoothstep(0., .5, r), dh = amp * (denv * cos(k * X) - env * k * sin(k * X));
     float rk = 1. - smoothstep(lam * .25, lam * 1.2, fw * 2.); slw += dh * d / max(r, 1e-4) * rk; lost += (1. - rk) * ocD(amp * k * env);
-    crown = max(crown, e.w * (1. - smoothstep(.15, .9, a)) * (1. - smoothstep(R * .35 + .2, R * .9 + .6, r))); }
+    crown = max(crown, e.w * (1. - smoothstep(.15, .9, a)) * (1. - smoothstep(R * .35 + .2, R * .9 + .6, r))); OC_END
   N = normalize(N - vec3(slw.x, 0., slw.y) * N.y);
   float dist = length(vW - cameraPosition), hN = clamp((ocFold(ocTime, f, ck).y) / max(ocAmpSum * ck, 1e-3) * .5 + .5, 0., 1.);
   // 4. foam from physics: swell folding (Jacobian < threshold) + crest-height whitecaps, remembered for ~2 s by re-evaluating the fold at earlier times
   //    at the SAME particle (Gerstner p0 is a Lagrangian label: old foam rides the water), fading with age; broken into wind streaks by the field's lace
   float foam = 0.;
+  #ifdef OC_FFT
+  // SEA-1d foam: sparse crisp whitecaps where the FFT field folds (its Jacobian) inside gusts; thin windrows along the wind; slicks stay clean
+  foam = smoothstep(ocFK.z, ocFK.w, fA.z) * smoothstep(.15, .6, gust) * (1. - slick);   // whitecaps: only the big scale's strongest folds, only in gusts
+  foam = max(foam, smoothstep(.78, .92, row) * smoothstep(.35, .75, fA.z) * ocFM2.w * (1. - slick));
+  #else
   for (int m = 0; m < 4; m++) { float ag = ocFoamMem[m]; vec2 fh = ocFold(ocTime - ag, f, ck); float hh = fh.y / max(ocAmpSum, 1e-3);
     float c = smoothstep(ocFoamJ.x, ocFoamJ.y, 1. - fh.x) * smoothstep(.1, .5, hh);   // breaks only where the swell folds near a crest
     foam = max(foam, c * exp(-ag / ocFoamFade) * smoothstep(.25 + .45 * ag / 1.7, .55 + .4 * ag / 1.7, lace + .3 * (1. - ag / 1.7))); }
+  #endif
   // 5. ships: contact foam ring at the waterline, Kelvin wake (arms at 19.47°: tan = .354), soft hull shadow on the water
   float shade = 1.; vec2 kd = normalize(ocKeyDir.xz + 1e-5); float kt = max(ocKeyDir.y, .08);
-  for (int i = 0; i < OC_MAXK; i++) { if (i >= ocWakeN) break; vec4 w = ocWake[i], w2 = ocWake2[i]; vec2 dd = vW.xz - w.xy; if (dot(dd, dd) > ocD(w2.y + 60. + w.w * 25.)) continue;
+  OC_FOR(OC_MAXK, ocWakeN, ocWkG) vec4 w = ocWake[i], w2 = ocWake2[i]; vec2 dd = vW.xz - w.xy; if (dot(dd, dd) > ocD(w2.y + 60. + w.w * 25.)) continue;
+    #ifdef OC_FFT
+    if (w.w <= 0. && dot(dd, dd) > ocD(w2.y * .5 + ocFWr)) continue;   // a still hull: no wake, its contact foam + shadow stay within ocFWr of the hull
+    #endif
     vec2 fwd = vec2(sin(w.z), cos(w.z)); float u = -dot(dd, fwd) - w2.y * .5, v = dot(dd, vec2(fwd.y, -fwd.x));
     float hu = abs(dot(dd, fwd)) - w2.y * .5, hv = abs(v) - w2.x * .5, hd = length(max(vec2(hu, hv), 0.)) + min(max(hu, hv), 0.);
     foam = max(foam, (1. - smoothstep(.0, .3 + .55 * lace, hd)) * step(-.05, hd) * .85);
@@ -317,7 +382,7 @@ void main() {
     float sweep = min(w2.z / kt * length(ocKeyDir.xz), 14.); float sh = 0.;
     for (int k = 0; k < 4; k++) { float tk = float(k) / 3.; vec2 p2 = dd + kd * sweep * tk; float a2 = abs(dot(p2, fwd)) - w2.y * .5, b2 = abs(dot(p2, vec2(fwd.y, -fwd.x))) - w2.x * .5;
       float sd = length(max(vec2(a2, b2), 0.)) + min(max(a2, b2), 0.); sh = max(sh, 1. - smoothstep(-.4, .6 + 1.6 * tk, sd)); }
-    shade = min(shade, 1. - .55 * sh); }
+    shade = min(shade, 1. - .55 * sh); OC_END
   if (ocSwirl.z > 0.) { vec2 d = vW.xz - ocSwirl.xy; float r = length(d); float an = atan(d.y, d.x) - ocSwirl.z * ocTime;   // the arms turn rigidly (no wind-up)
     float arms = pow(.5 + .5 * sin(5. * an + 7. * log(1. + r / 18.)), 5.) * exp(-r / (ocSwirl.w * 1.4)) * smoothstep(3., 14., r);
     foam = max(foam, arms * ocSwirlK * .6 * smoothstep(.45, .8, lace)); }
@@ -329,18 +394,33 @@ void main() {
     float NV = max(dot(N, V), 0.), F = max(.02 + .98 * pow(1. - NV, 5.), ocLook.x);
     vec3 R = reflect(-V, N); R.y = abs(R.y) + .002; R = normalize(R);
     ocSkyRefl = 1.; vec3 refl = ocSky(R) * ocReflK; ocSkyRefl = 0.;
-    for (int i = 0; i < OC_MAXK; i++) { if (i >= ocWakeN) break; float th = ocHullHit(vW, R, i); if (th >= 0.) { refl = ocHullCol * (.55 + .45 * smoothstep(0., 1.5, vW.y + R.y * th - ocWake2[i].w)); break; } }
+    for (int i = 0; i < OC_MAXK; i++) { if (i >= ocWakeN) break;
+      #ifdef OC_FFT
+      if (dot(vW.xz - ocWake[i].xy, vW.xz - ocWake[i].xy) > ocD(ocWake2[i].y * .5 + ocWake2[i].z / max(R.y, .05) + 2.)) continue;   // the reflected ray cannot reach that hull
+      #endif
+      float th = ocHullHit(vW, R, i); if (th >= 0.) { refl = ocHullCol * (.55 + .45 * smoothstep(0., 1.5, vW.y + R.y * th - ocWake2[i].w)); break; } }
     // 3. height ramp: troughs deep teal, crests lighter + greener (thin water lit through), diffuse light shades the slopes (luminance only: the hue stays)
     float nl = dot(N0, ocKeyDir), lum = dot(ocKeyCol, vec3(.2126, .7152, .0722));
     float tilt = clamp(nl - ocKeyDir.y, -.35, .35) / max(length(ocKeyDir.xz), .2);   // the swell's slope toward the key (luminance only: the hue stays teal)
     vec3 body = mix(ocDeep, ocScatter, .04 + 1.05 * pow(hN, 1.4) * ocCrest) * ocAmb * (.7 + .3 * N0.y) * (1. + 3.2 * tilt * clamp(lum, .6, 1.5));
+    #ifdef OC_FFT
+    body *= mix(1., .78, gust) * mix(1., 1.05, slick);   // gusty patches darker (rougher), slicks a touch lighter + mirror (roughness below)
+    #endif
     float back = pow(max(dot(-V.xz, kd), 0.), 3.) * hN * hN;
     body += ocScatter * ocKeyCol * (.12 * back + .05 * max(ocKeyDir.y, 0.)) * hN;
     col = mix(body * shade, refl, F); col = mix(vec3(dot(col, vec3(.2126, .7152, .0722))), col, ocSat);   // SEA-1c: muted sea (V1)
     // glints: GGX, roughness + the filtered slope variance (Toksvig); the key's glint is shadowed by the hulls; lanterns are rougher → long wavy streaks
-    lost += ocGlintFoot * fw * fw; float a2 = sqrt(ocLook.y * ocLook.y + lost); col += ocKeyCol * ocGGX(N, V, ocKeyDir, a2) * ocSpecK * step(0., ocKeyDir.y) * shade;   // SEA-1c: lost += the pixel footprint's own slope variance
-    for (int i = 0; i < OC_MAXL; i++) { if (i >= ocLanN) break; vec3 L = ocLan[i].xyz - vW; float d = length(L); L /= d;
-      col += ocLanCol[i] * ocLan[i].w * (ocGGX(N, V, L, sqrt(ocD(ocLook.z * sqrt(ck)) + lost)) * 2.2 / (1. + d * d * .004) + .03 / (1. + d * d * .05)); }
+    lost += ocGlintFoot * fw * fw; float rgh = ocLook.y;
+    #ifdef OC_FFT
+    rgh *= mix(1., .55, slick) * mix(1., 1.3, gust);
+    #endif
+    float a2 = sqrt(rgh * rgh + lost); col += ocKeyCol * ocGGX(N, V, ocKeyDir, a2) * ocSpecK * step(0., ocKeyDir.y) * shade;   // SEA-1c: lost += the pixel footprint's own slope variance
+    OC_FOR(OC_MAXL, ocLanN, ocLanG) vec3 L = ocLan[i].xyz - vW; float d = length(L);
+      #ifdef OC_FFT
+      if (d > ocFLr) continue;
+      #endif
+      L /= d;
+      col += ocLanCol[i] * ocLan[i].w * (ocGGX(N, V, L, sqrt(ocD(ocLook.z * sqrt(ck)) + lost)) * 2.2 / (1. + d * d * .004) + .03 / (1. + d * d * .05)); OC_END
     col = mix(col, ocFoamCol * (ocAmb + ocKeyCol * max(ocKeyDir.y, .05) * .5) * mix(1., shade, .6), foam * .9);
     if (ocLook.w > .5) col = ocLook.w < 1.5 ? vec3(foam) : ocLook.w < 2.5 ? refl * F : ocLook.w < 3.5 ? body * shade * (1. - F) : vec3(lace);   // lookdev debug views (spec look.debug)
   } else {
@@ -367,7 +447,7 @@ const dirOf = (az, el) => { const a = az * Math.PI / 180, e = el * Math.PI / 180
 
 // ---------- render side ----------
 export async function createOcean(T, scene, renderer, spec = {}, {base = null} = {}) {
-  const st = oceanState(spec), M = OCEAN.mesh, U = {};
+  const st = oceanState(spec), M = OCEAN.mesh, U = {}, MAXL = spec.maxLanterns ?? OCEAN.maxLanterns;   // SEA-1d: maxLanterns opt-in (the F1 spiral: one per ship)
   const u = (k, v) => (U[k] = {value: v});
   u('ocW', Array.from({length: OCEAN.maxWaves}, () => new T.Vector4())); u('ocW2', Array.from({length: OCEAN.maxWaves}, () => new T.Vector4())); u('ocN', 0);
   u('ocTime', 0); u('ocLevel', st.level); u('ocCentre', new T.Vector2()); u('ocLod', new T.Vector2(...st.lod)); u('ocSwirl', new T.Vector4()); u('ocSwirlT', new T.Vector3()); u('ocFunnel', new T.Vector4()); u('ocCalm', new T.Vector4());
@@ -375,7 +455,7 @@ export async function createOcean(T, scene, renderer, spec = {}, {base = null} =
   u('ocKeyDir', new T.Vector3()); u('ocKeyCol', new T.Color()); u('ocGlow', 0);
   u('ocSkyTex', null); u('ocSkyHdr', 0); u('ocSkyK', 1); u('ocSkyRot', 0); u('ocSkyTint', new T.Color()); u('ocSkyTop', new T.Color()); u('ocSkyHor', new T.Color()); u('ocDisc', new T.Vector3()); u('ocStars', 0); u('ocCloud', new T.Vector4()); u('ocCloudCol', new T.Color()); u('ocReflK', .75); u('ocResid', st.sea.resid ?? .6); u('ocSpecK', 1);
   u('ocDeep', new T.Color()); u('ocScatter', new T.Color()); u('ocFoamCol', new T.Color()); u('ocAmb', new T.Color()); u('ocFoamJ', new T.Vector2(...st.sea.foam)); u('ocAmpSum', st.ampSum);
-  u('ocRippleK', st.sea.ripple ?? .5); u('ocLan', Array.from({length: OCEAN.maxLanterns}, () => new T.Vector4())); u('ocLanCol', Array.from({length: OCEAN.maxLanterns}, () => new T.Color())); u('ocLanN', 0);
+  u('ocRippleK', st.sea.ripple ?? .5); u('ocLan', Array.from({length: MAXL}, () => new T.Vector4())); u('ocLanCol', Array.from({length: MAXL}, () => new T.Color())); u('ocLanN', 0);
   u('ocWake', Array.from({length: OCEAN.maxWakes}, () => new T.Vector4())); u('ocWake2', Array.from({length: OCEAN.maxWakes}, () => new T.Vector4())); u('ocWakeN', 0); u('ocSwirlK', 0);
   u('ocSp', Array.from({length: OCEAN.maxSplash}, () => new T.Vector4())); u('ocSpN', 0); u('ocRip', new T.Vector3(OCEAN.ripple.life, OCEAN.ripple.speed, OCEAN.ripple.speedK));
   const LK = {...OCEAN.look, ...(spec.look ?? {})}; u('ocLook', new T.Vector4(LK.reflMin, LK.rough, LK.lanRough, LK.debug ?? 0)); u('ocFoamMem', new T.Vector4(...LK.foamMemory)); u('ocFoamFade', LK.foamFade); u('ocSat', LK.sat); u('ocGlintFoot', LK.glintFoot); u('ocCrest', LK.crest); u('ocHullCol', new T.Color());
@@ -391,6 +471,16 @@ export async function createOcean(T, scene, renderer, spec = {}, {base = null} =
     for (let i = 0; i < n * n; i++) { px[i * 4] = Math.round((D.sx[i] * .5 + .5) * 255); px[i * 4 + 1] = Math.round((D.sz[i] * .5 + .5) * 255); px[i * 4 + 2] = Math.round(D.lace[i] * 255); px[i * 4 + 3] = 255; }
     const tx = new T.DataTexture(px, n, n, T.RGBAFormat); tx.wrapS = tx.wrapT = T.RepeatWrapping; tx.magFilter = T.LinearFilter; tx.minFilter = T.LinearMipmapLinearFilter; tx.generateMipmaps = true; tx.anisotropy = 4; tx.needsUpdate = true;
     u('ocDetail', tx); u('ocDVar', new T.Vector3(D.var, D.slopeK, 0)); }
+  // SEA-1d: the baked FFT field (opt-in `fft: {bake: 'renders/cache/ocean/fft-7', ...OCEAN.fft overrides}`); missing bake → the SEA-1c detail + a note
+  let FFT = null;
+  if (spec.fft) { const P = {...OCEAN.fft, ...spec.fft}; try { const url = x => new URL(P.bake + x, base ?? location.href).href, meta = await (await fetch(url('.json'))).json(), buf = await (await fetch(url('.bin'))).arrayBuffer();
+      if (buf.byteLength !== meta.n * meta.n * meta.frames * 4) throw new Error('bake size');
+      const tx = new T.DataArrayTexture(new Uint8Array(buf), meta.n, meta.n, meta.frames); tx.format = T.RGBAFormat; tx.wrapS = tx.wrapT = T.RepeatWrapping; tx.magFilter = T.LinearFilter; tx.minFilter = T.LinearMipmapLinearFilter; tx.generateMipmaps = true; tx.needsUpdate = true;
+      u('ocFFT', tx); u('ocFT', P.tiles.map(l => new T.Vector4(l.size, Math.cos(l.ang * Math.PI / 180), Math.sin(l.ang * Math.PI / 180), l.t))); u('ocFTp', new T.Vector4(meta.period, meta.frames, meta.slopeK, meta.slopeVar));
+      u('ocFM', new T.Vector4(P.slick, P.gust, P.row[0], P.row[1])); u('ocFM2', new T.Vector4(P.drift[0], P.drift[1], P.outside, P.rows)); u('ocFK', new T.Vector4(...P.path, ...P.cap)); u('ocFK2', new T.Vector4(...P.lanPath, P.kA, P.kB)); u('ocFLr', P.lanReach); u('ocFWr', P.hullReach);
+      u('ocLanG', Array.from({length: Math.floor(MAXL / 8) + 1}, () => new T.Vector4())); u('ocWkG', Array.from({length: Math.floor(OCEAN.maxWakes / 8) + 1}, () => new T.Vector4())); u('ocSpG', Array.from({length: Math.floor(OCEAN.maxSplash / 8) + 1}, () => new T.Vector4()));
+      FFT = {meta, P}; st.fft = meta; } catch (e) { st.fftFallback = `fft bake ${P.bake}: SEA-1c detail (${e.message})`; } }
+  const DEF = (FFT ? '#define OC_FFT\n' : ''), LMAX = src => src.replace(`#define OC_MAXL ${OCEAN.maxLanterns}`, `#define OC_MAXL ${MAXL}`);
   const HDR = {};
   async function setLight(name) {
     const L = typeof name === 'string' ? OCEAN.lights[name] : name; st.light = L; st.lightName = typeof name === 'string' ? name : 'custom';
@@ -398,8 +488,9 @@ export async function createOcean(T, scene, renderer, spec = {}, {base = null} =
     U.ocFogCol.value.copy(col3(T, L.fog.color)); U.ocFogP.value.set(L.fog.near, L.fog.far, L.fog.top); U.ocUnderCol.value.copy(col3(T, L.under.color)); U.ocUnderFar.value = L.under.far;
     U.ocSkyTint.value.copy(col3(T, L.sky.tint ?? '#ffffff')); U.ocSkyTop.value.copy(col3(T, L.sky.top)); U.ocSkyHor.value.copy(col3(T, L.sky.hor)); U.ocSkyK.value = L.sky.k ?? 1; U.ocSkyRot.value = L.sky.rot ?? 0;
     U.ocDisc.value.set(L.key.disc ?? .9995, L.key.discK ?? 4, 0); U.ocStars.value = L.sky.stars ?? 0; const C = L.sky.clouds ?? {}; U.ocCloud.value.set(C.cover ?? 0, C.scale ?? .9, C.lit ?? .4, C.alpha ?? .9); U.ocCloudCol.value.copy(col3(T, C.color ?? '#9aa3ad')); U.ocReflK.value = L.water.refl ?? .75; U.ocSpecK.value = L.water.spec ?? 1;
-    U.ocDeep.value.copy(col3(T, L.water.deep)); U.ocScatter.value.copy(col3(T, L.water.scatter)); U.ocFoamCol.value.copy(col3(T, L.water.foam));
-    U.ocAmb.value.copy(col3(T, L.amb)).multiplyScalar(L.ambI * (L.water.amb ?? .7)); U.ocHullCol.value.copy(col3(T, L.water.hull ?? '#4f3a2b')).multiply(col3(T, L.amb)).multiplyScalar(L.ambI * .7);
+    const PW = LK.palette ? (OCEAN.palettes[LK.palette]?.[L.base ?? name] ?? {}) : {}, Wc = {...L.water, ...PW};   // SEA-1d opt-in palette (custom lights name their preset in `base`)
+    U.ocDeep.value.copy(col3(T, Wc.deep)); U.ocScatter.value.copy(col3(T, Wc.scatter)); U.ocFoamCol.value.copy(col3(T, Wc.foam));
+    U.ocAmb.value.copy(col3(T, L.amb)).multiplyScalar(L.ambI * (Wc.amb ?? .7)); U.ocHullCol.value.copy(col3(T, L.water.hull ?? '#4f3a2b')).multiply(col3(T, L.amb)).multiplyScalar(L.ambI * .7);
     U.ocSkyHdr.value = 0; st.skyFallback = null;
     if (L.sky.hdri && base) { try { if (!HDR[L.sky.hdri]) { const {HDRLoader} = await import('three/addons/loaders/HDRLoader.js'); const tx = await new HDRLoader().setDataType(T.HalfFloatType).loadAsync(new URL('assets/hdri/' + L.sky.hdri, base).href);
         tx.minFilter = tx.magFilter = T.LinearFilter; tx.generateMipmaps = false; tx.wrapS = T.RepeatWrapping; HDR[L.sky.hdri] = tx; } U.ocSkyTex.value = HDR[L.sky.hdri]; U.ocSkyHdr.value = 1; }
@@ -414,7 +505,7 @@ export async function createOcean(T, scene, renderer, spec = {}, {base = null} =
   for (let i = 0; i < R.length; i++) for (let j = 0; j < NA; j++) { const a = j / NA * Math.PI * 2 + (i % 2) * Math.PI / NA, o = (i * NA + j) * 3; pos[o] = Math.cos(a) * R[i]; pos[o + 2] = Math.sin(a) * R[i]; }
   for (let i = 0; i < R.length - 1; i++) for (let j = 0; j < NA; j++) { const a = i * NA + j, b = i * NA + (j + 1) % NA, c = (i + 1) * NA + j, d = (i + 1) * NA + (j + 1) % NA; idx.push(a, b, c, b, d, c); }
   const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setIndex(idx);
-  const wMat = new T.ShaderMaterial({uniforms: U, vertexShader: GLSL_COMMON + WATER_VERT, fragmentShader: GLSL_COMMON + GLSL_SKY + WATER_FRAG, side: T.DoubleSide, extensions: {}});
+  const wMat = new T.ShaderMaterial({uniforms: U, vertexShader: GLSL_COMMON + WATER_VERT, fragmentShader: DEF + GLSL_COMMON + GLSL_SKY + LMAX(WATER_FRAG), side: T.DoubleSide, extensions: {}});
   const mesh = new T.Mesh(geo, wMat); mesh.name = 'ocean'; mesh.frustumCulled = false; mesh.renderOrder = 0; scene.add(mesh);
   const sky = new T.Mesh(new T.SphereGeometry(4200, 48, 24), new T.ShaderMaterial({uniforms: U, vertexShader: POS_VERT, fragmentShader: GLSL_COMMON + GLSL_SKY + SKY_FRAG, side: T.BackSide, depthWrite: false}));
   sky.name = 'ocean_sky'; sky.frustumCulled = false; sky.renderOrder = -10; scene.add(sky);
@@ -462,6 +553,7 @@ export async function createOcean(T, scene, renderer, spec = {}, {base = null} =
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vOcW;\n' + GLSL_COMMON).replace('#include <opaque_fragment>', 'outgoingLight = ocFog(outgoingLight, vOcW);\n#include <opaque_fragment>'); };
     const k0 = m.customProgramCacheKey?.bind(m); m.customProgramCacheKey = () => (k0 ? k0() : '') + '|ocean1'; m.needsUpdate = true; return m;
   }
+  const setG = (arr, G) => arr.forEach((v, i) => G[i] ? v.set(...G[i]) : v.set(0, 0, 0, 0));
   function update(t, camera) {
     U.ocTime.value = t; st.t = t; const cp = camera.position, snap = 2; st.centre = [Math.round(cp.x / snap) * snap, Math.round(cp.z / snap) * snap]; U.ocCentre.value.set(...st.centre);
     if (st.swirl) { U.ocSwirl.value.set(st.swirl.at[0], st.swirl.at[1], st.swirl.strength > 0 ? st.swirl.strength * OCEAN.swirl.omega : 0, st.swirl.radius); const P = swirlPhases(st, t); U.ocSwirlT.value.set(P[0][0], P[1][0], P[0][1]); U.ocSwirlK.value = st.swirl.strength; } else U.ocSwirl.value.set(0, 0, 0, 1);
@@ -470,7 +562,8 @@ export async function createOcean(T, scene, renderer, spec = {}, {base = null} =
     { // splash rings: the spec's events + ocean.splash() + hull bob, all pure functions of t; the OCEAN.maxSplash live ones nearest the view centre
       const fw = new T.Vector3(); camera.getWorldDirection(fw); const gy = fw.y < -.05 ? (cp.y - st.level) / -fw.y : 40, gx = cp.x + fw.x * Math.min(gy, 40), gz = cp.z + fw.z * Math.min(gy, 40), own = new Set(st.splashes);
       const ev = splashEvents(st, ships, t).map(e => ({e, d: Math.hypot(e.x - gx, e.z - gz) - 30 * e.strength - (own.has(e) ? 1e4 : 0)})).sort((a, b) => a.d - b.d || a.e.t0 - b.e.t0).slice(0, OCEAN.maxSplash);
-      U.ocSpN.value = ev.length; ev.forEach(({e}, i) => U.ocSp.value[i].set(e.x, e.z, e.t0, e.strength)); }
+      let evs = ev.map(x => x.e); if (FFT) { const G = groups8(evs, e => [e.x, e.z], e => (OCEAN.ripple.speed + OCEAN.ripple.speedK * e.strength) * Math.max(0, t - e.t0) + 6.5); evs = G.order; setG(U.ocSpG.value, G.groups); }
+      U.ocSpN.value = evs.length; evs.forEach((e, i) => U.ocSp.value[i].set(e.x, e.z, e.t0, e.strength)); }
     U.ocNear.value = camera.near; camera.getWorldDirection(U.ocFwd.value);
     const h = heightAt(st, cp.x, cp.z, t), d = cp.y - h, band = .9 + camera.near * 2.5;   // the near plane can only cross the surface inside this band
     U.ocUnderMode.value = d > band ? 0 : d < -band ? 1 : -1; camState = {y: cp.y, h, d, mode: U.ocUnderMode.value};
@@ -483,11 +576,13 @@ export async function createOcean(T, scene, renderer, spec = {}, {base = null} =
       snowGeo.attributes.position.needsUpdate = true; }
     if (ships.length && spec.spray !== false) { const S = sprayParticles(st, ships.filter(s => Math.hypot(s.at[0] - cp.x, s.at[1] - cp.z) < 140).slice(0, 24), t, {per: 48});
       const n = Math.min(SPN, S.alpha.length); spr.set(S.pos.slice(0, n * 3)); spa.fill(0); spa.set(S.alpha.slice(0, n)); sprGeo.setDrawRange(0, n); sprGeo.attributes.position.needsUpdate = sprGeo.attributes.alpha.needsUpdate = true; }
-    const wk = [...ships].sort((a, b) => (b.speed ? 1e6 : 0) - (a.speed ? 1e6 : 0) + Math.hypot(a.at[0] - cp.x, a.at[1] - cp.z) - Math.hypot(b.at[0] - cp.x, b.at[1] - cp.z)).slice(0, OCEAN.maxWakes); U.ocWakeN.value = wk.length;
+    let wk = [...ships].sort((a, b) => (b.speed ? 1e6 : 0) - (a.speed ? 1e6 : 0) + Math.hypot(a.at[0] - cp.x, a.at[1] - cp.z) - Math.hypot(b.at[0] - cp.x, b.at[1] - cp.z)).slice(0, OCEAN.maxWakes);
+    if (FFT) { const G = groups8(wk, s => s.at, s => s.speed ? s.L + 60 + s.speed * 25 + 2 : s.L * .5 + FFT.P.hullReach + 1); wk = G.order; setG(U.ocWkG.value, G.groups); }
+    U.ocWakeN.value = wk.length;
     wk.forEach((s, i) => { U.ocWake.value[i].set(s.at[0], s.at[1], (s.yawNow ?? s.yaw ?? 0) * Math.PI / 180, s.speed ?? 0); U.ocWake2.value[i].set(s.B, s.L, s.free ?? 2, s.pose?.y ?? st.level); });
     return camState;
   }
-  function setLanterns(list) { const L = list.slice(0, OCEAN.maxLanterns); U.ocLanN.value = L.length; const k = st.light?.lantern ?? 1;
+  function setLanterns(list) { let L = list.slice(0, MAXL); if (FFT) { const G = groups8(L, l => [l.p[0], l.p[2]], () => FFT.P.lanReach + 1); L = G.order; setG(U.ocLanG.value, G.groups); } U.ocLanN.value = L.length; const k = st.light?.lantern ?? 1;
     L.forEach((l, i) => { U.ocLan.value[i].set(l.p[0], l.p[1], l.p[2], (l.I ?? 1) * k); U.ocLanCol.value[i].copy(col3(T, l.color ?? '#ffb766')); }); }
   await setLight(spec.light ?? 'dusk');
   return {state: st, mesh, sky, under, spray, key, hemi, uniforms: U, setLight, update, patch, setLanterns, setShips: s => { ships = s; },

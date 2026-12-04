@@ -1,5 +1,5 @@
 {
- "about": "SEA-1/1b ocean kit review set (parts/ocean.js). Placeholder box ships only show scale + floating. Cameras: pos / target in studs; `pyaw` = [pos, pitch, yaw] (top-down without gimbal); or `ship` = index of a fleet ship + an offset in that ship's frame (u forward, v port, w up). `drop` = a box hull falling into the water (impact at tI); `tentacle` = a cylinder stand-in lifting out at tS; `splashes` = extra ring events.",
+ "about": "SEA-1/1b ocean kit review set (parts/ocean.js). Placeholder box ships only show scale + floating. Cameras: pos / target in studs; `pyaw` = [pos, pitch, yaw] (top-down without gimbal); or `ship` = index of a fleet ship + an offset in that ship's frame (u forward, v port, w up). `drop` = a box hull falling into the water (impact at tI); `tentacle` = a cylinder stand-in lifting out at tS; `splashes` = extra ring events. SEA-1d: `ocean.fft` = the baked Tessendorf FFT shading layer (scripts/v2/ocean-bake.py, seed 7), `look.palette` volze, `fleet.layout` = parts/fleet.js preset (the F1 spiral), a shot's `fog` tightens the light's fog wall (the F1 fog line). T1/T4 = F1: ~70 deg high oblique.",
  "ocean": {
   "sea": "calm",
   "level": 0,
@@ -11,6 +11,14 @@
    ],
    "radius": 26,
    "k": 0.3
+  },
+  "fft": {
+   "bake": "renders/cache/ocean/fft-7"
+  },
+  "maxLanterns": 48,
+  "look": {
+   "sat": 0.62,
+   "palette": "volze"
   }
  },
  "fleet": {
@@ -25,8 +33,8 @@
   "seed": 7,
   "drifter": {
    "at": [
-    -70,
-    150
+    60,
+    -175
    ],
    "yaw": 200,
    "speed": 3.2
@@ -38,7 +46,8 @@
    ],
    "yaw": 35,
    "L": 14
-  }
+  },
+  "layout": "spiralF1"
  },
  "shots": [
   {
@@ -50,14 +59,18 @@
    },
    "pyaw": [
     [
-     -5,
-     235,
-     99
+     0,
+     601,
+     219
     ],
-    -89.5,
+    -70,
     0
    ],
-   "fov": 60
+   "fov": 60,
+   "fog": {
+    "near": 470,
+    "far": 690
+   }
   },
   {
    "id": "T2_duskMid",
@@ -106,14 +119,18 @@
    },
    "pyaw": [
     [
-     -5,
-     235,
-     99
+     0,
+     601,
+     219
     ],
-    -89.5,
+    -70,
     0
    ],
-   "fov": 60
+   "fov": 60,
+   "fog": {
+    "near": 470,
+    "far": 690
+   }
   },
   {
    "id": "T5_nightMid",
@@ -237,29 +254,29 @@
    [
     0,
     [
-     -5,
-     235,
-     99
+     0,
+     601,
+     219
     ],
-    -89.5
+    -70
    ],
    [
     3,
     [
-     -5,
-     235,
-     99
+     0,
+     601,
+     219
     ],
-    -89.5
+    -70
    ],
    [
-    4.5,
+    4.6,
     [
-     -5,
-     130,
-     98.2
+     -4,
+     170,
+     112
     ],
-    -88
+    -84
    ],
    [
     5.8,
@@ -334,6 +351,10 @@
     "t0": 2.4,
     "strength": 2.4
    }
-  ]
+  ],
+  "fog": {
+   "near": 470,
+   "far": 690
+  }
  }
 }

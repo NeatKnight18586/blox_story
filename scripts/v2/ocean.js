@@ -2,6 +2,7 @@
 // the 6 s 60 fps dive (frames + per-frame camera poses / medium state for scripts/v2/oceangate.js).
 //   node scripts/v2/ocean.js [--stills renders/ocean] [--only S1] [--w 1080 --h 1920] [--flight renders/ocean-flight --fw 540 --fh 960 --range 0-360] [--json review/sea/ocean.json]
 //     [--water renders/ocean-water]   SEA-1b: every still again as OPEN WATER only (no hulls / lanterns / props), 390 × 693 = phone size (the water-detail check)
+//     [--waterbig renders/ocean-waterbig --waterbig-id T1_duskHigh]  SEA-1d: that shot as open water at --w x --h (tile-repeat check, the sheet's 2x crop)
 //     [--stateless 150,420]          SEA-1b: each listed dive frame rendered ALONE in a fresh page vs the same frame after its 6 predecessors in another
 //                                    fresh page: the pixels must be identical (ripples + every water effect are pure functions of t: shards can run in parallel)
 import {writeFileSync, mkdirSync, existsSync, readFileSync} from 'node:fs';
@@ -10,6 +11,7 @@ import {startServer} from './server.js';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const STILLS = arg('--stills', null), ONLY = arg('--only', null), W = +arg('--w', 1080), H = +arg('--h', 1920), FLIGHT = arg('--flight', null), FW = +arg('--fw', 540), FH = +arg('--fh', 960);
+const WBIG = arg('--waterbig', null), WBIG_ID = arg('--waterbig-id', 'T1_duskHigh');   // SEA-1d: one shot as open water at full size (the tile-repeat check, the 2x crop)
 const RANGE = (arg('--range', null) ?? '0-1000000').split('-').map(Number), JSON_OUT = arg('--json', null), WATER = arg('--water', null), STATELESS = arg('--stateless', null);
 const server = await startServer(process.cwd()), browser = await launch();
 const report = JSON_OUT && existsSync(JSON_OUT) ? JSON.parse(readFileSync(JSON_OUT, 'utf8')) : {};
@@ -32,6 +34,8 @@ try {
   if (WATER) { mkdirSync(WATER, {recursive: true}); const ids = await page.evaluate(() => window.__ocean.shots.map(s => s.id)); report.water = [];
     for (let i = 0; i < ids.length; i++) { if (ONLY && !ids[i].startsWith(ONLY)) continue; const r = await page.evaluate(([i]) => window.__ocean.png(i, 390, 693, {water: true}), [i]);
       writeFileSync(`${WATER}/${ids[i]}.png`, Buffer.from(r.png.split(',')[1], 'base64')); report.water.push({id: ids[i], w: 390, h: 693, cam: r.cam}); } console.log('water-only stills', report.water.length); }
+  if (WBIG) { mkdirSync(WBIG, {recursive: true}); const i = await page.evaluate(id => window.__ocean.shots.findIndex(s => s.id === id), WBIG_ID); const r = await page.evaluate(([i, w, h]) => window.__ocean.png(i, w, h, {water: true}), [i, W, H]);
+    writeFileSync(`${WBIG}/${WBIG_ID}.png`, Buffer.from(r.png.split(',')[1], 'base64')); console.log('open water full size', WBIG_ID, W, 'x', H); }
   if (STATELESS) { const open = async () => { const p = await browser.newPage({viewport: {width: 360, height: 640}}); await p.goto(`${server.url}/engine/fixtures/ocean/index.html`); await p.waitForFunction(() => window.__ocean?.ready || null, null, {timeout: 600000}); return p; };
     report.stateless = []; const SW = 270, SH = 480;
     for (const n of STATELESS.split(',').map(Number)) { const a = await open(), b = await open();

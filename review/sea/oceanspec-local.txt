@@ -1,0 +1,16 @@
+SEA-1d LOCAL gates (this container, SwiftShader; dive hold rendered 540x960; the farm repeats them at 1080x1920)
+s/frame F1 dusk 1080x1920: before 2.983 (SEA-1c) -> after 1.867 (F1 night 2.013)
+old below  motion fine 0.222 line 4.6x@32.8px | still fine 0.002 line 0.0x@1000000000.0px | x-t col/row std 6.35/2.12 | shimmer 0.52 | FAIL shimmer 0.52 > 0.3725
+old above  motion fine 0.583 line 0.0x@1000000000.0px | still fine 0.032 line 8.7x@21.2px | x-t col/row std 21.56/2.81 | shimmer 0.971 | FAIL motion spectrum fine 0.583 > 0.295; shimmer 0.971 > 0.3725
+ocean-flight below  motion fine 0.070 line 4.4x@19.9px | still fine 0.004 line 9.4x@45.9px | x-t col/row std 5.82/1.13 | shimmer 0.369 | PASS
+ocean-flight above  motion fine 0.294 line 5.6x@23.0px | still fine 0.002 line 6.7x@34.3px | x-t col/row std 11.02/0.34 | shimmer 0.261 | PASS
+tile repeat renders/ocean-waterbig/T1_duskHigh.png: autocorrelation peak 0.077 at lag [96, 317] px (limit 0.35) PASS
+lookmetrics  n=9  (reference = Volze medians)
+  luma              0.211   ref    0.520   band 0.12-0.4   PASS
+  rms_contrast      0.153   ref    0.194   band 0.06-0.26   PASS
+  tonal_range       0.424   ref    0.640   band 0.25-0.8   PASS
+  colourfulness    22.590   ref   39.000   band 28-60   FAIL
+  saturation        0.366   ref    0.250   band 0.18-0.38   PASS
+  detail          140.301   ref  664.000   band 400-up   FAIL
+LOOK FAIL (2 of 6 out of band)
+stateless 150 + 420 IDENTICAL; oceangate --maths PASS (floating, inverse, swirl, ripple, calm, camera, transition); npm test green; v2 tests 488 pass

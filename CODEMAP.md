@@ -122,7 +122,7 @@ engine/fixtures/looktest/ragdoll-old.json — A4 look test: ragdoll hill street 
 engine/fixtures/looktest/ragdoll.js — Look test (Amendment A4, Session 8): the `ragdoll` hill street — the second episode world, built so it carries over.
 engine/fixtures/move/move.js — R2b MOVEMENT fixture (scripts/v2/movesheet.js drives it). Roblox clips + face pack come from the gitignored
 engine/fixtures/ocean/flight.js — the SEA-1 review dive as pure maths (fixture + scripts/v2/oceangate.js): PCHIP (monotone cubic, C1) through the
-engine/fixtures/ocean/ocean.js — SEA-1 OCEAN KIT lookdev (parts/ocean.js on a placeholder box fleet; code = glue, shots.json = data).
+engine/fixtures/ocean/ocean.js — SEA-1 OCEAN KIT lookdev (parts/ocean.js on a placeholder box fleet; code = glue, shots.json = data). SEA-1b: top-down
 engine/fixtures/ocean/shots.json — (no header)
 engine/fixtures/r6/episode.json — R6 rig + twos smoke fixture (copy of the acting6 fixture): hug with walk-in, talk gesture, rigid R6 on Actor v5 + faces v6, actors on twos.
 engine/fixtures/realism/shots.json — Phase R: 3 test shots (data). Camera pos/look in world units; fov vertical deg; 9:16.
@@ -280,6 +280,7 @@ parts/city/wild.js — Phase 1E: the WILD EDGE (north hills). Data: plan.json "w
 parts/city/world.js — Phase 1A: the permanent island city as a reusable world (v3 world contract: groundY, LAYER, LOOK, build,
 parts/creatures.js — FEAR BELL CREATURE KIT (Phase 1G; reusable). Eight cartoon creatures, each a three.js builder + acts that are
 parts/eggs.js — Season 1 episode 1 eggs: nine original designs (stories/egg/beats.md), one shared shape, a painted shell
+parts/fleet.js — SEA-1d FLEET LAYOUTS as data (the sea-rope F1 spiral; the SHIP kit reuses these presets). Pure maths, no three.
 parts/landform.js — landform rigs (Amendment A4 B2): part of the terrain that turns out to be a character (the
 parts/library6.json — Extra registered worlds / props for brief2spec (scripts/v2/lib6.js). A location here names the world module a spec loads and the anchor its 
 parts/location.js — Phase R: one generic loader for a data-defined location (no per-location code).
