@@ -26,9 +26,9 @@
   },
   "rbx_run": {
    "gap": 0,
-   "pen": 0.067,
+   "pen": 0.0711,
    "source": "tse run",
-   "worst": "adult_f f51"
+   "worst": "adult_m f70"
   },
   "rbx_jump": {
    "gap": 0,
@@ -123,15 +123,17 @@
  "slide": {
   "rbx_walk": {
    "speed": 5.72,
-   "maxCm": 1.69,
-   "meanCm": 0.76,
-   "brushCm": 6.9
+   "maxCm": 2.55,
+   "meanCm": 1.23,
+   "brushCm": 7,
+   "belowCm": 0
   },
   "rbx_run": {
    "speed": 8.99,
-   "maxCm": 1.58,
-   "meanCm": 0.8,
-   "brushCm": 15.9
+   "maxCm": 2.16,
+   "meanCm": 0.4,
+   "brushCm": 34.6,
+   "belowCm": 0
   }
  },
  "fails": [],
