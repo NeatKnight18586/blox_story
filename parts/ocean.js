@@ -29,7 +29,7 @@ export const OCEAN = {
   // light presets (data): sun / moon key, ambient, sky (HDRI file in assets/hdri or a gradient), fog wall, water colours, underwater, lanterns
   lights: {
     dusk: {key: {az: 248, el: 7, color: '#ffae72', I: 2.8, disc: .9994, discK: 6, glow: .7}, amb: '#97a3bb', ambI: 1.25, ground: '#4a4f52',
-      sky: {hdri: null, top: '#2f4a7d', hor: '#f0a878', tint: '#ffffff', clouds: {cover: .55, scale: 1.3, lit: .9, alpha: .95, color: '#5e5f78'}},
+      sky: {hdri: null, top: '#2f4a7d', hor: '#f0a878', tint: '#ffffff', clouds: {cover: .62, scale: 1.5, lit: 1, alpha: .95, color: '#5e5f78'}},
       fog: {color: '#b9a194', near: 170, far: 820, top: .085}, water: {deep: '#24474a', scatter: '#6a8c7e', foam: '#eceee8', amb: 1.5, refl: .6},
       under: {color: '#3a5a5f', far: 50, shafts: .9}, lantern: .3, ev: 0},
     night: {key: {az: 150, el: 24, color: '#c3d3ff', I: 1.5, disc: .99955, discK: 9, glow: .35, moon: true}, amb: '#6a80ad', ambI: 1.15, ground: '#22303e',
@@ -157,7 +157,8 @@ vec3 ocDisp(vec2 p) { float f = ocFade(p); vec3 d;
   d.y -= ocFunnelH(p); return d; }
 float ocHeight(vec2 xz) { vec2 p = xz; for (int k = 0; k < 4; k++) p = xz - ocDisp(p).xz; return ocLevel + ocDisp(p).y; }
 vec3 ocHorizon(vec3 d) { vec2 h = normalize(vec2(d.x, d.z) + 1e-5), k = normalize(vec2(ocKeyDir.x, ocKeyDir.z) + 1e-5); float g = pow(max(dot(h, k), 0.), 6.) * (1. - smoothstep(0., .5, abs(d.y)));
-  return ocFogCol + ocKeyCol * ocGlow * g * .35; }
+  float az = atan(h.y, h.x), bank = texture2D(ocRippleU, vec2(az * 2.2, d.y * 9. + .3)).z * .6 + texture2D(ocRippleU, vec2(az * 7.1, d.y * 31.)).z * .4;
+  return (ocFogCol + ocKeyCol * ocGlow * g * .35) * (.84 + .32 * bank); }
 float ocFilm;
 float ocUnderAt(vec3 wp) { vec3 dir = normalize(wp - cameraPosition); vec3 ro = cameraPosition + dir * (ocNear / max(dot(dir, ocFwd), .15)); float d = ro.y - ocHeight(ro.xz);
   ocFilm = exp(-(d / .045) * (d / .045)); return 1. - smoothstep(-.03, .03, d); }
@@ -166,7 +167,8 @@ vec3 ocFog(vec3 col, vec3 wp) {
   float u = ocUnder(wp); vec3 dir = wp - cameraPosition; float dist = length(dir); dir /= max(dist, 1e-4);
   vec3 a = mix(col, ocHorizon(dir), smoothstep(ocFogP.x, ocFogP.y, length(wp.xz - cameraPosition.xz) + max(0., wp.y - cameraPosition.y)));
   float depth = max(0., ocLevel - wp.y); vec3 uc = ocUnderCol * exp(-depth * .012) * mix(.25, 1.55, smoothstep(-.6, .9, dir.y));
-  if (u > 0.) { vec2 cq = dir.xz / (abs(dir.y) + .25) * 4. + vec2(ocTime * .05, ocTime * .03); float dn = texture2D(ocRippleU, cq * .11).z * .6 + texture2D(ocRippleU, cq * .37 + .5).z * .4; uc *= .7 + .6 * smoothstep(.3, .8, dn); }
+  if (u > 0.) { vec2 cq = dir.xz / (abs(dir.y) + .25) * 4. + vec2(ocTime * .05, ocTime * .03); float dn = texture2D(ocRippleU, cq * .11).z * .5 + texture2D(ocRippleU, cq * .37 + .5).z * .3 + texture2D(ocRippleU, cq * 1.3 + .2).z * .2; float ry = texture2D(ocRippleU, vec2(atan(dir.z, dir.x) * 3.1, ocTime * .01)).z;
+    uc *= .55 + .9 * smoothstep(.25, .85, dn) * (.7 + .6 * ry); }
   vec3 b = mix(col * vec3(.55, .8, .9), uc, 1. - exp(-dist / ocUnderFar));
   return mix(a, b, u) * (1. - .5 * ocFilm) + ocFilm * .08 * ocUnderCol; }
 `;
@@ -211,8 +213,8 @@ void main() {
   vec3 r1 = texture2D(ocRipple, q / 23. + vec2(ocTime * .011, ocTime * .004)).xyz * 2. - 1., r2 = texture2D(ocRipple, q / 9.7 - vec2(ocTime * .007, -ocTime * .013)).xyz * 2. - 1.;
   N = normalize(N + vec3(r1.x + r2.x, 0., r1.y + r2.y) * .25 * rf * (1. + 1.8 * (1. - smoothstep(4., 40., dist))));
   { float nf = 1. - smoothstep(6., 45., dist); vec3 r3 = texture2D(ocRipple, q / 2.6 + vec2(ocTime * .05, -ocTime * .03)).xyz * 2. - 1., r4 = texture2D(ocRipple, q / 1.15 - vec2(ocTime * .04, ocTime * .06)).xyz * 2. - 1.;
-    N = normalize(N + vec3(r3.x + r4.x * .6, 0., r3.y + r4.y * .6) * .22 * nf); }
-  float nz = texture2D(ocRipple, q / 31.).z * .5 + texture2D(ocRipple, q / 7.3 + .3).z * .5;
+    N = normalize(N + vec3(r3.x + r4.x * .6, 0., r3.y + r4.y * .6) * .34 * nf); }
+  mat2 m1 = mat2(.8, .6, -.6, .8), m2 = mat2(-.28, .96, -.96, -.28); float nz = texture2D(ocRipple, q / 31.).z * .5 + texture2D(ocRipple, q / 7.3 + .3).z * .5;
   // foam: crests (Jacobian), wakes, the turning-water spiral
   float foam = smoothstep(ocFoamJ.x, ocFoamJ.y, 1. - J + (nz - .5) * .35) * smoothstep(-.2, .5, (vW.y - ocLevel) / ocAmpSum);
   for (int i = 0; i < OC_MAXK; i++) { if (i >= ocWakeN) break; vec4 w = ocWake[i]; vec2 dd = vW.xz - w.xy; vec2 fwd = vec2(sin(w.z), cos(w.z)); float u = -dot(dd, fwd) - ocWake2[i].y * .5, v = dot(dd, vec2(fwd.y, -fwd.x));
@@ -226,9 +228,9 @@ void main() {
     float arms = pow(.5 + .5 * sin(5. * an + 7. * log(1. + r / 18.)), 5.) * exp(-r / (ocSwirl.w * 1.4)) * smoothstep(3., 14., r);
     foam = max(foam, arms * ocSwirlK * smoothstep(.3, .7, nz + .15)); }
   { // residual foam: wind streaks + old crest foam drifting (multi-scale, stretched along the swell), all distances; ocResid per sea
-    vec2 sq = vec2(dot(q, ocW[0].xy), dot(q, vec2(-ocW[0].y, ocW[0].x))); mat2 r1 = mat2(.8, .6, -.6, .8), r2 = mat2(-.28, .96, -.96, -.28);
-    float n1 = texture2D(ocRipple, sq / vec2(46., 17.) + vec2(ocTime * .003, 0.)).z, n2 = texture2D(ocRipple, (r1 * sq) / vec2(13., 6.) - vec2(0., ocTime * .006)).z, n3 = texture2D(ocRipple, (r2 * q) / 3.7).z;
-    float rr = smoothstep(.5, .86, n1 * .55 + n2 * .35 + n3 * .25 + (1. - J) * .9 - .15) * ocResid * (1. - smoothstep(250., 700., dist) * .5);
+    vec2 sq = vec2(dot(q, ocW[0].xy), dot(q, vec2(-ocW[0].y, ocW[0].x)));
+    float n1 = texture2D(ocRipple, sq / vec2(46., 17.) + vec2(ocTime * .003, 0.)).z, n2 = texture2D(ocRipple, (m1 * sq) / vec2(13., 6.) - vec2(0., ocTime * .006)).z, n3 = texture2D(ocRipple, (m2 * q) / 3.7).z;
+    float rr = smoothstep(.5, .86, n1 * .55 + n2 * .35 + n3 * .25 + (1. - J) * .9 - .15) * ocResid * (1. - smoothstep(250., 700., dist) * .5) * (1. + .6 * (1. - smoothstep(3., 25., dist)));
     foam = max(foam, rr * (.55 + .45 * smoothstep(.4, .8, n3))); }
   foam = clamp(foam, 0., 1.);
   vec3 V = normalize(cameraPosition - vW); vec3 col;
@@ -236,7 +238,8 @@ void main() {
     float NV = max(dot(N, V), 0.), F = .02 + .98 * pow(1. - NV, 5.);
     vec3 R = reflect(-V, N); R.y = abs(R.y) + .002; R = normalize(R);
     float hN = clamp((vW.y - ocLevel) / ocAmpSum * .5 + .5, 0., 1.);
-    vec3 body = mix(ocDeep, ocScatter, .2 + hN * hN * .7) * (ocAmb * (.8 + .4 * N.y) + ocKeyCol * .06 * max(dot(N, ocKeyDir), 0.)) * (.85 + .3 * nz);
+    vec3 body = mix(ocDeep, ocScatter, .2 + hN * hN * .7) * (ocAmb * (.8 + .4 * N.y) + ocKeyCol * .06 * max(dot(N, ocKeyDir), 0.)) * (.85 + .3 * nz)
+      * (.76 + .48 * (texture2D(ocRipple, q / 6.2 + vec2(ocTime * .012, 0.)).z * .6 + texture2D(ocRipple, (m1 * q) / 2.3 - vec2(0., ocTime * .02)).z * .4));   // mid-scale body variation (patches of 2-6 studs)
     float back = pow(max(dot(-V.xz, normalize(ocKeyDir.xz + 1e-5)), 0.), 3.) * hN * hN;
     body += ocScatter * ocKeyCol * .12 * back + ocScatter * ocKeyCol * .05 * max(ocKeyDir.y, 0.);
     col = mix(body, ocSky(R) * ocReflK, F);
@@ -244,6 +247,10 @@ void main() {
     for (int i = 0; i < OC_MAXL; i++) { if (i >= ocLanN) break; vec3 L = ocLan[i].xyz - vW; float d = length(L); L /= d; vec3 Hl = normalize(L + V);
       col += ocLanCol[i] * ocLan[i].w * (pow(max(dot(N, Hl), 0.), 160.) * 14. / (1. + d * .08) + .06 / (1. + d * d * .05)); }
     col = mix(col, ocFoamCol * (ocAmb + ocKeyCol * max(ocKeyDir.y, .05) * .5), foam * .9);
+    { // capillary detail at every distance: world-anchored noise at the octave that matches this pixel's footprint (two octaves blended), ±9 %
+      float lv = log2(max(fw * 5., .25)), l0 = floor(lv), fr = lv - l0; vec2 qa = (m2 * q) / exp2(l0), qb = (m1 * q) / exp2(l0 + 1.);
+      float cd = mix(texture2D(ocRipple, qa * .23 + ocTime * .01).z, texture2D(ocRipple, qb * .23 - ocTime * .01).z, fr);
+      col *= .91 + .18 * cd; }
   } else {
     vec3 n2 = -N, I = -V; vec3 t = refract(I, n2, 1.333);
     if (dot(t, t) < 1e-4) col = ocUnderCol * .35 * ocAmb;   // total internal reflection: the deep, reflected
@@ -256,7 +263,7 @@ void main() {
 }`;
 const SKY_FRAG = `
 varying vec3 vW;
-void main() { vec3 d = normalize(vW - cameraPosition); float u = ocUnder(vW); vec3 c = mix(ocSky(d), ocUnderCol * .9, u);
+void main() { vec3 d = normalize(vW - cameraPosition); float u = ocUnder(vW); vec3 c = ocSky(d); if (u > 0.) c = mix(c, ocFog(vec3(0.), cameraPosition + d * ocUnderFar * 8.), u);   // the open deep matches the fogged surface underside: no seam
   gl_FragColor = vec4(c, 1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -321,7 +328,7 @@ export async function createOcean(T, scene, renderer, spec = {}, {base = null} =
       #include <colorspace_fragment>
     }`});
   const shafts = Array.from({length: SH}, (_, i) => { const m = new T.Mesh(new T.PlaneGeometry(3 + 5 * hash(i + 9), 70), shaftMat); m.userData.seed = i; m.frustumCulled = false; under.add(m); return m; });
-  const NS = 2200, sp = new Float32Array(NS * 3), sseed = new Float32Array(NS * 3); for (let i = 0; i < NS * 3; i++) sseed[i] = hash(i + 101);
+  const NS = 7000, sp = new Float32Array(NS * 3), sseed = new Float32Array(NS * 3); for (let i = 0; i < NS * 3; i++) sseed[i] = hash(i + 101);
   const snowGeo = new T.BufferGeometry(); snowGeo.setAttribute('position', new T.BufferAttribute(sp, 3));
   const snow = new T.Points(snowGeo, new T.ShaderMaterial({uniforms: U, transparent: true, depthWrite: false,
     vertexShader: `varying vec3 vW; void main() { vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; vec4 mv = viewMatrix * w; gl_Position = projectionMatrix * mv; gl_PointSize = clamp(160. / -mv.z, 1.5, 5.); }`,
