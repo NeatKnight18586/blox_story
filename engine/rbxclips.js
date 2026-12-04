@@ -219,8 +219,12 @@ function strideTravel(reg, name, L, N = 600, K = null, amp = 1) {
 // the pick: the SMOOTHEST warp whose planted-foot slide stays under SLIDE_MAX_CM_R2C (x CONST_MARGIN): the widest blur first, then the smallest warp weight w
 // (w = 0 plays the clip untouched; w = 1 follows the foot speed fully); a blur that cannot make the slide with any w gives way to the next, narrower one.
 export const CONST_BLURS = [.08, .06, .045, .03, .02], CONST_W = [0, .1, .2, .3, .4, .5, .6, .8, 1], CONST_MARGIN = .95;
+export const WARP_FORCE = {blur: null, w: null};   // scripts/v2/warpsweep.js: pin one (blur, w) to measure it
 export function blurCirc(a, sg) { if (sg < 1) return a; const n = a.length, W = sg * 3, g = Array.from({length: 2 * W + 1}, (_, k) => Math.exp(-((k - W) ** 2) / (2 * sg * sg))), gs = g.reduce((x, y) => x + y, 0);
   return a.map((_, i) => g.reduce((acc, w, k) => acc + w * a[((i + k - W) % n + n) % n], 0) / gs); }
+// the warp's roughness: the largest change of the cycle rate (fraction of the mean rate) per 1/60 s of clip time - a proxy for the joint-acceleration pop it adds
+function warpRough(P, w, L) { const N = P.vf.length, d = P.vf.map(x => 1 - w + w * x / P.mean), S = d.reduce((x, y) => x + y, 0), rate = d.map(x => S / (x * N)), tm = d.map(x => x / S * L), mr = rate.reduce((x, y) => x + y, 0) / N;
+  let m = 0; for (let i = 0; i < N; i++) { const j = (i + 1) % N; m = Math.max(m, Math.abs(rate[j] - rate[i]) / ((tm[i] + tm[j]) / 2) / mr / 60); } return m; }
 function strideConstant(reg, name, L, N = 600) {
   const z = [], dt = L / N; for (let i = 0; i <= N; i++) { const s = sampleClips([[0, name]], i * dt, {seed: 3, clips: reg, variant: 0, phase: 0}).sample, k = r6Fk(s); z.push({L: k.leftFoot.p, R: k.rightFoot.p}); }
   const v = []; for (let i = 0; i < N; i++) { const a = z[i], b = z[i + 1], lo = Math.min(a.L[1], a.R[1]); v.push(Math.max(0, ...['L', 'R'].filter(k => a[k][1] - lo <= SHARE && b[k][1] - Math.min(b.L[1], b.R[1]) <= SHARE).map(k => -(b[k][2] - a[k][2]) / dt))); }
@@ -230,10 +234,11 @@ function strideConstant(reg, name, L, N = 600) {
   const warp = (P, w) => { const d = P.vf.map(x => 1 - w + w * x / P.mean), S = d.reduce((x, y) => x + y, 0), ta = [0]; d.forEach(x => ta.push(ta[ta.length - 1] + x / S));
     return u => { u -= Math.floor(u); let lo = 0, hi = N; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ta[m] <= u) lo = m; else hi = m; } return (lo + (u - ta[lo]) / (ta[lo + 1] - ta[lo])) / N; }; };
   let pick = null, best = null;
-  for (const bl of CONST_BLURS) { const P = plan(bl); reg[name].travel = lt => P.mean * lt; reg[name].gPhase = ph => ph * P.G;
-    for (const w of CONST_W) { reg[name].fn = u => base(warp(P, w)(u)); const cm = footSlide(reg, name).maxCm, c = {P, w, cm}; if (!best || cm < best.cm) best = c; if (cm <= SLIDE_MAX_CM_R2C * CONST_MARGIN) { pick = c; break; } }
+  const blurs = WARP_FORCE.blur != null ? [WARP_FORCE.blur] : CONST_BLURS, ws = WARP_FORCE.w != null ? [WARP_FORCE.w] : CONST_W;
+  for (const bl of blurs) { const P = plan(bl); reg[name].travel = lt => P.mean * lt; reg[name].gPhase = ph => ph * P.G;
+    for (const w of ws) { reg[name].fn = u => base(warp(P, w)(u)); const cm = footSlide(reg, name).maxCm, c = {P, w, cm}; if (!best || cm < best.cm) best = c; if (cm <= SLIDE_MAX_CM_R2C * CONST_MARGIN) { pick = c; break; } }
     if (pick) break; }
-  pick ??= best; const {P, w} = pick; reg[name].fn = u => base(warp(P, w)(u)); reg[name].travel = lt => P.mean * lt; reg[name].gPhase = ph => ph * P.G; reg[name].warpPick = {blur: P.bl, w, slideCm: +pick.cm.toFixed(2)};
+  pick ??= best; const {P, w} = pick; reg[name].fn = u => base(warp(P, w)(u)); reg[name].travel = lt => P.mean * lt; reg[name].gPhase = ph => ph * P.G; reg[name].warpPick = {blur: P.bl, w, slideCm: +pick.cm.toFixed(2), rough: +warpRough(P, w, L).toFixed(3)};
   return {speed: P.mean, travel: lt => P.mean * lt, gPhase: ph => ph * P.G, K: null, a: w};
 }
 // ---- R2b2 GAIT: start / cruise / stop of a travel clip (opt-in; the scene moves the actor by g.travel(t)) -----------------------

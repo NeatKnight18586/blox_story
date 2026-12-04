@@ -22,4 +22,5 @@ test('the plan runs a wanted job only when its inputs changed (or force / no ear
   p = plan('golden movesheet lock force', now, {golden: 'g1', move: 'm1', lock: 'l1'}); assert.deepEqual(p.run, {golden: true, move: true, lock: true});
   p = plan('city1b', now, {}); assert.equal(p.gates, false); assert.equal(p.collect, false); assert.deepEqual(p.run, {golden: false, move: false, lock: false});
   p = plan('goldencheck', now, {}); assert.deepEqual(p.run, {golden: false, move: false, lock: true});
+  p = plan('gates sweep', now, {}); assert.deepEqual(p.run, {golden: false, move: false, lock: false}); assert.equal(p.gates, true); assert.equal(p.collect, true);
 });

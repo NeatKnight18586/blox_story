@@ -21,6 +21,10 @@ on:
 permissions:
   contents: write
 
+defaults:
+  run:
+    shell: bash   # bash -eo pipefail: a failing gate piped through tee fails the step
+
 concurrency:
   group: farm-${{ github.ref }}
   cancel-in-progress: false
@@ -56,23 +60,21 @@ jobs:
       - uses: ./.github/actions/farm-setup
         with: {render: 'false'}
       - name: "Pure-maths gates (no render): move gate, v2:smooth (constant-travel warp pick), walk curves"
+        env: {LINE: '${{ needs.plan.outputs.line }}'}
         run: |
           mkdir -p review/move; rc=0
           node scripts/v2/movegate.js --json review/move/movegate.json | tee review/move/movegate.txt || rc=1
           node scripts/v2/smoothgate.js --json review/move/smoothgate.json --keys review/move/walk-keys.txt | tee review/move/smoothgate.txt || rc=1
           node scripts/v2/smoothgate.js --old | tee review/move/smoothgate-old.txt || true
           node scripts/v2/walkcurves.js --out review/move || true
+          if echo "$LINE" | grep -qw sweep; then node scripts/v2/warpsweep.js --out review/move/warpsweep.txt || true; fi
           exit $rc
+      - name: Stage the gate results (artifact root = the repo root)
+        if: always()
+        run: mkdir -p out && cp --parents review/move/movegate.* review/move/smoothgate* review/move/walk-keys.txt review/move/walk-curves.* review/move/warpsweep.txt out/ 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
-        with:
-          name: gates-out
-          path: |
-            review/move/movegate.*
-            review/move/smoothgate*
-            review/move/walk-keys.txt
-            review/move/walk-curves.*
-          retention-days: 3
+        with: {name: gates-out, path: out, retention-days: 3}
 
   golden:
     needs: [plan, gates]
@@ -90,17 +92,12 @@ jobs:
           python3 scripts/v2/lookmetrics.py review/golden/golden-sheet.png --tiles 3x1 --json review/golden/look.json | tee review/golden/look.txt || true
           rc=0; node scripts/v2/framecheck.js --golden --out review/golden/framecheck.json | tee review/golden/framecheck.txt || rc=1
           exit $rc
+      - name: Stage the golden results (artifact root = the repo root)
+        if: always()
+        run: mkdir -p out && cp --parents review/golden/*.json review/golden/*.png review/golden/look.txt review/golden/framecheck.txt renders/golden/*.png out/
       - uses: actions/upload-artifact@v4
         if: always()
-        with:
-          name: golden-out
-          path: |
-            review/golden/*.json
-            review/golden/*.png
-            review/golden/*.txt
-            !review/golden/goldencheck*
-            renders/golden/*.png
-          retention-days: 3
+        with: {name: golden-out, path: out, retention-days: 3}
 
   flight:
     needs: [plan, gates]
@@ -138,20 +135,13 @@ jobs:
           mkdir -p renders/move-look renders/move-keep
           for f in 0030 0090 0150 0210 0270 0330 0390 0450 0510 0570; do cp renders/move-clip/F$f.png renders/move-look/ 2>/dev/null || true; cp renders/move-clip/F$f.png renders/move-keep/ 2>/dev/null || true; done
           python3 scripts/v2/lookmetrics.py renders/move-look --json review/move/look.json | tee review/move/look.txt || true
+      - name: Stage the move results (artifact root = the repo root; the gate files are the gates job's)
+        if: always()
+        run: |
+          mkdir -p out && cp --parents review/move/move* review/move/look.* review/move/walk-side.png renders/move-keep/*.png out/ 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
-        with:
-          name: move-out
-          path: |
-            review/move
-            !review/move/movegate.*
-            !review/move/smoothgate*
-            !review/move/walk-keys.txt
-            !review/move/walk-curves.*
-            !review/move/camgate.*
-            !review/move/cam-curves.*
-            renders/move-keep/*.png
-          retention-days: 3
+        with: {name: move-out, path: out, retention-days: 3}
 
   lock:
     needs: [plan, gates]
@@ -168,14 +158,12 @@ jobs:
           if [ ! -f review/golden/baseline/baseline.json ] || echo "$LINE" | grep -qw rebaseline; then node scripts/v2/goldencheck.js --update | tee review/golden/goldencheck-update.txt || rc=1; fi
           [ $rc = 0 ] && { node scripts/v2/goldencheck.js | tee review/golden/goldencheck.txt || rc=1; }
           exit $rc
+      - name: Stage the lock results (artifact root = the repo root)
+        if: always()
+        run: mkdir -p out && cp --parents -r review/golden/baseline out/ 2>/dev/null; cp --parents review/golden/goldencheck*.txt out/ 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
-        with:
-          name: lock-out
-          path: |
-            review/golden/baseline
-            review/golden/goldencheck*.txt
-          retention-days: 3
+        with: {name: lock-out, path: out, retention-days: 3}
 
   collect:
     needs: [plan, gates, golden, flight, move, lock]
@@ -193,7 +181,7 @@ jobs:
       - name: Put the artifacts back in the tree; encode the flight
         run: |
           ls art 2>/dev/null || true
-          for d in art/*/; do [ -d "$d" ] && cp -a "$d." ./; done
+          for d in art/*/; do case "$d" in art/flight-*) ;; *) cp -a "$d." ./ ;; esac; done
           if ls art/flight-*/ >/dev/null 2>&1; then mkdir -p renders/golden-flight; for d in art/flight-*/; do cp -a "$d." renders/golden-flight/; done
             ls renders/golden-flight | wc -l
             ffmpeg -y -loglevel error -framerate 60 -i renders/golden-flight/F%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart review/golden/S2-flight.mp4; fi

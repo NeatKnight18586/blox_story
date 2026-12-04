@@ -28,7 +28,7 @@ export const hashJob = (name, list = null, read) => hashFiles(trackedFiles(JOBS[
 export function plan(line, now, stamped) {
   const force = /\bforce\b/.test(line), want = Object.fromEntries(Object.keys(JOBS).map(k => [k, WANT[k].test(line)])), run = {}, why = {};
   for (const k of Object.keys(JOBS)) { run[k] = want[k] && (force || !stamped[k] || stamped[k] !== now[k]); why[k] = !want[k] ? 'not requested' : run[k] ? (force ? 'force' : !stamped[k] ? 'no earlier result' : 'inputs changed') : 'inputs unchanged: the committed result stands'; }
-  const any = Object.values(want).some(Boolean);
+  const any = Object.values(want).some(Boolean) || /\bgates\b/.test(line);   // `gates` alone: only the pure-maths job (+ `sweep`: the warp sweep) and the collect commit
   return {run, why, gates: any, collect: any, flight: run.golden};
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
