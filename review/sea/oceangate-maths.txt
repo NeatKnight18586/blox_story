@@ -1,0 +1,6 @@
+floating    PASS {"samples":308480,"minSubmerged":0.516,"minFreeboard":1.407}
+inverse     PASS {"samples":4000,"maxError":0.0000767}
+swirl       PASS {"flow1":11.691,"flowHalf":5.845,"flow0":0}
+camera      PASS {"frames":360,"pos":{"worst":0.4,"at":167,"fails":0},"aim":{"worst":0.176,"at":229,"fails":0},"maxSpeed":77.95,"maxAimDegPerS":35.8}
+transition  PASS {"frames":360,"crossing":[275,294],"crossingFrames":19,"continuity":{"worst":0.304,"at":275,"fails":0}}
+OCEAN GATE PASS
