@@ -46,7 +46,8 @@ export function judge(fr, {build = BUILD} = {}) {
   const ang = j => fr.slice(0, -1).map((x, i) => logR(mmT(x.rel[j], fr[i + 1].rel[j]))), joints = {};
   for (const j of JOINTS) joints[j] = continuity(ang(j), FLOOR_DEG);
   joints.rootRot = continuity(fr.slice(0, -1).map((x, i) => logR(mmT(x.R0, fr[i + 1].R0))), FLOOR_DEG);
-  const rootVel = continuity(fr.slice(0, -1).map((x, i) => sub(fr[i + 1].p, x.p)), FLOOR_STUD);
+  // R2c: the ground-plane travel (x, z): the root's vertical bob is the clip's own authored pelvis motion (the steady camera ignores it) and at a constant ground speed it alone sets the median, so it is judged by the joint gates, not here
+  const rootVel = continuity(fr.slice(0, -1).map((x, i) => [fr[i + 1].p[0] - x.p[0], 0, fr[i + 1].p[2] - x.p[2]]), FLOOR_STUD);
   let gap = 0, pen = 0, below = 0, corner = 0, slide = 0, slideAt = -1, lean = 0, hip = 0;
   fr.forEach((x, i) => { gap = Math.max(gap, ...Object.values(jointGaps(x.s, build))); pen = Math.max(pen, limbPenetration(x.s, build).max);
     const L = x.k.leftFoot.p, R = x.k.rightFoot.p; below = Math.min(below, L[1], R[1]); corner = Math.min(corner, lowestR6(x.s, build));   // R2c: every corner of both legs (the swing foot included), not only the foot point

@@ -29,7 +29,7 @@ if (import.meta.url === new URL(process.argv[1], 'file://').href || process.argv
   // 1. renders
   const g = run('node', ['scripts/v2/golden.js', '--out', DIR, '--stills', `${DIR}/stills`, '--n', '1', '--w', '540', '--h', '960', '--flight', `${DIR}/flight`]);
   if (g.status !== 0) { console.log('FAIL golden render'); process.exit(1); }
-  const gj = JSON.parse(readFileSync(`${DIR}/golden.json`, 'utf8')), fb = gj.build?.fallbacks ?? [];
+  const gj = JSON.parse(readFileSync(`${DIR}/golden.json`, 'utf8')), fb = (gj.build?.fallbacks ?? []).filter(f => !/^prop /.test(f));   // a coded prop (golden_flag has no CC0 model) is the farm's own build, not a missing texture
   if (fb.length && !ALLOW) { console.log(`NOT THE FARM: the render used ${fb.length} fallbacks (${fb.slice(0, 3).join('; ')}…): run golden:check on the farm (request line \`roblox facepack goldencheck\`)`); process.exit(2); }
   // 2. lookmetrics
   run('python3', ['scripts/v2/golden-sheet.py', '--dir', `${DIR}/stills`, '--out', DIR, '--n', '3']);

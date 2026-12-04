@@ -99,7 +99,8 @@ if (MODE === 'clip') {
   const gdir = new URL('../golden/', import.meta.url); let loc = await json(new URL('plaza.json', gdir)); if (loc.extends) loc = mergeLocation(await json(new URL(loc.extends, gdir)), loc);
   const manifest = await json(new URL('renders/cache/assets/manifest.json', base)).catch(() => ({materials: {}, hdri: {}, models: {}})), S = await json(new URL('shots.json', gdir)), fallbacks = [];
   if ((loc.backdrop?.type === 'groundedSkybox' || loc.backdrop?.type === 'hdri') && !manifest.hdri?.[loc.backdrop.hdri]) { fallbacks.push('hdri: gradient sky'); loc.backdrop = {type: 'sky', top: '#6f9fd8', horizon: '#dfe8ef', ground: '#8a8478'}; loc.sun = {...loc.sun, az: 200, el: 48}; }
-  const L = await buildLocation(scene, renderer, loc, {base, manifest}); L.sun.shadow.radius = 3;
+  const L = await buildLocation(scene, renderer, loc, {base, manifest}); L.sun.shadow.radius = 3; L.sun.intensity *= 1.35; scene.add(new T.HemisphereLight('#e4f0ff', '#c4b2a3', .5));
+  // R2c: the move-test light (owner: fix the light, not the exposure; round 1 measured luma .378 / colourfulness 27.9 at the plaza's sun): sun x1.35 + a weak sky fill
   // R2c: no per-clip exposure lift (R2b raised it 1.75x to rescue a dark crowd); the D14 light / mid crowd passes lookmetrics at the default exposure
   const post = createPost(renderer), FPS = 60, DUR = 10, MARK = [-2, 0, 24.5];
   // ---- the hero's performance (times in seconds). The narration line is a test line; its word timings drive the pose and the flaps.
