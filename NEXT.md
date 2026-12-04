@@ -6,6 +6,7 @@ Quality bar: Volze / SensBloxx. Blocky R6 Roblox kids in a world that looks rend
 Owner: Mark. He gives the idea and approves every decision; Claude proposes options. Narration is written in chat, never by Claude Code.
 
 ## Where we are (update this block every session)
+- STORY CRAFT (2026-12-04, owner-approved): docs/STORY_CRAFT.md is required reading for every episode session (hook, middle, end, sound, 12-point script scorecard). Owner decisions D16 hero = the red-bear-beanie candidate (fix accessory fit + update style lock/baseline first), D17 crowd = real Roblox outfits per episode, D18 frame-0 spectacle, D19 echo-and-invert endings + optional opener, D20 Mark decides every open choice. Fool Night PAUSED; next = pirate episode (detailed fleet, one kraken that makes the whirlpool), story ideation first.
 - Last shipped: E2 "99 Nights in the Forest" (2026-12-03). 60 % stayed-to-watch, felt boring → post-mortem in PRODUCTION §G2–G3.
 - NOW: R2a faces + fixes built (below), then R2b animations; look/camera sprint S1–S3 (docs/STUDY_VOLZE.md §9), engine freeze lifted for it. S1 LOOK + S1b done; S2 CAMERA built (below); next S3 DENSITY + HOOK.
 - S1 LOOK built (2026-12-03): opt-in `spec.look5` (engine/look5.js) + golden fixture engine/fixtures/golden (farm: `assets/realism.request` line `golden`). S1 = LOOK FAIL; owner review: confetti crowd, sock-puppet creature.
