@@ -1,8 +1,0 @@
-R2b2 review files rendered LOCALLY in the session container (2026-12-04), not on the farm: the push did not start the assets workflow.
-walk-side.png + move-test.mp4 + move-test-sheet.png use the local fallbacks: gradient sky instead of the HDRI, coded props, no CC0
-ground / wall textures, no Roblox face pack or crowd hair (faces = our v6 set). The motion is the real R2b2 motion; the look is not
-the farm look, so lookmetrics was not measured on these frames. The farm request (assets/realism.request: roblox facepack movesheet)
-re-renders all of it with the studio look + the face pack and runs smoothgate, movegate, lookmetrics.
-Gates (local, Town Story Engine clips at the pinned commit): smoothgate PASS 11/11 (R2b registry: FAIL 11/11), movegate PASS,
-R6 joints every rendered frame PASS (gap 0, pen .067), walk slide 1.0 cm, run 1.4 cm, feet never below the floor, walk root ≤ 1.35°,
-walk hips −25…+42°, npm test green, v2:test 460 + 93 green, no Roblox files tracked PASS.
