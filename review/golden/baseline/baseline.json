@@ -1,0 +1,66 @@
+{
+ "note": "R2c golden baseline (docs/STYLE_LOCK.md): lookmetrics medians + the pictures G1-G3, G5 at 0.9 / 2.9 / 5.4 s (270 x 480). Re-baseline only with the owner's approval.",
+ "look": {
+  "median": {
+   "luma": 0.4409607742273865,
+   "rms_contrast": 0.19890745329381762,
+   "tonal_range": 0.6235294117647059,
+   "colourfulness": 32.57882868554594,
+   "saturation": 0.2357656539982248,
+   "detail": 1517.8967136534316
+  },
+  "bands": {
+   "luma": [
+    0.38,
+    0.62
+   ],
+   "rms_contrast": [
+    0.17,
+    0.26
+   ],
+   "tonal_range": [
+    0.58,
+    0.8
+   ],
+   "colourfulness": [
+    28,
+    60
+   ],
+   "saturation": [
+    0.18,
+    0.38
+   ],
+   "detail": [
+    400,
+    99999
+   ]
+  }
+ },
+ "drift": {
+  "luma": 0.03,
+  "rms_contrast": 0.02,
+  "tonal_range": 0.04,
+  "colourfulness": 4,
+  "saturation": 0.03,
+  "detail": 0.2
+ },
+ "hero": {
+  "k": {
+   "wide": 0.9525
+  },
+  "log": {
+   "wide": {
+    "k": 0.9525,
+    "luma0": 0.256,
+    "shot": "G1_superwide"
+   }
+  }
+ },
+ "build": {
+  "crowd": 392,
+  "props": {
+   "models": 38,
+   "coded": 3
+  }
+ }
+}

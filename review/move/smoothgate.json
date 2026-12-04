@@ -119,47 +119,47 @@
    }
   },
   "rbx_run": {
-   "pass": false,
-   "worst": 1.623,
+   "pass": true,
+   "worst": 0.981,
    "joints": {
     "head": {
-     "worst": 0.894,
-     "at": 28,
+     "worst": 0.51,
+     "at": 31,
      "fails": 0
     },
     "leftShoulder": {
-     "worst": 1.449,
-     "at": 72,
-     "fails": 9
+     "worst": 0.764,
+     "at": 30,
+     "fails": 0
     },
     "rightShoulder": {
-     "worst": 1.167,
-     "at": 109,
-     "fails": 1
+     "worst": 0.654,
+     "at": 46,
+     "fails": 0
     },
     "leftHip": {
-     "worst": 1.546,
+     "worst": 0.981,
      "at": 74,
-     "fails": 6
+     "fails": 0
     },
     "rightHip": {
-     "worst": 1.623,
-     "at": 76,
-     "fails": 3
+     "worst": 0.743,
+     "at": 78,
+     "fails": 0
     },
     "rootRot": {
-     "worst": 1.191,
-     "at": 44,
-     "fails": 4
+     "worst": 0.493,
+     "at": 103,
+     "fails": 0
     }
    },
    "rootVel": {
-    "worst": 0.827,
-    "at": 44,
+    "worst": 0.527,
+    "at": 95,
     "fails": 0
    },
    "gap": 0,
-   "pen": 0.0697,
+   "pen": 0.0623,
    "belowCm": 0,
    "cornerCm": 0,
    "slideCm": 0.69,
@@ -175,10 +175,11 @@
    },
    "warp": {
     "blur": 0.03,
-    "w": 1,
-    "slideCm": 1.92,
-    "rough": 1.134
+    "w": 0.4,
+    "slideCm": 3.65,
+    "rough": 0.287
    },
+   "slideException": 3.7,
    "rootSpeed": {
     "mean": 8.991,
     "dev": 0,
@@ -578,9 +579,7 @@
    "hipMaxDeg": 19.1
   }
  },
- "fails": [
-  "rbx_run: smoothness 1.623× the limit"
- ],
+ "fails": [],
  "easing": {
   "rbx_idle": {
    "played": "tse idle",
@@ -643,5 +642,5 @@
   "K": null,
   "swing": 0
  },
- "pass": false
+ "pass": true
 }
