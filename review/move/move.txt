@@ -1,15 +1,15 @@
-frame 0 4 s
-frame 60 68 s
-frame 120 132 s
-frame 180 196 s
-frame 240 260 s
-frame 300 325 s
-frame 360 389 s
-frame 420 453 s
-frame 480 518 s
-frame 540 582 s
-PASS joints (every rendered frame: gap 0.0000, pen 0.0792)
-PASS moveGate (slide {"rbx_walk":{"speed":8.94,"maxCm":0.87,"meanCm":0.22,"brushCm":10.9},"rbx_run":{"speed":9.88,"maxCm":1.77,"meanCm":0.57,"brushCm":16.4}})
+frame 0 3 s
+frame 60 59 s
+frame 120 114 s
+frame 180 171 s
+frame 240 227 s
+frame 300 282 s
+frame 360 340 s
+frame 420 397 s
+frame 480 454 s
+frame 540 510 s
+PASS joints (every rendered frame: gap 0.0000, pen 0.0673)
+PASS moveGate (slide {"rbx_walk":{"speed":5.72,"maxCm":1.69,"meanCm":0.76,"brushCm":6.9},"rbx_run":{"speed":8.99,"maxCm":1.58,"meanCm":0.8,"brushCm":15.9}})
 PASS surface
 PASS clips (11)
 PASS crowd (3/3)

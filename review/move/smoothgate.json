@@ -549,11 +549,13 @@
  "easing": {
   "rbx_idle": {
    "played": "tse idle",
-   "styles": "none"
+   "styles": "none",
+   "byId": "no easing field (digest predates R2b2 or no Pose easing)"
   },
   "rbx_walk": {
    "played": "tse walk",
-   "styles": "none"
+   "styles": "none",
+   "byId": "no easing field (digest predates R2b2 or no Pose easing)"
   },
   "rbx_run": {
    "played": "tse run",
@@ -561,35 +563,43 @@
   },
   "rbx_jump": {
    "played": "tse jump",
-   "styles": "none"
+   "styles": "none",
+   "byId": "no easing field (digest predates R2b2 or no Pose easing)"
   },
   "rbx_sit": {
    "played": "tse sit",
-   "styles": "none"
+   "styles": "none",
+   "byId": "no easing field (digest predates R2b2 or no Pose easing)"
   },
   "rbx_climb": {
    "played": "tse climb",
-   "styles": "none"
+   "styles": "none",
+   "byId": "no easing field (digest predates R2b2 or no Pose easing)"
   },
   "rbx_wave": {
    "played": "tse wave",
-   "styles": "none"
+   "styles": "none",
+   "byId": "no easing field (digest predates R2b2 or no Pose easing)"
   },
   "rbx_point": {
    "played": "tse point",
-   "styles": "none"
+   "styles": "none",
+   "byId": "no easing field (digest predates R2b2 or no Pose easing)"
   },
   "rbx_cheer": {
    "played": "tse cheer",
-   "styles": "none"
+   "styles": "none",
+   "byId": "no easing field (digest predates R2b2 or no Pose easing)"
   },
   "rbx_dance": {
    "played": "tse dance",
-   "styles": "none"
+   "styles": "none",
+   "byId": "no easing field (digest predates R2b2 or no Pose easing)"
   },
   "rbx_laugh": {
    "played": "tse laugh",
-   "styles": "none"
+   "styles": "none",
+   "byId": "no easing field (digest predates R2b2 or no Pose easing)"
   }
  },
  "walk": {

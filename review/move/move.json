@@ -27,15 +27,15 @@
    },
    "rbx_run": {
     "gap": 0,
-    "pen": 0.0786,
+    "pen": 0.067,
     "source": "tse run",
-    "worst": "adult_f f67"
+    "worst": "adult_f f51"
    },
    "rbx_jump": {
     "gap": 0,
-    "pen": 0.0195,
+    "pen": 0.0167,
     "source": "tse jump",
-    "worst": "adult_f f82"
+    "worst": "adult_f f106"
    },
    "rbx_sit": {
     "gap": 0,
@@ -44,39 +44,39 @@
    },
    "rbx_climb": {
     "gap": 0,
-    "pen": 0.0668,
+    "pen": 0.0526,
     "source": "tse climb",
-    "worst": "adult_m f73"
+    "worst": "adult_f f72"
    },
    "rbx_wave": {
     "gap": 0,
-    "pen": 0.0277,
+    "pen": 0.021,
     "source": "tse wave",
-    "worst": "adult_m f112"
+    "worst": "adult_f f114"
    },
    "rbx_point": {
     "gap": 0,
     "pen": 0.0204,
     "source": "tse point",
-    "worst": "adult_f f60"
+    "worst": "adult_m f60"
    },
    "rbx_cheer": {
     "gap": 0,
-    "pen": 0.0791,
+    "pen": 0.0581,
     "source": "tse cheer",
-    "worst": "youth f112"
+    "worst": "adult_f f88"
    },
    "rbx_dance": {
     "gap": 0,
-    "pen": 0.0798,
+    "pen": 0.0477,
     "source": "tse dance",
-    "worst": "adult_f f100"
+    "worst": "adult_m f46"
    },
    "rbx_laugh": {
     "gap": 0,
     "pen": 0.0796,
     "source": "tse laugh",
-    "worst": "adult_f f41"
+    "worst": "adult_f f33"
    }
   },
   "poses": {
@@ -123,16 +123,16 @@
   },
   "slide": {
    "rbx_walk": {
-    "speed": 8.94,
-    "maxCm": 0.87,
-    "meanCm": 0.22,
-    "brushCm": 10.9
+    "speed": 5.72,
+    "maxCm": 1.69,
+    "meanCm": 0.76,
+    "brushCm": 6.9
    },
    "rbx_run": {
-    "speed": 9.88,
-    "maxCm": 1.77,
-    "meanCm": 0.57,
-    "brushCm": 16.4
+    "speed": 8.99,
+    "maxCm": 1.58,
+    "meanCm": 0.8,
+    "brushCm": 15.9
    }
   },
   "fails": [],
@@ -200,21 +200,33 @@
     "rest",
     "o",
     "a",
-    "u",
+    "mbp",
     "e",
-    "mbp"
+    "u"
    ]
   },
   "gates": {
-   "gap": 9.930136612989092e-16,
-   "pen": 0.07900297378814924,
+   "gap": 1.7798229048217483e-15,
+   "pen": 0.058353024294197975,
    "frames": 168
   },
   "surface": {
    "bad": [],
    "faceDecalIsPack": true
   },
-  "seconds": 7.115,
+  "seconds": 6.062,
+  "errors": []
+ },
+ "side": {
+  "runs": [
+   "before (R2b): the R2b walk + dead stop at 2.0 s",
+   "after (R2b2): smooth keys, ±42° hips, ramp up, stop on a foot plant"
+  ],
+  "gates": {
+   "gap": 1.3322676295501878e-15,
+   "pen": 0,
+   "frames": 24
+  },
   "errors": []
  },
  "clip": {
@@ -239,29 +251,36 @@
     "o",
     "a",
     "mbp",
-    "e",
-    "u"
+    "u",
+    "e"
    ]
   },
   "fallbacks": [
    "prop golden_flag: coded"
   ],
   "gates": {
-   "gap": 1.7902648837571973e-15,
-   "pen": 0.07921998552962617,
+   "gap": 1.790180836524724e-15,
+   "pen": 0.06729254929964057,
    "frames": 4200
   },
   "crowdMax": 3,
   "cap": 3,
   "walk": {
-   "D": 15.49991349581309,
-   "speed": 8.939320302212131
+   "D": 8.023021271011613,
+   "speed": 5.719324715091896,
+   "r2b2": true,
+   "gait": {
+    "ts": 1.7,
+    "Td": 0.3,
+    "tStop": 2,
+    "rate": 1
+   }
   },
   "timeline": [
    "0.0 rbx_idle neutral",
-   "0.5 rbx_walk neutral",
-   "1.0 rbx_walk neutral",
-   "1.5 rbx_walk neutral",
+   "0.5 rbx_walk@gait0.200-2.000 neutral",
+   "1.0 rbx_walk@gait0.200-2.000 neutral",
+   "1.5 rbx_walk@gait0.200-2.000 neutral",
    "2.0 rbx_idle neutral",
    "2.5 rbx_idle neutral|e",
    "3.0 rbx_idle neutral|rest",
@@ -280,7 +299,7 @@
    "9.5 rbx_idle happy"
   ],
   "frames": 600,
-  "seconds": 649.711,
+  "seconds": 570.735,
   "errors": []
  },
  "pass": {
