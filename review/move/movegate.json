@@ -26,9 +26,9 @@
   },
   "rbx_run": {
    "gap": 0,
-   "pen": 0.0711,
+   "pen": 0.0759,
    "source": "tse run",
-   "worst": "adult_m f70"
+   "worst": "adult_f f69"
   },
   "rbx_jump": {
    "gap": 0,
@@ -130,9 +130,9 @@
   },
   "rbx_run": {
    "speed": 8.99,
-   "maxCm": 2.16,
-   "meanCm": 0.4,
-   "brushCm": 34.6,
+   "maxCm": 1.92,
+   "meanCm": 0.56,
+   "brushCm": 36.9,
    "belowCm": 0
   }
  },

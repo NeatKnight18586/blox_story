@@ -114,50 +114,50 @@
   },
   "rbx_run": {
    "pass": false,
-   "worst": 2.203,
+   "worst": 1.623,
    "joints": {
     "head": {
-     "worst": 1.195,
-     "at": 29,
-     "fails": 2
+     "worst": 0.894,
+     "at": 28,
+     "fails": 0
     },
     "leftShoulder": {
-     "worst": 1.668,
-     "at": 78,
-     "fails": 6
+     "worst": 1.449,
+     "at": 72,
+     "fails": 9
     },
     "rightShoulder": {
-     "worst": 1.034,
-     "at": 29,
+     "worst": 1.167,
+     "at": 109,
      "fails": 1
     },
     "leftHip": {
-     "worst": 1.726,
-     "at": 78,
-     "fails": 7
+     "worst": 1.546,
+     "at": 74,
+     "fails": 6
     },
     "rightHip": {
-     "worst": 2.203,
-     "at": 29,
-     "fails": 5
+     "worst": 1.623,
+     "at": 76,
+     "fails": 3
     },
     "rootRot": {
-     "worst": 1.193,
-     "at": 57,
-     "fails": 6
+     "worst": 1.191,
+     "at": 44,
+     "fails": 4
     }
    },
    "rootVel": {
-    "worst": 1.488,
-    "at": 43,
+    "worst": 1.487,
+    "at": 90,
     "fails": 5
    },
    "gap": 0,
-   "pen": 0.074,
+   "pen": 0.0697,
    "belowCm": 0,
    "cornerCm": 0,
-   "slideCm": 1.61,
-   "slideAt": 133,
+   "slideCm": 0.69,
+   "slideAt": 13,
    "rootMaxDeg": 26.2,
    "hipMaxDeg": 87.4,
    "gait": {
@@ -568,7 +568,7 @@
  },
  "fails": [
   "rbx_walk: smoothness 1.03× the limit",
-  "rbx_run: smoothness 2.203× the limit"
+  "rbx_run: smoothness 1.623× the limit"
  ],
  "easing": {
   "rbx_idle": {
