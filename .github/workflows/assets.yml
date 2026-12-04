@@ -78,7 +78,7 @@ jobs:
             npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
             node scripts/v2/roblox-sheet.js --out review/roblox ${{ contains(steps.req.outputs.line, 'candidates') && '--candidates hair' || '' }} || true
           fi
-          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586.noreply.github.com"
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           if [ -f review/faces/facepack-tree.json ] && ${{ contains(steps.req.outputs.line, 'facepack') }}; then python3 scripts/v2/facepack-contact.py --out renders/faces-contact || true; fi
           if [ -f review/faces/facepack-tree.json ] && ${{ contains(steps.req.outputs.line, 'faceascii') }}; then python3 scripts/v2/facepack-ascii.py $(echo '${{ steps.req.outputs.line }}' | grep -o 'only=[^ ]*' | sed 's/^only=/--only /; s/_/ /g') || true; fi
           git add review/roblox; [ -d review/faces ] && git add review/faces
@@ -98,7 +98,7 @@ jobs:
           node scripts/v2/city-gate.js --phase 1b --out renders/city1b-farm --sight review/city/1B-farm-sightlines.json
           python3 scripts/v2/city-sheet.py --phase 1b --dir renders/city1b-farm --sight review/city/1B-farm-sightlines.json --notes review/city/1B-notes.json --out review/city/1B-farm-sheet.png
           python3 -c "import json; print(json.load(open('review/city/1B-farm-sightlines.json'))['textures'])"
-          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586.noreply.github.com"
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           git add review/city/1B-farm-sightlines.json review/city/1B-farm-sheet.png assets/LICENSES.md
           git diff --cached --quiet || { git commit -m "City 1B: farm gate stills with CC0 textures (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git push origin HEAD:${{ github.ref_name }}; }
       - name: City 1C gate with CC0 textures (farm stills + sheet; statue / windows / paving / hero door measures)
@@ -111,7 +111,7 @@ jobs:
           node scripts/v2/city-gate.js --phase 1c --out renders/city1c-farm --sight review/city/1C-farm-sightlines.json
           python3 scripts/v2/city-sheet.py --phase 1c --dir renders/city1c-farm --sight review/city/1C-farm-sightlines.json --notes review/city/1C-notes.json --out review/city/1C-farm-sheet.png
           python3 -c "import json; d=json.load(open('review/city/1C-farm-sightlines.json')); print(d['textures']); [print(k, v['anchor'], v['pass'], v.get('checks'), v.get('measures', {}).get('paving')) for k, v in d['shots'].items()]"
-          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586.noreply.github.com"
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           git add review/city/1C-farm-sightlines.json review/city/1C-farm-sheet.png assets/LICENSES.md
           git diff --cached --quiet || { git commit -m "City 1C: farm gate stills with CC0 textures (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git push origin HEAD:${{ github.ref_name }}; }
       - name: Look Signature gate with CC0 textures (key-art stills A/B/C, measures, bench, motion clip)
@@ -124,7 +124,7 @@ jobs:
           node scripts/v2/tex4.js; node scripts/v2/matcap4.js
           node scripts/v2/look-gate.js --out renders/look-farm --review review/city --prefix LOOK
           python3 scripts/v2/look-sheet.py --dir renders/look-farm --measures review/city/LOOK-measures.json --out review/city/LOOK-sheet.png --crops review/city/LOOK-crops.png
-          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586.noreply.github.com"
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           git add review/city/LOOK-measures.json review/city/LOOK-sheet.png review/city/LOOK-crops.png review/city/LOOK-motion.mp4 assets/LICENSES.md engine/fixtures/city/look.json
           git diff --cached --quiet || { git commit -m "Look Signature: farm key-art stills A/B/C + motion with CC0 textures (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git push origin HEAD:${{ github.ref_name }}; }
       - name: City 1D gate with CC0 textures (all key-art anchors 270 × 480, gate rows phone + bench, look B)
@@ -136,7 +136,7 @@ jobs:
           node scripts/v2/tex4.js; node scripts/v2/matcap4.js
           node scripts/v2/city1d-gate.js --out renders/city1d-farm --review review/city
           python3 scripts/v2/city1d-sheet.py --dir renders/city1d-farm --measures review/city/1D-measures.json --out-all review/city/1D-keyart-all.png --out review/city/1D-sheet.png
-          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586.noreply.github.com"
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           git add review/city/1D-measures.json review/city/1D-keyart-all.png review/city/1D-sheet.png assets/LICENSES.md engine/fixtures/city/gate1d.json
           git diff --cached --quiet || { git commit -m "City 1D: farm gate (all key art + harbor/beach rows, look B) with CC0 textures (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git push origin HEAD:${{ github.ref_name }}; }
       - name: City 1E gate with CC0 textures + hero trees (all key art 270 × 480, gate rows phone + bench, bayNorth time-of-day, look B)
@@ -151,7 +151,7 @@ jobs:
           node scripts/v2/city1e-gate.js --out renders/city1e-farm --review review/city
           python3 scripts/v2/city1e-sheet.py --dir renders/city1e-farm --measures review/city/1E-measures.json --out-all review/city/1E-keyart-all.png --out review/city/1E-sheet.png --out-tod review/city/1E-tod.png
           python3 -c "import json; d=json.load(open('review/city/1E-measures.json')); print(d['pass']); print(d['fails']); print(json.dumps(d.get('trees'))[:1500])"
-          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586.noreply.github.com"
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           git add review/city/1E-measures.json review/city/1E-keyart-all.png review/city/1E-sheet.png review/city/1E-tod.png assets/LICENSES.md engine/fixtures/city/gate1e*.json
           git diff --cached --quiet || { git commit -m "City 1E: farm gate (all key art + wild/suburb rows + time of day, look B) with CC0 textures + trees (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git push origin HEAD:${{ github.ref_name }}; }
       - name: City 1F gate with CC0 textures (Governor sheet + balcony, clock clip, anchor lock, time of day + crops, bench, meme-gap audio fixture; look B)
@@ -166,7 +166,7 @@ jobs:
           python3 scripts/v2/city1f-sheet.py --dir renders/city1f-farm --measures review/city/1F-measures.json --out review/city
           python3 scripts/v2/memegap.py --fixture --out review/city
           python3 -c "import json; d=json.load(open('review/city/1F-measures.json')); print(d['pass']); print(json.dumps(d.get('bench'))); print(json.dumps(d.get('tod')))"
-          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586.noreply.github.com"
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           git add review/city/1F-* assets/LICENSES.md engine/fixtures/city/gate1f*.json
           git diff --cached --quiet || { git commit -m "City 1F: farm gate (Governor, clock kit, anchor lock, time of day, look B) with CC0 textures (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: Fear Bell 1G gate with CC0 textures (creatures, cast, props, interiors, dome + fx clips, plazaWide bench; look B)
@@ -180,7 +180,7 @@ jobs:
           node scripts/v2/fearbell1g-gate.js --out renders/fearbell1g-farm --review review/fearbell
           python3 scripts/v2/fearbell1g-sheet.py --dir renders/fearbell1g-farm --measures review/fearbell/1G-measures.json --out review/fearbell
           python3 -c "import json; d=json.load(open('review/fearbell/1G-measures.json')); print(d['pass']); print(json.dumps(d.get('bench'))); print(json.dumps(d.get('rooms')))"
-          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586.noreply.github.com"
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           git add review/fearbell/1G-* assets/LICENSES.md engine/fixtures/fearbell/gate1g*.json
           git diff --cached --quiet || { git commit -m "Fear Bell 1G: farm gate (creatures, cast, props, interiors, dome + fx clips, bench; look B) with CC0 textures (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: LOOK V3 gate with CC0 textures (campsite day / night / rain, stone head hero materials, faces, outline strip, timing)
@@ -193,7 +193,7 @@ jobs:
           node engine/fixtures/look3/make-look3.js
           node scripts/v2/look3-gate.js --measures review/look3/look3-farm-measures.json --out renders/look3
           python3 scripts/v2/look3-sheet.py --measures review/look3/look3-farm-measures.json --out review/look3/look-sheet-farm.png
-          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586.noreply.github.com"
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           git add review/look3/look-sheet-farm.png review/look3/look3-farm-measures.json
           git diff --cached --quiet || { git commit -m "LOOK V3: farm sheet with CC0 textures (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: S1 LOOK / S2 CAMERA golden set with CC0 textures + models (palette stills 1080x1920, G5 flight, s/frame, sheets, lookmetrics, framecheck)
@@ -211,7 +211,7 @@ jobs:
           python3 scripts/v2/lookmetrics.py review/golden/golden-sheet.png --tiles 3x1 --json review/golden/look.json || true
           node scripts/v2/framecheck.js --golden --out review/golden/framecheck.json | tee review/golden/framecheck.txt || true
           if ${{ contains(steps.req.outputs.line, 'facesheet') }}; then mkdir -p review/faces; node scripts/v2/facesheet.js --out review/faces ${{ contains(steps.req.outputs.line, 'movesheet') && '--px 260 --cols 6 --visemes' || '' }} | tee review/faces/facesheet.txt || true; fi
-          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586.noreply.github.com"
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           git add review/golden assets/LICENSES.md; [ -d review/faces ] && git add review/faces
           git diff --cached --quiet || { git commit -m "S2 CAMERA: farm golden set (palette stills + G5 flight) with CC0 textures + models (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       # R2b MOVEMENT / R2c LOOK + STYLE LOCK moved to .github/workflows/farm.yml (parallel jobs, own time budgets, request file assets/farm.request)
@@ -227,7 +227,7 @@ jobs:
           pip install --break-system-packages pillow >/dev/null 2>&1 || pip install pillow
           node scripts/v2/herohead.js --out review/hero --stills renders/hero | tee review/hero/head-gates.txt || true
           python3 scripts/v2/herohead-sheet.py --dir renders/hero --json review/hero/head.json --out review/hero/head-turntable.png
-          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586.noreply.github.com"
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           git add avatar-style/hero/hero-hair.glb review/hero
           git diff --cached --quiet || { git commit -m "HERO v2 H1a: hair GLB authored in Blender on the farm + head gates + turntable (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: HERO v2 H1b body + faces gates + turntable / faces / find-him sheets (request line golden herobody, the golden step runs first)
@@ -239,7 +239,7 @@ jobs:
           mkdir -p review/hero
           node scripts/v2/herobody.js --out review/hero --stills renders/hero | tee review/hero/body-gates.txt || true
           python3 scripts/v2/herobody-sheet.py --dir renders/hero --golden renders/golden --out review/hero
-          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586.noreply.github.com"
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           git add review/hero
           git diff --cached --quiet || { git commit -m "HERO v2 H1b: farm body + faces gates, sheets, golden re-render (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: Realism spike (farm numbers + sheet)
@@ -273,6 +273,6 @@ jobs:
       - name: Commit review material (never the assets)
         if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox')) || inputs.measure || inputs.blender
         run: |
-          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586.noreply.github.com"
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           git add review/realism assets/LICENSES.md
           git diff --cached --quiet || { git commit -m "Phase R: farm realism numbers + sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git push origin HEAD:${{ github.ref_name }}; }
