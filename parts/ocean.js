@@ -34,7 +34,7 @@ export const OCEAN = {
       under: {color: '#3a5a5f', far: 50, shafts: .9}, lantern: .3, ev: 0},
     night: {key: {az: 150, el: 24, color: '#c3d3ff', I: 1.5, disc: .99955, discK: 9, glow: .35, moon: true}, amb: '#6a80ad', ambI: 1.15, ground: '#22303e',
       sky: {hdri: null, top: '#0f1e44', hor: '#6a84ad', tint: '#ffffff', stars: 1, clouds: {cover: .45, scale: 1.1, lit: .8, alpha: .85, color: '#33425f'}}, fog: {color: '#5f789f', near: 160, far: 760, top: .09},
-      water: {deep: '#172d36', scatter: '#55707a', foam: '#b9c3cf', amb: .8, refl: .85, spec: .5}, under: {color: '#2b414d', far: 44, shafts: .55}, lantern: 1.6, ev: 0},
+      water: {deep: '#122630', scatter: '#6a8a92', foam: '#b9c3cf', amb: 1.05, refl: .85, spec: .5}, under: {color: '#2b414d', far: 44, shafts: .55}, lantern: 1.6, ev: 0},
     morning: {key: {az: 112, el: 19, color: '#ffe6c6', I: 3.2, disc: .9995, discK: 4, glow: .35}, amb: '#a7b8c8', ambI: 1.3, ground: '#5d6660',
       sky: {hdri: null, top: '#6a90c0', hor: '#dcdfd6', tint: '#ffffff', clouds: {cover: .5, scale: 1.3, lit: .55, alpha: .9, color: '#aab2bc'}},
       fog: {color: '#c6cdc8', near: 140, far: 700, top: .08}, water: {deep: '#264b4e', scatter: '#719283', foam: '#f1f2ee', amb: 1.45, refl: .8},
@@ -331,7 +331,8 @@ void main() {
     for (int i = 0; i < OC_MAXK; i++) { if (i >= ocWakeN) break; float th = ocHullHit(vW, R, i); if (th >= 0.) { refl = ocHullCol * (.55 + .45 * smoothstep(0., 1.5, vW.y + R.y * th - ocWake2[i].w)); break; } }
     // 3. height ramp: troughs deep teal, crests lighter + greener (thin water lit through), diffuse light shades the slopes (luminance only: the hue stays)
     float nl = dot(N0, ocKeyDir), lum = dot(ocKeyCol, vec3(.2126, .7152, .0722));
-    vec3 body = mix(ocDeep, ocScatter, .12 + .8 * pow(hN, 1.6) * ocCrest) * ocAmb * (.7 + .3 * N0.y) * (1. + 2.2 * clamp(nl - ocKeyDir.y, -.3, .3) * min(lum, 1.5));
+    float tilt = clamp(nl - ocKeyDir.y, -.35, .35) / max(length(ocKeyDir.xz), .2);   // the swell's slope toward the key (luminance only: the hue stays teal)
+    vec3 body = mix(ocDeep, ocScatter, .04 + 1.05 * pow(hN, 1.4) * ocCrest) * ocAmb * (.7 + .3 * N0.y) * (1. + 3.2 * tilt * clamp(lum, .6, 1.5));
     float back = pow(max(dot(-V.xz, kd), 0.), 3.) * hN * hN;
     body += ocScatter * ocKeyCol * (.12 * back + .05 * max(ocKeyDir.y, 0.)) * hN;
     col = mix(body * shade, refl, F);
