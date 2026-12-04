@@ -32,7 +32,7 @@ concurrency:
 jobs:
   assets:
     runs-on: ubuntu-24.04
-    timeout-minutes: 170
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -197,7 +197,7 @@ jobs:
           git add review/look3/look-sheet-farm.png review/look3/look3-farm-measures.json
           git diff --cached --quiet || { git commit -m "LOOK V3: farm sheet with CC0 textures (run ${{ github.run_id }})"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: S1 LOOK / S2 CAMERA golden set with CC0 textures + models (palette stills 1080x1920, G5 flight, s/frame, sheets, lookmetrics, framecheck)
-        if: inputs.golden || (github.event_name == 'push' && contains(steps.req.outputs.line, 'golden'))
+        if: inputs.golden || (github.event_name == 'push' && contains(steps.req.outputs.line, 'herobody'))   # R2c: the golden set itself runs in farm.yml; here only as the first step of the herobody line
         run: |
           npm ci
           npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
@@ -214,46 +214,7 @@ jobs:
           git config user.name "blox-farm"; git config user.email "actions@users.noreply.github.com"
           git add review/golden assets/LICENSES.md; [ -d review/faces ] && git add review/faces
           git diff --cached --quiet || { git commit -m "S2 CAMERA: farm golden set (palette stills + G5 flight) with CC0 textures + models (run ${{ github.run_id }})"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
-      - name: R2b MOVEMENT review (Roblox clips on our R6 rig + spring story poses; move sheet, 10 s 60 fps phone clip, gates; request line `roblox movesheet`)
-        if: github.event_name == 'push' && contains(steps.req.outputs.line, 'movesheet')
-        run: |
-          npm ci
-          npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
-          pip install --break-system-packages pillow numpy opencv-python-headless >/dev/null 2>&1 || pip install pillow numpy opencv-python-headless
-          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
-          node scripts/v2/tex4.js; node scripts/v2/matcap4.js
-          mkdir -p review/move
-          node scripts/v2/movegate.js --json review/move/movegate.json | tee review/move/movegate.txt || true
-          node scripts/v2/smoothgate.js --json review/move/smoothgate.json --keys review/move/walk-keys.txt | tee review/move/smoothgate.txt || true   # R2b2 smoothness gate
-          node scripts/v2/smoothgate.js --old | tee review/move/smoothgate-old.txt || true
-          node scripts/v2/walkcurves.js --out review/move || true
-          node scripts/v2/movesheet.js --out review/move --frames renders/move-clip | tee review/move/move.txt || true
-          python3 scripts/v2/sheet.py review/move/move-test.mp4 --every-sec 1 --out review/move/move-test-sheet.png || true
-          mkdir -p renders/move-look; for f in 0030 0090 0150 0210 0270 0330 0390 0450 0510 0570; do cp renders/move-clip/F$f.png renders/move-look/ 2>/dev/null || true; done
-          python3 scripts/v2/lookmetrics.py renders/move-look --json review/move/look.json | tee review/move/look.txt || true
-          git config user.name "blox-farm"; git config user.email "actions@users.noreply.github.com"
-          git add review/move
-          if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
-          git diff --cached --quiet || { git commit -m "R2b MOVEMENT: farm move sheet + phone clip + gates (run ${{ github.run_id }})"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
-      - name: R2c LOOK + STEADY CAMERA + STYLE LOCK (request line `roblox facepack golden movesheet r2c`; the golden + movesheet steps run first) - camera gate, cam-curves, review sheet, golden baseline + golden:check
-        if: github.event_name == 'push' && contains(steps.req.outputs.line, 'r2c')
-        run: |
-          npm ci
-          npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
-          pip install --break-system-packages pillow numpy opencv-python-headless >/dev/null 2>&1 || pip install pillow numpy opencv-python-headless
-          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
-          node scripts/v2/tex4.js; node scripts/v2/matcap4.js
-          mkdir -p review/move review/golden
-          node scripts/v2/camgate.js --move review/move/move.json --golden review/golden/golden.json --json review/move/camgate.json | tee review/move/camgate.txt || true
-          node scripts/v2/camcurves.js --out review/move && python3 scripts/v2/camcurves.py --json review/move/cam-curves.json --out review/move/cam-curves.png || true
-          python3 scripts/v2/r2c-review.py --before renders/before --stills renders/golden --flight renders/golden-flight --move renders/move-clip --out review/golden/R2c-review.png || true
-          node scripts/v2/goldencheck.js --update | tee review/golden/goldencheck-update.txt || true
-          node scripts/v2/goldencheck.js | tee review/golden/goldencheck.txt || true
-          rm -f review/golden/R2c-pair.png
-          git config user.name "blox-farm"; git config user.email "actions@users.noreply.github.com"
-          git add review/golden review/move
-          if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
-          git diff --cached --quiet || { git commit -m "R2c: farm look fixes + steady camera + golden baseline (run ${{ github.run_id }})"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
+      # R2b MOVEMENT / R2c LOOK + STYLE LOCK moved to .github/workflows/farm.yml (parallel jobs, own time budgets, request file assets/farm.request)
       - name: HERO v2 hair authored in Blender (bpy script → one GLB) + head gates + turntable sheet
         if: inputs.herohair || (github.event_name == 'push' && contains(steps.req.outputs.line, 'herohair'))
         run: |

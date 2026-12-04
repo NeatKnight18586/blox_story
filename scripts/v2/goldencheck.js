@@ -1,8 +1,8 @@
 // scripts/v2/goldencheck.js — R2c GOLDEN CHECK (`npm run golden:check`; docs/STYLE_LOCK.md, owner 2026-12-04). The style lock is enforced by re-rendering the golden set
 // G1-G5 (engine/fixtures/golden: three 540 x 960 stills + the 6 s 60 fps flight) and comparing it with the committed baseline (review/golden/baseline/):
-//   1. renders        scripts/v2/golden.js (stills + flight frames + camera poses)
+//   1. renders        scripts/v2/golden.js (the 3 stills + the 3 flight frames of the baseline + all camera poses)
 //   2. lookmetrics    the golden sheet inside the Volze bands (docs/STUDY_VOLZE.md V1) AND no drift past DRIFT of the baseline medians
-//   3. framecheck     scripts/v2/framecheck.js --golden: 0 FAIL (palette, face cut, blob, occlusion, hero visible, sweater colour, stability, character surface, joints)
+//   3. framecheck     scripts/v2/framecheck.js --golden --quick (flight gates every 30th frame; the golden job runs them every 4th-6th): 0 FAIL (palette, face cut, blob, occlusion, hero visible, sweater colour, stability, character surface, joints)
 //   4. camera         scripts/v2/camgate.js: G5 camera position + aim continuous
 //   5. perceptual     scripts/v2/goldendiff.py: every baseline picture (G1, G2, G3 and G5 at 0.9 / 2.9 / 5.4 s) within mean dE 2.0, worst tile 8.0, dHash 12
 // The set needs the farm cache (CC0 textures + HDRI, Roblox hair / props / face pack): a render with fallbacks is not comparable → exit 2 ("run it on the farm").
@@ -27,7 +27,7 @@ if (import.meta.url === new URL(process.argv[1], 'file://').href || process.argv
   const fails = [], R = {fails};
   rmSync(DIR, {recursive: true, force: true}); mkdirSync(`${DIR}/stills`, {recursive: true});
   // 1. renders
-  const g = run('node', ['scripts/v2/golden.js', '--out', DIR, '--stills', `${DIR}/stills`, '--n', '1', '--w', '540', '--h', '960', '--flight', `${DIR}/flight`]);
+  const g = run('node', ['scripts/v2/golden.js', '--out', DIR, '--stills', `${DIR}/stills`, '--n', '1', '--w', '540', '--h', '960', '--flight', `${DIR}/flight`, '--frames', Object.values(FLIGHT_FRAMES).join(',')]);   // R2c farm: only the 3 flight frames the baseline holds (the full 360-frame flight is the golden job's)
   if (g.status !== 0) { console.log('FAIL golden render'); process.exit(1); }
   const gj = JSON.parse(readFileSync(`${DIR}/golden.json`, 'utf8')), fb = (gj.build?.fallbacks ?? []).filter(f => !/^prop /.test(f));   // a coded prop (golden_flag has no CC0 model) is the farm's own build, not a missing texture
   if (fb.length && !ALLOW) { console.log(`NOT THE FARM: the render used ${fb.length} fallbacks (${fb.slice(0, 3).join('; ')}…): run golden:check on the farm (request line \`roblox facepack goldencheck\`)`); process.exit(2); }
@@ -37,7 +37,7 @@ if (import.meta.url === new URL(process.argv[1], 'file://').href || process.argv
   const look = JSON.parse(readFileSync(`${DIR}/look.json`, 'utf8')), bj = existsSync(`${BASE}/baseline.json`) ? JSON.parse(readFileSync(`${BASE}/baseline.json`, 'utf8')) : null;
   const lf = lookJudge(look.median, look.bands, UPDATE ? null : bj?.look?.median); R.look = {median: look.median, fails: lf}; console.log(`${lf.length ? 'FAIL' : 'PASS'} lookmetrics${bj && !UPDATE ? ' (bands + drift)' : ' (bands)'}: ${JSON.stringify(Object.fromEntries(Object.entries(look.median).map(([k, v]) => [k, +v.toFixed(3)])))}${lf.length ? ' → ' + lf.join('; ') : ''}`); fails.push(...lf.map(x => 'lookmetrics: ' + x));
   // 3. framecheck
-  const fc = run('node', ['scripts/v2/framecheck.js', '--golden', '--out', `${DIR}/framecheck.json`]); if (fc.status !== 0) fails.push('framecheck: FAIL (see the lines above)');
+  const fc = run('node', ['scripts/v2/framecheck.js', '--golden', '--quick', '--out', `${DIR}/framecheck.json`]); if (fc.status !== 0) fails.push('framecheck: FAIL (see the lines above)');
   // 4. camera
   const cg = camGate({goldenPath: `${DIR}/golden.json`}); R.camera = cg; console.log(`${cg.pass ? 'PASS' : 'FAIL'} camera smoothness G5${cg.fails.length ? ': ' + cg.fails.join('; ') : ''}`); fails.push(...cg.fails.map(x => 'camera: ' + x));
   // 5. perceptual: the pictures to compare, at 270 x 480

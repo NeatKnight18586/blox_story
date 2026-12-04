@@ -1,0 +1,226 @@
+name: farm
+
+# R2c PARALLEL FARM (owner 2026-12-04). The golden set, the move test and the style lock render as separate jobs, each with its own time budget;
+# the flight renders as 4 shards; one `collect` job gathers the artifacts and commits ONCE.
+#   plan      reads assets/farm.request (first line) and hashes the inputs of every render job (scripts/v2/farminputs.js): a job runs only when its inputs
+#             changed since the last committed result (stamp files review/golden/.inputs-golden, review/golden/.inputs-lock, review/move/.inputs-move); `force` runs all wanted.
+#   gates     the pure-maths gates (no render): move gate, v2:smooth with the constant-travel warp pick. A FAIL stops the render jobs (they `need` it).
+#   golden    3 stills 1080x1920 + sheet + lookmetrics + framecheck --golden (every flight gate)        keyword `golden`
+#   flight    the G5 flight, 4 shards of 90 frames (270x480, 60 fps)                                    with golden
+#   move      the 10 s 60 fps move test + sheets + lookmetrics                                          keyword `movesheet`
+#   lock      golden:check: 3 stills + 3 flight frames vs review/golden/baseline (writes it when absent or on `rebaseline`)   keyword `lock` / `r2c`
+#   collect   camgate, cam-curves, R2c-review.png, the flight mp4, stamps, ONE commit, the wall time
+# Request keywords: golden · movesheet · lock (r2c) · rebaseline · force. The Roblox + CC0 caches come from the legacy workflow (assets.yml, line `roblox`).
+on:
+  workflow_dispatch:
+    inputs:
+      line: {description: 'request line, e.g. "golden movesheet lock force" (default: the first line of assets/farm.request)', type: string, default: ''}
+  push:
+    paths: ['assets/farm.request']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: farm-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      line: ${{ steps.p.outputs.line }}
+      gates: ${{ steps.p.outputs.gates }}
+      collect: ${{ steps.p.outputs.collect }}
+      flight: ${{ steps.p.outputs.flight }}
+      run_golden: ${{ steps.p.outputs.run_golden }}
+      run_move: ${{ steps.p.outputs.run_move }}
+      run_lock: ${{ steps.p.outputs.run_lock }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env: {LINE_IN: '${{ inputs.line }}'}
+        run: |
+          LINE="$LINE_IN"; [ -n "$LINE" ] || LINE="$(head -n1 assets/farm.request 2>/dev/null | tr -d '\r')"
+          node scripts/v2/farminputs.js plan "$LINE" | tee plan.txt >> "$GITHUB_OUTPUT"
+          { echo '### farm plan'; echo; echo "request: \`$LINE\`"; echo; grep -E '^(run|why)_' plan.txt | sed 's/^/- /'; } >> "$GITHUB_STEP_SUMMARY"
+
+  gates:
+    needs: plan
+    if: needs.plan.outputs.gates == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {render: 'false'}
+      - name: "Pure-maths gates (no render): move gate, v2:smooth (constant-travel warp pick), walk curves"
+        run: |
+          mkdir -p review/move; rc=0
+          node scripts/v2/movegate.js --json review/move/movegate.json | tee review/move/movegate.txt || rc=1
+          node scripts/v2/smoothgate.js --json review/move/smoothgate.json --keys review/move/walk-keys.txt | tee review/move/smoothgate.txt || rc=1
+          node scripts/v2/smoothgate.js --old | tee review/move/smoothgate-old.txt || true
+          node scripts/v2/walkcurves.js --out review/move || true
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gates-out
+          path: |
+            review/move/movegate.*
+            review/move/smoothgate*
+            review/move/walk-keys.txt
+            review/move/walk-curves.*
+          retention-days: 3
+
+  golden:
+    needs: [plan, gates]
+    if: needs.plan.outputs.run_golden == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+      - name: Golden stills + sheet + lookmetrics + framecheck --golden (every flight gate)
+        run: |
+          mkdir -p review/golden
+          node scripts/v2/golden.js --out review/golden --stills renders/golden
+          python3 scripts/v2/golden-sheet.py --dir renders/golden --out review/golden --n 3 --old review/golden/H1d-phone-390.png --review R2c-pair.png --crop-still G2
+          python3 scripts/v2/lookmetrics.py review/golden/golden-sheet.png --tiles 3x1 --json review/golden/look.json | tee review/golden/look.txt || true
+          rc=0; node scripts/v2/framecheck.js --golden --out review/golden/framecheck.json | tee review/golden/framecheck.txt || rc=1
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: golden-out
+          path: |
+            review/golden/*.json
+            review/golden/*.png
+            review/golden/*.txt
+            !review/golden/goldencheck*
+            renders/golden/*.png
+          retention-days: 3
+
+  flight:
+    needs: [plan, gates]
+    if: needs.plan.outputs.run_golden == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        range: ['0-90', '90-180', '180-270', '270-360']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+      - name: G5 flight shard ${{ matrix.range }} (270x480 frames only; the stills are the golden job's)
+        run: node scripts/v2/golden.js --out renders/flight-meta --only NONE --flight renders/golden-flight --range ${{ matrix.range }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flight-${{ matrix.range }}
+          path: renders/golden-flight/*.png
+          retention-days: 3
+
+  move:
+    needs: [plan, gates]
+    if: needs.plan.outputs.run_move == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+      - name: Move test (10 s, 60 fps) + sheets + lookmetrics (the gates job already ran the maths)
+        run: |
+          mkdir -p review/move
+          node scripts/v2/movesheet.js --out review/move --frames renders/move-clip | tee review/move/move.txt
+          python3 scripts/v2/sheet.py review/move/move-test.mp4 --every-sec 1 --out review/move/move-test-sheet.png || true
+          mkdir -p renders/move-look renders/move-keep
+          for f in 0030 0090 0150 0210 0270 0330 0390 0450 0510 0570; do cp renders/move-clip/F$f.png renders/move-look/ 2>/dev/null || true; cp renders/move-clip/F$f.png renders/move-keep/ 2>/dev/null || true; done
+          python3 scripts/v2/lookmetrics.py renders/move-look --json review/move/look.json | tee review/move/look.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: move-out
+          path: |
+            review/move
+            !review/move/movegate.*
+            !review/move/smoothgate*
+            !review/move/walk-keys.txt
+            !review/move/walk-curves.*
+            !review/move/camgate.*
+            !review/move/cam-curves.*
+            renders/move-keep/*.png
+          retention-days: 3
+
+  lock:
+    needs: [plan, gates]
+    if: needs.plan.outputs.run_lock == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+      - name: golden:check (3 stills + 3 flight frames; the baseline is written when absent or on `rebaseline`)
+        env: {LINE: '${{ needs.plan.outputs.line }}'}
+        run: |
+          mkdir -p review/golden; rc=0
+          if [ ! -f review/golden/baseline/baseline.json ] || echo "$LINE" | grep -qw rebaseline; then node scripts/v2/goldencheck.js --update | tee review/golden/goldencheck-update.txt || rc=1; fi
+          [ $rc = 0 ] && { node scripts/v2/goldencheck.js | tee review/golden/goldencheck.txt || rc=1; }
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lock-out
+          path: |
+            review/golden/baseline
+            review/golden/goldencheck*.txt
+          retention-days: 3
+
+  collect:
+    needs: [plan, gates, golden, flight, move, lock]
+    if: always() && !cancelled() && needs.plan.outputs.collect == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: ./.github/actions/farm-setup
+      - name: The before pictures (the committed results, copied aside before the artifacts overwrite them)
+        run: mkdir -p renders/before; cp review/golden/golden-sheet.png review/golden/S2-flight.mp4 review/move/move-test.mp4 renders/before/ 2>/dev/null || true
+      - uses: actions/download-artifact@v4
+        with: {path: art}
+      - name: Put the artifacts back in the tree; encode the flight
+        run: |
+          ls art 2>/dev/null || true
+          for d in art/*/; do [ -d "$d" ] && cp -a "$d." ./; done
+          if ls art/flight-*/ >/dev/null 2>&1; then mkdir -p renders/golden-flight; for d in art/flight-*/; do cp -a "$d." renders/golden-flight/; done
+            ls renders/golden-flight | wc -l
+            ffmpeg -y -loglevel error -framerate 60 -i renders/golden-flight/F%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart review/golden/S2-flight.mp4; fi
+          rm -f review/golden/R2c-pair.png
+      - name: camgate, cam-curves, the review sheet
+        run: |
+          mkdir -p review/move review/golden
+          node scripts/v2/camgate.js --move review/move/move.json --golden review/golden/golden.json --json review/move/camgate.json | tee review/move/camgate.txt || true
+          node scripts/v2/camcurves.js --out review/move && python3 scripts/v2/camcurves.py --json review/move/cam-curves.json --out review/move/cam-curves.png || true
+          if [ "${{ needs.golden.result }}" = success ] && [ "${{ needs.flight.result }}" = success ] && [ "${{ needs.move.result }}" = success ]; then
+            python3 scripts/v2/r2c-review.py --before renders/before --stills renders/golden --flight renders/golden-flight --move renders/move-keep --out review/golden/R2c-review.png || true
+          else echo "R2c-review.png kept (golden + flight + move did not all render in this run)"; fi
+      - name: Stamps (a job that rendered clean records its input hash) and the wall time
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          git add review/golden review/move
+          [ "${{ needs.golden.result }}" = success ] && [ "${{ needs.flight.result }}" = success ] && node scripts/v2/farminputs.js stamp golden
+          [ "${{ needs.move.result }}" = success ] && node scripts/v2/farminputs.js stamp move
+          [ "${{ needs.lock.result }}" = success ] && node scripts/v2/farminputs.js stamp lock
+          S=$(gh api repos/${{ github.repository }}/actions/runs/${{ github.run_id }} --jq .run_started_at); W=$(( $(date +%s) - $(date -d "$S" +%s) ))
+          echo "farm wall time so far: $((W/60)) min $((W%60)) s (plan + gates + render jobs in parallel + collect)" | tee review/farm-time.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: ONE commit (never the Roblox files, D6)
+        run: |
+          git config user.name "blox-farm"; git config user.email "actions@users.noreply.github.com"
+          git add review/golden review/move review/farm-time.txt
+          if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
+          git diff --cached --quiet || { git commit -m "R2c farm: golden + move + style lock results (run ${{ github.run_id }})"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
+      - name: Red when any job failed
+        if: needs.gates.result == 'failure' || needs.golden.result == 'failure' || needs.flight.result == 'failure' || needs.move.result == 'failure' || needs.lock.result == 'failure'
+        run: echo "a farm job failed - see its log and the committed review files" && exit 1

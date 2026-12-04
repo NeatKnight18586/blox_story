@@ -73,7 +73,7 @@ export function scenario(reg, n, {old = false} = {}) {
 }
 export function smoothGate({old = false} = {}) {
   const {reg, found} = loadRbx2({old}), R = {found, old, clips: {}, fails: []};
-  for (const n of Object.keys(reg._sources)) { const sc = scenario(reg, n, {old}), j = judge(framesOf(reg, sc.track, sc.seconds, sc.travel)); R.clips[n] = {...j, ...(sc.gait ? {gait: sc.gait} : {})};
+  for (const n of Object.keys(reg._sources)) { const sc = scenario(reg, n, {old}), j = judge(framesOf(reg, sc.track, sc.seconds, sc.travel)); R.clips[n] = {...j, ...(sc.gait ? {gait: sc.gait} : {}), ...(reg[n].warpPick ? {warp: reg[n].warpPick} : {})};
     const lim = reg._r2c ? SLIDE_MAX_CM_R2C : SLIDE_MAX_CM;
     if (sc.cruise && reg._r2c) { const xs = Array.from({length: Math.round(sc.seconds * FPS) + 1}, (_, f) => sc.travel(f / FPS)), r = rootSpeed(xs, {from: Math.ceil(sc.cruise[0] * FPS), to: Math.floor(sc.cruise[1] * FPS)}); R.clips[n].rootSpeed = r; if (!r.pass) R.fails.push(`${n}: root speed pulses ${(r.dev * 100).toFixed(2)} % over the cruise`); }
     if (!j.pass) R.fails.push(`${n}: smoothness ${j.worst}× the limit`);
@@ -91,7 +91,7 @@ export function smoothGate({old = false} = {}) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const a = k => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; }, old = process.argv.includes('--old'), R = smoothGate({old}), out = a('--json');
   if (out) { mkdirSync(dirname(out), {recursive: true}); writeFileSync(out, JSON.stringify(R, null, 1)); }
-  for (const [n, c] of Object.entries(R.clips)) console.log(`${c.pass ? 'ok  ' : 'FAIL'} ${n.padEnd(10)} smooth ${String(c.worst).padEnd(6)} root ${c.rootVel.worst} joints ${Object.entries(c.joints).map(([k, v]) => k + ' ' + v.worst + (v.fails ? '@' + v.at : '')).join(' ')} | gap ${c.gap} pen ${c.pen} slide ${c.slideCm} cm below ${c.belowCm} cm hip ${c.hipMaxDeg}° root ${c.rootMaxDeg}°${c.gait ? ' gait ' + JSON.stringify(c.gait) : ''}`);
+  for (const [n, c] of Object.entries(R.clips)) console.log(`${c.pass ? 'ok  ' : 'FAIL'} ${n.padEnd(10)} smooth ${String(c.worst).padEnd(6)} root ${c.rootVel.worst} joints ${Object.entries(c.joints).map(([k, v]) => k + ' ' + v.worst + (v.fails ? '@' + v.at : '')).join(' ')} | gap ${c.gap} pen ${c.pen} slide ${c.slideCm} cm below ${c.belowCm} cm hip ${c.hipMaxDeg}° root ${c.rootMaxDeg}°${c.gait ? ' gait ' + JSON.stringify(c.gait) : ''}${c.warp ? ' warp ' + JSON.stringify(c.warp) : ''}`);
   console.log('easing carried by the source clips: ' + Object.entries(R.easing).map(([n, e]) => `${n} ${e.played}: ${e.styles}${e.byId ? ' | by id: ' + e.byId : ''}`).join('; '));
   if (process.argv.includes('--keys') && R.found) { const {keyTable} = await import('../../engine/rbxclips.js'), c = JSON.parse(readFileSync('assets/roblox/anims/r6.json', 'utf8')).walk, f = v => v.map(x => x.toFixed(0).padStart(4)).join('');
     const rows = keyTable(c).map(r => `${r.t.toFixed(3)} | ${['Torso', 'Left Leg', 'Right Leg', 'Left Arm', 'Right Arm'].map(p => f(r.raw[p] ?? [0, 0, 0])).join(' |')} || ${[r.ours.lean, r.ours.roll, r.ours.yaw].map(x => x.toFixed(1).padStart(5)).join('')} |${f(r.ours.lH)} |${f(r.ours.rH)} |${f(r.ours.lS)} |${f(r.ours.rS)}`);

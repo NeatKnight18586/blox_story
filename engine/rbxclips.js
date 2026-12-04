@@ -214,21 +214,27 @@ function strideTravel(reg, name, L, N = 600, K = null, amp = 1) {
 // R2c CONSTANT TRAVEL: the root moves at ONE ground speed (the mean stance speed of the clip, studs / s): travel(lt) = speed × lt, no pulse per step. The clip
 // plays on top; where the stance foot's backward speed in the root frame is not constant, the clip's TIME is warped inside the cycle (never its pose), by w ∈ [0, 1]:
 // the time spent per unit of phase ∝ (1 − w) + w · v(phase) / mean, so w = 1 makes the stance foot's speed exactly constant (slide 0, apart from the swing floor).
-// The smallest w whose planted-foot slide stays ≤ 90 % of SLIDE_MAX_CM_R2C (3 cm / frame) wins; the cycle's mean rate is untouched (the gait scales it with the speed).
+// The smallest w whose planted-foot slide stays ≤ 95 % of SLIDE_MAX_CM_R2C (3 cm / frame) wins (widest blur first, see CONST_BLURS); the cycle's mean rate is untouched (the gait scales it with the speed).
 // circular Gaussian blur (sigma in samples): the stance / swing edges of the foot speed would kink the time warp (a joint-acceleration pop)
-const CONST_BLUR = .06;
-function blurCirc(a, sg) { if (sg < 1) return a; const n = a.length, W = sg * 3, g = Array.from({length: 2 * W + 1}, (_, k) => Math.exp(-((k - W) ** 2) / (2 * sg * sg))), gs = g.reduce((x, y) => x + y, 0);
+// the pick: the SMOOTHEST warp whose planted-foot slide stays under SLIDE_MAX_CM_R2C (x CONST_MARGIN): the widest blur first, then the smallest warp weight w
+// (w = 0 plays the clip untouched; w = 1 follows the foot speed fully); a blur that cannot make the slide with any w gives way to the next, narrower one.
+export const CONST_BLURS = [.08, .06, .045, .03, .02], CONST_W = [0, .1, .2, .3, .4, .5, .6, .8, 1], CONST_MARGIN = .95;
+export function blurCirc(a, sg) { if (sg < 1) return a; const n = a.length, W = sg * 3, g = Array.from({length: 2 * W + 1}, (_, k) => Math.exp(-((k - W) ** 2) / (2 * sg * sg))), gs = g.reduce((x, y) => x + y, 0);
   return a.map((_, i) => g.reduce((acc, w, k) => acc + w * a[((i + k - W) % n + n) % n], 0) / gs); }
 function strideConstant(reg, name, L, N = 600) {
   const z = [], dt = L / N; for (let i = 0; i <= N; i++) { const s = sampleClips([[0, name]], i * dt, {seed: 3, clips: reg, variant: 0, phase: 0}).sample, k = r6Fk(s); z.push({L: k.leftFoot.p, R: k.rightFoot.p}); }
   const v = []; for (let i = 0; i < N; i++) { const a = z[i], b = z[i + 1], lo = Math.min(a.L[1], a.R[1]); v.push(Math.max(0, ...['L', 'R'].filter(k => a[k][1] - lo <= SHARE && b[k][1] - Math.min(b.L[1], b.R[1]) <= SHARE).map(k => -(b[k][2] - a[k][2]) / dt))); }
-  const mean0 = v.reduce((x, y) => x + y, 0) / N, vf = blurCirc(v.map(x => Math.max(x, TRAVEL_FLOOR * mean0)), Math.round(N * CONST_BLUR)), mean = vf.reduce((x, y) => x + y, 0) / N, G = mean * L, base = reg[name].fn;
-  if (!(mean > 1e-6)) return strideTravel(reg, name, L);   // a clip with no stance travel (not a walk)
-  const warp = w => { const d = vf.map(x => 1 - w + w * x / mean), S = d.reduce((x, y) => x + y, 0), ta = [0]; d.forEach(x => ta.push(ta[ta.length - 1] + x / S));
+  const mean0 = v.reduce((x, y) => x + y, 0) / N, base = reg[name].fn;
+  if (!(mean0 > 1e-6)) return strideTravel(reg, name, L);   // a clip with no stance travel (not a walk)
+  const plan = bl => { const vf = blurCirc(v.map(x => Math.max(x, TRAVEL_FLOOR * mean0)), Math.round(N * bl)), mean = vf.reduce((x, y) => x + y, 0) / N; return {bl, vf, mean, G: mean * L}; };
+  const warp = (P, w) => { const d = P.vf.map(x => 1 - w + w * x / P.mean), S = d.reduce((x, y) => x + y, 0), ta = [0]; d.forEach(x => ta.push(ta[ta.length - 1] + x / S));
     return u => { u -= Math.floor(u); let lo = 0, hi = N; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ta[m] <= u) lo = m; else hi = m; } return (lo + (u - ta[lo]) / (ta[lo + 1] - ta[lo])) / N; }; };
-  reg[name].travel = lt => mean * lt; reg[name].gPhase = ph => ph * G;
-  let w = 1; for (const k of [0, .1, .2, .3, .4, .5, .6, .8, 1]) { const th = warp(k); reg[name].fn = u => base(th(u)); w = k; if (footSlide(reg, name).maxCm <= SLIDE_MAX_CM_R2C * .9) break; }
-  return {speed: mean, travel: lt => mean * lt, gPhase: ph => ph * G, K: null, a: w};
+  let pick = null, best = null;
+  for (const bl of CONST_BLURS) { const P = plan(bl); reg[name].travel = lt => P.mean * lt; reg[name].gPhase = ph => ph * P.G;
+    for (const w of CONST_W) { reg[name].fn = u => base(warp(P, w)(u)); const cm = footSlide(reg, name).maxCm, c = {P, w, cm}; if (!best || cm < best.cm) best = c; if (cm <= SLIDE_MAX_CM_R2C * CONST_MARGIN) { pick = c; break; } }
+    if (pick) break; }
+  pick ??= best; const {P, w} = pick; reg[name].fn = u => base(warp(P, w)(u)); reg[name].travel = lt => P.mean * lt; reg[name].gPhase = ph => ph * P.G; reg[name].warpPick = {blur: P.bl, w, slideCm: +pick.cm.toFixed(2)};
+  return {speed: P.mean, travel: lt => P.mean * lt, gPhase: ph => ph * P.G, K: null, a: w};
 }
 // ---- R2b2 GAIT: start / cruise / stop of a travel clip (opt-in; the scene moves the actor by g.travel(t)) -----------------------
 // The cycle RATE follows the travel speed the way Roblox's Animate script scales the walk (AnimationTrack speed = speed / reference

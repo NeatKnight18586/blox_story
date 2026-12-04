@@ -1,0 +1,41 @@
+name: farm-setup
+description: R2c parallel farm - node, the CC0 + Roblox caches (never committed, D6), and the render tools. Used by every job of .github/workflows/farm.yml.
+inputs:
+  render: {description: 'install the browser, ffmpeg and the python image libs (false for the pure-maths gates job)', default: 'true'}
+  roblox: {description: 'restore the Roblox cache and stop when it is empty (D6: the clips exist only there)', default: 'true'}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with: {node-version: 22, cache: npm}
+    - name: Restore CC0 asset cache
+      uses: actions/cache@v4
+      with:
+        path: renders/cache/assets
+        key: cc0-${{ hashFiles('assets/realism.json') }}
+    - name: Poly Haven list (a cache hit downloads nothing)
+      shell: bash
+      run: python3 scripts/v2/fetch-assets.py && find renders/cache/assets -type f -size +25M -print -exec false {} +
+    - name: Restore the Roblox cache
+      id: rb
+      if: inputs.roblox == 'true'
+      uses: actions/cache/restore@v4
+      with:
+        path: assets/roblox
+        key: roblox-${{ hashFiles('data/roblox.json', 'scripts/v2/roblox-fetch.js', 'scripts/v2/roblox-tse-models.py') }}
+        restore-keys: roblox-
+    - name: Stop when the Roblox cache is empty
+      if: inputs.roblox == 'true' && steps.rb.outputs.cache-matched-key == ''
+      shell: bash
+      run: echo "::error::the Roblox cache is empty - run the legacy fetch once (assets/realism.request first line 'roblox', .github/workflows/assets.yml), then re-run the farm" && exit 1
+    - name: npm ci
+      shell: bash
+      run: npm ci
+    - name: Browser, ffmpeg, python libs, textures
+      if: inputs.render == 'true'
+      shell: bash
+      run: |
+        npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
+        pip install --break-system-packages pillow numpy opencv-python-headless >/dev/null 2>&1 || pip install pillow numpy opencv-python-headless
+        command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+        node scripts/v2/tex4.js; node scripts/v2/matcap4.js
