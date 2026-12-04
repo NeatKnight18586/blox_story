@@ -1,18 +1,18 @@
-frame 0 1 s
-frame 60 67 s
-frame 120 131 s
-frame 180 196 s
-frame 240 261 s
-frame 300 326 s
-frame 360 391 s
-frame 420 455 s
-frame 480 519 s
-frame 540 584 s
+frame 0 2 s
+frame 60 107 s
+frame 120 209 s
+frame 180 313 s
+frame 240 417 s
+frame 300 521 s
+frame 360 625 s
+frame 420 728 s
+frame 480 831 s
+frame 540 935 s
 PASS joints (every rendered frame: gap 0.0000, pen 0.0673)
-PASS moveGate (slide {"rbx_walk":{"speed":5.72,"maxCm":2.55,"meanCm":1.23,"brushCm":7,"belowCm":0},"rbx_run":{"speed":8.99,"maxCm":1.92,"meanCm":0.56,"brushCm":36.9,"belowCm":0}})
+FAIL moveGate (slide {"rbx_walk":{"speed":5.72,"maxCm":2.55,"meanCm":1.23,"brushCm":7,"belowCm":0},"rbx_run":{"speed":8.99,"maxCm":3.71,"meanCm":1.41,"brushCm":34.6,"belowCm":0}})
 PASS surface
 PASS clips (11)
 PASS crowd (3/3)
 PASS camera (camera position + aim continuous, root speed constant)
-PASS sweater (dE 2.92 vs #8F98BA, ≤ 6)
+PASS sweater (dE 2.58 vs #8F98BA, ≤ 6)
 PASS pack (visemes 6)

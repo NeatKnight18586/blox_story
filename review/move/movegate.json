@@ -26,9 +26,9 @@
   },
   "rbx_run": {
    "gap": 0,
-   "pen": 0.0759,
+   "pen": 0.0731,
    "source": "tse run",
-   "worst": "adult_f f69"
+   "worst": "adult_m f28"
   },
   "rbx_jump": {
    "gap": 0,
@@ -130,17 +130,19 @@
   },
   "rbx_run": {
    "speed": 8.99,
-   "maxCm": 1.92,
-   "meanCm": 0.56,
-   "brushCm": 36.9,
+   "maxCm": 3.71,
+   "meanCm": 1.41,
+   "brushCm": 34.6,
    "belowCm": 0
   }
  },
- "fails": [],
+ "fails": [
+  "rbx_run foot slide 3.71 cm/frame (R2c limit 3)"
+ ],
  "crowd": {
   "n": 40,
   "maxMoving": 4,
   "cap": 4
  },
- "pass": true
+ "pass": false
 }
