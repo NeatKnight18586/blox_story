@@ -19,11 +19,11 @@ export const OCEAN = {
   seas: {
     calm: {waves: [
       {dir: 20, L: 120, A: .85, s: .55}, {dir: -18, L: 74, A: .5, s: .6}, {dir: 52, L: 41, A: .26, s: .6},
-      {dir: -42, L: 17, A: .11, s: .7, chop: true}, {dir: 78, L: 9.3, A: .06, s: .7, chop: true}, {dir: 4, L: 5.6, A: .035, s: .6, chop: true}],
+      {dir: -61, L: 16.3, A: .11, s: .7, chop: true}, {dir: 27, L: 10.7, A: .06, s: .7, chop: true}, {dir: 109, L: 6.1, A: .035, s: .6, chop: true}],
       foam: [.24, .31], ripple: .55, resid: .85},
     swell: {waves: [
       {dir: 15, L: 140, A: 1.5, s: .7}, {dir: -22, L: 80, A: .8, s: .7}, {dir: 48, L: 45, A: .38, s: .7},
-      {dir: -40, L: 19, A: .16, s: .75, chop: true}, {dir: 80, L: 10, A: .08, s: .75, chop: true}, {dir: 2, L: 6, A: .045, s: .7, chop: true}],
+      {dir: -64, L: 18.1, A: .16, s: .75, chop: true}, {dir: 31, L: 11.3, A: .08, s: .75, chop: true}, {dir: 112, L: 6.7, A: .045, s: .7, chop: true}],
       foam: [.24, .35], ripple: .7, resid: .9},
   },
   // light presets (data): sun / moon key, ambient, sky (HDRI file in assets/hdri or a gradient), fog wall, water colours, underwater, lanterns
@@ -46,16 +46,17 @@ export const OCEAN = {
   // wind °, steepness = slope amplitude, speed × the dominant wave's phase speed), a stylised reflectance floor, GGX glints (roughness + the slope
   // variance the footprint filters away = Toksvig), crest / trough ramp, foam from folding remembered over ~2 s, hull contact / shadow / reflection.
   detail: {n: 256, comps: 120, layers: [{tile: 27, ang: 11, steep: .11, speed: .45}, {tile: 9.5, ang: -17, steep: .085, speed: .5}, {tile: 3.3, ang: 4, steep: .06, speed: .55}]},
-  look: {reflMin: .17, rough: .07, lanRough: .16, crest: 1, foamMemory: [0, .5, 1.05, 1.7], foamFade: 1.15},
+  look: {sat: .55, glintFoot: .35, reflMin: .17, rough: .07, lanRough: .16, crest: 1, foamMemory: [0, .5, 1.05, 1.7], foamFade: 1.15},
   ripple: {life: 5, speed: 2.6, speedK: .8},   // splash rings: front speed studs/s (+ speedK × strength), life s
   calm: {k: .3},                               // calm zone: wave amplitude × k inside (smooth edge from .6 radius to the radius)
 };
 
 // ---------- pure maths ----------
+// SEA-1c: chop phases are hashed random (no shared crest line from above), directions spread ~170°, wavelengths at non-integer ratios
 export function waveSet(sea = 'calm') {
   const S = typeof sea === 'string' ? OCEAN.seas[sea] : sea, N = S.waves.length;
   return S.waves.map((w, i) => { const a = w.dir * Math.PI / 180, k = 2 * Math.PI / w.L;
-    return {dx: Math.cos(a), dz: Math.sin(a), k, A: w.A, Q: w.s / (k * N), w: Math.sqrt(G * k), ph: ((i * 2.3999632) % (2 * Math.PI)), chop: !!w.chop}; });
+    return {dx: Math.cos(a), dz: Math.sin(a), k, A: w.A, Q: w.s / (k * N), w: Math.sqrt(G * k), ph: w.chop ? hash(i * 6.77 + 2.9) * 2 * Math.PI : ((i * 2.3999632) % (2 * Math.PI)), chop: !!w.chop}; });
 }
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 // the swirl warp: the wave field is sampled at p rotated about the centre by θ(r) = ω(r) · τ. A FLOW MAP with two phases (period OCEAN.swirl.period,
@@ -253,7 +254,7 @@ const WATER_FRAG = `
 #define OC_MAXS ${OCEAN.maxSplash}
 uniform vec3 ocDeep; uniform vec3 ocScatter; uniform vec3 ocFoamCol; uniform vec3 ocAmb; uniform vec2 ocFoamJ; uniform float ocAmpSum;
 uniform float ocReflK; uniform float ocSpecK; uniform vec4 ocLan[OC_MAXL]; uniform vec3 ocLanCol[OC_MAXL]; uniform int ocLanN; uniform vec4 ocWake[OC_MAXK]; uniform vec4 ocWake2[OC_MAXK]; uniform int ocWakeN; uniform float ocSwirlK;
-uniform sampler2D ocDetail; uniform vec4 ocDL[3]; uniform vec4 ocDL2[3]; uniform vec3 ocDVar; uniform vec4 ocLook; uniform vec4 ocFoamMem; uniform float ocFoamFade; uniform vec3 ocHullCol; uniform float ocCrest;
+uniform float ocSat; uniform float ocGlintFoot; uniform sampler2D ocDetail; uniform vec4 ocDL[3]; uniform vec4 ocDL2[3]; uniform vec3 ocDVar; uniform vec4 ocLook; uniform vec4 ocFoamMem; uniform float ocFoamFade; uniform vec3 ocHullCol; uniform float ocCrest;
 uniform vec4 ocSp[OC_MAXS]; uniform int ocSpN; uniform vec3 ocRip;
 varying vec3 vW; varying vec2 vP0;
 float ocD(float x) { return x * x; }
@@ -283,8 +284,8 @@ void main() {
   //    the slope variance it carried moves into the glint roughness (Toksvig), so glints stay stable instead of sparkling (no fireflies)
   vec2 wd = normalize(ocW[0].xy), wq = vec2(dot(q, wd), dot(q, vec2(-wd.y, wd.x))); vec2 sl = vec2(0.); float lost = 0., lace = 0.;
   for (int j = 0; j < 3; j++) { vec4 L = ocDL[j], L2 = ocDL2[j]; vec2 uv = vec2(L.y * wq.x - L.z * wq.y, L.z * wq.x + L.y * wq.y) / L.x - vec2(L2.x * ocTime / L.x, 0.);
-    float keep = 1. - smoothstep(L.x / 110., L.x / 26., fw); vec4 tx = texture2D(ocDetail, uv); vec2 s2 = (tx.xy * 2. - 1.) * L.w * ck;
-    s2 = vec2(L.y * s2.x + L.z * s2.y, -L.z * s2.x + L.y * s2.y); sl += s2 * keep; lost += (1. - keep * keep) * L.w * L.w * ck * ck * ocDVar.x;
+    float keep = 1. - smoothstep(L.x / 200., L.x / 64., fw); vec4 tx = texture2D(ocDetail, uv); vec2 s2 = (tx.xy * 2. - 1.) * L.w * ck;
+    s2 = vec2(L.y * s2.x + L.z * s2.y, -L.z * s2.x + L.y * s2.y); sl += s2 * keep;   // SEA-1c: shortest wavelength in the bake = tile/32 → keep 1 above ~6 px, 0 below 2 px of footprint lost += (1. - keep * keep) * L.w * L.w * ck * ck * ocDVar.x;
   }
   lace = texture2D(ocRippleU, vec2(wq.x / 64., wq.y / 17.)).z * .65 + texture2D(ocRippleU, vec2(wq.x / 19., wq.y / 6.) + .37).z * .35;   // foam break-up: tiling isotropic noise stretched along the wind, anchored to the water (q)
   vec2 slw = sl.x * wd + sl.y * vec2(-wd.y, wd.x);
@@ -335,9 +336,9 @@ void main() {
     vec3 body = mix(ocDeep, ocScatter, .04 + 1.05 * pow(hN, 1.4) * ocCrest) * ocAmb * (.7 + .3 * N0.y) * (1. + 3.2 * tilt * clamp(lum, .6, 1.5));
     float back = pow(max(dot(-V.xz, kd), 0.), 3.) * hN * hN;
     body += ocScatter * ocKeyCol * (.12 * back + .05 * max(ocKeyDir.y, 0.)) * hN;
-    col = mix(body * shade, refl, F);
+    col = mix(body * shade, refl, F); col = mix(vec3(dot(col, vec3(.2126, .7152, .0722))), col, ocSat);   // SEA-1c: muted sea (V1)
     // glints: GGX, roughness + the filtered slope variance (Toksvig); the key's glint is shadowed by the hulls; lanterns are rougher → long wavy streaks
-    float a2 = sqrt(ocLook.y * ocLook.y + lost); col += ocKeyCol * ocGGX(N, V, ocKeyDir, a2) * ocSpecK * step(0., ocKeyDir.y) * shade;
+    lost += ocGlintFoot * fw * fw; float a2 = sqrt(ocLook.y * ocLook.y + lost); col += ocKeyCol * ocGGX(N, V, ocKeyDir, a2) * ocSpecK * step(0., ocKeyDir.y) * shade;   // SEA-1c: lost += the pixel footprint's own slope variance
     for (int i = 0; i < OC_MAXL; i++) { if (i >= ocLanN) break; vec3 L = ocLan[i].xyz - vW; float d = length(L); L /= d;
       col += ocLanCol[i] * ocLan[i].w * (ocGGX(N, V, L, sqrt(ocD(ocLook.z * sqrt(ck)) + lost)) * 2.2 / (1. + d * d * .004) + .03 / (1. + d * d * .05)); }
     col = mix(col, ocFoamCol * (ocAmb + ocKeyCol * max(ocKeyDir.y, .05) * .5) * mix(1., shade, .6), foam * .9);
@@ -377,7 +378,7 @@ export async function createOcean(T, scene, renderer, spec = {}, {base = null} =
   u('ocRippleK', st.sea.ripple ?? .5); u('ocLan', Array.from({length: OCEAN.maxLanterns}, () => new T.Vector4())); u('ocLanCol', Array.from({length: OCEAN.maxLanterns}, () => new T.Color())); u('ocLanN', 0);
   u('ocWake', Array.from({length: OCEAN.maxWakes}, () => new T.Vector4())); u('ocWake2', Array.from({length: OCEAN.maxWakes}, () => new T.Vector4())); u('ocWakeN', 0); u('ocSwirlK', 0);
   u('ocSp', Array.from({length: OCEAN.maxSplash}, () => new T.Vector4())); u('ocSpN', 0); u('ocRip', new T.Vector3(OCEAN.ripple.life, OCEAN.ripple.speed, OCEAN.ripple.speedK));
-  const LK = {...OCEAN.look, ...(spec.look ?? {})}; u('ocLook', new T.Vector4(LK.reflMin, LK.rough, LK.lanRough, LK.debug ?? 0)); u('ocFoamMem', new T.Vector4(...LK.foamMemory)); u('ocFoamFade', LK.foamFade); u('ocCrest', LK.crest); u('ocHullCol', new T.Color());
+  const LK = {...OCEAN.look, ...(spec.look ?? {})}; u('ocLook', new T.Vector4(LK.reflMin, LK.rough, LK.lanRough, LK.debug ?? 0)); u('ocFoamMem', new T.Vector4(...LK.foamMemory)); u('ocFoamFade', LK.foamFade); u('ocSat', LK.sat); u('ocGlintFoot', LK.glintFoot); u('ocCrest', LK.crest); u('ocHullCol', new T.Color());
   u('ocDL', OCEAN.detail.layers.map(l => new T.Vector4(l.tile, Math.cos(l.ang * Math.PI / 180), Math.sin(l.ang * Math.PI / 180), l.steep)));
   u('ocDL2', OCEAN.detail.layers.map((l, i) => { const lam = l.tile / 6, c = Math.sqrt(G * lam / (2 * Math.PI)); return new T.Vector4(c * l.speed, 0, 0, 0); }));
   st.W.forEach((w, i) => { U.ocW.value[i].set(w.dx, w.dz, w.k, w.A); U.ocW2.value[i].set(w.Q, w.w, w.ph, w.chop ? 1 : 0); }); U.ocN.value = st.W.length;

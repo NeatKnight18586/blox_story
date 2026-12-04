@@ -31,6 +31,9 @@ BANDS = {
     "detail": (400, 99999),
 }
 
+# D-OCEAN-NIGHT (docs/STYLE_LOCK.md, owner-approved): night + dusk ocean frames (--night) use a darker band; saturation is unchanged.
+NIGHT_BANDS = dict(BANDS, luma=(0.12, 0.40), rms_contrast=(0.06, 0.26), tonal_range=(0.25, 0.80))
+
 
 def metrics(img):
     w = 270
@@ -77,6 +80,7 @@ def main():
     ap.add_argument("--tiles")
     ap.add_argument("--crop")
     ap.add_argument("--json")
+    ap.add_argument("--night", action="store_true", help="D-OCEAN-NIGHT band for night / dusk ocean frames")
     a = ap.parse_args()
     tiles = tuple(int(x) for x in a.tiles.lower().split("x")) if a.tiles else None
     crop = tuple(float(x) for x in a.crop.split(",")) if a.crop else None
@@ -85,17 +89,18 @@ def main():
         print("no frames")
         sys.exit(2)
     rows = [metrics(f) for f in frames]
+    bands = NIGHT_BANDS if a.night else BANDS
     med = {k: float(np.median([r[k] for r in rows])) for k in BANDS}
     fails = 0
     print(f"lookmetrics  n={len(rows)}  (reference = Volze medians)")
-    for k, (lo, hi) in BANDS.items():
+    for k, (lo, hi) in bands.items():
         ok = lo <= med[k] <= hi
         fails += not ok
         print(f"  {k:14s} {med[k]:8.3f}   ref {REFERENCE[k]:8.3f}   band {lo}-{hi if hi < 99999 else 'up'}   {'PASS' if ok else 'FAIL'}")
-    print(f"LOOK {'PASS' if fails == 0 else 'FAIL'} ({fails} of {len(BANDS)} out of band)")
+    print(f"LOOK {'PASS' if fails == 0 else 'FAIL'} ({fails} of {len(bands)} out of band)")
     if a.json:
         with open(a.json, "w") as fh:
-            json.dump({"n": len(rows), "median": med, "reference": REFERENCE, "bands": BANDS, "fails": fails}, fh, indent=1)
+            json.dump({"n": len(rows), "median": med, "reference": REFERENCE, "bands": bands, "fails": fails}, fh, indent=1)
     sys.exit(0 if fails == 0 else 1)
 
 
