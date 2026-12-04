@@ -211,9 +211,9 @@ void main() {
   vec3 N = normalize(cross(Tz, Tx)); float J = Jx * Jz - Jxz * Jxz;
   float dist = length(vW - cameraPosition), rf = ocRippleK * (1. - smoothstep(25., 220., dist));
   vec3 r1 = texture2D(ocRipple, q / 23. + vec2(ocTime * .011, ocTime * .004)).xyz * 2. - 1., r2 = texture2D(ocRipple, q / 9.7 - vec2(ocTime * .007, -ocTime * .013)).xyz * 2. - 1.;
-  N = normalize(N + vec3(r1.x + r2.x, 0., r1.y + r2.y) * .25 * rf * (1. + 1.8 * (1. - smoothstep(4., 40., dist))));
-  { float nf = 1. - smoothstep(6., 45., dist); vec3 r3 = texture2D(ocRipple, q / 2.6 + vec2(ocTime * .05, -ocTime * .03)).xyz * 2. - 1., r4 = texture2D(ocRipple, q / 1.15 - vec2(ocTime * .04, ocTime * .06)).xyz * 2. - 1.;
-    N = normalize(N + vec3(r3.x + r4.x * .6, 0., r3.y + r4.y * .6) * .34 * nf); }
+  N = normalize(N + vec3(r1.x + r2.x, 0., r1.y + r2.y) * .25 * rf * (1. + 1.8 * (1. - smoothstep(4., 40., dist)) * smoothstep(1., 6., dist)));
+  { float nf = (1. - smoothstep(6., 45., dist)) * smoothstep(1., 6., dist); /* no big swinging ripples right under the lens */ vec3 r3 = texture2D(ocRipple, q / 2.6 + vec2(ocTime * .05, -ocTime * .03)).xyz * 2. - 1., r4 = texture2D(ocRipple, q / 1.15 - vec2(ocTime * .04, ocTime * .06)).xyz * 2. - 1.;
+    N = normalize(N + vec3(r3.x + r4.x * .6, 0., r3.y + r4.y * .6) * .22 * nf); }
   mat2 m1 = mat2(.8, .6, -.6, .8), m2 = mat2(-.28, .96, -.96, -.28); float nz = texture2D(ocRipple, q / 31.).z * .5 + texture2D(ocRipple, q / 7.3 + .3).z * .5;
   // foam: crests (Jacobian), wakes, the turning-water spiral
   float foam = smoothstep(ocFoamJ.x, ocFoamJ.y, 1. - J + (nz - .5) * .35) * smoothstep(-.2, .5, (vW.y - ocLevel) / ocAmpSum);
@@ -243,7 +243,7 @@ void main() {
     float back = pow(max(dot(-V.xz, normalize(ocKeyDir.xz + 1e-5)), 0.), 3.) * hN * hN;
     body += ocScatter * ocKeyCol * .12 * back + ocScatter * ocKeyCol * .05 * max(ocKeyDir.y, 0.);
     col = mix(body, ocSky(R) * ocReflK, F);
-    vec3 H = normalize(ocKeyDir + V); col += ocKeyCol * pow(max(dot(N, H), 0.), 420.) * 9. * ocSpecK * step(0., ocKeyDir.y) + ocKeyCol * pow(max(dot(N, H), 0.), 90.) * .03;
+    vec3 H = normalize(ocKeyDir + V); col += ocKeyCol * pow(max(dot(N, H), 0.), 420.) * 9. * ocSpecK * step(0., ocKeyDir.y) * (.3 + .7 * smoothstep(2., 30., dist)) + ocKeyCol * pow(max(dot(N, H), 0.), 90.) * .03;
     for (int i = 0; i < OC_MAXL; i++) { if (i >= ocLanN) break; vec3 L = ocLan[i].xyz - vW; float d = length(L); L /= d; vec3 Hl = normalize(L + V);
       col += ocLanCol[i] * ocLan[i].w * (pow(max(dot(N, Hl), 0.), 160.) * 14. / (1. + d * .08) + .06 / (1. + d * d * .05)); }
     col = mix(col, ocFoamCol * (ocAmb + ocKeyCol * max(ocKeyDir.y, .05) * .5), foam * .9);
@@ -263,7 +263,7 @@ void main() {
 }`;
 const SKY_FRAG = `
 varying vec3 vW;
-void main() { vec3 d = normalize(vW - cameraPosition); float u = ocUnder(vW); vec3 c = ocSky(d); if (u > 0.) c = mix(c, ocFog(vec3(0.), cameraPosition + d * ocUnderFar * 8.), u);   // the open deep matches the fogged surface underside: no seam
+void main() { vec3 d = normalize(vW - cameraPosition); float u = ocUnder(vW); vec3 c = ocSky(d); if (u > 0.) c = mix(c, ocFog(vec3(0.), cameraPosition + d * ocUnderFar * 2.5), u);   // the open deep matches the fogged surface underside: no seam
   gl_FragColor = vec4(c, 1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
