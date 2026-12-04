@@ -1,14 +1,14 @@
-T1_duskHigh s/frame 10.620 {"y":235,"h":0.3916701038594689,"d":234.60832989614053,"mode":0}
-T2_duskMid s/frame 10.527 {"y":78,"h":-0.26989863384706014,"d":78.26989863384706,"mode":0}
-T3_duskNear s/frame 10.376 {"y":46.91474144177901,"h":-1.4628345868564026,"d":48.37757602863541,"mode":0}
-T4_nightHigh s/frame 11.778 {"y":235,"h":1.0304130938341898,"d":233.9695869061658,"mode":0}
-T5_nightMid s/frame 11.697 {"y":78,"h":0.003151992831853117,"d":77.99684800716814,"mode":0}
-T6_nightNear s/frame 11.517 {"y":47.0953677193806,"h":-0.8900185778784148,"d":47.98538629725901,"mode":0}
-T7_nightDrop s/frame 8.649 {"y":6.5,"h":1.2340958264368802,"d":5.26590417356312,"mode":0}
-T8_duskTentacle s/frame 7.093 {"y":7,"h":0.2057526566306563,"d":6.794247343369344,"mode":0}
-T9_duskWide s/frame 7.598 {"y":40,"h":-1.4755345323673106,"d":41.47553453236731,"mode":0}
-flight frames 0-1000000 1950.165 s
+T1_duskHigh s/frame 4.747 {"y":601,"h":-0.04478328627050604,"d":601.0447832862706,"mode":0}
+T2_duskMid s/frame 6.404 {"y":78,"h":-0.4402969786548887,"d":78.44029697865489,"mode":0}
+T3_duskNear s/frame 5.827 {"y":47.774817962305946,"h":0.5486170205488665,"d":47.22620094175708,"mode":0}
+T4_nightHigh s/frame 5.107 {"y":601,"h":-1.0020798746307393,"d":602.0020798746308,"mode":0}
+T5_nightMid s/frame 6.673 {"y":78,"h":0.13084537828621112,"d":77.86915462171379,"mode":0}
+T6_nightNear s/frame 6.396 {"y":47.34431998598761,"h":-0.033798082811969075,"d":47.37811806879958,"mode":0}
+T7_nightDrop s/frame 4.814 {"y":6.5,"h":1.1538138280630053,"d":5.346186171936995,"mode":0}
+T8_duskTentacle s/frame 4.026 {"y":7,"h":0.25024382048710303,"d":6.749756179512897,"mode":0}
+T9_duskWide s/frame 4.124 {"y":40,"h":-1.4933038964395997,"d":41.4933038964396,"mode":0}
 water-only stills 9
+open water full size T1_duskHigh 1080 x 1920
 stateless frame 150 IDENTICAL
 stateless frame 420 IDENTICAL
-{"stats":{"triangles":122880,"ships":24,"skyFallback":null},"errors":["Failed to load resource: the server responded with a status of 404 (Not Found)"]}
+{"stats":{"triangles":122880,"ships":47,"ropes":115,"skyFallback":null,"fft":{"n":256,"frames":64,"seed":7},"fftFallback":null},"errors":["Failed to load resource: the server responded with a status of 404 (Not Found)"]}

@@ -1,6 +1,8 @@
-floating    PASS {"samples":308480,"minSubmerged":0.516,"minFreeboard":1.407}
-inverse     PASS {"samples":4000,"maxError":0.0000767}
+floating    PASS {"samples":308480,"minSubmerged":0.565,"minFreeboard":1.503}
+inverse     PASS {"samples":4000,"maxError":0.0000211}
 swirl       PASS {"flow1":11.691,"flowHalf":5.845,"flow0":0}
-camera      PASS {"frames":360,"pos":{"worst":0.4,"at":167,"fails":0},"aim":{"worst":0.176,"at":229,"fails":0},"maxSpeed":77.95,"maxAimDegPerS":35.8}
-transition  PASS {"frames":360,"crossing":[275,294],"crossingFrames":19,"continuity":{"worst":0.304,"at":275,"fails":0}}
+ripple      PASS {"frames":[0,90,150,200,420],"identical":true,"maxSlope":0.0814,"beforeT0":[0,0],"young":0.285,"old":0.0068}
+calm        PASS {"maxError":0.000044,"kCentre":0.3,"kEdge":1}
+camera      PASS {"frames":540,"pos":{"worst":0.45,"at":181,"fails":0},"aim":{"worst":0.18,"at":409,"fails":0},"maxSpeed":383.12,"maxAimDegPerS":35.8}
+transition  PASS {"frames":540,"crossing":[454,475],"crossingFrames":21,"continuity":{"worst":0.319,"at":454,"fails":0}}
 OCEAN GATE PASS
