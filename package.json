@@ -55,7 +55,8 @@
     "codemap": "node scripts/codemap.js",
     "ep": "node scripts/ep.js",
     "ep:check": "node scripts/freeze-check.js",
-    "v2:joints": "node scripts/v2/joints.js"
+    "v2:joints": "node scripts/v2/joints.js",
+    "v2:smooth": "node scripts/v2/smoothgate.js"
   },
   "dependencies": {
     "three": "0.187.0"

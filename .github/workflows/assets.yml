@@ -223,6 +223,9 @@ jobs:
           node scripts/v2/tex4.js; node scripts/v2/matcap4.js
           mkdir -p review/move
           node scripts/v2/movegate.js --json review/move/movegate.json | tee review/move/movegate.txt || true
+          node scripts/v2/smoothgate.js --json review/move/smoothgate.json --keys review/move/walk-keys.txt | tee review/move/smoothgate.txt || true   # R2b2 smoothness gate
+          node scripts/v2/smoothgate.js --old | tee review/move/smoothgate-old.txt || true
+          node scripts/v2/walkcurves.js --out review/move || true
           node scripts/v2/movesheet.js --out review/move --frames renders/move-clip | tee review/move/move.txt || true
           python3 scripts/v2/sheet.py review/move/move-test.mp4 --every-sec 1 --out review/move/move-test-sheet.png || true
           mkdir -p renders/move-look; for f in 0030 0090 0150 0210 0270 0330 0390 0450 0510 0570; do cp renders/move-clip/F$f.png renders/move-look/ 2>/dev/null || true; done

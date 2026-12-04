@@ -59,6 +59,15 @@ export function r6Boxes(s, build = 'adult_m') {
 }
 const corners = b => [-1, 1].flatMap(x => [-1, 1].flatMap(y => [-1, 1].map(z => add(b.c, mv(b.R, [x * b.h[0], y * b.h[1], z * b.h[2]])))));
 export const lowestR6 = (s, build) => Math.min(...Object.values(r6Boxes(s, build)).flatMap(b => corners(b).map(p => p[1])));
+// R2b2 (opt-in channel `root.soft` = w ≥ 0, the smooth-min width in SOFT_K units; w → 0 = the exact plant): a C1 plant for walk cycles. The exact lowest point has corners (the weight-bearing leg
+// changes; a stance leg's heel → toe edge at vertical) that kink the root height; here the bottom corners of each leg and then the two
+// legs meet in a polynomial smooth min of width SOFT_K studs (never below the exact min: feet stay on / above the floor, ≤ 3k/4 lift).
+export const SOFT_K = .07;
+const smin = (a, b, k = SOFT_K) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k / 4; };
+export function lowestSoftR6(s, build = 'adult_m', k = SOFT_K) {
+  const bx = r6Boxes(s, build), leg = n => { const c = corners(bx[n]).filter((_, i) => i % 4 < 2).map(p => p[1]); return smin(smin(c[0], c[1], k), smin(c[2], c[3], k), k); };
+  return Math.min(smin(leg('leftLeg'), leg('rightLeg'), k), ...['torso', 'head', 'leftArm', 'rightArm'].flatMap(n => corners(bx[n]).map(p => p[1])));
+}
 // SAT penetration of two boxes: {depth > 0 when they overlap, n: the unit axis pointing from B toward A}
 export function penetration(A, B) {
   const ax = [...[0, 1, 2].map(i => A.R.map(r => r[i])), ...[0, 1, 2].map(i => B.R.map(r => r[i]))], d = sub(A.c, B.c);
@@ -256,7 +265,7 @@ export function r6FromChannelsJ(ch, build = 'adult_m', {plant = true} = {}) {
   const p = add([ch['root.dx'] ?? 0, ch['root.dy'] ?? 0, ch['root.dz'] ?? 0], sub(c, mv(R0, c))), cy = Math.cos(yaw), sy = Math.sin(yaw), piv = j => ['x', 'y', 'z'].map(a => (ch[`${j}.${a}`] ?? 0) * D);
   const s = {pivots: Object.fromEntries(['head', 'leftShoulder', 'rightShoulder', 'leftHip', 'rightHip'].map(j => [j, piv(j)])),
     root: {dx: p[0] * cy - p[2] * sy, dy: p[1], dz: p[0] * sy + p[2] * cy, lean, roll, yaw}, offsets: {}, squash: ch['torso.sq'] ?? 0};
-  r6Jointize(s, build); if (plant) s.root.dy += Math.max(0, ch['root.dy'] ?? 0) - lowestR6(s, build);
+  r6Jointize(s, build); if (plant) { const w = ch['root.soft'] ?? 0, lo = w > 1e-4 ? lowestSoftR6(s, build, SOFT_K * w) : lowestR6(s, build); s.root.dy += Math.max(0, ch['root.dy'] ?? 0) - lo; }
   return s;
 }
 // joint-mode versions of the verb / track samplers (format 8): the same acting6 timing and R6 keys, joints instead of the pivot push

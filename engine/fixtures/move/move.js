@@ -17,7 +17,7 @@ import {preloadHeroHair, HAIR_GLB} from '../../../avatar-style/herohead.js';
 import {crowdRows, CALM} from '../../crowd5.js';
 import {loadManifest, loadItem, robloxHair} from '../../roblox.js';
 import {loadFacePack, faceName} from '../../facepack.js';
-import {rbxRegistry, RBX_NAMES} from '../../rbxclips.js';
+import {rbxRegistry, RBX_NAMES, gait} from '../../rbxclips.js';
 import {samplePerformance, POSE_NAMES, crowdTracks, movingAt} from '../../spring6.js';
 import {sampleClips, CLIPS} from '../../r6clips.js';
 import {visemeTrack, visemeAt} from '../../visemes6.js';
@@ -30,7 +30,8 @@ const M = await loadManifest(base), FP = await loadFacePack(base).catch(() => ({
 // the Roblox clips (cache only): TSE r6.json + KeyframeSequences by id
 const tse = await json(new URL('assets/roblox/anims/r6.json', base)).catch(() => null), byId = {};
 for (const e of Object.values(M.animations.play)) if (e?.id) { const c = await json(new URL(`assets/roblox/anims/${e.id}.json`, base)).catch(() => null); if (c) byId[e.id] = c; }
-const REG = rbxRegistry({tse, byId}, M.animations.play), HAVE = Object.keys(REG._sources);
+const OLD = q.get('old') === '1', REG = rbxRegistry({tse, byId}, M.animations.play, {r2b2: !OLD}), HAVE = Object.keys(REG._sources);   // R2b2 (owner 2026-12-04): the smooth walk; ?old=1 = R2b
+const REG_OLD = MODE === 'side' ? rbxRegistry({tse, byId}, M.animations.play) : null;
 const stand = {rbx_idle: 'idle', rbx_walk: 'walk', rbx_run: 'run', rbx_jump: 'jump', rbx_sit: 'sit', rbx_climb: 'climb', rbx_wave: 'wave', rbx_point: 'point', rbx_cheer: 'cheer', rbx_dance: 'cheer', rbx_laugh: 'shrug'};
 const clipName = n => REG[n] ? n : stand[n] ?? 'idle';
 
@@ -103,13 +104,14 @@ if (MODE === 'clip') {
   const post = createPost(renderer), FPS = 60, DUR = 10, MARK = [-2, 0, 24.5];
   // ---- the hero's performance (times in seconds). The narration line is a test line; its word timings drive the pose and the flaps.
   const cues = {lines: [{line: 1, text: 'In this town, nobody waves back.', start: 2.5, end: 4.6, words: [['In', 2.5, 2.62], ['this', 2.62, 2.84], ['town,', 2.84, 3.2], ['nobody', 3.36, 3.82], ['waves', 3.82, 4.16], ['back.', 4.16, 4.6]].map(([w, s, e]) => ({w, start: s, end: e}))}]};
-  const WALK0 = .2, WALK1 = 2.0, walk = REG.rbx_walk, D = walk?.travel ? walk.travel(WALK1 - WALK0) : (WALK1 - WALK0) * 6, start = [MARK[0] - D, 0, MARK[2]];
-  const perf = {clips: [[0, clipName('rbx_idle')], [WALK0, clipName('rbx_walk'), {blend: .15}], [WALK1, clipName('rbx_idle'), {blend: .2}], [5.5, clipName('rbx_wave')], [8.0, clipName('rbx_idle')]],
+  const WALK0 = .2, WALK1 = 2.0, walk = REG.rbx_walk, G = REG._r2b2 && walk?.gPhase ? gait(REG, 'rbx_walk', {t0: WALK0, t1: WALK1}) : null;   // R2b2: ramp up, stop on a foot plant, blend to idle
+  const D = G ? G.D : walk?.travel ? walk.travel(WALK1 - WALK0) : (WALK1 - WALK0) * 6, start = [MARK[0] - D, 0, MARK[2]], STOP = G ? G.tStop : WALK1;
+  const perf = {clips: [[0, clipName('rbx_idle')], ...(G ? G.items : [[WALK0, clipName('rbx_walk'), {blend: .15}], [WALK1, clipName('rbx_idle'), {blend: .2}]]), [5.5, clipName('rbx_wave')], [8.0, clipName('rbx_idle')]],
     poses: [[{word: 'nobody'}, 'point', {face: 'determined'}], [5.3, null, {face: 'happy'}]]};
   const vis = visemeTrack(cues);
-  const travelAt = t => t <= WALK0 ? 0 : t >= WALK1 ? D : (walk?.travel ? walk.travel(t - WALK0) : (t - WALK0) * 6);
+  const travelAt = t => G ? G.travel(t) : t <= WALK0 ? 0 : t >= WALK1 ? D : (walk?.travel ? walk.travel(t - WALK0) : (t - WALK0) * 6);
   const smooth = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
-  const yawAt = t => Math.PI / 2 * (1 - smooth((t - WALK1 + .05) / .35));   // walking +X (screen right), turns to the camera after the stop
+  const yawAt = t => Math.PI / 2 * (1 - smooth((t - STOP + .05) / .35));   // walking +X (screen right), turns to the camera after the stop
   // ---- crowd: 30 actors in loose rows behind the mark, facing the hero / camera; idle variety, offset phases, ≤ 10 % moving
   const N = 30, crowd = [], tracks = crowdTracks(N, DUR, {seed: 5, idle: 'idle'}).map(tr => tr.map(([t, c]) => [t, c === 'idle' ? 'idle' : clipName(c)]));
   for (let i = 0; i < N; i++) { const a = await crowdActor(i, {scale: .86 + .1 * ((i * 37) % 10) / 10}), r = Math.floor(i / 10), c = i % 10;
@@ -131,5 +133,37 @@ if (MODE === 'clip') {
   }
   function png(n, w = 540, h = 960) { setFrame(n); if (renderer.domElement.width !== w || renderer.domElement.height !== h) renderer.setSize(w, h, false); post.render(scene, camera, {w, h, exposure: (S.exposure ?? 1) * CLIP_EXPOSURE, dofK: 0, focus: camera.position.distanceTo(hero.root.position), bloom: .5, tone: LOOK5.tone, agxLook: S.agxLook ?? LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true});
     return renderer.domElement.toDataURL('image/png'); }
-  window.__move = {mode: MODE, have: HAVE, sources: REG._sources, pack: {loaded: FP.loaded, missing: FP.missing, visemes: FP.visemes ?? []}, fallbacks: [...fallbacks, ...L.stats.fallbacks], clip: {fps: FPS, frames: DUR * FPS, png, setFrame}, gates, log: () => heroLog, crowdMax: () => Math.max(...heroLog.map(x => x.moving)), cap: Math.floor(.1 * N), walk: {D, speed: walk?.speed ?? null}};
+  window.__move = {mode: MODE, have: HAVE, sources: REG._sources, pack: {loaded: FP.loaded, missing: FP.missing, visemes: FP.visemes ?? []}, fallbacks: [...fallbacks, ...L.stats.fallbacks], clip: {fps: FPS, frames: DUR * FPS, png, setFrame}, gates, log: () => heroLog, crowdMax: () => Math.max(...heroLog.map(x => x.moving)), cap: Math.floor(.1 * N), walk: {D, speed: walk?.speed ?? null, r2b2: !!REG._r2b2, gait: G ? {ts: G.ts, Td: G.Td, tStop: G.tStop, rate: G.rate} : null}};
+}
+
+// ======================================================================================================================================
+// ?mode=side (R2b2 review): review/move/walk-side.png — the hero walking, side view, 12 evenly spaced frames from the walk start to after
+// the stop, BEFORE (R2b registry, the R2b move-test track: dead stop at 2.0 s) over AFTER (R2b2 gait); a 1-stud floor grid shows the travel.
+if (MODE === 'side') {
+  scene.background = new T.Color('#c9d3dc'); scene.environment = new T.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .5;
+  renderer.toneMapping = T.AgXToneMapping; renderer.toneMappingExposure = 1.15; scene.add(new T.HemisphereLight('#e4f0ff', '#c4b2a3', 1.3));
+  const sun = new T.DirectionalLight('#fff3e2', 2.2); sun.position.set(-3, 9, 8); scene.add(sun, sun.target);
+  const floor = new T.Mesh(new T.PlaneGeometry(80, 20), new T.MeshStandardMaterial({color: '#aaa59a', roughness: .9})); floor.rotation.x = -Math.PI / 2; scene.add(floor);
+  const grid = new T.GridHelper(80, 80, '#6d6a64', '#7f7b74'); grid.position.y = .002; scene.add(grid);
+  const W0 = .2, W1 = 2.0, T0 = .2, T1 = 2.9, N = 12;
+  const runs = [];
+  for (const [label, reg] of [['before (R2b): the R2b walk + dead stop at 2.0 s', REG_OLD], ['after (R2b2): smooth keys, ±42° hips, ramp up, stop on a foot plant', REG]]) {
+    const w = reg.rbx_walk; if (!w) continue; let track, travel;
+    if (reg._r2b2) { const g = gait(reg, 'rbx_walk', {t0: W0, t1: W1}); track = [[0, 'rbx_idle'], ...g.items]; travel = g.travel; }
+    else { const Dw = w.travel(W1 - W0); track = [[0, 'rbx_idle'], [W0, 'rbx_walk', {blend: .15}], [W1, 'rbx_idle', {blend: .2}]]; travel = t => t <= W0 ? 0 : t >= W1 ? Dw : w.travel(t - W0); }
+    runs.push({label, reg, track, travel}); }
+  function cell(r, k, w = 130, h = 200) {
+    const t = T0 + (T1 - T0) * k / (N - 1), s = sampleClips(r.track, t, {seed: 3, build: heroCast.build ?? 'adult_m', clips: r.reg, variant: 0, phase: 0}).sample, x = r.travel(t) - 4;
+    measure(s, heroCast.build ?? 'adult_m'); pose(hero, s, [x, 0, 0], Math.PI / 2); hero.heroHead?.update(t);
+    camera.aspect = w / h; camera.fov = 26; camera.updateProjectionMatrix(); camera.position.set(x, 3.0, 15.5); camera.lookAt(x, 2.8, 0);
+    if (renderer.domElement.width !== w || renderer.domElement.height !== h) renderer.setSize(w, h, false); renderer.render(scene, camera); return {png: renderer.domElement.toDataURL('image/png'), t};
+  }
+  async function sheet(w = 130, h = 200, cap = 18) {
+    const cv = document.createElement('canvas'); cv.width = N * w; cv.height = runs.length * (h + cap * 2); const g = cv.getContext('2d'); g.fillStyle = '#20252b'; g.fillRect(0, 0, cv.width, cv.height);
+    for (let r = 0; r < runs.length; r++) { const y0 = r * (h + cap * 2); g.fillStyle = '#fff'; g.font = '13px sans-serif'; g.fillText(runs[r].label, 6, y0 + 13);
+      for (let k = 0; k < N; k++) { const c = cell(runs[r], k, w, h), im = await new Promise(res => { const m = new Image(); m.onload = () => res(m); m.src = c.png; }); g.drawImage(im, k * w, y0 + cap, w, h);
+        g.fillStyle = '#cfd6dd'; g.font = '11px sans-serif'; g.fillText(c.t.toFixed(2) + ' s', k * w + 4, y0 + cap + h + 13); } }
+    return cv.toDataURL('image/png');
+  }
+  window.__move = {mode: MODE, have: HAVE, runs: runs.map(r => r.label), sheet, gates};
 }

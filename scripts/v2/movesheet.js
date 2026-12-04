@@ -11,7 +11,7 @@ import {startServer} from './server.js';
 import {moveGate} from './movegate.js';
 import {JOINT_GAP, JOINT_PEN} from '../../engine/r6.js';
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const OUT = arg('--out', 'review/move'), FR = arg('--frames', 'renders/move-clip'), NOCLIP = process.argv.includes('--no-clip'), NF = +arg('--clip-frames', 600);
+const OUT = arg('--out', 'review/move'), FR = arg('--frames', 'renders/move-clip'), NOCLIP = process.argv.includes('--no-clip'), ONLY_SIDE = process.argv.includes('--side-only'), NF = +arg('--clip-frames', 600);
 mkdirSync(OUT, {recursive: true});
 const server = await startServer(process.cwd()), browser = await launch(), R = {gate: moveGate()};
 const errs = page => { const e = []; page.on('pageerror', x => e.push(x.message)); page.on('console', m => m.type() === 'error' && !/404|Failed to load resource/.test(m.text()) && e.push(m.text())); return e; };
@@ -22,6 +22,11 @@ try {
     writeFileSync(`${OUT}/move-sheet.png`, Buffer.from(png.split(',')[1], 'base64'));
     R.sheet = await page.evaluate(() => ({items: window.__move.items, have: window.__move.have, sources: window.__move.sources, pack: window.__move.pack, gates: window.__move.gates, surface: window.__move.surface()}));
     R.sheet.seconds = (Date.now() - t0) / 1000; R.sheet.errors = e.slice(0, 5); await page.close(); }
+  { const page = await browser.newPage({viewport: {width: 400, height: 400}}), e = errs(page);   // R2b2: walk-side.png (before / after, 12 frames, side view)
+    await page.goto(`${server.url}/engine/fixtures/move/index.html?mode=side`); await page.waitForFunction(() => window.__move || null, null, {timeout: 600000});
+    const png = await page.evaluate(() => window.__move.sheet()); writeFileSync(`${OUT}/walk-side.png`, Buffer.from(png.split(',')[1], 'base64'));
+    R.side = await page.evaluate(() => ({runs: window.__move.runs, gates: window.__move.gates})); R.side.errors = e.slice(0, 5); await page.close(); }
+  if (ONLY_SIDE) throw Object.assign(new Error('side only'), {sideOnly: true});
   if (!NOCLIP) { const page = await browser.newPage({viewport: {width: 540, height: 960}}), e = errs(page);
     await page.goto(`${server.url}/engine/fixtures/move/index.html?mode=clip`); await page.waitForFunction(() => window.__move || null, null, {timeout: 1800000});
     rmSync(FR, {recursive: true, force: true}); mkdirSync(FR, {recursive: true}); const t0 = Date.now(), n = Math.min(NF, await page.evaluate(() => window.__move.clip.frames));
@@ -30,7 +35,7 @@ try {
     R.clip = await page.evaluate(() => ({have: window.__move.have, pack: window.__move.pack, fallbacks: window.__move.fallbacks, gates: window.__move.gates, crowdMax: window.__move.crowdMax(), cap: window.__move.cap, walk: window.__move.walk,
       timeline: window.__move.log().filter(x => x.n % 30 === 0).map(x => `${(x.n / 60).toFixed(1)} ${x.clip}${x.posing ? ' +pose' : ''} ${x.face}`)}));
     R.clip.frames = n; R.clip.seconds = (Date.now() - t0) / 1000; R.clip.errors = e.slice(0, 5); await page.close(); }
-} finally { await browser.close(); server.close?.(); }
+} catch (e) { if (!e.sideOnly) throw e; } finally { await browser.close(); server.close?.(); }
 const jg = Math.max(R.sheet?.gates.gap ?? 0, R.clip?.gates.gap ?? 0), jp = Math.max(R.sheet?.gates.pen ?? 0, R.clip?.gates.pen ?? 0);
 R.pass = {joints: jg <= JOINT_GAP && jp <= JOINT_PEN, moveGate: R.gate.pass, surface: !(R.sheet?.surface.bad.length) && !!R.sheet?.surface.faceDecalIsPack, clips: (R.sheet?.have.length ?? 0) >= 11,
   crowd: !R.clip || R.clip.crowdMax <= R.clip.cap, pack: !!R.sheet?.pack.loaded && !R.sheet.pack.missing.length};

@@ -143,8 +143,10 @@ export function digestKeyframes(roots) {
   const ks = findInstance(roots, x => x.className === 'KeyframeSequence'); if (!ks) return null;
   const kfs = ks.children.filter(x => x.className === 'Keyframe').sort((a, b) => (a.props.Time ?? 0) - (b.props.Time ?? 0)), tracks = {};
   const times = kfs.map(k => r4(k.props.Time ?? 0));
-  kfs.forEach((k, i) => { const walk = list => { for (const p of list) { if (p.className !== 'Pose') continue; const cf = p.props.CFrame ?? {rot: I3, pos: [0, 0, 0]}; (tracks[p.props.Name] ??= Array(kfs.length).fill(null))[i] = [...cf.pos, ...cf.rot].map(r4); walk(p.children); } }; walk(k.children); });
-  return {length: times.at(-1) ?? 0, loop: !!ks.props.Loop, priority: ks.props.Priority ?? 0, times, tracks};
+  const ease = {}; let eased = false;   // R2b2: each Pose's EasingStyle / EasingDirection (PoseEasingStyle / PoseEasingDirection enum numbers), kept when any pose carries one
+  kfs.forEach((k, i) => { const walk = list => { for (const p of list) { if (p.className !== 'Pose') continue; const cf = p.props.CFrame ?? {rot: I3, pos: [0, 0, 0]}; (tracks[p.props.Name] ??= Array(kfs.length).fill(null))[i] = [...cf.pos, ...cf.rot].map(r4);
+    if (p.props.EasingStyle != null || p.props.EasingDirection != null) { eased = true; (ease[p.props.Name] ??= Array(kfs.length).fill(null))[i] = [+(p.props.EasingStyle ?? 0), +(p.props.EasingDirection ?? 0)]; } walk(p.children); } }; walk(k.children); });
+  return {length: times.at(-1) ?? 0, loop: !!ks.props.Loop, priority: ks.props.Priority ?? 0, times, tracks, ...(eased ? {ease} : {})};
 }
 async function digest(id, meta = {}) { const d = await digest0(id, meta); return {...meta, ...d, role: meta.kind}; }
 async function digest0(id, meta) {

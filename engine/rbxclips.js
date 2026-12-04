@@ -10,8 +10,8 @@
 //   rbxPose(clip, t) → P pose (degrees) at clip time t (keys slerped, missing keys filled)
 //   footSlide(reg, name, build, speed) → {max, mean} slide of the planted foot (studs / frame at 60 fps), STUD_CM converts
 //   fitSpeed(reg, name, build) → the ground speed (studs / s) that minimises the planted-foot slide
-import {CLIPS, sampleClips, hash} from './r6clips.js';
-import {r6Fk} from './r6.js';
+import {CLIPS, sampleClips, hash, toChannels} from './r6clips.js';
+import {r6Fk, r6FromChannelsJ} from './r6.js';
 
 export const STUD_CM = 28, SLIDE_MAX_CM = 2, FPS = 60, TRAVEL = ['rbx_walk', 'rbx_run'];
 const D = 180 / Math.PI, TAU = 2 * Math.PI;
@@ -59,35 +59,184 @@ export function rbxPose(clip, t) {
     else p[PART_TO[part]] = toXYZ(R).map(v => v * D); }
   return p;
 }
+// ---- R2b2 WALK FIX (owner 2026-12-04; opt-in rbxRegistry(src, play, {r2b2: true})) ----------------------------------------------
+// EASING: a Roblox Pose's EasingStyle / EasingDirection shape the move FROM that key to the next (PoseEasingStyle 0 Linear, 1 Constant,
+// 2 Elastic, 3 Cubic, 4 Bounce, 5 CubicV2; PoseEasingDirection 0 In, 1 Out, 2 InOut). Legacy Cubic plays In / Out swapped (CubicV2
+// is the fixed one), so Cubic In = CubicV2 Out. The reader (scripts/v2/roblox-fetch.js digestKeyframes) keeps them as clip.ease
+// {part: [[style, dir] | null per key]}. No easing data: baked dense keys (≤ DENSE s apart, e.g. the Town Story Engine set at ~31 Hz)
+// are Roblox Linear → a C1 Hermite spline through the keys (no velocity corner at every key); sparse keys: Roblox's default Linear,
+// walk / run cubic InOut.
+export const EASE_STYLES = ['Linear', 'Constant', 'Elastic', 'Cubic', 'Bounce', 'CubicV2'], EASE_DIRS = ['In', 'Out', 'InOut'], DENSE = .06;
+const bounceOut = x => { const n = 7.5625, d = 2.75; if (x < 1 / d) return n * x * x; if (x < 2 / d) return n * (x -= 1.5 / d) * x + .75; if (x < 2.5 / d) return n * (x -= 2.25 / d) * x + .9375; return n * (x -= 2.625 / d) * x + .984375; };
+const elasticOut = x => x <= 0 ? 0 : x >= 1 ? 1 : 2 ** (-10 * x) * Math.sin((x * 10 - .75) * TAU / 3) + 1;
+const OUTS = {Cubic: x => 1 - (1 - x) ** 3, CubicV2: x => 1 - (1 - x) ** 3, Elastic: elasticOut, Bounce: bounceOut};
+export function poseEase(style, dir, x) {
+  style = typeof style === 'number' ? EASE_STYLES[style] : style ?? 'Linear'; dir = typeof dir === 'number' ? EASE_DIRS[dir] : dir ?? 'In'; x = Math.min(1, Math.max(0, x));
+  if (style === 'Constant') return x >= 1 ? 1 : 0; const o = OUTS[style]; if (!o) return x;
+  if (style === 'Cubic' && dir !== 'InOut') dir = dir === 'In' ? 'Out' : 'In';
+  return dir === 'Out' ? o(x) : dir === 'In' ? 1 - o(1 - x) : x < .5 ? (1 - o(1 - 2 * x)) / 2 : (1 + o(2 * x - 1)) / 2;
+}
+// key index + time with loop wrap (a loop's last key = its first, at length L)
+const keyAt = (clip, i) => { const T = clip.times, n = T.length, L = clip.length || T.at(-1);
+  if (i >= 0 && i < n) return [i, T[i]]; if (!clip.loop || n < 3) return [null, null];   // a non-loop clip's first / last key: zero tangent (it starts / stops, never a velocity step)
+  return i < 0 ? [n - 1 + i, T[n - 1 + i] - L] : [i - n + 1, T[i - n + 1] + L]; };
+const align = (a, b) => (a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3] < 0 ? b.map(v => -v) : b), nrm4 = q => { const l = Math.hypot(...q); return q.map(v => v / l); };
+// the quaternion of one part between keys k and k+1 at fraction f (easing / C1 spline / default), weighted toward rest by w (Roblox
+// AnimationTrack weight: the track blends over the rest pose underneath)
+// the tangent at the middle key of (p, c, n) with gaps h1, h2: the non-uniform three-point derivative; where the gaps are uneven (≥ 2×,
+// e.g. climb's 8 ms end key) it is monotone-limited per component (Fritsch–Carlson: zero where the motion reverses, ≤ 3× the smaller slope)
+const tan = (p, c, n, h1, h2) => c.map((_, j) => { const s1 = (c[j] - p[j]) / h1, s2 = (n[j] - c[j]) / h2; const m = (s1 * h2 + s2 * h1) / (h1 + h2);
+  if (Math.max(h1, h2) < 2 * Math.min(h1, h2)) return m; if (s1 * s2 <= 0) return 0; const lim = 3 * Math.min(Math.abs(s1), Math.abs(s2)); return Math.sign(m) * Math.min(Math.abs(m), lim); });
+function segQ(clip, part, q, k, f, def, w) {
+  const T = clip.times, e = clip.ease?.[part]?.[k], a = q[k], b = align(a, q[Math.min(k + 1, q.length - 1)]), h = T[k + 1] - T[k]; let r;
+  if (e && EASE_STYLES[e[0]] !== 'Linear' && e[0] !== 'Linear') r = slerp(a, b, poseEase(e[0], e[1], f));
+  else if (!e && h > DENSE && def) r = slerp(a, b, poseEase(def[0], def[1], f));
+  else if (h <= DENSE) { const [i0, t0] = keyAt(clip, k - 1), [i3, t3] = keyAt(clip, k + 2), q0 = i0 == null ? null : align(a, q[i0]), q3 = i3 == null ? null : align(b, q[i3]);
+    const m1 = q0 ? tan(q0, a, b, T[k] - t0, h) : [0, 0, 0, 0], m2 = q3 ? tan(a, b, q3, h, t3 - T[k + 1]) : [0, 0, 0, 0];
+    const f2 = f * f, f3 = f2 * f; r = nrm4(a.map((_, j) => (2 * f3 - 3 * f2 + 1) * a[j] + (f3 - 2 * f2 + f) * h * m1[j] + (-2 * f3 + 3 * f2) * b[j] + (f3 - f2) * h * m2[j])); }
+  else r = slerp(a, b, f);
+  return w === 1 ? r : slerp([0, 0, 0, 1], r, w);
+}
+// DENSE baked clips with no easing data: resampled at their own key rate (linear between keys = Roblox's default) and drawn as a C2
+// uniform cubic B-spline (no velocity or acceleration step anywhere; −2 % amplitude at the walk's 1.5 Hz, snaps spread over ~0.1 s)
+const isDense = clip => !clip.ease && clip.times.length > 3 && clip.times.every((t, i) => !i || t - clip.times[i - 1] <= DENSE);
+function uniform(clip) {
+  if (clip._u) return clip._u; const T = clip.times, dts = T.slice(1).map((t, i) => t - T[i]).sort((a, b) => a - b), dt0 = dts[dts.length >> 1], L = clip.length || T.at(-1), Q = prep(clip);
+  const N = Math.max(2, Math.round((clip.loop ? L : T.at(-1)) / dt0)), dt = (clip.loop ? L : T.at(-1)) / N, out = {};
+  for (const [part, q] of Object.entries(Q)) { const qs = []; for (let i = 0; i < (clip.loop ? N : N + 1); i++) { const tt = Math.min(i * dt, T.at(-1)); let k = 0; while (k < T.length - 2 && T[k + 1] <= tt) k++;
+      const f = T[k + 1] > T[k] ? Math.min(1, Math.max(0, (tt - T[k]) / (T[k + 1] - T[k]))) : 0; qs.push(slerp(q[k], q[Math.min(k + 1, q.length - 1)], f)); } out[part] = qs; }
+  return clip._u = {dt, N, q: out};
+}
+function bspQ(U, part, loop, x, w) {
+  const q = U.q[part], n = q.length, i = Math.floor(x), f = x - i, at = j => q[loop ? ((j % n) + n) % n : Math.min(n - 1, Math.max(0, j))];
+  const c1 = at(i), c0 = align(c1, at(i - 1)), c2 = align(c1, at(i + 1)), c3 = align(c2, at(i + 2)), f2 = f * f, f3 = f2 * f;
+  const b = [(1 - f) ** 3, 3 * f3 - 6 * f2 + 4, -3 * f3 + 3 * f2 + 3 * f + 1, f3];
+  const r = nrm4(c1.map((_, j) => (b[0] * c0[j] + b[1] * c1[j] + b[2] * c2[j] + b[3] * c3[j]) / 6)); return w === 1 ? r : slerp([0, 0, 0, 1], r, w);
+}
+export function rbxPose2(clip, t, {def = null, w = 1} = {}) {
+  if (isDense(clip)) { const T = clip.times, L = clip.length || T.at(-1) || 1, U = uniform(clip), tt = clip.loop ? ((t % L) + L) % L : Math.min(Math.max(t, 0), T.at(-1)), x = tt / U.dt;
+    const p = {lS: [0, 0, 0], rS: [0, 0, 0], lH: [0, 0, 0], rH: [0, 0, 0], head: [0, 0, 0], lean: 0, roll: 0, yaw: 0, dy: 0};
+    for (const part of Object.keys(U.q)) { const R = qmat(bspQ(U, part, clip.loop, x, w));
+      if (part === 'Torso') { const r = toYXZ(R); p.lean = r.lean * D; p.roll = r.roll * D; p.yaw = r.yaw * D; } else p[PART_TO[part]] = toXYZ(R).map(v => v * D); }
+    return p; }
+  const T = clip.times, L = clip.length || T.at(-1) || 1, tt = clip.loop ? ((t % L) + L) % L : Math.min(Math.max(t, 0), T.at(-1));
+  let k = 0; while (k < T.length - 2 && T[k + 1] <= tt) k++; const f = T[k + 1] > T[k] ? Math.min(1, Math.max(0, (tt - T[k]) / (T[k + 1] - T[k]))) : 0, Q = prep(clip);
+  const p = {lS: [0, 0, 0], rS: [0, 0, 0], lH: [0, 0, 0], rH: [0, 0, 0], head: [0, 0, 0], lean: 0, roll: 0, yaw: 0, dy: 0};
+  for (const [part, q] of Object.entries(Q)) { const R = qmat(T.length > 1 ? segQ(clip, part, q, k, f, def, w) : q[0]);
+    if (part === 'Torso') { const r = toYXZ(R); p.lean = r.lean * D; p.roll = r.roll * D; p.yaw = r.yaw * D; } else p[PART_TO[part]] = toXYZ(R).map(v => v * D); }
+  return p;
+}
+// R2b2: a one-shot clip's last END_E seconds play on slowing time (rate 1 → 0 over 2·END_E, smoothstep) so it settles instead of
+// freezing mid-motion on its last key (R2b: a velocity step every time an emote ended)
+export const END_E = .15;
+export const endWarp = (t, L, E = END_E) => { if (t <= L - E) return Math.max(0, t); const x = Math.min(1, (t - L + E) / (2 * E)); return L - E + 2 * E * (x - (x * x * x - x * x * x * x / 2)); };
+export const RUN_SOFT = 5;   // the run's legs pass ~15°/frame: its C1 plant needs a 5× wider smooth min (engine/r6.js SOFT_K)
+export const HIP_MAX = 42, ROOT_MAX = 4, WALK_EASE = ['CubicV2', 'InOut'];   // walk hip swing cap (degrees, the owner's ±45 with margin), walk root lean / roll / yaw cap
+// the walk / run raw-vs-converted table: per key {t, raw: {part: transform XYZ°}, ours: P pose}
+export function keyTable(clip) {
+  const raw = k => { const m = M3(k.slice(3)), y = Math.asin(Math.max(-1, Math.min(1, m[0][2]))); return [Math.atan2(-m[1][2], m[2][2]), y, Math.atan2(-m[0][1], m[0][0])].map(v => +(v * D).toFixed(1)); };
+  return clip.times.map((t, i) => ({t: +t.toFixed(3), raw: Object.fromEntries(Object.entries(clip.tracks).filter(([, k]) => k[i]).map(([p, k]) => [p, raw(k[i])])), ours: rbxPose(clip, t + 1e-6)}));
+}
 // ---- the registry: our names → r6clips entries ------------------------------------------------------------------------
 // src = {tse: r6.json object, byId: {id: digested clip}}; play = data/roblox.json animations.play
 const addP = (p, d) => { const o = {...p}; for (const k of ['lS', 'rS', 'lH', 'rH', 'head']) if (d[k]) o[k] = p[k].map((v, i) => v + d[k][i]); for (const k of ['lean', 'roll', 'yaw', 'dy']) if (d[k]) o[k] = p[k] + d[k]; return o; };
 export const SWAY = {T: 3.8, roll: 1.1, head: 1.6};   // the slight idle sway layered on rbx_idle (period seconds, degrees)
 export const JUMP = {h: 2.2, t0: .08, t1: .82, dur: .95};
-export function rbxRegistry(src, play) {
-  const reg = {...CLIPS}, got = {};
+export function rbxRegistry(src, play, o = {}) {
+  const reg = {...CLIPS}, got = {}, r2 = !!o.r2b2;
   for (const [name, e] of Object.entries(play ?? {})) { if (name.startsWith('_')) continue;
     const c = (e.tse && src.tse?.[e.tse]) || (e.id && src.byId?.[e.id]); if (!c?.times?.length) continue;
     const L = c.length || c.times.at(-1), source = src.tse?.[e.tse] === c ? 'tse ' + e.tse : 'id ' + e.id; got[name] = source;
-    if (name === 'rbx_idle') reg[name] = {loop: true, T: SWAY.T, rbx: source, fn: u => addP(rbxPose(c, u * SWAY.T), {roll: SWAY.roll * Math.sin(TAU * u), head: [0, SWAY.head * Math.sin(TAU * (u + .25)), 0]})};
-    else if (name === 'rbx_jump') reg[name] = {dur: JUMP.dur, rbx: source, fn: t => { const a = Math.min(1, Math.max(0, (t - JUMP.t0) / (JUMP.t1 - JUMP.t0))); return {...rbxPose(c, Math.min(t, L)), dy: JUMP.h * 4 * a * (1 - a)}; }};
-    else if (TRAVEL.includes(name) && c.loop) { reg[name] = {loop: true, T: L, rbx: source, fn: u => rbxPose(c, u * L)}; const w = strideTravel(reg, name, L); Object.assign(reg[name], {speed: w.speed, travel: w.travel}); }
-    else if (c.loop) reg[name] = {loop: true, T: L, rbx: source, fn: u => rbxPose(c, u * L)};
-    else reg[name] = {dur: L, rbx: source, fn: t => rbxPose(c, t)}; }
-  reg._sources = got; return reg;
+    // R2b2: easing / C1 keys (rbxPose2); travel clips: cubic InOut default, Roblox track weight w (walk hip swing ≤ HIP_MAX), C1 plant; the joint rotate-out baked in, smooth (bakeRotateOut)
+    const trav = TRAVEL.includes(name), w = r2 && name === 'rbx_walk' ? walkWeight(c) : 1, soft = r2 ? {soft: name === 'rbx_run' ? RUN_SOFT : 1} : null;
+    const pose = r2 ? (t => { const p = rbxPose2(c, t, {def: trav ? WALK_EASE : null, w}); return soft ? {...p, ...soft} : p; }) : (t => rbxPose(c, t));
+    if (name === 'rbx_idle') { const ST = r2 ? L * Math.max(1, Math.round(SWAY.T / L)) : SWAY.T;   // R2b2: the sway period is a whole number of clip loops (R2b restarted the clip mid-loop every 3.8 s: a pop)
+      reg[name] = {loop: true, T: ST, rbx: source, fn: u => addP(pose(u * ST), {roll: SWAY.roll * Math.sin(TAU * u), head: [0, SWAY.head * Math.sin(TAU * (u + .25)), 0]})}; }
+    else if (name === 'rbx_jump') reg[name] = {dur: JUMP.dur, rbx: source, fn: t => { const a = Math.min(1, Math.max(0, (t - JUMP.t0) / (JUMP.t1 - JUMP.t0))); return {...pose(r2 ? endWarp(t, L) : Math.min(t, L)), dy: JUMP.h * (r2 ? Math.sin(Math.PI * a) ** 2 : 4 * a * (1 - a))}; }};   // R2b2: a C1 hop (no velocity step at take-off / landing)
+    else if (trav && c.loop) { reg[name] = {loop: true, T: L, rbx: source, fn: u => pose(u * L), weight: w}; const s = r2 ? strideFit(reg, name, L) : strideTravel(reg, name, L); Object.assign(reg[name], {speed: s.speed, travel: s.travel, gPhase: s.gPhase, K: s.K ?? null, swing: s.a ?? null}); }
+    else if (c.loop) reg[name] = {loop: true, T: L, rbx: source, fn: u => pose(u * L)};
+    else reg[name] = r2 ? {dur: L + END_E, rbx: source, fn: t => pose(endWarp(t, L))} : {dur: L, rbx: source, fn: t => pose(t)}; }
+  reg._sources = got; if (r2) { reg._r2b2 = true; for (const n of Object.keys(got)) bakeRotateOut(reg, n); } return reg;
+}
+// R2b2 ROTATE-OUT BAKE: the R6 joint solver (engine/r6.js r6Jointize) turns a limb that cuts into the torso out in 2° steps, choosing
+// the best of 6 directions per step: run per frame it POPS (up to ~20° in one frame on dance / laugh). Here the solver runs once per
+// clip on a 60 Hz grid (every R6 build, the largest correction per channel, × over + pad degrees of margin), the correction curve is dilated (±DIL frames) and
+// blurred (σ = SIG frames, wrapped for loops) and added to the clip's limb channels, so at render time the clip arrives already clear
+// of the torso and the solver stays idle (a safety net only).
+export const BAKE = {dil: 4, sig: 3, over: 1.2, pad: 2, builds: ['adult_m', 'youth', 'adult_f']};
+const LIMB = [['lS', 'leftShoulder'], ['rS', 'rightShoulder'], ['lH', 'leftHip'], ['rH', 'rightHip'], ['head', 'head']];
+function bakeRotateOut(reg, name) {
+  const c = reg[name], loop = !!c.loop, span = loop ? c.T : c.dur + .5, N = Math.max(2, Math.round(span * FPS)), corr = LIMB.map(() => [[], [], []]);
+  for (let i = 0; i < N; i++) { const p = c.fn(loop ? i / N : i / FPS), ch = toChannels(p);
+    for (const b of BAKE.builds) { const s = r6FromChannelsJ(ch, b, {plant: false});
+      LIMB.forEach(([k, j], li) => [0, 1, 2].forEach(a => { const d0 = s.pivots[j][a] * D - p[k][a], d = Math.abs(d0) > .5 ? d0 * BAKE.over + Math.sign(d0) * BAKE.pad : d0, o = corr[li][a]; if (o[i] == null || Math.abs(d) > Math.abs(o[i])) o[i] = d; })); } }
+  if (!corr.some(l => l.some(a => a.some(v => Math.abs(v) > 1e-3)))) return;
+  const at = (a, i) => (loop ? a[((i % N) + N) % N] : a[Math.min(N - 1, Math.max(0, i))]), W = Math.ceil(BAKE.sig * 3), G = Array.from({length: 2 * W + 1}, (_, k) => Math.exp(-((k - W) ** 2) / (2 * BAKE.sig ** 2))), GS = G.reduce((x, y) => x + y, 0);
+  const sm = corr.map(l => l.map(a => { const dl = a.map((_, i) => { let m = 0; for (let k = -BAKE.dil; k <= BAKE.dil; k++) { const v = at(a, i + k); if (Math.abs(v) > Math.abs(m)) m = v; } return m; });
+    return dl.map((_, i) => G.reduce((acc, g, k) => acc + g * at(dl, i + k - W), 0) / GS); }));
+  const fn0 = c.fn, curve = x => { const u = loop ? x * N : Math.min(N - 1, Math.max(0, x * FPS)), i = Math.floor(u), f = u - i; return sm.map(l => l.map(a => at(a, i) * (1 - f) + at(a, i + 1) * f)); };
+  c.fn = (x, v) => { const p = fn0(x, v), d = curve(x), o = {...p}; LIMB.forEach(([k], li) => { o[k] = p[k].map((y, a) => y + d[li][a]); }); return o; };
+  c.baked = +Math.max(...sm.flat(2).map(Math.abs)).toFixed(1);
+}
+// Roblox track weight for the walk: the largest w ≤ 1 that keeps both hips within ±HIP_MAX over the cycle
+export function walkWeight(c, cap = HIP_MAX) {
+  const L = c.length || c.times.at(-1), peak = w => { let m = 0; for (let i = 0; i < 160; i++) { const p = rbxPose2(c, i / 160 * L, {def: WALK_EASE, w}); m = Math.max(m, Math.abs(p.lH[0]), Math.abs(p.rH[0])); } return m; };
+  let w = 1; for (let it = 0; it < 4; it++) { const m = peak(w); if (m <= cap + 1e-6) break; w *= cap / m; }
+  return +w.toFixed(4);
 }
 // STRIDE TRAVEL (travel clips): the clip keeps its Roblox timing; the ROOT travels exactly as far as the weight-bearing (lowest) foot
 // moves backward in the root frame, so that foot stays put on the floor. While the lowest foot swings forward (rigid R6 legs: the swing
 // foot brushes the floor as it passes under the hips) the root keeps a floor speed (TRAVEL_FLOOR × the stride mean).
-// → {speed (mean studs / s), travel(lt) → studs travelled since the clip started}. The scene moves the actor along its path by travel(lt).
-export const TRAVEL_FLOOR = .5, SHARE = .07;   // SHARE: both feet within .07 studs (2 cm) of the floor point = double support (the planted one is the one that stays)
-function strideTravel(reg, name, L, N = 600) {
+// R2b2 (K = STRIDE_K): that speed is low-passed over the cycle (harmonics ≤ K): the root no longer pulses fast / slow every step
+// (the owner's "7 fast frames, 12 slow frames"); the planted foot's slide stays ≤ SLIDE_MAX_CM.
+// → {speed (mean studs / s), travel(lt) → studs travelled since the clip started, gPhase(φ) → studs at clip phase φ (cycles)}.
+export const TRAVEL_FLOOR = .5, SHARE = .07, STRIDE_K = 2;   // SHARE: both feet within .07 studs (2 cm) of the floor point = double support (the planted one is the one that stays)
+// the smallest K whose low-passed root keeps the planted foot within SLIDE_MAX_CM (STRIDE_K first; up to 12 harmonics)
+// then the flattest speed: the K-curve's swing about the mean scaled by the smallest a (0 = constant speed) that still keeps the slide
+function strideFit(reg, name, L) {
+  let s, K = 12; for (const k of [STRIDE_K, 3, 4, 6, 8, 12]) { s = strideTravel(reg, name, L, 600, k); reg[name].travel = s.travel; if (footSlide(reg, name).maxCm <= SLIDE_MAX_CM * .9) { K = k; break; } }
+  for (const a of [0, .1, .2, .3, .4, .5, .6, .7, .8, .9]) { const t = strideTravel(reg, name, L, 600, K, a); reg[name].travel = t.travel; if (footSlide(reg, name).maxCm <= SLIDE_MAX_CM * .9) return {...t, K, a}; }
+  reg[name].travel = s.travel; return {...s, K, a: 1};
+}
+function strideTravel(reg, name, L, N = 600, K = null, amp = 1) {
   const z = [], dt = L / N;
   for (let i = 0; i <= N; i++) { const s = sampleClips([[0, name]], i * dt, {seed: 3, clips: reg, variant: 0, phase: 0}).sample, k = r6Fk(s); z.push({L: k.leftFoot.p, R: k.rightFoot.p}); }
-  const v = []; for (let i = 0; i < N; i++) { const a = z[i], b = z[i + 1], lo = Math.min(a.L[1], a.R[1]); v.push(Math.max(0, ...['L', 'R'].filter(k => a[k][1] - lo <= SHARE && b[k][1] - Math.min(b.L[1], b.R[1]) <= SHARE).map(k => -(b[k][2] - a[k][2]) / dt))); }
-  const mean = v.reduce((x, y) => x + y, 0) / N, g = [0]; for (let i = 0; i < N; i++) g.push(g[i] + Math.max(v[i], TRAVEL_FLOOR * mean) * dt);
-  const G = g[N], travel = lt => { const n = Math.floor(lt / L), u = (lt - n * L) / dt, i = Math.min(N - 1, Math.floor(u)); return n * G + g[i] + (g[i + 1] - g[i]) * (u - i); };
-  return {speed: G / L, travel};
+  let v = []; for (let i = 0; i < N; i++) { const a = z[i], b = z[i + 1], lo = Math.min(a.L[1], a.R[1]); v.push(Math.max(0, ...['L', 'R'].filter(k => a[k][1] - lo <= SHARE && b[k][1] - Math.min(b.L[1], b.R[1]) <= SHARE).map(k => -(b[k][2] - a[k][2]) / dt))); }
+  const mean = v.reduce((x, y) => x + y, 0) / N; v = v.map(x => Math.max(x, TRAVEL_FLOOR * mean));
+  if (K != null) { const c = [], m2 = v.reduce((x, y) => x + y, 0) / N; for (let h = 1; h <= K; h++) { let a = 0, b = 0; v.forEach((x, i) => { a += x * Math.cos(TAU * h * (i + .5) / N); b += x * Math.sin(TAU * h * (i + .5) / N); }); c.push([2 * a / N, 2 * b / N]); }
+    v = v.map((_, i) => m2 + amp * c.reduce((s, [a, b], h) => s + a * Math.cos(TAU * (h + 1) * (i + .5) / N) + b * Math.sin(TAU * (h + 1) * (i + .5) / N), 0)); }
+  const g = [0]; for (let i = 0; i < N; i++) g.push(g[i] + v[i] * dt);
+  const G = g[N], gPhase = ph => { const n = Math.floor(ph), u = (ph - n) * N, i = Math.min(N - 1, Math.floor(u)); return n * G + g[i] + (g[i + 1] - g[i]) * (u - i); };
+  return {speed: G / L, travel: lt => gPhase(lt / L), gPhase};
+}
+// ---- R2b2 GAIT: start / cruise / stop of a travel clip (opt-in; the scene moves the actor by g.travel(t)) -----------------------
+// The cycle RATE follows the travel speed the way Roblox's Animate script scales the walk (AnimationTrack speed = speed / reference
+// speed; ours = the clip's no-slide stride speed at rate 1): v ramps up over GAIT.up (smoothstep), cruises, ramps down over ≈ GAIT.down
+// so that the clip phase lands exactly on the next FOOT PLANT as v reaches 0, then the next clip (idle) blends in over GAIT.blendOut.
+// The walk starts on its passing phase (legs closest together) so the blend from idle is small.
+export const GAIT = {up: .25, down: .3, blendIn: .25, blendOut: .25, downMin: .22, downMax: .45, lead: .12};   // lead: the pose blends in from idle this long before the travel ramp starts (the feet settle before they carry the body)
+const S1 = x => x * x * x - x * x * x * x / 2;   // ∫ smoothstep
+export function gaitPhases(reg, name, build = 'adult_m') {
+  const c = reg[name]; if (c._ph) return c._ph; const N = 240, rows = [];
+  for (let i = 0; i < N; i++) { const p = c.fn(i / N), s = sampleClips([[0, name]], i / N * c.T, {seed: 3, build, clips: reg, variant: 0, phase: 0}).sample, k = r6Fk(s, build); rows.push({u: i / N, split: Math.abs(p.lH[0] - p.rH[0]), low: k.leftFoot.p[1] < k.rightFoot.p[1] ? 'L' : 'R'}); }
+  const big = Math.max(...rows.map(r => r.split)) / 2;   // a FOOT PLANT = the weight-bearing foot changes with the legs split (double support); the change at the passing pose is not a plant
+  const plants = rows.filter((r, i) => r.low !== rows[(i + N - 1) % N].low && r.split > big).map(r => r.u), passing = rows.reduce((a, b) => (b.split < a.split ? b : a)).u;
+  return c._ph = {plants, passing};
+}
+export function gait(reg, name, {t0, t1, speed = null, build = 'adult_m', idle = 'rbx_idle'} = {}) {
+  const tb = t0; t0 = t0 + GAIT.lead;   // tb: the pose starts blending in; t0: the travel / phase ramp starts
+  const c = reg[name], L = c.T, V = speed ?? c.speed, rate = V / c.speed, k = rate / L, {plants, passing} = gaitPhases(reg, name, build), up = GAIT.up, f0 = passing;
+  const cruise = t => f0 + k * (up / 2 + (t - t0 - up));   // phase while cruising (t ≥ t0 + up)
+  let best = null;
+  for (let ts = t1 - GAIT.downMax; ts <= t1 - .05; ts += 1 / 240) { if (ts < t0 + up) continue; const fs = cruise(ts);
+    for (let n = Math.floor(fs); n <= Math.floor(fs) + 2; n++) for (const pl of plants) { const fp = n + pl, Td = (fp - fs) * 2 / k; if (Td < GAIT.downMin || Td > GAIT.downMax) continue;
+      const cost = Math.abs(Td - GAIT.down) + .5 * Math.abs(ts + Td - t1); if (!best || cost < best.cost) best = {ts, Td, fp, cost}; } }
+  if (!best) { const ts = Math.max(t0 + up, t1 - GAIT.down); best = {ts, Td: GAIT.down, fp: cruise(ts) + k * GAIT.down / 2}; }
+  const {ts, Td, fp} = best, tStop = ts + Td;
+  const phase = t => t <= t0 ? f0 : t < t0 + up ? f0 + k * up * S1((t - t0) / up) : t < ts ? cruise(t) : t < tStop ? cruise(ts) + k * Td * ((t - ts) / Td - S1((t - ts) / Td)) : fp;
+  const travel = t => c.gPhase(phase(t)) - c.gPhase(f0), gname = `${name}@gait${tb.toFixed(3)}-${t1.toFixed(3)}`;
+  reg[gname] = {dur: tStop - tb + 1, rbx: c.rbx, gait: true, fn: lt => { const f = phase(tb + lt); return c.fn(f - Math.floor(f)); }};
+  return {name: gname, items: [[tb, gname, {blend: GAIT.blendIn}], [tStop, idle, {blend: GAIT.blendOut}]], travel, phase, ts, Td, tStop, D: travel(tStop + 1), rate, speed: V};
 }
 export const RBX_NAMES = ['rbx_idle', 'rbx_walk', 'rbx_run', 'rbx_jump', 'rbx_sit', 'rbx_climb', 'rbx_wave', 'rbx_point', 'rbx_cheer', 'rbx_dance', 'rbx_laugh'];
 // ---- feet must not slide: the STANCE foot (on the floor, moving backward in the root frame) must stay put in the world while the root

@@ -11,13 +11,13 @@
 //   - crowd rule: crowdSlots(n) → distinct {variant, phase} per actor; crowdDistinct() measures it
 import {r6FromChannelsJ} from './r6.js';
 
-const TAU = 2 * Math.PI, smooth = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }, frac = x => x - Math.floor(x);
+const TAU = 2 * Math.PI, smoother = x => { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (6 * x - 15) + 10); }, smooth = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }, frac = x => x - Math.floor(x);
 const P = (o = {}) => ({lS: [0, 0, 0], rS: [0, 0, 0], lH: [0, 0, 0], rH: [0, 0, 0], head: [0, 0, 0], lean: 0, roll: 0, yaw: 0, dy: 0, ...o});
-const LIMBS = ['lS', 'rS', 'lH', 'rH', 'head'], SCAL = ['lean', 'roll', 'yaw', 'dy'];
+const LIMBS = ['lS', 'rS', 'lH', 'rH', 'head'], SCAL = ['lean', 'roll', 'yaw', 'dy'], OPT = ['soft'];   // OPT (opt-in R2b2): scalars mixed only when a pose carries them
 // XLIMBS (opt-in, creature6 JSON clips only: elbows / knees / antlers): mixed only when a pose carries them, so R6 poses are untouched
 const XLIMBS = ['lE', 'rE', 'lK', 'rK', 'lHk', 'rHk', 'neck', 'antl'], Z3 = [0, 0, 0];
 const mix = (a, b, w) => { const o = {}; for (const k of LIMBS) o[k] = a[k].map((v, i) => v + (b[k][i] - v) * w); for (const k of SCAL) o[k] = a[k] + (b[k] - a[k]) * w;
-  for (const k of XLIMBS) if (a[k] || b[k]) o[k] = (a[k] ?? Z3).map((v, i) => v + ((b[k] ?? Z3)[i] - v) * w); return o; };
+  for (const k of XLIMBS) if (a[k] || b[k]) o[k] = (a[k] ?? Z3).map((v, i) => v + ((b[k] ?? Z3)[i] - v) * w); for (const k of OPT) if (a[k] != null || b[k] != null) o[k] = (a[k] ?? 0) + ((b[k] ?? 0) - (a[k] ?? 0)) * w; return o; };
 const addP = (a, d) => { const o = {...a}; for (const k of LIMBS) if (d[k]) o[k] = a[k].map((v, i) => v + d[k][i]); for (const k of SCAL) if (d[k]) o[k] = a[k] + d[k]; return o; };
 // keyframed (non-loop) clips: [[t, pose], …] eased (smoothstep) between keys, held after the last key
 export const keyed = (keys, t) => { if (t <= keys[0][0]) return keys[0][1]; for (let i = 1; i < keys.length; i++) if (t < keys[i][0]) { const [t0, a] = keys[i - 1], [t1, b] = keys[i]; return mix(a, b, smooth((t - t0) / (t1 - t0))); } return keys.at(-1)[1]; };
@@ -76,8 +76,9 @@ export function clipPose(name, lt, slot, reg = CLIPS) {   // reg (opt-in): a cli
   else p = c.fn(Math.min(lt, c.dur + .5), v);
   if (!['idle', 'sit', 'lookAround'].includes(name)) p = {...p, head: [p.head[0], p.head[1] + HEAD_V[v % HEAD_V.length], p.head[2]]};   // crowd rule: each variant looks its own way
   const k = name === 'idle' ? 1 : c.held || (!c.loop && lt > c.dur) || ['sit', 'lookAround', 'carryLog', 'crouchTendFire'].includes(name) ? .5 : 0;   // natural held poses breathe
-  if (k) { const T = 3.8 * slot.tk, u = lt / T + slot.phase; p = addP(p, {roll: k * 1.1 * Math.sin(TAU * u), lS: [k * 2.2 * Math.sin(TAU * (u * 1.3 + .2)), 0, -k * 1.2 * Math.sin(TAU * u * 1.3)],
-    rS: [k * 2 * Math.sin(TAU * (u * 1.3 + .55)), 0, k * 1.2 * Math.sin(TAU * (u * 1.3 + .4))], head: [k * 1.5 * Math.sin(TAU * (u * .7 + .1)), k * 3.5 * Math.sin(TAU * (u * .45 + .3)), 0]}); }
+  const kk = reg._r2b2 && !c.held && !c.loop && k === .5 && !['sit', 'lookAround', 'carryLog', 'crouchTendFire'].includes(name) ? .5 * smooth((lt - c.dur) / .4) : k;   // R2b2 (opt-in registry): the breathing after a clip's end fades in (R2b: popped in on one frame)
+  if (kk) { const T = 3.8 * slot.tk, u = lt / T + slot.phase; p = addP(p, {roll: kk * 1.1 * Math.sin(TAU * u), lS: [kk * 2.2 * Math.sin(TAU * (u * 1.3 + .2)), 0, -kk * 1.2 * Math.sin(TAU * u * 1.3)],
+    rS: [kk * 2 * Math.sin(TAU * (u * 1.3 + .55)), 0, kk * 1.2 * Math.sin(TAU * (u * 1.3 + .4))], head: [kk * 1.5 * Math.sin(TAU * (u * .7 + .1)), kk * 3.5 * Math.sin(TAU * (u * .45 + .3)), 0]}); }
   return slot.mirror ? mirrorP(p) : p;
 }
 const norm = track => track.map(x => Array.isArray(x) ? {t: x[0], clip: x[1], ...(x[2] ?? {})} : x).sort((a, b) => a.t - b.t);
@@ -86,7 +87,7 @@ const blendOf = it => it.clip === 'shock' ? SNAP : Math.min(BLEND[1], Math.max(B
 function poseAt(items, i, t, slot, reg = CLIPS) {
   const it = items[i], p = clipPose(it.clip, t - it.t, slot, reg); if (i === 0) return p;
   const B = blendOf(it), u = (t - it.t) / B; if (u >= 1) return p;
-  const w = it.clip === 'shock' ? 1 - (1 - Math.min(1, u)) ** 3 : smooth(u);   // the shock SNAP: ease-out cubic in 0.10 s
+  const w = it.clip === 'shock' ? 1 - (1 - Math.min(1, u)) ** 3 : reg._r2b2 ? smoother(u) : smooth(u);   // R2b2 (opt-in registry): C2 smootherstep (no acceleration step at the blend ends)   // the shock SNAP: ease-out cubic in 0.10 s
   return mix(poseAt(items, i - 1, t, slot, reg), p, w);
 }
 // stressed-word bounce: back-ease up (overshoot), ease down; peak = STRESS.h
@@ -98,16 +99,34 @@ export function stressBounce(t, stress = []) {
 }
 export function toChannels(p) {
   const ch = {'root.lean': p.lean, 'root.roll': p.roll, 'root.yaw': p.yaw, 'root.dx': 0, 'root.dy': p.dy, 'root.dz': 0, 'root.cy': 2, 'root.cz': 0, 'torso.sq': 0};
+  if (p.soft != null) ch['root.soft'] = p.soft;   // R2b2 opt-in: C1 plant weight (engine/r6.js lowestSoftR6)
   for (const [k, j] of [['lS', 'leftShoulder'], ['rS', 'rightShoulder'], ['lH', 'leftHip'], ['rH', 'rightHip'], ['head', 'head']]) ['x', 'y', 'z'].forEach((a, i) => { ch[`${j}.${a}`] = p[k][i]; });
   for (const [k, j] of [['lE', 'leftElbow'], ['rE', 'rightElbow'], ['lK', 'leftKnee'], ['rK', 'rightKnee'], ['lHk', 'leftHock'], ['rHk', 'rightHock'], ['neck', 'neck'], ['antl', 'antlers']]) if (p[k]) ['x', 'y', 'z'].forEach((a, i) => { ch[`${j}.${a}`] = p[k][i]; });   // creature6 only
   return ch;
 }
 // the track's sample at t: blended clip pose → joint-fixed R6 sample (planted; jump / climb / bounce ride on dy)
 // opt-in (creature6): `clips` = a registry instead of CLIPS, `solve(ch)` = the body solver instead of the R6 joint rig
+// R2b2 (opt-in registry, reg._r2b2): near a clip BLEND the mixed pose can sweep a limb through the torso, where the R6 joint solver
+// rotates it out in 2° steps and pops. There the rotate-out correction is taken over the neighbouring frames (60 Hz), dilated ±dil and
+// blurred (σ frames) — the same treatment engine/rbxclips.js bakes into each clip — and added to the channels before the solve.
+export const BLENDFIX = {dil: 4, sig: 3, over: 1.2, pad: 2, fps: 60};
+const JN = ['leftShoulder', 'rightShoulder', 'leftHip', 'rightHip', 'head'];
+function blendFix(items, t, chAt, build) {
+  const B = BLENDFIX, W = Math.ceil(3 * B.sig), M = (W + B.dil + 1) / B.fps;
+  if (!items.some((it, k) => k > 0 && t >= it.t - M && t <= it.t + blendOf(it) + M)) return null;
+  const raw = []; for (let k = -(W + B.dil); k <= W + B.dil; k++) { const ch = chAt(t + k / B.fps), s = r6FromChannelsJ(ch, build, {plant: false});
+    raw.push(JN.map(j => ['x', 'y', 'z'].map((a, i) => { const d = s.pivots[j][i] * 180 / Math.PI - ch[`${j}.${a}`]; return Math.abs(d) > .5 ? d * B.over + Math.sign(d) * B.pad : d; }))); }
+  if (!raw.some(r => r.some(v => v.some(x => x)))) return null;
+  const out = JN.map(() => [0, 0, 0]); let gs = 0;
+  for (let k = -W; k <= W; k++) { const g = Math.exp(-(k * k) / (2 * B.sig * B.sig)); gs += g;
+    JN.forEach((_, ji) => [0, 1, 2].forEach(a => { let m = 0; for (let d = -B.dil; d <= B.dil; d++) { const v = raw[k + d + W + B.dil][ji][a]; if (Math.abs(v) > Math.abs(m)) m = v; } out[ji][a] += g * m; })); }
+  return out.map(v => v.map(x => x / gs));
+}
 export function sampleClips(track, t, {seed = 1, build = 'adult_m', variant = null, phase = null, mirror = false, stress = [], clips = null, solve = null} = {}) {
-  const items = norm(track?.length ? track : [[0, 'idle']]), slot = slotOf(seed, {variant, phase, mirror}); let i = 0; for (let k = 0; k < items.length; k++) if (items[k].t <= t) i = k;
-  const p = poseAt(items, i, Math.max(t, items[0].t), slot, clips ?? CLIPS); p.dy = Math.max(0, p.dy) + stressBounce(t, stress);
-  const ch = toChannels(p); let f = null; for (const it of items) if (it.face && it.t <= t) f = it.face;
+  const items = norm(track?.length ? track : [[0, 'idle']]), slot = slotOf(seed, {variant, phase, mirror}), reg = clips ?? CLIPS, idx = tt => { let i = 0; for (let k = 0; k < items.length; k++) if (items[k].t <= tt) i = k; return i; }, i = idx(t);
+  const chAt = tt => { const p = poseAt(items, idx(tt), Math.max(tt, items[0].t), slot, reg); p.dy = Math.max(0, p.dy) + stressBounce(tt, stress); return toChannels(p); };
+  const ch = chAt(t); let f = null; for (const it of items) if (it.face && it.t <= t) f = it.face;
+  if (reg._r2b2 && !solve) { const fx = blendFix(items, t, chAt, build); if (fx) JN.forEach((j, ji) => ['x', 'y', 'z'].forEach((a, k) => { ch[`${j}.${a}`] += fx[ji][k]; })); }
   return {sample: solve ? solve(ch) : r6FromChannelsJ(ch, build), ch, clip: items[i].clip, face: f};
 }
 // face swaps of a track: on the item's start frame (= the frame its pose change starts)

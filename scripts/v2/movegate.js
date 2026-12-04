@@ -17,7 +17,7 @@ export function loadRbx(tsePath = null) {
   const M = JSON.parse(readFileSync('data/roblox.json', 'utf8')), p = tsePath ?? 'assets/roblox/anims/r6.json', byId = {};
   const tse = existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : null;
   if (existsSync('assets/roblox/anims')) for (const f of readdirSync('assets/roblox/anims')) if (/^\d+\.json$/.test(f)) byId[f.replace('.json', '')] = JSON.parse(readFileSync('assets/roblox/anims/' + f, 'utf8'));
-  return {M, reg: rbxRegistry({tse, byId}, M.animations.play), found: !!tse || Object.keys(byId).length > 0};
+  return {M, reg: rbxRegistry({tse, byId}, M.animations.play, {r2b2: true}), found: !!tse || Object.keys(byId).length > 0};
 }
 export function moveGate({tse = null} = {}) {
   const {M, reg, found} = loadRbx(tse), names = Object.keys(reg._sources), R = {found, sources: reg._sources, clips: {}, poses: {}, slide: {}, fails: []};
