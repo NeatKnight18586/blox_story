@@ -26,15 +26,15 @@
   },
   "rbx_run": {
    "gap": 0,
-   "pen": 0.0786,
+   "pen": 0.067,
    "source": "tse run",
-   "worst": "adult_f f67"
+   "worst": "adult_f f51"
   },
   "rbx_jump": {
    "gap": 0,
-   "pen": 0.0195,
+   "pen": 0.0167,
    "source": "tse jump",
-   "worst": "adult_f f82"
+   "worst": "adult_f f106"
   },
   "rbx_sit": {
    "gap": 0,
@@ -43,39 +43,39 @@
   },
   "rbx_climb": {
    "gap": 0,
-   "pen": 0.0668,
+   "pen": 0.0526,
    "source": "tse climb",
-   "worst": "adult_m f73"
+   "worst": "adult_f f72"
   },
   "rbx_wave": {
    "gap": 0,
-   "pen": 0.0277,
+   "pen": 0.021,
    "source": "tse wave",
-   "worst": "adult_m f112"
+   "worst": "adult_f f114"
   },
   "rbx_point": {
    "gap": 0,
    "pen": 0.0204,
    "source": "tse point",
-   "worst": "adult_f f60"
+   "worst": "adult_m f60"
   },
   "rbx_cheer": {
    "gap": 0,
-   "pen": 0.0791,
+   "pen": 0.0581,
    "source": "tse cheer",
-   "worst": "youth f112"
+   "worst": "adult_f f88"
   },
   "rbx_dance": {
    "gap": 0,
-   "pen": 0.0798,
+   "pen": 0.0477,
    "source": "tse dance",
-   "worst": "adult_f f100"
+   "worst": "adult_m f46"
   },
   "rbx_laugh": {
    "gap": 0,
    "pen": 0.0796,
    "source": "tse laugh",
-   "worst": "adult_f f41"
+   "worst": "adult_f f33"
   }
  },
  "poses": {
@@ -122,16 +122,16 @@
  },
  "slide": {
   "rbx_walk": {
-   "speed": 8.94,
-   "maxCm": 0.87,
-   "meanCm": 0.22,
-   "brushCm": 10.9
+   "speed": 5.72,
+   "maxCm": 1.69,
+   "meanCm": 0.76,
+   "brushCm": 6.9
   },
   "rbx_run": {
-   "speed": 9.88,
-   "maxCm": 1.77,
-   "meanCm": 0.57,
-   "brushCm": 16.4
+   "speed": 8.99,
+   "maxCm": 1.58,
+   "meanCm": 0.8,
+   "brushCm": 15.9
   }
  },
  "fails": [],

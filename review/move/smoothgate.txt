@@ -1,0 +1,13 @@
+ok   rbx_idle   smooth 0.279  root 0.279 joints head 0.117 leftShoulder 0.154 rightShoulder 0.167 leftHip 0 rightHip 0 rootRot 0.155 | gap 0 pen 0 slide 0.31 cm below 0 cm hip 0° root 1.1°
+ok   rbx_walk   smooth 0.982  root 0.982 joints head 0.089 leftShoulder 0.39 rightShoulder 0.356 leftHip 0.397 rightHip 0.463 rootRot 0.09 | gap 0 pen 0 slide 1.01 cm below 0 cm hip 41.9° root 1.34° gait {"ts":1.7,"Td":0.3,"tStop":2,"D":8.02,"rate":1}
+ok   rbx_run    smooth 0.948  root 0.769 joints head 0.35 leftShoulder 0.942 rightShoulder 0.948 leftHip 0.872 rightHip 0.753 rootRot 0.35 | gap 0 pen 0.0733 slide 1.09 cm below 0 cm hip 87° root 26.2° gait {"ts":1.7,"Td":0.3,"tStop":2,"D":12.34,"rate":1}
+ok   rbx_jump   smooth 0.892  root 0.414 joints head 0.294 leftShoulder 0.64 rightShoulder 0.892 leftHip 0.379 rightHip 0.528 rootRot 0.123 | gap 0 pen 0.0167 slide 1.13 cm below 0 cm hip 21° root 1.08°
+ok   rbx_sit    smooth 0.625  root 0.625 joints head 0.126 leftShoulder 0.439 rightShoulder 0.439 leftHip 0.438 rightHip 0.438 rootRot 0.094 | gap 0 pen 0 slide 2.67 cm below 0 cm hip 90° root 1.08°
+ok   rbx_climb  smooth 0.977  root 0.977 joints head 0.423 leftShoulder 0.761 rightShoulder 0.68 leftHip 0.811 rightHip 0.681 rootRot 0.202 | gap 0 pen 0.0526 slide 2.41 cm below 0 cm hip 31.7° root 2.08°
+ok   rbx_wave   smooth 0.566  root 0.401 joints head 0.266 leftShoulder 0.566 rightShoulder 0.409 leftHip 0.338 rightHip 0.292 rootRot 0.229 | gap 0 pen 0.021 slide 0.27 cm below 0 cm hip 5.6° root 4.97°
+ok   rbx_point  smooth 0.446  root 0.251 joints head 0.446 leftShoulder 0.346 rightShoulder 0.404 leftHip 0.415 rightHip 0.419 rootRot 0.412 | gap 0 pen 0.0204 slide 0.84 cm below 0 cm hip 6.2° root 20.54°
+ok   rbx_cheer  smooth 0.89   root 0.89 joints head 0.668 leftShoulder 0.749 rightShoulder 0.679 leftHip 0.651 rightHip 0.706 rootRot 0.517 | gap 0 pen 0.0581 slide 1.5 cm below 0 cm hip 32.4° root 8.95°
+ok   rbx_dance  smooth 0.533  root 0.38 joints head 0.368 leftShoulder 0.49 rightShoulder 0.529 leftHip 0.533 rightHip 0.514 rootRot 0.237 | gap 0 pen 0.0477 slide 1.19 cm below 0 cm hip 12.3° root 1.77°
+ok   rbx_laugh  smooth 0.55   root 0.506 joints head 0.545 leftShoulder 0.55 rightShoulder 0.504 leftHip 0.491 rightHip 0.504 rootRot 0.451 | gap 0 pen 0.0796 slide 0.44 cm below 0 cm hip 19.1° root 18.81°
+easing carried by the source clips: rbx_idle tse idle: none; rbx_walk tse walk: none; rbx_run tse run: none; rbx_jump tse jump: none; rbx_sit tse sit: none; rbx_climb tse climb: none; rbx_wave tse wave: none; rbx_point tse point: none; rbx_cheer tse cheer: none; rbx_dance tse dance: none; rbx_laugh tse laugh: none
+PASS R2b2 smoothness gate: 11 clips
