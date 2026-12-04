@@ -1,0 +1,235 @@
+{
+ "about": "SEA-1 ocean kit review set (parts/ocean.js). Placeholder box ships only show scale + floating. Cameras: pos / target in studs, or `ship` = index of a fleet ship + an offset in that ship's frame (u forward, v port, w up).",
+ "ocean": {
+  "sea": "calm",
+  "level": 0,
+  "spray": true
+ },
+ "fleet": {
+  "n": 22,
+  "r0": 24,
+  "dr": 4.6,
+  "da": 0.66,
+  "L": 24,
+  "B": 8,
+  "draft": 1.3,
+  "freeboard": 2.2,
+  "seed": 7,
+  "drifter": {
+   "at": [
+    -70,
+    150
+   ],
+   "yaw": 200,
+   "speed": 3.2
+  }
+ },
+ "shots": [
+  {
+   "id": "S1_duskXW",
+   "light": "dusk",
+   "t": 6.0,
+   "pos": [
+    58,
+    62,
+    205
+   ],
+   "target": [
+    -2,
+    0,
+    40
+   ],
+   "fov": 52,
+   "swirl": {
+    "strength": 0.15
+   }
+  },
+  {
+   "id": "S2_nightXW",
+   "light": "night",
+   "t": 9.0,
+   "pos": [
+    -38,
+    11,
+    128
+   ],
+   "target": [
+    10,
+    3,
+    30
+   ],
+   "fov": 50,
+   "swirl": {
+    "strength": 0
+   }
+  },
+  {
+   "id": "S3_morningCU",
+   "light": "morning",
+   "t": 3.4,
+   "ship": 4,
+   "camLocal": [
+    9.0,
+    -6.8,
+    1.3
+   ],
+   "aimLocal": [
+    -4.0,
+    -4.1,
+    0.1
+   ],
+   "fov": 46,
+   "swirl": {
+    "strength": 0
+   }
+  },
+  {
+   "id": "S4_underXW",
+   "light": "dusk",
+   "t": 6.0,
+   "pos": [
+    -6,
+    -15,
+    70
+   ],
+   "target": [
+    -14,
+    4,
+    34
+   ],
+   "fov": 70,
+   "swirl": {
+    "strength": 0
+   }
+  },
+  {
+   "id": "S5_transition",
+   "light": "dusk",
+   "t": 6.3,
+   "surface": [
+    95,
+    40
+   ],
+   "pitch": 3,
+   "yaw": 68,
+   "fov": 55,
+   "surfaceOffset": 0.0,
+   "swirl": {
+    "strength": 0
+   }
+  },
+  {
+   "id": "S6_turnTop",
+   "light": "dusk",
+   "t": 14.0,
+   "pos": [
+    0,
+    330,
+    0.01
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "fov": 52,
+   "topDown": true,
+   "swirl": {
+    "strength": 1
+   }
+  }
+ ],
+ "flight": {
+  "light": "dusk",
+  "fps": 60,
+  "seconds": 6,
+  "t0": 4.0,
+  "swirl": {
+   "strength": 0.35
+  },
+  "yaw": 0,
+  "keys": [
+   [
+    0,
+    [
+     -5,
+     235,
+     99
+    ],
+    -89.5
+   ],
+   [
+    1.5,
+    [
+     -5,
+     130,
+     98.2
+    ],
+    -88
+   ],
+   [
+    2.8,
+    [
+     -5,
+     40,
+     97.2
+    ],
+    -80
+   ],
+   [
+    3.8,
+    [
+     -5,
+     8,
+     96.2
+    ],
+    -58
+   ],
+   [
+    4.4,
+    [
+     -5,
+     1.4,
+     95.6
+    ],
+    -38
+   ],
+   [
+    4.9,
+    [
+     -5,
+     0,
+     95.1
+    ],
+    -24
+   ],
+   [
+    5.4,
+    [
+     -5,
+     -1.6,
+     94.6
+    ],
+    -8
+   ],
+   [
+    6.0,
+    [
+     -5,
+     -6,
+     94
+    ],
+    12
+   ]
+  ],
+  "surface": {
+   "from": 4.1,
+   "to": 5.7,
+   "off": [
+    0.55,
+    -0.6
+   ],
+   "ease": 0.45
+  }
+ }
+}

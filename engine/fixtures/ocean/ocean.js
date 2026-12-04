@@ -1,0 +1,90 @@
+// engine/fixtures/ocean/ocean.js — SEA-1 OCEAN KIT lookdev (parts/ocean.js on a placeholder box fleet; code = glue, shots.json = data).
+// window.__ocean = {shots, stats, render(i, w, h) → ms, png(i, w, h), cam(i), flight: {fps, frames, cam(n), png(n, w, h), state(n)}, ships(t)}
+import * as T from 'three';
+import {createOcean, floatPose, hullPoint} from '../../../parts/ocean.js';
+import {halo} from '../../look4.js';
+import {std} from '../../../parts/materials.js';
+import {createPost} from '../../lookv3.js';
+import {LOOK5, dof5} from '../../look5.js';
+import {flightPath} from './flight.js';
+
+const here = new URL('./', import.meta.url), base = new URL('../../../', import.meta.url);
+const S = await (await fetch(new URL('shots.json', here))).json();
+const renderer = new T.WebGLRenderer({antialias: false, preserveDrawingBuffer: true}); renderer.setPixelRatio(1);
+document.body.appendChild(renderer.domElement);
+const post = createPost(renderer);   // the style-lock look5 grade: AgX + agxLook, exposure 1.0, no vignette / grain (docs/STYLE_LOCK.md)
+const draw = (w, h, size = null, focus = 30) => post.render(scene, camera, {w, h, exposure: 1, dofK: size ? dof5(size) : 0, focus, bloom: .5, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true});
+const scene = new T.Scene(), camera = new T.PerspectiveCamera(50, 9 / 16, .2, 6000); camera.rotation.order = 'YXZ'; scene.add(camera);
+const OC = await createOcean(T, scene, renderer, S.ocean, {base}); OC.install(scene, camera);
+const st = OC.state;
+
+// placeholder box fleet: a spiral of hulls (scale + floating only; the SHIP kit is build-list item 2)
+const F = S.fleet, rnd = (() => { let a = F.seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();
+const woods = ['#4f3a2b', '#5a4230', '#463428', '#5e4634', '#523e31'], sails = ['#d9d0bd', '#cfc6b2', '#e0d8c6', '#bfb39c'];
+const mat = c => OC.patch(new T.MeshStandardMaterial({color: c, roughness: .8, metalness: 0}));
+const plank = c => { const m = std('woodPlanks', c).clone(); m.envMap = null; return OC.patch(m); };
+const uvScale = (g, su, sv) => { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * su, uv.getY(i) * sv); return g; };
+const ships = [];
+function makeShip(at, yaw, speed = 0) {
+  const sh = {at: [...at], at0: [...at], yaw, L: F.L * (.85 + .3 * rnd()), B: F.B, draft: F.draft, free: F.freeboard, speed}, g = new T.Group();
+  const hull = new T.Mesh(uvScale(new T.BoxGeometry(sh.B, sh.draft + sh.free, sh.L), sh.L / 6, (sh.draft + sh.free) / 3), plank(woods[Math.floor(rnd() * woods.length)])); hull.position.y = (sh.free - sh.draft) / 2; g.add(hull);
+  const bow = new T.Mesh(new T.CylinderGeometry(0, sh.B / 2, sh.B * .9, 4, 1).rotateX(Math.PI / 2).rotateZ(Math.PI / 4).scale(1, (sh.draft + sh.free) / sh.B * 1.41, 1), hull.material); bow.position.set(0, hull.position.y, sh.L / 2 + sh.B * .45 - .01); g.add(bow);
+  const house = new T.Mesh(new T.BoxGeometry(sh.B * .7, 2.4, sh.L * .25), mat('#8b7058')); house.position.set(0, sh.free + 1.2, -sh.L * .3); g.add(house);
+  const mastH = 14 + 6 * rnd(), mast = new T.Mesh(new T.BoxGeometry(.5, mastH, .5), mat('#4d3b2c')); mast.position.set(0, sh.free + mastH / 2, sh.L * .08); g.add(mast);
+  const sail = new T.Mesh(new T.BoxGeometry(sh.B * 1.1, mastH * .55, .12), mat(sails[Math.floor(rnd() * sails.length)])); sail.position.set(0, sh.free + mastH * .55, sh.L * .08 + .4); g.add(sail);
+  // placeholder rigging (scale + density only; the SHIP kit replaces it): 4 shrouds + fore / back stays as thin boxes from the masthead
+  const top = new T.Vector3(0, sh.free + mastH - .4, sh.L * .08), rope = mat('#2b2420');
+  for (const end of [[sh.B / 2, sh.free, sh.L * .08 + 2], [-sh.B / 2, sh.free, sh.L * .08 + 2], [sh.B / 2, sh.free, sh.L * .08 - 3], [-sh.B / 2, sh.free, sh.L * .08 - 3], [0, sh.free + .6, sh.L / 2 + sh.B * .8], [0, sh.free + 1, -sh.L / 2 + .3]]) {
+    const e = new T.Vector3(...end), d = e.clone().sub(top), m = new T.Mesh(new T.BoxGeometry(.09, .09, d.length()), rope); m.position.copy(top).addScaledVector(d, .5); m.lookAt(e.clone().add(g.position)); g.add(m); m.lookAt(e); }
+  sh.lanterns = [[0, sh.free + 2.8, -sh.L / 2 + .6], [sh.B / 2 - .3, sh.free + 1, sh.L * .3]].map(p => { const box = new T.Mesh(new T.BoxGeometry(.45, .6, .45), new T.MeshBasicMaterial({color: '#ffd08a'})); OC.patch(box.material); box.position.set(...p); g.add(box);
+    const h = halo([0, 0, 0], '#ffb35c', 3.2, .7); h.position.set(...p); g.add(h); return {p, box, h}; });
+  sh.group = g; scene.add(g); ships.push(sh); return sh;
+}
+for (let i = 0; i < F.n; i++) { const a = i * F.da, r = F.r0 + i * F.dr; makeShip([Math.cos(a) * r, Math.sin(a) * r], (-a * 180 / Math.PI) + (rnd() - .5) * 20); }
+const drifter = F.drifter ? makeShip(F.drifter.at, F.drifter.yaw, F.drifter.speed) : null;
+OC.setShips(ships);
+const E = new T.Euler(0, 0, 0, 'YXZ');
+function placeShips(t) {
+  const lan = [];
+  for (const sh of ships) {
+    if (sh.speed) { const y = sh.yaw * Math.PI / 180; sh.at = [sh.at0[0] + Math.sin(y) * sh.speed * t, sh.at0[1] + Math.cos(y) * sh.speed * t]; }
+    if (st.swirl?.strength > 0) { const [vx, vz] = st.swirlAt(sh.at0[0], sh.at0[1]), r = Math.hypot(sh.at0[0] - st.swirl.at[0], sh.at0[1] - st.swirl.at[1]), w = Math.hypot(vx, vz) / Math.max(r, 1), a0 = Math.atan2(sh.at0[1] - st.swirl.at[1], sh.at0[0] - st.swirl.at[0]), a = a0 + w * (t - (st.swirl.t0 ?? 0));
+      if (!sh.speed) { sh.at = [st.swirl.at[0] + Math.cos(a) * r, st.swirl.at[1] + Math.sin(a) * r]; sh.yawNow = sh.yaw - (a - a0) * 180 / Math.PI; } }
+    else { if (!sh.speed) sh.at = [...sh.at0]; sh.yawNow = sh.yaw; }
+    const s2 = {...sh, yaw: sh.yawNow ?? sh.yaw}, p = floatPose(st, s2, t);
+    sh.pose = p; sh.group.position.set(sh.at[0], p.y, sh.at[1]); E.set(-p.pitch, s2.yaw * Math.PI / 180, p.roll, 'YXZ');
+    // hull-local axes: +z forward (u), +x port (v); pitch bow-up = rotation about x (negative), roll port-up = about z
+    sh.group.rotation.copy(E);
+    for (const l of sh.lanterns) { const w = l.box.getWorldPosition(new T.Vector3()); lan.push({p: w.toArray(), color: '#ffb766', I: 1}); }
+  }
+  const cp = camera.position; lan.sort((a, b) => Math.hypot(a.p[0] - cp.x, a.p[2] - cp.z) - Math.hypot(b.p[0] - cp.x, b.p[2] - cp.z)); OC.setLanterns(lan);
+  scene.updateMatrixWorld(true);
+}
+const lightNow = {name: null};
+async function useLight(name) { if (lightNow.name !== name) { await OC.setLight(name); lightNow.name = name; }
+  const night = name === 'night'; for (const sh of ships) for (const l of sh.lanterns) { l.h.material.opacity = night ? .95 : name === 'dusk' ? .6 : .25; l.box.material.color.set(night ? '#ffe0a8' : '#e8c48a'); } }
+function aimCam(pos, target, fov, up = null) { camera.position.set(...pos); camera.fov = fov; if (up) camera.up.set(...up); else camera.up.set(0, 1, 0); camera.lookAt(...target); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); }
+function setPitchYaw(pos, pitch, yaw, fov) { camera.position.set(...pos); camera.fov = fov; camera.rotation.set(pitch * Math.PI / 180, yaw * Math.PI / 180, 0, 'YXZ'); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); }
+// a still: light, swirl, time, camera
+async function stage(i) {
+  const s = S.shots[i]; await useLight(s.light); OC.setSwirl(s.swirl ? {at: [0, 0], radius: 90, t0: 0, ...s.swirl} : null); const t = s.t; OC.state.t = t;
+  placeShips(t);
+  if (s.ship != null) { const sh = ships[s.ship], s2 = {...sh, yaw: sh.yawNow ?? sh.yaw}, c = hullPoint(s2, sh.pose, ...s.camLocal), a = hullPoint(s2, sh.pose, ...s.aimLocal);
+    c[1] = Math.max(c[1], st.heightAt(c[0], c[2], t) + .45); aimCam(c, a, s.fov); }
+  else if (s.surface) { const [x, z] = s.surface; setPitchYaw([x, st.heightAt(x, z, t) + (s.surfaceOffset ?? 0), z], s.pitch, s.yaw, s.fov); }
+  else aimCam(s.pos, s.target, s.fov, s.topDown ? [0, 0, -1] : null);
+  placeShips(t); OC.update(t, camera); return t;
+}
+const size = (w, h) => { renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+const FL = S.flight, FLO = (await import('../../../parts/ocean.js')).oceanState({...S.ocean, swirl: {at: [0, 0], radius: 90, t0: 0, ...FL.swirl}}), flightCam = flightPath(FL, FLO);   // the dive rides the same sea
+async function stageFlight(n) { await useLight(FL.light); OC.setSwirl({at: [0, 0], radius: 90, t0: 0, ...FL.swirl}); const t = FL.t0 + n / FL.fps, c = flightCam(n); OC.state.t = t;
+  setPitchYaw(c.p, c.pitch, FL.yaw, 60); placeShips(t); const cs = OC.update(t, camera); return {t, cam: c, ...cs}; }
+const shot = () => renderer.domElement.toDataURL('image/png');
+window.__ocean = {
+  shots: S.shots, flight: {fps: FL.fps, frames: Math.round(FL.seconds * FL.fps), cam: n => flightCam(n), async png(n, w, h) { size(w, h); const s = await stageFlight(n); draw(w, h); return {png: shot(), ...s}; }},
+  stats: {triangles: OC.triangles(), ships: ships.length, skyFallback: st.skyFallback},
+  async render(i, w, h) { size(w, h); await stage(i); const t0 = performance.now(); draw(w, h, S.shots[i].size, S.shots[i].focus); renderer.getContext().readPixels(0, 0, 1, 1, renderer.getContext().RGBA, renderer.getContext().UNSIGNED_BYTE, new Uint8Array(4)); return performance.now() - t0; },
+  async png(i, w, h) { size(w, h); await stage(i); draw(w, h, S.shots[i].size, S.shots[i].focus); return {png: shot(), cam: {p: camera.position.toArray(), fwd: camera.getWorldDirection(new T.Vector3()).toArray(), fov: camera.fov, under: OC.cam()}, fallback: st.skyFallback}; },
+  float(t) { placeShips(t); return ships.map(s => ({at: s.at, y: s.pose.y, pitch: s.pose.pitch, roll: s.pose.roll})); },
+  OC, camera, scene, renderer, ready: true,
+};

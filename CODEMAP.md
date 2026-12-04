@@ -121,6 +121,9 @@ engine/fixtures/looktest/ragdoll-new.json — A4 look test: ragdoll hill street 
 engine/fixtures/looktest/ragdoll-old.json — A4 look test: ragdoll hill street (alpine)
 engine/fixtures/looktest/ragdoll.js — Look test (Amendment A4, Session 8): the `ragdoll` hill street — the second episode world, built so it carries over.
 engine/fixtures/move/move.js — R2b MOVEMENT fixture (scripts/v2/movesheet.js drives it). Roblox clips + face pack come from the gitignored
+engine/fixtures/ocean/flight.js — the SEA-1 review dive as pure maths (fixture + scripts/v2/oceangate.js): PCHIP (monotone cubic, C1) through the
+engine/fixtures/ocean/ocean.js — SEA-1 OCEAN KIT lookdev (parts/ocean.js on a placeholder box fleet; code = glue, shots.json = data).
+engine/fixtures/ocean/shots.json — (no header)
 engine/fixtures/r6/episode.json — R6 rig + twos smoke fixture (copy of the acting6 fixture): hug with walk-in, talk gesture, rigid R6 on Actor v5 + faces v6, actors on twos.
 engine/fixtures/realism/shots.json — Phase R: 3 test shots (data). Camera pos/look in world units; fov vertical deg; 9:16.
 engine/fixtures/realism/street-cc0.json — CC0 version: Poly Haven photo-scan palette + grounded HDRI backdrop and env light.
@@ -304,6 +307,7 @@ parts/locations/villageStreet.json — tuft P3 BEAST VILLAGE location (parts/vil
 parts/locations/zombieCity.json — Touch Grass VR 1: moonlit night (blue-gray key #8FA8D8), broken street (realism street modules); green only as height fog <= 2 units + 3 gre
 parts/materials.js — procedural tiling materials we draw ourselves (docs/V2_BRIEF.md §7.2, Amendment A1 B1).
 parts/materials4.js — format v4 Phase 2 surfaces. Pure pixel generators (Node-testable, deterministic) for the v4 set:
+parts/ocean.js — SEA-1 OCEAN KIT (owner-approved opt-in engine piece, 2026-12-04; spec `ocean: {...}`; picture lock stories/sea-rope).
 parts/parts.js — theme-neutral building parts (docs/V2_BRIEF.md §7.2): block, wedge, cylinder, cone,
 parts/props.js — shared hero props (Amendment A1 B2; brief §14.3 props library). The stories' key objects
 parts/props1g.js — FEAR BELL props (Phase 1G; reusable). Spec props entry {id, set: 'props1g', prop: <name>, p: {…options}, pos, rot, visible,
@@ -441,6 +445,7 @@ scripts/v2/faces5-sheet.js — Faces v5 at phone size: the hero, Mo and Pip (Toy
 scripts/v2/faces6-gates.js — P2 / P2b Faces v6 gates → review/faces6/gates.json (node + PIL raster, no browser):
 scripts/v2/faces6-sheet.js — P2 Faces v6 review sheets on the R15 hero (cast/hero6.json HERO, faceStyle v6) → review/faces6/:
 scripts/v2/facesheet.js — R2a D11 FACE SHEET (engine/fixtures/faces): review/faces/face-sheet.png = every mapped expression of AltiWyre's Face Pack on the HERO's head
+scripts/v2/farminputs.js — PARALLEL FARM PLANNER (R2c round 3, owner 2026-12-04). Pure node, no render.
 scripts/v2/fearbell1g-gate.js — Phase 1G gate (Fear Bell cast, creatures, props, interiors; look B = cityDay2 + outline classic; CC0 on the farm).
 scripts/v2/fgleak.js — npm run v2:fgleak -- --spec <episode.json> [--frames a,b,…] [--out <json>]   (fearbell pass 2, owner A2: NO FOREGROUND LEAK plan check)
 scripts/v2/fix3b-gates.js — tuft P3B gate sections for scripts/v2/village-gates.js (imported; each {sec, run(ctx)}); numbers via
@@ -480,6 +485,8 @@ scripts/v2/midshots.js — node scripts/v2/midshots.js --spec <episode.json> --o
 scripts/v2/motion5b-demo.js — Look 5b motion demo (8 s, 24 fps): Mo in the candy zone (beanie pompom + hoodie strings on
 scripts/v2/movegate.js — R2b MOVEMENT GATE (pure node; the Roblox clips come from the gitignored cache, D6): for every played Roblox clip
 scripts/v2/movesheet.js — R2b MOVEMENT review (engine/fixtures/move): review/move/move-sheet.png (every played Roblox clip + every spring story pose,
+scripts/v2/ocean.js — SEA-1 OCEAN KIT renders (engine/fixtures/ocean): the 6 review stills at 1080×1920 (s/frame timed after a warm-up render) and/or
+scripts/v2/oceangate.js — SEA-1 OCEAN KIT gates (parts/ocean.js). Exit 1 on any FAIL.
 scripts/v2/pile-solve.js — node scripts/v2/pile-solve.js → engine/pile6.json (frozen; engine/story6.js reads it). E2b: the pile is ONE soft mound — a dome (radius ≈ 5,
 scripts/v2/plan.js — npm run v2:plan -- --story <slug> [--spec <episode.json>] [--cues <cues.json>]   (docs/V2_BRIEF.md §5.2)
 scripts/v2/pose-gates.js — format v5 snappy poses: measured distinctness (geometry, no browser) + the 390 px sheet.
@@ -528,6 +535,7 @@ scripts/v2/village-gates-more.js — tuft P3 gate sections for scripts/v2/villag
 scripts/v2/village-gates.js — tuft P3 gates (browser + numbers) → review/village/gates.json (sections merged by --only).
 scripts/v2/village-sheet.js — tuft P3: ONE sheet + phone read + demo → review/village/village.png (≤ 1600 px), village-390.png, demo.mp4.
 scripts/v2/walkcurves.js — R2b2 review data: the walk's joint curves BEFORE (R2b registry) vs AFTER (R2b2 registry), as rendered
+scripts/v2/warpsweep.js — R2c constant-travel WARP SWEEP (pure maths, farm gates job: the Roblox clips exist only in the farm cache, D6).
 scripts/v2/where.js — node scripts/v2/where.js --spec <episode.json> [--shots S01,S05] [--at .5] [--who hero,bitsy]
 beasts/BLINK.json — tuft 2A BEAST KIT (2B fix): BLINK, the firefly: a LIME glow sprite BEHIND two visible wing cards (fast flutter, hinged on the body axis) + a
 beasts/BOAR.json — tuft 2A BEAST KIT: BOAR (low tier). Stocky dark facets, dim RED bristle seam, bone tusks.

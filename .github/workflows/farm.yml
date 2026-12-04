@@ -41,6 +41,7 @@ jobs:
       run_golden: ${{ steps.p.outputs.run_golden }}
       run_move: ${{ steps.p.outputs.run_move }}
       run_lock: ${{ steps.p.outputs.run_lock }}
+      run_ocean: ${{ steps.p.outputs.run_ocean }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -68,10 +69,11 @@ jobs:
           node scripts/v2/smoothgate.js --old | tee review/move/smoothgate-old.txt || true
           node scripts/v2/walkcurves.js --out review/move || true
           if echo "$LINE" | grep -qw sweep; then node scripts/v2/warpsweep.js --out review/move/warpsweep.txt || true; fi
+          if echo "$LINE" | grep -qw ocean; then mkdir -p review/sea; node scripts/v2/oceangate.js --maths --out review/sea/oceangate.json | tee review/sea/oceangate-maths.txt || rc=1; fi   # SEA-1: maths gates first
           exit $rc
       - name: Stage the gate results (artifact root = the repo root)
         if: always()
-        run: mkdir -p out && cp --parents review/move/movegate.* review/move/smoothgate* review/move/walk-keys.txt review/move/walk-curves.* review/move/warpsweep.txt out/ 2>/dev/null || true
+        run: mkdir -p out && cp --parents review/move/movegate.* review/move/smoothgate* review/move/walk-keys.txt review/move/walk-curves.* review/move/warpsweep.txt review/sea/oceangate* out/ 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: gates-out, path: out, retention-days: 3}
@@ -165,8 +167,34 @@ jobs:
         if: always()
         with: {name: lock-out, path: out, retention-days: 3}
 
+  # SEA-1 OCEAN KIT (keyword `ocean`): 6 stills 1080x1920 + the 6 s 60 fps dive at 1080x1920 (engine/fixtures/ocean), sheet + mp4, lookmetrics, frame gates.
+  ocean:
+    needs: [plan, gates]
+    if: needs.plan.outputs.run_ocean == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - name: Ocean stills + dive + sheet + mp4 + lookmetrics + frame gates
+        run: |
+          mkdir -p review/sea; rc=0
+          [ -f review/sea/oceangate.json ] || node scripts/v2/oceangate.js --maths --out review/sea/oceangate.json || rc=1
+          node scripts/v2/ocean.js --stills renders/ocean --w 1080 --h 1920 --flight renders/ocean-flight --fw 1080 --fh 1920 --json review/sea/ocean.json | tee review/sea/ocean.txt
+          python3 scripts/v2/ocean-sheet.py --stills renders/ocean --out review/sea/ocean-sheet.png --flight renders/ocean-flight --mp4 review/sea/ocean-flight.mp4
+          python3 scripts/v2/lookmetrics.py review/sea/ocean-sheet.png --tiles 3x2 --json review/sea/look.json | tee review/sea/look.txt || rc=1
+          node scripts/v2/oceangate.js --frames --stills renders/ocean --flight renders/ocean-flight --json review/sea/ocean.json --out review/sea/oceangate.json | tee review/sea/oceangate.txt || rc=1
+          exit $rc
+      - name: Stage the ocean results (artifact root = the repo root)
+        if: always()
+        run: mkdir -p out && cp --parents review/sea/*.json review/sea/*.txt review/sea/*.png review/sea/*.mp4 out/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: ocean-out, path: out, retention-days: 3}
+
   collect:
-    needs: [plan, gates, golden, flight, move, lock]
+    needs: [plan, gates, golden, flight, move, lock, ocean]
     if: always() && !cancelled() && needs.plan.outputs.collect == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -197,7 +225,8 @@ jobs:
       - name: Stamps (a job that rendered clean records its input hash) and the wall time
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
-          git add review/golden review/move
+          git add review/golden review/move; [ -d review/sea ] && git add review/sea
+          [ "${{ needs.ocean.result }}" = success ] && node scripts/v2/farminputs.js stamp ocean
           [ "${{ needs.golden.result }}" = success ] && [ "${{ needs.flight.result }}" = success ] && node scripts/v2/farminputs.js stamp golden
           [ "${{ needs.move.result }}" = success ] && node scripts/v2/farminputs.js stamp move
           [ "${{ needs.lock.result }}" = success ] && node scripts/v2/farminputs.js stamp lock
@@ -206,9 +235,9 @@ jobs:
       - name: ONE commit (never the Roblox files, D6)
         run: |
           git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
-          git add review/golden review/move review/farm-time.txt
+          git add review/golden review/move review/farm-time.txt; [ -d review/sea ] && git add review/sea
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
           git diff --cached --quiet || { git commit -m "R2c farm: golden + move + style lock results (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: Red when any job failed
-        if: needs.gates.result == 'failure' || needs.golden.result == 'failure' || needs.flight.result == 'failure' || needs.move.result == 'failure' || needs.lock.result == 'failure'
+        if: needs.gates.result == 'failure' || needs.golden.result == 'failure' || needs.flight.result == 'failure' || needs.move.result == 'failure' || needs.lock.result == 'failure' || needs.ocean.result == 'failure'
         run: echo "a farm job failed - see its log and the committed review files" && exit 1

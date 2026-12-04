@@ -17,13 +17,17 @@ export const JOBS = {
   move: {stamp: 'review/move/.inputs-move', files: [...CORE, 'scripts/v2/movesheet.js', 'scripts/v2/movegate.js', 'scripts/v2/smoothgate.js', 'scripts/v2/walkcurves.js', 'scripts/v2/lookmetrics.py', 'scripts/v2/sheet.py']},
   lock: {stamp: 'review/golden/.inputs-lock', files: [...CORE, 'scripts/v2/golden.js', 'scripts/v2/golden-sheet.py', 'scripts/v2/framecheck.js', 'scripts/v2/framecheck5.js', 'scripts/v2/lookmetrics.py', 'scripts/v2/goldencheck.js', 'scripts/v2/goldendiff.py', 'scripts/v2/camgate.js', 'review/golden/baseline/']},
 };
+// SEA-1 (opt-in, outside plan() so the R2c plan stays as it is): the ocean kit review job, keyword `ocean`; no Roblox cache needed
+export const JOBS_OPT = {ocean: {stamp: 'review/sea/.inputs-ocean', files: [...CORE, 'scripts/v2/ocean.js', 'scripts/v2/oceangate.js', 'scripts/v2/ocean-sheet.py', 'scripts/v2/lookmetrics.py', 'scripts/v2/blob5.js', 'scripts/v2/camgate.js', 'scripts/v2/smoothgate.js', 'assets/hdri/']}};
+export function planOpt(line, now, stamped) { const force = /\bforce\b/.test(line), want = /\bocean\b/.test(line), run = want && (force || !stamped.ocean || stamped.ocean !== now.ocean);
+  return {want, run, why: !want ? 'not requested' : run ? (force ? 'force' : !stamped.ocean ? 'no earlier result' : 'inputs changed') : 'inputs unchanged: the committed result stands'}; }
 const WANT = {golden: /^(?!.*\bherobody\b).*\bgolden\b/, move: /\bmovesheet\b/, lock: /\b(lock|r2c|goldencheck)\b/};
 export function trackedFiles(prefixes, list = null) {
   const all = list ?? execFileSync('git', ['ls-files'], {encoding: 'utf8', maxBuffer: 1 << 28}).split('\n').filter(Boolean);
   return all.filter(f => prefixes.some(p => (p.endsWith('/') ? f.startsWith(p) : f === p)) && !/\/\.inputs/.test(f)).sort();
 }
 export function hashFiles(files, read = f => readFileSync(f)) { const h = createHash('sha256'); for (const f of files) { h.update(f + '\0'); h.update(read(f)); h.update('\0'); } return h.digest('hex'); }
-export const hashJob = (name, list = null, read) => hashFiles(trackedFiles(JOBS[name].files, list), read);
+export const hashJob = (name, list = null, read) => hashFiles(trackedFiles((JOBS[name] ?? JOBS_OPT[name]).files, list), read);
 // pure: the plan from the request line + the current / stamped hashes
 export function plan(line, now, stamped) {
   const force = /\bforce\b/.test(line), want = Object.fromEntries(Object.keys(JOBS).map(k => [k, WANT[k].test(line)])), run = {}, why = {};
@@ -34,10 +38,11 @@ export function plan(line, now, stamped) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [cmd, a] = process.argv.slice(2);
   if (cmd === 'hash') console.log(hashJob(a));
-  else if (cmd === 'stamp') { writeFileSync(JOBS[a].stamp, hashJob(a) + '\n'); console.log(`stamp ${JOBS[a].stamp}`); }
+  else if (cmd === 'stamp') { const J = JOBS[a] ?? JOBS_OPT[a]; writeFileSync(J.stamp, hashJob(a) + '\n'); console.log(`stamp ${J.stamp}`); }
   else if (cmd === 'plan') {
     const now = {}, stamped = {}; for (const k of Object.keys(JOBS)) { now[k] = hashJob(k); stamped[k] = existsSync(JOBS[k].stamp) ? readFileSync(JOBS[k].stamp, 'utf8').trim() : null; }
-    const P = plan(a ?? '', now, stamped), out = [`line=${a ?? ''}`, `gates=${P.gates}`, `collect=${P.collect}`, `flight=${P.flight}`, ...Object.keys(JOBS).flatMap(k => [`run_${k}=${P.run[k]}`, `why_${k}=${P.why[k]}`])];
+    const P = plan(a ?? '', now, stamped), oNow = {ocean: hashJob('ocean')}, oSt = {ocean: existsSync(JOBS_OPT.ocean.stamp) ? readFileSync(JOBS_OPT.ocean.stamp, 'utf8').trim() : null}, O = planOpt(a ?? '', oNow, oSt);
+    const out = [`line=${a ?? ''}`, `gates=${P.gates || O.want}`, `collect=${P.collect || O.want}`, `flight=${P.flight}`, ...Object.keys(JOBS).flatMap(k => [`run_${k}=${P.run[k]}`, `why_${k}=${P.why[k]}`]), `run_ocean=${O.run}`, `why_ocean=${O.why}`];
     console.log(out.join('\n'));
   }
 }
