@@ -167,7 +167,8 @@ jobs:
         if: always()
         with: {name: lock-out, path: out, retention-days: 3}
 
-  # SEA-1 OCEAN KIT (keyword `ocean`): 6 stills 1080x1920 + the 6 s 60 fps dive at 1080x1920 (engine/fixtures/ocean), sheet + mp4, lookmetrics, frame gates.
+  # SEA-1 OCEAN KIT (keyword `ocean`): 9 stills 1080x1920 (+ open-water copies at phone size, the stateless render test) + the 9 s 60 fps dive at 540x960
+  # (3 s top-down hold + the dive; the mp4 is 540x960) (engine/fixtures/ocean), sheet + mp4, lookmetrics on the 3x3 grid, frame gates.
   ocean:
     needs: [plan, gates]
     if: needs.plan.outputs.run_ocean == 'true'
@@ -181,10 +182,10 @@ jobs:
         run: |
           mkdir -p review/sea; rc=0
           [ -f review/sea/oceangate.json ] || node scripts/v2/oceangate.js --maths --out review/sea/oceangate.json || rc=1
-          node scripts/v2/ocean.js --stills renders/ocean --w 1080 --h 1920 --flight renders/ocean-flight --fw 1080 --fh 1920 --json review/sea/ocean.json | tee review/sea/ocean.txt
-          python3 scripts/v2/ocean-sheet.py --stills renders/ocean --out review/sea/ocean-sheet.png --flight renders/ocean-flight --mp4 review/sea/ocean-flight.mp4
-          python3 scripts/v2/lookmetrics.py review/sea/ocean-sheet.png --tiles 3x2 --json review/sea/look.json | tee review/sea/look.txt || rc=1
-          node scripts/v2/oceangate.js --frames --stills renders/ocean --flight renders/ocean-flight --json review/sea/ocean.json --out review/sea/oceangate.json | tee review/sea/oceangate.txt || rc=1
+          node scripts/v2/ocean.js --stills renders/ocean --w 1080 --h 1920 --water renders/ocean-water --stateless 150,420 --flight renders/ocean-flight --fw 540 --fh 960 --json review/sea/ocean.json | tee review/sea/ocean.txt
+          python3 scripts/v2/ocean-sheet.py --stills renders/ocean --out review/sea/ocean-sheet.png --grid renders/ocean-grid.png --flight renders/ocean-flight --mp4 review/sea/ocean-flight.mp4
+          python3 scripts/v2/lookmetrics.py renders/ocean-grid.png --tiles 3x3 --json review/sea/look.json | tee review/sea/look.txt || rc=1
+          node scripts/v2/oceangate.js --frames --stills renders/ocean --water renders/ocean-water --flight renders/ocean-flight --json review/sea/ocean.json --out review/sea/oceangate.json | tee review/sea/oceangate.txt || rc=1
           exit $rc
       - name: Stage the ocean results (artifact root = the repo root)
         if: always()

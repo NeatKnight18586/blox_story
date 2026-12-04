@@ -2,7 +2,7 @@
 // lifts out), the turning-water flow scales with strength, the flow-map keeps the swirled sea invertible, spray is deterministic, presets are complete.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {OCEAN, oceanState, dispAt, heightAt, floatPose, hullPoint, swirlAt, sprayParticles, swirlPhases, underAt, polarRings} from '../../parts/ocean.js';
+import {OCEAN, oceanState, dispAt, heightAt, floatPose, hullPoint, swirlAt, sprayParticles, swirlPhases, underAt, polarRings, ringSlope, autoSplashes, splashEvents, calmK, detailBake} from '../../parts/ocean.js';
 
 test('heightAt = the displaced vertex height (calm + swell, swirl on)', () => {
   for (const sea of ['calm', 'swell']) { const o = oceanState({sea, swirl: {at: [5, 5], strength: 1, radius: 90}});
@@ -29,4 +29,16 @@ test('spray is deterministic; medium flips across the surface; LOD rings grow', 
 test('light presets are complete data', () => {
   for (const [k, L] of Object.entries(OCEAN.lights)) for (const f of ['key', 'amb', 'sky', 'fog', 'water', 'under']) assert.ok(L[f], `${k}.${f}`);
   assert.deepEqual(Object.keys(OCEAN.lights).sort(), ['dusk', 'morning', 'night']);
+});
+test('SEA-1b ripples are stateless: a frame computed alone = the same frame after a sequence (bit-identical)', () => {
+  const ships = [{at: [10, -4], yaw: 30, L: 24, B: 8}, {at: [-40, 20], yaw: 200, L: 20, B: 8, speed: 3}], mk = () => oceanState({splashes: [{at: [0, 0], t0: 1, strength: 2}]});
+  const probe = (o, t) => { const ev = splashEvents(o, ships, t); return [JSON.stringify(ev), ...[[1, 2], [5, -3], [12, 9], [-38, 22]].flatMap(([x, z]) => ringSlope(ev, x, z, t))]; };
+  const seq = mk(); let last = null; for (let n = 0; n <= 240; n++) last = probe(seq, n / 60);
+  assert.deepEqual(probe(mk(), 4), last); assert.deepEqual(autoSplashes(ships, 3.3), autoSplashes(ships, 3.3));
+  assert.deepEqual(ringSlope([{x: 0, z: 0, t0: 2, strength: 1}], 1, 1, 1.9), [0, 0]);
+});
+test('SEA-1b calm zone keeps the inverse exact; detail field tiles', () => {
+  const o = oceanState({calm: {at: [0, 0], radius: 30, k: .3}}); assert.equal(calmK(o, 0, 0), .3); assert.equal(calmK(o, 50, 0), 1);
+  for (let i = 0; i < 200; i++) { const x = Math.sin(i) * 40, z = Math.cos(i * 1.3) * 40, t = i * .3; o.centre = [x, z]; const d = dispAt(o, x, z, t); assert.ok(Math.abs(heightAt(o, x + d[0], z + d[2], t) - d[1]) < 1e-3); }
+  const D = detailBake(32, 24); assert.ok(D.var > 0 && D.var < 1); assert.ok(D.lace.every(v => v >= 0 && v <= 1));
 });

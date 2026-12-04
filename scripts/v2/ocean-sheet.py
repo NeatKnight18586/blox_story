@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""SEA-1 ocean review: the 6 stills as one 3 x 2 contact sheet (<= 1600 px, no labels) and the dive as an mp4.
+"""SEA-1/1b ocean review: the stills as one contact sheet (<= 1600 px, no labels) and the dive as an mp4.
 
 Usage:
   python3 scripts/v2/ocean-sheet.py --stills renders/ocean --out review/sea/ocean-sheet.png
   python3 scripts/v2/ocean-sheet.py --flight renders/ocean-flight --mp4 review/sea/ocean-flight.mp4 [--size 540x960] [--fps 60]
-Tile order (left to right, top to bottom): S1 dusk XW, S2 night XW (lantern reflections), S3 morning CU of the waterline,
-S4 underwater XW looking up, S5 the transition frame through the surface, S6 the turning water top-down.
+SEA-1b sheet (1290 x 1599): a 3 x 3 grid of 300 x 533 tiles (left to right, top to bottom) = top-down dusk at three heights (fleet-high like F1,
+mid, near a hull), the same at night, a box hull dropped into calm night water (rings bend the lantern streaks), a tentacle stand-in lifting out with
+drip rings, a dusk wide; right column = the F1 frame (fleet-high top-down) at PHONE size, 390 x 693 at 1:1, dusk above, night below.
+--grid writes the 3 x 3 grid alone (lookmetrics --tiles 3x3: every tile >= 270 px).
 """
 import argparse
 import glob
@@ -14,16 +16,31 @@ import subprocess
 
 from PIL import Image
 
-ORDER = ["S1_duskXW", "S2_nightXW", "S3_morningCU", "S4_underXW", "S5_transition", "S6_turnTop"]
+ORDER = ["T1_duskHigh", "T2_duskMid", "T3_duskNear", "T4_nightHigh", "T5_nightMid", "T6_nightNear", "T7_nightDrop", "T8_duskTentacle", "T9_duskWide"]
+PHONE = ["T1_duskHigh", "T4_nightHigh"]
 
 
-def sheet(stills, out, tile_w=440, cols=3):
+def phone(path, w=390):
+    im = Image.open(path).convert("RGB")
+    return im.resize((w, round(w * im.height / im.width)), Image.LANCZOS)
+
+
+def sheet(stills, out, tile_w=300, cols=3, grid=None):
     ims = [Image.open(os.path.join(stills, k + ".png")).convert("RGB") for k in ORDER if os.path.exists(os.path.join(stills, k + ".png"))]
     th = round(tile_w * 16 / 9)
     rows = (len(ims) + cols - 1) // cols
-    s = Image.new("RGB", (tile_w * cols, th * rows), (17, 17, 17))
+    g = Image.new("RGB", (tile_w * cols, th * rows), (17, 17, 17))
     for i, im in enumerate(ims):
-        s.paste(im.resize((tile_w, th), Image.LANCZOS), ((i % cols) * tile_w, (i // cols) * th))
+        g.paste(im.resize((tile_w, th), Image.LANCZOS), ((i % cols) * tile_w, (i // cols) * th))
+    if grid:
+        g.save(grid, optimize=True)
+    ph = [phone(os.path.join(stills, k + ".png")) for k in PHONE if os.path.exists(os.path.join(stills, k + ".png"))]
+    s = Image.new("RGB", (g.width + (390 if ph else 0), max(g.height, sum(p.height for p in ph))), (17, 17, 17))
+    s.paste(g, (0, 0))
+    y = 0
+    for p in ph:
+        s.paste(p, (g.width, y))
+        y += p.height
     assert max(s.size) <= 1600, s.size
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     s.save(out, optimize=True)
@@ -43,12 +60,13 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--stills")
     ap.add_argument("--out", default="review/sea/ocean-sheet.png")
+    ap.add_argument("--grid")
     ap.add_argument("--flight")
     ap.add_argument("--mp4", default="review/sea/ocean-flight.mp4")
     ap.add_argument("--size", default="540x960")
     ap.add_argument("--fps", type=int, default=60)
     a = ap.parse_args()
     if a.stills:
-        sheet(a.stills, a.out)
+        sheet(a.stills, a.out, grid=a.grid)
     if a.flight:
         mp4(a.flight, a.mp4, a.size, a.fps)
