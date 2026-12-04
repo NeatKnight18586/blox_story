@@ -214,7 +214,7 @@
    "bad": [],
    "faceDecalIsPack": true
   },
-  "seconds": 6.062,
+  "seconds": 6.008,
   "errors": []
  },
  "side": {
@@ -250,9 +250,9 @@
     "rest",
     "o",
     "a",
-    "mbp",
+    "e",
     "u",
-    "e"
+    "mbp"
    ]
   },
   "fallbacks": [
@@ -299,7 +299,7 @@
    "9.5 rbx_idle happy"
   ],
   "frames": 600,
-  "seconds": 570.735,
+  "seconds": 568.241,
   "errors": []
  },
  "pass": {
