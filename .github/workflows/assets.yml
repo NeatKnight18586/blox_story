@@ -71,7 +71,7 @@ jobs:
           pip install --break-system-packages numpy pillow >/dev/null 2>&1 || pip install numpy pillow
           node -v; mkdir -p review/roblox
           rm -f assets/roblox/items/*.json
-          node scripts/v2/roblox-fetch.js --tse "$TSE" --verify ${{ contains(steps.req.outputs.line, 'facepack') && '--facepack' || '' }} ${{ contains(steps.req.outputs.line, 'candidates') && '--discover --candidates' || '' }} ${{ contains(steps.req.outputs.line, 'shipcand') && '--ships' || '' }} --report review/roblox/fetch.json
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --verify ${{ contains(steps.req.outputs.line, 'facepack') && '--facepack' || '' }} ${{ contains(steps.req.outputs.line, 'candidates') && '--discover --candidates' || '' }} ${{ contains(steps.req.outputs.line, 'shipcand') && '--ships' || '' }} ${{ contains(steps.req.outputs.line, 'shippicks') && '--ids 6456929842,7137210839,453235568,1271490565' || '' }} --report review/roblox/fetch.json
           du -sh assets/roblox; find assets/roblox -type f | wc -l
           if [ -f scripts/v2/roblox-sheet.js ]; then
             npm ci
@@ -99,6 +99,18 @@ jobs:
           git add review/sea/ship-candidates.png review/sea/ship-candidates.json
           if git diff --cached --name-only | grep -E '^(assets/roblox/|renders/)'; then echo "Roblox / cache files staged: refusing (D6)"; exit 1; fi
           git diff --cached --quiet || { git commit -m "SHIP-1a: ship candidates sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
+      # SHIP picks (request line `roblox shippicks`): the 4 owner-picked ships, dusk + daylight, 3/4 filling the frame. Commits review/sea/ship-picks-*.png only (D6).
+      - name: SHIP picks sheets
+        if: contains(steps.req.outputs.line, 'shippicks')
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
+          pip install --break-system-packages numpy pillow >/dev/null 2>&1 || pip install numpy pillow
+          node scripts/v2/ship-picks.js --ids 6456929842,7137210839,453235568,1271490565
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
+          git add review/sea/ship-picks-*.png
+          if git diff --cached --name-only | grep -E '^(assets/roblox/|renders/)'; then echo "Roblox / cache files staged: refusing (D6)"; exit 1; fi
+          git diff --cached --quiet || { git commit -m "SHIP picks: 4 ships, dusk + daylight (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: Face pack contact sheets (owner-side mapping; workflow artifact only, never committed, D6)
         if: contains(steps.req.outputs.line, 'facepack')
         uses: actions/upload-artifact@v4

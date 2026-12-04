@@ -8,13 +8,14 @@ import {ColladaLoader} from 'three/addons/loaders/ColladaLoader.js';
 import {loadItem, robloxProp} from '../../roblox.js';
 
 const base = new URL('../../../', import.meta.url), LEN = 24;
-const list = await fetch(new URL('renders/cache/ships/list.json', base)).then(r => r.json());
+const PICKS = new URLSearchParams(location.search).has('picks');
+const list = await fetch(new URL(PICKS ? 'renders/cache/ships/picks.json' : 'renders/cache/ships/list.json', base)).then(r => r.json());
 const renderer = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); renderer.setPixelRatio(1);
 renderer.toneMapping = T.AgXToneMapping; renderer.toneMappingExposure = 1.05; renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; document.body.appendChild(renderer.domElement);
 const scene = new T.Scene(), SKY = new T.Color('#d49a7c'); scene.background = SKY; scene.fog = new T.Fog('#c89a86', 90, 420);
 const sun = new T.DirectionalLight('#ffb27a', 2.6); sun.position.set(-40, 22, 18); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, {left: -24, right: 24, top: 24, bottom: -24, far: 160}); scene.add(sun, sun.target);
-scene.add(new T.HemisphereLight('#8fa6bd', '#2c3d40', .85));
+const hemi = new T.HemisphereLight('#8fa6bd', '#2c3d40', .85); scene.add(hemi);
 const sea = new T.Mesh(new T.PlaneGeometry(800, 800), new T.MeshStandardMaterial({color: '#3a5757', roughness: .55, metalness: .05})); sea.rotation.x = -Math.PI / 2; sea.receiveShadow = true; scene.add(sea);
 const cam = new T.PerspectiveCamera(30, 1, .1, 900);
 
@@ -49,9 +50,21 @@ for (const e of list) {
   const sz3 = new T.Box3().setFromObject(wrap).getSize(new T.Vector3()), a = analyse(wrap, LEN);
   items.push({...e, tris: Math.round(tris), meshCount: meshes, texMeshes: tex, size: sz3.toArray().map(v => +v.toFixed(1)), reuse: a.found, reuseBy: a.how, group: wrap});
 }
+// SHIP picks: two lights, 3/4 view solved to FILL the frame (bounding box corners projected, distance bisected)
+const LIGHTS = {
+  dusk: () => { scene.background = SKY; scene.fog = new T.Fog('#c89a86', 90, 420); sun.color.set('#ffb27a'); sun.intensity = 2.6; sun.position.set(-40, 22, 18); hemi.color.set('#8fa6bd'); hemi.groundColor.set('#2c3d40'); hemi.intensity = .85; sea.material.color.set('#3a5757'); renderer.toneMappingExposure = 1.05; },
+  day: () => { scene.background = new T.Color('#c4d9ea'); scene.fog = null; sun.color.set('#ffffff'); sun.intensity = 2.2; sun.position.set(30, 44, 26); hemi.color.set('#ffffff'); hemi.groundColor.set('#9aa8a0'); hemi.intensity = 1.1; sea.material.color.set('#4d8088'); renderer.toneMappingExposure = 1.0; },
+};
+function fillShot(it, light, w, h) {
+  LIGHTS[light](); const b = new T.Box3().setFromObject(it.group), c = b.getCenter(new T.Vector3()), az = .72, el = .3, dir = new T.Vector3(Math.cos(az) * Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el));
+  const corners = []; for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) corners.push(new T.Vector3(x, y, z));
+  const fit = d => { cam.position.copy(c).addScaledVector(dir, d); cam.lookAt(c); cam.updateMatrixWorld(true); cam.updateProjectionMatrix(); let mx = 0, my = 0; for (const p of corners) { const q = p.clone().project(cam); mx = Math.max(mx, Math.abs(q.x)); my = Math.max(my, Math.abs(q.y)); } return Math.max(mx, my); };
+  let lo = 5, hi = 400; for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; fit(m) > .93 ? lo = m : hi = m; } fit(hi);
+  sun.target.position.copy(c); renderer.setSize(w, h); renderer.render(scene, cam); return renderer.domElement.toDataURL('image/png');
+}
 function shot(i, kind, w, h) {
   const it = items[i]; if (!it?.group) return null; for (const x of items) if (x.group) x.group.visible = false; it.group.visible = true;
-  renderer.setSize(w, h); cam.aspect = w / h; sun.target.position.set(0, 3, 0);
+  renderer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); if (kind === 'dusk' || kind === 'day') return fillShot(it, kind, w, h); LIGHTS.dusk(); sun.target.position.set(0, 3, 0);
   const H = it.size[1];
   if (kind === 'q') { const d = Math.max(it.size[0], H * 2) * 1.9, az = .72, el = .38; cam.position.set(Math.cos(az) * Math.cos(el) * d, Math.sin(el) * d + H * .35, Math.sin(az) * Math.cos(el) * d); cam.lookAt(0, H * .4, 0); }
   else { const d = 62, el = 70 * Math.PI / 180, az = .55; cam.position.set(Math.cos(az) * Math.cos(el) * d, Math.sin(el) * d, Math.sin(az) * Math.cos(el) * d); cam.lookAt(0, 0, 0); }
