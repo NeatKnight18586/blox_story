@@ -41,6 +41,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 2}
+      - name: Warn if latest commit author is not the owner (never fails)
+        run: |
+          a=$(git log -1 --format='%ae'); [ "$a" = "276792142+NeatKnight18586@users.noreply.github.com" ] || echo "::warning::latest commit author is $a, not the owner (NeatKnight18586)"
+          true
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: npm}
       - id: pick

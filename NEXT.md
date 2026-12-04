@@ -35,3 +35,4 @@ Owner: Mark. He gives the idea and approves every decision; Claude proposes opti
 ## Rules for every session
 Read: this file → RULEBOOK.md → docs/PRODUCTION.md §A–H → docs/STUDY_VOLZE.md §0 + §8 → last 3 rows of docs/RESULTS.md → only the files the task names.
 Before ending: update "Where we are" above and add any new lesson as one numbered line in PRODUCTION.md. Commit and push to main.
+- Git identity: commits are authored as the owner automatically (.claude/settings.json + scripts/git-identity.sh).

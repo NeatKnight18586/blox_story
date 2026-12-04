@@ -1,0 +1,13 @@
+{
+  "env": {
+    "GIT_AUTHOR_NAME": "NeatKnight18586",
+    "GIT_AUTHOR_EMAIL": "276792142+NeatKnight18586@users.noreply.github.com",
+    "GIT_COMMITTER_NAME": "NeatKnight18586",
+    "GIT_COMMITTER_EMAIL": "276792142+NeatKnight18586@users.noreply.github.com"
+  },
+  "hooks": {
+    "SessionStart": [
+      {"hooks": [{"type": "command", "command": "bash scripts/git-identity.sh"}]}
+    ]
+  }
+}

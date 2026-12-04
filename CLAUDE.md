@@ -13,3 +13,5 @@ Read NEXT.md (current state + what we are building) first, then RULEBOOK.md, the
 - `cast/` hero + troupe data; `beasts/` creature specs; `scripts/v2/` pipeline tools; `tests/v2/` pure-logic tests.
 - `stories/<slug>/`: script.txt, voice.flac, cues.json, episode.json, world.js (`build/` ignored); `review/<slug>/` owner review material.
 - Legacy/frozen: `avatar/`, `production/`, `studio/`, `stories/names100/`. State: PROGRESS.md (this phase), docs/RESULTS.md, docs/season1/STATE.md.
+Git identity is automatic (.claude/settings.json + scripts/git-identity.sh). Every report ends with `git log -1 --format='%an <%ae>'`. Keep the Claude Co-Authored-By trailer.
+If the author is not the owner, fix it before pushing.
