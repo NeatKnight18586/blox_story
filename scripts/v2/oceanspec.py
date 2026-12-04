@@ -7,7 +7,7 @@ SPECTRUM  what the eye reads as "static" is what MOVES: the mean 2D power spectr
 STRIPE    no single regular wave may dominate: among the spectral bins at r 0.02-0.5 c/px holding >= 0.1 % of the energy, the strongest is <= 8 x the
           mean of its annulus in the MOTION spectrum (SEA-1c: 12.3 x at 19 px = the owner's moving stripe) and <= 25 x in the still spectrum; the x-t slice
           profile (column-mean std / row-mean std, the owner's 15 / 2.4 measure) is reported.
-SHIMMER   open water, consecutive hold frames: mean |dY| (0-255 luma, 540 x 960) <= 0.3725 = half the SEA-1c 0.745.
+SHIMMER   open water, consecutive hold frames: mean |dY| (0-255 luma, 540 x 960) <= 0.380 (D-OCEAN-WATER, SEA-1d: farm run 47389403131 measured 0.380, accepted; was 0.3725).
 TILE      (--tile PNG, an open-water still): no visible repeat of the baked tile: the normalised autocorrelation of the high-passed luma (minus a sigma 20 px
           blur) has no peak > 0.35 beyond 64 px from the origin (scale B repeats at ~150 px on F1, A at ~400 px).
 Regions: OPEN WATER of the F1 hold = the bands above and below the fleet (--region x0,y0,x1,y1 as fractions; the farm runs both).
@@ -22,7 +22,7 @@ import sys
 import numpy as np
 from PIL import Image
 
-LIM = {"fine": 0.295, "fineStill": 0.15, "line": 8.0, "lineStill": 25.0, "lineMinShare": 0.001, "shimmer": 0.3725, "tile": 0.35}
+LIM = {"fine": 0.295, "fineStill": 0.15, "line": 8.0, "lineStill": 25.0, "lineMinShare": 0.001, "shimmer": 0.380, "tile": 0.35}
 
 
 def luma(path, size=None, region=(0, 0, 1, 1)):

@@ -8,6 +8,7 @@
 //   node scripts/v2/roblox-fetch.js [--manifest data/roblox.json] [--cache assets/roblox] [--tse <dir>] [--report review/roblox/fetch.json]
 //   --verify   : key route only, one hair + one prop + one animation (manifest `verify`), every kind it reaches reported
 //   --discover : public catalog / toolbox search for candidate hairs + props → <cache>/candidates.json (the farm; never committed)
+//   --ships    : SHIP-1a toolbox search (5 keywords, Models) → <cache>/ships.json, fetched + digested with the props (scripts/v2/ship-shortlist.js ranks them)
 //   --candidates: also fetch + digest the discovered candidates (for the curation sheet)
 import {readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
@@ -185,6 +186,18 @@ async function discover(M) {
 }
 
 
+// SHIP-1a: toolbox search for free pirate-ship models (Models = marketplace/10), top hits per keyword with the real name + creator; farm only, ids go to
+// review/sea/ship-candidates.json, the files stay in the cache (D6). Digested like props (parts / meshes / textures) by the main loop below.
+const SHIP_KEYWORDS = ['pirate ship', 'galleon', 'black pearl', 'frigate', 'sailing ship'];
+async function discoverShips(per = 6) {
+  const out = [], tries = [], seen = new Set();
+  for (const kw of SHIP_KEYWORDS) {
+    const r = await getJson(`https://apis.roblox.com/toolbox-service/v1/marketplace/10?keyword=${encodeURIComponent(kw)}&limit=30`); tries.push({kw, http: r.http, n: r.j?.data?.length ?? 0});
+    let k = 0; for (const d of r.j?.data ?? []) { if (k >= per) break; if (seen.has(d.id)) continue; seen.add(d.id); await sleep(350); const dd = await details(d.id); if (dd.type && dd.type !== 10) continue; out.push({id: d.id, keyword: kw, ...dd}); k++; }
+  }
+  return {ships: out, tries};
+}
+
 // ---- D11 FACE PACK (owner 2026-12-03): AltiWyre's Face Pack = the face set of everyone. Fetch the asset by key, list what it holds (face parts
 // or whole faces, how many), follow every Decal / Texture / image reference into tex/<id>.<ext> (cache only, D6) and write
 // assets/roblox/faces.json (digest, gitignored) + the report (ids, names, sizes only: no pixels) for the review ----------------------------------
@@ -233,7 +246,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   if (flag('--facepack')) { report.facepack = await facepack(M); const f = report.facepack; console.log('facepack', f.id, f.ok ? `${f.kind} ${f.bytes} B, ${f.items} image refs, ${f.fetched} fetched, sizes ${f.sizes.join(' ')}, classes ${JSON.stringify(f.classes)}` : 'NO ' + f.why); mkdirSync('review/faces', {recursive: true}); { const {tree, list, ...rest} = f; writeFileSync('review/faces/facepack.json', JSON.stringify(rest, null, 1)); writeFileSync('review/faces/facepack-tree.json', JSON.stringify({tree, list})); } }
   if (flag('--discover')) { report.discover = await discover(M); writeFileSync(join(CACHE, 'candidates.json'), JSON.stringify(report.discover, null, 1)); console.log('discover', report.discover.hair.length, 'hairs', report.discover.prop.length, 'props', JSON.stringify(report.discover.tries)); }
-  const want = [...M.hair.map(h => ({...h, kind: 'hair'})), ...M.props.map(p => ({...p, kind: 'prop'})), ...M.animations.ids.map(a => ({...a, kind: 'animation'}))];
+  let shipRows = []; if (flag('--ships')) { const S = await discoverShips(); shipRows = S.ships; mkdirSync('review/sea', {recursive: true}); writeFileSync(join(CACHE, 'ships.json'), JSON.stringify(S, null, 1)); console.log('ships discovered', shipRows.length, JSON.stringify(S.tries)); }
+  const want = [...shipRows.map(p => ({...p, kind: 'prop', candidate: true, ship: true})), ...M.hair.map(h => ({...h, kind: 'hair'})), ...M.props.map(p => ({...p, kind: 'prop'})), ...M.animations.ids.map(a => ({...a, kind: 'animation'}))];
   if (flag('--candidates') && existsSync(join(CACHE, 'candidates.json'))) { const C = JSON.parse(readFileSync(join(CACHE, 'candidates.json'), 'utf8')); const have = new Set(want.map(w => w.id));
     for (const h of C.hair) if (!have.has(h.id)) want.push({...h, kind: 'hair', candidate: true}); for (const p of C.prop) if (!have.has(p.id)) want.push({...p, kind: 'prop', candidate: true}); }
   if (flag('--discover')) for (const w of want) if (w.kind === 'prop' && !w.creator && !w.candidate) { await sleep(350); const d = await details(w.id); if (d.creator) Object.assign(w, {creator: d.creator, storeName: d.name}); }

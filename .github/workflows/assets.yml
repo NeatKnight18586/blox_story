@@ -71,7 +71,7 @@ jobs:
           pip install --break-system-packages numpy pillow >/dev/null 2>&1 || pip install numpy pillow
           node -v; mkdir -p review/roblox
           rm -f assets/roblox/items/*.json
-          node scripts/v2/roblox-fetch.js --tse "$TSE" --verify ${{ contains(steps.req.outputs.line, 'facepack') && '--facepack' || '' }} ${{ contains(steps.req.outputs.line, 'candidates') && '--discover --candidates' || '' }} --report review/roblox/fetch.json
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --verify ${{ contains(steps.req.outputs.line, 'facepack') && '--facepack' || '' }} ${{ contains(steps.req.outputs.line, 'candidates') && '--discover --candidates' || '' }} ${{ contains(steps.req.outputs.line, 'shipcand') && '--ships' || '' }} --report review/roblox/fetch.json
           du -sh assets/roblox; find assets/roblox -type f | wc -l
           if [ -f scripts/v2/roblox-sheet.js ]; then
             npm ci
@@ -84,6 +84,21 @@ jobs:
           git add review/roblox; [ -d review/faces ] && git add review/faces
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
           git diff --cached --quiet || { git commit -m "R1 ROBLOX: farm fetch report + sheets (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
+      # SHIP-1a (request line `roblox shipcand`): toolbox ships (fetched above with --ships) + 2 CC0 comparisons (Kenney Pirate Kit, GalleonOGA) -> one dusk sheet.
+      # Only review/sea/ship-candidates.{png,json} (ids, names, counts, no Roblox files) are committed; the models stay in the cache (D6).
+      - name: SHIP-1a ship candidates sheet
+        if: contains(steps.req.outputs.line, 'shipcand')
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
+          pip install --break-system-packages numpy pillow >/dev/null 2>&1 || pip install numpy pillow
+          python3 scripts/v2/ship-cc0.py renders/cache/ships/cc0 || true
+          node scripts/v2/ship-shortlist.js
+          node scripts/v2/ship-sheet.js --out review/sea/ship-candidates.png
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
+          git add review/sea/ship-candidates.png review/sea/ship-candidates.json
+          if git diff --cached --name-only | grep -E '^(assets/roblox/|renders/)'; then echo "Roblox / cache files staged: refusing (D6)"; exit 1; fi
+          git diff --cached --quiet || { git commit -m "SHIP-1a: ship candidates sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: Face pack contact sheets (owner-side mapping; workflow artifact only, never committed, D6)
         if: contains(steps.req.outputs.line, 'facepack')
         uses: actions/upload-artifact@v4

@@ -122,15 +122,18 @@ if (argv.includes('--maths')) {
 }
 if (argv.includes('--frames')) {
   const SD = arg('--stills', 'renders/ocean'), FD = arg('--flight', 'renders/ocean-flight'), meta = JSON.parse(readFileSync(arg('--json', 'review/sea/ocean.json'), 'utf8'));
+  const SHOTS = (() => { try { const j = JSON.parse(readFileSync('engine/fixtures/ocean/shots.json', 'utf8')); return Array.isArray(j) ? j : j.shots ?? []; } catch { return []; } })();
   R.frames = {stills: [], flight: {blob: [], luma: []}};
   const WD = arg('--water', 'renders/ocean-water'); R.frames.water = [];
   for (const s of meta.stills ?? []) { const px = rgbaOf(`${SD}/${s.id}.png`), b = blobShare(px, 270, 480), row = {id: s.id, blob: {share: b.share, sky: b.sky, ok: b.ok}, fails: []};
     let mean = 0; for (let i = 0; i < px.length; i += 4) mean += px[i] + px[i + 1] + px[i + 2]; mean /= px.length * .75; if (mean < 6 || mean > 250) row.fails.push('blank frame');
     const topDown = s.cam?.fwd && s.cam.fwd[1] < -.9, wf = `${WD}/${s.id}.png`; if (existsSync(wf)) { row.water = waterDetail(lumaOf(wf, 390, 693), 390, 693); R.frames.water.push({id: s.id, topDown, ...row.water}); }
-    if (!b.ok && topDown && row.water?.pass) row.blob.exempt = 'open water passes the water-detail check';
+    // D-OCEAN-WATER (SEA-1d): open-water frames (top-down, or a shot flagged `openWater` in shots.json: no hull / prop / character fills the area) are EXEMPT from the blob rule (oceanspec.py judges them); hulls, ropes, characters keep it
+    const openWater = topDown || SHOTS.find(x => x.id === s.id)?.openWater === true;
+    if (!b.ok && openWater) { row.blob.exempt = 'D-OCEAN-WATER: open water (judged by oceanspec.py)'; row.blob.openWater = true; }
     else if (!b.ok) row.fails.push(`blob ${(b.share * 100).toFixed(1)} %`);
     if (s.cam.under?.mode === 0 && s.cam.fwd) { const H = horizonStep(px, 270, 480, s.cam.fwd, s.cam.fov); row.horizon = H; if (H && H.median > 12) row.fails.push(`horizon step ${H.median} ΔE`); }
-    R.frames.stills.push(row); row.fails.forEach(f => R.fails.push(`${s.id}: ${f}`)); console.log(s.id.padEnd(16), row.fails.length ? 'FAIL ' + row.fails.join('; ') : 'PASS', `blob ${(b.share * 100).toFixed(1)} %${row.blob.exempt ? ' (exempt: water detail)' : ''}`, row.horizon ? `horizon ${row.horizon.median} ΔE` : '',
+    R.frames.stills.push(row); row.fails.forEach(f => R.fails.push(`${s.id}: ${f}`)); console.log(s.id.padEnd(16), row.fails.length ? 'FAIL ' + row.fails.join('; ') : 'PASS', `blob ${(b.share * 100).toFixed(1)} %${row.blob.exempt ? ' (exempt: D-OCEAN-WATER open water)' : ''}`, row.horizon ? `horizon ${row.horizon.median} ΔE` : '',
       row.water ? `water detail ${row.water.pass ? 'PASS' : 'fail'} std ${row.water.std} rho ${row.water.rho} cover ${row.water.cover}${topDown ? ' (top-down)' : ''}` : ''); }
   for (const s of meta.stateless ?? []) { if (!s.identical) R.fails.push(`stateless frame ${s.frame}: ${s.differingChannels} channels differ`); console.log(`stateless frame ${s.frame}`, s.identical ? 'PASS (bit-identical alone vs in sequence)' : 'FAIL'); }
   if (!(meta.stateless ?? []).length) { R.fails.push('stateless render test missing'); }
