@@ -106,6 +106,12 @@
     "D": 8.04,
     "rate": 1
    },
+   "warp": {
+    "blur": 0.08,
+    "w": 0,
+    "slideCm": 2.55,
+    "rough": 0
+   },
    "rootSpeed": {
     "mean": 5.719,
     "dev": 0,
@@ -113,59 +119,65 @@
    }
   },
   "rbx_run": {
-   "pass": true,
-   "worst": 0.988,
+   "pass": false,
+   "worst": 1.623,
    "joints": {
     "head": {
-     "worst": 0.733,
-     "at": 61,
+     "worst": 0.894,
+     "at": 28,
      "fails": 0
     },
     "leftShoulder": {
-     "worst": 0.958,
-     "at": 46,
-     "fails": 0
+     "worst": 1.449,
+     "at": 72,
+     "fails": 9
     },
     "rightShoulder": {
-     "worst": 0.751,
-     "at": 61,
-     "fails": 0
+     "worst": 1.167,
+     "at": 109,
+     "fails": 1
     },
     "leftHip": {
-     "worst": 0.963,
-     "at": 91,
-     "fails": 0
+     "worst": 1.546,
+     "at": 74,
+     "fails": 6
     },
     "rightHip": {
-     "worst": 0.952,
-     "at": 44,
-     "fails": 0
+     "worst": 1.623,
+     "at": 76,
+     "fails": 3
     },
     "rootRot": {
-     "worst": 0.988,
-     "at": 61,
-     "fails": 0
+     "worst": 1.191,
+     "at": 44,
+     "fails": 4
     }
    },
    "rootVel": {
-    "worst": 0.812,
-    "at": 90,
+    "worst": 0.827,
+    "at": 44,
     "fails": 0
    },
    "gap": 0,
-   "pen": 0.0763,
+   "pen": 0.0697,
    "belowCm": 0,
    "cornerCm": 0,
-   "slideCm": 1.47,
-   "slideAt": 133,
+   "slideCm": 0.69,
+   "slideAt": 13,
    "rootMaxDeg": 26.2,
-   "hipMaxDeg": 87.3,
+   "hipMaxDeg": 87.4,
    "gait": {
     "ts": 1.7,
     "Td": 0.3,
     "tStop": 2,
     "D": 12.63,
     "rate": 1
+   },
+   "warp": {
+    "blur": 0.03,
+    "w": 1,
+    "slideCm": 1.92,
+    "rough": 1.134
    },
    "rootSpeed": {
     "mean": 8.991,
@@ -566,7 +578,9 @@
    "hipMaxDeg": 19.1
   }
  },
- "fails": [],
+ "fails": [
+  "rbx_run: smoothness 1.623× the limit"
+ ],
  "easing": {
   "rbx_idle": {
    "played": "tse idle",
@@ -629,5 +643,5 @@
   "K": null,
   "swing": 0
  },
- "pass": true
+ "pass": false
 }
