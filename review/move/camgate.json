@@ -1,0 +1,93 @@
+{
+ "fails": [],
+ "move": {
+  "frames": 600,
+  "pass": true,
+  "pos": {
+   "worst": 0.28,
+   "at": 116,
+   "fails": 0
+  },
+  "aim": {
+   "worst": 0,
+   "at": -1,
+   "fails": 0
+  },
+  "maxSpeed": 6.07,
+  "maxAimDegPerS": 0,
+  "root": {
+   "mean": 5.719,
+   "dev": 0.0001,
+   "pass": true
+  }
+ },
+ "flight": {
+  "segments": [
+   {
+    "id": "superWide",
+    "frames": 106,
+    "pos": {
+     "worst": 0.041,
+     "at": 40,
+     "fails": 0
+    },
+    "aim": {
+     "worst": 0.025,
+     "at": 71,
+     "fails": 0
+    },
+    "maxSpeed": 2.07,
+    "maxAimDegPerS": 0
+   },
+   {
+    "id": "volzeCU",
+    "frames": 111,
+    "pos": {
+     "worst": 0.034,
+     "at": 4,
+     "fails": 0
+    },
+    "aim": {
+     "worst": 0.041,
+     "at": 101,
+     "fails": 0
+    },
+    "maxSpeed": 0.27,
+    "maxAimDegPerS": 2.8
+   },
+   {
+    "id": "lift",
+    "frames": 52,
+    "pos": {
+     "worst": 0.347,
+     "at": 50,
+     "fails": 0
+    },
+    "aim": {
+     "worst": 0.37,
+     "at": 27,
+     "fails": 0
+    },
+    "maxSpeed": 48.75,
+    "maxAimDegPerS": 242.6
+   },
+   {
+    "id": "highDrone",
+    "frames": 75,
+    "pos": {
+     "worst": 0.034,
+     "at": 56,
+     "fails": 0
+    },
+    "aim": {
+     "worst": 0.03,
+     "at": 56,
+     "fails": 0
+    },
+    "maxSpeed": 4.11,
+    "maxAimDegPerS": 0
+   }
+  ]
+ },
+ "pass": true
+}

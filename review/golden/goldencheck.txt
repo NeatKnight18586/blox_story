@@ -1,0 +1,6 @@
+G1_superwide s/frame 2.227 
+G2_volzeCU s/frame 2.950 headFrac 0.254
+G3_highDrone s/frame 2.089 
+flight 360 frames 1571.305 s 65 blurred
+{"fallbacks":["prop golden_flag: coded"],"props":{"models":38,"coded":3},"crowd":392,"errors":["Failed to load resource: the server responded with a status of 404 (Not Found)"]}
+NOT THE FARM: the render used 1 fallbacks (prop golden_flag: coded…): run golden:check on the farm (request line `roblox facepack goldencheck`)
