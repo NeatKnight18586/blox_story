@@ -27,9 +27,9 @@
    },
    "rbx_run": {
     "gap": 0,
-    "pen": 0.0731,
+    "pen": 0.0759,
     "source": "tse run",
-    "worst": "adult_m f28"
+    "worst": "adult_f f69"
    },
    "rbx_jump": {
     "gap": 0,
@@ -131,21 +131,19 @@
    },
    "rbx_run": {
     "speed": 8.99,
-    "maxCm": 3.71,
-    "meanCm": 1.41,
-    "brushCm": 34.6,
+    "maxCm": 1.92,
+    "meanCm": 0.56,
+    "brushCm": 36.9,
     "belowCm": 0
    }
   },
-  "fails": [
-   "rbx_run foot slide 3.71 cm/frame (R2c limit 3)"
-  ],
+  "fails": [],
   "crowd": {
    "n": 40,
    "maxMoving": 4,
    "cap": 4
   },
-  "pass": false
+  "pass": true
  },
  "sheet": {
   "items": [
@@ -218,7 +216,7 @@
    "bad": [],
    "faceDecalIsPack": true
   },
-  "seconds": 10.869,
+  "seconds": 8.301,
   "errors": []
  },
  "side": {
@@ -254,8 +252,8 @@
     "rest",
     "o",
     "a",
-    "e",
     "mbp",
+    "e",
     "u"
    ]
   },
@@ -270,8 +268,8 @@
   "crowdMax": 3,
   "cap": 3,
   "walk": {
-   "D": 8.035651224704068,
-   "speed": 5.7193247150918625,
+   "D": 8.035651224704079,
+   "speed": 5.719324715091871,
    "r2b2": true,
    "gait": {
     "ts": 1.7,
@@ -8137,12 +8135,12 @@
    "deltaE": 2.58
   },
   "frames": 600,
-  "seconds": 1043.825,
+  "seconds": 824.754,
   "errors": []
  },
  "pass": {
   "joints": true,
-  "moveGate": false,
+  "moveGate": true,
   "surface": true,
   "clips": true,
   "crowd": true,
