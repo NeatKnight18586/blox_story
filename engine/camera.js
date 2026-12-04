@@ -13,6 +13,7 @@
 //   holds · tiltUp — the camera stays (or rises gently) while the target climbs from feet (from.target) to sky (to.target).
 
 import {framesFor} from './fpsframes.js';
+import {steadyProxy, steadyOpts, deadStuds, STEADY} from './steadycam.js';
 export const FPS = 30;
 export const MOVES = ['push', 'pull', 'orbit', 'track', 'crane', 'whip', 'gamecam', 'static-drift', 'drone', 'heroLow', 'snap', 'tiltUp'];   // last four: A4
 // Format v5 (Phase 3a) camera grammar, opt-in by name; the moves above are unchanged.
@@ -221,6 +222,17 @@ function sampleCamera0(shot, localT, actorPositions = {}) {
   const [dp, dt] = drift(shot.seed ?? 1, localT, shot.drift ?? (shot.move === 'static-drift' ? .15 : 0));
   const hit = openHitOffset(shot, localT);
   return {position: add(add(position, dp), hit.pos), target: add(add(target, dt), hit.target), fov: fov * hit.fovScale, roll: hit.roll};
+}
+
+// R2c STEADY FOLLOW (opt-in `shot.steady` = true | {tau, frac, yK}; engine/steadycam.js): a shot with `follow` follows a smoothed PROXY of the actor
+// (critically damped spring ≈ 0.6 s on the planned path, vertical bob ignored, a dead zone of 8 % of the frame width), never the raw root.
+// actorAt(name, localT) → the actor's world point at the shot's local time (the planned path); the proxy timeline is simulated once per shot.
+const STEADY_MEMO = new WeakMap();
+export function sampleCameraSteady(shot, localT, actorAt) {
+  const o = steadyOpts(shot.steady); if (!o || !shot.follow) return sampleCamera(shot, localT, shot.follow ? {[shot.follow]: actorAt(shot.follow, localT)} : {});
+  let px = STEADY_MEMO.get(shot); if (!px) { const f = shot.from, dist = Math.hypot(...f.position.map((v, i) => v - f.target[i])), frameH = 2 * dist * Math.tan((f.fov ?? 40) * Math.PI / 360);
+    px = steadyProxy(t => actorAt(shot.follow, t), Math.max(1e-6, shot.duration ?? 1), {tau: o.tau, yK: o.yK, dead: deadStuds(frameH, ASPECT, o.frac ?? STEADY.dead)}); STEADY_MEMO.set(shot, px); }
+  return sampleCamera(shot, localT, {[shot.follow]: px.at(localT)});
 }
 
 // Vertical fov (deg) → horizontal fov (rad) for the 9:16 frame.

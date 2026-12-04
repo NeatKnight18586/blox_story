@@ -120,6 +120,7 @@ engine/fixtures/looktest/egg.js — Look test (Amendment A4, Session 8): the `eg
 engine/fixtures/looktest/ragdoll-new.json — A4 look test: ragdoll hill street (alpine)
 engine/fixtures/looktest/ragdoll-old.json — A4 look test: ragdoll hill street (alpine)
 engine/fixtures/looktest/ragdoll.js — Look test (Amendment A4, Session 8): the `ragdoll` hill street — the second episode world, built so it carries over.
+engine/fixtures/move/move.js — R2b MOVEMENT fixture (scripts/v2/movesheet.js drives it). Roblox clips + face pack come from the gitignored
 engine/fixtures/r6/episode.json — R6 rig + twos smoke fixture (copy of the acting6 fixture): hug with walk-in, talk gesture, rigid R6 on Actor v5 + faces v6, actors on twos.
 engine/fixtures/realism/shots.json — Phase R: 3 test shots (data). Camera pos/look in world units; fov vertical deg; 9:16.
 engine/fixtures/realism/street-cc0.json — CC0 version: Poly Haven photo-scan palette + grounded HDRI backdrop and env light.
@@ -211,17 +212,21 @@ engine/r6-stage.js — plain set for the R6 key-pose sheet (scripts/v2/r6-sheet.
 engine/r6.js — rigid classic R6 rig (opt-in spec `rig: 'r6'`, owner 2026-11-24): AUTHORED R6 key poses (engine/r6keys.js) on acting6 timing,
 engine/r6clips.js — L3 ROBLOX MOVEMENT LIBRARY (owner 2026-12-02, PRODUCTION §B2–B4). Pure data clips on the JOINT-FIXED R6 rig
 engine/r6keys.js — authored classic R6 key poses (owner 2026-11-24: rigid R6, no bends). Data only: acting6 P() specs on
+engine/rbxclips.js — R2b ROBLOX CLIPS on OUR R6 rig (owner 2026-12-03). Pure (no three, no DOM, no Roblox file in git: D6).
 engine/readcheck.js — owner readability checks (egg preview pass 2, 2026-11-14): they judge the RENDERED frame, not the
 engine/roblox.js — R1 ROBLOX ASSET LAYER (owner D5–D10, docs/STUDY_VOLZE.md §10). Opt-in; nothing loads it unless a spec / fixture asks.
 engine/ruleui.js — rule UI anywhere (Amendment A4 C). Any tag, stat, bar, icon, card, checklist or plate attaches to ANY
 engine/seasoncheck.js — Amendment A4 §E season gates + the A5 framing and uiSize gates, as a pure function.
+engine/spring6.js — R2b STORY POSES: our own spring pose-to-pose system (the Town Story Engine IDEA of pose-to-pose story acting; no code
 engine/stage1g.js — plain studio stage for the Phase 1G review cells (scripts/v2/fearbell1g-gate.js): creatures (parts/creatures.js),
+engine/steadycam.js — R2c STEADY FOLLOW (owner 2026-12-04, D15). Pure: no three, no DOM, no clock, no Math.random.
 engine/story6.js — E2 story mechanics for "lastcolor" (pure; node-testable). The renderer side is engine/story6rt.js, opt-in by
 engine/story6rt.js — E2 story mechanics, the renderer side (opt-in: spec.story6; engine/episode.js creates it). The maths is
 engine/student.js — E4 (unranked) STUDENT: the seeded academy-uniform crowd on the DUMMY slot (pure). `{troupe: 'DUMMY', costume:
 engine/studio.js — lookdev page for avatar/cast sheets (Session 2). A neutral daylight stage:
 engine/timeline.js — pure timing helpers shared by the renderer, render.js, plan.js and tests.
 engine/troupe.js — Season 1 troupe slots (Amendment A4 G2). Pure: resolves an episode cast entry that names a slot
+engine/visemes6.js — R2b MOUTH FLAPS from cues.json word timings (opt-in: an actor with `talk: true`; OFF by default). Pure.
 engine/worldobjects.js — E3 (opt-in spec.worldObjects): a `prop:<name>` subject names an object the world builds itself
 avatar-style/accessories.js — rigid low-poly accessories of our own design (docs/V2_BRIEF.md §6.4):
 avatar-style/body.js — the v2 block avatar (docs/V2_BRIEF.md §6.1, opt-in `style: 'v2'`).
@@ -411,6 +416,8 @@ scripts/v2/brief2spec.js — node scripts/v2/brief2spec.js --story <slug> [--bri
 scripts/v2/browser.js — one place that finds and launches the browser (docs/V2_BRIEF.md §3).
 scripts/v2/build-gates.js — measured gate for the adult_f torso (owner 2026-11-14). Exit 1 on any failure.
 scripts/v2/builds-sheet.js — A5 Decision 5 review sheet: the four body builds side by side (front + three-quarter, full body)
+scripts/v2/camcurves.js — R2c review/move/cam-curves.png data (owner 2026-12-04): the CAMERA speed and the ROOT speed over time of the move test, BEFORE (R2b2: the pe
+scripts/v2/camgate.js — R2c CAMERA SMOOTHNESS GATE (owner 2026-12-04, D15; sibling of v2:smooth, pure node).
 scripts/v2/cine-gates.js — tuft 1B (+ 1B fix) Look Pack gates (browser) → review/cine/gates.json:
 scripts/v2/city-gate.js — Phase 1A city gate: specs from the plan's anchors (never hand-typed), phone stills, measured sightlines,
 scripts/v2/city1d-gate.js — Phase 1D city gate (look B = cityDay2 + outline classic, the city default): every key-art anchor once at
@@ -443,6 +450,7 @@ scripts/v2/framecheck.js — S2 CAMERA (owner D2, 2026-12-03): the lowWide targe
 scripts/v2/framecheck5.js — S2 CAMERA framecheck for the golden fixture (engine/fixtures/golden): `npm run v2:framecheck -- --golden [--out review/golden/framecheck.jso
 scripts/v2/frames-at.js — render a list of (spec, frame) pairs at one size to PNGs (any checkout: run it with that checkout as cwd).
 scripts/v2/golden.js — S1 LOOK golden set (docs/STUDY_VOLZE.md §9): renders the four 1080×1920 stills of engine/fixtures/golden
+scripts/v2/goldencheck.js — R2c GOLDEN CHECK (`npm run golden:check`; docs/STYLE_LOCK.md, owner 2026-12-04). The style lock is enforced by re-rendering the golden set
 scripts/v2/governor-sheet.js — Phase 1F: THE GOVERNOR's review cells (engine/governor.html): turntable (front, ¾, side, back),
 scripts/v2/grab.js — render chosen frames of a spec to PNGs (one browser load): look-dev / before-after captures for sheets and gates.
 scripts/v2/hair-gates.js — measured gates for hair v4 (Amendment A5 §A5). Exit 1 on any failure.
@@ -470,6 +478,8 @@ scripts/v2/look6-gates.js — Look 6 gates → review/toyhouse/look6-gates.json 
 scripts/v2/matcap4.js — format v4 2b: writes each look preset's 256 px actor matcap to the disk cache
 scripts/v2/midshots.js — node scripts/v2/midshots.js --spec <episode.json> --out <dir> [--shots S01,S19] [--at .5] [--read] [--w 390 --h 693]
 scripts/v2/motion5b-demo.js — Look 5b motion demo (8 s, 24 fps): Mo in the candy zone (beanie pompom + hoodie strings on
+scripts/v2/movegate.js — R2b MOVEMENT GATE (pure node; the Roblox clips come from the gitignored cache, D6): for every played Roblox clip
+scripts/v2/movesheet.js — R2b MOVEMENT review (engine/fixtures/move): review/move/move-sheet.png (every played Roblox clip + every spring story pose,
 scripts/v2/pile-solve.js — node scripts/v2/pile-solve.js → engine/pile6.json (frozen; engine/story6.js reads it). E2b: the pile is ONE soft mound — a dome (radius ≈ 5,
 scripts/v2/plan.js — npm run v2:plan -- --story <slug> [--spec <episode.json>] [--cues <cues.json>]   (docs/V2_BRIEF.md §5.2)
 scripts/v2/pose-gates.js — format v5 snappy poses: measured distinctness (geometry, no browser) + the 390 px sheet.
@@ -490,6 +500,7 @@ scripts/v2/sep5b-gates.js — Look 5b gates → review/toyhouse/sep5b-gates.json
 scripts/v2/server.js — tiny static server for the v2 engine pages (repo root, no hidden paths, no
 scripts/v2/sets4-index.js — writes parts/sets4/anchors.json: the anchor names (and the lightsCascade practicals) of every
 scripts/v2/shards.js — node scripts/v2/shards.js --story <slug> [--n 6]  → JSON matrix for .github/workflows/render.yml
+scripts/v2/smoothgate.js — R2b2 SMOOTHNESS GATE (owner 2026-12-04; sibling of v2:joints, pure node; Roblox clips from the gitignored
 scripts/v2/stability.js — npm run v2:stability -- --story <slug> | --spec <episode.json>     (docs/V2_BRIEF.md Amendment A1, Part A)
 scripts/v2/testpark-gates.js — E1b measured gates on testPark specs (in-page, on the frame the renderer just drew).
 scripts/v2/tex4.js — writes the format v4 surfaces to the disk cache (renders/cache/tex4/<name>-512.bin) so renders load
@@ -516,6 +527,7 @@ scripts/v2/village-fixtures.js — tuft P3 village look-dev fixtures → engine/
 scripts/v2/village-gates-more.js — tuft P3 gate sections for scripts/v2/village-gates.js (imported; each {sec, run(ctx)}).
 scripts/v2/village-gates.js — tuft P3 gates (browser + numbers) → review/village/gates.json (sections merged by --only).
 scripts/v2/village-sheet.js — tuft P3: ONE sheet + phone read + demo → review/village/village.png (≤ 1600 px), village-390.png, demo.mp4.
+scripts/v2/walkcurves.js — R2b2 review data: the walk's joint curves BEFORE (R2b registry) vs AFTER (R2b2 registry), as rendered
 scripts/v2/where.js — node scripts/v2/where.js --spec <episode.json> [--shots S01,S05] [--at .5] [--who hero,bitsy]
 beasts/BLINK.json — tuft 2A BEAST KIT (2B fix): BLINK, the firefly: a LIME glow sprite BEHIND two visible wing cards (fast flutter, hinged on the body axis) + a
 beasts/BOAR.json — tuft 2A BEAST KIT: BOAR (low tier). Stocky dark facets, dim RED bristle seam, bone tusks.

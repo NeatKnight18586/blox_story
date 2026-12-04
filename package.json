@@ -56,7 +56,10 @@
     "ep": "node scripts/ep.js",
     "ep:check": "node scripts/freeze-check.js",
     "v2:joints": "node scripts/v2/joints.js",
-    "v2:smooth": "node scripts/v2/smoothgate.js"
+    "v2:smooth": "node scripts/v2/smoothgate.js",
+    "v2:camsmooth": "node scripts/v2/camgate.js",
+    "golden:check": "node scripts/v2/goldencheck.js",
+    "golden:baseline": "node scripts/v2/goldencheck.js --update"
   },
   "dependencies": {
     "three": "0.187.0"

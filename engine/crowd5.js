@@ -59,6 +59,18 @@ export const CALM = {
 const bag = list => list.flatMap(([c, w]) => Array(w).fill(c));
 const CALM_SHIRT_BAG = bag(CALM.shirts), CALM_PANT_BAG = bag(CALM.pants), CALM_NEUTRAL_SHIRTS = CALM.shirts.filter(([c]) => !CALM.accents.includes(c)).map(([c]) => c), CALM_NEUTRAL_PANTS = CALM.pants.filter(([c]) => !CALM.accents.includes(c)).map(([c]) => c);
 
+// R2c D14 (owner 2026-12-04): THE HERO STANDS OUT. Crowd clothing = light and mid tones (cream, light grey, tan, sage, soft brown, muted white); no navy, no near-black tops; at most 10 % of
+// the tops in the blue family, and none within `blueAround` discs (the hero's 3 m and everything in his frame): his periwinkle sweater is the only blue in view. Opt-in: crowdRows
+// `colors: 'calm14'` (CALM above stays for the frozen golden history). Weights sum to 100 per bag (one draw per pick: layouts never change).
+export const CALM14 = {
+  shirts: [['#e6dfc8', 16], ['#c3c5c7', 15], ['#bfa27a', 15], ['#9fb094', 14], ['#9a7a5f', 14], ['#ecebe6', 14], ['#7d9bbd', 6], ['#d8c9a8', 6]],
+  pants: [['#8a7b66', 18], ['#a58b66', 16], ['#c9c3b4', 16], ['#6e7278', 14], ['#7a6a58', 14], ['#8f9298', 12], ['#5f6670', 10]],
+  skins: CALM.skins,
+};
+// blue family: hue 190–260° with saturation ≥ .12 (grey-blues count, the hero's periwinkle #8F98BA is hue 229°)
+export const isBlue = hex => { const [h, s] = hexToHsl(hex); return h >= 190 && h <= 260 && s >= .12; };
+const CALM14_SHIRT_BAG = bag(CALM14.shirts), CALM14_PANT_BAG = bag(CALM14.pants), CALM14_NEUTRAL = CALM14.shirts.filter(([c]) => !isBlue(c)).map(([c]) => c);
+
 // ---- formation (pure) ---------------------------------------------------------------------------------------------------------
 // Footprint of a member: the R6 shoulder line (4 studs incl. arms) × body depth (1 stud), scaled, oriented by yaw.
 export const FOOT = {w: 4, d: 1};
@@ -83,8 +95,8 @@ export function minGap(members) { let g = Infinity; const R = 6.5;
 // S2 (owner decision 2026-12-03): mode 'crowd' = a BACKGROUND crowd packed shoulder to shoulder: gap 0.3 studs (never an intersection,
 // footGap > 0), tighter rows / seats and smaller jitter (CROWD_MODE); the default mode 'staged' keeps the 1.2-stud gap for acting groups (E11).
 export const CROWD_MODE = {staged: {gap: 1.2, pitch: [3.3, 2.3], seat: [6.0, 5.2], jitter: [.07, .35, .16]}, crowd: {gap: .3, pitch: [1.55, 1.45], seat: [4.4, 4.25], jitter: [.03, .08, .08]}};
-export function crowdRows({mode = 'staged', colors = 'calm', calmAround = [], satRange = LOOK5.crowdSatRange, n = 9999, rect, face, gap = CROWD_MODE[mode].gap, pitch = CROWD_MODE[mode].pitch, seat = CROWD_MODE[mode].seat, jitter = CROWD_MODE[mode].jitter, scale = [.86, 1], avoid = [], seed = 5, turnBack = null, lookBack = null, aim = .12, poses = null, sat = LOOK5.crowdSat, paint = false}) {
-  const R = rng(seed), out = [], pick = a => a[Math.floor(R() * a.length)];
+export function crowdRows({mode = 'staged', colors = 'calm', calmAround = [], blueAround = [], satRange = LOOK5.crowdSatRange, n = 9999, rect, face, gap = CROWD_MODE[mode].gap, pitch = CROWD_MODE[mode].pitch, seat = CROWD_MODE[mode].seat, jitter = CROWD_MODE[mode].jitter, scale = [.86, 1], avoid = [], seed = 5, turnBack = null, lookBack = null, aim = .12, poses = null, sat = LOOK5.crowdSat, paint = false}) {
+  const R = rng(seed), out = [], pick = a => a[Math.floor(R() * a.length)], c14 = colors === 'calm14';
   const P = poses ?? {idle: 6, cheer: 2, wave: 1, point: 1, phone: 1, hips: 1}, bag = Object.entries(P).flatMap(([k, w]) => Array(w).fill(k));
   const depth = rect.z1 - rect.z0; let z = rect.z0 + 1, row = 0; const rowsZ = [];
   while (z < rect.z1 - .5) { rowsZ.push(z); const k = (z - rect.z0) / depth; z += pitch[0] + (pitch[1] - pitch[0]) * k; }
@@ -101,10 +113,11 @@ export function crowdRows({mode = 'staged', colors = 'calm', calmAround = [], sa
       const yaw = ax + aim * Math.atan2(Math.sin(full - ax), Math.cos(full - ax)) + (R() - .5) * jitter[2];
       const fit = pick(OUTFITS), hairless = R() < .08;
       const m = {x: +px.toFixed(3), z: +pz.toFixed(3), yaw: +yaw.toFixed(4), scale: s, row, pose: turn ? 'idle' : pick(bag), turned: !!turn,
-        skin: pick(colors === 'calm' ? CALM.skins : CROWD_SKINS), shirtFab: fit[0], shirt: colors === 'calm' ? pick(CALM_SHIRT_BAG) : colors === 'classic' ? classicColour(pick(CLASSIC_SHIRTS), satRange) : muted(pick(fit[1]), sat), pantFab: fit[2], pants: colors === 'calm' ? pick(CALM_PANT_BAG) : colors === 'classic' ? classicColour(pick(CLASSIC_PANTS), satRange) : muted(pick(fit[3]), sat), sleeve: R() < fit[4],
+        skin: pick(colors === 'calm' || c14 ? CALM.skins : CROWD_SKINS), shirtFab: fit[0], shirt: c14 ? pick(CALM14_SHIRT_BAG) : colors === 'calm' ? pick(CALM_SHIRT_BAG) : colors === 'classic' ? classicColour(pick(CLASSIC_SHIRTS), satRange) : muted(pick(fit[1]), sat), pantFab: fit[2], pants: c14 ? pick(CALM14_PANT_BAG) : colors === 'calm' ? pick(CALM_PANT_BAG) : colors === 'classic' ? classicColour(pick(CLASSIC_PANTS), satRange) : muted(pick(fit[3]), sat), sleeve: R() < fit[4],
         hairStyle: hairless ? null : pick(HAIR_STYLES), hairColor: pick(HAIR_COLOURS), hair: null, hat: false};
       if (colors === 'calm' && calmAround.some(a => Math.hypot(m.x - a.at[0], m.z - a.at[1]) < a.r)) { const k = out.length; if (CALM.accents.includes(m.shirt)) m.shirt = CALM_NEUTRAL_SHIRTS[k % CALM_NEUTRAL_SHIRTS.length]; if (CALM.accents.includes(m.pants)) m.pants = CALM_NEUTRAL_PANTS[k % CALM_NEUTRAL_PANTS.length]; }
-      m.accent = colors === 'calm' && (CALM.accents.includes(m.shirt) || CALM.accents.includes(m.pants));
+      if (c14 && isBlue(m.shirt) && blueAround.some(a => Math.hypot(m.x - a.at[0], m.z - a.at[1]) < a.r)) m.shirt = CALM14_NEUTRAL[out.length % CALM14_NEUTRAL.length];   // D14: no blue top near the hero or in his frame
+      m.accent = c14 ? isBlue(m.shirt) : colors === 'calm' && (CALM.accents.includes(m.shirt) || CALM.accents.includes(m.pants));
       const cs = corners(m);
       if (cs.some(([cx, cz]) => cx < rect.x0 || cx > rect.x1 || cz < rect.z0 || cz > rect.z1)) continue;
       if (avoid.some(a => cs.concat([[m.x, m.z]]).some(([cx, cz]) => Math.hypot(cx - a.at[0], cz - a.at[1]) < a.r))) continue;

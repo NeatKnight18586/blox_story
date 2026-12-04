@@ -205,8 +205,9 @@ jobs:
           node scripts/v2/tex4.js; node scripts/v2/matcap4.js
           python3 -c "import json; m=json.load(open('renders/cache/assets/manifest.json')); print({k: v['id'] for k, v in m.get('models', {}).items()}); print({k: [c['id'] for c in v[:6]] for k, v in m.get('modelsConsidered', {}).items() if k.startswith('golden')})"
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
-          node scripts/v2/golden.js --out review/golden --stills renders/golden
-          python3 scripts/v2/golden-sheet.py --dir renders/golden --out review/golden --n 3 --old review/golden/H1d-phone-390.png --review R2a-review.png --crop-still G2
+          mkdir -p renders/before; cp review/golden/golden-sheet.png review/golden/S2-flight.mp4 review/move/move-test.mp4 renders/before/ 2>/dev/null || true   # R2c: the 'before' of review/golden/R2c-review.png, copied aside before this run overwrites it
+          node scripts/v2/golden.js --out review/golden --stills renders/golden ${{ contains(steps.req.outputs.line, 'r2c') && '--flight renders/golden-flight' || '' }}
+          python3 scripts/v2/golden-sheet.py --dir renders/golden --out review/golden --n 3 --old review/golden/H1d-phone-390.png --review ${{ contains(steps.req.outputs.line, 'r2c') && 'R2c-pair.png' || 'R2a-review.png' }} --crop-still G2
           python3 scripts/v2/lookmetrics.py review/golden/golden-sheet.png --tiles 3x1 --json review/golden/look.json || true
           node scripts/v2/framecheck.js --golden --out review/golden/framecheck.json | tee review/golden/framecheck.txt || true
           if ${{ contains(steps.req.outputs.line, 'facesheet') }}; then mkdir -p review/faces; node scripts/v2/facesheet.js --out review/faces ${{ contains(steps.req.outputs.line, 'movesheet') && '--px 260 --cols 6 --visemes' || '' }} | tee review/faces/facesheet.txt || true; fi
@@ -234,6 +235,25 @@ jobs:
           git add review/move
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
           git diff --cached --quiet || { git commit -m "R2b MOVEMENT: farm move sheet + phone clip + gates (run ${{ github.run_id }})"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
+      - name: R2c LOOK + STEADY CAMERA + STYLE LOCK (request line `roblox facepack golden movesheet r2c`; the golden + movesheet steps run first) - camera gate, cam-curves, review sheet, golden baseline + golden:check
+        if: github.event_name == 'push' && contains(steps.req.outputs.line, 'r2c')
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
+          pip install --break-system-packages pillow numpy opencv-python-headless >/dev/null 2>&1 || pip install pillow numpy opencv-python-headless
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          node scripts/v2/tex4.js; node scripts/v2/matcap4.js
+          mkdir -p review/move review/golden
+          node scripts/v2/camgate.js --move review/move/move.json --golden review/golden/golden.json --json review/move/camgate.json | tee review/move/camgate.txt || true
+          node scripts/v2/camcurves.js --out review/move && python3 scripts/v2/camcurves.py --json review/move/cam-curves.json --out review/move/cam-curves.png || true
+          python3 scripts/v2/r2c-review.py --before renders/before --stills renders/golden --flight renders/golden-flight --move renders/move-clip --out review/golden/R2c-review.png || true
+          node scripts/v2/goldencheck.js --update | tee review/golden/goldencheck-update.txt || true
+          node scripts/v2/goldencheck.js | tee review/golden/goldencheck.txt || true
+          rm -f review/golden/R2c-pair.png
+          git config user.name "blox-farm"; git config user.email "actions@users.noreply.github.com"
+          git add review/golden review/move
+          if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
+          git diff --cached --quiet || { git commit -m "R2c: farm look fixes + steady camera + golden baseline (run ${{ github.run_id }})"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: HERO v2 hair authored in Blender (bpy script → one GLB) + head gates + turntable sheet
         if: inputs.herohair || (github.event_name == 'push' && contains(steps.req.outputs.line, 'herohair'))
         run: |

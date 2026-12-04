@@ -11,9 +11,11 @@
 //   footSlide(reg, name, build, speed) → {max, mean} slide of the planted foot (studs / frame at 60 fps), STUD_CM converts
 //   fitSpeed(reg, name, build) → the ground speed (studs / s) that minimises the planted-foot slide
 import {CLIPS, sampleClips, hash, toChannels} from './r6clips.js';
-import {r6Fk, r6FromChannelsJ} from './r6.js';
+import {r6Fk, r6FromChannelsJ, lowestR6} from './r6.js';
 
 export const STUD_CM = 28, SLIDE_MAX_CM = 2, FPS = 60, TRAVEL = ['rbx_walk', 'rbx_run'];
+// R2c (opt-in rbxRegistry {r2c: true}, owner 2026-12-04, D15): the root travels at a CONSTANT ground speed (Roblox Humanoid), the clip plays on top at a rate matched to it; the foot may slide up to 3 cm / frame
+export const SLIDE_MAX_CM_R2C = 3, FLOOR_TOL = .01;
 const D = 180 / Math.PI, TAU = 2 * Math.PI;
 // ---- 3×3 maths (row-major) ---------------------------------------------------------------------------------------------
 const mm = (A, B) => A.map(r => [0, 1, 2].map(j => r[0] * B[0][j] + r[1] * B[1][j] + r[2] * B[2][j])), tr = A => [0, 1, 2].map(i => [A[0][i], A[1][i], A[2][i]]);
@@ -143,7 +145,7 @@ const addP = (p, d) => { const o = {...p}; for (const k of ['lS', 'rS', 'lH', 'r
 export const SWAY = {T: 3.8, roll: 1.1, head: 1.6};   // the slight idle sway layered on rbx_idle (period seconds, degrees)
 export const JUMP = {h: 2.2, t0: .08, t1: .82, dur: .95};
 export function rbxRegistry(src, play, o = {}) {
-  const reg = {...CLIPS}, got = {}, r2 = !!o.r2b2;
+  const reg = {...CLIPS}, got = {}, r3 = !!o.r2c, r2 = !!o.r2b2 || r3;
   for (const [name, e] of Object.entries(play ?? {})) { if (name.startsWith('_')) continue;
     const c = (e.tse && src.tse?.[e.tse]) || (e.id && src.byId?.[e.id]); if (!c?.times?.length) continue;
     const L = c.length || c.times.at(-1), source = src.tse?.[e.tse] === c ? 'tse ' + e.tse : 'id ' + e.id; got[name] = source;
@@ -153,10 +155,10 @@ export function rbxRegistry(src, play, o = {}) {
     if (name === 'rbx_idle') { const ST = r2 ? L * Math.max(1, Math.round(SWAY.T / L)) : SWAY.T;   // R2b2: the sway period is a whole number of clip loops (R2b restarted the clip mid-loop every 3.8 s: a pop)
       reg[name] = {loop: true, T: ST, rbx: source, fn: u => addP(pose(u * ST), {roll: SWAY.roll * Math.sin(TAU * u), head: [0, SWAY.head * Math.sin(TAU * (u + .25)), 0]})}; }
     else if (name === 'rbx_jump') reg[name] = {dur: JUMP.dur, rbx: source, fn: t => { const a = Math.min(1, Math.max(0, (t - JUMP.t0) / (JUMP.t1 - JUMP.t0))); return {...pose(r2 ? endWarp(t, L) : Math.min(t, L)), dy: JUMP.h * (r2 ? Math.sin(Math.PI * a) ** 2 : 4 * a * (1 - a))}; }};   // R2b2: a C1 hop (no velocity step at take-off / landing)
-    else if (trav && c.loop) { reg[name] = {loop: true, T: L, rbx: source, fn: u => pose(u * L), weight: w}; const s = r2 ? strideFit(reg, name, L) : strideTravel(reg, name, L); Object.assign(reg[name], {speed: s.speed, travel: s.travel, gPhase: s.gPhase, K: s.K ?? null, swing: s.a ?? null}); }
+    else if (trav && c.loop) { reg[name] = {loop: true, T: L, rbx: source, fn: u => pose(u * L), weight: w}; const s = r3 ? strideConstant(reg, name, L) : r2 ? strideFit(reg, name, L) : strideTravel(reg, name, L); Object.assign(reg[name], {speed: s.speed, travel: s.travel, gPhase: s.gPhase, K: s.K ?? null, swing: s.a ?? null}); }
     else if (c.loop) reg[name] = {loop: true, T: L, rbx: source, fn: u => pose(u * L)};
     else reg[name] = r2 ? {dur: L + END_E, rbx: source, fn: t => pose(endWarp(t, L))} : {dur: L, rbx: source, fn: t => pose(t)}; }
-  reg._sources = got; if (r2) { reg._r2b2 = true; for (const n of Object.keys(got)) bakeRotateOut(reg, n); } return reg;
+  reg._sources = got; if (r3) reg._r2c = true; if (r2) { reg._r2b2 = true; for (const n of Object.keys(got)) bakeRotateOut(reg, n); } return reg;
 }
 // R2b2 ROTATE-OUT BAKE: the R6 joint solver (engine/r6.js r6Jointize) turns a limb that cuts into the torso out in 2° steps, choosing
 // the best of 6 directions per step: run per frame it POPS (up to ~20° in one frame on dance / laugh). Here the solver runs once per
@@ -209,6 +211,21 @@ function strideTravel(reg, name, L, N = 600, K = null, amp = 1) {
   const G = g[N], gPhase = ph => { const n = Math.floor(ph), u = (ph - n) * N, i = Math.min(N - 1, Math.floor(u)); return n * G + g[i] + (g[i + 1] - g[i]) * (u - i); };
   return {speed: G / L, travel: lt => gPhase(lt / L), gPhase};
 }
+// R2c CONSTANT TRAVEL: the root moves at ONE ground speed (the mean stance speed of the clip, studs / s): travel(lt) = speed × lt, no pulse per step. The clip
+// plays on top; where the stance foot's backward speed in the root frame is not constant, the clip's TIME is warped inside the cycle (never its pose), by w ∈ [0, 1]:
+// the time spent per unit of phase ∝ (1 − w) + w · v(phase) / mean, so w = 1 makes the stance foot's speed exactly constant (slide 0, apart from the swing floor).
+// The smallest w whose planted-foot slide stays ≤ 90 % of SLIDE_MAX_CM_R2C (3 cm / frame) wins; the cycle's mean rate is untouched (the gait scales it with the speed).
+function strideConstant(reg, name, L, N = 600) {
+  const z = [], dt = L / N; for (let i = 0; i <= N; i++) { const s = sampleClips([[0, name]], i * dt, {seed: 3, clips: reg, variant: 0, phase: 0}).sample, k = r6Fk(s); z.push({L: k.leftFoot.p, R: k.rightFoot.p}); }
+  const v = []; for (let i = 0; i < N; i++) { const a = z[i], b = z[i + 1], lo = Math.min(a.L[1], a.R[1]); v.push(Math.max(0, ...['L', 'R'].filter(k => a[k][1] - lo <= SHARE && b[k][1] - Math.min(b.L[1], b.R[1]) <= SHARE).map(k => -(b[k][2] - a[k][2]) / dt))); }
+  const mean0 = v.reduce((x, y) => x + y, 0) / N, vf = v.map(x => Math.max(x, TRAVEL_FLOOR * mean0)), mean = vf.reduce((x, y) => x + y, 0) / N, G = mean * L, base = reg[name].fn;
+  if (!(mean > 1e-6)) return strideTravel(reg, name, L);   // a clip with no stance travel (not a walk)
+  const warp = w => { const d = vf.map(x => 1 - w + w * x / mean), S = d.reduce((x, y) => x + y, 0), ta = [0]; d.forEach(x => ta.push(ta[ta.length - 1] + x / S));
+    return u => { u -= Math.floor(u); let lo = 0, hi = N; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ta[m] <= u) lo = m; else hi = m; } return (lo + (u - ta[lo]) / (ta[lo + 1] - ta[lo])) / N; }; };
+  reg[name].travel = lt => mean * lt; reg[name].gPhase = ph => ph * G;
+  let w = 1; for (const k of [0, .15, .3, .45, .6, .8, 1]) { const th = warp(k); reg[name].fn = u => base(th(u)); w = k; if (footSlide(reg, name).maxCm <= SLIDE_MAX_CM_R2C * .9) break; }
+  return {speed: mean, travel: lt => mean * lt, gPhase: ph => ph * G, K: null, a: w};
+}
 // ---- R2b2 GAIT: start / cruise / stop of a travel clip (opt-in; the scene moves the actor by g.travel(t)) -----------------------
 // The cycle RATE follows the travel speed the way Roblox's Animate script scales the walk (AnimationTrack speed = speed / reference
 // speed; ours = the clip's no-slide stride speed at rate 1): v ramps up over GAIT.up (smoothstep), cruises, ramps down over ≈ GAIT.down
@@ -256,6 +273,13 @@ export function footSlide(reg, name, build = 'adult_m', speed = 0, o = {}) {
     const lo2 = Math.min(b.L[1], b.R[1]), c = ['L', 'R'].filter(k => a[k][1] - lo <= SHARE && b[k][1] - lo2 <= SHARE).map(k => { const dz = b[k][2] - a[k][2]; return {back: dz < 0, world: Math.hypot(b[k][0] - a[k][0], dz + step)}; });   // weight-bearing: the lower foot (both within SHARE = double support); a foot planted at BOTH ends of the frame (a foot lifting off is not planted)
     const st = c.filter(x => x.back); if (st.length) { const w = Math.min(...st.map(x => x.world)); max = Math.max(max, w); sum += w; n++; } else brush = Math.max(brush, ...c.map(x => x.world)); }
   return {max, mean: n ? sum / n : 0, frames: n, maxCm: max * STUD_CM, brushCm: brush * STUD_CM};
+}
+// R2c: the SWING foot never goes below the ground: the lowest corner of every body box (both legs included, not just the foot point) over a clip's frames, in studs
+// (root height included, the floor = 0). → {min, at}; a clip passes when min ≥ −FLOOR_TOL (0.01 stud = 2.8 mm).
+export function groundMin(reg, name, build = 'adult_m', {track = null, seconds = null, fps = FPS} = {}) {
+  const c = reg[name], n = Math.round((seconds ?? (c.loop ? c.T * 2 : c.dur)) * fps), tr = track ?? [[0, name]]; let min = Infinity, at = 0;
+  for (let f = 0; f <= n; f++) { const s = sampleClips(tr, f / fps, {seed: 3, build, clips: reg, variant: 0, phase: 0}).sample, y = lowestR6(s, build); if (y < min) { min = y; at = f; } }
+  return {min: +min.toFixed(4), at};
 }
 export function fitSpeed(reg, name, build = 'adult_m') {
   let best = [Infinity, 0]; for (let v = 0; v <= 30; v += .25) { const m = footSlide(reg, name, build, v).max; if (m < best[0]) best = [m, v]; }

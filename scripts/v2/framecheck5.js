@@ -5,6 +5,7 @@
 //   faceCut   the hero's head box partly outside the frame (transitions — whip / lift — are declared and exempt)
 //   blob      an untextured / single-colour area > 15 % of the frame (framecheck.js blobShare; open sky has its own palette band; transitions exempt: motion blur)
 //   occlusion (fgleak) any face point hidden by nearer geometry, or > 1 of 3 torso points hidden (outside transitions)
+//   heroVisible (R2c) the hero is IN every golden picture: ≥ 85 % of his pixels survive the depth test against the world + crowd, and he covers ≥ 0.2 % of the frame (stills + G5 dwell frames); the sweater renders periwinkle (ΔE2000 ≤ 6 vs #8F98BA) on every still where his torso is ≥ 12 px wide and the camera is under 40° down
 //   hold      no dead ending: the camera moves ≥ 2 % of its distance to the hero in every 0.5 s window, to the last frame
 //   stability camera-nudge flicker (v2:stability metric, 4 mm, ≤ 0.30 %) on the stills and one dwell frame per palette segment, 540 × 960
 //   joints    the R6 joint gate (v2:joints jointsReport) + every crowd member assembled (crowd5 memberJoints gap ≤ 0.02 studs, tilt ≤ 0.5°)
@@ -17,8 +18,10 @@ import {flickerCount} from './flicker.js';
 import {jointsReport} from './joints.js';
 import {memberJoints} from '../../engine/crowd5.js';
 import {frameJudge} from '../../engine/flight.js';
+import {deltaE2000} from '../../avatar-style/deltae.js';
 
-export const S2 = {hold: {window: .5, min: .02}, stability: .30, occBody: 1, blobEvery: 6, occEvery: 4, jointGap: .02, tilt: .5};
+export const SWEATER = '#8F98BA', SWEATER_DE = 6;
+export const S2 = {heroVis: .85, heroMin: .002, hold: {window: .5, min: .02}, stability: .30, occBody: 1, blobEvery: 6, occEvery: 4, jointGap: .02, tilt: .5};
 const boxOf = h => h && {x0: h.x0, x1: h.x1, y0: h.y0, y1: h.y1};
 // hold windows over per-frame camera positions + distances: the least travel in any `window` s, as a share of the distance
 export function holdJudge(frames, fps, W = S2.hold) {
@@ -46,6 +49,8 @@ export async function goldenCheck({out = 'review/golden/framecheck.json', quick 
       if (faceCut(boxOf(m.head))) row.fails.push('faceCut: the face is cut by a frame edge');
       const rgba = await getRgba('G.still.rgba(a, 540, 960)', i), mask = await getMask('G.still.mask(a, 270, 480)', i), b = blobShare(downsample(rgba, 540, 960, 2), 270, 480, undefined, mask); b.actor = +(mask.reduce((x, v) => x + v, 0) / mask.length).toFixed(3); row.blob = b; if (!b.ok) row.fails.push(`blob: an untextured / single-colour area covers ${(b.share * 100).toFixed(1)} % (≤ 15 %)`);
       const o = await page.evaluate(i => window.__golden.still.occlusion(i), i); row.occlusion = o; if (o.face > 0 || o.body > S2.occBody) row.fails.push(`occlusion: ${o.face}/${o.faceN} face points, ${o.body}/${o.bodyN} torso points hidden (by ${o.by.join(', ')})`);
+      const hv = await page.evaluate(i => window.__golden.still.hero(i, 540, 960), i); row.hero = {ratio: hv.ratio, frac: hv.frac, sweater: hv.sweater?.hex ?? null, widthPx: hv.sweater?.widthPx ?? 0}; if (hv.ratio < S2.heroVis || hv.frac < S2.heroMin) row.fails.push(`heroVisible: ${(hv.ratio * 100).toFixed(0)} % of the hero's pixels visible (≥ ${S2.heroVis * 100} %), ${(hv.frac * 100).toFixed(2)} % of the frame (≥ ${S2.heroMin * 100} %)`);
+      if (hv.sweater?.hex && hv.sweater.widthPx >= 12 && hv.pitch > -40) { row.hero.deltaE = +deltaE2000(hv.sweater.hex, SWEATER).toFixed(2); if (row.hero.deltaE > SWEATER_DE) row.fails.push(`sweater colour: renders ${hv.sweater.hex}, ΔE ${row.hero.deltaE} vs ${SWEATER} (≤ ${SWEATER_DE})`); }
       row.stability = await stab(`G.still.nudge(${i}, 540, 960)`); if (row.stability > S2.stability) row.fails.push(`stability: ${row.stability} % flicker (≤ ${S2.stability})`);
       const cam = {position: p.position, target: p.target, fov: p.fov};
       row.lowWide = lowWideWarn(cam, m, info.heroH); R.stills.push(row); console.log(`${row.fails.length ? 'FAIL' : 'PASS'} still ${s.id} ${p.kind}: ${JSON.stringify(row.measure)} blob ${(b.share * 100).toFixed(1)} % stability ${row.stability} %${row.fails.length ? '\n     ' + row.fails.join('; ') : ''}${row.lowWide.length ? '\n     WARN (retired lowWide) ' + row.lowWide.join('; ') : ''}`); }
@@ -59,6 +64,7 @@ export async function goldenCheck({out = 'review/golden/framecheck.json', quick 
       R.flight.hold = holdJudge(fr, F.fps);
       for (let n = 0; n < F.frames; n += quick ? 30 : S2.blobEvery) { if (fr[n].transition) continue; const b = blobShare(await getRgba('G.flight.rgba(a, 270, 480)', n), 270, 480, undefined, await getMask('G.flight.mask(a, 270, 480)', n)); R.flight.blob.push({n, seg: fr[n].seg, share: b.share, sky: b.sky, ok: b.ok}); }
       for (let n = 0; n < F.frames; n += quick ? 30 : S2.occEvery) { if (fr[n].transition) continue; const o = await page.evaluate(n => window.__golden.flight.occlusion(n), n); R.flight.occ.push({n, seg: fr[n].seg, ...o, ok: o.face === 0 && o.body <= S2.occBody}); }
+      R.flight.heroVis = []; for (let n = 0; n < F.frames; n += quick ? 30 : S2.occEvery * 3) { if (fr[n].transition) continue; const hv = await page.evaluate(n => window.__golden.flight.hero(n, 270, 480), n); R.flight.heroVis.push({n, seg: fr[n].seg, ratio: hv.ratio, frac: hv.frac, ok: hv.ratio >= S2.heroVis && hv.frac >= S2.heroMin}); }
       for (const g of F.segs.filter(g => g.palette)) { const n = Math.round((g.t[0] + g.t[1]) / 2 * F.fps); R.flight.stab.push({n, seg: g.id, pct: await stab(`G.flight.nudge(${n}, 540, 960)`)}); }
       const fb = R.flight.blob.filter(b => !b.ok), fo = R.flight.occ.filter(o => !o.ok), fs = R.flight.stab.filter(s => s.pct > S2.stability);
       console.log(`${pal.length ? 'FAIL' : 'PASS'} flight palette: ${R.flight.palette.frames - pal.length}/${R.flight.palette.frames} dwell frames inside their bands${pal.length ? ` (first ${pal[0].n} ${pal[0].seg}: ${pal[0].fails.join('; ')})` : ''}`);
@@ -66,8 +72,9 @@ export async function goldenCheck({out = 'review/golden/framecheck.json', quick 
       console.log(`${R.flight.hold.ok ? 'PASS' : 'FAIL'} flight hold: least travel in any 0.5 s ${(R.flight.hold.min * 100).toFixed(1)} % of the distance at ${R.flight.hold.at} s (≥ 2 %)`);
       console.log(`${fb.length ? 'FAIL' : 'PASS'} flight blob: worst ${(Math.max(...R.flight.blob.map(b => b.share)) * 100).toFixed(1)} % over ${R.flight.blob.length} frames (≤ 15 %)`);
       console.log(`${fo.length ? 'FAIL' : 'PASS'} flight occlusion: ${fo.length}/${R.flight.occ.length} frames with the face hidden or > 1 torso point hidden`);
+      const fh = R.flight.heroVis.filter(x => !x.ok); console.log(`${fh.length ? 'FAIL' : 'PASS'} flight heroVisible: ${R.flight.heroVis.length - fh.length}/${R.flight.heroVis.length} dwell frames with ≥ ${S2.heroVis * 100} % of the hero visible (least ${(Math.min(...R.flight.heroVis.map(x => x.ratio)) * 100).toFixed(0)} %)`);
       console.log(`${fs.length ? 'FAIL' : 'PASS'} flight stability: ${R.flight.stab.map(s => `${s.seg} ${s.pct} %`).join(', ')} (≤ ${S2.stability} %)`);
-      for (const [k, bad] of [['palette', pal.length], ['faceCut', cut.length], ['hold', !R.flight.hold.ok], ['blob', fb.length], ['occlusion', fo.length], ['stability', fs.length]]) if (bad) R.fail.push('flight ' + k);
+      for (const [k, bad] of [['palette', pal.length], ['faceCut', cut.length], ['hold', !R.flight.hold.ok], ['blob', fb.length], ['occlusion', fo.length], ['heroVisible', fh.length], ['stability', fs.length]]) if (bad) R.fail.push('flight ' + k);
     }
     if (errs.length) R.errors = errs.slice(0, 5);
   } finally { await browser.close(); await server.close(); }

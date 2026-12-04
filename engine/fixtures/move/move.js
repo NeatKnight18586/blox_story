@@ -14,10 +14,11 @@ import {HEAD} from '../../../avatar-style/body.js';
 import {outfitRegions} from '../../../avatar-style/body5.js';
 import {LOOK5, plastic5} from '../../look5.js';
 import {preloadHeroHair, HAIR_GLB} from '../../../avatar-style/herohead.js';
-import {crowdRows, CALM} from '../../crowd5.js';
+import {crowdRows} from '../../crowd5.js';
+import {steadyProxy, deadStuds, STEADY} from '../../steadycam.js';
 import {loadManifest, loadItem, robloxHair} from '../../roblox.js';
 import {loadFacePack, faceName} from '../../facepack.js';
-import {rbxRegistry, RBX_NAMES, gait} from '../../rbxclips.js';
+import {rbxRegistry, RBX_NAMES, gait, GAIT} from '../../rbxclips.js';
 import {samplePerformance, POSE_NAMES, crowdTracks, movingAt} from '../../spring6.js';
 import {sampleClips, CLIPS} from '../../r6clips.js';
 import {visemeTrack, visemeAt} from '../../visemes6.js';
@@ -30,7 +31,7 @@ const M = await loadManifest(base), FP = await loadFacePack(base).catch(() => ({
 // the Roblox clips (cache only): TSE r6.json + KeyframeSequences by id
 const tse = await json(new URL('assets/roblox/anims/r6.json', base)).catch(() => null), byId = {};
 for (const e of Object.values(M.animations.play)) if (e?.id) { const c = await json(new URL(`assets/roblox/anims/${e.id}.json`, base)).catch(() => null); if (c) byId[e.id] = c; }
-const OLD = q.get('old') === '1', REG = rbxRegistry({tse, byId}, M.animations.play, {r2b2: !OLD}), HAVE = Object.keys(REG._sources);   // R2b2 (owner 2026-12-04): the smooth walk; ?old=1 = R2b
+const OLD = q.get('old'), REG = rbxRegistry({tse, byId}, M.animations.play, OLD === '1' ? {} : OLD === '2' ? {r2b2: true} : {r2c: true}), HAVE = Object.keys(REG._sources);   // R2c (owner 2026-12-04): constant travel; ?old=2 = R2b2, ?old=1 = R2b; ?cam=raw = the raw-root follow camera (the 'before' of review/move/cam-curves.png)
 const REG_OLD = MODE === 'side' ? rbxRegistry({tse, byId}, M.animations.play) : null;
 const stand = {rbx_idle: 'idle', rbx_walk: 'walk', rbx_run: 'run', rbx_jump: 'jump', rbx_sit: 'sit', rbx_climb: 'climb', rbx_wave: 'wave', rbx_point: 'point', rbx_cheer: 'cheer', rbx_dance: 'cheer', rbx_laugh: 'shrug'};
 const clipName = n => REG[n] ? n : stand[n] ?? 'idle';
@@ -43,8 +44,8 @@ await preloadHeroHair(new URL(HAIR_GLB, base).href);
 const heroCast = (await json(new URL('cast/hero.json', base))).HERO, hero = buildActor({...heroCast, faceStyle: 'v6', face: 'neutral'}, 'hero');
 await plastic5(T, hero.root, {hero: true}); scene.add(hero.root);
 const rbHair = []; for (const h of M.hair.filter(h => h.use)) { const it = await loadItem(base, h.id); if (it?.ok && it.mesh) rbHair.push({...robloxHair(T, base, it), tone: h.tone}); }
-const KIDS = crowdRows({rect: {x0: 0, x1: 400, z0: 0, z1: 2.4}, face: [200, 100], n: 400, colors: 'calm', paint: true, seed: 11});
-const calm = c => CALM.accents.includes(c) ? '#46648a' : c;   // S2c: no accent colour near the hero (every actor here is within 20 studs)
+const KIDS = crowdRows({rect: {x0: 0, x1: 400, z0: 0, z1: 2.4}, face: [200, 100], n: 400, colors: 'calm14', blueAround: [{at: [0, 1], r: 1e6}], paint: true, seed: 11});
+const calm = c => c;   // R2c D14: light / mid tones, and no blue top at all here (every actor is near the hero)
 async function crowdActor(i, {scale = .92, dark = false} = {}) {
   const pool = dark ? KIDS.filter(k => !/^#(e|d|c|b)/i.test(k.shirt)) : KIDS, m = pool[(i * 7 + 3) % pool.length], a = buildActor({tier: 'mid', body: 'v5', build: 'youth', scale, skin: m.skin, faceStyle: 'v6', face: 'neutral',
     regions: outfitRegions({recipe: m.sleeve ? 'classic' : 'tee', main: calm(m.shirt), legs: calm(m.pants)}, m.skin)}, 'crowd' + i);   // v5 colours = regions (calm crowd palette)
@@ -99,8 +100,7 @@ if (MODE === 'clip') {
   const manifest = await json(new URL('renders/cache/assets/manifest.json', base)).catch(() => ({materials: {}, hdri: {}, models: {}})), S = await json(new URL('shots.json', gdir)), fallbacks = [];
   if ((loc.backdrop?.type === 'groundedSkybox' || loc.backdrop?.type === 'hdri') && !manifest.hdri?.[loc.backdrop.hdri]) { fallbacks.push('hdri: gradient sky'); loc.backdrop = {type: 'sky', top: '#6f9fd8', horizon: '#dfe8ef', ground: '#8a8478'}; loc.sun = {...loc.sun, az: 200, el: 48}; }
   const L = await buildLocation(scene, renderer, loc, {base, manifest}); L.sun.shadow.radius = 3;
-  // R2b fixes 1-2: the dark crowd fills the phone frame (luma .316 at 1.0, .379 at 1.45, floor .38), so the clip lifts exposure
-  const CLIP_EXPOSURE = 1.75;
+  // R2c: no per-clip exposure lift (R2b raised it 1.75x to rescue a dark crowd); the D14 light / mid crowd passes lookmetrics at the default exposure
   const post = createPost(renderer), FPS = 60, DUR = 10, MARK = [-2, 0, 24.5];
   // ---- the hero's performance (times in seconds). The narration line is a test line; its word timings drive the pose and the flaps.
   const cues = {lines: [{line: 1, text: 'In this town, nobody waves back.', start: 2.5, end: 4.6, words: [['In', 2.5, 2.62], ['this', 2.62, 2.84], ['town,', 2.84, 3.2], ['nobody', 3.36, 3.82], ['waves', 3.82, 4.16], ['back.', 4.16, 4.6]].map(([w, s, e]) => ({w, start: s, end: e}))}]};
@@ -111,6 +111,10 @@ if (MODE === 'clip') {
   const vis = visemeTrack(cues);
   const travelAt = t => G ? G.travel(t) : t <= WALK0 ? 0 : t >= WALK1 ? D : (walk?.travel ? walk.travel(t - WALK0) : (t - WALK0) * 6);
   const smooth = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+  // the follow camera: the x of the lens at time t. Steady (default): the critically damped proxy of the planned ground path (tau .6 s, led, no vertical bob, a dead zone of 8 % of the frame width at the subject)
+  const CAM_RAW = q.get('cam') === 'raw', FOLLOW = {dist: 19, fov: 40}, frameH = 2 * FOLLOW.dist * Math.tan(FOLLOW.fov * Math.PI / 360);
+  const prox = CAM_RAW ? null : steadyProxy(t => [start[0] + travelAt(t), 0, MARK[2]], DUR, {dead: deadStuds(frameH, 9 / 16, STEADY.dead)});
+  const camX = t => (CAM_RAW ? Math.max(start[0] + 4.5, Math.min(MARK[0], start[0] + travelAt(t))) : prox.at(t)[0]) + .4;
   const yawAt = t => Math.PI / 2 * (1 - smooth((t - STOP + .05) / .35));   // walking +X (screen right), turns to the camera after the stop
   // ---- crowd: 30 actors in loose rows behind the mark, facing the hero / camera; idle variety, offset phases, ≤ 10 % moving
   const N = 30, crowd = [], tracks = crowdTracks(N, DUR, {seed: 5, idle: 'idle'}).map(tr => tr.map(([t, c]) => [t, c === 'idle' ? 'idle' : clipName(c)]));
@@ -126,14 +130,28 @@ if (MODE === 'clip') {
     const v = visemeAt(vis, t), talking = t >= cues.lines[0].start && t <= cues.lines[0].end + .05, expr = r.face ?? 'neutral';
     setFace6(hero, talking && v && FP.loaded ? faceName(expr, v) : expr);
     for (let i = 0; i < N; i++) { const c = crowd[i], s = sampleClips(tracks[i], t, {seed: c.seed, build: 'youth', clips: REG}).sample; pose(c.a, s, c.at, c.yaw); if (n % 5 === 0) measure(s, 'youth'); }
-    // camera: lens at face height, trucks with the hero during the walk (damped), phone 9:16
-    const cx = Math.max(start[0] + 4.5, Math.min(MARK[0], x)) + .4; camera.fov = 40; camera.aspect = 9 / 16; camera.updateProjectionMatrix(); camera.position.set(cx, 4.2, MARK[2] + 19); camera.lookAt(cx - .3, 3.2, MARK[2] - 2);
+    // camera: lens at face height, phone 9:16. R2c (D15): it follows the smoothed PROXY of the planned path, never the raw root (?cam=raw = the old follow, for the before / after curves)
+    const cx = camX(t); camera.fov = 40; camera.aspect = 9 / 16; camera.updateProjectionMatrix(); camera.position.set(cx, 4.2, MARK[2] + 19); camera.lookAt(cx - .3, 3.2, MARK[2] - 2);
     heroLog.push({n, x: +x.toFixed(3), clip: r.clip, posing: r.posing, face: talking && v ? faceName(expr, v) : expr, moving: movingAt(tracks, t)});
     return {t, clip: r.clip};
   }
-  function png(n, w = 540, h = 960) { setFrame(n); if (renderer.domElement.width !== w || renderer.domElement.height !== h) renderer.setSize(w, h, false); post.render(scene, camera, {w, h, exposure: (S.exposure ?? 1) * CLIP_EXPOSURE, dofK: 0, focus: camera.position.distanceTo(hero.root.position), bloom: .5, tone: LOOK5.tone, agxLook: S.agxLook ?? LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true});
+  function png(n, w = 540, h = 960) { setFrame(n); if (renderer.domElement.width !== w || renderer.domElement.height !== h) renderer.setSize(w, h, false); post.render(scene, camera, {w, h, exposure: S.exposure ?? 1, dofK: 0, focus: camera.position.distanceTo(hero.root.position), bloom: .5, tone: LOOK5.tone, agxLook: S.agxLook ?? LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true});
     return renderer.domElement.toDataURL('image/png'); }
-  window.__move = {mode: MODE, have: HAVE, sources: REG._sources, pack: {loaded: FP.loaded, missing: FP.missing, visemes: FP.visemes ?? []}, fallbacks: [...fallbacks, ...L.stats.fallbacks], clip: {fps: FPS, frames: DUR * FPS, png, setFrame}, gates, log: () => heroLog, crowdMax: () => Math.max(...heroLog.map(x => x.moving)), cap: Math.floor(.1 * N), walk: {D, speed: walk?.speed ?? null, r2b2: !!REG._r2b2, gait: G ? {ts: G.ts, Td: G.Td, tStop: G.tStop, rate: G.rate} : null}};
+  // R2c: the sweater's RENDERED colour (look5 post) at frame n: a 7 x 7 patch at the torso centre of the final phone frame (the gate compares it with #8F98BA, dE2000 <= 6)
+  function sweater(n, w = 540, h = 960) { png(n, w, h); let box = null; hero.root.updateMatrixWorld(true); hero.root.traverse(o => { if (o.isMesh && /^torso/.test(o.name) && !(o.parent?.name === 'hero2_head')) { const b = new T.Box3().setFromObject(o); box = box ? box.union(b) : b; } });
+    if (!box) return null; camera.updateMatrixWorld(true); const c = box.getCenter(new T.Vector3()).project(camera), cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d'); g.drawImage(renderer.domElement, 0, 0);
+    const cx = Math.round((c.x + 1) / 2 * w), cy = Math.round((1 - c.y) / 2 * h), D = g.getImageData(cx - 3, cy - 3, 7, 7).data; let r = 0, gg = 0, b = 0; for (let i = 0; i < D.length; i += 4) { r += D[i]; gg += D[i + 1]; b += D[i + 2]; }
+    const k = D.length / 4, hx = v => Math.round(v / k).toString(16).padStart(2, '0'); return {hex: '#' + hx(r) + hx(gg) + hx(b), at: [cx, cy]}; }
+  // R2c HERO FILL (same rule as the golden fixture): the plaza sun leaves his chest in shade; a flat sweater-coloured emissive on his torso + arms, bisected on the RENDER until the
+  // torso patch at 5 s has the luma of #8F98BA. His spec, the sun and the character-surface rule are untouched (no map).
+  const fillMeshes = []; hero.root.traverse(o => { if (o.isMesh && /^(torso|leftArm|rightArm)$/.test(o.name)) fillMeshes.push(o); });
+  for (const o of fillMeshes) for (const m of [].concat(o.material)) if (m?.emissive) { m.emissive.set('#8F98BA'); m.emissiveIntensity = 0; }
+  const setFill = k => { for (const o of fillMeshes) for (const m of [].concat(o.material)) if (m?.emissive) m.emissiveIntensity = k; };
+  const lumaHex = hx => { const n = parseInt(hx.slice(1), 16); return (.2126 * (n >> 16 & 255) + .7152 * (n >> 8 & 255) + .0722 * (n & 255)) / 255; };
+  let fillK = 0; { const want = lumaHex('#8F98BA'), samp = k => { setFill(k); const r = sweater(300, 270, 480); return r?.hex ? lumaHex(r.hex) : null; }, l0 = samp(0);
+    if (l0 != null && l0 < want) { let lo = 0, hi = 2.5; for (let it = 0; it < 12; it++) { const mid = (lo + hi) / 2, l = samp(mid); if (l == null) break; if (l < want) lo = mid; else hi = mid; } fillK = +((lo + hi) / 2).toFixed(4); } setFill(fillK); }
+  const camPoses = () => Array.from({length: DUR * FPS}, (_, n) => { const cx = camX(n / FPS); return {p: [+cx.toFixed(5), 4.2, MARK[2] + 19], t: [+(cx - .3).toFixed(5), 3.2, MARK[2] - 2]}; }), rootX = () => ({x: Array.from({length: DUR * FPS}, (_, n) => +(start[0] + travelAt(n / FPS)).toFixed(5)), cruise: G ? {from: Math.ceil((WALK0 + GAIT.lead + .25 + .05) * FPS), to: Math.floor((G.ts - .02) * FPS)} : {}});
+  window.__move = {mode: MODE, have: HAVE, sources: REG._sources, pack: {loaded: FP.loaded, missing: FP.missing, visemes: FP.visemes ?? []}, fallbacks: [...fallbacks, ...L.stats.fallbacks], clip: {fps: FPS, frames: DUR * FPS, png, setFrame, cams: camPoses, root: rootX, sweater, fillK}, gates, log: () => heroLog, crowdMax: () => Math.max(...heroLog.map(x => x.moving)), cap: Math.floor(.1 * N), walk: {D, speed: walk?.speed ?? null, r2b2: !!REG._r2b2, gait: G ? {ts: G.ts, Td: G.Td, tStop: G.tStop, rate: G.rate} : null}};
 }
 
 // ======================================================================================================================================

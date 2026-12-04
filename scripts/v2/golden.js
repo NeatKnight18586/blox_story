@@ -31,6 +31,11 @@ try {
     report.shots.push({shot: info.shots[i], sPerFrame: +sf.toFixed(3), pos: r.pos, look: r.look, triangles: Math.round(r.tris), ...(info.shots[i].startsWith('G2') ? {headFrac: r.headFrac} : {}), ...(pal ? {palette: {kind: pal.kind, fov: pal.fov, dof: pal.dof, fails: pal.fails, measure: Object.fromEntries(Object.entries(pal.measure).filter(([k]) => !['body', 'anchor', 'layerNames'].includes(k)).map(([k, v]) => k === 'head' ? [k, {x0: v.x0, x1: v.x1, y0: v.y0, y1: v.y1}] : [k, v]))}} : {})});
     console.log(info.shots[i], 's/frame', sf.toFixed(3), info.shots[i].startsWith('G2') ? 'headFrac ' + r.headFrac : '');
   }
+  if (await page.evaluate(() => !!window.__golden.flight)) {   // R2c: the G5 camera poses per frame + the segments (scripts/v2/camgate.js), the hero fill calibration, always recorded
+    const F0 = await page.evaluate(() => ({fps: window.__golden.flight.fps, frames: window.__golden.flight.frames}));
+    report.flightCams = {fps: F0.fps, frames: F0.frames, segs: await page.evaluate(() => window.__golden.flight.segs.map(g => ({id: g.id, move: g.move ?? null, t: g.t}))), cams: await page.evaluate(N => Array.from({length: N}, (_, n) => window.__golden.flight.cam(n)), F0.frames)};
+  }
+  report.heroFill = await page.evaluate(() => window.__golden.fill);
   if (FLIGHT_DIR) {
     mkdirSync(FLIGHT_DIR, {recursive: true}); const F = await page.evaluate(() => ({fps: window.__golden.flight.fps, frames: window.__golden.flight.frames})), t1 = Date.now(), blur = [];
     for (let n = 0; n < F.frames; n++) { const r = await page.evaluate(n => window.__golden.flight.png(n, 270, 480), n); writeFileSync(`${FLIGHT_DIR}/F${String(n).padStart(4, '0')}.png`, Buffer.from(r.png.split(',')[1], 'base64')); if (r.blur) blur.push([n, r.sub]); }

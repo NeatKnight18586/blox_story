@@ -19,6 +19,7 @@
 import {lensFov, aimAt, framingTarget, headBox, fitShift, project, FIT} from './cine.js';
 const FIT_UP = FIT.headUp;
 import {EASE, CRASH, SNAP_FRAMES} from './camera.js';
+import {steadyProxy, steadyCtx, steadyOpts, deadStuds, STEADY} from './steadycam.js';
 
 export const KINDS = ['establish', 'wide', 'ms', 'mcu', 'cu', 'ecu', 'ots', 'two', 'insert', 'beastHero', 'beastFace'];
 export const TPL = {
@@ -212,8 +213,11 @@ export function solveShot(shot, ctx) {
   const r = {swing: best.swing, pull: best.pull, clearFrac: best.clear / ts.length, samples: ts.length}; if (key) MEMO.set(key, r); return r;
 }
 export const clearMemo = () => MEMO.clear();
+function steadyTplCtx(shot, ctx) { const o = steadyOpts(shot.steady), main = o ? namesOf(shot).main : null; if (!o || !main) return ctx;
+  return steadyCtx(ctx, main, durOf(shot, ctx.fps ?? 30), {v: TPL[shot.tpl?.kind]?.v ?? TPL[shot.tpl?.kind]?.vHead ?? 1, ...o}); }
 // the camera for a shot at local time lt → {position, target, fov, roll, noise, tpl: {swing, pull, safety, ok}}
-export function sampleTpl(shot, lt, ctx) {
+export function sampleTpl(shot, lt, ctx0) {
+  const ctx = steadyTplCtx(shot, ctx0);   // R2c (opt-in `shot.steady`): the template solves from the steady PROXY of the followed subject, never the raw root
   const P = solveShot(shot, ctx); let pose = solvePose(shot, lt, ctx, P), k = 0;
   while (pose && k < SEARCH.safety && !poseClear(pose, ctx)) { k++; pose = solvePose(shot, lt, ctx, {...P, pull: P.pull * SEARCH.safetyK ** k}); }
   if (!pose) return null;
@@ -383,4 +387,15 @@ export function throughPose(a, b, s, u, o = {}) {
   const K = PALETTE.throughObject, fov = o.fov ?? lensFov(K.lens), mid = scl(add(a, b), .5), gap = len(sub(a, b)); if (gap < 2 * K.clear) return null;
   const ax = nrm([s[0] - mid[0], 0, s[2] - mid[2]]), back = o.back ?? 3, past = o.past ?? 2, e = EASE.inOutCubic(clamp01(u)), pos = add(mid, scl(ax, -back + (back + past) * e));
   return {position: pos, target: s, fov, gap};
+}
+
+// R2c STEADY FOLLOW for the PALETTE (default ON, `o.steady === false` opts out; engine/steadycam.js, owner D15): a palette shot of a MOVING subject is solved
+// from the subject's smoothed PROXY (critically damped spring ≈ 0.6 s, vertical bob ignored, a dead zone of 8 % of the frame width) instead of its raw root.
+// sceneAt(t) → the scene descriptor of solvePalette at local time t (subject {foot, top, chin, eyes, face, headW, H, kit?}); → {at(t) → solvePalette pose, proxy}.
+export function paletteFollow(kind, sceneAt, dur, o = {}) {
+  const on = o.steady !== false, s0 = sceneAt(0), frameH = o.frameH ?? (s0.subject?.H ?? 5) * 2.3;
+  const px = on ? steadyProxy(t => sceneAt(t).subject.eyes, dur, {...steadyOpts(o.steady) ?? {}, dead: deadStuds(frameH, o.aspect ?? 9 / 16, o.dead ?? STEADY.dead)}) : null;
+  const at = t => { const sc = sceneAt(t); if (!px) return solvePalette(kind, sc, o); const q = px.at(t), S = sc.subject, d = [q[0] - S.eyes[0], q[1] - S.eyes[1], q[2] - S.eyes[2]], mv = p => p.map((v, i) => v + d[i]);
+    const sub2 = {...S, foot: mv(S.foot), top: mv(S.top), chin: S.chin ? mv(S.chin) : S.chin, eyes: mv(S.eyes), ...(S.kit ? {kit: S.kit.map(mv)} : {})}; return solvePalette(kind, {...sc, subject: sub2}, o); };
+  return {at, proxy: px, steady: on};
 }

@@ -1,5 +1,5 @@
 {
- "note": "S2b golden set (owner 2026-12-03, docs/STUDY_VOLZE.md \u00a79 S2): three 1080x1920 stills SOLVED by the camtpl.js shot palette (never typed coordinates) from the hero's head/feet, the anchor module's box (plaza.json) and the crowd, plus G5 = a 6 s 60 fps flight superWide \u2192 whip \u2192 volzeCU \u2192 lift \u2192 highDrone. Crowd mode 'crowd' (owner: background crowds shoulder to shoulder, gap 0.3, no intersection). size \u2192 DOF, focusAt 'hero', rim = sky rim light on the hero's head. S1b pos/look stills are kept in git history (review/golden/S1b-phone-390.png). S2b (owner 2026-12-03, STUDY_VOLZE V10): characters are solid-colour smooth plastic with zero surface texture (hero.fabric / hero.vinyl / crowd.fabrics are opt-in flags, absent here); crowd colours = classic Roblox colours (sat .35-.70); G2 re-solved at the palette's face aim. S2c: crowd palette = Volze calm (CALM bags: ~89 % neutrals, <= 15 % red / yellow / green accents, none within 20 studs of the hero). R2a D11: facePack = AltiWyre's Face Pack on the hero + the whole crowd (images from the cache only).",
+ "note": "S2b golden set (owner 2026-12-03, docs/STUDY_VOLZE.md \u00a79 S2): three 1080x1920 stills SOLVED by the camtpl.js shot palette (never typed coordinates) from the hero's head/feet, the anchor module's box (plaza.json) and the crowd, plus G5 = a 6 s 60 fps flight superWide \u2192 whip \u2192 volzeCU \u2192 lift \u2192 highDrone. Crowd mode 'crowd' (owner: background crowds shoulder to shoulder, gap 0.3, no intersection). size \u2192 DOF, focusAt 'hero', rim = sky rim light on the hero's head. S1b pos/look stills are kept in git history (review/golden/S1b-phone-390.png). S2b (owner 2026-12-03, STUDY_VOLZE V10): characters are solid-colour smooth plastic with zero surface texture (hero.fabric / hero.vinyl / crowd.fabrics are opt-in flags, absent here); crowd colours = classic Roblox colours (sat .35-.70); G2 re-solved at the palette's face aim. S2c: crowd palette = Volze calm (CALM bags: ~89 % neutrals, <= 15 % red / yellow / green accents, none within 20 studs of the hero). R2a D11: facePack = AltiWyre's Face Pack on the hero + the whole crowd (images from the cache only). R2c (owner 2026-12-04, D14): crowd colors calm14 (light / mid tones, no navy or near-black tops, <= 10 % blue tops, none within 24 studs of the hero), hero personal space r 3.2, per-frame heroVisible + sweater colour gates.",
  "hero": {
   "preset": "HERO",
   "at": [
@@ -291,6 +291,13 @@
      24.5
     ],
     "r": 5.0
+   },
+   {
+    "at": [
+     -2.0,
+     24.5
+    ],
+    "r": 3.2
    }
   ],
   "scale": [
@@ -298,7 +305,7 @@
    0.95
   ],
   "mode": "crowd",
-  "colors": "calm",
+  "colors": "calm14",
   "calmAround": [
    {
     "at": [
@@ -306,6 +313,15 @@
      24.5
     ],
     "r": 20
+   }
+  ],
+  "blueAround": [
+   {
+    "at": [
+     -2.0,
+     24.5
+    ],
+    "r": 24
    }
   ]
  },
@@ -318,7 +334,8 @@
    "size": "ews",
    "focusAt": "hero",
    "minCrowd": 350,
-   "note": "crowd sea: the hero full figure in the bottom third, the crowd rows facing the Hall, Hall + sky stacked above (sky \u2264 30 %)"
+   "note": "crowd sea: the hero full figure in the bottom third, the crowd rows facing the Hall, Hall + sky stacked above (sky \u2264 30 %)",
+   "heroFill": "wide"
   },
   {
    "id": "G2_volzeCU",
@@ -352,7 +369,8 @@
    "anchor": "fountain",
    "size": "ws",
    "focusAt": "hero",
-   "note": "high drone 62\u00b0 down: the fountain in the upper third, the crowd in rows facing the Hall around it, the hero readable at the crowd's back"
+   "note": "high drone 62\u00b0 down: the fountain in the upper third, the crowd in rows facing the Hall around it, the hero readable at the crowd's back",
+   "heroFill": "wide"
   }
  ],
  "agxLook": {
@@ -383,7 +401,8 @@
     ],
     "drift": "truck",
     "k": 0.1,
-    "minCrowd": 350
+    "minCrowd": 350,
+    "heroFill": "wide"
    },
    {
     "id": "whip1",
@@ -441,7 +460,8 @@
      6.0
     ],
     "drift": "slide",
-    "k": 0.16
+    "k": 0.16,
+    "heroFill": "wide"
    }
   ]
  },

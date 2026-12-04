@@ -112,7 +112,7 @@ const lightOn = (Lt, spec, def) => { const hc = headBox.getCenter(new T.Vector3(
 const post = createPost(renderer);
 function frame(i, w, h) {
   const s = S.shots[i]; camera.fov = s.fov; camera.aspect = w / h; camera.up.set(...(s.up ?? [0, 1, 0]));
-  heroAt(s.hero?.at ?? hero0.at, s.hero?.yaw ?? hero0.yaw);
+  heroAt(s.hero?.at ?? hero0.at, s.hero?.yaw ?? hero0.yaw); setFill(s.heroFill ? fillK[s.heroFill] ?? 0 : 0);
   lightOn(rim, s.rim, '#dfeaff'); lightOn(key, s.key, '#fff1dc'); lightOn(fill, s.fill, '#dfe6f2');
   if (s.palette || s.cam) { const c = s.cam ?? solved(s); camera.fov = c.fov; camera.up.set(...(c.up ?? [0, 1, 0])); const pos = V(c.position), look = V(c.target);
     camera.position.copy(pos); camera.lookAt(look); camera.updateProjectionMatrix(); bust.visible = false; const F = fitOf(s); L.fit(V(F.at), F.r);
@@ -169,18 +169,18 @@ function segPose(g, u) {   // u ∈ [0, 1] inside a palette segment
 function flightCam(t) {   // the camera at flight time t (s) → {position, target, fov, dof, seg, kind, blur?}
   const segs = FL.segs, i = Math.max(0, segs.findIndex(g => t >= g.t[0] - 1e-9 && t < g.t[1] - 1e-9)), g = segs[i === -1 ? segs.length - 1 : i] ?? segs[segs.length - 1], gg = t >= segs[segs.length - 1].t[1] ? segs[segs.length - 1] : g;
   const u = Math.min(1, Math.max(0, (t - gg.t[0]) / (gg.t[1] - gg.t[0])));
-  if (gg.palette) return {...segPose(gg, u), seg: gg.id, kind: gg.palette, fitOf: fitOf(gg)};
+  if (gg.palette) return {...segPose(gg, u), seg: gg.id, kind: gg.palette, fitOf: fitOf(gg), fillGroup: gg.heroFill ?? null};
   const a = segs[segs.indexOf(gg) - 1], b = segs[segs.indexOf(gg) + 1], A = segPose(a, 1), Bp = segPose(b, 0);
-  if (gg.move === 'whip') { const w = whipPose(A, Bp, u); return {...w, dof: A.dof + (Bp.dof - A.dof) * ease(u), seg: gg.id, kind: 'whip', fitOf: fitOf(u < .5 ? a : b), transition: true}; }
+  if (gg.move === 'whip') { const w = whipPose(A, Bp, u); return {...w, dof: A.dof + (Bp.dof - A.dof) * ease(u), seg: gg.id, kind: 'whip', fitOf: fitOf(u < .5 ? a : b), fillGroup: (u < .5 ? a : b).heroFill ?? null, transition: true}; }
   // lift: a crane up (arc: the height leads, the horizontal follows) with the view direction slerped; the fov eased in tan space
   const hm = (x, m1) => (-2 * x ** 3 + 3 * x ** 2) + (x ** 3 - x ** 2) * m1, e = hm(u, .6), eh = hm(u, .5), pos = [A.position[0] + (Bp.position[0] - A.position[0]) * e, A.position[1] + (Bp.position[1] - A.position[1]) * eh, A.position[2] + (Bp.position[2] - A.position[2]) * e];
-  const w = whipPose(A, Bp, u); return {position: pos, target: A3(pos, S3(w.target, w.position)), fov: w.fov, dof: A.dof + (Bp.dof - A.dof) * e, seg: gg.id, kind: 'lift', fitOf: fitOf(u < .5 ? a : b), transition: true};
+  const w = whipPose(A, Bp, u); return {position: pos, target: A3(pos, S3(w.target, w.position)), fov: w.fov, dof: A.dof + (Bp.dof - A.dof) * e, seg: gg.id, kind: 'lift', fitOf: fitOf(u < .5 ? a : b), fillGroup: (u < .5 ? a : b).heroFill ?? null, transition: true};
 }
 let flightHero = false;
 function flightSetup() { heroAt(FL.hero?.at ?? hero0.at, FL.hero?.yaw ?? hero0.yaw); flightHero = true; }
 function flightFrame(n, w, h, dt = 0) {   // place the camera for frame n (+ dt s for a blur sub-frame)
   flightSetup(); const c = flightCam(n / FL.fps + dt); camera.fov = c.fov; camera.aspect = w / h; camera.up.set(0, 1, 0); camera.position.set(...c.position); camera.lookAt(V(c.target)); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
-  bust.visible = false; const g = FL.segs.find(x => x.id === c.seg); lightOn(rim, g?.rim, '#dfeaff'); lightOn(key, g?.key, '#fff1dc'); lightOn(fill, g?.fill, '#dfe6f2');
+  setFill(c.fillGroup ? fillK[c.fillGroup] ?? 0 : 0); bust.visible = false; const g = FL.segs.find(x => x.id === c.seg); lightOn(rim, g?.rim, '#dfeaff'); lightOn(key, g?.key, '#fff1dc'); lightOn(fill, g?.fill, '#dfe6f2');
   L.fit(V(c.fitOf.at), c.fitOf.r); return c; }
 const accum = {buf: null, gl: null};
 function flightRender(n, w = 270, h = 480) {   // one 60 fps frame, motion-blurred (sub-frame average) when the screen speed > FLIGHT.blur.speed
@@ -243,6 +243,36 @@ function actorMask(w, h) {
   for (const [o, m, v] of saved) { o.material = m; o.visible = v; } scene.background = bg; scene.fog = fog; scene.environment = env; renderer.toneMapping = tm; renderer.setClearColor(cc, ca);
   const out = new Uint8Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) out[y * w + x] = px[4 * ((h - 1 - y) * w + x)] > 127 ? 1 : 0; return out;
 }
+// ---- R2c: HERO VISIBLE + the sweater's RENDERED colour ------------------------------------------------------------------------------
+// heroPixels: id-masked renders at the current camera (frame() / flightFrame() first) — the hero white vs everything else black in ONE depth-tested frame (visible),
+// then the hero alone (total): visible / total ≥ 85 % is E9 (nothing blocks the subject), and a hero under 0.2 % of the frame is "not in the picture" (the open bug since C1).
+function heroPixels(w, h) {
+  if (size !== `${w}x${h}`) { renderer.setSize(w, h, false); size = `${w}x${h}`; }
+  const white = new T.MeshBasicMaterial({color: '#fff', fog: false, toneMapped: false, side: T.DoubleSide}), black = new T.MeshBasicMaterial({color: '#000', fog: false, toneMapped: false, side: T.DoubleSide});
+  const bg = scene.background, fog = scene.fog, env = scene.environment, tm = renderer.toneMapping, cc = renderer.getClearColor(new T.Color()), ca = renderer.getClearAlpha(), gl = renderer.getContext(), px = new Uint8Array(w * h * 4);
+  const count = hideRest => { const saved = []; scene.traverse(o => { if (o.isMesh) { saved.push([o, o.material, o.visible]); const mine = heroMeshes.has(o); o.material = mine ? white : black; if (hideRest && !mine) o.visible = false; } });
+    scene.background = null; scene.fog = null; scene.environment = null; renderer.toneMapping = T.NoToneMapping; renderer.setClearColor('#000', 1); renderer.render(scene, camera); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    for (const [o, m, v] of saved) { o.material = m; o.visible = v; } scene.background = bg; scene.fog = fog; scene.environment = env; renderer.toneMapping = tm; renderer.setClearColor(cc, ca);
+    let n = 0; for (let i = 0; i < px.length; i += 4) if (px[i] > 127) n++; return n; };
+  const visible = count(false), total = count(true); return {visible, total, ratio: total ? +(visible / total).toFixed(3) : 0, frac: +(total / (w * h)).toFixed(5)};
+}
+// the rendered colour of the sweater: the mean of a 7 × 7 patch at the torso's centre (post-processed final frame, rgba top row first) + the torso's projected width in px
+function sweaterAt(rgba, w, h) {
+  let box = null; hero.root.updateMatrixWorld(true); hero.root.traverse(o => { if (o.isMesh && /^torso/.test(o.name) && !inKit(o)) { const b = new T.Box3().setFromObject(o); box = box ? box.union(b) : b; } }); if (!box) return null;
+  camera.updateMatrixWorld(true); const c = box.getCenter(new T.Vector3()).project(camera), x0 = new T.Vector3(box.min.x, c.y, box.min.z).project(camera), x1 = new T.Vector3(box.max.x, c.y, box.max.z).project(camera);
+  const cx = Math.round((c.x + 1) / 2 * w), cy = Math.round((1 - c.y) / 2 * h); let r = 0, g = 0, b = 0, n = 0;
+  for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) { const x = cx + dx, y = cy + dy; if (x < 0 || y < 0 || x >= w || y >= h) continue; const i = 4 * (y * w + x); r += rgba[i]; g += rgba[i + 1]; b += rgba[i + 2]; n++; }
+  const hx = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0'); return {hex: n ? '#' + hx(r / n) + hx(g / n) + hx(b / n) : null, widthPx: Math.round(Math.abs(x1.x - x0.x) / 2 * w), onScreen: Math.abs(c.x) < 1 && Math.abs(c.y) < 1 && c.z < 1};
+}
+// ---- R2c: HERO FILL (shots.json `heroFill: <group>`, flight seg `heroFill`) ---------------------------------------------------------------
+// The sweater must read periwinkle in EVERY shot. In the wides the sun leaves his chest in shade (G1 farm render: the front torso #2A3E6A, a navy that melts into the crowd).
+// A flat emissive of the sweater colour on his torso + arms (a fill that touches the hero only; his spec and the sun are untouched) is calibrated on the RENDER: per group, the
+// emissive intensity is bisected until the torso-centre patch of the post-processed frame has the luma of #8F98BA. Spec, materials and the character-surface rule are unchanged (no map).
+const SWEATER = '#8F98BA', fillMeshes = [], fillK = {};
+hero.root.traverse(o => { if (o.isMesh && /^(torso|leftArm|rightArm)$/.test(o.name)) fillMeshes.push(o); });
+for (const o of fillMeshes) for (const m of [].concat(o.material)) if (m?.emissive) { m.emissive.set(SWEATER); m.emissiveIntensity = 0; }
+const setFill = k => { for (const o of fillMeshes) for (const m of [].concat(o.material)) if (m?.emissive) m.emissiveIntensity = k; };
+const lumaHex = hx => { const n = parseInt(hx.slice(1), 16); return (.2126 * (n >> 16 & 255) + .7152 * (n >> 8 & 255) + .0722 * (n & 255)) / 255; };
 let size = '';
 function render(i, w = 540, h = 960) {
   const t0 = performance.now(); if (size !== `${w}x${h}`) { renderer.setSize(w, h, false); size = `${w}x${h}`; }
@@ -256,12 +286,17 @@ function headSpan() { const c = headBox.getCenter(new T.Vector3()), f = face ? f
 function headFrac(i) { frame(i, 1080, 1920); camera.updateMatrixWorld(); return +headSpan().toFixed(3); }
 function triangles() { let t = 0; scene.traverse(o => { if (o.isMesh && o.visible) { const g = o.geometry, n = (g.index ? g.index.count : g.attributes.position.count) / 3; t += o.isInstancedMesh ? n * o.count : n; } }); return t; }
 renderer.compile(scene, camera);
-window.__golden = {loc: loc.name, shots: S.shots, stats: {...L.stats, roblox: RB ? rbStats : null, facePack: FPK ? {loaded: FPK.loaded, missing: FPK.missing, names: FPK.names} : null, hero: {...heroInfo, height: +heroH.toFixed(2), head: headBox.getSize(new T.Vector3()).toArray().map(v => +v.toFixed(2))}, crowd: members.length, crowdKit: crowd.userData, crowdMinGap: rows ? +minGap(members).toFixed(3) : null, bust: {eyes: bust.userData.eyes, box: bustBox.getSize(new T.Vector3()).toArray().map(v => +v.toFixed(1))}},
+// calibrate each heroFill group on its first shot (540 x 960, the gate's size): bisect the emissive intensity until the sweater's rendered luma = #8F98BA's
+const fillLog = {};
+for (const [i, sh] of S.shots.entries()) { const gname = sh.heroFill; if (!gname || fillK[gname] != null) continue; let lo = 0, hi = 2.5; const want = lumaHex(SWEATER), samp = k => { fillK[gname] = k; stillRgba(i, 540, 960); const r = sweaterAt(grab(540, 960), 540, 960); return r?.hex ? lumaHex(r.hex) : null; };
+  const l0 = samp(0); if (l0 == null || l0 >= want) { fillK[gname] = 0; fillLog[gname] = {k: 0, luma0: l0}; continue; }
+  for (let it = 0; it < 12; it++) { const mid = (lo + hi) / 2, l = samp(mid); if (l == null) break; if (l < want) lo = mid; else hi = mid; } fillK[gname] = +((lo + hi) / 2).toFixed(4); fillLog[gname] = {k: fillK[gname], luma0: +l0.toFixed(3), shot: sh.id}; }
+window.__golden = {fill: {k: fillK, log: fillLog}, loc: loc.name, shots: S.shots, stats: {...L.stats, roblox: RB ? rbStats : null, facePack: FPK ? {loaded: FPK.loaded, missing: FPK.missing, names: FPK.names} : null, hero: {...heroInfo, height: +heroH.toFixed(2), head: headBox.getSize(new T.Vector3()).toArray().map(v => +v.toFixed(2))}, crowd: members.length, crowdKit: crowd.userData, crowdMinGap: rows ? +minGap(members).toFixed(3) : null, bust: {eyes: bust.userData.eyes, box: bustBox.getSize(new T.Vector3()).toArray().map(v => +v.toFixed(1))}},
   render, frame, headFrac, triangles, png: (i, w, h) => { render(i, w, h); return renderer.domElement.toDataURL('image/png'); },
-  surface: surfaceAudit,
+  surface: surfaceAudit, heroNames: () => { const o = []; hero.root.traverse(m => { if (m.isMesh) o.push([m.name, m.parent?.name, [].concat(m.material).map(x => !!x?.map + ':' + x?.color?.getHexString()).join(',')]); }); return o; },
   palette, members: () => members.map(m => ({x: m.x, z: m.z, yaw: m.yaw, scale: m.scale, pose: m.pose})),
-  still: {rgba: (i, w, h) => { stillRgba(i, w, h); return grab(w, h); }, mask: (i, w, h) => { frame(i, w, h); return actorMask(w, h); }, occlusion: i => { frame(i, 1080, 1920); return occlusion(); },
+  still: {rgba: (i, w, h) => { stillRgba(i, w, h); return grab(w, h); }, hero: (i, w, h) => { stillRgba(i, w, h); const rgba = grab(w, h), d = new T.Vector3(); camera.getWorldDirection(d); return {...heroPixels(w, h), sweater: sweaterAt(rgba, w, h), pitch: +(Math.asin(d.y) * 180 / Math.PI).toFixed(1)}; }, mask: (i, w, h) => { frame(i, w, h); return actorMask(w, h); }, occlusion: i => { frame(i, 1080, 1920); return occlusion(); },
     nudge: (i, w, h) => nudgePair(d => stillRgba(i, w, h, d), w, h)},
-  flight: FL && {mask: (n, w, h) => { flightFrame(n, w, h); return actorMask(w, h); }, fps: FL.fps, dur: FL.dur, frames: Math.round(FL.dur * FL.fps), segs: FL.segs, png: flightPng, rgba: (n, w, h) => flightRender(n, w, h), measure: flightMeasure,
+  flight: FL && {mask: (n, w, h) => { flightFrame(n, w, h); return actorMask(w, h); }, hero: (n, w, h) => { flightFrame(n, w, h); return heroPixels(w, h); }, cam: n => { flightSetup(); const c = flightCam(n / FL.fps); return {p: c.position.map(v => +v.toFixed(4)), t: c.target.map(v => +v.toFixed(4)), fov: +c.fov.toFixed(3), seg: c.seg}; }, fps: FL.fps, dur: FL.dur, frames: Math.round(FL.dur * FL.fps), segs: FL.segs, png: flightPng, rgba: (n, w, h) => flightRender(n, w, h), measure: flightMeasure,
     occlusion: n => { flightFrame(n, 270, 480); return occlusion(); }, nudge: (n, w, h) => nudgePair(d => { if (size !== `${w}x${h}`) { renderer.setSize(w, h, false); size = `${w}x${h}`; } const c = flightFrame(n, w, h); if (d) { camera.position.add(d); camera.updateMatrixWorld(true); }
       post.render(scene, camera, {w, h, exposure: S.exposure ?? 1, dofK: c.dof ?? 0, focus: camera.position.distanceTo(headBox.getCenter(new T.Vector3())), bloom: .5, tone: LOOK5.tone, agxLook: S.agxLook ?? LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: q.get('aa') !== '0'}); }, w, h)}};
