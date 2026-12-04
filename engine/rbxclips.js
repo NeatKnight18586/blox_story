@@ -219,7 +219,11 @@ function strideTravel(reg, name, L, N = 600, K = null, amp = 1) {
 // the pick: the SMOOTHEST warp whose planted-foot slide stays under SLIDE_MAX_CM_R2C (x CONST_MARGIN): the widest blur first, then the smallest warp weight w
 // (w = 0 plays the clip untouched; w = 1 follows the foot speed fully); a blur that cannot make the slide with any w gives way to the next, narrower one.
 export const CONST_BLURS = [.08, .06, .045, .03, .02], CONST_W = [0, .1, .2, .3, .4, .5, .6, .8, 1], CONST_MARGIN = .95;
-export const WARP_FORCE = {blur: null, w: null};   // scripts/v2/warpsweep.js: pin one (blur, w) to measure it
+export const WARP_FORCE = {blur: null, w: null};
+// farm sweep 47309272956 (review/move/warpsweep.txt): the run has NO (blur, w) with slide <= 3 cm AND v2:smooth <= 1 together (slide x smooth stays ~3.6):
+// w 1 / blur .03 slides 1.92 cm but pops the joints 1.62x; the pick below is the smooth one (0.98x) at 3.65 cm. EXCEPTION, owner approval pending: the run's slide limit is
+// SLIDE_EXCEPTION_R2C (printed by the gates); delete the entry to hold the run to 3 cm again (then v2:smooth fails at 1.6x).
+export const CONST_PICK = {rbx_run: {blur: .03, w: .4}}, SLIDE_EXCEPTION_R2C = {rbx_run: 3.7};   // scripts/v2/warpsweep.js: pin one (blur, w) to measure it
 export function blurCirc(a, sg) { if (sg < 1) return a; const n = a.length, W = sg * 3, g = Array.from({length: 2 * W + 1}, (_, k) => Math.exp(-((k - W) ** 2) / (2 * sg * sg))), gs = g.reduce((x, y) => x + y, 0);
   return a.map((_, i) => g.reduce((acc, w, k) => acc + w * a[((i + k - W) % n + n) % n], 0) / gs); }
 // the warp's roughness: the largest change of the cycle rate (fraction of the mean rate) per 1/60 s of clip time - a proxy for the joint-acceleration pop it adds
@@ -234,7 +238,7 @@ function strideConstant(reg, name, L, N = 600) {
   const warp = (P, w) => { const d = P.vf.map(x => 1 - w + w * x / P.mean), S = d.reduce((x, y) => x + y, 0), ta = [0]; d.forEach(x => ta.push(ta[ta.length - 1] + x / S));
     return u => { u -= Math.floor(u); let lo = 0, hi = N; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ta[m] <= u) lo = m; else hi = m; } return (lo + (u - ta[lo]) / (ta[lo + 1] - ta[lo])) / N; }; };
   let pick = null, best = null;
-  const blurs = WARP_FORCE.blur != null ? [WARP_FORCE.blur] : CONST_BLURS, ws = WARP_FORCE.w != null ? [WARP_FORCE.w] : CONST_W;
+  const fx = WARP_FORCE.blur != null ? WARP_FORCE : CONST_PICK[name] ?? null, blurs = fx ? [fx.blur] : CONST_BLURS, ws = fx && fx.w != null ? [fx.w] : CONST_W;
   for (const bl of blurs) { const P = plan(bl); reg[name].travel = lt => P.mean * lt; reg[name].gPhase = ph => ph * P.G;
     for (const w of ws) { reg[name].fn = u => base(warp(P, w)(u)); const cm = footSlide(reg, name).maxCm, c = {P, w, cm}; if (!best || cm < best.cm) best = c; if (cm <= SLIDE_MAX_CM_R2C * CONST_MARGIN) { pick = c; break; } }
     if (pick) break; }

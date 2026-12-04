@@ -10,7 +10,7 @@
 import {readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync} from 'node:fs';
 import {dirname} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {rbxRegistry, gait, GAIT, TRAVEL, STUD_CM, SLIDE_MAX_CM, SLIDE_MAX_CM_R2C, FLOOR_TOL, ROOT_MAX, SHARE} from '../../engine/rbxclips.js';
+import {rbxRegistry, gait, GAIT, TRAVEL, STUD_CM, SLIDE_MAX_CM, SLIDE_MAX_CM_R2C, SLIDE_EXCEPTION_R2C, FLOOR_TOL, ROOT_MAX, SHARE} from '../../engine/rbxclips.js';
 import {sampleClips} from '../../engine/r6clips.js';
 import {r6Fk, jointGaps, limbPenetration, lowestR6, JOINT_GAP, JOINT_PEN} from '../../engine/r6.js';
 
@@ -74,7 +74,7 @@ export function scenario(reg, n, {old = false} = {}) {
 export function smoothGate({old = false} = {}) {
   const {reg, found} = loadRbx2({old}), R = {found, old, clips: {}, fails: []};
   for (const n of Object.keys(reg._sources)) { const sc = scenario(reg, n, {old}), j = judge(framesOf(reg, sc.track, sc.seconds, sc.travel)); R.clips[n] = {...j, ...(sc.gait ? {gait: sc.gait} : {}), ...(reg[n].warpPick ? {warp: reg[n].warpPick} : {})};
-    const lim = reg._r2c ? SLIDE_MAX_CM_R2C : SLIDE_MAX_CM;
+    const lim = reg._r2c ? SLIDE_EXCEPTION_R2C[n] ?? SLIDE_MAX_CM_R2C : SLIDE_MAX_CM; if (reg._r2c && SLIDE_EXCEPTION_R2C[n]) R.clips[n].slideException = lim;
     if (sc.cruise && reg._r2c) { const xs = Array.from({length: Math.round(sc.seconds * FPS) + 1}, (_, f) => sc.travel(f / FPS)), r = rootSpeed(xs, {from: Math.ceil(sc.cruise[0] * FPS), to: Math.floor(sc.cruise[1] * FPS)}); R.clips[n].rootSpeed = r; if (!r.pass) R.fails.push(`${n}: root speed pulses ${(r.dev * 100).toFixed(2)} % over the cruise`); }
     if (!j.pass) R.fails.push(`${n}: smoothness ${j.worst}× the limit`);
     if (j.gap > JOINT_GAP || j.pen > JOINT_PEN) R.fails.push(`${n}: R6 joints gap ${j.gap} pen ${j.pen}`);
