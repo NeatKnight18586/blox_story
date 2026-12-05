@@ -100,8 +100,9 @@
    },
    "cand": [
     "ROPE",
-    "best"
-   ]
+    7
+   ],
+   "_override": "owner approved R8 (D-FLEET-CAM: rail / deck cameras >= 0.8 studs from solid parts)"
   }
  ],
  "flight": {
