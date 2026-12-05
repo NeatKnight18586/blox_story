@@ -1,0 +1,260 @@
+{
+ "loadSeconds": 3.492,
+ "stats": {
+  "layout": "spiralPetal",
+  "ships": 45,
+  "ropes": 92,
+  "r0": 70,
+  "b": 23.63,
+  "armSpacing": 148.47,
+  "turns": 1.126,
+  "rArmEnd": 237.1,
+  "rOuter": 343.5,
+  "gaps": {
+   "min": 6.02,
+   "max": 7.96
+  },
+  "overlaps": 0,
+  "models": "012012012012012012012012012012012012012012012",
+  "clashes": [],
+  "spokes": {
+   "ropes": 92,
+   "radialShare": 0.011,
+   "hist15": [
+    2,
+    0,
+    13,
+    27,
+    28,
+    22
+   ]
+  },
+  "deckGate": {
+   "figures": 22,
+   "figSkipped": 0,
+   "maxFootErr": 0.017559721520759908,
+   "inside": 0,
+   "props": 547,
+   "propsUnattached": 0,
+   "ropeEnds": {
+    "rail": 178,
+    "band": 6,
+    "deck": 0,
+    "none": 0
+   },
+   "verdict": "PASS"
+  },
+  "deckY": [
+   {
+    "key": "working",
+    "deckY": 6.76,
+    "freeEstimate": 6.2
+   },
+   {
+    "key": "pirate",
+    "deckY": 18.56,
+    "freeEstimate": 18.44
+   },
+   {
+    "key": "whitesail",
+    "deckY": 8.14,
+    "freeEstimate": 7.69
+   }
+  ],
+  "perModel": [
+   {
+    "id": 6456929842,
+    "key": "working",
+    "trisFull": 89676,
+    "trisLod": 23393,
+    "lodRatio": 0.261,
+    "materials": 12,
+    "deck": 78,
+    "beam": 15.81,
+    "overallL": 108.47
+   },
+   {
+    "id": 7137210839,
+    "key": "pirate",
+    "trisFull": 50266,
+    "trisLod": 14622,
+    "lodRatio": 0.291,
+    "materials": 12,
+    "deck": 78,
+    "beam": 22.45,
+    "overallL": 101.4
+   },
+   {
+    "id": 453235568,
+    "key": "whitesail",
+    "trisFull": 84004,
+    "trisLod": 66858,
+    "lodRatio": 0.796,
+    "materials": 13,
+    "deck": 78,
+    "beam": 15.93,
+    "overallL": 106.34
+   }
+  ],
+  "rbx": null,
+  "old": true,
+  "droppedTris": 0,
+  "oceanTris": 122880,
+  "fft": {
+   "n": 256
+  },
+  "fftFallback": null,
+  "skyFallback": null,
+  "errors": []
+ },
+ "stills": [
+  {
+   "id": "F1_dusk",
+   "picked": 3,
+   "w": 1080,
+   "h": 1920,
+   "sPerFrame": 7.43,
+   "tris": 1991122,
+   "calls": 1590,
+   "fullShips": [
+    5,
+    6,
+    7,
+    44
+   ],
+   "cam": {
+    "p": [
+     49.63901588339376,
+     866.5468765629658,
+     516.1666915176729
+    ],
+    "fwd": [
+     0,
+     -0.848048096156426,
+     -0.5299192642332049
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "F1_night",
+   "picked": 3,
+   "w": 1080,
+   "h": 1920,
+   "sPerFrame": 7.697,
+   "tris": 1991122,
+   "calls": 1590,
+   "fullShips": [
+    5,
+    6,
+    7,
+    44
+   ],
+   "cam": {
+    "p": [
+     49.63901588339376,
+     866.5468765629658,
+     516.1666915176729
+    ],
+    "fwd": [
+     0,
+     -0.848048096156426,
+     -0.5299192642332049
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "HERO34",
+   "picked": 4,
+   "w": 1080,
+   "h": 1920,
+   "sPerFrame": 12.084,
+   "tris": 961694,
+   "calls": 550,
+   "fullShips": [
+    11,
+    12,
+    13,
+    14
+   ],
+   "cam": {
+    "p": [
+     -260.5637314451712,
+     46.8639388937698,
+     88.66292353157787
+    ],
+    "fwd": [
+     0.8698415365032464,
+     -0.39425900551436444,
+     -0.29653926880684134
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "id": "DECK",
+   "picked": 5,
+   "w": 1080,
+   "h": 1920,
+   "sPerFrame": 15.131,
+   "tris": 916364,
+   "calls": 572,
+   "fullShips": [
+    11,
+    12,
+    13,
+    14
+   ],
+   "cam": {
+    "p": [
+     -201.79363457386242,
+     14.286873451328942,
+     63.604575607060994
+    ],
+    "fwd": [
+     0.9565231422782635,
+     -0.2837100976816005,
+     -0.06761700052215946
+    ],
+    "fov": 55
+   }
+  },
+  {
+   "id": "ROPE",
+   "picked": 8,
+   "w": 1080,
+   "h": 1920,
+   "sPerFrame": 7.899,
+   "tris": 439490,
+   "calls": 81,
+   "fullShips": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "cam": {
+    "p": [
+     -186.93272422668926,
+     11.012175316641283,
+     68.6279512179267
+    ],
+    "fwd": [
+     0.3156527101622905,
+     -0.045276504584952436,
+     0.9477939674316196
+    ],
+    "fov": 58
+   }
+  }
+ ],
+ "floatRendered": {
+  "samples": 360,
+  "maxOffset": 1.446,
+  "maxTiltDeg": 3.82,
+  "bad": 0,
+  "verdict": "PASS"
+ },
+ "errors": []
+}

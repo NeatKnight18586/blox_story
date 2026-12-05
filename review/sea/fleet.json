@@ -1,15 +1,15 @@
 {
- "loadSeconds": 3.11,
+ "loadSeconds": 3.548,
  "stats": {
   "layout": "spiralPetal",
   "ships": 45,
-  "ropes": 92,
+  "ropes": 93,
   "r0": 70,
-  "b": 23.629,
-  "armSpacing": 148.47,
-  "turns": 1.126,
-  "rArmEnd": 237.1,
-  "rOuter": 343.5,
+  "b": 28.809,
+  "armSpacing": 181.01,
+  "turns": 1.184,
+  "rArmEnd": 284.4,
+  "rOuter": 422.6,
   "gaps": {
    "min": 6.02,
    "max": 7.96
@@ -18,27 +18,27 @@
   "models": "012012012012012012012012012012012012012012012",
   "clashes": [],
   "spokes": {
-   "ropes": 92,
-   "radialShare": 0.011,
+   "ropes": 93,
+   "radialShare": 0.022,
    "hist15": [
+    3,
     2,
-    0,
-    13,
-    27,
-    28,
-    22
+    17,
+    26,
+    26,
+    19
    ]
   },
   "deckGate": {
    "figures": 22,
    "figSkipped": 0,
-   "maxFootErr": 0.017559739499187543,
+   "maxFootErr": 0.17858130137677186,
    "inside": 0,
    "props": 547,
    "propsUnattached": 0,
    "ropeEnds": {
     "rail": 178,
-    "band": 6,
+    "band": 8,
     "deck": 0,
     "none": 0
    },
@@ -47,18 +47,18 @@
   "deckY": [
    {
     "key": "working",
-    "deckY": 6.76,
-    "freeEstimate": 6.2
+    "deckY": 8.79,
+    "freeEstimate": 8.06
    },
    {
     "key": "pirate",
-    "deckY": 18.56,
-    "freeEstimate": 18.44
+    "deckY": 26.88,
+    "freeEstimate": 23.98
    },
    {
     "key": "whitesail",
-    "deckY": 8.14,
-    "freeEstimate": 7.69
+    "deckY": 10.58,
+    "freeEstimate": 10
    }
   ],
   "perModel": [
@@ -69,9 +69,9 @@
     "trisLod": 23393,
     "lodRatio": 0.261,
     "materials": 12,
-    "deck": 78,
-    "beam": 15.81,
-    "overallL": 108.47
+    "deck": 101.4,
+    "beam": 20.55,
+    "overallL": 141.01
    },
    {
     "id": 7137210839,
@@ -80,9 +80,9 @@
     "trisLod": 14622,
     "lodRatio": 0.291,
     "materials": 12,
-    "deck": 78,
-    "beam": 22.45,
-    "overallL": 101.4
+    "deck": 101.39,
+    "beam": 29.19,
+    "overallL": 131.82
    },
    {
     "id": 453235568,
@@ -91,11 +91,31 @@
     "trisLod": 66858,
     "lodRatio": 0.796,
     "materials": 13,
-    "deck": 78,
-    "beam": 15.93,
-    "overallL": 106.34
+    "deck": 101.4,
+    "beam": 20.71,
+    "overallL": 138.24
    }
   ],
+  "rbx": {
+   "preset": "rbxlook",
+   "life": true,
+   "lanterns": true,
+   "heroTex": {
+    "used": 11,
+    "classes": {
+     "wood": 11
+    }
+   },
+   "heroSets": {
+    "wood": "ship_wood",
+    "canvas": "ship_canvas (no albedo)",
+    "iron": "ship_iron"
+   },
+   "pools": 84,
+   "lamps": 4,
+   "flags": 45
+  },
+  "old": false,
   "droppedTris": 0,
   "oceanTris": 122880,
   "fft": {
@@ -111,20 +131,20 @@
    "picked": 3,
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 5.663,
-   "tris": 1991122,
-   "calls": 1590,
+   "sPerFrame": 8.94,
+   "tris": 1991386,
+   "calls": 1674,
    "fullShips": [
-    5,
-    6,
-    7,
+    41,
+    42,
+    43,
     44
    ],
    "cam": {
     "p": [
-     49.639576408485475,
-     866.5302137270028,
-     516.1603621162209
+     69.83213746629724,
+     1027.1549030569124,
+     634.8102902914336
     ],
     "fwd": [
      0,
@@ -139,20 +159,20 @@
    "picked": 3,
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 5.944,
-   "tris": 1991122,
-   "calls": 1590,
+   "sPerFrame": 8.929,
+   "tris": 1991386,
+   "calls": 1674,
    "fullShips": [
-    5,
-    6,
-    7,
+    41,
+    42,
+    43,
     44
    ],
    "cam": {
     "p": [
-     49.639576408485475,
-     866.5302137270028,
-     516.1603621162209
+     69.83213746629724,
+     1027.1549030569124,
+     634.8102902914336
     ],
     "fwd": [
      0,
@@ -167,9 +187,9 @@
    "picked": 4,
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 8.896,
-   "tris": 961694,
-   "calls": 550,
+   "sPerFrame": 15.803,
+   "tris": 1001530,
+   "calls": 618,
    "fullShips": [
     11,
     12,
@@ -178,14 +198,14 @@
    ],
    "cam": {
     "p": [
-     -260.55725940938777,
-     46.86198238604723,
-     88.65671237340054
+     -340.12791997490916,
+     56.260735047996334,
+     21.968200180663054
     ],
     "fwd": [
-     0.8698450187422967,
-     -0.39426031066084266,
-     -0.29652731882042416
+     0.929713099196823,
+     -0.3640562320067474,
+     -0.05564722022606017
     ],
     "fov": 50
    }
@@ -195,9 +215,9 @@
    "picked": 5,
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 10.765,
-   "tris": 916364,
-   "calls": 572,
+   "sPerFrame": 21.434,
+   "tris": 1121749,
+   "calls": 682,
    "fullShips": [
     11,
     12,
@@ -206,26 +226,26 @@
    ],
    "cam": {
     "p": [
-     -201.79019376448377,
-     14.286331986214776,
-     63.60052696187317
+     -250.07094356729954,
+     12.639289457592257,
+     10.567619446526287
     ],
     "fwd": [
-     0.9565244633558608,
-     -0.2837059132535269,
-     -0.06761586934119002
+     0.9506892848721067,
+     -0.07354032012522668,
+     0.30130002480126294
     ],
     "fov": 55
    }
   },
   {
    "id": "ROPE",
-   "picked": 9,
+   "picked": 8,
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 4.28,
-   "tris": 381366,
-   "calls": 53,
+   "sPerFrame": 9.232,
+   "tris": 436912,
+   "calls": 74,
    "fullShips": [
     10,
     11,
@@ -234,14 +254,14 @@
    ],
    "cam": {
     "p": [
-     -186.9293732890126,
-     11.011732995229488,
-     68.62351575093584
+     -239.3365089322985,
+     12.920377949443875,
+     23.20603995411306
     ],
     "fwd": [
-     -0.02382156759707214,
-     0.14077644045620433,
-     0.9897547811097953
+     0.06759111336377309,
+     -0.007257076963753988,
+     0.997686712464483
     ],
     "fov": 58
    }
@@ -258,12 +278,15 @@
  },
  "floatRendered": {
   "samples": 360,
-  "maxOffset": 1.446,
-  "maxTiltDeg": 3.82,
+  "maxOffset": 1.71,
+  "maxTiltDeg": 3.3,
   "bad": 0,
   "verdict": "PASS"
  },
- "errors": [],
+ "errors": [
+  "404 /undefined",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
  "candidates": [
   {
    "kind": "ROPE",
@@ -490,5 +513,12 @@
    "onDeck": true,
    "pass": false
   }
- ]
+ ],
+ "life": {
+  "frames": 240,
+  "fps": 60,
+  "w": 540,
+  "h": 960,
+  "gpuSPerFrame": 4.949
+ }
 }

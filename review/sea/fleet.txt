@@ -1,18 +1,11 @@
-stats {"layout":"spiralPetal","ships":45,"ropes":92,"r0":70,"b":23.629,"armSpacing":148.47,"turns":1.126,"rArmEnd":237.1,"rOuter":343.5,"gaps":{"min":6.02,"max":7.96},"overlaps":0,"models":"012012012012012012012012012012012012012012012","clashes":[],"spokes":{"ropes":92,"radialShare":0.011,"hist15":[2,0,13,27,28,22]},"deckGate":{"figures":22,"figSkipped":0,"maxFootErr":0.017559739499187543,"inside":0,"props":547,"propsUnattached":0,"ropeEnds":{"rail":178,"band":6,"deck":0,"none":0},"verdict":"PASS"},"deckY":[{"key":"working","deckY":6.76,"freeEstimate":6.2},{"key":"pirate","deckY":18.56,"freeEstimate":18.44},{"key":"whitesail","deckY":8.14,"freeEstimate":7.69}],"perModel":[{"id":6456929842,"key":"working","trisFull":89676,"trisLod":23393,"lodRatio":0.261,"materials":12,"deck":78,"beam":15.81,"overallL":108.47},{"id":7137210839,"key":"pirate","trisFull":50266,"trisLod":14622,"lodRatio":0.291,"materials":12,"deck":78,"beam":22.45,"overallL":101.4},{"id":453235568,"key":"whitesail","trisFull":84004,"trisLod":66858,"lodRatio":0.796,"materials":13,"deck":78,"beam":15.93,"overallL":106.34}],"droppedTris":0,"oceanTris":122880,"fft":{"n":256},"fftFallback":null,"skyFallback":null,"errors":[]}
-cand ROPE 1 FAIL clear 2.06 inside true subject 0.347  u -0.45 aim dz -10
-cand ROPE 2 FAIL clear 2.06 inside true subject 0.193  u -0.45 aim dz 0
-cand ROPE 3 FAIL clear 2.06 inside true subject 0.392  u -0.45 aim dz 10
-cand ROPE 4 FAIL clear 0.92 inside false subject 0.063  u -0.12 aim dz -10
-cand ROPE 5 FAIL clear 0.92 inside false subject 0.361  u -0.12 aim dz 0
-cand ROPE 6 FAIL clear 0.92 inside false subject 0.477  u -0.12 aim dz 10
-cand ROPE 7 FAIL clear 1.93 inside false subject 0.728  u 0.22 aim dz -10
-cand ROPE 8 FAIL clear 1.93 inside false subject 0.788  u 0.22 aim dz 0
-cand ROPE 9 FAIL clear 1.93 inside false subject 0.839  u 0.22 aim dz 10
-F1_dusk s/frame 5.663 tris 1991122 calls 1590 full 5,6,7,44
+stats {"layout":"spiralPetal","ships":45,"ropes":93,"r0":70,"b":28.809,"armSpacing":181.01,"turns":1.184,"rArmEnd":284.4,"rOuter":422.6,"gaps":{"min":6.02,"max":7.96},"overlaps":0,"models":"012012012012012012012012012012012012012012012","clashes":[],"spokes":{"ropes":93,"radialShare":0.022,"hist15":[3,2,17,26,26,19]},"deckGate":{"figures":22,"figSkipped":0,"maxFootErr":0.17858130137677186,"inside":0,"props":547,"propsUnattached":0,"ropeEnds":{"rail":178,"band":8,"deck":0,"none":0},"verdict":"PASS"},"deckY":[{"key":"working","deckY":8.79,"freeEstimate":8.06},{"key":"pirate","deckY":26.88,"freeEstimate":23.98},{"key":"whitesail","deckY":10.58,"freeEstimate":10}],"perModel":[{"id":6456929842,"key":"working","trisFull":89676,"trisLod":23393,"lodRatio":0.261,"materials":12,"deck":101.4,"beam":20.55,"overallL":141.01},{"id":7137210839,"key":"pirate","trisFull":50266,"trisLod":14622,"lodRatio":0.291,"materials":12,"deck":101.39,"beam":29.19,"overallL":131.82},{"id":453235568,"key":"whitesail","trisFull":84004,"trisLod":66858,"lodRatio":0.796,"materials":13,"deck":101.4,"beam":20.71,"overallL":138.24}],"rbx":{"preset":"rbxlook","life":true,"lanterns":true,"heroTex":{"used":11,"classes":{"wood":11}},"heroSets":{"wood":"ship_wood","canvas":"ship_canvas (no albedo)","iron":"ship_iron"},"pools":84,"lamps":4,"flags":45},"old":false,"droppedTris":0,"oceanTris":122880,"fft":{"n":256},"fftFallback":null,"skyFallback":null,"errors":[]}
+F1_dusk s/frame 8.940 tris 1991386 calls 1674 full 41,42,43,44
 F1_dusk phone 390 x 693
-F1_night s/frame 5.944 tris 1991122 calls 1590 full 5,6,7,44
+F1_night s/frame 8.929 tris 1991386 calls 1674 full 41,42,43,44
 F1_night phone 390 x 693
-HERO34 s/frame 8.896 tris 961694 calls 550 full 11,12,13,14
-DECK s/frame 10.765 tris 916364 calls 572 full 11,12,13,14
-ROPE s/frame 4.280 tris 381366 calls 53 full 10,11,12,13
-floating (rendered) {"samples":360,"maxOffset":1.446,"maxTiltDeg":3.82,"bad":0,"verdict":"PASS"}
+HERO34 s/frame 15.803 tris 1001530 calls 618 full 11,12,13,14
+DECK s/frame 21.434 tris 1121749 calls 682 full 11,12,13,14
+ROPE s/frame 9.232 tris 436912 calls 74 full 10,11,12,13
+life {"frames":240,"fps":60,"w":540,"h":960,"gpuSPerFrame":4.949}
+floating (rendered) {"samples":360,"maxOffset":1.71,"maxTiltDeg":3.3,"bad":0,"verdict":"PASS"}
+page errors 404 /undefined | Failed to load resource: the server responded with a status of 404 (Not Found)
