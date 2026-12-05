@@ -282,18 +282,20 @@ jobs:
       - name: Ocean bake; 30 numbered camera candidates + gates; 5 best-guess stills 1080x1920 + F1 phone; floating as rendered (SHIP-1c, no drift this round)
         run: |
           python3 scripts/v2/ocean-bake.py
-          node scripts/v2/fleet.js --cands renders/fleet-cands --ckinds ROPE --cw 270 --ch 480 --cjson review/sea/cams.json --stills renders/fleet --w 1080 --h 1920 --phone F1_dusk,F1_night --json review/sea/fleet.json | tee review/sea/fleet.txt
+          # SHIP-2: AFTER (rbxlook + 1.3x + life + pools + hero CC0 textures; fleet-prep --scale 1.3 wrote the scaled ships) then BEFORE (?old = SHIP-1c), same cameras; s/frame both in the json
+          node scripts/v2/fleet.js --stills renders/fleet --w 1080 --h 1920 --phone F1_dusk,F1_night --life renders/fleet-life --fw 540 --fh 960 --json review/sea/fleet.json | tee review/sea/fleet.txt
+          node scripts/v2/fleet.js --old --stills renders/fleet-old --w 1080 --h 1920 --phone F1_night --json review/sea/fleet-old.json | tee review/sea/fleet-old.txt
       - name: Sheet (<= 1600 px), mp4 1080x1920, lookmetrics (D-OCEAN-NIGHT)
         if: always()
         run: |
           rc=0
-          python3 scripts/v2/cam-sheet.py --cands renders/fleet-cands --json review/sea/cams.json --out review/sea/cam-candidates.png || rc=1
+          python3 scripts/v2/fleet-look.py --before renders/fleet-old --after renders/fleet --out review/sea/fleet-look.png --phone review/sea/fleet-look-390.png --life renders/fleet-life --mp4 review/sea/fleet-life.mp4 || rc=1
           python3 scripts/v2/fleet-sheet.py --stills renders/fleet --out review/sea/fleet-sheet.png --grid renders/fleet-grid.png || rc=1
           python3 scripts/v2/lookmetrics.py renders/fleet-grid.png --tiles 3x2 --night --json review/sea/fleet-look.json | tee review/sea/fleet-look.txt || echo 'lookmetrics out of band: reported, not a gate (owner, SHIP-1b round 2)'
           exit $rc
       - name: Stage the fleet results (artifact root = the repo root; never assets/roblox)
         if: always()
-        run: mkdir -p out && cp --parents review/sea/ships* review/sea/fleet* review/sea/cam* out/ 2>/dev/null || true; ls -R out | head -30
+        run: mkdir -p out && cp --parents review/sea/ships* review/sea/fleet* out/ 2>/dev/null || true; ls -R out | head -30
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: fleet-out, path: out, retention-days: 3}

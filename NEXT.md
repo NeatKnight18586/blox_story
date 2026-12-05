@@ -46,3 +46,4 @@ Owner: Mark. He gives the idea and approves every decision; Claude proposes opti
 Read: this file → RULEBOOK.md → docs/PRODUCTION.md §A–H → docs/STUDY_VOLZE.md §0 + §8 → last 3 rows of docs/RESULTS.md → only the files the task names.
 Before ending: update "Where we are" above and add any new lesson as one numbered line in PRODUCTION.md. Commit and push to main.
 - Git identity: commits are authored as the owner automatically (.claude/settings.json + scripts/git-identity.sh).
+- SHIP-2 SLIM FLEET LOOK (2026-12-05, branch claude/relaxed-lamport-tof2xd, NOT on main): ships 1.3x, rbxlook preset (opt-in), aerial fog, lantern pools + 4 lamps, life, hero CC0 textures. Farm job `fleet` writes review/sea/fleet-look.png, fleet-look-390.png, fleet-life.mp4, s/frame before (fleet-old.json) vs after (fleet.json). 1 fix round max.

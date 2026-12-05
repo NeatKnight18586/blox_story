@@ -153,8 +153,8 @@ export function createPost(renderer) {
         acc += texture2D(tCol, uv).rgb * w; wsum += w; }
       gl_FragColor = vec4(acc / wsum, d0); }`, dofU);
   const finU = {tCol: {value: null}, tDep: {value: null}, tDof: {value: null}, tB1: {value: null}, tB2: {value: null}, cNear: {value: .3}, cFar: {value: 900}, uF: {value: 8}, uK: {value: 0}, uMax: {value: V3.dof.maxCoC},
-    uNear: {value: V3.dof.near}, uBloom: {value: V3.bloom.strength}, uExp: {value: 1}, uHalf: {value: new T.Vector2()}, uW: {value: 1080}, uAgx: {value: 0}, uAgxPunch: {value: 0}, uAgxLook: {value: new T.Vector3()}, uVig: {value: 0}};
-  const fin = mk(`uniform sampler2D tCol; uniform sampler2D tDep; uniform sampler2D tDof; uniform sampler2D tB1; uniform sampler2D tB2; uniform float uF; uniform float uK; uniform float uMax; uniform float uNear; uniform float uBloom; uniform float uExp; uniform vec2 uHalf; uniform float uW; uniform float uAgx; uniform float uVig; varying vec2 vUv; ${DEPTH}
+    uNear: {value: V3.dof.near}, uBloom: {value: V3.bloom.strength}, uExp: {value: 1}, uHalf: {value: new T.Vector2()}, uW: {value: 1080}, uAgx: {value: 0}, uAgxPunch: {value: 0}, uAgxLook: {value: new T.Vector3()}, uVig: {value: 0}, uCC: {value: new T.Vector4(0, 0, 0, 0)}, uTint: {value: new T.Vector3(1, 1, 1)}, uRays: {value: new T.Vector3(0, 1, 0)}, uSun: {value: new T.Vector2(.5, .5)}};
+  const fin = mk(`uniform sampler2D tCol; uniform sampler2D tDep; uniform sampler2D tDof; uniform sampler2D tB1; uniform sampler2D tB2; uniform float uF; uniform float uK; uniform float uMax; uniform float uNear; uniform float uBloom; uniform float uExp; uniform vec2 uHalf; uniform float uW; uniform float uAgx; uniform float uVig; uniform vec4 uCC; uniform vec3 uTint; uniform vec3 uRays; uniform vec2 uSun; varying vec2 vUv; ${DEPTH}
     ${NEUTRAL}
     float coc(float d){ float c = d >= uF ? 1. - uF / d : (uF / d - 1.) * uNear; return clamp(c * 1.6, 0., 1.) * uK * uMax; }
     void main(){ vec3 c = texture2D(tCol, vUv).rgb;
@@ -164,6 +164,10 @@ export function createPost(renderer) {
           float w = (o.x > .5 ? f.x : 1. - f.x) * (o.y > .5 ? f.y : 1. - f.y) * exp(-abs(t.a - d) / max(.05 * d, .02)) + 1e-5; s += t.rgb * w; ws += w; }
         c = mix(c, s / ws, smoothstep(.5, 2.5, px)); } }
       c += (texture2D(tB1, vUv).rgb + texture2D(tB2, vUv).rgb * .8) * uBloom;
+      if (uRays.x > 0.) { vec2 dv = (uSun - vUv) * uRays.y / 14.; vec2 ruv = vUv; vec3 ra = vec3(0.);   // rbxlook SunRays (opt-in): a radial march toward the sun over the brightest pixels
+        for (int i = 0; i < 14; i++) { ruv += dv; vec3 rs = texture2D(tCol, ruv).rgb; float rl = max(rs.r, max(rs.g, rs.b)); ra += rs * smoothstep(uRays.z, uRays.z * 2.5, rl) * (1. - float(i) / 14.); }
+        c += ra / 14. * uRays.x; }
+      if (uCC.w > .5) { c = (c - .18) * (1. + uCC.y) + .18 + uCC.x; float lu = dot(c, vec3(.299, .587, .114)); c = mix(vec3(lu), c, 1. + uCC.z) * uTint; }   // rbxlook ColorCorrection (opt-in)
       c *= uExp; if (uVig > 0.) { vec2 vq = vUv - .5; c *= 1. - uVig * smoothstep(.2, .75, dot(vq, vq) * 2.); }
       gl_FragColor = vec4(toSRGB(uAgx > .5 ? agxTM(c) : neutralTM(c)), 1.); }`, finU);
   const fx = mk(`uniform sampler2D tSrc; uniform vec2 uTx; varying vec2 vUv;
@@ -189,7 +193,7 @@ export function createPost(renderer) {
       dofU.uAsp.value = o.w / o.h;
       if (k > 0) { dofU.tCol.value = hdr.texture; dofU.tDep.value = hdr.depthTexture; pass(dof, dofT); }
       thr.uniforms.uThr.value = o.threshold ?? V3.bloom.threshold; finU.tCol.value = hdr.texture; finU.tDep.value = hdr.depthTexture; finU.tDof.value = dofT.texture; finU.tB1.value = bA.texture; finU.tB2.value = bB.texture;
-      finU.uBloom.value = V3.bloom.strength * (o.bloom ?? 1); finU.uExp.value = o.exposure ?? 1; finU.uAgx.value = o.tone === 'agx' ? 1 : 0; finU.uAgxPunch.value = o.agxLook === 'punchy' ? 1 : 0; finU.uAgxLook.value.set(...(typeof o.agxLook === 'object' && o.agxLook ? [o.agxLook.gain ?? 1, o.agxLook.power ?? 1, o.agxLook.sat ?? 1] : [0, 0, 0])); finU.uVig.value = Math.min(.04, o.vignette ?? 0); finU.uHalf.value.set(1 / dofT.width, 1 / dofT.height); finU.uW.value = o.w;
+      finU.uBloom.value = V3.bloom.strength * (o.bloom ?? 1); finU.uExp.value = o.exposure ?? 1; finU.uAgx.value = o.tone === 'agx' ? 1 : 0; finU.uAgxPunch.value = o.agxLook === 'punchy' ? 1 : 0; finU.uAgxLook.value.set(...(typeof o.agxLook === 'object' && o.agxLook ? [o.agxLook.gain ?? 1, o.agxLook.power ?? 1, o.agxLook.sat ?? 1] : [0, 0, 0])); finU.uVig.value = Math.min(.04, o.vignette ?? 0); { const cc = o.cc, ry = o.rays; finU.uCC.value.set(cc?.brightness ?? 0, cc?.contrast ?? 0, cc?.saturation ?? 0, cc ? 1 : 0); finU.uTint.value.set(...(cc?.tint ?? [1, 1, 1])); finU.uRays.value.set(ry?.intensity ?? 0, ry?.spread ?? 1, ry?.threshold ?? 1.5); finU.uSun.value.set(...(ry?.sun ?? [.5, .5])); } finU.uHalf.value.set(1 / dofT.width, 1 / dofT.height); finU.uW.value = o.w;
       if (o.fxaa === false) pass(fin, null); else { pass(fin, ldr); fx.uniforms.tSrc.value = ldr.texture; fx.uniforms.uTx.value.set(1 / o.w, 1 / o.h); pass(fx, null); }
       renderer.setRenderTarget(prevT); renderer.autoClear = ac; renderer.toneMapping = tm;
     },

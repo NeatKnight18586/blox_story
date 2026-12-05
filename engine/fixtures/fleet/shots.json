@@ -145,5 +145,6 @@
   ]
  },
  "layout": "spiralPetal",
+ "rbx": {"preset": "rbxlook", "life": true, "lanterns": true, "heroTex": true, "lamps": 4, "sailAmp": 0.012},
  "lodCells": 110
 }

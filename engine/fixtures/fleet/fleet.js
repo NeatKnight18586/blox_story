@@ -11,25 +11,49 @@ import {loadItem, robloxTexture} from '../../roblox.js';
 import {halo} from '../../look4.js';
 import {createPost} from '../../lookv3.js';
 import {LOOK5, dof5} from '../../look5.js';
+import {atmosphereFog, postOptions, lanternPool, sway, rbxMaterialClass, HERO_SET} from '../../../parts/rbxlook.js';
+import {materialFiles} from '../../../parts/location.js';
 
 const here = new URL('./', import.meta.url), base = new URL('../../../', import.meta.url);
 const S = await (await fetch(new URL('shots.json', here))).json();
+// SHIP-2 (opt-in, all of it behind S.rbx): ?old = the SHIP-1c picture (ships 1x, no rbxlook, no life, no pools, no CC0 textures) for the BEFORE column
+const OLD = new URLSearchParams(location.search).has('old'), RB = !OLD && S.rbx ? S.rbx : null;
+const RBL = RB ? (await (await fetch(new URL('data/rbxlook.json', base))).json()) : null;
+const LIFE = {uLifeT: {value: 0}, uLifeA: {value: 0}};   // sail billow (vertex shader, pure in t); uLifeA = amplitude in studs
 const renderer = new T.WebGLRenderer({antialias: false, preserveDrawingBuffer: true}); renderer.setPixelRatio(1); renderer.info.autoReset = false;
 document.body.appendChild(renderer.domElement);
+const rbxPost = {};
 const post = createPost(renderer);   // the style-lock look5 grade (docs/STYLE_LOCK.md)
 const scene = new T.Scene(), camera = new T.PerspectiveCamera(50, 9 / 16, .2, 8000); camera.rotation.order = 'YXZ'; scene.add(camera);
-const draw = (w, h, size = null, focus = 30) => post.render(scene, camera, {w, h, exposure: 1, dofK: size ? dof5(size) : 0, focus, bloom: .5, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true});
+const sunRays = () => { const L = rbxPost.rbxLight; if (!L) return; const d = OC.key.position.clone().normalize().multiplyScalar(4000).add(camera.position).project(camera);
+  Object.assign(rbxPost, postOptions(L, d.z < 1 && Math.abs(d.x) < 1.6 && Math.abs(d.y) < 1.6 ? [d.x / 2 + .5, d.y / 2 + .5] : null)); };
+const draw = (w, h, size = null, focus = 30) => (sunRays(), post.render(scene, camera, {w, h, exposure: 1, dofK: size ? dof5(size) : 0, focus, bloom: .5 * (rbxPost.bloomScale ?? 1), threshold: rbxPost.threshold, cc: rbxPost.cc, rays: rbxPost.rays, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true}));
 const OC = await createOcean(T, scene, renderer, S.ocean, {base}); OC.install(scene, camera);
 const st = OC.state, errors = [];
 
 // ---- the 3 models: geometry in the hull frame (x port, y up from the waterline, z bow) × the uniform scale, merged by material; LOD = clustered copy
 const mats = new Map();
+// SHIP-2 hero ship only: CC0 wood / canvas / iron (Poly Haven via assets/realism.json, farm cache renders/cache/assets) chosen by the part's Roblox Material name, tinted by the part's own colour
+const HERO_ID = 6456929842, heroTex = {};
+if (RB?.heroTex) { const man = await fetch(new URL('renders/cache/assets/manifest.json', base)).then(r => r.ok ? r.json() : null).catch(() => null), ld = new T.TextureLoader();
+  for (const [cls, set] of Object.entries(HERO_SET)) { const f = man && materialFiles(set, man); if (!f) { heroTex[cls] = null; continue; }
+    const load = (u, srgb) => ld.loadAsync(new URL(u, base).href).then(t => { t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = T.SRGBColorSpace; return t; }).catch(() => null);
+    heroTex[cls] = {map: await load(f.albedo, true), normalMap: await load(f.normal, false), roughnessMap: await load(f.rough, false), set}; } }
+const heroStat = {used: 0, classes: {}};
+function lifeShader(mat) { const prev = mat.onBeforeCompile;
+  mat.onBeforeCompile = (sh, r) => { prev?.call(mat, sh, r); Object.assign(sh.uniforms, LIFE);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 sway; uniform float uLifeT; uniform float uLifeA;').replace('#include <begin_vertex>', `#include <begin_vertex>
+      transformed += sway * uLifeA * sin(uLifeT * .9 + modelMatrix[3].x * .013 + modelMatrix[3].z * .017 + transformed.y * .12);`); };
+  const k0 = mat.customProgramCacheKey?.bind(mat); mat.customProgramCacheKey = () => (k0 ? k0() : '') + '|life'; mat.needsUpdate = true; return mat; }
 function matFor(id, m) {
-  const map = robloxTexture(T, base, m.tex), key = [id, map?.userData.src ?? '', m.color?.join(','), m.vrgb ? 'v' : '', m.neon ? 'n' : '', m.glass ? 'g' : '', m.transparency ?? 0].join('|');
+  const hc = RB?.heroTex && id === HERO_ID && !m.tex ? rbxMaterialClass(m.material) : null, ht = hc ? heroTex[hc] : null;
+  const map = ht?.map ?? robloxTexture(T, base, m.tex), key = [id, ht ? hc : '', map?.userData.src ?? '', m.color?.join(','), m.vrgb ? 'v' : '', m.neon ? 'n' : '', m.glass ? 'g' : '', m.transparency ?? 0].join('|');
   if (!mats.has(key)) { const tint = map ? (m.tint ?? [1, 1, 1]) : m.vrgb ? [1, 1, 1] : (m.color ?? [.6, .6, .6]), op = m.glass ? .45 : 1 - (m.transparency ?? 0);
-    const mat = new T.MeshStandardMaterial({color: new T.Color().setRGB(...tint, T.SRGBColorSpace), map, vertexColors: !!m.vrgb, roughness: .7, metalness: 0, transparent: op < 1, opacity: op, alphaTest: map ? .3 : 0, side: T.DoubleSide});
+    const own = ht ? (m.color ?? [.6, .6, .6]).map(v => Math.min(1.6, v * 2)) : tint;   // CC0 albedo averages ~.4: the part's own colour x 2 keeps its hue and value
+    const mat = new T.MeshStandardMaterial({color: new T.Color().setRGB(...own, T.SRGBColorSpace), map, vertexColors: !!m.vrgb, roughness: ht ? 1 : .7, metalness: hc === 'iron' ? .35 : 0, transparent: op < 1, opacity: op, alphaTest: map ? .3 : 0, side: T.DoubleSide});
+    if (ht) { mat.normalMap = ht.normalMap; mat.roughnessMap = ht.roughnessMap; mat.normalScale.set(.8, .8); heroStat.used++; heroStat.classes[hc] = (heroStat.classes[hc] ?? 0) + 1; }
     if (m.neon) { mat.emissive = new T.Color(1, 1, 1); mat.emissiveIntensity = .6; }
-    mat.name = 'roblox-prop:' + id; mat.userData.roblox = {role: 'prop', id}; OC.patch(mat); mats.set(key, {mat, key}); }
+    mat.name = 'roblox-prop:' + id; mat.userData.roblox = {role: 'prop', id}; OC.patch(mat); if (RB?.life) lifeShader(mat); mats.set(key, {mat, key}); }
   return mats.get(key);
 }
 function partGeo(m) {
@@ -49,8 +73,8 @@ function partGeo(m) {
 // concatenate indexed geometries (position, normal, uv, color always present: missing uv → 0, missing color → white)
 function merge(list) {
   let nv = 0, ni = 0; for (const g of list) { nv += g.attributes.position.count; ni += g.index.count; }
-  const P = new Float32Array(nv * 3), N = new Float32Array(nv * 3), U = new Float32Array(nv * 2), C = new Float32Array(nv * 3).fill(1), I = new Uint32Array(ni); let v = 0, i = 0;
-  for (const g of list) { const n = g.attributes.position.count; P.set(g.attributes.position.array, v * 3); N.set(g.attributes.normal.array, v * 3); if (g.attributes.uv) U.set(g.attributes.uv.array, v * 2); if (g.attributes.color) C.set(g.attributes.color.array, v * 3);
+  const P = new Float32Array(nv * 3), N = new Float32Array(nv * 3), U = new Float32Array(nv * 2), C = new Float32Array(nv * 3).fill(1), SW = new Float32Array(nv * 3), I = new Uint32Array(ni); let v = 0, i = 0;
+  for (const g of list) { const n = g.attributes.position.count; P.set(g.attributes.position.array, v * 3); N.set(g.attributes.normal.array, v * 3); if (g.attributes.uv) U.set(g.attributes.uv.array, v * 2); if (g.attributes.color) C.set(g.attributes.color.array, v * 3); if (g.attributes.sway) SW.set(g.attributes.sway.array, v * 3);
     const ix = g.index.array; for (let k = 0; k < ix.length; k++) I[i + k] = ix[k] + v; v += n; i += ix.length; }
   // round 1: no NaN may reach the shader (one NaN pixel spreads through the bloom mips as a black block): bad positions → 0 + their triangles dropped, bad normals → up
   const badV = new Uint8Array(nv); for (let k = 0; k < nv; k++) { if (!(isFinite(P[k * 3]) && isFinite(P[k * 3 + 1]) && isFinite(P[k * 3 + 2]))) { badV[k] = 1; P[k * 3] = P[k * 3 + 1] = P[k * 3 + 2] = 0; }
@@ -58,21 +82,27 @@ function merge(list) {
     for (let q = 0; q < 2; q++) if (!isFinite(U[k * 2 + q])) U[k * 2 + q] = 0; for (let q = 0; q < 3; q++) if (!isFinite(C[k * 3 + q])) C[k * 3 + q] = 1; }
   let w = 0; for (let k = 0; k < ni; k += 3) { if (badV[I[k]] || badV[I[k + 1]] || badV[I[k + 2]]) continue; I[w++] = I[k]; I[w++] = I[k + 1]; I[w++] = I[k + 2]; }
   merge.dropped = (merge.dropped ?? 0) + (ni - w) / 3; merge.badNormals = (merge.badNormals ?? 0);
-  const out = new T.BufferGeometry(); out.setAttribute('position', new T.BufferAttribute(P, 3)); out.setAttribute('normal', new T.BufferAttribute(N, 3)); out.setAttribute('uv', new T.BufferAttribute(U, 2)); out.setAttribute('color', new T.BufferAttribute(C, 3)); out.setIndex(new T.BufferAttribute(I.subarray(0, w), 1)); return out;
+  const out = new T.BufferGeometry(); out.setAttribute('position', new T.BufferAttribute(P, 3)); out.setAttribute('normal', new T.BufferAttribute(N, 3)); out.setAttribute('uv', new T.BufferAttribute(U, 2)); out.setAttribute('color', new T.BufferAttribute(C, 3)); out.setAttribute('sway', new T.BufferAttribute(SW, 3)); out.setIndex(new T.BufferAttribute(I.subarray(0, w), 1)); return out;
 }
 function lodOf(g, cell) {
   const D = clusterDecimate(g.attributes.position.array, g.index.array, cell), out = new T.BufferGeometry();
-  for (const [name, k] of [['position', 3], ['normal', 3], ['uv', 2], ['color', 3]]) { const src = g.attributes[name].array, a = new Float32Array(D.keep.length * k); D.keep.forEach((v, j) => { for (let q = 0; q < k; q++) a[j * k + q] = src[v * k + q]; }); out.setAttribute(name, new T.BufferAttribute(a, k)); }
+  for (const [name, k] of [['position', 3], ['normal', 3], ['uv', 2], ['color', 3], ['sway', 3]]) { const src = g.attributes[name].array, a = new Float32Array(D.keep.length * k); D.keep.forEach((v, j) => { for (let q = 0; q < k; q++) a[j * k + q] = src[v * k + q]; }); out.setAttribute(name, new T.BufferAttribute(a, k)); }
   out.setIndex(D.idx); return out;
 }
+const a0 = v => [v.x, v.y, v.z];
 const models = [];
 for (const S0 of SHIPKIT.models) {
-  const item = await loadItem(base, S0.id), prep = await (await fetch(new URL(`assets/roblox/items/${S0.id}.ship.json`, base))).json();
+  const item = await loadItem(base, S0.id), prep = await (await fetch(new URL(`assets/roblox/items/${S0.id}.ship.json`, base))).json(); if (OLD && prep.fs) prep.k /= prep.fs;   // SHIP-2: the prep file carries the 1.3x scale; ?old = the SHIP-1c size
   const F = hullFrame(prep.m, prep.k), M = new T.Matrix4().set(...F[0], ...F[1], ...F[2], 0, 0, 0, 1), groups = new Map();
   // round 2 LOD (owner): per PART, never below ~10 % of the triangles. Long parts (≥ 6 % of the deck: hull strakes, masts, yards, sails) stay whole, so the
   // far ship keeps its hull colour + mast / sail silhouette; small parts are vertex-clustered on a fine grid (deck / lodCells); round shapes drop resolution
   const keepSet = prep.keep ? new Set(prep.keep) : null, Ldeck = prep.m.deck * prep.k, longPart = .06 * Ldeck;
   item.meshes.forEach((m, mi) => { if (keepSet && !keepSet.has(mi)) return; const g = partGeo(m); g.applyMatrix4(M); g.computeBoundingBox(); const sz = g.boundingBox.getSize(new T.Vector3());
+    // SHIP-2 life: a flat sheet standing above the deck (2 big sides, 1 thin, bottom above the freeboard) = a sail; weight sin(pi u) sin(pi v) over its 2 big axes, pushed along the thin axis
+    { const pos = g.attributes.position, sw = new Float32Array(pos.count * 3), a = [sz.x, sz.y, sz.z], thin = a.indexOf(Math.min(...a)), big = [0, 1, 2].filter(q => q !== thin), bb = g.boundingBox, lo = [bb.min.x, bb.min.y, bb.min.z], Lp = Ldeck;
+      if (RB?.life && a[thin] < .12 * Math.max(...a) && Math.min(a[big[0]], a[big[1]]) > .05 * Lp && bb.min.y > prep.m.freeboard * prep.k + 1) for (let i = 0; i < pos.count; i++) { const P3 = [pos.getX(i), pos.getY(i), pos.getZ(i)], u = (P3[big[0]] - lo[big[0]]) / Math.max(a[big[0]], 1e-6), v = (P3[big[1]] - lo[big[1]]) / Math.max(a[big[1]], 1e-6), w = Math.sin(Math.PI * Math.min(1, Math.max(0, u))) * Math.sin(Math.PI * Math.min(1, Math.max(0, v))); sw[i * 3 + thin] = w; }
+      g.setAttribute('sway', new T.BufferAttribute(sw, 3)); }
+    if (RB?.heroTex && S0.id === HERO_ID && !m.tex && rbxMaterialClass(m.material) && g.attributes.uv) { const uv = g.attributes.uv, f = Math.max(...a0(sz)) / 8; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * f, uv.getY(i) * f); }
     // SHIP-1c round 2 (owner): part thickness for the clearance gate (prims: the smallest side × scale; meshes: the smallest box side)
     g.userData.thick = m.prim ? Math.min(...m.prim.size.map((v, i) => Math.abs(v * (m.prim.scale?.[i] ?? 1)))) * prep.k : Math.min(sz.x, sz.y, sz.z);
     const low = m.prim && (m.prim.shape === 0 || m.prim.shape === 2) ? (() => { const q = partGeo({...m, prim: {...m.prim, lowRes: true}}); q.applyMatrix4(M); return q; })() : g;
@@ -154,15 +184,20 @@ const box = (sx, sy, sz, mat) => new T.Mesh(new T.BoxGeometry(sx, sy, sz), mat);
 function sagLine(a, b, sag, thick, mat, seg = 8) { const g = new T.Group(); let prev = a.clone();
   for (let s = 1; s <= seg; s++) { const f = s / seg, p = a.clone().lerp(b, f); p.y -= sag * 4 * f * (1 - f); const d = p.clone().sub(prev), m = box(thick, thick, d.length() + thick * .5, mat); m.position.copy(prev).addScaledVector(d, .5); m.lookAt(p); g.add(m); prev = p; }
   return g; }
+// SHIP-2 lantern pools: a soft additive warm disc on the deck / rail under each lantern (cheap; a few real point lights near the camera on top)
+const poolTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,190,110,1)'); g.addColorStop(.4, 'rgba(255,160,80,.45)'); g.addColorStop(1, 'rgba(255,140,60,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; })();
+const poolMat = OC.patch(new T.MeshBasicMaterial({map: poolTex, transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: .3, fog: false}));
+const flags = [], pools = [];
 const gate = {figures: 0, figSkipped: 0, maxFootErr: 0, inside: 0, props: 0, propsUnattached: 0, ropeEnds: {rail: 0, band: 0, deck: 0, none: 0}};
 const attach = (g, mesh, why) => { gate.props++; if (!why) gate.propsUnattached++; g.add(mesh); };
 function dressShip(sh, md, d) {
   const g = new T.Group(), lan = [];
+  const pool = (q, kind) => { if (!RB?.lanterns || !q) return; const pl = lanternPool(kind, 'dusk'), m = new T.Mesh(new T.PlaneGeometry(pl.r * 2, pl.r * 2), poolMat); m.rotation.x = -Math.PI / 2; m.position.set(q.x, q.y + .07, q.z); m.renderOrder = 2; g.add(m); pools.push({m, kind}); };
   const lantern = (p, kind) => { const b = box(.7, .9, .7, lanMat); b.position.copy(p); g.add(b); const h = halo([0, 0, 0], '#ffb35c', kind === 'rail' ? 3.4 : 5, .7); h.userData.base = h.scale.x; h.position.copy(p); g.add(h); lan.push({p, box: b, h, kind}); gate.props++; };
   for (const l of d.lanterns) {
     if (l.kind === 'mast') { lantern(md.top.clone().add(new T.Vector3(0, .45, 0)), 'mast'); continue; }   // sits ON the masthead vertex
-    if (l.kind === 'high') { const q = spot(md, l.u, l.v, (x, z) => propFits(md, x, z, .3, 6.5)); if (!q) { gate.propsUnattached++; continue; } const pole = box(.35, 6, .35, poleMat); pole.position.set(q.x, q.y + 3, q.z); attach(g, pole, 'deck'); lantern(new T.Vector3(q.x, q.y + 6.45, q.z), 'high'); continue; }
-    const q = railAt(md, l.u, Math.sign(l.v) || 1); if (!q) { gate.propsUnattached++; continue; } lantern(new T.Vector3(q.x, q.y + .45, q.z), 'rail'); }
+    if (l.kind === 'high') { const q = spot(md, l.u, l.v, (x, z) => propFits(md, x, z, .3, 6.5)); if (!q) { gate.propsUnattached++; continue; } const pole = box(.35, 6, .35, poleMat); pole.position.set(q.x, q.y + 3, q.z); attach(g, pole, 'deck'); pool(q, 'high'); lantern(new T.Vector3(q.x, q.y + 6.45, q.z), 'high'); continue; }
+    const q = railAt(md, l.u, Math.sign(l.v) || 1); if (!q) { gate.propsUnattached++; continue; } pool(q, 'rail'); lantern(new T.Vector3(q.x, q.y + .45, q.z), 'rail'); }
   if (d.washing) { const a = spot(md, d.washU[0], .55, (x, z) => propFits(md, x, z, .3, 5.2)), b = spot(md, d.washU[1], -.55, (x, z) => propFits(md, x, z, .3, 5.2));
     if (a && b) { const A = new T.Vector3(a.x, a.y + 5, a.z), Bv = new T.Vector3(b.x, b.y + 5, b.z);
       for (const q of [a, b]) { const post = box(.3, 5, .3, poleMat); post.position.set(q.x, q.y + 2.5, q.z); attach(g, post, 'deck'); }
@@ -175,7 +210,7 @@ function dressShip(sh, md, d) {
     const m = crate ? box(2, 2, 2, crateMat) : new T.Mesh(new T.CylinderGeometry(.9, .9, 2.4, 12), barrelMat); m.position.set(q.x, q.y + (crate ? 1 : 1.2), q.z); m.rotation.y = k * .7; attach(g, m, 'deck'); }
   { const pole = box(.25, 4, .25, poleMat); pole.position.copy(md.top).add(new T.Vector3(0, 2, 0)); attach(g, pole, 'top');
     const fl = new T.Mesh(new T.PlaneGeometry(4.5, 2.8, 6, 1), OC.patch(new T.MeshStandardMaterial({color: FLAGS[d.flag], side: T.DoubleSide, roughness: .85}))), p = fl.geometry.attributes.position;
-    for (let i = 0; i < p.count; i++) p.setZ(i, .35 * Math.sin((p.getX(i) + 2.25) * 1.3 + sh.i)); fl.position.copy(md.top).add(new T.Vector3(0, 2.6, -2.25)); fl.rotation.y = Math.PI / 2; attach(g, fl, 'pole'); }
+    for (let i = 0; i < p.count; i++) p.setZ(i, .35 * Math.sin((p.getX(i) + 2.25) * 1.3 + sh.i)); fl.position.copy(md.top).add(new T.Vector3(0, 2.6, -2.25)); fl.rotation.y = Math.PI / 2; attach(g, fl, 'pole'); flags.push({fl, i: sh.i}); }
   sh.lanterns = lan; return g;
 }
 // R6 placeholders (Season 1 classic block figure: legs 2, torso 2, head 1.2 studs; no labels)
@@ -204,9 +239,9 @@ const ropeEnds = FL.ropes.map(r => { const A = ships[r.a], B = ships[r.b], qa = 
   const v = q => q ? new T.Vector3(q.x, q.y + P.ropes.thick / 2, q.z) : new T.Vector3(0, A.md.deckY, 0); return {A, B, la: v(qa), lb: v(qb), r}; });
 const ropePts = [];   // world rope sample points (clearance)
 const _m = new T.Matrix4(), _q = new T.Quaternion(), _z = new T.Vector3(0, 0, 1), _s = new T.Vector3();
-function placeRopes() { let k = 0; ropePts.length = 0;
-  for (const e of ropeEnds) { const a = e.A.group.localToWorld(e.la.clone()), b = e.B.group.localToWorld(e.lb.clone()), len = a.distanceTo(b), sag = P.ropes.sag + .035 * len; let prev = a; ropePts.push(a);
-    for (let s = 1; s <= SEG; s++) { const f = s / SEG, p = a.clone().lerp(b, f); p.y -= sag * 4 * f * (1 - f); const d = p.clone().sub(prev), l = d.length(); ropePts.push(p, prev.clone().add(p).multiplyScalar(.5));
+function placeRopes(t = 0) { let k = 0; ropePts.length = 0;
+  let ri = 0; for (const e of ropeEnds) { const a = e.A.group.localToWorld(e.la.clone()), b = e.B.group.localToWorld(e.lb.clone()), len = a.distanceTo(b), sw = RB?.life ? sway(t, ri++ * 3 + 1).rope : 0, sag = (P.ropes.sag + .035 * len) * (1 + .1 * sw), dx = b.x - a.x, dz = b.z - a.z, dl = Math.hypot(dx, dz) || 1, lat = .012 * len * sw; let prev = a; ropePts.push(a);   // SHIP-2: catenary breathes + sways sideways, pure in t
+    for (let s = 1; s <= SEG; s++) { const f = s / SEG, p = a.clone().lerp(b, f); p.y -= sag * 4 * f * (1 - f); p.x += -dz / dl * lat * 4 * f * (1 - f); p.z += dx / dl * lat * 4 * f * (1 - f); const d = p.clone().sub(prev), l = d.length(); ropePts.push(p, prev.clone().add(p).multiplyScalar(.5));
       _q.setFromUnitVectors(_z, d.normalize()); _m.compose(prev.clone().add(p).multiplyScalar(.5), _q, _s.set(P.ropes.thick, P.ropes.thick, l + P.ropes.thick * .4)); ropeMesh.setMatrixAt(k++, _m); prev = p; } }
   ropeMesh.instanceMatrix.needsUpdate = true; }
 const E = new T.Euler(0, 0, 0, 'YXZ');
@@ -214,19 +249,29 @@ function placeShips(t, o = {}) {
   const cp = camera.position; st.centre = [Math.round(cp.x / 2) * 2, Math.round(cp.z / 2) * 2];
   const near = lodNear(ships, [cp.x, cp.y, cp.z], S.lodNear ?? SHIPKIT.lod.near, 0), lan = [];   // round 2 (owner): the 3–5 nearest always full
   OC.setHullRefl(o.hullRefl !== false); OC.setCheapRefl(!!o.cheapRefl); OC.setReach(o.reach?.[0], o.reach?.[1]);
-  for (const sh of ships) { const p = floatPose(st, sh, t), b = bobAt(sh.i, t); sh.pose = {y: p.y + b.heave, pitch: p.pitch + b.pitch, roll: p.roll + b.roll}; sh.yawNow = sh.yaw;
+  for (const sh of ships) { const p = floatPose(st, sh, t), b = bobAt(sh.i, t); sh.pose = {y: p.y + b.heave, pitch: p.pitch + b.pitch, roll: p.roll + b.roll + (RB?.life ? sway(t, sh.i).roll : 0)}; sh.yawNow = sh.yaw;
     sh.group.position.set(sh.at[0], sh.pose.y, sh.at[1]); E.set(-sh.pose.pitch, sh.yaw * Math.PI / 180, sh.pose.roll, 'YXZ'); sh.group.rotation.copy(E);
     const f = near.has(sh.i); sh.full.visible = f; sh.lod.visible = !f; }
   scene.updateMatrixWorld(true);
   const LB = o.lanternBoost ?? {}; for (const sh of ships) for (const l of sh.lanterns) l.h.scale.setScalar(l.h.userData.base * (LB.halo ?? 1));
   for (const sh of ships) for (const l of sh.lanterns) if (o.lanterns !== 'high' || l.kind !== 'rail') lan.push({p: l.box.getWorldPosition(new T.Vector3()).toArray(), color: '#ffb766', I: (l.kind === 'rail' ? .8 : 1.1) * (LB.I ?? 1)});
   lan.sort((a, b) => Math.hypot(a.p[0] - cp.x, a.p[2] - cp.z) - Math.hypot(b.p[0] - cp.x, b.p[2] - cp.z)); OC.setLanterns(lan); OC.setShips(ships);
-  placeRopes(); scene.updateMatrixWorld(true); return near;
+  if (RB?.life) { LIFE.uLifeT.value = t; LIFE.uLifeA.value = (RB.sailAmp ?? .012) * hero.md.dims.L;
+    for (const f of flags) { const p = f.fl.geometry.attributes.position, w = sway(t, f.i).flag; for (let k = 0; k < p.count; k++) { const x = p.getX(k) + 2.25; p.setZ(k, (.15 + .5 * x / 4.5) * Math.sin(x * 1.5 - w)); } p.needsUpdate = true; } }
+  if (lamps.length) { const night = lightNow.light === 'night', I = night ? (RB.lampI?.night ?? 520) : (RB.lampI?.dusk ?? 260), list = ships.flatMap(sh => sh.lanterns.filter(l => l.kind !== 'mast').map(l => l.box.getWorldPosition(new T.Vector3()))).sort((a, b) => a.distanceToSquared(cp) - b.distanceToSquared(cp));
+    lamps.forEach((l, k) => { const q = list[k]; l.visible = !!q; if (q) { l.position.copy(q).y += .5; l.intensity = I; } });
+  }
+  placeRopes(t); scene.updateMatrixWorld(true); return near;
 }
+const lamps = RB?.lanterns ? Array.from({length: RB.lamps ?? 4}, () => { const l = new T.PointLight('#ffb766', 0, 48, 2); scene.add(l); return l; }) : [];
 const fill = new T.DirectionalLight('#c3cde0', 0); scene.add(fill); scene.add(fill.target);
 const FILL = {dusk: {I: 1.1, az: 68, el: 28}, night: {I: .3, az: 330, el: 40}, morning: {I: .5, az: 292, el: 30}};
 const lightNow = {name: null};
-async function useLight(name, fog = null) { const key = name + JSON.stringify(fog); if (lightNow.name !== key) { await OC.setLight(fog ? {...OCEAN.lights[name], base: name, fog: {...OCEAN.lights[name].fog, ...fog}} : name); lightNow.name = key; }
+async function useLight(name, fog = null) { const key = name + JSON.stringify(fog); lightNow.light = name;
+  const RL = RBL ? RBL[name] ?? RBL.dusk : null, atm = RL ? atmosphereFog({...OCEAN.lights[name].fog, ...(fog ?? {})}, RL.atmosphere) : null;   // rbxlook Atmosphere: density / offset / haze / color → the fog the ships and the sea share (aerial perspective)
+  if (lightNow.name !== key) { await OC.setLight(atm ? {...OCEAN.lights[name], base: name, fog: atm} : fog ? {...OCEAN.lights[name], base: name, fog: {...OCEAN.lights[name].fog, ...fog}} : name); lightNow.name = key; }
+  { const pl = lanternPool('high', name); for (const q of pools) { q.m.material = poolMat; q.m.scale.setScalar(1); q.m.visible = true; } poolMat.opacity = pl.a; }
+  if (RL) { Object.assign(rbxPost, postOptions(RL, null)); rbxPost.rbxLight = RL; } else for (const k of Object.keys(rbxPost)) delete rbxPost[k];
   { const F = FILL[name] ?? FILL.dusk, a = F.az * Math.PI / 180, e = F.el * Math.PI / 180; fill.intensity = F.I; fill.position.set(Math.sin(a) * Math.cos(e) * 500, Math.sin(e) * 500, Math.cos(a) * Math.cos(e) * 500); }
   const night = name === 'night'; for (const sh of ships) for (const l of sh.lanterns) { l.h.material.opacity = night ? .95 : name === 'dusk' ? .6 : .25; l.box.material.color.set(night ? '#ffe0a8' : '#e8c48a'); } }
 function aim(pos, target, fov) { camera.position.set(...pos); camera.fov = fov; camera.up.set(0, 1, 0); camera.lookAt(...target); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); }
@@ -317,7 +362,7 @@ async function stage(i) {
   OC.update(t, camera); return t;
 }
 const size = (w, h) => { renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
-const FLT = S.flight, sm = x => x * x * (3 - 2 * x);
+const FLT = S.flight, sm = x => x * x * (3 - 2 * x); let lifeCam = null;
 function flightCam(n) { const f = n / Math.max(1, FLT.fps * FLT.seconds - 1), e = sm(f), a = FLT.from, b = FLT.to, L = (x, y) => x + (y - x) * e;
   return {p: [L(a.p[0], b.p[0]), L(a.p[1], b.p[1]), L(a.p[2], b.p[2])], pitch: L(a.pitch, b.pitch), yaw: L(a.yaw, b.yaw), t: FLT.t0 + n / FLT.fps}; }
 const shot = () => renderer.domElement.toDataURL('image/png');
@@ -331,7 +376,7 @@ window.__fleet = {
   stats: {layout: S.layout ?? 'spiralPetal', ships: ships.length, ropes: FL.ropes.length, r0: FL.r0, b: FL.b, armSpacing: FL.armSpacing, turns: FL.turns, rArmEnd: FL.rArmEnd, rOuter: FL.rOuter, gaps: FL.gaps, overlaps: (FL.overlaps ?? []).length,
     models: FL.models.join(''), clashes: FL.clashes, spokes: FL.spokes, deckGate: gate, deckY: models.map(m => ({key: m.key, deckY: +m.deckY.toFixed(2), freeEstimate: +m.dims.free.toFixed(2)})),
     perModel: models.map(m => ({id: m.id, key: m.key, trisFull: m.trisFull, trisLod: m.trisLod, lodRatio: +(m.trisLod / m.trisFull).toFixed(3), materials: m.full.children.length, deck: +m.dims.L.toFixed(2), beam: +m.dims.B.toFixed(2), overallL: +m.dims.overallL.toFixed(2)})),
-    droppedTris: merge.dropped ?? 0, oceanTris: OC.triangles(), fft: st.fft ? {n: st.fft.n} : null, fftFallback: st.fftFallback ?? null, skyFallback: st.skyFallback, errors},
+    rbx: RB ? {preset: 'rbxlook', life: !!RB.life, lanterns: !!RB.lanterns, heroTex: RB.heroTex ? heroStat : false, heroSets: Object.fromEntries(Object.entries(heroTex).map(([k, v]) => [k, v ? v.set + (v.map ? '' : ' (no albedo)') : 'missing'])), pools: pools.length, lamps: lamps.length, flags: flags.length} : null, old: OLD, droppedTris: merge.dropped ?? 0, oceanTris: OC.triangles(), fft: st.fft ? {n: st.fft.n} : null, fftFallback: st.fftFallback ?? null, skyFallback: st.skyFallback, errors},
   cands: Object.fromEntries(Object.entries(CANDS).map(([k, v]) => [k, v.length])),
   // one candidate: gate + picture (w × h)
   async candidate(kind, k, w, h, t = 6) { const g = await candGate(kind, k, t); size(w, h); await useLight('dusk', g.fog ?? null); OC.setSwirl({at: [0, 0], radius: 260, t0: 0, strength: .2}); OC.state.t = t;
@@ -344,6 +389,11 @@ window.__fleet = {
     return {png: shot(), tris: tris(), near, picked: S.shots[i].picked ?? null, cam: {p: camera.position.toArray(), fwd: camera.getWorldDirection(new T.Vector3()).toArray(), fov: camera.fov}}; },
   flight: {fps: FLT.fps, frames: Math.round(FLT.seconds * FLT.fps), async png(n, w, h) { size(w, h); const c = flightCam(n); await useLight(FLT.light, FLT.fog); OC.setSwirl(FLT.swirl ? {at: [0, 0], radius: 260, t0: 0, ...FLT.swirl} : null); OC.state.t = c.t;
     setPitchYaw(c.p, c.pitch, c.yaw, FLT.fov); placeShips(c.t, FLT); OC.update(c.t, camera); renderer.info.reset(); const t0 = performance.now(); draw(w, h); const png = shot(); return {png, ms: performance.now() - t0, tris: tris()}; }},
+  // SHIP-2 life clip: the H4 framing fixed in the world (the hulls roll under it), 4 s, 60 fps, a slow 4 % push-in
+  life: {fps: 60, frames: 240, async png(n, w, h) { size(w, h); const t = 6 + n / 60; await useLight('dusk'); OC.setSwirl({at: [0, 0], radius: 260, t0: 0, strength: .2}); OC.state.t = t;
+    if (!lifeCam) { for (let pass = 0; pass < 2; pass++) { candCam('HERO34', 3, w / h); placeShips(6, {}); } candCam('HERO34', 3, w / h); lifeCam = {p: camera.position.clone(), q: camera.quaternion.clone(), fov: camera.fov}; }
+    const e = sm(n / 239), fw = new T.Vector3(0, 0, -1).applyQuaternion(lifeCam.q); camera.position.copy(lifeCam.p).addScaledVector(fw, .04 * hd.overallL * e); camera.quaternion.copy(lifeCam.q); camera.fov = lifeCam.fov; camera.aspect = w / h; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
+    placeShips(t, {}); OC.update(t, camera); renderer.info.reset(); const t0 = performance.now(); draw(w, h); const png = shot(); return {png, ms: performance.now() - t0, tris: tris()}; }},
   // floating as rendered: hull waterline vs the sea under the hull centre, every ship (fleet gate; the maths version runs in fleet-prep.js)
   float(t) { placeShips(t); return ships.map(s => ({i: s.i, model: s.model, y: s.pose.y, sea: st.heightAt(s.at[0], s.at[1], t), pitch: s.pose.pitch, roll: s.pose.roll})); },
   OC, scene, ships, ready: true,
