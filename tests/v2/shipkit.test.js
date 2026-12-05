@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {SHIPKIT, measureShip, scaleFor, r6Fit, hullFrame, applyFrame, splitClusters, pickWhiteSail, archSpiral, fleetRopes, assignModels, neighbourClashes, dressing,
-  shipFleet, ropesPerShip, floatCheck, clusterDecimate, lodNear, bobAt, itemTris} from '../../parts/shipkit.js';
+  shipFleet, ropesPerShip, floatCheck, cleanParts, hullOverlaps, clusterDecimate, lodNear, bobAt, itemTris} from '../../parts/shipkit.js';
 import {FLEET} from '../../parts/fleet.js';
 import {oceanState, floatPose, hullPoint, heightAt} from '../../parts/ocean.js';
 
@@ -95,4 +95,20 @@ test('floating: the scaled fleet floats on the calm sea for 20 s (keel under, de
   const dims = [{L: 96, B: 24}, {L: 90, B: 27}, {L: 84, B: 22}], F = shipFleet(FLEET.spiralShips, dims);
   const R = floatCheck(oceanState({sea: 'calm'}), F.ships, F.models.map(() => ({L: 78, B: 20, draft: 4, free: 6})), {floatPose, hullPoint, heightAt});
   assert.equal(R.bad, 0, JSON.stringify(R));
+});
+
+test('round 2 clean-up: a flat water slab under the hull and small parts touching nothing are dropped; the ship stays', () => {
+  const ship = toyShip(), slab = box([120, .4, 60], [0, .5, 0], [.1, .2, .3], {name: 'Water'}), ring1 = box([.8, .8, .3], [10, 30, 15], [.3, .2, .1], {name: 'Block'}), ring2 = box([.8, .8, .3], [14, 26, 18], [.3, .2, .1], {name: 'Block'});
+  const item = {meshes: [...ship.meshes, slab, ring1, ring2]}, C = cleanParts(item);
+  assert.deepEqual(C.keep, [0, 1, 2, 3, 4]); assert.equal(C.base.length, 1); assert.equal(C.floaters, 2);
+  const m = measureShip(item, C.keep); assert.ok(Math.abs(m.deckY - 6) < 1.2 && m.deck > 30 && m.deck <= 40.5, 'deck from the real hull, not the slab');
+});
+
+test('round 2 spiral town: 1.5–2 turns, outer radius ≤ 250, beam-to-beam gaps .3–.8 × beam, no hulls touching, ≥ 3 ropes, no clashes', () => {
+  const dims = [{L: 108.5, B: 15.8}, {L: 101.4, B: 22.5}, {L: 106.3, B: 15.9}], F = shipFleet(FLEET.spiralTown, dims);
+  assert.ok(F.turns >= 1.5 && F.turns <= 2.05, 'turns ' + F.turns); assert.ok(F.rOuter <= 250 && F.rOuter >= 200, 'rOuter ' + F.rOuter);
+  assert.ok(F.ships.length >= 30, 'ships ' + F.ships.length); assert.ok(F.gapRatio.min >= .3 && F.gapRatio.max <= .8, JSON.stringify(F.gapRatio));
+  assert.deepEqual(hullOverlaps(F.ships, F.dims), []); assert.deepEqual(F.clashes, []); assert.ok(Math.min(...ropesPerShip(F.ships.length, F.ropes)) >= 3);
+  assert.equal(F.models[FLEET.spiralTown.heroShip], 0); assert.ok(F.spokes.radialShare < .15);
+  const R = floatCheck(oceanState({sea: 'calm'}), F.ships, F.dims.map(() => ({L: 78, B: 16, draft: 4, free: 6})), {floatPose, hullPoint, heightAt}); assert.equal(R.bad, 0);
 });

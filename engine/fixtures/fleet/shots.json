@@ -1,14 +1,173 @@
 {
- "_doc": "SHIP-1b fleet review (engine/fixtures/fleet). F1 = the 70-degree high oblique with the fog line at the top (dusk + night; the driver also renders F1 dusk at phone width 390 px); HERO34 = the hero ship (FLEET.spiralShips.heroShip, Working Pirate Ship) 3/4 close with 10 R6 placeholders; DECK = eye height on the hero deck across to the side-by-side neighbours; ROPE = along a ship-to-ship rope. camLocal / aimLocal = hero hull frame (x port, y up from the waterline, z bow, studs).",
- "ocean": {"sea": "calm", "level": 0, "spray": true, "calm": {"at": [0, 0], "radius": 26, "k": 0.3}, "fft": {"bake": "renders/cache/ocean/fft-7"}, "maxLanterns": 64, "look": {"sat": 0.62, "palette": "volze", "sea1e": true}},
- "lodNear": 4, "lodFull": 400,
+ "_doc": "SHIP-1b fleet review (engine/fixtures/fleet). F1 = the 70-degree high oblique with the fog line at the top (dusk + night; the driver also renders F1 dusk at phone width 390 px); HERO34 = the hero ship (FLEET.spiralShips.heroShip, Working Pirate Ship) 3/4 close with 10 R6 placeholders; DECK = eye height on the hero deck across to the side-by-side neighbours; ROPE = along a ship-to-ship rope. camLocal / aimLocal = hero hull frame (x port, y up from the waterline, z bow, studs). Round 2 (owner review of run 47476386079): layout spiralTown (2 ships wide, beam to beam, 2 turns, outer radius 250); F1 high shots feed only the one high lantern per ship to the water and skip hull reflections (sub-pixel there) for speed; flight 60 fps.",
+ "ocean": {
+  "sea": "calm",
+  "level": 0,
+  "spray": true,
+  "calm": {
+   "at": [
+    0,
+    0
+   ],
+   "radius": 26,
+   "k": 0.3
+  },
+  "fft": {
+   "bake": "renders/cache/ocean/fft-7"
+  },
+  "maxLanterns": 64,
+  "look": {
+   "sat": 0.62,
+   "palette": "volze",
+   "sea1e": true
+  }
+ },
+ "lodNear": 4,
  "shots": [
-  {"id": "F1_dusk", "light": "dusk", "t": 6.0, "swirl": {"strength": 0.2}, "pyaw": [[0, 1012, 368], -70, 0], "fov": 60, "fog": {"near": 800, "far": 1170}},
-  {"id": "F1_night", "light": "night", "t": 9.0, "swirl": {"strength": 0.2}, "pyaw": [[0, 1012, 368], -70, 0], "fov": 60, "fog": {"near": 800, "far": 1170}},
-  {"id": "HERO34", "light": "dusk", "t": 6.0, "swirl": {"strength": 0.2}, "camLocal": [40, 34, 66], "aimLocal": [0, 7, 0], "fov": 50},
-  {"id": "DECK", "light": "dusk", "t": 6.0, "swirl": {"strength": 0.2}, "deckEye": [0.1, 0.0], "fov": 62},
-  {"id": "ROPE", "light": "dusk", "t": 6.0, "swirl": {"strength": 0.2}, "ropeView": [0, 5, 4], "fov": 55}
+  {
+   "id": "F1_dusk",
+   "light": "dusk",
+   "t": 6.0,
+   "swirl": {
+    "strength": 0.2
+   },
+   "pyaw": [
+    [
+     0,
+     883,
+     321
+    ],
+    -70,
+    0
+   ],
+   "fov": 60,
+   "fog": {
+    "near": 700,
+    "far": 1030
+   },
+   "lanterns": "high",
+   "hullRefl": false,
+   "cheapRefl": true,
+   "reach": [
+    26,
+    9
+   ]
+  },
+  {
+   "id": "F1_night",
+   "light": "night",
+   "t": 9.0,
+   "swirl": {
+    "strength": 0.2
+   },
+   "pyaw": [
+    [
+     0,
+     883,
+     321
+    ],
+    -70,
+    0
+   ],
+   "fov": 60,
+   "fog": {
+    "near": 700,
+    "far": 1030
+   },
+   "lanterns": "high",
+   "hullRefl": false,
+   "cheapRefl": true,
+   "reach": [
+    26,
+    9
+   ]
+  },
+  {
+   "id": "HERO34",
+   "light": "dusk",
+   "t": 6.0,
+   "swirl": {
+    "strength": 0.2
+   },
+   "camLocal": [
+    40,
+    34,
+    66
+   ],
+   "aimLocal": [
+    0,
+    7,
+    0
+   ],
+   "fov": 50
+  },
+  {
+   "id": "DECK",
+   "light": "dusk",
+   "t": 6.0,
+   "swirl": {
+    "strength": 0.2
+   },
+   "deckEye": [
+    0.1,
+    0.0
+   ],
+   "fov": 62
+  },
+  {
+   "id": "ROPE",
+   "light": "dusk",
+   "t": 6.0,
+   "swirl": {
+    "strength": 0.2
+   },
+   "ropeView": [
+    0,
+    1.5,
+    4.6
+   ],
+   "fov": 58
+  }
  ],
- "flight": {"light": "dusk", "fps": 30, "seconds": 4, "t0": 6.0, "fov": 55, "swirl": {"strength": 0.2}, "fog": {"near": 700, "far": 1100},
-  "from": {"p": [-90, 430, 260], "pitch": -62, "yaw": -4}, "to": {"p": [90, 410, 232], "pitch": -60, "yaw": 4}}
+ "flight": {
+  "light": "dusk",
+  "fps": 60,
+  "seconds": 4,
+  "t0": 6.0,
+  "fov": 55,
+  "swirl": {
+   "strength": 0.2
+  },
+  "fog": {
+   "near": 560,
+   "far": 860
+  },
+  "from": {
+   "p": [
+    -80,
+    380,
+    222
+   ],
+   "pitch": -62,
+   "yaw": -4
+  },
+  "to": {
+   "p": [
+    80,
+    366,
+    204
+   ],
+   "pitch": -60,
+   "yaw": 4
+  },
+  "lanterns": "high",
+  "hullRefl": false,
+  "cheapRefl": true,
+  "reach": [
+   30,
+   10
+  ]
+ },
+ "layout": "spiralTown",
+ "lodCells": 110
 }

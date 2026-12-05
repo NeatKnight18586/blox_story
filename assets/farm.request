@@ -1,2 +1,2 @@
 fleet
-# SHIP-1b round 1: NaN-safe ship geometry (black blocks), rope view outside the hull, full models only within 400 studs (golden:check PASS in run 47474178854)
+# SHIP-1b round 2: spiral town beam to beam, LOD floor 10 %, deck/rope cameras, floating rings removed, favicon 404, F1 speed opt-ins, flight 60 fps

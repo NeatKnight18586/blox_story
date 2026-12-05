@@ -250,7 +250,7 @@ jobs:
   # SHIP-1b FLEET KIT (keyword `fleet`, owner-approved 2026-12-04). The 3 Roblox ships come ONLY from the Roblox cache: the key (secret ROBLOX_API_KEY,
   # never printed) fetches what the cache lacks (`roblox-fetch.js --ships`), nothing Roblox is ever staged (D6). fleet-prep.js measures + scales each ship
   # (deck >= 75 studs = 15 R6), keeps the white-sail half of 453235568, lays out the side-by-side spiral and runs the pure gates (neighbour-distinct,
-  # >= 3 ropes per ship, no spokes, floating 20 s). fleet.js renders 5 stills 1080x1920 (+ F1 at phone width 390), the 4 s drift (30 fps, 1080x1920),
+  # >= 3 ropes per ship, no spokes, floating 20 s). fleet.js renders 5 stills 1080x1920 (+ F1 at phone width 390), the 4 s drift (60 fps, 1080x1920),
   # the floating test as rendered and s/frame + triangles; fleet-sheet.py builds review/sea/fleet-sheet.png (<= 1600 px) + fleet-flight.mp4;
   # lookmetrics D-OCEAN-NIGHT on the 3 x 2 grid (D-OCEAN-WATER: open water stays exempt from blob + detail; no framecheck here).
   fleet:
@@ -286,7 +286,7 @@ jobs:
         if: always()
         run: |
           rc=0
-          python3 scripts/v2/fleet-sheet.py --stills renders/fleet --out review/sea/fleet-sheet.png --grid renders/fleet-grid.png --flight renders/fleet-flight --mp4 review/sea/fleet-flight.mp4 --fps 30 || rc=1
+          python3 scripts/v2/fleet-sheet.py --stills renders/fleet --out review/sea/fleet-sheet.png --grid renders/fleet-grid.png --flight renders/fleet-flight --mp4 review/sea/fleet-flight.mp4 --fps 60 || rc=1
           python3 scripts/v2/lookmetrics.py renders/fleet-grid.png --tiles 3x2 --night --json review/sea/fleet-look.json | tee review/sea/fleet-look.txt || rc=1
           exit $rc
       - name: Stage the fleet results (artifact root = the repo root; never assets/roblox)

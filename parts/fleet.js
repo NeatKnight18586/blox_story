@@ -10,6 +10,10 @@ export const FLEET = {
   // turn in lies side by side; even arc gaps = longest hull + gapL; ropes along + across at varied angles, ≥ 3 per ship (no spokes); hero = ship heroShip
   spiralShips: {n: 45, r0: 175, gapB: 14, gapL: 9, at: [0, 0], phase: 0, yawJitter: 2, seed: 7, heroShip: 12,
     ropes: {along: 2, across: 2, minPer: 3, sag: 2.2, thick: .45, color: '#1b1612'}},
+  // SHIP-1b round 2 (owner review of run 47476386079): the SPIRAL TOWN = an arm 2 ships wide, beam to beam (gap ≈ .4 × beam), 2 turns, outer radius 250
+  // (parts/shipkit.js townFleet: slots along the arm, hull-overlap test widens the gap until no hulls touch; ropes across every beam gap + along the arm)
+  spiralTown: {n: 45, rows: 2, turns: 2, rOut: 250, gapK: .4, gapL: 6, at: [0, 0], phase: 0, yawJitter: 1.5, seed: 7, heroShip: 12,
+    ropes: {minPer: 3, sag: 1.6, thick: .45, color: '#1b1612'}},
 };
 
 const rng = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };

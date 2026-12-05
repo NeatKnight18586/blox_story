@@ -34,10 +34,10 @@ function matFor(id, m) {
 }
 function partGeo(m) {
   let g;
-  if (m.prim) { const {shape, size, cf} = m.prim; g = shape === 0 ? new T.SphereGeometry(.5, 12, 8) : shape === 2 ? new T.CylinderGeometry(.5, .5, 1, 12).rotateZ(Math.PI / 2) : new T.BoxGeometry(1, 1, 1);
+  if (m.prim) { const {shape, size, cf} = m.prim; const lr = m.prim.lowRes; g = shape === 0 ? new T.SphereGeometry(.5, lr ? 6 : 12, lr ? 4 : 8) : shape === 2 ? new T.CylinderGeometry(.5, .5, 1, lr ? 6 : 12).rotateZ(Math.PI / 2) : new T.BoxGeometry(1, 1, 1);
     if (shape === 'wedge') { const p = g.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > 0 && p.getZ(i) < 0) p.setZ(i, .5); g.computeVertexNormals(); }
     g.scale(...size.map((v, i) => Math.max(.02, Math.abs(v * (m.prim.scale?.[i] ?? 1)))));   // round 1: a 0-size side = a singular normal matrix = NaN normals (black blocks through the bloom) const r = cf.rot; g.applyMatrix4(new T.Matrix4().set(r[0], r[1], r[2], cf.pos[0], r[3], r[4], r[5], cf.pos[1], r[6], r[7], r[8], cf.pos[2], 0, 0, 0, 1));
-    if (!g.index) g.setIndex(Array.from({length: g.attributes.position.count}, (_, i) => i)); }
+    if (!g.index) g.setIndex(Array.from({length: g.attributes.position.count}, (_, i) => i)); if (!g.attributes.color) g.setAttribute('color', new T.BufferAttribute(new Float32Array(g.attributes.position.count * 3).fill(1), 3)); }
   else { g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(m.pos), 3)); if (m.nrm) g.setAttribute('normal', new T.BufferAttribute(new Float32Array(m.nrm), 3));
     if (m.uv) g.setAttribute('uv', new T.BufferAttribute(new Float32Array(m.uv), 2));
     if (m.vrgb) { const c = new Float32Array(m.vrgb.length), C = new T.Color(); for (let i = 0; i < c.length; i += 3) { C.setRGB(m.vrgb[i], m.vrgb[i + 1], m.vrgb[i + 2], T.SRGBColorSpace); c[i] = C.r; c[i + 1] = C.g; c[i + 2] = C.b; } g.setAttribute('color', new T.BufferAttribute(c, 3)); }
@@ -67,10 +67,18 @@ const models = [];
 for (const S0 of SHIPKIT.models) {
   const item = await loadItem(base, S0.id), prep = await (await fetch(new URL(`assets/roblox/items/${S0.id}.ship.json`, base))).json();
   const F = hullFrame(prep.m, prep.k), M = new T.Matrix4().set(...F[0], ...F[1], ...F[2], 0, 0, 0, 1), groups = new Map();
-  item.meshes.forEach((m, mi) => { if (prep.keep && !prep.keep.includes(mi)) return; const g = partGeo(m); g.applyMatrix4(M); const {mat, key} = matFor(S0.id, m); if (!groups.has(key)) groups.set(key, {mat, list: []}); groups.get(key).list.push(g); });
-  const full = new T.Group(), lod = new T.Group(); let trisFull = 0, trisLod = 0; const cell = prep.m.deck * prep.k / SHIPKIT.lod.cells;
-  for (const {mat, list} of groups.values()) { const g = merge(list), l = lodOf(g, cell); trisFull += g.index.count / 3; trisLod += l.index.count / 3;
-    const a = new T.Mesh(g, mat), b = new T.Mesh(l, mat); a.castShadow = b.castShadow = false; full.add(a); lod.add(b); }
+  // round 2 LOD (owner): per PART, never below ~10 % of the triangles. Long parts (≥ 6 % of the deck: hull strakes, masts, yards, sails) stay whole, so the
+  // far ship keeps its hull colour + mast / sail silhouette; small parts are vertex-clustered on a fine grid (deck / lodCells); round shapes drop resolution
+  const keepSet = prep.keep ? new Set(prep.keep) : null, Ldeck = prep.m.deck * prep.k, longPart = .06 * Ldeck;
+  item.meshes.forEach((m, mi) => { if (keepSet && !keepSet.has(mi)) return; const g = partGeo(m); g.applyMatrix4(M); g.computeBoundingBox(); const sz = g.boundingBox.getSize(new T.Vector3());
+    const low = m.prim && (m.prim.shape === 0 || m.prim.shape === 2) ? (() => { const q = partGeo({...m, prim: {...m.prim, lowRes: true}}); q.applyMatrix4(M); return q; })() : g;
+    const {mat, key} = matFor(S0.id, m); if (!groups.has(key)) groups.set(key, {mat, list: [], long: [], small: []}); const G = groups.get(key); G.list.push(g); (Math.max(sz.x, sz.y, sz.z) >= longPart ? G.long : G.small).push(low); });
+  const full = new T.Group(), lod = new T.Group(); let trisFull = 0, trisLod = 0, cell = Ldeck / (S.lodCells ?? 110);
+  const build = c => { const out = []; let n = 0; for (const G of groups.values()) { const parts = [...G.long]; if (G.small.length) { const sm = merge(G.small); parts.push(lodOf(sm, c)); }
+    const l = merge(parts.filter(q => q.index.count)); n += l.index.count / 3; out.push([G.mat, l]); } return {out, n}; };
+  for (const G of groups.values()) { const g = merge(G.list); trisFull += g.index.count / 3; const a = new T.Mesh(g, G.mat); full.add(a); }
+  let L0 = build(cell); while (L0.n < .1 * trisFull && cell > .05) { cell /= 1.5; L0 = build(cell); }   // the 10 % floor
+  for (const [mat, l] of L0.out) lod.add(new T.Mesh(l, mat)); trisLod = L0.n;
   full.updateMatrixWorld(true);
   // the highest point (masthead: flag + top lantern) and a deck sampler (ray down from above the rail; only up-facing hits count)
   let top = new T.Vector3(0, -1e9, 0); for (const c of full.children) { const p = c.geometry.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > top.y) top.set(p.getX(i), p.getY(i), p.getZ(i)); }
@@ -82,7 +90,7 @@ for (const S0 of SHIPKIT.models) {
 }
 
 // ---- the fleet layout (same maths as fleet-prep.js), ships, added objects
-const P = {...FLEET.spiralShips, ...(S.fleet ?? {})}, FL = shipFleet(P, models.map(m => ({L: m.dims.overallL, B: m.dims.overallB})));
+const P = {...FLEET[S.layout ?? 'spiralTown'], ...(S.fleet ?? {})}, FL = shipFleet(P, models.map(m => ({L: m.dims.overallL, B: m.dims.B})));
 const lanMat = OC.patch(new T.MeshBasicMaterial({color: '#ffd08a'})), poleMat = OC.patch(new T.MeshStandardMaterial({color: '#3b2c22', roughness: .8})), ropeMat = OC.patch(new T.MeshStandardMaterial({color: P.ropes.color, roughness: .9}));
 const clothCols = ['#e8e4da', '#c9d3de', '#9fb0c4', '#d9cbb5', '#b7c2b0', '#e2d6cf'], netTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.strokeStyle = '#fff'; g.lineWidth = 6;
   for (let i = 0; i <= 64; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 64); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(64, i); g.stroke(); } const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; return t; })();
@@ -133,19 +141,23 @@ function placeRopes() { let k = 0;
       _q.setFromUnitVectors(_z, d.normalize()); _m.compose(prev.clone().add(p).multiplyScalar(.5), _q, _s.set(P.ropes.thick, P.ropes.thick, l + P.ropes.thick * .4)); ropeMesh.setMatrixAt(k++, _m); prev = p; } }
   ropeMesh.instanceMatrix.needsUpdate = true; }
 const E = new T.Euler(0, 0, 0, 'YXZ');
-function placeShips(t) {
+function placeShips(t, o = {}) {
   const cp = camera.position; st.centre = [Math.round(cp.x / 2) * 2, Math.round(cp.z / 2) * 2];
-  const near = new Set([...lodNear(ships, [cp.x, cp.y, cp.z], S.lodNear ?? SHIPKIT.lod.near, 0)].filter(i => Math.hypot(ships[i].at[0] - cp.x, ships[i].at[1] - cp.z, ships[i].pose ? cp.y - ships[i].pose.y : 0) < (S.lodFull ?? 400))), lan = [];
+  const near = lodNear(ships, [cp.x, cp.y, cp.z], S.lodNear ?? SHIPKIT.lod.near, 0), lan = [];   // round 2 (owner): the 3–5 nearest always full
+  OC.setHullRefl(o.hullRefl !== false); OC.setCheapRefl(!!o.cheapRefl); OC.setReach(o.reach?.[0], o.reach?.[1]);
   for (const sh of ships) { const p = floatPose(st, sh, t), b = bobAt(sh.i, t); sh.pose = {y: p.y + b.heave, pitch: p.pitch + b.pitch, roll: p.roll + b.roll}; sh.yawNow = sh.yaw;
     sh.group.position.set(sh.at[0], sh.pose.y, sh.at[1]); E.set(-sh.pose.pitch, sh.yaw * Math.PI / 180, sh.pose.roll, 'YXZ'); sh.group.rotation.copy(E);
     const f = near.has(sh.i); sh.full.visible = f; sh.lod.visible = !f; }
   scene.updateMatrixWorld(true);
-  for (const sh of ships) for (const l of sh.lanterns) lan.push({p: l.box.getWorldPosition(new T.Vector3()).toArray(), color: '#ffb766', I: l.kind === 'rail' ? .8 : 1.1});
+  for (const sh of ships) for (const l of sh.lanterns) if (o.lanterns !== 'high' || l.kind !== 'rail') lan.push({p: l.box.getWorldPosition(new T.Vector3()).toArray(), color: '#ffb766', I: l.kind === 'rail' ? .8 : 1.1});
   lan.sort((a, b) => Math.hypot(a.p[0] - cp.x, a.p[2] - cp.z) - Math.hypot(b.p[0] - cp.x, b.p[2] - cp.z)); OC.setLanterns(lan); OC.setShips(ships);
   placeRopes(); scene.updateMatrixWorld(true); return near;
 }
+const fill = new T.DirectionalLight('#c3cde0', 0); scene.add(fill); scene.add(fill.target);
+const FILL = {dusk: {I: 1.1, az: 68, el: 28}, night: {I: .3, az: 330, el: 40}, morning: {I: .5, az: 292, el: 30}};
 const lightNow = {name: null};
 async function useLight(name, fog = null) { const key = name + JSON.stringify(fog); if (lightNow.name !== key) { await OC.setLight(fog ? {...OCEAN.lights[name], base: name, fog: {...OCEAN.lights[name].fog, ...fog}} : name); lightNow.name = key; }
+  { const F = FILL[name] ?? FILL.dusk, a = F.az * Math.PI / 180, e = F.el * Math.PI / 180; fill.intensity = F.I; fill.position.set(Math.sin(a) * Math.cos(e) * 500, Math.sin(e) * 500, Math.cos(a) * Math.cos(e) * 500); }
   const night = name === 'night'; for (const sh of ships) for (const l of sh.lanterns) { l.h.material.opacity = night ? .95 : name === 'dusk' ? .6 : .25; l.box.material.color.set(night ? '#ffe0a8' : '#e8c48a'); } }
 function aim(pos, target, fov) { camera.position.set(...pos); camera.fov = fov; camera.up.set(0, 1, 0); camera.lookAt(...target); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); }
 function setPitchYaw(pos, pitch, yaw, fov) { camera.position.set(...pos); camera.fov = fov; camera.rotation.set(pitch * Math.PI / 180, yaw * Math.PI / 180, 0, 'YXZ'); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); }
@@ -157,11 +169,12 @@ async function stage(i) {
   for (let pass = 0; pass < 2; pass++) {
     if (s.pyaw) setPitchYaw(s.pyaw[0], s.pyaw[1], s.pyaw[2], s.fov);
     else if (s.camLocal) aim(W(hero, ...s.camLocal), W(hero, ...s.aimLocal), s.fov);
-    else if (s.deckEye) { const r = heroAcross[0], other = ships[r.a === hero.i ? r.b : r.a], side = Math.sign(hero.group.worldToLocal(other.group.position.clone()).x) || 1, q = hero.md.deckAt(s.deckEye[0], side * .55);
-      aim(W(hero, q.x, q.y + 4.6, q.z), W(other, 0, other.free + 6, s.deckEye[1] * other.L / 2), s.fov); }
-    else if (s.ropeView) { const e = ropeEnds[FL.ropes.indexOf(heroAcross[s.ropeView[0]] ?? heroAcross[0])], a = e.A.group.localToWorld(e.la.clone()), b = e.B.group.localToWorld(e.lb.clone()), d = b.clone().sub(a).normalize();
-      const c = a.clone().addScaledVector(d, s.ropeView[1]).add(new T.Vector3(0, s.ropeView[2], 0)); aim(c.toArray(), b.toArray(), s.fov); }   // round 1: outside the hull, over the gap
-    placeShips(t); }
+    else if (s.deckEye) { const r = heroAcross[0], other = ships[r.a === hero.i ? r.b : r.a], side = Math.sign(hero.group.worldToLocal(other.group.position.clone()).x) || 1, q = hero.md.deckAt(s.deckEye[0], -side * .35), o2 = other.md.deckAt(s.deckEye[1], 0);
+      aim(W(hero, q.x, q.y + 4.6, q.z), W(other, o2.x, o2.y + 3.5, o2.z), s.fov); }   // round 2: eye height on the real deck, across the crew to the neighbour beside
+    else if (s.ropeView) { const r = heroAcross[s.ropeView[0]] ?? heroAcross[0], e = ropeEnds[FL.ropes.indexOf(r)], mine = e.A === hero ? e.la : e.lb, theirs = e.A === hero ? e.lb : e.la, other = e.A === hero ? e.B : e.A;
+      // round 2 (owner): eye height on the hero's deck RAIL, outboard of the shrouds (they land on the rail), looking across the rope gap to the neighbour
+      const side = Math.sign(mine.x) || 1, c = W(hero, mine.x + side * s.ropeView[1], mine.y - 1.3 + s.ropeView[2], mine.z - 3), tgt = other.group.localToWorld(theirs.clone()).toArray(); tgt[1] += 1.5; aim(c, tgt, s.fov); }
+    placeShips(t, s); }
   OC.update(t, camera); return t;
 }
 const size = (w, h) => { renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
@@ -181,8 +194,8 @@ window.__fleet = {
     const near = ships.filter(s => s.full.visible).map(s => s.i);
     return {png: shot(), tris: tris(), near, cam: {p: camera.position.toArray(), fwd: camera.getWorldDirection(new T.Vector3()).toArray(), fov: camera.fov}}; },
   flight: {fps: FLT.fps, frames: Math.round(FLT.seconds * FLT.fps), async png(n, w, h) { size(w, h); const c = flightCam(n); await useLight(FLT.light, FLT.fog); OC.setSwirl(FLT.swirl ? {at: [0, 0], radius: 260, t0: 0, ...FLT.swirl} : null); OC.state.t = c.t;
-    setPitchYaw(c.p, c.pitch, c.yaw, FLT.fov); placeShips(c.t); OC.update(c.t, camera); renderer.info.reset(); const t0 = performance.now(); draw(w, h); const png = shot(); return {png, ms: performance.now() - t0, tris: tris()}; }},
+    setPitchYaw(c.p, c.pitch, c.yaw, FLT.fov); placeShips(c.t, FLT); OC.update(c.t, camera); renderer.info.reset(); const t0 = performance.now(); draw(w, h); const png = shot(); return {png, ms: performance.now() - t0, tris: tris()}; }},
   // floating as rendered: hull waterline vs the sea under the hull centre, every ship (fleet gate; the maths version runs in fleet-prep.js)
   float(t) { placeShips(t); return ships.map(s => ({i: s.i, model: s.model, y: s.pose.y, sea: st.heightAt(s.at[0], s.at[1], t), pitch: s.pose.pitch, roll: s.pose.roll})); },
-  ready: true,
+  OC, scene, ships, ready: true,
 };

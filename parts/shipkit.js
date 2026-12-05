@@ -86,6 +86,32 @@ export function hullFrame(m, k = 1) { const [fx, fz] = m.f, [cx, cy, cz] = m.cen
   return [[fz * k, 0, -fx * k, -(fz * cx - fx * cz) * k], [0, k, 0, -cy * k], [fx * k, 0, fz * k, -(fx * cx + fz * cz) * k]]; }
 export const applyFrame = (F, p) => F.map(r => r[0] * p[0] + r[1] * p[1] + r[2] * p[2] + r[3]);
 
+// ---- SHIP-1b round 2: parts that are NOT the ship. (a) a flat BASE / WATER slab under the hull (showcase models ship one: it was measured as the "deck",
+// so the hull sat off-centre and the crew stood on it); (b) FLOATERS = small parts touching nothing (rigging blocks / deadeyes of ropes Roblox draws as
+// constraints we do not digest: they hang in the sky). Both are reported by name; the ship itself is untouched.
+export function partBoxes(item, keep = null) { return (item.meshes ?? []).map((m, i) => { if (keep && !keep.includes(i)) return null; const {tri} = itemTris({meshes: [m]}); if (!tri.length) return null;
+  const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity]; for (let j = 0; j < tri.length; j += 3) for (let k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], tri[j + k]); mx[k] = Math.max(mx[k], tri[j + k]); }
+  return {i, mn, mx, size: mx.map((v, k) => v - mn[k]), name: m.name ?? '', parent: m.parent ?? '', color: m.color ?? null, material: m.material ?? null}; }).filter(Boolean); }
+export function cleanParts(item, keep = null, {floaterMax = 3, touch = .15} = {}) {
+  const B = partBoxes(item, keep); if (!B.length) return {keep: keep ?? [], base: [], floaters: []};
+  const mn = [0, 1, 2].map(k => Math.min(...B.map(b => b.mn[k]))), mx = [0, 1, 2].map(k => Math.max(...B.map(b => b.mx[k]))), H = mx[1] - mn[1], foot = (mx[0] - mn[0]) * (mx[2] - mn[2]);
+  const base = B.filter(b => { const flat = b.size[1] < .08 * Math.min(b.size[0], b.size[2]), big = b.size[0] * b.size[2] > .25 * foot, low = b.mx[1] < mn[1] + .25 * H, named = /water|ocean|sea\b|base|plate|floor|hitbox|collision/i.test(b.name);
+    return flat && low && (big || (named && b.size[0] * b.size[2] > .08 * foot)); });
+  const baseSet = new Set(base.map(b => b.i)), rest = B.filter(b => !baseSet.has(b.i));
+  // touch graph (boxes grown by `touch`), union-find on a 4-stud grid; a component is a floater group when all of it fits in floaterMax studs
+  const par = new Map(rest.map(b => [b.i, b.i])), find = x => { while (par.get(x) !== x) { par.set(x, par.get(par.get(x))); x = par.get(x); } return x; }, uni = (a, b) => par.set(find(a), find(b));
+  const cell = 4, grid = new Map(), keyOf = (x, y, z) => x + ',' + y + ',' + z;
+  for (const b of rest) for (let x = Math.floor((b.mn[0] - touch) / cell); x <= Math.floor((b.mx[0] + touch) / cell); x++) for (let y = Math.floor((b.mn[1] - touch) / cell); y <= Math.floor((b.mx[1] + touch) / cell); y++) for (let z = Math.floor((b.mn[2] - touch) / cell); z <= Math.floor((b.mx[2] + touch) / cell); z++) {
+    const k = keyOf(x, y, z); if (!grid.has(k)) grid.set(k, []); const list = grid.get(k);
+    for (const o of list) if ([0, 1, 2].every(q => b.mn[q] - touch <= o.mx[q] && o.mn[q] - touch <= b.mx[q])) uni(b.i, o.i); list.push(b); }
+  const comp = new Map(); for (const b of rest) { const r = find(b.i); if (!comp.has(r)) comp.set(r, []); comp.get(r).push(b); }
+  const floaters = []; for (const list of comp.values()) { const lo = [0, 1, 2].map(q => Math.min(...list.map(b => b.mn[q]))), hi = [0, 1, 2].map(q => Math.max(...list.map(b => b.mx[q])));
+    if (Math.max(...hi.map((v, q) => v - lo[q])) <= floaterMax && list.length < rest.length / 2) floaters.push(...list); }
+  const drop = new Set([...baseSet, ...floaters.map(b => b.i)]);
+  return {keep: B.map(b => b.i).filter(i => !drop.has(i)), base: base.map(b => ({name: b.name, parent: b.parent, size: b.size.map(v => +v.toFixed(1)), color: b.color})), floaters: floaters.length,
+    floaterNames: [...new Set(floaters.map(b => b.name))].slice(0, 8)};
+}
+
 // ---- 453235568: two ships in one model. Split the parts into horizontal clusters (gaps in the union of part spans along x or z), keep the whitest sails
 export function splitClusters(item) {
   const parts = (item.meshes ?? []).map((m, i) => { const {tri} = itemTris({meshes: [m]}); let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity, ym = 0, a = 0;
@@ -187,9 +213,74 @@ export function bobAt(i, t, seed = 3) { const h = x => { const v = Math.sin((i +
   const ph = h(1) * 6.283, w = .55 + .35 * h(2); return {heave: .18 * Math.sin(w * t + ph), roll: .012 * Math.sin(w * .8 * t + ph * 1.7), pitch: .006 * Math.sin(w * 1.1 * t + ph * .6)}; }
 // the whole fleet from the measured (scaled) model sizes: dims[m] = {L, B} per model
 export function shipFleet(P, dims) {
+  if (P.rows) return townFleet(P, dims);
   const D = {L: Math.max(...dims.map(d => d.L)), B: Math.max(...dims.map(d => d.B))}, sp = archSpiral(P, D), ropes0 = fleetRopes(sp.ships, P);
   const models = assignModels(sp.ships.length, ropes0, dims.length, P.heroShip ?? null), sd = models.map(m => dims[m]);
   return {...sp, ropes: ropes0, models, dims: sd, dress: dressing(sp.ships.length, ropes0, P.seed ?? 11), clashes: neighbourClashes(models, ropes0), spokes: spokeStats(sp.ships, sd, ropes0, P.at)};
+}
+
+// ---- SHIP-1b round 2 (owner review of run 47476386079): the SPIRAL TOWN. An arm `rows` ships wide wound `turns` times (1.5–2), outer row ending at rOut
+// (200–250): every ship lies BEAM TO BEAM with the one beside it in its arm and with the arm one turn in (gap ≈ gapK × beam, ropes across the gap),
+// bow to stern with the next ship along the arm. Slots at even arc gaps along the arm's centreline; a pure hull-overlap test (oriented boxes, overall
+// length × hull beam) widens the lateral gap until no two hulls touch. dims[m] = {L: overall length, B: hull beam} per model (scaled studs).
+export function obbOverlap(a, b) {   // a, b = {at: [x, z], yaw (deg), L, B}: separating-axis test on the 4 box axes
+  const ax = s => { const y = s.yaw * Math.PI / 180; return [[Math.sin(y), Math.cos(y)], [Math.cos(y), -Math.sin(y)]]; }, A = ax(a), B = ax(b), d = [b.at[0] - a.at[0], b.at[1] - a.at[1]];
+  const ext = (s, X, n) => Math.abs(X[0][0] * n[0] + X[0][1] * n[1]) * s.L / 2 + Math.abs(X[1][0] * n[0] + X[1][1] * n[1]) * s.B / 2;
+  for (const n of [...A, ...B]) if (Math.abs(d[0] * n[0] + d[1] * n[1]) > ext(a, A, n) + ext(b, B, n)) return false;
+  return true;
+}
+export function townLayout(P, D, lateral) {
+  const rows = P.rows, pitch = rows * lateral, cEnd = P.rOut - (rows - 1) / 2 * lateral, c0 = cEnd - pitch * P.turns, c = pitch / (2 * Math.PI), spacing = D.L + P.gapL, R = rng(P.seed ?? 7);
+  if (c0 < D.L * .6) return null;
+  const slots = []; let th = 0, s = 0, next = 0;
+  // slots step by the INNER row's arc (its gaps are the shortest), so every bow-to-stern gap along the arm is ≥ gapL
+  const rIn = r => r - (rows - 1) / 2 * lateral;
+  while (th <= 2 * Math.PI * P.turns + 1e-9) { const r = c0 + c * th; if (s >= next - 1e-9) { slots.push({th, r, s}); next += spacing; } const d = .002, ri = rIn(r); s += Math.sqrt(ri * ri + c * c) * d; th += d; }
+  const ships = [];
+  for (const [k, sl] of slots.entries()) for (let row = 0; row < rows; row++) {
+    // a straight hull on a curved arm: its middle sits L²/8r inside the arc it spans; centre it half that inward so both ends and middle stay in its lane
+    const a = sl.th + (P.phase ?? 0), off = (row - (rows - 1) / 2) * lateral, r0 = sl.r + off, rr = r0 - D.L * D.L / (16 * r0), x = P.at[0] + rr * Math.cos(a), z = P.at[1] + rr * Math.sin(a);
+    const tx = -(c * Math.cos(a) - sl.r * Math.sin(a)), tz = -(c * Math.sin(a) + sl.r * Math.cos(a));
+    ships.push({i: ships.length, slot: k, row, at: [x, z], yaw: Math.atan2(tx, tz) * 180 / Math.PI + (R() - .5) * 2 * (P.yawJitter ?? 0), r: rr, theta: a, s: sl.s}); }
+  // keep n ships: drop whole slots from the INNER end (the hero + the outer turns stay)
+  while (ships.length > P.n) { const s0 = ships[0].slot; while (ships.length && ships[0].slot === s0) ships.shift(); }
+  ships.forEach((sh, i) => { sh.i = i; });
+  return {ships, lateral, pitch, spacing, c0: +c0.toFixed(1), turns: +((ships.at(-1).theta - ships[0].theta) / (2 * Math.PI)).toFixed(3), rOuter: +Math.max(...ships.map(x => x.r)).toFixed(1)};
+}
+export function townRopes(ships, P) {
+  const R = rng((P.seed ?? 7) * 31 + 5), ropes = [], key = new Set(), has = (a, b) => key.has(Math.min(a, b) + ':' + Math.max(a, b));
+  const add = (a, b, r) => { ropes.push({a, b, ...r}); key.add(Math.min(a, b) + ':' + Math.max(a, b)); };
+  const side = (A, B) => { const y = A.yaw * Math.PI / 180, p = [Math.cos(y), -Math.sin(y)]; return Math.sign((B.at[0] - A.at[0]) * p[0] + (B.at[1] - A.at[1]) * p[1]) || 1; };
+  const across = (a, b, k) => { const A = ships[a], B = ships[b]; for (let j = 0; j < k; j++) { const u = -.55 + 1.1 * (j + .2 + R() * .6) / k, du = (R() - .5) * .7; add(a, b, {kind: 'across', from: [u, side(A, B) * .95, 1], to: [Math.max(-.9, Math.min(.9, u + du)), side(B, A) * .95, 1]}); } };
+  const bySlot = new Map(); for (const s of ships) { if (!bySlot.has(s.slot)) bySlot.set(s.slot, []); bySlot.get(s.slot).push(s); }
+  for (const [k, list] of bySlot) { list.sort((a, b) => a.row - b.row); for (let j = 1; j < list.length; j++) across(list[j - 1].i, list[j].i, 2);   // beam to beam in the arm
+    const prev = bySlot.get(k - 1); if (prev) for (const s of list) { const q = prev.find(x => x.row === s.row); if (q) add(s.i, q.i, {kind: 'along', from: [.92, (R() - .5) * .8, 1], to: [-.9, (R() - .5) * .8, 1]}); } }
+  // one turn in: the outermost row of the inner turn lies beside the innermost row of this turn → beam-to-beam ropes across that gap
+  const rows = P.rows;
+  for (const s of ships) { if (s.row !== 0) continue; let best = -1, bd = 1e9;
+    for (const q of ships) { if (q.row !== rows - 1 || Math.abs(q.theta - (s.theta - 2 * Math.PI)) > Math.PI / 3) continue; const d = Math.hypot(q.at[0] - s.at[0], q.at[1] - s.at[1]); if (d < bd) { bd = d; best = q.i; } }
+    if (best >= 0 && !has(s.i, best)) across(s.i, best, 1 + (R() < .5 ? 1 : 0)); }
+  const per = () => { const c = Array(ships.length).fill(0); for (const r of ropes) { c[r.a]++; c[r.b]++; } return c; };
+  let c = per(); for (let i = 0; i < ships.length; i++) while (c[i] < (P.ropes?.minPer ?? 3)) { const A = ships[i], o = ships.map((B, j) => ({j, d: Math.hypot(B.at[0] - A.at[0], B.at[1] - A.at[1])})).filter(x => x.j !== i).sort((a, b) => a.d - b.d);
+    const pick = o.find(x => !has(i, x.j)) ?? o[0]; across(i, pick.j, 1); c = per(); }
+  return ropes;
+}
+// all hull pairs that touch (oriented boxes)
+export function hullOverlaps(ships, sd) { const out = []; for (let i = 0; i < ships.length; i++) for (let j = i + 1; j < ships.length; j++) {
+  const a = {...ships[i], ...sd[i]}, b = {...ships[j], ...sd[j]}; if (Math.hypot(a.at[0] - b.at[0], a.at[1] - b.at[1]) > (a.L + b.L) / 2 + 1) continue; if (obbOverlap(a, b)) out.push([i, j]); } return out; }
+export function townFleet(P, dims) {
+  const Bm = dims.reduce((q, d) => q + d.B, 0) / dims.length, D = {L: Math.max(...dims.map(d => d.L)), B: Bm};
+  let lateral = Bm * (1 + P.gapK), F = null;
+  // overlap-driven: bow-to-stern touches (same row, next slot) open the along gap; side touches widen the lane; a lane too narrow for the inner turn stops
+  let gapL = P.gapL;
+  for (let it = 0; it < 60; it++) {
+    const lay = townLayout({...P, gapL}, D, lateral); if (!lay) break;
+    const ropes = townRopes(lay.ships, P), models = assignModels(lay.ships.length, ropes, dims.length, P.heroShip ?? null), sd = models.map(m => dims[m]), ov = hullOverlaps(lay.ships, sd);
+    F = {...lay, ropes, models, dims: sd, overlaps: ov, iterations: it + 1, gapL: +gapL.toFixed(2)}; if (!ov.length) break;
+    const along = ov.some(([a, b]) => lay.ships[a].row === lay.ships[b].row && Math.abs(lay.ships[a].slot - lay.ships[b].slot) === 1);
+    if (along) gapL += 4; else lateral *= 1.03; }
+  const gaps = F.ships.map((s, i) => { const q = F.ships.find(x => x.slot === s.slot && x.row === s.row + 1); return q ? +((F.lateral - (F.dims[i].B + F.dims[q.i].B) / 2) / ((F.dims[i].B + F.dims[q.i].B) / 2)).toFixed(2) : null; }).filter(x => x != null);
+  return {...F, gapRatio: {min: Math.min(...gaps), max: Math.max(...gaps)}, dress: dressing(F.ships.length, F.ropes, P.seed ?? 11), clashes: neighbourClashes(F.models, F.ropes), spokes: spokeStats(F.ships, F.dims, F.ropes, P.at)};
 }
 // floating test (pure): each hull at its float pose + bob, keel points (−draft) under the water and deck points (+freeboard) above it, over `secs` s
 export function floatCheck(o, ships, dims, {floatPose, hullPoint, heightAt}, {secs = 20, dt = 2.5} = {}) {
