@@ -2,7 +2,7 @@
 // in the fleet scene and renders the review views on the SAME look5 path as the fleet: the fleet's one HDRI (scene.environment, envFor) + its one sun
 // (the ocean key) + its one exposure (EXPO) + the look5 post (draw). No light, gain or grade of its own.
 // window.__fleet.kraken = {views: [id], png(id, w, h), motion: {fps, frames, png(n, w, h)}, gates()}
-import {createKraken, jointsAt, crossings, splashesAt, eyeState, KRAKEN, radiusAt} from '../../../parts/kraken.js';
+import {createKraken, jointsAt, crossings, splashesAt, eyeState, KRAKEN, radiusAt, spine} from '../../../parts/kraken.js';
 
 export async function mountKraken(X) {
   const {T, scene, camera, OC, st, ships, hero, nb, hL, hd, W, candCam, placeShips, useLight, draw, size, shot, frameStats, meshDist, insideHull, renderer, base, SHAD, EXPO, ENV} = X;
@@ -58,7 +58,15 @@ export async function mountKraken(X) {
   function crossAt(seq, ctx, tau, dt) { const k = tau.toFixed(3); if (crossCache.has(k)) return crossCache.get(k); tent.pose(jointsAt(spec, seq, tau, ctx)); const c = crossings(tent.spine(), (x, z) => hAt(x, z, tau + dt), tau + dt); crossCache.set(k, c); return c; }
   // water at t: foam at every crossing + the stateless splash rings (entry / exit / moving) pushed into the ocean
   // ta = arm clock, tw = sea clock (the ocean's own t); splash t0 are written on the sea clock
+  // KRAKEN-1d wet skin (stateless): a ring is wet by how recently it was under the sea (sampled back over KRAKEN.water.wetFade s on the same clocks)
+  function wetAt(seq, ctx, ta, tw) { const RN = tent.rings, NR = 120, FD = KRAKEN.water.wetFade, back = []; for (let k = 1; k <= 10; k++) { const tau = k * FD / 10; if (ta - tau < -1) break;
+      const F = spine(spec, jointsAt(spec, seq, ta - tau, ctx), NR); back.push({tau, under: F.map(f => f.c[1] < hAt(f.c[0], f.c[2], tw - tau))}); }
+    const F0 = spine(spec, jointsAt(spec, seq, ta, ctx), NR), W = new Float32Array(RN);
+    for (let r = 0; r < RN; r++) { const x = r / (RN - 1) * (NR - 1), j = Math.round(x), f0 = F0[j]; if (f0.c[1] < hAt(f0.c[0], f0.c[2], tw)) { W[r] = 1; continue; }
+      const b = back.find(q => q.under[j]); W[r] = b ? 1 - b.tau / FD * (b.tau > 0 ? 1 : 0) : 0; }
+    return W; }
   function water(seq, ctx, ta, tw) { const dt = tw - ta;
+    tent.setWet(wetAt(seq, ctx, ta, tw), tw);
     const now = crossings(tent.spine(), (x, z) => hAt(x, z, tw), tw); K.setFoam(now, nAt, tw); OC.clearSplashes(); crossCache.clear();
     const ev = splashesAt(tau => crossAt(seq, ctx, tau, dt), ta); for (const e of ev) OC.splash(e.x, e.z, e.strength, e.t0 + dt);
     armAt(seq, ta, ctx);   // crossAt re-posed the mesh: put the frame's pose back
@@ -73,7 +81,7 @@ export async function mountKraken(X) {
     return {hits, minGap: +worst.toFixed(2), ship: who, exempt: exempt ? exempt.i : null, first, hero: hero.i, nb: nb.i}; }
 
   // ---- views
-  const show = ({arm = true, eyeOn = false} = {}) => { tent.mesh.visible = tent.suckers.visible = K.foam.visible = arm; eye.group.visible = eyeOn; };
+  const show = ({arm = true, eyeOn = false} = {}) => { tent.mesh.visible = tent.suckers.visible = K.foam.visible = arm; tent.wet.visible = false; eye.group.visible = eyeOn; };
   const aim = (pos, tgt, fov) => { camera.position.set(...pos); camera.fov = fov; camera.up.set(0, 1, 0); camera.lookAt(...tgt); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); };
   const ttPose = {out: .62, lean: 8, curl: 200, bias: 2.6, twist: 38, sway: 4};
   function midOf() { const F = tent.spine(), up = F.filter(f => f.c[1] > hAt(f.c[0], f.c[2], 6)); const lo = up[0]?.c ?? F[0].c, hi = up.reduce((a, f) => f.c[1] > a[1] ? f.c : a, lo); return {lo, hi, mid: [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2], H: hi[1] - lo[1]}; }
@@ -94,6 +102,9 @@ export async function mountKraken(X) {
     // (d) H4 framing (fleet kit camera HERO34 #4) + the arm rising off the hero's free side, crew on deck
     // (d) KRAKEN-1c: the arm rises in front of / beside the hero's bow, between the camera and the ship, 40–60 % of the frame height, against the sky
     D: {size: 'medium', t: 6, h4: true, set(t) { show(); placeShips(t, {shadows: true}); const c = pickCam('D'); useCam(c); const a = c.anchor, seq = seqs.still({anchor: a, yaw: c.yaw, preset: 'idle', pose: PD});
+      armAt(seq, t, {anchor: a}); return {seq, ctx: {anchor: a}, focus: c.focus, cam: c}; }},
+    // (g) KRAKEN-1d scale frame: the hero's deck + crew in the foreground, the arm towering beyond the rail
+    G: {size: 'medium', t: 6, h4: true, set(t) { show(); placeShips(t, {shadows: true}); const c = pickCam('G'); useCam(c); const a = c.anchor, seq = seqs.still({anchor: a, yaw: c.yaw, preset: 'idle', pose: PD});
       armAt(seq, t, {anchor: a}); return {seq, ctx: {anchor: a}, focus: c.focus, cam: c}; }},
     // (e) the wrap round the near neighbour's main mast, close (≥ 25 % of the frame)
     E: {size: 'medium', t: 6, set(t) { show(); placeShips(t); const c = pickCam('E'); useCam(c); const seq = seqs.motion(); armAt(seq, 4.45, {anchor: nbAnchor()}); return {seq, ctx: {anchor: nbAnchor()}, at: 4.45, focus: c.focus, exempt: nb, cam: c}; }},
@@ -172,6 +183,8 @@ export async function mountKraken(X) {
   // the best 6 by the projection score, spread out (no two within 20 studs), then measured on id masks
   function topN(list, N) { const out = []; for (const c of [...list].sort((x, y) => x.score - y.score)) { if (out.some(o => V3(o.pos).distanceTo(V3(c.pos)) + V3(o.tgt).distanceTo(V3(c.tgt)) < 20)) continue; out.push(c); if (out.length === N) break; } return out; }
   function measure(c) { useCam(c); camera.aspect = 9 / 16; camera.updateProjectionMatrix();
+    if (c.kind === 'G') { tent.set(jointsAt(spec, seqs.still({anchor: c.anchor, yaw: c.yaw, preset: 'idle', pose: PD}), 6, {anchor: c.anchor})); const v = maskStats(), al = maskStats(true), cm = mask(meshes(hero.crew.map(q => q.fig)), MW, MH);
+      let crew = 0; for (let i = 0; i < cm.length; i += 4) if (cm[i] > 127) crew++; return {hf: v.hf, area: v.area, edges: v.edges, vis: al.px ? +(v.px / al.px).toFixed(3) : 0, crew}; }
     if (c.kind === 'D') { tent.set(jointsAt(spec, seqs.still({anchor: c.anchor, yaw: c.yaw, preset: 'idle', pose: PD}), 6, {anchor: c.anchor})); const v = maskStats(), al = maskStats(true); return {hf: v.hf, area: v.area, edges: v.edges, vis: al.px ? +(v.px / al.px).toFixed(3) : 0}; }
     const seq = seqs.motion(), ctx = {anchor: nbAnchor()};
     if (c.kind === 'E') { tent.set(jointsAt(spec, seq, 4.45, ctx)); const v = maskStats(), al = maskStats(true); return {hf: v.hf, area: v.area, edges: v.edges, vis: al.px ? +(v.px / al.px).toFixed(3) : 0}; }
@@ -179,8 +192,25 @@ export async function mountKraken(X) {
     // the wrap must sit wholly inside the frame, also at the end of the clip's push-in (PUSH studs along the view)
     tent.set(jointsAt(spec, seq, 4.3, ctx)); const fw = new T.Vector3(); camera.getWorldDirection(fw); camera.position.addScaledVector(fw, PUSH); camera.updateMatrixWorld(true); const vp = maskStats(); useCam(c); camera.aspect = 9 / 16; camera.updateProjectionMatrix();
     tent.set(jointsAt(spec, seq, 3.9, ctx)); const v = maskStats(), al = maskStats(true); return {hf: peak, area, edges: Math.max(edges, v.edges), wrapSides: v.sides + vp.sides, wrapHf: v.hf, vis: al.px ? +(v.px / al.px).toFixed(3) : 0}; }
-  const NEED = {D: [.4, .6], M: [.4, 1], E: [.25, 1]};
-  function pickCam(kind) { if (CAMS[kind]) return CAMS[kind].pick; placeShips(6, {shadows: kind === 'D'}); const keepA = camera.aspect;
+  // KRAKEN-1d (g) SCALE FRAME (H4-like): the camera on the hero's deck behind the crew cluster, the arm (the approved D1 anchor + pose) rising beyond the rail
+  // and towering over them (≥ 60 % of the frame height); 4 candidates (2 set-backs × 2 sides), the crew sharp (focus on the crew)
+  function genG() { const out = [], loc = hero.crew.map(c => new T.Vector3(c.x, c.y, c.z)), ancs = ring(hero, radiusAt(spec, .5), [8, 16]);
+    // H4-like: the camera just off the hero's near rail, above the deck, looking across the deck + the crew cluster (6 nearest midship) at the arm rising beyond the FAR rail
+    const cc = loc.map(p => ({p, d: Math.hypot(p.x, p.z)})).sort((x, y) => x.d - y.d).slice(0, 6).reduce((m, q) => m.add(q.p.clone().divideScalar(6)), new T.Vector3()), crewW = V3(W(hero, cc.x, hL.deckY + 4, cc.z));
+    for (const side of [1, -1]) for (const dz of [-16, 16]) for (const up of [10, 17]) { const zc = cc.z + dz * .35, an = ancs.filter(c => Math.sign(c.lx) === side).sort((x, y) => Math.abs(x.lz - zc) - Math.abs(y.lz - zc))[0]; if (!an) continue;
+      const pa = inHull(hero, an), a = [pa.x, pa.z], yaw = outYaw(hero, an.oa); tent.pose(jointsAt(spec, seqs.still({anchor: a, yaw, preset: 'idle', pose: PD}), 6, {anchor: a})); if (hullGate(null).hits) continue;
+      const S = above(tent.samples(3)), mid = S[Math.floor(S.length * .35)]?.p ?? [a[0], 40, a[1]];
+      const p = V3(W(hero, -side * (hd.overallB / 2 + 3), hL.deckY + up, cc.z + dz)); if (ships.some(o => o !== hero && footDist(o, p) < 3)) continue;
+      const tgt = crewW.clone().lerp(V3(mid), .42); out.push({kind: 'G', side, dz, up, anchor: a, yaw, pos: p.toArray(), tgt: tgt.toArray(), fov: 55, focus: p.distanceTo(crewW), score: up}); }
+    return out; }
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  // the approved 1c picks (D1, M1, E1) are pinned as data (engine/fixtures/fleet/kraken-pins.json, dumped from the 1c staging): the art may change, the cameras do not
+  const PINS = await fetch(new URL('engine/fixtures/fleet/kraken-pins.json', base)).then(r => r.ok ? r.json() : null).catch(() => null);
+  const NEED = {D: [.4, .6], M: [.4, 1], E: [.25, 1], G: [.6, 1]};
+  function pickCam(kind) { if (CAMS[kind]) return CAMS[kind].pick; placeShips(6, {shadows: kind === 'D' || kind === 'G'}); const keepA = camera.aspect;
+    if (PINS?.[kind]) { const c = {kind, ...PINS[kind], k: 1, pinned: true}; c.m = measure(c); c.pass = true; CAMS[kind] = {list: [c], pick: c, generated: 0, measured: 1, pinned: true}; camera.aspect = keepA; camera.updateProjectionMatrix(); return c; }
+    if (kind === 'G') { const gen = genG(); for (const c of gen) c.m = measure(c); const ok = c => c.m.hf >= .6 && c.m.vis >= .8 && c.m.crew >= 60, sc = c => (ok(c) ? 2 : 0) + Math.min(1, c.m.crew / 900) + c.m.vis * 1.5 + Math.min(c.m.hf, .8);   // the 4 best of 2 sides x 2 stations x 2 heights
+      const list = [...gen].sort((x, y) => sc(y) - sc(x)).slice(0, 4); list.forEach((c, k) => { c.k = k + 1; c.pass = ok(c); }); const pick = list[0]; CAMS.G = {list, pick, generated: gen.length, measured: gen.length}; camera.aspect = keepA; camera.updateProjectionMatrix(); return pick; }
     // 18 spread candidates by projection → measured on masks → the best 6 are the rendered candidates (kraken-cams.png), the pick is the best of those
     const gen = kind === 'D' ? genD() : kind === 'M' ? genM() : genE(), meas = topN(gen, 18); for (const c of meas) c.m = measure(c);
     const [lo, hi] = NEED[kind], ok = c => c.m.hf >= lo && c.m.hf <= hi && c.m.vis >= (kind === 'D' ? .85 : .7) && !c.m.wrapSides;
@@ -194,8 +224,8 @@ export async function mountKraken(X) {
 
   // id masks (same technique as the fleet's maskPixels): `sub` white, every other ship / crew / kraken mesh black, sea + sky hidden
   const maskRT = new Map(), white = new T.MeshBasicMaterial({color: 0xffffff}), black = new T.MeshBasicMaterial({color: 0});
-  function mask(sub, w, h) { const key = w + 'x' + h; let rt = maskRT.get(key); if (!rt) maskRT.set(key, rt = new T.WebGLRenderTarget(w, h)); const keep = new Set([K.group, ...ships.map(q => q.group), OC.mesh]), vis = [], saved = [];   // the sea stays as a black occluder (the arm under water is not seen)
-    for (const o of [...scene.children, ...camera.children]) if (!keep.has(o) && o !== camera) { vis.push([o, o.visible]); o.visible = false; }
+  function mask(sub, w, h, all = false) { const key = w + 'x' + h; let rt = maskRT.get(key); if (!rt) maskRT.set(key, rt = new T.WebGLRenderTarget(w, h)); const keep = new Set([K.group, ...ships.map(q => q.group), OC.mesh]), vis = [[tent.wet, tent.wet.visible]], saved = []; tent.wet.visible = false;   // the sea stays as a black occluder (the arm under water is not seen)
+    if (!all) for (const o of [...scene.children, ...camera.children]) if (!keep.has(o) && o !== camera) { vis.push([o, o.visible]); o.visible = false; }   // all: every other mesh (ropes, boats) stays as a black occluder
     scene.traverse(o => { if (o.isSprite || o.isPoints) { vis.push([o, o.visible]); o.visible = false; } else if (o.isMesh) { saved.push([o, o.material]); o.material = sub.has(o) ? white : black; } });
     const bg = scene.background, fog = scene.fog, sh = renderer.shadowMap.enabled; scene.background = new T.Color(0); scene.fog = null; renderer.shadowMap.enabled = false; renderer.setRenderTarget(rt); renderer.setClearColor(0, 1); renderer.clear(); renderer.render(scene, camera);
     const px = new Uint8Array(w * h * 4); renderer.readRenderTargetPixels(rt, 0, 0, w, h, px); renderer.setRenderTarget(null); renderer.shadowMap.enabled = sh;
@@ -203,6 +233,12 @@ export async function mountKraken(X) {
   const meshes = groups => { const a = new Set(); for (const g of groups) g.traverse(o => o.isMesh && a.add(o)); return a; };
   function satOf(img, M, w, h) { let n = 0, s = 0, l = 0; for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) { const m = ((h - 1 - r) * w + c) * 4; if (M[m] < 128) continue; const f = (r * w + c) * 4, R = img[f] / 255, G = img[f + 1] / 255, B = img[f + 2] / 255, mx = Math.max(R, G, B), mn = Math.min(R, G, B); if (mx < .04) continue; n++; s += (mx - mn) / mx; l += .299 * R + .587 * G + .114 * B; }
     return {px: n, sat: n ? +(s / n).toFixed(4) : null, luma: n ? +(l / n).toFixed(4) : null}; }
+  // KRAKEN-1d sea gate: sea pixels (id mask of the ocean mesh, ships + kraken occlude) darker than luma .05 in the shaded frame; `map` = their rows / cols (debug)
+  const DEBUG_SEA = new URLSearchParams(location.search).has('seadebug');
+  function seaDark(w, h, img = pixels(w, h)) { const M = mask(new Set([OC.mesh]), w, h, true); let n = 0, dark = 0, mn = 1, x0 = w, x1 = -1, y0 = h, y1 = -1; const pts = [];
+    for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) { if (M[((h - 1 - r) * w + c) * 4] < 128) continue; const f = (r * w + c) * 4, l = (.299 * img[f] + .587 * img[f + 1] + .114 * img[f + 2]) / 255; n++; mn = Math.min(mn, l);
+      if (l < .05) { dark++; if (pts.length < 400) pts.push([c, r]); x0 = Math.min(x0, c); x1 = Math.max(x1, c); y0 = Math.min(y0, r); y1 = Math.max(y1, r); } }
+    return {seaPx: n, dark, darkFrac: n ? +(dark / n).toFixed(6) : 0, minLuma: +mn.toFixed(4), box: dark ? [x0, y0, x1, y1] : null, pts: DEBUG_SEA ? pts : undefined, pass: dark <= Math.max(4, n * 2e-5)}; }
   function pixels(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(renderer.domElement, 0, 0, w, h); return x.getImageData(0, 0, w, h).data; }
 
   const motionCtx = () => ({anchor: nbAnchor()}), MO = {fps: 60, seconds: 6};
@@ -211,6 +247,7 @@ export async function mountKraken(X) {
     views: viewIds, mast, solve: SOLVE, cams: () => Object.fromEntries(Object.entries(CAMS).map(([k, v]) => [k, {pick: v.pick && v.pick.k, generated: v.generated, measured: v.measured, list: v.list.map(c => ({k: c.k, pass: c.pass, m: c.m, heroHf: c.heroHf, pos: c.pos.map(x => +x.toFixed(1)), proj: c.projHf ?? c.projPeak}))}])), places: {open, heroAnchor: heroAnchor(), nbAnchor: nbAnchor(), mastTarget: mastTarget(), sideAway, nbSideCam}, spec: {L: spec.L, R0: spec.R0, n: spec.n, rigBones: spec.rigBones, tipR: radiusAt(spec, 1), suckers: tent.count, source: spec.source},
     async png(id, w, h) { const r = await stageView(id, w, h), V = {...VIEWS[id], cam: r.cam}; renderer.info.reset(); const t0 = performance.now(); draw(w, h, V.size, r.focus); const ms = performance.now() - t0, png = shot();
       const out = {id, png, ms, tris: renderer.info.render.triangles, look: frameStats(), water: r.water ?? null, hull: r.seq ? hullGate(r.exempt ?? null) : null, cam: {p: camera.position.toArray(), fov: camera.fov}, expo: EXPO.v, env: ENV.info ?? null};
+      if (id === 'G') { const img = pixels(w, h), crew = satOf(img, mask(meshes(hero.crew.map(c => c.fig)), w, h), w, h), kr = satOf(img, mask(new Set([tent.mesh, tent.suckers]), w, h), w, h); out.sat = {crew, kraken: kr, pass: crew.sat != null && kr.sat != null && crew.sat > kr.sat}; }
       if (id === 'D') { const img = pixels(w, h), crew = satOf(img, mask(meshes(ships.flatMap(q => q.crew.map(c => c.fig))), w, h), w, h), kr = satOf(img, mask(new Set([tent.mesh, tent.suckers]), w, h), w, h);
         out.sat = {crew, kraken: kr, pass: crew.sat != null && kr.sat != null && crew.sat > kr.sat};
         // luma gate: the tentacle's mean luma vs the SKY behind it (pixels with no ship / kraken, above the horizon, inside the tentacle's columns)
@@ -220,13 +257,14 @@ export async function mountKraken(X) {
         let n = 0, l = 0; for (let r = 0; r < Math.min(h, hzRow - 2); r++) for (let c = c0; c <= c1; c++) { if (AM[((h - 1 - r) * w + c) * 4] > 127) continue; const f = (r * w + c) * 4; n++; l += (.299 * img[f] + .587 * img[f + 1] + .114 * img[f + 2]) / 255; }
         const sky = n ? l / n : null; out.luma = {tentacle: kr.luma, sky: sky && +sky.toFixed(4), ratio: sky && kr.luma != null ? +(kr.luma / sky).toFixed(3) : null, skyPx: n, horizonRow: hzRow}; out.luma.pass = out.luma.ratio != null && out.luma.ratio <= .6; }
       if (V.cam) out.cov = maskStats();
+      if (V.cam || id === 'G') out.sea = seaDark(w, h);
       return out; },
     // the 6 measured candidates of a shot ('D' | 'M' | 'E'), rendered shaded for review/sea/kraken-cams.png (M at the arm's peak t = 2.0)
-    async cand(kind, k, w, h) { size(w, h); await useLight('dusk'); OC.setSwirl(null); const t = 6; st.t = t; show(); pickCam(kind); placeShips(t, {shadows: kind === 'D'}); const c = CAMS[kind].list[k]; if (!c) return null;
-      const seq = kind === 'D' ? seqs.still({anchor: c.anchor, yaw: c.yaw, preset: 'idle', pose: PD}) : seqs.motion(), ctx = {anchor: kind === 'D' ? c.anchor : nbAnchor()}, ta = kind === 'D' ? t : kind === 'M' ? 2.0 : 4.45;
-      armAt(seq, ta, ctx); const wv = water(seq, ctx, ta, t); camera.aspect = w / h; useCam(c); placeShips(t, {shadows: kind === 'D'}); scene.updateMatrixWorld(true); OC.update(t, camera);
+    async cand(kind, k, w, h) { size(w, h); await useLight('dusk'); OC.setSwirl(null); const t = 6; st.t = t; show(); pickCam(kind); placeShips(t, {shadows: kind === 'D' || kind === 'G'}); const c = CAMS[kind].list[k]; if (!c) return null;
+      const still = kind === 'D' || kind === 'G', seq = still ? seqs.still({anchor: c.anchor, yaw: c.yaw, preset: 'idle', pose: PD}) : seqs.motion(), ctx = {anchor: still ? c.anchor : nbAnchor()}, ta = still ? t : kind === 'M' ? 2.0 : 4.45;
+      armAt(seq, ta, ctx); const wv = water(seq, ctx, ta, t); camera.aspect = w / h; useCam(c); placeShips(t, {shadows: kind === 'D' || kind === 'G'}); scene.updateMatrixWorld(true); OC.update(t, camera);
       const t0 = performance.now(); draw(w, h, 'medium', c.focus); const ms = performance.now() - t0, png = shot();
-      return {kind, k: c.k, pick: CAMS[kind].pick === c, pass: c.pass, m: c.m, png, ms, crossings: wv.crossings}; },
+      return {kind, k: c.k, pick: CAMS[kind].pick === c, pass: c.pass, m: c.m, png, ms, crossings: wv.crossings, sea: seaDark(w, h)}; },
     motion: {fps: MO.fps, frames: MO.fps * MO.seconds, async png(n, w, h) { const t = n / MO.fps, tw = 6 + t; size(w, h); await useLight('dusk'); OC.setSwirl(null); st.t = tw; show();
         placeShips(tw); if (!moCam) { const c = pickCam('M'); placeShips(tw); camera.aspect = w / h; useCam(c); moCam = {p: camera.position.clone(), q: camera.quaternion.clone(), fov: camera.fov, focus: c.focus}; }
         const e = sm(n / (MO.fps * MO.seconds - 1)), fw = new T.Vector3(0, 0, -1).applyQuaternion(moCam.q); camera.position.copy(moCam.p).addScaledVector(fw, PUSH * e); camera.quaternion.copy(moCam.q); camera.fov = moCam.fov; camera.aspect = w / h; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
@@ -234,7 +272,7 @@ export async function mountKraken(X) {
         const seq = seqs.motion(), ctx = motionCtx(); armAt(seq, t, ctx);
         const wv = water(seq, ctx, t, tw), now = {length: wv.crossings}, ev = wv.ev;
         const wrapOn = t >= 2.5 && t < 6, hg = hullGate(wrapOn ? nb : null); placeShips(tw); OC.update(tw, camera);
-        renderer.info.reset(); const t0 = performance.now(); draw(w, h, 'medium', moCam.focus); const png = shot(), ms = performance.now() - t0, cov = maskStats();
-        return {png, ms, t, crossings: wv.crossings, foam: wv.foam, splashes: wv.splashes, entries: ev.filter(q => q.kind !== 'move').map(q => [q.kind, +q.t0.toFixed(2)]), covered: wv.covered, hull: hg, cov, look: n % 30 === 0 ? frameStats() : null}; }},
+        renderer.info.reset(); const t0 = performance.now(); draw(w, h, 'medium', moCam.focus); const png = shot(), ms = performance.now() - t0, sea = n % 10 === 0 ? seaDark(w, h) : null, cov = maskStats();
+        return {png, ms, t, crossings: wv.crossings, foam: wv.foam, splashes: wv.splashes, entries: ev.filter(q => q.kind !== 'move').map(q => [q.kind, +q.t0.toFixed(2)]), covered: wv.covered, hull: hg, cov, sea, look: n % 30 === 0 ? frameStats() : null}; }},
   };
 }

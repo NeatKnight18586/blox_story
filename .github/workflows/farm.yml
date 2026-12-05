@@ -348,7 +348,7 @@ jobs:
         if: always()
         with: {name: fleet-out, path: out, retention-days: 3}
 
-  # KRAKEN-1b/1c TENTACLE LOOK-DEV (keyword `kraken`; 1c: kraken-sheet-c.png + kraken-cams.png, the 6 measured camera candidates per shot): the kit parts/kraken.js in the fleet fixture (?kraken), on the fleet's look5 path (one HDRI env + one sun + one exposure).
+  # KRAKEN-1b/1c/1d TENTACLE LOOK-DEV (keyword `kraken`; 1d: kraken-sheet-d.png + kraken-cams-d.png (g) + sky-test.png (scripts/v2/skytest.js, views-0), every frame under tod.json `use`; 1c: kraken-sheet-c.png + kraken-cams.png, the 6 measured camera candidates per shot): the kit parts/kraken.js in the fleet fixture (?kraken), on the fleet's look5 path (one HDRI env + one sun + one exposure).
   # 20 parallel shards: 2 view shards (turntable x4, suckers macro, eye open / blink / look-at, D = H4 + arm beside the hero + phone 390, E = wrap round a neighbour's mast)
   # + 18 motion shards of 20 frames (6 s, 60 fps, 1080x1920). `kraken` joins them: review/sea/kraken-sheet.png (<= 1600 px), kraken-motion.mp4, kraken.json / kraken.txt
   # (frames rendered, hull gate, splash at every crossing, 1c: luma D <= 0.6 x sky + coverage D/motion/E, V1 luma, D6); it FAILS when no frames were rendered.
@@ -361,8 +361,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: views-0, args: '--views renders/s --only TT0,TT1,TT2,TT3,MACRO --cams renders/s/cams --cw 540 --ch 960'}
-          - {name: views-1, args: '--views renders/s --only EYE_OPEN,EYE_BLINK,EYE_LOOK,D,E --phone D'}
+          - {name: views-0, args: '--views renders/s --only TT0,TT1,TT2,TT3,MACRO', sky: true}
+          - {name: views-1, args: '--views renders/s --only EYE_OPEN,EYE_BLINK,EYE_LOOK,D,E,G --phone D --cams renders/s/cams --cam-kinds G --cw 540 --ch 960'}
           - {name: motion-0, args: '--motion renders/s --range 0-20'}
           - {name: motion-1, args: '--motion renders/s --range 20-40'}
           - {name: motion-2, args: '--motion renders/s --range 40-60'}
@@ -390,7 +390,8 @@ jobs:
           mkdir -p renders/s review/sea
           node scripts/v2/ship-real-prep.js --json renders/s/ships-real.json > renders/s/ships-real.txt
           python3 scripts/v2/ocean-bake.py
-          node scripts/v2/kraken.js ${{ matrix.args }} --w 1080 --h 1920 --json renders/s/${{ matrix.name }}.json | tee renders/s/${{ matrix.name }}.txt
+          node scripts/v2/kraken.js ${{ matrix.args }} --tod use --w 1080 --h 1920 --json renders/s/${{ matrix.name }}.json | tee renders/s/${{ matrix.name }}.txt
+          if [ "${{ matrix.sky }}" = "true" ]; then node scripts/v2/skytest.js --out renders/s/sky --w 1080 --h 1920 | tee renders/s/sky.txt; fi
           N=$(ls renders/s/*.png 2>/dev/null | wc -l); echo "frames rendered in this shard: $N"; [ "$N" -ge 1 ] || { echo "::error::no frames rendered"; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
@@ -409,17 +410,18 @@ jobs:
         with: {path: art-k, pattern: 'krakenshard-*'}
       - name: Join the shards; sheet (<= 1600 px) + mp4 1080x1920 60 fps + gates; D6
         run: |
-          mkdir -p renders/kv renders/km renders/kj renders/kc review/sea; rc=0
+          mkdir -p renders/kv renders/km renders/kj renders/kc renders/ksky review/sea; rc=0
           for d in art-k/krakenshard-*/; do n=$(basename "$d"); n=${n#krakenshard-}
             case "$n" in views-*) cp "$d"*.png renders/kv/ 2>/dev/null || true ;; motion-*) cp "$d"M*.png renders/km/ 2>/dev/null || true ;; esac
-            cp "$d"cams/*.png renders/kc/ 2>/dev/null || true; cp "$d$n.json" renders/kj/ 2>/dev/null || true; done
+            cp "$d"cams/*.png renders/kc/ 2>/dev/null || true; cp "$d"sky/* renders/ksky/ 2>/dev/null || true; cp "$d$n.json" renders/kj/ 2>/dev/null || true; done
           echo "views: $(ls renders/kv | wc -l)  motion frames: $(ls renders/km | wc -l)"
-          python3 scripts/v2/kraken-sheet.py --views renders/kv --motion renders/km --json renders/kj --out review/sea/kraken-sheet-c.png --cams renders/kc --camsout review/sea/kraken-cams.png --mp4 review/sea/kraken-motion.mp4 --report review/sea/kraken.json --txt review/sea/kraken.txt || rc=1
+          python3 scripts/v2/kraken-sheet.py --views renders/kv --motion renders/km --json renders/kj --out review/sea/kraken-sheet-d.png --cams renders/kc --camsout review/sea/kraken-cams-d.png --mp4 review/sea/kraken-motion.mp4 --report review/sea/kraken.json --txt review/sea/kraken.txt || rc=1
+          python3 scripts/v2/skytest-sheet.py --dir renders/ksky --out review/sea/sky-test.png --json review/sea/sky-test.json --txt review/sea/sky-test.txt || rc=1
           node tests/roblox-tracked.js | tee review/sea/kraken-d6.txt || rc=1
           exit $rc
       - name: Stage the kraken results (artifact root = the repo root; never assets/roblox)
         if: always()
-        run: mkdir -p out && cp --parents review/sea/kraken* out/ 2>/dev/null || true; ls -R out | head -20
+        run: mkdir -p out && cp --parents review/sea/kraken* review/sea/sky-test* out/ 2>/dev/null || true; ls -R out | head -20
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: kraken-out, path: out, retention-days: 3}

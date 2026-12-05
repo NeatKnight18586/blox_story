@@ -1,0 +1,50 @@
+{
+ "_doc": "KRAKEN-1d: the owner-approved 1c camera picks (D1, M1, E1), dumped from the 1c staging (commit 4716a91, pickCam) so later art changes cannot move them. pos / tgt world studs, fov deg, focus = look5 DOF distance; D: anchor [x, z] + yaw of the still arm.",
+ "D": {
+  "pos": [
+   -501.017,
+   26,
+   -204.603
+  ],
+  "tgt": [
+   -308.572,
+   37.121,
+   -80.082
+  ],
+  "fov": 50,
+  "focus": 199.739,
+  "anchor": [
+   -300.336,
+   -92.232
+  ],
+  "yaw": -129.247
+ },
+ "M": {
+  "pos": [
+   -23.202,
+   48,
+   105.883
+  ],
+  "tgt": [
+   -144.871,
+   49.357,
+   -68.765
+  ],
+  "fov": 50,
+  "focus": 241.319
+ },
+ "E": {
+  "pos": [
+   -72.765,
+   48.707,
+   -6.023
+  ],
+  "tgt": [
+   -185.349,
+   48.707,
+   -71.023
+  ],
+  "fov": 50,
+  "focus": 130
+ }
+}

@@ -1,2 +1,2 @@
 kraken force
-# KRAKEN-1c fix round: 2 view shards (turntable, suckers macro, eye x3, D = arm at the hero bow + phone 390, E = wrap close; views-0 also renders the 6 measured camera candidates per shot) + 18 motion shards (360 frames 1080x1920 60 fps)
+# KRAKEN-1d last round: views-0 = turntable + suckers macro + the SKY TEST (5 day presets x H4 + D1, F3 night); views-1 = eye x3, D, E, (g) + its 4 candidates, phone 390; 18 motion shards (360 frames 1080x1920 60 fps); all under tod.json `use`

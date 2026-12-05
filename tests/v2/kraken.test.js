@@ -50,3 +50,8 @@ test('eye: blink closes, look-at key switches', () => {
   const k = [{t0: 0, open: 1, look: null}, {t0: 1, open: 1, look: [1, 2, 3]}], b = [{t0: .2, dur: .3}];
   assert.ok(eyeState(k, b, .35).open < .05); assert.equal(eyeState(k, b, .1).open, 1); assert.deepEqual(eyeState(k, b, 2).look, [1, 2, 3]);
 });
+test('KRAKEN-1d: one continuous taper (no constant-radius sleeve) and an organic coil (tighter on top, loose tip)', () => {
+  for (let s = 0; s < .93; s += .02) assert.ok(radiusAt(spec, s + .02) < radiusAt(spec, s) * .995, 'narrows everywhere, s = ' + s.toFixed(2));
+  const tg = {at: [0, 0], y0: 20, r: 1.2, from: [-30, 0]}, {k0, helix} = helixJoints(spec, tg), n = helix.length, d = i => Math.hypot(helix[i][0], helix[i][2]);
+  assert.ok(d(n - 1) > d(Math.floor(n * .7)) + 4, 'the tip lets go of the mast');
+});

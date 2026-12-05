@@ -1,0 +1,44 @@
+{
+ "_doc": "KRAKEN-1d TIME OF DAY as data (opt-in page flag ?tod=<preset>): ONE CC0 Poly Haven pure-sky HDRI (assets/realism.json slot) = scene.environment AND the drawn sky (ocean dome, turned so its sun sits on the key azimuth); the ONE sun = the ocean key at the HDRI's own sun elevation, coloured from the HDRI's sun pixels; ONE exposure per preset; the fog is a thin line at the horizon only (no distance haze on ships / sea). `use` = the preset the kraken round renders with (owner swaps here, one line); `night` = the night preset (lanterns stay).",
+ "use": "syferfontein",
+ "night": "moonrise",
+ "presets": {
+  "belfast": {
+   "slot": "sky_belfast",
+   "exposure": 1.0
+  },
+  "qwantani_late": {
+   "slot": "sky_qwantani_late",
+   "exposure": 1.0
+  },
+  "table_mountain": {
+   "slot": "sky_table_mountain",
+   "exposure": 1.0
+  },
+  "syferfontein": {
+   "slot": "sky_syferfontein",
+   "exposure": 1.0
+  },
+  "qwantani_morning": {
+   "slot": "sky_qwantani_morning",
+   "exposure": 1.0
+  },
+  "moonrise": {
+   "slot": "sky_moonrise",
+   "exposure": 1.0,
+   "night": true
+  }
+ },
+ "fog": {
+  "near": 2600,
+  "far": 7000,
+  "top": 0.018
+ },
+ "skyMax": 16,
+ "sunEl": [
+  1,
+  80
+ ],
+ "sunI": 4.5,
+ "hullRefl": 0.45
+}

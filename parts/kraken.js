@@ -11,12 +11,12 @@
 //   suckerLayout, eyeState. Render part (three): createKraken(T, {arm, patch}) → {group, tentacle(name) → {mesh, set(joints), samples()}, eye → {group, set(state)}}.
 
 export const KRAKEN = {
-  scale: {deckL: 101.4, beam: 34.13, lengthK: 3, tipR: .32, tipFrom: .7, sub: 4},   // sub: joints per rig bone   // length = lengthK × deckL; base radius = beam / 2; fine tip: the rig taper × a falloff from tipFrom to the tip
+  scale: {deckL: 101.4, beam: 34.13, lengthK: 3, tipR: .32, tipFrom: .7, sub: 4, cone: .82, round: [.94, 1.06]},   // sub: joints per rig bone   // length = lengthK × deckL; base radius = beam / 2; fine tip: the rig taper × a falloff from tipFrom to the tip
   mesh: {rings: 720, seg: 112},   // KRAKEN-1c: no visible facets
   // KRAKEN-1c (owner): deep plum / red-brown albedo (#4a2430 … #6b3a3a), paler mauve underside + suckers, wet (roughness .25–.35 + clearcoat); no sheen (it lit the
   // grazing edges pale lavender under the bright sunset sky); reads as a DARK silhouette against the sky and the sails
   skin: {top: '#381822', flank: '#4a2430', under: '#523240', tip: '#30161d', mottle: .12, roughness: .3, clearcoat: .3, clearcoatRoughness: .25, specularIntensity: .25, sheen: 0, sheenRoughness: .5, sheenColor: '#000000', normalScale: .55, envMapIntensity: .25},
-  suckers: {rowDeg: 21, k: .26, gap: 1.12, from: .05, to: .965, h: .5, colour: '#5a3a46', cup: '#2a1219', roughness: .27, clearcoat: .8, specularIntensity: .3, envMapIntensity: .3, seg: 28},   // round cups, raised rim, darker inside, wet
+  suckers: {rowDeg: 30, k: .26, gap: 1.12, from: .05, to: .965, h: .5, colour: '#5a3a46', cup: '#2a1219', roughness: .27, clearcoat: .8, specularIntensity: .3, envMapIntensity: .3, seg: 28},   // round cups, raised rim, darker inside, wet
   // FK parameter poses: out = fraction of the length above the water, lean (deg from vertical toward `yaw`), curl (total bend deg, weights (i+1)^bias toward the tip),
   // twist (deg the bend axis turns along the chain = 3D coil), sway (deg, travelling wave), swayHz
   motion: {
@@ -25,14 +25,14 @@ export const KRAKEN = {
     rise:  {dur: 1.5, ease: 'outBack', to: {out: .72, lean: 10, curl: 160, bias: 2.4, twist: 30, sway: 4}},
     curl:  {dur: 1.0, ease: 'inOut', to: {out: .72, lean: 8, curl: 360, bias: 3.4, twist: 46, sway: 3}},
     sink:  {dur: 1.5, ease: 'inOut', lift: 34, to: {out: -.06, lean: 34, curl: 40, bias: 1.8, twist: 12, sway: 2}},
-    wrap:  {dur: 2.0, ease: 'inOut', kind: 'wrap', startS: .55, pitchK: 2.1, lift: 34, squeeze: .9, tipLead: .4},
+    wrap:  {dur: 2.0, ease: 'inOut', kind: 'wrap', startS: .55, pitchK: 2.1, lift: 34, squeeze: .9, tipLead: .4, organic: {tighten: .32, wobble: .07, tipLoose: .12, looseR: 9, loosePitch: .8, unwind: .55, lift: .25}},
     pick:  {dur: 1.2, ease: 'inOut', kind: 'pick', tipCurl: 40},
   },
   swayHz: .35,
   // KRAKEN-1c eye (real octopus): no white sclera (the ball outside the iris is dark plum-bronze), amber / gold iris with fine radial fibres + soft glow,
   // HORIZONTAL bar pupil, wet cornea; it sits in a raised turret of the same skin with wrinkle folds; the lids are skin and close from top + bottom
   eye: {r: 7.5, iris: '#e8961c', iris2: '#ffc24a', irisHDR: 1.7, irisAlpha: .72, pupilW: .1, pupilH: .62, sclera: '#3a2026', fleck: '#8a5a2a', rise: .42, lidOpen: 80, lidLow: 74, lookMax: 30, mound: [2.6, 1.15, 2.3]},
-  water: {step: .2, life: 5, minSpeed: 5, entry: 1.6, foamK: 1.35, foamA: .85},
+  water: {step: .2, life: 5, minSpeed: 5, entry: 1.6, foamK: 1.35, foamA: .85, leeDeg: 200, wetFade: 1, wetA: .85, dripSpeed: .22},
 };
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, f) => a + (b - a) * f, sm = x => x * x * (3 - 2 * x);
@@ -52,12 +52,13 @@ export function armSpec(arm, o = {}) {
   for (let i = 0; i < S; i++) { const j = Math.min(i1, Math.max(i0, i)); t.push(tp[j] / base); }
   for (let i = 1; i < S; i++) t[i] = Math.min(t[i], t[i - 1]);
   // the cross-section: clamp the rig ring shape to [.8, 1.2], blur 3 × 3, use s ∈ [.06, .9] of the rig (the ends are the body joint and the tip cap)
-  const A = arm.A, P = arm.profile.map(r => r.map(v => clamp(v, .8, 1.2))), blur = P.map((row, i) => row.map((_, j) => { let s = 0, c = 0; for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) { const r = P[Math.min(S - 1, Math.max(0, i + di))]; s += r[(j + dj + A) % A]; c++; } return s / c; }));
-  return {L, R0, n, rigBones: arm.bones.length, sub, cum, bones, taper: t, profile: blur, S, A, tipR: sc.tipR, tipFrom: sc.tipFrom, source: arm.source};
+  const RD = sc.round ?? [.8, 1.2], A = arm.A, P = arm.profile.map(r => r.map(v => clamp(v, RD[0], RD[1]))), blur = P.map((row, i) => row.map((_, j) => { let s = 0, c = 0; for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) { const r = P[Math.min(S - 1, Math.max(0, i + di))]; s += r[(j + dj + A) % A]; c++; } return s / c; }));
+  return {L, R0, n, rigBones: arm.bones.length, sub, cum, bones, taper: t, profile: blur, S, A, tipR: sc.tipR, tipFrom: sc.tipFrom, cone: sc.cone ?? 0, source: arm.source};
 }
 // radius at arc fraction s (studs): the rig taper × the fine-tip falloff, never below tipR
 export function radiusAt(spec, s) {
   const S = spec.S, x = clamp(s) * (S - 1), i = Math.floor(x), f = x - i, t = lerp(spec.taper[i], spec.taper[Math.min(S - 1, i + 1)], f);
+  if (spec.cone) { const x2 = clamp(s); return Math.max(spec.tipR, spec.R0 * Math.pow(1 - x2, spec.cone) * (1 - .25 * sm(clamp((x2 - .985) / .015)))); }   // KRAKEN-1d: one continuous taper, base → tip (no constant-radius sleeve)
   const tip = 1 - sm(clamp((s - spec.tipFrom) / (1 - spec.tipFrom))) * .93;
   return Math.max(spec.tipR, spec.R0 * t * tip * (1 - .25 * sm(clamp((s - .985) / .015))));
 }
@@ -105,9 +106,12 @@ export function relength(J, bones) { const P = [J[0].slice()]; for (let i = 0; i
 export function helixJoints(spec, tg, M = KRAKEN.motion.wrap) {
   const n = spec.n, k0 = Math.round(M.startS * n), out = [], ang0 = Math.atan2(tg.from[1] - tg.at[1], tg.from[0] - tg.at[0]);
   let th = ang0, y = tg.y0, dir = tg.dir ?? 1;   // rho ≥ 1.7 joint lengths: the thin tip coils loosely so the joints stay a smooth curve
-  for (let i = k0; i <= n; i++) { const s = spec.cum[i] / spec.L, r = radiusAt(spec, s), rho = Math.max(tg.r + M.squeeze * r, 1.7 * spec.bones[Math.min(i, n - 1)]); out.push([tg.at[0] + rho * Math.cos(th), y, tg.at[1] + rho * Math.sin(th)]);
-    if (i < n) { const b = spec.bones[i], pitch = M.pitchK * 2 * r, a = Math.sqrt(rho * rho + (pitch / (2 * Math.PI)) ** 2), dth = b / a; th += dir * dth; y += pitch * dth / (2 * Math.PI); } }
-  return {k0, helix: out};
+  // KRAKEN-1d organic coil (M.organic): the pitch tightens toward the top, the coil radius breathes a little, the last tipLoose of the arm lets go and curls back out loose
+  const O = M.organic, P = i => (i - k0) / Math.max(1, n - k0);
+  for (let i = k0; i <= n; i++) { const s = spec.cum[i] / spec.L, r = radiusAt(spec, s), p = P(i), q = O ? sm(clamp((p - (1 - O.tipLoose)) / O.tipLoose)) : 0;
+    const rho = Math.max(tg.r + M.squeeze * r, 1.7 * spec.bones[Math.min(i, n - 1)]) * (O ? 1 + O.wobble * Math.sin(p * 2 * Math.PI * 1.7 + .6) : 1) + (O ? q * q * O.looseR : 0); out.push([tg.at[0] + rho * Math.cos(th), y, tg.at[1] + rho * Math.sin(th)]);
+    if (i < n) { const b = spec.bones[i], pitch = M.pitchK * 2 * r * (O ? 1 - O.tighten * sm(p) : 1) * (1 + (O ? q * O.loosePitch : 0)), a = Math.sqrt(rho * rho + (pitch / (2 * Math.PI)) ** 2), dth = b / a * (1 - (O ? q * O.unwind : 0)); th += dir * dth; y += pitch * dth / (2 * Math.PI) + (O ? q * b * O.lift : 0); } }
+  return {k0, helix: O ? relength(out, spec.bones.slice(k0)) : out};   // the organic coil keeps the exact bone lengths
 }
 export function wrapJoints(spec, tg, {anchor, wl = 0} = {}, M = KRAKEN.motion.wrap) {
   const {k0, helix} = helixJoints(spec, tg, M), approach = spec.cum[k0], start = helix[0], surf = [anchor[0], wl, anchor[1]], dist = len(sub(start, surf));
@@ -245,6 +249,16 @@ export function createKraken(T, {arm, patch = m => m, opts = {}} = {}) {
   const skin = patch(new T.MeshPhysicalMaterial({vertexColors: true, roughness: K.skin.roughness, metalness: 0, clearcoat: K.skin.clearcoat, clearcoatRoughness: K.skin.clearcoatRoughness, sheen: K.skin.sheen, sheenRoughness: K.skin.sheenRoughness, sheenColor: C(K.skin.sheenColor),
     normalMap: nmap, normalScale: new T.Vector2(K.skin.normalScale, K.skin.normalScale), envMapIntensity: K.skin.envMapIntensity, specularIntensity: K.skin.specularIntensity}));
   const suckMat = patch(new T.MeshPhysicalMaterial({vertexColors: true, roughness: K.suckers.roughness, clearcoat: K.suckers.clearcoat, clearcoatRoughness: .14, specularIntensity: K.suckers.specularIntensity, envMapIntensity: K.suckers.envMapIntensity}));
+  // KRAKEN-1d water sheeting: a thin wet film over the skin (same vertices) whose opacity = how recently that ring left the water (set per frame,
+  // fades over KRAKEN.water.wetFade s); the alpha map = streaks along the arm with drip heads, sliding down toward the water at dripSpeed
+  const streakTex = (() => { const W = 1024, H = 256, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
+    let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    for (let k = 0; k < 420; k++) { const y0 = rnd() * H, x0 = rnd() * W, l = 40 + rnd() * 260, w = .6 + rnd() * 2.2, a = .35 + rnd() * .65, g = x.createLinearGradient(x0, 0, x0 + l, 0);
+      g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(.85, `rgba(255,255,255,${a * .5})`); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g;
+      for (const dx of [0, -W, W]) { x.fillRect(x0 + dx, y0 - w / 2, l, w); x.beginPath(); x.ellipse(x0 + dx + 1.5, y0, w * 1.6, w * 1.3, 0, 0, 2 * Math.PI); x.fillStyle = `rgba(255,255,255,${Math.min(1, a * 1.3)})`; x.fill(); x.fillStyle = g; } }
+    const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; return t; })();
+  const wetMat = patch(new T.MeshPhysicalMaterial({color: '#1c1015', vertexColors: true, transparent: true, roughness: .05, metalness: 0, clearcoat: 1, clearcoatRoughness: .03, specularIntensity: 1, envMapIntensity: .7,
+    alphaMap: streakTex, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2}));
   const tents = [];
   function tentacle(name = 'arm') {
     const RN = K.mesh.rings, SG = K.mesh.seg, nv = RN * (SG + 1), pos = new Float32Array(nv * 3), col = new Float32Array(nv * 3), uv = new Float32Array(nv * 2), idx = [];
@@ -258,6 +272,10 @@ export function createKraken(T, {arm, patch = m => m, opts = {}} = {}) {
     for (let r = 0; r < RN - 1; r++) for (let k = 0; k < SG; k++) { const a = r * (SG + 1) + k, b = a + SG + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('color', new T.BufferAttribute(col, 3)); g.setAttribute('uv', new T.BufferAttribute(uv, 2)); g.setIndex(idx);
     const mesh = new T.Mesh(g, skin); mesh.frustumCulled = false; mesh.name = name; group.add(mesh);
+    g.setAttribute('normal', new T.BufferAttribute(new Float32Array(nv * 3), 3));
+    const wcol = new Float32Array(nv * 4).fill(1); for (let i = 3; i < wcol.length; i += 4) wcol[i] = 0;
+    const wg = new T.BufferGeometry(); wg.setAttribute('position', g.attributes.position); wg.setAttribute('normal', g.attributes.normal); wg.setAttribute('uv', g.attributes.uv); wg.setAttribute('color', new T.BufferAttribute(wcol, 4)); wg.setIndex(g.index);
+    const wet = new T.Mesh(wg, wetMat); wet.frustumCulled = false; wet.name = name + '-wet'; wet.renderOrder = 1; group.add(wet);
     // suckers: a lathe cup per sucker (ρ, h in sucker radii), vertices stored as (s, θ, h, du) and swept with the arm
     const lay = suckerLayout(spec), PR = [[1.14, -.22], [1.1, .02], [1.05, .22], [1.0, .37], [.95, .48], [.88, .55], [.8, .565], [.72, .53], [.65, .45], [.58, .33], [.48, .2], [.36, .12], [.22, .085], [0, .075]], SS = K.suckers.seg, per = PR.length * SS;   // round cup: flared base, raised rounded rim, deep darker cup
     const sp = new Float32Array(lay.length * per * 3), sc = new Float32Array(lay.length * per * 3), prm = new Float32Array(lay.length * per * 4), sidx = [], rim = C(K.suckers.colour), cup = C(K.suckers.cup);
@@ -276,6 +294,8 @@ export function createKraken(T, {arm, patch = m => m, opts = {}} = {}) {
         { const N = g.attributes.normal.array; for (let r = 0; r < RN; r++) { const a0 = r * (SG + 1) * 3, a1 = (r * (SG + 1) + SG) * 3; for (let c = 0; c < 3; c++) { const v = (N[a0 + c] + N[a1 + c]) / 2; N[a0 + c] = N[a1 + c] = v; } } g.attributes.normal.needsUpdate = true; }   // weld the seam normals (no visible seam)
         for (let v = 0; v < sp.length / 3; v++) { const p = surfaceAt(spec, F, prm[v * 4], prm[v * 4 + 1], prm[v * 4 + 2], prm[v * 4 + 3]); sp[v * 3] = p[0]; sp[v * 3 + 1] = p[1]; sp[v * 3 + 2] = p[2]; }
         sg.attributes.position.needsUpdate = true; sg.computeVertexNormals(); sg.computeBoundingSphere(); return F; },
+      // wetness per ring (RN values 0..1, 1 = just out of the water) + the clock for the drips
+      wet, rings: RN, setWet(W, t = 0) { for (let r = 0; r < RN; r++) { const a = clamp(W[r] ?? 0) * K.water.wetA; for (let k = 0; k <= SG; k++) wcol[(r * (SG + 1) + k) * 4 + 3] = a; } wg.attributes.color.needsUpdate = true; streakTex.offset.x = t * K.water.dripSpeed; wet.visible = W.some(v => v > .01); },
       spine: () => F,
       pose(J, rings = 160) { F = spine(spec, J, rings); return F; },   // the swept centre line only (no mesh): gates, solves; call set(J) before drawing
       samples(step = 3) { const out = []; if (!F) return out; for (let r = 0; r < F.length; r += step) out.push({p: F[r].c, r: F[r].r * 1.12, s: F[r].s}); return out; }};
@@ -309,16 +329,23 @@ export function createKraken(T, {arm, patch = m => m, opts = {}} = {}) {
   }
 
   // ---- foam rings at the contact (one instanced ring per crossing, lies on the water, opacity = KRAKEN.water.foamA)
-  const foamTex = (() => { const S = 256, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'), im = x.createImageData(S, S), nz = noiseCanvas(S, 21, 5);
-    for (let y = 0; y < S; y++) for (let xx = 0; xx < S; xx++) { const u = (xx + .5) / S * 2 - 1, v = (y + .5) / S * 2 - 1, r = Math.hypot(u, v), band = sm(clamp((r - .52) / .12)) * (1 - sm(clamp((r - .82) / .18))), lace = clamp((nz[y * S + xx] - .38) * 3.2), a = band * lace, i = (y * S + xx) * 4;
-      im.data.set([255, 255, 255, a * 255], i); } x.putImageData(im, 0, 0); const t = new T.CanvasTexture(c); return t; })();
-  const foamMat = patch(new T.MeshStandardMaterial({color: '#f2f4f2', roughness: .85, transparent: true, alphaMap: foamTex, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4}));
-  foamMat.alphaMap = foamTex; foamMat.map = foamTex;
+  // KRAKEN-1d contact foam: broken, patchy lace round the arm (alpha in the grey channels), uneven noisy edge, thicker on the lee side (+u of the texture),
+  // a few torn-off flecks beyond the edge; the instance is turned so +u points down-wind (KRAKEN.water.leeDeg, world heading)
+  const foamTex = (() => { const S = 512, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'), im = x.createImageData(S, S), n1 = noiseCanvas(S, 21, 5), n2 = noiseCanvas(S, 47, 3), n3 = noiseCanvas(64, 5, 3);
+    for (let y = 0; y < S; y++) for (let xx = 0; xx < S; xx++) { const u = (xx + .5) / S * 2 - 1, v = (y + .5) / S * 2 - 1, r = Math.hypot(u, v), th = Math.atan2(v, u), i = (y * S + xx) * 4;
+      const ang = n3[(Math.floor((th / (2 * Math.PI) + .5) * 63.99)) * 1 % 64 * 64 + 7], lee = Math.pow(Math.max(0, Math.cos(th)), 1.5), r0 = .4, outer = r0 + (.2 + .42 * lee) * (.65 + .7 * ang) + .05 * (n2[y * S + xx] - .5);
+      const fall = r < r0 - .02 ? 0 : 1 - sm(clamp((r - r0) / Math.max(.02, outer - r0))), lace = clamp((n1[y * S + xx] - .36) * 2.6), fine = clamp((n2[y * S + xx] - .42) * 3);
+      let a = fall * (.6 + .4 * lace) * (.65 + .35 * fine) * sm(clamp((r - r0 + .02) / .05));
+      if (r >= outer && r < outer + .22) a = Math.max(a, clamp((n1[((y * 7) % S) * S + (xx * 7) % S] - .74) * 5) * (1 - (r - outer) / .22) * (.5 + .5 * lee));   // flecks
+      const g = Math.round(clamp(a) * 255); im.data.set([g, g, g, 255], i); }
+    x.putImageData(im, 0, 0); const t = new T.CanvasTexture(c); return t; })();
+  const foamMat = patch(new T.MeshStandardMaterial({color: '#eef0ec', roughness: .85, transparent: true, alphaMap: foamTex, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4}));
   const foam = new T.InstancedMesh(new T.PlaneGeometry(2, 2).rotateX(-Math.PI / 2), foamMat, 16); foam.count = 0; foam.frustumCulled = false; foam.renderOrder = 2; group.add(foam);
   const _m = new T.Matrix4(), _q = new T.Quaternion(), _y = new T.Vector3(0, 1, 0);
-  function setFoam(list, normalAt, t) { foam.count = Math.min(16, list.length);
-    list.slice(0, 16).forEach((c, i) => { const n = normalAt ? normalAt(c.x, c.z, t) : [0, 1, 0], R = c.r * K.water.foamK * 1.25 + 2; _q.setFromUnitVectors(_y, new T.Vector3(...n)).multiply(new T.Quaternion().setFromAxisAngle(_y, i * 1.7 + c.s * 9));
+  function setFoam(list, normalAt, t, leeDeg = K.water.leeDeg) { foam.count = Math.min(16, list.length);
+    list.slice(0, 16).forEach((c, i) => { const n = normalAt ? normalAt(c.x, c.z, t) : [0, 1, 0], R = c.r / .4 * (1 + .12 * Math.sin(t * 1.3 + i)), ph = (leeDeg - 90 + 14 * Math.sin(t * .7 + i * 2.1)) * Math.PI / 180;
+      _q.setFromUnitVectors(_y, new T.Vector3(...n)).multiply(new T.Quaternion().setFromAxisAngle(_y, ph));
       _m.compose(new T.Vector3(c.x, c.y + .12, c.z), _q, new T.Vector3(R, 1, R)); foam.setMatrixAt(i, _m); });
     foam.instanceMatrix.needsUpdate = true; }
-  return {group, spec, tentacle, eye, setFoam, foam, materials: {skin, suckMat, foamMat}, tents};
+  return {group, spec, tentacle, eye, setFoam, foam, materials: {skin, suckMat, foamMat, wetMat}, tents};
 }

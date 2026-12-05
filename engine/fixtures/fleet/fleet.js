@@ -18,6 +18,10 @@ const here = new URL('./', import.meta.url), base = new URL('../../../', import.
 const S = await (await fetch(new URL('shots.json', here))).json();
 // SHIP-2 (opt-in, all of it behind S.rbx): ?old = the SHIP-1c picture (ships 1x, no rbxlook, no life, no pools, no CC0 textures) for the BEFORE column
 const QS = new URLSearchParams(location.search), OLD = QS.has('old'), RB = !OLD && S.rbx ? S.rbx : null;
+// KRAKEN-1d TIME OF DAY (opt-in ?tod=<preset>, data: tod.json): one CC0 pure-sky HDRI = environment + drawn sky, one sun matched to it, one exposure, fog only as a thin horizon line
+const TODS = QS.has('tod') ? await (await fetch(new URL('tod.json', here))).json() : null, TODN = TODS ? (QS.get('tod') && QS.get('tod') !== 'use' ? QS.get('tod') : TODS.use) : null;
+const TOD = TODS ? {name: TODN, ...TODS.presets[TODN], fog: TODS.fog, skyMax: TODS.skyMax, sunEl: TODS.sunEl, sunI: TODS.sunI, hullRefl: TODS.hullRefl} : null;
+const todOn = name => !!TOD && !!TOD.night === (name === 'night');   // a day preset drives every non-night light; a night preset drives the night light
 // SHIP-3 (owner: Volze contrast = realistic world, Roblox characters only): default = the 3 Poly Haven CC0 ships (renders/cache/ships, scripts/v2/ship-real-prep.js); ?roblox = the 3 Roblox ships (opt-in, the SHIP-2 picture); ?old = SHIP-1c
 const REAL = !OLD && !QS.has('roblox') && S.ships === 'real', LIST = REAL ? SHIPKIT.real : SHIPKIT.models;   // SHIP-3e LOOK5 RE-BASE: no ship-only grade / gain / wood grade / auto exposure; the ships are untouched Poly Haven PBR under one HDRI + one sun, graded only by the locked look5 post
 //   // ship-only saturation (1 = off): mixes the lit ship colour toward its luma before the sea fog; the crew never get it
@@ -26,7 +30,7 @@ const LIFE = {uLifeT: {value: 0}, uLifeA: {value: 0}}, HAZE = {uHazeK: {value: 0
 const SHAD = REAL && !!S.shadows;   // SHIP-3: one directional shadow map over the hero ship (close shots only) so the crew sit in the same sun + sail / mast shadows as the ships
 const renderer = new T.WebGLRenderer({antialias: false, preserveDrawingBuffer: true}); renderer.setPixelRatio(1); renderer.info.autoReset = false; if (SHAD) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; }
 document.body.appendChild(renderer.domElement);
-const rbxPost = {}, EXPO = {v: LOOK5.exposure ?? 1};   // SHIP-3e: ONE exposure for the whole fleet (look5 default), never per shot
+const rbxPost = {}, EXPO = {v: TOD?.exposure ?? LOOK5.exposure ?? 1};   // SHIP-3e: ONE exposure for the whole fleet (look5 default), never per shot
 const post = createPost(renderer);   // the style-lock look5 grade (docs/STYLE_LOCK.md)
 const scene = new T.Scene(), camera = new T.PerspectiveCamera(50, 9 / 16, .2, 8000); camera.rotation.order = 'YXZ'; scene.add(camera);
 const sunRays = () => { const L = rbxPost.rbxLight; if (!L) return; const d = OC.key.position.clone().normalize().multiplyScalar(4000).add(camera.position).project(camera);
@@ -320,12 +324,16 @@ const fill = new T.DirectionalLight('#c3cde0', 0); scene.add(fill); scene.add(fi
 // engine/episode.js) + ONE DirectionalLight sun (the ocean's own key light, OC.key) turned to the HDRI's sun direction, with shadows. The HDRI is never drawn (our dome is the background).
 // The HDRI is clamped at ENV.clamp (the sun disc would be counted twice: env + directional); its columns are shifted so its sun sits on the key azimuth. One exposure, no per-shot values.
 const ENV = {on: false, sun: null, tex: null, maps: new Map(), el: null, info: null};
-{ const man = await fetch(new URL('renders/cache/assets/manifest.json', base)).then(r => r.ok ? r.json() : null).catch(() => null), slot = S.env?.slot ?? 'ocean_golden', h = man?.hdri?.[slot];
+{ const man = await fetch(new URL('renders/cache/assets/manifest.json', base)).then(r => r.ok ? r.json() : null).catch(() => null), slot = TOD ? TOD.slot : S.env?.slot ?? 'ocean_golden', h = man?.hdri?.[slot];
   if (!h) errors.push('SHIP-3e: no HDRI in the CC0 cache for slot ' + slot); else {
     const {HDRLoader} = await import('three/addons/loaders/HDRLoader.js'), tx = await new HDRLoader().setDataType(T.HalfFloatType).loadAsync(new URL(`renders/cache/assets/${h.id}/${h.file}`, base).href),
       im = tx.image, w = im.width, hh = im.height, ch = im.data.length / (w * hh), D = im.data, f = v => T.DataUtils.fromHalfFloat(v), cl = S.env?.clamp ?? 12; let best = -1, bx = 0, by = 0, mean = 0;
     for (let y = 0; y < hh; y++) { const el = (.5 - (y + .5) / hh) * Math.PI; if (Math.abs(el) > 1.4) continue; for (let x = 0; x < w; x++) { const o = (y * w + x) * ch, l = f(D[o]) + f(D[o + 1]) + f(D[o + 2]); mean += l; if (l > best) { best = l; bx = x; by = y; } } }
     ENV.sun = {u: (bx + .5) / w, el: (.5 - (by + .5) / hh) * 180}; ENV.tex = {w, h: hh, ch, D, flipY: tx.flipY, format: tx.format, type: tx.type}; ENV.el = ENV.sun.el;
+    if (TOD) { const avg = (e0, e1) => { const c = [0, 0, 0]; let n = 0; for (let y = 0; y < hh; y++) { const el = (.5 - (y + .5) / hh) * 180; if (el < e0 || el > e1) continue; for (let x = 0; x < w; x += 2) { const o = (y * w + x) * ch; for (let q = 0; q < 3; q++) c[q] += Math.min(f(D[o + q]), 4); n++; } } return c.map(v => v / Math.max(1, n)); };
+      const sun = [0, 0, 0]; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const yy = Math.min(hh - 1, Math.max(0, by + dy)), xx = (bx + dx + w) % w, o = (yy * w + xx) * ch; for (let q = 0; q < 3; q++) sun[q] += f(D[o + q]); }
+      const hx = (c, norm) => { const m = norm ? Math.max(...c, 1e-6) : 1; return '#' + new T.Color().setRGB(...c.map(v => Math.min(1, v / m)), T.LinearSRGBColorSpace).getHexString(); };
+      ENV.tod = {name: TOD.name, slot: TOD.slot, sun: hx(sun, true), hor: hx(avg(0, 4)), top: hx(avg(55, 90)), url: `renders/cache/assets/${h.id}/${h.file}`}; }
     ENV.info = {id: h.id, file: h.file, url: h.url, w, h: hh, sunU: +ENV.sun.u.toFixed(3), sunEl: +ENV.sun.el.toFixed(1), peak: +(best / 3).toFixed(1), skyMean: +(mean / (3 * w * hh)).toFixed(3), clamp: cl}; } }
 // the environment for the key direction k (unit vector): clamp, shift the columns so the HDRI sun sits on the key azimuth, PMREM (cached by the shift)
 function envFor(k) { const E = ENV.tex; if (!E) return null; const {w, h, ch, D} = E, uK = Math.atan2(k[2], k[0]) / (2 * Math.PI) + .5, sh = Math.round((uK - ENV.sun.u) * w), key = ((sh % w) + w) % w;
@@ -341,14 +349,17 @@ const mergeLight = (b, o) => { const r = {...b, ...o}; for (const k of ['key', '
 async function useLight(name, fog = null) { const key = name + JSON.stringify(fog); lightNow.light = name;
   const LB = REAL && S.realLight?.[name] ? {...mergeLight(OCEAN.lights[name], S.realLight[name]), base: name} : OCEAN.lights[name];   // SHIP-3b: the golden-hour dusk of the realistic fleet (night untouched)
   if (REAL && name !== 'night' && ENV.el != null) LB.key = {...LB.key, el: Math.max(2, ENV.el)};   // SHIP-3e: the one sun takes the HDRI's own sun elevation
+  if (TOD) OC.setHullReflSoft(TOD.hullRefl ?? .45);   // KRAKEN-1d: soft hull reflections with any ?tod preset (the box reflection drew hard dark slabs on the sea)
+  if (todOn(name) && ENV.tod) { const E = ENV.tod; Object.assign(LB, {base: name, key: {...LB.key, color: E.sun, I: TOD.night ? LB.key.I : TOD.sunI}, fog: {...LB.fog, ...TOD.fog, color: E.hor},
+    sky: {...LB.sky, hdriUrl: E.url, sunLock: true, sunEl: TOD.sunEl, max: TOD.skyMax, hor: E.hor, top: E.top, clouds: {...(LB.sky?.clouds ?? {}), cover: 0}}}); }   // KRAKEN-1d: the preset's HDRI sky + sun + thin horizon fog
   const RL = RBL ? RBL[name] ?? RBL.dusk : null, atm = RL && RB.fogAtm ? atmosphereFog({...LB.fog, ...(fog ?? {})}, RL.atmosphere) : null;   // rbxlook Atmosphere: density / offset / haze / color → the fog the ships and the sea share (aerial perspective)
   if (lightNow.name !== key) { await OC.setLight(atm ? {...LB, base: name, fog: atm} : fog ? {...LB, base: name, fog: {...LB.fog, ...fog}} : LB === OCEAN.lights[name] ? name : LB); lightNow.name = key; }
-  if (REAL) { const day = name !== 'night' && !!ENV.tex; scene.environment = day ? envFor(OC.key.position.clone().normalize().toArray()) : null; if (day) OC.hemi.intensity = 0; }   // SHIP-3e: day / dusk = the HDRI + the one sun (no hemisphere, no fill); night = moon + fill + lanterns, no HDRI
+  if (REAL) { const day = (TOD ? todOn(name) : name !== 'night') && !!ENV.tex; scene.environment = day ? envFor(OC.key.position.clone().normalize().toArray()) : null; if (day) OC.hemi.intensity = 0; }   // SHIP-3e: day / dusk = the HDRI + the one sun (no hemisphere, no fill); night = moon + fill + lanterns, no HDRI
   { const pl = lanternPool('high', name); for (const q of pools) { q.m.material = poolMat; q.m.scale.setScalar(1); q.m.visible = true; } poolMat.opacity = pl.a; }
   for (const k of Object.keys(rbxPost)) delete rbxPost[k];
   if (RL) { const o = postOptions(RL, null); if (RB.post?.bloom) { rbxPost.bloomScale = o.bloomScale; rbxPost.threshold = o.threshold; } if (RB.post?.cc) rbxPost.cc = o.cc; if (RB.post?.rays) rbxPost.rbxLight = RL;
     HAZE.uHazeK.value = RB.haze ? RL.atmosphere.density * RB.haze.scale / 150 : 0; }   // haze: 1 - exp(-distance x density x scale / 150) toward the fog colour, ships only
-  { const F = (REAL && S.realLight?.fill?.[name]) || FILL[name] || FILL.dusk, a = F.az * Math.PI / 180, e = F.el * Math.PI / 180; fill.intensity = REAL && name !== 'night' ? 0 : F.I; fill.position.set(Math.sin(a) * Math.cos(e) * 500, Math.sin(e) * 500, Math.cos(a) * Math.cos(e) * 500); }
+  { const F = (REAL && S.realLight?.fill?.[name]) || FILL[name] || FILL.dusk, a = F.az * Math.PI / 180, e = F.el * Math.PI / 180; fill.intensity = REAL && (name !== 'night' || todOn(name)) ? 0 : F.I; fill.position.set(Math.sin(a) * Math.cos(e) * 500, Math.sin(e) * 500, Math.cos(a) * Math.cos(e) * 500); }
   const night = name === 'night'; for (const sh of ships) for (const l of sh.lanterns) { l.h.material.opacity = night ? .95 : name === 'dusk' ? .6 : .25; l.box.material.color.set(night ? '#ffe0a8' : '#e8c48a'); } }
 function aim(pos, target, fov) { camera.position.set(...pos); camera.fov = fov; camera.up.set(0, 1, 0); camera.lookAt(...target); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); }
 function setPitchYaw(pos, pitch, yaw, fov) { camera.position.set(...pos); camera.fov = fov; camera.rotation.set(pitch * Math.PI / 180, yaw * Math.PI / 180, 0, 'YXZ'); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); }
@@ -512,7 +523,7 @@ function frameCanvas(w, h) { const c2 = document.createElement('canvas'); c2.wid
 function frameStats(w = 270, h = 480) { const d = frameCanvas(w, h), n = w * h; let l = 0, l2 = 0, sat = 0; for (let i = 0; i < d.length; i += 4) { const R = d[i] / 255, G = d[i + 1] / 255, B = d[i + 2] / 255, g = .299 * R + .587 * G + .114 * B, mx = Math.max(R, G, B), mn = Math.min(R, G, B); l += g; l2 += g * g; if (mx > 0) sat += (mx - mn) / mx; }
   const m = l / n; return {luma: +m.toFixed(4), rms: +Math.sqrt(Math.max(0, l2 / n - m * m)).toFixed(4), sat: +(sat / n).toFixed(4)}; }
 // SHIP-3e: no auto exposure: one exposure (EXPO.v = look5 default) for every shot, nothing per shot
-async function autoExpo() { EXPO.v = LOOK5.exposure ?? 1; return null; }
+async function autoExpo() { EXPO.v = TOD?.exposure ?? LOOK5.exposure ?? 1; return null; }   // KRAKEN-1d: a ?tod preset brings its ONE exposure
 // lit wood pixels (wood-material id mask, unoccluded): circular mean hue (deg), mean saturation, share with hue < 15 or > 340 (pink / red), pixel count; "lit" = max channel >= .12, saturation >= .06
 function woodStats(w = 270, h = 480) { const d = frameCanvas(w, h), set = new Set(); for (const sh of ships) for (const g of [sh.full, sh.lod]) for (const q of g.children) if (q.userData.wood) set.add(q);
   const M = maskPixels(set, w, h); let n = 0, sx = 0, sy = 0, sat = 0, pink = 0, ls = 0;
@@ -565,7 +576,7 @@ window.__fleet = {
     placeShips(t, {shadows: true}); OC.update(t, camera); renderer.info.reset(); const t0 = performance.now(); { const hs = S.shots.find(q => q.id === 'HERO34'); draw(w, h, hs.size, camera.position.distanceTo(new T.Vector3(...W(hero, 0, hL.deckY, 0)))); } const png = shot(), ms = performance.now() - t0, sail = REAL && n % 2 === 0 ? sailLuma() : null, lk = n % 24 === 0 ? {...frameStats(), ...(REAL ? shipDark() : {}), ...(REAL ? seaStats() : {})} : null; return {png, ms, tris: tris(), sail, lk, expo: EXPO.v}; }},
   // floating as rendered: hull waterline vs the sea under the hull centre, every ship (fleet gate; the maths version runs in fleet-prep.js)
   float(t) { placeShips(t); return ships.map(s => ({i: s.i, model: s.model, y: s.pose.y, sea: st.heightAt(s.at[0], s.at[1], t), pitch: s.pose.pitch, roll: s.pose.roll})); },
-  OC, scene, ships, ready: !QS.has('kraken'),
+  OC, scene, ships, ready: !QS.has('kraken'), tod: () => TOD && {name: TOD.name, slot: TOD.slot, exposure: TOD.exposure, ...(ENV.tod ?? {}), hdrSun: st.hdrSun ?? null},
 };
 // KRAKEN-1b (opt-in `?kraken`): the tentacle kit (parts/kraken.js) in this scene, on this look5 path (the same HDRI env, sun, exposure, post); engine/fixtures/fleet/kraken.js
 if (QS.has('kraken')) { const {mountKraken} = await import('./kraken.js');

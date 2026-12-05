@@ -184,6 +184,12 @@
       "format": "hdr",
       "_doc": "SHIP-3e: the ONE fleet HDRI (scene.environment, never drawn): a golden-hour / bright-overcast CC0 sky with NO land (puresky = sky only, ground faded to the horizon colour); the fleet sun is turned to its sun direction"
     },
+    "sky_belfast": {"candidates": ["belfast_sunset_puresky"], "search": "", "format": "hdr", "_doc": "KRAKEN-1d sky test / time-of-day preset (engine/fixtures/fleet/tod.json)"},
+    "sky_qwantani_late": {"candidates": ["qwantani_late_afternoon_puresky"], "search": "", "format": "hdr", "_doc": "KRAKEN-1d sky test / time-of-day preset (engine/fixtures/fleet/tod.json)"},
+    "sky_table_mountain": {"candidates": ["table_mountain_1_puresky"], "search": "", "format": "hdr", "_doc": "KRAKEN-1d sky test / time-of-day preset (engine/fixtures/fleet/tod.json)"},
+    "sky_syferfontein": {"candidates": ["syferfontein_6d_clear_puresky"], "search": "", "format": "hdr", "_doc": "KRAKEN-1d sky test / time-of-day preset (engine/fixtures/fleet/tod.json)"},
+    "sky_qwantani_morning": {"candidates": ["qwantani_mid_morning_puresky"], "search": "", "format": "hdr", "_doc": "KRAKEN-1d sky test / time-of-day preset (engine/fixtures/fleet/tod.json)"},
+    "sky_moonrise": {"candidates": ["qwantani_moonrise_puresky"], "search": "", "format": "hdr", "_doc": "KRAKEN-1d sky test / time-of-day preset (engine/fixtures/fleet/tod.json)"},
     "street_late": {
       "candidates": [
         "venice_sunset",

@@ -295,7 +295,7 @@ uniform vec4 ocLanG[OC_MAXL / 8 + 1]; uniform vec4 ocWkG[OC_MAXK / 8 + 1]; unifo
 #endif
 #ifdef OC_FFT
 precision highp sampler2DArray;
-uniform float ocFLr; uniform float ocFWr; uniform vec2 ocHullK;   // SEA-1d culls: lantern reach (studs), extra hull reach for still hulls (contact foam, shadow, reflection)
+uniform float ocFLr; uniform float ocFWr; uniform vec2 ocHullK; uniform vec2 ocHullSoft;   // KRAKEN-1d opt-in setHullReflSoft(k): x = 1 on, y = the hull's share of the reflection   // SEA-1d culls: lantern reach (studs), extra hull reach for still hulls (contact foam, shadow, reflection)
 uniform sampler2DArray ocFFT; uniform vec4 ocFT[2]; uniform vec4 ocFTp; uniform vec4 ocFM; uniform vec4 ocFM2; uniform vec4 ocFK; uniform vec4 ocFK2;
 // ocFT[j] = (tile studs, cos, sin, time offset) · ocFTp = (loop period s, frames, slopeK, slope variance) · ocFM = (slick, gust, row length, row width studs)
 // ocFM2 = (drift u, drift v, outside K, windrow foam) · ocFK = (path lo, hi, whitecap lo, hi) · ocFK2 = (lantern path lo, hi, gain A, gain B)
@@ -315,11 +315,12 @@ vec2 ocFold(float tt, float f, float ck) { float Jx = 1., Jz = 1., Jxz = 0., h =
 float ocGGX(vec3 N, vec3 V, vec3 L, float a) { vec3 H = normalize(L + V); float nh = max(dot(N, H), 0.), nl = max(dot(N, L), 0.), nv = max(dot(N, V), 1e-3), a2 = a * a;
   float d = nh * nh * (a2 - 1.) + 1., D = a2 / (3.14159 * d * d), F = .02 + .98 * pow(1. - max(dot(V, H), 0.), 5.), k = a * .5, vis = 1. / (4. * (nl * (1. - k) + k) * (nv * (1. - k) + k));
   return D * F * vis * nl; }
+float ocHullIn = 0.;   // KRAKEN-1d: the reflected ray's path length inside the last hull box (soft edges)
 // ray (o, d) against the above-water box of hull i (local frame: u forward, v port); returns the hit distance or -1
 float ocHullHit(vec3 o, vec3 d, int i) { vec4 w = ocWake[i], w2 = ocWake2[i]; vec2 fwd = vec2(sin(w.z), cos(w.z)), prt = vec2(fwd.y, -fwd.x); vec2 rel = o.xz - w.xy;
   vec3 lo = vec3(dot(rel, prt), o.y - w2.w, dot(rel, fwd)), ld = vec3(dot(d.xz, prt), d.y, dot(d.xz, fwd)), hb = vec3(w2.x * .5, w2.z, w2.y * .5 + w2.x * .35);
   vec3 inv = 1. / (ld + sign(ld) * 1e-5 + 1e-6), t1 = (vec3(-hb.x, -.2, -hb.z) - lo) * inv, t2 = (vec3(hb.x, hb.y, hb.z) - lo) * inv, tn = min(t1, t2), tf = max(t1, t2);
-  float a = max(max(tn.x, tn.y), tn.z), b = min(min(tf.x, tf.y), tf.z); return (b > max(a, 0.) && a < 90.) ? max(a, 0.) : -1.; }
+  float a = max(max(tn.x, tn.y), tn.z), b = min(min(tf.x, tf.y), tf.z); ocHullIn = b - max(a, 0.); return (b > max(a, 0.) && a < 90.) ? max(a, 0.) : -1.; }
 void main() {
   vec2 q = ocWarp(vP0); float f = ocFade(vP0), ck = ocCalmK(vP0), fw = length(fwidth(vP0));
   // SHIP-1b speed: above water, a pixel the horizon fog covers completely is the fog colour whatever the water does (ocFog mixes by exactly 1): skip the shading
@@ -413,7 +414,8 @@ void main() {
       #ifdef OC_FFT
       if (dot(vW.xz - ocWake[i].xy, vW.xz - ocWake[i].xy) > ocD(ocWake2[i].y * .5 + ocWake2[i].z / max(R.y, .05) + 2.)) continue;   // the reflected ray cannot reach that hull
       #endif
-      float th = ocHullHit(vW, R, i); if (th >= 0.) { refl = ocHullCol * (.55 + .45 * smoothstep(0., 1.5, vW.y + R.y * th - ocWake2[i].w)); break; } }
+      float th = ocHullHit(vW, R, i); if (th >= 0.) { vec3 hc = ocHullCol * (.55 + .45 * smoothstep(0., 1.5, vW.y + R.y * th - ocWake2[i].w));
+        if (ocHullSoft.x > .5) { refl = mix(refl, max(hc, refl * .55), ocHullSoft.y * smoothstep(0., 6., ocHullIn) * (1. - smoothstep(25., 70., th))); } else refl = hc; break; } }   // KRAKEN-1d soft: a feathered, partial, near-only hull reflection (no hard dark slabs)
     // 3. height ramp: troughs deep teal, crests lighter + greener (thin water lit through), diffuse light shades the slopes (luminance only: the hue stays)
     float nl = dot(N0, ocKeyDir), lum = dot(ocKeyCol, vec3(.2126, .7152, .0722));
     float tilt = clamp(nl - ocKeyDir.y, -.35, .35) / max(length(ocKeyDir.xz), .2);   // the swell's slope toward the key (luminance only: the hue stays teal)
@@ -469,7 +471,7 @@ export async function createOcean(T, scene, renderer, spec = {}, {base = null} =
   u('ocNear', .2); u('ocFwd', new T.Vector3(0, 0, -1)); u('ocUnderMode', 0); u('ocFogCol', new T.Color()); u('ocFogP', new T.Vector3()); u('ocUnderCol', new T.Color()); u('ocUnderFar', 50);
   u('ocKeyDir', new T.Vector3()); u('ocKeyCol', new T.Color()); u('ocGlow', 0);
   { const E = spec.look?.sea1e === true ? OCEAN.sea1e : spec.look?.sea1e ? {...OCEAN.sea1e, ...spec.look.sea1e} : null; u('ocS1', E ? new T.Vector4(E.coolClouds, E.fogSoft, E.fogSky, E.streaks) : new T.Vector4()); u('ocFogSky', new T.Color()); u('ocS1Perf', new T.Vector2(spec.look?.hullRefl === false ? 0 : 1, 0)); }
-  u('ocSkyTex', null); u('ocHullK', new T.Vector2(1, 0)); u('ocSkyMax', 1e6); u('ocSkyHdr', 0); u('ocSkyK', 1); u('ocSkyRot', 0); u('ocSkyTint', new T.Color()); u('ocSkyTop', new T.Color()); u('ocSkyHor', new T.Color()); u('ocDisc', new T.Vector3()); u('ocStars', 0); u('ocCloud', new T.Vector4()); u('ocCloudCol', new T.Color()); u('ocReflK', .75); u('ocResid', st.sea.resid ?? .6); u('ocSpecK', 1);
+  u('ocSkyTex', null); u('ocHullK', new T.Vector2(1, 0)); u('ocHullSoft', new T.Vector2(0, 1)); u('ocSkyMax', 1e6); u('ocSkyHdr', 0); u('ocSkyK', 1); u('ocSkyRot', 0); u('ocSkyTint', new T.Color()); u('ocSkyTop', new T.Color()); u('ocSkyHor', new T.Color()); u('ocDisc', new T.Vector3()); u('ocStars', 0); u('ocCloud', new T.Vector4()); u('ocCloudCol', new T.Color()); u('ocReflK', .75); u('ocResid', st.sea.resid ?? .6); u('ocSpecK', 1);
   u('ocDeep', new T.Color()); u('ocScatter', new T.Color()); u('ocFoamCol', new T.Color()); u('ocAmb', new T.Color()); u('ocFoamJ', new T.Vector2(...st.sea.foam)); u('ocAmpSum', st.ampSum);
   u('ocRippleK', st.sea.ripple ?? .5); u('ocLan', Array.from({length: MAXL}, () => new T.Vector4())); u('ocLanCol', Array.from({length: MAXL}, () => new T.Color())); u('ocLanN', 0);
   u('ocWake', Array.from({length: OCEAN.maxWakes}, () => new T.Vector4())); u('ocWake2', Array.from({length: OCEAN.maxWakes}, () => new T.Vector4())); u('ocWakeN', 0); u('ocSwirlK', 0);
@@ -508,13 +510,14 @@ export async function createOcean(T, scene, renderer, spec = {}, {base = null} =
     U.ocDeep.value.copy(col3(T, Wc.deep)); U.ocScatter.value.copy(col3(T, Wc.scatter)); U.ocFoamCol.value.copy(col3(T, Wc.foam));
     U.ocAmb.value.copy(col3(T, L.amb)).multiplyScalar(L.ambI * (Wc.amb ?? .7)); U.ocHullCol.value.copy(col3(T, L.water.hull ?? '#4f3a2b')).multiply(col3(T, L.amb)).multiplyScalar(L.ambI * .7);
     U.ocSkyHdr.value = 0; st.skyFallback = null;
-    if (L.sky.hdri && base) { try { if (!HDR[L.sky.hdri]) { const {HDRLoader} = await import('three/addons/loaders/HDRLoader.js'); const tx = await new HDRLoader().setDataType(T.HalfFloatType).loadAsync(new URL('assets/hdri/' + L.sky.hdri, base).href);
-        tx.minFilter = tx.magFilter = T.LinearFilter; tx.generateMipmaps = false; tx.wrapS = T.RepeatWrapping; HDR[L.sky.hdri] = tx; } U.ocSkyTex.value = HDR[L.sky.hdri]; U.ocSkyHdr.value = 1; }
-      catch (e) { st.skyFallback = `hdri ${L.sky.hdri}: gradient (${e.message})`; } }
+    const HK = L.sky.hdriUrl ?? L.sky.hdri;   // KRAKEN-1d opt-in sky.hdriUrl: an HDRI anywhere under base (e.g. the CC0 cache)
+    if (HK && base) { try { if (!HDR[HK]) { const {HDRLoader} = await import('three/addons/loaders/HDRLoader.js'); const tx = await new HDRLoader().setDataType(T.HalfFloatType).loadAsync(new URL(L.sky.hdriUrl ?? 'assets/hdri/' + L.sky.hdri, base).href);
+        tx.minFilter = tx.magFilter = T.LinearFilter; tx.generateMipmaps = false; tx.wrapS = T.RepeatWrapping; HDR[HK] = tx; } U.ocSkyTex.value = HDR[HK]; U.ocSkyHdr.value = 1; }
+      catch (e) { st.skyFallback = `hdri ${HK}: gradient (${e.message})`; } }
     U.ocSkyMax.value = L.sky.max ?? 1e6; st.hdrSun = null;
     const hdrLoaded = U.ocSkyHdr.value > .5;
     if (hdrLoaded && L.sky.sunLock) {   // SHIP-3b opt-in: the key light takes the HDRI's own sun elevation, the HDRI is turned so its sun sits on the key azimuth (one sun, real clouds around it)
-      const tx = HDR[L.sky.hdri], im = tx.image, w = im.width, h = im.height, ch = im.data.length / (w * h), D = im.data, f = v => T.DataUtils.fromHalfFloat(v); let best = -1, bx = 0, by = 0;
+      const tx = HDR[HK], im = tx.image, w = im.width, h = im.height, ch = im.data.length / (w * h), D = im.data, f = v => T.DataUtils.fromHalfFloat(v); let best = -1, bx = 0, by = 0;
       for (let y = 0; y < h; y++) { const el = (.5 - (y + .5) / h) * Math.PI; if (Math.abs(el) > 1.4) continue; for (let x = 0; x < w; x++) { const o = (y * w + x) * ch, l = D instanceof Uint16Array ? f(D[o]) + f(D[o + 1]) + f(D[o + 2]) : D[o] + D[o + 1] + D[o + 2]; if (l > best) { best = l; bx = x; by = y; } } }
       const v = tx.flipY ? 1 - (by + .5) / h : (by + .5) / h, uS = (bx + .5) / w, elS = Math.max(L.sky.sunEl?.[0] ?? 5, Math.min(L.sky.sunEl?.[1] ?? 30, (v - .5) * 180)); k = dirOf(L.key.az, elS);
       U.ocKeyDir.value.set(...k); U.ocSkyRot.value = uS - (Math.atan2(k[2], k[0]) / (2 * Math.PI) + .5); st.hdrSun = {u: +uS.toFixed(3), el: +((v - .5) * 180).toFixed(1), keyEl: +elS.toFixed(1), rot: +U.ocSkyRot.value.toFixed(3), peak: +best.toFixed(1)}; }
@@ -613,7 +616,7 @@ export async function createOcean(T, scene, renderer, spec = {}, {base = null} =
   return {state: st, mesh, sky, under, spray, key, hemi, uniforms: U, setLight, update, patch, setLanterns, setShips: s => { ships = s; },
     splash: (x, z, strength = 1, t0 = 0) => { st.splashes.push({x, z, t0, strength}); }, clearSplashes: () => { st.splashes = [...(st.splashes0 ?? [])]; }, setCalm: c => { st.calm = c ? {at: c.at ?? [0, 0], radius: c.radius ?? 40, k: c.k ?? OCEAN.calm.k} : null; }, setSwirl: s => { st.swirl = s ? {at: s.at ?? [0, 0], strength: s.strength ?? 0, radius: s.radius ?? OCEAN.swirl.radius, t0: s.t0 ?? 0} : null; },
     setFunnel: f => { st.funnel = f ? {at: f.at ?? [0, 0], radius: f.radius ?? 20, depth: f.depth ?? 0} : null; }, cam: () => camState,
-    setHullRefl: on => { U.ocS1Perf.value.x = on ? 1 : 0; }, setHullContact: on => { U.ocHullK.value.set(on ? 1 : 0, on ? 0 : 1); }, setCheapRefl: on => { U.ocS1Perf.value.y = on ? 1 : 0; },
+    setHullRefl: on => { U.ocS1Perf.value.x = on ? 1 : 0; }, setHullContact: on => { U.ocHullK.value.set(on ? 1 : 0, on ? 0 : 1); }, setHullReflSoft: k => { U.ocHullSoft.value.set(k == null ? 0 : 1, k ?? 1); }, setCheapRefl: on => { U.ocS1Perf.value.y = on ? 1 : 0; },
     setReach: (lan = null, hull = null) => { if (FFT) { U.ocFLr.value = lan ?? FFT.P.lanReach; U.ocFWr.value = hull ?? FFT.P.hullReach; } },
     install(sc = scene, cam = null) { const prev = sc.onBeforeRender; sc.onBeforeRender = (r, s, c, rt) => { prev?.(r, s, c, rt); update(st.t ?? 0, cam ?? c); }; },
     triangles: () => idx.length / 3};
