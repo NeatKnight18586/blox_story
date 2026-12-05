@@ -1,10 +1,10 @@
-stats {"ships":45,"ropes":158,"turns":2.855,"rOuter":400.9,"pitch":79.12428,"spacing":117.46764800000001,"models":"102012012102010120102010210120120120210120102","clashes":[],"spokes":{"ropes":158,"radialShare":0.038,"hist15":[11,18,25,63,37,4]},"perModel":[{"id":6456929842,"key":"working","trisFull":89676,"trisLod":12521,"lodRatio":0.14,"materials":12,"deck":78,"beam":15.81,"overallL":108.47},{"id":7137210839,"key":"pirate","trisFull":50266,"trisLod":11707,"lodRatio":0.233,"materials":12,"deck":78,"beam":22.45,"overallL":101.4},{"id":453235568,"key":"whitesail","trisFull":84004,"trisLod":10444,"lodRatio":0.124,"materials":13,"deck":78,"beam":15.93,"overallL":106.34}],"oceanTris":122880,"fft":{"n":256},"fftFallback":null,"skyFallback":null,"errors":[]}
-F1_dusk s/frame 5.887 tris 958731 calls 1375 full 32,15,31,33
+stats {"ships":45,"ropes":158,"turns":2.855,"rOuter":400.9,"pitch":79.12428,"spacing":117.46764800000001,"models":"102012012102010120102010210120120120210120102","clashes":[],"spokes":{"ropes":158,"radialShare":0.038,"hist15":[11,18,25,63,37,4]},"perModel":[{"id":6456929842,"key":"working","trisFull":89676,"trisLod":890,"lodRatio":0.01,"materials":12,"deck":78,"beam":15.81,"overallL":108.47},{"id":7137210839,"key":"pirate","trisFull":50266,"trisLod":3898,"lodRatio":0.078,"materials":12,"deck":78,"beam":22.45,"overallL":101.4},{"id":453235568,"key":"whitesail","trisFull":84004,"trisLod":8160,"lodRatio":0.097,"materials":13,"deck":78,"beam":15.93,"overallL":106.34}],"droppedTris":0,"oceanTris":122880,"fft":{"n":256},"fftFallback":null,"skyFallback":null,"errors":[]}
+F1_dusk s/frame 5.363 tris 364969 calls 1189 full 
 F1_dusk phone 390 x 693
-F1_night s/frame 6.186 tris 958731 calls 1375 full 32,15,31,33
-HERO34 s/frame 6.906 tris 319123 calls 138 full 0,11,12,27
-DECK s/frame 4.280 tris 432861 calls 347 full 12,28,0,11
-ROPE s/frame 5.565 tris 400252 calls 321 full 12,28,13,1
-flight {"fps":30,"frames":120,"w":1080,"h":1920,"wallSeconds":754.336,"gpuSPerFrame":6.232,"maxTris":657880}
+F1_night s/frame 5.665 tris 364859 calls 1180 full 
+HERO34 s/frame 5.057 tris 332596 calls 160 full 0,11,12,27
+DECK s/frame 3.550 tris 330664 calls 356 full 0,11,12,28
+ROPE s/frame 3.617 tris 387389 calls 333 full 0,1,12,28
+flight {"fps":30,"frames":120,"w":1080,"h":1920,"wallSeconds":721.042,"gpuSPerFrame":5.949,"maxTris":293602}
 floating (rendered) {"samples":360,"maxOffset":1.534,"maxTiltDeg":4.19,"bad":0,"verdict":"PASS"}
 page errors Failed to load resource: the server responded with a status of 404 (Not Found)
