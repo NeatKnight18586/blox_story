@@ -1,5 +1,5 @@
 {
- "loadSeconds": 3.11,
+ "loadSeconds": 2.601,
  "stats": {
   "layout": "spiralPetal",
   "ships": 45,
@@ -111,7 +111,7 @@
    "picked": 3,
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 5.663,
+   "sPerFrame": 4.045,
    "tris": 1991122,
    "calls": 1590,
    "fullShips": [
@@ -139,7 +139,7 @@
    "picked": 3,
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 5.944,
+   "sPerFrame": 4.242,
    "tris": 1991122,
    "calls": 1590,
    "fullShips": [
@@ -167,7 +167,7 @@
    "picked": 4,
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 8.896,
+   "sPerFrame": 6.631,
    "tris": 961694,
    "calls": 550,
    "fullShips": [
@@ -195,7 +195,7 @@
    "picked": 5,
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 10.765,
+   "sPerFrame": 8.059,
    "tris": 916364,
    "calls": 572,
    "fullShips": [
@@ -220,12 +220,12 @@
   },
   {
    "id": "ROPE",
-   "picked": 9,
+   "picked": 8,
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 4.28,
-   "tris": 381366,
-   "calls": 53,
+   "sPerFrame": 4.251,
+   "tris": 439490,
+   "calls": 81,
    "fullShips": [
     10,
     11,
@@ -239,9 +239,9 @@
      68.62351575093584
     ],
     "fwd": [
-     -0.02382156759707214,
-     0.14077644045620433,
-     0.9897547811097953
+     0.3156406412407602,
+     -0.04524842426226893,
+     0.947799327758204
     ],
     "fov": 58
    }
