@@ -44,6 +44,7 @@ jobs:
       run_ocean: ${{ steps.p.outputs.run_ocean }}
       run_fleet: ${{ steps.p.outputs.run_fleet }}
       run_shipcache: ${{ steps.p.outputs.run_shipcache }}
+      run_kraken: ${{ steps.p.outputs.run_kraken }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -254,11 +255,37 @@ jobs:
   # >= 3 ropes per ship, no spokes, floating 20 s). fleet.js renders 5 stills 1080x1920 (+ F1 at phone width 390), the 4 s drift (60 fps, 1080x1920),
   # the floating test as rendered and s/frame + triangles; fleet-sheet.py builds review/sea/fleet-sheet.png (<= 1600 px) + fleet-flight.mp4;
   # lookmetrics D-OCEAN-NIGHT on the 3 x 2 grid (D-OCEAN-WATER: open water stays exempt from blob + detail; no framecheck here).
+  # FARM SHARDING (owner rule, permanent): every render job is split into up to 20 parallel shards (the Free-plan concurrency cap), then stitched.
+  # fleet = 20 shards (5 AFTER stills, 5 BEFORE stills (?old), 10 life-clip slices of 24 frames); fleet-collect stitches them + the look / check / sheet steps.
   fleet:
     needs: [plan, gates]
     if: needs.plan.outputs.run_fleet == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: a-F1_dusk, cmd: 'node scripts/v2/fleet.js --stills renders/fleet --only F1_dusk --phone F1_dusk,F1_night --w 1080 --h 1920 --json renders/fleetjson/a-F1_dusk.json'}
+          - {name: a-F1_night, cmd: 'node scripts/v2/fleet.js --stills renders/fleet --only F1_night --phone F1_dusk,F1_night --w 1080 --h 1920 --json renders/fleetjson/a-F1_night.json --nofloat'}
+          - {name: a-HERO34, cmd: 'node scripts/v2/fleet.js --stills renders/fleet --only HERO34 --w 1080 --h 1920 --json renders/fleetjson/a-HERO34.json --nofloat'}
+          - {name: a-DECK, cmd: 'node scripts/v2/fleet.js --stills renders/fleet --only DECK --w 1080 --h 1920 --json renders/fleetjson/a-DECK.json --nofloat'}
+          - {name: a-ROPE, cmd: 'node scripts/v2/fleet.js --stills renders/fleet --only ROPE --w 1080 --h 1920 --json renders/fleetjson/a-ROPE.json --nofloat'}
+          - {name: b-F1_dusk, cmd: 'node scripts/v2/fleet.js --old --stills renders/fleet-old --only F1_dusk --w 1080 --h 1920 --json renders/fleetjson/b-F1_dusk.json --nofloat'}
+          - {name: b-F1_night, cmd: 'node scripts/v2/fleet.js --old --stills renders/fleet-old --only F1_night --phone F1_night --w 1080 --h 1920 --json renders/fleetjson/b-F1_night.json --nofloat'}
+          - {name: b-HERO34, cmd: 'node scripts/v2/fleet.js --old --stills renders/fleet-old --only HERO34 --w 1080 --h 1920 --json renders/fleetjson/b-HERO34.json --nofloat'}
+          - {name: b-DECK, cmd: 'node scripts/v2/fleet.js --old --stills renders/fleet-old --only DECK --w 1080 --h 1920 --json renders/fleetjson/b-DECK.json --nofloat'}
+          - {name: b-ROPE, cmd: 'node scripts/v2/fleet.js --old --stills renders/fleet-old --only ROPE --w 1080 --h 1920 --json renders/fleetjson/b-ROPE.json --nofloat'}
+          - {name: c-00, cmd: 'node scripts/v2/fleet.js --life renders/fleet-life --life-range 0-24 --fw 1080 --fh 1920 --json renders/fleetjson/c-00.json --nofloat'}
+          - {name: c-01, cmd: 'node scripts/v2/fleet.js --life renders/fleet-life --life-range 24-48 --fw 1080 --fh 1920 --json renders/fleetjson/c-01.json --nofloat'}
+          - {name: c-02, cmd: 'node scripts/v2/fleet.js --life renders/fleet-life --life-range 48-72 --fw 1080 --fh 1920 --json renders/fleetjson/c-02.json --nofloat'}
+          - {name: c-03, cmd: 'node scripts/v2/fleet.js --life renders/fleet-life --life-range 72-96 --fw 1080 --fh 1920 --json renders/fleetjson/c-03.json --nofloat'}
+          - {name: c-04, cmd: 'node scripts/v2/fleet.js --life renders/fleet-life --life-range 96-120 --fw 1080 --fh 1920 --json renders/fleetjson/c-04.json --nofloat'}
+          - {name: c-05, cmd: 'node scripts/v2/fleet.js --life renders/fleet-life --life-range 120-144 --fw 1080 --fh 1920 --json renders/fleetjson/c-05.json --nofloat'}
+          - {name: c-06, cmd: 'node scripts/v2/fleet.js --life renders/fleet-life --life-range 144-168 --fw 1080 --fh 1920 --json renders/fleetjson/c-06.json --nofloat'}
+          - {name: c-07, cmd: 'node scripts/v2/fleet.js --life renders/fleet-life --life-range 168-192 --fw 1080 --fh 1920 --json renders/fleetjson/c-07.json --nofloat'}
+          - {name: c-08, cmd: 'node scripts/v2/fleet.js --life renders/fleet-life --life-range 192-216 --fw 1080 --fh 1920 --json renders/fleetjson/c-08.json --nofloat'}
+          - {name: c-09, cmd: 'node scripts/v2/fleet.js --life renders/fleet-life --life-range 216-240 --fw 1080 --fh 1920 --json renders/fleetjson/c-09.json --nofloat'}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/farm-setup
@@ -274,21 +301,39 @@ jobs:
       - name: Fetch the 3 ships (key route); measure + scale + fleet gates; D6
         env: {ROBLOX_API_KEY: '${{ secrets.ROBLOX_API_KEY }}'}
         run: |
-          mkdir -p review/sea renders; rc=0
+          mkdir -p review/sea renders/fleetjson; rc=0
           node scripts/v2/roblox-fetch.js --ships --report renders/ships-fetch.json | tee review/sea/ships-fetch.txt
           node scripts/v2/fleet-prep.js --json review/sea/ships.json | tee review/sea/ships.txt || rc=1
           node tests/roblox-tracked.js | tee review/sea/fleet-d6.txt || rc=1
           exit $rc
-      - name: Ocean bake; 30 numbered camera candidates + gates; 5 best-guess stills 1080x1920 + F1 phone; floating as rendered (SHIP-1c, no drift this round)
-        run: |
-          python3 scripts/v2/ocean-bake.py
-          # SHIP-2: AFTER (rbxlook + 1.3x + life + pools + hero CC0 textures; fleet-prep --scale 1.3 wrote the scaled ships) then BEFORE (?old = SHIP-1c), same cameras; s/frame both in the json
-          node scripts/v2/fleet.js --stills renders/fleet --w 1080 --h 1920 --phone F1_dusk,F1_night --life renders/fleet-life --fw 1080 --fh 1920 --json review/sea/fleet.json | tee review/sea/fleet.txt
-          node scripts/v2/fleet.js --old --stills renders/fleet-old --w 1080 --h 1920 --phone F1_night --json review/sea/fleet-old.json | tee review/sea/fleet-old.txt
-      - name: Sheet (<= 1600 px), mp4 1080x1920, lookmetrics (D-OCEAN-NIGHT)
+      - name: Ocean bake
+        run: python3 scripts/v2/ocean-bake.py
+      - name: Shard ${{ matrix.name }}
+        run: ${{ matrix.cmd }} | tee renders/fleetjson/${{ matrix.name }}.txt
+      - name: Stage the shard (artifact root = the repo root; never assets/roblox)
         if: always()
+        run: mkdir -p out && cp -r --parents renders/fleet renders/fleet-old renders/fleet-life renders/fleetjson review/sea/ships* out/ 2>/dev/null || true; find out -type f | wc -l
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'fleetshard-${{ matrix.name }}', path: out, retention-days: 3}
+
+  fleet-collect:
+    needs: [plan, fleet]
+    if: always() && !cancelled() && needs.plan.outputs.run_fleet == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'fleetshard-*', merge-multiple: true, path: .}
+      - name: Stitch the shard reports; sheet (<= 1600 px), mp4 1080x1920, lookmetrics (D-OCEAN-NIGHT)
         run: |
-          rc=0
+          rc=0; ls renders/fleet renders/fleet-old | head -30; ls renders/fleet-life | wc -l
+          node scripts/v2/fleet-merge.js --in renders/fleetjson --prefix a- --out review/sea/fleet.json
+          node scripts/v2/fleet-merge.js --in renders/fleetjson --prefix b- --out review/sea/fleet-old.json
+          node scripts/v2/fleet-merge.js --in renders/fleetjson --prefix c- --out renders/fleet-life.json && node -e "const f='review/sea/fleet.json',a=JSON.parse(require('fs').readFileSync(f)),l=JSON.parse(require('fs').readFileSync('renders/fleet-life.json')).life;a.life=l;require('fs').writeFileSync(f,JSON.stringify(a,null,1))"
           python3 scripts/v2/fleet-look.py --before renders/fleet-old --after renders/fleet --out review/sea/fleet-look.png --phone review/sea/fleet-look-390.png --life renders/fleet-life --mp4 review/sea/fleet-life.mp4 || rc=1
           python3 scripts/v2/fleet-check.py --before renders/fleet-old --after renders/fleet --bj review/sea/fleet-old.json --aj review/sea/fleet.json --out review/sea/fleet-checks.json | tee review/sea/fleet-checks.txt || echo 'checks reported, see fleet-checks.txt'
           python3 scripts/v2/fleet-sheet.py --stills renders/fleet --out review/sea/fleet-sheet.png --grid renders/fleet-grid.png || rc=1
@@ -300,6 +345,86 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: fleet-out, path: out, retention-days: 3}
+
+  # KRAKEN-1a (keyword `kraken`): scan = Creator Store discovery (5 keywords) + fetch + digest + score -> the 8-model shortlist (cache only, D6; its own empty cache, saved under this run's key);
+  # render = ONE shard per shortlisted model (3/4 + close-up); collect = the labelled contact sheet <= 1600 px.
+  kraken-scan:
+    needs: [plan, gates]
+    if: needs.plan.outputs.run_kraken == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      ids: ${{ steps.scan.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {render: 'false', roblox: 'false'}
+      - name: This run's Roblox cache (starts empty; saved when the job ends; never committed, D6)
+        uses: actions/cache@v4
+        with: {path: assets/roblox, key: 'roblox-kraken-${{ github.run_id }}'}
+      - name: Discover (free models), fetch the candidates + the hero ship, scan, shortlist 8
+        id: scan
+        env: {ROBLOX_API_KEY: '${{ secrets.ROBLOX_API_KEY }}'}
+        run: |
+          mkdir -p review/sea
+          node scripts/v2/roblox-fetch.js --ships --discover --candidates --kw "kraken,giant octopus,sea monster,tentacle,leviathan" --per 6 --report review/sea/kraken-fetch.json | tee review/sea/kraken-fetch.txt
+          node scripts/v2/kraken-scan.js --out review/sea/kraken-shortlist.json | tee review/sea/kraken-scan.txt
+          node tests/roblox-tracked.js | tee review/sea/kraken-d6.txt
+      - name: Stage the shortlist (ids, names, numbers only)
+        if: always()
+        run: mkdir -p out && cp --parents review/sea/kraken-* out/ 2>/dev/null || true; ls out/review/sea
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: kraken-shortlist, path: out, retention-days: 3}
+
+  kraken-render:
+    needs: [plan, kraken-scan]
+    if: needs.plan.outputs.run_kraken == 'true' && needs.kraken-scan.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJson(needs.kraken-scan.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - uses: actions/download-artifact@v4
+        with: {name: kraken-shortlist, path: .}
+      - name: This run's Roblox cache (exact key from kraken-scan)
+        uses: actions/cache/restore@v4
+        with: {path: assets/roblox, key: 'roblox-kraken-${{ github.run_id }}', fail-on-cache-miss: true}
+      - name: Ocean bake, then candidate ${{ matrix.id }} (3/4 + close-up)
+        run: |
+          python3 scripts/v2/ocean-bake.py
+          node scripts/v2/kraken.js --id ${{ matrix.id }} --out renders/kraken
+      - name: Stage the shard
+        if: always()
+        run: mkdir -p out && cp -r --parents renders/kraken out/ 2>/dev/null || true; find out -type f
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'krakenshard-${{ matrix.id }}', path: out, retention-days: 3}
+
+  kraken-collect:
+    needs: [plan, kraken-scan, kraken-render]
+    if: always() && !cancelled() && needs.plan.outputs.run_kraken == 'true' && needs.kraken-scan.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}   # render stays on: it installs pillow for the sheet
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'kraken*', merge-multiple: true, path: .}
+      - name: The contact sheet (<= 1600 px)
+        run: python3 scripts/v2/kraken-sheet.py --shots renders/kraken --list review/sea/kraken-shortlist.json --out review/sea/kraken-candidates.png
+      - name: Stage (artifact root = the repo root)
+        if: always()
+        run: mkdir -p out && cp --parents review/sea/kraken-* out/ 2>/dev/null || true; ls out/review/sea
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: kraken-out, path: out, retention-days: 3}
 
   # SHIP-1c PLAN A (owner): `shipcache` uploads ONLY our processed ship cache (the digested item JSON + the per-ship frame <id>.ship.json we render from;
   # no original Roblox files, no textures) as a 1-day artifact, so a kit session can render the real models locally. The session downloads it into the
@@ -332,7 +457,7 @@ jobs:
         with: {name: shipcache, path: shipcache, retention-days: 1}
 
   collect:
-    needs: [plan, gates, golden, flight, move, lock, ocean, ocean-flight, ocean-gate, fleet]
+    needs: [plan, gates, golden, flight, move, lock, ocean, ocean-flight, ocean-gate, fleet, fleet-collect, kraken-scan, kraken-render, kraken-collect]
     if: always() && !cancelled() && needs.plan.outputs.collect == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -347,7 +472,7 @@ jobs:
       - name: Put the artifacts back in the tree; encode the flight
         run: |
           ls art 2>/dev/null || true
-          for d in art/*/; do case "$d" in art/flight-*|art/oceanframes-*|art/ocean-stills/) ;; *) cp -a "$d." ./ ;; esac; done
+          for d in art/*/; do case "$d" in art/flight-*|art/oceanframes-*|art/ocean-stills/|art/fleetshard-*|art/krakenshard-*|art/kraken-shortlist/) ;; *) cp -a "$d." ./ ;; esac; done
           if ls art/flight-*/ >/dev/null 2>&1; then mkdir -p renders/golden-flight; for d in art/flight-*/; do cp -a "$d." renders/golden-flight/; done
             ls renders/golden-flight | wc -l
             ffmpeg -y -loglevel error -framerate 60 -i renders/golden-flight/F%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart review/golden/S2-flight.mp4; fi
@@ -365,7 +490,7 @@ jobs:
         run: |
           git add review/golden review/move; [ -d review/sea ] && git add review/sea
           [ "${{ needs.ocean.result }}" = success ] && [ "${{ needs.ocean-gate.result }}" = success ] && node scripts/v2/farminputs.js stamp ocean
-          [ "${{ needs.fleet.result }}" = success ] && node scripts/v2/farminputs.js stamp fleet
+          [ "${{ needs.fleet.result }}" = success ] && [ "${{ needs.fleet-collect.result }}" = success ] && node scripts/v2/farminputs.js stamp fleet
           [ "${{ needs.golden.result }}" = success ] && [ "${{ needs.flight.result }}" = success ] && node scripts/v2/farminputs.js stamp golden
           [ "${{ needs.move.result }}" = success ] && node scripts/v2/farminputs.js stamp move
           [ "${{ needs.lock.result }}" = success ] && node scripts/v2/farminputs.js stamp lock
@@ -378,5 +503,5 @@ jobs:
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
           git diff --cached --quiet || { git commit -m "farm: review results (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: Red when any job failed
-        if: needs.gates.result == 'failure' || needs.golden.result == 'failure' || needs.flight.result == 'failure' || needs.move.result == 'failure' || needs.lock.result == 'failure' || needs.ocean.result == 'failure' || needs.ocean-flight.result == 'failure' || needs.ocean-gate.result == 'failure' || needs.fleet.result == 'failure'
+        if: needs.gates.result == 'failure' || needs.golden.result == 'failure' || needs.flight.result == 'failure' || needs.move.result == 'failure' || needs.lock.result == 'failure' || needs.ocean.result == 'failure' || needs.ocean-flight.result == 'failure' || needs.ocean-gate.result == 'failure' || needs.fleet.result == 'failure' || needs.fleet-collect.result == 'failure' || needs.kraken-scan.result == 'failure' || needs.kraken-render.result == 'failure' || needs.kraken-collect.result == 'failure'
         run: echo "a farm job failed - see its log and the committed review files" && exit 1

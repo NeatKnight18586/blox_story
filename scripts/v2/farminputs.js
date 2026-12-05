@@ -22,6 +22,8 @@ export const JOBS_OPT = {ocean: {stamp: 'review/sea/.inputs-ocean', files: [...C
   // SHIP-1b: the fleet kit review job, keyword `fleet` (fetches the 3 ships into the Roblox cache with the farm key, D6)
   fleet: {stamp: 'review/sea/.inputs-fleet', files: [...CORE, 'scripts/v2/fleet.js', 'scripts/v2/fleet-prep.js', 'scripts/v2/fleet-sheet.py', 'scripts/v2/cam-sheet.py', 'scripts/v2/ocean-bake.py', 'scripts/v2/lookmetrics.py', 'tests/roblox-tracked.js']},
   // SHIP-1c plan A: the processed ship cache as a 1-day artifact (keyword `shipcache`; never stamped, so it runs whenever asked)
+  // KRAKEN-1a: discovery + candidate sheet, keyword `kraken` (Roblox search + key fetch on the farm, cache only, D6)
+  kraken: {stamp: 'review/sea/.inputs-kraken', files: [...CORE, 'scripts/v2/kraken.js', 'scripts/v2/kraken-scan.js', 'scripts/v2/kraken-sheet.py', 'scripts/v2/ocean-bake.py', 'tests/roblox-tracked.js']},
   shipcache: {stamp: 'review/sea/.inputs-shipcache', files: ['scripts/v2/roblox-fetch.js', 'scripts/v2/fleet-prep.js', 'parts/shipkit.js', 'data/roblox.json']}};
 export function planOpt(line, now, stamped, name = 'ocean') { const force = /\bforce\b/.test(line), want = new RegExp(`\\b${name}\\b`).test(line), run = want && (force || !stamped[name] || stamped[name] !== now[name]);
   return {want, run, why: !want ? 'not requested' : run ? (force ? 'force' : !stamped[name] ? 'no earlier result' : 'inputs changed') : 'inputs unchanged: the committed result stands'}; }

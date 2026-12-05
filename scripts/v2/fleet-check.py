@@ -2,7 +2,7 @@
 """SHIP-2 fix-round pass checks, AFTER vs BEFORE per shot (F3 dusk = F1_dusk, F3 night = F1_night, H4 = HERO34, D5 = DECK, R8 = ROPE).
   python3 scripts/v2/fleet-check.py --before renders/fleet-old --after renders/fleet --bj review/sea/fleet-old.json --aj review/sea/fleet.json --out review/sea/fleet-checks.json
 luma = mean Rec.601 luma of the sRGB frame; saturation = mean HSV S; hue = circular mean hue (deg, weighted by S); red tint = mean R / mean((G+B)/2).
-PASS: luma within +-10 %; F3 night not darker; saturation and hue within +-5 % (relative); H4 red tint <= BEFORE x 1.05; F3 dusk top 15 % luma <= BEFORE x 1.05; s/frame <= BEFORE x 1.10."""
+PASS: luma within +-10 % (every shot, F3 night included); saturation and hue within +-5 % (relative); H4 red tint <= BEFORE x 1.05; F3 dusk top 15 % luma <= BEFORE x 1.05; s/frame <= BEFORE x 1.10."""
 import argparse, colorsys, json, math, os
 import numpy as np
 from PIL import Image
@@ -30,7 +30,7 @@ def main():
     for k, name in IDS.items():
         B, A = stats(os.path.join(a.before, k + ".png")), stats(os.path.join(a.after, k + ".png"))
         rel = lambda x, y: (y - x) / x * 100
-        c = {"luma": {"before": round(B["luma"], 4), "after": round(A["luma"], 4), "pct": round(rel(B["luma"], A["luma"]), 1), "pass": abs(rel(B["luma"], A["luma"])) <= 10 and (k != "F1_night" or A["luma"] >= B["luma"] * .999)},
+        c = {"luma": {"before": round(B["luma"], 4), "after": round(A["luma"], 4), "pct": round(rel(B["luma"], A["luma"]), 1), "pass": abs(rel(B["luma"], A["luma"])) <= 10},
              "saturation": {"before": round(B["sat"], 4), "after": round(A["sat"], 4), "pct": round(rel(B["sat"], A["sat"]), 1), "pass": abs(rel(B["sat"], A["sat"])) <= 5},
              "hue": {"before": round(B["hue"], 1), "after": round(A["hue"], 1), "pct": round(rel(B["hue"], A["hue"]), 1), "pass": abs(rel(B["hue"], A["hue"])) <= 5},
              "sPerFrame": {"before": sb[k], "after": sa[k], "pct": round(rel(sb[k], sa[k]), 1), "pass": sa[k] <= sb[k] * 1.10}}

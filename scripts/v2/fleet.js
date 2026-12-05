@@ -11,6 +11,8 @@ import {startServer} from './server.js';
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const OLD = process.argv.includes('--old'), LIFE = arg('--life', null);   // SHIP-2: --old = the SHIP-1c picture (BEFORE), --life dir = the 4 s H4 life clip frames (60 fps)
 const SMOKE = process.argv.includes('--smoke'), STILLS = arg('--stills', null), W = +arg('--w', 1080), H = +arg('--h', 1920), PHONE = arg('--phone', 'F1_dusk'), FLIGHT = arg('--flight', null), FW = +arg('--fw', 1080), FH = +arg('--fh', 1920), JSON_OUT = arg('--json', null), CANDS = arg('--cands', null), CW = +arg('--cw', 270), CH = +arg('--ch', 480), CJSON = arg('--cjson', null), CKINDS = arg('--ckinds', null);
+// farm sharding (owner rule): --only id,id = only those stills; --life-range a-b = only those life frames; --nofloat = skip the floating re-check (one shard runs it)
+const ONLY = arg('--only', null)?.split(','), LRANGE = (arg('--life-range', null) ?? '0-240').split('-').map(Number), NOFLOAT = process.argv.includes('--nofloat');
 const server = await startServer(process.cwd()), browser = await launch(), rep = JSON_OUT && existsSync(JSON_OUT) ? JSON.parse(readFileSync(JSON_OUT, 'utf8')) : {};
 const save = (f, png) => writeFileSync(f, Buffer.from(png.split(',')[1], 'base64'));
 let rc = 0;
@@ -29,6 +31,7 @@ try {
   if (STILLS) { mkdirSync(STILLS, {recursive: true}); rep.stills = [];
     const ids = await page.evaluate(() => window.__fleet.shots.map(s => s.id));
     for (let i = 0; i < ids.length; i++) {
+      if (ONLY && !ONLY.includes(ids[i])) continue;
       await page.evaluate(([i, w, h]) => window.__fleet.render(i, w, h), [i, W, H]); const r = await page.evaluate(([i, w, h]) => window.__fleet.render(i, w, h), [i, W, H]);
       const p = await page.evaluate(([i, w, h]) => window.__fleet.png(i, w, h), [i, W, H]); save(`${STILLS}/${ids[i]}.png`, p.png);
       rep.stills.push({id: ids[i], picked: p.picked, gate: p.gate, w: W, h: H, sPerFrame: +(r.ms / 1000).toFixed(3), tris: r.tris, calls: r.calls, fullShips: p.near, cam: p.cam}); console.log(ids[i], 's/frame', (r.ms / 1000).toFixed(3), 'tris', r.tris, 'calls', r.calls, 'full', p.near.join(','));
@@ -36,10 +39,10 @@ try {
   if (FLIGHT) { mkdirSync(FLIGHT, {recursive: true}); const F = await page.evaluate(() => ({fps: window.__fleet.flight.fps, frames: window.__fleet.flight.frames})), t1 = Date.now(); let ms = 0, tri = 0;
     for (let n = 0; n < F.frames; n++) { const r = await page.evaluate(([n, w, h]) => window.__fleet.flight.png(n, w, h), [n, FW, FH]); save(`${FLIGHT}/F${String(n).padStart(4, '0')}.png`, r.png); ms += r.ms; tri = Math.max(tri, r.tris); }
     rep.flight = {...F, w: FW, h: FH, wallSeconds: (Date.now() - t1) / 1000, gpuSPerFrame: +(ms / F.frames / 1000).toFixed(3), maxTris: tri}; console.log('flight', JSON.stringify(rep.flight)); }
-  if (LIFE) { mkdirSync(LIFE, {recursive: true}); let ms = 0; for (let n = 0; n < 240; n++) { const r = await page.evaluate(([n, w, h]) => window.__fleet.life.png(n, w, h), [n, FW, FH]); save(`${LIFE}/L${String(n).padStart(4, '0')}.png`, r.png); ms += r.ms; }
-    rep.life = {frames: 240, fps: 60, w: FW, h: FH, gpuSPerFrame: +(ms / 240 / 1000).toFixed(3)}; console.log('life', JSON.stringify(rep.life)); }
+  if (LIFE) { mkdirSync(LIFE, {recursive: true}); let ms = 0; for (let n = LRANGE[0]; n < LRANGE[1]; n++) { const r = await page.evaluate(([n, w, h]) => window.__fleet.life.png(n, w, h), [n, FW, FH]); save(`${LIFE}/L${String(n).padStart(4, '0')}.png`, r.png); ms += r.ms; }
+    rep.life = {frames: LRANGE[1] - LRANGE[0], range: LRANGE, fps: 60, w: FW, h: FH, gpuSPerFrame: +(ms / (LRANGE[1] - LRANGE[0]) / 1000).toFixed(3)}; console.log('life', JSON.stringify(rep.life)); }
   // floating as rendered: waterline within 2.5 studs of the sea under the hull centre (the hull plane averages 15 samples), tilt < 8°
-  { const out = []; for (let t = 0; t < 20; t += 2.5) out.push(...await page.evaluate(t => window.__fleet.float(t), t));
+  if (!NOFLOAT) { const out = []; for (let t = 0; t < 20; t += 2.5) out.push(...await page.evaluate(t => window.__fleet.float(t), t));
     const off = out.map(s => Math.abs(s.y - s.sea)), tilt = out.map(s => Math.max(Math.abs(s.pitch), Math.abs(s.roll)) * 180 / Math.PI), bad = out.filter((s, k) => off[k] > 2.5 || tilt[k] > 8 || !isFinite(s.y));
     rep.floatRendered = {samples: out.length, maxOffset: +Math.max(...off).toFixed(3), maxTiltDeg: +Math.max(...tilt).toFixed(2), bad: bad.length, verdict: bad.length ? 'FAIL' : 'PASS'}; console.log('floating (rendered)', JSON.stringify(rep.floatRendered)); if (bad.length) rc = 1; }
   rep.errors = errors.slice(0, 12); if (errors.length) console.log('page errors', errors.slice(0, 5).join(' | '));

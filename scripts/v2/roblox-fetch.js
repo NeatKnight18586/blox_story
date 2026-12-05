@@ -8,6 +8,7 @@
 //   node scripts/v2/roblox-fetch.js [--manifest data/roblox.json] [--cache assets/roblox] [--tse <dir>] [--report review/roblox/fetch.json]
 //   --verify   : key route only, one hair + one prop + one animation (manifest `verify`), every kind it reaches reported
 //   --discover : public catalog / toolbox search for candidate hairs + props → <cache>/candidates.json (the farm; never committed)
+//   --kw a,b,c [--per N] : (KRAKEN-1a, opt-in) toolbox keywords instead of the manifest's, N results each (default 4); the hair search is skipped
 //   --candidates: also fetch + digest the discovered candidates (for the curation sheet)
 //   --ships    : SHIP-1b, only the manifest `ships` (the 3 fleet models) → <cache>/items/<id>.json
 import {readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync} from 'node:fs';
@@ -174,13 +175,16 @@ async function getJson(url) { for (let k = 0; k < 5; k++) { try { const r = awai
 async function details(id) { const r = await getJson(`https://economy.roblox.com/v2/assets/${id}/details`); return r.j ? {name: r.j.Name, creator: r.j.Creator?.Name, verified: !!r.j.Creator?.HasVerifiedBadge, type: r.j.AssetTypeId, desc: (r.j.Description ?? '').slice(0, 80)} : {http: r.http}; }
 async function discover(M) {
   const out = {hair: [], prop: [], tries: []};
-  for (const url of M.discover.hairSearch) { const r = await getJson(url); out.tries.push({url, http: r.http, n: r.j?.data?.length ?? 0});
+  const KW = arg('--kw', null)?.split(',').map(x => x.trim()).filter(Boolean), PER = +arg('--per', 4);
+  for (const url of KW ? [] : M.discover.hairSearch) { const r = await getJson(url); out.tries.push({url, http: r.http, n: r.j?.data?.length ?? 0});
     for (const d of r.j?.data ?? []) if (!d.itemType || d.itemType === 'Asset') out.hair.push({id: d.id, name: d.name, creator: d.creatorName}); }
   // keep hair accessories only (AssetTypeId 41), with their real names + creators
   const hairs = []; for (const h of out.hair.slice(0, 40)) { await sleep(350); const d = await details(h.id); if (d.type === 41) hairs.push({...h, ...d}); } out.hair = hairs;
-  for (const kw of M.discover.propKeywords) {
-    const r = await getJson(`https://apis.roblox.com/toolbox-service/v1/marketplace/10?keyword=${encodeURIComponent(kw)}&limit=6`); out.tries.push({kw, http: r.http, n: r.j?.data?.length ?? 0});
-    for (const d of (r.j?.data ?? []).slice(0, 4)) { await sleep(350); out.prop.push({id: d.id, keyword: kw, ...(await details(d.id))}); }
+  for (const kw of KW ?? M.discover.propKeywords) {
+    const r = await getJson(`https://apis.roblox.com/toolbox-service/v1/marketplace/10?keyword=${encodeURIComponent(kw)}&limit=${Math.max(6, PER)}`); out.tries.push({kw, http: r.http, n: r.j?.data?.length ?? 0});
+    let hits = (r.j?.data ?? []).map(d => d.id);
+    if (!hits.length && KW) { const r2 = await getJson(`https://apis.roblox.com/toolbox-service/v2/assets:search?searchCategoryType=Model&query=${encodeURIComponent(kw)}&pageSize=${Math.max(6, PER)}`); out.tries.push({kw, via: 'v2 assets:search', http: r2.http, n: r2.j?.creatorStoreAssets?.length ?? 0}); hits = (r2.j?.creatorStoreAssets ?? []).map(d => d.asset?.id).filter(Boolean); }   // KRAKEN-1a fallback when the v1 search answers nothing
+    for (const id of hits.slice(0, PER)) { await sleep(350); out.prop.push({id, keyword: kw, ...(await details(id))}); }
   }
   const seen = new Set(); out.hair = out.hair.filter(h => !seen.has(h.id) && seen.add(h.id)).slice(0, 40);
   return out;
