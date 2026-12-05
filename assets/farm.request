@@ -1,1 +1,1 @@
-fleet force  # SHIP-3b fix round: 20 shards (5 stills + 9 D5 candidates + 14 life), D5 re-pick, sail/LOD/black fixes, hull box off, 15-20 crew, V1 light
+fleet force  # SHIP-3c final fix: 20 shards (5 stills + 15 life), sky dome (no HDRI land), exposure <= x1.3 + ship gain, D5 = cand 5, RMS light, night lift

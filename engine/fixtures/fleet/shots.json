@@ -44,8 +44,9 @@
    ],
    "expose": {
     "target": 0.47,
-    "min": 0.9,
-    "max": 3.2
+    "global": 1.15,
+    "min": 1,
+    "max": 4
    }
   },
   {
@@ -67,8 +68,8 @@
     2
    ],
    "lanternBoost": {
-    "halo": 3.5,
-    "I": 3
+    "halo": 4.5,
+    "I": 5
    }
   },
   {
@@ -85,8 +86,9 @@
    "shadows": true,
    "expose": {
     "target": 0.47,
-    "min": 0.9,
-    "max": 3.2
+    "global": 1.15,
+    "min": 1,
+    "max": 4
    }
   },
   {
@@ -98,7 +100,7 @@
    },
    "cand": [
     "DECK3",
-    "best"
+    4
    ],
    "candOld": [
     "DECK",
@@ -108,13 +110,16 @@
    "shadows": true,
    "expose": {
     "target": 0.47,
-    "min": 0.9,
-    "max": 3.2
+    "global": 1.15,
+    "min": 1,
+    "max": 4
    },
    "candRoblox": [
     "DECK2",
     "best"
-   ]
+   ],
+   "ownerPick": true,
+   "_override": "owner picked D5 = candidate 5 of d5-candidates.png (SHIP-3c); D-FLEET-CAM clearance still gated"
   },
   {
    "id": "ROPE",
@@ -131,8 +136,9 @@
    "shadows": true,
    "expose": {
     "target": 0.47,
-    "min": 0.9,
-    "max": 3.2
+    "global": 1.15,
+    "min": 1,
+    "max": 4
    }
   }
  ],
@@ -217,43 +223,61 @@
   "_doc2": "SHIP-3b: hullContact false = no pale foam box / softer shadow round the realistic hulls (ocean opt-in setHullContact)"
  },
  "realLight": {
-  "_doc": "SHIP-3b (owner, Volze V1: luma .38-.62 by LIGHT): golden-hour HDRI (Poly Haven-style venice sunset, real clouds), low warm sun locked to the HDRI sun, stronger sky fill + warm bounce on the hulls; auto exposure (shots.expose) lifts the rest. Night is untouched (D-OCEAN-NIGHT).",
+  "_doc": "SHIP-3c: venice HDRI lends only its sun elevation (hideHdri); visible sky = our dome with warm clouds; sun low (9 deg) + weaker ambient = deeper hull shadows; ship-only gain (uShipX) lifts the ships, the sea keeps its D-OCEAN-WATER colour; night: stronger moon + fill + lanterns",
   "dusk": {
    "key": {
-    "el": 14,
-    "color": "#ffc890",
-    "I": 3.6
+    "el": 9,
+    "color": "#ffbe82",
+    "I": 5.0
    },
    "amb": "#b9c6dc",
-   "ambI": 2.1,
+   "ambI": 1.5,
    "ground": "#a08468",
    "sky": {
     "hdri": "venice_sunset_1k.hdr",
-    "k": 1.05,
+    "k": 1,
     "max": 8,
     "sunLock": true,
+    "hideHdri": true,
     "sunEl": [
-     8,
-     24
+     7,
+     10
     ],
+    "top": "#4a6fa8",
+    "hor": "#f2b27a",
     "clouds": {
-     "cover": 0
+     "cover": 0.55,
+     "scale": 1.2,
+     "lit": 1,
+     "alpha": 0.9,
+     "color": "#e0b9a0"
     }
    },
    "fog": {
     "color": "#d8c1ae"
    },
    "water": {
-    "amb": 2.5,
-    "refl": 0.9
+    "amb": 1.6,
+    "refl": 0.85
    }
   },
   "fill": {
    "dusk": {
-    "I": 2.4,
+    "I": 1.5,
     "az": 68,
-    "el": 30
+    "el": 26
+   },
+   "night": {
+    "I": 0.9,
+    "az": 330,
+    "el": 40
    }
+  },
+  "night": {
+   "key": {
+    "I": 2.8
+   },
+   "ambI": 1.5
   }
  }
 }

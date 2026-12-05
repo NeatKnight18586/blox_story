@@ -512,11 +512,14 @@ export async function createOcean(T, scene, renderer, spec = {}, {base = null} =
         tx.minFilter = tx.magFilter = T.LinearFilter; tx.generateMipmaps = false; tx.wrapS = T.RepeatWrapping; HDR[L.sky.hdri] = tx; } U.ocSkyTex.value = HDR[L.sky.hdri]; U.ocSkyHdr.value = 1; }
       catch (e) { st.skyFallback = `hdri ${L.sky.hdri}: gradient (${e.message})`; } }
     U.ocSkyMax.value = L.sky.max ?? 1e6; st.hdrSun = null;
-    if (U.ocSkyHdr.value > .5 && L.sky.sunLock) {   // SHIP-3b opt-in: the key light takes the HDRI's own sun elevation, the HDRI is turned so its sun sits on the key azimuth (one sun, real clouds around it)
+    const hdrLoaded = U.ocSkyHdr.value > .5;
+    if (hdrLoaded && L.sky.sunLock) {   // SHIP-3b opt-in: the key light takes the HDRI's own sun elevation, the HDRI is turned so its sun sits on the key azimuth (one sun, real clouds around it)
       const tx = HDR[L.sky.hdri], im = tx.image, w = im.width, h = im.height, ch = im.data.length / (w * h), D = im.data, f = v => T.DataUtils.fromHalfFloat(v); let best = -1, bx = 0, by = 0;
       for (let y = 0; y < h; y++) { const el = (.5 - (y + .5) / h) * Math.PI; if (Math.abs(el) > 1.4) continue; for (let x = 0; x < w; x++) { const o = (y * w + x) * ch, l = D instanceof Uint16Array ? f(D[o]) + f(D[o + 1]) + f(D[o + 2]) : D[o] + D[o + 1] + D[o + 2]; if (l > best) { best = l; bx = x; by = y; } } }
       const v = tx.flipY ? 1 - (by + .5) / h : (by + .5) / h, uS = (bx + .5) / w, elS = Math.max(L.sky.sunEl?.[0] ?? 5, Math.min(L.sky.sunEl?.[1] ?? 30, (v - .5) * 180)); k = dirOf(L.key.az, elS);
       U.ocKeyDir.value.set(...k); U.ocSkyRot.value = uS - (Math.atan2(k[2], k[0]) / (2 * Math.PI) + .5); st.hdrSun = {u: +uS.toFixed(3), el: +((v - .5) * 180).toFixed(1), keyEl: +elS.toFixed(1), rot: +U.ocSkyRot.value.toFixed(3), peak: +best.toFixed(1)}; }
+    if (hdrLoaded && L.sky.hideHdri) U.ocSkyHdr.value = 0;   // SHIP-3c opt-in: the HDRI only lends its sun elevation; the visible sky + reflections stay our dome (no land / buildings from a city HDRI)
+    st.skyHdrVisible = U.ocSkyHdr.value > .5;
     key.color.copy(col3(T, L.key.color)); key.intensity = L.key.I; key.position.set(...k.map(v => v * 400)); hemi.color.copy(col3(T, L.amb)); hemi.groundColor.copy(col3(T, L.ground)); hemi.intensity = L.ambI;
     return st;
   }
