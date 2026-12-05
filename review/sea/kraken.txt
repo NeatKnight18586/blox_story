@@ -1,0 +1,10 @@
+KRAKEN-1b gates: PASS
+frames rendered: views 10/10 + phone True, motion 360/360 -> PASS
+hull: view hits {'TT0': 0, 'TT1': 0, 'TT2': 0, 'TT3': 0, 'MACRO': 0, 'D': 0, 'E': 0}, motion frames with a hit 0 (wrap-exempt frames 210), min gap views 2.63 motion 2.63 -> PASS
+splash: frames with a crossing 332, foam short [], ring short [], entry/exit events 8 -> PASS
+contrast (d): crew sat 0.3546 vs kraken sat 0.1439 -> PASS
+V1 luma (reported): TT0 0.5986, TT1 0.6994, TT2 0.5561, TT3 0.5508, MACRO 0.5049, EYE_OPEN 0.6275, EYE_BLINK 0.6055, EYE_LOOK 0.5822, D 0.4509, E 0.5518 | motion 0.547-0.550
+mp4: {'frames': 360, 'seconds': 6.0, 'size': [1080, 1920]}
+s/frame views {'TT0': 0.636, 'TT1': 4.577, 'TT2': 0.002, 'TT3': 0.679, 'MACRO': 0.002, 'EYE_OPEN': 0.523, 'EYE_BLINK': 0.002, 'EYE_LOOK': 0.002, 'D': 10.118, 'E': 0.708}, motion 10.062
+env: {'id': 'belfast_sunset_puresky', 'file': 'belfast_sunset_puresky_1k.hdr', 'url': 'https://polyhaven.com/a/belfast_sunset_puresky', 'w': 1024, 'h': 512, 'sunU': 0.605, 'sunEl': 1.9, 'peak': 23.8, 'skyMean': 0.914, 'clamp': 12}
+errors: []

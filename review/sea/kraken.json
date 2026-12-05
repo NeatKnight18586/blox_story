@@ -1,0 +1,465 @@
+{
+ "kit": {
+  "spec": {
+   "L": 304.20000000000005,
+   "R0": 17.065,
+   "n": 68,
+   "rigBones": 17,
+   "tipR": 0.32,
+   "suckers": 200,
+   "source": "Octopus rig by Dirk.z (CC-BY-4.0), https://sketchfab.com/3d-models/octopus-rig-48f40cb3dfd5473fbb200cf1dcd7b944"
+  },
+  "mast": {
+   "x": -0.19564415514469147,
+   "z": -37.142433166503906,
+   "r": 2.2876382038084913,
+   "n": 1112
+  },
+  "places": {
+   "open": [
+    -523.5137726337448,
+    -99.66560786884689
+   ],
+   "heroAnchor": [
+    -143.08723570119113,
+    -47.29915365521148
+   ],
+   "nbAnchor": [
+    -144.36021663518812,
+    -55.28365071426736
+   ],
+   "mastTarget": {
+    "at": [
+     -185.1091946112415,
+     -71.44774067334065
+    ],
+    "y0": 24.034001944424467,
+    "r": 2.2876382038084913,
+    "from": [
+     -144.36021663518812,
+     -55.28365071426736
+    ],
+    "dir": 1
+   },
+   "sideAway": 1,
+   "nbSideCam": -1
+  },
+  "views": [
+   "TT0",
+   "TT1",
+   "TT2",
+   "TT3",
+   "MACRO",
+   "EYE_OPEN",
+   "EYE_BLINK",
+   "EYE_LOOK",
+   "D",
+   "E"
+  ],
+  "solve": {
+   "heroPick": {
+    "lx": -23.68194262688065,
+    "lz": -88.38221310544975,
+    "oa": 195,
+    "off": 8,
+    "yaw": 0,
+    "pose": {
+     "out": 0.5,
+     "lean": 14,
+     "curl": 170,
+     "bias": 2.4,
+     "twist": 30,
+     "sway": 4
+    },
+    "hits": 0,
+    "inFrame": 0.475,
+    "hid": 0,
+    "minGap": 1000000000,
+    "score": 0.475
+   },
+   "heroTried": 117,
+   "heroOk": 117,
+   "nbPick": {
+    "lx": 9.919639073093561e-15,
+    "lz": -81,
+    "oa": 180,
+    "off": 6,
+    "d": 43.858003205686636,
+    "yaw": 0,
+    "hits": 0,
+    "minGap": 2.63,
+    "fail": null
+   },
+   "nbTried": 19,
+   "nbFails": [
+    [
+     180,
+     6,
+     0,
+     null
+    ],
+    [
+     195,
+     6,
+     0,
+     {
+      "t": 4,
+      "s": 0.535,
+      "r": 10,
+      "local": [
+       27.3,
+       19.9,
+       -57.3
+      ],
+      "gap": 2.8,
+      "ship": 14,
+      "inside": true
+     }
+    ],
+    [
+     195,
+     6,
+     -35,
+     {
+      "t": 4,
+      "s": 0.535,
+      "r": 10,
+      "local": [
+       27.3,
+       19.9,
+       -57.3
+      ],
+      "gap": 2.8,
+      "ship": 14,
+      "inside": true
+     }
+    ],
+    [
+     195,
+     6,
+     35,
+     {
+      "t": 4,
+      "s": 0.535,
+      "r": 10,
+      "local": [
+       27.3,
+       19.9,
+       -57.3
+      ],
+      "gap": 2.8,
+      "ship": 14,
+      "inside": true
+     }
+    ],
+    [
+     180,
+     16,
+     0,
+     null
+    ],
+    [
+     195,
+     16,
+     0,
+     {
+      "t": 4,
+      "s": 0.535,
+      "r": 10,
+      "local": [
+       27.6,
+       18.7,
+       -57.6
+      ],
+      "gap": 2.8,
+      "ship": 14,
+      "inside": true
+     }
+    ],
+    [
+     195,
+     16,
+     -35,
+     {
+      "t": 4,
+      "s": 0.535,
+      "r": 10,
+      "local": [
+       27.6,
+       18.7,
+       -57.6
+      ],
+      "gap": 2.8,
+      "ship": 14,
+      "inside": true
+     }
+    ],
+    [
+     195,
+     16,
+     35,
+     {
+      "t": 4,
+      "s": 0.535,
+      "r": 10,
+      "local": [
+       27.6,
+       18.7,
+       -57.6
+      ],
+      "gap": 2.8,
+      "ship": 14,
+      "inside": true
+     }
+    ],
+    [
+     165,
+     16,
+     0,
+     null
+    ],
+    [
+     0,
+     6,
+     0,
+     null
+    ],
+    [
+     345,
+     6,
+     0,
+     {
+      "t": 5,
+      "s": 0.591,
+      "r": 9.3,
+      "local": [
+       27.3,
+       14.7,
+       -34.9
+      ],
+      "gap": 2.74,
+      "ship": 14,
+      "inside": true
+     }
+    ],
+    [
+     345,
+     6,
+     -35,
+     {
+      "t": 5,
+      "s": 0.591,
+      "r": 9.3,
+      "local": [
+       27.3,
+       14.7,
+       -34.9
+      ],
+      "gap": 2.74,
+      "ship": 14,
+      "inside": true
+     }
+    ]
+   ]
+  }
+ },
+ "gates": {
+  "framesRendered": {
+   "views": 10,
+   "phone": true,
+   "motionFrames": 360,
+   "need": {
+    "views": 10,
+    "motion": 360
+   },
+   "pass": true
+  },
+  "hull": {
+   "viewHits": {
+    "TT0": 0,
+    "TT1": 0,
+    "TT2": 0,
+    "TT3": 0,
+    "MACRO": 0,
+    "D": 0,
+    "E": 0
+   },
+   "motionHitFrames": 0,
+   "motionWrapExemptFrames": 210,
+   "minGapViews": 2.63,
+   "minGapMotion": 2.63,
+   "pass": true
+  },
+  "splash": {
+   "framesWithCrossings": 332,
+   "framesFoamShort": [],
+   "framesRingShort": [],
+   "entryExitEvents": [
+    [
+     "entry",
+     0.04
+    ],
+    [
+     "entry",
+     4.95
+    ],
+    [
+     "entry",
+     4.96
+    ],
+    [
+     "entry",
+     5.21
+    ],
+    [
+     "exit",
+     4.97
+    ],
+    [
+     "exit",
+     4.98
+    ],
+    [
+     "exit",
+     5.4
+    ],
+    [
+     "exit",
+     5.57
+    ]
+   ],
+   "views": {
+    "TT0": {
+     "crossings": 1,
+     "foam": 1,
+     "splashes": 0,
+     "entries": 0,
+     "covered": 0
+    },
+    "TT1": {
+     "crossings": 1,
+     "foam": 1,
+     "splashes": 0,
+     "entries": 0,
+     "covered": 0
+    },
+    "TT2": {
+     "crossings": 1,
+     "foam": 1,
+     "splashes": 0,
+     "entries": 0,
+     "covered": 0
+    },
+    "TT3": {
+     "crossings": 1,
+     "foam": 1,
+     "splashes": 0,
+     "entries": 0,
+     "covered": 0
+    },
+    "MACRO": {
+     "crossings": 1,
+     "foam": 1,
+     "splashes": 0,
+     "entries": 0,
+     "covered": 0
+    },
+    "D": {
+     "crossings": 1,
+     "foam": 1,
+     "splashes": 0,
+     "entries": 0,
+     "covered": 0
+    },
+    "E": {
+     "crossings": 1,
+     "foam": 1,
+     "splashes": 16,
+     "entries": 1,
+     "covered": 1
+    }
+   },
+   "pass": true
+  },
+  "contrastD": {
+   "D": {
+    "crew": {
+     "px": 28982,
+     "sat": 0.3546,
+     "luma": 0.5891
+    },
+    "kraken": {
+     "px": 72126,
+     "sat": 0.1439,
+     "luma": 0.5249
+    },
+    "pass": true
+   },
+   "pass": true
+  },
+  "v1luma": {
+   "views": {
+    "TT0": 0.5986,
+    "TT1": 0.6994,
+    "TT2": 0.5561,
+    "TT3": 0.5508,
+    "MACRO": 0.5049,
+    "EYE_OPEN": 0.6275,
+    "EYE_BLINK": 0.6055,
+    "EYE_LOOK": 0.5822,
+    "D": 0.4509,
+    "E": 0.5518
+   },
+   "motion": [
+    0.5503,
+    0.5492,
+    0.5481,
+    0.5478,
+    0.5474,
+    0.5481,
+    0.5492,
+    0.5494,
+    0.5493,
+    0.5492,
+    0.5481,
+    0.5479
+   ],
+   "note": "V1 luma = mean gray (lookmetrics definition), reported only"
+  }
+ },
+ "mp4": {
+  "frames": 360,
+  "seconds": 6.0,
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "sPerFrame": {
+  "TT0": 0.636,
+  "TT1": 4.577,
+  "TT2": 0.002,
+  "TT3": 0.679,
+  "MACRO": 0.002,
+  "EYE_OPEN": 0.523,
+  "EYE_BLINK": 0.002,
+  "EYE_LOOK": 0.002,
+  "D": 10.118,
+  "E": 0.708
+ },
+ "motionSPerFrame": 10.062,
+ "errors": [],
+ "env": {
+  "id": "belfast_sunset_puresky",
+  "file": "belfast_sunset_puresky_1k.hdr",
+  "url": "https://polyhaven.com/a/belfast_sunset_puresky",
+  "w": 1024,
+  "h": 512,
+  "sunU": 0.605,
+  "sunEl": 1.9,
+  "peak": 23.8,
+  "skyMean": 0.914,
+  "clamp": 12
+ },
+ "verdict": "PASS"
+}
