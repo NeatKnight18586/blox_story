@@ -1,5 +1,5 @@
 {
- "loadSeconds": 3.492,
+ "loadSeconds": 3.467,
  "stats": {
   "layout": "spiralPetal",
   "ships": 45,
@@ -111,9 +111,42 @@
   {
    "id": "F1_dusk",
    "picked": 3,
+   "gate": {
+    "kind": "F1",
+    "k": 3,
+    "note": "pitch -58 width 0.9",
+    "cam": {
+     "p": [
+      49.63901588339376,
+      866.5468765629658,
+      516.1666915176729
+     ],
+     "fwd": [
+      0,
+      -0.848048096156426,
+      -0.5299192642332049
+     ],
+     "fov": 60
+    },
+    "clear": 99,
+    "thin": 99,
+    "inside": false,
+    "subject": 0.127,
+    "edges": [
+     -0.926,
+     0.874
+    ],
+    "widthShare": 0.9,
+    "distance": 1021.8,
+    "fog": {
+     "near": 1220.7800292024522,
+     "far": 2016.5913394778026
+    },
+    "pass": true
+   },
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 7.43,
+   "sPerFrame": 7.402,
    "tris": 1991122,
    "calls": 1590,
    "fullShips": [
@@ -139,9 +172,42 @@
   {
    "id": "F1_night",
    "picked": 3,
+   "gate": {
+    "kind": "F1",
+    "k": 3,
+    "note": "pitch -58 width 0.9",
+    "cam": {
+     "p": [
+      49.63901588339376,
+      866.5468765629658,
+      516.1666915176729
+     ],
+     "fwd": [
+      0,
+      -0.848048096156426,
+      -0.5299192642332049
+     ],
+     "fov": 60
+    },
+    "clear": 99,
+    "thin": 99,
+    "inside": false,
+    "subject": 0.127,
+    "edges": [
+     -0.926,
+     0.874
+    ],
+    "widthShare": 0.9,
+    "distance": 1021.8,
+    "fog": {
+     "near": 1220.7800292024522,
+     "far": 2016.5913394778026
+    },
+    "pass": true
+   },
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 7.697,
+   "sPerFrame": 7.714,
    "tris": 1991122,
    "calls": 1590,
    "fullShips": [
@@ -167,9 +233,10 @@
   {
    "id": "HERO34",
    "picked": 4,
+   "gate": null,
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 12.084,
+   "sPerFrame": 12.127,
    "tris": 961694,
    "calls": 550,
    "fullShips": [
@@ -195,9 +262,10 @@
   {
    "id": "DECK",
    "picked": 5,
+   "gate": null,
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 15.131,
+   "sPerFrame": 15.153,
    "tris": 916364,
    "calls": 572,
    "fullShips": [
@@ -223,9 +291,10 @@
   {
    "id": "ROPE",
    "picked": 8,
+   "gate": null,
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 7.899,
+   "sPerFrame": 7.901,
    "tris": 439490,
    "calls": 81,
    "fullShips": [
