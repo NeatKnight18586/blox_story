@@ -1,0 +1,8 @@
+KRAKEN-1d sky test (lookmetrics, V1 bands; PASS count of 6 per frame)
+preset            | H4 luma rms tonal colour sat detail | pass | D1 luma rms tonal colour sat detail | pass | total
+belfast           | 0.504 0.119 0.388 22.624 0.158 552 | 2 | 0.61 0.138 0.435 23.119 0.132 396 | 1 | 3
+qwantani_late     | 0.432 0.142 0.467 15.464 0.114 682 | 2 | 0.515 0.136 0.455 28.119 0.205 523 | 4 | 6
+table_mountain    | 0.366 0.157 0.533 18.383 0.188 687 | 2 | 0.415 0.121 0.424 17.158 0.162 446 | 2 | 4
+syferfontein      | 0.439 0.156 0.549 21.503 0.178 659 | 2 | 0.57 0.161 0.541 38.863 0.249 599 | 4 | 6  <- winner
+qwantani_morning  | 0.35 0.137 0.459 15.913 0.149 788 | 1 | 0.381 0.117 0.408 29.256 0.286 461 | 4 | 5
+night moonrise F3: 0.311 0.125 0.427 18.167 0.271 275 | 4/6 (D-OCEAN-NIGHT bands)

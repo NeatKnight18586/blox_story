@@ -1,0 +1,273 @@
+{
+ "presets": {
+  "belfast": {
+   "H4": {
+    "metrics": {
+     "luma": 0.504,
+     "rms_contrast": 0.119,
+     "tonal_range": 0.388,
+     "colourfulness": 22.624,
+     "saturation": 0.158,
+     "detail": 552.0
+    },
+    "pass": {
+     "luma": true,
+     "rms_contrast": false,
+     "tonal_range": false,
+     "colourfulness": false,
+     "saturation": false,
+     "detail": true
+    },
+    "n": 2
+   },
+   "D1": {
+    "metrics": {
+     "luma": 0.61,
+     "rms_contrast": 0.138,
+     "tonal_range": 0.435,
+     "colourfulness": 23.119,
+     "saturation": 0.132,
+     "detail": 396.0
+    },
+    "pass": {
+     "luma": true,
+     "rms_contrast": false,
+     "tonal_range": false,
+     "colourfulness": false,
+     "saturation": false,
+     "detail": false
+    },
+    "n": 1
+   }
+  },
+  "qwantani_late": {
+   "H4": {
+    "metrics": {
+     "luma": 0.432,
+     "rms_contrast": 0.142,
+     "tonal_range": 0.467,
+     "colourfulness": 15.464,
+     "saturation": 0.114,
+     "detail": 682.0
+    },
+    "pass": {
+     "luma": true,
+     "rms_contrast": false,
+     "tonal_range": false,
+     "colourfulness": false,
+     "saturation": false,
+     "detail": true
+    },
+    "n": 2
+   },
+   "D1": {
+    "metrics": {
+     "luma": 0.515,
+     "rms_contrast": 0.136,
+     "tonal_range": 0.455,
+     "colourfulness": 28.119,
+     "saturation": 0.205,
+     "detail": 523.0
+    },
+    "pass": {
+     "luma": true,
+     "rms_contrast": false,
+     "tonal_range": false,
+     "colourfulness": true,
+     "saturation": true,
+     "detail": true
+    },
+    "n": 4
+   }
+  },
+  "table_mountain": {
+   "H4": {
+    "metrics": {
+     "luma": 0.366,
+     "rms_contrast": 0.157,
+     "tonal_range": 0.533,
+     "colourfulness": 18.383,
+     "saturation": 0.188,
+     "detail": 687.0
+    },
+    "pass": {
+     "luma": false,
+     "rms_contrast": false,
+     "tonal_range": false,
+     "colourfulness": false,
+     "saturation": true,
+     "detail": true
+    },
+    "n": 2
+   },
+   "D1": {
+    "metrics": {
+     "luma": 0.415,
+     "rms_contrast": 0.121,
+     "tonal_range": 0.424,
+     "colourfulness": 17.158,
+     "saturation": 0.162,
+     "detail": 446.0
+    },
+    "pass": {
+     "luma": true,
+     "rms_contrast": false,
+     "tonal_range": false,
+     "colourfulness": false,
+     "saturation": false,
+     "detail": true
+    },
+    "n": 2
+   }
+  },
+  "syferfontein": {
+   "H4": {
+    "metrics": {
+     "luma": 0.439,
+     "rms_contrast": 0.156,
+     "tonal_range": 0.549,
+     "colourfulness": 21.503,
+     "saturation": 0.178,
+     "detail": 659.0
+    },
+    "pass": {
+     "luma": true,
+     "rms_contrast": false,
+     "tonal_range": false,
+     "colourfulness": false,
+     "saturation": false,
+     "detail": true
+    },
+    "n": 2
+   },
+   "D1": {
+    "metrics": {
+     "luma": 0.57,
+     "rms_contrast": 0.161,
+     "tonal_range": 0.541,
+     "colourfulness": 38.863,
+     "saturation": 0.249,
+     "detail": 599.0
+    },
+    "pass": {
+     "luma": true,
+     "rms_contrast": false,
+     "tonal_range": false,
+     "colourfulness": true,
+     "saturation": true,
+     "detail": true
+    },
+    "n": 4
+   }
+  },
+  "qwantani_morning": {
+   "H4": {
+    "metrics": {
+     "luma": 0.35,
+     "rms_contrast": 0.137,
+     "tonal_range": 0.459,
+     "colourfulness": 15.913,
+     "saturation": 0.149,
+     "detail": 788.0
+    },
+    "pass": {
+     "luma": false,
+     "rms_contrast": false,
+     "tonal_range": false,
+     "colourfulness": false,
+     "saturation": false,
+     "detail": true
+    },
+    "n": 1
+   },
+   "D1": {
+    "metrics": {
+     "luma": 0.381,
+     "rms_contrast": 0.117,
+     "tonal_range": 0.408,
+     "colourfulness": 29.256,
+     "saturation": 0.286,
+     "detail": 461.0
+    },
+    "pass": {
+     "luma": true,
+     "rms_contrast": false,
+     "tonal_range": false,
+     "colourfulness": true,
+     "saturation": true,
+     "detail": true
+    },
+    "n": 4
+   }
+  }
+ },
+ "night": {
+  "preset": "moonrise",
+  "metrics": {
+   "luma": 0.311,
+   "rms_contrast": 0.125,
+   "tonal_range": 0.427,
+   "colourfulness": 18.167,
+   "saturation": 0.271,
+   "detail": 275.0
+  },
+  "pass": {
+   "luma": true,
+   "rms_contrast": true,
+   "tonal_range": true,
+   "colourfulness": false,
+   "saturation": true,
+   "detail": false
+  },
+  "n": 4
+ },
+ "totals": {
+  "belfast": {
+   "pass": 3,
+   "colourfulness": 22.87
+  },
+  "qwantani_late": {
+   "pass": 6,
+   "colourfulness": 21.79
+  },
+  "table_mountain": {
+   "pass": 4,
+   "colourfulness": 17.77
+  },
+  "syferfontein": {
+   "pass": 6,
+   "colourfulness": 30.18
+  },
+  "qwantani_morning": {
+   "pass": 5,
+   "colourfulness": 22.58
+  }
+ },
+ "winner": "syferfontein",
+ "bands": {
+  "luma": [
+   0.38,
+   0.62
+  ],
+  "rms_contrast": [
+   0.17,
+   0.26
+  ],
+  "tonal_range": [
+   0.58,
+   0.8
+  ],
+  "colourfulness": [
+   28,
+   60
+  ],
+  "saturation": [
+   0.18,
+   0.38
+  ],
+  "detail": [
+   400,
+   99999
+  ]
+ }
+}

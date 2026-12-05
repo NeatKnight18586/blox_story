@@ -6,7 +6,7 @@
    "n": 68,
    "rigBones": 17,
    "tipR": 0.32,
-   "suckers": 194,
+   "suckers": 149,
    "source": "Octopus rig by Dirk.z (CC-BY-4.0), https://sketchfab.com/3d-models/octopus-rig-48f40cb3dfd5473fbb200cf1dcd7b944"
   },
   "mast": {
@@ -21,12 +21,12 @@
     -99.66560786884689
    ],
    "heroAnchor": [
-    -143.08723570119113,
-    -47.29915365521148
+    -141.59482053690408,
+    -47.44929907429338
    ],
    "nbAnchor": [
-    -144.36021663518812,
-    -55.28365071426736
+    -142.95942163362065,
+    -54.74720747946225
    ],
    "mastTarget": {
     "at": [
@@ -36,8 +36,8 @@
     "y0": 24.034001944424467,
     "r": 2.2876382038084913,
     "from": [
-     -144.36021663518812,
-     -55.28365071426736
+     -142.95942163362065,
+     -54.74720747946225
     ],
     "dir": 1
    },
@@ -54,12 +54,13 @@
    "EYE_BLINK",
    "EYE_LOOK",
    "D",
+   "G",
    "E"
   ],
   "solve": {
    "heroPick": {
-    "lx": -23.68194262688065,
-    "lz": -88.38221310544975,
+    "lx": -24.070171194534435,
+    "lz": -89.83110184488335,
     "oa": 195,
     "off": 8,
     "yaw": 0,
@@ -80,14 +81,14 @@
    "heroTried": 117,
    "heroOk": 117,
    "nbPick": {
-    "lx": 9.919639073093561e-15,
-    "lz": -81,
+    "lx": 1.0103336092965664e-14,
+    "lz": -82.5,
     "oa": 180,
     "off": 6,
-    "d": 43.858003205686636,
+    "d": 45.35798877475176,
     "yaw": 0,
     "hits": 0,
-    "minGap": 2.63,
+    "minGap": 2.91,
     "fail": null
    },
    "nbTried": 19,
@@ -105,13 +106,13 @@
      {
       "t": 4,
       "s": 0.535,
-      "r": 10,
+      "r": 10.2,
       "local": [
-       27.3,
-       19.9,
-       -57.3
+       27.1,
+       19.8,
+       -57.8
       ],
-      "gap": 2.8,
+      "gap": 2.82,
       "ship": 14,
       "inside": true
      }
@@ -123,13 +124,13 @@
      {
       "t": 4,
       "s": 0.535,
-      "r": 10,
+      "r": 10.2,
       "local": [
-       27.3,
-       19.9,
-       -57.3
+       27.1,
+       19.8,
+       -57.8
       ],
-      "gap": 2.8,
+      "gap": 2.82,
       "ship": 14,
       "inside": true
      }
@@ -141,13 +142,13 @@
      {
       "t": 4,
       "s": 0.535,
-      "r": 10,
+      "r": 10.2,
       "local": [
-       27.3,
-       19.9,
-       -57.3
+       27.1,
+       19.8,
+       -57.8
       ],
-      "gap": 2.8,
+      "gap": 2.82,
       "ship": 14,
       "inside": true
      }
@@ -165,13 +166,13 @@
      {
       "t": 4,
       "s": 0.535,
-      "r": 10,
+      "r": 10.2,
       "local": [
-       27.6,
-       18.7,
-       -57.6
+       27.3,
+       18.6,
+       -58.1
       ],
-      "gap": 2.8,
+      "gap": 2.82,
       "ship": 14,
       "inside": true
      }
@@ -183,13 +184,13 @@
      {
       "t": 4,
       "s": 0.535,
-      "r": 10,
+      "r": 10.2,
       "local": [
-       27.6,
-       18.7,
-       -57.6
+       27.3,
+       18.6,
+       -58.1
       ],
-      "gap": 2.8,
+      "gap": 2.82,
       "ship": 14,
       "inside": true
      }
@@ -201,13 +202,13 @@
      {
       "t": 4,
       "s": 0.535,
-      "r": 10,
+      "r": 10.2,
       "local": [
-       27.6,
-       18.7,
-       -57.6
+       27.3,
+       18.6,
+       -58.1
       ],
-      "gap": 2.8,
+      "gap": 2.82,
       "ship": 14,
       "inside": true
      }
@@ -230,12 +231,12 @@
      0,
      {
       "t": 5,
-      "s": 0.591,
+      "s": 0.585,
       "r": 9.3,
       "local": [
-       27.3,
-       14.7,
-       -34.9
+       27.6,
+       13.2,
+       -32.9
       ],
       "gap": 2.74,
       "ship": 14,
@@ -248,12 +249,12 @@
      -35,
      {
       "t": 5,
-      "s": 0.591,
+      "s": 0.585,
       "r": 9.3,
       "local": [
-       27.3,
-       14.7,
-       -34.9
+       27.6,
+       13.2,
+       -32.9
       ],
       "gap": 2.74,
       "ship": 14,
@@ -265,11 +266,11 @@
  },
  "gates": {
   "framesRendered": {
-   "views": 10,
+   "views": 11,
    "phone": true,
    "motionFrames": 360,
    "need": {
-    "views": 10,
+    "views": 11,
     "motion": 360
    },
    "pass": true
@@ -282,12 +283,13 @@
     "TT3": 0,
     "MACRO": 0,
     "D": 0,
+    "G": 0,
     "E": 0
    },
    "motionHitFrames": 0,
    "motionWrapExemptFrames": 210,
-   "minGapViews": 2.63,
-   "minGapMotion": 2.63,
+   "minGapViews": 2.99,
+   "minGapMotion": 2.97,
    "pass": true
   },
   "splash": {
@@ -301,15 +303,11 @@
     ],
     [
      "entry",
-     4.95
+     4.96
     ],
     [
      "entry",
-     5.21
-    ],
-    [
-     "exit",
-     4.97
+     5.22
     ],
     [
      "exit",
@@ -367,6 +365,13 @@
      "entries": 0,
      "covered": 0
     },
+    "G": {
+     "crossings": 1,
+     "foam": 1,
+     "splashes": 0,
+     "entries": 0,
+     "covered": 0
+    },
     "E": {
      "crossings": 1,
      "foam": 1,
@@ -379,10 +384,10 @@
   },
   "lumaD": {
    "D": {
-    "tentacle": 0.3338,
-    "sky": 0.6,
-    "ratio": 0.556,
-    "skyPx": 283980,
+    "tentacle": 0.1881,
+    "sky": 0.6448,
+    "ratio": 0.292,
+    "skyPx": 274873,
     "horizonRow": 1067,
     "pass": true
    },
@@ -390,237 +395,143 @@
    "pass": true,
    "satReported": {
     "crew": {
-     "px": 2265,
-     "sat": 0.296,
-     "luma": 0.6789
+     "px": 2266,
+     "sat": 0.3707,
+     "luma": 0.5684
     },
     "kraken": {
-     "px": 121001,
-     "sat": 0.3595,
-     "luma": 0.3338
+     "px": 116669,
+     "sat": 0.4039,
+     "luma": 0.1881
     },
     "pass": false
    }
   },
   "coverage": {
-   "D_hf": 0.481,
-   "E_hf": 0.713,
-   "motionPeakHf": 0.7,
-   "motionPeakFrame": 50,
-   "motionWrapVis": 0.814,
-   "D_area": 0.0581,
-   "E_area": 0.2578,
-   "need": "D 0.40-0.60, motion peak >= 0.40, E >= 0.25 (tentacle frame-height share, id mask, sea + ships occlude)",
+   "D_hf": 0.487,
+   "E_hf": 0.681,
+   "motionPeakHf": 0.713,
+   "motionPeakFrame": 52,
+   "motionWrapVis": null,
+   "D_area": 0.0566,
+   "E_area": 0.2517,
+   "need": "D 0.40-0.60, motion peak >= 0.40, E >= 0.25 (tentacle frame-height share, id mask, sea + ships occlude); (g) >= 0.60",
    "cams": {
-    "D": [
+    "G": [
      {
       "k": 1,
       "pick": true,
       "pass": true,
-      "hf": 0.487,
-      "area": 0.0592,
+      "hf": 0.681,
+      "area": 0.1177,
       "edges": 0,
-      "vis": 1
+      "vis": 0.801,
+      "crew": 340
      },
      {
       "k": 2,
-      "pick": false,
-      "pass": true,
-      "hf": 0.481,
-      "area": 0.0588,
-      "edges": 0,
-      "vis": 1
-     },
-     {
-      "k": 3,
-      "pick": false,
-      "pass": true,
-      "hf": 0.481,
-      "area": 0.0586,
-      "edges": 0,
-      "vis": 1
-     },
-     {
-      "k": 4,
-      "pick": false,
-      "pass": true,
-      "hf": 0.475,
-      "area": 0.056,
-      "edges": 0,
-      "vis": 1
-     },
-     {
-      "k": 5,
-      "pick": false,
-      "pass": true,
-      "hf": 0.475,
-      "area": 0.056,
-      "edges": 0,
-      "vis": 1
-     },
-     {
-      "k": 6,
-      "pick": false,
-      "pass": true,
-      "hf": 0.469,
-      "area": 0.0584,
-      "edges": 0,
-      "vis": 1
-     }
-    ],
-    "M": [
-     {
-      "k": 1,
-      "pick": true,
-      "pass": true,
-      "hf": 0.637,
-      "area": 0.0991,
-      "edges": 1,
-      "wrapSides": 0,
-      "wrapHf": 0.325,
-      "vis": 0.814
-     },
-     {
-      "k": 2,
-      "pick": false,
-      "pass": true,
-      "hf": 0.544,
-      "area": 0.0549,
-      "edges": 0,
-      "wrapSides": 0,
-      "wrapHf": 0.237,
-      "vis": 0.813
-     },
-     {
-      "k": 3,
-      "pick": false,
-      "pass": true,
-      "hf": 0.675,
-      "area": 0.0933,
-      "edges": 0,
-      "wrapSides": 0,
-      "wrapHf": 0.306,
-      "vis": 0.839
-     },
-     {
-      "k": 4,
-      "pick": false,
-      "pass": true,
-      "hf": 0.544,
-      "area": 0.0548,
-      "edges": 0,
-      "wrapSides": 0,
-      "wrapHf": 0.237,
-      "vis": 0.798
-     },
-     {
-      "k": 5,
-      "pick": false,
-      "pass": true,
-      "hf": 0.65,
-      "area": 0.0816,
-      "edges": 1,
-      "wrapSides": 0,
-      "wrapHf": 0.294,
-      "vis": 0.785
-     },
-     {
-      "k": 6,
       "pick": false,
       "pass": false,
-      "hf": 0.65,
-      "area": 0.1023,
+      "hf": 0.756,
+      "area": 0.0496,
       "edges": 1,
-      "wrapSides": 2,
-      "wrapHf": 0.338,
-      "vis": 0.815
-     }
-    ],
-    "E": [
-     {
-      "k": 1,
-      "pick": true,
-      "pass": true,
-      "hf": 0.713,
-      "area": 0.2576,
-      "edges": 1,
-      "vis": 0.93
-     },
-     {
-      "k": 2,
-      "pick": false,
-      "pass": true,
-      "hf": 0.706,
-      "area": 0.1794,
-      "edges": 1,
-      "vis": 0.832
+      "vis": 0.781,
+      "crew": 615
      },
      {
       "k": 3,
       "pick": false,
-      "pass": true,
-      "hf": 0.769,
-      "area": 0.3208,
+      "pass": false,
+      "hf": 0.675,
+      "area": 0.0374,
       "edges": 1,
-      "vis": 0.914
+      "vis": 0.567,
+      "crew": 839
      },
      {
       "k": 4,
       "pick": false,
-      "pass": true,
-      "hf": 0.731,
-      "area": 0.2974,
+      "pass": false,
+      "hf": 0.588,
+      "area": 0.0971,
       "edges": 0,
-      "vis": 0.771
-     },
-     {
-      "k": 5,
-      "pick": false,
-      "pass": true,
-      "hf": 0.713,
-      "area": 0.2417,
-      "edges": 2,
-      "vis": 0.895
-     },
-     {
-      "k": 6,
-      "pick": false,
-      "pass": true,
-      "hf": 0.713,
-      "area": 0.2218,
-      "edges": 2,
-      "vis": 0.89
+      "vis": 0.672,
+      "crew": 547
      }
     ]
    },
+   "pass": true,
+   "G_hf": 0.681
+  },
+  "satG": {
+   "G": {
+    "crew": {
+     "px": 50633,
+     "sat": 0.3595,
+     "luma": 0.3476
+    },
+    "kraken": {
+     "px": 242917,
+     "sat": 0.3456,
+     "luma": 0.2043
+    },
+    "pass": true
+   },
    "pass": true
+  },
+  "sea": {
+   "views": {
+    "D": {
+     "dark": 0,
+     "minLuma": 0.2174
+    },
+    "G": {
+     "dark": 0,
+     "minLuma": 0.0586
+    },
+    "E": {
+     "dark": 25,
+     "minLuma": 0.0119
+    }
+   },
+   "motionChecked": 36,
+   "motionDarkFrames": [
+    50,
+    60,
+    200,
+    340,
+    350
+   ],
+   "motionMinLuma": 0.0157,
+   "pass": false
   },
   "v1luma": {
    "views": {
-    "TT0": 0.5891,
-    "TT1": 0.6907,
-    "TT2": 0.5445,
-    "TT3": 0.5388,
-    "MACRO": 0.2944,
-    "EYE_OPEN": 0.3712,
-    "EYE_BLINK": 0.3123,
-    "EYE_LOOK": 0.3181,
-    "D": 0.4999,
-    "E": 0.5205
+    "TT0": 0.551,
+    "TT1": 0.7905,
+    "TT2": 0.542,
+    "TT3": 0.558,
+    "MACRO": 0.1457,
+    "EYE_OPEN": 0.328,
+    "EYE_BLINK": 0.2718,
+    "EYE_LOOK": 0.3198,
+    "D": 0.5115,
+    "G": 0.4198,
+    "E": 0.5919
    },
    "motion": [
-    0.5436,
-    0.5195,
-    0.5061,
-    0.5138,
-    0.5122,
-    0.5124,
-    0.5101,
-    0.53,
-    0.5295,
-    0.5165,
-    0.5292,
-    0.5353
+    0.5839,
+    0.5508,
+    0.5327,
+    0.5425,
+    0.5368,
+    0.5353,
+    0.5396,
+    0.5641,
+    0.5689,
+    0.5597,
+    0.5689,
+    0.5765
    ],
    "note": "V1 luma = mean gray (lookmetrics definition), reported only"
   }
@@ -634,30 +545,31 @@
   ]
  },
  "sPerFrame": {
-  "TT0": 1.566,
-  "TT1": 6.474,
+  "TT0": 0.987,
+  "TT1": 4.857,
   "TT2": 0.003,
-  "TT3": 1.008,
+  "TT3": 0.702,
   "MACRO": 0.003,
-  "EYE_OPEN": 0.529,
+  "EYE_OPEN": 0.646,
   "EYE_BLINK": 0.003,
-  "EYE_LOOK": 0.002,
-  "D": 3.635,
-  "E": 0.692
+  "EYE_LOOK": 0.003,
+  "D": 9.787,
+  "G": 0.007,
+  "E": 1.028
  },
- "motionSPerFrame": 6.05,
+ "motionSPerFrame": 7.081,
  "errors": [],
  "env": {
-  "id": "belfast_sunset_puresky",
-  "file": "belfast_sunset_puresky_1k.hdr",
-  "url": "https://polyhaven.com/a/belfast_sunset_puresky",
+  "id": "syferfontein_6d_clear_puresky",
+  "file": "syferfontein_6d_clear_puresky_1k.hdr",
+  "url": "https://polyhaven.com/a/syferfontein_6d_clear_puresky",
   "w": 1024,
   "h": 512,
-  "sunU": 0.605,
-  "sunEl": 1.9,
-  "peak": 23.8,
-  "skyMean": 0.914,
+  "sunU": 0.599,
+  "sunEl": 5.8,
+  "peak": 55829.3,
+  "skyMean": 0.641,
   "clamp": 12
  },
- "verdict": "PASS"
+ "verdict": "FAIL"
 }

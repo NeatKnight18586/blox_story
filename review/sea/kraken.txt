@@ -1,11 +1,13 @@
-KRAKEN-1c gates: PASS
-frames rendered: views 10/10 + phone True, motion 360/360 -> PASS
-hull: view hits {'TT0': 0, 'TT1': 0, 'TT2': 0, 'TT3': 0, 'MACRO': 0, 'D': 0, 'E': 0}, motion frames with a hit 0 (wrap-exempt frames 210), min gap views 2.63 motion 2.63 -> PASS
-splash: frames with a crossing 332, foam short [], ring short [], entry/exit events 7 -> PASS
-luma (d): tentacle 0.3338 / sky behind 0.6 = ratio 0.556 (need <= 0.6) -> PASS  [sat reported: crew 0.296, kraken 0.3595]
-coverage (frame-height share): D 0.481 (0.40-0.60), motion peak 0.7 @ frame 50 (>= 0.40), E 0.713 (>= 0.25), motion wrap visible 0.814 -> PASS
-V1 luma (reported): TT0 0.5891, TT1 0.6907, TT2 0.5445, TT3 0.5388, MACRO 0.2944, EYE_OPEN 0.3712, EYE_BLINK 0.3123, EYE_LOOK 0.3181, D 0.4999, E 0.5205 | motion 0.506-0.544
+KRAKEN-1d gates: FAIL
+frames rendered: views 11/11 + phone True, motion 360/360 -> PASS
+hull: view hits {'TT0': 0, 'TT1': 0, 'TT2': 0, 'TT3': 0, 'MACRO': 0, 'D': 0, 'G': 0, 'E': 0}, motion frames with a hit 0 (wrap-exempt frames 210), min gap views 2.99 motion 2.97 -> PASS
+splash: frames with a crossing 332, foam short [], ring short [], entry/exit events 6 -> PASS
+luma (d): tentacle 0.1881 / sky behind 0.6448 = ratio 0.292 (need <= 0.6) -> PASS  [sat reported: crew 0.3707, kraken 0.4039]
+coverage (frame-height share): D 0.487 (0.40-0.60), motion peak 0.713 @ frame 52 (>= 0.40), E 0.681 (>= 0.25), motion wrap visible None, (g) 0.681 (>= 0.60) -> PASS
+(g) saturation: crew 0.3595 vs kraken 0.3456 (crew must be higher) -> PASS (reported)
+sea (no luma < .05): views {'D': {'dark': 0, 'minLuma': 0.2174}, 'G': {'dark': 0, 'minLuma': 0.0586}, 'E': {'dark': 25, 'minLuma': 0.0119}}, motion frames checked 36, dark frames [50, 60, 200, 340, 350], motion min luma 0.0157 -> FAIL
+V1 luma (reported): TT0 0.551, TT1 0.7905, TT2 0.542, TT3 0.558, MACRO 0.1457, EYE_OPEN 0.328, EYE_BLINK 0.2718, EYE_LOOK 0.3198, D 0.5115, G 0.4198, E 0.5919 | motion 0.533-0.584
 mp4: {'frames': 360, 'seconds': 6.0, 'size': [1080, 1920]}
-s/frame views {'TT0': 1.566, 'TT1': 6.474, 'TT2': 0.003, 'TT3': 1.008, 'MACRO': 0.003, 'EYE_OPEN': 0.529, 'EYE_BLINK': 0.003, 'EYE_LOOK': 0.002, 'D': 3.635, 'E': 0.692}, motion 6.05
-env: {'id': 'belfast_sunset_puresky', 'file': 'belfast_sunset_puresky_1k.hdr', 'url': 'https://polyhaven.com/a/belfast_sunset_puresky', 'w': 1024, 'h': 512, 'sunU': 0.605, 'sunEl': 1.9, 'peak': 23.8, 'skyMean': 0.914, 'clamp': 12}
+s/frame views {'TT0': 0.987, 'TT1': 4.857, 'TT2': 0.003, 'TT3': 0.702, 'MACRO': 0.003, 'EYE_OPEN': 0.646, 'EYE_BLINK': 0.003, 'EYE_LOOK': 0.003, 'D': 9.787, 'G': 0.007, 'E': 1.028}, motion 7.081
+env: {'id': 'syferfontein_6d_clear_puresky', 'file': 'syferfontein_6d_clear_puresky_1k.hdr', 'url': 'https://polyhaven.com/a/syferfontein_6d_clear_puresky', 'w': 1024, 'h': 512, 'sunU': 0.599, 'sunEl': 5.8, 'peak': 55829.3, 'skyMean': 0.641, 'clamp': 12}
 errors: []
