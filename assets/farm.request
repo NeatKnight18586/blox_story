@@ -1,2 +1,2 @@
-fleet lock
-# SHIP-1b fleet kit: the 3 Roblox ships (fetched by key into the cache), scale, side-by-side spiral, LOD, added objects, sea1e look notes; golden:check
+fleet
+# SHIP-1b round 1: NaN-safe ship geometry (black blocks), rope view outside the hull, full models only within 400 studs (golden:check PASS in run 47474178854)

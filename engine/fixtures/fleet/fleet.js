@@ -36,7 +36,7 @@ function partGeo(m) {
   let g;
   if (m.prim) { const {shape, size, cf} = m.prim; g = shape === 0 ? new T.SphereGeometry(.5, 12, 8) : shape === 2 ? new T.CylinderGeometry(.5, .5, 1, 12).rotateZ(Math.PI / 2) : new T.BoxGeometry(1, 1, 1);
     if (shape === 'wedge') { const p = g.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > 0 && p.getZ(i) < 0) p.setZ(i, .5); g.computeVertexNormals(); }
-    g.scale(...size.map((v, i) => v * (m.prim.scale?.[i] ?? 1))); const r = cf.rot; g.applyMatrix4(new T.Matrix4().set(r[0], r[1], r[2], cf.pos[0], r[3], r[4], r[5], cf.pos[1], r[6], r[7], r[8], cf.pos[2], 0, 0, 0, 1));
+    g.scale(...size.map((v, i) => Math.max(.02, Math.abs(v * (m.prim.scale?.[i] ?? 1)))));   // round 1: a 0-size side = a singular normal matrix = NaN normals (black blocks through the bloom) const r = cf.rot; g.applyMatrix4(new T.Matrix4().set(r[0], r[1], r[2], cf.pos[0], r[3], r[4], r[5], cf.pos[1], r[6], r[7], r[8], cf.pos[2], 0, 0, 0, 1));
     if (!g.index) g.setIndex(Array.from({length: g.attributes.position.count}, (_, i) => i)); }
   else { g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(m.pos), 3)); if (m.nrm) g.setAttribute('normal', new T.BufferAttribute(new Float32Array(m.nrm), 3));
     if (m.uv) g.setAttribute('uv', new T.BufferAttribute(new Float32Array(m.uv), 2));
@@ -50,7 +50,13 @@ function merge(list) {
   const P = new Float32Array(nv * 3), N = new Float32Array(nv * 3), U = new Float32Array(nv * 2), C = new Float32Array(nv * 3).fill(1), I = new Uint32Array(ni); let v = 0, i = 0;
   for (const g of list) { const n = g.attributes.position.count; P.set(g.attributes.position.array, v * 3); N.set(g.attributes.normal.array, v * 3); if (g.attributes.uv) U.set(g.attributes.uv.array, v * 2); if (g.attributes.color) C.set(g.attributes.color.array, v * 3);
     const ix = g.index.array; for (let k = 0; k < ix.length; k++) I[i + k] = ix[k] + v; v += n; i += ix.length; }
-  const out = new T.BufferGeometry(); out.setAttribute('position', new T.BufferAttribute(P, 3)); out.setAttribute('normal', new T.BufferAttribute(N, 3)); out.setAttribute('uv', new T.BufferAttribute(U, 2)); out.setAttribute('color', new T.BufferAttribute(C, 3)); out.setIndex(new T.BufferAttribute(I, 1)); return out;
+  // round 1: no NaN may reach the shader (one NaN pixel spreads through the bloom mips as a black block): bad positions → 0 + their triangles dropped, bad normals → up
+  const badV = new Uint8Array(nv); for (let k = 0; k < nv; k++) { if (!(isFinite(P[k * 3]) && isFinite(P[k * 3 + 1]) && isFinite(P[k * 3 + 2]))) { badV[k] = 1; P[k * 3] = P[k * 3 + 1] = P[k * 3 + 2] = 0; }
+    const nx = N[k * 3], ny = N[k * 3 + 1], nz = N[k * 3 + 2], l = Math.hypot(nx, ny, nz); if (!(l > 1e-6) || !isFinite(l)) { N[k * 3] = 0; N[k * 3 + 1] = 1; N[k * 3 + 2] = 0; } else { N[k * 3] /= l; N[k * 3 + 1] /= l; N[k * 3 + 2] /= l; }
+    for (let q = 0; q < 2; q++) if (!isFinite(U[k * 2 + q])) U[k * 2 + q] = 0; for (let q = 0; q < 3; q++) if (!isFinite(C[k * 3 + q])) C[k * 3 + q] = 1; }
+  let w = 0; for (let k = 0; k < ni; k += 3) { if (badV[I[k]] || badV[I[k + 1]] || badV[I[k + 2]]) continue; I[w++] = I[k]; I[w++] = I[k + 1]; I[w++] = I[k + 2]; }
+  merge.dropped = (merge.dropped ?? 0) + (ni - w) / 3; merge.badNormals = (merge.badNormals ?? 0);
+  const out = new T.BufferGeometry(); out.setAttribute('position', new T.BufferAttribute(P, 3)); out.setAttribute('normal', new T.BufferAttribute(N, 3)); out.setAttribute('uv', new T.BufferAttribute(U, 2)); out.setAttribute('color', new T.BufferAttribute(C, 3)); out.setIndex(new T.BufferAttribute(I.subarray(0, w), 1)); return out;
 }
 function lodOf(g, cell) {
   const D = clusterDecimate(g.attributes.position.array, g.index.array, cell), out = new T.BufferGeometry();
@@ -129,7 +135,7 @@ function placeRopes() { let k = 0;
 const E = new T.Euler(0, 0, 0, 'YXZ');
 function placeShips(t) {
   const cp = camera.position; st.centre = [Math.round(cp.x / 2) * 2, Math.round(cp.z / 2) * 2];
-  const near = lodNear(ships, [cp.x, cp.y, cp.z], S.lodNear ?? SHIPKIT.lod.near, S.lodReach ?? 0), lan = [];
+  const near = new Set([...lodNear(ships, [cp.x, cp.y, cp.z], S.lodNear ?? SHIPKIT.lod.near, 0)].filter(i => Math.hypot(ships[i].at[0] - cp.x, ships[i].at[1] - cp.z, ships[i].pose ? cp.y - ships[i].pose.y : 0) < (S.lodFull ?? 400))), lan = [];
   for (const sh of ships) { const p = floatPose(st, sh, t), b = bobAt(sh.i, t); sh.pose = {y: p.y + b.heave, pitch: p.pitch + b.pitch, roll: p.roll + b.roll}; sh.yawNow = sh.yaw;
     sh.group.position.set(sh.at[0], sh.pose.y, sh.at[1]); E.set(-sh.pose.pitch, sh.yaw * Math.PI / 180, sh.pose.roll, 'YXZ'); sh.group.rotation.copy(E);
     const f = near.has(sh.i); sh.full.visible = f; sh.lod.visible = !f; }
@@ -154,7 +160,7 @@ async function stage(i) {
     else if (s.deckEye) { const r = heroAcross[0], other = ships[r.a === hero.i ? r.b : r.a], side = Math.sign(hero.group.worldToLocal(other.group.position.clone()).x) || 1, q = hero.md.deckAt(s.deckEye[0], side * .55);
       aim(W(hero, q.x, q.y + 4.6, q.z), W(other, 0, other.free + 6, s.deckEye[1] * other.L / 2), s.fov); }
     else if (s.ropeView) { const e = ropeEnds[FL.ropes.indexOf(heroAcross[s.ropeView[0]] ?? heroAcross[0])], a = e.A.group.localToWorld(e.la.clone()), b = e.B.group.localToWorld(e.lb.clone()), d = b.clone().sub(a).normalize();
-      const c = a.clone().addScaledVector(d, -s.ropeView[1]).add(new T.Vector3(0, s.ropeView[2], 0)); aim(c.toArray(), b.clone().lerp(a, .15).toArray(), s.fov); }
+      const c = a.clone().addScaledVector(d, s.ropeView[1]).add(new T.Vector3(0, s.ropeView[2], 0)); aim(c.toArray(), b.toArray(), s.fov); }   // round 1: outside the hull, over the gap
     placeShips(t); }
   OC.update(t, camera); return t;
 }
@@ -168,11 +174,11 @@ window.__fleet = {
   shots: S.shots,
   stats: {ships: ships.length, ropes: FL.ropes.length, turns: FL.turns, rOuter: FL.rOuter, pitch: FL.pitch, spacing: FL.spacing, models: FL.models.join(''), clashes: FL.clashes, spokes: FL.spokes,
     perModel: models.map(m => ({id: m.id, key: m.key, trisFull: m.trisFull, trisLod: m.trisLod, lodRatio: +(m.trisLod / m.trisFull).toFixed(3), materials: m.full.children.length, deck: +m.dims.L.toFixed(2), beam: +m.dims.B.toFixed(2), overallL: +m.dims.overallL.toFixed(2)})),
-    oceanTris: OC.triangles(), fft: st.fft ? {n: st.fft.n} : null, fftFallback: st.fftFallback ?? null, skyFallback: st.skyFallback, errors},
+    droppedTris: merge.dropped ?? 0, oceanTris: OC.triangles(), fft: st.fft ? {n: st.fft.n} : null, fftFallback: st.fftFallback ?? null, skyFallback: st.skyFallback, errors},
   async render(i, w, h) { size(w, h); await stage(i); renderer.info.reset(); const t0 = performance.now(); draw(w, h, S.shots[i].size, S.shots[i].focus);
     renderer.getContext().readPixels(0, 0, 1, 1, renderer.getContext().RGBA, renderer.getContext().UNSIGNED_BYTE, new Uint8Array(4)); return {ms: performance.now() - t0, tris: tris(), calls: renderer.info.render.calls}; },
   async png(i, w, h) { size(w, h); await stage(i); renderer.info.reset(); draw(w, h, S.shots[i].size, S.shots[i].focus);
-    const near = [...lodNear(ships, camera.position.toArray(), S.lodNear ?? SHIPKIT.lod.near, S.lodReach ?? 0)];
+    const near = ships.filter(s => s.full.visible).map(s => s.i);
     return {png: shot(), tris: tris(), near, cam: {p: camera.position.toArray(), fwd: camera.getWorldDirection(new T.Vector3()).toArray(), fov: camera.fov}}; },
   flight: {fps: FLT.fps, frames: Math.round(FLT.seconds * FLT.fps), async png(n, w, h) { size(w, h); const c = flightCam(n); await useLight(FLT.light, FLT.fog); OC.setSwirl(FLT.swirl ? {at: [0, 0], radius: 260, t0: 0, ...FLT.swirl} : null); OC.state.t = c.t;
     setPitchYaw(c.p, c.pitch, c.yaw, FLT.fov); placeShips(c.t); OC.update(c.t, camera); renderer.info.reset(); const t0 = performance.now(); draw(w, h); const png = shot(); return {png, ms: performance.now() - t0, tris: tris()}; }},
