@@ -195,6 +195,9 @@
   },
   "maxFileBytes": 5000000,
   "models": {
+    "ship_pinnace": {"candidates": ["ship_pinnace"], "search": "", "resolution": "2k", "maxBytes": 60000000},
+    "ship_dutch_01": {"candidates": ["dutch_ship_large_01"], "search": "", "resolution": "2k", "maxBytes": 60000000},
+    "ship_dutch_02": {"candidates": ["dutch_ship_large_02"], "search": "", "resolution": "2k", "maxBytes": 60000000},
     "city_tree": {
       "candidates": [
         "island_tree_01",

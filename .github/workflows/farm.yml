@@ -248,22 +248,45 @@ jobs:
         if: always()
         with: {name: ocean-out, path: out, retention-days: 3}
 
-  # SHIP-1b FLEET KIT (keyword `fleet`, owner-approved 2026-12-04). The 3 Roblox ships come ONLY from the Roblox cache: the key (secret ROBLOX_API_KEY,
-  # never printed) fetches what the cache lacks (`roblox-fetch.js --ships`), nothing Roblox is ever staged (D6). fleet-prep.js measures + scales each ship
-  # (deck >= 75 studs = 15 R6), keeps the white-sail half of 453235568, lays out the side-by-side spiral and runs the pure gates (neighbour-distinct,
-  # >= 3 ropes per ship, no spokes, floating 20 s). fleet.js renders 5 stills 1080x1920 (+ F1 at phone width 390), the 4 s drift (60 fps, 1080x1920),
-  # the floating test as rendered and s/frame + triangles; fleet-sheet.py builds review/sea/fleet-sheet.png (<= 1600 px) + fleet-flight.mp4;
-  # lookmetrics D-OCEAN-NIGHT on the 3 x 2 grid (D-OCEAN-WATER: open water stays exempt from blob + detail; no framecheck here).
-  fleet:
+  # SHIP-3 REALISTIC FLEET SWAP (keyword `fleet`, owner: Volze contrast = realistic world, Roblox characters only). 20 parallel shards (rule: every render job shards to 20):
+  #   10 stills shards (NEW = the 3 Poly Haven CC0 ships from the CC0 cache that farm-setup fetches; OLD = the Roblox ships, `--roblox`, Roblox cache + key route, D6), each
+  #   one shot at 1080x1920 (+ phone 390 for F3); NEW F3 dusk also runs the floating test, NEW D5 also the crew-vs-ship saturation gate (+ the crop box); 10 life shards of 24 frames
+  #   (240 H4 frames, 60 fps, 1080x1920). `fleet` (join) downloads the shards, builds review/sea/fleet-real.png + fleet-life.mp4 + fleet-real.json and FAILS when no frames were rendered.
+  fleetshard:
     needs: [plan, gates]
     if: needs.plan.outputs.run_fleet == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: new-F1_dusk, mode: new, args: '--stills renders/s --only F1_dusk --phone F1_dusk'}
+          - {name: new-F1_night, mode: new, args: '--stills renders/s --only F1_night --phone F1_night --nofloat'}
+          - {name: new-HERO34, mode: new, args: '--stills renders/s --only HERO34 --nofloat'}
+          - {name: new-DECK, mode: new, args: '--stills renders/s --only DECK --sat DECK --nofloat'}
+          - {name: new-ROPE, mode: new, args: '--stills renders/s --only ROPE --nofloat'}
+          - {name: old-F1_dusk, mode: old, args: '--roblox --stills renders/s --only F1_dusk --phone F1_dusk --nofloat'}
+          - {name: old-F1_night, mode: old, args: '--roblox --stills renders/s --only F1_night --phone F1_night --nofloat'}
+          - {name: old-HERO34, mode: old, args: '--roblox --stills renders/s --only HERO34 --nofloat'}
+          - {name: old-DECK, mode: old, args: '--roblox --stills renders/s --only DECK --sat DECK --nofloat'}
+          - {name: old-ROPE, mode: old, args: '--roblox --stills renders/s --only ROPE --nofloat'}
+          - {name: life-0, mode: new, args: '--life renders/s --life-range 0-24 --nofloat'}
+          - {name: life-1, mode: new, args: '--life renders/s --life-range 24-48 --nofloat'}
+          - {name: life-2, mode: new, args: '--life renders/s --life-range 48-72 --nofloat'}
+          - {name: life-3, mode: new, args: '--life renders/s --life-range 72-96 --nofloat'}
+          - {name: life-4, mode: new, args: '--life renders/s --life-range 96-120 --nofloat'}
+          - {name: life-5, mode: new, args: '--life renders/s --life-range 120-144 --nofloat'}
+          - {name: life-6, mode: new, args: '--life renders/s --life-range 144-168 --nofloat'}
+          - {name: life-7, mode: new, args: '--life renders/s --life-range 168-192 --nofloat'}
+          - {name: life-8, mode: new, args: '--life renders/s --life-range 192-216 --nofloat'}
+          - {name: life-9, mode: new, args: '--life renders/s --life-range 216-240 --nofloat'}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/farm-setup
         with: {roblox: 'false'}
-      - name: The Roblox cache (+ the fleet ships once fetched; never committed, D6)
+      - name: The Roblox cache (OLD shards only; never committed, D6)
+        if: matrix.mode == 'old'
         uses: actions/cache@v4
         with:
           path: assets/roblox
@@ -271,28 +294,50 @@ jobs:
           restore-keys: |
             roblox-ships-
             roblox-
-      - name: Fetch the 3 ships (key route); measure + scale + fleet gates; D6
+      - name: OLD - fetch the 3 Roblox ships (key route) + measure / scale (SHIP-2 numbers)
+        if: matrix.mode == 'old'
         env: {ROBLOX_API_KEY: '${{ secrets.ROBLOX_API_KEY }}'}
         run: |
-          mkdir -p review/sea renders; rc=0
-          node scripts/v2/roblox-fetch.js --ships --report renders/ships-fetch.json | tee review/sea/ships-fetch.txt
-          node scripts/v2/fleet-prep.js --json review/sea/ships.json | tee review/sea/ships.txt || rc=1
-          node tests/roblox-tracked.js | tee review/sea/fleet-d6.txt || rc=1
-          exit $rc
-      - name: Ocean bake; 30 numbered camera candidates + gates; 5 best-guess stills 1080x1920 + F1 phone; floating as rendered (SHIP-1c, no drift this round)
+          mkdir -p renders/s
+          node scripts/v2/roblox-fetch.js --ships --report renders/ships-fetch.json | tail -3
+          node scripts/v2/fleet-prep.js --json renders/s/ships-roblox.json | tail -8
+      - name: NEW - the 3 Poly Haven ships (CC0 cache fetched by farm-setup) to the fleet frame; measure + scale
+        if: matrix.mode == 'new'
         run: |
-          python3 scripts/v2/ocean-bake.py
-          # SHIP-2: AFTER (rbxlook + 1.3x + life + pools + hero CC0 textures; fleet-prep --scale 1.3 wrote the scaled ships) then BEFORE (?old = SHIP-1c), same cameras; s/frame both in the json
-          node scripts/v2/fleet.js --stills renders/fleet --w 1080 --h 1920 --phone F1_dusk,F1_night --life renders/fleet-life --fw 1080 --fh 1920 --json review/sea/fleet.json | tee review/sea/fleet.txt
-          node scripts/v2/fleet.js --old --stills renders/fleet-old --w 1080 --h 1920 --phone F1_night --json review/sea/fleet-old.json | tee review/sea/fleet-old.txt
-      - name: Sheet (<= 1600 px), mp4 1080x1920, lookmetrics (D-OCEAN-NIGHT)
+          mkdir -p renders/s review/sea
+          node scripts/v2/ship-real-prep.js --json renders/s/ships-real.json | tee renders/s/ships-real.txt
+      - name: Ocean bake; render this shard
+        run: |
+          mkdir -p renders/s; python3 scripts/v2/ocean-bake.py
+          node scripts/v2/fleet.js ${{ matrix.args }} --w 1080 --h 1920 --fw 1080 --fh 1920 --json renders/s/${{ matrix.name }}.json | tee renders/s/${{ matrix.name }}.txt
+          N=$(ls renders/s/*.png 2>/dev/null | wc -l); echo "frames rendered in this shard: $N"; [ "$N" -ge 1 ] || { echo "::error::no frames rendered"; exit 1; }
+      - uses: actions/upload-artifact@v4
         if: always()
+        with: {name: 'fleetshard-${{ matrix.name }}', path: renders/s, retention-days: 2}
+
+  fleet:
+    needs: [plan, gates, fleetshard]
+    if: always() && !cancelled() && needs.plan.outputs.run_fleet == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - uses: actions/download-artifact@v4
+        with: {path: art-fs, pattern: 'fleetshard-*'}
+      - name: Assemble the shards; sheet (<= 1600 px) + mp4 1080x1920 + the numbers; lookmetrics (reported only); D6
         run: |
-          rc=0
-          python3 scripts/v2/fleet-look.py --before renders/fleet-old --after renders/fleet --out review/sea/fleet-look.png --phone review/sea/fleet-look-390.png --life renders/fleet-life --mp4 review/sea/fleet-life.mp4 || rc=1
-          python3 scripts/v2/fleet-check.py --before renders/fleet-old --after renders/fleet --bj review/sea/fleet-old.json --aj review/sea/fleet.json --out review/sea/fleet-checks.json | tee review/sea/fleet-checks.txt || echo 'checks reported, see fleet-checks.txt'
-          python3 scripts/v2/fleet-sheet.py --stills renders/fleet --out review/sea/fleet-sheet.png --grid renders/fleet-grid.png || rc=1
-          python3 scripts/v2/lookmetrics.py renders/fleet-grid.png --tiles 3x2 --night --json review/sea/fleet-look.json | tee review/sea/fleet-look.txt || echo 'lookmetrics out of band: reported, not a gate (owner, SHIP-1b round 2)'
+          mkdir -p renders/fleet-new renders/fleet-old renders/fleet-life renders/fleet-json review/sea; rc=0
+          for d in art-fs/fleetshard-*/; do n=$(basename "$d"); n=${n#fleetshard-}
+            case "$n" in new-*) cp "$d"*.png renders/fleet-new/ 2>/dev/null || true ;; old-*) cp "$d"*.png renders/fleet-old/ 2>/dev/null || true ;; life-*) cp "$d"L*.png renders/fleet-life/ 2>/dev/null || true ;; esac
+            cp "$d$n.json" renders/fleet-json/ 2>/dev/null || true; cp "$d"ships-real.json review/sea/ 2>/dev/null || true; cp "$d"ships-roblox.json review/sea/ 2>/dev/null || true
+          done
+          ls renders/fleet-new renders/fleet-old | head -40; ls renders/fleet-life | wc -l
+          python3 scripts/v2/fleet-real.py --new renders/fleet-new --old renders/fleet-old --life renders/fleet-life --json renders/fleet-json --out review/sea/fleet-real.png --mp4 review/sea/fleet-life.mp4 --report review/sea/fleet-real.json --txt review/sea/fleet-real.txt || rc=1
+          python3 scripts/v2/fleet-sheet.py --stills renders/fleet-new --out renders/fleet-sheet-tmp.png --grid renders/fleet-grid.png || true
+          python3 scripts/v2/lookmetrics.py renders/fleet-grid.png --tiles 3x2 --night --json review/sea/fleet-look.json | tee review/sea/fleet-look.txt || echo 'lookmetrics out of band: reported, not a gate'
+          node tests/roblox-tracked.js | tee review/sea/fleet-d6.txt || rc=1
           exit $rc
       - name: Stage the fleet results (artifact root = the repo root; never assets/roblox)
         if: always()
@@ -347,7 +392,7 @@ jobs:
       - name: Put the artifacts back in the tree; encode the flight
         run: |
           ls art 2>/dev/null || true
-          for d in art/*/; do case "$d" in art/flight-*|art/oceanframes-*|art/ocean-stills/) ;; *) cp -a "$d." ./ ;; esac; done
+          for d in art/*/; do case "$d" in art/flight-*|art/oceanframes-*|art/ocean-stills/|art/fleetshard-*) ;; *) cp -a "$d." ./ ;; esac; done
           if ls art/flight-*/ >/dev/null 2>&1; then mkdir -p renders/golden-flight; for d in art/flight-*/; do cp -a "$d." renders/golden-flight/; done
             ls renders/golden-flight | wc -l
             ffmpeg -y -loglevel error -framerate 60 -i renders/golden-flight/F%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart review/golden/S2-flight.mp4; fi

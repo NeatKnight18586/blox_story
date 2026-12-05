@@ -15,7 +15,7 @@ runs:
         key: cc0-${{ hashFiles('assets/realism.json') }}
     - name: Poly Haven list (a cache hit downloads nothing)
       shell: bash
-      run: python3 scripts/v2/fetch-assets.py && find renders/cache/assets -type f -size +25M -print -exec false {} +
+      run: python3 scripts/v2/fetch-assets.py && find renders/cache/assets -type f -size +60M -print -exec false {} +
     - name: Restore the Roblox cache
       id: rb
       if: inputs.roblox == 'true'

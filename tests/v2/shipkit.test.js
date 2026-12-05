@@ -131,3 +131,11 @@ test('SHIP-1c clean-up: a flat slab INSIDE the hull is a deck (kept, reported as
   assert.ok(C.keep.includes(ship.meshes.length), 'deck slab kept'); assert.ok(!C.keep.includes(ship.meshes.length + 1), 'plate dropped');
   const D = cleanParts({meshes: [...ship.meshes, slab]}, null, {wholeBase: true}); assert.ok(D.keep.includes(ship.meshes.length)); assert.deepEqual(D.inner, [ship.meshes.length]); assert.equal(D.base.length, 0);
 });
+
+test('SHIP-3: distinctColours (roped neighbours never share a sail tint / flag) + the 3 real ship slots', async () => {
+  const {distinctColours, SAIL_TINTS, isSailMaterial} = await import('../../parts/shipkit.js');
+  const F = shipFleet(FLEET.spiralPetal, [{L: 125, B: 28}, {L: 130, B: 30}, {L: 120, B: 27}]);
+  for (const k of [SAIL_TINTS.length, 6]) { const c = distinctColours(F.ships.length, F.ropes, k, 2); assert.equal(c.clashes.length, 0, 'no roped neighbours alike (k ' + k + ')'); assert.ok(new Set(c.col).size >= 4, 'the palette shows: ' + new Set(c.col).size); }
+  assert.deepEqual(SHIPKIT.real.map(s => s.slot), ['ship_pinnace', 'ship_dutch_01', 'ship_dutch_02']);
+  assert.ok(isSailMaterial('ship_sails_cloth') && !isSailMaterial('hull_wood'));
+});
