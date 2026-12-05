@@ -1,9 +1,10 @@
-working 6456929842: deck 227 → 78 studs (×0.3436), overall 315.68 × 55 × 189.9 → 108.47 × 18.9 × 65.25, R6 on deck 45 → 15
-pirate 7137210839: deck 140.28 → 78 studs (×0.556), overall 182.37 × 117.13 × 214 → 101.4 × 65.12 × 118.98, R6 on deck 28 → 15
-whitesail 453235568: deck 117.58 → 78 studs (×0.6634), overall 160.3 × 59.47 × 122 → 106.34 × 39.45 × 80.93, R6 on deck 23 → 15, split whitest sails
+working 6456929842: deck 227 → 78 studs (×0.3436), overall 315.68 × 55 × 189.9 → 108.47 × 18.9 × 65.25, R6 on deck 45 → 15, removed 1 base (Smooth Block Model 44x2.4x99) + 0 floaters
+pirate 7137210839: deck 140.28 → 78 studs (×0.556), overall 182.37 × 117.13 × 214 → 101.4 × 65.12 × 118.98, R6 on deck 28 → 15, removed 0 base () + 0 floaters
+whitesail 453235568: deck 117.58 → 78 studs (×0.6634), overall 160.3 × 59.47 × 122 → 106.34 × 39.45 × 80.93, R6 on deck 23 → 15, split whitest sails, removed 0 base () + 0 floaters
 gate neighbourDistinct PASS
 gate ropesPerShip PASS
 gate noSpokes PASS
 gate floating PASS
+gate noHullOverlap PASS
 gate deck75 PASS
-fleet {"n":45,"turns":2.855,"rOuter":400.9,"pitch":79.12,"spacing":117.47,"ropes":158,"ropesMin":4,"ropesMax":10,"spokes":{"ropes":158,"radialShare":0.038,"hist15":[11,18,25,63,37,4]},"models":"102012012102010120102010210120120120210120102","clashes":[],"perModel":[17,15,13]}
+fleet {"n":38,"turns":1.97,"rOuter":245.4,"pitch":55.27,"lateral":27.63,"gapRatio":{"min":0.44,"max":0.74},"overlaps":0,"spacing":114.47,"ropes":92,"ropesMin":3,"ropesMax":8,"spokes":{"ropes":92,"radialShare":0.011,"hist15":[3,6,20,12,9,42]},"models":"01201201201201200210011201201201201221","clashes":[],"perModel":[13,13,12]}

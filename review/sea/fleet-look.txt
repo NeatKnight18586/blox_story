@@ -1,8 +1,8 @@
 lookmetrics  n=6  (reference = Volze medians)
-  luma              0.304   ref    0.520   band 0.12-0.4   PASS
-  rms_contrast      0.175   ref    0.194   band 0.06-0.26   PASS
-  tonal_range       0.512   ref    0.640   band 0.25-0.8   PASS
-  colourfulness    27.461   ref   39.000   band 28-60   FAIL
-  saturation        0.364   ref    0.250   band 0.18-0.38   PASS
-  detail          325.846   ref  664.000   band 400-up   FAIL
-LOOK FAIL (2 of 6 out of band)
+  luma              0.209   ref    0.520   band 0.12-0.4   PASS
+  rms_contrast      0.153   ref    0.194   band 0.06-0.26   PASS
+  tonal_range       0.498   ref    0.640   band 0.25-0.8   PASS
+  colourfulness    21.826   ref   39.000   band 28-60   FAIL
+  saturation        0.443   ref    0.250   band 0.18-0.38   FAIL
+  detail          352.070   ref  664.000   band 400-up   FAIL
+LOOK FAIL (3 of 6 out of band)

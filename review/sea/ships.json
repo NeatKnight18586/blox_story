@@ -7,9 +7,9 @@
    "role": "hero",
    "itemName": "Working Pirate Ship",
    "parts": 3528,
-   "keptParts": 3528,
+   "keptParts": 3527,
    "unionBoxes": 0,
-   "tris": 85764,
+   "tris": 85752,
    "prims": 3387,
    "textured": 0,
    "before": {
@@ -33,6 +33,26 @@
    },
    "bowBy": "overhang",
    "heading": -89.98,
+   "removed": {
+    "base": [
+     {
+      "name": "Smooth Block Model",
+      "parent": "Cutter",
+      "size": [
+       44,
+       2.4,
+       99
+      ],
+      "color": [
+       0.48627450980392156,
+       0.3607843137254902,
+       0.27450980392156865
+      ]
+     }
+    ],
+    "floaters": 0,
+    "floaterNames": []
+   },
    "ok": true
   },
   {
@@ -68,6 +88,11 @@
    },
    "bowBy": "overhang",
    "heading": 149.78,
+   "removed": {
+    "base": [],
+    "floaters": 0,
+    "floaterNames": []
+   },
    "ok": true
   },
   {
@@ -103,6 +128,11 @@
    },
    "bowBy": "overhang",
    "heading": -90.01,
+   "removed": {
+    "base": [],
+    "floaters": 0,
+    "floaterNames": []
+   },
    "split": {
     "why": "whitest sails",
     "axis": "x",
@@ -148,42 +178,49 @@
   "ropesPerShip": "PASS",
   "noSpokes": "PASS",
   "floating": "PASS",
+  "noHullOverlap": "PASS",
   "deck75": "PASS"
  },
  "fleet": {
-  "n": 45,
-  "turns": 2.855,
-  "rOuter": 400.9,
-  "pitch": 79.12,
-  "spacing": 117.47,
-  "ropes": 158,
-  "ropesMin": 4,
-  "ropesMax": 10,
+  "n": 38,
+  "turns": 1.97,
+  "rOuter": 245.4,
+  "pitch": 55.27,
+  "lateral": 27.63,
+  "gapRatio": {
+   "min": 0.44,
+   "max": 0.74
+  },
+  "overlaps": 0,
+  "spacing": 114.47,
+  "ropes": 92,
+  "ropesMin": 3,
+  "ropesMax": 8,
   "spokes": {
-   "ropes": 158,
-   "radialShare": 0.038,
+   "ropes": 92,
+   "radialShare": 0.011,
    "hist15": [
-    11,
-    18,
-    25,
-    63,
-    37,
-    4
+    3,
+    6,
+    20,
+    12,
+    9,
+    42
    ]
   },
-  "models": "102012012102010120102010210120120120210120102",
+  "models": "01201201201201200210011201201201201221",
   "clashes": [],
   "perModel": [
-   17,
-   15,
-   13
+   13,
+   13,
+   12
   ]
  },
  "floating": {
-  "checks": 1800,
+  "checks": 1520,
   "bad": 0,
-  "minKeelDepth": 2.93,
-  "minDeckClear": 4.73
+  "minKeelDepth": 2.91,
+  "minDeckClear": 5.15
  },
  "fail": []
 }
