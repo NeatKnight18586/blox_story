@@ -159,12 +159,9 @@
    "cc": false,
    "rays": false
   },
-  "haze": {
-   "scale": 0.5
-  },
   "fogAtm": false,
   "sailAmp": 0.012,
-  "_doc": "SHIP-2 fix round (owner roll-back): only life + haze (density x .5, ships only) stay on; CC / SunRays / bloom / pools / lamps / hero CC0 textures OFF"
+  "_doc": "SHIP-2 fix round (owner roll-back): only life + haze (density x .5, ships only) stay on; CC / SunRays / bloom / pools / lamps / hero CC0 textures OFF; mini-round: ship haze OFF too (code opt-in via rbx.haze {scale})"
  },
  "lodCells": 110
 }
