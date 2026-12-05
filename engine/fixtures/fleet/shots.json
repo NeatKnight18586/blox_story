@@ -41,7 +41,12 @@
    "cand": [
     "F1",
     2
-   ]
+   ],
+   "expose": {
+    "target": 0.47,
+    "min": 0.9,
+    "max": 3.2
+   }
   },
   {
    "id": "F1_night",
@@ -77,7 +82,12 @@
     "HERO34",
     3
    ],
-   "shadows": true
+   "shadows": true,
+   "expose": {
+    "target": 0.47,
+    "min": 0.9,
+    "max": 3.2
+   }
   },
   {
    "id": "DECK",
@@ -87,15 +97,24 @@
     "strength": 0.2
    },
    "cand": [
-    "DECK2",
+    "DECK3",
     "best"
    ],
    "candOld": [
     "DECK",
     4
    ],
-   "_note": "SHIP-2 fix round: re-picked from 18 DECK2 candidates (heads fully in frame, >= 5 % top margin); ?old keeps D5 = DECK 5",
-   "shadows": true
+   "_note": "SHIP-3b: D5 re-picked from 9 DECK3 candidates on the realistic pinnace (crew waist-up in view, no mast / rigging across a face, ships fill the frame); ?old keeps D5 = DECK 5, ?roblox the DECK2 pick",
+   "shadows": true,
+   "expose": {
+    "target": 0.47,
+    "min": 0.9,
+    "max": 3.2
+   },
+   "candRoblox": [
+    "DECK2",
+    "best"
+   ]
   },
   {
    "id": "ROPE",
@@ -109,7 +128,12 @@
     7
    ],
    "_override": "owner approved R8 (D-FLEET-CAM: rail / deck cameras >= 0.8 studs from solid parts)",
-   "shadows": true
+   "shadows": true,
+   "expose": {
+    "target": 0.47,
+    "min": 0.9,
+    "max": 3.2
+   }
   }
  ],
  "flight": {
@@ -188,6 +212,48 @@
  },
  "real": {
   "lamps": 4,
-  "_doc": "SHIP-3: 4 point lights at the lanterns nearest the camera so the crew get the lantern light"
+  "_doc": "SHIP-3: 4 point lights at the lanterns nearest the camera so the crew get the lantern light",
+  "hullContact": false,
+  "_doc2": "SHIP-3b: hullContact false = no pale foam box / softer shadow round the realistic hulls (ocean opt-in setHullContact)"
+ },
+ "realLight": {
+  "_doc": "SHIP-3b (owner, Volze V1: luma .38-.62 by LIGHT): golden-hour HDRI (Poly Haven-style venice sunset, real clouds), low warm sun locked to the HDRI sun, stronger sky fill + warm bounce on the hulls; auto exposure (shots.expose) lifts the rest. Night is untouched (D-OCEAN-NIGHT).",
+  "dusk": {
+   "key": {
+    "el": 14,
+    "color": "#ffc890",
+    "I": 3.6
+   },
+   "amb": "#b9c6dc",
+   "ambI": 2.1,
+   "ground": "#a08468",
+   "sky": {
+    "hdri": "venice_sunset_1k.hdr",
+    "k": 1.05,
+    "max": 8,
+    "sunLock": true,
+    "sunEl": [
+     8,
+     24
+    ],
+    "clouds": {
+     "cover": 0
+    }
+   },
+   "fog": {
+    "color": "#d8c1ae"
+   },
+   "water": {
+    "amb": 2.5,
+    "refl": 0.9
+   }
+  },
+  "fill": {
+   "dusk": {
+    "I": 2.4,
+    "az": 68,
+    "el": 30
+   }
+  }
  }
 }
