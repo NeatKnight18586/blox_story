@@ -15,7 +15,7 @@ import subprocess
 
 from PIL import Image
 
-ROW1 = ["F1_dusk", "F1_night", "F1_dusk_phone"]
+ROW1 = ["F1_dusk", "F1_night", "F1_dusk_phone", "F1_night_phone"]   # SHIP-1c round 2: the night phone copy too (4 columns, 1560 px)
 ROW2 = ["HERO34", "DECK", "ROPE"]
 TW, TH = 390, 693
 
@@ -34,7 +34,7 @@ def main():
     ap.add_argument("--mp4")
     ap.add_argument("--fps", type=int, default=30)
     a = ap.parse_args()
-    s = Image.new("RGB", (TW * 3, TH * 2), (17, 17, 17))
+    s = Image.new("RGB", (TW * 4, TH * 2), (17, 17, 17))
     for r, row in enumerate([ROW1, ROW2]):
         for c, k in enumerate(row):
             p = os.path.join(a.stills, k + ".png")

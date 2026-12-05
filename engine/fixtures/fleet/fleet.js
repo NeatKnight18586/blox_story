@@ -73,12 +73,15 @@ for (const S0 of SHIPKIT.models) {
   // far ship keeps its hull colour + mast / sail silhouette; small parts are vertex-clustered on a fine grid (deck / lodCells); round shapes drop resolution
   const keepSet = prep.keep ? new Set(prep.keep) : null, Ldeck = prep.m.deck * prep.k, longPart = .06 * Ldeck;
   item.meshes.forEach((m, mi) => { if (keepSet && !keepSet.has(mi)) return; const g = partGeo(m); g.applyMatrix4(M); g.computeBoundingBox(); const sz = g.boundingBox.getSize(new T.Vector3());
+    // SHIP-1c round 2 (owner): part thickness for the clearance gate (prims: the smallest side × scale; meshes: the smallest box side)
+    g.userData.thick = m.prim ? Math.min(...m.prim.size.map((v, i) => Math.abs(v * (m.prim.scale?.[i] ?? 1)))) * prep.k : Math.min(sz.x, sz.y, sz.z);
     const low = m.prim && (m.prim.shape === 0 || m.prim.shape === 2) ? (() => { const q = partGeo({...m, prim: {...m.prim, lowRes: true}}); q.applyMatrix4(M); return q; })() : g;
     const {mat, key} = matFor(S0.id, m); if (!groups.has(key)) groups.set(key, {mat, list: [], long: [], small: []}); const G = groups.get(key); G.list.push(g); (Math.max(sz.x, sz.y, sz.z) >= longPart ? G.long : G.small).push(low); });
   const full = new T.Group(), lod = new T.Group(); let trisFull = 0, trisLod = 0, cell = Ldeck / (S.lodCells ?? 110);
   const build = c => { const out = []; let n = 0; for (const G of groups.values()) { const parts = [...G.long]; if (G.small.length) { const sm = merge(G.small); parts.push(lodOf(sm, c)); }
     const l = merge(parts.filter(q => q.index.count)); n += l.index.count / 3; out.push([G.mat, l]); } return {out, n}; };
-  for (const G of groups.values()) { const g = merge(G.list); trisFull += g.index.count / 3; const a = new T.Mesh(g, G.mat); full.add(a); }
+  for (const G of groups.values()) { const g = merge(G.list); trisFull += g.index.count / 3; const a = new T.Mesh(g, G.mat); full.add(a);
+    const th = new Float32Array(g.attributes.position.count); let o = 0; for (const q of G.list) { th.fill(q.userData.thick ?? 1, o, o + q.attributes.position.count); o += q.attributes.position.count; } a.userData.thick = th; }
   let L0 = build(cell); while (L0.n < .1 * trisFull && cell > .05) { cell /= 1.5; L0 = build(cell); }   // the 10 % floor
   for (const [mat, l] of L0.out) lod.add(new T.Mesh(l, mat)); trisLod = L0.n;
   full.updateMatrixWorld(true);
@@ -95,12 +98,12 @@ for (const S0 of SHIPKIT.models) {
 }
 function vgrid(group, cell = 2) {
   let n = 0; for (const c of group.children) n += c.geometry.index.count / 3;
-  const tri = new Float32Array(n * 9), cells = new Map(); let t = 0;
-  for (const c of group.children) { const P = c.geometry.attributes.position.array, I = c.geometry.index.array;
-    for (let i = 0; i < I.length; i += 3, t++) { for (let j = 0; j < 3; j++) for (let q = 0; q < 3; q++) tri[t * 9 + j * 3 + q] = P[I[i + j] * 3 + q];
+  const tri = new Float32Array(n * 9), thick = new Float32Array(n), cells = new Map(); let t = 0;
+  for (const c of group.children) { const P = c.geometry.attributes.position.array, I = c.geometry.index.array, TH = c.userData.thick;
+    for (let i = 0; i < I.length; i += 3, t++) { thick[t] = TH ? TH[I[i]] : 1; for (let j = 0; j < 3; j++) for (let q = 0; q < 3; q++) tri[t * 9 + j * 3 + q] = P[I[i + j] * 3 + q];
       const o = t * 9, x0 = Math.floor(Math.min(tri[o], tri[o + 3], tri[o + 6]) / cell), x1 = Math.floor(Math.max(tri[o], tri[o + 3], tri[o + 6]) / cell), z0 = Math.floor(Math.min(tri[o + 2], tri[o + 5], tri[o + 8]) / cell), z1 = Math.floor(Math.max(tri[o + 2], tri[o + 5], tri[o + 8]) / cell);
       for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) { const k = (x + 4000) * 8000 + (z + 4000); let a = cells.get(k); if (!a) cells.set(k, a = []); a.push(t); } } }
-  return {tri, cells, cell, key: (x, z) => (Math.floor(x / cell) + 4000) * 8000 + (Math.floor(z / cell) + 4000)};
+  return {tri, thick, cells, cell, key: (x, z) => (Math.floor(x / cell) + 4000) * 8000 + (Math.floor(z / cell) + 4000)};
 }
 // all hits of the vertical line through (x, z), highest first: {y, flat}
 function col(md, x, z) { const G = md.VG, list = G.cells.get(G.key(x, z)), out = []; if (!list) return out; const T9 = G.tri;
@@ -138,9 +141,9 @@ function ptTri(p, T9, o) { const a = [T9[o], T9[o + 1], T9[o + 2]], b = [T9[o + 
   const vb = d5 * d2 - d1 * d6; if (vb <= 0 && d2 >= 0 && d6 <= 0) { const w = d2 / (d2 - d6); return at([a[0] + w * ac[0], a[1] + w * ac[1], a[2] + w * ac[2]]); }
   const va = d3 * d6 - d5 * d4; if (va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0) { const w = (d4 - d3) / ((d4 - d3) + (d5 - d6)); return at([b[0] + w * (c[0] - b[0]), b[1] + w * (c[1] - b[1]), b[2] + w * (c[2] - b[2])]); }
   const den = 1 / (va + vb + vc), v = vb * den, w = vc * den; return at([a[0] + ab[0] * v + ac[0] * w, a[1] + ab[1] * v + ac[1] * w, a[2] + ab[2] * v + ac[2] * w]); }
-function meshDist(md, p, cap) { const G = md.VG, seen = new Set(); let m = cap;
+function meshDist(md, p, cap) { const G = md.VG, seen = new Set(); let m = cap, thin = cap;   // → {solid (parts ≥ .5 studs thick), thin}
   for (let x = Math.floor((p[0] - cap) / G.cell); x <= Math.floor((p[0] + cap) / G.cell); x++) for (let z = Math.floor((p[2] - cap) / G.cell); z <= Math.floor((p[2] + cap) / G.cell); z++) {
-    const list = G.cells.get((x + 4000) * 8000 + (z + 4000)); if (!list) continue; for (const t of list) { if (seen.has(t)) continue; seen.add(t); m = Math.min(m, ptTri(p, G.tri, t * 9)); } } return m; }
+    const list = G.cells.get((x + 4000) * 8000 + (z + 4000)); if (!list) continue; for (const t of list) { if (seen.has(t)) continue; seen.add(t); const d = ptTri(p, G.tri, t * 9); if (G.thick[t] >= .5) m = Math.min(m, d); else thin = Math.min(thin, d); } } return {solid: m, thin}; }
 
 // ---- the fleet layout (same maths as fleet-prep.js): SHIP-1c petal town (exact spiral), ships, added objects ON hit points
 const P = {...FLEET[S.layout ?? 'spiralPetal'], ...(S.fleet ?? {})}, FL = shipFleet(P, models.map(m => ({L: m.dims.overallL, B: m.dims.B})));
@@ -155,7 +158,7 @@ const gate = {figures: 0, figSkipped: 0, maxFootErr: 0, inside: 0, props: 0, pro
 const attach = (g, mesh, why) => { gate.props++; if (!why) gate.propsUnattached++; g.add(mesh); };
 function dressShip(sh, md, d) {
   const g = new T.Group(), lan = [];
-  const lantern = (p, kind) => { const b = box(.7, .9, .7, lanMat); b.position.copy(p); g.add(b); const h = halo([0, 0, 0], '#ffb35c', kind === 'rail' ? 3.4 : 5, .7); h.position.copy(p); g.add(h); lan.push({p, box: b, h, kind}); gate.props++; };
+  const lantern = (p, kind) => { const b = box(.7, .9, .7, lanMat); b.position.copy(p); g.add(b); const h = halo([0, 0, 0], '#ffb35c', kind === 'rail' ? 3.4 : 5, .7); h.userData.base = h.scale.x; h.position.copy(p); g.add(h); lan.push({p, box: b, h, kind}); gate.props++; };
   for (const l of d.lanterns) {
     if (l.kind === 'mast') { lantern(md.top.clone().add(new T.Vector3(0, .45, 0)), 'mast'); continue; }   // sits ON the masthead vertex
     if (l.kind === 'high') { const q = spot(md, l.u, l.v, (x, z) => propFits(md, x, z, .3, 6.5)); if (!q) { gate.propsUnattached++; continue; } const pole = box(.35, 6, .35, poleMat); pole.position.set(q.x, q.y + 3, q.z); attach(g, pole, 'deck'); lantern(new T.Vector3(q.x, q.y + 6.45, q.z), 'high'); continue; }
@@ -215,7 +218,8 @@ function placeShips(t, o = {}) {
     sh.group.position.set(sh.at[0], sh.pose.y, sh.at[1]); E.set(-sh.pose.pitch, sh.yaw * Math.PI / 180, sh.pose.roll, 'YXZ'); sh.group.rotation.copy(E);
     const f = near.has(sh.i); sh.full.visible = f; sh.lod.visible = !f; }
   scene.updateMatrixWorld(true);
-  for (const sh of ships) for (const l of sh.lanterns) if (o.lanterns !== 'high' || l.kind !== 'rail') lan.push({p: l.box.getWorldPosition(new T.Vector3()).toArray(), color: '#ffb766', I: l.kind === 'rail' ? .8 : 1.1});
+  const LB = o.lanternBoost ?? {}; for (const sh of ships) for (const l of sh.lanterns) l.h.scale.setScalar(l.h.userData.base * (LB.halo ?? 1));
+  for (const sh of ships) for (const l of sh.lanterns) if (o.lanterns !== 'high' || l.kind !== 'rail') lan.push({p: l.box.getWorldPosition(new T.Vector3()).toArray(), color: '#ffb766', I: (l.kind === 'rail' ? .8 : 1.1) * (LB.I ?? 1)});
   lan.sort((a, b) => Math.hypot(a.p[0] - cp.x, a.p[2] - cp.z) - Math.hypot(b.p[0] - cp.x, b.p[2] - cp.z)); OC.setLanterns(lan); OC.setShips(ships);
   placeRopes(); scene.updateMatrixWorld(true); return near;
 }
@@ -236,33 +240,41 @@ const nb = ships[hero.i + 1] ?? ships[hero.i - 1], hL = hero.md, hd = hL.dims;
 const crewC = (() => { const c = hero.crew.slice(0, 6); return c.length ? [c.reduce((s, q) => s + q.x, 0) / c.length, hL.deckY, c.reduce((s, q) => s + q.z, 0) / c.length] : [0, hL.deckY, 0]; })();
 const deckYAt = (x, z) => walk(hL, x, z)?.y ?? hL.deckY;
 const nbSide = () => Math.sign(hero.group.worldToLocal(nb.group.position.clone()).x) || 1;
-function gapEdge(z, s) { for (let x = s * hd.B / 2; Math.abs(x) < hd.B / 2 + 30; x += s * .25) { const p = nb.group.worldToLocal(hero.group.localToWorld(new T.Vector3(x, 0, z))); if (Math.abs(p.x) < nb.B / 2 && Math.abs(p.z) < nb.md.dims.overallL / 2) return x; } return s * (hd.B / 2 + 7); }
+function gapEdge(z, s, n = nb) { for (let x = s * hd.B / 2; Math.abs(x) < hd.B / 2 + 30; x += s * .25) { const p = n.group.worldToLocal(hero.group.localToWorld(new T.Vector3(x, 0, z))); if (Math.abs(p.x) < n.B / 2 && Math.abs(p.z) < n.md.dims.overallL / 2) return x; } return s * (hd.B / 2 + 7); }
+const ropeNb = [ships[hero.i - 1], ships[hero.i + 1]].filter(Boolean).sort((a, b) => Math.abs(a.md.deckY - hL.deckY) - Math.abs(b.md.deckY - hL.deckY))[0];
+const sideOf = n => Math.sign(hero.group.worldToLocal(n.group.position.clone()).x) || 1;
+function ropeCam(u, dz) { const s = sideOf(ropeNb), z = hL.xz(u, 0)[1], rail = railAt(hL, u, s), rx = rail?.x ?? s * hd.B / 2;
+  let x = rx - s * 2.6, w = walk(hL, x, z); for (let k = 0; !w && k < 10; k++) { x -= s * .5; w = walk(hL, x, z); }   // ON the deck, just inboard of the rail
+  const e = gapEdge(z + dz, s, ropeNb), pn = ropeNb.group.worldToLocal(hero.group.localToWorld(new T.Vector3(e + s * ropeNb.B * .35, 0, z + dz)));
+  pn.y = (walk(ropeNb.md, pn.x, pn.z)?.y ?? ropeNb.md.deckY) + 2.5; const tg = hero.group.worldToLocal(ropeNb.group.localToWorld(pn));
+  return {pos: [x, (w?.y ?? hL.deckY) + 4.5, z], target: tg.toArray(), deckY: w?.y ?? null}; }
+// the sight line must not run into a hull side: no sample of camera → target lies inside either hull's footprint below its deck
+function hullSide(a, b) { const A = new T.Vector3(...a), Bv = new T.Vector3(...b); for (let i = 1; i < 40; i++) { const p = A.clone().lerp(Bv, i / 40);
+  for (const sh of [hero, ropeNb]) { const q = sh.group.worldToLocal(p.clone()); if (Math.abs(q.x) > sh.B / 2 || Math.abs(q.z) > sh.md.dims.L / 2) continue; const d = walk(sh.md, q.x, q.z)?.y ?? sh.md.deckY; if (q.y < d - .3) return true; } } return false; }
 const CANDS = {
   HERO34: [-35, 0, 35].flatMap(az => [[.85, 22], [1.1, 32], [1.4, 45]].map(([dk, el]) => ({fov: 50, hero: () => { const a = az * Math.PI / 180, e = el * Math.PI / 180, d = dk * hd.overallL, t = [0, hL.deckY + 4, 0];
     return {pos: [t[0] + d * Math.sin(a) * Math.cos(e), t[1] + d * Math.sin(e), t[2] + d * Math.cos(a) * Math.cos(e)], target: t}; }, note: `az ${az} d ${dk}L el ${el}`}))),
   DECK: [[-16, 1, .85, 4.6], [-16, 1, .6, 4.6], [-16, 1, .85, 6.2], [16, -1, .85, 4.6], [16, -1, .6, 4.6], [16, -1, .85, 6.2], [-8, -1, .85, 4.6], [-8, 1, .6, 5.4], [10, 1, .75, 5.4]].map(([du, s, v, h]) => ({fov: 55,
     hero: () => { const x = s * v * hd.B / 2, z = crewC[2] + du; return {pos: [x, deckYAt(x, z) + h, z], target: [crewC[0], crewC[1] + 2.8, crewC[2]]}; }, note: `du ${du} side ${s} v ${v} eye ${h}`})),
-  ROPE: [-.45, -.05, .35].flatMap(u => [['in', 4.6], ['rail', 5.6], ['gap', 3.5]].map(([where, h]) => ({fov: 58, hero: () => { const s = nbSide(), z = hL.xz(u, 0)[1], e = gapEdge(z, s), rail = railAt(hL, u, s);
-    const x = where === 'in' ? s * (hd.B / 2 - 1.5) : where === 'rail' ? (rail?.x ?? s * hd.B / 2) : (s * hd.B / 2 + e) / 2, y = (where === 'gap' ? (rail?.y ?? hL.deckY) : deckYAt(x, z)) + h;
-    return {pos: [x, y, z], target: [e + s * nb.B * .3, hL.deckY + 2.5, z + 6]}; }, note: `u ${u} ${where} +${h}`}))),
-  F1: [-90, -72, -58].map(p => ({fov: 60, f1: p, note: `pitch ${p}`})),
+  ROPE: [-.45, -.12, .22].flatMap(u => [-10, 0, 10].map(dz => ({fov: 58, rope: true, hero: () => ropeCam(u, dz), note: `u ${u} aim dz ${dz}`}))),   // round 2: on deck at the rail, eye + 4.5
+  F1: [[-90, .7], [-72, .7], [-58, .9]].map(([p, wd]) => ({fov: 60, f1: p, width: wd, note: `pitch ${p} width ${wd}`})),   // round 2 (owner): F3 dense, ≥ 85 %
 };
 const IDEAL = {HERO34: .45, DECK: .32, ROPE: .45, F1: .3};
 const townC = (() => { const c = ships.reduce((s, q) => [s[0] + q.at[0], s[1] + q.at[1]], [0, 0]).map(v => v / ships.length);
   return {c, R: Math.max(...ships.map(q => Math.hypot(q.at[0] - c[0], q.at[1] - c[1]) + q.md.dims.overallL / 2))}; })();
 // F1: the town fills 70 % of the frame width: distance solved on the projected hull corners (3 iterations)
-function f1Cam(pitch, fov, aspect) { camera.aspect = aspect; camera.updateProjectionMatrix(); const pr = pitch * Math.PI / 180, fwd = [0, Math.sin(pr), -Math.cos(pr)], {c, R} = townC; let d = R / (.7 * Math.tan(Math.atan(Math.tan(fov * Math.PI / 360) * aspect))), share = 0;
+function f1Cam(pitch, fov, aspect, width = .7) { camera.aspect = aspect; camera.updateProjectionMatrix(); const pr = pitch * Math.PI / 180, fwd = [0, Math.sin(pr), -Math.cos(pr)], {c, R} = townC; let d = R / (.7 * Math.tan(Math.atan(Math.tan(fov * Math.PI / 360) * aspect))), share = 0;
   for (let it = 0; it < 4; it++) { setPitchYaw([c[0] - fwd[0] * d, -fwd[1] * d, c[1] - fwd[2] * d], pitch, 0, fov); let x0 = 1, x1 = -1;
     for (const q of ships) for (const p of rectCorners({at: q.at, yaw: q.yaw, L: q.md.dims.overallL, B: q.md.dims.overallB})) { const v = new T.Vector3(p[0], 0, p[1]).project(camera); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); }
-    share = (x1 - x0) / 2; d *= share / .7; }
+    share = (x1 - x0) / 2; d *= share / width; }
   return {pos: camera.position.toArray(), pitch, d, share, fog: {near: d + .6 * R, far: d + 3 * R}}; }
 function candCam(kind, k, aspect) { const C = CANDS[kind][k];
-  if (C.f1 != null) { const f = f1Cam(C.f1, C.fov, aspect); setPitchYaw(f.pos, f.pitch, 0, C.fov); return f; }
+  if (C.f1 != null) { const f = f1Cam(C.f1, C.fov, aspect, C.width); setPitchYaw(f.pos, f.pitch, 0, C.fov); return f; }
   const c = C.hero(); aim(W(hero, ...c.pos), W(hero, ...c.target), C.fov); return c; }
 // mask: subject meshes white, every other ship / crew / prop mesh black (occluders), the sea + sky + halos hidden; share of white pixels
 const maskRT = new T.WebGLRenderTarget(90, 160), white = new T.MeshBasicMaterial({color: 0xffffff}), black = new T.MeshBasicMaterial({color: 0x000000}), maskWhite = new T.MeshBasicMaterial({color: 0xffffff});
 function subjectOf(kind) { if (kind === 'DECK') return new Set(hero.crew.flatMap(c => { const a = []; c.fig.traverse(o => o.isMesh && a.push(o)); return a; }));
-  const a = new Set(); (kind === 'ROPE' ? nb : hero).group.traverse(o => (o.isMesh) && a.add(o)); if (kind === 'ROPE') a.add(ropeMesh); if (kind === 'F1') for (const s of ships) s.group.traverse(o => o.isMesh && a.add(o)); return a; }
+  const a = new Set(); (kind === 'ROPE' ? ropeNb : hero).group.traverse(o => (o.isMesh) && a.add(o)); if (kind === 'ROPE') a.add(ropeMesh); if (kind === 'F1') for (const s of ships) s.group.traverse(o => o.isMesh && a.add(o)); return a; }
 function maskShare(kind) { const sub = subjectOf(kind), saved = [], keep = new Set([ropeMesh, ...ships.map(s => s.group)]), vis = [];
   for (const o of [...scene.children, ...camera.children]) if (!keep.has(o) && o !== camera) { vis.push([o, o.visible]); o.visible = false; }
   scene.traverse(o => { if (o.isSprite || o.isPoints) { vis.push([o, o.visible]); o.visible = false; } else if (o.isMesh) { saved.push([o, o.material]); o.material = sub.has(o) ? maskWhite : black; } });
@@ -270,10 +282,12 @@ function maskShare(kind) { const sub = subjectOf(kind), saved = [], keep = new S
   const px = new Uint8Array(90 * 160 * 4); renderer.readRenderTargetPixels(maskRT, 0, 0, 90, 160, px); renderer.setRenderTarget(null);
   for (const [o, m] of saved) o.material = m; for (const [o, v] of vis) o.visible = v; scene.background = bg; scene.fog = fog;
   let n = 0; for (let i = 0; i < px.length; i += 4) if (px[i] > 127) n++; return n / (90 * 160); }
-function clearance(p) { let m = 3.5; const v = new T.Vector3(...p);
-  for (const s of ships) { if (Math.hypot(s.at[0] - p[0], s.at[1] - p[2]) > s.md.dims.overallL / 2 + s.md.dims.overallB + 6) continue; const q = s.group.worldToLocal(v.clone()); m = Math.min(m, meshDist(s.md, q.toArray(), m));
-    s.group.traverse(o => { if (!o.isMesh || o.parent === s.full || o.parent === s.lod) return; const b = new T.Box3().setFromObject(o); m = Math.min(m, b.distanceToPoint(v)); }); }
-  for (const q of ropePts) m = Math.min(m, q.distanceTo(v) - P.ropes.thick / 2); return m; }
+// SHIP-1c round 2 (owner): the 3-stud clearance counts SOLID parts only (≥ .5 studs thick); thin ropes / rigging / poles / cloth may come to .5 studs
+function clearance(p) { let m = 3.5, thin = 3.5; const v = new T.Vector3(...p), sz = new T.Vector3();
+  for (const s of ships) { if (Math.hypot(s.at[0] - p[0], s.at[1] - p[2]) > s.md.dims.overallL / 2 + s.md.dims.overallB + 6) continue; const q = s.group.worldToLocal(v.clone()), d = meshDist(s.md, q.toArray(), 3.5); m = Math.min(m, d.solid); thin = Math.min(thin, d.thin);
+    s.group.traverse(o => { if (!o.isMesh || o.parent === s.full || o.parent === s.lod) return; o.geometry.computeBoundingBox(); o.geometry.boundingBox.getSize(sz); const b = new T.Box3().setFromObject(o), d = b.distanceToPoint(v);
+      if (Math.min(sz.x, sz.y, sz.z) >= .5) m = Math.min(m, d); else thin = Math.min(thin, d); }); }
+  for (const q of ropePts) thin = Math.min(thin, q.distanceTo(v) - P.ropes.thick / 2); return {solid: m, thin}; }
 function insideHull(p) { const v = new T.Vector3(...p);
   for (const s of ships) { const q = s.group.worldToLocal(v.clone()), d = s.md.dims; if (Math.abs(q.x) > d.overallB / 2 || Math.abs(q.z) > d.overallL / 2) continue;
     const hs = col(s.md, q.x, q.z); if (!hs.length) continue; const below = hs.filter(h => h.y < q.y), above = hs.filter(h => h.y > q.y);
@@ -284,9 +298,10 @@ function insideHull(p) { const v = new T.Vector3(...p);
 const candCache = {};
 async function candGate(kind, k, t) { const key = kind + k; if (candCache[key]) return candCache[key]; const aspect = 9 / 16, keepAspect = camera.aspect; camera.aspect = aspect; camera.updateProjectionMatrix();
   for (let pass = 0; pass < 2; pass++) { const c = candCam(kind, k, aspect); placeShips(t, kind === 'F1' ? {lanterns: 'high', hullRefl: false, cheapRefl: true} : {}); }
-  const c = candCam(kind, k, aspect), p = camera.position.toArray(), clear = kind === 'F1' ? 99 : clearance(p), inside = kind === 'F1' ? false : insideHull(p), subject = maskShare(kind);
-  const g = {kind, k: k + 1, note: CANDS[kind][k].note, cam: {p, fwd: camera.getWorldDirection(new T.Vector3()).toArray(), fov: camera.fov}, clear: +clear.toFixed(2), inside, subject: +subject.toFixed(3),
-    ...(c.share != null ? {widthShare: +c.share.toFixed(3), distance: +c.d.toFixed(1), fog: c.fog} : {}), pass: kind === 'F1' ? Math.abs(c.share - .7) <= .05 : clear >= 3 && !inside && subject >= .25};   // F1: the town 65–75 % of the frame width
+  const c = candCam(kind, k, aspect), p = camera.position.toArray(), cl = kind === 'F1' ? {solid: 99, thin: 99} : clearance(p), clear = cl.solid, inside = kind === 'F1' ? false : insideHull(p), subject = maskShare(kind);
+  const g = {kind, k: k + 1, note: CANDS[kind][k].note, cam: {p, fwd: camera.getWorldDirection(new T.Vector3()).toArray(), fov: camera.fov}, clear: +clear.toFixed(2), thin: +cl.thin.toFixed(2), inside, subject: +subject.toFixed(3), ...(CANDS[kind][k].rope ? {hullSide: hullSide(p, W(hero, ...CANDS[kind][k].hero().target)), onDeck: c.deckY != null} : {}),
+    ...(c.share != null ? {widthShare: +c.share.toFixed(3), distance: +c.d.toFixed(1), fog: c.fog} : {}), pass: false};
+  g.pass = kind === 'F1' ? (CANDS[kind][k].width >= .85 ? c.share >= .85 : Math.abs(c.share - .7) <= .05) : g.clear >= 3 && g.thin >= .5 && !inside && subject >= .25 && !g.hullSide && g.onDeck !== false;
   camera.aspect = keepAspect; camera.updateProjectionMatrix(); candCache[key] = g; return g; }
 async function best(kind, t) { const g = []; for (let k = 0; k < CANDS[kind].length; k++) g.push(await candGate(kind, k, t)); const ok = g.filter(x => x.pass), pool = ok.length ? ok : g;
   const score = x => ok.length ? Math.abs(x.subject - IDEAL[kind]) : -x.clear * 10 - x.subject - (x.inside ? -100 : 0);   // no pass: the clearest, then the biggest subject

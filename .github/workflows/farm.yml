@@ -282,7 +282,7 @@ jobs:
       - name: Ocean bake; 30 numbered camera candidates + gates; 5 best-guess stills 1080x1920 + F1 phone; floating as rendered (SHIP-1c, no drift this round)
         run: |
           python3 scripts/v2/ocean-bake.py
-          node scripts/v2/fleet.js --cands renders/fleet-cands --cw 270 --ch 480 --cjson review/sea/cams.json --stills renders/fleet --w 1080 --h 1920 --phone F1_dusk --json review/sea/fleet.json | tee review/sea/fleet.txt
+          node scripts/v2/fleet.js --cands renders/fleet-cands --ckinds ROPE --cw 270 --ch 480 --cjson review/sea/cams.json --stills renders/fleet --w 1080 --h 1920 --phone F1_dusk,F1_night --json review/sea/fleet.json | tee review/sea/fleet.txt
       - name: Sheet (<= 1600 px), mp4 1080x1920, lookmetrics (D-OCEAN-NIGHT)
         if: always()
         run: |

@@ -23,13 +23,14 @@ def main():
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     gates = {(g["kind"], g["k"]): g for g in json.load(open(a.json))}
-    s = Image.new("RGB", (TW * 9, TH * len(ROWS)), (17, 17, 17))
+    rows = [k for k in ROWS if any(g[0] == k for g in gates)]   # only the kinds rendered this run
+    s = Image.new("RGB", (TW * 9, TH * len(rows)), (17, 17, 17))
     d = ImageDraw.Draw(s)
     try:
         font = ImageFont.truetype("DejaVuSans-Bold.ttf", 22)
     except OSError:
         font = ImageFont.load_default()
-    for r, kind in enumerate(ROWS):
+    for r, kind in enumerate(rows):
         for k in range(1, 10):
             p = os.path.join(a.cands, f"{kind}_{k}.png")
             if not os.path.exists(p):

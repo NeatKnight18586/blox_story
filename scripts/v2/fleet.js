@@ -9,7 +9,7 @@ import {launch} from './browser.js';
 import {startServer} from './server.js';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const SMOKE = process.argv.includes('--smoke'), STILLS = arg('--stills', null), W = +arg('--w', 1080), H = +arg('--h', 1920), PHONE = arg('--phone', 'F1_dusk'), FLIGHT = arg('--flight', null), FW = +arg('--fw', 1080), FH = +arg('--fh', 1920), JSON_OUT = arg('--json', null), CANDS = arg('--cands', null), CW = +arg('--cw', 270), CH = +arg('--ch', 480), CJSON = arg('--cjson', null);
+const SMOKE = process.argv.includes('--smoke'), STILLS = arg('--stills', null), W = +arg('--w', 1080), H = +arg('--h', 1920), PHONE = arg('--phone', 'F1_dusk'), FLIGHT = arg('--flight', null), FW = +arg('--fw', 1080), FH = +arg('--fh', 1920), JSON_OUT = arg('--json', null), CANDS = arg('--cands', null), CW = +arg('--cw', 270), CH = +arg('--ch', 480), CJSON = arg('--cjson', null), CKINDS = arg('--ckinds', null);
 const server = await startServer(process.cwd()), browser = await launch(), rep = JSON_OUT && existsSync(JSON_OUT) ? JSON.parse(readFileSync(JSON_OUT, 'utf8')) : {};
 const save = (f, png) => writeFileSync(f, Buffer.from(png.split(',')[1], 'base64'));
 let rc = 0;
@@ -21,7 +21,7 @@ try {
   if (SMOKE) { const n = await page.evaluate(() => window.__fleet.shots.length); for (let i = 0; i < n; i++) await page.evaluate(([i]) => window.__fleet.render(i, 108, 192), [i]);
     for (const k of [0, 60]) await page.evaluate(([k]) => window.__fleet.flight.png(k, 108, 192), [k]); console.log('smoke: drew', n, 'shots + 2 drift frames at 108 x 192 (discarded)'); }
   if (CANDS) { mkdirSync(CANDS, {recursive: true}); const n = await page.evaluate(() => window.__fleet.cands), all = [];
-    for (const [kind, c] of Object.entries(n)) for (let k = 0; k < c; k++) { const r = await page.evaluate(([kind, k, w, h]) => window.__fleet.candidate(kind, k, w, h), [kind, k, CW, CH]);
+    for (const [kind, c] of Object.entries(n).filter(([k]) => !CKINDS || CKINDS.split(',').includes(k))) for (let k = 0; k < c; k++) { const r = await page.evaluate(([kind, k, w, h]) => window.__fleet.candidate(kind, k, w, h), [kind, k, CW, CH]);
       save(`${CANDS}/${kind}_${k + 1}.png`, r.png); delete r.png; all.push(r); console.log('cand', kind, k + 1, r.pass ? 'PASS' : 'FAIL', 'clear', r.clear, 'inside', r.inside, 'subject', r.subject, r.widthShare != null ? 'width ' + r.widthShare : '', r.note); }
     rep.candidates = all; if (CJSON) { mkdirSync(CJSON.replace(/\/[^/]+$/, ''), {recursive: true}); writeFileSync(CJSON, JSON.stringify(all, null, 1)); }
     rep.stats = await page.evaluate(() => window.__fleet.stats); }
@@ -31,7 +31,7 @@ try {
       await page.evaluate(([i, w, h]) => window.__fleet.render(i, w, h), [i, W, H]); const r = await page.evaluate(([i, w, h]) => window.__fleet.render(i, w, h), [i, W, H]);
       const p = await page.evaluate(([i, w, h]) => window.__fleet.png(i, w, h), [i, W, H]); save(`${STILLS}/${ids[i]}.png`, p.png);
       rep.stills.push({id: ids[i], picked: p.picked, w: W, h: H, sPerFrame: +(r.ms / 1000).toFixed(3), tris: r.tris, calls: r.calls, fullShips: p.near, cam: p.cam}); console.log(ids[i], 's/frame', (r.ms / 1000).toFixed(3), 'tris', r.tris, 'calls', r.calls, 'full', p.near.join(','));
-      if (ids[i] === PHONE) { const q = await page.evaluate(([i]) => window.__fleet.png(i, 390, 693), [i]); save(`${STILLS}/${ids[i]}_phone.png`, q.png); console.log(ids[i], 'phone 390 x 693'); } } }
+      if (PHONE.split(',').includes(ids[i])) { const q = await page.evaluate(([i]) => window.__fleet.png(i, 390, 693), [i]); save(`${STILLS}/${ids[i]}_phone.png`, q.png); console.log(ids[i], 'phone 390 x 693'); } } }
   if (FLIGHT) { mkdirSync(FLIGHT, {recursive: true}); const F = await page.evaluate(() => ({fps: window.__fleet.flight.fps, frames: window.__fleet.flight.frames})), t1 = Date.now(); let ms = 0, tri = 0;
     for (let n = 0; n < F.frames; n++) { const r = await page.evaluate(([n, w, h]) => window.__fleet.flight.png(n, w, h), [n, FW, FH]); save(`${FLIGHT}/F${String(n).padStart(4, '0')}.png`, r.png); ms += r.ms; tri = Math.max(tri, r.tris); }
     rep.flight = {...F, w: FW, h: FH, wallSeconds: (Date.now() - t1) / 1000, gpuSPerFrame: +(ms / F.frames / 1000).toFixed(3), maxTris: tri}; console.log('flight', JSON.stringify(rep.flight)); }
