@@ -1,0 +1,473 @@
+{
+ "gates": {
+  "frames": "PASS",
+  "deckCrew(15-20 hero, 4-8 each neighbour)": "PASS",
+  "neighbourDistinct": "PASS",
+  "noHullOverlap": "PASS",
+  "threeShips": "PASS",
+  "floating": "PASS",
+  "crewSat>shipSat": "PASS",
+  "D-FLEET-CAM(D5)": "FAIL",
+  "D5crewVisible(>=6 waist-up, no face crossed, centre clear, ships >=50%)": "FAIL",
+  "V1luma(F3 dusk, H4, D5, R8: .38-.62)": "PASS",
+  "V1rms(.17-.26)": "FAIL F1_dusk rms 0.1122; HERO34 rms 0.1618",
+  "nightBand(D-OCEAN-NIGHT .12-.40)": "FAIL 0.1013",
+  "noBlackHulls(H4, R8 dusk, no ship region luma<.03)": "PASS",
+  "sailLuma(<15 % across the clip)": "PASS"
+ },
+ "frames": {
+  "new": 7,
+  "life": 240,
+  "cands": 9
+ },
+ "crew": {
+  "hero": 20,
+  "neighbours": [
+   8,
+   8
+  ]
+ },
+ "saturationD5": {
+  "sat": {
+   "crew": 0.3332,
+   "crewPx": 249702,
+   "crewLuma": 0.5168,
+   "crewBox": [
+    0,
+    813,
+    1004,
+    1919
+   ],
+   "ship": 0.2762,
+   "shipPx": 1221676,
+   "shipLuma": 0.3073,
+   "shipBox": [
+    0,
+    0,
+    1079,
+    1919
+   ],
+   "grade": 0.7,
+   "id": "DECK",
+   "pass": true
+  },
+  "grade": {
+   "auto": true,
+   "sat": 0.7,
+   "margin": 1.1,
+   "tried": [
+    {
+     "sat": 0.88,
+     "crew": 0.3316,
+     "crewPx": 15596,
+     "crewLuma": 0.515,
+     "crewBox": [
+      0,
+      203,
+      250,
+      479
+     ],
+     "ship": 0.3231,
+     "shipPx": 76649,
+     "shipLuma": 0.31,
+     "shipBox": [
+      0,
+      0,
+      269,
+      479
+     ]
+    },
+    {
+     "sat": 0.7,
+     "crew": 0.3315,
+     "crewPx": 15596,
+     "crewLuma": 0.515,
+     "crewBox": [
+      0,
+      203,
+      250,
+      479
+     ],
+     "ship": 0.2673,
+     "shipPx": 76629,
+     "shipLuma": 0.3108,
+     "shipBox": [
+      0,
+      0,
+      269,
+      479
+     ]
+    }
+   ]
+  }
+ },
+ "D5": {
+  "picked": 8,
+  "gate": {
+   "kind": "DECK3",
+   "k": 8,
+   "note": "rail u 0 v 1 eye +5.6 dz 0",
+   "cam": {
+    "p": [
+     -236.6450235859639,
+     22.8665373522281,
+     -26.687833590183764
+    ],
+    "fwd": [
+     0.15862143981322865,
+     -0.14515730680142835,
+     -0.9766107695053
+    ],
+    "fov": 62
+   },
+   "clear": 2.88,
+   "thin": 3.5,
+   "inside": false,
+   "subject": 0.115,
+   "deck3": {
+    "n": 20,
+    "vis": 2,
+    "clear": 2,
+    "faceBlocked": 0,
+    "torsoBlocked": 0,
+    "centreBlocked": 0,
+    "medianDist": 16.4,
+    "ok": false
+   },
+   "shipShare": 0.593,
+   "pass": false
+  }
+ },
+ "look": {
+  "DECK": {
+   "luma": 0.4576,
+   "rms": 0.2541,
+   "sat": 0.2377,
+   "expo": 2.092,
+   "blackBlocks": 1,
+   "shipPx": 77064,
+   "shipLuma": 0.3065,
+   "minBlockLuma": 0.0168,
+   "light": "dusk",
+   "autoExpo": {
+    "tries": [
+     [
+      1,
+      0.3352
+     ],
+     [
+      1.333,
+      0.3815
+     ],
+     [
+      1.591,
+      0.411
+     ],
+     [
+      1.784,
+      0.4303
+     ],
+     [
+      1.923,
+      0.443
+     ],
+     [
+      2.022,
+      0.4516
+     ]
+    ]
+   }
+  },
+  "F1_dusk": {
+   "luma": 0.4615,
+   "rms": 0.1122,
+   "sat": 0.2371,
+   "expo": 1.086,
+   "blackBlocks": 0,
+   "shipPx": 17148,
+   "shipLuma": 0.2315,
+   "minBlockLuma": 0.1878,
+   "light": "dusk",
+   "autoExpo": {
+    "tries": [
+     [
+      1,
+      0.4428
+     ],
+     [
+      1.052,
+      0.4529
+     ],
+     [
+      1.086,
+      0.4592
+     ]
+    ]
+   }
+  },
+  "F1_night": {
+   "luma": 0.1013,
+   "rms": 0.0997,
+   "sat": 0.6118,
+   "expo": 1,
+   "blackBlocks": 0,
+   "shipPx": 17165,
+   "shipLuma": 0.0669,
+   "minBlockLuma": 0.0338,
+   "light": "night",
+   "autoExpo": null
+  },
+  "HERO34": {
+   "luma": 0.4622,
+   "rms": 0.1618,
+   "sat": 0.22,
+   "expo": 1.826,
+   "blackBlocks": 0,
+   "shipPx": 87991,
+   "shipLuma": 0.4105,
+   "minBlockLuma": 0.1372,
+   "light": "dusk",
+   "autoExpo": {
+    "tries": [
+     [
+      1,
+      0.3485
+     ],
+     [
+      1.289,
+      0.3955
+     ],
+     [
+      1.493,
+      0.4234
+     ],
+     [
+      1.632,
+      0.4404
+     ],
+     [
+      1.725,
+      0.451
+     ],
+     [
+      1.786,
+      0.4578
+     ]
+    ]
+   }
+  },
+  "ROPE": {
+   "luma": 0.421,
+   "rms": 0.2255,
+   "sat": 0.2287,
+   "expo": 3.2,
+   "blackBlocks": 0,
+   "shipPx": 90634,
+   "shipLuma": 0.315,
+   "minBlockLuma": 0.1625,
+   "light": "dusk",
+   "autoExpo": {
+    "tries": [
+     [
+      1,
+      0.2347
+     ],
+     [
+      1.804,
+      0.3237
+     ],
+     [
+      2.477,
+      0.3762
+     ],
+     [
+      2.994,
+      0.4087
+     ],
+     [
+      3.2,
+      0.4203
+     ],
+     [
+      3.2,
+      0.4203
+     ]
+    ]
+   }
+  }
+ },
+ "lifeBlackBlocks": {
+  "frames": 10,
+  "max": 0,
+  "minBlockLuma": 0.1372
+ },
+ "sailLuma": {
+  "samples": 120,
+  "mean": 0.4921,
+  "min": 0.4877,
+  "max": 0.4961,
+  "variation": 0.0171,
+  "p5p95Variation": 0.0163
+ },
+ "candidates": [
+  {
+   "k": 1,
+   "pass": false,
+   "note": "stern u -0.8 v 0.55 eye +5.2",
+   "deck3": {
+    "n": 20,
+    "vis": 16,
+    "clear": 6,
+    "faceBlocked": 10,
+    "torsoBlocked": 8,
+    "centreBlocked": 0,
+    "medianDist": 55.4,
+    "ok": false
+   },
+   "shipShare": 0.562,
+   "clear": 1.42
+  },
+  {
+   "k": 2,
+   "pass": false,
+   "note": "stern u -0.8 v -0.55 eye +5.2",
+   "deck3": {
+    "n": 20,
+    "vis": 16,
+    "clear": 6,
+    "faceBlocked": 8,
+    "torsoBlocked": 10,
+    "centreBlocked": 1,
+    "medianDist": 55.2,
+    "ok": false
+   },
+   "shipShare": 0.184,
+   "clear": 1.41
+  },
+  {
+   "k": 3,
+   "pass": false,
+   "note": "stern u -0.62 v 0 eye +6.6",
+   "deck3": {
+    "n": 20,
+    "vis": 14,
+    "clear": 6,
+    "faceBlocked": 7,
+    "torsoBlocked": 7,
+    "centreBlocked": 4,
+    "medianDist": 47.3,
+    "ok": false
+   },
+   "shipShare": 0.584,
+   "clear": 3.1
+  },
+  {
+   "k": 4,
+   "pass": false,
+   "note": "bow u 0.8 v 0.55 eye +5.2",
+   "deck3": {
+    "n": 20,
+    "vis": 15,
+    "clear": 6,
+    "faceBlocked": 8,
+    "torsoBlocked": 7,
+    "centreBlocked": 0,
+    "medianDist": 39.1,
+    "ok": false
+   },
+   "shipShare": 0.641,
+   "clear": 3.42
+  },
+  {
+   "k": 5,
+   "pass": false,
+   "note": "bow u 0.8 v -0.55 eye +5.2",
+   "deck3": {
+    "n": 20,
+    "vis": 15,
+    "clear": 6,
+    "faceBlocked": 9,
+    "torsoBlocked": 9,
+    "centreBlocked": 0,
+    "medianDist": 39.2,
+    "ok": false
+   },
+   "shipShare": 0.777,
+   "clear": 3.04
+  },
+  {
+   "k": 6,
+   "pass": false,
+   "note": "bow u 0.62 v 0 eye +6.6",
+   "deck3": {
+    "n": 20,
+    "vis": 11,
+    "clear": 5,
+    "faceBlocked": 6,
+    "torsoBlocked": 5,
+    "centreBlocked": 0,
+    "medianDist": 44.9,
+    "ok": false
+   },
+   "shipShare": 0.784,
+   "clear": 0.2
+  },
+  {
+   "k": 7,
+   "pass": false,
+   "note": "rail u 0 v 1 eye +5.6 dz -14",
+   "deck3": {
+    "n": 20,
+    "vis": 4,
+    "clear": 2,
+    "faceBlocked": 2,
+    "torsoBlocked": 2,
+    "centreBlocked": 5,
+    "medianDist": 22.9,
+    "ok": false
+   },
+   "shipShare": 0.92,
+   "clear": 0.27
+  },
+  {
+   "k": 8,
+   "pass": false,
+   "note": "rail u 0 v 1 eye +5.6 dz 0",
+   "deck3": {
+    "n": 20,
+    "vis": 2,
+    "clear": 2,
+    "faceBlocked": 0,
+    "torsoBlocked": 0,
+    "centreBlocked": 0,
+    "medianDist": 16.4,
+    "ok": false
+   },
+   "shipShare": 0.593,
+   "clear": 2.88
+  },
+  {
+   "k": 9,
+   "pass": false,
+   "note": "rail u 0 v -1 eye +5.6 dz 12",
+   "deck3": {
+    "n": 20,
+    "vis": 3,
+    "clear": 2,
+    "faceBlocked": 0,
+    "torsoBlocked": 1,
+    "centreBlocked": 0,
+    "medianDist": 14.1,
+    "ok": false
+   },
+   "shipShare": 0.451,
+   "clear": 1.71
+  }
+ ],
+ "fail": [
+  "D-FLEET-CAM(D5)",
+  "D5crewVisible(>=6 waist-up, no face crossed, centre clear, ships >=50%)",
+  "V1rms(.17-.26)",
+  "nightBand(D-OCEAN-NIGHT .12-.40)"
+ ]
+}

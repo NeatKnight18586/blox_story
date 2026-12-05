@@ -1,0 +1,33 @@
+frames rendered: stills 7, life 240, D5 candidates 9 (expected 7 / 240 / 9)
+ship pinnace: 168317 tris full, 17909 LOD (10.6 %), deck 101.4 studs
+ship dutch1: 110616 tris full, 12368 LOD (11.2 %), deck 101.4 studs
+ship dutch2: 96506 tris full, 11598 LOD (12.0 %), deck 101.4 studs
+deck / crew gate: {"figures": 36, "figSkipped": 3, "maxFootErr": 0.0571100001057232, "inside": 0, "props": 547, "propsUnattached": 0, "ropeEnds": {"rail": 153, "band": 10, "deck": 25, "none": 0}, "crew": {"hero": 20, "neighbours": [8, 8]}, "crewOk": true, "verdict": "PASS"}
+sail material: [{"key": "pinnace", "how": "name", "groups": 1}, {"key": "dutch1", "how": "name", "groups": 1}, {"key": "dutch2", "how": "name", "groups": 1}]
+floating (rendered): {"samples": 360, "maxOffset": 1.743, "maxTiltDeg": 3.68, "bad": 0, "verdict": "PASS"}
+D5 mean saturation: crew 0.3332 (249702 px) vs ship 0.2762 (1221676 px), ship grade 0.7
+D5 picked candidate 8: rail u 0 v 1 eye +5.6 dz 0; clearance 2.88 (thin 3.5), crew in view 2 of 20, clear 2, faces hidden 0, torsos hidden 0, centre blocked 0, ships fill 0.593
+F3 dusk: luma 0.4615 rms 0.1122 sat 0.2371 exposure x1.086 ship luma 0.2315 black blocks 0
+F3 night: luma 0.1013 rms 0.0997 sat 0.6118 exposure x1 ship luma 0.0669 black blocks 0
+H4: luma 0.4622 rms 0.1618 sat 0.22 exposure x1.826 ship luma 0.4105 black blocks 0
+D5: luma 0.4576 rms 0.2541 sat 0.2377 exposure x2.092 ship luma 0.3065 black blocks 1
+R8: luma 0.421 rms 0.2255 sat 0.2287 exposure x3.2 ship luma 0.315 black blocks 0
+life clip black-hull samples: {"frames": 10, "max": 0, "minBlockLuma": 0.1372}
+sail luma across the clip: {"samples": 120, "mean": 0.4921, "min": 0.4877, "max": 0.4961, "variation": 0.0171, "p5p95Variation": 0.0163}
+sheet (1600, 1277)
+candidates sheet (810, 1566)
+mp4 written
+gate frames: PASS
+gate deckCrew(15-20 hero, 4-8 each neighbour): PASS
+gate neighbourDistinct: PASS
+gate noHullOverlap: PASS
+gate threeShips: PASS
+gate floating: PASS
+gate crewSat>shipSat: PASS
+gate D-FLEET-CAM(D5): FAIL
+gate D5crewVisible(>=6 waist-up, no face crossed, centre clear, ships >=50%): FAIL
+gate V1luma(F3 dusk, H4, D5, R8: .38-.62): PASS
+gate V1rms(.17-.26): FAIL F1_dusk rms 0.1122; HERO34 rms 0.1618
+gate nightBand(D-OCEAN-NIGHT .12-.40): FAIL 0.1013
+gate noBlackHulls(H4, R8 dusk, no ship region luma<.03): PASS
+gate sailLuma(<15 % across the clip): PASS
