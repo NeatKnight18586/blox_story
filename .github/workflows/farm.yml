@@ -334,7 +334,7 @@ jobs:
             cp "$d$n.json" renders/fleet-json/ 2>/dev/null || true; cp "$d"ships-real.json review/sea/ 2>/dev/null || true; cp "$d"ships-roblox.json review/sea/ 2>/dev/null || true
           done
           ls renders/fleet-new renders/fleet-cands | head -40; ls renders/fleet-life | wc -l
-          python3 scripts/v2/fleet-real-c.py --new renders/fleet-new --life renders/fleet-life --json renders/fleet-json --out review/sea/fleet-real-c.png --mp4 review/sea/fleet-life.mp4 --report review/sea/fleet-real-c.json --txt review/sea/fleet-real-c.txt || rc=1
+          python3 scripts/v2/fleet-real-d.py --new renders/fleet-new --life renders/fleet-life --json renders/fleet-json --out review/sea/fleet-real-d.png --mp4 review/sea/fleet-life.mp4 --report review/sea/fleet-real-d.json --txt review/sea/fleet-real-d.txt || rc=1
           python3 scripts/v2/fleet-sheet.py --stills renders/fleet-new --out renders/fleet-sheet-tmp.png --grid renders/fleet-grid.png || true
           python3 scripts/v2/lookmetrics.py renders/fleet-grid.png --tiles 3x2 --night --json review/sea/fleet-look.json | tee review/sea/fleet-look.txt || echo 'lookmetrics out of band: reported, not a gate'
           node tests/roblox-tracked.js | tee review/sea/fleet-d6.txt || rc=1

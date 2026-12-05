@@ -1,1 +1,2 @@
-fleet force  # SHIP-3c final fix: 20 shards (5 stills + 15 life), sky dome (no HDRI land), exposure <= x1.3 + ship gain, D5 = cand 5, RMS light, night lift
+fleet force
+# SHIP-3d wood fix: ship gain <= x1.6, hull key + warm bounce lights, wood-hue gate, noLandSky masks ships, F3 RMS exempt (20 shards: 5 stills + 15 life)

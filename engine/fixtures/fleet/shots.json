@@ -46,7 +46,14 @@
     "target": 0.47,
     "global": 1.15,
     "min": 1,
-    "max": 4
+    "max": 1.6,
+    "gain0": 1.2,
+    "light0": 1,
+    "lightMax": 10,
+    "woodGrade": {
+     "h": 28,
+     "s": 0.36
+    }
    }
   },
   {
@@ -88,7 +95,14 @@
     "target": 0.47,
     "global": 1.15,
     "min": 1,
-    "max": 4
+    "max": 1.6,
+    "gain0": 1.2,
+    "light0": 1,
+    "lightMax": 10,
+    "woodGrade": {
+     "h": 28,
+     "s": 0.36
+    }
    }
   },
   {
@@ -112,7 +126,14 @@
     "target": 0.47,
     "global": 1.15,
     "min": 1,
-    "max": 4
+    "max": 1.6,
+    "gain0": 1.2,
+    "light0": 1,
+    "lightMax": 10,
+    "woodGrade": {
+     "h": 28,
+     "s": 0.36
+    }
    },
    "candRoblox": [
     "DECK2",
@@ -138,7 +159,14 @@
     "target": 0.47,
     "global": 1.15,
     "min": 1,
-    "max": 4
+    "max": 1.6,
+    "gain0": 1.2,
+    "light0": 1,
+    "lightMax": 10,
+    "woodGrade": {
+     "h": 28,
+     "s": 0.36
+    }
    }
   }
  ],
@@ -223,7 +251,7 @@
   "_doc2": "SHIP-3b: hullContact false = no pale foam box / softer shadow round the realistic hulls (ocean opt-in setHullContact)"
  },
  "realLight": {
-  "_doc": "SHIP-3c: venice HDRI lends only its sun elevation (hideHdri); visible sky = our dome with warm clouds; sun low (9 deg) + weaker ambient = deeper hull shadows; ship-only gain (uShipX) lifts the ships, the sea keeps its D-OCEAN-WATER colour; night: stronger moon + fill + lanterns",
+  "_doc": "SHIP-3c: venice HDRI lends only its sun elevation (hideHdri); visible sky = our dome with warm clouds; sun low (9 deg) + weaker ambient = deeper hull shadows; ship-only gain (uShipX) lifts the ships, the sea keeps its D-OCEAN-WATER colour; night: stronger moon + fill + lanterns | SHIP-3d: gain cap x1.6, hull key + bounce lights, wood grade (hue centre 28 deg, saturation floor) closed-loop to the wood-hue gate",
   "dusk": {
    "key": {
     "el": 9,
@@ -263,7 +291,7 @@
   },
   "fill": {
    "dusk": {
-    "I": 1.5,
+    "I": 1.9,
     "az": 68,
     "el": 26
    },
@@ -278,6 +306,21 @@
     "I": 2.8
    },
    "ambI": 1.5
+  },
+  "hull": {
+   "key": 2.2,
+   "bounce": 0.5,
+   "keyAt": [
+    -38,
+    26,
+    40
+   ],
+   "bounceAt": [
+    16,
+    -34,
+    18
+   ],
+   "_doc": "SHIP-3d: hull key (warm, camera side) + warm bounce (from below) = scene lights parented to the camera; intensity x B (auto, <= 10) to reach the V1 luma target; the ship-only gain is capped at x1.6"
   }
  }
 }
