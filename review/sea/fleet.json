@@ -1,5 +1,5 @@
 {
- "loadSeconds": 3.516,
+ "loadSeconds": 3.018,
  "stats": {
   "layout": "spiralPetal",
   "ships": 45,
@@ -155,7 +155,7 @@
    },
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 7.748,
+   "sPerFrame": 5.425,
    "tris": 1991218,
    "calls": 1590,
    "fullShips": [
@@ -216,7 +216,7 @@
    },
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 7.981,
+   "sPerFrame": 5.714,
    "tris": 1991218,
    "calls": 1590,
    "fullShips": [
@@ -245,7 +245,7 @@
    "gate": null,
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 11.794,
+   "sPerFrame": 7.996,
    "tris": 1001472,
    "calls": 589,
    "fullShips": [
@@ -304,7 +304,7 @@
    },
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 13.254,
+   "sPerFrame": 8.527,
    "tris": 989491,
    "calls": 608,
    "fullShips": [
@@ -333,7 +333,7 @@
    "gate": null,
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 7.626,
+   "sPerFrame": 5.132,
    "tris": 436906,
    "calls": 71,
    "fullShips": [
@@ -606,6 +606,6 @@
   "fps": 60,
   "w": 1080,
   "h": 1920,
-  "gpuSPerFrame": 12.303
+  "gpuSPerFrame": 8.25
  }
 }

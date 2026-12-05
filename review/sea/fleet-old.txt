@@ -1,8 +1,8 @@
 stats {"layout":"spiralPetal","ships":45,"ropes":92,"r0":70,"b":23.63,"armSpacing":148.47,"turns":1.126,"rArmEnd":237.1,"rOuter":343.5,"gaps":{"min":6.02,"max":7.96},"overlaps":0,"models":"012012012012012012012012012012012012012012012","clashes":[],"spokes":{"ropes":92,"radialShare":0.011,"hist15":[2,0,13,27,28,22]},"deckGate":{"figures":22,"figSkipped":0,"maxFootErr":0.017559721520759908,"inside":0,"props":547,"propsUnattached":0,"ropeEnds":{"rail":178,"band":6,"deck":0,"none":0},"verdict":"PASS"},"deckY":[{"key":"working","deckY":6.76,"freeEstimate":6.2},{"key":"pirate","deckY":18.56,"freeEstimate":18.44},{"key":"whitesail","deckY":8.14,"freeEstimate":7.69}],"perModel":[{"id":6456929842,"key":"working","trisFull":89676,"trisLod":23393,"lodRatio":0.261,"materials":12,"deck":78,"beam":15.81,"overallL":108.47},{"id":7137210839,"key":"pirate","trisFull":50266,"trisLod":14622,"lodRatio":0.291,"materials":12,"deck":78,"beam":22.45,"overallL":101.4},{"id":453235568,"key":"whitesail","trisFull":84004,"trisLod":66858,"lodRatio":0.796,"materials":13,"deck":78,"beam":15.93,"overallL":106.34}],"rbx":null,"old":true,"droppedTris":0,"oceanTris":122880,"fft":{"n":256},"fftFallback":null,"skyFallback":null,"errors":[]}
-F1_dusk s/frame 7.402 tris 1991122 calls 1590 full 5,6,7,44
-F1_night s/frame 7.714 tris 1991122 calls 1590 full 5,6,7,44
+F1_dusk s/frame 5.219 tris 1991122 calls 1590 full 5,6,7,44
+F1_night s/frame 5.390 tris 1991122 calls 1590 full 5,6,7,44
 F1_night phone 390 x 693
-HERO34 s/frame 12.127 tris 961694 calls 550 full 11,12,13,14
-DECK s/frame 15.153 tris 916364 calls 572 full 11,12,13,14
-ROPE s/frame 7.901 tris 439490 calls 81 full 10,11,12,13
+HERO34 s/frame 8.065 tris 961694 calls 550 full 11,12,13,14
+DECK s/frame 9.716 tris 916364 calls 572 full 11,12,13,14
+ROPE s/frame 5.214 tris 439490 calls 81 full 10,11,12,13
 floating (rendered) {"samples":360,"maxOffset":1.446,"maxTiltDeg":3.82,"bad":0,"verdict":"PASS"}

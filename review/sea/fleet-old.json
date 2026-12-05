@@ -1,5 +1,5 @@
 {
- "loadSeconds": 3.467,
+ "loadSeconds": 2.974,
  "stats": {
   "layout": "spiralPetal",
   "ships": 45,
@@ -146,7 +146,7 @@
    },
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 7.402,
+   "sPerFrame": 5.219,
    "tris": 1991122,
    "calls": 1590,
    "fullShips": [
@@ -207,7 +207,7 @@
    },
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 7.714,
+   "sPerFrame": 5.39,
    "tris": 1991122,
    "calls": 1590,
    "fullShips": [
@@ -236,7 +236,7 @@
    "gate": null,
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 12.127,
+   "sPerFrame": 8.065,
    "tris": 961694,
    "calls": 550,
    "fullShips": [
@@ -265,7 +265,7 @@
    "gate": null,
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 15.153,
+   "sPerFrame": 9.716,
    "tris": 916364,
    "calls": 572,
    "fullShips": [
@@ -294,7 +294,7 @@
    "gate": null,
    "w": 1080,
    "h": 1920,
-   "sPerFrame": 7.901,
+   "sPerFrame": 5.214,
    "tris": 439490,
    "calls": 81,
    "fullShips": [
