@@ -19,14 +19,14 @@ const S = await (await fetch(new URL('shots.json', here))).json();
 // SHIP-2 (opt-in, all of it behind S.rbx): ?old = the SHIP-1c picture (ships 1x, no rbxlook, no life, no pools, no CC0 textures) for the BEFORE column
 const OLD = new URLSearchParams(location.search).has('old'), RB = !OLD && S.rbx ? S.rbx : null;
 const RBL = RB ? (await (await fetch(new URL('data/rbxlook.json', base))).json()) : null;
-const LIFE = {uLifeT: {value: 0}, uLifeA: {value: 0}};   // sail billow (vertex shader, pure in t); uLifeA = amplitude in studs
+const LIFE = {uLifeT: {value: 0}, uLifeA: {value: 0}}, HAZE = {uHazeK: {value: 0}};   // HAZE: SHIP-2 fix round, aerial perspective on the SHIPS only (sea + fog wall stay as BEFORE)   // sail billow (vertex shader, pure in t); uLifeA = amplitude in studs
 const renderer = new T.WebGLRenderer({antialias: false, preserveDrawingBuffer: true}); renderer.setPixelRatio(1); renderer.info.autoReset = false;
 document.body.appendChild(renderer.domElement);
 const rbxPost = {};
 const post = createPost(renderer);   // the style-lock look5 grade (docs/STYLE_LOCK.md)
 const scene = new T.Scene(), camera = new T.PerspectiveCamera(50, 9 / 16, .2, 8000); camera.rotation.order = 'YXZ'; scene.add(camera);
 const sunRays = () => { const L = rbxPost.rbxLight; if (!L) return; const d = OC.key.position.clone().normalize().multiplyScalar(4000).add(camera.position).project(camera);
-  Object.assign(rbxPost, postOptions(L, d.z < 1 && Math.abs(d.x) < 1.6 && Math.abs(d.y) < 1.6 ? [d.x / 2 + .5, d.y / 2 + .5] : null)); };
+  rbxPost.rays = postOptions(L, d.z < 1 && Math.abs(d.x) < 1.6 && Math.abs(d.y) < 1.6 ? [d.x / 2 + .5, d.y / 2 + .5] : null).rays; };
 const draw = (w, h, size = null, focus = 30) => (sunRays(), post.render(scene, camera, {w, h, exposure: 1, dofK: size ? dof5(size) : 0, focus, bloom: .5 * (rbxPost.bloomScale ?? 1), threshold: rbxPost.threshold, cc: rbxPost.cc, rays: rbxPost.rays, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true}));
 const OC = await createOcean(T, scene, renderer, S.ocean, {base}); OC.install(scene, camera);
 const st = OC.state, errors = [];
@@ -37,13 +37,14 @@ const mats = new Map();
 const HERO_ID = 6456929842, heroTex = {};
 if (RB?.heroTex) { const man = await fetch(new URL('renders/cache/assets/manifest.json', base)).then(r => r.ok ? r.json() : null).catch(() => null), ld = new T.TextureLoader();
   for (const [cls, set] of Object.entries(HERO_SET)) { const f = man && materialFiles(set, man); if (!f) { heroTex[cls] = null; continue; }
-    const load = (u, srgb) => ld.loadAsync(new URL(u, base).href).then(t => { t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = T.SRGBColorSpace; return t; }).catch(() => null);
+    const load = (u, srgb) => !u ? Promise.resolve(null) : ld.loadAsync(new URL(u, base).href).then(t => { t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = T.SRGBColorSpace; return t; }).catch(() => null);
     heroTex[cls] = {map: await load(f.albedo, true), normalMap: await load(f.normal, false), roughnessMap: await load(f.rough, false), set}; } }
 const heroStat = {used: 0, classes: {}};
 function lifeShader(mat) { const prev = mat.onBeforeCompile;
-  mat.onBeforeCompile = (sh, r) => { prev?.call(mat, sh, r); Object.assign(sh.uniforms, LIFE);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 sway; uniform float uLifeT; uniform float uLifeA;').replace('#include <begin_vertex>', `#include <begin_vertex>
-      transformed += sway * uLifeA * sin(uLifeT * .9 + modelMatrix[3].x * .013 + modelMatrix[3].z * .017 + transformed.y * .12);`); };
+  mat.onBeforeCompile = (sh, r) => { prev?.call(mat, sh, r); Object.assign(sh.uniforms, LIFE, HAZE);
+    if (RB.life) sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 sway; uniform float uLifeT; uniform float uLifeA;').replace('#include <begin_vertex>', `#include <begin_vertex>
+      transformed += sway * uLifeA * sin(uLifeT * .9 + modelMatrix[3].x * .013 + modelMatrix[3].z * .017 + transformed.y * .12);`);
+    if (RB.haze) sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uHazeK;').replace('outgoingLight = ocFog(', 'outgoingLight = mix(outgoingLight, ocFogCol, 1. - exp(-length(vOcW - cameraPosition) * uHazeK));\noutgoingLight = ocFog('); };
   const k0 = mat.customProgramCacheKey?.bind(mat); mat.customProgramCacheKey = () => (k0 ? k0() : '') + '|life'; mat.needsUpdate = true; return mat; }
 function matFor(id, m) {
   const hc = RB?.heroTex && id === HERO_ID && !m.tex ? rbxMaterialClass(m.material) : null, ht = hc ? heroTex[hc] : null;
@@ -53,7 +54,7 @@ function matFor(id, m) {
     const mat = new T.MeshStandardMaterial({color: new T.Color().setRGB(...own, T.SRGBColorSpace), map, vertexColors: !!m.vrgb, roughness: ht ? 1 : .7, metalness: hc === 'iron' ? .35 : 0, transparent: op < 1, opacity: op, alphaTest: map ? .3 : 0, side: T.DoubleSide});
     if (ht) { mat.normalMap = ht.normalMap; mat.roughnessMap = ht.roughnessMap; mat.normalScale.set(.8, .8); heroStat.used++; heroStat.classes[hc] = (heroStat.classes[hc] ?? 0) + 1; }
     if (m.neon) { mat.emissive = new T.Color(1, 1, 1); mat.emissiveIntensity = .6; }
-    mat.name = 'roblox-prop:' + id; mat.userData.roblox = {role: 'prop', id}; OC.patch(mat); if (RB?.life) lifeShader(mat); mats.set(key, {mat, key}); }
+    mat.name = 'roblox-prop:' + id; mat.userData.roblox = {role: 'prop', id}; OC.patch(mat); if (RB) lifeShader(mat); mats.set(key, {mat, key}); }
   return mats.get(key);
 }
 function partGeo(m) {
@@ -268,10 +269,12 @@ const fill = new T.DirectionalLight('#c3cde0', 0); scene.add(fill); scene.add(fi
 const FILL = {dusk: {I: 1.1, az: 68, el: 28}, night: {I: .3, az: 330, el: 40}, morning: {I: .5, az: 292, el: 30}};
 const lightNow = {name: null};
 async function useLight(name, fog = null) { const key = name + JSON.stringify(fog); lightNow.light = name;
-  const RL = RBL ? RBL[name] ?? RBL.dusk : null, atm = RL ? atmosphereFog({...OCEAN.lights[name].fog, ...(fog ?? {})}, RL.atmosphere) : null;   // rbxlook Atmosphere: density / offset / haze / color → the fog the ships and the sea share (aerial perspective)
+  const RL = RBL ? RBL[name] ?? RBL.dusk : null, atm = RL && RB.fogAtm ? atmosphereFog({...OCEAN.lights[name].fog, ...(fog ?? {})}, RL.atmosphere) : null;   // rbxlook Atmosphere: density / offset / haze / color → the fog the ships and the sea share (aerial perspective)
   if (lightNow.name !== key) { await OC.setLight(atm ? {...OCEAN.lights[name], base: name, fog: atm} : fog ? {...OCEAN.lights[name], base: name, fog: {...OCEAN.lights[name].fog, ...fog}} : name); lightNow.name = key; }
   { const pl = lanternPool('high', name); for (const q of pools) { q.m.material = poolMat; q.m.scale.setScalar(1); q.m.visible = true; } poolMat.opacity = pl.a; }
-  if (RL) { Object.assign(rbxPost, postOptions(RL, null)); rbxPost.rbxLight = RL; } else for (const k of Object.keys(rbxPost)) delete rbxPost[k];
+  for (const k of Object.keys(rbxPost)) delete rbxPost[k];
+  if (RL) { const o = postOptions(RL, null); if (RB.post?.bloom) { rbxPost.bloomScale = o.bloomScale; rbxPost.threshold = o.threshold; } if (RB.post?.cc) rbxPost.cc = o.cc; if (RB.post?.rays) rbxPost.rbxLight = RL;
+    HAZE.uHazeK.value = RB.haze ? RL.atmosphere.density * RB.haze.scale / 150 : 0; }   // haze: 1 - exp(-distance x density x scale / 150) toward the fog colour, ships only
   { const F = FILL[name] ?? FILL.dusk, a = F.az * Math.PI / 180, e = F.el * Math.PI / 180; fill.intensity = F.I; fill.position.set(Math.sin(a) * Math.cos(e) * 500, Math.sin(e) * 500, Math.cos(a) * Math.cos(e) * 500); }
   const night = name === 'night'; for (const sh of ships) for (const l of sh.lanterns) { l.h.material.opacity = night ? .95 : name === 'dusk' ? .6 : .25; l.box.material.color.set(night ? '#ffe0a8' : '#e8c48a'); } }
 function aim(pos, target, fov) { camera.position.set(...pos); camera.fov = fov; camera.up.set(0, 1, 0); camera.lookAt(...target); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); }
@@ -301,24 +304,27 @@ const CANDS = {
     return {pos: [t[0] + d * Math.sin(a) * Math.cos(e), t[1] + d * Math.sin(e), t[2] + d * Math.cos(a) * Math.cos(e)], target: t}; }, note: `az ${az} d ${dk}L el ${el}`}))),
   DECK: [[-16, 1, .85, 4.6], [-16, 1, .6, 4.6], [-16, 1, .85, 6.2], [16, -1, .85, 4.6], [16, -1, .6, 4.6], [16, -1, .85, 6.2], [-8, -1, .85, 4.6], [-8, 1, .6, 5.4], [10, 1, .75, 5.4]].map(([du, s, v, h]) => ({fov: 55,
     hero: () => { const x = s * v * hd.B / 2, z = crewC[2] + du; return {pos: [x, deckYAt(x, z) + h, z], target: [crewC[0], crewC[1] + 2.8, crewC[2]]}; }, note: `du ${du} side ${s} v ${v} eye ${h}`})),
+  // SHIP-2 fix round: D5 re-pick. Same rules (deck eye = deck + 4.5, D-FLEET-CAM >= .8 solid), 18 candidates, aimed a little higher; the gate adds: every crew head in view fully inside the frame with >= 5 % top margin, the 6-figure cluster all in view
+  DECK2: [-16, -21, -26, 16, 21, 26].flatMap(du => [.85, .6, .3].map(v => ({fov: Math.abs(du) >= 26 ? 62 : 55, heads: true,
+    hero: () => { const s = du < 0 ? 1 : -1, x = s * v * hd.B / 2, z = crewC[2] + du; return {pos: [x, deckYAt(x, z) + 4.5, z], target: [crewC[0], crewC[1] + 3.4, crewC[2]]}; }, note: `du ${du} v ${v} eye +4.5`}))),
   ROPE: [-.45, -.12, .22].flatMap(u => [-10, 0, 10].map(dz => ({fov: 58, rope: true, hero: () => ropeCam(u, dz), note: `u ${u} aim dz ${dz}`}))),   // round 2: on deck at the rail, eye + 4.5
   F1: [[-90, .7], [-72, .7], [-58, .9]].map(([p, wd]) => ({fov: 60, f1: p, width: wd, note: `pitch ${p} width ${wd}`})),   // round 2 (owner): F3 dense, ≥ 85 %
 };
-const IDEAL = {HERO34: .45, DECK: .32, ROPE: .45, F1: .3};
+const IDEAL = {HERO34: .45, DECK: .32, DECK2: .32, ROPE: .45, F1: .3};
 const townC = (() => { const c = ships.reduce((s, q) => [s[0] + q.at[0], s[1] + q.at[1]], [0, 0]).map(v => v / ships.length);
   return {c, R: Math.max(...ships.map(q => Math.hypot(q.at[0] - c[0], q.at[1] - c[1]) + q.md.dims.overallL / 2))}; })();
 // F1: the town fills 70 % of the frame width: distance solved on the projected hull corners (3 iterations)
-function f1Cam(pitch, fov, aspect, width = .7) { camera.aspect = aspect; camera.updateProjectionMatrix(); const pr = pitch * Math.PI / 180, fwd = [0, Math.sin(pr), -Math.cos(pr)], {c, R} = townC; let d = R / (.7 * Math.tan(Math.atan(Math.tan(fov * Math.PI / 360) * aspect))), share = 0;
-  for (let it = 0; it < 4; it++) { setPitchYaw([c[0] - fwd[0] * d, -fwd[1] * d, c[1] - fwd[2] * d], pitch, 0, fov); let x0 = 1, x1 = -1;
+function f1Cam(pitch, fov, aspect, width = .7) { camera.aspect = aspect; camera.updateProjectionMatrix(); const pr = pitch * Math.PI / 180, fwd = [0, Math.sin(pr), -Math.cos(pr)], {c, R} = townC; let d = R / (.7 * Math.tan(Math.atan(Math.tan(fov * Math.PI / 360) * aspect))), share = 0, sx = 0, lx = [0, 0];
+  for (let it = 0; it < (OLD ? 4 : 7); it++) { setPitchYaw([c[0] + sx - fwd[0] * d, -fwd[1] * d, c[1] - fwd[2] * d], pitch, 0, fov); let x0 = 1, x1 = -1;
     for (const q of ships) for (const p of rectCorners({at: q.at, yaw: q.yaw, L: q.md.dims.overallL, B: q.md.dims.overallB})) { const v = new T.Vector3(p[0], 0, p[1]).project(camera); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); }
-    share = (x1 - x0) / 2; d *= share / width; }
-  return {pos: camera.position.toArray(), pitch, d, share, fog: {near: d + .6 * R, far: d + 3 * R}}; }
+    share = (x1 - x0) / 2; d *= share / width; if (!OLD) sx += (x0 + x1) / 2 * d * Math.tan(Math.atan(Math.tan(fov * Math.PI / 360) * aspect)); lx = [x0, x1]; }   // SHIP-2: the town centred on the frame (never cropped at an edge); ?old keeps the SHIP-1c framing
+  return {x0: lx[0], x1: lx[1], pos: camera.position.toArray(), pitch, d, share, fog: {near: d + .6 * R, far: d + 3 * R}}; }
 function candCam(kind, k, aspect) { const C = CANDS[kind][k];
   if (C.f1 != null) { const f = f1Cam(C.f1, C.fov, aspect, C.width); setPitchYaw(f.pos, f.pitch, 0, C.fov); return f; }
   const c = C.hero(); aim(W(hero, ...c.pos), W(hero, ...c.target), C.fov); return c; }
 // mask: subject meshes white, every other ship / crew / prop mesh black (occluders), the sea + sky + halos hidden; share of white pixels
 const maskRT = new T.WebGLRenderTarget(90, 160), white = new T.MeshBasicMaterial({color: 0xffffff}), black = new T.MeshBasicMaterial({color: 0x000000}), maskWhite = new T.MeshBasicMaterial({color: 0xffffff});
-function subjectOf(kind) { if (kind === 'DECK') return new Set(hero.crew.flatMap(c => { const a = []; c.fig.traverse(o => o.isMesh && a.push(o)); return a; }));
+function subjectOf(kind) { if (kind === 'DECK' || kind === 'DECK2') return new Set(hero.crew.flatMap(c => { const a = []; c.fig.traverse(o => o.isMesh && a.push(o)); return a; }));
   const a = new Set(); (kind === 'ROPE' ? ropeNb : hero).group.traverse(o => (o.isMesh) && a.add(o)); if (kind === 'ROPE') a.add(ropeMesh); if (kind === 'F1') for (const s of ships) s.group.traverse(o => o.isMesh && a.add(o)); return a; }
 function maskShare(kind) { const sub = subjectOf(kind), saved = [], keep = new Set([ropeMesh, ...ships.map(s => s.group)]), vis = [];
   for (const o of [...scene.children, ...camera.children]) if (!keep.has(o) && o !== camera) { vis.push([o, o.visible]); o.visible = false; }
@@ -340,24 +346,30 @@ function insideHull(p) { const v = new T.Vector3(...p);
     if (above.length && below.length) { let enc = 0; for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) for (let r = 1; r < 25; r += 1) { const h = col(s.md, q.x + dx * r, q.z + dz * r); if (h.some(x => x.y > q.y) && h.some(x => x.y < q.y)) { enc++; break; } }
       if (enc === 4 && above.some(h => h.y - q.y < 12)) return true; } }   // a roof close above and walls all round = inside a cabin
   return false; }
+// every crew head (cylinder r .62, centre feet + 4.6, top + 5.2) projected: a head in view must be fully inside (|x| <= .98, top NDC <= .9 = 5 % margin, bottom >= -.98); the 6-figure cluster must all be in view
+function headCheck() { const right = new T.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), out = {n: 0, inView: 0, cut: 0, minTop: 1, clusterSeen: 0};
+  hero.crew.forEach((c, k) => { const w = (dy, dx = 0) => hero.group.localToWorld(new T.Vector3(c.x, c.y + dy, c.z)).addScaledVector(right, dx).project(camera), pts = [w(5.2), w(4.0), w(4.6, -.62), w(4.6, .62)];
+    out.n++; const seen = pts.some(p => p.z > -1 && p.z < 1 && Math.abs(p.x) <= 1 && Math.abs(p.y) <= 1), inside = pts.every(p => p.z > -1 && p.z < 1 && Math.abs(p.x) <= .98 && p.y <= .9 && p.y >= -.98);
+    if (seen) { out.inView++; out.minTop = Math.min(out.minTop, (1 - pts[0].y) / 2); if (!inside) out.cut++; } if (k < 6 && seen && inside) out.clusterSeen++; });
+  out.ok = out.cut === 0 && out.clusterSeen === Math.min(6, hero.crew.length); out.minTop = +out.minTop.toFixed(3); return out; }
 const candCache = {};
 async function candGate(kind, k, t) { const key = kind + k; if (candCache[key]) return candCache[key]; const aspect = 9 / 16, keepAspect = camera.aspect; camera.aspect = aspect; camera.updateProjectionMatrix();
   for (let pass = 0; pass < 2; pass++) { const c = candCam(kind, k, aspect); placeShips(t, kind === 'F1' ? {lanterns: 'high', hullRefl: false, cheapRefl: true} : {}); }
   const c = candCam(kind, k, aspect), p = camera.position.toArray(), cl = kind === 'F1' ? {solid: 99, thin: 99} : clearance(p), clear = cl.solid, inside = kind === 'F1' ? false : insideHull(p), subject = maskShare(kind);
   const g = {kind, k: k + 1, note: CANDS[kind][k].note, cam: {p, fwd: camera.getWorldDirection(new T.Vector3()).toArray(), fov: camera.fov}, clear: +clear.toFixed(2), thin: +cl.thin.toFixed(2), inside, subject: +subject.toFixed(3), ...(CANDS[kind][k].rope ? {hullSide: hullSide(p, W(hero, ...CANDS[kind][k].hero().target)), onDeck: c.deckY != null} : {}),
-    ...(c.share != null ? {widthShare: +c.share.toFixed(3), distance: +c.d.toFixed(1), fog: c.fog} : {}), pass: false};
-  g.pass = kind === 'F1' ? (CANDS[kind][k].width >= .85 ? c.share >= .85 : Math.abs(c.share - .7) <= .05) : g.clear >= 3 && g.thin >= .5 && !inside && subject >= .25 && !g.hullSide && g.onDeck !== false;
+    ...(CANDS[kind][k].heads ? {heads: headCheck()} : {}), ...(c.share != null ? {edges: [+c.x0.toFixed(3), +c.x1.toFixed(3)], widthShare: +c.share.toFixed(3), distance: +c.d.toFixed(1), fog: c.fog} : {}), pass: false};
+  g.pass = kind === 'F1' ? (CANDS[kind][k].width >= .85 ? c.share >= .85 && c.x0 >= -.99 && c.x1 <= .99 : Math.abs(c.share - .7) <= .05) : g.clear >= (kind === 'DECK2' ? .8 : 3) && (g.heads ? g.heads.ok : true) && g.thin >= .5 && !inside && subject >= .25 && !g.hullSide && g.onDeck !== false;
   camera.aspect = keepAspect; camera.updateProjectionMatrix(); candCache[key] = g; return g; }
 async function best(kind, t) { const g = []; for (let k = 0; k < CANDS[kind].length; k++) g.push(await candGate(kind, k, t)); const ok = g.filter(x => x.pass), pool = ok.length ? ok : g;
   const score = x => ok.length ? Math.abs(x.subject - IDEAL[kind]) : -x.clear * 10 - x.subject - (x.inside ? -100 : 0);   // no pass: the clearest, then the biggest subject
   return [...pool].sort((a, b) => score(a) - score(b))[0].k - 1; }
 
 async function stage(i) {
-  const s = S.shots[i]; let fog = s.fog; const t = s.t;
-  if (s.cand) { const k = s.cand[1] === 'best' ? await best(s.cand[0], t) : s.cand[1]; s.picked = k + 1; if (s.cand[0] === 'F1') fog = (await candGate('F1', k, t)).fog; s._k = k; }
+  const s = S.shots[i]; let fog = s.fog; const t = s.t, cd = OLD && s.candOld ? s.candOld : s.cand;   // ?old = the SHIP-1c pick
+  if (cd) { const k = cd[1] === 'best' ? await best(cd[0], t) : cd[1]; s.picked = k + 1; if (cd[0] === 'F1' || cd[1] === 'best' || cd[0] === 'DECK2') { const G = await candGate(cd[0], k, t); if (cd[0] === 'F1') fog = G.fog; s.gate = G; } s._k = k; }
   await useLight(s.light, fog); OC.setSwirl(s.swirl ? {at: [0, 0], radius: 260, t0: 0, ...s.swirl} : null); OC.state.t = t;
   for (let pass = 0; pass < 2; pass++) {   // two passes: the camera depends on the floating hull, the LOD on the camera
-    if (s.cand) candCam(s.cand[0], s._k, camera.aspect); else if (s.pyaw) setPitchYaw(s.pyaw[0], s.pyaw[1], s.pyaw[2], s.fov);
+    if (cd) candCam(cd[0], s._k, camera.aspect); else if (s.pyaw) setPitchYaw(s.pyaw[0], s.pyaw[1], s.pyaw[2], s.fov);
     placeShips(t, s); }
   OC.update(t, camera); return t;
 }
@@ -386,7 +398,7 @@ window.__fleet = {
     renderer.getContext().readPixels(0, 0, 1, 1, renderer.getContext().RGBA, renderer.getContext().UNSIGNED_BYTE, new Uint8Array(4)); return {ms: performance.now() - t0, tris: tris(), calls: renderer.info.render.calls}; },
   async png(i, w, h) { size(w, h); await stage(i); renderer.info.reset(); draw(w, h, S.shots[i].size, S.shots[i].focus);
     const near = ships.filter(s => s.full.visible).map(s => s.i);
-    return {png: shot(), tris: tris(), near, picked: S.shots[i].picked ?? null, cam: {p: camera.position.toArray(), fwd: camera.getWorldDirection(new T.Vector3()).toArray(), fov: camera.fov}}; },
+    return {png: shot(), tris: tris(), near, picked: S.shots[i].picked ?? null, gate: S.shots[i].gate ?? null, cam: {p: camera.position.toArray(), fwd: camera.getWorldDirection(new T.Vector3()).toArray(), fov: camera.fov}}; },
   flight: {fps: FLT.fps, frames: Math.round(FLT.seconds * FLT.fps), async png(n, w, h) { size(w, h); const c = flightCam(n); await useLight(FLT.light, FLT.fog); OC.setSwirl(FLT.swirl ? {at: [0, 0], radius: 260, t0: 0, ...FLT.swirl} : null); OC.state.t = c.t;
     setPitchYaw(c.p, c.pitch, c.yaw, FLT.fov); placeShips(c.t, FLT); OC.update(c.t, camera); renderer.info.reset(); const t0 = performance.now(); draw(w, h); const png = shot(); return {png, ms: performance.now() - t0, tris: tris()}; }},
   // SHIP-2 life clip: the H4 framing fixed in the world (the hulls roll under it), 4 s, 60 fps, a slow 4 % push-in

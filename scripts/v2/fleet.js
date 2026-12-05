@@ -31,7 +31,7 @@ try {
     for (let i = 0; i < ids.length; i++) {
       await page.evaluate(([i, w, h]) => window.__fleet.render(i, w, h), [i, W, H]); const r = await page.evaluate(([i, w, h]) => window.__fleet.render(i, w, h), [i, W, H]);
       const p = await page.evaluate(([i, w, h]) => window.__fleet.png(i, w, h), [i, W, H]); save(`${STILLS}/${ids[i]}.png`, p.png);
-      rep.stills.push({id: ids[i], picked: p.picked, w: W, h: H, sPerFrame: +(r.ms / 1000).toFixed(3), tris: r.tris, calls: r.calls, fullShips: p.near, cam: p.cam}); console.log(ids[i], 's/frame', (r.ms / 1000).toFixed(3), 'tris', r.tris, 'calls', r.calls, 'full', p.near.join(','));
+      rep.stills.push({id: ids[i], picked: p.picked, gate: p.gate, w: W, h: H, sPerFrame: +(r.ms / 1000).toFixed(3), tris: r.tris, calls: r.calls, fullShips: p.near, cam: p.cam}); console.log(ids[i], 's/frame', (r.ms / 1000).toFixed(3), 'tris', r.tris, 'calls', r.calls, 'full', p.near.join(','));
       if (PHONE.split(',').includes(ids[i])) { const q = await page.evaluate(([i]) => window.__fleet.png(i, 390, 693), [i]); save(`${STILLS}/${ids[i]}_phone.png`, q.png); console.log(ids[i], 'phone 390 x 693'); } } }
   if (FLIGHT) { mkdirSync(FLIGHT, {recursive: true}); const F = await page.evaluate(() => ({fps: window.__fleet.flight.fps, frames: window.__fleet.flight.frames})), t1 = Date.now(); let ms = 0, tri = 0;
     for (let n = 0; n < F.frames; n++) { const r = await page.evaluate(([n, w, h]) => window.__fleet.flight.png(n, w, h), [n, FW, FH]); save(`${FLIGHT}/F${String(n).padStart(4, '0')}.png`, r.png); ms += r.ms; tri = Math.max(tri, r.tris); }
