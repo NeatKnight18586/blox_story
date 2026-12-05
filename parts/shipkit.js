@@ -13,6 +13,13 @@ export const SHIPKIT = {
     {id: 7137210839, key: 'pirate', name: 'Pirate ship'},
     {id: 453235568, key: 'whitesail', name: 'white-sail ship of 453235568', pick: 'whiteSail'},
   ],
+  // SHIP-3 (owner: Volze contrast = realistic world, Roblox characters only): the 3 Poly Haven CC0 ships (assets/realism.json models slots, 2k glTF) replace the Roblox ones by default;
+  // the Roblox list above stays as the opt-in (?roblox in the fixture). `slot` = the realism.json model slot, `file` = the processed item (scripts/v2/ship-real-prep.js, renders/cache/ships/)
+  real: [
+    {id: 'ship_pinnace', key: 'pinnace', slot: 'ship_pinnace', name: 'Pinnace', role: 'hero'},
+    {id: 'ship_dutch_01', key: 'dutch1', slot: 'ship_dutch_01', name: 'Dutch ship large 01'},
+    {id: 'ship_dutch_02', key: 'dutch2', slot: 'ship_dutch_02', name: 'Dutch ship large 02'},
+  ],
   r6: 5, deckMin: 75, deckTarget: 78,   // studs per standing R6 end to end (2 legs + arms ≈ 4 wide + a 1-stud gap); 15 × 5 = 75
   lod: {near: 4, cells: 70},            // full model for the `near` ships nearest the camera; others clustered on a grid of L / cells
 };
@@ -365,3 +372,16 @@ export function petalFleet(P, dims) {
     turns: +turns.toFixed(3), rArmEnd: +last.r.toFixed(1), rOuter: +rOuter.toFixed(1), gaps: {min: Math.min(...lay.gaps), max: Math.max(...lay.gaps)},
     overlaps: hullOverlaps(ships, sd), dress: dressing(ships.length, ropes, P.seed ?? 11), clashes: neighbourClashes(models, ropes), spokes: spokeStats(ships, sd, ropes, P.at)};
 }
+
+// ---- SHIP-3 variety: greedy colouring of the rope graph with k colours (sail tint / flag): roped neighbours never share one when k > max degree, else the fewest clashes.
+// Returns {col: number[], clashes: [a, b][]}; `seed` rotates the palette so the hero does not always get colour 0.
+export function distinctColours(n, ropes, k, seed = 0) {
+  const nb = Array.from({length: n}, () => new Set()); for (const r of ropes) { nb[r.a].add(r.b); nb[r.b].add(r.a); }
+  const col = Array(n).fill(-1), use = Array(k).fill(0);   // fewest clashes first, then the colour used least so far (the whole palette shows), then a seeded rotation
+  for (let i = 0; i < n; i++) { const used = Array(k).fill(0); for (const j of nb[i]) if (col[j] >= 0) used[col[j]]++;
+    let best = 0, key = Infinity; for (let c0 = 0; c0 < k; c0++) { const c = (c0 + seed + i * 2) % k, q = used[c] * 1e6 + use[c] * 1e3 + c0; if (q < key) { key = q; best = c; } } col[i] = best; use[best]++; }
+  const clashes = ropes.filter(r => col[r.a] === col[r.b]).map(r => [r.a, r.b]); return {col, clashes};
+}
+// sail tints (multiply on the PBR sail albedo; subtle, no saturation boost) + the material-name test for "this material is the sail cloth"
+export const SAIL_TINTS = ['#ffffff', '#f2dcb4', '#d6e0ee', '#e8c8a4', '#cbd8c4', '#f1cfc6'];
+export const isSailMaterial = name => /sail|cloth|canvas|linen|fabric|flag|banner/i.test(name ?? '');

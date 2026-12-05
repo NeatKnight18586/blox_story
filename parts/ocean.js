@@ -246,7 +246,7 @@ vec3 ocFog(vec3 col, vec3 wp) {
   return mix(a, b, u) * (1. - .5 * ocFilm) + ocFilm * .08 * ocUnderCol; }
 `;
 const GLSL_SKY = `
-uniform sampler2D ocSkyTex; uniform float ocSkyHdr; uniform float ocSkyK; uniform float ocSkyRot; uniform vec3 ocSkyTint; uniform vec3 ocSkyTop; uniform vec3 ocSkyHor;
+uniform sampler2D ocSkyTex; uniform float ocSkyMax; uniform float ocSkyHdr; uniform float ocSkyK; uniform float ocSkyRot; uniform vec3 ocSkyTint; uniform vec3 ocSkyTop; uniform vec3 ocSkyHor;
 uniform vec3 ocDisc; uniform float ocStars; uniform vec4 ocCloud; uniform vec3 ocCloudCol;
 float ocHash(vec3 p) { p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float ocH2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -255,7 +255,7 @@ float ocSkyRefl = 0.;   // 1 while the water reads the sky: no sun / moon disc, 
 float ocFbm(vec2 p) { float s = 0., a = .5; for (int i = 0; i < 5; i++) { s += a * ocN2(p); p = p * 2.03 + 1.7; a *= .5; } return s; }
 float ocFbm3(vec2 p) { float s = 0., a = .5; for (int i = 0; i < 3; i++) { s += a * ocN2(p); p = p * 2.03 + 1.7; a *= .5; } return s + .0625; }   // SHIP-1b opt-in cheap reflections (same mean)
 vec3 ocSkyRaw(vec3 d) { vec3 c;
-  if (ocSkyHdr > .5) { float u = atan(d.z, d.x) / 6.2831853 + .5 + ocSkyRot; float v = .5 + asin(clamp(d.y, -1., 1.)) / 3.1415927; c = textureLod(ocSkyTex, vec2(fract(u), clamp(v, .001, .999)), 0.).rgb * ocSkyK; }
+  if (ocSkyHdr > .5) { float u = atan(d.z, d.x) / 6.2831853 + .5 + ocSkyRot; float v = .5 + asin(clamp(d.y, -1., 1.)) / 3.1415927; c = min(textureLod(ocSkyTex, vec2(fract(u), clamp(v, .001, .999)), 0.).rgb, vec3(ocSkyMax)) * ocSkyK; }
   else c = mix(ocSkyHor, ocSkyTop, pow(clamp(d.y, 0., 1.), .55));
   c *= ocSkyTint; float sd = dot(d, ocKeyDir);
   if (ocCloud.x > 0. && d.y > 0.) {   // procedural cloud deck (a plane at height 1, perspective-correct), lit from the key side
@@ -295,7 +295,7 @@ uniform vec4 ocLanG[OC_MAXL / 8 + 1]; uniform vec4 ocWkG[OC_MAXK / 8 + 1]; unifo
 #endif
 #ifdef OC_FFT
 precision highp sampler2DArray;
-uniform float ocFLr; uniform float ocFWr;   // SEA-1d culls: lantern reach (studs), extra hull reach for still hulls (contact foam, shadow, reflection)
+uniform float ocFLr; uniform float ocFWr; uniform vec2 ocHullK;   // SEA-1d culls: lantern reach (studs), extra hull reach for still hulls (contact foam, shadow, reflection)
 uniform sampler2DArray ocFFT; uniform vec4 ocFT[2]; uniform vec4 ocFTp; uniform vec4 ocFM; uniform vec4 ocFM2; uniform vec4 ocFK; uniform vec4 ocFK2;
 // ocFT[j] = (tile studs, cos, sin, time offset) · ocFTp = (loop period s, frames, slopeK, slope variance) · ocFM = (slick, gust, row length, row width studs)
 // ocFM2 = (drift u, drift v, outside K, windrow foam) · ocFK = (path lo, hi, whitecap lo, hi) · ocFK2 = (lantern path lo, hi, gain A, gain B)
@@ -389,15 +389,15 @@ void main() {
     #endif
     vec2 fwd = vec2(sin(w.z), cos(w.z)); float u = -dot(dd, fwd) - w2.y * .5, v = dot(dd, vec2(fwd.y, -fwd.x));
     float hu = abs(dot(dd, fwd)) - w2.y * .5, hv = abs(v) - w2.x * .5, hd = length(max(vec2(hu, hv), 0.)) + min(max(hu, hv), 0.);
-    foam = max(foam, (1. - smoothstep(.0, .3 + .55 * lace, hd)) * step(-.05, hd) * .85);
+    foam = max(foam, (1. - smoothstep(.0, .3 + .55 * lace, hd)) * step(-.05, hd) * .85 * ocHullK.x);   // SHIP-3b opt-in setHullContact(false): no pale box round a realistic hull (default 1)
     if (u > 0. && w.w > 0.) { float len = 18. + w.w * 22., tail = 1. - smoothstep(len * .4, len, u); float arm = abs(abs(v) - u * .354), wid = .5 + u * .05;
       float k1 = (1. - smoothstep(0., wid, arm)) * tail, k2 = (1. - smoothstep(w2.x * .35, w2.x * .5 + u * .04, abs(v))) * (1. - smoothstep(len * .25, len * .8, u));
       foam = max(foam, (k1 * .5 * smoothstep(.35, .75, lace) * exp(-u / (len * .45)) + k2 * .5 * smoothstep(.3, .7, lace)) * min(1., w.w / 2.)); }
     // shadow: the hull footprint swept away from the key light by freeboard / tan(elevation) (capped), soft edge growing with the sweep
     float sweep = min(w2.z / kt * length(ocKeyDir.xz), 14.); float sh = 0.;
     for (int k = 0; k < 4; k++) { float tk = float(k) / 3.; vec2 p2 = dd + kd * sweep * tk; float a2 = abs(dot(p2, fwd)) - w2.y * .5, b2 = abs(dot(p2, vec2(fwd.y, -fwd.x))) - w2.x * .5;
-      float sd = length(max(vec2(a2, b2), 0.)) + min(max(a2, b2), 0.); sh = max(sh, 1. - smoothstep(-.4, .6 + 1.6 * tk, sd)); }
-    shade = min(shade, 1. - .55 * sh); OC_END
+      float sd = length(max(vec2(a2, b2), 0.)) + min(max(a2, b2), 0.); sh = max(sh, 1. - smoothstep(-.4 - 3. * ocHullK.y, .6 + 1.6 * tk + 5. * ocHullK.y, sd)); }
+    shade = min(shade, 1. - .55 * sh * (1. - .5 * ocHullK.y)); OC_END
   if (ocSwirl.z > 0.) { vec2 d = vW.xz - ocSwirl.xy; float r = length(d); float an = atan(d.y, d.x) - ocSwirl.z * ocTime;   // the arms turn rigidly (no wind-up)
     float arms = pow(.5 + .5 * sin(5. * an + 7. * log(1. + r / 18.)), 5.) * exp(-r / (ocSwirl.w * 1.4)) * smoothstep(3., 14., r);
     foam = max(foam, arms * ocSwirlK * .6 * smoothstep(.45, .8, lace)); }
@@ -469,7 +469,7 @@ export async function createOcean(T, scene, renderer, spec = {}, {base = null} =
   u('ocNear', .2); u('ocFwd', new T.Vector3(0, 0, -1)); u('ocUnderMode', 0); u('ocFogCol', new T.Color()); u('ocFogP', new T.Vector3()); u('ocUnderCol', new T.Color()); u('ocUnderFar', 50);
   u('ocKeyDir', new T.Vector3()); u('ocKeyCol', new T.Color()); u('ocGlow', 0);
   { const E = spec.look?.sea1e === true ? OCEAN.sea1e : spec.look?.sea1e ? {...OCEAN.sea1e, ...spec.look.sea1e} : null; u('ocS1', E ? new T.Vector4(E.coolClouds, E.fogSoft, E.fogSky, E.streaks) : new T.Vector4()); u('ocFogSky', new T.Color()); u('ocS1Perf', new T.Vector2(spec.look?.hullRefl === false ? 0 : 1, 0)); }
-  u('ocSkyTex', null); u('ocSkyHdr', 0); u('ocSkyK', 1); u('ocSkyRot', 0); u('ocSkyTint', new T.Color()); u('ocSkyTop', new T.Color()); u('ocSkyHor', new T.Color()); u('ocDisc', new T.Vector3()); u('ocStars', 0); u('ocCloud', new T.Vector4()); u('ocCloudCol', new T.Color()); u('ocReflK', .75); u('ocResid', st.sea.resid ?? .6); u('ocSpecK', 1);
+  u('ocSkyTex', null); u('ocHullK', new T.Vector2(1, 0)); u('ocSkyMax', 1e6); u('ocSkyHdr', 0); u('ocSkyK', 1); u('ocSkyRot', 0); u('ocSkyTint', new T.Color()); u('ocSkyTop', new T.Color()); u('ocSkyHor', new T.Color()); u('ocDisc', new T.Vector3()); u('ocStars', 0); u('ocCloud', new T.Vector4()); u('ocCloudCol', new T.Color()); u('ocReflK', .75); u('ocResid', st.sea.resid ?? .6); u('ocSpecK', 1);
   u('ocDeep', new T.Color()); u('ocScatter', new T.Color()); u('ocFoamCol', new T.Color()); u('ocAmb', new T.Color()); u('ocFoamJ', new T.Vector2(...st.sea.foam)); u('ocAmpSum', st.ampSum);
   u('ocRippleK', st.sea.ripple ?? .5); u('ocLan', Array.from({length: MAXL}, () => new T.Vector4())); u('ocLanCol', Array.from({length: MAXL}, () => new T.Color())); u('ocLanN', 0);
   u('ocWake', Array.from({length: OCEAN.maxWakes}, () => new T.Vector4())); u('ocWake2', Array.from({length: OCEAN.maxWakes}, () => new T.Vector4())); u('ocWakeN', 0); u('ocSwirlK', 0);
@@ -500,7 +500,7 @@ export async function createOcean(T, scene, renderer, spec = {}, {base = null} =
   const HDR = {};
   async function setLight(name) {
     const L = typeof name === 'string' ? OCEAN.lights[name] : name; st.light = L; st.lightName = typeof name === 'string' ? name : 'custom';
-    const k = dirOf(L.key.az, L.key.el); U.ocKeyDir.value.set(...k); U.ocKeyCol.value.copy(col3(T, L.key.color)).multiplyScalar(L.key.I); U.ocGlow.value = L.key.glow ?? .3;
+    let k = dirOf(L.key.az, L.key.el); U.ocKeyDir.value.set(...k); U.ocKeyCol.value.copy(col3(T, L.key.color)).multiplyScalar(L.key.I); U.ocGlow.value = L.key.glow ?? .3;
     U.ocFogCol.value.copy(col3(T, L.fog.color)); U.ocFogP.value.set(L.fog.near, L.fog.far, L.fog.top); U.ocFogSky.value.copy(col3(T, L.sky.hor)).multiply(col3(T, L.sky.tint ?? '#ffffff')); U.ocUnderCol.value.copy(col3(T, L.under.color)); U.ocUnderFar.value = L.under.far;
     U.ocSkyTint.value.copy(col3(T, L.sky.tint ?? '#ffffff')); U.ocSkyTop.value.copy(col3(T, L.sky.top)); U.ocSkyHor.value.copy(col3(T, L.sky.hor)); U.ocSkyK.value = L.sky.k ?? 1; U.ocSkyRot.value = L.sky.rot ?? 0;
     U.ocDisc.value.set(L.key.disc ?? .9995, L.key.discK ?? 4, 0); U.ocStars.value = L.sky.stars ?? 0; const C = L.sky.clouds ?? {}; U.ocCloud.value.set(C.cover ?? 0, C.scale ?? .9, C.lit ?? .4, C.alpha ?? .9); U.ocCloudCol.value.copy(col3(T, C.color ?? '#9aa3ad')); U.ocReflK.value = L.water.refl ?? .75; U.ocSpecK.value = L.water.spec ?? 1;
@@ -511,6 +511,15 @@ export async function createOcean(T, scene, renderer, spec = {}, {base = null} =
     if (L.sky.hdri && base) { try { if (!HDR[L.sky.hdri]) { const {HDRLoader} = await import('three/addons/loaders/HDRLoader.js'); const tx = await new HDRLoader().setDataType(T.HalfFloatType).loadAsync(new URL('assets/hdri/' + L.sky.hdri, base).href);
         tx.minFilter = tx.magFilter = T.LinearFilter; tx.generateMipmaps = false; tx.wrapS = T.RepeatWrapping; HDR[L.sky.hdri] = tx; } U.ocSkyTex.value = HDR[L.sky.hdri]; U.ocSkyHdr.value = 1; }
       catch (e) { st.skyFallback = `hdri ${L.sky.hdri}: gradient (${e.message})`; } }
+    U.ocSkyMax.value = L.sky.max ?? 1e6; st.hdrSun = null;
+    const hdrLoaded = U.ocSkyHdr.value > .5;
+    if (hdrLoaded && L.sky.sunLock) {   // SHIP-3b opt-in: the key light takes the HDRI's own sun elevation, the HDRI is turned so its sun sits on the key azimuth (one sun, real clouds around it)
+      const tx = HDR[L.sky.hdri], im = tx.image, w = im.width, h = im.height, ch = im.data.length / (w * h), D = im.data, f = v => T.DataUtils.fromHalfFloat(v); let best = -1, bx = 0, by = 0;
+      for (let y = 0; y < h; y++) { const el = (.5 - (y + .5) / h) * Math.PI; if (Math.abs(el) > 1.4) continue; for (let x = 0; x < w; x++) { const o = (y * w + x) * ch, l = D instanceof Uint16Array ? f(D[o]) + f(D[o + 1]) + f(D[o + 2]) : D[o] + D[o + 1] + D[o + 2]; if (l > best) { best = l; bx = x; by = y; } } }
+      const v = tx.flipY ? 1 - (by + .5) / h : (by + .5) / h, uS = (bx + .5) / w, elS = Math.max(L.sky.sunEl?.[0] ?? 5, Math.min(L.sky.sunEl?.[1] ?? 30, (v - .5) * 180)); k = dirOf(L.key.az, elS);
+      U.ocKeyDir.value.set(...k); U.ocSkyRot.value = uS - (Math.atan2(k[2], k[0]) / (2 * Math.PI) + .5); st.hdrSun = {u: +uS.toFixed(3), el: +((v - .5) * 180).toFixed(1), keyEl: +elS.toFixed(1), rot: +U.ocSkyRot.value.toFixed(3), peak: +best.toFixed(1)}; }
+    if (hdrLoaded && L.sky.hideHdri) U.ocSkyHdr.value = 0;   // SHIP-3c opt-in: the HDRI only lends its sun elevation; the visible sky + reflections stay our dome (no land / buildings from a city HDRI)
+    st.skyHdrVisible = U.ocSkyHdr.value > .5;
     key.color.copy(col3(T, L.key.color)); key.intensity = L.key.I; key.position.set(...k.map(v => v * 400)); hemi.color.copy(col3(T, L.amb)); hemi.groundColor.copy(col3(T, L.ground)); hemi.intensity = L.ambI;
     return st;
   }
@@ -604,7 +613,7 @@ export async function createOcean(T, scene, renderer, spec = {}, {base = null} =
   return {state: st, mesh, sky, under, spray, key, hemi, uniforms: U, setLight, update, patch, setLanterns, setShips: s => { ships = s; },
     splash: (x, z, strength = 1, t0 = 0) => { st.splashes.push({x, z, t0, strength}); }, clearSplashes: () => { st.splashes = [...(st.splashes0 ?? [])]; }, setCalm: c => { st.calm = c ? {at: c.at ?? [0, 0], radius: c.radius ?? 40, k: c.k ?? OCEAN.calm.k} : null; }, setSwirl: s => { st.swirl = s ? {at: s.at ?? [0, 0], strength: s.strength ?? 0, radius: s.radius ?? OCEAN.swirl.radius, t0: s.t0 ?? 0} : null; },
     setFunnel: f => { st.funnel = f ? {at: f.at ?? [0, 0], radius: f.radius ?? 20, depth: f.depth ?? 0} : null; }, cam: () => camState,
-    setHullRefl: on => { U.ocS1Perf.value.x = on ? 1 : 0; }, setCheapRefl: on => { U.ocS1Perf.value.y = on ? 1 : 0; },
+    setHullRefl: on => { U.ocS1Perf.value.x = on ? 1 : 0; }, setHullContact: on => { U.ocHullK.value.set(on ? 1 : 0, on ? 0 : 1); }, setCheapRefl: on => { U.ocS1Perf.value.y = on ? 1 : 0; },
     setReach: (lan = null, hull = null) => { if (FFT) { U.ocFLr.value = lan ?? FFT.P.lanReach; U.ocFWr.value = hull ?? FFT.P.hullReach; } },
     install(sc = scene, cam = null) { const prev = sc.onBeforeRender; sc.onBeforeRender = (r, s, c, rt) => { prev?.(r, s, c, rt); update(st.t ?? 0, cam ?? c); }; },
     triangles: () => idx.length / 3};

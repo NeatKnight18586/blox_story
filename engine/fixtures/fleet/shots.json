@@ -62,8 +62,8 @@
     2
    ],
    "lanternBoost": {
-    "halo": 3.5,
-    "I": 3
+    "halo": 4.5,
+    "I": 5
    }
   },
   {
@@ -76,7 +76,9 @@
    "cand": [
     "HERO34",
     3
-   ]
+   ],
+   "shadows": true,
+   "size": "medium"
   },
   {
    "id": "DECK",
@@ -86,14 +88,23 @@
     "strength": 0.2
    },
    "cand": [
-    "DECK2",
-    "best"
+    "DECK3",
+    4
    ],
    "candOld": [
     "DECK",
     4
    ],
-   "_note": "SHIP-2 fix round: re-picked from 18 DECK2 candidates (heads fully in frame, >= 5 % top margin); ?old keeps D5 = DECK 5"
+   "_note": "SHIP-3b: D5 re-picked from 9 DECK3 candidates on the realistic pinnace (crew waist-up in view, no mast / rigging across a face, ships fill the frame); ?old keeps D5 = DECK 5, ?roblox the DECK2 pick",
+   "shadows": true,
+   "candRoblox": [
+    "DECK2",
+    "best"
+   ],
+   "ownerPick": true,
+   "_override": "owner picked D5 = candidate 5 of d5-candidates.png (SHIP-3c); D-FLEET-CAM clearance still gated",
+   "size": "mcu",
+   "focusOn": "crew"
   },
   {
    "id": "ROPE",
@@ -106,7 +117,29 @@
     "ROPE",
     7
    ],
-   "_override": "owner approved R8 (D-FLEET-CAM: rail / deck cameras >= 0.8 studs from solid parts)"
+   "_override": "owner approved R8 (D-FLEET-CAM: rail / deck cameras >= 0.8 studs from solid parts)",
+   "shadows": true,
+   "size": "mcu",
+   "focusOn": "crew"
+  },
+  {
+   "id": "REF",
+   "light": "dusk",
+   "t": 6.0,
+   "swirl": {
+    "strength": 0.2
+   },
+   "ref": "ship_pinnace",
+   "refCam": {
+    "az": 40,
+    "el": 10,
+    "dist": 2.0,
+    "fov": 50,
+    "aimY": 0.2
+   },
+   "shadows": true,
+   "size": "medium",
+   "_note": "SHIP-3e reference gate: ship_pinnace alone, 3/4 view, same HDRI + sun + look5; the review sets it next to Poly Haven's own preview"
   }
  ],
  "flight": {
@@ -163,5 +196,67 @@
   "sailAmp": 0.012,
   "_doc": "SHIP-2 fix round (owner roll-back): only life + haze (density x .5, ships only) stay on; CC / SunRays / bloom / pools / lamps / hero CC0 textures OFF; mini-round: ship haze OFF too (code opt-in via rbx.haze {scale})"
  },
- "lodCells": 110
+ "lodCells": 110,
+ "ships": "real",
+ "shadows": {
+  "size": 2048,
+  "extent": 85,
+  "_doc": "SHIP-3: one shadow map over the hero ship for the close shots (HERO34, DECK, ROPE): ships + crew cast and receive the same sun"
+ },
+ "real": {
+  "lamps": 4,
+  "_doc": "SHIP-3: 4 point lights at the lanterns nearest the camera so the crew get the lantern light",
+  "hullContact": false,
+  "_doc2": "SHIP-3b: hullContact false = no pale foam box / softer shadow round the realistic hulls (ocean opt-in setHullContact)"
+ },
+ "realLight": {
+  "_doc": "SHIP-3e LOOK5 RE-BASE: dusk = ONE open-sea HDRI (env.slot, assets/realism.json hdri.ocean_golden) as scene.environment + the ocean key as the ONE sun at the HDRI's sun elevation; no hull key / bounce / fill / gain / wood grade / per-shot exposure. night = moon + lanterns (unchanged).",
+  "dusk": {
+   "key": {
+    "el": 9,
+    "color": "#ffbe82",
+    "I": 4.5
+   },
+   "amb": "#b9c6dc",
+   "ambI": 1.5,
+   "ground": "#a08468",
+   "sky": {
+    "top": "#4a6fa8",
+    "hor": "#f2b27a",
+    "clouds": {
+     "cover": 0.55,
+     "scale": 1.2,
+     "lit": 1,
+     "alpha": 0.9,
+     "color": "#e0b9a0"
+    }
+   },
+   "fog": {
+    "color": "#d8c1ae"
+   },
+   "water": {
+    "amb": 1.6,
+    "refl": 0.85
+   }
+  },
+  "fill": {
+   "night": {
+    "I": 0.9,
+    "az": 330,
+    "el": 40
+   }
+  },
+  "night": {
+   "key": {
+    "I": 2.8
+   },
+   "ambI": 1.5
+  }
+ },
+ "env": {
+  "slot": "ocean_golden",
+  "intensity": 1.0,
+  "clamp": 12,
+  "_doc": "SHIP-3e: HDRI -> PMREM -> scene.environment (never drawn); clamp = max linear radiance kept (the sun disc is the directional light, not counted twice); one exposure for every shot"
+ }
 }

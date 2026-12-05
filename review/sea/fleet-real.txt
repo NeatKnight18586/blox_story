@@ -1,0 +1,23 @@
+frames rendered: new 7, old 7, life 240 (expected 7 / 7 / 240)
+F1_dusk: tris NEW 1192079 vs OLD 1991218; s/frame NEW 4.137 vs OLD 7.983
+F1_night: tris NEW 1192079 vs OLD 1991218; s/frame NEW 5.502 vs OLD 10.648
+HERO34: tris NEW 1302718 vs OLD 1001472; s/frame NEW 13.122 vs OLD 12.067
+DECK: tris NEW 959596 vs OLD 989491; s/frame NEW 11.362 vs OLD 8.575
+ROPE: tris NEW 1153122 vs OLD 436906; s/frame NEW 8.094 vs OLD 7.703; camera re-picked 8 -> 1
+ship pinnace: 168317 tris full, 17909 LOD (10.6 %), deck 101.4 studs, overall length 142.52, 7 materials
+ship dutch1: 110616 tris full, 12368 LOD (11.2 %), deck 101.4 studs, overall length 127.4, 3 materials
+ship dutch2: 96506 tris full, 11598 LOD (12.0 %), deck 101.4 studs, overall length 130.71, 3 materials
+sail material: [{"key": "pinnace", "how": "name", "groups": 1}, {"key": "dutch1", "how": "name", "groups": 1}, {"key": "dutch2", "how": "name", "groups": 1}]
+tint / flag: {"tint": "240351240351240351240351240351240351240351240", "flag": "135240135240135240135240135240135240135240135", "tintClashes": 0, "flagClashes": 0, "tints": 6, "flags": 6}
+deck/crew gate: {"figures": 22, "figSkipped": 0, "maxFootErr": 0.048627248469365725, "inside": 0, "props": 547, "propsUnattached": 0, "ropeEnds": {"rail": 153, "band": 10, "deck": 25, "none": 0}, "verdict": "PASS"}
+floating (rendered): {"samples": 360, "maxOffset": 1.743, "maxTiltDeg": 3.68, "bad": 0, "verdict": "PASS"}
+D5 mean saturation NEW: crew 0.386 (86382 px) vs ship 0.324 (1164661 px), ship grade 0.7
+D5 mean saturation OLD: crew 0.5469 vs ship 0.5625
+sheet (1596, 1466)
+mp4 written
+gate frames: PASS
+gate deckCrew: PASS
+gate neighbourDistinct: PASS
+gate noHullOverlap: PASS
+gate floating: PASS
+gate crewSat>shipSat: PASS

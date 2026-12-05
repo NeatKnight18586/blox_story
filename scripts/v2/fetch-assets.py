@@ -88,6 +88,7 @@ def main():
     if spec.get('models'):
         mo, mlimit, mfmt = get(f'{API}/assets?t=models'), spec.get('maxModelBytes', limit), spec.get('modelFormat', 'gltf')
         for slot, s in spec['models'].items():
+            mlimit = s.get('maxBytes', spec.get('maxModelBytes', limit))   # SHIP-3: per-slot cap (the 2k ship glTFs)
             cands = [c for c in s.get('candidates', []) if c in mo]
             q = s.get('search', '').lower()
             if s.get('pick') == 'lightest':   # Phase 1E: every search hit (any of the |-separated words), lightest first
