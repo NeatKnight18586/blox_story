@@ -41,20 +41,7 @@
    "cand": [
     "F1",
     2
-   ],
-   "expose": {
-    "target": 0.47,
-    "global": 1.15,
-    "min": 1,
-    "max": 1.6,
-    "gain0": 1.2,
-    "light0": 1,
-    "lightMax": 10,
-    "woodGrade": {
-     "h": 28,
-     "s": 0.36
-    }
-   }
+   ]
   },
   {
    "id": "F1_night",
@@ -91,19 +78,7 @@
     3
    ],
    "shadows": true,
-   "expose": {
-    "target": 0.47,
-    "global": 1.15,
-    "min": 1,
-    "max": 1.6,
-    "gain0": 1.2,
-    "light0": 1,
-    "lightMax": 10,
-    "woodGrade": {
-     "h": 28,
-     "s": 0.36
-    }
-   }
+   "size": "medium"
   },
   {
    "id": "DECK",
@@ -122,25 +97,14 @@
    ],
    "_note": "SHIP-3b: D5 re-picked from 9 DECK3 candidates on the realistic pinnace (crew waist-up in view, no mast / rigging across a face, ships fill the frame); ?old keeps D5 = DECK 5, ?roblox the DECK2 pick",
    "shadows": true,
-   "expose": {
-    "target": 0.47,
-    "global": 1.15,
-    "min": 1,
-    "max": 1.6,
-    "gain0": 1.2,
-    "light0": 1,
-    "lightMax": 10,
-    "woodGrade": {
-     "h": 28,
-     "s": 0.36
-    }
-   },
    "candRoblox": [
     "DECK2",
     "best"
    ],
    "ownerPick": true,
-   "_override": "owner picked D5 = candidate 5 of d5-candidates.png (SHIP-3c); D-FLEET-CAM clearance still gated"
+   "_override": "owner picked D5 = candidate 5 of d5-candidates.png (SHIP-3c); D-FLEET-CAM clearance still gated",
+   "size": "mcu",
+   "focusOn": "crew"
   },
   {
    "id": "ROPE",
@@ -155,19 +119,27 @@
    ],
    "_override": "owner approved R8 (D-FLEET-CAM: rail / deck cameras >= 0.8 studs from solid parts)",
    "shadows": true,
-   "expose": {
-    "target": 0.47,
-    "global": 1.15,
-    "min": 1,
-    "max": 1.6,
-    "gain0": 1.2,
-    "light0": 1,
-    "lightMax": 10,
-    "woodGrade": {
-     "h": 28,
-     "s": 0.36
-    }
-   }
+   "size": "mcu",
+   "focusOn": "crew"
+  },
+  {
+   "id": "REF",
+   "light": "dusk",
+   "t": 6.0,
+   "swirl": {
+    "strength": 0.2
+   },
+   "ref": "ship_pinnace",
+   "refCam": {
+    "az": 40,
+    "el": 10,
+    "dist": 2.0,
+    "fov": 50,
+    "aimY": 0.2
+   },
+   "shadows": true,
+   "size": "medium",
+   "_note": "SHIP-3e reference gate: ship_pinnace alone, 3/4 view, same HDRI + sun + look5; the review sets it next to Poly Haven's own preview"
   }
  ],
  "flight": {
@@ -226,19 +198,6 @@
  },
  "lodCells": 110,
  "ships": "real",
- "shipGrade": {
-  "sat": 0.88,
-  "auto": true,
-  "steps": [
-   0.88,
-   0.7,
-   0.55,
-   0.4,
-   0.25
-  ],
-  "margin": 1.1,
-  "_doc": "SHIP-3: ship-only saturation (1 = off) applied to the PBR ships after lighting, before the sea fog; crew never get it. auto: stepped down until the D5 crew pixels are more saturated than the ship pixels x margin"
- },
  "shadows": {
   "size": 2048,
   "extent": 85,
@@ -251,26 +210,17 @@
   "_doc2": "SHIP-3b: hullContact false = no pale foam box / softer shadow round the realistic hulls (ocean opt-in setHullContact)"
  },
  "realLight": {
-  "_doc": "SHIP-3c: venice HDRI lends only its sun elevation (hideHdri); visible sky = our dome with warm clouds; sun low (9 deg) + weaker ambient = deeper hull shadows; ship-only gain (uShipX) lifts the ships, the sea keeps its D-OCEAN-WATER colour; night: stronger moon + fill + lanterns | SHIP-3d: gain cap x1.6, hull key + bounce lights, wood grade (hue centre 28 deg, saturation floor) closed-loop to the wood-hue gate",
+  "_doc": "SHIP-3e LOOK5 RE-BASE: dusk = ONE open-sea HDRI (env.slot, assets/realism.json hdri.ocean_golden) as scene.environment + the ocean key as the ONE sun at the HDRI's sun elevation; no hull key / bounce / fill / gain / wood grade / per-shot exposure. night = moon + lanterns (unchanged).",
   "dusk": {
    "key": {
     "el": 9,
     "color": "#ffbe82",
-    "I": 5.0
+    "I": 4.5
    },
    "amb": "#b9c6dc",
    "ambI": 1.5,
    "ground": "#a08468",
    "sky": {
-    "hdri": "venice_sunset_1k.hdr",
-    "k": 1,
-    "max": 8,
-    "sunLock": true,
-    "hideHdri": true,
-    "sunEl": [
-     7,
-     10
-    ],
     "top": "#4a6fa8",
     "hor": "#f2b27a",
     "clouds": {
@@ -290,11 +240,6 @@
    }
   },
   "fill": {
-   "dusk": {
-    "I": 1.9,
-    "az": 68,
-    "el": 26
-   },
    "night": {
     "I": 0.9,
     "az": 330,
@@ -306,21 +251,12 @@
     "I": 2.8
    },
    "ambI": 1.5
-  },
-  "hull": {
-   "key": 2.2,
-   "bounce": 0.5,
-   "keyAt": [
-    -38,
-    26,
-    40
-   ],
-   "bounceAt": [
-    16,
-    -34,
-    18
-   ],
-   "_doc": "SHIP-3d: hull key (warm, camera side) + warm bounce (from below) = scene lights parented to the camera; intensity x B (auto, <= 10) to reach the V1 luma target; the ship-only gain is capped at x1.6"
   }
+ },
+ "env": {
+  "slot": "ocean_golden",
+  "intensity": 1.0,
+  "clamp": 12,
+  "_doc": "SHIP-3e: HDRI -> PMREM -> scene.environment (never drawn); clamp = max linear radiance kept (the sun disc is the directional light, not counted twice); one exposure for every shot"
  }
 }

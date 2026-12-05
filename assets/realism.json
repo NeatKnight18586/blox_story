@@ -173,6 +173,17 @@
     }
   },
   "hdri": {
+    "ocean_golden": {
+      "candidates": [
+        "belfast_sunset_puresky",
+        "qwantani_dusk_2_puresky",
+        "kloofendal_48d_partly_cloudy_puresky",
+        "kloppenheim_06_puresky"
+      ],
+      "search": "sunset_puresky",
+      "format": "hdr",
+      "_doc": "SHIP-3e: the ONE fleet HDRI (scene.environment, never drawn): a golden-hour / bright-overcast CC0 sky with NO land (puresky = sky only, ground faded to the horizon colour); the fleet sun is turned to its sun direction"
+    },
     "street_late": {
       "candidates": [
         "venice_sunset",

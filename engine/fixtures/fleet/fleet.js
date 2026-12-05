@@ -10,7 +10,7 @@ import {SHIPKIT, shipFleet, hullFrame, clusterDecimate, lodNear, bobAt, FLAGS, r
 import {loadItem, robloxTexture} from '../../roblox.js';
 import {halo} from '../../look4.js';
 import {createPost} from '../../lookv3.js';
-import {LOOK5, dof5} from '../../look5.js';
+import {LOOK5, dof5, plastic5, hslToHex} from '../../look5.js';
 import {atmosphereFog, postOptions, lanternPool, sway, rbxMaterialClass, HERO_SET} from '../../../parts/rbxlook.js';
 import {materialFiles} from '../../../parts/location.js';
 
@@ -19,14 +19,14 @@ const S = await (await fetch(new URL('shots.json', here))).json();
 // SHIP-2 (opt-in, all of it behind S.rbx): ?old = the SHIP-1c picture (ships 1x, no rbxlook, no life, no pools, no CC0 textures) for the BEFORE column
 const QS = new URLSearchParams(location.search), OLD = QS.has('old'), RB = !OLD && S.rbx ? S.rbx : null;
 // SHIP-3 (owner: Volze contrast = realistic world, Roblox characters only): default = the 3 Poly Haven CC0 ships (renders/cache/ships, scripts/v2/ship-real-prep.js); ?roblox = the 3 Roblox ships (opt-in, the SHIP-2 picture); ?old = SHIP-1c
-const REAL = !OLD && !QS.has('roblox') && S.ships === 'real', LIST = REAL ? SHIPKIT.real : SHIPKIT.models, GR = REAL ? (S.shipGrade ?? {sat: .88}) : null;
-const GRADE = {uShipSat: {value: GR?.sat ?? 1}, uShipX: {value: 1}, uWoodK: {value: 0}, uWoodH: {value: 28}, uWoodS: {value: .36}};   // ship-only saturation (1 = off): mixes the lit ship colour toward its luma before the sea fog; the crew never get it
+const REAL = !OLD && !QS.has('roblox') && S.ships === 'real', LIST = REAL ? SHIPKIT.real : SHIPKIT.models;   // SHIP-3e LOOK5 RE-BASE: no ship-only grade / gain / wood grade / auto exposure; the ships are untouched Poly Haven PBR under one HDRI + one sun, graded only by the locked look5 post
+//   // ship-only saturation (1 = off): mixes the lit ship colour toward its luma before the sea fog; the crew never get it
 const RBL = RB ? (await (await fetch(new URL('data/rbxlook.json', base))).json()) : null;
 const LIFE = {uLifeT: {value: 0}, uLifeA: {value: 0}}, HAZE = {uHazeK: {value: 0}};   // HAZE: SHIP-2 fix round, aerial perspective on the SHIPS only (sea + fog wall stay as BEFORE)   // sail billow (vertex shader, pure in t); uLifeA = amplitude in studs
 const SHAD = REAL && !!S.shadows;   // SHIP-3: one directional shadow map over the hero ship (close shots only) so the crew sit in the same sun + sail / mast shadows as the ships
 const renderer = new T.WebGLRenderer({antialias: false, preserveDrawingBuffer: true}); renderer.setPixelRatio(1); renderer.info.autoReset = false; if (SHAD) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; }
 document.body.appendChild(renderer.domElement);
-const rbxPost = {}, EXPO = {v: 1};   // SHIP-3b: per-shot auto exposure (shots.expose) so the dusk frames land inside the Volze V1 luma band by light + exposure
+const rbxPost = {}, EXPO = {v: LOOK5.exposure ?? 1};   // SHIP-3e: ONE exposure for the whole fleet (look5 default), never per shot
 const post = createPost(renderer);   // the style-lock look5 grade (docs/STYLE_LOCK.md)
 const scene = new T.Scene(), camera = new T.PerspectiveCamera(50, 9 / 16, .2, 8000); camera.rotation.order = 'YXZ'; scene.add(camera);
 const sunRays = () => { const L = rbxPost.rbxLight; if (!L) return; const d = OC.key.position.clone().normalize().multiplyScalar(4000).add(camera.position).project(camera);
@@ -44,21 +44,15 @@ if (RB?.heroTex) { const man = await fetch(new URL('renders/cache/assets/manifes
     const load = (u, srgb) => !u ? Promise.resolve(null) : ld.loadAsync(new URL(u, base).href).then(t => { t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = T.SRGBColorSpace; return t; }).catch(() => null);
     heroTex[cls] = {map: await load(f.albedo, true), normalMap: await load(f.normal, false), roughnessMap: await load(f.rough, false), set}; } }
 const heroStat = {used: 0, classes: {}};
-// SHIP-3d: WOOD GRADE (ship-only, hull / deck / aft / interior materials): after the gain, pull the hue toward uWoodH (35 % of the deviation stays = the plank variation) and floor the saturation at uWoodS, so lit wood reads warm mid-brown, never pastel pink / peach
-const WOOD_GLSL = `
-uniform float uWoodK; uniform float uWoodH; uniform float uWoodS;
-vec3 woodGrade(vec3 c, float h0, float sMin) { float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b)), d = mx - mn; if (mx < .001) return c;
-  float s = d / mx, h = h0 / 360.; if (d > 1e-5) { h = mx == c.r ? mod((c.g - c.b) / d, 6.) / 6. : mx == c.g ? ((c.b - c.r) / d + 2.) / 6. : ((c.r - c.g) / d + 4.) / 6.; float dh = h - h0 / 360.; dh -= floor(dh + .5); h = h0 / 360. + dh * .35; }
-  s = max(s, sMin); vec3 k = clamp(abs(mod(h * 6. + vec3(0., 4., 2.), 6.) - 3.) - 1., 0., 1.); return mx * mix(vec3(1.), k, s); }`;
+// SHIP-3e: wood is measured (woodStats, review numbers only), never graded
 const isWoodMaterial = n => /hull|deck|aft|interior|wood|plank/i.test(n ?? '') && !/sail|rigging|detail/i.test(n ?? '');
 function lifeShader(mat) { const prev = mat.onBeforeCompile;
-  mat.onBeforeCompile = (sh, r) => { prev?.call(mat, sh, r); Object.assign(sh.uniforms, LIFE, HAZE, GRADE);
-    if (mat.userData.grade) sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uShipSat; uniform float uShipX;' + (mat.userData.wood ? WOOD_GLSL : '')).replace('outgoingLight = ocFog(', 'outgoingLight *= uShipX;\noutgoingLight = mix(vec3(dot(outgoingLight, vec3(.2126, .7152, .0722))), outgoingLight, uShipSat);\n' + (mat.userData.wood ? 'outgoingLight = mix(outgoingLight, woodGrade(outgoingLight, uWoodH, uWoodS), uWoodK);\n' : '') + 'outgoingLight = ocFog(');
+  mat.onBeforeCompile = (sh, r) => { prev?.call(mat, sh, r); Object.assign(sh.uniforms, LIFE, HAZE);
     if (mat.userData.sailFlip) sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nif (dot(normal, normalize(vViewPosition)) < 0.) normal = -normal;');   // SHIP-3b: the sail normal always faces the camera (billow / back faces never go dark)
     if (RB.life) sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 sway; uniform float uLifeT; uniform float uLifeA;').replace('#include <begin_vertex>', `#include <begin_vertex>
       transformed += sway * uLifeA * sin(uLifeT * .9 + modelMatrix[3].x * .013 + modelMatrix[3].z * .017 + transformed.y * .12);`);
     if (RB.haze) sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uHazeK;').replace('outgoingLight = ocFog(', 'outgoingLight = mix(outgoingLight, ocFogCol, 1. - exp(-length(vOcW - cameraPosition) * uHazeK));\noutgoingLight = ocFog('); };
-  const k0 = mat.customProgramCacheKey?.bind(mat); mat.customProgramCacheKey = () => (k0 ? k0() : '') + '|life' + (mat.userData.grade ? 'g' : '') + (mat.userData.wood ? 'w' : '') + (mat.userData.sailFlip ? 's' : ''); mat.needsUpdate = true; return mat; }
+  const k0 = mat.customProgramCacheKey?.bind(mat); mat.customProgramCacheKey = () => (k0 ? k0() : '') + '|life' + (mat.userData.sailFlip ? 's' : ''); mat.needsUpdate = true; return mat; }
 // ---- SHIP-3 PBR (Poly Haven glTF): albedo + normal + ARM (R ao, G roughness, B metal) at 2k; the sun / sky / ocean light is the scene's, no recolour except the per-ship sail tint (multiply) and the ship-only grade
 const pbrTexCache = new Map(), pbrLoader = new T.TextureLoader();
 function pbrTex(path, srgb) { if (!path) return null; const k = path + srgb; if (!pbrTexCache.has(k)) { const t = pbrLoader.load(new URL(path, base).href); t.flipY = false; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = T.SRGBColorSpace; pbrTexCache.set(k, t); } return pbrTexCache.get(k); }
@@ -66,7 +60,7 @@ function pbrMaterial(id, m, tint = null, o = {}) {   // o.noNormal: LOD hulls (c
   const p = m.pbr, map = pbrTex(p.map, true), arm = pbrTex(p.arm, false), nor = o.noNormal ? null : pbrTex(p.normal, false), mask = p.alpha === 'MASK', blend = p.alpha === 'BLEND';
   const mat = new T.MeshStandardMaterial({color: new T.Color().setRGB(...p.color), map, normalMap: nor, roughnessMap: arm, metalnessMap: arm, roughness: arm ? 1 : p.rough, metalness: arm ? 1 : Math.min(p.metal, .3), side: T.DoubleSide, alphaTest: mask ? p.cutoff : 0, transparent: blend, opacity: 1});
   if (nor) mat.normalScale.set(1, 1); if (tint) mat.color.multiply(new T.Color(tint));
-  mat.name = 'pbr:' + id + ':' + p.name + (o.noNormal ? ':nn' : ''); mat.userData.sailFlip = !!o.sail; mat.userData.wood = !o.sail && isWoodMaterial(p.name); mat.userData.grade = true; mat.userData.pbr = true; OC.patch(mat); lifeShader(mat); return mat; }
+  mat.name = 'pbr:' + id + ':' + p.name + (o.noNormal ? ':nn' : ''); mat.userData.sailFlip = !!o.sail; mat.userData.wood = !o.sail && isWoodMaterial(p.name); mat.userData.pbr = true; OC.patch(mat); lifeShader(mat); return mat; }
 function matFor(id, m) {
   if (m.pbr) { const key = ['pbr', id, m.pbr.name, m.pbr.map ?? '', m.pbr.color.join(',')].join('|'); if (!mats.has(key)) mats.set(key, {mat: pbrMaterial(id, m), key, sail: isSailMaterial(m.pbr.name), pbr: m}); return mats.get(key); }
   const hc = RB?.heroTex && id === HERO_ID && !m.tex ? rbxMaterialClass(m.material) : null, ht = hc ? heroTex[hc] : null;
@@ -257,12 +251,17 @@ function dressShip(sh, md, d) {
   sh.lanterns = lan; return g;
 }
 // R6 placeholders (Season 1 classic block figure: legs 2, torso 2, head 1.2 studs; no labels)
-const skin = ['#e3b9a2', '#c99a7c', '#8d5f45', '#f0cdb4'], shirt = ['#6e7f99', '#a6544b', '#d8d2c4', '#4f6b58', '#3e4656'], pants = ['#3c4150', '#6b5a48', '#2f3a4a'];
+// SHIP-3e: crew = plastic5 (bevelled R6, smooth solid plastic) + the LOOK5 crowd palette: clothes = solid classic colours, HSL saturation inside LOOK5.crowdSatRange, lightness inside LOOK5.crowdLight (the hero, when there is one, stays the brightest)
+const skin = ['#e3b9a2', '#c99a7c', '#8d5f45', '#f0cdb4'], [cs0, cs1] = LOOK5.crowdSatRange, [cl0, cl1] = LOOK5.crowdLight;
+const shirt = [[4, .66, .46], [212, .62, .44], [128, .5, .38], [30, .7, .5], [48, .68, .5], [276, .45, .42], [178, .5, .36]].map(([h, s, l]) => hslToHex([h, Math.min(cs1, Math.max(cs0, s)), Math.min(cl1, Math.max(cl0, l))]));
+const pants = [[220, .38, .27], [28, .4, .3], [150, .36, .26]].map(([h, s, l]) => hslToHex([h, Math.min(cs1, Math.max(cs0, s)), Math.min(cl1, Math.max(cl0, l))]));
 const IDLE = [[0, 0, 0, 0], [-.35, 0, .1, 0], [.3, -.3, 0, .1], [-.3, -.3, .12, .12], [0, .35, 0, -.1], [-.3, .2, .08, 0]];   // SHIP-3b idle poses: [right arm swing x, left arm swing x, right arm out z, left arm out z] (small: figFits probes +-.45 deep)
-function r6(k) { const g = new T.Group(), m = c => OC.patch(new T.MeshStandardMaterial({color: c, roughness: .58})), S1 = m(skin[k % 4]), Sh = m(shirt[k % 5]), Pa = m(pants[k % 3]), P = IDLE[k % IDLE.length];
+function r6(k) { const g = new T.Group(), m = c => OC.patch(new T.MeshStandardMaterial({color: c, roughness: .58})), S1 = m(skin[k % 4]), Sh = m(shirt[k % shirt.length]), Pa = m(pants[k % 3]), P = IDLE[k % IDLE.length];
   for (const [x, y, sx, sy, mat] of [[-.5, 1, 1, 2, Pa], [.5, 1, 1, 2, Pa], [0, 3, 2, 2, Sh]]) { const b = box(sx, sy, 1, mat); b.position.set(x, y, 0); g.add(b); }
   [[-1.5, P[0], -P[2]], [1.5, P[1], P[3]]].forEach(([x, rx, rz]) => { const pv = new T.Group(), b = box(1, 2, 1, S1); pv.position.set(x, 4, 0); b.position.set(0, -1, 0); pv.rotation.set(rx, 0, rz); pv.add(b); g.add(pv); });
   const h = new T.Mesh(new T.CylinderGeometry(.62, .62, 1.2, 16), S1); h.position.set(0, 4.6, 0); g.add(h); g.userData.crew = true; return g; }
+const crewMats = new Set();   // SHIP-3e: plastic5 swaps the materials for fresh physical ones: re-patch them with the ocean fog
+async function r6p(k) { const g = r6(k); await plastic5(T, g, {hero: true}); g.traverse(o => { if (o.isMesh) for (const mt of [].concat(o.material)) if (!crewMats.has(mt)) { OC.patch(mt); crewMats.add(mt); } }); return g; }
 const ships = FL.ships.map((s, i) => { const md = models[FL.models[i]], full = md.full.clone(), lod = md.lod.clone(), g = new T.Group(); g.add(full, lod);
   if (REAL) for (const grp of [full, lod]) for (const q of grp.children) if (q.userData.sail) { const G = md.sailGroups.get(q.userData.mk); q.material = sailMat(G, TINT.col[i]); }
   const sh = {i, at: s.at, yaw: s.yaw, model: FL.models[i], md, full, lod, group: g, L: md.dims.L, B: md.dims.B, draft: md.dims.draft, free: md.dims.free, speed: 0, crew: []};
@@ -270,15 +269,15 @@ const ships = FL.ships.map((s, i) => { const md = models[FL.models[i]], full = m
 const hero = ships[P.heroShip];
 // crew: figures only where figFits (both feet on a deck hit, body clear), ≥ 2.4 studs apart. Hero: a cluster of 6 mid-deck (the DECK subject) + 6 spread;
 // the two arm neighbours: 5 spread each
-function crewOn(sh, plan, seed, cap = 99) { const md = sh.md; let k = seed;
+async function crewOn(sh, plan, seed, cap = 99) { const md = sh.md; let k = seed;
   for (const [u, v, n] of plan) { let placed = 0; for (let tries = 0; placed < n && sh.crew.length < cap && tries < 80; tries++) { const a = tries * 2.39996, rr = 1.6 * Math.sqrt(tries), ry = ((k * 1.7) % 6.28);
     const [x0, z0] = md.xz(u, v), x = x0 + rr * Math.cos(a) * .6, z = z0 + rr * Math.sin(a) * 1.4;
     if (sh.crew.some(c => Math.hypot(c.x - x, c.z - z) < 2.4)) continue; const f = figFits(md, x, z, ry); if (!f) continue;
-    const fig = r6(k++); if (SHAD) fig.traverse(o => o.isMesh && (o.castShadow = o.receiveShadow = true)); fig.position.set(f.x, f.y, f.z); fig.rotation.y = ry; sh.group.add(fig); sh.crew.push({...f, fig}); placed++; gate.figures++; gate.maxFootErr = Math.max(gate.maxFootErr, f.footErr); }
+    const fig = await r6p(k++); if (SHAD) fig.traverse(o => o.isMesh && (o.castShadow = o.receiveShadow = true)); fig.position.set(f.x, f.y, f.z); fig.rotation.y = ry; sh.group.add(fig); sh.crew.push({...f, fig}); placed++; gate.figures++; gate.maxFootErr = Math.max(gate.maxFootErr, f.footErr); }
     gate.figSkipped += n - placed; } }
 // SHIP-3b (owner: the deck looked empty): hero 15-20 = the 6-figure mid-deck cluster + groups fore / mid / aft on both sides; neighbours 4-8 each; every figure faces its own way (ry steps 1.7 rad)
-crewOn(hero, [[.12, 0, 6], [-.78, .1, 2], [-.62, -.4, 2], [-.45, .4, 2], [-.26, -.32, 1], [.34, .38, 2], [.42, -.36, 2], [.6, .1, 2], [.78, -.25, 2], [.92, .05, 1], [-.9, 0, 1]], 0, 20);
-for (const j of [hero.i - 1, hero.i + 1]) if (ships[j]) crewOn(ships[j], [[-.55, .25, 2], [-.2, -.3, 2], [.15, .3, 1], [.45, -.2, 2], [.75, .1, 1]], 20 + j, 8);
+await crewOn(hero, [[.12, 0, 6], [-.78, .1, 2], [-.62, -.4, 2], [-.45, .4, 2], [-.26, -.32, 1], [.34, .38, 2], [.42, -.36, 2], [.6, .1, 2], [.78, -.25, 2], [.92, .05, 1], [-.9, 0, 1]], 0, 20);
+for (const j of [hero.i - 1, hero.i + 1]) if (ships[j]) await crewOn(ships[j], [[-.55, .25, 2], [-.2, -.3, 2], [.15, .3, 1], [.45, -.2, 2], [.75, .1, 1]], 20 + j, 8);
 // ropes: catenary segments, instanced, re-posed every frame from the two floating hulls (stateless); each end ON a rail / band hit
 const SEG = 8, ropeMesh = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), ropeMat, FL.ropes.length * SEG); ropeMesh.frustumCulled = false; scene.add(ropeMesh);
 const ropeEnds = FL.ropes.map(r => { const A = ships[r.a], B = ships[r.b], qa = bandAt(A.md, r.from[0], r.from[1]), qb = bandAt(B.md, r.to[0], r.to[1]);
@@ -316,23 +315,40 @@ function placeShips(t, o = {}) {
   return near;
 }
 const lamps = RB?.lanterns || (REAL && S.real?.lamps) ? Array.from({length: RB.lamps ?? S.real?.lamps ?? 4}, () => { const l = new T.PointLight('#ffb766', 0, 48, 2); scene.add(l); return l; }) : [];
-const fill = new T.DirectionalLight('#c3cde0', 0); scene.add(fill); scene.add(fill.target);
-// SHIP-3d: hull key (warm, strong, from the camera side) + warm bounce (deck / sea, from below) as CAMERA CHILDREN: the lit hull side always faces the camera, in every shot and in the life clip; scene lights, so the ocean shader (own uniforms) and the night frame (intensity 0) are untouched
-const hullKey = new T.DirectionalLight('#ffc98f', 0), hullBounce = new T.DirectionalLight('#d49a62', 0), HL = S.realLight?.hull ?? {};
-if (REAL) for (const [l, p] of [[hullKey, HL.keyAt ?? [-38, 26, 40]], [hullBounce, HL.bounceAt ?? [16, -34, 18]]]) { l.position.set(...p); l.target.position.set(0, 0, -100); camera.add(l); camera.add(l.target); }
-const setHullLight = B => { hullKey.intensity = (HL.key ?? 2.2) * B; hullBounce.intensity = (HL.bounce ?? .5) * B; };
+const fill = new T.DirectionalLight('#c3cde0', 0); scene.add(fill); scene.add(fill.target);   // night (moon fill) only; the dusk / day light is the HDRI + the one sun
+// SHIP-3e LOOK5 RE-BASE: lighting = ONE open-sea HDRI (Poly Haven CC0, assets/realism.json slot "hdri.ocean_golden") as scene.environment (PMREM, the engine's HDRI env path of
+// engine/episode.js) + ONE DirectionalLight sun (the ocean's own key light, OC.key) turned to the HDRI's sun direction, with shadows. The HDRI is never drawn (our dome is the background).
+// The HDRI is clamped at ENV.clamp (the sun disc would be counted twice: env + directional); its columns are shifted so its sun sits on the key azimuth. One exposure, no per-shot values.
+const ENV = {on: false, sun: null, tex: null, maps: new Map(), el: null, info: null};
+{ const man = await fetch(new URL('renders/cache/assets/manifest.json', base)).then(r => r.ok ? r.json() : null).catch(() => null), slot = S.env?.slot ?? 'ocean_golden', h = man?.hdri?.[slot];
+  if (!h) errors.push('SHIP-3e: no HDRI in the CC0 cache for slot ' + slot); else {
+    const {HDRLoader} = await import('three/addons/loaders/HDRLoader.js'), tx = await new HDRLoader().setDataType(T.HalfFloatType).loadAsync(new URL(`renders/cache/assets/${h.id}/${h.file}`, base).href),
+      im = tx.image, w = im.width, hh = im.height, ch = im.data.length / (w * hh), D = im.data, f = v => T.DataUtils.fromHalfFloat(v), cl = S.env?.clamp ?? 12; let best = -1, bx = 0, by = 0, mean = 0;
+    for (let y = 0; y < hh; y++) { const el = (.5 - (y + .5) / hh) * Math.PI; if (Math.abs(el) > 1.4) continue; for (let x = 0; x < w; x++) { const o = (y * w + x) * ch, l = f(D[o]) + f(D[o + 1]) + f(D[o + 2]); mean += l; if (l > best) { best = l; bx = x; by = y; } } }
+    ENV.sun = {u: (bx + .5) / w, el: (.5 - (by + .5) / hh) * 180}; ENV.tex = {w, h: hh, ch, D, flipY: tx.flipY, format: tx.format, type: tx.type}; ENV.el = ENV.sun.el;
+    ENV.info = {id: h.id, file: h.file, url: h.url, w, h: hh, sunU: +ENV.sun.u.toFixed(3), sunEl: +ENV.sun.el.toFixed(1), peak: +(best / 3).toFixed(1), skyMean: +(mean / (3 * w * hh)).toFixed(3), clamp: cl}; } }
+// the environment for the key direction k (unit vector): clamp, shift the columns so the HDRI sun sits on the key azimuth, PMREM (cached by the shift)
+function envFor(k) { const E = ENV.tex; if (!E) return null; const {w, h, ch, D} = E, uK = Math.atan2(k[2], k[0]) / (2 * Math.PI) + .5, sh = Math.round((uK - ENV.sun.u) * w), key = ((sh % w) + w) % w;
+  if (!ENV.maps.has(key)) { const out = new Uint16Array(D.length), cl = T.DataUtils.toHalfFloat(S.env?.clamp ?? 12), cv = v => (T.DataUtils.fromHalfFloat(v) > (S.env?.clamp ?? 12) ? cl : v);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const a = (y * w + x) * ch, b = (y * w + ((x + key) % w)) * ch; for (let c = 0; c < ch; c++) out[b + c] = c < 3 ? cv(D[a + c]) : D[a + c]; }
+    const dt = new T.DataTexture(out, w, h, E.format, E.type); dt.colorSpace = T.LinearSRGBColorSpace; dt.flipY = E.flipY; dt.minFilter = dt.magFilter = T.LinearFilter; dt.generateMipmaps = false; dt.needsUpdate = true;
+    const pm = new T.PMREMGenerator(renderer), rt = pm.fromEquirectangular(dt); ENV.maps.set(key, rt.texture); dt.dispose(); pm.dispose(); }
+  return ENV.maps.get(key); }
+scene.environmentIntensity = S.env?.intensity ?? 1;
 const FILL = {dusk: {I: 1.1, az: 68, el: 28}, night: {I: .3, az: 330, el: 40}, morning: {I: .5, az: 292, el: 30}};
 const lightNow = {name: null};
 const mergeLight = (b, o) => { const r = {...b, ...o}; for (const k of ['key', 'sky', 'fog', 'water', 'under']) if (o[k]) r[k] = {...b[k], ...o[k]}; if (o.sky?.clouds) r.sky.clouds = {...b.sky.clouds, ...o.sky.clouds}; return r; };
 async function useLight(name, fog = null) { const key = name + JSON.stringify(fog); lightNow.light = name;
   const LB = REAL && S.realLight?.[name] ? {...mergeLight(OCEAN.lights[name], S.realLight[name]), base: name} : OCEAN.lights[name];   // SHIP-3b: the golden-hour dusk of the realistic fleet (night untouched)
+  if (REAL && name !== 'night' && ENV.el != null) LB.key = {...LB.key, el: Math.max(2, ENV.el)};   // SHIP-3e: the one sun takes the HDRI's own sun elevation
   const RL = RBL ? RBL[name] ?? RBL.dusk : null, atm = RL && RB.fogAtm ? atmosphereFog({...LB.fog, ...(fog ?? {})}, RL.atmosphere) : null;   // rbxlook Atmosphere: density / offset / haze / color → the fog the ships and the sea share (aerial perspective)
   if (lightNow.name !== key) { await OC.setLight(atm ? {...LB, base: name, fog: atm} : fog ? {...LB, base: name, fog: {...LB.fog, ...fog}} : LB === OCEAN.lights[name] ? name : LB); lightNow.name = key; }
+  if (REAL) { const day = name !== 'night' && !!ENV.tex; scene.environment = day ? envFor(OC.key.position.clone().normalize().toArray()) : null; if (day) OC.hemi.intensity = 0; }   // SHIP-3e: day / dusk = the HDRI + the one sun (no hemisphere, no fill); night = moon + fill + lanterns, no HDRI
   { const pl = lanternPool('high', name); for (const q of pools) { q.m.material = poolMat; q.m.scale.setScalar(1); q.m.visible = true; } poolMat.opacity = pl.a; }
   for (const k of Object.keys(rbxPost)) delete rbxPost[k];
   if (RL) { const o = postOptions(RL, null); if (RB.post?.bloom) { rbxPost.bloomScale = o.bloomScale; rbxPost.threshold = o.threshold; } if (RB.post?.cc) rbxPost.cc = o.cc; if (RB.post?.rays) rbxPost.rbxLight = RL;
     HAZE.uHazeK.value = RB.haze ? RL.atmosphere.density * RB.haze.scale / 150 : 0; }   // haze: 1 - exp(-distance x density x scale / 150) toward the fog colour, ships only
-  { const F = (REAL && S.realLight?.fill?.[name]) || FILL[name] || FILL.dusk, a = F.az * Math.PI / 180, e = F.el * Math.PI / 180; fill.intensity = F.I; fill.position.set(Math.sin(a) * Math.cos(e) * 500, Math.sin(e) * 500, Math.cos(a) * Math.cos(e) * 500); }
+  { const F = (REAL && S.realLight?.fill?.[name]) || FILL[name] || FILL.dusk, a = F.az * Math.PI / 180, e = F.el * Math.PI / 180; fill.intensity = REAL && name !== 'night' ? 0 : F.I; fill.position.set(Math.sin(a) * Math.cos(e) * 500, Math.sin(e) * 500, Math.cos(a) * Math.cos(e) * 500); }
   const night = name === 'night'; for (const sh of ships) for (const l of sh.lanterns) { l.h.material.opacity = night ? .95 : name === 'dusk' ? .6 : .25; l.box.material.color.set(night ? '#ffe0a8' : '#e8c48a'); } }
 function aim(pos, target, fov) { camera.position.set(...pos); camera.fov = fov; camera.up.set(0, 1, 0); camera.lookAt(...target); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); }
 function setPitchYaw(pos, pitch, yaw, fov) { camera.position.set(...pos); camera.fov = fov; camera.rotation.set(pitch * Math.PI / 180, yaw * Math.PI / 180, 0, 'YXZ'); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); }
@@ -441,6 +457,15 @@ async function best(kind, t) { const g = []; for (let k = 0; k < CANDS[kind].len
   const score = x => ok.length ? Math.abs(x.subject - IDEAL[kind]) : -x.clear * 10 - x.subject - (x.inside ? -100 : 0);   // no pass: the clearest, then the biggest subject
   return [...pool].sort((a, b) => score(a) - score(b))[0].k - 1; }
 
+// SHIP-3e REFERENCE (main gate): one Poly Haven ship alone, 3/4 view from the bow-port quarter, on the same HDRI + sun + look5 grade as the fleet; no crew, no dressing, no ropes, no lanterns
+const refShip = s => ships.find(q => q.md.id === s.ref) ?? hero;
+function refCam(s) { const sh = refShip(s), L = sh.md.dims.overallL, c = {az: 40, el: 10, dist: 2, fov: 50, aimY: .2, ...(s.refCam ?? {})}, a = c.az * Math.PI / 180;
+  aim(W(sh, -Math.sin(a) * c.dist * L, Math.sin(c.el * Math.PI / 180) * c.dist * L + .1 * L, Math.cos(a) * c.dist * L), W(sh, 0, c.aimY * L, 0), c.fov); }
+function refVis(s) { const on = !!s.ref, sh = on ? refShip(s) : null;
+  for (const q of ships) { q.group.visible = !on || q === sh; for (const c of q.group.children) if (c !== q.full && c !== q.lod) c.visible = !on; }
+  ropeMesh.visible = !on; if (on) { for (const l of lamps) l.visible = false; OC.setShips([sh]); OC.setLanterns([]); } }
+// look5 DOF focus (view depth, studs): the hero ship centre (H4, ref) or the crew (D5, R8)
+function focusFor(s) { if (!s.size) return s.focus; const p = new T.Vector3(...(s.focusOn === 'crew' ? W(hero, ...crewAll()) : W(hero, 0, hL.deckY, 0))); return camera.position.distanceTo(p); }
 async function stage(i) {
   const s = S.shots[i]; let fog = s.fog; const t = s.t, cd = OLD && s.candOld ? s.candOld : !REAL && s.candRoblox ? s.candRoblox : s.cand;   // ?old = the SHIP-1c pick
   if (cd) { let k = cd[1] === 'best' ? await best(cd[0], t) : cd[1];
@@ -448,8 +473,9 @@ async function stage(i) {
     s.picked = k + 1; if (cd[0] === 'F1' || cd[1] === 'best' || cd[0] === 'DECK2' || s.ownerPick) { const G = await candGate(cd[0], k, t); if (cd[0] === 'F1') fog = G.fog; s.gate = G; } s._k = k; }
   await useLight(s.light, fog); OC.setSwirl(s.swirl ? {at: [0, 0], radius: 260, t0: 0, ...s.swirl} : null); OC.state.t = t;
   for (let pass = 0; pass < 2; pass++) {   // two passes: the camera depends on the floating hull, the LOD on the camera
-    if (cd) candCam(cd[0], s._k, camera.aspect); else if (s.pyaw) setPitchYaw(s.pyaw[0], s.pyaw[1], s.pyaw[2], s.fov);
+    if (cd) candCam(cd[0], s._k, camera.aspect); else if (s.pyaw) setPitchYaw(s.pyaw[0], s.pyaw[1], s.pyaw[2], s.fov); else if (s.ref) refCam(s);
     placeShips(t, s); }
+  refVis(s); s.focus = focusFor(s);   // SHIP-3e: the reference shot hides everything but its ship; look5 DOF focus = the distance to the subject
   OC.update(t, camera); return t;
 }
 const size = (w, h) => { renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
@@ -464,7 +490,7 @@ for (const sh of ships) for (const c of sh.crew) { const f = figFits(sh.md, c.x,
 gate.crew = {hero: hero.crew.length, neighbours: [ships[hero.i - 1], ships[hero.i + 1]].filter(Boolean).map(q => q.crew.length)}; gate.crewOk = hero.crew.length >= 15 && hero.crew.length <= 20 && gate.crew.neighbours.every(n => n >= 4 && n <= 8);
 gate.verdict = gate.maxFootErr <= .2 && gate.inside === 0 && gate.propsUnattached === 0 && gate.ropeEnds.none === 0 && gate.figures > 0 && gate.crewOk ? 'PASS' : 'FAIL';
 // ---- SHIP-3 CONTRAST GATE (owner, Volze): the world is realistic, the characters stay plastic Roblox. In the D5 frame the mean HSV saturation of the crew pixels must be higher than the ship pixels.
-// Masks by id (crew white / ships white, everything else black = occluder), same technique as the clearance gate, at the frame's own size. `GR.auto` steps the ship-only grade (GRADE.uShipSat) down until crew > ship x margin.
+// Masks by id (crew white / ships white, everything else black = occluder), same technique as the clearance gate, at the frame's own size. SHIP-3e: measured only (no ship grade); the look5 crowd palette + plastic5 give the contrast.
 const maskRTs = new Map();
 function maskPixels(sub, w, h, withSea = false) { const key = w + 'x' + h; let rt = maskRTs.get(key); if (!rt) maskRTs.set(key, rt = new T.WebGLRenderTarget(w, h)); const saved = [], keep = new Set([ropeMesh, ...ships.map(q => q.group), ...(withSea ? [OC.mesh] : [])]), vis = [];
   for (const o of [...scene.children, ...camera.children]) if (!keep.has(o) && o !== camera) { vis.push([o, o.visible]); o.visible = false; }
@@ -485,18 +511,8 @@ async function measureSat(i, w, h) {
 function frameCanvas(w, h) { const c2 = document.createElement('canvas'); c2.width = w; c2.height = h; const x = c2.getContext('2d', {willReadFrequently: true}); x.drawImage(renderer.domElement, 0, 0, w, h); return x.getImageData(0, 0, w, h).data; }
 function frameStats(w = 270, h = 480) { const d = frameCanvas(w, h), n = w * h; let l = 0, l2 = 0, sat = 0; for (let i = 0; i < d.length; i += 4) { const R = d[i] / 255, G = d[i + 1] / 255, B = d[i + 2] / 255, g = .299 * R + .587 * G + .114 * B, mx = Math.max(R, G, B), mn = Math.min(R, G, B); l += g; l2 += g * g; if (mx > 0) sat += (mx - mn) / mx; }
   const m = l / n; return {luma: +m.toFixed(4), rms: +Math.sqrt(Math.max(0, l2 / n - m * m)).toFixed(4), sat: +(sat / n).toFixed(4)}; }
-const expoMemo = new Map();
-// SHIP-3c: the global exposure stays <= x1.3 (the sea keeps its D-OCEAN-WATER colour); the luma target is reached with a SHIP-ONLY gain (uShipX, before the sea fog) on top of the stronger sun / sky fill
-async function autoExpo(i) { const sh = S.shots[i], E = REAL && sh.expose; if (!E) { EXPO.v = 1; GRADE.uShipX.value = 1; GRADE.uWoodK.value = 0; if (REAL) setHullLight(0); return null; }
-  if (!expoMemo.has(sh.id)) { const WG = E.woodGrade, Bmax = E.lightMax ?? 10, clamp = (v, a, b) => Math.max(a, Math.min(b, v)); let e = E.gain0 ?? 1.2, B = E.light0 ?? 1, h0 = WG?.h ?? 28, sm = WG?.s ?? .36, m = null, w = null; const tries = []; EXPO.v = Math.min(1.3, E.global ?? 1.15); size(270, 480); await stage(i);
-    // SHIP-3d: the luma target is reached with LIGHT first (hull key + bounce x B, up to Bmax), then with the ship gain (capped at E.max = 1.6); the wood grade (hue centre h0, saturation floor sm) is stepped until the lit wood reads 24-31 deg, saturation .33-.47, no pink
-    for (let it = 0; it < 12; it++) { GRADE.uShipX.value = e; setHullLight(B); GRADE.uWoodK.value = WG ? 1 : 0; GRADE.uWoodH.value = h0; GRADE.uWoodS.value = sm; draw(270, 480, sh.size, sh.focus); m = frameStats(); w = WG ? woodStats() : null;
-      tries.push([+e.toFixed(2), +B.toFixed(2), +h0.toFixed(1), +sm.toFixed(2), m.luma, w && w.hue, w && w.sat, w && w.pink]);
-      const lumaOK = Math.abs(m.luma - E.target) < .015, woodOK = !w || w.px < 200 || (w.hue >= 24 && w.hue <= 31 && w.sat >= .33 && w.sat <= .47 && w.pink < .05); if (lumaOK && woodOK) break;
-      if (!lumaOK) { const r = Math.pow(E.target / Math.max(m.luma, .02), 1.2); if (r >= 1) { if (B < Bmax) B = Math.min(Bmax, B * r); else e = Math.min(E.max ?? 1.6, e * r); } else if (e > (E.min ?? 1)) e = Math.max(E.min ?? 1, e * r); else B = Math.max(.2, B * r); }
-      if (w && w.px >= 200) { const dh = ((28 - w.hue + 540) % 360) - 180; h0 += clamp(dh, -14, 14) * .9; sm = clamp(sm * clamp(.40 / Math.max(.05, w.sat), .7, 1.4), 0, .9); } }
-    expoMemo.set(sh.id, {expo: EXPO.v, shipX: +e.toFixed(3), light: +B.toFixed(3), h0, sm, wg: !!WG, tries, ...m, wood: w}); }
-  const M = expoMemo.get(sh.id); EXPO.v = M.expo; GRADE.uShipX.value = M.shipX; setHullLight(M.light); GRADE.uWoodK.value = M.wg ? 1 : 0; GRADE.uWoodH.value = M.h0; GRADE.uWoodS.value = M.sm; return M; }
+// SHIP-3e: no auto exposure: one exposure (EXPO.v = look5 default) for every shot, nothing per shot
+async function autoExpo() { EXPO.v = LOOK5.exposure ?? 1; return null; }
 // lit wood pixels (wood-material id mask, unoccluded): circular mean hue (deg), mean saturation, share with hue < 15 or > 340 (pink / red), pixel count; "lit" = max channel >= .12, saturation >= .06
 function woodStats(w = 270, h = 480) { const d = frameCanvas(w, h), set = new Set(); for (const sh of ships) for (const g of [sh.full, sh.lod]) for (const q of g.children) if (q.userData.wood) set.add(q);
   const M = maskPixels(set, w, h); let n = 0, sx = 0, sy = 0, sat = 0, pink = 0, ls = 0;
@@ -520,16 +536,11 @@ function shipDark(w = 270, h = 480) { const d = frameCanvas(w, h), M = maskPixel
 // mean luma of the sail pixels (life clip flicker gate)
 function sailLuma(w = 270, h = 480) { const sails = new Set(); for (const sh of ships) for (const g of [sh.full, sh.lod]) for (const q of g.children) if (q.userData.sail) sails.add(q); const d = frameCanvas(w, h), M = maskPixels(sails, w, h); let n = 0, l = 0;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { if (M[((h - 1 - y) * w + x) * 4] < 128) continue; const f = (y * w + x) * 4; n++; l += .299 * d[f] / 255 + .587 * d[f + 1] / 255 + .114 * d[f + 2] / 255; } return {px: n, luma: n ? +(l / n).toFixed(4) : null}; }
-let tuned = null;
-async function tuneGrade() { const di = S.shots.findIndex(q => q.id === 'DECK'), tried = []; if (!REAL || di < 0) return {auto: false, sat: GRADE.uShipSat.value};
-  if (!GR.auto) { const r = await measureSat(di, 270, 480); return {auto: false, sat: GRADE.uShipSat.value, tried: [{sat: GRADE.uShipSat.value, ...r}]}; }
-  let chosen = null; for (const sat of GR.steps ?? [GR.sat, .7, .55, .4, .25]) { GRADE.uShipSat.value = sat; const r = await measureSat(di, 270, 480); tried.push({sat, ...r}); if (r.crew != null && r.ship != null && r.crew > r.ship * (GR.margin ?? 1.1)) { chosen = sat; break; } }
-  if (chosen == null) chosen = tried.at(-1).sat; GRADE.uShipSat.value = chosen; return {auto: true, sat: chosen, margin: GR.margin ?? 1.1, tried}; }
-const ensure = () => tuned ??= tuneGrade();
+const ensure = async () => null, tuneGrade = null;   // SHIP-3e: kept as no-ops for scripts/v2/fleet.js (grade() / sat())
 window.__fleet = {
   shots: S.shots,
-  async grade() { return await ensure(); },
-  async sat(i, w, h) { await ensure(); const r = await measureSat(i, w, h); return {...r, grade: GRADE.uShipSat.value, id: S.shots[i].id, pass: r.crew != null && r.ship != null && r.crew > r.ship}; },
+  async grade() { return {auto: false, sat: 1, note: 'SHIP-3e: no ship grade'}; },
+  async sat(i, w, h) { await ensure(); const r = await measureSat(i, w, h); return {...r, grade: 1, id: S.shots[i].id, pass: r.crew != null && r.ship != null && r.crew > r.ship}; },
   stats: {layout: S.layout ?? 'spiralPetal', ships: ships.length, ropes: FL.ropes.length, r0: FL.r0, b: FL.b, armSpacing: FL.armSpacing, turns: FL.turns, rArmEnd: FL.rArmEnd, rOuter: FL.rOuter, gaps: FL.gaps, overlaps: (FL.overlaps ?? []).length,
     models: FL.models.join(''), clashes: FL.clashes, spokes: FL.spokes, deckGate: gate, deckY: models.map(m => ({key: m.key, deckY: +m.deckY.toFixed(2), freeEstimate: +m.dims.free.toFixed(2)})),
     perModel: models.map(m => ({id: m.id, key: m.key, trisFull: m.trisFull, trisLod: m.trisLod, lodRatio: +(m.trisLod / m.trisFull).toFixed(3), materials: m.full.children.length, deck: +m.dims.L.toFixed(2), beam: +m.dims.B.toFixed(2), overallL: +m.dims.overallL.toFixed(2)})),
@@ -543,7 +554,7 @@ window.__fleet = {
   async render(i, w, h) { await ensure(); await autoExpo(i); size(w, h); await stage(i); renderer.info.reset(); const t0 = performance.now(); draw(w, h, S.shots[i].size, S.shots[i].focus);
     renderer.getContext().readPixels(0, 0, 1, 1, renderer.getContext().RGBA, renderer.getContext().UNSIGNED_BYTE, new Uint8Array(4)); return {ms: performance.now() - t0, tris: tris(), calls: renderer.info.render.calls}; },
   async png(i, w, h) { await ensure(); const ex = await autoExpo(i); size(w, h); await stage(i); renderer.info.reset(); draw(w, h, S.shots[i].size, S.shots[i].focus);
-    const near = ships.filter(s => s.full.visible).map(s => s.i), look = {...frameStats(), expo: EXPO.v, shipX: GRADE.uShipX.value, ...(REAL ? seaStats() : {}), ...(REAL ? shipDark() : {}), light: S.shots[i].light, hullLight: ex ? ex.light : 0, wood: REAL && ex?.wg ? woodStats() : null, woodGrade: ex?.wg ? {h0: +ex.h0.toFixed(1), s: +ex.sm.toFixed(3)} : null, autoExpo: ex && {tries: ex.tries}};
+    const near = ships.filter(s => s.full.visible).map(s => s.i), look = {...frameStats(), expo: EXPO.v, ...(REAL ? seaStats() : {}), ...(REAL ? shipDark() : {}), light: S.shots[i].light, wood: REAL ? woodStats() : null, env: ENV.info};
     return {look, png: shot(), tris: tris(), near, picked: S.shots[i].picked ?? null, gate: S.shots[i].gate ?? null, cam: {p: camera.position.toArray(), fwd: camera.getWorldDirection(new T.Vector3()).toArray(), fov: camera.fov}}; },
   flight: {fps: FLT.fps, frames: Math.round(FLT.seconds * FLT.fps), async png(n, w, h) { await ensure(); size(w, h); const c = flightCam(n); await useLight(FLT.light, FLT.fog); OC.setSwirl(FLT.swirl ? {at: [0, 0], radius: 260, t0: 0, ...FLT.swirl} : null); OC.state.t = c.t;
     setPitchYaw(c.p, c.pitch, c.yaw, FLT.fov); placeShips(c.t, FLT); OC.update(c.t, camera); renderer.info.reset(); const t0 = performance.now(); draw(w, h); const png = shot(); return {png, ms: performance.now() - t0, tris: tris()}; }},
@@ -551,7 +562,7 @@ window.__fleet = {
   life: {fps: 60, frames: 240, async png(n, w, h) { await ensure(); { const hi = S.shots.findIndex(q => q.id === 'HERO34'); await autoExpo(hi); } size(w, h); const t = 6 + n / 60; await useLight('dusk'); OC.setSwirl({at: [0, 0], radius: 260, t0: 0, strength: .2}); OC.state.t = t;
     if (!lifeCam) { for (let pass = 0; pass < 2; pass++) { candCam('HERO34', 3, w / h); placeShips(6, {shadows: true}); } candCam('HERO34', 3, w / h); lifeCam = {p: camera.position.clone(), q: camera.quaternion.clone(), fov: camera.fov}; }
     const e = sm(n / 239), fw = new T.Vector3(0, 0, -1).applyQuaternion(lifeCam.q); camera.position.copy(lifeCam.p).addScaledVector(fw, .04 * hd.overallL * e); camera.quaternion.copy(lifeCam.q); camera.fov = lifeCam.fov; camera.aspect = w / h; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
-    placeShips(t, {shadows: true}); OC.update(t, camera); renderer.info.reset(); const t0 = performance.now(); draw(w, h); const png = shot(), ms = performance.now() - t0, sail = REAL && n % 2 === 0 ? sailLuma() : null, lk = n % 24 === 0 ? {...frameStats(), ...(REAL ? shipDark() : {}), ...(REAL ? seaStats() : {})} : null; return {png, ms, tris: tris(), sail, lk, expo: EXPO.v, shipX: GRADE.uShipX.value}; }},
+    placeShips(t, {shadows: true}); OC.update(t, camera); renderer.info.reset(); const t0 = performance.now(); { const hs = S.shots.find(q => q.id === 'HERO34'); draw(w, h, hs.size, camera.position.distanceTo(new T.Vector3(...W(hero, 0, hL.deckY, 0)))); } const png = shot(), ms = performance.now() - t0, sail = REAL && n % 2 === 0 ? sailLuma() : null, lk = n % 24 === 0 ? {...frameStats(), ...(REAL ? shipDark() : {}), ...(REAL ? seaStats() : {})} : null; return {png, ms, tris: tris(), sail, lk, expo: EXPO.v}; }},
   // floating as rendered: hull waterline vs the sea under the hull centre, every ship (fleet gate; the maths version runs in fleet-prep.js)
   float(t) { placeShips(t); return ships.map(s => ({i: s.i, model: s.model, y: s.pose.y, sea: st.heightAt(s.at[0], s.at[1], t), pitch: s.pose.pitch, roll: s.pose.roll})); },
   OC, scene, ships, ready: true,

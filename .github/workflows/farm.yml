@@ -266,21 +266,21 @@ jobs:
           - {name: new-HERO34, mode: new, args: '--stills renders/s --only HERO34 --nofloat'}
           - {name: new-DECK, mode: new, args: '--stills renders/s --only DECK --sat DECK --nofloat'}
           - {name: new-ROPE, mode: new, args: '--stills renders/s --only ROPE --nofloat'}
-          - {name: life-0, mode: new, args: '--life renders/s --life-range 0-16 --nofloat'}
-          - {name: life-1, mode: new, args: '--life renders/s --life-range 16-32 --nofloat'}
-          - {name: life-2, mode: new, args: '--life renders/s --life-range 32-48 --nofloat'}
-          - {name: life-3, mode: new, args: '--life renders/s --life-range 48-64 --nofloat'}
-          - {name: life-4, mode: new, args: '--life renders/s --life-range 64-80 --nofloat'}
-          - {name: life-5, mode: new, args: '--life renders/s --life-range 80-96 --nofloat'}
-          - {name: life-6, mode: new, args: '--life renders/s --life-range 96-112 --nofloat'}
-          - {name: life-7, mode: new, args: '--life renders/s --life-range 112-128 --nofloat'}
-          - {name: life-8, mode: new, args: '--life renders/s --life-range 128-144 --nofloat'}
-          - {name: life-9, mode: new, args: '--life renders/s --life-range 144-160 --nofloat'}
-          - {name: life-10, mode: new, args: '--life renders/s --life-range 160-176 --nofloat'}
-          - {name: life-11, mode: new, args: '--life renders/s --life-range 176-192 --nofloat'}
-          - {name: life-12, mode: new, args: '--life renders/s --life-range 192-208 --nofloat'}
-          - {name: life-13, mode: new, args: '--life renders/s --life-range 208-224 --nofloat'}
-          - {name: life-14, mode: new, args: '--life renders/s --life-range 224-240 --nofloat'}
+          - {name: new-REF, mode: new, args: '--stills renders/s --only REF --nofloat'}
+          - {name: life-0, mode: new, args: '--life renders/s --life-range 0-18 --nofloat'}
+          - {name: life-1, mode: new, args: '--life renders/s --life-range 18-36 --nofloat'}
+          - {name: life-2, mode: new, args: '--life renders/s --life-range 36-53 --nofloat'}
+          - {name: life-3, mode: new, args: '--life renders/s --life-range 53-70 --nofloat'}
+          - {name: life-4, mode: new, args: '--life renders/s --life-range 70-87 --nofloat'}
+          - {name: life-5, mode: new, args: '--life renders/s --life-range 87-104 --nofloat'}
+          - {name: life-6, mode: new, args: '--life renders/s --life-range 104-121 --nofloat'}
+          - {name: life-7, mode: new, args: '--life renders/s --life-range 121-138 --nofloat'}
+          - {name: life-8, mode: new, args: '--life renders/s --life-range 138-155 --nofloat'}
+          - {name: life-9, mode: new, args: '--life renders/s --life-range 155-172 --nofloat'}
+          - {name: life-10, mode: new, args: '--life renders/s --life-range 172-189 --nofloat'}
+          - {name: life-11, mode: new, args: '--life renders/s --life-range 189-206 --nofloat'}
+          - {name: life-12, mode: new, args: '--life renders/s --life-range 206-223 --nofloat'}
+          - {name: life-13, mode: new, args: '--life renders/s --life-range 223-240 --nofloat'}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/farm-setup
@@ -310,6 +310,7 @@ jobs:
         run: |
           mkdir -p renders/s; python3 scripts/v2/ocean-bake.py
           node scripts/v2/fleet.js ${{ matrix.args }} --w 1080 --h 1920 --fw 1080 --fh 1920 --json renders/s/${{ matrix.name }}.json | tee renders/s/${{ matrix.name }}.txt
+          case "${{ matrix.name }}" in new-REF) python3 scripts/v2/fleet-ref-thumb.py --out renders/s/REF_polyhaven.png || true ;; esac   # SHIP-3e: Poly Haven's own preview of ship_pinnace (the reference gate)
           N=$(ls renders/s/*.png 2>/dev/null | wc -l); echo "frames rendered in this shard: $N"; [ "$N" -ge 1 ] || { echo "::error::no frames rendered"; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
@@ -334,7 +335,7 @@ jobs:
             cp "$d$n.json" renders/fleet-json/ 2>/dev/null || true; cp "$d"ships-real.json review/sea/ 2>/dev/null || true; cp "$d"ships-roblox.json review/sea/ 2>/dev/null || true
           done
           ls renders/fleet-new renders/fleet-cands | head -40; ls renders/fleet-life | wc -l
-          python3 scripts/v2/fleet-real-d.py --new renders/fleet-new --life renders/fleet-life --json renders/fleet-json --out review/sea/fleet-real-d.png --mp4 review/sea/fleet-life.mp4 --report review/sea/fleet-real-d.json --txt review/sea/fleet-real-d.txt || rc=1
+          python3 scripts/v2/fleet-real-e.py --new renders/fleet-new --life renders/fleet-life --json renders/fleet-json --out review/sea/fleet-real-e.png --mp4 review/sea/fleet-life.mp4 --report review/sea/fleet-real-e.json --txt review/sea/fleet-real-e.txt || rc=1
           python3 scripts/v2/fleet-sheet.py --stills renders/fleet-new --out renders/fleet-sheet-tmp.png --grid renders/fleet-grid.png || true
           python3 scripts/v2/lookmetrics.py renders/fleet-grid.png --tiles 3x2 --night --json review/sea/fleet-look.json | tee review/sea/fleet-look.txt || echo 'lookmetrics out of band: reported, not a gate'
           node tests/roblox-tracked.js | tee review/sea/fleet-d6.txt || rc=1
