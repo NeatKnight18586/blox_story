@@ -1,0 +1,123 @@
+{
+ "models": [
+  {
+   "id": "ship_pinnace",
+   "key": "pinnace",
+   "polyhaven": "ship_pinnace",
+   "source": "https://polyhaven.com/a/ship_pinnace",
+   "parts": 7,
+   "materials": 7,
+   "materialNames": [
+    "ship_pinnace_aft",
+    "ship_pinnace_rigging",
+    "ship_pinnace_details",
+    "ship_pinnace_hull",
+    "ship_pinnace_deck",
+    "ship_pinnace_interior",
+    "ship_pinnace_sails"
+   ],
+   "tris": 168317,
+   "textured": 7,
+   "before": {
+    "overallL": 39.79,
+    "overallB": 9.53,
+    "H": 32.58,
+    "deck": 28.31,
+    "deckB": 8.49,
+    "r6OnDeck": 5
+   },
+   "scale": 3.5818,
+   "after": {
+    "overallL": 142.52,
+    "overallB": 34.13,
+    "H": 116.7,
+    "deck": 101.4,
+    "deckB": 30.41,
+    "freeboard": 11.07,
+    "draft": 7.38,
+    "r6OnDeck": 20
+   },
+   "bowBy": "overhang",
+   "heading": 89.99,
+   "ok": true
+  },
+  {
+   "id": "ship_dutch_01",
+   "key": "dutch1",
+   "polyhaven": "dutch_ship_large_01",
+   "source": "https://polyhaven.com/a/dutch_ship_large_01",
+   "parts": 3,
+   "materials": 3,
+   "materialNames": [
+    "dutch_ship_large_01_hull",
+    "dutch_ship_large_01_rigging",
+    "dutch_ship_large_01_sails"
+   ],
+   "tris": 110616,
+   "textured": 3,
+   "before": {
+    "overallL": 34.25,
+    "overallB": 8.39,
+    "H": 32.08,
+    "deck": 27.26,
+    "deckB": 6.66,
+    "r6OnDeck": 5
+   },
+   "scale": 3.7197,
+   "after": {
+    "overallL": 127.4,
+    "overallB": 31.21,
+    "H": 119.33,
+    "deck": 101.4,
+    "deckB": 24.77,
+    "freeboard": 13.73,
+    "draft": 9.15,
+    "r6OnDeck": 20
+   },
+   "bowBy": "overhang",
+   "heading": 0.01,
+   "ok": true
+  },
+  {
+   "id": "ship_dutch_02",
+   "key": "dutch2",
+   "polyhaven": "dutch_ship_large_02",
+   "source": "https://polyhaven.com/a/dutch_ship_large_02",
+   "parts": 3,
+   "materials": 3,
+   "materialNames": [
+    "dutch_ship_large_02_rigging",
+    "dutch_ship_large_02_hull",
+    "dutch_ship_large_02_sails"
+   ],
+   "tris": 96506,
+   "textured": 3,
+   "before": {
+    "overallL": 34.25,
+    "overallB": 8.54,
+    "H": 32.08,
+    "deck": 26.57,
+    "deckB": 6.66,
+    "r6OnDeck": 5
+   },
+   "scale": 3.8163,
+   "after": {
+    "overallL": 130.71,
+    "overallB": 32.59,
+    "H": 122.43,
+    "deck": 101.4,
+    "deckB": 25.42,
+    "freeboard": 14.08,
+    "draft": 9.39,
+    "r6OnDeck": 20
+   },
+   "bowBy": "overhang",
+   "heading": 90.02,
+   "ok": true
+  }
+ ],
+ "fail": [],
+ "gates": {
+  "deck75": "PASS"
+ }
+}

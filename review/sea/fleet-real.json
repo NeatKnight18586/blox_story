@@ -1,0 +1,314 @@
+{
+ "gates": {
+  "frames": "PASS",
+  "deckCrew": "PASS",
+  "neighbourDistinct": "PASS",
+  "noHullOverlap": "PASS",
+  "floating": "PASS",
+  "crewSat>shipSat": "PASS"
+ },
+ "perf": {
+  "F1_dusk": {
+   "new": {
+    "tris": 1192079,
+    "sPerFrame": 4.137,
+    "full": [
+     41,
+     42,
+     43,
+     44
+    ],
+    "repick": null,
+    "picked": 3
+   },
+   "old": {
+    "tris": 1991218,
+    "sPerFrame": 7.983,
+    "full": [
+     41,
+     42,
+     43,
+     44
+    ]
+   }
+  },
+  "F1_night": {
+   "new": {
+    "tris": 1192079,
+    "sPerFrame": 5.502,
+    "full": [
+     41,
+     42,
+     43,
+     44
+    ],
+    "repick": null,
+    "picked": 3
+   },
+   "old": {
+    "tris": 1991218,
+    "sPerFrame": 10.648,
+    "full": [
+     41,
+     42,
+     43,
+     44
+    ]
+   }
+  },
+  "HERO34": {
+   "new": {
+    "tris": 1302718,
+    "sPerFrame": 13.122,
+    "full": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "repick": null,
+    "picked": 4
+   },
+   "old": {
+    "tris": 1001472,
+    "sPerFrame": 12.067,
+    "full": [
+     11,
+     12,
+     13,
+     14
+    ]
+   }
+  },
+  "DECK": {
+   "new": {
+    "tris": 959596,
+    "sPerFrame": 11.362,
+    "full": [
+     10,
+     11,
+     12,
+     13
+    ],
+    "repick": null,
+    "picked": 6
+   },
+   "old": {
+    "tris": 989491,
+    "sPerFrame": 8.575,
+    "full": [
+     11,
+     12,
+     13,
+     14
+    ]
+   }
+  },
+  "ROPE": {
+   "new": {
+    "tris": 1153122,
+    "sPerFrame": 8.094,
+    "full": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "repick": {
+     "from": 8,
+     "to": 1,
+     "why": "the SHIP-2 pick fails the clearance gate on the new hulls"
+    },
+    "picked": 1
+   },
+   "old": {
+    "tris": 436906,
+    "sPerFrame": 7.703,
+    "full": [
+     10,
+     11,
+     12,
+     13
+    ]
+   }
+  },
+  "life": {
+   "gpuSPerFrame": 13.204,
+   "frames": 240
+  }
+ },
+ "frames": {
+  "new": 7,
+  "old": 7,
+  "life": 240
+ },
+ "ships": {
+  "perModel": [
+   {
+    "id": "ship_pinnace",
+    "key": "pinnace",
+    "trisFull": 168317,
+    "trisLod": 17909,
+    "lodRatio": 0.106,
+    "materials": 7,
+    "deck": 101.4,
+    "beam": 30.41,
+    "overallL": 142.52
+   },
+   {
+    "id": "ship_dutch_01",
+    "key": "dutch1",
+    "trisFull": 110616,
+    "trisLod": 12368,
+    "lodRatio": 0.112,
+    "materials": 3,
+    "deck": 101.4,
+    "beam": 24.77,
+    "overallL": 127.4
+   },
+   {
+    "id": "ship_dutch_02",
+    "key": "dutch2",
+    "trisFull": 96506,
+    "trisLod": 11598,
+    "lodRatio": 0.12,
+    "materials": 3,
+    "deck": 101.4,
+    "beam": 25.42,
+    "overallL": 130.71
+   }
+  ],
+  "sail": [
+   {
+    "key": "pinnace",
+    "how": "name",
+    "groups": 1
+   },
+   {
+    "key": "dutch1",
+    "how": "name",
+    "groups": 1
+   },
+   {
+    "key": "dutch2",
+    "how": "name",
+    "groups": 1
+   }
+  ],
+  "tintFlag": {
+   "tint": "240351240351240351240351240351240351240351240",
+   "flag": "135240135240135240135240135240135240135240135",
+   "tintClashes": 0,
+   "flagClashes": 0,
+   "tints": 6,
+   "flags": 6
+  },
+  "shadows": true,
+  "droppedTris": 0
+ },
+ "floating": {
+  "samples": 360,
+  "maxOffset": 1.743,
+  "maxTiltDeg": 3.68,
+  "bad": 0,
+  "verdict": "PASS"
+ },
+ "saturationD5": {
+  "new": {
+   "crew": 0.386,
+   "crewPx": 86382,
+   "crewLuma": 0.273,
+   "crewBox": [
+    0,
+    707,
+    999,
+    1838
+   ],
+   "ship": 0.324,
+   "shipPx": 1164661,
+   "shipLuma": 0.1185,
+   "shipBox": [
+    0,
+    0,
+    1079,
+    1919
+   ],
+   "grade": 0.7,
+   "id": "DECK",
+   "pass": true
+  },
+  "old": {
+   "crew": 0.5469,
+   "crewPx": 650677,
+   "crewLuma": 0.3457,
+   "crewBox": [
+    53,
+    524,
+    1072,
+    1741
+   ],
+   "ship": 0.5625,
+   "shipPx": 1140945,
+   "shipLuma": 0.1953,
+   "shipBox": [
+    0,
+    0,
+    1079,
+    1919
+   ],
+   "grade": 1,
+   "id": "DECK",
+   "pass": false
+  },
+  "grade": {
+   "auto": true,
+   "sat": 0.7,
+   "margin": 1.1,
+   "tried": [
+    {
+     "sat": 0.88,
+     "crew": 0.3794,
+     "crewPx": 5378,
+     "crewLuma": 0.2711,
+     "crewBox": [
+      0,
+      177,
+      248,
+      458
+     ],
+     "ship": 0.3757,
+     "shipPx": 77003,
+     "shipLuma": 0.1145,
+     "shipBox": [
+      0,
+      0,
+      269,
+      479
+     ]
+    },
+    {
+     "sat": 0.7,
+     "crew": 0.3788,
+     "crewPx": 5377,
+     "crewLuma": 0.2712,
+     "crewBox": [
+      0,
+      177,
+      248,
+      458
+     ],
+     "ship": 0.3188,
+     "shipPx": 76183,
+     "shipLuma": 0.1154,
+     "shipBox": [
+      0,
+      0,
+      269,
+      479
+     ]
+    }
+   ]
+  }
+ },
+ "fail": []
+}
