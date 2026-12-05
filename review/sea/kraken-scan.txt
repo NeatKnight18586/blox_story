@@ -1,0 +1,9 @@
+scanned 30, usable 19; shortlist:
+  114067767557444  Kraken                             tris 13931  parts 113  tentacles 11  eye 17  score 7.2
+  96800126007731  Stud Shark Model Sea Creature Pred tris 1536  parts 128  tentacles 18  eye -  score 6
+  8061480224  sea monster                        tris 6168  parts 382  tentacles 44  eye -  score 6
+  5300870972  giant octopus plushie              tris 2112  parts 11  tentacles 8  eye -  score 5.81
+  7138423630  Pacific Ocean:Giant Octopus        tris 95706  parts 20  tentacles 8  eye -  score 5.55
+  11226903495  leviathan bones                    tris 13666  parts 10  tentacles 1  eye -  score 3.75
+  5466661681  Tentacles                          tris 1516  parts 5  tentacles 0  eye -  score 3
+  91923124972181  Sea Monster                        tris 12  parts 1  tentacles 0  eye -  score 2.16

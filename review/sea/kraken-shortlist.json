@@ -1,0 +1,362 @@
+{
+ "keywords": [
+  "kraken",
+  "giant octopus",
+  "sea monster",
+  "tentacle",
+  "leviathan"
+ ],
+ "found": 30,
+ "tries": [
+  {
+   "kw": "kraken",
+   "http": 200,
+   "n": 6
+  },
+  {
+   "kw": "giant octopus",
+   "http": 200,
+   "n": 6
+  },
+  {
+   "kw": "sea monster",
+   "http": 200,
+   "n": 6
+  },
+  {
+   "kw": "tentacle",
+   "http": 200,
+   "n": 6
+  },
+  {
+   "kw": "leviathan",
+   "http": 200,
+   "n": 6
+  }
+ ],
+ "scanned": 30,
+ "usable": 19,
+ "shortlist": [
+  {
+   "id": 114067767557444,
+   "name": "Kraken",
+   "creator": "Nopall711",
+   "keyword": "kraken",
+   "ok": true,
+   "parts": 113,
+   "tris": 13931,
+   "size": [
+    154.8,
+    90.9,
+    116.8
+   ],
+   "tentacleParts": 11,
+   "tentIdx": [
+    0,
+    2,
+    5,
+    15,
+    59,
+    73,
+    77,
+    93,
+    94,
+    95,
+    111
+   ],
+   "separateTentacles": true,
+   "eye": {
+    "idx": 62,
+    "name": "17",
+    "byName": false
+   },
+   "oneBlob": false,
+   "spread": 1.7,
+   "score": 7.2
+  },
+  {
+   "id": 96800126007731,
+   "name": "Stud Shark Model Sea Creature Predator Monster",
+   "creator": "Content Deleted - 158552482",
+   "keyword": "sea monster",
+   "ok": true,
+   "parts": 128,
+   "tris": 1536,
+   "size": [
+    7.7,
+    6.1,
+    14.8
+   ],
+   "tentacleParts": 18,
+   "tentIdx": [
+    65,
+    66,
+    76,
+    78,
+    79,
+    82,
+    86,
+    87,
+    90,
+    92,
+    98,
+    106,
+    111,
+    112,
+    116,
+    122,
+    123,
+    124
+   ],
+   "separateTentacles": true,
+   "eye": null,
+   "oneBlob": false,
+   "spread": 2.42,
+   "score": 6
+  },
+  {
+   "id": 8061480224,
+   "name": "sea monster",
+   "creator": "king666gun",
+   "keyword": "sea monster",
+   "ok": true,
+   "parts": 382,
+   "tris": 6168,
+   "size": [
+    112.6,
+    60.1,
+    162.4
+   ],
+   "tentacleParts": 44,
+   "tentIdx": [
+    173,
+    175,
+    213,
+    215,
+    221,
+    223,
+    224,
+    229,
+    231,
+    232,
+    237,
+    239,
+    240,
+    267,
+    269,
+    275,
+    277,
+    283,
+    285,
+    286,
+    291,
+    293,
+    294,
+    299,
+    301,
+    302,
+    307,
+    309,
+    310,
+    315,
+    317,
+    323,
+    325,
+    326,
+    339,
+    341,
+    342,
+    355,
+    357,
+    363
+   ],
+   "separateTentacles": true,
+   "eye": null,
+   "oneBlob": false,
+   "spread": 2.7,
+   "score": 6
+  },
+  {
+   "id": 5300870972,
+   "name": "giant octopus plushie",
+   "creator": "mewarf",
+   "keyword": "giant octopus",
+   "ok": true,
+   "parts": 11,
+   "tris": 2112,
+   "size": [
+    3.9,
+    3.8,
+    4
+   ],
+   "tentacleParts": 8,
+   "tentIdx": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "separateTentacles": true,
+   "eye": null,
+   "oneBlob": false,
+   "spread": 1.05,
+   "score": 5.81
+  },
+  {
+   "id": 7138423630,
+   "name": "Pacific Ocean:Giant Octopus",
+   "creator": "JokerBendy1",
+   "keyword": "giant octopus",
+   "ok": true,
+   "parts": 20,
+   "tris": 95706,
+   "size": [
+    46.4,
+    11.5,
+    46.3
+   ],
+   "tentacleParts": 8,
+   "tentIdx": [
+    0,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15
+   ],
+   "separateTentacles": true,
+   "eye": null,
+   "oneBlob": false,
+   "spread": 4.04,
+   "score": 5.55
+  },
+  {
+   "id": 11226903495,
+   "name": "leviathan bones",
+   "creator": "olias312",
+   "keyword": "leviathan",
+   "ok": true,
+   "parts": 10,
+   "tris": 13666,
+   "size": [
+    437.9,
+    717.6,
+    3467.4
+   ],
+   "tentacleParts": 1,
+   "tentIdx": [
+    0
+   ],
+   "separateTentacles": false,
+   "eye": null,
+   "oneBlob": false,
+   "spread": 4.83,
+   "score": 3.75
+  },
+  {
+   "id": 5466661681,
+   "name": "Tentacles",
+   "creator": "g_kuno0",
+   "keyword": "tentacle",
+   "ok": true,
+   "parts": 5,
+   "tris": 1516,
+   "size": [
+    9.5,
+    5.5,
+    0.8
+   ],
+   "tentacleParts": 0,
+   "tentIdx": [],
+   "separateTentacles": false,
+   "eye": null,
+   "oneBlob": false,
+   "spread": 1.72,
+   "score": 3
+  },
+  {
+   "id": 91923124972181,
+   "name": "Sea Monster",
+   "creator": "cube3D",
+   "keyword": "sea monster",
+   "ok": true,
+   "parts": 1,
+   "tris": 12,
+   "size": [
+    8.3,
+    8,
+    8.4
+   ],
+   "tentacleParts": 0,
+   "tentIdx": [],
+   "separateTentacles": false,
+   "eye": null,
+   "oneBlob": false,
+   "spread": 1.05,
+   "score": 2.16
+  }
+ ],
+ "rejected": [
+  {
+   "id": 121993422970610,
+   "name": "Kraken - Rigged & Animated",
+   "why": "not downloaded"
+  },
+  {
+   "id": 136155939429018,
+   "name": "Fantasy Monster Pack Vol.2 x40 Kraken Griffin Yeti",
+   "why": "not downloaded"
+  },
+  {
+   "id": 89129495433191,
+   "name": "55 Studded Sea Pets - Sharks, Whales, Kraken",
+   "why": "not downloaded"
+  },
+  {
+   "id": 76024795079447,
+   "name": "Kraken",
+   "why": "not downloaded"
+  },
+  {
+   "id": 70621847935706,
+   "name": "Giant Octopus",
+   "why": "not downloaded"
+  },
+  {
+   "id": 14486972808,
+   "name": "Subnautica Fauna Pack",
+   "why": "empty"
+  },
+  {
+   "id": 126086344378554,
+   "name": " Stylized Fish & Sea Monsters Mega Pack",
+   "why": "not downloaded"
+  },
+  {
+   "id": 118373799911065,
+   "name": "Stud Pet Pack 8 [20 Sea Monster Pet]",
+   "why": "not downloaded"
+  },
+  {
+   "id": 10666823513,
+   "name": "The Bloop Sea Monster! ( Rigged )",
+   "why": "empty"
+  },
+  {
+   "id": 14485196865,
+   "name": "Leviathans Pack (Subnautica)",
+   "why": "empty"
+  },
+  {
+   "id": 9171878349,
+   "name": "Better Ghost Leviathan (Rigged)",
+   "why": "empty"
+  }
+ ]
+}
