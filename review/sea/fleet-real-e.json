@@ -1,0 +1,410 @@
+{
+ "gates": {
+  "frames": "PASS",
+  "deckCrew(15-20 hero, 4-8 each neighbour)": "PASS",
+  "neighbourDistinct": "PASS",
+  "noHullOverlap": "PASS",
+  "threeShips": "PASS",
+  "floating": "PASS",
+  "crewSat>shipSat": "PASS",
+  "D-FLEET-CAM(D5, owner pick: clearance only)": "PASS",
+  "V1luma(F3 dusk, H4, D5, R8: .38-.62)": "FAIL F1_dusk luma 0.3654; ROPE luma 0.3737",
+  "seaColour(H4, F3 dusk: sea sat >= .20, luma <= .55)": "PASS",
+  "noLandSky(no HDRI in view, horizon sky band std <= .08)": "FAIL ROPE",
+  "oneExposure(every shot the same, no per-shot values)": "PASS",
+  "hdriAndSun(one HDRI as scene.environment, sun from its direction)": "PASS",
+  "nightBand(D-OCEAN-NIGHT luma .12-.40, rms >= .12)": "PASS",
+  "noBlackHulls(H4, R8 dusk, no ship region luma<.03)": "PASS",
+  "sailLuma(<15 % across the clip)": "PASS"
+ },
+ "frames": {
+  "new": 9,
+  "life": 240,
+  "cands": 0
+ },
+ "crew": {
+  "hero": 20,
+  "neighbours": [
+   8,
+   8
+  ]
+ },
+ "saturationD5": {
+  "sat": {
+   "crew": 0.2815,
+   "crewPx": 51675,
+   "crewLuma": 0.662,
+   "crewBox": [
+    192,
+    776,
+    1079,
+    1378
+   ],
+   "ship": 0.1724,
+   "shipPx": 1611413,
+   "shipLuma": 0.4221,
+   "shipBox": [
+    0,
+    0,
+    1079,
+    1919
+   ],
+   "grade": 1,
+   "id": "DECK",
+   "pass": true
+  },
+  "grade": {
+   "auto": false,
+   "sat": 1,
+   "note": "SHIP-3e: no ship grade"
+  }
+ },
+ "D5": {
+  "picked": 5,
+  "gate": {
+   "kind": "DECK3",
+   "k": 5,
+   "note": "bow u 0.8 v -0.55 eye +5.2",
+   "cam": {
+    "p": [
+     -272.6503908759022,
+     23.10245594948741,
+     -53.35657360806269
+    ],
+    "fwd": [
+     0.9331094000556054,
+     -0.06097493811577674,
+     0.354385248634372
+    ],
+    "fov": 62
+   },
+   "clear": 3.04,
+   "thin": 3.5,
+   "inside": false,
+   "subject": 0.026,
+   "deck3": {
+    "n": 20,
+    "vis": 15,
+    "clear": 6,
+    "faceBlocked": 9,
+    "torsoBlocked": 9,
+    "centreBlocked": 0,
+    "medianDist": 39.2,
+    "ok": false
+   },
+   "shipShare": 0.777,
+   "pass": false
+  }
+ },
+ "look": {
+  "DECK": {
+   "luma": 0.4613,
+   "rms": 0.135,
+   "sat": 0.1795,
+   "expo": 1,
+   "seaSat": 0.1532,
+   "seaLuma": 0.5915,
+   "seaPx": 164,
+   "horizonRow": 233,
+   "skyBandStd": 0.0143,
+   "skyHdrVisible": false,
+   "skyBandPx": 28,
+   "blackBlocks": 0,
+   "shipPx": 100645,
+   "shipLuma": 0.4223,
+   "minBlockLuma": 0.2716,
+   "light": "dusk",
+   "wood": {
+    "hue": 302.5,
+    "sat": 0.1589,
+    "pink": 0.1347,
+    "px": 57969,
+    "luma": 0.3701
+   },
+   "env": {
+    "id": "belfast_sunset_puresky",
+    "file": "belfast_sunset_puresky_1k.hdr",
+    "url": "https://polyhaven.com/a/belfast_sunset_puresky",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.605,
+    "sunEl": 1.9,
+    "peak": 23.8,
+    "skyMean": 0.914,
+    "clamp": 12
+   }
+  },
+  "F1_dusk": {
+   "luma": 0.3654,
+   "rms": 0.0918,
+   "sat": 0.2435,
+   "expo": 1,
+   "seaSat": 0.254,
+   "seaLuma": 0.3699,
+   "seaPx": 112321,
+   "horizonRow": 0,
+   "skyBandStd": null,
+   "skyHdrVisible": false,
+   "skyBandPx": 0,
+   "blackBlocks": 0,
+   "shipPx": 17149,
+   "shipLuma": 0.3361,
+   "minBlockLuma": 0.2839,
+   "light": "dusk",
+   "wood": {
+    "hue": 354.1,
+    "sat": 0.1853,
+    "pink": 0.6012,
+    "px": 11710,
+    "luma": 0.3321
+   },
+   "env": {
+    "id": "belfast_sunset_puresky",
+    "file": "belfast_sunset_puresky_1k.hdr",
+    "url": "https://polyhaven.com/a/belfast_sunset_puresky",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.605,
+    "sunEl": 1.9,
+    "peak": 23.8,
+    "skyMean": 0.914,
+    "clamp": 12
+   }
+  },
+  "F1_night": {
+   "luma": 0.145,
+   "rms": 0.1248,
+   "sat": 0.5529,
+   "expo": 1,
+   "seaSat": 0.6001,
+   "seaLuma": 0.147,
+   "seaPx": 112309,
+   "horizonRow": 0,
+   "skyBandStd": null,
+   "skyHdrVisible": false,
+   "skyBandPx": 0,
+   "blackBlocks": 0,
+   "shipPx": 17166,
+   "shipLuma": 0.1316,
+   "minBlockLuma": 0.092,
+   "light": "night",
+   "wood": {
+    "hue": 291.6,
+    "sat": 0.2367,
+    "pink": 0.1063,
+    "px": 6483,
+    "luma": 0.1896
+   },
+   "env": {
+    "id": "belfast_sunset_puresky",
+    "file": "belfast_sunset_puresky_1k.hdr",
+    "url": "https://polyhaven.com/a/belfast_sunset_puresky",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.605,
+    "sunEl": 1.9,
+    "peak": 23.8,
+    "skyMean": 0.914,
+    "clamp": 12
+   }
+  },
+  "HERO34": {
+   "luma": 0.4593,
+   "rms": 0.1528,
+   "sat": 0.2025,
+   "expo": 1,
+   "seaSat": 0.2266,
+   "seaLuma": 0.3427,
+   "seaPx": 35072,
+   "horizonRow": 145,
+   "skyBandStd": 0.0436,
+   "skyHdrVisible": false,
+   "skyBandPx": 1149,
+   "blackBlocks": 0,
+   "shipPx": 88037,
+   "shipLuma": 0.4908,
+   "minBlockLuma": 0.184,
+   "light": "dusk",
+   "wood": {
+    "hue": 359.3,
+    "sat": 0.219,
+    "pink": 0.2662,
+    "px": 38560,
+    "luma": 0.4134
+   },
+   "env": {
+    "id": "belfast_sunset_puresky",
+    "file": "belfast_sunset_puresky_1k.hdr",
+    "url": "https://polyhaven.com/a/belfast_sunset_puresky",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.605,
+    "sunEl": 1.9,
+    "peak": 23.8,
+    "skyMean": 0.914,
+    "clamp": 12
+   }
+  },
+  "REF": {
+   "luma": 0.5896,
+   "rms": 0.1856,
+   "sat": 0.1618,
+   "expo": 1,
+   "seaSat": 0.122,
+   "seaLuma": 0.5054,
+   "seaPx": 69329,
+   "horizonRow": 180,
+   "skyBandStd": 0.0269,
+   "skyHdrVisible": false,
+   "skyBandPx": 5603,
+   "blackBlocks": 0,
+   "shipPx": 13842,
+   "shipLuma": 0.4144,
+   "minBlockLuma": 0.2146,
+   "light": "dusk",
+   "wood": {
+    "hue": 13.6,
+    "sat": 0.1995,
+    "pink": 0.3941,
+    "px": 7376,
+    "luma": 0.3787
+   },
+   "env": {
+    "id": "belfast_sunset_puresky",
+    "file": "belfast_sunset_puresky_1k.hdr",
+    "url": "https://polyhaven.com/a/belfast_sunset_puresky",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.605,
+    "sunEl": 1.9,
+    "peak": 23.8,
+    "skyMean": 0.914,
+    "clamp": 12
+   }
+  },
+  "ROPE": {
+   "luma": 0.3737,
+   "rms": 0.1674,
+   "sat": 0.2356,
+   "expo": 1,
+   "seaSat": 0.1538,
+   "seaLuma": 0.5379,
+   "seaPx": 205,
+   "horizonRow": 217,
+   "skyBandStd": 0.1503,
+   "skyHdrVisible": false,
+   "skyBandPx": 553,
+   "blackBlocks": 0,
+   "shipPx": 90678,
+   "shipLuma": 0.2959,
+   "minBlockLuma": 0.1729,
+   "light": "dusk",
+   "wood": {
+    "hue": 1.3,
+    "sat": 0.2547,
+    "pink": 0.7053,
+    "px": 71087,
+    "luma": 0.2768
+   },
+   "env": {
+    "id": "belfast_sunset_puresky",
+    "file": "belfast_sunset_puresky_1k.hdr",
+    "url": "https://polyhaven.com/a/belfast_sunset_puresky",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.605,
+    "sunEl": 1.9,
+    "peak": 23.8,
+    "skyMean": 0.914,
+    "clamp": 12
+   }
+  }
+ },
+ "rms": {
+  "F1_dusk": 0.0918,
+  "HERO34": 0.1528,
+  "DECK": 0.135,
+  "ROPE": 0.1674
+ },
+ "wood": {
+  "HERO34": {
+   "hue": 359.3,
+   "sat": 0.219,
+   "pink": 0.2662,
+   "px": 38560,
+   "luma": 0.4134
+  },
+  "DECK": {
+   "hue": 302.5,
+   "sat": 0.1589,
+   "pink": 0.1347,
+   "px": 57969,
+   "luma": 0.3701
+  },
+  "ROPE": {
+   "hue": 1.3,
+   "sat": 0.2547,
+   "pink": 0.7053,
+   "px": 71087,
+   "luma": 0.2768
+  },
+  "REF": {
+   "hue": 13.6,
+   "sat": 0.1995,
+   "pink": 0.3941,
+   "px": 7376,
+   "luma": 0.3787
+  }
+ },
+ "env": {
+  "id": "belfast_sunset_puresky",
+  "file": "belfast_sunset_puresky_1k.hdr",
+  "url": "https://polyhaven.com/a/belfast_sunset_puresky",
+  "w": 1024,
+  "h": 512,
+  "sunU": 0.605,
+  "sunEl": 1.9,
+  "peak": 23.8,
+  "skyMean": 0.914,
+  "clamp": 12
+ },
+ "lifeBlackBlocks": {
+  "frames": 10,
+  "max": 0,
+  "minBlockLuma": 0.1781
+ },
+ "sailLuma": {
+  "samples": 120,
+  "mean": 0.5897,
+  "min": 0.5808,
+  "max": 0.5941,
+  "variation": 0.0226,
+  "p5p95Variation": 0.0146
+ },
+ "reference": {
+  "oursMask": {
+   "hue": 13.6,
+   "sat": 0.1995,
+   "pink": 0.3941,
+   "px": 7376,
+   "luma": 0.3787
+  },
+  "oursFilter": {
+   "hue": 24.7,
+   "sat": 0.211,
+   "luma": 0.709,
+   "px": 297418
+  },
+  "polyhavenFilter": {
+   "hue": 27.1,
+   "sat": 0.291,
+   "luma": 0.275,
+   "px": 26726
+  },
+  "polyhavenThumb": true
+ },
+ "fail": [
+  "V1luma(F3 dusk, H4, D5, R8: .38-.62)",
+  "noLandSky(no HDRI in view, horizon sky band std <= .08)"
+ ]
+}
