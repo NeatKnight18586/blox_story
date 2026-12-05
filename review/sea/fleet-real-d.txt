@@ -1,0 +1,34 @@
+frames rendered: stills 7, life 240, D5 candidates 9 (expected 7 / 240 / 9)
+ship pinnace: 168317 tris full, 17909 LOD (10.6 %), deck 101.4 studs
+ship dutch1: 110616 tris full, 12368 LOD (11.2 %), deck 101.4 studs
+ship dutch2: 96506 tris full, 11598 LOD (12.0 %), deck 101.4 studs
+deck / crew gate: {"figures": 36, "figSkipped": 3, "maxFootErr": 0.0571100001057232, "inside": 0, "props": 547, "propsUnattached": 0, "ropeEnds": {"rail": 153, "band": 10, "deck": 25, "none": 0}, "crew": {"hero": 20, "neighbours": [8, 8]}, "crewOk": true, "verdict": "PASS"}
+sail material: [{"key": "pinnace", "how": "name", "groups": 1}, {"key": "dutch1", "how": "name", "groups": 1}, {"key": "dutch2", "how": "name", "groups": 1}]
+floating (rendered): {"samples": 360, "maxOffset": 1.743, "maxTiltDeg": 3.68, "bad": 0, "verdict": "PASS"}
+D5 mean saturation: crew 0.3184 (52264 px) vs ship 0.2714 (1609712 px), ship grade 0.25
+D5 picked candidate 5: bow u 0.8 v -0.55 eye +5.2; clearance 3.04 (thin 3.5), crew in view 15 of 20, clear 6, faces hidden 9, torsos hidden 9, centre blocked 0, ships fill 0.777
+F3 dusk: luma 0.4211 rms 0.1092 sat 0.2418 exposure x1.15 ship gain x1.2 hull light x9.877 ship luma 0.5104 black blocks 0 wood hue 28.7 sat 0.4195 pink 0.001 (11819 px) grade {'h0': 24.1, 's': 0.79}
+H4: luma 0.4565 rms 0.1676 sat 0.2346 exposure x1.15 ship gain x1.2 hull light x2.535 ship luma 0.4764 black blocks 0 wood hue 28.2 sat 0.405 pink 0.0039 (38411 px) grade {'h0': 27.5, 's': 0.646}
+D5: luma 0.4452 rms 0.1667 sat 0.2546 exposure x1.15 ship gain x1.2 hull light x2.834 ship luma 0.3959 black blocks 0 wood hue 27.2 sat 0.3651 pink 0.0181 (60002 px) grade {'h0': 29.2, 's': 0.549}
+R8: luma 0.4582 rms 0.1459 sat 0.3077 exposure x1.15 ship gain x1.2 hull light x3.247 ship luma 0.3995 black blocks 0 wood hue 28.2 sat 0.4001 pink 0.0002 (71148 px) grade {'h0': 27.6, 's': 0.645}
+F3 night: luma 0.1447 rms 0.1248 sat 0.5373 exposure x1 ship gain x1 hull light x0 ship luma 0.129 black blocks 0 wood hue None sat None pink None (None px) grade None
+life clip black-hull samples: {"frames": 10, "max": 0, "minBlockLuma": 0.0849}
+sail luma across the clip: {"samples": 120, "mean": 0.608, "min": 0.6029, "max": 0.6116, "variation": 0.0143, "p5p95Variation": 0.0135}
+sheet (1600, 1419)
+mp4 written
+gate frames: PASS
+gate deckCrew(15-20 hero, 4-8 each neighbour): PASS
+gate neighbourDistinct: PASS
+gate noHullOverlap: PASS
+gate threeShips: PASS
+gate floating: PASS
+gate crewSat>shipSat: PASS
+gate D-FLEET-CAM(D5, owner pick: clearance only): PASS
+gate V1luma(F3 dusk, H4: .38-.62; D5, R8: .36-.62): PASS
+gate seaColour(H4, F3 dusk: sea sat >= .20, luma <= .55): PASS
+gate noLandSky(no HDRI in view, horizon sky band std <= .08): FAIL ROPE
+gate V1rms(H4, D5, R8: .17-.26; F3 dusk exempt): FAIL HERO34 rms 0.1676; DECK rms 0.1667; ROPE rms 0.1459
+gate woodHue(H4, D5, R8: hue 20-35, pink < 10 %, gain <= x1.6): PASS
+gate nightBand(D-OCEAN-NIGHT luma .12-.40, rms >= .12): PASS
+gate noBlackHulls(H4, R8 dusk, no ship region luma<.03): PASS
+gate sailLuma(<15 % across the clip): PASS
