@@ -287,7 +287,7 @@ jobs:
         run: |
           rc=0
           python3 scripts/v2/fleet-sheet.py --stills renders/fleet --out review/sea/fleet-sheet.png --grid renders/fleet-grid.png --flight renders/fleet-flight --mp4 review/sea/fleet-flight.mp4 --fps 60 || rc=1
-          python3 scripts/v2/lookmetrics.py renders/fleet-grid.png --tiles 3x2 --night --json review/sea/fleet-look.json | tee review/sea/fleet-look.txt || rc=1
+          python3 scripts/v2/lookmetrics.py renders/fleet-grid.png --tiles 3x2 --night --json review/sea/fleet-look.json | tee review/sea/fleet-look.txt || echo 'lookmetrics out of band: reported, not a gate (owner, SHIP-1b round 2)'
           exit $rc
       - name: Stage the fleet results (artifact root = the repo root; never assets/roblox)
         if: always()
