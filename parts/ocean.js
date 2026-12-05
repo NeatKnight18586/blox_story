@@ -53,6 +53,8 @@ export const OCEAN = {
   fft: {tiles: [{size: 151, ang: 0, t: 0}, {size: 57.3, ang: 23, t: .37}], slick: 560, gust: 330, row: [1400, 90], drift: [.6, .25], outside: .3, rows: .35,
     path: [.93, .995], lanPath: [.9, .99], cap: [.8, .97], kA: .5, kB: .35, lanReach: 45, hullReach: 18},
   // SEA-1d muted Volze water (opt-in `look.palette`): deep navy-teal; nights dark (lanterns + moon carry the light)
+  // SHIP-1b look notes (opt-in spec `look.sea1e: true` or overrides): cool reflected clouds, soft fog band melting into the sky, streaky wind-aligned whitecaps
+  sea1e: {coolClouds: .85, fogSoft: 1, fogSky: .8, streaks: 1},
   palettes: {volze: {dusk: {deep: '#132a35', scatter: '#3d5e63', foam: '#d9dcd6'}, night: {deep: '#08131b', scatter: '#24404a', foam: '#8f9aa6', amb: .8},
     morning: {deep: '#1a3540', scatter: '#4b6d6c', foam: '#e8e9e4'}}},
   ripple: {life: 5, speed: 2.6, speedK: .8},   // splash rings: front speed studs/s (+ speedK × strength), life s
@@ -212,6 +214,7 @@ const GLSL_COMMON = `
 uniform vec4 ocW[OC_MAXW]; uniform vec4 ocW2[OC_MAXW]; uniform int ocN; uniform float ocTime; uniform float ocLevel; uniform vec2 ocCentre; uniform vec2 ocLod;
 uniform vec4 ocSwirl; uniform vec3 ocSwirlT; uniform vec4 ocFunnel; uniform vec4 ocCalm; uniform float ocNear; uniform vec3 ocFwd; uniform float ocUnderMode;
 uniform sampler2D ocRippleU; uniform vec3 ocFogCol; uniform vec3 ocFogP; uniform vec3 ocUnderCol; uniform float ocUnderFar; uniform vec3 ocKeyDir; uniform vec3 ocKeyCol; uniform float ocGlow;
+uniform vec4 ocS1; uniform vec3 ocFogSky;   // SHIP-1b look notes (opt-in look.sea1e; all 0 = the SEA-1d look): x cool cloud reflections, y soft fog band, z fog → sky colour, w whitecap streaks
 vec2 ocWarpT(vec2 p, float tau) { if (ocSwirl.z <= 0.) return p; vec2 d = p - ocSwirl.xy; float r2 = dot(d, d) / (ocSwirl.w * ocSwirl.w); float th = ocSwirl.z * tau / (1. + r2); float c = cos(th), s = sin(th); return ocSwirl.xy + vec2(c * d.x - s * d.y, s * d.x + c * d.y); }
 vec2 ocWarp(vec2 p) { return ocWarpT(p, ocSwirlT.z > .5 ? ocSwirlT.x : ocSwirlT.y); }   // the heavier phase (foam, ripples)
 float ocFade(vec2 p) { return 1. - smoothstep(ocLod.x, ocLod.y, length(p - ocCentre)); }
@@ -227,7 +230,8 @@ vec3 ocDisp(vec2 p) { float f = ocFade(p); vec3 d;
 float ocHeight(vec2 xz) { vec2 p = xz; for (int k = 0; k < 4; k++) p = xz - ocDisp(p).xz; return ocLevel + ocDisp(p).y; }
 vec3 ocHorizon(vec3 d) { vec2 h = normalize(vec2(d.x, d.z) + 1e-5), k = normalize(vec2(ocKeyDir.x, ocKeyDir.z) + 1e-5); float g = pow(max(dot(h, k), 0.), 6.) * (1. - smoothstep(0., .5, abs(d.y)));
   float az = atan(h.y, h.x), bank = texture2D(ocRippleU, vec2(az * 2.2, d.y * 9. + .3)).z * .6 + texture2D(ocRippleU, vec2(az * 7.1, d.y * 31.)).z * .4;
-  return (ocFogCol + ocKeyCol * ocGlow * g * .35) * (.84 + .32 * bank); }
+  vec3 fc = ocS1.z > 0. ? mix(ocFogCol, ocFogSky, ocS1.z * smoothstep(-.015, .07, d.y)) : ocFogCol;   // SHIP-1b: above the horizon the fog melts into the sky colour (no beige wall)
+  return (fc + ocKeyCol * ocGlow * g * .35) * (.84 + .32 * bank * (1. - .65 * ocS1.y)); }
 float ocFilm;
 float ocUnderAt(vec3 wp) { vec3 dir = normalize(wp - cameraPosition); vec3 ro = cameraPosition + dir * (ocNear / max(dot(dir, ocFwd), .15)); float d = ro.y - ocHeight(ro.xz);
   ocFilm = exp(-(d / .045) * (d / .045)); return 1. - smoothstep(-.03, .03, d); }
@@ -256,11 +260,13 @@ vec3 ocSkyRaw(vec3 d) { vec3 c;
   if (ocCloud.x > 0. && d.y > 0.) {   // procedural cloud deck (a plane at height 1, perspective-correct), lit from the key side
     vec2 cp = d.xz / (d.y + .06) * ocCloud.y + vec2(ocTime * .004, ocTime * .0015); float n = ocFbm(cp), cl = smoothstep(1. - ocCloud.x, 1. - ocCloud.x + .22, n) * smoothstep(0., .035, d.y);
     float lit = pow(max(sd * .5 + .5, 0.), 3.); float edge = 1. - smoothstep(0., .25, n - (1. - ocCloud.x)); vec3 cc = mix(ocCloudCol, ocCloudCol + ocKeyCol * ocCloud.z, lit * (.4 + .9 * edge)) * (.7 + .55 * ocFbm(cp * 3.1 + 5.));
+    if (ocSkyRefl > .5 && ocS1.x > 0.) { float cl2 = dot(cc, vec3(.2126, .7152, .0722)); cc = mix(cc, cl2 * vec3(.84, .95, 1.14) * 1.08, ocS1.x); }   // SHIP-1b: reflected clouds stay cool grey-blue (no brown mud)
     c = mix(c, cc, cl * ocCloud.w); }
   c += ocKeyCol * ((1. - ocSkyRefl) * smoothstep(ocDisc.x, ocDisc.x + .00025, sd) * ocDisc.y + pow(max(sd, 0.), 40.) * .18 * ocGlow + pow(max(sd, 0.), 6.) * .08 * ocGlow);
   if (ocStars > 0. && ocSkyRefl < .5) { vec3 q = floor(d * 380.); float h = ocHash(q); c += vec3(.9, .95, 1.) * step(.9975, h) * ocStars * .7 * smoothstep(.05, .3, d.y); }
   return c; }
-vec3 ocSky(vec3 d) { return mix(ocSkyRaw(d), ocHorizon(d), 1. - smoothstep(-.01, ocFogP.z, d.y)); }
+vec3 ocSky(vec3 d) { float w = 1. - smoothstep(-.01, ocFogP.z * (1. + 2.2 * ocS1.y), d.y); w = ocS1.y > 0. ? pow(w, 1. + 1.6 * ocS1.y) : w;   // SHIP-1b: a wider, eased band = a soft gradient into the sky
+  return mix(ocSkyRaw(d), ocHorizon(d), w); }
 `;
 const WATER_VERT = `
 varying vec3 vW; varying vec2 vP0;
@@ -360,6 +366,11 @@ void main() {
   #ifdef OC_FFT
   // SEA-1d foam: sparse crisp whitecaps where the FFT field folds (its Jacobian) inside gusts; thin windrows along the wind; slicks stay clean
   foam = smoothstep(ocFK.z, ocFK.w, fA.z) * smoothstep(.15, .6, gust) * (1. - slick);   // whitecaps: only the big scale's strongest folds, only in gusts
+  if (ocS1.w > 0.) {   // SHIP-1b: whitecaps as short WIND-ALIGNED streaks of varied size (a 9:1 stretched mask at two scales) instead of round fold dots
+    float sA = texture2D(ocRippleU, vec2(wq.x / 27., wq.y / 3.) + .71).z, sB = texture2D(ocRippleU, vec2(wq.x / 64., wq.y / 7.) + .19).z, sz = texture2D(ocRippleU, wq / 180. + .43).z;
+    float streak = smoothstep(.5, .74, mix(sA, sB, smoothstep(.35, .65, sz)));
+    float caps = smoothstep(ocFK.z - .14, ocFK.w - .05, fA.z) * smoothstep(.1, .55, gust) * (1. - slick) * streak;
+    foam = mix(foam, caps, ocS1.w); }
   foam = max(foam, smoothstep(.78, .92, row) * smoothstep(.35, .75, fA.z) * ocFM2.w * (1. - slick));
   #else
   for (int m = 0; m < 4; m++) { float ag = ocFoamMem[m]; vec2 fh = ocFold(ocTime - ag, f, ck); float hh = fh.y / max(ocAmpSum, 1e-3);
@@ -453,6 +464,7 @@ export async function createOcean(T, scene, renderer, spec = {}, {base = null} =
   u('ocTime', 0); u('ocLevel', st.level); u('ocCentre', new T.Vector2()); u('ocLod', new T.Vector2(...st.lod)); u('ocSwirl', new T.Vector4()); u('ocSwirlT', new T.Vector3()); u('ocFunnel', new T.Vector4()); u('ocCalm', new T.Vector4());
   u('ocNear', .2); u('ocFwd', new T.Vector3(0, 0, -1)); u('ocUnderMode', 0); u('ocFogCol', new T.Color()); u('ocFogP', new T.Vector3()); u('ocUnderCol', new T.Color()); u('ocUnderFar', 50);
   u('ocKeyDir', new T.Vector3()); u('ocKeyCol', new T.Color()); u('ocGlow', 0);
+  { const E = spec.look?.sea1e === true ? OCEAN.sea1e : spec.look?.sea1e ? {...OCEAN.sea1e, ...spec.look.sea1e} : null; u('ocS1', E ? new T.Vector4(E.coolClouds, E.fogSoft, E.fogSky, E.streaks) : new T.Vector4()); u('ocFogSky', new T.Color()); }
   u('ocSkyTex', null); u('ocSkyHdr', 0); u('ocSkyK', 1); u('ocSkyRot', 0); u('ocSkyTint', new T.Color()); u('ocSkyTop', new T.Color()); u('ocSkyHor', new T.Color()); u('ocDisc', new T.Vector3()); u('ocStars', 0); u('ocCloud', new T.Vector4()); u('ocCloudCol', new T.Color()); u('ocReflK', .75); u('ocResid', st.sea.resid ?? .6); u('ocSpecK', 1);
   u('ocDeep', new T.Color()); u('ocScatter', new T.Color()); u('ocFoamCol', new T.Color()); u('ocAmb', new T.Color()); u('ocFoamJ', new T.Vector2(...st.sea.foam)); u('ocAmpSum', st.ampSum);
   u('ocRippleK', st.sea.ripple ?? .5); u('ocLan', Array.from({length: MAXL}, () => new T.Vector4())); u('ocLanCol', Array.from({length: MAXL}, () => new T.Color())); u('ocLanN', 0);
@@ -485,7 +497,7 @@ export async function createOcean(T, scene, renderer, spec = {}, {base = null} =
   async function setLight(name) {
     const L = typeof name === 'string' ? OCEAN.lights[name] : name; st.light = L; st.lightName = typeof name === 'string' ? name : 'custom';
     const k = dirOf(L.key.az, L.key.el); U.ocKeyDir.value.set(...k); U.ocKeyCol.value.copy(col3(T, L.key.color)).multiplyScalar(L.key.I); U.ocGlow.value = L.key.glow ?? .3;
-    U.ocFogCol.value.copy(col3(T, L.fog.color)); U.ocFogP.value.set(L.fog.near, L.fog.far, L.fog.top); U.ocUnderCol.value.copy(col3(T, L.under.color)); U.ocUnderFar.value = L.under.far;
+    U.ocFogCol.value.copy(col3(T, L.fog.color)); U.ocFogP.value.set(L.fog.near, L.fog.far, L.fog.top); U.ocFogSky.value.copy(col3(T, L.sky.hor)).multiply(col3(T, L.sky.tint ?? '#ffffff')); U.ocUnderCol.value.copy(col3(T, L.under.color)); U.ocUnderFar.value = L.under.far;
     U.ocSkyTint.value.copy(col3(T, L.sky.tint ?? '#ffffff')); U.ocSkyTop.value.copy(col3(T, L.sky.top)); U.ocSkyHor.value.copy(col3(T, L.sky.hor)); U.ocSkyK.value = L.sky.k ?? 1; U.ocSkyRot.value = L.sky.rot ?? 0;
     U.ocDisc.value.set(L.key.disc ?? .9995, L.key.discK ?? 4, 0); U.ocStars.value = L.sky.stars ?? 0; const C = L.sky.clouds ?? {}; U.ocCloud.value.set(C.cover ?? 0, C.scale ?? .9, C.lit ?? .4, C.alpha ?? .9); U.ocCloudCol.value.copy(col3(T, C.color ?? '#9aa3ad')); U.ocReflK.value = L.water.refl ?? .75; U.ocSpecK.value = L.water.spec ?? 1;
     const PW = LK.palette ? (OCEAN.palettes[LK.palette]?.[L.base ?? name] ?? {}) : {}, Wc = {...L.water, ...PW};   // SEA-1d opt-in palette (custom lights name their preset in `base`)

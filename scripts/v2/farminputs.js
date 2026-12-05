@@ -18,9 +18,11 @@ export const JOBS = {
   lock: {stamp: 'review/golden/.inputs-lock', files: [...CORE, 'scripts/v2/golden.js', 'scripts/v2/golden-sheet.py', 'scripts/v2/framecheck.js', 'scripts/v2/framecheck5.js', 'scripts/v2/lookmetrics.py', 'scripts/v2/goldencheck.js', 'scripts/v2/goldendiff.py', 'scripts/v2/camgate.js', 'review/golden/baseline/']},
 };
 // SEA-1 (opt-in, outside plan() so the R2c plan stays as it is): the ocean kit review job, keyword `ocean`; no Roblox cache needed
-export const JOBS_OPT = {ocean: {stamp: 'review/sea/.inputs-ocean', files: [...CORE, 'scripts/v2/ocean.js', 'scripts/v2/oceangate.js', 'scripts/v2/ocean-sheet.py', 'scripts/v2/ocean-bake.py', 'scripts/v2/oceanspec.py', 'scripts/v2/lookmetrics.py', 'scripts/v2/blob5.js', 'scripts/v2/camgate.js', 'scripts/v2/smoothgate.js', 'assets/hdri/']}};
-export function planOpt(line, now, stamped) { const force = /\bforce\b/.test(line), want = /\bocean\b/.test(line), run = want && (force || !stamped.ocean || stamped.ocean !== now.ocean);
-  return {want, run, why: !want ? 'not requested' : run ? (force ? 'force' : !stamped.ocean ? 'no earlier result' : 'inputs changed') : 'inputs unchanged: the committed result stands'}; }
+export const JOBS_OPT = {ocean: {stamp: 'review/sea/.inputs-ocean', files: [...CORE, 'scripts/v2/ocean.js', 'scripts/v2/oceangate.js', 'scripts/v2/ocean-sheet.py', 'scripts/v2/ocean-bake.py', 'scripts/v2/oceanspec.py', 'scripts/v2/lookmetrics.py', 'scripts/v2/blob5.js', 'scripts/v2/camgate.js', 'scripts/v2/smoothgate.js', 'assets/hdri/']},
+  // SHIP-1b: the fleet kit review job, keyword `fleet` (fetches the 3 ships into the Roblox cache with the farm key, D6)
+  fleet: {stamp: 'review/sea/.inputs-fleet', files: [...CORE, 'scripts/v2/fleet.js', 'scripts/v2/fleet-prep.js', 'scripts/v2/fleet-sheet.py', 'scripts/v2/ocean-bake.py', 'scripts/v2/lookmetrics.py', 'tests/roblox-tracked.js']}};
+export function planOpt(line, now, stamped, name = 'ocean') { const force = /\bforce\b/.test(line), want = new RegExp(`\\b${name}\\b`).test(line), run = want && (force || !stamped[name] || stamped[name] !== now[name]);
+  return {want, run, why: !want ? 'not requested' : run ? (force ? 'force' : !stamped[name] ? 'no earlier result' : 'inputs changed') : 'inputs unchanged: the committed result stands'}; }
 const WANT = {golden: /^(?!.*\bherobody\b).*\bgolden\b/, move: /\bmovesheet\b/, lock: /\b(lock|r2c|goldencheck)\b/};
 export function trackedFiles(prefixes, list = null) {
   const all = list ?? execFileSync('git', ['ls-files'], {encoding: 'utf8', maxBuffer: 1 << 28}).split('\n').filter(Boolean);
@@ -41,8 +43,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   else if (cmd === 'stamp') { const J = JOBS[a] ?? JOBS_OPT[a]; writeFileSync(J.stamp, hashJob(a) + '\n'); console.log(`stamp ${J.stamp}`); }
   else if (cmd === 'plan') {
     const now = {}, stamped = {}; for (const k of Object.keys(JOBS)) { now[k] = hashJob(k); stamped[k] = existsSync(JOBS[k].stamp) ? readFileSync(JOBS[k].stamp, 'utf8').trim() : null; }
-    const P = plan(a ?? '', now, stamped), oNow = {ocean: hashJob('ocean')}, oSt = {ocean: existsSync(JOBS_OPT.ocean.stamp) ? readFileSync(JOBS_OPT.ocean.stamp, 'utf8').trim() : null}, O = planOpt(a ?? '', oNow, oSt);
-    const out = [`line=${a ?? ''}`, `gates=${P.gates || O.want}`, `collect=${P.collect || O.want}`, `flight=${P.flight}`, ...Object.keys(JOBS).flatMap(k => [`run_${k}=${P.run[k]}`, `why_${k}=${P.why[k]}`]), `run_ocean=${O.run}`, `why_ocean=${O.why}`];
+    const P = plan(a ?? '', now, stamped), oNow = {}, oSt = {}; for (const k of Object.keys(JOBS_OPT)) { oNow[k] = hashJob(k); oSt[k] = existsSync(JOBS_OPT[k].stamp) ? readFileSync(JOBS_OPT[k].stamp, 'utf8').trim() : null; }
+    const O = Object.fromEntries(Object.keys(JOBS_OPT).map(k => [k, planOpt(a ?? '', oNow, oSt, k)])), anyOpt = Object.values(O).some(o => o.want);
+    const out = [`line=${a ?? ''}`, `gates=${P.gates || anyOpt}`, `collect=${P.collect || anyOpt}`, `flight=${P.flight}`, ...Object.keys(JOBS).flatMap(k => [`run_${k}=${P.run[k]}`, `why_${k}=${P.why[k]}`]), ...Object.keys(JOBS_OPT).flatMap(k => [`run_${k}=${O[k].run}`, `why_${k}=${O[k].why}`])];
     console.log(out.join('\n'));
   }
 }

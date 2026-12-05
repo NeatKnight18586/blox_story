@@ -42,6 +42,7 @@ jobs:
       run_move: ${{ steps.p.outputs.run_move }}
       run_lock: ${{ steps.p.outputs.run_lock }}
       run_ocean: ${{ steps.p.outputs.run_ocean }}
+      run_fleet: ${{ steps.p.outputs.run_fleet }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -246,8 +247,57 @@ jobs:
         if: always()
         with: {name: ocean-out, path: out, retention-days: 3}
 
+  # SHIP-1b FLEET KIT (keyword `fleet`, owner-approved 2026-12-04). The 3 Roblox ships come ONLY from the Roblox cache: the key (secret ROBLOX_API_KEY,
+  # never printed) fetches what the cache lacks (`roblox-fetch.js --ships`), nothing Roblox is ever staged (D6). fleet-prep.js measures + scales each ship
+  # (deck >= 75 studs = 15 R6), keeps the white-sail half of 453235568, lays out the side-by-side spiral and runs the pure gates (neighbour-distinct,
+  # >= 3 ropes per ship, no spokes, floating 20 s). fleet.js renders 5 stills 1080x1920 (+ F1 at phone width 390), the 4 s drift (30 fps, 1080x1920),
+  # the floating test as rendered and s/frame + triangles; fleet-sheet.py builds review/sea/fleet-sheet.png (<= 1600 px) + fleet-flight.mp4;
+  # lookmetrics D-OCEAN-NIGHT on the 3 x 2 grid (D-OCEAN-WATER: open water stays exempt from blob + detail; no framecheck here).
+  fleet:
+    needs: [plan, gates]
+    if: needs.plan.outputs.run_fleet == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - name: The Roblox cache (+ the fleet ships once fetched; never committed, D6)
+        uses: actions/cache@v4
+        with:
+          path: assets/roblox
+          key: roblox-ships-${{ hashFiles('data/roblox.json', 'scripts/v2/roblox-fetch.js') }}
+          restore-keys: |
+            roblox-ships-
+            roblox-
+      - name: Fetch the 3 ships (key route); measure + scale + fleet gates; D6
+        env: {ROBLOX_API_KEY: '${{ secrets.ROBLOX_API_KEY }}'}
+        run: |
+          mkdir -p review/sea renders; rc=0
+          node scripts/v2/roblox-fetch.js --ships --report renders/ships-fetch.json | tee review/sea/ships-fetch.txt
+          node scripts/v2/fleet-prep.js --json review/sea/ships.json | tee review/sea/ships.txt || rc=1
+          node tests/roblox-tracked.js | tee review/sea/fleet-d6.txt || rc=1
+          exit $rc
+      - name: Ocean bake; 5 stills 1080x1920 + F1 phone; the 4 s drift; floating as rendered
+        run: |
+          python3 scripts/v2/ocean-bake.py
+          node scripts/v2/fleet.js --stills renders/fleet --w 1080 --h 1920 --phone F1_dusk --flight renders/fleet-flight --fw 1080 --fh 1920 --json review/sea/fleet.json | tee review/sea/fleet.txt
+      - name: Sheet (<= 1600 px), mp4 1080x1920, lookmetrics (D-OCEAN-NIGHT)
+        if: always()
+        run: |
+          rc=0
+          python3 scripts/v2/fleet-sheet.py --stills renders/fleet --out review/sea/fleet-sheet.png --grid renders/fleet-grid.png --flight renders/fleet-flight --mp4 review/sea/fleet-flight.mp4 --fps 30 || rc=1
+          python3 scripts/v2/lookmetrics.py renders/fleet-grid.png --tiles 3x2 --night --json review/sea/fleet-look.json | tee review/sea/fleet-look.txt || rc=1
+          exit $rc
+      - name: Stage the fleet results (artifact root = the repo root; never assets/roblox)
+        if: always()
+        run: mkdir -p out && cp --parents review/sea/ships* review/sea/fleet* out/ 2>/dev/null || true; ls -R out | head -30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: fleet-out, path: out, retention-days: 3}
+
   collect:
-    needs: [plan, gates, golden, flight, move, lock, ocean, ocean-flight, ocean-gate]
+    needs: [plan, gates, golden, flight, move, lock, ocean, ocean-flight, ocean-gate, fleet]
     if: always() && !cancelled() && needs.plan.outputs.collect == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -280,6 +330,7 @@ jobs:
         run: |
           git add review/golden review/move; [ -d review/sea ] && git add review/sea
           [ "${{ needs.ocean.result }}" = success ] && [ "${{ needs.ocean-gate.result }}" = success ] && node scripts/v2/farminputs.js stamp ocean
+          [ "${{ needs.fleet.result }}" = success ] && node scripts/v2/farminputs.js stamp fleet
           [ "${{ needs.golden.result }}" = success ] && [ "${{ needs.flight.result }}" = success ] && node scripts/v2/farminputs.js stamp golden
           [ "${{ needs.move.result }}" = success ] && node scripts/v2/farminputs.js stamp move
           [ "${{ needs.lock.result }}" = success ] && node scripts/v2/farminputs.js stamp lock
@@ -290,7 +341,7 @@ jobs:
           git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           git add review/golden review/move review/farm-time.txt; [ -d review/sea ] && git add review/sea
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
-          git diff --cached --quiet || { git commit -m "R2c farm: golden + move + style lock results (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
+          git diff --cached --quiet || { git commit -m "farm: review results (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: Red when any job failed
-        if: needs.gates.result == 'failure' || needs.golden.result == 'failure' || needs.flight.result == 'failure' || needs.move.result == 'failure' || needs.lock.result == 'failure' || needs.ocean.result == 'failure' || needs.ocean-flight.result == 'failure' || needs.ocean-gate.result == 'failure'
+        if: needs.gates.result == 'failure' || needs.golden.result == 'failure' || needs.flight.result == 'failure' || needs.move.result == 'failure' || needs.lock.result == 'failure' || needs.ocean.result == 'failure' || needs.ocean-flight.result == 'failure' || needs.ocean-gate.result == 'failure' || needs.fleet.result == 'failure'
         run: echo "a farm job failed - see its log and the committed review files" && exit 1

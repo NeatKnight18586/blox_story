@@ -6,6 +6,10 @@
 export const FLEET = {
   spiralF1: {n: 45, turns: 1.75, r0: 66, spacing: 30, at: [0, 0], phase: 0, yawJitter: 3, seed: 7, L: 24, B: 8, draft: 1.3, freeboard: 2.2,
     ropes: {along: 2, across: 1, sag: .9, thick: .5, color: '#1b1612'}, lantern: [-10.6, 0, 3.8]},
+  // SHIP-1b (parts/shipkit.js archSpiral / shipFleet): the 3 Roblox ships at deck ≥ 75 studs. An ARCHIMEDEAN spiral (pitch = widest beam + gapB) so the hull one
+  // turn in lies side by side; even arc gaps = longest hull + gapL; ropes along + across at varied angles, ≥ 3 per ship (no spokes); hero = ship heroShip
+  spiralShips: {n: 45, r0: 175, gapB: 14, gapL: 9, at: [0, 0], phase: 0, yawJitter: 2, seed: 7, heroShip: 12,
+    ropes: {along: 2, across: 2, minPer: 3, sag: 2.2, thick: .45, color: '#1b1612'}},
 };
 
 const rng = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };

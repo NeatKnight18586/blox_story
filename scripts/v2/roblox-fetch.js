@@ -9,6 +9,7 @@
 //   --verify   : key route only, one hair + one prop + one animation (manifest `verify`), every kind it reaches reported
 //   --discover : public catalog / toolbox search for candidate hairs + props → <cache>/candidates.json (the farm; never committed)
 //   --candidates: also fetch + digest the discovered candidates (for the curation sheet)
+//   --ships    : SHIP-1b, only the manifest `ships` (the 3 fleet models) → <cache>/items/<id>.json
 import {readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import * as zlib from 'node:zlib';
@@ -109,12 +110,13 @@ async function digestAccessory(id, roots, meta) {
 }
 async function digestModel(id, roots, meta) {
   const parts = [], meshes = [], skipped = {}; let tris = 0, unionBoxes = 0;
-  const walk = list => { for (const x of list) { const p = x.props; if (p.CFrame && (p.size || p.Size) && /Part$|Operation$|^Seat$|^SpawnLocation$|^VehicleSeat$/.test(x.className)) parts.push(x); if (!/^(Decal|Texture|SurfaceGui|BillboardGui|Script|LocalScript|ModuleScript)$/.test(x.className)) walk(x.children); else skipped[x.className] = (skipped[x.className] ?? 0) + 1; } };
+  // SHIP-1b: each part remembers its nearest enclosing Model's name (`parent`; 453235568 holds two ships, the Black Pearl half is dropped by name or sail colour)
+  const walk = (list, up = '') => { for (const x of list) { const p = x.props; if (p.CFrame && (p.size || p.Size) && /Part$|Operation$|^Seat$|^SpawnLocation$|^VehicleSeat$/.test(x.className)) { x.parentModel = up; parts.push(x); } if (!/^(Decal|Texture|SurfaceGui|BillboardGui|Script|LocalScript|ModuleScript)$/.test(x.className)) walk(x.children, x.className === 'Model' ? (p.Name ?? up) : up); else skipped[x.className] = (skipped[x.className] ?? 0) + 1; } };
   walk(roots);
   // D5: decals, textures and GUIs (where text and logos live) are never drawn
   for (const x of parts) {
     const p = x.props, size = (p.size || p.Size).slice(), cf = p.CFrame, tr = p.Transparency ?? 0; if (tr >= .98) continue;
-    const base = {name: p.Name ?? x.className, color: c3(p), material: p.Material ?? 256, transparency: tr};
+    const base = {name: p.Name ?? x.className, color: c3(p), material: p.Material ?? 256, transparency: tr, ...(x.parentModel ? {parent: x.parentModel} : {})};
     const special = x.children.find(c => c.className === 'SpecialMesh'), mp = x.className === 'MeshPart';
     let g = null, tex = null, tint = null;
     if (mp || (special && special.props.MeshType === 5)) {
@@ -233,7 +235,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   if (flag('--facepack')) { report.facepack = await facepack(M); const f = report.facepack; console.log('facepack', f.id, f.ok ? `${f.kind} ${f.bytes} B, ${f.items} image refs, ${f.fetched} fetched, sizes ${f.sizes.join(' ')}, classes ${JSON.stringify(f.classes)}` : 'NO ' + f.why); mkdirSync('review/faces', {recursive: true}); { const {tree, list, ...rest} = f; writeFileSync('review/faces/facepack.json', JSON.stringify(rest, null, 1)); writeFileSync('review/faces/facepack-tree.json', JSON.stringify({tree, list})); } }
   if (flag('--discover')) { report.discover = await discover(M); writeFileSync(join(CACHE, 'candidates.json'), JSON.stringify(report.discover, null, 1)); console.log('discover', report.discover.hair.length, 'hairs', report.discover.prop.length, 'props', JSON.stringify(report.discover.tries)); }
-  const want = [...M.hair.map(h => ({...h, kind: 'hair'})), ...M.props.map(p => ({...p, kind: 'prop'})), ...M.animations.ids.map(a => ({...a, kind: 'animation'}))];
+  // SHIP-1b `--ships`: only the fleet ships (manifest `ships`, Creator Store models by key; the farm job `fleet`), nothing else is fetched or re-digested
+  const want = flag('--ships') ? (M.ships ?? []).map(x => ({...x, kind: 'prop'})) : [...M.hair.map(h => ({...h, kind: 'hair'})), ...M.props.map(p => ({...p, kind: 'prop'})), ...M.animations.ids.map(a => ({...a, kind: 'animation'}))];
   if (flag('--candidates') && existsSync(join(CACHE, 'candidates.json'))) { const C = JSON.parse(readFileSync(join(CACHE, 'candidates.json'), 'utf8')); const have = new Set(want.map(w => w.id));
     for (const h of C.hair) if (!have.has(h.id)) want.push({...h, kind: 'hair', candidate: true}); for (const p of C.prop) if (!have.has(p.id)) want.push({...p, kind: 'prop', candidate: true}); }
   if (flag('--discover')) for (const w of want) if (w.kind === 'prop' && !w.creator && !w.candidate) { await sleep(350); const d = await details(w.id); if (d.creator) Object.assign(w, {creator: d.creator, storeName: d.name}); }

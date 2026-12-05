@@ -1,0 +1,98 @@
+// SHIP-1b fleet kit (parts/shipkit.js): pure maths on synthetic digested items (no Roblox files: D6)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {SHIPKIT, measureShip, scaleFor, r6Fit, hullFrame, applyFrame, splitClusters, pickWhiteSail, archSpiral, fleetRopes, assignModels, neighbourClashes, dressing,
+  shipFleet, ropesPerShip, floatCheck, clusterDecimate, lodNear, bobAt, itemTris} from '../../parts/shipkit.js';
+import {FLEET} from '../../parts/fleet.js';
+import {oceanState, floatPose, hullPoint, heightAt} from '../../parts/ocean.js';
+
+const I3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+const box = (size, pos, color = [.4, .3, .2], extra = {}) => ({color, prim: {shape: 1, size, cf: {rot: I3, pos}}, ...extra});
+// a toy ship along +x (bow at +x: a long thin bowsprit), deck at y = 6, raised stern deck at the −x end, one mast + a sail
+const toyShip = (dx = 0, sail = [.95, .95, .92], parent = 'Ship') => ({meshes: [
+  box([40, 6, 12], [dx, 3, 0], [.4, .3, .2], {parent}),          // hull, top at y = 6
+  box([8, 3, 12], [dx - 16, 7.5, 0], [.4, .3, .2], {parent}),    // raised stern deck
+  box([14, .6, .6], [dx + 26, 7, 0], [.4, .3, .2], {parent}),    // bowsprit
+  box([1, 30, 1], [dx, 21, 0], [.3, .2, .1], {parent}),          // mast
+  box([.4, 16, 14], [dx + 2, 22, 0], sail, {parent}),            // sail
+]});
+
+test('measure: deck height, long axis, bow end, deck length / beam (toy ship)', () => {
+  const m = measureShip(toyShip());
+  assert.ok(Math.abs(m.deckY - 6) < 1.2, 'deck y ' + m.deckY);
+  assert.ok(Math.abs(Math.abs(m.f[0]) - 1) < 1e-3, 'long axis = x');
+  assert.equal(Math.sign(m.f[0]), 1, 'bow at +x (bowsprit overhang)');
+  assert.ok(m.deck > 30 && m.deck <= 40.5, 'deck length ' + m.deck);
+  assert.ok(m.deckB > 10 && m.deckB <= 12.5, 'deck beam ' + m.deckB);
+  assert.ok(m.overall.L > 50, 'overall includes the bowsprit');
+  // rotated 90°: same numbers, axis z
+  const rot = {meshes: toyShip().meshes.map(b => ({...b, prim: {...b.prim, size: [b.prim.size[2], b.prim.size[1], b.prim.size[0]], cf: {rot: I3, pos: [0, b.prim.cf.pos[1], b.prim.cf.pos[0]]}}}))};
+  const r = measureShip(rot); assert.ok(Math.abs(Math.abs(r.f[1]) - 1) < 1e-3); assert.equal(Math.sign(r.f[1]), 1); assert.ok(Math.abs(r.deck - m.deck) < .5);
+});
+
+test('scale: uniform factor puts the deck at the target, ≥ 15 R6 end to end', () => {
+  const m = measureShip(toyShip()), k = scaleFor(m);
+  assert.ok(Math.abs(m.deck * k - SHIPKIT.deckTarget) < .05);
+  assert.ok(r6Fit(m.deck * k) >= 15 && SHIPKIT.deckTarget >= SHIPKIT.deckMin);
+  // hull frame: bow tip lands at +z, the deck at y ≈ freeboard, the scale applies
+  const F = hullFrame(m, k), bow = applyFrame(F, [33, 7, 0]), deck = applyFrame(F, [0, m.deckY, 0]);
+  assert.ok(bow[2] > 0 && Math.abs(bow[0]) < 1e-6); assert.ok(Math.abs(deck[1] - m.freeboard * k) < .01);
+  // a rotation, not a mirror: port (+x local) is to the LEFT of the bow with y up
+  const port = applyFrame(F, [0, 6, -5]); assert.ok(port[0] > 0, 'Roblox −z (left of a +x bow) → local +x port');
+});
+
+test('453235568 split: two ships side by side, keep the white sails, drop a Pearl-named half', () => {
+  const two = {meshes: [...toyShip(0, [.95, .95, .92]).meshes, ...toyShip(0, [.08, .08, .09]).meshes.map(b => ({...b, prim: {...b.prim, cf: {rot: I3, pos: [b.prim.cf.pos[0], b.prim.cf.pos[1], b.prim.cf.pos[2] + 40]}}}))]};
+  const S = splitClusters(two); assert.equal(S.clusters.length, 2); assert.equal(S.axis, 'z');
+  const P = pickWhiteSail(two); assert.deepEqual(P.keep, [0, 1, 2, 3, 4]);
+  const named = {meshes: [...toyShip(0, [.2, .2, .2], 'Ship').meshes, ...toyShip(0, [.9, .9, .9], 'Black Pearl').meshes.map(b => ({...b, prim: {...b.prim, cf: {rot: I3, pos: [b.prim.cf.pos[0], b.prim.cf.pos[1], b.prim.cf.pos[2] + 40]}}}))]};
+  assert.deepEqual(pickWhiteSail(named).keep, [0, 1, 2, 3, 4]); assert.match(pickWhiteSail(named).why, /Pearl/);
+});
+
+test('fleet: side-by-side spiral, ≥ 3 ropes per ship, no spokes, no roped neighbours share a model', () => {
+  const dims = [{L: 96, B: 24}, {L: 90, B: 27}, {L: 84, B: 22}], P = FLEET.spiralShips, F = shipFleet(P, dims);
+  assert.equal(F.ships.length, P.n);
+  assert.deepEqual(F.clashes, [], 'neighbour-distinct');
+  assert.ok(Math.min(...ropesPerShip(F.ships.length, F.ropes)) >= 3, 'ropes per ship');
+  assert.ok(F.spokes.radialShare < .25, 'radial share ' + F.spokes.radialShare);
+  // even arc gaps ≥ the longest hull; the hull one turn in lies side by side (centre distance ≈ pitch, well under a hull length)
+  for (let i = 1; i < F.ships.length; i++) { const a = F.ships[i], b = F.ships[i - 1]; assert.ok(Math.hypot(a.at[0] - b.at[0], a.at[1] - b.at[1]) > 96 * .97); }
+  let minD = 1e9; for (let i = 0; i < F.ships.length; i++) for (let j = i + 1; j < F.ships.length; j++) minD = Math.min(minD, Math.hypot(F.ships[i].at[0] - F.ships[j].at[0], F.ships[i].at[1] - F.ships[j].at[1]));
+  assert.ok(minD >= F.pitch * .95, 'no overlaps across a turn: ' + minD.toFixed(1) + ' vs pitch ' + F.pitch);
+  const across = F.ropes.filter(r => r.kind === 'across'); assert.ok(across.length > 20);
+  // models: all three used, the hero ship index carries the hero model when asked
+  assert.equal(new Set(F.models).size, 3);
+  const H = shipFleet({...P, heroShip: 12}, dims); assert.equal(H.models[12], 0); assert.deepEqual(H.clashes, []);
+});
+
+test('assignModels repairs a triangle-rich rope graph; dressing differs between neighbours and always has a high lantern', () => {
+  const n = 30, ropes = []; for (let i = 1; i < n; i++) ropes.push({a: i, b: i - 1}); for (let i = 6; i < n; i++) ropes.push({a: i, b: i - 6});
+  const m = assignModels(n, ropes, 3); assert.deepEqual(neighbourClashes(m, ropes), []);
+  const d = dressing(n, ropes, 4); for (const r of ropes) assert.notEqual(d[r.a].key, d[r.b].key);
+  for (const x of d) assert.ok(x.lanterns.some(l => l.kind !== 'rail'), 'one lantern visible from above');
+});
+
+test('LOD: vertex clustering keeps the silhouette bounds and cuts triangles; lodNear picks the nearest', () => {
+  // a finely tessellated 10 × 10 grid of quads
+  const P = [], idx = [], N = 40; for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) P.push(i / N * 10, Math.sin(i / N * 3) , j / N * 10);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = j * (N + 1) + i; idx.push(a, a + 1, a + N + 1, a + 1, a + N + 2, a + N + 1); }
+  const D = clusterDecimate(P, idx, 1); assert.ok(D.idx.length / 3 < idx.length / 3 / 8, 'tris ' + D.idx.length / 3);
+  const xs = D.keep.map(v => P[v * 3]), zs = D.keep.map(v => P[v * 3 + 2]); assert.ok(Math.min(...xs) < .3 && Math.max(...xs) > 9.7 && Math.min(...zs) < .3 && Math.max(...zs) > 9.7);
+  const ships = [{at: [0, 0]}, {at: [100, 0]}, {at: [10, 0]}, {at: [500, 0]}];
+  assert.deepEqual([...lodNear(ships, [0, 50, 0], 2)].sort(), [0, 2]);
+});
+
+test('bob is pure in t, small and phase-varied', () => {
+  assert.deepEqual(bobAt(3, 1.7), bobAt(3, 1.7)); assert.notEqual(bobAt(3, 1.7).heave, bobAt(4, 1.7).heave);
+  for (let t = 0; t < 10; t += .37) assert.ok(Math.abs(bobAt(5, t).heave) <= .18 && Math.abs(bobAt(5, t).roll) < .02);
+});
+
+test('itemTris: prim boxes = 12 triangles; keep filters meshes', () => {
+  const t = itemTris(toyShip()); assert.equal(t.tri.length / 9, 60); assert.equal(itemTris(toyShip(), [0]).tri.length / 9, 12);
+});
+
+test('floating: the scaled fleet floats on the calm sea for 20 s (keel under, deck above, bob included)', () => {
+  const dims = [{L: 96, B: 24}, {L: 90, B: 27}, {L: 84, B: 22}], F = shipFleet(FLEET.spiralShips, dims);
+  const R = floatCheck(oceanState({sea: 'calm'}), F.ships, F.models.map(() => ({L: 78, B: 20, draft: 4, free: 6})), {floatPose, hullPoint, heightAt});
+  assert.equal(R.bad, 0, JSON.stringify(R));
+});
