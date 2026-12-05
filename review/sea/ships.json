@@ -20,16 +20,16 @@
     "deckB": 46,
     "r6OnDeck": 45
    },
-   "scale": 0.3436,
+   "scale": 0.4467,
    "after": {
-    "overallL": 108.47,
-    "overallB": 18.9,
-    "H": 65.25,
-    "deck": 78,
-    "deckB": 15.81,
-    "freeboard": 6.2,
-    "draft": 4.13,
-    "r6OnDeck": 15
+    "overallL": 141.01,
+    "overallB": 24.57,
+    "H": 84.83,
+    "deck": 101.4,
+    "deckB": 20.55,
+    "freeboard": 8.06,
+    "draft": 5.37,
+    "r6OnDeck": 20
    },
    "bowBy": "overhang",
    "heading": -89.98,
@@ -71,16 +71,16 @@
     "deckB": 40.38,
     "r6OnDeck": 28
    },
-   "scale": 0.556,
+   "scale": 0.7228,
    "after": {
-    "overallL": 101.4,
-    "overallB": 65.12,
-    "H": 118.98,
-    "deck": 78,
-    "deckB": 22.45,
-    "freeboard": 18.44,
-    "draft": 12.29,
-    "r6OnDeck": 15
+    "overallL": 131.82,
+    "overallB": 84.66,
+    "H": 154.68,
+    "deck": 101.39,
+    "deckB": 29.19,
+    "freeboard": 23.98,
+    "draft": 15.98,
+    "r6OnDeck": 20
    },
    "bowBy": "overhang",
    "heading": 149.78,
@@ -112,16 +112,16 @@
     "deckB": 24.02,
     "r6OnDeck": 23
    },
-   "scale": 0.6634,
+   "scale": 0.8624,
    "after": {
-    "overallL": 106.34,
-    "overallB": 39.45,
-    "H": 80.93,
-    "deck": 78,
-    "deckB": 15.93,
-    "freeboard": 7.69,
-    "draft": 5.13,
-    "r6OnDeck": 15
+    "overallL": 138.24,
+    "overallB": 51.29,
+    "H": 105.21,
+    "deck": 101.4,
+    "deckB": 20.71,
+    "freeboard": 10,
+    "draft": 6.67,
+    "r6OnDeck": 20
    },
    "bowBy": "overhang",
    "heading": -90.01,
@@ -182,36 +182,36 @@
  "fleet": {
   "n": 45,
   "r0": 70,
-  "b": 23.63,
-  "armSpacing": 148.47,
-  "turns": 1.126,
-  "rArmEnd": 237.1,
-  "rOuter": 343.5,
+  "b": 28.809,
+  "armSpacing": 181.01,
+  "turns": 1.184,
+  "rArmEnd": 284.4,
+  "rOuter": 422.6,
   "gaps": {
    "min": 6.02,
    "max": 7.96
   },
   "ropeKinds": {
    "across": 89,
-   "between": 3
+   "between": 4
   },
-  "pitch": 148.47,
+  "pitch": 181.01,
   "lateral": 0,
   "overlaps": 0,
   "spacing": 0,
-  "ropes": 92,
+  "ropes": 93,
   "ropesMin": 3,
   "ropesMax": 6,
   "spokes": {
-   "ropes": 92,
-   "radialShare": 0.011,
+   "ropes": 93,
+   "radialShare": 0.022,
    "hist15": [
+    3,
     2,
-    0,
-    13,
-    27,
-    28,
-    22
+    17,
+    26,
+    26,
+    19
    ]
   },
   "models": "012012012012012012012012012012012012012012012",
@@ -225,8 +225,8 @@
  "floating": {
   "checks": 1800,
   "bad": 0,
-  "minKeelDepth": 3,
-  "minDeckClear": 4.81
+  "minKeelDepth": 3.76,
+  "minDeckClear": 6.58
  },
  "fail": []
 }

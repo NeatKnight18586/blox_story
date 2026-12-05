@@ -133,3 +133,5 @@ But/therefore: Parker & Stone, NYU 2011/2014. Suspense: Hitchcock/Truffaut (1962
 Creepypasta" essay (112s substack). Tradition: Shirley Jackson, "The Lottery" (1948). Segments: "How to Succeed in MrBeast
 Production" (leaked 2024). Peak-end: Fredrickson & Kahneman (1993); Kahneman et al. (1993). Pixar: Emma Coats' 22 rules.
 Sound: horror sound-design interviews (LBB 2024, HorrorFuel). Volze scripts: owner's transcripts of 10 Shorts (not stored).
+
+- **D21 ASSETS:** Assets: pick the best existing assets per episode (Creator Store via the farm fetcher, CC0), shapes untouched; they get the rbxlook lighting preset. Effort goes to story, camera and acting, not remodelling. Previs/animatic before any polish.

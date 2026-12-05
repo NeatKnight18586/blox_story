@@ -11,6 +11,7 @@ import {oceanState, floatPose, hullPoint, heightAt} from '../../parts/ocean.js';
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const CACHE = arg('--cache', 'assets/roblox'), OUT = arg('--json', 'review/sea/ships.json');
 const rep = {models: [], gates: {}}, fail = [];
+const FS = +(process.argv.includes('--scale') ? process.argv[process.argv.indexOf('--scale') + 1] : 1.3);   // SHIP-2: all ships uniformly 1.3x (the fixture undoes it with ?old)
 const s2 = x => +(+x).toFixed(2);
 for (const S of SHIPKIT.models) {
   const f = join(CACHE, 'items', `${S.id}.json`);
@@ -18,7 +19,7 @@ for (const S of SHIPKIT.models) {
   const item = JSON.parse(readFileSync(f, 'utf8')); if (!item.ok) { rep.models.push({id: S.id, key: S.key, ok: false, why: item.why}); fail.push(`${S.id} not ok`); continue; }
   const pick = S.pick === 'whiteSail' ? pickWhiteSail(item) : null, C = cleanParts(item, pick ? pick.keep : null, {wholeBase: true}), keep = C.keep;   // round 2: no water plate, no floaters
   // SHIP-1c: a flat slab INSIDE the hull is a deck: rendered (keep), left out of the measurement only (same scale + frame as round 2)
-  const mkeep = keep.filter(i => !C.inner.includes(i)), whole = measureShip(item), m = measureShip(item, mkeep), k = scaleFor(m);
+  const mkeep = keep.filter(i => !C.inner.includes(i)), whole = measureShip(item), m = measureShip(item, mkeep), k = scaleFor(m, undefined, FS);
   const row = {id: S.id, key: S.key, name: S.name, role: S.role ?? null, itemName: item.name, parts: item.meshes.length, keptParts: keep ? keep.length : item.meshes.length, unionBoxes: item.unionBoxes ?? 0,
     tris: m.tris, prims: item.meshes.filter(x => x.prim).length, textured: item.meshes.filter(x => x.tex).length,
     before: {overallL: m.overall.L, overallB: m.overall.B, H: m.overall.H, deck: m.deck, deckB: m.deckB, r6OnDeck: r6Fit(m.deck)},
@@ -26,7 +27,7 @@ for (const S of SHIPKIT.models) {
     bowBy: m.bowBy, heading: m.heading, removed: {base: C.base, floaters: C.floaters, floaterNames: C.floaterNames}, keptDeckSlabs: C.innerNames, ...(pick ? {split: {why: pick.why, axis: pick.split.axis, gap: pick.split.gap, clusters: pick.split.clusters.map(c => ({parts: c.meshes.length, area: c.area, sailLum: c.sailLum, parents: c.parents}))}, wholeModel: {overallL: whole.overall.L, overallB: whole.overall.B}} : {}), ok: true};
   if (row.after.deck < SHIPKIT.deckMin - .01) fail.push(`${S.id} deck ${row.after.deck} < ${SHIPKIT.deckMin}`);
   if (pick && pick.split.clusters.length < 2) fail.push(`${S.id}: one cluster, the Black Pearl half could not be separated`);
-  writeFileSync(join(CACHE, 'items', `${S.id}.ship.json`), JSON.stringify({id: S.id, keep, m, k}));
+  writeFileSync(join(CACHE, 'items', `${S.id}.ship.json`), JSON.stringify({id: S.id, keep, m, k, fs: FS}));
   rep.models.push(row);
   console.log(`${S.key} ${S.id}: deck ${m.deck} → ${row.after.deck} studs (×${k}), overall ${m.overall.L} × ${m.overall.B} × ${m.overall.H} → ${row.after.overallL} × ${row.after.overallB} × ${row.after.H}, R6 on deck ${row.before.r6OnDeck} → ${row.after.r6OnDeck}${pick ? `, split ${pick.why}` : ''}, removed ${C.base.length} base (${C.base.map(b => b.name + ' ' + b.size.join('x')).join(', ')}) + ${C.floaters} floaters`);
 }

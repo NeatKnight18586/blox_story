@@ -1,0 +1,21 @@
+{
+ "_doc": "rbxlook (SHIP-2): Roblox Studio's post stack as data. Atmosphere {density, offset, color, decay, glare, haze} + Bloom {intensity, size, threshold} + SunRays {intensity, spread} + ColorCorrection {brightness, contrast, saturation, tint} are the Studio property names and ranges (create.roblox.com/docs/environment/atmosphere, class reference Atmosphere / BloomEffect / SunRaysEffect / ColorCorrectionEffect). The numbers are a hand-set 'realistic' preset in the spirit of the docs' own example (density .35, haze 2.8, glare 1 for a hazy sun; low density + haze for a clear day): the docs host was not reachable from the build container, so the Bloom / SunRays / ColorCorrection values are NOT copied from one published place; they are the commonly used realistic-preset range (see docs/LIBRARY.md).",
+ "dusk": {
+  "atmosphere": {"density": 0.34, "offset": 0.25, "color": "#cdb7a4", "decay": "#5a3d33", "glare": 0.9, "haze": 2.2},
+  "bloom": {"intensity": 0.5, "size": 24, "threshold": 0.95},
+  "sunRays": {"intensity": 0.22, "spread": 0.6},
+  "colorCorrection": {"brightness": 0.0, "contrast": 0.1, "saturation": -0.06, "tint": [1.0, 0.96, 0.92]}
+ },
+ "night": {
+  "atmosphere": {"density": 0.4, "offset": 0.1, "color": "#46567a", "decay": "#10141f", "glare": 0.0, "haze": 1.4},
+  "bloom": {"intensity": 0.7, "size": 28, "threshold": 0.9},
+  "sunRays": {"intensity": 0.0, "spread": 0.6},
+  "colorCorrection": {"brightness": 0.0, "contrast": 0.12, "saturation": -0.04, "tint": [0.94, 0.97, 1.0]}
+ },
+ "morning": {
+  "atmosphere": {"density": 0.3, "offset": 0.3, "color": "#c9d0cc", "decay": "#6b7480", "glare": 0.6, "haze": 1.6},
+  "bloom": {"intensity": 0.45, "size": 24, "threshold": 0.95},
+  "sunRays": {"intensity": 0.18, "spread": 0.6},
+  "colorCorrection": {"brightness": 0.0, "contrast": 0.08, "saturation": -0.04, "tint": [1.0, 0.99, 0.96]}
+ }
+}

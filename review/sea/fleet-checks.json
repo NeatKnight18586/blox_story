@@ -1,0 +1,13 @@
+{
+ "F3 dusk": {
+  "luma": {
+   "before": 0.2409,
+   "after": 0.2383,
+   "pct": -1.1,
+   "pass": true
+  },
+  "saturation": {
+   "before": 0.3262,
+   "after": 0.3317,
+   "pct": 1.7,
+   "pass": 

@@ -79,7 +79,7 @@ export function measureShip(item, keep = null) {
     deck: r2(dMax - dMin), deckB: r2(Math.abs(deckB)), deckY: r2(deckY), y0: r2(y0), waterY: r2(waterY), draft: r2(waterY - y0), freeboard: r2(deckY - waterY), deckSpan: [r2(dMin - centreA), r2(dMax - centreA)]};
 }
 // one uniform scale: the deck exactly deckTarget studs long (never below deckMin)
-export function scaleFor(m, target = SHIPKIT.deckTarget) { return +(Math.max(target, SHIPKIT.deckMin) / Math.max(m.deck, 1e-6)).toFixed(4); }
+export function scaleFor(m, target = SHIPKIT.deckTarget, mult = 1) { return +(mult * Math.max(target, SHIPKIT.deckMin) / Math.max(m.deck, 1e-6)).toFixed(4); }   // SHIP-2: `mult` = the uniform fleet scale (1.3), default 1 = unchanged
 export const r6Fit = (deckLen, r6 = SHIPKIT.r6) => Math.floor(deckLen / r6 + 1e-9);
 // the hull frame: a Roblox point → hull-local (x port, y up from the waterline, z bow), times k. Rows of the 3 × 4 matrix (scaled).
 export function hullFrame(m, k = 1) { const [fx, fz] = m.f, [cx, cy, cz] = m.centre;

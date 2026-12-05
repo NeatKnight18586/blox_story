@@ -143,6 +143,33 @@
         "rocks_ground_06"
       ],
       "search": "cliff"
+    },
+    "ship_wood": {
+      "candidates": [
+        "weathered_planks",
+        "old_planks_02",
+        "wood_planks_grey",
+        "wooden_planks"
+      ],
+      "search": "planks"
+    },
+    "ship_canvas": {
+      "candidates": [
+        "fabric_pattern_07",
+        "fabric_pattern_05",
+        "denim_fabric",
+        "hessian_230"
+      ],
+      "search": "fabric"
+    },
+    "ship_iron": {
+      "candidates": [
+        "rusty_metal_02",
+        "rusty_metal",
+        "metal_plate",
+        "corrugated_iron"
+      ],
+      "search": "rusty_metal"
     }
   },
   "hdri": {
