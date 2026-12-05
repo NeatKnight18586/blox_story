@@ -1,2 +1,2 @@
 fleet
-# SHIP-1b round 2: spiral town beam to beam, LOD floor 10 %, deck/rope cameras, floating rings removed, favicon 404, F1 speed opt-ins, flight 60 fps
+# SHIP-1c: petal town (exact spiral), prim transform fix, deck by raycast + gate, 30 numbered camera candidates + clearance gate, F1 70 % width; no drift this round

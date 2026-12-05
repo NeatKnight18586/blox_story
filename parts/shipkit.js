@@ -92,11 +92,16 @@ export const applyFrame = (F, p) => F.map(r => r[0] * p[0] + r[1] * p[1] + r[2] 
 export function partBoxes(item, keep = null) { return (item.meshes ?? []).map((m, i) => { if (keep && !keep.includes(i)) return null; const {tri} = itemTris({meshes: [m]}); if (!tri.length) return null;
   const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity]; for (let j = 0; j < tri.length; j += 3) for (let k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], tri[j + k]); mx[k] = Math.max(mx[k], tri[j + k]); }
   return {i, mn, mx, size: mx.map((v, k) => v - mn[k]), name: m.name ?? '', parent: m.parent ?? '', color: m.color ?? null, material: m.material ?? null}; }).filter(Boolean); }
-export function cleanParts(item, keep = null, {floaterMax = 3, touch = .15} = {}) {
-  const B = partBoxes(item, keep); if (!B.length) return {keep: keep ?? [], base: [], floaters: []};
+export function cleanParts(item, keep = null, {floaterMax = 3, touch = .15, wholeBase = false} = {}) {
+  const B = partBoxes(item, keep), inner = []; if (!B.length) return {keep: keep ?? [], base: [], floaters: [], inner: []};
   const mn = [0, 1, 2].map(k => Math.min(...B.map(b => b.mn[k]))), mx = [0, 1, 2].map(k => Math.max(...B.map(b => b.mx[k]))), H = mx[1] - mn[1], foot = (mx[0] - mn[0]) * (mx[2] - mn[2]);
   const base = B.filter(b => { const flat = b.size[1] < .08 * Math.min(b.size[0], b.size[2]), big = b.size[0] * b.size[2] > .25 * foot, low = b.mx[1] < mn[1] + .25 * H, named = /water|ocean|sea\b|base|plate|floor|hitbox|collision/i.test(b.name);
-    return flat && low && (big || (named && b.size[0] * b.size[2] > .08 * foot)); });
+    if (!wholeBase) return flat && low && (big || (named && b.size[0] * b.size[2] > .08 * foot));
+    // SHIP-1c (owner review: the crew stood on the water): a plate counts as BASE only when it spans the whole footprint (>= .8 of x AND z) or is named
+    // water / ocean / sea; a flat low slab inside the hull (the Working Pirate Ship's 44 x 99 wood deck) is a DECK: kept, only left out of the measurement
+    const spans = b.size[0] >= .8 * (mx[0] - mn[0]) && b.size[2] >= .8 * (mx[2] - mn[2]), wet = /water|ocean|sea\b/i.test(b.name);
+    if (flat && low && !spans && !wet && (big || named)) inner.push(b);
+    return flat && low && (spans || (wet && b.size[0] * b.size[2] > .08 * foot)); });
   const baseSet = new Set(base.map(b => b.i)), rest = B.filter(b => !baseSet.has(b.i));
   // touch graph (boxes grown by `touch`), union-find on a 4-stud grid; a component is a floater group when all of it fits in floaterMax studs
   const par = new Map(rest.map(b => [b.i, b.i])), find = x => { while (par.get(x) !== x) { par.set(x, par.get(par.get(x))); x = par.get(x); } return x; }, uni = (a, b) => par.set(find(a), find(b));
@@ -108,7 +113,7 @@ export function cleanParts(item, keep = null, {floaterMax = 3, touch = .15} = {}
   const floaters = []; for (const list of comp.values()) { const lo = [0, 1, 2].map(q => Math.min(...list.map(b => b.mn[q]))), hi = [0, 1, 2].map(q => Math.max(...list.map(b => b.mx[q])));
     if (Math.max(...hi.map((v, q) => v - lo[q])) <= floaterMax && list.length < rest.length / 2) floaters.push(...list); }
   const drop = new Set([...baseSet, ...floaters.map(b => b.i)]);
-  return {keep: B.map(b => b.i).filter(i => !drop.has(i)), base: base.map(b => ({name: b.name, parent: b.parent, size: b.size.map(v => +v.toFixed(1)), color: b.color})), floaters: floaters.length,
+  return {keep: B.map(b => b.i).filter(i => !drop.has(i)), inner: inner.map(b => b.i), innerNames: inner.map(b => ({name: b.name, parent: b.parent, size: b.size.map(v => +v.toFixed(1))})), base: base.map(b => ({name: b.name, parent: b.parent, size: b.size.map(v => +v.toFixed(1)), color: b.color})), floaters: floaters.length,
     floaterNames: [...new Set(floaters.map(b => b.name))].slice(0, 8)};
 }
 
@@ -213,6 +218,7 @@ export function bobAt(i, t, seed = 3) { const h = x => { const v = Math.sin((i +
   const ph = h(1) * 6.283, w = .55 + .35 * h(2); return {heave: .18 * Math.sin(w * t + ph), roll: .012 * Math.sin(w * .8 * t + ph * 1.7), pitch: .006 * Math.sin(w * 1.1 * t + ph * .6)}; }
 // the whole fleet from the measured (scaled) model sizes: dims[m] = {L, B} per model
 export function shipFleet(P, dims) {
+  if (P.petal) return petalFleet(P, dims);
   if (P.rows) return townFleet(P, dims);
   const D = {L: Math.max(...dims.map(d => d.L)), B: Math.max(...dims.map(d => d.B))}, sp = archSpiral(P, D), ropes0 = fleetRopes(sp.ships, P);
   const models = assignModels(sp.ships.length, ropes0, dims.length, P.heroShip ?? null), sd = models.map(m => dims[m]);
@@ -306,4 +312,56 @@ export function clusterDecimate(P, idx, cell) {
 export function lodNear(ships, cam, near = SHIPKIT.lod.near, reach = 0) {
   const o = ships.map((s, i) => ({i, d: Math.hypot(s.at[0] - cam[0], s.at[1] - cam[2])})).sort((a, b) => a.d - b.d);
   return new Set(o.filter((x, k) => k < near || x.d < reach).map(x => x.i));
+}
+
+// ---- SHIP-1c PETAL TOWN (owner prompt, exact geometry): the STERN line of the fleet is an Archimedean spiral r = r0 + b·θ, r0 ≈ 70, arm spacing
+// 2πb = longest hull + openWater (40 studs of open water between a bow and the sterns of the next arm). Ships lie BEAM TO BEAM along the arm, bows
+// pointing radially OUTWARD (petals): each hull's stern centre sits on the spiral, its long axis radial. The next hull's angle is the smallest θ at which
+// the two hull rectangles (overall length × hull beam) are `gap` (6–8) studs apart: the wedge between radial hulls is narrowest at the sterns, so the
+// gap is exact there and opens toward the bows. Models cycle along the arm (hero = model 0), so arm neighbours always differ.
+export function rectCorners(s) { const y = s.yaw * Math.PI / 180, f = [Math.sin(y), Math.cos(y)], p = [Math.cos(y), -Math.sin(y)], a = s.L / 2, b = s.B / 2;
+  return [[a, b], [a, -b], [-a, -b], [-a, b]].map(([u, v]) => [s.at[0] + f[0] * u + p[0] * v, s.at[1] + f[1] * u + p[1] * v]); }
+const segPt = (p, a, b) => { const d = [b[0] - a[0], b[1] - a[1]], l2 = d[0] * d[0] + d[1] * d[1], t = l2 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1]) / l2)) : 0;
+  return Math.hypot(p[0] - a[0] - t * d[0], p[1] - a[1] - t * d[1]); };
+// minimum distance between two hull rectangles {at, yaw, L, B} (0 when they overlap)
+export function rectDist(a, b) { if (obbOverlap(a, b)) return 0; const A = rectCorners(a), B = rectCorners(b); let m = Infinity;
+  for (const [P, Q] of [[A, B], [B, A]]) for (const p of P) for (let k = 0; k < 4; k++) m = Math.min(m, segPt(p, Q[k], Q[(k + 1) % 4])); return m; }
+export function petalShip(P, b, th, d) { const r = P.r0 + b * th, a = th + (P.phase ?? 0), u = [Math.cos(a), Math.sin(a)], c = r + d.L / 2;
+  return {at: [P.at[0] + u[0] * c, P.at[1] + u[1] * c], yaw: Math.atan2(u[0], u[1]) * 180 / Math.PI, r, rc: c, theta: a, th, L: d.L, B: d.B}; }
+export function petalLayout(P, dims) {
+  const Lmax = Math.max(...dims.map(d => d.L)), b = (Lmax + P.openWater) / (2 * Math.PI), R = rng(P.seed ?? 7), k = dims.length, hero = P.heroShip ?? 0;
+  const model = i => (((i - hero) % k) + k) % k, ships = [], gaps = [];
+  let th = 0;
+  for (let i = 0; i < P.n; i++) { const d = dims[model(i)];
+    if (i > 0) { const prev = ships[i - 1], g = P.gap[0] + (P.gap[1] - P.gap[0]) * R(), at = t => rectDist(prev, petalShip(P, b, t, d));
+      let lo = prev.th, hi = prev.th + .01; while (at(hi) < g) { lo = hi; hi += .01; }   // coarse step, then bisect to the exact gap
+      for (let it = 0; it < 40; it++) { const m = (lo + hi) / 2; if (at(m) < g) lo = m; else hi = m; } th = hi; gaps.push(+at(th).toFixed(2)); }
+    ships.push({i, model: model(i), ...petalShip(P, b, th, d), s: th}); }
+  return {ships, b, gaps};
+}
+// ropes: `perGap` across every beam gap along the arm (varied u + crossing angles); `between` = every k-th ship of the outer turn ties its stern to the
+// bow of the nearest ship one turn in (crossing the open water); fix-up to ≥ minPer per ship, preferring a partner of another model
+export function petalRopes(ships, P) {
+  const R = rng((P.seed ?? 7) * 31 + 9), ropes = [], key = new Set(), has = (a, b) => key.has(Math.min(a, b) + ':' + Math.max(a, b)), add = (a, b, r) => { ropes.push({a, b, ...r}); key.add(Math.min(a, b) + ':' + Math.max(a, b)); };
+  const side = (A, B) => { const y = A.yaw * Math.PI / 180, p = [Math.cos(y), -Math.sin(y)]; return Math.sign((B.at[0] - A.at[0]) * p[0] + (B.at[1] - A.at[1]) * p[1]) || 1; };
+  const across = (a, b, k) => { const A = ships[a], B = ships[b]; for (let j = 0; j < k; j++) { const u = -.7 + 1.1 * (j + .15 + R() * .7) / k, du = (R() - .5) * .6;
+    add(a, b, {kind: 'across', from: [u, side(A, B) * .97, 1], to: [Math.max(-.85, Math.min(.85, u + du)), side(B, A) * .97, 1]}); } };
+  for (let i = 1; i < ships.length; i++) across(i - 1, i, P.ropes?.perGap ?? 2);
+  const every = P.ropes?.betweenEvery ?? 3; let n = 0;
+  for (const s of ships) { if (s.th < 2 * Math.PI) continue;
+    const near = ships.filter(q => Math.abs(q.th - (s.th - 2 * Math.PI)) < .6).sort((x, y) => Math.abs(x.th - (s.th - 2 * Math.PI)) - Math.abs(y.th - (s.th - 2 * Math.PI)));
+    const q = near.slice(0, 2).find(x => x.model !== s.model); if (!q || n++ % every) continue;
+    add(s.i, q.i, {kind: 'between', from: [-.97, (R() - .5) * .6, 1], to: [.9, (R() - .5) * .6, 1]}); }
+  const per = () => { const c = Array(ships.length).fill(0); for (const r of ropes) { c[r.a]++; c[r.b]++; } return c; };
+  let c = per(); for (let i = 0; i < ships.length; i++) while (c[i] < (P.ropes?.minPer ?? 3)) { const A = ships[i];
+    const o = ships.filter(B => B.i !== i).map(B => ({B, d: Math.hypot(B.at[0] - A.at[0], B.at[1] - A.at[1])})).sort((x, y) => x.d - y.d);
+    const pick = o.find(x => !has(i, x.B.i) && x.B.model !== A.model) ?? o.find(x => x.B.model !== A.model) ?? o[0]; across(i, pick.B.i, 1); c = per(); }
+  return ropes;
+}
+export function petalFleet(P, dims) {
+  const lay = petalLayout(P, dims), ships = lay.ships, ropes = petalRopes(ships, P), models = ships.map(s => s.model), sd = models.map(m => dims[m]);
+  const last = ships.at(-1), turns = last.th / (2 * Math.PI), rOuter = Math.max(...ships.map(s => s.r + s.L));
+  return {ships, ropes, models, dims: sd, b: +lay.b.toFixed(3), r0: P.r0, armSpacing: +(2 * Math.PI * lay.b).toFixed(2), pitch: +(2 * Math.PI * lay.b).toFixed(2), spacing: null,
+    turns: +turns.toFixed(3), rArmEnd: +last.r.toFixed(1), rOuter: +rOuter.toFixed(1), gaps: {min: Math.min(...lay.gaps), max: Math.max(...lay.gaps)},
+    overlaps: hullOverlaps(ships, sd), dress: dressing(ships.length, ropes, P.seed ?? 11), clashes: neighbourClashes(models, ropes), spokes: spokeStats(ships, sd, ropes, P.at)};
 }

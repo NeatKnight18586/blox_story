@@ -1,5 +1,5 @@
 {
- "_doc": "SHIP-1b fleet review (engine/fixtures/fleet). F1 = the 70-degree high oblique with the fog line at the top (dusk + night; the driver also renders F1 dusk at phone width 390 px); HERO34 = the hero ship (FLEET.spiralShips.heroShip, Working Pirate Ship) 3/4 close with 10 R6 placeholders; DECK = eye height on the hero deck across to the side-by-side neighbours; ROPE = along a ship-to-ship rope. camLocal / aimLocal = hero hull frame (x port, y up from the waterline, z bow, studs). Round 2 (owner review of run 47476386079): layout spiralTown (2 ships wide, beam to beam, 2 turns, outer radius 250); F1 high shots feed only the one high lantern per ship to the water and skip hull reflections (sub-pixel there) for speed; flight 60 fps.",
+ "_doc": "SHIP-1b fleet review (engine/fixtures/fleet). F1 = the 70-degree high oblique with the fog line at the top (dusk + night; the driver also renders F1 dusk at phone width 390 px); HERO34 = the hero ship (FLEET.spiralShips.heroShip, Working Pirate Ship) 3/4 close with 10 R6 placeholders; DECK = eye height on the hero deck across to the side-by-side neighbours; ROPE = along a ship-to-ship rope. camLocal / aimLocal = hero hull frame (x port, y up from the waterline, z bow, studs). Round 2 (owner review of run 47476386079): layout spiralTown (2 ships wide, beam to beam, 2 turns, outer radius 250); F1 high shots feed only the one high lantern per ship to the water and skip hull reflections (sub-pixel there) for speed; flight 60 fps. SHIP-1c (owner, plan B = farm renders the candidates): layout spiralPetal (exact Archimedean stern line r = 70 + b theta, 2 pi b = longest hull + 40, beam to beam 6-8 studs, bows radially outward); every close camera comes from the 9 numbered candidates of its kind (engine/fixtures/fleet/fleet.js CANDS, gate: >= 3 studs from any mesh, not inside a hull, subject >= 25 %); `cand: [kind, 'best' | index]` = the best-guess pick until the owner picks. F1 = 3 framings with the town filling 70 % of the frame width (fog solved from the distance).",
  "ocean": {
   "sea": "calm",
   "level": 0,
@@ -31,26 +31,16 @@
    "swirl": {
     "strength": 0.2
    },
-   "pyaw": [
-    [
-     0,
-     883,
-     321
-    ],
-    -70,
-    0
-   ],
-   "fov": 60,
-   "fog": {
-    "near": 700,
-    "far": 1030
-   },
    "lanterns": "high",
    "hullRefl": false,
    "cheapRefl": true,
    "reach": [
     26,
     9
+   ],
+   "cand": [
+    "F1",
+    1
    ]
   },
   {
@@ -60,26 +50,16 @@
    "swirl": {
     "strength": 0.2
    },
-   "pyaw": [
-    [
-     0,
-     883,
-     321
-    ],
-    -70,
-    0
-   ],
-   "fov": 60,
-   "fog": {
-    "near": 700,
-    "far": 1030
-   },
    "lanterns": "high",
    "hullRefl": false,
    "cheapRefl": true,
    "reach": [
     26,
     9
+   ],
+   "cand": [
+    "F1",
+    1
    ]
   },
   {
@@ -89,17 +69,10 @@
    "swirl": {
     "strength": 0.2
    },
-   "camLocal": [
-    40,
-    34,
-    66
-   ],
-   "aimLocal": [
-    0,
-    7,
-    0
-   ],
-   "fov": 50
+   "cand": [
+    "HERO34",
+    "best"
+   ]
   },
   {
    "id": "DECK",
@@ -108,11 +81,10 @@
    "swirl": {
     "strength": 0.2
    },
-   "deckEye": [
-    0.1,
-    0.0
-   ],
-   "fov": 62
+   "cand": [
+    "DECK",
+    "best"
+   ]
   },
   {
    "id": "ROPE",
@@ -121,12 +93,10 @@
    "swirl": {
     "strength": 0.2
    },
-   "ropeView": [
-    0,
-    1.5,
-    4.6
-   ],
-   "fov": 58
+   "cand": [
+    "ROPE",
+    "best"
+   ]
   }
  ],
  "flight": {
@@ -168,6 +138,6 @@
    10
   ]
  },
- "layout": "spiralTown",
+ "layout": "spiralPetal",
  "lodCells": 110
 }

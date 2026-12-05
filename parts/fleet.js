@@ -14,6 +14,10 @@ export const FLEET = {
   // (parts/shipkit.js townFleet: slots along the arm, hull-overlap test widens the gap until no hulls touch; ropes across every beam gap + along the arm)
   spiralTown: {n: 45, rows: 2, turns: 2, rOut: 250, gapK: .4, gapL: 6, at: [0, 0], phase: 0, yawJitter: 1.5, seed: 7, heroShip: 12,
     ropes: {minPer: 3, sag: 1.6, thick: .45, color: '#1b1612'}},
+  // SHIP-1c (owner, exact geometry): the PETAL TOWN. Stern line on r = r0 + b·θ (r0 70), 2πb = longest hull + openWater; ships beam to beam along the arm,
+  // gap 6–8 studs (exact at the sterns), bows radially OUTWARD; ropes across every gap (perGap) + a few between arms (parts/shipkit.js petalFleet)
+  spiralPetal: {petal: true, n: 45, r0: 70, openWater: 40, gap: [6, 8], at: [0, 0], phase: 0, seed: 7, heroShip: 12,
+    ropes: {perGap: 2, betweenEvery: 3, minPer: 3, sag: 1.2, thick: .45, color: '#1b1612'}},
 };
 
 const rng = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };

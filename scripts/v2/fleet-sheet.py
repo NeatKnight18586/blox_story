@@ -45,7 +45,8 @@ def main():
     print("sheet", a.out, s.size)
     if a.grid:
         frames = sorted(glob.glob(os.path.join(a.flight or "", "F*.png"))) if a.flight else []
-        keys = [os.path.join(a.stills, k + ".png") for k in ["F1_dusk", "F1_night"]] + [frames[len(frames) // 2]] * bool(frames) + [os.path.join(a.stills, k + ".png") for k in ROW2]
+        mid = [frames[len(frames) // 2]] if frames else [os.path.join(a.stills, "F1_dusk_phone.png")]   # SHIP-1c: no drift this round
+        keys = [os.path.join(a.stills, k + ".png") for k in ["F1_dusk", "F1_night"]] + mid + [os.path.join(a.stills, k + ".png") for k in ROW2]
         keys = [k for k in keys if os.path.exists(k)][:6]
         g = Image.new("RGB", (TW * 3, TH * 2), (17, 17, 17))
         for i, k in enumerate(keys):

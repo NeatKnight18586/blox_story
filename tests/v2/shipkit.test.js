@@ -112,3 +112,22 @@ test('round 2 spiral town: 1.5–2 turns, outer radius ≤ 250, beam-to-beam gap
   assert.equal(F.models[FLEET.spiralTown.heroShip], 0); assert.ok(F.spokes.radialShare < .15);
   const R = floatCheck(oceanState({sea: 'calm'}), F.ships, F.dims.map(() => ({L: 78, B: 16, draft: 4, free: 6})), {floatPose, hullPoint, heightAt}); assert.equal(R.bad, 0);
 });
+
+test('SHIP-1c petal town: exact Archimedean stern line, beam to beam 6–8 studs, bows radially outward, ≥ 3 ropes, no clashes, floats', () => {
+  const dims = [{L: 108.47, B: 15.81}, {L: 101.4, B: 22.45}, {L: 106.34, B: 15.93}], P = FLEET.spiralPetal, F = shipFleet(P, dims);
+  assert.equal(F.ships.length, 45); assert.equal(F.r0, 70); assert.ok(Math.abs(2 * Math.PI * F.b - (108.47 + 40)) < .01, 'arm spacing = longest hull + 40');
+  assert.ok(F.gaps.min >= 6 - 1e-6 && F.gaps.max <= 8 + 1e-6, JSON.stringify(F.gaps)); assert.equal(F.overlaps.length, 0); assert.deepEqual(F.clashes, []);
+  for (const s of F.ships) { const b = [Math.sin(s.yaw * Math.PI / 180), Math.cos(s.yaw * Math.PI / 180)], o = [s.at[0] / Math.hypot(...s.at), s.at[1] / Math.hypot(...s.at)];
+    assert.ok(b[0] * o[0] + b[1] * o[1] > .999, 'bow radially outward'); assert.ok(Math.abs(s.r - (70 + F.b * s.th)) < .02, 'stern on the spiral'); }
+  for (let i = 1; i < F.ships.length; i++) assert.notEqual(F.models[i], F.models[i - 1]);
+  assert.equal(F.models[P.heroShip], 0); assert.ok(Math.min(...ropesPerShip(45, F.ropes)) >= 3); assert.ok(F.ropes.some(r => r.kind === 'between'));
+  const R = floatCheck(oceanState({sea: 'calm'}), F.ships, F.models.map(m => ({L: 78, B: dims[m].B, draft: 4.1, free: 6.2})), {floatPose, hullPoint, heightAt});
+  assert.equal(R.bad, 0, JSON.stringify(R));
+});
+
+test('SHIP-1c clean-up: a flat slab INSIDE the hull is a deck (kept, reported as inner), only a footprint-wide plate is a base', () => {
+  const ship = toyShip(), slab = box([30, .3, 11], [0, 1.5, 0], [.5, .35, .25], {name: 'Smooth Block Model'}), plate = box([120, .4, 60], [0, .5, 0], [.1, .2, .3], {name: 'Plate'});
+  const C = cleanParts({meshes: [...ship.meshes, slab, plate]}, null, {wholeBase: true});
+  assert.ok(C.keep.includes(ship.meshes.length), 'deck slab kept'); assert.ok(!C.keep.includes(ship.meshes.length + 1), 'plate dropped');
+  const D = cleanParts({meshes: [...ship.meshes, slab]}, null, {wholeBase: true}); assert.ok(D.keep.includes(ship.meshes.length)); assert.deepEqual(D.inner, [ship.meshes.length]); assert.equal(D.base.length, 0);
+});
