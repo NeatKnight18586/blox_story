@@ -1,2 +1,2 @@
 kraken force
-# KRAKEN-1b tentacle look-dev: 2 view shards (turntable, suckers macro, eye x3, D = H4 + arm beside the hero + phone 390, E = wrap round a neighbour mast) + 18 motion shards (360 frames 1080x1920 60 fps)
+# KRAKEN-1c fix round: 2 view shards (turntable, suckers macro, eye x3, D = arm at the hero bow + phone 390, E = wrap close; views-0 also renders the 6 measured camera candidates per shot) + 18 motion shards (360 frames 1080x1920 60 fps)

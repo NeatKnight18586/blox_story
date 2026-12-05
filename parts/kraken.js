@@ -12,9 +12,11 @@
 
 export const KRAKEN = {
   scale: {deckL: 101.4, beam: 34.13, lengthK: 3, tipR: .32, tipFrom: .7, sub: 4},   // sub: joints per rig bone   // length = lengthK × deckL; base radius = beam / 2; fine tip: the rig taper × a falloff from tipFrom to the tip
-  mesh: {rings: 440, seg: 56},
-  skin: {top: '#4e3b40', flank: '#5f4a45', under: '#b3a29b', tip: '#47373a', mottle: .16, roughness: .3, clearcoat: 1, clearcoatRoughness: .09, sheen: .45, sheenRoughness: .45, sheenColor: '#a08f90', normalScale: .6, envMapIntensity: 1},
-  suckers: {rowDeg: 27, k: .24, gap: 1.18, from: .05, to: .965, h: .5, colour: '#c8b3ab', cup: '#7f6662', roughness: .38, clearcoat: .8, seg: 14},
+  mesh: {rings: 720, seg: 112},   // KRAKEN-1c: no visible facets
+  // KRAKEN-1c (owner): deep plum / red-brown albedo (#4a2430 … #6b3a3a), paler mauve underside + suckers, wet (roughness .25–.35 + clearcoat); no sheen (it lit the
+  // grazing edges pale lavender under the bright sunset sky); reads as a DARK silhouette against the sky and the sails
+  skin: {top: '#381822', flank: '#4a2430', under: '#523240', tip: '#30161d', mottle: .12, roughness: .3, clearcoat: .3, clearcoatRoughness: .25, specularIntensity: .25, sheen: 0, sheenRoughness: .5, sheenColor: '#000000', normalScale: .55, envMapIntensity: .25},
+  suckers: {rowDeg: 21, k: .26, gap: 1.12, from: .05, to: .965, h: .5, colour: '#5a3a46', cup: '#2a1219', roughness: .27, clearcoat: .8, specularIntensity: .3, envMapIntensity: .3, seg: 28},   // round cups, raised rim, darker inside, wet
   // FK parameter poses: out = fraction of the length above the water, lean (deg from vertical toward `yaw`), curl (total bend deg, weights (i+1)^bias toward the tip),
   // twist (deg the bend axis turns along the chain = 3D coil), sway (deg, travelling wave), swayHz
   motion: {
@@ -27,7 +29,9 @@ export const KRAKEN = {
     pick:  {dur: 1.2, ease: 'inOut', kind: 'pick', tipCurl: 40},
   },
   swayHz: .35,
-  eye: {r: 7.5, iris: '#ffa21c', irisHDR: 2.4, irisAlpha: .5, pupilW: .07, pupilH: .78, sclera: '#d6c39a', vein: '#a86a4e', rise: .42, lidOpen: 52, lidLow: 38, lookMax: 35, mound: [2.4, 1.05, 2.1]},
+  // KRAKEN-1c eye (real octopus): no white sclera (the ball outside the iris is dark plum-bronze), amber / gold iris with fine radial fibres + soft glow,
+  // HORIZONTAL bar pupil, wet cornea; it sits in a raised turret of the same skin with wrinkle folds; the lids are skin and close from top + bottom
+  eye: {r: 7.5, iris: '#e8961c', iris2: '#ffc24a', irisHDR: 1.7, irisAlpha: .72, pupilW: .1, pupilH: .62, sclera: '#3a2026', fleck: '#8a5a2a', rise: .42, lidOpen: 80, lidLow: 74, lookMax: 30, mound: [2.6, 1.15, 2.3]},
   water: {step: .2, life: 5, minSpeed: 5, entry: 1.6, foamK: 1.35, foamA: .85},
 };
 
@@ -219,18 +223,19 @@ function skinNormalMap(T, size = 512) {   // wrinkles (ridges ACROSS the arm: ca
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) { const dx = (H(x + 1, y) - H(x - 1, y)) * 6, dy = (H(x, y + 1) - H(x, y - 1)) * 6, l = Math.hypot(dx, dy, 1), i = (y * size + x) * 4;
     img.data[i] = (-dx / l * .5 + .5) * 255; img.data[i + 1] = (-dy / l * .5 + .5) * 255; img.data[i + 2] = (1 / l * .5 + .5) * 255; img.data[i + 3] = 255; }
   x2.putImageData(img, 0, 0); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t; }
-function eyeTextures(T, E, size = 1024) {   // equirect on a sphere whose pole looks down +z: iris disc + slit pupil at v ≈ 0
+function eyeTextures(T, E, size = 1024) {   // equirect on a sphere whose pole looks down +z (X = horizontal, Y = vertical near the pole): iris disc + horizontal bar pupil
   const c = document.createElement('canvas'), e = document.createElement('canvas'); c.width = e.width = size; c.height = e.height = size / 2;
   const x = c.getContext('2d'), xe = e.getContext('2d'), img = x.createImageData(size, size / 2), ime = xe.createImageData(size, size / 2), H = size / 2;
-  const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)], sc = hex(E.sclera), ir = hex(E.iris), vn = hex(E.vein), nz = noiseCanvas(256, 5, 4);
-  for (let py = 0; py < H; py++) for (let px = 0; px < size; px++) { const al = (py + .5) / H * Math.PI, az = (px + .5) / size * 2 * Math.PI, X = al * Math.cos(az), Y = al * Math.sin(az), i = (py * size + px) * 4;
-    const ri = E.irisAlpha, rr = al / ri, nzv = nz[(Math.floor(az / (2 * Math.PI) * 256 * 4) % 256) * 256 + Math.floor(clamp(rr) * 255)];
-    let col = sc.slice(), em = [0, 0, 0];
-    { const v = nz[(py % 256) * 256 + (px % 256)], vein = Math.max(0, 1 - Math.abs(Math.sin(az * 9 + al * 6 + v * 5)) * 9) * sm(clamp((al - ri) / .9)) * .55; col = col.map((c0, k) => lerp(c0, vn[k], vein + .25 * sm(clamp((al - 1.6) / 1.4)))); }
-    if (rr < 1.06) { const limb = sm(clamp((rr - .86) / .2)), stri = .7 + .5 * nzv, base = ir.map(c0 => c0 * stri), m = sm(clamp((1.06 - rr) / .06));
-      col = col.map((c0, k) => lerp(c0, lerp(base[k], base[k] * .25, limb), m)); const g = E.irisHDR * (1 - limb * .8) * (.6 + .4 * nzv) * m; em = ir.map(c0 => c0 * g / E.irisHDR); }
-    const pw = E.pupilW * ri * (1 - .85 * (Y / (E.pupilH * ri)) ** 2), inP = Math.abs(Y) < E.pupilH * ri && Math.abs(X) < Math.max(0, pw);
-    if (inP) { col = [6, 4, 3]; em = [0, 0, 0]; }
+  const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)], sc = hex(E.sclera), fl = hex(E.fleck), ir = hex(E.iris), ir2 = hex(E.iris2), nz = noiseCanvas(256, 5, 5), fib = noiseCanvas(256, 17, 3);
+  for (let py = 0; py < H; py++) for (let px = 0; px < size; px++) { const al = (py + .5) / H * Math.PI, az = (px + .5) / size * 2 * Math.PI, X = -al * Math.cos(az), Y = -al * Math.sin(az), i = (py * size + px) * 4;
+    const ri = E.irisAlpha, rr = al / ri, n0 = nz[(py % 256) * 256 + (px % 256)];
+    // outside the iris: dark plum-bronze, mottled, bronze flecks toward the iris (no white)
+    const fk = sm(clamp(1 - (rr - 1) / .7)) * clamp((n0 - .45) * 3); let col = sc.map((c0, k) => lerp(c0 * (.75 + .5 * n0), fl[k], .55 * fk)), em = [0, 0, 0];
+    if (rr < 1.04) { const f = fib[(Math.floor(az / (2 * Math.PI) * 256 * 3) % 256) * 256 + Math.floor(clamp(rr) * 255)], f2 = fib[(Math.floor(az / (2 * Math.PI) * 256 * 9) % 256) * 256 + Math.floor(clamp(rr) * 200)];
+      const fibre = .55 + .45 * f * (.6 + .4 * f2), limb = sm(clamp((rr - .82) / .2)), m = sm(clamp((1.04 - rr) / .05)), base = ir.map((c0, k) => lerp(c0, ir2[k], sm(clamp(1 - rr * 1.2)) * .8) * fibre);
+      col = col.map((c0, k) => lerp(c0, lerp(base[k], base[k] * .3, limb), m)); const g = (1 - limb * .85) * fibre * m; em = base.map(c0 => c0 * g); }
+    const L = E.pupilH * ri, pw = E.pupilW * ri * (1 - .55 * (X / L) ** 4) + .012, inP = Math.abs(X) < L && Math.abs(Y) < Math.max(0, pw);   // horizontal bar, rounded ends
+    if (inP) { col = [5, 3, 4]; em = [0, 0, 0]; }
     img.data.set([...col.map(v => clamp(v, 0, 255)), 255], i); ime.data.set([...em.map(v => clamp(v, 0, 255)), 255], i); }
   x.putImageData(img, 0, 0); xe.putImageData(ime, 0, 0); const m = new T.CanvasTexture(c), me = new T.CanvasTexture(e); m.colorSpace = me.colorSpace = T.SRGBColorSpace; m.anisotropy = me.anisotropy = 8; return {map: m, emissive: me}; }
 
@@ -238,8 +243,8 @@ export function createKraken(T, {arm, patch = m => m, opts = {}} = {}) {
   const spec = armSpec(arm, opts.scale), K = KRAKEN, group = new T.Group(); group.name = 'kraken';
   const nmap = skinNormalMap(T), C = h => new T.Color(h);
   const skin = patch(new T.MeshPhysicalMaterial({vertexColors: true, roughness: K.skin.roughness, metalness: 0, clearcoat: K.skin.clearcoat, clearcoatRoughness: K.skin.clearcoatRoughness, sheen: K.skin.sheen, sheenRoughness: K.skin.sheenRoughness, sheenColor: C(K.skin.sheenColor),
-    normalMap: nmap, normalScale: new T.Vector2(K.skin.normalScale, K.skin.normalScale), envMapIntensity: K.skin.envMapIntensity}));
-  const suckMat = patch(new T.MeshPhysicalMaterial({vertexColors: true, roughness: K.suckers.roughness, clearcoat: K.suckers.clearcoat, clearcoatRoughness: .12, sheen: .3, sheenColor: C('#e0b0a8'), envMapIntensity: 1}));
+    normalMap: nmap, normalScale: new T.Vector2(K.skin.normalScale, K.skin.normalScale), envMapIntensity: K.skin.envMapIntensity, specularIntensity: K.skin.specularIntensity}));
+  const suckMat = patch(new T.MeshPhysicalMaterial({vertexColors: true, roughness: K.suckers.roughness, clearcoat: K.suckers.clearcoat, clearcoatRoughness: .14, specularIntensity: K.suckers.specularIntensity, envMapIntensity: K.suckers.envMapIntensity}));
   const tents = [];
   function tentacle(name = 'arm') {
     const RN = K.mesh.rings, SG = K.mesh.seg, nv = RN * (SG + 1), pos = new Float32Array(nv * 3), col = new Float32Array(nv * 3), uv = new Float32Array(nv * 2), idx = [];
@@ -254,11 +259,11 @@ export function createKraken(T, {arm, patch = m => m, opts = {}} = {}) {
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('color', new T.BufferAttribute(col, 3)); g.setAttribute('uv', new T.BufferAttribute(uv, 2)); g.setIndex(idx);
     const mesh = new T.Mesh(g, skin); mesh.frustumCulled = false; mesh.name = name; group.add(mesh);
     // suckers: a lathe cup per sucker (ρ, h in sucker radii), vertices stored as (s, θ, h, du) and swept with the arm
-    const lay = suckerLayout(spec), PR = [[1.08, -.15], [1.02, .2], [.96, .42], [.84, .5], [.66, .42], [.5, .2], [.3, .1], [0, .08]], SS = K.suckers.seg, per = PR.length * SS;
+    const lay = suckerLayout(spec), PR = [[1.14, -.22], [1.1, .02], [1.05, .22], [1.0, .37], [.95, .48], [.88, .55], [.8, .565], [.72, .53], [.65, .45], [.58, .33], [.48, .2], [.36, .12], [.22, .085], [0, .075]], SS = K.suckers.seg, per = PR.length * SS;   // round cup: flared base, raised rounded rim, deep darker cup
     const sp = new Float32Array(lay.length * per * 3), sc = new Float32Array(lay.length * per * 3), prm = new Float32Array(lay.length * per * 4), sidx = [], rim = C(K.suckers.colour), cup = C(K.suckers.cup);
     lay.forEach((q, j) => { const R = radiusAt(spec, q.s), pf = profileAt(spec, q.s, q.th);
       for (let a = 0; a < PR.length; a++) for (let b = 0; b < SS; b++) { const v = j * per + a * SS + b, ang = b / SS * 2 * Math.PI, rho = PR[a][0] * q.a, du = rho * Math.cos(ang), dv = rho * Math.sin(ang);
-        prm.set([q.s, q.th + dv / (R * pf), PR[a][1] * q.a * K.suckers.h * 2, du], v * 4); tmp.copy(rim).lerp(cup, sm(clamp((.7 - PR[a][0]) / .5))); sc.set([tmp.r, tmp.g, tmp.b], v * 3); }
+        prm.set([q.s, q.th + dv / (R * pf), PR[a][1] * q.a * K.suckers.h * 2, du], v * 4); tmp.copy(rim).lerp(cup, sm(clamp((.74 - PR[a][0]) / .4))).multiplyScalar(PR[a][0] > .74 ? 1 + .12 * sm(clamp((PR[a][1] - .3) / .25)) : 1); sc.set([tmp.r, tmp.g, tmp.b], v * 3); }
       for (let a = 0; a < PR.length - 1; a++) for (let b = 0; b < SS; b++) { const p = j * per + a * SS, b1 = (b + 1) % SS; sidx.push(p + b, p + SS + b, p + b1, p + b1, p + SS + b, p + SS + b1); } });
     const sg = new T.BufferGeometry(); sg.setAttribute('position', new T.BufferAttribute(sp, 3)); sg.setAttribute('color', new T.BufferAttribute(sc, 3)); sg.setIndex(sidx);
     const smesh = new T.Mesh(sg, suckMat); smesh.frustumCulled = false; smesh.name = name + '-suckers'; group.add(smesh);
@@ -268,6 +273,7 @@ export function createKraken(T, {arm, patch = m => m, opts = {}} = {}) {
       set(J) { F = spine(spec, J, RN); for (let r = 0; r < RN; r++) { const f = F[r]; for (let k = 0; k <= SG; k++) { const th = k / SG * 2 * Math.PI, rr = f.r * pf[r * (SG + 1) + k], c = Math.cos(th), s = Math.sin(th), i = (r * (SG + 1) + k) * 3;
             pos[i] = f.c[0] + (f.n[0] * c + f.b[0] * s) * rr; pos[i + 1] = f.c[1] + (f.n[1] * c + f.b[1] * s) * rr; pos[i + 2] = f.c[2] + (f.n[2] * c + f.b[2] * s) * rr; } }
         g.attributes.position.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingSphere();
+        { const N = g.attributes.normal.array; for (let r = 0; r < RN; r++) { const a0 = r * (SG + 1) * 3, a1 = (r * (SG + 1) + SG) * 3; for (let c = 0; c < 3; c++) { const v = (N[a0 + c] + N[a1 + c]) / 2; N[a0 + c] = N[a1 + c] = v; } } g.attributes.normal.needsUpdate = true; }   // weld the seam normals (no visible seam)
         for (let v = 0; v < sp.length / 3; v++) { const p = surfaceAt(spec, F, prm[v * 4], prm[v * 4 + 1], prm[v * 4 + 2], prm[v * 4 + 3]); sp[v * 3] = p[0]; sp[v * 3 + 1] = p[1]; sp[v * 3 + 2] = p[2]; }
         sg.attributes.position.needsUpdate = true; sg.computeVertexNormals(); sg.computeBoundingSphere(); return F; },
       spine: () => F,
@@ -278,13 +284,21 @@ export function createKraken(T, {arm, patch = m => m, opts = {}} = {}) {
   // ---- the eye: wet sclera + glowing amber iris + slit pupil (texture), two skin lids (blink), a skin mound around it; the ball turns to look
   function eye() {
     const E = K.eye, g = new T.Group(), tx = eyeTextures(T, E), ball = new T.SphereGeometry(E.r, 96, 64); ball.rotateX(Math.PI / 2);   // pole → +z (the iris looks down +z)
-    const em = patch(new T.MeshPhysicalMaterial({map: tx.map, emissiveMap: tx.emissive, emissive: C('#ffffff'), emissiveIntensity: E.irisHDR, roughness: .12, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.1}));
+    const em = patch(new T.MeshPhysicalMaterial({map: tx.map, emissiveMap: tx.emissive, emissive: C('#ffffff'), emissiveIntensity: E.irisHDR, roughness: .2, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 1}));   // the clearcoat = the wet cornea (sun highlight)
     const bm = new T.Mesh(ball, em), pivot = new T.Group(); pivot.add(bm); g.add(pivot);
-    const lidG = new T.SphereGeometry(E.r * 1.07, 72, 24, 0, 2 * Math.PI, 0, Math.PI / 2), up = new T.Mesh(lidG, skin), lo = new T.Mesh(lidG, skin); lo.rotation.x = Math.PI;   // hemispheres: up covers y > 0, lo covers y < 0
-    const lidC = new Float32Array(lidG.attributes.position.count * 3); for (let i = 0; i < lidG.attributes.position.count; i++) lidC.set([.33, .2, .21], i * 3); lidG.setAttribute('color', new T.BufferAttribute(lidC, 3));
+    // skin parts (vertex colour = the skin's top / flank albedo, the shared wet skin material + wrinkle normal map)
+    const tint = (geo, hex, k = 1) => { const c = C(hex), a = new Float32Array(geo.attributes.position.count * 3); for (let i = 0; i < a.length; i += 3) a.set([c.r * k, c.g * k, c.b * k], i); geo.setAttribute('color', new T.BufferAttribute(a, 3)); return geo; };
+    // lids: skin caps (top + bottom) that tuck into the turret wall when open and meet over the eye in a blink
+    const lidG = tint(new T.SphereGeometry(E.r * 1.05, 112, 28, 0, 2 * Math.PI, 0, Math.PI / 2), K.skin.flank), up = new T.Mesh(lidG, skin), lo = new T.Mesh(lidG, skin); lo.rotation.x = Math.PI;
     const pu = new T.Group(), pl = new T.Group(); pu.add(up); pl.add(lo); g.add(pu, pl);
-    const mound = new T.Mesh(new T.SphereGeometry(E.r, 64, 32), skin); mound.scale.set(...E.mound); mound.position.set(0, -E.r * .55, -E.r * .9);
-    const mc = new Float32Array(mound.geometry.attributes.position.count * 3); for (let i = 0; i < mound.geometry.attributes.position.count; i++) mc.set([.36, .21, .22], i * 3); mound.geometry.setAttribute('color', new T.BufferAttribute(mc, 3));
+    // the turret: a raised ring of skin round the eye (lathe about the view axis) with concentric wrinkle folds, its back half sinking into the head mound
+    const PRf = [[3.0, -2.4], [2.85, -1.7], [2.5, -1.05], [2.05, -.52], [1.62, -.1], [1.32, .2], [1.15, .38], [1.08, .44], [1.01, .37], [.97, .2]];
+    const prof = []; for (let k = 0; k < 60; k++) { const f = k / 59 * (PRf.length - 1), i = Math.min(PRf.length - 2, Math.floor(f)), u = f - i; prof.push(new T.Vector2(lerp(PRf[i][0], PRf[i + 1][0], u) * E.r, lerp(PRf[i][1], PRf[i + 1][1], u) * E.r)); }
+    const tg = new T.LatheGeometry(prof, 160); tg.rotateX(Math.PI / 2);
+    { const P = tg.attributes.position, U = tg.attributes.uv; for (let i = 0; i < P.count; i++) { const v = U.getY(i), az = U.getX(i) * 2 * Math.PI, fold = 1 + .045 * Math.sin(v * 46 + 2.5 * Math.sin(az * 5 + v * 9)) * sm(clamp((.92 - v) / .2));
+        P.setX(i, P.getX(i) * fold); P.setY(i, P.getY(i) * fold); U.setXY(i, U.getX(i) * 6, v * 2); } tg.computeVertexNormals(); }
+    const turret = new T.Mesh(tint(tg, K.skin.top), skin); g.add(turret);
+    const mound = new T.Mesh(tint(new T.SphereGeometry(E.r, 96, 48), K.skin.top, .9), skin); mound.scale.set(...E.mound); mound.position.set(0, -E.r * .55, -E.r * 1.5);
     g.add(mound); group.add(g);
     const D = Math.PI / 180;
     return {group: g, ball: bm, mat: em,
