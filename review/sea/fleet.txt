@@ -1,9 +1,38 @@
-stats {"ships":38,"ropes":92,"turns":1.97,"rOuter":245.4,"pitch":55.26900046900961,"spacing":114.46764800000001,"models":"01201201201201200210011201201201201221","clashes":[],"spokes":{"ropes":92,"radialShare":0.011,"hist15":[3,6,20,12,9,42]},"perModel":[{"id":6456929842,"key":"working","trisFull":89664,"trisLod":10461,"lodRatio":0.117,"materials":12,"deck":78,"beam":15.81,"overallL":108.47},{"id":7137210839,"key":"pirate","trisFull":50266,"trisLod":7090,"lodRatio":0.141,"materials":12,"deck":78,"beam":22.45,"overallL":101.4},{"id":453235568,"key":"whitesail","trisFull":84004,"trisLod":63712,"lodRatio":0.758,"materials":13,"deck":78,"beam":15.93,"overallL":106.34}],"droppedTris":0,"oceanTris":122880,"fft":{"n":256},"fftFallback":null,"skyFallback":null,"errors":[]}
-F1_dusk s/frame 4.819 tris 1256254 calls 1047 full 5,20,21,23
+stats {"layout":"spiralPetal","ships":45,"ropes":92,"r0":70,"b":23.629,"armSpacing":148.47,"turns":1.126,"rArmEnd":237.1,"rOuter":343.5,"gaps":{"min":6.02,"max":7.96},"overlaps":0,"models":"012012012012012012012012012012012012012012012","clashes":[],"spokes":{"ropes":92,"radialShare":0.011,"hist15":[2,0,13,27,28,22]},"deckGate":{"figures":22,"figSkipped":0,"maxFootErr":0.017559739499187543,"inside":0,"props":547,"propsUnattached":0,"ropeEnds":{"rail":178,"band":6,"deck":0,"none":0},"verdict":"PASS"},"deckY":[{"key":"working","deckY":6.76,"freeEstimate":6.2},{"key":"pirate","deckY":18.56,"freeEstimate":18.44},{"key":"whitesail","deckY":8.14,"freeEstimate":7.69}],"perModel":[{"id":6456929842,"key":"working","trisFull":89676,"trisLod":23393,"lodRatio":0.261,"materials":12,"deck":78,"beam":15.81,"overallL":108.47},{"id":7137210839,"key":"pirate","trisFull":50266,"trisLod":14622,"lodRatio":0.291,"materials":12,"deck":78,"beam":22.45,"overallL":101.4},{"id":453235568,"key":"whitesail","trisFull":84004,"trisLod":66858,"lodRatio":0.796,"materials":13,"deck":78,"beam":15.93,"overallL":106.34}],"droppedTris":0,"oceanTris":122880,"fft":{"n":256},"fftFallback":null,"skyFallback":null,"errors":[]}
+cand HERO34 1 PASS clear 3.5 inside false subject 0.402  az -35 d 0.85L el 22
+cand HERO34 2 PASS clear 3.5 inside false subject 0.28  az -35 d 1.1L el 32
+cand HERO34 3 FAIL clear 3.5 inside false subject 0.172  az -35 d 1.4L el 45
+cand HERO34 4 PASS clear 3.5 inside false subject 0.339  az 0 d 0.85L el 22
+cand HERO34 5 FAIL clear 3.5 inside false subject 0.2  az 0 d 1.1L el 32
+cand HERO34 6 FAIL clear 3.5 inside false subject 0.114  az 0 d 1.4L el 45
+cand HERO34 7 PASS clear 3.5 inside false subject 0.346  az 35 d 0.85L el 22
+cand HERO34 8 PASS clear 3.5 inside false subject 0.256  az 35 d 1.1L el 32
+cand HERO34 9 FAIL clear 3.5 inside false subject 0.171  az 35 d 1.4L el 45
+cand DECK 1 FAIL clear 0.19 inside false subject 0  du -16 side 1 v 0.85 eye 4.6
+cand DECK 2 FAIL clear 0.82 inside false subject 0.231  du -16 side 1 v 0.6 eye 4.6
+cand DECK 3 FAIL clear 0.45 inside false subject 0  du -16 side 1 v 0.85 eye 6.2
+cand DECK 4 FAIL clear 0.06 inside false subject 0.045  du 16 side -1 v 0.85 eye 4.6
+cand DECK 5 FAIL clear 0.67 inside false subject 0.344  du 16 side -1 v 0.6 eye 4.6
+cand DECK 6 FAIL clear 0.56 inside false subject 0.26  du 16 side -1 v 0.85 eye 6.2
+cand DECK 7 FAIL clear 0.01 inside false subject 0.429  du -8 side -1 v 0.85 eye 4.6
+cand DECK 8 FAIL clear 1.62 inside false subject 0.572  du -8 side 1 v 0.6 eye 5.4
+cand DECK 9 PASS clear 3.05 inside false subject 0.426  du 10 side 1 v 0.75 eye 5.4
+cand ROPE 1 FAIL clear 0.3 inside false subject 0.783  u -0.45 in +4.6
+cand ROPE 2 FAIL clear 0.85 inside false subject 0.789  u -0.45 rail +5.6
+cand ROPE 3 PASS clear 3.5 inside false subject 0.901  u -0.45 gap +3.5
+cand ROPE 4 FAIL clear 0.2 inside false subject 0.526  u -0.05 in +4.6
+cand ROPE 5 FAIL clear 1.06 inside false subject 0.686  u -0.05 rail +5.6
+cand ROPE 6 PASS clear 3.5 inside false subject 0.794  u -0.05 gap +3.5
+cand ROPE 7 FAIL clear 2.16 inside true subject 0.656  u 0.35 in +4.6
+cand ROPE 8 PASS clear 3.03 inside false subject 0.664  u 0.35 rail +5.6
+cand ROPE 9 FAIL clear 0.9 inside false subject 0.773  u 0.35 gap +3.5
+cand F1 1 PASS clear 99 inside false subject 0.064 width 0.7 pitch -90
+cand F1 2 PASS clear 99 inside false subject 0.071 width 0.7 pitch -72
+cand F1 3 PASS clear 99 inside false subject 0.074 width 0.7 pitch -58
+F1_dusk s/frame 5.129 tris 1991122 calls 1590 full 5,6,7,44
 F1_dusk phone 390 x 693
-F1_night s/frame 5.080 tris 1256254 calls 1047 full 5,20,21,23
-HERO34 s/frame 5.284 tris 575871 calls 219 full 10,11,12,30
-DECK s/frame 2.841 tris 416475 calls 114 full 12,13,32,33
-ROPE s/frame 2.233 tris 392995 calls 85 full 12,13,32,33
-flight {"fps":60,"frames":240,"w":1080,"h":1920,"wallSeconds":1465.886,"gpuSPerFrame":6.046,"maxTris":1120806}
-floating (rendered) {"samples":304,"maxOffset":1.325,"maxTiltDeg":3.84,"bad":0,"verdict":"PASS"}
+F1_night s/frame 5.397 tris 1991122 calls 1590 full 5,6,7,44
+HERO34 s/frame 9.919 tris 1050630 calls 606 full 12,13,14,15
+DECK s/frame 9.257 tris 909719 calls 413 full 10,11,12,13
+ROPE s/frame 6.452 tris 456949 calls 78 full 11,12,13,14
+floating (rendered) {"samples":360,"maxOffset":1.446,"maxTiltDeg":3.82,"bad":0,"verdict":"PASS"}
