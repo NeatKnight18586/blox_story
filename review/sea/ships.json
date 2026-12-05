@@ -1,0 +1,232 @@
+{
+ "models": [
+  {
+   "id": 6456929842,
+   "key": "working",
+   "name": "Working Pirate Ship",
+   "role": "hero",
+   "itemName": "Working Pirate Ship",
+   "parts": 3528,
+   "keptParts": 3528,
+   "unionBoxes": 0,
+   "tris": 85752,
+   "prims": 3387,
+   "textured": 0,
+   "before": {
+    "overallL": 315.68,
+    "overallB": 55,
+    "H": 189.9,
+    "deck": 227,
+    "deckB": 46,
+    "r6OnDeck": 45
+   },
+   "scale": 0.3436,
+   "after": {
+    "overallL": 108.47,
+    "overallB": 18.9,
+    "H": 65.25,
+    "deck": 78,
+    "deckB": 15.81,
+    "freeboard": 6.2,
+    "draft": 4.13,
+    "r6OnDeck": 15
+   },
+   "bowBy": "overhang",
+   "heading": -89.98,
+   "removed": {
+    "base": [],
+    "floaters": 0,
+    "floaterNames": []
+   },
+   "keptDeckSlabs": [
+    {
+     "name": "Smooth Block Model",
+     "parent": "Cutter",
+     "size": [
+      44,
+      2.4,
+      99
+     ]
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": 7137210839,
+   "key": "pirate",
+   "name": "Pirate ship",
+   "role": null,
+   "itemName": "Pirate ship",
+   "parts": 2090,
+   "keptParts": 2090,
+   "unionBoxes": 0,
+   "tris": 31138,
+   "prims": 2014,
+   "textured": 1,
+   "before": {
+    "overallL": 182.37,
+    "overallB": 117.13,
+    "H": 214,
+    "deck": 140.28,
+    "deckB": 40.38,
+    "r6OnDeck": 28
+   },
+   "scale": 0.556,
+   "after": {
+    "overallL": 101.4,
+    "overallB": 65.12,
+    "H": 118.98,
+    "deck": 78,
+    "deckB": 22.45,
+    "freeboard": 18.44,
+    "draft": 12.29,
+    "r6OnDeck": 15
+   },
+   "bowBy": "overhang",
+   "heading": 149.78,
+   "removed": {
+    "base": [],
+    "floaters": 0,
+    "floaterNames": []
+   },
+   "keptDeckSlabs": [],
+   "ok": true
+  },
+  {
+   "id": 453235568,
+   "key": "whitesail",
+   "name": "white-sail ship of 453235568",
+   "role": null,
+   "itemName": "Pirate ships (white-sail ship only; the Black Pearl half is dropped)",
+   "parts": 1275,
+   "keptParts": 638,
+   "unionBoxes": 0,
+   "tris": 84004,
+   "prims": 1066,
+   "textured": 64,
+   "before": {
+    "overallL": 160.3,
+    "overallB": 59.47,
+    "H": 122,
+    "deck": 117.58,
+    "deckB": 24.02,
+    "r6OnDeck": 23
+   },
+   "scale": 0.6634,
+   "after": {
+    "overallL": 106.34,
+    "overallB": 39.45,
+    "H": 80.93,
+    "deck": 78,
+    "deckB": 15.93,
+    "freeboard": 7.69,
+    "draft": 5.13,
+    "r6OnDeck": 15
+   },
+   "bowBy": "overhang",
+   "heading": -90.01,
+   "removed": {
+    "base": [],
+    "floaters": 0,
+    "floaterNames": []
+   },
+   "keptDeckSlabs": [],
+   "split": {
+    "why": "whitest sails",
+    "axis": "x",
+    "gap": 3.54,
+    "clusters": [
+     {
+      "parts": 638,
+      "area": 70226.1,
+      "sailLum": 0.853,
+      "parents": [
+       "Sails",
+       "Mast",
+       "SuperStructure",
+       "Cannon",
+       "Hull",
+       "Lamp"
+      ]
+     },
+     {
+      "parts": 637,
+      "area": 69896.9,
+      "sailLum": 0.22,
+      "parents": [
+       "Sails",
+       "Mast",
+       "SuperStructure",
+       "Cannon",
+       "Hull",
+       "Lamp"
+      ]
+     }
+    ]
+   },
+   "wholeModel": {
+    "overallL": 162.95,
+    "overallB": 123.89
+   },
+   "ok": true
+  }
+ ],
+ "gates": {
+  "neighbourDistinct": "PASS",
+  "ropesPerShip": "PASS",
+  "noSpokes": "PASS",
+  "floating": "PASS",
+  "noHullOverlap": "PASS",
+  "deck75": "PASS"
+ },
+ "fleet": {
+  "n": 45,
+  "r0": 70,
+  "b": 23.63,
+  "armSpacing": 148.47,
+  "turns": 1.126,
+  "rArmEnd": 237.1,
+  "rOuter": 343.5,
+  "gaps": {
+   "min": 6.02,
+   "max": 7.96
+  },
+  "ropeKinds": {
+   "across": 89,
+   "between": 3
+  },
+  "pitch": 148.47,
+  "lateral": 0,
+  "overlaps": 0,
+  "spacing": 0,
+  "ropes": 92,
+  "ropesMin": 3,
+  "ropesMax": 6,
+  "spokes": {
+   "ropes": 92,
+   "radialShare": 0.011,
+   "hist15": [
+    2,
+    0,
+    13,
+    27,
+    28,
+    22
+   ]
+  },
+  "models": "012012012012012012012012012012012012012012012",
+  "clashes": [],
+  "perModel": [
+   15,
+   15,
+   15
+  ]
+ },
+ "floating": {
+  "checks": 1800,
+  "bad": 0,
+  "minKeelDepth": 3,
+  "minDeckClear": 4.81
+ },
+ "fail": []
+}

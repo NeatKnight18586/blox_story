@@ -787,5 +787,27 @@
    "u": 129295374216520
   },
   "_r2b": "R2b (owner 2026-12-03): angry = MP28 open shout (own mouth, never the scared teeth MS14); talk_a = MP14 open relaxed; worried + sad eyes = E1 _1 FORWARD pupils (were _3 down-in = cross-eyed); visemes = 6 mouths (rest MS4, mbp MP16, o MP30, a MP14, e MP4, u MP1)."
- }
+ },
+ "ships": [
+  {
+   "id": 6456929842,
+   "name": "Working Pirate Ship",
+   "role": "hero",
+   "source": "store",
+   "use": true
+  },
+  {
+   "id": 7137210839,
+   "name": "Pirate ship",
+   "source": "store",
+   "use": true
+  },
+  {
+   "id": 453235568,
+   "name": "Pirate ships (white-sail ship only; the Black Pearl half is dropped)",
+   "pick": "whiteSail",
+   "source": "store",
+   "use": true
+  }
+ ]
 }

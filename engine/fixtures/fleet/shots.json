@@ -1,0 +1,149 @@
+{
+ "_doc": "SHIP-1b fleet review (engine/fixtures/fleet). F1 = the 70-degree high oblique with the fog line at the top (dusk + night; the driver also renders F1 dusk at phone width 390 px); HERO34 = the hero ship (FLEET.spiralShips.heroShip, Working Pirate Ship) 3/4 close with 10 R6 placeholders; DECK = eye height on the hero deck across to the side-by-side neighbours; ROPE = along a ship-to-ship rope. camLocal / aimLocal = hero hull frame (x port, y up from the waterline, z bow, studs). Round 2 (owner review of run 47476386079): layout spiralTown (2 ships wide, beam to beam, 2 turns, outer radius 250); F1 high shots feed only the one high lantern per ship to the water and skip hull reflections (sub-pixel there) for speed; flight 60 fps. SHIP-1c (owner, plan B = farm renders the candidates): layout spiralPetal (exact Archimedean stern line r = 70 + b theta, 2 pi b = longest hull + 40, beam to beam 6-8 studs, bows radially outward); every close camera comes from the 9 numbered candidates of its kind (engine/fixtures/fleet/fleet.js CANDS, gate: >= 3 studs from any mesh, not inside a hull, subject >= 25 %); `cand: [kind, 'best' | index]` = the best-guess pick until the owner picks. F1 = 3 framings with the town filling 70 % of the frame width (fog solved from the distance). Round 2 (owner picks H4, D5 (override), F3; ROPE redone): F3 = the town >= 85 % of the width; F1_night lanternBoost (halo x3.5, reflected lantern light x3, reach 70) so the lanterns read as a dotted spiral at 390 px; ROPE = 9 new candidates on the hero deck at the rail, eye = deck + 4.5, across the gap at the neighbour with the nearest deck height.",
+ "ocean": {
+  "sea": "calm",
+  "level": 0,
+  "spray": true,
+  "calm": {
+   "at": [
+    0,
+    0
+   ],
+   "radius": 26,
+   "k": 0.3
+  },
+  "fft": {
+   "bake": "renders/cache/ocean/fft-7"
+  },
+  "maxLanterns": 64,
+  "look": {
+   "sat": 0.62,
+   "palette": "volze",
+   "sea1e": true
+  }
+ },
+ "lodNear": 4,
+ "shots": [
+  {
+   "id": "F1_dusk",
+   "light": "dusk",
+   "t": 6.0,
+   "swirl": {
+    "strength": 0.2
+   },
+   "lanterns": "high",
+   "hullRefl": false,
+   "cheapRefl": true,
+   "reach": [
+    26,
+    9
+   ],
+   "cand": [
+    "F1",
+    2
+   ]
+  },
+  {
+   "id": "F1_night",
+   "light": "night",
+   "t": 9.0,
+   "swirl": {
+    "strength": 0.2
+   },
+   "lanterns": "high",
+   "hullRefl": false,
+   "cheapRefl": true,
+   "reach": [
+    70,
+    9
+   ],
+   "cand": [
+    "F1",
+    2
+   ],
+   "lanternBoost": {
+    "halo": 3.5,
+    "I": 3
+   }
+  },
+  {
+   "id": "HERO34",
+   "light": "dusk",
+   "t": 6.0,
+   "swirl": {
+    "strength": 0.2
+   },
+   "cand": [
+    "HERO34",
+    3
+   ]
+  },
+  {
+   "id": "DECK",
+   "light": "dusk",
+   "t": 6.0,
+   "swirl": {
+    "strength": 0.2
+   },
+   "cand": [
+    "DECK",
+    4
+   ],
+   "_override": "owner approved D5 although its clearance gate failed"
+  },
+  {
+   "id": "ROPE",
+   "light": "dusk",
+   "t": 6.0,
+   "swirl": {
+    "strength": 0.2
+   },
+   "cand": [
+    "ROPE",
+    7
+   ],
+   "_override": "owner approved R8 (D-FLEET-CAM: rail / deck cameras >= 0.8 studs from solid parts)"
+  }
+ ],
+ "flight": {
+  "light": "dusk",
+  "fps": 60,
+  "seconds": 4,
+  "t0": 6.0,
+  "fov": 55,
+  "swirl": {
+   "strength": 0.2
+  },
+  "fog": {
+   "near": 560,
+   "far": 860
+  },
+  "from": {
+   "p": [
+    -80,
+    380,
+    222
+   ],
+   "pitch": -62,
+   "yaw": -4
+  },
+  "to": {
+   "p": [
+    80,
+    366,
+    204
+   ],
+   "pitch": -60,
+   "yaw": 4
+  },
+  "lanterns": "high",
+  "hullRefl": false,
+  "cheapRefl": true,
+  "reach": [
+   30,
+   10
+  ]
+ },
+ "layout": "spiralPetal",
+ "lodCells": 110
+}

@@ -1,0 +1,10 @@
+working 6456929842: deck 227 → 78 studs (×0.3436), overall 315.68 × 55 × 189.9 → 108.47 × 18.9 × 65.25, R6 on deck 45 → 15, removed 0 base () + 0 floaters
+pirate 7137210839: deck 140.28 → 78 studs (×0.556), overall 182.37 × 117.13 × 214 → 101.4 × 65.12 × 118.98, R6 on deck 28 → 15, removed 0 base () + 0 floaters
+whitesail 453235568: deck 117.58 → 78 studs (×0.6634), overall 160.3 × 59.47 × 122 → 106.34 × 39.45 × 80.93, R6 on deck 23 → 15, split whitest sails, removed 0 base () + 0 floaters
+gate neighbourDistinct PASS
+gate ropesPerShip PASS
+gate noSpokes PASS
+gate floating PASS
+gate noHullOverlap PASS
+gate deck75 PASS
+fleet {"n":45,"r0":70,"b":23.63,"armSpacing":148.47,"turns":1.126,"rArmEnd":237.1,"rOuter":343.5,"gaps":{"min":6.02,"max":7.96},"ropeKinds":{"across":89,"between":3},"pitch":148.47,"lateral":0,"overlaps":0,"spacing":0,"ropes":92,"ropesMin":3,"ropesMax":6,"spokes":{"ropes":92,"radialShare":0.011,"hist15":[2,0,13,27,28,22]},"models":"012012012012012012012012012012012012012012012","clashes":[],"perModel":[15,15,15]}
