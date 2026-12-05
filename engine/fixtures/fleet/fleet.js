@@ -565,5 +565,8 @@ window.__fleet = {
     placeShips(t, {shadows: true}); OC.update(t, camera); renderer.info.reset(); const t0 = performance.now(); { const hs = S.shots.find(q => q.id === 'HERO34'); draw(w, h, hs.size, camera.position.distanceTo(new T.Vector3(...W(hero, 0, hL.deckY, 0)))); } const png = shot(), ms = performance.now() - t0, sail = REAL && n % 2 === 0 ? sailLuma() : null, lk = n % 24 === 0 ? {...frameStats(), ...(REAL ? shipDark() : {}), ...(REAL ? seaStats() : {})} : null; return {png, ms, tris: tris(), sail, lk, expo: EXPO.v}; }},
   // floating as rendered: hull waterline vs the sea under the hull centre, every ship (fleet gate; the maths version runs in fleet-prep.js)
   float(t) { placeShips(t); return ships.map(s => ({i: s.i, model: s.model, y: s.pose.y, sea: st.heightAt(s.at[0], s.at[1], t), pitch: s.pose.pitch, roll: s.pose.roll})); },
-  OC, scene, ships, ready: true,
+  OC, scene, ships, ready: !QS.has('kraken'),
 };
+// KRAKEN-1b (opt-in `?kraken`): the tentacle kit (parts/kraken.js) in this scene, on this look5 path (the same HDRI env, sun, exposure, post); engine/fixtures/fleet/kraken.js
+if (QS.has('kraken')) { const {mountKraken} = await import('./kraken.js');
+  window.__fleet.kraken = await mountKraken({T, scene, camera, OC, st, ships, hero, nb, hL, hd, W, candCam, placeShips, useLight, draw, size, shot, frameStats, meshDist, insideHull, renderer, base, SHAD, EXPO, ENV}); window.__fleet.ready = true; }
