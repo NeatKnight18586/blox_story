@@ -134,7 +134,7 @@ export function ropeParts(spec, t = 0) { const {pts} = ropeLine(spec, t, spec.sa
 // ---- builder (three; browser) ---------------------------------------------------------------------------------------------------------------
 let TEX = null;
 export function ropeTextures(T) {   // fibre normal + roughness maps (canvas, deterministic): fine diagonal fibres along the lay
-  if (TEX) return TEX; const S = 128, hc = document.createElement('canvas'); hc.width = hc.height = S; const g = hc.getContext('2d'), R = rng(5); g.fillStyle = '#808080'; g.fillRect(0, 0, S, S);
+  if (TEX) return TEX; if (typeof document === 'undefined') return {normal: null, rough: null}; const S = 128, hc = document.createElement('canvas'); hc.width = hc.height = S; const g = hc.getContext('2d'), R = rng(5); g.fillStyle = '#808080'; g.fillRect(0, 0, S, S);
   for (let i = 0; i < 900; i++) { const x = R() * S, y = R() * S, l = 6 + R() * 18, a = .5 + (R() - .5) * .35, v = 90 + R() * 80; g.strokeStyle = `rgba(${v},${v},${v},.5)`; g.lineWidth = .6 + R() * .9; for (const ox of [-S, 0, S]) { g.beginPath(); g.moveTo(x + ox, y); g.lineTo(x + ox + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); } }
   const d = g.getImageData(0, 0, S, S).data, nc = document.createElement('canvas'); nc.width = nc.height = S; const ng = nc.getContext('2d'), out = ng.createImageData(S, S), H = (x, y) => d[(((y + S) % S) * S + ((x + S) % S)) * 4] / 255;
   for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const dx = (H(x + 1, y) - H(x - 1, y)) * 3, dy = (H(x, y + 1) - H(x, y - 1)) * 3, l = Math.hypot(dx, dy, 1), k = (y * S + x) * 4; out.data[k] = (-dx / l * .5 + .5) * 255; out.data[k + 1] = (dy / l * .5 + .5) * 255; out.data[k + 2] = (1 / l * .5 + .5) * 255; out.data[k + 3] = 255; }

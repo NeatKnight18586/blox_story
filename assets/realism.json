@@ -212,6 +212,11 @@
   },
   "maxFileBytes": 5000000,
   "models": {
+  "sea_pot": {"candidates": [], "search": "cooking pot|cauldron|stew pot", "pick": "lightest", "resolution": "1k", "maxBytes": 8000000},
+  "sea_rope": {"candidates": [], "search": "rope|rope coil", "pick": "lightest", "resolution": "1k", "maxBytes": 8000000},
+  "sea_hammock": {"candidates": [], "search": "hammock", "pick": "lightest", "resolution": "1k", "maxBytes": 8000000},
+  "sea_plank": {"candidates": [], "search": "wooden plank|wood plank", "pick": "lightest", "resolution": "1k", "maxBytes": 8000000},
+  "sea_net": {"candidates": [], "search": "fishing net|rope net", "pick": "lightest", "resolution": "1k", "maxBytes": 8000000},
     "ship_pinnace": {"candidates": ["ship_pinnace"], "search": "", "resolution": "2k", "maxBytes": 60000000},
     "ship_dutch_01": {"candidates": ["dutch_ship_large_01"], "search": "", "resolution": "2k", "maxBytes": 60000000},
     "ship_dutch_02": {"candidates": ["dutch_ship_large_02"], "search": "", "resolution": "2k", "maxBytes": 60000000},
