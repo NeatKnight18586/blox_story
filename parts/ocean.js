@@ -86,7 +86,13 @@ export function swirlAt(o, x, z) {
   const dx = x - S.at[0], dz = z - S.at[1], r2 = (dx * dx + dz * dz) / (S.radius * S.radius), w = S.strength * OCEAN.swirl.omega / (1 + r2);
   return [-w * dz, w * dx];   // the same sense as warp (counter-clockwise seen from above with +z down the screen)
 }
-export const funnelH = (o, x, z) => { const F = o.funnel; if (!F || !(F.depth > 0)) return 0; const dx = x - F.at[0], dz = z - F.at[1]; return F.depth * Math.exp(-(dx * dx + dz * dz) / (F.radius * F.radius)); };
+// SEA-2 opt-in `funnel.shape: 'vortex'` (the WHIRLPOOL preset, parts/whirlpool.js): a free-vortex dip depth · c² / (c² + r²) (core c), tapered to 0 from .55 radius
+// to the radius; the default (no shape) stays the SEA-1 Gaussian placeholder. The shader's ocFunnelH is the same formula.
+// SEA-2b `shape: 'bowl'` (the WHIRLPOOL v2): depth · (1 - u)^pow with u = (√(r² + c²) - c) / (R - c) clipped to 1: a soft round bottom (core c), steep sloped walls
+// (a 15–20° wall at .65–.85 R), flat at the rim R. Same formula as the shader's ocFunnelH.
+export function funnelProfile(F, r) { if (F.shape === 'bowl') { const c = F.core ?? F.radius * .12, u = Math.min(1, Math.max(0, (Math.sqrt(r * r + c * c) - c) / (F.radius - c))); return F.depth * Math.pow(1 - u, F.pow ?? 1.6); }
+  if (F.shape === 'vortex') { const c = F.core ?? F.radius * .16; return F.depth * c * c / (c * c + r * r) * (1 - smooth(F.radius * .55, F.radius, r)); } return F.depth * Math.exp(-(r * r) / (F.radius * F.radius)); }
+export const funnelH = (o, x, z) => { const F = o.funnel; if (!F || !(F.depth > 0)) return 0; return funnelProfile(F, Math.hypot(x - F.at[0], z - F.at[1])); };
 export const lodFade = (o, x, z) => 1 - smooth(o.lod[0], o.lod[1], Math.hypot(x - o.centre[0], z - o.centre[1]));
 // the calm zone (`calm {at, radius, k}`): every wave's amplitude × calmK (k inside, 1 outside, smooth from .6 radius); the shader uses the same factor
 export const calmK = (o, x, z) => { const C = o.calm; if (!C) return 1; const r = Math.hypot(x - C.at[0], z - C.at[1]); return C.k + (1 - C.k) * smooth(C.radius * .6, C.radius, r); };
@@ -114,7 +120,10 @@ export function floatPose(o, ship, t) {
   const y = (ship.yaw ?? 0) * Math.PI / 180, fx = Math.sin(y), fz = Math.cos(y), px = fz, pz = -fx, L = ship.L / 2, B = ship.B / 2, [x, z] = ship.at;
   let sh = 0, su = 0, sv = 0, n = 0, uu = 0, vv = 0;
   for (let i = -2; i <= 2; i++) for (let j = -1; j <= 1; j++) { const u = i / 2 * L, v = j * B, h = heightAt(o, x + fx * u + px * v, z + fz * u + pz * v, t); sh += h; su += h * u; sv += h * v; uu += u * u; vv += v * v; n++; }
-  return {y: sh / n, pitch: Math.atan(su / uu), roll: Math.atan(sv / vv)};
+  const pose = {y: sh / n, pitch: Math.atan(su / uu), roll: Math.atan(sv / vv)};
+  // SEA-2 opt-in `ship.ride` (whirlpool): on a curved funnel the least-squares plane cuts into the water mid-hull; lift it until no footprint sample is under the sea
+  if (ship.ride) { let up = 0; for (let i = -2; i <= 2; i++) for (let j = -1; j <= 1; j++) { const u = i / 2 * L, v = j * B, h = heightAt(o, x + fx * u + px * v, z + fz * u + pz * v, t); up = Math.max(up, h - (pose.y + u * su / uu + v * sv / vv)); } up += typeof ship.ride === 'number' ? ship.ride : 0; pose.y += up; pose.lift = up; }   // a numeric ride = an extra margin (studs)
+  return pose;
 }
 // world point of a hull-local point (u forward, v to port, w up from the waterline) under a float pose
 export function hullPoint(ship, pose, u, v, w) {
@@ -201,7 +210,7 @@ export const splashEvents = (o, ships, t) => [...(o.splashes ?? []), ...autoSpla
 export function oceanState(spec = {}) {
   const sea = spec.sea ?? 'calm', S = typeof sea === 'string' ? OCEAN.seas[sea] : sea;
   const o = {W: waveSet(S), sea: S, level: spec.level ?? 0, centre: [0, 0], lod: spec.lod ?? OCEAN.lod, swirl: spec.swirl ? {at: spec.swirl.at ?? [0, 0], strength: spec.swirl.strength ?? 0, radius: spec.swirl.radius ?? OCEAN.swirl.radius, t0: spec.swirl.t0 ?? 0} : null,
-    funnel: spec.funnel ? {at: spec.funnel.at ?? [0, 0], radius: spec.funnel.radius ?? 20, depth: spec.funnel.depth ?? 0} : null,
+    funnel: spec.funnel ? {at: spec.funnel.at ?? [0, 0], radius: spec.funnel.radius ?? 20, depth: spec.funnel.depth ?? 0, shape: spec.funnel.shape, core: spec.funnel.core, pow: spec.funnel.pow} : null,
     calm: spec.calm ? {at: spec.calm.at ?? [0, 0], radius: spec.calm.radius ?? 40, k: spec.calm.k ?? OCEAN.calm.k} : null,
     splashes: (spec.splashes ?? []).map(e => ({x: e.at ? e.at[0] : e.x, z: e.at ? e.at[1] : e.z, t0: e.t0 ?? 0, strength: e.strength ?? 1}))};
   o.ampSum = o.W.reduce((a, w) => a + w.A, 0); o.splashes0 = [...o.splashes];
@@ -214,12 +223,16 @@ const GLSL_COMMON = `
 uniform vec4 ocW[OC_MAXW]; uniform vec4 ocW2[OC_MAXW]; uniform int ocN; uniform float ocTime; uniform float ocLevel; uniform vec2 ocCentre; uniform vec2 ocLod;
 uniform vec4 ocSwirl; uniform vec3 ocSwirlT; uniform vec4 ocFunnel; uniform vec4 ocCalm; uniform float ocNear; uniform vec3 ocFwd; uniform float ocUnderMode;
 uniform sampler2D ocRippleU; uniform vec3 ocFogCol; uniform vec3 ocFogP; uniform vec3 ocUnderCol; uniform float ocUnderFar; uniform vec3 ocKeyDir; uniform vec3 ocKeyCol; uniform float ocGlow;
+uniform vec4 ocFunnelS; uniform vec4 ocFunnelG; uniform vec4 ocFunnelD; uniform vec4 ocU2; uniform vec3 ocUDeep; uniform vec3 ocUCol;   // SEA-2 opt-in (all 0 = off): whirlpool (S shape, core, arms, - · G glow rgb, - · D dark front, dark k, spin angle, -) · under2 (on, caustics, lift, ramp depth)
 uniform vec4 ocS1; uniform vec3 ocFogSky; uniform vec2 ocS1Perf;   // SHIP-1b look notes (opt-in look.sea1e; all 0 = the SEA-1d look): x cool cloud reflections, y soft fog band, z fog → sky colour, w whitecap streaks
 vec2 ocWarpT(vec2 p, float tau) { if (ocSwirl.z <= 0.) return p; vec2 d = p - ocSwirl.xy; float r2 = dot(d, d) / (ocSwirl.w * ocSwirl.w); float th = ocSwirl.z * tau / (1. + r2); float c = cos(th), s = sin(th); return ocSwirl.xy + vec2(c * d.x - s * d.y, s * d.x + c * d.y); }
 vec2 ocWarp(vec2 p) { return ocWarpT(p, ocSwirlT.z > .5 ? ocSwirlT.x : ocSwirlT.y); }   // the heavier phase (foam, ripples)
 float ocFade(vec2 p) { return 1. - smoothstep(ocLod.x, ocLod.y, length(p - ocCentre)); }
 float ocCalmK(vec2 p) { if (ocCalm.z <= 0.) return 1.; return ocCalm.w + (1. - ocCalm.w) * smoothstep(ocCalm.z * .6, ocCalm.z, length(p - ocCalm.xy)); }
-float ocFunnelH(vec2 p) { if (ocFunnel.w <= 0.) return 0.; vec2 d = p - ocFunnel.xy; return ocFunnel.w * exp(-dot(d, d) / (ocFunnel.z * ocFunnel.z)); }
+float ocFunnelH(vec2 p) { if (ocFunnel.w <= 0.) return 0.; vec2 d = p - ocFunnel.xy;
+  if (ocFunnelS.x > 1.5) { float c = ocFunnelS.y, u = clamp((sqrt(dot(d, d) + c * c) - c) / (ocFunnel.z - c), 0., 1.); return ocFunnel.w * pow(1. - u, ocFunnelS.w); }
+  if (ocFunnelS.x > .5) { float r2 = dot(d, d), c2 = ocFunnelS.y * ocFunnelS.y; return ocFunnel.w * c2 / (c2 + r2) * (1. - smoothstep(ocFunnel.z * .55, ocFunnel.z, sqrt(r2))); }
+  return ocFunnel.w * exp(-dot(d, d) / (ocFunnel.z * ocFunnel.z)); }
 vec3 ocDispQ(vec2 q, float f, float wt) { vec3 d = vec3(0.);
   for (int i = 0; i < OC_MAXW; i++) { if (i >= ocN) break; vec4 a = ocW[i], b = ocW2[i]; float g = (b.w > .5 ? f : 1.) * wt; float th = a.z * dot(a.xy, q) - b.y * ocTime + b.z; float c = cos(th), s = sin(th);
     d.xz += g * b.x * a.xy * c; d.y += g * a.w * s; }
@@ -227,12 +240,24 @@ vec3 ocDispQ(vec2 q, float f, float wt) { vec3 d = vec3(0.);
 vec3 ocDisp(vec2 p) { float f = ocFade(p); vec3 d;
   if (ocSwirl.z <= 0.) d = ocDispQ(p, f, 1.); else d = ocDispQ(ocWarpT(p, ocSwirlT.x), f, ocSwirlT.z) + ocDispQ(ocWarpT(p, ocSwirlT.y), f, 1. - ocSwirlT.z);
   d *= ocCalmK(p); d.y -= ocFunnelH(p); return d; }
-float ocHeight(vec2 xz) { vec2 p = xz; for (int k = 0; k < 4; k++) p = xz - ocDisp(p).xz; return ocLevel + ocDisp(p).y; }
+float ocHeight(vec2 xz) { vec2 p = xz; for (int k = 0; k < 8; k++) { if (k >= (ocU2.x > .5 ? 8 : 4)) break; p = xz - ocDisp(p).xz; } return ocLevel + ocDisp(p).y; }   // SEA-2b: 8 inversions under UNDER2 (a clean waterline on steep chop)
 vec3 ocHorizon(vec3 d) { vec2 h = normalize(vec2(d.x, d.z) + 1e-5), k = normalize(vec2(ocKeyDir.x, ocKeyDir.z) + 1e-5); float g = pow(max(dot(h, k), 0.), 6.) * (1. - smoothstep(0., .5, abs(d.y)));
   float az = atan(h.y, h.x), bank = texture2D(ocRippleU, vec2(az * 2.2, d.y * 9. + .3)).z * .6 + texture2D(ocRippleU, vec2(az * 7.1, d.y * 31.)).z * .4;
   vec3 fc = ocS1.z > 0. ? mix(ocFogCol, ocFogSky, ocS1.z * smoothstep(-.015, .07, d.y)) : ocFogCol;   // SHIP-1b: above the horizon the fog melts into the sky colour (no beige wall)
   return (fc + ocKeyCol * ocGlow * g * .35) * (.84 + .32 * bank * (1. - .65 * ocS1.y)); }
 float ocFilm;
+// SEA-2 UNDER2 (opt-in, ocU2.x = 1): the water seen along dir from a medium depth dm: a depth ramp from the shallow blue-green (ocUCol) to a dark teal
+// (ocUDeep, never black), brighter looking up (the lit surface), plus the sun's forward scatter around its refracted direction (Snell: 1 / 1.333)
+vec3 ocSunU() { vec3 L = refract(-ocKeyDir, vec3(0., 1., 0.), 1. / 1.333); return -L; }   // the direction to look toward the sun from under the surface
+vec3 ocUnder2(vec3 dir, float dm) { vec3 c = mix(ocUCol, ocUDeep, smoothstep(0., ocU2.w, dm)) * ocU2.z * mix(.55, 1.45, smoothstep(-.75, .95, dir.y));
+  return c + ocKeyCol * .16 * pow(max(dot(dir, ocSunU()), 0.), 7.) * exp(-dm / max(ocU2.w, 1.)); }
+// CAUSTICS (technique after pmndrs drei-vanilla Caustics, MIT: the area ratio of a small quad of light rays before / after refraction through the surface
+// normals, here with the analytic Gerstner slopes instead of a normal render target): ~1 on average, bright where the waves focus the sun
+vec2 ocSlope(vec2 p) { vec2 g = vec2(0.); for (int i = 0; i < OC_MAXW; i++) { if (i >= ocN) break; vec4 a = ocW[i], b = ocW2[i]; float th = a.z * dot(a.xy, p) - b.y * ocTime + b.z; g += a.w * a.z * a.xy * cos(th); } return g; }
+float ocCaust(vec3 wp) { float d = ocLevel - wp.y; if (d < .3) return 1.; vec3 L = -ocKeyDir; float e = .7; vec2 E[4];
+  for (int k = 0; k < 4; k++) { vec2 o = vec2(k == 1 || k == 2 ? e : -e, k >= 2 ? e : -e), s = wp.xz + o, g = ocSlope(s); vec3 n = normalize(vec3(-g.x, 1., -g.y)), r = refract(L, n, 1. / 1.333);
+    E[k] = s + r.xz * (d / max(-r.y, .2)); }
+  vec2 d1 = E[2] - E[0], d2 = E[3] - E[1]; float a = .5 * abs(d1.x * d2.y - d1.y * d2.x); return clamp(4. * e * e / max(a, 1e-3), 0., 4.); }
 float ocUnderAt(vec3 wp) { vec3 dir = normalize(wp - cameraPosition); vec3 ro = cameraPosition + dir * (ocNear / max(dot(dir, ocFwd), .15)); float d = ro.y - ocHeight(ro.xz);
   ocFilm = exp(-(d / .045) * (d / .045)); return 1. - smoothstep(-.03, .03, d); }
 float ocUnder(vec3 wp) { ocFilm = 0.; return ocUnderMode < 0. ? ocUnderAt(wp) : ocUnderMode; }
@@ -243,7 +268,11 @@ vec3 ocFog(vec3 col, vec3 wp) {
   if (u > 0.) { vec2 cq = dir.xz / (abs(dir.y) + .25) * 4. + vec2(ocTime * .05, ocTime * .03); float dn = texture2D(ocRippleU, cq * .11).z * .5 + texture2D(ocRippleU, cq * .37 + .5).z * .3 + texture2D(ocRippleU, cq * 1.3 + .2).z * .2; float ry = texture2D(ocRippleU, vec2(atan(dir.z, dir.x) * 3.1, ocTime * .01)).z;
     uc *= .55 + .9 * smoothstep(.25, .85, dn) * (.7 + .6 * ry); }
   vec3 b = mix(col * vec3(.55, .8, .9), uc, 1. - exp(-dist / ocUnderFar));
-  return mix(a, b, u) * (1. - .5 * ocFilm) + ocFilm * .08 * ocUnderCol; }
+  if (ocU2.x > .5 && u > 0.) {   // SEA-2 UNDER2: depth ramp + caustics on what sits under the surface (hulls, tentacles) near the top
+    float dm = max(0., ocLevel - mix(cameraPosition.y, wp.y, .5)); vec3 cc = col; float dw = ocLevel + ocDisp(wp.xz).y - wp.y;
+    if (ocU2.y > 0. && dw > .3) cc *= mix(1., ocCaust(wp), ocU2.y * exp(-dw / 16.) * step(0., ocKeyDir.y));
+    b = mix(cc * vec3(.62, .85, .92), ocUnder2(dir, dm), 1. - exp(-dist / ocUnderFar)); }
+  return mix(a, b, u) * (1. - .5 * ocFilm) + ocFilm * .08 * (ocU2.x > .5 ? ocUCol : ocUnderCol); }
 `;
 const GLSL_SKY = `
 uniform sampler2D ocSkyTex; uniform float ocSkyMax; uniform float ocSkyHdr; uniform float ocSkyK; uniform float ocSkyRot; uniform vec3 ocSkyTint; uniform vec3 ocSkyTop; uniform vec3 ocSkyHor;
@@ -333,6 +362,7 @@ void main() {
     float k = a.z; float g = wt * ck * (b.w > .5 ? f * .3 : 1.) * (1. - smoothstep(1.2, 3.6, fw * k));   // chop normals at .3: the broadband detail layers carry that scale (no corduroy)
     float th = k * dot(a.xy, qq) - b.y * ocTime + b.z; float c = cos(th), s = sin(th);
     Tx += g * vec3(-b.x * a.x * a.x * k * s, a.w * k * a.x * c, -b.x * a.x * a.y * k * s); Tz += g * vec3(-b.x * a.x * a.y * k * s, a.w * k * a.y * c, -b.x * a.y * a.y * k * s); } }
+  if (ocFunnelS.x > .5 && ocFunnel.w > 0.) { float e = 1.5; Tx.y -= (ocFunnelH(vP0 + vec2(e, 0.)) - ocFunnelH(vP0 - vec2(e, 0.))) / (2. * e); Tz.y -= (ocFunnelH(vP0 + vec2(0., e)) - ocFunnelH(vP0 - vec2(0., e))) / (2. * e); }   // SEA-2 whirlpool walls shade
   vec3 N = normalize(cross(Tz, Tx)), N0 = N;   // N0: the swell alone (diffuse bands); N: + detail + rings (reflection, glints)
   // 1. detail normals: 3 wind-aligned scrolling layers of the baked field; a layer fades out where the pixel footprint can no longer hold its waves and
   //    the slope variance it carried moves into the glint roughness (Toksvig), so glints stay stable instead of sparkling (no fireflies)
@@ -402,6 +432,14 @@ void main() {
   if (ocSwirl.z > 0.) { vec2 d = vW.xz - ocSwirl.xy; float r = length(d); float an = atan(d.y, d.x) - ocSwirl.z * ocTime;   // the arms turn rigidly (no wind-up)
     float arms = pow(.5 + .5 * sin(5. * an + 7. * log(1. + r / 18.)), 5.) * exp(-r / (ocSwirl.w * 1.4)) * smoothstep(3., 14., r);
     foam = max(foam, arms * ocSwirlK * .6 * smoothstep(.45, .8, lace)); }
+  // SEA-2 WHIRLPOOL arms (opt-in ocFunnelS.z): POLAR-COORDINATE SWIRL (the Hearthstone whirlpool technique): foam + its break-up texture sampled in (angle, log r)
+  // turned by the spin angle ocFunnelD.z (= ω ∫ open dt, pure in t) faster toward the core; the arms wind the SAME way as the fleet spiral (angle grows with r)
+  // and so slide inward as the water turns
+  if (ocFunnelS.z > 0. && ocFunnel.w > 0.) { vec2 d = vW.xz - ocFunnel.xy; float r = length(d), c = ocFunnelS.y, R = ocFunnel.z, lr = log(1. + r / c);
+    float an = atan(d.y, d.x) - ocFunnelD.z * (.25 * R + c) / (r + .25 * R), w = 4. * (an - 1.15 * lr);
+    float arm = pow(.5 + .5 * sin(w), 3.) * smoothstep(c * .35, c * 1.3, r) * (1. - smoothstep(.55 * R, .95 * R, r));
+    float br = texture2D(ocRippleU, vec2(an * 1.2732, lr * 1.6 + ocFunnelD.z * .35)).z * .6 + texture2D(ocRippleU, vec2(an * 3.82, lr * 4.1 + ocFunnelD.z * .9)).z * .4;
+    foam = max(foam, arm * smoothstep(.3, .7, br) * ocFunnelS.z); }
   foam = clamp(max(foam, crown), 0., 1.);
   vec3 V = normalize(cameraPosition - vW); vec3 col;
   if (gl_FrontFacing) {
@@ -441,11 +479,26 @@ void main() {
     col = mix(col, ocFoamCol * (ocAmb + ocKeyCol * max(ocKeyDir.y, .05) * .5) * mix(1., shade, .6), foam * .9);
     if (ocLook.w > .5) col = ocLook.w < 1.5 ? vec3(foam) : ocLook.w < 2.5 ? refl * F : ocLook.w < 3.5 ? body * shade * (1. - F) : vec3(lace);   // lookdev debug views (spec look.debug)
   } else {
-    vec3 n2 = -N, I = -V; vec3 t = refract(I, n2, 1.333);
+    vec3 n2 = -N, I = -V; vec4 r1 = vec4(.5), r2 = vec4(.5);
+    if (ocU2.x > .5) { vec2 rq = vW.xz * .07 + vec2(ocTime * .035, -ocTime * .027); r1 = texture2D(ocRippleU, rq); r2 = texture2D(ocRippleU, rq * 2.7 + .31);   // SEA-2b: the window rides the surface: ripple normals bend it
+      n2 = normalize(n2 + vec3(r1.x + r2.x - 1., 0., r1.y + r2.y - 1.) * .3); }
+    vec3 t = refract(I, n2, 1.333);
+    if (ocU2.x > .5) {   // SEA-2b SNELL WINDOW: sky through the surface inside the critical angle, a SOFT edge (72–112 % of it), total internal reflection of the lit deep outside, fading to the dark teal
+      float sI = sqrt(max(1. - dot(V, n2) * dot(V, n2), 0.)), x = sI / .75, w = 1. - smoothstep(.7, 1.12, x);
+      vec3 ts = dot(t, t) > 1e-4 ? normalize(t) : normalize(vec3(I.x, .2, I.z)); float cu = max(ts.y, 0.), rp = r1.z * .6 + r2.z * .4;
+      vec3 skyC = ocSky(ts) * mix(.8, 2.0, cu) * (.86 + .28 * rp) + ocKeyCol * pow(max(dot(ts, ocKeyDir), 0.), 30.) * 2.;
+      vec3 rd = reflect(I, n2); vec3 deepN = ocUnder2(rd, max(0., ocLevel - vW.y) + 14.) * 1.25, deepF = ocUnder2(rd, max(0., ocLevel - vW.y) + 90.);
+      vec3 tir = mix(deepN, deepF, smoothstep(1., 2.1, x)) * (.9 + .2 * rp);
+      col = mix(tir, skyC, w * w * (3. - 2. * w)); }
+    else {
     if (dot(t, t) < 1e-4) col = ocUnderCol * .35 * ocAmb;   // total internal reflection: the deep, reflected
-    else { float c = max(dot(t, vec3(0., 1., 0.)), 0.); col = ocSky(t) * mix(.7, 2.4, c) + ocKeyCol * pow(max(dot(t, ocKeyDir), 0.), 30.) * 2.; }
-    col = mix(col, ocUnderCol * 1.6 + ocFoamCol * ocAmb * .15, foam * .35);
+    else { float c = max(dot(t, vec3(0., 1., 0.)), 0.); col = ocSky(t) * mix(.7, 2.4, c) + ocKeyCol * pow(max(dot(t, ocKeyDir), 0.), 30.) * 2.; } }
+    col = mix(col, (ocU2.x > .5 ? ocUCol * 1.3 : ocUnderCol * 1.6) + ocFoamCol * ocAmb * .15, foam * .35);
   }
+  if (ocFunnelS.x > .5 && ocFunnel.w > 0. && gl_FrontFacing) { float r = length(vW.xz - ocFunnel.xy);   // SEA-2 whirlpool: the water darkens from the middle outward (warning), a faint amber eye glow deep in the core
+    col *= 1. - ocFunnelD.y * (1. - smoothstep(ocFunnelD.x * .55, ocFunnelD.x + 1e-3, r));
+    float pr = ocFunnel.w > 0. ? clamp(ocFunnelH(vW.xz) / ocFunnel.w, 0., 1.) : 0.; col *= 1. - ocFunnelG.w * pow(pr, .6);   // SEA-2b: darker toward the core (the depth, not the radius)
+    col += ocFunnelG.rgb * (exp(-r / max(ocFunnelS.y * .32, 1.)) * 2.4 + .22 * exp(-r / max(ocFunnelS.y * 1.3, 1.))); }   // a clear amber light deep in the core (HDR: blooms)
   gl_FragColor = vec4(ocFog(col, vW), 1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -470,6 +523,7 @@ export async function createOcean(T, scene, renderer, spec = {}, {base = null} =
   u('ocTime', 0); u('ocLevel', st.level); u('ocCentre', new T.Vector2()); u('ocLod', new T.Vector2(...st.lod)); u('ocSwirl', new T.Vector4()); u('ocSwirlT', new T.Vector3()); u('ocFunnel', new T.Vector4()); u('ocCalm', new T.Vector4());
   u('ocNear', .2); u('ocFwd', new T.Vector3(0, 0, -1)); u('ocUnderMode', 0); u('ocFogCol', new T.Color()); u('ocFogP', new T.Vector3()); u('ocUnderCol', new T.Color()); u('ocUnderFar', 50);
   u('ocKeyDir', new T.Vector3()); u('ocKeyCol', new T.Color()); u('ocGlow', 0);
+  u('ocFunnelS', new T.Vector4()); u('ocFunnelG', new T.Vector4()); u('ocFunnelD', new T.Vector4()); u('ocU2', new T.Vector4()); u('ocUDeep', new T.Color()); u('ocUCol', new T.Color());   // SEA-2 opt-in (0 = off)
   { const E = spec.look?.sea1e === true ? OCEAN.sea1e : spec.look?.sea1e ? {...OCEAN.sea1e, ...spec.look.sea1e} : null; u('ocS1', E ? new T.Vector4(E.coolClouds, E.fogSoft, E.fogSky, E.streaks) : new T.Vector4()); u('ocFogSky', new T.Color()); u('ocS1Perf', new T.Vector2(spec.look?.hullRefl === false ? 0 : 1, 0)); }
   u('ocSkyTex', null); u('ocHullK', new T.Vector2(1, 0)); u('ocHullSoft', new T.Vector2(0, 1)); u('ocSkyMax', 1e6); u('ocSkyHdr', 0); u('ocSkyK', 1); u('ocSkyRot', 0); u('ocSkyTint', new T.Color()); u('ocSkyTop', new T.Color()); u('ocSkyHor', new T.Color()); u('ocDisc', new T.Vector3()); u('ocStars', 0); u('ocCloud', new T.Vector4()); u('ocCloudCol', new T.Color()); u('ocReflK', .75); u('ocResid', st.sea.resid ?? .6); u('ocSpecK', 1);
   u('ocDeep', new T.Color()); u('ocScatter', new T.Color()); u('ocFoamCol', new T.Color()); u('ocAmb', new T.Color()); u('ocFoamJ', new T.Vector2(...st.sea.foam)); u('ocAmpSum', st.ampSum);
@@ -586,6 +640,7 @@ export async function createOcean(T, scene, renderer, spec = {}, {base = null} =
     U.ocTime.value = t; st.t = t; const cp = camera.position, snap = 2; st.centre = [Math.round(cp.x / snap) * snap, Math.round(cp.z / snap) * snap]; U.ocCentre.value.set(...st.centre);
     if (st.swirl) { U.ocSwirl.value.set(st.swirl.at[0], st.swirl.at[1], st.swirl.strength > 0 ? st.swirl.strength * OCEAN.swirl.omega : 0, st.swirl.radius); const P = swirlPhases(st, t); U.ocSwirlT.value.set(P[0][0], P[1][0], P[0][1]); U.ocSwirlK.value = st.swirl.strength; } else U.ocSwirl.value.set(0, 0, 0, 1);
     if (st.funnel) U.ocFunnel.value.set(st.funnel.at[0], st.funnel.at[1], st.funnel.radius, st.funnel.depth); else U.ocFunnel.value.set(0, 0, 1, 0);
+    U.ocFunnelS.value.set(st.funnel?.shape === 'bowl' ? 2 : st.funnel?.shape === 'vortex' ? 1 : 0, st.funnel?.core ?? (st.funnel?.radius ?? 1) * (st.funnel?.shape === 'bowl' ? .12 : .16), st.funnelLook?.arms ?? 0, st.funnel?.pow ?? 1.6);
     if (st.calm) U.ocCalm.value.set(st.calm.at[0], st.calm.at[1], st.calm.radius, st.calm.k); else U.ocCalm.value.set(0, 0, 0, 1);
     { // splash rings: the spec's events + ocean.splash() + hull bob, all pure functions of t; the OCEAN.maxSplash live ones nearest the view centre
       const fw = new T.Vector3(); camera.getWorldDirection(fw); const gy = fw.y < -.05 ? (cp.y - st.level) / -fw.y : 40, gx = cp.x + fw.x * Math.min(gy, 40), gz = cp.z + fw.z * Math.min(gy, 40), own = new Set(st.splashes);
@@ -596,7 +651,7 @@ export async function createOcean(T, scene, renderer, spec = {}, {base = null} =
     const h = heightAt(st, cp.x, cp.z, t), d = cp.y - h, band = .9 + camera.near * 2.5;   // the near plane can only cross the surface inside this band
     U.ocUnderMode.value = d > band ? 0 : d < -band ? 1 : -1; camState = {y: cp.y, h, d, mode: U.ocUnderMode.value};
     sky.position.copy(cp);
-    const vis = d < band; under.visible = vis; U.ocUnderFar.value = st.light.under.far;
+    const vis = d < band; under.visible = vis; U.ocUnderFar.value = st.under2?.far ?? st.light.under.far;
     if (vis) { shaftMat.uniforms.ocShaft.value = (st.light.under.shafts ?? .5) * smooth(-band, band * .2, -d + band * .2);
       const W = 56; shafts.forEach((m, i) => { const sx = hash(i + 1) * W, sz = hash(i + 2) * W, x = cp.x + ((((sx - cp.x) % W) + W) % W) - W / 2, z = cp.z + ((((sz - cp.z) % W) + W) % W) - W / 2;
         m.position.set(x + Math.sin(t * .2 + i) * .6, st.level - 35, z); m.rotation.set(0, Math.atan2(cp.x - x, cp.z - z), (hash(i + 3) - .5) * .25); });
@@ -615,7 +670,10 @@ export async function createOcean(T, scene, renderer, spec = {}, {base = null} =
   await setLight(spec.light ?? 'dusk');
   return {state: st, mesh, sky, under, spray, key, hemi, uniforms: U, setLight, update, patch, setLanterns, setShips: s => { ships = s; },
     splash: (x, z, strength = 1, t0 = 0) => { st.splashes.push({x, z, t0, strength}); }, clearSplashes: () => { st.splashes = [...(st.splashes0 ?? [])]; }, setCalm: c => { st.calm = c ? {at: c.at ?? [0, 0], radius: c.radius ?? 40, k: c.k ?? OCEAN.calm.k} : null; }, setSwirl: s => { st.swirl = s ? {at: s.at ?? [0, 0], strength: s.strength ?? 0, radius: s.radius ?? OCEAN.swirl.radius, t0: s.t0 ?? 0} : null; },
-    setFunnel: f => { st.funnel = f ? {at: f.at ?? [0, 0], radius: f.radius ?? 20, depth: f.depth ?? 0} : null; }, cam: () => camState,
+    setFunnel: f => { st.funnel = f ? {at: f.at ?? [0, 0], radius: f.radius ?? 20, depth: f.depth ?? 0, shape: f.shape, core: f.core, pow: f.pow} : null; }, cam: () => camState,
+    // SEA-2 opt-in: whirlpool look (arms strength, glow [r, g, b] linear, dark {front, k}, spin angle rad) and UNDER2 (parts/underwater.js UNDER2 preset or null)
+    setFunnelLook: L => { st.funnelLook = L ?? null; const g = L?.glow ?? [0, 0, 0]; U.ocFunnelG.value.set(g[0], g[1], g[2], L?.deepDark ?? 0); U.ocFunnelD.value.set(L?.dark?.front ?? 0, L?.dark?.k ?? 0, L?.spin ?? 0, 0); },
+    setUnder2: P => { st.under2 = P ?? null; U.ocU2.value.set(P ? 1 : 0, P?.caustics ?? 0, P?.lift ?? 1, P?.ramp ?? 100); if (P) { U.ocUCol.value.copy(col3(T, P.color)); U.ocUDeep.value.copy(col3(T, P.deep)); } },
     setHullRefl: on => { U.ocS1Perf.value.x = on ? 1 : 0; }, setHullContact: on => { U.ocHullK.value.set(on ? 1 : 0, on ? 0 : 1); }, setHullReflSoft: k => { U.ocHullSoft.value.set(k == null ? 0 : 1, k ?? 1); }, setCheapRefl: on => { U.ocS1Perf.value.y = on ? 1 : 0; },
     setReach: (lan = null, hull = null) => { if (FFT) { U.ocFLr.value = lan ?? FFT.P.lanReach; U.ocFWr.value = hull ?? FFT.P.hullReach; } },
     install(sc = scene, cam = null) { const prev = sc.onBeforeRender; sc.onBeforeRender = (r, s, c, rt) => { prev?.(r, s, c, rt); update(st.t ?? 0, cam ?? c); }; },

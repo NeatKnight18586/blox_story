@@ -45,6 +45,7 @@ jobs:
       run_fleet: ${{ steps.p.outputs.run_fleet }}
       run_shipcache: ${{ steps.p.outputs.run_shipcache }}
       run_kraken: ${{ steps.p.outputs.run_kraken }}
+      run_sea2: ${{ steps.p.outputs.run_sea2 }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -426,6 +427,82 @@ jobs:
         if: always()
         with: {name: kraken-out, path: out, retention-days: 3}
 
+  # SEA-2 UNDERWATER + WHIRLPOOL (keyword `sea2`): parts/underwater.js + parts/whirlpool.js in the fleet fixture (?sea2), look5 path, tod.json `use` (dusk).
+  # 20 parallel shards: 2 view shards (A surface-from-below, A waterline split, B1 eye, B2 XW + phone 390, B3 rope; W0 / W2 / W4 top-down + WDECK),
+  # 9 dive shards (6 s 60 fps 1080x1920, over the rail -> through the surface -> B2) + 9 whirl shards (6 s top-down; each also renders one frame of ANOTHER
+  # shard again, DUP_H####: the stateless gate). `sea2` joins: review/sea/under-sheet-b.png, whirl-sheet-b.png (<= 1600 px), dive.mp4, whirl.mp4, sea2.json / sea2.txt.
+  sea2shard:
+    needs: [plan, gates]
+    if: needs.plan.outputs.run_sea2 == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: views-0, args: '--views renders/s --only A_SURF,A_SPLIT,B1,B2,B3 --phone B2'}
+          - {name: views-1, args: '--views renders/s --only W0,W2,W4,W5,WDECK'}
+          - {name: dive-0, args: '--dive renders/s --range 0-40'}
+          - {name: dive-1, args: '--dive renders/s --range 40-80'}
+          - {name: dive-2, args: '--dive renders/s --range 80-120'}
+          - {name: dive-3, args: '--dive renders/s --range 120-160'}
+          - {name: dive-4, args: '--dive renders/s --range 160-200'}
+          - {name: dive-5, args: '--dive renders/s --range 200-240'}
+          - {name: dive-6, args: '--dive renders/s --range 240-280'}
+          - {name: dive-7, args: '--dive renders/s --range 280-320'}
+          - {name: dive-8, args: '--dive renders/s --range 320-360'}
+          - {name: whirl-0, args: '--whirl renders/s --range 0-40 --dup 177'}
+          - {name: whirl-1, args: '--whirl renders/s --range 40-80 --dup 217'}
+          - {name: whirl-2, args: '--whirl renders/s --range 80-120 --dup 257'}
+          - {name: whirl-3, args: '--whirl renders/s --range 120-160 --dup 297'}
+          - {name: whirl-4, args: '--whirl renders/s --range 160-200 --dup 337'}
+          - {name: whirl-5, args: '--whirl renders/s --range 200-240 --dup 17'}
+          - {name: whirl-6, args: '--whirl renders/s --range 240-280 --dup 57'}
+          - {name: whirl-7, args: '--whirl renders/s --range 280-320 --dup 97'}
+          - {name: whirl-8, args: '--whirl renders/s --range 320-360 --dup 137'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - name: The 3 Poly Haven ships (CC0 cache) to the fleet frame; ocean bake; render this shard
+        run: |
+          mkdir -p renders/s review/sea
+          node scripts/v2/ship-real-prep.js --json renders/s/ships-real.json > renders/s/ships-real.txt
+          python3 scripts/v2/ocean-bake.py
+          node scripts/v2/sea2.js ${{ matrix.args }} --tod use --w 1080 --h 1920 --json renders/s/${{ matrix.name }}.json | tee renders/s/${{ matrix.name }}.txt
+          N=$(ls renders/s/*.png 2>/dev/null | wc -l); echo "frames rendered in this shard: $N"; [ "$N" -ge 1 ] || { echo "::error::no frames rendered"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'sea2shard-${{ matrix.name }}', path: renders/s, retention-days: 2}
+
+  sea2:
+    needs: [plan, gates, sea2shard]
+    if: always() && !cancelled() && needs.plan.outputs.run_sea2 == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - uses: actions/download-artifact@v4
+        with: {path: art-s, pattern: 'sea2shard-*'}
+      - name: Join the shards; sheets (<= 1600 px) + mp4s 1080x1920 60 fps + gates + lookmetrics; D6
+        run: |
+          mkdir -p renders/s2v renders/s2d renders/s2w renders/s2j review/sea; rc=0
+          for d in art-s/sea2shard-*/; do n=$(basename "$d"); n=${n#sea2shard-}
+            case "$n" in views-*) cp "$d"*.png renders/s2v/ 2>/dev/null || true ;; dive-*) cp "$d"D*.png renders/s2d/ 2>/dev/null || true ;; whirl-*) cp "$d"H*.png "$d"DUP_*.png renders/s2w/ 2>/dev/null || true ;; esac
+            cp "$d$n.json" renders/s2j/ 2>/dev/null || true; done
+          echo "views: $(ls renders/s2v | wc -l)  dive: $(ls renders/s2d | wc -l)  whirl: $(ls renders/s2w | wc -l)"
+          python3 scripts/v2/sea2-sheet.py --views renders/s2v --dive renders/s2d --whirl renders/s2w --json renders/s2j --out review/sea || rc=1
+          node tests/roblox-tracked.js | tee review/sea/sea2-d6.txt || rc=1
+          exit $rc
+      - name: Stage the sea2 results (artifact root = the repo root; never assets/roblox)
+        if: always()
+        run: mkdir -p out && cp --parents review/sea/under-sheet-b.png review/sea/whirl-sheet-b.png review/sea/dive.mp4 review/sea/whirl.mp4 review/sea/sea2* out/ 2>/dev/null || true; ls -R out | head -20
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: sea2-out, path: out, retention-days: 3}
+
   # SHIP-1c PLAN A (owner): `shipcache` uploads ONLY our processed ship cache (the digested item JSON + the per-ship frame <id>.ship.json we render from;
   # no original Roblox files, no textures) as a 1-day artifact, so a kit session can render the real models locally. The session downloads it into the
   # gitignored assets/roblox/items and deletes the artifact via the API right away; it is never committed (D6) and never staged by collect.
@@ -457,7 +534,7 @@ jobs:
         with: {name: shipcache, path: shipcache, retention-days: 1}
 
   collect:
-    needs: [plan, gates, golden, flight, move, lock, ocean, ocean-flight, ocean-gate, fleet, kraken]
+    needs: [plan, gates, golden, flight, move, lock, ocean, ocean-flight, ocean-gate, fleet, kraken, sea2]
     if: always() && !cancelled() && needs.plan.outputs.collect == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -472,7 +549,7 @@ jobs:
       - name: Put the artifacts back in the tree; encode the flight
         run: |
           ls art 2>/dev/null || true
-          for d in art/*/; do case "$d" in art/flight-*|art/oceanframes-*|art/ocean-stills/|art/fleetshard-*|art/krakenshard-*) ;; *) cp -a "$d." ./ ;; esac; done
+          for d in art/*/; do case "$d" in art/flight-*|art/oceanframes-*|art/ocean-stills/|art/fleetshard-*|art/krakenshard-*|art/sea2shard-*) ;; *) cp -a "$d." ./ ;; esac; done
           if ls art/flight-*/ >/dev/null 2>&1; then mkdir -p renders/golden-flight; for d in art/flight-*/; do cp -a "$d." renders/golden-flight/; done
             ls renders/golden-flight | wc -l
             ffmpeg -y -loglevel error -framerate 60 -i renders/golden-flight/F%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart review/golden/S2-flight.mp4; fi
@@ -492,6 +569,7 @@ jobs:
           [ "${{ needs.ocean.result }}" = success ] && [ "${{ needs.ocean-gate.result }}" = success ] && node scripts/v2/farminputs.js stamp ocean
           [ "${{ needs.fleet.result }}" = success ] && node scripts/v2/farminputs.js stamp fleet
           [ "${{ needs.kraken.result }}" = success ] && node scripts/v2/farminputs.js stamp kraken
+          [ "${{ needs.sea2.result }}" = success ] && node scripts/v2/farminputs.js stamp sea2
           [ "${{ needs.golden.result }}" = success ] && [ "${{ needs.flight.result }}" = success ] && node scripts/v2/farminputs.js stamp golden
           [ "${{ needs.move.result }}" = success ] && node scripts/v2/farminputs.js stamp move
           [ "${{ needs.lock.result }}" = success ] && node scripts/v2/farminputs.js stamp lock
@@ -504,5 +582,5 @@ jobs:
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
           git diff --cached --quiet || { git commit -m "farm: review results (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: Red when any job failed
-        if: needs.gates.result == 'failure' || needs.golden.result == 'failure' || needs.flight.result == 'failure' || needs.move.result == 'failure' || needs.lock.result == 'failure' || needs.ocean.result == 'failure' || needs.ocean-flight.result == 'failure' || needs.ocean-gate.result == 'failure' || needs.fleet.result == 'failure' || needs.kraken.result == 'failure'
+        if: needs.gates.result == 'failure' || needs.golden.result == 'failure' || needs.flight.result == 'failure' || needs.move.result == 'failure' || needs.lock.result == 'failure' || needs.ocean.result == 'failure' || needs.ocean-flight.result == 'failure' || needs.ocean-gate.result == 'failure' || needs.fleet.result == 'failure' || needs.kraken.result == 'failure' || needs.sea2.result == 'failure'
         run: echo "a farm job failed - see its log and the committed review files" && exit 1
