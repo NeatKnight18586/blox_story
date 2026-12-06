@@ -33,7 +33,7 @@ export const FLIGHT = {
   dutch: {h: 1.2, roll: 11, rollRange: [8, 15], fov: 85, fovRange: [80, 90]},
   punch: {k: .12, kRange: [.10, .15], rise: .10, settle: .4, slow: .01},
 };
-export const STOP_TYPES = ['establish', 'frame', 'follow', 'reveal', 'crash'];
+export const STOP_TYPES = ['establish', 'frame', 'follow', 'reveal', 'crash', 'rope'];   // SEA-ROPE opt-in 'rope': the lens travels along a rope (stop.rope = name, stop.f = fraction 0..1; ctx.ropeAt(name, f, lt) → {p, dir})
 const D = Math.PI / 180, add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], scl = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
 const len = a => Math.hypot(a[0], a[1], a[2]), lerp = (a, b, t) => a + (b - a) * t, lerp3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), clamp01 = x => clamp(x, 0, 1), smooth = x => { x = clamp01(x); return x * x * (3 - 2 * x); };
@@ -220,6 +220,12 @@ function solveFollow(stop, ctx, T, i) {
   const g = groundOf(ctx, o[0] + off[0], o[2] + off[2]), position = add(o, off); if (position[1] < g + FLIGHT.camHRange[0]) position[1] = g + FLIGHT.camHRange[0];
   return {position, target: add(o, lead), fov: lensFov(lensOf(stop)), roll: 0, follow: {off: sub(position, o), lead, at}};
 }
+// SEA-ROPE 'rope' stop: the camera rides ON a rope (behind + a little above the point at fraction f), looking along it. Chain several to travel the whole rope.
+function solveRope(stop, ctx, T, i) {
+  const r = ctx.ropeAt?.(stop.rope, stop.f ?? .5, T); if (!r) throw Error(`flight stop ${i}: rope "${stop.rope}" not found (ctx.ropeAt)`);
+  const d = norm(r.dir), position = add(add(r.p, scl(d, -(stop.back ?? 2.2))), [0, stop.up ?? .6, 0]), target = add(r.p, scl(d, stop.ahead ?? 6));
+  return {position, target, fov: lensFov(lensOf(stop)), roll: stop.roll ?? 0};
+}
 function solveCrash(stop, ctx, T, prev, i) {
   const C = FLIGHT.crash, S = stop.subject ? ctx.subjectAt(stop.subject, T) : null, dark = stop.dark;
   if (dark && (!Array.isArray(dark.at) || !(dark.depth >= C.darkDepth))) throw Error(`flight stop ${i}: a crash into a dark area needs dark: {at: [x,y,z], depth ≥ ${C.darkDepth} studs}`);
@@ -258,7 +264,7 @@ export function buildFlight(flight, ctx) {
   for (let i = 1; i < T.length; i++) if (T[i] < T[i - 1] + FLIGHT.minGap) throw Error(`flight stop ${i}: arrives ${T[i].toFixed(2)} s, < ${FLIGHT.minGap} s after stop ${i - 1}`);
   // poses: frames / follows first, establishes from the next pose, crashes from the previous one
   const P = new Array(stops.length).fill(null);
-  stops.forEach((s, i) => { const ty = s.type ?? 'frame'; if (ty === 'frame' || ty === 'reveal') P[i] = solveFrame(s, ctx, T[i], i, P.slice(0, i).findLast(Boolean) ?? null); else if (ty === 'follow') P[i] = solveFollow(s, ctx, T[i], i); });
+  stops.forEach((s, i) => { const ty = s.type ?? 'frame'; if (ty === 'frame' || ty === 'reveal') P[i] = solveFrame(s, ctx, T[i], i, P.slice(0, i).findLast(Boolean) ?? null); else if (ty === 'follow') P[i] = solveFollow(s, ctx, T[i], i); else if (ty === 'rope') P[i] = solveRope(s, ctx, T[i], i); });
   for (let sweep = 0; sweep < 2; sweep++) stops.forEach((s, i) => { const ty = s.type ?? 'frame'; if (ty === 'frame' || ty === 'reveal') P[i] = solveFrame(s, ctx, T[i], i, P.slice(0, i).findLast(Boolean) ?? null, P.slice(i + 1).find(Boolean) ?? null); });   // relaxation: each frame stop re-solved with both neighbours' offsets (parallel glides)
   for (let i = stops.length - 1; i >= 0; i--) if ((stops[i].type ?? 'frame') === 'establish') P[i] = solveEstablish(stops[i], ctx, T[i], P.slice(i + 1).find(Boolean));
   stops.forEach((s, i) => { if (s.type === 'crash') { if (!P[i - 1]) throw Error(`flight stop ${i}: a crash needs a stop before it`); P[i] = solveCrash(s, ctx, T[i], P[i - 1], i); } });
@@ -312,7 +318,7 @@ export function buildFlight(flight, ctx) {
   }
   // pass-bys: a glide whose foreground body covers too much / too long / crosses the face is re-routed (arced sideways, then up) like a clearance failure
   if (ctx.subjectAt) {
-    const exemptSeg = g => ['crash', 'establish', 'follow', 'start', 'hold', 'end'].includes(K[g.k + 1]?.kind) || ['establish', 'follow', 'start', 'hold'].includes(K[g.k].kind), passBad = g => passScan(rail, stops, T, ctx, g.t0, g.t1).filter(e => e.bad);
+    const exemptSeg = g => ['crash', 'establish', 'follow', 'rope', 'start', 'hold', 'end'].includes(K[g.k + 1]?.kind) || ['establish', 'follow', 'rope', 'start', 'hold'].includes(K[g.k].kind), passBad = g => passScan(rail, stops, T, ctx, g.t0, g.t1).filter(e => e.bad);
     const clearOk = g => { if (!ctx.clearance) return true; const n = Math.max(3, Math.ceil((g.t1 - g.t0) * FLIGHT.sampleHz)); for (let j = 1; j < n; j++) { const t = lerp(g.t0, g.t1, j / n), p = rail.position(t); if (ctx.clearance(p) < FLIGHT.clearance * .8) return false; } return true; };
     for (const g of rail.segs) { if (exemptSeg(g)) continue; const bad0 = passBad(g); if (!bad0.length) continue; const keep = g.bump; let fixed = false, best = {bump: keep, n: bad0.length};
       const tries = [...FLIGHT.arcSide.map(side => ({up: 0, side})), ...FLIGHT.arcUp.map(up => ({up, side: 0})), ...FLIGHT.arcSide.map(side => ({up: FLIGHT.arcUp[1], side}))];
