@@ -511,40 +511,42 @@ jobs:
     needs: [plan, gates]
     if: needs.plan.outputs.run_searope == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {name: s0, args: '--shard 0/20'}
-          - {name: s1, args: '--shard 1/20'}
-          - {name: s2, args: '--shard 2/20'}
-          - {name: s3, args: '--shard 3/20'}
-          - {name: s4, args: '--shard 4/20'}
-          - {name: s5, args: '--shard 5/20 --dup k_lumpy'}
-          - {name: s6, args: '--shard 6/20'}
-          - {name: s7, args: '--shard 7/20'}
-          - {name: s8, args: '--shard 8/20'}
-          - {name: s9, args: '--shard 9/20'}
-          - {name: s10, args: '--shard 10/20'}
-          - {name: s11, args: '--shard 11/20 --dup k_fig8'}
-          - {name: s12, args: '--shard 12/20'}
-          - {name: s13, args: '--shard 13/20'}
-          - {name: s14, args: '--shard 14/20'}
-          - {name: s15, args: '--shard 15/20'}
-          - {name: s16, args: '--shard 16/20'}
-          - {name: s17, args: '--shard 17/20 --dup p_pot'}
-          - {name: s18, args: '--shard 18/20'}
-          - {name: s19, args: '--shard 19/20'}
+          # 15 sheet shards (frame i of 20 -> shard i mod 15; three also re-render a frame after a seek: the stateless gate) + 5 MATCH shards (one view each: fixture vs episode.html, same camera)
+          - {name: s0, cmd: 'node scripts/v2/searope-sheet.js --out renders/sr --w 540 --h 960 --shard 0/15'}
+          - {name: s1, cmd: 'node scripts/v2/searope-sheet.js --out renders/sr --w 540 --h 960 --shard 1/15'}
+          - {name: s2, cmd: 'node scripts/v2/searope-sheet.js --out renders/sr --w 540 --h 960 --shard 2/15'}
+          - {name: s3, cmd: 'node scripts/v2/searope-sheet.js --out renders/sr --w 540 --h 960 --shard 3/15'}
+          - {name: s4, cmd: 'node scripts/v2/searope-sheet.js --out renders/sr --w 540 --h 960 --shard 4/15 --dup p_pot'}
+          - {name: s5, cmd: 'node scripts/v2/searope-sheet.js --out renders/sr --w 540 --h 960 --shard 5/15'}
+          - {name: s6, cmd: 'node scripts/v2/searope-sheet.js --out renders/sr --w 540 --h 960 --shard 6/15'}
+          - {name: s7, cmd: 'node scripts/v2/searope-sheet.js --out renders/sr --w 540 --h 960 --shard 7/15 --dup k_lumpy'}
+          - {name: s8, cmd: 'node scripts/v2/searope-sheet.js --out renders/sr --w 540 --h 960 --shard 8/15'}
+          - {name: s9, cmd: 'node scripts/v2/searope-sheet.js --out renders/sr --w 540 --h 960 --shard 9/15'}
+          - {name: s10, cmd: 'node scripts/v2/searope-sheet.js --out renders/sr --w 540 --h 960 --shard 10/15'}
+          - {name: s11, cmd: 'node scripts/v2/searope-sheet.js --out renders/sr --w 540 --h 960 --shard 11/15'}
+          - {name: s12, cmd: 'node scripts/v2/searope-sheet.js --out renders/sr --w 540 --h 960 --shard 12/15 --dup pair'}
+          - {name: s13, cmd: 'node scripts/v2/searope-sheet.js --out renders/sr --w 540 --h 960 --shard 13/15'}
+          - {name: s14, cmd: 'node scripts/v2/searope-sheet.js --out renders/sr --w 540 --h 960 --shard 14/15'}
+          - {name: m0, cmd: 'node scripts/v2/searope-match.js --out renders/sr --w 540 --h 960 --only H4'}
+          - {name: m1, cmd: 'node scripts/v2/searope-match.js --out renders/sr --w 540 --h 960 --only D5'}
+          - {name: m2, cmd: 'node scripts/v2/searope-match.js --out renders/sr --w 540 --h 960 --only D1'}
+          - {name: m3, cmd: 'node scripts/v2/searope-match.js --out renders/sr --w 540 --h 960 --only B2'}
+          - {name: m4, cmd: 'node scripts/v2/searope-match.js --out renders/sr --w 540 --h 960 --only F11'}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/farm-setup
         with: {roblox: 'false'}
-      - name: Ocean bake; render this shard through episode.html
+      - name: The 3 Poly Haven ships (CC0 cache); ocean bake; render this shard (episode.html path; the match shards also run the fixture)
         run: |
           mkdir -p renders/sr
+          node scripts/v2/ship-real-prep.js --json renders/sr/ships-real.json > renders/sr/ships-real.txt
           python3 scripts/v2/ocean-bake.py
-          node scripts/v2/searope-sheet.js --out renders/sr --w 540 --h 960 ${{ matrix.args }} | tee renders/sr/${{ matrix.name }}.txt
+          ${{ matrix.cmd }} | tee renders/sr/${{ matrix.name }}.txt
           N=$(ls renders/sr/*.png 2>/dev/null | wc -l); echo "frames rendered in this shard: $N"; [ "$N" -ge 1 ] || { echo "::error::no frames rendered"; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
@@ -561,19 +563,19 @@ jobs:
         with: {roblox: 'false'}
       - uses: actions/download-artifact@v4
         with: {path: art-sr, pattern: 'searopeshard-*'}
-      - name: Join the shards; props sheet (<= 1600 px); tests; D6
+      - name: Join the shards; props-sheet-b + match.png (<= 1600 px); gates; tests; D6
         run: |
           mkdir -p renders/srj review/sea-rope; rc=0
-          for d in art-sr/searopeshard-*/; do cp "$d"*.png renders/srj/ 2>/dev/null || true; cp "$d"shard.json renders/srj/$(basename "$d").json 2>/dev/null || true; done
+          for d in art-sr/searopeshard-*/; do n=$(basename "$d"); cp "$d"*.png renders/srj/ 2>/dev/null || true; cp "$d"shard.json renders/srj/$n.json 2>/dev/null || true; cp "$d"match_*.json renders/srj/ 2>/dev/null || true; done
           echo "frames joined: $(ls renders/srj/*.png | wc -l)"
-          python3 scripts/v2/searope-sheet.py --dir renders/srj --out review/sea-rope/props-sheet.png | tee review/sea-rope/searope.txt || rc=1
+          python3 scripts/v2/searope-sheet.py --dir renders/srj --out review/sea-rope/props-sheet-b.png --match review/sea-rope/match.png --gates review/sea-rope/gates.json | tee review/sea-rope/searope.txt || rc=1
           node --test tests/v2/knots.test.js tests/v2/seaprops.test.js tests/v2/flight.test.js 2>&1 | tail -12 | tee -a review/sea-rope/searope.txt || rc=1
           node tests/roblox-tracked.js | tee -a review/sea-rope/searope.txt || rc=1
           node scripts/v2/farminputs.js stamp searope || true
           exit $rc
       - name: Stage the results (artifact root = the repo root)
         if: always()
-        run: mkdir -p out && cp --parents review/sea-rope/props-sheet.png review/sea-rope/searope.txt review/sea-rope/.inputs-searope out/ 2>/dev/null || true; ls -R out | head -12
+        run: mkdir -p out && cp --parents review/sea-rope/props-sheet-b.png review/sea-rope/match.png review/sea-rope/gates.json review/sea-rope/searope.txt review/sea-rope/.inputs-searope out/ 2>/dev/null || true; ls -R out | head -12
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: searope-out, path: out, retention-days: 3}

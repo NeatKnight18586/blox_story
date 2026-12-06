@@ -7,7 +7,7 @@
 // ropeLine(spec, t) = a rope between two points: sag / taut / twitch (n tugs); ropeAt(spec, t, f) = the point at fraction f (flight-rail "travel along rope").
 export const ROPE = {radius: .22, lobes: 3, lobeDepth: .17, pitch: 7.5, radial: 18, samples: 150, tail: 9, fibre: {n: 9, r: .13, len: 2.6}, hemp: '#b79e72', dark: '#6b563a', wet: '#3a2f22'};
 export const SLIP = {dur: .8, grow: 2.1, slide: 9, unravel: [.5, 1]};
-export const KINDS = ['overhand', 'figure8', 'bowline'], STATES = ['perfect', 'lumpy', 'open', 'slip', 'cut'];
+export const KINDS = ['overhand', 'figure8', 'bowline', 'reef'], STATES = ['perfect', 'lumpy', 'open', 'slip', 'cut'];
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = x => (x = clamp(x), x * x * (3 - 2 * x)), lerp = (a, b, t) => a + (b - a) * t;
 export const rng = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
@@ -42,10 +42,47 @@ function tailsOf(core, tailL, bend, which) {
   for (let i = 1; i <= 12; i++) { const w = sm(i / 12 * 1.4), d = nrm([lerp(d0[0], tgt[0], w), lerp(d0[1], tgt[1], w), lerp(d0[2], tgt[2], w)]); p = add(p, mul(d, h)); q.push(p); }
   return out ? q.reverse() : q; }
 export function fitScale(kind) { if (FIT[kind] != null) return FIT[kind]; for (let k = 1; k < 8; k += .02) { const c = knotPath(kind, k, 120); if (minSelfDist([...tailsOf(c, 9 / 1, 0, 'in'), ...c, ...tailsOf(c, 9, 0, 'out')], 7) >= 2) return FIT[kind] = k; } return FIT[kind] = 8; }   // smallest scale (rope radii) at which tubes of radius 1 (tails included) do not interpenetrate (arc separation ≥ 7 radii)
+
+// ---- REEF (square) knot, the phone-legible pair: two interlocked bights (rope 1 enters + leaves on the left, rope 2 on the right; over / under alternate at the two crossings).
+// perfect = the tightest fit that does not interpenetrate (strands touch), symmetric, free ends short and tucked along the standing parts; lumpy = ~2x bulkier, loose uneven
+// loops (per-point seeded lumps, rope 2 turned + resized), LONG ragged ends sticking out of the plane, frayed. Pure (no three), stateless. Rope radii (r = 1) until scaled by r.
+const REEF = [[-3.4, 1.45, 1.45], [-1.8, 1.7, 1.3], [0, 2.3, 1.1], [1.8, 1.6, .7], [2.8, 0, 0], [1.8, -1.6, -.7], [0, -2.3, -1.1], [-1.8, -1.7, -1.3], [-3.4, -1.45, -1.45]], REEF_SL = 14, REEF_N = 14;
+function catmull(P, n) { const Q = [P[0], ...P, P[P.length - 1]], out = []; for (let i = 0; i < P.length - 1; i++) { const [p0, p1, p2, p3] = [Q[i], Q[i + 1], Q[i + 2], Q[i + 3]]; for (let j = 0; j < n; j++) { const t = j / n;
+  out.push([0, 1, 2].map(c => .5 * (2 * p1[c] + (-p0[c] + p2[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t * t + (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * t * t * t))); } } out.push(P[P.length - 1]); return out; }
+function reefBights(B1, B2, tail1, tail2) {   // B = body control points (rope radii); returns [pts1, pts2] with the standing part first (long, straight) and the tail last
+  const mk = (B, tail, dir) => { const x0 = B[0][0], y0 = B[0][1], z0 = B[0][2], ze = B[B.length - 1][2], xe = B[B.length - 1][0], ye = B[B.length - 1][1], sg = dir, c = [[x0 - sg * REEF_SL, y0, z0], ...B, [xe - sg * tail[0] * .5, ye + tail[1] * .35, ze + tail[2] * .35], [xe - sg * tail[0], ye + tail[1], ze + tail[2]]];
+    return catmull(c, REEF_N); };
+  return [mk(B1, tail1, 1), mk(B2.map(p => [-p[0], p[1], -p[2]]), [tail2[0], tail2[1], -tail2[2]], -1).map(p => p)]; }
+// bight 2 is the x- and z-mirror of bight 1 (`mk` on the mirrored body with the outward direction flipped)
+function minDistAll(pieces, sep) { let m = 1e9; const S = pieces.map(P => { const c = [0]; for (let i = 1; i < P.length; i++) c.push(c[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1], P[i][2] - P[i - 1][2])); return c; });   // sep = arc length (rope radii) below which two samples of the same piece are neighbours
+  for (let a = 0; a < pieces.length; a++) for (let b = a; b < pieces.length; b++) { const P = pieces[a], Q = pieces[b];
+    for (let i = 0; i < P.length; i++) for (let j = a === b ? i + 1 : 0; j < Q.length; j++) { if (a === b && S[a][j] - S[a][i] < sep) continue; const d = Math.hypot(P[i][0] - Q[j][0], P[i][1] - Q[j][1], P[i][2] - Q[j][2]); if (d < m) m = d; } } return m; }
+let REEFFIT = null;
+export function reefFit() { if (REEFFIT) return REEFFIT; for (let k = .8; k < 3; k += .01) { const B = REEF.map(p => p.map(v => v * k)), pcs = reefBights(B, B, [2.6, 0, 0], [2.6, 0, 0]);   // standing runs excluded from the distance (index window = the body)
+    const body = pcs.map(P => P.slice(REEF_N, P.length - REEF_N * 2)); if (minDistAll(body, 7) >= 2) return REEFFIT = +k.toFixed(2); } return REEFFIT = 3; }
+function reefKnot(spec, state, r, R) {
+  const k0 = reefFit(), perfect = state === 'perfect'; let k = perfect ? k0 : k0 * 1.95, B1, B2, tail1, tail2, pcs;
+  for (let it = 0; it < 30; it++) {
+    B1 = REEF.map(p => p.map(v => v * k)); B2 = REEF.map(p => p.map(v => v * k));
+    if (!perfect) { const Rj = rng((spec.seed ?? 1) * 7919 + 13), jit = (B, a) => B.forEach(p => { p[0] += (Rj() - .5) * a * .55; p[1] += (Rj() - .5) * a * .5; p[2] += (Rj() - .5) * a * .45; });
+      jit(B1, k); jit(B2, k); const ang = (.18 + Rj() * .12) * (Rj() < .5 ? -1 : 1), s2 = .8 + Rj() * .28, c = Math.cos(ang), sn = Math.sin(ang);   // rope 2: turned + resized (uneven, loose)
+      B2 = B2.map(p => [(p[0] * c - p[1] * sn) * s2 + .35 * k, (p[0] * sn + p[1] * c) * s2 + .3 * k, p[2] * s2]); }
+    const Rt = rng((spec.seed ?? 1) * 104729 + 7);
+    tail1 = perfect ? [2.6, 0, 0] : [8 + Rt() * 4, 2.5 + Rt() * 3, (Rt() - .5) * 4]; tail2 = perfect ? [2.6, 0, 0] : [7 + Rt() * 4, -(2.2 + Rt() * 3), (Rt() - .5) * 4];
+    pcs = reefBights(B1, B2, tail1, tail2); const body = pcs.map(P => P.slice(REEF_N, P.length - REEF_N * 2)); if (minDistAll(body, 7) >= 2 || perfect) break; k *= 1.04; }
+  const out = pcs.map(P => P.map(p => mul(p, r))), fibres = [], Rf = rng((spec.seed ?? 1) * 31 + 5);
+  if (!perfect) for (const P of out) fibres.push(...fibresAt(Rf, [P[P.length - 1], nrm(sub(P[P.length - 1], P[P.length - 4]))], r, 1, spec));
+  return {pieces: out, marks: [], fibres, state, r, body: out.map(P => [REEF_N, P.length - 1]), caps: out.map(() => [false, true]), kind: 'reef'};
+}
+// bounding box of the knot BODY (the bights + their free ends; the standing parts excluded), in studs, projected on the picture plane (x, y) + depth
+export function knotBox(spec, t = 0) { const C = knotCentre(spec, t), pts = C.pieces.flatMap((P, i) => C.body ? P.slice(C.body[i][0], C.body[i][1] + 1) : P);
+  const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const p of pts) for (let c = 0; c < 3; c++) { lo[c] = Math.min(lo[c], p[c]); hi[c] = Math.max(hi[c], p[c]); } const w = hi[0] - lo[0], h = hi[1] - lo[1];
+  return {w, h, d: hi[2] - lo[2], area: w * h, centre: [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2]}; }
 // ---- centreline of a knot spec at time t (studs). spec {kind, state, seed, r, open, t0, tail} → {pieces: [points], marks: [{p, n, r}], fibres: [{p0, dir}], ends: [...]} ----
 export function knotCentre(spec, t = 0) {
   const kind = spec.kind ?? 'overhand', state = spec.state ?? 'perfect', r = spec.r ?? ROPE.radius, R = rng((spec.seed ?? 1) * 7919 + 13), tailL = (spec.tail ?? ROPE.tail) * r, N = ROPE.samples;
-  const base = fitScale(kind) * 1.02;
+  if (kind === 'reef') { if (state === 'perfect' || state === 'lumpy') return reefKnot(spec, state, r, R); }
+  const base = fitScale(kind === 'reef' ? 'overhand' : kind) * 1.02;
   let sc = base, noise = 0, bendTail = 0, open = 0, slide = 0, unravel = 0, lift = 0;
   if (state === 'lumpy') { sc = base * 1.55; noise = .55 + R() * .2; bendTail = .5 + R() * .3; }
   else if (state === 'open') { open = spec.open ?? .6; sc = base * (1.3 + .75 * open); noise = .35; lift = open * 2.4; }
@@ -56,7 +93,7 @@ export function knotCentre(spec, t = 0) {
     const ea = a[a.length - 1], eb = b[0];
     return {pieces: [a, b], marks: [], fibres: [...fibresAt(R, [ea, [1, -.1, 0]], r, 1, spec), ...fibresAt(R, [eb, [-1, -.1, 0]], r, 1, spec)], state, r};
   }
-  const core = knotPath(kind, sc * r, N).map(p => p.slice());
+  const core = knotPath(kind === 'reef' ? 'overhand' : kind, sc * r, N).map(p => p.slice());
   const k = core.length;
   if (noise) { const ph = [R() * 6.28, R() * 6.28, R() * 6.28], f2 = [1.3 + R(), 2.1 + R(), .8 + R()];   // low-frequency seeded lumps: uneven loops
     for (let i = 0; i < k; i++) { const u = i / (k - 1), w = Math.sin(Math.PI * u) * noise * r * 2.2; core[i][0] += w * Math.sin(u * 9 * f2[0] + ph[0]); core[i][1] += w * Math.sin(u * 7 * f2[1] + ph[1]); core[i][2] += w * .5 * Math.sin(u * 8 * f2[2] + ph[2]); } }
@@ -111,7 +148,7 @@ export function knotParts(spec, t = 0) {
   const C = knotCentre(spec, t), r = C.r, parts = [];
   C.pieces.forEach((P, i) => {
     const cut = C.state === 'cut', wetFn = C.state === 'open' ? (u => { let w = 0; for (const mk of C.marks) { const d = Math.abs(u - (C.pieces[0].findIndex(q => q === mk.p) / (P.length - 1))); w = Math.max(w, 1 - clamp(d / .05)); } return w; }) : null;
-    const p = tube(P, r, {cap: cut ? (i ? [true, false] : [false, true]) : [false, false], wet: wetFn, taper: spec.state === 'open' || cut ? (u => 1) : null}); parts.push({...p, kind: 'rope'}); });
+    const p = tube(P, r, {cap: cut ? (i ? [true, false] : [false, true]) : (C.caps?.[i] ?? [false, false]), wet: wetFn, taper: spec.state === 'open' || cut ? (u => 1) : null}); parts.push({...p, kind: 'rope'}); });
   for (const f of C.fibres) { const p = tube(f.pts, f.r, {radial: 5, lobes: 0, lobeDepth: 0, taper: u => 1 - .75 * u, colour: [.8, .7, .5], dark: [.55, .45, .3]}); parts.push({...p, kind: 'fibre'}); }
   for (const mk of C.marks) { const rr = mk.r, p = ring(mk.p, mk.n, rr, mk.w); parts.push({...p, kind: 'mark'}); }
   return parts;

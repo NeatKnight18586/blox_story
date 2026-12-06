@@ -1,7 +1,7 @@
 // tests/v2/knots.test.js — SEA-ROPE knot kit (parts/knots.js): pure geometry arrays; stateless in t; every state builds; tight = strands touch, lumpy looser.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {knotCentre, knotParts, tube, ropeLine, ropeAt, ropeParts, minSelfDist, fitScale, SLIP, ROPE, KINDS, STATES} from '../../parts/knots.js';
+import {knotCentre, knotParts, knotBox, tube, ropeLine, ropeAt, ropeParts, minSelfDist, fitScale, reefFit, SLIP, ROPE, KINDS, STATES} from '../../parts/knots.js';
 
 const flat = parts => parts.map(p => [...p.pos, ...p.idx]).flat();
 const finite = parts => parts.every(p => p.pos.every(Number.isFinite) && p.nor.every(Number.isFinite) && p.col.every(Number.isFinite));
@@ -30,3 +30,19 @@ test('ropeLine: sag when slack, taut pulls it straight, twitch = n tugs (pulse p
   const tw = {...base, twitch: {n: 3, t0: 1, every: .5, dur: .3, amp: .8}}; let peaks = 0, prev = 0, up = false; for (let t = .9; t < 3; t += .01) { const p = ropeLine(tw, t).pulse; if (p > prev && !up) up = true; if (p < prev && up) { peaks++; up = false; } prev = p; } assert.equal(peaks, 3);
   const e = ropeLine(tw, 1.15).pts; assert.deepEqual(e[0], base.a.slice()); assert.ok(Math.hypot(...e[e.length - 1].map((v, i) => v - base.b[i])) < 1e-9); assert.deepEqual(ropeAt(tw, 1.15, 0), e[0]); assert.ok(ropeParts(tw, 1.15)[0].pos.length > 0); });
 test('tube: normals unit, triangles non-degenerate', () => { const P = Array.from({length: 30}, (_, i) => [i * .2, Math.sin(i / 5), 0]), t = tube(P, .2); for (let i = 0; i < t.nor.length; i += 3) assert.ok(Math.abs(Math.hypot(t.nor[i], t.nor[i + 1], t.nor[i + 2]) - 1) < 1e-4); assert.ok(fitScale('overhand') > 0); });
+
+test('REEF (phone-legible pair): perfect = small, tight, symmetric, short tucked ends; lumpy = ~2x bulkier, loose, long ragged ends; perfect bbox <= 0.6 x lumpy', () => {
+  const r = ROPE.radius, P = knotBox({kind: 'reef', state: 'perfect'}, 0), L = knotBox({kind: 'reef', state: 'lumpy', seed: 2}, 0);
+  assert.ok(P.w / L.w <= .6 && P.h / L.h <= .6 && P.area / L.area <= .6, `ratio w ${(P.w / L.w).toFixed(2)} h ${(P.h / L.h).toFixed(2)} area ${(P.area / L.area).toFixed(2)}`);
+  assert.ok(L.w >= 1.8 * P.w - 1e-9 || L.area >= 3 * P.area, 'lumpy is about 2x bulkier');
+  const Cp = knotCentre({kind: 'reef', state: 'perfect'}, 0), Cl = knotCentre({kind: 'reef', state: 'lumpy', seed: 2}, 0);
+  assert.equal(Cp.pieces.length, 2); assert.equal(Cp.fibres.length, 0, 'perfect ends are neat (no fray)'); assert.ok(Cl.fibres.length > 6, 'lumpy ends are frayed');
+  // symmetric: bight 2 is the x-mirror of bight 1 (perfect), up to the z flip
+  const a = Cp.pieces[0], b = Cp.pieces[1]; assert.equal(a.length, b.length); for (let i = 0; i < a.length; i += 9) { assert.ok(Math.abs(a[i][0] + b[i][0]) < 1e-9 && Math.abs(a[i][1] - b[i][1]) < 1e-9 && Math.abs(a[i][2] + b[i][2]) < 1e-9, 'mirror ' + i); }
+  // tight: strands just touch (fit scale), tucked: the free end is short; lumpy: longer ends sticking out, different per seed
+  const tail = C => { const p = C.pieces[0], e = p[p.length - 1], q = p[C.body[0][1] - 14 * 2]; return Math.hypot(e[0] - q[0], e[1] - q[1], e[2] - q[2]); };
+  assert.ok(reefFit() > .8 && reefFit() < 1.6, 'fit ' + reefFit()); assert.ok(tail(Cl) > tail(Cp) * 1.5, 'lumpy tail longer'); assert.notDeepEqual(Cl.pieces[0], knotCentre({kind: 'reef', state: 'lumpy', seed: 5}, 0).pieces[0]);
+  // no interpenetration: perfect and lumpy bodies keep the strands >= 1.9 radii apart (arc sep > 7 r)
+  for (const C of [Cp, Cl]) { const pcs = C.pieces.map((P, i) => P.slice(C.body[i][0], C.body[i][1] - 28)); let m = 1e9; for (let i = 0; i < 2; i++) for (let j = i; j < 2; j++) for (let u = 0; u < pcs[i].length; u++) for (let v = i === j ? u + 40 : 0; v < pcs[j].length; v++) m = Math.min(m, Math.hypot(...pcs[i][u].map((x, k) => x - pcs[j][v][k]))); assert.ok(m >= 1.8 * r, 'min dist ' + m / r); }
+  assert.ok(finite(knotParts({kind: 'reef', state: 'perfect'}, 0)) && finite(knotParts({kind: 'reef', state: 'lumpy', seed: 2}, 0)));
+});

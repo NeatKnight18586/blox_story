@@ -1,11 +1,11 @@
 // scripts/v2/searope-match.js — SEA-ROPE MATCH GATE: the same view through the fleet FIXTURE page and through engine/episode.html (spec.fleet / kraken / under / whirl), mean abs pixel difference ≤ 2/255.
-//   node scripts/v2/searope-match.js --out renders/match [--w 540 --h 960] [--only H4,D5,D1,B2,F11] [--tod use]   → <out>/<id>_fix.png, <id>_epi.png, match.json
+//   node scripts/v2/searope-match.js --out renders/match [--w 540 --h 960] [--only H4,D5,D1,B2,F11] [--tod use]   → <out>/<id>_fix.png, <id>_epi.png, match_<ids>.json
 // Views: H4 = fixture HERO34 · D5 = DECK · D1 = kraken view D · B2 = SEA-2 underwater B2 · F11 = SEA-2 whirl W4. Each side runs in a FRESH page (no shared state); the episode side is a spec with one view.
 import {writeFileSync, mkdirSync, rmSync} from 'node:fs';
 import {launch} from './browser.js';
 import {startServer} from './server.js';
 const A = process.argv.slice(2), arg = (k, d) => { const i = A.indexOf('--' + k); return i >= 0 ? A[i + 1] : d; };
-const out = arg('out', 'renders/match'), W = +arg('w', 540), H = +arg('h', 960), only = arg('only', '').split(',').filter(Boolean), TOD = arg('tod', '');
+const out = arg('out', 'renders/match'), W = +arg('w', 540), H = +arg('h', 960), only = arg('only', '').split(',').filter(Boolean), TOD = arg('tod', 'use');   // tod.json 'use' = the approved sky + sun (both sides)
 const OC0 = {sea: 'calm', fft: {bake: 'renders/cache/ocean/fft-7'}, maxLanterns: 64, look: {sat: .62, palette: 'volze', sea1e: true}};
 const VIEWS = [{id: 'H4', key: 'fleet', fix: 'fleet', fixId: 'HERO34', q: ''}, {id: 'D5', key: 'fleet', fix: 'fleet', fixId: 'DECK', q: ''}, {id: 'D1', key: 'kraken', fix: 'kraken', fixId: 'D', q: 'kraken'},
   {id: 'B2', key: 'under', fix: 'sea2', fixId: 'B2', q: 'sea2'}, {id: 'F11', key: 'whirl', fix: 'sea2', fixId: 'W4', q: 'sea2'}].filter(v => !only.length || only.includes(v.id));
@@ -28,5 +28,5 @@ for (const v of VIEWS) {
   } catch (e) { res[v.id] = {pass: false, rendered: !!fixPng, error: String(e.message).slice(0, 300), errors: errors.slice(0, 3)}; }
   console.log(v.id, JSON.stringify(res[v.id]));
 }
-writeFileSync(`${out}/match.json`, JSON.stringify(res, null, 1)); await browser.close(); server.close?.();
+writeFileSync(`${out}/match_${only.join('-') || 'all'}.json`, JSON.stringify(res, null, 1)); await browser.close(); server.close?.();
 const bad = Object.entries(res).filter(([, r]) => !r.pass); if (bad.length) console.log('MATCH FAIL', JSON.stringify(bad)); process.exit(bad.length || !VIEWS.length ? 1 : 0);

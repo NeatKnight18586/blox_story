@@ -12,10 +12,18 @@ const sm = x => (x = Math.min(1, Math.max(0, x)), x * x * (3 - 2 * x)), lerp = (
 const C = new Map(), cached = (k, f) => (C.has(k) || C.set(k, f()), C.get(k));
 const std = (c, o = {}) => new T.MeshStandardMaterial({color: c, roughness: .85, metalness: 0, ...o});
 const noiseTex = (key, base, amp, stripes) => cached('tex' + key, () => { if (typeof document === 'undefined') return null; const S = 128, cv = document.createElement('canvas'); cv.width = cv.height = S; const g = cv.getContext('2d'); g.fillStyle = base; g.fillRect(0, 0, S, S); let a = 11;
-  const r = () => (a = (a * 1664525 + 1013904223) >>> 0) / 4294967296; for (let i = 0; i < 700; i++) { g.fillStyle = `rgba(0,0,0,${r() * amp})`; if (stripes) g.fillRect(r() * S, 0, 1 + r() * 1.5, S); else g.fillRect(r() * S, r() * S, 1 + r() * 2, 1 + r() * 2); }
+  const r = () => (a = (a * 1664525 + 1013904223) >>> 0) / 4294967296; for (let i = 0; i < (stripes ? 60 : 500); i++) { g.fillStyle = `rgba(0,0,0,${r() * amp})`; if (stripes) g.fillRect(r() * S, 0, 1 + r() * 1.5, S); else g.fillRect(r() * S, r() * S, 1 + r() * 2, 1 + r() * 2); }
   const t = new T.CanvasTexture(cv); t.wrapS = t.wrapT = T.RepeatWrapping; t.colorSpace = T.SRGBColorSpace; return t; });
-const wood = () => cached('wood', () => std('#8a6b48', {roughness: .9, map: noiseTex('wood', '#8a6b48', .35, true)}));
-const canvasM = (c = '#d9cfb8') => std(c, {roughness: .95, side: T.DoubleSide, map: noiseTex('canvas', '#ffffff', .16, false)});
+// Poly Haven CC0 textures (the SAME wood / canvas / iron sets as the ships: parts/rbxlook.js HERO_SET, loaded by the fleet world as heroTex): usePBR(T, heroTex, patch) switches every
+// builder below from the procedural stand-ins to those maps (cloned per use so repeat can differ; the image data is shared). Without it (headless tests) the procedural materials stand.
+let PBR = null;
+export function usePBR(heroTex, patch = m => m) { PBR = {tex: heroTex, patch, cache: new Map()}; C.clear(); }
+const pbr = (cls, tint, rep, o = {}) => { if (!PBR?.tex?.[cls]?.map) return null; const k = [cls, tint, rep.join('x'), JSON.stringify(o)].join('|'); if (PBR.cache.has(k)) return PBR.cache.get(k); const src = PBR.tex[cls], cl = t => { if (!t) return null; const c = t.clone(); c.repeat.set(...rep); c.needsUpdate = true; return c; };
+  const m = PBR.patch(new T.MeshStandardMaterial({color: tint, map: cl(src.map), normalMap: cl(src.normalMap), roughnessMap: cl(src.roughnessMap), roughness: 1, metalness: cls === 'iron' ? .85 : 0, ...o})); PBR.cache.set(k, m); return m; };
+const wood = () => cached('wood', () => pbr('wood', '#ffffff', [2, 1]) ?? std('#8a6b48', {roughness: .9, map: noiseTex('wood', '#8a6b48', .35, true)}));
+const hemp = () => pbr('canvas', '#b79e72', [1, 6]) ?? std('#b79e72', {roughness: .95});
+const ironM = (c = '#2a2724') => pbr('iron', '#ffffff', [3, 2]) ?? std(c, {roughness: .55, metalness: .7});
+const canvasM = (c = '#d9cfb8') => pbr('canvas', c, [1.5, 1.5], {side: T.DoubleSide}) ?? std(c, {roughness: .95, side: T.DoubleSide, map: noiseTex('canvas', '#ffffff', .16, false)});
 const lineSpec = (L, r = .09) => ({a: L.a, b: L.b, slack: L.slack ?? 1, sag: L.sag, r});
 const add = (g, geo, mat, at = [0, 0, 0], rot = [0, 0, 0]) => { const m = new T.Mesh(geo, mat); m.position.set(...at); m.rotation.set(...rot); m.castShadow = m.receiveShadow = true; g.add(m); return m; };
 const R = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
@@ -34,11 +42,11 @@ export function washingLine(p = {}) {
 }
 // ---- soup pot on a pulley, sliding along the line -------------------------------------------------------------------------------------------------
 export function soupPot(p = {}) {
-  const g = new T.Group(), slider = new T.Group(); g.add(slider); const line = p.line ?? {a: [-8, 5, 0], b: [8, 5, 0], slack: 1, sag: 1.1}, run = {t0: 0, t1: 3, from: .1, to: .9, ...(p.run ?? {})}, iron = std('#2a2724', {roughness: .55, metalness: .7});
+  const g = new T.Group(), slider = new T.Group(); g.add(slider); const line = p.line ?? {a: [-8, 5, 0], b: [8, 5, 0], slack: 1, sag: 1.1}, run = {t0: 0, t1: 3, from: .1, to: .9, ...(p.run ?? {})}, iron = ironM();
   const prof = [[0, 0], [.55, 0], [.85, .25], [1, .8], [1.02, 1.3], [.96, 1.36], [.9, 1.3]].map(([r, y]) => new T.Vector2(r * .8, y * .8)); const body = add(slider, new T.LatheGeometry(prof, 24), iron, [0, -2.6, 0]); body.material.side = T.DoubleSide;
   add(slider, new T.CylinderGeometry(.7, .7, .02, 24), std('#b87a2c', {roughness: .35, emissive: '#3a1c04'}), [0, -2.6 + .8 * 1.08, 0]);   // the soup, warm, slightly glossy
   add(slider, new T.TorusGeometry(.78, .035, 6, 24, Math.PI), iron, [0, -2.6 + 1.04, 0], [0, 0, 0]);   // bail
-  add(slider, new T.CylinderGeometry(.03, .03, .85, 6), iron, [0, -1.9 + .0, 0]); add(slider, new T.BoxGeometry(.34, .5, .16), iron, [0, -.1, 0]); add(slider, new T.CylinderGeometry(.24, .24, .08, 14), std('#6a4a2a', {roughness: .8}), [0, .2, 0], [Math.PI / 2, 0, 0]);   // hook + pulley block + wheel
+  add(slider, new T.CylinderGeometry(.03, .03, .85, 6), iron, [0, -1.9 + .0, 0]); add(slider, new T.BoxGeometry(.34, .5, .16), iron, [0, -.1, 0]); add(slider, new T.CylinderGeometry(.24, .24, .08, 14), wood(), [0, .2, 0], [Math.PI / 2, 0, 0]);   // hook + pulley block + wheel
   const wl = washingLine({...line, items: p.items ?? 3, seed: 9}); g.add(wl);
   g.userData.fAt = t => lerp(run.from, run.to, sm((t - run.t0) / (run.t1 - run.t0)));
   g.userData.pointAt = (f, t = 0) => { const q = ropeAt(lineSpec(line), t, g.userData.fAt(t)); return [q[0], q[1] - 2.6 + .8 * .5, q[2]]; };
@@ -49,7 +57,7 @@ export function soupPot(p = {}) {
 export function gangplank(p = {}) {
   const g = new T.Group(), N = 16, w = p.w ?? 2.4, segs = [], base = {a: p.a ?? [-4, 3, 0], b: p.b ?? [4, 3, 0]};
   for (let i = 0; i < N; i++) { const m = add(g, new T.BoxGeometry(1, .16, w), wood()); segs.push(m); }
-  const cleats = [0, 1, 2, 3, 4, 5].map(() => add(g, new T.BoxGeometry(.12, .1, w * 1.02), std('#5b4630'))), rails = [-1, 1].map(() => add(g, new T.BoxGeometry(1, .06, .06), std('#b79e72', {roughness: .95})));
+  const cleats = [0, 1, 2, 3, 4, 5].map(() => add(g, new T.BoxGeometry(.12, .1, w * 1.02), wood())), rails = [-1, 1].map(() => add(g, new T.BoxGeometry(1, .06, .06), hemp()));
   const pose = (t, o = {}) => { const a = o.a ?? base.a, b = o.b ?? base.b, gap = Math.hypot(b[0] - a[0], b[2] - a[2]), sag = (o.sag ?? gap * .045) * (1 + .12 * Math.sin(t * 1.7)), pts = []; for (let i = 0; i <= N; i++) { const f = i / N; pts.push([lerp(a[0], b[0], f), lerp(a[1], b[1], f) - sag * 4 * f * (1 - f), lerp(a[2], b[2], f)]); } return pts; };
   g.userData.anim = (t, o = {}) => { const pts = pose(t, o); segs.forEach((m, i) => { const A = pts[i], B = pts[i + 1], d = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], L = Math.hypot(...d); m.geometry.dispose?.(); m.scale.set(L * 1.02, 1, 1); m.position.set((A[0] + B[0]) / 2, (A[1] + B[1]) / 2, (A[2] + B[2]) / 2); m.rotation.set(0, Math.atan2(-d[2], d[0]), Math.asin(d[1] / L)); m.rotation.order = 'YZX'; });
     cleats.forEach((c, k) => { const q = pts[1 + k * 2 + (k > 2 ? 0 : 0)] ?? pts[1]; c.position.set(q[0], q[1] + .13, q[2]); c.rotation.y = Math.atan2(-(pts[N][2] - pts[0][2]), pts[N][0] - pts[0][0]); });
@@ -60,7 +68,7 @@ export function gangplank(p = {}) {
 // ---- canvas hammock on rope gathers -----------------------------------------------------------------------------------------------------------------------------
 export function hammock(p = {}) {
   const g = new T.Group(), len = p.len ?? 6, w = p.w ?? 2, geo = new T.PlaneGeometry(len, w, 24, 6), base = geo.attributes.position.array.slice(), mat = canvasM(p.color ?? '#c9b78f');
-  const m = add(g, geo, mat); m.rotation.x = -Math.PI / 2; const rope = std('#b79e72', {roughness: .95});
+  const m = add(g, geo, mat); m.rotation.x = -Math.PI / 2; const rope = hemp();
   const shape = (t, sag = 1) => { const a = geo.attributes.position.array; for (let i = 0; i < geo.attributes.position.count; i++) { const x = base[i * 3] / (len / 2), y = base[i * 3 + 1] / (w / 2), dip = (1 - x * x) * (1.25 * sag + .06 * Math.sin(t * 1.1)) * (1 - .15 * y * y); a[i * 3 + 2] = -dip + .25 * y * y * (1 - x * x); } geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); };
   for (const s of [-1, 1]) for (const z of [-1, 1]) { const rr = new T.Mesh(new T.CylinderGeometry(.03, .03, 1, 6), rope); rr.userData.end = [s, z]; g.add(rr); }
   g.userData.anim = t => { shape(t, p.sag ?? 1); g.children.filter(c => c.userData.end).forEach(c => { const [s, z] = c.userData.end, A = [s * len / 2, 0, z * w / 2 * .9], B = [s * len / 2 * 1.04, 1.9, z * .08], d = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], L = Math.hypot(...d); c.scale.set(1, L, 1); c.position.set((A[0] + B[0]) / 2, (A[1] + B[1]) / 2, (A[2] + B[2]) / 2); c.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(...d).normalize()); }); m.position.y = 0; };
@@ -72,8 +80,8 @@ export function babyNet(p = {}) {
   const pt = (i, j, t) => { const x = (i / nx * 2 - 1), z = (j / nz * 2 - 1); return [x * len / 2, -(1 - x * x) * (1 - .35 * z * z) * 1.05 + .03 * Math.sin(t * 1.2 + i), z * w / 2 * (1 - .12 * x * x)]; };
   for (let i = 0; i <= nx; i++) for (let j = 0; j <= nz; j++) { if (i < nx) grid.push([i, j, i + 1, j]); if (j < nz) grid.push([i, j, i, j + 1]); }
   const lines = grid.map(() => { const m = new T.Mesh(new T.CylinderGeometry(.035, .035, 1, 6), rope); m.castShadow = true; g.add(m); return m; });
-  const baby = new T.Group(), skin = std('#e9c2a2', {roughness: .6}), blanket = std('#9db8d6', {roughness: .95, side: T.DoubleSide});
-  add(baby, new T.BoxGeometry(.62, .55, .55), skin, [-1.05, .0, 0]); add(baby, new T.BoxGeometry(1.0, .5, .56), std('#f0ead8', {roughness: .9}), [-.25, -.03, 0]); add(baby, new T.BoxGeometry(.9, .33, .3), blanket, [.45, .03, 0]);   // head / torso / blanket over legs
+  const baby = new T.Group(), skin = std('#e9c2a2', {roughness: .6}), blanket = canvasM('#9db8d6');
+  add(baby, new T.BoxGeometry(.62, .55, .55), skin, [-1.05, .0, 0]); add(baby, new T.BoxGeometry(1.0, .5, .56), canvasM('#f0ead8'), [-.25, -.03, 0]); add(baby, new T.BoxGeometry(.9, .33, .3), blanket, [.45, .03, 0]);   // head / torso / blanket over legs
   for (const s of [-1, 1]) { add(baby, new T.BoxGeometry(.34, .18, .18), skin, [-.35, .0, s * .38], [0, 0, 0]); add(baby, new T.BoxGeometry(.3, .02, .02), std('#3a2a22'), [-1.02, .06, s * .1 * 0 + s * .13 + .28], [0, 0, 0]); }
   add(baby, new T.BoxGeometry(.64, .22, .56), blanket, [-.25, .25, 0]); baby.position.set(0, -.62, 0); g.add(baby);
   const Pn = new T.Vector3(), Q = new T.Vector3();
@@ -81,4 +89,5 @@ export function babyNet(p = {}) {
     baby.position.y = -.62 + .015 * Math.sin(t * 1.6); baby.scale.y = 1 + .03 * Math.sin(t * 1.6); };   // breathing
   g.userData.anim(0); return g;
 }
+export const PM = {wood: () => wood(), canvas: canvasM, iron: ironM, hemp: () => hemp()};
 export const SEAPROPS = {washingLine, soupPot, gangplank, hammock, babyNet};
