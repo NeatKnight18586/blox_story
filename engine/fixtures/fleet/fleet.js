@@ -289,8 +289,9 @@ const ropeEnds = FL.ropes.map(r => { const A = ships[r.a], B = ships[r.b], qa = 
   const v = q => q ? new T.Vector3(q.x, q.y + P.ropes.thick / 2, q.z) : new T.Vector3(0, A.md.deckY, 0); return {A, B, la: v(qa), lb: v(qb), r}; });
 const ropePts = [];   // world rope sample points (clearance)
 const _m = new T.Matrix4(), _q = new T.Quaternion(), _z = new T.Vector3(0, 0, 1), _s = new T.Vector3();
+const ROPEK = {fn: null};   // SEA-2 opt-in: per-rope tension 0..1 (sag × (1 - k)); the whirlpool warning
 function placeRopes(t = 0) { let k = 0; ropePts.length = 0;
-  let ri = 0; for (const e of ropeEnds) { const a = e.A.group.localToWorld(e.la.clone()), b = e.B.group.localToWorld(e.lb.clone()), len = a.distanceTo(b), sw = RB?.life ? sway(t, ri++ * 3 + 1).rope : 0, sag = (P.ropes.sag + .035 * len) * (1 + .1 * sw), dx = b.x - a.x, dz = b.z - a.z, dl = Math.hypot(dx, dz) || 1, lat = .012 * len * sw; let prev = a; ropePts.push(a);   // SHIP-2: catenary breathes + sways sideways, pure in t
+  let ri = 0, rj = 0; for (const e of ropeEnds) { const tk = ROPEK.fn ? ROPEK.fn(rj++, e, t) : 0; const a = e.A.group.localToWorld(e.la.clone()), b = e.B.group.localToWorld(e.lb.clone()), len = a.distanceTo(b), sw = RB?.life ? sway(t, ri++ * 3 + 1).rope : 0, sag = (P.ropes.sag + .035 * len) * (1 + .1 * sw) * (1 - tk), dx = b.x - a.x, dz = b.z - a.z, dl = Math.hypot(dx, dz) || 1, lat = .012 * len * sw; let prev = a; ropePts.push(a);   // SHIP-2: catenary breathes + sways sideways, pure in t
     for (let s = 1; s <= SEG; s++) { const f = s / SEG, p = a.clone().lerp(b, f); p.y -= sag * 4 * f * (1 - f); p.x += -dz / dl * lat * 4 * f * (1 - f); p.z += dx / dl * lat * 4 * f * (1 - f); const d = p.clone().sub(prev), l = d.length(); ropePts.push(p, prev.clone().add(p).multiplyScalar(.5));
       _q.setFromUnitVectors(_z, d.normalize()); _m.compose(prev.clone().add(p).multiplyScalar(.5), _q, _s.set(P.ropes.thick, P.ropes.thick, l + P.ropes.thick * .4)); ropeMesh.setMatrixAt(k++, _m); prev = p; } }
   ropeMesh.instanceMatrix.needsUpdate = true; }
@@ -346,9 +347,10 @@ scene.environmentIntensity = S.env?.intensity ?? 1;
 const FILL = {dusk: {I: 1.1, az: 68, el: 28}, night: {I: .3, az: 330, el: 40}, morning: {I: .5, az: 292, el: 30}};
 const lightNow = {name: null};
 const mergeLight = (b, o) => { const r = {...b, ...o}; for (const k of ['key', 'sky', 'fog', 'water', 'under']) if (o[k]) r[k] = {...b[k], ...o[k]}; if (o.sky?.clouds) r.sky.clouds = {...b.sky.clouds, ...o.sky.clouds}; return r; };
-async function useLight(name, fog = null) { const key = name + JSON.stringify(fog); lightNow.light = name;
-  const LB = REAL && S.realLight?.[name] ? {...mergeLight(OCEAN.lights[name], S.realLight[name]), base: name} : OCEAN.lights[name];   // SHIP-3b: the golden-hour dusk of the realistic fleet (night untouched)
+async function useLight(name, fog = null, o = {}) { const key = name + JSON.stringify(fog) + (o.az != null ? '@' + o.az.toFixed(2) : ''); lightNow.light = name;   // SEA-2 opt-in o.az: the sun's azimuth for this shot (sky + HDRI env turn with it; one exposure)
+  let LB = REAL && S.realLight?.[name] ? {...mergeLight(OCEAN.lights[name], S.realLight[name]), base: name} : OCEAN.lights[name];   // SHIP-3b: the golden-hour dusk of the realistic fleet (night untouched)
   if (REAL && name !== 'night' && ENV.el != null) LB.key = {...LB.key, el: Math.max(2, ENV.el)};   // SHIP-3e: the one sun takes the HDRI's own sun elevation
+  if (o.az != null) LB = {...LB, key: {...LB.key, az: o.az}};
   if (TOD) OC.setHullReflSoft(TOD.hullRefl ?? .45);   // KRAKEN-1d: soft hull reflections with any ?tod preset (the box reflection drew hard dark slabs on the sea)
   if (todOn(name) && ENV.tod) { const E = ENV.tod; Object.assign(LB, {base: name, key: {...LB.key, color: E.sun, I: TOD.night ? LB.key.I : TOD.sunI}, fog: {...LB.fog, ...TOD.fog, color: E.hor},
     sky: {...LB.sky, hdriUrl: E.url, sunLock: true, sunEl: TOD.sunEl, max: TOD.skyMax, hor: E.hor, top: E.top, clouds: {...(LB.sky?.clouds ?? {}), cover: 0}}}); }   // KRAKEN-1d: the preset's HDRI sky + sun + thin horizon fog
@@ -576,8 +578,11 @@ window.__fleet = {
     placeShips(t, {shadows: true}); OC.update(t, camera); renderer.info.reset(); const t0 = performance.now(); { const hs = S.shots.find(q => q.id === 'HERO34'); draw(w, h, hs.size, camera.position.distanceTo(new T.Vector3(...W(hero, 0, hL.deckY, 0)))); } const png = shot(), ms = performance.now() - t0, sail = REAL && n % 2 === 0 ? sailLuma() : null, lk = n % 24 === 0 ? {...frameStats(), ...(REAL ? shipDark() : {}), ...(REAL ? seaStats() : {})} : null; return {png, ms, tris: tris(), sail, lk, expo: EXPO.v}; }},
   // floating as rendered: hull waterline vs the sea under the hull centre, every ship (fleet gate; the maths version runs in fleet-prep.js)
   float(t) { placeShips(t); return ships.map(s => ({i: s.i, model: s.model, y: s.pose.y, sea: st.heightAt(s.at[0], s.at[1], t), pitch: s.pose.pitch, roll: s.pose.roll})); },
-  OC, scene, ships, ready: !QS.has('kraken'), tod: () => TOD && {name: TOD.name, slot: TOD.slot, exposure: TOD.exposure, ...(ENV.tod ?? {}), hdrSun: st.hdrSun ?? null},
+  OC, scene, ships, ready: !QS.has('kraken') && !QS.has('sea2'), tod: () => TOD && {name: TOD.name, slot: TOD.slot, exposure: TOD.exposure, ...(ENV.tod ?? {}), hdrSun: st.hdrSun ?? null},
 };
 // KRAKEN-1b (opt-in `?kraken`): the tentacle kit (parts/kraken.js) in this scene, on this look5 path (the same HDRI env, sun, exposure, post); engine/fixtures/fleet/kraken.js
 if (QS.has('kraken')) { const {mountKraken} = await import('./kraken.js');
   window.__fleet.kraken = await mountKraken({T, scene, camera, OC, st, ships, hero, nb, hL, hd, W, candCam, placeShips, useLight, draw, size, shot, frameStats, meshDist, insideHull, renderer, base, SHAD, EXPO, ENV}); window.__fleet.ready = true; }
+// SEA-2 (opt-in `?sea2`): UNDERWATER (parts/underwater.js) + WHIRLPOOL (parts/whirlpool.js, the ocean funnel + swirl preset) review shots for picture lock F10 / F11
+if (QS.has('sea2')) { const {mountSea2} = await import('./sea2.js');
+  window.__fleet.sea2 = await mountSea2({T, scene, camera, OC, st, ships, hero, nb, hL, hd, W, placeShips, useLight, draw, size, shot, frameStats, renderer, base, SHAD, EXPO, ENV, fleetP: P, ropeEnds, ropeHook: f => { ROPEK.fn = f; }, meshDist, insideHull}); window.__fleet.ready = true; }
