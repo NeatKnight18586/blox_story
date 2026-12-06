@@ -1,6 +1,8 @@
-PASS frames rendered  {"views": 10, "dive": 360, "whirl": 360, "shardsReported": 739}
-PASS underwater stills luma >= .30  {"luma": {"A_SURF": 0.3747, "B1": 0.4416, "B2": 0.467, "B3": 0.3292}}
-FAIL dive luma ratio <= 1.3x frame to frame  {"maxRatio": 1.4, "at": 205, "lumaRange": [0.172, 0.605]}
-PASS ships float on the funnel (sea - hull plane <= .5 studs)  {"worst": 0.292, "frames": 364}
-PASS ships circle in the fleet spiral sense  {"fleetSense": [1], "finalTurn": 0.32885, "monotone": true}
+PASS frames rendered  {"views": 11, "dive": 360, "whirl": 360, "shardsReported": 740}
+PASS underwater stills luma >= .30  {"luma": {"A_SURF": 0.504, "B1": 0.4297, "B2": 0.4591, "B3": 0.3249}}
+PASS dive luma ratio <= 1.3x frame to frame  {"maxRatio": 1.154, "at": 319, "lumaRange": [0.181, 0.658]}
+PASS dive camera >= 2 studs from every hull + tentacle (every frame)  {"minClear": 7, "frames": 360, "worstFrame": 0, "plan": [{"maxPush": 0, "planMin": 7, "ms": 695}]}
+PASS rim ships tilt 12-20 deg toward the centre  {"rim": [[34, 16.67, 11.39, 21.24], [34, 16.66, 11.39, 21.24], [34, 16.58, 11.81, 20.93], [34, 16.68, 11.51, 21.35]]}
+PASS ships float on the funnel (sea - hull plane <= .5 studs)  {"worst": 0.292, "frames": 365}
+PASS ships circle in the fleet spiral sense  {"fleetSense": [1], "finalTurn": 0.37125, "monotone": true}
 PASS foam arms stateless (same frame in two shards identical)  {"pairs": [["DUP_H0017.png", true], ["DUP_H0057.png", true], ["DUP_H0097.png", true], ["DUP_H0137.png", true], ["DUP_H0177.png", true], ["DUP_H0217.png", true], ["DUP_H0257.png", true], ["DUP_H0297.png", true], ["DUP_H0337.png", true]]}
