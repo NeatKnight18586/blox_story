@@ -35,7 +35,7 @@ const FR = [
 const mine = FR.filter((f, i) => i % sn === si && (!only.length || only.includes(f.id)));
 mkdirSync(out, {recursive: true}); mkdirSync('stories/sea-rope/smoke', {recursive: true});
 const server = await startServer(process.cwd()), browser = await launch(), res = {};
-const shoot = async (p, f, w, h) => { if (!f.sync) await p.evaluate(([n, w, h]) => window.__episode.renderFrameSea(n, w, h), [f.frame, w, h]);   // warm-up draw: the sky / HDRI / env finish loading before the frame that is kept (same state in every shard)
+const shoot = async (p, f, w, h) => { for (let k = 0; k < 2 && !f.sync; k++) await p.evaluate(([n, w, h]) => window.__episode.renderFrameSea(n, w, h), [f.frame, w, h]);   // warm-up draw: the sky / HDRI / env finish loading before the frame that is kept (same state in every shard)
   const r = await p.evaluate(([n, w, h, sync]) => sync ? window.__episode.renderFrame(n, w, h) : window.__episode.renderFrameSea(n, w, h), [f.frame, w, h, !!f.sync]); return {r, png: Buffer.from((await p.evaluate(() => document.querySelector('canvas').toDataURL('image/png'))).split(',')[1], 'base64')}; };
 for (const f of mine) {
   const rel = `stories/sea-rope/smoke/${f.id}.json`; writeFileSync(rel, JSON.stringify(f.spec)); const [w, h] = f.size ?? [W, H];
