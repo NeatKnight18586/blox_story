@@ -165,7 +165,16 @@ def recognise(wav):
     rec = sherpa_onnx.OfflineRecognizer.from_transducer(encoder=m['encoder'], decoder=m['decoder'], joiner=m['joiner'], tokens=m['tokens'], num_threads=2, decoding_method='greedy_search')
     audio, sr = sf.read(str(wav), dtype='float32')
     st = rec.create_stream(); st.accept_waveform(sr, audio); rec.decode_stream(st)
-    return join_tokens(st.result.tokens, st.result.timestamps), len(audio) / sr
+    if st.result.tokens: return join_tokens(st.result.tokens, st.result.timestamps), len(audio) / sr
+    # fallback (sea-rope: 113 s decoded to nothing): decode in <= 30 s windows cut in the middle of a silence, offsets added back
+    cuts, sil, t = [0.0], silences_of(wav), 0.0
+    while len(audio) / sr - t > 30:
+        c = [(a + b) / 2 for a, b in sil if t + 15 < (a + b) / 2 < t + 30]; t = max(c) if c else t + 30; cuts.append(t)
+    cuts.append(len(audio) / sr); toks, times = [], []
+    for a, b in zip(cuts, cuts[1:]):
+        st = rec.create_stream(); st.accept_waveform(sr, audio[int(a * sr):int(b * sr)]); rec.decode_stream(st)
+        toks += list(st.result.tokens); times += [x + a for x in st.result.timestamps]
+    return join_tokens(toks, times), len(audio) / sr
 
 
 DEFAULT_FORMAT = 6   # docs/season1/FORMAT_V6.md: the default for new episodes

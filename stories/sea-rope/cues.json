@@ -1,0 +1,2539 @@
+{
+ "story": "sea-rope",
+ "audio": "voice.flac",
+ "duration": 112.988313,
+ "method": "sherpa-onnx zipformer-small-en + script DP + silence snap (scripts/v2/align.py)",
+ "lines": [
+  {
+   "line": 1,
+   "text": "Every night, the sea takes one *rope*.",
+   "start": 0.0,
+   "end": 1.951,
+   "words": [
+    {
+     "w": "Every",
+     "start": 0.0,
+     "end": 0.4
+    },
+    {
+     "w": "night",
+     "start": 0.4,
+     "end": 0.72
+    },
+    {
+     "w": "the",
+     "start": 0.72,
+     "end": 0.728
+    },
+    {
+     "w": "sea",
+     "start": 0.93,
+     "end": 1.24
+    },
+    {
+     "w": "takes",
+     "start": 1.24,
+     "end": 1.52
+    },
+    {
+     "w": "one",
+     "start": 1.52,
+     "end": 1.76
+    },
+    {
+     "w": "rope",
+     "start": 1.76,
+     "end": 1.951
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "text": "Whoever's on the other end is *gone*.",
+   "start": 2.501,
+   "end": 4.059,
+   "words": [
+    {
+     "w": "Whoever's",
+     "start": 2.501,
+     "end": 2.76
+    },
+    {
+     "w": "on",
+     "start": 2.76,
+     "end": 2.88
+    },
+    {
+     "w": "the",
+     "start": 2.88,
+     "end": 2.96
+    },
+    {
+     "w": "other",
+     "start": 2.96,
+     "end": 3.2
+    },
+    {
+     "w": "end",
+     "start": 3.2,
+     "end": 3.41
+    },
+    {
+     "w": "is",
+     "start": 3.613,
+     "end": 3.76
+    },
+    {
+     "w": "gone",
+     "start": 3.76,
+     "end": 4.059
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "text": "Tonight, it's my little sister's rope.",
+   "start": 4.55,
+   "end": 6.18,
+   "words": [
+    {
+     "w": "Tonight",
+     "start": 4.55,
+     "end": 4.934
+    },
+    {
+     "w": "it's",
+     "start": 5.189,
+     "end": 5.209
+    },
+    {
+     "w": "my",
+     "start": 5.209,
+     "end": 5.4
+    },
+    {
+     "w": "little",
+     "start": 5.4,
+     "end": 5.6
+    },
+    {
+     "w": "sister's",
+     "start": 5.6,
+     "end": 6.0
+    },
+    {
+     "w": "rope",
+     "start": 6.0,
+     "end": 6.18
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "text": "Our whole town is ships, roped together in a spiral.",
+   "start": 6.627,
+   "end": 9.153,
+   "words": [
+    {
+     "w": "Our",
+     "start": 6.627,
+     "end": 6.72
+    },
+    {
+     "w": "whole",
+     "start": 6.72,
+     "end": 7.0
+    },
+    {
+     "w": "town",
+     "start": 7.0,
+     "end": 7.18
+    },
+    {
+     "w": "is",
+     "start": 7.18,
+     "end": 7.36
+    },
+    {
+     "w": "ships",
+     "start": 7.36,
+     "end": 8.0
+    },
+    {
+     "w": "roped",
+     "start": 8.0,
+     "end": 8.24
+    },
+    {
+     "w": "together",
+     "start": 8.24,
+     "end": 8.6
+    },
+    {
+     "w": "in",
+     "start": 8.6,
+     "end": 8.72
+    },
+    {
+     "w": "a",
+     "start": 8.72,
+     "end": 8.84
+    },
+    {
+     "w": "spiral",
+     "start": 8.84,
+     "end": 9.153
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "text": "Babies sleep in nets.",
+   "start": 9.563,
+   "end": 10.668,
+   "words": [
+    {
+     "w": "Babies",
+     "start": 9.563,
+     "end": 9.92
+    },
+    {
+     "w": "sleep",
+     "start": 9.92,
+     "end": 10.2
+    },
+    {
+     "w": "in",
+     "start": 10.2,
+     "end": 10.32
+    },
+    {
+     "w": "nets",
+     "start": 10.32,
+     "end": 10.668
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "text": "Their first word is \"*tight*.\"",
+   "start": 10.991,
+   "end": 12.218,
+   "words": [
+    {
+     "w": "Their",
+     "start": 10.991,
+     "end": 11.04
+    },
+    {
+     "w": "first",
+     "start": 11.04,
+     "end": 11.36
+    },
+    {
+     "w": "word",
+     "start": 11.36,
+     "end": 11.64
+    },
+    {
+     "w": "is",
+     "start": 11.64,
+     "end": 11.88
+    },
+    {
+     "w": "tight",
+     "start": 11.88,
+     "end": 12.218
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "text": "A wedding is two families tying their ships together.",
+   "start": 12.601,
+   "end": 14.627,
+   "words": [
+    {
+     "w": "A",
+     "start": 12.601,
+     "end": 12.621
+    },
+    {
+     "w": "wedding",
+     "start": 12.621,
+     "end": 12.92
+    },
+    {
+     "w": "is",
+     "start": 12.92,
+     "end": 13.12
+    },
+    {
+     "w": "two",
+     "start": 13.12,
+     "end": 13.28
+    },
+    {
+     "w": "families",
+     "start": 13.28,
+     "end": 13.68
+    },
+    {
+     "w": "tying",
+     "start": 13.68,
+     "end": 13.8
+    },
+    {
+     "w": "their",
+     "start": 13.8,
+     "end": 13.92
+    },
+    {
+     "w": "ships",
+     "start": 13.92,
+     "end": 14.32
+    },
+    {
+     "w": "together",
+     "start": 14.32,
+     "end": 14.627
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "text": "Dinner comes ship to ship on the washing line.",
+   "start": 14.968,
+   "end": 16.706,
+   "words": [
+    {
+     "w": "Dinner",
+     "start": 14.968,
+     "end": 15.04
+    },
+    {
+     "w": "comes",
+     "start": 15.04,
+     "end": 15.24
+    },
+    {
+     "w": "ship",
+     "start": 15.24,
+     "end": 15.46
+    },
+    {
+     "w": "to",
+     "start": 15.46,
+     "end": 15.68
+    },
+    {
+     "w": "ship",
+     "start": 15.68,
+     "end": 16.04
+    },
+    {
+     "w": "on",
+     "start": 16.04,
+     "end": 16.12
+    },
+    {
+     "w": "the",
+     "start": 16.12,
+     "end": 16.2
+    },
+    {
+     "w": "washing",
+     "start": 16.2,
+     "end": 16.56
+    },
+    {
+     "w": "line",
+     "start": 16.56,
+     "end": 16.706
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "text": "School is knot class.",
+   "start": 17.082,
+   "end": 18.362,
+   "words": [
+    {
+     "w": "School",
+     "start": 17.082,
+     "end": 17.48
+    },
+    {
+     "w": "is",
+     "start": 17.48,
+     "end": 17.72
+    },
+    {
+     "w": "knot",
+     "start": 17.72,
+     "end": 17.96
+    },
+    {
+     "w": "class",
+     "start": 17.96,
+     "end": 18.362
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "text": "Every kid ties perfect knots blindfolded.",
+   "start": 18.672,
+   "end": 20.687,
+   "words": [
+    {
+     "w": "Every",
+     "start": 18.672,
+     "end": 18.88
+    },
+    {
+     "w": "kid",
+     "start": 18.88,
+     "end": 19.16
+    },
+    {
+     "w": "ties",
+     "start": 19.16,
+     "end": 19.44
+    },
+    {
+     "w": "perfect",
+     "start": 19.44,
+     "end": 19.84
+    },
+    {
+     "w": "knots",
+     "start": 19.84,
+     "end": 20.08
+    },
+    {
+     "w": "blindfolded",
+     "start": 20.08,
+     "end": 20.687
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "text": "I tie the *worst* knot on the whole sea.",
+   "start": 21.035,
+   "end": 22.747,
+   "words": [
+    {
+     "w": "I",
+     "start": 21.035,
+     "end": 21.08
+    },
+    {
+     "w": "tie",
+     "start": 21.08,
+     "end": 21.28
+    },
+    {
+     "w": "the",
+     "start": 21.28,
+     "end": 21.44
+    },
+    {
+     "w": "worst",
+     "start": 21.44,
+     "end": 21.76
+    },
+    {
+     "w": "knot",
+     "start": 21.76,
+     "end": 21.96
+    },
+    {
+     "w": "on",
+     "start": 21.96,
+     "end": 22.08
+    },
+    {
+     "w": "the",
+     "start": 22.08,
+     "end": 22.2
+    },
+    {
+     "w": "whole",
+     "start": 22.2,
+     "end": 22.52
+    },
+    {
+     "w": "sea",
+     "start": 22.52,
+     "end": 22.747
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "text": "Mine always slips.",
+   "start": 23.07,
+   "end": 24.056,
+   "words": [
+    {
+     "w": "Mine",
+     "start": 23.07,
+     "end": 23.32
+    },
+    {
+     "w": "always",
+     "start": 23.32,
+     "end": 23.68
+    },
+    {
+     "w": "slips",
+     "start": 23.68,
+     "end": 24.056
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "text": "My little sister ties the *best* one.",
+   "start": 24.357,
+   "end": 25.563,
+   "words": [
+    {
+     "w": "My",
+     "start": 24.357,
+     "end": 24.4
+    },
+    {
+     "w": "little",
+     "start": 24.4,
+     "end": 24.6
+    },
+    {
+     "w": "sister",
+     "start": 24.6,
+     "end": 24.88
+    },
+    {
+     "w": "ties",
+     "start": 24.88,
+     "end": 25.12
+    },
+    {
+     "w": "the",
+     "start": 25.12,
+     "end": 25.24
+    },
+    {
+     "w": "best",
+     "start": 25.24,
+     "end": 25.48
+    },
+    {
+     "w": "one",
+     "start": 25.48,
+     "end": 25.563
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "text": "We call her Minnow.",
+   "start": 25.91,
+   "end": 26.556,
+   "words": [
+    {
+     "w": "We",
+     "start": 25.91,
+     "end": 25.93
+    },
+    {
+     "w": "call",
+     "start": 25.93,
+     "end": 26.12
+    },
+    {
+     "w": "her",
+     "start": 26.12,
+     "end": 26.32
+    },
+    {
+     "w": "Minnow",
+     "start": 26.32,
+     "end": 26.556
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "text": "Every night, she tugs our rope twice.",
+   "start": 26.93,
+   "end": 28.657,
+   "words": [
+    {
+     "w": "Every",
+     "start": 26.93,
+     "end": 27.12
+    },
+    {
+     "w": "night",
+     "start": 27.12,
+     "end": 27.36
+    },
+    {
+     "w": "she",
+     "start": 27.36,
+     "end": 27.6
+    },
+    {
+     "w": "tugs",
+     "start": 27.6,
+     "end": 27.88
+    },
+    {
+     "w": "our",
+     "start": 27.88,
+     "end": 28.04
+    },
+    {
+     "w": "rope",
+     "start": 28.04,
+     "end": 28.32
+    },
+    {
+     "w": "twice",
+     "start": 28.32,
+     "end": 28.657
+    }
+   ]
+  },
+  {
+   "line": 16,
+   "text": "\"Still here?\"",
+   "start": 28.934,
+   "end": 29.347,
+   "words": [
+    {
+     "w": "Still",
+     "start": 28.934,
+     "end": 29.12
+    },
+    {
+     "w": "here",
+     "start": 29.12,
+     "end": 29.347
+    }
+   ]
+  },
+  {
+   "line": 17,
+   "text": "I tug back twice.",
+   "start": 29.685,
+   "end": 30.474,
+   "words": [
+    {
+     "w": "I",
+     "start": 29.685,
+     "end": 29.705
+    },
+    {
+     "w": "tug",
+     "start": 29.705,
+     "end": 29.956
+    },
+    {
+     "w": "back",
+     "start": 29.956,
+     "end": 30.156
+    },
+    {
+     "w": "twice",
+     "start": 30.156,
+     "end": 30.474
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "text": "\"Still tied.\"",
+   "start": 30.737,
+   "end": 31.262,
+   "words": [
+    {
+     "w": "Still",
+     "start": 30.737,
+     "end": 31.036
+    },
+    {
+     "w": "tied",
+     "start": 31.036,
+     "end": 31.262
+    }
+   ]
+  },
+  {
+   "line": 19,
+   "text": "Minnow has one wish.",
+   "start": 31.602,
+   "end": 32.626,
+   "words": [
+    {
+     "w": "Minnow",
+     "start": 31.602,
+     "end": 31.876
+    },
+    {
+     "w": "has",
+     "start": 31.876,
+     "end": 32.116
+    },
+    {
+     "w": "one",
+     "start": 32.116,
+     "end": 32.356
+    },
+    {
+     "w": "wish",
+     "start": 32.356,
+     "end": 32.626
+    }
+   ]
+  },
+  {
+   "line": 20,
+   "text": "To see what's past the fog.",
+   "start": 32.93,
+   "end": 34.203,
+   "words": [
+    {
+     "w": "To",
+     "start": 32.93,
+     "end": 32.95
+    },
+    {
+     "w": "see",
+     "start": 32.95,
+     "end": 33.196
+    },
+    {
+     "w": "what's",
+     "start": 33.196,
+     "end": 33.516
+    },
+    {
+     "w": "past",
+     "start": 33.516,
+     "end": 33.756
+    },
+    {
+     "w": "the",
+     "start": 33.756,
+     "end": 33.876
+    },
+    {
+     "w": "fog",
+     "start": 33.876,
+     "end": 34.203
+    }
+   ]
+  },
+  {
+   "line": 21,
+   "text": "Every dusk, the Knotmaster checks every knot.",
+   "start": 34.531,
+   "end": 36.553,
+   "words": [
+    {
+     "w": "Every",
+     "start": 34.531,
+     "end": 34.716
+    },
+    {
+     "w": "dusk",
+     "start": 34.716,
+     "end": 34.896
+    },
+    {
+     "w": "the",
+     "start": 34.896,
+     "end": 35.076
+    },
+    {
+     "w": "Knotmaster",
+     "start": 35.076,
+     "end": 35.716
+    },
+    {
+     "w": "checks",
+     "start": 35.716,
+     "end": 36.076
+    },
+    {
+     "w": "every",
+     "start": 36.076,
+     "end": 36.356
+    },
+    {
+     "w": "knot",
+     "start": 36.356,
+     "end": 36.553
+    }
+   ]
+  },
+  {
+   "line": 22,
+   "text": "\"Tight knots, safe ships,\" he says.",
+   "start": 36.854,
+   "end": 38.538,
+   "words": [
+    {
+     "w": "Tight",
+     "start": 36.854,
+     "end": 37.036
+    },
+    {
+     "w": "knots",
+     "start": 37.036,
+     "end": 37.216
+    },
+    {
+     "w": "safe",
+     "start": 37.216,
+     "end": 37.396
+    },
+    {
+     "w": "ships",
+     "start": 37.396,
+     "end": 38.076
+    },
+    {
+     "w": "he",
+     "start": 38.076,
+     "end": 38.276
+    },
+    {
+     "w": "says",
+     "start": 38.276,
+     "end": 38.538
+    }
+   ]
+  },
+  {
+   "line": 23,
+   "text": "Nobody looks over the side at night.",
+   "start": 38.836,
+   "end": 40.078,
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 38.836,
+     "end": 39.116
+    },
+    {
+     "w": "looks",
+     "start": 39.116,
+     "end": 39.316
+    },
+    {
+     "w": "over",
+     "start": 39.316,
+     "end": 39.376
+    },
+    {
+     "w": "the",
+     "start": 39.376,
+     "end": 39.436
+    },
+    {
+     "w": "side",
+     "start": 39.436,
+     "end": 39.796
+    },
+    {
+     "w": "at",
+     "start": 39.796,
+     "end": 39.956
+    },
+    {
+     "w": "night",
+     "start": 39.956,
+     "end": 40.078
+    }
+   ]
+  },
+  {
+   "line": 24,
+   "text": "Some mornings, one rope hangs loose.",
+   "start": 40.41,
+   "end": 41.956,
+   "words": [
+    {
+     "w": "Some",
+     "start": 40.41,
+     "end": 40.556
+    },
+    {
+     "w": "mornings",
+     "start": 40.556,
+     "end": 40.996
+    },
+    {
+     "w": "one",
+     "start": 40.996,
+     "end": 41.196
+    },
+    {
+     "w": "rope",
+     "start": 41.196,
+     "end": 41.476
+    },
+    {
+     "w": "hangs",
+     "start": 41.476,
+     "end": 41.756
+    },
+    {
+     "w": "loose",
+     "start": 41.756,
+     "end": 41.956
+    }
+   ]
+  },
+  {
+   "line": 25,
+   "text": "A ship is gone.",
+   "start": 41.956,
+   "end": 42.989,
+   "words": [
+    {
+     "w": "A",
+     "start": 41.956,
+     "end": 42.022
+    },
+    {
+     "w": "ship",
+     "start": 42.34,
+     "end": 42.556
+    },
+    {
+     "w": "is",
+     "start": 42.556,
+     "end": 42.796
+    },
+    {
+     "w": "gone",
+     "start": 42.796,
+     "end": 42.989
+    }
+   ]
+  },
+  {
+   "line": 26,
+   "text": "We say it *sailed on*.",
+   "start": 43.38,
+   "end": 44.216,
+   "words": [
+    {
+     "w": "We",
+     "start": 43.38,
+     "end": 43.4
+    },
+    {
+     "w": "say",
+     "start": 43.4,
+     "end": 43.556
+    },
+    {
+     "w": "it",
+     "start": 43.556,
+     "end": 43.716
+    },
+    {
+     "w": "sailed",
+     "start": 43.716,
+     "end": 44.076
+    },
+    {
+     "w": "on",
+     "start": 44.076,
+     "end": 44.216
+    }
+   ]
+  },
+  {
+   "line": 27,
+   "text": "On clear nights, a new star blinks on the horizon.",
+   "start": 44.609,
+   "end": 46.803,
+   "words": [
+    {
+     "w": "On",
+     "start": 44.609,
+     "end": 44.636
+    },
+    {
+     "w": "clear",
+     "start": 44.636,
+     "end": 44.956
+    },
+    {
+     "w": "nights",
+     "start": 44.956,
+     "end": 45.276
+    },
+    {
+     "w": "a",
+     "start": 45.276,
+     "end": 45.396
+    },
+    {
+     "w": "new",
+     "start": 45.396,
+     "end": 45.596
+    },
+    {
+     "w": "star",
+     "start": 45.596,
+     "end": 45.916
+    },
+    {
+     "w": "blinks",
+     "start": 45.916,
+     "end": 46.236
+    },
+    {
+     "w": "on",
+     "start": 46.236,
+     "end": 46.316
+    },
+    {
+     "w": "the",
+     "start": 46.316,
+     "end": 46.396
+    },
+    {
+     "w": "horizon",
+     "start": 46.396,
+     "end": 46.803
+    }
+   ]
+  },
+  {
+   "line": 28,
+   "text": "Nobody counts them.",
+   "start": 47.148,
+   "end": 47.781,
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 47.148,
+     "end": 47.396
+    },
+    {
+     "w": "counts",
+     "start": 47.396,
+     "end": 47.716
+    },
+    {
+     "w": "them",
+     "start": 47.716,
+     "end": 47.781
+    }
+   ]
+  },
+  {
+   "line": 29,
+   "text": "I do.",
+   "start": 48.119,
+   "end": 48.382,
+   "words": [
+    {
+     "w": "I",
+     "start": 48.119,
+     "end": 48.236
+    },
+    {
+     "w": "do",
+     "start": 48.236,
+     "end": 48.382
+    }
+   ]
+  },
+  {
+   "line": 30,
+   "text": "One star for every ship.",
+   "start": 48.725,
+   "end": 49.973,
+   "words": [
+    {
+     "w": "One",
+     "start": 48.725,
+     "end": 48.876
+    },
+    {
+     "w": "star",
+     "start": 48.876,
+     "end": 49.236
+    },
+    {
+     "w": "for",
+     "start": 49.236,
+     "end": 49.336
+    },
+    {
+     "w": "every",
+     "start": 49.336,
+     "end": 49.436
+    },
+    {
+     "w": "ship",
+     "start": 49.436,
+     "end": 49.973
+    }
+   ]
+  },
+  {
+   "line": 31,
+   "text": "This morning, Minnow's knot was picked half open.",
+   "start": 50.316,
+   "end": 52.076,
+   "words": [
+    {
+     "w": "This",
+     "start": 50.316,
+     "end": 50.396
+    },
+    {
+     "w": "morning",
+     "start": 50.396,
+     "end": 50.756
+    },
+    {
+     "w": "Minnow's",
+     "start": 50.756,
+     "end": 51.116
+    },
+    {
+     "w": "knot",
+     "start": 51.116,
+     "end": 51.316
+    },
+    {
+     "w": "was",
+     "start": 51.316,
+     "end": 51.436
+    },
+    {
+     "w": "picked",
+     "start": 51.436,
+     "end": 51.716
+    },
+    {
+     "w": "half",
+     "start": 51.716,
+     "end": 51.916
+    },
+    {
+     "w": "open",
+     "start": 51.916,
+     "end": 52.076
+    }
+   ]
+  },
+  {
+   "line": 32,
+   "text": "The Knotmaster tied it tighter.",
+   "start": 52.076,
+   "end": 53.475,
+   "words": [
+    {
+     "w": "The",
+     "start": 52.076,
+     "end": 52.106
+    },
+    {
+     "w": "Knotmaster",
+     "start": 52.438,
+     "end": 52.876
+    },
+    {
+     "w": "tied",
+     "start": 52.876,
+     "end": 53.116
+    },
+    {
+     "w": "it",
+     "start": 53.116,
+     "end": 53.236
+    },
+    {
+     "w": "tighter",
+     "start": 53.236,
+     "end": 53.475
+    }
+   ]
+  },
+  {
+   "line": 33,
+   "text": "So tonight, I do the one thing nobody does.",
+   "start": 53.778,
+   "end": 55.773,
+   "words": [
+    {
+     "w": "So",
+     "start": 53.778,
+     "end": 53.956
+    },
+    {
+     "w": "tonight",
+     "start": 53.956,
+     "end": 54.196
+    },
+    {
+     "w": "I",
+     "start": 54.196,
+     "end": 54.356
+    },
+    {
+     "w": "do",
+     "start": 54.356,
+     "end": 54.516
+    },
+    {
+     "w": "the",
+     "start": 54.516,
+     "end": 54.676
+    },
+    {
+     "w": "one",
+     "start": 54.676,
+     "end": 54.876
+    },
+    {
+     "w": "thing",
+     "start": 54.876,
+     "end": 55.076
+    },
+    {
+     "w": "nobody",
+     "start": 55.076,
+     "end": 55.556
+    },
+    {
+     "w": "does",
+     "start": 55.556,
+     "end": 55.773
+    }
+   ]
+  },
+  {
+   "line": 34,
+   "text": "I look over the side.",
+   "start": 56.059,
+   "end": 56.849,
+   "words": [
+    {
+     "w": "I",
+     "start": 56.059,
+     "end": 56.08
+    },
+    {
+     "w": "look",
+     "start": 56.08,
+     "end": 56.316
+    },
+    {
+     "w": "over",
+     "start": 56.316,
+     "end": 56.396
+    },
+    {
+     "w": "the",
+     "start": 56.396,
+     "end": 56.476
+    },
+    {
+     "w": "side",
+     "start": 56.476,
+     "end": 56.849
+    }
+   ]
+  },
+  {
+   "line": 35,
+   "text": "An eye looks back.",
+   "start": 56.849,
+   "end": 58.081,
+   "words": [
+    {
+     "w": "An",
+     "start": 56.849,
+     "end": 56.882
+    },
+    {
+     "w": "eye",
+     "start": 57.231,
+     "end": 57.596
+    },
+    {
+     "w": "looks",
+     "start": 57.596,
+     "end": 57.876
+    },
+    {
+     "w": "back",
+     "start": 57.876,
+     "end": 58.081
+    }
+   ]
+  },
+  {
+   "line": 36,
+   "text": "It's bigger than our whole town.",
+   "start": 58.39,
+   "end": 59.622,
+   "words": [
+    {
+     "w": "It's",
+     "start": 58.39,
+     "end": 58.475
+    },
+    {
+     "w": "bigger",
+     "start": 58.475,
+     "end": 58.755
+    },
+    {
+     "w": "than",
+     "start": 58.755,
+     "end": 58.915
+    },
+    {
+     "w": "our",
+     "start": 58.915,
+     "end": 59.075
+    },
+    {
+     "w": "whole",
+     "start": 59.075,
+     "end": 59.315
+    },
+    {
+     "w": "town",
+     "start": 59.315,
+     "end": 59.622
+    }
+   ]
+  },
+  {
+   "line": 37,
+   "text": "A tentacle curls around Minnow's rope.",
+   "start": 59.952,
+   "end": 61.529,
+   "words": [
+    {
+     "w": "A",
+     "start": 59.952,
+     "end": 59.972
+    },
+    {
+     "w": "tentacle",
+     "start": 59.972,
+     "end": 60.355
+    },
+    {
+     "w": "curls",
+     "start": 60.355,
+     "end": 60.675
+    },
+    {
+     "w": "around",
+     "start": 60.675,
+     "end": 60.955
+    },
+    {
+     "w": "Minnow's",
+     "start": 60.955,
+     "end": 61.355
+    },
+    {
+     "w": "rope",
+     "start": 61.355,
+     "end": 61.529
+    }
+   ]
+  },
+  {
+   "line": 38,
+   "text": "It isn't pulling.",
+   "start": 61.816,
+   "end": 62.366,
+   "words": [
+    {
+     "w": "It",
+     "start": 61.816,
+     "end": 61.836
+    },
+    {
+     "w": "isn't",
+     "start": 61.836,
+     "end": 62.075
+    },
+    {
+     "w": "pulling",
+     "start": 62.075,
+     "end": 62.366
+    }
+   ]
+  },
+  {
+   "line": 39,
+   "text": "It's *untying*.",
+   "start": 62.673,
+   "end": 63.388,
+   "words": [
+    {
+     "w": "It's",
+     "start": 62.673,
+     "end": 62.835
+    },
+    {
+     "w": "untying",
+     "start": 62.835,
+     "end": 63.388
+    }
+   ]
+  },
+  {
+   "line": 40,
+   "text": "Under us, the water is turning.",
+   "start": 63.766,
+   "end": 65.115,
+   "words": [
+    {
+     "w": "Under",
+     "start": 63.766,
+     "end": 63.955
+    },
+    {
+     "w": "us",
+     "start": 63.955,
+     "end": 64.155
+    },
+    {
+     "w": "the",
+     "start": 64.155,
+     "end": 64.355
+    },
+    {
+     "w": "water",
+     "start": 64.355,
+     "end": 64.635
+    },
+    {
+     "w": "is",
+     "start": 64.635,
+     "end": 64.835
+    },
+    {
+     "w": "turning",
+     "start": 64.835,
+     "end": 65.115
+    }
+   ]
+  },
+  {
+   "line": 41,
+   "text": "At midnight, the middle of our spiral starts to sink.",
+   "start": 65.438,
+   "end": 67.533,
+   "words": [
+    {
+     "w": "At",
+     "start": 65.438,
+     "end": 65.475
+    },
+    {
+     "w": "midnight",
+     "start": 65.475,
+     "end": 65.875
+    },
+    {
+     "w": "the",
+     "start": 65.875,
+     "end": 65.995
+    },
+    {
+     "w": "middle",
+     "start": 65.995,
+     "end": 66.275
+    },
+    {
+     "w": "of",
+     "start": 66.275,
+     "end": 66.355
+    },
+    {
+     "w": "our",
+     "start": 66.355,
+     "end": 66.475
+    },
+    {
+     "w": "spiral",
+     "start": 66.475,
+     "end": 66.875
+    },
+    {
+     "w": "starts",
+     "start": 66.875,
+     "end": 67.155
+    },
+    {
+     "w": "to",
+     "start": 67.155,
+     "end": 67.315
+    },
+    {
+     "w": "sink",
+     "start": 67.315,
+     "end": 67.533
+    }
+   ]
+  },
+  {
+   "line": 42,
+   "text": "A whirlpool opens under the oldest ships.",
+   "start": 67.844,
+   "end": 69.673,
+   "words": [
+    {
+     "w": "A",
+     "start": 67.844,
+     "end": 67.864
+    },
+    {
+     "w": "whirlpool",
+     "start": 67.864,
+     "end": 68.435
+    },
+    {
+     "w": "opens",
+     "start": 68.435,
+     "end": 68.715
+    },
+    {
+     "w": "under",
+     "start": 68.715,
+     "end": 68.875
+    },
+    {
+     "w": "the",
+     "start": 68.875,
+     "end": 68.935
+    },
+    {
+     "w": "oldest",
+     "start": 68.935,
+     "end": 68.995
+    },
+    {
+     "w": "ships",
+     "start": 68.995,
+     "end": 69.673
+    }
+   ]
+  },
+  {
+   "line": 43,
+   "text": "We circle down, rope by rope.",
+   "start": 69.908,
+   "end": 71.473,
+   "words": [
+    {
+     "w": "We",
+     "start": 69.908,
+     "end": 69.955
+    },
+    {
+     "w": "circle",
+     "start": 69.955,
+     "end": 70.355
+    },
+    {
+     "w": "down",
+     "start": 70.355,
+     "end": 70.715
+    },
+    {
+     "w": "rope",
+     "start": 70.715,
+     "end": 71.035
+    },
+    {
+     "w": "by",
+     "start": 71.035,
+     "end": 71.235
+    },
+    {
+     "w": "rope",
+     "start": 71.235,
+     "end": 71.473
+    }
+   ]
+  },
+  {
+   "line": 44,
+   "text": "\"*Tighter!*\" the Knotmaster shouts.",
+   "start": 71.753,
+   "end": 73.105,
+   "words": [
+    {
+     "w": "Tighter",
+     "start": 71.753,
+     "end": 71.875
+    },
+    {
+     "w": "the",
+     "start": 71.875,
+     "end": 72.114
+    },
+    {
+     "w": "Knotmaster",
+     "start": 72.302,
+     "end": 72.755
+    },
+    {
+     "w": "shouts",
+     "start": 72.755,
+     "end": 73.105
+    }
+   ]
+  },
+  {
+   "line": 45,
+   "text": "The tentacle tugs at Minnow's knot.",
+   "start": 73.367,
+   "end": 74.657,
+   "words": [
+    {
+     "w": "The",
+     "start": 73.367,
+     "end": 73.387
+    },
+    {
+     "w": "tentacle",
+     "start": 73.387,
+     "end": 73.715
+    },
+    {
+     "w": "tugs",
+     "start": 73.715,
+     "end": 74.035
+    },
+    {
+     "w": "at",
+     "start": 74.035,
+     "end": 74.155
+    },
+    {
+     "w": "Minnow's",
+     "start": 74.155,
+     "end": 74.515
+    },
+    {
+     "w": "knot",
+     "start": 74.515,
+     "end": 74.657
+    }
+   ]
+  },
+  {
+   "line": 46,
+   "text": "It won't open.",
+   "start": 74.939,
+   "end": 75.486,
+   "words": [
+    {
+     "w": "It",
+     "start": 74.939,
+     "end": 74.959
+    },
+    {
+     "w": "won't",
+     "start": 74.959,
+     "end": 75.235
+    },
+    {
+     "w": "open",
+     "start": 75.235,
+     "end": 75.486
+    }
+   ]
+  },
+  {
+   "line": 47,
+   "text": "She ties the best knot on the sea.",
+   "start": 75.769,
+   "end": 77.195,
+   "words": [
+    {
+     "w": "She",
+     "start": 75.769,
+     "end": 75.835
+    },
+    {
+     "w": "ties",
+     "start": 75.835,
+     "end": 76.155
+    },
+    {
+     "w": "the",
+     "start": 76.155,
+     "end": 76.275
+    },
+    {
+     "w": "best",
+     "start": 76.275,
+     "end": 76.555
+    },
+    {
+     "w": "knot",
+     "start": 76.555,
+     "end": 76.795
+    },
+    {
+     "w": "on",
+     "start": 76.795,
+     "end": 76.875
+    },
+    {
+     "w": "the",
+     "start": 76.875,
+     "end": 77.035
+    },
+    {
+     "w": "sea",
+     "start": 77.035,
+     "end": 77.195
+    }
+   ]
+  },
+  {
+   "line": 48,
+   "text": "Her ship tips toward the middle.",
+   "start": 77.195,
+   "end": 78.591,
+   "words": [
+    {
+     "w": "Her",
+     "start": 77.195,
+     "end": 77.199
+    },
+    {
+     "w": "ship",
+     "start": 77.548,
+     "end": 77.835
+    },
+    {
+     "w": "tips",
+     "start": 77.835,
+     "end": 78.115
+    },
+    {
+     "w": "toward",
+     "start": 78.115,
+     "end": 78.315
+    },
+    {
+     "w": "the",
+     "start": 78.315,
+     "end": 78.395
+    },
+    {
+     "w": "middle",
+     "start": 78.395,
+     "end": 78.591
+    }
+   ]
+  },
+  {
+   "line": 49,
+   "text": "I count the stars one more time.",
+   "start": 78.924,
+   "end": 80.193,
+   "words": [
+    {
+     "w": "I",
+     "start": 78.924,
+     "end": 78.944
+    },
+    {
+     "w": "count",
+     "start": 78.944,
+     "end": 79.115
+    },
+    {
+     "w": "the",
+     "start": 79.115,
+     "end": 79.235
+    },
+    {
+     "w": "stars",
+     "start": 79.235,
+     "end": 79.595
+    },
+    {
+     "w": "one",
+     "start": 79.595,
+     "end": 79.755
+    },
+    {
+     "w": "more",
+     "start": 79.755,
+     "end": 79.995
+    },
+    {
+     "w": "time",
+     "start": 79.995,
+     "end": 80.193
+    }
+   ]
+  },
+  {
+   "line": 50,
+   "text": "Forty-one.",
+   "start": 80.553,
+   "end": 81.028,
+   "words": [
+    {
+     "w": "Forty-one",
+     "start": 80.553,
+     "end": 81.028
+    }
+   ]
+  },
+  {
+   "line": 51,
+   "text": "Forty-one ships. All lit.",
+   "start": 81.363,
+   "end": 82.826,
+   "words": [
+    {
+     "w": "Forty-one",
+     "start": 81.363,
+     "end": 81.555
+    },
+    {
+     "w": "ships",
+     "start": 81.555,
+     "end": 82.118
+    },
+    {
+     "w": "All",
+     "start": 82.336,
+     "end": 82.555
+    },
+    {
+     "w": "lit",
+     "start": 82.555,
+     "end": 82.826
+    }
+   ]
+  },
+  {
+   "line": 52,
+   "text": "The sea never took a ship.",
+   "start": 83.137,
+   "end": 84.117,
+   "words": [
+    {
+     "w": "The",
+     "start": 83.137,
+     "end": 83.157
+    },
+    {
+     "w": "sea",
+     "start": 83.157,
+     "end": 83.395
+    },
+    {
+     "w": "never",
+     "start": 83.395,
+     "end": 83.675
+    },
+    {
+     "w": "took",
+     "start": 83.675,
+     "end": 83.755
+    },
+    {
+     "w": "a",
+     "start": 83.755,
+     "end": 83.835
+    },
+    {
+     "w": "ship",
+     "start": 83.835,
+     "end": 84.117
+    }
+   ]
+  },
+  {
+   "line": 53,
+   "text": "It only ever took the *rope*.",
+   "start": 84.396,
+   "end": 85.506,
+   "words": [
+    {
+     "w": "It",
+     "start": 84.396,
+     "end": 84.475
+    },
+    {
+     "w": "only",
+     "start": 84.475,
+     "end": 84.715
+    },
+    {
+     "w": "ever",
+     "start": 84.715,
+     "end": 84.955
+    },
+    {
+     "w": "took",
+     "start": 84.955,
+     "end": 85.155
+    },
+    {
+     "w": "the",
+     "start": 85.155,
+     "end": 85.275
+    },
+    {
+     "w": "rope",
+     "start": 85.275,
+     "end": 85.506
+    }
+   ]
+  },
+  {
+   "line": 54,
+   "text": "I cut Minnow's knot.",
+   "start": 85.848,
+   "end": 86.655,
+   "words": [
+    {
+     "w": "I",
+     "start": 85.848,
+     "end": 85.868
+    },
+    {
+     "w": "cut",
+     "start": 85.868,
+     "end": 86.075
+    },
+    {
+     "w": "Minnow's",
+     "start": 86.075,
+     "end": 86.475
+    },
+    {
+     "w": "knot",
+     "start": 86.475,
+     "end": 86.655
+    }
+   ]
+  },
+  {
+   "line": 55,
+   "text": "I tie mine instead.",
+   "start": 86.92,
+   "end": 87.859,
+   "words": [
+    {
+     "w": "I",
+     "start": 86.92,
+     "end": 86.955
+    },
+    {
+     "w": "tie",
+     "start": 86.955,
+     "end": 87.195
+    },
+    {
+     "w": "mine",
+     "start": 87.195,
+     "end": 87.475
+    },
+    {
+     "w": "instead",
+     "start": 87.475,
+     "end": 87.859
+    }
+   ]
+  },
+  {
+   "line": 56,
+   "text": "The worst knot on the whole sea.",
+   "start": 88.154,
+   "end": 89.591,
+   "words": [
+    {
+     "w": "The",
+     "start": 88.154,
+     "end": 88.174
+    },
+    {
+     "w": "worst",
+     "start": 88.174,
+     "end": 88.526
+    },
+    {
+     "w": "knot",
+     "start": 88.526,
+     "end": 88.766
+    },
+    {
+     "w": "on",
+     "start": 88.766,
+     "end": 88.886
+    },
+    {
+     "w": "the",
+     "start": 88.886,
+     "end": 89.046
+    },
+    {
+     "w": "whole",
+     "start": 89.046,
+     "end": 89.326
+    },
+    {
+     "w": "sea",
+     "start": 89.326,
+     "end": 89.591
+    }
+   ]
+  },
+  {
+   "line": 57,
+   "text": "\"*Pull!*\"",
+   "start": 89.917,
+   "end": 90.282,
+   "words": [
+    {
+     "w": "Pull",
+     "start": 89.917,
+     "end": 90.282
+    }
+   ]
+  },
+  {
+   "line": 58,
+   "text": "She pulls.",
+   "start": 90.596,
+   "end": 91.115,
+   "words": [
+    {
+     "w": "She",
+     "start": 90.596,
+     "end": 90.686
+    },
+    {
+     "w": "pulls",
+     "start": 90.686,
+     "end": 91.115
+    }
+   ]
+  },
+  {
+   "line": 59,
+   "text": "It *slips*.",
+   "start": 91.342,
+   "end": 91.646,
+   "words": [
+    {
+     "w": "It",
+     "start": 91.342,
+     "end": 91.366
+    },
+    {
+     "w": "slips",
+     "start": 91.366,
+     "end": 91.646
+    }
+   ]
+  },
+  {
+   "line": 60,
+   "text": "Her ship spins free, past the whirlpool, into the fog.",
+   "start": 91.646,
+   "end": 94.748,
+   "words": [
+    {
+     "w": "Her",
+     "start": 91.646,
+     "end": 91.826
+    },
+    {
+     "w": "ship",
+     "start": 92.101,
+     "end": 92.406
+    },
+    {
+     "w": "spins",
+     "start": 92.406,
+     "end": 92.806
+    },
+    {
+     "w": "free",
+     "start": 92.806,
+     "end": 93.126
+    },
+    {
+     "w": "past",
+     "start": 93.126,
+     "end": 93.366
+    },
+    {
+     "w": "the",
+     "start": 93.366,
+     "end": 93.526
+    },
+    {
+     "w": "whirlpool",
+     "start": 93.526,
+     "end": 94.086
+    },
+    {
+     "w": "into",
+     "start": 94.086,
+     "end": 94.326
+    },
+    {
+     "w": "the",
+     "start": 94.326,
+     "end": 94.446
+    },
+    {
+     "w": "fog",
+     "start": 94.446,
+     "end": 94.748
+    }
+   ]
+  },
+  {
+   "line": 61,
+   "text": "Two tugs.",
+   "start": 95.037,
+   "end": 95.53,
+   "words": [
+    {
+     "w": "Two",
+     "start": 95.037,
+     "end": 95.126
+    },
+    {
+     "w": "tugs",
+     "start": 95.126,
+     "end": 95.53
+    }
+   ]
+  },
+  {
+   "line": 62,
+   "text": "Then the rope goes slack.",
+   "start": 95.778,
+   "end": 96.734,
+   "words": [
+    {
+     "w": "Then",
+     "start": 95.778,
+     "end": 95.806
+    },
+    {
+     "w": "the",
+     "start": 95.806,
+     "end": 95.926
+    },
+    {
+     "w": "rope",
+     "start": 95.926,
+     "end": 96.246
+    },
+    {
+     "w": "goes",
+     "start": 96.246,
+     "end": 96.446
+    },
+    {
+     "w": "slack",
+     "start": 96.446,
+     "end": 96.734
+    }
+   ]
+  },
+  {
+   "line": 63,
+   "text": "I run ship to ship, tying my knot on every rope.",
+   "start": 97.011,
+   "end": 99.249,
+   "words": [
+    {
+     "w": "I",
+     "start": 97.011,
+     "end": 97.031
+    },
+    {
+     "w": "run",
+     "start": 97.031,
+     "end": 97.051
+    },
+    {
+     "w": "ship",
+     "start": 97.051,
+     "end": 97.286
+    },
+    {
+     "w": "to",
+     "start": 97.286,
+     "end": 97.526
+    },
+    {
+     "w": "ship",
+     "start": 97.526,
+     "end": 97.926
+    },
+    {
+     "w": "tying",
+     "start": 97.926,
+     "end": 98.206
+    },
+    {
+     "w": "my",
+     "start": 98.206,
+     "end": 98.366
+    },
+    {
+     "w": "knot",
+     "start": 98.366,
+     "end": 98.606
+    },
+    {
+     "w": "on",
+     "start": 98.606,
+     "end": 98.766
+    },
+    {
+     "w": "every",
+     "start": 98.766,
+     "end": 99.046
+    },
+    {
+     "w": "rope",
+     "start": 99.046,
+     "end": 99.249
+    }
+   ]
+  },
+  {
+   "line": 64,
+   "text": "\"Pull!\"",
+   "start": 99.512,
+   "end": 99.889,
+   "words": [
+    {
+     "w": "Pull",
+     "start": 99.512,
+     "end": 99.889
+    }
+   ]
+  },
+  {
+   "line": 65,
+   "text": "The whole town lets go.",
+   "start": 100.182,
+   "end": 101.291,
+   "words": [
+    {
+     "w": "The",
+     "start": 100.182,
+     "end": 100.206
+    },
+    {
+     "w": "whole",
+     "start": 100.206,
+     "end": 100.486
+    },
+    {
+     "w": "town",
+     "start": 100.486,
+     "end": 100.806
+    },
+    {
+     "w": "lets",
+     "start": 100.806,
+     "end": 101.126
+    },
+    {
+     "w": "go",
+     "start": 101.126,
+     "end": 101.291
+    }
+   ]
+  },
+  {
+   "line": 66,
+   "text": "Except the Knotmaster.",
+   "start": 101.63,
+   "end": 102.64,
+   "words": [
+    {
+     "w": "Except",
+     "start": 101.63,
+     "end": 101.926
+    },
+    {
+     "w": "the",
+     "start": 101.926,
+     "end": 102.246
+    },
+    {
+     "w": "Knotmaster",
+     "start": 102.246,
+     "end": 102.64
+    }
+   ]
+  },
+  {
+   "line": 67,
+   "text": "His knot is too good.",
+   "start": 103.106,
+   "end": 104.041,
+   "words": [
+    {
+     "w": "His",
+     "start": 103.106,
+     "end": 103.166
+    },
+    {
+     "w": "knot",
+     "start": 103.166,
+     "end": 103.446
+    },
+    {
+     "w": "is",
+     "start": 103.446,
+     "end": 103.606
+    },
+    {
+     "w": "too",
+     "start": 103.606,
+     "end": 103.846
+    },
+    {
+     "w": "good",
+     "start": 103.846,
+     "end": 104.041
+    }
+   ]
+  },
+  {
+   "line": 68,
+   "text": "I tie him a bad one.",
+   "start": 104.206,
+   "end": 105.397,
+   "words": [
+    {
+     "w": "I",
+     "start": 104.206,
+     "end": 104.486
+    },
+    {
+     "w": "tie",
+     "start": 104.486,
+     "end": 104.726
+    },
+    {
+     "w": "him",
+     "start": 104.726,
+     "end": 104.886
+    },
+    {
+     "w": "a",
+     "start": 104.886,
+     "end": 105.006
+    },
+    {
+     "w": "bad",
+     "start": 105.006,
+     "end": 105.246
+    },
+    {
+     "w": "one",
+     "start": 105.246,
+     "end": 105.397
+    }
+   ]
+  },
+  {
+   "line": 69,
+   "text": "Our spiral opens like a flower.",
+   "start": 105.802,
+   "end": 107.313,
+   "words": [
+    {
+     "w": "Our",
+     "start": 105.802,
+     "end": 105.926
+    },
+    {
+     "w": "spiral",
+     "start": 105.926,
+     "end": 106.406
+    },
+    {
+     "w": "opens",
+     "start": 106.406,
+     "end": 106.726
+    },
+    {
+     "w": "like",
+     "start": 106.726,
+     "end": 106.886
+    },
+    {
+     "w": "a",
+     "start": 106.886,
+     "end": 106.966
+    },
+    {
+     "w": "flower",
+     "start": 106.966,
+     "end": 107.313
+    }
+   ]
+  },
+  {
+   "line": 70,
+   "text": "The whirlpool closes behind us.",
+   "start": 107.732,
+   "end": 109.126,
+   "words": [
+    {
+     "w": "The",
+     "start": 107.732,
+     "end": 107.752
+    },
+    {
+     "w": "whirlpool",
+     "start": 107.752,
+     "end": 108.246
+    },
+    {
+     "w": "closes",
+     "start": 108.246,
+     "end": 108.646
+    },
+    {
+     "w": "behind",
+     "start": 108.646,
+     "end": 109.006
+    },
+    {
+     "w": "us",
+     "start": 109.006,
+     "end": 109.126
+    }
+   ]
+  },
+  {
+   "line": 71,
+   "text": "Every night, the sea took one rope.",
+   "start": 109.513,
+   "end": 111.074,
+   "words": [
+    {
+     "w": "Every",
+     "start": 109.513,
+     "end": 109.726
+    },
+    {
+     "w": "night",
+     "start": 109.726,
+     "end": 109.966
+    },
+    {
+     "w": "the",
+     "start": 109.966,
+     "end": 110.166
+    },
+    {
+     "w": "sea",
+     "start": 110.166,
+     "end": 110.406
+    },
+    {
+     "w": "took",
+     "start": 110.406,
+     "end": 110.646
+    },
+    {
+     "w": "one",
+     "start": 110.646,
+     "end": 110.886
+    },
+    {
+     "w": "rope",
+     "start": 110.886,
+     "end": 111.074
+    }
+   ]
+  },
+  {
+   "line": 72,
+   "text": "Tonight, we gave it all of them.",
+   "start": 111.487,
+   "end": 112.988,
+   "words": [
+    {
+     "w": "Tonight",
+     "start": 111.487,
+     "end": 111.756
+    },
+    {
+     "w": "we",
+     "start": 112.071,
+     "end": 112.091
+    },
+    {
+     "w": "gave",
+     "start": 112.091,
+     "end": 112.326
+    },
+    {
+     "w": "it",
+     "start": 112.326,
+     "end": 112.446
+    },
+    {
+     "w": "all",
+     "start": 112.446,
+     "end": 112.646
+    },
+    {
+     "w": "of",
+     "start": 112.646,
+     "end": 112.766
+    },
+    {
+     "w": "them",
+     "start": 112.766,
+     "end": 112.988
+    }
+   ]
+  }
+ ]
+}
