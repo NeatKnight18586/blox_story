@@ -545,19 +545,19 @@
   ]
  },
  "sPerFrame": {
-  "TT0": 0.987,
-  "TT1": 4.857,
+  "TT0": 0.884,
+  "TT1": 4.756,
   "TT2": 0.003,
-  "TT3": 0.702,
+  "TT3": 0.686,
   "MACRO": 0.003,
-  "EYE_OPEN": 0.646,
-  "EYE_BLINK": 0.003,
-  "EYE_LOOK": 0.003,
-  "D": 9.787,
-  "G": 0.007,
-  "E": 1.028
+  "EYE_OPEN": 0.695,
+  "EYE_BLINK": 0.002,
+  "EYE_LOOK": 0.002,
+  "D": 9.414,
+  "G": 0.006,
+  "E": 1.621
  },
- "motionSPerFrame": 7.081,
+ "motionSPerFrame": 6.106,
  "errors": [],
  "env": {
   "id": "syferfontein_6d_clear_puresky",

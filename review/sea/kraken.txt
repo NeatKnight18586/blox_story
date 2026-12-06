@@ -8,6 +8,6 @@ coverage (frame-height share): D 0.487 (0.40-0.60), motion peak 0.713 @ frame 52
 sea (no luma < .05): views {'D': {'dark': 0, 'minLuma': 0.2174}, 'G': {'dark': 0, 'minLuma': 0.0586}, 'E': {'dark': 25, 'minLuma': 0.0119}}, motion frames checked 36, dark frames [50, 60, 200, 340, 350], motion min luma 0.0157 -> FAIL
 V1 luma (reported): TT0 0.551, TT1 0.7905, TT2 0.542, TT3 0.558, MACRO 0.1457, EYE_OPEN 0.328, EYE_BLINK 0.2718, EYE_LOOK 0.3198, D 0.5115, G 0.4198, E 0.5919 | motion 0.533-0.584
 mp4: {'frames': 360, 'seconds': 6.0, 'size': [1080, 1920]}
-s/frame views {'TT0': 0.987, 'TT1': 4.857, 'TT2': 0.003, 'TT3': 0.702, 'MACRO': 0.003, 'EYE_OPEN': 0.646, 'EYE_BLINK': 0.003, 'EYE_LOOK': 0.003, 'D': 9.787, 'G': 0.007, 'E': 1.028}, motion 7.081
+s/frame views {'TT0': 0.884, 'TT1': 4.756, 'TT2': 0.003, 'TT3': 0.686, 'MACRO': 0.003, 'EYE_OPEN': 0.695, 'EYE_BLINK': 0.002, 'EYE_LOOK': 0.002, 'D': 9.414, 'G': 0.006, 'E': 1.621}, motion 6.106
 env: {'id': 'syferfontein_6d_clear_puresky', 'file': 'syferfontein_6d_clear_puresky_1k.hdr', 'url': 'https://polyhaven.com/a/syferfontein_6d_clear_puresky', 'w': 1024, 'h': 512, 'sunU': 0.599, 'sunEl': 5.8, 'peak': 55829.3, 'skyMean': 0.641, 'clamp': 12}
 errors: []
