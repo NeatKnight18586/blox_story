@@ -1,25 +1,9 @@
 {
- "fleet": {
+ "clue": {
   "rendered": true,
-  "bytes": 556299,
-  "ms": 5746.5,
-  "tris": 133986,
-  "errors": [],
-  "sea": []
- },
- "kraken": {
-  "rendered": true,
-  "bytes": 468845,
-  "ms": 6219.800000000047,
-  "tris": 1039108,
-  "errors": [],
-  "sea": []
- },
- "whirl": {
-  "rendered": true,
-  "bytes": 625574,
-  "ms": 5087.90000000014,
-  "tris": 134008,
+  "bytes": 394884,
+  "ms": 4767.100000000093,
+  "tris": 125620,
   "errors": [],
   "sea": []
  }

@@ -7,6 +7,7 @@
 //   spec.kraken {preset, at, t, yaw} | {arms: [{preset, at, t, yaw, seq}], eye: {at, open, look}}  tentacles (parts/kraken.js jointsAt) + the giant eye
 //   spec.under  {…}  the SEA-2 underwater look (ocean setUnder2(UNDER2)); god rays object exposed as SEA.godRays (screen-space pass, farm post)
 //   spec.whirl  {at, open: {t0, dur}, …WHIRL}  the funnel opening (ocean funnel + look + swirl), fleet ships orbit, inner ropes go taut (parts/whirlpool.js)
+//   spec.clue   {az, spread, n, dist, el, I, px, wide: {t0, dur, n, spread}}  CLUE #1: n (3-5) faint warm lantern lights on the horizon inside the fog from frame 0; at wide.t0 more fade in (row 51 reveals the cluster wider). Stateless.
 //   spec.knots  [{id, kind, state, at, rot, scale, t0, seed, open, visible, rope: {a, b, slack, twitch}}]  parts/knots.js, named knot_<id>
 // Flight-rail subjects (SEA.subjectAt → {centre, H}; episode propAt falls back to it): 'ship:<i>' · 'hero' · 'kraken:<k>' · 'eye' · 'knot:<id>' · 'rope:<id>' · 'pot'.
 import {FLEET, spiralLayout} from './fleet.js';
@@ -85,6 +86,21 @@ export async function createSea(T, scene, renderer, OC, spec, {base} = {}) {
       if (eye) { const ks = KS.eye.keys ?? [{t0: 0, open: KS.eye.open ?? 1, look: KS.eye.look ?? null}], S = kr.eyeState(ks, KS.eye.blinks ?? [], t); eye.set(S); } });
     for (let k = 0; k < tents.length; k++) SEA.subjects['kraken:' + k] = t => { const q = tents[k], J = kr.jointsAt(K.spec, q.seq, t, {anchor: q.a.at, yaw: q.a.yaw ?? 0, wl: 0}); return {centre: J[J.length - 1].slice(), H: 6}; };
     if (eye) SEA.subjects['eye'] = () => ({centre: eye.group.getWorldPosition(new T.Vector3()).toArray(), H: 15});
+  }
+  // ---- clue #1: faint warm lights on the horizon (follow the camera = at infinity, inside the fog) ----------------------------------------------------------------
+  if (spec.clue) {
+    const Cq = {az: 20, spread: 10, n: 4, dist: 1800, el: -.02, elSpread: .22, I: .9, px: .011, ...spec.clue}, W = Cq.wide ? {t0: 9e9, dur: 1.2, n: 41, spread: 60, ...Cq.wide} : null, N = Cq.n + (W?.n ?? 0), hs = i => { const v = Math.sin((i + 1) * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+    const L = []; for (let i = 0; i < N; i++) { const wide = i >= Cq.n, sp = wide ? W.spread : Cq.spread, az = Cq.az + (hs(i) - .5) * sp, el = Cq.el + (hs(i + 50) - .5) * Cq.elSpread, t0 = wide ? W.t0 + (i - Cq.n) / Math.max(1, W.n - 1) * W.dur : -1e9; L.push({az, el, t0, tw: hs(i + 9) * 6.28, I: wide ? .8 : 1}); }
+    const geo = new T.BufferGeometry(), pos = new Float32Array(N * 3), alpha = new Float32Array(N); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('alpha', new T.BufferAttribute(alpha, 1));
+    const mat = new T.ShaderMaterial({uniforms: {px: {value: 6}}, transparent: true, depthWrite: false, depthTest: false, blending: T.AdditiveBlending, fog: false,
+      vertexShader: 'attribute float alpha; varying float vA; uniform float px; void main() { vA = alpha; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); gl_PointSize = px; }',
+      fragmentShader: 'varying float vA; void main() { vec2 c = gl_PointCoord - .5; float d = length(c) * 2.; float a = vA * (exp(-d * d * 5.) * .8 + .25 * (1. - smoothstep(0., 1., d))); gl_FragColor = vec4(vec3(1., .5, .16) * a * 1.15, a); }'});
+    const pts = new T.Points(geo, mat); pts.frustumCulled = false; pts.renderOrder = 4; pts.userData.live = true; scene.add(pts);
+    pts.matrixAutoUpdate = false; pts.matrixWorldAutoUpdate = false;   // placed in onBeforeRender, before three computes modelViewMatrix: the lights sit at infinity round the render camera
+    pts.onBeforeRender = (r, s, cam) => { const k = Math.min(Cq.dist, cam.far * .85); pts.matrixWorld.makeScale(k, k, k).setPosition(cam.position.x, cam.position.y, cam.position.z); mat.uniforms.px.value = Math.max(3, r.getSize(new T.Vector2()).y * Cq.px); };
+    SEA.clue = {pts, L, visibleAt: t => L.filter(q => t >= q.t0).length};
+    frames.push(t => { L.forEach((q, i) => { const a = 1, c = Math.cos(q.el * D); pos[i * 3] = Math.sin(q.az * D) * c * a; pos[i * 3 + 1] = Math.sin(q.el * D) * a; pos[i * 3 + 2] = Math.cos(q.az * D) * c * a;
+      const f = clamp((t - q.t0) / .5), tw = .82 + .18 * Math.sin(t * 2.1 + q.tw); alpha[i] = f * f * (3 - 2 * f) * tw * Cq.I * q.I; }); geo.attributes.position.needsUpdate = true; geo.attributes.alpha.needsUpdate = true; });
   }
   // ---- knots ---------------------------------------------------------------------------------------------------------------------------------------------------
   const knots = (spec.knots ?? []).map(k => { const g = createKnot(T, k.rope ? {...k.rope, rope: true, r: k.r ?? k.rope.r} : k, {patch: PATCH}), root = new T.Group(); root.name = 'knot_' + k.id; root.add(g); root.position.set(...(k.at ?? [0, 0, 0])); root.rotation.set(...(k.rot ?? [0, 0, 0]).map(v => v * D)); root.scale.setScalar(k.scale ?? 1); root.userData.live = true; scene.add(root);

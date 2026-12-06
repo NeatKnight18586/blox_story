@@ -19,6 +19,7 @@ const SPECS = {
   kraken: base({kraken: {arms: [{preset: 'rise', at: [0, 0], t: 0, yaw: 0}, {preset: 'curl', at: [30, 10], t: 0, yaw: 90}], eye: {at: [-40, 0, 0], open: 1}}}, cam([-10, 30, 120], [0, 20, 0], 60)),
   under: base({under: {}, ocean: {...OC0, light: 'dusk'}}, cam([0, -8, 40], [0, -4, 0], 60)),
   whirl: base({whirl: {at: [0, 0], radius: 300, open: {t0: 0, dur: 1.5}}, fleet: {layout: 'spiralF1', n: 10}, ocean: {...OC0, light: 'dusk', funnel: {at: [0, 0], radius: 300, depth: 0}}}, {...cam([0, 260, 330], [0, 0, 0], 60), duration: 3}),
+  clue: base({clue: {az: 180, spread: 14, n: 4, wide: {t0: 1, dur: 1, n: 41, spread: 70}}, ocean: {...OC0, light: 'night', sea: 'calm'}}, cam([0, 70, 20], [0, 0, -300], 70)),
   knots: base({knots: [{id: 'perfect', kind: 'overhand', state: 'perfect', at: [-2, 6, 0]}, {id: 'lumpy', kind: 'overhand', state: 'lumpy', seed: 2, at: [2, 6, 0]}]}, cam([0, 6.4, 12], [0, 6, 0], 40)),
   props: base({props: [{id: 'pot', set: 'seaprops', prop: 'soupPot', p: {line: {a: [-6, 7, 0], b: [6, 7, 0]}, run: {t0: 0, t1: 2}}, pos: [[0, [0, 0, 0]]]}, {id: 'plank', set: 'seaprops', prop: 'gangplank', p: {a: [-5, 3, 0], b: [5, 3, 0]}, pos: [[0, [0, 0, 6]]]}]}, cam([0, 7, 22], [0, 5, 0], 45)),
 };

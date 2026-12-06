@@ -1,0 +1,57 @@
+{
+ "slug": "sea-smoke",
+ "fps": 30,
+ "format": 6,
+ "labels": false,
+ "world": "stories/sea-rope/world.js",
+ "look": "day",
+ "end": 2,
+ "cast": {},
+ "ocean": {
+  "sea": "calm",
+  "fft": {
+   "bake": "renders/cache/ocean/fft-7"
+  },
+  "maxLanterns": 64,
+  "look": {
+   "sat": 0.62,
+   "palette": "volze",
+   "sea1e": true
+  },
+  "light": "night"
+ },
+ "shots": [
+  {
+   "id": "S1",
+   "at": 0,
+   "move": "static-drift",
+   "duration": 2,
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 70
+   },
+   "size": "wide",
+   "see": []
+  }
+ ],
+ "clue": {
+  "az": 180,
+  "spread": 14,
+  "n": 4,
+  "wide": {
+   "t0": 1,
+   "dur": 1,
+   "n": 41,
+   "spread": 70
+  }
+ }
+}

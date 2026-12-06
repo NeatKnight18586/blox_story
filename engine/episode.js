@@ -147,9 +147,9 @@ if (spec.world) {
 // Its uniforms follow the render camera (scene.onBeforeRender); world modules float hulls with window.__episode.ocean.state.heightAt and fog their
 // materials with .patch(material). Specs without "ocean" take none of this.
 const OCEAN = spec.ocean ? await (await import('../parts/ocean.js')).createOcean(T, scene, renderer, spec.ocean, {base: new URL('../', import.meta.url)}) : null;
-if (OCEAN) OCEAN.install(scene);
+if (OCEAN) { OCEAN.install(scene); camera.far = Math.max(camera.far, 8000); camera.updateProjectionMatrix(); }   // the ocean's sky dome / fog wall reach ~5 km (spec.ocean episodes only)
 // SEA-ROPE WIRE (opt-in spec.tod / fleet / kraken / under / whirl / knots, parts/seawire.js): one module, every key pure in t; subjects + rope points feed the flight rail (propAt fallback, ctx.ropeAt)
-const SEA = (spec.tod || spec.fleet || spec.kraken || spec.under || spec.whirl || spec.knots?.length) ? await (await import('../parts/seawire.js')).createSea(T, scene, renderer, OCEAN, spec, {base: new URL('../', import.meta.url)}) : null;
+const SEA = (spec.tod || spec.clue || spec.fleet || spec.kraken || spec.under || spec.whirl || spec.knots?.length) ? await (await import('../parts/seawire.js')).createSea(T, scene, renderer, OCEAN, spec, {base: new URL('../', import.meta.url)}) : null;
 // Kit 1 (opt-in spec.backdrop {hdri, height 5, radius 400, intensity .7, rotation 0}): a grounded photo sky from assets/hdri/<hdri> (parts/location.js
 // groundedSky). It becomes scene.environment only when the look has none. Specs without "backdrop" take none of this.
 if (LV3 && !spec.backdrop) { const v3 = look?.presets?.[spec.look4]?.v3; if (v3?.sky === 'hdri') spec.backdrop = {hdri: v3.hdri, intensity: v3.hdriIntensity ?? .85, rotation: v3.hdriRotation ?? 0, height: v3.hdriHeight ?? 6, radius: 420, y: v3.hdriY ?? 0}; }   // LOOK V3: the photo sky
