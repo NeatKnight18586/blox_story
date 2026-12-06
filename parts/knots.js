@@ -48,7 +48,7 @@ export function knotCentre(spec, t = 0) {
   const base = fitScale(kind) * 1.02;
   let sc = base, noise = 0, bendTail = 0, open = 0, slide = 0, unravel = 0, lift = 0;
   if (state === 'lumpy') { sc = base * 1.55; noise = .55 + R() * .2; bendTail = .5 + R() * .3; }
-  else if (state === 'open') { open = spec.open ?? .6; sc = base * (1.45 + 1.5 * open); noise = .35; lift = open * 2.4; }
+  else if (state === 'open') { open = spec.open ?? .6; sc = base * (1.3 + .75 * open); noise = .35; lift = open * 2.4; }
   else if (state === 'slip') { const s = clamp(((t - (spec.t0 ?? 0)) / SLIP.dur)); sc = base * lerp(1.25, SLIP.grow * 1.55, sm(s)); noise = .5 * (1 - s) + .2; slide = sm(s) ** 1.6 * SLIP.slide; unravel = sm((s - SLIP.unravel[0]) / (SLIP.unravel[1] - SLIP.unravel[0])); bendTail = .4; }
   else if (state === 'cut') {
     const gap = (spec.gap ?? 1.4) * r, sag = .35 * r, mk = x => { const q = []; for (let i = 0; i <= 40; i++) { const f = i / 40, y = -sag * Math.sin(Math.PI * f * .5) * f; q.push([x(f), y, 0]); } return q; };
@@ -64,6 +64,7 @@ export function knotCentre(spec, t = 0) {
   if (lift) { const m = all.length; for (let i = Math.floor(m * .55); i < m; i++) { const u = (i - m * .55) / (m * .45); all[i][1] += lift * r * Math.sin(Math.PI * Math.min(1, u * 1.1)) * 1.4; all[i][2] += lift * r * u * 1.8; } }   // picked-open: the working end lifted off, splayed
   if (state === 'slip') { const m = all.length, x1 = all[Math.floor(m * .5)][0];   // the loop slides toward the standing part, unravelling into a straight rope
     for (let i = 0; i < m; i++) { const w = 1 - unravel; all[i] = [lerp(all[i][0], lerp(-tailL * 3.2, tailL * 3.2, i / (m - 1)) + slide * r * .15, unravel), all[i][1] * w, all[i][2] * w]; all[i][0] += slide * r * .25 * w; } void x1; }
+  if (state !== 'perfect') for (let it = 0; it < 3; it++) { const q = all.map(p => p.slice()); for (let i = 1; i < all.length - 1; i++) for (let c = 0; c < 3; c++) all[i][c] = (q[i - 1][c] + 2 * q[i][c] + q[i + 1][c]) / 4; }   // loose states: round off the lumps (the perfect knot stays exactly tight)
   const marks = [], fibres = [];
   if (state === 'open') { const m = all.length, cnt = 3 + Math.round(open * 3); for (let i = 0; i < cnt; i++) { const j = Math.floor(m * (.3 + .38 * i / cnt)), p = all[j], d = nrm(sub(all[Math.min(m - 1, j + 1)], all[Math.max(0, j - 1)])); marks.push({p, n: d, r: r * (1.05 + R() * .25), w: r * (.35 + R() * .3)}); }
     fibres.push(...fibresAt(R, [all[all.length - 1], nrm(sub(all[all.length - 1], all[all.length - 4]))], r, 1, spec)); }
