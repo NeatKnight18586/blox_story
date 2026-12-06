@@ -430,7 +430,7 @@ jobs:
   # SEA-2 UNDERWATER + WHIRLPOOL (keyword `sea2`): parts/underwater.js + parts/whirlpool.js in the fleet fixture (?sea2), look5 path, tod.json `use` (dusk).
   # 20 parallel shards: 2 view shards (A surface-from-below, A waterline split, B1 eye, B2 XW + phone 390, B3 rope; W0 / W2 / W4 top-down + WDECK),
   # 9 dive shards (6 s 60 fps 1080x1920, over the rail -> through the surface -> B2) + 9 whirl shards (6 s top-down; each also renders one frame of ANOTHER
-  # shard again, DUP_H####: the stateless gate). `sea2` joins: review/sea/under-sheet.png, whirl-sheet.png (<= 1600 px), dive.mp4, whirl.mp4, sea2.json / sea2.txt.
+  # shard again, DUP_H####: the stateless gate). `sea2` joins: review/sea/under-sheet-b.png, whirl-sheet-b.png (<= 1600 px), dive.mp4, whirl.mp4, sea2.json / sea2.txt.
   sea2shard:
     needs: [plan, gates]
     if: needs.plan.outputs.run_sea2 == 'true'
@@ -441,7 +441,7 @@ jobs:
       matrix:
         include:
           - {name: views-0, args: '--views renders/s --only A_SURF,A_SPLIT,B1,B2,B3 --phone B2'}
-          - {name: views-1, args: '--views renders/s --only W0,W2,W4,WDECK'}
+          - {name: views-1, args: '--views renders/s --only W0,W2,W4,W5,WDECK'}
           - {name: dive-0, args: '--dive renders/s --range 0-40'}
           - {name: dive-1, args: '--dive renders/s --range 40-80'}
           - {name: dive-2, args: '--dive renders/s --range 80-120'}
@@ -498,7 +498,7 @@ jobs:
           exit $rc
       - name: Stage the sea2 results (artifact root = the repo root; never assets/roblox)
         if: always()
-        run: mkdir -p out && cp --parents review/sea/under-sheet.png review/sea/whirl-sheet.png review/sea/dive.mp4 review/sea/whirl.mp4 review/sea/sea2* out/ 2>/dev/null || true; ls -R out | head -20
+        run: mkdir -p out && cp --parents review/sea/under-sheet-b.png review/sea/whirl-sheet-b.png review/sea/dive.mp4 review/sea/whirl.mp4 review/sea/sea2* out/ 2>/dev/null || true; ls -R out | head -20
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: sea2-out, path: out, retention-days: 3}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # scripts/v2/sea2-sheet.py — SEA-2 join: review sheets (<= 1600 px), mp4s (1080x1920 60 fps) and gates from the `sea2` shard outputs.
 #   python3 scripts/v2/sea2-sheet.py --views renders/s2v --dive renders/s2d --whirl renders/s2w --json renders/s2j --out review/sea
-# Gates: frames rendered; dive luma ratio <= 1.3x frame to frame; underwater stills luma >= .30; whirl ships float (sea - hull plane <= .5 studs, 15 samples,
+# SEA-2b gates add: dive clearance, rim tilt. Gates: frames rendered; dive luma ratio <= 1.3x frame to frame; underwater stills luma >= .30; whirl ships float (sea - hull plane <= .5 studs, 15 samples,
 # every frame) and circle in the fleet spiral's sense; foam arms stateless (DUP_H#### = H#### from another shard, identical pixels). lookmetrics on every still.
 import argparse, glob, json, os, subprocess
 import numpy as np
@@ -31,9 +31,9 @@ def tile(files, h, labels=None):
     return out
 V = lambda i: os.path.join(a.views, i + '.png')
 under = [i for i in ('A_SURF', 'A_SPLIT', 'B1', 'B2', 'B3', 'B2_phone') if os.path.exists(V(i))]
-if under: tile([V(i) for i in under], 640).save(os.path.join(a.out, 'under-sheet.png'))
-wl = [i for i in ('W0', 'W2', 'W4', 'WDECK') if os.path.exists(V(i))]
-if wl: tile([V(i) for i in wl], 760).save(os.path.join(a.out, 'whirl-sheet.png'))
+if under: tile([V(i) for i in under], 640).save(os.path.join(a.out, 'under-sheet-b.png'))
+wl = [i for i in ('W0', 'W2', 'W4', 'W5', 'WDECK') if os.path.exists(V(i))]
+if wl: tile([V(i) for i in wl], 700).save(os.path.join(a.out, 'whirl-sheet-b.png'))
 # lookmetrics on every still (reported; the look gate is the owner's review)
 rep['lookmetrics'] = {}
 for f in vfr:
@@ -51,6 +51,12 @@ if dfr:
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '60', '-i', os.path.join(a.dive, 'D%04d.png'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', os.path.join(a.out, 'dive.mp4')])
 if wfr:
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '60', '-i', os.path.join(a.whirl, 'H%04d.png'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', os.path.join(a.out, 'whirl.mp4')])
+# SEA-2b: dive camera >= 2 studs from every hull + tentacle surface at every frame
+cl = [p['clear']['min'] for p in dper if p.get('clear')]
+gate('dive camera >= 2 studs from every hull + tentacle (every frame)', len(cl) == 360 and min(cl) >= 2.0, minClear=min(cl) if cl else None, frames=len(cl), worstFrame=int(np.argmin(cl)) if cl else None, plan=[p.get('plan') for p in dper if p.get('plan')][:1])
+# SEA-2b: ships near the rim lean 12-20 deg into the funnel (fully open stills + frames)
+rim = [v['rim'] for k, v in views.items() if k in ('W5', 'WDECK') and v.get('rim')] + [p['rim'] for p in wper if p.get('rim') and p['n'] >= 300]
+gate('rim ships tilt 12-20 deg toward the centre', bool(rim) and all(12 <= r['mean'] <= 20 for r in rim), rim=[(r['n'], r['mean'], r['min'], r['max']) for r in rim][:4])
 # whirl gates: float + direction (every whirl frame + the W / WDECK stills)
 fl = [p['float']['under'] for p in wper if p.get('float')] + [v['float']['under'] for v in views.values() if v.get('float')]
 gate('ships float on the funnel (sea - hull plane <= .5 studs)', bool(fl) and max(fl) <= .5, worst=round(max(fl), 3) if fl else None, frames=len(fl))

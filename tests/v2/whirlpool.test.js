@@ -8,10 +8,13 @@ import {petalShip} from '../../parts/shipkit.js';
 import {sunUnder} from '../../parts/underwater.js';
 
 const C = [0, 0];
-test('default funnel unchanged (Gaussian), vortex = c² / (c² + r²) tapered', () => {
+test('default funnel unchanged (Gaussian); bowl = depth·(1-u)^pow, soft round bottom, flat rim, ~15-20° walls near the rim', () => {
   const g = oceanState({funnel: {at: [0, 0], radius: 20, depth: 3}}); assert.ok(Math.abs(funnelH(g, 10, 0) - 3 * Math.exp(-.25)) < 1e-12);
-  const w = whirlAt(WHIRL, C, 99).funnel, o = oceanState({funnel: w}), c = w.core;
-  assert.ok(Math.abs(funnelH(o, 0, 0) - WHIRL.depth) < 1e-9); assert.ok(Math.abs(funnelH(o, c, 0) - WHIRL.depth / 2) < 1e-9); assert.equal(funnelH(o, WHIRL.radius + 1, 0), 0);
+  const w = whirlAt(WHIRL, C, 99).funnel, o = oceanState({funnel: w}); assert.equal(w.shape, 'bowl');
+  assert.ok(Math.abs(funnelH(o, 0, 0) - WHIRL.depth) < 1e-9); assert.equal(funnelH(o, WHIRL.radius + 1, 0), 0);
+  let prev = 1e9; for (let r = 0; r <= WHIRL.radius; r += 5) { const h = funnelH(o, r, 0); assert.ok(h <= prev + 1e-9); prev = h; }
+  assert.ok(Math.abs(funnelH(o, 1, 0) - funnelH(o, 0, 0)) < .05);   // round bottom (zero slope)
+  const sl = r => Math.atan((funnelH(o, r - 1, 0) - funnelH(o, r + 1, 0)) / 2) * 180 / Math.PI; assert.ok(sl(300) > 12 && sl(300) < 22);
 });
 test('opens progressively over ~4 s; the spin integral matches the open curve', () => {
   let prev = -1; for (let t = 0; t <= 8; t += .05) { const o = openAt(WHIRL, t); assert.ok(o >= prev - 1e-12); prev = o; }

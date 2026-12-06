@@ -585,4 +585,4 @@ if (QS.has('kraken')) { const {mountKraken} = await import('./kraken.js');
   window.__fleet.kraken = await mountKraken({T, scene, camera, OC, st, ships, hero, nb, hL, hd, W, candCam, placeShips, useLight, draw, size, shot, frameStats, meshDist, insideHull, renderer, base, SHAD, EXPO, ENV}); window.__fleet.ready = true; }
 // SEA-2 (opt-in `?sea2`): UNDERWATER (parts/underwater.js) + WHIRLPOOL (parts/whirlpool.js, the ocean funnel + swirl preset) review shots for picture lock F10 / F11
 if (QS.has('sea2')) { const {mountSea2} = await import('./sea2.js');
-  window.__fleet.sea2 = await mountSea2({T, scene, camera, OC, st, ships, hero, nb, hL, hd, W, placeShips, useLight, draw, size, shot, frameStats, renderer, base, SHAD, EXPO, ENV, fleetP: P, ropeEnds, ropeHook: f => { ROPEK.fn = f; }, meshDist, insideHull}); window.__fleet.ready = true; }
+  window.__fleet.sea2 = await mountSea2({T, scene, camera, OC, st, ships, hero, nb, hL, hd, W, placeShips, useLight, draw, size, shot, frameStats, renderer, base, SHAD, EXPO, ENV, fleetP: P, ropeEnds, ropeHook: f => { ROPEK.fn = f; }, meshDist, insideHull, candCam}); window.__fleet.ready = true; }
