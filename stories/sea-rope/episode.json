@@ -390,15 +390,36 @@
    "move": "push",
    "duration": 9.563,
    "size": "wide",
+   "lockSize": "wide",
    "sea": true,
+   "rowCuts": [
+    1.76,
+    3.76,
+    6,
+    8.84
+   ],
    "arrivals": [
     1.66,
     3.66,
     5.9,
     8.74
    ],
+   "camEvents": [
+    1.76,
+    2.96,
+    3.76,
+    4.96,
+    6,
+    7.2,
+    8.84
+   ],
    "mood": "awe",
-   "see": [],
+   "see": [
+    "tentacle lifts one taut ROPE",
+    "slack rope, ship drifts, GONE",
+    "hero, rope to sister's ship, ROPE",
+    "the SPIRAL fleet"
+   ],
    "vo": "Every night, the sea takes one rope. Whoever's on the other end is gone. Tonight, it's my little sister's rope. Our whole town is ships, roped together in a spiral.",
    "cue": [
     0,
@@ -410,7 +431,7 @@
     3,
     4
    ],
-   "why": "F1:  →  →  → ",
+   "why": "F1: tentacle lifts one taut ROPE → slack rope, ship drifts, GONE → hero, rope to sister's ship, ROPE → the SPIRAL fleet",
    "from": {
     "position": [
      0,
@@ -432,7 +453,16 @@
    "move": "push",
    "duration": 11.472,
    "size": "close",
+   "lockSize": "close",
    "sea": true,
+   "rowCuts": [
+    0.757,
+    2.317,
+    4.757,
+    6.997,
+    8.397,
+    10.517
+   ],
    "arrivals": [
     0.657,
     2.217,
@@ -441,8 +471,26 @@
     8.297,
     10.417
    ],
+   "camEvents": [
+    0.757,
+    2.317,
+    3.517,
+    4.757,
+    5.957,
+    6.997,
+    8.397,
+    9.597,
+    10.517
+   ],
    "mood": "fun",
-   "see": [],
+   "see": [
+    "baby in a NETS hammock",
+    "toddler tugs, TIGHT",
+    "ships tied TOGETHER",
+    "soup pot on the LINE",
+    "knot CLASS",
+    "BLINDFOLDED kids"
+   ],
    "vo": "Babies sleep in nets. Their first word is \"tight.\" A wedding is two families tying their ships together. Dinner comes ship to ship on the washing line. School is knot class. Every kid ties perfect knots blindfolded.",
    "cue": [
     9.56,
@@ -456,7 +504,7 @@
     9,
     10
    ],
-   "why": "F2:  →  →  →  →  → ",
+   "why": "F2: baby in a NETS hammock → toddler tugs, TIGHT → ships tied TOGETHER → soup pot on the LINE → knot CLASS → BLINDFOLDED kids",
    "from": {
     "position": [
      0,
@@ -476,14 +524,27 @@
    "at": 21.035,
    "move": "push",
    "duration": 3.322,
-   "size": "ecu",
+   "size": "close",
+   "lockSize": "ecu",
    "sea": true,
+   "rowCuts": [
+    0.405,
+    2.645
+   ],
    "arrivals": [
     0.305,
     2.545
    ],
+   "camEvents": [
+    0.405,
+    1.605,
+    2.645
+   ],
    "mood": "comedy",
-   "see": [],
+   "see": [
+    "lumpy knot, WORST",
+    "it SLIPS"
+   ],
    "vo": "I tie the worst knot on the whole sea. Mine always slips.",
    "cue": [
     21.04,
@@ -493,7 +554,7 @@
     11,
     12
    ],
-   "why": "F3a:  → ",
+   "why": "F3a: lumpy knot, WORST → it SLIPS",
    "from": {
     "position": [
      0,
@@ -513,14 +574,26 @@
    "at": 24.357,
    "move": "push",
    "duration": 2.573,
-   "size": "ecu",
+   "size": "close",
+   "lockSize": "ecu",
    "sea": true,
+   "rowCuts": [
+    0.883,
+    1.963
+   ],
    "arrivals": [
     0.783,
     1.863
    ],
+   "camEvents": [
+    0.883,
+    1.963
+   ],
    "mood": "comedy",
-   "see": [],
+   "see": [
+    "perfect knot, BEST",
+    "sister grins, MINNOW"
+   ],
    "vo": "My little sister ties the best one. We call her Minnow.",
    "cue": [
     24.36,
@@ -530,7 +603,7 @@
     13,
     14
    ],
-   "why": "F3b:  → ",
+   "why": "F3b: perfect knot, BEST → sister grins, MINNOW",
    "from": {
     "position": [
      0,
@@ -550,16 +623,34 @@
    "at": 26.93,
    "move": "push",
    "duration": 4.672,
-   "size": "ecu",
+   "size": "close",
+   "lockSize": "ecu",
    "sea": true,
+   "rowCuts": [
+    1.39,
+    2.19,
+    3.226,
+    4.106
+   ],
    "arrivals": [
     1.29,
     2.09,
     3.126,
     4.006
    ],
+   "camEvents": [
+    1.39,
+    2.19,
+    3.226,
+    4.106
+   ],
    "mood": "emotion",
-   "see": [],
+   "see": [
+    "two twitches, TWICE",
+    "her face, HERE",
+    "his tug, TWICE",
+    "his smile, TIED"
+   ],
    "vo": "Every night, she tugs our rope twice. \"Still here?\" I tug back twice. \"Still tied.\"",
    "cue": [
     26.93,
@@ -571,7 +662,7 @@
     17,
     18
    ],
-   "why": "F4:  →  →  → ",
+   "why": "F4: two twitches, TWICE → her face, HERE → his tug, TWICE → his smile, TIED",
    "from": {
     "position": [
      0,
@@ -592,13 +683,25 @@
    "move": "push",
    "duration": 2.929,
    "size": "close",
+   "lockSize": "close",
    "sea": true,
+   "rowCuts": [
+    0.754,
+    2.274
+   ],
    "arrivals": [
     0.654,
     2.174
    ],
+   "camEvents": [
+    0.754,
+    2.274
+   ],
    "mood": "emotion",
-   "see": [],
+   "see": [
+    "her at the bow, WISH",
+    "the FOG wall"
+   ],
    "vo": "Minnow has one wish. To see what's past the fog.",
    "cue": [
     31.6,
@@ -608,7 +711,7 @@
     19,
     20
    ],
-   "why": "F5:  → ",
+   "why": "F5: her at the bow, WISH → the FOG wall",
    "from": {
     "position": [
      0,
@@ -629,14 +732,30 @@
    "move": "push",
    "duration": 5.879,
    "size": "wide",
+   "lockSize": "wide",
    "sea": true,
+   "rowCuts": [
+    1.825,
+    2.685,
+    4.905
+   ],
    "arrivals": [
     1.725,
     2.585,
     4.805
    ],
+   "camEvents": [
+    1.825,
+    2.685,
+    3.885,
+    4.905
+   ],
    "mood": "tension",
-   "see": [],
+   "see": [
+    "Knotmaster yanks a KNOT",
+    "his face, SAFE",
+    "backs to the rails, SIDE"
+   ],
    "vo": "Every dusk, the Knotmaster checks every knot. \"Tight knots, safe ships,\" he says. Nobody looks over the side at night.",
    "cue": [
     34.53,
@@ -647,7 +766,7 @@
     22,
     23
    ],
-   "why": "F6:  →  → ",
+   "why": "F6: Knotmaster yanks a KNOT → his face, SAFE → backs to the rails, SIDE",
    "from": {
     "position": [
      0,
@@ -668,14 +787,29 @@
    "move": "push",
    "duration": 4.199,
    "size": "close",
+   "lockSize": "close",
    "sea": true,
+   "rowCuts": [
+    1.346,
+    2.386,
+    3.306
+   ],
    "arrivals": [
     1.246,
     2.286,
     3.206
    ],
+   "camEvents": [
+    1.346,
+    2.386,
+    3.306
+   ],
    "mood": "emotion",
-   "see": [],
+   "see": [
+    "rope hangs LOOSE",
+    "the gap, GONE",
+    "waving, SAILED"
+   ],
    "vo": "Some mornings, one rope hangs loose. A ship is gone. We say it sailed on.",
    "cue": [
     40.41,
@@ -686,7 +820,7 @@
     25,
     26
    ],
-   "why": "F7:  →  → ",
+   "why": "F7: rope hangs LOOSE → the gap, GONE → waving, SAILED",
    "from": {
     "position": [
      0,
@@ -707,15 +841,33 @@
    "move": "push",
    "duration": 5.707,
    "size": "wide",
+   "lockSize": "wide",
    "sea": true,
+   "rowCuts": [
+    1.307,
+    2.787,
+    3.627,
+    4.827
+   ],
    "arrivals": [
     1.207,
     2.687,
     3.527,
     4.727
    ],
+   "camEvents": [
+    1.307,
+    2.787,
+    3.627,
+    4.827
+   ],
    "mood": "emotion",
-   "see": [],
+   "see": [
+    "a light BLINKS",
+    "sleeping fleet, COUNTS",
+    "hero counting, DO",
+    "the lights, SHIP"
+   ],
    "vo": "On clear nights, a new star blinks on the horizon. Nobody counts them. I do. One star for every ship.",
    "cue": [
     44.61,
@@ -727,7 +879,7 @@
     29,
     30
    ],
-   "why": "F8:  →  →  → ",
+   "why": "F8: a light BLINKS → sleeping fleet, COUNTS → hero counting, DO → the lights, SHIP",
    "from": {
     "position": [
      0,
@@ -747,14 +899,26 @@
    "at": 50.316,
    "move": "push",
    "duration": 3.462,
-   "size": "ecu",
+   "size": "close",
+   "lockSize": "ecu",
    "sea": true,
+   "rowCuts": [
+    1.6,
+    2.92
+   ],
    "arrivals": [
     1.5,
     2.82
    ],
+   "camEvents": [
+    1.6,
+    2.92
+   ],
    "mood": "tension",
-   "see": [],
+   "see": [
+    "picked knot, OPEN",
+    "yanked TIGHTER"
+   ],
    "vo": "This morning, Minnow's knot was picked half open. The Knotmaster tied it tighter.",
    "cue": [
     50.32,
@@ -764,7 +928,7 @@
     31,
     32
    ],
-   "why": "F9a:  → ",
+   "why": "F9a: picked knot, OPEN → yanked TIGHTER",
    "from": {
     "position": [
      0,
@@ -785,13 +949,25 @@
    "move": "push",
    "duration": 3.071,
    "size": "close",
+   "lockSize": "close",
    "sea": true,
+   "rowCuts": [
+    1.298,
+    2.698
+   ],
    "arrivals": [
     1.198,
     2.598
    ],
+   "camEvents": [
+    1.298,
+    2.698
+   ],
    "mood": "tension",
-   "see": [],
+   "see": [
+    "creeping, NOBODY",
+    "over the SIDE"
+   ],
    "vo": "So tonight, I do the one thing nobody does. I look over the side.",
    "cue": [
     53.78,
@@ -801,7 +977,7 @@
     33,
     34
    ],
-   "why": "F9b:  → ",
+   "why": "F9b: creeping, NOBODY → over the SIDE",
    "from": {
     "position": [
      0,
@@ -821,8 +997,16 @@
    "at": 56.849,
    "move": "push",
    "duration": 6.917,
-   "size": "ecu",
+   "size": "close",
+   "lockSize": "ecu",
    "sea": true,
+   "rowCuts": [
+    0.382,
+    2.466,
+    4.506,
+    5.226,
+    5.986
+   ],
    "arrivals": [
     0.282,
     2.366,
@@ -830,8 +1014,23 @@
     5.126,
     5.886
    ],
+   "camEvents": [
+    0.382,
+    1.582,
+    2.466,
+    3.666,
+    4.506,
+    5.226,
+    5.986
+   ],
    "mood": "awe",
-   "see": [],
+   "see": [
+    "the EYE",
+    "kraken under the TOWN",
+    "tentacle on her ROPE",
+    "slack, PULLING",
+    "picking the knot, UNTYING"
+   ],
    "vo": "An eye looks back. It's bigger than our whole town. A tentacle curls around Minnow's rope. It isn't pulling. It's untying.",
    "cue": [
     56.85,
@@ -844,7 +1043,7 @@
     38,
     39
    ],
-   "why": "F10:  →  →  →  → ",
+   "why": "F10: the EYE → kraken under the TOWN → tentacle on her ROPE → slack, PULLING → picking the knot, UNTYING",
    "from": {
     "position": [
      0,
@@ -865,15 +1064,35 @@
    "move": "push",
    "duration": 7.987,
    "size": "wide",
+   "lockSize": "wide",
    "sea": true,
+   "rowCuts": [
+    1.069,
+    3.549,
+    4.669,
+    6.949
+   ],
    "arrivals": [
     0.969,
     3.449,
     4.569,
     6.849
    ],
+   "camEvents": [
+    1.069,
+    2.269,
+    3.549,
+    4.669,
+    5.869,
+    6.949
+   ],
    "mood": "awe",
-   "see": [],
+   "see": [
+    "water TURNING",
+    "centre SINK",
+    "funnel OPENS",
+    "circling, ROPE"
+   ],
    "vo": "Under us, the water is turning. At midnight, the middle of our spiral starts to sink. A whirlpool opens under the oldest ships. We circle down, rope by rope.",
    "cue": [
     63.77,
@@ -885,7 +1104,7 @@
     42,
     43
    ],
-   "why": "F11:  →  →  → ",
+   "why": "F11: water TURNING → centre SINK → funnel OPENS → circling, ROPE",
    "from": {
     "position": [
      0,
@@ -906,12 +1125,21 @@
    "move": "push",
    "duration": 1.614,
    "size": "close",
+   "lockSize": "close",
    "sea": true,
+   "rowCuts": [
+    0
+   ],
    "arrivals": [
     0
    ],
+   "camEvents": [
+    0
+   ],
    "mood": "tension",
-   "see": [],
+   "see": [
+    "TIGHTER"
+   ],
    "vo": "\"Tighter!\" the Knotmaster shouts.",
    "cue": [
     71.75,
@@ -920,7 +1148,7 @@
    "rows": [
     44
    ],
-   "why": "F12a: ",
+   "why": "F12a: TIGHTER",
    "from": {
     "position": [
      0,
@@ -940,14 +1168,26 @@
    "at": 73.367,
    "move": "push",
    "duration": 2.402,
-   "size": "ecu",
+   "size": "close",
+   "lockSize": "ecu",
    "sea": true,
+   "rowCuts": [
+    0.348,
+    1.868
+   ],
    "arrivals": [
     0.248,
     1.768
    ],
+   "camEvents": [
+    0.348,
+    1.868
+   ],
    "mood": "tension",
-   "see": [],
+   "see": [
+    "TUGS",
+    "holds, OPEN"
+   ],
    "vo": "The tentacle tugs at Minnow's knot. It won't open.",
    "cue": [
     73.37,
@@ -957,7 +1197,7 @@
     45,
     46
    ],
-   "why": "F12b:  → ",
+   "why": "F12b: TUGS → holds, OPEN",
    "from": {
     "position": [
      0,
@@ -978,12 +1218,21 @@
    "move": "push",
    "duration": 1.426,
    "size": "close",
+   "lockSize": "close",
    "sea": true,
+   "rowCuts": [
+    0.506
+   ],
    "arrivals": [
     0.406
    ],
+   "camEvents": [
+    0.506
+   ],
    "mood": "tension",
-   "see": [],
+   "see": [
+    "sister clinging, BEST"
+   ],
    "vo": "She ties the best knot on the sea.",
    "cue": [
     75.77,
@@ -992,7 +1241,7 @@
    "rows": [
     47
    ],
-   "why": "F12c: ",
+   "why": "F12c: sister clinging, BEST",
    "from": {
     "position": [
      0,
@@ -1013,12 +1262,21 @@
    "move": "push",
    "duration": 1.729,
    "size": "wide",
+   "lockSize": "wide",
    "sea": true,
+   "rowCuts": [
+    1.2
+   ],
    "arrivals": [
     1.1
    ],
+   "camEvents": [
+    1.2
+   ],
    "mood": "tension",
-   "see": [],
+   "see": [
+    "tips, MIDDLE"
+   ],
    "vo": "Her ship tips toward the middle.",
    "cue": [
     77.19,
@@ -1027,7 +1285,7 @@
    "rows": [
     48
    ],
-   "why": "F12d: ",
+   "why": "F12d: tips, MIDDLE",
    "from": {
     "position": [
      0,
@@ -1048,7 +1306,15 @@
    "move": "push",
    "duration": 6.924,
    "size": "close",
+   "lockSize": "close",
    "sea": true,
+   "rowCuts": [
+    0.311,
+    1.629,
+    3.631,
+    4.911,
+    6.351
+   ],
    "arrivals": [
     0.211,
     1.529,
@@ -1056,8 +1322,22 @@
     4.811,
     6.251
    ],
+   "camEvents": [
+    0.311,
+    1.629,
+    2.829,
+    3.631,
+    4.911,
+    6.351
+   ],
    "mood": "awe",
-   "see": [],
+   "see": [
+    "hero looks up, STARS",
+    "FORTY-ONE lights",
+    "lanterns, LIT",
+    "nudged SHIP",
+    "sinking ROPE"
+   ],
    "vo": "I count the stars one more time. Forty-one. Forty-one ships. All lit. The sea never took a ship. It only ever took the rope.",
    "cue": [
     78.92,
@@ -1070,7 +1350,7 @@
     52,
     53
    ],
-   "why": "F13:  →  →  →  → ",
+   "why": "F13: hero looks up, STARS → FORTY-ONE lights → lanterns, LIT → nudged SHIP → sinking ROPE",
    "from": {
     "position": [
      0,
@@ -1090,15 +1370,31 @@
    "at": 85.848,
    "move": "push",
    "duration": 4.069,
-   "size": "ecu",
+   "size": "close",
+   "lockSize": "ecu",
    "sea": true,
+   "rowCuts": [
+    0.02,
+    1.347,
+    2.326
+   ],
    "arrivals": [
     0,
     1.247,
     2.226
    ],
+   "camEvents": [
+    0.02,
+    1.347,
+    2.326,
+    3.526
+   ],
    "mood": "tension",
-   "see": [],
+   "see": [
+    "CUT",
+    "MINE",
+    "WORST knot held up"
+   ],
    "vo": "I cut Minnow's knot. I tie mine instead. The worst knot on the whole sea.",
    "cue": [
     85.85,
@@ -1109,7 +1405,7 @@
     55,
     56
    ],
-   "why": "F14a:  →  → ",
+   "why": "F14a: CUT → MINE → WORST knot held up",
    "from": {
     "position": [
      0,
@@ -1130,12 +1426,21 @@
    "move": "push",
    "duration": 0.679,
    "size": "close",
+   "lockSize": "close",
    "sea": true,
+   "rowCuts": [
+    0
+   ],
    "arrivals": [
     0
    ],
+   "camEvents": [
+    0
+   ],
    "mood": "tension",
-   "see": [],
+   "see": [
+    "PULL"
+   ],
    "vo": "\"Pull!\"",
    "cue": [
     89.92,
@@ -1144,7 +1449,7 @@
    "rows": [
     57
    ],
-   "why": "F14b: ",
+   "why": "F14b: PULL",
    "from": {
     "position": [
      0,
@@ -1165,12 +1470,21 @@
    "move": "push",
    "duration": 0.746,
    "size": "close",
+   "lockSize": "close",
    "sea": true,
+   "rowCuts": [
+    0.09
+   ],
    "arrivals": [
     0
    ],
+   "camEvents": [
+    0.09
+   ],
    "mood": "tension",
-   "see": [],
+   "see": [
+    "PULLS"
+   ],
    "vo": "She pulls.",
    "cue": [
     90.6,
@@ -1179,7 +1493,7 @@
    "rows": [
     58
    ],
-   "why": "F14c: ",
+   "why": "F14c: PULLS",
    "from": {
     "position": [
      0,
@@ -1199,16 +1513,36 @@
    "at": 91.342,
    "move": "push",
    "duration": 5.669,
-   "size": "ecu",
+   "size": "close",
+   "lockSize": "ecu",
    "sea": true,
+   "rowCuts": [
+    0.024,
+    3.104,
+    3.784,
+    5.104
+   ],
    "arrivals": [
     0,
     3.004,
     3.684,
     5.004
    ],
+   "camEvents": [
+    0.024,
+    1.224,
+    2.424,
+    3.104,
+    3.784,
+    5.104
+   ],
    "mood": "tension",
-   "see": [],
+   "see": [
+    "SLIPS",
+    "ship into the FOG",
+    "TUGS",
+    "SLACK"
+   ],
    "vo": "It slips. Her ship spins free, past the whirlpool, into the fog. Two tugs. Then the rope goes slack.",
    "cue": [
     91.34,
@@ -1220,7 +1554,7 @@
     61,
     62
    ],
-   "why": "F14d:  →  →  → ",
+   "why": "F14d: SLIPS → ship into the FOG → TUGS → SLACK",
    "from": {
     "position": [
      0,
@@ -1241,7 +1575,16 @@
    "move": "push",
    "duration": 8.791,
    "size": "wide",
+   "lockSize": "wide",
    "sea": true,
+   "rowCuts": [
+    2.035,
+    2.501,
+    4.115,
+    4.619,
+    6.835,
+    7.995
+   ],
    "arrivals": [
     1.935,
     2.401,
@@ -1250,8 +1593,24 @@
     6.735,
     7.895
    ],
+   "camEvents": [
+    2.035,
+    2.501,
+    4.115,
+    4.619,
+    5.819,
+    6.835,
+    7.995
+   ],
    "mood": "comedy",
-   "see": [],
+   "see": [
+    "tying every ROPE",
+    "PULL",
+    "GO",
+    "EXCEPT",
+    "yank, GOOD",
+    "BAD knot, free"
+   ],
    "vo": "I run ship to ship, tying my knot on every rope. \"Pull!\" The whole town lets go. Except the Knotmaster. His knot is too good. I tie him a bad one.",
    "cue": [
     97.01,
@@ -1265,7 +1624,7 @@
     67,
     68
    ],
-   "why": "F15:  →  →  →  →  → ",
+   "why": "F15: tying every ROPE → PULL → GO → EXCEPT → yank, GOOD → BAD knot, free",
    "from": {
     "position": [
      0,
@@ -1286,15 +1645,35 @@
    "move": "push",
    "duration": 8.036,
    "size": "wide",
+   "lockSize": "wide",
    "sea": true,
+   "rowCuts": [
+    1.164,
+    2.444,
+    5.084,
+    6.964
+   ],
    "arrivals": [
     1.064,
     2.344,
     4.984,
     6.864
    ],
+   "camEvents": [
+    1.164,
+    2.444,
+    3.644,
+    5.084,
+    6.284,
+    6.964
+   ],
    "mood": "payoff",
-   "see": [],
+   "see": [
+    "FLOWER",
+    "CLOSES",
+    "empty ROPE",
+    "lantern blinks twice, THEM"
+   ],
    "vo": "Our spiral opens like a flower. The whirlpool closes behind us. Every night, the sea took one rope. Tonight, we gave it all of them.",
    "cue": [
     105.8,
@@ -1306,7 +1685,7 @@
     71,
     72
    ],
-   "why": "F16:  →  →  → ",
+   "why": "F16: FLOWER → CLOSES → empty ROPE → lantern blinks twice, THEM",
    "from": {
     "position": [
      0,
