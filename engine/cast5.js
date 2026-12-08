@@ -6,10 +6,13 @@
 //   await clothe(T, base, actor, {shirt, pants, skin, torsoBase})   the template images composited onto each part's paint atlas (engine/paint5.js layout)
 import {buildActor} from './actors.js';
 import {plastic5} from './look5.js';
-import {atlas, DIMS, HERO_PARTS, paintCanvas, partPaint, CREW} from './paint5.js';
-import {atlasUV, paintMaterial} from './paint5.js';
+import {atlas, DIMS, HERO_PARTS, atlasUV, paintMaterial} from './paint5.js';
 import {attachCandidateHead} from './cand5.js';
 import {setFace6} from '../avatar-style/faces6.js';
+import {MAP_SLOTS} from './look5.js';
+import {paintMapFails} from './paint5.js';
+import {robloxMapAllowed} from './roblox.js';
+import {hiddenSamples} from './hatfit5.js';
 
 // ---- the classic template (shirt and pants share it): [x, y, w, h] in px of the 585 x 559 image ---------------------------------------------------
 export const TEMPLATE = {w: 585, h: 559,
@@ -66,5 +69,16 @@ export async function buildCastActor(T, base, entry, {name = 'cast', loadItem}) 
   else rep.cloth = await clothe(T, base, a, {shirt: sh?.ok ? sh.tex : null, pants: pa?.ok ? pa.tex : null, skin: p.skin, ids: {shirt: entry.shirt, pants: entry.pants}, torsoBase: entry.torsoBase ?? null, legBase: entry.legBase ?? null});
   if (entry.hair || entry.hat || entry.extras?.length) rep.head = await attachCandidateHead(T, base, a, {robloxHair: entry.hair ?? null, robloxHat: entry.hat ?? null, extras: entry.extras ?? [], fit: entry.fit, hatFit: entry.hatFit ?? {solve: true, faces: [p.face ?? 'neutral']}});
   return {a, rep};
+}
+// the character-surface audit of one cast actor (maps only from the Roblox cache; clothing / hair / hat) + the face visibility (hat / hair / extras vs the face samples of the gated expressions)
+export function auditCast(T, a, rep = null) {
+  const bad = [], seen = new Set(); let n = 0, meshes = 0, maps = 0;
+  a.root.traverse(o => { if (!o.isMesh || o.name === 'face_decal') return; meshes++;
+    for (const m of [].concat(o.material)) { if (!m || seen.has(m)) continue; seen.add(m); n++; const f = [], mp = MAP_SLOTS.filter(k => m[k] && !(k === 'map' && m.map.userData?.paint) && !robloxMapAllowed(m, k, {hero: false})); if (m.map) maps++;
+      if (mp.length) f.push('maps: ' + mp.join(', ')); if (m.vertexColors) f.push('vertexColors'); if (o.geometry?.attributes?.color) f.push('colour attribute'); if ((m.clearcoat ?? 0) > 0) f.push('clearcoat'); if (m.metalness) f.push('metalness ' + m.metalness);
+      if (m.map?.userData?.paint) { const r = paintMapFails(m.map); for (const x of r.fails) f.push('paint: ' + x); }
+      if (f.length) bad.push({mesh: o.name || o.parent?.name || '?', material: m.name || m.type, fails: f}); } });
+  const ck = a.candKit, face = ck?.samples?.length ? (() => { const r = hiddenSamples(T, ck.kit, ck.samples, [ck.hat, ck.hair, ...(ck.extras ?? [])].filter(Boolean)); return {brow: r.brow, eye: r.eye}; })() : null;
+  const B = new T.Box3().setFromObject(a.root); return {materials: n, meshes, textured: maps, bad, face, height: +(B.max.y - B.min.y).toFixed(2), hatFit: rep?.head?.hatFit ?? null, missing: rep?.head?.missing ?? [], cloth: rep?.cloth ?? null};
 }
 export {setFace6};

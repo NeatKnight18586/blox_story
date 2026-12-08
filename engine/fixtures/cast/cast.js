@@ -2,7 +2,7 @@
 // (soft sky + sun key, look5 AgX), the Face Pack as the face set (?pack=0 = the drawn classic faces). window.__cast:
 //   await show({entry, name})   build + place the actor (cast entry: preset, hair, hat, extras, shirt, pants, paint, hatFit); returns the build report
 //   png(view, angle, px, w?, h?)   view 'body' | 'torso' (waist up) | 'head' → PNG data URL (angle = yaw deg: 0 front, 45 three-quarter)
-//   audit()   the character-surface audit (maps only from the Roblox cache) + the face visibility report (hat / hair / extras vs the face samples)
+//   audit() the character-surface audit + face visibility; satStats() the figure saturation on flat grey
 import * as T from 'three';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
@@ -14,7 +14,7 @@ import {setFaceSet6, setDashBrows6} from '../../../avatar-style/faces6.js';
 import {LOOK5, MAP_SLOTS} from '../../look5.js';
 import {paintMapFails} from '../../paint5.js';
 import {robloxMapAllowed, loadItem} from '../../roblox.js';
-import {buildCastActor} from '../../cast5.js';
+import {buildCastActor, auditCast} from '../../cast5.js';
 import {hiddenSamples} from '../../hatfit5.js';
 
 const base = new URL('../../../', import.meta.url), q = new URLSearchParams(location.search);
@@ -46,14 +46,13 @@ function place(view, angle, w, h) {
   Object.assign(sun.shadow.camera, {left: -9, right: 9, top: 9, bottom: -9, near: .5, far: 60}); sun.shadow.camera.updateProjectionMatrix();
 }
 function png(view = 'body', angle = 0, w = 480, h = 640) { place(view, angle, w, h); composer.render(); return renderer.domElement.toDataURL('image/png'); }
-function audit() {
-  const bad = [], seen = new Set(); let n = 0, meshes = 0, maps = 0;
-  cur.root.traverse(o => { if (!o.isMesh || o.name === 'face_decal') return; meshes++;
-    for (const m of [].concat(o.material)) { if (!m || seen.has(m)) continue; seen.add(m); n++; const f = [], mp = MAP_SLOTS.filter(k => m[k] && !(k === 'map' && m.map.userData?.paint) && !robloxMapAllowed(m, k, {hero: false})); if (m.map) maps++;
-      if (mp.length) f.push('maps: ' + mp.join(', ')); if (m.vertexColors) f.push('vertexColors'); if (o.geometry?.attributes?.color) f.push('colour attribute'); if ((m.clearcoat ?? 0) > 0) f.push('clearcoat'); if (m.metalness) f.push('metalness ' + m.metalness);
-      if (m.map?.userData?.paint) { const r = paintMapFails(m.map); for (const x of r.fails) f.push('paint: ' + x); }
-      if (f.length) bad.push({mesh: o.name || o.parent?.name || '?', material: m.name || m.type, fails: f}); } });
-  const ck = cur.candKit, face = ck?.samples?.length ? (() => { const r = hiddenSamples(T, ck.kit, ck.samples, [ck.hat, ck.hair, ...(ck.extras ?? [])].filter(Boolean)); return {brow: r.brow, eye: r.eye}; })() : null;
-  const B = new T.Box3().setFromObject(cur.root); return {materials: n, meshes, textured: maps, bad, face, height: +(B.max.y - B.min.y).toFixed(2), rep, pack: FP ? {loaded: FP.loaded ?? 0, missing: FP.missing ?? [], error: FP.error ?? null} : null};
+function audit() { return {...auditCast(T, cur, rep), pack: FP ? {loaded: FP.loaded ?? 0, missing: FP.missing ?? [], error: FP.error ?? null} : null}; }
+// colour stats of the lit figure on a flat grey: saturation p98 / mean over the figure pixels, the share of strongly coloured pixels (the hero must be the most saturated figure, D14)
+function satStats(w = 360, h = 640) {
+  const bg = new T.Color('#7a7a7a'), old = [scene.background, floor.visible]; scene.background = bg; floor.visible = false; place('body', 0, w, h); composer.render();
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', {willReadFrequently: true}); g.drawImage(renderer.domElement, 0, 0); const d = g.getImageData(0, 0, w, h).data;
+  const b = bg.clone().convertLinearToSRGB(), bgc = [Math.round(b.r * 255), Math.round(b.g * 255), Math.round(b.b * 255)], S = []; let strong = 0;
+  for (let i = 0; i < d.length; i += 4) { const r = d[i], gg = d[i + 1], bb = d[i + 2]; if (Math.abs(r - bgc[0]) + Math.abs(gg - bgc[1]) + Math.abs(bb - bgc[2]) < 18) continue; const mx = Math.max(r, gg, bb), mn = Math.min(r, gg, bb); if (mx < 40) continue; const s = (mx - mn) / mx; S.push(s); if (s > .5) strong++; }
+  scene.background = old[0]; floor.visible = old[1]; S.sort((x, y) => x - y); return {pixels: S.length, p98: +(S[Math.floor(S.length * .98)] ?? 0).toFixed(3), mean: +(S.reduce((x, y) => x + y, 0) / (S.length || 1)).toFixed(3), strongShare: +(strong / (S.length || 1)).toFixed(4)};
 }
-window.__cast = {show, png, audit, T};
+window.__cast = {show, png, audit, satStats, T};
