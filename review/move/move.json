@@ -219,7 +219,7 @@
    "bad": [],
    "faceDecalIsPack": true
   },
-  "seconds": 8.39,
+  "seconds": 6.866,
   "errors": []
  },
  "side": {
@@ -255,9 +255,9 @@
     "rest",
     "o",
     "a",
-    "mbp",
     "e",
-    "u"
+    "u",
+    "mbp"
    ]
   },
   "fallbacks": [
@@ -8128,17 +8128,17 @@
    "5.0 rbx_idle +pose determined"
   ],
   "sweater": {
-   "fillK": 0.8725,
-   "hex": "#8d99b5",
+   "fillK": 2.4124,
+   "hex": "#e9e6e3",
    "at": [
     251,
     495
    ],
-   "target": "#8F98BA",
-   "deltaE": 2.58
+   "target": "#EFE6D6",
+   "deltaE": 5.72
   },
   "frames": 600,
-  "seconds": 826.313,
+  "seconds": 668.67,
   "errors": []
  },
  "pass": {
