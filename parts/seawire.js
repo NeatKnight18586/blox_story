@@ -70,7 +70,7 @@ export async function createSea(T, scene, renderer, OC, spec, {base, world = nul
   // second; renderFrame (the sync path of the flight rail) calls the second with the light already staged: the same pixels (match gate 0-2/255).
   const atOf = c => { const C = FX.core;
     if (c.on === 'hero') return [C.W(C.hero, ...c.p), C.W(C.hero, ...c.t)];   // cam given in the hero's hull frame: it rides the hull
-    if (c.on === 'deck' || c.on === 'crew') { let g; if (c.on === 'crew') { const cr = C.hero.crew[c.k ?? 0]; g = [cr.x, cr.y + 4.6, cr.z]; } else { const [x, z] = C.hL.xz(c.u, c.v ?? 0); g = [x, C.deckYAt(x, z) + (c.h ?? 2), z]; }   // orbit a deck point / a crew head (hull frame)
+    if (c.on === 'deck' || c.on === 'crew') { let g; if (c.on === 'crew') { const cr = C.hero.crew[c.k ?? 0]; g = [cr.x, cr.y + (c.up ?? 4.6), cr.z]; }   // SEA-ROPE cast: `up` = the aim height above the feet (default: the head of a standard R6) else { const [x, z] = C.hL.xz(c.u, c.v ?? 0); g = [x, C.deckYAt(x, z) + (c.h ?? 2), z]; }   // orbit a deck point / a crew head (hull frame)
       const y = (c.yaw ?? 90) * D, e = (c.el ?? 18) * D, d = c.dist ?? 20; return [C.W(C.hero, g[0] + Math.sin(y) * Math.cos(e) * d, g[1] + Math.sin(e) * d, g[2] + Math.cos(y) * Math.cos(e) * d), C.W(C.hero, ...g)]; }
     return [c.p, c.t]; };
   SEA.stageCam = async (e, t) => { const C = FX.core, c = e.cam, cam = C.camera;
@@ -113,9 +113,13 @@ export async function createSea(T, scene, renderer, OC, spec, {base, world = nul
   SEA.frame = (t, shot) => { for (const f of frames) f(t, shot); };
   SEA.subjectAt = (n, t) => { const m = /^ship:(\d+)$/.exec(n); if (m && SEA.shipSubject) return SEA.shipSubject(+m[1], t); return SEA.subjects[n]?.(t) ?? null; };
   // ---- stand-in cast (P6): R6 crew of the real hero deck: the hero = crew 0 with a RED top, Minnow = the neighbour's crew 0, the Knotmaster = crew 4 (a stand-in until the cast session) ----------------------------------
+  // ---- SEA-ROPE cast (opt-in spec.seaCast, parts/seacast.js): the real cast in their Roblox outfits replaces the stand-in crew of the hero deck ----------------------------------------------------------
+  if (FX && spec.seaCast) { const {mountSeaCast} = await import('./seacast.js'); await mountSeaCast(T, FX, SEA, spec, base); }
   if (FX && spec.seaFlights) { const C = FX.core, torso = cr => { let hit = null; cr.fig.traverse(o => { if (o.isMesh && !hit) { o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox; if (b.max.x - b.min.x > 1.8) hit = o; } }); return hit; };   // the R6 torso is the 2-stud-wide box
+    if (!spec.seaCast) {   // the cast replaces the stand-ins: no recolouring then
     for (const sh of [C.hero, C.nb]) for (const cr of sh.crew) { const m = torso(cr); if (m) { const c = m.material.color; if (c.r > .55 && c.g < .35 && c.b < .35) { m.material = m.material.clone(); m.material.color.set('#3a6ea5'); } } }   // no other red top near the hero: the red is HIS
     { const m = torso(C.hero.crew[0]); if (m) { m.material = m.material.clone(); m.material.color.set('#d4262b'); } }
+    }
     const {createSeaFlight} = await import('./seaflight.js'); createSeaFlight(T, SEA, FX, spec); }
   // P3: the SYNC draw (episode.renderFrame): the same shared draw as renderFrameSea, the light already staged (SEA.stageFlight awaits it)
   SEA.stageFlight = async t => { const e = flightEntry(t); await SEA.stageCam(e, t); return e; };

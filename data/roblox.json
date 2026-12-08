@@ -824,5 +824,40 @@
    "kind": "accessory",
    "test": "C1 cand_beanie (hat, over the hair)"
   }
- ]
+ ],
+ "pirates": {
+  "_doc": "SEA-ROPE pirate catalog (owner D17): classic-looking items only (classic shirts / pants + simple accessories); NO layered clothing, no hyper-realistic UGC (the Roblox-vs-realistic-world contrast). scripts/v2/roblox-fetch.js --pirates discovers by these keywords, the farm cache holds the files (D6), review/cast/pirate-candidates.{png,md} lists them by number.",
+  "keywords": [
+   "pirate hat",
+   "tricorn",
+   "bandana",
+   "eyepatch",
+   "pirate shirt",
+   "pirate pants",
+   "sailor shirt",
+   "striped shirt",
+   "captain coat",
+   "deckhand"
+  ],
+  "perKeyword": 16,
+  "maxTris": 6000,
+  "types": {
+   "8": "hat",
+   "41": "hair-accessory",
+   "42": "face-accessory",
+   "43": "neck-accessory",
+   "11": "shirt",
+   "12": "pants"
+  },
+  "reject": [
+   "layered",
+   "r15",
+   "realistic",
+   "hyper",
+   "4k",
+   "hd ",
+   "3d ",
+   "photo"
+  ]
+ }
 }

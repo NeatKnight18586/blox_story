@@ -9,6 +9,7 @@
 //   --verify   : key route only, one hair + one prop + one animation (manifest `verify`), every kind it reaches reported
 //   --discover : public catalog / toolbox search for candidate hairs + props → <cache>/candidates.json (the farm; never committed)
 //   --candidates: also fetch + digest the discovered candidates (for the curation sheet)
+//   --pirates  : SEA-ROPE D17, keyword search of the public catalog (data/roblox.json `pirates`) → classic items fetched + digested → <cache>/pirates.json (numbered) + the report
 //   --ships    : SHIP-1b, only the manifest `ships` (the 3 fleet models) → <cache>/items/<id>.json
 import {readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
@@ -156,6 +157,10 @@ async function digest0(id, meta) {
   const k = kindOf(b); if (k !== 'rbxm' && k !== 'rbxmx') return {id, ok: false, why: 'not a model (' + k + ')'};
   let roots; try { roots = parseRbxm(k === 'rbxmx' ? Buffer.from(b).toString('utf8') : b, {zstd}); } catch (e) { return {id, ok: false, why: e.message}; }
   if (findInstance(roots, x => x.className === 'KeyframeSequence')) { const a = digestKeyframes(roots); writeFileSync(join(CACHE, 'anims', `${id}.json`), JSON.stringify(a)); return {id, kind: 'animation', ok: true, length: a.length, parts: Object.keys(a.tracks)}; }
+  // SEA-ROPE (D17): classic clothing = a template image (585 x 559): Shirt.ShirtTemplate / Pants.PantsTemplate / ShirtGraphic.Graphic → tex/<imageId>.png (cache only, D6)
+  const cl = findInstance(roots, x => x.className === 'Shirt' || x.className === 'Pants' || x.className === 'ShirtGraphic');
+  if (cl) { const v = cl.props.ShirtTemplate ?? cl.props.PantsTemplate ?? cl.props.Graphic, ref = typeof v === 'string' ? v : (v?.Uri ?? v?.uri ?? ''), tid = assetId(ref), tex = tid ? await texture(tid, `${id} template`) : null;
+    return {id, kind: cl.className === 'Shirt' ? 'shirt' : cl.className === 'Pants' ? 'pants' : 'tshirt', name: meta.name, ok: !!tex, why: tex ? null : 'template image not downloadable (' + (ref || 'no template reference') + ')', tex}; }
   if (findInstance(roots, x => x.className === 'Accessory' || x.className === 'Hat')) return digestAccessory(id, roots, meta);
   return digestModel(id, roots, meta);
 }
@@ -186,6 +191,36 @@ async function discover(M) {
   return out;
 }
 
+
+// ---- SEA-ROPE pirate catalog (owner D17): public catalog keyword search → classic-looking items only (shirts, pants, simple head accessories) → fetched with the key + digested ----------
+const CAT_NAME = {8: 'hat', 41: 'hair-accessory', 42: 'face-accessory', 43: 'neck-accessory', 11: 'shirt', 12: 'pants'};
+async function piratesDiscover(M) {
+  const P = M.pirates, out = {tries: [], items: [], rejected: []}, seen = new Set(), bad = new RegExp(P.reject.map(r => r.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'i');
+  for (const kw of P.keywords) {
+    const r = await getJson(`https://catalog.roblox.com/v1/search/items/details?Keyword=${encodeURIComponent(kw)}&Limit=30&SortType=0&IncludeNotForSale=true`); out.tries.push({kw, http: r.http, n: r.j?.data?.length ?? 0});
+    let kept = 0;
+    for (const d of r.j?.data ?? []) {
+      if (kept >= P.perKeyword) break; if (d.itemType && d.itemType !== 'Asset') continue; if (seen.has(d.id)) continue;
+      let type = d.assetType ?? null, creator = d.creatorName ?? null, name = d.name; if (type == null) { await sleep(350); const t = await details(d.id); type = t.type ?? null; creator ??= t.creator ?? null; name ??= t.name; }
+      if (!CAT_NAME[type]) { out.rejected.push({id: d.id, name, kw, why: 'type ' + type + ' (layered / unsupported)'}); continue; }
+      if (bad.test(name ?? '')) { out.rejected.push({id: d.id, name, kw, why: 'name says layered / realistic'}); continue; }
+      seen.add(d.id); kept++; out.items.push({id: d.id, name, creator, cat: CAT_NAME[type], kw, price: d.price ?? null}); }
+    await sleep(500); }
+  return out;
+}
+async function piratesFetch(M, report) {
+  const D = await piratesDiscover(M), P = M.pirates, rows = []; report.pirates = {tries: D.tries, rejected: D.rejected, found: D.items.length};
+  for (const w of D.items) { let d = existsSync(join(CACHE, 'items', `${w.id}.json`)) ? JSON.parse(readFileSync(join(CACHE, 'items', `${w.id}.json`), 'utf8')) : null;
+    if (!d) { d = await digest(w.id, {...w, kind: w.cat}); if (d.ok) writeFileSync(join(CACHE, 'items', `${w.id}.json`), JSON.stringify(d)); }
+    let ok = !!d.ok, why = d.why ?? null; const kind = d.kind === 'accessory' ? 'accessory' : d.kind;
+    if (ok && kind === 'accessory') { const m = d.mesh; if (d.tris > P.maxTris) { ok = false; why = `${d.tris} triangles > ${P.maxTris} (too detailed for the classic look)`; }
+      else if (m) { const xs = [0, 1, 2].map(k => { let lo = 1e9, hi = -1e9; for (let i = k; i < m.pos.length; i += 3) { lo = Math.min(lo, m.pos[i]); hi = Math.max(hi, m.pos[i]); } return hi - lo; }); if (Math.max(...xs) > 4.5) { ok = false; why = 'larger than 4.5 studs (not a head accessory)'; } } }
+    rows.push({id: w.id, name: d.name ?? w.name, creator: w.creator, cat: w.cat, kw: w.kw, kind, ok, why, tris: d.tris ?? null, attachment: d.attachment ?? null, tex: d.tex ? d.tex.id : null}); }
+  // numbers: the downloadable ones, in discovery order (keyword order, catalog order) — the owner swaps by number
+  let n = 0; for (const r of rows) if (r.ok) r.n = ++n;
+  writeFileSync(join(CACHE, 'pirates.json'), JSON.stringify({items: rows}, null, 1)); report.pirates.items = rows.map(({tex, ...r}) => r);
+  console.log('pirates found', D.items.length, 'ok', n, 'tries', JSON.stringify(D.tries)); for (const r of rows.filter(r => !r.ok)) console.log('  not usable', r.cat, r.id, r.name ?? '', '-', r.why);
+}
 
 // ---- D11 FACE PACK (owner 2026-12-03): AltiWyre's Face Pack = the face set of everyone. Fetch the asset by key, list what it holds (face parts
 // or whole faces, how many), follow every Decal / Texture / image reference into tex/<id>.<ext> (cache only, D6) and write
@@ -246,6 +281,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (!d) { d = await digest(w.id, w); if (!d.ok && w.kind === 'prop') d = tseModel(w.id, w) ?? d; if (d.ok) writeFileSync(join(CACHE, 'items', `${w.id}.json`), JSON.stringify(d)); }
     report.items.push({id: w.id, kind: w.kind, name: d.name ?? w.name, creator: w.creator ?? d.creator ?? null, unionBoxes: d.unionBoxes ?? 0, ok: d.ok, why: d.why ?? null, tris: d.tris ?? null, source: d.source ?? null, candidate: !!w.candidate});
   }
+  if (flag('--pirates')) await piratesFetch(M, report);   // SEA-ROPE D17
   // the R6 animation set of the Town Story Engine (fallback; clips listed, R2 plays them)
   if (TSE && existsSync(join(TSE, 'assets/anims/r6.json'))) copyFileSync(join(TSE, 'assets/anims/r6.json'), join(CACHE, 'anims', 'r6.json'));
   report.routes = log; report.byRoute = log.reduce((a, r) => (a[r.route] = (a[r.route] ?? 0) + 1, a), {});
