@@ -1,0 +1,22 @@
+{
+ "note": "C1 CHARACTER CANDIDATE (test only, opt-in; the shipped hero cast/hero.json is unchanged): cand_beanie. Classic R6 head, skin #E3B9A2, the default calm face (AltiWyre set via setFaceSet6('classic') + dash brows, neutral). Hair = Roblox Horn.002Accessory (14921100234), hat = Roblox Red Bear Beanie (6413944746) worn over the hair, both through the R1 cache route (never committed, D6). Outfit = flat paint5 'crew' (smooth R6 blocks, no clothing geometry): cream crewneck + faint ribbed collar band + cuffs, forest-green straight pants, dark-brown shoe band + sole line, skin hands. `targets` are the colours the lit render must hit (dE2000 <= 6, scripts/v2/candidate.js); `paintSpec` holds the calibrated material values (review/candidates/colour.json overrides them).",
+ "CAND": {
+  "tier": "hero",
+  "body": "v5",
+  "scale": 1,
+  "skin": "#E3B9A2",
+  "hair": null,
+  "bodyKit": "paint",
+  "faceStyle": "v6",
+  "face": "neutral",
+  "faceDrop": 0,
+  "build": "adult_m",
+  "paint": "crew",
+  "robloxHair": {"id": 14921100234, "name": "Horn.002Accessory"},
+  "robloxHat": {"id": 6413944746, "name": "Red Bear Beanie", "scale": 0.94, "lift": 0.14},
+  "fit": {"maxDrop": 0.12, "maxScale": 0.08, "clear": 0.03},
+  "targets": {"sweater": "#EFE6D6", "trim": "#DCD1BF", "pants": "#2E3F35", "shoe": "#4A372B", "sole": "#3A2B21", "skin": "#E3B9A2"},
+  "paintSpec": {"sweater": "#EFE6D6", "trim": "#DCD1BF", "skin": "#E3B9A2", "pants": "#2E3F35", "waist": "#2E3F35", "shoe": "#4A372B", "sole": "#3A2B21"},
+  "expressions": ["neutral"]
+ }
+}
