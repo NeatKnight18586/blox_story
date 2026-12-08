@@ -1,0 +1,690 @@
+{
+ "_doc": "SEA-ROPE CAST (owner D17, picked by scripts/v2/cast-pick.py from review/cast/pirate-candidates.md; the owner swaps an item by its NUMBER: change numbers.<slot> + the id here). Ids only (D6): the files live in the farm cache. HERO = cast/hero.json (D16; keeps his own outfit so he stands out among pirates, D14). Hair = data/roblox.json `hair` ids (the R1 curated set). Faces = the AltiWyre Face Pack by name. `missing` = the catalog could not fill the slot: reported, never replaced by a stand-in.",
+ "CAST": {
+  "KNOTMASTER": {
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1.1,
+    "skin": "#B07D5B",
+    "face": "determined",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "hair": {
+    "id": 106533599599015,
+    "name": "black bob"
+   },
+   "hat": {
+    "id": 9797261664,
+    "name": "Pirate Hat",
+    "scale": 1.0,
+    "lift": 0
+   },
+   "shirt": 13804998891,
+   "pants": 133788227535563,
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "determined"
+    ]
+   },
+   "numbers": {
+    "shirt": 69,
+    "pants": 57,
+    "hat": 3,
+    "hair": "manifest"
+   }
+  },
+  "SISTER": {
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "youth",
+    "age": 11,
+    "scale": 0.8,
+    "skin": "#E3B9A2",
+    "face": "happy",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "hair": {
+    "id": 119537025570923,
+    "name": "curly brown"
+   },
+   "hat": null,
+   "shirt": 107570073955235,
+   "pants": 18897157051,
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "happy"
+    ]
+   },
+   "numbers": {
+    "shirt": 81,
+    "pants": 62,
+    "hair": "manifest"
+   }
+  },
+  "CREW01": {
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 0.97,
+    "skin": "#E3B9A2",
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "hair": {
+    "id": 106533599599015,
+    "name": "black bob"
+   },
+   "hat": null,
+   "shirt": 6796967210,
+   "pants": 2894023376,
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ]
+   },
+   "numbers": {
+    "shirt": 46,
+    "pants": 94,
+    "hat": null,
+    "hair": "manifest"
+   }
+  },
+  "CREW02": {
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1.0,
+    "skin": "#C99A7C",
+    "face": "happy",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "hair": {
+    "id": 139952763739095,
+    "name": "black messy"
+   },
+   "hat": {
+    "id": 105340816,
+    "name": "PirateBeanie",
+    "scale": 1.0,
+    "lift": 0
+   },
+   "shirt": 4907604402,
+   "pants": 7251029708,
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "happy"
+    ]
+   },
+   "numbers": {
+    "shirt": 88,
+    "pants": 61,
+    "hat": 93,
+    "hair": "manifest"
+   }
+  },
+  "CREW03": {
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1.03,
+    "skin": "#8D5F45",
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "hair": {
+    "id": 376548738,
+    "name": "Brown Charmer Hair"
+   },
+   "hat": null,
+   "shirt": 7671567063,
+   "pants": 131612800425733,
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ]
+   },
+   "numbers": {
+    "shirt": 91,
+    "pants": 58,
+    "hat": null,
+    "hair": "manifest"
+   }
+  },
+  "CREW04": {
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 0.985,
+    "skin": "#F0CDB4",
+    "face": "smug",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "hair": {
+    "id": 106533599599015,
+    "name": "black bob"
+   },
+   "hat": {
+    "id": 271015438,
+    "name": "PirateHat",
+    "scale": 1.0,
+    "lift": 0
+   },
+   "shirt": 2113020589,
+   "pants": 128102144947875,
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "smug"
+    ]
+   },
+   "numbers": {
+    "shirt": 101,
+    "pants": 59,
+    "hat": 15,
+    "hair": "manifest"
+   }
+  },
+  "CREW05": {
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1.015,
+    "skin": "#B07D5B",
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "hair": {
+    "id": 139952763739095,
+    "name": "black messy"
+   },
+   "hat": null,
+   "shirt": 9641843397,
+   "pants": 7903508082,
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ]
+   },
+   "numbers": {
+    "shirt": 76,
+    "pants": 60,
+    "hat": null,
+    "hair": "manifest"
+   }
+  },
+  "CREW06": {
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 0.97,
+    "skin": "#6F4A36",
+    "face": "worried",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "hair": {
+    "id": 376548738,
+    "name": "Brown Charmer Hair"
+   },
+   "hat": {
+    "id": 4879503589,
+    "name": "Pirate Bucket Hat",
+    "scale": 1.0,
+    "lift": 0
+   },
+   "shirt": 15336710440,
+   "pants": 2113030313,
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "worried"
+    ]
+   },
+   "numbers": {
+    "shirt": 108,
+    "pants": 107,
+    "hat": 8,
+    "hair": "manifest"
+   }
+  },
+  "CREW07": {
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1.0,
+    "skin": "#D9A98B",
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "hair": {
+    "id": 106533599599015,
+    "name": "black bob"
+   },
+   "hat": null,
+   "shirt": 9966690050,
+   "pants": 2894023376,
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ]
+   },
+   "numbers": {
+    "shirt": 51,
+    "pants": 94,
+    "hat": null,
+    "hair": "manifest"
+   }
+  },
+  "CREW08": {
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1.03,
+    "skin": "#A56F4E",
+    "face": "determined",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "hair": {
+    "id": 139952763739095,
+    "name": "black messy"
+   },
+   "hat": {
+    "id": 13354632892,
+    "name": "beigebandana",
+    "scale": 1.0,
+    "lift": 0
+   },
+   "shirt": 620849469,
+   "pants": 7251029708,
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "determined"
+    ]
+   },
+   "numbers": {
+    "shirt": 80,
+    "pants": 61,
+    "hat": 23,
+    "hair": "manifest"
+   }
+  },
+  "CREW09": {
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 0.985,
+    "skin": "#EBC4A8",
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "hair": {
+    "id": 376548738,
+    "name": "Brown Charmer Hair"
+   },
+   "hat": null,
+   "shirt": 1290544581,
+   "pants": 131612800425733,
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ]
+   },
+   "numbers": {
+    "shirt": 89,
+    "pants": 58,
+    "hat": null,
+    "hair": "manifest"
+   }
+  },
+  "CREW10": {
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1.015,
+    "skin": "#9C6B4B",
+    "face": "happy",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "hair": {
+    "id": 106533599599015,
+    "name": "black bob"
+   },
+   "hat": {
+    "id": 14214360221,
+    "name": "Meshes/bandanaseemlessAccessory",
+    "scale": 1.0,
+    "lift": 0
+   },
+   "shirt": 132221858075815,
+   "pants": 128102144947875,
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "happy"
+    ]
+   },
+   "numbers": {
+    "shirt": 72,
+    "pants": 59,
+    "hat": 22,
+    "hair": "manifest"
+   }
+  },
+  "CREW11": {
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 0.97,
+    "skin": "#7A5239",
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "hair": {
+    "id": 139952763739095,
+    "name": "black messy"
+   },
+   "hat": null,
+   "shirt": 217413450,
+   "pants": 7903508082,
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ]
+   },
+   "numbers": {
+    "shirt": 68,
+    "pants": 60,
+    "hat": null,
+    "hair": "manifest"
+   }
+  },
+  "CREW12": {
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1.0,
+    "skin": "#D2A07E",
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "hair": {
+    "id": 376548738,
+    "name": "Brown Charmer Hair"
+   },
+   "hat": {
+    "id": 15231480053,
+    "name": "Accessory (Bandana)",
+    "scale": 1.0,
+    "lift": 0
+   },
+   "shirt": 135500234281256,
+   "pants": 2113030313,
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ]
+   },
+   "numbers": {
+    "shirt": 66,
+    "pants": 107,
+    "hat": 32,
+    "hair": "manifest"
+   }
+  }
+ },
+ "ITEMS": {
+  "3": {
+   "id": 9797261664,
+   "name": "Pirate Hat",
+   "kind": "hat",
+   "creator": "AdoptMeUGC",
+   "url": "https://www.roblox.com/catalog/9797261664"
+  },
+  "8": {
+   "id": 4879503589,
+   "name": "Pirate Bucket Hat",
+   "kind": "hat",
+   "creator": "Jamiethatgirl",
+   "url": "https://www.roblox.com/catalog/4879503589"
+  },
+  "15": {
+   "id": 271015438,
+   "name": "PirateHat",
+   "kind": "hat",
+   "creator": "Roblox",
+   "url": "https://www.roblox.com/catalog/271015438"
+  },
+  "22": {
+   "id": 14214360221,
+   "name": "Meshes/bandanaseemlessAccessory",
+   "kind": "hat",
+   "creator": "miIkware",
+   "url": "https://www.roblox.com/catalog/14214360221"
+  },
+  "23": {
+   "id": 13354632892,
+   "name": "beigebandana",
+   "kind": "hat",
+   "creator": "miIkware",
+   "url": "https://www.roblox.com/catalog/13354632892"
+  },
+  "32": {
+   "id": 15231480053,
+   "name": "Accessory (Bandana)",
+   "kind": "face-accessory",
+   "creator": "Pixel-Creation",
+   "url": "https://www.roblox.com/catalog/15231480053"
+  },
+  "46": {
+   "id": 6796967210,
+   "name": "Pirate Shirt",
+   "kind": "shirt",
+   "creator": "Aaokke",
+   "url": "https://www.roblox.com/catalog/6796967210"
+  },
+  "51": {
+   "id": 9966690050,
+   "name": "Pirate shirt",
+   "kind": "shirt",
+   "creator": "FoxLightningFMC",
+   "url": "https://www.roblox.com/catalog/9966690050"
+  },
+  "57": {
+   "id": 133788227535563,
+   "name": "Pirate Pants ",
+   "kind": "pants",
+   "creator": "NESERT'S",
+   "url": "https://www.roblox.com/catalog/133788227535563"
+  },
+  "58": {
+   "id": 131612800425733,
+   "name": "Pirate Pants",
+   "kind": "pants",
+   "creator": "Krokac",
+   "url": "https://www.roblox.com/catalog/131612800425733"
+  },
+  "59": {
+   "id": 128102144947875,
+   "name": "Pirate Pants",
+   "kind": "pants",
+   "creator": "Krokac",
+   "url": "https://www.roblox.com/catalog/128102144947875"
+  },
+  "60": {
+   "id": 7903508082,
+   "name": "Pirate Pants",
+   "kind": "pants",
+   "creator": "Dualpoint Interactive",
+   "url": "https://www.roblox.com/catalog/7903508082"
+  },
+  "61": {
+   "id": 7251029708,
+   "name": "Pirate Pants",
+   "kind": "pants",
+   "creator": "Low Quality Pixels",
+   "url": "https://www.roblox.com/catalog/7251029708"
+  },
+  "62": {
+   "id": 18897157051,
+   "name": "Pirate Pants",
+   "kind": "pants",
+   "creator": "Dead Man's Banner",
+   "url": "https://www.roblox.com/catalog/18897157051"
+  },
+  "66": {
+   "id": 135500234281256,
+   "name": "sailor shirt",
+   "kind": "shirt",
+   "creator": "Eternity </3",
+   "url": "https://www.roblox.com/catalog/135500234281256"
+  },
+  "68": {
+   "id": 217413450,
+   "name": "Sailor Shirt",
+   "kind": "shirt",
+   "creator": "PGC Creators",
+   "url": "https://www.roblox.com/catalog/217413450"
+  },
+  "69": {
+   "id": 13804998891,
+   "name": "Sailor shirt",
+   "kind": "shirt",
+   "creator": "Screwbawl",
+   "url": "https://www.roblox.com/catalog/13804998891"
+  },
+  "72": {
+   "id": 132221858075815,
+   "name": "sailor shirt",
+   "kind": "shirt",
+   "creator": "avoidanf",
+   "url": "https://www.roblox.com/catalog/132221858075815"
+  },
+  "76": {
+   "id": 9641843397,
+   "name": "Sailor shirt [+]",
+   "kind": "shirt",
+   "creator": "InfelixAeternum",
+   "url": "https://www.roblox.com/catalog/9641843397"
+  },
+  "80": {
+   "id": 620849469,
+   "name": "striped shirt",
+   "kind": "shirt",
+   "creator": "Maelenq",
+   "url": "https://www.roblox.com/catalog/620849469"
+  },
+  "81": {
+   "id": 107570073955235,
+   "name": "striped shirt",
+   "kind": "shirt",
+   "creator": "Levkai0",
+   "url": "https://www.roblox.com/catalog/107570073955235"
+  },
+  "88": {
+   "id": 4907604402,
+   "name": "striped shirt",
+   "kind": "shirt",
+   "creator": "Computerizlng",
+   "url": "https://www.roblox.com/catalog/4907604402"
+  },
+  "89": {
+   "id": 1290544581,
+   "name": "Striped shirt",
+   "kind": "shirt",
+   "creator": "Tokyo Designs®",
+   "url": "https://www.roblox.com/catalog/1290544581"
+  },
+  "91": {
+   "id": 7671567063,
+   "name": "striped shirt",
+   "kind": "shirt",
+   "creator": "cyanid",
+   "url": "https://www.roblox.com/catalog/7671567063"
+  },
+  "93": {
+   "id": 105340816,
+   "name": "PirateBeanie",
+   "kind": "hat",
+   "creator": "Roblox",
+   "url": "https://www.roblox.com/catalog/105340816"
+  },
+  "94": {
+   "id": 2894023376,
+   "name": "Deck Hand",
+   "kind": "pants",
+   "creator": "|Gloria|",
+   "url": "https://www.roblox.com/catalog/2894023376"
+  },
+  "101": {
+   "id": 2113020589,
+   "name": "deckhand [+]",
+   "kind": "shirt",
+   "creator": "suspiria",
+   "url": "https://www.roblox.com/catalog/2113020589"
+  },
+  "107": {
+   "id": 2113030313,
+   "name": "deckhand [-]",
+   "kind": "pants",
+   "creator": "suspiria",
+   "url": "https://www.roblox.com/catalog/2113030313"
+  },
+  "108": {
+   "id": 15336710440,
+   "name": "Deckhand\n",
+   "kind": "shirt",
+   "creator": "BMCUkraine",
+   "url": "https://www.roblox.com/catalog/15336710440"
+  }
+ },
+ "STATS": {
+  "catalog_ok": 108,
+  "shirts": 55,
+  "pants": 8,
+  "heads": 41,
+  "crew_garments": 30,
+  "crew_accent_garments": 1,
+  "crew_accent_share": 0.033,
+  "crew_skin_tones": 12,
+  "notes": []
+ }
+}

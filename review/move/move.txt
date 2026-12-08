@@ -1,13 +1,13 @@
 frame 0 1 s
-frame 60 67 s
+frame 60 68 s
 frame 120 133 s
 frame 180 199 s
-frame 240 266 s
-frame 300 333 s
-frame 360 400 s
-frame 420 466 s
-frame 480 532 s
-frame 540 598 s
+frame 240 265 s
+frame 300 330 s
+frame 360 396 s
+frame 420 462 s
+frame 480 527 s
+frame 540 593 s
 PASS joints (every rendered frame: gap 0.0000, pen 0.0673)
 PASS moveGate (slide {"rbx_walk":{"speed":5.72,"maxCm":2.55,"meanCm":1.23,"brushCm":7,"belowCm":0},"rbx_run":{"speed":8.99,"maxCm":3.65,"meanCm":2.13,"brushCm":21.9,"belowCm":0}})
 PASS surface

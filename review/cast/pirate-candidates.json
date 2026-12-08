@@ -1,0 +1,1531 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "name": "Accessory (MeshPartAccessory)",
+   "id": 129890054002639,
+   "kind": "hat",
+   "keyword": "pirate hat",
+   "creator": "PIRATE UGC.",
+   "url": "https://www.roblox.com/catalog/129890054002639",
+   "colour": null,
+   "tris": 3978,
+   "used_by": []
+  },
+  {
+   "n": 2,
+   "name": "Accessory (trihatAccessory)",
+   "id": 16333714206,
+   "kind": "hat",
+   "keyword": "pirate hat",
+   "creator": "HulaHoopman6",
+   "url": "https://www.roblox.com/catalog/16333714206",
+   "colour": null,
+   "tris": 3008,
+   "used_by": []
+  },
+  {
+   "n": 3,
+   "name": "Pirate Hat",
+   "id": 9797261664,
+   "kind": "hat",
+   "keyword": "pirate hat",
+   "creator": "AdoptMeUGC",
+   "url": "https://www.roblox.com/catalog/9797261664",
+   "colour": null,
+   "tris": 597,
+   "used_by": [
+    "KNOTMASTER"
+   ]
+  },
+  {
+   "n": 4,
+   "name": "Accessory (hatpiratewhiteAccessory)",
+   "id": 15513763238,
+   "kind": "hat",
+   "keyword": "pirate hat",
+   "creator": "zTigreTVOFC",
+   "url": "https://www.roblox.com/catalog/15513763238",
+   "colour": null,
+   "tris": 2470,
+   "used_by": []
+  },
+  {
+   "n": 5,
+   "name": "Accessory (piratehatAccessory)",
+   "id": 16335495695,
+   "kind": "hat",
+   "keyword": "pirate hat",
+   "creator": "HulaHoopman6",
+   "url": "https://www.roblox.com/catalog/16335495695",
+   "colour": null,
+   "tris": 3862,
+   "used_by": []
+  },
+  {
+   "n": 6,
+   "name": "Accessory (pirateHat)",
+   "id": 18375883820,
+   "kind": "hat",
+   "keyword": "pirate hat",
+   "creator": "cscokr",
+   "url": "https://www.roblox.com/catalog/18375883820",
+   "colour": null,
+   "tris": 3056,
+   "used_by": []
+  },
+  {
+   "n": 7,
+   "name": "Accessory (trihatAccessory)",
+   "id": 16335630300,
+   "kind": "hat",
+   "keyword": "pirate hat",
+   "creator": "HulaHoopman6",
+   "url": "https://www.roblox.com/catalog/16335630300",
+   "colour": null,
+   "tris": 3008,
+   "used_by": []
+  },
+  {
+   "n": 8,
+   "name": "Pirate Bucket Hat",
+   "id": 4879503589,
+   "kind": "hat",
+   "keyword": "pirate hat",
+   "creator": "Jamiethatgirl",
+   "url": "https://www.roblox.com/catalog/4879503589",
+   "colour": null,
+   "tris": 1746,
+   "used_by": [
+    "CREW06"
+   ]
+  },
+  {
+   "n": 9,
+   "name": "Accessory (Pirate Hat)",
+   "id": 16228270299,
+   "kind": "hat",
+   "keyword": "pirate hat",
+   "creator": "Alpkurt2",
+   "url": "https://www.roblox.com/catalog/16228270299",
+   "colour": null,
+   "tris": 1994,
+   "used_by": []
+  },
+  {
+   "n": 10,
+   "name": "CA",
+   "id": 12780399488,
+   "kind": "hat",
+   "keyword": "pirate hat",
+   "creator": "MARCELINHOX_X",
+   "url": "https://www.roblox.com/catalog/12780399488",
+   "colour": null,
+   "tris": 3948,
+   "used_by": []
+  },
+  {
+   "n": 11,
+   "name": "Accessory (Tricone Whitetrim)",
+   "id": 135442005235935,
+   "kind": "hat",
+   "keyword": "tricorn",
+   "creator": "STUDIO OSNOLA",
+   "url": "https://www.roblox.com/catalog/135442005235935",
+   "colour": null,
+   "tris": 3978,
+   "used_by": []
+  },
+  {
+   "n": 12,
+   "name": "Accessory (Meshes/tricorne_01Accessory)",
+   "id": 15517557323,
+   "kind": "hat",
+   "keyword": "tricorn",
+   "creator": "Рort Royal",
+   "url": "https://www.roblox.com/catalog/15517557323",
+   "colour": null,
+   "tris": 3444,
+   "used_by": []
+  },
+  {
+   "n": 13,
+   "name": "Colonial General's Bicorn w/ Gold Stripe",
+   "id": 7100458937,
+   "kind": "hat",
+   "keyword": "tricorn",
+   "creator": "GuestCapone",
+   "url": "https://www.roblox.com/catalog/7100458937",
+   "colour": null,
+   "tris": 2222,
+   "used_by": []
+  },
+  {
+   "n": 14,
+   "name": "Accessory (HandleAccessory)",
+   "id": 78305186436875,
+   "kind": "hat",
+   "keyword": "tricorn",
+   "creator": "HaruhiHanover",
+   "url": "https://www.roblox.com/catalog/78305186436875",
+   "colour": null,
+   "tris": 3999,
+   "used_by": []
+  },
+  {
+   "n": 15,
+   "name": "PirateHat",
+   "id": 271015438,
+   "kind": "hat",
+   "keyword": "tricorn",
+   "creator": "Roblox",
+   "url": "https://www.roblox.com/catalog/271015438",
+   "colour": null,
+   "tris": 2398,
+   "used_by": [
+    "CREW04"
+   ]
+  },
+  {
+   "n": 16,
+   "name": "Red Tricorne",
+   "id": 7289207786,
+   "kind": "hat",
+   "keyword": "tricorn",
+   "creator": "MainGag",
+   "url": "https://www.roblox.com/catalog/7289207786",
+   "colour": null,
+   "tris": 2376,
+   "used_by": []
+  },
+  {
+   "n": 17,
+   "name": "Tricon",
+   "id": 5270541337,
+   "kind": "hat",
+   "keyword": "tricorn",
+   "creator": "GuestCapone",
+   "url": "https://www.roblox.com/catalog/5270541337",
+   "colour": null,
+   "tris": 1542,
+   "used_by": []
+  },
+  {
+   "n": 18,
+   "name": "Colonial General's Bicorn",
+   "id": 7028907284,
+   "kind": "hat",
+   "keyword": "tricorn",
+   "creator": "GuestCapone",
+   "url": "https://www.roblox.com/catalog/7028907284",
+   "colour": null,
+   "tris": 2222,
+   "used_by": []
+  },
+  {
+   "n": 19,
+   "name": "Accessory (Olive Tricorne)",
+   "id": 16077754059,
+   "kind": "hat",
+   "keyword": "tricorn",
+   "creator": "Blue infinity studios",
+   "url": "https://www.roblox.com/catalog/16077754059",
+   "colour": null,
+   "tris": 1493,
+   "used_by": []
+  },
+  {
+   "n": 20,
+   "name": "Blue Tricorne",
+   "id": 7289203103,
+   "kind": "hat",
+   "keyword": "tricorn",
+   "creator": "MainGag",
+   "url": "https://www.roblox.com/catalog/7289203103",
+   "colour": null,
+   "tris": 2376,
+   "used_by": []
+  },
+  {
+   "n": 21,
+   "name": "Accessory (Bandana)",
+   "id": 131298286358400,
+   "kind": "neck-accessory",
+   "keyword": "bandana",
+   "creator": "xThree",
+   "url": "https://www.roblox.com/catalog/131298286358400",
+   "colour": null,
+   "tris": 1602,
+   "used_by": []
+  },
+  {
+   "n": 22,
+   "name": "Meshes/bandanaseemlessAccessory",
+   "id": 14214360221,
+   "kind": "hat",
+   "keyword": "bandana",
+   "creator": "miIkware",
+   "url": "https://www.roblox.com/catalog/14214360221",
+   "colour": null,
+   "tris": 3716,
+   "used_by": [
+    "CREW10"
+   ]
+  },
+  {
+   "n": 23,
+   "name": "beigebandana",
+   "id": 13354632892,
+   "kind": "hat",
+   "keyword": "bandana",
+   "creator": "miIkware",
+   "url": "https://www.roblox.com/catalog/13354632892",
+   "colour": null,
+   "tris": 3716,
+   "used_by": [
+    "CREW08"
+   ]
+  },
+  {
+   "n": 24,
+   "name": "Accessory (defaultAccessory)",
+   "id": 76395967556758,
+   "kind": "hat",
+   "keyword": "bandana",
+   "creator": "HAT Heroes",
+   "url": "https://www.roblox.com/catalog/76395967556758",
+   "colour": null,
+   "tris": 2936,
+   "used_by": []
+  },
+  {
+   "n": 25,
+   "name": "Part",
+   "id": 14900645459,
+   "kind": "neck-accessory",
+   "keyword": "bandana",
+   "creator": "Our UGC Games",
+   "url": "https://www.roblox.com/catalog/14900645459",
+   "colour": null,
+   "tris": 2372,
+   "used_by": []
+  },
+  {
+   "n": 26,
+   "name": "Accessory (MeshPartAccessory)",
+   "id": 133853036975820,
+   "kind": "hat",
+   "keyword": "bandana",
+   "creator": "Y2K Legends.",
+   "url": "https://www.roblox.com/catalog/133853036975820",
+   "colour": null,
+   "tris": 684,
+   "used_by": []
+  },
+  {
+   "n": 27,
+   "name": "Accessory (Meshes/f5 (1)Accessory)",
+   "id": 18664908871,
+   "kind": "hat",
+   "keyword": "bandana",
+   "creator": "matin jibrael",
+   "url": "https://www.roblox.com/catalog/18664908871",
+   "colour": null,
+   "tris": 2772,
+   "used_by": []
+  },
+  {
+   "n": 28,
+   "name": "Accessory (MeshPartAccessory)",
+   "id": 102054077266161,
+   "kind": "hat",
+   "keyword": "bandana",
+   "creator": "Y2K Legends.",
+   "url": "https://www.roblox.com/catalog/102054077266161",
+   "colour": null,
+   "tris": 3860,
+   "used_by": []
+  },
+  {
+   "n": 29,
+   "name": "Accessory (Bandana)",
+   "id": 15231481242,
+   "kind": "face-accessory",
+   "keyword": "bandana",
+   "creator": "Pixel-Creation",
+   "url": "https://www.roblox.com/catalog/15231481242",
+   "colour": null,
+   "tris": 2604,
+   "used_by": []
+  },
+  {
+   "n": 30,
+   "name": "Accessory (MeshPartAccessory)",
+   "id": 76025097721444,
+   "kind": "hat",
+   "keyword": "bandana",
+   "creator": "astramalware",
+   "url": "https://www.roblox.com/catalog/76025097721444",
+   "colour": null,
+   "tris": 3428,
+   "used_by": []
+  },
+  {
+   "n": 31,
+   "name": "Accessory (Bandana)",
+   "id": 140384136113878,
+   "kind": "hat",
+   "keyword": "bandana",
+   "creator": "Luka's Workshop",
+   "url": "https://www.roblox.com/catalog/140384136113878",
+   "colour": null,
+   "tris": 3624,
+   "used_by": []
+  },
+  {
+   "n": 32,
+   "name": "Accessory (Bandana)",
+   "id": 15231480053,
+   "kind": "face-accessory",
+   "keyword": "bandana",
+   "creator": "Pixel-Creation",
+   "url": "https://www.roblox.com/catalog/15231480053",
+   "colour": null,
+   "tris": 2604,
+   "used_by": [
+    "CREW12"
+   ]
+  },
+  {
+   "n": 33,
+   "name": "EyePatch",
+   "id": 74970669,
+   "kind": "face-accessory",
+   "keyword": "eyepatch",
+   "creator": "Roblox",
+   "url": "https://www.roblox.com/catalog/74970669",
+   "colour": null,
+   "tris": 196,
+   "used_by": []
+  },
+  {
+   "n": 34,
+   "name": "Eyepatch Black",
+   "id": 14952277836,
+   "kind": "face-accessory",
+   "keyword": "eyepatch",
+   "creator": "Logoz3D",
+   "url": "https://www.roblox.com/catalog/14952277836",
+   "colour": null,
+   "tris": 1440,
+   "used_by": []
+  },
+  {
+   "n": 35,
+   "name": "Accessory (HandleAccessory)",
+   "id": 110198541452621,
+   "kind": "hat",
+   "keyword": "eyepatch",
+   "creator": "Outback Ent",
+   "url": "https://www.roblox.com/catalog/110198541452621",
+   "colour": null,
+   "tris": 3952,
+   "used_by": []
+  },
+  {
+   "n": 36,
+   "name": "eyepatch",
+   "id": 13883422720,
+   "kind": "face-accessory",
+   "keyword": "eyepatch",
+   "creator": "DuckXander",
+   "url": "https://www.roblox.com/catalog/13883422720",
+   "colour": null,
+   "tris": 3596,
+   "used_by": []
+  },
+  {
+   "n": 37,
+   "name": "Accessory (Eyepatch)",
+   "id": 130170775473412,
+   "kind": "face-accessory",
+   "keyword": "eyepatch",
+   "creator": "WONDER UGC",
+   "url": "https://www.roblox.com/catalog/130170775473412",
+   "colour": null,
+   "tris": 3176,
+   "used_by": []
+  },
+  {
+   "n": 38,
+   "name": "Accessory (Eyepatch)",
+   "id": 105088960877039,
+   "kind": "face-accessory",
+   "keyword": "eyepatch",
+   "creator": "dvdko",
+   "url": "https://www.roblox.com/catalog/105088960877039",
+   "colour": null,
+   "tris": 3202,
+   "used_by": []
+  },
+  {
+   "n": 39,
+   "name": "Eyepatch",
+   "id": 13521529531,
+   "kind": "face-accessory",
+   "keyword": "eyepatch",
+   "creator": "qgc",
+   "url": "https://www.roblox.com/catalog/13521529531",
+   "colour": null,
+   "tris": 2480,
+   "used_by": []
+  },
+  {
+   "n": 40,
+   "name": "Accessory (HandleAccessory)",
+   "id": 105189754167539,
+   "kind": "hat",
+   "keyword": "eyepatch",
+   "creator": "Outback Ent",
+   "url": "https://www.roblox.com/catalog/105189754167539",
+   "colour": null,
+   "tris": 3952,
+   "used_by": []
+  },
+  {
+   "n": 41,
+   "name": "Accessory (Eyepatcch)",
+   "id": 130612730535117,
+   "kind": "face-accessory",
+   "keyword": "eyepatch",
+   "creator": "RP UGC",
+   "url": "https://www.roblox.com/catalog/130612730535117",
+   "colour": null,
+   "tris": 300,
+   "used_by": []
+  },
+  {
+   "n": 42,
+   "name": "Accessory (Meshes/1 (21)Accessory)",
+   "id": 15405384358,
+   "kind": "face-accessory",
+   "keyword": "eyepatch",
+   "creator": "IIIQueenIIl",
+   "url": "https://www.roblox.com/catalog/15405384358",
+   "colour": null,
+   "tris": 3800,
+   "used_by": []
+  },
+  {
+   "n": 43,
+   "name": "Accessory (Croc_Collar_001)",
+   "id": 17314512649,
+   "kind": "neck-accessory",
+   "keyword": "pirate shirt",
+   "creator": "Anime Swagge",
+   "url": "https://www.roblox.com/catalog/17314512649",
+   "colour": null,
+   "tris": 1012,
+   "used_by": []
+  },
+  {
+   "n": 44,
+   "name": "Pirate Shirt",
+   "id": 113726028714283,
+   "kind": "shirt",
+   "keyword": "pirate shirt",
+   "creator": "Krokac",
+   "url": "https://www.roblox.com/catalog/113726028714283",
+   "colour": "#413c3d",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 45,
+   "name": "Pirate Shirt",
+   "id": 93275349867651,
+   "kind": "shirt",
+   "keyword": "pirate shirt",
+   "creator": "Krokac",
+   "url": "https://www.roblox.com/catalog/93275349867651",
+   "colour": "#413c3d",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 46,
+   "name": "Pirate Shirt",
+   "id": 6796967210,
+   "kind": "shirt",
+   "keyword": "pirate shirt",
+   "creator": "Aaokke",
+   "url": "https://www.roblox.com/catalog/6796967210",
+   "colour": "#1b0c0a",
+   "tris": null,
+   "used_by": [
+    "CREW01"
+   ]
+  },
+  {
+   "n": 47,
+   "name": "pirate shirt",
+   "id": 4831536605,
+   "kind": "shirt",
+   "keyword": "pirate shirt",
+   "creator": "Da cool booois",
+   "url": "https://www.roblox.com/catalog/4831536605",
+   "colour": "#4b2f1d",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 48,
+   "name": "Pirate Shirt!",
+   "id": 961382650,
+   "kind": "shirt",
+   "keyword": "pirate shirt",
+   "creator": "Brazil Net",
+   "url": "https://www.roblox.com/catalog/961382650",
+   "colour": "#312222",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 49,
+   "name": "Pirate Shirt",
+   "id": 10725086207,
+   "kind": "shirt",
+   "keyword": "pirate shirt",
+   "creator": "Miss Abby's Clothing",
+   "url": "https://www.roblox.com/catalog/10725086207",
+   "colour": "#50393a",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 50,
+   "name": "Pirate Shirt",
+   "id": 13708665389,
+   "kind": "shirt",
+   "keyword": "pirate shirt",
+   "creator": "Z0mbieGutz_b0i",
+   "url": "https://www.roblox.com/catalog/13708665389",
+   "colour": "#dad5c6",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 51,
+   "name": "Pirate shirt",
+   "id": 9966690050,
+   "kind": "shirt",
+   "keyword": "pirate shirt",
+   "creator": "FoxLightningFMC",
+   "url": "https://www.roblox.com/catalog/9966690050",
+   "colour": "#7a7775",
+   "tris": null,
+   "used_by": [
+    "CREW07"
+   ]
+  },
+  {
+   "n": 52,
+   "name": "Pirate Shirt",
+   "id": 11906520285,
+   "kind": "shirt",
+   "keyword": "pirate shirt",
+   "creator": "Gam-Blox",
+   "url": "https://www.roblox.com/catalog/11906520285",
+   "colour": "#4b4441",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 53,
+   "name": "Pirate Shirt",
+   "id": 130295000340698,
+   "kind": "shirt",
+   "keyword": "pirate shirt",
+   "creator": "8KVideo",
+   "url": "https://www.roblox.com/catalog/130295000340698",
+   "colour": "#322929",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 54,
+   "name": "Pirate Shirt",
+   "id": 18897161548,
+   "kind": "shirt",
+   "keyword": "pirate shirt",
+   "creator": "Dead Man's Banner",
+   "url": "https://www.roblox.com/catalog/18897161548",
+   "colour": "#7c8bac",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 55,
+   "name": "Pirate Shirt",
+   "id": 72009046989270,
+   "kind": "shirt",
+   "keyword": "pirate shirt",
+   "creator": "wolf2k18",
+   "url": "https://www.roblox.com/catalog/72009046989270",
+   "colour": "#2a1f1d",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 56,
+   "name": "Pirate Shirt",
+   "id": 9214858257,
+   "kind": "shirt",
+   "keyword": "pirate shirt",
+   "creator": "Pirate Plunder Studios",
+   "url": "https://www.roblox.com/catalog/9214858257",
+   "colour": "#2f2c29",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 57,
+   "name": "Pirate Pants ",
+   "id": 133788227535563,
+   "kind": "pants",
+   "keyword": "pirate pants",
+   "creator": "NESERT'S",
+   "url": "https://www.roblox.com/catalog/133788227535563",
+   "colour": "#191310",
+   "tris": null,
+   "used_by": [
+    "KNOTMASTER"
+   ]
+  },
+  {
+   "n": 58,
+   "name": "Pirate Pants",
+   "id": 131612800425733,
+   "kind": "pants",
+   "keyword": "pirate pants",
+   "creator": "Krokac",
+   "url": "https://www.roblox.com/catalog/131612800425733",
+   "colour": "#1c1a1b",
+   "tris": null,
+   "used_by": [
+    "CREW03",
+    "CREW09"
+   ]
+  },
+  {
+   "n": 59,
+   "name": "Pirate Pants",
+   "id": 128102144947875,
+   "kind": "pants",
+   "keyword": "pirate pants",
+   "creator": "Krokac",
+   "url": "https://www.roblox.com/catalog/128102144947875",
+   "colour": "#282020",
+   "tris": null,
+   "used_by": [
+    "CREW04",
+    "CREW10"
+   ]
+  },
+  {
+   "n": 60,
+   "name": "Pirate Pants",
+   "id": 7903508082,
+   "kind": "pants",
+   "keyword": "pirate pants",
+   "creator": "Dualpoint Interactive",
+   "url": "https://www.roblox.com/catalog/7903508082",
+   "colour": "#313132",
+   "tris": null,
+   "used_by": [
+    "CREW05",
+    "CREW11"
+   ]
+  },
+  {
+   "n": 61,
+   "name": "Pirate Pants",
+   "id": 7251029708,
+   "kind": "pants",
+   "keyword": "pirate pants",
+   "creator": "Low Quality Pixels",
+   "url": "https://www.roblox.com/catalog/7251029708",
+   "colour": "#1a1915",
+   "tris": null,
+   "used_by": [
+    "CREW02",
+    "CREW08"
+   ]
+  },
+  {
+   "n": 62,
+   "name": "Pirate Pants",
+   "id": 18897157051,
+   "kind": "pants",
+   "keyword": "pirate pants",
+   "creator": "Dead Man's Banner",
+   "url": "https://www.roblox.com/catalog/18897157051",
+   "colour": "#2a231e",
+   "tris": null,
+   "used_by": [
+    "SISTER"
+   ]
+  },
+  {
+   "n": 63,
+   "name": "Sailor Shirt",
+   "id": 603496577,
+   "kind": "shirt",
+   "keyword": "sailor shirt",
+   "creator": "Zopellip's Hotdog Stand",
+   "url": "https://www.roblox.com/catalog/603496577",
+   "colour": "#7f8392",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 64,
+   "name": "Sailor Shirt",
+   "id": 130598094970429,
+   "kind": "shirt",
+   "keyword": "sailor shirt",
+   "creator": "mhmboi",
+   "url": "https://www.roblox.com/catalog/130598094970429",
+   "colour": "#d7d0d4",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 65,
+   "name": "sailor shirt !",
+   "id": 88581802092512,
+   "kind": "shirt",
+   "keyword": "sailor shirt",
+   "creator": "dolli,",
+   "url": "https://www.roblox.com/catalog/88581802092512",
+   "colour": "#8793ad",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 66,
+   "name": "sailor shirt",
+   "id": 135500234281256,
+   "kind": "shirt",
+   "keyword": "sailor shirt",
+   "creator": "Eternity </3",
+   "url": "https://www.roblox.com/catalog/135500234281256",
+   "colour": "#dfe3e7",
+   "tris": null,
+   "used_by": [
+    "CREW12"
+   ]
+  },
+  {
+   "n": 67,
+   "name": "Sailor Shirt",
+   "id": 404438091,
+   "kind": "shirt",
+   "keyword": "sailor shirt",
+   "creator": "2000s closet",
+   "url": "https://www.roblox.com/catalog/404438091",
+   "colour": "#cdc1c8",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 68,
+   "name": "Sailor Shirt",
+   "id": 217413450,
+   "kind": "shirt",
+   "keyword": "sailor shirt",
+   "creator": "PGC Creators",
+   "url": "https://www.roblox.com/catalog/217413450",
+   "colour": "#d6cfc9",
+   "tris": null,
+   "used_by": [
+    "CREW11"
+   ]
+  },
+  {
+   "n": 69,
+   "name": "Sailor shirt",
+   "id": 13804998891,
+   "kind": "shirt",
+   "keyword": "sailor shirt",
+   "creator": "Screwbawl",
+   "url": "https://www.roblox.com/catalog/13804998891",
+   "colour": "#0f0f12",
+   "tris": null,
+   "used_by": [
+    "KNOTMASTER"
+   ]
+  },
+  {
+   "n": 70,
+   "name": "sailor shirt",
+   "id": 6267322970,
+   "kind": "shirt",
+   "keyword": "sailor shirt",
+   "creator": "Trop!cal Blossom",
+   "url": "https://www.roblox.com/catalog/6267322970",
+   "colour": "#c9c9c9",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 71,
+   "name": "sailor shirt",
+   "id": 6031429102,
+   "kind": "shirt",
+   "keyword": "sailor shirt",
+   "creator": "~ Ethereal boutique ~",
+   "url": "https://www.roblox.com/catalog/6031429102",
+   "colour": "#abadb6",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 72,
+   "name": "sailor shirt",
+   "id": 132221858075815,
+   "kind": "shirt",
+   "keyword": "sailor shirt",
+   "creator": "avoidanf",
+   "url": "https://www.roblox.com/catalog/132221858075815",
+   "colour": "#c7bec2",
+   "tris": null,
+   "used_by": [
+    "CREW10"
+   ]
+  },
+  {
+   "n": 73,
+   "name": "Sailor Shirt",
+   "id": 7060889999,
+   "kind": "shirt",
+   "keyword": "sailor shirt",
+   "creator": "Mimic Merchandise",
+   "url": "https://www.roblox.com/catalog/7060889999",
+   "colour": "#c3c0c5",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 74,
+   "name": "Sailor Shirt",
+   "id": 96811280288011,
+   "kind": "shirt",
+   "keyword": "sailor shirt",
+   "creator": "blu3_b3rriez",
+   "url": "https://www.roblox.com/catalog/96811280288011",
+   "colour": "#323232",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 75,
+   "name": ".⊹˵୨ sailor shirt ୧˵⊹.",
+   "id": 13430824950,
+   "kind": "shirt",
+   "keyword": "sailor shirt",
+   "creator": "lunfay",
+   "url": "https://www.roblox.com/catalog/13430824950",
+   "colour": "#abb0bc",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 76,
+   "name": "Sailor shirt [+]",
+   "id": 9641843397,
+   "kind": "shirt",
+   "keyword": "sailor shirt",
+   "creator": "InfelixAeternum",
+   "url": "https://www.roblox.com/catalog/9641843397",
+   "colour": "#32354a",
+   "tris": null,
+   "used_by": [
+    "CREW05"
+   ]
+  },
+  {
+   "n": 77,
+   "name": "Sailor Shirt",
+   "id": 6320479215,
+   "kind": "shirt",
+   "keyword": "sailor shirt",
+   "creator": "Team Lasagna",
+   "url": "https://www.roblox.com/catalog/6320479215",
+   "colour": "#e0dfe0",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 78,
+   "name": "Sailor Shirt",
+   "id": 5476499085,
+   "kind": "shirt",
+   "keyword": "sailor shirt",
+   "creator": "EliteySushi",
+   "url": "https://www.roblox.com/catalog/5476499085",
+   "colour": "#e0e0e5",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 79,
+   "name": "striped shirt",
+   "id": 5765047899,
+   "kind": "shirt",
+   "keyword": "striped shirt",
+   "creator": "rolling sun",
+   "url": "https://www.roblox.com/catalog/5765047899",
+   "colour": "#8f897e",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 80,
+   "name": "striped shirt",
+   "id": 620849469,
+   "kind": "shirt",
+   "keyword": "striped shirt",
+   "creator": "Maelenq",
+   "url": "https://www.roblox.com/catalog/620849469",
+   "colour": "#939391",
+   "tris": null,
+   "used_by": [
+    "CREW08"
+   ]
+  },
+  {
+   "n": 81,
+   "name": "striped shirt",
+   "id": 107570073955235,
+   "kind": "shirt",
+   "keyword": "striped shirt",
+   "creator": "Levkai0",
+   "url": "https://www.roblox.com/catalog/107570073955235",
+   "colour": "#c36666",
+   "tris": null,
+   "used_by": [
+    "SISTER"
+   ]
+  },
+  {
+   "n": 82,
+   "name": "striped shirt 🤍🖤",
+   "id": 13999242912,
+   "kind": "shirt",
+   "keyword": "striped shirt",
+   "creator": "'tied",
+   "url": "https://www.roblox.com/catalog/13999242912",
+   "colour": "#3e3d3c",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 83,
+   "name": "Striped shirt\n",
+   "id": 13761224756,
+   "kind": "shirt",
+   "keyword": "striped shirt",
+   "creator": "blackandbluejustin",
+   "url": "https://www.roblox.com/catalog/13761224756",
+   "colour": "#797979",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 84,
+   "name": "Striped Shirt",
+   "id": 6314247554,
+   "kind": "shirt",
+   "keyword": "striped shirt",
+   "creator": "polar*",
+   "url": "https://www.roblox.com/catalog/6314247554",
+   "colour": "#b8bab6",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 85,
+   "name": "striped shirt",
+   "id": 2062851297,
+   "kind": "shirt",
+   "keyword": "striped shirt",
+   "creator": "naamseok",
+   "url": "https://www.roblox.com/catalog/2062851297",
+   "colour": "#a6aaac",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 86,
+   "name": "striped shirt",
+   "id": 18954535183,
+   "kind": "shirt",
+   "keyword": "striped shirt",
+   "creator": "Classy Curves",
+   "url": "https://www.roblox.com/catalog/18954535183",
+   "colour": "#654141",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 87,
+   "name": "Striped shirt",
+   "id": 14677972144,
+   "kind": "shirt",
+   "keyword": "striped shirt",
+   "creator": "clo.2",
+   "url": "https://www.roblox.com/catalog/14677972144",
+   "colour": "#383838",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 88,
+   "name": "striped shirt",
+   "id": 4907604402,
+   "kind": "shirt",
+   "keyword": "striped shirt",
+   "creator": "Computerizlng",
+   "url": "https://www.roblox.com/catalog/4907604402",
+   "colour": "#262626",
+   "tris": null,
+   "used_by": [
+    "CREW02"
+   ]
+  },
+  {
+   "n": 89,
+   "name": "Striped shirt",
+   "id": 1290544581,
+   "kind": "shirt",
+   "keyword": "striped shirt",
+   "creator": "Tokyo Designs®",
+   "url": "https://www.roblox.com/catalog/1290544581",
+   "colour": "#b98286",
+   "tris": null,
+   "used_by": [
+    "CREW09"
+   ]
+  },
+  {
+   "n": 90,
+   "name": "striped shirt",
+   "id": 90911648396532,
+   "kind": "shirt",
+   "keyword": "striped shirt",
+   "creator": "7th reason",
+   "url": "https://www.roblox.com/catalog/90911648396532",
+   "colour": "#3f3f40",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 91,
+   "name": "striped shirt",
+   "id": 7671567063,
+   "kind": "shirt",
+   "keyword": "striped shirt",
+   "creator": "cyanid",
+   "url": "https://www.roblox.com/catalog/7671567063",
+   "colour": "#2c2c2c",
+   "tris": null,
+   "used_by": [
+    "CREW03"
+   ]
+  },
+  {
+   "n": 92,
+   "name": "striped shirt",
+   "id": 119951043991720,
+   "kind": "shirt",
+   "keyword": "striped shirt",
+   "creator": "cr'",
+   "url": "https://www.roblox.com/catalog/119951043991720",
+   "colour": "#797979",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 93,
+   "name": "PirateBeanie",
+   "id": 105340816,
+   "kind": "hat",
+   "keyword": "deckhand",
+   "creator": "Roblox",
+   "url": "https://www.roblox.com/catalog/105340816",
+   "colour": null,
+   "tris": 800,
+   "used_by": [
+    "CREW02"
+   ]
+  },
+  {
+   "n": 94,
+   "name": "Deck Hand",
+   "id": 2894023376,
+   "kind": "pants",
+   "keyword": "deckhand",
+   "creator": "|Gloria|",
+   "url": "https://www.roblox.com/catalog/2894023376",
+   "colour": "#181618",
+   "tris": null,
+   "used_by": [
+    "CREW01",
+    "CREW07"
+   ]
+  },
+  {
+   "n": 95,
+   "name": "Deckhand",
+   "id": 1074124818,
+   "kind": "shirt",
+   "keyword": "deckhand",
+   "creator": "M1A",
+   "url": "https://www.roblox.com/catalog/1074124818",
+   "colour": "#202729",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 96,
+   "name": "Deckhand",
+   "id": 1122387572,
+   "kind": "shirt",
+   "keyword": "deckhand",
+   "creator": "The Crimson Armada (TCA)",
+   "url": "https://www.roblox.com/catalog/1122387572",
+   "colour": "#3f0806",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 97,
+   "name": "Deckhand [+]",
+   "id": 17176358178,
+   "kind": "shirt",
+   "keyword": "deckhand",
+   "creator": "[I] White Star Line",
+   "url": "https://www.roblox.com/catalog/17176358178",
+   "colour": "#292929",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 98,
+   "name": "Deck Hand+",
+   "id": 114470059811593,
+   "kind": "shirt",
+   "keyword": "deckhand",
+   "creator": "voxanz",
+   "url": "https://www.roblox.com/catalog/114470059811593",
+   "colour": "#434242",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 99,
+   "name": "Deckhand",
+   "id": 133579698134165,
+   "kind": "shirt",
+   "keyword": "deckhand",
+   "creator": "Emberash Co.",
+   "url": "https://www.roblox.com/catalog/133579698134165",
+   "colour": "#9c9c9e",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 100,
+   "name": "Deckhand +",
+   "id": 13530015271,
+   "kind": "shirt",
+   "keyword": "deckhand",
+   "creator": "Hollow Angels",
+   "url": "https://www.roblox.com/catalog/13530015271",
+   "colour": "#574c38",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 101,
+   "name": "deckhand [+]",
+   "id": 2113020589,
+   "kind": "shirt",
+   "keyword": "deckhand",
+   "creator": "suspiria",
+   "url": "https://www.roblox.com/catalog/2113020589",
+   "colour": "#41342f",
+   "tris": null,
+   "used_by": [
+    "CREW04"
+   ]
+  },
+  {
+   "n": 102,
+   "name": "Deckhand [+]",
+   "id": 123988963577803,
+   "kind": "shirt",
+   "keyword": "deckhand",
+   "creator": "slothmails",
+   "url": "https://www.roblox.com/catalog/123988963577803",
+   "colour": "#47302f",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 103,
+   "name": "Deckhand [+]",
+   "id": 945098348,
+   "kind": "shirt",
+   "keyword": "deckhand",
+   "creator": "Anarchy's Apocalyptic Apparel",
+   "url": "https://www.roblox.com/catalog/945098348",
+   "colour": "#202729",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 104,
+   "name": "Deckhand",
+   "id": 242820191,
+   "kind": "shirt",
+   "keyword": "deckhand",
+   "creator": "Atlantic Steamship Company",
+   "url": "https://www.roblox.com/catalog/242820191",
+   "colour": "#333022",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 105,
+   "name": "Deckhand",
+   "id": 6468396084,
+   "kind": "shirt",
+   "keyword": "deckhand",
+   "creator": "happyphil12",
+   "url": "https://www.roblox.com/catalog/6468396084",
+   "colour": "#835e60",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 106,
+   "name": "Deckhand.",
+   "id": 14596014415,
+   "kind": "shirt",
+   "keyword": "deckhand",
+   "creator": "USS Roanoke",
+   "url": "https://www.roblox.com/catalog/14596014415",
+   "colour": "#2e2c2a",
+   "tris": null,
+   "used_by": []
+  },
+  {
+   "n": 107,
+   "name": "deckhand [-]",
+   "id": 2113030313,
+   "kind": "pants",
+   "keyword": "deckhand",
+   "creator": "suspiria",
+   "url": "https://www.roblox.com/catalog/2113030313",
+   "colour": "#494040",
+   "tris": null,
+   "used_by": [
+    "CREW06",
+    "CREW12"
+   ]
+  },
+  {
+   "n": 108,
+   "name": "Deckhand\n",
+   "id": 15336710440,
+   "kind": "shirt",
+   "keyword": "deckhand",
+   "creator": "BMCUkraine",
+   "url": "https://www.roblox.com/catalog/15336710440",
+   "colour": "#8c272a",
+   "tris": null,
+   "used_by": [
+    "CREW06"
+   ]
+  }
+ ],
+ "notUsable": [
+  {
+   "id": 103509052585884,
+   "name": "Accessory (defaultAccessory)",
+   "cat": "hat",
+   "kw": "pirate hat",
+   "why": "mesh 99645756324658 missing"
+  },
+  {
+   "id": 129597659871793,
+   "name": "Accessory (defaultAccessory)",
+   "cat": "hat",
+   "kw": "pirate hat",
+   "why": "mesh 126069635779887 missing"
+  },
+  {
+   "id": 124794931253629,
+   "name": "Accessory (low poly_hat_0)",
+   "cat": "hat",
+   "kw": "pirate hat",
+   "why": "mesh 103855271053431 missing"
+  },
+  {
+   "id": 135185249812589,
+   "name": "Accessory (Untitled)",
+   "cat": "hat",
+   "kw": "pirate hat",
+   "why": "mesh 136885193531996 missing"
+  },
+  {
+   "id": 103695149068701,
+   "name": "Accessory (defaultAccessory)",
+   "cat": "hat",
+   "kw": "pirate hat",
+   "why": "mesh 102545666457394 missing"
+  },
+  {
+   "id": 133921717413625,
+   "name": "Accessory (PirateHat)",
+   "cat": "hat",
+   "kw": "pirate hat",
+   "why": "mesh 94172657000395 missing"
+  },
+  {
+   "id": 103334628265556,
+   "name": "Accessory (LouisFurTricorne)",
+   "cat": "hat",
+   "kw": "tricorn",
+   "why": "mesh 74216094407786 missing"
+  },
+  {
+   "id": 96016377691614,
+   "name": "Accessory (Trimmed Tricorne in Black)",
+   "cat": "hat",
+   "kw": "tricorn",
+   "why": "mesh 118266937844302 missing"
+  },
+  {
+   "id": 123393812703512,
+   "name": "Accessory (Blinded Pirate Tricorn)",
+   "cat": "hat",
+   "kw": "tricorn",
+   "why": "mesh 113611400007387 missing"
+  },
+  {
+   "id": 100273184597028,
+   "name": "Accessory (Trimmed Tricorne in Green)",
+   "cat": "hat",
+   "kw": "tricorn",
+   "why": "mesh 118266937844302 missing"
+  },
+  {
+   "id": 140001392778136,
+   "name": "Accessory (UntitledAccessory)",
+   "cat": "hat",
+   "kw": "tricorn",
+   "why": "mesh 112147928850356 missing"
+  },
+  {
+   "id": 139137395669145,
+   "name": "Accessory (tripo_node_663c642c-9648-4eb8-90cf-0539d9085665)",
+   "cat": "hat",
+   "kw": "tricorn",
+   "why": "mesh 90714286642274 missing"
+  },
+  {
+   "id": 94950750251346,
+   "name": "Accessory (Bandana)",
+   "cat": "hat",
+   "kw": "bandana",
+   "why": "mesh 85636466282767 missing"
+  },
+  {
+   "id": 112685965124335,
+   "name": "Accessory (Bandana)",
+   "cat": "hat",
+   "kw": "bandana",
+   "why": "mesh 85636466282767 missing"
+  },
+  {
+   "id": 134516167839305,
+   "name": "Accessory (Meshes/comm85_Cylinder.001 (1))",
+   "cat": "face-accessory",
+   "kw": "bandana",
+   "why": "mesh 134822231906501 missing"
+  },
+  {
+   "id": 102201002669582,
+   "name": "Accessory (Bandana)",
+   "cat": "hat",
+   "kw": "bandana",
+   "why": "mesh 85636466282767 missing"
+  },
+  {
+   "id": 125978654783071,
+   "name": "Accessory (EyepatchAccessory)",
+   "cat": "face-accessory",
+   "kw": "eyepatch",
+   "why": "mesh 120723791940846 missing"
+  },
+  {
+   "id": 126774257615956,
+   "name": "Accessory (Eyepatch)",
+   "cat": "face-accessory",
+   "kw": "eyepatch",
+   "why": "mesh 109576143491782 missing"
+  },
+  {
+   "id": 120691071963167,
+   "name": "Accessory (Eyepatch)",
+   "cat": "face-accessory",
+   "kw": "eyepatch",
+   "why": "mesh 121437691705296 missing"
+  },
+  {
+   "id": 136969571808852,
+   "name": "Accessory (MeshPart)",
+   "cat": "face-accessory",
+   "kw": "eyepatch",
+   "why": "mesh 95532334551509 missing"
+  },
+  {
+   "id": 122718230729197,
+   "name": "Accessory (ParcheBlancoDerecho)",
+   "cat": "face-accessory",
+   "kw": "eyepatch",
+   "why": "mesh 134253890237618 missing"
+  },
+  {
+   "id": 139184822200599,
+   "name": "Accessory (Eyepatch)",
+   "cat": "face-accessory",
+   "kw": "eyepatch",
+   "why": "mesh 106619740918594 missing"
+  }
+ ],
+ "stats": {
+  "catalog_ok": 108,
+  "shirts": 55,
+  "pants": 8,
+  "heads": 41,
+  "crew_garments": 30,
+  "crew_accent_garments": 1,
+  "crew_accent_share": 0.033,
+  "crew_skin_tones": 12,
+  "notes": []
+ }
+}

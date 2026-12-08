@@ -206,8 +206,8 @@
     "o",
     "a",
     "mbp",
-    "e",
-    "u"
+    "u",
+    "e"
    ]
   },
   "gates": {
@@ -219,7 +219,7 @@
    "bad": [],
    "faceDecalIsPack": true
   },
-  "seconds": 6.866,
+  "seconds": 7.027,
   "errors": []
  },
  "side": {
@@ -256,8 +256,8 @@
     "o",
     "a",
     "e",
-    "u",
-    "mbp"
+    "mbp",
+    "u"
    ]
   },
   "fallbacks": [
@@ -8138,7 +8138,7 @@
    "deltaE": 5.72
   },
   "frames": 600,
-  "seconds": 668.67,
+  "seconds": 663.608,
   "errors": []
  },
  "pass": {

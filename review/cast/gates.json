@@ -1,0 +1,302 @@
+{
+ "gates": {
+  "frames_rendered": {
+   "pass": false,
+   "missing": [
+    "L_ALL_wide"
+   ],
+   "count": 47
+  },
+  "candidates_rendered": {
+   "pass": true,
+   "count": 108,
+   "failed": []
+  },
+  "cast_complete": {
+   "pass": true,
+   "missing": {}
+  },
+  "face_visible": {
+   "pass": false,
+   "hidden_by_slot": {
+    "HERO": "no audit",
+    "SISTER": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      0,
+      30
+     ]
+    },
+    "CREW01": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      0,
+      30
+     ]
+    },
+    "CREW02": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      0,
+      30
+     ]
+    },
+    "KNOTMASTER": {
+     "brow": [
+      0,
+      11
+     ],
+     "eye": [
+      0,
+      29
+     ]
+    },
+    "CREW03": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      0,
+      30
+     ]
+    },
+    "CREW04": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      0,
+      30
+     ]
+    },
+    "CREW05": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      0,
+      30
+     ]
+    },
+    "CREW06": {
+     "brow": [
+      0,
+      12
+     ],
+     "eye": [
+      0,
+      30
+     ]
+    },
+    "CREW07": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      0,
+      30
+     ]
+    },
+    "CREW08": {
+     "brow": [
+      0,
+      11
+     ],
+     "eye": [
+      0,
+      29
+     ]
+    },
+    "CREW09": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      0,
+      30
+     ]
+    },
+    "CREW10": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      0,
+      30
+     ]
+    },
+    "CREW11": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      0,
+      34
+     ]
+    },
+    "CREW12": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      1,
+      30
+     ]
+    }
+   },
+   "note": "brow / eye pixels of the face decal hidden from a fan of cameras by hair / hat (0 = visible)"
+  },
+  "hero_most_saturated": {
+   "pass": false,
+   "hero": {
+    "pixels": 191921,
+    "p98": 0.382,
+    "mean": 0.027,
+    "strongShare": 0.003
+   },
+   "top_other": [
+    "CREW06",
+    {
+     "pixels": 227064,
+     "p98": 0.582,
+     "mean": 0.102,
+     "strongShare": 0.1037
+    }
+   ],
+   "sat": {
+    "HERO": {
+     "pixels": 191921,
+     "p98": 0.382,
+     "mean": 0.027,
+     "strongShare": 0.003
+    },
+    "SISTER": {
+     "pixels": 230124,
+     "p98": 0.674,
+     "mean": 0.05,
+     "strongShare": 0.034
+    },
+    "CREW01": {
+     "pixels": 218004,
+     "p98": 0.592,
+     "mean": 0.058,
+     "strongShare": 0.061
+    },
+    "CREW02": {
+     "pixels": 220661,
+     "p98": 0.245,
+     "mean": 0.021,
+     "strongShare": 0.0061
+    },
+    "KNOTMASTER": {
+     "pixels": 197433,
+     "p98": 0.429,
+     "mean": 0.05,
+     "strongShare": 0.0066
+    },
+    "CREW03": {
+     "pixels": 222106,
+     "p98": 0.414,
+     "mean": 0.031,
+     "strongShare": 0.0123
+    },
+    "CREW04": {
+     "pixels": 223315,
+     "p98": 0.33,
+     "mean": 0.046,
+     "strongShare": 0.0069
+    },
+    "CREW05": {
+     "pixels": 222876,
+     "p98": 0.373,
+     "mean": 0.064,
+     "strongShare": 0.0008
+    },
+    "CREW06": {
+     "pixels": 227064,
+     "p98": 0.582,
+     "mean": 0.102,
+     "strongShare": 0.1037
+    },
+    "CREW07": {
+     "pixels": 222452,
+     "p98": 0.222,
+     "mean": 0.02,
+     "strongShare": 0.0009
+    },
+    "CREW08": {
+     "pixels": 219685,
+     "p98": 0.452,
+     "mean": 0.032,
+     "strongShare": 0.0137
+    },
+    "CREW09": {
+     "pixels": 223780,
+     "p98": 0.491,
+     "mean": 0.048,
+     "strongShare": 0.0104
+    },
+    "CREW10": {
+     "pixels": 224711,
+     "p98": 0.392,
+     "mean": 0.036,
+     "strongShare": 0.0071
+    },
+    "CREW11": {
+     "pixels": 223123,
+     "p98": 0.42,
+     "mean": 0.042,
+     "strongShare": 0.0026
+    },
+    "CREW12": {
+     "pixels": 229354,
+     "p98": 0.478,
+     "mean": 0.054,
+     "strongShare": 0.0067
+    }
+   }
+  },
+  "hero_no_clipping": {
+   "pass": false,
+   "hatFit": {},
+   "hidden": null,
+   "crop": "review/cast/hero-closeup.png"
+  },
+  "surface_gate": {
+   "pass": true,
+   "bad": {}
+  },
+  "deck_placement": {
+   "pass": true,
+   "errors": {}
+  },
+  "crew_palette": {
+   "pass": true,
+   "accent_share": 0.033,
+   "skin_tones": 12,
+   "rule": "S2c: ~85 % neutrals, <= 15 % accent; varied skin"
+  },
+  "pack_loaded": {
+   "pass": true,
+   "note": "lineup + deck frames use the Face Pack (episode path); candidate frames use ?pack=0"
+  }
+ },
+ "ok": false
+}
