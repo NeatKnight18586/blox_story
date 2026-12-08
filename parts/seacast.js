@@ -38,7 +38,7 @@ export async function mountSeaCast(T, FX, SEA, spec, base) {
     if (a.weapons?.length) { const {weaponsAtRest} = await import('../engine/store6.js'); r.weaponsRest = weaponsAtRest(T, a); } }
   if (cfg.group?.length) {   // the principals side by side (the phone-390 frame): CAST-3 searches the OPEN spots for a row where every figure fits (open 3 x 3, same floor height), nearest the hero's own spot first
     const h0 = C.hero.crew[0], ids = cfg.group, gap = cfg.gap ?? 3.1, xs = ids.map((_, i) => (i - (ids.length - 1) / 2) * gap); let ok = false, row = null;
-    const rowAt = (cx, cz) => { const fs = xs.map(dx => openFits(cx + dx, cz, 0)); return fs.every(Boolean) && Math.max(...fs.map(f => f.y)) - Math.min(...fs.map(f => f.y)) < .3 ? fs : null; };
+    const offs = cfg.groupOffsets ?? xs.map(dx => [dx, 0]), rowAt = (cx, cz) => { const fs = offs.map(([dx, dz]) => openFits(cx + dx, cz + dz, 0)); return fs.every(Boolean) && Math.max(...fs.map(f => f.y)) - Math.min(...fs.map(f => f.y)) < .3 ? fs : null; };
     row = rowAt(h0.x, h0.z); if (!row) for (const c of [...(place.cand ?? [])].sort((a, b) => Math.hypot(a.x - h0.x, a.z - h0.z) - Math.hypot(b.x - h0.x, b.z - h0.z))) { row = rowAt(c.x, c.z); if (row) break; }
     if (!row) rep.errors.push('group: no open row of ' + ids.length + ' spots'); else { ok = true; ids.forEach((id, i) => { const f = row[i], a = actors[id]; if (!a) return; a.root.visible = true; a.root.position.set(f.x, f.y, f.z); const cr = C.hero.crew.find(c => c.id === id); if (cr) { cr.x = f.x; cr.y = f.y; cr.z = f.z; } }); }
     rep.group = {ids, ok}; }

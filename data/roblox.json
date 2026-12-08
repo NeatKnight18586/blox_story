@@ -892,11 +892,6 @@
     "role": "sister"
    },
    {
-    "n": 3,
-    "id": 17101645349,
-    "role": "pool"
-   },
-   {
     "n": 4,
     "id": 9062853442,
     "role": "pool"
@@ -966,6 +961,10 @@
    {
     "id": 99389777934758,
     "why": "owner: a map, not a character"
+   },
+   {
+    "id": 17101645349,
+    "why": "CAST-3: not a character (no Humanoid / Torso in the model: CAST-2 asset_loaded FAIL); dropped from the pool, the other 12 pool models cover the crew"
    }
   ],
   "dropClasses": [
@@ -1052,5 +1051,76 @@
     90000
    ]
   }
+ },
+ "sister": {
+  "_doc": "CAST-3 5 (owner 2026-12-09): the SISTER is NOT a pirate: a normal little girl in everyday clothes like the hero (casual top, pants or skirt, cute hair), classic items only (classic shirts / pants + a hair accessory), family-safe, warm but calm colours. scripts/v2/roblox-fetch.js --sister discovers by these keywords (the same paced catalog search as the pirates), scripts/v2/cast-remix.py picks 6 outfits -> review/cast/sister-candidates.png (number + catalog link); #1 is used until the owner picks.",
+  "keywords": [
+   "girl tshirt",
+   "pastel shirt",
+   "cute shirt",
+   "pink shirt",
+   "purple shirt",
+   "teal shirt",
+   "hoodie girl",
+   "jeans",
+   "girl pants",
+   "skirt",
+   "pigtails",
+   "braids",
+   "ponytail",
+   "cute hair",
+   "brown hair",
+   "blonde hair"
+  ],
+  "perKeyword": 10,
+  "maxTris": 6000,
+  "types": {
+   "41": "hair-accessory",
+   "8": "hat",
+   "11": "shirt",
+   "12": "pants"
+  },
+  "reject": [
+   "layered",
+   "r15",
+   "realistic",
+   "hyper",
+   "4k",
+   "hd ",
+   "3d ",
+   "photo",
+   "pirate",
+   "sexy",
+   "bikini",
+   "swim",
+   "lingerie",
+   "crop",
+   "goth",
+   "emo",
+   "bloody",
+   "blood",
+   "zombie",
+   "scar",
+   "costume",
+   "cosplay",
+   "anime",
+   "naruto",
+   "pokemon",
+   "sonic",
+   "mario",
+   "disney",
+   "frozen",
+   "elsa",
+   "marvel",
+   "batman",
+   "spider",
+   "roblox",
+   "bacon",
+   "adopt",
+   "girlfriend",
+   "boyfriend",
+   "gun",
+   "knife"
+  ]
  }
 }

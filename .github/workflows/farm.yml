@@ -599,6 +599,7 @@ jobs:
           mkdir -p renders/castprep review/cast; pip install --break-system-packages pillow numpy >/dev/null 2>&1 || pip install pillow numpy
           node scripts/v2/roblox-fetch.js --cast --report renders/castprep/fetch.json | tail -6
           node scripts/v2/roblox-fetch.js --store --report renders/castprep/store.json | tail -20
+          node scripts/v2/roblox-fetch.js --sister --report renders/castprep/sister.json | tail -30   # CAST-3 5: everyday-clothes catalog search for the sister candidates (paced, 429 back-off)
           python3 scripts/v2/cast-remix.py | tee renders/castprep/remix.txt
           node scripts/v2/noscripts.js --out renders/castprep/noscripts.json
           ls assets/roblox | head; ls assets/roblox/store | wc -l; du -sh assets/roblox
@@ -609,7 +610,7 @@ jobs:
           key: roblox-cast-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Stage cast/searope.json + sources + recipes + the prep reports
         if: always()
-        run: mkdir -p out && cp --parents cast/searope.json review/cast/sources.json review/cast/crew-recipes.md renders/castprep/*.json renders/castprep/*.txt out/ 2>/dev/null || true; ls -R out | head -20
+        run: mkdir -p out && cp --parents cast/searope.json review/cast/sources.json review/cast/crew-recipes.md review/cast/sister-candidates.json renders/castprep/*.json renders/castprep/*.txt out/ 2>/dev/null || true; ls -R out | head -20
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: castprep-out, path: out, retention-days: 3}

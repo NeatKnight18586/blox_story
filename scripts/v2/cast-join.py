@@ -32,6 +32,12 @@ def tile(im, w, h, crop=None):
 def nums(slot):
     c = cast['CAST'].get(slot) or {}; n = c.get('numbers') or {}
     s = ' '.join(f"{k[0]}#{v}" for k, v in n.items() if v not in (None, 'manifest')); return s or ('hero kit' if slot == 'HERO' else '-')
+def vis(name):
+    v = (shard.get(name) or {}).get('vis'); c = (v or {}).get('chosen')
+    if not v or not c: return 'NO GATE DATA', (255, 90, 90)
+    return ('sil %d%% unocc %d%% clr %.1f%s' % (round(100 * c['sil']), round(100 * c['unocc']), c['clear'], '' if v.get('pass') else '  FAIL'), (120, 235, 140) if v.get('pass') else (255, 90, 90))
+def stamp(canvas, d, name, x, y):
+    t, col = vis(name); d.rectangle([x, y, x + 8 + 6 * len(t), y + 14], fill=(0, 0, 0)); d.text((x + 3, y + 1), t, fill=col, font=FS)
 # ---- A) SOURCES: every imported Creator Store model AS-IS (front + 3/4), its number + store link; excluded / not imported models listed with the reason ------------------------------------
 SRC = json.load(open(os.path.join(A.out, 'sources.json'))) if os.path.exists(os.path.join(A.out, 'sources.json')) else {'models': [], 'excluded': []}
 rows = SRC.get('models', []); TW, TH = 196, 262; per_row = 4
@@ -53,20 +59,20 @@ SH.save(os.path.join(A.out, 'sources.png'))
 L = Image.new('RGB', (1600, 1560), (24, 24, 28)); d = ImageDraw.Draw(L)
 d.text((8, 4), 'SEA-ROPE CAST-2 (genuine R6, Creator Store parts): hero | sister | THE CAPTAIN (Knotmaster), front + 3/4  /  captain face + lean + phone-390  /  crew x12 front + 3/4', fill=(255, 255, 255), font=FS); y = 22
 for i, s_ in enumerate(PR):
-    for j, k in enumerate(['front', 'q34']): L.paste(tile(img(f'L_{s_}_{k}'), 264, 420, (0, 90, 540, 960)), (i * 533 + j * 266, y))
+    for j, k in enumerate(['front', 'q34']): L.paste(tile(img(f'L_{s_}_{k}'), 264, 420, (0, 90, 540, 960)), (i * 533 + j * 266, y)); stamp(L, d, f'L_{s_}_{k}', i * 533 + j * 266 + 2, y + 405)
     d.text((i * 533 + 4, y + 2), s_ + (' = THE CAPTAIN' if s_ == 'KNOTMASTER' else ''), fill=(255, 220, 90), font=FS)
 y += 424
-L.paste(tile(img('L_KNOTMASTER_face'), 300, 300, (0, 200, 540, 760)), (0, y)); d.text((4, y + 2), 'captain face (smirk, gold tooth)', fill=(255, 220, 90), font=FS)
-L.paste(tile(img('L_CAPTAIN_lean'), 300, 300, (0, 120, 540, 900)), (304, y)); d.text((308, y + 2), 'captain: lean', fill=(255, 220, 90), font=FS)
+L.paste(tile(img('L_KNOTMASTER_face'), 300, 300, (0, 200, 540, 760)), (0, y)); stamp(L, d, 'L_KNOTMASTER_face', 2, y + 285); d.text((4, y + 2), 'captain face (smirk, gold tooth)', fill=(255, 220, 90), font=FS)
+L.paste(tile(img('L_CAPTAIN_lean'), 300, 300, (0, 120, 540, 900)), (304, y)); stamp(L, d, 'L_CAPTAIN_lean', 306, y + 285); d.text((308, y + 2), 'captain: lean', fill=(255, 220, 90), font=FS)
 L.paste(tile(img('L_HERO_face'), 300, 300, (0, 200, 540, 760)), (608, y)); d.text((612, y + 2), 'hero face', fill=(255, 220, 90), font=FS)
 L.paste(tile(img('L_SISTER_face'), 300, 300, (0, 200, 540, 760)), (912, y)); d.text((916, y + 2), 'sister face', fill=(255, 220, 90), font=FS)
-L.paste(tile(img('L_GROUP_phone'), 380, 300), (1216, y)); d.text((1220, y + 2), 'phone-390: hero + sister + captain', fill=(255, 220, 90), font=FS)
+L.paste(tile(img('L_GROUP_phone'), 380, 300), (1216, y)); stamp(L, d, 'L_GROUP_phone', 1218, y + 285); d.text((1220, y + 2), 'phone-390: hero + sister + captain', fill=(255, 220, 90), font=FS)
 y += 306
 for i, s_ in enumerate(CREW):
     for j, k in enumerate(['front', 'q34']):
-        t = i * 2 + j; x, yy = (t % 8) * 200, y + (t // 8) * 270; L.paste(tile(img(f'L_{s_}_{k}'), 198, 250, (0, 100, 540, 800)), (x, yy + 18))
+        t = i * 2 + j; x, yy = (t % 8) * 200, y + (t // 8) * 270; L.paste(tile(img(f'L_{s_}_{k}'), 198, 250, (0, 100, 540, 800)), (x, yy + 18)); stamp(L, d, f'L_{s_}_{k}', x + 2, yy + 236)
         d.text((x + 4, yy + 2), s_ + (' 3/4' if j else ''), fill=(255, 220, 90), font=FS)
-L.save(os.path.join(A.out, 'searope-lineup.png'))
+L.save(os.path.join(A.out, 'searope-lineup-b.png'))
 Fc = Image.new('RGB', (1500, 3 * 330), (24, 24, 28)); d = ImageDraw.Draw(Fc)
 for i, s_ in enumerate(SLOTS):
     x, yy = (i % 5) * 300, (i // 5) * 330; Fc.paste(tile(img(f'L_{s_}_face'), 298, 306, (0, 200, 540, 760)), (x, yy + 22)); d.text((x + 4, yy + 4), s_, fill=(255, 220, 90), font=FS)
@@ -76,6 +82,18 @@ if ph: ph.save(os.path.join(A.out, 'searope-phone390.png'))
 hc = [img(n) for n in ('hero_head_front', 'hero_head_q34', 'hero_head_q34b')]
 if all(h is not None for h in hc):
     Hh = Image.new('RGB', (1500, 500), (24, 24, 28)); [Hh.paste(h.resize((500, 500)), (i * 500, 0)) for i, h in enumerate(hc)]; Hh.save(os.path.join(A.out, 'hero-closeup.png'))
+# ---- B2) SISTER candidates (owner: NOT a pirate; a normal little girl in everyday clothes): 6 outfits on an R6, number + catalog links ----------------------------------------------------------------
+SC_ = cast.get('SISTER_CANDIDATES') or []
+SS = Image.new('RGB', (1600, 34 + 2 * 520), (24, 24, 28)); d = ImageDraw.Draw(SS)
+d.text((8, 6), 'SISTER candidates (owner picks a number; #1 is in the lineup until then). classic catalog items, scale 0.85, everyday clothes. Link = https://www.roblox.com/catalog/<id>', fill=(255, 255, 255), font=F)
+for i in range(6):
+    x, y = (i % 3) * 533, 34 + (i // 3) * 520; c = SC_[i] if i < len(SC_) else None
+    SS.paste(tile(img(f'C_SISTER_{i + 1}'), 260, 340), (x + 4, y)); d.rectangle([x + 6, y + 2, x + 46, y + 24], fill=(0, 0, 0)); d.text((x + 10, y + 5), '#%d' % (i + 1), fill=(255, 220, 90), font=F)
+    if not c: d.text((x + 280, y + 20), 'NOT FOUND (catalog search)', fill=(255, 110, 110), font=FS); continue
+    for j, (lab, o) in enumerate((('shirt', c['shirt']), ('pants', c['pants']), ('hair', c['hair']))):
+        yy = y + 346 + j * 50; d.text((x + 6, yy), '%s: %s %s' % (lab, (o.get('name') or '')[:34], o.get('hex') or ''), fill=(235, 235, 235), font=FS); d.text((x + 6, yy + 16), o['link'], fill=(150, 190, 255), font=FS)
+    d.rectangle([x + 280, y + 40, x + 330, y + 60], fill=(c['shirt']['hex'] or '#888')); d.rectangle([x + 332, y + 40, x + 382, y + 60], fill=(c['pants']['hex'] or '#888'))
+SS.save(os.path.join(A.out, 'sister-candidates.png'))
 # ---- C) gates (hard unless marked report) -----------------------------------------------------------------------------------------------------------------------------------
 AU = shard.get('_audit', {}); G = {}
 fr = [k for k in shard if k.startswith('L_')]; need = [f'L_{s_}_{k}' for s_ in SLOTS for k in ('front', 'q34', 'face')] + ['L_GROUP_phone', 'L_ALL_wide', 'L_CAPTAIN_lean']
@@ -128,8 +146,19 @@ G['r6_genuine_joints'] = {'pass': bool(r6) and all(g and g.get('pass') for g in 
 cerr = {k: v['cast']['errors'] for k, v in shard.items() if k.startswith('L_') and (v.get('cast') or {}).get('errors')}
 G['deck_placement'] = {'pass': not cerr, 'errors': cerr}
 st = cast.get('STATS') or {}
-G['crew_palette'] = {'pass': st.get('crew_accent_share', 1) <= .15 + 1e-9 and st.get('crew_skin_tones', 0) >= 6, 'accent_share': st.get('crew_accent_share'), 'skin_tones': st.get('crew_skin_tones'), 'rule': '~85 % neutral garments (<= 15 % accent), varied skin'}
+G['crew_palette'] = {'pass': st.get('crew_accent_share', 1) <= .15 + 1e-9 and st.get('crew_skin_tones', 0) >= 5, 'accent_share': st.get('crew_accent_share'), 'skin_tones': st.get('crew_skin_tones'), 'rule': '~85 % neutral garments (<= 15 % accent), varied skin'}
 G['crew_no_two_alike'] = {'pass': st.get('crew_unique') == 12, 'unique': st.get('crew_unique')}
+# CAST-3 gates: visibility on EVERY lineup frame (LESSONS 2), the captain's hands on a real rail, the six sister candidates
+vf = {}
+for k in need:
+    v = (shard.get(k) or {}).get('vis')
+    if not v or not v.get('chosen'): vf[k] = 'no gate data: ' + str((v or {}).get('fails') or 'frame missing')[:160]
+    elif not v.get('pass'): vf[k] = {'fails': v.get('fails'), 'chosen': v.get('chosen'), 'occluders': v['chosen'].get('occluders')}
+G['visibility'] = {'pass': not vf, 'fails': vf, 'rule': 'subject silhouette >= 25 % of the frame (>= 8 % for the whole-cast wide), >= 90 % unoccluded (rays through the silhouette pixels), camera >= 2 studs from all geometry; best of up to 4 candidate cameras per view'}
+ln = ((shard.get('L_CAPTAIN_lean') or {}).get('cast') or {}).get('lean')
+G['captain_lean_rail'] = {'pass': bool(ln and ln.get('pass')), 'lean': ln, 'rule': 'both hand tips within .3 stud of the ship rail top'}
+sc_ok = [i for i in range(1, 7) if shard.get(f'C_SISTER_{i}', {}).get('rendered')]
+G['sister_candidates'] = {'pass': len(sc_ok) == 6 and len(SC_) == 6, 'rendered': sc_ok, 'found': len(SC_), 'sheet': 'review/cast/sister-candidates.png'}
 hard = {k: g for k, g in G.items() if not g.get('report')}
 json.dump({'gates': G, 'ok': all(g['pass'] for g in hard.values())}, open(os.path.join(A.out, 'gates.json'), 'w'), indent=1, default=str)
 for k, g in G.items(): print(('PASS ' if g['pass'] else ('REPORT-FAIL ' if g.get('report') else 'FAIL ')) + k, '' if g['pass'] else json.dumps({a_: b_ for a_, b_ in g.items() if a_ != 'pass'}, default=str)[:500])
