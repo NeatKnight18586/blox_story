@@ -387,10 +387,16 @@
   {
    "id": "F1",
    "at": 0,
-   "move": "static-drift",
+   "move": "push",
    "duration": 9.563,
    "size": "wide",
    "sea": true,
+   "arrivals": [
+    1.66,
+    3.66,
+    5.9,
+    8.74
+   ],
    "mood": "awe",
    "see": [],
    "vo": "Every night, the sea takes one rope. Whoever's on the other end is gone. Tonight, it's my little sister's rope. Our whole town is ships, roped together in a spiral.",
@@ -423,10 +429,18 @@
   {
    "id": "F2",
    "at": 9.563,
-   "move": "static-drift",
+   "move": "push",
    "duration": 11.472,
    "size": "close",
    "sea": true,
+   "arrivals": [
+    0.657,
+    2.217,
+    4.657,
+    6.897,
+    8.297,
+    10.417
+   ],
    "mood": "fun",
    "see": [],
    "vo": "Babies sleep in nets. Their first word is \"tight.\" A wedding is two families tying their ships together. Dinner comes ship to ship on the washing line. School is knot class. Every kid ties perfect knots blindfolded.",
@@ -460,10 +474,14 @@
   {
    "id": "F3a",
    "at": 21.035,
-   "move": "static-drift",
+   "move": "push",
    "duration": 3.322,
    "size": "ecu",
    "sea": true,
+   "arrivals": [
+    0.305,
+    2.545
+   ],
    "mood": "comedy",
    "see": [],
    "vo": "I tie the worst knot on the whole sea. Mine always slips.",
@@ -493,10 +511,14 @@
   {
    "id": "F3b",
    "at": 24.357,
-   "move": "static-drift",
+   "move": "push",
    "duration": 2.573,
    "size": "ecu",
    "sea": true,
+   "arrivals": [
+    0.783,
+    1.863
+   ],
    "mood": "comedy",
    "see": [],
    "vo": "My little sister ties the best one. We call her Minnow.",
@@ -526,10 +548,16 @@
   {
    "id": "F4",
    "at": 26.93,
-   "move": "static-drift",
+   "move": "push",
    "duration": 4.672,
    "size": "ecu",
    "sea": true,
+   "arrivals": [
+    1.29,
+    2.09,
+    3.126,
+    4.006
+   ],
    "mood": "emotion",
    "see": [],
    "vo": "Every night, she tugs our rope twice. \"Still here?\" I tug back twice. \"Still tied.\"",
@@ -561,10 +589,14 @@
   {
    "id": "F5",
    "at": 31.602,
-   "move": "static-drift",
+   "move": "push",
    "duration": 2.929,
    "size": "close",
    "sea": true,
+   "arrivals": [
+    0.654,
+    2.174
+   ],
    "mood": "emotion",
    "see": [],
    "vo": "Minnow has one wish. To see what's past the fog.",
@@ -594,10 +626,15 @@
   {
    "id": "F6",
    "at": 34.531,
-   "move": "static-drift",
+   "move": "push",
    "duration": 5.879,
    "size": "wide",
    "sea": true,
+   "arrivals": [
+    1.725,
+    2.585,
+    4.805
+   ],
    "mood": "tension",
    "see": [],
    "vo": "Every dusk, the Knotmaster checks every knot. \"Tight knots, safe ships,\" he says. Nobody looks over the side at night.",
@@ -628,10 +665,15 @@
   {
    "id": "F7",
    "at": 40.41,
-   "move": "static-drift",
+   "move": "push",
    "duration": 4.199,
    "size": "close",
    "sea": true,
+   "arrivals": [
+    1.246,
+    2.286,
+    3.206
+   ],
    "mood": "emotion",
    "see": [],
    "vo": "Some mornings, one rope hangs loose. A ship is gone. We say it sailed on.",
@@ -662,10 +704,16 @@
   {
    "id": "F8",
    "at": 44.609,
-   "move": "static-drift",
+   "move": "push",
    "duration": 5.707,
    "size": "wide",
    "sea": true,
+   "arrivals": [
+    1.207,
+    2.687,
+    3.527,
+    4.727
+   ],
    "mood": "emotion",
    "see": [],
    "vo": "On clear nights, a new star blinks on the horizon. Nobody counts them. I do. One star for every ship.",
@@ -697,10 +745,14 @@
   {
    "id": "F9a",
    "at": 50.316,
-   "move": "static-drift",
+   "move": "push",
    "duration": 3.462,
    "size": "ecu",
    "sea": true,
+   "arrivals": [
+    1.5,
+    2.82
+   ],
    "mood": "tension",
    "see": [],
    "vo": "This morning, Minnow's knot was picked half open. The Knotmaster tied it tighter.",
@@ -730,10 +782,14 @@
   {
    "id": "F9b",
    "at": 53.778,
-   "move": "static-drift",
+   "move": "push",
    "duration": 3.071,
    "size": "close",
    "sea": true,
+   "arrivals": [
+    1.198,
+    2.598
+   ],
    "mood": "tension",
    "see": [],
    "vo": "So tonight, I do the one thing nobody does. I look over the side.",
@@ -763,10 +819,17 @@
   {
    "id": "F10",
    "at": 56.849,
-   "move": "static-drift",
+   "move": "push",
    "duration": 6.917,
    "size": "ecu",
    "sea": true,
+   "arrivals": [
+    0.282,
+    2.366,
+    4.406,
+    5.126,
+    5.886
+   ],
    "mood": "awe",
    "see": [],
    "vo": "An eye looks back. It's bigger than our whole town. A tentacle curls around Minnow's rope. It isn't pulling. It's untying.",
@@ -799,10 +862,16 @@
   {
    "id": "F11",
    "at": 63.766,
-   "move": "static-drift",
+   "move": "push",
    "duration": 7.987,
    "size": "wide",
    "sea": true,
+   "arrivals": [
+    0.969,
+    3.449,
+    4.569,
+    6.849
+   ],
    "mood": "awe",
    "see": [],
    "vo": "Under us, the water is turning. At midnight, the middle of our spiral starts to sink. A whirlpool opens under the oldest ships. We circle down, rope by rope.",
@@ -834,10 +903,13 @@
   {
    "id": "F12a",
    "at": 71.753,
-   "move": "static-drift",
+   "move": "push",
    "duration": 1.614,
    "size": "close",
    "sea": true,
+   "arrivals": [
+    0
+   ],
    "mood": "tension",
    "see": [],
    "vo": "\"Tighter!\" the Knotmaster shouts.",
@@ -866,10 +938,14 @@
   {
    "id": "F12b",
    "at": 73.367,
-   "move": "static-drift",
+   "move": "push",
    "duration": 2.402,
    "size": "ecu",
    "sea": true,
+   "arrivals": [
+    0.248,
+    1.768
+   ],
    "mood": "tension",
    "see": [],
    "vo": "The tentacle tugs at Minnow's knot. It won't open.",
@@ -899,10 +975,13 @@
   {
    "id": "F12c",
    "at": 75.769,
-   "move": "static-drift",
+   "move": "push",
    "duration": 1.426,
    "size": "close",
    "sea": true,
+   "arrivals": [
+    0.406
+   ],
    "mood": "tension",
    "see": [],
    "vo": "She ties the best knot on the sea.",
@@ -931,10 +1010,13 @@
   {
    "id": "F12d",
    "at": 77.195,
-   "move": "static-drift",
+   "move": "push",
    "duration": 1.729,
    "size": "wide",
    "sea": true,
+   "arrivals": [
+    1.1
+   ],
    "mood": "tension",
    "see": [],
    "vo": "Her ship tips toward the middle.",
@@ -963,10 +1045,17 @@
   {
    "id": "F13",
    "at": 78.924,
-   "move": "static-drift",
+   "move": "push",
    "duration": 6.924,
    "size": "close",
    "sea": true,
+   "arrivals": [
+    0.211,
+    1.529,
+    3.531,
+    4.811,
+    6.251
+   ],
    "mood": "awe",
    "see": [],
    "vo": "I count the stars one more time. Forty-one. Forty-one ships. All lit. The sea never took a ship. It only ever took the rope.",
@@ -999,10 +1088,15 @@
   {
    "id": "F14a",
    "at": 85.848,
-   "move": "static-drift",
+   "move": "push",
    "duration": 4.069,
    "size": "ecu",
    "sea": true,
+   "arrivals": [
+    0,
+    1.247,
+    2.226
+   ],
    "mood": "tension",
    "see": [],
    "vo": "I cut Minnow's knot. I tie mine instead. The worst knot on the whole sea.",
@@ -1033,10 +1127,13 @@
   {
    "id": "F14b",
    "at": 89.917,
-   "move": "static-drift",
+   "move": "push",
    "duration": 0.679,
    "size": "close",
    "sea": true,
+   "arrivals": [
+    0
+   ],
    "mood": "tension",
    "see": [],
    "vo": "\"Pull!\"",
@@ -1065,10 +1162,13 @@
   {
    "id": "F14c",
    "at": 90.596,
-   "move": "static-drift",
+   "move": "push",
    "duration": 0.746,
    "size": "close",
    "sea": true,
+   "arrivals": [
+    0
+   ],
    "mood": "tension",
    "see": [],
    "vo": "She pulls.",
@@ -1097,10 +1197,16 @@
   {
    "id": "F14d",
    "at": 91.342,
-   "move": "static-drift",
+   "move": "push",
    "duration": 5.669,
    "size": "ecu",
    "sea": true,
+   "arrivals": [
+    0,
+    3.004,
+    3.684,
+    5.004
+   ],
    "mood": "tension",
    "see": [],
    "vo": "It slips. Her ship spins free, past the whirlpool, into the fog. Two tugs. Then the rope goes slack.",
@@ -1132,10 +1238,18 @@
   {
    "id": "F15",
    "at": 97.011,
-   "move": "static-drift",
+   "move": "push",
    "duration": 8.791,
    "size": "wide",
    "sea": true,
+   "arrivals": [
+    1.935,
+    2.401,
+    4.015,
+    4.519,
+    6.735,
+    7.895
+   ],
    "mood": "comedy",
    "see": [],
    "vo": "I run ship to ship, tying my knot on every rope. \"Pull!\" The whole town lets go. Except the Knotmaster. His knot is too good. I tie him a bad one.",
@@ -1169,10 +1283,16 @@
   {
    "id": "F16",
    "at": 105.802,
-   "move": "static-drift",
+   "move": "push",
    "duration": 8.036,
    "size": "wide",
    "sea": true,
+   "arrivals": [
+    1.064,
+    2.344,
+    4.984,
+    6.864
+   ],
    "mood": "payoff",
    "see": [],
    "vo": "Our spiral opens like a flower. The whirlpool closes behind us. Every night, the sea took one rope. Tonight, we gave it all of them.",
