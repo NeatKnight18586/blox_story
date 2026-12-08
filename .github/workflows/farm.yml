@@ -593,22 +593,23 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/farm-setup
         with: {render: 'false'}
-      - name: Fetch the beanie hero items + the pirate catalog (key route), pick the cast, number the candidates
+      - name: CAST-2 fetch the hero parts (asset_loaded), import the Creator Store models (paced, 429 back-off), remix the cast, scan for scripts
         env: {ROBLOX_API_KEY: '${{ secrets.ROBLOX_API_KEY }}'}
         run: |
           mkdir -p renders/castprep review/cast; pip install --break-system-packages pillow numpy >/dev/null 2>&1 || pip install pillow numpy
-          node scripts/v2/roblox-fetch.js --report renders/castprep/fetch.json | tail -5 || true
-          node scripts/v2/roblox-fetch.js --pirates --report renders/castprep/pirates.json | tail -12
-          python3 scripts/v2/cast-pick.py | tee renders/castprep/pick.txt
-          ls assets/roblox | head; du -sh assets/roblox
-      - name: Save the cache under the exact farm key (the shards restore it; D6, never committed)
+          node scripts/v2/roblox-fetch.js --cast --report renders/castprep/fetch.json | tail -6
+          node scripts/v2/roblox-fetch.js --store --report renders/castprep/store.json | tail -20
+          python3 -I scripts/v2/cast-remix.py | tee renders/castprep/remix.txt
+          node scripts/v2/noscripts.js --out renders/castprep/noscripts.json
+          ls assets/roblox | head; ls assets/roblox/store | wc -l; du -sh assets/roblox
+      - name: Save the cache under this run's own key (the shards restore exactly this one; CAST-1 risk = a stale cache under an existing key)
         uses: actions/cache/save@v4
         with:
           path: assets/roblox
-          key: roblox-${{ hashFiles('data/roblox.json', 'scripts/v2/roblox-fetch.js', 'scripts/v2/roblox-tse-models.py') }}
-      - name: Stage cast/searope.json + the owner's list
+          key: roblox-cast-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Stage cast/searope.json + sources + recipes + the prep reports
         if: always()
-        run: mkdir -p out && cp --parents cast/searope.json review/cast/pirate-candidates.md review/cast/pirate-candidates.json renders/castprep/*.txt out/ 2>/dev/null || true; ls -R out | head
+        run: mkdir -p out && cp --parents cast/searope.json review/cast/sources.json review/cast/crew-recipes.md renders/castprep/*.json renders/castprep/*.txt out/ 2>/dev/null || true; ls -R out | head -20
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: castprep-out, path: out, retention-days: 3}
@@ -645,6 +646,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - name: Restore EXACTLY the castprep cache (hard fail on a miss, no stale cache, no fallback)
+        uses: actions/cache/restore@v4
+        with:
+          path: assets/roblox
+          key: roblox-cast-${{ github.run_id }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
       - uses: actions/download-artifact@v4
         with: {name: castprep-out, path: art-cp}
       - name: Cast data + catalog list into the tree; ship cache + ocean bake; render this shard
@@ -673,17 +681,18 @@ jobs:
         with: {name: castprep-out, path: art-cp}
       - name: Join the shards; sheets (<= 1600 px); gates; tests; D6
         run: |
-          mkdir -p renders/cj review/cast; rc=0; cp -a art-cp/cast/. cast/ ; cp art-cp/review/cast/* review/cast/ 2>/dev/null || true
+          mkdir -p renders/cj review/cast renders/castprep; rc=0; cp -a art-cp/cast/. cast/ ; cp art-cp/review/cast/* review/cast/ 2>/dev/null || true; cp -a art-cp/renders/castprep/. renders/castprep/ 2>/dev/null || true
           for d in art-c/castshard-*/; do n=$(basename "$d"); cp "$d"*.png renders/cj/ 2>/dev/null || true; cp "$d"shard.json renders/cj/$n.json 2>/dev/null || true; done
           echo "frames joined: $(ls renders/cj/*.png | wc -l)"
-          python3 scripts/v2/cast-join.py --dir renders/cj --out review/cast | tee review/cast/cast.txt || rc=1
-          node --test tests/v2/hatfit.test.js tests/v2/cast5.test.js tests/v2/cand.test.js tests/v2/herobody.test.js 2>&1 | tail -12 | tee -a review/cast/cast.txt || rc=1
+          python3 scripts/v2/cast-join.py --dir renders/cj --out review/cast --prep renders/castprep | tee review/cast/cast.txt || rc=1
+          node --test tests/v2/store6.test.js tests/v2/hatfit.test.js tests/v2/cast5.test.js tests/v2/cand.test.js tests/v2/herobody.test.js 2>&1 | tail -12 | tee -a review/cast/cast.txt || rc=1
+          { npm test > renders/npmtest.txt 2>&1 && echo "PASS npm test"; } | tee -a review/cast/cast.txt || { echo "FAIL npm test"; tail -20 renders/npmtest.txt; rc=1; } | tee -a review/cast/cast.txt
           node tests/roblox-tracked.js | tee -a review/cast/cast.txt || rc=1
           node scripts/v2/farminputs.js stamp cast || true
           exit $rc
       - name: Stage the results (artifact root = the repo root)
         if: always()
-        run: mkdir -p out && cp --parents review/cast/* review/cast/.inputs-cast cast/searope.json out/ 2>/dev/null || true; ls -R out | head -12
+        run: mkdir -p out && cp --parents review/cast/* review/cast/.inputs-cast cast/searope.json out/ 2>/dev/null || true; ls -R out | head -20
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: cast-out, path: out, retention-days: 3}

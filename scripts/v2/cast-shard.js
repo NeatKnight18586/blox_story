@@ -19,14 +19,17 @@ const cam = (id, kind) => { const k = SLOTS.indexOf(id), pr = isPr(id), c = {on:
   if (kind === 'q34') return pr ? {...c, yaw: 140, dist: 17, el: 6, up: 3.4, fov: 38} : {...c, yaw: 140, dist: 10.5, el: 5, up: 3.6, fov: 36};
   return {...c, yaw: 168, dist: 5.2, el: 3, up: 4.7, fov: 26}; };   // face close-up
 const FR = [];
-for (const id of SLOTS) for (const kind of ['front', 'q34', 'face']) FR.push({id: `L_${id}_${kind}`, char: id, frame: 20, spec: spec({seaCast: {only: [id]}, fleet: {cam: cam(id, kind)}})});
-FR.push({id: 'L_GROUP_phone', char: 'GROUP', frame: 20, size: [390, 693], spec: spec({seaCast: {only: PR, group: PR}, fleet: {cam: {on: 'crew', k: 0, yaw: 180, dist: 19, el: 4, up: 3.2, fov: 40, light: 'dusk', azOff: 55}}})});
-FR.push({id: 'L_ALL_wide', char: 'ALL', frame: 20, spec: spec({seaCast: {}, fleet: {cam: {on: 'deck', u: 0, v: 0, h: 4, dist: 46, el: 22, yaw: 200, fov: 40, light: 'dusk', azOff: 55}}})});
-const cache = 'assets/roblox/pirates.json', items = existsSync(cache) ? JSON.parse(readFileSync(cache, 'utf8')).items.filter(r => r.ok) : [];
-const BASE = {tier: 'hero', body: 'v5', hair: null, faceStyle: 'v6', build: 'adult_m', scale: 1, skin: '#D9A98B', face: 'neutral'};
-const entryOf = r => r.kind === 'shirt' || r.kind === 'tshirt' ? {preset: BASE, shirt: r.id} : r.kind === 'pants' ? {preset: BASE, pants: r.id} : {preset: BASE, hat: {id: r.id, scale: 1, lift: 0}, hatFit: {solve: false}};
-const CF = items.map(r => ({n: r.n, r, view: r.kind === 'shirt' || r.kind === 'pants' || r.kind === 'tshirt' ? 'body' : 'head'}));
-const tasks = [...FR.map(f => ({t: 'frame', f})), ...CF.map(c => ({t: 'cand', c}))], mine = tasks.filter((x, i) => i % sn === si && (!only.length || only.includes(x.f?.id ?? 'c' + x.c.n)));
+// CAST-2: the store6 kit (genuine R6, strict: a missing asset is a hard FAIL naming its ids), actors turned to the camera (yaw 180: CAST-1 showed their backs), the captain's named poses
+const CAPPOSE = {front: 'stand', q34: 'hatTip', face: 'stand'}, SC = (x = {}) => ({kit: 'store6', strict: true, yaw: 180, ...x});
+for (const id of SLOTS) for (const kind of ['front', 'q34', 'face']) FR.push({id: `L_${id}_${kind}`, char: id, frame: 20, spec: spec({seaCast: SC({only: [id], ...(id === 'KNOTMASTER' ? {poses: {KNOTMASTER: CAPPOSE[kind]}} : {})}), fleet: {cam: cam(id, kind)}})});
+FR.push({id: 'L_CAPTAIN_lean', char: 'KNOTMASTER', frame: 20, spec: spec({seaCast: SC({only: ['KNOTMASTER'], poses: {KNOTMASTER: 'lean'}}), fleet: {cam: cam('KNOTMASTER', 'q34')}})});
+FR.push({id: 'L_GROUP_phone', char: 'GROUP', frame: 20, size: [390, 693], spec: spec({seaCast: SC({only: PR, group: PR}), fleet: {cam: {on: 'crew', k: 0, yaw: 180, dist: 19, el: 4, up: 3.2, fov: 40, light: 'dusk', azOff: 55}}})});
+// CAST-1 L_ALL_wide failed in seawire atOf ('deck' needs C.hL.xz): orbit the hero's crew spot instead
+FR.push({id: 'L_ALL_wide', char: 'ALL', frame: 20, spec: spec({seaCast: SC({}), fleet: {cam: {on: 'crew', k: 0, up: 2, dist: 46, el: 22, yaw: 200, fov: 40, light: 'dusk', azOff: 55}}})});
+// B) SOURCES: every imported Creator Store model AS-IS (cast/searope.json SOURCES = its whole recipe, written by cast-remix.py), front + 3/4, through the fixture (?pack=0, strict)
+const CASTF = existsSync('cast/searope.json') ? JSON.parse(readFileSync('cast/searope.json', 'utf8')) : {CAST: {}, SOURCES: {}};
+const CF = Object.values(CASTF.SOURCES ?? {}).flatMap(e => [{n: e.n, r: e, view: 'body', angle: 0, tag: 'f'}, {n: e.n, r: e, view: 'body', angle: 40, tag: 'q'}]);
+const tasks = [...FR.map(f => ({t: 'frame', f})), ...CF.map(c => ({t: 'cand', c}))], mine = tasks.filter((x, i) => i % sn === si && (!only.length || only.includes(x.f?.id ?? `S_${x.c.n}_${x.c.tag}`)));
 mkdirSync(out, {recursive: true}); mkdirSync('stories/sea-rope/smoke', {recursive: true});
 const server = await startServer(process.cwd()), browser = await launch(), res = {};
 const b64 = u => Buffer.from(u.split(',')[1], 'base64');
@@ -36,22 +39,22 @@ const wireSea = async f => { const rel = `stories/sea-rope/smoke/cast_${f.id}.js
     for (let k = 0; k < 2; k++) await p.evaluate(([n, w, h]) => window.__episode.renderFrameSea(n, w, h), [f.frame, w, h]);
     const r = await p.evaluate(([n, w, h]) => window.__episode.renderFrameSea(n, w, h), [f.frame, w, h]), png = b64(await p.evaluate(() => document.querySelector('canvas').toDataURL('image/png')));
     writeFileSync(`${out}/${f.id}.png`, png);
-    const cast = await p.evaluate(() => { const c = window.__episode.sea?.cast; return c ? {errors: c.errors, group: c.group ?? null, slots: c.slots, report: c.report} : null; });
+    const cast = await p.evaluate(() => { const c = window.__episode.sea?.cast; return c ? {errors: c.errors, group: c.group ?? null, slots: c.slots, report: c.report, assetFails: c.assetFails ?? null} : null; });
     res[f.id] = {rendered: png.length > w * h / 50, bytes: png.length, ms: Math.round(r.ms), errors: errors.slice(0, 3), cast, seaErrors: await p.evaluate(() => window.__episode.sea?.errors ?? null)};
   } catch (e) { res[f.id] = {rendered: false, error: String(e.message).slice(0, 300), errors: errors.slice(0, 3)}; }
   console.log(f.id, JSON.stringify({...res[f.id], cast: undefined})); await p.close(); rmSync(rel, {force: true}); };
 let fx = null;
 const fixture = async () => { if (fx) return fx; fx = await browser.newPage({viewport: {width: 480, height: 640}}); fx.on('pageerror', e => (res._fixtureErrors ??= []).push(e.message)); await fx.goto(`${server.url}/engine/fixtures/cast/index.html?pack=0`); await fx.waitForFunction(() => window.__cast, null, {timeout: 600000}); return fx; };
-const cand = async ({n, r, view}) => { const id = 'C_' + String(n).padStart(3, '0'); try { const p = await fixture(), rep = await p.evaluate(e => window.__cast.show({entry: e, name: 'c'}), entryOf(r)); const png = b64(await p.evaluate(v => window.__cast.png(v, v === 'head' ? 25 : 0, 480, 640), view));
-    writeFileSync(`${out}/${id}.png`, png); res[id] = {rendered: png.length > 4000, n, id: r.id, name: r.name, kind: r.kind, rep: {missing: rep.head?.missing ?? [], cloth: rep.cloth ?? null, hatFit: rep.head?.hatFit ?? null}, audit: await p.evaluate(() => window.__cast.audit())};
-  } catch (e) { res[id] = {rendered: false, n, error: String(e.message).slice(0, 300)}; } console.log(id, res[id].rendered); };
+const cand = async ({n, r, view, angle, tag}) => { const id = `S_${String(n).padStart(2, '0')}_${tag}`; try { const p = await fixture(), rep = await p.evaluate(e => window.__cast.show({entry: e, name: 's', strict: true}), r); const png = b64(await p.evaluate(([v, a]) => window.__cast.png(v, a, 480, 640), [view, angle]));
+    writeFileSync(`${out}/${id}.png`, png); res[id] = {rendered: png.length > 4000, n, id: r.id, name: r.name, rep: {assets: rep.assets ?? null, missing: rep.head?.missing ?? [], weapons: rep.weapons ?? [], r6: rep.r6 ?? null}, audit: tag === 'f' ? await p.evaluate(() => window.__cast.audit()) : null};
+  } catch (e) { res[id] = {rendered: false, n, id: r.id, error: String(e.message).slice(0, 400)}; } console.log(id, res[id].rendered, res[id].error ?? ''); };
 // the character audits (surface gate, face visibility, saturation on flat grey): one set per shard 0 only (cheap, deterministic)
 const audits = async () => { const f = JSON.parse(readFileSync('cast/searope.json', 'utf8')), hero = JSON.parse(readFileSync('cast/hero.json', 'utf8')), p = await fixture(); res._audit = {};
-  for (const id of SLOTS) { const e = id === 'HERO' ? heroCastEntry(hero) : f.CAST[id];   // CAST-2 A: the HERO block (CAST-1 passed the whole file = a bare default body) if (!e || e.missing) { res._audit[id] = {missing: e?.missing ?? 'no entry'}; continue; }
-    try { const rep = await p.evaluate(x => window.__cast.show({entry: x, name: 'a'}), e); res._audit[id] = {audit: await p.evaluate(() => window.__cast.audit()), sat: await p.evaluate(() => window.__cast.satStats()), skin: e.preset?.skin};
+  for (const id of SLOTS) { const e = id === 'HERO' ? {...heroCastEntry(hero), kit: 'store6', rig: 'r6genuine'} : f.CAST[id]; /* CAST-2 A: the HERO block (CAST-1 passed the whole file = a bare default body) */ if (!e || e.missing) { res._audit[id] = {missing: e?.missing ?? 'no entry'}; continue; }
+    try { const rep = await p.evaluate(x => window.__cast.show({entry: x, name: 'a', strict: true}), e); res._audit[id + '_rep'] = {assets: rep.assets ?? null, weapons: rep.weapons ?? [], r6: rep.r6 ?? null, captain: rep.captain ?? null}; res._audit[id] = {audit: await p.evaluate(() => window.__cast.audit()), sat: await p.evaluate(() => window.__cast.satStats()), skin: e.preset?.skin};
       if (id === 'HERO') for (const [v, a, k] of [['head', 0, 'hero_head_front'], ['head', 35, 'hero_head_q34'], ['head', -35, 'hero_head_q34b']]) writeFileSync(`${out}/${k}.png`, b64(await p.evaluate(([v, a]) => window.__cast.png(v, a, 640, 640), [v, a])));
     } catch (er) { res._audit[id] = {error: String(er.message).slice(0, 300)}; } } };
 for (const t of mine) { if (t.t === 'frame') await wireSea(t.f); else await cand(t.c); }
-if (si === 0 && !only.length && existsSync('cast/searope.json')) await audits();
+if (si === 0 && (!only.length || only.includes('audits')) && existsSync('cast/searope.json')) await audits();
 writeFileSync(`${out}/shard.json`, JSON.stringify(res, null, 1)); await browser.close(); server.close?.();
 const bad = Object.entries(res).filter(([k, r]) => !k.startsWith('_') && (!r.rendered || r.errors?.length)); if (bad.length) console.log('PROBLEMS', JSON.stringify(bad).slice(0, 1500)); process.exit(mine.length ? 0 : 1);

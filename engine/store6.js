@@ -12,7 +12,7 @@
 import {buildCastActor, AssetMissing, assetNeeds} from './cast5.js';
 
 // ---- pure: the rest slots (our axes: the actor faces +z, the character's LEFT is +x) -------------------------------------------------------------------------------
-export const REST = {maxFromDown: 40,
+export const REST = {maxFromDown: 40, maxLen: {sword: 1.9, pistol: 1.1, dagger: .9},   // a weapon longer than its slot is scaled down to it (reported): a 4-stud tool sword would drag on the deck
   slots: {sword: {at: [1.08, -.78, .05], tip: [.18, -1, -.42]},     // sheathed on the character's left hip, tip down and back
           pistol: {at: [-1.08, -.72, .12], tip: [-.08, -1, .1]},   // holstered on the right hip, muzzle straight down
           dagger: {at: [.48, -.92, .56], tip: [.12, -1, .08]}}};    // in the belt, front left, tip down
@@ -84,8 +84,8 @@ export async function buildStoreCastActor(T, base, entry, {name = 'cast', loadIt
     const tip0 = ax ? new T.Vector3(-ax.dir[0], ax.dir[1], -ax.dir[2]) : new T.Vector3(0, -1, 0), grip = ax?.grip ? new T.Vector3(-ax.grip[0], ax.grip[1], -ax.grip[2]) : new T.Vector3();
     for (const c of inner.children) c.position.sub(grip);
     const holder = new T.Group(); holder.name = 'weapon_rest:' + w.kind; holder.add(inner); holder.quaternion.setFromUnitVectors(tip0.normalize(), new T.Vector3(...pl.tip));
-    if (w.scale) holder.scale.setScalar(w.scale); holder.position.set(...pl.at); a.parts.torso.add(holder); a.weapons.push({holder, kind: w.kind, tipLocal: tip0.clone()});
-    rep.weapons.push({key: w.key, kind: w.kind, parent: 'torso', slot: pl.at}); }
+    const len = ax?.length ?? 0, fit = len > (REST.maxLen[w.kind] ?? 1.9) ? (REST.maxLen[w.kind] ?? 1.9) / len : 1; holder.scale.setScalar((w.scale ?? 1) * fit); holder.position.set(...pl.at); a.parts.torso.add(holder); a.weapons.push({holder, kind: w.kind, tipLocal: tip0.clone()});
+    rep.weapons.push({key: w.key, kind: w.kind, parent: 'torso', slot: pl.at, length: len || null, scaled: +fit.toFixed(3)}); }
   if (entry.captain) { const {dressCaptain} = await import('./captain6.js'); rep.captain = await dressCaptain(T, base, a, entry.captain, {loadItem}); }
   a.root.updateMatrixWorld(true);
   return {a, rep};
