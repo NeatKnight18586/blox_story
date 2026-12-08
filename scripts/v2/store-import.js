@@ -7,6 +7,7 @@
 // Pure core: digestCharacter(roots, ctx) with ctx = {meshOf(id), texture(id), bake(mesh, opts), digestParts(parts, frameCF), store} (node-tested with fakes: tests/v2/store6.test.js).
 // Network: storeFetch(M, report, helpers) paces the key route (store.pace.ms) and retries 429 with the store.pace.retry429 back-off.
 
+export const STORE_V = 2;   // digest version: a cached digest of another version is re-made
 export const R6_PARTS = {'Head': 'head', 'Torso': 'torso', 'Right Arm': 'leftArm', 'Left Arm': 'rightArm', 'Right Leg': 'leftLeg', 'Left Leg': 'rightLeg'};   // Roblox name → our part (our actors face +z: the character's RIGHT is our -x 'left*' slot)
 export const R15_MARKERS = ['UpperTorso', 'LowerTorso', 'LeftUpperArm', 'RightUpperArm', 'LeftUpperLeg'];
 export const CHAR_MESH_PART = {0: 'head', 1: 'torso', 2: 'rightArm', 3: 'leftArm', 4: 'rightLeg', 5: 'leftLeg'};   // CharacterMesh.BodyPart (LeftArm = 2 → the character's left = our +x 'rightArm')
@@ -115,7 +116,12 @@ export async function digestCharacter(id, roots, ctx) {
     const parts = []; const w = l => l.forEach(y => { if (y.props.CFrame && sizeOf(y.props) && /Part$|Operation$/.test(y.className)) parts.push(y); w(y.children); }); x.props.CFrame && sizeOf(x.props) ? parts.push(x) : null; w(x.children);
     if (!parts.length) continue;
     const allNames = [nameOf(x), ...parts.map(nameOf)].join(' '), wk = weaponKind(allNames, S.weaponWords);
-    if (!wk) { out.loose.push({name: nameOf(x), cls: x.className, parts: parts.length}); continue; }
+    if (!wk) {   // a loose part welded on the head / torso (a hat or belt built as plain parts, e.g. #1's hat): an accessory of that part, as worn; anything else is listed only
+      const at = nearest(parts[0].props.CFrame), fr = frames[at];
+      if ((at === 'head' || at === 'torso') && parts.length <= 40 && fr && Math.hypot(...parts[0].props.CFrame.pos.map((v, i) => v - fr.pos[i])) < 3.5) {
+        const it = await ctx.digestParts(parts, fr, {key: `s${id}_${++k}`, name: nameOf(x), why: `${id} loose ${at} piece`});
+        if (it.ok) { out.accessories.push({key: it.key, name: nameOf(x), part: at, attachment: 'welded', weapon: null, ok: true, tris: it.tris, size: it.size, colorHex: it.colorHex ?? null}); continue; } }
+      out.loose.push({name: nameOf(x), cls: x.className, parts: parts.length, near: at}); continue; }
     const grip = (parts.find(p => nameOf(p) === 'Handle') ?? parts[0]).props.CFrame, part = x.className === 'Tool' ? 'leftArm' : nearest(grip), frame = frames[part] ?? T0;
     const it = await ctx.digestParts(parts, frame, {key: `s${id}_${++k}`, name: nameOf(x), why: `${id} weapon`, grip});
     out.weapons.push({key: it.key, name: nameOf(x), part, weapon: wk, source: x.className === 'Tool' ? 'tool' : 'worn part', ok: it.ok, tris: it.tris, size: it.size, rest: longAxis(it.pos ?? [], it.grip ?? null), why: it.why ?? null}); }
@@ -131,13 +137,13 @@ export async function storeFetch(M, report, H) {
   const S = M.store, rows = [], excluded = new Set(S.excluded.map(e => e.id));
   for (const mdl of S.models) {
     if (excluded.has(mdl.id)) { rows.push({...mdl, ok: false, why: 'excluded by the owner'}); continue; }
-    const cached = H.exists(`store/${mdl.id}.json`) ? H.readJson(`store/${mdl.id}.json`) : null; if (cached?.ok) { rows.push(summary(mdl, cached)); continue; }
+    const cached = H.exists(`store/${mdl.id}.json`) ? H.readJson(`store/${mdl.id}.json`) : null; if (cached?.ok && cached.v === STORE_V) { rows.push(summary(mdl, cached)); continue; }
     const bytes = await H.getAsset(mdl.id, {why: 'store model'});
     if (!bytes) { rows.push({...mdl, ok: false, why: 'not downloadable: ' + JSON.stringify(H.lastLog())}); continue; }
     let roots; try { roots = H.parseRoots(bytes); } catch (e) { rows.push({...mdl, ok: false, why: 'parse: ' + e.message}); continue; }
     const {roots: clean, dropped} = stripTree(roots, S.dropClasses), det = await H.details(mdl.id);
     const ctx = {store: S, meshOf: H.meshOf, texture: H.texture, bake: H.bake, digestParts: async (parts, frame, o) => { const it = await H.bakeParts(parts, frame, o); if (it.ok) H.writeJson(`items/${it.key}.json`, it.item); return it; }};
-    const d = await digestCharacter(mdl.id, clean, ctx); Object.assign(d, {n: mdl.n, role: mdl.role, storeName: det?.name ?? mdl.name ?? d.name, creator: det?.creator ?? null, dropped, scriptsImported: 0});
+    const d = await digestCharacter(mdl.id, clean, ctx); Object.assign(d, {v: STORE_V, n: mdl.n, role: mdl.role, storeName: det?.name ?? mdl.name ?? d.name, creator: det?.creator ?? null, dropped, scriptsImported: 0});
     if (mdl.check === 'no-injury') { const names = []; const w = l => l.forEach(x => { names.push(nameOf(x)); w(x.children); }); w(clean); names.push(det?.name ?? '', det?.desc ?? '');
       d.injury = injuryHits(names, S.injuryWords); d.poolOk = false; d.poolWhy = d.injury.length ? 'blood / injury words: ' + d.injury.join('; ') : 'owner checks it AS-IS on sources.png first (kept out of the crew pool)'; }
     // the clothing templates as item digests (items/<templateId>.json, the format engine/cast5.js clothe() loads)

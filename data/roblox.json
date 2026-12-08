@@ -1010,7 +1010,12 @@
    "gash",
    "bandage",
    "stab",
-   "cut "
+   "cut ",
+   "ferid",
+   "herid",
+   "sangue",
+   "sangre",
+   "machucad"
   ],
   "weaponWords": {
    "sword": [
