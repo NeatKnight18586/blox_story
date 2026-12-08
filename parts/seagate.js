@@ -1,0 +1,61 @@
+// parts/seagate.js — CAST-3 VISIBILITY GATE + camera candidates + open deck spots + rail lean (opt-in, mounted by parts/seawire.js `cam.gate`, parts/seacast.js `cfg.open` / `cfg.lean`).
+// LESSONS 2: every review frame passes the gate: subject silhouette >= 25 % of the frame (>= 8 % for a crowd / fleet wide), >= 90 % of its pixels unoccluded (depth test = a ray through
+// every sampled silhouette pixel must hit the subject first), camera >= 2 studs from all geometry (26 rays, double-sided: a camera inside a wall / mast reads 0). A failing view is REPORTED
+// with its numbers (the join fails the gate), never switched off. PURE helpers (verdict / score / pickBest / candidates / openSpotGrid) are node-tested with fakes (tests/v2/seagate.test.js).
+export const RULE = {sil: .25, unocc: .9, clear: 2};
+export const WIDE_RULE = {sil: .08, unocc: .9, clear: 2};
+
+// ---- pure ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+export function verdict(m, rule = RULE) {
+  const fails = []; if (!(m.sil >= rule.sil)) fails.push(`silhouette ${(100 * (m.sil ?? 0)).toFixed(1)} % < ${100 * rule.sil} %`);
+  if (!(m.unocc >= rule.unocc)) fails.push(`unoccluded ${(100 * (m.unocc ?? 0)).toFixed(1)} % < ${100 * rule.unocc} %`);
+  if (!(m.clear >= rule.clear)) fails.push(`camera ${(m.clear ?? 0).toFixed(2)} studs from geometry < ${rule.clear}`);
+  return {pass: !fails.length, fails};
+}
+export const score = m => (m.unocc ?? 0) * Math.min(m.sil ?? 0, .5) + .02 * Math.min(m.clear ?? 0, 4);
+// passing candidates first (best score), else the best score of the failing ones (it is still REPORTED as failing)
+export function pickBest(list, rule = RULE) {
+  if (!list.length) return null; const rated = list.map(c => ({...c, v: verdict(c.m, rule)})); const pass = rated.filter(c => c.v.pass), pool = pass.length ? pass : rated;
+  return pool.reduce((a, b) => (score(b.m) > score(a.m) ? b : a)); }
+// the first n candidate cameras (yaw offsets x distance scales x elevation steps) that pass `quickOk(yaw, el, dist)` (free sight line + clearance), nearest to the asked camera first
+export function candidates(base, {quickOk, n = 4, offs = [0, 25, -25, 50, -50, 80, -80, 110, -110, 140, -140, 180], scales = [1, .85, .7, .55], dEls = [0, 8, 16]}) {
+  const out = []; for (const k of scales) for (const dEl of dEls) for (const o of offs) { if (out.length >= n) return out; const y = base.yaw + o, e = base.el + dEl, d = base.dist * k; if (quickOk(y, e, d)) out.push({yaw: y, el: e, dist: d, off: o, scale: k}); }
+  return out; }
+// an open 3 x 3 stud spot: nothing between the floor and `top` studs above it in any of the grid cells (blocked(x, z, y0, y1) = the fleet world's column test)
+export function openSpotGrid(blocked, x, y, z, {half = 1.5, step = .75, lo = .25, top = 6.5} = {}) {
+  for (let dx = -half; dx <= half + 1e-9; dx += step) for (let dz = -half; dz <= half + 1e-9; dz += step) if (blocked(x + dx, z + dz, y + lo, y + top)) return false;
+  return true; }
+// shoulder angle (degrees from hanging down) that puts the hand tips at the rail top: tipY = shoulderY - L cos(a)
+export function leanAngle(shoulderY, railY, armLen) { const c = (shoulderY - railY) / armLen; return Math.abs(c) <= 1 ? Math.acos(c) * 180 / Math.PI : null; }
+// the facing of an actor that stands side-on to the rail: the hull-frame yaw (deg) that turns its forward (+z) toward +x (side = +1) or -x (side = -1)
+export const faceSide = side => side * 90;
+
+// ---- browser (needs three) -----------------------------------------------------------------------------------------------------------------------------------------------
+export const visChain = o => { for (let p = o; p; p = p.parent) if (p.visible === false) return false; return true; };
+const DIRS = (() => { const d = []; for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) for (const z of [-1, 0, 1]) if (x || y || z) { const L = Math.hypot(x, y, z); d.push([x / L, y / L, z / L]); } return d; })();
+// distance from a point to the nearest visible non-subject mesh within `far` (26 rays, materials double-sided so that a camera INSIDE a closed wall reads ~0); Infinity = clear
+export function clearance(T, group, P, mine, far = 2) {
+  const mats = new Set(); group.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (m) mats.add(m); }); const side = new Map([...mats].map(m => [m, m.side])); for (const m of mats) m.side = T.DoubleSide;
+  const rc = new T.Raycaster(); rc.near = 0; rc.far = far; let best = Infinity;
+  try { for (const d of DIRS) { rc.set(P, new T.Vector3(...d)); for (const h of rc.intersectObject(group, true)) { if (!h.object.isMesh || !visChain(h.object) || mine(h.object)) continue; best = Math.min(best, h.distance); break; } } }
+  finally { for (const [m, s] of side) m.side = s; }
+  return best; }
+// is the straight line head -> camera free of visible non-subject meshes (ignoring the last .4 stud at the head)
+export function sightFree(T, group, G, P, mine) {
+  const dir = P.clone().sub(G), far = dir.length(), rc = new T.Raycaster(); rc.set(G, dir.normalize()); rc.near = 0; rc.far = far;
+  return !rc.intersectObject(group, true).some(h => h.distance < far - .4 && h.object.isMesh && visChain(h.object) && !mine(h.object)); }
+// silhouette + occlusion of `roots` as seen by `camera` (already aimed, aspect set): a mask render (subject meshes alone on their own layer, white on clear) at 1/4 size, then one ray through each of <= `samples` mask pixels
+export function measureView(T, {renderer, scene, camera, group}, roots, w, h, {samples = 160} = {}) {
+  const rw = Math.max(32, Math.round(w / 4)), rh = Math.max(32, Math.round(h / 4)), meshes = [], mineSet = new Set();
+  for (const r of roots) r.traverse(o => { if (o.isMesh && visChain(o)) { meshes.push(o); mineSet.add(o); } });
+  const rt = new T.WebGLRenderTarget(rw, rh), buf = new Uint8Array(rw * rh * 4), prev = {rt: renderer.getRenderTarget(), mat: scene.overrideMaterial, bg: scene.background, fog: scene.fog, lay: camera.layers.mask, col: renderer.getClearColor(new T.Color()), al: renderer.getClearAlpha(), au: renderer.shadowMap.autoUpdate, aspect: camera.aspect};
+  const saved = meshes.map(o => o.layers.mask), ov = new T.MeshBasicMaterial({color: 0xffffff});
+  try { camera.aspect = w / h; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); meshes.forEach(o => o.layers.set(5)); camera.layers.set(5); scene.overrideMaterial = ov; scene.background = null; scene.fog = null; renderer.shadowMap.autoUpdate = false;
+    renderer.setClearColor(0x000000, 0); renderer.setRenderTarget(rt); renderer.clear(); renderer.render(scene, camera); renderer.readRenderTargetPixels(rt, 0, 0, rw, rh, buf); }
+  finally { meshes.forEach((o, i) => { o.layers.mask = saved[i]; }); camera.layers.mask = prev.lay; scene.overrideMaterial = prev.mat; scene.background = prev.bg; scene.fog = prev.fog; renderer.shadowMap.autoUpdate = prev.au; renderer.setRenderTarget(prev.rt); renderer.setClearColor(prev.col, prev.al); camera.aspect = prev.aspect; camera.updateProjectionMatrix(); rt.dispose(); ov.dispose(); }
+  const px = []; let n = 0; for (let j = 0; j < rh; j++) for (let i = 0; i < rw; i++) if (buf[(j * rw + i) * 4 + 3] > 128) { n++; px.push([i, j]); }
+  const sil = n / (rw * rh); if (!n) return {sil: 0, unocc: 0, samples: 0, occluders: []};
+  const step = Math.max(1, Math.floor(px.length / samples)), rc = new T.Raycaster(), occ = {}; let seen = 0, blocked = 0; camera.updateMatrixWorld(true);
+  for (let k = 0; k < px.length; k += step) { const [i, j] = px[k]; rc.setFromCamera({x: (i + .5) / rw * 2 - 1, y: (j + .5) / rh * 2 - 1}, camera); seen++;
+    const f = rc.intersectObject(group, true).find(q => q.object.isMesh && visChain(q.object)); if (f && !mineSet.has(f.object)) { blocked++; const nm = f.object.name || f.object.parent?.name || f.object.material?.name || 'mesh'; occ[nm] = (occ[nm] ?? 0) + 1; } }
+  return {sil: +sil.toFixed(4), unocc: +(1 - blocked / seen).toFixed(4), samples: seen, occluders: Object.entries(occ).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => k + ' x' + v)}; }

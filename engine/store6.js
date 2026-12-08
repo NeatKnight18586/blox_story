@@ -52,6 +52,13 @@ export function storeNeeds(entry) {
 }
 
 // ---- browser ------------------------------------------------------------------------------------------------------------------------------------------------------------------
+// resolves null when the texture's image is decoded and not black all over, else the reason (pure of three: only reads t.image)
+export async function textureReady(t, {timeout = 30000} = {}) {
+  const t0 = Date.now(); while (!t.image && Date.now() - t0 < timeout) await new Promise(r => setTimeout(r, 25));
+  const im = t.image; if (!im) return 'not loaded (timeout / 404)'; if (!(im.width > 0)) return 'empty image';
+  try { const c = document.createElement('canvas'); c.width = c.height = 24; const g = c.getContext('2d'); g.drawImage(im, 0, 0, 24, 24); const d = g.getImageData(0, 0, 24, 24).data; let seen = 0, lum = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 128) { seen++; lum += (d[i] + d[i + 1] + d[i + 2]) / 765; }
+    if (seen > 20 && lum / seen < .035) return 'black all over'; } catch (e) { return null; }
+  return null; }
 const storeCache = new Map();
 export async function loadStore(base, id) { const k = String(id); if (!storeCache.has(k)) storeCache.set(k, fetch(new URL(`assets/roblox/store/${k}.json`, base)).then(r => (r.ok ? r.json() : null)).catch(() => null)); return storeCache.get(k); }
 // GENUINE ASSETS ONLY: a store digest must be a real import (version stamp), a store piece must carry source 'store' (the importer's own mark): a local test stand-in never loads here, it FAILS (asset_loaded)
@@ -71,8 +78,11 @@ export async function buildStoreCastActor(T, base, entry, {name = 'cast', loadIt
   rep.assets = {need: need.map(n => n.role + ':' + n.id), missing: missing.map(n => n.role + ':' + n.id)};
   if (entry.rig === 'r6genuine') rep.r6 = await genuineR6(T, base, a, body, entry);
   const {meshGeometry, robloxTexture} = await import('./roblox.js');
-  const piece = (it, role) => { const g = new T.Group(); g.name = role + ':' + it.id;
-    for (const m of it.meshes ?? (it.mesh ? [{...it.mesh, tex: it.tex, color: it.color}] : [])) { const map = robloxTexture(T, base, m.tex);
+  // CAST-3 2: a piece's texture is AWAITED (the TextureLoader is async: a texture not yet uploaded draws BLACK = the black squares on the crew chests of CAST-2); a texture that never loads, or that is
+  // black all over, is a hard FAIL naming its file (asset_loaded), never a black block
+  const texFails = [];
+  const piece = async (it, role) => { const g = new T.Group(); g.name = role + ':' + it.id;
+    for (const m of it.meshes ?? (it.mesh ? [{...it.mesh, tex: it.tex, color: it.color}] : [])) { const map = robloxTexture(T, base, m.tex); if (map) { const why = await textureReady(map); if (why) texFails.push({id: `${role}:${it.id} texture ${m.tex?.file ?? m.tex?.id}: ${why}`, role: 'texture'}); }
       const mat = new T.MeshPhysicalMaterial({color: map ? 0xffffff : new T.Color().setRGB(...(m.color ?? [.5, .5, .5]), T.SRGBColorSpace), map, roughness: .58, metalness: 0, specularIntensity: .3, alphaTest: map ? .5 : 0, side: T.DoubleSide});
       mat.name = 'roblox-' + role + ':' + it.id; mat.userData.roblox = {role: role === 'weapon' ? 'prop' : 'accessory', id: it.id}; const mesh = new T.Mesh(meshGeometry(T, m), mat); mesh.castShadow = mesh.receiveShadow = true; g.add(mesh); }
     return g; };
@@ -82,13 +92,14 @@ export async function buildStoreCastActor(T, base, entry, {name = 'cast', loadIt
   // weapons at REST (C): torso-parented, tip down; the import's own grip + long axis orient them
   rep.weapons = []; a.weapons = [];
   for (const w of entry.weapons ?? []) { const it = got[need.findIndex(n => n.id === String(w.key))]; if (!it) continue;
-    const g = piece(it, 'weapon'), pl = restPlacement(w.kind), ax = w.rest ?? null, inner = g;
+    const g = await piece(it, 'weapon'), pl = restPlacement(w.kind), ax = w.rest ?? null, inner = g;
     // our axes: the importer's tip dir (Roblox axes) with x, z negated; grip moved to the anchor
     const tip0 = ax ? new T.Vector3(-ax.dir[0], ax.dir[1], -ax.dir[2]) : new T.Vector3(0, -1, 0), grip = ax?.grip ? new T.Vector3(-ax.grip[0], ax.grip[1], -ax.grip[2]) : new T.Vector3();
     for (const c of inner.children) c.position.sub(grip);
     const holder = new T.Group(); holder.name = 'weapon_rest:' + w.kind; holder.add(inner); holder.quaternion.setFromUnitVectors(tip0.normalize(), new T.Vector3(...pl.tip));
     const len = ax?.length ?? 0, fit = len > (REST.maxLen[w.kind] ?? 1.9) ? (REST.maxLen[w.kind] ?? 1.9) / len : 1; holder.scale.setScalar((w.scale ?? 1) * fit); holder.position.set(...pl.at); a.parts.torso.add(holder); a.weapons.push({holder, kind: w.kind, tipLocal: tip0.clone()});
     rep.weapons.push({key: w.key, kind: w.kind, parent: 'torso', slot: pl.at, length: len || null, scaled: +fit.toFixed(3)}); }
+  rep.assets.textures = {failed: texFails.map(f => f.id)}; if (texFails.length) { if (strict) throw new AssetMissing(name, texFails); rep.assets.missing.push(...texFails.map(f => f.role + ':' + f.id)); }
   if (entry.captain) { const {dressCaptain} = await import('./captain6.js'); rep.captain = await dressCaptain(T, base, a, entry.captain, {loadItem}); }
   a.root.updateMatrixWorld(true);
   return {a, rep};

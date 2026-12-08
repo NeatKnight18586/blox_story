@@ -11,16 +11,18 @@ export const SLOTS = ['HERO', 'SISTER', 'CREW01', 'CREW02', 'KNOTMASTER', 'CREW0
 export function pickSpots(xz, fits, n, {us = null, vs = null, spacings = [6, 5, 4.2, 3.4]} = {}) {
   const U = us ?? Array.from({length: 19}, (_, i) => -.9 + i * .1), V = vs ?? [0, .12, -.12, .24, -.24, .36, -.36, .48, -.48, .6, -.6];
   const cand = []; for (const v of V) for (const u of U) { const [x, z] = xz(u, v), f = fits(x, z, 0); if (f) cand.push({...f, u, v}); }
-  for (const sp of spacings) { const out = []; for (const c of [...cand].sort((a, b) => Math.abs(a.v) - Math.abs(b.v) || a.u - b.u)) if (out.every(o => Math.hypot(o.x - c.x, o.z - c.z) >= sp)) out.push(c); if (out.length >= n) return {spots: out.slice(0, n), spacing: sp, candidates: cand.length}; }
-  return {spots: [], spacing: 0, candidates: cand.length};
+  for (const sp of spacings) { const out = []; for (const c of [...cand].sort((a, b) => Math.abs(a.v) - Math.abs(b.v) || a.u - b.u)) if (out.every(o => Math.hypot(o.x - c.x, o.z - c.z) >= sp)) out.push(c); if (out.length >= n) return {spots: out.slice(0, n), spacing: sp, candidates: cand.length, cand}; }
+  return {spots: [], spacing: 0, candidates: cand.length, cand};
 }
 export async function mountSeaCast(T, FX, SEA, spec, base) {
   const C = FX.core, cfg = spec.seaCast, rep = {errors: [], report: {}, slots: SLOTS.slice()};
   const file = await (await fetch(new URL(cfg.file ?? 'cast/searope.json', base))).json(), hero = await (await fetch(new URL('cast/hero.json', base))).json();
   if (cfg.faces !== 'drawn') { try { rep.pack = await (await import('../engine/facepack.js')).loadFacePack(base); } catch (e) { rep.errors.push('face pack: ' + e.message); } }
   const entryOf = id => (id === 'HERO' ? {...heroCastEntry(hero), ...(cfg.kit === 'store6' ? {kit: 'store6', rig: file.CAST?.HERO?.rig ?? 'r6genuine'} : {})} : file.CAST[id]);
-  const captain = cfg.poses ? await (await fetch(new URL('cast/captain.json', base))).json() : null;   // CAST-2 F: named captain poses (cfg.poses = {slot: poseName})
-  const place = pickSpots((u, v) => C.hero.md.xz(u, v), (x, z, ry) => C.figFits(C.hero.md, x, z, ry), SLOTS.length); rep.spots = place.spots.length; rep.spacing = place.spacing; rep.candidates = place.candidates;
+  const captain = cfg.poses || cfg.lean ? await (await fetch(new URL('cast/captain.json', base))).json() : null;   // CAST-2 F: named captain poses (cfg.poses = {slot: poseName})
+  // CAST-3 (opt-in cfg.open): a spot must be OPEN: a clear 3 x 3 stud footprint with nothing between the floor and 6.5 studs above it (no wheel, mast, wall, crate beside the figure)
+  const {openSpotGrid} = await import('./seagate.js'), openFits = (x, z, ry) => { const f = C.figFits(C.hero.md, x, z, ry); return f && (!cfg.open || openSpotGrid((xx, zz, y0, y1) => C.blocked(C.hero.md, xx, zz, y0, y1), f.x, f.y, f.z)) ? f : null; };
+  const place = pickSpots((u, v) => C.hero.md.xz(u, v), openFits, SLOTS.length); rep.spots = place.spots.length; rep.spacing = place.spacing; rep.candidates = place.candidates;
   if (place.spots.length < SLOTS.length) { rep.errors.push(`deck: only ${place.spots.length} of ${SLOTS.length} spots fit`); }
   // the stand-in crew of the hero deck goes away (their materials stay in crewMats; the figures are simply removed)
   for (const cr of C.hero.crew) cr.fig?.parent?.remove(cr.fig); C.hero.crew.length = 0;
@@ -34,9 +36,34 @@ export async function mountSeaCast(T, FX, SEA, spec, base) {
     a.root.position.set(spot.x, spot.y, spot.z); a.root.rotation.y = (cfg.yaw ?? 0) * Math.PI / 180; C.hero.group.add(a.root); C.hero.crew.push({x: spot.x, y: spot.y, z: spot.z, footErr: spot.footErr, fig: a.root, id}); actors[id] = a; if (only && !only.has(id)) a.root.visible = false;
     if (cfg.poses?.[id] && entry.captain) { const {captainPose} = await import('../engine/captain6.js'); r.pose = captainPose(a, cfg.poses[id], captain.poses); }
     if (a.weapons?.length) { const {weaponsAtRest} = await import('../engine/store6.js'); r.weaponsRest = weaponsAtRest(T, a); } }
-  if (cfg.group?.length) {   // the three principals side by side next to the hero's spot (the phone-390 frame), each spot checked with figFits
-    const h0 = C.hero.crew[0], ids = cfg.group, gap = cfg.gap ?? 3.1, xs = ids.map((_, i) => (i - (ids.length - 1) / 2) * gap); let ok = true;
-    ids.forEach((id, i) => { const x = h0.x + xs[i], f = C.figFits(C.hero.md, x, h0.z, 0); if (!f) { ok = false; rep.errors.push('group: no spot for ' + id); return; } const a = actors[id]; if (!a) return; a.root.visible = true; a.root.position.set(f.x, f.y, f.z); const cr = C.hero.crew.find(c => c.id === id); if (cr) { cr.x = f.x; cr.y = f.y; cr.z = f.z; } });
+  if (cfg.group?.length) {   // the principals side by side (the phone-390 frame): CAST-3 searches the OPEN spots for a row where every figure fits (open 3 x 3, same floor height), nearest the hero's own spot first
+    const h0 = C.hero.crew[0], ids = cfg.group, gap = cfg.gap ?? 3.1, xs = ids.map((_, i) => (i - (ids.length - 1) / 2) * gap); let ok = false, row = null;
+    const rowAt = (cx, cz) => { const fs = xs.map(dx => openFits(cx + dx, cz, 0)); return fs.every(Boolean) && Math.max(...fs.map(f => f.y)) - Math.min(...fs.map(f => f.y)) < .3 ? fs : null; };
+    row = rowAt(h0.x, h0.z); if (!row) for (const c of [...(place.cand ?? [])].sort((a, b) => Math.hypot(a.x - h0.x, a.z - h0.z) - Math.hypot(b.x - h0.x, b.z - h0.z))) { row = rowAt(c.x, c.z); if (row) break; }
+    if (!row) rep.errors.push('group: no open row of ' + ids.length + ' spots'); else { ok = true; ids.forEach((id, i) => { const f = row[i], a = actors[id]; if (!a) return; a.root.visible = true; a.root.position.set(f.x, f.y, f.z); const cr = C.hero.crew.find(c => c.id === id); if (cr) { cr.x = f.x; cr.y = f.y; cr.z = f.z; } }); }
     rep.group = {ids, ok}; }
+  if (cfg.lean) await leanOnRail(T, C, rep, actors, cfg.lean, captain);   // CAST-3: the captain leans on a REAL rail, both hands on its top
   SEA.cast = {actors, slots: SLOTS.slice(), report: rep.report, ...rep}; return SEA.cast;
+}
+
+// CAST-3 6: the captain leans on the ship's own rail (C.railAt = the top of the rail found in the hull's geometry), side-on to it facing outboard; the shoulder angle is SOLVED so the hand tips land on the rail top, the
+// body is moved so they sit over it, and the result is MEASURED (ray from each hand tip straight down: the rail top must be within .3 stud below it). A missing rail / unreachable height is rep.errors, never a pretend lean.
+//   cfg.lean {id: 'KNOTMASTER', u: .3, side: 1}
+async function leanOnRail(T, C, rep, actors, L, captain) {
+  const id = L.id ?? 'KNOTMASTER', a = actors[id], cr = C.hero.crew.find(c => c.id === id); if (!a || !cr) { rep.errors.push('lean: no actor ' + id); return; }
+  const {captainPose} = await import('../engine/captain6.js'), {leanAngle, faceSide, visChain} = await import('./seagate.js'), side = L.side ?? 1;
+  let rail = null; for (const u of [L.u ?? .3, .25, .35, .2, .4, .15, .45, .1, .5, 0, -.1, -.2, -.3]) { const r = C.railAt(C.hero.md, u, side); if (r?.how === 'rail') { rail = {...r, u}; break; } }
+  if (!rail) { rep.errors.push('lean: no rail found on side ' + side); return; }
+  const f = C.walk(C.hero.md, rail.x - side * 1.6, rail.z); if (!f) { rep.errors.push('lean: no walkable deck beside the rail at z=' + rail.z.toFixed(1)); return; }
+  a.root.visible = true; a.root.rotation.y = faceSide(side) * Math.PI / 180; a.root.position.set(f.x, f.y, f.z); cr.x = f.x; cr.y = f.y; cr.z = f.z;
+  const hands = () => { a.root.updateMatrixWorld(true); return ['leftArm', 'rightArm'].map(k => { const part = a.parts[k], pv = new T.Vector3(); a.pivots[k === 'leftArm' ? 'leftShoulder' : 'rightShoulder'].getWorldPosition(pv); let best = null, bd = -1;
+    part.traverse(o => { if (!o.isMesh) return; const pos = o.geometry.attributes.position, v = new T.Vector3(); for (let i = 0; i < pos.count; i += 3) { v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld); const d = v.distanceTo(pv); if (d > bd) { bd = d; best = v.clone(); } } }); return {tip: best, shoulder: pv, len: bd}; }); };
+  const pose = th => captainPose(a, 'lean', {...captain.poses, lean: {...captain.poses.lean, rootPitch: 0, pivots: {leftShoulder: [-th, 0, -4], rightShoulder: [-th, 0, 4], head: [-8, 0, 0]}}});
+  const railW = C.hero.group.localToWorld(new T.Vector3(rail.x, rail.y, rail.z)); let best = null;
+  for (let th = 20; th <= 120; th += 4) { pose(th); const H = hands(), err = Math.abs(H[0].tip.y - railW.y - .03); if (!best || err < best.err) best = {th, err}; }
+  pose(best.th); let H = hands(); const mid = H[0].tip.clone().add(H[1].tip).multiplyScalar(.5), railTarget = C.hero.group.localToWorld(new T.Vector3(rail.x - side * .05, rail.y, rail.z)), mv = C.hero.group.worldToLocal(mid.clone()), tg = C.hero.group.worldToLocal(railTarget.clone());
+  a.root.position.x += tg.x - mv.x; cr.x = a.root.position.x; H = hands();
+  const rc = new T.Raycaster(), gaps = H.map(h => { const o = h.tip.clone(); o.y += .35; rc.set(o, new T.Vector3(0, -1, 0)); rc.far = 1; const hit = rc.intersectObject(C.hero.group, true).find(q => q.object.isMesh && visChain(q.object) && !(() => { for (let p = q.object; p; p = p.parent) if (p === a.root) return true; return false; })()); return hit ? +(hit.distance - .35).toFixed(3) : null; });
+  rep.lean = {id, rail: {x: +rail.x.toFixed(2), y: +rail.y.toFixed(2), z: +rail.z.toFixed(2), u: rail.u, side}, shoulderDeg: best.th, angleErr: +best.err.toFixed(3), handGaps: gaps, pass: gaps.every(g => g != null && Math.abs(g) <= .3), rule: 'both hand tips within .3 stud of the rail top'};
+  if (!rep.lean.pass) rep.errors.push('lean: hands do not touch the rail ' + JSON.stringify(gaps));
 }
