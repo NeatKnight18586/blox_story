@@ -23,7 +23,6 @@ COAT = re.compile(r'captain|coat|admiral|commodore|tailcoat|frock|jacket', re.I)
 HAT_WORDS = re.compile(r'hat|bandana|bandanna|cap|beanie|headband|scarf|kerchief|hood|turban|helmet|beret', re.I)
 HAIR_WORDS = re.compile(r'hair|ponytail|braid|bun|dread|curl|mane|afro|bob\b|locks', re.I)
 FACE_ACC = re.compile(r'eyepatch|eye patch|patch|beard|mustache|moustache|monocle|glasses|goatee', re.I)
-SKINS = ['#F2CDB0', '#E3B9A2', '#D9A98B', '#C68C6A', '#B07D5B', '#8D5A3B', '#6E4530', '#F5D7BF', '#A86E4E', '#E8C4A6', '#7E5038', '#CFA083']
 FACES = [('neutral', .45), ('happy', .2), ('determined', .14), ('smug', .1), ('worried', .06), ('sad', .05)]
 
 def H(*a): return int(hashlib.sha1('|'.join(map(str, a)).encode()).hexdigest()[:8], 16)
@@ -78,6 +77,17 @@ h = HERO['HERO']; CAST['HERO'] = {'kit': 'store6', 'rig': 'r6genuine', 'hero': T
 if SIS in D: CAST['SISTER'] = whole(D[SIS], {'tier': 'hero', 'body': 'v5', 'build': 'youth', 'age': 11, 'scale': .85, 'face': 'happy', 'faceStyle': 'v6', 'hair': None}, SIS)
 else: CAST['SISTER'] = {'missing': f'store model {SIS} not imported'}
 # KNOTMASTER = THE CAPTAIN
+# SKIN: genuine BodyColors only (head + arms of every pool model, NOT a colour list of ours): crew skin tones are CHOSEN from what the imported characters wear, never invented
+def skin_like(h):
+    if not (isinstance(h, str) and h.startswith('#') and len(h) == 7): return False
+    r, g, b = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]; hh, l, sat = colorsys.rgb_to_hls(r, g, b); return .02 <= hh <= .14 and .18 <= l <= .88 and .15 <= sat <= .9
+SKIN_POOL = []
+for r_ in idx:
+    d_ = D.get(r_['id']) or {}
+    if r_.get('role') == 'pool' and r_.get('poolOk', True):
+        for k_ in ('head', 'leftArm', 'rightArm'):
+            c_ = (d_.get('colors') or {}).get(k_)
+            if skin_like(c_) and c_.upper() not in SKIN_POOL: SKIN_POOL.append(c_.upper())
 pool_ids = [r['id'] for r in idx if r.get('role') == 'pool' and r['id'] in D and r.get('poolOk', True)]
 swords = [(mid, w) for mid in pool_ids + [KNOT] for w in weapons(D[mid]) if w['weapon'] == 'sword']
 if KNOT in D:
@@ -114,7 +124,7 @@ for i in range(12):
     if not shirts and not pants: crew[slot] = {'missing': 'no shirts / pants in the imported pool'}; continue
     for t in range(400):
         sh = pick(shirts, i * 7 + t, 'shirt'); pa = pick(pants, i * 5 + t * 3, 'pants'); ht = pick(hatsP + [None] * max(1, len(hatsP) // 2), i + t * 11, 'hat'); hr = pick(hairP + [None] * (2 * len(hairP) + 2), i + t * 13, 'hair')
-        ex = pick(extraP + [None] * (2 * len(extraP) + 2), i + t * 17, 'extra'); wp = pick(weapP + [None] * len(weapP), i + t * 19, 'weap'); skin = SKINS[(i * 5 + t) % len(SKINS)]
+        ex = pick(extraP + [None] * (2 * len(extraP) + 2), i + t * 17, 'extra'); wp = pick(weapP + [None] * len(weapP), i + t * 19, 'weap'); skin = SKIN_POOL[(i * 5 + t) % len(SKIN_POOL)] if SKIN_POOL else None
         acc = sum(1 for g in (sh, pa) if g and (g[2] or {}).get('accent'))
         key = (sh and sh[1]['id'], pa and pa[1]['id'], ht and ht[1]['key'], ex and ex[1]['key'])
         if key in used or (acc and (acc_g + acc) / (garments + 2) > .15): continue
@@ -138,7 +148,7 @@ for e in CAST.values():
 skins = len({e['preset']['skin'] for k, e in crew.items() if 'preset' in e})
 uniq = len({json.dumps([e.get('shirt'), e.get('pants'), (e.get('hat') or {}).get('id'), [x['id'] for x in e.get('extras', [])]]) for e in crew.values() if 'preset' in e})
 STATS = {'models_ok': len(D), 'pool_models': len(pool_ids), 'hats': len(hatsP), 'hairs': len(hairP), 'extras': len(extraP), 'shirts': len(shirtP), 'pants': len(pantsP), 'weapons': len(weapP),
-         'crew_garments': garments, 'crew_accent_garments': acc_g, 'crew_accent_share': round(acc_g / max(1, garments), 3), 'crew_skin_tones': skins, 'crew_unique': uniq, 'notes': NOTES}
+         'crew_garments': garments, 'crew_accent_garments': acc_g, 'crew_accent_share': round(acc_g / max(1, garments), 3), 'crew_skin_tones': skins, 'skin_pool': SKIN_POOL, 'crew_unique': uniq, 'notes': NOTES}
 SOURCES = {}
 for r in idx:
     if r['id'] in D: SOURCES[str(r['n'])] = {**whole(D[r['id']], {'tier': 'hero', 'body': 'v5', 'build': 'adult_m', 'scale': 1, 'face': 'neutral', 'faceStyle': 'v6', 'hair': None}, r['id']), 'n': r['n'], 'id': r['id'], 'name': r.get('name')}

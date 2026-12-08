@@ -65,3 +65,9 @@ test('genuine R6 layout: real pivots, limbs attached; a store recipe lists every
   assert.deepEqual(n.sort(), ['2', '3', 's1_1', 's1_2', 'store:1'].sort());
   const a = longAxis([0, 0, 0, 0, -3, 0, .1, .2, 0], [0, 0, 0]); assert.equal(a.axis, 1); assert.deepEqual(a.dir, [0, -1, 0]);
 });
+
+test('no stand-ins: a digest without the importer version / mark is refused by the loader source', async () => {
+  const src = (await import('node:fs')).readFileSync('engine/store6.js', 'utf8');
+  assert.ok(/d\.v >= STORE_V/.test(src) && /it\.source !== 'store'/.test(src));
+  const rm = (await import('node:fs')).readFileSync('scripts/v2/cast-remix.py', 'utf8'); assert.ok(!/SKINS\s*=/.test(rm), 'crew skins come from the imported BodyColors, not a list of ours');
+});

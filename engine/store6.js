@@ -54,7 +54,10 @@ export function storeNeeds(entry) {
 // ---- browser ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 const storeCache = new Map();
 export async function loadStore(base, id) { const k = String(id); if (!storeCache.has(k)) storeCache.set(k, fetch(new URL(`assets/roblox/store/${k}.json`, base)).then(r => (r.ok ? r.json() : null)).catch(() => null)); return storeCache.get(k); }
-async function loadNeed(base, n, loadItem) { if (n.id.startsWith('store:')) { const d = await loadStore(base, n.id.slice(6)); return d?.ok ? d : null; } const it = await loadItem(base, n.id); return it?.ok && (it.mesh || it.tex || it.meshes?.length) ? it : null; }
+// GENUINE ASSETS ONLY: a store digest must be a real import (version stamp), a store piece must carry source 'store' (the importer's own mark): a local test stand-in never loads here, it FAILS (asset_loaded)
+const STORE_V = 3, isStorePiece = id => /^s\d+_\d+$/.test(id);
+async function loadNeed(base, n, loadItem) { if (n.id.startsWith('store:')) { const d = await loadStore(base, n.id.slice(6)); return d?.ok && d.v >= STORE_V && d.kind === 'character' ? d : null; }
+  const it = await loadItem(base, n.id); if (!it?.ok || !(it.mesh || it.tex || it.meshes?.length)) return null; if (isStorePiece(n.id) && it.source !== 'store') return null; return it; }
 
 export async function buildStoreCastActor(T, base, entry, {name = 'cast', loadItem, strict = true, pack = null} = {}) {
   if (entry.kit !== 'store6') return buildCastActor(T, base, entry, {name, loadItem, strict, pack});
