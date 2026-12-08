@@ -54,7 +54,7 @@ try {
   }   // P3b: partner meeting marks (engine/acting6.js partnerPlan)
 } finally { await browser.close(); await server.close(); }
 
-const SEAF = !!spec.seaFlights;   // SEA-ROPE (opt-in): every lock ROW is one framing of its flight's single continuous chained move, so length rules count per row; the pan cap and the kids-format moving cap do not apply to a chained sea move (cuts are only where the lock says CUT / whip)
+const SEAF = !!spec.seaFlights; if (SEAF) for (const s of shots) if (s.sea && (spec.seaFlights.find(f => f.id === s.id)?.stops ?? []).some(q => q.who === 'hero')) s.subject ??= 'hero';   // the hero is on screen (a stand-in) in every flight with a hero stop   // SEA-ROPE (opt-in): every lock ROW is one framing of its flight's single continuous chained move, so length rules count per row; the pan cap and the kids-format moving cap do not apply to a chained sea move (cuts are only where the lock says CUT / whip)
 const rowShots = s => { const cuts = (s.rowCuts ?? [0]).map((t, k) => k === 0 ? 0 : Math.max(0, Math.round((t - .1) * fps))); return cuts.map((f0, k) => { const f1 = k + 1 < cuts.length ? cuts[k + 1] : s.frames; return {...s, id: `${s.id}.${k}`, start: s.start + f0, frames: Math.max(1, f1 - f0), duration: Math.max(1, f1 - f0) / fps, move: 'push', stopOf: s.id}; }); };
 const lenShots = SEAF ? shots.flatMap(s => s.sea ? rowShots(s) : [s]) : shots.flatMap(s => spec.format >= 8 && s.flight ? stopShots(s, fps) : [s]);   // L1-FIX (format 8): length rules (shot length, average, mood length) apply per STOP, not per flight
 const hero = spec.hero ?? Object.entries(spec.cast ?? {}).find(([, c]) => c.troupe === 'HERO')?.[0];   // FORMAT_V6 rule 5

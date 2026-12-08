@@ -39,7 +39,8 @@ export const wordOnsets = cues => cues.lines.flatMap(l => l.words.map(w => w.sta
 
 // Voice / episode length per format: format 6 (docs/season1/FORMAT_V6.md, default for new episodes) ends voice + 0.85 s,
 // hard max 125 s, no minimum (never padded); format v5 runs 75–90 s; older formats keep a 100–168 s voice.
-export const lengthRule = (format, variant = 'short') => format === 7 || format === 8 ? {voice: [0, +(MAX_END7[variant] - TAIL7).toFixed(2)], end: [0, MAX_END7[variant]], tail: TAIL7}
+export const lengthRule = (format, variant = 'short') => variant === 'sea' && format === 8 ? {voice: [0, +(MAX_END6 - TAIL).toFixed(2)], end: [0, MAX_END6], tail: TAIL}   // SEA-ROPE (opt-in lengthVariant 'sea'): the format 6 envelope, 125 s hard max, ends voice + 0.85 s
+  : format === 7 || format === 8 ? {voice: [0, +(MAX_END7[variant] - TAIL7).toFixed(2)], end: [0, MAX_END7[variant]], tail: TAIL7}
   : format === 6 ? {voice: [0, +(MAX_END6 - TAIL).toFixed(2)], end: [0, MAX_END6], tail: TAIL}
   : format === 5 ? {voice: [75, 90], end: [75, 90]} : {voice: [100, 168], end: null};
 // FORMAT_V6 rule 5 (pure): the hero's first shot (subject, fit actor or in `see`) starts by 5.0 s.
