@@ -26,6 +26,7 @@ const MANIFEST = arg('--manifest', 'data/roblox.json'), CACHE = arg('--cache', '
 const KEY = process.env.ROBLOX_API_KEY || '';
 const zstd = (b, n) => { if (!zlib.zstdDecompressSync) throw new Error('this Node has no zstd (need ≥ 22.15)'); return new Uint8Array(zlib.zstdDecompressSync(b)); };
 
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 // ---- download routes ------------------------------------------------------------------------------------------------------------
 const log = [];
 export function kindOf(b) {
@@ -34,10 +35,16 @@ export function kindOf(b) {
   if (b[0] === 0x89 && h.slice(1, 4) === 'PNG') return 'png'; if (b[0] === 0xff && b[1] === 0xd8) return 'jpg'; if (h.startsWith('CSGMDL') ) return 'csg'; return 'unknown';
 }
 const unzip = b => (b[0] === 0x1f && b[1] === 0x8b ? new Uint8Array(gunzipSync(b)) : b);
+// CAST-2 B (opt-in, --store): pace the key route (ms between calls) and retry a 429 with a back-off list; off (null) for every other mode
+let PACE = null, lastCall = 0;
 async function viaKey(id) {
   if (!KEY) return {ok: false, why: 'no key'};
   let r;
-  try { r = await fetch(`https://apis.roblox.com/asset-delivery-api/v1/assetId/${id}`, {headers: {'x-api-key': KEY, 'User-Agent': 'blox-story-farm'}}); } catch (e) { return {ok: false, why: 'network ' + e.code}; }
+  for (let k = 0; ; k++) {
+    if (PACE) { const wait = lastCall + PACE.ms - Date.now(); if (wait > 0) await sleep(wait); lastCall = Date.now(); }
+    try { r = await fetch(`https://apis.roblox.com/asset-delivery-api/v1/assetId/${id}`, {headers: {'x-api-key': KEY, 'User-Agent': 'blox-story-farm'}}); } catch (e) { return {ok: false, why: 'network ' + e.code}; }
+    if (!(PACE && r.status === 429 && k < PACE.retry429.length)) break;
+    log.push({id, why: '429 back-off', route: 'key', http: 429, waitMs: PACE.retry429[k]}); await sleep(PACE.retry429[k]); }
   const text = await r.text();
   if (!r.ok) return {ok: false, http: r.status, why: text.replace(/[\r\n]+/g, ' ').slice(0, 160)};
   let info; try { info = JSON.parse(text); } catch { return {ok: false, http: r.status, why: 'not JSON'}; }
@@ -92,6 +99,39 @@ async function texture(id, why) {
 }
 async function meshOf(id, why) { if (!id) return null; const b = await getAsset(id, {why}); if (!b || kindOf(b) !== 'mesh') return null; try { return parseMesh(b); } catch (e) { log.push({id, why, error: 'mesh: ' + e.message}); return null; } }
 
+// CAST-2 B: bake a set of parts (an accessory handle or a weapon's parts) in the frame `frame` (a body part's CFrame) → one item digest (key) holding every piece as a mesh
+// (SpecialMesh FileMesh / MeshPart / union / plain block, cylinder, ball), the concatenated positions (long axis) and the grip point. Scripts / effects never reach here (stripTree).
+function primMesh(shape, size) {   // a unit primitive in the part frame: box (1), ball (0), cylinder along x (2); pos / nrm / uv / idx
+  const pos = [], nrm = [], uv = [], idx = []; const push = (p, n, t) => { pos.push(...p); nrm.push(...n); uv.push(...t); return pos.length / 3 - 1; };
+  if (shape === 0 || shape === 2) { const S = 12, R = shape === 0 ? 6 : 1;
+    if (shape === 2) { for (let i = 0; i <= S; i++) { const a = i / S * Math.PI * 2, y = Math.cos(a) * .5, z = Math.sin(a) * .5; push([-.5 * size[0], y * size[1], z * size[2]], [0, y * 2, z * 2], [0, i / S]); push([.5 * size[0], y * size[1], z * size[2]], [0, y * 2, z * 2], [1, i / S]); }
+      for (let i = 0; i < S; i++) { const a = i * 2; idx.push(a, a + 1, a + 3, a, a + 3, a + 2); }
+      for (const sx of [-1, 1]) { const c = push([sx * .5 * size[0], 0, 0], [sx, 0, 0], [.5, .5]), b = pos.length / 3; for (let i = 0; i <= S; i++) { const a = i / S * Math.PI * 2; push([sx * .5 * size[0], Math.cos(a) * .5 * size[1], Math.sin(a) * .5 * size[2]], [sx, 0, 0], [.5, .5]); } for (let i = 0; i < S; i++) sx > 0 ? idx.push(c, b + i, b + i + 1) : idx.push(c, b + i + 1, b + i); }
+    } else { for (let i = 0; i <= R; i++) for (let j = 0; j <= S; j++) { const th = i / R * Math.PI, ph = j / S * Math.PI * 2, n = [Math.sin(th) * Math.cos(ph), Math.cos(th), Math.sin(th) * Math.sin(ph)]; push(n.map((v, k) => v * .5 * size[k]), n, [j / S, i / R]); }
+      for (let i = 0; i < R; i++) for (let j = 0; j < S; j++) { const a = i * (S + 1) + j, b = a + S + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); } }
+    return {pos, nrm, uv, idx}; }
+  const F = [[[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[-1, 0, 0], [0, 1, 0], [0, 0, -1]], [[0, 1, 0], [0, 0, 1], [1, 0, 0]], [[0, -1, 0], [0, 0, -1], [1, 0, 0]], [[0, 0, 1], [0, 1, 0], [-1, 0, 0]], [[0, 0, -1], [0, 1, 0], [1, 0, 0]]];
+  for (const [n, u, v] of F) { const b = pos.length / 3; for (const [su, sv] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) push([0, 1, 2].map(k => (n[k] + su * u[k] * -1 + sv * v[k]) * .5 * size[k]), n, [(su + 1) / 2, (sv + 1) / 2]); idx.push(b, b + 1, b + 2, b, b + 2, b + 3); }
+  return {pos, nrm, uv, idx};
+}
+const xform = (m, cf) => { const pos = [], nrm = []; for (let i = 0; i < m.pos.length; i += 3) { const q = apply(cf, [m.pos[i], m.pos[i + 1], m.pos[i + 2]]); pos.push(...q.map(r4)); const n = [0, 1, 2].map(r => cf.rot[r * 3] * m.nrm[i] + cf.rot[r * 3 + 1] * m.nrm[i + 1] + cf.rot[r * 3 + 2] * m.nrm[i + 2]); nrm.push(...n.map(r4)); } return {pos, nrm, uv: m.uv, idx: m.idx}; };
+export async function bakeParts(parts, frame, {key, name, why, grip = null}) {
+  const inv = cfInv(frame), meshes = []; let tris = 0, firstTex = null, firstColor = null, missing = [];
+  for (const x of parts) { const p = x.props, size = (p.size || p.Size).slice(), cf = cfMul(inv, p.CFrame), tr = p.Transparency ?? 0; if (tr >= .98) continue;
+    const special = x.children.find(c => c.className === 'SpecialMesh'), mp = x.className === 'MeshPart'; let g = null, tex = null;
+    if (mp || (special && special.props.MeshType === 5)) { const mid = assetId(mp ? (p.MeshId ?? p.MeshContent) : special.props.MeshId), m = mid ? await meshOf(mid, why) : null;
+      if (!m) { missing.push(mid); continue; }
+      g = mp ? bake(m, {fit: size, cf}) : bake(m, {scale: special.props.Scale ?? [1, 1, 1], offset: special.props.Offset ?? [0, 0, 0], cf});
+      const sa = x.children.find(c => c.className === 'SurfaceAppearance'); tex = await texture(sa ? assetId(sa.props.ColorMap) : assetId(mp ? (p.TextureID ?? p.TextureContent) : special.props.TextureId), why + ' texture'); }
+    else { const shape = x.className === 'Part' ? (p.shape ?? p.Shape ?? 1) : 1, sc = special?.props.Scale ?? [1, 1, 1]; g = xform(primMesh(+shape, size.map((s, k) => s * sc[k])), cf); }
+    const color = c3(p); firstTex ??= tex; firstColor ??= color; tris += g.idx.length / 3; meshes.push({name: p.Name ?? x.className, tex, color, ...g}); }
+  const ok = meshes.length > 0 && !missing.length, all = meshes.flatMap(m => m.pos), gp = grip ? apply(inv, grip.pos).map(r4) : null;
+  const B = all.length ? [0, 1, 2].map(k => { let lo = 1e9, hi = -1e9; for (let i = k; i < all.length; i += 3) { lo = Math.min(lo, all[i]); hi = Math.max(hi, all[i]); } return r4(hi - lo); }) : null;
+  const hexOf = c => '#' + c.map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
+  const item = {id: key, kind: 'accessory', name, ok, source: 'store', tris, mesh: meshes[0] ? {pos: meshes[0].pos, nrm: meshes[0].nrm, uv: meshes[0].uv, idx: meshes[0].idx} : null, tex: firstTex, color: firstTex ? [1, 1, 1] : firstColor, meshes};
+  return {ok, key, item, tris, size: B, pos: all, grip: gp, colorHex: firstColor ? hexOf(firstColor) : null, why: missing.length ? 'mesh ' + missing.join(', ') + ' missing' : (meshes.length ? null : 'no visible part')};
+}
+export {getAsset as getAssetCached};
 // classic R6 head attachments (the Head part's frame; HairAttachment / HatAttachment at (0, .6, 0))
 export const R6_HEAD_ATT = {HairAttachment: [0, .6, 0], HatAttachment: [0, .6, 0], FaceFrontAttachment: [0, 0, -.6], FaceCenterAttachment: [0, 0, 0]};
 async function digestAccessory(id, roots, meta) {
@@ -173,7 +213,6 @@ function tseModel(id, meta) {
 }
 
 // ---- discovery (farm: public catalog + toolbox search, no key) ----------------------------------------------------------------------
-const sleep = ms => new Promise(r => setTimeout(r, ms));
 // public catalog / economy JSON, with a back-off on 429 (the economy API rate-limits at a few calls a second)
 async function getJson(url) { for (let k = 0; k < 5; k++) { try { const r = await fetch(url, {headers: {'User-Agent': 'blox-story-farm', Accept: 'application/json'}}); if (r.status === 429) { await sleep(1500 * 2 ** k); continue; } return {http: r.status, j: r.ok ? await r.json() : null}; } catch (e) { return {http: 0, err: e.code}; } } return {http: 429}; }
 async function details(id) { const r = await getJson(`https://economy.roblox.com/v2/assets/${id}/details`); return r.j ? {name: r.j.Name, creator: r.j.Creator?.Name, verified: !!r.j.Creator?.HasVerifiedBadge, type: r.j.AssetTypeId, desc: (r.j.Description ?? '').slice(0, 80)} : {http: r.http}; }
@@ -285,6 +324,19 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     report.items.push({id: w.id, kind: w.kind, name: d.name ?? w.name, creator: w.creator ?? d.creator ?? null, unionBoxes: d.unionBoxes ?? 0, ok: d.ok, why: d.why ?? null, tris: d.tris ?? null, source: d.source ?? null, candidate: !!w.candidate});
   }
   if (flag('--pirates')) await piratesFetch(M, report);   // SEA-ROPE D17
+  // CAST-2 A: the hero's parts, each one checked (asset_loaded): a missing id is listed by id, never replaced
+  if (flag('--cast')) { const H = M.castHero, rows = [];
+    for (const it of H.items) { let d = existsSync(join(CACHE, 'items', `${it.id}.json`)) ? JSON.parse(readFileSync(join(CACHE, 'items', `${it.id}.json`), 'utf8')) : null;
+      if (!d?.ok) { d = await digest(it.id, {...it}); if (d.ok) writeFileSync(join(CACHE, 'items', `${it.id}.json`), JSON.stringify(d)); }
+      rows.push({id: it.id, name: it.name, role: it.kind, ok: !!(d.ok && (d.mesh || d.tex)), why: d.ok ? null : d.why ?? 'not downloaded'}); }
+    for (const lid of [].concat(M.faces.map[H.face] ?? [])) { const have = ['png', 'jpg'].some(e => existsSync(join(CACHE, 'tex', `${lid}.${e}`))); const t = have ? true : !!(await texture(lid, 'hero face layer')); rows.push({id: lid, role: 'face layer (' + H.face + ')', ok: t, why: t ? null : 'face layer not downloadable'}); }
+    const miss = rows.filter(r => !r.ok); report.assetLoaded = {pass: !miss.length, rows, missing: miss.map(r => `${r.role} ${r.id}`)};
+    console.log((miss.length ? 'FAIL' : 'PASS') + ' asset_loaded hero', miss.length ? 'missing: ' + report.assetLoaded.missing.join(', ') : rows.length + ' parts'); }
+  if (flag('--store')) { const {storeFetch} = await import('./store-import.js'); mkdirSync(join(CACHE, 'store'), {recursive: true}); PACE = M.store.pace;
+    const rows = await storeFetch(M, report, {getAsset, meshOf, texture, bake, bakeParts, details, lastLog: () => log.at(-1),
+      parseRoots: b => { const k = kindOf(b); if (k !== 'rbxm' && k !== 'rbxmx') throw Error('not a model (' + k + ')'); return parseRbxm(k === 'rbxmx' ? Buffer.from(b).toString('utf8') : b, {zstd}); },
+      exists: f => existsSync(join(CACHE, f)), readJson: f => JSON.parse(readFileSync(join(CACHE, f), 'utf8')), writeJson: (f, o) => writeFileSync(join(CACHE, f), JSON.stringify(o))});
+    PACE = null; for (const r of rows) console.log(`store #${r.n} ${r.id} ${r.ok ? 'OK' : 'NO'} ${r.name ?? ''} body ${r.body} acc ${r.accessories?.length ?? 0} weapons ${r.weapons?.length ?? 0} dropped ${JSON.stringify(r.dropped ?? {})}${r.why ? ' - ' + r.why : ''}`); }
   // the R6 animation set of the Town Story Engine (fallback; clips listed, R2 plays them)
   if (TSE && existsSync(join(TSE, 'assets/anims/r6.json'))) copyFileSync(join(TSE, 'assets/anims/r6.json'), join(CACHE, 'anims', 'r6.json'));
   report.routes = log; report.byRoute = log.reduce((a, r) => (a[r.route] = (a[r.route] ?? 0) + 1, a), {});

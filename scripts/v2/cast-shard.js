@@ -7,6 +7,7 @@
 import {writeFileSync, readFileSync, existsSync, mkdirSync, rmSync} from 'node:fs';
 import {launch} from './browser.js';
 import {startServer} from './server.js';
+import {heroCastEntry} from '../../engine/cast5.js';
 const A = process.argv.slice(2), arg = (k, d) => { const i = A.indexOf('--' + k); return i >= 0 ? A[i + 1] : d; };
 const out = arg('out', 'renders/cast'), W = +arg('w', 540), H = +arg('h', 960), [si, sn] = arg('shard', '0/1').split('/').map(Number), only = arg('only', '').split(',').filter(Boolean);
 const OC0 = {sea: 'calm', fft: {bake: 'renders/cache/ocean/fft-7'}, maxLanterns: 64, look: {sat: .62, palette: 'volze', sea1e: true}};
@@ -46,7 +47,7 @@ const cand = async ({n, r, view}) => { const id = 'C_' + String(n).padStart(3, '
   } catch (e) { res[id] = {rendered: false, n, error: String(e.message).slice(0, 300)}; } console.log(id, res[id].rendered); };
 // the character audits (surface gate, face visibility, saturation on flat grey): one set per shard 0 only (cheap, deterministic)
 const audits = async () => { const f = JSON.parse(readFileSync('cast/searope.json', 'utf8')), hero = JSON.parse(readFileSync('cast/hero.json', 'utf8')), p = await fixture(); res._audit = {};
-  for (const id of SLOTS) { const e = id === 'HERO' ? hero : f.CAST[id]; if (!e || e.missing) { res._audit[id] = {missing: e?.missing ?? 'no entry'}; continue; }
+  for (const id of SLOTS) { const e = id === 'HERO' ? heroCastEntry(hero) : f.CAST[id];   // CAST-2 A: the HERO block (CAST-1 passed the whole file = a bare default body) if (!e || e.missing) { res._audit[id] = {missing: e?.missing ?? 'no entry'}; continue; }
     try { const rep = await p.evaluate(x => window.__cast.show({entry: x, name: 'a'}), e); res._audit[id] = {audit: await p.evaluate(() => window.__cast.audit()), sat: await p.evaluate(() => window.__cast.satStats()), skin: e.preset?.skin};
       if (id === 'HERO') for (const [v, a, k] of [['head', 0, 'hero_head_front'], ['head', 35, 'hero_head_q34'], ['head', -35, 'hero_head_q34b']]) writeFileSync(`${out}/${k}.png`, b64(await p.evaluate(([v, a]) => window.__cast.png(v, a, 640, 640), [v, a])));
     } catch (er) { res._audit[id] = {error: String(er.message).slice(0, 300)}; } } };

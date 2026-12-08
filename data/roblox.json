@@ -859,5 +859,193 @@
    "3d ",
    "photo"
   ]
+ },
+ "castHero": {
+  "_doc": "CAST-2 A (owner): EVERY hero part in the farm fetch list, fetched + digested by roblox-fetch.js --cast; a missing id is a hard FAIL (asset_loaded) naming it. The hero's cream crewneck + forest-green pants are our flat paint outfit (cast/hero.json paint 'crew', D14), not Roblox templates: no ids. Face = the Face Pack neutral layers (faces.map.neutral, fetched by --facepack).",
+  "items": [
+   {
+    "id": 14921100234,
+    "name": "Horn.002Accessory",
+    "kind": "hair"
+   },
+   {
+    "id": 6413944746,
+    "name": "Red Bear Beanie",
+    "kind": "accessory"
+   }
+  ],
+  "face": "neutral"
+ },
+ "store": {
+  "_doc": "CAST-2 B (owner 2026-12-08): Creator Store character models, imported on the farm only (roblox-fetch.js --store, key route, paced, 429 back-off, cache; D6: files stay in the farm cache). Kept per model: R6 body parts (sizes, CharacterMesh meshes) + BodyColors, Shirt / Pants / ShirtGraphic templates, accessories with their attachments, the face decal, worn weapons (swords, pistols, daggers) as at-rest props. DROPPED: every Script / LocalScript / ModuleScript and every effect (particles, fire, smoke, sparkles, trails, beams, lights, sounds). `check: 'no-injury'` = used only when its names / decals / description carry no blood / injury words (and the owner sees it AS-IS on review/cast/sources.png first: kept out of the crew pool until then).",
+  "models": [
+   {
+    "n": 1,
+    "id": 148476815,
+    "name": "Pirate Captain",
+    "role": "knotmaster"
+   },
+   {
+    "n": 2,
+    "id": 9746574539,
+    "name": "PIRATE GIRL",
+    "role": "sister"
+   },
+   {
+    "n": 3,
+    "id": 17101645349,
+    "role": "pool"
+   },
+   {
+    "n": 4,
+    "id": 9062853442,
+    "role": "pool"
+   },
+   {
+    "n": 5,
+    "id": 24059013,
+    "role": "pool"
+   },
+   {
+    "n": 6,
+    "id": 277266789,
+    "role": "pool"
+   },
+   {
+    "n": 7,
+    "id": 92425329109234,
+    "role": "pool"
+   },
+   {
+    "n": 8,
+    "id": 78647369494182,
+    "role": "pool"
+   },
+   {
+    "n": 9,
+    "id": 78785171058444,
+    "role": "pool"
+   },
+   {
+    "n": 10,
+    "id": 72445839506815,
+    "role": "pool"
+   },
+   {
+    "n": 11,
+    "id": 10795343195,
+    "role": "pool"
+   },
+   {
+    "n": 12,
+    "id": 16307433058,
+    "role": "pool"
+   },
+   {
+    "n": 13,
+    "id": 10483006031,
+    "name": "pirate guy (+ duck, optional deck pet)",
+    "role": "pool"
+   },
+   {
+    "n": 14,
+    "id": 102078468780857,
+    "role": "pool",
+    "check": "no-injury"
+   }
+  ],
+  "excluded": [
+   {
+    "id": 7048398778,
+    "why": "owner: film character IP"
+   },
+   {
+    "id": 10422477,
+    "why": "owner: a real person's avatar"
+   },
+   {
+    "id": 99389777934758,
+    "why": "owner: a map, not a character"
+   }
+  ],
+  "dropClasses": [
+   "Script",
+   "LocalScript",
+   "ModuleScript",
+   "ParticleEmitter",
+   "Fire",
+   "Smoke",
+   "Sparkles",
+   "Trail",
+   "Beam",
+   "PointLight",
+   "SpotLight",
+   "SurfaceLight",
+   "Sound",
+   "Explosion",
+   "Highlight",
+   "BillboardGui",
+   "SurfaceGui",
+   "ScreenGui",
+   "Animator",
+   "AnimationController",
+   "ClickDetector",
+   "ProximityPrompt",
+   "RemoteEvent",
+   "RemoteFunction",
+   "BindableEvent",
+   "BindableFunction"
+  ],
+  "injuryWords": [
+   "blood",
+   "bloody",
+   "injur",
+   "wound",
+   "gore",
+   "bleed",
+   "zombie",
+   "corpse",
+   "dead",
+   "scar",
+   "gash",
+   "bandage",
+   "stab",
+   "cut "
+  ],
+  "weaponWords": {
+   "sword": [
+    "sword",
+    "cutlass",
+    "sabre",
+    "saber",
+    "rapier",
+    "scimitar",
+    "katana",
+    "blade"
+   ],
+   "pistol": [
+    "pistol",
+    "flintlock",
+    "gun",
+    "musket",
+    "revolver",
+    "blunderbuss",
+    "rifle"
+   ],
+   "dagger": [
+    "dagger",
+    "knife",
+    "dirk"
+   ]
+  },
+  "pace": {
+   "ms": 1500,
+   "retry429": [
+    5000,
+    15000,
+    40000,
+    90000
+   ]
+  }
  }
 }

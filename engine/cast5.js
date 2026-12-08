@@ -61,13 +61,35 @@ export async function clothe(T, base, actor, {shirt = null, pants = null, skin, 
   return rep;
 }
 // a cast entry → an actor. entry: {preset: {tier, scale, skin, build, face}, hair: {id}, hat: {id, scale, lift}, extras: [{id}], shirt: id, pants: id, hatFit}; `items` = id → digest (loadItem) for the clothing templates
-export async function buildCastActor(T, base, entry, {name = 'cast', loadItem}) {
-  const p = {tier: 'hero', body: 'v5', hair: null, faceStyle: 'v6', build: 'adult_m', scale: 1, ...entry.preset}, a = buildActor(p, name), rep = {name};
+// CAST-2 A: the hero entry of cast/hero.json (the file's HERO block → a cast entry). The ONE place this conversion lives (seacast + the audits use it; the
+// CAST-1 audit passed the whole file as the entry = a default body with no hair / hat, the bare-head hero-closeup.png).
+export function heroCastEntry(heroFile, {face = 'neutral'} = {}) {
+  const H = heroFile?.HERO; if (!H) throw Error('asset_loaded: cast/hero.json has no HERO block');
+  const {robloxHair, robloxHat, hatFit, fit, targets, paintSpec: ps, expressions, regions, note, ...preset} = H;
+  return {preset: {...preset, paintSpec: ps, regions, face}, hair: robloxHair ?? null, hat: robloxHat ?? null, hatFit, fit, hero: true};
+}
+// CAST-2 A asset_loaded: every Roblox id a character needs (hair, hat, extras, shirt, pants, + store parts) → {need, missing}. Pure.
+export function assetNeeds(entry) {
+  const need = []; const add = (id, role) => { if (id != null) need.push({id: String(id), role}); };
+  add(entry.hair?.id, 'hair'); add(entry.hat?.id, 'hat'); for (const e of entry.extras ?? []) add(e.id, 'extra');
+  if (!entry.preset?.paint) { add(entry.shirt, 'shirt'); add(entry.pants, 'pants'); }
+  return need;
+}
+export class AssetMissing extends Error { constructor(name, missing) { super(`asset_loaded FAIL ${name}: missing ${missing.map(m => m.role + ' ' + m.id).join(', ')}`); this.missing = missing; } }
+export async function buildCastActor(T, base, entry, {name = 'cast', loadItem, strict = false, pack = null}) {
+  const p = {tier: 'hero', body: 'v5', hair: null, faceStyle: 'v6', build: 'adult_m', scale: 1, ...entry.preset}, rep = {name};
+  if (strict) {   // CAST-2 A (opt-in): every part must load BEFORE the actor exists: a missing id is a hard FAIL naming it, never a default body
+    const need = assetNeeds(entry), got = await Promise.all(need.map(n => loadItem(base, n.id))), missing = need.filter((n, i) => !(got[i]?.ok && (got[i].mesh || got[i].tex)));
+    if (pack && p.face && !(pack.names ?? []).includes(p.face) && !(pack.names ?? []).includes(String(p.face).split('|')[0])) missing.push({id: 'facepack:' + p.face, role: 'face'});
+    rep.assets = {need: need.map(n => n.role + ':' + n.id), missing: missing.map(n => n.role + ':' + n.id)};
+    if (missing.length) throw new AssetMissing(name, missing); }
+  const a = buildActor(p, name);
   await plastic5(T, a.root, {hero: true});
   const [sh, pa] = await Promise.all([entry.shirt ? loadItem(base, entry.shirt) : null, entry.pants ? loadItem(base, entry.pants) : null]);
   if (p.paint) rep.cloth = {paint: p.paint};   // the hero keeps his flat paint outfit (buildActor painted it, D14): no template
   else rep.cloth = await clothe(T, base, a, {shirt: sh?.ok ? sh.tex : null, pants: pa?.ok ? pa.tex : null, skin: p.skin, ids: {shirt: entry.shirt, pants: entry.pants}, torsoBase: entry.torsoBase ?? null, legBase: entry.legBase ?? null});
   if (entry.hair || entry.hat || entry.extras?.length) rep.head = await attachCandidateHead(T, base, a, {robloxHair: entry.hair ?? null, robloxHat: entry.hat ?? null, extras: entry.extras ?? [], fit: entry.fit, hatFit: entry.hatFit ?? {solve: true, faces: [p.face ?? 'neutral']}});
+  if (strict && rep.head?.missing?.length) throw new AssetMissing(name, rep.head.missing.map(id => ({id, role: 'head'})));
   return {a, rep};
 }
 // the character-surface audit of one cast actor (maps only from the Roblox cache; clothing / hair / hat) + the face visibility (hat / hair / extras vs the face samples of the gated expressions)
