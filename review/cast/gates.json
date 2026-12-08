@@ -1,25 +1,29 @@
 {
  "gates": {
   "frames_rendered": {
+   "pass": true,
+   "missing": [],
+   "count": 74
+  },
+  "asset_loaded": {
    "pass": false,
-   "missing": [
-    "L_ALL_wide"
-   ],
-   "count": 47
-  },
-  "candidates_rendered": {
-   "pass": true,
-   "count": 108,
-   "failed": []
-  },
-  "cast_complete": {
-   "pass": true,
-   "missing": {}
+   "missing": {
+    "store #3 17101645349": "no character (no Humanoid / Torso) in the model"
+   }
   },
   "face_visible": {
    "pass": false,
    "hidden_by_slot": {
-    "HERO": "no audit",
+    "HERO": {
+     "brow": [
+      0,
+      26
+     ],
+     "eye": [
+      0,
+      118
+     ]
+    },
     "SISTER": {
      "brow": [
       0,
@@ -52,250 +56,462 @@
     },
     "KNOTMASTER": {
      "brow": [
-      0,
-      11
+      5,
+      10
      ],
      "eye": [
       0,
-      29
+      30
      ]
     },
     "CREW03": {
      "brow": [
-      0,
+      9,
       10
      ],
      "eye": [
-      0,
+      7,
       30
      ]
     },
-    "CREW04": {
-     "brow": [
-      0,
-      10
-     ],
-     "eye": [
-      0,
-      30
-     ]
-    },
+    "CREW04": "no audit",
     "CREW05": {
      "brow": [
-      0,
+      5,
       10
      ],
      "eye": [
-      0,
+      16,
       30
      ]
     },
     "CREW06": {
+     "brow": [
+      9,
+      10
+     ],
+     "eye": [
+      16,
+      30
+     ]
+    },
+    "CREW07": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      0,
+      30
+     ]
+    },
+    "CREW08": "no audit",
+    "CREW09": "no audit",
+    "CREW10": {
+     "brow": [
+      9,
+      10
+     ],
+     "eye": [
+      7,
+      30
+     ]
+    },
+    "CREW11": {
      "brow": [
       0,
       12
      ],
      "eye": [
       0,
-      30
-     ]
-    },
-    "CREW07": {
-     "brow": [
-      0,
-      10
-     ],
-     "eye": [
-      0,
-      30
-     ]
-    },
-    "CREW08": {
-     "brow": [
-      0,
-      11
-     ],
-     "eye": [
-      0,
       29
      ]
     },
-    "CREW09": {
-     "brow": [
-      0,
-      10
-     ],
-     "eye": [
-      0,
-      30
-     ]
-    },
-    "CREW10": {
-     "brow": [
-      0,
-      10
-     ],
-     "eye": [
-      0,
-      30
-     ]
-    },
-    "CREW11": {
-     "brow": [
-      0,
-      10
-     ],
-     "eye": [
-      0,
-      34
-     ]
-    },
     "CREW12": {
      "brow": [
-      0,
+      5,
       10
      ],
      "eye": [
-      1,
+      16,
       30
      ]
     }
    },
-   "note": "brow / eye pixels of the face decal hidden from a fan of cameras by hair / hat (0 = visible)"
+   "note": "brow / eye samples of the face decal hidden by hair / hat from a fan of cameras (first number = hidden)"
   },
   "hero_most_saturated": {
+   "report": true,
    "pass": false,
    "hero": {
-    "pixels": 191921,
-    "p98": 0.382,
-    "mean": 0.027,
-    "strongShare": 0.003
+    "pixels": 230106,
+    "p98": 0.364,
+    "mean": 0.039,
+    "strongShare": 0.0069
    },
    "top_other": [
-    "CREW06",
+    "CREW02",
     {
-     "pixels": 227064,
-     "p98": 0.582,
-     "mean": 0.102,
-     "strongShare": 0.1037
+     "pixels": 228034,
+     "p98": 0.563,
+     "mean": 0.097,
+     "strongShare": 0.0938
     }
    ],
-   "sat": {
-    "HERO": {
-     "pixels": 191921,
-     "p98": 0.382,
-     "mean": 0.027,
-     "strongShare": 0.003
-    },
-    "SISTER": {
-     "pixels": 230124,
-     "p98": 0.674,
-     "mean": 0.05,
-     "strongShare": 0.034
-    },
-    "CREW01": {
-     "pixels": 218004,
-     "p98": 0.592,
-     "mean": 0.058,
-     "strongShare": 0.061
-    },
-    "CREW02": {
-     "pixels": 220661,
-     "p98": 0.245,
-     "mean": 0.021,
-     "strongShare": 0.0061
-    },
-    "KNOTMASTER": {
-     "pixels": 197433,
-     "p98": 0.429,
-     "mean": 0.05,
-     "strongShare": 0.0066
-    },
-    "CREW03": {
-     "pixels": 222106,
-     "p98": 0.414,
-     "mean": 0.031,
-     "strongShare": 0.0123
-    },
-    "CREW04": {
-     "pixels": 223315,
-     "p98": 0.33,
-     "mean": 0.046,
-     "strongShare": 0.0069
-    },
-    "CREW05": {
-     "pixels": 222876,
-     "p98": 0.373,
-     "mean": 0.064,
-     "strongShare": 0.0008
-    },
-    "CREW06": {
-     "pixels": 227064,
-     "p98": 0.582,
-     "mean": 0.102,
-     "strongShare": 0.1037
-    },
-    "CREW07": {
-     "pixels": 222452,
-     "p98": 0.222,
-     "mean": 0.02,
-     "strongShare": 0.0009
-    },
-    "CREW08": {
-     "pixels": 219685,
-     "p98": 0.452,
-     "mean": 0.032,
-     "strongShare": 0.0137
-    },
-    "CREW09": {
-     "pixels": 223780,
-     "p98": 0.491,
-     "mean": 0.048,
-     "strongShare": 0.0104
-    },
-    "CREW10": {
-     "pixels": 224711,
-     "p98": 0.392,
-     "mean": 0.036,
-     "strongShare": 0.0071
-    },
-    "CREW11": {
-     "pixels": 223123,
-     "p98": 0.42,
-     "mean": 0.042,
-     "strongShare": 0.0026
-    },
-    "CREW12": {
-     "pixels": 229354,
-     "p98": 0.478,
-     "mean": 0.054,
-     "strongShare": 0.0067
-    }
-   }
+   "note": "REPORT: the owner decides if it fails"
   },
   "hero_no_clipping": {
-   "pass": false,
-   "hatFit": {},
-   "hidden": null,
+   "pass": true,
+   "hatFit": {
+    "pass": true,
+    "lift": 0,
+    "tilt": 0,
+    "hidden": {
+     "brow": [
+      0,
+      26
+     ],
+     "eye": [
+      0,
+      118
+     ]
+    },
+    "poked": 52,
+    "hairFront": 8
+   },
    "crop": "review/cast/hero-closeup.png"
+  },
+  "weapons_rest": {
+   "pass": true,
+   "fails": {},
+   "rule": "every sword / pistol / dagger rides the torso (never an arm), tip within 40 deg of straight down, in every pose (deck frames incl. captain stand / hat tip / lean, sources, audits)"
+  },
+  "no_scripts_imported": {
+   "pass": false,
+   "files": 42,
+   "hits": [
+    "store/index.json"
+   ],
+   "dropped": {
+    "24059013": {
+     "Script": 11
+    },
+    "148476815": {
+     "Script": 3
+    },
+    "277266789": {
+     "Script": 3
+    },
+    "102078468780857": {
+     "Script": 8,
+     "Animation": 10,
+     "BindableFunction": 1,
+     "BindableEvent": 3,
+     "StringValue": 8,
+     "NumberValue": 2,
+     "LocalScript": 1,
+     "ObjectValue": 1
+    },
+    "10483006031": {},
+    "10795343195": {
+     "Script": 2,
+     "LocalScript": 2,
+     "StringValue": 8,
+     "Animation": 9,
+     "NumberValue": 2,
+     "Animator": 1
+    },
+    "16307433058": {
+     "Script": 7,
+     "Animation": 10,
+     "BindableFunction": 1,
+     "BindableEvent": 3,
+     "StringValue": 8,
+     "NumberValue": 2,
+     "LocalScript": 1
+    },
+    "17101645349": {},
+    "72445839506815": {
+     "Script": 3,
+     "LocalScript": 3,
+     "StringValue": 8,
+     "Animation": 9,
+     "NumberValue": 2,
+     "Animator": 1,
+     "Folder": 1,
+     "InputContext": 1,
+     "InputAction": 9,
+     "InputBinding": 20,
+     "ScreenGui": 1,
+     "Sound": 1,
+     "CanvasGroup": 2,
+     "Frame": 56,
+     "TextLabel": 43,
+     "UICorner": 46,
+     "UISizeConstraint": 1,
+     "TextButton": 6,
+     "UIStroke": 50,
+     "ImageLabel": 44,
+     "UIScale": 37,
+     "ScrollingFrame": 2,
+     "UIListLayout": 38,
+     "UIPadding": 46,
+     "TextBox": 1,
+     "RemoteFunction": 1
+    },
+    "78647369494182": {
+     "Script": 1,
+     "Folder": 1,
+     "InputContext": 1,
+     "InputAction": 9,
+     "InputBinding": 20,
+     "ScreenGui": 1,
+     "Sound": 5,
+     "CanvasGroup": 2,
+     "Frame": 56,
+     "TextLabel": 43,
+     "UICorner": 46,
+     "UISizeConstraint": 1,
+     "TextButton": 6,
+     "UIStroke": 50,
+     "ImageLabel": 44,
+     "UIScale": 37,
+     "ScrollingFrame": 2,
+     "UIListLayout": 38,
+     "UIPadding": 46,
+     "TextBox": 1,
+     "RemoteFunction": 1,
+     "LocalScript": 1,
+     "Fire": 1
+    },
+    "78785171058444": {
+     "Script": 11,
+     "Animation": 10,
+     "BindableFunction": 1,
+     "BindableEvent": 3,
+     "StringValue": 8,
+     "NumberValue": 2,
+     "LocalScript": 4,
+     "ObjectValue": 1,
+     "Folder": 2,
+     "InputContext": 2,
+     "InputAction": 18,
+     "InputBinding": 40,
+     "ScreenGui": 2,
+     "Sound": 5,
+     "CanvasGroup": 4,
+     "Frame": 112,
+     "TextLabel": 86,
+     "UICorner": 92,
+     "UISizeConstraint": 2,
+     "TextButton": 12,
+     "UIStroke": 100,
+     "ImageLabel": 88,
+     "UIScale": 74,
+     "ScrollingFrame": 4,
+     "UIListLayout": 76,
+     "UIPadding": 92,
+     "TextBox": 2,
+     "RemoteFunction": 2
+    },
+    "9062853442": {
+     "Script": 8,
+     "Animation": 10,
+     "BindableFunction": 1,
+     "BindableEvent": 3,
+     "StringValue": 8,
+     "NumberValue": 2,
+     "LocalScript": 1,
+     "ObjectValue": 1
+    },
+    "92425329109234": {
+     "Script": 3,
+     "LocalScript": 2,
+     "StringValue": 8,
+     "Animation": 9,
+     "NumberValue": 2,
+     "Animator": 1,
+     "Folder": 1,
+     "InputContext": 1,
+     "InputAction": 9,
+     "InputBinding": 20,
+     "ScreenGui": 1,
+     "Sound": 1,
+     "CanvasGroup": 2,
+     "Frame": 56,
+     "TextLabel": 43,
+     "UICorner": 46,
+     "UISizeConstraint": 1,
+     "TextButton": 6,
+     "UIStroke": 50,
+     "ImageLabel": 44,
+     "UIScale": 37,
+     "ScrollingFrame": 2,
+     "UIListLayout": 38,
+     "UIPadding": 46,
+     "TextBox": 1,
+     "RemoteFunction": 1
+    },
+    "9746574539": {}
+   }
   },
   "surface_gate": {
    "pass": true,
    "bad": {}
+  },
+  "r6_genuine_joints": {
+   "pass": true,
+   "gaps": {
+    "HERO_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "SISTER_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "CREW01_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "CREW02_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "KNOTMASTER_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "CREW03_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "CREW04_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "CREW05_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "CREW06_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "CREW07_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "CREW08_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "CREW09_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "CREW10_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "CREW11_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "CREW12_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    }
+   }
   },
   "deck_placement": {
    "pass": true,
    "errors": {}
   },
   "crew_palette": {
-   "pass": true,
-   "accent_share": 0.033,
-   "skin_tones": 12,
-   "rule": "S2c: ~85 % neutrals, <= 15 % accent; varied skin"
+   "pass": false,
+   "accent_share": 0.042,
+   "skin_tones": 3,
+   "rule": "~85 % neutral garments (<= 15 % accent), varied skin"
   },
-  "pack_loaded": {
+  "crew_no_two_alike": {
    "pass": true,
-   "note": "lineup + deck frames use the Face Pack (episode path); candidate frames use ?pack=0"
+   "unique": 12
   }
  },
  "ok": false

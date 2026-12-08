@@ -1,0 +1,870 @@
+{
+ "models": [
+  {
+   "n": 1,
+   "id": 148476815,
+   "role": "knotmaster",
+   "name": "Pirate Captain",
+   "creator": "Fusion_Swarly",
+   "ok": true,
+   "why": null,
+   "body": "r6",
+   "clothing": {},
+   "face": "MISSING null",
+   "accessories": [
+    "s148476815_1 Hat @head"
+   ],
+   "weapons": [],
+   "dropped": {
+    "Script": 3
+   },
+   "notes": [],
+   "extraModels": [],
+   "loose": [],
+   "injury": null,
+   "poolOk": true,
+   "poolWhy": null,
+   "link": "https://create.roblox.com/store/asset/148476815",
+   "colors": {
+    "head": "#ffcc99",
+    "torso": "#1b2a35",
+    "leftArm": "#ffcc99",
+    "rightArm": "#ffcc99",
+    "leftLeg": "#635f62",
+    "rightLeg": "#635f62"
+   },
+   "clothingMeasured": {}
+  },
+  {
+   "n": 2,
+   "id": 9746574539,
+   "role": "sister",
+   "name": "PIRATE GIRL",
+   "creator": "wettermewonZ",
+   "ok": true,
+   "why": null,
+   "body": "r15",
+   "clothing": {
+    "shirt": 6636232134,
+    "pants": 6636229385
+   },
+   "face": "MISSING null",
+   "accessories": [
+    "s9746574539_1 LadyPirateHat @head",
+    "s9746574539_2 blondeAccessory @head",
+    "s9746574539_3 Lovebird @torso"
+   ],
+   "weapons": [
+    "s9746574539_4 sword Anglers SabreAccessory (worn accessory)"
+   ],
+   "dropped": {},
+   "notes": [
+    "R15 source: the genuine R6 rig uses the standard R6 part sizes; clothing, accessories, face and weapons are taken from it"
+   ],
+   "extraModels": [],
+   "loose": [
+    "RightUpperLeg(MeshPart,1,near leftLeg,len 1.217)"
+   ],
+   "injury": null,
+   "poolOk": true,
+   "poolWhy": null,
+   "link": "https://create.roblox.com/store/asset/9746574539",
+   "colors": {
+    "head": "#cc8e69",
+    "torso": "#cc8e69",
+    "leftArm": "#cc8e69",
+    "rightArm": "#cc8e69",
+    "leftLeg": "#cc8e69",
+    "rightLeg": "#cc8e69"
+   },
+   "clothingMeasured": {
+    "shirt": {
+     "hex": "#3b1f28",
+     "sat": 0.475,
+     "light": 0.176,
+     "accent": false,
+     "opaque": 0.985
+    },
+    "pants": {
+     "hex": "#753a34",
+     "sat": 0.556,
+     "light": 0.331,
+     "accent": true,
+     "opaque": 1.0
+    }
+   }
+  },
+  {
+   "n": 3,
+   "id": 17101645349,
+   "role": "pool",
+   "name": "Pirate",
+   "creator": "TheUItraDogeKing",
+   "ok": false,
+   "why": "no character (no Humanoid / Torso) in the model",
+   "body": null,
+   "clothing": {},
+   "face": null,
+   "accessories": [],
+   "weapons": [],
+   "dropped": {},
+   "notes": [],
+   "extraModels": [],
+   "loose": [],
+   "injury": null,
+   "poolOk": true,
+   "poolWhy": null,
+   "link": "https://create.roblox.com/store/asset/17101645349",
+   "colors": null,
+   "clothingMeasured": {}
+  },
+  {
+   "n": 4,
+   "id": 9062853442,
+   "role": "pool",
+   "name": "Pirate Attacks ",
+   "creator": "Pinguin_Spionchase",
+   "ok": true,
+   "why": null,
+   "body": "r6",
+   "clothing": {
+    "shirt": 169978193,
+    "pants": 169978310
+   },
+   "face": "MISSING null",
+   "accessories": [
+    "s9062853442_1 PirateHat @head"
+   ],
+   "weapons": [],
+   "dropped": {
+    "Script": 8,
+    "Animation": 10,
+    "BindableFunction": 1,
+    "BindableEvent": 3,
+    "StringValue": 8,
+    "NumberValue": 2,
+    "LocalScript": 1,
+    "ObjectValue": 1
+   },
+   "notes": [
+    "no BodyColors (the part colours are used)"
+   ],
+   "extraModels": [],
+   "loose": [],
+   "injury": null,
+   "poolOk": true,
+   "poolWhy": null,
+   "link": "https://create.roblox.com/store/asset/9062853442",
+   "colors": {
+    "head": "#cc8e69",
+    "torso": "#a3a2a5",
+    "leftArm": "#cc8e69",
+    "rightArm": "#cc8e69",
+    "leftLeg": "#a3a2a5",
+    "rightLeg": "#cc8e69"
+   },
+   "clothingMeasured": {
+    "shirt": {
+     "hex": "#271f20",
+     "sat": 0.205,
+     "light": 0.137,
+     "accent": false,
+     "opaque": 0.898
+    },
+    "pants": {
+     "hex": "#1c222a",
+     "sat": 0.333,
+     "light": 0.137,
+     "accent": false,
+     "opaque": 1.0
+    }
+   }
+  },
+  {
+   "n": 5,
+   "id": 24059013,
+   "role": "pool",
+   "name": "Pirate Bot",
+   "creator": "ChaosStar95",
+   "ok": true,
+   "why": null,
+   "body": "r6",
+   "clothing": {
+    "shirt": 13561104,
+    "pants": 11316978
+   },
+   "face": 18543364,
+   "accessories": [
+    "s24059013_1 Part @head"
+   ],
+   "weapons": [
+    "s24059013_2 sword Handle (worn part)"
+   ],
+   "dropped": {
+    "Script": 11
+   },
+   "notes": [],
+   "extraModels": [],
+   "loose": [],
+   "injury": null,
+   "poolOk": true,
+   "poolWhy": null,
+   "link": "https://create.roblox.com/store/asset/24059013",
+   "colors": {
+    "head": "#f8f8f8",
+    "torso": "#f8f8f8",
+    "leftArm": "#f8f8f8",
+    "rightArm": "#f8f8f8",
+    "leftLeg": "#f8f8f8",
+    "rightLeg": "#f8f8f8"
+   },
+   "clothingMeasured": {
+    "shirt": {
+     "hex": "#191912",
+     "sat": 0.28,
+     "light": 0.084,
+     "accent": false,
+     "opaque": 0.98
+    },
+    "pants": {
+     "hex": "#402105",
+     "sat": 0.922,
+     "light": 0.135,
+     "accent": false,
+     "opaque": 1.0
+    }
+   }
+  },
+  {
+   "n": 6,
+   "id": 277266789,
+   "role": "pool",
+   "name": "Moving Pirate",
+   "creator": "k_iIIy",
+   "ok": true,
+   "why": null,
+   "body": "r6",
+   "clothing": {
+    "shirt": 8807382,
+    "pants": 8006011
+   },
+   "face": 18543364,
+   "accessories": [
+    "s277266789_1 Top Hat @head"
+   ],
+   "weapons": [],
+   "dropped": {
+    "Script": 3
+   },
+   "notes": [],
+   "extraModels": [],
+   "loose": [],
+   "injury": null,
+   "poolOk": true,
+   "poolWhy": null,
+   "link": "https://create.roblox.com/store/asset/277266789",
+   "colors": {
+    "head": "#ffcc99",
+    "torso": "#635f62",
+    "leftArm": "#ffcc99",
+    "rightArm": "#ffcc99",
+    "leftLeg": "#80bbdb",
+    "rightLeg": "#80bbdb"
+   },
+   "clothingMeasured": {
+    "shirt": {
+     "hex": "#17170b",
+     "sat": 0.522,
+     "light": 0.067,
+     "accent": false,
+     "opaque": 1.0
+    },
+    "pants": {
+     "hex": "#1f1f1f",
+     "sat": 0.0,
+     "light": 0.122,
+     "accent": false,
+     "opaque": 1.0
+    }
+   }
+  },
+  {
+   "n": 7,
+   "id": 92425329109234,
+   "role": "pool",
+   "name": "Pirate Character Model NPC Morph Rig Pirates R6 RP",
+   "creator": "Sisifupi82",
+   "ok": true,
+   "why": null,
+   "body": "r6",
+   "clothing": {
+    "shirt": 185799058,
+    "pants": 185799203
+   },
+   "face": null,
+   "accessories": [
+    "s92425329109234_1 EyePatch @torso",
+    "s92425329109234_2 TriconWithPonytail @torso"
+   ],
+   "weapons": [
+    "s92425329109234_3 sword ... (worn part)"
+   ],
+   "dropped": {
+    "Script": 3,
+    "LocalScript": 2,
+    "StringValue": 8,
+    "Animation": 9,
+    "NumberValue": 2,
+    "Animator": 1,
+    "Folder": 1,
+    "InputContext": 1,
+    "InputAction": 9,
+    "InputBinding": 20,
+    "ScreenGui": 1,
+    "Sound": 1,
+    "CanvasGroup": 2,
+    "Frame": 56,
+    "TextLabel": 43,
+    "UICorner": 46,
+    "UISizeConstraint": 1,
+    "TextButton": 6,
+    "UIStroke": 50,
+    "ImageLabel": 44,
+    "UIScale": 37,
+    "ScrollingFrame": 2,
+    "UIListLayout": 38,
+    "UIPadding": 46,
+    "TextBox": 1,
+    "RemoteFunction": 1
+   },
+   "notes": [
+    "R6 part Head missing"
+   ],
+   "extraModels": [],
+   "loose": [],
+   "injury": null,
+   "poolOk": true,
+   "poolWhy": null,
+   "link": "https://create.roblox.com/store/asset/92425329109234",
+   "colors": {
+    "torso": "#ffcc99",
+    "leftArm": "#ffcc99",
+    "rightArm": "#ffcc99",
+    "leftLeg": "#111111",
+    "rightLeg": "#111111"
+   },
+   "clothingMeasured": {
+    "shirt": {
+     "hex": "#85765e",
+     "sat": 0.293,
+     "light": 0.445,
+     "accent": false,
+     "opaque": 0.994
+    },
+    "pants": {
+     "hex": "#303030",
+     "sat": 0.0,
+     "light": 0.188,
+     "accent": false,
+     "opaque": 1.0
+    }
+   }
+  },
+  {
+   "n": 8,
+   "id": 78647369494182,
+   "role": "pool",
+   "name": "Pirate Dummy NPC Character Pirates Model Rig R6",
+   "creator": "Content Deleted - 158552482",
+   "ok": true,
+   "why": null,
+   "body": "r6",
+   "clothing": {
+    "shirt": 467720337,
+    "pants": 467720539
+   },
+   "face": null,
+   "accessories": [
+    "s78647369494182_1 PirateHat @head"
+   ],
+   "weapons": [],
+   "dropped": {
+    "Script": 1,
+    "Folder": 1,
+    "InputContext": 1,
+    "InputAction": 9,
+    "InputBinding": 20,
+    "ScreenGui": 1,
+    "Sound": 5,
+    "CanvasGroup": 2,
+    "Frame": 56,
+    "TextLabel": 43,
+    "UICorner": 46,
+    "UISizeConstraint": 1,
+    "TextButton": 6,
+    "UIStroke": 50,
+    "ImageLabel": 44,
+    "UIScale": 37,
+    "ScrollingFrame": 2,
+    "UIListLayout": 38,
+    "UIPadding": 46,
+    "TextBox": 1,
+    "RemoteFunction": 1,
+    "LocalScript": 1,
+    "Fire": 1
+   },
+   "notes": [],
+   "extraModels": [],
+   "loose": [
+    "Handle(Part,1,near leftArm,len 2.099)"
+   ],
+   "injury": null,
+   "poolOk": true,
+   "poolWhy": null,
+   "link": "https://create.roblox.com/store/asset/78647369494182",
+   "colors": {
+    "head": "#ffcc99",
+    "torso": "#ffcc99",
+    "leftArm": "#ffcc99",
+    "rightArm": "#ffcc99",
+    "leftLeg": "#ffcc99",
+    "rightLeg": "#ffcc99"
+   },
+   "clothingMeasured": {
+    "shirt": {
+     "hex": "#3b1f28",
+     "sat": 0.475,
+     "light": 0.176,
+     "accent": false,
+     "opaque": 0.985
+    },
+    "pants": {
+     "hex": "#753a34",
+     "sat": 0.556,
+     "light": 0.331,
+     "accent": true,
+     "opaque": 1.0
+    }
+   }
+  },
+  {
+   "n": 9,
+   "id": 78785171058444,
+   "role": "pool",
+   "name": "Pirate Enemy NPC Captain One Soldier AI Morph",
+   "creator": "Content Deleted - 158552482",
+   "ok": true,
+   "why": null,
+   "body": "r6",
+   "clothing": {
+    "shirt": 169978193,
+    "pants": 169978310
+   },
+   "face": "MISSING null",
+   "accessories": [
+    "s78785171058444_1 PirateHat @head"
+   ],
+   "weapons": [],
+   "dropped": {
+    "Script": 11,
+    "Animation": 10,
+    "BindableFunction": 1,
+    "BindableEvent": 3,
+    "StringValue": 8,
+    "NumberValue": 2,
+    "LocalScript": 4,
+    "ObjectValue": 1,
+    "Folder": 2,
+    "InputContext": 2,
+    "InputAction": 18,
+    "InputBinding": 40,
+    "ScreenGui": 2,
+    "Sound": 5,
+    "CanvasGroup": 4,
+    "Frame": 112,
+    "TextLabel": 86,
+    "UICorner": 92,
+    "UISizeConstraint": 2,
+    "TextButton": 12,
+    "UIStroke": 100,
+    "ImageLabel": 88,
+    "UIScale": 74,
+    "ScrollingFrame": 4,
+    "UIListLayout": 76,
+    "UIPadding": 92,
+    "TextBox": 2,
+    "RemoteFunction": 2
+   },
+   "notes": [
+    "no BodyColors (the part colours are used)"
+   ],
+   "extraModels": [],
+   "loose": [
+    "ClassicSword(Tool,1,near leftArm,len , mesh  missing)"
+   ],
+   "injury": null,
+   "poolOk": true,
+   "poolWhy": null,
+   "link": "https://create.roblox.com/store/asset/78785171058444",
+   "colors": {
+    "head": "#cc8e69",
+    "torso": "#a3a2a5",
+    "leftArm": "#cc8e69",
+    "rightArm": "#cc8e69",
+    "leftLeg": "#a3a2a5",
+    "rightLeg": "#cc8e69"
+   },
+   "clothingMeasured": {
+    "shirt": {
+     "hex": "#271f20",
+     "sat": 0.205,
+     "light": 0.137,
+     "accent": false,
+     "opaque": 0.898
+    },
+    "pants": {
+     "hex": "#1c222a",
+     "sat": 0.333,
+     "light": 0.137,
+     "accent": false,
+     "opaque": 1.0
+    }
+   }
+  },
+  {
+   "n": 10,
+   "id": 72445839506815,
+   "role": "pool",
+   "name": "Pirate Character NPC Model Low Poly R6 Rigged Hat",
+   "creator": "Content Deleted - 158552482",
+   "ok": true,
+   "why": null,
+   "body": "r6",
+   "clothing": {
+    "shirt": 169978193,
+    "pants": 169978310
+   },
+   "face": 209714802,
+   "accessories": [
+    "s72445839506815_1 EyePatch @head",
+    "s72445839506815_2 PirateHat @head",
+    "s72445839506815_3 Beard @head"
+   ],
+   "weapons": [],
+   "dropped": {
+    "Script": 3,
+    "LocalScript": 3,
+    "StringValue": 8,
+    "Animation": 9,
+    "NumberValue": 2,
+    "Animator": 1,
+    "Folder": 1,
+    "InputContext": 1,
+    "InputAction": 9,
+    "InputBinding": 20,
+    "ScreenGui": 1,
+    "Sound": 1,
+    "CanvasGroup": 2,
+    "Frame": 56,
+    "TextLabel": 43,
+    "UICorner": 46,
+    "UISizeConstraint": 1,
+    "TextButton": 6,
+    "UIStroke": 50,
+    "ImageLabel": 44,
+    "UIScale": 37,
+    "ScrollingFrame": 2,
+    "UIListLayout": 38,
+    "UIPadding": 46,
+    "TextBox": 1,
+    "RemoteFunction": 1
+   },
+   "notes": [],
+   "extraModels": [],
+   "loose": [],
+   "injury": null,
+   "poolOk": true,
+   "poolWhy": null,
+   "link": "https://create.roblox.com/store/asset/72445839506815",
+   "colors": {
+    "head": "#ffcc99",
+    "torso": "#ffcc99",
+    "leftArm": "#ffcc99",
+    "rightArm": "#ffcc99",
+    "leftLeg": "#111111",
+    "rightLeg": "#111111"
+   },
+   "clothingMeasured": {
+    "shirt": {
+     "hex": "#271f20",
+     "sat": 0.205,
+     "light": 0.137,
+     "accent": false,
+     "opaque": 0.898
+    },
+    "pants": {
+     "hex": "#1c222a",
+     "sat": 0.333,
+     "light": 0.137,
+     "accent": false,
+     "opaque": 1.0
+    }
+   }
+  },
+  {
+   "n": 11,
+   "id": 10795343195,
+   "role": "pool",
+   "name": "Pirate",
+   "creator": "zPrestigee",
+   "ok": true,
+   "why": null,
+   "body": "r6",
+   "clothing": {
+    "shirt": 169978193,
+    "pants": 169978310
+   },
+   "face": 209714802,
+   "accessories": [
+    "s10795343195_1 EyePatch @head",
+    "s10795343195_2 PirateHat @head",
+    "s10795343195_3 Beard @head"
+   ],
+   "weapons": [],
+   "dropped": {
+    "Script": 2,
+    "LocalScript": 2,
+    "StringValue": 8,
+    "Animation": 9,
+    "NumberValue": 2,
+    "Animator": 1
+   },
+   "notes": [],
+   "extraModels": [],
+   "loose": [],
+   "injury": null,
+   "poolOk": true,
+   "poolWhy": null,
+   "link": "https://create.roblox.com/store/asset/10795343195",
+   "colors": {
+    "head": "#ffcc99",
+    "torso": "#ffcc99",
+    "leftArm": "#ffcc99",
+    "rightArm": "#ffcc99",
+    "leftLeg": "#111111",
+    "rightLeg": "#111111"
+   },
+   "clothingMeasured": {
+    "shirt": {
+     "hex": "#271f20",
+     "sat": 0.205,
+     "light": 0.137,
+     "accent": false,
+     "opaque": 0.898
+    },
+    "pants": {
+     "hex": "#1c222a",
+     "sat": 0.333,
+     "light": 0.137,
+     "accent": false,
+     "opaque": 1.0
+    }
+   }
+  },
+  {
+   "n": 12,
+   "id": 16307433058,
+   "role": "pool",
+   "name": "Pirate NPC (Attacks)",
+   "creator": "omushab",
+   "ok": true,
+   "why": null,
+   "body": "r6",
+   "clothing": {
+    "shirt": 169978193,
+    "pants": 169978310
+   },
+   "face": "MISSING null",
+   "accessories": [
+    "s16307433058_1 PirateHat @head"
+   ],
+   "weapons": [],
+   "dropped": {
+    "Script": 7,
+    "Animation": 10,
+    "BindableFunction": 1,
+    "BindableEvent": 3,
+    "StringValue": 8,
+    "NumberValue": 2,
+    "LocalScript": 1
+   },
+   "notes": [
+    "no BodyColors (the part colours are used)"
+   ],
+   "extraModels": [],
+   "loose": [],
+   "injury": null,
+   "poolOk": true,
+   "poolWhy": null,
+   "link": "https://create.roblox.com/store/asset/16307433058",
+   "colors": {
+    "head": "#cc8e69",
+    "torso": "#a3a2a5",
+    "leftArm": "#cc8e69",
+    "rightArm": "#cc8e69",
+    "leftLeg": "#a3a2a5",
+    "rightLeg": "#cc8e69"
+   },
+   "clothingMeasured": {
+    "shirt": {
+     "hex": "#271f20",
+     "sat": 0.205,
+     "light": 0.137,
+     "accent": false,
+     "opaque": 0.898
+    },
+    "pants": {
+     "hex": "#1c222a",
+     "sat": 0.333,
+     "light": 0.137,
+     "accent": false,
+     "opaque": 1.0
+    }
+   }
+  },
+  {
+   "n": 13,
+   "id": 10483006031,
+   "role": "pool",
+   "name": "Pirate guy and pirate duck",
+   "creator": "xXDannyMonstahBoiXx",
+   "ok": true,
+   "why": null,
+   "body": "r6",
+   "clothing": {
+    "shirt": 970817782,
+    "pants": 970817861
+   },
+   "face": 209715003,
+   "accessories": [
+    "s10483006031_1 StitchedEyepath @head",
+    "s10483006031_2 Captain's Tricorn @head",
+    "s10483006031_3 NerdHair @head"
+   ],
+   "weapons": [],
+   "dropped": {},
+   "notes": [],
+   "extraModels": [],
+   "loose": [],
+   "injury": null,
+   "poolOk": true,
+   "poolWhy": null,
+   "link": "https://create.roblox.com/store/asset/10483006031",
+   "colors": {
+    "head": "#ffcc99",
+    "torso": "#ffcc99",
+    "leftArm": "#ffcc99",
+    "rightArm": "#ffcc99",
+    "leftLeg": "#ffcc99",
+    "rightLeg": "#ffcc99"
+   },
+   "clothingMeasured": {
+    "shirt": {
+     "hex": "#271c1c",
+     "sat": 0.282,
+     "light": 0.131,
+     "accent": false,
+     "opaque": 0.953
+    },
+    "pants": {
+     "hex": "#2a1d1e",
+     "sat": 0.31,
+     "light": 0.139,
+     "accent": false,
+     "opaque": 1.0
+    }
+   }
+  },
+  {
+   "n": 14,
+   "id": 102078468780857,
+   "role": "pool",
+   "name": " Pirata ferido",
+   "creator": "sasukeuchida_2021",
+   "ok": true,
+   "why": null,
+   "body": "r6",
+   "clothing": {
+    "shirt": 169978193,
+    "pants": 169978310
+   },
+   "face": 10767537667,
+   "accessories": [
+    "s102078468780857_1 PirateHat @head"
+   ],
+   "weapons": [],
+   "dropped": {
+    "Script": 8,
+    "Animation": 10,
+    "BindableFunction": 1,
+    "BindableEvent": 3,
+    "StringValue": 8,
+    "NumberValue": 2,
+    "LocalScript": 1,
+    "ObjectValue": 1
+   },
+   "notes": [
+    "no BodyColors (the part colours are used)"
+   ],
+   "extraModels": [],
+   "loose": [],
+   "injury": [
+    "scar in \"Scar 9 (right-side)\"",
+    "scar in \"scar\"",
+    "scar in \"Red Scar\"",
+    "ferid in \" Pirata ferido\""
+   ],
+   "poolOk": false,
+   "poolWhy": "blood / injury words: scar in \"Scar 9 (right-side)\"; scar in \"scar\"; scar in \"Red Scar\"; ferid in \" Pirata ferido\"",
+   "link": "https://create.roblox.com/store/asset/102078468780857",
+   "colors": {
+    "head": "#cc8e69",
+    "torso": "#a3a2a5",
+    "leftArm": "#cc8e69",
+    "rightArm": "#cc8e69",
+    "leftLeg": "#a3a2a5",
+    "rightLeg": "#cc8e69"
+   },
+   "clothingMeasured": {
+    "shirt": {
+     "hex": "#271f20",
+     "sat": 0.205,
+     "light": 0.137,
+     "accent": false,
+     "opaque": 0.898
+    },
+    "pants": {
+     "hex": "#1c222a",
+     "sat": 0.333,
+     "light": 0.137,
+     "accent": false,
+     "opaque": 1.0
+    }
+   }
+  }
+ ],
+ "excluded": [
+  {
+   "id": 7048398778,
+   "why": "owner: film character IP"
+  },
+  {
+   "id": 10422477,
+   "why": "owner: a real person's avatar"
+  },
+  {
+   "id": 99389777934758,
+   "why": "owner: a map, not a character"
+  }
+ ]
+}

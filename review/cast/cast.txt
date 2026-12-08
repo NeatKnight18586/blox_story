@@ -1,23 +1,26 @@
-FAIL frames_rendered {"missing": ["L_ALL_wide"], "count": 47}
-PASS candidates_rendered 
-PASS cast_complete 
-FAIL face_visible {"hidden_by_slot": {"HERO": "no audit", "SISTER": {"brow": [0, 10], "eye": [0, 30]}, "CREW01": {"brow": [0, 10], "eye": [0, 30]}, "CREW02": {"brow": [0, 10], "eye": [0, 30]}, "KNOTMASTER": {"brow": [0, 11], "eye": [0, 29]}, "CREW03": {"brow": [0, 10], "eye": [0, 30]}, "CREW04": {"brow": [0, 10], "eye": [0, 30]}, "CREW05": {"brow": [0, 10], "eye": [0, 30]}, "CREW06": {"brow": [0, 12], "eye": [0, 30
-FAIL hero_most_saturated {"hero": {"pixels": 191921, "p98": 0.382, "mean": 0.027, "strongShare": 0.003}, "top_other": ["CREW06", {"pixels": 227064, "p98": 0.582, "mean": 0.102, "strongShare": 0.1037}], "sat": {"HERO": {"pixels": 191921, "p98": 0.382, "mean": 0.027, "strongShare": 0.003}, "SISTER": {"pixels": 230124, "p98": 0.674, "mean": 0.05, "strongShare": 0.034}, "CREW01": {"pixels": 218004, "p98": 0.592, "mean": 0.058
-FAIL hero_no_clipping {"hatFit": {}, "hidden": null, "crop": "review/cast/hero-closeup.png"}
+PASS frames_rendered 
+FAIL asset_loaded {"missing": {"store #3 17101645349": "no character (no Humanoid / Torso) in the model"}}
+FAIL face_visible {"hidden_by_slot": {"HERO": {"brow": [0, 26], "eye": [0, 118]}, "SISTER": {"brow": [0, 10], "eye": [0, 30]}, "CREW01": {"brow": [0, 10], "eye": [0, 30]}, "CREW02": {"brow": [0, 10], "eye": [0, 30]}, "KNOTMASTER": {"brow": [5, 10], "eye": [0, 30]}, "CREW03": {"brow": [9, 10], "eye": [7, 30]}, "CREW04": "no audit", "CREW05": {"brow": [5, 10], "eye": [16, 30]}, "CREW06": {"brow": [9, 10], "eye": [16, 30]}, "CREW07": {"brow": [0, 10], "eye": [0, 30]}, "CREW08": "no audit", "CREW09": "no audit", "CRE
+REPORT-FAIL hero_most_saturated {"report": true, "hero": {"pixels": 230106, "p98": 0.364, "mean": 0.039, "strongShare": 0.0069}, "top_other": ["CREW02", {"pixels": 228034, "p98": 0.563, "mean": 0.097, "strongShare": 0.0938}], "note": "REPORT: the owner decides if it fails"}
+PASS hero_no_clipping 
+PASS weapons_rest 
+FAIL no_scripts_imported {"files": 42, "hits": ["store/index.json"], "dropped": {"24059013": {"Script": 11}, "148476815": {"Script": 3}, "277266789": {"Script": 3}, "102078468780857": {"Script": 8, "Animation": 10, "BindableFunction": 1, "BindableEvent": 3, "StringValue": 8, "NumberValue": 2, "LocalScript": 1, "ObjectValue": 1}, "10483006031": {}, "10795343195": {"Script": 2, "LocalScript": 2, "StringValue": 8, "Animation": 9, "NumberValue": 2, "Animator": 1}, "16307433058": {"Script": 7, "Animation": 10, "BindableFunct
 PASS surface_gate 
+PASS r6_genuine_joints 
 PASS deck_placement 
-PASS crew_palette 
-PASS pack_loaded 
-  duration_ms: 0.338073
+FAIL crew_palette {"accent_share": 0.042, "skin_tones": 3, "rule": "~85 % neutral garments (<= 15 % accent), varied skin"}
+PASS crew_no_two_alike 
+  duration_ms: 0.374716
   type: 'test'
   ...
-1..20
-# tests 20
+1..28
+# tests 28
 # suites 0
-# pass 20
+# pass 28
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 746.278774
+# duration_ms 831.167483
+PASS npm test
 PASS no Roblox files tracked (D6)
