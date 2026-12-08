@@ -100,7 +100,9 @@ export function auditCast(T, a, rep = null) {
       if (mp.length) f.push('maps: ' + mp.join(', ')); if (m.vertexColors) f.push('vertexColors'); if (o.geometry?.attributes?.color) f.push('colour attribute'); if ((m.clearcoat ?? 0) > 0) f.push('clearcoat'); if (m.metalness) f.push('metalness ' + m.metalness);
       if (m.map?.userData?.paint) { const r = paintMapFails(m.map); for (const x of r.fails) f.push('paint: ' + x); }
       if (f.length) bad.push({mesh: o.name || o.parent?.name || '?', material: m.name || m.type, fails: f}); } });
-  const ck = a.candKit, face = ck?.samples?.length ? (() => { const r = hiddenSamples(T, ck.kit, ck.samples, [ck.hat, ck.hair, ...(ck.extras ?? [])].filter(Boolean)); return {brow: r.brow, eye: r.eye}; })() : null;
+  const ck = a.candKit, half = ([h, n]) => h <= Math.ceil(n * .55);   // hat + hair hide nothing; a face piece (eyepatch / beard) <= 55 % of the eye / brow samples; no head parts = nothing can hide the face
+  const face = !ck ? {brow: [0, 0], eye: [0, 0], note: 'no head parts'} : ck.samples?.length ? (() => { const r = hiddenSamples(T, ck.kit, ck.samples, [ck.hat, ck.hair].filter(Boolean)), w = ck.extras?.length ? hiddenSamples(T, ck.kit, ck.samples, [ck.hat, ck.hair, ...ck.extras].filter(Boolean)) : r;
+    return {brow: r.brow, eye: r.eye, withPieces: {brow: w.brow, eye: w.eye}, pieces_ok: half(w.brow) && half(w.eye)}; })() : null;
   const B = new T.Box3().setFromObject(a.root); return {materials: n, meshes, textured: maps, bad, face, height: +(B.max.y - B.min.y).toFixed(2), hatFit: rep?.head?.hatFit ?? null, missing: rep?.head?.missing ?? [], cloth: rep?.cloth ?? null};
 }
 export {setFace6};

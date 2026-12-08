@@ -116,7 +116,7 @@ function primMesh(shape, size) {   // a unit primitive in the part frame: box (1
 }
 const xform = (m, cf) => { const pos = [], nrm = []; for (let i = 0; i < m.pos.length; i += 3) { const q = apply(cf, [m.pos[i], m.pos[i + 1], m.pos[i + 2]]); pos.push(...q.map(r4)); const n = [0, 1, 2].map(r => cf.rot[r * 3] * m.nrm[i] + cf.rot[r * 3 + 1] * m.nrm[i + 1] + cf.rot[r * 3 + 2] * m.nrm[i + 2]); nrm.push(...n.map(r4)); } return {pos, nrm, uv: m.uv, idx: m.idx}; };
 export async function bakeParts(parts, frame, {key, name, why, grip = null}) {
-  const inv = cfInv(frame), meshes = []; let tris = 0, firstTex = null, firstColor = null, missing = [];
+  const inv = cfInv(frame), meshes = []; let fileMeshes = 0, tris = 0, firstTex = null, firstColor = null, missing = [];
   for (const x of parts) { const p = x.props, size = (p.size || p.Size).slice(), cf = cfMul(inv, p.CFrame), tr = p.Transparency ?? 0; if (tr >= .98) continue;
     const special = x.children.find(c => c.className === 'SpecialMesh'), mp = x.className === 'MeshPart'; let g = null, tex = null;
     if (mp || (special && special.props.MeshType === 5)) { const mid = assetId(mp ? (p.MeshId ?? p.MeshContent) : special.props.MeshId), m = mid ? await meshOf(mid, why) : null;
@@ -124,12 +124,12 @@ export async function bakeParts(parts, frame, {key, name, why, grip = null}) {
       g = mp ? bake(m, {fit: size, cf}) : bake(m, {scale: special.props.Scale ?? [1, 1, 1], offset: special.props.Offset ?? [0, 0, 0], cf});
       const sa = x.children.find(c => c.className === 'SurfaceAppearance'); tex = await texture(sa ? assetId(sa.props.ColorMap) : assetId(mp ? (p.TextureID ?? p.TextureContent) : special.props.TextureId), why + ' texture'); }
     else { const shape = x.className === 'Part' ? (p.shape ?? p.Shape ?? 1) : 1, sc = special?.props.Scale ?? [1, 1, 1]; g = xform(primMesh(+shape, size.map((s, k) => s * sc[k])), cf); }
-    const color = c3(p); firstTex ??= tex; firstColor ??= color; tris += g.idx.length / 3; meshes.push({name: p.Name ?? x.className, tex, color, ...g}); }
+    const color = c3(p); firstTex ??= tex; firstColor ??= color; tris += g.idx.length / 3; if (mp || special?.props.MeshType === 5) fileMeshes++; meshes.push({name: p.Name ?? x.className, tex, color, ...g}); }
   const ok = meshes.length > 0 && !missing.length, all = meshes.flatMap(m => m.pos), gp = grip ? apply(inv, grip.pos).map(r4) : null;
   const B = all.length ? [0, 1, 2].map(k => { let lo = 1e9, hi = -1e9; for (let i = k; i < all.length; i += 3) { lo = Math.min(lo, all[i]); hi = Math.max(hi, all[i]); } return r4(hi - lo); }) : null;
   const hexOf = c => '#' + c.map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
   const item = {id: key, kind: 'accessory', name, ok, source: 'store', tris, mesh: meshes[0] ? {pos: meshes[0].pos, nrm: meshes[0].nrm, uv: meshes[0].uv, idx: meshes[0].idx} : null, tex: firstTex, color: firstTex ? [1, 1, 1] : firstColor, meshes};
-  return {ok, key, item, tris, size: B, pos: all, grip: gp, colorHex: firstColor ? hexOf(firstColor) : null, why: missing.length ? 'mesh ' + missing.join(', ') + ' missing' : (meshes.length ? null : 'no visible part')};
+  return {ok, key, item, tris, fileMeshes, size: B, pos: all, grip: gp, colorHex: firstColor ? hexOf(firstColor) : null, why: missing.length ? 'mesh ' + missing.join(', ') + ' missing' : (meshes.length ? null : 'no visible part')};
 }
 export {getAsset as getAssetCached};
 // classic R6 head attachments (the Head part's frame; HairAttachment / HatAttachment at (0, .6, 0))

@@ -49,7 +49,7 @@ export async function dressCaptain(T, base, a, cfg = {}) {
   sg.position.set(-.86, -.7, .56); sg.rotation.set(.25, 0, -.32); torso.add(sg); rep.pieces.push('spyglass');
   // 5) the hat at an angle + the feather plume (a tapered curved ribbon with a second, shorter vane)
   const hat = a.candKit?.hat;
-  if (hat) { hat.rotation.z = (cfg.hatRoll ?? C.hatRoll) * Math.PI / 180 * -1; hat.updateMatrix();
+  if (hat) {   // the roll was set before the fit solve (entry.hat.roll)
     hat.geometry.computeBoundingBox(); const B = hat.geometry.boundingBox, plume = featherGeometry(T, {len: (B.max.x - B.min.x) * .62}), pm = mat(T, C.plume, 'plume'); pm.side = T.DoubleSide;
     for (const [s, k] of [[1, 0], [.72, 1]]) { const f = new T.Mesh(plume, pm); f.name = 'plume' + k; f.scale.setScalar(s); f.position.set(B.max.x * .55, B.max.y * .82, -.1 - k * .08); f.rotation.set(-.35, .3 + k * .25, -.5); hat.add(f); }
     rep.hat = {roll: cfg.hatRoll ?? C.hatRoll, plume: true}; } else rep.hat = {missing: true};

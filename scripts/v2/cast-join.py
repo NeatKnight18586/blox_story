@@ -103,7 +103,7 @@ G['asset_loaded'] = {'pass': not al, 'missing': al}
 fv = {}
 for s_ in SLOTS:
     a_ = (AU.get(s_) or {}).get('audit') or {}; f_ = a_.get('face'); fv[s_] = f_ if f_ else ((AU.get(s_) or {}).get('error') or 'no audit')[:160]
-G['face_visible'] = {'pass': all(isinstance(v, dict) and v['brow'][0] == 0 and v['eye'][0] == 0 for v in fv.values()), 'hidden_by_slot': fv, 'note': 'brow / eye samples of the face decal hidden by hair / hat from a fan of cameras (first number = hidden)'}
+G['face_visible'] = {'pass': all(isinstance(v, dict) and v['brow'][0] == 0 and v['eye'][0] == 0 and v.get('pieces_ok', True) for v in fv.values()), 'hidden_by_slot': fv, 'note': 'brow / eye samples hidden by hat + hair from a fan of cameras (first number = hidden): none allowed; a face piece (eyepatch / beard) may cover <= 55 % (one eye + its brow)'}
 sat = {s_: (AU.get(s_) or {}).get('sat') for s_ in SLOTS}; ok_ = {k: v for k, v in sat.items() if v}
 hero = ok_.get('HERO'); others = {k: v for k, v in ok_.items() if k != 'HERO'}
 G['hero_most_saturated'] = {'report': True, 'pass': bool(hero) and all(hero['mean'] > v['mean'] and hero['strongShare'] >= v['strongShare'] for v in others.values()), 'hero': hero, 'top_other': max(others.items(), key=lambda kv: kv[1]['mean']) if others else None, 'note': 'REPORT: the owner decides if it fails'}

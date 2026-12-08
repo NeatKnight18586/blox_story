@@ -14,18 +14,18 @@ const OC0 = {sea: 'calm', fft: {bake: 'renders/cache/ocean/fft-7'}, maxLanterns:
 const spec = (extra = {}) => ({slug: 'sea-cast', fps: 30, format: 8, labels: false, world: 'stories/sea-rope/world.js', look: 'day', end: 3, cast: {}, shots: [{id: 'S1', at: 0, move: 'static-drift', duration: 3, from: {position: [0, 70, 20], target: [0, 0, -300], fov: 70}, size: 'wide', see: []}], ...extra});
 const SLOTS = ['HERO', 'SISTER', 'CREW01', 'CREW02', 'KNOTMASTER', ...Array.from({length: 12 - 2}, (_, i) => 'CREW' + String(i + 3).padStart(2, '0'))];
 const PR = ['HERO', 'SISTER', 'KNOTMASTER'], isPr = id => PR.includes(id);
-const cam = (id, kind) => { const k = SLOTS.indexOf(id), pr = isPr(id), c = {on: 'crew', k, light: 'dusk', azOff: 55};
-  if (kind === 'front') return pr ? {...c, yaw: 180, dist: 17, el: 5, up: 3.4, fov: 38} : {...c, yaw: 180, dist: 10.5, el: 4, up: 3.6, fov: 36};
-  if (kind === 'q34') return pr ? {...c, yaw: 140, dist: 17, el: 6, up: 3.4, fov: 38} : {...c, yaw: 140, dist: 10.5, el: 5, up: 3.6, fov: 36};
-  return {...c, yaw: 168, dist: 5.2, el: 3, up: 4.7, fov: 26}; };   // face close-up
+const cam = (id, kind) => { const k = SLOTS.indexOf(id), pr = isPr(id), c = {on: 'crew', k, light: 'dusk', azOff: 55, clear: true};   // clear: the camera finds a free sight line, the actor faces it (CAST-1: masts / boxes / the wheel were in front of the lens)
+  if (kind === 'front') return pr ? {...c, yaw: 180, dist: 14, el: 5, up: 3.4, fov: 38, turn: 0} : {...c, yaw: 180, dist: 10.5, el: 4, up: 3.6, fov: 36, turn: 0};
+  if (kind === 'q34') return pr ? {...c, yaw: 180, dist: 14, el: 6, up: 3.4, fov: 38, turn: -38} : {...c, yaw: 180, dist: 10.5, el: 5, up: 3.6, fov: 36, turn: -38};
+  return {...c, yaw: 180, dist: 6.6, el: 3, up: 4.5, fov: 28, turn: -10}; };   // face close-up
 const FR = [];
 // CAST-2: the store6 kit (genuine R6, strict: a missing asset is a hard FAIL naming its ids), actors turned to the camera (yaw 180: CAST-1 showed their backs), the captain's named poses
 const CAPPOSE = {front: 'stand', q34: 'hatTip', face: 'stand'}, SC = (x = {}) => ({kit: 'store6', strict: true, yaw: 180, ...x});
 for (const id of SLOTS) for (const kind of ['front', 'q34', 'face']) FR.push({id: `L_${id}_${kind}`, char: id, frame: 20, spec: spec({seaCast: SC({only: [id], ...(id === 'KNOTMASTER' ? {poses: {KNOTMASTER: CAPPOSE[kind]}} : {})}), fleet: {cam: cam(id, kind)}})});
 FR.push({id: 'L_CAPTAIN_lean', char: 'KNOTMASTER', frame: 20, spec: spec({seaCast: SC({only: ['KNOTMASTER'], poses: {KNOTMASTER: 'lean'}}), fleet: {cam: cam('KNOTMASTER', 'q34')}})});
-FR.push({id: 'L_GROUP_phone', char: 'GROUP', frame: 20, size: [390, 693], spec: spec({seaCast: SC({only: PR, group: PR}), fleet: {cam: {on: 'crew', k: 0, yaw: 180, dist: 19, el: 4, up: 3.2, fov: 40, light: 'dusk', azOff: 55}}})});
+FR.push({id: 'L_GROUP_phone', char: 'GROUP', frame: 20, size: [390, 693], spec: spec({seaCast: SC({only: PR, group: PR}), fleet: {cam: {on: 'crew', k: 0, yaw: 180, dist: 16, el: 5, up: 3.2, fov: 40, light: 'dusk', azOff: 55, clear: true, turn: 0}}})});
 // CAST-1 L_ALL_wide failed in seawire atOf ('deck' needs C.hL.xz): orbit the hero's crew spot instead
-FR.push({id: 'L_ALL_wide', char: 'ALL', frame: 20, spec: spec({seaCast: SC({}), fleet: {cam: {on: 'crew', k: 0, up: 2, dist: 46, el: 22, yaw: 200, fov: 40, light: 'dusk', azOff: 55}}})});
+FR.push({id: 'L_ALL_wide', char: 'ALL', frame: 20, spec: spec({seaCast: SC({}), fleet: {cam: {on: 'crew', k: 0, up: 2, dist: 40, el: 24, yaw: 200, fov: 40, light: 'dusk', azOff: 55, clear: true, turn: 0}}})});
 // B) SOURCES: every imported Creator Store model AS-IS (cast/searope.json SOURCES = its whole recipe, written by cast-remix.py), front + 3/4, through the fixture (?pack=0, strict)
 const CASTF = existsSync('cast/searope.json') ? JSON.parse(readFileSync('cast/searope.json', 'utf8')) : {CAST: {}, SOURCES: {}};
 const CF = Object.values(CASTF.SOURCES ?? {}).flatMap(e => [{n: e.n, r: e, view: 'body', angle: 0, tag: 'f'}, {n: e.n, r: e, view: 'body', angle: 40, tag: 'q'}]);
@@ -35,12 +35,12 @@ const server = await startServer(process.cwd()), browser = await launch(), res =
 const b64 = u => Buffer.from(u.split(',')[1], 'base64');
 const wireSea = async f => { const rel = `stories/sea-rope/smoke/cast_${f.id}.json`; writeFileSync(rel, JSON.stringify(f.spec)); const [w, h] = f.size ?? [W, H];
   const p = await browser.newPage({viewport: {width: 360, height: 640}}), errors = []; p.on('pageerror', e => errors.push(e.message)); p.on('response', r => r.status() === 404 && !/favicon|manifest/.test(r.url()) && errors.push('404 ' + r.url()));
-  try { await p.goto(`${server.url}/engine/episode.html?spec=${encodeURIComponent(rel)}&aa=0`); await p.waitForFunction(() => window.__episode, null, {timeout: 900000});
+  try { await p.goto(`${server.url}/engine/episode.html?spec=${encodeURIComponent(rel)}&aa=0`); await p.waitForFunction(() => window.__episode, null, {timeout: 240000});   // CAST-1: a scene that never initialised cost 15 min per frame
     for (let k = 0; k < 2; k++) await p.evaluate(([n, w, h]) => window.__episode.renderFrameSea(n, w, h), [f.frame, w, h]);
     const r = await p.evaluate(([n, w, h]) => window.__episode.renderFrameSea(n, w, h), [f.frame, w, h]), png = b64(await p.evaluate(() => document.querySelector('canvas').toDataURL('image/png')));
     writeFileSync(`${out}/${f.id}.png`, png);
     const cast = await p.evaluate(() => { const c = window.__episode.sea?.cast; return c ? {errors: c.errors, group: c.group ?? null, slots: c.slots, report: c.report, assetFails: c.assetFails ?? null} : null; });
-    res[f.id] = {rendered: png.length > w * h / 50, bytes: png.length, ms: Math.round(r.ms), errors: errors.slice(0, 3), cast, seaErrors: await p.evaluate(() => window.__episode.sea?.errors ?? null)};
+    res[f.id] = {rendered: png.length > w * h / 50, bytes: png.length, ms: Math.round(r.ms), errors: errors.slice(0, 3), cast, seaErrors: await p.evaluate(() => window.__episode.sea?.errors ?? null), camPick: await p.evaluate(() => window.__episode.sea?.camPicks ?? null), camErrors: await p.evaluate(() => window.__episode.sea?.camErrors ?? null)};
   } catch (e) { res[f.id] = {rendered: false, error: String(e.message).slice(0, 300), errors: errors.slice(0, 3)}; }
   console.log(f.id, JSON.stringify({...res[f.id], cast: undefined})); await p.close(); rmSync(rel, {force: true}); };
 let fx = null;

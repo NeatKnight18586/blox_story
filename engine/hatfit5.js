@@ -40,7 +40,7 @@ export function hiddenSamples(T, kit, samples, occ, {fan = FAN, collect = false}
   res.blocked = blocked; res.hiddenSamples = hitSet; return res;
 }
 // a hat pose: lift (studs, on top of the kit's own position), tilt back (deg: the front edge rises, the back edge drops), about the head centre
-export function poseHat(hat, base, lift, tiltDeg) { hat.position.y = base + lift; hat.rotation.x = -tiltDeg * Math.PI / 180; hat.updateMatrix(); }
+export function poseHat(hat, base, lift, tiltDeg) { hat.position.y = base + lift; hat.rotation.x = -tiltDeg * Math.PI / 180; hat.rotation.z = hat.userData?.roll ?? 0; hat.updateMatrix(); }   // roll (opt-in hat.userData.roll, rad) = worn at an angle, kept through the solve
 export function solveHat(T, kit, hat, samples, {base = 0, lifts = null, tilts = [0, 2, 4, 6, 8, 10, 12, 14, 16], fan = FAN} = {}) {
   const L = lifts ?? Array.from({length: 17}, (_, i) => +(i * .025).toFixed(3)), tried = []; let best = null;
   for (const lift of L) for (const tilt of tilts) {

@@ -18,7 +18,7 @@ export async function attachCandidateHead(T, base, actor, cand) {
   const mesh = (it, role, name) => { const h = robloxHair(T, base, it, {role, candidate: true}), m = new T.Mesh(h.geo, h.mat); m.name = name; m.castShadow = m.receiveShadow = true; return m; };
   let hair = null, hat = null; const extras = [];
   if (hi?.ok && hi.mesh) { hair = mesh(hi, 'hair', 'cand_hair'); rep.hair = {id: hi.id, name: hi.name, tris: hi.tris}; }
-  if (ai?.ok && ai.mesh) { hat = mesh(ai, 'accessory', 'cand_hat'); hat.scale.setScalar(cand.robloxHat.scale ?? 1); hat.position.y = cand.robloxHat.lift ?? 0; hat.updateMatrix(); rep.hat = {id: ai.id, name: ai.name, tris: ai.tris}; }
+  if (ai?.ok && ai.mesh) { hat = mesh(ai, 'accessory', 'cand_hat'); hat.scale.setScalar(cand.robloxHat.scale ?? 1); hat.position.y = cand.robloxHat.lift ?? 0; if (cand.robloxHat.roll) { hat.userData.roll = -cand.robloxHat.roll * Math.PI / 180; hat.rotation.z = hat.userData.roll; } hat.updateMatrix(); rep.hat = {id: ai.id, name: ai.name, tris: ai.tris}; }
   ex.forEach((e, i) => { const it = xi[i]; if (it?.ok && it.mesh) { const m = mesh(it, 'accessory', 'cand_extra' + i); if (e.scale) m.scale.setScalar(e.scale); if (e.lift) m.position.y = e.lift; m.updateMatrix(); extras.push(m); rep.extras.push({id: it.id, name: it.name}); } else rep.missing.push(e.id); });
   if (hair && hat) {   // first fit of the hair under the hat (positions in the head frame, the hat's own lift included)
     const hp = hair.geometry.attributes.position.array, tp = Float32Array.from(hat.geometry.attributes.position.array), hs = hat.scale.x; for (let i = 0; i < tp.length; i += 3) { tp[i] *= hs; tp[i + 1] = tp[i + 1] * hs + hat.position.y; tp[i + 2] *= hs; }
@@ -26,7 +26,7 @@ export async function attachCandidateHead(T, base, actor, cand) {
     hair.position.y = -f.drop; hair.scale.setScalar(f.scale); hair.updateMatrix();
   } else if (hat) rep.seat = hatSeat(hat.geometry.attributes.position.array);
   if (hair) kit.add(hair); if (hat) kit.add(hat); for (const m of extras) kit.add(m); actor.pivots.head.add(kit); actor.candKit = {kit, hair, hat, extras}; kit.updateMatrixWorld(true);
-  if ((hat || hair) && cand.hatFit?.solve) solveFit(T, actor, cand, rep, kit, hair, hat, extras);
+  if ((hat || hair || extras.length) && cand.hatFit?.solve) solveFit(T, actor, cand, rep, kit, hair, hat, extras);
   return rep;
 }
 
@@ -49,7 +49,9 @@ function solveFit(T, actor, cand, rep, kit, hair, hat, extras) {
     hf.hairFront = 0;
     for (let pass = 0; pass < 4; pass++) { hair.updateMatrixWorld(true); const r = hiddenSamples(T, kit, S.samples, [hair], {collect: true}); if (!r.hiddenSamples.size) break; hf.hairFront += dropTriangles(hair.geometry, r.blocked.get(hair) ?? new Set()); }
     if (hat) { const after = pokingTriangles(T, hair, hat, hatTop, {clear: cand.fit?.clear ?? .03}); rep.fit.after = {...rep.fit.after, pokes: after.size, worst: 0}; rep.fit.pass = after.size === 0; } }
-  const occ = [hat, hair, ...extras].filter(Boolean), fin = hiddenSamples(T, kit, S.samples, occ); hf.hidden = {brow: fin.brow, eye: fin.eye}; hf.pass = !fin.brow[0] && !fin.eye[0] && (!(hat && hair) || !!rep.fit?.pass); hf.seat = rep.seat;
+  const occ = [hat, hair].filter(Boolean), fin = occ.length ? hiddenSamples(T, kit, S.samples, occ) : {brow: [0, S.counts.brow], eye: [0, S.counts.eye]}; hf.hidden = {brow: fin.brow, eye: fin.eye};
+  const withX = extras.length ? hiddenSamples(T, kit, S.samples, [...occ, ...extras]) : fin; hf.withPieces = {brow: withX.brow, eye: withX.eye}; const half = ([h, n]) => h <= Math.ceil(n * .55);
+  hf.pass = !fin.brow[0] && !fin.eye[0] && half(withX.brow) && half(withX.eye) && (!(hat && hair) || !!rep.fit?.pass); hf.seat = rep.seat;   // FACE PIECES: <= 55 % of the eye / brow samples (one eye + its brow), hat + hair: none
   if (infoS.length) { const r = hiddenSamples(T, kit, infoS, occ); hf.infoHidden = {brow: r.brow, eye: r.eye}; }
   actor.candKit.samples = S.samples;
 }

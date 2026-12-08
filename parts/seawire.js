@@ -68,8 +68,18 @@ export async function createSea(T, scene, renderer, OC, spec, {base, world = nul
   SEA.freshShadows = freshShadows;
   // P3: ONE draw function for every path. SEA.stageCam (async: the sun azimuth + the light, i.e. the HDRI) → SEA.drawCamSync (sync: ships, props, ocean, draw). renderFrameSea awaits the first then calls the
   // second; renderFrame (the sync path of the flight rail) calls the second with the light already staged: the same pixels (match gate 0-2/255).
+  // CAST-2 cam.clear: candidates = yaw offsets x distance scales (nearest to the asked ones first); blocked = a visible deck mesh (not the actor) between the head and the camera; cached on the cam object
+  const clearCam = c => { if (c._res) return c._res; const C = FX.core, cr = C.hero.crew[c.k ?? 0], g = [cr.x, cr.y + (c.up ?? 4.6), cr.z], base = c.yaw ?? 180, el0 = (c.el ?? 18), d0 = c.dist ?? 20, rc = new T.Raycaster(), G = new T.Vector3(...C.W(C.hero, ...g));
+    const vis = o => { for (let p = o; p; p = p.parent) if (p.visible === false) return false; return true; }, mine = o => { for (let p = o; p; p = p.parent) if (p === cr.fig) return true; return false; };
+    const blocked = (y, e, d) => { const P = new T.Vector3(...C.W(C.hero, g[0] + Math.sin(y * D) * Math.cos(e * D) * d, g[1] + Math.sin(e * D) * d, g[2] + Math.cos(y * D) * Math.cos(e * D) * d)), dir = P.clone().sub(G), far = dir.length(); rc.set(G, dir.normalize()); rc.far = far;
+      return rc.intersectObject(C.hero.group, true).some(h => h.distance < far - .4 && vis(h.object) && !mine(h.object) && h.object.isMesh); };
+    let pick = null; const offs = [0, 20, -20, 40, -40, 60, -60, 80, -80, 100, -100, 130, -130, 180];
+    outer: for (const k of [1, .8, .65, .5, .4]) for (const dEl of [0, 7, 14]) for (const o of offs) { const y = base + o, e = el0 + dEl, d = d0 * k; if (!blocked(y, e, d)) { pick = {yaw: y, el: e, dist: d, scale: k, off: o}; break outer; } }
+    const res = {...c, ...(pick ?? {}), clear: false, _picked: pick, _res: null}; c._res = res; res._res = res; if (!pick) { (SEA.camFails ??= []).push(c.k); }
+    if (cr.fig && pick) cr.fig.rotation.y = (res.yaw + (c.turn ?? 0)) * D; (SEA.camPicks ??= {})[c.k ?? 0] = pick ?? 'none'; return res; };
   const atOf = c => { const C = FX.core;
     if (c.on === 'hero') return [C.W(C.hero, ...c.p), C.W(C.hero, ...c.t)];   // cam given in the hero's hull frame: it rides the hull
+    if (c.on === 'crew' && c.clear) { try { c = clearCam(c); } catch (e) { (SEA.camErrors ??= []).push(String(e.message)); c = {...c, clear: false}; } }   // CAST-2: opt-in cam.clear = the nearest orbit whose sight line to the head is free of deck objects; the actor turns to face it
     if (c.on === 'deck' || c.on === 'crew') { let g; if (c.on === 'crew') { const cr = C.hero.crew[c.k ?? 0]; g = [cr.x, cr.y + (c.up ?? 4.6), cr.z]; }   // SEA-ROPE cast: `up` = the aim height above the feet (default: the head of a standard R6) else { const [x, z] = C.hL.xz(c.u, c.v ?? 0); g = [x, C.deckYAt(x, z) + (c.h ?? 2), z]; }   // orbit a deck point / a crew head (hull frame)
       const y = (c.yaw ?? 90) * D, e = (c.el ?? 18) * D, d = c.dist ?? 20; return [C.W(C.hero, g[0] + Math.sin(y) * Math.cos(e) * d, g[1] + Math.sin(e) * d, g[2] + Math.cos(y) * Math.cos(e) * d), C.W(C.hero, ...g)]; }
     return [c.p, c.t]; };

@@ -25,6 +25,7 @@ HAIR_WORDS = re.compile(r'hair|ponytail|braid|bun|dread|curl|mane|afro|bob\b|loc
 FACE_ACC = re.compile(r'eyepatch|eye patch|patch|beard|mustache|moustache|monocle|glasses|goatee', re.I)
 FACES = [('neutral', .45), ('happy', .2), ('determined', .14), ('smug', .1), ('worried', .06), ('sad', .05)]
 
+def HATFIT(face): return {'solve': True, 'faces': [face], 'lifts': [round(i * .05, 3) for i in range(0, 19)], 'tilts': list(range(0, 31, 3))}   # wide store hats need more lift / tilt than the hero's beanie
 def H(*a): return int(hashlib.sha1('|'.join(map(str, a)).encode()).hexdigest()[:8], 16)
 def tex_path(t):
     if not t: return None
@@ -35,7 +36,7 @@ def measure(tex, box):
     im = Image.open(p).convert('RGBA'); x, y, w, h = box; a = np.asarray(im.crop((x, y, x + w, y + h)), dtype=np.float32); op = a[..., 3] > 200
     if op.sum() < 50: return {'hex': None, 'sat': 0, 'light': 0, 'accent': False, 'opaque': float(op.mean())}
     rgb = [float(x) for x in np.median(a[op][:, :3], axis=0)]; h, l, s = colorsys.rgb_to_hls(*[x / 255 for x in rgb]); v = max(rgb) / 255; sv = (max(rgb) - min(rgb)) / max(1, max(rgb))
-    return {'hex': '#%02x%02x%02x' % tuple(int(c) for c in rgb), 'sat': round(sv, 3), 'light': round(l, 3), 'accent': bool(sv > .45 and v > .35), 'opaque': round(float(op.mean()), 3)}
+    return {'hex': '#%02x%02x%02x' % tuple(int(c) for c in rgb), 'sat': round(sv, 3), 'light': round(l, 3), 'accent': bool(sv > .33 and v > .3), 'opaque': round(float(op.mean()), 3)}
 
 idx = json.load(open(os.path.join(A.cache, 'store', 'index.json')))['models']
 D = {}
@@ -64,7 +65,7 @@ def whole(d, preset, mid):
     c = d.get('clothing', {}); e = {'kit': 'store6', 'rig': 'r6genuine', 'preset': preset, 'body': {'from': mid}, 'hair': head_entry(hair), 'hat': head_entry(hat, scale=1, lift=0),
          'extras': [{'id': a['key'], 'name': a['name']} for a in hats[1:] + hairs[1:] + extras], 'bodyAcc': [{'key': a['key'], 'part': a['part'], 'name': a['name']} for a in body_acc(d)],
          'weapons': [{'key': w['key'], 'kind': w['weapon'], 'name': w['name'], 'rest': w.get('rest')} for w in weapons(d)],
-         'hatFit': {'solve': True, 'faces': [preset['face']]}, 'source': mid}
+         'hatFit': HATFIT(preset['face']), 'source': mid}
     for k in ('shirt', 'pants', 'tshirt'):
         if c.get(k, {}).get('ok'): e[k] = c[k]['id']
     if isinstance(d.get('colors', {}).get('head'), str): e['preset'] = {**preset, 'skin': preset.get('skin') or d['colors']['head']}
@@ -91,6 +92,7 @@ pool_ids = [r['id'] for r in idx if r.get('role') == 'pool' and r['id'] in D and
 swords = [(mid, w) for mid in pool_ids + [KNOT] for w in weapons(D[mid]) if w['weapon'] == 'sword']
 if KNOT in D:
     k = whole(D[KNOT], {**CAP['preset']}, KNOT); k['captain'] = CAP['captain']; k['id'] = 'CAPTAIN'
+    if k.get('hat'): k['hat']['roll'] = CAP['captain'].get('hatRoll', 9)   # worn at an angle, kept through the hat-fit solve
     own = [w for w in k['weapons'] if w['kind'] == 'sword']
     if not own:
         if swords: mid, w = swords[0]; k['weapons'] = [x for x in k['weapons'] if x['kind'] != 'sword'] + [{'key': w['key'], 'kind': 'sword', 'name': w['name'], 'rest': w.get('rest'), 'from': mid}]
@@ -133,7 +135,7 @@ for i in range(12):
     e = {'kit': 'store6', 'rig': 'r6genuine', 'preset': {'tier': 'hero', 'body': 'v5', 'build': 'adult_m', 'scale': round(.95 + (H('sc', i) % 9) / 100, 2), 'skin': skin, 'face': face, 'faceStyle': 'v6', 'hair': None},
          'shirt': sh[1]['id'] if sh else None, 'pants': pa[1]['id'] if pa else None, 'hat': head_entry(ht[1], scale=1, lift=0) if ht else None, 'hair': head_entry(hr[1]) if hr else None,
          'extras': [{'id': ex[1]['key'], 'name': ex[1]['name']}] if ex else [], 'weapons': [{'key': wp[1]['key'], 'kind': wp[1]['weapon'], 'name': wp[1]['name'], 'rest': wp[1].get('rest')}] if wp else [],
-         'bodyAcc': [], 'hatFit': {'solve': True, 'faces': [face]},
+         'bodyAcc': [], 'hatFit': HATFIT(face),
          'recipe': {'shirt': f"{sh[1]['id']} from #{sh[0]}" if sh else None, 'pants': f"{pa[1]['id']} from #{pa[0]}" if pa else None, 'hat': f"{ht[1]['name']} from #{ht[0]}" if ht else None, 'hair': f"{hr[1]['name']} from #{hr[0]}" if hr else None,
                     'extra': f"{ex[1]['name']} from #{ex[0]}" if ex else None, 'weapon': f"{wp[1]['weapon']} {wp[1]['name']} from #{wp[0]} (at rest)" if wp else None, 'skin': skin, 'face': face,
                     'colors': {'shirt': (sh[2] or {}).get('hex') if sh else None, 'pants': (pa[2] or {}).get('hex') if pa else None}}}
