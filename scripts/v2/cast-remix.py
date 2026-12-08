@@ -78,16 +78,13 @@ if SIS in D: CAST['SISTER'] = whole(D[SIS], {'tier': 'hero', 'body': 'v5', 'buil
 else: CAST['SISTER'] = {'missing': f'store model {SIS} not imported'}
 # KNOTMASTER = THE CAPTAIN
 # SKIN: genuine BodyColors only (head + arms of every pool model, NOT a colour list of ours): crew skin tones are CHOSEN from what the imported characters wear, never invented
-def skin_like(h):
-    if not (isinstance(h, str) and h.startswith('#') and len(h) == 7): return False
-    r, g, b = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]; hh, l, sat = colorsys.rgb_to_hls(r, g, b); return .02 <= hh <= .14 and .18 <= l <= .88 and .15 <= sat <= .9
 SKIN_POOL = []
 for r_ in idx:
     d_ = D.get(r_['id']) or {}
     if r_.get('role') == 'pool' and r_.get('poolOk', True):
         for k_ in ('head', 'leftArm', 'rightArm'):
             c_ = (d_.get('colors') or {}).get(k_)
-            if skin_like(c_) and c_.upper() not in SKIN_POOL: SKIN_POOL.append(c_.upper())
+            if isinstance(c_, str) and c_.startswith('#') and c_.upper() not in SKIN_POOL: SKIN_POOL.append(c_.upper())
 pool_ids = [r['id'] for r in idx if r.get('role') == 'pool' and r['id'] in D and r.get('poolOk', True)]
 swords = [(mid, w) for mid in pool_ids + [KNOT] for w in weapons(D[mid]) if w['weapon'] == 'sword']
 if KNOT in D:

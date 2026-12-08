@@ -7,7 +7,8 @@
 // Pure core: digestCharacter(roots, ctx) with ctx = {meshOf(id), texture(id), bake(mesh, opts), digestParts(parts, frameCF), store} (node-tested with fakes: tests/v2/store6.test.js).
 // Network: storeFetch(M, report, helpers) paces the key route (store.pace.ms) and retries 429 with the store.pace.retry429 back-off.
 
-export const STORE_V = 3;   // digest version: a cached digest of another version is re-made
+export const STORE_V = 4;   // digest version: a cached digest of another version is re-made
+import {brickColorHex} from '../../third_party/blockrig/brickcolor.js';
 export const R6_PARTS = {'Head': 'head', 'Torso': 'torso', 'Right Arm': 'leftArm', 'Left Arm': 'rightArm', 'Right Leg': 'leftLeg', 'Left Leg': 'rightLeg'};   // Roblox name → our part (our actors face +z: the character's RIGHT is our -x 'left*' slot)
 export const R15_MARKERS = ['UpperTorso', 'LowerTorso', 'LeftUpperArm', 'RightUpperArm', 'LeftUpperLeg'];
 export const CHAR_MESH_PART = {0: 'head', 1: 'torso', 2: 'rightArm', 3: 'leftArm', 4: 'rightLeg', 5: 'leftLeg'};   // CharacterMesh.BodyPart (LeftArm = 2 → the character's left = our +x 'rightArm')
@@ -48,7 +49,7 @@ export function findCharacter(roots) {
   const hum = all.find(o => o.x.className === 'Humanoid'); if (hum?.up) return hum.up;
   const t = all.find(o => /^(Torso|UpperTorso)$/.test(nameOf(o.x)) && o.up); return t?.up ?? null;
 }
-const bodyColor = (bc, key) => { if (!bc) return null; const p = bc.props, c3 = p[key + 'Color3']; if (Array.isArray(c3)) return hex(c3.map(v => (v > 1 ? v / 255 : v))); return p[key + 'Color'] != null ? {brick: p[key + 'Color']} : null; };
+const bodyColor = (bc, key) => { if (!bc) return null; const p = bc.props, c3 = p[key + 'Color3']; if (Array.isArray(c3)) return hex(c3.map(v => (v > 1 ? v / 255 : v))); return p[key + 'Color'] != null ? brickColorHex(p[key + 'Color']) : null; };   // BodyColors.<Part>Color = a BrickColor number: the real palette colour
 const BC_KEY = {head: 'Head', torso: 'Torso', leftArm: 'RightArm', rightArm: 'LeftArm', leftLeg: 'RightLeg', rightLeg: 'LeftLeg'};
 // the long axis of a set of baked points (pos array, part frame) + the tip direction: from the grip (`grip` point) to the farthest point along that axis
 export function longAxis(pos, grip = null) {
@@ -87,7 +88,7 @@ export async function digestCharacter(id, roots, ctx) {
   // body colours
   const bc = kids.find(x => x.className === 'BodyColors'); for (const [ours, k] of Object.entries(BC_KEY)) { const c = bodyColor(bc, k); if (c) out.colors[ours] = c; }
   if (!bc) out.notes.push('no BodyColors (the part colours are used)');
-  for (const [rn, ours] of Object.entries(R6_PARTS)) { if (out.colors[ours]) continue; const p = byName(rn); if (p) { const c = p.props.Color3uint8 ?? p.props.Color; if (Array.isArray(c)) out.colors[ours] = hex(c.map(v => (v > 1 ? v / 255 : v))); else if (p.props.BrickColor != null) out.colors[ours] = {brick: p.props.BrickColor}; } }
+  for (const [rn, ours] of Object.entries(R6_PARTS)) { if (out.colors[ours]) continue; const p = byName(rn); if (p) { const c = p.props.Color3uint8 ?? p.props.Color; if (Array.isArray(c)) out.colors[ours] = hex(c.map(v => (v > 1 ? v / 255 : v))); else if (p.props.BrickColor != null) out.colors[ours] = brickColorHex(p.props.BrickColor); } }
   // classic clothing templates
   for (const [cls, key, prop] of [['Shirt', 'shirt', 'ShirtTemplate'], ['Pants', 'pants', 'PantsTemplate'], ['ShirtGraphic', 'tshirt', 'Graphic']]) {
     const c = kids.find(x => x.className === cls); if (!c) continue; const tid = refId(c.props[prop]); if (!tid) { out.notes.push(cls + ' has no template id'); continue; }
@@ -117,9 +118,9 @@ export async function digestCharacter(id, roots, ctx) {
     if (!parts.length) continue;
     const allNames = [nameOf(x), ...parts.map(nameOf)].join(' '), nameKind = weaponKind(allNames, S.weaponWords), grip = (parts.find(p => nameOf(p) === 'Handle') ?? parts[0]).props.CFrame;
     const near = nearest(grip), tool = x.className === 'Tool', part = tool ? 'leftArm' : near, frame = frames[part] ?? T0;
-    const it = await ctx.digestParts(parts, frame, {key: `s${id}_${++k}`, name: nameOf(x), why: `${id} ${tool ? 'tool' : 'loose piece'}`, grip}); if (!it.ok) { out.loose.push({name: nameOf(x), cls: x.className, parts: parts.length, near, why: it.why}); continue; }
+    const it = await ctx.digestParts(parts, frame, {key: `s${id}_${++k}`, name: nameOf(x), why: `${id} ${tool ? 'tool' : 'loose piece'}`, grip}); if (!it.ok) { out.loose.push({name: nameOf(x), cls: x.className, parts: parts.length, near, why: it.why ?? 'bake failed'}); continue; }
     // a weapon = named as one, a Tool, or SHAPED like one (long and thin: sword / dagger blades are not always named); kind from the name, else from the length
-    const ra = longAxis(it.pos ?? [], it.grip ?? null), thin = ra.length >= 1.4 && ra.size.filter((v, i) => i !== ra.axis).every(v => v <= ra.length * .34), shapeKind = thin ? (ra.length >= 2.4 ? 'sword' : ra.length >= 1.4 ? 'dagger' : null) : null;
+    const ra = longAxis(it.pos ?? [], it.grip ?? null), thin = ra.length >= 1.2 && ra.size.filter((v, i) => i !== ra.axis).every(v => v <= ra.length * .5), shapeKind = thin ? (ra.length >= 2 ? 'sword' : 'dagger') : null;
     const wk = nameKind ?? (tool && thin ? shapeKind : shapeKind && /Part$|Operation$/.test(x.className) ? shapeKind : null);
     if (wk) { out.weapons.push({key: it.key, name: nameOf(x), part, weapon: wk, detected: nameKind ? 'name' : 'shape', source: tool ? 'tool' : 'worn part', ok: true, tris: it.tris, size: it.size, rest: ra, why: null}); continue; }
     if ((near === 'head' || near === 'torso') && parts.length <= 40 && Math.hypot(...grip.pos.map((v, i) => v - frames[near].pos[i])) < 3.5) { out.accessories.push({key: it.key, name: nameOf(x), part: near, attachment: 'welded', weapon: null, ok: true, tris: it.tris, size: it.size, colorHex: it.colorHex ?? null}); continue; }
@@ -129,7 +130,7 @@ export async function digestCharacter(id, roots, ctx) {
     for (const x of tools) { if (seen.has(x)) continue; const parts = []; const g = l => l.forEach(y => { if (y.props.CFrame && sizeOf(y.props) && /Part$|Operation$/.test(y.className)) parts.push(y); g(y.children); }); g(x.children); if (!parts.length) continue;
       const handle = parts.find(p => nameOf(p) === 'Handle') ?? parts[0], frame = T0, grip = handle.props.CFrame;
       const it = await ctx.digestParts(parts, {rot: grip.rot, pos: grip.pos}, {key: `s${id}_${++k}`, name: nameOf(x), why: `${id} stored tool`, grip}); if (!it.ok) { out.loose.push({name: nameOf(x), cls: 'Tool (stored)', why: it.why}); continue; }
-      const ra = longAxis(it.pos ?? [], it.grip ?? null), thin = ra.size.filter((v, i) => i !== ra.axis).every(v => v <= ra.length * .34), wk = weaponKind(nameOf(x) + ' ' + parts.map(nameOf).join(' '), S.weaponWords) ?? (thin && ra.length >= 1.4 ? (ra.length >= 2.4 ? 'sword' : 'dagger') : null);
+      const ra = longAxis(it.pos ?? [], it.grip ?? null), thin = ra.size.filter((v, i) => i !== ra.axis).every(v => v <= ra.length * .5), wk = weaponKind(nameOf(x) + ' ' + parts.map(nameOf).join(' '), S.weaponWords) ?? (thin && ra.length >= 1.2 ? (ra.length >= 2 ? 'sword' : 'dagger') : null);
       if (wk) out.weapons.push({key: it.key, name: nameOf(x), part: 'torso', weapon: wk, detected: 'stored tool', source: 'stored tool', ok: true, tris: it.tris, size: it.size, rest: ra, why: null}); else out.loose.push({name: nameOf(x), cls: 'Tool (stored)', length: ra.length}); } }
   // other models next to the character (e.g. the pet duck of #13): listed only
   for (const r of roots) for (const m of [r, ...r.children]) if (m !== ch && m.className === 'Model' && !m.children.includes(ch) && m.children.some(c => c.props.CFrame)) out.extraModels.push(nameOf(m));
@@ -161,4 +162,4 @@ export async function storeFetch(M, report, H) {
 const summary = (mdl, d) => ({n: mdl.n, id: mdl.id, role: mdl.role, name: d.storeName ?? d.name, creator: d.creator ?? null, ok: !!d.ok, why: d.why ?? null, body: d.body?.source ?? null,
   clothing: Object.fromEntries(Object.entries(d.clothing ?? {}).map(([k, v]) => [k, v.ok ? v.id : 'MISSING ' + v.id])), face: d.face ? (d.face.ok ? d.face.id : 'MISSING ' + d.face.id) : null,
   accessories: (d.accessories ?? []).map(a => `${a.key} ${a.name} @${a.part}${a.ok ? '' : ' MISSING'}`), weapons: (d.weapons ?? []).map(w => `${w.key} ${w.weapon} ${w.name} (${w.source})${w.ok ? '' : ' MISSING'}`),
-  dropped: d.dropped ?? {}, notes: d.notes ?? [], extraModels: d.extraModels ?? [], loose: (d.loose ?? []).map(l => `${l.name}(${l.cls},${l.parts ?? ''},near ${l.near ?? ''},len ${l.length ?? ''})`), injury: d.injury ?? null, poolOk: d.poolOk ?? true, poolWhy: d.poolWhy ?? null});
+  dropped: d.dropped ?? {}, notes: d.notes ?? [], extraModels: d.extraModels ?? [], loose: (d.loose ?? []).map(l => `${l.name}(${l.cls},${l.parts ?? ''},near ${l.near ?? ''},len ${l.length ?? ''}${l.why ? ', ' + l.why : ''})`), injury: d.injury ?? null, poolOk: d.poolOk ?? true, poolWhy: d.poolWhy ?? null});
