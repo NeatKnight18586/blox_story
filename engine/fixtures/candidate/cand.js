@@ -14,6 +14,7 @@ import {setFaceSet6, setDashBrows6, HERO_FACES} from '../../../avatar-style/face
 import {LOOK5, plastic5, MAP_SLOTS} from '../../look5.js';
 import {paintMapFails, paintCanvas, paintTexture, partPaint, DIMS, HERO_PARTS, CREW} from '../../paint5.js';
 import {attachCandidateHead} from '../../cand5.js';
+import {hiddenSamples} from '../../hatfit5.js';
 import {robloxMapAllowed} from '../../roblox.js';
 import {faceItems6} from '../../../avatar-style/faces6.js';
 import {setFace6} from '../../../avatar-style/faces6.js';
@@ -35,7 +36,7 @@ Object.assign(sun.shadow.camera, {left: -3, right: 3, top: 3, bottom: -3, near: 
 setFaceSet6('classic'); setDashBrows6(true);
 const WHO = q.get('who') === 'hero' ? 'hero' : 'cand', fetchJson = async p => { try { const r = await fetch(new URL(p, base) + '?v=' + (q.get('v') ?? '')); return r.ok ? r.json() : null; } catch { return null; } };
 let cast, rep = null, colour = await fetchJson('review/candidates/colour.json');   // colour.json: calibrated paint + the exposure both figures are shown under
-if (WHO === 'hero') { await preloadHeroHair(new URL(HAIR_GLB, base).href); cast = (await fetchJson('cast/hero.json')).HERO; }
+if (WHO === 'hero') { await preloadHeroHair(new URL(HAIR_GLB, base).href); cast = (await fetchJson('cast/hero-bucket.json')).HERO; }
 else { cast = (await fetchJson('cast/candidates/beanie.json')).CAND; if (colour?.material) cast = {...cast, paintSpec: {...cast.paintSpec, ...colour.material.paint}, skin: colour.material.skin ?? cast.skin}; }
 const hero = buildActor({...cast, faceStyle: 'v6', face: cast.face ?? 'neutral'}, WHO);
 applyPoseSample(hero, samplePose('idle', 0), {position: [0, 0, 0], yaw: 0});
@@ -99,6 +100,7 @@ function anchors(px) { const out = {}; for (const [k, [part, x, y, z]] of Object
   { const p = kit.localToWorld(new T.Vector3(-.42, -.2, .55 * Math.sqrt(1 - (.42 / .6) ** 2) + .01)).project(camera); out.head = [Math.round((p.x * .5 + .5) * px), Math.round((-p.y * .5 + .5) * px)]; } return out; }
 // no eye / brow sample hidden by the hair or the hat from yaws ±60° (the decal sits on the head front: z ≈ .55 √(1 − (x/.6)²) + .008); raycast against the kit
 function eyesClear(yaws = [-60, -45, -30, -15, 0, 15, 30, 45, 60]) {
+  if (WHO === 'cand' && hero.candKit?.samples?.length) { const occ = [hero.candKit.hat, hero.candKit.hair].filter(Boolean), r = hiddenSamples(T, kit, hero.candKit.samples, occ); return {brow: r.brow, eye: r.eye, rays: r.rays, by: 'face pixels (engine/hatfit5.js)'}; }   // D16: the real face pixels, 15 camera directions
   const items = faceItems6('neutral', {browStyle: cast.browStyle}), occ = []; kit.traverse(o => { if (o.isMesh) occ.push(o); }); const rc = new T.Raycaster(), res = {brow: [0, 0], eye: [0, 0]}, drop = cast.faceDrop ?? 0, mats = occ.map(o => o.material);
   occ.forEach(o => { o.material = new T.MeshBasicMaterial({side: T.DoubleSide}); }); hero.root.updateMatrixWorld(true); const hw = kit.getWorldPosition(new T.Vector3());
   for (const it of items.filter(i => i.kind === 'brow' || i.kind === 'eye')) { const [a, b] = it.line, k = it.kind;
@@ -108,4 +110,4 @@ function eyesClear(yaws = [-60, -45, -30, -15, 0, 15, 30, 45, 60]) {
 }
 function info() { const B2 = new T.Box3().setFromObject(hero.root); return {who: WHO, height: +(B2.max.y - B2.min.y).toFixed(2), rep, colour: colour ? true : false}; }
 function setExp(v) { grade.uniforms.uExp.value = v; }
-window.__hero = {setExp, render, surface, attach, faces: HERO_FACES, setSpec, setSkin, anchors, eyesClear, info, who: WHO};
+window.__hero = {setExp, render, surface, attach, faces: HERO_FACES, setSpec, setSkin, anchors, eyesClear, info, who: WHO, kit, T, hero};

@@ -19,7 +19,8 @@ test('candidate cast: targets + crew paint + Roblox ids (never the hero)', () =>
   const c = JSON.parse(readFileSync('cast/candidates/beanie.json', 'utf8')).CAND, M = JSON.parse(readFileSync('data/roblox.json', 'utf8'));
   assert.equal(c.robloxHair.id, 14921100234); assert.equal(c.robloxHat.id, 6413944746); assert.equal(c.skin, '#E3B9A2'); assert.equal(c.paint, 'crew');
   assert.deepEqual(M.candidates.map(x => x.id).sort((a, b) => a - b), [6413944746, 14921100234]);
-  assert.equal(JSON.parse(readFileSync('cast/hero.json', 'utf8')).HERO.paint, 'casual');   // the shipped hero is unchanged
+  const H = JSON.parse(readFileSync('cast/hero.json', 'utf8')).HERO; assert.equal(H.paint, 'crew'); assert.equal(H.robloxHat.id, 6413944746); assert.equal(H.robloxHair.id, 14921100234); assert.ok(H.hatFit.solve);   // D16: the shipped hero IS the beanie
+  assert.equal(JSON.parse(readFileSync('cast/hero-bucket.json', 'utf8')).HERO.paint, 'casual');   // the previous hero is kept
   for (const part of ['torso', 'arm', 'leg']) { const shapes = partPaint(part, CREW); assert.ok(shapes.length >= 1); assert.ok(shapes.every(s => /^#[0-9A-Fa-f]{6}$/.test(s.c))); }
   assert.ok(partPaint('torso', CREW).some(s => s.c === CREW.trim && s.h < .2));
 });

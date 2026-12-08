@@ -20,7 +20,8 @@ import {memberJoints} from '../../engine/crowd5.js';
 import {frameJudge} from '../../engine/flight.js';
 import {deltaE2000} from '../../avatar-style/deltae.js';
 
-export const SWEATER = '#8F98BA', SWEATER_DE = 6;
+import {readFileSync as _rf} from 'node:fs';
+export const SWEATER = (() => { try { return JSON.parse(_rf('cast/hero.json', 'utf8')).HERO.targets?.sweater; } catch { return null; } })() ?? '#8F98BA', SWEATER_DE = 6;   // D16: the hero cast carries the rendered colour its sweater must hit (default: the old periwinkle)
 export const S2 = {heroVis: .85, heroMin: .002, hold: {window: .5, min: .02}, stability: .30, occBody: 1, blobEvery: 6, occEvery: 4, jointGap: .02, tilt: .5};
 const boxOf = h => h && {x0: h.x0, x1: h.x1, y0: h.y0, y1: h.y1};
 // hold windows over per-frame camera positions + distances: the least travel in any `window` s, as a share of the distance

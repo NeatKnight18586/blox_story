@@ -48,7 +48,8 @@ if (heroCast.headKit === 'hero2') await preloadHeroHair(new URL(HAIR_GLB, base).
 const hero = buildActor({...heroCast, faceStyle: 'v6', face: S.hero.face ?? 'smile'}, 'hero');
 applyPoseSample(hero, samplePose('idle', 0), {position: S.hero.at, yaw: 0}); hero.root.rotation.y = (S.hero.yaw ?? 0) * Math.PI / 180;
 // S2b (STUDY_VOLZE V10): solid-colour plastic, every map stripped; fabric5 / vinyl5 only when shots.json asks (hero.fabric / hero.vinyl), never by default
-const heroInfo = await plastic5(T, hero.root, {hero: true}); if (S.hero.fabric) Object.assign(heroInfo, fabric5(T, hero.root, S.hero.fabric, S.hero.fabricOpts)); if (S.hero.vinyl) Object.assign(heroInfo, vinyl5(T, hero.root, S.hero.vinyl === true ? {} : S.hero.vinyl)); scene.add(hero.root); hero.root.updateMatrixWorld(true);
+const heroInfo = await plastic5(T, hero.root, {hero: true}); if (S.hero.fabric) Object.assign(heroInfo, fabric5(T, hero.root, S.hero.fabric, S.hero.fabricOpts)); if (S.hero.vinyl) Object.assign(heroInfo, vinyl5(T, hero.root, S.hero.vinyl === true ? {} : S.hero.vinyl)); if (heroCast.robloxHat || heroCast.robloxHair) heroInfo.candidate = await (await import('../../cand5.js')).attachCandidateHead(T, base, hero, heroCast);   // D16: the hero's Roblox hair + beanie (kit after plastic5: the Roblox maps are kept); the hat pose is solved on the real face pixels
+scene.add(hero.root); hero.root.updateMatrixWorld(true);
 // H1b: the head kit (hat + propeller + hair) is NOT part of the body height or of the head box: it would scale the crowd and pull the camera, and the close-up
 // must frame the FACE (eyes + mouth), never the hat. Hat / propeller may be cropped at the top, the face never.
 const inKit = o => { for (let p = o; p; p = p.parent) if (p.name === 'hero2_head') return true; return false; };
@@ -225,7 +226,7 @@ function surfaceAudit() {
   for (const o of actorMeshes()) { if (isDecal(o)) continue; meshes++;
     for (const m of [].concat(o.material)) { if (!m || seen.has(m)) continue; seen.add(m); n++; const f = [], hero = heroMeshes.has(o), maps = MAP_SLOTS.filter(k => m[k] && !(k === 'map' && m.map.userData?.paint) && !robloxMapAllowed(m, k, {hero}));
       // R1: a Roblox texture map is allowed on hair / accessory / prop meshes from the Roblox cache only (engine/roblox.js robloxMapAllowed); never on the hero (D7)
-      if (m.userData?.roblox && hero) f.push('roblox item on the hero (D7)');
+      if (m.userData?.roblox && hero && !m.userData.roblox.candidate) f.push('roblox item on the hero (D7)');   // D16: the hero's own hair + beanie are candidate-flagged Roblox items
       if (m.map?.userData?.paint) { const r = paintMapFails(m.map); paints.push({mesh: o.name || o.parent?.name || '?', colours: r.colours, noise: r.noise}); for (const x of r.fails) f.push('paint: ' + x); }   // H1d: a clothing PAINT map passes only on its own pixels (≤ 12 flat colours, no noise)
      
       if (maps.length) f.push('maps: ' + maps.join(', ')); if (m.vertexColors) f.push('vertexColors'); if (o.geometry?.attributes?.color) f.push('colour attribute');
@@ -268,7 +269,7 @@ function sweaterAt(rgba, w, h) {
 // The sweater must read periwinkle in EVERY shot. In the wides the sun leaves his chest in shade (G1 farm render: the front torso #2A3E6A, a navy that melts into the crowd).
 // A flat emissive of the sweater colour on his torso + arms (a fill that touches the hero only; his spec and the sun are untouched) is calibrated on the RENDER: per group, the
 // emissive intensity is bisected until the torso-centre patch of the post-processed frame has the luma of #8F98BA. Spec, materials and the character-surface rule are unchanged (no map).
-const SWEATER = '#8F98BA', fillMeshes = [], fillK = {};
+const SWEATER = heroCast.targets?.sweater ?? '#8F98BA', fillMeshes = [], fillK = {};
 hero.root.traverse(o => { if (o.isMesh && /^(torso|leftArm|rightArm)$/.test(o.name)) fillMeshes.push(o); });
 for (const o of fillMeshes) for (const m of [].concat(o.material)) if (m?.emissive) { m.emissive.set(SWEATER); m.emissiveIntensity = 0; }
 const setFill = k => { for (const o of fillMeshes) for (const m of [].concat(o.material)) if (m?.emissive) m.emissiveIntensity = k; };

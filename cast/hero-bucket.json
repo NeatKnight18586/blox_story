@@ -1,0 +1,44 @@
+{
+ "note": "HERO v2 (owner-approved 2026-12-03, docs/hero/HERO_V2.md): the shipped hero. Actor v5 (classic R6). Head kit 'hero2' (bucket hat, propeller, silver hair GLB: await preloadHeroHair() before buildActor; approved as is). H1d (owner): the CASUAL outfit is classic Roblox clothing PAINT (engine/paint5.js CASUAL, `paint: 'casual'`) on plain R6 blocks, NO clothing geometry; `regions` below are colour data only (gates, crowd avoidance), no sub-blocks are built while `paint` is set. The geometry Casual (collar ring + V, cuff rings, sole line) stays in avatar-style/herobody.js as an opt-in library kit: remove `paint` and set bodyKit 'hero2'. Faces: classic set + setDashBrows6(true); browStyle 'hero' = thin warm-grey brows; faceDrop lowers the face into the clear band under the fringe. Previous hero = cast/hero-v1.json; the hoodie + cargo look = bodyKit 'hero2-hoodie' (library).",
+ "HERO": {
+  "tier": "hero",
+  "body": "v5",
+  "scale": 1,
+  "skin": "#E3B9A2",
+  "hair": null,
+  "headKit": "hero2",
+  "bodyKit": "paint",
+  "propeller": {
+   "state": "idle"
+  },
+  "faceStyle": "v6",
+  "face": "neutral",
+  "browStyle": "hero",
+  "faceDrop": 0.23,
+  "regions": {
+   "torso": {
+    "main": "#808BBB"
+   },
+   "arms": {
+    "upper": "#808BBB",
+    "lower": "#EECEBF",
+    "split": 0.85
+   },
+   "legs": {
+    "main": "#CBBDB3",
+    "shoes": "#F1F0F2",
+    "shoeFrac": 0.12
+   }
+  },
+  "expressions": [
+   "neutral",
+   "worried",
+   "scared",
+   "determined",
+   "shocked",
+   "smug"
+  ],
+  "build": "adult_m",
+  "paint": "casual"
+ }
+}

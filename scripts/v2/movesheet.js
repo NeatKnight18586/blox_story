@@ -12,6 +12,8 @@ import {moveGate} from './movegate.js';
 import {judgeCam, rootSpeed} from './camgate.js';
 import {deltaE2000} from '../../avatar-style/deltae.js';
 import {JOINT_GAP, JOINT_PEN} from '../../engine/r6.js';
+import {readFileSync as _rf} from 'node:fs';
+const SWEATER_T = (() => { try { return JSON.parse(_rf('cast/hero.json', 'utf8')).HERO.targets?.sweater; } catch { return null; } })() ?? '#8F98BA';   // D16: the hero cast's rendered sweater colour
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const OUT = arg('--out', 'review/move'), FR = arg('--frames', 'renders/move-clip'), NOCLIP = process.argv.includes('--no-clip'), ONLY_SIDE = process.argv.includes('--side-only'), NF = +arg('--clip-frames', 600);
 mkdirSync(OUT, {recursive: true});
@@ -37,7 +39,7 @@ try {
     const sweaterPx = await page.evaluate(() => window.__move.clip.sweater(300, 540, 960));   // R2c: the sweater under look5 at 5 s (the hero faces the camera)
     R.clip = await page.evaluate(() => ({have: window.__move.have, pack: window.__move.pack, fallbacks: window.__move.fallbacks, gates: window.__move.gates, crowdMax: window.__move.crowdMax(), cap: window.__move.cap, walk: window.__move.walk, cams: window.__move.clip.cams(), root: window.__move.clip.root(),
       timeline: window.__move.log().filter(x => x.n % 30 === 0).map(x => `${(x.n / 60).toFixed(1)} ${x.clip}${x.posing ? ' +pose' : ''} ${x.face}`)}));
-    R.clip.sweater = {fillK: await page.evaluate(() => window.__move.clip.fillK), ...sweaterPx, target: '#8F98BA', deltaE: sweaterPx?.hex ? +deltaE2000(sweaterPx.hex, '#8F98BA').toFixed(2) : null}; R.clip.frames = n; R.clip.seconds = (Date.now() - t0) / 1000; R.clip.errors = e.slice(0, 5); await page.close(); }
+    R.clip.sweater = {fillK: await page.evaluate(() => window.__move.clip.fillK), ...sweaterPx, target: SWEATER_T, deltaE: sweaterPx?.hex ? +deltaE2000(sweaterPx.hex, SWEATER_T).toFixed(2) : null}; R.clip.frames = n; R.clip.seconds = (Date.now() - t0) / 1000; R.clip.errors = e.slice(0, 5); await page.close(); }
 } catch (e) { if (!e.sideOnly) throw e; } finally { await browser.close(); server.close?.(); }
 const jg = Math.max(R.sheet?.gates.gap ?? 0, R.clip?.gates.gap ?? 0), jp = Math.max(R.sheet?.gates.pen ?? 0, R.clip?.gates.pen ?? 0);
 R.pass = {joints: jg <= JOINT_GAP && jp <= JOINT_PEN, moveGate: R.gate.pass, surface: !(R.sheet?.surface.bad.length) && !!R.sheet?.surface.faceDecalIsPack, clips: (R.sheet?.have.length ?? 0) >= 11,

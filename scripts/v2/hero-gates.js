@@ -3,7 +3,7 @@
 //   px at the 390 px sheet shots (≥ 2 px at the full-body shot).
 import {readFileSync, writeFileSync} from 'node:fs';
 import {heroColours, heroSafeOutfit, heroColourCheck, regionBlocks, createActor5, headTorsoRatio, headShoulderRatio, outfitRegions} from '../../avatar-style/body5.js';
-const hero = JSON.parse(readFileSync('cast/hero.json', 'utf8')).HERO, t = JSON.parse(readFileSync('cast/troupe.json', 'utf8'));
+const hero = JSON.parse(readFileSync('cast/hero-bucket.json', 'utf8')).HERO, t = JSON.parse(readFileSync('cast/troupe.json', 'utf8'));
 const all = {...t.troupe, AFK: t.AFK}, cols = heroColours(hero);
 const fixed = Object.fromEntries(Object.entries(all).map(([k, p]) => [k, {...p, outfit: heroSafeOutfit(p.outfit, cols)}]));
 const swaps = Object.entries(all).flatMap(([k, p]) => ['main', 'legs'].filter(x => p.outfit[x] !== fixed[k].outfit[x]).map(x => ({slot: k, key: x, from: p.outfit[x], to: fixed[k].outfit[x]})));

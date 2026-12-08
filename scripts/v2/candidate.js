@@ -56,7 +56,8 @@ try {
 } finally { await browser.close(); server.close?.(); }
 const j = jointsReport(), rep = R.info.rep ?? {}, tracked = execFileSync('git', ['ls-files'], {encoding: 'utf8'}).split('\n').filter(f => /^assets\/roblox\//.test(f) || /\.(rbxm|rbxmx|mesh)$/.test(f));
 R.joints = {pass: j.pass, maxGap: j.maxGap, maxPen: j.maxPen}; R.fit = rep.fit; R.seat = rep.seat; R.missing = rep.missing; R.tracked = tracked;
-const fitOk = !!(rep.fit?.pass && rep.seat && rep.seat.gap <= .05 && !rep.missing?.length) && R.eyes.eye[0] === 0;   // eyes never covered (brows reported, not gated)
+R.hatFit = rep.hatFit ?? null;
+const fitOk = !!(rep.fit?.pass && rep.seat && rep.seat.gap <= .05 && !rep.missing?.length) && R.eyes.eye[0] === 0 && R.eyes.brow[0] === 0 && (!rep.hatFit || rep.hatFit.pass);   // D16: eyes AND brows never covered (real face pixels), hair never through the hat
 R.gates = {surface: !R.surface.bad.length, joints: !!R.joints.pass, accessoryFit: fitOk, noRobloxTracked: tracked.length === 0, colour: R.colourPass};
 R.pass = Object.values(R.gates).every(Boolean); writeFileSync(`${OUT}/candidate.json`, JSON.stringify(R, null, 1));
 console.log(`${R.gates.surface ? 'PASS' : 'FAIL'} character surface (${R.surface.materials} materials)`, R.surface.bad.slice(0, 4));

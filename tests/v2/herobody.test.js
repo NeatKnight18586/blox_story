@@ -29,7 +29,7 @@ test('brow tilt: worried / scared inner ends up, determined inner ends down, smu
 });
 test('dash brows are opt-in: off by default, the v6 set is unchanged', () => { setFaceSet6('v6'); assert.ok(!faceItems6('neutral').some(i => i.kind === 'brow')); });
 test('hero cast: v2 is shipped, v1 kept', () => {
-  const h = JSON.parse(readFileSync('cast/hero.json', 'utf8')).HERO, v1 = JSON.parse(readFileSync('cast/hero-v1.json', 'utf8')).HERO;
+  const h = JSON.parse(readFileSync('cast/hero-bucket.json', 'utf8')).HERO, v1 = JSON.parse(readFileSync('cast/hero-v1.json', 'utf8')).HERO;
   assert.equal(h.headKit, 'hero2'); assert.equal(h.bodyKit, 'paint'); assert.equal(h.paint, 'casual'); assert.equal(h.skin, '#E3B9A2'); assert.equal(h.face, 'neutral'); assert.equal(h.regions.torso.main, '#808BBB'); assert.equal(h.regions.arms.lower, '#EECEBF'); assert.equal(h.regions.legs.main, '#CBBDB3'); assert.equal(h.browStyle, 'hero'); assert.equal(v1.skin, '#FFD542');
 });
 test('crowd rule: no hats, no propeller, no silver-white hair', () => {

@@ -245,7 +245,7 @@ for (const [name, c] of Object.entries(spec.cast ?? {})) {
   if (c.style === 'dragon') { const d = buildDragon({scale: c.scale ?? 1, name, colors: c.colors ?? null, face: c.dragonFace ?? null, baby: !!c.baby, wingScale: c.wingScale ?? 1, rim: c.rim ?? null, spikes: c.spikes ?? 1, saddle: !!c.saddle}); scene.add(d.root); cast[name] = {a: d, c, dragon: true}; continue; }
   if (c.style === 'v2' || c.style === 'v5') { if (c.troupe === 'AFK') { c.keys ??= [[0, troupeData.AFK.pose ?? 'walk']]; c.faces ??= [[0, 'neutral']]; }
     const pre = presetOf(c);
-    const a = buildActor(c.noTag ? {...pre, tag: null} : pre, name); scene.add(a.root); cast[name] = {a, c, v2: true};
+    const a = buildActor(c.noTag ? {...pre, tag: null} : pre, name); scene.add(a.root); cast[name] = {a, c, v2: true, pre};
     if (spec.lod && c.lod) { const {costume, ...cn} = c, an = buildActor(presetOf(cn), name); an.root.visible = false; scene.add(an.root); cast[name].lod = {far: a, near: an}; }   // E1b (opt-in spec.lod): full-detail twin, swapped in by camera distance
     if (spec.decorate && WMOD?.decorate) WMOD.decorate(a, name, pre, c); }   // Touch Grass E1 (opt-in spec.decorate): the world module dresses an actor once (headset, armor, held props)
   else { const a = createBaseAvatar({color: c.color ?? 0xf2c94c}); scene.add(a.root); cast[name] = {a, c}; }
@@ -638,7 +638,7 @@ const V3S = LV3 ? (() => {
 if (V3S) {
   const {createFx3} = await import('./fx3.js'); V3S.fx3 = createFx3(scene, spec.fx3 ?? [], {groundY: world?.groundY ?? (() => 0)});
   if (spec.heroAssets) V3S.hero = (await import('./hero3.js')).applyHeroAssets(scene, spec.heroAssets, {tex: world?.tex ?? {}});
-  if (LV5) { const accents = new Set(spec.look5Accents ?? ['hero', 'HERO']); for (const [name, x] of Object.entries(cast)) if (x.v2) await LV5.plastic5(T, x.a.root, {hero: accents.has(name)}); }
+  if (LV5) { const accents = new Set(spec.look5Accents ?? ['hero', 'HERO']); for (const [name, x] of Object.entries(cast)) if (x.v2) { await LV5.plastic5(T, x.a.root, {hero: accents.has(name)}); if (x.pre?.robloxHat || x.pre?.robloxHair) await (await import('./cand5.js')).attachCandidateHead(T, new URL('../', import.meta.url), x.a, x.pre); } }   // D16: the hero's Roblox hair + beanie after plastic5 (its maps are kept)
   const pl = V3S.PV.plastic ?? (LV5 ? {roughness: LV5.LOOK5.plastic.roughness, envMapIntensity: LV5.LOOK5.plastic.envMapIntensity} : {}), seen = new Set();
   for (const x of Object.values(cast)) if (x.v2) x.a.root.traverse(o => { if (!o.isMesh) return;
     for (const m of [].concat(o.material)) { if (!m || seen.has(m)) continue; seen.add(m);

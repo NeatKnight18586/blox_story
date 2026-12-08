@@ -12,11 +12,53 @@
   "faceDrop": 0,
   "build": "adult_m",
   "paint": "crew",
-  "robloxHair": {"id": 14921100234, "name": "Horn.002Accessory"},
-  "robloxHat": {"id": 6413944746, "name": "Red Bear Beanie", "scale": 0.94, "lift": 0.14},
-  "fit": {"maxDrop": 0.12, "maxScale": 0.08, "clear": 0.03},
-  "targets": {"sweater": "#EFE6D6", "trim": "#DCD1BF", "pants": "#2E3F35", "shoe": "#4A372B", "sole": "#3A2B21", "skin": "#E3B9A2"},
-  "paintSpec": {"sweater": "#EFE6D6", "trim": "#DCD1BF", "skin": "#E3B9A2", "pants": "#2E3F35", "waist": "#2E3F35", "shoe": "#4A372B", "sole": "#3A2B21"},
-  "expressions": ["neutral"]
+  "robloxHair": {
+   "id": 14921100234,
+   "name": "Horn.002Accessory"
+  },
+  "robloxHat": {
+   "id": 6413944746,
+   "name": "Red Bear Beanie",
+   "scale": 0.94,
+   "lift": 0.14
+  },
+  "fit": {
+   "maxDrop": 0.12,
+   "maxScale": 0.08,
+   "clear": 0.03
+  },
+  "targets": {
+   "sweater": "#EFE6D6",
+   "trim": "#DCD1BF",
+   "pants": "#2E3F35",
+   "shoe": "#4A372B",
+   "sole": "#3A2B21",
+   "skin": "#E3B9A2"
+  },
+  "paintSpec": {
+   "sweater": "#EFE6D6",
+   "trim": "#DCD1BF",
+   "skin": "#E3B9A2",
+   "pants": "#2E3F35",
+   "waist": "#2E3F35",
+   "shoe": "#4A372B",
+   "sole": "#3A2B21"
+  },
+  "expressions": [
+   "neutral"
+  ],
+  "hatFit": {
+   "solve": true,
+   "faces": [
+    "neutral",
+    "worried",
+    "determined",
+    "smug"
+   ],
+   "facesInfo": [
+    "shocked",
+    "scared"
+   ]
+  }
  }
 }
