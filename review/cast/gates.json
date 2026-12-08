@@ -22,7 +22,18 @@
      "eye": [
       0,
       118
-     ]
+     ],
+     "withPieces": {
+      "brow": [
+       0,
+       26
+      ],
+      "eye": [
+       0,
+       118
+      ]
+     },
+     "pieces_ok": true
     },
     "SISTER": {
      "brow": [
@@ -32,7 +43,18 @@
      "eye": [
       0,
       30
-     ]
+     ],
+     "withPieces": {
+      "brow": [
+       0,
+       10
+      ],
+      "eye": [
+       0,
+       30
+      ]
+     },
+     "pieces_ok": true
     },
     "CREW01": {
      "brow": [
@@ -42,7 +64,18 @@
      "eye": [
       0,
       30
-     ]
+     ],
+     "withPieces": {
+      "brow": [
+       0,
+       10
+      ],
+      "eye": [
+       0,
+       30
+      ]
+     },
+     "pieces_ok": true
     },
     "CREW02": {
      "brow": [
@@ -52,48 +85,123 @@
      "eye": [
       0,
       30
-     ]
+     ],
+     "withPieces": {
+      "brow": [
+       0,
+       10
+      ],
+      "eye": [
+       0,
+       30
+      ]
+     },
+     "pieces_ok": true
     },
     "KNOTMASTER": {
      "brow": [
-      5,
+      0,
       10
      ],
      "eye": [
       0,
       30
-     ]
+     ],
+     "withPieces": {
+      "brow": [
+       0,
+       10
+      ],
+      "eye": [
+       0,
+       30
+      ]
+     },
+     "pieces_ok": true
     },
     "CREW03": {
      "brow": [
-      9,
+      0,
       10
      ],
      "eye": [
-      7,
+      0,
       30
-     ]
+     ],
+     "withPieces": {
+      "brow": [
+       9,
+       10
+      ],
+      "eye": [
+       7,
+       30
+      ]
+     },
+     "pieces_ok": false
     },
-    "CREW04": "no audit",
+    "CREW04": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      0,
+      30
+     ],
+     "withPieces": {
+      "brow": [
+       9,
+       10
+      ],
+      "eye": [
+       7,
+       30
+      ]
+     },
+     "pieces_ok": false
+    },
     "CREW05": {
      "brow": [
-      5,
+      0,
       10
      ],
      "eye": [
-      16,
+      0,
       30
-     ]
+     ],
+     "withPieces": {
+      "brow": [
+       5,
+       10
+      ],
+      "eye": [
+       16,
+       30
+      ]
+     },
+     "pieces_ok": true
     },
     "CREW06": {
      "brow": [
-      9,
+      0,
       10
      ],
      "eye": [
-      16,
+      0,
       30
-     ]
+     ],
+     "withPieces": {
+      "brow": [
+       9,
+       10
+      ],
+      "eye": [
+       16,
+       30
+      ]
+     },
+     "pieces_ok": false
     },
     "CREW07": {
      "brow": [
@@ -103,19 +211,61 @@
      "eye": [
       0,
       30
-     ]
+     ],
+     "withPieces": {
+      "brow": [
+       0,
+       10
+      ],
+      "eye": [
+       0,
+       30
+      ]
+     },
+     "pieces_ok": true
     },
-    "CREW08": "no audit",
-    "CREW09": "no audit",
+    "CREW08": {
+     "brow": [
+      0,
+      0
+     ],
+     "eye": [
+      0,
+      0
+     ],
+     "note": "no head parts"
+    },
+    "CREW09": {
+     "brow": [
+      0,
+      0
+     ],
+     "eye": [
+      0,
+      0
+     ],
+     "note": "no head parts"
+    },
     "CREW10": {
      "brow": [
-      9,
+      0,
       10
      ],
      "eye": [
-      7,
+      0,
       30
-     ]
+     ],
+     "withPieces": {
+      "brow": [
+       9,
+       10
+      ],
+      "eye": [
+       7,
+       30
+      ]
+     },
+     "pieces_ok": false
     },
     "CREW11": {
      "brow": [
@@ -125,20 +275,42 @@
      "eye": [
       0,
       29
-     ]
+     ],
+     "withPieces": {
+      "brow": [
+       0,
+       12
+      ],
+      "eye": [
+       0,
+       29
+      ]
+     },
+     "pieces_ok": true
     },
     "CREW12": {
      "brow": [
-      5,
+      0,
       10
      ],
      "eye": [
-      16,
+      0,
       30
-     ]
+     ],
+     "withPieces": {
+      "brow": [
+       5,
+       10
+      ],
+      "eye": [
+       16,
+       30
+      ]
+     },
+     "pieces_ok": true
     }
    },
-   "note": "brow / eye samples of the face decal hidden by hair / hat from a fan of cameras (first number = hidden)"
+   "note": "brow / eye samples hidden by hat + hair from a fan of cameras (first number = hidden): none allowed; a face piece (eyepatch / beard) may cover <= 55 % (one eye + its brow)"
   },
   "hero_most_saturated": {
    "report": true,
@@ -152,10 +324,10 @@
    "top_other": [
     "CREW02",
     {
-     "pixels": 228034,
+     "pixels": 225945,
      "p98": 0.563,
      "mean": 0.097,
-     "strongShare": 0.0938
+     "strongShare": 0.094
     }
    ],
    "note": "REPORT: the owner decides if it fails"
@@ -187,11 +359,9 @@
    "rule": "every sword / pistol / dagger rides the torso (never an arm), tip within 40 deg of straight down, in every pose (deck frames incl. captain stand / hat tip / lean, sources, audits)"
   },
   "no_scripts_imported": {
-   "pass": false,
+   "pass": true,
    "files": 42,
-   "hits": [
-    "store/index.json"
-   ],
+   "hits": [],
    "dropped": {
     "24059013": {
      "Script": 11
@@ -506,7 +676,7 @@
   "crew_palette": {
    "pass": false,
    "accent_share": 0.042,
-   "skin_tones": 3,
+   "skin_tones": 2,
    "rule": "~85 % neutral garments (<= 15 % accent), varied skin"
   },
   "crew_no_two_alike": {

@@ -304,11 +304,10 @@
    "face": null,
    "accessories": [
     "s92425329109234_1 EyePatch @torso",
-    "s92425329109234_2 TriconWithPonytail @torso"
+    "s92425329109234_2 TriconWithPonytail @torso",
+    "s92425329109234_3 ... @torso"
    ],
-   "weapons": [
-    "s92425329109234_3 sword ... (worn part)"
-   ],
+   "weapons": [],
    "dropped": {
     "Script": 3,
     "LocalScript": 2,
