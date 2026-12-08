@@ -9,7 +9,8 @@ const files = [...(existsSync(join(cache, 'store')) ? readdirSync(join(cache, 's
 const bad = /"(Script|LocalScript|ModuleScript)"|"(Source|LinkedSource)"\s*:/, hits = [], dropped = {};
 // `dropped` = the counts of what stripTree removed (its keys are class names): excluded from the scan, reported
 for (const f of files) { const t = readFileSync(f, 'utf8'); let j = null; try { j = JSON.parse(t); } catch {}
-  if (j && typeof j === 'object') { if (f.includes('/store/') && !f.endsWith('index.json')) dropped[j.id] = j.dropped ?? {}; delete j.dropped; }
+  const strip = o => { if (Array.isArray(o)) o.forEach(strip); else if (o && typeof o === 'object') { delete o.dropped; Object.values(o).forEach(strip); } };   // the index rows carry `dropped` too
+  if (j && typeof j === 'object') { if (f.includes('/store/') && !f.endsWith('index.json')) dropped[j.id] = j.dropped ?? {}; strip(j); }
   if (bad.test(j ? JSON.stringify(j) : t)) hits.push(f.split('/').slice(-2).join('/')); }
 const rep = {pass: files.length > 0 && !hits.length, files: files.length, hits, dropped};
 mkdirSync(dirname(out), {recursive: true}); writeFileSync(out, JSON.stringify(rep, null, 1)); console.log((rep.pass ? 'PASS' : 'FAIL') + ' no_scripts_imported', files.length, 'digests', hits.length ? 'hits ' + hits.join(', ') : '');

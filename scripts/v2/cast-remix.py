@@ -84,7 +84,9 @@ for r_ in idx:
     if r_.get('role') == 'pool' and r_.get('poolOk', True):
         for k_ in ('head', 'leftArm', 'rightArm'):
             c_ = (d_.get('colors') or {}).get(k_)
-            if isinstance(c_, str) and c_.startswith('#') and c_.upper() not in SKIN_POOL: SKIN_POOL.append(c_.upper())
+            if isinstance(c_, str) and c_.startswith('#') and c_.upper() not in SKIN_POOL:
+                rr, gg, bb = [int(c_[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+                if colorsys.rgb_to_hls(rr, gg, bb)[1] <= .93: SKIN_POOL.append(c_.upper())   # CHOOSING among the genuine colours: a pure-white head (a ghost / skeleton rig) is not a deckhand
 pool_ids = [r['id'] for r in idx if r.get('role') == 'pool' and r['id'] in D and r.get('poolOk', True)]
 swords = [(mid, w) for mid in pool_ids + [KNOT] for w in weapons(D[mid]) if w['weapon'] == 'sword']
 if KNOT in D:
