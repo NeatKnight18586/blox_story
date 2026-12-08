@@ -7,7 +7,7 @@
 // Pure core: digestCharacter(roots, ctx) with ctx = {meshOf(id), texture(id), bake(mesh, opts), digestParts(parts, frameCF), store} (node-tested with fakes: tests/v2/store6.test.js).
 // Network: storeFetch(M, report, helpers) paces the key route (store.pace.ms) and retries 429 with the store.pace.retry429 back-off.
 
-export const STORE_V = 2;   // digest version: a cached digest of another version is re-made
+export const STORE_V = 3;   // digest version: a cached digest of another version is re-made
 export const R6_PARTS = {'Head': 'head', 'Torso': 'torso', 'Right Arm': 'leftArm', 'Left Arm': 'rightArm', 'Right Leg': 'leftLeg', 'Left Leg': 'rightLeg'};   // Roblox name → our part (our actors face +z: the character's RIGHT is our -x 'left*' slot)
 export const R15_MARKERS = ['UpperTorso', 'LowerTorso', 'LeftUpperArm', 'RightUpperArm', 'LeftUpperLeg'];
 export const CHAR_MESH_PART = {0: 'head', 1: 'torso', 2: 'rightArm', 3: 'leftArm', 4: 'rightLeg', 5: 'leftLeg'};   // CharacterMesh.BodyPart (LeftArm = 2 → the character's left = our +x 'rightArm')
