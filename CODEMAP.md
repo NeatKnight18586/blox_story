@@ -10,6 +10,8 @@ engine/beastrt.js — tuft 2A BEAST KIT, the renderer side (three). The maths is
 engine/buildgate.js — page for scripts/v2/build-gates.js (owner 2026-11-14, adult_f). One actor, front, orthographic,
 engine/camera.js — pure camera sampler for v2 episodes (docs/V2_BRIEF.md §5.2, §5.3 openHit).
 engine/camtpl.js — tuft 4C camera TEMPLATES (opt-in shot `tpl` under spec camera 'cine'; Brief notes `tpl: <kind> [args]`).
+engine/cand5.js — CHARACTER HEAD KIT (C1 candidate, D16 hero, SEA-ROPE cast): a Roblox hair + a Roblox hat worn over it (+ optional extra head accessories) on
+engine/cast5.js — SEA-ROPE CAST (owner D16 / D17): R6 characters in REAL Roblox outfits. A cast entry (cast/searope.json) = an R6 preset + a Roblox hair + hat
 engine/cine.js — tuft 1B cinematic camera (opt-in spec `camera: 'cine'`). Pure: no three, no DOM, no clock, no Math.random.
 engine/cinelook.js — tuft 1B Look Pack (opt-in spec `post: 'cine'`; spec.look / look4 stay the look preset). "Made in Blender" on our
 engine/classes.js — the class reveal (Amendment A3) as pure data and pure maths. No THREE, no DOM.
@@ -39,6 +41,8 @@ engine/fixtures/beasts2/powers.json — tuft 2B POWERS + PROPS fixture (scripts/
 engine/fixtures/beasts2/titan.json — tuft 2B TITAN fixture (scripts/v2/kit2-fixtures.js): night street, caged / roar / chains snap / stomp (shake) / flinch / flee from colossal 
 engine/fixtures/beasts2/titancave.json — tuft 2B titanCave insert: two molten eyes fade up in darkness (TITAN state ignite).
 engine/fixtures/beasts2/tuft.json — tuft 2B TUFT + PUFF fixture (scripts/v2/kit2-fixtures.js): day street, hook ECU on the glowing eye, states, hood ride, tuft ball/room/coloss
+engine/fixtures/candidate/cand.js — C1 CHARACTER CANDIDATE turntable (driven by scripts/v2/candidate.js): ?who=cand (cast/candidates/beanie.json) or ?who=hero (cast/hero.json) 
+engine/fixtures/cast/cast.js — SEA-ROPE cast fixture (driven by scripts/v2/cast-shard.js): one R6 character (a cast entry) or one catalog item on an R6, lit like the chara
 engine/fixtures/cine/before.json — tuft 1B fixture, BEFORE (current engine): the same spec without look/camera 'cine'.
 engine/fixtures/cine/bloomgate.json — tuft 1B bloom gate (scripts/v2/cine-gates.js): a white DUMMY (non-emissive) under the street lamp, the brightest lit spot of the night set, 
 engine/fixtures/cine/episode.json — tuft 1B (+ 1B fix) Look Pack + cinematic camera fixture: 6 shots ~12 s on the v4look street at night (look4 mystery: lit windows, lamp), HER
@@ -90,6 +94,13 @@ engine/fixtures/fearbell/gate1g-react.json — Phase 1G gate: one reaction frame
 engine/fixtures/fearbell/seek-dome.json — fearbell ENGINE fix A1 seek test: addon-dome (roll, shrink to Lulu's palm, inside view with rim lights) as format 7 (seek-safe haze). npm ru
 engine/fixtures/fix3b/demo-tb.json — tuft P3B demo2 piece: TITAN on the ground before the mountain at night, low 3/4 on the chained forelegs: roar → break (chains snap, links fa
 engine/fixtures/fix3b/titan-hero.json — tuft P3B TITAN hero fixture: titanCave night ground in front of the mountain, TITAN idle / roar, low ¾ camera (lit night ¾ hero render).
+engine/fixtures/fleet/fleet.js — SHIP-1b FLEET KIT lookdev (farm job `fleet`; code = glue, shots.json = data). The 3 owner-picked Roblox ships UNTOUCHED
+engine/fixtures/fleet/kraken-pins.json — (no header)
+engine/fixtures/fleet/kraken.js — KRAKEN-1b tentacle look-dev glue (opt-in: fleet fixture `?kraken`). The kit is parts/kraken.js; this file only places it
+engine/fixtures/fleet/sea2.js — SEA-2 UNDERWATER + WHIRLPOOL review glue (opt-in: fleet fixture `?sea2`). Kit pieces: parts/underwater.js (UNDER2 preset + god rays),
+engine/fixtures/fleet/shots.json — (no header)
+engine/fixtures/fleet/tod.json — (no header)
+engine/fixtures/fleet/world.js — the fleet world, SHARED. The approved look (realistic Poly Haven ships + LOD, look5, tod.json HDRI + the one sun, shadows, lamps,
 engine/fixtures/flight/make-rail-test.js — writes engine/fixtures/flight/rail-test.json: the format 8 FLIGHT RAIL test scene (no story, troupe
 engine/fixtures/flight/rail-test-cues.json — nominal words for the gates (no voice)
 engine/fixtures/flight/rail-test.json — CAMERA V2 flight rail test (engine/fixtures/flight/make-rail-test.js). No story: placeholder troupe, nominal words (stop.word) at stop.t.
@@ -181,6 +192,7 @@ engine/fpsframes.js — Kit 1: frame-counted timings are authored at 24 fps and 
 engine/fx3.js — LOOK V3 cheap effects as DATA presets (opt-in spec `fx3: [{kind, id, at, …}]`, any format; lit by look v3 practicals).
 engine/governor-stage.js — plain studio set for THE GOVERNOR's review sheet (scripts/v2/governor-sheet.js; Phase 1F).
 engine/hairgate.js — page for scripts/v2/hair-gates.js (Amendment A5 §A5). Flat-colour orthographic renders of one head
+engine/hatfit5.js — D16 HERO ACCESSORY FIT (owner 2026-12-04): hair never through the beanie, brows + eyes fully visible under the brim.
 engine/hero3.js — LOOK V3 spectacle rule (owner 2026-12-02, opt-in spec `heroAssets: [{name, hero: true, wet .6, moss 1}]`): the ONE hero asset
 engine/hero6.js — P1 lookdev stage for Actor v6 (R15): a neutral studio (warm-grey floor, soft grey backdrop, key + fill +
 engine/heroread.js — hero readability without tags (owner rule for Season 1, after §2c "no labels"). Pure.
@@ -240,6 +252,7 @@ avatar-style/creature6.js — builds a CREATURE6 body (engine/creature6.js) from
 avatar-style/deltae.js — pure sRGB → Lab and CIEDE2000 (E4 G2 rank-colour gate). No three, node-testable.
 avatar-style/dog.js — E4 (unranked) DOG: a blocky golden dog on the v6 look (rounded satin blocks), our own design. Chest-high to a
 avatar-style/dragon.js — the episode's dragon (docs/V2_BRIEF.md §11.3), built from parts in the same
+avatar-style/extras-sea.js — SEA-ROPE head accessory (opt-in, merged additively in accessories.js): blindfold = a cloth band over the eyes (head-pivot coordinates,
 avatar-style/extras1g.js — FEAR BELL extras kit (Phase 1G): rigid R6 accessories of our own design, no text or logos.
 avatar-style/faces2.js — flat classic-decal faces of our own design (docs/V2_BRIEF.md §6.2).
 avatar-style/faces3.js — Faces v3 (owner, 2026-11-14): modular hand-inked faces of our own design, in the style of the
@@ -281,6 +294,9 @@ parts/city/world.js — Phase 1A: the permanent island city as a reusable world 
 parts/creatures.js — FEAR BELL CREATURE KIT (Phase 1G; reusable). Eight cartoon creatures, each a three.js builder + acts that are
 parts/eggs.js — Season 1 episode 1 eggs: nine original designs (stories/egg/beats.md), one shared shape, a painted shell
 parts/fleet.js — SEA-1d FLEET LAYOUTS as data (the sea-rope F1 spiral; the SHIP kit reuses these presets). Pure maths, no three.
+parts/knots.js — SEA-ROPE KNOT KIT (opt-in, new). Realistic hemp rope (NOT Roblox plastic): 3 real twisted strands (the radial profile has 3 lobes that
+parts/kraken-arm.json — (no header)
+parts/kraken.js — KRAKEN-1b TENTACLE KIT (reusable; opt-in, nothing loads it unless asked). Tentacles only on screen (the body is never shown) + our own giant
 parts/landform.js — landform rigs (Amendment A4 B2): part of the terrain that turns out to be a character (the
 parts/library6.json — Extra registered worlds / props for brief2spec (scripts/v2/lib6.js). A location here names the world module a spec loads and the anchor its 
 parts/location.js — Phase R: one generic loader for a data-defined location (no per-location code).
@@ -312,6 +328,11 @@ parts/ocean.js — SEA-1 OCEAN KIT (owner-approved opt-in engine piece, 2026-12-
 parts/parts.js — theme-neutral building parts (docs/V2_BRIEF.md §7.2): block, wedge, cylinder, cone,
 parts/props.js — shared hero props (Amendment A1 B2; brief §14.3 props library). The stories' key objects
 parts/props1g.js — FEAR BELL props (Phase 1G; reusable). Spec props entry {id, set: 'props1g', prop: <name>, p: {…options}, pos, rot, visible,
+parts/rbxlook.js — SHIP-2 `rbxlook`: Roblox Studio's post stack (data/rbxlook.json) mapped onto our knobs. Pure maths, no three. Opt-in (spec `rbxlook`).
+parts/seacast.js — SEA-ROPE CAST on the REAL hero deck (opt-in `spec.seaCast`, mounted by parts/seawire.js after the fleet world): the cast of cast/searope.jso
+parts/seaflight.js — SEA-ROPE CAMERA FLIGHTS (opt-in; mounted by parts/seawire.js when a spec carries `seaFlights`).
+parts/seaprops.js — SEA-ROPE SMALL PROPS (opt-in, new; spec props {id, set: 'seaprops', prop, p: {…}, pos, rot, visible}). Realistic materials (cast iron, hemp,
+parts/seawire.js — SEA-ROPE WIRE (opt-in; engine/episode.js loads it only when a spec carries one of these keys, existing behaviour unchanged).
 parts/sets4/anchors.json — (no header)
 parts/sets4/boxart.js — format v5 Phase 3b-R: one 1024 px box-art atlas, 16 invented toy packaging designs (4 × 4 cells of
 parts/sets4/common.js — format v5 set helpers (Phase 3b). A reusable set library (V4 D4): each location is a module that
@@ -325,12 +346,15 @@ parts/sets4/toyhouse.js — the Toy House hall (format v5; Phase 3b-R scale + lo
 parts/sets4/toyhouse_all.js — composite location (format v5, Phase 3b): the hall AND the dawn street in one world, for an
 parts/sets4/toyhouse_street.js — the street outside the Toy House at dawn (format v5, Phase 3b): the shop facade (shutter down,
 parts/sets6/testpark.js — E1 world `testPark` (registered in parts/library6.json): our own open "ragdoll test park".
+parts/shipkit.js — SHIP-1b FLEET KIT (owner-approved 2026-12-04). Pure maths, no three (Node-testable; the fixture engine/fixtures/fleet + scripts/v2/fleet-pre
 parts/terrain.js — seeded heightfield terrain (Amendment A4 A1). Opt-in: "Nobody" never imports it.
+parts/underwater.js — SEA-2 UNDERWATER (opt-in camera mode on the ocean, picture lock F10). Kit pieces, no new look (look5 post, one exposure per preset):
 parts/vegetation.js — instanced trees, bushes, near-camera grass cards, rocks, flowers (Amendment A4 A4).
 parts/village/build.js — tuft P3 BEAST VILLAGE kit, the three side. Turns parts/village/kit.js primitives into meshes:
 parts/village/kit.js — tuft P3 BEAST VILLAGE kit, the pure side (no three, no DOM, no clock, no Math.random; every choice seeded).
 parts/village/world.js — tuft P3: ONE world module for every BEAST VILLAGE location. The spec names the location
 parts/water.js — one water plane (Amendment A4 A5): two scrolled normal layers (pure in t), fresnel tint toward
+parts/whirlpool.js — SEA-2 WHIRLPOOL = a PRESET on the ocean's funnel + swirl hooks (no new kit; NEXT.md WHIRLPOOL PLAN, picture lock F11). Pure (no three).
 scripts/codemap.js — generates CODEMAP.md: one line per .js/.json file under engine/, avatar-style/, parts/, scripts/, beasts/, cast/ (first comment line).
 scripts/counter-clock.js — (no header)
 scripts/dice-town-animatic-capture.js — (no header)
@@ -423,6 +447,8 @@ scripts/v2/build-gates.js — measured gate for the adult_f torso (owner 2026-11
 scripts/v2/builds-sheet.js — A5 Decision 5 review sheet: the four body builds side by side (front + three-quarter, full body)
 scripts/v2/camcurves.js — R2c review/move/cam-curves.png data (owner 2026-12-04): the CAMERA speed and the ROOT speed over time of the move test, BEFORE (R2b2: the pe
 scripts/v2/camgate.js — R2c CAMERA SMOOTHNESS GATE (owner 2026-12-04, D15; sibling of v2:smooth, pure node).
+scripts/v2/candidate.js — C1 CHARACTER CANDIDATE test (cand_beanie, cast/candidates/beanie.json; the shipped hero is untouched). Farm / local with the Roblox cache.
+scripts/v2/cast-shard.js — SEA-ROPE CAST frames (D16/D17), one farm shard of N. Needs assets/roblox/pirates.json (farm cache) + cast/searope.json (cast-pick.py).
 scripts/v2/cine-gates.js — tuft 1B (+ 1B fix) Look Pack gates (browser) → review/cine/gates.json:
 scripts/v2/city-gate.js — Phase 1A city gate: specs from the plan's anchors (never hand-typed), phone stills, measured sightlines,
 scripts/v2/city1d-gate.js — Phase 1D city gate (look B = cityDay2 + outline classic, the city default): every key-art anchor once at
@@ -451,6 +477,8 @@ scripts/v2/fearbell1g-gate.js — Phase 1G gate (Fear Bell cast, creatures, prop
 scripts/v2/fgleak.js — npm run v2:fgleak -- --spec <episode.json> [--frames a,b,…] [--out <json>]   (fearbell pass 2, owner A2: NO FOREGROUND LEAK plan check)
 scripts/v2/fix3b-gates.js — tuft P3B gate sections for scripts/v2/village-gates.js (imported; each {sec, run(ctx)}); numbers via
 scripts/v2/fix3b-sheet.js — tuft P3B: ONE before / after sheet + phone read + demo → review/village/fix.png (≤ 1600 px), fix-390.png, demo2.mp4.
+scripts/v2/fleet-prep.js — SHIP-1b (farm job `fleet`): measure + scale the 3 Roblox ships (parts/shipkit.js), pick the white-sail half of 453235568,
+scripts/v2/fleet.js — SHIP-1b FLEET KIT renders (engine/fixtures/fleet; the farm job `fleet`, after fleet-prep.js filled the Roblox cache frames).
 scripts/v2/flicker.js — pure pixel comparison for the stability gate (Amendment A1).
 scripts/v2/framecheck.js — S2 CAMERA (owner D2, 2026-12-03): the lowWide targets below are RETIRED → reported as WARN; FAIL stays for establish / crash, dwell, hold, b
 scripts/v2/framecheck5.js — S2 CAMERA framecheck for the golden fixture (engine/fixtures/golden): `npm run v2:framecheck -- --golden [--out review/golden/framecheck.jso
@@ -474,6 +502,8 @@ scripts/v2/joints.js — L3 R6 JOINT GATE (owner rule PRODUCTION §B1): every au
 scripts/v2/kit2-fixtures.js — tuft 2B kit fixtures → engine/fixtures/beasts2/*.json (+ picks.json): every shot on camera 'cine'
 scripts/v2/kit2-gates.js — tuft 2B gates (browser + numbers) → review/beasts/kit2-gates.json (sections merged by --only).
 scripts/v2/kit2-sheet.js — tuft 2B: ONE sheet + phone read + demo → review/beasts/kit2.png (≤ 1600 px), kit2-390.png, demo2.mp4.
+scripts/v2/kraken-prep.js — KRAKEN-1b: the base of the kraken tentacle = ONE arm of the CC-BY-4.0 "Octopus rig" by Dirk.z
+scripts/v2/kraken.js — KRAKEN-1b renders (engine/fixtures/fleet/?kraken; farm job `kraken`, 20 shards). The fleet must be prepared first (ship-real-prep.js + ocean
 scripts/v2/layout.js — node scripts/v2/layout.js <episode.json> → the laid-out shots (engine/timeline.js) as JSON on stdout, for the Python tools.
 scripts/v2/lib6.js — the set library as brief2spec sees it (P4): which locations, anchors and props already exist.
 scripts/v2/look-ab4.js — format v4 Phase 2 sheet: review/v4/look-ab-390.png. The v4look fixture, today vs v4, comedy and
@@ -501,6 +531,11 @@ scripts/v2/render.js — render an episode's frames (docs/V2_BRIEF.md §5.4).
 scripts/v2/roblox-fetch.js — R1 ROBLOX ASSET LAYER (owner D5–D10, docs/STUDY_VOLZE.md §10): download the Roblox items listed in
 scripts/v2/roblox-gates.js — tuft 4C gates for `grade: 'roblox'` (engine/cinelook.js ROBLOX) → review/tuft/roblox-gates.json.
 scripts/v2/roblox-sheet.js — R1 ROBLOX review material (engine/fixtures/roblox): every curated Roblox hair on a classic R6 crowd head
+scripts/v2/sea2.js — SEA-2 UNDERWATER + WHIRLPOOL renders (engine/fixtures/fleet/?sea2; farm job `sea2`, 20 shards). Prepare the fleet first (ship-real-prep.js +
+scripts/v2/searope-anim.js — SEA-ROPE animatic / previs frames, rendered THROUGH engine/episode.html (renderFrameSea: the flight rail's chained camera, the fleet world, 
+scripts/v2/searope-match.js — SEA-ROPE MATCH GATE: the same view through the fleet FIXTURE page and through engine/episode.html (spec.fleet / kraken / under / whirl), mea
+scripts/v2/searope-sheet.js — SEA-ROPE props sheet frames, rendered THROUGH engine/episode.html (the wired path: spec.fleet {cam} + spec.knots + spec.deck), not the fixtu
+scripts/v2/seawire-smoke.js — SEA-ROPE WIRE smoke: one frame per wired spec key through engine/episode.html (NOT the fixture).
 scripts/v2/seekcheck.js — npm run v2:seek -- --story <slug> | --spec <episode.json> [--shots S38,S49] [--frames 1200,1300] [--fresh]
 scripts/v2/segments-fixture.js — tuft 4A test fixture: engine/fixtures/segments/{three,<loc>}.json. `three` = beastYard → homeDining → festivalPlaza
 scripts/v2/segments.js — multi-location episodes by SEGMENTS (tuft 4A). A spec with `locations: [..]` is NOT one merged world:
@@ -508,6 +543,8 @@ scripts/v2/sep5b-gates.js — Look 5b gates → review/toyhouse/sep5b-gates.json
 scripts/v2/server.js — tiny static server for the v2 engine pages (repo root, no hidden paths, no
 scripts/v2/sets4-index.js — writes parts/sets4/anchors.json: the anchor names (and the lightsCascade practicals) of every
 scripts/v2/shards.js — node scripts/v2/shards.js --story <slug> [--n 6]  → JSON matrix for .github/workflows/render.yml
+scripts/v2/ship-real-prep.js — SHIP-3 (farm job `fleet`): the 3 Poly Haven CC0 ships (glTF, 2k, farm cache renders/cache/assets) → the same "digested item" the
+scripts/v2/skytest.js — KRAKEN-1d SKY TEST: H4 (the fleet's HERO34) and D1 (the kraken's pinned D) under each time-of-day preset of
 scripts/v2/smoothgate.js — R2b2 SMOOTHNESS GATE (owner 2026-12-04; sibling of v2:joints, pure node; Roblox clips from the gitignored
 scripts/v2/stability.js — npm run v2:stability -- --story <slug> | --spec <episode.json>     (docs/V2_BRIEF.md Amendment A1, Part A)
 scripts/v2/testpark-gates.js — E1b measured gates on testPark specs (in-page, on the frame the renderer just drew).
@@ -548,6 +585,7 @@ beasts/NIGHTFANG.json — tuft 2A BEAST KIT (2B redo): NIGHTFANG, the dragon. Ne
 beasts/TITAN.json — tuft 3B TITAN (scripts/v2/titan-preset.js, owner spec): bull-gorilla mountain ×12 kid: hunched hump = highest point, low forward head (flat 
 beasts/TUFT.json — tuft 2B TUFT (scripts/v2/tuft-preset.js): palm-sized moon-white puffball, big glossy eyes, small feet, layered faceted quill clusters tipped
 beasts/VOLT.json — tuft 2A BEAST KIT (2B fix): VOLT, the storm wolf (quad). Dark storm-grey faceted body (value \u2264 .45) so the ELECTRIC-YELLOW seams pop (s
+cast/candidates/beanie.json — C1 CHARACTER CANDIDATE (test only, opt-in; the shipped hero cast/hero.json is unchanged): cand_beanie. Classic R6 head, skin #E3B9A2, the de
 cast/clips/cradled.json — A kid CRADLED in a creature's arm (creature6 carry): seated, thighs over the forearm, arms resting forward, head resting a little to one sid
 cast/clips/deer-t.json — E2-A1c thumbnail clips: a near-still breath + a held watch (deltas on body.rest)
 cast/clips/deer.json — THE DEER clips (E2-A1d, scripts/v2/deer-cast.js): degrees added to the cast rest pose.
@@ -561,9 +599,10 @@ cast/deer-t5.json — Too-tall deer: plain deer head, modest 6-point rack, uprig
 cast/deer-t6.json — Control: cast/deer.json v2 with the torso as tapered boxes (no egg), the skull recoloured bone-grey #9E9584, hinge balls removed, finger kno
 cast/deer.json — THE DEER (99nights, E2-A1g WENDIGO-STYLE redesign, our own original build): a heavy hunched forest giant — broad shoulders and humped upper 
 cast/governor.json — Phase 1F (owner-approved design, a mix of A + B): THE GOVERNOR, recurring comic rule-maker, slot GOVERNOR. Rigid classic R6 (Actor v5, satin
+cast/hero-bucket.json — HERO v2 (owner-approved 2026-12-03, docs/hero/HERO_V2.md): the shipped hero. Actor v5 (classic R6). Head kit 'hero2' (bucket hat, propeller,
 cast/hero-v1.json — Format v4 (owner, 2026-11-15): the hero, slot HERO, in every episode from 2 on. Actor v5 (classic R6), first-person narrator. Bare yellow he
 cast/hero-v2.json — Alias of cast/hero.json (the shipped hero since H1b); kept so H1a fixtures keep working.
-cast/hero.json — HERO v2 (owner-approved 2026-12-03, docs/hero/HERO_V2.md): the shipped hero. Actor v5 (classic R6). Head kit 'hero2' (bucket hat, propeller,
+cast/hero.json — HERO v3 = the red bear beanie (owner D16, 2026-12-04, STYLE_LOCK hero entry + golden baseline updated): Actor v5 classic R6, skin #E3B9A2, R
 cast/hero6.json — P1b (owner, 2026-11-20): the hero on Actor v6 (iconic blocky R15, body6.js). HERO = variant B, the default: charcoal sleeve over UpperArm + 
 cast/touchgrass.json — Touch Grass cast (E0): body v5, faces v5, hair v4; generated by scripts/v2/touchgrass-cast.py. Real-world LEO/TOWN colours have saturation <
 cast/toyhouse.json — Format v5 Phase 3b: the Toy House cast (body5, faces v5, hair v4), generated by scripts/v2/toycast.js. Outfits are snapped ≥ 90 RGB from the
