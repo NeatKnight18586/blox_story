@@ -1028,7 +1028,8 @@ function faceAimCam(shot, c, aspect) {
 const headOf = ({a, v2, dragon, beast}) => { const v = new T.Vector3(); if (beast) v.copy(a.head.position); else if (dragon) { const w = new T.Vector3(); a.eyes[0].getWorldPosition(v); a.eyes[1].getWorldPosition(w); v.add(w).multiplyScalar(.5); } else if (v2) { a.pivots.head.getWorldPosition(v); v.y += .6 * a.root.scale.y; } else v.copy(a.root.position).add(new T.Vector3(0, 4.6, 0)); return v; };
 export function inspectFrame(n, width = 540, height = 960) {
   const shot = shots.findLast(s => n >= s.start), t = n / FPS, actors = poseCast(t);
-  const c = FL8 && shot.flight ? flightCamAt(shot, (n - shot.start) / FPS, width / height) : CINE_CAM ? cineCamAt(shot, (n - shot.start) / FPS, width / height, t) : sampleCamera({...shot, fps: FPS}, (n - shot.start) / FPS, actors);   // format 8: the flight rail · tuft 4C: plan measures the camera the frame is rendered with
+  const fcS = SEA?.flightCam && SEA.drawFlightSync ? SEA.flightCam(t) : null, seaC = fcS && !fcS.clip ? {position: fcS.p, target: fcS.t, fov: fcS.fov} : null;   // P3/P4: plan measures the camera the sea flight is rendered with
+  const c = seaC ?? (FL8 && shot.flight ? flightCamAt(shot, (n - shot.start) / FPS, width / height) : CINE_CAM ? cineCamAt(shot, (n - shot.start) / FPS, width / height, t) : sampleCamera({...shot, fps: FPS}, (n - shot.start) / FPS, actors));   // format 8: the flight rail · tuft 4C: plan measures the camera the frame is rendered with
   lensActs(t, c.position); { const cA = faceAimCam(shot, c, width / height); c.target = cA.target; c.fov = cA.fov; }   // fearbell pass 2 (opt-in)
   applyWorldState(shot, t); updateExtras(t); effects.apply(t, camera);
   camera.fov = c.fov; camera.aspect = width / height; camera.position.fromArray(c.position); camera.up.set(0, 1, 0); camera.lookAt(...c.target); camera.updateProjectionMatrix();
@@ -1262,7 +1263,7 @@ export function shotSpeed(i) {   // L1-FIX format 8: a flight shot's pan speed i
   // Toy House final fix: props first (kart riders); the metric's end sample (t = duration) is the next shot's first frame, so the
   const s = shots[i], P = tt => { const t = s.start / FPS + tt; if (storyProps.length) updateProps(t); return JSON.parse(JSON.stringify(poseCast(t))); }, last = (s.frames - 1) / FPS;   // actors there are extrapolated from the shot's last two frames
   return maxTargetSpeed({...s, fps: FPS, openHit: false}, tt => { if (tt <= last + 1e-9) return P(tt); const a = P(last - 1 / FPS), b = P(last), k = (tt - last) * FPS; for (const n of Object.keys(b)) if (a[n]) b[n] = b[n].map((v, q) => v + (v - a[n][q]) * k); return b; }, FPS,
-    FL8 && s.flight ? tt => flightCamAt(s, Math.min(tt, last), 9 / 16) : CINE_CAM ? tt => { const t = s.start / FPS + Math.min(tt, last); P(Math.min(tt, last)); return cineCamAt(s, tt, 9 / 16, t); } : null); }   // format 8: the flight rail   // tuft 4C: camera 'cine' → the cine / template camera
+    SEA?.flightCam && SEA.drawFlightSync ? tt => { const fc = SEA.flightCam(s.start / FPS + Math.min(tt, last)); return fc && !fc.clip ? {position: fc.p, target: fc.t, fov: fc.fov} : {position: [0, 5, 20], target: [0, 5, 0], fov: 40}; } : FL8 && s.flight ? tt => flightCamAt(s, Math.min(tt, last), 9 / 16) : CINE_CAM ? tt => { const t = s.start / FPS + Math.min(tt, last); P(Math.min(tt, last)); return cineCamAt(s, tt, 9 / 16, t); } : null); }   // format 8: the flight rail   // tuft 4C: camera 'cine' → the cine / template camera
 
 // format v5 3b-R gates (scripts/v2/toy5-gates.js), all after renderFrame(n):
 //   satMeasure: mean HSL saturation of subject pixels (cast actors + every object tagged userData.story, the silhouette mask path)
