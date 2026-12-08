@@ -11,7 +11,7 @@ const A = process.argv.slice(2), arg = (k, d) => { const i = A.indexOf('--' + k)
 const specPath = arg('spec', 'stories/sea-rope/episode.json'), out = arg('out', 'renders/sa'), W = +arg('w', 540), H = +arg('h', 960), [si, sn] = arg('shard', '0/1').split('/').map(Number), step = +arg('step', 1);
 const spec = JSON.parse(readFileSync(specPath, 'utf8')), fps = spec.fps ?? 60, total = Math.round(spec.end * fps);
 let frames = [];
-if (has('rows')) { for (const f of spec.seaFlights ?? []) for (const s of f.stops) frames.push({n: Math.min(total - 1, Math.round((s.t) * fps)), name: `R${String(s.row).padStart(2, '0')}`}); }
+if (has('rows')) { const [ri, rn] = arg('rowshard', '0/1').split('/').map(Number); let k = 0; for (const f of spec.seaFlights ?? []) for (const s of f.stops) if (k++ % rn === ri) frames.push({n: Math.min(total - 1, Math.round((s.t) * fps)), name: `R${String(s.row).padStart(2, '0')}`}); }
 else if (arg('frames', '')) frames = arg('frames').split(',').map(n => ({n: +n, name: `F${String(n).padStart(5, '0')}`}));
 else { const a = Math.floor(total * si / sn), b = Math.floor(total * (si + 1) / sn); for (let n = a; n < b; n += step) frames.push({n, name: `F${String(n).padStart(5, '0')}`}); }
 mkdirSync(out, {recursive: true}); mkdirSync('stories/sea-rope/smoke', {recursive: true});

@@ -47,6 +47,7 @@ jobs:
       run_kraken: ${{ steps.p.outputs.run_kraken }}
       run_sea2: ${{ steps.p.outputs.run_sea2 }}
       run_searope: ${{ steps.p.outputs.run_searope }}
+      run_searopeanim: ${{ steps.p.outputs.run_searopeanim }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -580,6 +581,79 @@ jobs:
         if: always()
         with: {name: searope-out, path: out, retention-days: 3}
 
+  # SEA-ROPE ANIMATIC + PREVIS (keyword `searopeanim`): 20 shards, each = 1/20 of the 60 fps 540x960 animatic frames + 1/20 of the lock rows (one frame per row at its SYNC word).
+  # The join (scripts/v2/searope-anim-join.py) builds review/sea-rope/previs.png (pages <= 1600 px, row # + VO + MUST SEE), animatic.mp4 (+ voice.flac, ends 0.85 s after the last word),
+  # pacing.png, phone-390.png and gates.json (clearance, s/frame, frames) and FAILS when a frame is missing. It always stages what it has (if: always()).
+  searopeanimshard:
+    needs: [plan, gates]
+    if: needs.plan.outputs.run_searopeanim == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: a0, cmd: 'node scripts/v2/searope-anim.js --out renders/sa --w 540 --h 960 --shard 0/20 && node scripts/v2/searope-anim.js --rows --rowshard 0/20 --out renders/sa-rows --w 540 --h 960'}
+          - {name: a1, cmd: 'node scripts/v2/searope-anim.js --out renders/sa --w 540 --h 960 --shard 1/20 && node scripts/v2/searope-anim.js --rows --rowshard 1/20 --out renders/sa-rows --w 540 --h 960'}
+          - {name: a2, cmd: 'node scripts/v2/searope-anim.js --out renders/sa --w 540 --h 960 --shard 2/20 && node scripts/v2/searope-anim.js --rows --rowshard 2/20 --out renders/sa-rows --w 540 --h 960'}
+          - {name: a3, cmd: 'node scripts/v2/searope-anim.js --out renders/sa --w 540 --h 960 --shard 3/20 && node scripts/v2/searope-anim.js --rows --rowshard 3/20 --out renders/sa-rows --w 540 --h 960'}
+          - {name: a4, cmd: 'node scripts/v2/searope-anim.js --out renders/sa --w 540 --h 960 --shard 4/20 && node scripts/v2/searope-anim.js --rows --rowshard 4/20 --out renders/sa-rows --w 540 --h 960'}
+          - {name: a5, cmd: 'node scripts/v2/searope-anim.js --out renders/sa --w 540 --h 960 --shard 5/20 && node scripts/v2/searope-anim.js --rows --rowshard 5/20 --out renders/sa-rows --w 540 --h 960'}
+          - {name: a6, cmd: 'node scripts/v2/searope-anim.js --out renders/sa --w 540 --h 960 --shard 6/20 && node scripts/v2/searope-anim.js --rows --rowshard 6/20 --out renders/sa-rows --w 540 --h 960'}
+          - {name: a7, cmd: 'node scripts/v2/searope-anim.js --out renders/sa --w 540 --h 960 --shard 7/20 && node scripts/v2/searope-anim.js --rows --rowshard 7/20 --out renders/sa-rows --w 540 --h 960'}
+          - {name: a8, cmd: 'node scripts/v2/searope-anim.js --out renders/sa --w 540 --h 960 --shard 8/20 && node scripts/v2/searope-anim.js --rows --rowshard 8/20 --out renders/sa-rows --w 540 --h 960'}
+          - {name: a9, cmd: 'node scripts/v2/searope-anim.js --out renders/sa --w 540 --h 960 --shard 9/20 && node scripts/v2/searope-anim.js --rows --rowshard 9/20 --out renders/sa-rows --w 540 --h 960'}
+          - {name: a10, cmd: 'node scripts/v2/searope-anim.js --out renders/sa --w 540 --h 960 --shard 10/20 && node scripts/v2/searope-anim.js --rows --rowshard 10/20 --out renders/sa-rows --w 540 --h 960'}
+          - {name: a11, cmd: 'node scripts/v2/searope-anim.js --out renders/sa --w 540 --h 960 --shard 11/20 && node scripts/v2/searope-anim.js --rows --rowshard 11/20 --out renders/sa-rows --w 540 --h 960'}
+          - {name: a12, cmd: 'node scripts/v2/searope-anim.js --out renders/sa --w 540 --h 960 --shard 12/20 && node scripts/v2/searope-anim.js --rows --rowshard 12/20 --out renders/sa-rows --w 540 --h 960'}
+          - {name: a13, cmd: 'node scripts/v2/searope-anim.js --out renders/sa --w 540 --h 960 --shard 13/20 && node scripts/v2/searope-anim.js --rows --rowshard 13/20 --out renders/sa-rows --w 540 --h 960'}
+          - {name: a14, cmd: 'node scripts/v2/searope-anim.js --out renders/sa --w 540 --h 960 --shard 14/20 && node scripts/v2/searope-anim.js --rows --rowshard 14/20 --out renders/sa-rows --w 540 --h 960'}
+          - {name: a15, cmd: 'node scripts/v2/searope-anim.js --out renders/sa --w 540 --h 960 --shard 15/20 && node scripts/v2/searope-anim.js --rows --rowshard 15/20 --out renders/sa-rows --w 540 --h 960'}
+          - {name: a16, cmd: 'node scripts/v2/searope-anim.js --out renders/sa --w 540 --h 960 --shard 16/20 && node scripts/v2/searope-anim.js --rows --rowshard 16/20 --out renders/sa-rows --w 540 --h 960'}
+          - {name: a17, cmd: 'node scripts/v2/searope-anim.js --out renders/sa --w 540 --h 960 --shard 17/20 && node scripts/v2/searope-anim.js --rows --rowshard 17/20 --out renders/sa-rows --w 540 --h 960'}
+          - {name: a18, cmd: 'node scripts/v2/searope-anim.js --out renders/sa --w 540 --h 960 --shard 18/20 && node scripts/v2/searope-anim.js --rows --rowshard 18/20 --out renders/sa-rows --w 540 --h 960'}
+          - {name: a19, cmd: 'node scripts/v2/searope-anim.js --out renders/sa --w 540 --h 960 --shard 19/20 && node scripts/v2/searope-anim.js --rows --rowshard 19/20 --out renders/sa-rows --w 540 --h 960'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - name: The 3 Poly Haven ships (CC0 cache); ocean bake; render this shard's animatic frames + previs rows
+        run: |
+          mkdir -p renders/sa renders/sa-rows renders/sa-all
+          node scripts/v2/ship-real-prep.js --json renders/sa-all/ships-real.json > renders/sa-all/ships-real.txt
+          python3 scripts/v2/ocean-bake.py
+          ${{ matrix.cmd }} | tee renders/sa-all/${{ matrix.name }}.txt
+          N=$(ls renders/sa/*.png 2>/dev/null | wc -l); echo "frames rendered in this shard: $N"; [ "$N" -ge 1 ] || { echo "::error::no frames rendered"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'searopeanimshard-${{ matrix.name }}', path: 'renders/sa*', retention-days: 2}
+
+  searopeanim:
+    needs: [plan, gates, searopeanimshard]
+    if: always() && !cancelled() && needs.plan.outputs.run_searopeanim == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - uses: actions/download-artifact@v4
+        with: {path: art-sa, pattern: 'searopeanimshard-*'}
+      - name: Join the shards; previs.png, animatic.mp4, pacing.png, phone-390.png, gates.json
+        run: |
+          mkdir -p renders/saj renders/saj-rows review/sea-rope; rc=0
+          for d in art-sa/searopeanimshard-*/; do cp -n "$d"sa/*.png renders/saj/ 2>/dev/null || true; cp -n "$d"sa-rows/*.png renders/saj-rows/ 2>/dev/null || true; n=$(basename "$d"); cp "$d"sa/anim-*.json renders/saj/ 2>/dev/null || true; cp "$d"sa-rows/anim-*.json renders/saj-rows/rows-$n.json 2>/dev/null || true; done
+          echo "frames joined: $(ls renders/saj/*.png | wc -l), rows: $(ls renders/saj-rows/R*.png | wc -l)"
+          python3 scripts/v2/searope-anim-join.py --frames renders/saj --rows renders/saj-rows --spec stories/sea-rope/episode.json --cues stories/sea-rope/cues.json --voice stories/sea-rope/voice.flac --out review/sea-rope | tee review/sea-rope/searopeanim.txt || rc=1
+          node scripts/v2/farminputs.js stamp searopeanim || true
+          exit $rc
+      - name: Stage the results (artifact root = the repo root)
+        if: always()
+        run: mkdir -p out && cp --parents review/sea-rope/previs*.png review/sea-rope/animatic.mp4 review/sea-rope/pacing.png review/sea-rope/phone-390.png review/sea-rope/gates-anim.json review/sea-rope/searopeanim.txt review/sea-rope/.inputs-searopeanim out/ 2>/dev/null || true; ls -R out | head -12
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: searopeanim-out, path: out, retention-days: 3}
+
   # SHIP-1c PLAN A (owner): `shipcache` uploads ONLY our processed ship cache (the digested item JSON + the per-ship frame <id>.ship.json we render from;
   # no original Roblox files, no textures) as a 1-day artifact, so a kit session can render the real models locally. The session downloads it into the
   # gitignored assets/roblox/items and deletes the artifact via the API right away; it is never committed (D6) and never staged by collect.
@@ -611,7 +685,7 @@ jobs:
         with: {name: shipcache, path: shipcache, retention-days: 1}
 
   collect:
-    needs: [plan, gates, golden, flight, move, lock, ocean, ocean-flight, ocean-gate, fleet, kraken, sea2, searope]
+    needs: [plan, gates, golden, flight, move, lock, ocean, ocean-flight, ocean-gate, fleet, kraken, sea2, searope, searopeanim]
     if: always() && !cancelled() && needs.plan.outputs.collect == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -626,7 +700,7 @@ jobs:
       - name: Put the artifacts back in the tree; encode the flight
         run: |
           ls art 2>/dev/null || true
-          for d in art/*/; do case "$d" in art/flight-*|art/oceanframes-*|art/ocean-stills/|art/fleetshard-*|art/krakenshard-*|art/sea2shard-*|art/searopeshard-*) ;; *) cp -a "$d." ./ ;; esac; done
+          for d in art/*/; do case "$d" in art/flight-*|art/oceanframes-*|art/ocean-stills/|art/fleetshard-*|art/krakenshard-*|art/sea2shard-*|art/searopeshard-*|art/searopeanimshard-*) ;; *) cp -a "$d." ./ ;; esac; done
           if ls art/flight-*/ >/dev/null 2>&1; then mkdir -p renders/golden-flight; for d in art/flight-*/; do cp -a "$d." renders/golden-flight/; done
             ls renders/golden-flight | wc -l
             ffmpeg -y -loglevel error -framerate 60 -i renders/golden-flight/F%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart review/golden/S2-flight.mp4; fi
@@ -659,5 +733,5 @@ jobs:
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
           git diff --cached --quiet || { git commit -m "farm: review results (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: Red when any job failed
-        if: needs.gates.result == 'failure' || needs.golden.result == 'failure' || needs.flight.result == 'failure' || needs.move.result == 'failure' || needs.lock.result == 'failure' || needs.ocean.result == 'failure' || needs.ocean-flight.result == 'failure' || needs.ocean-gate.result == 'failure' || needs.fleet.result == 'failure' || needs.kraken.result == 'failure' || needs.sea2.result == 'failure' || needs.searope.result == 'failure'
+        if: needs.gates.result == 'failure' || needs.golden.result == 'failure' || needs.flight.result == 'failure' || needs.move.result == 'failure' || needs.lock.result == 'failure' || needs.ocean.result == 'failure' || needs.ocean-flight.result == 'failure' || needs.ocean-gate.result == 'failure' || needs.fleet.result == 'failure' || needs.kraken.result == 'failure' || needs.sea2.result == 'failure' || needs.searope.result == 'failure' || needs.searopeanim.result == 'failure'
         run: echo "a farm job failed - see its log and the committed review files" && exit 1

@@ -1,3 +1,4 @@
-searope lock
+searope searopeanim lock
+# SEA-ROPE one-pass run: searope = 20 gate shards (p_pot dup, match, props); searopeanim = 20 animatic+previs shards (60 fps 540x960, one frame per lock row) -> review/sea-rope/previs*.png, animatic.mp4, pacing.png, phone-390.png, gates-anim.json
 # SEA-ROPE WIRE-FIX: `searope` = 20 shards (15 sheet through engine/episode.html: reef knots + phone pair, props on the REAL hero deck, blindfold R6, stateless dups; 5 MATCH shards H4/D5/D1/B2/F11 fixture vs episode.html) -> review/sea-rope/props-sheet-b.png, match.png, gates.json; `lock` = golden:check. (round 2: warm-up draw before each kept frame; stateless dups were 20-48/255 on the first run, match 0 and knot ratio 0.16-0.45 passed) Round 3: two warm-up draws (p_pot dup was 6/255).
 # SEA-2b fix round: 20 shards = views-0 (A_SURF, A_SPLIT, B1, B2 + phone, B3), views-1 (W0/W2/W4/W5/WDECK), 9 dive shards + 9 whirl shards (6 s, 60 fps, 1080x1920, tod.json use); join -> review/sea/under-sheet-b.png, whirl-sheet-b.png, dive.mp4, whirl.mp4, sea2.json/txt
