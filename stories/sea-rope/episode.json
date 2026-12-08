@@ -405,6 +405,7 @@
     8.74
    ],
    "camEvents": [
+    0.9,
     1.76,
     2.66,
     3.76,
@@ -749,6 +750,7 @@
     4.805
    ],
    "camEvents": [
+    1.4,
     1.825,
     2.685,
     4.085,
@@ -1137,10 +1139,7 @@
    "arrivals": [
     0
    ],
-   "camEvents": [
-    0,
-    1.4
-   ],
+   "camEvents": [],
    "mood": "tension",
    "see": [
     "TIGHTER"
@@ -1439,9 +1438,7 @@
    "arrivals": [
     0
    ],
-   "camEvents": [
-    0
-   ],
+   "camEvents": [],
    "mood": "tension",
    "see": [
     "PULL"
@@ -1598,6 +1595,7 @@
     7.895
    ],
    "camEvents": [
+    1.4,
     2.035,
     2.501,
     4.115,
