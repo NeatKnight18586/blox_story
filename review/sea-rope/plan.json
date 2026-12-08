@@ -10,7 +10,7 @@
    "size": "wide",
    "move": "push",
    "speed": 1584,
-   "subject": "hero@NaN,NaN",
+   "subject": "",
    "why": "F1: tentacle lifts one taut ROPE → slack rope, ship drifts, GONE → hero, rope to sister's ship, ROPE → the SPIRAL fleet"
   },
   {
@@ -54,7 +54,7 @@
    "size": "close",
    "move": "push",
    "speed": 8158,
-   "subject": "hero@NaN,NaN",
+   "subject": "",
    "why": "F4: two twitches, TWICE → her face, HERE → his tug, TWICE → his smile, TIED"
   },
   {
@@ -87,7 +87,7 @@
    "size": "close",
    "move": "push",
    "speed": 2065,
-   "subject": "hero@NaN,NaN",
+   "subject": "",
    "why": "F7: rope hangs LOOSE → the gap, GONE → waving, SAILED"
   },
   {
@@ -98,7 +98,7 @@
    "size": "wide",
    "move": "push",
    "speed": 21071,
-   "subject": "hero@NaN,NaN",
+   "subject": "",
    "why": "F8: a light BLINKS → sleeping fleet, COUNTS → hero counting, DO → the lights, SHIP"
   },
   {
@@ -120,7 +120,7 @@
    "size": "close",
    "move": "push",
    "speed": 789,
-   "subject": "hero@NaN,NaN",
+   "subject": "",
    "why": "F9b: creeping, NOBODY → over the SIDE"
   },
   {
@@ -131,7 +131,7 @@
    "size": "close",
    "move": "push",
    "speed": 25448,
-   "subject": "hero@NaN,NaN",
+   "subject": "",
    "why": "F10: the EYE → kraken under the TOWN → tentacle on her ROPE → slack, PULLING → picking the knot, UNTYING"
   },
   {
@@ -197,7 +197,7 @@
    "size": "close",
    "move": "push",
    "speed": 25365,
-   "subject": "hero@NaN,NaN",
+   "subject": "",
    "why": "F13: hero looks up, STARS → FORTY-ONE lights → lanterns, LIT → nudged SHIP → sinking ROPE"
   },
   {
@@ -219,7 +219,7 @@
    "size": "close",
    "move": "push",
    "speed": 1864,
-   "subject": "hero@NaN,NaN",
+   "subject": "",
    "why": "F14b: PULL"
   },
   {
@@ -252,7 +252,7 @@
    "size": "wide",
    "move": "push",
    "speed": 3637,
-   "subject": "hero@NaN,NaN",
+   "subject": "",
    "why": "F15: tying every ROPE → PULL → GO → EXCEPT → yank, GOOD → BAD knot, free"
   },
   {
@@ -263,7 +263,7 @@
    "size": "close",
    "move": "push",
    "speed": 7133,
-   "subject": "hero@NaN,NaN",
+   "subject": "",
    "why": "F16: FLOWER → CLOSES → empty ROPE → lantern blinks twice, THEM"
   }
  ],
@@ -288,27 +288,8 @@
  "overlaps": 0,
  "pan": {},
  "errors": [
-  "format 8: no hero named (spec.hero or a cast entry with troupe HERO)",
-  "F1: subject hero not in the scene at the midpoint",
-  "F4: subject hero not in the scene at the midpoint",
-  "F7: subject hero not in the scene at the midpoint",
-  "F8: subject hero not in the scene at the midpoint",
-  "F9b: subject hero not in the scene at the midpoint",
-  "F10: subject hero not in the scene at the midpoint",
-  "F13: subject hero not in the scene at the midpoint",
-  "F14b: subject hero not in the scene at the midpoint",
-  "F15: subject hero not in the scene at the midpoint",
-  "F16: subject hero not in the scene at the midpoint",
-  "F4: framing subject hero not measured",
-  "F7: framing subject hero not measured",
-  "F9b: framing subject hero not measured",
-  "F10: framing subject hero not measured",
-  "F13: framing subject hero not measured",
-  "F14b: framing subject hero not measured",
-  "F16: framing subject hero not measured",
-  "pace b. no dead stretch: F6: dead stretch 34.53–36.26 s (1.73 s > 1.5 s, nothing happens)",
+  "pace b. no dead stretch: F12a: dead stretch 71.75–73.37 s (1.62 s > 1.5 s, nothing happens)",
   "pace b. no dead stretch: F14d: dead stretch 92.77–94.35 s (1.58 s > 1.5 s, nothing happens)",
-  "pace b. no dead stretch: F15: dead stretch 97.02–98.95 s (1.94 s > 1.5 s, nothing happens)",
   "pace b. no dead stretch: F15: dead stretch 99.52–101.03 s (1.51 s > 1.5 s, nothing happens)"
  ],
  "warnings": [
