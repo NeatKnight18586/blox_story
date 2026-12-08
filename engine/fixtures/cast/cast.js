@@ -15,6 +15,8 @@ import {LOOK5, MAP_SLOTS} from '../../look5.js';
 import {paintMapFails} from '../../paint5.js';
 import {robloxMapAllowed, loadItem} from '../../roblox.js';
 import {buildCastActor, auditCast} from '../../cast5.js';
+import {buildStoreCastActor, weaponsAtRest, r6Gaps} from '../../store6.js';
+import {captainPose} from '../../captain6.js';
 import {hiddenSamples} from '../../hatfit5.js';
 
 const base = new URL('../../../', import.meta.url), q = new URLSearchParams(location.search);
@@ -31,9 +33,11 @@ const composer = new EffectComposer(renderer), rp = new RenderPass(scene, camera
 setFaceSet6('classic'); setDashBrows6(true);
 let FP = null; if (q.get('pack') !== '0') { try { FP = await (await import('../../facepack.js')).loadFacePack(base); } catch (e) { FP = {error: String(e)}; } }
 let cur = null, rep = null;
-async function show({entry, name = 'cast'}) {
+async function show({entry, name = 'cast', strict = null, pose = null, poses = null}) {
   if (cur) { scene.remove(cur.root); cur = null; }
-  const r = await buildCastActor(T, base, entry, {name, loadItem}); cur = r.a; rep = r.rep; applyPoseSample(cur, samplePose('idle', 0), {position: [0, 0, 0], yaw: 0}); scene.add(cur.root); cur.root.updateMatrixWorld(true);
+  // CAST-2: store6 recipes (genuine R6) through the store builder, strict by default (a missing asset throws, naming its ids: never a default body)
+  const r = entry.kit === 'store6' ? await buildStoreCastActor(T, base, entry, {name, loadItem, strict: strict !== false, pack: FP}) : await buildCastActor(T, base, entry, {name, loadItem, strict: !!strict, pack: FP}); cur = r.a; rep = r.rep; applyPoseSample(cur, samplePose('idle', 0), {position: [0, 0, 0], yaw: 0});
+  if (pose && poses) rep.pose = captainPose(cur, pose, poses); scene.add(cur.root); cur.root.updateMatrixWorld(true);
   return rep;
 }
 function place(view, angle, w, h) {
@@ -46,7 +50,7 @@ function place(view, angle, w, h) {
   Object.assign(sun.shadow.camera, {left: -9, right: 9, top: 9, bottom: -9, near: .5, far: 60}); sun.shadow.camera.updateProjectionMatrix();
 }
 function png(view = 'body', angle = 0, w = 480, h = 640) { place(view, angle, w, h); composer.render(); return renderer.domElement.toDataURL('image/png'); }
-function audit() { return {...auditCast(T, cur, rep), pack: FP ? {loaded: FP.loaded ?? 0, missing: FP.missing ?? [], error: FP.error ?? null} : null}; }
+function audit() { return {...auditCast(T, cur, rep), weaponsRest: weaponsAtRest(T, cur), r6: rep?.r6 ?? null, assets: rep?.assets ?? null, pack: FP ? {loaded: FP.loaded ?? 0, missing: FP.missing ?? [], error: FP.error ?? null} : null}; }
 // colour stats of the lit figure on a flat grey: saturation p98 / mean over the figure pixels, the share of strongly coloured pixels (the hero must be the most saturated figure, D14)
 function satStats(w = 360, h = 640) {
   const bg = new T.Color('#7a7a7a'), old = [scene.background, floor.visible]; scene.background = bg; floor.visible = false; place('body', 0, w, h); composer.render();

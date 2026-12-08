@@ -1,0 +1,16 @@
+{
+ "_doc": "CAST-2 F (owner 2026-12-08): THE CAPTAIN, an ORIGINAL charismatic rogue captain and a RECURRING cast member; the KNOTMASTER of SEA-ROPE. Styled after no existing film character. Built from Creator Store model 148476815 (Pirate Captain: body, BodyColors, clothing, hat; ids only, D6: files in the farm cache) + the parts pool (a sword at rest) + our own simple pieces (engine/captain6.js): long weathered coat in deep teal (the model shirt recoloured, coat tails to the shins), the wide hat worn at an angle with an ivory feather plume, a muted burgundy sash with the sword at REST, a brass spyglass on the belt, ONE gold tooth in the grin. scripts/v2/cast-remix.py writes his recipe (ids) into cast/searope.json KNOTMASTER from this file.",
+ "id": "CAPTAIN",
+ "role": "KNOTMASTER",
+ "model": 148476815,
+ "preset": {"tier": "hero", "body": "v5", "build": "adult_m", "scale": 1.08, "face": "smug", "faceStyle": "v6", "hair": null},
+ "captain": {"hatRoll": 9, "colors": {"coat": "#1F5659", "sash": "#6A3434", "plume": "#E9E2D2", "brass": "#A8834E", "gold": "#D9AE3E"}},
+ "weapon": {"kind": "sword", "from": "pool", "rest": "sash, left hip, tip down"},
+ "expressions": ["smug", "happy", "determined"],
+ "poses": {
+  "stand": {"pivots": {}, "face": "smug"},
+  "lean": {"rootPitch": 7, "pivots": {"leftShoulder": [-58, 0, -6], "rightShoulder": [-58, 0, 6], "head": [-6, 0, 0]}, "face": "smug", "note": "leaning on the rail: both forearms on the rail (rail height ~3.3 studs at 1 stud in front)"},
+  "hatTip": {"pivots": {"leftShoulder": [-152, 0, 16], "head": [8, -6, 0]}, "face": "smug", "note": "the slow hat tip: right hand at the brim, head dipped (the held key of a 1.2 s ease-in-out tip)"}
+ },
+ "lineup": {"front": "stand", "q34": "hatTip", "face": "stand"}
+}

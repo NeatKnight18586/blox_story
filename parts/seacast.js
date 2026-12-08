@@ -18,7 +18,8 @@ export async function mountSeaCast(T, FX, SEA, spec, base) {
   const C = FX.core, cfg = spec.seaCast, rep = {errors: [], report: {}, slots: SLOTS.slice()};
   const file = await (await fetch(new URL(cfg.file ?? 'cast/searope.json', base))).json(), hero = await (await fetch(new URL('cast/hero.json', base))).json();
   if (cfg.faces !== 'drawn') { try { rep.pack = await (await import('../engine/facepack.js')).loadFacePack(base); } catch (e) { rep.errors.push('face pack: ' + e.message); } }
-  const entryOf = id => (id === 'HERO' ? heroCastEntry(hero) : file.CAST[id]);
+  const entryOf = id => (id === 'HERO' ? {...heroCastEntry(hero), ...(cfg.kit === 'store6' ? {kit: 'store6', rig: file.CAST?.HERO?.rig ?? 'r6genuine'} : {})} : file.CAST[id]);
+  const captain = cfg.poses ? await (await fetch(new URL('cast/captain.json', base))).json() : null;   // CAST-2 F: named captain poses (cfg.poses = {slot: poseName})
   const place = pickSpots((u, v) => C.hero.md.xz(u, v), (x, z, ry) => C.figFits(C.hero.md, x, z, ry), SLOTS.length); rep.spots = place.spots.length; rep.spacing = place.spacing; rep.candidates = place.candidates;
   if (place.spots.length < SLOTS.length) { rep.errors.push(`deck: only ${place.spots.length} of ${SLOTS.length} spots fit`); }
   // the stand-in crew of the hero deck goes away (their materials stay in crewMats; the figures are simply removed)
@@ -30,7 +31,9 @@ export async function mountSeaCast(T, FX, SEA, spec, base) {
     let built; try { built = await builder(T, base, entry, {name: id, loadItem, strict: !!cfg.strict, pack: rep.pack ?? null}); } catch (e) { if (!cfg.strict) throw e; (rep.assetFails ??= {})[id] = e.missing?.map(m => m.role + ':' + m.id) ?? [String(e.message)]; rep.errors.push(String(e.message)); C.hero.crew.push({x: spot.x, y: spot.y, z: spot.z, fig: new T.Group(), id, failed: true}); continue; }
     const {a, rep: r} = built; rep.report[id] = r; applyPoseSample(a, samplePose('idle', 0), {position: [0, 0, 0], yaw: 0});
     a.root.traverse(o => { if (!o.isMesh) return; o.frustumCulled = false; if (o.name === 'face_decal') return; o.castShadow = o.receiveShadow = true; for (const m of [].concat(o.material)) if (m && !FX.core.crewMats.has(m)) { C.OC.patch(m); FX.core.crewMats.add(m); } });
-    a.root.position.set(spot.x, spot.y, spot.z); a.root.rotation.y = (cfg.yaw ?? 0) * Math.PI / 180; C.hero.group.add(a.root); C.hero.crew.push({x: spot.x, y: spot.y, z: spot.z, footErr: spot.footErr, fig: a.root, id}); actors[id] = a; if (only && !only.has(id)) a.root.visible = false; }
+    a.root.position.set(spot.x, spot.y, spot.z); a.root.rotation.y = (cfg.yaw ?? 0) * Math.PI / 180; C.hero.group.add(a.root); C.hero.crew.push({x: spot.x, y: spot.y, z: spot.z, footErr: spot.footErr, fig: a.root, id}); actors[id] = a; if (only && !only.has(id)) a.root.visible = false;
+    if (cfg.poses?.[id] && entry.captain) { const {captainPose} = await import('../engine/captain6.js'); r.pose = captainPose(a, cfg.poses[id], captain.poses); }
+    if (a.weapons?.length) { const {weaponsAtRest} = await import('../engine/store6.js'); r.weaponsRest = weaponsAtRest(T, a); } }
   if (cfg.group?.length) {   // the three principals side by side next to the hero's spot (the phone-390 frame), each spot checked with figFits
     const h0 = C.hero.crew[0], ids = cfg.group, gap = cfg.gap ?? 3.1, xs = ids.map((_, i) => (i - (ids.length - 1) / 2) * gap); let ok = true;
     ids.forEach((id, i) => { const x = h0.x + xs[i], f = C.figFits(C.hero.md, x, h0.z, 0); if (!f) { ok = false; rep.errors.push('group: no spot for ' + id); return; } const a = actors[id]; if (!a) return; a.root.visible = true; a.root.position.set(f.x, f.y, f.z); const cr = C.hero.crew.find(c => c.id === id); if (cr) { cr.x = f.x; cr.y = f.y; cr.z = f.z; } });
