@@ -1,0 +1,13 @@
+{
+ "frames": 6830,
+ "expected": 6830,
+ "minClear": 0.18,
+ "minClearFrame": 3345,
+ "clearFails": 26,
+ "clearSamples": 6338,
+ "spfMean": 3.68,
+ "spfMax": 6.56,
+ "pageErrors": [],
+ "rowsMissing": [],
+ "framesMissing": 0
+}

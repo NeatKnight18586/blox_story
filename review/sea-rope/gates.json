@@ -1,0 +1,68 @@
+{
+ "frames": 33,
+ "missing": [],
+ "match": {
+  "B2": {
+   "mean": 0,
+   "max": 0,
+   "pass": true,
+   "rendered": true,
+   "errors": []
+  },
+  "H4": {
+   "mean": 0,
+   "max": 0,
+   "pass": true,
+   "rendered": true,
+   "errors": []
+  },
+  "D5": {
+   "mean": 0,
+   "max": 0,
+   "pass": true,
+   "rendered": true,
+   "errors": []
+  },
+  "F11": {
+   "mean": 0,
+   "max": 0,
+   "pass": true,
+   "rendered": true,
+   "errors": []
+  },
+  "D1": {
+   "mean": 0,
+   "max": 0,
+   "pass": true,
+   "rendered": true,
+   "errors": []
+  }
+ },
+ "knotSize": {
+  "ratio": {
+   "w": 0.447,
+   "h": 0.359,
+   "area": 0.16
+  },
+  "pass": true,
+  "rule": "perfect bbox <= 0.6 x lumpy (width, height, area) on the phone-390 pair"
+ },
+ "stateless": [
+  {
+   "frame": "DUP_pair.png",
+   "maxDiff": 0,
+   "pass": true
+  },
+  {
+   "frame": "DUP_k_lumpy.png",
+   "maxDiff": 0,
+   "pass": true
+  },
+  {
+   "frame": "DUP_p_pot.png",
+   "maxDiff": 15,
+   "pass": false
+  }
+ ],
+ "pass": false
+}
