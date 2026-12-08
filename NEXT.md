@@ -68,3 +68,7 @@ Before ending: update "Where we are" above and add any new lesson as one numbere
     - look5 DOF too strong in D5/R8 (background ships mush): lower it for ship shots (shots.json size / DOF_SIZE key).
     - REF shot renders the pinnace with LOD/alpha artifacts (blotchy hull, see-through sails, sea patch): use the full model for REF.
     - noLandSky still false-positives on ROPE (rigging): widen the mask (seaStats ship mask dilation).
+
+
+## Sea-Rope one-pass (branch claude/gallant-ptolemy-j8rs30, not merged)
+P1-P6 done in one pass: see docs/LIBRARY.md (SEA-ROPE camera + animatic). `v2:plan` PASS; `v2:stability` (5 views > 2 %) and `v2:read` (faceShown/hold, kids-format rules on stand-ins) FAIL and were not chased (no fix round). Farm: `searope searopeanim lock` -> review/sea-rope/. Next: read the report, pick fixes, real-ship quality pass.
