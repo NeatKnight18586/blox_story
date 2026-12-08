@@ -31,7 +31,7 @@ export const SIZES6 = ['wide', 'medium', 'close', 'insert', 'ecu'], EFFECTS6 = [
 const FACE_ALIAS = {awe_small: 'o_small'};
 const SLOT_SCALE = {LITTLE: .62, LEAD: .82, SECOND: .82, RIVAL: .95};   // E2: partner scale picks the carry (cast/troupe6.json)   // Brief vocabulary → faces6 name (the small round-mouth wonder face)
 const PROP_H = {streetLamp: 5.2, crate: 1.2, porch: 3.5, shack: 5, deadTree: 6, birdhouse: 1.5, powerLine: 9};   // library prop heights (insert camera fit)
-export const FLAG_KEYS = ['format', 'season', 'acting', 'rig', 'twos', 'post', 'camera', 'grade', 'faceLife', 'beastPlace', 'lengthVariant', 'fps'];   // camera v2: `fps: 60` (format 8 defaults to it)   // 4C-2: beastPlace (beasts honour later place: marks)   // SPEC FLAGS keys (+ `night look <name>`)
+export const FLAG_KEYS = ['format', 'season', 'acting', 'rig', 'twos', 'post', 'camera', 'grade', 'faceLife', 'beastPlace', 'lengthVariant', 'fps', 'sea'];   // sea: SEA-ROPE opt-in (a fleet world, flights of parts/seaflight.js; the rows' stage:{} is the camera)   // camera v2: `fps: 60` (format 8 defaults to it)   // 4C-2: beastPlace (beasts honour later place: marks)   // SPEC FLAGS keys (+ `night look <name>`)
 export const P2B = ['spider', 'toaster', 'spaghettiPlates', 'giantCage', 'chains', 'lanternSea'];   // engine/powersrt.js props2b kinds
 const P2B_H = {spider: .25, toaster: 1, spaghettiPlates: .5, chains: 6, dinnerTable: 3.4};   // insert camera fit heights (giantCage / lanternSea / locations use the location view)
 const NIGHTS = ['night', 'nightBright', 'storm', 'fireNight', 'moonlit'], LOOKS_IN = [...LOOKS, 'moonlit', 'dusk', 'dawn'];
@@ -160,7 +160,9 @@ export function briefToSpec(brief, cues, lib, {slug, root = '.'} = {}) {
   const info = L => { const e = lib.locations[L] ?? {}, wa = VIL && !!e.anchorNames?.includes('street'); return {e, at: wa ? 'street' : (e.anchors?.[0] ?? L), org: wa ? e.origin : orgOf(L), anchors: new Set([...(e.anchors ?? []), ...(wa ? e.anchorNames : [])])}; };
   const atOf = L => L ? info(L).at : undefined;
   let {org, anchors: anchorsOf} = info(loc0), curLoc = loc0, curLook = 'day';   // the CURRENT shot's location (inherited from the previous shot unless `loc:`)   // the location anchor's world position (library6.json `origin`): cameras and props are world coordinates, marks stay anchor-relative
+  const SEA_MODE = brief.flags?.sea === true;   // SEA-ROPE: the cast are fleet stand-ins (parts/seawire.js), not troupe actors
   brief.cast.forEach((c, i) => {
+    if (SEA_MODE) return;
     const key = c.role.toLowerCase(); castKeys[key] = key;
     if (c.beast) { if (!existsSync(`${root}/beasts/${c.beast}.json`)) E(`CAST ${c.role}`, `unknown beast preset "${c.beast}" (beasts/*.json)`); const x = c.at ? c.at[0] : (i - (brief.cast.length - 1) / 2) * 4, z = c.at ? c.at[1] : 0; pos[key] = [x, 0, z]; yawOf[key] = c.yaw;
       cast[key] = {style: 'beast', preset: c.beast, tier: c.tier, at: atOf(loc0), offset: [x, 0, z], yaw: c.yaw}; return; }   // tuft 2A
@@ -169,7 +171,7 @@ export function briefToSpec(brief, cues, lib, {slug, root = '.'} = {}) {
     if (c.slot === 'DOG') { cast[key] = {style: 'dog', at: atOf(loc0), offset: [x, 0, z], yaw: c.yaw, keys: [[0, 'idle']]}; return; }   // E4: `- dog → DOG`
     cast[key] = {style: 'v5', faceStyle: 'v6', troupe: c.slot, at: atOf(loc0), offset: [x, 0, z], yaw: c.yaw, keys: [[0, 'idle']], ...(c.costume ? {costume: c.costume} : {})};
   });
-  if (!cast.hero) E('CAST', 'no HERO line');
+  if (!cast.hero && !SEA_MODE) E('CAST', 'no HERO line');
   const cur = Object.fromEntries(Object.entries(pos).map(([k, v]) => [k, [...v]])), yawNow = {...yawOf};   // where every actor stands after the rows so far (cameras frame the actor where it is)
   const shots = [], emphasis6 = [], effects = []; let lastAt = -1;
   const clearSizes = (meta.clear ?? '').replace(/\(.*?\)/g, '').split(/[\s,;]+/).filter(Boolean); for (const z of clearSizes) if (!SIZES6.includes(z)) E('META', `clear: unknown size "${z}" (${SIZES6.join(' | ')})`);   // E3b D1
@@ -183,7 +185,17 @@ export function briefToSpec(brief, cues, lib, {slug, root = '.'} = {}) {
       chains: {at: [st[0], st[1] + 4.2, st[2]], n: 6}, lanternSea: {at: [0, 0, -10], ...LANTERNS}}[kind];
     const e = {id: kind + (p2b.filter(q => q.kind === kind).length || ''), kind, ...base, from: +from.toFixed(3), until: +until.toFixed(3), loc}; p2b.push(e); return e; };
   const st6 = {drains: [], blooms: [], crowd: null, hand: [], tumbles: [], airCatch: [], splashes: [], tags: [], spawns: [], sits: [], rises: [], lies: []};   // E2 story markers
+  const seaRows = [];   // SEA-ROPE (opt-in SPEC FLAGS `sea: true`): a row is a camera STOP, not an actor shot: stage:{...} (parts/seaflight.js kinds) + flight / join / light, the stop time = the emphasised word's onset
   rows.forEach((r, i) => {
+    if (SEA_MODE) { const R = `row ${r['#']}`, m = /^(\d+(?:[.,]\d+)?)\s*[–—-]\s*(\d+(?:[.,]\d+)?)$/.exec(r.cue); if (!m) { E(`${R} (cue)`, `"${r.cue}" is not "start–end" seconds`); return; } const [c0, c1] = [num(m[1]), num(m[2])];
+      if (!SIZES6.includes(r.size)) E(`${R} (size)`, `unknown size "${r.size}"`); if (!MOOD_NAMES.includes(r.mood)) E(`${R} (mood)`, `unknown mood "${r.mood}"`);
+      const near = i === 0 ? {start: 0} : words.reduce((b, w) => Math.abs(w.start - c0) < Math.abs(b.start - c0) ? w : b, {start: Infinity}); if (Math.abs(near.start - c0) > .5) { E(`${R} (cue)`, `start ${c0} s is ${Math.abs(near.start - c0).toFixed(2)} s from the nearest word onset in cues.json`); return; }
+      const at = +near.start.toFixed(3); if (at <= lastAt) E(`${R} (cue)`, `starts at ${at} s, not after the previous row (${lastAt} s)`); lastAt = at;
+      const em = [...r.vo.matchAll(/\*([^*]+)\*/g)].map(x => x[1].trim()), win = words.filter(w => w.start >= c0 - .5 && w.start < c1 + .5), hit = em.length ? win.find(x => x.n === norm(em[0])) : null;
+      if (!em.length || !hit) { E(`${R} (VO words)`, `the SYNC word ${em[0] ? `"${em[0]}"` : '(none: mark it *word*)'} is not spoken in cues.json within ${c0}–${c1} s`); return; }
+      const nt = (r.notes ?? ''), sg = /stage:(\{.*\})\s*$/.exec(nt), tk = k => new RegExp(`(?:^|·)\\s*${k}\\s+([^·]+?)\\s*(?:·|$)`).exec(nt)?.[1]?.trim();
+      let stage = null; try { stage = JSON.parse(sg?.[1] ?? 'null'); } catch (e) { E(`${R} (notes)`, `stage: not JSON (${e.message})`); } if (!stage) { E(`${R} (notes)`, 'no stage:{...} (parts/seaflight.js stop kind)'); return; }
+      seaRows.push({n: +r['#'], at, c0, c1, t: +hit.start.toFixed(3), word: hit.word ?? em[0], flight: tk('flight') ?? 'F?', join: tk('join') ?? 'cut', light: tk('light') ?? 'dusk', stage, vo: r.vo.replace(/\*/g, ''), mood: r.mood, size: r.size, must: tk('must') ?? ''}); return; }
     const R = `row ${r['#']}`, bad = (col, v, ok) => E(`${R} (${col})`, `unknown ${col} "${v}"${ok ? ` (${ok})` : ''}`);
     const m = /^(\d+(?:[.,]\d+)?)\s*[–—-]\s*(\d+(?:[.,]\d+)?)$/.exec(r.cue);
     if (!m) { E(`${R} (cue)`, `"${r.cue}" is not "start–end" seconds`); return; }
@@ -360,18 +372,30 @@ export function briefToSpec(brief, cues, lib, {slug, root = '.'} = {}) {
     for (const e of emphasis6) if (e.row === r['#']) e.shot = sh.id;
     shots.push(sh);
   });
-  if ((+(flags.format ?? 6)) >= 8) { const fg = flightGroups(shots, rows, emphasis6); shots.splice(0, shots.length, ...fg.shots); for (const e of emphasis6) if (e.shot) e.shot = fg.idOf[e.shot] ?? e.shot; }   // format 8: flights
+  if (SEA_MODE) shots.splice(0, shots.length);   // the sea rows built no actor shots
+  if ((+(flags.format ?? 6)) >= 8 && !SEA_MODE) { const fg = flightGroups(shots, rows, emphasis6); shots.splice(0, shots.length, ...fg.shots); for (const e of emphasis6) if (e.shot) e.shot = fg.idOf[e.shot] ?? e.shot; }   // format 8: flights
   for (const sh of shots) locFirstLook[sh.loc] ??= VIL ? sh.look : null;
   for (const c of cageRows.filter(c => c.key === 'cage')) ensure2b('giantCage', c.loc, c.from - .05, Math.max(...cageRows.filter(q => q.key === 'chains').map(q => q.until), c.until) + .1);
   for (const c of cageRows.filter(c => c.key === 'chains')) ensure2b('chains', c.loc, c.from - .05, c.until + .05);
   const fmt = flags.format === undefined ? 6 : +flags.format, variant = flags.lengthVariant;   // 0C: format 7 opt-in (end = voice + .5); lengthVariant short | long
   if (variant !== undefined && !['short', 'long'].includes(variant)) errors.push(`SPEC FLAGS: lengthVariant: ${variant} (short | long)`);
-  const end = +(cues.duration + (fmt >= 7 ? .5 : .85)).toFixed(3);
+  let end0 = 0; const end = +(cues.duration + (fmt >= 7 && !SEA_MODE ? .5 : .85)).toFixed(3);
   const used = [...new Set(shots.map(x => x.loc).filter(Boolean))];
   const spec = {slug, fps: fmt >= 8 ? 60 : 30, format: 6, ...(fmt >= 7 ? {lengthVariant: variant ?? 'short', captionStyle: 'pop-shorts-v7'} : {}), moods: true, body: 'v6', faceStyle: 'v6', acting: 6, labels: false, hero: 'hero', world: worldMod, look: 'day', cues: `stories/${slug}/cues.json`, end,
     note: `Written by scripts/v2/brief2spec.js from stories/${slug}/BRIEF.md (${shots.length} shots). Edit the Brief, not this file.`,
     brief: {title: meta.title, ruleLine: brief.premise['rule line'], palette: world.palette, colourScript: world['colour script'], setting: world.setting, props, payoff: brief.payoff},
     cast, ...(props7.length ? {props: props7} : {}), ...(p2b.length ? {props2b: p2b} : {}), ...(worldObjs.size ? {worldObjects: [...worldObjs]} : {}), emphasis6: emphasis6.map(({row, ...e}) => e), effects, shots};
+  if (SEA_MODE) {   // SEA-ROPE: shots = the flight pieces (one continuous chained camera each), spec.seaFlights = their stops, spec.ocean / clue / krakenAt / deck / knots from stories/<slug>/staging.json (data)
+    const stg = JSON.parse(readFileSync(`${root}/stories/${slug}/staging.json`, 'utf8')), groups = []; end0 = +(cues.duration + .85).toFixed(3);
+    for (const r of seaRows) { let g = groups.at(-1); if (!g || g.id !== r.flight) groups.push(g = {id: r.flight, join: r.join, light: r.light, rows: []}); g.rows.push(r); }
+    groups.forEach((g, k) => { g.t0 = g.rows[0].at; g.t1 = groups[k + 1]?.rows[0].at ?? end0; });
+    spec.seaFlights = groups.map(g => ({id: g.id, t0: g.t0, t1: g.t1, join: g.join === 'open' ? 'cut' : g.join, light: g.light, stops: g.rows.map((r, i) => { const nx = g.rows[i + 1]?.at ?? g.t1, st = {t: r.t, row: r.n, word: r.word, ...r.stage}; if (st.k === 'clip') { st.t0 = r.at; st.dur = +(nx - r.at).toFixed(3); } return st; })}));
+    spec.shots = groups.map(g => ({id: g.id, at: g.t0, move: 'static-drift', duration: +(g.t1 - g.t0).toFixed(3), size: g.rows[0].size, sea: true, mood: g.rows[0].mood, see: [], vo: g.rows.map(r => r.vo).join(' '), cue: [g.rows[0].c0, g.rows.at(-1).c1], rows: g.rows.map(r => r.n), why: `${g.id}: ${g.rows.map(r => r.must).join(' → ')}`.slice(0, 200),
+      from: {position: [0, 70, 20], target: [0, 0, -300], fov: 60}, ...(g.id === 'F1' ? {openHit: true} : {})}));
+    spec.emphasis6 = seaRows.map(r => ({word: r.word, t: r.t, shot: groups.find(g => g.rows.includes(r)).id}));
+    Object.assign(spec, {fps: 60, end: end0, ocean: stg.ocean, clue: stg.clue, krakenAt: stg.krakenAt, deck: stg.deck, knots: stg.knots, fleet: {}, kraken: {}, under: {}, whirl: {}, tod: 'dusk', cast: {}, format: 8});
+    delete spec.hero; delete spec.moods; delete spec.body; delete spec.faceStyle; delete spec.acting; spec.captionStyle = spec.captionStyle ?? 'pop-shorts-v7'; spec.sea = true;
+  }
   const {nightLook, ...fl} = flags; Object.assign(spec, fl);   // 4A: SPEC FLAGS → spec (format, season, acting, rig, twos, post, camera, grade)
   if (VIL && used.length) { spec.location = used[0]; spec.look4 = locFirstLook[used[0]] ?? 'comedy'; if (used.length > 1) { spec.locations = used; spec.locationLook4 = Object.fromEntries(used.map(L => [L, locFirstLook[L] ?? 'comedy'])); } }
   if (CITY7) { spec.look4 = /cityDay\s*v?2/i.test(world.palette ?? '') ? 'cityDay2' : 'cityDay'; if (used.length > 1) spec.locations = used; else spec.location = used[0]; }   // fearbell pass 2 (A4): city segments (scripts/v2/segments.js)

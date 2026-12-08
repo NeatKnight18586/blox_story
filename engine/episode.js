@@ -731,6 +731,9 @@ function renderSplit(cams, width, height) {
 export function renderFrame(n, width = 720, height = 1280, nudge = 0) {
   if (!Number.isInteger(n) || n < 0 || n >= FRAMES) throw Error(`frame out of range: ${n}`);
   const t0 = performance.now();
+  if (SEA?.flightCam && SEA.drawFlightSync) { const ts = n / FPS, fc = SEA.flightCam(ts);   // P3 (opt-in spec.seaFlights): the flight rail draws the fleet world through the SAME shared draw as renderFrameSea (the light is staged by SEA.stageFlight / renderFrameSea)
+    if (fc && !fc.clip) { renderer.setPixelRatio(1); lastSize = ''; renderer.toneMapping = T.NoToneMapping; renderer.toneMappingExposure = 1; renderer.setRenderTarget(null); if (OCEAN) OCEAN.state.t = ts; SEA.frame(ts, null); scene.updateMatrixWorld(true);
+      SEA.drawFlightSync(ts, width, height); return {frame: n, sea: 'flight', ms: performance.now() - t0, clear: SEA.lastClear}; } }
   if (lastSize !== `${width}x${height}`) { renderer.setPixelRatio(1); renderer.setSize(width, height, false); lastSize = `${width}x${height}`; }
   const shot = shots.findLast(s => n >= s.start), mf = motionFrame(n, shot, FPS), offs = LOOK5B ? blurOffsets(shot.move, P5B(shot.look ?? spec.look4).motionBlur) : [0];   // format v5: freeze / impact / step (shots without them: mf.anim = n)
   if (FL8 && shot.flight && !offs[1]) { const lt0 = Math.max(0, (mf.cam - shot.start) / FPS), fc = flightCamAt(shot, lt0, width / height);   // format 8: 8-sub-frame accumulation ONLY where the screen speed > 2 % of the width per frame
@@ -990,7 +993,7 @@ export function renderAnchor(name, t, width = 720, height = 1280, lookName = 'da
 export async function renderFrameSea(n, width = 720, height = 1280) {
   const e = SEA?.viewAt?.(n / FPS); if (!e) return renderFrame(n, width, height);
   const t0 = performance.now(); renderer.setPixelRatio(1); lastSize = ''; renderer.toneMapping = T.NoToneMapping; renderer.toneMappingExposure = 1; renderer.setRenderTarget(null); if (OCEAN) OCEAN.state.t = n / FPS; SEA.frame(n / FPS, null); scene.updateMatrixWorld(true);
-  const r = await SEA.drawView(e, n / FPS, width, height); return {frame: n, sea: e.view ?? e.clip, ms: performance.now() - t0, ...(r && typeof r === 'object' ? {ms2: r.ms, tris: r.tris ?? r.drawnTriangles} : {})};
+  const r = await SEA.drawView(e, n / FPS, width, height); return {frame: n, sea: e.view ?? e.clip ?? (e.flight ? 'flight' : null), clear: e.flight ? SEA.lastClear : undefined, ms: performance.now() - t0, ...(r && typeof r === 'object' ? {ms2: r.ms, tris: r.tris ?? r.drawnTriangles} : {})};
 }
 export const renderAnchorNudged = (name, t, width, height, nudge) => renderCamera(anchors[name].camera, t, width, height, 'day', nudge);
 // Any camera {position, target, fov, up?} at time t (lookdev, layout maps, bench).

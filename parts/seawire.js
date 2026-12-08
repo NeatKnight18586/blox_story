@@ -50,9 +50,14 @@ export async function createSea(T, scene, renderer, OC, spec, {base, world = nul
   // ---- fixture views / clips (the match-gate path) ---------------------------------------------------------------------------------------------------------------
   const entries = []; for (const k of ['fleet', 'kraken', 'under', 'whirl']) { const o = spec[k]; if (!o || typeof o !== 'object') continue; if (o.view || o.cam) entries.push({t0: 0, view: o.view, cam: o.cam}); for (const v of o.views ?? []) entries.push({t0: 0, ...v}); }
   entries.sort((a, b) => a.t0 - b.t0);
-  SEA.viewAt = t => entries.findLast(e => t >= e.t0) ?? null;
+  SEA.viewAt = t => { if (SEA.flightCam) { const c = SEA.flightCam(t); if (c?.clip) return {t0: c.t0, clip: c.clip, n0: c.n0 ?? 0}; if (c) return {flight: true, t, cam: c}; } return entries.findLast(e => t >= e.t0) ?? null; };
   const resolve = id => { id = VIEW_ALIAS[id] ?? id; const ix = FX.shots.findIndex(s => s.id === id); if (ix >= 0) return ['fleet', ix]; if (FX.kraken?.views?.includes(id)) return ['kraken', id]; if (FX.sea2?.views?.includes(id)) return ['sea2', id]; return null; };
+  // a flight frame: the chained camera (pure in t) → clearance push → sun azimuth + light of the flight → the shared draw. e.flight → {cam: {p, t, fov, light, az}}
+  const flightEntry = t => { const c = SEA.flightCam(t), L = SEA.flightLight(t), C = FX.core; C.placeShips(t, {shadows: false}); const fx = SEA.fixClear(c.p, t, !!SEA.flightList.find(f => f.id === c.id)?.under); SEA.lastClear = {clear: +fx.clear.toFixed(2), moved: +fx.moved.toFixed(2), row: c.row, flight: c.id};
+    return {cam: {p: fx.p, t: c.t, fov: c.fov, light: L.light, fog: L.fog, az: SEA.sunAz(t), size: null}}; };
+  SEA.flightFrame = flightEntry;
   SEA.drawView = async (e, t, w, h) => {
+    if (e.flight) return SEA.drawFree(flightEntry(t), t, w, h);
     if (e.cam) return SEA.drawFree(e, t, w, h);
     if (e.clip) { const C = {flight: FX.flight, life: FX.life, motion: FX.kraken?.motion, dive: FX.sea2?.dive, whirl: FX.sea2?.whirl}[e.clip]; if (!C) throw Error('seawire: no clip ' + e.clip); const n = clamp(Math.round((e.n0 ?? 0) + (t - e.t0) * C.fps), 0, C.frames - 1); return C.png(n, w, h); }
     const r = resolve(e.view); if (!r) throw Error('seawire: unknown view ' + e.view); return r[0] === 'fleet' ? FX.render(r[1], w, h) : r[0] === 'kraken' ? FX.kraken.png(r[1], w, h) : FX.sea2.png(r[1], w, h); };
@@ -61,16 +66,25 @@ export async function createSea(T, scene, renderer, OC, spec, {base, world = nul
   // P2 (stateless): shadows are drawn fresh every frame: every shadow map is released before the draw, so nothing (a map, a culling sphere) carries over from the previously rendered frame
   const freshShadows = () => { FX.core.scene.traverse(o => { if (o.isLight && o.shadow) { o.shadow.map?.dispose(); o.shadow.map = null; o.shadow.needsUpdate = true; } }); renderer.shadowMap.needsUpdate = true; };
   SEA.freshShadows = freshShadows;
-  SEA.drawFree = async (e, t, w, h) => { const C = FX.core, c = e.cam, cam = C.camera; renderer.setSize(w, h, false); cam.aspect = w / h;     const at = () => { if (c.on === 'hero') return [C.W(C.hero, ...c.p), C.W(C.hero, ...c.t)];   // cam given in the hero's hull frame: it rides the hull
-      if (c.on === 'deck' || c.on === 'crew') { let g; if (c.on === 'crew') { const cr = C.hero.crew[c.k ?? 0]; g = [cr.x, cr.y + 4.6, cr.z]; } else { const [x, z] = C.hL.xz(c.u, c.v ?? 0); g = [x, C.deckYAt(x, z) + (c.h ?? 2), z]; }   // orbit a deck point / a crew head (hull frame)
-        const y = (c.yaw ?? 90) * D, e = (c.el ?? 18) * D, d = c.dist ?? 20; return [C.W(C.hero, g[0] + Math.sin(y) * Math.cos(e) * d, g[1] + Math.sin(e) * d, g[2] + Math.cos(y) * Math.cos(e) * d), C.W(C.hero, ...g)]; }
-      return [c.p, c.t]; };
-    C.placeShips(t, {shadows: false}); for (let pass = 0; pass < 3; pass++) { const [P, G] = at(); C.aim(P, G, c.fov ?? 40); C.placeShips(t, {shadows: false}); }   // converge first (the LOD centre follows the camera, the hull follows the LOD centre): the sun azimuth below is then a pure function of t
-    let az = c.az; if (az == null && c.azOff != null) { const [P, G] = at(); az = (Math.atan2(G[0] - P[0], G[2] - P[2]) / D + 180 + c.azOff + 720) % 360; }
-    await C.useLight(c.light ?? 'dusk', c.fog ?? null, az != null ? {az} : {}); C.OC.setSwirl(null); C.OC.state.t = t;
-
-    C.placeShips(t, {shadows: c.shadows !== false}); for (let pass = 0; pass < 2; pass++) { const [P, G] = at(); C.aim(P, G, c.fov ?? 40); C.placeShips(t, {shadows: c.shadows !== false}); deckFrame(t); } { const [P, G] = at(); C.aim(P, G, c.fov ?? 40); } C.placeShips(t, {shadows: c.shadows !== false}); deckFrame(t); { const [P, G] = at(); C.aim(P, G, c.fov ?? 40); } C.OC.update(t, cam); renderer.info.reset(); freshShadows();
-    const [PF, GF] = at(), focus = c.focus ?? Math.hypot(PF[0] - GF[0], PF[1] - GF[1], PF[2] - GF[2]); C.draw(w, h, c.size ?? null, focus); return {ms: 0}; };
+  // P3: ONE draw function for every path. SEA.stageCam (async: the sun azimuth + the light, i.e. the HDRI) → SEA.drawCamSync (sync: ships, props, ocean, draw). renderFrameSea awaits the first then calls the
+  // second; renderFrame (the sync path of the flight rail) calls the second with the light already staged: the same pixels (match gate 0-2/255).
+  const atOf = c => { const C = FX.core;
+    if (c.on === 'hero') return [C.W(C.hero, ...c.p), C.W(C.hero, ...c.t)];   // cam given in the hero's hull frame: it rides the hull
+    if (c.on === 'deck' || c.on === 'crew') { let g; if (c.on === 'crew') { const cr = C.hero.crew[c.k ?? 0]; g = [cr.x, cr.y + 4.6, cr.z]; } else { const [x, z] = C.hL.xz(c.u, c.v ?? 0); g = [x, C.deckYAt(x, z) + (c.h ?? 2), z]; }   // orbit a deck point / a crew head (hull frame)
+      const y = (c.yaw ?? 90) * D, e = (c.el ?? 18) * D, d = c.dist ?? 20; return [C.W(C.hero, g[0] + Math.sin(y) * Math.cos(e) * d, g[1] + Math.sin(e) * d, g[2] + Math.cos(y) * Math.cos(e) * d), C.W(C.hero, ...g)]; }
+    return [c.p, c.t]; };
+  SEA.stageCam = async (e, t) => { const C = FX.core, c = e.cam, cam = C.camera;
+    C.placeShips(t, {shadows: false}); for (let pass = 0; pass < 3; pass++) { const [P, G] = atOf(c); C.aim(P, G, c.fov ?? 40); C.placeShips(t, {shadows: false}); }   // converge first (the LOD centre follows the camera, the hull follows the LOD centre): the sun azimuth below is then a pure function of t
+    let az = c.az; if (az == null && c.azOff != null) { const [P, G] = atOf(c); az = (Math.atan2(G[0] - P[0], G[2] - P[2]) / D + 180 + c.azOff + 720) % 360; }
+    await C.useLight(c.light ?? 'dusk', c.fog ?? null, az != null ? {az} : {}); return az; };
+  // spec.krakenAt [{t0, t1, tau0?, rate?, eye?: 'hero'|'nb'|'open', open?}]: the kraken's arm (the fixture's 'motion' sequence, arm clock = tau0 + (t - t0) x rate) or its eye, posed as a pure function of t; outside every window it is hidden
+  const krakenFrame = t => { const K = FX.kraken, ks = spec.krakenAt; if (!K?.place || !ks) return; const k = ks.find(q => t >= q.t0 && t < q.t1); if (!k) { K.place(null); return; }
+    K.place(k.eye ? {eye: k.eye, tw: t, open: k.open, look: k.look} : {tau: Math.min(5.9, (k.tau0 ?? 0) + (t - k.t0) * (k.rate ?? 1)), tw: t}); };
+  SEA.drawCamSync = (e, t, w, h) => { const C = FX.core, c = e.cam, cam = C.camera; renderer.setSize(w, h, false); cam.aspect = w / h;
+    C.OC.setSwirl(null); C.OC.state.t = t; freshShadows(); krakenFrame(t);
+    C.placeShips(t, {shadows: c.shadows !== false}); for (let pass = 0; pass < 2; pass++) { const [P, G] = atOf(c); C.aim(P, G, c.fov ?? 40); C.placeShips(t, {shadows: c.shadows !== false}); deckFrame(t); } { const [P, G] = atOf(c); C.aim(P, G, c.fov ?? 40); } C.placeShips(t, {shadows: c.shadows !== false}); deckFrame(t); { const [P, G] = atOf(c); C.aim(P, G, c.fov ?? 40); } C.OC.update(t, cam); renderer.info.reset();
+    const [PF, GF] = atOf(c), focus = c.focus ?? Math.hypot(PF[0] - GF[0], PF[1] - GF[1], PF[2] - GF[2]); C.draw(w, h, c.size ?? null, focus); return {ms: 0}; };
+  SEA.drawFree = async (e, t, w, h) => { await SEA.stageCam(e, t); return SEA.drawCamSync(e, t, w, h); };
   // ---- props / knots / blindfold on the REAL hero deck (hull frame, studs; floor from the fixture's own deck raycast): spec.deck [{prop, p, at: [x, z], dy, ry, bridge: z, crew: k}] ------------------------------
   const deckProps = []; let deckFrame = () => {};
   if (FX && spec.deck?.length) { const C = FX.core, sp = await import('./seaprops.js'), {ACCESSORIES_SEA, HEAD_SEA} = await import('../avatar-style/extras-sea.js'); sp.usePBR(C.heroTex, m => C.OC.patch(m)); void HEAD_SEA;
@@ -98,7 +112,15 @@ export async function createSea(T, scene, renderer, OC, spec, {base, world = nul
     return {w: x1 - x0, h: y1 - y0, area: (x1 - x0) * (y1 - y0), x0, y0, x1, y1}; };
   SEA.frame = (t, shot) => { for (const f of frames) f(t, shot); };
   SEA.subjectAt = (n, t) => { const m = /^ship:(\d+)$/.exec(n); if (m && SEA.shipSubject) return SEA.shipSubject(+m[1], t); return SEA.subjects[n]?.(t) ?? null; };
-  SEA.has = !!(frames.length || entries.length);
+  // ---- stand-in cast (P6): R6 crew of the real hero deck: the hero = crew 0 with a RED top, Minnow = the neighbour's crew 0, the Knotmaster = crew 4 (a stand-in until the cast session) ----------------------------------
+  if (FX && spec.seaFlights) { const C = FX.core, torso = cr => { let hit = null; cr.fig.traverse(o => { if (o.isMesh && !hit) { o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox; if (b.max.x - b.min.x > 1.8) hit = o; } }); return hit; };   // the R6 torso is the 2-stud-wide box
+    for (const sh of [C.hero, C.nb]) for (const cr of sh.crew) { const m = torso(cr); if (m) { const c = m.material.color; if (c.r > .55 && c.g < .35 && c.b < .35) { m.material = m.material.clone(); m.material.color.set('#3a6ea5'); } } }   // no other red top near the hero: the red is HIS
+    { const m = torso(C.hero.crew[0]); if (m) { m.material = m.material.clone(); m.material.color.set('#d4262b'); } }
+    const {createSeaFlight} = await import('./seaflight.js'); createSeaFlight(T, SEA, FX, spec); }
+  // P3: the SYNC draw (episode.renderFrame): the same shared draw as renderFrameSea, the light already staged (SEA.stageFlight awaits it)
+  SEA.stageFlight = async t => { const e = flightEntry(t); await SEA.stageCam(e, t); return e; };
+  SEA.drawFlightSync = (t, w, h) => SEA.drawCamSync(flightEntry(t), t, w, h);
+  SEA.has = !!(frames.length || entries.length || spec.seaFlights);
   void ropeLine; void knotCentre;
   return SEA;
 }

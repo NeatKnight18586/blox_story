@@ -1,0 +1,2693 @@
+{
+ "slug": "sea-rope",
+ "fps": 60,
+ "format": 8,
+ "lengthVariant": "short",
+ "captionStyle": "pop-shorts-v7",
+ "labels": false,
+ "world": "stories/sea-rope/world.js",
+ "look": "day",
+ "cues": "stories/sea-rope/cues.json",
+ "end": 113.838,
+ "note": "Written by scripts/v2/brief2spec.js from stories/sea-rope/BRIEF.md (0 shots). Edit the Brief, not this file.",
+ "brief": {
+  "title": "The Sea Takes One Rope",
+  "ruleLine": "Every night, the sea takes one rope.",
+  "palette": "muted sea + dusk / night / morning light; the lanterns and the hero's red top carry the colour",
+  "colourScript": "dusk hook, night ritual, midnight crisis, lantern bloom",
+  "setting": "the open sea, a spiral fleet (parts/ocean.js + engine/fixtures/fleet, Poly Haven CC0 hulls, R6 crew)",
+  "props": [],
+  "payoff": {}
+ },
+ "cast": {},
+ "emphasis6": [
+  {
+   "word": "rope",
+   "t": 1.76,
+   "shot": "F1"
+  },
+  {
+   "word": "gone",
+   "t": 3.76,
+   "shot": "F1"
+  },
+  {
+   "word": "rope",
+   "t": 6,
+   "shot": "F1"
+  },
+  {
+   "word": "spiral",
+   "t": 8.84,
+   "shot": "F1"
+  },
+  {
+   "word": "nets",
+   "t": 10.32,
+   "shot": "F2"
+  },
+  {
+   "word": "tight",
+   "t": 11.88,
+   "shot": "F2"
+  },
+  {
+   "word": "together",
+   "t": 14.32,
+   "shot": "F2"
+  },
+  {
+   "word": "line",
+   "t": 16.56,
+   "shot": "F2"
+  },
+  {
+   "word": "class",
+   "t": 17.96,
+   "shot": "F2"
+  },
+  {
+   "word": "blindfolded",
+   "t": 20.08,
+   "shot": "F2"
+  },
+  {
+   "word": "worst",
+   "t": 21.44,
+   "shot": "F3a"
+  },
+  {
+   "word": "slips",
+   "t": 23.68,
+   "shot": "F3a"
+  },
+  {
+   "word": "best",
+   "t": 25.24,
+   "shot": "F3b"
+  },
+  {
+   "word": "Minnow",
+   "t": 26.32,
+   "shot": "F3b"
+  },
+  {
+   "word": "twice",
+   "t": 28.32,
+   "shot": "F4"
+  },
+  {
+   "word": "here",
+   "t": 29.12,
+   "shot": "F4"
+  },
+  {
+   "word": "twice",
+   "t": 30.156,
+   "shot": "F4"
+  },
+  {
+   "word": "tied",
+   "t": 31.036,
+   "shot": "F4"
+  },
+  {
+   "word": "wish",
+   "t": 32.356,
+   "shot": "F5"
+  },
+  {
+   "word": "fog",
+   "t": 33.876,
+   "shot": "F5"
+  },
+  {
+   "word": "knot",
+   "t": 36.356,
+   "shot": "F6"
+  },
+  {
+   "word": "safe",
+   "t": 37.216,
+   "shot": "F6"
+  },
+  {
+   "word": "side",
+   "t": 39.436,
+   "shot": "F6"
+  },
+  {
+   "word": "loose",
+   "t": 41.756,
+   "shot": "F7"
+  },
+  {
+   "word": "gone",
+   "t": 42.796,
+   "shot": "F7"
+  },
+  {
+   "word": "sailed",
+   "t": 43.716,
+   "shot": "F7"
+  },
+  {
+   "word": "blinks",
+   "t": 45.916,
+   "shot": "F8"
+  },
+  {
+   "word": "counts",
+   "t": 47.396,
+   "shot": "F8"
+  },
+  {
+   "word": "do",
+   "t": 48.236,
+   "shot": "F8"
+  },
+  {
+   "word": "ship",
+   "t": 49.436,
+   "shot": "F8"
+  },
+  {
+   "word": "open",
+   "t": 51.916,
+   "shot": "F9a"
+  },
+  {
+   "word": "tighter",
+   "t": 53.236,
+   "shot": "F9a"
+  },
+  {
+   "word": "nobody",
+   "t": 55.076,
+   "shot": "F9b"
+  },
+  {
+   "word": "side",
+   "t": 56.476,
+   "shot": "F9b"
+  },
+  {
+   "word": "eye",
+   "t": 57.231,
+   "shot": "F10"
+  },
+  {
+   "word": "town",
+   "t": 59.315,
+   "shot": "F10"
+  },
+  {
+   "word": "rope",
+   "t": 61.355,
+   "shot": "F10"
+  },
+  {
+   "word": "pulling",
+   "t": 62.075,
+   "shot": "F10"
+  },
+  {
+   "word": "untying",
+   "t": 62.835,
+   "shot": "F10"
+  },
+  {
+   "word": "turning",
+   "t": 64.835,
+   "shot": "F11"
+  },
+  {
+   "word": "sink",
+   "t": 67.315,
+   "shot": "F11"
+  },
+  {
+   "word": "opens",
+   "t": 68.435,
+   "shot": "F11"
+  },
+  {
+   "word": "rope",
+   "t": 70.715,
+   "shot": "F11"
+  },
+  {
+   "word": "Tighter",
+   "t": 71.753,
+   "shot": "F12a"
+  },
+  {
+   "word": "tugs",
+   "t": 73.715,
+   "shot": "F12b"
+  },
+  {
+   "word": "open",
+   "t": 75.235,
+   "shot": "F12b"
+  },
+  {
+   "word": "best",
+   "t": 76.275,
+   "shot": "F12c"
+  },
+  {
+   "word": "middle",
+   "t": 78.395,
+   "shot": "F12d"
+  },
+  {
+   "word": "stars",
+   "t": 79.235,
+   "shot": "F13"
+  },
+  {
+   "word": "Forty-one",
+   "t": 80.553,
+   "shot": "F13"
+  },
+  {
+   "word": "lit",
+   "t": 82.555,
+   "shot": "F13"
+  },
+  {
+   "word": "ship",
+   "t": 83.835,
+   "shot": "F13"
+  },
+  {
+   "word": "rope",
+   "t": 85.275,
+   "shot": "F13"
+  },
+  {
+   "word": "cut",
+   "t": 85.868,
+   "shot": "F14a"
+  },
+  {
+   "word": "mine",
+   "t": 87.195,
+   "shot": "F14a"
+  },
+  {
+   "word": "worst",
+   "t": 88.174,
+   "shot": "F14a"
+  },
+  {
+   "word": "Pull",
+   "t": 89.917,
+   "shot": "F14b"
+  },
+  {
+   "word": "pulls",
+   "t": 90.686,
+   "shot": "F14c"
+  },
+  {
+   "word": "slips",
+   "t": 91.366,
+   "shot": "F14d"
+  },
+  {
+   "word": "fog",
+   "t": 94.446,
+   "shot": "F14d"
+  },
+  {
+   "word": "tugs",
+   "t": 95.126,
+   "shot": "F14d"
+  },
+  {
+   "word": "slack",
+   "t": 96.446,
+   "shot": "F14d"
+  },
+  {
+   "word": "rope",
+   "t": 99.046,
+   "shot": "F15"
+  },
+  {
+   "word": "Pull",
+   "t": 99.512,
+   "shot": "F15"
+  },
+  {
+   "word": "go",
+   "t": 101.126,
+   "shot": "F15"
+  },
+  {
+   "word": "Except",
+   "t": 101.63,
+   "shot": "F15"
+  },
+  {
+   "word": "good",
+   "t": 103.846,
+   "shot": "F15"
+  },
+  {
+   "word": "bad",
+   "t": 105.006,
+   "shot": "F15"
+  },
+  {
+   "word": "flower",
+   "t": 106.966,
+   "shot": "F16"
+  },
+  {
+   "word": "closes",
+   "t": 108.246,
+   "shot": "F16"
+  },
+  {
+   "word": "rope",
+   "t": 110.886,
+   "shot": "F16"
+  },
+  {
+   "word": "them",
+   "t": 112.766,
+   "shot": "F16"
+  }
+ ],
+ "effects": [],
+ "shots": [
+  {
+   "id": "F1",
+   "at": 0,
+   "move": "static-drift",
+   "duration": 9.563,
+   "size": "wide",
+   "sea": true,
+   "mood": "awe",
+   "see": [],
+   "vo": "Every night, the sea takes one rope. Whoever's on the other end is gone. Tonight, it's my little sister's rope. Our whole town is ships, roped together in a spiral.",
+   "cue": [
+    0,
+    9.15
+   ],
+   "rows": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "why": "F1:  →  →  → ",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   },
+   "openHit": true
+  },
+  {
+   "id": "F2",
+   "at": 9.563,
+   "move": "static-drift",
+   "duration": 11.472,
+   "size": "close",
+   "sea": true,
+   "mood": "fun",
+   "see": [],
+   "vo": "Babies sleep in nets. Their first word is \"tight.\" A wedding is two families tying their ships together. Dinner comes ship to ship on the washing line. School is knot class. Every kid ties perfect knots blindfolded.",
+   "cue": [
+    9.56,
+    20.69
+   ],
+   "rows": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "why": "F2:  →  →  →  →  → ",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "F3a",
+   "at": 21.035,
+   "move": "static-drift",
+   "duration": 3.322,
+   "size": "ecu",
+   "sea": true,
+   "mood": "comedy",
+   "see": [],
+   "vo": "I tie the worst knot on the whole sea. Mine always slips.",
+   "cue": [
+    21.04,
+    24.06
+   ],
+   "rows": [
+    11,
+    12
+   ],
+   "why": "F3a:  → ",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "F3b",
+   "at": 24.357,
+   "move": "static-drift",
+   "duration": 2.573,
+   "size": "ecu",
+   "sea": true,
+   "mood": "comedy",
+   "see": [],
+   "vo": "My little sister ties the best one. We call her Minnow.",
+   "cue": [
+    24.36,
+    26.56
+   ],
+   "rows": [
+    13,
+    14
+   ],
+   "why": "F3b:  → ",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "F4",
+   "at": 26.93,
+   "move": "static-drift",
+   "duration": 4.672,
+   "size": "ecu",
+   "sea": true,
+   "mood": "emotion",
+   "see": [],
+   "vo": "Every night, she tugs our rope twice. \"Still here?\" I tug back twice. \"Still tied.\"",
+   "cue": [
+    26.93,
+    31.26
+   ],
+   "rows": [
+    15,
+    16,
+    17,
+    18
+   ],
+   "why": "F4:  →  →  → ",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "F5",
+   "at": 31.602,
+   "move": "static-drift",
+   "duration": 2.929,
+   "size": "close",
+   "sea": true,
+   "mood": "emotion",
+   "see": [],
+   "vo": "Minnow has one wish. To see what's past the fog.",
+   "cue": [
+    31.6,
+    34.2
+   ],
+   "rows": [
+    19,
+    20
+   ],
+   "why": "F5:  → ",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "F6",
+   "at": 34.531,
+   "move": "static-drift",
+   "duration": 5.879,
+   "size": "wide",
+   "sea": true,
+   "mood": "tension",
+   "see": [],
+   "vo": "Every dusk, the Knotmaster checks every knot. \"Tight knots, safe ships,\" he says. Nobody looks over the side at night.",
+   "cue": [
+    34.53,
+    40.08
+   ],
+   "rows": [
+    21,
+    22,
+    23
+   ],
+   "why": "F6:  →  → ",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "F7",
+   "at": 40.41,
+   "move": "static-drift",
+   "duration": 4.199,
+   "size": "close",
+   "sea": true,
+   "mood": "emotion",
+   "see": [],
+   "vo": "Some mornings, one rope hangs loose. A ship is gone. We say it sailed on.",
+   "cue": [
+    40.41,
+    44.22
+   ],
+   "rows": [
+    24,
+    25,
+    26
+   ],
+   "why": "F7:  →  → ",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "F8",
+   "at": 44.609,
+   "move": "static-drift",
+   "duration": 5.707,
+   "size": "wide",
+   "sea": true,
+   "mood": "emotion",
+   "see": [],
+   "vo": "On clear nights, a new star blinks on the horizon. Nobody counts them. I do. One star for every ship.",
+   "cue": [
+    44.61,
+    49.97
+   ],
+   "rows": [
+    27,
+    28,
+    29,
+    30
+   ],
+   "why": "F8:  →  →  → ",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "F9a",
+   "at": 50.316,
+   "move": "static-drift",
+   "duration": 3.462,
+   "size": "ecu",
+   "sea": true,
+   "mood": "tension",
+   "see": [],
+   "vo": "This morning, Minnow's knot was picked half open. The Knotmaster tied it tighter.",
+   "cue": [
+    50.32,
+    53.48
+   ],
+   "rows": [
+    31,
+    32
+   ],
+   "why": "F9a:  → ",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "F9b",
+   "at": 53.778,
+   "move": "static-drift",
+   "duration": 3.071,
+   "size": "close",
+   "sea": true,
+   "mood": "tension",
+   "see": [],
+   "vo": "So tonight, I do the one thing nobody does. I look over the side.",
+   "cue": [
+    53.78,
+    56.85
+   ],
+   "rows": [
+    33,
+    34
+   ],
+   "why": "F9b:  → ",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "F10",
+   "at": 56.849,
+   "move": "static-drift",
+   "duration": 6.917,
+   "size": "ecu",
+   "sea": true,
+   "mood": "awe",
+   "see": [],
+   "vo": "An eye looks back. It's bigger than our whole town. A tentacle curls around Minnow's rope. It isn't pulling. It's untying.",
+   "cue": [
+    56.85,
+    63.39
+   ],
+   "rows": [
+    35,
+    36,
+    37,
+    38,
+    39
+   ],
+   "why": "F10:  →  →  →  → ",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "F11",
+   "at": 63.766,
+   "move": "static-drift",
+   "duration": 7.987,
+   "size": "wide",
+   "sea": true,
+   "mood": "awe",
+   "see": [],
+   "vo": "Under us, the water is turning. At midnight, the middle of our spiral starts to sink. A whirlpool opens under the oldest ships. We circle down, rope by rope.",
+   "cue": [
+    63.77,
+    71.47
+   ],
+   "rows": [
+    40,
+    41,
+    42,
+    43
+   ],
+   "why": "F11:  →  →  → ",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "F12a",
+   "at": 71.753,
+   "move": "static-drift",
+   "duration": 1.614,
+   "size": "close",
+   "sea": true,
+   "mood": "tension",
+   "see": [],
+   "vo": "\"Tighter!\" the Knotmaster shouts.",
+   "cue": [
+    71.75,
+    73.11
+   ],
+   "rows": [
+    44
+   ],
+   "why": "F12a: ",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "F12b",
+   "at": 73.367,
+   "move": "static-drift",
+   "duration": 2.402,
+   "size": "ecu",
+   "sea": true,
+   "mood": "tension",
+   "see": [],
+   "vo": "The tentacle tugs at Minnow's knot. It won't open.",
+   "cue": [
+    73.37,
+    75.49
+   ],
+   "rows": [
+    45,
+    46
+   ],
+   "why": "F12b:  → ",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "F12c",
+   "at": 75.769,
+   "move": "static-drift",
+   "duration": 1.426,
+   "size": "close",
+   "sea": true,
+   "mood": "tension",
+   "see": [],
+   "vo": "She ties the best knot on the sea.",
+   "cue": [
+    75.77,
+    77.19
+   ],
+   "rows": [
+    47
+   ],
+   "why": "F12c: ",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "F12d",
+   "at": 77.195,
+   "move": "static-drift",
+   "duration": 1.729,
+   "size": "wide",
+   "sea": true,
+   "mood": "tension",
+   "see": [],
+   "vo": "Her ship tips toward the middle.",
+   "cue": [
+    77.19,
+    78.59
+   ],
+   "rows": [
+    48
+   ],
+   "why": "F12d: ",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "F13",
+   "at": 78.924,
+   "move": "static-drift",
+   "duration": 6.924,
+   "size": "close",
+   "sea": true,
+   "mood": "awe",
+   "see": [],
+   "vo": "I count the stars one more time. Forty-one. Forty-one ships. All lit. The sea never took a ship. It only ever took the rope.",
+   "cue": [
+    78.92,
+    85.51
+   ],
+   "rows": [
+    49,
+    50,
+    51,
+    52,
+    53
+   ],
+   "why": "F13:  →  →  →  → ",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "F14a",
+   "at": 85.848,
+   "move": "static-drift",
+   "duration": 4.069,
+   "size": "ecu",
+   "sea": true,
+   "mood": "tension",
+   "see": [],
+   "vo": "I cut Minnow's knot. I tie mine instead. The worst knot on the whole sea.",
+   "cue": [
+    85.85,
+    89.59
+   ],
+   "rows": [
+    54,
+    55,
+    56
+   ],
+   "why": "F14a:  →  → ",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "F14b",
+   "at": 89.917,
+   "move": "static-drift",
+   "duration": 0.679,
+   "size": "close",
+   "sea": true,
+   "mood": "tension",
+   "see": [],
+   "vo": "\"Pull!\"",
+   "cue": [
+    89.92,
+    90.28
+   ],
+   "rows": [
+    57
+   ],
+   "why": "F14b: ",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "F14c",
+   "at": 90.596,
+   "move": "static-drift",
+   "duration": 0.746,
+   "size": "close",
+   "sea": true,
+   "mood": "tension",
+   "see": [],
+   "vo": "She pulls.",
+   "cue": [
+    90.6,
+    91.11
+   ],
+   "rows": [
+    58
+   ],
+   "why": "F14c: ",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "F14d",
+   "at": 91.342,
+   "move": "static-drift",
+   "duration": 5.669,
+   "size": "ecu",
+   "sea": true,
+   "mood": "tension",
+   "see": [],
+   "vo": "It slips. Her ship spins free, past the whirlpool, into the fog. Two tugs. Then the rope goes slack.",
+   "cue": [
+    91.34,
+    96.73
+   ],
+   "rows": [
+    59,
+    60,
+    61,
+    62
+   ],
+   "why": "F14d:  →  →  → ",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "F15",
+   "at": 97.011,
+   "move": "static-drift",
+   "duration": 8.791,
+   "size": "wide",
+   "sea": true,
+   "mood": "comedy",
+   "see": [],
+   "vo": "I run ship to ship, tying my knot on every rope. \"Pull!\" The whole town lets go. Except the Knotmaster. His knot is too good. I tie him a bad one.",
+   "cue": [
+    97.01,
+    105.4
+   ],
+   "rows": [
+    63,
+    64,
+    65,
+    66,
+    67,
+    68
+   ],
+   "why": "F15:  →  →  →  →  → ",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "F16",
+   "at": 105.802,
+   "move": "static-drift",
+   "duration": 8.036,
+   "size": "wide",
+   "sea": true,
+   "mood": "payoff",
+   "see": [],
+   "vo": "Our spiral opens like a flower. The whirlpool closes behind us. Every night, the sea took one rope. Tonight, we gave it all of them.",
+   "cue": [
+    105.8,
+    112.99
+   ],
+   "rows": [
+    69,
+    70,
+    71,
+    72
+   ],
+   "why": "F16:  →  →  → ",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  }
+ ],
+ "seaFlights": [
+  {
+   "id": "F1",
+   "t0": 0,
+   "t1": 9.563,
+   "join": "cut",
+   "light": "dusk",
+   "stops": [
+    {
+     "t": 1.76,
+     "row": 1,
+     "word": "rope",
+     "k": "town",
+     "size": "XW",
+     "az": 0,
+     "el": 66,
+     "d": 1.15
+    },
+    {
+     "t": 3.76,
+     "row": 2,
+     "word": "gone",
+     "k": "ship",
+     "size": "XW",
+     "who": "nb",
+     "az": 120,
+     "el": 26,
+     "d": 1.3
+    },
+    {
+     "t": 6,
+     "row": 3,
+     "word": "rope",
+     "k": "crew",
+     "size": "CU",
+     "who": "hero",
+     "az": 30,
+     "el": 8,
+     "d": 6
+    },
+    {
+     "t": 8.84,
+     "row": 4,
+     "word": "spiral",
+     "k": "town",
+     "size": "XW",
+     "az": 90,
+     "el": 20,
+     "d": 0.8
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "t0": 9.563,
+   "t1": 21.035,
+   "join": "chain",
+   "light": "dusk",
+   "stops": [
+    {
+     "t": 10.32,
+     "row": 5,
+     "word": "nets",
+     "k": "deck",
+     "size": "CU",
+     "u": -0.62,
+     "v": 0,
+     "h": 3.4,
+     "az": 90,
+     "el": 10,
+     "d": 11
+    },
+    {
+     "t": 11.88,
+     "row": 6,
+     "word": "tight",
+     "k": "crew",
+     "size": "CU",
+     "who": "crew:2",
+     "az": 20,
+     "el": 8,
+     "d": 5.5
+    },
+    {
+     "t": 14.32,
+     "row": 7,
+     "word": "together",
+     "k": "ship",
+     "size": "XW",
+     "who": "nb",
+     "az": 70,
+     "el": 20,
+     "d": 1
+    },
+    {
+     "t": 16.56,
+     "row": 8,
+     "word": "line",
+     "k": "deck",
+     "size": "CU",
+     "u": -0.35,
+     "v": 0,
+     "h": 4,
+     "az": 90,
+     "el": 12,
+     "d": 14
+    },
+    {
+     "t": 17.96,
+     "row": 9,
+     "word": "class",
+     "k": "deck",
+     "size": "CU",
+     "u": 0,
+     "v": 0,
+     "h": 3,
+     "az": 0,
+     "el": 12,
+     "d": 13
+    },
+    {
+     "t": 20.08,
+     "row": 10,
+     "word": "blindfolded",
+     "k": "crew",
+     "size": "ECU",
+     "who": "crew:2",
+     "az": 15,
+     "el": 6,
+     "d": 3.2
+    }
+   ]
+  },
+  {
+   "id": "F3a",
+   "t0": 21.035,
+   "t1": 24.357,
+   "join": "whip",
+   "light": "dusk",
+   "stops": [
+    {
+     "t": 21.44,
+     "row": 11,
+     "word": "worst",
+     "k": "fix",
+     "size": "ECU",
+     "p": [
+      1500,
+      5.5,
+      0
+     ],
+     "az": 20,
+     "el": 10,
+     "d": 5
+    },
+    {
+     "t": 23.68,
+     "row": 12,
+     "word": "slips",
+     "k": "fix",
+     "size": "ECU",
+     "p": [
+      1500,
+      5.5,
+      0
+     ],
+     "az": 35,
+     "el": 14,
+     "d": 5.2
+    }
+   ]
+  },
+  {
+   "id": "F3b",
+   "t0": 24.357,
+   "t1": 26.93,
+   "join": "whip",
+   "light": "dusk",
+   "stops": [
+    {
+     "t": 25.24,
+     "row": 13,
+     "word": "best",
+     "k": "fix",
+     "size": "ECU",
+     "p": [
+      1500,
+      5.5,
+      40
+     ],
+     "az": 20,
+     "el": 10,
+     "d": 5
+    },
+    {
+     "t": 26.32,
+     "row": 14,
+     "word": "Minnow",
+     "k": "crew",
+     "size": "CU",
+     "who": "minnow",
+     "az": 20,
+     "el": 8,
+     "d": 5
+    }
+   ]
+  },
+  {
+   "id": "F4",
+   "t0": 26.93,
+   "t1": 31.602,
+   "join": "cut",
+   "light": "night",
+   "stops": [
+    {
+     "t": 28.32,
+     "row": 15,
+     "word": "twice",
+     "k": "fix",
+     "size": "ECU",
+     "p": [
+      1500,
+      5.5,
+      80
+     ],
+     "az": 10,
+     "el": 8,
+     "d": 7
+    },
+    {
+     "t": 29.12,
+     "row": 16,
+     "word": "here",
+     "k": "crew",
+     "size": "CU",
+     "who": "minnow",
+     "az": 15,
+     "el": 6,
+     "d": 4.6
+    },
+    {
+     "t": 30.156,
+     "row": 17,
+     "word": "twice",
+     "k": "fix",
+     "size": "ECU",
+     "p": [
+      1500,
+      5.5,
+      80
+     ],
+     "az": -30,
+     "el": 8,
+     "d": 6
+    },
+    {
+     "t": 31.036,
+     "row": 18,
+     "word": "tied",
+     "k": "crew",
+     "size": "CU",
+     "who": "hero",
+     "az": 20,
+     "el": 6,
+     "d": 4.6
+    }
+   ]
+  },
+  {
+   "id": "F5",
+   "t0": 31.602,
+   "t1": 34.531,
+   "join": "chain",
+   "light": "night",
+   "stops": [
+    {
+     "t": 32.356,
+     "row": 19,
+     "word": "wish",
+     "k": "crew",
+     "size": "CU",
+     "who": "minnow",
+     "az": 150,
+     "el": 8,
+     "d": 5
+    },
+    {
+     "t": 33.876,
+     "row": 20,
+     "word": "fog",
+     "k": "horizon",
+     "size": "XW",
+     "az": 0,
+     "el": 3
+    }
+   ]
+  },
+  {
+   "id": "F6",
+   "t0": 34.531,
+   "t1": 40.41,
+   "join": "cut",
+   "light": "dusk",
+   "stops": [
+    {
+     "t": 36.356,
+     "row": 21,
+     "word": "knot",
+     "k": "town",
+     "size": "XW",
+     "az": 0,
+     "el": 80,
+     "d": 0.85
+    },
+    {
+     "t": 37.216,
+     "row": 22,
+     "word": "safe",
+     "k": "crew",
+     "size": "CU",
+     "who": "km",
+     "az": 20,
+     "el": 8,
+     "d": 5.5
+    },
+    {
+     "t": 39.436,
+     "row": 23,
+     "word": "side",
+     "k": "town",
+     "size": "XW",
+     "az": 60,
+     "el": 38,
+     "d": 0.9
+    }
+   ]
+  },
+  {
+   "id": "F7",
+   "t0": 40.41,
+   "t1": 44.609,
+   "join": "cut",
+   "light": "morning",
+   "stops": [
+    {
+     "t": 41.756,
+     "row": 24,
+     "word": "loose",
+     "k": "water",
+     "size": "CU",
+     "who": "hero",
+     "x": 1,
+     "z": 0,
+     "az": 15,
+     "d": 8,
+     "el": 12
+    },
+    {
+     "t": 42.796,
+     "row": 25,
+     "word": "gone",
+     "k": "town",
+     "size": "XW",
+     "az": 0,
+     "el": 78,
+     "d": 0.9
+    },
+    {
+     "t": 43.716,
+     "row": 26,
+     "word": "sailed",
+     "k": "ship",
+     "size": "XW",
+     "who": "hero",
+     "az": 150,
+     "el": 15,
+     "d": 0.6
+    }
+   ]
+  },
+  {
+   "id": "F8",
+   "t0": 44.609,
+   "t1": 50.316,
+   "join": "cut",
+   "light": "night",
+   "stops": [
+    {
+     "t": 45.916,
+     "row": 27,
+     "word": "blinks",
+     "k": "horizon",
+     "size": "XW",
+     "az": 0,
+     "el": 3
+    },
+    {
+     "t": 47.396,
+     "row": 28,
+     "word": "counts",
+     "k": "town",
+     "size": "XW",
+     "az": 90,
+     "el": 14,
+     "d": 0.7
+    },
+    {
+     "t": 48.236,
+     "row": 29,
+     "word": "do",
+     "k": "crew",
+     "size": "CU",
+     "who": "hero",
+     "az": 20,
+     "el": 6,
+     "d": 5
+    },
+    {
+     "t": 49.436,
+     "row": 30,
+     "word": "ship",
+     "k": "horizon",
+     "size": "XW",
+     "az": 0,
+     "el": 3
+    }
+   ]
+  },
+  {
+   "id": "F9a",
+   "t0": 50.316,
+   "t1": 53.778,
+   "join": "cut",
+   "light": "morning",
+   "stops": [
+    {
+     "t": 51.916,
+     "row": 31,
+     "word": "open",
+     "k": "fix",
+     "size": "ECU",
+     "p": [
+      1500,
+      5.5,
+      -40
+     ],
+     "az": 25,
+     "el": 12,
+     "d": 5
+    },
+    {
+     "t": 53.236,
+     "row": 32,
+     "word": "tighter",
+     "k": "fix",
+     "size": "ECU",
+     "p": [
+      1500,
+      5.5,
+      -40
+     ],
+     "az": -20,
+     "el": 10,
+     "d": 4.6
+    }
+   ]
+  },
+  {
+   "id": "F9b",
+   "t0": 53.778,
+   "t1": 56.849,
+   "join": "cut",
+   "light": "night",
+   "stops": [
+    {
+     "t": 55.076,
+     "row": 33,
+     "word": "nobody",
+     "k": "crew",
+     "size": "CU",
+     "who": "hero",
+     "az": 160,
+     "el": 6,
+     "d": 6
+    },
+    {
+     "t": 56.476,
+     "row": 34,
+     "word": "side",
+     "k": "water",
+     "size": "CU",
+     "who": "hero",
+     "x": 1,
+     "z": 0,
+     "az": 0,
+     "d": 7,
+     "el": 40
+    }
+   ]
+  },
+  {
+   "id": "F10",
+   "t0": 56.849,
+   "t1": 63.766,
+   "join": "chain",
+   "light": "night",
+   "stops": [
+    {
+     "t": 57.231,
+     "row": 35,
+     "word": "eye",
+     "k": "eye",
+     "size": "ECU",
+     "who": "hero",
+     "az": 0,
+     "el": 10,
+     "d": 16,
+     "up": 6
+    },
+    {
+     "t": 59.315,
+     "row": 36,
+     "word": "town",
+     "k": "clip",
+     "size": "XW",
+     "clip": "dive",
+     "n0": 0,
+     "t0": 58.39,
+     "dur": 1.562
+    },
+    {
+     "t": 61.355,
+     "row": 37,
+     "word": "rope",
+     "k": "arm",
+     "size": "CU",
+     "az": 30,
+     "el": 10,
+     "d": 26
+    },
+    {
+     "t": 62.075,
+     "row": 38,
+     "word": "pulling",
+     "k": "water",
+     "size": "CU",
+     "who": "nb",
+     "x": 1,
+     "z": 0,
+     "az": 20,
+     "d": 9,
+     "el": 14
+    },
+    {
+     "t": 62.835,
+     "row": 39,
+     "word": "untying",
+     "k": "arm",
+     "size": "ECU",
+     "az": -20,
+     "el": 14,
+     "d": 15,
+     "up": 10
+    }
+   ]
+  },
+  {
+   "id": "F11",
+   "t0": 63.766,
+   "t1": 71.753,
+   "join": "chain",
+   "light": "night",
+   "stops": [
+    {
+     "t": 64.835,
+     "row": 40,
+     "word": "turning",
+     "k": "clip",
+     "size": "XW",
+     "clip": "whirl",
+     "n0": 0,
+     "t0": 63.766,
+     "dur": 1.672
+    },
+    {
+     "t": 67.315,
+     "row": 41,
+     "word": "sink",
+     "k": "clip",
+     "size": "XW",
+     "clip": "whirl",
+     "n0": 80,
+     "t0": 65.438,
+     "dur": 2.406
+    },
+    {
+     "t": 68.435,
+     "row": 42,
+     "word": "opens",
+     "k": "clip",
+     "size": "XW",
+     "clip": "whirl",
+     "n0": 206,
+     "t0": 67.844,
+     "dur": 2.064
+    },
+    {
+     "t": 70.715,
+     "row": 43,
+     "word": "rope",
+     "k": "clip",
+     "size": "XW",
+     "clip": "whirl",
+     "n0": 316,
+     "t0": 69.908,
+     "dur": 1.845
+    }
+   ]
+  },
+  {
+   "id": "F12a",
+   "t0": 71.753,
+   "t1": 73.367,
+   "join": "whip",
+   "light": "night",
+   "stops": [
+    {
+     "t": 71.753,
+     "row": 44,
+     "word": "Tighter",
+     "k": "crew",
+     "size": "CU",
+     "who": "km",
+     "az": 10,
+     "el": 10,
+     "d": 5
+    }
+   ]
+  },
+  {
+   "id": "F12b",
+   "t0": 73.367,
+   "t1": 75.769,
+   "join": "whip",
+   "light": "night",
+   "stops": [
+    {
+     "t": 73.715,
+     "row": 45,
+     "word": "tugs",
+     "k": "arm",
+     "size": "ECU",
+     "az": 10,
+     "el": 10,
+     "d": 14,
+     "up": 10
+    },
+    {
+     "t": 75.235,
+     "row": 46,
+     "word": "open",
+     "k": "arm",
+     "size": "ECU",
+     "az": 25,
+     "el": 12,
+     "d": 13,
+     "up": 10
+    }
+   ]
+  },
+  {
+   "id": "F12c",
+   "t0": 75.769,
+   "t1": 77.195,
+   "join": "whip",
+   "light": "night",
+   "stops": [
+    {
+     "t": 76.275,
+     "row": 47,
+     "word": "best",
+     "k": "crew",
+     "size": "CU",
+     "who": "minnow",
+     "az": 20,
+     "el": 8,
+     "d": 5
+    }
+   ]
+  },
+  {
+   "id": "F12d",
+   "t0": 77.195,
+   "t1": 78.924,
+   "join": "chain",
+   "light": "night",
+   "stops": [
+    {
+     "t": 78.395,
+     "row": 48,
+     "word": "middle",
+     "k": "ship",
+     "size": "XW",
+     "who": "nb",
+     "az": 40,
+     "el": 18,
+     "d": 0.9
+    }
+   ]
+  },
+  {
+   "id": "F13",
+   "t0": 78.924,
+   "t1": 85.848,
+   "join": "chain",
+   "light": "night",
+   "stops": [
+    {
+     "t": 79.235,
+     "row": 49,
+     "word": "stars",
+     "k": "crew",
+     "size": "CU",
+     "who": "hero",
+     "az": 175,
+     "el": 6,
+     "d": 5.5
+    },
+    {
+     "t": 80.553,
+     "row": 50,
+     "word": "Forty-one",
+     "k": "horizon",
+     "size": "XW",
+     "az": 0,
+     "el": 3
+    },
+    {
+     "t": 82.555,
+     "row": 51,
+     "word": "lit",
+     "k": "horizon",
+     "size": "XW",
+     "az": 8,
+     "el": 3
+    },
+    {
+     "t": 83.835,
+     "row": 52,
+     "word": "ship",
+     "k": "arm",
+     "size": "XW",
+     "az": 40,
+     "el": 12,
+     "d": 45,
+     "up": 10
+    },
+    {
+     "t": 85.275,
+     "row": 53,
+     "word": "rope",
+     "k": "water",
+     "size": "CU",
+     "who": "nb",
+     "x": -1,
+     "z": 0.2,
+     "az": 160,
+     "d": 9,
+     "el": 14
+    }
+   ]
+  },
+  {
+   "id": "F14a",
+   "t0": 85.848,
+   "t1": 89.917,
+   "join": "whip",
+   "light": "night",
+   "stops": [
+    {
+     "t": 85.868,
+     "row": 54,
+     "word": "cut",
+     "k": "fix",
+     "size": "ECU",
+     "p": [
+      1500,
+      5.5,
+      -40
+     ],
+     "az": 25,
+     "el": 12,
+     "d": 4.6
+    },
+    {
+     "t": 87.195,
+     "row": 55,
+     "word": "mine",
+     "k": "fix",
+     "size": "ECU",
+     "p": [
+      1500,
+      5.5,
+      0
+     ],
+     "az": 15,
+     "el": 10,
+     "d": 5
+    },
+    {
+     "t": 88.174,
+     "row": 56,
+     "word": "worst",
+     "k": "fix",
+     "size": "ECU",
+     "p": [
+      1500,
+      5.5,
+      0
+     ],
+     "az": -25,
+     "el": 8,
+     "d": 5.6
+    }
+   ]
+  },
+  {
+   "id": "F14b",
+   "t0": 89.917,
+   "t1": 90.596,
+   "join": "whip",
+   "light": "night",
+   "stops": [
+    {
+     "t": 89.917,
+     "row": 57,
+     "word": "Pull",
+     "k": "crew",
+     "size": "CU",
+     "who": "hero",
+     "az": 20,
+     "el": 8,
+     "d": 5
+    }
+   ]
+  },
+  {
+   "id": "F14c",
+   "t0": 90.596,
+   "t1": 91.342,
+   "join": "whip",
+   "light": "night",
+   "stops": [
+    {
+     "t": 90.686,
+     "row": 58,
+     "word": "pulls",
+     "k": "crew",
+     "size": "CU",
+     "who": "minnow",
+     "az": 20,
+     "el": 8,
+     "d": 5
+    }
+   ]
+  },
+  {
+   "id": "F14d",
+   "t0": 91.342,
+   "t1": 97.011,
+   "join": "chain",
+   "light": "night",
+   "stops": [
+    {
+     "t": 91.366,
+     "row": 59,
+     "word": "slips",
+     "k": "fix",
+     "size": "ECU",
+     "p": [
+      1500,
+      5.5,
+      0
+     ],
+     "az": 15,
+     "el": 10,
+     "d": 5
+    },
+    {
+     "t": 94.446,
+     "row": 60,
+     "word": "fog",
+     "k": "town",
+     "size": "XW",
+     "az": 50,
+     "el": 58,
+     "d": 0.95
+    },
+    {
+     "t": 95.126,
+     "row": 61,
+     "word": "tugs",
+     "k": "fix",
+     "size": "ECU",
+     "p": [
+      1500,
+      5.5,
+      80
+     ],
+     "az": 10,
+     "el": 8,
+     "d": 7
+    },
+    {
+     "t": 96.446,
+     "row": 62,
+     "word": "slack",
+     "k": "fix",
+     "size": "ECU",
+     "p": [
+      1500,
+      5.2,
+      80
+     ],
+     "az": -20,
+     "el": 8,
+     "d": 7
+    }
+   ]
+  },
+  {
+   "id": "F15",
+   "t0": 97.011,
+   "t1": 105.802,
+   "join": "chain",
+   "light": "night",
+   "stops": [
+    {
+     "t": 99.046,
+     "row": 63,
+     "word": "rope",
+     "k": "ship",
+     "size": "XW",
+     "who": "hero",
+     "az": 70,
+     "el": 18,
+     "d": 0.55
+    },
+    {
+     "t": 99.512,
+     "row": 64,
+     "word": "Pull",
+     "k": "town",
+     "size": "XW",
+     "az": 0,
+     "el": 78,
+     "d": 0.9
+    },
+    {
+     "t": 101.126,
+     "row": 65,
+     "word": "go",
+     "k": "town",
+     "size": "XW",
+     "az": 20,
+     "el": 80,
+     "d": 0.9
+    },
+    {
+     "t": 101.63,
+     "row": 66,
+     "word": "Except",
+     "k": "crew",
+     "size": "CU",
+     "who": "km",
+     "az": 20,
+     "el": 8,
+     "d": 5.5
+    },
+    {
+     "t": 103.846,
+     "row": 67,
+     "word": "good",
+     "k": "crew",
+     "size": "CU",
+     "who": "km",
+     "az": -25,
+     "el": 8,
+     "d": 5
+    },
+    {
+     "t": 105.006,
+     "row": 68,
+     "word": "bad",
+     "k": "crew",
+     "size": "CU",
+     "who": "hero",
+     "az": 25,
+     "el": 8,
+     "d": 5
+    }
+   ]
+  },
+  {
+   "id": "F16",
+   "t0": 105.802,
+   "t1": 113.838,
+   "join": "cut",
+   "light": "night",
+   "stops": [
+    {
+     "t": 106.966,
+     "row": 69,
+     "word": "flower",
+     "k": "town",
+     "size": "XW",
+     "az": 0,
+     "el": 82,
+     "d": 1
+    },
+    {
+     "t": 108.246,
+     "row": 70,
+     "word": "closes",
+     "k": "town",
+     "size": "XW",
+     "az": 0,
+     "el": 82,
+     "d": 0.9
+    },
+    {
+     "t": 110.886,
+     "row": 71,
+     "word": "rope",
+     "k": "crew",
+     "size": "CU",
+     "who": "hero",
+     "az": 20,
+     "el": 6,
+     "d": 5
+    },
+    {
+     "t": 112.766,
+     "row": 72,
+     "word": "them",
+     "k": "crew",
+     "size": "ECU",
+     "who": "hero",
+     "az": 8,
+     "el": 4,
+     "d": 3.2
+    }
+   ]
+  }
+ ],
+ "ocean": {
+  "sea": "calm",
+  "fft": {
+   "bake": "renders/cache/ocean/fft-7"
+  },
+  "maxLanterns": 64,
+  "look": {
+   "sat": 0.62,
+   "palette": "volze",
+   "sea1e": true
+  }
+ },
+ "clue": {
+  "az": 20,
+  "spread": 10,
+  "n": 4,
+  "wide": {
+   "t0": 80.6,
+   "dur": 1.2,
+   "n": 41,
+   "spread": 60
+  }
+ },
+ "krakenAt": [
+  {
+   "t0": 0,
+   "t1": 2.5,
+   "tau0": 0.2,
+   "rate": 0.8
+  },
+  {
+   "t0": 56.85,
+   "t1": 58.39,
+   "eye": "hero"
+  },
+  {
+   "t0": 59.95,
+   "t1": 63.4,
+   "tau0": 1.6,
+   "rate": 0.9
+  },
+  {
+   "t0": 73.37,
+   "t1": 75.5,
+   "tau0": 3,
+   "rate": 0.5
+  },
+  {
+   "t0": 83.14,
+   "t1": 84.2,
+   "tau0": 4,
+   "rate": 0.6
+  }
+ ],
+ "deck": [
+  {
+   "prop": "babyNet",
+   "fit": {
+    "u": -0.62,
+    "v": 0.45,
+    "h": 6
+   },
+   "fit2": {
+    "u": -0.62,
+    "v": -0.45,
+    "h": 6
+   }
+  },
+  {
+   "prop": "soupPot",
+   "fit": {
+    "u": -0.35,
+    "v": 0.5,
+    "h": 6.5
+   },
+   "fit2": {
+    "u": -0.35,
+    "v": -0.5,
+    "h": 6.5
+   },
+   "p": {
+    "run": {
+     "t0": 14.9,
+     "t1": 18.2,
+     "from": 0.15,
+     "to": 0.85
+    }
+   }
+  },
+  {
+   "prop": "hammock",
+   "fit": {
+    "u": 0.55,
+    "v": 0.45,
+    "h": 4
+   },
+   "fit2": {
+    "u": 0.55,
+    "v": -0.45,
+    "h": 4
+   },
+   "p": {
+    "w": 2.2
+   }
+  },
+  {
+   "prop": "washingLine",
+   "fit": {
+    "u": 0.32,
+    "v": 0.5,
+    "h": 6.5
+   },
+   "fit2": {
+    "u": 0.32,
+    "v": -0.5,
+    "h": 6.5
+   }
+  },
+  {
+   "prop": "blindfold",
+   "crew": 2
+  },
+  {
+   "prop": "blindfold",
+   "crew": 3
+  },
+  {
+   "prop": "blindfold",
+   "crew": 5
+  }
+ ],
+ "knots": [
+  {
+   "id": "k_lumpy",
+   "kind": "reef",
+   "state": "lumpy",
+   "seed": 2,
+   "at": [
+    1500,
+    5.5,
+    0
+   ],
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     21,
+     true
+    ],
+    [
+     23.07,
+     false
+    ],
+    [
+     86.9,
+     true
+    ],
+    [
+     91.3,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "k_slip",
+   "kind": "overhand",
+   "state": "slip",
+   "t0": 23.07,
+   "tOffset": 0,
+   "at": [
+    1500,
+    5.5,
+    0
+   ],
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     23.07,
+     true
+    ],
+    [
+     25.2,
+     false
+    ],
+    [
+     91.3,
+     true
+    ],
+    [
+     92.5,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "k_perfect",
+   "kind": "reef",
+   "state": "perfect",
+   "at": [
+    1500,
+    5.5,
+    40
+   ],
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     24.2,
+     true
+    ],
+    [
+     26.2,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "k_open",
+   "kind": "overhand",
+   "state": "open",
+   "open": 0.8,
+   "seed": 4,
+   "at": [
+    1500,
+    5.5,
+    -40
+   ],
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     50.3,
+     true
+    ],
+    [
+     52.1,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "k_tight",
+   "kind": "reef",
+   "state": "perfect",
+   "at": [
+    1500,
+    5.5,
+    -40
+   ],
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     52.1,
+     true
+    ],
+    [
+     53.6,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "k_cut",
+   "state": "cut",
+   "seed": 5,
+   "at": [
+    1500,
+    5.5,
+    -40
+   ],
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     85.8,
+     true
+    ],
+    [
+     86.9,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "r_tw1",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "rope": {
+    "a": [
+     1497.2,
+     5,
+     80
+    ],
+    "b": [
+     1502.8,
+     5.4,
+     80
+    ],
+    "slack": 1,
+    "sag": 0.8,
+    "twitch": {
+     "n": 2,
+     "t0": 27.9,
+     "every": 0.5,
+     "dur": 0.3,
+     "amp": 0.7
+    }
+   },
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     26.9,
+     true
+    ],
+    [
+     29.5,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "r_tw2",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "rope": {
+    "a": [
+     1497.2,
+     5,
+     80
+    ],
+    "b": [
+     1502.8,
+     5.4,
+     80
+    ],
+    "slack": 1,
+    "sag": 0.8,
+    "twitch": {
+     "n": 2,
+     "t0": 29.9,
+     "every": 0.5,
+     "dur": 0.3,
+     "amp": 0.7
+    }
+   },
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     29.5,
+     true
+    ],
+    [
+     31.3,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "r_tw3",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "rope": {
+    "a": [
+     1497.2,
+     5,
+     80
+    ],
+    "b": [
+     1502.8,
+     5.4,
+     80
+    ],
+    "slack": 1,
+    "sag": 0.8,
+    "twitch": {
+     "n": 2,
+     "t0": 95.1,
+     "every": 0.5,
+     "dur": 0.3,
+     "amp": 0.7
+    }
+   },
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     94.9,
+     true
+    ],
+    [
+     97,
+     false
+    ]
+   ]
+  }
+ ],
+ "fleet": {},
+ "kraken": {},
+ "under": {},
+ "whirl": {},
+ "tod": "dusk",
+ "sea": true
+}

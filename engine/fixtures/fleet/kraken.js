@@ -243,7 +243,12 @@ export async function mountKraken(X) {
 
   const motionCtx = () => ({anchor: nbAnchor()}), MO = {fps: 60, seconds: 6};
   let moCam = null;
+  // P5 (opt-in): free staging for the episode. place({seq: 'motion', tau, tw, at: 'nb'}) poses the arm (arm clock tau, sea clock tw) at the neighbour's anchor and puts the foam + splashes in the water; place({eye: 'hero'|'open', tw, open, look}) puts the eye above the water at that anchor; place(null) hides both.
+  const place = o => { if (!o) { show({arm: false, eyeOn: false}); K.setFoam([], null, 0); OC.clearSplashes(); return null; }
+    if (o.eye) { show({arm: false, eyeOn: true}); const E = KRAKEN.eye, at = o.eye === 'hero' ? heroAnchor() : o.eye === 'nb' ? nbAnchor() : open, face = o.yaw ?? (awayYaw + 180); eyePlace(o.tw, at, face); eye.set({open: o.open ?? 1, look: o.look ?? null}); OC.clearSplashes(); K.setFoam([], null, o.tw); return {eye: at}; }
+    show(); const seq = seqs.motion(), ctx = motionCtx(); armAt(seq, o.tau, ctx); const wv = water(seq, ctx, o.tau, o.tw); return {anchor: ctx.anchor, crossings: wv.crossings}; };
   return {
+    place, anchors: {hero: heroAnchor, nb: nbAnchor, open: () => open},
     views: viewIds, mast, solve: SOLVE, cams: () => Object.fromEntries(Object.entries(CAMS).map(([k, v]) => [k, {pick: v.pick && v.pick.k, generated: v.generated, measured: v.measured, list: v.list.map(c => ({k: c.k, pass: c.pass, m: c.m, heroHf: c.heroHf, pos: c.pos.map(x => +x.toFixed(1)), proj: c.projHf ?? c.projPeak}))}])), places: {open, heroAnchor: heroAnchor(), nbAnchor: nbAnchor(), mastTarget: mastTarget(), sideAway, nbSideCam}, spec: {L: spec.L, R0: spec.R0, n: spec.n, rigBones: spec.rigBones, tipR: radiusAt(spec, 1), suckers: tent.count, source: spec.source},
     async png(id, w, h) { const r = await stageView(id, w, h), V = {...VIEWS[id], cam: r.cam}; renderer.info.reset(); const t0 = performance.now(); draw(w, h, V.size, r.focus); const ms = performance.now() - t0, png = shot();
       const out = {id, png, ms, tris: renderer.info.render.triangles, look: frameStats(), water: r.water ?? null, hull: r.seq ? hullGate(r.exempt ?? null) : null, cam: {p: camera.position.toArray(), fov: camera.fov}, expo: EXPO.v, env: ENV.info ?? null};
