@@ -336,7 +336,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const rows = await storeFetch(M, report, {getAsset, meshOf, texture, bake, bakeParts, details, lastLog: () => log.at(-1),
       parseRoots: b => { const k = kindOf(b); if (k !== 'rbxm' && k !== 'rbxmx') throw Error('not a model (' + k + ')'); return parseRbxm(k === 'rbxmx' ? Buffer.from(b).toString('utf8') : b, {zstd}); },
       exists: f => existsSync(join(CACHE, f)), readJson: f => JSON.parse(readFileSync(join(CACHE, f), 'utf8')), writeJson: (f, o) => writeFileSync(join(CACHE, f), JSON.stringify(o))});
-    PACE = null; for (const r of rows) console.log(`store #${r.n} ${r.id} ${r.ok ? 'OK' : 'NO'} ${r.name ?? ''} body ${r.body} acc ${r.accessories?.length ?? 0} weapons ${r.weapons?.length ?? 0} dropped ${JSON.stringify(r.dropped ?? {})}${r.why ? ' - ' + r.why : ''}`); }
+    PACE = null; for (const r of rows) console.log(`store #${r.n} ${r.id} ${r.ok ? 'OK' : 'NO'} ${r.name ?? ''} body ${r.body} acc ${r.accessories?.length ?? 0} weapons ${r.weapons?.length ?? 0} dropped ${JSON.stringify(r.dropped ?? {})}${r.why ? ' - ' + r.why : ''}`); if (r.ok) console.log('    weapons:', JSON.stringify(r.weapons), 'acc:', JSON.stringify(r.accessories), 'loose:', JSON.stringify(r.loose ?? []).slice(0, 300)); }
   // the R6 animation set of the Town Story Engine (fallback; clips listed, R2 plays them)
   if (TSE && existsSync(join(TSE, 'assets/anims/r6.json'))) copyFileSync(join(TSE, 'assets/anims/r6.json'), join(CACHE, 'anims', 'r6.json'));
   report.routes = log; report.byRoute = log.reduce((a, r) => (a[r.route] = (a[r.route] ?? 0) + 1, a), {});

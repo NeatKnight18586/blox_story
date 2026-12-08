@@ -21,7 +21,7 @@ function fakeModel() {
   return [node('Model', {Name: 'root'}, [char])];
 }
 const ctx = {store: S, meshOf: async id => ({id}), texture: async id => ({id, file: `tex/${id}.png`}), bake: (m, o) => ({pos: [0, 0, 0, 1, 1, 1], nrm: [0, 1, 0, 0, 1, 0], uv: [0, 0, 1, 1], idx: [0, 1, 0]}),
-  digestParts: async (parts, frame, o) => ({ok: true, key: o.key, tris: 1, size: [1, 1, 1], pos: [0, 0, 0, 0, -3, 0], grip: [0, 0, 0]})};
+  digestParts: async (parts, frame, o) => ({ok: true, key: o.key, tris: 1, size: [1, 1, 1], pos: /tool/.test(o.why) ? [0, 0, 0, 0, -3, 0] : [0, 0, 0, 1, 1, 1], grip: [0, 0, 0]})};
 
 test('stripTree drops every script + effect, keeps no Source', () => {
   const {roots, dropped} = stripTree(fakeModel(), S.dropClasses);
@@ -33,7 +33,7 @@ test('character digest: R6 parts, colours, clothing, face, accessory on the head
   assert.ok(d.ok); assert.equal(d.body.source, 'r6'); assert.deepEqual(d.body.parts.torso.size, [2, 2, 1]); assert.deepEqual(d.body.parts.head.at, [0, 1.5, 0]);
   assert.deepEqual(d.body.parts.leftArm.at, [1.5, 0, 0], 'Roblox Right Arm → our leftArm slot'); assert.equal(d.body.motors.Neck.from, 'model'); assert.equal(d.body.motors['Right Shoulder'].from, 'default');
   assert.equal(d.colors.head, '#e6b380'); assert.equal(d.clothing.shirt.id, 333); assert.equal(d.clothing.pants.id, 444); assert.equal(d.face.id, 111);
-  assert.equal(d.accessories.filter(a => a.part === 'head').length, 1); assert.equal(d.accessories[0].part, 'head'); assert.equal(d.weapons.length, 1); assert.equal(d.weapons[0].weapon, 'sword'); assert.equal(d.weapons[0].source, 'tool');
+  assert.equal(d.accessories.filter(a => a.part === 'head').length, 1); assert.equal(d.accessories[0].part, 'head'); assert.equal(d.weapons.length, 1, 'only the Tool is a weapon (the glow block is a plain welded piece)'); assert.equal(d.weapons[0].weapon, 'sword'); assert.equal(d.weapons[0].source, 'tool');
   assert.equal(d.accessories.find(a => a.attachment === 'welded')?.part, 'torso', 'a loose welded torso piece = a torso accessory (invisible ones are not: bakeParts ok false)');
 });
 test('names: weapons, injury words (scarf is not a scar), ids', () => {

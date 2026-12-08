@@ -115,16 +115,22 @@ export async function digestCharacter(id, roots, ctx) {
     if (R6_PARTS[nameOf(x)] || R15_MARKERS.includes(nameOf(x)) || nameOf(x) === 'HumanoidRootPart' || /^(LeftHand|RightHand|LeftLowerArm|RightLowerArm|LeftFoot|RightFoot|LeftLowerLeg|RightLowerLeg)$/.test(nameOf(x))) continue;
     const parts = []; const w = l => l.forEach(y => { if (y.props.CFrame && sizeOf(y.props) && /Part$|Operation$/.test(y.className)) parts.push(y); w(y.children); }); x.props.CFrame && sizeOf(x.props) ? parts.push(x) : null; w(x.children);
     if (!parts.length) continue;
-    const allNames = [nameOf(x), ...parts.map(nameOf)].join(' '), wk = weaponKind(allNames, S.weaponWords);
-    if (!wk) {   // a loose part welded on the head / torso (a hat or belt built as plain parts, e.g. #1's hat): an accessory of that part, as worn; anything else is listed only
-      const at = nearest(parts[0].props.CFrame), fr = frames[at];
-      if ((at === 'head' || at === 'torso') && parts.length <= 40 && fr && Math.hypot(...parts[0].props.CFrame.pos.map((v, i) => v - fr.pos[i])) < 3.5) {
-        const it = await ctx.digestParts(parts, fr, {key: `s${id}_${++k}`, name: nameOf(x), why: `${id} loose ${at} piece`});
-        if (it.ok) { out.accessories.push({key: it.key, name: nameOf(x), part: at, attachment: 'welded', weapon: null, ok: true, tris: it.tris, size: it.size, colorHex: it.colorHex ?? null}); continue; } }
-      out.loose.push({name: nameOf(x), cls: x.className, parts: parts.length, near: at}); continue; }
-    const grip = (parts.find(p => nameOf(p) === 'Handle') ?? parts[0]).props.CFrame, part = x.className === 'Tool' ? 'leftArm' : nearest(grip), frame = frames[part] ?? T0;
-    const it = await ctx.digestParts(parts, frame, {key: `s${id}_${++k}`, name: nameOf(x), why: `${id} weapon`, grip});
-    out.weapons.push({key: it.key, name: nameOf(x), part, weapon: wk, source: x.className === 'Tool' ? 'tool' : 'worn part', ok: it.ok, tris: it.tris, size: it.size, rest: longAxis(it.pos ?? [], it.grip ?? null), why: it.why ?? null}); }
+    const allNames = [nameOf(x), ...parts.map(nameOf)].join(' '), nameKind = weaponKind(allNames, S.weaponWords), grip = (parts.find(p => nameOf(p) === 'Handle') ?? parts[0]).props.CFrame;
+    const near = nearest(grip), tool = x.className === 'Tool', part = tool ? 'leftArm' : near, frame = frames[part] ?? T0;
+    const it = await ctx.digestParts(parts, frame, {key: `s${id}_${++k}`, name: nameOf(x), why: `${id} ${tool ? 'tool' : 'loose piece'}`, grip}); if (!it.ok) { out.loose.push({name: nameOf(x), cls: x.className, parts: parts.length, near, why: it.why}); continue; }
+    // a weapon = named as one, a Tool, or SHAPED like one (long and thin: sword / dagger blades are not always named); kind from the name, else from the length
+    const ra = longAxis(it.pos ?? [], it.grip ?? null), thin = ra.length >= 1.4 && ra.size.filter((v, i) => i !== ra.axis).every(v => v <= ra.length * .34), shapeKind = thin ? (ra.length >= 2.4 ? 'sword' : ra.length >= 1.4 ? 'dagger' : null) : null;
+    const wk = nameKind ?? (tool && thin ? shapeKind : shapeKind && /Part$|Operation$/.test(x.className) ? shapeKind : null);
+    if (wk) { out.weapons.push({key: it.key, name: nameOf(x), part, weapon: wk, detected: nameKind ? 'name' : 'shape', source: tool ? 'tool' : 'worn part', ok: true, tris: it.tris, size: it.size, rest: ra, why: null}); continue; }
+    if ((near === 'head' || near === 'torso') && parts.length <= 40 && Math.hypot(...grip.pos.map((v, i) => v - frames[near].pos[i])) < 3.5) { out.accessories.push({key: it.key, name: nameOf(x), part: near, attachment: 'welded', weapon: null, ok: true, tris: it.tris, size: it.size, colorHex: it.colorHex ?? null}); continue; }
+    out.loose.push({name: nameOf(x), cls: x.className, parts: parts.length, near, length: ra.length}); }
+  // Tools stored OUTSIDE the character (StarterPack / Backpack / a sibling Model of the rig): the character's weapon is often only there
+  { const seen = new Set(kids), tools = []; const w = (l, inCh) => l.forEach(y => { const here = inCh || y === ch; if (y.className === 'Tool' && !here) tools.push(y); w(y.children, here); }); w(roots, false);
+    for (const x of tools) { if (seen.has(x)) continue; const parts = []; const g = l => l.forEach(y => { if (y.props.CFrame && sizeOf(y.props) && /Part$|Operation$/.test(y.className)) parts.push(y); g(y.children); }); g(x.children); if (!parts.length) continue;
+      const handle = parts.find(p => nameOf(p) === 'Handle') ?? parts[0], frame = T0, grip = handle.props.CFrame;
+      const it = await ctx.digestParts(parts, {rot: grip.rot, pos: grip.pos}, {key: `s${id}_${++k}`, name: nameOf(x), why: `${id} stored tool`, grip}); if (!it.ok) { out.loose.push({name: nameOf(x), cls: 'Tool (stored)', why: it.why}); continue; }
+      const ra = longAxis(it.pos ?? [], it.grip ?? null), thin = ra.size.filter((v, i) => i !== ra.axis).every(v => v <= ra.length * .34), wk = weaponKind(nameOf(x) + ' ' + parts.map(nameOf).join(' '), S.weaponWords) ?? (thin && ra.length >= 1.4 ? (ra.length >= 2.4 ? 'sword' : 'dagger') : null);
+      if (wk) out.weapons.push({key: it.key, name: nameOf(x), part: 'torso', weapon: wk, detected: 'stored tool', source: 'stored tool', ok: true, tris: it.tris, size: it.size, rest: ra, why: null}); else out.loose.push({name: nameOf(x), cls: 'Tool (stored)', length: ra.length}); } }
   // other models next to the character (e.g. the pet duck of #13): listed only
   for (const r of roots) for (const m of [r, ...r.children]) if (m !== ch && m.className === 'Model' && !m.children.includes(ch) && m.children.some(c => c.props.CFrame)) out.extraModels.push(nameOf(m));
   out.ok = !!(Object.keys(out.body.parts).length || r15);
@@ -155,4 +161,4 @@ export async function storeFetch(M, report, H) {
 const summary = (mdl, d) => ({n: mdl.n, id: mdl.id, role: mdl.role, name: d.storeName ?? d.name, creator: d.creator ?? null, ok: !!d.ok, why: d.why ?? null, body: d.body?.source ?? null,
   clothing: Object.fromEntries(Object.entries(d.clothing ?? {}).map(([k, v]) => [k, v.ok ? v.id : 'MISSING ' + v.id])), face: d.face ? (d.face.ok ? d.face.id : 'MISSING ' + d.face.id) : null,
   accessories: (d.accessories ?? []).map(a => `${a.key} ${a.name} @${a.part}${a.ok ? '' : ' MISSING'}`), weapons: (d.weapons ?? []).map(w => `${w.key} ${w.weapon} ${w.name} (${w.source})${w.ok ? '' : ' MISSING'}`),
-  dropped: d.dropped ?? {}, notes: d.notes ?? [], extraModels: d.extraModels ?? [], injury: d.injury ?? null, poolOk: d.poolOk ?? true, poolWhy: d.poolWhy ?? null});
+  dropped: d.dropped ?? {}, notes: d.notes ?? [], extraModels: d.extraModels ?? [], loose: (d.loose ?? []).map(l => `${l.name}(${l.cls},${l.parts ?? ''},near ${l.near ?? ''},len ${l.length ?? ''})`), injury: d.injury ?? null, poolOk: d.poolOk ?? true, poolWhy: d.poolWhy ?? null});

@@ -94,6 +94,7 @@ hatsP, hairP, extraP, shirtP, pantsP, weapP, bodyP = [], [], [], [], [], [], []
 for mid in pool_ids:
     d = D[mid]; hats, hairs, extras = split_head(d)
     for a in hats:
+        if a.get('attachment') == 'welded': continue   # loose welded pieces (belts, body parts) are not crew hats
         big = BIG_HAT.search(a['name']) or (a.get('size') and max(a['size'][0], a['size'][2]) > 2.6)
         (NOTES.append(f"crew: big / captain hat {a['key']} {a['name']} kept off the crew") if big else hatsP.append((mid, a)))
     hairP += [(mid, a) for a in hairs]; extraP += [(mid, a) for a in extras]
@@ -112,7 +113,7 @@ for i in range(12):
     slot = f'CREW{i + 1:02d}'
     if not shirts and not pants: crew[slot] = {'missing': 'no shirts / pants in the imported pool'}; continue
     for t in range(400):
-        sh = pick(shirts, i * 7 + t, 'shirt'); pa = pick(pants, i * 5 + t * 3, 'pants'); ht = pick(hatsP + [None] * max(1, len(hatsP) // 2), i + t * 11, 'hat'); hr = pick(hairP, i + t * 13, 'hair')
+        sh = pick(shirts, i * 7 + t, 'shirt'); pa = pick(pants, i * 5 + t * 3, 'pants'); ht = pick(hatsP + [None] * max(1, len(hatsP) // 2), i + t * 11, 'hat'); hr = pick(hairP + [None] * (2 * len(hairP) + 2), i + t * 13, 'hair')
         ex = pick(extraP + [None] * (2 * len(extraP) + 2), i + t * 17, 'extra'); wp = pick(weapP + [None] * len(weapP), i + t * 19, 'weap'); skin = SKINS[(i * 5 + t) % len(SKINS)]
         acc = sum(1 for g in (sh, pa) if g and (g[2] or {}).get('accent'))
         key = (sh and sh[1]['id'], pa and pa[1]['id'], ht and ht[1]['key'], ex and ex[1]['key'])
