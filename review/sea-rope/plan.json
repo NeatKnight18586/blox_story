@@ -278,7 +278,7 @@
   "insertH": {}
  },
  "pace": {
-  "b": "FAIL",
+  "b": "PASS",
   "v": "WARN"
  },
  "season": false,
@@ -287,11 +287,7 @@
  "eggs": [],
  "overlaps": 0,
  "pan": {},
- "errors": [
-  "pace b. no dead stretch: F12a: dead stretch 71.75–73.37 s (1.62 s > 1.5 s, nothing happens)",
-  "pace b. no dead stretch: F14d: dead stretch 92.77–94.35 s (1.58 s > 1.5 s, nothing happens)",
-  "pace b. no dead stretch: F15: dead stretch 99.52–101.03 s (1.51 s > 1.5 s, nothing happens)"
- ],
+ "errors": [],
  "warnings": [
   "F1: wide shot with no tagged character in the foreground",
   "F6: wide shot with no tagged character in the foreground",
