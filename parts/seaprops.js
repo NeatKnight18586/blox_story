@@ -25,7 +25,7 @@ const hemp = () => pbr('canvas', '#b79e72', [1, 6]) ?? std('#b79e72', {roughness
 const ironM = (c = '#2a2724') => pbr('iron', '#ffffff', [3, 2]) ?? std(c, {roughness: .55, metalness: .7});
 const canvasM = (c = '#d9cfb8') => pbr('canvas', c, [1.5, 1.5], {side: T.DoubleSide}) ?? std(c, {roughness: .95, side: T.DoubleSide, map: noiseTex('canvas', '#ffffff', .16, false)});
 const lineSpec = (L, r = .09) => ({a: L.a, b: L.b, slack: L.slack ?? 1, sag: L.sag, r});
-const add = (g, geo, mat, at = [0, 0, 0], rot = [0, 0, 0]) => { const m = new T.Mesh(geo, mat); m.position.set(...at); m.rotation.set(...rot); m.castShadow = m.receiveShadow = true; g.add(m); return m; };
+const add = (g, geo, mat, at = [0, 0, 0], rot = [0, 0, 0]) => { const m = new T.Mesh(geo, mat); m.position.set(...at); m.rotation.set(...rot); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; g.add(m); return m; };   // geometry is rewritten in place by anim(t): never culled by a bounding sphere of whichever frame was drawn first (seek-safe)
 const R = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 
 // ---- washing line with cloth ---------------------------------------------------------------------------------------------------------------------

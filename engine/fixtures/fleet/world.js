@@ -33,7 +33,7 @@ if (!X.renderer) document.body.appendChild(renderer.domElement);
 const rbxPost = {}, EXPO = {v: TOD?.exposure ?? LOOK5.exposure ?? 1};   // SHIP-3e: ONE exposure for the whole fleet (look5 default), never per shot
 const post = createPost(renderer);   // the style-lock look5 grade (docs/STYLE_LOCK.md)
 const scene = X.scene ?? new T.Scene(), camera = X.camera ?? new T.PerspectiveCamera(50, 9 / 16, .2, 8000); camera.rotation.order = 'YXZ'; if (camera.parent !== scene) scene.add(camera);
-const sunRays = () => { const L = rbxPost.rbxLight; if (!L) return; const d = OC.key.position.clone().normalize().multiplyScalar(4000).add(camera.position).project(camera);
+const sunRays = () => { const L = rbxPost.rbxLight; if (!L) return; const d = OC.uniforms.ocKeyDir.value.clone().normalize().multiplyScalar(4000).add(camera.position).project(camera);
   rbxPost.rays = postOptions(L, d.z < 1 && Math.abs(d.x) < 1.6 && Math.abs(d.y) < 1.6 ? [d.x / 2 + .5, d.y / 2 + .5] : null).rays; };
 const draw = (w, h, size = null, focus = 30) => (sunRays(), post.render(scene, camera, {w, h, exposure: EXPO.v, dofK: size ? dof5(size) : 0, focus, bloom: .5 * (rbxPost.bloomScale ?? 1), threshold: rbxPost.threshold, cc: rbxPost.cc, rays: rbxPost.rays, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true}));
 const OC = await createOcean(T, scene, renderer, S.ocean, {base}); OC.install(scene, camera);
@@ -313,7 +313,8 @@ function placeShips(t, o = {}) {
     lamps.forEach((l, k) => { const q = list[k]; l.visible = !!q; if (q) { l.position.copy(q).y += .5; l.intensity = I; } });
   }
   placeRopes(t); scene.updateMatrixWorld(true);
-  if (SHAD) { const K = OC.key, on = !!o.shadows, d = K.position.clone().sub(K.target.position).normalize(), ex = S.shadows.extent ?? 85, c = hero.group.getWorldPosition(new T.Vector3()).add(new T.Vector3(0, hero.md.deckY + 10, 0));
+  if (SHAD) { const K = OC.key, on = !!o.shadows, d = (OC.uniforms?.ocKeyDir ? new T.Vector3().copy(OC.uniforms.ocKeyDir.value) : K.position.clone().sub(K.target.position)).normalize(),   // P2: the sun direction is the light's own (setLight), never re-derived from the key's previous position (that fed the last frame's hero offset back in: the frame depended on what was drawn before)
+     ex = S.shadows.extent ?? 85, c = hero.group.getWorldPosition(new T.Vector3()).add(new T.Vector3(0, hero.md.deckY + 10, 0));
     K.castShadow = on; if (on) { { const rt = new T.Vector3().crossVectors(new T.Vector3(0, 1, 0), d).normalize(), upv = new T.Vector3().crossVectors(d, rt), tx = 2 * ex / (S.shadows.size ?? 2048); c.addScaledVector(rt, -(((c.dot(rt) % tx) + tx) % tx)).addScaledVector(upv, -(((c.dot(upv) % tx) + tx) % tx)); }   // SHIP-3b: the shadow map centre snaps to whole texels (no crawl / flicker as the hulls bob)
       K.target.position.copy(c); K.position.copy(c).addScaledVector(d, 400); K.target.updateMatrixWorld(); const sc = K.shadow.camera; sc.left = -ex; sc.right = ex; sc.top = ex; sc.bottom = -ex; sc.near = 50; sc.far = 800; sc.updateProjectionMatrix();
       K.shadow.mapSize.set(S.shadows.size ?? 2048, S.shadows.size ?? 2048); K.shadow.bias = -.0004; K.shadow.normalBias = .35; K.shadow.radius = 2; } }
@@ -356,7 +357,7 @@ async function useLight(name, fog = null, o = {}) { const key = name + JSON.stri
     sky: {...LB.sky, hdriUrl: E.url, sunLock: true, sunEl: TOD.sunEl, max: TOD.skyMax, hor: E.hor, top: E.top, clouds: {...(LB.sky?.clouds ?? {}), cover: 0}}}); }   // KRAKEN-1d: the preset's HDRI sky + sun + thin horizon fog
   const RL = RBL ? RBL[name] ?? RBL.dusk : null, atm = RL && RB.fogAtm ? atmosphereFog({...LB.fog, ...(fog ?? {})}, RL.atmosphere) : null;   // rbxlook Atmosphere: density / offset / haze / color → the fog the ships and the sea share (aerial perspective)
   if (lightNow.name !== key) { await OC.setLight(atm ? {...LB, base: name, fog: atm} : fog ? {...LB, base: name, fog: {...LB.fog, ...fog}} : LB === OCEAN.lights[name] ? name : LB); lightNow.name = key; }
-  if (REAL) { const day = (TOD ? todOn(name) : name !== 'night') && !!ENV.tex; scene.environment = day ? envFor(OC.key.position.clone().normalize().toArray()) : null; if (day) OC.hemi.intensity = 0; }   // SHIP-3e: day / dusk = the HDRI + the one sun (no hemisphere, no fill); night = moon + fill + lanterns, no HDRI
+  if (REAL) { const day = (TOD ? todOn(name) : name !== 'night') && !!ENV.tex; scene.environment = day ? envFor(OC.uniforms.ocKeyDir.value.clone().normalize().toArray()) : null; if (day) OC.hemi.intensity = 0; }   // SHIP-3e: day / dusk = the HDRI + the one sun (no hemisphere, no fill); night = moon + fill + lanterns, no HDRI
   { const pl = lanternPool('high', name); for (const q of pools) { q.m.material = poolMat; q.m.scale.setScalar(1); q.m.visible = true; } poolMat.opacity = pl.a; }
   for (const k of Object.keys(rbxPost)) delete rbxPost[k];
   if (RL) { const o = postOptions(RL, null); if (RB.post?.bloom) { rbxPost.bloomScale = o.bloomScale; rbxPost.threshold = o.threshold; } if (RB.post?.cc) rbxPost.cc = o.cc; if (RB.post?.rays) rbxPost.rbxLight = RL;

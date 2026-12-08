@@ -58,14 +58,18 @@ export async function createSea(T, scene, renderer, OC, spec, {base, world = nul
     const r = resolve(e.view); if (!r) throw Error('seawire: unknown view ' + e.view); return r[0] === 'fleet' ? FX.render(r[1], w, h) : r[0] === 'kraken' ? FX.kraken.png(r[1], w, h) : FX.sea2.png(r[1], w, h); };
   // ---- free camera in the fleet world (the same stage as the fixture's flight(): aim → placeShips twice (the LOD depends on the camera) → OC.update → draw) ----------------------------------
   //   view {cam: {p, t, fov, light: 'dusk', az, fog, size, focus, shadows}}: knots / props / clue of this spec sit in that scene
+  // P2 (stateless): shadows are drawn fresh every frame: every shadow map is released before the draw, so nothing (a map, a culling sphere) carries over from the previously rendered frame
+  const freshShadows = () => { FX.core.scene.traverse(o => { if (o.isLight && o.shadow) { o.shadow.map?.dispose(); o.shadow.map = null; o.shadow.needsUpdate = true; } }); renderer.shadowMap.needsUpdate = true; };
+  SEA.freshShadows = freshShadows;
   SEA.drawFree = async (e, t, w, h) => { const C = FX.core, c = e.cam, cam = C.camera; renderer.setSize(w, h, false); cam.aspect = w / h;     const at = () => { if (c.on === 'hero') return [C.W(C.hero, ...c.p), C.W(C.hero, ...c.t)];   // cam given in the hero's hull frame: it rides the hull
       if (c.on === 'deck' || c.on === 'crew') { let g; if (c.on === 'crew') { const cr = C.hero.crew[c.k ?? 0]; g = [cr.x, cr.y + 4.6, cr.z]; } else { const [x, z] = C.hL.xz(c.u, c.v ?? 0); g = [x, C.deckYAt(x, z) + (c.h ?? 2), z]; }   // orbit a deck point / a crew head (hull frame)
         const y = (c.yaw ?? 90) * D, e = (c.el ?? 18) * D, d = c.dist ?? 20; return [C.W(C.hero, g[0] + Math.sin(y) * Math.cos(e) * d, g[1] + Math.sin(e) * d, g[2] + Math.cos(y) * Math.cos(e) * d), C.W(C.hero, ...g)]; }
       return [c.p, c.t]; };
-    C.placeShips(t, {shadows: false}); let az = c.az; if (az == null && c.azOff != null) { const [P, G] = at(); az = (Math.atan2(G[0] - P[0], G[2] - P[2]) / D + 180 + c.azOff + 720) % 360; }
+    C.placeShips(t, {shadows: false}); for (let pass = 0; pass < 3; pass++) { const [P, G] = at(); C.aim(P, G, c.fov ?? 40); C.placeShips(t, {shadows: false}); }   // converge first (the LOD centre follows the camera, the hull follows the LOD centre): the sun azimuth below is then a pure function of t
+    let az = c.az; if (az == null && c.azOff != null) { const [P, G] = at(); az = (Math.atan2(G[0] - P[0], G[2] - P[2]) / D + 180 + c.azOff + 720) % 360; }
     await C.useLight(c.light ?? 'dusk', c.fog ?? null, az != null ? {az} : {}); C.OC.setSwirl(null); C.OC.state.t = t;
 
-    C.placeShips(t, {shadows: c.shadows !== false}); for (let pass = 0; pass < 2; pass++) { const [P, G] = at(); C.aim(P, G, c.fov ?? 40); C.placeShips(t, {shadows: c.shadows !== false}); deckFrame(t); } { const [P, G] = at(); C.aim(P, G, c.fov ?? 40); } C.OC.update(t, cam); renderer.info.reset();
+    C.placeShips(t, {shadows: c.shadows !== false}); for (let pass = 0; pass < 2; pass++) { const [P, G] = at(); C.aim(P, G, c.fov ?? 40); C.placeShips(t, {shadows: c.shadows !== false}); deckFrame(t); } { const [P, G] = at(); C.aim(P, G, c.fov ?? 40); } C.placeShips(t, {shadows: c.shadows !== false}); deckFrame(t); { const [P, G] = at(); C.aim(P, G, c.fov ?? 40); } C.OC.update(t, cam); renderer.info.reset(); freshShadows();
     const [PF, GF] = at(), focus = c.focus ?? Math.hypot(PF[0] - GF[0], PF[1] - GF[1], PF[2] - GF[2]); C.draw(w, h, c.size ?? null, focus); return {ms: 0}; };
   // ---- props / knots / blindfold on the REAL hero deck (hull frame, studs; floor from the fixture's own deck raycast): spec.deck [{prop, p, at: [x, z], dy, ry, bridge: z, crew: k}] ------------------------------
   const deckProps = []; let deckFrame = () => {};
@@ -81,6 +85,7 @@ export async function createSea(T, scene, renderer, OC, spec, {base, world = nul
           g.position.set(mid[0], (A.y + B.y) / 2, mid[1]); g.rotation.y = Math.atan2(-(B.z - A.z), B.x - A.x); }
         else { g = sp.SEAPROPS[d.prop](P0); const [x, z] = d.at ?? [0, 0]; g.position.set(x, C.deckYAt(x, z) + (d.dy ?? 0), z); g.rotation.y = (d.ry ?? 0) * D; }
         g.traverse(o => o.isMesh && (o.castShadow = o.receiveShadow = true)); }
+      g.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
       g.name = 'deck_' + (d.id ?? d.prop); tgt.add(g); deckProps.push({d, g}); }
     deckFrame = t => { for (const {d, g} of deckProps) { if (!g.userData.anim) continue; if (d.bridge != null) { const s = C.nbSide(), z = C.hL.xz(d.bridge, 0)[1], ax = s * (C.hd.B / 2 - .5), ex = C.gapEdge(z, s) - s * .5, yb = C.hero.group.worldToLocal(C.nb.group.localToWorld(new T.Vector3(0, C.nb.md.deckY, 0))).y;
           const a = [ax, C.deckYAt(ax, z) + .1, z], b = [ex, yb + .1, z]; g.position.set(0, 0, 0); g.userData.anim(t, {a, b}); } else g.userData.anim(t); } };
