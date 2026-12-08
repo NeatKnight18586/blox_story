@@ -588,7 +588,7 @@ jobs:
     needs: [plan, gates]
     if: needs.plan.outputs.run_cast == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/farm-setup
@@ -596,7 +596,7 @@ jobs:
       - name: Fetch the beanie hero items + the pirate catalog (key route), pick the cast, number the candidates
         env: {ROBLOX_API_KEY: '${{ secrets.ROBLOX_API_KEY }}'}
         run: |
-          mkdir -p renders/castprep review/cast; pip install --break-system-packages pillow >/dev/null 2>&1 || pip install pillow
+          mkdir -p renders/castprep review/cast; pip install --break-system-packages pillow numpy >/dev/null 2>&1 || pip install pillow numpy
           node scripts/v2/roblox-fetch.js --report renders/castprep/fetch.json | tail -5 || true
           node scripts/v2/roblox-fetch.js --pirates --report renders/castprep/pirates.json | tail -12
           python3 scripts/v2/cast-pick.py | tee renders/castprep/pick.txt

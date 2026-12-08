@@ -197,7 +197,10 @@ const CAT_NAME = {8: 'hat', 41: 'hair-accessory', 42: 'face-accessory', 43: 'nec
 async function piratesDiscover(M) {
   const P = M.pirates, out = {tries: [], items: [], rejected: []}, seen = new Set(), bad = new RegExp(P.reject.map(r => r.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'i');
   for (const kw of P.keywords) {
-    const r = await getJson(`https://catalog.roblox.com/v1/search/items/details?Keyword=${encodeURIComponent(kw)}&Limit=30&SortType=0&IncludeNotForSale=true`); out.tries.push({kw, http: r.http, n: r.j?.data?.length ?? 0});
+    await sleep(3000);   // the catalog search rate-limits hard (429 on every 2nd keyword in the first farm run): pace it, then retry a 429 with a long back-off
+    let r = await getJson(`https://catalog.roblox.com/v1/search/items/details?Keyword=${encodeURIComponent(kw)}&Limit=30&SortType=0&IncludeNotForSale=true`);
+    for (let k = 0; k < 4 && r.http === 429; k++) { await sleep(20000 * (k + 1)); r = await getJson(`https://catalog.roblox.com/v1/search/items/details?Keyword=${encodeURIComponent(kw)}&Limit=30&SortType=0&IncludeNotForSale=true`); }
+    out.tries.push({kw, http: r.http, n: r.j?.data?.length ?? 0});
     let kept = 0;
     for (const d of r.j?.data ?? []) {
       if (kept >= P.perKeyword) break; if (d.itemType && d.itemType !== 'Asset') continue; if (seen.has(d.id)) continue;
