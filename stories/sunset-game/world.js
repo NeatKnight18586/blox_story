@@ -84,18 +84,20 @@ function frostTexture() { if (FROST || typeof document === 'undefined') return F
   for (let i = 0; i < 60; i++) { const px = R() * 256, py = R() * 256, r = 10 + 30 * R(), g = x.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, 'rgba(150,190,220,.5)'); g.addColorStop(1, 'rgba(150,190,220,0)'); x.fillStyle = g; x.fillRect(px - r, py - r, 2 * r, 2 * r); }
   FROST = new T.CanvasTexture(c); FROST.colorSpace = T.SRGBColorSpace; FROST.wrapS = FROST.wrapT = T.RepeatWrapping; return FROST; }
 // ICE BLOCK: chunky bevelled frosted ice (clear face-on so the kid's face reads, frosted white at grazing angles + edges), a snow drift at the base
-function iceBlock(M, {at, size = [3.8, 6.6, 3.0], yaw = 0, seed = 1}, RoundedBox) {
+function iceBlock(M, {at, size = [3.8, 6.6, 3.0], yaw = 0, seed = 1, bevel = .17, bubbles = 0, edge = null}, RoundedBox) {   // look-dev 3 opt-ins: bevel (x min size), bubbles (count), edge {pow, k} whiter frosted edges
   const grp = new T.Group(); grp.name = 'iceBlock'; const R = IG.rng(seed);
-  const g = new RoundedBox(...size, 3, Math.min(...size) * .17), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setXYZ(i, p.getX(i) * (1 + .05 * Math.sin(y * 1.3 + seed)), y, p.getZ(i) * (1 + .05 * Math.cos(y * 1.1 + seed))); } g.computeVertexNormals();
+  const g = new RoundedBox(...size, 3, Math.min(...size) * bevel), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setXYZ(i, p.getX(i) * (1 + .05 * Math.sin(y * 1.3 + seed)), y, p.getZ(i) * (1 + .05 * Math.cos(y * 1.1 + seed))); } g.computeVertexNormals();
   const m = new T.MeshPhysicalMaterial({color: '#d6ebf8', map: frostTexture(), roughness: .42, metalness: 0, transparent: true, opacity: .46, clearcoat: 1, clearcoatRoughness: .25, envMapIntensity: 1.4, depthWrite: false, side: T.FrontSide, emissive: '#16324f', emissiveIntensity: .25});
-  m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <output_fragment>', '#include <output_fragment>').replace('#include <opaque_fragment>', `{ float fr = pow(1. - abs(dot(normalize(normal), normalize(vViewPosition))), 2.2); outgoingLight = mix(outgoingLight, vec3(.86, .93, 1.) * max(.35, dot(outgoingLight, vec3(.4))) * 1.4, fr * .8); diffuseColor.a = mix(diffuseColor.a * (.6 + .9 * smoothstep(.86, 1., dot(diffuseColor.rgb, vec3(.333)))), .92, fr); }
+  m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <output_fragment>', '#include <output_fragment>').replace('#include <opaque_fragment>', `{ float fr = pow(1. - abs(dot(normalize(normal), normalize(vViewPosition))), 2.2); ${edge ? `fr = pow(1. - abs(dot(normalize(normal), normalize(vViewPosition))), ${edge.pow.toFixed(2)});` : ''} outgoingLight = mix(outgoingLight, vec3(.86, .93, 1.) * max(${edge ? '.7' : '.35'}, dot(outgoingLight, vec3(.4))) * 1.4, fr * ${edge ? edge.k.toFixed(2) : '.8'}); diffuseColor.a = mix(diffuseColor.a * (.6 + .9 * smoothstep(.86, 1., dot(diffuseColor.rgb, vec3(.333)))), .92, fr); }
 #include <opaque_fragment>`); };
-  m.customProgramCacheKey = () => 'iceBlock2'; m.name = 'iceBlockFrost';
+  m.customProgramCacheKey = () => 'iceBlock2' + (edge ? '|' + edge.pow + '|' + edge.k : ''); m.name = 'iceBlockFrost';
   const outer = new T.Mesh(g, m); outer.name = 'iceBlockIce'; outer.renderOrder = 5; outer.position.y = size[1] / 2 - .1;
   const dg = new T.SphereGeometry(1, 28, 10, 0, Math.PI * 2, 0, Math.PI / 2), dp = dg.attributes.position;   // drift: lumpy, irregular radius, piled against the block
   for (let i = 0; i < dp.count; i++) { const x = dp.getX(i), y = dp.getY(i), z = dp.getZ(i), a = Math.atan2(z, x), rr = 1 + .22 * Math.sin(a * 3 + seed) + .12 * Math.sin(a * 7 + 2 * seed); dp.setXYZ(i, x * size[0] * .78 * rr, y * (.9 + .5 * Math.max(0, Math.sin(a * 2 + seed))), z * size[2] * .85 * rr); }
   dg.computeVertexNormals(); const drift = new T.Mesh(dg, M.std('snow', '#f1f5fb', {hero: true})); drift.name = 'iceDrift';
-  grp.add(outer, drift); grp.position.set(at[0], at[1] - .05, at[2]); grp.rotation.y = yaw * Math.PI / 180 + (R() - .5) * .1;
+  grp.add(outer, drift);
+  if (bubbles) { const bm = new T.MeshBasicMaterial({color: '#f4f9ff', transparent: true, opacity: .55, depthWrite: false}), RB = IG.rng(seed * 13 + 5);   // trapped air: small white bubbles inside the ice
+    for (let i = 0; i < bubbles; i++) { const r = .04 + .11 * RB() * RB(), b = new T.Mesh(new T.SphereGeometry(r, 8, 6), bm); b.name = 'iceBubble'; b.renderOrder = 4; b.position.set((RB() - .5) * size[0] * .8, .2 + RB() * size[1] * .85, (RB() - .5) * size[2] * .8); grp.add(b); } } grp.position.set(at[0], at[1] - .05, at[2]); grp.rotation.y = yaw * Math.PI / 180 + (R() - .5) * .1;
   grp.traverse(o => { o.userData.live = true; }); return grp; }
 
 export function build(scene, ctx) {
@@ -123,6 +125,9 @@ export function build(scene, ctx) {
   if (G.fog === false) root.traverse(o => { if (o.material) for (const m of [].concat(o.material)) m.fog = false; });
   if (B) { for (const m of mountains) m.material.fog = true; }   // blue haze grows with distance on the range + the giant (fog on)
   if (G.fogK != null) { const seen = new Set(); root.traverse(o => { for (const m of [].concat(o.material ?? [])) if (m && !seen.has(m)) { seen.add(m); fogScale(m, G.fogK); } }); }   // look-dev 3 opt-in: the haze on the Giant x fogK
+  if (G.faceLight) { const FL = G.faceLight, hp = g.bones.head.getWorldPosition(new T.Vector3()), D2 = Math.PI / 180, az = (FL.az ?? 0) * D2, el = (FL.el ?? 45) * D2, tgt = new T.Object3D(); tgt.position.copy(hp); scene.add(tgt);   // look-dev 3 opt-in: B faces: a cool KEY from above (el deg) in front + a FILL (fill x key) low from the other side, world-fixed
+    const key = new T.DirectionalLight(FL.color ?? '#d6e6ff', FL.i ?? 2); key.position.copy(hp).add(new T.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(200)); key.target = tgt; key.name = 'giantFaceKey';
+    const fill = new T.DirectionalLight(FL.color ?? '#d6e6ff', (FL.i ?? 2) * (FL.fill ?? .3)); fill.position.copy(hp).add(new T.Vector3(-Math.sin(az + .9), .25, Math.cos(az + .9)).multiplyScalar(200)); fill.target = tgt; fill.name = 'giantFaceFill'; scene.add(key, fill); }
   if (G.skyGlow) { const hp = g.bones.head.getWorldPosition(new T.Vector3()); scene.userData.skyGlowAt = hp.add(new T.Vector3(0, (G.skyGlow.up ?? 0) * scale, 0)); }   // engine/cinelook spec.skyGlow centres its sky band here
   const av = G.avalanche ? IG.createAvalanche(g, G.avalanche) : null; if (av) g.root.add(av.group);
   const chestAt = G.birds?.chestRay ? (() => { const cr = G.birds.chestRay, ch = g.bones.chest.getWorldPosition(new T.Vector3()).add(new T.Vector3(0, (cr.up ?? 0) * scale, 0)), f = new T.Vector3(...cr.from); return f.clone().add(ch.sub(f).normalize().multiplyScalar(cr.d)).toArray(); })() : null;   // birds placed on the camera -> chest ray

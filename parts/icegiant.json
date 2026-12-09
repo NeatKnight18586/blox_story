@@ -682,10 +682,10 @@
   },
   "tired": {
    "eye": "#3a6fb0",
-   "eyeK": 2.2,
+   "eyeK": 1.4,
    "halo": 0.35,
-   "browDrop": 0.02,
-   "browPitch": 6,
+   "browDrop": 0.06,
+   "browPitch": 12,
    "jaw": 0,
    "smile": 0,
    "cheek": -0.02,

@@ -13,10 +13,11 @@
  "grade": "clear",
  "look4": "blueHour",
  "look": "blueHour",
- "note": "Sunset Giant look-dev 2 A (turntable) + B (faces): giantStage blue hour, giant scale 8.",
+ "note": "Sunset Giant look-dev 3 A (turntable, plain blue-hour sky) + B (faces, cool key 45 deg + 30 % fill): giantStage blue hour, giant scale 8.",
  "location": "giantStage",
  "skyDist": 760,
  "cast": {},
+ "clouds": false,
  "giant": {
   "scale": 8,
   "at": [
@@ -26,7 +27,14 @@
   ],
   "anim": "idle",
   "t0": 1.2,
-  "face": "neutral"
+  "face": "neutral",
+  "faceLight": {
+   "color": "#d6e6ff",
+   "i": 5,
+   "el": 45,
+   "az": 0,
+   "fill": 0.3
+  }
  },
  "shots": [
   {
@@ -111,7 +119,7 @@
     "position": [
      0,
      24,
-     150
+     128
     ],
     "target": [
      0,
@@ -124,7 +132,7 @@
     "position": [
      0,
      24,
-     150
+     128
     ],
     "target": [
      0,

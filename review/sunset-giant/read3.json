@@ -1,0 +1,1619 @@
+{
+ "note": "Sunset Giant look-dev 3: scripts/v2/giantread.py on frame C (camera C unchanged) per ladder step, 390 px wide. C0 = review/sunset-giant/frame0-2.png (farm) read with masks rendered locally from the same spec (local render = farm within 0.02/255). Each step lists every attempt; the KEPT one is the row tile.",
+ "steps": {
+  "C0": {
+   "name": "baseline (farm frame0-2)",
+   "decision": "BASE",
+   "read": {
+    "M1": {
+     "face": 0.1019,
+     "global": 0.1764,
+     "ratio": 0.577,
+     "pass": false
+    },
+    "M2": {
+     "eye": 0.985,
+     "p99": 0.8522,
+     "pass": true
+    },
+    "M3": {
+     "giant": 0.4282,
+     "ring": 0.6075,
+     "diff": 0.1794,
+     "pass": true
+    },
+    "M4": {
+     "plaza": 0.6232,
+     "giantLit": 0.6267,
+     "ratio": 0.994,
+     "pass": true
+    },
+    "M5": {
+     "peaks": 11,
+     "top2": [
+      [
+       301,
+       48.7
+      ],
+      [
+       96,
+       50.7
+      ]
+     ],
+     "centre": 196.0,
+     "catEars": true,
+     "pass": false
+    },
+    "M6": {
+     "clusters": [
+      [
+       0.311,
+       0.249
+      ],
+      [
+       0.355,
+       0.594
+      ],
+      [
+       0.503,
+       0.064
+      ],
+      [
+       0.648,
+       0.093
+      ]
+     ],
+     "big": 4,
+     "minGap": 0.044,
+     "pass": false
+    },
+    "M7": {
+     "birds": 8,
+     "min": 14.2,
+     "pass": true
+    },
+    "passed": 4
+   },
+   "gates": {
+    "aboveRidgeShare": 0.215,
+    "unoccluded": 0.9232,
+    "pass": {
+     "share": true,
+     "unoccluded": true,
+     "clearance": true,
+     "aboveRidge20": true,
+     "realAssets": true
+    },
+    "source": "gates2.json (farm)"
+   }
+  },
+  "C1": {
+   "name": "FACE",
+   "decision": "KEPT",
+   "read": {
+    "M1": {
+     "face": 0.1042,
+     "global": 0.1764,
+     "ratio": 0.591,
+     "pass": false
+    },
+    "M2": {
+     "eye": 0.9874,
+     "p99": 0.8541,
+     "pass": true
+    },
+    "M3": {
+     "giant": 0.4281,
+     "ring": 0.6075,
+     "diff": 0.1795,
+     "pass": true
+    },
+    "M4": {
+     "plaza": 0.6232,
+     "giantLit": 0.6243,
+     "ratio": 0.998,
+     "pass": true
+    },
+    "M5": {
+     "peaks": 11,
+     "top2": [
+      [
+       301,
+       48.7
+      ],
+      [
+       96,
+       50.7
+      ]
+     ],
+     "centre": 195.5,
+     "catEars": true,
+     "pass": false
+    },
+    "M6": {
+     "clusters": [
+      [
+       0.316,
+       0.257
+      ],
+      [
+       0.359,
+       0.609
+      ],
+      [
+       0.552,
+       0.096
+      ],
+      [
+       0.766,
+       0.039
+      ]
+     ],
+     "big": 3,
+     "minGap": 0.044,
+     "pass": false
+    },
+    "M7": {
+     "birds": 8,
+     "min": 14.2,
+     "pass": true
+    },
+    "passed": 4
+   },
+   "gates": {
+    "aboveRidgeShare": 0.215,
+    "unoccluded": 0.9232,
+    "pass": {
+     "share": true,
+     "unoccluded": true,
+     "clearance": true,
+     "aboveRidge20": true,
+     "realAssets": true
+    }
+   },
+   "attempts": {
+    "C1a": {
+     "read": {
+      "M1": {
+       "face": 0.0877,
+       "global": 0.1781,
+       "ratio": 0.493,
+       "pass": false
+      },
+      "M2": {
+       "eye": 0.8215,
+       "p99": 0.8475,
+       "pass": false
+      },
+      "M3": {
+       "giant": 0.4153,
+       "ring": 0.6075,
+       "diff": 0.1922,
+       "pass": true
+      },
+      "M4": {
+       "plaza": 0.6232,
+       "giantLit": 0.6156,
+       "ratio": 1.012,
+       "pass": false
+      },
+      "M5": {
+       "peaks": 11,
+       "top2": [
+        [
+         301,
+         48.7
+        ],
+        [
+         96,
+         50.7
+        ]
+       ],
+       "centre": 195.5,
+       "catEars": true,
+       "pass": false
+      },
+      "M6": {
+       "clusters": [
+        [
+         0.301,
+         0.285
+        ],
+        [
+         0.341,
+         0.618
+        ],
+        [
+         0.548,
+         0.072
+        ],
+        [
+         0.738,
+         0.025
+        ]
+       ],
+       "big": 3,
+       "minGap": 0.04,
+       "pass": false
+      },
+      "M7": {
+       "birds": 8,
+       "min": 14.2,
+       "pass": true
+      },
+      "passed": 2
+     },
+     "gates": {
+      "aboveRidgeShare": 0.215,
+      "unoccluded": 0.9232,
+      "pass": {
+       "share": true,
+       "unoccluded": true,
+       "clearance": true,
+       "aboveRidge20": true,
+       "realAssets": true
+      }
+     }
+    },
+    "C1b": {
+     "read": {
+      "M1": {
+       "face": 0.1042,
+       "global": 0.1764,
+       "ratio": 0.591,
+       "pass": false
+      },
+      "M2": {
+       "eye": 0.9874,
+       "p99": 0.8541,
+       "pass": true
+      },
+      "M3": {
+       "giant": 0.4281,
+       "ring": 0.6075,
+       "diff": 0.1795,
+       "pass": true
+      },
+      "M4": {
+       "plaza": 0.6232,
+       "giantLit": 0.6243,
+       "ratio": 0.998,
+       "pass": true
+      },
+      "M5": {
+       "peaks": 11,
+       "top2": [
+        [
+         301,
+         48.7
+        ],
+        [
+         96,
+         50.7
+        ]
+       ],
+       "centre": 195.5,
+       "catEars": true,
+       "pass": false
+      },
+      "M6": {
+       "clusters": [
+        [
+         0.316,
+         0.257
+        ],
+        [
+         0.359,
+         0.609
+        ],
+        [
+         0.552,
+         0.096
+        ],
+        [
+         0.766,
+         0.039
+        ]
+       ],
+       "big": 3,
+       "minGap": 0.044,
+       "pass": false
+      },
+      "M7": {
+       "birds": 8,
+       "min": 14.2,
+       "pass": true
+      },
+      "passed": 4
+     },
+     "gates": {
+      "aboveRidgeShare": 0.215,
+      "unoccluded": 0.9232,
+      "pass": {
+       "share": true,
+       "unoccluded": true,
+       "clearance": true,
+       "aboveRidge20": true,
+       "realAssets": true
+      }
+     }
+    }
+   }
+  },
+  "C2": {
+   "name": "SILHOUETTE",
+   "decision": "KEPT",
+   "read": {
+    "M1": {
+     "face": 0.0975,
+     "global": 0.1753,
+     "ratio": 0.556,
+     "pass": false
+    },
+    "M2": {
+     "eye": 0.9874,
+     "p99": 0.8541,
+     "pass": true
+    },
+    "M3": {
+     "giant": 0.4253,
+     "ring": 0.6217,
+     "diff": 0.1964,
+     "pass": true
+    },
+    "M4": {
+     "plaza": 0.6232,
+     "giantLit": 0.6202,
+     "ratio": 1.005,
+     "pass": false
+    },
+    "M5": {
+     "peaks": 12,
+     "top2": [
+      [
+       193,
+       92.0
+      ],
+      [
+       278,
+       94.0
+      ]
+     ],
+     "centre": 195.5,
+     "catEars": false,
+     "pass": false
+    },
+    "M6": {
+     "clusters": [
+      [
+       0.314,
+       0.242
+      ],
+      [
+       0.355,
+       0.598
+      ],
+      [
+       0.49,
+       0.077
+      ],
+      [
+       0.649,
+       0.083
+      ]
+     ],
+     "big": 4,
+     "minGap": 0.041,
+     "pass": false
+    },
+    "M7": {
+     "birds": 8,
+     "min": 14.2,
+     "pass": true
+    },
+    "passed": 3
+   },
+   "gates": {
+    "aboveRidgeShare": 0.1953,
+    "unoccluded": 0.9161,
+    "pass": {
+     "share": true,
+     "unoccluded": true,
+     "clearance": true,
+     "aboveRidge20": false,
+     "realAssets": true
+    }
+   },
+   "attempts": {
+    "C2a": {
+     "read": {
+      "M1": {
+       "face": 0.0961,
+       "global": 0.1748,
+       "ratio": 0.55,
+       "pass": false
+      },
+      "M2": {
+       "eye": 0.9874,
+       "p99": 0.8541,
+       "pass": true
+      },
+      "M3": {
+       "giant": 0.4224,
+       "ring": 0.6281,
+       "diff": 0.2057,
+       "pass": true
+      },
+      "M4": {
+       "plaza": 0.6232,
+       "giantLit": 0.6133,
+       "ratio": 1.016,
+       "pass": false
+      },
+      "M5": {
+       "peaks": 11,
+       "top2": [
+        [
+         193,
+         92.0
+        ],
+        [
+         252,
+         119.0
+        ]
+       ],
+       "centre": 195.5,
+       "catEars": false,
+       "pass": false
+      },
+      "M6": {
+       "clusters": [
+        [
+         0.314,
+         0.239
+        ],
+        [
+         0.354,
+         0.586
+        ],
+        [
+         0.47,
+         0.079
+        ],
+        [
+         0.632,
+         0.096
+        ]
+       ],
+       "big": 4,
+       "minGap": 0.04,
+       "pass": false
+      },
+      "M7": {
+       "birds": 8,
+       "min": 14.2,
+       "pass": true
+      },
+      "passed": 3
+     },
+     "gates": {
+      "aboveRidgeShare": 0.1857,
+      "unoccluded": 0.9121,
+      "pass": {
+       "share": true,
+       "unoccluded": true,
+       "clearance": true,
+       "aboveRidge20": false,
+       "realAssets": true
+      }
+     }
+    },
+    "C2b": {
+     "read": {
+      "M1": {
+       "face": 0.0975,
+       "global": 0.1753,
+       "ratio": 0.556,
+       "pass": false
+      },
+      "M2": {
+       "eye": 0.9874,
+       "p99": 0.8541,
+       "pass": true
+      },
+      "M3": {
+       "giant": 0.4253,
+       "ring": 0.6217,
+       "diff": 0.1964,
+       "pass": true
+      },
+      "M4": {
+       "plaza": 0.6232,
+       "giantLit": 0.6202,
+       "ratio": 1.005,
+       "pass": false
+      },
+      "M5": {
+       "peaks": 12,
+       "top2": [
+        [
+         193,
+         92.0
+        ],
+        [
+         278,
+         94.0
+        ]
+       ],
+       "centre": 195.5,
+       "catEars": false,
+       "pass": false
+      },
+      "M6": {
+       "clusters": [
+        [
+         0.314,
+         0.242
+        ],
+        [
+         0.355,
+         0.598
+        ],
+        [
+         0.49,
+         0.077
+        ],
+        [
+         0.649,
+         0.083
+        ]
+       ],
+       "big": 4,
+       "minGap": 0.041,
+       "pass": false
+      },
+      "M7": {
+       "birds": 8,
+       "min": 14.2,
+       "pass": true
+      },
+      "passed": 3
+     },
+     "gates": {
+      "aboveRidgeShare": 0.1953,
+      "unoccluded": 0.9161,
+      "pass": {
+       "share": true,
+       "unoccluded": true,
+       "clearance": true,
+       "aboveRidge20": false,
+       "realAssets": true
+      }
+     }
+    }
+   }
+  },
+  "C3": {
+   "name": "SNOW COAT",
+   "decision": "KEPT",
+   "read": {
+    "M1": {
+     "face": 0.0995,
+     "global": 0.175,
+     "ratio": 0.568,
+     "pass": false
+    },
+    "M2": {
+     "eye": 0.9874,
+     "p99": 0.8541,
+     "pass": true
+    },
+    "M3": {
+     "giant": 0.4303,
+     "ring": 0.6212,
+     "diff": 0.1909,
+     "pass": true
+    },
+    "M4": {
+     "plaza": 0.6232,
+     "giantLit": 0.6276,
+     "ratio": 0.993,
+     "pass": true
+    },
+    "M5": {
+     "peaks": 12,
+     "top2": [
+      [
+       193,
+       92.0
+      ],
+      [
+       278,
+       94.0
+      ]
+     ],
+     "centre": 195.5,
+     "catEars": false,
+     "pass": false
+    },
+    "M6": {
+     "clusters": [
+      [
+       0.318,
+       0.279
+      ],
+      [
+       0.361,
+       0.578
+      ],
+      [
+       0.561,
+       0.118
+      ],
+      [
+       0.767,
+       0.026
+      ]
+     ],
+     "big": 3,
+     "minGap": 0.042,
+     "pass": false
+    },
+    "M7": {
+     "birds": 8,
+     "min": 14.2,
+     "pass": true
+    },
+    "passed": 4
+   },
+   "gates": {
+    "aboveRidgeShare": 0.1981,
+    "unoccluded": 0.9172,
+    "pass": {
+     "share": true,
+     "unoccluded": true,
+     "clearance": true,
+     "aboveRidge20": false,
+     "realAssets": true
+    }
+   },
+   "attempts": {
+    "C3a": {
+     "read": {
+      "M1": {
+       "face": 0.1042,
+       "global": 0.1745,
+       "ratio": 0.597,
+       "pass": false
+      },
+      "M2": {
+       "eye": 0.9876,
+       "p99": 0.854,
+       "pass": true
+      },
+      "M3": {
+       "giant": 0.4356,
+       "ring": 0.618,
+       "diff": 0.1824,
+       "pass": true
+      },
+      "M4": {
+       "plaza": 0.6232,
+       "giantLit": 0.6256,
+       "ratio": 0.996,
+       "pass": true
+      },
+      "M5": {
+       "peaks": 12,
+       "top2": [
+        [
+         208,
+         80.0
+        ],
+        [
+         278,
+         94.0
+        ]
+       ],
+       "centre": 195.5,
+       "catEars": false,
+       "pass": false
+      },
+      "M6": {
+       "clusters": [
+        [
+         0.315,
+         0.235
+        ],
+        [
+         0.356,
+         0.539
+        ],
+        [
+         0.504,
+         0.133
+        ],
+        [
+         0.642,
+         0.094
+        ]
+       ],
+       "big": 4,
+       "minGap": 0.041,
+       "pass": false
+      },
+      "M7": {
+       "birds": 8,
+       "min": 14.2,
+       "pass": true
+      },
+      "passed": 4
+     },
+     "gates": {
+      "aboveRidgeShare": 0.2038,
+      "unoccluded": 0.9193,
+      "pass": {
+       "share": true,
+       "unoccluded": true,
+       "clearance": true,
+       "aboveRidge20": true,
+       "realAssets": true
+      }
+     }
+    },
+    "C3b": {
+     "read": {
+      "M1": {
+       "face": 0.0995,
+       "global": 0.175,
+       "ratio": 0.568,
+       "pass": false
+      },
+      "M2": {
+       "eye": 0.9874,
+       "p99": 0.8541,
+       "pass": true
+      },
+      "M3": {
+       "giant": 0.4303,
+       "ring": 0.6212,
+       "diff": 0.1909,
+       "pass": true
+      },
+      "M4": {
+       "plaza": 0.6232,
+       "giantLit": 0.6276,
+       "ratio": 0.993,
+       "pass": true
+      },
+      "M5": {
+       "peaks": 12,
+       "top2": [
+        [
+         193,
+         92.0
+        ],
+        [
+         278,
+         94.0
+        ]
+       ],
+       "centre": 195.5,
+       "catEars": false,
+       "pass": false
+      },
+      "M6": {
+       "clusters": [
+        [
+         0.318,
+         0.279
+        ],
+        [
+         0.361,
+         0.578
+        ],
+        [
+         0.561,
+         0.118
+        ],
+        [
+         0.767,
+         0.026
+        ]
+       ],
+       "big": 3,
+       "minGap": 0.042,
+       "pass": false
+      },
+      "M7": {
+       "birds": 8,
+       "min": 14.2,
+       "pass": true
+      },
+      "passed": 4
+     },
+     "gates": {
+      "aboveRidgeShare": 0.1981,
+      "unoccluded": 0.9172,
+      "pass": {
+       "share": true,
+       "unoccluded": true,
+       "clearance": true,
+       "aboveRidge20": false,
+       "realAssets": true
+      }
+     }
+    }
+   }
+  },
+  "C4": {
+   "name": "VALUE",
+   "decision": "KEPT",
+   "read": {
+    "M1": {
+     "face": 0.12,
+     "global": 0.1773,
+     "ratio": 0.677,
+     "pass": false
+    },
+    "M2": {
+     "eye": 0.9887,
+     "p99": 0.8564,
+     "pass": true
+    },
+    "M3": {
+     "giant": 0.3619,
+     "ring": 0.6244,
+     "diff": 0.2625,
+     "pass": true
+    },
+    "M4": {
+     "plaza": 0.5705,
+     "giantLit": 0.6033,
+     "ratio": 0.946,
+     "pass": true
+    },
+    "M5": {
+     "peaks": 12,
+     "top2": [
+      [
+       193,
+       92.0
+      ],
+      [
+       278,
+       94.0
+      ]
+     ],
+     "centre": 195.5,
+     "catEars": false,
+     "pass": false
+    },
+    "M6": {
+     "clusters": [
+      [
+       0.239,
+       0.336
+      ],
+      [
+       0.283,
+       0.518
+      ],
+      [
+       0.502,
+       0.092
+      ],
+      [
+       0.683,
+       0.055
+      ]
+     ],
+     "big": 3,
+     "minGap": 0.044,
+     "pass": false
+    },
+    "M7": {
+     "birds": 8,
+     "min": 14.2,
+     "pass": true
+    },
+    "passed": 4
+   },
+   "gates": {
+    "aboveRidgeShare": 0.1981,
+    "unoccluded": 0.9172,
+    "pass": {
+     "share": true,
+     "unoccluded": true,
+     "clearance": true,
+     "aboveRidge20": false,
+     "realAssets": true
+    }
+   },
+   "attempts": {
+    "C4a": {
+     "read": {
+      "M1": {
+       "face": 0.12,
+       "global": 0.1773,
+       "ratio": 0.677,
+       "pass": false
+      },
+      "M2": {
+       "eye": 0.9887,
+       "p99": 0.8564,
+       "pass": true
+      },
+      "M3": {
+       "giant": 0.3619,
+       "ring": 0.6244,
+       "diff": 0.2625,
+       "pass": true
+      },
+      "M4": {
+       "plaza": 0.5705,
+       "giantLit": 0.6033,
+       "ratio": 0.946,
+       "pass": true
+      },
+      "M5": {
+       "peaks": 12,
+       "top2": [
+        [
+         193,
+         92.0
+        ],
+        [
+         278,
+         94.0
+        ]
+       ],
+       "centre": 195.5,
+       "catEars": false,
+       "pass": false
+      },
+      "M6": {
+       "clusters": [
+        [
+         0.239,
+         0.336
+        ],
+        [
+         0.283,
+         0.518
+        ],
+        [
+         0.502,
+         0.092
+        ],
+        [
+         0.683,
+         0.055
+        ]
+       ],
+       "big": 3,
+       "minGap": 0.044,
+       "pass": false
+      },
+      "M7": {
+       "birds": 8,
+       "min": 14.2,
+       "pass": true
+      },
+      "passed": 4
+     },
+     "gates": {
+      "aboveRidgeShare": 0.1981,
+      "unoccluded": 0.9172,
+      "pass": {
+       "share": true,
+       "unoccluded": true,
+       "clearance": true,
+       "aboveRidge20": false,
+       "realAssets": true
+      }
+     }
+    }
+   }
+  },
+  "C5": {
+   "name": "FX",
+   "decision": "KEPT",
+   "read": {
+    "M1": {
+     "face": 0.1179,
+     "global": 0.1779,
+     "ratio": 0.663,
+     "pass": false
+    },
+    "M2": {
+     "eye": 0.9887,
+     "p99": 0.8578,
+     "pass": true
+    },
+    "M3": {
+     "giant": 0.3805,
+     "ring": 0.6221,
+     "diff": 0.2417,
+     "pass": true
+    },
+    "M4": {
+     "plaza": 0.5705,
+     "giantLit": 0.6515,
+     "ratio": 0.876,
+     "pass": true
+    },
+    "M5": {
+     "peaks": 12,
+     "top2": [
+      [
+       193,
+       92.0
+      ],
+      [
+       278,
+       94.0
+      ]
+     ],
+     "centre": 195.5,
+     "catEars": false,
+     "pass": false
+    },
+    "M6": {
+     "clusters": [
+      [
+       0.233,
+       0.282
+      ],
+      [
+       0.279,
+       0.56
+      ],
+      [
+       0.457,
+       0.084
+      ],
+      [
+       0.647,
+       0.074
+      ]
+     ],
+     "big": 4,
+     "minGap": 0.046,
+     "pass": false
+    },
+    "M7": {
+     "birds": 5,
+     "min": 15.4,
+     "pass": true
+    },
+    "passed": 4
+   },
+   "gates": {
+    "aboveRidgeShare": 0.1948,
+    "unoccluded": 0.9017,
+    "pass": {
+     "share": true,
+     "unoccluded": true,
+     "clearance": true,
+     "aboveRidge20": false,
+     "realAssets": true
+    }
+   },
+   "attempts": {
+    "C5a": {
+     "read": {
+      "M1": {
+       "face": 0.1308,
+       "global": 0.18,
+       "ratio": 0.727,
+       "pass": false
+      },
+      "M2": {
+       "eye": 0.9887,
+       "p99": 0.8647,
+       "pass": true
+      },
+      "M3": {
+       "giant": 0.4122,
+       "ring": 0.6229,
+       "diff": 0.2107,
+       "pass": true
+      },
+      "M4": {
+       "plaza": 0.5705,
+       "giantLit": 0.7291,
+       "ratio": 0.783,
+       "pass": true
+      },
+      "M5": {
+       "peaks": 12,
+       "top2": [
+        [
+         193,
+         92.0
+        ],
+        [
+         278,
+         94.0
+        ]
+       ],
+       "centre": 195.5,
+       "catEars": false,
+       "pass": false
+      },
+      "M6": {
+       "clusters": [
+        [
+         0.26,
+         0.767
+        ],
+        [
+         0.38,
+         0.098
+        ],
+        [
+         0.561,
+         0.103
+        ],
+        [
+         0.781,
+         0.032
+        ]
+       ],
+       "big": 3,
+       "minGap": 0.12,
+       "pass": true
+      },
+      "M7": {
+       "birds": 6,
+       "min": 6.8,
+       "pass": false
+      },
+      "passed": 4
+     },
+     "gates": {
+      "aboveRidgeShare": 0.1975,
+      "unoccluded": 0.9144,
+      "pass": {
+       "share": true,
+       "unoccluded": true,
+       "clearance": true,
+       "aboveRidge20": false,
+       "realAssets": true
+      }
+     }
+    },
+    "C5b": {
+     "read": {
+      "M1": {
+       "face": 0.1175,
+       "global": 0.178,
+       "ratio": 0.66,
+       "pass": false
+      },
+      "M2": {
+       "eye": 0.9887,
+       "p99": 0.8578,
+       "pass": true
+      },
+      "M3": {
+       "giant": 0.3799,
+       "ring": 0.6221,
+       "diff": 0.2422,
+       "pass": true
+      },
+      "M4": {
+       "plaza": 0.5705,
+       "giantLit": 0.6504,
+       "ratio": 0.877,
+       "pass": true
+      },
+      "M5": {
+       "peaks": 12,
+       "top2": [
+        [
+         193,
+         92.0
+        ],
+        [
+         278,
+         94.0
+        ]
+       ],
+       "centre": 195.5,
+       "catEars": false,
+       "pass": false
+      },
+      "M6": {
+       "clusters": [
+        [
+         0.232,
+         0.287
+        ],
+        [
+         0.278,
+         0.555
+        ],
+        [
+         0.453,
+         0.085
+        ],
+        [
+         0.648,
+         0.073
+        ]
+       ],
+       "big": 4,
+       "minGap": 0.047,
+       "pass": false
+      },
+      "M7": {
+       "birds": 6,
+       "min": 15.1,
+       "pass": true
+      },
+      "passed": 4
+     },
+     "gates": {
+      "aboveRidgeShare": 0.1939,
+      "unoccluded": 0.8977,
+      "pass": {
+       "share": true,
+       "unoccluded": false,
+       "clearance": true,
+       "aboveRidge20": false,
+       "realAssets": true
+      }
+     }
+    },
+    "C5c": {
+     "read": {
+      "M1": {
+       "face": 0.1179,
+       "global": 0.1779,
+       "ratio": 0.663,
+       "pass": false
+      },
+      "M2": {
+       "eye": 0.9887,
+       "p99": 0.8578,
+       "pass": true
+      },
+      "M3": {
+       "giant": 0.3805,
+       "ring": 0.6221,
+       "diff": 0.2417,
+       "pass": true
+      },
+      "M4": {
+       "plaza": 0.5705,
+       "giantLit": 0.6515,
+       "ratio": 0.876,
+       "pass": true
+      },
+      "M5": {
+       "peaks": 12,
+       "top2": [
+        [
+         193,
+         92.0
+        ],
+        [
+         278,
+         94.0
+        ]
+       ],
+       "centre": 195.5,
+       "catEars": false,
+       "pass": false
+      },
+      "M6": {
+       "clusters": [
+        [
+         0.233,
+         0.282
+        ],
+        [
+         0.279,
+         0.56
+        ],
+        [
+         0.457,
+         0.084
+        ],
+        [
+         0.647,
+         0.074
+        ]
+       ],
+       "big": 4,
+       "minGap": 0.046,
+       "pass": false
+      },
+      "M7": {
+       "birds": 5,
+       "min": 15.4,
+       "pass": true
+      },
+      "passed": 4
+     },
+     "gates": {
+      "aboveRidgeShare": 0.1948,
+      "unoccluded": 0.9017,
+      "pass": {
+       "share": true,
+       "unoccluded": true,
+       "clearance": true,
+       "aboveRidge20": false,
+       "realAssets": true
+      }
+     }
+    }
+   }
+  },
+  "C-final": {
+   "name": "all kept + step 3",
+   "decision": "FINAL",
+   "read": {
+    "M1": {
+     "face": 0.1176,
+     "global": 0.1719,
+     "ratio": 0.684,
+     "pass": false
+    },
+    "M2": {
+     "eye": 0.9887,
+     "p99": 0.8842,
+     "pass": true
+    },
+    "M3": {
+     "giant": 0.3832,
+     "ring": 0.6222,
+     "diff": 0.2389,
+     "pass": true
+    },
+    "M4": {
+     "plaza": 0.6064,
+     "giantLit": 0.6524,
+     "ratio": 0.929,
+     "pass": true
+    },
+    "M5": {
+     "peaks": 12,
+     "top2": [
+      [
+       193,
+       92.0
+      ],
+      [
+       278,
+       94.0
+      ]
+     ],
+     "centre": 195.5,
+     "catEars": false,
+     "pass": false
+    },
+    "M6": {
+     "clusters": [
+      [
+       0.233,
+       0.269
+      ],
+      [
+       0.28,
+       0.573
+      ],
+      [
+       0.458,
+       0.084
+      ],
+      [
+       0.647,
+       0.074
+      ]
+     ],
+     "big": 4,
+     "minGap": 0.048,
+     "pass": false
+    },
+    "M7": {
+     "birds": 5,
+     "min": 15.4,
+     "pass": true
+    },
+    "passed": 4
+   },
+   "gates": {
+    "aboveRidgeShare": 0.1948,
+    "unoccluded": 0.9017,
+    "pass": {
+     "share": true,
+     "unoccluded": true,
+     "clearance": true,
+     "aboveRidge20": false,
+     "realAssets": true
+    }
+   }
+  }
+ },
+ "B": {
+  "B1-neutral": {
+   "M6": {
+    "clusters": [
+     [
+      0.266,
+      0.435
+     ],
+     [
+      0.427,
+      0.304
+     ],
+     [
+      0.624,
+      0.13
+     ],
+     [
+      0.893,
+      0.13
+     ]
+    ],
+    "big": 4,
+    "minGap": 0.162,
+    "pass": true
+   },
+   "M1": {
+    "face": 0.2179,
+    "global": 0.2435,
+    "ratio": 0.895,
+    "pass": false
+   }
+  },
+  "B2-tired": {
+   "M6": {
+    "clusters": [
+     [
+      0.288,
+      0.375
+     ],
+     [
+      0.455,
+      0.268
+     ],
+     [
+      0.63,
+      0.163
+     ],
+     [
+      0.906,
+      0.194
+     ]
+    ],
+    "big": 4,
+    "minGap": 0.168,
+    "pass": true
+   },
+   "M1": {
+    "face": 0.2355,
+    "global": 0.2333,
+    "ratio": 1.01,
+    "pass": false
+   }
+  },
+  "B3-kind": {
+   "M6": {
+    "clusters": [
+     [
+      0.378,
+      0.245
+     ],
+     [
+      0.537,
+      0.302
+     ],
+     [
+      0.728,
+      0.243
+     ],
+     [
+      0.927,
+      0.211
+     ]
+    ],
+    "big": 4,
+    "minGap": 0.158,
+    "pass": true
+   },
+   "M1": {
+    "face": 0.2046,
+    "global": 0.198,
+    "ratio": 1.033,
+    "pass": false
+   }
+  }
+ },
+ "gates": {
+  "A1-front": {
+   "share": 0.3061,
+   "unoccluded": 0.9223,
+   "pass": {
+    "share": true,
+    "unoccluded": true,
+    "clearance": true,
+    "realAssets": true
+   }
+  },
+  "A2-34": {
+   "share": 0.3228,
+   "unoccluded": 0.9161,
+   "pass": {
+    "share": true,
+    "unoccluded": true,
+    "clearance": true,
+    "realAssets": true
+   }
+  },
+  "A3-side": {
+   "share": 0.275,
+   "unoccluded": 0.9373,
+   "pass": {
+    "share": true,
+    "unoccluded": true,
+    "clearance": true,
+    "realAssets": true
+   }
+  },
+  "A4-back": {
+   "share": 0.2951,
+   "unoccluded": 0.9044,
+   "pass": {
+    "share": true,
+    "unoccluded": true,
+    "clearance": true,
+    "realAssets": true
+   }
+  },
+  "B1-neutral": {
+   "share": 0.6732,
+   "unoccluded": 1,
+   "pass": {
+    "share": true,
+    "unoccluded": true,
+    "clearance": true,
+    "realAssets": true
+   }
+  },
+  "B2-tired": {
+   "share": 0.6732,
+   "unoccluded": 1,
+   "pass": {
+    "share": true,
+    "unoccluded": true,
+    "clearance": true,
+    "realAssets": true
+   }
+  },
+  "B3-kind": {
+   "share": 0.6737,
+   "unoccluded": 1,
+   "pass": {
+    "share": true,
+    "unoccluded": true,
+    "clearance": true,
+    "realAssets": true
+   }
+  },
+  "C-frame0": {
+   "share": 0.4013,
+   "unoccluded": 0.6893,
+   "pass": {
+    "share": true,
+    "unoccluded": true,
+    "clearance": true,
+    "aboveRidge20": false,
+    "realAssets": true
+   }
+  }
+ }
+}

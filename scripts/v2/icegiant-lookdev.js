@@ -23,9 +23,9 @@ const shot = (id, c, extra = {}) => ({id, frames: 24, duration: 1, size: 'ws', m
 // A + B: the stage (open snowy ground) at BLUE HOUR, giant 8 studs per model unit (≈ 48 studs to the peak tops), turntable by giantYaw, faces by giantFace
 // (eye ≈ model (0, 3.86, 2.21) in the hunched pose → world (0, 32.5, 17.7) at scale 8; B = a 3/4-front close-up from a little below)
 const S = 8, TT = [['A1-front', 0], ['A2-34', 40], ['A3-side', 90], ['A4-back', 180]];
-const stage = {...base, note: 'Sunset Giant look-dev 2 A (turntable) + B (faces): giantStage blue hour, giant scale 8.', location: 'giantStage', skyDist: 760, cast: {},
-  giant: {scale: S, at: [0, 0, 0], anim: 'idle', t0: 1.2, face: 'neutral'},
-  shots: [...TT.map(([id]) => shot(id, cam([0, 24, 150], [0, 23, 0], 34))),
+const stage = {...base, note: 'Sunset Giant look-dev 3 A (turntable, plain blue-hour sky) + B (faces, cool key 45 deg + 30 % fill): giantStage blue hour, giant scale 8.', location: 'giantStage', skyDist: 760, cast: {}, clouds: false,
+  giant: {scale: S, at: [0, 0, 0], anim: 'idle', t0: 1.2, face: 'neutral', faceLight: {color: '#d6e6ff', i: 5, el: 45, az: 0, fill: .3}},
+  shots: [...TT.map(([id]) => shot(id, cam([0, 24, id === 'A3-side' ? +(arg('--a3d', 128)) : 150], [0, 23, 0], 34))),   // look-dev 3: A3 side moved in until share >= .25
     ...['B1-neutral', 'B2-tired', 'B3-kind'].map(id => shot(id, cam([12, 28.5, 72], [0, 30.2, 17.7], 30), {size: 'ws'}))],
   worldState: {giantYaw: [...TT.map(([, y], i) => [i + .01, y]), [4.01, 0]], giantFace: [[0, 'neutral'], [4.01, 'neutral'], [5.01, 'tired'], [6.01, 'kind']], giantT: [[0, 1.2]]}};
 
@@ -44,7 +44,8 @@ const GS_ = +((tan(E_TOP) - tan(E_RIDGE)) * DG / (TOP - CUT)).toFixed(2), GY = +
 const GROOT = at(DG, 0), RIDGE_D = +(arg('--dr', 520)), ridgeH = d => C0[1] + d * tan(E_RIDGE);   // ridge peak height so its top sits on the E_RIDGE line
 const RIDGE = [-1.25, -.9, -.55, -.2, .2, .55, .9, 1.25].map((u, i) => { const lat = u * RIDGE_D * tan(18), d = RIDGE_D + (i % 3 - 1) * 40, h = Math.round(ridgeH(d) * (1 + ((i * 37) % 7 - 3) * .03)); const p = at(d, lat); return {at: [p[0], p[2]], r: Math.round(h * .95), h, seed: 30 + i}; });
 const LMTN = at(RIDGE_D + 40, -.05 * RIDGE_D), LMH = ridgeH(RIDGE_D + 60) * 1.04;
-const kidAt = [[at(16, -3.6), 'LEAD'], [at(21, 0.6), 'LITTLE'], [at(27, -7.0), 'LEAD']], heroAt = at(27, 6.2);
+const kidAt = [[at(16 * 1.3, -3.6 * 1.3), 'LEAD'],   // look-dev 3: the front-left kid 30 % further from the camera
+   [at(21, 0.6), 'LITTLE'], [at(27, -7.0), 'LEAD']], heroAt = at(27, 6.2);
 const kids = kidAt.map(([p, tr], i) => ['kid' + i, tr, p, +(yawTo(p, CAM) + (i - 1) * 18).toFixed(1)]);   // running away from the giant, toward camera
 const heroYaw = +(yawTo(heroAt, GROOT) - 32).toFixed(1);   // back-3/4: faces the giant, turned a little toward the camera side
 const target = at(100, 0, +(C0[1] + 100 * tan(PITCH)).toFixed(1));
@@ -63,7 +64,7 @@ const frame0 = {...base, ...C4, note: 'Sunset Giant look-dev 2 C: FRAME 0 (sunse
       {peak: 8, at: [-1.05, 5.15, .6], dir: [-.18, -.55, .82], side: [1, 0, .2], len: 2.4, w: .65, slide: .6, puff: .4, phase: .2}]},
     // look-dev 3 C5: 6 birds on the beast kit BIRD rig (CINDER's mesh, glow parts stripped, slate), ~150 studs out on the camera -> chest ray
     birds: {n: 5, chestRay: {from: CAM, d: 150, up: .55}, dir: [R0[0], 0, R0[1]], span: 34, rise: 6, size: 11, seed: 3, speed: 5, rig: {preset: 'CINDER', colors: {body: '#3b4556', dark: '#2a3240', pale: '#56627a', bone: '#9aa3b2'}}},
-    iceBlocks: kids.map(([, , p, yaw]) => ({at: p, yaw}))},
+    iceBlocks: kids.map(([, , p, yaw]) => ({at: p, yaw, bevel: .15, bubbles: 26, edge: {pow: 1.5, k: 1}}))},   // look-dev 3: frosted white edges, inner bubbles, .15 bevel
   worldState: {giantT: [[0, 1.2]]},
   shots: [shot('C-frame0', cam(CAM, target, FOV), {size: 'ws'})]};
 { const [dx, dz] = rot([R0[0], R0[1]]); frame0.giant.birds.dir = [dx, 0, dz]; }
