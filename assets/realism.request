@@ -1,1 +1,1 @@
-rig2 giantonly  # RIG-2 prep: giant v2 GLB (giant.py --v2) + report only; the sheet follows in the rig2 run
+rig2 giantonly  # RIG-2 prep 2: giant v2 GLB (H fix, stronger face targets, skinned proxies, bare forearms)

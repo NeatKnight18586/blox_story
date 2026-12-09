@@ -41,13 +41,13 @@ PICK = {'skin': [r'^old_(caucasian|lightskinned|light)_male\b', r'^old_[a-z]+_ma
 # that differ at a glance in silhouette (nose + brow; the beard shape is the kit's hair cards), and a second body take (bodyB morph: broader, leaner)
 MACROS2 = {'gender': 1.0, 'age': .92, 'muscle': .92, 'weight': .62, 'height': .5, 'proportions': .42, 'race': {'caucasian': .55, 'asian': .2, 'african': .25}}
 MACROS2B = {**MACROS2, 'muscle': 1.0, 'weight': .5, 'proportions': .62}
-BASE2 = {'nose/*nose-hump-incr*': .7, 'nose/*nose-trans-in*|nose/*nose-trans-out*': .35, 'nose/*nose-septumangle-decr*|nose/*nose-septumangle-incr*': .6, 'nose/*nose-scale-vert-incr*': .35,
-         'nose/*nose-volume-incr*|nose/*nose-scale-depth-incr*': .45, 'eyes/*r-eye-height1-decr*|eyes/*r-eye-height2-decr*': .6, 'eyes/*l-eye-push1-in*|eyes/*eye-push1-in*': .35,
-         'eyes/*r-eye-push1-in*': .35, 'eyebrows/*eyebrows-trans-forward*|forehead/*forehead-trans-forward*': .4, 'cheek/*cheek-bones-incr*': .3, 'chin/*chin-prominent-incr*|chin/*chin-jutting*': .25}
+BASE2 = {'nose/*nose-hump-incr*': 1.0, 'nose/*nose-trans-in*|nose/*nose-trans-out*': .6, 'nose/*nose-septumangle-decr*|nose/*nose-septumangle-incr*': .9, 'nose/*nose-scale-vert-incr*': .5,
+         'nose/*nose-volume-incr*|nose/*nose-scale-depth-incr*': .7, 'eyes/*r-eye-height1-decr*|eyes/*r-eye-height2-decr*': .9, 'eyes/*l-eye-push1-in*|eyes/*eye-push1-in*': .7,
+         'eyes/*r-eye-push1-in*': .7, 'eyebrows/*eyebrows-trans-forward*|forehead/*forehead-trans-forward*': .7, 'cheek/*cheek-bones-incr*': .3, 'chin/*chin-prominent-incr*|chin/*chin-jutting*': .25}
 VARIANTS2 = {
-    'faceA': {'note': 'boxer: big broken nose bent to his left, heavy low straight brow, broad jaw', 'targets': {'nose/*nose-scale-horiz-incr*': .6, 'nose/*nose-compression-compress*|nose/*nose-flaring-incr*': .5, 'eyebrows/*eyebrows-trans-down*': .55, 'head/*head-scale-horiz-incr*': .25, 'chin/*chin-width-incr*': .4}},
-    'faceB': {'note': 'hawk: long hooked nose (point down), high arched brow, long narrow face', 'targets': {'nose/*nose-curve-convex*|nose/*nose-greek-moregreek*': .9, 'nose/*nose-point-down*|nose/*nose-base-down*': .6, 'nose/*nose-scale-vert-incr*': .5, 'eyebrows/*eyebrows-angle-up*|eyebrows/*eyebrows-trans-up*': .6, 'head/*head-scale-vert-incr*': .35, 'chin/*chin-height-incr*': .3}},
-    'faceC': {'note': 'bulldog: short wide flat nose, bushy jutting brow, wide square jaw, heavy cheeks', 'targets': {'nose/*nose-scale-vert-decr*': .5, 'nose/*nose-width1-incr*|nose/*nose-nostrils-width-incr*': .8, 'eyebrows/*eyebrows-trans-forward*': .6, 'cheek/*cheek-volume-incr*': .6, 'chin/*chin-width-incr*': .6, 'mouth/*mouth-scale-horiz-incr*': .3}},
+    'faceA': {'note': 'boxer: big broken nose bent to his left, heavy low straight brow, broad jaw', 'targets': {'nose/*nose-scale-horiz-incr*': 1.0, 'nose/*nose-compression-compress*|nose/*nose-flaring-incr*': 1.0, 'eyebrows/*eyebrows-trans-down*': 1.0, 'head/*head-scale-horiz-incr*': 1.0, 'chin/*chin-width-incr*': 1.0}},
+    'faceB': {'note': 'hawk: long hooked nose (point down), high arched brow, long narrow face', 'targets': {'nose/*nose-curve-convex*|nose/*nose-greek-moregreek*': 1.0, 'nose/*nose-point-down*|nose/*nose-base-down*': 1.0, 'nose/*nose-scale-vert-incr*': 1.0, 'eyebrows/*eyebrows-angle-up*|eyebrows/*eyebrows-trans-up*': 1.0, 'head/*head-scale-vert-incr*': 1.0, 'chin/*chin-height-incr*': 1.0}},
+    'faceC': {'note': 'bulldog: short wide flat nose, bushy jutting brow, wide square jaw, heavy cheeks', 'targets': {'nose/*nose-scale-vert-decr*': 1.0, 'nose/*nose-width1-incr*|nose/*nose-nostrils-width-incr*': 1.0, 'eyebrows/*eyebrows-trans-forward*': 1.0, 'cheek/*cheek-volume-incr*': 1.0, 'chin/*chin-width-incr*': 1.0, 'mouth/*mouth-scale-horiz-incr*': 1.0}},
 }
 if V2: MACROS, VARIANTS = MACROS2, VARIANTS2
 GREY_HAIR = (.80, .80, .78)     # soft grey-white (beard, brows, hair)
@@ -217,6 +217,9 @@ try:
     else:   # no 'body' group: keep every vertex outside the helper / joint groups
         hl = {i for i, n in vg.items() if re.match(r'(helper|joint|HelperGeometry|JointCubes)', n, re.I)}
         keep = [v.index for v in body.data.vertices if not any(g.group in hl and g.weight > .5 for g in v.groups)]
+    if V2:   # rolled sleeves: the forearm + hand skin stays (the kit cuts the sleeves at the elbow and grows bark plates on the bare forearms)
+        fa = {g.index for g in body.vertex_groups if re.match(r'(lowerarm0[12]|wrist|hand|finger|metacarpal)', g.name)}
+        bare = {v.index for v in body.data.vertices if sum(g.weight for g in v.groups if g.group in fa) > .3}; R['bareForearm'] = len(bare & hidden_under); hidden_under -= bare
     R['skinHiddenUnderClothes'] = len(hidden_under); keep = [i for i in keep if i not in hidden_under]
     if len(keep) < 5000: fail(f'bake: only {len(keep)} body vertices kept (groups: {R["vertexGroups"][:20]})'); raise SystemExit
     bm = bmesh.new(); bm.from_mesh(body.data); ks = set(keep); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.index not in ks], context='VERTS'); bm.to_mesh(body.data); bm.free()
@@ -348,6 +351,31 @@ try:
         if im.name not in seen and re.search(r'diffuse|albedo|color|skin|texture', im.name, re.I) and not re.search(r'normal|nor_|bump|spec|rough', im.name, re.I): seen.add(im.name); remap(im, pale)
     R['images'] = sorted(seen); step('look remapped ' + ', '.join(sorted(seen)))
 
+    # ---- skin the proxies (RIG-1 exported clothes / brows / lashes / eyes as static children of the body: they could not follow a posed arm or the jaw):
+    # every proxy vertex takes the bone weights of its nearest body vertex, an Armature modifier on the rig, parented to the rig (keep transform) → skinned in the GLB
+    if V2:
+        bones_set = {b.name for b in rig.data.bones}; bw = body.matrix_world.copy(); kdb = kdtree.KDTree(len(body.data.vertices))
+        for v in body.data.vertices: kdb.insert(bw @ v.co, v.index)
+        kdb.balance(); gname = {g.index: g.name for g in body.vertex_groups}; R['proxySkin'] = {}
+        for kind, o in proxies.items():
+            wm = o.matrix_world.copy(); groups = {}
+            for g in list(o.vertex_groups): o.vertex_groups.remove(g)
+            for v in o.data.vertices:
+                _, j, _ = kdb.find(wm @ v.co)
+                for g in body.data.vertices[j].groups:
+                    n = gname.get(g.group)
+                    if n in bones_set and g.weight > 1e-3: groups.setdefault(n, []).append((v.index, g.weight))
+            for n, lst in groups.items():
+                vg = o.vertex_groups.new(name=n)
+                for vi, w in lst: vg.add([vi], w, 'REPLACE')
+            for m in list(o.modifiers):
+                if m.type == 'ARMATURE': o.modifiers.remove(m)
+            am = o.modifiers.new('rig', 'ARMATURE'); am.object = rig
+            mw = o.matrix_world.copy(); o.parent = rig; o.matrix_world = mw
+            R['proxySkin'][kind] = len(groups)
+        step('proxies skinned ' + json.dumps(R['proxySkin']))
+        if V2 and any(v < 1 for v in R['proxySkin'].values()): fail('proxy skinning: a proxy got no bone weights ' + json.dumps(R['proxySkin']))
+    H = max(v.co.z for v in body.data.vertices)   # (v1 sets it in the beard block)
     # ---- export: one GLB (skins + morphs, no animation) --------------------------------------------------------------------------------------------------------
     for o in bpy.data.objects: o.select_set(False)
     for o in [rig, body, *proxies.values(), *[o for o in bpy.data.objects if o.name.startswith('giant_beard_')]]: o.select_set(True)
