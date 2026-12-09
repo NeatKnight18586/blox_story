@@ -6,7 +6,7 @@
 //   clearance = parts/seagate.js clearance (26 rays, double-sided, 2 studs). Huge meshes (ocean / sky, bounding radius > 1500 studs) are not geometry for either test.
 // GATE (measured on the solved camera, reported in SEA.shots[id]): silhouette share of all subjects + unoccluded share (parts/seagate.js measureView), clearance, the anchor's
 //   and every character's frame-height fraction (shotkit heightFrac on the projected Box3).
-import {solveShot, heightFrac, SHOT_TYPES} from '../engine/shotkit.js';
+import {solveShot, heightFrac, SHOT_TYPES, isGroupShot, groupRule} from '../engine/shotkit.js';
 
 const box3 = (T, objs) => { const b = new T.Box3(); for (const o of objs) if (o) { o.updateMatrixWorld(true); b.expandByObject(o); } return b.isEmpty() ? null : {min: b.min.toArray(), max: b.max.toArray()}; };
 export function resolveSubjects(T, SEA, FX, scene, names) {
@@ -26,8 +26,8 @@ export function resolveSubjects(T, SEA, FX, scene, names) {
     out.push({name: n, box: b, kind}); roots[n] = objs; }
   return {subjects: out, missing: miss, roots};
 }
-const DIRS = (() => { const d = []; for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) for (const z of [-1, 0, 1]) if (x || y || z) { const L = Math.hypot(x, y, z); d.push([x / L, y / L, z / L]); } return d; })();
 const vis = o => { for (let p = o; p; p = p.parent) if (p.visible === false) return false; return true; };
+const DIRS = (() => { const d = []; for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) for (const z of [-1, 0, 1]) if (x || y || z) { const L = Math.hypot(x, y, z); d.push([x / L, y / L, z / L]); } return d; })();
 export function makeTest(T, scene, camera, roots) {
   const solid = []; scene.traverse(o => { if (!o.isMesh || !vis(o)) return; if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); if ((o.geometry.boundingSphere?.radius ?? 0) * Math.max(o.scale.x, o.scale.y, o.scale.z) > 1500) return; solid.push(o); });
   const grp = {traverse: f => solid.forEach(f)}, rc = new T.Raycaster(); rc.camera = camera;
@@ -46,7 +46,7 @@ export function makeTest(T, scene, camera, roots) {
 }
 // solve + measure one shot view; e.cam.shot → e.cam = {p, t, fov, light, ...} (world coordinates at this t); the report lands in SEA.shots[id]
 export async function shotPick(T, SEA, FX, renderer, e, t, w, h) {
-  const G = await import('./seagate.js'), C = FX.core, c = e.cam, s = c.shot, id = c.id ?? 'shot', rep = {id, type: s.type, subjects: s.subjects, anchor: s.anchor ?? null, beat: s.beat ?? 'story', size: SHOT_TYPES[s.type]?.size ?? null};
+  const G = await import('./seagate.js'), C = FX.core, c = e.cam, s = c.shot, id = c.id ?? 'shot', rep = {id, group: false, type: s.type, subjects: s.subjects, anchor: s.anchor ?? null, beat: s.beat ?? 'story', size: SHOT_TYPES[s.type]?.size ?? null};
   G.ctx.camera = C.camera; C.placeShips(t, {shadows: false}); SEA.frame?.(t, null); C.scene.updateMatrixWorld(true);
   const names = [...new Set([...(s.subjects ?? []), ...(s.anchor ? [s.anchor] : [])])], R = resolveSubjects(T, SEA, FX, C.scene, names);
   if (R.missing.length) { rep.pass = false; rep.fails = ['subject not in the scene: ' + R.missing.join(', ')]; rep.missing = R.missing; (SEA.shots ??= {})[id] = rep; throw Error(`shot ${id}: subject not in the scene: ${R.missing.join(', ')}`); }   // no stand-in camera, no frame
@@ -61,11 +61,20 @@ export async function shotPick(T, SEA, FX, renderer, e, t, w, h) {
   m.clear = +test(pose).clear.toFixed(2); const box = n => R.subjects.find(q => q.name === n)?.box;
   m.chars = Object.fromEntries(R.subjects.filter(q => q.kind === 'actor' && s.subjects.includes(q.name)).map(q => [q.name, +heightFrac(cam, q.box, w / h).toFixed(3)]));
   if (s.anchor) { m.anchorH = +heightFrac(cam, box(s.anchor), w / h).toFixed(3); m.anchorUnocc = aU; }
-  const epic = s.beat === 'spectacle', rule = epic ? G.WIDE_RULE : G.RULE, v = G.verdict(m, rule), fails = [...v.fails];
+  // GROUP VISIBILITY RULE (owner 2026-12-09; engine/shotkit.js groupRule): 2+ characters in frame → combined silhouette, every FACE 100 %, each body >= 85 %, nobody cut by the frame edge, staggered in depth
+  let grp = null; if (isGroupShot(s, R.subjects)) { const ids = s.subjects.filter(n => R.subjects.find(q => q.name === n)?.kind === 'actor'), view = new T.Vector3(...pose.target).sub(new T.Vector3(...pose.position)).normalize(), P0 = new T.Vector3(...pose.position);
+    huge.forEach(o => { o.visible = false; });
+    try { m.each = ids.map(n => { const rt = R.roots[n], face = []; rt.forEach(r => r.traverse(o => { if (o.name === 'face_decal' && o.isMesh && vis(o)) face.push(o); }));
+        const body = G.measureView(T, ctx, rt, w, h), fc = face.length ? G.measureView(T, ctx, face, w, h) : {unocc: 0, sil: 0}, b = box3(T, rt), pts = [0, 1].flatMap(i => [0, 1].flatMap(j => [0, 1].map(k => new T.Vector3(i ? b.max[0] : b.min[0], j ? b.max[1] : b.min[1], k ? b.max[2] : b.min[2])))),
+          ndc = pts.map(p => p.clone().project(C.camera)), cut = ndc.some((q, i) => !(pts[i].clone().sub(P0).dot(view) > 0) || Math.abs(q.x) > 1 || Math.abs(q.y) > 1);
+        return {id: n, face: fc.unocc, faceSil: fc.sil, unocc: body.unocc, sil: body.sil, cut, occluders: body.occluders, depth: new T.Vector3((b.min[0] + b.max[0]) / 2, (b.min[1] + b.max[1]) / 2, (b.min[2] + b.max[2]) / 2).sub(P0).dot(view) }; }); }
+    finally { huge.forEach(o => { o.visible = true; }); }
+    m.depths = m.each.map(e => +e.depth.toFixed(2)); const gv = groupRule(m); grp = {pass: gv.pass, fails: gv.fails}; }
+  const epic = s.beat === 'spectacle', rule = epic ? G.WIDE_RULE : G.RULE, v = grp ? {pass: !grp.fails.length && m.clear >= G.RULE.clear, fails: [...grp.fails, ...(m.clear >= G.RULE.clear ? [] : [`camera ${(m.clear ?? 0).toFixed(2)} studs from geometry < ${G.RULE.clear}`])]} : G.verdict(m, rule), fails = [...v.fails];
   if (!S.ok) fails.push(S.why);
   if (epic && !(m.anchorH >= 1 / 6)) fails.push(`anchor ${s.anchor ?? 'none'} ${(100 * (m.anchorH ?? 0)).toFixed(0)} % of the frame height < 17 %`);
   if (epic && s.anchor && !(m.anchorUnocc >= .9)) fails.push(`anchor ${s.anchor} unoccluded ${(100 * (m.anchorUnocc ?? 0)).toFixed(0)} % < 90 %`);
   if (!epic) for (const [n, hf] of Object.entries(m.chars)) if (s.type !== 'CLOSE' && s.type !== 'DETAIL' && !(hf >= 1 / 6)) fails.push(`${n} ${(100 * hf).toFixed(0)} % of the frame height < 17 %`);
-  Object.assign(rep, {m, pass: !fails.length, fails, cam: {p: pose.position.map(x => +x.toFixed(2)), t: pose.target.map(x => +x.toFixed(2)), fov: +pose.fov.toFixed(1)}, score: (m.unocc ?? 0) * Math.min(m.sil ?? 0, .5) + .02 * Math.min(m.clear ?? 0, 4) + (m.anchorH ?? 0) * .2});
+  rep.group = !!grp; Object.assign(rep, {m, pass: !fails.length, fails, cam: {p: pose.position.map(x => +x.toFixed(2)), t: pose.target.map(x => +x.toFixed(2)), fov: +pose.fov.toFixed(1)}, score: (m.unocc ?? 0) * Math.min(m.sil ?? 0, .5) + .02 * Math.min(m.clear ?? 0, 4) + (m.anchorH ?? 0) * .2});
   (SEA.shots ??= {})[id] = rep; e.cam = {...c, shot: null, _shot: true, p: pose.position, t: pose.target, fov: pose.fov, focus: c.focus}; return rep;
 }

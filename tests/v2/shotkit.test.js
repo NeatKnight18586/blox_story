@@ -73,3 +73,21 @@ test('pickVariants: best passing variant, never the same size as the previous pi
   const p = pickVariants([{row: 1, variants: [{v: 'a', pass: true, size: 'W', score: 1}, {v: 'b', pass: true, size: 'M', score: .5}]}, {row: 2, variants: [{v: 'a', pass: true, size: 'W', score: 2}, {v: 'b', pass: true, size: 'CU', score: .1}]}]);
   assert.deepEqual(p.map(q => q.pick), ['a', 'b']); assert.ok(p.every(q => q.pass));
 });
+
+import {groupRule, depthBands, staggerOffsets, isGroupShot, GROUP_RULE} from '../../engine/shotkit.js';
+test('GROUP RULE: passes a staggered full-body group, names every failing number', () => {
+  const ok = {sil: .27, each: [{id: 'A', face: 1, unocc: .97, cut: false}, {id: 'B', face: 1, unocc: .9, cut: false}, {id: 'C', face: 1, unocc: .86, cut: false}], depths: [10, 12.5, 15]};
+  assert.ok(groupRule(ok).pass);
+  const bad = groupRule({sil: .15, each: [{id: 'A', face: .8, unocc: .8, cut: true}, {id: 'B', face: 1, unocc: .9}], depths: [10, 10.2]});
+  assert.ok(!bad.pass); for (const w of ['silhouette', 'A: face', 'A: body', 'A: cut', 'staggered']) assert.ok(bad.fails.some(f => f.includes(w)), w);
+  assert.ok(!groupRule({sil: .3, each: [], depths: []}).pass, 'missing numbers fail, never assumed');
+});
+test('GROUP RULE: depth bands + stagger offsets + group shots are framed full body', () => {
+  assert.equal(depthBands([10, 10.2, 10.3]).bands, 1); assert.equal(depthBands([10, 12, 14.5]).bands, 3);
+  const o = staggerOffsets(3); assert.equal(o.length, 3); assert.ok(new Set(o.map(p => p[1])).size === 3, 'front / middle / back');
+  const S = [{name: 'A', kind: 'actor', box: box([0, 0, 0], [2, 5, 1])}, {name: 'B', kind: 'actor', box: box([3, 0, 0], [2, 5, 1])}];
+  assert.ok(isGroupShot({type: 'GROUP', subjects: ['A', 'B']}, S)); assert.ok(!isGroupShot({type: 'GROUP', subjects: ['A']}, S)); assert.ok(!isGroupShot({type: 'CLOSE', subjects: ['A', 'B']}, S));
+  const full = solveShot({type: 'GROUP', subjects: ['A', 'B'], angle: {yaw: 0, el: 8}}, S), one = solveShot({type: 'GROUP', subjects: ['A'], angle: {yaw: 0, el: 8}}, S);
+  assert.ok(full.base.dist > one.base.dist * .9 && inside(full.base, S.map(s => s.box), .86), 'both bodies fully inside the frame (nobody cut)');
+  assert.equal(GROUP_RULE.sil, .25);
+});

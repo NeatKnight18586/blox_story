@@ -12,6 +12,9 @@
 //   group still fits; every pose of the move (start, middle, end) must pass at the same slide. ctx.test(pose) → {blocked: [names], clear: studs} does the rays.
 // MOVES (slow, no long flights): static · push (along the view ray, k × distance) · rise (camera up, target kept) · orbit (± deg round the target) · drift (camera +
 //   target sideways). sample(lt) is a pure function of the shot-local time (smoothstep ease), so any frame can be rendered alone (shards, seeks).
+// GROUP VISIBILITY RULE (owner 2026-12-09, group shots = 2+ characters in frame; single-subject shots keep RULE in parts/seagate.js): the group's COMBINED silhouette >= 25 % of the frame; every FACE 100 %
+//   visible (a ray test through the face decal: hats / hair / other bodies must not cover it); each BODY >= 85 % unoccluded; nobody cut by the frame edge (so a group is framed FULL BODY: part 'all'); the group is
+//   STAGGERED in depth (front / middle / back: >= 2 distinct depth bands along the view axis, spread >= GROUP_RULE.depth studs). groupRule(m) is the pure verdict; parts/seashot.js measures m.
 // SCALE RULES (sequenceRules): story beats: every character >= 1/6 of the frame height; spectacle beats: epic, WITH a readable foreground anchor >= 1/6; never two
 //   consecutive shots of the same size class (XW topdown · W drone · M group · CU close · ECU detail).
 import {project, basis} from './cine.js';
@@ -31,6 +34,24 @@ export const SIZES = ['XW', 'W', 'M', 'CU', 'ECU'];
 export const MOVES = {static: {k: 0}, push: {k: .10}, rise: {k: .12}, orbit: {k: 8}, drift: {k: .06}};
 export const DEOCC = {step: .5, maxForward: .6, maxBack: .5, clear: 2, minDist: 1.2};
 export const RULES = {storyH: 1 / 6, anchorH: 1 / 6};
+export const GROUP_RULE = {sil: .25, face: 1, body: .85, depth: 1.2, bands: 2, edge: 0};   // face 1 = 100 % (a sampled ray test: >= .995 counts as 100 %)
+export const isGroupShot = (shot, subjects = []) => shot.type === 'GROUP' && (shot.subjects ?? []).filter(n => subjects.find(s => s.name === n)?.kind === 'actor').length >= 2;
+// depth bands of the actors along the view axis (distance from the camera plane): sorted, a new band starts when the gap to the previous one is >= depth / 2
+export function depthBands(depths, gap = GROUP_RULE.depth / 2) { const d = [...depths].sort((a, b) => a - b); let bands = d.length ? 1 : 0; for (let i = 1; i < d.length; i++) if (d[i] - d[i - 1] >= gap) bands++; return {bands, spread: d.length ? d[d.length - 1] - d[0] : 0}; }
+// m = {sil, each: [{id, face, unocc, cut}], depths: [studs]} → {pass, fails}. A missing number is a FAIL (never assumed).
+export function groupRule(m, rule = GROUP_RULE) {
+  const fails = [], pc = x => (100 * (x ?? 0)).toFixed(1);
+  if (!(m?.sil >= rule.sil)) fails.push(`group silhouette ${pc(m?.sil)} % < ${100 * rule.sil} %`);
+  if (!(m?.each?.length >= 2)) fails.push('group: per-character numbers missing');
+  for (const e of m?.each ?? []) {
+    if (!(e.face >= rule.face - .005)) fails.push(`${e.id}: face ${pc(e.face)} % visible < 100 %`);
+    if (!(e.unocc >= rule.body)) fails.push(`${e.id}: body ${pc(e.unocc)} % unoccluded < ${100 * rule.body} %`);
+    if (e.cut) fails.push(`${e.id}: cut by the frame edge`); }
+  const db = depthBands(m?.depths ?? []); if (!(db.bands >= rule.bands && db.spread >= rule.depth)) fails.push(`group not staggered in depth (${db.bands} band(s), spread ${db.spread.toFixed(1)} studs; need >= ${rule.bands} bands, >= ${rule.depth})`);
+  return {pass: !fails.length, fails};
+}
+// stagger offsets [dx, dz] (hull frame, studs) for n figures: left-back / centre-front / right-middle, ... a diagonal in depth so a tall 9:16 frame is filled and nobody hides anybody
+export const staggerOffsets = (n, dx = 2.3, dz = 2) => Array.from({length: n}, (_, i) => [(i - (n - 1) / 2) * dx, ((i % 3) - 1) * dz]);
 // framed part of an actor's box (R6: the head is the top ~1/5 of the standing height; waist = the top 55 %)
 export function partBox(box, part = 'all', kind = 'thing') {
   if (kind !== 'actor' || part === 'all') return box;
@@ -110,7 +131,7 @@ export function movePose(base, move = {kind: 'static'}, u = 0, slide = 0) {
 // SOLVE a shot: framing from the type + angle, deocclusion over the move, sample(lt) pure in lt. subjects: [{name, box, kind: 'actor' | 'thing'}]; ctx.test as deocclude
 export function solveShot(shot, subjects, ctx = {}) {
   const ty = SHOT_TYPES[shot.type]; if (!ty) throw Error('shotkit: unknown shot type ' + shot.type);
-  const aspect = ctx.aspect ?? 9 / 16, yaw = shot.angle?.yaw ?? ty.yaw, el = shot.angle?.el ?? ty.el, fov = shot.framing?.fov ?? ty.fov, fill = shot.framing?.fill ?? ty.fill, part = shot.framing?.part ?? ty.part;
+  const aspect = ctx.aspect ?? 9 / 16, yaw = shot.angle?.yaw ?? ty.yaw, el = shot.angle?.el ?? ty.el, fov = shot.framing?.fov ?? ty.fov, fill = shot.framing?.fill ?? ty.fill, part = shot.framing?.part ?? (isGroupShot(shot, subjects) ? 'all' : ty.part);   // a group is framed FULL BODY (nobody cut by the frame edge)
   const missing = (shot.subjects ?? []).filter(n => !subjects.find(s => s.name === n)); if (missing.length) return {ok: false, why: 'subjects not found: ' + missing.join(', '), missing};
   const S = shot.subjects.map(n => subjects.find(s => s.name === n)), boxes = S.map(s => partBox(s.box, part, s.kind)), anchor = shot.anchor ? subjects.find(s => s.name === shot.anchor) : null;
   if (shot.anchor && !anchor) return {ok: false, why: 'anchor not found: ' + shot.anchor, missing: [shot.anchor]};
