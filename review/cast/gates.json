@@ -342,10 +342,10 @@
    "top_other": [
     "CREW08",
     {
-     "pixels": 222653,
-     "p98": 0.563,
+     "pixels": 227965,
+     "p98": 0.559,
      "mean": 0.086,
-     "strongShare": 0.0994
+     "strongShare": 0.0954
     }
    ],
    "note": "REPORT: the owner decides if it fails"
@@ -742,74 +742,78 @@
    "fails": {
     "L_GROUP_phone": {
      "fails": [
-      "HERO: face 70.8 % visible < 100 %",
-      "HERO: body 72.1 % unoccluded < 85 %",
+      "HERO: face 77.3 % visible < 100 %",
       "HERO: cut by the frame edge",
-      "SISTER: face 52.7 % visible < 100 %",
-      "SISTER: body 76.8 % unoccluded < 85 %",
-      "KNOTMASTER: face 73.0 % visible < 100 %",
+      "SISTER: face 4.3 % visible < 100 %",
+      "SISTER: body 7.3 % unoccluded < 85 %",
+      "KNOTMASTER: face 79.6 % visible < 100 %",
+      "KNOTMASTER: body 42.7 % unoccluded < 85 %",
       "KNOTMASTER: cut by the frame edge"
      ],
      "chosen": {
-      "yaw": 190,
-      "el": 40,
-      "dist": 22.5,
-      "sil": 0.3034,
-      "unocc": 0.8447,
-      "samples": 161,
+      "yaw": 225,
+      "el": 14,
+      "dist": 16.5,
+      "sil": 0.4566,
+      "unocc": 0.9383,
+      "samples": 162,
       "occluders": [
-       "pbr:ship_pinnace:ship_pinnace_deck x25"
+       "pbr:ship_pinnace:ship_pinnace_details x9",
+       "pbr:ship_pinnace:ship_pinnace_deck x1"
       ],
       "groupMode": true,
       "each": [
        {
         "id": "HERO",
-        "face": 0.7077,
-        "faceSil": 0.0115,
-        "unocc": 0.7212,
-        "sil": 0.1262,
+        "face": 0.7725,
+        "faceSil": 0.0373,
+        "unocc": 0.9695,
+        "sil": 0.376,
         "cut": true,
         "occluders": [
-         "pbr:ship_pinnace:ship_pinnace_deck x46"
+         "pbr:ship_pinnace:ship_pinnace_details x5"
         ],
-        "depth": 19.17
+        "depth": 12.43
        },
        {
         "id": "SISTER",
-        "face": 0.5268,
-        "faceSil": 0.0066,
-        "unocc": 0.7683,
-        "sil": 0.0675,
+        "face": 0.0433,
+        "faceSil": 0.015,
+        "unocc": 0.0727,
+        "sil": 0.1452,
         "cut": false,
         "occluders": [
-         "rightArm x34",
-         "leftArm x3",
-         "pbr:ship_pinnace:ship_pinnace_deck x1"
+         "torso x90",
+         "face_decal x27",
+         "rightArm x19"
         ],
-        "depth": 22.87
+        "depth": 16.63
        },
        {
         "id": "KNOTMASTER",
-        "face": 0.7299,
-        "faceSil": 0.0124,
-        "unocc": 0.908,
-        "sil": 0.125,
+        "face": 0.7962,
+        "faceSil": 0.0188,
+        "unocc": 0.4268,
+        "sil": 0.1643,
         "cut": true,
         "occluders": [
-         "pbr:ship_pinnace:ship_pinnace_deck x15"
+         "leftArm x54",
+         "torso x22",
+         "face_decal x10"
         ],
-        "depth": 20.66
+        "depth": 16.79
        }
       ],
       "depths": [
-       19.17,
-       22.87,
-       20.66
+       12.43,
+       16.63,
+       16.79
       ],
       "clear": 99
      },
      "occluders": [
-      "pbr:ship_pinnace:ship_pinnace_deck x25"
+      "pbr:ship_pinnace:ship_pinnace_details x9",
+      "pbr:ship_pinnace:ship_pinnace_deck x1"
      ]
     }
    },
@@ -827,7 +831,7 @@
     "CREW01": "bandana",
     "CREW02": "knitcap",
     "CREW03": "hair",
-    "CREW04": "hair",
+    "CREW04": "knitcap",
     "CREW05": "hair",
     "CREW06": "sailorcap",
     "CREW07": "hair",
@@ -841,9 +845,9 @@
     "heads": {
      "bandana": 1,
      "headscarf": 0,
-     "knitcap": 1,
+     "knitcap": 2,
      "sailorcap": 7,
-     "hair": 15,
+     "hair": 16,
      "plainhat": 0
     },
     "tops": {
@@ -851,7 +855,7 @@
      "striped": 7,
      "work": 22
     },
-    "rejected": 99
+    "rejected": 100
    },
    "distinct": 12,
    "plain_hats": 0,
@@ -899,8 +903,8 @@
     "77980807134583 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "18573684019 Accessory (pattern): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "17233778914 Accessory (beanie with goggles: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): beanie with goggles",
-    "13989202923 Beanie Thumbnail: excluded: CAST-5 lineup-c (owner: no logos / goggles): beanie with goggles on top",
-    "15091010571 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "15898302944 Accessory (Handle): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "17038813685 Accessory (SleptBeanie): excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): black cap with a logo (modern cap)",
     "127480470528213 Accessory (Meshes/\u738b\u51a0\u6bdb\u5462\u5e3dAccesso: owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "109426935515004 Accessory (Wool HeadscarfAcces: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): headscarf that renders as a beard shape under the face (misfit)",
     "101634405481984 Accessory (<3_hat): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
