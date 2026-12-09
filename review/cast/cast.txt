@@ -10,7 +10,7 @@ PASS r6_genuine_joints
 PASS deck_placement 
 PASS crew_palette 
 PASS crew_no_two_alike 
-FAIL visibility {"fails": {"L_GROUP_phone": {"fails": ["HERO: face 94.3 % visible < 100 %", "HERO: cut by the frame edge", "SISTER: face 5.7 % visible < 100 %", "SISTER: body 7.3 % unoccluded < 85 %", "KNOTMASTER: face 82.9 % visible < 100 %", "KNOTMASTER: body 42.7 % unoccluded < 85 %", "KNOTMASTER: cut by the frame edge"], "chosen": {"yaw": 225, "el": 14, "dist": 16.5, "sil": 0.4566, "unocc": 0.9383, "samples": 162, "occluders": ["pbr:ship_pinnace:ship_pinnace_details x9", "pbr:ship_pinnace:ship_pinnace_deck 
+FAIL visibility {"fails": {"L_GROUP_phone": {"fails": ["group silhouette 21.7 % < 25 %", "HERO: face 45.7 % visible < 100 %", "SISTER: face 42.9 % visible < 100 %", "SISTER: body 73.3 % unoccluded < 85 %", "KNOTMASTER: face 60.0 % visible < 100 %"], "chosen": {"sil": 0.2172, "unocc": 0.9627, "samples": 161, "occluders": ["pbr:ship_pinnace:ship_pinnace_details x6"], "clear": 99, "chars": {"HERO": 0.561, "SISTER": 0.39, "KNOTMASTER": 0.538}, "each": [{"id": "HERO", "face": 0.4571, "faceSil": 1, "unocc": 1, "sil":
 PASS sister_locked 
 PASS crew_heads 
 PASS crew_tops 
@@ -19,7 +19,7 @@ PASS crew_deckhands
 PASS crew_pirate_parts 
 PASS hook_cast 
 PASS captain_unique 
-  duration_ms: 0.542463
+  duration_ms: 1.575334
   type: 'test'
   ...
 1..28
@@ -30,6 +30,6 @@ PASS captain_unique
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 904.005982
+# duration_ms 852.82686
 PASS npm test
 PASS no Roblox files tracked (D6)
