@@ -327,12 +327,12 @@ jobs:
       # natural-tangle stalk + soft cloud tiers + meadow + house stand-ins, giant A dressed in every pose, the red bear beanie hero via the golden path + the Face Pack).
       # V1 is a GUIDE on this look-dev sheet (rig3-sheet.py --v1 guide); every other gate stays. Request line: `rig3` | `rig3 sheetonly` | `rig3 giantonly`. Collect ALWAYS commits.
       - name: RIG-3 cache (Blender 4.2 + MPFB zip + MakeHuman CC0 pack)
-        if: inputs.rig3 || (github.event_name == 'push' && contains(steps.req.outputs.line, 'rig3'))
+        if: inputs.rig3 || (github.event_name == 'push' && contains(steps.req.outputs.line, 'rig3') && !contains(steps.req.outputs.line, 'rig3b'))
         uses: actions/cache@v4
         with: {path: renders/cache/rig1, key: rig1-blender42-mpfb-mhcc0-v1}
       - name: RIG-3 giant v2 rebuild (scripts/v2/giant.py --v2 → assets/creatures/giant/giant-v2.glb)
         id: giant3
-        if: (inputs.rig3 || (github.event_name == 'push' && contains(steps.req.outputs.line, 'rig3'))) && !contains(steps.req.outputs.line, 'sheetonly')
+        if: (inputs.rig3 || (github.event_name == 'push' && contains(steps.req.outputs.line, 'rig3') && !contains(steps.req.outputs.line, 'rig3b'))) && !contains(steps.req.outputs.line, 'sheetonly')
         run: |
           mkdir -p review/last-floor assets/creatures/giant
           sudo apt-get -o Acquire::Retries=5 update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 >/dev/null || true
@@ -343,7 +343,7 @@ jobs:
           python3 scripts/v2/giant-licenses.py review/last-floor/giant-v2.json assets/LICENSES.md
           python3 -c "import json; r=json.load(open('review/last-floor/giant-v2.json')); print('giant v2 pass', r['pass'], r['fails'], 'macros', r.get('macroApplied'), 'bodyB', r.get('bodyBDelta')); exit(0 if r['pass'] else 1)"
       - name: RIG-3 look-dev sheet (T1–T12, look5, lookmetrics V1 as a guide + gates per tile)
-        if: (inputs.rig3 || (github.event_name == 'push' && contains(steps.req.outputs.line, 'rig3'))) && !contains(steps.req.outputs.line, 'giantonly') && steps.giant3.outcome != 'failure'
+        if: (inputs.rig3 || (github.event_name == 'push' && contains(steps.req.outputs.line, 'rig3') && !contains(steps.req.outputs.line, 'rig3b'))) && !contains(steps.req.outputs.line, 'giantonly') && steps.giant3.outcome != 'failure'
         env:
           ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
         run: |
@@ -357,12 +357,37 @@ jobs:
           node scripts/v2/rig3.js --out renders/rig3 --json review/last-floor/rig3-gates.json 2>&1 | tee review/last-floor/rig3-log.txt
           python3 scripts/v2/rig3-sheet.py --dir renders/rig3 --gates review/last-floor/rig3-gates.json --golden review/golden/baseline/G2_volzeCU.png --prev review/last-floor/rig2-tiles/D.png --out review/last-floor/rig3-sheet.png --v1 guide
       - name: RIG-3 commit (always) - review images + gates + giant v2 report, even on failure
-        if: always() && (inputs.rig3 || (github.event_name == 'push' && contains(steps.req.outputs.line, 'rig3')))
+        if: always() && (inputs.rig3 || (github.event_name == 'push' && contains(steps.req.outputs.line, 'rig3') && !contains(steps.req.outputs.line, 'rig3b')))
         run: |
           git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           mkdir -p review/last-floor/rig3-tiles; cp renders/rig3/*.png review/last-floor/rig3-tiles/ 2>/dev/null || true
           git add review/last-floor assets/LICENSES.md; [ -f assets/creatures/giant/giant-v2.glb ] && git add assets/creatures/giant/giant-v2.glb
           git diff --cached --quiet || { git commit -m "RIG-3: farm giant v2 rebuild + look-dev sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
+      # RIG-3b (THE LAST FLOOR, the short fix pass before the lock): NO giant rebuild (the committed giant-v2.glb), the rig3b sheet (engine/fixtures/lastfloor/rig3b.js:
+      # GIANT_V3B = vest without the pocket fins + clean edges, beard groom + spring bones, RIG-2 fog density; F1-F6 incl. the F4 head-turn strip and the F6 row-19 strip)
+      # + the SHARD check (F4d alone in a fresh page vs in the run) + the spring gate. V1 is a GUIDE. Request line: `rig3b`. Collect ALWAYS commits.
+      - name: RIG-3b look-dev sheet (F1-F6, look5, V1 guide, shard + spring gates)
+        id: rig3b
+        if: github.event_name == 'push' && contains(steps.req.outputs.line, 'rig3b')
+        env:
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
+        run: |
+          mkdir -p review/last-floor
+          TSE="$RUNNER_TEMP/tse"; SHA=$(python3 -c "import json; print(json.load(open('data/roblox.json'))['tse']['commit'])")
+          git init -q "$TSE" && git -C "$TSE" fetch -q --depth 1 https://github.com/CocajolaOffical/town-story-engine "$SHA" && git -C "$TSE" checkout -q FETCH_HEAD
+          npm ci
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --verify --facepack --report renders/rig3b-roblox.json | tail -3
+          npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
+          pip install --break-system-packages pillow numpy opencv-python-headless >/dev/null 2>&1 || pip install pillow numpy opencv-python-headless
+          node scripts/v2/rig3b.js --out renders/rig3b --json review/last-floor/rig3b-gates.json 2>&1 | tee review/last-floor/rig3b-log.txt
+          python3 scripts/v2/rig3b-sheet.py --dir renders/rig3b --gates review/last-floor/rig3b-gates.json --out review/last-floor/rig3b-sheet.png --v1 guide
+      - name: RIG-3b commit (always) - review images + gates, even on failure
+        if: always() && github.event_name == 'push' && contains(steps.req.outputs.line, 'rig3b')
+        run: |
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
+          mkdir -p review/last-floor/rig3b-tiles; cp renders/rig3b/*.png review/last-floor/rig3b-tiles/ 2>/dev/null || true
+          git add review/last-floor
+          git diff --cached --quiet || { git commit -m "RIG-3b: farm look-dev sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: Realism spike (farm numbers + sheet)
         if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox') && !contains(steps.req.outputs.line, 'rig1') && !contains(steps.req.outputs.line, 'rig2') && !contains(steps.req.outputs.line, 'rig3')) || inputs.measure
         run: |

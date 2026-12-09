@@ -60,7 +60,7 @@ export const GIANT_V3B = {...GIANT_V3,
   hair: {...GIANT_V3.hair, groom: {beardCards: 600, scalpCards: 620, beardW: .46, scalpW: .34, mustDark: .72, scalpLift: .06, scalpLenK: .8, scalpDark: .82, lenK: 1.05, taper: .7, converge: .5, base: '#8f877a', unify: .65, loft: .0025, rootDark: .42, fadePow: .75, strands: 260,
     aniso: .5, spec: .3, sheen: .12, roughness: .6, dither: [.2, .7]}},
   springs: {},   // BEARD_SPRINGS defaults (5 bones, dt 1/240, f0 1 Hz, ζ .75)
-  fog: GIANT_V2.fog,   // T10: back to the RIG-2 density (alpha .24, puffs .05–.11 H, RIG-2 anchors): RIG-3's denser fog read brighter than the farm sky (fog gate)
+  fog: {...GIANT_V2.fog, light: .36},   // T10: back to the RIG-2 density (alpha .24, puffs .05–.11 H, RIG-2 anchors): RIG-3's denser fog read brighter than the farm sky (fog gate)
 };
 
 // ---- pure: the beard shape. root (dx, dz in F units: |x from the centre line|, height above the mouth) → card length (× F) and its direction tweaks

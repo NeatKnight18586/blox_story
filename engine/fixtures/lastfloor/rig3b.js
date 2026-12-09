@@ -170,18 +170,19 @@ TILES.F5 = {title: 'the hand holding the hero, soft fog', need: ['giant', 'hero'
 const kidCast = (await fetchJson('cast/troupe-r6.json')).troupe.SECOND;
 const kid = buildActor({...kidCast, outfit: {...kidCast.outfit, main: '#d6b25e', accent: '#f3ead6', legs: '#6a5a46', trim: '#b8954a'}, faceStyle: 'v6', face: 'worried'}, 'goldkid');
 applyPoseSample(kid, samplePose('idle', 0), {position: [0, 0, 0], yaw: 0}); kid.root.traverse(o => { if (o.isMesh && Array.isArray(o.material)) o.userData.noBevel = true; });   // multi-material boxes: plastic5 bevels single-material boxes only
-await plastic5(T, kid.root, {}); kid.root.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); scene.add(kid.root); kid.root.visible = false;
-const kidHead = () => { const L = []; kid.pivots.head.traverse(o => o.isMesh && L.push(o)); return L; };
-const SWEEP = {before: -.75, mid: 0, after: .75};
+await plastic5(T, kid.root, {keepMaps: true});   // keep her outfit maps (the troupe v5 outfit is painted)
+kid.root.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); scene.add(kid.root); kid.root.visible = false;
+const kidHead = () => { const L = []; kid.pivots.head.traverse(o => o.isMesh && !/hair/i.test(o.name + ' ' + (o.parent?.name ?? '')) && L.push(o)); return L; };   // the face block + decal (the hair behind it is not the subject)
+const SWEEP = {before: -.75, mid: 0, after: .75}, KIDUP = -.55;   // her head tilted back: looking up at the ceiling
 for (const [k, s] of Object.entries(SWEEP)) TILES['F6' + {before: 'a', mid: 'b', after: 'c'}[k]] = {title: `row 19: shadow sweep (${k})`, need: ['giant', 'stalk'], f: () => { setSun(); setStalk(stalkStill({lean: 0})); hero.root.visible = false;
   const gold = pose.tiers[3], gc = new T.Vector3(...gold.c), top = gc.y + STALK.softCloud.thick, Rt = radiusAt(stalk.spec, gold.s), H = GIANT.height, flat = new T.Vector3(SUN.dir.x, 0, SUN.dir.z).normalize(), perp = new T.Vector3(-flat.z, 0, flat.x);
-  const camDir = flat.clone().applyAxisAngle(new T.Vector3(0, 1, 0), 30 * D), kp = gc.clone().addScaledVector(flat, Rt * 1.7).setY(top + .3);
-  kid.root.visible = true; applyPoseSample(kid, samplePose('idle', 0), {position: kp.toArray(), yaw: Math.atan2(camDir.x, camDir.z)}); kid.pivots.head.rotation.x = -.42; kid.root.updateMatrixWorld(true);
+  const kp = gc.clone().addScaledVector(flat, Rt * 1.9).setY(top + .3), out = kp.clone().sub(gc).setY(0).normalize(), camDir = out.clone().applyAxisAngle(new T.Vector3(0, 1, 0), 25 * D);   // the camera on the sun side (her face lit), looking up past her: his head + shoulders shadow that part of the ceiling
+  kid.root.visible = true; applyPoseSample(kid, samplePose('idle', 0), {position: kp.toArray(), yaw: Math.atan2(camDir.x, camDir.z)}); kid.pivots.head.rotation.x = KIDUP; kid.root.updateMatrixWorld(true);
   const hb = new T.Box3(); for (const m of kidHead()) hb.union(new T.Box3().setFromObject(m)); const fc = hb.getCenter(new T.Vector3()), hh = hb.max.y - hb.min.y;
-  const cam = fc.clone().addScaledVector(camDir, 3.4 * hh).add(new T.Vector3(0, -1.5 * hh, 0)); look(cam, fc.clone().add(new T.Vector3(0, .55 * hh, 0)), 50);
-  placeGiant(new T.Vector3(), sunAz() + 90, 'rest', 'faceA'); const chest = fc.clone().addScaledVector(SUN.dir, 1.05 * H).addScaledVector(perp, s * .5 * H);
-  giant.group.position.add(chest.clone().sub(W(giant.bone('spine03')))); giant.group.updateMatrixWorld(true); giant.shadowOnly(true, sun); fitShadow(fc.clone().addScaledVector(SUN.dir, .5 * H), H * .95);
-  return {subjects: kidHead(), min: .1, faceShadow: {mask: kidHead(), ceiling: [stalk.tiers[4]], want: k === 'mid' ? 'in' : 'out'}, extra: {sweep: k, offsetH: s * .5, kidH: +(new T.Box3().setFromObject(kid.root).getSize(new T.Vector3()).y).toFixed(2)}, focus: cam.distanceTo(fc),
+  const cam = fc.clone().addScaledVector(camDir, 2.05 * hh).add(new T.Vector3(0, -.25 * hh, 0)); look(cam, fc.clone().add(new T.Vector3(0, 1.0 * hh, 0)).addScaledVector(camDir, -.5 * hh), 42);   // her face CU, looking up past her at the stalk + the Last Floor deck (≥ 2 studs clear)   // at her face height, tilted up: her face low in frame, the ceiling above
+  placeGiant(new T.Vector3(), sunAz() + 90, 'rest', 'faceA'); const waist = fc.clone().addScaledVector(SUN.dir, 1.7 * H).addScaledVector(perp, s * .5 * H);   // her face's sun ray through his waist: his chest + head then cover the ceiling right above her
+  giant.group.position.add(waist.clone().sub(W(giant.bone('spine05')))); giant.group.updateMatrixWorld(true); giant.shadowOnly(true, sun); fitShadow(fc.clone().addScaledVector(SUN.dir, .8 * H), H * 1.1);
+  return {subjects: [kid.pivots.head], min: .25, faceShadow: {mask: kidHead(), ceiling: [stalk.tiers[4]], want: k === 'mid' ? 'in' : 'out'}, extra: {sweep: k, offsetH: s * .5, kidH: +(new T.Box3().setFromObject(kid.root).getSize(new T.Vector3()).y).toFixed(2)}, focus: cam.distanceTo(fc),
     after: () => { giant.shadowOnly(false); kid.pivots.head.rotation.x = 0; kid.root.visible = false; hero.root.visible = true; }}; }};
 const DEVQ = new URLSearchParams(location.search);
 if (DEVQ.has('dev')) TILES.X1 = {title: 'dev: giant front, lit', need: ['giant', 'stalk'], f: () => { setStalk(stalkStill({lean: 0})); setSun(); hero.root.visible = false; stalk.group.visible = false; const at = new T.Vector3(3000, 0, 0); placeGiant(at, +(DEVQ.get('yaw') ?? 0), DEVQ.get('pose') ?? 'rest', 'faceA', DEVQ.get('take') ?? 'A');
@@ -247,4 +248,4 @@ function render(id, w, h) {
 }
 info.have = have; info.sun = {el: SUN.el, I: SUN.I, exposure: EXPO};
 window.__rig3b = {ready: true, errors, info, tiles: Object.keys(TILES), titles: Object.fromEntries(Object.entries(TILES).map(([k, v]) => [k, v.title])), render};
-if (DEVQ.has('dev')) window.__rig3bdbg = {giant, T, scene, stalk, meadow, visibility, maskCount, setClip: y => { maskClip = y == null ? null : new T.Plane(new T.Vector3(0, 1, 0), -y); }};
+if (DEVQ.has('dev')) window.__rig3bdbg = {giant, T, scene, stalk, meadow, kid, kidHead, camera, visibility, maskCount, setClip: y => { maskClip = y == null ? null : new T.Plane(new T.Vector3(0, 1, 0), -y); }};
