@@ -57,6 +57,11 @@ Written 2026-12-09 by the pirate-episode chat session. Read this whole file firs
 - DO NOT REPEAT (RoStoriez-specific): copying his soundtrack trick with famous songs (he layers copyrighted tracks). Shorts over 60 s with an active Content ID claim are blocked; use original or royalty-free music only.
 - DO NOT REPEAT (RoStoriez-specific): copying his plots (giant arm and well, bounty platform, doppelgänger chamber, girl behind the wall, truth-or-dare clone, ghost walking to its killer, under-bed monster). Steal the STRUCTURE (ritual → false betrayal → ritual exposes the truth → echo), never a plot.
 
+## 5b. Update 2026-12-09 (RoStoriez chat): Medusa
+- Episode branch: claude/rostoriez-you-win-again. Pitch card v2: stories/you-win-again/PITCH.md (locked decisions at its top).
+- Mark locked: Medusa replaces the Eye (forgotten-brother twist kept), her pet = a tiny snake with eyelids, sister = Mae, Greek-myth town (agora + amphitheatre), gods = Zeus + Hermes only, IP screen on every god model.
+- Next: GREEK-1 catalog discovery phase (Claude Code, Sonnet) → numbered candidate sheet with asset links; Mark picks the loophole + echo and approves the card; then the script.
+
 ## 6. The next step
 OWNER DECISION (2026-12-09): the episode is seed #1, "YOU WIN AGAIN" (staring contest × Sixth-Sense reveal). It is LOCKED. Do not re-pitch other seeds, do not ask which idea; start building it at once:
 1. Run the originality web check on the rule (staring contest + "forgets you"); if a close copy exists, change the details, not the core.
