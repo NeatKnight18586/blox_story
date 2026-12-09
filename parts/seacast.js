@@ -36,6 +36,13 @@ export async function mountSeaCast(T, FX, SEA, spec, base) {
     a.root.position.set(spot.x, spot.y, spot.z); a.root.rotation.y = (cfg.yaw ?? 0) * Math.PI / 180; C.hero.group.add(a.root); C.hero.crew.push({x: spot.x, y: spot.y, z: spot.z, footErr: spot.footErr, fig: a.root, id}); actors[id] = a; if (only && !only.has(id)) a.root.visible = false;
     if (cfg.poses?.[id] && entry.captain) { const {captainPose} = await import('../engine/captain6.js'); r.pose = captainPose(a, cfg.poses[id], captain.poses); }
     if (a.weapons?.length) { const {weaponsAtRest} = await import('../engine/store6.js'); r.weaponsRest = weaponsAtRest(T, a); } }
+  // CAST-5 hook cast (opt-in cfg.extras: [TODDLER, KID01, KID02, KID03]): child-scale actors of cast/searope.json (R6 scaled .55 / .8, catalog pieces), built like the slots (strict: a missing asset FAILS naming its ids), hidden until a
+  // piece state (parts/seapieces.js) places them; appended to C.hero.crew AFTER the slots (the flight rail's crew indices stay)
+  for (const id of cfg.extras ?? []) { const entry = file.CAST[id]; if (!entry || entry.missing) { rep.errors.push('extra ' + id + (entry?.missing ? ': ' + entry.missing : ': no cast entry')); continue; }
+    let built; try { built = await builder(T, base, entry, {name: id, loadItem, strict: !!cfg.strict, pack: rep.pack ?? null}); } catch (e) { if (!cfg.strict) throw e; (rep.assetFails ??= {})[id] = e.missing?.map(m => m.role + ':' + m.id) ?? [String(e.message)]; rep.errors.push(String(e.message)); continue; }
+    const {a, rep: r} = built; rep.report[id] = r; applyPoseSample(a, samplePose('idle', 0), {position: [0, 0, 0], yaw: 0});
+    a.root.traverse(o => { if (!o.isMesh) return; o.frustumCulled = false; if (o.name === 'face_decal') return; o.castShadow = o.receiveShadow = true; for (const m of [].concat(o.material)) if (m && !FX.core.crewMats.has(m)) { C.OC.patch(m); FX.core.crewMats.add(m); } });
+    a.root.visible = false; C.hero.group.add(a.root); C.hero.crew.push({x: 0, y: C.hL.deckY, z: 0, fig: a.root, id, extra: true}); actors[id] = a; }
   if (cfg.group?.length) {   // the principals side by side (the phone-390 frame): CAST-3 searches the OPEN spots for a row where every figure fits (open 3 x 3, same floor height), nearest the hero's own spot first
     const h0 = C.hero.crew[0], ids = cfg.group, gap = cfg.gap ?? 3.1, xs = ids.map((_, i) => (i - (ids.length - 1) / 2) * gap); let ok = false, row = null;
     const offs = cfg.groupOffsets ?? xs.map(dx => [dx, 0]), rowAt = (cx, cz) => { const fs = offs.map(([dx, dz]) => openFits(cx + dx, cz + dz, 0)); return fs.every(Boolean) && Math.max(...fs.map(f => f.y)) - Math.min(...fs.map(f => f.y)) < .3 ? fs : null; };

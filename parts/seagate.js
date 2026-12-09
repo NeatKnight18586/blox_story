@@ -3,6 +3,7 @@
 // every sampled silhouette pixel must hit the subject first), camera >= 2 studs from all geometry (26 rays, double-sided: a camera inside a wall / mast reads 0). A failing view is REPORTED
 // with its numbers (the join fails the gate), never switched off. PURE helpers (verdict / score / pickBest / candidates / openSpotGrid) are node-tested with fakes (tests/v2/seagate.test.js).
 // three's Sprite.raycast needs raycaster.camera (CAST-3 run 1 crashed every frame without it): every ray here carries the view camera
+import {groupRule} from '../engine/shotkit.js';
 export const ctx = {camera: null};
 const ray = T => { const r = new T.Raycaster(); r.camera = ctx.camera; return r; };
 export const RULE = {sil: .25, unocc: .9, clear: 2};
@@ -10,6 +11,7 @@ export const WIDE_RULE = {sil: .08, unocc: .9, clear: 2};
 
 // ---- pure ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 export function verdict(m, rule = RULE) {
+  if (m.groupMode) { const g = groupRule(m), f = [...g.fails]; if (!(m.clear >= rule.clear)) f.push(`camera ${(m.clear ?? 0).toFixed(2)} studs from geometry < ${rule.clear}`); return {pass: !f.length, fails: f}; }   // GROUP VISIBILITY RULE (owner 2026-12-09)
   const fails = []; if (!(m.sil >= rule.sil)) fails.push(`silhouette ${(100 * (m.sil ?? 0)).toFixed(1)} % < ${100 * rule.sil} %`);
   if (!(m.unocc >= rule.unocc)) fails.push(`unoccluded ${(100 * (m.unocc ?? 0)).toFixed(1)} % < ${100 * rule.unocc} %`);
   if (!(m.clear >= rule.clear)) fails.push(`camera ${(m.clear ?? 0).toFixed(2)} studs from geometry < ${rule.clear}`);
@@ -64,3 +66,15 @@ export function measureView(T, {renderer, scene, camera, group}, roots, w, h, {s
   for (let k = 0; k < px.length; k += step) { const [i, j] = px[k]; rc.setFromCamera({x: (i + .5) / rw * 2 - 1, y: (j + .5) / rh * 2 - 1}, camera); seen++;
     const f = rc.intersectObject(group, true).find(q => q.object.isMesh && visChain(q.object)); if (f && !mineSet.has(f.object)) { blocked++; const nm = f.object.name || f.object.parent?.name || f.object.material?.name || 'mesh'; occ[nm] = (occ[nm] ?? 0) + 1; } }
   return {sil: +sil.toFixed(4), unocc: +(1 - blocked / seen).toFixed(4), samples: seen, occluders: Object.entries(occ).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => k + ' x' + v)}; }
+
+// GROUP VISIBILITY RULE measures (owner 2026-12-09; engine/shotkit.js groupRule): per actor {face: share of its face decal NOT covered (rays through the decal's silhouette), unocc: its body (the other
+// actors count as occluders), cut: any bounding-box corner outside the frame / behind the camera, depth: studs from the camera along the view axis}; the group's combined silhouette is measured by the caller.
+// actors = {id: [root objects]}. Needs the camera aimed + scene matrices updated. Returns {each, depths}. A missing face decal is face 0 (never assumed visible).
+export function measureGroup(T, ctx, actors, w, h) {
+  const cam = ctx.camera, P0 = cam.getWorldPosition(new T.Vector3()), view = cam.getWorldDirection(new T.Vector3()), each = [];
+  for (const [id, rt] of Object.entries(actors)) { const face = []; rt.forEach(r => r.traverse(o => { if (o.name === 'face_decal' && o.isMesh && visChain(o)) face.push(o); }));
+    const body = measureView(T, ctx, rt, w, h), fc = face.length ? measureView(T, ctx, face, w, h) : {unocc: 0, sil: 0}, bb = new T.Box3(); rt.forEach(r => bb.expandByObject(r));
+    const pts = [bb.min.x, bb.max.x].flatMap(x => [bb.min.y, bb.max.y].flatMap(y => [bb.min.z, bb.max.z].map(z => new T.Vector3(x, y, z)))), cut = pts.some(p => !(p.clone().sub(P0).dot(view) > 0) || Math.abs(p.clone().project(cam).x) > 1 || Math.abs(p.clone().project(cam).y) > 1);
+    each.push({id, face: fc.unocc, faceSil: fc.sil, unocc: body.unocc, sil: body.sil, cut, occluders: body.occluders, depth: +bb.getCenter(new T.Vector3()).sub(P0).dot(view).toFixed(2)}); }
+  return {each, depths: each.map(e => e.depth)};
+}
