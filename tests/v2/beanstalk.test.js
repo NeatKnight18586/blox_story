@@ -61,3 +61,41 @@ test('frames: defined on a perfectly straight stalk, orthonormal, and the same �
   for (const f of [...F0, ...F4]) { const l = Math.hypot(...f.n), d = f.n[0] * f.t[0] + f.n[1] * f.t[1] + f.n[2] * f.t[2]; assert.ok(close(l, 1, 1e-9) && Math.abs(d) < 1e-9); }
   for (let i = 0; i < 120; i += 17) assert.ok(F0[i].n[0] * F4[i].n[0] + F0[i].n[1] * F4[i].n[1] + F0[i].n[2] * F4[i].n[2] > .99, 'θ = 0 keeps its heading at ring ' + i);
 });
+
+// ---- BEANSTALK v2 (owner 2026-12-09): the BRAIDED stalk, opt-in. Stems = kraken helixJoints round the hidden spine.
+import {braidStems, stemRest, stemPoints, stemOffset, stemRadius, braidClearance, braidFrame, tendrilPath} from '../../parts/beanstalk.js';
+const stems = braidStems(arm, spec), rests = stems.map(st => stemRest(spec, st)), posed = lean => { const F = stalkSpine(spec, stalkJoints(spec, stalkStill({lean}), 0, {yaw: 90})); return {F, P: stems.map((st, i) => stemPoints(spec, F, st, rests[i]))}; };
+
+test('braid: 8–14 stems, each with its own radius, phase, twist and taper; a few thin stems peel off and rejoin', () => {
+  assert.ok(stems.length >= 8 && stems.length <= 14, `${stems.length} stems`);
+  for (const k of ['r', 'phase', 'turns', 'taper']) assert.ok(new Set(stems.map(s => s[k])).size >= 4, `${k} varies`);
+  const peel = stems.filter(s => s.peel); assert.ok(peel.length >= 2 && peel.every(s => s.thin));
+  for (const s of peel) { const mid = (s.peel.s0 + s.peel.s1) / 2, inB = stemOffset(spec, s, s.peel.s0 - .02), out = stemOffset(spec, s, mid), back = stemOffset(spec, s, s.peel.s1 + .02);
+    assert.ok(out > inB * 1.4 && Math.abs(back / stemOffset(spec, s, s.peel.s1 + .02 + 1e-6) - 1) < .01 && back < out * .8, 'peels out and rejoins'); }
+  for (const [i, s] of stems.entries()) { const R = rests[i], tot = R.reduce((a, q, k) => k ? a + Math.atan2(Math.sin(q.th - R[k - 1].th), Math.cos(q.th - R[k - 1].th)) : 0, 0) / (2 * Math.PI);
+    assert.ok(Math.abs(tot) > Math.abs(s.turns) * .6 && Math.abs(tot) < Math.abs(s.turns) * 1.6 && Math.sign(tot) === Math.sign(s.turns), `stem ${i}: ${tot.toFixed(2)} turns vs ${s.turns}`);
+    assert.ok(R.at(-1).s > .95, `stem ${i} reaches the top (${R.at(-1).s.toFixed(3)})`); }
+});
+test('braid: no stem ever cuts the spine (lean 0 / 4 / 8°, bent, swaying)', () => {
+  for (const lean of [0, 4, 8]) { const {F, P} = posed(lean), c = braidClearance(F, P); assert.ok(c.min > .5, `lean ${lean}: clearance ${c.min.toFixed(2)} at ${JSON.stringify(c.at)}`); }
+  const F = stalkSpine(spec, stalkJoints(spec, [{preset: 'lean', t0: 0, pose: {lean: 4}}, {preset: 'bend', t0: 3}], 6)), c = braidClearance(F, stems.map((st, i) => stemPoints(spec, F, st, rests[i])));
+  assert.ok(c.min > .5, `bent: ${c.min.toFixed(2)}`);
+});
+test('braid: the stems follow the spine under lean (same offset in the spine frame, the bundle tip moves with the spine tip)', () => {
+  const a = posed(0), b = posed(8);
+  for (const [i] of stems.entries()) for (const k of [5, 40, 90, 150]) { const q0 = a.P[i][k], q1 = b.P[i][k]; if (!q0) continue;
+    const off = (F, q) => { const f = braidFrame(F, q.s), v = [q.p[0] - f.c[0], q.p[1] - f.c[1], q.p[2] - f.c[2]]; return [v[0] * f.n[0] + v[1] * f.n[1] + v[2] * f.n[2], v[0] * f.b[0] + v[1] * f.b[1] + v[2] * f.b[2], v[0] * f.t[0] + v[1] * f.t[1] + v[2] * f.t[2]]; };
+    const o0 = off(a.F, q0), o1 = off(b.F, q1); for (let j = 0; j < 3; j++) assert.ok(Math.abs(o0[j] - o1[j]) < .05, `stem ${i} ring ${k}: ${o0} vs ${o1}`); }
+  const top = (F, P) => { let w = 0, e = 0; for (const p of P) for (const q of p) if (q.s > .88 && q.s < .92) { const f = braidFrame(F, q.s); e += Math.hypot(q.p[0] - f.c[0], q.p[2] - f.c[2]) - q.d; w++; } return Math.abs(e / w); };
+  assert.ok(top(b.F, b.P) < .5, `the stems stay at their distance round the leaning spine near the top (${top(b.F, b.P).toFixed(3)})`);
+  const cx = (P, s0) => P.flatMap(p => p.filter(q => q.s > s0 && q.s < s0 + .02)).reduce((a, q, _, A) => [a[0] + q.p[0] / A.length, a[1] + q.p[2] / A.length], [0, 0]);
+  const mv = [cx(b.P, .88)[0] - cx(a.P, .88)[0], cx(b.P, .88)[1] - cx(a.P, .88)[1]], sv = [braidFrame(b.F, .89).c[0] - braidFrame(a.F, .89).c[0], braidFrame(b.F, .89).c[2] - braidFrame(a.F, .89).c[2]];
+  assert.ok(Math.hypot(...sv) > 100 && Math.hypot(mv[0] - sv[0], mv[1] - sv[1]) < 3, `the bundle moves with the spine (${mv} vs ${sv})`);
+  assert.ok(tipOffset(stalkJoints(spec, stalkStill({lean: 8}), 0)) > 150, 'the lean still reads (top offset)');
+});
+test('braid: the stems fill the bundle radius; tendrils start on the bark and go outward', () => {
+  for (const s of [.05, .3, .6, .85]) { const mains = stems.filter(x => !x.thin), outer = Math.max(...mains.map(x => stemOffset(spec, x, s) + stemRadius(spec, x, s))); const R = radiusAt(spec, s);
+    assert.ok(outer > R * .85 && outer < R * 1.15, `s ${s}: outer ${outer.toFixed(1)} vs R ${R.toFixed(1)}`); }
+  const F = posed(0).F, L = leafPlace(spec, F, leafLayout(spec).find(l => !l.big)), P = tendrilPath(L), d = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+  assert.ok(d(P[0], L.p) < 1e-6 && d(P.at(-1), L.p) > L.len * .5);
+});
