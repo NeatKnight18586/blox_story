@@ -138,7 +138,10 @@ export {getAsset as getAssetCached};
 // classic R6 head attachments (the Head part's frame; HairAttachment / HatAttachment at (0, .6, 0))
 export const R6_HEAD_ATT = {HairAttachment: [0, .6, 0], HatAttachment: [0, .6, 0], FaceFrontAttachment: [0, 0, -.6], FaceCenterAttachment: [0, 0, 0]};
 async function digestAccessory(id, roots, meta) {
-  const a = describeAccessory(roots), acc = findInstance(roots, x => x.className === 'Accessory' || x.className === 'Hat');
+  const acc = findInstance(roots, x => x.className === 'Accessory' || x.className === 'Hat');
+  // GREEK-2: a legacy `Hat` (pre-2014 catalog hats, e.g. the Roblox Winged Helmet 11453532) has no Accessory class: read the same fields from its Handle + SpecialMesh (placed by AttachmentPoint below)
+  const a = acc?.className === 'Hat' ? (() => { const h = acc.children.find(x => x.props.Name === 'Handle') || acc.children[0], sp = h?.children.find(x => x.className === 'SpecialMesh'), v3 = (v, d) => (v && v.length === 3 ? v.slice() : d);
+    return {name: acc.props.Name, meshId: assetId(sp?.props.MeshId ?? h?.props.MeshId), textureId: assetId(sp ? sp.props.TextureId : h?.props.TextureID), attachment: null, scale: v3(sp?.props.Scale, [1, 1, 1]), offset: v3(sp?.props.Offset, [0, 0, 0]), layered: null, colorMapId: null}; })() : describeAccessory(roots);
   // handle frame in the head frame: Head * HeadAttachment * AccessoryAttachment⁻¹ (legacy hats: (0, .5, 0) * AttachmentPoint⁻¹)
   let handle;
   if (a.attachment && R6_HEAD_ATT[a.attachment.name]) handle = cfMul({rot: I3, pos: R6_HEAD_ATT[a.attachment.name]}, cfInv(a.attachment.cframe));
@@ -435,9 +438,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const sr = srows.find(r => r.id === m.id);
       if (sr) { const dropped = Object.values(sr.dropped ?? {}).reduce((a, b) => a + b, 0); rows.push({...row, route: 'store6 (r6genuine' + (i.rig === 'R15' ? ', from R15' : '') + ')', ok: !!sr.ok, why: sr.why, scriptsStripped: sr.dropped, scriptsImported: 0, droppedTotal: dropped, accessories: sr.accessories, weapons: sr.weapons, clothing: sr.clothing, face: sr.face, notes: sr.notes, loose: sr.loose}); continue; }
       let d = existsSync(join(CACHE, 'items', `${m.id}.json`)) ? JSON.parse(readFileSync(join(CACHE, 'items', `${m.id}.json`), 'utf8')) : null;
-      if (!d?.ok || !d.meshes) { d = await digest(m.id, {kind: 'prop', name: m.name}); if (d.ok) writeFileSync(join(CACHE, 'items', `${m.id}.json`), JSON.stringify(d)); }
+      if (!d?.ok || !d.meshes) { try { d = await digest(m.id, {kind: 'prop', name: m.name}); } catch (e) { d = {ok: false, why: 'digest error: ' + String(e.message).slice(0, 160)}; } if (d.ok) writeFileSync(join(CACHE, 'items', `${m.id}.json`), JSON.stringify(d)); }
       rows.push({...row, route: 'roblox prop digest AS-IS', ok: !!(d.ok && d.meshes?.length), why: d.ok ? null : d.why ?? 'digest failed', tris: d.tris ?? null, digestParts: d.meshes?.length ?? 0, unionBoxes: d.unionBoxes ?? 0, scriptsStripped: {Script: i.scripts ?? 0}, scriptsImported: 0}); }
-    { const h = G.hermes; let d = existsSync(join(CACHE, 'items', `${h.hat}.json`)) ? JSON.parse(readFileSync(join(CACHE, 'items', `${h.hat}.json`), 'utf8')) : null; if (!d?.ok) { d = await digest(h.hat, {kind: 'accessory', name: h.hatName}); if (d.ok) writeFileSync(join(CACHE, 'items', `${h.hat}.json`), JSON.stringify(d)); }
+    { const h = G.hermes; let d = existsSync(join(CACHE, 'items', `${h.hat}.json`)) ? JSON.parse(readFileSync(join(CACHE, 'items', `${h.hat}.json`), 'utf8')) : null; if (!d?.ok) { try { d = await digest(h.hat, {kind: 'accessory', name: h.hatName}); } catch (e) { d = {ok: false, why: 'digest error: ' + String(e.message).slice(0, 160)}; } if (d.ok) writeFileSync(join(CACHE, 'items', `${h.hat}.json`), JSON.stringify(d)); }
       rows.push({n: 'H', id: h.hat, name: h.hatName, role: 'hermes hat', route: 'catalog accessory digest', ok: !!(d.ok && d.mesh), why: d.ok ? (d.mesh ? null : 'no mesh') : d.why ?? 'digest failed', tris: d.tris ?? null}); }
     PACE = null; report.greek2 = {rows, pass: rows.every(r => r.ok), missing: rows.filter(r => !r.ok).map(r => `${r.role} ${r.id} (${r.why})`)}; mkdirSync(join(CACHE, 'greek2'), {recursive: true}); writeFileSync(join(CACHE, 'greek2', 'rows.json'), JSON.stringify(rows, null, 1));
     for (const r of rows) console.log(`greek2 #${r.n} ${r.id} ${r.ok ? 'OK ' : 'FAIL'} ${r.name ?? ''} | ${r.rig ?? '-'} parts ${r.parts ?? '-'} | ${r.route ?? '-'} | scripts stripped ${JSON.stringify(r.scriptsStripped ?? {})}${r.why ? ' - ' + r.why : ''}`);
