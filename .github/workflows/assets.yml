@@ -19,6 +19,7 @@ on:
       herohair: {description: 'HERO v2 H1a: author the hero hair GLB in Blender (scripts/v2/hero-hair.py), head gates + turntable sheet (commits avatar-style/hero/hero-hair.glb + review/hero/*)', type: boolean, default: false}
       herobody: {description: 'HERO v2 H1b: body + faces gates + turntable / faces / find-him sheets; needs golden stills (request line `golden herobody`) (commits review/hero/*)', type: boolean, default: false}
       rig1: {description: 'RIG-1 THE LAST FLOOR: cloud giant GLB in Blender 4.2 + MPFB (scripts/v2/giant.py) + the beanstalk/giant look-dev sheet (commits assets/creatures/giant/*, review/last-floor/*)', type: boolean, default: false}
+      rig2: {description: 'RIG-2 THE LAST FLOOR: giant v2 GLB (scripts/v2/giant.py --v2) + the rig2 look-dev sheet (braided stalk, giant v2, style-locked hero, soft fog) (commits assets/creatures/giant/giant-v2.glb, review/last-floor/*)', type: boolean, default: false}
       golden: {description: 'S1 LOOK / S2 CAMERA golden set: three 1080x1920 look5 palette stills + the G5 flight (mp4) + sheets + lookmetrics + framecheck --golden (commits review/golden/*)', type: boolean, default: false}
   push:
     paths: ['assets/realism.request']
@@ -56,7 +57,7 @@ jobs:
       # The key (secret ROBLOX_API_KEY, Open Cloud legacy-asset:manage) is passed as an env var and never printed; fallback = the
       # Town Story Engine's bundled files cloned at the pinned commit (data/roblox.json tse.commit) into the runner temp dir.
       - name: Restore the Roblox cache (request line `roblox`)
-        if: contains(steps.req.outputs.line, 'roblox') || contains(steps.req.outputs.line, 'rig1') || inputs.rig1
+        if: contains(steps.req.outputs.line, 'roblox') || contains(steps.req.outputs.line, 'rig1') || inputs.rig1 || contains(steps.req.outputs.line, 'rig2') || inputs.rig2
         uses: actions/cache@v4
         with:
           path: assets/roblox
@@ -280,8 +281,49 @@ jobs:
           git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           git add review/last-floor assets/LICENSES.md; [ -f assets/creatures/giant/giant.glb ] && git add assets/creatures/giant/giant.glb
           git diff --cached --quiet || { git commit -m "RIG-1: farm cloud giant + look-dev sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
+      # RIG-2 (THE LAST FLOOR, GIANT DESIGN v2 + BEANSTALK v2): the same Blender 4.2 + MPFB + CC0 pack cache, giant.py --v2 → giant-v2.glb, then the rig2 sheet
+      # (engine/fixtures/lastfloor/rig2.js: braided stalk, giant v2 dressed by parts/giant.js, the style-locked hero cast/hero.json via the golden path + the Face Pack).
+      # Request line: `rig2` = giant + sheet; `rig2 giantonly` = the GLB + report only; `rig2 sheetonly` = the committed GLB + the sheet. Collect ALWAYS commits.
+      - name: RIG-2 cache (Blender 4.2 + MPFB zip + MakeHuman CC0 pack)
+        if: inputs.rig2 || (github.event_name == 'push' && contains(steps.req.outputs.line, 'rig2'))
+        uses: actions/cache@v4
+        with: {path: renders/cache/rig1, key: rig1-blender42-mpfb-mhcc0-v1}
+      - name: RIG-2 giant v2 (scripts/v2/giant.py --v2 → assets/creatures/giant/giant-v2.glb)
+        id: giant2
+        if: (inputs.rig2 || (github.event_name == 'push' && contains(steps.req.outputs.line, 'rig2'))) && !contains(steps.req.outputs.line, 'sheetonly')
+        run: |
+          mkdir -p review/last-floor assets/creatures/giant
+          sudo apt-get -o Acquire::Retries=5 update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 >/dev/null || true
+          bash scripts/v2/giant-setup.sh renders/cache/rig1 2>&1 | tee review/last-floor/giant2-setup.txt
+          . renders/cache/rig1/env.sh
+          "$BLENDER" -b --command extension install-file -r user_default -e "$MPFB_ZIP" 2>&1 | tail -5 | tee -a review/last-floor/giant2-setup.txt
+          "$BLENDER" -b --python scripts/v2/giant.py -- assets/creatures/giant/giant-v2.glb review/last-floor/giant-v2.json --pack "$PACK" --mpfb-license "$MPFB_LIC" --v2 2>&1 | grep -E "^GIANT|Error|error|Traceback" | tail -60 | tee review/last-floor/giant2-log.txt || true
+          python3 scripts/v2/giant-licenses.py review/last-floor/giant-v2.json assets/LICENSES.md
+          python3 -c "import json; r=json.load(open('review/last-floor/giant-v2.json')); print('giant v2 pass', r['pass'], r['fails']); exit(0 if r['pass'] else 1)"
+      - name: RIG-2 look-dev sheet (T1–T15, look5, lookmetrics + gates per tile, the golden band test)
+        if: (inputs.rig2 || (github.event_name == 'push' && contains(steps.req.outputs.line, 'rig2'))) && !contains(steps.req.outputs.line, 'giantonly') && steps.giant2.outcome != 'failure'
+        env:
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
+        run: |
+          mkdir -p review/last-floor
+          TSE="$RUNNER_TEMP/tse"; SHA=$(python3 -c "import json; print(json.load(open('data/roblox.json'))['tse']['commit'])")
+          git init -q "$TSE" && git -C "$TSE" fetch -q --depth 1 https://github.com/CocajolaOffical/town-story-engine "$SHA" && git -C "$TSE" checkout -q FETCH_HEAD
+          npm ci
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --verify --facepack --report renders/rig2-roblox.json | tail -3
+          npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
+          pip install --break-system-packages pillow numpy opencv-python-headless >/dev/null 2>&1 || pip install pillow numpy opencv-python-headless
+          python3 scripts/v2/lookmetrics.py review/golden/baseline/G2_volzeCU.png review/golden/baseline/G1_superwide.png --json review/last-floor/rig2-bandtest-golden.json 2>&1 | tail -4 || true
+          node scripts/v2/rig2.js --out renders/rig2 --json review/last-floor/rig2-gates.json 2>&1 | tee review/last-floor/rig2-log.txt
+          python3 scripts/v2/rig2-sheet.py --dir renders/rig2 --gates review/last-floor/rig2-gates.json --golden review/golden/baseline/G2_volzeCU.png --out review/last-floor/rig2-sheet.png
+      - name: RIG-2 commit (always) - review images + gates + giant v2 report, even on failure
+        if: always() && (inputs.rig2 || (github.event_name == 'push' && contains(steps.req.outputs.line, 'rig2')))
+        run: |
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
+          mkdir -p review/last-floor/rig2-tiles; cp renders/rig2/*.png review/last-floor/rig2-tiles/ 2>/dev/null || true
+          git add review/last-floor assets/LICENSES.md; [ -f assets/creatures/giant/giant-v2.glb ] && git add assets/creatures/giant/giant-v2.glb
+          git diff --cached --quiet || { git commit -m "RIG-2: farm giant v2 + look-dev sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: Realism spike (farm numbers + sheet)
-        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox') && !contains(steps.req.outputs.line, 'rig1')) || inputs.measure
+        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox') && !contains(steps.req.outputs.line, 'rig1') && !contains(steps.req.outputs.line, 'rig2')) || inputs.measure
         run: |
           npm ci
           npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
@@ -292,7 +334,7 @@ jobs:
           python3 scripts/v2/realism-ab.py
           cat review/realism/realism.json | head -c 4000
       - name: Blender headless bake probe
-        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox') && !contains(steps.req.outputs.line, 'rig1')) || inputs.blender
+        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox') && !contains(steps.req.outputs.line, 'rig1') && !contains(steps.req.outputs.line, 'rig2')) || inputs.blender
         run: |
           t0=$(date +%s); sudo apt-get update -qq && sudo apt-get install -y -qq blender >/dev/null; t1=$(date +%s)
           blender --version | head -1
@@ -309,7 +351,7 @@ jobs:
         if: always()
         with: {name: realism, path: 'review/realism/', retention-days: 14}
       - name: Commit review material (never the assets)
-        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox') && !contains(steps.req.outputs.line, 'rig1')) || inputs.measure || inputs.blender
+        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox') && !contains(steps.req.outputs.line, 'rig1') && !contains(steps.req.outputs.line, 'rig2')) || inputs.measure || inputs.blender
         run: |
           git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           git add review/realism assets/LICENSES.md

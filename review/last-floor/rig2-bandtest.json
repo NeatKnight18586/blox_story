@@ -1,0 +1,150 @@
+{
+ "rule": "RIG-2 part 4: lookmetrics V1 on 2 owner-approved golden frames (review/golden/baseline, the style-locked look5 render) BEFORE any light change",
+ "close": {
+  "frame": "review/golden/baseline/G2_volzeCU.png",
+  "v1": {
+   "luma": {
+    "value": 0.58,
+    "band": [
+     0.38,
+     0.62
+    ],
+    "pass": true
+   },
+   "rms_contrast": {
+    "value": 0.148,
+    "band": [
+     0.17,
+     0.26
+    ],
+    "pass": false
+   },
+   "colourfulness": {
+    "value": 44.739,
+    "band": [
+     28,
+     60
+    ],
+    "pass": true
+   }
+  },
+  "all": {
+   "luma": 0.5802720789962075,
+   "rms_contrast": 0.14790431262103113,
+   "tonal_range": 0.49803921568627446,
+   "colourfulness": 44.73904476594158,
+   "saturation": 0.23635096425401436,
+   "detail": 277.2658608468972
+  }
+ },
+ "sky": {
+  "frame": "review/golden/baseline/G1_superwide.png (sky ~30 % of the frame)",
+  "v1": {
+   "luma": {
+    "value": 0.441,
+    "band": [
+     0.38,
+     0.62
+    ],
+    "pass": true
+   },
+   "rms_contrast": {
+    "value": 0.2,
+    "band": [
+     0.17,
+     0.26
+    ],
+    "pass": true
+   },
+   "colourfulness": {
+    "value": 27.75,
+    "band": [
+     28,
+     60
+    ],
+    "pass": false
+   }
+  },
+  "all": {
+   "luma": 0.4405358871943839,
+   "rms_contrast": 0.20017943021379028,
+   "tonal_range": 0.6235294117647059,
+   "colourfulness": 27.750200735726235,
+   "saturation": 0.21701883119502943,
+   "detail": 1542.1433692357198
+  }
+ },
+ "rig1_tiles": {
+  "T1": {
+   "luma": 0.47,
+   "rms_contrast": 0.111,
+   "colourfulness": 28.329
+  },
+  "T2": {
+   "luma": 0.472,
+   "rms_contrast": 0.115,
+   "colourfulness": 28.172
+  },
+  "T3": {
+   "luma": 0.478,
+   "rms_contrast": 0.123,
+   "colourfulness": 27.744
+  },
+  "T4": {
+   "luma": 0.469,
+   "rms_contrast": 0.113,
+   "colourfulness": 28.26
+  },
+  "T5": {
+   "luma": 0.236,
+   "rms_contrast": 0.186,
+   "colourfulness": 21.877
+  },
+  "T6": {
+   "luma": 0.593,
+   "rms_contrast": 0.122,
+   "colourfulness": 18.825
+  },
+  "T7": {
+   "luma": 0.486,
+   "rms_contrast": 0.128,
+   "colourfulness": 18.586
+  },
+  "T8": {
+   "luma": 0.594,
+   "rms_contrast": 0.123,
+   "colourfulness": 18.793
+  },
+  "T9": {
+   "luma": 0.486,
+   "rms_contrast": 0.129,
+   "colourfulness": 18.56
+  },
+  "T10": {
+   "luma": 0.594,
+   "rms_contrast": 0.123,
+   "colourfulness": 18.421
+  },
+  "T11": {
+   "luma": 0.48,
+   "rms_contrast": 0.128,
+   "colourfulness": 18.023
+  },
+  "T12": {
+   "luma": 0.67,
+   "rms_contrast": 0.14,
+   "colourfulness": 22.876
+  },
+  "T13": {
+   "luma": 0.521,
+   "rms_contrast": 0.171,
+   "colourfulness": 23.444
+  },
+  "T14": {
+   "luma": 0.615,
+   "rms_contrast": 0.222,
+   "colourfulness": 16.76
+  }
+ },
+ "verdict": "the bands don't fit wide sky tiles: the golden SKY frame misses V1 colourfulness (27.75 < 28) and the golden CLOSE frame misses V1 RMS (0.148 < .17); the shared light is NOT changed (STYLE LOCK, Mark's call)"
+}
