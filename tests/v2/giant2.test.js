@@ -48,3 +48,36 @@ test('giant v2: the fog gate takes its sky reference from the frame without fog'
   const soft = new Float32Array(w * h); for (let y = 10; y < 20; y++) for (let x = 10; x < 20; x++) soft[y * w + x] = 140;
   assert.equal(fogGate(soft, sky, w, h, [0, 0, 40, 40], L0).pass, true);
 });
+
+// ---- RIG-3b: beard spring bones (stateless in t) + the vest island filter
+import {BEARD_SPRINGS, beardSim, beardRunner, headTurn, smallIslandMask, GIANT_V3B} from '../../parts/giant2.js';
+
+test('giant v3b springs: frame t rendered ALONE == frame t inside a run (bitwise), forwards, backwards and on odd times', () => {
+  const S = BEARD_SPRINGS, m = headTurn(30, .2, 1.2), run = beardRunner(S, m), times = [];
+  for (let k = 0; k <= 96; k++) times.push(k / 24);                 // a 24 fps run, 4 s
+  for (const t of times) assert.deepEqual(run.at(t), beardSim(S, m, t), 't=' + t);
+  for (const t of [3.3, .5, 1.37, 2.0001, 0]) assert.deepEqual(run.at(t), beardSim(S, m, t), 'jump to t=' + t);   // a shard starting anywhere
+  assert.deepEqual(beardSim(S, m, 1.5), beardSim(S, m, 1.5));
+});
+
+test('giant v3b springs: subtle (tip ≤ 8° in a 30° head turn), the beard lags the turn and settles', () => {
+  const S = BEARD_SPRINGS, m = headTurn(30, .2, 1.2), tip = t => beardSim(S, m, t)[S.K - 1].absSide / (Math.PI / 180);
+  let mx = 0, late = 0; for (let t = 0; t <= 6; t += 1 / 30) { mx = Math.max(mx, Math.abs(tip(t))); if (t > 3.5) late = Math.max(late, Math.abs(tip(t))); }
+  assert.ok(mx <= S.maxTipDeg, 'tip swing ' + mx.toFixed(2) + '° ≤ 8°');
+  assert.ok(mx >= 2, 'the beard visibly moves (' + mx.toFixed(2) + '°)');
+  assert.ok(late < 1.5, 'it settles (only breath + wind after 3.5 s: ' + late.toFixed(2) + '°)');
+  assert.ok(Math.abs(tip(0)) < 1e-9, 'at the shot start the beard is at rest');
+  const still = () => ({yaw: 0}); let w = 0; for (let t = 0; t <= 6; t += 1 / 15) w = Math.max(w, Math.abs(beardSim(S, still, t)[S.K - 1].absSide / (Math.PI / 180)));
+  assert.ok(w > .05 && w < 1.5, 'a slight wind sway without head motion (' + w.toFixed(2) + '°)');
+  assert.equal(S.K >= 4 && S.K <= 5, true);
+});
+
+test('giant v3b vest: small mesh islands (pockets, straps, rivets) are found and dropped; the big ones kept', () => {
+  const quad = (o) => [o, o + 1, o + 2, o + 1, o + 3, o + 2], big = [], n = 400;   // a 100-quad strip (400 verts) + two 4-vert islands
+  for (let k = 0; k < 100; k++) big.push(...quad(k * 4), ...(k < 99 ? [k * 4 + 2, k * 4 + 3, k * 4 + 4] : []));
+  const idx = [...big, ...quad(n), ...quad(n + 4)], r = smallIslandMask(idx, n + 8, .08);
+  assert.equal(r.islands, 3); assert.equal(r.dropped, 2); assert.equal(r.droppedVerts, 8);
+  assert.equal(r.mask[0], 0); assert.equal(r.mask[n], 1); assert.equal(r.mask[n + 7], 1);
+  assert.equal(GIANT_V3B.outfit.v3b, true); assert.ok(GIANT_V3B.hair.groom.beardCards <= GIANT_V3B.hair.beardCards / 2.5 && GIANT_V3B.hair.groom.beardW >= 1.7 * GIANT_V3B.hair.beardW, 'fewer, bigger clumps');
+  assert.deepEqual(GIANT_V3B.fog, GIANT_V2.fog, 'RIG-3b fog = the RIG-2 density');
+});

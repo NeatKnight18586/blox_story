@@ -51,6 +51,18 @@ export const GIANT_V3 = {...GIANT_V2, variants: ['faceA', 'faceB', 'faceC'],
   poses: {...GIANT_V2.poses, hugWide: {left: {hand: [.11, .6, .25], curl: 60}, right: {hand: [-.11, .61, .25], curl: 60}}},
 };
 
+// RIG-3b (opt-in, owner 2026-12-09, the short fix pass before the lock): the vest without the pocket / rivet fins and with a clean edge over the shirt (O.v3b),
+// the shoulder bark on a spherical UV; the beard groom + spring bones and the RIG-2 fog density are added below (hair.groom, springs, fog).
+export const GIANT_V3B = {...GIANT_V3,
+  outfit: {...GIANT_V3.outfit, v3b: true, minIsland: .12, edgeSmooth: 12},
+  // groom: 2.5× fewer beard cards, ~1.8× wider, tapered to a point (taper), lifted off the skin in layers (loft × H) for a full, heavy mass; darker roots
+  // (rootDark at the root → 1 at the tip, fadePow); anisotropic highlight (aniso); dithered alpha between dither[0] and dither[1]. The side hair: the same, lighter.
+  hair: {...GIANT_V3.hair, groom: {beardCards: 600, scalpCards: 620, beardW: .46, scalpW: .34, mustDark: .72, scalpLift: .06, scalpLenK: .8, scalpDark: .82, lenK: 1.05, taper: .7, converge: .5, base: '#8f877a', unify: .65, loft: .0025, rootDark: .42, fadePow: .75, strands: 260,
+    aniso: .5, spec: .3, sheen: .12, roughness: .6, dither: [.2, .7]}},
+  springs: {},   // BEARD_SPRINGS defaults (5 bones, dt 1/240, f0 1 Hz, ζ .75)
+  fog: GIANT_V2.fog,   // T10: back to the RIG-2 density (alpha .24, puffs .05–.11 H, RIG-2 anchors): RIG-3's denser fog read brighter than the farm sky (fog gate)
+};
+
 // ---- pure: the beard shape. root (dx, dz in F units: |x from the centre line|, height above the mouth) → card length (× F) and its direction tweaks
 export function beardLen(B, dx, dz) {
   const c = 1 - clamp(dx / .95), lenC = B.len * lerp(B.side, 1, Math.pow(c, B.point ? 1.6 : .8));   // longest at the chin centre, `side` at the jaw corner
@@ -75,6 +87,41 @@ export function fogGate(luma, sky, w, h, region, skyLuma = luma) {   // skyLuma:
     if (m > worst) { worst = m; at = [x, y]; } }
   return {skyRef: ref, skyLocal: skyRef != null, worstCluster: worst, at, pass: worst <= ref + 2};
 }
+
+// ---- pure: BEARD SPRING BONES (RIG-3b, opt-in G.springs). K bones hang down the beard; per axis (side = swing toward the giant's +x, fore = toward +z)
+// each bone's absolute angle θk follows its parent's (θ−1 = the head) through a damped spring, and the chin's own acceleration (the head turning about the
+// neck, breathing) swings the first bone like a pendulum (−a / L): the beard lags, overshoots a little and settles; a slight two-sine wind on top.
+// STATELESS IN t (LESSONS 10): beardSim re-simulates from the shot start (t = 0) at the fixed step dt for any t, so a farm shard that renders frame t alone
+// gets exactly the angles of frame t inside a full run; beardRunner is the same arithmetic stepping forward (the in-run path), the test proves them equal.
+// motion(t) → {yaw, pitch} (deg) = the head's turn in the shot. Units: F (eye-to-mouth height) for lengths, radians out.
+export const BEARD_SPRINGS = {K: 5, dt: 1 / 240, f0: 1, fall: .05, zeta: .75, gain: .45, chin: 1.6, seg: .5, breath: {hz: .22, amp: .035}, wind: {amp: .15, hz: [.31, .73]}, maxTipDeg: 8};
+export function beardDrive(S, motion, t) { const m = motion(t), y = (m.yaw ?? 0) * D, p = (m.pitch ?? 0) * D, b = S.breath.amp * Math.sin(2 * Math.PI * S.breath.hz * t);
+  return [S.chin * Math.sin(y), S.chin * (1 - Math.cos(y)) + S.chin * Math.sin(p) + b]; }
+function beardInit(S) { return {n: 0, th: [new Float64Array(S.K), new Float64Array(S.K)], om: [new Float64Array(S.K), new Float64Array(S.K)]}; }
+function beardStep(S, motion, st) { const dt = S.dt, t = st.n * dt, x0 = beardDrive(S, motion, t - dt), x1 = beardDrive(S, motion, t), x2 = beardDrive(S, motion, t + dt);
+  for (let ax = 0; ax < 2; ax++) { const acc = (x2[ax] - 2 * x1[ax] + x0[ax]) / (dt * dt), th = st.th[ax], om = st.om[ax];
+    for (let k = 0; k < S.K; k++) { const w = 2 * Math.PI * S.f0 * (1 - S.fall * k), pt = k ? th[k - 1] : 0, po = k ? om[k - 1] : 0;
+      const wind = S.wind.amp * D * (Math.sin(2 * Math.PI * S.wind.hz[0] * t + k * .7 + ax * 1.9) + .6 * Math.sin(2 * Math.PI * S.wind.hz[1] * t + k * 1.3 + ax * .4)) * (ax ? .4 : 1);
+      const a = -w * w * (th[k] - pt - wind) - 2 * S.zeta * w * (om[k] - po) - (k ? 0 : S.gain * acc / S.seg); om[k] += a * dt; th[k] += om[k] * dt; } }
+  st.n++; return st; }
+const beardCopy = st => ({n: st.n, th: st.th.map(a => Float64Array.from(a)), om: st.om.map(a => Float64Array.from(a))});
+function beardOut(S, a, b, f) { const out = []; for (let k = 0; k < S.K; k++) { const sd = lerp(a.th[0][k], b.th[0][k], f), fo = lerp(a.th[1][k], b.th[1][k], f), ps = k ? lerp(a.th[0][k - 1], b.th[0][k - 1], f) : 0, pf = k ? lerp(a.th[1][k - 1], b.th[1][k - 1], f) : 0;
+  out.push({side: sd - ps, fore: fo - pf, absSide: sd, absFore: fo}); } return out; }
+export function beardSim(S, motion, t) { const n = Math.max(0, Math.floor(t / S.dt + 1e-9)), f = Math.max(0, t / S.dt - n); let st = beardInit(S); while (st.n < n) beardStep(S, motion, st);
+  const a = beardCopy(st); beardStep(S, motion, st); return beardOut(S, a, st, f); }
+export function beardRunner(S, motion) { let st = beardInit(S), prev = null;
+  return {at(t) { const n = Math.max(0, Math.floor(t / S.dt + 1e-9)), f = Math.max(0, t / S.dt - n); if (prev && n + 1 < st.n) { st = beardInit(S); prev = null; }   // backwards: restart from the shot start
+    while (st.n < n + 1) { prev = beardCopy(st); beardStep(S, motion, st); } return beardOut(S, prev, st, f); }}; }
+// the look-dev head turn (F4): 0 → yaw° between t0 and t1 (smoothstep), then held; the beard keeps moving after the head stops
+export const headTurn = (yaw = 30, t0 = .2, t1 = 1.2) => t => ({yaw: yaw * sm(clamp((t - t0) / (t1 - t0))), pitch: 0});
+
+// the mesh islands of an indexed geometry (connected by shared vertex index): islands below `minShare` of the vertex count are marked (pockets, straps, rivets)
+export function islandsOf(index, nVerts) { const par = new Int32Array(nVerts); for (let i = 0; i < nVerts; i++) par[i] = i; const f = x => { while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; };
+  for (let t = 0; t < index.length; t += 3) for (const [a, b] of [[index[t], index[t + 1]], [index[t + 1], index[t + 2]]]) { const ra = f(a), rb = f(b); if (ra !== rb) par[ra] = rb; }
+  const root = new Int32Array(nVerts), size = new Map(); for (let i = 0; i < nVerts; i++) { root[i] = f(i); size.set(root[i], (size.get(root[i]) ?? 0) + 1); } return {root, size}; }
+export function smallIslandMask(index, nVerts, minShare) { const {root, size} = islandsOf(index, nVerts), lim = minShare * nVerts, mask = new Uint8Array(nVerts); let dropped = 0, droppedVerts = 0;
+  for (const [, n] of size) if (n < lim) { dropped++; droppedVerts += n; } for (let i = 0; i < nVerts; i++) mask[i] = size.get(root[i]) < lim ? 1 : 0; return {mask, islands: size.size, dropped, droppedVerts}; }
+function smallIslands(g, minShare) { return smallIslandMask(g.index.array, g.attributes.position.count, minShare); }
 
 // ---- render part -----------------------------------------------------------------------------------------------------------------------------------------------
 export function dressV2(T, kit, {G = GIANT_V2, patch = m => m, bark = null, bonesRaw, rest, W, rotateWorld}) {
@@ -161,18 +208,25 @@ export function dressV2(T, kit, {G = GIANT_V2, patch = m => m, bark = null, bone
   for (const m of meshes) if (/eyebrow/i.test(m.name)) { const mm = [].concat(m.material)[0]; if (mm.color) mm.color.set('#5a5045'); }   // the brows: grey-brown, darker than the beard
 
   // ---- HAIR CARDS: strand atlas (8 columns; 6–7 carry leaf bits), one skinned mesh for beard + scalp, root skin weights + root morph deltas + per-variant beard shape
+  const GR = G.hair.groom ?? null;   // RIG-3b groom (opt-in): fewer, bigger, TAPERED clumps; each atlas column = one clump of ~150 strands converging to a tip
   const atlas = (() => { const S = 1024, c = cv(S, S), x = c.getContext('2d'), cols = 8, cw = S / cols; x.clearRect(0, 0, S, S);
     for (let col = 0; col < cols; col++) { const leafy = col >= 6, x0 = col * cw;
-      for (let k = 0; k < 70; k++) { const sx = x0 + cw * (.1 + .8 * rnd()), len = S * (.55 + .45 * rnd()), bend = (rnd() - .5) * cw * .5, wav = (rnd() - .5) * cw * .25;
+      if (GR) { const tipX = x0 + cw * (.4 + .2 * rnd()), tipY = S * (.02 + .06 * rnd());
+        for (let k = 0; k < GR.strands; k++) { const rx = x0 + cw * (.04 + .92 * rnd()), stop = rnd() < .6 ? .35 + .65 * rnd() : 1, tx = lerp(rx, tipX + (rnd() - .5) * cw * .3, GR.converge), ty = lerp(S, tipY, stop), wv = (rnd() - .5) * cw * .22;
+          const hl = leafy ? 40 + rnd() * 22 : (rnd() < .25 ? 30 : 58) + rnd() * 36, sa = rnd() * 6 + 5, al = .3 + .55 * rnd(), gr = x.createLinearGradient(rx, S, tx, ty);   // each strand fades out over its last 35 % (feathered tips)
+          gr.addColorStop(0, `hsla(35,${sa}%,${hl}%,${al})`); gr.addColorStop(.65, `hsla(35,${sa}%,${hl}%,${al})`); gr.addColorStop(1, `hsla(35,${sa}%,${hl}%,0)`); x.strokeStyle = gr; x.globalAlpha = 1; x.lineWidth = .6 + rnd() * 1.3; x.lineCap = 'round';
+          x.beginPath(); x.moveTo(rx, S); x.bezierCurveTo(rx + wv, lerp(S, ty, .35), lerp(rx, tx, .7) - wv, lerp(S, ty, .7), tx, ty); x.stroke(); }
+        x.globalAlpha = 1; }
+      else for (let k = 0; k < 70; k++) { const sx = x0 + cw * (.1 + .8 * rnd()), len = S * (.55 + .45 * rnd()), bend = (rnd() - .5) * cw * .5, wav = (rnd() - .5) * cw * .25;
         const g = leafy ? ['#8e8576', '#6c6356', '#a89f8f', '#544b40'][k % 4] : `hsl(35,6%,${70 + rnd() * 22}%)`; x.strokeStyle = g; x.globalAlpha = .55 + .45 * rnd(); x.lineWidth = 1 + rnd() * 2.4; x.lineCap = 'round';
         x.beginPath(); x.moveTo(sx, S); x.bezierCurveTo(sx + wav, S - len * .35, sx + bend - wav, S - len * .7, sx + bend, S - len); x.stroke(); }
       x.globalAlpha = 1;
-      if (leafy) for (let k = 0; k < 2; k++) { const lx = x0 + cw * (.3 + .4 * rnd()), ly = S * (.35 + .35 * rnd()), r = cw * (.16 + .08 * rnd()); x.save(); x.translate(lx, ly); x.rotate((rnd() - .5) * 2);
+      if (leafy) for (let k = 0; k < 2; k++) { const lx = x0 + cw * (.3 + .4 * rnd()), ly = S * (GR ? .62 + .25 * rnd() : .35 + .35 * rnd()),   /* groom: the leaf sits in the mass near the root, never alone at a faded tip */ r = cw * (.16 + .08 * rnd()); x.save(); x.translate(lx, ly); x.rotate((rnd() - .5) * 2);
         x.fillStyle = rnd() < .5 ? '#5d6b36' : '#7a6a3a'; x.beginPath(); x.moveTo(0, -r * 1.5); x.quadraticCurveTo(r, 0, 0, r * 1.5); x.quadraticCurveTo(-r, 0, 0, -r * 1.5); x.fill(); x.strokeStyle = '#3f4a22'; x.lineWidth = 2; x.beginPath(); x.moveTo(0, -r * 1.4); x.lineTo(0, r * 1.4); x.stroke(); x.restore(); } }
     const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; })();
   const HC = G.hair, seg = HC.seg, cards = [];   // {root vertex, kind, w, col, colour, jitter}
   const pick = (list, n, kind) => { for (let k = 0; k < n; k++) { const i = list[Math.floor(rnd() * list.length)]; cards.push({i, kind, j: [rnd() - .5, rnd() - .5], r: rnd(), r2: rnd(), r3: rnd()}); } };
-  pick(beardV, HC.beardCards, 'beard'); pick(scalpV, HC.scalpCards, 'scalp');
+  pick(beardV, GR?.beardCards ?? HC.beardCards, 'beard'); pick(scalpV, GR?.scalpCards ?? HC.scalpCards, 'scalp');
   const nV = cards.length * (seg + 1) * 2, CP = new Float32Array(nV * 3), CN = new Float32Array(nV * 3), CU = new Float32Array(nV * 2), CC = new Float32Array(nV * 3), CI = new Uint16Array(nV * 4), CW = new Float32Array(nV * 4), CIdx = [];
   const variantPos = (i, vi) => { const p = V3(BP.getX(i), BP.getY(i), BP.getZ(i)); if (vi >= 0 && morphs[vi]) { const m = morphs[vi]; p.add(V3(m.getX(i), m.getY(i), m.getZ(i))); } return p; };   // body-local
   const shapes = {base: null}; const vIdx = n => morphNames.indexOf(n);
@@ -180,26 +234,32 @@ export function dressV2(T, kit, {G = GIANT_V2, patch = m => m, bark = null, bone
     const B = G.beards[variant] ?? G.beards.faceA, vi = vIdx(variant); let o = 0;
     for (const c of cards) { const i = c.i, p0 = variantPos(i, vi), nW = V3(BN.getX(i), BN.getY(i), BN.getZ(i)).transformDirection(body.matrixWorld), wp = WP(i);
       const sdx = (wp.x - cx) / F, dz = (wp.y - M.y) / F; let dir, len, wid;
-      if (c.kind === 'beard') { const bd = beardDir(B, sdx, dz); len = beardLen(B, Math.abs(sdx), dz) * F * (.75 + .5 * c.r); dir = V3(bd[0] + c.j[0] * .3, bd[1], bd[2] + c.j[1] * .2).normalize().lerp(nW, .25).normalize(); wid = HC.beardW * F * (.7 + .6 * c.r2); }
-      else { const fr = clamp((wp.z - (E.z - .7 * F)) / (.7 * F)), back = V3(0, lerp(-.45, .55, fr), -1).normalize(); /* the hairline sweeps up + back, the back of the head falls down */ dir = back.clone().sub(nW.clone().multiplyScalar(back.dot(nW))).normalize().lerp(nW, .22).add(V3(c.j[0] * .5, 0, 0)).normalize(); len = lerp(HC.scalpLen[0], HC.scalpLen[1], c.r) * F; wid = HC.scalpW * F * (.7 + .6 * c.r2); }
-      const side = V3().crossVectors(dir, nW).normalize().applyAxisAngle(dir, (c.r3 - .5) * 1.1), root = wp.clone().addScaledVector(nW, .0008 * H).add(V3(c.j[0], 0, c.j[1]).multiplyScalar(.004 * H));
+      if (c.kind === 'beard') { const bd = beardDir(B, sdx, dz); len = beardLen(B, Math.abs(sdx), dz) * F * (.75 + .5 * c.r) * (GR?.lenK ?? 1); dir = V3(bd[0] + c.j[0] * .3, bd[1], bd[2] + c.j[1] * .2).normalize().lerp(nW, .25).normalize(); wid = (GR?.beardW ?? HC.beardW) * F * (.7 + .6 * c.r2); }
+      else { const fr = clamp((wp.z - (E.z - .7 * F)) / (.7 * F)), back = V3(0, lerp(-.45, .55, fr), -1).normalize(); /* the hairline sweeps up + back, the back of the head falls down */ dir = back.clone().sub(nW.clone().multiplyScalar(back.dot(nW))).normalize().lerp(nW, GR ? GR.scalpLift : .22).add(V3(c.j[0] * (GR ? .25 : .5), 0, 0)).normalize(); len = lerp(HC.scalpLen[0], HC.scalpLen[1], c.r) * F * (GR?.scalpLenK ?? 1); wid = (GR?.scalpW ?? HC.scalpW) * F * (.7 + .6 * c.r2); }
+      const side = V3().crossVectors(dir, nW).normalize().applyAxisAngle(dir, (c.r3 - .5) * 1.1), root = wp.clone().addScaledVector(nW, (.0008 + (GR ? GR.loft * c.r3 : 0)) * H).add(V3(c.j[0], 0, c.j[1]).multiplyScalar(.004 * H));
       let pos = root.clone(), d = dir.clone();
-      for (let s = 0; s <= seg; s++) { const u = s / seg, wdt = wid * (1 - .55 * u);
+      for (let s = 0; s <= seg; s++) { const u = s / seg, wdt = GR ? wid * Math.max(.06, 1 - GR.taper * (c.kind === 'beard' && dz > 0 ? .45 : 1) * Math.pow(u, 1.4)) : wid * (1 - .55 * u);
         for (const sgn of [-1, 1]) { const pw = pos.clone().addScaledVector(side, sgn * wdt / 2), pl = body.worldToLocal(pw); if (vi >= 0) pl.add(variantPos(i, vi).sub(V3(BP.getX(i), BP.getY(i), BP.getZ(i)))); out.set([pl.x, pl.y, pl.z], o * 3); o++; }
         d.add(V3(0, c.kind === 'beard' ? -.25 - B.curl : -.18, c.kind === 'beard' ? B.curl * .6 : 0).multiplyScalar(1 / seg)).normalize(); pos.addScaledVector(d, len / seg); } } };
   shapes.base = new Float32Array(nV * 3); build('faceA', shapes.base); CP.set(shapes.base);
   { let o = 0; for (const [ci, c] of cards.entries()) { const i = c.i, n = V3(BN.getX(i), BN.getY(i), BN.getZ(i)), col = c.kind === 'beard' ? (c.r < HC.leafK ? 6 + (ci % 2) : ci % 6) : (c.r < HC.leafK * .6 ? 6 : ci % 6), colour = col >= 6 ? new T.Color('#ffffff') : new T.Color(HC.colours[ci % HC.colours.length]);
-      for (let s = 0; s <= seg; s++) for (const sgn of [-1, 1]) { CN.set([n.x, n.y, n.z], o * 3); CU.set([(col + (sgn < 0 ? .02 : .98)) / 8, s / seg], o * 2); CC.set(colour.toArray(), o * 3);
+      const must = GR && c.kind === 'beard' && WP(i).y > M.y, vK = must ? .45 : 1, dk = must ? GR.mustDark : GR && c.kind === 'scalp' ? GR.scalpDark : 1;   // groom: a moustache card shows only the root half of a clump (no tiny white fan = no "teeth") and is darker
+      for (let s = 0; s <= seg; s++) for (const sgn of [-1, 1]) { CN.set([n.x, n.y, n.z], o * 3); CU.set([(col + (sgn < 0 ? .02 : .98)) / 8, s / seg * vK], o * 2);
+        const fade = GR && col < 6 ? lerp(GR.rootDark, 1, Math.pow(s / seg, GR.fadePow)) : 1, cc = GR && col < 6 ? colour.clone().lerp(new T.Color(GR.base), GR.unify) : colour; CC.set(cc.toArray().map(v => v * fade * dk), o * 3);
         for (let k = 0; k < 4; k++) { CI[o * 4 + k] = SI.getComponent(i, k); CW[o * 4 + k] = SW.getComponent(i, k); } o++; }
       const b0 = ci * (seg + 1) * 2; for (let s = 0; s < seg; s++) { const a = b0 + s * 2; CIdx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } } }
   const cg = new T.BufferGeometry(); cg.setAttribute('position', new T.BufferAttribute(CP, 3)); cg.setAttribute('normal', new T.BufferAttribute(CN, 3)); cg.setAttribute('uv', new T.BufferAttribute(CU, 2)); cg.setAttribute('color', new T.BufferAttribute(CC, 3));
   cg.setAttribute('skinIndex', new T.Uint16BufferAttribute(CI, 4)); cg.setAttribute('skinWeight', new T.BufferAttribute(CW, 4)); cg.setIndex(CIdx);
+  if (GR) { const TG = new Float32Array(nV * 4), st = 2, row = (seg + 1) * 2; for (let c = 0; c < cards.length; c++) for (let s = 0; s <= seg; s++) for (let q = 0; q < 2; q++) {   // the strand direction (root → tip): a stable tangent for the anisotropic highlight
+      const o = c * row + s * st + q, a = c * row + Math.max(0, s - 1) * st + q, b = c * row + Math.min(seg, s + 1) * st + q, dx = CP[b * 3] - CP[a * 3], dy = CP[b * 3 + 1] - CP[a * 3 + 1], dz = CP[b * 3 + 2] - CP[a * 3 + 2], l = Math.hypot(dx, dy, dz) || 1;
+      TG.set([dx / l, dy / l, dz / l, 1], o * 4); } cg.setAttribute('tangent', new T.BufferAttribute(TG, 4)); }
   cg.morphTargetsRelative = true; cg.morphAttributes.position = G.variants.map(v => { const a = new Float32Array(nV * 3); build(v, a); for (let k = 0; k < a.length; k++) a[k] -= shapes.base[k]; return new T.BufferAttribute(a, 3); });
-  const hairMat = patch(new T.MeshStandardMaterial({map: atlas, vertexColors: true, alphaTest: HC.alphaTest, side: T.DoubleSide, roughness: HC.roughness, metalness: 0, envMapIntensity: .8}));
+  const hairMat = GR ? patch(groomMaterial(T, atlas, GR, HC)) : patch(new T.MeshStandardMaterial({map: atlas, vertexColors: true, alphaTest: HC.alphaTest, side: T.DoubleSide, roughness: HC.roughness, metalness: 0, envMapIntensity: .8}));
   const hairCards = new T.SkinnedMesh(cg, hairMat); hairCards.name = 'giant_haircards'; hairCards.frustumCulled = false; hairCards.castShadow = hairCards.receiveShadow = true;
   body.parent.add(hairCards); hairCards.position.copy(body.position); hairCards.quaternion.copy(body.quaternion); hairCards.scale.copy(body.scale); hairCards.bind(skel, body.bindMatrix);
   hairCards.morphTargetDictionary = Object.fromEntries(G.variants.map((v, k) => [v, k])); hairCards.morphTargetInfluences = G.variants.map(() => 0);
-  meshes.push(hairCards); info.cards = {beard: HC.beardCards, scalp: HC.scalpCards, tris: CIdx.length / 3};
+  meshes.push(hairCards); info.cards = {beard: GR?.beardCards ?? HC.beardCards, scalp: GR?.scalpCards ?? HC.scalpCards, tris: CIdx.length / 3, groom: !!GR};
+  const springs = G.springs ? beardSpringBones(T, {G, S: {...BEARD_SPRINGS, ...G.springs}, body, skel, bones, hairCards, cards, seg, F, E, M, cx, front, CW, CI, info}) : null;
 
   // ---- variants + body takes + the stoop
   let variant = G.variants[0], take = 'A';
@@ -210,15 +270,51 @@ export function dressV2(T, kit, {G = GIANT_V2, patch = m => m, bark = null, bone
     group.updateMatrixWorld(true); const lat = group.localToWorld(V3(1, 0, 0)).sub(group.localToWorld(V3(0, 0, 0))).normalize();
     for (const n of sp) rotateWorld(bones.get(n), new T.Quaternion().setFromAxisAngle(lat, deg / sp.length * D));
     for (const n of ['neck01', 'neck02'].filter(n => bones.has(n))) rotateWorld(bones.get(n), new T.Quaternion().setFromAxisAngle(lat, -deg * G.stoop.neckBack / 2 * D)); }
-  function pose(name) { kit.resetPose(); stoop(); const P = G.poses[name] ?? {}, out = {};
+  function pose(name) { kit.resetPose(); springs?.rest(); stoop(); const P = G.poses[name] ?? {}, out = {};
     for (const s of ['left', 'right']) { const q = P[s]; if (!q) continue; out[s] = kit.armIK(s, q.hand); if (q.palm) kit.palmTo(s, q.palm); if (q.curl) kit.curlFingers(s, q.curl); }
     group.updateMatrixWorld(true); return out; }
 
   const dressed = dressOutfit(T, {G, patch, bark, body, clothes, skel, bones, bi, W, H, rnd, group, meshes, info, E, F, cx});
   const fog = makeFog(T, {G, bones, W, H, group});
   setVariant(variant); pose('rest');
-  return {...kit, setVariant, setBody, pose, stoop, fog, hairCards, dressed, F, get variant() { return variant; }, get take() { return take; }};
+  // the head turn (RIG-3b look-dev): yaw (deg, + = toward the giant's left) about the world up, 40 % in the neck, 60 % in the head; call after pose()
+  function turnHead(yawDeg = 0) { if (!yawDeg) return; group.updateMatrixWorld(true); const up = V3(0, 1, 0);
+    for (const [n, k] of [['neck01', .2], ['neck02', .2], ['head', .6]]) if (bones.has(n)) rotateWorld(bones.get(n), new T.Quaternion().setFromAxisAngle(up, yawDeg * k * D)); group.updateMatrixWorld(true); }
+  return {...kit, setVariant, setBody, pose, stoop, fog, hairCards, dressed, F, springs, turnHead, get variant() { return variant; }, get take() { return take; }};
 }
+
+// ---- RIG-3b groom material: the strand atlas on a physical material with a soft ANISOTROPIC highlight along the strands (three's anisotropy on an explicit
+// per-vertex tangent = the strand direction root → tip; derivative tangents blew up on the thin tapered tips into a white blob) and DITHERED alpha: the alpha test threshold is an interleaved-gradient noise per pixel between dither[0] and dither[1]
+// (no sorting, depth written, the edge coverage fades like alpha; FXAA in the post smooths the stipple). Deterministic per pixel (no time term).
+function groomMaterial(T, atlas, GR, HC) { const m = new T.MeshPhysicalMaterial({map: atlas, vertexColors: true, alphaTest: .5, side: T.DoubleSide, roughness: GR.roughness ?? HC.roughness, metalness: 0, envMapIntensity: .8,
+    anisotropy: GR.aniso, anisotropyRotation: 0, specularIntensity: GR.spec ?? .5, sheen: GR.sheen ?? 0, sheenColor: new T.Color('#e8dccb'), sheenRoughness: .5});
+  const [lo, hi] = GR.dither; m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n  normal = normalize(vNormal); nonPerturbedNormal = normal;   // a hair card is lit from the skin normal on both faces (a back face must not go dark)').replace('#include <alphatest_fragment>',
+    `float ign = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))); if (diffuseColor.a < mix(${lo.toFixed(3)}, ${hi.toFixed(3)}, ign)) discard;`); };
+  m.customProgramCacheKey = () => 'groom' + lo + hi; return m; }
+// ---- RIG-3b BEARD SPRING BONES (render part): K bones from the chin down the beard (children of `head`, no rotation of their own: their axes = the head's),
+// the beard cards re-weighted from their root skin weights to the chain by depth below the chin; at(t, motion) sets each bone's local swing from beardSim.
+function beardSpringBones(T, {S, body, skel, bones, hairCards, cards, seg, F, E, M, cx, front, CW, CI, info}) {
+  const V3 = (...a) => new T.Vector3(...a), head = bones.get('head'); if (!head) throw new Error('giant v3b springs: no head bone');
+  body.updateMatrixWorld(true); head.updateMatrixWorld(true);
+  const dir = V3(0, -1, .3).normalize(), P0 = V3(cx, M.y - .2 * F, front - .4 * F), segL = S.seg * F, B = [];
+  for (let k = 0; k < S.K; k++) { const b = new T.Bone(); b.name = 'beard' + k; const pw = P0.clone().addScaledVector(dir, k * segL), par = k ? B[k - 1] : head; par.updateMatrixWorld(true); b.position.copy(par.worldToLocal(pw.clone())); par.add(b); b.updateMatrixWorld(true); B.push(b); }
+  const hi = skel.bones.indexOf(head), inv = B.map(b => b.matrixWorld.clone().invert().multiply(head.matrixWorld).multiply(skel.boneInverses[hi]));
+  const sk2 = new T.Skeleton([...skel.bones, ...B], [...skel.boneInverses, ...inv]), b0 = skel.bones.length; hairCards.bind(sk2, body.bindMatrix);
+  // weights: depth d below the chin along the chain → bones a, a+1; blended in over the first .35 F with the root weights (the moustache stays on the face)
+  const P = hairCards.geometry.attributes.position, SIa = hairCards.geometry.attributes.skinIndex, SWa = hairCards.geometry.attributes.skinWeight, v = V3(0, 0, 0); let nB = 0;
+  for (const [ci, c] of cards.entries()) { if (c.kind !== 'beard') continue; for (let o = ci * (seg + 1) * 2; o < (ci + 1) * (seg + 1) * 2; o++) { body.localToWorld(v.fromBufferAttribute(P, o));
+    const d = v.clone().sub(P0).dot(dir), ws = clamp(d / (.35 * F)) * clamp((M.y - v.y) / (.25 * F) + .3); if (ws <= 0) continue;
+    const kf = clamp(d / segL, 0, S.K - 1), a = Math.min(S.K - 2, Math.floor(kf)), f = kf - a, r = [0, 1, 2, 3].map(q => [SIa.getComponent(o, q), SWa.getComponent(o, q)]).sort((x, y) => y[1] - x[1]).slice(0, 2), rs = r[0][1] + r[1][1] || 1;
+    SIa.setXYZW(o, r[0][0], r[1][0], b0 + a, b0 + a + 1); SWa.setXYZW(o, (1 - ws) * r[0][1] / rs, (1 - ws) * r[1][1] / rs, ws * (1 - f), ws * f); nB++; } }
+  SIa.needsUpdate = SWa.needsUpdate = true;
+  // the swing axes in head-local space: the giant's forward (+z) and side (+x) at dress time (the rest pose, group unrotated)
+  const hp = head.getWorldPosition(V3()), hl = head.worldToLocal(hp.clone()), fwdH = head.worldToLocal(hp.clone().add(V3(0, 0, 1))).sub(hl).normalize(), latH = head.worldToLocal(hp.clone().add(V3(1, 0, 0))).sub(hl).normalize();
+  const nk = bones.get('neck01'), chin = nk ? Math.hypot(P0.x - nk.getWorldPosition(V3()).x, P0.z - nk.getWorldPosition(V3()).z) / F : S.chin, SS = {...S, chin: +chin.toFixed(3)};
+  info.springs = {bones: S.K, verts: nB, chin: SS.chin, seg: S.seg, dt: S.dt};
+  const qa = new T.Quaternion(), qb = new T.Quaternion();
+  function apply(A) { A.forEach((x, k) => { qa.setFromAxisAngle(fwdH, x.side); qb.setFromAxisAngle(latH, -x.fore); B[k].quaternion.copy(qa.multiply(qb)); }); }   // + side → tip to +x, + fore → tip forward
+  return {bones: B, spec: SS, rest() { for (const b of B) b.quaternion.identity(); },
+    at(t, motion) { const A = beardSim(SS, motion, t); apply(A); const tip = A[S.K - 1]; return {tipSideDeg: +(tip.absSide / D).toFixed(3), tipForeDeg: +(tip.absFore / D).toFixed(3), angles: A}; }, apply}; }
 
 // ---- the outfit + the bark growth (render part) ------------------------------------------------------------------------------------------------------------------
 // geometry-only region tests against the rest skeleton (works on skinned and unskinned meshes): the distance to a bone segment and the position along it
@@ -259,11 +355,17 @@ function dressOutfit(T, ctx) {
   // and the shirt under it are dropped (nothing to poke through), the shirt is recoloured from its own shading (no blue denim map) and eased out on the sleeves.
   const V3T = !!O.v3, chestHalf = .5 * arms.L.sh.distanceTo(arms.R.sh) * (O.vestW ?? .78);
   const inVest = p => p.y > beltY - .01 * H && p.y < neckY && !isArm(p) && !isHand(p) && (!V3T || Math.abs(p.x - pelvis.x) < chestHalf);
+  // RIG-3b (opt-in O.v3b): the MakeHuman worksuit is 11 mesh islands: shirt, bib front, back, 2 chest POCKETS (343 verts each), 2 straps, 3 rivets, a label.
+  // v3 built the vest shell from all of them: the pockets / rivets became folded fins (the "horns"). v3b keeps only the big islands (≥ O.minIsland of the
+  // verts) and drops the small ones from the shirt too; the vest takes every triangle with ANY vertex in the vest region (one ring past the shirt cut, so the
+  // stair-stepped cut edge of the shirt is always under leather), and its boundary loop is smoothed (no zig-zag edge).
+  const V3B = !!O.v3b, small = clothes && V3B ? smallIslands(clothes.geometry, O.minIsland ?? .08) : null; if (small) { info.v3b = {islands: small.islands, dropped: small.dropped, droppedVerts: small.droppedVerts}; ctx.small = small.mask; }
   { const tris = [], pos = [], uv = [], sk = [], sw = [], map = new Map(), wy = [], wv = [];
     for (const m of V3T ? [clothes ?? body] : [body, clothes].filter(Boolean)) { const g = m.geometry, P = g.attributes.position, N = g.attributes.normal, ix = g.index.array, SI = g.attributes.skinIndex, SW = g.attributes.skinWeight, v = V3(0, 0, 0), ok = new Uint8Array(P.count), wp = [];
       for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); const p = m.localToWorld(v.clone()); wp.push(p); ok[i] = inVest(p) ? 1 : 0; }
       const nm = new T.Matrix3().getNormalMatrix(m.matrixWorld);
-      for (let t = 0; t < ix.length; t += 3) { const a = ix[t], b = ix[t + 1], c = ix[t + 2]; if (!(ok[a] && ok[b] && ok[c])) continue;
+      const okT = (a, b, c) => V3B && m === clothes ? !small.mask[a] && !small.mask[b] && !small.mask[c] && (ok[a] || ok[b] || ok[c]) && ![a, b, c].some(i => isHand(wp[i])) : ok[a] && ok[b] && ok[c];
+      for (let t = 0; t < ix.length; t += 3) { const a = ix[t], b = ix[t + 1], c = ix[t + 2]; if (!okT(a, b, c)) continue;
         for (const i of [a, b, c]) { const key = V3T ? `${Math.round(wp[i].x * 20)}_${Math.round(wp[i].y * 20)}_${Math.round(wp[i].z * 20)}` : m.uuid + i; if (!map.has(key)) { const n = V3(N.getX(i), N.getY(i), N.getZ(i)).applyMatrix3(nm).normalize(), p = wp[i].clone().addScaledVector(n, O.thick * H), lp = body.worldToLocal(p);
             map.set(key, pos.length / 3); pos.push(lp.x, lp.y, lp.z); const pw = wp[i].clone().addScaledVector(n, O.thick * H); wy.push(pw.y); wv.push(pw);   /* worldToLocal(p) mutated p: keep a world copy */ const ang = Math.atan2(p.z - axis.z, p.x - axis.x); uv.push(ang / (2 * Math.PI) * 3, p.y / (.12 * H));
             for (let k = 0; k < 4; k++) { sk.push(SI ? SI.getComponent(i, k) : (k ? 0 : bi('spine03'))); sw.push(SI ? SW.getComponent(i, k) : (k ? 0 : 1)); } } tris.push(map.get(key)); } } }
@@ -286,6 +388,15 @@ function dressOutfit(T, ctx) {
           pos[i * 3] = lerp(q[i * 3], x / c, k); pos[i * 3 + 1] = lerp(q[i * 3 + 1], y / c, k); pos[i * 3 + 2] = lerp(q[i * 3 + 2], z / c, k); } }
       { const lim = .015 * H / body.getWorldScale(V3(1, 1, 1)).x; let fixed = 0;   // a welded seam vertex with odd neighbours can run away: never more than 1.5 % H from the hull
         for (let i = 0; i < nV; i++) { const dx = pos[i * 3] - hull[i * 3], dy = pos[i * 3 + 1] - hull[i * 3 + 1], dz = pos[i * 3 + 2] - hull[i * 3 + 2]; if (Math.hypot(dx, dy, dz) > lim) { pos[i * 3] = hull[i * 3]; pos[i * 3 + 1] = hull[i * 3 + 1]; pos[i * 3 + 2] = hull[i * 3 + 2]; fixed++; } } info.vestRunaway = fixed; }
+      if (V3B) { const bn = Array.from({length: nV}, () => []); for (const [k, n] of edge) if (n === 1) { const [a, b] = k.split('_').map(Number); bn[a].push(b); bn[b].push(a); }
+        let moved = 0;   // body-local: smooth each boundary loop (1-D Laplacian along it), never inward
+        const loc0 = pos.slice(); for (let it = 0; it < (O.edgeSmooth ?? 12); it++) { const q = pos.slice();
+          for (let i = 0; i < nV; i++) { if (!bnd[i] || bn[i].length !== 2) continue; const [a, b] = bn[i]; for (let c = 0; c < 3; c++) pos[i * 3 + c] = lerp(q[i * 3 + c], (q[a * 3 + c] + q[b * 3 + c]) / 2, .5); } }
+        const ax0 = body.worldToLocal(axis.clone()), ay = body.worldToLocal(axis.clone().add(V3(0, 1, 0))).sub(ax0).normalize();
+        for (let i = 0; i < nV; i++) { if (!bnd[i]) continue; const p = V3(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]), p0 = V3(loc0[i * 3], loc0[i * 3 + 1], loc0[i * 3 + 2]);
+          const rad = v => { const d = v.clone().sub(ax0); return d.sub(ay.clone().multiplyScalar(d.dot(ay))); }, rp = rad(p), r1 = rp.length(), rr = rad(p0).length();
+          if (r1 < rr && r1 > 1e-6) { p.add(rp.multiplyScalar(rr / r1 - 1)); pos[i * 3] = p.x; pos[i * 3 + 1] = p.y; pos[i * 3 + 2] = p.z; } if (p.distanceTo(p0) > 1e-6) moved++; }
+        info.v3b.edgeSmoothed = moved; }
       // spine-only weights by height (rest pose): the vest is rigid on the spine chain, so a raised / hugging arm never drags it
       const chain = ['spine05', 'spine04', 'spine03', 'spine02', 'spine01', 'neck01'].filter(n => bones.has(n) && bi(n) >= 0).map(n => ({i: bi(n), y: W(bones.get(n)).y}));
       for (let i = 0; i < nV; i++) { const y = wy[i]; let a = chain[0], b = chain[0], f = 0; for (let k = 0; k < chain.length - 1; k++) if (y >= chain[k].y) { a = chain[k]; b = chain[k + 1]; f = clamp((y - a.y) / Math.max(1e-6, b.y - a.y)); }
@@ -339,16 +450,16 @@ function dressOutfit(T, ctx) {
         for (let i = 0; i < n; i++) { const w = V3(P.getX(i), P.getY(i), P.getZ(i)), q = segInfo(w, A.el, A.wr), d = w.clone().sub(q.q), f = surf(q.t, Math.atan2(d.dot(sd2), d.dot(up)));
           for (let c = 0; c < 4; c++) { SI[i * 4 + c] = SI0.getComponent(f.i, c); SW[i * 4 + c] = SW0.getComponent(f.i, c); } const lp = body.worldToLocal(w); P.setXYZ(i, lp.x, lp.y, lp.z); }
         tg.setAttribute('skinIndex', new T.Uint16BufferAttribute(SI, 4)); tg.setAttribute('skinWeight', new T.BufferAttribute(SW, 4)); tg.computeVertexNormals(); skinnedFrom(tg, vm, `giant_vine_${s}${k}`); } } }
-  if (V3T) dressV3Under(T, {O, H, body, clothes, inVest, beltY, out, info, V3, barkMat, skinnedFrom, arms, BGv});
+  if (V3T) dressV3Under(T, {O, H, body, clothes, inVest, beltY, out, info, V3, barkMat, skinnedFrom, arms, BGv, small: ctx.small ?? null});
   return out;
 }
 // RIG-3 (O.v3): under the vest nothing may show or poke through: the body skin + the shirt torso triangles under the vest are dropped (kept in `out.torsoProbe`
 // for the bare-skin gate: a hidden copy the fixture renders to prove the vest covers it), the shirt is recoloured from its own shading (linen above the belt,
 // trousers below: no blue denim map) and eased out along its normals so the muscular arms never cut through the sleeves.
-function dressV3Under(T, {O, H, body, clothes, inVest, beltY, out, info, V3, barkMat, skinnedFrom, arms, BGv}) {
+function dressV3Under(T, {O, H, body, clothes, inVest, beltY, out, info, V3, barkMat, skinnedFrom, arms, BGv, small}) {
   const cut = (m, probe) => { const g = m.geometry, P = g.attributes.position, ix = g.index.array, v = V3(0, 0, 0), ok = new Uint8Array(P.count), keep = [], gone = [];
     m.updateMatrixWorld(true); for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); ok[i] = inVest(m.localToWorld(v)) ? 1 : 0; }
-    for (let t = 0; t < ix.length; t += 3) (ok[ix[t]] && ok[ix[t + 1]] && ok[ix[t + 2]] ? gone : keep).push(ix[t], ix[t + 1], ix[t + 2]);
+    for (let t = 0; t < ix.length; t += 3) ((ok[ix[t]] && ok[ix[t + 1]] && ok[ix[t + 2]]) || (small && m === clothes && (small[ix[t]] || small[ix[t + 1]] || small[ix[t + 2]])) ? gone : keep).push(ix[t], ix[t + 1], ix[t + 2]);
     if (probe) { const pg = g.clone(); pg.setIndex(gone.slice()); const pm = new T.SkinnedMesh(pg, new T.MeshBasicMaterial({color: '#ff00ff'})); pm.name = 'giant_torsoProbe'; pm.visible = false; pm.frustumCulled = false;
       pm.morphTargetInfluences = m.morphTargetInfluences; pm.morphTargetDictionary = m.morphTargetDictionary; m.parent.add(pm); pm.position.copy(m.position); pm.quaternion.copy(m.quaternion); pm.scale.copy(m.scale); pm.bind(m.skeleton, m.bindMatrix); out.torsoProbe = pm; }
     g.setIndex(keep); return gone.length / 3; };
@@ -368,7 +479,9 @@ function dressV3Under(T, {O, H, body, clothes, inVest, beltY, out, info, V3, bar
     for (let i = 0; i < CP.count; i++) { const p = clothes.localToWorld(v.fromBufferAttribute(CP, i).clone()); wp.push(p); ok[i] = ['L', 'R'].some(q => p.distanceTo(arms[q].sh) < (BGv.shoulderR3 ?? .1) * H && p.y > arms[q].sh.y - .005 * H) ? 1 : 0; }
     for (let t = 0; t < ix.length; t += 3) { const tri = [ix[t], ix[t + 1], ix[t + 2]]; if (!tri.every(i => ok[i])) continue;
       for (const i of tri) { if (!map.has(i)) { const n = V3(N.getX(i), N.getY(i), N.getZ(i)).applyMatrix3(nm).normalize(), pw = wp[i].clone().addScaledVector(n, (O.thick + .007) * H), lp = body.worldToLocal(pw.clone());
-          map.set(i, pos.length / 3); pos.push(lp.x, lp.y, lp.z); uv.push(wp[i].x / 13, wp[i].z / 13 + wp[i].y / 26); for (let c = 0; c < 4; c++) { skI.push(CSI.getComponent(i, c)); skW.push(CSW.getComponent(i, c)); } } tris.push(map.get(i)); } }
+          map.set(i, pos.length / 3); pos.push(lp.x, lp.y, lp.z);
+          if (O.v3b) { const q = wp[i].distanceTo(arms.L.sh) < wp[i].distanceTo(arms.R.sh) ? arms.L.sh : arms.R.sh, d = wp[i].clone().sub(q), R = (BGv.shoulderR3 ?? .1) * H;   // v3b: spherical UV round the shoulder joint (v3's planar x/z map streaked into vertical fringes on the arm side)
+            uv.push(Math.atan2(d.z, d.x) * R / 13, Math.acos(clamp(d.y / Math.max(1e-6, d.length()), -1, 1)) * R / 13); } else uv.push(wp[i].x / 13, wp[i].z / 13 + wp[i].y / 26); for (let c = 0; c < 4; c++) { skI.push(CSI.getComponent(i, c)); skW.push(CSW.getComponent(i, c)); } } tris.push(map.get(i)); } }
     if (tris.length) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setAttribute('skinIndex', new T.Uint16BufferAttribute(skI, 4)); g.setAttribute('skinWeight', new T.Float32BufferAttribute(skW, 4)); g.setIndex(tris); g.computeVertexNormals();
       out.barkShoulders = skinnedFrom(g, barkMat, 'giant_bark_shoulders'); } info.v3w.shoulderBarkTris = tris.length / 3; }
   info.v3 = {bodyTrisUnderVest: cut(body, true)};
