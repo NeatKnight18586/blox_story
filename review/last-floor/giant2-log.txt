@@ -13,7 +13,6 @@ GIANT variants {"faceA": ["nose/nose-scale-horiz-incr.target.gz", "nose/nose-com
 GIANT baked: 10634 body verts, morphs ['faceA', 'faceB', 'faceC']
 GIANT v2: no shell beard (the kit grows hair cards)
 GIANT look remapped brown_eye.png, eyebrow001.png, eyelashes02.png, male_worksuit01_ao.png, male_worksuit01_diffuse.png, male_worksuit01_normal.png, old_lightskinned_male_diffuse.png
-GIANT FAIL exception: NameError("name 'H' is not defined")
-Traceback (most recent call last):
-NameError: name 'H' is not defined
-GIANT FAIL ["exception: NameError(\"name 'H' is not defined\")"]
+GIANT proxies skinned {"eyes": 9, "eyebrows": 7, "eyelashes": 9, "clothes": 43}
+GIANT exported assets/creatures/giant/giant-v2.glb 17108600 bytes
+GIANT PASS []

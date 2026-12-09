@@ -232,9 +232,7 @@
    "cc0": true
   }
  ],
- "fails": [
-  "exception: NameError(\"name 'H' is not defined\")"
- ],
+ "fails": [],
  "steps": [
   "MPFB 2.0.18 user data /home/runner/.config/blender/4.2/extensions/.user/user_default/mpfb/data",
   "pack installed ok=True err=None files=517",
@@ -250,7 +248,9 @@
   "variants {\"faceA\": [\"nose/nose-scale-horiz-incr.target.gz\", \"nose/nose-compression-compress.target.gz\", \"eyebrows/eyebrows-trans-down.target.gz\", \"head/head-scale-horiz-incr.target.gz\", \"chin/chin-width-incr.target.gz\"], \"faceB\": [\"nose/nose-curve-convex.target.gz\", \"nose/nose-point-down.target.gz\", \"nose/nose-scale-vert-incr.target.gz\", \"eyebrows/eyebrows-angle-up.target.gz\", \"head/head-scale-vert-incr.target.gz\", \"chin/chin-height-incr.target.gz\"], \"faceC\": [\"nose/nose-scale-vert-decr.target.gz\", \"nose/nose-width1-incr.target.gz\", \"eyebrows/eyebrows-trans-forward.target.gz\", \"cheek/l-cheek-volume-incr.target.gz\", \"chin/chin-width-incr.target.gz\", \"mouth/mouth-scale-horiz-incr.target.gz\"]}",
   "baked: 10634 body verts, morphs ['faceA', 'faceB', 'faceC']",
   "v2: no shell beard (the kit grows hair cards)",
-  "look remapped brown_eye.png, eyebrow001.png, eyelashes02.png, male_worksuit01_ao.png, male_worksuit01_diffuse.png, male_worksuit01_normal.png, old_lightskinned_male_diffuse.png"
+  "look remapped brown_eye.png, eyebrow001.png, eyelashes02.png, male_worksuit01_ao.png, male_worksuit01_diffuse.png, male_worksuit01_normal.png, old_lightskinned_male_diffuse.png",
+  "proxies skinned {\"eyes\": 9, \"eyebrows\": 7, \"eyelashes\": 9, \"clothes\": 43}",
+  "exported assets/creatures/giant/giant-v2.glb 17108600 bytes"
  ],
  "mpfb": "2.0.18",
  "mpfbLicenseFile": "/home/runner/work/blox_story/blox_story/renders/cache/rig1/mpfb-LICENSE.ASSETS-2.0.18.md",
@@ -403,7 +403,7 @@
     "head/head-scale-horiz-incr.target.gz",
     "chin/chin-width-incr.target.gz"
    ],
-   "maxDelta": 0.00606
+   "maxDelta": 0.02213
   },
   "faceB": {
    "note": "hawk: long hooked nose (point down), high arched brow, long narrow face",
@@ -415,7 +415,7 @@
     "head/head-scale-vert-incr.target.gz",
     "chin/chin-height-incr.target.gz"
    ],
-   "maxDelta": 0.01329
+   "maxDelta": 0.0409
   },
   "faceC": {
    "note": "bulldog: short wide flat nose, bushy jutting brow, wide square jaw, heavy cheeks",
@@ -427,7 +427,7 @@
     "chin/chin-width-incr.target.gz",
     "mouth/mouth-scale-horiz-incr.target.gz"
    ],
-   "maxDelta": 0.0099
+   "maxDelta": 0.0165
   }
  },
  "base2": [
@@ -528,6 +528,7 @@
   "helper-skirt",
   "helper-tights"
  ],
+ "bareForearm": 0,
  "skinHiddenUnderClothes": 2746,
  "images": [
   "brown_eye.png",
@@ -538,10 +539,23 @@
   "male_worksuit01_normal.png",
   "old_lightskinned_male_diffuse.png"
  ],
+ "proxySkin": {
+  "eyes": 9,
+  "eyebrows": 7,
+  "eyelashes": 9,
+  "clothes": 43
+ },
  "glb": {
   "path": "assets/creatures/giant/giant-v2.glb",
-  "bytes": 16999156
+  "bytes": 17108600
  },
- "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/blox_story/blox_story/scripts/v2/giant.py\", line 358, in <module>\n    R['glb'] = {'path': OUT, 'bytes': os.path.getsize(OUT)}; R['height_m'] = round(H, 4)\n                                                                                   ^\nNameError: name 'H' is not defined\n",
- "pass": false
+ "height_m": 1.7153,
+ "triangles": {
+  "giant_body": 21136,
+  "giant_eyes": 2040,
+  "giant_eyebrows": 192,
+  "giant_eyelashes": 368,
+  "giant_clothes": 6986
+ },
+ "pass": true
 }
