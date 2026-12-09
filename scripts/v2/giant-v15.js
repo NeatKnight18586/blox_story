@@ -68,7 +68,7 @@ async function build({v, face, expr, want}) {
   const toLocal = w => G.worldToLocal(w.clone());
 
   const grey = new T.MeshStandardMaterial({color: '#8a8f99', roughness: .9, metalness: 0, fog: false});
-  const eyeM = new T.MeshBasicMaterial({toneMapped: false}); eyeM.color.setRGB(.79, 1.3, 1.6, T.LinearSRGBColorSpace);   // pale blue glow: shows as (0.9, 1, 1), the brightest thing but never pure white
+  const eyeM = new T.MeshBasicMaterial({toneMapped: false}); eyeM.color.setRGB(.52, 1.25, 1.6, T.LinearSRGBColorSpace);   // pale blue glow: shows as (0.75, 1, 1), the brightest thing but never white
   const eul = a => new T.Euler(...(a ?? [0, 0, 0]).map(d => d * Math.PI / 180), 'YXZ');
   const add = (geo, c, rot, name, mat = grey) => { const m = new T.Mesh(geo, mat); m.position.set(...c); if (rot) m.rotation.copy(rot); m.name = name; m.userData.part = name; G.add(m); return m; };
   const box = (c, s, rot, name) => add(new T.BoxGeometry(...s), c, eul(rot), name);

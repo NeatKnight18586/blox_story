@@ -1,0 +1,331 @@
+{
+ "id": "F2",
+ "name": "OLD MAN WINTER",
+ "read": "brow ridge, a long heavy nose, big cheek masses, a beard MASS flowing from the jaw into the chest; the mouth is the gap between moustache and beard",
+ "units": "S ratios, HEAD-LOCAL (origin = body head.c, +z toward camera C, +x screen right). Blobs combine in order: op u = smooth union, s = smooth subtraction (k = blend). mirror = add the x-mirrored twin. pitch = the face tips down toward the plaza (deg). expr = per-blob deltas (dc/dr ellipsoid, da/db/dra/drb capsule); _marks = landmark deltas.",
+ "kHead": 0.05,
+ "res": 136,
+ "pitch": 8,
+ "eyes": {
+  "c": [
+   0.05,
+   -0.004,
+   0.08
+  ],
+  "r": 0.018
+ },
+ "blobs": [
+  {
+   "n": "neck",
+   "op": "u",
+   "t": "e",
+   "c": [
+    0,
+    -0.05,
+    -0.1
+   ],
+   "r": [
+    0.14,
+    0.13,
+    0.13
+   ],
+   "k": 0.08
+  },
+  {
+   "n": "jaw",
+   "op": "u",
+   "t": "e",
+   "c": [
+    0,
+    -0.1,
+    0.04
+   ],
+   "r": [
+    0.11,
+    0.08,
+    0.1
+   ],
+   "k": 0.05
+  },
+  {
+   "n": "cheek",
+   "op": "u",
+   "t": "e",
+   "c": [
+    0.072,
+    -0.035,
+    0.085
+   ],
+   "r": [
+    0.058,
+    0.052,
+    0.05
+   ],
+   "k": 0.035,
+   "mirror": true
+  },
+  {
+   "n": "socket",
+   "op": "s",
+   "t": "e",
+   "c": [
+    0.05,
+    -0.012,
+    0.108
+   ],
+   "r": [
+    0.036,
+    0.036,
+    0.056
+   ],
+   "k": 0.014,
+   "mirror": true
+  },
+  {
+   "n": "brow",
+   "op": "u",
+   "t": "c",
+   "a": [
+    0.008,
+    0.038,
+    0.138
+   ],
+   "b": [
+    0.118,
+    0.02,
+    0.105
+   ],
+   "ra": 0.034,
+   "rb": 0.028,
+   "k": 0.04,
+   "mirror": true
+  },
+  {
+   "n": "lid",
+   "op": "u",
+   "t": "e",
+   "c": [
+    0.05,
+    0.028,
+    0.082
+   ],
+   "r": [
+    0.03,
+    0.012,
+    0.03
+   ],
+   "k": 0.006,
+   "mirror": true
+  },
+  {
+   "n": "nose",
+   "op": "u",
+   "t": "c",
+   "a": [
+    0,
+    0.01,
+    0.13
+   ],
+   "b": [
+    0,
+    -0.075,
+    0.2
+   ],
+   "ra": 0.022,
+   "rb": 0.036,
+   "k": 0.025
+  },
+  {
+   "n": "nostril",
+   "op": "s",
+   "t": "e",
+   "c": [
+    0.022,
+    -0.092,
+    0.205
+   ],
+   "r": [
+    0.011,
+    0.008,
+    0.011
+   ],
+   "k": 0.005,
+   "mirror": true
+  },
+  {
+   "n": "beard",
+   "op": "u",
+   "t": "e",
+   "c": [
+    0,
+    -0.17,
+    0.11
+   ],
+   "r": [
+    0.115,
+    0.1,
+    0.085
+   ],
+   "k": 0.04
+  },
+  {
+   "n": "beardLow",
+   "op": "u",
+   "t": "e",
+   "c": [
+    0,
+    -0.27,
+    0.12
+   ],
+   "r": [
+    0.1,
+    0.11,
+    0.08
+   ],
+   "k": 0.05
+  },
+  {
+   "n": "moustache",
+   "op": "u",
+   "t": "c",
+   "a": [
+    0.012,
+    -0.1,
+    0.196
+   ],
+   "b": [
+    0.092,
+    -0.132,
+    0.15
+   ],
+   "ra": 0.026,
+   "rb": 0.018,
+   "k": 0.02,
+   "mirror": true
+  },
+  {
+   "n": "mouth",
+   "op": "s",
+   "t": "e",
+   "c": [
+    0,
+    -0.127,
+    0.18
+   ],
+   "r": [
+    0.045,
+    0.012,
+    0.05
+   ],
+   "k": 0.008
+  }
+ ],
+ "marks": {
+  "browShadow": [
+   0.03,
+   0.008,
+   0.133
+  ],
+  "eye": [
+   0.05,
+   -0.004,
+   0.098
+  ],
+  "muzzle": [
+   0,
+   -0.02,
+   0.17
+  ],
+  "mouth": [
+   0,
+   -0.127,
+   0.2
+  ]
+ },
+ "expr": {
+  "tired": {
+   "brow": {
+    "da": [
+     0,
+     0.016,
+     0
+    ],
+    "db": [
+     0,
+     -0.006,
+     0
+    ]
+   },
+   "lid": {
+    "dc": [
+     0,
+     -0.013,
+     0.004
+    ]
+   },
+   "moustache": {
+    "db": [
+     0,
+     -0.012,
+     0
+    ]
+   },
+   "cheek": {
+    "dc": [
+     0,
+     -0.006,
+     0
+    ]
+   }
+  },
+  "kind": {
+   "brow": {
+    "da": [
+     0,
+     0.006,
+     -0.006
+    ],
+    "db": [
+     0,
+     0.004,
+     0
+    ],
+    "dra": -0.005,
+    "drb": -0.004
+   },
+   "cheek": {
+    "dc": [
+     0,
+     0.012,
+     0.008
+    ],
+    "dr": [
+     0.006,
+     0.006,
+     0.006
+    ]
+   },
+   "lid": {
+    "dc": [
+     0,
+     0.003,
+     0
+    ]
+   },
+   "moustache": {
+    "db": [
+     0,
+     0.012,
+     0
+    ]
+   },
+   "mouth": {
+    "dr": [
+     0.01,
+     0.004,
+     0
+    ]
+   }
+  }
+ }
+}
