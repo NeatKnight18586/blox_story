@@ -250,7 +250,7 @@
   "v2: no shell beard (the kit grows hair cards)",
   "look remapped brown_eye.png, eyebrow001.png, eyelashes02.png, male_worksuit01_ao.png, male_worksuit01_diffuse.png, male_worksuit01_normal.png, old_lightskinned_male_diffuse.png",
   "proxies skinned {\"eyes\": 9, \"eyebrows\": 7, \"eyelashes\": 9, \"clothes\": 43}",
-  "exported assets/creatures/giant/giant-v2.glb 17108600 bytes"
+  "exported assets/creatures/giant/giant-v2.glb 17108608 bytes"
  ],
  "mpfb": "2.0.18",
  "mpfbLicenseFile": "/home/runner/work/blox_story/blox_story/renders/cache/rig1/mpfb-LICENSE.ASSETS-2.0.18.md",
@@ -446,10 +446,10 @@
  "macrosB": {
   "gender": 1.0,
   "age": 0.92,
-  "muscle": 1.0,
-  "weight": 0.5,
+  "muscle": 0.7,
+  "weight": 1.0,
   "height": 0.5,
-  "proportions": 0.62,
+  "proportions": 0.25,
   "race": {
    "caucasian": 0.55,
    "asian": 0.2,
@@ -547,7 +547,7 @@
  },
  "glb": {
   "path": "assets/creatures/giant/giant-v2.glb",
-  "bytes": 17108600
+  "bytes": 17108608
  },
  "height_m": 1.7153,
  "triangles": {

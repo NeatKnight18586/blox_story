@@ -1,0 +1,952 @@
+{
+ "tiles": [
+  {
+   "id": "T1",
+   "title": "hero CU (style-locked, golden G2 framing)",
+   "gate": {
+    "vis": {
+     "coverage": 0.536,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "palette": "volzeCU",
+    "fails": [
+     "0 depth layers behind (\u2265 2)"
+    ],
+    "faceShare": 0.254,
+    "heroFace": {
+     "packActive": true,
+     "faceY": 0.49,
+     "faceDrop": 0.23,
+     "headKit": "hero2"
+    }
+   },
+   "cam": [
+    -74.8,
+    4.2,
+    57.3
+   ],
+   "look": {
+    "luma": 0.712,
+    "rms_contrast": 0.123,
+    "tonal_range": 0.455,
+    "colourfulness": 42.655,
+    "saturation": 0.198,
+    "detail": 287.479,
+    "v1": {
+     "luma": false,
+     "rms_contrast": false,
+     "colourfulness": true
+    },
+    "v1pass": false
+   }
+  },
+  {
+   "id": "T2",
+   "title": "braided stalk lean 0\u00b0",
+   "gate": {
+    "vis": {
+     "coverage": 0.295,
+     "unoccluded": 0.996,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.019,
+     "unoccluded": 1,
+     "min": 0,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "lean": 0,
+    "tipOffset": 0,
+    "tierTilt": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "stems": 14
+   },
+   "cam": [
+    -30,
+    6,
+    470
+   ],
+   "look": {
+    "luma": 0.419,
+    "rms_contrast": 0.113,
+    "tonal_range": 0.369,
+    "colourfulness": 25.033,
+    "saturation": 0.29,
+    "detail": 108.012,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false
+   }
+  },
+  {
+   "id": "T3",
+   "title": "braided stalk lean 8\u00b0",
+   "gate": {
+    "vis": {
+     "coverage": 0.298,
+     "unoccluded": 0.995,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.019,
+     "unoccluded": 1,
+     "min": 0,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "lean": 8,
+    "tipOffset": 167,
+    "tierTilt": [
+     8,
+     8,
+     8,
+     8,
+     8
+    ],
+    "stems": 14
+   },
+   "cam": [
+    -30,
+    6,
+    470
+   ],
+   "look": {
+    "luma": 0.427,
+    "rms_contrast": 0.128,
+    "tonal_range": 0.392,
+    "colourfulness": 23.809,
+    "saturation": 0.273,
+    "detail": 107.266,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false
+   }
+  },
+  {
+   "id": "T4",
+   "title": "braid close-up + the hero's hand",
+   "gate": {
+    "vis": {
+     "coverage": 0.995,
+     "unoccluded": 0.995,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "handToBark": -0.12,
+    "stemHit": "stem11"
+   },
+   "cam": [
+    40.9,
+    4.4,
+    -8.3
+   ],
+   "look": {
+    "luma": 0.263,
+    "rms_contrast": 0.143,
+    "tonal_range": 0.451,
+    "colourfulness": 40.739,
+    "saturation": 0.266,
+    "detail": 168.767,
+    "v1": {
+     "luma": false,
+     "rms_contrast": false,
+     "colourfulness": true
+    },
+    "v1pass": false
+   }
+  },
+  {
+   "id": "T5",
+   "title": "braided stalk bent under load",
+   "gate": {
+    "vis": {
+     "coverage": 0.294,
+     "unoccluded": 0.996,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.019,
+     "unoccluded": 1,
+     "min": 0,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "lean": "bend",
+    "tipOffset": 100.1,
+    "tierTilt": [
+     0.1,
+     0.5,
+     2.58,
+     7.3,
+     17.18
+    ],
+    "stems": 14
+   },
+   "cam": [
+    -30,
+    6,
+    470
+   ],
+   "look": {
+    "luma": 0.419,
+    "rms_contrast": 0.114,
+    "tonal_range": 0.369,
+    "colourfulness": 25.012,
+    "saturation": 0.29,
+    "detail": 107.2,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false
+   }
+  },
+  {
+   "id": "T6",
+   "title": "silhouette body A front",
+   "gate": {
+    "vis": {
+     "coverage": 0.168,
+     "unoccluded": 1,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": "n/a",
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.168,
+     "unoccluded": 1,
+     "min": 0,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "take": "A",
+    "yaw": 0,
+    "stoopDeg": 18
+   },
+   "cam": [
+    3000,
+    165,
+    594
+   ],
+   "look": {
+    "luma": 0.6,
+    "rms_contrast": 0.33,
+    "tonal_range": 0.784,
+    "colourfulness": 0.0,
+    "saturation": 0.0,
+    "detail": 526.985,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false
+   }
+  },
+  {
+   "id": "T7",
+   "title": "silhouette body A 3/4",
+   "gate": {
+    "vis": {
+     "coverage": 0.134,
+     "unoccluded": 1,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": "n/a",
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.134,
+     "unoccluded": 1,
+     "min": 0,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "take": "A",
+    "yaw": 40,
+    "stoopDeg": 18
+   },
+   "cam": [
+    3000,
+    165,
+    660
+   ],
+   "look": {
+    "luma": 0.642,
+    "rms_contrast": 0.3,
+    "tonal_range": 0.784,
+    "colourfulness": 0.0,
+    "saturation": 0.0,
+    "detail": 471.717,
+    "v1": {
+     "luma": false,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false
+   }
+  },
+  {
+   "id": "T8",
+   "title": "silhouette body B front",
+   "gate": {
+    "vis": {
+     "coverage": 0.169,
+     "unoccluded": 1,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": "n/a",
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.169,
+     "unoccluded": 1,
+     "min": 0,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "take": "B",
+    "yaw": 0,
+    "stoopDeg": 9
+   },
+   "cam": [
+    3000,
+    165,
+    594
+   ],
+   "look": {
+    "luma": 0.6,
+    "rms_contrast": 0.329,
+    "tonal_range": 0.784,
+    "colourfulness": 0.0,
+    "saturation": 0.0,
+    "detail": 521.894,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false
+   }
+  },
+  {
+   "id": "T9",
+   "title": "silhouette body B 3/4",
+   "gate": {
+    "vis": {
+     "coverage": 0.134,
+     "unoccluded": 1,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": "n/a",
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.134,
+     "unoccluded": 1,
+     "min": 0,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "take": "B",
+    "yaw": 40,
+    "stoopDeg": 9
+   },
+   "cam": [
+    3000,
+    165,
+    660
+   ],
+   "look": {
+    "luma": 0.644,
+    "rms_contrast": 0.298,
+    "tonal_range": 0.784,
+    "colourfulness": 0.0,
+    "saturation": 0.0,
+    "detail": 459.413,
+    "v1": {
+     "luma": false,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false
+   }
+  },
+  {
+   "id": "T10",
+   "title": "face A (row 38)",
+   "gate": {
+    "vis": {
+     "coverage": 0.633,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "variant": "faceA",
+    "beard": "broad full spade"
+   },
+   "cam": [
+    -284.9,
+    286.2,
+    199.4
+   ],
+   "look": {
+    "luma": 0.335,
+    "rms_contrast": 0.158,
+    "tonal_range": 0.486,
+    "colourfulness": 33.718,
+    "saturation": 0.288,
+    "detail": 425.102,
+    "v1": {
+     "luma": false,
+     "rms_contrast": false,
+     "colourfulness": true
+    },
+    "v1pass": false
+   }
+  },
+  {
+   "id": "T11",
+   "title": "face B (row 38)",
+   "gate": {
+    "vis": {
+     "coverage": 0.614,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "variant": "faceB",
+    "beard": "long pointed"
+   },
+   "cam": [
+    -284.9,
+    286.2,
+    199.4
+   ],
+   "look": {
+    "luma": 0.338,
+    "rms_contrast": 0.163,
+    "tonal_range": 0.502,
+    "colourfulness": 33.567,
+    "saturation": 0.294,
+    "detail": 462.699,
+    "v1": {
+     "luma": false,
+     "rms_contrast": false,
+     "colourfulness": true
+    },
+    "v1pass": false
+   }
+  },
+  {
+   "id": "T12",
+   "title": "face C (row 38)",
+   "gate": {
+    "vis": {
+     "coverage": 0.627,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "variant": "faceC",
+    "beard": "short wide forked"
+   },
+   "cam": [
+    -284.9,
+    286.2,
+    199.4
+   ],
+   "look": {
+    "luma": 0.347,
+    "rms_contrast": 0.166,
+    "tonal_range": 0.506,
+    "colourfulness": 32.29,
+    "saturation": 0.275,
+    "detail": 442.691,
+    "v1": {
+     "luma": false,
+     "rms_contrast": false,
+     "colourfulness": true
+    },
+    "v1pass": false
+   }
+  },
+  {
+   "id": "T13",
+   "title": "the hand holding the hero, soft fog",
+   "gate": {
+    "vis": {
+     "coverage": 0.026,
+     "unoccluded": 0.999,
+     "min": 0.02,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.026,
+     "unoccluded": 0.999,
+     "min": 0,
+     "pass": true
+    },
+    "group": {
+     "coverage": 0.561,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "fog": {
+     "skyRef": 187.2928009033203,
+     "skyLocal": true,
+     "worstCluster": 55.290000915527344,
+     "at": [
+      239,
+      101
+     ],
+     "pass": true,
+     "skyEl": 15,
+     "raisedPx": 8569,
+     "region": [
+      145,
+      64,
+      242,
+      161
+     ],
+     "geoPx": 85
+    },
+    "pass": true
+   },
+   "extra": {
+    "palm": 31.71,
+    "kid": 5.2,
+    "ratio": 6.1,
+    "need": 6,
+    "pass": true,
+    "palmUp": 0.95,
+    "onSkin": true
+   },
+   "cam": [
+    -23.6,
+    201.6,
+    78
+   ],
+   "look": {
+    "luma": 0.403,
+    "rms_contrast": 0.134,
+    "tonal_range": 0.388,
+    "colourfulness": 34.436,
+    "saturation": 0.338,
+    "detail": 233.742,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": true
+    },
+    "v1pass": false
+   }
+  },
+  {
+   "id": "T14",
+   "title": "the hug on the braided stalk (row 37)",
+   "gate": {
+    "vis": {
+     "coverage": 0.333,
+     "unoccluded": 0.999,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.002,
+     "unoccluded": 1,
+     "min": 0,
+     "pass": true
+    },
+    "fog": {
+     "skyRef": 169.43319702148438,
+     "skyLocal": true,
+     "worstCluster": 154.6510009765625,
+     "at": [
+      106,
+      253
+     ],
+     "pass": true,
+     "skyEl": 15,
+     "raisedPx": 12024,
+     "region": [
+      -18,
+      186,
+      117,
+      291
+     ],
+     "geoPx": 85
+    },
+    "pass": true
+   },
+   "extra": {
+    "ik": {
+     "left": {
+      "reach": 0
+     },
+     "right": {
+      "reach": 0
+     }
+    },
+    "subject": "giant + the braided stalk he hugs, above the Gold deck"
+   },
+   "cam": [
+    150,
+    958,
+    229.2
+   ],
+   "look": {
+    "luma": 0.395,
+    "rms_contrast": 0.155,
+    "tonal_range": 0.482,
+    "colourfulness": 32.088,
+    "saturation": 0.254,
+    "detail": 254.746,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": true
+    },
+    "v1pass": false
+   }
+  },
+  {
+   "id": "T15",
+   "title": "the giant's shadow across a tier",
+   "gate": {
+    "vis": {
+     "coverage": 0.918,
+     "unoccluded": 0.94,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "shadow": {
+     "share": 0.508,
+     "min": 0.08,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "shadowOnly": true,
+    "profile": "side to the sun (beard + nose profile in the shadow)"
+   },
+   "cam": [
+    -67.2,
+    1274,
+    -26.7
+   ],
+   "look": {
+    "luma": 0.618,
+    "rms_contrast": 0.198,
+    "tonal_range": 0.745,
+    "colourfulness": 17.521,
+    "saturation": 0.138,
+    "detail": 211.463,
+    "v1": {
+     "luma": true,
+     "rms_contrast": true,
+     "colourfulness": false
+    },
+    "v1pass": false
+   }
+  }
+ ],
+ "errors": [],
+ "loadSeconds": 9.758,
+ "info": {
+  "hdri": {
+   "id": "kloofendal_48d_partly_cloudy_puresky",
+   "sunU": 0.595,
+   "sunEl": 48,
+   "peak": 58837.3
+  },
+  "city_grass": "leafy_grass",
+  "stalk_bark": "bark_willow_02",
+  "heroPort": {
+   "face": {
+    "packActive": false,
+    "faceY": 0.35,
+    "faceDrop": 0.23
+   },
+   "hair": {
+    "id": 14921100234,
+    "name": "Horn.002Accessory",
+    "tris": 1354,
+    "mat": {
+     "map": true,
+     "size": "512x512",
+     "color": "#ffffff"
+    }
+   },
+   "hat": {
+    "id": 6413944746,
+    "name": "Red Bear Beanie",
+    "tris": 1813,
+    "mat": {
+     "map": true,
+     "size": "256x256",
+     "color": "#ffffff"
+    }
+   },
+   "fit": {
+    "pass": true,
+    "drop": 0.12,
+    "scale": 0.92,
+    "after": {
+     "pokes": 0,
+     "worst": 0
+    }
+   },
+   "missing": [],
+   "cast": {
+    "hair": 14921100234,
+    "hat": 6413944746
+   }
+  },
+  "facePack": {
+   "loaded": 18,
+   "missing": []
+  },
+  "heroPlastic": {
+   "beveled": 0,
+   "materials": 19,
+   "strippedMaps": 0
+  },
+  "heroFace": {
+   "packActive": true,
+   "faceY": 0.49,
+   "faceDrop": 0.23,
+   "headKit": "hero2"
+  },
+  "giant": {
+   "raw": 1.824,
+   "scale": 180.922,
+   "meshes": [
+    "giant_body",
+    "giant_clothes",
+    "giant_eyebrows",
+    "giant_eyelashes",
+    "giant_eyes"
+   ],
+   "morphs": [
+    "faceA",
+    "faceB",
+    "faceC",
+    "bodyB"
+   ],
+   "wrapPatched": true,
+   "v2": {
+    "F": 13.92,
+    "eye": [
+     0,
+     301.1,
+     21.8
+    ],
+    "mouth": [
+     0,
+     287.2,
+     25.3
+    ],
+    "beardVerts": 541,
+    "scalpVerts": 1159,
+    "faceUV": {
+     "eyeL": [
+      0.823,
+      0.489
+     ],
+     "eyeR": [
+      0.823,
+      0.545
+     ],
+     "mouth": [
+      0.898,
+      0.517
+     ],
+     "fU": 0.075
+    },
+    "cards": {
+     "beard": 1500,
+     "scalp": 950,
+     "tris": 29400
+    },
+    "bodyB": true,
+    "sleeveTrisCut": 0,
+    "tunicTris": 5192,
+    "barkTris": 686
+   }
+  },
+  "have": {
+   "stalk": true,
+   "hero": true,
+   "giant": true
+  },
+  "sun": {
+   "el": 47.98828125,
+   "I": 3.2,
+   "exposure": 1
+  }
+ },
+ "fixtureErrors": [],
+ "titles": {
+  "T1": "hero CU (style-locked, golden G2 framing)",
+  "T2": "braided stalk lean 0\u00b0",
+  "T3": "braided stalk lean 8\u00b0",
+  "T4": "braid close-up + the hero's hand",
+  "T5": "braided stalk bent under load",
+  "T6": "silhouette body A front",
+  "T7": "silhouette body A 3/4",
+  "T8": "silhouette body B front",
+  "T9": "silhouette body B 3/4",
+  "T10": "face A (row 38)",
+  "T11": "face B (row 38)",
+  "T12": "face C (row 38)",
+  "T13": "the hand holding the hero, soft fog",
+  "T14": "the hug on the braided stalk (row 37)",
+  "T15": "the giant's shadow across a tier"
+ },
+ "rendered": 15,
+ "gatesPass": 15,
+ "goldenLook": {
+  "luma": 0.58,
+  "rms_contrast": 0.148,
+  "tonal_range": 0.498,
+  "colourfulness": 44.739,
+  "saturation": 0.236,
+  "detail": 277.266,
+  "v1": {
+   "luma": true,
+   "rms_contrast": false,
+   "colourfulness": true
+  },
+  "v1pass": false
+ },
+ "look": {
+  "v1Bands": {
+   "luma": [
+    0.38,
+    0.62
+   ],
+   "rms_contrast": [
+    0.17,
+    0.26
+   ],
+   "colourfulness": [
+    28,
+    60
+   ]
+  },
+  "tilesV1Pass": 0,
+  "tilesMeasured": 15
+ }
+}
