@@ -80,3 +80,6 @@ P1-P6 done in one pass: see docs/LIBRARY.md (SEA-ROPE camera + animatic). `v2:pl
 - B: engine/shotkit.js (groupFrame dolly fit + re-centre, anchorFrame, fitFov, deocclude along the view ray, movePose push/rise/orbit/drift, solveShot, sequenceRules, pickVariants) + tests/v2/shotkit.test.js (11 pass).
 - C: parts/seashot.js (subjects as world boxes, ray deoccluder test + 26-ray clearance, measureView gate, anchor height), seawire cam.shot + viewOverride, seacast onShip (sister on nb) + hideStandIns, kraken fixture exposes group, hook-shots.json (18 rows x 3), hook-previs.js / -join.py, farm hookprevis jobs. Not rendered yet (chain stopped by the cast gate).
 - Weak spots seen on the sheets: office ties on CREW09/10, a bright yellow bandana CREW05, cat-ear beanie CREW11; red belt band on pool pants 169978310 (most crew); no vests in the catalog results.
+
+## 2026-12-09 CAST-5 notes
+Retries 1-8 history: crew palette fixed (tie/logo/goggle/yellow rejects), shot-kit phone sweep (yaw 20 deg x el 8/20/34, faceCamera), ray-based face test. Retry 8 best candidate sil 27.4 

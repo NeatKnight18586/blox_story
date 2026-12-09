@@ -21,10 +21,8 @@ Current episode: stories/sea-rope ("The Sea Takes One Rope"): script.txt + voice
 ## Process
 Previs before animatic, sequence by sequence, owner approves each: HOOK (F1–F4) → MIDDLE → CLIMAX + PAYOFF → FINAL render. One phase per session; save as you go; the farm (20 shards, keywords on LINE 1 of assets/farm.request) always commits review images; the session opens its own sheets before reporting (LESSONS 1).
 
-## Where we are (2026-12-09, CAST-4)
-- Branch claude/gallant-ptolemy-j8rs30 (NOT merged). Farm runs 48230037893, 48234940286, 48240475998.
-- CAST-4 data PASS: sister = #1 locked by id (scale 0.85); crew = catalog bandanas / knit caps / headscarf / sailor cap / hair / 2 plain hats, 12 different heads, striped + work tops (<= 4 striped, 0 vests found), no red / coral; captain = the only skull tricorn + feather, teal coat (pool shirt 169978193), lean dropped. Sheet review/cast/searope-lineup-c.png.
-- STILL FAILING: phone-390 trio (visibility, per-subject): 3 full-body R6 side by side need ~12 studs of width; in 9:16 that caps the silhouette at ~15 % (< 25 %), and tighter they overlap. OWNER DECISION needed: stagger allowed (a small overlap), or a group rule for the trio, or a 2-shot.
-- SHOT KIT done (engine/shotkit.js + tests; parts/seashot.js in the fleet world). HOOK PREVIS wired (stories/sea-rope/hook-shots.json, scripts/v2/hook-previs*.{js,py}, farm `hookprevis`, chained after a PASSING cast) but NOT rendered: the cast gate stopped the chain.
-- PREFLIGHT gaps (rows fail by design until a kit exists): 2 ship drift + slack rope, 3 rope in the hero's hand to her ship, 6 toddler, 7 families cheering, 10 kids (crew are adults), 18 hammock pose.
-- NEXT STEP: owner rules on the phone trio + the gaps, then `cast hookprevis force`; animatic only when every row passes.
+## Where we are (2026-12-09, CAST-5 + HOOK PIECES; branch claude/gallant-ptolemy-j8rs30, NOT merged)
+- BUILT + unit-tested (npm test green except the pre-existing roblox R1 test): deckhand crew remix (cast-remix.py, 4 gates pass: crew_deckhands/heads/tops/no_red), GROUP RULE (engine/shotkit.js groupRule + seagate measureGroup), 6 hook pieces (parts/seapieces.js, LIBRARY.md lines), kids TODDLER/KID01-03, hook-shots.json rows with pieces, hook-previs.js/-join.py.
+- STOPPED (LESSONS 3): farm run r8 cast job FAILS gate `visibility` on the phone-390 trio (best: silhouette 27 % ok, but SISTER face 0 % / body 13 % unoccluded behind hero+captain, HERO body 57 %, KNOTMASTER face 97 %; deoccluder found no clear slide). The hookprevis chain therefore did NOT run: rows 1-18 previs, hook-previs.png and the animatic are NOT produced. Pieces are unverified in the real world.
+- Gate NOT loosened. 8 farm retries: full-body 3 people on a 390x693 frame with 25 % silhouette and 100 % faces is at the edge; staggering puts the small sister behind. OWNER DECISION needed: (a) sister at front-centre with hero/captain flanking and behind (needs a spot choice in seashot groupOffsets), (b) allow 2-person phone shots, (c) relax body >=85 % to ~70 %.
+
