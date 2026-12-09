@@ -1,25 +1,25 @@
-FAIL frames_rendered {"missing": ["L_HERO_front", "L_HERO_q34", "L_HERO_face", "L_SISTER_front", "L_SISTER_q34", "L_SISTER_face", "L_CREW01_front", "L_CREW01_q34", "L_CREW01_face", "L_CREW02_front", "L_CREW02_q34", "L_CREW02_face", "L_KNOTMASTER_front", "L_KNOTMASTER_q34", "L_KNOTMASTER_face", "L_CREW03_front", "L_CREW03_q34", "L_CREW03_face", "L_CREW04_front", "L_CREW04_q34", "L_CREW04_face", "L_CREW05_front", "L_CREW05_q34", "L_CREW05_face", "L_CREW06_front", "L_CREW06_q34", "L_CREW06_face", "L_CREW07_front", "L_C
+PASS frames_rendered 
 PASS asset_loaded 
-FAIL face_visible {"hidden_by_slot": {"HERO": "no audit", "SISTER": "no audit", "CREW01": "no audit", "CREW02": "no audit", "KNOTMASTER": "no audit", "CREW03": "no audit", "CREW04": "no audit", "CREW05": "no audit", "CREW06": "no audit", "CREW07": "no audit", "CREW08": "no audit", "CREW09": "no audit", "CREW10": "no audit", "CREW11": "no audit", "CREW12": "no audit"}, "note": "brow / eye samples hidden by hat + hair from a fan of cameras (first number = hidden): none allowed; a face piece (eyepatch / beard) may c
-REPORT-FAIL hero_most_saturated {"report": true, "hero": null, "top_other": null, "note": "REPORT: the owner decides if it fails"}
-FAIL hero_no_clipping {"hatFit": {"pass": null, "lift": null, "tilt": null, "hidden": null, "poked": null, "hairFront": null}, "crop": "review/cast/hero-closeup.png"}
+PASS face_visible 
+REPORT-FAIL hero_most_saturated {"report": true, "hero": {"pixels": 230106, "p98": 0.364, "mean": 0.039, "strongShare": 0.0069}, "top_other": ["CREW03", {"pixels": 229383, "p98": 0.576, "mean": 0.07, "strongShare": 0.0751}], "note": "REPORT: the owner decides if it fails"}
+PASS hero_no_clipping 
 PASS weapons_rest 
-FAIL no_scripts_imported {"why": "no scan report"}
-FAIL surface_gate {"bad": {}}
-FAIL r6_genuine_joints {"gaps": {}}
+PASS no_scripts_imported 
+PASS surface_gate 
+PASS r6_genuine_joints 
 PASS deck_placement 
 PASS crew_palette 
 PASS crew_no_two_alike 
-FAIL visibility {"fails": {"L_HERO_front": "no gate data: frame missing", "L_HERO_q34": "no gate data: frame missing", "L_HERO_face": "no gate data: frame missing", "L_SISTER_front": "no gate data: frame missing", "L_SISTER_q34": "no gate data: frame missing", "L_SISTER_face": "no gate data: frame missing", "L_CREW01_front": "no gate data: frame missing", "L_CREW01_q34": "no gate data: frame missing", "L_CREW01_face": "no gate data: frame missing", "L_CREW02_front": "no gate data: frame missing", "L_CREW02_q34"
-FAIL sister_locked {"candidate": 1, "scale": 0.85, "rule": "owner pick #1 locked by id, scale 0.85"}
+FAIL visibility {"fails": {"L_GROUP_phone": {"fails": ["HERO: face 0.0 % visible < 100 %", "HERO: cut by the frame edge", "SISTER: face 59.5 % visible < 100 %", "KNOTMASTER: face 0.0 % visible < 100 %", "KNOTMASTER: body 48.8 % unoccluded < 85 %", "KNOTMASTER: cut by the frame edge"], "chosen": {"yaw": 210, "el": 16, "dist": 12.75, "sil": 0.3431, "unocc": 0.9877, "samples": 162, "occluders": ["pbr:ship_pinnace:ship_pinnace_deck x2"], "groupMode": true, "each": [{"id": "HERO", "face": 0, "faceSil": 0, "unocc": 0
+PASS sister_locked 
 PASS crew_heads 
-PASS crew_tops 
+FAIL crew_tops {"tops": {"CREW01": "work", "CREW02": "vest", "CREW03": "striped", "CREW04": "work", "CREW05": "vest", "CREW06": "work", "CREW07": "work", "CREW08": "vest", "CREW09": "striped", "CREW10": "work", "CREW11": "vest", "CREW12": "work"}, "coats": 4, "rule": "vests, striped / plain work shirts; <= 3 coats"}
 PASS crew_no_red 
-FAIL crew_deckhands {"bad_by_name": {"CREW01": ["shirt: striped: striped shirt catalog 5765047899 (crewwear n57)", "hat: bandana: beigebandana catalog 13354632892 (crewwear n3)"], "CREW02": ["shirt: striped: striped shirt catalog 620849469 (crewwear n58)", "hat: knitcap: Accessory (beanie with goggl catalog 17233778914 (crewwear n22)"], "CREW03": ["shirt: work: Work shirt catalog 11524781811 (crewwear n73)", "hair: Accessory (hair) catalog 18238547576 (crewwear n42)"], "CREW04": ["shirt: striped: Striped shirt\n ca
+FAIL crew_deckhands {"bad_by_name": {"CREW01": ["hat: bandana: beigebandana catalog 13354632892 (crewwear n3)"], "CREW02": ["shirt: vest: Waistcoat catalog 4577257312 (crewwear n97)", "hat: knitcap: Beanie Thumbnail catalog 13989202923 (crewwear n23)"], "CREW03": ["shirt: striped: striped shirt catalog 5765047899 (crewwear n57)"], "CREW04": ["shirt: work: Plain shirt\ud83e\udd0d catalog 7651267494 (crewwear n81)", "hat: knitcap: Accessory (KNIT BEANIE) catalog 16793010009 (crewwear n25)"], "CREW05": ["shirt: vest: 
 PASS crew_pirate_parts 
-FAIL hook_cast {"missing": {"TODDLER": null, "KID01": null, "KID02": null, "KID03": null}, "rule": "TODDLER = R6 child x0.55, KID01-03 = child-scale crew x0.8, real catalog pieces, strict, rendered on the real deck"}
+PASS hook_cast 
 PASS captain_unique 
-  duration_ms: 0.560673
+  duration_ms: 0.750362
   type: 'test'
   ...
 1..28
@@ -30,6 +30,6 @@ PASS captain_unique
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 849.807431
+# duration_ms 1227.751976
 PASS npm test
 PASS no Roblox files tracked (D6)

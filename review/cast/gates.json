@@ -1,129 +1,373 @@
 {
  "gates": {
   "frames_rendered": {
-   "pass": false,
-   "missing": [
-    "L_HERO_front",
-    "L_HERO_q34",
-    "L_HERO_face",
-    "L_SISTER_front",
-    "L_SISTER_q34",
-    "L_SISTER_face",
-    "L_CREW01_front",
-    "L_CREW01_q34",
-    "L_CREW01_face",
-    "L_CREW02_front",
-    "L_CREW02_q34",
-    "L_CREW02_face",
-    "L_KNOTMASTER_front",
-    "L_KNOTMASTER_q34",
-    "L_KNOTMASTER_face",
-    "L_CREW03_front",
-    "L_CREW03_q34",
-    "L_CREW03_face",
-    "L_CREW04_front",
-    "L_CREW04_q34",
-    "L_CREW04_face",
-    "L_CREW05_front",
-    "L_CREW05_q34",
-    "L_CREW05_face",
-    "L_CREW06_front",
-    "L_CREW06_q34",
-    "L_CREW06_face",
-    "L_CREW07_front",
-    "L_CREW07_q34",
-    "L_CREW07_face",
-    "L_CREW08_front",
-    "L_CREW08_q34",
-    "L_CREW08_face",
-    "L_CREW09_front",
-    "L_CREW09_q34",
-    "L_CREW09_face",
-    "L_CREW10_front",
-    "L_CREW10_q34",
-    "L_CREW10_face",
-    "L_CREW11_front",
-    "L_CREW11_q34",
-    "L_CREW11_face",
-    "L_CREW12_front",
-    "L_CREW12_q34",
-    "L_CREW12_face",
-    "L_TODDLER_front",
-    "L_KID01_front",
-    "L_KID02_front",
-    "L_KID03_front",
-    "L_GROUP_phone",
-    "L_ALL_wide",
-    "S_01_f",
-    "S_01_q",
-    "S_02_f",
-    "S_02_q",
-    "S_04_f",
-    "S_04_q",
-    "S_05_f",
-    "S_05_q",
-    "S_06_f",
-    "S_06_q",
-    "S_07_f",
-    "S_07_q",
-    "S_08_f",
-    "S_08_q",
-    "S_09_f",
-    "S_09_q",
-    "S_10_f",
-    "S_10_q",
-    "S_11_f",
-    "S_11_q",
-    "S_12_f",
-    "S_12_q",
-    "S_13_f",
-    "S_13_q",
-    "S_14_f",
-    "S_14_q"
-   ],
-   "count": 0
+   "pass": true,
+   "missing": [],
+   "count": 85
   },
   "asset_loaded": {
    "pass": true,
    "missing": {}
   },
   "face_visible": {
-   "pass": false,
+   "pass": true,
    "hidden_by_slot": {
-    "HERO": "no audit",
-    "SISTER": "no audit",
-    "CREW01": "no audit",
-    "CREW02": "no audit",
-    "KNOTMASTER": "no audit",
-    "CREW03": "no audit",
-    "CREW04": "no audit",
-    "CREW05": "no audit",
-    "CREW06": "no audit",
-    "CREW07": "no audit",
-    "CREW08": "no audit",
-    "CREW09": "no audit",
-    "CREW10": "no audit",
-    "CREW11": "no audit",
-    "CREW12": "no audit"
+    "HERO": {
+     "brow": [
+      0,
+      26
+     ],
+     "eye": [
+      0,
+      118
+     ],
+     "withPieces": {
+      "brow": [
+       0,
+       26
+      ],
+      "eye": [
+       0,
+       118
+      ]
+     },
+     "pieces_ok": true
+    },
+    "SISTER": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      0,
+      30
+     ],
+     "withPieces": {
+      "brow": [
+       0,
+       10
+      ],
+      "eye": [
+       0,
+       30
+      ]
+     },
+     "pieces_ok": true
+    },
+    "CREW01": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      0,
+      30
+     ],
+     "withPieces": {
+      "brow": [
+       0,
+       10
+      ],
+      "eye": [
+       0,
+       30
+      ]
+     },
+     "pieces_ok": true
+    },
+    "CREW02": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      0,
+      34
+     ],
+     "withPieces": {
+      "brow": [
+       0,
+       10
+      ],
+      "eye": [
+       0,
+       34
+      ]
+     },
+     "pieces_ok": true
+    },
+    "KNOTMASTER": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      0,
+      30
+     ],
+     "withPieces": {
+      "brow": [
+       0,
+       10
+      ],
+      "eye": [
+       0,
+       30
+      ]
+     },
+     "pieces_ok": true
+    },
+    "CREW03": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      0,
+      30
+     ],
+     "withPieces": {
+      "brow": [
+       0,
+       10
+      ],
+      "eye": [
+       0,
+       30
+      ]
+     },
+     "pieces_ok": true
+    },
+    "CREW04": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      0,
+      30
+     ],
+     "withPieces": {
+      "brow": [
+       0,
+       10
+      ],
+      "eye": [
+       0,
+       30
+      ]
+     },
+     "pieces_ok": true
+    },
+    "CREW05": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      0,
+      30
+     ],
+     "withPieces": {
+      "brow": [
+       5,
+       10
+      ],
+      "eye": [
+       16,
+       30
+      ]
+     },
+     "pieces_ok": true
+    },
+    "CREW06": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      0,
+      30
+     ],
+     "withPieces": {
+      "brow": [
+       0,
+       10
+      ],
+      "eye": [
+       0,
+       30
+      ]
+     },
+     "pieces_ok": true
+    },
+    "CREW07": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      0,
+      30
+     ],
+     "withPieces": {
+      "brow": [
+       0,
+       10
+      ],
+      "eye": [
+       0,
+       30
+      ]
+     },
+     "pieces_ok": true
+    },
+    "CREW08": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      0,
+      34
+     ],
+     "withPieces": {
+      "brow": [
+       0,
+       10
+      ],
+      "eye": [
+       0,
+       34
+      ]
+     },
+     "pieces_ok": true
+    },
+    "CREW09": {
+     "brow": [
+      0,
+      11
+     ],
+     "eye": [
+      0,
+      29
+     ],
+     "withPieces": {
+      "brow": [
+       0,
+       11
+      ],
+      "eye": [
+       0,
+       29
+      ]
+     },
+     "pieces_ok": true
+    },
+    "CREW10": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      0,
+      30
+     ],
+     "withPieces": {
+      "brow": [
+       0,
+       10
+      ],
+      "eye": [
+       0,
+       30
+      ]
+     },
+     "pieces_ok": true
+    },
+    "CREW11": {
+     "brow": [
+      0,
+      12
+     ],
+     "eye": [
+      0,
+      29
+     ],
+     "withPieces": {
+      "brow": [
+       0,
+       12
+      ],
+      "eye": [
+       0,
+       29
+      ]
+     },
+     "pieces_ok": true
+    },
+    "CREW12": {
+     "brow": [
+      0,
+      10
+     ],
+     "eye": [
+      0,
+      30
+     ],
+     "withPieces": {
+      "brow": [
+       0,
+       10
+      ],
+      "eye": [
+       0,
+       30
+      ]
+     },
+     "pieces_ok": true
+    }
    },
    "note": "brow / eye samples hidden by hat + hair from a fan of cameras (first number = hidden): none allowed; a face piece (eyepatch / beard) may cover <= 55 % (one eye + its brow)"
   },
   "hero_most_saturated": {
    "report": true,
    "pass": false,
-   "hero": null,
-   "top_other": null,
+   "hero": {
+    "pixels": 230106,
+    "p98": 0.364,
+    "mean": 0.039,
+    "strongShare": 0.0069
+   },
+   "top_other": [
+    "CREW03",
+    {
+     "pixels": 229383,
+     "p98": 0.576,
+     "mean": 0.07,
+     "strongShare": 0.0751
+    }
+   ],
    "note": "REPORT: the owner decides if it fails"
   },
   "hero_no_clipping": {
-   "pass": false,
+   "pass": true,
    "hatFit": {
-    "pass": null,
-    "lift": null,
-    "tilt": null,
-    "hidden": null,
-    "poked": null,
-    "hairFront": null
+    "pass": true,
+    "lift": 0,
+    "tilt": 0,
+    "hidden": {
+     "brow": [
+      0,
+      26
+     ],
+     "eye": [
+      0,
+      118
+     ]
+    },
+    "poked": 52,
+    "hairFront": 8
    },
    "crop": "review/cast/hero-closeup.png"
   },
@@ -133,16 +377,351 @@
    "rule": "every sword / pistol / dagger rides the torso (never an arm), tip within 40 deg of straight down, in every pose (deck frames incl. captain stand / hat tip, sources, audits)"
   },
   "no_scripts_imported": {
-   "pass": false,
-   "why": "no scan report"
+   "pass": true,
+   "files": 42,
+   "hits": [],
+   "dropped": {
+    "24059013": {
+     "Script": 11
+    },
+    "148476815": {
+     "Script": 3
+    },
+    "277266789": {
+     "Script": 3
+    },
+    "102078468780857": {
+     "Script": 8,
+     "Animation": 10,
+     "BindableFunction": 1,
+     "BindableEvent": 3,
+     "StringValue": 8,
+     "NumberValue": 2,
+     "LocalScript": 1,
+     "ObjectValue": 1
+    },
+    "10483006031": {},
+    "10795343195": {
+     "Script": 2,
+     "LocalScript": 2,
+     "StringValue": 8,
+     "Animation": 9,
+     "NumberValue": 2,
+     "Animator": 1
+    },
+    "16307433058": {
+     "Script": 7,
+     "Animation": 10,
+     "BindableFunction": 1,
+     "BindableEvent": 3,
+     "StringValue": 8,
+     "NumberValue": 2,
+     "LocalScript": 1
+    },
+    "17101645349": {},
+    "72445839506815": {
+     "Script": 3,
+     "LocalScript": 3,
+     "StringValue": 8,
+     "Animation": 9,
+     "NumberValue": 2,
+     "Animator": 1,
+     "Folder": 1,
+     "InputContext": 1,
+     "InputAction": 9,
+     "InputBinding": 20,
+     "ScreenGui": 1,
+     "Sound": 1,
+     "CanvasGroup": 2,
+     "Frame": 56,
+     "TextLabel": 43,
+     "UICorner": 46,
+     "UISizeConstraint": 1,
+     "TextButton": 6,
+     "UIStroke": 50,
+     "ImageLabel": 44,
+     "UIScale": 37,
+     "ScrollingFrame": 2,
+     "UIListLayout": 38,
+     "UIPadding": 46,
+     "TextBox": 1,
+     "RemoteFunction": 1
+    },
+    "78647369494182": {
+     "Script": 1,
+     "Folder": 1,
+     "InputContext": 1,
+     "InputAction": 9,
+     "InputBinding": 20,
+     "ScreenGui": 1,
+     "Sound": 5,
+     "CanvasGroup": 2,
+     "Frame": 56,
+     "TextLabel": 43,
+     "UICorner": 46,
+     "UISizeConstraint": 1,
+     "TextButton": 6,
+     "UIStroke": 50,
+     "ImageLabel": 44,
+     "UIScale": 37,
+     "ScrollingFrame": 2,
+     "UIListLayout": 38,
+     "UIPadding": 46,
+     "TextBox": 1,
+     "RemoteFunction": 1,
+     "LocalScript": 1,
+     "Fire": 1
+    },
+    "78785171058444": {
+     "Script": 11,
+     "Animation": 10,
+     "BindableFunction": 1,
+     "BindableEvent": 3,
+     "StringValue": 8,
+     "NumberValue": 2,
+     "LocalScript": 4,
+     "ObjectValue": 1,
+     "Folder": 2,
+     "InputContext": 2,
+     "InputAction": 18,
+     "InputBinding": 40,
+     "ScreenGui": 2,
+     "Sound": 5,
+     "CanvasGroup": 4,
+     "Frame": 112,
+     "TextLabel": 86,
+     "UICorner": 92,
+     "UISizeConstraint": 2,
+     "TextButton": 12,
+     "UIStroke": 100,
+     "ImageLabel": 88,
+     "UIScale": 74,
+     "ScrollingFrame": 4,
+     "UIListLayout": 76,
+     "UIPadding": 92,
+     "TextBox": 2,
+     "RemoteFunction": 2
+    },
+    "9062853442": {
+     "Script": 8,
+     "Animation": 10,
+     "BindableFunction": 1,
+     "BindableEvent": 3,
+     "StringValue": 8,
+     "NumberValue": 2,
+     "LocalScript": 1,
+     "ObjectValue": 1
+    },
+    "92425329109234": {
+     "Script": 3,
+     "LocalScript": 2,
+     "StringValue": 8,
+     "Animation": 9,
+     "NumberValue": 2,
+     "Animator": 1,
+     "Folder": 1,
+     "InputContext": 1,
+     "InputAction": 9,
+     "InputBinding": 20,
+     "ScreenGui": 1,
+     "Sound": 1,
+     "CanvasGroup": 2,
+     "Frame": 56,
+     "TextLabel": 43,
+     "UICorner": 46,
+     "UISizeConstraint": 1,
+     "TextButton": 6,
+     "UIStroke": 50,
+     "ImageLabel": 44,
+     "UIScale": 37,
+     "ScrollingFrame": 2,
+     "UIListLayout": 38,
+     "UIPadding": 46,
+     "TextBox": 1,
+     "RemoteFunction": 1
+    },
+    "9746574539": {}
+   }
   },
   "surface_gate": {
-   "pass": false,
+   "pass": true,
    "bad": {}
   },
   "r6_genuine_joints": {
-   "pass": false,
-   "gaps": {}
+   "pass": true,
+   "gaps": {
+    "HERO_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "SISTER_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "CREW01_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "CREW02_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "KNOTMASTER_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "CREW03_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "CREW04_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "CREW05_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "CREW06_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "CREW07_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "CREW08_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "CREW09_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "CREW10_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "CREW11_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "CREW12_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "TODDLER_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "KID01_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "KID02_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    },
+    "KID03_rep": {
+     "gaps": {
+      "leftArm": 0,
+      "rightArm": 0,
+      "leftLeg": 0,
+      "rightLeg": 0
+     },
+     "pass": true
+    }
+   }
   },
   "deck_placement": {
    "pass": true,
@@ -161,62 +740,82 @@
   "visibility": {
    "pass": false,
    "fails": {
-    "L_HERO_front": "no gate data: frame missing",
-    "L_HERO_q34": "no gate data: frame missing",
-    "L_HERO_face": "no gate data: frame missing",
-    "L_SISTER_front": "no gate data: frame missing",
-    "L_SISTER_q34": "no gate data: frame missing",
-    "L_SISTER_face": "no gate data: frame missing",
-    "L_CREW01_front": "no gate data: frame missing",
-    "L_CREW01_q34": "no gate data: frame missing",
-    "L_CREW01_face": "no gate data: frame missing",
-    "L_CREW02_front": "no gate data: frame missing",
-    "L_CREW02_q34": "no gate data: frame missing",
-    "L_CREW02_face": "no gate data: frame missing",
-    "L_KNOTMASTER_front": "no gate data: frame missing",
-    "L_KNOTMASTER_q34": "no gate data: frame missing",
-    "L_KNOTMASTER_face": "no gate data: frame missing",
-    "L_CREW03_front": "no gate data: frame missing",
-    "L_CREW03_q34": "no gate data: frame missing",
-    "L_CREW03_face": "no gate data: frame missing",
-    "L_CREW04_front": "no gate data: frame missing",
-    "L_CREW04_q34": "no gate data: frame missing",
-    "L_CREW04_face": "no gate data: frame missing",
-    "L_CREW05_front": "no gate data: frame missing",
-    "L_CREW05_q34": "no gate data: frame missing",
-    "L_CREW05_face": "no gate data: frame missing",
-    "L_CREW06_front": "no gate data: frame missing",
-    "L_CREW06_q34": "no gate data: frame missing",
-    "L_CREW06_face": "no gate data: frame missing",
-    "L_CREW07_front": "no gate data: frame missing",
-    "L_CREW07_q34": "no gate data: frame missing",
-    "L_CREW07_face": "no gate data: frame missing",
-    "L_CREW08_front": "no gate data: frame missing",
-    "L_CREW08_q34": "no gate data: frame missing",
-    "L_CREW08_face": "no gate data: frame missing",
-    "L_CREW09_front": "no gate data: frame missing",
-    "L_CREW09_q34": "no gate data: frame missing",
-    "L_CREW09_face": "no gate data: frame missing",
-    "L_CREW10_front": "no gate data: frame missing",
-    "L_CREW10_q34": "no gate data: frame missing",
-    "L_CREW10_face": "no gate data: frame missing",
-    "L_CREW11_front": "no gate data: frame missing",
-    "L_CREW11_q34": "no gate data: frame missing",
-    "L_CREW11_face": "no gate data: frame missing",
-    "L_CREW12_front": "no gate data: frame missing",
-    "L_CREW12_q34": "no gate data: frame missing",
-    "L_CREW12_face": "no gate data: frame missing",
-    "L_TODDLER_front": "no gate data: frame missing",
-    "L_KID01_front": "no gate data: frame missing",
-    "L_KID02_front": "no gate data: frame missing",
-    "L_KID03_front": "no gate data: frame missing",
-    "L_GROUP_phone": "no gate data: frame missing",
-    "L_ALL_wide": "no gate data: frame missing"
+    "L_GROUP_phone": {
+     "fails": [
+      "HERO: face 0.0 % visible < 100 %",
+      "HERO: cut by the frame edge",
+      "SISTER: face 59.5 % visible < 100 %",
+      "KNOTMASTER: face 0.0 % visible < 100 %",
+      "KNOTMASTER: body 48.8 % unoccluded < 85 %",
+      "KNOTMASTER: cut by the frame edge"
+     ],
+     "chosen": {
+      "yaw": 210,
+      "el": 16,
+      "dist": 12.75,
+      "sil": 0.3431,
+      "unocc": 0.9877,
+      "samples": 162,
+      "occluders": [
+       "pbr:ship_pinnace:ship_pinnace_deck x2"
+      ],
+      "groupMode": true,
+      "each": [
+       {
+        "id": "HERO",
+        "face": 0,
+        "faceSil": 0,
+        "unocc": 0.9946,
+        "sil": 0.0543,
+        "cut": true,
+        "occluders": [
+         "pbr:ship_pinnace:ship_pinnace_deck x1"
+        ],
+        "depth": 8.53
+       },
+       {
+        "id": "SISTER",
+        "face": 0.5952,
+        "faceSil": 0.0247,
+        "unocc": 0.9818,
+        "sil": 0.2429,
+        "cut": false,
+        "occluders": [
+         "pbr:ship_pinnace:ship_pinnace_deck x2",
+         "leftArm x1"
+        ],
+        "depth": 12.9
+       },
+       {
+        "id": "KNOTMASTER",
+        "face": 0,
+        "faceSil": 0,
+        "unocc": 0.488,
+        "sil": 0.0977,
+        "cut": true,
+        "occluders": [
+         "leftArm x57",
+         "rightArm x28"
+        ],
+        "depth": 13.04
+       }
+      ],
+      "depths": [
+       8.53,
+       12.9,
+       13.04
+      ],
+      "clear": 99
+     },
+     "occluders": [
+      "pbr:ship_pinnace:ship_pinnace_deck x2"
+     ]
+    }
    },
    "rule": "single subject: silhouette >= 25 % of the frame (>= 8 % for the whole-cast wide), >= 90 % unoccluded, camera >= 2 studs from geometry; GROUP (phone-390 trio, owner 2026-12-09): combined silhouette >= 25 %, every FACE 100 % visible, each body >= 85 % unoccluded, nobody cut by the frame edge, staggered in depth (front / middle / back); best of up to 24 candidate cameras per view"
   },
   "sister_locked": {
-   "pass": false,
+   "pass": true,
    "candidate": 1,
    "scale": 0.85,
    "rule": "owner pick #1 locked by id, scale 0.85"
@@ -227,54 +826,54 @@
     "CREW01": "bandana",
     "CREW02": "knitcap",
     "CREW03": "hair",
-    "CREW04": "headscarf",
-    "CREW05": "bandana",
+    "CREW04": "knitcap",
+    "CREW05": "knitcap",
     "CREW06": "sailorcap",
-    "CREW07": "plainhat",
+    "CREW07": "hair",
     "CREW08": "knitcap",
     "CREW09": "hair",
-    "CREW10": "bandana",
-    "CREW11": "knitcap",
-    "CREW12": "plainhat"
+    "CREW10": "knitcap",
+    "CREW11": "hair",
+    "CREW12": "hair"
    },
    "found": {
     "heads": {
-     "bandana": 3,
-     "headscarf": 1,
-     "knitcap": 8,
+     "bandana": 1,
+     "headscarf": 0,
+     "knitcap": 5,
      "sailorcap": 7,
-     "hair": 10,
-     "plainhat": 12
+     "hair": 15,
+     "plainhat": 0
     },
     "tops": {
-     "vest": 0,
-     "striped": 9,
-     "work": 32
+     "vest": 6,
+     "striped": 7,
+     "work": 22
     },
-    "rejected": 27
+    "rejected": 89
    },
    "distinct": 12,
-   "plain_hats": 2,
-   "kinds": 6,
+   "plain_hats": 0,
+   "kinds": 4,
    "rule": "no skull tricorn / captain hat on the crew, 12 different heads, >= 4 kinds (bandana, headscarf, knit cap, sailor cap, messy hair), <= 2 small plain hats"
   },
   "crew_tops": {
-   "pass": true,
+   "pass": false,
    "tops": {
-    "CREW01": "striped",
-    "CREW02": "striped",
-    "CREW03": "work",
-    "CREW04": "striped",
-    "CREW05": "striped",
+    "CREW01": "work",
+    "CREW02": "vest",
+    "CREW03": "striped",
+    "CREW04": "work",
+    "CREW05": "vest",
     "CREW06": "work",
     "CREW07": "work",
-    "CREW08": "work",
-    "CREW09": "work",
+    "CREW08": "vest",
+    "CREW09": "striped",
     "CREW10": "work",
-    "CREW11": "work",
+    "CREW11": "vest",
     "CREW12": "work"
    },
-   "coats": 0,
+   "coats": 4,
    "rule": "vests, striped / plain work shirts; <= 3 coats"
   },
   "crew_no_red": {
@@ -286,74 +885,108 @@
    "pass": false,
    "bad_by_name": {
     "CREW01": [
-     "shirt: striped: striped shirt catalog 5765047899 (crewwear n57)",
      "hat: bandana: beigebandana catalog 13354632892 (crewwear n3)"
     ],
     "CREW02": [
-     "shirt: striped: striped shirt catalog 620849469 (crewwear n58)",
-     "hat: knitcap: Accessory (beanie with goggl catalog 17233778914 (crewwear n22)"
+     "shirt: vest: Waistcoat catalog 4577257312 (crewwear n97)",
+     "hat: knitcap: Beanie Thumbnail catalog 13989202923 (crewwear n23)"
     ],
     "CREW03": [
-     "shirt: work: Work shirt catalog 11524781811 (crewwear n73)",
-     "hair: Accessory (hair) catalog 18238547576 (crewwear n42)"
+     "shirt: striped: striped shirt catalog 5765047899 (crewwear n57)"
     ],
     "CREW04": [
-     "shirt: striped: Striped shirt\n catalog 13761224756 (crewwear n61)",
-     "hat: headscarf: Accessory (Wool HeadscarfAcc catalog 109426935515004 (crewwear n31)"
+     "shirt: work: Plain shirt\ud83e\udd0d catalog 7651267494 (crewwear n81)",
+     "hat: knitcap: Accessory (KNIT BEANIE) catalog 16793010009 (crewwear n25)"
     ],
     "CREW05": [
-     "shirt: striped: striped shirt catalog 2062851297 (crewwear n63)",
-     "hat: bandana: Accessory (OG Head Bandana ( catalog 104323382225377 (crewwear n5)"
+     "shirt: vest: Waistcoat catalog 15624543996 (crewwear n99)",
+     "hat: knitcap: KnitBeanie catalog 13885070884 (crewwear n26)"
     ],
     "CREW06": [
-     "shirt: work: Work shirt catalog 11913494240 (crewwear n75)",
+     "shirt: work: Plain shirt catalog 6488462302 (crewwear n82)",
      "hat: sailorcap: Sailor Cap catalog 9435607595 (crewwear n34)"
     ],
     "CREW07": [
-     "shirt: work: Work Shirt catalog 2720960026 (crewwear n76)",
-     "hat: plainhat: Accessory (ccAccessory) catalog 16615420993 (crewwear n6)"
+     "shirt: work: | Plain Shirt | catalog 9910860406 (crewwear n83)",
+     "hair: Accessory (MeshPartAccessory catalog 107754740488210 (crewwear n42)"
     ],
     "CREW08": [
-     "shirt: work: work shirt catalog 11322415950 (crewwear n77)",
-     "hat: knitcap: Accessory (SleptBeanie) catalog 17038813685 (crewwear n23)"
+     "shirt: vest: Waistcoat catalog 10549802043 (crewwear n101)",
+     "hat: knitcap: Accessory (Meshes/beanie4Acc catalog 121287962883341 (crewwear n33)"
     ],
     "CREW09": [
-     "shirt: work: work shirt catalog 9962464389 (crewwear n78)",
-     "hair: Accessory (defaultAccessory) catalog 17869402732 (crewwear n44)"
+     "shirt: striped: striped shirt catalog 620849469 (crewwear n58)",
+     "hair: Accessory (defaultAccessory) catalog 17869402732 (crewwear n45)"
     ],
     "CREW10": [
-     "shirt: work: Work shirt catalog 17636986879 (crewwear n79)",
-     "hat: bandana: Accessory (Bandana Head Wrap catalog 121542411482631 (crewwear n7)"
+     "shirt: work: plain shirt catalog 93307321452382 (crewwear n84)",
+     "hat: knitcap: Accessory (Fisherman Beanie) catalog 138660679039251 (crewwear n140)"
     ],
     "CREW11": [
-     "shirt: work: Work Shirt catalog 100096346199802 (crewwear n80)",
-     "hat: knitcap: Accessory (KNIT BEANIE) catalog 16793010009 (crewwear n24)"
+     "shirt: vest: Waistcoat catalog 1395711215 (crewwear n102)",
+     "hair: Accessory (short tucked hair catalog 16973767677 (crewwear n46)"
     ],
     "CREW12": [
-     "shirt: work: Plain shirt\ud83e\udd0d catalog 7651267494 (crewwear n81)",
-     "hat: plainhat: Accessory (MeshPartAccessory catalog 76527548743414 (crewwear n8)"
+     "shirt: work: plain shirt catalog 6797573446 (crewwear n85)",
+     "hair: Black messy hair catalog 14390235242 (crewwear n50)"
     ]
    },
-   "plain_hats": 2,
-   "excluded_by_owner": [],
+   "plain_hats": 0,
+   "excluded_by_owner": [
+    "133853036975820 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "104323382225377 Accessory (OG Head Bandana (Yw: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): bright yellow bandana",
+    "16615420993 Accessory (ccAccessory): excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): modern black cap",
+    "121542411482631 Accessory (Bandana Head Wrap): excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): loud leopard-print bandana",
+    "76527548743414 Accessory (MeshPartAccessory): excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): black band cap (modern)",
+    "86725266172881 Accessory (gun): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "16220003931 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "80026179874343 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "16974705892 Accessory (uzis): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "18573684019 Accessory (pattern): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "17233778914 Accessory (beanie with goggles: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): beanie with goggles",
+    "17038813685 Accessory (SleptBeanie): excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): black cap with a logo (modern cap)",
+    "15091010571 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "127480470528213 Accessory (Meshes/\u738b\u51a0\u6bdb\u5462\u5e3dAccesso: owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "109426935515004 Accessory (Wool HeadscarfAcces: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): headscarf that renders as a beard shape under the face (misfit)",
+    "101634405481984 Accessory (<3_hat): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "116345044522556 Accessory (Marine_Hat_Blue.001: neon / anime colour 32% (owner: natural hair only)",
+    "18238547576 Accessory (hair): excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): neon purple anime hair",
+    "135500234281256 sailor shirt: a tie / chest stripe (centre vs sides 0.32)",
+    "6267322970 sailor shirt: a tie / chest stripe (centre vs sides 0.35)",
+    "11524781811 Work shirt: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): beige button-down shirt",
+    "11913494240 Work shirt: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): dark button-down work shirt",
+    "2720960026 Work Shirt: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): white button-down shirt",
+    "11322415950 work shirt: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): white button-down dress shirt",
+    "9962464389 work shirt: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): black shirt with a tie",
+    "17636986879 Work shirt: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): white shirt with a tie",
+    "100096346199802 Work Shirt: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): grey uniform shirt with a belt buckle",
+    "15479729003 flannel shirt +: a tie / chest stripe (centre vs sides 0.38)",
+    "391596792 Flannel Shirt: a tie / chest stripe (centre vs sides 0.41)",
+    "8944282269 FLANNEL SHIRT: a tie / chest stripe (centre vs sides 0.66)",
+    "1444957126 Flannel Shirt: a tie / chest stripe (centre vs sides 0.41)",
+    "10877555454 Flannel Shirt: a tie / chest stripe (centre vs sides 0.50)",
+    "97994656172509 Denim shirt: a tie / chest stripe (centre vs sides 0.34)",
+    "943997784 Denim Shirt: a tie / chest stripe (centre vs sides 0.44)",
+    "13911434925 Meshes/sshcover3Accessory: owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "15429386487 Accessory (Meshes/rain hatAcce: owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "138304395356413 Linen shirt : a tie / chest stripe (centre vs sides 0.47)",
+    "130390121174789 Accessory (mar): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "123964908327954 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "125749824444139 Accessory (c3ear): owner exclusion by name (goggles / cat ears / modern cap / logo / neon)"
+   ],
    "rule": "no tie / button-down / dress shirt / logo / modern cap / goggles / neon hair / cat ears / bright yellow / red belt band on any crew recipe (name + pixel tests in cast-remix.py), no plain / modern caps"
   },
   "crew_pirate_parts": {
    "pass": true,
    "report": true,
-   "pool_tops": null,
-   "pool_hair_heads": null,
-   "pool_pants": null,
+   "pool_tops": 1,
+   "pool_hair_heads": 1,
+   "pool_pants": 7,
    "rule": "report: how many crew wear the imported pirate models' OWN shirt / hair / pants (the owner asked for mainly pirate parts; a model's red belt band is rejected by the waist-band test)"
   },
   "hook_cast": {
-   "pass": false,
-   "missing": {
-    "TODDLER": null,
-    "KID01": null,
-    "KID02": null,
-    "KID03": null
-   },
+   "pass": true,
+   "missing": {},
    "rule": "TODDLER = R6 child x0.55, KID01-03 = child-scale crew x0.8, real catalog pieces, strict, rendered on the real deck"
   },
   "captain_unique": {
