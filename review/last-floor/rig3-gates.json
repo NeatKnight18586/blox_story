@@ -1,0 +1,881 @@
+{
+ "tiles": [
+  {
+   "id": "T1",
+   "title": "beanie hero CU (golden G2 framing, Face Pack)",
+   "gate": {
+    "vis": {
+     "coverage": 0.635,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": 2.63,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "palette": "volzeCU",
+    "fails": [
+     "face 37 % of the height (24 %\u201332 %)",
+     "0 depth layers behind (\u2265 2)"
+    ],
+    "faceShare": 0.375,
+    "heroFace": {
+     "packActive": true,
+     "faceY": 0.49,
+     "faceDrop": 0.23,
+     "cast": "hero-beanie"
+    },
+    "items": {
+     "hair": {
+      "id": 14921100234,
+      "name": "Horn.002Accessory",
+      "tris": 1354
+     },
+     "hat": {
+      "id": 6413944746,
+      "name": "Red Bear Beanie",
+      "tris": 1813
+     },
+     "missing": [],
+     "fit": {
+      "pass": true,
+      "drop": 0.12,
+      "scale": 0.92
+     }
+    }
+   },
+   "cam": [
+    1112.7,
+    4.4,
+    -15.9
+   ],
+   "look": {
+    "luma": 0.601,
+    "rms_contrast": 0.214,
+    "tonal_range": 0.757,
+    "colourfulness": 54.175,
+    "saturation": 0.254,
+    "detail": 562.023,
+    "v1": {
+     "luma": true,
+     "rms_contrast": true,
+     "colourfulness": true
+    },
+    "v1pass": true,
+    "v1mode": "guide"
+   }
+  },
+  {
+   "id": "T2",
+   "title": "hook wide: the whole stalk, tiers, houses, the hero in front",
+   "gate": {
+    "vis": {
+     "coverage": 0.238,
+     "unoccluded": 0.981,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.013,
+     "unoccluded": 0.994,
+     "min": 0,
+     "pass": true
+    },
+    "wide": {
+     "stalkW": 0.289,
+     "band": [
+      0.25,
+      0.5
+     ],
+     "heroH": 0.134,
+     "heroMin": 0.08,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "stalkWidthShare": 0.289,
+    "houses": 9,
+    "heroH": 0.134
+   },
+   "cam": [
+    1149.9,
+    4.2,
+    -14.5
+   ],
+   "look": {
+    "luma": 0.371,
+    "rms_contrast": 0.104,
+    "tonal_range": 0.365,
+    "colourfulness": 30.937,
+    "saturation": 0.331,
+    "detail": 59.961,
+    "v1": {
+     "luma": false,
+     "rms_contrast": false,
+     "colourfulness": true
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  },
+  {
+   "id": "T3",
+   "title": "the stalk at lean 8\u00b0 (side-on)",
+   "gate": {
+    "vis": {
+     "coverage": 0.156,
+     "unoccluded": 0.978,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "lean": 8,
+    "tipOffset": 167,
+    "tierTilt": [
+     8,
+     8,
+     8,
+     8,
+     8
+    ]
+   },
+   "cam": [
+    80,
+    120,
+    2050
+   ],
+   "look": {
+    "luma": 0.491,
+    "rms_contrast": 0.131,
+    "tonal_range": 0.384,
+    "colourfulness": 25.929,
+    "saturation": 0.226,
+    "detail": 71.056,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  },
+  {
+   "id": "T4",
+   "title": "the bend under load (upper stalk, side-on)",
+   "gate": {
+    "vis": {
+     "coverage": 0.284,
+     "unoccluded": 1,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "bend": true,
+    "tipOffset": 100.1,
+    "tierTilt": [
+     0.1,
+     0.5,
+     2.6,
+     7.3,
+     17.2
+    ]
+   },
+   "cam": [
+    19.9,
+    743.6,
+    1100.7
+   ],
+   "look": {
+    "luma": 0.487,
+    "rms_contrast": 0.137,
+    "tonal_range": 0.443,
+    "colourfulness": 24.534,
+    "saturation": 0.206,
+    "detail": 61.785,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  },
+  {
+   "id": "T5",
+   "title": "tangle close-up + the hero's hand",
+   "gate": {
+    "vis": {
+     "coverage": 0.032,
+     "unoccluded": 1,
+     "min": 0.03,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "group": {
+     "coverage": 0.871,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "stemHit": "stem4-med",
+    "handToBark": 0.24
+   },
+   "cam": [
+    125.4,
+    7.6,
+    -48.1
+   ],
+   "look": {
+    "luma": 0.28,
+    "rms_contrast": 0.113,
+    "tonal_range": 0.357,
+    "colourfulness": 7.992,
+    "saturation": 0.126,
+    "detail": 757.753,
+    "v1": {
+     "luma": false,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  },
+  {
+   "id": "T6",
+   "title": "silhouette body take A (front)",
+   "gate": {
+    "vis": {
+     "coverage": 0.177,
+     "unoccluded": 1,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": "n/a",
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.177,
+     "unoccluded": 1,
+     "min": 0,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "take": "A",
+    "yaw": 0,
+    "stoopDeg": 18,
+    "bodyB": true
+   },
+   "cam": [
+    3000,
+    165,
+    594
+   ],
+   "look": {
+    "luma": 0.588,
+    "rms_contrast": 0.337,
+    "tonal_range": 0.784,
+    "colourfulness": 0.0,
+    "saturation": 0.0,
+    "detail": 564.246,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  },
+  {
+   "id": "T7",
+   "title": "silhouette body take B (front)",
+   "gate": {
+    "vis": {
+     "coverage": 0.182,
+     "unoccluded": 1,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": "n/a",
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.182,
+     "unoccluded": 1,
+     "min": 0,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "take": "B",
+    "yaw": 0,
+    "stoopDeg": 9,
+    "bodyB": true
+   },
+   "cam": [
+    3000,
+    165,
+    594
+   ],
+   "look": {
+    "luma": 0.586,
+    "rms_contrast": 0.338,
+    "tonal_range": 0.784,
+    "colourfulness": 0.0,
+    "saturation": 0.0,
+    "detail": 650.09,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  },
+  {
+   "id": "T8",
+   "title": "face A CU, dressed shoulders",
+   "gate": {
+    "vis": {
+     "coverage": 0.561,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "dressed": {
+     "inFrame": true,
+     "cloth": 14778,
+     "skin": 0,
+     "clothShare": 1,
+     "min": 0.7,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "variant": "faceA",
+    "beard": "broad full spade",
+    "scar": {
+     "from": [
+      0.2,
+      0.36
+     ],
+     "to": [
+      0.6,
+      -0.34
+     ],
+     "w": 0.065,
+     "alpha": 0.75
+    }
+   },
+   "cam": [
+    119.4,
+    279.7,
+    831.9
+   ],
+   "look": {
+    "luma": 0.368,
+    "rms_contrast": 0.172,
+    "tonal_range": 0.525,
+    "colourfulness": 27.32,
+    "saturation": 0.237,
+    "detail": 384.333,
+    "v1": {
+     "luma": false,
+     "rms_contrast": true,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  },
+  {
+   "id": "T9",
+   "title": "the giant chest-up, dressed",
+   "gate": {
+    "vis": {
+     "coverage": 0.466,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "dressed": {
+     "inFrame": true,
+     "cloth": 11204,
+     "skin": 0,
+     "clothShare": 1,
+     "min": 0.7,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "take": "A"
+   },
+   "cam": [
+    159.8,
+    244.1,
+    782.4
+   ],
+   "look": {
+    "luma": 0.388,
+    "rms_contrast": 0.162,
+    "tonal_range": 0.533,
+    "colourfulness": 35.762,
+    "saturation": 0.276,
+    "detail": 259.625,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": true
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  },
+  {
+   "id": "T10",
+   "title": "the hand holding the hero, soft fog",
+   "gate": {
+    "vis": {
+     "coverage": 0.024,
+     "unoccluded": 0.999,
+     "min": 0.02,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.024,
+     "unoccluded": 0.999,
+     "min": 0,
+     "pass": true
+    },
+    "group": {
+     "coverage": 0.567,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "fog": {
+     "skyRef": 99.06639862060547,
+     "skyLocal": true,
+     "worstCluster": 129.50259399414062,
+     "at": [
+      148,
+      83
+     ],
+     "pass": false,
+     "skyEl": 15,
+     "raisedPx": 34199,
+     "region": [
+      145,
+      63,
+      242,
+      160
+     ],
+     "geoPx": 129
+    },
+    "pass": false
+   },
+   "extra": {
+    "palm": 31.71,
+    "kid": 5.2,
+    "ratio": 6.1,
+    "need": 6,
+    "pass": true,
+    "palmUp": 0.95,
+    "onSkin": true
+   },
+   "cam": [
+    50.8,
+    201.6,
+    880
+   ],
+   "look": {
+    "luma": 0.295,
+    "rms_contrast": 0.135,
+    "tonal_range": 0.463,
+    "colourfulness": 28.598,
+    "saturation": 0.336,
+    "detail": 187.379,
+    "v1": {
+     "luma": false,
+     "rms_contrast": false,
+     "colourfulness": true
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  },
+  {
+   "id": "T11",
+   "title": "the hug on the tangle (row 37)",
+   "gate": {
+    "vis": {
+     "coverage": 0.156,
+     "unoccluded": 0.971,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.001,
+     "unoccluded": 1,
+     "min": 0,
+     "pass": true
+    },
+    "dressed": {
+     "inFrame": true,
+     "cloth": 1803,
+     "skin": 0,
+     "clothShare": 1,
+     "min": 0.7,
+     "pass": true
+    },
+    "fog": {
+     "skyRef": 166.43319702148438,
+     "skyLocal": true,
+     "worstCluster": 147.6510009765625,
+     "at": [
+      45,
+      273
+     ],
+     "pass": true,
+     "skyEl": 15,
+     "raisedPx": 16836,
+     "region": [
+      -7,
+      200,
+      108,
+      311
+     ],
+     "geoPx": 129
+    },
+    "pass": true
+   },
+   "extra": {
+    "ik": {
+     "left": {
+      "reach": 0.0036
+     },
+     "right": {
+      "reach": 0
+     }
+    },
+    "subject": "giant + the tangle he hugs, above the Gold deck"
+   },
+   "cam": [
+    313.5,
+    1021,
+    -69.6
+   ],
+   "look": {
+    "luma": 0.441,
+    "rms_contrast": 0.177,
+    "tonal_range": 0.537,
+    "colourfulness": 17.743,
+    "saturation": 0.15,
+    "detail": 185.683,
+    "v1": {
+     "luma": true,
+     "rms_contrast": true,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  },
+  {
+   "id": "T12",
+   "title": "the giant's shadow across a tier (profile to the sun)",
+   "gate": {
+    "vis": {
+     "coverage": 0.337,
+     "unoccluded": 0.984,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "shadow": {
+     "share": 0.222,
+     "min": 0.08,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "shadowOnly": true,
+    "profile": "side to the sun",
+    "sunEl": 48
+   },
+   "cam": [
+    -67.3,
+    1450.5,
+    10.1
+   ],
+   "look": {
+    "luma": 0.391,
+    "rms_contrast": 0.182,
+    "tonal_range": 0.482,
+    "colourfulness": 28.369,
+    "saturation": 0.349,
+    "detail": 45.338,
+    "v1": {
+     "luma": true,
+     "rms_contrast": true,
+     "colourfulness": true
+    },
+    "v1pass": true,
+    "v1mode": "guide"
+   }
+  }
+ ],
+ "errors": [],
+ "loadSeconds": 10.778,
+ "info": {
+  "hdri": {
+   "id": "kloofendal_48d_partly_cloudy_puresky",
+   "sunU": 0.595,
+   "sunEl": 48,
+   "peak": 58837.3
+  },
+  "lastfloor_meadow": "aerial_grass_rock",
+  "stalk_bark": "bark_willow_02",
+  "meadow": {
+   "seed": 11,
+   "clumps": 26000,
+   "houses": 9,
+   "houseRing": 203.4
+  },
+  "stems": 35,
+  "facePack": {
+   "loaded": 18,
+   "missing": []
+  },
+  "heroPlastic": {
+   "beveled": 0,
+   "materials": 6,
+   "strippedMaps": 0
+  },
+  "heroItems": {
+   "hair": {
+    "id": 14921100234,
+    "name": "Horn.002Accessory",
+    "tris": 1354
+   },
+   "hat": {
+    "id": 6413944746,
+    "name": "Red Bear Beanie",
+    "tris": 1813
+   },
+   "missing": [],
+   "fit": {
+    "pass": true,
+    "drop": 0.12,
+    "scale": 0.92
+   }
+  },
+  "heroFace": {
+   "packActive": true,
+   "faceY": 0.49,
+   "faceDrop": 0.23,
+   "cast": "hero-beanie"
+  },
+  "giant": {
+   "raw": 1.824,
+   "scale": 180.922,
+   "meshes": [
+    "giant_body",
+    "giant_clothes",
+    "giant_eyebrows",
+    "giant_eyelashes",
+    "giant_eyes"
+   ],
+   "morphs": [
+    "faceA",
+    "faceB",
+    "faceC",
+    "bodyB"
+   ],
+   "wrapPatched": true,
+   "v2": {
+    "F": 13.92,
+    "eye": [
+     0,
+     301.1,
+     21.8
+    ],
+    "mouth": [
+     0,
+     287.2,
+     25.3
+    ],
+    "beardVerts": 541,
+    "scalpVerts": 1159,
+    "faceUV": {
+     "eyeL": [
+      0.823,
+      0.489
+     ],
+     "eyeR": [
+      0.823,
+      0.545
+     ],
+     "mouth": [
+      0.898,
+      0.517
+     ],
+     "fU": 0.075
+    },
+    "cards": {
+     "beard": 1500,
+     "scalp": 950,
+     "tris": 29400
+    },
+    "bodyB": true,
+    "sleeveTrisCut": 0,
+    "vestRunaway": 5,
+    "vest": {
+     "verts": 2530,
+     "boundary": 612,
+     "chain": 6,
+     "smooth": 16,
+     "src": "shirt"
+    },
+    "tunicTris": 5030,
+    "barkTris": 686,
+    "v3w": {
+     "shirtReskinned": 3962,
+     "segments": 29,
+     "shoulderBarkTris": 526
+    },
+    "v3": {
+     "bodyTrisUnderVest": 110,
+     "shirtTrisUnderVest": 4454,
+     "shirt": {
+      "recolour": true,
+      "ease": 1.32
+     }
+    }
+   }
+  },
+  "have": {
+   "stalk": true,
+   "hero": true,
+   "giant": true
+  },
+  "sun": {
+   "el": 47.98828125,
+   "I": 3.2,
+   "exposure": 1
+  }
+ },
+ "fixtureErrors": [],
+ "titles": {
+  "T1": "beanie hero CU (golden G2 framing, Face Pack)",
+  "T2": "hook wide: the whole stalk, tiers, houses, the hero in front",
+  "T3": "the stalk at lean 8\u00b0 (side-on)",
+  "T4": "the bend under load (upper stalk, side-on)",
+  "T5": "tangle close-up + the hero's hand",
+  "T6": "silhouette body take A (front)",
+  "T7": "silhouette body take B (front)",
+  "T8": "face A CU, dressed shoulders",
+  "T9": "the giant chest-up, dressed",
+  "T10": "the hand holding the hero, soft fog",
+  "T11": "the hug on the tangle (row 37)",
+  "T12": "the giant's shadow across a tier (profile to the sun)"
+ },
+ "rendered": 12,
+ "gatesPass": 11,
+ "goldenLook": {
+  "luma": 0.58,
+  "rms_contrast": 0.148,
+  "tonal_range": 0.498,
+  "colourfulness": 44.739,
+  "saturation": 0.236,
+  "detail": 277.266,
+  "v1": {
+   "luma": true,
+   "rms_contrast": false,
+   "colourfulness": true
+  },
+  "v1pass": false,
+  "v1mode": "guide"
+ },
+ "look": {
+  "v1Bands": {
+   "luma": [
+    0.38,
+    0.62
+   ],
+   "rms_contrast": [
+    0.17,
+    0.26
+   ],
+   "colourfulness": [
+    28,
+    60
+   ]
+  },
+  "tilesV1Pass": 2,
+  "tilesMeasured": 12
+ }
+}

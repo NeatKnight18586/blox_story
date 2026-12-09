@@ -121,6 +121,11 @@ MPFB 2.0.18 (code GPL-3.0, not shipped; its data = CC0 1.0, LICENSE.ASSETS.md); 
 | target base | `eyebrows-trans-forward.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
 | target base | `l-cheek-bones-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
 | target base | `chin-prominent-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target body B | `torso-scale-horiz-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target body B | `torso-scale-depth-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target body B | `stomach-pregnant-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target body B | `hip-scale-horiz-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target body B | `neck-scale-horiz-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
 | target faceA | `nose-scale-horiz-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
 | target faceA | `nose-compression-compress.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
 | target faceA | `eyebrows-trans-down.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |

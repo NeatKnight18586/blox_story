@@ -130,6 +130,36 @@
    "cc0": true
   },
   {
+   "kind": "target body B",
+   "file": "torso-scale-horiz-incr.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target body B",
+   "file": "torso-scale-depth-incr.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target body B",
+   "file": "stomach-pregnant-incr.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target body B",
+   "file": "hip-scale-horiz-incr.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target body B",
+   "file": "neck-scale-horiz-incr.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
    "kind": "target faceA",
    "file": "nose-scale-horiz-incr.target.gz",
    "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
@@ -232,9 +262,7 @@
    "cc0": true
   }
  ],
- "fails": [
-  "bodyB: take B moves at most 0.0256 (< 3 % of the height 1.753): the macros did not apply, B = A"
- ],
+ "fails": [],
  "steps": [
   "MPFB 2.0.18 user data /home/runner/.config/blender/4.2/extensions/.user/user_default/mpfb/data",
   "pack installed ok=True err=None files=517",
@@ -252,17 +280,13 @@
   "v2: no shell beard (the kit grows hair cards)",
   "look remapped brown_eye.png, eyebrow001.png, eyelashes02.png, male_worksuit01_ao.png, male_worksuit01_diffuse.png, male_worksuit01_normal.png, old_lightskinned_male_diffuse.png",
   "proxies skinned {\"eyes\": 9, \"eyebrows\": 7, \"eyelashes\": 9, \"clothes\": 43}",
-  "exported assets/creatures/giant/giant-v2.glb 17108608 bytes"
+  "exported assets/creatures/giant/giant-v2.glb 17110072 bytes"
  ],
  "mpfb": "2.0.18",
  "mpfbLicenseFile": "/home/runner/work/blox_story/blox_story/renders/cache/rig1/mpfb-LICENSE.ASSETS-2.0.18.md",
  "packFiles": 517,
  "packMeta": {
   "makehuman_system_assets.json": {}
- },
- "macroApplied": {
-  "A": 0.0,
-  "B": 0.0
  },
  "macros": {
   "gender": 1.0,
@@ -449,10 +473,17 @@
   "cheek/l-cheek-bones-incr.target.gz",
   "chin/chin-prominent-incr.target.gz"
  ],
+ "bodyBTargets": [
+  "torso/torso-scale-horiz-incr.target.gz",
+  "torso/torso-scale-depth-incr.target.gz",
+  "stomach/stomach-pregnant-incr.target.gz",
+  "hip/hip-scale-horiz-incr.target.gz",
+  "neck/neck-scale-horiz-incr.target.gz"
+ ],
  "bodyBDelta": {
-  "max": 0.0256,
+  "max": 0.0826,
   "height": 1.7528,
-  "share": 0.0146
+  "share": 0.0471
  },
  "macrosB": {
   "gender": 1.0,
@@ -558,7 +589,7 @@
  },
  "glb": {
   "path": "assets/creatures/giant/giant-v2.glb",
-  "bytes": 17108608
+  "bytes": 17110072
  },
  "height_m": 1.7153,
  "triangles": {
@@ -568,5 +599,5 @@
   "giant_eyelashes": 368,
   "giant_clothes": 6986
  },
- "pass": false
+ "pass": true
 }
