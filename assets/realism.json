@@ -162,6 +162,7 @@
       ],
       "search": "fabric"
     },
+    "stalk_bark": {"candidates": ["bark_willow_02", "bark_brown_02", "bark_brown_01", "bark_willow", "pine_bark"], "search": "bark", "_doc": "RIG-1 beanstalk bark (parts/beanstalk.js STALK.bark.slot), tinted green-brown by the material colour"},
     "ship_iron": {
       "candidates": [
         "rusty_metal_02",
@@ -189,6 +190,7 @@
     "sky_table_mountain": {"candidates": ["table_mountain_1_puresky"], "search": "", "format": "hdr", "_doc": "KRAKEN-1d sky test / time-of-day preset (engine/fixtures/fleet/tod.json)"},
     "sky_syferfontein": {"candidates": ["syferfontein_6d_clear_puresky"], "search": "", "format": "hdr", "_doc": "KRAKEN-1d sky test / time-of-day preset (engine/fixtures/fleet/tod.json)"},
     "sky_qwantani_morning": {"candidates": ["qwantani_mid_morning_puresky"], "search": "", "format": "hdr", "_doc": "KRAKEN-1d sky test / time-of-day preset (engine/fixtures/fleet/tod.json)"},
+    "sky_lastfloor": {"candidates": ["kloofendal_48d_partly_cloudy_puresky"], "search": "", "format": "hdr", "_doc": "RIG-1 look-dev sky (THE LAST FLOOR, review/last-floor/rig1-sheet.png): the one HDRI of the sheet"},
     "sky_moonrise": {"candidates": ["qwantani_moonrise_puresky"], "search": "", "format": "hdr", "_doc": "KRAKEN-1d sky test / time-of-day preset (engine/fixtures/fleet/tod.json)"},
     "street_late": {
       "candidates": [
