@@ -20,6 +20,7 @@ export function resolveSubjects(T, SEA, FX, scene, names) {
     else if (n === 'kraken') objs = FX.kraken?.group && FX.kraken.group.visible !== false ? [FX.kraken.group] : null;
     else if (n.startsWith('knot:')) objs = [scene.getObjectByName('knot_' + n.slice(5))];
     else if (n.startsWith('rope:')) objs = [SEA.ropes?.[n.slice(5)]?.root];
+    else if (n === 'piece:drift') objs = [SEA.pieces?.drift?.ship?.group]; else if (n === 'piece:rope') objs = [SEA.pieces?.ropeRoot?.()];   // CAST-5 hook pieces (parts/seapieces.js)
     else if (n.startsWith('prop:')) objs = [scene.getObjectByName('deck_' + n.slice(5))];
     objs = (objs ?? []).filter(o => o && o.visible !== false);
     const b = objs.length ? box3(T, objs) : null; if (!b) { miss.push(n); continue; }

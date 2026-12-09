@@ -5,7 +5,7 @@
   searope-faces.png the 15 face close-ups; searope-phone390.png hero + sister + captain together (390 x 693)
   hero-closeup.png            hero head front / 3/4 / 3/4 (no hair / brow clipping check); gates.json (every gate, failures are listed, never hidden)
 usage: cast-join.py --dir renders/cj --out review/cast"""
-import argparse, json, os, glob, sys
+import re, argparse, json, os, glob, sys
 from PIL import Image, ImageDraw, ImageFont
 ap = argparse.ArgumentParser(); ap.add_argument('--dir', required=True); ap.add_argument('--out', required=True); ap.add_argument('--cast', default='cast/searope.json'); ap.add_argument('--prep', default='renders/castprep'); A = ap.parse_args()
 os.makedirs(A.out, exist_ok=True)
@@ -73,6 +73,12 @@ for i, s_ in enumerate(SLOTS):
 Fc.save(os.path.join(A.out, 'searope-faces.png'))
 ph = img('L_GROUP_phone')
 if ph: ph.save(os.path.join(A.out, 'searope-phone390.png'))
+EX = ['TODDLER', 'KID01', 'KID02', 'KID03']   # CAST-5 hook cast sheet: the toddler (R6 .55) + 3 kids (R6 .8) front | face, the same real deck
+Kd = Image.new('RGB', (1600, 600), (24, 24, 28)); d = ImageDraw.Draw(Kd); d.text((8, 4), 'SEA-ROPE CAST-5 hook cast: TODDLER (R6 child x0.55) + KID01-03 (child-scale crew x0.8), catalog pieces, front (top) / face (bottom)', fill=(255, 255, 255), font=FS)
+for i, s_ in enumerate(EX):
+    e_ = cast['CAST'].get(s_) or {}; x = i * 400; Kd.paste(tile(img(f'L_{s_}_front'), 396, 340, (0, 40, 540, 900)), (x + 2, 22)); Kd.paste(tile(img(f'L_{s_}_face'), 396, 200, (0, 200, 540, 760)), (x + 2, 366)); stamp(Kd, d, f'L_{s_}_front', x + 4, 346)
+    d.text((x + 4, 570), '%s x%s %s / %s' % (s_, (e_.get('preset') or {}).get('scale'), e_.get('head') or 'MISSING', e_.get('top') or 'MISSING'), fill=(255, 220, 90), font=FS)
+Kd.save(os.path.join(A.out, 'searope-kids.png'))
 hc = [img(n) for n in ('hero_head_front', 'hero_head_q34', 'hero_head_q34b')]
 if all(h is not None for h in hc):
     Hh = Image.new('RGB', (1500, 500), (24, 24, 28)); [Hh.paste(h.resize((500, 500)), (i * 500, 0)) for i, h in enumerate(hc)]; Hh.save(os.path.join(A.out, 'hero-closeup.png'))
@@ -90,7 +96,7 @@ for i in range(6):
 SS.save(os.path.join(A.out, 'sister-candidates.png'))
 # ---- C) gates (hard unless marked report) -----------------------------------------------------------------------------------------------------------------------------------
 AU = shard.get('_audit', {}); G = {}
-fr = [k for k in shard if k.startswith('L_')]; need = [f'L_{s_}_{k}' for s_ in SLOTS for k in ('front', 'q34', 'face')] + ['L_GROUP_phone', 'L_ALL_wide']
+fr = [k for k in shard if k.startswith('L_')]; need = [f'L_{s_}_{k}' for s_ in SLOTS for k in ('front', 'q34', 'face')] + [f'L_{s_}_front' for s_ in ('TODDLER', 'KID01', 'KID02', 'KID03')] + ['L_GROUP_phone', 'L_ALL_wide']
 srcneed = ['S_%02d_%s' % (r['n'], t) for r in rows if r.get('ok') for t in ('f', 'q')]
 G['frames_rendered'] = {'pass': all(shard.get(k, {}).get('rendered') for k in need + srcneed), 'missing': [k for k in need + srcneed if not shard.get(k, {}).get('rendered')], 'count': len(fr) + len([k for k in shard if k.startswith('S_')])}
 # asset_loaded: the hero fetch list, every store model, every strict build (deck frames, sources, audits): a missing id FAILS and is listed
@@ -148,7 +154,7 @@ for k in need:
     v = (shard.get(k) or {}).get('vis')
     if not v or not v.get('chosen'): vf[k] = 'no gate data: ' + str((v or {}).get('fails') or 'frame missing')[:160]
     elif not v.get('pass'): vf[k] = {'fails': v.get('fails'), 'chosen': v.get('chosen'), 'occluders': v['chosen'].get('occluders')}
-G['visibility'] = {'pass': not vf, 'fails': vf, 'rule': 'subject silhouette >= 25 % of the frame (>= 8 % for the whole-cast wide), >= 90 % unoccluded (rays through the silhouette pixels), camera >= 2 studs from all geometry; best of up to 4 candidate cameras per view'}
+G['visibility'] = {'pass': not vf, 'fails': vf, 'rule': 'single subject: silhouette >= 25 % of the frame (>= 8 % for the whole-cast wide), >= 90 % unoccluded, camera >= 2 studs from geometry; GROUP (phone-390 trio, owner 2026-12-09): combined silhouette >= 25 %, every FACE 100 % visible, each body >= 85 % unoccluded, nobody cut by the frame edge, staggered in depth (front / middle / back); best of up to 24 candidate cameras per view'}
 # CAST-4: the lean pose was DROPPED by the owner (no lean frame, so no rail gate); the sister is LOCKED (#1); the crew is a crew; the captain is unique
 SIS = cast['CAST'].get('SISTER') or {}
 G['sister_locked'] = {'pass': bool(SIS.get('locked')) and (SIS.get('preset') or {}).get('scale', 1) <= .85 + 1e-9 and bool(shard.get('C_SISTER_1', {}).get('rendered')), 'candidate': SIS.get('candidate'), 'scale': (SIS.get('preset') or {}).get('scale'), 'rule': 'owner pick #1 locked by id, scale 0.85'}
@@ -157,6 +163,14 @@ G['crew_heads'] = {'pass': C4.get('captain_hats_on_crew') == 0 and C4.get('heads
     'distinct': C4.get('heads_distinct'), 'plain_hats': C4.get('plain_hats'), 'kinds': C4.get('head_kinds'), 'rule': 'no skull tricorn / captain hat on the crew, 12 different heads, >= 4 kinds (bandana, headscarf, knit cap, sailor cap, messy hair), <= 2 small plain hats'}
 G['crew_tops'] = {'pass': C4.get('coats', 9) <= 3 and len({v for v in (C4.get('tops') or {}).values() if v}) >= 2 and all((C4.get('tops') or {}).values()), 'tops': C4.get('tops'), 'coats': C4.get('coats'), 'rule': 'vests, striped / plain work shirts; <= 3 coats'}
 G['crew_no_red'] = {'pass': not C4.get('red_garments') and bool(C4), 'red': C4.get('red_garments'), 'rule': 'no red / coral garment on the crew (the hero beanie is the only strong red)'}
+# CAST-5 (owner 2026-12-09): the crew are DECKHANDS: owner exclusions enforced upstream (cast-remix.py: name + pixel tests) and ASSERTED here on the final recipes; the pirate models' own parts are counted (report)
+BAD = re.compile(r'\btie\b|necktie|button|dress|formal|suit|office|logo|goggle|\bcat\b|ears?\b|neon|anime|baseball|snapback|trucker|uniform|polo', re.I)
+badr = {s_: [f"{k}: {v}" for k, v in (e.get('recipe') or {}).items() if k in ('shirt', 'hat', 'hair', 'extra') and v and BAD.search(str(v))] for s_, e in cast['CAST'].items() if s_.startswith('CREW')}; badr = {k: v for k, v in badr.items() if v}
+G['crew_deckhands'] = {'pass': not badr and bool(C4) and not C4.get('plain_hats'), 'bad_by_name': badr, 'plain_hats': C4.get('plain_hats'), 'excluded_by_owner': (C4.get('excluded_by_owner') or [])[:40], 'rule': 'no tie / button-down / dress shirt / logo / modern cap / goggles / neon hair / cat ears / bright yellow / red belt band on any crew recipe (name + pixel tests in cast-remix.py), no plain / modern caps'}
+G['crew_pirate_parts'] = {'pass': True, 'report': True, 'pool_tops': C4.get('pool_tops'), 'pool_hair_heads': C4.get('pool_heads'), 'pool_pants': C4.get('pool_pants'), 'rule': "report: how many crew wear the imported pirate models' OWN shirt / hair / pants (the owner asked for mainly pirate parts; a model's red belt band is rejected by the waist-band test)"}
+KC = {k: cast['CAST'].get(k) or {} for k in ('TODDLER', 'KID01', 'KID02', 'KID03')}
+G['hook_cast'] = {'pass': all('preset' in e and not e.get('missing') for e in KC.values()) and abs(((KC['TODDLER'].get('preset') or {}).get('scale') or 0) - .55) < .01 and all(abs(((KC[k].get('preset') or {}).get('scale') or 0) - .8) < .01 for k in ('KID01', 'KID02', 'KID03')) and all(shard.get(f'L_{k}_front', {}).get('rendered') for k in KC),
+    'missing': {k: e.get('missing') for k, e in KC.items() if e.get('missing') or 'preset' not in e}, 'rule': 'TODDLER = R6 child x0.55, KID01-03 = child-scale crew x0.8, real catalog pieces, strict, rendered on the real deck'}
 KM = cast['CAST'].get('KNOTMASTER') or {}
 G['captain_unique'] = {'pass': bool(KM.get('hat')) and KM.get('shirt') == KM.get('captain', {}).get('coatFrom', KM.get('shirt')) and bool(KM.get('coatFrom')) and not C4.get('captain_coat_on_crew') and any(w.get('kind') == 'sword' and not str(w.get('key')).startswith('MISSING') for w in KM.get('weapons') or []),
     'hat': (KM.get('hat') or {}).get('name'), 'coat': KM.get('shirt'), 'coat_on_crew': C4.get('captain_coat_on_crew'), 'rule': 'the only skull tricorn + feather, long teal coat from the pool (never on the crew), sword at rest'}

@@ -1173,7 +1173,19 @@
    "leather vest",
    "denim shirt",
    "canvas shirt",
-   "grey shirt"
+   "grey shirt",
+   "short black hair",
+   "brown messy hair",
+   "blonde hair",
+   "plain white shirt",
+   "plain tee",
+   "peasant shirt",
+   "fisherman sweater",
+   "tunic",
+   "patched shirt",
+   "linen shirt",
+   "grey wool beanie",
+   "cloth headband"
   ],
   "perKeyword": 8,
   "maxTris": 6000,
@@ -1256,6 +1268,66 @@
    {
     "id": 95545998207810,
     "why": "CAST-4 run 48230037893 lineup-c: red brand logo print"
+   },
+   {
+    "id": 2720960026,
+    "why": "CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): white button-down shirt"
+   },
+   {
+    "id": 11322415950,
+    "why": "CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): white button-down dress shirt"
+   },
+   {
+    "id": 9962464389,
+    "why": "CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): black shirt with a tie"
+   },
+   {
+    "id": 17636986879,
+    "why": "CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): white shirt with a tie"
+   },
+   {
+    "id": 100096346199802,
+    "why": "CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): grey uniform shirt with a belt buckle"
+   },
+   {
+    "id": 11913494240,
+    "why": "CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): dark button-down work shirt"
+   },
+   {
+    "id": 11524781811,
+    "why": "CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): beige button-down shirt"
+   },
+   {
+    "id": 17233778914,
+    "why": "CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): beanie with goggles"
+   },
+   {
+    "id": 17038813685,
+    "why": "CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): black cap with a logo (modern cap)"
+   },
+   {
+    "id": 16615420993,
+    "why": "CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): modern black cap"
+   },
+   {
+    "id": 76527548743414,
+    "why": "CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): black band cap (modern)"
+   },
+   {
+    "id": 18238547576,
+    "why": "CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): neon purple anime hair"
+   },
+   {
+    "id": 104323382225377,
+    "why": "CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): bright yellow bandana"
+   },
+   {
+    "id": 121542411482631,
+    "why": "CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): loud leopard-print bandana"
+   },
+   {
+    "id": 109426935515004,
+    "why": "CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): headscarf that renders as a beard shape under the face (misfit)"
    }
   ],
   "maxStriped": 4,

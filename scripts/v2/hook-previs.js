@@ -12,8 +12,9 @@ const EP = JSON.parse(readFileSync('stories/sea-rope/episode.json', 'utf8')), HS
 // the episode world WITHOUT its flight rail / shot list (the shot kit is the camera here); the cast: store6, strict (a missing asset FAILS), open spots, the sister on her ship, no stand-ins
 const {seaFlights, shots, ...world} = EP; void seaFlights; void shots;
 const spec = {...world, labels: false, shots: [{id: 'S1', at: 0, move: 'static-drift', duration: EP.end, from: {position: [0, 70, 20], target: [0, 0, -300], fov: 70}, size: 'wide', see: []}],
-  seaCast: {kit: 'store6', strict: true, open: true, yaw: 180, onShip: {SISTER: 'nb'}, hideStandIns: true}};
-const tasks = HS.rows.flatMap(r => r.variants.map((v, k) => ({id: `R${String(r.row).padStart(2, '0')}${'abc'[k]}`, row: r.row, k, t: r.t, light: r.light, v})));
+  seaCast: {kit: 'store6', strict: true, open: true, yaw: 180, onShip: {SISTER: 'nb'}, hideStandIns: true, extras: ['TODDLER', 'KID01', 'KID02', 'KID03']}, seaPieces: {}};   // CAST-5: child-scale cast + the hook pieces; the deck's adult blindfolds go (the blindfolded KIDS replace them)
+spec.deck = (EP.deck ?? []).filter(d => d.prop !== 'blindfold');
+const tasks = HS.rows.flatMap(r => r.variants.map((v, k) => ({id: `R${String(r.row).padStart(2, '0')}${'abc'[k]}`, row: r.row, k, t: r.t, light: r.light, pieces: r.pieces ?? 'none', v})));
 const mine = tasks.filter((x, i) => i % sn === si && (!only.length || only.includes(x.id)));
 mkdirSync(out, {recursive: true}); mkdirSync('stories/sea-rope/smoke', {recursive: true});
 const rel = `stories/sea-rope/smoke/hp-${si}.json`; writeFileSync(rel, JSON.stringify(spec));
@@ -24,13 +25,13 @@ try {
   await p.goto(`${server.url}/engine/episode.html?spec=${encodeURIComponent(rel)}&aa=0`); await p.waitForFunction(() => window.__episode, null, {timeout: 900000});
   castRep = await p.evaluate(() => { const c = window.__episode.sea?.cast; return c ? {errors: c.errors, assetFails: c.assetFails ?? null, onShip: c.onShip ?? null, standInsHidden: c.standInsHidden ?? null} : null; });
   const shoot = async q => { const fps = EP.fps ?? 60, n = Math.round(q.t * fps);
-    await p.evaluate(([id, v, light]) => { window.__episode.sea.viewOverride = {t0: 0, cam: {id, light, azOff: 55, shot: v}}; }, [q.id, q.v, q.light]);
+    await p.evaluate(([id, v, light, pc]) => { window.__episode.sea.pieces?.set(pc); window.__episode.sea.viewOverride = {t0: 0, cam: {id, light, azOff: 55, shot: v}}; }, [q.id, q.v, q.light, q.pieces]);
     const r = await p.evaluate(([n, w, h]) => window.__episode.renderFrameSea(n, w, h), [n, W, H]);
     return {r, png: Buffer.from((await p.evaluate(() => document.querySelector('canvas').toDataURL('image/png'))).split(',')[1], 'base64')}; };
   if (mine.length) { try { await shoot(mine[0]); } catch {} }   // warm-up (HDRI / env load), the same in every shard
   for (const q of mine) { let shot = null;
     try { const {r, png} = await shoot(q); writeFileSync(`${out}/${q.id}.png`, png); shot = await p.evaluate(id => window.__episode.sea.shots?.[id] ?? null, q.id);
-      res[q.id] = {row: q.row, v: 'abc'[q.k], t: q.t, light: q.light, type: q.v.type, rendered: png.length > W * H / 80, bytes: png.length, ms: Math.round(r.ms), shot}; }
+      res[q.id] = {row: q.row, v: 'abc'[q.k], t: q.t, light: q.light, type: q.v.type, pieces: q.pieces, pieceRep: await p.evaluate(() => ({errors: window.__episode.sea.pieces?.errors ?? null, report: window.__episode.sea.pieces?.report ?? null})), rendered: png.length > W * H / 80, bytes: png.length, ms: Math.round(r.ms), shot}; }
     catch (e) { shot = await p.evaluate(id => window.__episode.sea?.shots?.[id] ?? null, q.id).catch(() => null); res[q.id] = {row: q.row, v: 'abc'[q.k], t: q.t, light: q.light, type: q.v.type, rendered: false, error: String(e.message).slice(0, 300), shot}; }
     console.log(q.id, res[q.id].rendered ? 'rendered' : 'NOT rendered', JSON.stringify({pass: shot?.pass, fails: shot?.fails, m: shot?.m && {sil: shot.m.sil, unocc: shot.m.unocc, clear: shot.m.clear, anchorH: shot.m.anchorH}, error: res[q.id].error}).slice(0, 600)); }
 } catch (e) { errors.push('page: ' + String(e.message).slice(0, 300)); }

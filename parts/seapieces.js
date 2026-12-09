@@ -11,7 +11,7 @@ import {samplePose, applyPoseSample} from '../engine/poses.js';
 const PI = Math.PI, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = x => (x = clamp(x), x * x * (3 - 2 * x));
 export const PRESETS = {
   none: {},
-  drift: {drift: {t0: 0, dur: 6, dist: 170, release: .3}},
+  drift: {drift: {t0: 0, dur: 4.6, dist: 220, release: .3}},
   handRope: {hold: {actor: 'HERO', to: 'SISTER', slack: .35}},
   toddler: {tug: {actor: 'TODDLER', slack: .04}},
   cheer: {cheer: {ids: ['KID01', 'KID02', 'KID03', 'TODDLER', 'CREW10', 'CREW11'], slack: .12}},
@@ -65,6 +65,7 @@ export async function mountPieces(T, FX, SEA, spec) {
   const handW = (id, side) => { const o = mark(id, side); return o ? o.getWorldPosition(new T.Vector3()).toArray() : null; };
   const railPt = (S, from) => { const side = Math.sign(S.group.worldToLocal(from.clone()).x) || 1, r = C.railAt(S.md, 0, side); const lp = r ? new T.Vector3(r.x, r.y ?? S.md.deckY + 2.8, r.z) : new T.Vector3(side * 5, S.md.deckY + 2.8, 0); return S.group.localToWorld(lp).toArray(); };
 
+  P.ropeRoot = () => (ropes[0]?.g.visible ? ropes[0].g : null);   // the piece rope as a shot subject ('piece:rope')
   P.set = name => { reset(); P.state = name; const d = PRESETS[name]; if (!d) { err('piece: unknown state ' + name); return P; }
     if (d.drift) { const out = C.ships.filter(s => s !== C.hero && s !== C.nb); if (!out.length) { err('drift: no other ship'); return P; }
       const cen = C.ships.reduce((a, s) => a.add(s.group.position.clone()), new T.Vector3()).multiplyScalar(1 / C.ships.length);

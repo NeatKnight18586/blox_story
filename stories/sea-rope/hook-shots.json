@@ -1,20 +1,20 @@
 {
- "_doc": "HOOK PREVIS (PICTURE_LOCK F1-F4 = rows 1-18): one SHOT KIT shot per variant (engine/shotkit.js via parts/seashot.js), 3 variants per row (angle / framing), rendered at the row SYNC word (row 1 = frame 0). gap = the PREFLIGHT (LESSONS 6): a MUST SEE the engine cannot show today without a new kit; such a row FAILS (no stand-in) and stops the animatic.",
+ "_doc": "HOOK PREVIS (PICTURE_LOCK F1-F4 = rows 1-18): one SHOT KIT shot per variant (engine/shotkit.js via parts/seashot.js), 3 variants per row (angle / framing), rendered at the row SYNC word (row 1 = frame 0). CAST-5: rows 2, 3, 6, 7, 10, 18 now use a HOOK PIECE (`pieces` = a state of parts/seapieces.js PRESETS, set per variant). gap = the PREFLIGHT (LESSONS 6): a MUST SEE the engine cannot show today without a new kit; such a row FAILS (no stand-in) and stops the animatic.",
  "rows": [
   {"row": 1, "t": 0.0, "light": "dusk", "must": "tentacle lifts one taut ROPE (frame 0 = F1, horizon clue lights)", "gap": null, "variants": [
    {"type": "DRONE_WIDE", "subjects": ["kraken", "ship:hero"], "anchor": "HERO", "angle": {"yaw": 25, "el": 30}, "move": {"kind": "rise"}, "beat": "spectacle", "dur": 2.5},
    {"type": "DRONE_WIDE", "subjects": ["kraken", "ship:hero", "ship:nb"], "anchor": "HERO", "angle": {"yaw": -30, "el": 42}, "move": {"kind": "rise"}, "beat": "spectacle", "dur": 2.5},
    {"type": "DRONE_WIDE", "subjects": ["kraken", "ship:nb"], "anchor": "SISTER", "angle": {"yaw": 0, "el": 28}, "move": {"kind": "rise"}, "beat": "spectacle", "dur": 2.5}
   ]},
-  {"row": 2, "t": 3.76, "light": "dusk", "must": "slack rope, a ship drifts into the fog, GONE", "gap": "no ship-drift kit (ships only bob) and no slack state on the fleet ropes", "variants": [
-   {"type": "GROUP", "subjects": ["HERO", "SISTER"], "angle": {"yaw": 30, "el": 10}, "move": {"kind": "drift"}, "beat": "story", "dur": 2.5},
-   {"type": "CLOSE", "subjects": ["HERO"], "angle": {"yaw": 20, "el": 4}, "move": {"kind": "push"}, "beat": "story", "dur": 2.5},
-   {"type": "TOPDOWN", "subjects": ["ship:hero", "ship:nb"], "move": {"kind": "rise"}, "beat": "spectacle", "dur": 2.5}
+  {"row": 2, "t": 3.76, "light": "dusk", "must": "slack rope, a ship drifts into the fog, GONE", "gap": null, "pieces": "drift", "variants": [
+   {"type": "DRONE_WIDE", "subjects": ["piece:drift", "piece:rope"], "anchor": "HERO", "angle": {"yaw": 25, "el": 30}, "move": {"kind": "rise"}, "beat": "spectacle", "dur": 2.5},
+   {"type": "DRONE_WIDE", "subjects": ["piece:drift"], "anchor": "SISTER", "angle": {"yaw": -30, "el": 22}, "move": {"kind": "drift"}, "beat": "spectacle", "dur": 2.5},
+   {"type": "TOPDOWN", "subjects": ["piece:drift", "piece:rope"], "anchor": "HERO", "move": {"kind": "rise"}, "beat": "spectacle", "dur": 2.5}
   ]},
-  {"row": 3, "t": 6.0, "light": "dusk", "must": "the hero at his rail, the rope in his hand runs to his sister's ship, ROPE", "gap": "no rope from the hero's hand to the sister's ship (fleet ropes run rail to rail; no hand-hold)", "variants": [
-   {"type": "CLOSE", "subjects": ["HERO"], "angle": {"yaw": 25, "el": 4}, "move": {"kind": "push"}, "beat": "story", "dur": 2.5},
-   {"type": "GROUP", "subjects": ["HERO", "SISTER"], "angle": {"yaw": -25, "el": 12}, "move": {"kind": "push"}, "beat": "story", "dur": 2.5},
-   {"type": "CLOSE", "subjects": ["HERO"], "angle": {"yaw": -30, "el": 8}, "move": {"kind": "push"}, "beat": "story", "dur": 2.5}
+  {"row": 3, "t": 6.0, "light": "dusk", "must": "the hero at his rail, the rope in his hand runs to his sister's ship, ROPE", "gap": null, "pieces": "handRope", "variants": [
+   {"type": "GROUP", "subjects": ["HERO", "piece:rope"], "angle": {"yaw": 25, "el": 10}, "move": {"kind": "push"}, "beat": "story", "dur": 2.5},
+   {"type": "GROUP", "subjects": ["HERO", "piece:rope"], "angle": {"yaw": -30, "el": 18}, "move": {"kind": "push"}, "beat": "story", "dur": 2.5},
+   {"type": "DRONE_WIDE", "subjects": ["HERO", "SISTER", "piece:rope"], "anchor": "HERO", "angle": {"yaw": 30, "el": 28}, "move": {"kind": "rise"}, "beat": "spectacle", "dur": 2.5}
   ]},
   {"row": 4, "t": 8.84, "light": "dusk", "must": "the SPIRAL fleet: 3-4 ropes per ship, gangplanks, washing lines", "gap": null, "variants": [
    {"type": "DRONE_WIDE", "subjects": ["fleet"], "anchor": "HERO", "angle": {"yaw": 20, "el": 35}, "move": {"kind": "rise"}, "beat": "spectacle", "dur": 2.5},
@@ -26,15 +26,15 @@
    {"type": "GROUP", "subjects": ["prop:babyNet", "HERO"], "angle": {"yaw": 30, "el": 15}, "move": {"kind": "drift"}, "beat": "story", "dur": 2.5},
    {"type": "DETAIL", "subjects": ["prop:babyNet"], "angle": {"yaw": -35, "el": 35}, "move": {"kind": "push"}, "beat": "story", "dur": 2.5}
   ]},
-  {"row": 6, "t": 11.88, "light": "dusk", "must": "a toddler tugs a rope, TIGHT", "gap": "no toddler in the cast (the sister is the only child)", "variants": [
-   {"type": "CLOSE", "subjects": ["SISTER"], "angle": {"yaw": 20, "el": 4}, "move": {"kind": "push"}, "beat": "story", "dur": 2.5},
-   {"type": "GROUP", "subjects": ["SISTER", "HERO"], "angle": {"yaw": 30, "el": 10}, "move": {"kind": "drift"}, "beat": "story", "dur": 2.5},
-   {"type": "CLOSE", "subjects": ["SISTER"], "angle": {"yaw": -25, "el": 8}, "move": {"kind": "push"}, "beat": "story", "dur": 2.5}
+  {"row": 6, "t": 11.88, "light": "dusk", "must": "a toddler tugs a rope, TIGHT", "gap": null, "pieces": "toddler", "variants": [
+   {"type": "CLOSE", "subjects": ["TODDLER"], "angle": {"yaw": 20, "el": 4}, "move": {"kind": "push"}, "beat": "story", "dur": 2.5},
+   {"type": "GROUP", "subjects": ["TODDLER", "piece:rope"], "angle": {"yaw": 30, "el": 10}, "move": {"kind": "drift"}, "beat": "story", "dur": 2.5},
+   {"type": "GROUP", "subjects": ["TODDLER", "HERO"], "angle": {"yaw": -25, "el": 14}, "move": {"kind": "push"}, "beat": "story", "dur": 2.5}
   ]},
-  {"row": 7, "t": 14.32, "light": "dusk", "must": "two ships pull together, families cheering, rope tied, TOGETHER", "gap": "no families on the other ships (stand-ins hidden, LESSONS 5) and no cheer pose", "variants": [
+  {"row": 7, "t": 14.32, "light": "dusk", "must": "two ships pull together, families cheering, rope tied, TOGETHER", "gap": null, "pieces": "cheer", "variants": [
    {"type": "DRONE_WIDE", "subjects": ["ship:hero", "ship:nb"], "anchor": "HERO", "angle": {"yaw": 30, "el": 32}, "move": {"kind": "rise"}, "beat": "spectacle", "dur": 2.5},
-   {"type": "DRONE_WIDE", "subjects": ["ship:hero", "ship:nb"], "anchor": "SISTER", "angle": {"yaw": -30, "el": 28}, "move": {"kind": "rise"}, "beat": "spectacle", "dur": 2.5},
-   {"type": "GROUP", "subjects": ["CREW01", "CREW02", "CREW03"], "angle": {"yaw": 20, "el": 8}, "move": {"kind": "drift"}, "beat": "story", "dur": 2.5}
+   {"type": "DRONE_WIDE", "subjects": ["ship:nb", "piece:rope"], "anchor": "SISTER", "angle": {"yaw": -30, "el": 28}, "move": {"kind": "rise"}, "beat": "spectacle", "dur": 2.5},
+   {"type": "GROUP", "subjects": ["KID01", "KID02", "TODDLER"], "angle": {"yaw": 20, "el": 14}, "move": {"kind": "drift"}, "beat": "story", "dur": 2.5}
   ]},
   {"row": 8, "t": 16.56, "light": "dusk", "must": "the soup pot slides along the washing LINE", "gap": null, "variants": [
    {"type": "DETAIL", "subjects": ["prop:soupPot"], "angle": {"yaw": 25, "el": 20}, "move": {"kind": "drift"}, "beat": "story", "dur": 2.5},
@@ -46,10 +46,10 @@
    {"type": "GROUP", "subjects": ["KNOTMASTER", "HERO"], "angle": {"yaw": -25, "el": 10}, "move": {"kind": "push"}, "beat": "story", "dur": 2.5},
    {"type": "DRONE_WIDE", "subjects": ["ship:hero"], "anchor": "HERO", "angle": {"yaw": 30, "el": 35}, "move": {"kind": "rise"}, "beat": "spectacle", "dur": 2.5}
   ]},
-  {"row": 10, "t": 20.08, "light": "dusk", "must": "BLINDFOLDED kids tie perfect knots, hands fill the frame", "gap": "the blindfolded \"kids\" are adult crew (no kid cast besides the sister)", "variants": [
-   {"type": "GROUP", "subjects": ["CREW01", "CREW02", "CREW03"], "angle": {"yaw": 20, "el": 8}, "move": {"kind": "drift"}, "beat": "story", "dur": 2.5},
-   {"type": "CLOSE", "subjects": ["CREW01"], "angle": {"yaw": 20, "el": 4}, "move": {"kind": "push"}, "beat": "story", "dur": 2.5},
-   {"type": "GROUP", "subjects": ["CREW02", "CREW03"], "angle": {"yaw": -25, "el": 10}, "move": {"kind": "push"}, "beat": "story", "dur": 2.5}
+  {"row": 10, "t": 20.08, "light": "dusk", "must": "BLINDFOLDED kids tie perfect knots, hands fill the frame", "gap": null, "pieces": "blind", "variants": [
+   {"type": "GROUP", "subjects": ["KID01", "KID02", "KID03"], "angle": {"yaw": 20, "el": 12}, "move": {"kind": "drift"}, "beat": "story", "dur": 2.5},
+   {"type": "CLOSE", "subjects": ["KID01"], "angle": {"yaw": 20, "el": 4}, "move": {"kind": "push"}, "beat": "story", "dur": 2.5},
+   {"type": "GROUP", "subjects": ["KID02", "KID03"], "angle": {"yaw": -25, "el": 14}, "move": {"kind": "push"}, "beat": "story", "dur": 2.5}
   ]},
   {"row": 11, "t": 21.44, "light": "dusk", "must": "ECU the hero's lumpy knot fills the frame, WORST", "gap": null, "variants": [
    {"type": "DETAIL", "subjects": ["knot:k_lumpy"], "angle": {"yaw": 20, "el": 30}, "move": {"kind": "push"}, "beat": "story", "dur": 2.5},
@@ -86,10 +86,10 @@
    {"type": "GROUP", "subjects": ["HERO", "KNOTMASTER"], "angle": {"yaw": 25, "el": 10}, "move": {"kind": "drift"}, "beat": "story", "dur": 2.5},
    {"type": "DETAIL", "subjects": ["rope:r_tw2"], "angle": {"yaw": -30, "el": 35}, "framing": {"fill": 0.5}, "move": {"kind": "drift"}, "beat": "story", "dur": 2.5}
   ]},
-  {"row": 18, "t": 31.036, "light": "night", "must": "his smile in his hammock, \"Still TIED.\"", "gap": "no lying / hammock pose for the hero (he can only stand)", "variants": [
-   {"type": "CLOSE", "subjects": ["HERO"], "angle": {"yaw": 20, "el": 4}, "move": {"kind": "push"}, "beat": "story", "dur": 2.5},
-   {"type": "CLOSE", "subjects": ["HERO"], "angle": {"yaw": -25, "el": 8}, "move": {"kind": "push"}, "beat": "story", "dur": 2.5},
-   {"type": "GROUP", "subjects": ["HERO", "prop:hammock"], "angle": {"yaw": 30, "el": 15}, "move": {"kind": "drift"}, "beat": "story", "dur": 2.5}
+  {"row": 18, "t": 31.036, "light": "night", "must": "his smile in his hammock, \"Still TIED.\"", "gap": null, "pieces": "hammock", "variants": [
+   {"type": "CLOSE", "subjects": ["HERO"], "angle": {"yaw": 20, "el": 55}, "move": {"kind": "push"}, "beat": "story", "dur": 2.5},
+   {"type": "CLOSE", "subjects": ["HERO"], "angle": {"yaw": -25, "el": 42}, "move": {"kind": "push"}, "beat": "story", "dur": 2.5},
+   {"type": "GROUP", "subjects": ["HERO", "prop:hammock"], "angle": {"yaw": 30, "el": 38}, "move": {"kind": "drift"}, "beat": "story", "dur": 2.5}
   ]}
  ]
 }

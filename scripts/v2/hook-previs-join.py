@@ -38,11 +38,13 @@ for row in HS['rows']:
             a = np.asarray(im, dtype=np.float32) / 255; L = .299 * a[..., 0] + .587 * a[..., 1] + .114 * a[..., 2]; luma, spread = float(L.mean()), float(L.std())
             if luma < .06 or spread < .03: fails.append('black / empty frame (luma %.2f, spread %.2f)' % (luma, spread))
             elif not (LUMA[0] <= luma <= LUMA[1]): fails.append('V1 luma %.2f outside %.2f-%.2f' % (luma, *LUMA))
+        pe = ((r.get('pieceRep') or {}).get('errors')) or []
+        if pe: fails += ['hook piece: ' + e_ for e_ in pe]   # a piece that could not be built is a FAIL naming it (never a stand-in)
         if not sh: fails.append('no shot-kit report')
         elif not sh.get('pass'): fails += sh.get('fails') or ['shot gate failed']
         V[vid] = {'row': row['row'], 'v': 'abc'[k], 'type': v['type'], 'subjects': v['subjects'], 'anchor': v.get('anchor'), 'angle': v.get('angle'), 'move': (v.get('move') or {}).get('kind'), 'beat': v.get('beat'),
                   'size': size_of(r, v), 'luma': None if luma is None else round(luma, 3), 'sil': m.get('sil'), 'unocc': m.get('unocc'), 'clear': m.get('clear'), 'anchorH': m.get('anchorH'), 'chars': m.get('chars'),
-                  'slide': (sh.get('solve') or {}).get('slide'), 'pass': not fails, 'fails': fails, 'score': (sh.get('score') or 0) + (1 if not fails else 0)}
+                  'slide': (sh.get('solve') or {}).get('slide'), 'group': ([{'id': e_['id'], 'face': e_.get('face'), 'body': e_.get('unocc'), 'cut': e_.get('cut')} for e_ in (m.get('each') or [])] if sh.get('group') else None), 'depths': m.get('depths') if sh.get('group') else None, 'pieces': r.get('pieces'), 'pieceReport': (r.get('pieceRep') or {}).get('report'), 'pass': not fails, 'fails': fails, 'score': (sh.get('score') or 0) + (1 if not fails else 0)}
 # auto-pick (the same rule as engine/shotkit.js pickVariants): the best passing variant whose size differs from the previous pick
 picks, prev = [], None
 for row in HS['rows']:
@@ -82,6 +84,7 @@ for pi, pg in enumerate(pages):
         lines = ['ROW %d  pick %s  %s %s  %s' % (p['row'], p['pick'], v['type'], v['size'], 'PASS' if p['pass'] else 'FAIL'), 'subjects: ' + ', '.join(v['subjects']) + (('  anchor ' + v['anchor']) if v['anchor'] else ''),
                  'move %s  yaw %s el %s' % (v['move'], (v['angle'] or {}).get('yaw'), (v['angle'] or {}).get('el')),
                  'sil %s  unocc %s  clear %s  luma %s' % (*(('%.0f%%' % (100 * v[k])) if isinstance(v[k], (int, float)) else '-' for k in ('sil', 'unocc')), v['clear'], v['luma']),
+                 ('GROUP RULE: ' + ' '.join('%s face %.0f%% body %.0f%%%s' % (e_['id'], 100 * (e_['face'] or 0), 100 * (e_['body'] or 0), ' CUT' if e_['cut'] else '') for e_ in v['group']) + ' depth ' + str(v['depths'])) if v['group'] else 'piece: ' + str(v['pieces']),
                  ('anchor %.0f%% of height' % (100 * v['anchorH'])) if isinstance(v['anchorH'], (int, float)) else ('chars ' + ', '.join('%s %.0f%%' % (n, 100 * h) for n, h in (v['chars'] or {}).items()))]
         lines += ['VO: ' + s for s in wrap(VO.get(p['row'], ''), 70)][:2] + ['MUST SEE: ' + s for s in wrap(row['must'], 62)][:3] + ['! ' + s for w in p['why'] for s in wrap(w, 70)][:5]
         for k, s in enumerate(lines): d.text((tx, ty + k * 16), s, fill=col if k == 0 or s.startswith('!') else (230, 230, 230), font=FS)

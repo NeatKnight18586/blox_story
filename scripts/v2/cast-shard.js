@@ -12,20 +12,22 @@ const A = process.argv.slice(2), arg = (k, d) => { const i = A.indexOf('--' + k)
 const out = arg('out', 'renders/cast'), W = +arg('w', 540), H = +arg('h', 960), [si, sn] = arg('shard', '0/1').split('/').map(Number), only = arg('only', '').split(',').filter(Boolean);
 const OC0 = {sea: 'calm', fft: {bake: 'renders/cache/ocean/fft-7'}, maxLanterns: 64, look: {sat: .62, palette: 'volze', sea1e: true}};
 const spec = (extra = {}) => ({slug: 'sea-cast', fps: 30, format: 8, labels: false, world: 'stories/sea-rope/world.js', look: 'day', end: 3, cast: {}, shots: [{id: 'S1', at: 0, move: 'static-drift', duration: 3, from: {position: [0, 70, 20], target: [0, 0, -300], fov: 70}, size: 'wide', see: []}], ...extra});
-const SLOTS = ['HERO', 'SISTER', 'CREW01', 'CREW02', 'KNOTMASTER', ...Array.from({length: 12 - 2}, (_, i) => 'CREW' + String(i + 3).padStart(2, '0'))];
+const EX = ['TODDLER', 'KID01', 'KID02', 'KID03'];   // CAST-5 hook cast (child-scale: R6 .55 / .8); appended to the hero crew AFTER the 15 slots (seaCast.extras)
+const SLOTS = ['HERO', 'SISTER', 'CREW01', 'CREW02', 'KNOTMASTER', ...Array.from({length: 12 - 2}, (_, i) => 'CREW' + String(i + 3).padStart(2, '0')), ...EX];
 const PR = ['HERO', 'SISTER', 'KNOTMASTER'], isPr = id => PR.includes(id);
 // CAST-3 1: every lineup view is a GATED camera (parts/seagate.js through parts/seawire.js cam.gate): up to 4 candidate cameras with a free sight line + 2 studs of clearance, each MEASURED (silhouette >= 25 %,
 // >= 90 % unoccluded by rays through the silhouette pixels, clearance), the best kept, every number reported (shard.json `vis` -> the join's visibility gate). Characters stand on OPEN deck spots (seaCast.open:
 // a clear 3 x 3 stud footprint). `clear` (the old single sight-line push) is not used: the gate replaces it.
-const SCALE = {HERO: 1, SISTER: .85, KNOTMASTER: 1.08};
+const SCALE = {HERO: 1, SISTER: .85, KNOTMASTER: 1.08, TODDLER: .55, KID01: .8, KID02: .8, KID03: .8};
 const cam = (id, kind, o = {}) => { const k = SLOTS.indexOf(id), pr = isPr(id), sc = SCALE[id] ?? 1, c = {on: 'crew', k, light: 'dusk', azOff: 55, id: o.id, gate: {subjects: [k], rule: 'principal', n: pr ? 8 : 4}};   // CAST-4: principals get 8 candidate cameras (the sister's 3/4 had none 2 studs clear among 4)
+  if (EX.includes(id)) return kind === 'face' ? {...c, yaw: 180, dist: 5.6 * sc, el: 3, up: 4.6 * sc, fov: 28, turn: -10} : {...c, yaw: 180, dist: 9 * sc, el: 4, up: 3.3 * sc, fov: 36, turn: kind === 'q34' ? -38 : 0};   // CAST-5: children: the camera scales with them
   if (kind === 'front') return pr ? {...c, yaw: 180, dist: 11.5 * sc, el: 5, up: 3.3 * sc, fov: 38, turn: 0} : {...c, yaw: 180, dist: 9, el: 4, up: 3.5, fov: 36, turn: 0};
   if (kind === 'q34') return pr ? {...c, yaw: 180, dist: 11.5 * sc, el: 6, up: 3.3 * sc, fov: 38, turn: -38} : {...c, yaw: 180, dist: 9, el: 5, up: 3.5, fov: 36, turn: -38};
   return {...c, yaw: 180, dist: 5.6 * sc, el: 3, up: 4.6 * sc, fov: 28, turn: -10}; };   // face close-up
 const FR = [];
 // CAST-2: the store6 kit (genuine R6, strict: a missing asset is a hard FAIL naming its ids), actors turned to the camera (yaw 180: CAST-1 showed their backs), the captain's named poses
 const CAPPOSE = {front: 'stand', q34: 'hatTip', face: 'stand'}, SC = (x = {}) => ({kit: 'store6', strict: true, open: true, yaw: 180, ...x});
-for (const id of SLOTS) for (const kind of ['front', 'q34', 'face']) FR.push({id: `L_${id}_${kind}`, char: id, frame: 20, spec: spec({seaCast: SC({only: [id], ...(id === 'KNOTMASTER' ? {poses: {KNOTMASTER: CAPPOSE[kind]}} : {})}), fleet: {cam: cam(id, kind, {id: `L_${id}_${kind}`})}})});
+for (const id of SLOTS) for (const kind of ['front', 'q34', 'face']) FR.push({id: `L_${id}_${kind}`, char: id, frame: 20, spec: spec({seaCast: SC({only: [id], ...(EX.includes(id) ? {extras: EX} : {}), ...(id === 'KNOTMASTER' ? {poses: {KNOTMASTER: CAPPOSE[kind]}} : {})}), fleet: {cam: cam(id, kind, {id: `L_${id}_${kind}`})}})});
 // CAST-4 (owner): the captain's lean pose is DROPPED (no lean frame)
 // phone-390: hero + sister + captain with the GROUP VISIBILITY RULE (owner 2026-12-09; engine/shotkit.js groupRule): combined silhouette >= 25 %, every face 100 %, each body >= 85 %, nobody cut by the frame edge, staggered in
 // depth (front / middle / back); the camera is searched front-only with higher elevations (a staggered group fills a tall 9:16 frame from above)
