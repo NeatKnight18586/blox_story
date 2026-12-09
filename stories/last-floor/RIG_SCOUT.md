@@ -4,6 +4,9 @@ Goal: reusable rigs for the beanstalk and the cloud giant, under the locked look
 ## Pitch decisions recorded (Mark, 2026-12-09)
 Rule line approved · tyrant = **Crest** · tiers = clouds (Roots / Mist / Rain / White / Gold / Last Floor) · title = #1 "Beanstalk World… but I'm Scared of Heights" (Claude's pick; no title had been marked as recommended, so Mark can swap).
 
+## APPROVED (Mark, 2026-12-09): A (kraken arm rig → beanstalk) and B (MakeHuman CC0 old man → cloud giant).
+GUARDRAIL (owner IP rule, LESSONS 18): the giant must NOT look like the giants of any Jack and the Beanstalk film (e.g. Jack the Giant Slayer, 2013) or any other film/TV giant. Do not use film stills or film designs as references. The design target is our own: one calm, elderly, cloud-pale giant with a soft grey beard, tired, patient eyes and mist at the edges. No warts, rotten teeth, armour, crown, two heads or snarling. The look-dev sheet is judged against this line, not against any movie.
+
 ## A. Beanstalk → REUSE THE KRAKEN ARM RIG (recommended)
 - **What:** stand one kraken tentacle up and dress it as a plant. `parts/kraken.js` already sweeps a cross-section along the 17-bone chain from "Octopus rig" by Dirk.z (CC-BY-4.0, already in `assets/creatures/octopus_rig`, already credited). The kraken itself is not reused: no suckers, no eye, no skin.
 - **Why it fits the story:** the kit's motion params are the story's clues.
