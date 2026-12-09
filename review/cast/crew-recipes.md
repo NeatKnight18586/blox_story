@@ -19,4 +19,4 @@ Pool: 10 models, 9 shirts, 9 pants, 7 hats, 1 hairs, 5 face pieces, 0 weapons. A
 | CREW11 | 970817782 from #13 | 11316978 from #5 | PirateHat from #8 | - | - | - | #E0AC69 | worried |
 | CREW12 | 169978193 from #9 | 169978310 from #10 | PirateHat from #8 | - | EyePatch from #10 | - | #F1C27D | smug |
 
-Notes: sister: only 3 of 6 candidate outfits found; crew: weapon s24059013_2 (Handle) kept off: not elongated (block-like, [1.04, 1.17, 2.38]); crew: red shirt 467720337 (Clothing, #3b1f28) kept off the crew (the hero's red beanie is the only strong red); crew: red pants 467720539 (Clothing, #753a34) kept off the crew (the hero's red beanie is the only strong red); crew: big / captain hat s10483006031_2 Captain's Tricorn kept off the crew
+Notes: crew: weapon s24059013_2 (Handle) kept off: not elongated (block-like, [1.04, 1.17, 2.38]); crew: red shirt 467720337 (Clothing, #3b1f28) kept off the crew (the hero's red beanie is the only strong red); crew: red pants 467720539 (Clothing, #753a34) kept off the crew (the hero's red beanie is the only strong red); crew: big / captain hat s10483006031_2 Captain's Tricorn kept off the crew

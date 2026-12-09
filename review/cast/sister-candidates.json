@@ -3,10 +3,10 @@
   {
    "n": 1,
    "shirt": {
-    "id": 133978763695084,
-    "name": "Cute shirt \u2661 ",
-    "hex": "#d9a98b",
-    "link": "https://www.roblox.com/catalog/133978763695084"
+    "id": 112556484120874,
+    "name": "Girl t shirt",
+    "hex": "#47352e",
+    "link": "https://www.roblox.com/catalog/112556484120874"
    },
    "pants": {
     "id": 15785072199,
@@ -23,10 +23,10 @@
   {
    "n": 2,
    "shirt": {
-    "id": 1370589751,
-    "name": "Hoodie Girl",
-    "hex": "#c1c1be",
-    "link": "https://www.roblox.com/catalog/1370589751"
+    "id": 133978763695084,
+    "name": "Cute shirt \u2661 ",
+    "hex": "#d9a98b",
+    "link": "https://www.roblox.com/catalog/133978763695084"
    },
    "pants": {
     "id": 5134500102,
@@ -43,10 +43,30 @@
   {
    "n": 3,
    "shirt": {
-    "id": 15409113851,
-    "name": "Hoodie Girl",
-    "hex": "#969496",
-    "link": "https://www.roblox.com/catalog/15409113851"
+    "id": 6193679303,
+    "name": "pastel shirt ",
+    "hex": "#ffd3f8",
+    "link": "https://www.roblox.com/catalog/6193679303"
+   },
+   "pants": {
+    "id": 1800143972,
+    "name": "Girl T shirt",
+    "hex": "#363346",
+    "link": "https://www.roblox.com/catalog/1800143972"
+   },
+   "hair": {
+    "id": 128969661862452,
+    "name": "Accessory (pigtails)",
+    "link": "https://www.roblox.com/catalog/128969661862452"
+   }
+  },
+  {
+   "n": 4,
+   "shirt": {
+    "id": 78907296160522,
+    "name": "pastel shirt",
+    "hex": "#e7dbcf",
+    "link": "https://www.roblox.com/catalog/78907296160522"
    },
    "pants": {
     "id": 7206402973,
@@ -55,9 +75,49 @@
     "link": "https://www.roblox.com/catalog/7206402973"
    },
    "hair": {
-    "id": 128969661862452,
+    "id": 88277842796002,
     "name": "Accessory (pigtails)",
-    "link": "https://www.roblox.com/catalog/128969661862452"
+    "link": "https://www.roblox.com/catalog/88277842796002"
+   }
+  },
+  {
+   "n": 5,
+   "shirt": {
+    "id": 2056724130,
+    "name": "pastel shirt",
+    "hex": "#f3dde7",
+    "link": "https://www.roblox.com/catalog/2056724130"
+   },
+   "pants": {
+    "id": 16652638142,
+    "name": "Girl pants ",
+    "hex": "#323238",
+    "link": "https://www.roblox.com/catalog/16652638142"
+   },
+   "hair": {
+    "id": 125856257985788,
+    "name": "Accessory (HandleAccessory)",
+    "link": "https://www.roblox.com/catalog/125856257985788"
+   }
+  },
+  {
+   "n": 6,
+   "shirt": {
+    "id": 8920273756,
+    "name": "Pastel shirt",
+    "hex": "#efdef1",
+    "link": "https://www.roblox.com/catalog/8920273756"
+   },
+   "pants": {
+    "id": 2472103257,
+    "name": "Girl pants",
+    "hex": "#d8ddde",
+    "link": "https://www.roblox.com/catalog/2472103257"
+   },
+   "hair": {
+    "id": 116705282192461,
+    "name": "Accessory (test3)",
+    "link": "https://www.roblox.com/catalog/116705282192461"
    }
   }
  ]

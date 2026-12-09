@@ -1,57 +1,8 @@
 {
  "gates": {
   "frames_rendered": {
-   "pass": false,
-   "missing": [
-    "L_HERO_front",
-    "L_HERO_q34",
-    "L_HERO_face",
-    "L_SISTER_front",
-    "L_SISTER_q34",
-    "L_SISTER_face",
-    "L_CREW01_front",
-    "L_CREW01_q34",
-    "L_CREW01_face",
-    "L_CREW02_front",
-    "L_CREW02_q34",
-    "L_CREW02_face",
-    "L_KNOTMASTER_front",
-    "L_KNOTMASTER_q34",
-    "L_KNOTMASTER_face",
-    "L_CREW03_front",
-    "L_CREW03_q34",
-    "L_CREW03_face",
-    "L_CREW04_front",
-    "L_CREW04_q34",
-    "L_CREW04_face",
-    "L_CREW05_front",
-    "L_CREW05_q34",
-    "L_CREW05_face",
-    "L_CREW06_front",
-    "L_CREW06_q34",
-    "L_CREW06_face",
-    "L_CREW07_front",
-    "L_CREW07_q34",
-    "L_CREW07_face",
-    "L_CREW08_front",
-    "L_CREW08_q34",
-    "L_CREW08_face",
-    "L_CREW09_front",
-    "L_CREW09_q34",
-    "L_CREW09_face",
-    "L_CREW10_front",
-    "L_CREW10_q34",
-    "L_CREW10_face",
-    "L_CREW11_front",
-    "L_CREW11_q34",
-    "L_CREW11_face",
-    "L_CREW12_front",
-    "L_CREW12_q34",
-    "L_CREW12_face",
-    "L_GROUP_phone",
-    "L_ALL_wide",
-    "L_CAPTAIN_lean"
-   ],
+   "pass": true,
+   "missing": [],
    "count": 74
   },
   "asset_loaded": {
@@ -737,8 +688,12 @@
    }
   },
   "deck_placement": {
-   "pass": true,
-   "errors": {}
+   "pass": false,
+   "errors": {
+    "L_CAPTAIN_lean": [
+     "lean: hands do not touch the rail [-0.076,null]"
+    ]
+   }
   },
   "crew_palette": {
    "pass": true,
@@ -753,70 +708,64 @@
   "visibility": {
    "pass": false,
    "fails": {
-    "L_HERO_front": "no gate data: frame missing",
-    "L_HERO_q34": "no gate data: frame missing",
-    "L_HERO_face": "no gate data: frame missing",
-    "L_SISTER_front": "no gate data: frame missing",
-    "L_SISTER_q34": "no gate data: frame missing",
-    "L_SISTER_face": "no gate data: frame missing",
-    "L_CREW01_front": "no gate data: frame missing",
-    "L_CREW01_q34": "no gate data: frame missing",
-    "L_CREW01_face": "no gate data: frame missing",
-    "L_CREW02_front": "no gate data: frame missing",
-    "L_CREW02_q34": "no gate data: frame missing",
-    "L_CREW02_face": "no gate data: frame missing",
-    "L_KNOTMASTER_front": "no gate data: frame missing",
-    "L_KNOTMASTER_q34": "no gate data: frame missing",
-    "L_KNOTMASTER_face": "no gate data: frame missing",
-    "L_CREW03_front": "no gate data: frame missing",
-    "L_CREW03_q34": "no gate data: frame missing",
-    "L_CREW03_face": "no gate data: frame missing",
-    "L_CREW04_front": "no gate data: frame missing",
-    "L_CREW04_q34": "no gate data: frame missing",
-    "L_CREW04_face": "no gate data: frame missing",
-    "L_CREW05_front": "no gate data: frame missing",
-    "L_CREW05_q34": "no gate data: frame missing",
-    "L_CREW05_face": "no gate data: frame missing",
-    "L_CREW06_front": "no gate data: frame missing",
-    "L_CREW06_q34": "no gate data: frame missing",
-    "L_CREW06_face": "no gate data: frame missing",
-    "L_CREW07_front": "no gate data: frame missing",
-    "L_CREW07_q34": "no gate data: frame missing",
-    "L_CREW07_face": "no gate data: frame missing",
-    "L_CREW08_front": "no gate data: frame missing",
-    "L_CREW08_q34": "no gate data: frame missing",
-    "L_CREW08_face": "no gate data: frame missing",
-    "L_CREW09_front": "no gate data: frame missing",
-    "L_CREW09_q34": "no gate data: frame missing",
-    "L_CREW09_face": "no gate data: frame missing",
-    "L_CREW10_front": "no gate data: frame missing",
-    "L_CREW10_q34": "no gate data: frame missing",
-    "L_CREW10_face": "no gate data: frame missing",
-    "L_CREW11_front": "no gate data: frame missing",
-    "L_CREW11_q34": "no gate data: frame missing",
-    "L_CREW11_face": "no gate data: frame missing",
-    "L_CREW12_front": "no gate data: frame missing",
-    "L_CREW12_q34": "no gate data: frame missing",
-    "L_CREW12_face": "no gate data: frame missing",
-    "L_GROUP_phone": "no gate data: frame missing",
-    "L_ALL_wide": "no gate data: frame missing",
-    "L_CAPTAIN_lean": "no gate data: frame missing"
+    "L_ALL_wide": {
+     "fails": [
+      "unoccluded 60.3 % < 90 %"
+     ],
+     "chosen": {
+      "yaw": 340,
+      "el": 38,
+      "dist": 30.6,
+      "sil": 0.2523,
+      "unocc": 0.6025,
+      "samples": 161,
+      "occluders": [
+       "pbr:ship_pinnace:ship_pinnace_deck x44",
+       "pbr:ship_pinnace:ship_pinnace_details x20"
+      ],
+      "clear": 99
+     },
+     "occluders": [
+      "pbr:ship_pinnace:ship_pinnace_deck x44",
+      "pbr:ship_pinnace:ship_pinnace_details x20"
+     ]
+    }
    },
    "rule": "subject silhouette >= 25 % of the frame (>= 8 % for the whole-cast wide), >= 90 % unoccluded (rays through the silhouette pixels), camera >= 2 studs from all geometry; best of up to 4 candidate cameras per view"
   },
   "captain_lean_rail": {
    "pass": false,
-   "lean": null,
+   "lean": {
+    "id": "KNOTMASTER",
+    "rail": {
+     "x": 13.95,
+     "y": 16.02,
+     "z": 15.2,
+     "u": 0.3,
+     "side": 1
+    },
+    "shoulderDeg": 96,
+    "angleErr": 0.097,
+    "handGaps": [
+     -0.076,
+     null
+    ],
+    "pass": false,
+    "rule": "both hand tips within .3 stud of the rail top"
+   },
    "rule": "both hand tips within .3 stud of the ship rail top"
   },
   "sister_candidates": {
-   "pass": false,
+   "pass": true,
    "rendered": [
     1,
     2,
-    3
+    3,
+    4,
+    5,
+    6
    ],
-   "found": 3,
+   "found": 6,
    "sheet": "review/cast/sister-candidates.png"
   }
  },

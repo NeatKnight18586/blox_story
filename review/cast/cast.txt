@@ -1,4 +1,4 @@
-FAIL frames_rendered {"missing": ["L_HERO_front", "L_HERO_q34", "L_HERO_face", "L_SISTER_front", "L_SISTER_q34", "L_SISTER_face", "L_CREW01_front", "L_CREW01_q34", "L_CREW01_face", "L_CREW02_front", "L_CREW02_q34", "L_CREW02_face", "L_KNOTMASTER_front", "L_KNOTMASTER_q34", "L_KNOTMASTER_face", "L_CREW03_front", "L_CREW03_q34", "L_CREW03_face", "L_CREW04_front", "L_CREW04_q34", "L_CREW04_face", "L_CREW05_front", "L_CREW05_q34", "L_CREW05_face", "L_CREW06_front", "L_CREW06_q34", "L_CREW06_face", "L_CREW07_front", "L_C
+PASS frames_rendered 
 PASS asset_loaded 
 PASS face_visible 
 REPORT-FAIL hero_most_saturated {"report": true, "hero": {"pixels": 230106, "p98": 0.364, "mean": 0.039, "strongShare": 0.0069}, "top_other": ["CREW11", {"pixels": 219999, "p98": 0.677, "mean": 0.083, "strongShare": 0.0591}], "note": "REPORT: the owner decides if it fails"}
@@ -7,13 +7,13 @@ PASS weapons_rest
 PASS no_scripts_imported 
 PASS surface_gate 
 PASS r6_genuine_joints 
-PASS deck_placement 
+FAIL deck_placement {"errors": {"L_CAPTAIN_lean": ["lean: hands do not touch the rail [-0.076,null]"]}}
 PASS crew_palette 
 PASS crew_no_two_alike 
-FAIL visibility {"fails": {"L_HERO_front": "no gate data: frame missing", "L_HERO_q34": "no gate data: frame missing", "L_HERO_face": "no gate data: frame missing", "L_SISTER_front": "no gate data: frame missing", "L_SISTER_q34": "no gate data: frame missing", "L_SISTER_face": "no gate data: frame missing", "L_CREW01_front": "no gate data: frame missing", "L_CREW01_q34": "no gate data: frame missing", "L_CREW01_face": "no gate data: frame missing", "L_CREW02_front": "no gate data: frame missing", "L_CREW02_q34"
-FAIL captain_lean_rail {"lean": null, "rule": "both hand tips within .3 stud of the ship rail top"}
-FAIL sister_candidates {"rendered": [1, 2, 3], "found": 3, "sheet": "review/cast/sister-candidates.png"}
-  duration_ms: 0.37132
+FAIL visibility {"fails": {"L_ALL_wide": {"fails": ["unoccluded 60.3 % < 90 %"], "chosen": {"yaw": 340, "el": 38, "dist": 30.6, "sil": 0.2523, "unocc": 0.6025, "samples": 161, "occluders": ["pbr:ship_pinnace:ship_pinnace_deck x44", "pbr:ship_pinnace:ship_pinnace_details x20"], "clear": 99}, "occluders": ["pbr:ship_pinnace:ship_pinnace_deck x44", "pbr:ship_pinnace:ship_pinnace_details x20"]}}, "rule": "subject silhouette >= 25 % of the frame (>= 8 % for the whole-cast wide), >= 90 % unoccluded (rays through the 
+FAIL captain_lean_rail {"lean": {"id": "KNOTMASTER", "rail": {"x": 13.95, "y": 16.02, "z": 15.2, "u": 0.3, "side": 1}, "shoulderDeg": 96, "angleErr": 0.097, "handGaps": [-0.076, null], "pass": false, "rule": "both hand tips within .3 stud of the rail top"}, "rule": "both hand tips within .3 stud of the ship rail top"}
+PASS sister_candidates 
+  duration_ms: 0.590032
   type: 'test'
   ...
 1..28
@@ -24,6 +24,6 @@ FAIL sister_candidates {"rendered": [1, 2, 3], "found": 3, "sheet": "review/cast
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 707.144732
+# duration_ms 844.289061
 PASS npm test
 PASS no Roblox files tracked (D6)
