@@ -259,7 +259,7 @@ CW = []
 cwp = os.path.join(A.cache, 'crewwear.json')
 if os.path.exists(cwp): CW = [r for r in json.load(open(cwp)).get('items', []) if r.get('ok')]
 else: NOTES.append('crew: no crewwear catalog search in the cache (roblox-fetch.js --crewwear): every crew head / top is MISSING')
-HEADS, TOPS, REJ = {k: [] for k in ('bandana', 'headscarf', 'knitcap', 'sailorcap', 'hair', 'plainhat')}, {'vest': [], 'striped': [], 'work': []}, []
+HEADS, TOPS, REJ = {k: [] for k in ('bandana', 'headscarf', 'knitcap', 'sailorcap', 'tiedcloth', 'hair', 'plainhat')}, {'vest': [], 'striped': [], 'work': []}, []
 CWX = {x['id']: x['why'] for x in M.get('crewwear', {}).get('exclude', [])}; RS_MAX = M.get('crewwear', {}).get('accentRedShare', .12)   # owner-sheet evidence (ids + why) and the small-accent red limit
 for r in CW:
     d = item_digest(r['id']); nm = r.get('name') or ''
@@ -296,18 +296,28 @@ for mid, a in hairP:   # the pirate models' own hair first (owner: crew mainly f
     d_ = item_digest(a['key']); ns_ = neon_share((d_ or {}).get('tex')) if d_ else 0
     if ns_ > .2: NOTES.append(f"crew: pool hair {a['key']} kept off (neon / anime colour {ns_:.0%})"); continue
     HEADS['hair'].insert(0, {'id': a['key'], 'name': a['name'], 'kind': 'hair', 'n': None, 'from': mid})
+# CAST-6 (owner): more headwear variety from the 13 pirate models' OWN small hats (hatsP, already minus captain / big hats): classified by name, tied cloth = any other soft cloth wrap; natural palette, no red / neon / yellow
+for mid, a in hatsP:
+    nm_ = a['name']; d_ = item_digest(a['key'])
+    if NOT_CREW_HEAD.search(nm_) or EXCL_HEAD_NAME.search(nm_): NOTES.append(f"crew: pool hat {a['key']} {nm_} kept off (captain / excluded by name)"); continue
+    if d_ and (red_share_crew(d_.get('tex')) > RS_MAX or yellow_share(d_.get('tex')) > .2 or neon_share(d_.get('tex')) > .2): NOTES.append(f"crew: pool hat {a['key']} {nm_} kept off (red / yellow / neon)"); continue
+    kind_ = next((k for k, rx in KIND if rx.search(nm_)), 'tiedcloth' if re.search(r'cloth|wrap|rag|tie|knot|band|hood|cowl', nm_, re.I) else None)
+    if kind_ is None: NOTES.append(f"crew: pool hat {a['key']} {nm_} kept off (not a soft deckhand head piece)"); continue
+    HEADS[kind_].insert(0, {'id': a['key'], 'name': nm_, 'kind': kind_, 'n': None, 'from': mid})
 CAP_COAT = CAP.get('coatFrom')
 for mid, c, m in shirtP:   # the calm pool shirts that are not the captain's coat (the captain stays unique)
     if c['id'] == CAP_COAT or not m or is_red_crew(m.get('hex')): continue
     TOPS['work'].append({'id': c['id'], 'name': c.get('name') or 'pool shirt', 'kind': 'work', 'hex': m.get('hex'), 'n': None, 'from': mid, 'src': 'pool'})
 for nm_, why_ in [(f"{i} {n}", w) for i, n, w in REJ]: NOTES.append(f'crew head/top kept off: {nm_} ({why_})')
-PLAN = ['bandana', 'knitcap', 'hair', 'headscarf', 'bandana', 'sailorcap', 'hair', 'knitcap', 'hair', 'headscarf', 'bandana', 'hair']   # CAST-5: no plain / modern caps at all
-REFILL = ['bandana', 'headscarf', 'knitcap', 'hair', 'sailorcap']
+PLAN = ['bandana', 'knitcap', 'hair', 'headscarf', 'tiedcloth', 'sailorcap', 'hair', 'knitcap', 'hair', 'tiedcloth', 'bandana', 'hair']   # CAST-6: 8 head pieces (>= 5 kinds), at most 4 bare heads   # CAST-5: no plain / modern caps at all
+REFILL = ['bandana', 'headscarf', 'knitcap', 'tiedcloth', 'sailorcap', 'hair']
 heads_used, head_of = set(), {}
 take = lambda k: next((h for h in HEADS[k] if h['id'] not in heads_used), None)
 for i, k in enumerate(PLAN):
     h = take(k)
-    if h is None and k != 'plainhat': h = next((x for kk in REFILL for x in [take(kk)] if x), None)
+    bare = sum(1 for x in head_of.values() if x and x['kind'] == 'hair')
+    if h is None and k != 'plainhat': h = next((x for kk in REFILL if kk != 'hair' or bare < 4 for x in [take(kk)] if x), None)   # CAST-6: at most 4 bare heads
+    if h and h['kind'] == 'hair' and bare >= 4: h = next((x for kk in REFILL if kk != 'hair' for x in [take(kk)] if x), None)
     if h is None and k == 'plainhat': h = next((x for kk in REFILL for x in [take(kk)] if x), None)   # a missing plain hat is replaced by a non-hat head, never a third plain hat
     if h: heads_used.add(h['id'])
     head_of[i] = h
@@ -359,6 +369,7 @@ for j, (slot, K) in enumerate(KIDS.items()):
         'recipe': {'shirt': f"{t2['kind']}: {t2['name'][:28]} catalog {t2['id']}", 'pants': f"{pa[1]['id']} from #{pa[0]}", 'hat': f"{h2['kind']}: {h2['name'][:28]} {h2['id']}" if hat else None, 'hair': f"{h2['name'][:28]} {h2['id']}" if hair else None, 'skin': SKIN_POOL[K['si']], 'face': K['face'], 'scale': K['scale'], 'colors': {'shirt': t2.get('hex'), 'pants': (pa[2] or {}).get('hex')}}}
 CREW4 = {'heads': {s: (e.get('head') if 'preset' in e else None) for s, e in crew.items()}, 'tops': {s: (e.get('top') if 'preset' in e else None) for s, e in crew.items()},
          'found': {'heads': {k: len(v) for k, v in HEADS.items()}, 'tops': {k: len(v) for k, v in TOPS.items()}, 'rejected': len(REJ)}}
+CREW4['bare_heads'] = sum(1 for v in CREW4['heads'].values() if v == 'hair'); CREW4['pool_hat_heads'] = sum(1 for e in crew.values() if 'preset' in e and (e.get('hat') or {}).get('id') and any(h_.get('from') and h_['id'] == e['hat']['id'] for k_ in HEADS for h_ in HEADS[k_]))
 CREW4['plain_hats'] = sum(1 for v in CREW4['heads'].values() if v == 'plainhat'); CREW4['coats'] = sum(1 for e in crew.values() if 'preset' in e and CREW_COAT.search(str(e['recipe'].get('shirt'))))
 CREW4['captain_hats_on_crew'] = sum(1 for e in crew.values() if 'preset' in e and NOT_CREW_HEAD.search(str((e.get('hat') or {}).get('name') or '')))
 CREW4['heads_distinct'] = len({json.dumps([(e.get('hat') or {}).get('id'), (e.get('hair') or {}).get('id')]) for e in crew.values() if 'preset' in e})

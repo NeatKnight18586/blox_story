@@ -29,13 +29,14 @@ const FR = [];
 const CAPPOSE = {front: 'stand', q34: 'hatTip', face: 'stand'}, SC = (x = {}) => ({kit: 'store6', strict: true, open: true, yaw: 180, ...x});
 for (const id of SLOTS) for (const kind of ['front', 'q34', 'face']) FR.push({id: `L_${id}_${kind}`, char: id, frame: 20, spec: spec({seaCast: SC({only: [id], ...(EX.includes(id) ? {extras: EX} : {}), ...(id === 'KNOTMASTER' ? {poses: {KNOTMASTER: CAPPOSE[kind]}} : {})}), fleet: {cam: cam(id, kind, {id: `L_${id}_${kind}`})}})});
 // CAST-4 (owner): the captain's lean pose is DROPPED (no lean frame)
+// CAST-6 (owner pick a): STAGING = the sister (smallest) FRONT-CENTRE, the hero and the captain flanking her one step behind (groupOffsets, PR order HERO, SISTER, KNOTMASTER); this trio is a cast REVIEW crop, REPORT-ONLY (LESSONS 11)
 // phone-390: hero + sister + captain with the GROUP VISIBILITY RULE (owner 2026-12-09; engine/shotkit.js groupRule): combined silhouette >= 25 %, every face 100 %, each body >= 85 %, nobody cut by the frame edge, staggered in
 // depth (front / middle / back); the camera is searched front-only with higher elevations (a staggered group fills a tall 9:16 frame from above)
 const GK = PR.map(i => SLOTS.indexOf(i));
 // the trio is framed by the SHOT KIT (engine/shotkit.js group framing, full body, + the deoccluder) from a sweep of hull-relative yaws x 2 elevations; the join (cast-join.py) keeps the best candidate that passes the GROUP RULE
 // (parts/seashot.js measures it) as L_GROUP_phone.png; if none passes the best is REPORTED failing (never switched off)
 for (const el of [8, 20, 34]) for (let yaw = 0; yaw < 360; yaw += 20) { const id = `L_GROUP_phone_s${yaw}_${el}`;
-  FR.push({id, char: 'GROUP', frame: 20, size: [390, 693], spec: spec({seaCast: SC({only: PR, group: PR, groupOffsets: [[-1.9, -1.3], [.1, 1.3], [2.0, 0]]}), fleet: {cam: {id, light: 'dusk', azOff: 55, shot: {type: 'GROUP', subjects: PR, angle: {yaw, el}, move: {kind: 'static'}, beat: 'story', dur: 1, faceCamera: true}}}})}); }
+  FR.push({id, char: 'GROUP', frame: 20, size: [390, 693], spec: spec({seaCast: SC({only: PR, group: PR, groupOffsets: [[-1.7, -.2], [0, 1.4], [1.7, -.2]]}), fleet: {cam: {id, light: 'dusk', azOff: 55, shot: {type: 'GROUP', subjects: PR, angle: {yaw, el}, move: {kind: 'static'}, beat: 'story', dur: 1, faceCamera: true}}}})}); }
 // the whole cast (a wide: 8 % of the frame, the crowd / fleet rule)
 FR.push({id: 'L_ALL_wide', char: 'ALL', frame: 20, spec: spec({seaCast: SC({}), fleet: {cam: {on: 'crew', k: 0, up: 2, dist: 36, el: 22, yaw: 200, fov: 44, light: 'dusk', azOff: 55, turn: 0, id: 'L_ALL_wide', gate: {subjects: SLOTS.map((_, i) => i), rule: 'wide', n: 6}}}})});
 // B) SOURCES: every imported Creator Store model AS-IS (cast/searope.json SOURCES = its whole recipe, written by cast-remix.py), front + 3/4, through the fixture (?pack=0, strict)

@@ -105,7 +105,7 @@ for i in range(6):
 SS.save(os.path.join(A.out, 'sister-candidates.png'))
 # ---- C) gates (hard unless marked report) -----------------------------------------------------------------------------------------------------------------------------------
 AU = shard.get('_audit', {}); G = {}
-fr = [k for k in shard if k.startswith('L_')]; need = [f'L_{s_}_{k}' for s_ in SLOTS for k in ('front', 'q34', 'face')] + [f'L_{s_}_front' for s_ in ('TODDLER', 'KID01', 'KID02', 'KID03')] + ['L_GROUP_phone', 'L_ALL_wide']
+fr = [k for k in shard if k.startswith('L_')]; need = [f'L_{s_}_{k}' for s_ in SLOTS for k in ('front', 'q34', 'face')] + [f'L_{s_}_front' for s_ in ('TODDLER', 'KID01', 'KID02', 'KID03')] + ['L_ALL_wide']   # CAST-6: the phone-390 trio is a REVIEW crop, report-only (owner decision, LESSONS 11): never in the hard frame / visibility gates
 srcneed = ['S_%02d_%s' % (r['n'], t) for r in rows if r.get('ok') for t in ('f', 'q')]
 G['frames_rendered'] = {'pass': all(shard.get(k, {}).get('rendered') for k in need + srcneed), 'missing': [k for k in need + srcneed if not shard.get(k, {}).get('rendered')], 'count': len(fr) + len([k for k in shard if k.startswith('S_')])}
 # asset_loaded: the hero fetch list, every store model, every strict build (deck frames, sources, audits): a missing id FAILS and is listed
@@ -164,12 +164,15 @@ for k in need:
     if not v or not v.get('chosen'): vf[k] = 'no gate data: ' + str((v or {}).get('fails') or 'frame missing')[:160]
     elif not v.get('pass'): vf[k] = {'fails': v.get('fails'), 'chosen': v.get('chosen'), 'occluders': v['chosen'].get('occluders')}
 G['visibility'] = {'pass': not vf, 'fails': vf, 'rule': 'single subject: silhouette >= 25 % of the frame (>= 8 % for the whole-cast wide), >= 90 % unoccluded, camera >= 2 studs from geometry; GROUP (phone-390 trio, owner 2026-12-09): combined silhouette >= 25 %, every FACE 100 % visible, each body >= 85 % unoccluded, nobody cut by the frame edge, staggered in depth (front / middle / back); best of up to 24 candidate cameras per view'}
+pt = (shard.get('L_GROUP_phone') or {}).get('vis') or {}; ptc = pt.get('chosen') or {}
+G['phone_trio'] = {'pass': bool(pt.get('pass')), 'report': True, 'rendered': bool((shard.get('L_GROUP_phone') or {}).get('rendered')), 'fails': pt.get('fails'), 'numbers': {k: ptc.get(k) for k in ('sil', 'unocc', 'clear', 'pick')},
+    'rule': 'REPORT-ONLY cast review crop (owner CAST-6, LESSONS 11): sister front-centre, hero + captain one step behind, all faces visible; shown on the cast sheet with its numbers, never blocks the chain'}
 # CAST-4: the lean pose was DROPPED by the owner (no lean frame, so no rail gate); the sister is LOCKED (#1); the crew is a crew; the captain is unique
 SIS = cast['CAST'].get('SISTER') or {}
 G['sister_locked'] = {'pass': bool(SIS.get('locked')) and (SIS.get('preset') or {}).get('scale', 1) <= .85 + 1e-9 and bool(shard.get('C_SISTER_1', {}).get('rendered')), 'candidate': SIS.get('candidate'), 'scale': (SIS.get('preset') or {}).get('scale'), 'rule': 'owner pick #1 locked by id, scale 0.85'}
 hk = [v for v in (C4.get('heads') or {}).values()]
-G['crew_heads'] = {'pass': C4.get('captain_hats_on_crew') == 0 and C4.get('heads_distinct') == 12 and C4.get('plain_hats', 9) <= 2 and C4.get('head_kinds', 0) >= 4 and all(hk) and len(hk) == 12, 'heads': C4.get('heads'), 'found': C4.get('found'),
-    'distinct': C4.get('heads_distinct'), 'plain_hats': C4.get('plain_hats'), 'kinds': C4.get('head_kinds'), 'rule': 'no skull tricorn / captain hat on the crew, 12 different heads, >= 4 kinds (bandana, headscarf, knit cap, sailor cap, messy hair), <= 2 small plain hats'}
+G['crew_heads'] = {'pass': C4.get('captain_hats_on_crew') == 0 and C4.get('heads_distinct') == 12 and C4.get('plain_hats', 9) <= 2 and C4.get('bare_heads', 9) <= 4 and C4.get('head_kinds', 0) >= 4 and all(hk) and len(hk) == 12, 'heads': C4.get('heads'), 'found': C4.get('found'),
+    'distinct': C4.get('heads_distinct'), 'plain_hats': C4.get('plain_hats'), 'kinds': C4.get('head_kinds'), 'bare_heads': C4.get('bare_heads'), 'pool_hat_heads': C4.get('pool_hat_heads'), 'rule': 'no skull tricorn / captain hat on the crew, 12 different heads, >= 4 kinds (bandana, headscarf, knit cap, tied cloth, sailor cap, messy hair), <= 2 small plain hats, <= 4 bare heads (CAST-6)'}
 G['crew_tops'] = {'pass': C4.get('coats', 9) <= 3 and len({v for v in (C4.get('tops') or {}).values() if v}) >= 2 and all((C4.get('tops') or {}).values()), 'tops': C4.get('tops'), 'coats': C4.get('coats'), 'rule': 'vests, striped / plain work shirts; <= 3 coats'}
 G['crew_no_red'] = {'pass': not C4.get('red_garments') and bool(C4), 'red': C4.get('red_garments'), 'rule': 'no red / coral garment on the crew (the hero beanie is the only strong red)'}
 # CAST-5 (owner 2026-12-09): the crew are DECKHANDS: owner exclusions enforced upstream (cast-remix.py: name + pixel tests) and ASSERTED here on the final recipes; the pirate models' own parts are counted (report)
