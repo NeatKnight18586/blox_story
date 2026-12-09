@@ -1,5 +1,5 @@
 {
- "note": "Sunset Giant look-dev 4: scripts/v2/giantprop.js per ladder step (P1–P7 in head units h; rest pose = bind + pose layer without the bend; P7 in the hunched idle t 1.2).",
+ "note": "Sunset Giant look-dev 4: scripts/v2/giantprop.js per ladder step (P1\u2013P7 in head units h; rest pose = bind + pose layer without the bend; P7 in the hunched idle t 1.2).",
  "steps": {
   "BASELINE": {
    "P1": {
@@ -228,6 +228,29 @@
     "footL": 2.357,
     "reach": -2.229
    }
+  },
+  "R4-attempt1": {
+   "P4": {
+    "hipPerH": 0.437,
+    "legPerArm": 0.807,
+    "pass": false
+   },
+   "P1": {
+    "headsTall": 8.121
+   },
+   "decision": "REVERTED"
+  },
+  "R4-attempt2": {
+   "P4": {
+    "hipPerH": 0.384,
+    "legPerArm": 0.804,
+    "pass": false
+   },
+   "P1": {
+    "headsTall": 7.424,
+    "pass": false
+   },
+   "decision": "DROPPED"
   }
  }
 }

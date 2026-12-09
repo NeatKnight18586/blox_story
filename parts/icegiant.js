@@ -67,7 +67,7 @@ export function buildIceGiant({P, gltf, tex, pine, standIn}, {M = null} = {}) {
   const bones = {}; let body = null; model.traverse(o => { if (o.isBone) { bones[o.name] = o; } if (o.isSkinnedMesh) body = o; });
   for (const o of Object.values(bones)) { const m = o.name.match(/^(.*?)(L|R)$/); if (m && /^(shoulder|upperhand|arm|eyebrow\d|hip|leg\d|foot|indexf\d|widef\d|thumb\d|Thumb\d)$/.test(m[1])) bones[m[1] + '.' + m[2]] = o; }
   if (!body) throw Error('ice giant: no skinned mesh');
-  for (const n of ['head', 'jaws', 'chest', 'spine', 'shoulder.L', 'shoulder.R', 'upperhand.L', 'upperhand.R', 'arm.L', 'arm.R', 'indexf1.L', 'indexf1.R']) if (!bones[n]) throw Error('ice giant: missing bone ' + n);
+  for (const n of ['head', 'jaws', 'chest', 'spine', 'Bone', 'shoulder.L', 'shoulder.R', 'upperhand.L', 'upperhand.R', 'arm.L', 'arm.R', 'indexf1.L', 'indexf1.R']) if (!bones[n]) throw Error('ice giant: missing bone ' + n);
   // CUT: the crystal spike fan (its UV island) + the golem's own head (replaced by the stone head)
   { const g = body.geometry, uv = g.attributes.uv, J = g.attributes.skinIndex, W = g.attributes.skinWeight, idx = g.index.array, names = body.skeleton.bones.map(b => b.name);
     const headJ = new Set(P.cut.headBones.map(n => names.indexOf(n.replace('.', ''))).filter(i => i >= 0)), keep = [];
@@ -182,6 +182,12 @@ export function buildIceGiant({P, gltf, tex, pine, standIn}, {M = null} = {}) {
     root.updateMatrixWorld(true); rotateWorld(bones.head, [1, 0, 0], k * Po.headPitch * D2R); root.updateMatrixWorld(true);
     const hw = toModel(wpos(bones.head)).add(new T.Vector3(...Po.headDrop)), nl = bones.head.parent.worldToLocal(toWorld(hw)); bones.head.position.copy(nl);
     for (const s of ['L', 'R']) for (const n of ['upperhand', 'arm']) bones[n + '.' + s].scale.set(1, Po.armScale, 1);
+    // LEGS (opt-in, look-dev 4 R4): pelvisDrop = model-space y the pelvis ('Bone': hips, spine and everything above) sinks so shortened shins
+    // still meet the feet (the feet hang off 'master', not the shin); legSplay = degrees each hip.L/R swings out, the feet slide out with the shins.
+    if (Po.pelvisDrop) { const pw = toModel(wpos(bones.Bone)); pw.y -= Po.pelvisDrop; bones.Bone.position.copy(bones.Bone.parent.worldToLocal(toWorld(pw))); root.updateMatrixWorld(true); }
+    if (Po.footLift) for (const side of ['L', 'R']) { const f = bones['foot.' + side], fw = toModel(wpos(f)); fw.y += Po.footLift; f.position.copy(f.parent.worldToLocal(toWorld(fw))); root.updateMatrixWorld(true); }   // footLift: re-plant scaled feet on the sole line
+    if (Po.legSplay) for (const [s, side] of [[1, 'L'], [-1, 'R']]) { const k0 = toModel(wpos(bones['leg2.' + side])); rotateWorld(bones['hip.' + side], [0, 0, 1], s * Po.legSplay * D2R); root.updateMatrixWorld(true);
+      const k1 = toModel(wpos(bones['leg2.' + side])), f = bones['foot.' + side], fw = toModel(wpos(f)); fw.x += (k1.x - k0.x) * (Po.footFollow ?? 2); f.position.copy(f.parent.worldToLocal(toWorld(fw))); root.updateMatrixWorld(true); }
     // BONE SCALES (opt-in P.boneScale, look-dev 4 GIANT PROPORTIONS): {bone: [sx, sy, sz]} in the bone's own frame (y = along the bone).
     // The bone's SKINNED GEOMETRY scales about its joint (bone-inverse × S, so nothing leaks down the chain), its child joints move with it
     // (child position × S: a length scale moves the next joint) and what rides on it (shoulder peaks, snow lumps: non-bone children) is
