@@ -50,7 +50,8 @@ export async function createSea(T, scene, renderer, OC, spec, {base, world = nul
   // ---- fixture views / clips (the match-gate path) ---------------------------------------------------------------------------------------------------------------
   const entries = []; for (const k of ['fleet', 'kraken', 'under', 'whirl']) { const o = spec[k]; if (!o || typeof o !== 'object') continue; if (o.view || o.cam) entries.push({t0: 0, view: o.view, cam: o.cam}); for (const v of o.views ?? []) entries.push({t0: 0, ...v}); }
   entries.sort((a, b) => a.t0 - b.t0);
-  SEA.viewAt = t => { if (SEA.flightCam) { const c = SEA.flightCam(t); if (c?.clip) return {t0: c.t0, clip: c.clip, n0: c.n0 ?? 0}; if (c) return {flight: true, t, cam: c}; } return entries.findLast(e => t >= e.t0) ?? null; };
+  SEA.viewAt = t => { if (SEA.viewOverride) return SEA.viewOverride;   // opt-in (scripts): one view for every frame (previs variants: a fresh {t0, cam: {shot}} per variant)
+    if (SEA.flightCam) { const c = SEA.flightCam(t); if (c?.clip) return {t0: c.t0, clip: c.clip, n0: c.n0 ?? 0}; if (c) return {flight: true, t, cam: c}; } return entries.findLast(e => t >= e.t0) ?? null; };
   const resolve = id => { id = VIEW_ALIAS[id] ?? id; const ix = FX.shots.findIndex(s => s.id === id); if (ix >= 0) return ['fleet', ix]; if (FX.kraken?.views?.includes(id)) return ['kraken', id]; if (FX.sea2?.views?.includes(id)) return ['sea2', id]; return null; };
   // a flight frame: the chained camera (pure in t) → clearance push → sun azimuth + light of the flight → the shared draw. e.flight → {cam: {p, t, fov, light, az}}
   const flightEntry = t => { const c = SEA.flightCam(t), L = SEA.flightLight(t), C = FX.core; C.placeShips(t, {shadows: false}); const fx = SEA.fixClear(c.p, t, !!SEA.flightList.find(f => f.id === c.id)?.under); SEA.lastClear = {clear: +fx.clear.toFixed(2), moved: +fx.moved.toFixed(2), row: c.row, flight: c.id};
@@ -75,6 +76,7 @@ export async function createSea(T, scene, renderer, OC, spec, {base, world = nul
     face(best.yaw); const res = {...c, yaw: best.yaw, el: best.el, dist: best.dist, clear: false, gate: null, _gated: true}; e.cam = res; return rep; };
   SEA.drawView = async (e, t, w, h) => {
     if (e.cam?.gate && !e.cam._gated) await SEA.gatePick(e, t, w, h);
+    if (e.cam?.shot && !e.cam._shot) await (await import('./seashot.js')).shotPick(T, SEA, FX, renderer, e, t, w, h);   // SHOT KIT (opt-in cam.shot): group framing + deoccluder + gate, report in SEA.shots[id]
     if (e.flight) return SEA.drawFree(flightEntry(t), t, w, h);
     if (e.cam) return SEA.drawFree(e, t, w, h);
     if (e.clip) { const C = {flight: FX.flight, life: FX.life, motion: FX.kraken?.motion, dive: FX.sea2?.dive, whirl: FX.sea2?.whirl}[e.clip]; if (!C) throw Error('seawire: no clip ' + e.clip); const n = clamp(Math.round((e.n0 ?? 0) + (t - e.t0) * C.fps), 0, C.frames - 1); return C.png(n, w, h); }

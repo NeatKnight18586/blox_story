@@ -49,6 +49,7 @@ jobs:
       run_searope: ${{ steps.p.outputs.run_searope }}
       run_searopeanim: ${{ steps.p.outputs.run_searopeanim }}
       run_cast: ${{ steps.p.outputs.run_cast }}
+      run_hookprevis: ${{ steps.p.outputs.run_hookprevis }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -772,6 +773,89 @@ jobs:
         if: always()
         with: {name: searopeanim-out, path: out, retention-days: 3}
 
+  # SEA-ROPE HOOK PREVIS (keyword `hookprevis`, with `cast` in the same request: the shards restore EXACTLY that run's castprep cache): PICTURE_LOCK F1-F4 = rows 1-18, 3 SHOT KIT variants per row
+  # (stories/sea-rope/hook-shots.json, parts/seashot.js) on the real cast + ships, dusk / night. CHAIN: runs only when the cast job PASSED (a failed cast gate stops it). 20 shards, variants dealt
+  # round-robin; the join (scripts/v2/hook-previs-join.py) gates every variant, auto-picks one per row -> review/sea-rope/hook-previs.png (+ -2, -3) + hook-previs.json; FAILS unless every row passes.
+  hookprevisshard:
+    needs: [plan, castprep, cast]
+    if: always() && !cancelled() && needs.plan.outputs.run_hookprevis == 'true' && needs.cast.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: h0, cmd: 'node scripts/v2/hook-previs.js --out renders/hp --w 540 --h 960 --shard 0/20'}
+          - {name: h1, cmd: 'node scripts/v2/hook-previs.js --out renders/hp --w 540 --h 960 --shard 1/20'}
+          - {name: h2, cmd: 'node scripts/v2/hook-previs.js --out renders/hp --w 540 --h 960 --shard 2/20'}
+          - {name: h3, cmd: 'node scripts/v2/hook-previs.js --out renders/hp --w 540 --h 960 --shard 3/20'}
+          - {name: h4, cmd: 'node scripts/v2/hook-previs.js --out renders/hp --w 540 --h 960 --shard 4/20'}
+          - {name: h5, cmd: 'node scripts/v2/hook-previs.js --out renders/hp --w 540 --h 960 --shard 5/20'}
+          - {name: h6, cmd: 'node scripts/v2/hook-previs.js --out renders/hp --w 540 --h 960 --shard 6/20'}
+          - {name: h7, cmd: 'node scripts/v2/hook-previs.js --out renders/hp --w 540 --h 960 --shard 7/20'}
+          - {name: h8, cmd: 'node scripts/v2/hook-previs.js --out renders/hp --w 540 --h 960 --shard 8/20'}
+          - {name: h9, cmd: 'node scripts/v2/hook-previs.js --out renders/hp --w 540 --h 960 --shard 9/20'}
+          - {name: h10, cmd: 'node scripts/v2/hook-previs.js --out renders/hp --w 540 --h 960 --shard 10/20'}
+          - {name: h11, cmd: 'node scripts/v2/hook-previs.js --out renders/hp --w 540 --h 960 --shard 11/20'}
+          - {name: h12, cmd: 'node scripts/v2/hook-previs.js --out renders/hp --w 540 --h 960 --shard 12/20'}
+          - {name: h13, cmd: 'node scripts/v2/hook-previs.js --out renders/hp --w 540 --h 960 --shard 13/20'}
+          - {name: h14, cmd: 'node scripts/v2/hook-previs.js --out renders/hp --w 540 --h 960 --shard 14/20'}
+          - {name: h15, cmd: 'node scripts/v2/hook-previs.js --out renders/hp --w 540 --h 960 --shard 15/20'}
+          - {name: h16, cmd: 'node scripts/v2/hook-previs.js --out renders/hp --w 540 --h 960 --shard 16/20'}
+          - {name: h17, cmd: 'node scripts/v2/hook-previs.js --out renders/hp --w 540 --h 960 --shard 17/20'}
+          - {name: h18, cmd: 'node scripts/v2/hook-previs.js --out renders/hp --w 540 --h 960 --shard 18/20'}
+          - {name: h19, cmd: 'node scripts/v2/hook-previs.js --out renders/hp --w 540 --h 960 --shard 19/20'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - name: Restore EXACTLY the castprep cache of this run (hard fail on a miss)
+        uses: actions/cache/restore@v4
+        with:
+          path: assets/roblox
+          key: roblox-cast-${{ github.run_id }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with: {name: castprep-out, path: art-cp}
+      - name: Cast data into the tree; ship cache + ocean bake; render this shard's variants
+        run: |
+          cp -a art-cp/cast/. cast/ ; mkdir -p renders/hp
+          node scripts/v2/ship-real-prep.js --json renders/hp/ships-real.json > renders/hp/ships-real.txt
+          python3 scripts/v2/ocean-bake.py
+          ${{ matrix.cmd }} | tee renders/hp/${{ matrix.name }}.txt
+          N=$(ls renders/hp/R*.png 2>/dev/null | wc -l); echo "frames rendered in this shard: $N"; [ "$N" -ge 1 ] || { echo "::error::no frames rendered"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'hookprevisshard-${{ matrix.name }}', path: renders/hp, retention-days: 2}
+
+  hookprevis:
+    needs: [plan, cast, hookprevisshard]
+    if: always() && !cancelled() && needs.plan.outputs.run_hookprevis == 'true' && needs.cast.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - uses: actions/download-artifact@v4
+        with: {path: art-hp, pattern: 'hookprevisshard-*'}
+      - name: Join the shards; gates; auto-pick; hook-previs.png (pages <= 1600 px) + hook-previs.json; shot-kit tests
+        run: |
+          mkdir -p renders/hpj review/sea-rope; rc=0
+          for d in art-hp/hookprevisshard-*/; do cp "$d"R*.png renders/hpj/ 2>/dev/null || true; cp "$d"hp-*.json renders/hpj/ 2>/dev/null || true; done
+          echo "frames joined: $(ls renders/hpj/R*.png 2>/dev/null | wc -l) of 54"
+          python3 scripts/v2/hook-previs-join.py --dir renders/hpj --out review/sea-rope | tee review/sea-rope/hookprevis.txt || rc=1
+          node --test tests/v2/shotkit.test.js tests/v2/seagate.test.js 2>&1 | tail -8 | tee -a review/sea-rope/hookprevis.txt || rc=1
+          node tests/roblox-tracked.js | tee -a review/sea-rope/hookprevis.txt || rc=1
+          node scripts/v2/farminputs.js stamp hookprevis || true
+          exit $rc
+      - name: Stage the results (artifact root = the repo root)
+        if: always()
+        run: mkdir -p out && cp --parents review/sea-rope/hook-previs*.png review/sea-rope/hook-previs.json review/sea-rope/hookprevis.txt review/sea-rope/.inputs-hookprevis out/ 2>/dev/null || true; ls -R out | head -12
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: hookprevis-out, path: out, retention-days: 3}
+
   # SHIP-1c PLAN A (owner): `shipcache` uploads ONLY our processed ship cache (the digested item JSON + the per-ship frame <id>.ship.json we render from;
   # no original Roblox files, no textures) as a 1-day artifact, so a kit session can render the real models locally. The session downloads it into the
   # gitignored assets/roblox/items and deletes the artifact via the API right away; it is never committed (D6) and never staged by collect.
@@ -803,7 +887,7 @@ jobs:
         with: {name: shipcache, path: shipcache, retention-days: 1}
 
   collect:
-    needs: [plan, gates, golden, flight, move, lock, ocean, ocean-flight, ocean-gate, fleet, kraken, sea2, searope, searopeanim, cast]
+    needs: [plan, gates, golden, flight, move, lock, ocean, ocean-flight, ocean-gate, fleet, kraken, sea2, searope, searopeanim, cast, hookprevis]
     if: always() && !cancelled() && needs.plan.outputs.collect == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -818,7 +902,7 @@ jobs:
       - name: Put the artifacts back in the tree; encode the flight
         run: |
           ls art 2>/dev/null || true
-          for d in art/*/; do case "$d" in art/flight-*|art/oceanframes-*|art/ocean-stills/|art/fleetshard-*|art/krakenshard-*|art/sea2shard-*|art/searopeshard-*|art/searopeanimshard-*|art/castshard-*|art/castprep-out/) ;; *) cp -a "$d." ./ ;; esac; done
+          for d in art/*/; do case "$d" in art/flight-*|art/oceanframes-*|art/ocean-stills/|art/fleetshard-*|art/krakenshard-*|art/sea2shard-*|art/searopeshard-*|art/searopeanimshard-*|art/castshard-*|art/castprep-out/|art/hookprevisshard-*) ;; *) cp -a "$d." ./ ;; esac; done
           if ls art/flight-*/ >/dev/null 2>&1; then mkdir -p renders/golden-flight; for d in art/flight-*/; do cp -a "$d." renders/golden-flight/; done
             ls renders/golden-flight | wc -l
             ffmpeg -y -loglevel error -framerate 60 -i renders/golden-flight/F%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart review/golden/S2-flight.mp4; fi
@@ -852,5 +936,5 @@ jobs:
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
           git diff --cached --quiet || { git commit -m "farm: review results (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git stash -u -q || true; for i in 1 2 3 4; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); [ $i -lt 4 ] || exit 1; done; }   # P1: the branch may have moved during the run (a push while the farm renders): stash the artifact copies, rebase onto it, retry the push
       - name: Red when any job failed
-        if: needs.cast.result == 'failure' || needs.gates.result == 'failure' || needs.golden.result == 'failure' || needs.flight.result == 'failure' || needs.move.result == 'failure' || needs.lock.result == 'failure' || needs.ocean.result == 'failure' || needs.ocean-flight.result == 'failure' || needs.ocean-gate.result == 'failure' || needs.fleet.result == 'failure' || needs.kraken.result == 'failure' || needs.sea2.result == 'failure' || needs.searope.result == 'failure' || needs.searopeanim.result == 'failure'
+        if: needs.hookprevis.result == 'failure' || needs.cast.result == 'failure' || needs.gates.result == 'failure' || needs.golden.result == 'failure' || needs.flight.result == 'failure' || needs.move.result == 'failure' || needs.lock.result == 'failure' || needs.ocean.result == 'failure' || needs.ocean-flight.result == 'failure' || needs.ocean-gate.result == 'failure' || needs.fleet.result == 'failure' || needs.kraken.result == 'failure' || needs.sea2.result == 'failure' || needs.searope.result == 'failure' || needs.searopeanim.result == 'failure'
         run: echo "a farm job failed - see its log and the committed review files" && exit 1

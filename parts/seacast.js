@@ -42,6 +42,8 @@ export async function mountSeaCast(T, FX, SEA, spec, base) {
     row = rowAt(h0.x, h0.z); if (!row) for (const c of [...(place.cand ?? [])].sort((a, b) => Math.hypot(a.x - h0.x, a.z - h0.z) - Math.hypot(b.x - h0.x, b.z - h0.z))) { row = rowAt(c.x, c.z); if (row) break; }
     if (!row) rep.errors.push('group: no open row of ' + ids.length + ' spots'); else { ok = true; ids.forEach((id, i) => { const f = row[i], a = actors[id]; if (!a) return; a.root.visible = true; a.root.position.set(f.x, f.y, f.z); const cr = C.hero.crew.find(c => c.id === id); if (cr) { cr.x = f.x; cr.y = f.y; cr.z = f.z; } }); }
     rep.group = {ids, ok}; }
+  if (cfg.onShip) for (const [id, sh] of Object.entries(cfg.onShip)) onShip(T, C, rep, actors, id, sh, openSpotGrid);   // CAST-4 previs (opt-in): a cast member on ANOTHER deck (the sister on her own ship, at the rail facing the hero's)
+  if (cfg.hideStandIns) { let n = 0; for (const sh of C.ships) if (sh !== C.hero) for (const cr of sh.crew ?? []) if (cr.fig) { cr.fig.visible = false; n++; } rep.standInsHidden = n; }   // LESSONS 5: no stand-in R6 on a review sheet
   if (cfg.lean) await leanOnRail(T, C, rep, actors, cfg.lean, captain);   // CAST-3: the captain leans on a REAL rail, both hands on its top
   SEA.cast = {actors, slots: SLOTS.slice(), report: rep.report, ...rep}; return SEA.cast;
 }
@@ -70,4 +72,14 @@ async function leanOnRail(T, C, rep, actors, L, captain) {
   const gaps = gapsOf(), _unused = H.map(h => { const o = h.tip.clone(); o.y += .35; rc.set(o, new T.Vector3(0, -1, 0)); rc.far = 1; const hit = rc.intersectObject(C.hero.group, true).find(q => q.object.isMesh && visChain(q.object) && !(() => { for (let p = q.object; p; p = p.parent) if (p === a.root) return true; return false; })()); return hit ? +(hit.distance - .35).toFixed(3) : null; });
   rep.lean = {id, rail: {x: +rail.x.toFixed(2), y: +rail.y.toFixed(2), z: +rail.z.toFixed(2), u: rail.u, side}, shoulderDeg: best.th, angleErr: +best.err.toFixed(3), handGaps: gaps, pass: gaps.every(g => g != null && Math.abs(g) <= .3), rule: 'both hand tips within .3 stud of the rail top'};
   if (!rep.lean.pass) rep.errors.push('lean: hands do not touch the rail ' + JSON.stringify(gaps));
+}
+
+// CAST-4 (opt-in seaCast.onShip {ID: 'nb'}): the actor moves to an OPEN deck spot of the neighbour ship near the rail that faces the hero ship, turned toward it; a ship without such a spot is rep.errors (never left floating)
+function onShip(T, C, rep, actors, id, sh, openSpotGrid) {
+  const a = actors[id], S = sh === 'nb' ? C.nb : null; if (!a || !S) { rep.errors.push(`onShip: no ${a ? 'ship ' + sh : 'actor ' + id}`); return; }
+  const side = Math.sign(S.group.worldToLocal(C.hero.group.position.clone()).x) || 1; let f = null;
+  for (const v of [.55, .45, .65, .35, .75, .25]) { for (const u of [0, .1, -.1, .2, -.2, .3, -.3, .4, -.4]) { const [x, z] = S.md.xz(u, side * v), q = C.figFits(S.md, x, z, 0); if (q && openSpotGrid((xx, zz, y0, y1) => C.blocked(S.md, xx, zz, y0, y1), q.x, q.y, q.z, {top: 7})) { f = q; break; } } if (f) break; }
+  if (!f) { rep.errors.push(`onShip: no open spot for ${id} on ${sh}`); return; }
+  S.group.add(a.root); a.root.position.set(f.x, f.y, f.z); a.root.rotation.y = side * Math.PI / 2; a.root.visible = true;
+  const cr = C.hero.crew.find(c => c.id === id); if (cr) cr.onShip = sh; (rep.onShip ??= {})[id] = {ship: sh, x: +f.x.toFixed(2), y: +f.y.toFixed(2), z: +f.z.toFixed(2), side};
 }
