@@ -1,0 +1,18 @@
+facepack 6557969904 rbxm 64341 B, 670 image refs, 669 fetched, sizes 420x420 1000x1000 810x810 1024x1024 800x800 512x512 115x115, classes {"Model":3,"Folder":35,"Part":881,"Decal":798,"SurfaceGui":55,"TextBox":55,"SpecialMesh":1,"Attachment":19,"Weld":6,"Motor6D":6,"Snap":2,"Humanoid":1,"HumanoidDescription":1,"BodyPartDescription":6,"MeshPart":1,"Shirt":1,"Pants":1,"Camera":1}
+PASS asset_loaded hero 7 parts
+items 85 / 85 ok; routes {"key":905,"none":1,"undefined":1}
+file:///home/runner/work/blox_story/blox_story/third_party/blockrig/rbxm.js:183
+  if (!acc) throw new Error("blockrig: no Accessory in model");
+                  ^
+
+Error: blockrig: no Accessory in model
+    at describeAccessory (file:///home/runner/work/blox_story/blox_story/third_party/blockrig/rbxm.js:183:19)
+    at digestAccessory (file:///home/runner/work/blox_story/blox_story/scripts/v2/roblox-fetch.js:141:13)
+    at digest0 (file:///home/runner/work/blox_story/blox_story/scripts/v2/roblox-fetch.js:207:94)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async digest (file:///home/runner/work/blox_story/blox_story/scripts/v2/roblox-fetch.js:197:50)
+    at async file:///home/runner/work/blox_story/blox_story/scripts/v2/roblox-fetch.js:438:38
+
+Node.js v22.23.5
+greek2 entries: 0 actors, 11 props, 3 sets, hermes MISSING; not ok: 2209826477, 10791189799, 2683482724, 112493464, 303180922, 126535057692291, 823024702, 1058144111, 77566837, 109290430228255, 100153507472972, 4001679610, 81006639697888, 2858677739
+PASS no_scripts_imported 14 digests 
