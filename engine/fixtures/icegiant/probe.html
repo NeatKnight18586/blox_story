@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#888}</style>
+<script type="importmap">{"imports":{"three":"../../../node_modules/three/build/three.module.js","three/addons/":"../../../node_modules/three/examples/jsm/"}}</script></head><body>
+<!-- dev probe (Sunset Giant look-dev): raw golem glTF, unlit-ish, views via ?view=front|side|head|back; no engine look -->
+<script type="module">
+import * as T from 'three'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const q = new URLSearchParams(location.search), W = 600, H = 600, r = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); r.setSize(W, H); document.body.appendChild(r.domElement);
+const s = new T.Scene(); s.background = new T.Color('#777'); s.add(new T.HemisphereLight('#fff', '#445', 2)); const d = new T.DirectionalLight('#fff', 2); d.position.set(3, 5, 8); s.add(d);
+const g = await new GLTFLoader().loadAsync('../../../assets/creatures/ice_giant/golem.gltf'); s.add(g.scene);
+const box = new T.Box3().setFromObject(g.scene); const c = box.getCenter(new T.Vector3()), sz = box.getSize(new T.Vector3());
+const v = q.get('view') ?? 'front', cam = new T.PerspectiveCamera(30, 1, .1, 100);
+const P = {front: [0, c.y, 25], side: [25, c.y, 0], back: [0, c.y, -25], head: [0, 4.6, 9], headside: [8, 4.6, 2]}[v]; cam.position.set(...P); cam.lookAt(v.startsWith('head') ? new T.Vector3(0, 4.4, 1) : c);
+if (q.get('anim')) { const mx = new T.AnimationMixer(g.scene); mx.clipAction(g.animations.find(a => a.name === q.get('anim'))).play(); mx.setTime(+(q.get('t') ?? 0)); g.scene.updateMatrixWorld(true); }
+if (!q.get('bones')) {} else g.scene.traverse(o => { if (o.isBone) { const m = new T.Mesh(new T.SphereGeometry(.06), new T.MeshBasicMaterial({color: '#f0f', depthTest: false})); m.renderOrder = 9; o.add(m); } });
+r.render(s, cam); window.__done = {box: [box.min.toArray(), box.max.toArray()]};
+</script></body></html>

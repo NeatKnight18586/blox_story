@@ -1,0 +1,218 @@
+{
+ "note": "Sunset Giant (ICE GIANT) preset, data for parts/icegiant.js. Base mesh = 'Fire/Ice/Stone Golem' by umask007 (CC-BY 3.0) from 'GOLEM' by hendori-sama (CC-BY 4.0), textures Yughues (assets/LICENSES.md). Model units = the golem's own (\u2248 6.2 tall); the world scales it. Lonely, not evil: muted cold palette, one faded orange scarf patch, one pale-blue eye.",
+ "model": "assets/creatures/ice_giant/golem.gltf",
+ "anims": [
+  "idle",
+  "walk",
+  "flinch"
+ ],
+ "body": {
+  "tint": "#86b2e4",
+  "roughness": 0.28,
+  "normalScale": 1.2,
+  "envMapIntensity": 1.5,
+  "emissive": "#1d3a63",
+  "emissiveIntensity": 0.55,
+  "clearcoat": 0.8,
+  "clearcoatRoughness": 0.18
+ },
+ "eye": {
+  "at": [
+   0,
+   4.62,
+   1.72
+  ],
+  "r": 0.3,
+  "glow": "#a9dcff",
+  "hdr": 1.15,
+  "iris": "#3d8fd6",
+  "irisR": 0.19,
+  "pupil": "#0b1d33",
+  "pupilR": 0.085,
+  "lidPad": 1.07,
+  "irisK": 0.95,
+  "socket": [
+   0.335,
+   0.065
+  ]
+ },
+ "brow": {
+  "y": 4.9,
+  "z": 1.98,
+  "half": 0.56,
+  "len": 0.3,
+  "thick": 0.105,
+  "depth": 0.12,
+  "tilt": -6,
+  "spikes": 6,
+  "color": "#b9d0ea",
+  "emissive": "#2a4a73",
+  "emissiveIntensity": 0.45
+ },
+ "mouth": {
+  "y": 4.2,
+  "z": 1.97,
+  "half": 0.26,
+  "r": 0.04,
+  "color": "#13202f",
+  "lip": "#9fb6cc",
+  "bend": 1.0
+ },
+ "cheeks": {
+  "x": 0.4,
+  "y": 4.33,
+  "z": 1.84,
+  "r": 0.14
+ },
+ "beard": {
+  "top": 4.1,
+  "bottom": 3.2,
+  "half": 0.62,
+  "z": 1.98,
+  "curve": 0.9,
+  "bulge": 0.13,
+  "grooves": 15,
+  "groove": 0.035,
+  "tips": 9,
+  "tip": 0.22,
+  "part": 0.07,
+  "partDepth": 0.32,
+  "color": "#c9dbef",
+  "emissive": "#203a5c",
+  "emissiveIntensity": 0.4
+ },
+ "icicles": {
+  "seed": 11,
+  "n": 8,
+  "x": [
+   0.66,
+   0.92
+  ],
+  "y": 4.02,
+  "z": 1.62,
+  "len": [
+   0.2,
+   0.45
+  ],
+  "rad": [
+   0.025,
+   0.045
+  ],
+  "color": "#d6ecff"
+ },
+ "snow": [
+  {
+   "bone": "head",
+   "at": [
+    0,
+    1.35
+   ],
+   "maxY": 5.3,
+   "r": 0.3,
+   "lumps": 4,
+   "spread": 0.28
+  },
+  {
+   "bone": "chest",
+   "at": [
+    1.2,
+    0.9
+   ],
+   "maxY": 4.7,
+   "r": 0.32,
+   "lumps": 5,
+   "spread": 0.35
+  },
+  {
+   "bone": "chest",
+   "at": [
+    -1.2,
+    0.9
+   ],
+   "maxY": 4.7,
+   "r": 0.32,
+   "lumps": 5,
+   "spread": 0.35
+  }
+ ],
+ "snowColor": "#e2ecf8",
+ "scarf": {
+  "color": "#b07a57",
+  "bone": "upperhand.L",
+  "x": 1.95,
+  "w": 0.36,
+  "pad": 1.12,
+  "tail": {
+   "len": 0.9,
+   "w": 0.2
+  }
+ },
+ "rise": {
+  "frac": 0.6,
+  "from": "shoulder",
+  "fromDrop": 0.35
+ },
+ "faces": {
+  "neutral": {
+   "lid": 0.22,
+   "lower": 0.0,
+   "browInner": 0,
+   "browY": 0,
+   "corner": 0.0,
+   "cheek": 0.0,
+   "open": 0.15,
+   "gaze": [
+    0,
+    -2
+   ]
+  },
+  "tired": {
+   "lid": 0.58,
+   "lower": 0.05,
+   "browInner": 30,
+   "browY": 0.03,
+   "corner": -0.7,
+   "cheek": 0.0,
+   "open": 0.08,
+   "gaze": [
+    0,
+    -9
+   ]
+  },
+  "smile": {
+   "lid": 0.12,
+   "lower": 0.32,
+   "browInner": 7,
+   "browY": 0.05,
+   "corner": 0.9,
+   "cheek": 1.0,
+   "open": 0.2,
+   "gaze": [
+    0,
+    0
+   ]
+  }
+ },
+ "armsDown": {
+  "shoulder": 48,
+  "upperhand": 22,
+  "bones": [
+   "shoulder",
+   "upperhand",
+   "arm",
+   "thumb1",
+   "thumb2",
+   "Thumb3",
+   "indexf1",
+   "indexf2",
+   "indexf3",
+   "widef1",
+   "widef2",
+   "widef3"
+  ]
+ },
+ "snowEmissive": [
+  "#2a4466",
+  0.22
+ ]
+}
