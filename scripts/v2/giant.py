@@ -40,7 +40,10 @@ PICK = {'skin': [r'^old_(caucasian|lightskinned|light)_male\b', r'^old_[a-z]+_ma
 # v2: a muscular labourer (macros), the weathered face on EVERY variant (BASE2: a big crooked nose broken long ago, deep-set eyes, one lid lower), 3 variants
 # that differ at a glance in silhouette (nose + brow; the beard shape is the kit's hair cards), and a second body take (bodyB morph: broader, leaner)
 MACROS2 = {'gender': 1.0, 'age': .92, 'muscle': .92, 'weight': .62, 'height': .5, 'proportions': .42, 'race': {'caucasian': .55, 'asian': .2, 'african': .25}}
-MACROS2B = {**MACROS2, 'muscle': .7, 'weight': 1.0, 'proportions': .25}   # take B: stocky + heavy (barrel chest, thick waist); take A: the lean muscular labourer
+MACROS2B = {**MACROS2, 'muscle': .7, 'weight': 1.0, 'proportions': .25}
+# RIG-3: the macro change alone moves take B by only ~2.6 cm (1.5 % of the height: RIG-3 farm run 48309011917), so B also stacks body DETAIL targets
+# (globbed under data/targets like the face variants): barrel chest, deep torso, belly, broad hips, thick neck
+BODYB = {'torso/*torso-scale-horiz-incr*': 1.0, 'torso/*torso-scale-depth-incr*': .9, 'stomach/*stomach-pregnant-incr*': .6, 'hip/*hip-scale-horiz-incr*': .6, 'neck/*neck-scale-horiz-incr*': .7}   # take B: stocky + heavy (barrel chest, thick waist); take A: the lean muscular labourer
 BASE2 = {'nose/*nose-hump-incr*': 1.0, 'nose/*nose-trans-in*|nose/*nose-trans-out*': .6, 'nose/*nose-septumangle-decr*|nose/*nose-septumangle-incr*': .9, 'nose/*nose-scale-vert-incr*': .5,
          'nose/*nose-volume-incr*|nose/*nose-scale-depth-incr*': .7, 'eyes/*r-eye-height1-decr*|eyes/*r-eye-height2-decr*': .9, 'eyes/*l-eye-push1-in*|eyes/*eye-push1-in*': .7,
          'eyes/*r-eye-push1-in*': .7, 'eyebrows/*eyebrows-trans-forward*|forehead/*forehead-trans-forward*': .7, 'cheek/*cheek-bones-incr*': .3, 'chin/*chin-prominent-incr*|chin/*chin-jutting*': .25}
@@ -121,22 +124,9 @@ try:
     for k, v in MACROS.items():
         if k == 'race': macro['race'].update(v)
         else: macro[k] = v
-    # RIG-3: the macro dict handed to create_human did not reach the mesh (RIG-2: bodyB moved ≤ 0.014 m, take B = A), so the macros are SET ON THE HUMAN after
-    # create_human (HumanObjectProperties) and the macro targets are rebuilt (TargetService.reapply_macro_details) before anything is fitted to it
-    def apply_macros(o, M, tag):
-        try: HOP = importlib.import_module(MODULE + '.entities.objectproperties').HumanObjectProperties
-        except Exception as e: fail(f'macros {tag}: HumanObjectProperties import: {e}'); return 0.0
-        def mx():
-            if not o.data.shape_keys: return [v.co.copy() for v in o.data.vertices]
-            k = o.shape_key_add(name='_m', from_mix=True); co = [v.co.copy() for v in k.data]; o.shape_key_remove(k); return co
-        before = mx()
-        for k, v in M.items():
-            for kk, vv in (v.items() if k == 'race' else [(k, v)]): HOP.set_value(kk, vv, entity_reference=o)
-        TargetService.reapply_macro_details(o)
-        after = mx()
-        d = max((a - b).length for a, b in zip(after, before)); R.setdefault('macroApplied', {})[tag] = round(d, 4); return d
+    # RIG-3 finding (farm run 48309011917): create_human DOES apply the macro dict (MPFB 2.0.18 humanservice.create_human sets HumanObjectProperties +
+    # reapply_macro_details); setting them again moved nothing (0.0 m). Take B ≈ A because the macro difference itself is small → BODYB detail targets below.
     body = HumanService.create_human(mask_helpers=True, detailed_helpers=True, extra_vertex_groups=True, feet_on_ground=True, scale=.1, macro_detail_dict=macro)
-    if V2: apply_macros(body, MACROS, 'A')
     body.name = 'giant_body'; R['macros'] = MACROS; record('base mesh + macro targets', os.path.join(DATA, '3dobjs'), MPFB_LIC); step(f'human created: {len(body.data.vertices)} verts')
 
     skins = AssetService.list_mhmat_assets('skins'); R['skinsAvailable'] = sorted(os.path.basename(str(p)) for p in skins)[:60]
@@ -196,7 +186,14 @@ try:
         for k, v in MACROS2B.items():
             if k == 'race': mB['race'].update(v)
             else: mB[k] = v
-        hb = HumanService.create_human(mask_helpers=True, detailed_helpers=True, extra_vertex_groups=True, feet_on_ground=True, scale=.1, macro_detail_dict=mB); apply_macros(hb, MACROS2B, 'B'); bco = mix(hb)
+        hb = HumanService.create_human(mask_helpers=True, detailed_helpers=True, extra_vertex_groups=True, feet_on_ground=True, scale=.1, macro_detail_dict=mB); usedB = []
+        for pat, w in BODYB.items():
+            hits = next((h for h in (sorted(glob.glob(os.path.join(tdir, alt + '.target*'))) for alt in pat.split('|')) if h), [])
+            if not hits: R.setdefault('targetMisses', []).append(pat); continue
+            record('target body B', hits[0], MPFB_LIC); TargetService.load_target(hb, hits[0], weight=w, name='bb_' + str(len(usedB))); usedB.append(os.path.relpath(hits[0], tdir))
+        R['bodyBTargets'] = usedB
+        if len(usedB) < 3: fail(f'bodyB: only {len(usedB)} body targets matched')
+        bco = mix(hb)
         if len(bco) == len(base_co):
             bodyB_co = [bco[i] + (BASE_DELTA[1][i] - BASE_DELTA[0][i]) if BASE_DELTA else bco[i] for i in range(len(bco))]
             dB = max((bodyB_co[i] - base_co[i]).length for i in range(len(bco))); hgt = max(c.z for c in base_co) - min(c.z for c in base_co)
