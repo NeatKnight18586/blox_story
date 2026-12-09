@@ -34,7 +34,8 @@ VARIANTS = {
 PICK = {'skin': [r'^old_(caucasian|lightskinned|light)_male\b', r'^old_[a-z]+_male\b', r'^middleage_(caucasian|light)_male\b'],   # '_male' never matches 'female'
         'eyes': [r'high.?poly', r'low.?poly'], 'eyes_mat': [r'(grey|gray|lightblue|blue|brown)'],
         'eyebrows': [r'eyebrow0(10|01|04|05)', r'eyebrow'], 'eyelashes': [r'eyelashes0?2', r'eyelashes'],
-        'hair': [r'^short02', r'^short04', r'^short01', r'^short03', r'^short']}   # ordered: a short, thinning-friendly cut for an old man; never a bob / braid
+        'hair': [r'^short02', r'^short04', r'^short01', r'^short03', r'^short'],   # ordered: a short, thinning-friendly cut for an old man; never a bob / braid
+        'clothes': [r'^male_casualsuit0?[1-6]\b', r'^male_worksuit', r'^male_[a-z]*suit']}   # a plain everyday outfit (never 'female_*', never armour)   # ordered: a short, thinning-friendly cut for an old man; never a bob / braid
 GREY_HAIR = (.80, .80, .78)     # soft grey-white (beard, brows, hair)
 PALE = (.94, .93, .95)          # cloud-pale skin target
 BEARD = {'layers': 6, 'step': .0016, 'firstOff': .0005}   # shell offsets in Blender units (MPFB scale .1: 1 unit ≈ 1 m)
@@ -124,6 +125,15 @@ try:
         obj = HumanService.add_mhclo_asset(p, body, asset_type=atype, subdiv_levels=0, material_type='MAKESKIN')
         obj.name = 'giant_' + kind; proxies[kind] = obj; step(f'{kind} {os.path.basename(p)}')
 
+    # clothes: a plain CC0 outfit from the same pack (a kids' episode: the giant is dressed); optional, but reported
+    lst = AssetService.list_mhclo_assets('clothes'); R['available']['clothes'] = sorted(os.path.basename(str(p)) for p in lst)[:60]
+    p = first(lst, PICK['clothes'])
+    if p:
+        record('clothes', p, PACK_LIC); mat = os.path.splitext(p)[0] + '.mhmat'
+        if os.path.exists(mat): record('clothes material', mat, PACK_LIC)
+        obj = HumanService.add_mhclo_asset(p, body, asset_type='Clothes', subdiv_levels=0, material_type='MAKESKIN'); obj.name = 'giant_clothes'; proxies['clothes'] = obj; step('clothes ' + os.path.basename(p))
+    else: step('clothes: none matched ' + str(PICK['clothes']))
+
     # ---- the rig: MakeHuman default skeleton (fingers + face) --------------------------------------------------------------------------------------------------
     rig = HumanService.add_builtin_rig(body, 'default'); rig.name = 'giant_rig'
     rf = os.path.join(DATA, 'rigs', 'standard', 'rig.default.json'); record('rig', rf, MPFB_LIC)
@@ -157,14 +167,21 @@ try:
     bpy.context.view_layer.objects.active = body
     body.shape_key_clear()
     for i, v in enumerate(body.data.vertices): v.co = base_co[i]
+    # every MASK modifier becomes real geometry: MPFB's helper mask SHOWS its group (keep it), a clothes mask is inverted (delete the skin under the outfit)
+    masks = [(m.vertex_group, m.invert_vertex_group) for m in body.modifiers if m.type == 'MASK' and m.vertex_group]; R['masks'] = [[g, inv] for g, inv in masks]
     for m in list(body.modifiers):
         if m.type == 'MASK': body.modifiers.remove(m)
     vg = {g.index: g.name for g in body.vertex_groups}; R['vertexGroups'] = sorted(vg.values())[:60]
+    hidden_under = set()
+    for gname, inv in masks:
+        if inv and gname in body.vertex_groups and gname != 'body':
+            gi2 = body.vertex_groups[gname].index; hidden_under |= {v.index for v in body.data.vertices if any(g.group == gi2 and g.weight > .5 for g in v.groups)}
     if 'body' in body.vertex_groups:
         gi = body.vertex_groups['body'].index; keep = [v.index for v in body.data.vertices if any(g.group == gi and g.weight > .5 for g in v.groups)]
     else:   # no 'body' group: keep every vertex outside the helper / joint groups
         hl = {i for i, n in vg.items() if re.match(r'(helper|joint|HelperGeometry|JointCubes)', n, re.I)}
         keep = [v.index for v in body.data.vertices if not any(g.group in hl and g.weight > .5 for g in v.groups)]
+    R['skinHiddenUnderClothes'] = len(hidden_under); keep = [i for i in keep if i not in hidden_under]
     if len(keep) < 5000: fail(f'bake: only {len(keep)} body vertices kept (groups: {R["vertexGroups"][:20]})'); raise SystemExit
     bm = bmesh.new(); bm.from_mesh(body.data); ks = set(keep); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.index not in ks], context='VERTS'); bm.to_mesh(body.data); bm.free()
     for g in list(body.vertex_groups):
@@ -186,20 +203,28 @@ try:
             for v in o.data.vertices:
                 _, j, _ = kd.find(wm @ v.co); d = vco[name][keep[j]] - base_co[keep[j]]; k.data[v.index].co = v.co + d
     # ---- beard: shell layers cut from the lower face (same skin weights + morphs), planar strand UVs, grey strand alpha texture -------------------------------
-    H = max(v.co.z for v in body.data.vertices); head_pts = [v.co for v in body.data.vertices if v.co.z > H * .87]
-    hx = [p.x for p in head_pts]; hy = [p.y for p in head_pts]; hz = [p.z for p in head_pts]
-    cx, ylo, yhi, z0 = sum(hx) / len(hx), min(hy), max(hy), min(hz)
-    W = max(hx) - min(hx); front = ylo   # MakeHuman faces -Y
-    chin = min((p for p in head_pts if abs(p.x - cx) < W * .08 and p.y < ylo + (yhi - ylo) * .35), key=lambda p: p.z, default=None)
-    mouthz = (chin.z if chin else z0) + (H - z0) * .075
+    # the region is anchored on the RIG, not on height fractions: mouth = the lip-ring bones (oris*), eye level = eye.L / eye.R, chin = the jaw bone's tail
+    # (all in the body's local space; MakeHuman faces -Y). F = eye-to-mouth height sets every other distance.
+    from mathutils import Vector
+    BW = body.matrix_world.inverted() @ rig.matrix_world
+    bh = lambda n: BW @ rig.data.bones[n].head_local; bt = lambda n: BW @ rig.data.bones[n].tail_local
+    oris = [bh(b.name) for b in rig.data.bones if b.name.startswith('oris')]
+    if len(oris) < 4: fail(f'beard: lip-ring bones (oris*) missing ({len(oris)})'); raise SystemExit
+    M0 = sum(oris, Vector()) / len(oris); ze = (bh('eye.L').z + bh('eye.R').z) / 2; cx = (bh('eye.L').x + bh('eye.R').x) / 2
+    mouthz, front = M0.z, min(o.y for o in oris); F = ze - mouthz
+    jt = bt('jaw'); chinz = jt.z if .25 * F < mouthz - jt.z < 1.3 * F else mouthz - .75 * F
+    H = max(v.co.z for v in body.data.vertices); W = 1.0; z0 = chinz
     def in_beard(p):
-        u = (p.x - cx) / W; fz = p.z - (chin.z if chin else z0); dy = p.y - front
-        if p.z > mouthz + (H - z0) * .035 or dy > (yhi - ylo) * .55: return False
-        if abs(u) > .47 or fz < -(H - z0) * .045: return False
-        lip = ((p.z - mouthz) / ((H - z0) * .018)) ** 2 + (u / .17) ** 2 < 1 and dy < (yhi - ylo) * .12
+        dx, dz, dy = abs(p.x - cx), p.z - mouthz, p.y - front          # dy > 0 = behind the lips
+        if dz > .24 * F or p.z < chinz - .6 * F: return False            # from just above the upper lip down to under the chin
+        if dy > 1.45 * F: return False                                     # nothing behind the jaw hinge (no neck ring)
+        if p.z < chinz - .05 * F and dy > .9 * F: return False             # under the chin: only the front part of the throat line
+        if dz > .06 * F and dx > .55 * F: return False                     # the moustache stays narrow (no cheeks above the lip line)
+        if dx > 1.05 * F: return False                                     # the jaw width
+        lip = (dz / (.16 * F)) ** 2 + (dx / (.42 * F)) ** 2 < 1 and dy < .35 * F
         return not lip
-    sel = [i for i, v in enumerate(body.data.vertices) if v.co.z > H * .8 and in_beard(v.co)]
-    R['beard'] = {'verts': len(sel), 'headH': round(H - z0, 4)}
+    sel = [i for i, v in enumerate(body.data.vertices) if v.co.z > chinz - F and in_beard(v.co)]
+    R['beard'] = {'verts': len(sel), 'F': round(F, 4), 'mouthz': round(mouthz, 4), 'chinz': round(chinz, 4), 'eyez': round(ze, 4), 'jawTailOk': bool(.25 * F < mouthz - jt.z < 1.3 * F)}
     if len(sel) < 80: fail(f'beard region too small ({len(sel)} verts)')
     img = bpy.data.images.new('beard_strands', 512, 512, alpha=True)
     try:
@@ -220,12 +245,12 @@ try:
         sh.data.materials.clear(); sh.data.materials.append(bmat)
         off = BEARD['firstOff'] + L * BEARD['step']; sh.data.update(); N = [v.normal.copy() for v in sh.data.vertices]
         for kb in sh.data.shape_keys.key_blocks:
-            for v in sh.data.vertices: kb.data[v.index].co = kb.data[v.index].co + N[v.index] * off * (1 + .5 * max(0, (mouthz - kb.data[v.index].co.z) / (H - z0) * 8))
+            for v in sh.data.vertices: kb.data[v.index].co = kb.data[v.index].co + N[v.index] * off * (1 + .5 * max(0, (mouthz - kb.data[v.index].co.z) / F * 1.2))
         for v in sh.data.vertices: v.co = sh.data.shape_keys.key_blocks['Basis'].data[v.index].co
         while sh.data.uv_layers: sh.data.uv_layers.remove(sh.data.uv_layers[0])
         uv = sh.data.uv_layers.new(name='UVMap')
         for poly in sh.data.polygons:
-            for li in poly.loop_indices: p = sh.data.vertices[sh.data.loops[li].vertex_index].co; uv.data[li].uv = ((p.x - cx) / W * 3 + .5 + L * .13, (p.z - mouthz) / (H - z0) * 6 + .9)
+            for li in poly.loop_indices: p = sh.data.vertices[sh.data.loops[li].vertex_index].co; uv.data[li].uv = ((p.x - cx) / F * .9 + .5 + L * .13, (p.z - mouthz) / F * .55 + .85)
     step(f'beard {BEARD["layers"]} shells, {len(sel)} verts')
 
     # ---- look: hair, brows, lashes → soft grey-white (alpha kept); skin → cloud-pale (luma kept) --------------------------------------------------------------
@@ -242,7 +267,26 @@ try:
         P = np.array(im.pixels[:], dtype='float32').reshape(-1, 4); P = fn(P); im.pixels.foreach_set(P.ravel()); im.pack()
     def grey(P): l = (P[:, 0] * .3 + P[:, 1] * .59 + P[:, 2] * .11)[:, None]; P[:, :3] = np.array(GREY_HAIR)[None] * (.78 + .3 * np.clip(l / max(1e-3, float(l.mean())), .5, 1.4)) * .9; return P
     def pale(P): l = (P[:, 0] * .3 + P[:, 1] * .59 + P[:, 2] * .11)[:, None]; t = np.array(PALE)[None] * np.clip(l / max(1e-3, float(l.mean())), .7, 1.15); P[:, :3] = P[:, :3] * .35 + t * .65; return P
+    BROW = (.50, .50, .49)   # brows a darker grey than the hair: pale-on-pale vanishes
+    def brow(P): l = (P[:, 0] * .3 + P[:, 1] * .59 + P[:, 2] * .11)[:, None]; P[:, :3] = np.array(BROW)[None] * (.8 + .3 * np.clip(l / max(1e-3, float(l.mean())), .5, 1.4)); return P
+    def iris(P):   # tired, patient eyes: saturated (iris) pixels → a soft grey-blue at their own brightness (lifted a little); sclera and pupil stay
+        P[:, :3] = np.clip(P[:, :3], 0, 1) ** 2.2   # Image.pixels of a byte PNG = the stored sRGB values: work in linear, write back sRGB
+        mx, mn = P[:, :3].max(1), P[:, :3].min(1); sat = (mx - mn) / np.maximum(mx, 1e-4); l = P[:, :3] @ np.array([.3, .59, .11])
+        k = np.clip((sat - .35) / .2, 0, 1) * np.clip((l - .003) / .006, 0, 1) * np.clip((.22 - l) / .06, 0, 1)   # linear pixels: the iris is dark + saturated
+        t = np.array([.50, .62, .72])[None] * np.clip(l * 4 + .10, 0, .6)[:, None]
+        P[:, :3] = (P[:, :3] * (1 - k[:, None]) + t * k[:, None]) ** (1 / 2.2); return P
     seen = set()
+    if 'eyes' in proxies:
+        for im in imgs_of(proxies['eyes']):
+            if im.name not in seen and not re.search(r'normal|nor_|bump|spec|rough', im.name, re.I): seen.add(im.name); remap(im, iris)
+    WOOL = (.80, .78, .73)   # cloud-wool: the outfit keeps its own shading, toward one soft pale oatmeal
+    def wool(P): l = (P[:, 0] * .3 + P[:, 1] * .59 + P[:, 2] * .11)[:, None]; P[:, :3] = np.array(WOOL)[None] * np.clip(.55 + .45 * l / max(1e-3, float(l.mean())), .35, 1.15); return P
+    if 'clothes' in proxies:
+        for im in imgs_of(proxies['clothes']):
+            if im.name not in seen and not re.search(r'normal|nor_|bump|spec|rough', im.name, re.I): seen.add(im.name); remap(im, wool)
+    if 'eyebrows' in proxies:
+        for im in imgs_of(proxies['eyebrows']):
+            if im.name not in seen: seen.add(im.name); remap(im, brow)
     for kind in ('hair', 'eyebrows', 'eyelashes'):
         if kind in proxies:
             for im in imgs_of(proxies[kind]):

@@ -8,14 +8,14 @@
 //   {group, height, setVariant(name), bones, bone(name), aimBone, armIK, curlFingers, palm(side), mist(camera), shadowOnly(on), meshes}.
 
 export const GIANT = {
-  height: 300,          // studs, head top to feet (the palm must be ≥ palmK × the kid: 6 × 5.2 = 31.2 studs → giant ≥ ~290)
+  height: 330,          // studs, head top to feet (the palm must be ≥ palmK × the kid: 6 × 5.2 = 31.2 studs; the MakeHuman hand is ~9.8 % of the height → giant ≥ ~320)
   kidH: 5.2, palmK: 6,  // engine/look5.js R6P.H = the R6 kid height
   variants: ['faceA', 'faceB', 'faceC'],
   skin: {tint: '#fbf8f8', roughness: .62, sheen: .35, sheenColor: '#fff0ec', sheenRoughness: .65, specularIntensity: .35, wrap: .45, sss: '#f3c9c0', sssK: .22, envMapIntensity: 1},
   hair: {tint: '#d9d9d5', roughness: .75, alphaTest: .35},
   mist: {colour: '#eef1f6', opacity: .34, anchors: [   // bone, size (× height), push (× height, toward the silhouette side), count
     ['upperarm01.L', .10, .05, 2], ['upperarm01.R', .10, .05, 2], ['lowerarm01.L', .08, .04, 1], ['lowerarm01.R', .08, .04, 1],
-    ['shoulder01.L', .09, .05, 1], ['shoulder01.R', .09, .05, 1], ['spine03', .16, .09, 3], ['spine05', .18, .10, 3], ['pelvis', .20, .10, 3], ['head', .07, .05, 1]]},
+    ['shoulder01.L', .09, .05, 1], ['shoulder01.R', .09, .05, 1], ['spine03', .16, .09, 3], ['spine05', .18, .10, 3], ['spine01', .20, .10, 3], ['head', .07, .05, 1]]},
   shadowLayer: 2,
   // poses as DATA: arm targets in the giant's own frame (× height; x = his left, y up, z = forward), palm normal wanted, finger curl (deg)
   poses: {
@@ -45,9 +45,11 @@ export function createGiant(T, gltf, {patch = m => m, G = GIANT} = {}) {
   // three's GLTFLoader sanitises node names (PropertyBinding: '.', ':', '/', '[', ']' dropped: 'hand.L' → 'handL'), so bones are keyed by the normalised name
   const key = n => String(n).replace(/[\[\]\.:\/\s]/g, ''), meshes = [], bonesRaw = new Map(); let skel = null;
   root.traverse(o => { if (o.isBone) bonesRaw.set(key(o.name), o); if (o.isMesh) { meshes.push(o); o.frustumCulled = false; o.castShadow = o.receiveShadow = true; if (o.skeleton) skel = o.skeleton; } });
-  const bones = {get: n => bonesRaw.get(key(n)), has: n => bonesRaw.has(key(n)), get size() { return bonesRaw.size; }, entries: () => bonesRaw.entries(), [Symbol.iterator]: () => bonesRaw.entries()};
+  // the MakeHuman 'default' skeleton calls the hand bone wrist.L / wrist.R: the kit's names resolve through these aliases (first present wins)
+  const ALIAS = {'hand.L': ['hand.L', 'wrist.L'], 'hand.R': ['hand.R', 'wrist.R']}, res = n => (ALIAS[n] ?? [n]).map(key).find(k => bonesRaw.has(k)) ?? key(n);
+  const bones = {get: n => bonesRaw.get(res(n)), has: n => bonesRaw.has(res(n)), get size() { return bonesRaw.size; }, entries: () => bonesRaw.entries(), [Symbol.iterator]: () => bonesRaw.entries()};
   const need = ['hand.L', 'hand.R', 'upperarm01.L', 'upperarm01.R', 'lowerarm01.L', 'lowerarm01.R', 'head', 'jaw', 'finger3-1.R', 'finger3-3.R'];
-  const missing = need.filter(n => !bones.has(n)); if (missing.length) throw new Error('giant: bones missing in the GLB: ' + missing.join(', '));
+  const missing = need.filter(n => !bones.has(n)); if (missing.length) throw new Error('giant: bones missing in the GLB: ' + missing.join(', ') + ' (GLB bones: ' + [...bonesRaw.keys()].slice(0, 200).join(' ') + ')');
   // scale to GIANT.height (raw = the bind-pose bounding box)
   root.updateMatrixWorld(true); const bb = new T.Box3(); for (const m of meshes) { m.geometry.computeBoundingBox(); bb.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld)); }
   const raw = bb.max.y - bb.min.y, k = giantScale(raw, G.height); root.scale.setScalar(k); root.position.y = -bb.min.y * k; group.updateMatrixWorld(true);

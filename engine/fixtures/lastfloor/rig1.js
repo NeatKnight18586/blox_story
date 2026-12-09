@@ -77,7 +77,8 @@ catch (e) { errors.push('giant: assets/creatures/giant/giant.glb: ' + e.message)
 // ---- gates (LESSONS 2): coverage + unoccluded (id masks), clearance (rays), framing of a must-be-whole subject
 const MW = 180, MH = 320, mrt = new T.WebGLRenderTarget(MW, MH), px = new Uint8Array(MW * MH * 4), WHITE = new T.MeshBasicMaterial({color: '#fff'}), BLACK = new T.MeshBasicMaterial({color: '#000'});
 const hidden = o => /mist/.test(o.name);
-function maskCount(subjects, occluders) { const saved = [], subj = new Set(); for (const s of subjects) s.traverse(o => o.isMesh && subj.add(o));
+let maskClip = null;   // a tile may define its subject as the part above a plane (T13: the giant above the cloud deck he wades in); applied to BOTH mask renders
+function maskCount(subjects, occluders) { WHITE.clippingPlanes = maskClip ? [maskClip] : null; renderer.localClippingEnabled = !!maskClip; WHITE.needsUpdate = true; const saved = [], subj = new Set(); for (const s of subjects) s.traverse(o => o.isMesh && subj.add(o));
   scene.traverse(o => { if (!o.isMesh) return; saved.push([o, o.material, o.visible]); if (hidden(o)) { o.visible = false; return; } if (subj.has(o)) o.material = WHITE; else if (occluders) { const m = BLACK.clone(); const src = [].concat(o.material)[0]; if (src?.alphaMap || src?.alphaTest) { m.alphaMap = src.alphaMap ?? null; m.alphaTest = .5; m.map = src.alphaTest ? src.map : null; } o.material = m; } else o.visible = false; });
   const bg = scene.background, env = scene.environment; scene.background = null; scene.environment = null; renderer.setRenderTarget(mrt); renderer.setClearColor('#000', 1); renderer.clear(); renderer.render(scene, camera); renderer.readRenderTargetPixels(mrt, 0, 0, MW, MH, px); renderer.setRenderTarget(null);
   for (const [o, m, v] of saved) { o.material = m; o.visible = v; } scene.background = bg; scene.environment = env; let n = 0; for (let i = 0; i < px.length; i += 4) if (px[i] > 127) n++; lastMask = px.slice(); return n; }
@@ -121,38 +122,45 @@ const faceTile = (variant, rot) => () => { setStalk(stalkStill({lean: 0})); setS
   return {subjects: [giant.group], min: .25, extra: {variant, sunFromCamDeg: rot}, focus: cam.distanceTo(eye), after: () => { hero.root.visible = true; }}; };
 ['faceA', 'faceB', 'faceC'].forEach((v, i) => { TILES['T' + (6 + i * 2)] = {title: `face ${v}, sun beside the camera`, need: ['giant'], f: faceTile(v, 35)}; TILES['T' + (7 + i * 2)] = {title: `face ${v}, sun side / behind`, need: ['giant'], f: faceTile(v, 115)}; });
 TILES.T12 = {title: 'open hand holding the hero', need: ['giant', 'hero', 'stalk'], f: () => { setSun(); setStalk(stalkStill({lean: 0})); placeGiant(giantRoot(), 0, 'openHand', 'faceA');
-  const P = giant.palm('right'), up = P.normal.clone().normalize(); giant.group.updateMatrixWorld(true);
+  const P = giant.palm('right'), up = P.normal.clone().normalize(); giant.group.updateMatrixWorld(true); P.centre.copy(P.wrist).lerp(W(giant.bone('finger3-1.R')), .85);   // mid-palm (the MakeHuman wrist head sits up in the wrist)
   // the kid stands ON the skin: drop a ray onto the posed (skinned) hand mesh above the palm centre; the feet go to the hit point
-  const drop = new T.Raycaster(P.centre.clone().add(new T.Vector3(0, .15 * GIANT.height, 0)), new T.Vector3(0, -1, 0), 0, .3 * GIANT.height), hit = drop.intersectObjects(giant.meshes, false)[0];
-  heroAt(hit ? hit.point.clone().add(new T.Vector3(0, .05, 0)) : P.centre.clone().addScaledVector(up, .012 * GIANT.height), 20);
-  const hb = heroBox(), hc = hb.getCenter(new T.Vector3()), cam = hc.clone().add(new T.Vector3(.10, .07, .2).multiplyScalar(GIANT.height)), at = P.centre.clone().lerp(hc, .45);
+  const drop = new T.Raycaster(P.centre.clone().addScaledVector(up, .03 * GIANT.height), up.clone().negate(), 0, .06 * GIANT.height); drop.layers.enableAll(); const hit = drop.intersectObjects(giant.meshes, false)[0];   // from just above the palm, along its normal (a vertical ray hits the raised forearm first)
+  const feet = hit ? hit.point.clone().add(new T.Vector3(0, .05, 0)) : P.centre.clone().addScaledVector(up, .012 * GIANT.height), cam = feet.clone().add(new T.Vector3(.045, .045, .09).multiplyScalar(GIANT.height));
+  heroAt(feet, Math.atan2(cam.x - feet.x, cam.z - feet.z) / D);   // the kid faces the camera
+  const hb = heroBox(), hc = hb.getCenter(new T.Vector3()), at = P.centre.clone().lerp(hc, .45);
   look(cam, at, 50); giant.mist(camera); fitShadow(at, GIANT.height * .3);
   return {subjects: [hero.root], min: .02, whole: hero.root, group: [giant.group, hero.root], extra: {...palmCheck(P.len), palmUp: +up.y.toFixed(2), onSkin: !!hit}, focus: cam.distanceTo(hc)}; }};
-TILES.T13 = {title: 'the giant hugging the stalk (row 37)', need: ['giant', 'hero', 'stalk'], f: () => { setSun(); setStalk(stalkStill({lean: 0})); const ik = placeGiant(giantRoot(), 0, 'hug', 'faceA');
-  const last = pose.tiers[4], lc = new T.Vector3(...last.c), heroP = lc.clone().add(new T.Vector3(28, STALK.cloud.thick * 1.2, 92)); heroAt(heroP, 200);
-  const chest = W(giant.bone('spine03')), cam = new T.Vector3(chest.x + 40, chest.y - 10, chest.z + 260), at = chest.clone().add(new T.Vector3(10, -20, 0));
+TILES.T13 = {title: 'the giant hugging the stalk (row 37)', need: ['giant', 'hero', 'stalk'], f: () => { setSun(); setStalk(stalkStill({lean: 0}));
+  // the cloud giant wades waist-deep in the Gold cloud (his head stays under the Last Floor); the kid stands on Gold in the foreground, the camera low at Gold's edge
+  const gold = pose.tiers[3], gc = new T.Vector3(...gold.c), top = gc.y + STALK.cloud.thick, r0 = giantRoot(); r0.y = top - .45 * GIANT.height; const ik = placeGiant(r0, 0, 'hug', 'faceA');
+  const onCloud = (x, z) => { const rc2 = new T.Raycaster(new T.Vector3(x, top + 60, z), new T.Vector3(0, -1, 0), 0, 120), h = rc2.intersectObject(stalk.tiers[3], true)[0]; return h ? h.point.y : top; };
+  const chest = W(giant.bone('spine03')), cam = new T.Vector3(chest.x + 150, top + 62, chest.z + 270), at = new T.Vector3(chest.x + 20, top + .17 * GIANT.height, chest.z);   // off-axis: his face beside the stalk, not behind it
+  const toC = new T.Vector3(chest.x - cam.x, 0, chest.z - cam.z).normalize(), hp = cam.clone().addScaledVector(toC, 205).add(new T.Vector3(-toC.z, 0, toC.x).multiplyScalar(-14));   // the kid: on Gold, 205 studs in front of the lens
+  heroAt(new T.Vector3(hp.x, onCloud(hp.x, hp.z) + .05, hp.z), Math.atan2(chest.x - hp.x, chest.z - hp.z) / D);   // looking up at him
   look(cam, at, 50); giant.mist(camera); fitShadow(chest, GIANT.height * .7);
-  return {subjects: [giant.group], min: .08, whole: hero.root, extra: {ik}, focus: cam.distanceTo(chest)}; }};
+  return {subjects: [giant.group, stalk.stalk], min: .08, clipBelow: top, whole: hero.root, extra: {ik, subject: 'giant + the stalk he hugs, above the Gold cloud deck'}, focus: cam.distanceTo(chest)}; }};
 TILES.T14 = {title: 'the giant\'s shadow across a cloud tier', need: ['giant', 'stalk'], f: () => { setSun(); setStalk(stalkStill({lean: 0})); hero.root.visible = false;
-  const gold = pose.tiers[3], gc = new T.Vector3(...gold.c), chestAt = gc.clone().addScaledVector(SUN.dir, GIANT.height * .9); placeGiant(chestAt.clone().add(new T.Vector3(0, -.72 * GIANT.height, 0)), 0, 'openHand', 'faceA');
+  const gold = pose.tiers[4], gc = new T.Vector3(...gold.c),   // the Last Floor tier: nothing above it, so his shadow is the only one on it (a lower tier sits in the tier-above's shadow)
+  chestAt = gc.clone().addScaledVector(SUN.dir, GIANT.height * .9); placeGiant(chestAt.clone().add(new T.Vector3(0, -.72 * GIANT.height, 0)), 0, 'openHand', 'faceA');
   const chestB = giant.bone('spine03') ?? giant.bone('head'); giant.group.position.add(chestAt.clone().sub(W(chestB))); giant.group.updateMatrixWorld(true);   // his real chest on the sun ray, whatever the GLB's origin
   giant.shadowOnly(true, sun);
   const cam = gc.clone().add(new T.Vector3(-SUN.dir.x * 230 + 60, 170, -SUN.dir.z * 230 + 60)); look(cam, gc, 55); fitShadow(gc.clone().lerp(chestAt, .5), GIANT.height * 1.2);
-  return {subjects: [stalk.tiers[3]], min: .25, shadowTier: 3, extra: {shadowOnly: true}, focus: cam.distanceTo(gc), after: () => { giant.shadowOnly(false); hero.root.visible = true; }}; }};
+  return {subjects: [stalk.tiers[4]], min: .25, shadowTier: 4, extra: {shadowOnly: true}, focus: cam.distanceTo(gc), after: () => { giant.shadowOnly(false); hero.root.visible = true; }}; }};
 
 const have = {stalk: !!stalk, hero: !!hero && !(info.heroHead?.missing?.length), giant: !!giant};
 function render(id, w, h) {
   const t = TILES[id], miss = t.need.filter(k => !have[k]); if (miss.length) return {id, title: t.title, skipped: 'missing: ' + miss.join(', '), gate: {pass: false}};
   renderer.setSize(w, h, false); camera.aspect = w / h; hero.root.visible = true; if (giant) { giant.group.visible = true; giant.shadowOnly(false); }
   const r = t.f(); scene.updateMatrixWorld(true); if (giant?.group.visible) giant.mist(camera);
-  const gate = {vis: visibility(r.subjects, r.min), clear: clearance()};
+  maskClip = r.clipBelow != null ? new T.Plane(new T.Vector3(0, 1, 0), -r.clipBelow) : null;
+  const gate = {vis: visibility(r.subjects, r.min), clear: clearance()}; maskClip = null;
   if (r.whole) { const b = new T.Box3().setFromObject(r.whole); gate.whole = {inFrame: inFrame(b), ...visibility([r.whole], 0)}; gate.whole.pass = gate.whole.inFrame && gate.whole.unoccluded >= .9; }
   if (r.group) gate.group = visibility(r.group, .25);
   if (r.shadowTier != null) { // shadow share: tier pixels darkened by the giant (render the tier lit with / without the giant in the shadow map)
     const tier = stalk.tiers[r.shadowTier]; maskCount([tier], true); const tm = lastMask;   // only the tier's visible pixels count
     const lum = () => { post.render(scene, camera, {w, h, exposure: EXPO, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: 0, bloom: .5, fxaa: false}); const c = renderer.domElement, g = document.createElement('canvas'); g.width = MW; g.height = MH; const x = g.getContext('2d'); x.drawImage(c, 0, 0, MW, MH); return x.getImageData(0, 0, MW, MH).data; };
     const a = lum(); giant.group.visible = false; const b = lum(); giant.group.visible = true; let n = 0, m = 0;
-    for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) { if (tm[((MH - 1 - y) * MW + x) * 4] <= 127) continue; const i = (y * MW + x) * 4, la = a[i] + a[i + 1] + a[i + 2], lb = b[i] + b[i + 1] + b[i + 2]; if (lb > 60) { m++; if (la < lb * .8) n++; } }
+    for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) { if (tm[((MH - 1 - y) * MW + x) * 4] <= 127) continue; const i = (y * MW + x) * 4, la = a[i] + a[i + 1] + a[i + 2], lb = b[i] + b[i + 1] + b[i + 2]; if (lb > 60) { m++; if (la < lb * .92) n++; } /* ≥ 8 % darker: under the sky fill + AgX a cast shadow on white cloud is ~10–20 % darker */ }
     gate.shadow = {share: +(n / Math.max(1, m)).toFixed(3), min: .08, pass: n / Math.max(1, m) >= .08}; }
   post.render(scene, camera, {w, h, exposure: EXPO, dofK: 0, focus: r.focus ?? 50, bloom: .5, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true});
   const png = renderer.domElement.toDataURL('image/png'); r.after?.();
