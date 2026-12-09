@@ -1,22 +1,25 @@
-PASS frames_rendered 
+FAIL frames_rendered {"missing": ["L_HERO_front", "L_HERO_q34", "L_HERO_face", "L_SISTER_front", "L_SISTER_q34", "L_SISTER_face", "L_CREW01_front", "L_CREW01_q34", "L_CREW01_face", "L_CREW02_front", "L_CREW02_q34", "L_CREW02_face", "L_KNOTMASTER_front", "L_KNOTMASTER_q34", "L_KNOTMASTER_face", "L_CREW03_front", "L_CREW03_q34", "L_CREW03_face", "L_CREW04_front", "L_CREW04_q34", "L_CREW04_face", "L_CREW05_front", "L_CREW05_q34", "L_CREW05_face", "L_CREW06_front", "L_CREW06_q34", "L_CREW06_face", "L_CREW07_front", "L_C
 PASS asset_loaded 
-PASS face_visible 
-REPORT-FAIL hero_most_saturated {"report": true, "hero": {"pixels": 230106, "p98": 0.364, "mean": 0.039, "strongShare": 0.0069}, "top_other": ["CREW09", {"pixels": 206212, "p98": 0.625, "mean": 0.075, "strongShare": 0.0883}], "note": "REPORT: the owner decides if it fails"}
-PASS hero_no_clipping 
+FAIL face_visible {"hidden_by_slot": {"HERO": "no audit", "SISTER": "no audit", "CREW01": "no audit", "CREW02": "no audit", "KNOTMASTER": "no audit", "CREW03": "no audit", "CREW04": "no audit", "CREW05": "no audit", "CREW06": "no audit", "CREW07": "no audit", "CREW08": "no audit", "CREW09": "no audit", "CREW10": "no audit", "CREW11": "no audit", "CREW12": "no audit"}, "note": "brow / eye samples hidden by hat + hair from a fan of cameras (first number = hidden): none allowed; a face piece (eyepatch / beard) may c
+REPORT-FAIL hero_most_saturated {"report": true, "hero": null, "top_other": null, "note": "REPORT: the owner decides if it fails"}
+FAIL hero_no_clipping {"hatFit": {"pass": null, "lift": null, "tilt": null, "hidden": null, "poked": null, "hairFront": null}, "crop": "review/cast/hero-closeup.png"}
 PASS weapons_rest 
-PASS no_scripts_imported 
-PASS surface_gate 
-PASS r6_genuine_joints 
+FAIL no_scripts_imported {"why": "no scan report"}
+FAIL surface_gate {"bad": {}}
+FAIL r6_genuine_joints {"gaps": {}}
 PASS deck_placement 
 PASS crew_palette 
 PASS crew_no_two_alike 
-FAIL visibility {"fails": {"L_GROUP_phone": {"fails": ["HERO: unoccluded 77.6 % < 90 % (covered by rightArm x21, torso x10, pbr:ship_pinnace:ship_pinnace_details x2)", "SISTER: unoccluded 71.9 % < 90 % (covered by rightArm x38, torso x6, pbr:ship_pinnace:ship_pinnace_details x1)"], "chosen": {"yaw": 148, "el": 5, "dist": 15, "sil": 0.4914, "unocc": 0.9938, "samples": 161, "occluders": ["pbr:ship_pinnace:ship_pinnace_deck x1"], "each": [{"id": "HERO", "sil": 0.1699, "unocc": 0.7764, "samples": 161, "occluders": 
-PASS sister_locked 
+FAIL visibility {"fails": {"L_HERO_front": "no gate data: frame missing", "L_HERO_q34": "no gate data: frame missing", "L_HERO_face": "no gate data: frame missing", "L_SISTER_front": "no gate data: frame missing", "L_SISTER_q34": "no gate data: frame missing", "L_SISTER_face": "no gate data: frame missing", "L_CREW01_front": "no gate data: frame missing", "L_CREW01_q34": "no gate data: frame missing", "L_CREW01_face": "no gate data: frame missing", "L_CREW02_front": "no gate data: frame missing", "L_CREW02_q34"
+FAIL sister_locked {"candidate": 1, "scale": 0.85, "rule": "owner pick #1 locked by id, scale 0.85"}
 PASS crew_heads 
 PASS crew_tops 
 PASS crew_no_red 
+FAIL crew_deckhands {"bad_by_name": {"CREW01": ["shirt: striped: striped shirt catalog 5765047899 (crewwear n57)", "hat: bandana: beigebandana catalog 13354632892 (crewwear n3)"], "CREW02": ["shirt: striped: striped shirt catalog 620849469 (crewwear n58)", "hat: knitcap: Accessory (beanie with goggl catalog 17233778914 (crewwear n22)"], "CREW03": ["shirt: work: Work shirt catalog 11524781811 (crewwear n73)", "hair: Accessory (hair) catalog 18238547576 (crewwear n42)"], "CREW04": ["shirt: striped: Striped shirt\n ca
+PASS crew_pirate_parts 
+FAIL hook_cast {"missing": {"TODDLER": null, "KID01": null, "KID02": null, "KID03": null}, "rule": "TODDLER = R6 child x0.55, KID01-03 = child-scale crew x0.8, real catalog pieces, strict, rendered on the real deck"}
 PASS captain_unique 
-  duration_ms: 0.42446
+  duration_ms: 0.560673
   type: 'test'
   ...
 1..28
@@ -27,6 +30,6 @@ PASS captain_unique
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 823.328136
+# duration_ms 849.807431
 PASS npm test
 PASS no Roblox files tracked (D6)
