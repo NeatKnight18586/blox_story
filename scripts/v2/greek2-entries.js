@@ -14,12 +14,12 @@ export function splitHead(d) { const hats = [], hairs = [], extras = [];
     if (att === 'HairAttachment' || (HAIR.test(a.name) && !/hat|cap|helmet|hood/i.test(a.name))) hairs.push(a); else if (FACE.test(a.name) || /^Face(Front|Center)Attachment$/.test(att)) extras.push(a); else hats.push(a); }
   return {hats, hairs, extras}; }
 // GREEK-3: a model whose accessory / mesh did not load is a hard FAIL naming the ids (LESSONS 4): the G38 Medusa rendered plain teal (crown + hair silently dropped) and was reported PASS
-export function loadFailures(d) { const bad = [];
+export function loadFailures(d, allow = []) { const bad = [];
   for (const a of d.accessories ?? []) if (!a.ok) bad.push(`accessory ${a.key} ${a.name ?? ''} (${a.why ?? 'did not load'})`);
   for (const w of d.weapons ?? []) if (!w.ok) bad.push(`weapon ${w.key} ${w.name ?? ''} (${w.why ?? 'did not load'})`);
   for (const l of d.loose ?? []) if (l.why) bad.push(`piece ${l.name ?? ''} (${l.why})`);
   for (const n of d.notes ?? []) if (/has no handle/.test(n)) bad.push(n);
-  return bad; }
+  return bad.filter(b => !allow.some(re => re.test(b))); }   // `allow` = a documented KNOWN drop the owner has seen (named in the report), never a blanket pass
 const he = (a, o = {}) => (a ? {id: a.key, name: a.name, ...o} : null);
 export function whole(d, mid, {dropHat = false, hat = null} = {}) {
   const {hats, hairs, extras} = splitHead(d), h0 = dropHat ? null : hats[0] ?? null, c = d.clothing ?? {};

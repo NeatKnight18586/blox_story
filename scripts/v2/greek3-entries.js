@@ -7,10 +7,10 @@ const CACHE = 'assets/roblox', OUT = 'cast/greek3.json';
 const rd = f => (existsSync(`${CACHE}/${f}`) ? JSON.parse(readFileSync(`${CACHE}/${f}`, 'utf8')) : null);
 const HATFIT = face => ({solve: true, faces: [face], lifts: Array.from({length: 19}, (_, i) => +(i * .05).toFixed(3)), tilts: Array.from({length: 11}, (_, i) => i * 3)});
 const BODY = {G206: 1058144111, G245: 77566837, G247: 823024702, ZEUS: 2683482724};
-const CAT = {LOCS: 132414102328938, SILVER: 126529591294612, WHITE: 126795757748952, ZHAIR: 75222819709981, MEDUSA: 12476783909, GOLD: 74764038491083, SILVERW: 118243975317446, PEARLW: 71044758701924, PEARL2: 85499110609748, DIADEM: 79676148252560};
+const CAT = {WHITE: 126795757748952, MEDUSA: 12476783909, GOLD: 74764038491083, SILVERW: 118243975317446, PEARLW: 71044758701924, PEARL2: 85499110609748};   // run 1: G112 / G70 / G63 / G160 had no downloadable mesh
 const itemOk = id => { const d = rd(`items/${id}.json`); return !!(d?.ok && d.mesh); };
 const storeKey = (bodyId, re) => (rd(`store/${bodyId}.json`)?.accessories ?? []).find(a => a.ok && re.test(a.name))?.key ?? null;
-const LONG = () => storeKey(BODY.G247, /LongHair/i), BUSHY = () => storeKey(BODY.ZEUS, /Hair_BushyLong|Bushy/i);
+const AMER = () => storeKey(BODY.G206, /Americasweetheart/i), BUSHY = () => storeKey(BODY.ZEUS, /Hair_BushyLong|Bushy/i);   // verified in GREEK-2: G206's brown hair (listed as a hat there), Zeus's white bushy hair. NOT the G247 long hair: its headband is red (the hero's beanie is the only strong red)
 // one person: body = the R6 layout + dress templates of a store model; `dress` 'own' = that model's shirt/pants templates, else a SOLID tunic colour (torso + legs, arms = skin)
 function person({body, skin, face = 'neutral', scale = 1, hair = null, hat = null, dress = 'own', name}) {
   const d = rd(`store/${body}.json`); if (!d?.ok) return {ok: false, why: `asset_loaded FAIL body ${body} (store digest missing)`};
@@ -21,28 +21,29 @@ function person({body, skin, face = 'neutral', scale = 1, hair = null, hat = nul
   const miss = []; const ref = (x, role) => { if (!x) return null; const id = String(x.id ?? x); if (!itemOk(id)) miss.push(`${role} ${id}`); return {id, name: x.name ?? role}; };
   if (hair) e.hair = ref(hair, 'hair'); if (hat) { e.hat = ref(hat, 'hat'); if (e.hat) { e.hat.scale = 1; e.hat.lift = 0; } }
   if (miss.length) return {ok: false, why: 'asset_loaded FAIL not digested: ' + miss.join(', ')};
-  return {ok: true, entry: e, name}; }
+  return {ok: true, entry: e, name, hairCheck: !!e.hair}; }
 const A = n => ({id: CAT[n], name: n});
 function build() {
-  const L = LONG(), B = BUSHY(), lh = {id: L ?? 'store LongHairHeadBand (G247 digest)', name: 'LongHairHeadBand'}, bh = {id: B ?? 'store BushyLong (Zeus digest)', name: 'BushyLong'}, T = [];
+  const L = AMER(), B = BUSHY(), ah = {id: L ?? 'store Americasweetheart (G206 digest)', name: 'Americasweetheart'}, bh = {id: B ?? 'store BushyLong (Zeus digest)', name: 'BushyLong'}, T = [];
   const add = (key, n, label, r, extra = {}) => T.push({key, n, label, ...r, ...extra});
   const P = (o) => { try { return person(o); } catch (e) { return {ok: false, why: 'asset_loaded FAIL ' + e.message}; } };
   // A. MEDUSA: G2 wig as HAIR on the G206 female R6 body, sage skin, G206 dress templates, calm open-eyed face; 1x and 2.5x
-  for (const [key, sc] of [['MED1', 1], ['MED2', 2.5]]) add(key, key === 'MED1' ? 1 : 2, `Medusa ${sc}x`, P({body: BODY.G206, skin: '#7FA37A', face: 'neutral', scale: sc, hair: A('MEDUSA'), name: 'Medusa'}), {hairCheck: true});
-  // B. MAE: teen, one clear accent (sky / teal / lilac), warm face, hair unlike the crowd's
-  add('MA', 3, 'Mae M-A sky blue, long hair + headband', P({body: BODY.G206, skin: '#F1C7A5', face: 'happy', hair: lh, dress: '#5BB4E5', name: 'Mae'}));
-  add('MB', 4, 'Mae M-B teal, locs', P({body: BODY.G206, skin: '#E3B9A2', face: 'neutral', hair: A('LOCS'), dress: '#1FA79A', name: 'Mae'}));
-  add('MC', 5, 'Mae M-C lilac, long hair + pearl wreath', P({body: BODY.G206, skin: '#F1C7A5', face: 'happy', hair: lh, hat: A('PEARLW'), dress: '#B18CE0', name: 'Mae'}));
+  for (const [key, sc] of [['MED1', 1], ['MED2', 2.5]]) add(key, key === 'MED1' ? 1 : 2, `Medusa ${sc}x`, P({body: BODY.G206, skin: '#7FA37A', face: 'neutral', scale: sc, hair: A('MEDUSA'), name: 'Medusa'}));
+  // B. MAE: teen, one clear accent (sky / teal / lilac), warm face, hair unlike the crowd's (the crowd gets no brown updo / no G73 hair)
+  add('MA', 3, 'Mae M-A sky blue, brown updo', P({body: BODY.G206, skin: '#F1C7A5', face: 'happy', hair: ah, dress: '#5BB4E5', name: 'Mae'}));
+  add('MB', 4, 'Mae M-B teal, white long hair', P({body: BODY.G206, skin: '#E3B9A2', face: 'happy', hair: A('WHITE'), dress: '#1FA79A', name: 'Mae'}));
+  add('MC', 5, 'Mae M-C lilac, brown updo + pearl wreath', P({body: BODY.G206, skin: '#F1C7A5', face: 'happy', hair: ah, hat: A('PEARLW'), dress: '#B18CE0', name: 'Mae'}));
   // C. MOM: adult woman, calm colours
-  add('OA', 6, 'Mom-A cream dress (G206 templates), Zeus-style hair', P({body: BODY.G206, skin: '#E3B9A2', face: 'neutral', scale: 1.05, hair: A('ZHAIR'), name: 'Mom'}));
-  add('OB', 7, 'Mom-B warm taupe tunic, silver-leaf hair', P({body: BODY.G247, skin: '#F1C7A5', face: 'neutral', scale: 1.05, hair: A('SILVER'), dress: '#B7A99A', name: 'Mom'}));
-  // D. ZEUS unchanged (control)
-  { const d = rd(`store/${BODY.ZEUS}.json`), bad = d?.ok ? loadFailures(d) : ['digest missing']; add('ZEUS', 8, 'Zeus 2683482724 (control)', d?.ok && !bad.length ? {ok: true, entry: whole(d, BODY.ZEUS)} : {ok: false, why: 'asset_loaded FAIL zeus: ' + bad.join('; ')}); }
+  add('OA', 6, 'Mom-A cream dress (G206 templates), white bushy hair', P({body: BODY.G206, skin: '#E3B9A2', face: 'neutral', scale: 1.05, hair: bh, name: 'Mom'}));
+  add('OB', 7, 'Mom-B warm taupe tunic, brown updo', P({body: BODY.G247, skin: '#F1C7A5', face: 'neutral', scale: 1.05, hair: ah, dress: '#B7A99A', name: 'Mom'}));
+  // D. ZEUS unchanged (control). The model carries one accessory with no Handle (LaurelLeaves): dropped in GREEK-2 too (owner approved Zeus as seen), the ONLY allow-listed drop, shown in the tile + report
+  { const d = rd(`store/${BODY.ZEUS}.json`), bad = d?.ok ? loadFailures(d, [/LaurelLeaves has no handle/]) : ['digest missing'];
+    add('ZEUS', 8, 'Zeus 2683482724 (control)', d?.ok && !bad.length ? {ok: true, entry: whole(d, BODY.ZEUS), knownDrop: 'LaurelLeaves (no Handle in the model, as in GREEK-2)'} : {ok: false, why: 'asset_loaded FAIL zeus: ' + bad.join('; ')}); }
   add('MINO', 9, 'Minotaur 303180922 (axe off)', itemOkProp(303180922), {kind: 'prop', id: 303180922, noWeapon: true});
   add('PET', 10, 'Pet snake G292 (cat size)', itemOkProp(100153507472972), {kind: 'prop', id: 100153507472972, longest: 2.3, beside: true});
-  // E. CROWD: heads first (hair / wreath, no glasses), calm palette, gold only on T4
-  const C = [['T1', 'G245', '#E0A77A', 'neutral', {hair: A('WHITE')}, '#A9B8A2'], ['T2', 'G206', '#C08457', 'happy', {hair: bh, hat: A('SILVERW')}, 'own'], ['T3', 'G247', '#FBDCC0', 'neutral', {hair: A('SILVER')}, '#B3B58A'],
-    ['T4', 'G245', '#F1C7A5', 'neutral', {hair: A('ZHAIR'), hat: A('GOLD')}, '#E8DFC8'], ['T5', 'G206', '#8D5A3B', 'happy', {hat: A('PEARL2')}, '#A9A3B8'], ['T6', 'G247', '#E3B9A2', 'neutral', {hair: A('WHITE'), hat: A('DIADEM')}, '#D6C7A6']];
+  // E. CROWD: heads first (hair / wreath, no glasses), calm palette, gold only on T5 (G190)
+  const C = [['T1', 'G245', '#E0A77A', 'neutral', {hair: bh}, '#A9B8A2'], ['T2', 'G206', '#C08457', 'happy', {hat: A('SILVERW')}, 'own'], ['T3', 'G247', '#FBDCC0', 'neutral', {hat: A('PEARL2')}, '#B3B58A'],
+    ['T4', 'G245', '#F1C7A5', 'neutral', {hair: bh, hat: A('PEARLW')}, '#E8DFC8'], ['T5', 'G206', '#8D5A3B', 'happy', {hat: A('GOLD')}, '#A9A3B8'], ['T6', 'G247', '#E3B9A2', 'neutral', {}, '#D6C7A6']];
   C.forEach(([k, b, skin, face, o, dress], i) => add(k, 11 + i, `Townsfolk ${k}`, P({body: BODY[b], skin, face, ...o, dress, name: k})));
   return T; }
 function itemOkProp(id) { const d = rd(`items/${id}.json`); return d?.ok && d.meshes?.length ? {ok: true, parts: d.meshes.length} : {ok: false, why: `asset_loaded FAIL prop ${id} not digested`}; }

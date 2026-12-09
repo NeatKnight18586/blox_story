@@ -63,12 +63,18 @@ function hairReport(a, root, errors, key) {
   const rep = {headW: +hs.x.toFixed(2), headH: +hs.y.toFixed(2), hairW: +s2.x.toFixed(2), hairD: +s2.z.toFixed(2), hairH: +s2.y.toFixed(2), widthRatio: +(s2.x / hs.x).toFixed(2), widthBefore: +ratio0.toFixed(2), scaledBy: +scaled.toFixed(3),
     bottomBelowHeadTop: +(head.max.y - hb.min.y).toFixed(2), centreOffsetX: +(hcen.x - hc.x).toFixed(2), centreOffsetZ: +(hcen.z - hc.z).toFixed(2), tris: hair.geometry.index ? hair.geometry.index.count / 3 : hair.geometry.attributes.position.count / 3};
   rep.onHead = rep.bottomBelowHeadTop >= hs.y * .25 && Math.abs(rep.centreOffsetX) <= hs.x * .6 && Math.abs(rep.centreOffsetZ) <= hs.x * .8; rep.widthOk = rep.widthRatio <= 2.2; if (!rep.onHead) errors.push(key + ': hair not seated on the head ' + JSON.stringify(rep)); if (!rep.widthOk) errors.push(key + ': hair wider than 2.2x head ' + rep.widthRatio); return rep; }
-function hideParts(obj, re, repAll, key) {
-  const names = {}, drop = []; obj.traverse(o => { if (!o.isMesh) return; const n = o.name || 'part'; names[n] = (names[n] ?? 0) + 1; if (re.test(n)) drop.push(o); });
-  for (const o of drop) o.parent?.remove(o); (repAll.partNames ??= {})[key] = Object.entries(names).sort((x, y) => y[1] - x[1]).slice(0, 80);
-  if (!drop.length) repAll.errors.push(key + ': no part matched ' + re + ' (axe not identified, see partNames)');
+// the minotaur's parts are all named Part / Handle / Union (run 1 partNames), so the axe is found by NAME first, then by COLOUR + POSITION: an untextured, nearly grey (cool metal) part below 80 % of the height
+// (the horn tips are grey too, up high); every hidden / kept grey part and the colour census are reported so the choice can be read from shard.json
+function hideParts(obj, re, repAll, key, grey = false) {
+  obj.updateMatrixWorld(true); const B0 = new T.Box3().setFromObject(obj), H = B0.max.y - B0.min.y, names = {}, census = {}, drop = [], why = {};
+  obj.traverse(o => { if (!o.isMesh) return; const n = o.name || 'part'; names[n] = (names[n] ?? 0) + 1; const c = o.material?.color, map = o.material?.map, b = new T.Box3().setFromObject(o), cy = (b.min.y + b.max.y) / 2 - B0.min.y, hex = c ? '#' + c.getHexString() : 'none';
+    const mx = c ? Math.max(c.r, c.g, c.b) : 0, spread = c && mx > 1e-4 ? (mx - Math.min(c.r, c.g, c.b)) / mx : 1, isGrey = !!c && !map && spread < .3; census[hex + (map ? ' map' : '') + (isGrey ? ' grey' : '')] = (census[hex + (map ? ' map' : '') + (isGrey ? ' grey' : '')] ?? 0) + 1;
+    if (re.test(n)) { drop.push(o); why[o.uuid] = 'name'; } else if (grey && isGrey && cy < .8 * H) { drop.push(o); why[o.uuid] = 'grey ' + hex + ' y' + (cy / H).toFixed(2); } });
+  const total = Object.values(names).reduce((a, b) => a + b, 0); for (const o of drop) o.parent?.remove(o);
+  (repAll.partNames ??= {})[key] = {names: Object.entries(names).sort((x, y) => y[1] - x[1]).slice(0, 40), census: Object.entries(census).sort((x, y) => y[1] - x[1]).slice(0, 24), hidden: drop.length, of: total, why: Object.values(why).slice(0, 40)};
+  if (!drop.length) repAll.errors.push(key + ': no part matched (axe not identified, see partNames)'); else if (drop.length > .35 * total) repAll.errors.push(key + `: ${drop.length} of ${total} parts hidden (> 35 %), the rule is too wide`);
   obj.updateMatrixWorld(true); const b = new T.Box3().setFromObject(obj), c = b.getCenter(new T.Vector3()); obj.position.x -= c.x; obj.position.z -= c.z; obj.position.y -= b.min.y; obj.userData.size = b.getSize(new T.Vector3()).toArray();
-  return drop.map(o => o.name); }
+  return drop.length; }
 async function build(spec) {
   stage.rotation.y = 0; for (const c of [...stage.children]) stage.remove(c); cur.mode = spec.mode; cur.heroSpot = null; const rep = {items: {}, errors: []};
   const actor = async (key, entry, name) => { if (!actors.has(key)) { try { const r = await buildStoreCastActor(T, base, entry, {name, loadItem, strict: true, pack: FP}); if (entry.hero && entry.preset?.paint === 'crew') paintActor(T, r.a.root, null, CREW);   /* the hero's flat paint outfit (cream crewneck, forest pants), as cand_beanie */ applyPoseSample(r.a, samplePose('idle', 0), {position: [0, 0, 0], yaw: 0}); actors.set(key, r); } catch (e) { return {error: String(e.message ?? e).slice(0, 400)}; } }
@@ -78,7 +84,7 @@ async function build(spec) {
   for (const it of spec.items) { let obj = null, r = {};
     if (it.kind === 'actor') { const x = await actor(it.key, it.entry, it.key); if (x.error) { rep.items[it.key] = {error: x.error}; rep.errors.push(it.key + ': ' + x.error); continue; } obj = x.root; r = {rep: {assets: x.rep.assets ?? null, r6: x.rep.r6 ?? null, weapons: x.rep.weapons ?? [], bodyAcc: x.rep.bodyAcc ?? [], head: x.rep.head?.hatFit ?? null, hair: it.hairCheck ? hairReport(x.a, x.root, rep.errors, it.key) : undefined}}; }
     else { const d = await loadItem(base, it.id); if (!d?.ok || !d.meshes?.length) { rep.items[it.key] = {error: `prop ${it.id} not in the cache (hard FAIL, LESSONS 4)`}; rep.errors.push(`prop ${it.id} missing`); continue; }
-      obj = robloxProp(T, base, d, {height: it.height ?? null}); if (it.hideRe) r.hidden = hideParts(obj, new RegExp(it.hideRe, 'i'), rep, it.key); if (it.longest) { const m0 = Math.max(...obj.userData.size); obj.scale.setScalar(it.longest / m0); obj.userData.size = obj.userData.size.map(v => v * it.longest / m0); } const merged = it.merge ? mergeByMaterial(obj) : 0; r = {parts: d.meshes.length, merged, size: obj.userData.size?.map(v => +v.toFixed(1)), tris: d.tris ?? null}; }
+      obj = robloxProp(T, base, d, {height: it.height ?? null}); if (it.hideRe) r.hidden = hideParts(obj, new RegExp(it.hideRe, 'i'), rep, it.key, it.hideGrey); if (it.longest) { const m0 = Math.max(...obj.userData.size); obj.scale.setScalar(it.longest / m0); obj.userData.size = obj.userData.size.map(v => v * it.longest / m0); } const merged = it.merge ? mergeByMaterial(obj) : 0; r = {parts: d.meshes.length, merged, size: obj.userData.size?.map(v => +v.toFixed(1)), tris: d.tris ?? null}; }
     if (it.statue) obj.traverse(o => { if (o.isMesh) { o.material = STONE; o.castShadow = o.receiveShadow = true; } });
     obj.userData.tag = 'subject'; things.push({it, obj}); rep.items[it.key] = {ok: true, ...r}; }
   if (hero?.root) hero.root.userData.tag = 'hero';

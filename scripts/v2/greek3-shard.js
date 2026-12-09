@@ -12,7 +12,7 @@ const G = JSON.parse(readFileSync('cast/greek3.json', 'utf8')), hero = {...heroC
 const AXE = 'axe|blade|weapon|hammer|club|mace|spear|sword';
 const T = G.TILES.map(t => !t.ok ? {key: t.key, n: t.n, id: t.key, label: t.label, hard: t.why}
   : {key: t.key, n: t.n, id: t.key, label: t.label, views: ['front', 'q34'], spec: {hero, mode: 'pair', gap: t.beside ? 1.5 : undefined,
-      items: [t.kind === 'prop' ? {key: t.key, kind: 'prop', id: t.id, hideRe: t.noWeapon ? AXE : undefined, longest: t.longest} : {key: t.key, kind: 'actor', entry: t.entry, hairCheck: !!t.hairCheck}]}});
+      items: [t.kind === 'prop' ? {key: t.key, kind: 'prop', id: t.id, hideRe: t.noWeapon ? AXE : undefined, hideGrey: !!t.noWeapon, longest: t.longest} : {key: t.key, kind: 'actor', entry: t.entry, hairCheck: !!t.hairCheck}]}});
 const mine = T.filter((t, i) => i % sn === si && (!only.length || only.includes(t.key)));
 mkdirSync(out, {recursive: true}); const server = await startServer(process.cwd()), browser = await launch(), res = {}, b64 = u => Buffer.from(u.split(',')[1], 'base64');
 let page = null;

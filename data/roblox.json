@@ -1527,27 +1527,9 @@
     "role": "hair"
    },
    {
-    "n": "a2",
-    "id": 132414102328938,
-    "name": "Herm Locs (G112)",
-    "role": "hair"
-   },
-   {
-    "n": "a3",
-    "id": 126529591294612,
-    "name": "Silver Leaf Greek God Hair (G70)",
-    "role": "hair"
-   },
-   {
     "n": "a4",
     "id": 126795757748952,
     "name": "Greek Mythology God Hair White (G73)",
-    "role": "hair"
-   },
-   {
-    "n": "a5",
-    "id": 75222819709981,
-    "name": "Zeus Hair (G63)",
     "role": "hair"
    },
    {
@@ -1573,12 +1555,6 @@
     "id": 85499110609748,
     "name": "Laurel Wreath Leaves with Pearls (G195)",
     "role": "hat"
-   },
-   {
-    "n": "a10",
-    "id": 79676148252560,
-    "name": "Ancient Greek Royal Diadem (G160)",
-    "role": "hat"
    }
   ],
   "pace": {
@@ -1589,6 +1565,7 @@
     40000,
     90000
    ]
-  }
+  },
+  "_note": "run 1 (48423924937): G112 locs, G70 silver leaf, G63 Zeus hair, G160 diadem = mesh not downloadable (named in greek3-run.txt), dropped; their roles use verified items only"
  }
 }
