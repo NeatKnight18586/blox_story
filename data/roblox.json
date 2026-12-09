@@ -1328,6 +1328,18 @@
    {
     "id": 109426935515004,
     "why": "CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): headscarf that renders as a beard shape under the face (misfit)"
+   },
+   {
+    "id": 13989202923,
+    "why": "CAST-5 lineup-c (owner: no logos / goggles): beanie with goggles on top"
+   },
+   {
+    "id": 138660679039251,
+    "why": "CAST-5 lineup-c (owner: no logos / goggles): beanie with a brand swoosh logo"
+   },
+   {
+    "id": 121287962883341,
+    "why": "CAST-5 lineup-c (owner: no logos / goggles): loud patterned logo beanie"
    }
   ],
   "maxStriped": 4,

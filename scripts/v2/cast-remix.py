@@ -289,6 +289,7 @@ for r in CW:
         if wr > .2: REJ.append((r['id'], nm, 'a red belt band (%.0f%% of the waist band)' % (100 * wr))); continue
         if ysh > .2: REJ.append((r['id'], nm, 'bright yellow %.0f%%' % (100 * ysh))); continue
         kind = next((k for k, rx in TOP_KIND if rx.search(nm)), 'work')
+        if kind == 'vest': REJ.append((r['id'], nm, 'owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)')); continue
         if kind == 'work' and not PLAIN_OK.search(nm): REJ.append((r['id'], nm, 'office-style work shirt (not striped / vest / plain)')); continue
         TOPS[kind].append({'id': r['id'], 'name': nm, 'kind': kind, 'hex': m['hex'], 'n': r.get('n'), 'src': 'catalog'})
 for mid, a in hairP:   # the pirate models' own hair first (owner: crew mainly from the imported models' own parts); natural colours only
@@ -358,7 +359,7 @@ for j, (slot, K) in enumerate(KIDS.items()):
         'recipe': {'shirt': f"{t2['kind']}: {t2['name'][:28]} catalog {t2['id']}", 'pants': f"{pa[1]['id']} from #{pa[0]}", 'hat': f"{h2['kind']}: {h2['name'][:28]} {h2['id']}" if hat else None, 'hair': f"{h2['name'][:28]} {h2['id']}" if hair else None, 'skin': SKIN_POOL[K['si']], 'face': K['face'], 'scale': K['scale'], 'colors': {'shirt': t2.get('hex'), 'pants': (pa[2] or {}).get('hex')}}}
 CREW4 = {'heads': {s: (e.get('head') if 'preset' in e else None) for s, e in crew.items()}, 'tops': {s: (e.get('top') if 'preset' in e else None) for s, e in crew.items()},
          'found': {'heads': {k: len(v) for k, v in HEADS.items()}, 'tops': {k: len(v) for k, v in TOPS.items()}, 'rejected': len(REJ)}}
-CREW4['plain_hats'] = sum(1 for v in CREW4['heads'].values() if v == 'plainhat'); CREW4['coats'] = sum(1 for e in crew.values() if 'preset' in e and COAT.search(str(e['recipe'].get('shirt'))))
+CREW4['plain_hats'] = sum(1 for v in CREW4['heads'].values() if v == 'plainhat'); CREW4['coats'] = sum(1 for e in crew.values() if 'preset' in e and CREW_COAT.search(str(e['recipe'].get('shirt'))))
 CREW4['captain_hats_on_crew'] = sum(1 for e in crew.values() if 'preset' in e and NOT_CREW_HEAD.search(str((e.get('hat') or {}).get('name') or '')))
 CREW4['heads_distinct'] = len({json.dumps([(e.get('hat') or {}).get('id'), (e.get('hair') or {}).get('id')]) for e in crew.values() if 'preset' in e})
 CREW4['head_kinds'] = len({v for v in CREW4['heads'].values() if v})
