@@ -9,7 +9,7 @@ import {attachAccessory} from '../avatar-style/accessories.js';
 import {attachHeroHead} from '../avatar-style/herohead.js';
 import {attachHeroBody} from '../avatar-style/herobody.js';
 import * as T from 'three';
-import {paintActor, CASUAL as PAINT_CASUAL} from './paint5.js';   // H1d: clothing PAINT (preset `paint: 'casual'`)
+import {paintActor, CASUAL as PAINT_CASUAL, CREW as PAINT_CREW} from './paint5.js';   // H1d: clothing PAINT (preset `paint: 'casual'`)
 import {setFace} from '../avatar-style/faces2.js';
 import {setFace3, faceError, blinkClosed} from '../avatar-style/faces3.js';
 import {setFace4, faceError4, isHeld} from '../avatar-style/faces4.js';
@@ -37,7 +37,7 @@ export function buildActor(preset, name = 'actor') {
     : preset.hair.v === 3 || preset.hairStyle === 'v3' ? attachHair3(a, preset.hair.style, preset.hair.color, {streak: preset.hair.streak}) : attachHair(a, preset.hair.style, preset.hair.color));
   if (preset.headKit === 'hero2') attachHeroHead(a, preset);   // HERO v2 (opt-in): bucket hat + propeller + Blender hair GLB (preloadHeroHair first)
   if (preset.bodyKit === 'hero2' || preset.bodyKit === 'hero2-hoodie') attachHeroBody(a, preset.bodyKit);   // HERO v2 (opt-in): hoodie + cargo pants + sneakers as children of the R6 parts
-  if (preset.paint === 'casual' && typeof document !== 'undefined') paintActor(T, a.root, null, PAINT_CASUAL);   // H1d: classic clothing PAINT on the plain R6 blocks (no collar / cuff / shoe geometry); browser only (canvas)
+  if ((preset.paint === 'casual' || preset.paint === 'crew') && typeof document !== 'undefined') paintActor(T, a.root, null, preset.paint === 'crew' ? {...PAINT_CREW, ...(preset.paintSpec ?? {})} : PAINT_CASUAL);   // H1d: classic clothing PAINT on the plain R6 blocks (no collar / cuff / shoe geometry); browser only (canvas)
   for (const acc of preset.accessories ?? []) typeof acc === 'string' ? attachAccessory(a, acc) : attachAccessory(a, acc.name, acc);
   if (preset.tool) typeof preset.tool === 'string' ? attachTool(a, preset.tool) : attachTool(a, preset.tool.name, preset.tool);
   if (preset.opacity !== undefined && preset.opacity < 1) a.ghost = preset.opacity;
