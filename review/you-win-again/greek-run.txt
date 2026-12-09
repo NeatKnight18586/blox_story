@@ -1,0 +1,17 @@
+greek 378 candidates, thumbs missing 0 
+  medusa 61
+  zeus 48
+  hermes 47
+  townsfolk 94
+  snake 42
+  sets 86
+items 85 / 85 ok; routes {"key":415,"undefined":1,"none":5}
+review/you-win-again/greek-medusa.png (1600, 1524) 48 tiles
+review/you-win-again/greek-medusa-2.png (1600, 508) 13 tiles
+review/you-win-again/greek-zeus.png (1600, 1524) 48 tiles
+review/you-win-again/greek-hermes.png (1600, 1524) 47 tiles
+review/you-win-again/greek-townsfolk.png (1600, 1524) 48 tiles
+review/you-win-again/greek-townsfolk-2.png (1600, 1524) 46 tiles
+review/you-win-again/greek-snake.png (1600, 1524) 42 tiles
+review/you-win-again/greek-sets.png (1600, 1524) 48 tiles
+review/you-win-again/greek-sets-2.png (1600, 1270) 38 tiles

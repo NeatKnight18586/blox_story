@@ -1,0 +1,8034 @@
+{
+ "error": null,
+ "tries": [
+  {
+   "kw": "medusa",
+   "http": 200,
+   "n": 29
+  },
+  {
+   "kw": "gorgon",
+   "http": 200,
+   "n": 30
+  },
+  {
+   "kw": "snake hair",
+   "http": 200,
+   "n": 29
+  },
+  {
+   "kw": "medusa hair",
+   "http": 200,
+   "n": 29
+  },
+  {
+   "kw": "zeus",
+   "http": 200,
+   "n": 29
+  },
+  {
+   "kw": "greek god",
+   "http": 200,
+   "n": 29
+  },
+  {
+   "kw": "god of thunder",
+   "http": 200,
+   "n": 30
+  },
+  {
+   "kw": "hermes",
+   "http": 200,
+   "n": 23
+  },
+  {
+   "kw": "winged helmet",
+   "http": 200,
+   "n": 30
+  },
+  {
+   "kw": "winged sandals",
+   "http": 200,
+   "n": 28
+  },
+  {
+   "kw": "greek tunic",
+   "http": 200,
+   "n": 29
+  },
+  {
+   "kw": "toga",
+   "http": 200,
+   "n": 28
+  },
+  {
+   "kw": "chiton",
+   "http": 200,
+   "n": 29
+  },
+  {
+   "kw": "ancient greek",
+   "http": 200,
+   "n": 28
+  },
+  {
+   "kw": "laurel wreath",
+   "http": 200,
+   "n": 30
+  },
+  {
+   "kw": "greek dress",
+   "http": 200,
+   "n": 28
+  },
+  {
+   "kw": "small snake",
+   "http": 200,
+   "n": 29
+  },
+  {
+   "kw": "pet snake",
+   "http": 200,
+   "n": 29
+  },
+  {
+   "kw": "baby snake",
+   "http": 200,
+   "n": 30
+  },
+  {
+   "kw": "greek amphitheater",
+   "http": 200,
+   "n": 29
+  },
+  {
+   "kw": "greek theater",
+   "http": 200,
+   "n": 29
+  },
+  {
+   "kw": "greek temple",
+   "http": 200,
+   "n": 30
+  },
+  {
+   "kw": "agora",
+   "http": 200,
+   "n": 24
+  },
+  {
+   "kw": "marble columns",
+   "http": 200,
+   "n": 27
+  },
+  {
+   "kw": "ancient greek village",
+   "http": 200,
+   "n": 28
+  },
+  {
+   "kw": "medusa",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  },
+  {
+   "kw": "gorgon",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  },
+  {
+   "kw": "snake hair",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  },
+  {
+   "kw": "medusa hair",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  },
+  {
+   "kw": "zeus",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  },
+  {
+   "kw": "greek god",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  },
+  {
+   "kw": "god of thunder",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  },
+  {
+   "kw": "hermes",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  },
+  {
+   "kw": "winged helmet",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  },
+  {
+   "kw": "winged sandals",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  },
+  {
+   "kw": "greek tunic",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  },
+  {
+   "kw": "toga",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  },
+  {
+   "kw": "chiton",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  },
+  {
+   "kw": "ancient greek",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  },
+  {
+   "kw": "laurel wreath",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  },
+  {
+   "kw": "greek dress",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  },
+  {
+   "kw": "small snake",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  },
+  {
+   "kw": "pet snake",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  },
+  {
+   "kw": "baby snake",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  },
+  {
+   "kw": "greek amphitheater",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  },
+  {
+   "kw": "greek theater",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  },
+  {
+   "kw": "greek temple",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  },
+  {
+   "kw": "agora",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  },
+  {
+   "kw": "marble columns",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  },
+  {
+   "kw": "ancient greek village",
+   "kind": "model",
+   "http": 200,
+   "n": 8
+  }
+ ],
+ "groups": {
+  "medusa": [
+   "medusa",
+   "gorgon",
+   "snake hair",
+   "medusa hair"
+  ],
+  "zeus": [
+   "zeus",
+   "greek god",
+   "god of thunder"
+  ],
+  "hermes": [
+   "hermes",
+   "winged helmet",
+   "winged sandals"
+  ],
+  "townsfolk": [
+   "greek tunic",
+   "toga",
+   "chiton",
+   "ancient greek",
+   "laurel wreath",
+   "greek dress"
+  ],
+  "snake": [
+   "small snake",
+   "pet snake",
+   "baby snake"
+  ],
+  "sets": [
+   "greek amphitheater",
+   "greek theater",
+   "greek temple",
+   "agora",
+   "marble columns",
+   "ancient greek village"
+  ]
+ },
+ "count": 378,
+ "missingThumbs": [],
+ "candidates": [
+  {
+   "id": 138912003733258,
+   "name": "Medusa's Green Halloween Snake Side Braid",
+   "creator": "KokoHasJoined",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "medusa",
+   "kws": [
+    "medusa"
+   ],
+   "desc": "A side braid hair of creepy crawly, but kinda cute snakes coming out yo head to layer with ur fav hairs!!\n\nCheck out OTHER COLORS!: https://www.roblox.com/catalog?Keyword=Medusa%27s&taxonomy=d6a7M7r9M",
+   "thumb": true,
+   "n": 1,
+   "num": "G1",
+   "link": "https://www.roblox.com/catalog/138912003733258",
+   "ip": "OK"
+  },
+  {
+   "id": 12476783909,
+   "name": "Medusa Snake Wig",
+   "creator": "Dubit",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "medusa",
+   "kws": [
+    "medusa"
+   ],
+   "desc": "Unleash your inner warrior with the Medusa Toupée! This awe-inspiring accessory is designed to mimic the legendary snakes of the mythical Gorgon, Medusa. It gives you a bold and attention-grabbing loo",
+   "thumb": true,
+   "n": 2,
+   "num": "G2",
+   "link": "https://www.roblox.com/catalog/12476783909",
+   "ip": "OK"
+  },
+  {
+   "id": 14127707,
+   "name": "Medusa",
+   "creator": "Roblox",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "medusa",
+   "kws": [
+    "medusa"
+   ],
+   "desc": "In Greek mythology, Medusa (Greek: Μέδουσα (Médousa), \"guardian, protectress\") was a gorgon, a chthonic female monster; gazing upon her would turn onlookers to stone.",
+   "thumb": true,
+   "n": 3,
+   "num": "G3",
+   "link": "https://www.roblox.com/catalog/14127707",
+   "ip": "OK"
+  },
+  {
+   "id": 80686360673850,
+   "name": "Medusa",
+   "creator": "KIM RandomUGC",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "medusa",
+   "kws": [
+    "medusa"
+   ],
+   "desc": "Credits= Shady \n\nDont forget to join our group and favourite the item\n\n",
+   "thumb": true,
+   "n": 4,
+   "num": "G4",
+   "link": "https://www.roblox.com/catalog/80686360673850",
+   "ip": "OK"
+  },
+  {
+   "id": 108680450793875,
+   "name": "Medusa",
+   "creator": "Vkz Unlimited",
+   "kind": "catalog",
+   "cat": "face-accessory",
+   "group": "medusa",
+   "kws": [
+    "medusa"
+   ],
+   "desc": "Hex: #DFCFB6",
+   "thumb": true,
+   "n": 5,
+   "num": "G5",
+   "link": "https://www.roblox.com/catalog/108680450793875",
+   "ip": "OK"
+  },
+  {
+   "id": 7894892564,
+   "name": "Medusa Ponytail Green",
+   "creator": "Sunnytamos",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "medusa",
+   "kws": [
+    "medusa"
+   ],
+   "desc": "Stylin' with some snakes 😎\n\nRecolors: https://www.roblox.com/catalog?Keyword=medusa&Category=13&Subcategory=20&CreatorName=sunnytamos\n\nJoin my UGC group to leave feedback and suggestions! https://www",
+   "thumb": true,
+   "n": 6,
+   "num": "G6",
+   "link": "https://www.roblox.com/catalog/7894892564",
+   "ip": "OK"
+  },
+  {
+   "id": 94584124282971,
+   "name": "Medusa",
+   "creator": "3424",
+   "kind": "catalog",
+   "cat": "face-accessory",
+   "group": "medusa",
+   "kws": [
+    "medusa"
+   ],
+   "desc": "Soul eater",
+   "thumb": true,
+   "n": 7,
+   "num": "G7",
+   "link": "https://www.roblox.com/catalog/94584124282971",
+   "ip": "OK"
+  },
+  {
+   "id": 114288229712886,
+   "name": "Medusa",
+   "creator": "Anime Infinite",
+   "kind": "catalog",
+   "cat": "face-accessory",
+   "group": "medusa",
+   "kws": [
+    "medusa"
+   ],
+   "desc": ".",
+   "thumb": true,
+   "n": 8,
+   "num": "G8",
+   "link": "https://www.roblox.com/catalog/114288229712886",
+   "ip": "OK"
+  },
+  {
+   "id": 117818473005269,
+   "name": "🐍 Deuce Gorgon Green Snake Hair & Shades Mh",
+   "creator": "Indian Summers",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "medusa",
+   "kws": [
+    "gorgon"
+   ],
+   "desc": "🐍",
+   "thumb": true,
+   "n": 9,
+   "num": "G9",
+   "link": "https://www.roblox.com/catalog/117818473005269",
+   "ip": "IP-RED"
+  },
+  {
+   "id": 86202072632683,
+   "name": "Medusa Gorgon",
+   "creator": "Mangacat",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "medusa",
+   "kws": [
+    "gorgon"
+   ],
+   "desc": "\"The power of the Kishin goes beyond human understanding. It is evolution itself!\"\nHooded Version:\nhttps://www.roblox.com/catalog/94423135335586/Medusa-Hood-Ver\n\nFaces:\nhttps://www.roblox.com/catalog/",
+   "thumb": true,
+   "n": 10,
+   "num": "G10",
+   "link": "https://www.roblox.com/catalog/86202072632683",
+   "ip": "OK"
+  },
+  {
+   "id": 136952977708702,
+   "name": "Arachne Gorgon",
+   "creator": "Mangacat",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "medusa",
+   "kws": [
+    "gorgon"
+   ],
+   "desc": "\"Fear will envelop the world. Everything will be consumed by madness.\"\nMatching Set:\nhttps://www.roblox.com/catalog/78541927258133/Arachne-Gorgon\nhttps://www.roblox.com/catalog/130176627804288/Arachne",
+   "thumb": true,
+   "n": 11,
+   "num": "G11",
+   "link": "https://www.roblox.com/catalog/136952977708702",
+   "ip": "OK"
+  },
+  {
+   "id": 98266762379038,
+   "name": "Medusa Gorgon",
+   "creator": "Mangacat",
+   "kind": "catalog",
+   "cat": "face-accessory",
+   "group": "medusa",
+   "kws": [
+    "gorgon"
+   ],
+   "desc": "Skintone: #edd2b2\nHair / Hood Ver:\nhttps://www.roblox.com/catalog/86202072632683/Medusa-Gorgon\nhttps://www.roblox.com/catalog/94423135335586/Medusa-Hood-Ver\n\nAlt Faces:\nhttps://www.roblox.com/catalog/",
+   "thumb": true,
+   "n": 12,
+   "num": "G12",
+   "link": "https://www.roblox.com/catalog/98266762379038",
+   "ip": "OK"
+  },
+  {
+   "id": 78722496711359,
+   "name": "🐍 Viperine Gorgon Blonde Pink Snake Mh Hair ",
+   "creator": "Fairytale Princess",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "medusa",
+   "kws": [
+    "gorgon"
+   ],
+   "desc": "🐍",
+   "thumb": true,
+   "n": 13,
+   "num": "G13",
+   "link": "https://www.roblox.com/catalog/78722496711359",
+   "ip": "OK"
+  },
+  {
+   "id": 78834002793230,
+   "name": "MONSTER HIGH™ Deuce Gorgon Chibi Hair",
+   "creator": "Monster High Official",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "medusa",
+   "kws": [
+    "gorgon"
+   ],
+   "desc": "Calm, cool, and unmistakably Deuce. This signature snake hair brings his iconic gorgon style to life, featuring textured green serpents with a sleek, animated look that captures his laid-back confiden",
+   "thumb": true,
+   "n": 14,
+   "num": "G14",
+   "link": "https://www.roblox.com/catalog/78834002793230",
+   "ip": "OK"
+  },
+  {
+   "id": 136040693502106,
+   "name": "Gorgon Medusa Ancient Greek Shield",
+   "creator": "Holder UGCs",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "medusa",
+   "kws": [
+    "gorgon"
+   ],
+   "desc": "New Shield : https://www.roblox.com/catalog/112497652581682/Gold-Dragon-Shield\n\n\ncan be used for Ancient Greek themed outfits and Halloween costumes\nCheck out more accessories in my catalog: https://w",
+   "thumb": true,
+   "n": 15,
+   "num": "G15",
+   "link": "https://www.roblox.com/catalog/136040693502106",
+   "ip": "OK"
+  },
+  {
+   "id": 3308,
+   "name": "Robloxian-Gorgon [HEAD OPENS UP]",
+   "creator": "Soulskor",
+   "kind": "catalog",
+   "cat": "bundle",
+   "group": "medusa",
+   "kws": [
+    "gorgon"
+   ],
+   "desc": "Robloxian-gorgon the head opens\nHalloween",
+   "thumb": true,
+   "n": 16,
+   "num": "G16",
+   "link": "https://www.roblox.com/bundles/3308",
+   "ip": "OK"
+  },
+  {
+   "id": 103474957836792,
+   "name": "Swirly Windy Snake Coil Hair (Aqua Mermaid)",
+   "creator": "loveanwgel",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "medusa",
+   "kws": [
+    "snake hair"
+   ],
+   "desc": "♡ Swirly Windy Snake Coil Hair\nJoin loveanwgel for more hairs!\n\nRecolors : https://www.roblox.com/catalog?Keyword=Snake&Category=1&CreatorName=loveanwgel&salesTypeFilter=1&SortType=3&IncludeNotForSale",
+   "thumb": true,
+   "n": 17,
+   "num": "G17",
+   "link": "https://www.roblox.com/catalog/103474957836792",
+   "ip": "OK"
+  },
+  {
+   "id": 85907981247253,
+   "name": "Black Hair Snakes",
+   "creator": "MalchanceCurse",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "medusa",
+   "kws": [
+    "snake hair"
+   ],
+   "desc": "I think that 5 snakes in your hair is a modest amount of them, wouldn't you? :3",
+   "thumb": true,
+   "n": 18,
+   "num": "G18",
+   "link": "https://www.roblox.com/catalog/85907981247253",
+   "ip": "OK"
+  },
+  {
+   "id": 92039505262038,
+   "name": "N. Snake Hair [OUDATED]",
+   "creator": "Funny Hell",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "medusa",
+   "kws": [
+    "snake hair"
+   ],
+   "desc": "id rather not buy this one\nbuy this instead\nhttps://www.roblox.com/catalog/80668929398586/N-Snake-Mullet-Hair-Base-MGS3\nhttps://www.roblox.com/catalog/99280018149729/N-Snake-Mullet-Hair-Addon-MGS3",
+   "thumb": true,
+   "n": 19,
+   "num": "G19",
+   "link": "https://www.roblox.com/catalog/92039505262038",
+   "ip": "OK"
+  },
+  {
+   "id": 127505871396061,
+   "name": "HALLOWEEN Green Medusa Snake hair",
+   "creator": "VSuezaUGC",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "medusa",
+   "kws": [
+    "snake hair"
+   ],
+   "desc": "Dont look! You might turn into stone!",
+   "thumb": true,
+   "n": 20,
+   "num": "G20",
+   "link": "https://www.roblox.com/catalog/127505871396061",
+   "ip": "OK"
+  },
+  {
+   "id": 17759849028,
+   "name": "Gear 4 Snake Hair",
+   "creator": "Late UGC",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "medusa",
+   "kws": [
+    "snake hair"
+   ],
+   "desc": "Hair with lots of aura!",
+   "thumb": true,
+   "n": 21,
+   "num": "G21",
+   "link": "https://www.roblox.com/catalog/17759849028",
+   "ip": "OK"
+  },
+  {
+   "id": 76123548655599,
+   "name": "Swirly Windy Snake Coil Hair (Blode)",
+   "creator": "loveanwgel",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "medusa",
+   "kws": [
+    "snake hair"
+   ],
+   "desc": "♡ Swirly Windy Snake Coil Hair\nJoin loveanwgel for more hairs!\n\nRecolors : https://www.roblox.com/catalog?Keyword=Snake&Category=1&CreatorName=loveanwgel&salesTypeFilter=1&SortType=3&IncludeNotForSale",
+   "thumb": true,
+   "n": 22,
+   "num": "G22",
+   "link": "https://www.roblox.com/catalog/76123548655599",
+   "ip": "OK"
+  },
+  {
+   "id": 119970734205672,
+   "name": "Aesthetic Black Medusa Hair w/ Snakes",
+   "creator": "Street Krown Cloting",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "medusa",
+   "kws": [
+    "snake hair"
+   ],
+   "desc": "🐍 Let the snakes do the talking! A super stylish black hair inspired by the mythical Medusa, featuring dark, watchful snakes falling down the front. Ideal to make your avatar stand out in any game an",
+   "thumb": true,
+   "n": 23,
+   "num": "G23",
+   "link": "https://www.roblox.com/catalog/119970734205672",
+   "ip": "OK"
+  },
+  {
+   "id": 13726471611,
+   "name": "Medusa White Hair Snakes Anime",
+   "creator": "Elizwill",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "medusa",
+   "kws": [
+    "snake hair"
+   ],
+   "desc": "https://www.roblox.com/catalog/13726475477/Medusa-RED-Snakes-Hair-Anime\n\nhttps://www.roblox.com/catalog/13588696544/Medusa-Snakes-Hair-Anime-BLACK-Animal-Snake\n\nhttps://www.roblox.com/catalog/12957832",
+   "thumb": true,
+   "n": 24,
+   "num": "G24",
+   "link": "https://www.roblox.com/catalog/13726471611",
+   "ip": "OK"
+  },
+  {
+   "id": 123265482553914,
+   "name": "Medusa Gorgon Snake Hair",
+   "creator": "Puchee",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "medusa",
+   "kws": [
+    "medusa hair"
+   ],
+   "desc": "Summon the legend with this Gorgon Hair—an eerie Medusa-style Snake Hair accessory perfect for myth-inspired avatars.\n\nTransform your avatar into a mythical creature with Medusa-inspired Gorgon Hair. ",
+   "thumb": true,
+   "n": 25,
+   "num": "G25",
+   "link": "https://www.roblox.com/catalog/123265482553914",
+   "ip": "OK"
+  },
+  {
+   "id": 17550899321,
+   "name": "Medusa's serpent wispy hair in black",
+   "creator": "CASKA's HAUS",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "medusa",
+   "kws": [
+    "medusa hair"
+   ],
+   "desc": "not today.. maybe tommorow....\n\nPURCHASE RECOLORS HERE!!\n\nhttps://www.roblox.com/games/15178756974/NEW-OUTFITS-Irregular-outfits",
+   "thumb": true,
+   "n": 26,
+   "num": "G26",
+   "link": "https://www.roblox.com/catalog/17550899321",
+   "ip": "OK"
+  },
+  {
+   "id": 18929646016,
+   "name": "Medusa Hair",
+   "creator": "cscokr",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "medusa",
+   "kws": [
+    "medusa hair"
+   ],
+   "desc": "⬇️More: https://www.roblox.com/catalog/?Category=1&CreatorName=cscokr&salesTypeFilter=1\n✨✨✨✨✨✨✨✨✨✨\n\nThis mythical hairstyle features writhing serpent locks, capturing the fearsome and captivating esse",
+   "thumb": true,
+   "n": 27,
+   "num": "G27",
+   "link": "https://www.roblox.com/catalog/18929646016",
+   "ip": "OK"
+  },
+  {
+   "id": 14333221242,
+   "name": "Medusa Hair No Hoodie",
+   "creator": "Lopingo's Corp",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "medusa",
+   "kws": [
+    "medusa hair"
+   ],
+   "desc": "Fear is what creates order\n\nAlt version: https://www.roblox.com/catalog/14333209671/Medusa-Hair",
+   "thumb": true,
+   "n": 28,
+   "num": "G28",
+   "link": "https://www.roblox.com/catalog/14333221242",
+   "ip": "OK"
+  },
+  {
+   "id": 118936508053331,
+   "name": "anime aero blue medusa swirly water snake hair ",
+   "creator": "Shimmari",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "medusa",
+   "kws": [
+    "medusa hair"
+   ],
+   "desc": "these snakes keep you safe they're you're family \n\nfind recolours: https://www.roblox.com/catalog?Keyword=snake&taxonomy=d6a7M7r9MMrpf7z7VxW9ZS&CreatorName=Shimmari&salesTypeFilter=1\n\nconcepy by riril",
+   "thumb": true,
+   "n": 29,
+   "num": "G29",
+   "link": "https://www.roblox.com/catalog/118936508053331",
+   "ip": "OK"
+  },
+  {
+   "id": 94668433847081,
+   "name": "Medusa Gorgon Snake Hair",
+   "creator": "PXnk Light",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "medusa",
+   "kws": [
+    "medusa hair"
+   ],
+   "desc": "Join Pxnk Light for more :)\nmore colors: https://www.roblox.com/catalog/126122528764603/Medusa-Gorgon-Pink-Snake-Hair\nhttps://www.roblox.com/catalog/94658603096009/Medusa-Gorgon-Red-Snake-Hair\nhttps:/",
+   "thumb": true,
+   "n": 30,
+   "num": "G30",
+   "link": "https://www.roblox.com/catalog/94668433847081",
+   "ip": "OK"
+  },
+  {
+   "id": 70377006839444,
+   "name": "HALLOWEEN Medusa Snake hair",
+   "creator": "VSuezaUGC",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "medusa",
+   "kws": [
+    "medusa hair"
+   ],
+   "desc": "Careful, you might turn into stone!",
+   "thumb": true,
+   "n": 31,
+   "num": "G31",
+   "link": "https://www.roblox.com/catalog/70377006839444",
+   "ip": "OK"
+  },
+  {
+   "id": 137006034109900,
+   "name": "Medusa Hair",
+   "creator": "OveR Style",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "medusa",
+   "kws": [
+    "medusa hair"
+   ],
+   "desc": "cabelo de cobras inspirada na mitologia grega",
+   "thumb": true,
+   "n": 32,
+   "num": "G32",
+   "link": "https://www.roblox.com/catalog/137006034109900",
+   "ip": "OK"
+  },
+  {
+   "id": 12909603975,
+   "name": "MEDUSA  HAIR",
+   "creator": "stannytp",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "medusa",
+    "medusa hair"
+   ],
+   "desc": "THIS HAIR IS FOR MEDUSA FAN",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 33,
+   "num": "G33",
+   "link": "https://create.roblox.com/store/asset/12909603975",
+   "ip": "OK"
+  },
+  {
+   "id": 89617015,
+   "name": "Medusa Head",
+   "creator": "Darknesschaos",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "medusa"
+   ],
+   "desc": "Turn your enemies to stone for 5 seconds with this frightning Medusa head.",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 2,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 34,
+   "num": "G34",
+   "link": "https://create.roblox.com/store/asset/89617015",
+   "ip": "OK"
+  },
+  {
+   "id": 8343532193,
+   "name": "Medusa ####### Head tool",
+   "creator": "VovanStuntmaster",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "medusa"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "R15",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 6,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 35,
+   "num": "G35",
+   "link": "https://create.roblox.com/store/asset/8343532193",
+   "ip": "OK"
+  },
+  {
+   "id": 8121259354,
+   "name": "Medusa",
+   "creator": "MimicOctoberFan",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "medusa"
+   ],
+   "desc": "Credits to Sushi_Sama/MimicOctoberFan!",
+   "ok": true,
+   "rig": "none",
+   "parts": 13,
+   "meshes": 12,
+   "scripts": 0,
+   "humanoid": true,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 36,
+   "num": "G36",
+   "link": "https://create.roblox.com/store/asset/8121259354",
+   "ip": "OK"
+  },
+  {
+   "id": 10931755798,
+   "name": "Craftwars : Medusa",
+   "creator": "GoobyJo28",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "medusa",
+    "snake hair",
+    "medusa hair"
+   ],
+   "desc": "Meduser stone lady",
+   "ok": true,
+   "rig": "R6",
+   "parts": 69,
+   "meshes": 54,
+   "scripts": 0,
+   "humanoid": true,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 37,
+   "num": "G37",
+   "link": "https://create.roblox.com/store/asset/10931755798",
+   "ip": "OK"
+  },
+  {
+   "id": 10791189799,
+   "name": "Medusa",
+   "creator": "Whitmore3010",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "medusa"
+   ],
+   "desc": "Credits to asset creators ( Bonus! )",
+   "ok": true,
+   "rig": "R6",
+   "parts": 29,
+   "meshes": 23,
+   "scripts": 2,
+   "humanoid": true,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 38,
+   "num": "G38",
+   "link": "https://create.roblox.com/store/asset/10791189799",
+   "ip": "OK"
+  },
+  {
+   "id": 124077605044654,
+   "name": "Medusa - Piggy Branched Realities",
+   "creator": "MAMICH435",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "medusa"
+   ],
+   "desc": "omg its the jellyfish from p:br!!!!",
+   "ok": true,
+   "rig": "R15",
+   "parts": 8,
+   "meshes": 7,
+   "scripts": 1,
+   "humanoid": true,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 39,
+   "num": "G39",
+   "link": "https://create.roblox.com/store/asset/124077605044654",
+   "ip": "OK"
+  },
+  {
+   "id": 10791217000,
+   "name": "Medusa Walk",
+   "creator": "Whitmore3010",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "medusa"
+   ],
+   "desc": "Bonus Intensity Lord's Revenge Level XD (Credits to asset creators)",
+   "ok": true,
+   "rig": "R6",
+   "parts": 29,
+   "meshes": 23,
+   "scripts": 1,
+   "humanoid": true,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 40,
+   "num": "G40",
+   "link": "https://create.roblox.com/store/asset/10791217000",
+   "ip": "OK"
+  },
+  {
+   "id": 108890958575994,
+   "name": "Gorgonops",
+   "creator": "TRexMount",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "gorgon"
+   ],
+   "desc": "Gorgonops",
+   "ok": true,
+   "rig": "none",
+   "parts": 2,
+   "meshes": 2,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 41,
+   "num": "G41",
+   "link": "https://create.roblox.com/store/asset/108890958575994",
+   "ip": "OK"
+  },
+  {
+   "id": 96482764728604,
+   "name": "Gorgon",
+   "creator": "Gorgon300k",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "gorgon"
+   ],
+   "desc": "Gorgon",
+   "ok": true,
+   "rig": "none",
+   "parts": 5,
+   "meshes": 5,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 42,
+   "num": "G42",
+   "link": "https://create.roblox.com/store/asset/96482764728604",
+   "ip": "OK"
+  },
+  {
+   "id": 13845581868,
+   "name": "Gorgon ",
+   "creator": "aidenlong12",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "gorgon"
+   ],
+   "desc": "A Creature for a new Horror Game Called: Secrets",
+   "ok": true,
+   "rig": "none",
+   "parts": 21,
+   "meshes": 21,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 43,
+   "num": "G43",
+   "link": "https://create.roblox.com/store/asset/13845581868",
+   "ip": "OK"
+  },
+  {
+   "id": 78582352,
+   "name": "Gorgon",
+   "creator": "jenkiens",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "gorgon"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 457,
+   "meshes": 6,
+   "scripts": 31,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 44,
+   "num": "G44",
+   "link": "https://create.roblox.com/store/asset/78582352",
+   "ip": "OK"
+  },
+  {
+   "id": 85810408,
+   "name": "Gorgon",
+   "creator": "cdude152",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "gorgon"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 116,
+   "meshes": 4,
+   "scripts": 16,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 45,
+   "num": "G45",
+   "link": "https://create.roblox.com/store/asset/85810408",
+   "ip": "OK"
+  },
+  {
+   "id": 6234972498,
+   "name": "gorgon",
+   "creator": "NotLuhky",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "gorgon"
+   ],
+   "desc": "f",
+   "ok": true,
+   "rig": "none",
+   "parts": 0,
+   "meshes": 0,
+   "scripts": 2,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 46,
+   "num": "G46",
+   "link": "https://create.roblox.com/store/asset/6234972498",
+   "ip": "OK"
+  },
+  {
+   "id": 261086626,
+   "name": "Gorgon Lair",
+   "creator": "Gigraini",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "gorgon"
+   ],
+   "desc": "o3o3o3o3o3o",
+   "ok": true,
+   "rig": "none",
+   "parts": 92,
+   "meshes": 1,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 47,
+   "num": "G47",
+   "link": "https://create.roblox.com/store/asset/261086626",
+   "ip": "OK"
+  },
+  {
+   "id": 261792549,
+   "name": "Spinosaurus and Gorgon ",
+   "creator": "TerreriaTitan2",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "gorgon"
+   ],
+   "desc": "These were made for a friend making a Walking With Dinosaurus RP named gypsyblac",
+   "ok": true,
+   "rig": "none",
+   "parts": 379,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 48,
+   "num": "G48",
+   "link": "https://create.roblox.com/store/asset/261792549",
+   "ip": "OK"
+  },
+  {
+   "id": 24573159,
+   "name": "Tunnel Snake Hair",
+   "creator": "99nekos",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "snake hair"
+   ],
+   "desc": "Tunnel Snakes Rule!!",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 49,
+   "num": "G49",
+   "link": "https://create.roblox.com/store/asset/24573159",
+   "ip": "OK"
+  },
+  {
+   "id": 5379517854,
+   "name": "Finishes Produsct",
+   "creator": "samiiexh",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "snake hair"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 24,
+   "meshes": 20,
+   "scripts": 19,
+   "humanoid": false,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 50,
+   "num": "G50",
+   "link": "https://create.roblox.com/store/asset/5379517854",
+   "ip": "OK"
+  },
+  {
+   "id": 5185774985,
+   "name": "STRAWBERRY SHORTCAKE HAIR",
+   "creator": "BubbleTeaShop0",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "snake hair"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "R15",
+   "parts": 18,
+   "meshes": 17,
+   "scripts": 0,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 51,
+   "num": "G51",
+   "link": "https://create.roblox.com/store/asset/5185774985",
+   "ip": "OK"
+  },
+  {
+   "id": 9913738065,
+   "name": "☆ Long Physic Ponytail ☆",
+   "creator": "RipperRio",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "snake hair"
+   ],
+   "desc": "If you use these make sure to credit me!!\nTags: Hair Ponytail Physics Physic Ari",
+   "ok": true,
+   "rig": "none",
+   "parts": 109,
+   "meshes": 107,
+   "scripts": 7,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 52,
+   "num": "G52",
+   "link": "https://create.roblox.com/store/asset/9913738065",
+   "ip": "OK"
+  },
+  {
+   "id": 9389667217,
+   "name": "purple hair",
+   "creator": "HotLlamaBoi",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "snake hair"
+   ],
+   "desc": "buy it",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 53,
+   "num": "G53",
+   "link": "https://create.roblox.com/store/asset/9389667217",
+   "ip": "OK"
+  },
+  {
+   "id": 9185392280,
+   "name": "Wig",
+   "creator": "seraph1nna",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "snake hair"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 54,
+   "num": "G54",
+   "link": "https://create.roblox.com/store/asset/9185392280",
+   "ip": "OK"
+  },
+  {
+   "id": 77360000756081,
+   "name": "reflexo vermelho",
+   "creator": "mtMuniz",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "snake hair"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 55,
+   "num": "G55",
+   "link": "https://create.roblox.com/store/asset/77360000756081",
+   "ip": "OK"
+  },
+  {
+   "id": 13971266822,
+   "name": "mesh2",
+   "creator": "coolamergirl23",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "medusa hair"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 56,
+   "num": "G56",
+   "link": "https://create.roblox.com/store/asset/13971266822",
+   "ip": "OK"
+  },
+  {
+   "id": 99259947609731,
+   "name": "Pastel Rainbow Curly Long Hairdo Kawaii",
+   "creator": "cenniepoo",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "medusa hair"
+   ],
+   "desc": "",
+   "rig": null,
+   "ok": false,
+   "why": "not downloadable ([{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}])",
+   "thumb": true,
+   "n": 57,
+   "num": "G57",
+   "link": "https://create.roblox.com/store/asset/99259947609731",
+   "ip": "OK"
+  },
+  {
+   "id": 5013085731,
+   "name": "Punk Bunz In ##### #####",
+   "creator": "RIO_Pop",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "medusa hair"
+   ],
+   "desc": "my 1st ever hair retexture! ##### ##### is ### of my favorite colors, so i decid",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 58,
+   "num": "G58",
+   "link": "https://create.roblox.com/store/asset/5013085731",
+   "ip": "OK"
+  },
+  {
+   "id": 120594519719489,
+   "name": "Las01",
+   "creator": "lasyakeys",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "medusa hair"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 59,
+   "num": "G59",
+   "link": "https://create.roblox.com/store/asset/120594519719489",
+   "ip": "OK"
+  },
+  {
+   "id": 8710172744,
+   "name": "muzan hair",
+   "creator": "sakdjs1",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "medusa hair"
+   ],
+   "desc": "muzan hair",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 60,
+   "num": "G60",
+   "link": "https://create.roblox.com/store/asset/8710172744",
+   "ip": "OK"
+  },
+  {
+   "id": 557323122,
+   "name": "Violet Chachki High Pony Upgrade By LGC",
+   "creator": "Kemahu",
+   "kind": "model",
+   "group": "medusa",
+   "kws": [
+    "medusa hair"
+   ],
+   "desc": "A mesh Made by LG Cosmetics! If you use in anymanner Please credit me! Enjoy!!\n\n",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 61,
+   "num": "G61",
+   "link": "https://create.roblox.com/store/asset/557323122",
+   "ip": "OK"
+  },
+  {
+   "id": 102129002730179,
+   "name": "Zeus Divine Armor ",
+   "creator": "Talisman Studios",
+   "kind": "catalog",
+   "cat": "layered-dress",
+   "group": "zeus",
+   "kws": [
+    "zeus"
+   ],
+   "desc": "Zeus Divine Armor \n⭐⭐⭐⭐⭐\nA golden divine armor outfit inspired by Zeus and Greek mythology, featuring a sculpted chest piece, matching arm guards, and a white draped lower cloth for a majestic godlike",
+   "thumb": true,
+   "n": 62,
+   "num": "G62",
+   "link": "https://www.roblox.com/catalog/102129002730179",
+   "ip": "OK"
+  },
+  {
+   "id": 75222819709981,
+   "name": "Zeus Hair",
+   "creator": "jdoggL",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "zeus",
+   "kws": [
+    "zeus"
+   ],
+   "desc": "Desc.",
+   "thumb": true,
+   "n": 63,
+   "num": "G63",
+   "link": "https://www.roblox.com/catalog/75222819709981",
+   "ip": "OK"
+  },
+  {
+   "id": 136737172189289,
+   "name": "Zeus",
+   "creator": "Manga Infinite",
+   "kind": "catalog",
+   "cat": "layered-shirt",
+   "group": "zeus",
+   "kws": [
+    "zeus"
+   ],
+   "desc": "Check Our Other UGCs Here!: https://www.roblox.com/communities/34649136/Manga-Infinite",
+   "thumb": true,
+   "n": 64,
+   "num": "G64",
+   "link": "https://www.roblox.com/catalog/136737172189289",
+   "ip": "OK"
+  },
+  {
+   "id": 132900371037542,
+   "name": "⚡Zeus Face [Shuumatsu no Valkyrie]",
+   "creator": "Studio NVS",
+   "kind": "catalog",
+   "cat": "face-accessory",
+   "group": "zeus",
+   "kws": [
+    "zeus"
+   ],
+   "desc": "☆ Zeus' default face\n\n☆ Please like the item!\n\n☆ Check out our other faces and items, thanks!\n\n☆ https://www.roblox.com/groups/34727155/Studio-NVS#!/store",
+   "thumb": true,
+   "n": 65,
+   "num": "G65",
+   "link": "https://www.roblox.com/catalog/132900371037542",
+   "ip": "OK"
+  },
+  {
+   "id": 130965714654961,
+   "name": "Zeus Thunderbolt Cosmic",
+   "creator": "Efren_Freeze",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "zeus",
+   "kws": [
+    "zeus"
+   ],
+   "desc": "Zeus Thunderbolt Cosmic",
+   "thumb": true,
+   "n": 66,
+   "num": "G66",
+   "link": "https://www.roblox.com/catalog/130965714654961",
+   "ip": "OK"
+  },
+  {
+   "id": 94517740314511,
+   "name": "Zeus",
+   "creator": "Manga Infinite",
+   "kind": "catalog",
+   "cat": "layered-shirt",
+   "group": "zeus",
+   "kws": [
+    "zeus"
+   ],
+   "desc": "Thanks For Purchasing!",
+   "thumb": true,
+   "n": 67,
+   "num": "G67",
+   "link": "https://www.roblox.com/catalog/94517740314511",
+   "ip": "OK"
+  },
+  {
+   "id": 129739954416559,
+   "name": "Zeus",
+   "creator": "Manga Infinite",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "zeus",
+   "kws": [
+    "zeus"
+   ],
+   "desc": "Check Our Other UGCs Here!: https://www.roblox.com/communities/34649136/Manga-Infinite",
+   "thumb": true,
+   "n": 68,
+   "num": "G68",
+   "link": "https://www.roblox.com/catalog/129739954416559",
+   "ip": "OK"
+  },
+  {
+   "id": 74896015292909,
+   "name": "zeus and prometheus",
+   "creator": "jorajora921",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "zeus",
+   "kws": [
+    "zeus"
+   ],
+   "desc": "zeus and prometheus from one piece, big mom pirates. cute for your pet to carry on. sorry for the bad preview from the back side",
+   "thumb": true,
+   "n": 69,
+   "num": "G69",
+   "link": "https://www.roblox.com/catalog/74896015292909",
+   "ip": "OK"
+  },
+  {
+   "id": 126529591294612,
+   "name": "Silver Leaf Greek God Hair",
+   "creator": "Back 2 School!",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "zeus",
+   "kws": [
+    "greek god"
+   ],
+   "desc": "Can't afford this item? No worries! Leaving a star or favorite is greatly appreciated. If you'd like to support us, join the group and don't forget to check out our other items!",
+   "thumb": true,
+   "n": 70,
+   "num": "G70",
+   "link": "https://www.roblox.com/catalog/126529591294612",
+   "ip": "OK"
+  },
+  {
+   "id": 83727794341050,
+   "name": "Greek Mythology God Beard White",
+   "creator": "U8DEV",
+   "kind": "catalog",
+   "cat": "face-accessory",
+   "group": "zeus",
+   "kws": [
+    "greek god"
+   ],
+   "desc": "MATCHING HAIR: https://www.roblox.com/catalog/126795757748952/Greek-Mythology-God-Hair-White\n\nMATCHING CROWN: https://www.roblox.com/catalog/96964935855052/Gold-Crown-of-the-Sea-God-Greek-Mythology-Po",
+   "thumb": true,
+   "n": 71,
+   "num": "G71",
+   "link": "https://www.roblox.com/catalog/83727794341050",
+   "ip": "OK"
+  },
+  {
+   "id": 87233169181342,
+   "name": "Ancient Greece Greek God Robe",
+   "creator": "Manga Infinite",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "zeus",
+   "kws": [
+    "greek god"
+   ],
+   "desc": "Check Our Other UGCs Here!: https://www.roblox.com/communities/34649136/Manga-Infinite",
+   "thumb": true,
+   "n": 72,
+   "num": "G72",
+   "link": "https://www.roblox.com/catalog/87233169181342",
+   "ip": "OK"
+  },
+  {
+   "id": 126795757748952,
+   "name": "Greek Mythology God Hair White",
+   "creator": "U8DEV",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "zeus",
+   "kws": [
+    "greek god"
+   ],
+   "desc": "MATCHING BEARD: https://www.roblox.com/catalog/83727794341050/Greek-Mythology-God-Beard-White\n\nMATCHING CROWN: https://www.roblox.com/catalog/96964935855052/Gold-Crown-of-the-Sea-God-Greek-Mythology-P",
+   "thumb": true,
+   "n": 73,
+   "num": "G73",
+   "link": "https://www.roblox.com/catalog/126795757748952",
+   "ip": "OK"
+  },
+  {
+   "id": 123547499883928,
+   "name": "PBR Necklace Hammer (Symbol greek god Hephaestus)",
+   "creator": "Random Topology",
+   "kind": "catalog",
+   "cat": "neck-accessory",
+   "group": "zeus",
+   "kws": [
+    "greek god"
+   ],
+   "desc": "This is a PBR Necklace, that has a hammer as it's main part. It's in resemblence of the symbol from the greek god Hephaestus / the roman god Vulcan.\n\nCheck out the gold version:\nhttps://www.roblox.com",
+   "thumb": true,
+   "n": 74,
+   "num": "G74",
+   "link": "https://www.roblox.com/catalog/123547499883928",
+   "ip": "OK"
+  },
+  {
+   "id": 131625376532543,
+   "name": "Y2K Greek God Graphic Tee",
+   "creator": "Fashion Korner",
+   "kind": "catalog",
+   "cat": "layered-shirt",
+   "group": "zeus",
+   "kws": [
+    "greek god"
+   ],
+   "desc": "Men’s t-shirt with a classical statue print. It shows a Greek god bust with a crown of thorns, dripping details, a dove and stars, in beige and brown tones. It goes with streetwear, grunge or Y2K outf",
+   "thumb": true,
+   "n": 75,
+   "num": "G75",
+   "link": "https://www.roblox.com/catalog/131625376532543",
+   "ip": "OK"
+  },
+  {
+   "id": 76239336562150,
+   "name": "Greek Mythology God Beard Grey",
+   "creator": "U8DEV",
+   "kind": "catalog",
+   "cat": "face-accessory",
+   "group": "zeus",
+   "kws": [
+    "greek god"
+   ],
+   "desc": "MORE VARIANTS HERE: https://www.roblox.com/catalog?Keyword=beard&Category=1&CreatorName=4DVOX&CreatorType=Group&salesTypeFilter=1",
+   "thumb": true,
+   "n": 76,
+   "num": "G76",
+   "link": "https://www.roblox.com/catalog/76239336562150",
+   "ip": "OK"
+  },
+  {
+   "id": 130376299012130,
+   "name": "Fractured Golden Greek Mask",
+   "creator": "Pulley's UGC's",
+   "kind": "catalog",
+   "cat": "face-accessory",
+   "group": "zeus",
+   "kws": [
+    "greek god"
+   ],
+   "desc": "A fractured golden mask that was once worn for wealth.",
+   "thumb": true,
+   "n": 77,
+   "num": "G77",
+   "link": "https://www.roblox.com/catalog/130376299012130",
+   "ip": "OK"
+  },
+  {
+   "id": 118555025522957,
+   "name": "Thunder God [R]",
+   "creator": "Multiverse UGC",
+   "kind": "catalog",
+   "cat": "shoulder-accessory",
+   "group": "zeus",
+   "kws": [
+    "god of thunder"
+   ],
+   "desc": "A Part Of Thunder God's Set!\nHair - https://www.roblox.com/catalog/94084119144717\nFace - https://www.roblox.com/catalog/79723753530032\nArmor - https://www.roblox.com/catalog/89436849078717\nArm [L] - h",
+   "thumb": true,
+   "n": 78,
+   "num": "G78",
+   "link": "https://www.roblox.com/catalog/118555025522957",
+   "ip": "OK"
+  },
+  {
+   "id": 103306140597593,
+   "name": "TYBW Yoruichi Shihoin (Thunder God) L",
+   "creator": "Goobars Clothing Catalog For Idiots",
+   "kind": "catalog",
+   "cat": "shoulder-accessory",
+   "group": "zeus",
+   "kws": [
+    "god of thunder"
+   ],
+   "desc": "TYBW Yoruichi Shihoin former head of the Shihoin Clan",
+   "thumb": true,
+   "n": 79,
+   "num": "G79",
+   "link": "https://www.roblox.com/catalog/103306140597593",
+   "ip": "OK"
+  },
+  {
+   "id": 76873502519553,
+   "name": "Thunder God [R]",
+   "creator": "Multiverse UGC",
+   "kind": "catalog",
+   "cat": "shoulder-accessory",
+   "group": "zeus",
+   "kws": [
+    "god of thunder"
+   ],
+   "desc": "A Part Of Thunder God Drop!\nCloak - https://www.roblox.com/catalog/133317811058350/Thunder-Gods-Cloak\nArmor - https://www.roblox.com/catalog/73183471481586/Thunder-Gods-Battle-Armor\nArm [L] - https://",
+   "thumb": true,
+   "n": 80,
+   "num": "G80",
+   "link": "https://www.roblox.com/catalog/76873502519553",
+   "ip": "OK"
+  },
+  {
+   "id": 81462484267809,
+   "name": "Yoruichi Thunder god form waist",
+   "creator": "Banana Ltd.",
+   "kind": "catalog",
+   "cat": "waist-accessory",
+   "group": "zeus",
+   "kws": [
+    "god of thunder"
+   ],
+   "desc": "yoruichi famous and loved thunder god form, yellow version",
+   "thumb": true,
+   "n": 81,
+   "num": "G81",
+   "link": "https://www.roblox.com/catalog/81462484267809",
+   "ip": "OK"
+  },
+  {
+   "id": 102290123372274,
+   "name": "(3.0) Yoruichi thunder god form",
+   "creator": "Banana Ltd.",
+   "kind": "catalog",
+   "cat": "front-accessory",
+   "group": "zeus",
+   "kws": [
+    "god of thunder"
+   ],
+   "desc": "Yoruichi thunder god form yellow version",
+   "thumb": true,
+   "n": 82,
+   "num": "G82",
+   "link": "https://www.roblox.com/catalog/102290123372274",
+   "ip": "OK"
+  },
+  {
+   "id": 71294293838198,
+   "name": "Yoruichi Shihouin Thunder God Form TYBW",
+   "creator": "You Know Ball",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "zeus",
+   "kws": [
+    "god of thunder"
+   ],
+   "desc": "\"ROAR\"\nYoruichi Shihouin Thunder God Form TYBW \" From \"Bleach: Thousand Year Blood War\"\nFull set here:\nHair: https://www.roblox.com/catalog/71294293838198/Yoruichi-Shihouin-Thunder-God-Form-TYBW\nLeft ",
+   "thumb": true,
+   "n": 83,
+   "num": "G83",
+   "link": "https://www.roblox.com/catalog/71294293838198",
+   "ip": "OK"
+  },
+  {
+   "id": 105859111494691,
+   "name": "Yoruichi Thunder god form ",
+   "creator": "Banana Ltd.",
+   "kind": "catalog",
+   "cat": "front-accessory",
+   "group": "zeus",
+   "kws": [
+    "god of thunder"
+   ],
+   "desc": "yoruichi famous and loved thunder god form, yellow version\n\nFemale version: https://www.roblox.com/catalog/75740802439596\nBlue version: https://www.roblox.com/catalog/137902906526477",
+   "thumb": true,
+   "n": 84,
+   "num": "G84",
+   "link": "https://www.roblox.com/catalog/105859111494691",
+   "ip": "OK"
+  },
+  {
+   "id": 135623564149452,
+   "name": "Yoruichi Shihouin Thunder God Form Right Arm [R]",
+   "creator": "You Know Ball",
+   "kind": "catalog",
+   "cat": "shoulder-accessory",
+   "group": "zeus",
+   "kws": [
+    "god of thunder"
+   ],
+   "desc": "\"ROAR\"\nYoruichi Shihouin Thunder God Form TYBW \" From \"Bleach: Thousand Year Blood War\"\nFull set here:\nHair: https://www.roblox.com/catalog/71294293838198/Yoruichi-Shihouin-Thunder-God-Form-TYBW\nLeft ",
+   "thumb": true,
+   "n": 85,
+   "num": "G85",
+   "link": "https://www.roblox.com/catalog/135623564149452",
+   "ip": "OK"
+  },
+  {
+   "id": 18227651212,
+   "name": "Zeus",
+   "creator": "Dominattus",
+   "kind": "model",
+   "group": "zeus",
+   "kws": [
+    "zeus"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 6,
+   "meshes": 6,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 86,
+   "num": "G86",
+   "link": "https://create.roblox.com/store/asset/18227651212",
+   "ip": "OK"
+  },
+  {
+   "id": 17466685202,
+   "name": "Statue of Zeus",
+   "creator": "lospolloshermanos1s",
+   "kind": "model",
+   "group": "zeus",
+   "kws": [
+    "zeus"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 4,
+   "meshes": 4,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 87,
+   "num": "G87",
+   "link": "https://create.roblox.com/store/asset/17466685202",
+   "ip": "OK"
+  },
+  {
+   "id": 13020077566,
+   "name": " Zeus",
+   "creator": "Hitmen Inc.",
+   "kind": "model",
+   "group": "zeus",
+   "kws": [
+    "zeus"
+   ],
+   "desc": "The greek god of thunder",
+   "ok": true,
+   "rig": "R15",
+   "parts": 18,
+   "meshes": 17,
+   "scripts": 3,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 88,
+   "num": "G88",
+   "link": "https://create.roblox.com/store/asset/13020077566",
+   "ip": "OK"
+  },
+  {
+   "id": 1250594843,
+   "name": "Zeus Thunderbolt",
+   "creator": "Kixicology",
+   "kind": "model",
+   "group": "zeus",
+   "kws": [
+    "zeus"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 10,
+   "meshes": 1,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 89,
+   "num": "G89",
+   "link": "https://create.roblox.com/store/asset/1250594843",
+   "ip": "OK"
+  },
+  {
+   "id": 2683482724,
+   "name": "Zeus",
+   "creator": "paul676",
+   "kind": "model",
+   "group": "zeus",
+   "kws": [
+    "zeus"
+   ],
+   "desc": "NPC,  Zeus,  Epic,  Swag,  Free",
+   "ok": true,
+   "rig": "R6",
+   "parts": 8,
+   "meshes": 2,
+   "scripts": 0,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 90,
+   "num": "G90",
+   "link": "https://create.roblox.com/store/asset/2683482724",
+   "ip": "OK"
+  },
+  {
+   "id": 16911681763,
+   "name": "Wings of Zeus",
+   "creator": "adoptmechamps321",
+   "kind": "model",
+   "group": "zeus",
+   "kws": [
+    "zeus"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 91,
+   "num": "G91",
+   "link": "https://create.roblox.com/store/asset/16911681763",
+   "ip": "OK"
+  },
+  {
+   "id": 13421861781,
+   "name": "Zeus Bolt",
+   "creator": "MonarchDeValen",
+   "kind": "model",
+   "group": "zeus",
+   "kws": [
+    "zeus"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 7,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 92,
+   "num": "G92",
+   "link": "https://create.roblox.com/store/asset/13421861781",
+   "ip": "OK"
+  },
+  {
+   "id": 6223757610,
+   "name": "Sword of Zeus",
+   "creator": "Jumpathy",
+   "kind": "model",
+   "group": "zeus",
+   "kws": [
+    "zeus"
+   ],
+   "desc": "a",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 2,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 93,
+   "num": "G93",
+   "link": "https://create.roblox.com/store/asset/6223757610",
+   "ip": "OK"
+  },
+  {
+   "id": 214260090,
+   "name": "Hermes Greek god statue",
+   "creator": "Yama_Bunny",
+   "kind": "model",
+   "group": "zeus",
+   "kws": [
+    "greek god",
+    "hermes"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "R6",
+   "parts": 8,
+   "meshes": 1,
+   "scripts": 0,
+   "humanoid": false,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 94,
+   "num": "G94",
+   "link": "https://create.roblox.com/store/asset/214260090",
+   "ip": "OK"
+  },
+  {
+   "id": 83513459,
+   "name": "Greek God Mountain",
+   "creator": "DeeDeezz",
+   "kind": "model",
+   "group": "zeus",
+   "kws": [
+    "greek god"
+   ],
+   "desc": "It has shrines too!",
+   "ok": true,
+   "rig": "none",
+   "parts": 97,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 95,
+   "num": "G95",
+   "link": "https://create.roblox.com/store/asset/83513459",
+   "ip": "OK"
+  },
+  {
+   "id": 127729854171297,
+   "name": "Hakari Satoru Adonis Statue Ancient Greek God Jjk",
+   "creator": "Neonneed5891",
+   "kind": "model",
+   "group": "zeus",
+   "kws": [
+    "greek god"
+   ],
+   "desc": "Hakari Satoru\nAn R6 character rig: 9 parts, 4 meshes, 2 decals and textures, 3 a",
+   "ok": true,
+   "rig": "R6",
+   "parts": 10,
+   "meshes": 3,
+   "scripts": 2,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 96,
+   "num": "G96",
+   "link": "https://create.roblox.com/store/asset/127729854171297",
+   "ip": "OK"
+  },
+  {
+   "id": 94524795236304,
+   "name": "For Hellofatty Greek Mythology Statue Ancient God",
+   "creator": "Crankneedle0649",
+   "kind": "model",
+   "group": "zeus",
+   "kws": [
+    "greek god"
+   ],
+   "desc": "FOR HELLOFATTY\nAn R6 character rig: 21 parts, 6 meshes, 3 decals and textures, a",
+   "ok": true,
+   "rig": "R6",
+   "parts": 21,
+   "meshes": 3,
+   "scripts": 29,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 97,
+   "num": "G97",
+   "link": "https://create.roblox.com/store/asset/94524795236304",
+   "ip": "OK"
+  },
+  {
+   "id": 128086595785404,
+   "name": "Jimmy Adonis Greek Statue Mythology Ancient God",
+   "creator": "Ixbyte0161",
+   "kind": "model",
+   "group": "zeus",
+   "kws": [
+    "greek god"
+   ],
+   "desc": "################################################################################",
+   "ok": true,
+   "rig": "none",
+   "parts": 7,
+   "meshes": 7,
+   "scripts": 2,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 98,
+   "num": "G98",
+   "link": "https://create.roblox.com/store/asset/128086595785404",
+   "ip": "OK"
+  },
+  {
+   "id": 101756614920104,
+   "name": "Eros IPS2 Statue Greek Mythology Ancient God Toga",
+   "creator": "Steelstep7228",
+   "kind": "model",
+   "group": "zeus",
+   "kws": [
+    "greek god"
+   ],
+   "desc": "Eros IPS2\nAn R15 character rig: 16 parts, 16 meshes, 1 decal or texture, about 2",
+   "ok": true,
+   "rig": "R15",
+   "parts": 17,
+   "meshes": 15,
+   "scripts": 4,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 99,
+   "num": "G99",
+   "link": "https://create.roblox.com/store/asset/101756614920104",
+   "ip": "OK"
+  },
+  {
+   "id": 129849411543393,
+   "name": "文殊師利菩薩 Adonis Greek Mythology Statue Ancient God",
+   "creator": "Gearbyte4131",
+   "kind": "model",
+   "group": "zeus",
+   "kws": [
+    "greek god"
+   ],
+   "desc": "文殊師利菩薩\n6 parts, 6 meshes, about 30 x 35 x 26 studs. No scripts.\n\nadonis, greek m",
+   "ok": true,
+   "rig": "none",
+   "parts": 6,
+   "meshes": 6,
+   "scripts": 2,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 100,
+   "num": "G100",
+   "link": "https://create.roblox.com/store/asset/129849411543393",
+   "ip": "OK"
+  },
+  {
+   "id": 914514636,
+   "name": "greek goddess look longterm episode 1",
+   "creator": "glinduas",
+   "kind": "model",
+   "group": "zeus",
+   "kws": [
+    "greek god"
+   ],
+   "desc": "since i know how to use studio now i can make this a model lol",
+   "ok": true,
+   "rig": "none",
+   "parts": 55,
+   "meshes": 3,
+   "scripts": 0,
+   "humanoid": false,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 101,
+   "num": "G101",
+   "link": "https://create.roblox.com/store/asset/914514636",
+   "ip": "OK"
+  },
+  {
+   "id": 16559975337,
+   "name": "Zuki's Os thunder god vfx",
+   "creator": "itsme12kai",
+   "kind": "model",
+   "group": "zeus",
+   "kws": [
+    "god of thunder"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "R6",
+   "parts": 17,
+   "meshes": 8,
+   "scripts": 0,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 102,
+   "num": "G102",
+   "link": "https://create.roblox.com/store/asset/16559975337",
+   "ip": "OK"
+  },
+  {
+   "id": 875513285,
+   "name": "Thor God Of Thunder",
+   "creator": "UndoneBuilder",
+   "kind": "model",
+   "group": "zeus",
+   "kws": [
+    "god of thunder"
+   ],
+   "desc": "Beware magic villains! HE HAS A BOOMERANG HAMMER!!!!!! Enjoy!!!",
+   "ok": true,
+   "rig": "R6",
+   "parts": 25,
+   "meshes": 6,
+   "scripts": 14,
+   "humanoid": true,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 103,
+   "num": "G103",
+   "link": "https://create.roblox.com/store/asset/875513285",
+   "ip": "OK"
+  },
+  {
+   "id": 11376844891,
+   "name": "Zeus, God of Thunder",
+   "creator": "AndreTitan2022",
+   "kind": "model",
+   "group": "zeus",
+   "kws": [
+    "god of thunder"
+   ],
+   "desc": "This is Zeus God of Thunder.",
+   "ok": true,
+   "rig": "R15",
+   "parts": 17,
+   "meshes": 16,
+   "scripts": 2,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 104,
+   "num": "G104",
+   "link": "https://create.roblox.com/store/asset/11376844891",
+   "ip": "OK"
+  },
+  {
+   "id": 2747631934,
+   "name": "Luck Voltia [R15] [Thunder God's Boots]",
+   "creator": "sil_xm",
+   "kind": "model",
+   "group": "zeus",
+   "kws": [
+    "god of thunder"
+   ],
+   "desc": "From Black Clover\r\n\r\nLuck Voltia's Grimoire Spell: Thunder God's Boots",
+   "ok": true,
+   "rig": "R15",
+   "parts": 19,
+   "meshes": 15,
+   "scripts": 0,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 105,
+   "num": "G105",
+   "link": "https://create.roblox.com/store/asset/2747631934",
+   "ip": "OK"
+  },
+  {
+   "id": 85463432824066,
+   "name": "Katana Zenitsu God of Thunder Sword Blade",
+   "creator": "Slicknee9224",
+   "kind": "model",
+   "group": "zeus",
+   "kws": [
+    "god of thunder"
+   ],
+   "desc": "Katana Zenitsu God Of Thunder\n1 part, 1 mesh, about 1.3 x 1 x 1.3 studs. No scri",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 2,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 106,
+   "num": "G106",
+   "link": "https://create.roblox.com/store/asset/85463432824066",
+   "ip": "OK"
+  },
+  {
+   "id": 14351332432,
+   "name": "Thunder god",
+   "creator": "LUCASJBGAMES",
+   "kind": "model",
+   "group": "zeus",
+   "kws": [
+    "god of thunder"
+   ],
+   "desc": "He the god of thunder",
+   "ok": true,
+   "rig": "none",
+   "parts": 18,
+   "meshes": 14,
+   "scripts": 1,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 107,
+   "num": "G107",
+   "link": "https://create.roblox.com/store/asset/14351332432",
+   "ip": "OK"
+  },
+  {
+   "id": 123852649,
+   "name": "Thunder God",
+   "creator": "Luczfiel",
+   "kind": "model",
+   "group": "zeus",
+   "kws": [
+    "god of thunder"
+   ],
+   "desc": "ssj4THUNDERGODbroly. c:",
+   "ok": true,
+   "rig": "none",
+   "parts": 17,
+   "meshes": 5,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 108,
+   "num": "G108",
+   "link": "https://create.roblox.com/store/asset/123852649",
+   "ip": "OK"
+  },
+  {
+   "id": 3095317229,
+   "name": "SabatonKentBacalan THUNDER GOD!",
+   "creator": "GrandMarshalKent",
+   "kind": "model",
+   "group": "zeus",
+   "kws": [
+    "god of thunder"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "R15",
+   "parts": 45,
+   "meshes": 17,
+   "scripts": 0,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 109,
+   "num": "G109",
+   "link": "https://create.roblox.com/store/asset/3095317229",
+   "ip": "OK"
+  },
+  {
+   "id": 72019309052611,
+   "name": "Black Wings Cap of Hermes (ADDON)",
+   "creator": "Addon Haven",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "hermes",
+   "kws": [
+    "hermes"
+   ],
+   "desc": "No rescaling needed at all!\nThis item only fits around the wings part of the hat, so you can keep the original style of the bucket hat!\nMake sure to shop for more items and join the group! https://www",
+   "thumb": true,
+   "n": 110,
+   "num": "G110",
+   "link": "https://www.roblox.com/catalog/72019309052611",
+   "ip": "OK"
+  },
+  {
+   "id": 108766866512081,
+   "name": "Cap of Hermes Wing (L)",
+   "creator": "RlZE UGC’s",
+   "kind": "catalog",
+   "cat": "shoulder-accessory",
+   "group": "hermes",
+   "kws": [
+    "hermes"
+   ],
+   "desc": "A wing that matches the \"Cap of Hermes\" head accesory made by roblox.",
+   "thumb": true,
+   "n": 111,
+   "num": "G111",
+   "link": "https://www.roblox.com/catalog/108766866512081",
+   "ip": "OK"
+  },
+  {
+   "id": 132414102328938,
+   "name": "Herm Locs",
+   "creator": "Evo Evo",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "hermes",
+   "kws": [
+    "hermes"
+   ],
+   "desc": "𝑒 | Herm Locs\n----------------------------\n\n𝑒 | Evo Evo Wave Two Dreadlock Series \n\nDreads / Locs\n\nLeave A Favorite!\n\nMore Skintones:\n\nhttps://www.roblox.com/communities/35741176/Evo-Evo#!/about\n\n\n-",
+   "thumb": true,
+   "n": 112,
+   "num": "G112",
+   "link": "https://www.roblox.com/catalog/132414102328938",
+   "ip": "OK"
+  },
+  {
+   "id": 70751952275052,
+   "name": "(3.0) Hermes Birkin 25 Bag",
+   "creator": "Playа",
+   "kind": "catalog",
+   "cat": "front-accessory",
+   "group": "hermes",
+   "kws": [
+    "hermes"
+   ],
+   "desc": "By Playa — thanks for shopping!\nJoin our community for new drops and updates:\nhttps://www.roblox.com/communities/12148210/Play#!/about",
+   "thumb": true,
+   "n": 113,
+   "num": "G113",
+   "link": "https://www.roblox.com/catalog/70751952275052",
+   "ip": "OK"
+  },
+  {
+   "id": 139924133268600,
+   "name": "Corona HERMES 🪽",
+   "creator": "crissjonson54",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "hermes",
+   "kws": [
+    "hermes"
+   ],
+   "desc": "🪽Corona limitada 🪽",
+   "thumb": true,
+   "n": 114,
+   "num": "G114",
+   "link": "https://www.roblox.com/catalog/139924133268600",
+   "ip": "OK"
+  },
+  {
+   "id": 94607287588345,
+   "name": "vintage elegant white bag hermes",
+   "creator": "StyledDolls",
+   "kind": "catalog",
+   "cat": "front-accessory",
+   "group": "hermes",
+   "kws": [
+    "hermes"
+   ],
+   "desc": "The bag has a sleek, elegant look with silver hardware and a small clover charm.\n find more of the bag here:\nhttps://www.roblox.com/catalog?Keyword=vintage+elegant+bag+hermes&taxonomy=tZsUsd2BqGViQrJ9",
+   "thumb": true,
+   "n": 115,
+   "num": "G115",
+   "link": "https://www.roblox.com/catalog/94607287588345",
+   "ip": "OK"
+  },
+  {
+   "id": 16678522632,
+   "name": "Hermes",
+   "creator": "rad's cool group",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "hermes",
+   "kws": [
+    "hermes"
+   ],
+   "desc": "Was available for 2 days because AlleGameur convinced me to credit him and Bexxaai, make it a timed item, even though it wasn’t supposed to be a Pedro clone. The item lacked ears due to the modeller's",
+   "thumb": true,
+   "n": 116,
+   "num": "G116",
+   "link": "https://www.roblox.com/catalog/16678522632",
+   "ip": "OK"
+  },
+  {
+   "id": 104702199053400,
+   "name": "vintage elegant cyan bag hermes",
+   "creator": "StyledDolls",
+   "kind": "catalog",
+   "cat": "front-accessory",
+   "group": "hermes",
+   "kws": [
+    "hermes"
+   ],
+   "desc": "The bag has a sleek, elegant look with silver hardware and a small clover charm.\n find more of the bag here:\nhttps://www.roblox.com/catalog?Keyword=vintage+elegant+bag+hermes&taxonomy=tZsUsd2BqGViQrJ9",
+   "thumb": true,
+   "n": 117,
+   "num": "G117",
+   "link": "https://www.roblox.com/catalog/104702199053400",
+   "ip": "OK"
+  },
+  {
+   "id": 11453532,
+   "name": "Winged Helmet",
+   "creator": "Roblox",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "hermes",
+   "kws": [
+    "winged helmet"
+   ],
+   "desc": "Ancient depictions of the god Mercury and of Roma (personification of the city) depict them wearing winged helmets, however in the 19th century the winged helmet became widely used to depict ancient C",
+   "thumb": true,
+   "n": 118,
+   "num": "G118",
+   "link": "https://www.roblox.com/catalog/11453532",
+   "ip": "OK"
+  },
+  {
+   "id": 119044253856098,
+   "name": "Blue Feather Wing Helmet",
+   "creator": "Rektway",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "hermes",
+   "kws": [
+    "winged helmet"
+   ],
+   "desc": "Checkout my other helmets and recolors: https://www.roblox.com/catalog?Keyword=Helmet&taxonomy=tZsUsd2BqGViQrJ9Vs3Wah&CreatorName=Rektway&CreatorType=Group&salesTypeFilter=1",
+   "thumb": true,
+   "n": 119,
+   "num": "G119",
+   "link": "https://www.roblox.com/catalog/119044253856098",
+   "ip": "OK"
+  },
+  {
+   "id": 73119710126531,
+   "name": "Early Ming Pheonix Wing Helmet - 凤翅盔",
+   "creator": "MANDATED",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "hermes",
+   "kws": [
+    "winged helmet"
+   ],
+   "desc": "Recognized by its iconic sweeping side plates in the shape of wings. This type of Phoenix Wing Helmet came to popularity in the Song Dynasty and protected commanders through early Ming era. Designed w",
+   "thumb": true,
+   "n": 120,
+   "num": "G120",
+   "link": "https://www.roblox.com/catalog/73119710126531",
+   "ip": "OK"
+  },
+  {
+   "id": 127452200003667,
+   "name": "Winged Helmet",
+   "creator": "embezzle",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "hermes",
+   "kws": [
+    "winged helmet"
+   ],
+   "desc": "https://www.roblox.com/catalog?taxonomy=tZsUsd2BqGViQrJ9Vs3Wah&CreatorName=embezzle&CreatorType=Group&salesTypeFilter=1",
+   "thumb": true,
+   "n": 121,
+   "num": "G121",
+   "link": "https://www.roblox.com/catalog/127452200003667",
+   "ip": "OK"
+  },
+  {
+   "id": 97650045543547,
+   "name": "Angel Wings Helmet",
+   "creator": "Exclusible",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "hermes",
+   "kws": [
+    "winged helmet"
+   ],
+   "desc": "💈OTHER COLORS HERE > https://www.roblox.com/catalog?salesTypeFilt=&Keyword=Helmet&Category=1&CreatorName=exclusible&CreatorType=Group&salesTypeFilter=1&SortType=2&SortAggregation=3\n\n🛒SHOP EXCLUSIBLE",
+   "thumb": true,
+   "n": 122,
+   "num": "G122",
+   "link": "https://www.roblox.com/catalog/97650045543547",
+   "ip": "OK"
+  },
+  {
+   "id": 118472873848677,
+   "name": "Winged Helmet",
+   "creator": "Toebuu",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "hermes",
+   "kws": [
+    "winged helmet"
+   ],
+   "desc": "More UGC like this: https://www.roblox.com/catalog?Category=11&Subcategory=54&CreatorName=toebuu&CreatorType=Group&salesTypeFilter=1\n\nVoid star Crown, Dominus, Domino Crown, Valk, Valkyrie, Fiery Horn",
+   "thumb": true,
+   "n": 123,
+   "num": "G123",
+   "link": "https://www.roblox.com/catalog/118472873848677",
+   "ip": "OK"
+  },
+  {
+   "id": 15007288495,
+   "name": "Azure Winged Helmet",
+   "creator": "SorencerGino",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "hermes",
+   "kws": [
+    "winged helmet"
+   ],
+   "desc": "More other items: https://www.roblox.com/catalog?Category=0&CreatorName=sorencergino",
+   "thumb": true,
+   "n": 124,
+   "num": "G124",
+   "link": "https://www.roblox.com/catalog/15007288495",
+   "ip": "OK"
+  },
+  {
+   "id": 130724390629260,
+   "name": "Bronze Winged Helmet (Rusted)",
+   "creator": "PHIZZRE",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "hermes",
+   "kws": [
+    "winged helmet"
+   ],
+   "desc": "Once worn by a legendary sky warrior, this rusted bronze helmet still bears the proud wings of its past. Weathered by time, it adds a bold, ancient edge to any outfit. Glory may fade but style doesn’t",
+   "thumb": true,
+   "n": 125,
+   "num": "G125",
+   "link": "https://www.roblox.com/catalog/130724390629260",
+   "ip": "OK"
+  },
+  {
+   "id": 115268423377265,
+   "name": "✩ 2013 Angel Wing Sandals (Gold)",
+   "creator": "A-5",
+   "kind": "catalog",
+   "cat": "layered-jacket",
+   "group": "hermes",
+   "kws": [
+    "winged sandals"
+   ],
+   "desc": "they always spendin all they $$$ on A-5 \n\nAngel Wing Sandals in Gold ---\n\nPurchase our Pearl White version here\nhttps://www.roblox.com/catalog/86386682466706/2013-Angel-Wing-Sandals-Pearl-White\n\n\nJOIN",
+   "thumb": true,
+   "n": 126,
+   "num": "G126",
+   "link": "https://www.roblox.com/catalog/115268423377265",
+   "ip": "OK"
+  },
+  {
+   "id": 154520986022725,
+   "name": "Full Black Buckle Strap Summer Sandals",
+   "creator": "Aura Footwear",
+   "kind": "catalog",
+   "cat": "bundle",
+   "group": "hermes",
+   "kws": [
+    "winged sandals"
+   ],
+   "desc": "Full Black Buckle Strap Summer Sandals",
+   "thumb": true,
+   "n": 127,
+   "num": "G127",
+   "link": "https://www.roblox.com/bundles/154520986022725",
+   "ip": "OK"
+  },
+  {
+   "id": 263276240251211,
+   "name": "White Sandal Shoes",
+   "creator": "Magical",
+   "kind": "catalog",
+   "cat": "bundle",
+   "group": "hermes",
+   "kws": [
+    "winged sandals"
+   ],
+   "desc": "✩ Cute Y2K Summer Slides Shoe Set - Works perfectly with 3.0 Characters in all sizes!\n🛍️ More clothing here : https://www.roblox.com/catalog?taxonomy=5G3bZScC9Hxp2D2EUtGSNm&CreatorName=Magical&Creato",
+   "thumb": true,
+   "n": 128,
+   "num": "G128",
+   "link": "https://www.roblox.com/bundles/263276240251211",
+   "ip": "OK"
+  },
+  {
+   "id": 89077957455673,
+   "name": "white sandals",
+   "creator": "WhoseTrade",
+   "kind": "catalog",
+   "cat": "bundle",
+   "group": "hermes",
+   "kws": [
+    "winged sandals"
+   ],
+   "desc": "sandal slides with metal star buckles",
+   "thumb": true,
+   "n": 129,
+   "num": "G129",
+   "link": "https://www.roblox.com/bundles/89077957455673",
+   "ip": "OK"
+  },
+  {
+   "id": 131384977877010,
+   "name": "♡ : brown summer doll buckle platform sandals",
+   "creator": "｡ﾟ• aloha angels •｡ﾟ",
+   "kind": "catalog",
+   "cat": "layered-pants",
+   "group": "hermes",
+   "kws": [
+    "winged sandals"
+   ],
+   "desc": "˖ ୨୧ ‧a cute pair of summer sandals!\n\nLike this? Check out our other items!\nhttps://www.roblox.com/groups/32692756/aloha-angels#!/store\n\n♡ join our group here: \nhttps://www.roblox.com/groups/32692756/",
+   "thumb": true,
+   "n": 130,
+   "num": "G130",
+   "link": "https://www.roblox.com/catalog/131384977877010",
+   "ip": "OK"
+  },
+  {
+   "id": 86386682466706,
+   "name": "✩ 2013 Angel Wing Sandals (Pearl White)",
+   "creator": "A-5",
+   "kind": "catalog",
+   "cat": "layered-jacket",
+   "group": "hermes",
+   "kws": [
+    "winged sandals"
+   ],
+   "desc": " they always spendin all they $$$ on A-5 \n\nAngel Wing Sandals in Pearl White ---\n\nPurchase our Gold version here\nhttps://www.roblox.com/catalog/115268423377265/2013-Angel-Wing-Sandals-Gold\n\nJOIN A-5",
+   "thumb": true,
+   "n": 131,
+   "num": "G131",
+   "link": "https://www.roblox.com/catalog/86386682466706",
+   "ip": "OK"
+  },
+  {
+   "id": 17752590261,
+   "name": "Summer Slides Sandals in White 3.0",
+   "creator": "Seity",
+   "kind": "catalog",
+   "cat": "layered-jacket",
+   "group": "hermes",
+   "kws": [
+    "winged sandals"
+   ],
+   "desc": "Perfect for chillin at the beach.  TYSM for looking 💙 checkout more of my stuff in my clothing group https://www.roblox.com/groups/33257860/Rainyday-Designs#!/store",
+   "thumb": true,
+   "n": 132,
+   "num": "G132",
+   "link": "https://www.roblox.com/catalog/17752590261",
+   "ip": "OK"
+  },
+  {
+   "id": 117870121047991,
+   "name": "Black Yeezy Sandals",
+   "creator": "Suki Store",
+   "kind": "catalog",
+   "cat": "layered-pants",
+   "group": "hermes",
+   "kws": [
+    "winged sandals"
+   ],
+   "desc": "⭐ Favorite to Support the Creator!\n\n🛑 Unauthorized Copies May Be Reported\n⚠️ False DMCA Claims May Be Disputed",
+   "thumb": true,
+   "n": 133,
+   "num": "G133",
+   "link": "https://www.roblox.com/catalog/117870121047991",
+   "ip": "OK"
+  },
+  {
+   "id": 14347358274,
+   "name": "Hermes (Dummies vs Noobs / DVN)",
+   "creator": "Vpusta",
+   "kind": "model",
+   "group": "hermes",
+   "kws": [
+    "hermes"
+   ],
+   "desc": "This is a edited version of the AI Attack Helicopter.\nAll credits goes towards t",
+   "ok": true,
+   "rig": "none",
+   "parts": 49,
+   "meshes": 17,
+   "scripts": 7,
+   "humanoid": true,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 134,
+   "num": "G134",
+   "link": "https://create.roblox.com/store/asset/14347358274",
+   "ip": "OK"
+  },
+  {
+   "id": 14258017804,
+   "name": "boss_HERMES",
+   "creator": "Pohoien",
+   "kind": "model",
+   "group": "hermes",
+   "kws": [
+    "hermes"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "R15",
+   "parts": 26,
+   "meshes": 23,
+   "scripts": 0,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 135,
+   "num": "G135",
+   "link": "https://create.roblox.com/store/asset/14258017804",
+   "ip": "OK"
+  },
+  {
+   "id": 13060537884,
+   "name": "Hermes Bordeaux Togo Birkin",
+   "creator": "hunchopurp",
+   "kind": "model",
+   "group": "hermes",
+   "kws": [
+    "hermes"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 2,
+   "meshes": 2,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 136,
+   "num": "G136",
+   "link": "https://create.roblox.com/store/asset/13060537884",
+   "ip": "OK"
+  },
+  {
+   "id": 5247590668,
+   "name": "Hermes Bordeaux Togo Birkin",
+   "creator": "MANS0RYx",
+   "kind": "model",
+   "group": "hermes",
+   "kws": [
+    "hermes"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 2,
+   "meshes": 2,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 137,
+   "num": "G137",
+   "link": "https://create.roblox.com/store/asset/5247590668",
+   "ip": "OK"
+  },
+  {
+   "id": 11543794923,
+   "name": "Hermes boots 2.0",
+   "creator": "RadiantShapes",
+   "kind": "model",
+   "group": "hermes",
+   "kws": [
+    "hermes"
+   ],
+   "desc": "Hermes Boots 2.0",
+   "ok": true,
+   "rig": "none",
+   "parts": 67,
+   "meshes": 2,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 138,
+   "num": "G138",
+   "link": "https://create.roblox.com/store/asset/11543794923",
+   "ip": "OK"
+  },
+  {
+   "id": 13060545641,
+   "name": "Hermes Bordeaux Togo Birkin",
+   "creator": "hunchopurp",
+   "kind": "model",
+   "group": "hermes",
+   "kws": [
+    "hermes"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 2,
+   "meshes": 2,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 139,
+   "num": "G139",
+   "link": "https://create.roblox.com/store/asset/13060545641",
+   "ip": "OK"
+  },
+  {
+   "id": 911314445,
+   "name": "Shield Armament™: Hermes-45X Assualt Rifle",
+   "creator": "GeorgeLaFlare",
+   "kind": "model",
+   "group": "hermes",
+   "kws": [
+    "hermes"
+   ],
+   "desc": "The 3-Round burst beast is here. This is the main rifle that we are providing to",
+   "ok": true,
+   "rig": "none",
+   "parts": 43,
+   "meshes": 0,
+   "scripts": 3,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 140,
+   "num": "G140",
+   "link": "https://create.roblox.com/store/asset/911314445",
+   "ip": "OK"
+  },
+  {
+   "id": 4654399484,
+   "name": "X-Wing Helmet",
+   "creator": "ALEGAMER20043",
+   "kind": "model",
+   "group": "hermes",
+   "kws": [
+    "winged helmet"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 47,
+   "meshes": 17,
+   "scripts": 3,
+   "humanoid": true,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 141,
+   "num": "G141",
+   "link": "https://create.roblox.com/store/asset/4654399484",
+   "ip": "OK"
+  },
+  {
+   "id": 11513971,
+   "name": "Red Winged Helmet",
+   "creator": "Yourius",
+   "kind": "model",
+   "group": "hermes",
+   "kws": [
+    "winged helmet"
+   ],
+   "desc": "A great piece of headgear ready to protect your head! [ RangeScape hat ]",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 1,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 142,
+   "num": "G142",
+   "link": "https://create.roblox.com/store/asset/11513971",
+   "ip": "OK"
+  },
+  {
+   "id": 88241413158620,
+   "name": "Winged_Helmet_0322115751_texture",
+   "creator": "FOX_GAMER1784",
+   "kind": "model",
+   "group": "hermes",
+   "kws": [
+    "winged helmet"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 143,
+   "num": "G143",
+   "link": "https://create.roblox.com/store/asset/88241413158620",
+   "ip": "OK"
+  },
+  {
+   "id": 4558834252,
+   "name": "X-Wing Helmet R15",
+   "creator": "ALEGAMER20043",
+   "kind": "model",
+   "group": "hermes",
+   "kws": [
+    "winged helmet"
+   ],
+   "desc": "R15",
+   "ok": true,
+   "rig": "R6",
+   "parts": 125,
+   "meshes": 48,
+   "scripts": 8,
+   "humanoid": true,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 144,
+   "num": "G144",
+   "link": "https://create.roblox.com/store/asset/4558834252",
+   "ip": "OK"
+  },
+  {
+   "id": 4558754923,
+   "name": "Star Wars X-Wing Helmet R6",
+   "creator": "ALEGAMER20043",
+   "kind": "model",
+   "group": "hermes",
+   "kws": [
+    "winged helmet"
+   ],
+   "desc": "R6",
+   "ok": true,
+   "rig": "R6",
+   "parts": 86,
+   "meshes": 0,
+   "scripts": 14,
+   "humanoid": true,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 145,
+   "num": "G145",
+   "link": "https://create.roblox.com/store/asset/4558754923",
+   "ip": "OK"
+  },
+  {
+   "id": 186499574,
+   "name": "Winged Camo helmet",
+   "creator": "FreshSoShiesty",
+   "kind": "model",
+   "group": "hermes",
+   "kws": [
+    "winged helmet"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 2,
+   "meshes": 2,
+   "scripts": 2,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 146,
+   "num": "G146",
+   "link": "https://create.roblox.com/store/asset/186499574",
+   "ip": "OK"
+  },
+  {
+   "id": 733917297,
+   "name": "(NEW) X-Wing Pilot Helmets Pack",
+   "creator": "Mattew912",
+   "kind": "model",
+   "group": "hermes",
+   "kws": [
+    "winged helmet"
+   ],
+   "desc": "Edited by UndoneBuilder's Resistance Pilot helmet. This pack contains two morphs",
+   "ok": true,
+   "rig": "none",
+   "parts": 50,
+   "meshes": 0,
+   "scripts": 12,
+   "humanoid": true,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 147,
+   "num": "G147",
+   "link": "https://create.roblox.com/store/asset/733917297",
+   "ip": "OK"
+  },
+  {
+   "id": 982281667,
+   "name": "Knights of the Splintered Sky Wind Axe",
+   "creator": "Vaelzephius",
+   "kind": "model",
+   "group": "hermes",
+   "kws": [
+    "winged helmet"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 148,
+   "num": "G148",
+   "link": "https://create.roblox.com/store/asset/982281667",
+   "ip": "OK"
+  },
+  {
+   "id": 244507283,
+   "name": "my wingset",
+   "creator": "FindingMyBoat",
+   "kind": "model",
+   "group": "hermes",
+   "kws": [
+    "winged sandals"
+   ],
+   "desc": "heueheuheu\r\nfor claniemejre69",
+   "ok": true,
+   "rig": "none",
+   "parts": 48,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 149,
+   "num": "G149",
+   "link": "https://create.roblox.com/store/asset/244507283",
+   "ip": "OK"
+  },
+  {
+   "id": 9575100849,
+   "name": "Lizzy_Winkle Flying (with Angel Wings)",
+   "creator": "FunnehDreamsCake2",
+   "kind": "model",
+   "group": "hermes",
+   "kws": [
+    "winged sandals"
+   ],
+   "desc": "We Prey to Remember Lizzy_Winkle Who Died of Leukemia",
+   "ok": true,
+   "rig": "R15",
+   "parts": 20,
+   "meshes": 20,
+   "scripts": 0,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 150,
+   "num": "G150",
+   "link": "https://create.roblox.com/store/asset/9575100849",
+   "ip": "OK"
+  },
+  {
+   "id": 186033742,
+   "name": "Speedy Shoes",
+   "creator": "nikolaveliki",
+   "kind": "model",
+   "group": "hermes",
+   "kws": [
+    "winged sandals"
+   ],
+   "desc": "Speedy Shoes",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 3,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 151,
+   "num": "G151",
+   "link": "https://create.roblox.com/store/asset/186033742",
+   "ip": "OK"
+  },
+  {
+   "id": 261463336,
+   "name": "palinerd",
+   "creator": "PureTrading",
+   "kind": "model",
+   "group": "hermes",
+   "kws": [
+    "winged sandals"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 152,
+   "num": "G152",
+   "link": "https://create.roblox.com/store/asset/261463336",
+   "ip": "OK"
+  },
+  {
+   "id": 117555261,
+   "name": "Wasp Wings",
+   "creator": "Darknesschaos",
+   "kind": "model",
+   "group": "hermes",
+   "kws": [
+    "winged sandals"
+   ],
+   "desc": "Equip this item and get wasp wings that give you speed, and more importantly the",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 3,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 153,
+   "num": "G153",
+   "link": "https://create.roblox.com/store/asset/117555261",
+   "ip": "OK"
+  },
+  {
+   "id": 293398999,
+   "name": "BEPC SmartLites - 4-Way Vintage Cluster ",
+   "creator": "BackupSilly10",
+   "kind": "model",
+   "group": "hermes",
+   "kws": [
+    "winged sandals"
+   ],
+   "desc": "Make sure you have the control box for it to work! (http://www.roblox.com/BEPC-S",
+   "ok": true,
+   "rig": "none",
+   "parts": 49,
+   "meshes": 0,
+   "scripts": 4,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 154,
+   "num": "G154",
+   "link": "https://create.roblox.com/store/asset/293398999",
+   "ip": "OK"
+  },
+  {
+   "id": 92238647707228,
+   "name": "Knights of the Seventh Sanctum: Wind Summoner",
+   "creator": "huy_VN77",
+   "kind": "model",
+   "group": "hermes",
+   "kws": [
+    "winged sandals"
+   ],
+   "desc": "credit: cgp",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 5,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 155,
+   "num": "G155",
+   "link": "https://create.roblox.com/store/asset/92238647707228",
+   "ip": "OK"
+  },
+  {
+   "id": 4747495565,
+   "name": "캠프 장성 행사모자",
+   "creator": "seung5ck",
+   "kind": "model",
+   "group": "hermes",
+   "kws": [
+    "winged sandals"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 83,
+   "meshes": 0,
+   "scripts": 7,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 156,
+   "num": "G156",
+   "link": "https://create.roblox.com/store/asset/4747495565",
+   "ip": "OK"
+  },
+  {
+   "id": 138587417354165,
+   "name": "Light Greek Tunic",
+   "creator": "Tilted Tree Studios",
+   "kind": "catalog",
+   "cat": "layered-dress",
+   "group": "townsfolk",
+   "kws": [
+    "greek tunic"
+   ],
+   "desc": "Please Like and Share!",
+   "thumb": true,
+   "n": 157,
+   "num": "G157",
+   "link": "https://www.roblox.com/catalog/138587417354165",
+   "ip": "OK"
+  },
+  {
+   "id": 140177046199076,
+   "name": "Snow Greek Tunic",
+   "creator": "Tilted Tree Studios",
+   "kind": "catalog",
+   "cat": "layered-dress",
+   "group": "townsfolk",
+   "kws": [
+    "greek tunic"
+   ],
+   "desc": "Please Like and Share",
+   "thumb": true,
+   "n": 158,
+   "num": "G158",
+   "link": "https://www.roblox.com/catalog/140177046199076",
+   "ip": "OK"
+  },
+  {
+   "id": 86683303132850,
+   "name": "Agamemnon's Greek Hero Helmet",
+   "creator": "Untitled UGC Emporium",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "townsfolk",
+   "kws": [
+    "greek tunic"
+   ],
+   "desc": "Agamemnon's Helmet",
+   "thumb": true,
+   "n": 159,
+   "num": "G159",
+   "link": "https://www.roblox.com/catalog/86683303132850",
+   "ip": "OK"
+  },
+  {
+   "id": 79676148252560,
+   "name": "Ancient Greek Royal Diadem",
+   "creator": "AHumanOfChrist",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "townsfolk",
+   "kws": [
+    "greek tunic"
+   ],
+   "desc": "Ancient Greek Royal Diadem that symbolized Divine Kingship.\n\noften worn by Rulers from the Greek Ptolemaic Dynasty of Egypt. (Cleopatra VII and rulers before her, etc.)",
+   "thumb": true,
+   "n": 160,
+   "num": "G160",
+   "link": "https://www.roblox.com/catalog/79676148252560",
+   "ip": "OK"
+  },
+  {
+   "id": 72775095656198,
+   "name": "Greek Mythology God Beard Black",
+   "creator": "U8DEV",
+   "kind": "catalog",
+   "cat": "face-accessory",
+   "group": "townsfolk",
+   "kws": [
+    "greek tunic"
+   ],
+   "desc": "MORE VARIANTS HERE: https://www.roblox.com/catalog?Keyword=beard&Category=1&CreatorName=4DVOX&CreatorType=Group&salesTypeFilter=1",
+   "thumb": true,
+   "n": 161,
+   "num": "G161",
+   "link": "https://www.roblox.com/catalog/72775095656198",
+   "ip": "OK"
+  },
+  {
+   "id": 80764551218316,
+   "name": "LA PEACE KAI CENAT GREEK",
+   "creator": "$FE!N",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "townsfolk",
+   "kws": [
+    "greek tunic"
+   ],
+   "desc": "🌻 ALSO TRY THIS MY UGC: https://www.roblox.com/catalog?taxonomy=tZsUsd2BqGViQrJ9Vs3Wah&CreatorName=%24FE%21N&salesTypeFilter=1&SortType=1&SortAggregation=1\n\n⭐ ADD TO FAVORITES = FEED THIS CAT -> 🐟😻",
+   "thumb": true,
+   "n": 162,
+   "num": "G162",
+   "link": "https://www.roblox.com/catalog/80764551218316",
+   "ip": "OK"
+  },
+  {
+   "id": 78737392875952,
+   "name": "Night Greek Tunic",
+   "creator": "Tilted Tree Studios",
+   "kind": "catalog",
+   "cat": "layered-dress",
+   "group": "townsfolk",
+   "kws": [
+    "greek tunic"
+   ],
+   "desc": "Please Like and Share!",
+   "thumb": true,
+   "n": 163,
+   "num": "G163",
+   "link": "https://www.roblox.com/catalog/78737392875952",
+   "ip": "OK"
+  },
+  {
+   "id": 134753841004211,
+   "name": "Greek Art Cloud Eye Cover",
+   "creator": "rquim_",
+   "kind": "catalog",
+   "cat": "face-accessory",
+   "group": "townsfolk",
+   "kws": [
+    "greek tunic"
+   ],
+   "desc": "Favouriting this UGC helps lots :)",
+   "thumb": true,
+   "n": 164,
+   "num": "G164",
+   "link": "https://www.roblox.com/catalog/134753841004211",
+   "ip": "OK"
+  },
+  {
+   "id": 130411552107402,
+   "name": "Toga",
+   "creator": "shaco",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "townsfolk",
+   "kws": [
+    "toga"
+   ],
+   "desc": "*",
+   "thumb": true,
+   "n": 165,
+   "num": "G165",
+   "link": "https://www.roblox.com/catalog/130411552107402",
+   "ip": "OK"
+  },
+  {
+   "id": 86294924446457,
+   "name": "Toga",
+   "creator": "Fine Ill Do It Myself lol",
+   "kind": "catalog",
+   "cat": "shoulder-accessory",
+   "group": "townsfolk",
+   "kws": [
+    "toga"
+   ],
+   "desc": "join https://www.roblox.com/communities/36017294/Fine-Ill-Do-It-Myself-lol#!/about for more items",
+   "thumb": true,
+   "n": 166,
+   "num": "G166",
+   "link": "https://www.roblox.com/catalog/86294924446457",
+   "ip": "OK"
+  },
+  {
+   "id": 108259902882646,
+   "name": "Toga",
+   "creator": "Fijis Domain",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "townsfolk",
+   "kws": [
+    "toga"
+   ],
+   "desc": "Thank You For Buying!",
+   "thumb": true,
+   "n": 167,
+   "num": "G167",
+   "link": "https://www.roblox.com/catalog/108259902882646",
+   "ip": "OK"
+  },
+  {
+   "id": 116915404840585,
+   "name": "Toga",
+   "creator": "Character Cosplays",
+   "kind": "catalog",
+   "cat": "face-accessory",
+   "group": "townsfolk",
+   "kws": [
+    "toga"
+   ],
+   "desc": "🌸If you'd like to see more of our creations, then join Character Cosplays! 🌸\n\n🎨Hex code: #EAB892",
+   "thumb": true,
+   "n": 168,
+   "num": "G168",
+   "link": "https://www.roblox.com/catalog/116915404840585",
+   "ip": "OK"
+  },
+  {
+   "id": 137198910211260,
+   "name": "Toga",
+   "creator": "Vkz Unlimited",
+   "kind": "catalog",
+   "cat": "face-accessory",
+   "group": "townsfolk",
+   "kws": [
+    "toga"
+   ],
+   "desc": "234ewbfe",
+   "thumb": true,
+   "n": 169,
+   "num": "G169",
+   "link": "https://www.roblox.com/catalog/137198910211260",
+   "ip": "OK"
+  },
+  {
+   "id": 138800407447538,
+   "name": "Toga",
+   "creator": "Fijis Domain",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "townsfolk",
+   "kws": [
+    "toga"
+   ],
+   "desc": "Thank You For Buying!",
+   "thumb": true,
+   "n": 170,
+   "num": "G170",
+   "link": "https://www.roblox.com/catalog/138800407447538",
+   "ip": "OK"
+  },
+  {
+   "id": 107917467243064,
+   "name": "Toga",
+   "creator": "Anicore",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "townsfolk",
+   "kws": [
+    "toga"
+   ],
+   "desc": "Check Our Other UGCs Here! :\nhttps://www.roblox.com/groups/33954526/Anicore#!/store",
+   "thumb": true,
+   "n": 171,
+   "num": "G171",
+   "link": "https://www.roblox.com/catalog/107917467243064",
+   "ip": "OK"
+  },
+  {
+   "id": 112660539871469,
+   "name": "Toga",
+   "creator": "Fijis Domain",
+   "kind": "catalog",
+   "cat": "hair-accessory",
+   "group": "townsfolk",
+   "kws": [
+    "toga"
+   ],
+   "desc": "Thank You For Buying!",
+   "thumb": true,
+   "n": 172,
+   "num": "G172",
+   "link": "https://www.roblox.com/catalog/112660539871469",
+   "ip": "OK"
+  },
+  {
+   "id": 116672869960496,
+   "name": "White Royal Lower Cloak/ Chiton w Silver Chains",
+   "creator": "Embryo",
+   "kind": "catalog",
+   "cat": "waist-accessory",
+   "group": "townsfolk",
+   "kws": [
+    "chiton"
+   ],
+   "desc": "Join the group for more!",
+   "thumb": true,
+   "n": 173,
+   "num": "G173",
+   "link": "https://www.roblox.com/catalog/116672869960496",
+   "ip": "OK"
+  },
+  {
+   "id": 105423832755526,
+   "name": "Red Golden Royal Ornate Chiton/Cloak",
+   "creator": "Embryo",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "townsfolk",
+   "kws": [
+    "chiton"
+   ],
+   "desc": "Join the group for more!",
+   "thumb": true,
+   "n": 174,
+   "num": "G174",
+   "link": "https://www.roblox.com/catalog/105423832755526",
+   "ip": "OK"
+  },
+  {
+   "id": 111343364349433,
+   "name": "Black Royal Ornate Chiton/Cloak",
+   "creator": "Embryo",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "townsfolk",
+   "kws": [
+    "chiton"
+   ],
+   "desc": "Join the group for more!",
+   "thumb": true,
+   "n": 175,
+   "num": "G175",
+   "link": "https://www.roblox.com/catalog/111343364349433",
+   "ip": "OK"
+  },
+  {
+   "id": 134273227108503,
+   "name": "Red Royal Lower Cloak/ Chiton w Golden Chains",
+   "creator": "Embryo",
+   "kind": "catalog",
+   "cat": "waist-accessory",
+   "group": "townsfolk",
+   "kws": [
+    "chiton"
+   ],
+   "desc": "Join the group for more!",
+   "thumb": true,
+   "n": 176,
+   "num": "G176",
+   "link": "https://www.roblox.com/catalog/134273227108503",
+   "ip": "OK"
+  },
+  {
+   "id": 78279390268079,
+   "name": "Blue Royal Royal Ornate Chiton/Cloak",
+   "creator": "Embryo",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "townsfolk",
+   "kws": [
+    "chiton"
+   ],
+   "desc": "Join the group for more!",
+   "thumb": true,
+   "n": 177,
+   "num": "G177",
+   "link": "https://www.roblox.com/catalog/78279390268079",
+   "ip": "OK"
+  },
+  {
+   "id": 104643976383368,
+   "name": "White Royal Ornate Chiton/Cloak",
+   "creator": "Embryo",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "townsfolk",
+   "kws": [
+    "chiton"
+   ],
+   "desc": "Join the group for more!",
+   "thumb": true,
+   "n": 178,
+   "num": "G178",
+   "link": "https://www.roblox.com/catalog/104643976383368",
+   "ip": "OK"
+  },
+  {
+   "id": 102957391251881,
+   "name": "Penelope, Queen of Ithaca's Royal Pleated Chiton 2",
+   "creator": "Untitled UGC Emporium",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "townsfolk",
+   "kws": [
+    "chiton"
+   ],
+   "desc": "Penelope, Queen of Ithaca's Royal Pleated Chiton 2\n\nChitons:\nhttps://www.roblox.com/catalog/136713350890331/Penelope-Queen-of-Ithacas-Royal-Pleated-Chiton\nhttps://www.roblox.com/catalog/10295739125188",
+   "thumb": true,
+   "n": 179,
+   "num": "G179",
+   "link": "https://www.roblox.com/catalog/102957391251881",
+   "ip": "OK"
+  },
+  {
+   "id": 105658014992482,
+   "name": "Penelope, Queen of Ithaca Purple Chiton Extension",
+   "creator": "Untitled UGC Emporium",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "townsfolk",
+   "kws": [
+    "chiton"
+   ],
+   "desc": "Penelope, Queen of Ithaca Purple Chiton Extension\n\nChitons:\nhttps://www.roblox.com/catalog/136713350890331/Penelope-Queen-of-Ithacas-Royal-Pleated-Chiton\nhttps://www.roblox.com/catalog/102957391251881",
+   "thumb": true,
+   "n": 180,
+   "num": "G180",
+   "link": "https://www.roblox.com/catalog/105658014992482",
+   "ip": "OK"
+  },
+  {
+   "id": 105651157225504,
+   "name": "Ancient Greek Shield",
+   "creator": "NNN UGC",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "townsfolk",
+   "kws": [
+    "ancient greek"
+   ],
+   "desc": "More⭐https://www.roblox.com/groups/34453707/NNN-UGC#!/store\n💙💙💙💙💙💙💙💙💙💙💙💙💙💙\n\nMore Shield⭐https://www.roblox.com/catalog/?Keyword=Shield&Category=1&CreatorName=nnn+ugc&salesTypeFilter=1\n💙",
+   "thumb": true,
+   "n": 181,
+   "num": "G181",
+   "link": "https://www.roblox.com/catalog/105651157225504",
+   "ip": "OK"
+  },
+  {
+   "id": 120033837411944,
+   "name": "[Left] Ancient greek sculpture y2k",
+   "creator": "Velvet EXE",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "townsfolk",
+   "kws": [
+    "ancient greek"
+   ],
+   "desc": "For more: https://www.roblox.com/catalog?Keyword=sculpture&taxonomy=tZsUsd2BqGViQrJ9Vs3Wah&CreatorName=Velvet+EXE&CreatorType=Group&salesTypeFilter=1",
+   "thumb": true,
+   "n": 182,
+   "num": "G182",
+   "link": "https://www.roblox.com/catalog/120033837411944",
+   "ip": "OK"
+  },
+  {
+   "id": 77041378310221,
+   "name": "Ancient Greek and Roman Sun Crown",
+   "creator": "· Empire of the Romans ·",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "townsfolk",
+   "kws": [
+    "ancient greek"
+   ],
+   "desc": "Golden radiate crown, based on ancient Hellenistic/Roman statues and coinage, depicted most prominently in 3rd century Roman coinage. \n\nSilver version: https://www.roblox.com/catalog/110071597931699/A",
+   "thumb": true,
+   "n": 183,
+   "num": "G183",
+   "link": "https://www.roblox.com/catalog/77041378310221",
+   "ip": "OK"
+  },
+  {
+   "id": 122072842624683,
+   "name": "[Right] Ancient greek sculpture y2k",
+   "creator": "Velvet EXE",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "townsfolk",
+   "kws": [
+    "ancient greek"
+   ],
+   "desc": "For more: https://www.roblox.com/catalog?Keyword=sculpture&taxonomy=tZsUsd2BqGViQrJ9Vs3Wah&CreatorName=Velvet+EXE&CreatorType=Group&salesTypeFilter=1",
+   "thumb": true,
+   "n": 184,
+   "num": "G184",
+   "link": "https://www.roblox.com/catalog/122072842624683",
+   "ip": "OK"
+  },
+  {
+   "id": 82403107119392,
+   "name": "Ancient Greek \"Gorgoneion\" Aspis 2",
+   "creator": "RichardEinherjar",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "townsfolk",
+   "kws": [
+    "ancient greek"
+   ],
+   "desc": "Want to see more shields like this? Visit my profile to view the full collection.\n\nThis particular fearsome design was not exclusive to a single city but was highly favored across many Greek city-stat",
+   "thumb": true,
+   "n": 185,
+   "num": "G185",
+   "link": "https://www.roblox.com/catalog/82403107119392",
+   "ip": "OK"
+  },
+  {
+   "id": 132691427412535,
+   "name": "Ancient Greek Spartan \"Lambda\" Aspis Shield",
+   "creator": "RichardEinherjar",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "townsfolk",
+   "kws": [
+    "ancient greek"
+   ],
+   "desc": "Want to see more shields like this? Visit my profile to view the full collection.\n\nStep into the phalanx with the unmistakable Lambda Aspis, the defining emblem of Sparta’s legendary hoplites. This ro",
+   "thumb": true,
+   "n": 186,
+   "num": "G186",
+   "link": "https://www.roblox.com/catalog/132691427412535",
+   "ip": "OK"
+  },
+  {
+   "id": 109471206858172,
+   "name": "Ancient Greek Mask",
+   "creator": "$Limiteds",
+   "kind": "catalog",
+   "cat": "face-accessory",
+   "group": "townsfolk",
+   "kws": [
+    "ancient greek"
+   ],
+   "desc": "\n🌟FAVORITE FOR FREE🌟\nMore items: https://www.roblox.com/communities/35947684/Limiteds#!/about\n\nTags: mouth, tape, old, money, headless, headlesshorseman, halloween, uncanny, creepy, scary, free, y2k",
+   "thumb": true,
+   "n": 187,
+   "num": "G187",
+   "link": "https://www.roblox.com/catalog/109471206858172",
+   "ip": "OK"
+  },
+  {
+   "id": 91601817509048,
+   "name": "Dirty Face Bandage Ancient Greek Wand Necklace ",
+   "creator": "Raptureveil",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "townsfolk",
+   "kws": [
+    "ancient greek"
+   ],
+   "desc": "join group for more cute groups\n\nmore cute items: https://www.roblox.com/communities/35767388/lure#!/about",
+   "thumb": true,
+   "n": 188,
+   "num": "G188",
+   "link": "https://www.roblox.com/catalog/91601817509048",
+   "ip": "OK"
+  },
+  {
+   "id": 118315749968350,
+   "name": "Pixel Emperor w/laurel wreath[Schpood]",
+   "creator": "Pixel Stuff Dev",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "townsfolk",
+   "kws": [
+    "laurel wreath"
+   ],
+   "desc": "COMMISSION YOUR SKINS! -> Ko-fi/magangelus\n\nOther accesories and clothing:\n\n- More commissions: https://www.roblox.com/catalog?Category=1&CreatorName=Alter0503&CreatorType=User&salesTypeFilter=1&SortT",
+   "thumb": true,
+   "n": 189,
+   "num": "G189",
+   "link": "https://www.roblox.com/catalog/118315749968350",
+   "ip": "OK"
+  },
+  {
+   "id": 74764038491083,
+   "name": "Gold Laurel Wreath",
+   "creator": "Enchanted Radiance",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "townsfolk",
+   "kws": [
+    "laurel wreath"
+   ],
+   "desc": "Made by C4RNATIONS\n\nRecolors: https://www.roblox.com/catalog?Keyword=laurel+wreath&Category=1&CreatorName=Enchanted+Radiance&salesTypeFilter=1&SortType=3",
+   "thumb": true,
+   "n": 190,
+   "num": "G190",
+   "link": "https://www.roblox.com/catalog/74764038491083",
+   "ip": "OK"
+  },
+  {
+   "id": 118243975317446,
+   "name": "Silver Laurel Wreath",
+   "creator": "Enchanted Radiance",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "townsfolk",
+   "kws": [
+    "laurel wreath"
+   ],
+   "desc": "Made by C4RNATIONS\n\nRecolors: https://www.roblox.com/catalog?Keyword=laurel+wreath&Category=1&CreatorName=Enchanted+Radiance&salesTypeFilter=1&SortType=3",
+   "thumb": true,
+   "n": 191,
+   "num": "G191",
+   "link": "https://www.roblox.com/catalog/118243975317446",
+   "ip": "OK"
+  },
+  {
+   "id": 125721663960832,
+   "name": "Silver Zodiac Virgo Laurel Wreath",
+   "creator": "Embryo",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "townsfolk",
+   "kws": [
+    "laurel wreath"
+   ],
+   "desc": "Join the group for the whole set!",
+   "thumb": true,
+   "n": 192,
+   "num": "G192",
+   "link": "https://www.roblox.com/catalog/125721663960832",
+   "ip": "OK"
+  },
+  {
+   "id": 89663837569200,
+   "name": "Golden Zodiac Virgo Laurel Wreath",
+   "creator": "Embryo",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "townsfolk",
+   "kws": [
+    "laurel wreath"
+   ],
+   "desc": "Join the group for the whole set!",
+   "thumb": true,
+   "n": 193,
+   "num": "G193",
+   "link": "https://www.roblox.com/catalog/89663837569200",
+   "ip": "OK"
+  },
+  {
+   "id": 71044758701924,
+   "name": "Laurel Wreath Leaves in White with Pearls",
+   "creator": "TeaPoppy UGC",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "townsfolk",
+   "kws": [
+    "laurel wreath"
+   ],
+   "desc": "A formal Greek leafy laurel wreath dawned with pearls holding it together!\n\nGreen: https://www.roblox.com/catalog/85499110609748/Laurel-Wreath-Leaves-with-Pearls\n\nMore items in my group!",
+   "thumb": true,
+   "n": 194,
+   "num": "G194",
+   "link": "https://www.roblox.com/catalog/71044758701924",
+   "ip": "OK"
+  },
+  {
+   "id": 85499110609748,
+   "name": "Laurel Wreath Leaves with Pearls",
+   "creator": "TeaPoppy UGC",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "townsfolk",
+   "kws": [
+    "laurel wreath"
+   ],
+   "desc": "A formal Greek leafy laurel wreath dawned with pearls holding it together!\n\nWhite: https://www.roblox.com/catalog/71044758701924/Laurel-Wreath-Leaves-in-White-with-Pearls\n\nMore items in my group!\n\n",
+   "thumb": true,
+   "n": 195,
+   "num": "G195",
+   "link": "https://www.roblox.com/catalog/85499110609748",
+   "ip": "OK"
+  },
+  {
+   "id": 88467090024031,
+   "name": "Winter Blue Laurel Wreath",
+   "creator": "Enchanted Radiance",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "townsfolk",
+   "kws": [
+    "laurel wreath"
+   ],
+   "desc": "Made by C4RNATIONS\n\nRecolors: https://www.roblox.com/catalog?Keyword=laurel+wreath&Category=1&CreatorName=Enchanted+Radiance&salesTypeFilter=1&SortType=3",
+   "thumb": true,
+   "n": 196,
+   "num": "G196",
+   "link": "https://www.roblox.com/catalog/88467090024031",
+   "ip": "OK"
+  },
+  {
+   "id": 122606047590904,
+   "name": "♾️ White greek goddess dress",
+   "creator": "Blue infinity studios",
+   "kind": "catalog",
+   "cat": "layered-dress",
+   "group": "townsfolk",
+   "kws": [
+    "greek dress"
+   ],
+   "desc": "Greek goddess dress\n\nOther colors:\nhttps://www.roblox.com/catalog?Keyword=greek&taxonomy=tZsUsd2BqGViQrJ9Vs3Wah&CreatorName=Blue+infinity+studios&CreatorType=Group&salesTypeFilter=1&SortType=3\n\nJoin m",
+   "thumb": true,
+   "n": 197,
+   "num": "G197",
+   "link": "https://www.roblox.com/catalog/122606047590904",
+   "ip": "OK"
+  },
+  {
+   "id": 72826337970242,
+   "name": "Ancient Greek White Gold Muse Dress ✨ Hercules ",
+   "creator": "Fairytale Princess",
+   "kind": "catalog",
+   "cat": "layered-dress",
+   "group": "townsfolk",
+   "kws": [
+    "greek dress"
+   ],
+   "desc": "✨Check out other Princess accessories in the Fairytale Princess Group Shop!✨\n",
+   "thumb": true,
+   "n": 198,
+   "num": "G198",
+   "link": "https://www.roblox.com/catalog/72826337970242",
+   "ip": "IP-RED"
+  },
+  {
+   "id": 134841040090248,
+   "name": "♾️ Black greek goddess dress",
+   "creator": "Blue infinity studios",
+   "kind": "catalog",
+   "cat": "layered-dress",
+   "group": "townsfolk",
+   "kws": [
+    "greek dress"
+   ],
+   "desc": "Greek goddess dress\n\nOther colors:\nhttps://www.roblox.com/catalog?Keyword=greek&taxonomy=tZsUsd2BqGViQrJ9Vs3Wah&CreatorName=Blue+infinity+studios&CreatorType=Group&salesTypeFilter=1&SortType=3\n\nJoin m",
+   "thumb": true,
+   "n": 199,
+   "num": "G199",
+   "link": "https://www.roblox.com/catalog/134841040090248",
+   "ip": "OK"
+  },
+  {
+   "id": 103223636900069,
+   "name": "White Greek Dress",
+   "creator": "Tilted Tree Studios",
+   "kind": "catalog",
+   "cat": "layered-dress",
+   "group": "townsfolk",
+   "kws": [
+    "greek dress"
+   ],
+   "desc": "Please Like and Share!",
+   "thumb": true,
+   "n": 200,
+   "num": "G200",
+   "link": "https://www.roblox.com/catalog/103223636900069",
+   "ip": "OK"
+  },
+  {
+   "id": 112194130098078,
+   "name": "Ancient Greek Black Muse Dress ✨ Hercules",
+   "creator": "Fairytale Princess",
+   "kind": "catalog",
+   "cat": "layered-dress",
+   "group": "townsfolk",
+   "kws": [
+    "greek dress"
+   ],
+   "desc": "✨Check out other Princess accessories in the Fairytale Princess Group Shop!✨\n",
+   "thumb": true,
+   "n": 201,
+   "num": "G201",
+   "link": "https://www.roblox.com/catalog/112194130098078",
+   "ip": "IP-RED"
+  },
+  {
+   "id": 72972819276190,
+   "name": "♾️ Red greek goddess dress",
+   "creator": "Blue infinity studios",
+   "kind": "catalog",
+   "cat": "layered-dress",
+   "group": "townsfolk",
+   "kws": [
+    "greek dress"
+   ],
+   "desc": "Greek goddess dress\n\nOther colors:\nhttps://www.roblox.com/catalog?Keyword=greek&taxonomy=tZsUsd2BqGViQrJ9Vs3Wah&CreatorName=Blue+infinity+studios&CreatorType=Group&salesTypeFilter=1&SortType=3\n\nJoin m",
+   "thumb": true,
+   "n": 202,
+   "num": "G202",
+   "link": "https://www.roblox.com/catalog/72972819276190",
+   "ip": "OK"
+  },
+  {
+   "id": 113059013340321,
+   "name": "Megara's Hercules Purple Greek Princess Dress ✨ ",
+   "creator": "Fairytale Princess",
+   "kind": "catalog",
+   "cat": "layered-dress",
+   "group": "townsfolk",
+   "kws": [
+    "greek dress"
+   ],
+   "desc": "✨Check out other Princess accessories in the Fairytale Princess Group Shop!✨\n",
+   "thumb": true,
+   "n": 203,
+   "num": "G203",
+   "link": "https://www.roblox.com/catalog/113059013340321",
+   "ip": "IP-RED"
+  },
+  {
+   "id": 105233289841584,
+   "name": "Sydney the Greek goddess dress",
+   "creator": "Blue infinity studios",
+   "kind": "catalog",
+   "cat": "layered-dress",
+   "group": "townsfolk",
+   "kws": [
+    "greek dress"
+   ],
+   "desc": "Custom for Sydney",
+   "thumb": true,
+   "n": 204,
+   "num": "G204",
+   "link": "https://www.roblox.com/catalog/105233289841584",
+   "ip": "OK"
+  },
+  {
+   "id": 6100516030,
+   "name": "SSJ Hair model",
+   "creator": "Dmoney9947",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "greek tunic",
+    "greek dress"
+   ],
+   "desc": "SSJ Hair model",
+   "ok": true,
+   "rig": "none",
+   "parts": 42,
+   "meshes": 42,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 205,
+   "num": "G205",
+   "link": "https://create.roblox.com/store/asset/6100516030",
+   "ip": "OK"
+  },
+  {
+   "id": 1058144111,
+   "name": "Princess",
+   "creator": "backshadow450",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "greek tunic",
+    "greek dress"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "R6",
+   "parts": 7,
+   "meshes": 1,
+   "scripts": 1,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 206,
+   "num": "G206",
+   "link": "https://create.roblox.com/store/asset/1058144111",
+   "ip": "OK"
+  },
+  {
+   "id": 123731216396334,
+   "name": "Roman Emperor",
+   "creator": "cube3D",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "greek tunic"
+   ],
+   "desc": "a stylized roman emperor",
+   "ok": true,
+   "rig": "R15",
+   "parts": 61,
+   "meshes": 0,
+   "scripts": 3,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 207,
+   "num": "G207",
+   "link": "https://create.roblox.com/store/asset/123731216396334",
+   "ip": "OK"
+  },
+  {
+   "id": 6183293742,
+   "name": "Jojo",
+   "creator": "dizonslays",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "greek tunic"
+   ],
+   "desc": "Just a model",
+   "ok": true,
+   "rig": "R6",
+   "parts": 51,
+   "meshes": 12,
+   "scripts": 0,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 208,
+   "num": "G208",
+   "link": "https://create.roblox.com/store/asset/6183293742",
+   "ip": "OK"
+  },
+  {
+   "id": 96295820,
+   "name": "Red and Blue Helm of Destruction",
+   "creator": "TheNmrat",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "greek tunic"
+   ],
+   "desc": "For some reason  pic is messed up, but when its in game, the colors bend togethe",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 209,
+   "num": "G209",
+   "link": "https://create.roblox.com/store/asset/96295820",
+   "ip": "OK"
+  },
+  {
+   "id": 2242748218,
+   "name": "New Me",
+   "creator": "un_sual",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "greek tunic"
+   ],
+   "desc": "Wow!",
+   "ok": true,
+   "rig": "R15",
+   "parts": 17,
+   "meshes": 15,
+   "scripts": 3,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 210,
+   "num": "G210",
+   "link": "https://create.roblox.com/store/asset/2242748218",
+   "ip": "OK"
+  },
+  {
+   "id": 95927218727987,
+   "name": "Patient Gown",
+   "creator": "cube3D",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "greek tunic"
+   ],
+   "desc": "a stylized patient gown",
+   "ok": true,
+   "rig": "none",
+   "parts": 67,
+   "meshes": 0,
+   "scripts": 3,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 211,
+   "num": "G211",
+   "link": "https://create.roblox.com/store/asset/95927218727987",
+   "ip": "OK"
+  },
+  {
+   "id": 105426826153162,
+   "name": "Bronze magic robe",
+   "creator": "flensosten",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "greek tunic"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 212,
+   "num": "G212",
+   "link": "https://create.roblox.com/store/asset/105426826153162",
+   "ip": "OK"
+  },
+  {
+   "id": 17833109126,
+   "name": "Toga [R6]",
+   "creator": "enzoking1e",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "toga"
+   ],
+   "desc": "Bring your creations to life with our stunning anime character models! Each mode",
+   "ok": true,
+   "rig": "R6",
+   "parts": 11,
+   "meshes": 4,
+   "scripts": 0,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 213,
+   "num": "G213",
+   "link": "https://create.roblox.com/store/asset/17833109126",
+   "ip": "OK"
+  },
+  {
+   "id": 4534632705,
+   "name": "Toga Himiko",
+   "creator": "GazTorTheCLown8",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "toga"
+   ],
+   "desc": "#### no he",
+   "ok": true,
+   "rig": "R6",
+   "parts": 9,
+   "meshes": 2,
+   "scripts": 0,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 214,
+   "num": "G214",
+   "link": "https://create.roblox.com/store/asset/4534632705",
+   "ip": "OK"
+  },
+  {
+   "id": 5057352640,
+   "name": "picture of toga",
+   "creator": "Jcongo2018",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "toga"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 215,
+   "num": "G215",
+   "link": "https://create.roblox.com/store/asset/5057352640",
+   "ip": "OK"
+  },
+  {
+   "id": 99056983966253,
+   "name": "Himiko Toga Area 51 Map",
+   "creator": "BatteryCurtis",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "toga"
+   ],
+   "desc": "In this map when Himiko Toga is hiding in the Area 51 when you hear a Himiko Tog",
+   "ok": true,
+   "rig": "R6",
+   "parts": 1899,
+   "meshes": 16,
+   "scripts": 184,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 216,
+   "num": "G216",
+   "link": "https://create.roblox.com/store/asset/99056983966253",
+   "ip": "OK"
+  },
+  {
+   "id": 9703704835,
+   "name": "ToGA",
+   "creator": "DarkSoudJToH",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "toga"
+   ],
+   "desc": "Updated model \n\n\rbetter ToGA",
+   "ok": true,
+   "rig": "R6",
+   "parts": 3823,
+   "meshes": 8,
+   "scripts": 269,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 217,
+   "num": "G217",
+   "link": "https://create.roblox.com/store/asset/9703704835",
+   "ip": "OK"
+  },
+  {
+   "id": 228767913,
+   "name": "TOGA FOR LEGIONARI",
+   "creator": "cwxvqq",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "toga"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "R6",
+   "parts": 7,
+   "meshes": 0,
+   "scripts": 2,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 218,
+   "num": "G218",
+   "link": "https://create.roblox.com/store/asset/228767913",
+   "ip": "OK"
+  },
+  {
+   "id": 17676278077,
+   "name": "ToGA Winroom",
+   "creator": "Deviluxx",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "toga"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 139,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 219,
+   "num": "G219",
+   "link": "https://create.roblox.com/store/asset/17676278077",
+   "ip": "OK"
+  },
+  {
+   "id": 5043176471,
+   "name": "toga ball",
+   "creator": "Jcongo2018",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "toga"
+   ],
+   "desc": "\n",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 220,
+   "num": "G220",
+   "link": "https://create.roblox.com/store/asset/5043176471",
+   "ip": "OK"
+  },
+  {
+   "id": 5511068041,
+   "name": "Hound eye",
+   "creator": "gavinpgamer6199",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "chiton"
+   ],
+   "desc": "Black Me sa Hound eye! Enjoy! no credit needed.",
+   "ok": true,
+   "rig": "none",
+   "parts": 2,
+   "meshes": 2,
+   "scripts": 1,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 221,
+   "num": "G221",
+   "link": "https://create.roblox.com/store/asset/5511068041",
+   "ip": "OK"
+  },
+  {
+   "id": 5375438527,
+   "name": "Damaged ######### from black me sa",
+   "creator": "ACRG22",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "chiton"
+   ],
+   "desc": "Possibly the fi rst hound eye model on roblox. Even if you do copy, this will al",
+   "ok": true,
+   "rig": "none",
+   "parts": 2,
+   "meshes": 2,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 222,
+   "num": "G222",
+   "link": "https://create.roblox.com/store/asset/5375438527",
+   "ip": "OK"
+  },
+  {
+   "id": 385493109,
+   "name": "A portal?",
+   "creator": "divineMoai",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "chiton"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 32,
+   "meshes": 97,
+   "scripts": 1,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 223,
+   "num": "G223",
+   "link": "https://create.roblox.com/store/asset/385493109",
+   "ip": "OK"
+  },
+  {
+   "id": 8943550178,
+   "name": "Ediacaran Creatures - Paravendia",
+   "creator": "OscarAlhinho",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "chiton"
+   ],
+   "desc": "This package includes Paravendia, a vendiamorph from the Ediacaran period.",
+   "ok": true,
+   "rig": "none",
+   "parts": 2,
+   "meshes": 2,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 224,
+   "num": "G224",
+   "link": "https://create.roblox.com/store/asset/8943550178",
+   "ip": "OK"
+  },
+  {
+   "id": 257378663,
+   "name": "Rollin",
+   "creator": "xXWapGodKXx",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "chiton"
+   ],
+   "desc": "yup",
+   "ok": true,
+   "rig": "none",
+   "parts": 2,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 225,
+   "num": "G225",
+   "link": "https://create.roblox.com/store/asset/257378663",
+   "ip": "OK"
+  },
+  {
+   "id": 13193842,
+   "name": "ball",
+   "creator": "Pookie_Toy",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "chiton"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 139,
+   "meshes": 0,
+   "scripts": 141,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 226,
+   "num": "G226",
+   "link": "https://create.roblox.com/store/asset/13193842",
+   "ip": "OK"
+  },
+  {
+   "id": 46425518,
+   "name": "Wave of bullets",
+   "creator": "Andydong",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "chiton"
+   ],
+   "desc": "place in direction u want to shoot than insert to fire.",
+   "ok": true,
+   "rig": "none",
+   "parts": 130,
+   "meshes": 0,
+   "scripts": 130,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 227,
+   "num": "G227",
+   "link": "https://create.roblox.com/store/asset/46425518",
+   "ip": "OK"
+  },
+  {
+   "id": 12459297563,
+   "name": "Moving train mesh (KILLS)",
+   "creator": "JonicwithSonic",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "chiton"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 3,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 228,
+   "num": "G228",
+   "link": "https://create.roblox.com/store/asset/12459297563",
+   "ip": "OK"
+  },
+  {
+   "id": 95014264866972,
+   "name": "Ancient Greek Roblox Buildings Pack",
+   "creator": "DustynYTB",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "ancient greek"
+   ],
+   "desc": "A high-quality product brought to you by D&M Production - this product contains ",
+   "rig": null,
+   "ok": false,
+   "why": "not downloadable ([{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}])",
+   "thumb": true,
+   "n": 229,
+   "num": "G229",
+   "link": "https://create.roblox.com/store/asset/95014264866972",
+   "ip": "OK"
+  },
+  {
+   "id": 15214386046,
+   "name": "Fountain ancient greece",
+   "creator": "HappyCraftSJ",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "ancient greek"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 447,
+   "meshes": 215,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 230,
+   "num": "G230",
+   "link": "https://create.roblox.com/store/asset/15214386046",
+   "ip": "OK"
+  },
+  {
+   "id": 13473848536,
+   "name": "Ancient Greek Ruins",
+   "creator": "Saykous",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "ancient greek"
+   ],
+   "desc": "Ancient Greek Debris ",
+   "ok": true,
+   "rig": "none",
+   "parts": 49,
+   "meshes": 49,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 231,
+   "num": "G231",
+   "link": "https://create.roblox.com/store/asset/13473848536",
+   "ip": "OK"
+  },
+  {
+   "id": 511266406,
+   "name": "Greek Hoplite (Ancient / Medieval Armor)",
+   "creator": "UndoneBuilder",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "ancient greek"
+   ],
+   "desc": "I just felt like making a greek Hoplite, so I did. Enjoy!!!",
+   "ok": true,
+   "rig": "R6",
+   "parts": 30,
+   "meshes": 2,
+   "scripts": 0,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 232,
+   "num": "G232",
+   "link": "https://create.roblox.com/store/asset/511266406",
+   "ip": "OK"
+  },
+  {
+   "id": 135143014961271,
+   "name": "Greek Pillar Column Roman Decor Ancient Temple",
+   "creator": "Content Deleted - 158552482",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "ancient greek",
+    "greek temple"
+   ],
+   "desc": "Greek Pillar\n1 part, 1 mesh, about 2.5 x 11 x 2.5 studs. No scripts.\n\ngreek pill",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 2,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 233,
+   "num": "G233",
+   "link": "https://create.roblox.com/store/asset/135143014961271",
+   "ip": "OK"
+  },
+  {
+   "id": 12753639310,
+   "name": "Ancient greek temple ",
+   "creator": "Ilovecats176323",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "ancient greek",
+    "greek temple"
+   ],
+   "desc": "A building I made myself",
+   "ok": true,
+   "rig": "none",
+   "parts": 267,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 234,
+   "num": "G234",
+   "link": "https://create.roblox.com/store/asset/12753639310",
+   "ip": "OK"
+  },
+  {
+   "id": 81511266893790,
+   "name": "Pillars Stone Column Greek Ancient Ruins Temple",
+   "creator": "Zofazike71",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "ancient greek"
+   ],
+   "desc": "pillars\n108 parts, about 71 x 56 x 123 studs. No scripts.\n\npillar, pillars, colu",
+   "ok": true,
+   "rig": "none",
+   "parts": 108,
+   "meshes": 0,
+   "scripts": 2,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 235,
+   "num": "G235",
+   "link": "https://create.roblox.com/store/asset/81511266893790",
+   "ip": "OK"
+  },
+  {
+   "id": 5613858509,
+   "name": "Ancient Greek Column",
+   "creator": "sushtrash",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "ancient greek"
+   ],
+   "desc": "For Greek related games!",
+   "ok": true,
+   "rig": "none",
+   "parts": 5,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 236,
+   "num": "G236",
+   "link": "https://create.roblox.com/store/asset/5613858509",
+   "ip": "OK"
+  },
+  {
+   "id": 76712926641869,
+   "name": "Laurel Wreath",
+   "creator": "cube3D",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "laurel wreath"
+   ],
+   "desc": "a stylized laurel wreath",
+   "ok": true,
+   "rig": "none",
+   "parts": 65,
+   "meshes": 0,
+   "scripts": 3,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 237,
+   "num": "G237",
+   "link": "https://create.roblox.com/store/asset/76712926641869",
+   "ip": "OK"
+  },
+  {
+   "id": 20928805,
+   "name": "Brown Laurel Wreath",
+   "creator": "Membra",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "laurel wreath"
+   ],
+   "desc": "I Think This Is A Bit Too Old...\r\n",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 238,
+   "num": "G238",
+   "link": "https://create.roblox.com/store/asset/20928805",
+   "ip": "OK"
+  },
+  {
+   "id": 2651332686,
+   "name": "Laurel Crown",
+   "creator": "MarineReality",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "laurel wreath"
+   ],
+   "desc": "Laurel Crown",
+   "ok": true,
+   "rig": "none",
+   "parts": 2,
+   "meshes": 2,
+   "scripts": 1,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 239,
+   "num": "G239",
+   "link": "https://create.roblox.com/store/asset/2651332686",
+   "ip": "OK"
+  },
+  {
+   "id": 86178233392705,
+   "name": "dipstick",
+   "creator": "Hintherlandii Unionate",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "laurel wreath"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 3,
+   "meshes": 3,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 240,
+   "num": "G240",
+   "link": "https://create.roblox.com/store/asset/86178233392705",
+   "ip": "OK"
+  },
+  {
+   "id": 419141741,
+   "name": "Crown of Golden Laurels [FIXED VERSION]",
+   "creator": "roboticskull",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "laurel wreath"
+   ],
+   "desc": "Old textures stopped working for this, here's a fixed one if anyone needs it.",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 1,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 241,
+   "num": "G241",
+   "link": "https://create.roblox.com/store/asset/419141741",
+   "ip": "OK"
+  },
+  {
+   "id": 81670813321009,
+   "name": "Laurel de Angel",
+   "creator": "Doffy_Secundario",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "laurel wreath"
+   ],
+   "desc": "Laurel de Angel",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 242,
+   "num": "G242",
+   "link": "https://create.roblox.com/store/asset/81670813321009",
+   "ip": "OK"
+  },
+  {
+   "id": 129774243085741,
+   "name": "untitled",
+   "creator": "Rafaelcalvo221",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "laurel wreath"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 243,
+   "num": "G243",
+   "link": "https://create.roblox.com/store/asset/129774243085741",
+   "ip": "OK"
+  },
+  {
+   "id": 15145086829,
+   "name": "Laurel Crown",
+   "creator": "Aristodemvs",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "laurel wreath"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 2,
+   "meshes": 2,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 244,
+   "num": "G244",
+   "link": "https://create.roblox.com/store/asset/15145086829",
+   "ip": "OK"
+  },
+  {
+   "id": 77566837,
+   "name": "Roman",
+   "creator": "CoropalGhost",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "greek dress"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "R6",
+   "parts": 6,
+   "meshes": 0,
+   "scripts": 3,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 245,
+   "num": "G245",
+   "link": "https://create.roblox.com/store/asset/77566837",
+   "ip": "OK"
+  },
+  {
+   "id": 10596805298,
+   "name": "Judith",
+   "creator": "AETHERlONYX",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "greek dress"
+   ],
+   "desc": "Judith:\nShe is the reincarnation of Mother Nature. Nature can be kind, caring, a",
+   "ok": true,
+   "rig": "R15",
+   "parts": 19,
+   "meshes": 17,
+   "scripts": 0,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 246,
+   "num": "G246",
+   "link": "https://create.roblox.com/store/asset/10596805298",
+   "ip": "OK"
+  },
+  {
+   "id": 823024702,
+   "name": "angel model.",
+   "creator": "xIIDeniseIIx",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "greek dress"
+   ],
+   "desc": "why are you reading this?",
+   "ok": true,
+   "rig": "R6",
+   "parts": 10,
+   "meshes": 3,
+   "scripts": 5,
+   "humanoid": true,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 247,
+   "num": "G247",
+   "link": "https://create.roblox.com/store/asset/823024702",
+   "ip": "OK"
+  },
+  {
+   "id": 14138921631,
+   "name": "COSTUMEEEE INDO",
+   "creator": "abfyfbfjxvr",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "greek dress"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "R15",
+   "parts": 21,
+   "meshes": 21,
+   "scripts": 0,
+   "humanoid": false,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 248,
+   "num": "G248",
+   "link": "https://create.roblox.com/store/asset/14138921631",
+   "ip": "OK"
+  },
+  {
+   "id": 8308311958,
+   "name": "Black Skirt Morph",
+   "creator": "XxReinerXz",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "greek dress"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "R6",
+   "parts": 9,
+   "meshes": 2,
+   "scripts": 5,
+   "humanoid": true,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 249,
+   "num": "G249",
+   "link": "https://create.roblox.com/store/asset/8308311958",
+   "ip": "OK"
+  },
+  {
+   "id": 2883365656,
+   "name": "Statue",
+   "creator": "Tijn_075",
+   "kind": "model",
+   "group": "townsfolk",
+   "kws": [
+    "greek dress"
+   ],
+   "desc": "Statue For Free Use!",
+   "ok": true,
+   "rig": "R15",
+   "parts": 17,
+   "meshes": 16,
+   "scripts": 0,
+   "humanoid": true,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 250,
+   "num": "G250",
+   "link": "https://create.roblox.com/store/asset/2883365656",
+   "ip": "OK"
+  },
+  {
+   "id": 75105510745590,
+   "name": "Snake Necklace (3.0)",
+   "creator": "KILLA.",
+   "kind": "catalog",
+   "cat": "neck-accessory",
+   "group": "snake",
+   "kws": [
+    "small snake"
+   ],
+   "desc": "More UGC: https://www.roblox.com/groups/11790190/KILLA#!/about",
+   "thumb": true,
+   "n": 251,
+   "num": "G251",
+   "link": "https://www.roblox.com/catalog/75105510745590",
+   "ip": "OK"
+  },
+  {
+   "id": 121968771024312,
+   "name": "Blue Cartoony Glowing Body Snakes",
+   "creator": "MicroMarket",
+   "kind": "catalog",
+   "cat": "front-accessory",
+   "group": "snake",
+   "kws": [
+    "small snake"
+   ],
+   "desc": "wow, so scary! ⬇️More colors :O⬇️ https://www.roblox.com/catalog?Keyword=snake&Category=1&CreatorName=MicroMarket&CreatorType=Group&salesTypeFilter=1&SortType=2",
+   "thumb": true,
+   "n": 252,
+   "num": "G252",
+   "link": "https://www.roblox.com/catalog/121968771024312",
+   "ip": "OK"
+  },
+  {
+   "id": 7961998862,
+   "name": " Snake Armband",
+   "creator": "Reverse_Polarity",
+   "kind": "catalog",
+   "cat": "shoulder-accessory",
+   "group": "snake",
+   "kws": [
+    "small snake"
+   ],
+   "desc": "Coiled beautifully around your arm, show off your snake style.\n\nFollow me! @ReverseRBLX\n\nLove my stuff? Check out the rest of it! https://www.roblox.com/catalog?Category=13&CreatorName=Reverse_Polarit",
+   "thumb": true,
+   "n": 253,
+   "num": "G253",
+   "link": "https://www.roblox.com/catalog/7961998862",
+   "ip": "OK"
+  },
+  {
+   "id": 108030263844491,
+   "name": "🎁 Snake Of The Shadows",
+   "creator": "Skybound UGC",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "snake",
+   "kws": [
+    "small snake"
+   ],
+   "desc": "Silently slithering towards you.\nGet this item in the GREAT GIFT EXTRAVAGANZA LUNAR LIGHTSHOW EVENT\nhttps://www.roblox.com/games/18512556756/Lunar-Lightshow",
+   "thumb": true,
+   "n": 254,
+   "num": "G254",
+   "link": "https://www.roblox.com/catalog/108030263844491",
+   "ip": "OK"
+  },
+  {
+   "id": 73480772327165,
+   "name": "Void Snake",
+   "creator": "Rivelia",
+   "kind": "catalog",
+   "cat": "neck-accessory",
+   "group": "snake",
+   "kws": [
+    "small snake"
+   ],
+   "desc": "Your little friendo!\nPrice: 650 Robux\nCode : VDSNAKE\n\nBuy 50 robux cheaper on our game:\nhttps://www.roblox.com/games/131607153925557/Rivelia-UGC-Store\n\nOur group:\nhttps://www.roblox.com/communities/95",
+   "thumb": true,
+   "n": 255,
+   "num": "G255",
+   "link": "https://www.roblox.com/catalog/73480772327165",
+   "ip": "OK"
+  },
+  {
+   "id": 132412497971457,
+   "name": "jani snake necklace 3.0",
+   "creator": "/sweetugc",
+   "kind": "catalog",
+   "cat": "neck-accessory",
+   "group": "snake",
+   "kws": [
+    "small snake"
+   ],
+   "desc": "/sweetugc",
+   "thumb": true,
+   "n": 256,
+   "num": "G256",
+   "link": "https://www.roblox.com/catalog/132412497971457",
+   "ip": "OK"
+  },
+  {
+   "id": 120915064103851,
+   "name": "Green Snake Grunge Chrome Cross Backpack",
+   "creator": "Veilyn",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "snake",
+   "kws": [
+    "small snake"
+   ],
+   "desc": "[📌] Check Out The Group!\nhttps://www.roblox.com/catalog?Category=1&CreatorName=Veilyn&salesTypeFilter=1&SortType=3",
+   "thumb": true,
+   "n": 257,
+   "num": "G257",
+   "link": "https://www.roblox.com/catalog/120915064103851",
+   "ip": "OK"
+  },
+  {
+   "id": 140087999827977,
+   "name": "Red Snake",
+   "creator": "REB3L",
+   "kind": "catalog",
+   "cat": "neck-accessory",
+   "group": "snake",
+   "kws": [
+    "small snake"
+   ],
+   "desc": "🔴More colors ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬ https://www.roblox.com/catalog?Category=1&CreatorName=reb3l+clothing&salesTypeFilter=1&SortType=3 ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬ 🔴Matching clothes https://www.roblox.co",
+   "thumb": true,
+   "n": 258,
+   "num": "G258",
+   "link": "https://www.roblox.com/catalog/140087999827977",
+   "ip": "OK"
+  },
+  {
+   "id": 110194509462426,
+   "name": "Albino Boa Constrictor Snake Pet",
+   "creator": "Unnamed Composition",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "snake",
+   "kws": [
+    "pet snake"
+   ],
+   "desc": "Albino Boa Constrictor Snake Pet",
+   "thumb": true,
+   "n": 259,
+   "num": "G259",
+   "link": "https://www.roblox.com/catalog/110194509462426",
+   "ip": "OK"
+  },
+  {
+   "id": 11133638319,
+   "name": "Orange Snake Reptile Pet Back pack Environment",
+   "creator": "Elizwill",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "snake",
+   "kws": [
+    "pet snake"
+   ],
+   "desc": "https://www.roblox.com/catalog/12333756092/Snake-Head-Globe-Environment-Pets-Tank-Multi-Color\n\nhttps://www.roblox.com/catalog/11132866101/Horse-Friends-Stable-Backpack\n\nhttps://www.roblox.com/catalog/",
+   "thumb": true,
+   "n": 260,
+   "num": "G260",
+   "link": "https://www.roblox.com/catalog/11133638319",
+   "ip": "OK"
+  },
+  {
+   "id": 91177007566157,
+   "name": "Cute White Pet Snake w Bows (Back)",
+   "creator": "our demise",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "snake",
+   "kws": [
+    "pet snake"
+   ],
+   "desc": "♡ more colors & ugc -> https://www.roblox.com/catalog?Category=11&Subcategory=19&CreatorName=our+demise&salesTypeFilter=1&SortType=3",
+   "thumb": true,
+   "n": 261,
+   "num": "G261",
+   "link": "https://www.roblox.com/catalog/91177007566157",
+   "ip": "OK"
+  },
+  {
+   "id": 100891417257807,
+   "name": "Green Snake 🐍 - Pet",
+   "creator": "Vanilla Accessories",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "snake",
+   "kws": [
+    "pet snake"
+   ],
+   "desc": "╭ ☆╯Thank you for buying!╰☆╮\n\nCheck out other accessories: https://www.roblox.com/communities/35851994/Vanilla-Accessories#!/store\n\n♡ Tags: Snake Green Cute Funny Anime Pet Outfit Christmas Funny Suit",
+   "thumb": true,
+   "n": 262,
+   "num": "G262",
+   "link": "https://www.roblox.com/catalog/100891417257807",
+   "ip": "OK"
+  },
+  {
+   "id": 79055254898519,
+   "name": "Black Snake Shoulder Pet",
+   "creator": "Byte Apparel",
+   "kind": "catalog",
+   "cat": "shoulder-accessory",
+   "group": "snake",
+   "kws": [
+    "pet snake"
+   ],
+   "desc": "https://www.roblox.com/catalog?taxonomy=tZsUsd2BqGViQrJ9Vs3Wah&CreatorName=Byte+Apparel&CreatorType=Group&salesTypeFilter=1",
+   "thumb": true,
+   "n": 263,
+   "num": "G263",
+   "link": "https://www.roblox.com/catalog/79055254898519",
+   "ip": "OK"
+  },
+  {
+   "id": 71526311028029,
+   "name": "Brown Boa Constrictor Snake Pet",
+   "creator": "Unnamed Composition",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "snake",
+   "kws": [
+    "pet snake"
+   ],
+   "desc": "Brown Boa Constrictor Snake Pet",
+   "thumb": true,
+   "n": 264,
+   "num": "G264",
+   "link": "https://www.roblox.com/catalog/71526311028029",
+   "ip": "OK"
+  },
+  {
+   "id": 85532192071898,
+   "name": "💙 Red Pit Viper Snake Pet 3.0",
+   "creator": "BearPuppy",
+   "kind": "catalog",
+   "cat": "layered-jacket",
+   "group": "snake",
+   "kws": [
+    "pet snake"
+   ],
+   "desc": "HISSSSSSSSS 🐍\nMORE PETS https://www.roblox.com/share/g/33398155\n\n\nexotic, snake, slither, hiss, viper, pit, shoulder, scaled, reptile, lizard, guardian, wild, zoo, red",
+   "thumb": true,
+   "n": 265,
+   "num": "G265",
+   "link": "https://www.roblox.com/catalog/85532192071898",
+   "ip": "OK"
+  },
+  {
+   "id": 87496653879291,
+   "name": "Ball Python Snake Right Shoulder Pet",
+   "creator": "Solitary UGC",
+   "kind": "catalog",
+   "cat": "shoulder-accessory",
+   "group": "snake",
+   "kws": [
+    "pet snake"
+   ],
+   "desc": "Join The Group For More Cool Items! ----> https://www.roblox.com/communities/10147459/Solitary-UGC#!/store\n\nAdd a cool and exotic reptile touch to your avatar with the Ball Python Snake Right Shoulder",
+   "thumb": true,
+   "n": 266,
+   "num": "G266",
+   "link": "https://www.roblox.com/catalog/87496653879291",
+   "ip": "OK"
+  },
+  {
+   "id": 112434410536575,
+   "name": "Two heads black baby snake ",
+   "creator": "Embryo",
+   "kind": "catalog",
+   "cat": "front-accessory",
+   "group": "snake",
+   "kws": [
+    "baby snake"
+   ],
+   "desc": "Join the group for more :)",
+   "thumb": true,
+   "n": 267,
+   "num": "G267",
+   "link": "https://www.roblox.com/catalog/112434410536575",
+   "ip": "OK"
+  },
+  {
+   "id": 135412457235157,
+   "name": "Two heads green baby snake",
+   "creator": "Embryo",
+   "kind": "catalog",
+   "cat": "front-accessory",
+   "group": "snake",
+   "kws": [
+    "baby snake"
+   ],
+   "desc": "poisonous?",
+   "thumb": true,
+   "n": 268,
+   "num": "G268",
+   "link": "https://www.roblox.com/catalog/135412457235157",
+   "ip": "OK"
+  },
+  {
+   "id": 94375234056487,
+   "name": "Two heads baby white snake",
+   "creator": "Embryo",
+   "kind": "catalog",
+   "cat": "front-accessory",
+   "group": "snake",
+   "kws": [
+    "baby snake"
+   ],
+   "desc": "baby snake",
+   "thumb": true,
+   "n": 269,
+   "num": "G269",
+   "link": "https://www.roblox.com/catalog/94375234056487",
+   "ip": "OK"
+  },
+  {
+   "id": 95327738790731,
+   "name": "Baby Pink Fitted Cap With Snake Logo",
+   "creator": "ChromeSaints Y2k",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "snake",
+   "kws": [
+    "baby snake"
+   ],
+   "desc": "Thank you for shopping with us!\nMore variants : https://www.roblox.com/catalog?taxonomy=tZsUsd2BqGViQrJ9Vs3Wah&CreatorName=ChromeSaints+Y2k&CreatorType=Group&salesTypeFilter=1",
+   "thumb": true,
+   "n": 270,
+   "num": "G270",
+   "link": "https://www.roblox.com/catalog/95327738790731",
+   "ip": "OK"
+  },
+  {
+   "id": 93277173950953,
+   "name": "Austin's snake head",
+   "creator": "sceptile1092",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "snake",
+   "kws": [
+    "baby snake"
+   ],
+   "desc": "Austin",
+   "thumb": true,
+   "n": 271,
+   "num": "G271",
+   "link": "https://www.roblox.com/catalog/93277173950953",
+   "ip": "OK"
+  },
+  {
+   "id": 82355222998628,
+   "name": "green snake segunda",
+   "creator": "sceptile1092",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "snake",
+   "kws": [
+    "baby snake"
+   ],
+   "desc": "green",
+   "thumb": true,
+   "n": 272,
+   "num": "G272",
+   "link": "https://www.roblox.com/catalog/82355222998628",
+   "ip": "OK"
+  },
+  {
+   "id": 8232074896466,
+   "name": "White Baby Snake",
+   "creator": "Niokux",
+   "kind": "catalog",
+   "cat": "bundle",
+   "group": "snake",
+   "kws": [
+    "baby snake"
+   ],
+   "desc": "Sssss\nCute Snake \n\n\nPeak right?! If you want more come here \n\nhttps://www.roblox.com/communities/292189375/memorials-UGC#!/about\nDisable facial animation",
+   "thumb": true,
+   "n": 273,
+   "num": "G273",
+   "link": "https://www.roblox.com/bundles/8232074896466",
+   "ip": "OK"
+  },
+  {
+   "id": 119748228932351,
+   "name": "Snake Hand Wrap",
+   "creator": "Sc4mcall",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "snake",
+   "kws": [
+    "baby snake"
+   ],
+   "desc": "Snake emblem shaped like an 'S' in dark metallic gray with subtle serrated edges and smooth shading that gives a three-dimensional look, featuring a stylized snake head with a single eye and no visibl",
+   "thumb": true,
+   "n": 274,
+   "num": "G274",
+   "link": "https://www.roblox.com/catalog/119748228932351",
+   "ip": "OK"
+  },
+  {
+   "id": 10065217570,
+   "name": "Small blue snake",
+   "creator": "entolinn",
+   "kind": "model",
+   "group": "snake",
+   "kws": [
+    "small snake"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 8,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 275,
+   "num": "G275",
+   "link": "https://create.roblox.com/store/asset/10065217570",
+   "ip": "OK"
+  },
+  {
+   "id": 106893906441131,
+   "name": "serpent de dieux",
+   "creator": "undertaker543212",
+   "kind": "model",
+   "group": "snake",
+   "kws": [
+    "small snake",
+    "baby snake"
+   ],
+   "desc": "Trop cool",
+   "ok": true,
+   "rig": "none",
+   "parts": 2,
+   "meshes": 2,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 276,
+   "num": "G276",
+   "link": "https://create.roblox.com/store/asset/106893906441131",
+   "ip": "OK"
+  },
+  {
+   "id": 12122743022,
+   "name": "Pet Snake",
+   "creator": "DragonFeodor27275",
+   "kind": "model",
+   "group": "snake",
+   "kws": [
+    "small snake",
+    "pet snake",
+    "baby snake"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 277,
+   "num": "G277",
+   "link": "https://create.roblox.com/store/asset/12122743022",
+   "ip": "OK"
+  },
+  {
+   "id": 109290430228255,
+   "name": "Snake",
+   "creator": "cube3D",
+   "kind": "model",
+   "group": "snake",
+   "kws": [
+    "small snake",
+    "baby snake"
+   ],
+   "desc": "a stylized snake",
+   "ok": true,
+   "rig": "none",
+   "parts": 50,
+   "meshes": 0,
+   "scripts": 3,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 278,
+   "num": "G278",
+   "link": "https://create.roblox.com/store/asset/109290430228255",
+   "ip": "OK"
+  },
+  {
+   "id": 92875127014431,
+   "name": "Dumble serpent",
+   "creator": "dumbleofficiel",
+   "kind": "model",
+   "group": "snake",
+   "kws": [
+    "small snake",
+    "baby snake"
+   ],
+   "desc": "Bibliotheque Dumble",
+   "ok": true,
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 279,
+   "num": "G279",
+   "link": "https://create.roblox.com/store/asset/92875127014431",
+   "ip": "OK"
+  },
+  {
+   "id": 77848970472146,
+   "name": "Serpent Creature",
+   "creator": "cube3D",
+   "kind": "model",
+   "group": "snake",
+   "kws": [
+    "small snake",
+    "baby snake"
+   ],
+   "desc": "a stylized serpent creature",
+   "ok": true,
+   "rig": "none",
+   "parts": 51,
+   "meshes": 0,
+   "scripts": 3,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 280,
+   "num": "G280",
+   "link": "https://create.roblox.com/store/asset/77848970472146",
+   "ip": "OK"
+  },
+  {
+   "id": 20109953,
+   "name": "Giant Basilisk! By Majortoht",
+   "creator": "fyrfenix",
+   "kind": "model",
+   "group": "snake",
+   "kws": [
+    "small snake"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 295,
+   "meshes": 18,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 281,
+   "num": "G281",
+   "link": "https://create.roblox.com/store/asset/20109953",
+   "ip": "OK"
+  },
+  {
+   "id": 29531857,
+   "name": "course o pwn",
+   "creator": "Eth65",
+   "kind": "model",
+   "group": "snake",
+   "kws": [
+    "small snake"
+   ],
+   "desc": "A ride a whipped up really quick.",
+   "ok": true,
+   "rig": "none",
+   "parts": 463,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 282,
+   "num": "G282",
+   "link": "https://create.roblox.com/store/asset/29531857",
+   "ip": "OK"
+  },
+  {
+   "id": 14510803000,
+   "name": "Pet Snake",
+   "creator": "MCDONALS3247",
+   "kind": "model",
+   "group": "snake",
+   "kws": [
+    "pet snake"
+   ],
+   "desc": "A pet snake that follows you around.",
+   "ok": true,
+   "rig": "none",
+   "parts": 4,
+   "meshes": 1,
+   "scripts": 1,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 283,
+   "num": "G283",
+   "link": "https://create.roblox.com/store/asset/14510803000",
+   "ip": "OK"
+  },
+  {
+   "id": 165416749,
+   "name": "pet snake that follows ya",
+   "creator": "creepercatchanel",
+   "kind": "model",
+   "group": "snake",
+   "kws": [
+    "pet snake"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 4,
+   "meshes": 1,
+   "scripts": 10,
+   "humanoid": true,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 284,
+   "num": "G284",
+   "link": "https://create.roblox.com/store/asset/165416749",
+   "ip": "OK"
+  },
+  {
+   "id": 135825598557734,
+   "name": "Pet Snake",
+   "creator": "Kole212115",
+   "kind": "model",
+   "group": "snake",
+   "kws": [
+    "pet snake"
+   ],
+   "desc": "Pet Snake",
+   "ok": true,
+   "rig": "none",
+   "parts": 11,
+   "meshes": 7,
+   "scripts": 2,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 285,
+   "num": "G285",
+   "link": "https://create.roblox.com/store/asset/135825598557734",
+   "ip": "OK"
+  },
+  {
+   "id": 5163646224,
+   "name": "Pet Snake",
+   "creator": "MAGICALMONKEY222",
+   "kind": "model",
+   "group": "snake",
+   "kws": [
+    "pet snake"
+   ],
+   "desc": "A snake In a cage",
+   "ok": true,
+   "rig": "none",
+   "parts": 51,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 286,
+   "num": "G286",
+   "link": "https://create.roblox.com/store/asset/5163646224",
+   "ip": "OK"
+  },
+  {
+   "id": 6361646288,
+   "name": "Pet snake",
+   "creator": "plague_pigeon1",
+   "kind": "model",
+   "group": "snake",
+   "kws": [
+    "pet snake"
+   ],
+   "desc": "this snake is friendly",
+   "ok": true,
+   "rig": "none",
+   "parts": 10,
+   "meshes": 7,
+   "scripts": 7,
+   "humanoid": true,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 287,
+   "num": "G287",
+   "link": "https://create.roblox.com/store/asset/6361646288",
+   "ip": "OK"
+  },
+  {
+   "id": 28304956,
+   "name": "My pet snake bob",
+   "creator": "hellfire3d",
+   "kind": "model",
+   "group": "snake",
+   "kws": [
+    "pet snake"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 16,
+   "meshes": 0,
+   "scripts": 1,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 288,
+   "num": "G288",
+   "link": "https://create.roblox.com/store/asset/28304956",
+   "ip": "OK"
+  },
+  {
+   "id": 5775053622,
+   "name": "Snake pet",
+   "creator": "NightzStars",
+   "kind": "model",
+   "group": "snake",
+   "kws": [
+    "pet snake"
+   ],
+   "desc": "ur snake pet",
+   "ok": true,
+   "rig": "none",
+   "parts": 14,
+   "meshes": 0,
+   "scripts": 1,
+   "humanoid": true,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 289,
+   "num": "G289",
+   "link": "https://create.roblox.com/store/asset/5775053622",
+   "ip": "OK"
+  },
+  {
+   "id": 151163536,
+   "name": "Doragons garden: Baby Water Snake",
+   "creator": "css2034",
+   "kind": "model",
+   "group": "snake",
+   "kws": [
+    "baby snake"
+   ],
+   "desc": "for doragons garden, feel free to tweak however you like",
+   "ok": true,
+   "rig": "none",
+   "parts": 5,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 290,
+   "num": "G290",
+   "link": "https://create.roblox.com/store/asset/151163536",
+   "ip": "OK"
+  },
+  {
+   "id": 73764434892231,
+   "name": "Cobra Creature",
+   "creator": "cube3D",
+   "kind": "model",
+   "group": "snake",
+   "kws": [
+    "baby snake"
+   ],
+   "desc": "a stylized cobra creature",
+   "ok": true,
+   "rig": "none",
+   "parts": 53,
+   "meshes": 0,
+   "scripts": 3,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 291,
+   "num": "G291",
+   "link": "https://create.roblox.com/store/asset/73764434892231",
+   "ip": "OK"
+  },
+  {
+   "id": 100153507472972,
+   "name": "Serpent",
+   "creator": "cube3D",
+   "kind": "model",
+   "group": "snake",
+   "kws": [
+    "baby snake"
+   ],
+   "desc": "a stylized serpent",
+   "ok": true,
+   "rig": "none",
+   "parts": 52,
+   "meshes": 0,
+   "scripts": 3,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 292,
+   "num": "G292",
+   "link": "https://create.roblox.com/store/asset/100153507472972",
+   "ip": "OK"
+  },
+  {
+   "id": 120730406781742,
+   "name": "Greek Hoplite Cuirass (Silver & Blue)",
+   "creator": "Olympus Reforged",
+   "kind": "catalog",
+   "cat": "front-accessory",
+   "group": "sets",
+   "kws": [
+    "greek amphitheater"
+   ],
+   "desc": "A Standard Silver Cuirass worn by the most elite Hoplites!",
+   "thumb": true,
+   "n": 293,
+   "num": "G293",
+   "link": "https://www.roblox.com/catalog/120730406781742",
+   "ip": "OK"
+  },
+  {
+   "id": 119698752845834,
+   "name": "Agamemnon Greek Hero Helmet",
+   "creator": "Maison Vulture",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "sets",
+   "kws": [
+    "greek amphitheater"
+   ],
+   "desc": "Join!",
+   "thumb": true,
+   "n": 294,
+   "num": "G294",
+   "link": "https://www.roblox.com/catalog/119698752845834",
+   "ip": "OK"
+  },
+  {
+   "id": 124700200645430,
+   "name": "Pink Greek geometric design arm band cuff [3.0] ",
+   "creator": "amorea",
+   "kind": "catalog",
+   "cat": "shoulder-accessory",
+   "group": "sets",
+   "kws": [
+    "greek amphitheater"
+   ],
+   "desc": "🌺 Want more of this?\n\nThis accessory has ''matching items'' + other colours in CHEL$INZs store !\n\nJoin CHEL$INZs for more > https://www.roblox.com/groups/8615616/CHEL-INZs#!/store\n\nmade by CHEL$INZs",
+   "thumb": true,
+   "n": 295,
+   "num": "G295",
+   "link": "https://www.roblox.com/catalog/124700200645430",
+   "ip": "OK"
+  },
+  {
+   "id": 135991718615633,
+   "name": "Ruined Greek Mask",
+   "creator": "Divine Messenger",
+   "kind": "catalog",
+   "cat": "face-accessory",
+   "group": "sets",
+   "kws": [
+    "greek amphitheater"
+   ],
+   "desc": "What you leave behind is not what is engraved in stone monuments, but what is woven into the lives of others.\n\nModeled & Textured by @victornis",
+   "thumb": true,
+   "n": 296,
+   "num": "G296",
+   "link": "https://www.roblox.com/catalog/135991718615633",
+   "ip": "OK"
+  },
+  {
+   "id": 128138134066131,
+   "name": "Gold Greek Key Crown",
+   "creator": "Noveo",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "sets",
+   "kws": [
+    "greek amphitheater"
+   ],
+   "desc": "Gold crown with Greek key pattern. Greek crown aesthetic, gold crown, royal crown. Perfect for emperor, king, and luxury outfits.",
+   "thumb": true,
+   "n": 297,
+   "num": "G297",
+   "link": "https://www.roblox.com/catalog/128138134066131",
+   "ip": "OK"
+  },
+  {
+   "id": 118872554291307,
+   "name": "Black Marble Greek Statue Eye Cover Face",
+   "creator": "Acuack",
+   "kind": "catalog",
+   "cat": "face-accessory",
+   "group": "sets",
+   "kws": [
+    "greek amphitheater"
+   ],
+   "desc": "Black Marble Greek Statue Eye Cover Face",
+   "thumb": true,
+   "n": 298,
+   "num": "G298",
+   "link": "https://www.roblox.com/catalog/118872554291307",
+   "ip": "OK"
+  },
+  {
+   "id": 18238911159,
+   "name": "CHECK DESC Black Iron Greek Letter Sigma",
+   "creator": "Skybound UGC",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "sets",
+   "kws": [
+    "greek amphitheater"
+   ],
+   "desc": "Please buy in game so i can get 70 Percent back robux\nhttps://www.roblox.com/games/15790652588/Drop-Game",
+   "thumb": true,
+   "n": 299,
+   "num": "G299",
+   "link": "https://www.roblox.com/catalog/18238911159",
+   "ip": "OK"
+  },
+  {
+   "id": 101442689562637,
+   "name": "Ancient Greek Theater Shocked Mask",
+   "creator": "WaveForge UGC",
+   "kind": "catalog",
+   "cat": "face-accessory",
+   "group": "sets",
+   "kws": [
+    "greek theater"
+   ],
+   "desc": "\"Unearthed from the ruins of an ancient amphitheater. Legends say the actor who wore this witnessed a true titan.\"\n\n\n\n\n\n\n\n\n\nJoin J6XTR's UGC for more awesome UGC!\nhttps://www.roblox.com/communities/77",
+   "thumb": true,
+   "n": 300,
+   "num": "G300",
+   "link": "https://www.roblox.com/catalog/101442689562637",
+   "ip": "OK"
+  },
+  {
+   "id": 79773365958825,
+   "name": "Star Head - 25% off - Battle Block THEATERS",
+   "creator": "Crafty UGC",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "sets",
+   "kws": [
+    "greek theater"
+   ],
+   "desc": "Credits: Behemoth ⭐pls support me by favoriting this item⭐\n\nif you want more items like this go to the group: https://www.roblox.com/communities/422601816/Crafty-UGC#!/about When you ask them to take ",
+   "thumb": true,
+   "n": 301,
+   "num": "G301",
+   "link": "https://www.roblox.com/catalog/79773365958825",
+   "ip": "OK"
+  },
+  {
+   "id": 94125583812938,
+   "name": "Theater Clown Mask",
+   "creator": "Valeag",
+   "kind": "catalog",
+   "cat": "face-accessory",
+   "group": "sets",
+   "kws": [
+    "greek theater"
+   ],
+   "desc": "Theater Clown Mask",
+   "thumb": true,
+   "n": 302,
+   "num": "G302",
+   "link": "https://www.roblox.com/catalog/94125583812938",
+   "ip": "OK"
+  },
+  {
+   "id": 131577765685180,
+   "name": " [ANIMATED] Surrounding Theater Masks [B&W]",
+   "creator": "Pellet_Eater",
+   "kind": "catalog",
+   "cat": "face-accessory",
+   "group": "sets",
+   "kws": [
+    "greek theater"
+   ],
+   "desc": "What mask shall you wear today?\n\nMore Here! - https://www.roblox.com/catalog?taxonomy=tZsUsd2BqGViQrJ9Vs3Wah&CreatorName=Pellet_Eater&CreatorType=User&salesTypeFilter=1",
+   "thumb": true,
+   "n": 303,
+   "num": "G303",
+   "link": "https://www.roblox.com/catalog/131577765685180",
+   "ip": "OK"
+  },
+  {
+   "id": 197516997975898,
+   "name": "Smiling Theater Mask",
+   "creator": "ArtiSocial",
+   "kind": "catalog",
+   "cat": "bundle",
+   "group": "sets",
+   "kws": [
+    "greek theater"
+   ],
+   "desc": "IMPORTANT: This head has face animation. Make sure to turn off the Facial Animation in Avatar Editor:\nAvatar -> Body -> Heads -> disable Facial Animation\n\nThis head has the same size and attachment po",
+   "thumb": true,
+   "n": 304,
+   "num": "G304",
+   "link": "https://www.roblox.com/bundles/197516997975898",
+   "ip": "OK"
+  },
+  {
+   "id": 88725369494521,
+   "name": "Cylinder Head - Nigel - Battle Block Theater ",
+   "creator": "Crafty UGC",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "sets",
+   "kws": [
+    "greek theater"
+   ],
+   "desc": "Credits: Behemoth ⭐pls support me by favoriting this item⭐\n\nif you want more items like this go to the group: https://www.roblox.com/communities/422601816/Crafty-UGC#!/about  Custom monacles are surpr",
+   "thumb": true,
+   "n": 305,
+   "num": "G305",
+   "link": "https://www.roblox.com/catalog/88725369494521",
+   "ip": "OK"
+  },
+  {
+   "id": 136055716725072,
+   "name": "Triangle Head - Rigel - Battle Block Theater",
+   "creator": "Crafty UGC",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "sets",
+   "kws": [
+    "greek theater"
+   ],
+   "desc": "\nCredits: Behemoth ⭐pls support me by favoriting this item⭐\n\nif you want more items like this go to the group: https://www.roblox.com/communities/422601816/Crafty-UGC#!/about  Brother to Nigel. This f",
+   "thumb": true,
+   "n": 306,
+   "num": "G306",
+   "link": "https://www.roblox.com/catalog/136055716725072",
+   "ip": "OK"
+  },
+  {
+   "id": 116600169787312,
+   "name": "Square Head - Roboturd - Battle Block Theaters",
+   "creator": "Crafty UGC",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "sets",
+   "kws": [
+    "greek theater"
+   ],
+   "desc": "Credits: Behemoth ⭐pls support me by favoriting this item⭐\n\nif you want more items like this go to the group: https://www.roblox.com/communities/422601816/Crafty-UGC#!/about  How does the saying go? E",
+   "thumb": true,
+   "n": 307,
+   "num": "G307",
+   "link": "https://www.roblox.com/catalog/116600169787312",
+   "ip": "OK"
+  },
+  {
+   "id": 136546198057064,
+   "name": "Tattooed Near-Human Temple Guardsman",
+   "creator": "Maidenvault",
+   "kind": "catalog",
+   "cat": "face-accessory",
+   "group": "sets",
+   "kws": [
+    "greek temple"
+   ],
+   "desc": "comm for emilesan121",
+   "thumb": true,
+   "n": 308,
+   "num": "G308",
+   "link": "https://www.roblox.com/catalog/136546198057064",
+   "ip": "OK"
+  },
+  {
+   "id": 16441681857,
+   "name": "Relic of The Temple",
+   "creator": "Kipter",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "sets",
+   "kws": [
+    "greek temple"
+   ],
+   "desc": "Might have a curse, idk you take it.\n\n\n\nmore info in server",
+   "thumb": true,
+   "n": 309,
+   "num": "G309",
+   "link": "https://www.roblox.com/catalog/16441681857",
+   "ip": "OK"
+  },
+  {
+   "id": 94619757150408,
+   "name": "we speak in jumps now Text",
+   "creator": "Text Bubbles",
+   "kind": "catalog",
+   "cat": "shoulder-accessory",
+   "group": "sets",
+   "kws": [
+    "agora"
+   ],
+   "desc": "🌈・Looking for more text bubbles or different colors?\n\n💬・Check out our collection here:\nhttps://www.roblox.com/catalog?Category=1&CreatorName=Text%20Bubbles&CreatorType=Group&salesTypeFilter=1&SortTy",
+   "thumb": true,
+   "n": 310,
+   "num": "G310",
+   "link": "https://www.roblox.com/catalog/94619757150408",
+   "ip": "OK"
+  },
+  {
+   "id": 92183255315806,
+   "name": "Hatsune Miku - Retry Now Face",
+   "creator": "Cosmic exiles",
+   "kind": "catalog",
+   "cat": "face-accessory",
+   "group": "sets",
+   "kws": [
+    "agora"
+   ],
+   "desc": "- \"Farewell, I'll be reborn, my life is so sad\"\n\n- I recommend it to be used with this hair: https://www.roblox.com/catalog/107805483959168\n\n- For more faces join my group : https://www.roblox.com/gro",
+   "thumb": true,
+   "n": 311,
+   "num": "G311",
+   "link": "https://www.roblox.com/catalog/92183255315806",
+   "ip": "OK"
+  },
+  {
+   "id": 16114940544,
+   "name": "NOW!!",
+   "creator": "Silliness Development",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "sets",
+   "kws": [
+    "agora"
+   ],
+   "desc": "could this be a low teir fell sans moment?",
+   "thumb": true,
+   "n": 312,
+   "num": "G312",
+   "link": "https://www.roblox.com/catalog/16114940544",
+   "ip": "OK"
+  },
+  {
+   "id": 15107172648,
+   "name": "agora",
+   "creator": "nymph'",
+   "kind": "catalog",
+   "cat": "shirt",
+   "group": "sets",
+   "kws": [
+    "agora"
+   ],
+   "desc": "made by gwen join group nymph’ --->don't steal or you will get dmca<--- \n\n\n\n\n\nTags : \nemo mall goth vintage cyber cool skater streetwear kitten archive subversive dark mystic cyberpunk rot envy swag S",
+   "thumb": true,
+   "n": 313,
+   "num": "G313",
+   "link": "https://www.roblox.com/catalog/15107172648",
+   "ip": "OK"
+  },
+  {
+   "id": 15059847055,
+   "name": "agora",
+   "creator": "Imperfct",
+   "kind": "catalog",
+   "cat": "shirt",
+   "group": "sets",
+   "kws": [
+    "agora"
+   ],
+   "desc": "y2k, lana, cyber y2k",
+   "thumb": true,
+   "n": 314,
+   "num": "G314",
+   "link": "https://www.roblox.com/catalog/15059847055",
+   "ip": "OK"
+  },
+  {
+   "id": 99654947781426,
+   "name": "Uhmmm I guess the name makes more sense now",
+   "creator": "CelestialVoider",
+   "kind": "catalog",
+   "cat": "face-accessory",
+   "group": "sets",
+   "kws": [
+    "agora"
+   ],
+   "desc": "EYE'S'",
+   "thumb": true,
+   "n": 315,
+   "num": "G315",
+   "link": "https://www.roblox.com/catalog/99654947781426",
+   "ip": "OK"
+  },
+  {
+   "id": 125820561231254,
+   "name": "Retry Now Miku Waist Plushie Cute Plush",
+   "creator": "Touhou UGC Store ~",
+   "kind": "catalog",
+   "cat": "waist-accessory",
+   "group": "sets",
+   "kws": [
+    "agora"
+   ],
+   "desc": "All Retry Now Miku UGCs: https://www.roblox.com/catalog?Keyword=retry&Category=1&CreatorName=Touhou+UGC+Store+%7E&CreatorType=Group&salesTypeFilter=1\n\nAll Miku UGC: https://www.roblox.com/catalog?Keyw",
+   "thumb": true,
+   "n": 316,
+   "num": "G316",
+   "link": "https://www.roblox.com/catalog/125820561231254",
+   "ip": "OK"
+  },
+  {
+   "id": 113964730113428,
+   "name": "it's all so clear to me now",
+   "creator": "Holy Mary",
+   "kind": "catalog",
+   "cat": "face-accessory",
+   "group": "sets",
+   "kws": [
+    "agora"
+   ],
+   "desc": "adjust if needed",
+   "thumb": true,
+   "n": 317,
+   "num": "G317",
+   "link": "https://www.roblox.com/catalog/113964730113428",
+   "ip": "OK"
+  },
+  {
+   "id": 73436299238975,
+   "name": "♾️ White draped column dress",
+   "creator": "Blue infinity studios",
+   "kind": "catalog",
+   "cat": "layered-dress",
+   "group": "sets",
+   "kws": [
+    "marble columns"
+   ],
+   "desc": "Draped column dress.\n\nOther colors: https://www.roblox.com/catalog?Keyword=draped%20column&Category=1&Subcategory=1&CreatorName=blue%20infinity%20studios&salesTypeFilter=1\n\nIf you like this dress, joi",
+   "thumb": true,
+   "n": 318,
+   "num": "G318",
+   "link": "https://www.roblox.com/catalog/73436299238975",
+   "ip": "OK"
+  },
+  {
+   "id": 81379683624440,
+   "name": "♾️ Red draped column dress",
+   "creator": "Blue infinity studios",
+   "kind": "catalog",
+   "cat": "layered-dress",
+   "group": "sets",
+   "kws": [
+    "marble columns"
+   ],
+   "desc": "Draped column dress.\n\nOther colors: https://www.roblox.com/catalog?Keyword=draped%20column&Category=1&Subcategory=1&CreatorName=blue%20infinity%20studios&salesTypeFilter=1\n\nIf you like this dress, joi",
+   "thumb": true,
+   "n": 319,
+   "num": "G319",
+   "link": "https://www.roblox.com/catalog/81379683624440",
+   "ip": "OK"
+  },
+  {
+   "id": 113923196398537,
+   "name": "♾️ Black draped column dress",
+   "creator": "Blue infinity studios",
+   "kind": "catalog",
+   "cat": "layered-dress",
+   "group": "sets",
+   "kws": [
+    "marble columns"
+   ],
+   "desc": "Draped column dress.\n\nOther colors: https://www.roblox.com/catalog?Keyword=draped%20column&Category=1&Subcategory=1&CreatorName=blue%20infinity%20studios&salesTypeFilter=1\n\nIf you like this dress, joi",
+   "thumb": true,
+   "n": 320,
+   "num": "G320",
+   "link": "https://www.roblox.com/catalog/113923196398537",
+   "ip": "OK"
+  },
+  {
+   "id": 14786686547,
+   "name": "Sword Of The Skeletal Column",
+   "creator": "Drew Original UGC",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "sets",
+   "kws": [
+    "marble columns"
+   ],
+   "desc": "This sword was designed using the bones of a supernatural being, which give different abilities, making it very tough and very sharp, this sword will be very useful for any combat with abilities and p",
+   "thumb": true,
+   "n": 321,
+   "num": "G321",
+   "link": "https://www.roblox.com/catalog/14786686547",
+   "ip": "OK"
+  },
+  {
+   "id": 14782989765,
+   "name": "Conquering Crown Of Columns",
+   "creator": "Erythia",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "sets",
+   "kws": [
+    "marble columns"
+   ],
+   "desc": "👑 Rule the skies with this majestic Floating Column Crown! 👑 Soar above your friends and foes, adorned in regal elegance. 🌟✨\n\nMore @ https://www.roblox.com/catalog?Category=1&CreatorName=Erythia&sa",
+   "thumb": true,
+   "n": 322,
+   "num": "G322",
+   "link": "https://www.roblox.com/catalog/14782989765",
+   "ip": "OK"
+  },
+  {
+   "id": 14782993569,
+   "name": "Conquering Crown Of Enlightened Columns",
+   "creator": "Erythia",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "sets",
+   "kws": [
+    "marble columns"
+   ],
+   "desc": "👑 Rule the skies with this majestic Floating Column Crown! 👑 Soar above your friends and foes, adorned in regal elegance. 🌟✨\n\nMore @ https://www.roblox.com/catalog?Category=1&CreatorName=Erythia&sa",
+   "thumb": true,
+   "n": 323,
+   "num": "G323",
+   "link": "https://www.roblox.com/catalog/14782993569",
+   "ip": "OK"
+  },
+  {
+   "id": 12717026019,
+   "name": "Kaiju Spinal Column",
+   "creator": "Moonlast",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "sets",
+   "kws": [
+    "marble columns"
+   ],
+   "desc": "Kaiju Spinal Column brings great strength to all.",
+   "thumb": true,
+   "n": 324,
+   "num": "G324",
+   "link": "https://www.roblox.com/catalog/12717026019",
+   "ip": "OK"
+  },
+  {
+   "id": 93054655183922,
+   "name": "♾️ Cute pink draped column dress",
+   "creator": "Blue infinity studios",
+   "kind": "catalog",
+   "cat": "layered-dress",
+   "group": "sets",
+   "kws": [
+    "marble columns"
+   ],
+   "desc": "Draped column dress.\n\nOther colors: https://www.roblox.com/catalog?Keyword=draped%20column&Category=1&Subcategory=1&CreatorName=blue%20infinity%20studios&salesTypeFilter=1\n\nIf you like this dress, joi",
+   "thumb": true,
+   "n": 325,
+   "num": "G325",
+   "link": "https://www.roblox.com/catalog/93054655183922",
+   "ip": "OK"
+  },
+  {
+   "id": 118282722754092,
+   "name": "Caduceus Ancient Greek Wand Necklace 1.0",
+   "creator": "Raptureveil",
+   "kind": "catalog",
+   "cat": "neck-accessory",
+   "group": "sets",
+   "kws": [
+    "ancient greek village"
+   ],
+   "desc": "Add a touch of cuteness to your avatar with this exclusive UGC item! Perfect for standing out and completing your collection.\n\n💖 Want more cute items? Join the group for access to even more adorable ",
+   "thumb": true,
+   "n": 326,
+   "num": "G326",
+   "link": "https://www.roblox.com/catalog/118282722754092",
+   "ip": "OK"
+  },
+  {
+   "id": 134447013224214,
+   "name": "Ancient Greek Spartan War Helmet - Crimson Crest",
+   "creator": "WICKED Friends",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "sets",
+   "kws": [
+    "ancient greek village"
+   ],
+   "desc": "PBR Texture\nMore Stuff at \nhttps://www.roblox.com/catalog?taxonomy=tZsUsd2BqGViQrJ9Vs3Wah&CreatorName=WICKED+Friends&CreatorType=Group&salesTypeFilter=1",
+   "thumb": true,
+   "n": 327,
+   "num": "G327",
+   "link": "https://www.roblox.com/catalog/134447013224214",
+   "ip": "OK"
+  },
+  {
+   "id": 76568064006058,
+   "name": "[Right] Ancient greek sculpture opening eye",
+   "creator": "Velvet EXE",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "sets",
+   "kws": [
+    "ancient greek village"
+   ],
+   "desc": "For more: https://www.roblox.com/catalog?Keyword=sculpture&taxonomy=tZsUsd2BqGViQrJ9Vs3Wah&CreatorName=Velvet+EXE&CreatorType=Group&salesTypeFilter=1",
+   "thumb": true,
+   "n": 328,
+   "num": "G328",
+   "link": "https://www.roblox.com/catalog/76568064006058",
+   "ip": "OK"
+  },
+  {
+   "id": 132144963921841,
+   "name": "Ancient Greek Athenian \"Satyr\" Aspis Shield",
+   "creator": "RichardEinherjar",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "sets",
+   "kws": [
+    "ancient greek village"
+   ],
+   "desc": "Want to see more shields like this? Visit my profile to view the full collection.\n\nEmbrace the untamed spirit of Dionysian myth with this Ancient Greek Satyr Aspis, a round shield inspired by black-fi",
+   "thumb": true,
+   "n": 329,
+   "num": "G329",
+   "link": "https://www.roblox.com/catalog/132144963921841",
+   "ip": "OK"
+  },
+  {
+   "id": 135596098200112,
+   "name": "[Left] Ancient greek sculpture eye",
+   "creator": "Velvet EXE",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "sets",
+   "kws": [
+    "ancient greek village"
+   ],
+   "desc": "For more: https://www.roblox.com/catalog?Keyword=sculpture&taxonomy=tZsUsd2BqGViQrJ9Vs3Wah&CreatorName=Velvet+EXE&CreatorType=Group&salesTypeFilter=1",
+   "thumb": true,
+   "n": 330,
+   "num": "G330",
+   "link": "https://www.roblox.com/catalog/135596098200112",
+   "ip": "OK"
+  },
+  {
+   "id": 76061240437350,
+   "name": "Ancient Greek Roman Silver Jewelry Headpiece",
+   "creator": "historics",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "sets",
+   "kws": [
+    "ancient greek village"
+   ],
+   "desc": "Created by Dhainty\n\nHistorics: https://www.roblox.com/catalog?Category=1&CreatorName=historics&CreatorType=Group&salesTypeFilter=1&SortType=3\n\nDhainty: https://www.roblox.com/catalog?Category=1&Creato",
+   "thumb": true,
+   "n": 331,
+   "num": "G331",
+   "link": "https://www.roblox.com/catalog/76061240437350",
+   "ip": "OK"
+  },
+  {
+   "id": 111669788304501,
+   "name": "Ancient Greek Spartan \"Lambda\" Sparta Aspis Shield",
+   "creator": "RichardEinherjar",
+   "kind": "catalog",
+   "cat": "back-accessory",
+   "group": "sets",
+   "kws": [
+    "ancient greek village"
+   ],
+   "desc": "Want to see more shields like this? Visit my profile to view the full collection.\n\nStand beneath the mark of the Lambda with this Spartan Aspis, a round shield inspired by the warriors of Lacedaemon a",
+   "thumb": true,
+   "n": 332,
+   "num": "G332",
+   "link": "https://www.roblox.com/catalog/111669788304501",
+   "ip": "OK"
+  },
+  {
+   "id": 120370085733875,
+   "name": "Ancient Greek King Diadem",
+   "creator": "AHumanOfChrist",
+   "kind": "catalog",
+   "cat": "hat",
+   "group": "sets",
+   "kws": [
+    "ancient greek village"
+   ],
+   "desc": "Royal Diadem symbolizing Ancient Greek Kingship.",
+   "thumb": true,
+   "n": 333,
+   "num": "G333",
+   "link": "https://www.roblox.com/catalog/120370085733875",
+   "ip": "OK"
+  },
+  {
+   "id": 10906090235,
+   "name": "Building",
+   "creator": "Relaxing Games \"By HydraRex17\"",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "greek amphitheater",
+    "greek theater"
+   ],
+   "desc": "Building for big Rocket and more decorations",
+   "ok": true,
+   "rig": "none",
+   "parts": 1463,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 334,
+   "num": "G334",
+   "link": "https://create.roblox.com/store/asset/10906090235",
+   "ip": "OK"
+  },
+  {
+   "id": 8796021824,
+   "name": "Park Model Repaint Of HN88's Zero Gravity",
+   "creator": "kaikonoALT",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "greek amphitheater"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 794,
+   "meshes": 36,
+   "scripts": 43,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 335,
+   "num": "G335",
+   "link": "https://create.roblox.com/store/asset/8796021824",
+   "ip": "OK"
+  },
+  {
+   "id": 154299431,
+   "name": "United States Federal Courthouse",
+   "creator": "rbx_lua",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "greek amphitheater"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 1277,
+   "meshes": 47,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 336,
+   "num": "G336",
+   "link": "https://create.roblox.com/store/asset/154299431",
+   "ip": "OK"
+  },
+  {
+   "id": 1056723446,
+   "name": "Top 10 Bestselling Audio in Jesus Christ",
+   "creator": "ClintonCosby",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "greek amphitheater"
+   ],
+   "desc": "Now that's scary-looking!",
+   "ok": true,
+   "rig": "none",
+   "parts": 172,
+   "meshes": 10,
+   "scripts": 11,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 337,
+   "num": "G337",
+   "link": "https://create.roblox.com/store/asset/1056723446",
+   "ip": "OK"
+  },
+  {
+   "id": 652906921,
+   "name": "Top 10 Bestselling Audio in Clinton Cosby",
+   "creator": "ClintonCosby",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "greek amphitheater"
+   ],
+   "desc": "Double-click the script that says \"Instructions\" to make Clinton Cosby.",
+   "ok": true,
+   "rig": "none",
+   "parts": 172,
+   "meshes": 10,
+   "scripts": 11,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 338,
+   "num": "G338",
+   "link": "https://create.roblox.com/store/asset/652906921",
+   "ip": "OK"
+  },
+  {
+   "id": 712925078,
+   "name": "Top 10 Bestselling Audio in Clinton Cosby 2.0",
+   "creator": "ClintonCosby",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "greek amphitheater"
+   ],
+   "desc": "Double-click the script that says \"Instructions\" to make Clinton Cosby 2.0.",
+   "ok": true,
+   "rig": "none",
+   "parts": 172,
+   "meshes": 10,
+   "scripts": 11,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 339,
+   "num": "G339",
+   "link": "https://create.roblox.com/store/asset/712925078",
+   "ip": "OK"
+  },
+  {
+   "id": 1079725844,
+   "name": "Top 10 Bestselling Audio in Light Blue-Major",
+   "creator": "ClintonCosby",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "greek amphitheater"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 172,
+   "meshes": 10,
+   "scripts": 11,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 340,
+   "num": "G340",
+   "link": "https://create.roblox.com/store/asset/1079725844",
+   "ip": "OK"
+  },
+  {
+   "id": 1093599714,
+   "name": "Top 10 Bestselling Audio is a Total Wreck",
+   "creator": "ClintonCosby",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "greek amphitheater"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 172,
+   "meshes": 10,
+   "scripts": 11,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 341,
+   "num": "G341",
+   "link": "https://create.roblox.com/store/asset/1093599714",
+   "ip": "OK"
+  },
+  {
+   "id": 118038867958756,
+   "name": "Bullring",
+   "creator": "cube3D",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "greek theater"
+   ],
+   "desc": "a stylized bullring",
+   "ok": true,
+   "rig": "none",
+   "parts": 55,
+   "meshes": 0,
+   "scripts": 3,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 342,
+   "num": "G342",
+   "link": "https://create.roblox.com/store/asset/118038867958756",
+   "ip": "OK"
+  },
+  {
+   "id": 81006639697888,
+   "name": "Roman Colosseum Kit | Arena, Gladiators & Chariot",
+   "creator": "Phantom25870",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "greek theater"
+   ],
+   "desc": "Are you not entertained? An ancient Roman colosseum with a sandy arena and cheer",
+   "rig": null,
+   "ok": false,
+   "why": "not downloadable ([{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}])",
+   "thumb": true,
+   "n": 343,
+   "num": "G343",
+   "link": "https://create.roblox.com/store/asset/81006639697888",
+   "ip": "OK"
+  },
+  {
+   "id": 399167661,
+   "name": "Bank",
+   "creator": "Eventive",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "greek theater"
+   ],
+   "desc": "-ORIGINAL-\r\nHere's a bank for you, use this in your \"city\" game, or Rob a Bank g",
+   "ok": true,
+   "rig": "none",
+   "parts": 301,
+   "meshes": 10,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 344,
+   "num": "G344",
+   "link": "https://create.roblox.com/store/asset/399167661",
+   "ip": "OK"
+  },
+  {
+   "id": 433434121,
+   "name": "For Percy Jackson",
+   "creator": "BOSSOFTHEWORLD90",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "greek theater"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 7333,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 345,
+   "num": "G345",
+   "link": "https://create.roblox.com/store/asset/433434121",
+   "ip": "IP-RED"
+  },
+  {
+   "id": 2858677739,
+   "name": "Athenian Temple",
+   "creator": "Firetachikes",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "greek theater"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 1879,
+   "meshes": 0,
+   "scripts": 6,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 346,
+   "num": "G346",
+   "link": "https://create.roblox.com/store/asset/2858677739",
+   "ip": "OK"
+  },
+  {
+   "id": 10520230719,
+   "name": "Temple of Kitacus",
+   "creator": "LordKiticusGore",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "greek theater"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "R6",
+   "parts": 605,
+   "meshes": 3,
+   "scripts": 0,
+   "humanoid": false,
+   "face": true,
+   "why": null,
+   "thumb": true,
+   "n": 347,
+   "num": "G347",
+   "link": "https://create.roblox.com/store/asset/10520230719",
+   "ip": "OK"
+  },
+  {
+   "id": 18199665,
+   "name": "Somthing (Click and find out)",
+   "creator": "justin1234",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "greek theater"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 81,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 348,
+   "num": "G348",
+   "link": "https://create.roblox.com/store/asset/18199665",
+   "ip": "OK"
+  },
+  {
+   "id": 74502352524154,
+   "name": "60 Greek Temple Props Pack - Low Poly Myth Ruins",
+   "creator": "Alex1460",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "greek temple"
+   ],
+   "desc": "60 low poly Greek temple props for mythology, adventure and obby games.\nTemple: ",
+   "rig": null,
+   "ok": false,
+   "why": "not downloadable ([{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}])",
+   "thumb": true,
+   "n": 349,
+   "num": "G349",
+   "link": "https://create.roblox.com/store/asset/74502352524154",
+   "ip": "OK"
+  },
+  {
+   "id": 158737599,
+   "name": "Greek Temple",
+   "creator": "SmilingGalactic",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "greek temple"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 89,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 350,
+   "num": "G350",
+   "link": "https://create.roblox.com/store/asset/158737599",
+   "ip": "OK"
+  },
+  {
+   "id": 81233438146308,
+   "name": "greece temple",
+   "creator": "Oskibib_Original",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "greek temple"
+   ],
+   "desc": "cyfcio the worst developer",
+   "ok": true,
+   "rig": "none",
+   "parts": 2412,
+   "meshes": 1962,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 351,
+   "num": "G351",
+   "link": "https://create.roblox.com/store/asset/81233438146308",
+   "ip": "OK"
+  },
+  {
+   "id": 7450113531,
+   "name": "Greek Temple",
+   "creator": "MrPenguix",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "greek temple"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 516,
+   "meshes": 277,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 352,
+   "num": "G352",
+   "link": "https://create.roblox.com/store/asset/7450113531",
+   "ip": "OK"
+  },
+  {
+   "id": 4001679610,
+   "name": "Greek Temple",
+   "creator": "poptropicadunn",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "greek temple"
+   ],
+   "desc": "This is a cool (in my opinion)  greek temple. You can resize and furnish as you'",
+   "ok": true,
+   "rig": "none",
+   "parts": 32348,
+   "meshes": 35,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 353,
+   "num": "G353",
+   "link": "https://create.roblox.com/store/asset/4001679610",
+   "ip": "OK"
+  },
+  {
+   "id": 2691942873,
+   "name": "Greek Temple",
+   "creator": "RoundedSquares",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "greek temple"
+   ],
+   "desc": "I don't have any use for this anymore so have fun.",
+   "ok": true,
+   "rig": "none",
+   "parts": 2527,
+   "meshes": 8,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 354,
+   "num": "G354",
+   "link": "https://create.roblox.com/store/asset/2691942873",
+   "ip": "OK"
+  },
+  {
+   "id": 90576951069218,
+   "name": "uk MTB freeride DH Bike Duncon Agora",
+   "creator": "Dufix168",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "agora"
+   ],
+   "desc": "Duncon DH Bike",
+   "ok": true,
+   "rig": "none",
+   "parts": 22,
+   "meshes": 18,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 355,
+   "num": "G355",
+   "link": "https://create.roblox.com/store/asset/90576951069218",
+   "ip": "OK"
+  },
+  {
+   "id": 88143699880994,
+   "name": "Agora",
+   "creator": "IWXVL",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "agora"
+   ],
+   "desc": "Agora",
+   "ok": true,
+   "rig": "R6",
+   "parts": 39,
+   "meshes": 10,
+   "scripts": 12,
+   "humanoid": true,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 356,
+   "num": "G356",
+   "link": "https://create.roblox.com/store/asset/88143699880994",
+   "ip": "OK"
+  },
+  {
+   "id": 123845011600987,
+   "name": "Irisbus Agora Fénybusz",
+   "creator": "Escalus89",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "agora"
+   ],
+   "desc": "Ez egy fénybusz",
+   "ok": true,
+   "rig": "none",
+   "parts": 585,
+   "meshes": 5,
+   "scripts": 53,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 357,
+   "num": "G357",
+   "link": "https://create.roblox.com/store/asset/123845011600987",
+   "ip": "OK"
+  },
+  {
+   "id": 98513896039216,
+   "name": "uk MTB freeride DH Bike Duncon Agora",
+   "creator": "RobloxUser_MPK54",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "agora"
+   ],
+   "desc": "Duncon DH Bike",
+   "ok": true,
+   "rig": "none",
+   "parts": 22,
+   "meshes": 18,
+   "scripts": 6,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 358,
+   "num": "G358",
+   "link": "https://create.roblox.com/store/asset/98513896039216",
+   "ip": "OK"
+  },
+  {
+   "id": 110604221596859,
+   "name": "Uk MTB Freeride DH Bike Duncon Agora Mesh Bikes",
+   "creator": "Remetedu976",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "agora"
+   ],
+   "desc": "uk MTB freeride DH Bike Duncon Agora\n22 parts, 18 meshes, about 10 x 6.1 x 3.8 s",
+   "ok": true,
+   "rig": "none",
+   "parts": 22,
+   "meshes": 18,
+   "scripts": 2,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 359,
+   "num": "G359",
+   "link": "https://create.roblox.com/store/asset/110604221596859",
+   "ip": "OK"
+  },
+  {
+   "id": 113667316700789,
+   "name": "chora agora e chora depois",
+   "creator": "w3q0c",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "agora"
+   ],
+   "desc": "chora agora e chora depois",
+   "ok": true,
+   "rig": "none",
+   "parts": 367,
+   "meshes": 280,
+   "scripts": 58,
+   "humanoid": true,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 360,
+   "num": "G360",
+   "link": "https://create.roblox.com/store/asset/113667316700789",
+   "ip": "OK"
+  },
+  {
+   "id": 431746812,
+   "name": "Irisbus Agora L GNV €3 (Read desc)",
+   "creator": "fast_train",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "agora"
+   ],
+   "desc": "(Turn off pgs)\r\n\r\nOk so\r\n\r\nIt's not a \"serious\" build\r\nI freed it because why no",
+   "ok": true,
+   "rig": "none",
+   "parts": 466,
+   "meshes": 0,
+   "scripts": 12,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 361,
+   "num": "G361",
+   "link": "https://create.roblox.com/store/asset/431746812",
+   "ip": "OK"
+  },
+  {
+   "id": 13019763164,
+   "name": "Agora?",
+   "creator": "BernardoDMPS3103",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "agora"
+   ],
+   "desc": "CAPYBARAAAAAAA",
+   "ok": true,
+   "rig": "none",
+   "parts": 0,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 362,
+   "num": "G362",
+   "link": "https://create.roblox.com/store/asset/13019763164",
+   "ip": "OK"
+  },
+  {
+   "id": 132643782256067,
+   "name": "Broken Pillar Marble Column Ruin Decor Ancient",
+   "creator": "Content Deleted - 158552482",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "marble columns"
+   ],
+   "desc": "Broken pillar\n24 parts, about 15 x 16 x 7 studs. No scripts.\n\nbroken pillar, pil",
+   "ok": true,
+   "rig": "none",
+   "parts": 24,
+   "meshes": 0,
+   "scripts": 4,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 363,
+   "num": "G363",
+   "link": "https://create.roblox.com/store/asset/132643782256067",
+   "ip": "OK"
+  },
+  {
+   "id": 15775741360,
+   "name": "Marble Column",
+   "creator": "Carpnotcapy",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "marble columns"
+   ],
+   "desc": "Just A Marble Column :).",
+   "ok": true,
+   "rig": "none",
+   "parts": 19,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 364,
+   "num": "G364",
+   "link": "https://create.roblox.com/store/asset/15775741360",
+   "ip": "OK"
+  },
+  {
+   "id": 273807427,
+   "name": "Marble Column",
+   "creator": "Ventoxify",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "marble columns"
+   ],
+   "desc": "A cool marbue column",
+   "ok": true,
+   "rig": "none",
+   "parts": 79,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 365,
+   "num": "G365",
+   "link": "https://create.roblox.com/store/asset/273807427",
+   "ip": "OK"
+  },
+  {
+   "id": 3504871832,
+   "name": "Marble Column",
+   "creator": "redpotato86",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "marble columns"
+   ],
+   "desc": "Marble Column",
+   "ok": true,
+   "rig": "none",
+   "parts": 15,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 366,
+   "num": "G366",
+   "link": "https://create.roblox.com/store/asset/3504871832",
+   "ip": "OK"
+  },
+  {
+   "id": 2149773567,
+   "name": "marble column",
+   "creator": "outF0XXd",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "marble columns"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 35,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 367,
+   "num": "G367",
+   "link": "https://create.roblox.com/store/asset/2149773567",
+   "ip": "OK"
+  },
+  {
+   "id": 159475456,
+   "name": "Marble Column",
+   "creator": "hetebro",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "marble columns"
+   ],
+   "desc": "A beautiful marble column crafted by a random French mason and made for the most",
+   "ok": true,
+   "rig": "none",
+   "parts": 7,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 368,
+   "num": "G368",
+   "link": "https://create.roblox.com/store/asset/159475456",
+   "ip": "OK"
+  },
+  {
+   "id": 4817234355,
+   "name": "Marble Column",
+   "creator": "ilove_oxygen",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "marble columns"
+   ],
+   "desc": "I like gothic styled building, do you?\n\n-Column model by me, of course, but I di",
+   "ok": true,
+   "rig": "none",
+   "parts": 9,
+   "meshes": 6,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 369,
+   "num": "G369",
+   "link": "https://create.roblox.com/store/asset/4817234355",
+   "ip": "OK"
+  },
+  {
+   "id": 139189642,
+   "name": "Marble Column",
+   "creator": "hetebro",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "marble columns"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 18,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 370,
+   "num": "G370",
+   "link": "https://create.roblox.com/store/asset/139189642",
+   "ip": "OK"
+  },
+  {
+   "id": 15507301964,
+   "name": "MAPA CSGO MODIFIICADO",
+   "creator": "Jexemie",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "ancient greek village"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 3153,
+   "meshes": 346,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 371,
+   "num": "G371",
+   "link": "https://create.roblox.com/store/asset/15507301964",
+   "ip": "OK"
+  },
+  {
+   "id": 137340411498225,
+   "name": "Greek Island Map | Village, Harbor & Temple",
+   "creator": "Phantom25870",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "ancient greek village"
+   ],
+   "desc": "A 440 x 440 Greek island for roleplay, vacation and hangout games. 🇬🇷🏝️⛵\n\nWHI",
+   "rig": null,
+   "ok": false,
+   "why": "not downloadable ([{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}])",
+   "thumb": true,
+   "n": 372,
+   "num": "G372",
+   "link": "https://create.roblox.com/store/asset/137340411498225",
+   "ip": "OK"
+  },
+  {
+   "id": 2120215486,
+   "name": "CsGo Map",
+   "creator": "bandmanbenny",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "ancient greek village"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 3138,
+   "meshes": 346,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 373,
+   "num": "G373",
+   "link": "https://create.roblox.com/store/asset/2120215486",
+   "ip": "OK"
+  },
+  {
+   "id": 985587625,
+   "name": "Counter Strike Map |De_dust",
+   "creator": "polikujm001",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "ancient greek village"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 3138,
+   "meshes": 346,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 374,
+   "num": "G374",
+   "link": "https://create.roblox.com/store/asset/985587625",
+   "ip": "OK"
+  },
+  {
+   "id": 240338633,
+   "name": "CS:GO - Dust 2",
+   "creator": "BassBringer",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "ancient greek village"
+   ],
+   "desc": "Here you go, free!",
+   "ok": true,
+   "rig": "none",
+   "parts": 3138,
+   "meshes": 346,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 375,
+   "num": "G375",
+   "link": "https://create.roblox.com/store/asset/240338633",
+   "ip": "OK"
+  },
+  {
+   "id": 8727582483,
+   "name": "CS:GO map",
+   "creator": "GhostGamerY0T",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "ancient greek village"
+   ],
+   "desc": "",
+   "ok": true,
+   "rig": "none",
+   "parts": 3138,
+   "meshes": 346,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 376,
+   "num": "G376",
+   "link": "https://create.roblox.com/store/asset/8727582483",
+   "ip": "OK"
+  },
+  {
+   "id": 8278510836,
+   "name": "Model",
+   "creator": "captncutlass",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "ancient greek village"
+   ],
+   "desc": "For the panda guy",
+   "ok": true,
+   "rig": "none",
+   "parts": 700,
+   "meshes": 0,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 377,
+   "num": "G377",
+   "link": "https://create.roblox.com/store/asset/8278510836",
+   "ip": "OK"
+  },
+  {
+   "id": 6207313378,
+   "name": "CS:GO map (Complete)",
+   "creator": "Prislake",
+   "kind": "model",
+   "group": "sets",
+   "kws": [
+    "ancient greek village"
+   ],
+   "desc": "A",
+   "ok": true,
+   "rig": "none",
+   "parts": 3138,
+   "meshes": 346,
+   "scripts": 0,
+   "humanoid": false,
+   "face": false,
+   "why": null,
+   "thumb": true,
+   "n": 378,
+   "num": "G378",
+   "link": "https://create.roblox.com/store/asset/6207313378",
+   "ip": "OK"
+  }
+ ]
+}
