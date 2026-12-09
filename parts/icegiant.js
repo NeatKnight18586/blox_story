@@ -165,6 +165,7 @@ export function buildIceGiant({P, gltf, tex, pine, standIn}, {M = null} = {}) {
   root.traverse(o => { if (o.isMesh || o.isSprite) { o.userData.live = true; o.castShadow = false; } });
 
   // animation: one AnimationMixer, ONE clip at a time, time set absolutely (stateless in t); the hunch + grip are layered on top
+  const invBase = body.skeleton.boneInverses.map(m => m.clone());   // look-dev 4: P.boneScale scales a bone's geometry through its inverse
   const bind0 = []; model.traverse(o => { if (o.isBone) bind0.push([o, o.position.clone(), o.quaternion.clone(), o.scale.clone()]); });   // restored before every pose (the clip may not key every bone)
   // clips sampled DIRECTLY (interpolant.evaluate(t) per track → bone): stateless in t (an AnimationMixer skips unchanged values, which a reset to bind would lose)
   const clips = Object.fromEntries(P.anims.map(n => { const c = gltf.animations.find(a => a.name === n); return [n, c.tracks.map(tr => { const pn = T.PropertyBinding.parseTrackName(tr.name), node = T.PropertyBinding.findNode(model, pn.nodeName); return node ? {node, prop: pn.propertyName, it: tr.createInterpolant(), dur: c.duration} : null; }).filter(Boolean)]; }));
@@ -181,11 +182,13 @@ export function buildIceGiant({P, gltf, tex, pine, standIn}, {M = null} = {}) {
     root.updateMatrixWorld(true); rotateWorld(bones.head, [1, 0, 0], k * Po.headPitch * D2R); root.updateMatrixWorld(true);
     const hw = toModel(wpos(bones.head)).add(new T.Vector3(...Po.headDrop)), nl = bones.head.parent.worldToLocal(toWorld(hw)); bones.head.position.copy(nl);
     for (const s of ['L', 'R']) for (const n of ['upperhand', 'arm']) bones[n + '.' + s].scale.set(1, Po.armScale, 1);
-    // BONE SCALES (opt-in P.boneScale, look-dev 4 GIANT PROPORTIONS): {bone: [sx, sy, sz]} in the bone's own axes (y = along the bone),
-    // multiplied onto the pose scale; each scaled bone's direct child BONES get the inverse (a scale does not leak down the chain; the
-    // stone head, peaks and snow lumps parented to a scaled bone follow it). Listed parent → child so compensation composes.
-    if (P.boneScale) { for (const [n, sc] of Object.entries(P.boneScale)) { const b = bones[n]; if (!b) throw Error('ice giant: boneScale: no bone ' + n); b.scale.multiply(new T.Vector3(...sc));
-        for (const c of b.children) if (c.isBone) c.scale.divide(new T.Vector3(...sc)); } }
+    // BONE SCALES (opt-in P.boneScale, look-dev 4 GIANT PROPORTIONS): {bone: [sx, sy, sz]} in the bone's own frame (y = along the bone).
+    // The bone's SKINNED GEOMETRY scales about its joint (bone-inverse × S, so nothing leaks down the chain), its child joints move with it
+    // (child position × S: a length scale moves the next joint) and what rides on it (shoulder peaks, snow lumps: non-bone children) is
+    // scaled with it (matrix = S × base). Bones not listed: unchanged.
+    if (P.boneScale) { const sk = body.skeleton; for (const [n, sc] of Object.entries(P.boneScale)) { const b = bones[n]; if (!b) throw Error('ice giant: boneScale: no bone ' + n); const i = sk.bones.indexOf(b), S4 = new T.Matrix4().makeScale(...sc);
+        if (i >= 0) sk.boneInverses[i].copy(invBase[i]).premultiply(S4);
+        for (const c of b.children) { if (c.isBone) c.position.multiply(new T.Vector3(...sc)); else { c.userData.m0 ??= c.matrix.clone(); c.matrixAutoUpdate = false; c.matrix.copy(c.userData.m0).premultiply(S4); } } } }
     root.updateMatrixWorld(true); }
   function grip(G) { for (const [s, side] of [[1, 'L'], [-1, 'R']]) { const tgt = G[side]; if (!tgt) continue; const A = bones['upperhand.' + side], B = bones['arm.' + side], C = bones['indexf1.' + side];
       const a = toModel(wpos(A)), b = toModel(wpos(B)), c = toModel(wpos(C)), l1 = a.distanceTo(b), l2 = b.distanceTo(c), pole = G.pole ? [s * G.pole[0], G.pole[1], G.pole[2]] : [s * (a.x + 2), a.y - 1, a.z - 2];
@@ -204,6 +207,7 @@ export function buildIceGiant({P, gltf, tex, pine, standIn}, {M = null} = {}) {
   function setState({anim = 'idle', t = 0, face: f = 'neutral', grip: G = null, rest = false} = {}) {
     if (!clips[anim]) throw Error('ice giant: no clip ' + anim + ' (idle | walk | flinch only)');
     for (const [o, p, qq, sc] of bind0) { o.position.copy(p); o.quaternion.copy(qq); o.scale.copy(sc); }
+    if (P.boneScale) body.skeleton.boneInverses.forEach((m, i) => m.copy(invBase[i]));
     if (!rest) sample(anim, t); root.updateMatrixWorld(true); hunch(rest); if (G) grip(G);
     setFace(typeof f === 'string' ? P.faces[f === 'smile' ? 'kind' : f] : f); root.updateMatrixWorld(true); }
   setState();

@@ -114,6 +114,63 @@
     "footL": 1.572,
     "reach": -1.246
    }
+  },
+  "R2": {
+   "P1": {
+    "headsTall": 8.192,
+    "pass": true
+   },
+   "P2": {
+    "skullTop": 4.244,
+    "shoulderTop": 5.325,
+    "overH": -1.602,
+    "pass": true
+   },
+   "P3": {
+    "shoulderPerHead": 4.325,
+    "shoulderPerHip": 1.872,
+    "chestPerHip": 1.476,
+    "pass": true
+   },
+   "P4": {
+    "hipPerH": 0.442,
+    "legPerArm": 0.606,
+    "pass": false
+   },
+   "P5": {
+    "handL_h": 5.071,
+    "handW_h": 2.504,
+    "pass": true
+   },
+   "P6": {
+    "footL_h": 2.328,
+    "pass": true
+   },
+   "P7": {
+    "reachPerH": -0.2,
+    "pass": true
+   },
+   "passed": 6,
+   "raw": {
+    "h": 0.675,
+    "H": 5.53,
+    "floor": -0.205,
+    "skullTop": 4.244,
+    "shoulderTop": 5.325,
+    "headW": 0.869,
+    "shoulderW": 3.759,
+    "hipW": 2.008,
+    "chestD": 2.499,
+    "hipD": 1.693,
+    "hipJ": 2.442,
+    "upperArmT": 1.451,
+    "thighT": 0.662,
+    "shinT": 1.096,
+    "handL": 3.423,
+    "handW": 1.69,
+    "footL": 1.572,
+    "reach": -1.105
+   }
   }
  }
 }
