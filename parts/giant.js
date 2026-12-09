@@ -7,6 +7,8 @@
 // Pure part (Node-testable): GIANT, giantScale, palmCheck, mistLayout, twoBoneElbow. Render part (three): createGiant(T, gltf, {patch}) →
 //   {group, height, setVariant(name), bones, bone(name), aimBone, armIK, curlFingers, palm(side), mist(camera), shadowOnly(on), meshes}.
 
+import {dressV2} from './giant2.js';
+
 export const GIANT = {
   height: 330,          // studs, head top to feet (the palm must be ≥ palmK × the kid: 6 × 5.2 = 31.2 studs; the MakeHuman hand is ~9.8 % of the height → giant ≥ ~320)
   kidH: 5.2, palmK: 6,  // engine/look5.js R6P.H = the R6 kid height
@@ -40,7 +42,7 @@ export function twoBoneElbow(S, a, b, P, pole) {
 }
 
 // ---- render part (three) ------------------------------------------------------------------------------------------------------------------------------------------
-export function createGiant(T, gltf, {patch = m => m, G = GIANT} = {}) {
+export function createGiant(T, gltf, {patch = m => m, G = GIANT, bark = null} = {}) {
   const root = gltf.scene, group = new T.Group(); group.name = 'giant'; group.add(root);
   // three's GLTFLoader sanitises node names (PropertyBinding: '.', ':', '/', '[', ']' dropped: 'hand.L' → 'handL'), so bones are keyed by the normalised name
   const key = n => String(n).replace(/[\[\]\.:\/\s]/g, ''), meshes = [], bonesRaw = new Map(); let skel = null;
@@ -114,6 +116,8 @@ export function createGiant(T, gltf, {patch = m => m, G = GIANT} = {}) {
       m.position.copy(p).addScaledVector(out, c.push * G.height).add(new T.Vector3(Math.cos(c.phase), Math.sin(c.phase) * .6, 0).multiplyScalar(sz * .25)); m.scale.set(sz * 1.6, sz, 1); m.lookAt(cp); m.rotateZ(c.phase); } }
   // the shadow use: the giant is drawn only into the sun's shadow map (camera layers exclude it)
   function shadowOnly(on, light = null) { const L = on ? G.shadowLayer : 0; group.traverse(o => o.layers.set(L)); if (light) light.shadow.camera.layers.enable(G.shadowLayer); }
+  const out = {group, height: G.height, bones, bone: n => bones.get(n), setVariant, aimBone, armIK, palmTo, curlFingers, palm, pose, resetPose, mist, cards, shadowOnly, meshes, report, skeleton: skel};
+  if (G.v2) return dressV2(T, out, {G, patch, bark, bonesRaw, rest, W, rotateWorld});
   setVariant(G.variants[0]);
   return {group, height: G.height, bones, bone: n => bones.get(n), setVariant, aimBone, armIK, palmTo, curlFingers, palm, pose, resetPose, mist, cards, shadowOnly, meshes, report, skeleton: skel};
 }

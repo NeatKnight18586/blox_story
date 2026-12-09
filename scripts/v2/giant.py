@@ -40,7 +40,7 @@ PICK = {'skin': [r'^old_(caucasian|lightskinned|light)_male\b', r'^old_[a-z]+_ma
 # v2: a muscular labourer (macros), the weathered face on EVERY variant (BASE2: a big crooked nose broken long ago, deep-set eyes, one lid lower), 3 variants
 # that differ at a glance in silhouette (nose + brow; the beard shape is the kit's hair cards), and a second body take (bodyB morph: broader, leaner)
 MACROS2 = {'gender': 1.0, 'age': .92, 'muscle': .92, 'weight': .62, 'height': .5, 'proportions': .42, 'race': {'caucasian': .55, 'asian': .2, 'african': .25}}
-MACROS2B = {**MACROS2, 'muscle': 1.0, 'weight': .5, 'proportions': .62}
+MACROS2B = {**MACROS2, 'muscle': .7, 'weight': 1.0, 'proportions': .25}   # take B: stocky + heavy (barrel chest, thick waist); take A: the lean muscular labourer
 BASE2 = {'nose/*nose-hump-incr*': 1.0, 'nose/*nose-trans-in*|nose/*nose-trans-out*': .6, 'nose/*nose-septumangle-decr*|nose/*nose-septumangle-incr*': .9, 'nose/*nose-scale-vert-incr*': .5,
          'nose/*nose-volume-incr*|nose/*nose-scale-depth-incr*': .7, 'eyes/*r-eye-height1-decr*|eyes/*r-eye-height2-decr*': .9, 'eyes/*l-eye-push1-in*|eyes/*eye-push1-in*': .7,
          'eyes/*r-eye-push1-in*': .7, 'eyebrows/*eyebrows-trans-forward*|forehead/*forehead-trans-forward*': .7, 'cheek/*cheek-bones-incr*': .3, 'chin/*chin-prominent-incr*|chin/*chin-jutting*': .25}
