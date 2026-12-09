@@ -42,8 +42,10 @@ export function twoBoneElbow(S, a, b, P, pole) {
 // ---- render part (three) ------------------------------------------------------------------------------------------------------------------------------------------
 export function createGiant(T, gltf, {patch = m => m, G = GIANT} = {}) {
   const root = gltf.scene, group = new T.Group(); group.name = 'giant'; group.add(root);
-  const meshes = [], bones = new Map(); let skel = null;
-  root.traverse(o => { if (o.isBone) bones.set(o.name, o); if (o.isMesh) { meshes.push(o); o.frustumCulled = false; o.castShadow = o.receiveShadow = true; if (o.skeleton) skel = o.skeleton; } });
+  // three's GLTFLoader sanitises node names (PropertyBinding: '.', ':', '/', '[', ']' dropped: 'hand.L' → 'handL'), so bones are keyed by the normalised name
+  const key = n => String(n).replace(/[\[\]\.:\/\s]/g, ''), meshes = [], bonesRaw = new Map(); let skel = null;
+  root.traverse(o => { if (o.isBone) bonesRaw.set(key(o.name), o); if (o.isMesh) { meshes.push(o); o.frustumCulled = false; o.castShadow = o.receiveShadow = true; if (o.skeleton) skel = o.skeleton; } });
+  const bones = {get: n => bonesRaw.get(key(n)), has: n => bonesRaw.has(key(n)), get size() { return bonesRaw.size; }, entries: () => bonesRaw.entries(), [Symbol.iterator]: () => bonesRaw.entries()};
   const need = ['hand.L', 'hand.R', 'upperarm01.L', 'upperarm01.R', 'lowerarm01.L', 'lowerarm01.R', 'head', 'jaw', 'finger3-1.R', 'finger3-3.R'];
   const missing = need.filter(n => !bones.has(n)); if (missing.length) throw new Error('giant: bones missing in the GLB: ' + missing.join(', '));
   // scale to GIANT.height (raw = the bind-pose bounding box)
@@ -66,13 +68,13 @@ export function createGiant(T, gltf, {patch = m => m, G = GIANT} = {}) {
   const missV = G.variants.filter(v => !report.morphs.includes(v)); if (missV.length) throw new Error('giant: face variants missing in the GLB: ' + missV.join(', '));
   function setVariant(name) { for (const m of meshes) if (m.morphTargetDictionary) for (const [n, i] of Object.entries(m.morphTargetDictionary)) m.morphTargetInfluences[i] = n === name ? 1 : 0; }
   // ---- posing (generic, axis-free): bones are turned in WORLD space so their head → child-head direction points where asked; works for any bone roll
-  const rest = new Map(); for (const [n, b] of bones) rest.set(n, b.quaternion.clone());
+  const rest = new Map(); for (const [n, b] of bonesRaw) rest.set(n, b.quaternion.clone());
   const W = o => o.getWorldPosition(new T.Vector3()), WQ = o => o.getWorldQuaternion(new T.Quaternion());
   const childOf = (b, prefer) => (prefer && bones.get(prefer)) || b.children.find(c => c.isBone) || null;
   function rotateWorld(b, q) { const pq = b.parent ? WQ(b.parent) : new T.Quaternion(), wq = WQ(b); b.quaternion.copy(pq.clone().invert().multiply(q).multiply(wq)); b.updateMatrixWorld(true); }
   function aimBone(name, target, childName = null) { const b = bones.get(name), c = childOf(b, childName); if (!c) return; group.updateMatrixWorld(true); const p = W(b), d0 = W(c).sub(p).normalize(), d1 = target.clone().sub(p).normalize(); rotateWorld(b, new T.Quaternion().setFromUnitVectors(d0, d1)); }
   const local = (v) => group.localToWorld(new T.Vector3(v[0] * G.height, v[1] * G.height, v[2] * G.height));
-  function resetPose() { for (const [n, b] of bones) b.quaternion.copy(rest.get(n)); group.updateMatrixWorld(true); }
+  function resetPose() { for (const [n, b] of bonesRaw) b.quaternion.copy(rest.get(n)); group.updateMatrixWorld(true); }
   // palm normal in the hand's frame, captured at rest: the A-pose palms face the body midline (MakeHuman rest) → normal = toward x = 0 in the giant's frame
   const palmLocal = {}; for (const s of ['L', 'R']) { group.updateMatrixWorld(true); const h = bones.get('hand.' + s), hp = group.worldToLocal(W(h)), toMid = group.localToWorld(new T.Vector3(-hp.x, 0, 0)).sub(group.localToWorld(new T.Vector3(0, 0, 0))).normalize();
     palmLocal[s] = toMid.applyQuaternion(WQ(h).invert()); }

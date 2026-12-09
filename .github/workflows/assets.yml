@@ -258,7 +258,7 @@ jobs:
           bash scripts/v2/giant-setup.sh renders/cache/rig1 2>&1 | tee review/last-floor/giant-setup.txt
           . renders/cache/rig1/env.sh; echo "BLENDER=$BLENDER" >> "$GITHUB_ENV"
           "$BLENDER" -b --command extension install-file -r user_default -e "$MPFB_ZIP" 2>&1 | tail -5 | tee -a review/last-floor/giant-setup.txt
-          "$BLENDER" -b --python scripts/v2/giant.py -- assets/creatures/giant/giant.glb review/last-floor/giant.json --pack "$PACK" 2>&1 | grep -E "^GIANT|Error|error|Traceback" | tail -60 | tee review/last-floor/giant-log.txt || true
+          "$BLENDER" -b --python scripts/v2/giant.py -- assets/creatures/giant/giant.glb review/last-floor/giant.json --pack "$PACK" --mpfb-license "$MPFB_LIC" 2>&1 | grep -E "^GIANT|Error|error|Traceback" | tail -60 | tee review/last-floor/giant-log.txt || true
           python3 scripts/v2/giant-licenses.py review/last-floor/giant.json assets/LICENSES.md
           python3 -c "import json; r=json.load(open('review/last-floor/giant.json')); print('giant pass', r['pass'], r['fails']); exit(0 if r['pass'] else 1)"
       - name: RIG-1 look-dev sheet (beanstalk + giant + hero R6, look5, lookmetrics + visibility gate per tile)

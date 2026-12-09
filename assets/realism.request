@@ -1,1 +1,1 @@
-rig1 giantonly  # RIG-1 run 2: the cloud giant GLB + report (env from the setup step sourced in-step)
+rig1 giantonly  # RIG-1 run 3: MPFB 2.0.18 pack install (check + extract), its LICENSE.ASSETS.md from the same release tag

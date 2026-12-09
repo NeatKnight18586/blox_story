@@ -1,7 +1,7 @@
 # scripts/v2/giant.py — RIG-1 CLOUD GIANT (THE LAST FLOOR): generated ONCE on the farm (assets.yml request word `rig1`) with MPFB 2 (MakeHuman for Blender,
 # Blender ≥ 4.2 LTS) from CC0 MakeHuman assets only, exported as ONE GLB: the elderly giant + the MakeHuman default skeleton (163 bones: fingers + face
 # rig: jaw, eyes, lids/levators, orbicularis, tongue) + 3 face variants as morph targets (faceA / faceB / faceC) + a soft grey beard (shell layers).
-#   blender -b --python scripts/v2/giant.py -- <out.glb> <report.json> --pack <makehuman_system_assets_cc0.zip> [--module bl_ext.user_default.mpfb]
+#   blender -b --python scripts/v2/giant.py -- <out.glb> <report.json> --pack <makehuman_system_assets_cc0.zip> [--module bl_ext.user_default.mpfb] [--mpfb-license <LICENSE.ASSETS.md of that MPFB release tag>]
 # LICENCES (owner rule, hard FAIL): every asset file used (skin, eyes, eyebrows, eyelashes, hair, targets, rig) is checked: its own `license` line if it has
 # one (MakeHuman .mhclo / .mhmat carry one), else the licence of the pack / MPFB data it came from. Anything that is not CC0 FAILS naming the file; the report
 # lists every asset + licence (copied into assets/LICENSES.md by the workflow). MPFB's own data (base mesh, targets, rigs) = LICENSE.ASSETS.md = CC0 1.0.
@@ -15,7 +15,7 @@ from mathutils import Vector, kdtree
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 OUT, REPORT = argv[0], argv[1]
 opt = lambda k, d=None: argv[argv.index(k) + 1] if k in argv else d
-PACK, MODULE = opt('--pack'), opt('--module', 'bl_ext.user_default.mpfb')
+PACK, MODULE, MPFB_LICFILE = opt('--pack'), opt('--module', 'bl_ext.user_default.mpfb'), opt('--mpfb-license')
 R = {'blender': bpy.app.version_string, 'module': MODULE, 'pack': PACK and os.path.basename(PACK), 'assets': [], 'fails': [], 'steps': []}
 
 def save():
@@ -72,18 +72,30 @@ try:
     HumanService = S('humanservice').HumanService; TargetService = S('targetservice').TargetService; AssetService = S('assetservice').AssetService
     LocationService = S('locationservice').LocationService
     mf = os.path.join(os.path.dirname(importlib.import_module(MODULE).__file__), 'blender_manifest.toml')
-    R['mpfb'] = re.search(r'version\s*=\s*"([^"]+)"', open(mf).read()).group(1) if os.path.exists(mf) else '?'
+    R['mpfb'] = re.search(r'^version\s*=\s*"([^"]+)"', open(mf).read(), re.M).group(1) if os.path.exists(mf) else '?'
     USER = LocationService.get_user_data(); DATA = LocationService.get_mpfb_data(); step(f'MPFB {R["mpfb"]} user data {USER}')
-    lic_assets = os.path.join(os.path.dirname(DATA), 'LICENSE.ASSETS.md')
-    MPFB_LIC = 'CC0 1.0 (MPFB LICENSE.ASSETS.md)' if os.path.exists(lic_assets) and 'CC0' in open(lic_assets).read(400) else None
-    if not MPFB_LIC: fail('MPFB LICENSE.ASSETS.md (CC0) not found next to the data dir: ' + lic_assets)
+    # MPFB's own data (base mesh, targets, rigs) is licensed by LICENSE.ASSETS.md; the extension zip does not ship it, so the farm setup fetches it from the
+    # repository at the SAME release tag (giant-setup.sh) and passes it here; either copy must say CC0
+    cands = [os.path.join(os.path.dirname(DATA), 'LICENSE.ASSETS.md'), os.path.join(os.path.dirname(os.path.dirname(DATA)), 'LICENSE.ASSETS.md')] + ([MPFB_LICFILE] if MPFB_LICFILE else [])
+    lic_assets = next((c for c in cands if c and os.path.exists(c)), None); R['mpfbLicenseFile'] = lic_assets
+    MPFB_LIC = f'CC0 1.0 (MPFB {R["mpfb"]} LICENSE.ASSETS.md)' if lic_assets and 'CC0' in open(lic_assets).read(400) else None
+    if not MPFB_LIC: fail('MPFB LICENSE.ASSETS.md (CC0) not found or not CC0: ' + ', '.join(str(c) for c in cands))
     MPFB_LIC = MPFB_LIC or 'unknown'
 
     # ---- the CC0 system asset pack (never the CC-BY one) -------------------------------------------------------------------------------------------------------
     if not PACK or not os.path.exists(PACK): fail('makehuman system assets CC0 pack zip missing: ' + str(PACK)); raise SystemExit
     if not re.search(r'cc0', os.path.basename(PACK), re.I): fail('pack is not the CC0 pack: ' + os.path.basename(PACK)); raise SystemExit
     zinfo = zipfile.ZipFile(PACK).namelist(); R['packFiles'] = len(zinfo)
-    ok, err, fixed = AssetService.install_asset_pack_zip(PACK, USER, 'FIX'); AssetService.update_all_asset_lists(); step(f'pack installed ok={ok} err={err} files={len(zinfo)}')
+    if hasattr(AssetService, 'install_asset_pack_zip'): ok, err, fixed = AssetService.install_asset_pack_zip(PACK, USER, 'FIX')
+    else:   # MPFB 2.0.18: check, then extract like the UI's load-pack operator (or strip the one extra root dir)
+        chk = AssetService.check_asset_pack_zip(PACK)
+        if chk is None: zipfile.ZipFile(PACK).extractall(USER); err = None
+        elif chk in ('STRUCTURE', 'MACOS'): err = AssetService.fix_and_extract_asset_pack_zip(PACK, USER)
+        else: err = chk
+        ok = err is None
+    if hasattr(AssetService, 'rescan_pack_metadata'): AssetService.rescan_pack_metadata()
+    AssetService.update_all_asset_lists(); step(f'pack installed ok={ok} err={err} files={len(zinfo)}')
+    if not ok: fail(f'CC0 pack install failed: {err}'); raise SystemExit
     PACK_LIC = 'CC0 1.0 (makehuman_system_assets_cc0 pack)'
     for pj in glob.glob(os.path.join(USER, 'packs', '*.json')):
         try: meta = json.load(open(pj)); R.setdefault('packMeta', {})[os.path.basename(pj)] = {k: meta[k] for k in meta if k in ('name', 'license', 'author', 'version')}
@@ -147,8 +159,13 @@ try:
     for i, v in enumerate(body.data.vertices): v.co = base_co[i]
     for m in list(body.modifiers):
         if m.type == 'MASK': body.modifiers.remove(m)
-    gi = body.vertex_groups['body'].index
-    keep = [v.index for v in body.data.vertices if any(g.group == gi and g.weight > .5 for g in v.groups)]
+    vg = {g.index: g.name for g in body.vertex_groups}; R['vertexGroups'] = sorted(vg.values())[:60]
+    if 'body' in body.vertex_groups:
+        gi = body.vertex_groups['body'].index; keep = [v.index for v in body.data.vertices if any(g.group == gi and g.weight > .5 for g in v.groups)]
+    else:   # no 'body' group: keep every vertex outside the helper / joint groups
+        hl = {i for i, n in vg.items() if re.match(r'(helper|joint|HelperGeometry|JointCubes)', n, re.I)}
+        keep = [v.index for v in body.data.vertices if not any(g.group in hl and g.weight > .5 for g in v.groups)]
+    if len(keep) < 5000: fail(f'bake: only {len(keep)} body vertices kept (groups: {R["vertexGroups"][:20]})'); raise SystemExit
     bm = bmesh.new(); bm.from_mesh(body.data); ks = set(keep); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.index not in ks], context='VERTS'); bm.to_mesh(body.data); bm.free()
     for g in list(body.vertex_groups):
         if g.name.startswith(('helper', 'joint', 'HelperGeometry', 'JointCubes')): body.vertex_groups.remove(g)

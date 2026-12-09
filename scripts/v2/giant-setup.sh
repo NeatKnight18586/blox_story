@@ -28,5 +28,10 @@ if ! ls makehuman_system_assets_cc0*.zip >/dev/null 2>&1; then
 fi
 PK=$(ls "$PWD"/makehuman_system_assets_cc0*.zip 2>/dev/null | head -1) || true
 [ -n "${PK:-}" ] || { echo "FAIL: makehuman_system_assets CC0 pack not found under files.makehumancommunity.org/asset_packs"; exit 1; }
+# MPFB's asset licence (base mesh / targets / rigs): not inside the extension zip, so take it from the repository at the SAME release tag as the zip
+MV=$(unzip -p mpfb.zip blender_manifest.toml 2>/dev/null | sed -n 's/^version *= *"\([^"]*\)".*/\1/p' | head -1)
+echo "MPFB version $MV"
+if [ -n "$MV" ] && [ ! -s "mpfb-LICENSE.ASSETS-$MV.md" ]; then get "https://raw.githubusercontent.com/makehumancommunity/mpfb2/v$MV/LICENSE.ASSETS.md" "mpfb-LICENSE.ASSETS-$MV.md" || true; fi
+ML="$PWD/mpfb-LICENSE.ASSETS-$MV.md"; [ -s "$ML" ] && head -1 "$ML" || echo "WARN: MPFB LICENSE.ASSETS.md for v$MV not fetched (giant.py will FAIL on it)"
 ls -la "$PK" mpfb.zip
-{ echo "BLENDER=$BL"; echo "MPFB_ZIP=$PWD/mpfb.zip"; echo "PACK=$PK"; } > env.sh   # source it in the same step ($GITHUB_ENV only reaches later steps)
+{ echo "BLENDER=$BL"; echo "MPFB_ZIP=$PWD/mpfb.zip"; echo "PACK=$PK"; echo "MPFB_LIC=$ML"; } > env.sh   # source it in the same step ($GITHUB_ENV only reaches later steps)

@@ -80,7 +80,8 @@ const hidden = o => /mist/.test(o.name);
 function maskCount(subjects, occluders) { const saved = [], subj = new Set(); for (const s of subjects) s.traverse(o => o.isMesh && subj.add(o));
   scene.traverse(o => { if (!o.isMesh) return; saved.push([o, o.material, o.visible]); if (hidden(o)) { o.visible = false; return; } if (subj.has(o)) o.material = WHITE; else if (occluders) { const m = BLACK.clone(); const src = [].concat(o.material)[0]; if (src?.alphaMap || src?.alphaTest) { m.alphaMap = src.alphaMap ?? null; m.alphaTest = .5; m.map = src.alphaTest ? src.map : null; } o.material = m; } else o.visible = false; });
   const bg = scene.background, env = scene.environment; scene.background = null; scene.environment = null; renderer.setRenderTarget(mrt); renderer.setClearColor('#000', 1); renderer.clear(); renderer.render(scene, camera); renderer.readRenderTargetPixels(mrt, 0, 0, MW, MH, px); renderer.setRenderTarget(null);
-  for (const [o, m, v] of saved) { o.material = m; o.visible = v; } scene.background = bg; scene.environment = env; let n = 0; for (let i = 0; i < px.length; i += 4) if (px[i] > 127) n++; return n; }
+  for (const [o, m, v] of saved) { o.material = m; o.visible = v; } scene.background = bg; scene.environment = env; let n = 0; for (let i = 0; i < px.length; i += 4) if (px[i] > 127) n++; lastMask = px.slice(); return n; }
+let lastMask = null;   // the last id mask (MW × MH, row 0 = the bottom), used by the shadow-share gate
 function visibility(subjects, min) { const vis = maskCount(subjects, true), alone = maskCount(subjects, false), cov = vis / (MW * MH), un = alone ? vis / alone : 0;
   return {coverage: +cov.toFixed(3), unoccluded: +un.toFixed(3), min, pass: cov >= min && un >= .9}; }
 const rc = new T.Raycaster();
@@ -98,7 +99,7 @@ const W = o => o.getWorldPosition(new T.Vector3());
 // ---- the tiles (rig1 brief §3)
 const TILES = {};
 const ladder = lean => () => { setSun(); setStalk(stalkStill({lean})); if (giant) giant.group.visible = false;
-  const camP = new T.Vector3(-30, 6, 760), heroP = new T.Vector3(-36, 0, 742); heroAt(heroP, 150); look(camP, new T.Vector3(0, 6 + Math.tan(19 * D) * 760, 0), 76);
+  const camP = new T.Vector3(-30, 6, 760); heroAt(new T.Vector3(-34, 0, 734), 150); look(camP, new T.Vector3(0, 6 + Math.tan(19 * D) * 760, 0), 76);
   fitShadow(new T.Vector3(0, 300, 300), 900); return {subjects: [stalk.group], min: .08, whole: hero.root, extra: {lean, tipOffset: +tipOffset(pose.J).toFixed(1), tierTilt: pose.tiers.map(q => +q.tiltDeg.toFixed(2))}, focus: 760}; };
 TILES.T1 = {title: 'stalk lean 0°', need: ['stalk', 'hero'], f: ladder(0)};
 TILES.T2 = {title: 'stalk lean 4°', need: ['stalk', 'hero'], f: ladder(4)};
@@ -120,17 +121,22 @@ const faceTile = (variant, rot) => () => { setStalk(stalkStill({lean: 0})); setS
   return {subjects: [giant.group], min: .25, extra: {variant, sunFromCamDeg: rot}, focus: cam.distanceTo(eye), after: () => { hero.root.visible = true; }}; };
 ['faceA', 'faceB', 'faceC'].forEach((v, i) => { TILES['T' + (6 + i * 2)] = {title: `face ${v}, sun beside the camera`, need: ['giant'], f: faceTile(v, 35)}; TILES['T' + (7 + i * 2)] = {title: `face ${v}, sun side / behind`, need: ['giant'], f: faceTile(v, 115)}; });
 TILES.T12 = {title: 'open hand holding the hero', need: ['giant', 'hero', 'stalk'], f: () => { setSun(); setStalk(stalkStill({lean: 0})); placeGiant(giantRoot(), 0, 'openHand', 'faceA');
-  const P = giant.palm('right'), up = P.normal.clone().normalize(); heroAt(P.centre.clone().addScaledVector(up, .012 * GIANT.height), 20);
+  const P = giant.palm('right'), up = P.normal.clone().normalize(); giant.group.updateMatrixWorld(true);
+  // the kid stands ON the skin: drop a ray onto the posed (skinned) hand mesh above the palm centre; the feet go to the hit point
+  const drop = new T.Raycaster(P.centre.clone().add(new T.Vector3(0, .15 * GIANT.height, 0)), new T.Vector3(0, -1, 0), 0, .3 * GIANT.height), hit = drop.intersectObjects(giant.meshes, false)[0];
+  heroAt(hit ? hit.point.clone().add(new T.Vector3(0, .05, 0)) : P.centre.clone().addScaledVector(up, .012 * GIANT.height), 20);
   const hb = heroBox(), hc = hb.getCenter(new T.Vector3()), cam = hc.clone().add(new T.Vector3(.10, .07, .2).multiplyScalar(GIANT.height)), at = P.centre.clone().lerp(hc, .45);
   look(cam, at, 50); giant.mist(camera); fitShadow(at, GIANT.height * .3);
-  return {subjects: [hero.root], min: .02, whole: hero.root, group: [giant.group, hero.root], extra: {...palmCheck(P.len), palmUp: +up.y.toFixed(2)}, focus: cam.distanceTo(hc)}; }};
+  return {subjects: [hero.root], min: .02, whole: hero.root, group: [giant.group, hero.root], extra: {...palmCheck(P.len), palmUp: +up.y.toFixed(2), onSkin: !!hit}, focus: cam.distanceTo(hc)}; }};
 TILES.T13 = {title: 'the giant hugging the stalk (row 37)', need: ['giant', 'hero', 'stalk'], f: () => { setSun(); setStalk(stalkStill({lean: 0})); const ik = placeGiant(giantRoot(), 0, 'hug', 'faceA');
   const last = pose.tiers[4], lc = new T.Vector3(...last.c), heroP = lc.clone().add(new T.Vector3(28, STALK.cloud.thick * 1.2, 92)); heroAt(heroP, 200);
   const chest = W(giant.bone('spine03')), cam = new T.Vector3(chest.x + 40, chest.y - 10, chest.z + 260), at = chest.clone().add(new T.Vector3(10, -20, 0));
   look(cam, at, 50); giant.mist(camera); fitShadow(chest, GIANT.height * .7);
   return {subjects: [giant.group], min: .08, whole: hero.root, extra: {ik}, focus: cam.distanceTo(chest)}; }};
 TILES.T14 = {title: 'the giant\'s shadow across a cloud tier', need: ['giant', 'stalk'], f: () => { setSun(); setStalk(stalkStill({lean: 0})); hero.root.visible = false;
-  const gold = pose.tiers[3], gc = new T.Vector3(...gold.c), chestAt = gc.clone().addScaledVector(SUN.dir, GIANT.height * .9); placeGiant(chestAt.clone().add(new T.Vector3(0, -.72 * GIANT.height, 0)), 0, 'openHand', 'faceA'); giant.shadowOnly(true, sun);
+  const gold = pose.tiers[3], gc = new T.Vector3(...gold.c), chestAt = gc.clone().addScaledVector(SUN.dir, GIANT.height * .9); placeGiant(chestAt.clone().add(new T.Vector3(0, -.72 * GIANT.height, 0)), 0, 'openHand', 'faceA');
+  const chestB = giant.bone('spine03') ?? giant.bone('head'); giant.group.position.add(chestAt.clone().sub(W(chestB))); giant.group.updateMatrixWorld(true);   // his real chest on the sun ray, whatever the GLB's origin
+  giant.shadowOnly(true, sun);
   const cam = gc.clone().add(new T.Vector3(-SUN.dir.x * 230 + 60, 170, -SUN.dir.z * 230 + 60)); look(cam, gc, 55); fitShadow(gc.clone().lerp(chestAt, .5), GIANT.height * 1.2);
   return {subjects: [stalk.tiers[3]], min: .25, shadowTier: 3, extra: {shadowOnly: true}, focus: cam.distanceTo(gc), after: () => { giant.shadowOnly(false); hero.root.visible = true; }}; }};
 
@@ -143,8 +149,10 @@ function render(id, w, h) {
   if (r.whole) { const b = new T.Box3().setFromObject(r.whole); gate.whole = {inFrame: inFrame(b), ...visibility([r.whole], 0)}; gate.whole.pass = gate.whole.inFrame && gate.whole.unoccluded >= .9; }
   if (r.group) gate.group = visibility(r.group, .25);
   if (r.shadowTier != null) { // shadow share: tier pixels darkened by the giant (render the tier lit with / without the giant in the shadow map)
-    const tier = stalk.tiers[r.shadowTier], lum = () => { post.render(scene, camera, {w, h, exposure: EXPO, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: 0, bloom: .5, fxaa: false}); const c = renderer.domElement, g = document.createElement('canvas'); g.width = 90; g.height = 160; const x = g.getContext('2d'); x.drawImage(c, 0, 0, 90, 160); return x.getImageData(0, 0, 90, 160).data; };
-    const a = lum(); giant.group.visible = false; const b = lum(); giant.group.visible = true; let n = 0, m = 0; for (let i = 0; i < a.length; i += 4) { const la = a[i] + a[i + 1] + a[i + 2], lb = b[i] + b[i + 1] + b[i + 2]; if (lb > 60) { m++; if (la < lb * .8) n++; } }
+    const tier = stalk.tiers[r.shadowTier]; maskCount([tier], true); const tm = lastMask;   // only the tier's visible pixels count
+    const lum = () => { post.render(scene, camera, {w, h, exposure: EXPO, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: 0, bloom: .5, fxaa: false}); const c = renderer.domElement, g = document.createElement('canvas'); g.width = MW; g.height = MH; const x = g.getContext('2d'); x.drawImage(c, 0, 0, MW, MH); return x.getImageData(0, 0, MW, MH).data; };
+    const a = lum(); giant.group.visible = false; const b = lum(); giant.group.visible = true; let n = 0, m = 0;
+    for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) { if (tm[((MH - 1 - y) * MW + x) * 4] <= 127) continue; const i = (y * MW + x) * 4, la = a[i] + a[i + 1] + a[i + 2], lb = b[i] + b[i + 1] + b[i + 2]; if (lb > 60) { m++; if (la < lb * .8) n++; } }
     gate.shadow = {share: +(n / Math.max(1, m)).toFixed(3), min: .08, pass: n / Math.max(1, m) >= .08}; }
   post.render(scene, camera, {w, h, exposure: EXPO, dofK: 0, focus: r.focus ?? 50, bloom: .5, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true});
   const png = renderer.domElement.toDataURL('image/png'); r.after?.();
