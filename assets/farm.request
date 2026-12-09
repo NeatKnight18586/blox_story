@@ -1,2 +1,2 @@
-cast hookprevis force
-# CAST-6 + HOOK PREVIS rows 1-18: phone-390 trio is REPORT-ONLY (sister front-centre, hero + captain a step behind), crew headwear from the pirate models' own small hats (<= 4 bare heads), R1 test fixed. hookprevis (20 shards) runs after the cast job; every hook row keeps its own visibility gate / clearance / V1 luma / no-black gates. No golden / lock / rebaseline.
+cast stagemarks force
+# STAGES-1: stages + marks candidates (stories/sea-rope/stages.json, 9 stages, 94 camera marks) on the real cast: actor marks, occlusion-fade dressing, character light rig, dusk sun raised to 15 deg. stagemarks (20 shards) runs after the cast job; every mark keeps its visibility / clearance / V1 luma / no-black / 6-20 stud gates. No golden / lock / rebaseline. No previs, no animatic.
