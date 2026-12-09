@@ -1,1 +1,1 @@
-rig1  # RIG-1 run 5: beard on the jaw (rig-anchored), grey-blue eyes, darker brows, CC0 outfit, giant 330; fixture T12–T14 fixes
+rig2 giantonly  # RIG-2 prep: giant v2 GLB (giant.py --v2) + report only; the sheet follows in the rig2 run
