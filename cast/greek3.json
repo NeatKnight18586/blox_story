@@ -1,0 +1,696 @@
+{
+ "_doc": "GREEK-3 (scripts/v2/greek3-entries.js): ids + recipes only.",
+ "HERO": {
+  "tier": "hero",
+  "body": "v5",
+  "scale": 1,
+  "skin": "#E3B9A2",
+  "hair": null,
+  "bodyKit": "paint",
+  "faceStyle": "v6",
+  "face": "neutral",
+  "faceDrop": 0.23,
+  "build": "adult_m",
+  "paint": "crew",
+  "robloxHair": {
+   "id": 14921100234,
+   "name": "Horn.002Accessory"
+  },
+  "robloxHat": {
+   "id": 6413944746,
+   "name": "Red Bear Beanie",
+   "scale": 0.94,
+   "lift": 0.14
+  },
+  "fit": {
+   "maxDrop": 0.12,
+   "maxScale": 0.08,
+   "clear": 0.03
+  },
+  "targets": {
+   "sweater": "#EFE6D6",
+   "trim": "#DCD1BF",
+   "pants": "#2E3F35",
+   "shoe": "#4A372B",
+   "sole": "#3A2B21",
+   "skin": "#E3B9A2"
+  },
+  "paintSpec": {
+   "sweater": "#EFE6D6",
+   "trim": "#DCD1BF",
+   "skin": "#E3B9A2",
+   "pants": "#2E3F35",
+   "waist": "#2E3F35",
+   "shoe": "#4A372B",
+   "sole": "#3A2B21"
+  },
+  "expressions": [
+   "neutral",
+   "worried",
+   "scared",
+   "determined",
+   "shocked",
+   "smug"
+  ],
+  "hatFit": {
+   "solve": true,
+   "faces": [
+    "neutral",
+    "worried",
+    "determined",
+    "smug"
+   ],
+   "facesInfo": [
+    "shocked",
+    "scared"
+   ]
+  },
+  "browStyle": "hero",
+  "regions": {
+   "torso": {
+    "main": "#EFE6D6"
+   },
+   "arms": {
+    "upper": "#EFE6D6",
+    "lower": "#E3B9A2",
+    "split": 0.85
+   },
+   "legs": {
+    "main": "#2E3F35",
+    "shoes": "#4A372B",
+    "shoeFrac": 0.12
+   }
+  }
+ },
+ "TILES": [
+  {
+   "key": "MED1",
+   "n": 1,
+   "label": "Medusa 1x",
+   "ok": true,
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "adult_m",
+     "scale": 1,
+     "face": "neutral",
+     "faceStyle": "v6",
+     "hair": null,
+     "skin": "#7FA37A"
+    },
+    "body": {
+     "from": 1058144111
+    },
+    "hair": {
+     "id": "12476783909",
+     "name": "MEDUSA"
+    },
+    "hat": null,
+    "extras": [],
+    "bodyAcc": [],
+    "weapons": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "neutral"
+     ],
+     "lifts": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    },
+    "source": 1058144111,
+    "shirt": 164852044,
+    "pants": 429244941
+   },
+   "name": "Medusa",
+   "hairCheck": true
+  },
+  {
+   "key": "MED2",
+   "n": 2,
+   "label": "Medusa 2.5x",
+   "ok": true,
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "adult_m",
+     "scale": 2.5,
+     "face": "neutral",
+     "faceStyle": "v6",
+     "hair": null,
+     "skin": "#7FA37A"
+    },
+    "body": {
+     "from": 1058144111
+    },
+    "hair": {
+     "id": "12476783909",
+     "name": "MEDUSA"
+    },
+    "hat": null,
+    "extras": [],
+    "bodyAcc": [],
+    "weapons": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "neutral"
+     ],
+     "lifts": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    },
+    "source": 1058144111,
+    "shirt": 164852044,
+    "pants": 429244941
+   },
+   "name": "Medusa",
+   "hairCheck": true
+  },
+  {
+   "key": "MA",
+   "n": 3,
+   "label": "Mae M-A sky blue, long hair + headband",
+   "ok": true,
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "adult_m",
+     "scale": 1,
+     "face": "happy",
+     "faceStyle": "v6",
+     "hair": null,
+     "skin": "#F1C7A5"
+    },
+    "body": {
+     "from": 1058144111
+    },
+    "hair": {
+     "id": "s823024702_2",
+     "name": "LongHairHeadBand"
+    },
+    "hat": null,
+    "extras": [],
+    "bodyAcc": [],
+    "weapons": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "happy"
+     ],
+     "lifts": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    },
+    "source": 1058144111,
+    "torsoBase": "#5BB4E5",
+    "legBase": "#5BB4E5"
+   },
+   "name": "Mae"
+  },
+  {
+   "key": "MB",
+   "n": 4,
+   "label": "Mae M-B teal, locs",
+   "ok": false,
+   "why": "asset_loaded FAIL not digested: hair 132414102328938"
+  },
+  {
+   "key": "MC",
+   "n": 5,
+   "label": "Mae M-C lilac, long hair + pearl wreath",
+   "ok": true,
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "adult_m",
+     "scale": 1,
+     "face": "happy",
+     "faceStyle": "v6",
+     "hair": null,
+     "skin": "#F1C7A5"
+    },
+    "body": {
+     "from": 1058144111
+    },
+    "hair": {
+     "id": "s823024702_2",
+     "name": "LongHairHeadBand"
+    },
+    "hat": {
+     "id": "71044758701924",
+     "name": "PEARLW",
+     "scale": 1,
+     "lift": 0
+    },
+    "extras": [],
+    "bodyAcc": [],
+    "weapons": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "happy"
+     ],
+     "lifts": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    },
+    "source": 1058144111,
+    "torsoBase": "#B18CE0",
+    "legBase": "#B18CE0"
+   },
+   "name": "Mae"
+  },
+  {
+   "key": "OA",
+   "n": 6,
+   "label": "Mom-A cream dress (G206 templates), Zeus-style hair",
+   "ok": false,
+   "why": "asset_loaded FAIL not digested: hair 75222819709981"
+  },
+  {
+   "key": "OB",
+   "n": 7,
+   "label": "Mom-B warm taupe tunic, silver-leaf hair",
+   "ok": false,
+   "why": "asset_loaded FAIL not digested: hair 126529591294612"
+  },
+  {
+   "key": "ZEUS",
+   "n": 8,
+   "label": "Zeus 2683482724 (control)",
+   "ok": false,
+   "why": "asset_loaded FAIL zeus: accessory LaurelLeaves has no handle"
+  },
+  {
+   "key": "MINO",
+   "n": 9,
+   "label": "Minotaur 303180922 (axe off)",
+   "ok": true,
+   "parts": 232,
+   "kind": "prop",
+   "id": 303180922,
+   "noWeapon": true
+  },
+  {
+   "key": "PET",
+   "n": 10,
+   "label": "Pet snake G292 (cat size)",
+   "ok": true,
+   "parts": 52,
+   "kind": "prop",
+   "id": 100153507472972,
+   "longest": 2.3,
+   "beside": true
+  },
+  {
+   "key": "T1",
+   "n": 11,
+   "label": "Townsfolk T1",
+   "ok": true,
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "adult_m",
+     "scale": 1,
+     "face": "neutral",
+     "faceStyle": "v6",
+     "hair": null,
+     "skin": "#E0A77A"
+    },
+    "body": {
+     "from": 77566837
+    },
+    "hair": {
+     "id": "126795757748952",
+     "name": "WHITE"
+    },
+    "hat": null,
+    "extras": [],
+    "bodyAcc": [],
+    "weapons": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "neutral"
+     ],
+     "lifts": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    },
+    "source": 77566837,
+    "torsoBase": "#A9B8A2",
+    "legBase": "#A9B8A2"
+   },
+   "name": "T1"
+  },
+  {
+   "key": "T2",
+   "n": 12,
+   "label": "Townsfolk T2",
+   "ok": true,
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "adult_m",
+     "scale": 1,
+     "face": "happy",
+     "faceStyle": "v6",
+     "hair": null,
+     "skin": "#C08457"
+    },
+    "body": {
+     "from": 1058144111
+    },
+    "hair": {
+     "id": "s2683482724_2",
+     "name": "BushyLong"
+    },
+    "hat": {
+     "id": "118243975317446",
+     "name": "SILVERW",
+     "scale": 1,
+     "lift": 0
+    },
+    "extras": [],
+    "bodyAcc": [],
+    "weapons": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "happy"
+     ],
+     "lifts": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    },
+    "source": 1058144111,
+    "shirt": 164852044,
+    "pants": 429244941
+   },
+   "name": "T2"
+  },
+  {
+   "key": "T3",
+   "n": 13,
+   "label": "Townsfolk T3",
+   "ok": false,
+   "why": "asset_loaded FAIL not digested: hair 126529591294612"
+  },
+  {
+   "key": "T4",
+   "n": 14,
+   "label": "Townsfolk T4",
+   "ok": false,
+   "why": "asset_loaded FAIL not digested: hair 75222819709981"
+  },
+  {
+   "key": "T5",
+   "n": 15,
+   "label": "Townsfolk T5",
+   "ok": true,
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "adult_m",
+     "scale": 1,
+     "face": "happy",
+     "faceStyle": "v6",
+     "hair": null,
+     "skin": "#8D5A3B"
+    },
+    "body": {
+     "from": 1058144111
+    },
+    "hair": null,
+    "hat": {
+     "id": "85499110609748",
+     "name": "PEARL2",
+     "scale": 1,
+     "lift": 0
+    },
+    "extras": [],
+    "bodyAcc": [],
+    "weapons": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "happy"
+     ],
+     "lifts": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    },
+    "source": 1058144111,
+    "torsoBase": "#A9A3B8",
+    "legBase": "#A9A3B8"
+   },
+   "name": "T5"
+  },
+  {
+   "key": "T6",
+   "n": 16,
+   "label": "Townsfolk T6",
+   "ok": false,
+   "why": "asset_loaded FAIL not digested: hat 79676148252560"
+  }
+ ]
+}
