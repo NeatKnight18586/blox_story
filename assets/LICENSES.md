@@ -77,3 +77,11 @@ logo / wordmark never appears.
 - **Town Story Engine** by its contributors, MIT (https://github.com/CocajolaOffical/town-story-engine, commit 709befb): the Open Cloud key
   route (rbx/fetch.py, ported to scripts/v2/roblox-fetch.js) and its bundled Roblox files used as a build-time fallback (never committed);
   LICENSE in `third_party/town-story-engine/`.
+
+## Ice Giant base mesh (Sunset Game GIANT LOOK-DEV, `assets/creatures/ice_giant/`, committed)
+Licence chain checked 2026-12-09 (pages read directly):
+1. Mesh origin: "GOLEM" by hendori-sama, Blend Swap blend 9415 (old URL http://www.blendswap.com/blends/view/68618 → https://blendswap.com/blend/9415), licence shown on the page: CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Commercial use + modification allowed with credit.
+2. Rig, UVs, animations, fire/ice/stone materials: "Fire/Ice/Stone Golem" by umask007, https://opengameart.org/content/fireicestone-golem, licensed CC-BY 3.0 OR CC-BY-SA 3.0; we use it under **CC-BY 3.0** (https://creativecommons.org/licenses/by/3.0/). Commercial use + modification allowed with credit.
+3. Baked diffuse/normal source textures: by Yughues (OpenGameArt). umask007 states on the page (comment 10/07/2013) "Yughues textures are CC0"; we credit Yughues anyway.
+Only the ICE material is kept; fire/stone dropped. Heavily modified (single eye, brow + lid bones, frost beard, snow caps, icicles, scarf) in `parts/icegiant.js`.
+Video-description credit: Ice Giant based on "Fire/Ice/Stone Golem" (https://opengameart.org/content/fireicestone-golem) by umask007, licensed CC-BY 3.0, derived from "GOLEM" (https://blendswap.com/blend/9415) by hendori-sama, licensed CC-BY 4.0, textures by Yughues. Modified.
