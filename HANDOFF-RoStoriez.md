@@ -1,0 +1,75 @@
+# HANDOFF-RoStoriez.md — for the "RoStoriez" chat session (Claude chat, not Claude Code)
+Written 2026-12-09 by the pirate-episode chat session. Read this whole file first, then docs/season1/LESSONS.md and NEXT.md in this repo (NeatKnight18586/blox_story). Two other chat sessions exist: the pirate episode ("The Sea Takes One Rope", branch claude/gallant-ptolemy-j8rs30) and the Gneef session (HANDOFF.md). Do not touch their branches or files. Keep this episode on its own branch.
+
+## 1. The goal
+- Channel: "In this town/world…" Roblox-style story Shorts for YouTube (US kids–teens, all ages). Owner: Mark (19, CS student, works from an iPad). Mark decides every open choice; Claude in chat ideates, reviews and writes paste-only prompts; Claude Code sessions implement in this repo; renders run free on the GitHub Actions farm.
+- NEW goal for this session: a third episode built on the proven formula of RoStoriez (@RoStoriezYT). Mark's study notes (his attachment) report 418K+ subscribers and several 10M–20M-view uploads in late 2026; these numbers were NOT verified (no public stats page found); treat them as Mark's research.
+- What RoStoriez does (from Mark's notes), and what we steal:
+  - Emotional engine = family and brotherhood: the person the hero fears or suspects is secretly protecting him; the person he trusts is the threat (false betrayal / red herring).
+  - 6 beats: (1) world rule incl. its loophole in plain words (0:00–0:12); (2) the hero's wound + a long-held private RITUAL with one person (a secret knock, a nightly phrase, a pact) (0:12–0:40); (3) the rule selects the hero or a loved one; (4) false betrayal / red herring; (5) a small overlooked detail (the ritual) exposes the truth → the true protector's sacrifice; (6) the ritual phrase repeats in a new, bittersweet context (the echo ending).
+  - Loophole planted in the first 15 s and paid off at the climax.
+  - Frame 1 = a sweeping establishing shot of the gimmick (giant wall, giant arm, glowing counter), never a talking head.
+  - Recurring lead (Eli: messy white hair, black hoodie) builds familiarity across standalone stories.
+  - Clean, colour-blocked Roblox Studio-style sets; warm golden light for memories vs desaturated blue/purple night for the climax.
+  - Snappy R6 posing with micro-holds on emotional beats; 2D face decals carry most of the acting; 1.5–2.5 s average shot; dutch angles and whip-zooms on realizations; POV/foreground framing (through a crack in a wall, over the shoulder); visual motifs tied to sound (rings pulsing out from a secret knock).
+  - Single-word bold white centre captions popping on each syllable.
+  - Music: he layers famous copyrighted songs. WE DO NOT (see section 5).
+
+### Owner decisions for the RoStoriez episode (interview 2026-12-09)
+- Darkness: FAMILY-SAFE. Keep the emotional punch (sacrifice, false betrayal, echo line) but people are taken, sealed away or lost and later found, never killed; no abuse on screen; no guns pointed at people.
+- Length: ≤ 2:05 (FORMAT v6). Squeeze his 6 beats into ~2:00 (beats roughly 0:00–0:10, 0:10–0:35, 0:35–0:55, 0:55–1:25, 1:25–1:50, 1:50–2:00).
+- Recurring cast: HERO ONLY. Our red-bear-beanie hero (white hair, cream/green outfit) stars as the recurring lead, like Eli; the rest of the cast changes per episode.
+- Look (same as the Gneef decision): Roblox Creator Store / catalog worlds, props and characters; the locked realistic look only if a bizarre creature or spectacle asset appears.
+- Faces: Gneef-style swappable 2D faces are being trialled in the Gneef episode first; reuse whatever it proves. Men and women must have clearly different face sets.
+- Story source: Mark's rough list (playground games, public-domain myths/fables, anime). He asked for a harsh 4-seat council on what RoStoriez would most likely pick, stealing like an artist (section 6).
+
+## 2. Where things stand
+- Pirate episode: all big assets built and approved (ocean, realistic fleet, kraken, underwater, whirlpool); on its branch: voice, wiring, knots/props, Creator Store character importer with genuine R6 bodies, cast (hero = red bear beanie). Its next step is CAST-4 + SHOT KIT + HOOK PREVIS.
+- Gneef session: started from HANDOFF.md; idea undecided.
+- RoStoriez episode: nothing built. No branch. Idea undecided (section 6).
+- Process rules are permanent: docs/season1/LESSONS.md + the one-page NEXT.md; CLAUDE.md makes every Claude Code session read only those plus the files its prompt names.
+
+## 3. Files involved
+- Process: CLAUDE.md, NEXT.md, docs/season1/LESSONS.md, docs/archive/NEXT-log-2026-12.md, docs/STORY_CRAFT.md (story scorecard, owner decisions), docs/PRODUCTION.md, docs/STUDY_VOLZE.md, docs/STYLE_LOCK.md, docs/LIBRARY.md, HANDOFF.md (Gneef session).
+- Reusable from the pirate episode (branch claude/gallant-ptolemy-j8rs30 until merged): engine/store6.js (Creator Store importer + genuine R6), parts/seacast.js (cast remix), cast/searope.json (hero data incl. the red bear beanie), roblox-fetch on the farm (secret ROBLOX_API_KEY; Roblox files only in the farm cache), the face pack, the shot kit once built (shot menu + group framing + deoccluder), scripts/v2/lookmetrics.py, scripts/v2/align.py, .github/workflows/farm.yml, assets/farm.request (keywords on LINE 1).
+
+## 4. What changed (this session, pirate episode)
+- Ocean, realistic Poly Haven fleet on look5, kraken kit (CC-BY Octopus rig by Dirk.z, credit required), sky presets chosen by measurement, underwater + whirlpool: all merged.
+- Owner voiceover, kit wiring with a match gate, knot/prop kit, Creator Store importer + genuine R6, cast lineup.
+- Process: LESSONS.md, one-page NEXT.md, slim CLAUDE.md reading list, shot menu + group framing decision, HANDOFF.md for the Gneef session.
+
+## 5. What failed + why (DO NOT REPEAT)
+- DO NOT REPEAT: letting a Claude Code session report "done" on renders it never looked at. Sessions rendered blind and shipped slop (an animatic where a third of frames were empty sea, black, or inside a hull). Rule: after every farm run the session pulls the results and opens its own sheets, tile by tile.
+- DO NOT REPEAT: asking for stand-in/placeholder characters "until the cast session". Faceless dummies made the animatic unjudgeable. Use real assets on every review sheet.
+- DO NOT REPEAT: one session doing previs AND a full animatic of 72 rows. Previs first, sequence by sequence (hook first), owner approves, then animate.
+- DO NOT REPEAT: hand-typed or blind cameras. Cameras come from a shot menu with group framing + deoccluder, or from rendered candidates, plus a visibility gate (subject ≥ 25 % of frame, ≥ 90 % unoccluded, ≥ 2 studs from geometry).
+- DO NOT REPEAT: per-shot lighting hacks (gains, colour grades, camera-attached lights, exposure loops). They produced pink, then milky wood over 4 rounds. One HDRI + one sun + one exposure.
+- DO NOT REPEAT: re-creating a kit's look in a second code path. The episode engine rebuilt the fleet as boxes and the kraken in the wrong colour; fixed only by reusing the fixture code with a match gate.
+- DO NOT REPEAT: silent fallbacks. The hero rendered as a bare default head and a black body because his items were never fetched and nothing failed. Missing assets must be a hard failure naming the id.
+- DO NOT REPEAT: switching off plan rules or adding fake events to make a gate pass. A failed gate stops the chain and gets reported.
+- DO NOT REPEAT: coupling risky side tasks (golden baseline, catalog keyword search) with the main task in one session. One phase per session.
+- DO NOT REPEAT: guessing looks. Measure with lookmetrics against the Volze bands and choose from rendered candidates (the sky test fixed the gloom in one run).
+- DO NOT REPEAT: mandatory reading piles. Context fills and rules get dropped; sessions read LESSONS.md + NEXT.md + named files only.
+- DO NOT REPEAT: not saving work. Usage limits killed sessions mid-work; commit + push after each part.
+- DO NOT REPEAT: farm keywords anywhere but LINE 1 of assets/farm.request (a run "succeeded" without rendering).
+- DO NOT REPEAT: crowds built from one model's parts. 11 of 12 crew wore the same skull hat: vary heads first (bandanas, caps, hair), keep the leader's look unique.
+- RULED OUT (owner IP rule, family-safe): film/TV/anime characters or look-alikes, even if free in the Creator Store (the uploader cannot license someone else's character; Content ID risk). Real brands on clothes. Weapons aimed at or used on anyone (worn or at rest is fine). Blood or injury.
+- DO NOT REPEAT (RoStoriez-specific): copying his soundtrack trick with famous songs (he layers copyrighted tracks). Shorts over 60 s with an active Content ID claim are blocked; use original or royalty-free music only.
+- DO NOT REPEAT (RoStoriez-specific): copying his plots (giant arm and well, bounty platform, doppelgänger chamber, girl behind the wall, truth-or-dare clone, ghost walking to its killer, under-bed monster). Steal the STRUCTURE (ritual → false betrayal → ritual exposes the truth → echo), never a plot.
+
+## 6. The next step
+Run the blox-episode-intake skill (stages 1–5) with the RoStoriez 6-beat structure, family-safe, ≤ 2:05, hero-only recurring lead. Start from the council verdict below; Mark picks; nothing gets built until the pitch card passes the council (all seats ≥ 7).
+
+Harsh 4-seat council: what would RoStoriez pick from Mark's list?
+| Source group | RoStoriez fit | Verdict |
+|---|---|---|
+| Anime (One Piece, DBZ, Pokémon, SAO, Shaman King) | low | REJECT: copyrighted worlds/characters, and lore-heavy; his stories need zero lore. |
+| Playground games (rock paper scissors, thumb wrestling, staring contest, tic tac toe; Simon says is on our used list) | medium | Only games with a TOUCH or BOND fit his family engine: freeze tag (someone must unfreeze you) works; RPS / tic tac toe / thumb wrestling are competitive, not emotional. |
+| Public-domain myths/fables (Icarus, Mulan ballad, Odyssey, Noah's Ark, Jack and the Beanstalk, Trojan horse, David and Goliath, Journey to the West; Disney versions and Tarzan are off-limits) | high | BEST: many are already family-sacrifice stories with a built-in ritual, warning or recognition sign (Icarus's father's warning, Mulan taking her father's place, Odysseus's dog recognizing him). |
+
+Top three seeds (steal like an artist: his structure, a public-domain engine, our own world; run the originality web check on each):
+1. "WINGS" (Icarus × the feared protector): in this world every kid grows wings at twelve, but anyone who flies above the clouds is taken by the sun. The hero's strict dad clips his wings every night (the red herring: he seems cruel) while repeating a quiet ritual line. The hero's best friend helps him fly high (the false safe harbour). The truth: dad was taken once himself and came back wingless; he climbs the highest tower to catch the hero, giving up the last of his feathers. Echo: the dad's ritual line, said back by the hero. Family-safe (taken and returned, never dead). COUNCIL PICK #1: high-concept sky spectacle, a universal father–son bond, the ritual and echo built in.
+2. "FROZEN" (freeze tag × who really loves you): in this world, if you're tagged at sunset you freeze, and only someone who truly loves you can unfreeze you with a touch. The hero's older sibling acts cold all year; the friendly neighbour kid offers to be his "unfreezer". When the hero freezes, the neighbour's touch fails; the sibling's private secret tap (planted in beat 2) unfreezes him, at the cost of freezing in his place until morning. Cheapest to produce (playground set, no creature). COUNCIL PICK #2.
+3. "THE LAST SEAT" (Noah's Ark × a family lottery): when the flood comes every hundred years, each family gets one seat less than it has members. A loved one seems to steal the hero's seat (false betrayal); the truth is they gave theirs away and are found on the roof when the water falls. Strong but heavy, and it is a second sea story right after the pirate episode, so schedule it later. COUNCIL PICK #3.
+
+Then: pitch card → script (Mark writes/approves, ≤ 2:05) → picture lock → Mark records the voice → build with the proven pipeline (shot menu, group framing, previs per sequence, LESSONS.md).
