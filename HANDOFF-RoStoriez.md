@@ -58,7 +58,11 @@ Written 2026-12-09 by the pirate-episode chat session. Read this whole file firs
 - DO NOT REPEAT (RoStoriez-specific): copying his plots (giant arm and well, bounty platform, doppelgänger chamber, girl behind the wall, truth-or-dare clone, ghost walking to its killer, under-bed monster). Steal the STRUCTURE (ritual → false betrayal → ritual exposes the truth → echo), never a plot.
 
 ## 6. The next step
-Run the blox-episode-intake skill (stages 1–5) with the RoStoriez 6-beat structure, family-safe, ≤ 2:05, hero-only recurring lead. Mark picks a seed below; nothing gets built until its pitch card passes the council (all seats ≥ 7) and the originality web check.
+OWNER DECISION (2026-12-09): the episode is seed #1, "YOU WIN AGAIN" (staring contest × Sixth-Sense reveal). It is LOCKED. Do not re-pitch other seeds, do not ask which idea; start building it at once:
+1. Run the originality web check on the rule (staring contest + "forgets you"); if a close copy exists, change the details, not the core.
+2. Write the pitch card (blox-episode-intake stage 3) for "You Win Again": rule line (≤ 9 words after "In this world,"), the sister's name and slot, every fair clue with the shot that shows it, the decoy (she loses on purpose) at ~0:55, the real reveal (the whole town already forgot him) at ~1:25, the loophole climax, the echo ending on "You win again", comment question, 3 titles, pinned comment. Show the council table (all seats ≥ 7).
+3. On Mark's approval: script draft (stage 4; Mark approves every word, ≤ 2:05, 300–400 words, first person), then PICTURE_LOCK.md (one row per sentence, MUST SEE + SYNC word + shot-menu type), then Mark records the voice.
+4. Build with the proven pipeline (LESSONS.md, shot menu + group framing, previs per sequence, hook first). Reuse the pirate episode's hero (red bear beanie) and the Creator Store importer; the house/school/street come from the Roblox Creator Store.
 
 ### Story rules for this session (owner: "movie-worthy, not predictable, irresistible to rewatch and discuss")
 - RoStoriez's signature twist (the feared person secretly protects you / the trusted one betrays you) is now EXPECTED by his regular viewers. Use it only as the decoy: let viewers guess it at the midpoint, then pay off a second, bigger reveal that recontextualizes the whole video.
@@ -69,7 +73,7 @@ Run the blox-episode-intake skill (stages 1–5) with the RoStoriez 6-beat struc
 ### Re-ranked source list (fit for this engine)
 1 staring contest · 2 Noah's ark · 3 Icarus · 4 freeze tag · 5 Odyssey (Nobody; the old dog who recognizes Odysseus) · 6 Mulan (the ballad) · 7 Jack and the beanstalk · 8 Trojan horse · 9 David and Goliath · 10 rock paper scissors · 11 Journey to the West · 12 thumb wrestling · 13 tic tac toe · 14 Aladdin / Beauty and the Beast (original texts only) · 15 Atlantis · 16 ten plagues (religious sensitivity) · OUT: Simon says (used), Tarzan / Jungle Book (trademark and Disney-version risk), all anime (IP + lore).
 
-### Seeds (council-scored; Director / Contrarian / Pragmatist / Harsh Judge)
+### Seeds (council-scored; Director / Contrarian / Pragmatist / Harsh Judge). #1 is CHOSEN; #2–#4 are kept for future episodes only.
 1. "YOU WIN AGAIN" (staring contest × Sixth-Sense reveal) — 9/8/9/9, PICK #1.
    Rule: in this world, if you blink first in a staring contest, the winner forgets you forever. Ritual: every night the hero's big sister stares him down and always blinks first ("You win again"). Decoy: she loses on purpose to protect him (viewers guess this). Real reveal: years ago the hero lost a contest to the whole town; everyone already forgot him. His sister is the only person who still remembers him, so she can never let him lose to her. Climax: she is forced into a contest with someone she must not lose to; the hero finds a loophole in the wording. Echo: "You win again", said in a new way. Fair clues: no one but the sister ever looks at him or answers him; his school name is skipped; only she sets his plate. Comment bait: "go back and watch the dinner table." Cheap: house + school + street; the 2D face decals make every blink a beat.
 2. "TRADE YOU" (Noah's ark × swapped beanie) — 8/8/7/9, PICK #2.
