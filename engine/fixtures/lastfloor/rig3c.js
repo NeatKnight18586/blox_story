@@ -93,7 +93,7 @@ const lightOn = (Lt, spec, at) => { Lt.intensity = spec?.intensity ?? 0; if (spe
 
 
 // ---- the giant (farm GLB giant-v2.glb, rebuilt by RIG-3) dressed by the GIANT_V3 kit (the bark growth = the stalk's bark)
-let giant = null; try { const g = await new GLTFLoader().loadAsync(new URL('assets/creatures/giant/giant-v2.glb', base).href); if (!leatherM) throw new Error('the vest leather needs CC0 slot giant_leather'); giant = createGiant(T, g, {G: GIANT, bark: barkT, leather: {map: leatherM.albedo, normalMap: leatherM.normal, roughnessMap: leatherM.rough}}); scene.add(giant.group); info.giant = giant.report; }
+let giant = null; try { const g = await new GLTFLoader().loadAsync(new URL('assets/creatures/giant/giant-v2.glb', base).href); if (!leatherM) throw new Error('the vest leather needs CC0 slot giant_leather'); giant = createGiant(T, g, {G: GIANT, bark: barkT, leather: {map: leatherM.albedo, aoMap: leatherM.ao, normalMap: leatherM.normal, roughnessMap: leatherM.rough}}); scene.add(giant.group); info.giant = giant.report; }
 catch (e) { errors.push('giant v2: assets/creatures/giant/giant-v2.glb: ' + e.message); }
 
 // ---- depth pre-pass for the soft fog

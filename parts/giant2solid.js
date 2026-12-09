@@ -178,7 +178,9 @@ export function scarAcrossBrow(T, {G, body, meshes, eL, cx, F, albedoCtx, AW, AH
 // canvas of square texels: CC0 leather grain (albedo luma + normal) tiled under 3–5 stitched patches in other leather tones, seams with stitches, scuffs;
 // worn darker edges as vertex colours (distance to the vest's open edges).
 export function vestLeather(T, {O, tunic, body, H, axis, hemY, neckY, leather, rnd, patch}) {
-  if (!leather?.map || !leather?.normalMap) throw new Error('giant v3c vest: the CC0 leather textures are missing (assets/realism.json slot giant_leather)');
+  // grain luma source: the CC0 albedo, else its AO, else its roughness map (some Poly Haven leathers ship no 1k Diffuse jpg; only the luma is used)
+  const grainTex = leather?.map ?? leather?.aoMap ?? leather?.roughnessMap ?? null;
+  if (!grainTex || !leather?.normalMap) throw new Error('giant v3c vest: the CC0 leather textures are missing (assets/realism.json slot giant_leather)');
   const g = tunic.geometry, wp = restWorld(tunic), n0 = wp.length / 3, ix = Array.from(g.index.array);
   // edges → open boundary → Dijkstra distance (world) to it
   const edge = new Map(); for (let t = 0; t < ix.length; t += 3) for (const [a, b] of [[ix[t], ix[t + 1]], [ix[t + 1], ix[t + 2]], [ix[t + 2], ix[t]]]) { const k = a < b ? a + '_' + b : b + '_' + a; edge.set(k, (edge.get(k) ?? 0) + 1); }
@@ -201,7 +203,7 @@ export function vestLeather(T, {O, tunic, body, H, axis, hemY, neckY, leather, r
   // the canvas: square texels (W px round the tunic, Hc px hem → neck); px per world unit
   const Wc = 2048, Hc = Math.round(Wc * hgt / circ), kp = Wc / circ, cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
   const ac = cv(Wc, Hc), ax = ac.getContext('2d', {willReadFrequently: true}), hc = cv(Wc, Hc), hx = hc.getContext('2d', {willReadFrequently: true});
-  const tilePx = Math.round(O.grain * kp), grainC = cv(tilePx, tilePx), gx = grainC.getContext('2d', {willReadFrequently: true}); gx.drawImage(leather.map.image, 0, 0, tilePx, tilePx);
+  const tilePx = Math.round(O.grain * kp), grainC = cv(tilePx, tilePx), gx = grainC.getContext('2d', {willReadFrequently: true}); gx.drawImage(grainTex.image, 0, 0, tilePx, tilePx);
   { const I = gx.getImageData(0, 0, tilePx, tilePx), D = I.data; let m = 0; for (let i = 0; i < D.length; i += 4) m += .3 * D[i] + .59 * D[i + 1] + .11 * D[i + 2]; m /= D.length / 4;   // grain = the CC0 albedo's luma round its mean
     for (let i = 0; i < D.length; i += 4) { const l = clamp(128 + ((.3 * D[i] + .59 * D[i + 1] + .11 * D[i + 2]) - m) * 1.3, 0, 255); D[i] = D[i + 1] = D[i + 2] = l; } gx.putImageData(I, 0, 0); }
   ax.fillStyle = O.leather; ax.fillRect(0, 0, Wc, Hc); hx.fillStyle = 'rgb(128,128,128)'; hx.fillRect(0, 0, Wc, Hc);
@@ -244,5 +246,5 @@ export function vestLeather(T, {O, tunic, body, H, axis, hemY, neckY, leather, r
   const map = new T.CanvasTexture(ac), nmap = new T.CanvasTexture(nc); map.colorSpace = T.SRGBColorSpace; for (const t of [map, nmap]) { t.anisotropy = 8; t.wrapS = T.RepeatWrapping; t.wrapT = T.ClampToEdgeWrapping; }
   const rough = leather.roughnessMap ?? null; if (rough) { rough.wrapS = rough.wrapT = T.RepeatWrapping; rough.repeat.set(circ / O.grain, hgt / O.grain); }
   const m = patch(new T.MeshStandardMaterial({map, normalMap: nmap, normalScale: new T.Vector2(1, 1), roughnessMap: rough, roughness: O.roughness, metalness: 0, envMapIntensity: .7, side: T.DoubleSide, vertexColors: true}));
-  tunic.material = m; return {canvas: [Wc, Hc], pxPerUnit: +kp.toFixed(2), circ: +circ.toFixed(1), patches: patches.length, seams: O.seams.length, seamSplit: extra.length, edgeBand: O.wear.band};
+  tunic.material = m; return {canvas: [Wc, Hc], pxPerUnit: +kp.toFixed(2), circ: +circ.toFixed(1), patches: patches.length, seams: O.seams.length, seamSplit: extra.length, edgeBand: O.wear.band, grainFrom: leather.map ? "albedo" : leather.aoMap ? "ao" : "rough"};
 }
