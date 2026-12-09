@@ -33,14 +33,14 @@ test('stage marks, statue slots, aisle paths', () => {
   const z = stageMark('zeus'), c = stageMark('challenger'); assert.ok(z.pos[0] < 0 && c.pos[0] > 0);
   const toM = p => Math.atan2(0 - p.pos[0], -15.2 - p.pos[2]); assert.ok(Math.abs(c.yaw - toM(c)) < .05, 'challenger faces Medusa');
   const S = Array.from({length: 10}, (_, i) => statueSlot(i + 1)); assert.equal(S.filter(s => s.beanie).length, 1); assert.equal(S[5].beanie, true);
-  for (const s of S) { assert.ok(Math.abs(s.pos[0]) + 1.1 <= THEATRE.stage.w / 2 + 1e-6, 'on the stage'); assert.ok(s.pos[2] < -14 && s.pos[2] > -20); assert.ok(Math.abs(s.pos[0]) - 1.1 >= 7.9, 'clear of Medusa'); }
+  for (const s of S) { assert.ok(Math.abs(s.pos[0]) + 1.1 <= THEATRE.stage.w / 2 + 1e-6, 'on the stage'); assert.ok(s.pos[2] < -14 && s.pos[2] > THEATRE.stage.front - THEATRE.stage.d); assert.ok(Math.abs(s.pos[0]) - 1.1 >= 7.9, 'clear of Medusa'); }
   for (let i = 0; i < S.length; i++) for (let j = i + 1; j < S.length; j++) if (S[i].tier === S[j].tier) assert.ok(Math.hypot(S[i].pos[0] - S[j].pos[0], S[i].pos[2] - S[j].pos[2]) >= 2.2 - 1e-6);
   const p = aislePath(3), q = aislePath(10); assert.equal(p.section, 'lower'); assert.equal(q.section, 'upper'); assert.equal(p.points.length, 1 + 24);
   for (let i = 2; i < p.points.length; i++) assert.ok(near(p.points[i][1] - p.points[i - 1][1], .6, 1e-3), 'half risers');
   assert.throws(() => aislePath(18));
 });
 test('hillside + trees: flat under the rows, the orchestra and the stage; the hill rises behind the cavea; trees on the terrain', () => {
-  assert.equal(hillY(0, 30), 0); assert.equal(hillY(0, 0), 0); assert.equal(hillY(0, -17), 0); assert.ok(hillY(0, caveaOuter() + 40) > 24);
+  assert.equal(hillY(0, 30), 0); assert.equal(hillY(0, 0), 0); assert.equal(hillY(0, -17), 0); assert.equal(hillY(0, -30), 0); assert.ok(hillY(0, caveaOuter() + 40) > 24);
   const T = treeSpots(); assert.equal(T.length, THEATRE.trees.olives + THEATRE.trees.cypress);
   for (const t of T) { const r = Math.hypot(t.pos[0], t.pos[2]); assert.ok(near(t.pos[1], hillY(t.pos[0], t.pos[2]), 1e-3)); assert.ok(r > caveaOuter() || t.pos[2] < -20); }
 });

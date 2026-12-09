@@ -170,7 +170,11 @@
         "corrugated_iron"
       ],
       "search": "rusty_metal"
-    }
+    },
+    "theatre_limestone": {"candidates": ["limestone_rock", "rock_wall_08", "rough_block_wall"], "search": "limestone", "_doc": "GREEK-4 theatre stone candidate C1"},
+    "theatre_weathered": {"candidates": ["castle_wall_slates", "stone_wall", "medieval_blocks_02"], "search": "weathered", "_doc": "GREEK-4 theatre stone candidate C3"},
+    "theatre_marble": {"candidates": ["marble_01", "white_marble_03"], "search": "marble", "_doc": "GREEK-4 white orchestra ring + stone candidate C4"},
+    "theatre_earth": {"candidates": ["dry_ground_01", "brown_mud_leaves_01", "dirt_floor"], "search": "dirt", "_doc": "GREEK-4 packed-earth hillside"}
   },
   "hdri": {
     "ocean_golden": {

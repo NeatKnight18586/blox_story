@@ -8,10 +8,11 @@ export const THEATRE = {
   orchestra: {r: 14, ring: 1, ringH: .3},
   cavea: {arcDeg: 200, r0: 16, tread: 2.4, riser: 1.2, h0: 1.0, lowerRows: 12, diazoma: 3, upperRows: 8, wallT: 1.4, wallUp: .9},
   aisles: {lower: 7, upper: 11, width: 1.6},
-  stage: {w: 30, d: 6, h: 3, front: -14, columns: 6, colR: .42},
+  stage: {w: 30, d: 11, h: 3, front: -14,   // d: the brief said 6; 11 so Medusa's snake hair (≈ 10 studs behind her at 12.5 tall) clears the skene (GREEK-4 local test)
+          columns: 6, colR: .42},
   skene: {w: 34, d: 2, h: 12, doors: 3, doorW: 3.2, doorH: 6.5, doorSpan: 9},
-  statues: {n: 10, scale: .55, wingFrom: 9.4, step: 2.2, front: -18.6, back: -19.8, plinthH: [.45, 1.2], beanie: 6},
-  marks: {medusa: [0, -15.2, 0], challenger: [9.6, -15.4, -90], zeus: [-10.4, -15.4, 70], orchestra: [0, 2.5, 180]},   // [x, z, yawDeg]; y = the floor under the mark
+  statues: {n: 10, scale: .55, wingFrom: 9.4, step: 2.2, front: -23.4, back: -24.4, plinthH: [.45, 1.2], beanie: 6},
+  marks: {medusa: [0, -15.2, 0], challenger: [11.6, -14.9, -90], zeus: [-12.2, -14.9, 70], orchestra: [0, 2.5, 180]},   // [x, z, yawDeg]; y = the floor under the mark
   medusaHeight: 12.5,   // owner 2026-12-09: Medusa's TOTAL height (snake hair included) = 2.5 x a 5-stud character
   hill: {slope: .22, maxY: 62, sideFall: 50, noise: 2.2, reach: 260},
   trees: {olives: 70, cypress: 34, seed: 11},
@@ -46,7 +47,7 @@ export const yawToCentre = thDeg => { let y = thDeg * D + Math.PI; while (y > Ma
 // ---- seats --------------------------------------------------------------------------------------------------------------------------------------------------------------
 // seats({rows, fromDeg, toDeg, spacing}) -> [{pos: [x, top, z] (the seat surface under the sitter's hips), yaw (facing the orchestra centre), row, deg}]
 // a seat sits `back` studs in front of the riser behind it; seats closer than (aisle width / 2 + clear) to an aisle centre line are skipped.
-export function seats({rows: want = null, fromDeg = null, toDeg = null, spacing = THEATRE.crowd.spacing, back = .55, clear = 1.0} = {}, P = THEATRE) {
+export function seats({rows: want = null, fromDeg = null, toDeg = null, spacing = THEATRE.crowd.spacing, back = .35, clear = 1.0} = {}, P = THEATRE) {
   const R = rows(P), h = halfArc(P), out = [], a0 = fromDeg ?? -h, a1 = toDeg ?? h;
   for (const row of R) { if (want && !want.includes(row.k)) continue;
     const r = row.outer - back - .75, A = aisleAngles(row.section, P), step = spacing / r / D, n = Math.floor((a1 - a0) / step);
