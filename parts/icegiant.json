@@ -27,9 +27,9 @@
   "scale": 1.25,
   "rock": "#555b66",
   "crevice": "#111318",
-  "snowFrom": 0.28,
-  "snowTo": 0.55,
-  "breakup": 0.4,
+  "snowFrom": 0.1,
+  "snowTo": 0.35,
+  "breakup": 0.6,
   "bump": 1.0,
   "strata": 0.6,
   "sparkle": 1.2
@@ -605,6 +605,28 @@
    0.45
   ],
   "minUp": 0.45
+ },
+ "snowLumps": {
+  "n": 32,
+  "seed": 61,
+  "r": [
+   0.2,
+   0.5
+  ],
+  "minUp": 0.6,
+  "zone": {
+   "minY": 2.6
+  },
+  "notOn": [
+   "giantBrow",
+   "giantJaw",
+   "giantCrown",
+   "nose",
+   "cheek",
+   "lip",
+   "jowl",
+   "browOuter"
+  ]
  },
  "beard": {
   "seed": 51,

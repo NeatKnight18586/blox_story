@@ -139,6 +139,24 @@ export function buildIceGiant({P, gltf, tex, pine, standIn}, {M = null} = {}) {
     for (const [obj, list] of byObj) { obj.getWorldQuaternion(inv); inv.invert(); const ws = obj.getWorldScale(new T.Vector3()).x / root.scale.x;
       for (const {g, m} of parts) { const im = new T.InstancedMesh(g, m, list.length); im.name = 'giantPine'; list.forEach((h, i) => { q.setFromAxisAngle(new T.Vector3(0, 1, 0), h.yaw).premultiply(inv); M4.compose(h.p, q, new T.Vector3(1, 1, 1).multiplyScalar(h.s / ws)); im.setMatrixAt(i, M4); }); obj.add(im); pines.push(im); } } }
 
+  // SNOW LUMPS (opt-in P.snowLumps, look-dev 3): seeded soft snow pillows (noise-displaced, flattened icospheres) resting on the UP-FACING
+  // surfaces of the head, shoulders, back and forearms (raycast down at bind pose; each glued to the bone that carries the hit). Never on the
+  // brow ledge, jaw or hands: the hard convex edges stay granite (soft body, hard edges). Same granite+snow code path, all-snow mask.
+  const lumps = []; if (P.snowLumps) { const SL = P.snowLumps, R = rng(SL.seed), ray = new T.Raycaster(); body.skeleton.update(); root.updateMatrixWorld(true);
+    const snowM = graniteSnowMaterial({...stoneOpts, snowFrom: -2, snowTo: -1.5});
+    const okBone = /^(head|chest|spine|shoulder[LR]|upperhand[LR]|arm[LR])$/, names = body.skeleton.bones.map(b => b.name), J = body.geometry.attributes.skinIndex, Wt = body.geometry.attributes.skinWeight;
+    const targets = []; const hard = new Set(SL.notOn ?? []); root.traverse(o => { if (o.isMesh && (o === body || (o.material === stoneM && !hard.has(o.name) && !hard.has(o.userData.part)))) targets.push(o); });   // notOn: mesh names / head-block names kept bare
+    const bb = new T.Box3().setFromObject(body); for (const m of targets) bb.expandByObject(m);
+    const zone = SL.zone ?? {minY: 2.6};   // model space: shoulders / back / head / forearm tops only (no legs, no hands below the zone)
+    let guard = 0; while (lumps.length < SL.n && guard++ < SL.n * 200) { const x = lerp(bb.min.x, bb.max.x, R()), z = lerp(bb.min.z, bb.max.z, R());
+      ray.set(new T.Vector3(x, bb.max.y + 1, z).applyMatrix4(root.matrixWorld), new T.Vector3(0, -1, 0)); const h = ray.intersectObjects(targets, false)[0]; if (!h) continue;
+      const n = h.face.normal.clone().transformDirection(h.object.matrixWorld); if (n.y < (SL.minUp ?? .6)) continue; const pm = root.worldToLocal(h.point.clone()).divideScalar(1); if (pm.y < zone.minY) continue;
+      let parent = h.object; if (h.object === body) { let best = -1, bw = 0; for (let k = 0; k < 4; k++) { const w = Wt.getComponent(h.face.a, k); if (w > bw) { bw = w; best = J.getComponent(h.face.a, k); } } const bn = names[best]; if (!bn || !okBone.test(bn)) continue; parent = body.skeleton.bones[best]; }
+      const r = lerp(SL.r[0], SL.r[1], R()), g = new T.IcosahedronGeometry(1, 2), p = g.attributes.position, RL = rng(SL.seed * 97 + lumps.length);
+      const seedN = [RL() * 6.3, RL() * 6.3, RL() * 6.3]; for (let i = 0; i < p.count; i++) { const v = new T.Vector3().fromBufferAttribute(p, i), k = 1 + .22 * Math.sin(v.x * 3.1 + seedN[0]) * Math.sin(v.y * 2.7 + seedN[1]) + .12 * Math.sin(v.z * 5.3 + seedN[2]); v.multiplyScalar(k); v.y = v.y * (v.y > 0 ? .55 : .25); p.setXYZ(i, v.x, v.y, v.z); }
+      g.computeVertexNormals(); const m = new T.Mesh(g, snowM); m.name = 'giantSnowLump'; const ws = root.getWorldScale(new T.Vector3()).x; m.scale.setScalar(r * ws * (.9 + .3 * RL()) * (SL.k ?? 1)); m.position.copy(h.point).addScaledVector(n, -.08 * r * ws);
+      m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), n.clone().lerp(new T.Vector3(0, 1, 0), .5).normalize()); m.rotateY(RL() * 6.3); root.add(m); m.updateMatrixWorld(true); parent.attach(m); lumps.push(m); } }
+
   root.traverse(o => { if (o.isMesh || o.isSprite) { o.userData.live = true; o.castShadow = false; } });
 
   // animation: one AnimationMixer, ONE clip at a time, time set absolutely (stateless in t); the hunch + grip are layered on top
@@ -180,7 +198,7 @@ export function buildIceGiant({P, gltf, tex, pine, standIn}, {M = null} = {}) {
   setState();
   const eyeWorld = () => eyes[0].getWorldPosition(new T.Vector3()).add(eyes[1].getWorldPosition(new T.Vector3())).multiplyScalar(.5);
   return {root, bones, body, P, setState, faces: P.faces, eyeWorld, standIn, face: () => faceNow, handWorld: side => bones['indexf1.' + side].getWorldPosition(new T.Vector3()),
-    parts: {eyes, halos, beard: beardMeshes, peaks: peakMeshes, pines, jaw, brows}, stoneMaterial: stoneM,
+    parts: {eyes, halos, beard: beardMeshes, peaks: peakMeshes, pines, jaw, brows, lumps}, stoneMaterial: stoneM,
     bind: {minY: box0.min.y, maxY: box0.max.y, riseFrom, span: box0.max.y - riseFrom, eyeY: E.at[1]}};
 }
 
