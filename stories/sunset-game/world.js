@@ -16,7 +16,7 @@ import * as VB from '../../parts/village/build.js';
 
 export const LAYER = V.LAYER, isNight = V.isNight, hill = V.hill;
 const blue = spec => spec.look4 === 'blueHour';
-export const LOOK = spec => blue(spec) ? {fog: {color: '#3f5f88', near: 120, far: 2200, height: {amount: 0}}, envPreset: 'day', envIntensity: .4, cloudCover: .25} : V.LOOK(spec);
+export const LOOK = spec => blue(spec) ? {fog: {color: '#3f5f88', near: 260, far: 3600, height: {amount: 0}}, envPreset: 'day', envIntensity: .4, cloudCover: .25} : V.LOOK(spec);
 export const groundY = (x, z) => V.groundY(x, z);
 let GI = null;
 const standInOf = spec => !!spec.giant?.standIn || (typeof location !== 'undefined' && new URLSearchParams(location.search).get('standin') === '1');
