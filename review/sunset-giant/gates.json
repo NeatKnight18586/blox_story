@@ -1,0 +1,80 @@
+{
+ "1": {
+  "coverage": 0.314,
+  "bbox": 0.52,
+  "unoccluded": 0.851,
+  "gapMax": 0.08,
+  "eyePx": 184,
+  "eyeInFrame": true,
+  "cover_ok": true,
+  "unocc_ok": false,
+  "gap_ok": true,
+  "eye_ok": true,
+  "pass": false
+ },
+ "2": {
+  "coverage": 0.238,
+  "bbox": 0.481,
+  "unoccluded": 0.92,
+  "gapMax": 0.08,
+  "eyePx": 155,
+  "eyeInFrame": true,
+  "cover_ok": true,
+  "unocc_ok": true,
+  "gap_ok": true,
+  "eye_ok": true,
+  "pass": true
+ },
+ "3": {
+  "coverage": 0.251,
+  "bbox": 0.431,
+  "unoccluded": 0.926,
+  "gapMax": 0,
+  "eyePx": 0,
+  "eyeInFrame": true,
+  "cover_ok": true,
+  "unocc_ok": true,
+  "gap_ok": true,
+  "eye_ok": false,
+  "pass": false
+ },
+ "4": {
+  "coverage": 0.224,
+  "bbox": 0.408,
+  "unoccluded": 0.94,
+  "gapMax": 0,
+  "eyePx": 29,
+  "eyeInFrame": true,
+  "cover_ok": true,
+  "unocc_ok": true,
+  "gap_ok": true,
+  "eye_ok": false,
+  "pass": false
+ },
+ "5": {
+  "coverage": 0.275,
+  "bbox": 0.476,
+  "unoccluded": 0.927,
+  "gapMax": 0,
+  "eyePx": 121,
+  "eyeInFrame": true,
+  "cover_ok": true,
+  "unocc_ok": true,
+  "gap_ok": true,
+  "eye_ok": true,
+  "pass": true
+ },
+ "6": {
+  "coverage": 0.344,
+  "bbox": 0.558,
+  "unoccluded": 0.85,
+  "gapMax": 0.08,
+  "eyePx": 259,
+  "eyeInFrame": true,
+  "cover_ok": true,
+  "unocc_ok": false,
+  "gap_ok": true,
+  "eye_ok": true,
+  "pass": false
+ }
+}

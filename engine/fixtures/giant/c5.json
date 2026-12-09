@@ -1,0 +1,152 @@
+{
+ "note": "F3 Giant candidate 5: broad square, ice pauldrons",
+ "slug": "village",
+ "fps": 24,
+ "format": 6,
+ "acting": 6,
+ "rig": "r6",
+ "twos": false,
+ "faceLife": false,
+ "labels": false,
+ "world": "parts/village/world.js",
+ "cues": "engine/fixtures/acting6/cues.json",
+ "post": "cine",
+ "camera": "cine",
+ "grade": "clear",
+ "location": "festivalPlaza",
+ "look4": "dusk",
+ "look": "dawn",
+ "skyDist": 680,
+ "cast": {
+  "giant": {
+   "style": "v5",
+   "tier": "hero",
+   "keepScale": true,
+   "scale": 8,
+   "skin": "#c3d1dd",
+   "regions": {
+    "torso": {
+     "main": "#5d7188",
+     "edge": "#4a5c70",
+     "edgeW": 0.05,
+     "collarH": 0.1
+    },
+    "arms": {
+     "upper": "#5d7188",
+     "lower": "#c3d1dd",
+     "sleeve": "wrist"
+    },
+    "legs": {
+     "main": "#3f4f64",
+     "shoes": "#2c3746"
+    }
+   },
+   "accessories": [
+    {
+     "name": "giHair",
+     "style": "wild",
+     "lean": 4
+    },
+    {
+     "name": "giBeard",
+     "tip": -0.7,
+     "w": 1.15,
+     "cut": 1,
+     "lean": 4
+    },
+    {
+     "name": "giPauldrons",
+     "n": 4,
+     "lean": 4
+    },
+    {
+     "name": "giScarf",
+     "turns": 0,
+     "tail": 1,
+     "lean": 4
+    },
+    {
+     "name": "giEye",
+     "lean": 4
+    }
+   ],
+   "faceStyle": "v6",
+   "face": {
+    "brows": "worried",
+    "eyes": "none",
+    "mouth": "frown",
+    "extras": []
+   },
+   "torsoShape": "broad",
+   "age": 40,
+   "noTag": true,
+   "at": "street",
+   "offset": [
+    12,
+    0,
+    -28
+   ],
+   "yaw": 0,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ]
+  },
+  "kid": {
+   "style": "v5",
+   "troupe": "LITTLE",
+   "at": "street",
+   "yaw": 0,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ],
+   "offset": [
+    5,
+    0,
+    -18
+   ]
+  }
+ },
+ "shots": [
+  {
+   "id": "giant-5",
+   "frames": 24,
+   "duration": 1,
+   "size": "ews",
+   "mood": "awe",
+   "move": "static-drift",
+   "angle": "low",
+   "from": {
+    "position": [
+     8,
+     10,
+     72
+    ],
+    "target": [
+     12,
+     16,
+     -22
+    ],
+    "fov": 52
+   },
+   "to": {
+    "position": [
+     8,
+     10,
+     72
+    ],
+    "target": [
+     12,
+     16,
+     -22
+    ],
+    "fov": 52
+   }
+  }
+ ]
+}
