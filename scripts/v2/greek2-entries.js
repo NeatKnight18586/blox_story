@@ -20,6 +20,8 @@ export function loadFailures(d, allow = []) { const bad = [];
   for (const l of d.loose ?? []) if (l.why) bad.push(`piece ${l.name ?? ''} (${l.why})`);
   for (const n of d.notes ?? []) if (/has no handle/.test(n)) bad.push(n);
   return bad.filter(b => !allow.some(re => re.test(b))); }   // `allow` = a documented KNOWN drop the owner has seen (named in the report), never a blanket pass
+// the ONE documented known drop (Zeus's LaurelLeaves has no Handle in the model; dropped since GREEK-2, owner approved Zeus as seen)
+export const KNOWN_DROPS = {2683482724: [/LaurelLeaves has no handle/]};
 const he = (a, o = {}) => (a ? {id: a.key, name: a.name, ...o} : null);
 export function whole(d, mid, {dropHat = false, hat = null} = {}) {
   const {hats, hairs, extras} = splitHead(d), h0 = dropHat ? null : hats[0] ?? null, c = d.clothing ?? {};
@@ -35,7 +37,7 @@ if (process.argv[1] && import.meta.url === new URL('file://' + process.argv[1]).
   for (const m of G.models) { const r = byId[m.id] ?? {ok: false, why: 'no row (fetch did not run)'}, base = {n: m.n, id: m.id, name: m.name, role: m.role, pick: m.pick, ok: !!r.ok, why: r.why ?? null, rig: r.rig ?? null};
     if (m.role === 'set') { out.SETS.push(base); continue; }
     const d = r.ok && /^store6/.test(r.route ?? '') ? rd(`store/${m.id}.json`) : null;
-    if (d?.ok && loadFailures(d).length) out.ACTORS.push({...base, ok: false, why: 'asset_loaded FAIL, did not load: ' + loadFailures(d).join('; ')});
+    if (d?.ok && loadFailures(d, KNOWN_DROPS[m.id] ?? []).length) out.ACTORS.push({...base, ok: false, why: 'asset_loaded FAIL, did not load: ' + loadFailures(d, KNOWN_DROPS[m.id] ?? []).join('; ')});
     else if (d?.ok) out.ACTORS.push({...base, entry: whole(d, m.id), facts: {parts: r.parts, meshes: r.meshes, accessories: (d.accessories ?? []).length, weapons: (d.weapons ?? []).length, loose: (d.loose ?? []).length, extraModels: d.extraModels ?? [], notes: d.notes ?? [], dropped: d.dropped ?? {}}});
     else if (/^store6/.test(r.route ?? '')) out.ACTORS.push({...base, ok: false, why: r.why ?? 'store digest missing'});
     else out.PROPS.push(base); }
