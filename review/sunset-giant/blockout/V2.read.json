@@ -1,0 +1,70 @@
+{
+ "M1": {
+  "face": 0.1134,
+  "global": 0.1767,
+  "ratio": 0.642,
+  "pass": false
+ },
+ "M2": {
+  "eye": 0.982,
+  "p99": 0.8793,
+  "pass": true
+ },
+ "M3": {
+  "giant": 0.2903,
+  "ring": 0.621,
+  "diff": 0.3307,
+  "pass": true
+ },
+ "M4": {
+  "plaza": 0.6064,
+  "giantLit": 0.3714,
+  "ratio": 1.633,
+  "pass": false
+ },
+ "M5": {
+  "peaks": 3,
+  "top2": [
+   [
+    194,
+    92.0
+   ],
+   [
+    87,
+    123.0
+   ]
+  ],
+  "centre": 195.0,
+  "catEars": false,
+  "pass": false
+ },
+ "M6": {
+  "clusters": [
+   [
+    0.182,
+    0.266
+   ],
+   [
+    0.282,
+    0.644
+   ],
+   [
+    0.47,
+    0.072
+   ],
+   [
+    0.864,
+    0.019
+   ]
+  ],
+  "big": 3,
+  "minGap": 0.1,
+  "pass": true
+ },
+ "M7": {
+  "birds": 0,
+  "pass": true,
+  "note": "no birds"
+ },
+ "passed": 4
+}

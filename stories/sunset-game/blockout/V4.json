@@ -1,0 +1,241 @@
+{
+ "id": "V4",
+ "name": "GUARDIAN",
+ "read": "arms spread wide onto two far peaks; broad chest; head centred, low between the shoulders",
+ "units": "every size below is a ratio of the shoulder width S (S in studs). Local frame: x = screen right, y = up from the Giant's ground, z = toward camera C. parts.mass = the shoulder mass (guard: skull top 0.10-0.20 S below its top)",
+ "S": 270,
+ "place": {
+  "d": 740,
+  "lat": 0,
+  "topElev": 37
+ },
+ "parts": [
+  {
+   "n": "traps",
+   "t": "ellipsoid",
+   "c": [
+    0,
+    0.98,
+    -0.04
+   ],
+   "r": [
+    0.5,
+    0.15,
+    0.26
+   ],
+   "mass": true
+  },
+  {
+   "n": "deltoidL",
+   "t": "ellipsoid",
+   "c": [
+    0.42,
+    0.94,
+    0.02
+   ],
+   "r": [
+    0.17,
+    0.18,
+    0.18
+   ],
+   "mass": true
+  },
+  {
+   "n": "deltoidR",
+   "t": "ellipsoid",
+   "c": [
+    -0.42,
+    0.94,
+    0.02
+   ],
+   "r": [
+    0.17,
+    0.18,
+    0.18
+   ],
+   "mass": true
+  },
+  {
+   "n": "chest",
+   "t": "ellipsoid",
+   "c": [
+    0,
+    0.7,
+    0.04
+   ],
+   "r": [
+    0.46,
+    0.22,
+    0.22
+   ],
+   "rot": [
+    8,
+    0,
+    0
+   ]
+  },
+  {
+   "n": "ribs",
+   "t": "ellipsoid",
+   "c": [
+    0,
+    0.54,
+    0.0
+   ],
+   "r": [
+    0.36,
+    0.17,
+    0.22
+   ]
+  },
+  {
+   "n": "belly",
+   "t": "ellipsoid",
+   "c": [
+    0,
+    0.42,
+    -0.06
+   ],
+   "r": [
+    0.29,
+    0.18,
+    0.25
+   ]
+  }
+ ],
+ "head": {
+  "c": [
+   0,
+   0.875,
+   0.24
+  ],
+  "w": 0.25,
+  "h": 0.24,
+  "d": 0.23,
+  "eyeY": -0.04,
+  "jaw": {
+   "c": [
+    0,
+    0.785,
+    0.23
+   ],
+   "s": [
+    0.21,
+    0.09,
+    0.15
+   ]
+  }
+ },
+ "brow": {
+  "over": 0.08,
+  "h": 0.06,
+  "wide": 1.1,
+  "tilt": -6
+ },
+ "eyes": {
+  "r": 0.016,
+  "sep": 0.12
+ },
+ "legs": [
+  {
+   "hip": [
+    0.2,
+    0.4,
+    -0.1
+   ],
+   "knee": [
+    0.26,
+    0.22,
+    0.04
+   ],
+   "ankle": [
+    0.24,
+    0.05,
+    -0.1
+   ],
+   "r": [
+    0.12,
+    0.1
+   ]
+  },
+  {
+   "hip": [
+    -0.2,
+    0.4,
+    -0.1
+   ],
+   "knee": [
+    -0.26,
+    0.22,
+    0.04
+   ],
+   "ankle": [
+    -0.24,
+    0.05,
+    -0.1
+   ],
+   "r": [
+    0.12,
+    0.1
+   ]
+  }
+ ],
+ "arms": [
+  {
+   "side": "L",
+   "shoulder": [
+    0.46,
+    0.94,
+    0.04
+   ],
+   "upper": 0.72,
+   "fore": 0.84,
+   "r": [
+    0.17,
+    0.15,
+    0.12
+   ],
+   "hand": {
+    "w": 0.32,
+    "h": 0.12,
+    "l": 0.24
+   },
+   "to": {
+    "peak": "ridge6"
+   },
+   "pole": [
+    1,
+    0.3,
+    -0.2
+   ]
+  },
+  {
+   "side": "R",
+   "shoulder": [
+    -0.46,
+    0.94,
+    0.04
+   ],
+   "upper": 0.72,
+   "fore": 0.84,
+   "r": [
+    0.17,
+    0.15,
+    0.12
+   ],
+   "hand": {
+    "w": 0.32,
+    "h": 0.12,
+    "l": 0.24
+   },
+   "to": {
+    "peak": "ridge1"
+   },
+   "pole": [
+    -1,
+    0.3,
+    -0.2
+   ]
+  }
+ ]
+}

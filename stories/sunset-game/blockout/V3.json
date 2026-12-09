@@ -1,0 +1,274 @@
+{
+ "id": "V3",
+ "name": "MOUNTAIN-BACK",
+ "read": "an oversized back hump shaped like a mountain peak (carries the pines later); small head forward under it; one hand on the ridge, the other arm hanging",
+ "units": "every size below is a ratio of the shoulder width S (S in studs). Local frame: x = screen right, y = up from the Giant's ground, z = toward camera C. parts.mass = the shoulder mass (guard: skull top 0.10-0.20 S below its top)",
+ "S": 300,
+ "place": {
+  "d": 680,
+  "lat": 0,
+  "topElev": 40
+ },
+ "parts": [
+  {
+   "n": "peak",
+   "t": "box",
+   "c": [
+    0.04,
+    1.2,
+    -0.1
+   ],
+   "s": [
+    0.56,
+    0.56,
+    0.42
+   ],
+   "rot": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "n": "peakBase",
+   "t": "ellipsoid",
+   "c": [
+    0,
+    1.02,
+    -0.1
+   ],
+   "r": [
+    0.4,
+    0.22,
+    0.3
+   ],
+   "rot": [
+    -6,
+    0,
+    0
+   ]
+  },
+  {
+   "n": "traps",
+   "t": "ellipsoid",
+   "c": [
+    0,
+    0.88,
+    0.0
+   ],
+   "r": [
+    0.48,
+    0.14,
+    0.26
+   ],
+   "mass": true
+  },
+  {
+   "n": "deltoidL",
+   "t": "ellipsoid",
+   "c": [
+    0.4,
+    0.84,
+    0.06
+   ],
+   "r": [
+    0.16,
+    0.16,
+    0.17
+   ],
+   "mass": true
+  },
+  {
+   "n": "deltoidR",
+   "t": "ellipsoid",
+   "c": [
+    -0.4,
+    0.84,
+    0.06
+   ],
+   "r": [
+    0.16,
+    0.16,
+    0.17
+   ],
+   "mass": true
+  },
+  {
+   "n": "chest",
+   "t": "ellipsoid",
+   "c": [
+    0,
+    0.6,
+    0.06
+   ],
+   "r": [
+    0.34,
+    0.19,
+    0.22
+   ],
+   "rot": [
+    -20,
+    0,
+    0
+   ]
+  },
+  {
+   "n": "belly",
+   "t": "ellipsoid",
+   "c": [
+    0,
+    0.5,
+    -0.14
+   ],
+   "r": [
+    0.28,
+    0.21,
+    0.28
+   ],
+   "rot": [
+    -30,
+    0,
+    0
+   ]
+  }
+ ],
+ "head": {
+  "c": [
+   0,
+   0.785,
+   0.26
+  ],
+  "w": 0.23,
+  "h": 0.22,
+  "d": 0.22,
+  "eyeY": -0.03,
+  "jaw": {
+   "c": [
+    0,
+    0.7,
+    0.3
+   ],
+   "s": [
+    0.19,
+    0.08,
+    0.15
+   ]
+  }
+ },
+ "brow": {
+  "over": 0.07,
+  "h": 0.055,
+  "wide": 1.1,
+  "tilt": -6
+ },
+ "eyes": {
+  "r": 0.015,
+  "sep": 0.11
+ },
+ "legs": [
+  {
+   "hip": [
+    0.2,
+    0.44,
+    -0.26
+   ],
+   "knee": [
+    0.27,
+    0.26,
+    -0.07
+   ],
+   "ankle": [
+    0.25,
+    0.05,
+    -0.21
+   ],
+   "r": [
+    0.12,
+    0.1
+   ]
+  },
+  {
+   "hip": [
+    -0.2,
+    0.44,
+    -0.26
+   ],
+   "knee": [
+    -0.27,
+    0.26,
+    -0.07
+   ],
+   "ankle": [
+    -0.25,
+    0.05,
+    -0.21
+   ],
+   "r": [
+    0.12,
+    0.1
+   ]
+  }
+ ],
+ "arms": [
+  {
+   "side": "L",
+   "shoulder": [
+    0.43,
+    0.84,
+    0.06
+   ],
+   "upper": 0.56,
+   "fore": 0.66,
+   "r": [
+    0.17,
+    0.15,
+    0.12
+   ],
+   "hand": {
+    "w": 0.32,
+    "h": 0.12,
+    "l": 0.24
+   },
+   "to": {
+    "peak": "ridge5"
+   },
+   "pole": [
+    0.35,
+    0,
+    -1
+   ]
+  },
+  {
+   "side": "R",
+   "shoulder": [
+    -0.43,
+    0.84,
+    0.06
+   ],
+   "upper": 0.56,
+   "fore": 0.66,
+   "r": [
+    0.17,
+    0.15,
+    0.12
+   ],
+   "hand": {
+    "w": 0.32,
+    "h": 0.12,
+    "l": 0.24
+   },
+   "to": {
+    "p": [
+     -0.5,
+     -0.3,
+     0.24
+    ]
+   },
+   "pole": [
+    -0.2,
+    0,
+    -1
+   ]
+  }
+ ]
+}
