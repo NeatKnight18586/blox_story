@@ -106,22 +106,34 @@ MPFB 2.0.18 (code GPL-3.0, not shipped; its data = CC0 1.0, LICENSE.ASSETS.md); 
 | eyebrows material | `eyebrows/eyebrow001/eyebrow001.mhmat` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
 | eyelashes | `eyelashes/eyelashes02/eyelashes02.mhclo` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
 | eyelashes material | `eyelashes/eyelashes02/eyelashes02.mhmat` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
-| hair | `hair/short02/short02.mhclo` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
-| hair material | `hair/short02/short02.mhmat` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
-| clothes | `clothes/male_casualsuit01/male_casualsuit01.mhclo` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
-| clothes material | `clothes/male_casualsuit01/male_casualsuit01.mhmat` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
+| clothes | `clothes/male_worksuit01/male_worksuit01.mhclo` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
+| clothes material | `clothes/male_worksuit01/male_worksuit01.mhmat` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
 | rig | `rig.default.json` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
-| target faceA | `l-cheek-volume-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
-| target faceA | `r-cheek-volume-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target base | `nose-hump-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target base | `nose-trans-in.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target base | `nose-septumangle-decr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target base | `nose-scale-vert-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target base | `nose-volume-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target base | `r-eye-height1-decr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target base | `l-eye-push1-in.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target base | `r-eye-push1-in.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target base | `eyebrows-trans-forward.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target base | `l-cheek-bones-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target base | `chin-prominent-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target faceA | `nose-scale-horiz-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target faceA | `nose-compression-compress.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
 | target faceA | `eyebrows-trans-down.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
-| target faceA | `nose-point-width-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
-| target faceB | `head-scale-vert-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
-| target faceB | `eyebrows-angle-down.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target faceA | `head-scale-horiz-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target faceA | `chin-width-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target faceB | `nose-curve-convex.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target faceB | `nose-point-down.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
 | target faceB | `nose-scale-vert-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target faceB | `eyebrows-angle-up.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target faceB | `head-scale-vert-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
 | target faceB | `chin-height-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
-| target faceB | `mouth-angles-down.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
-| target faceC | `head-scale-horiz-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
-| target faceC | `nose-scale-horiz-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
-| target faceC | `mouth-scale-horiz-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target faceC | `nose-scale-vert-decr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target faceC | `nose-width1-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target faceC | `eyebrows-trans-forward.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target faceC | `l-cheek-volume-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
 | target faceC | `chin-width-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
-| target faceC | `l-cheek-bones-decr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+| target faceC | `mouth-scale-horiz-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |

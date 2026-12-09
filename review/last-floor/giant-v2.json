@@ -1,0 +1,547 @@
+{
+ "blender": "4.2.15 LTS",
+ "module": "bl_ext.user_default.mpfb",
+ "pack": "makehuman_system_assets_cc0.zip",
+ "assets": [
+  {
+   "kind": "base mesh + macro targets",
+   "file": "3dobjs",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "skin",
+   "file": "skins/old_caucasian_male/old_caucasian_male.mhmat",
+   "license": "CC0 1.0 (makehuman_system_assets_cc0 pack)",
+   "cc0": true
+  },
+  {
+   "kind": "eyes",
+   "file": "eyes/high-poly/high-poly.mhclo",
+   "license": "CC0 1.0 (makehuman_system_assets_cc0 pack)",
+   "cc0": true
+  },
+  {
+   "kind": "eyebrows",
+   "file": "eyebrows/eyebrow001/eyebrow001.mhclo",
+   "license": "CC0 1.0 (makehuman_system_assets_cc0 pack)",
+   "cc0": true
+  },
+  {
+   "kind": "eyebrows material",
+   "file": "eyebrows/eyebrow001/eyebrow001.mhmat",
+   "license": "CC0 1.0 (makehuman_system_assets_cc0 pack)",
+   "cc0": true
+  },
+  {
+   "kind": "eyelashes",
+   "file": "eyelashes/eyelashes02/eyelashes02.mhclo",
+   "license": "CC0 1.0 (makehuman_system_assets_cc0 pack)",
+   "cc0": true
+  },
+  {
+   "kind": "eyelashes material",
+   "file": "eyelashes/eyelashes02/eyelashes02.mhmat",
+   "license": "CC0 1.0 (makehuman_system_assets_cc0 pack)",
+   "cc0": true
+  },
+  {
+   "kind": "clothes",
+   "file": "clothes/male_worksuit01/male_worksuit01.mhclo",
+   "license": "CC0 1.0 (makehuman_system_assets_cc0 pack)",
+   "cc0": true
+  },
+  {
+   "kind": "clothes material",
+   "file": "clothes/male_worksuit01/male_worksuit01.mhmat",
+   "license": "CC0 1.0 (makehuman_system_assets_cc0 pack)",
+   "cc0": true
+  },
+  {
+   "kind": "rig",
+   "file": "rig.default.json",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target base",
+   "file": "nose-hump-incr.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target base",
+   "file": "nose-trans-in.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target base",
+   "file": "nose-septumangle-decr.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target base",
+   "file": "nose-scale-vert-incr.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target base",
+   "file": "nose-volume-incr.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target base",
+   "file": "r-eye-height1-decr.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target base",
+   "file": "l-eye-push1-in.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target base",
+   "file": "r-eye-push1-in.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target base",
+   "file": "eyebrows-trans-forward.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target base",
+   "file": "l-cheek-bones-incr.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target base",
+   "file": "chin-prominent-incr.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target faceA",
+   "file": "nose-scale-horiz-incr.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target faceA",
+   "file": "nose-compression-compress.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target faceA",
+   "file": "eyebrows-trans-down.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target faceA",
+   "file": "head-scale-horiz-incr.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target faceA",
+   "file": "chin-width-incr.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target faceB",
+   "file": "nose-curve-convex.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target faceB",
+   "file": "nose-point-down.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target faceB",
+   "file": "nose-scale-vert-incr.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target faceB",
+   "file": "eyebrows-angle-up.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target faceB",
+   "file": "head-scale-vert-incr.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target faceB",
+   "file": "chin-height-incr.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target faceC",
+   "file": "nose-scale-vert-decr.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target faceC",
+   "file": "nose-width1-incr.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target faceC",
+   "file": "eyebrows-trans-forward.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target faceC",
+   "file": "l-cheek-volume-incr.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target faceC",
+   "file": "chin-width-incr.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  },
+  {
+   "kind": "target faceC",
+   "file": "mouth-scale-horiz-incr.target.gz",
+   "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
+   "cc0": true
+  }
+ ],
+ "fails": [
+  "exception: NameError(\"name 'H' is not defined\")"
+ ],
+ "steps": [
+  "MPFB 2.0.18 user data /home/runner/.config/blender/4.2/extensions/.user/user_default/mpfb/data",
+  "pack installed ok=True err=None files=517",
+  "human created: 19158 verts",
+  "skin old_caucasian_male.mhmat",
+  "eyes high-poly.mhclo",
+  "eyebrows eyebrow001.mhclo",
+  "eyelashes eyelashes02.mhclo",
+  "clothes male_worksuit01.mhclo",
+  "rig default: 163 bones {'fingers': 30, 'jaw': 1, 'eyes': 2, 'lids/face': 40}",
+  "v2 base face [\"nose/nose-hump-incr.target.gz\", \"nose/nose-trans-in.target.gz\", \"nose/nose-septumangle-decr.target.gz\", \"nose/nose-scale-vert-incr.target.gz\", \"nose/nose-volume-incr.target.gz\", \"eyes/r-eye-height1-decr.target.gz\", \"eyes/l-eye-push1-in.target.gz\", \"eyes/r-eye-push1-in.target.gz\", \"eyebrows/eyebrows-trans-forward.target.gz\", \"cheek/l-cheek-bones-incr.target.gz\", \"chin/chin-prominent-incr.target.gz\"]",
+  "body take B built",
+  "variants {\"faceA\": [\"nose/nose-scale-horiz-incr.target.gz\", \"nose/nose-compression-compress.target.gz\", \"eyebrows/eyebrows-trans-down.target.gz\", \"head/head-scale-horiz-incr.target.gz\", \"chin/chin-width-incr.target.gz\"], \"faceB\": [\"nose/nose-curve-convex.target.gz\", \"nose/nose-point-down.target.gz\", \"nose/nose-scale-vert-incr.target.gz\", \"eyebrows/eyebrows-angle-up.target.gz\", \"head/head-scale-vert-incr.target.gz\", \"chin/chin-height-incr.target.gz\"], \"faceC\": [\"nose/nose-scale-vert-decr.target.gz\", \"nose/nose-width1-incr.target.gz\", \"eyebrows/eyebrows-trans-forward.target.gz\", \"cheek/l-cheek-volume-incr.target.gz\", \"chin/chin-width-incr.target.gz\", \"mouth/mouth-scale-horiz-incr.target.gz\"]}",
+  "baked: 10634 body verts, morphs ['faceA', 'faceB', 'faceC']",
+  "v2: no shell beard (the kit grows hair cards)",
+  "look remapped brown_eye.png, eyebrow001.png, eyelashes02.png, male_worksuit01_ao.png, male_worksuit01_diffuse.png, male_worksuit01_normal.png, old_lightskinned_male_diffuse.png"
+ ],
+ "mpfb": "2.0.18",
+ "mpfbLicenseFile": "/home/runner/work/blox_story/blox_story/renders/cache/rig1/mpfb-LICENSE.ASSETS-2.0.18.md",
+ "packFiles": 517,
+ "packMeta": {
+  "makehuman_system_assets.json": {}
+ },
+ "macros": {
+  "gender": 1.0,
+  "age": 0.92,
+  "muscle": 0.92,
+  "weight": 0.62,
+  "height": 0.5,
+  "proportions": 0.42,
+  "race": {
+   "caucasian": 0.55,
+   "asian": 0.2,
+   "african": 0.25
+  }
+ },
+ "skinsAvailable": [
+  "middleage_african_female.mhmat",
+  "middleage_african_male.mhmat",
+  "middleage_asian_female.mhmat",
+  "middleage_asian_male.mhmat",
+  "middleage_caucasian_female.mhmat",
+  "middleage_caucasian_male.mhmat",
+  "old_african_female.mhmat",
+  "old_african_male.mhmat",
+  "old_asian_female.mhmat",
+  "old_asian_male.mhmat",
+  "old_caucasian_female.mhmat",
+  "old_caucasian_male.mhmat",
+  "toon01.mhmat",
+  "young_african_female.mhmat",
+  "young_african_male.mhmat",
+  "young_asian_female.mhmat",
+  "young_asian_male.mhmat",
+  "young_caucasian_female.mhmat",
+  "young_caucasian_female2.mhmat",
+  "young_caucasian_female_special_suit.mhmat",
+  "young_caucasian_male.mhmat",
+  "young_caucasian_male2.mhmat",
+  "young_caucasian_male_special_suit.mhmat"
+ ],
+ "available": {
+  "eyes": [
+   "high-poly.mhclo",
+   "low-poly.mhclo"
+  ],
+  "eyebrows": [
+   "eyebrow001.mhclo",
+   "eyebrow002.mhclo",
+   "eyebrow003.mhclo",
+   "eyebrow004.mhclo",
+   "eyebrow005.mhclo",
+   "eyebrow006.mhclo",
+   "eyebrow007.mhclo",
+   "eyebrow008.mhclo",
+   "eyebrow009.mhclo",
+   "eyebrow010.mhclo",
+   "eyebrow011.mhclo",
+   "eyebrow012.mhclo"
+  ],
+  "eyelashes": [
+   "eyelashes01.mhclo",
+   "eyelashes02.mhclo",
+   "eyelashes03.mhclo",
+   "eyelashes04.mhclo"
+  ],
+  "clothes": [
+   "fedora01.mhclo",
+   "fedora_cocked.mhclo",
+   "female_casualsuit01.mhclo",
+   "female_casualsuit02.mhclo",
+   "female_elegantsuit01.mhclo",
+   "female_sportsuit01.mhclo",
+   "male_casualsuit01.mhclo",
+   "male_casualsuit02.mhclo",
+   "male_casualsuit03.mhclo",
+   "male_casualsuit04.mhclo",
+   "male_casualsuit05.mhclo",
+   "male_casualsuit06.mhclo",
+   "male_elegantsuit01.mhclo",
+   "male_worksuit01.mhclo",
+   "shoes01.mhclo",
+   "shoes02.mhclo",
+   "shoes03.mhclo",
+   "shoes04.mhclo",
+   "shoes05.mhclo",
+   "shoes06.mhclo"
+  ]
+ },
+ "bones": 163,
+ "rigCheck": {
+  "fingers": 30,
+  "jaw": 1,
+  "eyes": 2,
+  "lids/face": 40
+ },
+ "faceBones": [
+  "special04",
+  "oris02",
+  "oris01",
+  "oris06.L",
+  "oris07.L",
+  "oris06.R",
+  "oris07.R",
+  "levator02.L",
+  "levator03.L",
+  "levator04.L",
+  "levator05.L",
+  "levator02.R",
+  "levator03.R",
+  "levator04.R",
+  "levator05.R",
+  "oris04.L",
+  "oris03.L",
+  "oris04.R",
+  "oris03.R",
+  "oris06",
+  "oris05",
+  "special03",
+  "levator06.L",
+  "levator06.R",
+  "special06.L",
+  "special05.L",
+  "orbicularis03.L",
+  "orbicularis04.L",
+  "special06.R",
+  "special05.R",
+  "orbicularis03.R",
+  "orbicularis04.R",
+  "temporalis01.L",
+  "temporalis01.R",
+  "temporalis02.L",
+  "risorius02.L",
+  "risorius03.L",
+  "temporalis02.R",
+  "risorius02.R",
+  "risorius03.R"
+ ],
+ "variants": {
+  "faceA": {
+   "note": "boxer: big broken nose bent to his left, heavy low straight brow, broad jaw",
+   "targets": [
+    "nose/nose-scale-horiz-incr.target.gz",
+    "nose/nose-compression-compress.target.gz",
+    "eyebrows/eyebrows-trans-down.target.gz",
+    "head/head-scale-horiz-incr.target.gz",
+    "chin/chin-width-incr.target.gz"
+   ],
+   "maxDelta": 0.00606
+  },
+  "faceB": {
+   "note": "hawk: long hooked nose (point down), high arched brow, long narrow face",
+   "targets": [
+    "nose/nose-curve-convex.target.gz",
+    "nose/nose-point-down.target.gz",
+    "nose/nose-scale-vert-incr.target.gz",
+    "eyebrows/eyebrows-angle-up.target.gz",
+    "head/head-scale-vert-incr.target.gz",
+    "chin/chin-height-incr.target.gz"
+   ],
+   "maxDelta": 0.01329
+  },
+  "faceC": {
+   "note": "bulldog: short wide flat nose, bushy jutting brow, wide square jaw, heavy cheeks",
+   "targets": [
+    "nose/nose-scale-vert-decr.target.gz",
+    "nose/nose-width1-incr.target.gz",
+    "eyebrows/eyebrows-trans-forward.target.gz",
+    "cheek/l-cheek-volume-incr.target.gz",
+    "chin/chin-width-incr.target.gz",
+    "mouth/mouth-scale-horiz-incr.target.gz"
+   ],
+   "maxDelta": 0.0099
+  }
+ },
+ "base2": [
+  "nose/nose-hump-incr.target.gz",
+  "nose/nose-trans-in.target.gz",
+  "nose/nose-septumangle-decr.target.gz",
+  "nose/nose-scale-vert-incr.target.gz",
+  "nose/nose-volume-incr.target.gz",
+  "eyes/r-eye-height1-decr.target.gz",
+  "eyes/l-eye-push1-in.target.gz",
+  "eyes/r-eye-push1-in.target.gz",
+  "eyebrows/eyebrows-trans-forward.target.gz",
+  "cheek/l-cheek-bones-incr.target.gz",
+  "chin/chin-prominent-incr.target.gz"
+ ],
+ "macrosB": {
+  "gender": 1.0,
+  "age": 0.92,
+  "muscle": 1.0,
+  "weight": 0.5,
+  "height": 0.5,
+  "proportions": 0.62,
+  "race": {
+   "caucasian": 0.55,
+   "asian": 0.2,
+   "african": 0.25
+  }
+ },
+ "masks": [
+  [
+   "body",
+   false
+  ],
+  [
+   "Delete.male_worksuit01",
+   true
+  ]
+ ],
+ "vertexGroups": [
+  "Delete.male_worksuit01",
+  "HelperGeometry",
+  "JointCubes",
+  "Left",
+  "Mid",
+  "Right",
+  "body",
+  "breast.L",
+  "breast.R",
+  "clavicle.L",
+  "clavicle.R",
+  "ears",
+  "eye.L",
+  "eye.R",
+  "finger1-1.L",
+  "finger1-1.R",
+  "finger1-2.L",
+  "finger1-2.R",
+  "finger1-3.L",
+  "finger1-3.R",
+  "finger2-1.L",
+  "finger2-1.R",
+  "finger2-2.L",
+  "finger2-2.R",
+  "finger2-3.L",
+  "finger2-3.R",
+  "finger3-1.L",
+  "finger3-1.R",
+  "finger3-2.L",
+  "finger3-2.R",
+  "finger3-3.L",
+  "finger3-3.R",
+  "finger4-1.L",
+  "finger4-1.R",
+  "finger4-2.L",
+  "finger4-2.R",
+  "finger4-3.L",
+  "finger4-3.R",
+  "finger5-1.L",
+  "finger5-1.R",
+  "finger5-2.L",
+  "finger5-2.R",
+  "finger5-3.L",
+  "finger5-3.R",
+  "fingernails",
+  "foot.L",
+  "foot.R",
+  "genitals",
+  "head",
+  "helper-genital",
+  "helper-hair",
+  "helper-l-eye",
+  "helper-l-eyelashes-1",
+  "helper-l-eyelashes-2",
+  "helper-lower-teeth",
+  "helper-r-eye",
+  "helper-r-eyelashes-1",
+  "helper-r-eyelashes-2",
+  "helper-skirt",
+  "helper-tights"
+ ],
+ "skinHiddenUnderClothes": 2746,
+ "images": [
+  "brown_eye.png",
+  "eyebrow001.png",
+  "eyelashes02.png",
+  "male_worksuit01_ao.png",
+  "male_worksuit01_diffuse.png",
+  "male_worksuit01_normal.png",
+  "old_lightskinned_male_diffuse.png"
+ ],
+ "glb": {
+  "path": "assets/creatures/giant/giant-v2.glb",
+  "bytes": 16999156
+ },
+ "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/blox_story/blox_story/scripts/v2/giant.py\", line 358, in <module>\n    R['glb'] = {'path': OUT, 'bytes': os.path.getsize(OUT)}; R['height_m'] = round(H, 4)\n                                                                                   ^\nNameError: name 'H' is not defined\n",
+ "pass": false
+}

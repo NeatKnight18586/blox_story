@@ -1,0 +1,10 @@
+Blender 4.2.15 LTS
+MPFB version 2.0.18
+# Creative Commons CC0 1.0 Universal
+-rw-r--r-- 1 runner runner 280737770 Dec  9 08:10 /home/runner/work/blox_story/blox_story/renders/cache/rig1/makehuman_system_assets_cc0.zip
+-rw-r--r-- 1 runner runner  45956992 Dec  9 08:10 mpfb.zip
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+Info: Preferences saved
+Blender 4.2.15 LTS (hash e8cd310002f4 built 2025-10-28 01:31:07)
