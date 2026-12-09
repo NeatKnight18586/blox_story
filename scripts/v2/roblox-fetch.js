@@ -120,7 +120,7 @@ function primMesh(shape, size) {   // a unit primitive in the part frame: box (1
 const xform = (m, cf) => { const pos = [], nrm = []; for (let i = 0; i < m.pos.length; i += 3) { const q = apply(cf, [m.pos[i], m.pos[i + 1], m.pos[i + 2]]); pos.push(...q.map(r4)); const n = [0, 1, 2].map(r => cf.rot[r * 3] * m.nrm[i] + cf.rot[r * 3 + 1] * m.nrm[i + 1] + cf.rot[r * 3 + 2] * m.nrm[i + 2]); nrm.push(...n.map(r4)); } return {pos, nrm, uv: m.uv, idx: m.idx}; };
 export async function bakeParts(parts, frame, {key, name, why, grip = null}) {
   const inv = cfInv(frame), meshes = []; let fileMeshes = 0, tris = 0, firstTex = null, firstColor = null, missing = [];
-  for (const x of parts) { const p = x.props, size = (p.size || p.Size).slice(), cf = cfMul(inv, p.CFrame), tr = p.Transparency ?? 0; if (tr >= .98) continue;
+  for (const x of parts) { const p = x.props; if (!(p.size || p.Size)) { missing.push('no size on ' + (p.Name ?? x.className)); continue; } const size = (p.size || p.Size).slice(), cf = cfMul(inv, p.CFrame), tr = p.Transparency ?? 0; if (tr >= .98) continue;
     const special = x.children.find(c => c.className === 'SpecialMesh'), mp = x.className === 'MeshPart'; let g = null, tex = null;
     if (mp || (special && special.props.MeshType === 5)) { const mid = assetId(mp ? (p.MeshId ?? p.MeshContent) : special.props.MeshId), m = mid ? await meshOf(mid, why) : null;
       if (!m) { missing.push(mid); continue; }

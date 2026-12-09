@@ -104,7 +104,7 @@ export async function digestCharacter(id, roots, ctx) {
   // accessories (Accessory / Hat): each in the frame of its body part (head: the head-centre frame cand5 expects)
   let k = 0;
   for (const acc of kids.filter(x => x.className === 'Accessory' || x.className === 'Hat')) {
-    const h = acc.children.find(c => nameOf(c) === 'Handle') ?? acc.children.find(c => c.props.CFrame); if (!h?.props.CFrame) { out.notes.push('accessory ' + nameOf(acc) + ' has no handle'); continue; }
+    const h = acc.children.find(c => nameOf(c) === 'Handle' && sizeOf(c.props)) ?? acc.children.find(c => c.props.CFrame && sizeOf(c.props));   // GREEK-2: a part with a size (an Attachment also has a CFrame) if (!h?.props.CFrame) { out.notes.push('accessory ' + nameOf(acc) + ' has no handle'); continue; }
     const att = h.children.find(c => c.className === 'Attachment'), part = (att && ATT_PART(nameOf(att))) || nearest(h.props.CFrame), frame = frames[part] ?? T0;
     const wk = weaponKind(nameOf(acc) + ' ' + nameOf(h), S.weaponWords);
     const it = await ctx.digestParts([h], frame, {key: `s${id}_${++k}`, name: nameOf(acc), why: `${id} accessory`});
@@ -150,7 +150,8 @@ export async function storeFetch(M, report, H) {
     let roots; try { roots = H.parseRoots(bytes); } catch (e) { rows.push({...mdl, ok: false, why: 'parse: ' + e.message}); continue; }
     const {roots: clean, dropped} = stripTree(roots, S.dropClasses), det = await H.details(mdl.id);
     const ctx = {store: S, meshOf: H.meshOf, texture: H.texture, bake: H.bake, digestParts: async (parts, frame, o) => { const it = await H.bakeParts(parts, frame, o); if (it.ok) H.writeJson(`items/${it.key}.json`, it.item); return it; }};
-    const d = await digestCharacter(mdl.id, clean, ctx); Object.assign(d, {v: STORE_V, n: mdl.n, role: mdl.role, storeName: det?.name ?? mdl.name ?? d.name, creator: det?.creator ?? null, dropped, scriptsImported: 0});
+    let d; try { d = await digestCharacter(mdl.id, clean, ctx); } catch (e) { rows.push({...mdl, ok: false, why: 'digest error: ' + String(e.message).slice(0, 200)}); continue; }   // GREEK-2: one bad model never takes the others down (named, hard FAIL)
+    Object.assign(d, {v: STORE_V, n: mdl.n, role: mdl.role, storeName: det?.name ?? mdl.name ?? d.name, creator: det?.creator ?? null, dropped, scriptsImported: 0});
     if (mdl.check === 'no-injury') { const names = []; const w = l => l.forEach(x => { names.push(nameOf(x)); w(x.children); }); w(clean); names.push(det?.name ?? '', det?.desc ?? '');
       d.injury = injuryHits(names, S.injuryWords); d.poolOk = false; d.poolWhy = d.injury.length ? 'blood / injury words: ' + d.injury.join('; ') : 'owner checks it AS-IS on sources.png first (kept out of the crew pool)'; }
     // the clothing templates as item digests (items/<templateId>.json, the format engine/cast5.js clothe() loads)
