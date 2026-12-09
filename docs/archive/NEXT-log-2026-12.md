@@ -73,3 +73,10 @@ Before ending: update "Where we are" above and add any new lesson as one numbere
 
 ## Sea-Rope one-pass (branch claude/gallant-ptolemy-j8rs30, not merged)
 P1-P6 done in one pass: see docs/LIBRARY.md (SEA-ROPE camera + animatic). `v2:plan` PASS; `v2:stability` (5 views > 2 %) and `v2:read` (faceShown/hold, kids-format rules on stand-ins) FAIL and were not chased (no fix round). Farm: `searope searopeanim lock` -> review/sea-rope/. Next: read the report, pick fixes, real-ship quality pass.
+
+## 2026-12-09 CAST-4 + SHOT KIT + HOOK PREVIS (session)
+- A: data/roblox.json sister.locked/pin (#1) + crewwear (catalog search, excludes by id with lineup-c evidence, accentRedShare .04, maxStriped 4); roblox-fetch.js pins / --crewwear; cast-remix.py CAST-4 crew (head plan, hue-based red/coral, captain coatFrom), captain.json lean dropped; cast-join lineup-c + gates crew_heads / crew_tops / crew_no_red / captain_unique / sister_locked (lean gate removed with the pose, owner); seagate verdict m.each; seawire gate.each / offs / dEls / scales.
+- Runs: 48230037893 (face-covering hood + mask, red bows, phone trio staggered: sister hid the hero), 48234940286 (only phone: side-on yaw 100), 48240475998 (only phone: front-only search, yaw 148, hero 78 % / sister 72 % unoccluded).
+- B: engine/shotkit.js (groupFrame dolly fit + re-centre, anchorFrame, fitFov, deocclude along the view ray, movePose push/rise/orbit/drift, solveShot, sequenceRules, pickVariants) + tests/v2/shotkit.test.js (11 pass).
+- C: parts/seashot.js (subjects as world boxes, ray deoccluder test + 26-ray clearance, measureView gate, anchor height), seawire cam.shot + viewOverride, seacast onShip (sister on nb) + hideStandIns, kraken fixture exposes group, hook-shots.json (18 rows x 3), hook-previs.js / -join.py, farm hookprevis jobs. Not rendered yet (chain stopped by the cast gate).
+- Weak spots seen on the sheets: office ties on CREW09/10, a bright yellow bandana CREW05, cat-ear beanie CREW11; red belt band on pool pants 169978310 (most crew); no vests in the catalog results.

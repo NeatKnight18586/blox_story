@@ -21,8 +21,10 @@ Current episode: stories/sea-rope ("The Sea Takes One Rope"): script.txt + voice
 ## Process
 Previs before animatic, sequence by sequence, owner approves each: HOOK (F1–F4) → MIDDLE → CLIMAX + PAYOFF → FINAL render. One phase per session; save as you go; the farm (20 shards, keywords on LINE 1 of assets/farm.request) always commits review images; the session opens its own sheets before reporting (LESSONS 1).
 
-## Where we are (2026-12-09)
-- main: ocean, fleet, kraken kit, underwater + whirlpool, LESSONS.md, this brief. Episode branch claude/gallant-ptolemy-j8rs30 (NOT merged): voice + cues, wiring, knots/props, Creator Store importer, cast data.
-- CAST-3 (3 farm runs, last 48199670580): visibility gate live (parts/seagate.js: 4 candidate cameras, silhouette/unoccluded/clearance, reported per view); open 3x3 spots; black squares gone (weapon block excluded, textures awaited); crew skin 6 tones; faces all visible; 6 sister candidates (review/cast/sister-candidates.png, owner picks; #1 in lineup).
-- STILL FAILING: visibility (SISTER 3/4 camera 1.2 studs from geometry), captain_lean_rail (right hand never lands on the rail, lean tile shows no rail), CREW05 coral vest competes with the hero's red (report gate).
-- NEXT STEP: fix those 3 (lean: find a rail with a clear stretch, camera that shows it), owner picks the sister, THEN SHOT KIT + HOOK previs F1-F4.
+## Where we are (2026-12-09, CAST-4)
+- Branch claude/gallant-ptolemy-j8rs30 (NOT merged). Farm runs 48230037893, 48234940286, 48240475998.
+- CAST-4 data PASS: sister = #1 locked by id (scale 0.85); crew = catalog bandanas / knit caps / headscarf / sailor cap / hair / 2 plain hats, 12 different heads, striped + work tops (<= 4 striped, 0 vests found), no red / coral; captain = the only skull tricorn + feather, teal coat (pool shirt 169978193), lean dropped. Sheet review/cast/searope-lineup-c.png.
+- STILL FAILING: phone-390 trio (visibility, per-subject): 3 full-body R6 side by side need ~12 studs of width; in 9:16 that caps the silhouette at ~15 % (< 25 %), and tighter they overlap. OWNER DECISION needed: stagger allowed (a small overlap), or a group rule for the trio, or a 2-shot.
+- SHOT KIT done (engine/shotkit.js + tests; parts/seashot.js in the fleet world). HOOK PREVIS wired (stories/sea-rope/hook-shots.json, scripts/v2/hook-previs*.{js,py}, farm `hookprevis`, chained after a PASSING cast) but NOT rendered: the cast gate stopped the chain.
+- PREFLIGHT gaps (rows fail by design until a kit exists): 2 ship drift + slack rope, 3 rope in the hero's hand to her ship, 6 toddler, 7 families cheering, 10 kids (crew are adults), 18 hammock pose.
+- NEXT STEP: owner rules on the phone trio + the gaps, then `cast hookprevis force`; animatic only when every row passes.
