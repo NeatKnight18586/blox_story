@@ -54,7 +54,7 @@ const frame0 = {...base, ...C4, note: 'Sunset Giant look-dev 2 C: FRAME 0 (sunse
   cast: {...Object.fromEntries(kids.map(([n, tr, p, yaw]) => [n, {style: 'v5', troupe: tr, at: 'street', offset: off(p), yaw, keys: [[0, 'run']], face: 'shock'}])),
     hero: {style: 'v5', troupe: 'HERO', at: 'street', offset: off(heroAt), yaw: heroYaw, keys: [[0, 'idle']], face: 'shock'}},
   giant: {standIn: STANDIN || undefined, fogK: .5, skyGlow: {up: 0}, place: {at: [GROOT[0], GROOT[2]], y: GY, yaw: yawTo(GROOT, CAM), scale: GS_, aimEyesAt: [CAM[0], CAM[2]]}, anim: 'idle', t0: 1.2, face: 'neutral', pose: {headPitch: -2, armScale: 1.0},
-    grip: {L: [2.25, 2.45, 2.2], R: [-2.25, 2.45, 2.2], pole: [4.5, 4.5, -.5], curl: 35}, gripPeaks: {r: 0.0, sink: .15, dx: 0},
+    grip: {L: [2.25, 2.45, 2.2], R: [-2.25, 2.45, 2.2], pole: [4.5, 4.5, -.5], curl: 70}, gripPeaks: {r: 0.0, sink: .15, dx: 0},
     ridge: RIDGE, locationMountain: {at: [LMTN[0], LMTN[2]], h: +LMH.toFixed(1)},
     // look-dev 3 C5: 4 big sheets off BOTH shoulders (peaks 5 = seed 131 left, 8 = seed 134 right; len >= .6 x the 4.0 shoulder span), 18 billows each
     avalanche: {seed: 7, period: 8, billows: 6, sheets: [   // look-dev 4 R1 (owner): billows 18 -> 6, puff x .6 (the small head no longer hides them)
