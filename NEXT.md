@@ -21,8 +21,9 @@ Current episode: stories/sea-rope ("The Sea Takes One Rope"): script.txt + voice
 ## Process
 Previs before animatic, sequence by sequence, owner approves each: HOOK (F1–F4) → MIDDLE → CLIMAX + PAYOFF → FINAL render. One phase per session; save as you go; the farm (20 shards, keywords on LINE 1 of assets/farm.request) always commits review images; the session opens its own sheets before reporting (LESSONS 1).
 
-## Where we are (2026-12-09, CAST-5 + HOOK PIECES; branch claude/gallant-ptolemy-j8rs30, NOT merged)
-- BUILT + unit-tested (npm test green except the pre-existing roblox R1 test): deckhand crew remix (cast-remix.py, 4 gates pass: crew_deckhands/heads/tops/no_red), GROUP RULE (engine/shotkit.js groupRule + seagate measureGroup), 6 hook pieces (parts/seapieces.js, LIBRARY.md lines), kids TODDLER/KID01-03, hook-shots.json rows with pieces, hook-previs.js/-join.py.
-- STOPPED (LESSONS 3): farm run r8 cast job FAILS gate `visibility` on the phone-390 trio (best: silhouette 27 % ok, but SISTER face 0 % / body 13 % unoccluded behind hero+captain, HERO body 57 %, KNOTMASTER face 97 %; deoccluder found no clear slide). The hookprevis chain therefore did NOT run: rows 1-18 previs, hook-previs.png and the animatic are NOT produced. Pieces are unverified in the real world.
-- Gate NOT loosened. 8 farm retries: full-body 3 people on a 390x693 frame with 25 % silhouette and 100 % faces is at the edge; staggering puts the small sister behind. OWNER DECISION needed: (a) sister at front-centre with hero/captain flanking and behind (needs a spot choice in seashot groupOffsets), (b) allow 2-person phone shots, (c) relax body >=85 % to ~70 %.
-
+## Where we are (2026-12-09, CAST-6 + HOOK PREVIS run 48350994588)
+- Episode branch claude/gallant-ptolemy-j8rs30 (NOT merged). CAST job PASSES (all hard gates; npm test green after the R1 test fix: D17 made 'clothing' a Roblox role on non-hero R6).
+- Phone-390 trio = report-only review crop (LESSONS 11), staged sister front-centre; it still reports FAIL (sister face 57 %, captain body 26 % unoccluded: the captain stands behind the sister and the ship's rigging crosses the frame).
+- Crew headwear now draws on the pirate models' own small hats (<= 4 bare heads), gate crew_heads PASS.
+- HOOK PREVIS: 1/18 rows pass (row 18). Failing: V1 luma too dark on 11 rows (0.14-0.29 vs 0.38-0.62), CU/detail knots too small (sil 2-4 %, rows 11-13, 15), cameras inside rigging/sails (rows 1, 2, 3, 5, 9: deoccluder found no slide), anchor not visible (rows 7, 9), group rows 17 (hero face 89 %).
+- Hook animatic NOT rendered (a failed row gate stops the chain). NEXT STEP: fix the hook shot kit (exposure/sun for dusk deck views, knot framing distance, rigging deoccluder, row 7/9 anchors), re-run hookprevis.
