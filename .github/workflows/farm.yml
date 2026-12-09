@@ -728,9 +728,10 @@ jobs:
         env: {ROBLOX_API_KEY: '${{ secrets.ROBLOX_API_KEY }}'}
         run: |
           mkdir -p renders/theatreprep review/you-win-again
-          { node scripts/v2/roblox-fetch.js --facepack --cast --report renders/theatreprep/hero.json; node scripts/v2/roblox-fetch.js --greek2 --report renders/theatreprep/fetch.json; } 2>&1 | tee review/you-win-again/theatre-run.txt
-          test "${PIPESTATUS[0]}" = 0
+          { node scripts/v2/roblox-fetch.js --facepack --cast --report renders/theatreprep/hero.json; node scripts/v2/roblox-fetch.js --greek2 --report renders/theatreprep/fetch.json; } 2>&1 | tee review/you-win-again/theatre-run.txt || true
+          echo "(the greek2 list carries the known non-downloadable Colosseum set #13, a red fetch; the theatre needs only #1 #3 #7 #8 #9 + the hero: hard-checked below)" | tee -a review/you-win-again/theatre-run.txt
           node scripts/v2/greek2-entries.js 2>&1 | tee -a review/you-win-again/theatre-run.txt
+          node -e "const G=require('./cast/greek2.json');const bad=[1,3,7,8,9].filter(n=>!G.ACTORS.find(a=>a.n===n&&a.ok&&a.entry));if(bad.length||!G.HERO){console.log('THEATRE ASSET FAIL: actors',bad,'hero',!!G.HERO);process.exit(1)}console.log('theatre actors OK: #1 #3 #7 #8 #9 + hero')" 2>&1 | tee -a review/you-win-again/theatre-run.txt
           python3 -c "import json;m=json.load(open('renders/cache/assets/manifest.json'));print('CC0', {k:v['id'] for k,v in m['materials'].items() if k.startswith('theatre') or k=='city_stone'}, {k:m['models'].get(k,{}).get('id') for k in ('city_tree_fir','city_bush_round')})" | tee -a review/you-win-again/theatre-run.txt
       - name: Save the Roblox cache under this run's own key
         if: always()
