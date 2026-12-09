@@ -55,12 +55,14 @@ const frame0 = {...base, ...C4, note: 'Sunset Giant look-dev 2 C: FRAME 0 (sunse
   giant: {standIn: STANDIN || undefined, fogK: .5, skyGlow: {up: 0}, place: {at: [GROOT[0], GROOT[2]], y: GY, yaw: yawTo(GROOT, CAM), scale: GS_, aimEyesAt: [CAM[0], CAM[2]]}, anim: 'idle', t0: 1.2, face: 'neutral', pose: {headPitch: -2, armScale: 1.0},
     grip: {L: [2.25, 2.45, 2.2], R: [-2.25, 2.45, 2.2], pole: [4.5, 4.5, -.5], curl: 35}, gripPeaks: {r: 0.0, sink: .15, dx: 0},
     ridge: RIDGE, locationMountain: {at: [LMTN[0], LMTN[2]], h: +LMH.toFixed(1)},
-    avalanche: {seed: 7, period: 8, billows: 9, sheets: [
-      {peak: 0, at: [1.45, 5.2, .55], dir: [.38, -.5, .78], side: [.9, 0, -.45], len: 2.8, w: .6, slide: .5, puff: .6, phase: .62},
-      {peak: 0, at: [.95, 5.7, .35], dir: [.15, -.55, .82], side: [1, 0, -.2], len: 2.3, w: .45, slide: .6, puff: .45, phase: .35},
-      {peak: 2, at: [-1.45, 5.2, .55], dir: [-.38, -.5, .78], side: [.9, 0, .45], len: 2.6, w: .55, slide: .5, puff: .55, phase: .74},
-      {peak: 2, at: [-.95, 5.7, .35], dir: [-.15, -.55, .82], side: [1, 0, .2], len: 2.1, w: .42, slide: .6, puff: .42, phase: .2}]},
-    birds: {n: 8, at: at(240, -15, +(C0[1] + 240 * tan(39)).toFixed(1)), dir: [R0[0], 0, R0[1]], span: 45, size: 6.5, seed: 3, speed: 9, color: '#18202e'},
+    // look-dev 3 C5: 4 big sheets off BOTH shoulders (peaks 5 = seed 131 left, 8 = seed 134 right; len >= .6 x the 4.0 shoulder span), 18 billows each
+    avalanche: {seed: 7, period: 8, billows: 18, sheets: [
+      {peak: 5, at: [1.55, 5.2, .75], dir: [.4, -.5, .76], side: [.9, 0, -.45], len: 3.0, w: .85, slide: .5, puff: .5, phase: .62},
+      {peak: 5, at: [1.1, 5.4, .6], dir: [.18, -.55, .82], side: [1, 0, -.2], len: 2.5, w: .7, slide: .6, puff: .45, phase: .35},
+      {peak: 8, at: [-1.45, 5.0, .75], dir: [-.4, -.5, .76], side: [.9, 0, .45], len: 2.8, w: .8, slide: .5, puff: .5, phase: .74},
+      {peak: 8, at: [-1.05, 5.15, .6], dir: [-.18, -.55, .82], side: [1, 0, .2], len: 2.4, w: .65, slide: .6, puff: .4, phase: .2}]},
+    // look-dev 3 C5: 6 birds on the beast kit BIRD rig (CINDER's mesh, glow parts stripped, slate), ~150 studs out on the camera -> chest ray
+    birds: {n: 5, chestRay: {from: CAM, d: 150, up: .55}, dir: [R0[0], 0, R0[1]], span: 34, rise: 6, size: 11, seed: 3, speed: 5, rig: {preset: 'CINDER', colors: {body: '#3b4556', dark: '#2a3240', pale: '#56627a', bone: '#9aa3b2'}}},
     iceBlocks: kids.map(([, , p, yaw]) => ({at: p, yaw}))},
   worldState: {giantT: [[0, 1.2]]},
   shots: [shot('C-frame0', cam(CAM, target, FOV), {size: 'ws'})]};

@@ -18,9 +18,10 @@ export const LAYER = V.LAYER, isNight = V.isNight, hill = V.hill;
 const blue = spec => spec.look4 === 'blueHour';
 export const LOOK = spec => blue(spec) ? {fog: {color: '#3f5f88', near: 260, far: 3600, height: {amount: 0}}, envPreset: 'day', envIntensity: .4, cloudCover: .25} : V.LOOK(spec);
 export const groundY = (x, z) => V.groundY(x, z);
-let GI = null;
+let GI = null, BIRD = null;
 const standInOf = spec => !!spec.giant?.standIn || (typeof location !== 'undefined' && new URLSearchParams(location.search).get('standin') === '1');
-export async function preload(base, ctx) { await V.preload(base, ctx); await IG.loadHull(); GI = await IG.preloadIceGiant(base, undefined, {standIn: standInOf(ctx.spec ?? {})}); GI.RoundedBox = (await import('three/addons/geometries/RoundedBoxGeometry.js')).RoundedBoxGeometry; }
+export async function preload(base, ctx) { await V.preload(base, ctx); await IG.loadHull(); GI = await IG.preloadIceGiant(base, undefined, {standIn: standInOf(ctx.spec ?? {})}); GI.RoundedBox = (await import('three/addons/geometries/RoundedBoxGeometry.js')).RoundedBoxGeometry;
+  const rb = ctx.spec?.giant?.birds?.rig; if (rb) { BIRD = {BK: await import('../../engine/beast.js'), P: await (await fetch(new URL(`beasts/${rb.preset}.json`, base))).json()}; } }   // look-dev 3 opt-in: birds on the beast kit BIRD rig
 
 // pure: the ridge line (world y) a camera at height cy sees at distance d for a ridge of height h at distance dr (straight-line occlusion)
 export const apparentRidge = (cy, h, dr, d) => cy + (h - cy) * d / dr;
@@ -56,6 +57,25 @@ function createBirds({n = 9, at, dir = [1, 0, 0], span = 60, size = 2.6, seed = 
 function fogScale(m, k) { const prev = m.onBeforeCompile, key = m.customProgramCacheKey?.bind(m);
   m.onBeforeCompile = (sh, r) => { prev?.call(m, sh, r); sh.fragmentShader = sh.fragmentShader.replace('#include <fog_fragment>', T.ShaderChunk.fog_fragment.replace('mix( gl_FragColor.rgb, fogColor, fogFactor )', `mix( gl_FragColor.rgb, fogColor, fogFactor * ${k.toFixed(3)} )`)); };
   m.customProgramCacheKey = () => (key ? key() : '') + '|fogK' + k; m.needsUpdate = true; }
+
+// RIG BIRDS (look-dev 3, opt-in birds.rig {preset, strip glow}): 5-7 real birds on the beast kit BIRD rig (engine/beast.js, preset data from
+// beasts/), wings spread in a slow glide-flap, a calm slate (their glow parts stripped: background birds, no beast seams), crossing in front of
+// the Giant's chest. Stateless in t: bird i = sampleBeast(fly, t + phase) placed on a closed-form path. Wing tips exposed for the M7 read.
+function createRigBirds({n = 6, at, dir = [1, 0, 0], span = 40, rise = 8, size = 5, seed = 3, speed = 6, rig}, chest = null) {
+  const {BK, P: P0} = BIRD, P = {...P0, parts: P0.parts.filter(p => !p.glow), colors: {...P0.colors, ...(rig.colors ?? {})}};
+  const geo = BK.buildGeometry(P, 'low'), nv = geo.pos.length / 3, R = IG.rng(seed);
+  const span0 = (() => { const s0 = BK.sampleBeast(P, [{t: 0, state: 'fly'}], 3, {geo}), w = BK.worldVerts(s0, geo); let a = Infinity, b = -Infinity; for (let i = 0; i < nv; i++) { a = Math.min(a, w[3 * i]); b = Math.max(b, w[3 * i]); } return b - a; })();
+  const d = new T.Vector3(...dir).normalize(), up = new T.Vector3(0, 1, 0), side = new T.Vector3().crossVectors(up, d).normalize(), c = new T.Vector3(...(at ?? chest));
+  const B = Array.from({length: n}, (_, i) => ({o: new T.Vector3().addScaledVector(d, (i / Math.max(1, n - 1) - .5) * span + (R() - .5) * span * .15).addScaledVector(up, (R() - .5) * rise).addScaledVector(side, (R() - .5) * span * .3), ph: R() * 3, k: size / span0 * (.85 + .3 * R())}));
+  const pos = new Float32Array(n * nv * 3), col = new Float32Array(n * nv * 3); for (let i = 0; i < n; i++) col.set(geo.col, i * nv * 3);
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('color', new T.BufferAttribute(col, 3));
+  const m = new T.Mesh(g, new T.MeshStandardMaterial({vertexColors: true, flatShading: true, roughness: .85, metalness: 0, side: T.DoubleSide})); m.name = 'birds'; m.frustumCulled = false; m.userData.live = true;
+  const yaw = Math.atan2(d.x, d.z), cy = Math.cos(yaw), sy = Math.sin(yaw), tips = B.map(() => [new T.Vector3(), new T.Vector3()]);
+  function update(t) { B.forEach((b, i) => { const s0 = BK.sampleBeast(P, [{t: 0, state: 'fly'}], 3 + b.ph + t, {geo}), w = BK.worldVerts(s0, geo), r = s0.root.p, p = c.clone().add(b.o).addScaledVector(d, t * speed);
+      let lo = Infinity, hi = -Infinity; for (let k = 0; k < nv; k++) { const x = (w[3 * k] - r[0]) * b.k, y = (w[3 * k + 1] - r[1]) * b.k, z = (w[3 * k + 2] - r[2]) * b.k, X = cy * x + sy * z, Z = -sy * x + cy * z, o = (i * nv + k) * 3;
+        pos[o] = p.x + X; pos[o + 1] = p.y + y; pos[o + 2] = p.z + Z; if (x < lo) { lo = x; tips[i][0].set(pos[o], pos[o + 1], pos[o + 2]); } if (x > hi) { hi = x; tips[i][1].set(pos[o], pos[o + 1], pos[o + 2]); } } });
+    g.attributes.position.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingSphere(); }
+  return {mesh: m, update, tips: () => tips}; }
 
 let FROST = null;   // frost blotches + rime (canvas, seeded): white where frosted, clear elsewhere (alpha follows)
 function frostTexture() { if (FROST || typeof document === 'undefined') return FROST; const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), R = IG.rng(17);
@@ -105,7 +125,8 @@ export function build(scene, ctx) {
   if (G.fogK != null) { const seen = new Set(); root.traverse(o => { for (const m of [].concat(o.material ?? [])) if (m && !seen.has(m)) { seen.add(m); fogScale(m, G.fogK); } }); }   // look-dev 3 opt-in: the haze on the Giant x fogK
   if (G.skyGlow) { const hp = g.bones.head.getWorldPosition(new T.Vector3()); scene.userData.skyGlowAt = hp.add(new T.Vector3(0, (G.skyGlow.up ?? 0) * scale, 0)); }   // engine/cinelook spec.skyGlow centres its sky band here
   const av = G.avalanche ? IG.createAvalanche(g, G.avalanche) : null; if (av) g.root.add(av.group);
-  const birds = G.birds ? createBirds(G.birds) : null; if (birds) scene.add(birds.mesh);
+  const chestAt = G.birds?.chestRay ? (() => { const cr = G.birds.chestRay, ch = g.bones.chest.getWorldPosition(new T.Vector3()).add(new T.Vector3(0, (cr.up ?? 0) * scale, 0)), f = new T.Vector3(...cr.from); return f.clone().add(ch.sub(f).normalize().multiplyScalar(cr.d)).toArray(); })() : null;   // birds placed on the camera -> chest ray
+  const birds = G.birds ? (G.birds.rig ? createRigBirds(G.birds, chestAt) : createBirds(G.birds)) : null; if (birds) scene.add(birds.mesh);
   const blocks = (G.iceBlocks ?? []).map((b, i) => { const m = iceBlock(M, {seed: i + 1, ...b}, GI.RoundedBox); scene.add(m); return m; });
   const pose = t => { st.t = t; const tt = st.hold ?? (G.t0 ?? 0) + t; if (st.yaw !== null) root.rotation.y = st.yaw * Math.PI / 180; g.setState({anim: st.anim, t: tt, face: st.face, grip: G.grip ?? null}); av?.update(tt); birds?.update(t); };
   const api = {giant: g, root, scale, blocks, mountains, ridge, gripPeaks, bind: g.bind, standIn: g.standIn || standIn, texel, birdTips: () => birds?.tips() ?? null};
