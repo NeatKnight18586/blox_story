@@ -55,24 +55,18 @@ y = 34 + ((len(rows) + per_row - 1) // per_row) * (TH + 54)
 d.text((8, y), 'EXCLUDED by the owner (never fetched):', fill=(255, 160, 120), font=FS)
 for k, e in enumerate(SRC.get('excluded', [])): d.text((20, y + 18 * (k + 1)), f"{e['id']}  {e['why']}", fill=(200, 200, 200), font=FS)
 SH.save(os.path.join(A.out, 'sources.png'))
-# ---- B) LINEUP: hero / sister / captain front + 3/4, captain face + lean + phone-390 crop, 12 crew front + 3/4, all on the REAL hero deck (dusk, look5) -------------------------------------
-L = Image.new('RGB', (1600, 1560), (24, 24, 28)); d = ImageDraw.Draw(L)
-d.text((8, 4), 'SEA-ROPE CAST-2 (genuine R6, Creator Store parts): hero | sister | THE CAPTAIN (Knotmaster), front + 3/4  /  captain face + lean + phone-390  /  crew x12 front + 3/4', fill=(255, 255, 255), font=FS); y = 22
-for i, s_ in enumerate(PR):
-    for j, k in enumerate(['front', 'q34']): L.paste(tile(img(f'L_{s_}_{k}'), 264, 420, (0, 90, 540, 960)), (i * 533 + j * 266, y)); stamp(L, d, f'L_{s_}_{k}', i * 533 + j * 266 + 2, y + 405)
-    d.text((i * 533 + 4, y + 2), s_ + (' = THE CAPTAIN' if s_ == 'KNOTMASTER' else ''), fill=(255, 220, 90), font=FS)
-y += 424
-L.paste(tile(img('L_KNOTMASTER_face'), 300, 300, (0, 200, 540, 760)), (0, y)); stamp(L, d, 'L_KNOTMASTER_face', 2, y + 285); d.text((4, y + 2), 'captain face (smirk, gold tooth)', fill=(255, 220, 90), font=FS)
-L.paste(tile(img('L_CAPTAIN_lean'), 300, 300, (0, 120, 540, 900)), (304, y)); stamp(L, d, 'L_CAPTAIN_lean', 306, y + 285); d.text((308, y + 2), 'captain: lean', fill=(255, 220, 90), font=FS)
-L.paste(tile(img('L_HERO_face'), 300, 300, (0, 200, 540, 760)), (608, y)); d.text((612, y + 2), 'hero face', fill=(255, 220, 90), font=FS)
-L.paste(tile(img('L_SISTER_face'), 300, 300, (0, 200, 540, 760)), (912, y)); d.text((916, y + 2), 'sister face', fill=(255, 220, 90), font=FS)
-L.paste(tile(img('L_GROUP_phone'), 380, 300), (1216, y)); stamp(L, d, 'L_GROUP_phone', 1218, y + 285); d.text((1220, y + 2), 'phone-390: hero + sister + captain', fill=(255, 220, 90), font=FS)
-y += 306
+# ---- B) LINEUP-C (CAST-4): hero | sister | THE CAPTAIN front (+ captain 3/4) + the phone-390 trio, then the 12 crew front (head + top kind under each), all on the REAL hero deck (dusk, look5) ----------
+C4 = (cast.get('STATS') or {}).get('crew4') or {}
+L = Image.new('RGB', (1600, 1430), (24, 24, 28)); d = ImageDraw.Draw(L)
+d.text((8, 4), 'SEA-ROPE CAST-4: hero | sister (#1, locked, scale 0.85) | THE CAPTAIN (the only skull tricorn, teal coat) front + 3/4 | phone-390 trio  /  crew x12 front: a crew, not 12 captains', fill=(255, 255, 255), font=FS); y = 22
+for i, (nm_, lab) in enumerate([('L_HERO_front', 'HERO'), ('L_SISTER_front', 'SISTER'), ('L_KNOTMASTER_front', 'THE CAPTAIN'), ('L_KNOTMASTER_q34', 'THE CAPTAIN 3/4')]):
+    L.paste(tile(img(nm_), 300, 540, (0, 60, 540, 960)), (i * 304, y)); stamp(L, d, nm_, i * 304 + 2, y + 524); d.text((i * 304 + 4, y + 2), lab, fill=(255, 220, 90), font=FS)
+L.paste(tile(img('L_GROUP_phone'), 380, 540), (1216, y)); stamp(L, d, 'L_GROUP_phone', 1218, y + 524); d.text((1220, y + 2), 'phone-390: hero + sister + captain', fill=(255, 220, 90), font=FS)
+y += 548
 for i, s_ in enumerate(CREW):
-    for j, k in enumerate(['front', 'q34']):
-        t = i * 2 + j; x, yy = (t % 8) * 200, y + (t // 8) * 270; L.paste(tile(img(f'L_{s_}_{k}'), 198, 250, (0, 100, 540, 800)), (x, yy + 18)); stamp(L, d, f'L_{s_}_{k}', x + 2, yy + 236)
-        d.text((x + 4, yy + 2), s_ + (' 3/4' if j else ''), fill=(255, 220, 90), font=FS)
-L.save(os.path.join(A.out, 'searope-lineup-b.png'))
+    x, yy = (i % 6) * 266, y + (i // 6) * 430; L.paste(tile(img(f'L_{s_}_front'), 264, 400, (0, 80, 540, 900)), (x, yy + 16)); stamp(L, d, f'L_{s_}_front', x + 2, yy + 400)
+    d.text((x + 4, yy + 1), '%s  %s / %s' % (s_, (C4.get('heads') or {}).get(s_) or 'MISSING', (C4.get('tops') or {}).get(s_) or 'MISSING'), fill=(255, 220, 90), font=FS)
+L.save(os.path.join(A.out, 'searope-lineup-c.png'))
 Fc = Image.new('RGB', (1500, 3 * 330), (24, 24, 28)); d = ImageDraw.Draw(Fc)
 for i, s_ in enumerate(SLOTS):
     x, yy = (i % 5) * 300, (i // 5) * 330; Fc.paste(tile(img(f'L_{s_}_face'), 298, 306, (0, 200, 540, 760)), (x, yy + 22)); d.text((x + 4, yy + 4), s_, fill=(255, 220, 90), font=FS)
@@ -96,7 +90,7 @@ for i in range(6):
 SS.save(os.path.join(A.out, 'sister-candidates.png'))
 # ---- C) gates (hard unless marked report) -----------------------------------------------------------------------------------------------------------------------------------
 AU = shard.get('_audit', {}); G = {}
-fr = [k for k in shard if k.startswith('L_')]; need = [f'L_{s_}_{k}' for s_ in SLOTS for k in ('front', 'q34', 'face')] + ['L_GROUP_phone', 'L_ALL_wide', 'L_CAPTAIN_lean']
+fr = [k for k in shard if k.startswith('L_')]; need = [f'L_{s_}_{k}' for s_ in SLOTS for k in ('front', 'q34', 'face')] + ['L_GROUP_phone', 'L_ALL_wide']
 srcneed = ['S_%02d_%s' % (r['n'], t) for r in rows if r.get('ok') for t in ('f', 'q')]
 G['frames_rendered'] = {'pass': all(shard.get(k, {}).get('rendered') for k in need + srcneed), 'missing': [k for k in need + srcneed if not shard.get(k, {}).get('rendered')], 'count': len(fr) + len([k for k in shard if k.startswith('S_')])}
 # asset_loaded: the hero fetch list, every store model, every strict build (deck frames, sources, audits): a missing id FAILS and is listed
@@ -137,7 +131,7 @@ for k, v in shard.items():
         if w and not w.get('pass'): wr[k + ' ' + slot] = w
     w = ((v.get('audit') or {}) if k.startswith('S_') else {}).get('weaponsRest')
     if w and not w.get('pass'): wr[k] = w
-G['weapons_rest'] = {'pass': not wr, 'fails': wr, 'rule': 'every sword / pistol / dagger rides the torso (never an arm), tip within 40 deg of straight down, in every pose (deck frames incl. captain stand / hat tip / lean, sources, audits)'}
+G['weapons_rest'] = {'pass': not wr, 'fails': wr, 'rule': 'every sword / pistol / dagger rides the torso (never an arm), tip within 40 deg of straight down, in every pose (deck frames incl. captain stand / hat tip, sources, audits)'}
 ns = CP.get('noscripts.json') or {}
 G['no_scripts_imported'] = {'pass': bool(ns) and ns.get('pass') is True, **({k: ns.get(k) for k in ('files', 'hits', 'dropped')} if ns else {'why': 'no scan report'})}
 G['surface_gate'] = {'pass': bool(AU) and all(not ((v.get('audit') or {}).get('bad')) for v in AU.values() if isinstance(v, dict) and 'audit' in v), 'bad': {k: v['audit']['bad'] for k, v in AU.items() if isinstance(v, dict) and (v.get('audit') or {}).get('bad')}}
@@ -155,10 +149,17 @@ for k in need:
     if not v or not v.get('chosen'): vf[k] = 'no gate data: ' + str((v or {}).get('fails') or 'frame missing')[:160]
     elif not v.get('pass'): vf[k] = {'fails': v.get('fails'), 'chosen': v.get('chosen'), 'occluders': v['chosen'].get('occluders')}
 G['visibility'] = {'pass': not vf, 'fails': vf, 'rule': 'subject silhouette >= 25 % of the frame (>= 8 % for the whole-cast wide), >= 90 % unoccluded (rays through the silhouette pixels), camera >= 2 studs from all geometry; best of up to 4 candidate cameras per view'}
-ln = ((shard.get('L_CAPTAIN_lean') or {}).get('cast') or {}).get('lean')
-G['captain_lean_rail'] = {'pass': bool(ln and ln.get('pass')), 'lean': ln, 'rule': 'both hand tips within .3 stud of the ship rail top'}
-sc_ok = [i for i in range(1, 7) if shard.get(f'C_SISTER_{i}', {}).get('rendered')]
-G['sister_candidates'] = {'pass': len(sc_ok) == 6 and len(SC_) == 6, 'rendered': sc_ok, 'found': len(SC_), 'sheet': 'review/cast/sister-candidates.png'}
+# CAST-4: the lean pose was DROPPED by the owner (no lean frame, so no rail gate); the sister is LOCKED (#1); the crew is a crew; the captain is unique
+SIS = cast['CAST'].get('SISTER') or {}
+G['sister_locked'] = {'pass': bool(SIS.get('locked')) and (SIS.get('preset') or {}).get('scale', 1) <= .85 + 1e-9 and bool(shard.get('C_SISTER_1', {}).get('rendered')), 'candidate': SIS.get('candidate'), 'scale': (SIS.get('preset') or {}).get('scale'), 'rule': 'owner pick #1 locked by id, scale 0.85'}
+hk = [v for v in (C4.get('heads') or {}).values()]
+G['crew_heads'] = {'pass': C4.get('captain_hats_on_crew') == 0 and C4.get('heads_distinct') == 12 and C4.get('plain_hats', 9) <= 2 and C4.get('head_kinds', 0) >= 4 and all(hk) and len(hk) == 12, 'heads': C4.get('heads'), 'found': C4.get('found'),
+    'distinct': C4.get('heads_distinct'), 'plain_hats': C4.get('plain_hats'), 'kinds': C4.get('head_kinds'), 'rule': 'no skull tricorn / captain hat on the crew, 12 different heads, >= 4 kinds (bandana, headscarf, knit cap, sailor cap, messy hair), <= 2 small plain hats'}
+G['crew_tops'] = {'pass': C4.get('coats', 9) <= 3 and len({v for v in (C4.get('tops') or {}).values() if v}) >= 2 and all((C4.get('tops') or {}).values()), 'tops': C4.get('tops'), 'coats': C4.get('coats'), 'rule': 'vests, striped / plain work shirts; <= 3 coats'}
+G['crew_no_red'] = {'pass': not C4.get('red_garments') and bool(C4), 'red': C4.get('red_garments'), 'rule': 'no red / coral garment on the crew (the hero beanie is the only strong red)'}
+KM = cast['CAST'].get('KNOTMASTER') or {}
+G['captain_unique'] = {'pass': bool(KM.get('hat')) and KM.get('shirt') == KM.get('captain', {}).get('coatFrom', KM.get('shirt')) and bool(KM.get('coatFrom')) and not C4.get('captain_coat_on_crew') and any(w.get('kind') == 'sword' and not str(w.get('key')).startswith('MISSING') for w in KM.get('weapons') or []),
+    'hat': (KM.get('hat') or {}).get('name'), 'coat': KM.get('shirt'), 'coat_on_crew': C4.get('captain_coat_on_crew'), 'rule': 'the only skull tricorn + feather, long teal coat from the pool (never on the crew), sword at rest'}
 hard = {k: g for k, g in G.items() if not g.get('report')}
 json.dump({'gates': G, 'ok': all(g['pass'] for g in hard.values())}, open(os.path.join(A.out, 'gates.json'), 'w'), indent=1, default=str)
 for k, g in G.items(): print(('PASS ' if g['pass'] else ('REPORT-FAIL ' if g.get('report') else 'FAIL ')) + k, '' if g['pass'] else json.dumps({a_: b_ for a_, b_ in g.items() if a_ != 'pass'}, default=str)[:500])

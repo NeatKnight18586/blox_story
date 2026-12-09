@@ -1121,6 +1121,110 @@
    "boyfriend",
    "gun",
    "knife"
+  ],
+  "locked": {
+   "n": 1,
+   "shirt": 112556484120874,
+   "pants": 15785072199,
+   "hair": 74376697048250,
+   "scale": 0.85,
+   "_doc": "CAST-4 (owner 2026-12-09): candidate #1 is THE sister, locked. roblox-fetch.js --sister fetches only these pinned ids (no keyword search); cast-remix.py builds SISTER from them (a missing id = asset_loaded FAIL, never another outfit)."
+  },
+  "pin": [
+   {
+    "id": 112556484120874,
+    "cat": "shirt"
+   },
+   {
+    "id": 15785072199,
+    "cat": "pants"
+   },
+   {
+    "id": 74376697048250,
+    "cat": "hair-accessory"
+   }
+  ]
+ },
+ "crewwear": {
+  "_doc": "CAST-4 (owner 2026-12-09: \"a crew, not 12 captains\"): classic catalog head pieces + work tops for the 12 deckhands. NO skull tricorns / captain hats on the crew (the captain is the only one). Heads: bandanas, headscarves, knit caps, a sailor cap, bare heads with messy hair, at most 2 small plain hats, no two alike. Tops: vests, striped / plain work shirts, rolled sleeves; calm colours, no red / coral. roblox-fetch.js --crewwear (paced catalog search, the same code path as the sister) -> <cache>/crewwear.json; cast-remix.py classifies + picks.",
+  "keywords": [
+   "bandana",
+   "head bandana",
+   "headscarf",
+   "head wrap",
+   "knit cap",
+   "beanie",
+   "wool hat",
+   "sailor cap",
+   "sailor hat",
+   "messy hair",
+   "short brown hair",
+   "black messy hair",
+   "curly hair",
+   "vest",
+   "striped shirt",
+   "sailor shirt",
+   "work shirt",
+   "rolled sleeves shirt",
+   "plain shirt",
+   "flannel shirt"
+  ],
+  "perKeyword": 8,
+  "maxTris": 6000,
+  "types": {
+   "8": "hat",
+   "41": "hair-accessory",
+   "11": "shirt"
+  },
+  "reject": [
+   "layered",
+   "r15",
+   "realistic",
+   "hyper",
+   "4k",
+   "hd ",
+   "3d ",
+   "photo",
+   "skull",
+   "tricorn",
+   "tricorne",
+   "captain",
+   "admiral",
+   "crown",
+   "horn",
+   "cat ear",
+   "bunny",
+   "anime",
+   "naruto",
+   "pokemon",
+   "sonic",
+   "mario",
+   "disney",
+   "marvel",
+   "batman",
+   "spider",
+   "roblox",
+   "bacon",
+   "adopt",
+   "girlfriend",
+   "boyfriend",
+   "gun",
+   "knife",
+   "blood",
+   "bloody",
+   "zombie",
+   "sexy",
+   "crop",
+   "costume",
+   "cosplay",
+   "red ",
+   "crimson",
+   "valk",
+   "dominus",
+   "sparkle",
+   "rainbow",
+   "neon",
+   "glow"
   ]
  }
 }

@@ -9,7 +9,8 @@
 //   --verify   : key route only, one hair + one prop + one animation (manifest `verify`), every kind it reaches reported
 //   --discover : public catalog / toolbox search for candidate hairs + props → <cache>/candidates.json (the farm; never committed)
 //   --candidates: also fetch + digest the discovered candidates (for the curation sheet)
-//   --sister   : CAST-3, the same catalog search with data/roblox.json `sister` (everyday kid clothes + hair) → <cache>/sister.json
+//   --sister   : CAST-3, the same catalog search with data/roblox.json `sister` (everyday kid clothes + hair) → <cache>/sister.json (CAST-4: `locked` = only the pinned owner pick)
+//   --crewwear : CAST-4, the same catalog search with data/roblox.json `crewwear` (crew heads + work tops) → <cache>/crewwear.json
 //   --pirates  : SEA-ROPE D17, keyword search of the public catalog (data/roblox.json `pirates`) → classic items fetched + digested → <cache>/pirates.json (numbered) + the report
 //   --ships    : SHIP-1b, only the manifest `ships` (the 3 fleet models) → <cache>/items/<id>.json
 import {readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync} from 'node:fs';
@@ -236,7 +237,9 @@ async function discover(M) {
 const CAT_NAME = {8: 'hat', 41: 'hair-accessory', 42: 'face-accessory', 43: 'neck-accessory', 11: 'shirt', 12: 'pants'};
 async function piratesDiscover(M, P = M.pirates) {
   const out = {tries: [], items: [], rejected: []}, seen = new Set(), bad = new RegExp(P.reject.map(r => r.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'i');
-  for (const kw of P.keywords) {
+  // CAST-4: pinned ids first (an owner pick, e.g. the locked sister); `locked` = ONLY the pins, no keyword search (the pick can never drift with the catalog order)
+  for (const q of P.pin ?? []) { seen.add(q.id); out.items.push({id: q.id, name: q.name ?? null, creator: null, cat: q.cat, kw: 'pinned', price: null, pinned: true}); }
+  for (const kw of P.locked ? [] : P.keywords) {
     await sleep(3000);   // the catalog search rate-limits hard (429 on every 2nd keyword in the first farm run): pace it, then retry a 429 with a long back-off
     let r = await getJson(`https://catalog.roblox.com/v1/search/items/details?Keyword=${encodeURIComponent(kw)}&Limit=30&SortType=0&IncludeNotForSale=true`);
     for (let k = 0; k < 4 && (r.http === 429 || r.http >= 500); k++) { await sleep(20000 * (k + 1)); r = await getJson(`https://catalog.roblox.com/v1/search/items/details?Keyword=${encodeURIComponent(kw)}&Limit=30&SortType=0&IncludeNotForSale=true`); }
@@ -325,7 +328,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     report.items.push({id: w.id, kind: w.kind, name: d.name ?? w.name, creator: w.creator ?? d.creator ?? null, unionBoxes: d.unionBoxes ?? 0, ok: d.ok, why: d.why ?? null, tris: d.tris ?? null, source: d.source ?? null, candidate: !!w.candidate});
   }
   if (flag('--pirates')) await piratesFetch(M, report);   // SEA-ROPE D17
-  if (flag('--sister')) await piratesFetch(M, report, 'sister');   // CAST-3 5: sister candidates (casual shirts / pants / hair), numbered, <cache>/sister.json
+  if (flag('--sister')) await piratesFetch(M, report, 'sister');
+  if (flag('--crewwear')) await piratesFetch(M, report, 'crewwear');   // CAST-4: crew heads (bandanas, headscarves, knit caps, sailor cap, messy hair) + work tops, numbered, <cache>/crewwear.json   // CAST-3 5: sister candidates (casual shirts / pants / hair), numbered, <cache>/sister.json
   // CAST-2 A: the hero's parts, each one checked (asset_loaded): a missing id is listed by id, never replaced
   if (flag('--cast')) { const H = M.castHero, rows = [];
     for (const it of H.items) { let d = existsSync(join(CACHE, 'items', `${it.id}.json`)) ? JSON.parse(readFileSync(join(CACHE, 'items', `${it.id}.json`), 'utf8')) : null;

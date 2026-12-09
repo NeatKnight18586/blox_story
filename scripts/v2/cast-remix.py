@@ -125,9 +125,20 @@ for i in range(min(6, len(sh_))):
         'hair': {'id': hr['id'], 'name': hr['name'], 'link': f"https://www.roblox.com/catalog/{hr['id']}"},
         'entry': {'kit': 'store6', 'rig': 'r6genuine', 'preset': {'tier': 'hero', 'body': 'v5', 'build': 'youth', 'age': 11, 'scale': .85, 'skin': SISTER_SKIN, 'face': 'happy', 'faceStyle': 'v6', 'hair': None},
                   'shirt': sr['id'], 'pants': pr['id'], 'hair': {'id': hr['id'], 'name': hr['name']}, 'hat': None, 'extras': [], 'weapons': [], 'bodyAcc': [], 'hatFit': HATFIT('happy')}})
-if SIS_C: CAST['SISTER'] = {**SIS_C[0]['entry'], 'candidate': 1}
+LOCK = M['sister'].get('locked')
+if LOCK:   # CAST-4 (owner): candidate #1 is THE sister, locked by id (no catalog drift); scale from the lock (she reads visibly smaller than the hero)
+    have = {r['id'] for r in SIS_ROWS}; miss = [f"{k} {LOCK[k]}" for k in ('shirt', 'pants', 'hair') if LOCK[k] not in have or not item_digest(LOCK[k])]
+    if miss: SIS_C = []; CAST['SISTER'] = {'missing': 'locked sister pieces not fetched: ' + ', '.join(miss)}
+    else:
+        ms, mp = measure(item_digest(LOCK['shirt']).get('tex'), TORSO) or {}, measure(item_digest(LOCK['pants']).get('tex'), LEG) or {}; nm = {r['id']: r.get('name') for r in SIS_ROWS}
+        ent = {'kit': 'store6', 'rig': 'r6genuine', 'preset': {'tier': 'hero', 'body': 'v5', 'build': 'youth', 'age': 11, 'scale': LOCK.get('scale', .85), 'skin': SISTER_SKIN, 'face': 'happy', 'faceStyle': 'v6', 'hair': None},
+               'shirt': LOCK['shirt'], 'pants': LOCK['pants'], 'hair': {'id': LOCK['hair'], 'name': nm.get(LOCK['hair'])}, 'hat': None, 'extras': [], 'weapons': [], 'bodyAcc': [], 'hatFit': HATFIT('happy')}
+        SIS_C = [{'n': LOCK.get('n', 1), 'locked': True, 'shirt': {'id': LOCK['shirt'], 'name': nm.get(LOCK['shirt']), 'hex': ms.get('hex'), 'link': f"https://www.roblox.com/catalog/{LOCK['shirt']}"},
+                  'pants': {'id': LOCK['pants'], 'name': nm.get(LOCK['pants']), 'hex': mp.get('hex'), 'link': f"https://www.roblox.com/catalog/{LOCK['pants']}"}, 'hair': {'id': LOCK['hair'], 'name': nm.get(LOCK['hair']), 'link': f"https://www.roblox.com/catalog/{LOCK['hair']}"}, 'entry': ent}]
+        CAST['SISTER'] = {**ent, 'candidate': LOCK.get('n', 1), 'locked': True}
+elif SIS_C: CAST['SISTER'] = {**SIS_C[0]['entry'], 'candidate': 1}
 else: CAST['SISTER'] = {'missing': f"sister catalog search found shirts {len(sh_)} / pants {len(pa_)} / hair {len(hr_)} usable (need >= 1 of each): the everyday-clothes search returned too little (asset_loaded fails it, no pirate stand-in)"}
-if len(SIS_C) < 6: NOTES.append(f'sister: only {len(SIS_C)} of 6 candidate outfits found')
+if len(SIS_C) < 6 and not LOCK: NOTES.append(f'sister: only {len(SIS_C)} of 6 candidate outfits found')
 json.dump({'candidates': [{k: v for k, v in c.items() if k != 'entry'} for c in SIS_C]}, open(os.path.join(A.review, 'sister-candidates.json'), 'w'), indent=1)
 # KNOTMASTER = THE CAPTAIN
 # SKIN: genuine BodyColors only (head + arms of every pool model, NOT a colour list of ours): crew skin tones are CHOSEN from what the imported characters wear, never invented
@@ -145,7 +156,11 @@ pool_ids = [r['id'] for r in idx if r.get('role') == 'pool' and r['id'] in D and
 swords = [(mid, w) for mid in pool_ids + [KNOT, SIS] if mid in D for w in weapons(D[mid]) if w['weapon'] == 'sword' and weapon_ok(w)[0]]   # CAST-3: a sword must be a real elongated blade with a non-black texture
 if KNOT in D:
     k = whole(D[KNOT], {**CAP['preset']}, KNOT); k['captain'] = CAP['captain']; k['id'] = 'CAPTAIN'
-    if k.get('hat'): k['hat']['roll'] = CAP['captain'].get('hatRoll', 9)   # worn at an angle, kept through the hat-fit solve
+    if k.get('hat'): k['hat']['roll'] = CAP['captain'].get('hatRoll', 9)
+    if CAP.get('coatFrom'):   # CAST-4: the long teal coat = a pool shirt (the captain model has none), recoloured teal + coat tails by engine/captain6.js; the crew never wears it
+        cf = CAP['coatFrom']; src_ = next((mid for mid in pool_ids if ((D[mid].get('clothing') or {}).get('shirt') or {}).get('id') == cf and D[mid]['clothing']['shirt'].get('ok')), None)
+        if src_ is None: k['missing'] = f'captain coat shirt {cf} not in the imported pool'
+        else: k['shirt'] = cf; k['coatFrom'] = src_   # worn at an angle, kept through the hat-fit solve
     own = [w for w in k['weapons'] if w['kind'] == 'sword']
     if not own:
         if swords: mid, w = swords[0]; k['weapons'] = [x for x in k['weapons'] if x['kind'] != 'sword'] + [{'key': w['key'], 'kind': 'sword', 'name': w['name'], 'rest': w.get('rest'), 'from': mid}]
@@ -177,31 +192,104 @@ for mid in pool_ids:
         else: NOTES.append(f"crew: weapon {w['key']} ({w['name']}) kept off: {why_}")
     bodyP += [(mid, a) for a in body_acc(d) if not COAT.search(a['name'])]
 def pick(P, i, salt): return P[H(salt, i) % len(P)] if P else None
+# ---- CAST-4 CREW (owner 2026-12-09: "a crew, not 12 captains") -------------------------------------------------------------------------------------------------------------------
+# heads: bandanas, headscarves, knit caps, a sailor cap, bare heads with messy hair, <= 2 small plain hats, NO skull tricorn / captain hat (the captain is the only one), no two heads alike;
+# tops: vests, striped / plain work shirts, rolled sleeves (catalog `crewwear`, roblox-fetch.js --crewwear) + the calm non-coat pool shirts, <= 3 coats; no red / coral garment; 6 skin tones; faces visible.
+# A head or top the catalog search did not deliver is written `missing` (asset_loaded FAILS it, naming the slot): never a pirate-hat stand-in.
+KIND = [('bandana', re.compile(r'bandan+a|kerchief|do-?rag|du-?rag', re.I)), ('headscarf', re.compile(r'head ?scarf|head ?wrap|turban|hijab|scarf', re.I)),
+        ('knitcap', re.compile(r'knit|beanie|toque|wool|watch cap|winter hat', re.I)), ('sailorcap', re.compile(r'sailor|navy cap|deck cap|captain-less', re.I))]
+NOT_CREW_HEAD = re.compile(r'skull|tricorn|tricorne|bicorn|captain|admiral|pirate hat|piratehat|feather|plume|crown|horn', re.I)
+TOP_KIND = [('vest', re.compile(r'vest|waistcoat', re.I)), ('striped', re.compile(r'strip|sailor|breton|marin', re.I)), ('work', re.compile(r'work|flannel|plain|rolled|sleeve|shirt|button|linen|tee', re.I))]
+def red_or_coral(h, l, sv):   # CAST-4: red / maroon (hue < 15 deg or > 335 deg) or coral / salmon (hue 15-25 deg, light + saturated); browns (dark, hue ~25-35 deg) are NOT red
+    return ((h < .042) | (h > .93)) & (sv > .28) & (l > .12) | ((h >= .042) & (h < .07) & (sv > .45) & (l > .35))
+def is_red_crew(hexs):   # the hero's red beanie is the only strong red: red AND coral off the crew
+    if not hexs: return False
+    r, g, b = [int(hexs[i:i + 2], 16) / 255 for i in (1, 3, 5)]; h, l, sv = colorsys.rgb_to_hls(r, g, b)
+    return bool(red_or_coral(h, l, sv))
+def red_share_crew(tex):
+    """share of the opaque texture pixels that read red / coral by HUE (CAST-3's channel-ratio test also counted brown hair and leather as red)"""
+    p = tex_path(tex)
+    if not p: return 0.0
+    a = np.asarray(Image.open(p).convert('RGBA'), dtype=np.float32); op = a[..., 3] > 200
+    if op.sum() < 50: return 0.0
+    rgb = a[op][:, :3] / 255; mx, mn = rgb.max(1), rgb.min(1); d = np.maximum(mx - mn, 1e-6); l = (mx + mn) / 2; sv = np.where(l < .5, d / np.maximum(mx + mn, 1e-6), d / np.maximum(2 - mx - mn, 1e-6))
+    r, g, b = rgb[:, 0], rgb[:, 1], rgb[:, 2]; h = np.where(mx == r, ((g - b) / d) % 6, np.where(mx == g, (b - r) / d + 2, (r - g) / d + 4)) / 6
+    return float((red_or_coral(h, l, sv) & (mx - mn > .08)).mean())
+def acc_size(d):
+    m = (d or {}).get('mesh'); pos = (m or {}).get('pos') or []
+    if not pos: return None
+    return [max(pos[k::3]) - min(pos[k::3]) for k in range(3)]
+CW = []
+cwp = os.path.join(A.cache, 'crewwear.json')
+if os.path.exists(cwp): CW = [r for r in json.load(open(cwp)).get('items', []) if r.get('ok')]
+else: NOTES.append('crew: no crewwear catalog search in the cache (roblox-fetch.js --crewwear): every crew head / top is MISSING')
+HEADS, TOPS, REJ = {k: [] for k in ('bandana', 'headscarf', 'knitcap', 'sailorcap', 'hair', 'plainhat')}, {'vest': [], 'striped': [], 'work': []}, []
+for r in CW:
+    d = item_digest(r['id']); nm = r.get('name') or ''
+    if not d: REJ.append((r['id'], nm, 'no digest')); continue
+    if r['cat'] in ('hat', 'hair-accessory'):
+        if NOT_CREW_HEAD.search(nm) or BIG_HAT.search(nm): REJ.append((r['id'], nm, 'captain / skull / big hat (the captain is the only one)')); continue
+        rs = red_share_crew(d.get('tex'))
+        if rs > .12: REJ.append((r['id'], nm, 'red / coral %.0f%%' % (100 * rs))); continue
+        sz = acc_size(d); kind = next((k for k, rx in KIND if rx.search(nm)), None)
+        if kind is None: kind = 'hair' if (r['cat'] == 'hair-accessory' or HAIR_WORDS.search(nm)) and not HAT_WORDS.search(nm) else 'plainhat'
+        if kind == 'plainhat' and sz and max(sz[0], sz[2]) > 2.6: REJ.append((r['id'], nm, 'brim wider than 2.6 studs (not a small plain hat)')); continue
+        HEADS[kind].append({'id': r['id'], 'name': nm, 'kind': kind, 'n': r.get('n')})
+    elif r['cat'] == 'shirt':
+        if COAT.search(nm): REJ.append((r['id'], nm, 'coat')); continue
+        m = measure(d.get('tex'), TORSO); rs = red_share_crew(d.get('tex'))
+        if not m or not m.get('hex') or m['opaque'] < .45: REJ.append((r['id'], nm, 'template not opaque on the torso')); continue
+        if rs > .12 or is_red_crew(m['hex']): REJ.append((r['id'], nm, 'red / coral (%s, %.0f%%)' % (m['hex'], 100 * rs))); continue
+        if m['sat'] > .6: REJ.append((r['id'], nm, 'too saturated %.2f (calm palette)' % m['sat'])); continue
+        kind = next((k for k, rx in TOP_KIND if rx.search(nm)), 'work'); TOPS[kind].append({'id': r['id'], 'name': nm, 'kind': kind, 'hex': m['hex'], 'n': r.get('n'), 'src': 'catalog'})
+for mid, a in hairP: HEADS['hair'].append({'id': a['key'], 'name': a['name'], 'kind': 'hair', 'n': None, 'from': mid})
+CAP_COAT = CAP.get('coatFrom')
+for mid, c, m in shirtP:   # the calm pool shirts that are not the captain's coat (the captain stays unique)
+    if c['id'] == CAP_COAT or not m or is_red_crew(m.get('hex')): continue
+    TOPS['work'].append({'id': c['id'], 'name': c.get('name') or 'pool shirt', 'kind': 'work', 'hex': m.get('hex'), 'n': None, 'from': mid, 'src': 'pool'})
+for nm_, why_ in [(f"{i} {n}", w) for i, n, w in REJ]: NOTES.append(f'crew head/top kept off: {nm_} ({why_})')
+PLAN = ['bandana', 'knitcap', 'hair', 'headscarf', 'bandana', 'sailorcap', 'plainhat', 'knitcap', 'hair', 'headscarf', 'bandana', 'plainhat']
+REFILL = ['bandana', 'headscarf', 'knitcap', 'hair', 'sailorcap']
+heads_used, head_of = set(), {}
+take = lambda k: next((h for h in HEADS[k] if h['id'] not in heads_used), None)
+for i, k in enumerate(PLAN):
+    h = take(k)
+    if h is None and k != 'plainhat': h = next((x for kk in REFILL for x in [take(kk)] if x), None)
+    if h is None and k == 'plainhat': h = next((x for kk in REFILL for x in [take(kk)] if x), None)   # a missing plain hat is replaced by a non-hat head, never a third plain hat
+    if h: heads_used.add(h['id'])
+    head_of[i] = h
+TPLAN = ['vest', 'striped', 'work'] * 4
+tops_n, top_of = {}, {}
+for i, k in enumerate(TPLAN):
+    order = [k] + [x for x in ('vest', 'striped', 'work') if x != k]
+    cand_ = [t for kk in order for t in TOPS[kk]]; cand_.sort(key=lambda t: (tops_n.get(t['id'], 0), order.index(t['kind'])))
+    t = cand_[0] if cand_ and tops_n.get(cand_[0]['id'], 0) < 2 else None
+    if t: tops_n[t['id']] = tops_n.get(t['id'], 0) + 1
+    top_of[i] = t
+pants = [p for p in sorted(pantsP, key=lambda x: (x[2] or {}).get('accent', False)) if not (p[2] and is_red_crew(p[2].get('hex')))]
+FACEPIECE_OK = ('CREW05',)   # CAST-4: faces visible: one eyepatch at most
 crew, used, acc_g, garments = {}, set(), 0, 0
-FACEPIECE_OK = ('CREW05', 'CREW12'); FACEFIX = ('CREW03', 'CREW04', 'CREW06', 'CREW08', 'CREW09', 'CREW10')
-shirts = sorted(shirtP, key=lambda x: (x[2] or {}).get('accent', False)); pants = sorted(pantsP, key=lambda x: (x[2] or {}).get('accent', False))
 for i in range(12):
-    slot = f'CREW{i + 1:02d}'
-    if not shirts and not pants: crew[slot] = {'missing': 'no shirts / pants in the imported pool'}; continue
-    for t in range(400):
-        sh = pick(shirts, i * 7 + t, 'shirt'); pa = pick(pants, i * 5 + t * 3, 'pants'); ht = pick(hatsP + [None] * max(1, len(hatsP) // 2), i + t * 11, 'hat'); hr = pick(hairP + [None] * (2 * len(hairP) + 2), i + t * 13, 'hair')
-        ex = pick(extraP + [None] * (2 * len(extraP) + 2), i + t * 17, 'extra'); wp = pick(weapP + [None] * len(weapP), i + t * 19, 'weap'); skin = SKIN_POOL[(i * 5 + t) % len(SKIN_POOL)] if SKIN_POOL else None
-        if slot not in FACEPIECE_OK: ex = None                      # CAST-3: brows + eyes must show: face pieces (eyepatch / beard) only on two crew
-        if slot in FACEFIX and ht is None: ht = pick(hatsP, i + t * 11, 'hat2')   # CREW03/04/06/08/09/10 (owner): a different hat so the brows and eyes read
-        acc = sum(1 for g in (sh, pa) if g and (g[2] or {}).get('accent'))
-        key = (sh and sh[1]['id'], pa and pa[1]['id'], ht and ht[1]['key'], ex and ex[1]['key'])
-        if key in used or (acc and (acc_g + acc) / (garments + 2) > .15): continue
-        break
-    used.add(key); acc_g += acc; garments += 2
+    slot = f'CREW{i + 1:02d}'; h, tp = head_of.get(i), top_of.get(i)
+    miss = ([] if h else [f'head ({PLAN[i]}: the crewwear catalog search found no unused one)']) + ([] if tp else ['top (no calm vest / striped / work shirt left)']) + ([] if pants else ['pants (no calm pool pants)'])
+    if miss: crew[slot] = {'missing': slot + ': ' + '; '.join(miss)}; continue
+    pa = pants[(i * 5) % len(pants)]; skin = SKIN_POOL[(i * 5) % len(SKIN_POOL)]; ex = pick(extraP, i, 'extra') if slot in FACEPIECE_OK and extraP else None
     face = FACES[H('face', i) % len(FACES)][0] if i % 3 else 'neutral'
+    hat = {'id': h['id'], 'name': h['name'], 'scale': 1, 'lift': 0} if h['kind'] != 'hair' else None; hair = {'id': h['id'], 'name': h['name']} if h['kind'] == 'hair' else None
+    src = lambda o: (f"#{o['from']}" if o.get('from') else f"catalog {o['id']} (crewwear n{o.get('n')})")
     e = {'kit': 'store6', 'rig': 'r6genuine', 'preset': {'tier': 'hero', 'body': 'v5', 'build': 'adult_m', 'scale': round(.95 + (H('sc', i) % 9) / 100, 2), 'skin': skin, 'face': face, 'faceStyle': 'v6', 'hair': None},
-         'shirt': sh[1]['id'] if sh else None, 'pants': pa[1]['id'] if pa else None, 'hat': head_entry(ht[1], scale=1, lift=0) if ht else None, 'hair': head_entry(hr[1]) if hr else None,
-         'extras': [{'id': ex[1]['key'], 'name': ex[1]['name']}] if ex else [], 'weapons': [{'key': wp[1]['key'], 'kind': wp[1]['weapon'], 'name': wp[1]['name'], 'rest': wp[1].get('rest')}] if wp else [],
-         'bodyAcc': [], 'hatFit': HATFIT(face),
-         'recipe': {'shirt': f"{sh[1]['id']} from #{sh[0]}" if sh else None, 'pants': f"{pa[1]['id']} from #{pa[0]}" if pa else None, 'hat': f"{ht[1]['name']} from #{ht[0]}" if ht else None, 'hair': f"{hr[1]['name']} from #{hr[0]}" if hr else None,
-                    'extra': f"{ex[1]['name']} from #{ex[0]}" if ex else None, 'weapon': f"{wp[1]['weapon']} {wp[1]['name']} from #{wp[0]} (at rest)" if wp else None, 'skin': skin, 'face': face,
-                    'colors': {'shirt': (sh[2] or {}).get('hex') if sh else None, 'pants': (pa[2] or {}).get('hex') if pa else None}}}
-    crew[slot] = e
+         'shirt': tp['id'], 'pants': pa[1]['id'], 'hat': hat, 'hair': hair, 'extras': [{'id': ex[1]['key'], 'name': ex[1]['name']}] if ex else [], 'weapons': [], 'bodyAcc': [], 'hatFit': HATFIT(face), 'head': h['kind'], 'top': tp['kind'],
+         'recipe': {'shirt': f"{tp['kind']}: {tp['name'][:28]} {src(tp)}", 'pants': f"{pa[1]['id']} from #{pa[0]}", 'hat': f"{h['kind']}: {h['name'][:28]} {src(h)}" if hat else None, 'hair': f"{h['name'][:28]} {src(h)}" if hair else None,
+                    'extra': f"{ex[1]['name']} from #{ex[0]}" if ex else None, 'weapon': None, 'skin': skin, 'face': face, 'colors': {'shirt': tp.get('hex'), 'pants': (pa[2] or {}).get('hex')}}}
+    garments += 2; crew[slot] = e
+CREW4 = {'heads': {s: (e.get('head') if 'preset' in e else None) for s, e in crew.items()}, 'tops': {s: (e.get('top') if 'preset' in e else None) for s, e in crew.items()},
+         'found': {'heads': {k: len(v) for k, v in HEADS.items()}, 'tops': {k: len(v) for k, v in TOPS.items()}, 'rejected': len(REJ)}}
+CREW4['plain_hats'] = sum(1 for v in CREW4['heads'].values() if v == 'plainhat'); CREW4['coats'] = sum(1 for e in crew.values() if 'preset' in e and COAT.search(str(e['recipe'].get('shirt'))))
+CREW4['captain_hats_on_crew'] = sum(1 for e in crew.values() if 'preset' in e and NOT_CREW_HEAD.search(str((e.get('hat') or {}).get('name') or '')))
+CREW4['heads_distinct'] = len({json.dumps([(e.get('hat') or {}).get('id'), (e.get('hair') or {}).get('id')]) for e in crew.values() if 'preset' in e})
+CREW4['head_kinds'] = len({v for v in CREW4['heads'].values() if v})
+CREW4['red_garments'] = {s: [k for k in ('shirt', 'pants') if is_red_crew(e['recipe']['colors'].get(k))] for s, e in crew.items() if 'preset' in e}; CREW4['red_garments'] = {k: v for k, v in CREW4['red_garments'].items() if v}
+CREW4['captain_coat_on_crew'] = [s for s, e in crew.items() if 'preset' in e and e.get('shirt') == CAP.get('coatFrom')]
 CAST.update(crew)
 num = {r['id']: r['n'] for r in idx}
 for e in CAST.values():
@@ -209,16 +297,16 @@ for e in CAST.values():
         for k, v in list(e['recipe'].items()):
             if isinstance(v, str): e['recipe'][k] = re.sub(r'#(\d{5,})', lambda m: '#%s' % num.get(int(m.group(1)), m.group(1)), v)
 skins = len({e['preset']['skin'] for k, e in crew.items() if 'preset' in e})
-uniq = len({json.dumps([e.get('shirt'), e.get('pants'), (e.get('hat') or {}).get('id'), [x['id'] for x in e.get('extras', [])]]) for e in crew.values() if 'preset' in e})
+uniq = len({json.dumps([e.get('shirt'), e.get('pants'), (e.get('hat') or {}).get('id'), (e.get('hair') or {}).get('id'), [x['id'] for x in e.get('extras', [])]]) for e in crew.values() if 'preset' in e})
 STATS = {'models_ok': len(D), 'pool_models': len(pool_ids), 'hats': len(hatsP), 'hairs': len(hairP), 'extras': len(extraP), 'shirts': len(shirtP), 'pants': len(pantsP), 'weapons': len(weapP),
-         'crew_garments': garments, 'crew_accent_garments': acc_g, 'crew_accent_share': round(acc_g / max(1, garments), 3), 'crew_skin_tones': skins, 'skin_pool': SKIN_POOL, 'crew_unique': uniq, 'notes': NOTES}
+         'crew_garments': garments, 'crew_accent_garments': acc_g, 'crew_accent_share': round(acc_g / max(1, garments), 3), 'crew_skin_tones': skins, 'skin_pool': SKIN_POOL, 'crew_unique': uniq, 'crew4': CREW4, 'notes': NOTES}
 SOURCES = {}
 for r in idx:
     if r['id'] in D: SOURCES[str(r['n'])] = {**whole(D[r['id']], {'tier': 'hero', 'body': 'v5', 'build': 'adult_m', 'scale': 1, 'face': 'neutral', 'faceStyle': 'v6', 'hair': None}, r['id']), 'n': r['n'], 'id': r['id'], 'name': r.get('name')}
 json.dump({'SISTER_CANDIDATES': SIS_C, '_doc': 'CAST-2 (owner 2026-12-08): the SEA-ROPE cast on GENUINE R6 from imported Creator Store models (ids only, D6; scripts/v2/cast-remix.py on the farm). HERO = cast/hero.json; KNOTMASTER = THE CAPTAIN (cast/captain.json).', 'CAST': CAST, 'SOURCES': SOURCES, 'STATS': STATS}, open(A.out, 'w'), indent=1)
-L = ['# SEA-ROPE crew recipes (CAST-2)', '', 'Model numbers = review/cast/sources.png (link: https://create.roblox.com/store/asset/<id>). Weapons are worn at rest only (sheathed / belted / holstered).', '',
+L = ['# SEA-ROPE crew recipes (CAST-4: a crew, not 12 captains)', '', 'Model numbers = review/cast/sources.png (link: https://create.roblox.com/store/asset/<id>). Weapons are worn at rest only (sheathed / belted / holstered).', '',
      f"Pool: {STATS['pool_models']} models, {STATS['shirts']} shirts, {STATS['pants']} pants, {STATS['hats']} hats, {STATS['hairs']} hairs, {STATS['extras']} face pieces, {STATS['weapons']} weapons. Accent garments {acc_g}/{garments} ({STATS['crew_accent_share']:.0%}), {skins} skin tones, {uniq}/12 unique recipes.", '',
-     '| crew | shirt | pants | hat | hair | face piece | weapon (rest) | skin | face |', '|---|---|---|---|---|---|---|---|---|']
+     '| crew | top | pants | hat | hair | face piece | weapon (rest) | skin | face |', '|---|---|---|---|---|---|---|---|---|']
 for s, e in crew.items():
     r = e.get('recipe') or {}; L.append(f"| {s} | " + ' | '.join(str(r.get(k) or ('MISSING: ' + e['missing'] if k == 'shirt' and e.get('missing') else '-')) for k in ('shirt', 'pants', 'hat', 'hair', 'extra', 'weapon', 'skin', 'face')) + ' |')
 L += ['', 'Notes: ' + ('; '.join(NOTES) if NOTES else 'none')]

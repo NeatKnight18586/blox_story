@@ -13,6 +13,8 @@ export function verdict(m, rule = RULE) {
   const fails = []; if (!(m.sil >= rule.sil)) fails.push(`silhouette ${(100 * (m.sil ?? 0)).toFixed(1)} % < ${100 * rule.sil} %`);
   if (!(m.unocc >= rule.unocc)) fails.push(`unoccluded ${(100 * (m.unocc ?? 0)).toFixed(1)} % < ${100 * rule.unocc} %`);
   if (!(m.clear >= rule.clear)) fails.push(`camera ${(m.clear ?? 0).toFixed(2)} studs from geometry < ${rule.clear}`);
+  // CAST-4 (opt-in, m.each present only when the view asked for it): EVERY subject on its own is visible and nobody covers anyone (the other subjects count as occluders)
+  for (const e of m.each ?? []) { if (!(e.unocc >= rule.unocc)) fails.push(`${e.id}: unoccluded ${(100 * (e.unocc ?? 0)).toFixed(1)} % < ${100 * rule.unocc} % (covered by ${(e.occluders ?? []).join(', ') || '?'})`); if (!(e.sil >= (rule.eachSil ?? .02))) fails.push(`${e.id}: silhouette ${(100 * (e.sil ?? 0)).toFixed(1)} % < ${100 * (rule.eachSil ?? .02)} %`); }
   return {pass: !fails.length, fails};
 }
 export const score = m => (m.unocc ?? 0) * Math.min(m.sil ?? 0, .5) + .02 * Math.min(m.clear ?? 0, 4);

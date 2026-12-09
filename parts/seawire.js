@@ -58,6 +58,7 @@ export async function createSea(T, scene, renderer, OC, spec, {base, world = nul
   SEA.flightFrame = flightEntry;
   // CAST-3 cam.gate (opt-in): {subjects: [slot k...], rule: 'principal' | 'wide', n: 4, face: true}. Up to n candidate cameras (free sight line + 2 studs clear, nearest to the asked yaw / el / dist first) are each MEASURED
   // (silhouette share, unoccluded share by rays through the silhouette pixels, clearance); the best by parts/seagate.js pickBest is kept and every number is REPORTED in SEA.gates[cam.id] (the join's visibility gate).
+  // CAST-4 gate.each (opt-in): every subject is also measured ON ITS OWN (m.each: the other subjects then count as occluders = nobody covers anyone; seagate.verdict checks each)
   SEA.gates = {};
   SEA.gatePick = async (e, t, w, h) => { const G = await import('./seagate.js'), C = FX.core, c = e.cam, g = c.gate, ks = g.subjects ?? [c.k ?? 0], rule = g.rule === 'wide' ? G.WIDE_RULE : G.RULE;
     G.ctx.camera = C.camera; C.placeShips(t, {shadows: false}); const cr = C.hero.crew[c.k ?? 0], roots = ks.map(k => C.hero.crew[k]?.fig).filter(Boolean), mine = o => { for (let p = o; p; p = p.parent) if (roots.includes(p)) return true; return false; };
@@ -67,7 +68,7 @@ export async function createSea(T, scene, renderer, OC, spec, {base, world = nul
     const quickOk = (y, e_, d) => { face(y); const P = at(y, e_, d); return G.sightFree(T, C.hero.group, Gw(), P, mine) && G.clearance(T, C.hero.group, P, mine, rule.clear) >= rule.clear; };
     const cands = G.candidates(base, {quickOk, n: g.n ?? 4}), tried = [];
     for (const k of cands) { face(k.yaw); const P = at(k.yaw, k.el, k.dist), tg = Gw(); C.aim(P.toArray(), tg.toArray(), c.fov ?? 40); C.placeShips(t, {shadows: false}); C.aim(at(k.yaw, k.el, k.dist).toArray(), Gw().toArray(), c.fov ?? 40);
-      C.scene.updateMatrixWorld(true); const m = G.measureView(T, ctx, roots, w, h); m.clear = +Math.min(99, G.clearance(T, C.hero.group, C.camera.position.clone(), mine, rule.clear + 1)).toFixed(2); tried.push({...k, m}); }
+      C.scene.updateMatrixWorld(true); const m = G.measureView(T, ctx, roots, w, h); if (g.each) m.each = ks.map(k => ({id: C.hero.crew[k]?.id ?? 'k' + k, ...G.measureView(T, ctx, [C.hero.crew[k]?.fig].filter(Boolean), w, h)})); m.clear = +Math.min(99, G.clearance(T, C.hero.group, C.camera.position.clone(), mine, rule.clear + 1)).toFixed(2); tried.push({...k, m}); }
     const best = G.pickBest(tried, rule), rep = {id: c.id ?? null, rule: g.rule ?? 'principal', required: rule, tried: tried.map(({yaw, el, dist, off, scale, m}) => ({yaw, el, dist: +dist.toFixed(2), off, scale, ...m, pass: G.verdict(m, rule).pass})),
       chosen: best ? {yaw: best.yaw, el: best.el, dist: +best.dist.toFixed(2), ...best.m} : null, pass: !!best?.v.pass, fails: best ? best.v.fails : ['no candidate camera with a free sight line and 2 studs of clearance']};
     SEA.gates[c.id ?? ('k' + (c.k ?? 0))] = rep; if (!best) { e.cam = {...c, gate: null, _gated: true}; return rep; }

@@ -599,7 +599,8 @@ jobs:
           mkdir -p renders/castprep review/cast; pip install --break-system-packages pillow numpy >/dev/null 2>&1 || pip install pillow numpy
           node scripts/v2/roblox-fetch.js --cast --report renders/castprep/fetch.json | tail -6
           node scripts/v2/roblox-fetch.js --store --report renders/castprep/store.json | tail -20
-          node scripts/v2/roblox-fetch.js --sister --report renders/castprep/sister.json | tail -30   # CAST-3 5: everyday-clothes catalog search for the sister candidates (paced, 429 back-off)
+          node scripts/v2/roblox-fetch.js --sister --report renders/castprep/sister.json | tail -30   # CAST-4: the LOCKED sister (owner pick #1, pinned ids only, no search)
+          node scripts/v2/roblox-fetch.js --crewwear --report renders/castprep/crewwear.json | tail -40   # CAST-4: crew heads (bandanas, headscarves, knit caps, sailor cap, messy hair) + work tops (paced catalog search, 429 back-off)
           python3 scripts/v2/cast-remix.py | tee renders/castprep/remix.txt
           node scripts/v2/noscripts.js --out renders/castprep/noscripts.json
           ls assets/roblox | head; ls assets/roblox/store | wc -l; du -sh assets/roblox
