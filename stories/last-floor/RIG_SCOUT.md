@@ -1,0 +1,44 @@
+# THE LAST FLOOR — rig scout (2026-12-09)
+Goal: reusable rigs for the beanstalk and the cloud giant, under the locked look (realistic creature/spectacle, look5, one HDRI + one sun). Nothing is built yet. This note is for Mark to pick from, then a look-dev session renders candidates (LESSONS 9, 16).
+
+## Pitch decisions recorded (Mark, 2026-12-09)
+Rule line approved · tyrant = **Crest** · tiers = clouds (Roots / Mist / Rain / White / Gold / Last Floor) · title = #1 "Beanstalk World… but I'm Scared of Heights" (Claude's pick; no title had been marked as recommended, so Mark can swap).
+
+## A. Beanstalk → REUSE THE KRAKEN ARM RIG (recommended)
+- **What:** stand one kraken tentacle up and dress it as a plant. `parts/kraken.js` already sweeps a cross-section along the 17-bone chain from "Octopus rig" by Dirk.z (CC-BY-4.0, already in `assets/creatures/octopus_rig`, already credited). The kraken itself is not reused: no suckers, no eye, no skin.
+- **Why it fits the story:** the kit's motion params are the story's clues.
+  - `lean` (deg from vertical) = the stalk leans more each year (C1). Birthday photos = the same pose at lean 2°, 4°, 7°…
+  - `idle` sway + `swayHz` = wind; a bigger sway on climbing days = the shake the root kid feels (C3).
+  - `curl` / `bias` toward the tip = the stalk bending under Crest's palace (crisis), then back to straight (payoff).
+  - `wrap` helix = a second thinner vine spiralling the main stalk (reads as "bean plant", not "tentacle").
+  - All pure in t, so farm shards match (LESSONS 10).
+- **Dressing:**
+  - **Bark:** Poly Haven CC0 bark set through the existing fetch-assets path.
+  - **Leaves:** instanced along the chain, one per cloud tier plus small ones between. Candidate: "Leaf Scan" photoscan (CC-BY, sketchfab.com/3d-models/leaf-scan-e064c474d7fc4717bb116abad90ae4ea), decimated, or a CC0 Poly Haven plant if one fits.
+  - **Cloud layers:** ring "floors" that ride the chain joints, so they tilt when the stalk leans.
+- **Rules:** this is a new opt-in preset next to KRAKEN (e.g. `STALK` in a new `parts/beanstalk.js` that imports the kraken pure functions). It must not change the kraken's behaviour, and the episode must use the same code as its look-dev fixture (match gate ≤ 2/255).
+- **Checked and rejected:**
+  - "The Beanstalk" on Sketchfab: 1.4M triangles, not rigged.
+  - CGTrader animated beanstalk: paid, Blender geometry-nodes only.
+  - Rigged vine/tentacle models: paid, or no rig, or low-poly cartoon.
+
+## B. Cloud giant → MakeHuman / MPFB old man, CC0 (recommended)
+- **What:** generate an elderly giant in MPFB (MakeHuman for Blender) and export it once to GLB on the farm, like `scripts/v2/hero-hair.py`.
+  - **License:** official MakeHuman exports are CC0, so there's no credit line and no NC risk.
+  - **Rig:** a full skeleton with finger bones (the hand that plucks kids, and the both-arms hug of the stalk) plus a face-bone expression rig (the ONE face reveal: tired, patient eyes, slow blink, small smile).
+- **One rig, three shots:** shadow (the same mesh, camera-hidden, casting onto the cloud layers), hands (the same mesh, framed close), face (the same mesh). One code path (LESSONS 7).
+- **Look:** realistic skin made pale and cloud-like: soft subsurface, a slight mist fade at the silhouette edges (fog cards rendered with the giant, not a per-shot hack), and a calm grey-white beard and brows. Not a stone golem and not a cartoon glove.
+- **Watch-outs:**
+  - Use only MakeHuman assets that are themselves CC0. Some community skins/clothes are CC-BY; list each in LICENSES.md or avoid it.
+  - MPFB needs Blender ≥ 4.2 on the farm.
+  - Kids at the giant's scale: hands ≥ 6× a kid's height. Check scale against the hero in the look-dev sheet.
+- **Fallbacks:**
+  - Hands only: "Hands Rigged" by SparrowHawk, CC0, BlendSwap 22269 (both hands, per-finger control bones; no textures, so it would need our skin).
+  - A rigged CC0 stone golem with viseme shape keys exists on OpenGameArt (node 124106, Invertub pack). I couldn't open the page to verify it, and its stone look fights "cloud giant", so it's only a backup.
+- **Not reused:** `parts/landform.js` (low-poly rock mountain giant; wrong look) and `giantHand` in `parts/props.js` (cartoon white glove; wrong look). The kraken is a template only.
+
+## C. Proposed next session (one phase): RIG-1 look-dev
+1. Farm fetch: the MPFB export script (an old man, 2–3 face variants, CC0 assets only) + bark/leaf candidates. Request keywords on LINE 1 of assets/farm.request.
+2. `parts/beanstalk.js` (opt-in STALK preset on the kraken pure functions) + a look-dev fixture.
+3. One sheet ≤ 1600 px: stalk at lean 0/4/8° + bent under load; 4–6 giant face candidates; hand holding the hero R6 (scale check); a shadow on the cloud layer. lookmetrics vs Volze bands on every tile.
+4. The session opens the sheet itself and reports tile by tile (LESSONS 1). Mark picks, then the episode moves on to the script.
