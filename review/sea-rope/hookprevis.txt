@@ -1,0 +1,28 @@
+FAIL row 1 R01a W V1 luma 0.28 outside 0.38-0.62; deoccluder: no slide along the view ray clears every subject with 2 studs (tried 131)
+FAIL row 2 R02b W V1 luma 0.18 outside 0.38-0.62; silhouette 0.3 % < 8 %; unoccluded 0.0 % < 90 %; deoccluder: no slide along the view ray clears every subject with 2 studs (tried 923); anchor SISTER unoccluded 0 % < 90 %; same size W as the previous row
+FAIL row 3 R03c W V1 luma 0.24 outside 0.38-0.62; silhouette 3.4 % < 8 %; deoccluder: no slide along the view ray clears every subject with 2 studs (tried 69); same size W as the previous row
+FAIL row 4 R04b W V1 luma 0.29 outside 0.38-0.62; same size W as the previous row
+FAIL row 5 R05a CU V1 luma 0.14 outside 0.38-0.62; silhouette 3.4 % < 25 %; unoccluded 76.2 % < 90 %
+FAIL row 6 R06a ECU V1 luma 0.18 outside 0.38-0.62
+FAIL row 7 R07a W anchor HERO 0 % of the frame height < 17 %; anchor HERO unoccluded 0 % < 90 %
+FAIL row 8 R08b M V1 luma 0.29 outside 0.38-0.62; silhouette 5.7 % < 25 %
+FAIL row 9 R09c W V1 luma 0.20 outside 0.38-0.62; anchor HERO 7 % of the frame height < 17 %
+FAIL row 10 R10b ECU V1 luma 0.27 outside 0.38-0.62
+FAIL row 11 R11b CU silhouette 3.6 % < 25 %
+FAIL row 12 R12c CU silhouette 2.5 % < 25 %; same size CU as the previous row
+FAIL row 13 R13b CU silhouette 3.0 % < 25 %; same size CU as the previous row
+FAIL row 14 R14b ECU V1 luma 0.25 outside 0.38-0.62
+FAIL row 15 R15c CU V1 luma 0.17 outside 0.38-0.62; silhouette 7.6 % < 25 %
+FAIL row 16 R16b ECU V1 luma 0.29 outside 0.38-0.62
+FAIL row 17 R17b M V1 luma 0.26 outside 0.38-0.62; group silhouette 7.3 % < 25 %; HERO: face 88.6 % visible < 100 %; KNOTMASTER: body 57.6 % unoccluded < 85 %
+PASS row 18 R18a ECU 
+rows passing 1 / 18; ok False
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 96.044502
+PASS no Roblox files tracked (D6)

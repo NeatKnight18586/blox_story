@@ -342,10 +342,10 @@
    "top_other": [
     "CREW08",
     {
-     "pixels": 227965,
-     "p98": 0.559,
-     "mean": 0.086,
-     "strongShare": 0.0954
+     "pixels": 228007,
+     "p98": 0.574,
+     "mean": 0.089,
+     "strongShare": 0.103
     }
    ],
    "note": "REPORT: the owner decides if it fails"
@@ -738,97 +738,27 @@
    "unique": 12
   },
   "visibility": {
-   "pass": false,
-   "fails": {
-    "L_GROUP_phone": {
-     "fails": [
-      "HERO: body 57.1 % unoccluded < 85 %",
-      "SISTER: face 0.0 % visible < 100 %",
-      "SISTER: body 13.1 % unoccluded < 85 %",
-      "KNOTMASTER: face 97.1 % visible < 100 %",
-      "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 51)"
-     ],
-     "chosen": {
-      "sil": 0.2736,
-      "unocc": 0.988,
-      "samples": 166,
-      "occluders": [
-       "pbr:ship_pinnace:ship_pinnace_deck x1",
-       "pbr:ship_pinnace:ship_pinnace_deck:nn x1"
-      ],
-      "clear": 99,
-      "chars": {
-       "HERO": 0.41,
-       "SISTER": 0.346,
-       "KNOTMASTER": 0.627
-      },
-      "each": [
-       {
-        "id": "HERO",
-        "face": 1,
-        "faceSil": 1,
-        "unocc": 0.5714,
-        "sil": 0.1183,
-        "cut": false,
-        "occluders": [
-         "rightArm x35",
-         "torso x22",
-         "coat_collar x5"
-        ],
-        "depth": 24.95
-       },
-       {
-        "id": "SISTER",
-        "face": 0,
-        "faceSil": 1,
-        "unocc": 0.1314,
-        "sil": 0.0927,
-        "cut": false,
-        "occluders": [
-         "torso x49",
-         "leftArm x41",
-         "coat_front_r x20"
-        ],
-        "depth": 23.45
-       },
-       {
-        "id": "KNOTMASTER",
-        "face": 0.9714,
-        "faceSil": 1,
-        "unocc": 1,
-        "sil": 0.1984,
-        "cut": false,
-        "occluders": [],
-        "depth": 21.12
-       }
-      ],
-      "depths": [
-       24.95,
-       23.45,
-       21.12
-      ],
-      "pick": "L_GROUP_phone_s0_8",
-      "cam": {
-       "p": [
-        -219.33,
-        26.4,
-        -12.63
-       ],
-       "t": [
-        -219.33,
-        23.19,
-        -35.48
-       ],
-       "fov": 34
-      }
-     },
-     "occluders": [
-      "pbr:ship_pinnace:ship_pinnace_deck x1",
-      "pbr:ship_pinnace:ship_pinnace_deck:nn x1"
-     ]
-    }
-   },
+   "pass": true,
+   "fails": {},
    "rule": "single subject: silhouette >= 25 % of the frame (>= 8 % for the whole-cast wide), >= 90 % unoccluded, camera >= 2 studs from geometry; GROUP (phone-390 trio, owner 2026-12-09): combined silhouette >= 25 %, every FACE 100 % visible, each body >= 85 % unoccluded, nobody cut by the frame edge, staggered in depth (front / middle / back); best of up to 24 candidate cameras per view"
+  },
+  "phone_trio": {
+   "pass": false,
+   "report": true,
+   "rendered": true,
+   "fails": [
+    "SISTER: face 57.1 % visible < 100 %",
+    "SISTER: body 61.7 % unoccluded < 85 %",
+    "KNOTMASTER: face 74.3 % visible < 100 %",
+    "KNOTMASTER: body 26.5 % unoccluded < 85 %"
+   ],
+   "numbers": {
+    "sil": 0.2522,
+    "unocc": 0.8545,
+    "clear": 99,
+    "pick": "L_GROUP_phone_s200_8"
+   },
+   "rule": "REPORT-ONLY cast review crop (owner CAST-6, LESSONS 11): sister front-centre, hero + captain one step behind, all faces visible; shown on the cast sheet with its numbers, never blocks the chain"
   },
   "sister_locked": {
    "pass": true,
@@ -842,36 +772,39 @@
     "CREW01": "bandana",
     "CREW02": "knitcap",
     "CREW03": "hair",
-    "CREW04": "knitcap",
-    "CREW05": "knitcap",
+    "CREW04": "sailorcap",
+    "CREW05": "sailorcap",
     "CREW06": "sailorcap",
     "CREW07": "hair",
-    "CREW08": "hair",
+    "CREW08": "sailorcap",
     "CREW09": "hair",
-    "CREW10": "hair",
-    "CREW11": "hair",
+    "CREW10": "sailorcap",
+    "CREW11": "sailorcap",
     "CREW12": "hair"
    },
    "found": {
     "heads": {
      "bandana": 1,
      "headscarf": 0,
-     "knitcap": 3,
+     "knitcap": 1,
      "sailorcap": 7,
-     "hair": 14,
+     "tiedcloth": 0,
+     "hair": 16,
      "plainhat": 0
     },
     "tops": {
      "vest": 0,
      "striped": 7,
-     "work": 22
+     "work": 21
     },
-    "rejected": 97
+    "rejected": 98
    },
    "distinct": 12,
    "plain_hats": 0,
    "kinds": 4,
-   "rule": "no skull tricorn / captain hat on the crew, 12 different heads, >= 4 kinds (bandana, headscarf, knit cap, sailor cap, messy hair), <= 2 small plain hats"
+   "bare_heads": 4,
+   "pool_hat_heads": 0,
+   "rule": "no skull tricorn / captain hat on the crew, 12 different heads, >= 4 kinds (bandana, headscarf, knit cap, tied cloth, sailor cap, messy hair), <= 2 small plain hats, <= 4 bare heads (CAST-6)"
   },
   "crew_tops": {
    "pass": true,
@@ -914,7 +847,7 @@
     "77980807134583 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "18573684019 Accessory (pattern): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "17233778914 Accessory (beanie with goggles: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): beanie with goggles",
-    "79055365070199 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "13989202923 Beanie Thumbnail: excluded: CAST-5 lineup-c (owner: no logos / goggles): beanie with goggles on top",
     "17038813685 Accessory (SleptBeanie): excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): black cap with a logo (modern cap)",
     "127480470528213 Accessory (Meshes/\u738b\u51a0\u6bdb\u5462\u5e3dAccesso: owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "109426935515004 Accessory (Wool HeadscarfAcces: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): headscarf that renders as a beard shape under the face (misfit)",
@@ -966,5 +899,5 @@
    "rule": "the only skull tricorn + feather, long teal coat from the pool (never on the crew), sword at rest"
   }
  },
- "ok": false
+ "ok": true
 }

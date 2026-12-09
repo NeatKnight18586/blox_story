@@ -1,0 +1,2503 @@
+{
+ "variants": {
+  "R01a": {
+   "row": 1,
+   "v": "a",
+   "type": "DRONE_WIDE",
+   "subjects": [
+    "kraken",
+    "ship:hero"
+   ],
+   "anchor": "HERO",
+   "angle": {
+    "yaw": 25,
+    "el": 30
+   },
+   "move": "rise",
+   "beat": "spectacle",
+   "size": "W",
+   "luma": 0.284,
+   "sil": 0.7685,
+   "unocc": 0.9876,
+   "clear": 99,
+   "anchorH": 0.224,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "V1 luma 0.28 outside 0.38-0.62",
+    "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 131)"
+   ],
+   "score": 0.6186
+  },
+  "R01b": {
+   "row": 1,
+   "v": "b",
+   "type": "DRONE_WIDE",
+   "subjects": [
+    "kraken",
+    "ship:hero",
+    "ship:nb"
+   ],
+   "anchor": "HERO",
+   "angle": {
+    "yaw": -30,
+    "el": 42
+   },
+   "move": "rise",
+   "beat": "spectacle",
+   "size": "W",
+   "luma": 0.282,
+   "sil": 0.6389,
+   "unocc": 1,
+   "clear": 2.37,
+   "anchorH": 0.083,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "V1 luma 0.28 outside 0.38-0.62",
+    "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 131)",
+    "anchor HERO 8 % of the frame height < 17 %"
+   ],
+   "score": 0.564
+  },
+  "R01c": {
+   "row": 1,
+   "v": "c",
+   "type": "DRONE_WIDE",
+   "subjects": [
+    "kraken",
+    "ship:nb"
+   ],
+   "anchor": "SISTER",
+   "angle": {
+    "yaw": 0,
+    "el": 28
+   },
+   "move": "rise",
+   "beat": "spectacle",
+   "size": "W",
+   "luma": 0.329,
+   "sil": 0.4827,
+   "unocc": 1,
+   "clear": 99,
+   "anchorH": 0.166,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "V1 luma 0.33 outside 0.38-0.62",
+    "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 160)",
+    "anchor SISTER 17 % of the frame height < 17 %"
+   ],
+   "score": 0.5959
+  },
+  "R02a": {
+   "row": 2,
+   "v": "a",
+   "type": "DRONE_WIDE",
+   "subjects": [
+    "piece:drift",
+    "piece:rope"
+   ],
+   "anchor": "HERO",
+   "angle": {
+    "yaw": 25,
+    "el": 30
+   },
+   "move": "rise",
+   "beat": "spectacle",
+   "size": "W",
+   "luma": 0.426,
+   "sil": 0.0076,
+   "unocc": 0.8816,
+   "clear": 99,
+   "anchorH": 0,
+   "chars": {},
+   "slide": 176.5,
+   "group": null,
+   "depths": null,
+   "pieces": "drift",
+   "pieceReport": {
+    "drift": {
+     "k": 1,
+     "offset": 160.9,
+     "slack": 1
+    }
+   },
+   "pass": false,
+   "fails": [
+    "silhouette 0.8 % < 8 %",
+    "unoccluded 88.2 % < 90 %",
+    "anchor HERO 0 % of the frame height < 17 %",
+    "anchor HERO unoccluded 0 % < 90 %"
+   ],
+   "score": 0.08670016
+  },
+  "R02b": {
+   "row": 2,
+   "v": "b",
+   "type": "DRONE_WIDE",
+   "subjects": [
+    "piece:drift"
+   ],
+   "anchor": "SISTER",
+   "angle": {
+    "yaw": -30,
+    "el": 22
+   },
+   "move": "drift",
+   "beat": "spectacle",
+   "size": "W",
+   "luma": 0.176,
+   "sil": 0.0029,
+   "unocc": 0,
+   "clear": 99,
+   "anchorH": 0.33,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "drift",
+   "pieceReport": {
+    "drift": {
+     "k": 1,
+     "offset": 160.9,
+     "slack": 1
+    }
+   },
+   "pass": false,
+   "fails": [
+    "V1 luma 0.18 outside 0.38-0.62",
+    "silhouette 0.3 % < 8 %",
+    "unoccluded 0.0 % < 90 %",
+    "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 923)",
+    "anchor SISTER unoccluded 0 % < 90 %"
+   ],
+   "score": 0.14600000000000002
+  },
+  "R02c": {
+   "row": 2,
+   "v": "c",
+   "type": "TOPDOWN",
+   "subjects": [
+    "piece:drift",
+    "piece:rope"
+   ],
+   "anchor": "HERO",
+   "angle": null,
+   "move": "rise",
+   "beat": "spectacle",
+   "size": "XW",
+   "luma": 0.346,
+   "sil": 0.0061,
+   "unocc": 0.9343,
+   "clear": 99,
+   "anchorH": 0,
+   "chars": {},
+   "slide": 142,
+   "group": null,
+   "depths": null,
+   "pieces": "drift",
+   "pieceReport": {
+    "drift": {
+     "k": 1,
+     "offset": 160.9,
+     "slack": 1
+    }
+   },
+   "pass": false,
+   "fails": [
+    "V1 luma 0.35 outside 0.38-0.62",
+    "silhouette 0.6 % < 8 %",
+    "anchor HERO 0 % of the frame height < 17 %",
+    "anchor HERO unoccluded 0 % < 90 %"
+   ],
+   "score": 0.08569923
+  },
+  "R03a": {
+   "row": 3,
+   "v": "a",
+   "type": "GROUP",
+   "subjects": [
+    "HERO",
+    "piece:rope"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 25,
+    "el": 10
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "M",
+   "luma": 0.225,
+   "sil": 0.0227,
+   "unocc": 0.5326,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {
+    "HERO": 0.178
+   },
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "handRope",
+   "pieceReport": {
+    "hold": {
+     "hand": [
+      -215.5,
+      24,
+      -36.7
+     ],
+     "to": [
+      -222.1,
+      10.9,
+      -76.4
+     ]
+    }
+   },
+   "pass": false,
+   "fails": [
+    "V1 luma 0.23 outside 0.38-0.62",
+    "silhouette 2.3 % < 25 %",
+    "unoccluded 53.3 % < 90 %",
+    "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 175)"
+   ],
+   "score": 0.09209002
+  },
+  "R03b": {
+   "row": 3,
+   "v": "b",
+   "type": "GROUP",
+   "subjects": [
+    "HERO",
+    "piece:rope"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": -30,
+    "el": 18
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "M",
+   "luma": 0.151,
+   "sil": 0.0128,
+   "unocc": 0.5962,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {
+    "HERO": 0.129
+   },
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "handRope",
+   "pieceReport": {
+    "hold": {
+     "hand": [
+      -215.5,
+      24,
+      -36.7
+     ],
+     "to": [
+      -222.1,
+      10.9,
+      -76.4
+     ]
+    }
+   },
+   "pass": false,
+   "fails": [
+    "V1 luma 0.15 outside 0.38-0.62",
+    "silhouette 1.3 % < 25 %",
+    "unoccluded 59.6 % < 90 %",
+    "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 235)",
+    "HERO 13 % of the frame height < 17 %"
+   ],
+   "score": 0.08763136
+  },
+  "R03c": {
+   "row": 3,
+   "v": "c",
+   "type": "DRONE_WIDE",
+   "subjects": [
+    "HERO",
+    "SISTER",
+    "piece:rope"
+   ],
+   "anchor": "HERO",
+   "angle": {
+    "yaw": 30,
+    "el": 28
+   },
+   "move": "rise",
+   "beat": "spectacle",
+   "size": "W",
+   "luma": 0.236,
+   "sil": 0.0336,
+   "unocc": 0.9121,
+   "clear": 99,
+   "anchorH": 0.255,
+   "chars": {
+    "HERO": 0.255,
+    "SISTER": 0.055
+   },
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "handRope",
+   "pieceReport": {
+    "hold": {
+     "hand": [
+      -215.5,
+      24,
+      -36.7
+     ],
+     "to": [
+      -222.1,
+      10.9,
+      -76.4
+     ]
+    }
+   },
+   "pass": false,
+   "fails": [
+    "V1 luma 0.24 outside 0.38-0.62",
+    "silhouette 3.4 % < 8 %",
+    "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 69)"
+   ],
+   "score": 0.16164656
+  },
+  "R04a": {
+   "row": 4,
+   "v": "a",
+   "type": "DRONE_WIDE",
+   "subjects": [
+    "fleet"
+   ],
+   "anchor": "HERO",
+   "angle": {
+    "yaw": 20,
+    "el": 35
+   },
+   "move": "rise",
+   "beat": "spectacle",
+   "size": "W",
+   "luma": 0.307,
+   "sil": 0.7554,
+   "unocc": 1,
+   "clear": 99,
+   "anchorH": 0.185,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "V1 luma 0.31 outside 0.38-0.62"
+   ],
+   "score": 0.617
+  },
+  "R04b": {
+   "row": 4,
+   "v": "b",
+   "type": "DRONE_WIDE",
+   "subjects": [
+    "fleet"
+   ],
+   "anchor": "SISTER",
+   "angle": {
+    "yaw": -20,
+    "el": 30
+   },
+   "move": "rise",
+   "beat": "spectacle",
+   "size": "W",
+   "luma": 0.294,
+   "sil": 0.5855,
+   "unocc": 1,
+   "clear": 99,
+   "anchorH": 0.223,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "V1 luma 0.29 outside 0.38-0.62"
+   ],
+   "score": 0.6245999999999999
+  },
+  "R04c": {
+   "row": 4,
+   "v": "c",
+   "type": "DRONE_WIDE",
+   "subjects": [
+    "ship:hero",
+    "ship:nb"
+   ],
+   "anchor": "HERO",
+   "angle": {
+    "yaw": 40,
+    "el": 45
+   },
+   "move": "orbit",
+   "beat": "spectacle",
+   "size": "W",
+   "luma": 0.403,
+   "sil": 0.2223,
+   "unocc": 1,
+   "clear": 99,
+   "anchorH": 0,
+   "chars": {},
+   "slide": 4,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "anchor HERO 0 % of the frame height < 17 %",
+    "anchor HERO unoccluded 0 % < 90 %"
+   ],
+   "score": 0.3023
+  },
+  "R05a": {
+   "row": 5,
+   "v": "a",
+   "type": "DETAIL",
+   "subjects": [
+    "prop:babyNet"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 20,
+    "el": 25
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "CU",
+   "luma": 0.144,
+   "sil": 0.0335,
+   "unocc": 0.7624,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "V1 luma 0.14 outside 0.38-0.62",
+    "silhouette 3.4 % < 25 %",
+    "unoccluded 76.2 % < 90 %"
+   ],
+   "score": 0.1055404
+  },
+  "R05b": {
+   "row": 5,
+   "v": "b",
+   "type": "GROUP",
+   "subjects": [
+    "prop:babyNet",
+    "HERO"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 30,
+    "el": 15
+   },
+   "move": "drift",
+   "beat": "story",
+   "size": "M",
+   "luma": 0.227,
+   "sil": 0.0245,
+   "unocc": 0.7839,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {
+    "HERO": 0.166
+   },
+   "slide": 0.5,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "V1 luma 0.23 outside 0.38-0.62",
+    "silhouette 2.5 % < 25 %",
+    "unoccluded 78.4 % < 90 %",
+    "HERO 17 % of the frame height < 17 %"
+   ],
+   "score": 0.09920555
+  },
+  "R05c": {
+   "row": 5,
+   "v": "c",
+   "type": "DETAIL",
+   "subjects": [
+    "prop:babyNet"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": -35,
+    "el": 35
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "CU",
+   "luma": 0.119,
+   "sil": 0.0183,
+   "unocc": 0.4444,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "V1 luma 0.12 outside 0.38-0.62",
+    "silhouette 1.8 % < 25 %",
+    "unoccluded 44.4 % < 90 %",
+    "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 115)"
+   ],
+   "score": 0.08813252
+  },
+  "R06a": {
+   "row": 6,
+   "v": "a",
+   "type": "CLOSE",
+   "subjects": [
+    "TODDLER"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 20,
+    "el": 4
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "ECU",
+   "luma": 0.179,
+   "sil": 0.4491,
+   "unocc": 0.9383,
+   "clear": 2.4,
+   "anchorH": null,
+   "chars": {
+    "TODDLER": 0.642
+   },
+   "slide": -1.5,
+   "group": null,
+   "depths": null,
+   "pieces": "toddler",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "V1 luma 0.18 outside 0.38-0.62"
+   ],
+   "score": 0.46939053
+  },
+  "R06b": {
+   "row": 6,
+   "v": "b",
+   "type": "GROUP",
+   "subjects": [
+    "TODDLER",
+    "piece:rope"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 30,
+    "el": 10
+   },
+   "move": "drift",
+   "beat": "story",
+   "size": "M",
+   "luma": 0.256,
+   "sil": 0.0047,
+   "unocc": 0,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {
+    "TODDLER": 0.054
+   },
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "toddler",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "V1 luma 0.26 outside 0.38-0.62",
+    "silhouette 0.5 % < 25 %",
+    "unoccluded 0.0 % < 90 %",
+    "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 225)",
+    "TODDLER 5 % of the frame height < 17 %"
+   ],
+   "score": 0.08
+  },
+  "R06c": {
+   "row": 6,
+   "v": "c",
+   "type": "GROUP",
+   "subjects": [
+    "TODDLER",
+    "HERO"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": -25,
+    "el": 14
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "M",
+   "luma": 0.163,
+   "sil": 0.0067,
+   "unocc": 0.5138,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {
+    "TODDLER": 0.061,
+    "HERO": 0.109
+   },
+   "slide": 0,
+   "group": [
+    {
+     "id": "TODDLER",
+     "face": 0,
+     "body": 0,
+     "cut": false
+    },
+    {
+     "id": "HERO",
+     "face": 0.2,
+     "body": 0.6957,
+     "cut": false
+    }
+   ],
+   "depths": [
+    106.06,
+    103.21
+   ],
+   "pieces": "toddler",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "V1 luma 0.16 outside 0.38-0.62",
+    "group silhouette 0.7 % < 25 %",
+    "TODDLER: face 0.0 % visible < 100 %",
+    "TODDLER: body 0.0 % unoccluded < 85 %",
+    "HERO: face 20.0 % visible < 100 %",
+    "HERO: body 69.6 % unoccluded < 85 %",
+    "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 229)",
+    "TODDLER 6 % of the frame height < 17 %",
+    "HERO 11 % of the frame height < 17 %"
+   ],
+   "score": 0.08344246
+  },
+  "R07a": {
+   "row": 7,
+   "v": "a",
+   "type": "DRONE_WIDE",
+   "subjects": [
+    "ship:hero",
+    "ship:nb"
+   ],
+   "anchor": "HERO",
+   "angle": {
+    "yaw": 30,
+    "el": 32
+   },
+   "move": "rise",
+   "beat": "spectacle",
+   "size": "W",
+   "luma": 0.415,
+   "sil": 0.216,
+   "unocc": 0.9877,
+   "clear": 2.41,
+   "anchorH": 0,
+   "chars": {},
+   "slide": 6.5,
+   "group": null,
+   "depths": null,
+   "pieces": "cheer",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "anchor HERO 0 % of the frame height < 17 %",
+    "anchor HERO unoccluded 0 % < 90 %"
+   ],
+   "score": 0.26154320000000003
+  },
+  "R07b": {
+   "row": 7,
+   "v": "b",
+   "type": "DRONE_WIDE",
+   "subjects": [
+    "ship:nb",
+    "piece:rope"
+   ],
+   "anchor": "SISTER",
+   "angle": {
+    "yaw": -30,
+    "el": 28
+   },
+   "move": "rise",
+   "beat": "spectacle",
+   "size": "W",
+   "luma": 0.413,
+   "sil": 0.1406,
+   "unocc": 1,
+   "clear": 99,
+   "anchorH": 0,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "cheer",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 61)",
+    "anchor SISTER 0 % of the frame height < 17 %",
+    "anchor SISTER unoccluded 0 % < 90 %"
+   ],
+   "score": 0.22060000000000002
+  },
+  "R07c": {
+   "row": 7,
+   "v": "c",
+   "type": "GROUP",
+   "subjects": [
+    "KID01",
+    "KID02",
+    "TODDLER"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 20,
+    "el": 14
+   },
+   "move": "drift",
+   "beat": "story",
+   "size": "M",
+   "luma": 0.245,
+   "sil": 0.006,
+   "unocc": 0.1684,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {
+    "KID01": 0.074,
+    "KID02": 0.063,
+    "TODDLER": 0.053
+   },
+   "slide": 0,
+   "group": [
+    {
+     "id": "KID01",
+     "face": 0.7143,
+     "body": 0.3929,
+     "cut": false
+    },
+    {
+     "id": "KID02",
+     "face": 0,
+     "body": 0,
+     "cut": false
+    },
+    {
+     "id": "TODDLER",
+     "face": 0,
+     "body": 0,
+     "cut": false
+    }
+   ],
+   "depths": [
+    103.6,
+    121,
+    97.89
+   ],
+   "pieces": "cheer",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "V1 luma 0.24 outside 0.38-0.62",
+    "group silhouette 0.6 % < 25 %",
+    "KID01: face 71.4 % visible < 100 %",
+    "KID01: body 39.3 % unoccluded < 85 %",
+    "KID02: face 0.0 % visible < 100 %",
+    "KID02: body 0.0 % unoccluded < 85 %",
+    "TODDLER: face 0.0 % visible < 100 %",
+    "TODDLER: body 0.0 % unoccluded < 85 %",
+    "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 241)",
+    "KID01 7 % of the frame height < 17 %",
+    "KID02 6 % of the frame height < 17 %",
+    "TODDLER 5 % of the frame height < 17 %"
+   ],
+   "score": 0.0810104
+  },
+  "R08a": {
+   "row": 8,
+   "v": "a",
+   "type": "DETAIL",
+   "subjects": [
+    "prop:soupPot"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 25,
+    "el": 20
+   },
+   "move": "drift",
+   "beat": "story",
+   "size": "CU",
+   "luma": 0.204,
+   "sil": 0.03,
+   "unocc": 0.7037,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "V1 luma 0.20 outside 0.38-0.62",
+    "silhouette 3.0 % < 25 %",
+    "unoccluded 70.4 % < 90 %"
+   ],
+   "score": 0.101111
+  },
+  "R08b": {
+   "row": 8,
+   "v": "b",
+   "type": "GROUP",
+   "subjects": [
+    "prop:soupPot",
+    "HERO"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 35,
+    "el": 12
+   },
+   "move": "drift",
+   "beat": "story",
+   "size": "M",
+   "luma": 0.29,
+   "sil": 0.0574,
+   "unocc": 0.9471,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {
+    "HERO": 0.246
+   },
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "V1 luma 0.29 outside 0.38-0.62",
+    "silhouette 5.7 % < 25 %"
+   ],
+   "score": 0.13436354
+  },
+  "R08c": {
+   "row": 8,
+   "v": "c",
+   "type": "DETAIL",
+   "subjects": [
+    "prop:soupPot"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": -30,
+    "el": 30
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "CU",
+   "luma": 0.156,
+   "sil": 0.0187,
+   "unocc": 0.9356,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {
+    "drift": {
+     "k": 1,
+     "offset": 160.9,
+     "slack": 1
+    }
+   },
+   "pass": false,
+   "fails": [
+    "V1 luma 0.16 outside 0.38-0.62",
+    "silhouette 1.9 % < 25 %"
+   ],
+   "score": 0.09749572000000001
+  },
+  "R09a": {
+   "row": 9,
+   "v": "a",
+   "type": "GROUP",
+   "subjects": [
+    "KNOTMASTER",
+    "CREW01",
+    "CREW02"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 20,
+    "el": 8
+   },
+   "move": "drift",
+   "beat": "story",
+   "size": "M",
+   "luma": 0.208,
+   "sil": 0.0434,
+   "unocc": 0.2216,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {
+    "KNOTMASTER": 0.215,
+    "CREW01": 0.173,
+    "CREW02": 0.163
+   },
+   "slide": 0,
+   "group": [
+    {
+     "id": "KNOTMASTER",
+     "face": 0.6857,
+     "body": 0.3797,
+     "cut": false
+    },
+    {
+     "id": "CREW01",
+     "face": 0.5429,
+     "body": 0.2436,
+     "cut": false
+    },
+    {
+     "id": "CREW02",
+     "face": 0,
+     "body": 0.1053,
+     "cut": false
+    }
+   ],
+   "depths": [
+    53.73,
+    48.88,
+    55.14
+   ],
+   "pieces": "none",
+   "pieceReport": {
+    "drift": {
+     "k": 1,
+     "offset": 160.9,
+     "slack": 1
+    }
+   },
+   "pass": false,
+   "fails": [
+    "V1 luma 0.21 outside 0.38-0.62",
+    "group silhouette 4.3 % < 25 %",
+    "KNOTMASTER: face 68.6 % visible < 100 %",
+    "KNOTMASTER: body 38.0 % unoccluded < 85 %",
+    "CREW01: face 54.3 % visible < 100 %",
+    "CREW01: body 24.4 % unoccluded < 85 %",
+    "CREW02: face 0.0 % visible < 100 %",
+    "CREW02: body 10.5 % unoccluded < 85 %",
+    "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 118)",
+    "CREW02 16 % of the frame height < 17 %"
+   ],
+   "score": 0.08961744
+  },
+  "R09b": {
+   "row": 9,
+   "v": "b",
+   "type": "GROUP",
+   "subjects": [
+    "KNOTMASTER",
+    "HERO"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": -25,
+    "el": 10
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "M",
+   "luma": 0.26,
+   "sil": 0.0384,
+   "unocc": 0.9326,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {
+    "KNOTMASTER": 0.273,
+    "HERO": 0.212
+   },
+   "slide": 17.5,
+   "group": [
+    {
+     "id": "KNOTMASTER",
+     "face": 0.4286,
+     "body": 0.8945,
+     "cut": false
+    },
+    {
+     "id": "HERO",
+     "face": 0.4571,
+     "body": 0.9956,
+     "cut": false
+    }
+   ],
+   "depths": [
+    32.7,
+    33.57
+   ],
+   "pieces": "none",
+   "pieceReport": {
+    "drift": {
+     "k": 1,
+     "offset": 160.9,
+     "slack": 1
+    }
+   },
+   "pass": false,
+   "fails": [
+    "V1 luma 0.26 outside 0.38-0.62",
+    "group silhouette 3.8 % < 25 %",
+    "KNOTMASTER: face 42.9 % visible < 100 %",
+    "HERO: face 45.7 % visible < 100 %",
+    "group not staggered in depth (2 band(s), spread 0.9 studs; need >= 2 bands, >= 1.2)"
+   ],
+   "score": 0.11581184
+  },
+  "R09c": {
+   "row": 9,
+   "v": "c",
+   "type": "DRONE_WIDE",
+   "subjects": [
+    "ship:hero"
+   ],
+   "anchor": "HERO",
+   "angle": {
+    "yaw": 30,
+    "el": 35
+   },
+   "move": "rise",
+   "beat": "spectacle",
+   "size": "W",
+   "luma": 0.205,
+   "sil": 0.298,
+   "unocc": 1,
+   "clear": 2.97,
+   "anchorH": 0.074,
+   "chars": {},
+   "slide": -2.5,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {
+    "hold": {
+     "hand": [
+      -215.5,
+      24,
+      -36.7
+     ],
+     "to": [
+      -222.1,
+      10.9,
+      -76.4
+     ]
+    }
+   },
+   "pass": false,
+   "fails": [
+    "V1 luma 0.20 outside 0.38-0.62",
+    "anchor HERO 7 % of the frame height < 17 %"
+   ],
+   "score": 0.3722
+  },
+  "R10a": {
+   "row": 10,
+   "v": "a",
+   "type": "GROUP",
+   "subjects": [
+    "KID01",
+    "KID02",
+    "KID03"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 20,
+    "el": 12
+   },
+   "move": "drift",
+   "beat": "story",
+   "size": "M",
+   "luma": 0.185,
+   "sil": 0.0187,
+   "unocc": 0.0842,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {
+    "KID01": 0.118,
+    "KID02": 0.121,
+    "KID03": 0.119
+   },
+   "slide": 0,
+   "group": [
+    {
+     "id": "KID01",
+     "face": 0,
+     "body": 0,
+     "cut": false
+    },
+    {
+     "id": "KID02",
+     "face": 0,
+     "body": 0,
+     "cut": false
+    },
+    {
+     "id": "KID03",
+     "face": 0,
+     "body": 0.3051,
+     "cut": false
+    }
+   ],
+   "depths": [
+    65.31,
+    60.73,
+    57.16
+   ],
+   "pieces": "blind",
+   "pieceReport": {
+    "hold": {
+     "hand": [
+      -215.5,
+      24,
+      -36.7
+     ],
+     "to": [
+      -222.1,
+      10.9,
+      -76.4
+     ]
+    }
+   },
+   "pass": false,
+   "fails": [
+    "V1 luma 0.18 outside 0.38-0.62",
+    "group silhouette 1.9 % < 25 %",
+    "KID01: face 0.0 % visible < 100 %",
+    "KID01: body 0.0 % unoccluded < 85 %",
+    "KID02: face 0.0 % visible < 100 %",
+    "KID02: body 0.0 % unoccluded < 85 %",
+    "KID03: face 0.0 % visible < 100 %",
+    "KID03: body 30.5 % unoccluded < 85 %",
+    "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 135)",
+    "KID01 12 % of the frame height < 17 %",
+    "KID02 12 % of the frame height < 17 %",
+    "KID03 12 % of the frame height < 17 %"
+   ],
+   "score": 0.08157454
+  },
+  "R10b": {
+   "row": 10,
+   "v": "b",
+   "type": "CLOSE",
+   "subjects": [
+    "KID01"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 20,
+    "el": 4
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "ECU",
+   "luma": 0.274,
+   "sil": 0.5169,
+   "unocc": 1,
+   "clear": 2.74,
+   "anchorH": null,
+   "chars": {
+    "KID01": 0.717
+   },
+   "slide": 0.5,
+   "group": null,
+   "depths": null,
+   "pieces": "blind",
+   "pieceReport": {
+    "hold": {
+     "hand": [
+      -215.5,
+      24,
+      -36.7
+     ],
+     "to": [
+      -222.1,
+      10.9,
+      -76.4
+     ]
+    }
+   },
+   "pass": false,
+   "fails": [
+    "V1 luma 0.27 outside 0.38-0.62"
+   ],
+   "score": 0.5548
+  },
+  "R10c": {
+   "row": 10,
+   "v": "c",
+   "type": "GROUP",
+   "subjects": [
+    "KID02",
+    "KID03"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": -25,
+    "el": 14
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "M",
+   "luma": 0.181,
+   "sil": 0.0767,
+   "unocc": 0.506,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {
+    "KID02": 0.31,
+    "KID03": 0.266
+   },
+   "slide": 0,
+   "group": [
+    {
+     "id": "KID02",
+     "face": 0,
+     "body": 0,
+     "cut": false
+    },
+    {
+     "id": "KID03",
+     "face": 0.0286,
+     "body": 0.9029,
+     "cut": false
+    }
+   ],
+   "depths": [
+    30.59,
+    30.58
+   ],
+   "pieces": "blind",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "V1 luma 0.18 outside 0.38-0.62",
+    "group silhouette 7.7 % < 25 %",
+    "KID02: face 0.0 % visible < 100 %",
+    "KID02: body 0.0 % unoccluded < 85 %",
+    "KID03: face 2.9 % visible < 100 %",
+    "group not staggered in depth (1 band(s), spread 0.0 studs; need >= 2 bands, >= 1.2)",
+    "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 67)"
+   ],
+   "score": 0.1188102
+  },
+  "R11a": {
+   "row": 11,
+   "v": "a",
+   "type": "DETAIL",
+   "subjects": [
+    "knot:k_lumpy"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 20,
+    "el": 30
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "CU",
+   "luma": 0.358,
+   "sil": 0.0297,
+   "unocc": 1,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "V1 luma 0.36 outside 0.38-0.62",
+    "silhouette 3.0 % < 25 %"
+   ],
+   "score": 0.1097
+  },
+  "R11b": {
+   "row": 11,
+   "v": "b",
+   "type": "DETAIL",
+   "subjects": [
+    "knot:k_lumpy"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": -30,
+    "el": 20
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "CU",
+   "luma": 0.422,
+   "sil": 0.036,
+   "unocc": 1,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "silhouette 3.6 % < 25 %"
+   ],
+   "score": 0.11599999999999999
+  },
+  "R11c": {
+   "row": 11,
+   "v": "c",
+   "type": "DETAIL",
+   "subjects": [
+    "knot:k_lumpy"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 0,
+    "el": 50
+   },
+   "move": "orbit",
+   "beat": "story",
+   "size": "CU",
+   "luma": 0.351,
+   "sil": 0.0288,
+   "unocc": 1,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "V1 luma 0.35 outside 0.38-0.62",
+    "silhouette 2.9 % < 25 %"
+   ],
+   "score": 0.10880000000000001
+  },
+  "R12a": {
+   "row": 12,
+   "v": "a",
+   "type": "DETAIL",
+   "subjects": [
+    "knot:k_slip"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 25,
+    "el": 25
+   },
+   "move": "drift",
+   "beat": "story",
+   "size": "CU",
+   "luma": 0.402,
+   "sil": 0.003,
+   "unocc": 1,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "silhouette 0.3 % < 25 %"
+   ],
+   "score": 0.083
+  },
+  "R12b": {
+   "row": 12,
+   "v": "b",
+   "type": "DETAIL",
+   "subjects": [
+    "knot:k_slip"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": -20,
+    "el": 35
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "CU",
+   "luma": 0.352,
+   "sil": 0.0071,
+   "unocc": 1,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "V1 luma 0.35 outside 0.38-0.62",
+    "silhouette 0.7 % < 25 %"
+   ],
+   "score": 0.0871
+  },
+  "R12c": {
+   "row": 12,
+   "v": "c",
+   "type": "DETAIL",
+   "subjects": [
+    "knot:k_slip"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 40,
+    "el": 15
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "CU",
+   "luma": 0.431,
+   "sil": 0.0245,
+   "unocc": 1,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "silhouette 2.5 % < 25 %"
+   ],
+   "score": 0.10450000000000001
+  },
+  "R13a": {
+   "row": 13,
+   "v": "a",
+   "type": "DETAIL",
+   "subjects": [
+    "knot:k_perfect"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 20,
+    "el": 30
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "CU",
+   "luma": 0.416,
+   "sil": 0.0252,
+   "unocc": 1,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "silhouette 2.5 % < 25 %"
+   ],
+   "score": 0.1052
+  },
+  "R13b": {
+   "row": 13,
+   "v": "b",
+   "type": "DETAIL",
+   "subjects": [
+    "knot:k_perfect"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": -25,
+    "el": 20
+   },
+   "move": "orbit",
+   "beat": "story",
+   "size": "CU",
+   "luma": 0.417,
+   "sil": 0.0303,
+   "unocc": 1,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "silhouette 3.0 % < 25 %"
+   ],
+   "score": 0.11030000000000001
+  },
+  "R13c": {
+   "row": 13,
+   "v": "c",
+   "type": "DETAIL",
+   "subjects": [
+    "knot:k_perfect"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 10,
+    "el": 45
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "CU",
+   "luma": 0.406,
+   "sil": 0.0097,
+   "unocc": 1,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "silhouette 1.0 % < 25 %"
+   ],
+   "score": 0.0897
+  },
+  "R14a": {
+   "row": 14,
+   "v": "a",
+   "type": "CLOSE",
+   "subjects": [
+    "SISTER"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 20,
+    "el": 4
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "ECU",
+   "luma": 0.263,
+   "sil": 0.4831,
+   "unocc": 1,
+   "clear": 2.84,
+   "anchorH": null,
+   "chars": {
+    "SISTER": 0.645
+   },
+   "slide": -2,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "V1 luma 0.26 outside 0.38-0.62"
+   ],
+   "score": 0.5398999999999999
+  },
+  "R14b": {
+   "row": 14,
+   "v": "b",
+   "type": "CLOSE",
+   "subjects": [
+    "SISTER"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": -25,
+    "el": 6
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "ECU",
+   "luma": 0.248,
+   "sil": 0.5433,
+   "unocc": 1,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {
+    "SISTER": 0.696
+   },
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "V1 luma 0.25 outside 0.38-0.62"
+   ],
+   "score": 0.58
+  },
+  "R14c": {
+   "row": 14,
+   "v": "c",
+   "type": "GROUP",
+   "subjects": [
+    "SISTER",
+    "HERO"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 0,
+    "el": 10
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "M",
+   "luma": 0.214,
+   "sil": 0.1149,
+   "unocc": 0.8827,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {
+    "SISTER": 0.132,
+    "HERO": 0.565
+   },
+   "slide": 0,
+   "group": [
+    {
+     "id": "SISTER",
+     "face": 0,
+     "body": 0,
+     "cut": false
+    },
+    {
+     "id": "HERO",
+     "face": 0.5143,
+     "body": 0.994,
+     "cut": false
+    }
+   ],
+   "depths": [
+    63.77,
+    19.22
+   ],
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "V1 luma 0.21 outside 0.38-0.62",
+    "group silhouette 11.5 % < 25 %",
+    "SISTER: face 0.0 % visible < 100 %",
+    "SISTER: body 0.0 % unoccluded < 85 %",
+    "HERO: face 51.4 % visible < 100 %",
+    "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 90)",
+    "SISTER 13 % of the frame height < 17 %"
+   ],
+   "score": 0.18142223000000002
+  },
+  "R15a": {
+   "row": 15,
+   "v": "a",
+   "type": "DETAIL",
+   "subjects": [
+    "rope:r_tw1"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 20,
+    "el": 20
+   },
+   "move": "drift",
+   "beat": "story",
+   "size": "CU",
+   "luma": 0.152,
+   "sil": 0.0138,
+   "unocc": 1,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "V1 luma 0.15 outside 0.38-0.62",
+    "silhouette 1.4 % < 25 %"
+   ],
+   "score": 0.0938
+  },
+  "R15b": {
+   "row": 15,
+   "v": "b",
+   "type": "DETAIL",
+   "subjects": [
+    "rope:r_tw1"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": -30,
+    "el": 30
+   },
+   "move": "drift",
+   "beat": "story",
+   "size": "CU",
+   "luma": 0.082,
+   "sil": 0.0064,
+   "unocc": 1,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {
+    "drift": {
+     "k": 1,
+     "offset": 160.9,
+     "slack": 1
+    }
+   },
+   "pass": false,
+   "fails": [
+    "V1 luma 0.08 outside 0.38-0.62",
+    "silhouette 0.6 % < 25 %"
+   ],
+   "score": 0.0864
+  },
+  "R15c": {
+   "row": 15,
+   "v": "c",
+   "type": "DETAIL",
+   "subjects": [
+    "rope:r_tw1"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 90,
+    "el": 15
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "CU",
+   "luma": 0.17,
+   "sil": 0.0757,
+   "unocc": 1,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {
+    "drift": {
+     "k": 1,
+     "offset": 160.9,
+     "slack": 1
+    }
+   },
+   "pass": false,
+   "fails": [
+    "V1 luma 0.17 outside 0.38-0.62",
+    "silhouette 7.6 % < 25 %"
+   ],
+   "score": 0.1557
+  },
+  "R16a": {
+   "row": 16,
+   "v": "a",
+   "type": "CLOSE",
+   "subjects": [
+    "SISTER"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 20,
+    "el": 4
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "ECU",
+   "luma": 0.223,
+   "sil": 0.4828,
+   "unocc": 1,
+   "clear": 2.82,
+   "anchorH": null,
+   "chars": {
+    "SISTER": 0.645
+   },
+   "slide": -2,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {
+    "drift": {
+     "k": 1,
+     "offset": 160.9,
+     "slack": 1
+    }
+   },
+   "pass": false,
+   "fails": [
+    "V1 luma 0.22 outside 0.38-0.62"
+   ],
+   "score": 0.5392
+  },
+  "R16b": {
+   "row": 16,
+   "v": "b",
+   "type": "CLOSE",
+   "subjects": [
+    "SISTER"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": -25,
+    "el": 6
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "ECU",
+   "luma": 0.29,
+   "sil": 0.5456,
+   "unocc": 1,
+   "clear": 3.42,
+   "anchorH": null,
+   "chars": {
+    "SISTER": 0.696
+   },
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {
+    "hold": {
+     "hand": [
+      -215.5,
+      24,
+      -36.7
+     ],
+     "to": [
+      -222.1,
+      10.9,
+      -76.4
+     ]
+    }
+   },
+   "pass": false,
+   "fails": [
+    "V1 luma 0.29 outside 0.38-0.62"
+   ],
+   "score": 0.5684
+  },
+  "R16c": {
+   "row": 16,
+   "v": "c",
+   "type": "GROUP",
+   "subjects": [
+    "SISTER",
+    "HERO"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 10,
+    "el": 12
+   },
+   "move": "drift",
+   "beat": "story",
+   "size": "M",
+   "luma": 0.216,
+   "sil": 0.0992,
+   "unocc": 0.9938,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {
+    "SISTER": 0.129,
+    "HERO": 0.523
+   },
+   "slide": 0,
+   "group": [
+    {
+     "id": "SISTER",
+     "face": 0,
+     "body": 0,
+     "cut": false
+    },
+    {
+     "id": "HERO",
+     "face": 0.7429,
+     "body": 1,
+     "cut": false
+    }
+   ],
+   "depths": [
+    67.7,
+    22.19
+   ],
+   "pieces": "none",
+   "pieceReport": {
+    "hold": {
+     "hand": [
+      -215.5,
+      24,
+      -36.7
+     ],
+     "to": [
+      -222.1,
+      10.9,
+      -76.4
+     ]
+    }
+   },
+   "pass": false,
+   "fails": [
+    "V1 luma 0.22 outside 0.38-0.62",
+    "group silhouette 9.9 % < 25 %",
+    "SISTER: face 0.0 % visible < 100 %",
+    "SISTER: body 0.0 % unoccluded < 85 %",
+    "HERO: face 74.3 % visible < 100 %",
+    "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 98)",
+    "SISTER 13 % of the frame height < 17 %"
+   ],
+   "score": 0.17858496000000001
+  },
+  "R17a": {
+   "row": 17,
+   "v": "a",
+   "type": "DETAIL",
+   "subjects": [
+    "rope:r_tw2"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 20,
+    "el": 25
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "CU",
+   "luma": 0.118,
+   "sil": 0.0223,
+   "unocc": 1,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {
+    "hold": {
+     "hand": [
+      -215.5,
+      24,
+      -36.7
+     ],
+     "to": [
+      -222.1,
+      10.9,
+      -76.4
+     ]
+    }
+   },
+   "pass": false,
+   "fails": [
+    "V1 luma 0.12 outside 0.38-0.62",
+    "silhouette 2.2 % < 25 %"
+   ],
+   "score": 0.1023
+  },
+  "R17b": {
+   "row": 17,
+   "v": "b",
+   "type": "GROUP",
+   "subjects": [
+    "HERO",
+    "KNOTMASTER"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 25,
+    "el": 10
+   },
+   "move": "drift",
+   "beat": "story",
+   "size": "M",
+   "luma": 0.265,
+   "sil": 0.0726,
+   "unocc": 0.744,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {
+    "HERO": 0.224,
+    "KNOTMASTER": 0.371
+   },
+   "slide": 0,
+   "group": [
+    {
+     "id": "HERO",
+     "face": 0.8857,
+     "body": 0.9886,
+     "cut": false
+    },
+    {
+     "id": "KNOTMASTER",
+     "face": 1,
+     "body": 0.5758,
+     "cut": false
+    }
+   ],
+   "depths": [
+    39.57,
+    30.77
+   ],
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "V1 luma 0.26 outside 0.38-0.62",
+    "group silhouette 7.3 % < 25 %",
+    "HERO: face 88.6 % visible < 100 %",
+    "KNOTMASTER: body 57.6 % unoccluded < 85 %"
+   ],
+   "score": 0.1340144
+  },
+  "R17c": {
+   "row": 17,
+   "v": "c",
+   "type": "DETAIL",
+   "subjects": [
+    "rope:r_tw2"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": -30,
+    "el": 35
+   },
+   "move": "drift",
+   "beat": "story",
+   "size": "CU",
+   "luma": 0.081,
+   "sil": 0.006,
+   "unocc": 1,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {},
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "none",
+   "pieceReport": {},
+   "pass": false,
+   "fails": [
+    "V1 luma 0.08 outside 0.38-0.62",
+    "silhouette 0.6 % < 25 %"
+   ],
+   "score": 0.08600000000000001
+  },
+  "R18a": {
+   "row": 18,
+   "v": "a",
+   "type": "CLOSE",
+   "subjects": [
+    "HERO"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 20,
+    "el": 55
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "ECU",
+   "luma": 0.404,
+   "sil": 0.9452,
+   "unocc": 0.9193,
+   "clear": 2.89,
+   "anchorH": null,
+   "chars": {
+    "HERO": 1
+   },
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "hammock",
+   "pieceReport": {
+    "lie": {
+     "feet": [
+      0.33,
+      20.67,
+      25.2
+     ],
+     "yaw": -4.712
+    }
+   },
+   "pass": true,
+   "fails": [],
+   "score": 1.51745
+  },
+  "R18b": {
+   "row": 18,
+   "v": "b",
+   "type": "CLOSE",
+   "subjects": [
+    "HERO"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": -25,
+    "el": 42
+   },
+   "move": "push",
+   "beat": "story",
+   "size": "ECU",
+   "luma": 0.328,
+   "sil": 0.8562,
+   "unocc": 0.5776,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {
+    "HERO": 1
+   },
+   "slide": -1,
+   "group": null,
+   "depths": null,
+   "pieces": "hammock",
+   "pieceReport": {
+    "lie": {
+     "feet": [
+      0.33,
+      20.67,
+      25.2
+     ],
+     "yaw": -4.712
+    }
+   },
+   "pass": false,
+   "fails": [
+    "V1 luma 0.33 outside 0.38-0.62",
+    "unoccluded 57.8 % < 90 %"
+   ],
+   "score": 0.3688
+  },
+  "R18c": {
+   "row": 18,
+   "v": "c",
+   "type": "GROUP",
+   "subjects": [
+    "HERO",
+    "prop:hammock"
+   ],
+   "anchor": null,
+   "angle": {
+    "yaw": 30,
+    "el": 38
+   },
+   "move": "drift",
+   "beat": "story",
+   "size": "M",
+   "luma": 0.101,
+   "sil": 0.0476,
+   "unocc": 0.6744,
+   "clear": 99,
+   "anchorH": null,
+   "chars": {
+    "HERO": 0.189
+   },
+   "slide": 0,
+   "group": null,
+   "depths": null,
+   "pieces": "hammock",
+   "pieceReport": {
+    "lie": {
+     "feet": [
+      -0.06,
+      19.64,
+      25.77
+     ],
+     "yaw": -4.712
+    }
+   },
+   "pass": false,
+   "fails": [
+    "V1 luma 0.10 outside 0.38-0.62",
+    "silhouette 4.8 % < 25 %",
+    "unoccluded 67.4 % < 90 %",
+    "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 100)"
+   ],
+   "score": 0.11210144
+  }
+ },
+ "picks": [
+  {
+   "row": 1,
+   "pick": "R01a",
+   "size": "W",
+   "pass": false,
+   "why": [
+    "V1 luma 0.28 outside 0.38-0.62",
+    "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 131)"
+   ]
+  },
+  {
+   "row": 2,
+   "pick": "R02b",
+   "size": "W",
+   "pass": false,
+   "why": [
+    "V1 luma 0.18 outside 0.38-0.62",
+    "silhouette 0.3 % < 8 %",
+    "unoccluded 0.0 % < 90 %",
+    "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 923)",
+    "anchor SISTER unoccluded 0 % < 90 %",
+    "same size W as the previous row"
+   ]
+  },
+  {
+   "row": 3,
+   "pick": "R03c",
+   "size": "W",
+   "pass": false,
+   "why": [
+    "V1 luma 0.24 outside 0.38-0.62",
+    "silhouette 3.4 % < 8 %",
+    "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 69)",
+    "same size W as the previous row"
+   ]
+  },
+  {
+   "row": 4,
+   "pick": "R04b",
+   "size": "W",
+   "pass": false,
+   "why": [
+    "V1 luma 0.29 outside 0.38-0.62",
+    "same size W as the previous row"
+   ]
+  },
+  {
+   "row": 5,
+   "pick": "R05a",
+   "size": "CU",
+   "pass": false,
+   "why": [
+    "V1 luma 0.14 outside 0.38-0.62",
+    "silhouette 3.4 % < 25 %",
+    "unoccluded 76.2 % < 90 %"
+   ]
+  },
+  {
+   "row": 6,
+   "pick": "R06a",
+   "size": "ECU",
+   "pass": false,
+   "why": [
+    "V1 luma 0.18 outside 0.38-0.62"
+   ]
+  },
+  {
+   "row": 7,
+   "pick": "R07a",
+   "size": "W",
+   "pass": false,
+   "why": [
+    "anchor HERO 0 % of the frame height < 17 %",
+    "anchor HERO unoccluded 0 % < 90 %"
+   ]
+  },
+  {
+   "row": 8,
+   "pick": "R08b",
+   "size": "M",
+   "pass": false,
+   "why": [
+    "V1 luma 0.29 outside 0.38-0.62",
+    "silhouette 5.7 % < 25 %"
+   ]
+  },
+  {
+   "row": 9,
+   "pick": "R09c",
+   "size": "W",
+   "pass": false,
+   "why": [
+    "V1 luma 0.20 outside 0.38-0.62",
+    "anchor HERO 7 % of the frame height < 17 %"
+   ]
+  },
+  {
+   "row": 10,
+   "pick": "R10b",
+   "size": "ECU",
+   "pass": false,
+   "why": [
+    "V1 luma 0.27 outside 0.38-0.62"
+   ]
+  },
+  {
+   "row": 11,
+   "pick": "R11b",
+   "size": "CU",
+   "pass": false,
+   "why": [
+    "silhouette 3.6 % < 25 %"
+   ]
+  },
+  {
+   "row": 12,
+   "pick": "R12c",
+   "size": "CU",
+   "pass": false,
+   "why": [
+    "silhouette 2.5 % < 25 %",
+    "same size CU as the previous row"
+   ]
+  },
+  {
+   "row": 13,
+   "pick": "R13b",
+   "size": "CU",
+   "pass": false,
+   "why": [
+    "silhouette 3.0 % < 25 %",
+    "same size CU as the previous row"
+   ]
+  },
+  {
+   "row": 14,
+   "pick": "R14b",
+   "size": "ECU",
+   "pass": false,
+   "why": [
+    "V1 luma 0.25 outside 0.38-0.62"
+   ]
+  },
+  {
+   "row": 15,
+   "pick": "R15c",
+   "size": "CU",
+   "pass": false,
+   "why": [
+    "V1 luma 0.17 outside 0.38-0.62",
+    "silhouette 7.6 % < 25 %"
+   ]
+  },
+  {
+   "row": 16,
+   "pick": "R16b",
+   "size": "ECU",
+   "pass": false,
+   "why": [
+    "V1 luma 0.29 outside 0.38-0.62"
+   ]
+  },
+  {
+   "row": 17,
+   "pick": "R17b",
+   "size": "M",
+   "pass": false,
+   "why": [
+    "V1 luma 0.26 outside 0.38-0.62",
+    "group silhouette 7.3 % < 25 %",
+    "HERO: face 88.6 % visible < 100 %",
+    "KNOTMASTER: body 57.6 % unoccluded < 85 %"
+   ]
+  },
+  {
+   "row": 18,
+   "pick": "R18a",
+   "size": "ECU",
+   "pass": true,
+   "why": []
+  }
+ ],
+ "cast": {
+  "errors": [],
+  "assetFails": null,
+  "onShip": {
+   "SISTER": {
+    "ship": "nb",
+    "x": 6.81,
+    "y": 8.3,
+    "z": 0,
+    "side": 1
+   }
+  },
+  "standInsHidden": 16
+ },
+ "errors": [],
+ "gaps": {},
+ "rows_pass": 1,
+ "rows": 18,
+ "ok": false
+}
