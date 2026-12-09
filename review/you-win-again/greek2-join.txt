@@ -3,66 +3,30 @@ sheet greek2-cast-1.png (1520, 1092)
 sheet greek2-cast-2.png (1520, 1092)
 sheet greek2-cast-3.png (1520, 1092)
 sheet greek2-statue.png (960, 680)
-sheet greek2-sets.png (1280, 2679)
-tiles 0 gates failed []
-look out-of-band tiles: 0 of 0
+sheet greek2-sets.png (764, 1600)
+tiles 24 gates failed ['C1_front', 'C1_q34', 'C2_front', 'C2_q34', 'P11_q34', 'HERMES_q34', 'STATUE_front', 'STATUE_q34', 'C4_front', 'C4_q34', 'C7_front', 'C7_q34', 'C8_front', 'C8_q34', 'C9_front', 'C9_q34', 'P10_front', 'P10_q34']
+look out-of-band tiles: 24 of 24
 FAIL
-  HERMES front: asset_loaded FAIL undefined 11453532 (Hermes body 823024702 did not load)
-  HERMES q34: asset_loaded FAIL undefined 11453532 (Hermes body 823024702 did not load)
-  P1 front: asset_loaded FAIL medusa 2209826477 (no row (fetch did not run))
-  P1 q34: asset_loaded FAIL medusa 2209826477 (no row (fetch did not run))
-  P10 front: asset_loaded FAIL snake 109290430228255 (no row (fetch did not run))
-  P10 q34: asset_loaded FAIL snake 109290430228255 (no row (fetch did not run))
-  P11 front: asset_loaded FAIL snake 100153507472972 (no row (fetch did not run))
-  P11 q34: asset_loaded FAIL snake 100153507472972 (no row (fetch did not run))
-  P2 front: asset_loaded FAIL medusa 10791189799 (no row (fetch did not run))
-  P2 q34: asset_loaded FAIL medusa 10791189799 (no row (fetch did not run))
-  P3 front: asset_loaded FAIL zeus 2683482724 (no row (fetch did not run))
-  P3 q34: asset_loaded FAIL zeus 2683482724 (no row (fetch did not run))
-  P4 front: asset_loaded FAIL perseus 112493464 (no row (fetch did not run))
-  P4 q34: asset_loaded FAIL perseus 112493464 (no row (fetch did not run))
-  P5 front: asset_loaded FAIL minotaur 303180922 (no row (fetch did not run))
-  P5 q34: asset_loaded FAIL minotaur 303180922 (no row (fetch did not run))
-  P6 front: asset_loaded FAIL cyclops 126535057692291 (no row (fetch did not run))
-  P6 q34: asset_loaded FAIL cyclops 126535057692291 (no row (fetch did not run))
-  P7 front: asset_loaded FAIL townsfolk 823024702 (no row (fetch did not run))
-  P7 q34: asset_loaded FAIL townsfolk 823024702 (no row (fetch did not run))
-  P8 front: asset_loaded FAIL townsfolk 1058144111 (no row (fetch did not run))
-  P8 q34: asset_loaded FAIL townsfolk 1058144111 (no row (fetch did not run))
-  P9 front: asset_loaded FAIL townsfolk 77566837 (no row (fetch did not run))
-  P9 q34: asset_loaded FAIL townsfolk 77566837 (no row (fetch did not run))
-  HERMES front: asset_loaded FAIL undefined 11453532 (Hermes body 823024702 did not load)
-  HERMES q34: asset_loaded FAIL undefined 11453532 (Hermes body 823024702 did not load)
-  P1 front: asset_loaded FAIL medusa 2209826477 (no row (fetch did not run))
-  P1 q34: asset_loaded FAIL medusa 2209826477 (no row (fetch did not run))
-  P10 front: asset_loaded FAIL snake 109290430228255 (no row (fetch did not run))
-  P10 q34: asset_loaded FAIL snake 109290430228255 (no row (fetch did not run))
-  P11 front: asset_loaded FAIL snake 100153507472972 (no row (fetch did not run))
-  P11 q34: asset_loaded FAIL snake 100153507472972 (no row (fetch did not run))
-  P2 front: asset_loaded FAIL medusa 10791189799 (no row (fetch did not run))
-  P2 q34: asset_loaded FAIL medusa 10791189799 (no row (fetch did not run))
-  P3 front: asset_loaded FAIL zeus 2683482724 (no row (fetch did not run))
-  P3 q34: asset_loaded FAIL zeus 2683482724 (no row (fetch did not run))
-  P4 front: asset_loaded FAIL perseus 112493464 (no row (fetch did not run))
-  P4 q34: asset_loaded FAIL perseus 112493464 (no row (fetch did not run))
-  P5 front: asset_loaded FAIL minotaur 303180922 (no row (fetch did not run))
-  P5 q34: asset_loaded FAIL minotaur 303180922 (no row (fetch did not run))
-  P6 front: asset_loaded FAIL cyclops 126535057692291 (no row (fetch did not run))
-  P6 q34: asset_loaded FAIL cyclops 126535057692291 (no row (fetch did not run))
-  P7 front: asset_loaded FAIL townsfolk 823024702 (no row (fetch did not run))
-  P7 q34: asset_loaded FAIL townsfolk 823024702 (no row (fetch did not run))
-  P8 front: asset_loaded FAIL townsfolk 1058144111 (no row (fetch did not run))
-  P8 q34: asset_loaded FAIL townsfolk 1058144111 (no row (fetch did not run))
-  P9 front: asset_loaded FAIL townsfolk 77566837 (no row (fetch did not run))
-  P9 q34: asset_loaded FAIL townsfolk 77566837 (no row (fetch did not run))
-  STATUE front: asset_loaded FAIL statue 112493464 (not an R6 character in the cache)
-  STATUE q34: asset_loaded FAIL statue 112493464 (not an R6 character in the cache)
-  S12 wide: asset_loaded FAIL set 4001679610 (no row (fetch did not run))
-  S12 ground: asset_loaded FAIL set 4001679610 (no row (fetch did not run))
-  S13 wide: asset_loaded FAIL set 81006639697888 (no row (fetch did not run))
-  S13 ground: asset_loaded FAIL set 81006639697888 (no row (fetch did not run))
-  S14 wide: asset_loaded FAIL set 2858677739 (no row (fetch did not run))
-  S14 ground: asset_loaded FAIL set 2858677739 (no row (fetch did not run))
+  C3 front: asset_loaded FAIL zeus 2683482724 (digest error: Cannot read properties of undefined (reading 'children'))
+  C3 q34: asset_loaded FAIL zeus 2683482724 (digest error: Cannot read properties of undefined (reading 'children'))
+  C3 front: asset_loaded FAIL zeus 2683482724 (digest error: Cannot read properties of undefined (reading 'children'))
+  C3 q34: asset_loaded FAIL zeus 2683482724 (digest error: Cannot read properties of undefined (reading 'children'))
+  S12 wide: asset_loaded FAIL set 4001679610 (did not load)
+  S12 ground: asset_loaded FAIL set 4001679610 (did not load)
+  S13 wide: asset_loaded FAIL set 81006639697888 (not downloadable ({"id":81006639697888,"why":"greek2 model","route":"none","keyHttp":200,"error":"[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customE))
+  S13 ground: asset_loaded FAIL set 81006639697888 (not downloadable ({"id":81006639697888,"why":"greek2 model","route":"none","keyHttp":200,"error":"[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customE))
+  S14 wide: page.evaluate: TypeError: Assignment to constant variable.
+    at http://127.0.0.1:37861/engine/fixtures/greek2/greek2.js:50:72
+    at Mesh.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:12978:3)
+    at Group.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:12984:18)
+    at Group.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:12984:18)
+    at Group.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:1298
+  S14 ground: page.evaluate: TypeError: Assignment to constant variable.
+    at http://127.0.0.1:37861/engine/fixtures/greek2/greek2.js:50:72
+    at Mesh.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:12978:3)
+    at Group.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:12984:18)
+    at Group.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:12984:18)
+    at Group.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:1298
 # tests 14
 # suites 0
 # pass 14
@@ -70,5 +34,5 @@ FAIL
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 184.978325
+# duration_ms 178.628972
 PASS no Roblox files tracked (D6)
