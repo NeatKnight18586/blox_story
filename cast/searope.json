@@ -15,9 +15,9 @@
     "link": "https://www.roblox.com/catalog/15785072199"
    },
    "hair": {
-    "id": 121457713458895,
-    "name": "Accessory (Meshes/MA22Accessory)",
-    "link": "https://www.roblox.com/catalog/121457713458895"
+    "id": 74376697048250,
+    "name": "Accessory (MeshPartAccessory)",
+    "link": "https://www.roblox.com/catalog/74376697048250"
    },
    "entry": {
     "kit": "store6",
@@ -36,8 +36,8 @@
     "shirt": 112556484120874,
     "pants": 15785072199,
     "hair": {
-     "id": 121457713458895,
-     "name": "Accessory (Meshes/MA22Accessory)"
+     "id": 74376697048250,
+     "name": "Accessory (MeshPartAccessory)"
     },
     "hat": null,
     "extras": [],
@@ -536,8 +536,8 @@
    "shirt": 112556484120874,
    "pants": 15785072199,
    "hair": {
-    "id": 121457713458895,
-    "name": "Accessory (Meshes/MA22Accessory)"
+    "id": 74376697048250,
+    "name": "Accessory (MeshPartAccessory)"
    },
    "hat": null,
    "extras": [],
@@ -710,7 +710,7 @@
     "hair": null
    },
    "shirt": 169978193,
-   "pants": 11316978,
+   "pants": 169978310,
    "hat": {
     "id": "s78647369494182_1",
     "name": "PirateHat",
@@ -763,7 +763,7 @@
    },
    "recipe": {
     "shirt": "169978193 from #4",
-    "pants": "11316978 from #5",
+    "pants": "169978310 from #4",
     "hat": "PirateHat from #8",
     "hair": null,
     "extra": null,
@@ -772,7 +772,7 @@
     "face": "neutral",
     "colors": {
      "shirt": "#271f20",
-     "pants": "#402105"
+     "pants": "#1c222a"
     }
    }
   },
@@ -789,8 +789,8 @@
     "faceStyle": "v6",
     "hair": null
    },
-   "shirt": 185799058,
-   "pants": 185799203,
+   "shirt": 169978193,
+   "pants": 169978310,
    "hat": {
     "id": "s78785171058444_1",
     "name": "PirateHat",
@@ -845,8 +845,8 @@
     ]
    },
    "recipe": {
-    "shirt": "185799058 from #7",
-    "pants": "185799203 from #7",
+    "shirt": "169978193 from #4",
+    "pants": "169978310 from #11",
     "hat": "PirateHat from #9",
     "hair": "NerdHair from #13",
     "extra": null,
@@ -854,8 +854,8 @@
     "skin": "#6B4423",
     "face": "happy",
     "colors": {
-     "shirt": "#85765e",
-     "pants": "#303030"
+     "shirt": "#271f20",
+     "pants": "#1c222a"
     }
    }
   },
@@ -872,7 +872,7 @@
     "faceStyle": "v6",
     "hair": null
    },
-   "shirt": 13561104,
+   "shirt": 169978193,
    "pants": 169978310,
    "hat": {
     "id": "s72445839506815_2",
@@ -925,8 +925,8 @@
     ]
    },
    "recipe": {
-    "shirt": "13561104 from #5",
-    "pants": "169978310 from #4",
+    "shirt": "169978193 from #11",
+    "pants": "169978310 from #11",
     "hat": "PirateHat from #10",
     "hair": null,
     "extra": null,
@@ -934,7 +934,7 @@
     "skin": "#8D5524",
     "face": "neutral",
     "colors": {
-     "shirt": "#191912",
+     "shirt": "#271f20",
      "pants": "#1c222a"
     }
    }
@@ -952,8 +952,8 @@
     "faceStyle": "v6",
     "hair": null
    },
-   "shirt": 185799058,
-   "pants": 970817861,
+   "shirt": 13561104,
+   "pants": 8006011,
    "hat": {
     "id": "s9062853442_1",
     "name": "PirateHat",
@@ -1005,8 +1005,8 @@
     ]
    },
    "recipe": {
-    "shirt": "185799058 from #7",
-    "pants": "970817861 from #13",
+    "shirt": "13561104 from #5",
+    "pants": "8006011 from #6",
     "hat": "PirateHat from #4",
     "hair": null,
     "extra": null,
@@ -1014,8 +1014,8 @@
     "skin": "#C68642",
     "face": "neutral",
     "colors": {
-     "shirt": "#85765e",
-     "pants": "#2a1d1e"
+     "shirt": "#191912",
+     "pants": "#1f1f1f"
     }
    }
   },
@@ -1033,7 +1033,7 @@
     "hair": null
    },
    "shirt": 8807382,
-   "pants": 970817861,
+   "pants": 169978310,
    "hat": {
     "id": "s16307433058_1",
     "name": "PirateHat",
@@ -1091,7 +1091,7 @@
    },
    "recipe": {
     "shirt": "8807382 from #6",
-    "pants": "970817861 from #13",
+    "pants": "169978310 from #12",
     "hat": "PirateHat from #12",
     "hair": null,
     "extra": "EyePatch from #10",
@@ -1100,7 +1100,7 @@
     "face": "smug",
     "colors": {
      "shirt": "#17170b",
-     "pants": "#2a1d1e"
+     "pants": "#1c222a"
     }
    }
   },
@@ -1117,8 +1117,8 @@
     "faceStyle": "v6",
     "hair": null
    },
-   "shirt": 13561104,
-   "pants": 970817861,
+   "shirt": 169978193,
+   "pants": 185799203,
    "hat": {
     "id": "s16307433058_1",
     "name": "PirateHat",
@@ -1170,8 +1170,8 @@
     ]
    },
    "recipe": {
-    "shirt": "13561104 from #5",
-    "pants": "970817861 from #13",
+    "shirt": "169978193 from #10",
+    "pants": "185799203 from #7",
     "hat": "PirateHat from #12",
     "hair": null,
     "extra": null,
@@ -1179,8 +1179,8 @@
     "skin": "#F1C27D",
     "face": "neutral",
     "colors": {
-     "shirt": "#191912",
-     "pants": "#2a1d1e"
+     "shirt": "#271f20",
+     "pants": "#303030"
     }
    }
   },
@@ -1192,19 +1192,14 @@
     "body": "v5",
     "build": "adult_m",
     "scale": 1.0,
-    "skin": "#FFCC99",
+    "skin": "#F1C27D",
     "face": "neutral",
     "faceStyle": "v6",
     "hair": null
    },
    "shirt": 169978193,
-   "pants": 970817861,
-   "hat": {
-    "id": "s72445839506815_2",
-    "name": "PirateHat",
-    "scale": 1,
-    "lift": 0
-   },
+   "pants": 8006011,
+   "hat": null,
    "hair": null,
    "extras": [],
    "weapons": [],
@@ -1251,16 +1246,16 @@
    },
    "recipe": {
     "shirt": "169978193 from #11",
-    "pants": "970817861 from #13",
-    "hat": "PirateHat from #10",
+    "pants": "8006011 from #6",
+    "hat": null,
     "hair": null,
     "extra": null,
     "weapon": null,
-    "skin": "#FFCC99",
+    "skin": "#F1C27D",
     "face": "neutral",
     "colors": {
      "shirt": "#271f20",
-     "pants": "#2a1d1e"
+     "pants": "#1f1f1f"
     }
    }
   },
@@ -1277,7 +1272,7 @@
     "faceStyle": "v6",
     "hair": null
    },
-   "shirt": 970817782,
+   "shirt": 169978193,
    "pants": 185799203,
    "hat": {
     "id": "s9062853442_1",
@@ -1330,7 +1325,7 @@
     ]
    },
    "recipe": {
-    "shirt": "970817782 from #13",
+    "shirt": "169978193 from #12",
     "pants": "185799203 from #7",
     "hat": "PirateHat from #4",
     "hair": null,
@@ -1339,7 +1334,7 @@
     "skin": "#6B4423",
     "face": "happy",
     "colors": {
-     "shirt": "#271c1c",
+     "shirt": "#271f20",
      "pants": "#303030"
     }
    }
@@ -1358,7 +1353,7 @@
     "hair": null
    },
    "shirt": 169978193,
-   "pants": 970817861,
+   "pants": 169978310,
    "hat": {
     "id": "s16307433058_1",
     "name": "PirateHat",
@@ -1410,8 +1405,8 @@
     ]
    },
    "recipe": {
-    "shirt": "169978193 from #12",
-    "pants": "970817861 from #13",
+    "shirt": "169978193 from #4",
+    "pants": "169978310 from #12",
     "hat": "PirateHat from #12",
     "hair": null,
     "extra": null,
@@ -1420,7 +1415,7 @@
     "face": "determined",
     "colors": {
      "shirt": "#271f20",
-     "pants": "#2a1d1e"
+     "pants": "#1c222a"
     }
    }
   },
@@ -1437,8 +1432,8 @@
     "faceStyle": "v6",
     "hair": null
    },
-   "shirt": 169978193,
-   "pants": 8006011,
+   "shirt": 185799058,
+   "pants": 169978310,
    "hat": {
     "id": "s10795343195_2",
     "name": "PirateHat",
@@ -1493,8 +1488,8 @@
     ]
    },
    "recipe": {
-    "shirt": "169978193 from #4",
-    "pants": "8006011 from #6",
+    "shirt": "185799058 from #7",
+    "pants": "169978310 from #11",
     "hat": "PirateHat from #11",
     "hair": "NerdHair from #13",
     "extra": null,
@@ -1502,8 +1497,8 @@
     "skin": "#C68642",
     "face": "neutral",
     "colors": {
-     "shirt": "#271f20",
-     "pants": "#1f1f1f"
+     "shirt": "#85765e",
+     "pants": "#1c222a"
     }
    }
   },
@@ -1520,8 +1515,8 @@
     "faceStyle": "v6",
     "hair": null
    },
-   "shirt": 970817782,
-   "pants": 11316978,
+   "shirt": 185799058,
+   "pants": 169978310,
    "hat": {
     "id": "s78647369494182_1",
     "name": "PirateHat",
@@ -1573,8 +1568,8 @@
     ]
    },
    "recipe": {
-    "shirt": "970817782 from #13",
-    "pants": "11316978 from #5",
+    "shirt": "185799058 from #7",
+    "pants": "169978310 from #9",
     "hat": "PirateHat from #8",
     "hair": null,
     "extra": null,
@@ -1582,8 +1577,8 @@
     "skin": "#E0AC69",
     "face": "worried",
     "colors": {
-     "shirt": "#271c1c",
-     "pants": "#402105"
+     "shirt": "#85765e",
+     "pants": "#1c222a"
     }
    }
   },
@@ -1658,8 +1653,8 @@
     ]
    },
    "recipe": {
-    "shirt": "169978193 from #9",
-    "pants": "169978310 from #10",
+    "shirt": "169978193 from #11",
+    "pants": "169978310 from #11",
     "hat": "PirateHat from #8",
     "hair": null,
     "extra": "EyePatch from #10",
@@ -2733,8 +2728,8 @@
   "hats": 7,
   "hairs": 1,
   "extras": 5,
-  "shirts": 9,
-  "pants": 9,
+  "shirts": 8,
+  "pants": 7,
   "weapons": 0,
   "crew_garments": 24,
   "crew_accent_garments": 0,
@@ -2750,10 +2745,13 @@
   ],
   "crew_unique": 12,
   "notes": [
+   "crew: red pants 11316978 (Clothing, #402105) kept off the crew (the hero's red beanie is the only strong red; red share 23%)",
    "crew: weapon s24059013_2 (Handle) kept off: not elongated (block-like, [1.04, 1.17, 2.38])",
-   "crew: red shirt 467720337 (Clothing, #3b1f28) kept off the crew (the hero's red beanie is the only strong red)",
-   "crew: red pants 467720539 (Clothing, #753a34) kept off the crew (the hero's red beanie is the only strong red)",
-   "crew: big / captain hat s10483006031_2 Captain's Tricorn kept off the crew"
+   "crew: red shirt 467720337 (Clothing, #3b1f28) kept off the crew (the hero's red beanie is the only strong red; red share 29%)",
+   "crew: red pants 467720539 (Clothing, #753a34) kept off the crew (the hero's red beanie is the only strong red; red share 28%)",
+   "crew: big / captain hat s10483006031_2 Captain's Tricorn kept off the crew",
+   "crew: red shirt 970817782 (Shirt, #271c1c) kept off the crew (the hero's red beanie is the only strong red; red share 37%)",
+   "crew: red pants 970817861 (Clothing, #2a1d1e) kept off the crew (the hero's red beanie is the only strong red; red share 27%)"
   ]
  }
 }

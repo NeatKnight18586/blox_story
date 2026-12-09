@@ -204,23 +204,13 @@
     "CREW07": {
      "brow": [
       0,
-      10
+      0
      ],
      "eye": [
       0,
-      30
+      0
      ],
-     "withPieces": {
-      "brow": [
-       0,
-       10
-      ],
-      "eye": [
-       0,
-       30
-      ]
-     },
-     "pieces_ok": true
+     "note": "no head parts"
     },
     "CREW08": {
      "brow": [
@@ -340,12 +330,12 @@
     "strongShare": 0.0069
    },
    "top_other": [
-    "CREW11",
+    "CREW05",
     {
-     "pixels": 219999,
-     "p98": 0.677,
-     "mean": 0.083,
-     "strongShare": 0.0591
+     "pixels": 222101,
+     "p98": 0.66,
+     "mean": 0.063,
+     "strongShare": 0.0339
     }
    ],
    "note": "REPORT: the owner decides if it fails"
@@ -708,27 +698,21 @@
   "visibility": {
    "pass": false,
    "fails": {
-    "L_ALL_wide": {
+    "L_SISTER_q34": {
      "fails": [
-      "unoccluded 60.3 % < 90 %"
+      "camera 1.19 studs from geometry < 2"
      ],
      "chosen": {
-      "yaw": 340,
-      "el": 38,
-      "dist": 30.6,
-      "sil": 0.2523,
-      "unocc": 0.6025,
-      "samples": 161,
-      "occluders": [
-       "pbr:ship_pinnace:ship_pinnace_deck x44",
-       "pbr:ship_pinnace:ship_pinnace_details x20"
-      ],
-      "clear": 99
+      "yaw": 130,
+      "el": 6,
+      "dist": 9.78,
+      "sil": 0.404,
+      "unocc": 1,
+      "samples": 162,
+      "occluders": [],
+      "clear": 1.19
      },
-     "occluders": [
-      "pbr:ship_pinnace:ship_pinnace_deck x44",
-      "pbr:ship_pinnace:ship_pinnace_details x20"
-     ]
+     "occluders": []
     }
    },
    "rule": "subject silhouette >= 25 % of the frame (>= 8 % for the whole-cast wide), >= 90 % unoccluded (rays through the silhouette pixels), camera >= 2 studs from all geometry; best of up to 4 candidate cameras per view"
