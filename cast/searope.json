@@ -289,12 +289,12 @@
     "faceStyle": "v6",
     "hair": null
    },
-   "shirt": 10849926929,
+   "shirt": 13345628377,
    "pants": 8006011,
    "hat": null,
    "hair": {
-    "id": 76930005586224,
-    "name": "Accessory (a)"
+    "id": 11537656709,
+    "name": "Short Bob Black"
    },
    "extras": [],
    "weapons": [],
@@ -342,15 +342,15 @@
    "head": "hair",
    "top": "work",
    "recipe": {
-    "shirt": "work: Plain Shirt catalog 10849926929",
+    "shirt": "work: plain shirt catalog 13345628377",
     "pants": "8006011 from #6",
     "hat": null,
-    "hair": "Accessory (a) 76930005586224",
+    "hair": "Short Bob Black 11537656709",
     "skin": "#F1C27D",
     "face": "happy",
     "scale": 0.55,
     "colors": {
-     "shirt": "#303030",
+     "shirt": "#cecece",
      "pants": "#1f1f1f"
     }
    }
@@ -369,12 +369,12 @@
     "faceStyle": "v6",
     "hair": null
    },
-   "shirt": 96097750319752,
+   "shirt": 6002849536,
    "pants": 169978310,
    "hat": null,
    "hair": {
-    "id": 17876689006,
-    "name": "Accessory (defaultAccessory)"
+    "id": 133527195345065,
+    "name": "Accessory (MeshPartAccessory)"
    },
    "extras": [],
    "weapons": [],
@@ -422,15 +422,15 @@
    "head": "hair",
    "top": "work",
    "recipe": {
-    "shirt": "work: Plain shirt catalog 96097750319752",
+    "shirt": "work: Plain Tee catalog 6002849536",
     "pants": "169978310 from #10",
     "hat": null,
-    "hair": "Accessory (defaultAccessory) 17876689006",
+    "hair": "Accessory (MeshPartAccessory 133527195345065",
     "skin": "#C68642",
     "face": "happy",
     "scale": 0.8,
     "colors": {
-     "shirt": "#000000",
+     "shirt": "#ffffff",
      "pants": "#1c222a"
     }
    }
@@ -449,12 +449,12 @@
     "faceStyle": "v6",
     "hair": null
    },
-   "shirt": 13345628377,
+   "shirt": 5716362672,
    "pants": 169978310,
    "hat": null,
    "hair": {
-    "id": 17876553542,
-    "name": "Accessory (defaultAccessory)"
+    "id": 11111488248,
+    "name": "Meshes/HAIRAccessory"
    },
    "extras": [],
    "weapons": [],
@@ -502,15 +502,15 @@
    "head": "hair",
    "top": "work",
    "recipe": {
-    "shirt": "work: plain shirt catalog 13345628377",
+    "shirt": "work: Plain Tee catalog 5716362672",
     "pants": "169978310 from #4",
     "hat": null,
-    "hair": "Accessory (defaultAccessory) 17876553542",
+    "hair": "Meshes/HAIRAccessory 11111488248",
     "skin": "#6B4423",
     "face": "neutral",
     "scale": 0.8,
     "colors": {
-     "shirt": "#cecece",
+     "shirt": "#d7d7d7",
      "pants": "#1c222a"
     }
    }
@@ -529,12 +529,12 @@
     "faceStyle": "v6",
     "hair": null
    },
-   "shirt": 6002849536,
+   "shirt": 11444380238,
    "pants": 169978310,
    "hat": null,
    "hair": {
-    "id": 17869333512,
-    "name": "Accessory (defaultAccessory)"
+    "id": 13031974563,
+    "name": "ugc_meshAccessory"
    },
    "extras": [],
    "weapons": [],
@@ -582,15 +582,15 @@
    "head": "hair",
    "top": "work",
    "recipe": {
-    "shirt": "work: Plain Tee catalog 6002849536",
+    "shirt": "work: plain tee catalog 11444380238",
     "pants": "169978310 from #9",
     "hat": null,
-    "hair": "Accessory (defaultAccessory) 17869333512",
+    "hair": "ugc_meshAccessory 13031974563",
     "skin": "#FFCC99",
     "face": "determined",
     "scale": 0.8,
     "colors": {
-     "shirt": "#ffffff",
+     "shirt": "#9f9f9f",
      "pants": "#1c222a"
     }
    }
@@ -690,11 +690,11 @@
     "faceStyle": "v6",
     "hair": null
    },
-   "shirt": 4577257312,
+   "shirt": 5765047899,
    "pants": 169978310,
    "hat": {
-    "id": 13989202923,
-    "name": "Beanie Thumbnail",
+    "id": 12938389484,
+    "name": "Beanie",
     "scale": 1,
     "lift": 0
    },
@@ -743,18 +743,18 @@
     ]
    },
    "head": "knitcap",
-   "top": "vest",
+   "top": "striped",
    "recipe": {
-    "shirt": "vest: Waistcoat catalog 4577257312 (crewwear n97)",
+    "shirt": "striped: striped shirt catalog 5765047899 (crewwear n55)",
     "pants": "169978310 from #11",
-    "hat": "knitcap: Beanie Thumbnail catalog 13989202923 (crewwear n23)",
+    "hat": "knitcap: Beanie catalog 12938389484 (crewwear n25)",
     "hair": null,
     "extra": null,
     "weapon": null,
     "skin": "#6B4423",
     "face": "happy",
     "colors": {
-     "shirt": "#4e382a",
+     "shirt": "#9a7f78",
      "pants": "#1c222a"
     }
    }
@@ -772,7 +772,7 @@
     "faceStyle": "v6",
     "hair": null
    },
-   "shirt": 5765047899,
+   "shirt": 620849469,
    "pants": 169978310,
    "hat": null,
    "hair": {
@@ -825,7 +825,7 @@
    "head": "hair",
    "top": "striped",
    "recipe": {
-    "shirt": "striped: striped shirt catalog 5765047899 (crewwear n57)",
+    "shirt": "striped: striped shirt catalog 620849469 (crewwear n56)",
     "pants": "169978310 from #9",
     "hat": null,
     "hair": "NerdHair #13",
@@ -834,7 +834,7 @@
     "skin": "#8D5524",
     "face": "neutral",
     "colors": {
-     "shirt": "#9a7f78",
+     "shirt": "#c0bfb9",
      "pants": "#1c222a"
     }
    }
@@ -854,13 +854,11 @@
    },
    "shirt": 7651267494,
    "pants": 8006011,
-   "hat": {
-    "id": 16793010009,
-    "name": "Accessory (KNIT BEANIE)",
-    "scale": 1,
-    "lift": 0
+   "hat": null,
+   "hair": {
+    "id": 107754740488210,
+    "name": "Accessory (MeshPartAccessory)"
    },
-   "hair": null,
    "extras": [],
    "weapons": [],
    "bodyAcc": [],
@@ -904,13 +902,13 @@
      30
     ]
    },
-   "head": "knitcap",
+   "head": "hair",
    "top": "work",
    "recipe": {
-    "shirt": "work: Plain shirt\ud83e\udd0d catalog 7651267494 (crewwear n81)",
+    "shirt": "work: Plain shirt\ud83e\udd0d catalog 7651267494 (crewwear n79)",
     "pants": "8006011 from #6",
-    "hat": "knitcap: Accessory (KNIT BEANIE) catalog 16793010009 (crewwear n25)",
-    "hair": null,
+    "hat": null,
+    "hair": "Accessory (MeshPartAccessory catalog 107754740488210 (crewwear n40)",
     "extra": null,
     "weapon": null,
     "skin": "#C68642",
@@ -934,15 +932,13 @@
     "faceStyle": "v6",
     "hair": null
    },
-   "shirt": 15624543996,
+   "shirt": 13761224756,
    "pants": 169978310,
-   "hat": {
-    "id": 13885070884,
-    "name": "KnitBeanie",
-    "scale": 1,
-    "lift": 0
+   "hat": null,
+   "hair": {
+    "id": 17869402732,
+    "name": "Accessory (defaultAccessory)"
    },
-   "hair": null,
    "extras": [
     {
      "id": "s72445839506815_1",
@@ -991,19 +987,19 @@
      30
     ]
    },
-   "head": "knitcap",
-   "top": "vest",
+   "head": "hair",
+   "top": "striped",
    "recipe": {
-    "shirt": "vest: Waistcoat catalog 15624543996 (crewwear n99)",
+    "shirt": "striped: Striped shirt\n catalog 13761224756 (crewwear n59)",
     "pants": "169978310 from #12",
-    "hat": "knitcap: KnitBeanie catalog 13885070884 (crewwear n26)",
-    "hair": null,
+    "hat": null,
+    "hair": "Accessory (defaultAccessory) catalog 17869402732 (crewwear n43)",
     "extra": "EyePatch from #10",
     "weapon": null,
     "skin": "#E0AC69",
     "face": "smug",
     "colors": {
-     "shirt": "#2d2d2d",
+     "shirt": "#3e3e3e",
      "pants": "#1c222a"
     }
    }
@@ -1076,9 +1072,9 @@
    "head": "sailorcap",
    "top": "work",
    "recipe": {
-    "shirt": "work: Plain shirt catalog 6488462302 (crewwear n82)",
+    "shirt": "work: Plain shirt catalog 6488462302 (crewwear n80)",
     "pants": "169978310 from #10",
-    "hat": "sailorcap: Sailor Cap catalog 9435607595 (crewwear n34)",
+    "hat": "sailorcap: Sailor Cap catalog 9435607595 (crewwear n32)",
     "hair": null,
     "extra": null,
     "weapon": null,
@@ -1107,8 +1103,8 @@
    "pants": 185799203,
    "hat": null,
    "hair": {
-    "id": 107754740488210,
-    "name": "Accessory (MeshPartAccessory)"
+    "id": 16973767677,
+    "name": "Accessory (short tucked hair brown)"
    },
    "extras": [],
    "weapons": [],
@@ -1156,10 +1152,10 @@
    "head": "hair",
    "top": "work",
    "recipe": {
-    "shirt": "work: | Plain Shirt | catalog 9910860406 (crewwear n83)",
+    "shirt": "work: | Plain Shirt | catalog 9910860406 (crewwear n81)",
     "pants": "185799203 from #7",
     "hat": null,
-    "hair": "Accessory (MeshPartAccessory catalog 107754740488210 (crewwear n42)",
+    "hair": "Accessory (short tucked hair catalog 16973767677 (crewwear n44)",
     "extra": null,
     "weapon": null,
     "skin": "#FFCC99",
@@ -1183,15 +1179,13 @@
     "faceStyle": "v6",
     "hair": null
    },
-   "shirt": 10549802043,
+   "shirt": 2062851297,
    "pants": 169978310,
-   "hat": {
-    "id": 121287962883341,
-    "name": "Accessory (Meshes/beanie4Accessory)",
-    "scale": 1,
-    "lift": 0
+   "hat": null,
+   "hair": {
+    "id": 14390235242,
+    "name": "Black messy hair"
    },
-   "hair": null,
    "extras": [],
    "weapons": [],
    "bodyAcc": [],
@@ -1235,19 +1229,19 @@
      30
     ]
    },
-   "head": "knitcap",
-   "top": "vest",
+   "head": "hair",
+   "top": "striped",
    "recipe": {
-    "shirt": "vest: Waistcoat catalog 10549802043 (crewwear n101)",
+    "shirt": "striped: striped shirt catalog 2062851297 (crewwear n61)",
     "pants": "169978310 from #4",
-    "hat": "knitcap: Accessory (Meshes/beanie4Acc catalog 121287962883341 (crewwear n33)",
-    "hair": null,
+    "hat": null,
+    "hair": "Black messy hair catalog 14390235242 (crewwear n48)",
     "extra": null,
     "weapon": null,
     "skin": "#6B4423",
     "face": "happy",
     "colors": {
-     "shirt": "#1f1f21",
+     "shirt": "#e4e5e0",
      "pants": "#1c222a"
     }
    }
@@ -1265,12 +1259,12 @@
     "faceStyle": "v6",
     "hair": null
    },
-   "shirt": 620849469,
+   "shirt": 93307321452382,
    "pants": 169978310,
    "hat": null,
    "hair": {
-    "id": 17869402732,
-    "name": "Accessory (defaultAccessory)"
+    "id": 76930005586224,
+    "name": "Accessory (a)"
    },
    "extras": [],
    "weapons": [],
@@ -1316,18 +1310,18 @@
     ]
    },
    "head": "hair",
-   "top": "striped",
+   "top": "work",
    "recipe": {
-    "shirt": "striped: striped shirt catalog 620849469 (crewwear n58)",
+    "shirt": "work: plain shirt catalog 93307321452382 (crewwear n82)",
     "pants": "169978310 from #11",
     "hat": null,
-    "hair": "Accessory (defaultAccessory) catalog 17869402732 (crewwear n45)",
+    "hair": "Accessory (a) catalog 76930005586224 (crewwear n49)",
     "extra": null,
     "weapon": null,
     "skin": "#8D5524",
     "face": "determined",
     "colors": {
-     "shirt": "#c0bfb9",
+     "shirt": "#000000",
      "pants": "#1c222a"
     }
    }
@@ -1345,15 +1339,13 @@
     "faceStyle": "v6",
     "hair": null
    },
-   "shirt": 93307321452382,
+   "shirt": 6797573446,
    "pants": 169978310,
-   "hat": {
-    "id": 138660679039251,
-    "name": "Accessory (Fisherman Beanie)",
-    "scale": 1,
-    "lift": 0
+   "hat": null,
+   "hair": {
+    "id": 17876689006,
+    "name": "Accessory (defaultAccessory)"
    },
-   "hair": null,
    "extras": [],
    "weapons": [],
    "bodyAcc": [],
@@ -1397,19 +1389,19 @@
      30
     ]
    },
-   "head": "knitcap",
+   "head": "hair",
    "top": "work",
    "recipe": {
-    "shirt": "work: plain shirt catalog 93307321452382 (crewwear n84)",
+    "shirt": "work: plain shirt catalog 6797573446 (crewwear n83)",
     "pants": "169978310 from #9",
-    "hat": "knitcap: Accessory (Fisherman Beanie) catalog 138660679039251 (crewwear n140)",
-    "hair": null,
+    "hat": null,
+    "hair": "Accessory (defaultAccessory) catalog 17876689006 (crewwear n52)",
     "extra": null,
     "weapon": null,
     "skin": "#C68642",
     "face": "neutral",
     "colors": {
-     "shirt": "#000000",
+     "shirt": "#111111",
      "pants": "#1c222a"
     }
    }
@@ -1427,12 +1419,12 @@
     "faceStyle": "v6",
     "hair": null
    },
-   "shirt": 1395711215,
+   "shirt": 10849926929,
    "pants": 8006011,
    "hat": null,
    "hair": {
-    "id": 16973767677,
-    "name": "Accessory (short tucked hair brown)"
+    "id": 17876553542,
+    "name": "Accessory (defaultAccessory)"
    },
    "extras": [],
    "weapons": [],
@@ -1478,18 +1470,18 @@
     ]
    },
    "head": "hair",
-   "top": "vest",
+   "top": "work",
    "recipe": {
-    "shirt": "vest: Waistcoat catalog 1395711215 (crewwear n102)",
+    "shirt": "work: Plain Shirt catalog 10849926929 (crewwear n84)",
     "pants": "8006011 from #6",
     "hat": null,
-    "hair": "Accessory (short tucked hair catalog 16973767677 (crewwear n46)",
+    "hair": "Accessory (defaultAccessory) catalog 17876553542 (crewwear n53)",
     "extra": null,
     "weapon": null,
     "skin": "#E0AC69",
     "face": "worried",
     "colors": {
-     "shirt": "#1a1d20",
+     "shirt": "#303030",
      "pants": "#1f1f1f"
     }
    }
@@ -1507,12 +1499,12 @@
     "faceStyle": "v6",
     "hair": null
    },
-   "shirt": 6797573446,
+   "shirt": 96097750319752,
    "pants": 169978310,
    "hat": null,
    "hair": {
-    "id": 14390235242,
-    "name": "Black messy hair"
+    "id": 17869333512,
+    "name": "Accessory (defaultAccessory)"
    },
    "extras": [],
    "weapons": [],
@@ -1560,16 +1552,16 @@
    "head": "hair",
    "top": "work",
    "recipe": {
-    "shirt": "work: plain shirt catalog 6797573446 (crewwear n85)",
+    "shirt": "work: Plain shirt catalog 96097750319752 (crewwear n85)",
     "pants": "169978310 from #12",
     "hat": null,
-    "hair": "Black messy hair catalog 14390235242 (crewwear n50)",
+    "hair": "Accessory (defaultAccessory) catalog 17869333512 (crewwear n54)",
     "extra": null,
     "weapon": null,
     "skin": "#F1C27D",
     "face": "smug",
     "colors": {
-     "shirt": "#111111",
+     "shirt": "#000000",
      "pants": "#1c222a"
     }
    }
@@ -2656,48 +2648,48 @@
     "CREW01": "bandana",
     "CREW02": "knitcap",
     "CREW03": "hair",
-    "CREW04": "knitcap",
-    "CREW05": "knitcap",
+    "CREW04": "hair",
+    "CREW05": "hair",
     "CREW06": "sailorcap",
     "CREW07": "hair",
-    "CREW08": "knitcap",
+    "CREW08": "hair",
     "CREW09": "hair",
-    "CREW10": "knitcap",
+    "CREW10": "hair",
     "CREW11": "hair",
     "CREW12": "hair"
    },
    "tops": {
     "CREW01": "work",
-    "CREW02": "vest",
+    "CREW02": "striped",
     "CREW03": "striped",
     "CREW04": "work",
-    "CREW05": "vest",
+    "CREW05": "striped",
     "CREW06": "work",
     "CREW07": "work",
-    "CREW08": "vest",
-    "CREW09": "striped",
+    "CREW08": "striped",
+    "CREW09": "work",
     "CREW10": "work",
-    "CREW11": "vest",
+    "CREW11": "work",
     "CREW12": "work"
    },
    "found": {
     "heads": {
      "bandana": 1,
      "headscarf": 0,
-     "knitcap": 5,
+     "knitcap": 1,
      "sailorcap": 7,
      "hair": 15,
      "plainhat": 0
     },
     "tops": {
-     "vest": 6,
+     "vest": 0,
      "striped": 7,
      "work": 22
     },
-    "rejected": 89
+    "rejected": 99
    },
    "plain_hats": 0,
-   "coats": 4,
+   "coats": 0,
    "captain_hats_on_crew": 0,
    "heads_distinct": 12,
    "head_kinds": 4,
@@ -2715,13 +2707,15 @@
     "16220003931 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "80026179874343 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "16974705892 Accessory (uzis): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "77980807134583 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "18573684019 Accessory (pattern): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "17233778914 Accessory (beanie with goggles: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): beanie with goggles",
-    "17038813685 Accessory (SleptBeanie): excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): black cap with a logo (modern cap)",
+    "13989202923 Beanie Thumbnail: excluded: CAST-5 lineup-c (owner: no logos / goggles): beanie with goggles on top",
     "15091010571 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "127480470528213 Accessory (Meshes/\u738b\u51a0\u6bdb\u5462\u5e3dAccesso: owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "109426935515004 Accessory (Wool HeadscarfAcces: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): headscarf that renders as a beard shape under the face (misfit)",
     "101634405481984 Accessory (<3_hat): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "121287962883341 Accessory (Meshes/beanie4Acces: excluded: CAST-5 lineup-c (owner: no logos / goggles): loud patterned logo beanie",
     "116345044522556 Accessory (Marine_Hat_Blue.001: neon / anime colour 32% (owner: natural hair only)",
     "18238547576 Accessory (hair): excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): neon purple anime hair",
     "135500234281256 sailor shirt: a tie / chest stripe (centre vs sides 0.32)",
@@ -2738,10 +2732,18 @@
     "8944282269 FLANNEL SHIRT: a tie / chest stripe (centre vs sides 0.66)",
     "1444957126 Flannel Shirt: a tie / chest stripe (centre vs sides 0.41)",
     "10877555454 Flannel Shirt: a tie / chest stripe (centre vs sides 0.50)",
+    "4577257312 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)",
+    "15624543996 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)",
+    "10549802043 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)",
+    "1395711215 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)",
+    "2842247320 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)",
+    "6413914370 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)",
     "97994656172509 Denim shirt: a tie / chest stripe (centre vs sides 0.34)",
     "943997784 Denim Shirt: a tie / chest stripe (centre vs sides 0.44)",
+    "16924229851 Accessory (ush): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "13911434925 Meshes/sshcover3Accessory: owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "15429386487 Accessory (Meshes/rain hatAcce: owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "138660679039251 Accessory (Fisherman Beanie): excluded: CAST-5 lineup-c (owner: no logos / goggles): beanie with a brand swoosh logo",
     "138304395356413 Linen shirt : a tie / chest stripe (centre vs sides 0.47)",
     "130390121174789 Accessory (mar): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "123964908327954 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
@@ -2778,17 +2780,19 @@
    "crew head/top kept off: 16220003931 Accessory (MeshPartAccessory) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
    "crew head/top kept off: 80026179874343 Accessory (MeshPartAccessory) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
    "crew head/top kept off: 16974705892 Accessory (uzis) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
-   "crew head/top kept off: 120418234220238 Accessory (Pink Head Scarf Wrap \ud83e\uded0) (red / coral 37%)",
+   "crew head/top kept off: 77980807134583 Accessory (MeshPartAccessory) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
    "crew head/top kept off: 18573684019 Accessory (pattern) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
    "crew head/top kept off: 18573672534 Accessory (head scarf) (excluded: CAST-4 run 48230037893 lineup-c: a hood that covers the brows / eyes (face_visible FAIL))",
    "crew head/top kept off: 127934006730183 Accessory (Pink Knitted Blinged Out Cap) (excluded: CAST-4 run 48230037893 lineup-c: loud pink logo cap (calm palette))",
    "crew head/top kept off: 17233778914 Accessory (beanie with goggles) (excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): beanie with goggles)",
-   "crew head/top kept off: 17038813685 Accessory (SleptBeanie) (excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): black cap with a logo (modern cap))",
+   "crew head/top kept off: 13989202923 Beanie Thumbnail (excluded: CAST-5 lineup-c (owner: no logos / goggles): beanie with goggles on top)",
    "crew head/top kept off: 15949220475 Accessory (MeshPartAccessory) (red / coral 6%)",
    "crew head/top kept off: 15091010571 Accessory (MeshPartAccessory) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew head/top kept off: 16150990347 Accessory (Beanie_stars) (red / coral 21%)",
    "crew head/top kept off: 127480470528213 Accessory (Meshes/\u738b\u51a0\u6bdb\u5462\u5e3dAccessory) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
    "crew head/top kept off: 109426935515004 Accessory (Wool HeadscarfAccessory) (excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): headscarf that renders as a beard shape under the face (misfit))",
    "crew head/top kept off: 101634405481984 Accessory (<3_hat) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew head/top kept off: 121287962883341 Accessory (Meshes/beanie4Accessory) (excluded: CAST-5 lineup-c (owner: no logos / goggles): loud patterned logo beanie)",
    "crew head/top kept off: 116345044522556 Accessory (Marine_Hat_Blue.001) (neon / anime colour 32% (owner: natural hair only))",
    "crew head/top kept off: 18238547576 Accessory (hair) (excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): neon purple anime hair)",
    "crew head/top kept off: 74060993334371 Accessory (Meshes/aaauntitled-3-2Accessory) (red / coral 77%)",
@@ -2820,8 +2824,14 @@
    "crew head/top kept off: 8944282269 FLANNEL SHIRT (a tie / chest stripe (centre vs sides 0.66))",
    "crew head/top kept off: 1444957126 Flannel Shirt (a tie / chest stripe (centre vs sides 0.41))",
    "crew head/top kept off: 10877555454 Flannel Shirt (a tie / chest stripe (centre vs sides 0.50))",
+   "crew head/top kept off: 4577257312 Waistcoat (owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup))",
    "crew head/top kept off: 10127287823 Waistcoat [+] (red / coral (#1c1616, 21%))",
+   "crew head/top kept off: 15624543996 Waistcoat (owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup))",
    "crew head/top kept off: 6449117755 Waistcoat (too saturated 0.67 (calm palette))",
+   "crew head/top kept off: 10549802043 Waistcoat (owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup))",
+   "crew head/top kept off: 1395711215 Waistcoat (owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup))",
+   "crew head/top kept off: 2842247320 Waistcoat (owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup))",
+   "crew head/top kept off: 6413914370 Waistcoat (owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup))",
    "crew head/top kept off: 97994656172509 Denim shirt (a tie / chest stripe (centre vs sides 0.34))",
    "crew head/top kept off: 111860714087237 denim shirt (office-style work shirt (not striped / vest / plain))",
    "crew head/top kept off: 6160442596 denim shirt (office-style work shirt (not striped / vest / plain))",
@@ -2830,6 +2840,7 @@
    "crew head/top kept off: 943997784 Denim Shirt (a tie / chest stripe (centre vs sides 0.44))",
    "crew head/top kept off: 331000634 denim shirt (red / coral (#9badc4, 53%))",
    "crew head/top kept off: 9943148175 Denim shirt (office-style work shirt (not striped / vest / plain))",
+   "crew head/top kept off: 16924229851 Accessory (ush) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
    "crew head/top kept off: 13911434925 Meshes/sshcover3Accessory (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
    "crew head/top kept off: 18771878205 Accessory (hair 2) (red / coral 12%)",
    "crew head/top kept off: 127584703765254 Accessory (Hair) (red / coral 40%)",
@@ -2842,6 +2853,7 @@
    "crew head/top kept off: 6728691278 Peasant Shirt (office-style work shirt (not striped / vest / plain))",
    "crew head/top kept off: 2554375126 Peasant Shirt (office-style work shirt (not striped / vest / plain))",
    "crew head/top kept off: 15429386487 Accessory (Meshes/rain hatAccessory) (owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps))",
+   "crew head/top kept off: 138660679039251 Accessory (Fisherman Beanie) (excluded: CAST-5 lineup-c (owner: no logos / goggles): beanie with a brand swoosh logo)",
    "crew head/top kept off: 15731673609 Tunic [+] (office-style work shirt (not striped / vest / plain))",
    "crew head/top kept off: 666275930 Tunic [+] (red / coral (#232635, 50%))",
    "crew head/top kept off: 815433016 Tunic + (office-style work shirt (not striped / vest / plain))",

@@ -1,7 +1,7 @@
 PASS frames_rendered 
 PASS asset_loaded 
 PASS face_visible 
-REPORT-FAIL hero_most_saturated {"report": true, "hero": {"pixels": 230106, "p98": 0.364, "mean": 0.039, "strongShare": 0.0069}, "top_other": ["CREW03", {"pixels": 229383, "p98": 0.576, "mean": 0.07, "strongShare": 0.0751}], "note": "REPORT: the owner decides if it fails"}
+REPORT-FAIL hero_most_saturated {"report": true, "hero": {"pixels": 230106, "p98": 0.364, "mean": 0.039, "strongShare": 0.0069}, "top_other": ["CREW08", {"pixels": 222653, "p98": 0.563, "mean": 0.086, "strongShare": 0.0994}], "note": "REPORT: the owner decides if it fails"}
 PASS hero_no_clipping 
 PASS weapons_rest 
 PASS no_scripts_imported 
@@ -10,16 +10,16 @@ PASS r6_genuine_joints
 PASS deck_placement 
 PASS crew_palette 
 PASS crew_no_two_alike 
-FAIL visibility {"fails": {"L_GROUP_phone": {"fails": ["HERO: face 0.0 % visible < 100 %", "HERO: cut by the frame edge", "SISTER: face 59.5 % visible < 100 %", "KNOTMASTER: face 0.0 % visible < 100 %", "KNOTMASTER: body 48.8 % unoccluded < 85 %", "KNOTMASTER: cut by the frame edge"], "chosen": {"yaw": 210, "el": 16, "dist": 12.75, "sil": 0.3431, "unocc": 0.9877, "samples": 162, "occluders": ["pbr:ship_pinnace:ship_pinnace_deck x2"], "groupMode": true, "each": [{"id": "HERO", "face": 0, "faceSil": 0, "unocc": 0
+FAIL visibility {"fails": {"L_GROUP_phone": {"fails": ["HERO: face 70.8 % visible < 100 %", "HERO: body 72.1 % unoccluded < 85 %", "HERO: cut by the frame edge", "SISTER: face 52.7 % visible < 100 %", "SISTER: body 76.8 % unoccluded < 85 %", "KNOTMASTER: face 73.0 % visible < 100 %", "KNOTMASTER: cut by the frame edge"], "chosen": {"yaw": 190, "el": 40, "dist": 22.5, "sil": 0.3034, "unocc": 0.8447, "samples": 161, "occluders": ["pbr:ship_pinnace:ship_pinnace_deck x25"], "groupMode": true, "each": [{"id": "HERO"
 PASS sister_locked 
 PASS crew_heads 
-FAIL crew_tops {"tops": {"CREW01": "work", "CREW02": "vest", "CREW03": "striped", "CREW04": "work", "CREW05": "vest", "CREW06": "work", "CREW07": "work", "CREW08": "vest", "CREW09": "striped", "CREW10": "work", "CREW11": "vest", "CREW12": "work"}, "coats": 4, "rule": "vests, striped / plain work shirts; <= 3 coats"}
+PASS crew_tops 
 PASS crew_no_red 
-FAIL crew_deckhands {"bad_by_name": {"CREW01": ["hat: bandana: beigebandana catalog 13354632892 (crewwear n3)"], "CREW02": ["shirt: vest: Waistcoat catalog 4577257312 (crewwear n97)", "hat: knitcap: Beanie Thumbnail catalog 13989202923 (crewwear n23)"], "CREW03": ["shirt: striped: striped shirt catalog 5765047899 (crewwear n57)"], "CREW04": ["shirt: work: Plain shirt\ud83e\udd0d catalog 7651267494 (crewwear n81)", "hat: knitcap: Accessory (KNIT BEANIE) catalog 16793010009 (crewwear n25)"], "CREW05": ["shirt: vest: 
+PASS crew_deckhands 
 PASS crew_pirate_parts 
 PASS hook_cast 
 PASS captain_unique 
-  duration_ms: 0.750362
+  duration_ms: 0.64025
   type: 'test'
   ...
 1..28
@@ -30,6 +30,6 @@ PASS captain_unique
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1227.751976
+# duration_ms 838.039261
 PASS npm test
 PASS no Roblox files tracked (D6)

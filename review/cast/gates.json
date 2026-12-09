@@ -340,12 +340,12 @@
     "strongShare": 0.0069
    },
    "top_other": [
-    "CREW03",
+    "CREW08",
     {
-     "pixels": 229383,
-     "p98": 0.576,
-     "mean": 0.07,
-     "strongShare": 0.0751
+     "pixels": 222653,
+     "p98": 0.563,
+     "mean": 0.086,
+     "strongShare": 0.0994
     }
    ],
    "note": "REPORT: the owner decides if it fails"
@@ -742,73 +742,74 @@
    "fails": {
     "L_GROUP_phone": {
      "fails": [
-      "HERO: face 0.0 % visible < 100 %",
+      "HERO: face 70.8 % visible < 100 %",
+      "HERO: body 72.1 % unoccluded < 85 %",
       "HERO: cut by the frame edge",
-      "SISTER: face 59.5 % visible < 100 %",
-      "KNOTMASTER: face 0.0 % visible < 100 %",
-      "KNOTMASTER: body 48.8 % unoccluded < 85 %",
+      "SISTER: face 52.7 % visible < 100 %",
+      "SISTER: body 76.8 % unoccluded < 85 %",
+      "KNOTMASTER: face 73.0 % visible < 100 %",
       "KNOTMASTER: cut by the frame edge"
      ],
      "chosen": {
-      "yaw": 210,
-      "el": 16,
-      "dist": 12.75,
-      "sil": 0.3431,
-      "unocc": 0.9877,
-      "samples": 162,
+      "yaw": 190,
+      "el": 40,
+      "dist": 22.5,
+      "sil": 0.3034,
+      "unocc": 0.8447,
+      "samples": 161,
       "occluders": [
-       "pbr:ship_pinnace:ship_pinnace_deck x2"
+       "pbr:ship_pinnace:ship_pinnace_deck x25"
       ],
       "groupMode": true,
       "each": [
        {
         "id": "HERO",
-        "face": 0,
-        "faceSil": 0,
-        "unocc": 0.9946,
-        "sil": 0.0543,
+        "face": 0.7077,
+        "faceSil": 0.0115,
+        "unocc": 0.7212,
+        "sil": 0.1262,
         "cut": true,
         "occluders": [
-         "pbr:ship_pinnace:ship_pinnace_deck x1"
+         "pbr:ship_pinnace:ship_pinnace_deck x46"
         ],
-        "depth": 8.53
+        "depth": 19.17
        },
        {
         "id": "SISTER",
-        "face": 0.5952,
-        "faceSil": 0.0247,
-        "unocc": 0.9818,
-        "sil": 0.2429,
+        "face": 0.5268,
+        "faceSil": 0.0066,
+        "unocc": 0.7683,
+        "sil": 0.0675,
         "cut": false,
         "occluders": [
-         "pbr:ship_pinnace:ship_pinnace_deck x2",
-         "leftArm x1"
+         "rightArm x34",
+         "leftArm x3",
+         "pbr:ship_pinnace:ship_pinnace_deck x1"
         ],
-        "depth": 12.9
+        "depth": 22.87
        },
        {
         "id": "KNOTMASTER",
-        "face": 0,
-        "faceSil": 0,
-        "unocc": 0.488,
-        "sil": 0.0977,
+        "face": 0.7299,
+        "faceSil": 0.0124,
+        "unocc": 0.908,
+        "sil": 0.125,
         "cut": true,
         "occluders": [
-         "leftArm x57",
-         "rightArm x28"
+         "pbr:ship_pinnace:ship_pinnace_deck x15"
         ],
-        "depth": 13.04
+        "depth": 20.66
        }
       ],
       "depths": [
-       8.53,
-       12.9,
-       13.04
+       19.17,
+       22.87,
+       20.66
       ],
       "clear": 99
      },
      "occluders": [
-      "pbr:ship_pinnace:ship_pinnace_deck x2"
+      "pbr:ship_pinnace:ship_pinnace_deck x25"
      ]
     }
    },
@@ -826,13 +827,13 @@
     "CREW01": "bandana",
     "CREW02": "knitcap",
     "CREW03": "hair",
-    "CREW04": "knitcap",
-    "CREW05": "knitcap",
+    "CREW04": "hair",
+    "CREW05": "hair",
     "CREW06": "sailorcap",
     "CREW07": "hair",
-    "CREW08": "knitcap",
+    "CREW08": "hair",
     "CREW09": "hair",
-    "CREW10": "knitcap",
+    "CREW10": "hair",
     "CREW11": "hair",
     "CREW12": "hair"
    },
@@ -840,17 +841,17 @@
     "heads": {
      "bandana": 1,
      "headscarf": 0,
-     "knitcap": 5,
+     "knitcap": 1,
      "sailorcap": 7,
      "hair": 15,
      "plainhat": 0
     },
     "tops": {
-     "vest": 6,
+     "vest": 0,
      "striped": 7,
      "work": 22
     },
-    "rejected": 89
+    "rejected": 99
    },
    "distinct": 12,
    "plain_hats": 0,
@@ -858,22 +859,22 @@
    "rule": "no skull tricorn / captain hat on the crew, 12 different heads, >= 4 kinds (bandana, headscarf, knit cap, sailor cap, messy hair), <= 2 small plain hats"
   },
   "crew_tops": {
-   "pass": false,
+   "pass": true,
    "tops": {
     "CREW01": "work",
-    "CREW02": "vest",
+    "CREW02": "striped",
     "CREW03": "striped",
     "CREW04": "work",
-    "CREW05": "vest",
+    "CREW05": "striped",
     "CREW06": "work",
     "CREW07": "work",
-    "CREW08": "vest",
-    "CREW09": "striped",
+    "CREW08": "striped",
+    "CREW09": "work",
     "CREW10": "work",
-    "CREW11": "vest",
+    "CREW11": "work",
     "CREW12": "work"
    },
-   "coats": 4,
+   "coats": 0,
    "rule": "vests, striped / plain work shirts; <= 3 coats"
   },
   "crew_no_red": {
@@ -882,55 +883,8 @@
    "rule": "no red / coral garment on the crew (the hero beanie is the only strong red)"
   },
   "crew_deckhands": {
-   "pass": false,
-   "bad_by_name": {
-    "CREW01": [
-     "hat: bandana: beigebandana catalog 13354632892 (crewwear n3)"
-    ],
-    "CREW02": [
-     "shirt: vest: Waistcoat catalog 4577257312 (crewwear n97)",
-     "hat: knitcap: Beanie Thumbnail catalog 13989202923 (crewwear n23)"
-    ],
-    "CREW03": [
-     "shirt: striped: striped shirt catalog 5765047899 (crewwear n57)"
-    ],
-    "CREW04": [
-     "shirt: work: Plain shirt\ud83e\udd0d catalog 7651267494 (crewwear n81)",
-     "hat: knitcap: Accessory (KNIT BEANIE) catalog 16793010009 (crewwear n25)"
-    ],
-    "CREW05": [
-     "shirt: vest: Waistcoat catalog 15624543996 (crewwear n99)",
-     "hat: knitcap: KnitBeanie catalog 13885070884 (crewwear n26)"
-    ],
-    "CREW06": [
-     "shirt: work: Plain shirt catalog 6488462302 (crewwear n82)",
-     "hat: sailorcap: Sailor Cap catalog 9435607595 (crewwear n34)"
-    ],
-    "CREW07": [
-     "shirt: work: | Plain Shirt | catalog 9910860406 (crewwear n83)",
-     "hair: Accessory (MeshPartAccessory catalog 107754740488210 (crewwear n42)"
-    ],
-    "CREW08": [
-     "shirt: vest: Waistcoat catalog 10549802043 (crewwear n101)",
-     "hat: knitcap: Accessory (Meshes/beanie4Acc catalog 121287962883341 (crewwear n33)"
-    ],
-    "CREW09": [
-     "shirt: striped: striped shirt catalog 620849469 (crewwear n58)",
-     "hair: Accessory (defaultAccessory) catalog 17869402732 (crewwear n45)"
-    ],
-    "CREW10": [
-     "shirt: work: plain shirt catalog 93307321452382 (crewwear n84)",
-     "hat: knitcap: Accessory (Fisherman Beanie) catalog 138660679039251 (crewwear n140)"
-    ],
-    "CREW11": [
-     "shirt: vest: Waistcoat catalog 1395711215 (crewwear n102)",
-     "hair: Accessory (short tucked hair catalog 16973767677 (crewwear n46)"
-    ],
-    "CREW12": [
-     "shirt: work: plain shirt catalog 6797573446 (crewwear n85)",
-     "hair: Black messy hair catalog 14390235242 (crewwear n50)"
-    ]
-   },
+   "pass": true,
+   "bad_by_name": {},
    "plain_hats": 0,
    "excluded_by_owner": [
     "133853036975820 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
@@ -942,13 +896,15 @@
     "16220003931 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "80026179874343 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "16974705892 Accessory (uzis): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "77980807134583 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "18573684019 Accessory (pattern): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "17233778914 Accessory (beanie with goggles: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): beanie with goggles",
-    "17038813685 Accessory (SleptBeanie): excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): black cap with a logo (modern cap)",
+    "13989202923 Beanie Thumbnail: excluded: CAST-5 lineup-c (owner: no logos / goggles): beanie with goggles on top",
     "15091010571 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "127480470528213 Accessory (Meshes/\u738b\u51a0\u6bdb\u5462\u5e3dAccesso: owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "109426935515004 Accessory (Wool HeadscarfAcces: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): headscarf that renders as a beard shape under the face (misfit)",
     "101634405481984 Accessory (<3_hat): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "121287962883341 Accessory (Meshes/beanie4Acces: excluded: CAST-5 lineup-c (owner: no logos / goggles): loud patterned logo beanie",
     "116345044522556 Accessory (Marine_Hat_Blue.001: neon / anime colour 32% (owner: natural hair only)",
     "18238547576 Accessory (hair): excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): neon purple anime hair",
     "135500234281256 sailor shirt: a tie / chest stripe (centre vs sides 0.32)",
@@ -965,14 +921,12 @@
     "8944282269 FLANNEL SHIRT: a tie / chest stripe (centre vs sides 0.66)",
     "1444957126 Flannel Shirt: a tie / chest stripe (centre vs sides 0.41)",
     "10877555454 Flannel Shirt: a tie / chest stripe (centre vs sides 0.50)",
-    "97994656172509 Denim shirt: a tie / chest stripe (centre vs sides 0.34)",
-    "943997784 Denim Shirt: a tie / chest stripe (centre vs sides 0.44)",
-    "13911434925 Meshes/sshcover3Accessory: owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
-    "15429386487 Accessory (Meshes/rain hatAcce: owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
-    "138304395356413 Linen shirt : a tie / chest stripe (centre vs sides 0.47)",
-    "130390121174789 Accessory (mar): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
-    "123964908327954 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
-    "125749824444139 Accessory (c3ear): owner exclusion by name (goggles / cat ears / modern cap / logo / neon)"
+    "4577257312 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)",
+    "15624543996 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)",
+    "10549802043 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)",
+    "1395711215 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)",
+    "2842247320 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)",
+    "6413914370 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)"
    ],
    "rule": "no tie / button-down / dress shirt / logo / modern cap / goggles / neon hair / cat ears / bright yellow / red belt band on any crew recipe (name + pixel tests in cast-remix.py), no plain / modern caps"
   },
