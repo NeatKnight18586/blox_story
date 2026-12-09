@@ -1,17 +1,16 @@
-info {"hdri":{"id":"kloofendal_48d_partly_cloudy_puresky","sunU":0.595,"sunEl":48,"peak":58837.3},"city_grass":"leafy_grass","stalk_bark":"bark_willow_02","heroHead":{"missing":[],"hair":14921100234,"hat":6413944746,"fit":true},"have":{"stalk":true,"hero":true,"giant":false},"sun":{"el":47.98828125,"I":3.2,"exposure":1}}
-FAIL asset: giant: assets/creatures/giant/giant.glb: giant: bones missing in the GLB: hand.L, hand.R
+info {"hdri":{"id":"kloofendal_48d_partly_cloudy_puresky","sunU":0.595,"sunEl":48,"peak":58837.3},"city_grass":"leafy_grass","stalk_bark":"bark_willow_02","heroHead":{"missing":[],"hair":14921100234,"hat":6413944746,"fit":true},"giant":{"raw":1.7945,"scale":183.896,"meshes":["giant_beard_0","giant_beard_1","giant_beard_2","giant_beard_3","giant_beard_4","giant_beard_5","giant_body","giant_clothes","giant_eyebrows","giant_eyelashes","giant_eyes","giant_hair"],"morphs":["faceA","faceB","faceC"],"wrapPatched":true},"have":{"stalk":true,"hero":true,"giant":true},"sun":{"el":47.98828125,"I":3.2,"exposure":1}}
 T1 gate PASS {"gate":{"vis":{"coverage":0.171,"unoccluded":1,"min":0.08,"pass":true},"clear":{"min":">4","pass":true},"whole":{"inFrame":true,"coverage":0.022,"unoccluded":0.981,"min":0,"pass":true},"pass":true},"extra":{"lean":0,"tipOffset":0,"tierTilt":[0,0,0,0,0]}}
 T2 gate PASS {"gate":{"vis":{"coverage":0.171,"unoccluded":0.999,"min":0.08,"pass":true},"clear":{"min":">4","pass":true},"whole":{"inFrame":true,"coverage":0.022,"unoccluded":0.981,"min":0,"pass":true},"pass":true},"extra":{"lean":4,"tipOffset":83.7,"tierTilt":[4,4,4,4,4]}}
 T3 gate PASS {"gate":{"vis":{"coverage":0.173,"unoccluded":0.999,"min":0.08,"pass":true},"clear":{"min":">4","pass":true},"whole":{"inFrame":true,"coverage":0.022,"unoccluded":0.981,"min":0,"pass":true},"pass":true},"extra":{"lean":8,"tipOffset":167,"tierTilt":[8,8,8,8,8]}}
 T4 gate PASS {"gate":{"vis":{"coverage":0.172,"unoccluded":1,"min":0.08,"pass":true},"clear":{"min":">4","pass":true},"whole":{"inFrame":true,"coverage":0.022,"unoccluded":0.981,"min":0,"pass":true},"pass":true},"extra":{"bend":true,"tipOffset":100.1,"tierTilt":[0.1,0.5,2.58,7.3,17.18]}}
 T5 gate PASS {"gate":{"vis":{"coverage":0.734,"unoccluded":1,"min":0.25,"pass":true},"clear":{"min":">4","pass":true},"pass":true},"extra":{"handToBark":1.16}}
-T6 SKIPPED missing: giant
-T7 SKIPPED missing: giant
-T8 SKIPPED missing: giant
-T9 SKIPPED missing: giant
-T10 SKIPPED missing: giant
-T11 SKIPPED missing: giant
-T12 SKIPPED missing: giant
-T13 SKIPPED missing: giant
-T14 SKIPPED missing: giant
-rendered 5 of 14 gates pass 5
+T6 gate PASS {"gate":{"vis":{"coverage":0.834,"unoccluded":1,"min":0.25,"pass":true},"clear":{"min":">4","pass":true},"pass":true},"extra":{"variant":"faceA","sunFromCamDeg":35}}
+T7 gate PASS {"gate":{"vis":{"coverage":0.834,"unoccluded":1,"min":0.25,"pass":true},"clear":{"min":">4","pass":true},"pass":true},"extra":{"variant":"faceA","sunFromCamDeg":115}}
+T8 gate PASS {"gate":{"vis":{"coverage":0.836,"unoccluded":1,"min":0.25,"pass":true},"clear":{"min":">4","pass":true},"pass":true},"extra":{"variant":"faceB","sunFromCamDeg":35}}
+T9 gate PASS {"gate":{"vis":{"coverage":0.836,"unoccluded":1,"min":0.25,"pass":true},"clear":{"min":">4","pass":true},"pass":true},"extra":{"variant":"faceB","sunFromCamDeg":115}}
+T10 gate PASS {"gate":{"vis":{"coverage":0.853,"unoccluded":1,"min":0.25,"pass":true},"clear":{"min":">4","pass":true},"pass":true},"extra":{"variant":"faceC","sunFromCamDeg":35}}
+T11 gate PASS {"gate":{"vis":{"coverage":0.853,"unoccluded":1,"min":0.25,"pass":true},"clear":{"min":">4","pass":true},"pass":true},"extra":{"variant":"faceC","sunFromCamDeg":115}}
+T12 gate PASS {"gate":{"vis":{"coverage":0.025,"unoccluded":0.999,"min":0.02,"pass":true},"clear":{"min":">4","pass":true},"whole":{"inFrame":true,"coverage":0.025,"unoccluded":0.999,"min":0,"pass":true},"group":{"coverage":0.561,"unoccluded":1,"min":0.25,"pass":true},"pass":true},"extra":{"palm":32.46,"kid":5.2,"ratio":6.24,"need":6,"pass":true,"palmUp":0.96,"onSkin":true}}
+T13 gate PASS {"gate":{"vis":{"coverage":0.33,"unoccluded":0.967,"min":0.08,"pass":true},"clear":{"min":">4","pass":true},"whole":{"inFrame":true,"coverage":0.001,"unoccluded":1,"min":0,"pass":true},"pass":true},"extra":{"ik":{"left":{"reach":0},"right":{"reach":0}},"subject":"giant + the stalk he hugs, above the Gold cloud deck"}}
+T14 gate PASS {"gate":{"vis":{"coverage":0.893,"unoccluded":0.915,"min":0.25,"pass":true},"clear":{"min":">4","pass":true},"shadow":{"share":0.502,"min":0.08,"pass":true},"pass":true},"extra":{"shadowOnly":true}}
+rendered 14 of 14 gates pass 14

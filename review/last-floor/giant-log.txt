@@ -6,10 +6,11 @@ GIANT eyes high-poly.mhclo
 GIANT eyebrows eyebrow001.mhclo
 GIANT eyelashes eyelashes02.mhclo
 GIANT hair short02.mhclo
+GIANT clothes male_casualsuit01.mhclo
 GIANT rig default: 163 bones {'fingers': 30, 'jaw': 1, 'eyes': 2, 'lids/face': 40}
 GIANT variants {"faceA": ["cheek/l-cheek-volume-incr.target.gz", "cheek/r-cheek-volume-incr.target.gz", "eyebrows/eyebrows-trans-down.target.gz", "nose/nose-point-width-incr.target.gz"], "faceB": ["head/head-scale-vert-incr.target.gz", "eyebrows/eyebrows-angle-down.target.gz", "nose/nose-scale-vert-incr.target.gz", "chin/chin-height-incr.target.gz", "mouth/mouth-angles-down.target.gz"], "faceC": ["head/head-scale-horiz-incr.target.gz", "nose/nose-scale-horiz-incr.target.gz", "mouth/mouth-scale-horiz-incr.target.gz", "chin/chin-width-incr.target.gz", "cheek/l-cheek-bones-decr.target.gz"]}
-GIANT baked: 13380 body verts, morphs ['faceA', 'faceB', 'faceC']
-GIANT beard 6 shells, 236 verts
-GIANT look remapped eyebrow001.png, eyelashes02.png, old_lightskinned_male_diffuse.png, short02_diffuse.png
-GIANT exported assets/creatures/giant/giant.glb 4282048 bytes
+GIANT baked: 10086 body verts, morphs ['faceA', 'faceB', 'faceC']
+GIANT beard 6 shells, 461 verts
+GIANT look remapped brown_eye.png, eyebrow001.png, eyelashes02.png, male_casualsuit01_ao.png, male_casualsuit01_diffuse.png, old_lightskinned_male_diffuse.png, short02_diffuse.png
+GIANT exported assets/creatures/giant/giant.glb 7485824 bytes
 GIANT PASS []

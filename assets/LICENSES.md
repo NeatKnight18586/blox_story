@@ -108,6 +108,8 @@ MPFB 2.0.18 (code GPL-3.0, not shipped; its data = CC0 1.0, LICENSE.ASSETS.md); 
 | eyelashes material | `eyelashes/eyelashes02/eyelashes02.mhmat` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
 | hair | `hair/short02/short02.mhclo` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
 | hair material | `hair/short02/short02.mhmat` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
+| clothes | `clothes/male_casualsuit01/male_casualsuit01.mhclo` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
+| clothes material | `clothes/male_casualsuit01/male_casualsuit01.mhmat` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
 | rig | `rig.default.json` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
 | target faceA | `l-cheek-volume-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
 | target faceA | `r-cheek-volume-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |

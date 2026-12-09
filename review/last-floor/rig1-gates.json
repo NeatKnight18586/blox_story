@@ -258,78 +258,402 @@
   {
    "id": "T6",
    "title": "face faceA, sun beside the camera",
-   "skipped": "missing: giant",
    "gate": {
-    "pass": false
+    "vis": {
+     "coverage": 0.834,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "variant": "faceA",
+    "sunFromCamDeg": 35
+   },
+   "cam": [
+    -335.5,
+    299.3,
+    219.3
+   ],
+   "look": {
+    "luma": 0.593,
+    "rms_contrast": 0.122,
+    "tonal_range": 0.396,
+    "colourfulness": 18.825,
+    "saturation": 0.102,
+    "detail": 115.223,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false
    }
   },
   {
    "id": "T7",
    "title": "face faceA, sun side / behind",
-   "skipped": "missing: giant",
    "gate": {
-    "pass": false
+    "vis": {
+     "coverage": 0.834,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "variant": "faceA",
+    "sunFromCamDeg": 115
+   },
+   "cam": [
+    -406.4,
+    299.3,
+    137
+   ],
+   "look": {
+    "luma": 0.486,
+    "rms_contrast": 0.128,
+    "tonal_range": 0.396,
+    "colourfulness": 18.586,
+    "saturation": 0.138,
+    "detail": 94.914,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false
    }
   },
   {
    "id": "T8",
    "title": "face faceB, sun beside the camera",
-   "skipped": "missing: giant",
    "gate": {
-    "pass": false
+    "vis": {
+     "coverage": 0.836,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "variant": "faceB",
+    "sunFromCamDeg": 35
+   },
+   "cam": [
+    -335.5,
+    299.3,
+    219.3
+   ],
+   "look": {
+    "luma": 0.594,
+    "rms_contrast": 0.123,
+    "tonal_range": 0.392,
+    "colourfulness": 18.793,
+    "saturation": 0.102,
+    "detail": 119.851,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false
    }
   },
   {
    "id": "T9",
    "title": "face faceB, sun side / behind",
-   "skipped": "missing: giant",
    "gate": {
-    "pass": false
+    "vis": {
+     "coverage": 0.836,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "variant": "faceB",
+    "sunFromCamDeg": 115
+   },
+   "cam": [
+    -406.4,
+    299.3,
+    137
+   ],
+   "look": {
+    "luma": 0.486,
+    "rms_contrast": 0.129,
+    "tonal_range": 0.396,
+    "colourfulness": 18.56,
+    "saturation": 0.137,
+    "detail": 102.614,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false
    }
   },
   {
    "id": "T10",
    "title": "face faceC, sun beside the camera",
-   "skipped": "missing: giant",
    "gate": {
-    "pass": false
+    "vis": {
+     "coverage": 0.853,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "variant": "faceC",
+    "sunFromCamDeg": 35
+   },
+   "cam": [
+    -335.5,
+    299.3,
+    219.3
+   ],
+   "look": {
+    "luma": 0.594,
+    "rms_contrast": 0.123,
+    "tonal_range": 0.396,
+    "colourfulness": 18.421,
+    "saturation": 0.1,
+    "detail": 126.266,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false
    }
   },
   {
    "id": "T11",
    "title": "face faceC, sun side / behind",
-   "skipped": "missing: giant",
    "gate": {
-    "pass": false
+    "vis": {
+     "coverage": 0.853,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "variant": "faceC",
+    "sunFromCamDeg": 115
+   },
+   "cam": [
+    -406.4,
+    299.3,
+    137
+   ],
+   "look": {
+    "luma": 0.48,
+    "rms_contrast": 0.128,
+    "tonal_range": 0.396,
+    "colourfulness": 18.023,
+    "saturation": 0.136,
+    "detail": 102.308,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false
    }
   },
   {
    "id": "T12",
    "title": "open hand holding the hero",
-   "skipped": "missing: giant",
    "gate": {
-    "pass": false
+    "vis": {
+     "coverage": 0.025,
+     "unoccluded": 0.999,
+     "min": 0.02,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.025,
+     "unoccluded": 0.999,
+     "min": 0,
+     "pass": true
+    },
+    "group": {
+     "coverage": 0.561,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "palm": 32.46,
+    "kid": 5.2,
+    "ratio": 6.24,
+    "need": 6,
+    "pass": true,
+    "palmUp": 0.96,
+    "onSkin": true
+   },
+   "cam": [
+    -22.8,
+    211.2,
+    68
+   ],
+   "look": {
+    "luma": 0.67,
+    "rms_contrast": 0.14,
+    "tonal_range": 0.298,
+    "colourfulness": 22.876,
+    "saturation": 0.133,
+    "detail": 102.559,
+    "v1": {
+     "luma": false,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false
    }
   },
   {
    "id": "T13",
    "title": "the giant hugging the stalk (row 37)",
-   "skipped": "missing: giant",
    "gate": {
-    "pass": false
+    "vis": {
+     "coverage": 0.33,
+     "unoccluded": 0.967,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.001,
+     "unoccluded": 1,
+     "min": 0,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "ik": {
+     "left": {
+      "reach": 0
+     },
+     "right": {
+      "reach": 0
+     }
+    },
+    "subject": "giant + the stalk he hugs, above the Gold cloud deck"
+   },
+   "cam": [
+    150,
+    958,
+    226.4
+   ],
+   "look": {
+    "luma": 0.521,
+    "rms_contrast": 0.171,
+    "tonal_range": 0.569,
+    "colourfulness": 23.444,
+    "saturation": 0.139,
+    "detail": 221.963,
+    "v1": {
+     "luma": true,
+     "rms_contrast": true,
+     "colourfulness": false
+    },
+    "v1pass": false
    }
   },
   {
    "id": "T14",
    "title": "the giant's shadow across a cloud tier",
-   "skipped": "missing: giant",
    "gate": {
-    "pass": false
+    "vis": {
+     "coverage": 0.893,
+     "unoccluded": 0.915,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "shadow": {
+     "share": 0.502,
+     "min": 0.08,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "shadowOnly": true
+   },
+   "cam": [
+    -67.2,
+    1274,
+    -26.7
+   ],
+   "look": {
+    "luma": 0.615,
+    "rms_contrast": 0.222,
+    "tonal_range": 0.729,
+    "colourfulness": 16.76,
+    "saturation": 0.107,
+    "detail": 167.852,
+    "v1": {
+     "luma": true,
+     "rms_contrast": true,
+     "colourfulness": false
+    },
+    "v1pass": false
    }
   }
  ],
  "errors": [],
- "loadSeconds": 3.369,
+ "loadSeconds": 5.242,
  "info": {
   "hdri": {
    "id": "kloofendal_48d_partly_cloudy_puresky",
@@ -345,10 +669,34 @@
    "hat": 6413944746,
    "fit": true
   },
+  "giant": {
+   "raw": 1.7945,
+   "scale": 183.896,
+   "meshes": [
+    "giant_beard_0",
+    "giant_beard_1",
+    "giant_beard_2",
+    "giant_beard_3",
+    "giant_beard_4",
+    "giant_beard_5",
+    "giant_body",
+    "giant_clothes",
+    "giant_eyebrows",
+    "giant_eyelashes",
+    "giant_eyes",
+    "giant_hair"
+   ],
+   "morphs": [
+    "faceA",
+    "faceB",
+    "faceC"
+   ],
+   "wrapPatched": true
+  },
   "have": {
    "stalk": true,
    "hero": true,
-   "giant": false
+   "giant": true
   },
   "sun": {
    "el": 47.98828125,
@@ -356,9 +704,7 @@
    "exposure": 1
   }
  },
- "fixtureErrors": [
-  "giant: assets/creatures/giant/giant.glb: giant: bones missing in the GLB: hand.L, hand.R"
- ],
+ "fixtureErrors": [],
  "titles": {
   "T1": "stalk lean 0\u00b0",
   "T2": "stalk lean 4\u00b0",
@@ -375,8 +721,8 @@
   "T13": "the giant hugging the stalk (row 37)",
   "T14": "the giant's shadow across a cloud tier"
  },
- "rendered": 5,
- "gatesPass": 5,
+ "rendered": 14,
+ "gatesPass": 14,
  "look": {
   "v1Bands": {
    "luma": [
@@ -393,6 +739,6 @@
    ]
   },
   "tilesV1Pass": 0,
-  "tilesMeasured": 5
+  "tilesMeasured": 14
  }
 }

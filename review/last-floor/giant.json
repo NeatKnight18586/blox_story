@@ -58,6 +58,18 @@
    "cc0": true
   },
   {
+   "kind": "clothes",
+   "file": "clothes/male_casualsuit01/male_casualsuit01.mhclo",
+   "license": "CC0 1.0 (makehuman_system_assets_cc0 pack)",
+   "cc0": true
+  },
+  {
+   "kind": "clothes material",
+   "file": "clothes/male_casualsuit01/male_casualsuit01.mhmat",
+   "license": "CC0 1.0 (makehuman_system_assets_cc0 pack)",
+   "cc0": true
+  },
+  {
    "kind": "rig",
    "file": "rig.default.json",
    "license": "CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md)",
@@ -158,12 +170,13 @@
   "eyebrows eyebrow001.mhclo",
   "eyelashes eyelashes02.mhclo",
   "hair short02.mhclo",
+  "clothes male_casualsuit01.mhclo",
   "rig default: 163 bones {'fingers': 30, 'jaw': 1, 'eyes': 2, 'lids/face': 40}",
   "variants {\"faceA\": [\"cheek/l-cheek-volume-incr.target.gz\", \"cheek/r-cheek-volume-incr.target.gz\", \"eyebrows/eyebrows-trans-down.target.gz\", \"nose/nose-point-width-incr.target.gz\"], \"faceB\": [\"head/head-scale-vert-incr.target.gz\", \"eyebrows/eyebrows-angle-down.target.gz\", \"nose/nose-scale-vert-incr.target.gz\", \"chin/chin-height-incr.target.gz\", \"mouth/mouth-angles-down.target.gz\"], \"faceC\": [\"head/head-scale-horiz-incr.target.gz\", \"nose/nose-scale-horiz-incr.target.gz\", \"mouth/mouth-scale-horiz-incr.target.gz\", \"chin/chin-width-incr.target.gz\", \"cheek/l-cheek-bones-decr.target.gz\"]}",
-  "baked: 13380 body verts, morphs ['faceA', 'faceB', 'faceC']",
-  "beard 6 shells, 236 verts",
-  "look remapped eyebrow001.png, eyelashes02.png, old_lightskinned_male_diffuse.png, short02_diffuse.png",
-  "exported assets/creatures/giant/giant.glb 4282048 bytes"
+  "baked: 10086 body verts, morphs ['faceA', 'faceB', 'faceC']",
+  "beard 6 shells, 461 verts",
+  "look remapped brown_eye.png, eyebrow001.png, eyelashes02.png, male_casualsuit01_ao.png, male_casualsuit01_diffuse.png, old_lightskinned_male_diffuse.png, short02_diffuse.png",
+  "exported assets/creatures/giant/giant.glb 7485824 bytes"
  ],
  "mpfb": "2.0.18",
  "mpfbLicenseFile": "/home/runner/work/blox_story/blox_story/renders/cache/rig1/mpfb-LICENSE.ASSETS-2.0.18.md",
@@ -245,6 +258,28 @@
    "short02.mhclo",
    "short03.mhclo",
    "short04.mhclo"
+  ],
+  "clothes": [
+   "fedora01.mhclo",
+   "fedora_cocked.mhclo",
+   "female_casualsuit01.mhclo",
+   "female_casualsuit02.mhclo",
+   "female_elegantsuit01.mhclo",
+   "female_sportsuit01.mhclo",
+   "male_casualsuit01.mhclo",
+   "male_casualsuit02.mhclo",
+   "male_casualsuit03.mhclo",
+   "male_casualsuit04.mhclo",
+   "male_casualsuit05.mhclo",
+   "male_casualsuit06.mhclo",
+   "male_elegantsuit01.mhclo",
+   "male_worksuit01.mhclo",
+   "shoes01.mhclo",
+   "shoes02.mhclo",
+   "shoes03.mhclo",
+   "shoes04.mhclo",
+   "shoes05.mhclo",
+   "shoes06.mhclo"
   ]
  },
  "bones": 163,
@@ -330,7 +365,18 @@
    "maxDelta": 0.00664
   }
  },
+ "masks": [
+  [
+   "body",
+   false
+  ],
+  [
+   "Delete.male_casualsuit01",
+   true
+  ]
+ ],
  "vertexGroups": [
+  "Delete.male_casualsuit01",
   "HelperGeometry",
   "JointCubes",
   "Left",
@@ -389,36 +435,44 @@
   "helper-r-eyelashes-1",
   "helper-r-eyelashes-2",
   "helper-skirt",
-  "helper-tights",
-  "helper-tongue"
+  "helper-tights"
  ],
+ "skinHiddenUnderClothes": 8260,
  "beard": {
-  "verts": 236,
-  "headH": 0.2278
+  "verts": 461,
+  "F": 0.0787,
+  "mouthz": 1.5599,
+  "chinz": 1.5195,
+  "eyez": 1.6386,
+  "jawTailOk": true
  },
  "images": [
+  "brown_eye.png",
   "eyebrow001.png",
   "eyelashes02.png",
+  "male_casualsuit01_ao.png",
+  "male_casualsuit01_diffuse.png",
   "old_lightskinned_male_diffuse.png",
   "short02_diffuse.png"
  ],
  "glb": {
   "path": "assets/creatures/giant/giant.glb",
-  "bytes": 4282048
+  "bytes": 7485824
  },
  "height_m": 1.754,
  "triangles": {
-  "giant_body": 26756,
+  "giant_body": 20028,
   "giant_eyes": 2040,
   "giant_eyebrows": 192,
   "giant_eyelashes": 368,
   "giant_hair": 3344,
-  "giant_beard_0": 356,
-  "giant_beard_1": 356,
-  "giant_beard_2": 356,
-  "giant_beard_3": 356,
-  "giant_beard_4": 356,
-  "giant_beard_5": 356
+  "giant_clothes": 16672,
+  "giant_beard_0": 672,
+  "giant_beard_1": 672,
+  "giant_beard_2": 672,
+  "giant_beard_3": 672,
+  "giant_beard_4": 672,
+  "giant_beard_5": 672
  },
  "pass": true
 }
