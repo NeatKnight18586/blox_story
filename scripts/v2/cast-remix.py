@@ -224,13 +224,15 @@ cwp = os.path.join(A.cache, 'crewwear.json')
 if os.path.exists(cwp): CW = [r for r in json.load(open(cwp)).get('items', []) if r.get('ok')]
 else: NOTES.append('crew: no crewwear catalog search in the cache (roblox-fetch.js --crewwear): every crew head / top is MISSING')
 HEADS, TOPS, REJ = {k: [] for k in ('bandana', 'headscarf', 'knitcap', 'sailorcap', 'hair', 'plainhat')}, {'vest': [], 'striped': [], 'work': []}, []
+CWX = {x['id']: x['why'] for x in M.get('crewwear', {}).get('exclude', [])}; RS_MAX = M.get('crewwear', {}).get('accentRedShare', .12)   # owner-sheet evidence (ids + why) and the small-accent red limit
 for r in CW:
     d = item_digest(r['id']); nm = r.get('name') or ''
+    if r['id'] in CWX: REJ.append((r['id'], nm, 'excluded: ' + CWX[r['id']])); continue
     if not d: REJ.append((r['id'], nm, 'no digest')); continue
     if r['cat'] in ('hat', 'hair-accessory'):
         if NOT_CREW_HEAD.search(nm) or BIG_HAT.search(nm): REJ.append((r['id'], nm, 'captain / skull / big hat (the captain is the only one)')); continue
         rs = red_share_crew(d.get('tex'))
-        if rs > .12: REJ.append((r['id'], nm, 'red / coral %.0f%%' % (100 * rs))); continue
+        if rs > RS_MAX: REJ.append((r['id'], nm, 'red / coral %.0f%%' % (100 * rs))); continue
         sz = acc_size(d); kind = next((k for k, rx in KIND if rx.search(nm)), None)
         if kind is None: kind = 'hair' if (r['cat'] == 'hair-accessory' or HAIR_WORDS.search(nm)) and not HAT_WORDS.search(nm) else 'plainhat'
         if kind == 'plainhat' and sz and max(sz[0], sz[2]) > 2.6: REJ.append((r['id'], nm, 'brim wider than 2.6 studs (not a small plain hat)')); continue
@@ -239,7 +241,7 @@ for r in CW:
         if COAT.search(nm): REJ.append((r['id'], nm, 'coat')); continue
         m = measure(d.get('tex'), TORSO); rs = red_share_crew(d.get('tex'))
         if not m or not m.get('hex') or m['opaque'] < .45: REJ.append((r['id'], nm, 'template not opaque on the torso')); continue
-        if rs > .12 or is_red_crew(m['hex']): REJ.append((r['id'], nm, 'red / coral (%s, %.0f%%)' % (m['hex'], 100 * rs))); continue
+        if rs > RS_MAX or is_red_crew(m['hex']): REJ.append((r['id'], nm, 'red / coral (%s, %.0f%%)' % (m['hex'], 100 * rs))); continue
         if m['sat'] > .6: REJ.append((r['id'], nm, 'too saturated %.2f (calm palette)' % m['sat'])); continue
         kind = next((k for k, rx in TOP_KIND if rx.search(nm)), 'work'); TOPS[kind].append({'id': r['id'], 'name': nm, 'kind': kind, 'hex': m['hex'], 'n': r.get('n'), 'src': 'catalog'})
 for mid, a in hairP: HEADS['hair'].append({'id': a['key'], 'name': a['name'], 'kind': 'hair', 'n': None, 'from': mid})
@@ -258,11 +260,11 @@ for i, k in enumerate(PLAN):
     if h is None and k == 'plainhat': h = next((x for kk in REFILL for x in [take(kk)] if x), None)   # a missing plain hat is replaced by a non-hat head, never a third plain hat
     if h: heads_used.add(h['id'])
     head_of[i] = h
-TPLAN = ['vest', 'striped', 'work'] * 4
+TPLAN = ['vest', 'striped', 'work'] * 4; MAX_STRIPED = M.get('crewwear', {}).get('maxStriped', 4)
 tops_n, top_of = {}, {}
 for i, k in enumerate(TPLAN):
     order = [k] + [x for x in ('vest', 'striped', 'work') if x != k]
-    cand_ = [t for kk in order for t in TOPS[kk]]; cand_.sort(key=lambda t: (tops_n.get(t['id'], 0), order.index(t['kind'])))
+    cand_ = [t for kk in order for t in TOPS[kk] if kk != 'striped' or sum(1 for q in top_of.values() if q and q['kind'] == 'striped') < MAX_STRIPED]; cand_.sort(key=lambda t: (tops_n.get(t['id'], 0), order.index(t['kind'])))
     t = cand_[0] if cand_ and tops_n.get(cand_[0]['id'], 0) < 2 else None
     if t: tops_n[t['id']] = tops_n.get(t['id'], 0) + 1
     top_of[i] = t

@@ -1167,7 +1167,13 @@
    "work shirt",
    "rolled sleeves shirt",
    "plain shirt",
-   "flannel shirt"
+   "flannel shirt",
+   "waistcoat",
+   "brown vest",
+   "leather vest",
+   "denim shirt",
+   "canvas shirt",
+   "grey shirt"
   ],
   "perKeyword": 8,
   "maxTris": 6000,
@@ -1225,6 +1231,34 @@
    "rainbow",
    "neon",
    "glow"
-  ]
+  ],
+  "exclude": [
+   {
+    "id": 18573672534,
+    "why": "CAST-4 run 48230037893 lineup-c: a hood that covers the brows / eyes (face_visible FAIL)"
+   },
+   {
+    "id": 98761489652035,
+    "why": "CAST-4 run 48230037893 lineup-c: a face mask over the nose and mouth (face_visible FAIL)"
+   },
+   {
+    "id": 127934006730183,
+    "why": "CAST-4 run 48230037893 lineup-c: loud pink logo cap (calm palette)"
+   },
+   {
+    "id": 130598094970429,
+    "why": "CAST-4 run 48230037893 lineup-c: red neckerchief bow (no red on the crew)"
+   },
+   {
+    "id": 404438091,
+    "why": "CAST-4 run 48230037893 lineup-c: red neckerchief bow (no red on the crew)"
+   },
+   {
+    "id": 95545998207810,
+    "why": "CAST-4 run 48230037893 lineup-c: red brand logo print"
+   }
+  ],
+  "maxStriped": 4,
+  "accentRedShare": 0.04
  }
 }

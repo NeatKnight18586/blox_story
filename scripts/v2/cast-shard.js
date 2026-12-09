@@ -18,7 +18,7 @@ const PR = ['HERO', 'SISTER', 'KNOTMASTER'], isPr = id => PR.includes(id);
 // >= 90 % unoccluded by rays through the silhouette pixels, clearance), the best kept, every number reported (shard.json `vis` -> the join's visibility gate). Characters stand on OPEN deck spots (seaCast.open:
 // a clear 3 x 3 stud footprint). `clear` (the old single sight-line push) is not used: the gate replaces it.
 const SCALE = {HERO: 1, SISTER: .85, KNOTMASTER: 1.08};
-const cam = (id, kind, o = {}) => { const k = SLOTS.indexOf(id), pr = isPr(id), sc = SCALE[id] ?? 1, c = {on: 'crew', k, light: 'dusk', azOff: 55, id: o.id, gate: {subjects: [k], rule: 'principal', n: 4}};
+const cam = (id, kind, o = {}) => { const k = SLOTS.indexOf(id), pr = isPr(id), sc = SCALE[id] ?? 1, c = {on: 'crew', k, light: 'dusk', azOff: 55, id: o.id, gate: {subjects: [k], rule: 'principal', n: pr ? 8 : 4}};   // CAST-4: principals get 8 candidate cameras (the sister's 3/4 had none 2 studs clear among 4)
   if (kind === 'front') return pr ? {...c, yaw: 180, dist: 11.5 * sc, el: 5, up: 3.3 * sc, fov: 38, turn: 0} : {...c, yaw: 180, dist: 9, el: 4, up: 3.5, fov: 36, turn: 0};
   if (kind === 'q34') return pr ? {...c, yaw: 180, dist: 11.5 * sc, el: 6, up: 3.3 * sc, fov: 38, turn: -38} : {...c, yaw: 180, dist: 9, el: 5, up: 3.5, fov: 36, turn: -38};
   return {...c, yaw: 180, dist: 5.6 * sc, el: 3, up: 4.6 * sc, fov: 28, turn: -10}; };   // face close-up
@@ -27,9 +27,9 @@ const FR = [];
 const CAPPOSE = {front: 'stand', q34: 'hatTip', face: 'stand'}, SC = (x = {}) => ({kit: 'store6', strict: true, open: true, yaw: 180, ...x});
 for (const id of SLOTS) for (const kind of ['front', 'q34', 'face']) FR.push({id: `L_${id}_${kind}`, char: id, frame: 20, spec: spec({seaCast: SC({only: [id], ...(id === 'KNOTMASTER' ? {poses: {KNOTMASTER: CAPPOSE[kind]}} : {})}), fleet: {cam: cam(id, kind, {id: `L_${id}_${kind}`})}})});
 // CAST-4 (owner): the captain's lean pose is DROPPED (no lean frame)
-// phone-390: hero + sister + captain in a tight depth-staggered trio (sister in front), centred on the sister
+// phone-390: hero + sister + captain side by side on one line (CAST-4: nobody covers anyone; the staggered trio hid the hero behind the sister), centred on the sister
 const GK = PR.map(i => SLOTS.indexOf(i));
-FR.push({id: 'L_GROUP_phone', char: 'GROUP', frame: 20, size: [390, 693], spec: spec({seaCast: SC({only: PR, group: PR, groupOffsets: [[-1.9, .7], [0, -.6], [1.9, .7]]}), fleet: {cam: {on: 'crew', k: SLOTS.indexOf('SISTER'), yaw: 180, dist: 15, el: 5, up: 2.9, fov: 38, light: 'dusk', azOff: 55, turn: 0, id: 'L_GROUP_phone', gate: {subjects: GK, rule: 'principal', n: 6, each: true}}}})});
+FR.push({id: 'L_GROUP_phone', char: 'GROUP', frame: 20, size: [390, 693], spec: spec({seaCast: SC({only: PR, group: PR, groupOffsets: [[-2.8, 0], [0, 0], [2.8, 0]]}), fleet: {cam: {on: 'crew', k: SLOTS.indexOf('SISTER'), yaw: 180, dist: 15, el: 5, up: 2.9, fov: 38, light: 'dusk', azOff: 55, turn: 0, id: 'L_GROUP_phone', gate: {subjects: GK, rule: 'principal', n: 6, each: true}}}})});
 // the whole cast (a wide: 8 % of the frame, the crowd / fleet rule)
 FR.push({id: 'L_ALL_wide', char: 'ALL', frame: 20, spec: spec({seaCast: SC({}), fleet: {cam: {on: 'crew', k: 0, up: 2, dist: 36, el: 22, yaw: 200, fov: 44, light: 'dusk', azOff: 55, turn: 0, id: 'L_ALL_wide', gate: {subjects: SLOTS.map((_, i) => i), rule: 'wide', n: 6}}}})});
 // B) SOURCES: every imported Creator Store model AS-IS (cast/searope.json SOURCES = its whole recipe, written by cast-remix.py), front + 3/4, through the fixture (?pack=0, strict)
