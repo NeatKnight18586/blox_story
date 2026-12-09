@@ -23,6 +23,13 @@ Many thick stems twisted around each other (owner picture; references are real p
 - A few thin stems peel off and rejoin; small tendrils carry the leaves. Gaps between stems show depth (dark crevices).
 - lean / sway / bend / straighten act on the SPINE only, so every stem follows (clues C1, C3 unchanged).
 
+## RIG-2 DECISIONS (Mark, 2026-12-09)
+- FACE: **A** (broad nose, spade beard; T10). B and C retired.
+- HERO: the **red bear beanie** hero for this episode (owner-approved exception to the style-locked hero), loaded through the golden hero path WITH the Face Pack (`loadFacePack`, `--facepack`). Same face system as the locked hero; only the hat/hair items differ.
+- V1 BANDS: on look-dev sheets V1 is a GUIDE (numbers shown, never blocks); on episode frames it stays a GATE. Reason: golden G1/G2 also miss V1 on sky-heavy tiles (RIG-2 part 4).
+- BEANSTALK v3: "exactly like my picture": a NATURAL, IRREGULAR tangle of many thick stems, NOT a neat braid. Stems vary a lot in thickness, wander, knot, loop out and back in, split and merge, some hang loose; gnarled, mossy, dark crevices, leaves on tendrils. In the hook wide it fills about 1/3 of the frame width, with stems clearly separate. Scale: colossal (Roots town at its base looks small). References: real strangler figs, wisteria, banyan aerial roots; the owner's picture as mood only (no film frame matching).
+- STILL OPEN from RIG-2 (to fix in RIG-3): tunic missing in close/hug poses (bare torso; floating blue trouser pieces), body take B = A, shadow tile, faint fog, grey cloud tiers look like lumps, bare sand ground.
+
 ## A. Beanstalk → REUSE THE KRAKEN ARM RIG (recommended)
 - **What:** stand one kraken tentacle up and dress it as a plant. `parts/kraken.js` already sweeps a cross-section along the 17-bone chain from "Octopus rig" by Dirk.z (CC-BY-4.0, already in `assets/creatures/octopus_rig`, already credited). The kraken itself is not reused: no suckers, no eye, no skin.
 - **Why it fits the story:** the kit's motion params are the story's clues.
