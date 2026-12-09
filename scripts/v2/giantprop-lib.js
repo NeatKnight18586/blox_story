@@ -33,9 +33,9 @@ export function summarise(rest, idle) {
   const ua = ext('upperArm', 'upperhandL', 'armL'), th = ext('thigh', 'leg1L', 'leg2L'), sn = ext('shin', 'leg2L', 'footL'), hand = ext('hand', 'armL', 'indexf1L');
   const foot = box(pick(rest.byBone, REGIONS.foot)), footL = foot.size[2];   // the golem faces +z
   const hipJ = (B.hipL[1] + B.hipR[1]) / 2 - floor;
-  let reach = null; if (idle) { const fl = feet(idle.byBone), tips = box([...pick(idle.byBone, REGIONS.hand), ...pick(idle.byBone, REGIONS.handR)]); reach = tips.min[1] - fl; }
+  let reach = null, idleFloor = null; if (idle) { const fl = feet(idle.byBone), tips = box([...pick(idle.byBone, REGIONS.hand), ...pick(idle.byBone, REGIONS.handR)]); reach = tips.min[1] - fl; idleFloor = fl; }
   return {h, H, floor, skullTop: head.max[1], shoulderTop: sh.max[1], headW: head.size[0], shoulderW: sh.size[0], hipW: hips.size[0], chestD: chest.size[2], hipD: hips.size[2],
-    hipJ, upperArmT: ua.thick, thighT: th.thick, shinT: sn.thick, handL: hand.along, handW: hand.wide, footL, reach};
+    hipJ, upperArmT: ua.thick, thighT: th.thick, shinT: sn.thick, handL: hand.along, handW: hand.wide, footL, reach, idleFloor};
 }
 const r3 = v => v === null ? null : +v.toFixed(3);
 export function check(s) {

@@ -14,6 +14,7 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? proces
 const OUT = arg('--out', 'renders/sunset-giant'), ONLY = arg('--only', null)?.split(','), DIR = 'stories/sunset-game/lookdev';
 mkdirSync(OUT, {recursive: true}); mkdirSync(DIR, {recursive: true}); mkdirSync('review/sunset-giant', {recursive: true});
 
+const RULER = arg('--ruler', null)?.split(',').map(Number);   // look-dev 4: --ruler h,floor,top (model units: head height, idle floor, rest top) → per A tile the screen y of every head-unit line (model sheet)
 const STANDIN = process.argv.includes('--standin'), MASKS = process.argv.includes('--masks');   // --masks: write <tile>.masks.json/.png for scripts/v2/giantread.py   // LOCAL CODE TESTS ONLY (LESSONS 5): procedural granite + pines; the sheet refuses these tiles
 const base = {slug: 'sunset-giant-lookdev2', fps: 24, format: 6, acting: 6, rig: 'r6', twos: false, faceLife: true, labels: false, world: 'stories/sunset-game/world.js',
   cues: 'engine/fixtures/acting6/cues.json', post: 'cine', grade: 'clear', look4: 'blueHour', look: 'blueHour'};
@@ -25,8 +26,8 @@ const shot = (id, c, extra = {}) => ({id, frames: 24, duration: 1, size: 'ws', m
 const S = 8, TT = [['A1-front', 0], ['A2-34', 40], ['A3-side', 90], ['A4-back', 180]];
 const stage = {...base, note: 'Sunset Giant look-dev 3 A (turntable, plain blue-hour sky) + B (faces, cool key 45 deg + 30 % fill): giantStage blue hour, giant scale 8.', location: 'giantStage', skyDist: 760, cast: {}, clouds: false,
   giant: {scale: S, at: [0, 0, 0], anim: 'idle', t0: 1.2, face: 'neutral', faceLight: {color: '#d6e6ff', i: 5, el: 45, az: 0, fill: .3}},
-  shots: [...TT.map(([id]) => shot(id, cam([0, 24, id === 'A3-side' ? +(arg('--a3d', 128)) : 150], [0, 23, 0], 34))),   // look-dev 3: A3 side moved in until share >= .25
-    ...['B1-neutral', 'B2-tired', 'B3-kind'].map(id => shot(id, cam([12, 28.5, 72], [0, 30.2, 17.7], 30), {size: 'ws'}))],
+  shots: [...TT.map(([id]) => shot(id, cam([0, 24, id === 'A3-side' ? +(arg('--a3d', 145)) : +(arg('--ad', 200))], [0, 22, 0], 34))),   // look-dev 4: pulled back for the wider top-heavy Giant (was 150 / A3 128)
+    ...['B1-neutral', 'B2-tired', 'B3-kind'].map(id => shot(id, cam(JSON.parse(arg('--bcam', '[7.6, 28.4, 51]')), [0, 29.0, 16.3], 30), {size: 'ws'}))],   // look-dev 4: B re-framed on the smaller head (eye ~ (0, 29.2, 16.3)); was [12, 28.5, 72] -> [0, 30.2, 17.7]
   worldState: {giantYaw: [...TT.map(([, y], i) => [i + .01, y]), [4.01, 0]], giantFace: [[0, 'neutral'], [4.01, 'neutral'], [5.01, 'tired'], [6.01, 'kind']], giantT: [[0, 1.2]]}};
 
 // C: FRAME 0 — camera LOW in the snowy festival plaza looking UP; the Giant RISING behind the ridge ~1000 studs out, hands gripping two
@@ -39,7 +40,7 @@ const at = (d, o, y = 0) => W3(o3(d, o, y)), STREET = W3([0, 0, 6]);
 const yawTo = (from, to) => +(Math.atan2(to[0] - from[0], to[2] - from[2]) * 180 / Math.PI).toFixed(1);   // rotation.y that turns +z toward `to`
 const off = p => [+(p[0] - STREET[0]).toFixed(2), 0, +(p[2] - STREET[2]).toFixed(2)];
 const tan = d => Math.tan(d * Math.PI / 180);
-const PITCH = 13, FOV = 60, DG = +(arg('--dg', 760)), E_TOP = +(arg('--etop', 34)), E_RIDGE = +(arg('--eridge', 17.5)), CUT = +(arg('--cut', 3.0)), TOP = 6.0;   // degrees above horizontal; model y of the ridge cut / peak tops
+const PITCH = +(arg("--pitch", 13)), FOV = 60, DG = +(arg('--dg', 760)), E_TOP = +(arg('--etop', 34)), E_RIDGE = +(arg('--eridge', 17.5)), CUT = +(arg('--cut', 3.0)), TOP = 6.0;   // degrees above horizontal; model y of the ridge cut / peak tops
 const GS_ = +((tan(E_TOP) - tan(E_RIDGE)) * DG / (TOP - CUT)).toFixed(2), GY = +(C0[1] + DG * tan(E_TOP) - TOP * GS_).toFixed(1);   // giant scale + root height
 const GROOT = at(DG, 0), RIDGE_D = +(arg('--dr', 520)), ridgeH = d => C0[1] + d * tan(E_RIDGE);   // ridge peak height so its top sits on the E_RIDGE line
 const RIDGE = [-1.25, -.9, -.55, -.2, .2, .55, .9, 1.25].map((u, i) => { const lat = u * RIDGE_D * tan(18), d = RIDGE_D + (i % 3 - 1) * 40, h = Math.round(ridgeH(d) * (1 + ((i * 37) % 7 - 3) * .03)); const p = at(d, lat); return {at: [p[0], p[2]], r: Math.round(h * .95), h, seed: 30 + i}; });
@@ -81,7 +82,7 @@ const server = await startServer(process.cwd()), browser = await launch(), gates
 try { for (const t of TILES) {
     if (t.spec !== cur) { await page?.close(); page = await browser.newPage(); const errs = []; page.on('pageerror', e => { errs.push(String(e).slice(0, 300)); if (process.env.IG_DEBUG) console.log('pageerror:', String(e).slice(0, 400)); }); page.on('console', m => { if (process.env.IG_DEBUG) console.log('console:', m.text().slice(0, 300)); });
       await page.goto(`${server.url}/engine/episode.html?spec=${encodeURIComponent(t.spec)}&aa=1${STANDIN ? '&standin=1' : ''}`); await page.waitForFunction(() => window.__episode, null, {timeout: +(process.env.IG_WAIT ?? 300000)}).catch(e => { throw Error(errs.join('\n') || e.message); }); cur = t.spec; }
-    const r = await page.evaluate(async ([f, W, H, subject, giantOnly, mk]) => { const E = window.__episode; E.renderFrame(f, W, H); const url = E.debug.renderer.domElement.toDataURL('image/png');
+    const r = await page.evaluate(async ([f, W, H, subject, giantOnly, mk, rl]) => { const E = window.__episode; E.renderFrame(f, W, H); const url = E.debug.renderer.domElement.toDataURL('image/png');
       const {scene, renderer, camera} = E.debug, T = await import('three');
       const inSet = (o, set) => { for (let p = o; p; p = p.parent) { if (set.includes(p.name)) return true; if (p.userData?.castName && set.includes('cast:' + p.userData.castName)) return true; } return false; };
       const heroRoot = subject.includes('cast:hero') ? (() => { let h = null; scene.traverse(o => { if (!h && (o.name === 'hero' || o.userData?.cast === 'hero' || o.userData?.name === 'hero')) h = o; }); return h; })() : null;
@@ -117,8 +118,11 @@ try { for (const t of TILES) {
           for (let i = 0; i < p.count; i++) { v3.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld).project(camera); const x = (v3.x + 1) / 2 * mw, y = (1 - v3.y) / 2 * mh; box[0] = Math.min(box[0], x); box[1] = Math.min(box[1], y); box[2] = Math.max(box[2], x); box[3] = Math.max(box[3], y); } });
         const tips = S?.birdTips?.() ?? null, birds = tips ? tips.map(([a, b]) => { const pa = a.clone().project(camera), pb = b.clone().project(camera); return {on: Math.abs(pa.x) < 1 && Math.abs(pa.y) < 1 && pa.z < 1, span: Math.hypot((pa.x - pb.x) / 2 * mw, (pa.y - pb.y) / 2 * mh)}; }).filter(b => b.on).map(b => +b.span.toFixed(2)) : null;
         masks = {size: [mw, mh], png: cv.toDataURL('image/png'), faceBox: box.map(v => +v.toFixed(1)), plaza: .3, birds}; mrt.dispose(); }
-      return {cam: camera.position.toArray().map(v => +v.toFixed(2)), dir: cd.toArray().map(v => +v.toFixed(2)), fov: camera.fov, url, aboveRidge, share: vis / (w * h), unoccluded: sil ? vis / sil : 0, clearance: clr, heroFound: !!heroRoot,
-        standIn: !!S?.standIn, eye: S?.giant.eyeWorld().toArray().map(v => +v.toFixed(1)) ?? null, eyeNdc: S ? S.giant.eyeWorld().project(camera).toArray().slice(0, 2).map(v => +v.toFixed(3)) : null, masks}; }, [t.frame, t.W, t.H, t.subject, t.giantOnly ?? null, MASKS]);
+      let ruler = null; if (rl && S?.giant) { const g = S.giant, [hh, fl, top] = rl, n = Math.ceil((top - fl) / hh - 1e-6), wv = new T.Vector3(); g.root.updateMatrixWorld(true); ruler = [];
+        for (let k = 0; k <= n; k++) { const y = fl + k * hh; wv.set(0, y, 0); g.root.localToWorld(wv); wv.project(camera); ruler.push([k, +((1 - wv.y) / 2 * H).toFixed(1)]); }
+        wv.set(0, top, 0); g.root.localToWorld(wv); wv.project(camera); ruler.push(['H', +((1 - wv.y) / 2 * H).toFixed(1), +((top - fl) / hh).toFixed(2)]); }
+      return {ruler, cam: camera.position.toArray().map(v => +v.toFixed(2)), dir: cd.toArray().map(v => +v.toFixed(2)), fov: camera.fov, url, aboveRidge, share: vis / (w * h), unoccluded: sil ? vis / sil : 0, clearance: clr, heroFound: !!heroRoot,
+        standIn: !!S?.standIn, eye: S?.giant.eyeWorld().toArray().map(v => +v.toFixed(1)) ?? null, eyeNdc: S ? S.giant.eyeWorld().project(camera).toArray().slice(0, 2).map(v => +v.toFixed(3)) : null, masks}; }, [t.frame, t.W, t.H, t.subject, t.giantOnly ?? null, MASKS, t.id[0] === 'A' ? RULER : null]);
     writeFileSync(`${OUT}/${t.id}.png`, Buffer.from(r.url.split(',')[1], 'base64')); delete r.url;
     if (r.masks) { writeFileSync(`${OUT}/${t.id}.masks.png`, Buffer.from(r.masks.png.split(',')[1], 'base64')); r.masks.png = `${t.id}.masks.png`; writeFileSync(`${OUT}/${t.id}.masks.json`, JSON.stringify(r.masks)); }
     delete r.masks;

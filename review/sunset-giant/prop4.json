@@ -238,7 +238,8 @@
    "P1": {
     "headsTall": 8.121
    },
-   "decision": "REVERTED"
+   "decision": "REVERTED",
+   "passed": 5
   },
   "R4-attempt2": {
    "P4": {
@@ -250,7 +251,76 @@
     "headsTall": 7.424,
     "pass": false
    },
-   "decision": "DROPPED"
+   "decision": "DROPPED",
+   "passed": 5,
+   "note": "P1 F, P2 P, P3 P, P4 F, P5 P, P6 P, P7 P"
+  },
+  "FINAL": {
+   "P1": {
+    "headsTall": 8.506,
+    "pass": true
+   },
+   "P2": {
+    "skullTop": 4.244,
+    "shoulderTop": 5.325,
+    "overH": -1.602,
+    "pass": true
+   },
+   "P3": {
+    "shoulderPerHead": 4.325,
+    "shoulderPerHip": 1.872,
+    "chestPerHip": 1.476,
+    "pass": true
+   },
+   "P4": {
+    "hipPerH": 0.462,
+    "legPerArm": 0.61,
+    "pass": false
+   },
+   "P5": {
+    "handL_h": 8.113,
+    "handW_h": 3.947,
+    "pass": true
+   },
+   "P6": {
+    "footL_h": 3.493,
+    "pass": true
+   },
+   "P7": {
+    "reachPerH": -0.388,
+    "pass": true
+   },
+   "passed": 6,
+   "raw": {
+    "h": 0.675,
+    "H": 5.742,
+    "floor": -0.416,
+    "skullTop": 4.244,
+    "shoulderTop": 5.325,
+    "headW": 0.869,
+    "shoulderW": 3.759,
+    "hipW": 2.008,
+    "chestD": 2.499,
+    "hipD": 1.693,
+    "hipJ": 2.654,
+    "upperArmT": 1.451,
+    "thighT": 0.662,
+    "shinT": 1.109,
+    "handL": 5.476,
+    "handW": 2.664,
+    "footL": 2.357,
+    "reach": -2.229,
+    "idleFloor": -0.196
+   }
+  },
+  "R5-attempt1": {
+   "decision": "DROPPED",
+   "note": "camera only: P1-P7 = R3",
+   "passed": 6,
+   "P1": {
+    "headsTall": 8.506,
+    "pass": true
+   }
   }
  }
 }
