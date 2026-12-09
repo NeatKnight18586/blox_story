@@ -14,7 +14,8 @@ const res = {_meta: {hdri, tiles}}, b64 = u => Buffer.from(u.split(',')[1], 'bas
 mkdirSync(out, {recursive: true});
 let code = 0;
 try {
-  const actors = {medusa: need(1), zeus: need(3), folk: [need(7), need(8), need(9)]};   // M1 Medusa (owner), Zeus (owner), townsfolk G247 / G206 / G245 (GREEK-3 remixes do not exist yet: owner 2026-12-09)
+  const G3 = JSON.parse(readFileSync('cast/greek3.json', 'utf8')), t3 = k => { const t = G3.TILES.find(x => x.key === k); if (!t?.ok || !t.entry) throw Error(`GREEK-3 tile ${k} ${t?.label ?? ''} not imported (hard FAIL): ${t?.why ?? 'missing'}`); return t.entry; };
+  const actors = {medusa: t3('MED2'), zeus: need(3), folk: ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'].map(t3)};   // Medusa = GREEK-3 MED2 (2.5x), Zeus (owner), crowd = the 6 GREEK-3 townsfolk   // M1 Medusa (owner), Zeus (owner), townsfolk G247 / G206 / G245 (GREEK-3 remixes do not exist yet: owner 2026-12-09)
   const server = await startServer(process.cwd()), browser = await launch(), page = await browser.newPage({viewport: {width: 960, height: 540}});
   page.on('pageerror', e => (res._pageErrors ??= []).push(String(e.message).slice(0, 300))); page.on('console', m => m.type() === 'error' && (res._console ??= []).push(m.text().slice(0, 200)));
   page.on('response', r => r.status() === 404 && !/favicon/.test(r.url()) && (res._404 ??= []).push(r.url().replace(server.url, '')));

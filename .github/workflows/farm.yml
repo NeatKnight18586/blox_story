@@ -853,10 +853,11 @@ jobs:
         env: {ROBLOX_API_KEY: '${{ secrets.ROBLOX_API_KEY }}'}
         run: |
           mkdir -p renders/theatreprep review/you-win-again
-          { node scripts/v2/roblox-fetch.js --facepack --cast --report renders/theatreprep/hero.json; node scripts/v2/roblox-fetch.js --greek2 --report renders/theatreprep/fetch.json; } 2>&1 | tee review/you-win-again/theatre-run.txt || true
+          { node scripts/v2/roblox-fetch.js --facepack --cast --report renders/theatreprep/hero.json; node scripts/v2/roblox-fetch.js --greek2 --report renders/theatreprep/fetch.json; node scripts/v2/roblox-fetch.js --greek3 --report renders/theatreprep/fetch3.json; } 2>&1 | tee review/you-win-again/theatre-run.txt || true
           echo "(the greek2 list carries the known non-downloadable Colosseum set #13, a red fetch; the theatre needs only #1 #3 #7 #8 #9 + the hero: hard-checked below)" | tee -a review/you-win-again/theatre-run.txt
           node scripts/v2/greek2-entries.js 2>&1 | tee -a review/you-win-again/theatre-run.txt
-          node -e "const G=require('./cast/greek2.json');const bad=[1,3,7,8,9].filter(n=>!G.ACTORS.find(a=>a.n===n&&a.ok&&a.entry));if(bad.length||!G.HERO){console.log('THEATRE ASSET FAIL: actors',bad,'hero',!!G.HERO);process.exit(1)}console.log('theatre actors OK: #1 #3 #7 #8 #9 + hero')" 2>&1 | tee -a review/you-win-again/theatre-run.txt
+          node scripts/v2/greek3-entries.js 2>&1 | tee -a review/you-win-again/theatre-run.txt
+          node -e "const G=require('./cast/greek2.json');const bad=[3].filter(n=>!G.ACTORS.find(a=>a.n===n&&a.ok&&a.entry)).concat(['MED2','T1','T2','T3','T4','T5','T6'].filter(k=>!require('./cast/greek3.json').TILES.find(t=>t.key===k&&t.ok&&t.entry)));if(bad.length||!G.HERO){console.log('THEATRE ASSET FAIL: actors',bad,'hero',!!G.HERO);process.exit(1)}console.log('theatre actors OK: #1 #3 #7 #8 #9 + hero')" 2>&1 | tee -a review/you-win-again/theatre-run.txt
           python3 -c "import json;m=json.load(open('renders/cache/assets/manifest.json'));print('CC0', {k:v['id'] for k,v in m['materials'].items() if k.startswith('theatre') or k=='city_stone'}, {k:m['models'].get(k,{}).get('id') for k in ('city_tree_fir','city_bush_round')})" | tee -a review/you-win-again/theatre-run.txt
       - name: Poly Haven CC0 discovery - 3 warm low-sun HDRI candidates + dry grass + dark wood (hard FAIL when any is missing)
         run: |
@@ -871,7 +872,7 @@ jobs:
           key: roblox-theatre-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Stage
         if: always()
-        run: mkdir -p out && cp --parents cast/greek2.json review/you-win-again/theatre-run.txt review/you-win-again/theatre-cc0.json out/ 2>/dev/null || true; cp -a --parents renders/cache/theatre out/ 2>/dev/null || true
+        run: mkdir -p out && cp --parents cast/greek2.json cast/greek3.json review/you-win-again/theatre-run.txt review/you-win-again/theatre-cc0.json out/ 2>/dev/null || true; cp -a --parents renders/cache/theatre out/ 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: theatreprep-out, path: out, retention-days: 3}

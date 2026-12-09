@@ -1,13 +1,13 @@
 // engine/fixtures/theatre/theatre.js — GREEK-4 THEATRE look-dev stage: the theatre kit (parts/locations/theatre.js) + real assets only (LESSONS 5):
 // Poly Haven CC0 materials (limestone / weathered marble / packed earth candidates) + CC0 tree models rendered to impostor cards, GREEK-2 imports through store6 r6genuine
-// (Medusa M1, Zeus, the 3 townsfolk = the instanced seated crowd, marble statues on townsfolk bodies + the red-beanie hero body in marble, the hero).
+// (Medusa = GREEK-3 MED2 2.5x, Zeus, the 6 townsfolk T1-T6 = the instanced seated crowd, marble statues on townsfolk bodies + the red-beanie hero body in marble, the hero).
 // Light = look5: ONE CC0 pure-sky HDRI (environment + drawn sky) + ONE sun at the HDRI's own sun + ONE exposure (the GREEK-2 stage's light block, same tod.json preset; LESSONS 8);
 // the cameras are chosen with the sun beside / behind them (LESSONS 13). A missing asset is a hard FAIL naming it (LESSONS 4).
 // GREEK-4 final round: stone = C2 city_stone; light = H1 (lonely_road_afternoon_puresky, renders/cache/theatre via scripts/v2/theatre-cc0.py) + ONE sun from the theatre preset
 // (THEATRE.light: 32 deg high, from the cavea side 65 deg off the stage axis, warm ~4500 K; the world is turned so the HDRI's own sun azimuth sits there) + ONE exposure;
 // warm haze on the far ground only (THEATRE.haze); ground = CC0 earth blended into the picked CC0 ground candidate (?ground=G#); trees = filled crossed double cards;
 // the sundial's shadow = a decal from sundial(t) (pure function of t).
-// window.__th: async build({hero, actors: {medusa, zeus, folk: [e, e, e]}}) -> report;  tile(name, opts) -> {png, gate, cam};  info()
+// window.__th: async build({hero, actors: {medusa, zeus, folk: [e x6]}}) -> report;  tile(name, opts) -> {png, gate, cam};  info()
 import * as T from 'three';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
@@ -102,9 +102,21 @@ function cardForest(imp, spots, {pairs = 1, tint = null} = {}) {
 
 // ---- actors ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 const actorCache = new Map();
+// GREEK-3 rule (same numbers as engine/fixtures/greek2 hairReport): a wig is never wider than 2.2x the head (the G2 Medusa wig is 2.5x raw), scaled about the head centre
+function capWig(a) { const hair = a.candKit?.hair; if (!hair || hair.userData.capped) return; hair.userData.capped = 1; a.root.updateMatrixWorld(true);
+  const hw = new T.Box3().setFromObject(a.parts.head ?? a.pivots.head).getSize(new T.Vector3()).x, ww = new T.Box3().setFromObject(hair).getSize(new T.Vector3()).x;
+  if (ww / hw > 2.2) { hair.scale.multiplyScalar(2.2 / (ww / hw) * .98); hair.updateMatrix(); a.root.updateMatrixWorld(true); } }
+// cypress = a tall NARROW dark-green column with a rounded top (Greek), drawn once to a card texture: many small overlapping leaf strokes inside a column envelope, sunlit on one side
+function cypressCard() {
+  const W = 128, H = 512, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); let sd = 7; const u = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  const hw = t => (t < .13 ? Math.sqrt(Math.max(0, 1 - ((.13 - t) / .13) ** 2)) : t > .93 ? .55 + (1 - t) / .07 * .45 : 1) * (.34 + .1 * Math.sin(t * 9));   // half-width as a fraction of the card
+  for (let i = 0; i < 9000; i++) { const t = .02 + u() * .97, w = hw(t), x = .5 + (u() * 2 - 1) * w, lit = Math.max(0, Math.min(1, .5 + (x - .5) / (2 * w + 1e-6) * .9 + (u() - .5) * .5)), l = 12 + lit * 17 + u() * 5;
+    g.fillStyle = `hsl(${104 + u() * 14},${34 + u() * 10}%,${l}%)`; g.beginPath(); g.ellipse(x * W, t * H, 3 + u() * 4, 5 + u() * 7, (u() - .5) * 1.2, 0, 6.283); g.fill(); }
+  const tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 8; return {slot: 'cypress_column', id: 'procedural column card', tex, aspect: W / H, base: 0, size: [W / H, 1, W / H]};
+}
 async function actor(key, entry, {pose = 'idle'} = {}) {
   if (!actorCache.has(key)) actorCache.set(key, (async () => { const r = await buildStoreCastActor(T, base, entry, {name: key, loadItem, strict: true, pack: FP}); if (entry.hero && entry.preset?.paint === 'crew') paintActor(T, r.a.root, null, CREW); return r; })());
-  const r = await actorCache.get(key); applyPoseSample(r.a, samplePose(pose, 0), {position: [0, 0, 0], yaw: 0}); r.a.root.updateMatrixWorld(true); return r;
+  const r = await actorCache.get(key); capWig(r.a); applyPoseSample(r.a, samplePose(pose, 0), {position: [0, 0, 0], yaw: 0}); r.a.root.updateMatrixWorld(true); return r;
 }
 // one seated townsfolk -> merged body + head geometry per material (root frame / head-pivot frame), for one InstancedMesh each
 function bakeSeated(a) {
@@ -147,14 +159,14 @@ async function build(spec) {
     S.dial = dialDecal(); world.add(S.dial); setT(0);
     rep.materials = {stone: stone.id, ring: ring.id, earth: earth.id, ground: `${GKEY} ${grass.id}`, wood: wood.id}; rep.kit = th.stats;
     // trees
-    const spots = treeSpots(), cyp = await impostor('city_tree_fir', {squash: .2, fill: 5}), oli = await impostor('city_bush_round', {fill: 2});
-    world.add(cardForest(cyp, spots.filter(s => s.kind === 'cypress'), {pairs: 2, tint: THEATRE.trees.tint}), cardForest(oli, spots.filter(s => s.kind === 'olive'), {pairs: 1, tint: THEATRE.trees.tint})); rep.trees = {cypress: {id: cyp.id, n: spots.filter(s => s.kind === 'cypress').length, h: [Math.min(...spots.filter(s => s.kind === 'cypress').map(s => s.h)), Math.max(...spots.filter(s => s.kind === 'cypress').map(s => s.h))].map(v => +v.toFixed(1))}, olive: {id: oli.id, n: spots.filter(s => s.kind === 'olive').length}};
+    const spots = treeSpots(), cyp = cypressCard(), oli = await impostor('city_bush_round', {fill: 2});
+    world.add(cardForest(cyp, spots.filter(s => s.kind === 'cypress'), {pairs: 2}), cardForest(oli, spots.filter(s => s.kind === 'olive'), {pairs: 1, tint: THEATRE.trees.tint})); rep.trees = {cypress: {id: cyp.id, n: spots.filter(s => s.kind === 'cypress').length, h: [Math.min(...spots.filter(s => s.kind === 'cypress').map(s => s.h)), Math.max(...spots.filter(s => s.kind === 'cypress').map(s => s.h))].map(v => +v.toFixed(1))}, olive: {id: oli.id, n: spots.filter(s => s.kind === 'olive').length}};
     // Medusa (total height = THEATRE.medusaHeight), Zeus, the hero
     const med = await actor('medusa', spec.actors.medusa); { const b = new T.Box3().setFromObject(med.a.root), h = b.max.y - b.min.y, k = THEATRE.medusaHeight / h, m = stageMark('medusa'); place(med.a.root, m.pos, m.yaw, k); med.a.root.userData.cls = 'medusa'; world.add(med.a.root);
       const bb = new T.Box3().setFromObject(med.a.root); rep.medusa = {scale: +k.toFixed(3), size: bb.getSize(new T.Vector3()).toArray().map(v => +v.toFixed(2)), box: [bb.min.toArray(), bb.max.toArray()].map(a => a.map(v => +v.toFixed(2)))}; S.med = med; }
     const zeus = await actor('zeus', spec.actors.zeus); { const m = stageMark('zeus'); place(zeus.a.root, m.pos, m.yaw, spec.zeusScale ?? 1.2); zeus.a.root.userData.cls = 'zeus'; world.add(zeus.a.root); S.zeus = zeus; }
     const hero = await actor('hero', spec.hero); hero.a.root.userData.cls = 'hero'; world.add(hero.a.root); S.hero = hero; heroAt('orchestra');
-    // the crowd: the 3 GREEK-2 townsfolk, seated, one InstancedMesh per part + material
+    // the crowd: the 6 GREEK-3 townsfolk T1-T6, seated, one InstancedMesh per part + material
     const bakes = []; for (const [i, e] of spec.actors.folk.entries()) { const f = await actor('folk' + i, e, {pose: 'sit'}); bakes.push(bakeSeated(f.a)); applyPoseSample(f.a, samplePose('idle', 0), {position: [0, 0, 0], yaw: 0}); }
     const members = crowdSeats({variants: bakes.length}), cr = crowdMeshes(bakes, members); world.add(cr.group); S.crowd = cr.group; rep.crowd = {n: members.length, variants: bakes.length, rows: [Math.min(...members.map(m => m.row)), Math.max(...members.map(m => m.row))], tris: Math.round(cr.tris)};
     // statues: one marble material on townsfolk bodies (slots cycle the 3 folk), slot 6 = the red-beanie hero body in marble (no red)
