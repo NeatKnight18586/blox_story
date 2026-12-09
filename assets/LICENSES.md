@@ -21,8 +21,23 @@ They are downloaded by the farm job `.github/workflows/assets.yml` into a cache 
 | city_grass | Leafy Grass (`leafy_grass`) | texture | 4229130 | https://polyhaven.com/a/leafy_grass |
 | city_forest | Forest Ground 01 (`forrest_ground_01`) | texture | 3180131 | https://polyhaven.com/a/forrest_ground_01 |
 | city_cliff | Rock Face (`rock_face`) | texture | 2598477 | https://polyhaven.com/a/rock_face |
+| ship_wood | Weathered Planks (`weathered_planks`) | texture | 2094112 | https://polyhaven.com/a/weathered_planks |
+| ship_canvas | Fabric Pattern 07 (`fabric_pattern_07`) | texture | 1733122 | https://polyhaven.com/a/fabric_pattern_07 |
+| stalk_bark | Bark Willow 02 (`bark_willow_02`) | texture | 3835179 | https://polyhaven.com/a/bark_willow_02 |
+| ship_iron | Rusty Metal 02 (`rusty_metal_02`) | texture | 1561441 | https://polyhaven.com/a/rusty_metal_02 |
+| ocean_golden | Belfast Sunset (Pure Sky) (`belfast_sunset_puresky`) | hdri | 1190247 | https://polyhaven.com/a/belfast_sunset_puresky |
+| sky_belfast | Belfast Sunset (Pure Sky) (`belfast_sunset_puresky`) | hdri | 1190247 | https://polyhaven.com/a/belfast_sunset_puresky |
+| sky_qwantani_late | Qwantani Late Afternoon (Pure Sky) (`qwantani_late_afternoon_puresky`) | hdri | 1115880 | https://polyhaven.com/a/qwantani_late_afternoon_puresky |
+| sky_table_mountain | Table Mountain 1 (Pure Sky) (`table_mountain_1_puresky`) | hdri | 1381374 | https://polyhaven.com/a/table_mountain_1_puresky |
+| sky_syferfontein | Syferfontein 6d Clear (Pure Sky) (`syferfontein_6d_clear_puresky`) | hdri | 1129809 | https://polyhaven.com/a/syferfontein_6d_clear_puresky |
+| sky_qwantani_morning | Qwantani Mid Morning (Pure Sky) (`qwantani_mid_morning_puresky`) | hdri | 1121866 | https://polyhaven.com/a/qwantani_mid_morning_puresky |
+| sky_lastfloor | Kloofendal 48d Partly Cloudy (Pure Sky) (`kloofendal_48d_partly_cloudy_puresky`) | hdri | 1435119 | https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky |
+| sky_moonrise | Qwantani Moonrise (Pure Sky) (`qwantani_moonrise_puresky`) | hdri | 1272812 | https://polyhaven.com/a/qwantani_moonrise_puresky |
 | street_late | Venice Sunset (`venice_sunset`) | hdri | 1440400 | https://polyhaven.com/a/venice_sunset |
 | city_late_morning | Kloofendal 48d Partly Cloudy (Pure Sky) (`kloofendal_48d_partly_cloudy_puresky`) | hdri | 1435119 | https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky |
+| ship_pinnace | Ship Pinnace (`ship_pinnace`) | model (glTF) | 61172506 | https://polyhaven.com/a/ship_pinnace |
+| ship_dutch_01 | Dutch Ship Large 01 (`dutch_ship_large_01`) | model (glTF) | 29745610 | https://polyhaven.com/a/dutch_ship_large_01 |
+| ship_dutch_02 | Dutch Ship Large 02 (`dutch_ship_large_02`) | model (glTF) | 28763690 | https://polyhaven.com/a/dutch_ship_large_02 |
 | city_tree | Fir Sapling (`fir_sapling`) | model (glTF) | 25423602 | https://polyhaven.com/a/fir_sapling |
 | city_bush | Shrub Sorrel 01 (`shrub_sorrel_01`) | model (glTF) | 1186333 | https://polyhaven.com/a/shrub_sorrel_01 |
 | city_rock | Boulder 01 (`boulder_01`) | model (glTF) | 5771986 | https://polyhaven.com/a/boulder_01 |
