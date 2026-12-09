@@ -82,17 +82,102 @@
    }
   }
  },
- "ACTORS": [],
- "PROPS": [
+ "ACTORS": [
   {
    "n": 1,
    "id": 2209826477,
    "name": "Medusa and snake (OWNER)",
    "role": "medusa",
    "pick": "owner",
-   "ok": false,
-   "why": "parse: k is not defined",
-   "rig": null
+   "ok": true,
+   "why": null,
+   "rig": "R6",
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "adult_m",
+     "scale": 1,
+     "face": "neutral",
+     "faceStyle": "v6",
+     "hair": null,
+     "skin": "#eab892"
+    },
+    "body": {
+     "from": 2209826477
+    },
+    "hair": null,
+    "hat": {
+     "id": "s2209826477_1",
+     "name": "untitled",
+     "scale": 1,
+     "lift": 0
+    },
+    "extras": [],
+    "bodyAcc": [],
+    "weapons": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "neutral"
+     ],
+     "lifts": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    },
+    "source": 2209826477,
+    "pants": 1905786525
+   },
+   "facts": {
+    "parts": 14,
+    "meshes": 1,
+    "accessories": 1,
+    "weapons": 0,
+    "loose": 0,
+    "extraModels": [
+     "Snake on medusas hand"
+    ],
+    "notes": [
+     "Shirt has no template id",
+     "ShirtGraphic template 432290757 missing"
+    ],
+    "dropped": {
+     "Animator": 1
+    }
+   }
   },
   {
    "n": 2,
@@ -100,9 +185,92 @@
    "name": "Medusa (G38 backup)",
    "role": "medusa",
    "pick": "G38",
-   "ok": false,
-   "why": "parse: k is not defined",
-   "rig": null
+   "ok": true,
+   "why": null,
+   "rig": "R6",
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "adult_m",
+     "scale": 1,
+     "face": "neutral",
+     "faceStyle": "v6",
+     "hair": null,
+     "skin": "#12eed4"
+    },
+    "body": {
+     "from": 10791189799
+    },
+    "hair": null,
+    "hat": null,
+    "extras": [],
+    "bodyAcc": [],
+    "weapons": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "neutral"
+     ],
+     "lifts": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    },
+    "source": 10791189799
+   },
+   "facts": {
+    "parts": 29,
+    "meshes": 23,
+    "accessories": 0,
+    "weapons": 0,
+    "loose": 0,
+    "extraModels": [],
+    "notes": [
+     "no BodyColors (the part colours are used)"
+    ],
+    "dropped": {
+     "LocalScript": 1,
+     "StringValue": 8,
+     "Animation": 9,
+     "NumberValue": 3,
+     "PointLight": 1,
+     "Script": 1,
+     "Animator": 1
+    }
+   }
   },
   {
    "n": 3,
@@ -110,9 +278,96 @@
    "name": "Zeus (OWNER = G90)",
    "role": "zeus",
    "pick": "owner",
-   "ok": false,
-   "why": "parse: k is not defined",
-   "rig": null
+   "ok": true,
+   "why": null,
+   "rig": "R6",
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "adult_m",
+     "scale": 1,
+     "face": "neutral",
+     "faceStyle": "v6",
+     "hair": null,
+     "skin": "#eab892"
+    },
+    "body": {
+     "from": 2683482724
+    },
+    "hair": {
+     "id": "s2683482724_2",
+     "name": "Hair_BushyLong"
+    },
+    "hat": null,
+    "extras": [],
+    "bodyAcc": [
+     {
+      "key": "s2683482724_1",
+      "part": "torso",
+      "name": "MeshPart"
+     }
+    ],
+    "weapons": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "neutral"
+     ],
+     "lifts": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    },
+    "source": 2683482724,
+    "shirt": 1692326862,
+    "pants": 769905203
+   },
+   "facts": {
+    "parts": 8,
+    "meshes": 2,
+    "accessories": 2,
+    "weapons": 0,
+    "loose": 0,
+    "extraModels": [],
+    "notes": [
+     "no BodyColors (the part colours are used)",
+     "accessory LaurelLeaves has no handle"
+    ],
+    "dropped": {}
+   }
   },
   {
    "n": 4,
@@ -120,29 +375,94 @@
    "name": "Perseus (OWNER, marble statue)",
    "role": "perseus",
    "pick": "owner",
-   "ok": false,
-   "why": "parse: k is not defined",
-   "rig": null
-  },
-  {
-   "n": 5,
-   "id": 303180922,
-   "name": "Minotaur (OWNER)",
-   "role": "minotaur",
-   "pick": "owner",
-   "ok": false,
-   "why": "parse: k is not defined",
-   "rig": null
-  },
-  {
-   "n": 6,
-   "id": 126535057692291,
-   "name": "Cyclops (OWNER)",
-   "role": "cyclops",
-   "pick": "owner",
-   "ok": false,
-   "why": "parse: k is not defined",
-   "rig": null
+   "ok": true,
+   "why": null,
+   "rig": "R6",
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "adult_m",
+     "scale": 1,
+     "face": "neutral",
+     "faceStyle": "v6",
+     "hair": null,
+     "skin": "#eab892"
+    },
+    "body": {
+     "from": 112493464
+    },
+    "hair": null,
+    "hat": {
+     "id": "s112493464_1",
+     "name": "Americasweetheart",
+     "scale": 1,
+     "lift": 0
+    },
+    "extras": [],
+    "bodyAcc": [],
+    "weapons": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "neutral"
+     ],
+     "lifts": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    },
+    "source": 112493464,
+    "shirt": 78513309,
+    "pants": 80298296
+   },
+   "facts": {
+    "parts": 10,
+    "meshes": 1,
+    "accessories": 1,
+    "weapons": 0,
+    "loose": 1,
+    "extraModels": [
+     "Arm1"
+    ],
+    "notes": [],
+    "dropped": {
+     "Script": 11,
+     "Fire": 2
+    }
+   }
   },
   {
    "n": 7,
@@ -150,9 +470,104 @@
    "name": "Townsfolk G247 (+ Hermes body)",
    "role": "townsfolk",
    "pick": "G247",
-   "ok": false,
-   "why": "parse: k is not defined",
-   "rig": null
+   "ok": true,
+   "why": null,
+   "rig": "R6",
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "adult_m",
+     "scale": 1,
+     "face": "neutral",
+     "faceStyle": "v6",
+     "hair": null,
+     "skin": "#ffcc99"
+    },
+    "body": {
+     "from": 823024702
+    },
+    "hair": {
+     "id": "s823024702_2",
+     "name": "LongHairHeadBand Black"
+    },
+    "hat": {
+     "id": "s823024702_3",
+     "name": "Handle",
+     "scale": 1,
+     "lift": 0
+    },
+    "extras": [
+     {
+      "id": "s823024702_1",
+      "name": "Nerd Glasses"
+     }
+    ],
+    "bodyAcc": [],
+    "weapons": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "neutral"
+     ],
+     "lifts": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    },
+    "source": 823024702,
+    "pants": 776610305
+   },
+   "facts": {
+    "parts": 10,
+    "meshes": 3,
+    "accessories": 3,
+    "weapons": 0,
+    "loose": 0,
+    "extraModels": [],
+    "notes": [],
+    "dropped": {
+     "Script": 3,
+     "LocalScript": 2,
+     "StringValue": 8,
+     "Animation": 9,
+     "NumberValue": 2,
+     "Sound": 9,
+     "Animator": 1
+    }
+   }
   },
   {
    "n": 8,
@@ -160,9 +575,94 @@
    "name": "Townsfolk G206",
    "role": "townsfolk",
    "pick": "G206",
-   "ok": false,
-   "why": "parse: k is not defined",
-   "rig": null
+   "ok": true,
+   "why": null,
+   "rig": "R6",
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "adult_m",
+     "scale": 1,
+     "face": "neutral",
+     "faceStyle": "v6",
+     "hair": null,
+     "skin": "#eab892"
+    },
+    "body": {
+     "from": 1058144111
+    },
+    "hair": null,
+    "hat": {
+     "id": "s1058144111_1",
+     "name": "Americasweetheart",
+     "scale": 1,
+     "lift": 0
+    },
+    "extras": [],
+    "bodyAcc": [],
+    "weapons": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "neutral"
+     ],
+     "lifts": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    },
+    "source": 1058144111,
+    "shirt": 164852044,
+    "pants": 429244941
+   },
+   "facts": {
+    "parts": 7,
+    "meshes": 1,
+    "accessories": 1,
+    "weapons": 0,
+    "loose": 0,
+    "extraModels": [],
+    "notes": [
+     "no BodyColors (the part colours are used)"
+    ],
+    "dropped": {
+     "Script": 1,
+     "Fire": 6
+    }
+   }
   },
   {
    "n": 9,
@@ -170,9 +670,107 @@
    "name": "Townsfolk G245",
    "role": "townsfolk",
    "pick": "G245",
-   "ok": false,
-   "why": "parse: k is not defined",
-   "rig": null
+   "ok": true,
+   "why": null,
+   "rig": "R6",
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "adult_m",
+     "scale": 1,
+     "face": "neutral",
+     "faceStyle": "v6",
+     "hair": null,
+     "skin": "#f5cd30"
+    },
+    "body": {
+     "from": 77566837
+    },
+    "hair": null,
+    "hat": null,
+    "extras": [],
+    "bodyAcc": [],
+    "weapons": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "neutral"
+     ],
+     "lifts": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    },
+    "source": 77566837,
+    "pants": 19349040
+   },
+   "facts": {
+    "parts": 6,
+    "meshes": 0,
+    "accessories": 0,
+    "weapons": 0,
+    "loose": 0,
+    "extraModels": [],
+    "notes": [],
+    "dropped": {
+     "Script": 3
+    }
+   }
+  }
+ ],
+ "PROPS": [
+  {
+   "n": 5,
+   "id": 303180922,
+   "name": "Minotaur (OWNER)",
+   "role": "minotaur",
+   "pick": "owner",
+   "ok": true,
+   "why": null,
+   "rig": "none"
+  },
+  {
+   "n": 6,
+   "id": 126535057692291,
+   "name": "Cyclops (OWNER)",
+   "role": "cyclops",
+   "pick": "owner",
+   "ok": true,
+   "why": null,
+   "rig": "none"
   },
   {
    "n": 10,
@@ -180,9 +778,9 @@
    "name": "Pet snake G278",
    "role": "snake",
    "pick": "G278",
-   "ok": false,
-   "why": "parse: k is not defined",
-   "rig": null
+   "ok": true,
+   "why": null,
+   "rig": "none"
   },
   {
    "n": 11,
@@ -190,9 +788,9 @@
    "name": "Pet snake G292",
    "role": "snake",
    "pick": "G292",
-   "ok": false,
-   "why": "parse: k is not defined",
-   "rig": null
+   "ok": true,
+   "why": null,
+   "rig": "none"
   }
  ],
  "SETS": [
@@ -202,9 +800,9 @@
    "name": "Set G353 Greek Temple",
    "role": "set",
    "pick": "G353",
-   "ok": false,
-   "why": "parse: k is not defined",
-   "rig": null
+   "ok": true,
+   "why": null,
+   "rig": "none"
   },
   {
    "n": 13,
@@ -213,7 +811,7 @@
    "role": "set",
    "pick": "G343",
    "ok": false,
-   "why": "parse: k is not defined",
+   "why": "not downloadable ({\"id\":81006639697888,\"why\":\"greek2 model\",\"route\":\"none\",\"keyHttp\":200,\"error\":\"[{\\\"code\\\":403,\\\"message\\\":\\\"User is not authorized to access Asset.\\\",\\\"customE)",
    "rig": null
   },
   {
@@ -222,16 +820,94 @@
    "name": "Set G346 Athenian Temple",
    "role": "set",
    "pick": "G346",
-   "ok": false,
-   "why": "parse: k is not defined",
-   "rig": null
+   "ok": true,
+   "why": null,
+   "rig": "none"
   }
  ],
  "HERMES": {
   "n": "H",
   "id": 11453532,
-  "ok": false,
-  "why": "Hermes body 823024702 did not load"
+  "name": "Hermes = Winged Helmet (G118) on Townsfolk G247 (+ Hermes body)",
+  "ok": true,
+  "body": 823024702,
+  "entry": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1,
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null,
+    "skin": "#ffcc99"
+   },
+   "body": {
+    "from": 823024702
+   },
+   "hair": {
+    "id": "s823024702_2",
+    "name": "LongHairHeadBand Black"
+   },
+   "hat": {
+    "id": 11453532,
+    "name": "Winged Helmet (G118)",
+    "scale": 1,
+    "lift": 0
+   },
+   "extras": [
+    {
+     "id": "s823024702_1",
+     "name": "Nerd Glasses"
+    }
+   ],
+   "bodyAcc": [],
+   "weapons": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ],
+    "lifts": [
+     0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "source": 823024702,
+   "pants": 776610305
+  }
  },
  "STATUE": {
   "id": 112493464,
@@ -244,15 +920,33 @@
    "name": "Medusa and snake (OWNER)",
    "role": "medusa",
    "pick": "owner",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
-   "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "rig": "R6",
+   "parts": 14,
+   "meshes": 1,
+   "scriptsInSource": 0,
+   "humanoid": true,
+   "face": 472152622,
+   "route": "store6 (r6genuine)",
+   "ok": true,
+   "why": null,
+   "scriptsStripped": {
+    "Animator": 1
+   },
+   "scriptsImported": 0,
+   "droppedTotal": 1,
+   "accessories": [
+    "s2209826477_1 untitled @head"
+   ],
+   "weapons": [],
+   "clothing": {
+    "pants": 1905786525,
+    "tshirt": "MISSING 432290757"
+   },
+   "notes": [
+    "Shirt has no template id",
+    "ShirtGraphic template 432290757 missing"
+   ],
+   "loose": []
   },
   {
    "n": 2,
@@ -260,15 +954,33 @@
    "name": "Medusa (G38 backup)",
    "role": "medusa",
    "pick": "G38",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
+   "rig": "R6",
+   "parts": 29,
+   "meshes": 23,
+   "scriptsInSource": 2,
+   "humanoid": true,
    "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "route": "store6 (r6genuine)",
+   "ok": true,
+   "why": null,
+   "scriptsStripped": {
+    "LocalScript": 1,
+    "StringValue": 8,
+    "Animation": 9,
+    "NumberValue": 3,
+    "PointLight": 1,
+    "Script": 1,
+    "Animator": 1
+   },
+   "scriptsImported": 0,
+   "droppedTotal": 24,
+   "accessories": [],
+   "weapons": [],
+   "clothing": {},
+   "notes": [
+    "no BodyColors (the part colours are used)"
+   ],
+   "loose": []
   },
   {
    "n": 3,
@@ -276,15 +988,32 @@
    "name": "Zeus (OWNER = G90)",
    "role": "zeus",
    "pick": "owner",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
-   "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "rig": "R6",
+   "parts": 8,
+   "meshes": 2,
+   "scriptsInSource": 0,
+   "humanoid": true,
+   "face": 187335118,
+   "route": "store6 (r6genuine)",
+   "ok": true,
+   "why": null,
+   "scriptsStripped": {},
+   "scriptsImported": 0,
+   "droppedTotal": 0,
+   "accessories": [
+    "s2683482724_1 MeshPart @torso",
+    "s2683482724_2 Hair_BushyLong @head"
+   ],
+   "weapons": [],
+   "clothing": {
+    "shirt": 1692326862,
+    "pants": 769905203
+   },
+   "notes": [
+    "no BodyColors (the part colours are used)",
+    "accessory LaurelLeaves has no handle"
+   ],
+   "loose": []
   },
   {
    "n": 4,
@@ -292,15 +1021,33 @@
    "name": "Perseus (OWNER, marble statue)",
    "role": "perseus",
    "pick": "owner",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
-   "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "rig": "R6",
+   "parts": 10,
+   "meshes": 1,
+   "scriptsInSource": 11,
+   "humanoid": true,
+   "face": 44797116,
+   "route": "store6 (r6genuine)",
+   "ok": true,
+   "why": null,
+   "scriptsStripped": {
+    "Script": 11,
+    "Fire": 2
+   },
+   "scriptsImported": 0,
+   "droppedTotal": 13,
+   "accessories": [
+    "s112493464_1 Americasweetheart @head"
+   ],
+   "weapons": [],
+   "clothing": {
+    "shirt": 78513309,
+    "pants": 80298296
+   },
+   "notes": [],
+   "loose": [
+    "Arm1(Model,3,near rightArm,len 2.703)"
+   ]
   },
   {
    "n": 5,
@@ -308,15 +1055,22 @@
    "name": "Minotaur (OWNER)",
    "role": "minotaur",
    "pick": "owner",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
-   "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "rig": "none",
+   "parts": 232,
+   "meshes": 36,
+   "scriptsInSource": 0,
+   "humanoid": false,
+   "face": false,
+   "route": "roblox prop digest AS-IS",
+   "ok": true,
+   "why": null,
+   "tris": 59488,
+   "digestParts": 232,
+   "unionBoxes": 0,
+   "scriptsStripped": {
+    "Script": 0
+   },
+   "scriptsImported": 0
   },
   {
    "n": 6,
@@ -324,15 +1078,22 @@
    "name": "Cyclops (OWNER)",
    "role": "cyclops",
    "pick": "owner",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
-   "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scriptsInSource": 0,
+   "humanoid": false,
+   "face": false,
+   "route": "roblox prop digest AS-IS",
+   "ok": true,
+   "why": null,
+   "tris": 0,
+   "digestParts": 1,
+   "unionBoxes": 0,
+   "scriptsStripped": {
+    "Script": 0
+   },
+   "scriptsImported": 0
   },
   {
    "n": 7,
@@ -340,15 +1101,37 @@
    "name": "Townsfolk G247 (+ Hermes body)",
    "role": "townsfolk",
    "pick": "G247",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
-   "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "rig": "R6",
+   "parts": 10,
+   "meshes": 3,
+   "scriptsInSource": 5,
+   "humanoid": true,
+   "face": 176206791,
+   "route": "store6 (r6genuine)",
+   "ok": true,
+   "why": null,
+   "scriptsStripped": {
+    "Script": 3,
+    "LocalScript": 2,
+    "StringValue": 8,
+    "Animation": 9,
+    "NumberValue": 2,
+    "Sound": 9,
+    "Animator": 1
+   },
+   "scriptsImported": 0,
+   "droppedTotal": 34,
+   "accessories": [
+    "s823024702_1 Nerd Glasses @head",
+    "s823024702_2 LongHairHeadBand Black @head",
+    "s823024702_3 Handle @head"
+   ],
+   "weapons": [],
+   "clothing": {
+    "pants": 776610305
+   },
+   "notes": [],
+   "loose": []
   },
   {
    "n": 8,
@@ -356,15 +1139,33 @@
    "name": "Townsfolk G206",
    "role": "townsfolk",
    "pick": "G206",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
-   "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "rig": "R6",
+   "parts": 7,
+   "meshes": 1,
+   "scriptsInSource": 1,
+   "humanoid": true,
+   "face": 176206791,
+   "route": "store6 (r6genuine)",
+   "ok": true,
+   "why": null,
+   "scriptsStripped": {
+    "Script": 1,
+    "Fire": 6
+   },
+   "scriptsImported": 0,
+   "droppedTotal": 7,
+   "accessories": [
+    "s1058144111_1 Americasweetheart @head"
+   ],
+   "weapons": [],
+   "clothing": {
+    "shirt": 164852044,
+    "pants": 429244941
+   },
+   "notes": [
+    "no BodyColors (the part colours are used)"
+   ],
+   "loose": []
   },
   {
    "n": 9,
@@ -372,15 +1173,27 @@
    "name": "Townsfolk G245",
    "role": "townsfolk",
    "pick": "G245",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
-   "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "rig": "R6",
+   "parts": 6,
+   "meshes": 0,
+   "scriptsInSource": 3,
+   "humanoid": true,
+   "face": "MISSING null",
+   "route": "store6 (r6genuine)",
+   "ok": true,
+   "why": null,
+   "scriptsStripped": {
+    "Script": 3
+   },
+   "scriptsImported": 0,
+   "droppedTotal": 3,
+   "accessories": [],
+   "weapons": [],
+   "clothing": {
+    "pants": 19349040
+   },
+   "notes": [],
+   "loose": []
   },
   {
    "n": 10,
@@ -388,15 +1201,22 @@
    "name": "Pet snake G278",
    "role": "snake",
    "pick": "G278",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
-   "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "rig": "none",
+   "parts": 50,
+   "meshes": 0,
+   "scriptsInSource": 3,
+   "humanoid": false,
+   "face": false,
+   "route": "roblox prop digest AS-IS",
+   "ok": true,
+   "why": null,
+   "tris": 0,
+   "digestParts": 50,
+   "unionBoxes": 21,
+   "scriptsStripped": {
+    "Script": 3
+   },
+   "scriptsImported": 0
   },
   {
    "n": 11,
@@ -404,15 +1224,22 @@
    "name": "Pet snake G292",
    "role": "snake",
    "pick": "G292",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
-   "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "rig": "none",
+   "parts": 52,
+   "meshes": 0,
+   "scriptsInSource": 3,
+   "humanoid": false,
+   "face": false,
+   "route": "roblox prop digest AS-IS",
+   "ok": true,
+   "why": null,
+   "tris": 0,
+   "digestParts": 52,
+   "unionBoxes": 18,
+   "scriptsStripped": {
+    "Script": 3
+   },
+   "scriptsImported": 0
   },
   {
    "n": 12,
@@ -420,15 +1247,22 @@
    "name": "Set G353 Greek Temple",
    "role": "set",
    "pick": "G353",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
-   "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "rig": "none",
+   "parts": 32348,
+   "meshes": 35,
+   "scriptsInSource": 0,
+   "humanoid": false,
+   "face": false,
+   "route": "roblox prop digest AS-IS",
+   "ok": true,
+   "why": null,
+   "tris": 34912,
+   "digestParts": 32348,
+   "unionBoxes": 0,
+   "scriptsStripped": {
+    "Script": 0
+   },
+   "scriptsImported": 0
   },
   {
    "n": 13,
@@ -444,7 +1278,7 @@
    "face": null,
    "route": null,
    "ok": false,
-   "why": "parse: k is not defined"
+   "why": "not downloadable ({\"id\":81006639697888,\"why\":\"greek2 model\",\"route\":\"none\",\"keyHttp\":200,\"error\":\"[{\\\"code\\\":403,\\\"message\\\":\\\"User is not authorized to access Asset.\\\",\\\"customE)"
   },
   {
    "n": 14,
@@ -452,15 +1286,22 @@
    "name": "Set G346 Athenian Temple",
    "role": "set",
    "pick": "G346",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
-   "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "rig": "none",
+   "parts": 1879,
+   "meshes": 0,
+   "scriptsInSource": 6,
+   "humanoid": false,
+   "face": false,
+   "route": "roblox prop digest AS-IS",
+   "ok": true,
+   "why": null,
+   "tris": 1367188,
+   "digestParts": 1853,
+   "unionBoxes": 0,
+   "scriptsStripped": {
+    "Script": 6
+   },
+   "scriptsImported": 0
   },
   {
    "n": "H",

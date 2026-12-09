@@ -1,64 +1,1128 @@
 {
  "tiles": {
-  "P1": {
+  "C1": {
    "id": 2209826477,
    "n": 1,
-   "label": null,
-   "error": "asset_loaded FAIL medusa 2209826477 (parse: k is not defined)",
-   "build": null,
-   "info": null,
-   "views": {}
+   "label": "Medusa and snake (OWNER) 2209826477",
+   "error": null,
+   "build": {
+    "items": {
+     "A1": {
+      "ok": true,
+      "rep": {
+       "assets": {
+        "need": [
+         "hat:s2209826477_1",
+         "pants:1905786525",
+         "body:store:2209826477"
+        ],
+        "missing": [],
+        "textures": {
+         "failed": []
+        }
+       },
+       "r6": {
+        "source": "r6",
+        "parts": {
+         "leftArm": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           -1.5,
+           4,
+           0
+          ]
+         },
+         "rightArm": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           1.5,
+           4,
+           0
+          ]
+         },
+         "leftLeg": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           -0.5,
+           2,
+           0
+          ]
+         },
+         "rightLeg": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           0.5,
+           2,
+           0
+          ]
+         },
+         "torso": {
+          "size": [
+           2,
+           2,
+           1
+          ],
+          "centre": [
+           0,
+           3,
+           0
+          ]
+         }
+        },
+        "gaps": {
+         "gaps": {
+          "leftArm": 0,
+          "rightArm": 0,
+          "leftLeg": 0,
+          "rightLeg": 0
+         },
+         "pass": true
+        }
+       },
+       "weapons": [],
+       "bodyAcc": []
+      }
+     }
+    },
+    "errors": [],
+    "box": {
+     "min": [
+      -12.8,
+      -1.2,
+      -11
+     ],
+     "max": [
+      8.5,
+      12.1,
+      5.4
+     ]
+    },
+    "subjectSize": [
+     16.67,
+     13.3,
+     16.4
+    ],
+    "heroSize": [
+     4,
+     6,
+     1.74
+    ],
+    "meshes": 17
+   },
+   "info": {
+    "slot": "sky_syferfontein",
+    "id": "syferfontein_6d_clear_puresky",
+    "file": "syferfontein_6d_clear_puresky_1k.hdr",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.599,
+    "sunEl": 8,
+    "exposure": 1
+   },
+   "views": {
+    "front": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.2621,
+      "subject": {
+       "silhouette": 0.1109,
+       "bbox": 0.2024,
+       "unoccluded": 1,
+       "pixels": 29996
+      },
+      "hero": {
+       "bbox": 0.0286,
+       "unoccluded": 1,
+       "heightFrac": 0.204,
+       "pixels": 4811
+      },
+      "clearance": 11.65,
+      "setShare": 0.1109,
+      "frameShare": 0.683
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       16.01,
+       11.65,
+       52.16
+      ],
+      "target": [
+       -2.94,
+       5.53,
+       -1.89
+      ],
+      "fov": 30
+     }
+    },
+    "q34": {
+     "gate": {
+      "pass": false,
+      "rule": "pair",
+      "covered": 0.23,
+      "subject": {
+       "silhouette": 0.1103,
+       "bbox": 0.1904,
+       "unoccluded": 1,
+       "pixels": 29816
+      },
+      "hero": {
+       "bbox": 0.0199,
+       "unoccluded": 1,
+       "heightFrac": 0.188,
+       "pixels": 3469
+      },
+      "clearance": null,
+      "setShare": 0.1103,
+      "frameShare": 0.683
+     },
+     "tried": 15,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       17.91,
+       11.65,
+       50.72
+      ],
+      "target": [
+       -1.03,
+       5.53,
+       -3.34
+      ],
+      "fov": 30
+     }
+    }
+   }
   },
-  "P2": {
+  "C2": {
    "id": 10791189799,
    "n": 2,
-   "label": null,
-   "error": "asset_loaded FAIL medusa 10791189799 (parse: k is not defined)",
-   "build": null,
-   "info": null,
-   "views": {}
+   "label": "Medusa (G38 backup) 10791189799",
+   "error": null,
+   "build": {
+    "items": {
+     "A2": {
+      "ok": true,
+      "rep": {
+       "assets": {
+        "need": [
+         "body:store:10791189799"
+        ],
+        "missing": [],
+        "textures": {
+         "failed": []
+        }
+       },
+       "r6": {
+        "source": "r6",
+        "parts": {
+         "leftArm": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           -1.5,
+           4,
+           0
+          ]
+         },
+         "rightArm": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           1.5,
+           4,
+           0
+          ]
+         },
+         "leftLeg": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           -0.5,
+           2,
+           0
+          ]
+         },
+         "rightLeg": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           0.5,
+           2,
+           0
+          ]
+         },
+         "torso": {
+          "size": [
+           2,
+           2,
+           1
+          ],
+          "centre": [
+           0,
+           3,
+           0
+          ]
+         }
+        },
+        "gaps": {
+         "gaps": {
+          "leftArm": 0,
+          "rightArm": 0,
+          "leftLeg": 0,
+          "rightLeg": 0
+         },
+         "pass": true
+        }
+       },
+       "weapons": [],
+       "bodyAcc": []
+      }
+     }
+    },
+    "errors": [],
+    "box": {
+     "min": [
+      -6.6,
+      0,
+      -1
+     ],
+     "max": [
+      2,
+      6,
+      0.7
+     ]
+    },
+    "subjectSize": [
+     4,
+     5.2,
+     1.2
+    ],
+    "heroSize": [
+     4,
+     6,
+     1.74
+    ],
+    "meshes": 16
+   },
+   "info": {
+    "slot": "sky_syferfontein",
+    "id": "syferfontein_6d_clear_puresky",
+    "file": "syferfontein_6d_clear_puresky_1k.hdr",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.599,
+    "sunEl": 8,
+    "exposure": 1
+   },
+   "views": {
+    "front": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.3045,
+      "subject": {
+       "silhouette": 0.08,
+       "bbox": 0.1233,
+       "unoccluded": 1,
+       "pixels": 21626
+      },
+      "hero": {
+       "bbox": 0.1417,
+       "unoccluded": 1,
+       "heightFrac": 0.458,
+       "pixels": 23694
+      },
+      "clearance": 5.79,
+      "setShare": 0.08,
+      "frameShare": 0.697
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       5.94,
+       5.79,
+       23.9
+      ],
+      "target": [
+       -2.21,
+       3.1,
+       0.65
+      ],
+      "fov": 30
+     }
+    },
+    "q34": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.2719,
+      "subject": {
+       "silhouette": 0.0878,
+       "bbox": 0.1323,
+       "unoccluded": 1,
+       "pixels": 23736
+      },
+      "hero": {
+       "bbox": 0.1118,
+       "unoccluded": 0.977,
+       "heightFrac": 0.44,
+       "pixels": 19039
+      },
+      "clearance": 5.79,
+      "setShare": 0.0878,
+      "frameShare": 0.697
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       6.04,
+       5.79,
+       22.33
+      ],
+      "target": [
+       -2.11,
+       3.1,
+       -0.93
+      ],
+      "fov": 30
+     }
+    }
+   }
   },
   "P11": {
    "id": 100153507472972,
    "n": 11,
-   "label": null,
-   "error": "asset_loaded FAIL snake 100153507472972 (parse: k is not defined)",
-   "build": null,
-   "info": null,
-   "views": {}
+   "label": "Pet snake G292 100153507472972",
+   "error": null,
+   "build": {
+    "items": {
+     "P11": {
+      "ok": true,
+      "parts": 52,
+      "merged": 0,
+      "size": [
+       3.5,
+       3.5,
+       4.1
+      ],
+      "tris": 0
+     }
+    },
+    "errors": [],
+    "box": {
+     "min": [
+      -6.3,
+      0,
+      -2
+     ],
+     "max": [
+      1.7,
+      6,
+      2
+     ]
+    },
+    "subjectSize": [
+     3.46,
+     3.49,
+     4.09
+    ],
+    "heroSize": [
+     4,
+     6,
+     1.74
+    ],
+    "meshes": 61
+   },
+   "info": {
+    "slot": "sky_syferfontein",
+    "id": "syferfontein_6d_clear_puresky",
+    "file": "syferfontein_6d_clear_puresky_1k.hdr",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.599,
+    "sunEl": 8,
+    "exposure": 1
+   },
+   "views": {
+    "front": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.3181,
+      "subject": {
+       "silhouette": 0.0393,
+       "bbox": 0.0798,
+       "unoccluded": 1,
+       "pixels": 10631
+      },
+      "hero": {
+       "bbox": 0.1578,
+       "unoccluded": 1,
+       "heightFrac": 0.483,
+       "pixels": 26276
+      },
+      "clearance": 5.64,
+      "setShare": 0.0393,
+      "frameShare": 0.698
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       5.52,
+       5.64,
+       22.72
+      ],
+      "target": [
+       -2.17,
+       3.1,
+       0.76
+      ],
+      "fov": 30
+     }
+    },
+    "q34": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.3023,
+      "subject": {
+       "silhouette": 0.05,
+       "bbox": 0.0943,
+       "unoccluded": 1,
+       "pixels": 13529
+      },
+      "hero": {
+       "bbox": 0.1258,
+       "unoccluded": 1,
+       "heightFrac": 0.467,
+       "pixels": 21925
+      },
+      "clearance": 5.64,
+      "setShare": 0.05,
+      "frameShare": 0.697
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       5.54,
+       5.64,
+       21.14
+      ],
+      "target": [
+       -2.15,
+       3.1,
+       -0.81
+      ],
+      "fov": 30
+     }
+    }
+   }
   },
   "HERMES": {
    "id": 11453532,
    "n": "H",
-   "label": null,
-   "error": "asset_loaded FAIL undefined 11453532 (Hermes body 823024702 did not load)",
-   "build": null,
-   "info": null,
-   "views": {}
+   "label": "Hermes = Winged Helmet (G118) on Townsfolk G247 (+ Hermes body)",
+   "error": null,
+   "build": {
+    "items": {
+     "HERMES": {
+      "ok": true,
+      "rep": {
+       "assets": {
+        "need": [
+         "hair:s823024702_2",
+         "hat:11453532",
+         "extra:s823024702_1",
+         "pants:776610305",
+         "body:store:823024702"
+        ],
+        "missing": [],
+        "textures": {
+         "failed": []
+        }
+       },
+       "r6": {
+        "source": "r6",
+        "parts": {
+         "leftArm": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           -1.5,
+           4,
+           0
+          ]
+         },
+         "rightArm": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           1.5,
+           4,
+           0
+          ]
+         },
+         "leftLeg": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           -0.5,
+           2,
+           0
+          ]
+         },
+         "rightLeg": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           0.5,
+           2,
+           0
+          ]
+         },
+         "torso": {
+          "size": [
+           2,
+           2,
+           1
+          ],
+          "centre": [
+           0,
+           3,
+           0
+          ]
+         }
+        },
+        "gaps": {
+         "gaps": {
+          "leftArm": 0,
+          "rightArm": 0,
+          "leftLeg": 0,
+          "rightLeg": 0
+         },
+         "pass": true
+        }
+       },
+       "weapons": [],
+       "bodyAcc": []
+      }
+     }
+    },
+    "errors": [],
+    "box": {
+     "min": [
+      -6.6,
+      0,
+      -1
+     ],
+     "max": [
+      2,
+      6.5,
+      0.7
+     ]
+    },
+    "subjectSize": [
+     4,
+     6.53,
+     1.66
+    ],
+    "heroSize": [
+     4,
+     6,
+     1.74
+    ],
+    "meshes": 19
+   },
+   "info": {
+    "slot": "sky_syferfontein",
+    "id": "syferfontein_6d_clear_puresky",
+    "file": "syferfontein_6d_clear_puresky_1k.hdr",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.599,
+    "sunEl": 8,
+    "exposure": 1
+   },
+   "views": {
+    "front": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.3289,
+      "subject": {
+       "silhouette": 0.0856,
+       "bbox": 0.153,
+       "unoccluded": 1,
+       "pixels": 23156
+      },
+      "hero": {
+       "bbox": 0.1417,
+       "unoccluded": 1,
+       "heightFrac": 0.458,
+       "pixels": 23636
+      },
+      "clearance": 6.05,
+      "setShare": 0.0856,
+      "frameShare": 0.694
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       5.94,
+       6.05,
+       23.9
+      ],
+      "target": [
+       -2.21,
+       3.36,
+       0.65
+      ],
+      "fov": 30
+     }
+    },
+    "q34": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.2951,
+      "subject": {
+       "silhouette": 0.0977,
+       "bbox": 0.1646,
+       "unoccluded": 1,
+       "pixels": 26408
+      },
+      "hero": {
+       "bbox": 0.1118,
+       "unoccluded": 0.977,
+       "heightFrac": 0.44,
+       "pixels": 19015
+      },
+      "clearance": 6.05,
+      "setShare": 0.0977,
+      "frameShare": 0.697
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       6.04,
+       6.05,
+       22.33
+      ],
+      "target": [
+       -2.11,
+       3.36,
+       -0.93
+      ],
+      "fov": 30
+     }
+    }
+   }
   },
   "STATUE": {
    "id": 112493464,
-   "n": "?",
-   "label": null,
-   "error": "asset_loaded FAIL statue 112493464 (not an R6 character in the cache)",
-   "build": null,
-   "info": null,
-   "views": {}
+   "n": 4,
+   "label": "Perseus statue 112493464",
+   "error": null,
+   "build": {
+    "items": {
+     "STATUE": {
+      "ok": true,
+      "rep": {
+       "assets": {
+        "need": [
+         "hat:s112493464_1",
+         "shirt:78513309",
+         "pants:80298296",
+         "body:store:112493464"
+        ],
+        "missing": [],
+        "textures": {
+         "failed": []
+        }
+       },
+       "r6": {
+        "source": "r6",
+        "parts": {
+         "leftArm": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           -1.5,
+           4,
+           0
+          ]
+         },
+         "rightArm": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           1.5,
+           4,
+           0
+          ]
+         },
+         "leftLeg": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           -0.5,
+           2,
+           0
+          ]
+         },
+         "rightLeg": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           0.5,
+           2,
+           0
+          ]
+         },
+         "torso": {
+          "size": [
+           2,
+           2,
+           1
+          ],
+          "centre": [
+           0,
+           3,
+           0
+          ],
+          "charMesh": 48112070
+         }
+        },
+        "gaps": {
+         "gaps": {
+          "leftArm": 0,
+          "rightArm": 0,
+          "leftLeg": 0,
+          "rightLeg": 0
+         },
+         "pass": true
+        }
+       },
+       "weapons": [],
+       "bodyAcc": []
+      }
+     }
+    },
+    "errors": [],
+    "box": {
+     "min": [
+      -6.6,
+      0,
+      -1.3
+     ],
+     "max": [
+      2,
+      6,
+      1.8
+     ]
+    },
+    "subjectSize": [
+     4,
+     5.96,
+     3.08
+    ],
+    "heroSize": [
+     4,
+     6,
+     1.74
+    ],
+    "meshes": 17
+   },
+   "info": {
+    "slot": "sky_syferfontein",
+    "id": "syferfontein_6d_clear_puresky",
+    "file": "syferfontein_6d_clear_puresky_1k.hdr",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.599,
+    "sunEl": 8,
+    "exposure": 1
+   },
+   "views": {
+    "front": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.2955,
+      "subject": {
+       "silhouette": 0.0826,
+       "bbox": 0.1315,
+       "unoccluded": 1,
+       "pixels": 22335
+      },
+      "hero": {
+       "bbox": 0.1373,
+       "unoccluded": 1,
+       "heightFrac": 0.452,
+       "pixels": 23032
+      },
+      "clearance": 5.79,
+      "setShare": 0.0826,
+      "frameShare": 0.697
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       6.07,
+       5.79,
+       24.26
+      ],
+      "target": [
+       -2.09,
+       3.1,
+       1
+      ],
+      "fov": 30
+     }
+    },
+    "q34": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.2678,
+      "subject": {
+       "silhouette": 0.0921,
+       "bbox": 0.1432,
+       "unoccluded": 1,
+       "pixels": 24896
+      },
+      "hero": {
+       "bbox": 0.11,
+       "unoccluded": 0.977,
+       "heightFrac": 0.437,
+       "pixels": 18663
+      },
+      "clearance": 5.79,
+      "setShare": 0.0921,
+      "frameShare": 0.696
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       5.91,
+       5.79,
+       22.68
+      ],
+      "target": [
+       -2.24,
+       3.1,
+       -0.58
+      ],
+      "fov": 30
+     }
+    }
+   }
   },
   "S12": {
    "id": 4001679610,
    "n": 12,
-   "label": null,
-   "error": "asset_loaded FAIL set 4001679610 (parse: k is not defined)",
-   "build": null,
-   "info": null,
-   "views": {}
+   "label": "Set G353 Greek Temple 4001679610",
+   "error": null,
+   "build": {
+    "items": {
+     "S12": {
+      "ok": true,
+      "parts": 32348,
+      "merged": 32348,
+      "size": [
+       185.1,
+       154.3,
+       430.9
+      ],
+      "tris": 34912
+     }
+    },
+    "errors": [],
+    "heroSpot": {
+     "x": 0,
+     "y": 9.88,
+     "z": 0,
+     "fromCentre": 0
+    },
+    "box": {
+     "min": [
+      -92.6,
+      0,
+      -215.4
+     ],
+     "max": [
+      92.6,
+      154.3,
+      215.4
+     ]
+    },
+    "subjectSize": [
+     185.12,
+     154.29,
+     430.85
+    ],
+    "heroSize": [
+     4,
+     6,
+     1.74
+    ],
+    "meshes": 25
+   },
+   "info": {
+    "slot": "sky_syferfontein",
+    "id": "syferfontein_6d_clear_puresky",
+    "file": "syferfontein_6d_clear_puresky_1k.hdr",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.599,
+    "sunEl": 8,
+    "exposure": 1
+   },
+   "views": {
+    "wide": {
+     "gate": {
+      "pass": true,
+      "rule": "setwide",
+      "covered": 0.2745,
+      "subject": {
+       "silhouette": 0.1725,
+       "bbox": 0.2745,
+       "unoccluded": 0.999,
+       "pixels": 44155
+      },
+      "hero": {
+       "bbox": 0,
+       "unoccluded": 0,
+       "heightFrac": 0,
+       "pixels": 0
+      },
+      "clearance": null,
+      "setShare": 0.1725,
+      "frameShare": 0.968
+     },
+     "tried": 1,
+     "label": "off35 el32 x1",
+     "cam": {
+      "pos": [
+       202.45,
+       459.58,
+       577.58
+      ],
+      "target": [
+       0,
+       77.14,
+       0
+      ],
+      "fov": 40
+     }
+    },
+    "ground": {
+     "gate": {
+      "pass": true,
+      "rule": "set",
+      "covered": 1,
+      "subject": {
+       "silhouette": 0.8853,
+       "bbox": 1,
+       "unoccluded": 0.996,
+       "pixels": 226639
+      },
+      "hero": {
+       "bbox": 0.0066,
+       "unoccluded": 1,
+       "heightFrac": 0.125,
+       "pixels": 1042
+      },
+      "clearance": 3.4,
+      "setShare": 0.8853,
+      "frameShare": 0.891
+     },
+     "tried": 36,
+     "label": "off-140 r46",
+     "cam": {
+      "pos": [
+       -11.37,
+       13.28,
+       -44.57
+      ],
+      "target": [
+       0,
+       12.88,
+       0
+      ],
+      "fov": 55
+     }
+    }
+   }
   },
   "S13": {
    "id": 81006639697888,
    "n": 13,
    "label": null,
-   "error": "asset_loaded FAIL set 81006639697888 (parse: k is not defined)",
+   "error": "asset_loaded FAIL set 81006639697888 (not downloadable ({\"id\":81006639697888,\"why\":\"greek2 model\",\"route\":\"none\",\"keyHttp\":200,\"error\":\"[{\\\"code\\\":403,\\\"message\\\":\\\"User is not authorized to access Asset.\\\",\\\"customE))",
    "build": null,
    "info": null,
    "views": {}
@@ -66,86 +1130,2373 @@
   "S14": {
    "id": 2858677739,
    "n": 14,
-   "label": null,
-   "error": "asset_loaded FAIL set 2858677739 (parse: k is not defined)",
-   "build": null,
-   "info": null,
-   "views": {}
+   "label": "Set G346 Athenian Temple 2858677739",
+   "error": null,
+   "build": {
+    "items": {
+     "S14": {
+      "ok": true,
+      "parts": 1853,
+      "merged": 1853,
+      "size": [
+       208.4,
+       71.7,
+       158
+      ],
+      "tris": 1367188
+     }
+    },
+    "errors": [],
+    "heroSpot": {
+     "x": 0,
+     "y": 8.66,
+     "z": 0,
+     "fromCentre": 0
+    },
+    "box": {
+     "min": [
+      -104.2,
+      0,
+      -79
+     ],
+     "max": [
+      104.2,
+      71.7,
+      79
+     ]
+    },
+    "subjectSize": [
+     208.36,
+     71.66,
+     157.95
+    ],
+    "heroSize": [
+     4,
+     6,
+     1.74
+    ],
+    "meshes": 30
+   },
+   "info": {
+    "slot": "sky_syferfontein",
+    "id": "syferfontein_6d_clear_puresky",
+    "file": "syferfontein_6d_clear_puresky_1k.hdr",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.599,
+    "sunEl": 8,
+    "exposure": 1
+   },
+   "views": {
+    "wide": {
+     "gate": {
+      "pass": true,
+      "rule": "setwide",
+      "covered": 0.2936,
+      "subject": {
+       "silhouette": 0.1856,
+       "bbox": 0.2936,
+       "unoccluded": 1,
+       "pixels": 47513
+      },
+      "hero": {
+       "bbox": 0,
+       "unoccluded": 0,
+       "heightFrac": 0,
+       "pixels": 0
+      },
+      "clearance": null,
+      "setShare": 0.1856,
+      "frameShare": 0.998
+     },
+     "tried": 1,
+     "label": "off35 el32 x1",
+     "cam": {
+      "pos": [
+       111.18,
+       245.86,
+       317.19
+      ],
+      "target": [
+       0,
+       35.83,
+       0
+      ],
+      "fov": 40
+     }
+    },
+    "ground": {
+     "gate": {
+      "pass": true,
+      "rule": "set",
+      "covered": 1,
+      "subject": {
+       "silhouette": 0.8526,
+       "bbox": 1,
+       "unoccluded": 0.997,
+       "pixels": 218274
+      },
+      "hero": {
+       "bbox": 0.006,
+       "unoccluded": 1,
+       "heightFrac": 0.182,
+       "pixels": 996
+      },
+      "clearance": 3.4,
+      "setShare": 0.8526,
+      "frameShare": 0.857
+     },
+     "tried": 36,
+     "label": "off-35 r32",
+     "cam": {
+      "pos": [
+       32,
+       12.06,
+       0.38
+      ],
+      "target": [
+       0,
+       11.66,
+       0
+      ],
+      "fov": 55
+     }
+    }
+   }
   },
-  "P3": {
+  "C3": {
    "id": 2683482724,
    "n": 3,
-   "label": null,
-   "error": "asset_loaded FAIL zeus 2683482724 (parse: k is not defined)",
-   "build": null,
-   "info": null,
-   "views": {}
+   "label": "Zeus (OWNER = G90) 2683482724",
+   "error": null,
+   "build": {
+    "items": {
+     "A3": {
+      "ok": true,
+      "rep": {
+       "assets": {
+        "need": [
+         "hair:s2683482724_2",
+         "shirt:1692326862",
+         "pants:769905203",
+         "body:store:2683482724",
+         "body accessory:s2683482724_1"
+        ],
+        "missing": [],
+        "textures": {
+         "failed": []
+        }
+       },
+       "r6": {
+        "source": "r6",
+        "parts": {
+         "leftArm": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           -1.5,
+           4,
+           0
+          ]
+         },
+         "rightArm": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           1.5,
+           4,
+           0
+          ]
+         },
+         "leftLeg": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           -0.5,
+           2,
+           0
+          ]
+         },
+         "rightLeg": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           0.5,
+           2,
+           0
+          ]
+         },
+         "torso": {
+          "size": [
+           2,
+           2,
+           1
+          ],
+          "centre": [
+           0,
+           3,
+           0
+          ]
+         }
+        },
+        "gaps": {
+         "gaps": {
+          "leftArm": 0,
+          "rightArm": 0,
+          "leftLeg": 0,
+          "rightLeg": 0
+         },
+         "pass": true
+        }
+       },
+       "weapons": [],
+       "bodyAcc": [
+        {
+         "key": "s2683482724_1",
+         "part": "torso"
+        }
+       ]
+      }
+     }
+    },
+    "errors": [],
+    "box": {
+     "min": [
+      -6.6,
+      0,
+      -1.1
+     ],
+     "max": [
+      2,
+      6,
+      0.8
+     ]
+    },
+    "subjectSize": [
+     4,
+     5.4,
+     1.97
+    ],
+    "heroSize": [
+     4,
+     6,
+     1.74
+    ],
+    "meshes": 18
+   },
+   "info": {
+    "slot": "sky_syferfontein",
+    "id": "syferfontein_6d_clear_puresky",
+    "file": "syferfontein_6d_clear_puresky_1k.hdr",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.599,
+    "sunEl": 8,
+    "exposure": 1
+   },
+   "views": {
+    "front": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.3045,
+      "subject": {
+       "silhouette": 0.0844,
+       "bbox": 0.1274,
+       "unoccluded": 1,
+       "pixels": 22820
+      },
+      "hero": {
+       "bbox": 0.1417,
+       "unoccluded": 1,
+       "heightFrac": 0.458,
+       "pixels": 23722
+      },
+      "clearance": 5.79,
+      "setShare": 0.0844,
+      "frameShare": 0.697
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       5.94,
+       5.79,
+       23.89
+      ],
+      "target": [
+       -2.22,
+       3.1,
+       0.63
+      ],
+      "fov": 30
+     }
+    },
+    "q34": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.2729,
+      "subject": {
+       "silhouette": 0.0923,
+       "bbox": 0.137,
+       "unoccluded": 1,
+       "pixels": 24965
+      },
+      "hero": {
+       "bbox": 0.1118,
+       "unoccluded": 0.977,
+       "heightFrac": 0.44,
+       "pixels": 19025
+      },
+      "clearance": 5.79,
+      "setShare": 0.0923,
+      "frameShare": 0.696
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       6.05,
+       5.79,
+       22.32
+      ],
+      "target": [
+       -2.1,
+       3.1,
+       -0.94
+      ],
+      "fov": 30
+     }
+    }
+   }
   },
-  "P4": {
+  "C4": {
    "id": 112493464,
    "n": 4,
-   "label": null,
-   "error": "asset_loaded FAIL perseus 112493464 (parse: k is not defined)",
-   "build": null,
-   "info": null,
-   "views": {}
+   "label": "Perseus (OWNER, marble statue) 112493464",
+   "error": null,
+   "build": {
+    "items": {
+     "A4": {
+      "ok": true,
+      "rep": {
+       "assets": {
+        "need": [
+         "hat:s112493464_1",
+         "shirt:78513309",
+         "pants:80298296",
+         "body:store:112493464"
+        ],
+        "missing": [],
+        "textures": {
+         "failed": []
+        }
+       },
+       "r6": {
+        "source": "r6",
+        "parts": {
+         "leftArm": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           -1.5,
+           4,
+           0
+          ]
+         },
+         "rightArm": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           1.5,
+           4,
+           0
+          ]
+         },
+         "leftLeg": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           -0.5,
+           2,
+           0
+          ]
+         },
+         "rightLeg": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           0.5,
+           2,
+           0
+          ]
+         },
+         "torso": {
+          "size": [
+           2,
+           2,
+           1
+          ],
+          "centre": [
+           0,
+           3,
+           0
+          ],
+          "charMesh": 48112070
+         }
+        },
+        "gaps": {
+         "gaps": {
+          "leftArm": 0,
+          "rightArm": 0,
+          "leftLeg": 0,
+          "rightLeg": 0
+         },
+         "pass": true
+        }
+       },
+       "weapons": [],
+       "bodyAcc": []
+      }
+     }
+    },
+    "errors": [],
+    "box": {
+     "min": [
+      -6.6,
+      0,
+      -1.3
+     ],
+     "max": [
+      2,
+      6,
+      1.8
+     ]
+    },
+    "subjectSize": [
+     4,
+     5.96,
+     3.08
+    ],
+    "heroSize": [
+     4,
+     6,
+     1.74
+    ],
+    "meshes": 17
+   },
+   "info": {
+    "slot": "sky_syferfontein",
+    "id": "syferfontein_6d_clear_puresky",
+    "file": "syferfontein_6d_clear_puresky_1k.hdr",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.599,
+    "sunEl": 8,
+    "exposure": 1
+   },
+   "views": {
+    "front": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.2955,
+      "subject": {
+       "silhouette": 0.0826,
+       "bbox": 0.1315,
+       "unoccluded": 1,
+       "pixels": 22335
+      },
+      "hero": {
+       "bbox": 0.1373,
+       "unoccluded": 1,
+       "heightFrac": 0.452,
+       "pixels": 23032
+      },
+      "clearance": 5.79,
+      "setShare": 0.0826,
+      "frameShare": 0.697
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       6.07,
+       5.79,
+       24.26
+      ],
+      "target": [
+       -2.09,
+       3.1,
+       1
+      ],
+      "fov": 30
+     }
+    },
+    "q34": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.2678,
+      "subject": {
+       "silhouette": 0.0921,
+       "bbox": 0.1432,
+       "unoccluded": 1,
+       "pixels": 24896
+      },
+      "hero": {
+       "bbox": 0.11,
+       "unoccluded": 0.977,
+       "heightFrac": 0.437,
+       "pixels": 18663
+      },
+      "clearance": 5.79,
+      "setShare": 0.0921,
+      "frameShare": 0.696
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       5.91,
+       5.79,
+       22.68
+      ],
+      "target": [
+       -2.24,
+       3.1,
+       -0.58
+      ],
+      "fov": 30
+     }
+    }
+   }
+  },
+  "C7": {
+   "id": 823024702,
+   "n": 7,
+   "label": "Townsfolk G247 (+ Hermes body) 823024702",
+   "error": null,
+   "build": {
+    "items": {
+     "A7": {
+      "ok": true,
+      "rep": {
+       "assets": {
+        "need": [
+         "hair:s823024702_2",
+         "hat:s823024702_3",
+         "extra:s823024702_1",
+         "pants:776610305",
+         "body:store:823024702"
+        ],
+        "missing": [],
+        "textures": {
+         "failed": []
+        }
+       },
+       "r6": {
+        "source": "r6",
+        "parts": {
+         "leftArm": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           -1.5,
+           4,
+           0
+          ]
+         },
+         "rightArm": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           1.5,
+           4,
+           0
+          ]
+         },
+         "leftLeg": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           -0.5,
+           2,
+           0
+          ]
+         },
+         "rightLeg": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           0.5,
+           2,
+           0
+          ]
+         },
+         "torso": {
+          "size": [
+           2,
+           2,
+           1
+          ],
+          "centre": [
+           0,
+           3,
+           0
+          ]
+         }
+        },
+        "gaps": {
+         "gaps": {
+          "leftArm": 0,
+          "rightArm": 0,
+          "leftLeg": 0,
+          "rightLeg": 0
+         },
+         "pass": true
+        }
+       },
+       "weapons": [],
+       "bodyAcc": []
+      }
+     }
+    },
+    "errors": [],
+    "box": {
+     "min": [
+      -6.6,
+      0,
+      -1
+     ],
+     "max": [
+      2,
+      6,
+      0.7
+     ]
+    },
+    "subjectSize": [
+     4,
+     5.36,
+     1.41
+    ],
+    "heroSize": [
+     4,
+     6,
+     1.74
+    ],
+    "meshes": 19
+   },
+   "info": {
+    "slot": "sky_syferfontein",
+    "id": "syferfontein_6d_clear_puresky",
+    "file": "syferfontein_6d_clear_puresky_1k.hdr",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.599,
+    "sunEl": 8,
+    "exposure": 1
+   },
+   "views": {
+    "front": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.3045,
+      "subject": {
+       "silhouette": 0.0812,
+       "bbox": 0.1268,
+       "unoccluded": 1,
+       "pixels": 21953
+      },
+      "hero": {
+       "bbox": 0.1417,
+       "unoccluded": 1,
+       "heightFrac": 0.458,
+       "pixels": 23694
+      },
+      "clearance": 5.79,
+      "setShare": 0.0812,
+      "frameShare": 0.697
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       5.94,
+       5.79,
+       23.9
+      ],
+      "target": [
+       -2.21,
+       3.1,
+       0.65
+      ],
+      "fov": 30
+     }
+    },
+    "q34": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.2719,
+      "subject": {
+       "silhouette": 0.0897,
+       "bbox": 0.1364,
+       "unoccluded": 1,
+       "pixels": 24243
+      },
+      "hero": {
+       "bbox": 0.1118,
+       "unoccluded": 0.977,
+       "heightFrac": 0.44,
+       "pixels": 19039
+      },
+      "clearance": 5.79,
+      "setShare": 0.0897,
+      "frameShare": 0.697
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       6.04,
+       5.79,
+       22.33
+      ],
+      "target": [
+       -2.11,
+       3.1,
+       -0.93
+      ],
+      "fov": 30
+     }
+    }
+   }
+  },
+  "C8": {
+   "id": 1058144111,
+   "n": 8,
+   "label": "Townsfolk G206 1058144111",
+   "error": null,
+   "build": {
+    "items": {
+     "A8": {
+      "ok": true,
+      "rep": {
+       "assets": {
+        "need": [
+         "hat:s1058144111_1",
+         "shirt:164852044",
+         "pants:429244941",
+         "body:store:1058144111"
+        ],
+        "missing": [],
+        "textures": {
+         "failed": []
+        }
+       },
+       "r6": {
+        "source": "r6",
+        "parts": {
+         "leftArm": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           -1.5,
+           4,
+           0
+          ]
+         },
+         "rightArm": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           1.5,
+           4,
+           0
+          ]
+         },
+         "leftLeg": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           -0.5,
+           2,
+           0
+          ]
+         },
+         "rightLeg": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           0.5,
+           2,
+           0
+          ]
+         },
+         "torso": {
+          "size": [
+           2,
+           2,
+           1
+          ],
+          "centre": [
+           0,
+           3,
+           0
+          ]
+         }
+        },
+        "gaps": {
+         "gaps": {
+          "leftArm": 0,
+          "rightArm": 0,
+          "leftLeg": 0,
+          "rightLeg": 0
+         },
+         "pass": true
+        }
+       },
+       "weapons": [],
+       "bodyAcc": []
+      }
+     }
+    },
+    "errors": [],
+    "box": {
+     "min": [
+      -6.6,
+      0,
+      -1.3
+     ],
+     "max": [
+      2,
+      6,
+      1.8
+     ]
+    },
+    "subjectSize": [
+     4,
+     5.96,
+     3.08
+    ],
+    "heroSize": [
+     4,
+     6,
+     1.74
+    ],
+    "meshes": 17
+   },
+   "info": {
+    "slot": "sky_syferfontein",
+    "id": "syferfontein_6d_clear_puresky",
+    "file": "syferfontein_6d_clear_puresky_1k.hdr",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.599,
+    "sunEl": 8,
+    "exposure": 1
+   },
+   "views": {
+    "front": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.2955,
+      "subject": {
+       "silhouette": 0.084,
+       "bbox": 0.1315,
+       "unoccluded": 1,
+       "pixels": 22727
+      },
+      "hero": {
+       "bbox": 0.1373,
+       "unoccluded": 1,
+       "heightFrac": 0.452,
+       "pixels": 23032
+      },
+      "clearance": 5.79,
+      "setShare": 0.084,
+      "frameShare": 0.697
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       6.07,
+       5.79,
+       24.26
+      ],
+      "target": [
+       -2.09,
+       3.1,
+       1
+      ],
+      "fov": 30
+     }
+    },
+    "q34": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.2678,
+      "subject": {
+       "silhouette": 0.0921,
+       "bbox": 0.1432,
+       "unoccluded": 1,
+       "pixels": 24899
+      },
+      "hero": {
+       "bbox": 0.11,
+       "unoccluded": 0.977,
+       "heightFrac": 0.437,
+       "pixels": 18662
+      },
+      "clearance": 5.79,
+      "setShare": 0.0921,
+      "frameShare": 0.696
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       5.91,
+       5.79,
+       22.68
+      ],
+      "target": [
+       -2.24,
+       3.1,
+       -0.58
+      ],
+      "fov": 30
+     }
+    }
+   }
+  },
+  "C9": {
+   "id": 77566837,
+   "n": 9,
+   "label": "Townsfolk G245 77566837",
+   "error": null,
+   "build": {
+    "items": {
+     "A9": {
+      "ok": true,
+      "rep": {
+       "assets": {
+        "need": [
+         "pants:19349040",
+         "body:store:77566837"
+        ],
+        "missing": [],
+        "textures": {
+         "failed": []
+        }
+       },
+       "r6": {
+        "source": "r6",
+        "parts": {
+         "leftArm": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           -1.5,
+           4,
+           0
+          ]
+         },
+         "rightArm": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           1.5,
+           4,
+           0
+          ]
+         },
+         "leftLeg": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           -0.5,
+           2,
+           0
+          ]
+         },
+         "rightLeg": {
+          "size": [
+           1,
+           2,
+           1
+          ],
+          "pivot": [
+           0.5,
+           2,
+           0
+          ]
+         },
+         "torso": {
+          "size": [
+           2,
+           2,
+           1
+          ],
+          "centre": [
+           0,
+           3,
+           0
+          ]
+         }
+        },
+        "gaps": {
+         "gaps": {
+          "leftArm": 0,
+          "rightArm": 0,
+          "leftLeg": 0,
+          "rightLeg": 0
+         },
+         "pass": true
+        }
+       },
+       "weapons": [],
+       "bodyAcc": []
+      }
+     }
+    },
+    "errors": [],
+    "box": {
+     "min": [
+      -6.6,
+      0,
+      -1
+     ],
+     "max": [
+      2,
+      6,
+      0.7
+     ]
+    },
+    "subjectSize": [
+     4,
+     5.2,
+     1.2
+    ],
+    "heroSize": [
+     4,
+     6,
+     1.74
+    ],
+    "meshes": 16
+   },
+   "info": {
+    "slot": "sky_syferfontein",
+    "id": "syferfontein_6d_clear_puresky",
+    "file": "syferfontein_6d_clear_puresky_1k.hdr",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.599,
+    "sunEl": 8,
+    "exposure": 1
+   },
+   "views": {
+    "front": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.3045,
+      "subject": {
+       "silhouette": 0.08,
+       "bbox": 0.1233,
+       "unoccluded": 1,
+       "pixels": 21626
+      },
+      "hero": {
+       "bbox": 0.1417,
+       "unoccluded": 1,
+       "heightFrac": 0.458,
+       "pixels": 23694
+      },
+      "clearance": 5.79,
+      "setShare": 0.08,
+      "frameShare": 0.697
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       5.94,
+       5.79,
+       23.9
+      ],
+      "target": [
+       -2.21,
+       3.1,
+       0.65
+      ],
+      "fov": 30
+     }
+    },
+    "q34": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.2719,
+      "subject": {
+       "silhouette": 0.0878,
+       "bbox": 0.1323,
+       "unoccluded": 1,
+       "pixels": 23736
+      },
+      "hero": {
+       "bbox": 0.1118,
+       "unoccluded": 0.977,
+       "heightFrac": 0.44,
+       "pixels": 19039
+      },
+      "clearance": 5.79,
+      "setShare": 0.0878,
+      "frameShare": 0.697
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       6.04,
+       5.79,
+       22.33
+      ],
+      "target": [
+       -2.11,
+       3.1,
+       -0.93
+      ],
+      "fov": 30
+     }
+    }
+   }
   },
   "P5": {
    "id": 303180922,
    "n": 5,
-   "label": null,
-   "error": "asset_loaded FAIL minotaur 303180922 (parse: k is not defined)",
-   "build": null,
-   "info": null,
-   "views": {}
+   "label": "Minotaur (OWNER) 303180922",
+   "error": null,
+   "build": {
+    "items": {
+     "P5": {
+      "ok": true,
+      "parts": 232,
+      "merged": 0,
+      "size": [
+       14.8,
+       21.7,
+       20.1
+      ],
+      "tris": 59488
+     }
+    },
+    "errors": [],
+    "box": {
+     "min": [
+      -12,
+      0,
+      -10
+     ],
+     "max": [
+      7.4,
+      21.7,
+      10
+     ]
+    },
+    "subjectSize": [
+     14.76,
+     21.69,
+     20.09
+    ],
+    "heroSize": [
+     4,
+     6,
+     1.74
+    ],
+    "meshes": 241
+   },
+   "info": {
+    "slot": "sky_syferfontein",
+    "id": "syferfontein_6d_clear_puresky",
+    "file": "syferfontein_6d_clear_puresky_1k.hdr",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.599,
+    "sunEl": 8,
+    "exposure": 1
+   },
+   "views": {
+    "front": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.5203,
+      "subject": {
+       "silhouette": 0.186,
+       "bbox": 0.3791,
+       "unoccluded": 1,
+       "pixels": 50285
+      },
+      "hero": {
+       "bbox": 0.028,
+       "unoccluded": 1,
+       "heightFrac": 0.202,
+       "pixels": 4645
+      },
+      "clearance": 16.84,
+      "setShare": 0.186,
+      "frameShare": 0.715
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       16.05,
+       16.84,
+       52.74
+      ],
+      "target": [
+       -2.17,
+       10.95,
+       0.76
+      ],
+      "fov": 30
+     }
+    },
+    "q34": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.5009,
+      "subject": {
+       "silhouette": 0.275,
+       "bbox": 0.4564,
+       "unoccluded": 1,
+       "pixels": 74357
+      },
+      "hero": {
+       "bbox": 0.0205,
+       "unoccluded": 1,
+       "heightFrac": 0.19,
+       "pixels": 3565
+      },
+      "clearance": 16.84,
+      "setShare": 0.275,
+      "frameShare": 0.726
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       16.07,
+       16.84,
+       51.17
+      ],
+      "target": [
+       -2.15,
+       10.95,
+       -0.81
+      ],
+      "fov": 30
+     }
+    }
+   }
   },
   "P6": {
    "id": 126535057692291,
    "n": 6,
-   "label": null,
-   "error": "asset_loaded FAIL cyclops 126535057692291 (parse: k is not defined)",
-   "build": null,
-   "info": null,
-   "views": {}
-  },
-  "P7": {
-   "id": 823024702,
-   "n": 7,
-   "label": null,
-   "error": "asset_loaded FAIL townsfolk 823024702 (parse: k is not defined)",
-   "build": null,
-   "info": null,
-   "views": {}
-  },
-  "P8": {
-   "id": 1058144111,
-   "n": 8,
-   "label": null,
-   "error": "asset_loaded FAIL townsfolk 1058144111 (parse: k is not defined)",
-   "build": null,
-   "info": null,
-   "views": {}
-  },
-  "P9": {
-   "id": 77566837,
-   "n": 9,
-   "label": null,
-   "error": "asset_loaded FAIL townsfolk 77566837 (parse: k is not defined)",
-   "build": null,
-   "info": null,
-   "views": {}
+   "label": "Cyclops (OWNER) 126535057692291",
+   "error": null,
+   "build": {
+    "items": {
+     "P6": {
+      "ok": true,
+      "parts": 1,
+      "merged": 0,
+      "size": [
+       3,
+       3.8,
+       1.5
+      ],
+      "tris": 0
+     }
+    },
+    "errors": [],
+    "box": {
+     "min": [
+      -6.1,
+      0,
+      -1
+     ],
+     "max": [
+      1.5,
+      6,
+      0.8
+     ]
+    },
+    "subjectSize": [
+     3,
+     3.76,
+     1.51
+    ],
+    "heroSize": [
+     4,
+     6,
+     1.74
+    ],
+    "meshes": 10
+   },
+   "info": {
+    "slot": "sky_syferfontein",
+    "id": "syferfontein_6d_clear_puresky",
+    "file": "syferfontein_6d_clear_puresky_1k.hdr",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.599,
+    "sunEl": 8,
+    "exposure": 1
+   },
+   "views": {
+    "front": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.3435,
+      "subject": {
+       "silhouette": 0.0879,
+       "bbox": 0.0889,
+       "unoccluded": 1,
+       "pixels": 23779
+      },
+      "hero": {
+       "bbox": 0.1777,
+       "unoccluded": 1,
+       "heightFrac": 0.513,
+       "pixels": 29602
+      },
+      "clearance": 5.52,
+      "setShare": 0.0879,
+      "frameShare": 0.703
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       5.09,
+       5.52,
+       21.47
+      ],
+      "target": [
+       -2.21,
+       3.1,
+       0.65
+      ],
+      "fov": 30
+     }
+    },
+    "q34": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.3207,
+      "subject": {
+       "silhouette": 0.1064,
+       "bbox": 0.1155,
+       "unoccluded": 0.999,
+       "pixels": 28770
+      },
+      "hero": {
+       "bbox": 0.1422,
+       "unoccluded": 0.959,
+       "heightFrac": 0.496,
+       "pixels": 23720
+      },
+      "clearance": 5.52,
+      "setShare": 0.1064,
+      "frameShare": 0.702
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       5.19,
+       5.52,
+       19.9
+      ],
+      "target": [
+       -2.11,
+       3.1,
+       -0.93
+      ],
+      "fov": 30
+     }
+    }
+   }
   },
   "P10": {
    "id": 109290430228255,
    "n": 10,
-   "label": null,
-   "error": "asset_loaded FAIL snake 109290430228255 (parse: k is not defined)",
-   "build": null,
-   "info": null,
-   "views": {}
+   "label": "Pet snake G278 109290430228255",
+   "error": null,
+   "build": {
+    "items": {
+     "P10": {
+      "ok": true,
+      "parts": 50,
+      "merged": 0,
+      "size": [
+       4.4,
+       3,
+       4.4
+      ],
+      "tris": 0
+     }
+    },
+    "errors": [],
+    "box": {
+     "min": [
+      -6.8,
+      0,
+      -2.2
+     ],
+     "max": [
+      2.2,
+      6,
+      2.2
+     ]
+    },
+    "subjectSize": [
+     4.43,
+     2.99,
+     4.35
+    ],
+    "heroSize": [
+     4,
+     6,
+     1.74
+    ],
+    "meshes": 59
+   },
+   "info": {
+    "slot": "sky_syferfontein",
+    "id": "syferfontein_6d_clear_puresky",
+    "file": "syferfontein_6d_clear_puresky_1k.hdr",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.599,
+    "sunEl": 8,
+    "exposure": 1
+   },
+   "views": {
+    "front": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.2964,
+      "subject": {
+       "silhouette": 0.0346,
+       "bbox": 0.0726,
+       "unoccluded": 1,
+       "pixels": 9361
+      },
+      "hero": {
+       "bbox": 0.1293,
+       "unoccluded": 1,
+       "heightFrac": 0.437,
+       "pixels": 21581
+      },
+      "clearance": 5.91,
+      "setShare": 0.0346,
+      "frameShare": 0.696
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       6.35,
+       5.91,
+       25.07
+      ],
+      "target": [
+       -2.17,
+       3.1,
+       0.76
+      ],
+      "fov": 30
+     }
+    },
+    "q34": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.2696,
+      "subject": {
+       "silhouette": 0.0396,
+       "bbox": 0.0772,
+       "unoccluded": 1,
+       "pixels": 10697
+      },
+      "hero": {
+       "bbox": 0.1011,
+       "unoccluded": 1,
+       "heightFrac": 0.417,
+       "pixels": 17671
+      },
+      "clearance": 5.91,
+      "setShare": 0.0396,
+      "frameShare": 0.696
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12",
+     "cam": {
+      "pos": [
+       6.37,
+       5.91,
+       23.49
+      ],
+      "target": [
+       -2.15,
+       3.1,
+       -0.81
+      ],
+      "fov": 30
+     }
+    }
+   }
   }
  },
- "lookmetrics": {},
+ "lookmetrics": {
+  "C1_front": {
+   "metrics": {
+    "luma": 0.602,
+    "rms_contrast": 0.183,
+    "tonal_range": 0.557,
+    "colourfulness": 19.855,
+    "saturation": 0.139,
+    "detail": 162.656
+   },
+   "inBand": {
+    "luma": true,
+    "rms_contrast": true,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "C1_q34": {
+   "metrics": {
+    "luma": 0.603,
+    "rms_contrast": 0.176,
+    "tonal_range": 0.537,
+    "colourfulness": 19.271,
+    "saturation": 0.134,
+    "detail": 138.83
+   },
+   "inBand": {
+    "luma": true,
+    "rms_contrast": true,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "C2_front": {
+   "metrics": {
+    "luma": 0.679,
+    "rms_contrast": 0.107,
+    "tonal_range": 0.271,
+    "colourfulness": 26.825,
+    "saturation": 0.106,
+    "detail": 154.251
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "C2_q34": {
+   "metrics": {
+    "luma": 0.659,
+    "rms_contrast": 0.106,
+    "tonal_range": 0.239,
+    "colourfulness": 28.692,
+    "saturation": 0.109,
+    "detail": 116.625
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": true,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "saturation",
+    "detail"
+   ]
+  },
+  "P11_front": {
+   "metrics": {
+    "luma": 0.664,
+    "rms_contrast": 0.112,
+    "tonal_range": 0.271,
+    "colourfulness": 19.717,
+    "saturation": 0.087,
+    "detail": 146.069
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "P11_q34": {
+   "metrics": {
+    "luma": 0.65,
+    "rms_contrast": 0.111,
+    "tonal_range": 0.239,
+    "colourfulness": 20.127,
+    "saturation": 0.088,
+    "detail": 117.03
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "HERMES_front": {
+   "metrics": {
+    "luma": 0.679,
+    "rms_contrast": 0.109,
+    "tonal_range": 0.271,
+    "colourfulness": 21.679,
+    "saturation": 0.095,
+    "detail": 246.932
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "HERMES_q34": {
+   "metrics": {
+    "luma": 0.661,
+    "rms_contrast": 0.108,
+    "tonal_range": 0.239,
+    "colourfulness": 21.205,
+    "saturation": 0.093,
+    "detail": 269.827
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "STATUE_front": {
+   "metrics": {
+    "luma": 0.676,
+    "rms_contrast": 0.107,
+    "tonal_range": 0.271,
+    "colourfulness": 18.385,
+    "saturation": 0.085,
+    "detail": 146.445
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "STATUE_q34": {
+   "metrics": {
+    "luma": 0.658,
+    "rms_contrast": 0.108,
+    "tonal_range": 0.239,
+    "colourfulness": 17.359,
+    "saturation": 0.08,
+    "detail": 120.045
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "S12_wide": {
+   "metrics": {
+    "luma": 0.506,
+    "rms_contrast": 0.072,
+    "tonal_range": 0.239,
+    "colourfulness": 22.181,
+    "saturation": 0.131,
+    "detail": 150.984
+   },
+   "inBand": {
+    "luma": true,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "S12_ground": {
+   "metrics": {
+    "luma": 0.648,
+    "rms_contrast": 0.1,
+    "tonal_range": 0.318,
+    "colourfulness": 18.456,
+    "saturation": 0.137,
+    "detail": 418.609
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": true
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation"
+   ]
+  },
+  "S14_wide": {
+   "metrics": {
+    "luma": 0.523,
+    "rms_contrast": 0.076,
+    "tonal_range": 0.278,
+    "colourfulness": 28.848,
+    "saturation": 0.121,
+    "detail": 420.114
+   },
+   "inBand": {
+    "luma": true,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": true,
+    "saturation": false,
+    "detail": true
+   },
+   "outOfBand": [
+    "rms_contrast",
+    "tonal_range",
+    "saturation"
+   ]
+  },
+  "S14_ground": {
+   "metrics": {
+    "luma": 0.658,
+    "rms_contrast": 0.134,
+    "tonal_range": 0.455,
+    "colourfulness": 42.247,
+    "saturation": 0.174,
+    "detail": 950.317
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": true,
+    "saturation": false,
+    "detail": true
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "saturation"
+   ]
+  },
+  "C3_front": {
+   "metrics": {
+    "luma": 0.677,
+    "rms_contrast": 0.11,
+    "tonal_range": 0.271,
+    "colourfulness": 21.261,
+    "saturation": 0.095,
+    "detail": 239.732
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "C3_q34": {
+   "metrics": {
+    "luma": 0.658,
+    "rms_contrast": 0.11,
+    "tonal_range": 0.239,
+    "colourfulness": 19.64,
+    "saturation": 0.09,
+    "detail": 161.161
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "C4_front": {
+   "metrics": {
+    "luma": 0.654,
+    "rms_contrast": 0.135,
+    "tonal_range": 0.322,
+    "colourfulness": 24.244,
+    "saturation": 0.11,
+    "detail": 284.365
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "C4_q34": {
+   "metrics": {
+    "luma": 0.636,
+    "rms_contrast": 0.141,
+    "tonal_range": 0.388,
+    "colourfulness": 22.901,
+    "saturation": 0.109,
+    "detail": 284.947
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "C7_front": {
+   "metrics": {
+    "luma": 0.681,
+    "rms_contrast": 0.11,
+    "tonal_range": 0.271,
+    "colourfulness": 22.118,
+    "saturation": 0.096,
+    "detail": 250.129
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "C7_q34": {
+   "metrics": {
+    "luma": 0.66,
+    "rms_contrast": 0.111,
+    "tonal_range": 0.239,
+    "colourfulness": 21.037,
+    "saturation": 0.094,
+    "detail": 266.442
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "C8_front": {
+   "metrics": {
+    "luma": 0.671,
+    "rms_contrast": 0.127,
+    "tonal_range": 0.298,
+    "colourfulness": 20.07,
+    "saturation": 0.096,
+    "detail": 314.922
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "C8_q34": {
+   "metrics": {
+    "luma": 0.653,
+    "rms_contrast": 0.127,
+    "tonal_range": 0.275,
+    "colourfulness": 19.222,
+    "saturation": 0.092,
+    "detail": 294.161
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "C9_front": {
+   "metrics": {
+    "luma": 0.682,
+    "rms_contrast": 0.11,
+    "tonal_range": 0.271,
+    "colourfulness": 27.173,
+    "saturation": 0.105,
+    "detail": 160.153
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "C9_q34": {
+   "metrics": {
+    "luma": 0.662,
+    "rms_contrast": 0.107,
+    "tonal_range": 0.239,
+    "colourfulness": 27.95,
+    "saturation": 0.107,
+    "detail": 122.059
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "P5_front": {
+   "metrics": {
+    "luma": 0.617,
+    "rms_contrast": 0.134,
+    "tonal_range": 0.345,
+    "colourfulness": 15.95,
+    "saturation": 0.093,
+    "detail": 132.342
+   },
+   "inBand": {
+    "luma": true,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "P5_q34": {
+   "metrics": {
+    "luma": 0.595,
+    "rms_contrast": 0.156,
+    "tonal_range": 0.467,
+    "colourfulness": 17.01,
+    "saturation": 0.105,
+    "detail": 153.235
+   },
+   "inBand": {
+    "luma": true,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "P6_front": {
+   "metrics": {
+    "luma": 0.675,
+    "rms_contrast": 0.106,
+    "tonal_range": 0.271,
+    "colourfulness": 19.001,
+    "saturation": 0.084,
+    "detail": 108.338
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "P6_q34": {
+   "metrics": {
+    "luma": 0.654,
+    "rms_contrast": 0.107,
+    "tonal_range": 0.239,
+    "colourfulness": 17.939,
+    "saturation": 0.078,
+    "detail": 104.313
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "P10_front": {
+   "metrics": {
+    "luma": 0.659,
+    "rms_contrast": 0.113,
+    "tonal_range": 0.271,
+    "colourfulness": 18.772,
+    "saturation": 0.085,
+    "detail": 106.237
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  },
+  "P10_q34": {
+   "metrics": {
+    "luma": 0.648,
+    "rms_contrast": 0.113,
+    "tonal_range": 0.239,
+    "colourfulness": 18.305,
+    "saturation": 0.084,
+    "detail": 94.29
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": false,
+    "saturation": false,
+    "detail": false
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "colourfulness",
+    "saturation",
+    "detail"
+   ]
+  }
+ },
  "rows": [
   {
    "n": 1,
@@ -153,15 +3504,33 @@
    "name": "Medusa and snake (OWNER)",
    "role": "medusa",
    "pick": "owner",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
-   "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "rig": "R6",
+   "parts": 14,
+   "meshes": 1,
+   "scriptsInSource": 0,
+   "humanoid": true,
+   "face": 472152622,
+   "route": "store6 (r6genuine)",
+   "ok": true,
+   "why": null,
+   "scriptsStripped": {
+    "Animator": 1
+   },
+   "scriptsImported": 0,
+   "droppedTotal": 1,
+   "accessories": [
+    "s2209826477_1 untitled @head"
+   ],
+   "weapons": [],
+   "clothing": {
+    "pants": 1905786525,
+    "tshirt": "MISSING 432290757"
+   },
+   "notes": [
+    "Shirt has no template id",
+    "ShirtGraphic template 432290757 missing"
+   ],
+   "loose": []
   },
   {
    "n": 2,
@@ -169,15 +3538,33 @@
    "name": "Medusa (G38 backup)",
    "role": "medusa",
    "pick": "G38",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
+   "rig": "R6",
+   "parts": 29,
+   "meshes": 23,
+   "scriptsInSource": 2,
+   "humanoid": true,
    "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "route": "store6 (r6genuine)",
+   "ok": true,
+   "why": null,
+   "scriptsStripped": {
+    "LocalScript": 1,
+    "StringValue": 8,
+    "Animation": 9,
+    "NumberValue": 3,
+    "PointLight": 1,
+    "Script": 1,
+    "Animator": 1
+   },
+   "scriptsImported": 0,
+   "droppedTotal": 24,
+   "accessories": [],
+   "weapons": [],
+   "clothing": {},
+   "notes": [
+    "no BodyColors (the part colours are used)"
+   ],
+   "loose": []
   },
   {
    "n": 3,
@@ -185,15 +3572,32 @@
    "name": "Zeus (OWNER = G90)",
    "role": "zeus",
    "pick": "owner",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
-   "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "rig": "R6",
+   "parts": 8,
+   "meshes": 2,
+   "scriptsInSource": 0,
+   "humanoid": true,
+   "face": 187335118,
+   "route": "store6 (r6genuine)",
+   "ok": true,
+   "why": null,
+   "scriptsStripped": {},
+   "scriptsImported": 0,
+   "droppedTotal": 0,
+   "accessories": [
+    "s2683482724_1 MeshPart @torso",
+    "s2683482724_2 Hair_BushyLong @head"
+   ],
+   "weapons": [],
+   "clothing": {
+    "shirt": 1692326862,
+    "pants": 769905203
+   },
+   "notes": [
+    "no BodyColors (the part colours are used)",
+    "accessory LaurelLeaves has no handle"
+   ],
+   "loose": []
   },
   {
    "n": 4,
@@ -201,15 +3605,33 @@
    "name": "Perseus (OWNER, marble statue)",
    "role": "perseus",
    "pick": "owner",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
-   "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "rig": "R6",
+   "parts": 10,
+   "meshes": 1,
+   "scriptsInSource": 11,
+   "humanoid": true,
+   "face": 44797116,
+   "route": "store6 (r6genuine)",
+   "ok": true,
+   "why": null,
+   "scriptsStripped": {
+    "Script": 11,
+    "Fire": 2
+   },
+   "scriptsImported": 0,
+   "droppedTotal": 13,
+   "accessories": [
+    "s112493464_1 Americasweetheart @head"
+   ],
+   "weapons": [],
+   "clothing": {
+    "shirt": 78513309,
+    "pants": 80298296
+   },
+   "notes": [],
+   "loose": [
+    "Arm1(Model,3,near rightArm,len 2.703)"
+   ]
   },
   {
    "n": 5,
@@ -217,15 +3639,22 @@
    "name": "Minotaur (OWNER)",
    "role": "minotaur",
    "pick": "owner",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
-   "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "rig": "none",
+   "parts": 232,
+   "meshes": 36,
+   "scriptsInSource": 0,
+   "humanoid": false,
+   "face": false,
+   "route": "roblox prop digest AS-IS",
+   "ok": true,
+   "why": null,
+   "tris": 59488,
+   "digestParts": 232,
+   "unionBoxes": 0,
+   "scriptsStripped": {
+    "Script": 0
+   },
+   "scriptsImported": 0
   },
   {
    "n": 6,
@@ -233,15 +3662,22 @@
    "name": "Cyclops (OWNER)",
    "role": "cyclops",
    "pick": "owner",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
-   "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "rig": "none",
+   "parts": 1,
+   "meshes": 1,
+   "scriptsInSource": 0,
+   "humanoid": false,
+   "face": false,
+   "route": "roblox prop digest AS-IS",
+   "ok": true,
+   "why": null,
+   "tris": 0,
+   "digestParts": 1,
+   "unionBoxes": 0,
+   "scriptsStripped": {
+    "Script": 0
+   },
+   "scriptsImported": 0
   },
   {
    "n": 7,
@@ -249,15 +3685,37 @@
    "name": "Townsfolk G247 (+ Hermes body)",
    "role": "townsfolk",
    "pick": "G247",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
-   "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "rig": "R6",
+   "parts": 10,
+   "meshes": 3,
+   "scriptsInSource": 5,
+   "humanoid": true,
+   "face": 176206791,
+   "route": "store6 (r6genuine)",
+   "ok": true,
+   "why": null,
+   "scriptsStripped": {
+    "Script": 3,
+    "LocalScript": 2,
+    "StringValue": 8,
+    "Animation": 9,
+    "NumberValue": 2,
+    "Sound": 9,
+    "Animator": 1
+   },
+   "scriptsImported": 0,
+   "droppedTotal": 34,
+   "accessories": [
+    "s823024702_1 Nerd Glasses @head",
+    "s823024702_2 LongHairHeadBand Black @head",
+    "s823024702_3 Handle @head"
+   ],
+   "weapons": [],
+   "clothing": {
+    "pants": 776610305
+   },
+   "notes": [],
+   "loose": []
   },
   {
    "n": 8,
@@ -265,15 +3723,33 @@
    "name": "Townsfolk G206",
    "role": "townsfolk",
    "pick": "G206",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
-   "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "rig": "R6",
+   "parts": 7,
+   "meshes": 1,
+   "scriptsInSource": 1,
+   "humanoid": true,
+   "face": 176206791,
+   "route": "store6 (r6genuine)",
+   "ok": true,
+   "why": null,
+   "scriptsStripped": {
+    "Script": 1,
+    "Fire": 6
+   },
+   "scriptsImported": 0,
+   "droppedTotal": 7,
+   "accessories": [
+    "s1058144111_1 Americasweetheart @head"
+   ],
+   "weapons": [],
+   "clothing": {
+    "shirt": 164852044,
+    "pants": 429244941
+   },
+   "notes": [
+    "no BodyColors (the part colours are used)"
+   ],
+   "loose": []
   },
   {
    "n": 9,
@@ -281,15 +3757,27 @@
    "name": "Townsfolk G245",
    "role": "townsfolk",
    "pick": "G245",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
-   "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "rig": "R6",
+   "parts": 6,
+   "meshes": 0,
+   "scriptsInSource": 3,
+   "humanoid": true,
+   "face": "MISSING null",
+   "route": "store6 (r6genuine)",
+   "ok": true,
+   "why": null,
+   "scriptsStripped": {
+    "Script": 3
+   },
+   "scriptsImported": 0,
+   "droppedTotal": 3,
+   "accessories": [],
+   "weapons": [],
+   "clothing": {
+    "pants": 19349040
+   },
+   "notes": [],
+   "loose": []
   },
   {
    "n": 10,
@@ -297,15 +3785,22 @@
    "name": "Pet snake G278",
    "role": "snake",
    "pick": "G278",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
-   "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "rig": "none",
+   "parts": 50,
+   "meshes": 0,
+   "scriptsInSource": 3,
+   "humanoid": false,
+   "face": false,
+   "route": "roblox prop digest AS-IS",
+   "ok": true,
+   "why": null,
+   "tris": 0,
+   "digestParts": 50,
+   "unionBoxes": 21,
+   "scriptsStripped": {
+    "Script": 3
+   },
+   "scriptsImported": 0
   },
   {
    "n": 11,
@@ -313,15 +3808,22 @@
    "name": "Pet snake G292",
    "role": "snake",
    "pick": "G292",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
-   "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "rig": "none",
+   "parts": 52,
+   "meshes": 0,
+   "scriptsInSource": 3,
+   "humanoid": false,
+   "face": false,
+   "route": "roblox prop digest AS-IS",
+   "ok": true,
+   "why": null,
+   "tris": 0,
+   "digestParts": 52,
+   "unionBoxes": 18,
+   "scriptsStripped": {
+    "Script": 3
+   },
+   "scriptsImported": 0
   },
   {
    "n": 12,
@@ -329,15 +3831,22 @@
    "name": "Set G353 Greek Temple",
    "role": "set",
    "pick": "G353",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
-   "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "rig": "none",
+   "parts": 32348,
+   "meshes": 35,
+   "scriptsInSource": 0,
+   "humanoid": false,
+   "face": false,
+   "route": "roblox prop digest AS-IS",
+   "ok": true,
+   "why": null,
+   "tris": 34912,
+   "digestParts": 32348,
+   "unionBoxes": 0,
+   "scriptsStripped": {
+    "Script": 0
+   },
+   "scriptsImported": 0
   },
   {
    "n": 13,
@@ -353,7 +3862,7 @@
    "face": null,
    "route": null,
    "ok": false,
-   "why": "parse: k is not defined"
+   "why": "not downloadable ({\"id\":81006639697888,\"why\":\"greek2 model\",\"route\":\"none\",\"keyHttp\":200,\"error\":\"[{\\\"code\\\":403,\\\"message\\\":\\\"User is not authorized to access Asset.\\\",\\\"customE)"
   },
   {
    "n": 14,
@@ -361,15 +3870,22 @@
    "name": "Set G346 Athenian Temple",
    "role": "set",
    "pick": "G346",
-   "rig": null,
-   "parts": null,
-   "meshes": null,
-   "scriptsInSource": null,
-   "humanoid": null,
-   "face": null,
-   "route": null,
-   "ok": false,
-   "why": "parse: k is not defined"
+   "rig": "none",
+   "parts": 1879,
+   "meshes": 0,
+   "scriptsInSource": 6,
+   "humanoid": false,
+   "face": false,
+   "route": "roblox prop digest AS-IS",
+   "ok": true,
+   "why": null,
+   "tris": 1367188,
+   "digestParts": 1853,
+   "unionBoxes": 0,
+   "scriptsStripped": {
+    "Script": 6
+   },
+   "scriptsImported": 0
   },
   {
    "n": "H",
@@ -383,62 +3899,10 @@
   }
  ],
  "fails": [
-  "HERMES front: asset_loaded FAIL undefined 11453532 (Hermes body 823024702 did not load)",
-  "HERMES q34: asset_loaded FAIL undefined 11453532 (Hermes body 823024702 did not load)",
-  "P1 front: asset_loaded FAIL medusa 2209826477 (parse: k is not defined)",
-  "P1 q34: asset_loaded FAIL medusa 2209826477 (parse: k is not defined)",
-  "P10 front: asset_loaded FAIL snake 109290430228255 (parse: k is not defined)",
-  "P10 q34: asset_loaded FAIL snake 109290430228255 (parse: k is not defined)",
-  "P11 front: asset_loaded FAIL snake 100153507472972 (parse: k is not defined)",
-  "P11 q34: asset_loaded FAIL snake 100153507472972 (parse: k is not defined)",
-  "P2 front: asset_loaded FAIL medusa 10791189799 (parse: k is not defined)",
-  "P2 q34: asset_loaded FAIL medusa 10791189799 (parse: k is not defined)",
-  "P3 front: asset_loaded FAIL zeus 2683482724 (parse: k is not defined)",
-  "P3 q34: asset_loaded FAIL zeus 2683482724 (parse: k is not defined)",
-  "P4 front: asset_loaded FAIL perseus 112493464 (parse: k is not defined)",
-  "P4 q34: asset_loaded FAIL perseus 112493464 (parse: k is not defined)",
-  "P5 front: asset_loaded FAIL minotaur 303180922 (parse: k is not defined)",
-  "P5 q34: asset_loaded FAIL minotaur 303180922 (parse: k is not defined)",
-  "P6 front: asset_loaded FAIL cyclops 126535057692291 (parse: k is not defined)",
-  "P6 q34: asset_loaded FAIL cyclops 126535057692291 (parse: k is not defined)",
-  "P7 front: asset_loaded FAIL townsfolk 823024702 (parse: k is not defined)",
-  "P7 q34: asset_loaded FAIL townsfolk 823024702 (parse: k is not defined)",
-  "P8 front: asset_loaded FAIL townsfolk 1058144111 (parse: k is not defined)",
-  "P8 q34: asset_loaded FAIL townsfolk 1058144111 (parse: k is not defined)",
-  "P9 front: asset_loaded FAIL townsfolk 77566837 (parse: k is not defined)",
-  "P9 q34: asset_loaded FAIL townsfolk 77566837 (parse: k is not defined)",
-  "HERMES front: asset_loaded FAIL undefined 11453532 (Hermes body 823024702 did not load)",
-  "HERMES q34: asset_loaded FAIL undefined 11453532 (Hermes body 823024702 did not load)",
-  "P1 front: asset_loaded FAIL medusa 2209826477 (parse: k is not defined)",
-  "P1 q34: asset_loaded FAIL medusa 2209826477 (parse: k is not defined)",
-  "P10 front: asset_loaded FAIL snake 109290430228255 (parse: k is not defined)",
-  "P10 q34: asset_loaded FAIL snake 109290430228255 (parse: k is not defined)",
-  "P11 front: asset_loaded FAIL snake 100153507472972 (parse: k is not defined)",
-  "P11 q34: asset_loaded FAIL snake 100153507472972 (parse: k is not defined)",
-  "P2 front: asset_loaded FAIL medusa 10791189799 (parse: k is not defined)",
-  "P2 q34: asset_loaded FAIL medusa 10791189799 (parse: k is not defined)",
-  "P3 front: asset_loaded FAIL zeus 2683482724 (parse: k is not defined)",
-  "P3 q34: asset_loaded FAIL zeus 2683482724 (parse: k is not defined)",
-  "P4 front: asset_loaded FAIL perseus 112493464 (parse: k is not defined)",
-  "P4 q34: asset_loaded FAIL perseus 112493464 (parse: k is not defined)",
-  "P5 front: asset_loaded FAIL minotaur 303180922 (parse: k is not defined)",
-  "P5 q34: asset_loaded FAIL minotaur 303180922 (parse: k is not defined)",
-  "P6 front: asset_loaded FAIL cyclops 126535057692291 (parse: k is not defined)",
-  "P6 q34: asset_loaded FAIL cyclops 126535057692291 (parse: k is not defined)",
-  "P7 front: asset_loaded FAIL townsfolk 823024702 (parse: k is not defined)",
-  "P7 q34: asset_loaded FAIL townsfolk 823024702 (parse: k is not defined)",
-  "P8 front: asset_loaded FAIL townsfolk 1058144111 (parse: k is not defined)",
-  "P8 q34: asset_loaded FAIL townsfolk 1058144111 (parse: k is not defined)",
-  "P9 front: asset_loaded FAIL townsfolk 77566837 (parse: k is not defined)",
-  "P9 q34: asset_loaded FAIL townsfolk 77566837 (parse: k is not defined)",
-  "STATUE front: asset_loaded FAIL statue 112493464 (not an R6 character in the cache)",
-  "STATUE q34: asset_loaded FAIL statue 112493464 (not an R6 character in the cache)",
-  "S12 wide: asset_loaded FAIL set 4001679610 (parse: k is not defined)",
-  "S12 ground: asset_loaded FAIL set 4001679610 (parse: k is not defined)",
-  "S13 wide: asset_loaded FAIL set 81006639697888 (parse: k is not defined)",
-  "S13 ground: asset_loaded FAIL set 81006639697888 (parse: k is not defined)",
-  "S14 wide: asset_loaded FAIL set 2858677739 (parse: k is not defined)",
-  "S14 ground: asset_loaded FAIL set 2858677739 (parse: k is not defined)"
+  "S13 wide: asset_loaded FAIL set 81006639697888 (not downloadable ({\"id\":81006639697888,\"why\":\"greek2 model\",\"route\":\"none\",\"keyHttp\":200,\"error\":\"[{\\\"code\\\":403,\\\"message\\\":\\\"User is not authorized to access Asset.\\\",\\\"customE))",
+  "S13 ground: asset_loaded FAIL set 81006639697888 (not downloadable ({\"id\":81006639697888,\"why\":\"greek2 model\",\"route\":\"none\",\"keyHttp\":200,\"error\":\"[{\\\"code\\\":403,\\\"message\\\":\\\"User is not authorized to access Asset.\\\",\\\"customE))"
  ],
- "gatesFailed": []
+ "gatesFailed": [
+  "C1_q34"
+ ]
 }
