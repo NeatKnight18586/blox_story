@@ -16,7 +16,7 @@ let GI = null;
 export async function preload(base, ctx) { await V.preload(base, ctx); GI = await IG.preloadIceGiant(base); }
 
 // pure: the mountain's snow line — snow on faces flatter than `steep` or above `line` × h
-export const isSnowFace = (ny, y, h, {steep = .32, line = .62} = {}) => ny > steep || y > line * h;
+export const isSnowFace = (ny, y, h, {steep = .5, line = .8} = {}) => ny > steep || y > line * h;
 
 function snowMountain(scene, M) {
   const list = []; scene.traverse(o => { if (o.name === 'mountain' && o.isMesh) list.push(o); }); if (!list.length) throw Error('sunset world: no titan mountain to snow');
@@ -24,7 +24,7 @@ function snowMountain(scene, M) {
 function snowOne(mesh, M) {
   const g = mesh.geometry, p = g.attributes.position, n = p.count, col = new Float32Array(n * 3), uv = new Float32Array(n * 2);
   let h = 0; for (let i = 0; i < n; i++) h = Math.max(h, p.getY(i));
-  const snow = new T.Color('#f1f5fb'), snowB = new T.Color('#dfe8f3'), rock = new T.Color('#4b5466'), a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3(), nn = new T.Vector3();
+  const snow = new T.Color('#e8f0fb'), snowB = new T.Color('#d4e2f3'), rock = new T.Color('#343c4d'), a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3(), nn = new T.Vector3();
   for (let i = 0; i < n; i += 3) { a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, i + 1); c.fromBufferAttribute(p, i + 2); nn.subVectors(c, b).cross(a.clone().sub(b)).normalize(); if (nn.y < 0) nn.negate();
     const y = Math.max(a.y, b.y, c.y), s = isSnowFace(nn.y, y, h), k = s ? ((i / 3) % 3 ? snow : snowB) : rock;
     for (let j = 0; j < 3; j++) { col.set([k.r, k.g, k.b], (i + j) * 3); const v = [a, b, c][j]; uv.set([v.x / 24, v.z / 24], (i + j) * 2); } }
@@ -39,7 +39,7 @@ function snowSlide(mtn, {n = 700, seed = 9, dir = 0, spread = .55, period = 6, s
   const geo = new T.BufferGeometry(), pos = new Float32Array(n * 3); geo.setAttribute('position', new T.BufferAttribute(pos, 3));
   const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,.95)'); gr.addColorStop(.5, 'rgba(255,255,255,.4)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
   const tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace;
-  const pts = new T.Points(geo, new T.PointsMaterial({color: '#f6f2ee', size, map: tex, transparent: true, opacity: .75, depthWrite: false, fog: false})); pts.name = 'snowSlide'; pts.userData.live = true; pts.frustumCulled = false;
+  const pts = new T.Points(geo, new T.PointsMaterial({color: '#eef3fa', size, map: tex, transparent: true, opacity: .45, depthWrite: false, fog: false})); pts.name = 'snowSlide'; pts.userData.live = true; pts.frustumCulled = false;
   function update(t) { for (let i = 0; i < n; i++) { const q = P0[i], u = ((t * q.sp / period + q.ph) % 1 + 1) % 1, yy = (q.u0 - u * .5) * H, rr = Rm * Math.max(0, 1 - yy / H) ** 1.15 * 1.08 + q.lift + u * 8;   // slides down from u0·h, billowing outward
       pos[i * 3] = at.x + Math.sin(q.a) * rr; pos[i * 3 + 1] = at.y + Math.max(1, yy); pos[i * 3 + 2] = at.z + Math.cos(q.a) * rr; } geo.attributes.position.needsUpdate = true; }
   return {points: pts, update}; }
@@ -68,6 +68,7 @@ export function build(scene, ctx) {
     root.rotation.y = Math.atan2(toward.x, toward.y) + (G.yaw ?? 0) * Math.PI / 180; }
   else { root.position.set(...(G.at ?? [0, 0, 0])); root.position.y -= g.bind.minY * scale; root.rotation.y = (G.yaw ?? 0) * Math.PI / 180; }
   g.root.scale.setScalar(scale); scene.add(root);
+  if (G.fog === false) root.traverse(o => { if (o.material) for (const m of [].concat(o.material)) m.fog = false; });   // a hill-sized giant ~450 studs out sits past the dusk fog far (420): keep it readable like the mountain (fog: false)
   const fall = G.snowFall !== false ? IG.createSnowFall(g, {n: G.snowFallN ?? 380, size: G.snowFallSize ?? .1}) : null; if (fall) g.root.add(fall.points);
   const slide = G.slide && mtn ? snowSlide(mtn, {dir: Math.atan2(-mtn.at[0], -mtn.at[2]), ...(G.slide === true ? {} : G.slide)}) : null; if (slide) scene.add(slide.points);
   const blocks = (G.iceBlocks ?? []).map((b, i) => { const m = iceBlock(M, {seed: i + 1, ...b}); scene.add(m); return m; });

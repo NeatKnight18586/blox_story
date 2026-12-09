@@ -12,7 +12,7 @@
   "normalScale": 1.2,
   "envMapIntensity": 1.5,
   "emissive": "#1d3a63",
-  "emissiveIntensity": 0.55,
+  "emissiveIntensity": 0.8,
   "clearcoat": 0.8,
   "clearcoatRoughness": 0.18
  },
@@ -24,7 +24,7 @@
   ],
   "r": 0.3,
   "glow": "#a9dcff",
-  "hdr": 1.15,
+  "hdr": 1.5,
   "iris": "#3d8fd6",
   "irisR": 0.19,
   "pupil": "#0b1d33",

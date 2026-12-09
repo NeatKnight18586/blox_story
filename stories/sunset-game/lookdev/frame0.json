@@ -13,7 +13,7 @@
  "grade": "clear",
  "look4": "dusk",
  "look": "dawn",
- "note": "Sunset Giant look-dev C: FRAME 0 still (sunsetPlaza dusk).",
+ "note": "Sunset Giant look-dev C: FRAME 0 still (sunsetPlaza dusk): the giant rises behind the snowy ridge into the low sun; 3 kids frozen mid-run in ice; the hero foreground right.",
  "location": "sunsetPlaza",
  "skyDist": 760,
  "cast": {
@@ -22,135 +22,185 @@
    "troupe": "LEAD",
    "at": "street",
    "offset": [
-    -9,
+    20.43,
     0,
-    6
+    -18.79
    ],
-   "yaw": 200,
+   "yaw": 108.1,
    "keys": [
     [
      0,
      "run"
     ]
-   ]
+   ],
+   "face": "shock"
   },
   "kid1": {
    "style": "v5",
    "troupe": "LITTLE",
    "at": "street",
    "offset": [
-    -3.5,
+    12.7,
     0,
-    -3
+    -19.92
    ],
-   "yaw": 215,
+   "yaw": 117.8,
    "keys": [
     [
      0,
      "run"
     ]
-   ]
+   ],
+   "face": "shock"
   },
   "kid2": {
    "style": "v5",
    "troupe": "LEAD",
    "at": "street",
    "offset": [
-    3,
+    11.76,
     0,
-    3
+    -9.96
    ],
-   "yaw": 190,
+   "yaw": 159.1,
    "keys": [
     [
      0,
      "run"
     ]
-   ]
+   ],
+   "face": "shock"
   },
   "hero": {
    "style": "v5",
    "troupe": "HERO",
    "at": "street",
    "offset": [
-    10.5,
+    22.42,
     0,
-    22
+    -27.99
    ],
-   "yaw": 215,
+   "yaw": 55.5,
    "keys": [
     [
      0,
      "idle"
     ]
    ],
-   "face": "shocked"
+   "face": "shock"
   }
  },
  "giant": {
   "rise": true,
-  "behind": 70,
-  "lift": 0,
+  "behind": 190,
+  "lift": 73,
   "anim": "idle",
   "t0": 1.2,
-  "face": "tired",
-  "slide": true,
+  "face": "neutral",
+  "slide": {
+   "n": 700,
+   "size": 26,
+   "spread": 0.45
+  },
   "snowFallN": 600,
-  "snowFallSize": 0.16,
+  "snowFallSize": 14,
+  "fog": false,
   "ridge": [
    {
-    "side": 150,
-    "back": 10,
+    "side": -200,
+    "back": -6,
     "r": 150,
-    "h": 175,
-    "seed": 23
+    "h": 176,
+    "seed": 30
    },
    {
-    "side": -155,
-    "back": 5,
+    "side": -160,
+    "back": 0,
     "r": 150,
-    "h": 168,
-    "seed": 24
+    "h": 169,
+    "seed": 31
    },
    {
-    "side": 300,
-    "back": 40,
+    "side": -120,
+    "back": 6,
     "r": 150,
-    "h": 140,
-    "seed": 25
+    "h": 186,
+    "seed": 32
    },
    {
-    "side": -300,
-    "back": 40,
-    "r": 140,
-    "h": 130,
-    "seed": 26
+    "side": -80,
+    "back": -6,
+    "r": 150,
+    "h": 178,
+    "seed": 33
+   },
+   {
+    "side": -40,
+    "back": 0,
+    "r": 150,
+    "h": 195,
+    "seed": 34
+   },
+   {
+    "side": 40,
+    "back": 6,
+    "r": 150,
+    "h": 183,
+    "seed": 35
+   },
+   {
+    "side": 80,
+    "back": -6,
+    "r": 150,
+    "h": 190,
+    "seed": 36
+   },
+   {
+    "side": 120,
+    "back": 0,
+    "r": 150,
+    "h": 174,
+    "seed": 37
+   },
+   {
+    "side": 160,
+    "back": 6,
+    "r": 150,
+    "h": 181,
+    "seed": 38
+   },
+   {
+    "side": 200,
+    "back": -6,
+    "r": 150,
+    "h": 164,
+    "seed": 39
    }
   ],
   "iceBlocks": [
    {
     "at": [
-     -9,
+     25.629,
      0,
-     12
+     -21.792
     ],
-    "yaw": 20
+    "yaw": 108.1
    },
    {
     "at": [
-     -3.5,
+     17.898,
      0,
-     3
+     -22.922
     ],
-    "yaw": 35
+    "yaw": 117.8
    },
    {
     "at": [
-     3,
+     16.96,
      0,
-     9
+     -12.963
     ],
-    "yaw": 10
+    "yaw": 159.1
    }
   ]
  },
@@ -165,27 +215,27 @@
    "angle": "eye",
    "from": {
     "position": [
-     16,
+     38.301,
      3.2,
-     40
+     -33.66
     ],
     "target": [
-     -60,
-     62,
-     -10
+     -47,
+     24.5,
+     18.6
     ],
     "fov": 62
    },
    "to": {
     "position": [
-     16,
+     38.301,
      3.2,
-     40
+     -33.66
     ],
     "target": [
-     -60,
-     62,
-     -10
+     -47,
+     24.5,
+     18.6
     ],
     "fov": 62
    }
