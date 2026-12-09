@@ -1,5 +1,6 @@
 > **STALK LOCKED (Mark, 2026-12-10, at 68ccfce):** the natural-tangle beanstalk v3 (parts/beanstalk.js: geometry, scale, lean/sway/bend). Do not change it; clouds/grass/framing belong to the previs.
 > **GIANT:** rig, body B, face A, vest shape, beard spring bones approved. One HAIR-ONLY pass (RIG-3c), then lock.
+> **RIG-3c status (2026-12-10, farm run 48430363656, 13/13 gates, shard 0/255, springs 5.0°): NOT LOCKED.** Fixed: beard ledges/dent/dark oval, moustache rope + profile horn, scar now across the brow, vest matte (no lavender side). Still open (by eye): back/side hair = a smooth dark CAP with a straight saw-tooth hem (H8), spiky dark card tufts at both ears (H1, H8), side patch not visible in profile (H4). Owner decides: one more scalp-only pass, or accept.
 
 # THE LAST FLOOR — rig scout (2026-12-09)
 Goal: reusable rigs for the beanstalk and the cloud giant, under the locked look (realistic creature/spectacle, look5, one HDRI + one sun). Nothing is built yet. This note is for Mark to pick from, then a look-dev session renders candidates (LESSONS 9, 16).
