@@ -10,7 +10,7 @@
    "missing": {}
   },
   "face_visible": {
-   "pass": false,
+   "pass": true,
    "hidden_by_slot": {
     "HERO": {
      "brow": [
@@ -140,24 +140,24 @@
     },
     "CREW04": {
      "brow": [
-      10,
+      0,
       10
      ],
      "eye": [
-      12,
+      0,
       30
      ],
      "withPieces": {
       "brow": [
-       10,
+       0,
        10
       ],
       "eye": [
-       12,
+       0,
        30
       ]
      },
-     "pieces_ok": false
+     "pieces_ok": true
     },
     "CREW05": {
      "brow": [
@@ -312,7 +312,7 @@
       10
      ],
      "eye": [
-      30,
+      0,
       30
      ],
      "withPieces": {
@@ -321,11 +321,11 @@
        10
       ],
       "eye": [
-       30,
+       0,
        30
       ]
      },
-     "pieces_ok": false
+     "pieces_ok": true
     }
    },
    "note": "brow / eye samples hidden by hat + hair from a fan of cameras (first number = hidden): none allowed; a face piece (eyepatch / beard) may cover <= 55 % (one eye + its brow)"
@@ -704,69 +704,50 @@
   "visibility": {
    "pass": false,
    "fails": {
-    "L_SISTER_q34": {
-     "fails": [
-      "camera 1.19 studs from geometry < 2"
-     ],
-     "chosen": {
-      "yaw": 130,
-      "el": 6,
-      "dist": 9.78,
-      "sil": 0.404,
-      "unocc": 1,
-      "samples": 162,
-      "occluders": [],
-      "clear": 1.19
-     },
-     "occluders": []
-    },
     "L_GROUP_phone": {
      "fails": [
-      "HERO: unoccluded 50.3 % < 90 % (covered by torso x30, rightArm x26, rightLeg x14)",
-      "KNOTMASTER: unoccluded 75.1 % < 90 % (covered by leftArm x19, torso x13, face_decal x5)"
+      "HERO: unoccluded 9.3 % < 90 % (covered by torso x60, rightArm x39, coat_front_l x12)",
+      "SISTER: unoccluded 0.6 % < 90 % (covered by torso x69, rightArm x29, coat_front_l x22)"
      ],
      "chosen": {
-      "yaw": 155,
+      "yaw": 100,
       "el": 5,
       "dist": 15,
-      "sil": 0.4558,
-      "unocc": 0.9938,
-      "samples": 161,
+      "sil": 0.4789,
+      "unocc": 0.9939,
+      "samples": 163,
       "occluders": [
        "pbr:ship_pinnace:ship_pinnace_details x1"
       ],
       "each": [
        {
         "id": "HERO",
-        "sil": 0.2012,
-        "unocc": 0.5031,
-        "samples": 163,
+        "sil": 0.1814,
+        "unocc": 0.0926,
+        "samples": 162,
         "occluders": [
-         "torso x30",
-         "rightArm x26",
-         "rightLeg x14"
+         "torso x60",
+         "rightArm x39",
+         "coat_front_l x12"
         ]
        },
        {
         "id": "SISTER",
-        "sil": 0.1774,
-        "unocc": 0.9881,
+        "sil": 0.1777,
+        "unocc": 0.006,
         "samples": 168,
         "occluders": [
-         "pbr:ship_pinnace:ship_pinnace_details x1",
-         "rightArm x1"
+         "torso x69",
+         "rightArm x29",
+         "coat_front_l x22"
         ]
        },
        {
         "id": "KNOTMASTER",
-        "sil": 0.2237,
-        "unocc": 0.7515,
-        "samples": 165,
-        "occluders": [
-         "leftArm x19",
-         "torso x13",
-         "face_decal x5"
-        ]
+        "sil": 0.4614,
+        "unocc": 1,
+        "samples": 163,
+        "occluders": []
        }
       ],
       "clear": 99
@@ -796,25 +777,25 @@
     "CREW07": "plainhat",
     "CREW08": "knitcap",
     "CREW09": "hair",
-    "CREW10": "headscarf",
+    "CREW10": "bandana",
     "CREW11": "knitcap",
     "CREW12": "plainhat"
    },
    "found": {
     "heads": {
-     "bandana": 2,
-     "headscarf": 2,
-     "knitcap": 8,
+     "bandana": 3,
+     "headscarf": 1,
+     "knitcap": 4,
      "sailorcap": 7,
-     "hair": 12,
-     "plainhat": 11
+     "hair": 11,
+     "plainhat": 13
     },
     "tops": {
      "vest": 0,
-     "striped": 11,
-     "work": 26
+     "striped": 9,
+     "work": 32
     },
-    "rejected": 11
+    "rejected": 29
    },
    "distinct": 12,
    "plain_hats": 2,
@@ -830,11 +811,11 @@
     "CREW04": "striped",
     "CREW05": "striped",
     "CREW06": "work",
-    "CREW07": "striped",
-    "CREW08": "striped",
+    "CREW07": "work",
+    "CREW08": "work",
     "CREW09": "work",
-    "CREW10": "striped",
-    "CREW11": "striped",
+    "CREW10": "work",
+    "CREW11": "work",
     "CREW12": "work"
    },
    "coats": 0,

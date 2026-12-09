@@ -1,6 +1,6 @@
 PASS frames_rendered 
 PASS asset_loaded 
-FAIL face_visible {"hidden_by_slot": {"HERO": {"brow": [0, 26], "eye": [0, 118], "withPieces": {"brow": [0, 26], "eye": [0, 118]}, "pieces_ok": true}, "SISTER": {"brow": [0, 10], "eye": [0, 30], "withPieces": {"brow": [0, 10], "eye": [0, 30]}, "pieces_ok": true}, "CREW01": {"brow": [0, 10], "eye": [0, 30], "withPieces": {"brow": [0, 10], "eye": [0, 30]}, "pieces_ok": true}, "CREW02": {"brow": [0, 10], "eye": [0, 34], "withPieces": {"brow": [0, 10], "eye": [0, 34]}, "pieces_ok": true}, "KNOTMASTER": {"brow": [0, 1
+PASS face_visible 
 REPORT-FAIL hero_most_saturated {"report": true, "hero": {"pixels": 230106, "p98": 0.364, "mean": 0.039, "strongShare": 0.0069}, "top_other": ["CREW03", {"pixels": 227346, "p98": 0.57, "mean": 0.072, "strongShare": 0.04}], "note": "REPORT: the owner decides if it fails"}
 PASS hero_no_clipping 
 PASS weapons_rest 
@@ -10,13 +10,13 @@ PASS r6_genuine_joints
 PASS deck_placement 
 PASS crew_palette 
 PASS crew_no_two_alike 
-FAIL visibility {"fails": {"L_SISTER_q34": {"fails": ["camera 1.19 studs from geometry < 2"], "chosen": {"yaw": 130, "el": 6, "dist": 9.78, "sil": 0.404, "unocc": 1, "samples": 162, "occluders": [], "clear": 1.19}, "occluders": []}, "L_GROUP_phone": {"fails": ["HERO: unoccluded 50.3 % < 90 % (covered by torso x30, rightArm x26, rightLeg x14)", "KNOTMASTER: unoccluded 75.1 % < 90 % (covered by leftArm x19, torso x13, face_decal x5)"], "chosen": {"yaw": 155, "el": 5, "dist": 15, "sil": 0.4558, "unocc": 0.9938, "s
+FAIL visibility {"fails": {"L_GROUP_phone": {"fails": ["HERO: unoccluded 9.3 % < 90 % (covered by torso x60, rightArm x39, coat_front_l x12)", "SISTER: unoccluded 0.6 % < 90 % (covered by torso x69, rightArm x29, coat_front_l x22)"], "chosen": {"yaw": 100, "el": 5, "dist": 15, "sil": 0.4789, "unocc": 0.9939, "samples": 163, "occluders": ["pbr:ship_pinnace:ship_pinnace_details x1"], "each": [{"id": "HERO", "sil": 0.1814, "unocc": 0.0926, "samples": 162, "occluders": ["torso x60", "rightArm x39", "coat_front_l x1
 PASS sister_locked 
 PASS crew_heads 
 PASS crew_tops 
 PASS crew_no_red 
 PASS captain_unique 
-  duration_ms: 0.425264
+  duration_ms: 0.496457
   type: 'test'
   ...
 1..28
@@ -27,6 +27,6 @@ PASS captain_unique
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 830.307549
+# duration_ms 898.240264
 PASS npm test
 PASS no Roblox files tracked (D6)
