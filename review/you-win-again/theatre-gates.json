@@ -1,0 +1,822 @@
+{
+ "tiles": {
+  "T1": {
+   "gate": {
+    "pass": true,
+    "rule": {
+     "min": 0.08,
+     "union": [
+      "crowd",
+      "medusa",
+      "hero"
+     ],
+     "unocc": [
+      "medusa",
+      "hero"
+     ],
+     "hide": []
+    },
+    "covered": 0.3478,
+    "unoccluded": {
+     "medusa": 0.907,
+     "hero": 1.227
+    },
+    "clearance": null,
+    "pixels": {
+     "medusa": 941,
+     "hero": 81,
+     "zeus": 109,
+     "crowd": 18565,
+     "statuesR": 30,
+     "stageset": 3802,
+     "other": 104763
+    },
+    "heightFrac": {
+     "medusa": 0.144,
+     "hero": 0.059,
+     "zeus": 0.052,
+     "crowd": 0.67,
+     "statuesR": 0.044,
+     "stageset": 0.381,
+     "other": 1
+    }
+   },
+   "cam": {
+    "label": "az125 el34 sun45",
+    "pos": [
+     93.54,
+     86.02,
+     -47.5
+    ],
+    "target": [
+     0,
+     9,
+     18
+    ],
+    "fov": 40,
+    "psiDeg": 334.3
+   },
+   "look": {
+    "luma": 0.4156,
+    "rms_contrast": 0.1159,
+    "tonal_range": 0.4,
+    "colourfulness": 20.7862,
+    "saturation": 0.1385,
+    "detail": 2094.9023
+   },
+   "lookInBand": false,
+   "sec": 22
+  },
+  "T6": {
+   "gate": {
+    "pass": false,
+    "rule": {
+     "min": 0.08,
+     "union": [
+      "medusa",
+      "hero"
+     ],
+     "unocc": [
+      "medusa",
+      "hero"
+     ],
+     "hide": []
+    },
+    "covered": 0.0707,
+    "unoccluded": {
+     "medusa": 0.902,
+     "hero": 1.027
+    },
+    "clearance": null,
+    "pixels": {
+     "medusa": 6348,
+     "hero": 530,
+     "zeus": 739,
+     "crowd": 47276,
+     "statuesR": 212,
+     "stageset": 25292,
+     "other": 188378
+    },
+    "heightFrac": {
+     "medusa": 0.144,
+     "hero": 0.058,
+     "zeus": 0.051,
+     "crowd": 0.589,
+     "statuesR": 0.048,
+     "stageset": 0.384,
+     "other": 1
+    }
+   },
+   "cam": {
+    "label": "T1 crop x937",
+    "pos": [
+     93.54,
+     86.02,
+     -47.5
+    ],
+    "target": [
+     0,
+     9,
+     18
+    ],
+    "fov": 40,
+    "psiDeg": 334.3,
+    "crop": [
+     937,
+     0,
+     608,
+     1080
+    ]
+   },
+   "look": {
+    "luma": 0.4552,
+    "rms_contrast": 0.15,
+    "tonal_range": 0.5137,
+    "colourfulness": 25.7952,
+    "saturation": 0.1615,
+    "detail": 1832.9238
+   },
+   "lookInBand": false,
+   "sec": 2
+  },
+  "T2": {
+   "gate": {
+    "pass": true,
+    "rule": {
+     "min": 0.25,
+     "union": [
+      "crowd"
+     ],
+     "unocc": [
+      "crowd"
+     ],
+     "hide": [
+      "medusa"
+     ]
+    },
+    "covered": 0.637,
+    "unoccluded": {
+     "crowd": 1.014
+    },
+    "clearance": 4.06,
+    "pixels": {
+     "hero": 2950,
+     "crowd": 40306,
+     "other": 39916
+    },
+    "heightFrac": {
+     "hero": 0.315,
+     "crowd": 0.637,
+     "other": 0.722
+    }
+   },
+   "cam": {
+    "label": "eye ty12 fov62 sun45",
+    "pos": [
+     0,
+     7.06,
+     -14.6
+    ],
+    "target": [
+     0,
+     12,
+     40
+    ],
+    "fov": 62,
+    "psiDeg": 279.3
+   },
+   "look": {
+    "luma": 0.5905,
+    "rms_contrast": 0.1188,
+    "tonal_range": 0.4118,
+    "colourfulness": 44.9053,
+    "saturation": 0.2531,
+    "detail": 2397.8578
+   },
+   "lookInBand": false,
+   "sec": 4
+  },
+  "T3": {
+   "gate": {
+    "pass": true,
+    "rule": {
+     "min": 0.25,
+     "union": [
+      "stageset",
+      "medusa",
+      "zeus",
+      "statuesL",
+      "statuesR",
+      "beanie"
+     ],
+     "unocc": [
+      "medusa"
+     ],
+     "hide": []
+    },
+    "covered": 0.6536,
+    "unoccluded": {
+     "medusa": 1
+    },
+    "clearance": 3.3,
+    "pixels": {
+     "medusa": 12602,
+     "hero": 511,
+     "zeus": 2526,
+     "crowd": 4,
+     "statuesR": 1620,
+     "beanie": 530,
+     "statuesL": 1193,
+     "stageset": 60937,
+     "other": 25158
+    },
+    "heightFrac": {
+     "medusa": 0.463,
+     "hero": 0.085,
+     "zeus": 0.304,
+     "crowd": 0.011,
+     "statuesR": 0.163,
+     "beanie": 0.137,
+     "statuesL": 0.167,
+     "stageset": 0.796,
+     "other": 0.7
+    }
+   },
+   "cam": {
+    "label": "top a0 sun45",
+    "pos": [
+     0,
+     27.1,
+     65.9
+    ],
+    "target": [
+     0,
+     8,
+     -21.55
+    ],
+    "fov": 14.8,
+    "psiDeg": 99.3
+   },
+   "look": {
+    "luma": 0.4169,
+    "rms_contrast": 0.1663,
+    "tonal_range": 0.5216,
+    "colourfulness": 19.1338,
+    "saturation": 0.1763,
+    "detail": 1720.5501
+   },
+   "lookInBand": false,
+   "sec": 4
+  },
+  "T4": {
+   "gate": {
+    "pass": true,
+    "rule": {
+     "min": 0.25,
+     "union": [
+      "hero",
+      "medusa",
+      "zeus"
+     ],
+     "unocc": [
+      "hero",
+      "medusa",
+      "zeus"
+     ],
+     "hide": []
+    },
+    "covered": 0.4469,
+    "unoccluded": {
+     "hero": 1.007,
+     "medusa": 1,
+     "zeus": 1.006
+    },
+    "clearance": 11.93,
+    "pixels": {
+     "medusa": 16468,
+     "hero": 2448,
+     "zeus": 4178,
+     "statuesR": 1204,
+     "beanie": 231,
+     "statuesL": 1360,
+     "stageset": 54839,
+     "other": 18016
+    },
+    "heightFrac": {
+     "medusa": 0.53,
+     "hero": 0.326,
+     "zeus": 0.348,
+     "statuesR": 0.156,
+     "beanie": 0.13,
+     "statuesL": 0.159,
+     "stageset": 0.807,
+     "other": 0.589
+    }
+   },
+   "cam": {
+    "label": "az0 el9 sun45",
+    "pos": [
+     -0.65,
+     12.83,
+     12.04
+    ],
+    "target": [
+     -0.65,
+     8.11,
+     -17.79
+    ],
+    "fov": 38,
+    "psiDeg": 99.3
+   },
+   "look": {
+    "luma": 0.4698,
+    "rms_contrast": 0.2041,
+    "tonal_range": 0.5765,
+    "colourfulness": 21.6217,
+    "saturation": 0.1872,
+    "detail": 1247.5479
+   },
+   "lookInBand": false,
+   "sec": 5
+  },
+  "T5": {
+   "gate": {
+    "pass": true,
+    "rule": {
+     "min": 0.25,
+     "union": [
+      "statuesR",
+      "beanie"
+     ],
+     "unocc": [
+      "statuesR",
+      "beanie"
+     ],
+     "hide": []
+    },
+    "covered": 0.5041,
+    "unoccluded": {
+     "statuesR": 0.972,
+     "beanie": 0.968
+    },
+    "clearance": 5.78,
+    "pixels": {
+     "statuesR": 31421,
+     "beanie": 10548,
+     "stageset": 87000
+    },
+    "heightFrac": {
+     "statuesR": 0.722,
+     "beanie": 0.596,
+     "stageset": 1
+    },
+    "beanieHeightPx": 322
+   },
+   "cam": {
+    "label": "az10 el10 sun45",
+    "pos": [
+     13.36,
+     7.08,
+     -13.64
+    ],
+    "target": [
+     11.6,
+     5.3,
+     -23.6
+    ],
+    "fov": 30,
+    "psiDeg": 449.3
+   },
+   "look": {
+    "luma": 0.4431,
+    "rms_contrast": 0.1639,
+    "tonal_range": 0.5294,
+    "colourfulness": 13.3796,
+    "saturation": 0.1294,
+    "detail": 442.4289
+   },
+   "lookInBand": false,
+   "sec": 3
+  }
+ },
+ "fails": [
+  "T6: gate FAIL cov 0.0707 unocc {'medusa': 0.902, 'hero': 1.027} clear None"
+ ],
+ "build": {
+  "materials": {
+   "stone": "rock_wall_08",
+   "ring": "marble_01",
+   "earth": "dry_ground_01"
+  },
+  "kit": {
+   "tris": 55782,
+   "rows": 20,
+   "capacity": 998,
+   "aisles": 18
+  },
+  "trees": {
+   "cypress": {
+    "id": "fir_sapling",
+    "n": 34
+   },
+   "olive": {
+    "id": "shrub_03",
+    "n": 70
+   }
+  },
+  "medusa": {
+   "scale": 0.94,
+   "size": [
+    15.66,
+    12.5,
+    15.41
+   ],
+   "box": [
+    [
+     -7.69,
+     1.86,
+     -25.49
+    ],
+    [
+     7.98,
+     14.36,
+     -10.09
+    ]
+   ],
+   "skeneOverlap": 0.79
+  },
+  "crowd": {
+   "n": 300,
+   "variants": 3,
+   "rows": [
+    0,
+    14
+   ],
+   "tris": 959576
+  },
+  "statues": [
+   {
+    "i": 1,
+    "body": "folk0",
+    "h": 2.95
+   },
+   {
+    "i": 2,
+    "body": "folk1",
+    "h": 3.28
+   },
+   {
+    "i": 3,
+    "body": "folk2",
+    "h": 2.86
+   },
+   {
+    "i": 4,
+    "body": "folk0",
+    "h": 2.95
+   },
+   {
+    "i": 5,
+    "body": "folk1",
+    "h": 3.28
+   },
+   {
+    "i": 6,
+    "body": "hero (beanie)",
+    "h": 3.3
+   },
+   {
+    "i": 7,
+    "body": "folk0",
+    "h": 2.95
+   },
+   {
+    "i": 8,
+    "body": "folk1",
+    "h": 3.28
+   },
+   {
+    "i": 9,
+    "body": "folk2",
+    "h": 2.86
+   },
+   {
+    "i": 10,
+    "body": "folk0",
+    "h": 2.95
+   }
+  ],
+  "tris": 1067714,
+  "errors": []
+ },
+ "pick": {
+  "cand": "C1",
+  "slot": "theatre_limestone",
+  "id": "rock_wall_08",
+  "rule": "min score (band distance + 0.1 x reference distance, luma / rms / colourfulness)",
+  "rows": [
+   {
+    "cand": "C1",
+    "slot": "theatre_limestone",
+    "id": "rock_wall_08",
+    "metrics": {
+     "luma": 0.4166,
+     "rms_contrast": 0.1174,
+     "tonal_range": 0.4078,
+     "colourfulness": 20.6113,
+     "saturation": 0.1381,
+     "detail": 2102.6798
+    },
+    "score": 1.001,
+    "inBand": false
+   },
+   {
+    "cand": "C2",
+    "slot": "city_stone",
+    "id": "white_sandstone_blocks_02",
+    "metrics": {
+     "luma": 0.4656,
+     "rms_contrast": 0.1026,
+     "tonal_range": 0.3412,
+     "colourfulness": 20.4097,
+     "saturation": 0.1199,
+     "detail": 1435.7975
+    },
+    "score": 1.1684,
+    "inBand": false
+   },
+   {
+    "cand": "C3",
+    "slot": "theatre_weathered",
+    "id": "castle_wall_slates",
+    "metrics": {
+     "luma": 0.4504,
+     "rms_contrast": 0.0982,
+     "tonal_range": 0.3255,
+     "colourfulness": 20.5031,
+     "saturation": 0.1236,
+     "detail": 1575.0153
+    },
+    "score": 1.2253,
+    "inBand": false
+   },
+   {
+    "cand": "C4",
+    "slot": "theatre_marble",
+    "id": "marble_01",
+    "metrics": {
+     "luma": 0.4584,
+     "rms_contrast": 0.0995,
+     "tonal_range": 0.3333,
+     "colourfulness": 20.6965,
+     "saturation": 0.1232,
+     "detail": 1498.8467
+    },
+    "score": 1.1994,
+    "inBand": false
+   }
+  ],
+  "bands": {
+   "luma": [
+    0.38,
+    0.62
+   ],
+   "rms_contrast": [
+    0.17,
+    0.26
+   ],
+   "colourfulness": [
+    28,
+    60
+   ]
+  },
+  "reference": {
+   "luma": 0.52,
+   "rms_contrast": 0.194,
+   "colourfulness": 39
+  },
+  "T1cam": {
+   "gate": {
+    "pass": true,
+    "rule": {
+     "min": 0.08,
+     "union": [
+      "crowd",
+      "medusa",
+      "hero"
+     ],
+     "unocc": [
+      "medusa",
+      "hero"
+     ],
+     "hide": []
+    },
+    "covered": 0.3478,
+    "unoccluded": {
+     "medusa": 0.907,
+     "hero": 1.227
+    },
+    "clearance": null,
+    "pixels": {
+     "medusa": 941,
+     "hero": 81,
+     "zeus": 109,
+     "crowd": 18565,
+     "statuesR": 30,
+     "stageset": 3802,
+     "other": 104763
+    },
+    "heightFrac": {
+     "medusa": 0.144,
+     "hero": 0.059,
+     "zeus": 0.052,
+     "crowd": 0.67,
+     "statuesR": 0.044,
+     "stageset": 0.381,
+     "other": 1
+    }
+   },
+   "cam": {
+    "label": "az125 el34 sun45",
+    "pos": [
+     93.54,
+     86.02,
+     -47.5
+    ],
+    "target": [
+     0,
+     9,
+     18
+    ],
+    "fov": 40,
+    "psiDeg": 334.3
+   },
+   "tried": 28
+  },
+  "shards": {
+   "renders/theatre-mat/shard.json": {
+    "_meta": {
+     "mode": "mat",
+     "tiles": []
+    },
+    "_build": {
+     "errors": [],
+     "items": {},
+     "materials": {
+      "stone": "rock_wall_08",
+      "ring": "marble_01",
+      "earth": "dry_ground_01"
+     },
+     "kit": {
+      "tris": 55782,
+      "rows": 20,
+      "capacity": 998,
+      "aisles": 18
+     },
+     "trees": {
+      "cypress": {
+       "id": "fir_sapling",
+       "n": 34
+      },
+      "olive": {
+       "id": "shrub_03",
+       "n": 70
+      }
+     },
+     "medusa": {
+      "scale": 0.94,
+      "size": [
+       15.66,
+       12.5,
+       15.41
+      ],
+      "box": [
+       [
+        -7.69,
+        1.86,
+        -25.49
+       ],
+       [
+        7.98,
+        14.36,
+        -10.09
+       ]
+      ],
+      "skeneOverlap": 0.79
+     },
+     "crowd": {
+      "n": 300,
+      "variants": 3,
+      "rows": [
+       0,
+       14
+      ],
+      "tris": 959576
+     },
+     "statues": [
+      {
+       "i": 1,
+       "body": "folk0",
+       "h": 2.95
+      },
+      {
+       "i": 2,
+       "body": "folk1",
+       "h": 3.28
+      },
+      {
+       "i": 3,
+       "body": "folk2",
+       "h": 2.86
+      },
+      {
+       "i": 4,
+       "body": "folk0",
+       "h": 2.95
+      },
+      {
+       "i": 5,
+       "body": "folk1",
+       "h": 3.28
+      },
+      {
+       "i": 6,
+       "body": "hero (beanie)",
+       "h": 3.3
+      },
+      {
+       "i": 7,
+       "body": "folk0",
+       "h": 2.95
+      },
+      {
+       "i": 8,
+       "body": "folk1",
+       "h": 3.28
+      },
+      {
+       "i": 9,
+       "body": "folk2",
+       "h": 2.86
+      },
+      {
+       "i": 10,
+       "body": "folk0",
+       "h": 2.95
+      }
+     ],
+     "tris": 1067714
+    },
+    "_info": {
+     "env": {
+      "slot": "sky_syferfontein",
+      "id": "syferfontein_6d_clear_puresky",
+      "file": "syferfontein_6d_clear_puresky_1k.hdr",
+      "w": 1024,
+      "h": 512,
+      "sunU": 0.599,
+      "sunEl": 8,
+      "exposure": 1
+     },
+     "sun": {
+      "phiDeg": 54.3,
+      "el": 8,
+      "color": "#fff6aa"
+     },
+     "exposure": 1,
+     "errors": [],
+     "pack": {
+      "loaded": 18,
+      "missing": 0,
+      "error": null
+     }
+    },
+    "_buildSec": 85
+   }
+  }
+ },
+ "info": {
+  "env": {
+   "slot": "sky_syferfontein",
+   "id": "syferfontein_6d_clear_puresky",
+   "file": "syferfontein_6d_clear_puresky_1k.hdr",
+   "w": 1024,
+   "h": 512,
+   "sunU": 0.599,
+   "sunEl": 8,
+   "exposure": 1
+  },
+  "sun": {
+   "phiDeg": 54.3,
+   "el": 8,
+   "color": "#fff6aa"
+  },
+  "exposure": 1,
+  "errors": [],
+  "pack": {
+   "loaded": 18,
+   "missing": 0,
+   "error": null
+  }
+ }
+}

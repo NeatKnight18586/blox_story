@@ -1,0 +1,286 @@
+{
+ "cand": "C1",
+ "slot": "theatre_limestone",
+ "id": "rock_wall_08",
+ "rule": "min score (band distance + 0.1 x reference distance, luma / rms / colourfulness)",
+ "rows": [
+  {
+   "cand": "C1",
+   "slot": "theatre_limestone",
+   "id": "rock_wall_08",
+   "metrics": {
+    "luma": 0.4166,
+    "rms_contrast": 0.1174,
+    "tonal_range": 0.4078,
+    "colourfulness": 20.6113,
+    "saturation": 0.1381,
+    "detail": 2102.6798
+   },
+   "score": 1.001,
+   "inBand": false
+  },
+  {
+   "cand": "C2",
+   "slot": "city_stone",
+   "id": "white_sandstone_blocks_02",
+   "metrics": {
+    "luma": 0.4656,
+    "rms_contrast": 0.1026,
+    "tonal_range": 0.3412,
+    "colourfulness": 20.4097,
+    "saturation": 0.1199,
+    "detail": 1435.7975
+   },
+   "score": 1.1684,
+   "inBand": false
+  },
+  {
+   "cand": "C3",
+   "slot": "theatre_weathered",
+   "id": "castle_wall_slates",
+   "metrics": {
+    "luma": 0.4504,
+    "rms_contrast": 0.0982,
+    "tonal_range": 0.3255,
+    "colourfulness": 20.5031,
+    "saturation": 0.1236,
+    "detail": 1575.0153
+   },
+   "score": 1.2253,
+   "inBand": false
+  },
+  {
+   "cand": "C4",
+   "slot": "theatre_marble",
+   "id": "marble_01",
+   "metrics": {
+    "luma": 0.4584,
+    "rms_contrast": 0.0995,
+    "tonal_range": 0.3333,
+    "colourfulness": 20.6965,
+    "saturation": 0.1232,
+    "detail": 1498.8467
+   },
+   "score": 1.1994,
+   "inBand": false
+  }
+ ],
+ "bands": {
+  "luma": [
+   0.38,
+   0.62
+  ],
+  "rms_contrast": [
+   0.17,
+   0.26
+  ],
+  "colourfulness": [
+   28,
+   60
+  ]
+ },
+ "reference": {
+  "luma": 0.52,
+  "rms_contrast": 0.194,
+  "colourfulness": 39
+ },
+ "T1cam": {
+  "gate": {
+   "pass": true,
+   "rule": {
+    "min": 0.08,
+    "union": [
+     "crowd",
+     "medusa",
+     "hero"
+    ],
+    "unocc": [
+     "medusa",
+     "hero"
+    ],
+    "hide": []
+   },
+   "covered": 0.3478,
+   "unoccluded": {
+    "medusa": 0.907,
+    "hero": 1.227
+   },
+   "clearance": null,
+   "pixels": {
+    "medusa": 941,
+    "hero": 81,
+    "zeus": 109,
+    "crowd": 18565,
+    "statuesR": 30,
+    "stageset": 3802,
+    "other": 104763
+   },
+   "heightFrac": {
+    "medusa": 0.144,
+    "hero": 0.059,
+    "zeus": 0.052,
+    "crowd": 0.67,
+    "statuesR": 0.044,
+    "stageset": 0.381,
+    "other": 1
+   }
+  },
+  "cam": {
+   "label": "az125 el34 sun45",
+   "pos": [
+    93.54,
+    86.02,
+    -47.5
+   ],
+   "target": [
+    0,
+    9,
+    18
+   ],
+   "fov": 40,
+   "psiDeg": 334.3
+  },
+  "tried": 28
+ },
+ "shards": {
+  "renders/theatre-mat/shard.json": {
+   "_meta": {
+    "mode": "mat",
+    "tiles": []
+   },
+   "_build": {
+    "errors": [],
+    "items": {},
+    "materials": {
+     "stone": "rock_wall_08",
+     "ring": "marble_01",
+     "earth": "dry_ground_01"
+    },
+    "kit": {
+     "tris": 55782,
+     "rows": 20,
+     "capacity": 998,
+     "aisles": 18
+    },
+    "trees": {
+     "cypress": {
+      "id": "fir_sapling",
+      "n": 34
+     },
+     "olive": {
+      "id": "shrub_03",
+      "n": 70
+     }
+    },
+    "medusa": {
+     "scale": 0.94,
+     "size": [
+      15.66,
+      12.5,
+      15.41
+     ],
+     "box": [
+      [
+       -7.69,
+       1.86,
+       -25.49
+      ],
+      [
+       7.98,
+       14.36,
+       -10.09
+      ]
+     ],
+     "skeneOverlap": 0.79
+    },
+    "crowd": {
+     "n": 300,
+     "variants": 3,
+     "rows": [
+      0,
+      14
+     ],
+     "tris": 959576
+    },
+    "statues": [
+     {
+      "i": 1,
+      "body": "folk0",
+      "h": 2.95
+     },
+     {
+      "i": 2,
+      "body": "folk1",
+      "h": 3.28
+     },
+     {
+      "i": 3,
+      "body": "folk2",
+      "h": 2.86
+     },
+     {
+      "i": 4,
+      "body": "folk0",
+      "h": 2.95
+     },
+     {
+      "i": 5,
+      "body": "folk1",
+      "h": 3.28
+     },
+     {
+      "i": 6,
+      "body": "hero (beanie)",
+      "h": 3.3
+     },
+     {
+      "i": 7,
+      "body": "folk0",
+      "h": 2.95
+     },
+     {
+      "i": 8,
+      "body": "folk1",
+      "h": 3.28
+     },
+     {
+      "i": 9,
+      "body": "folk2",
+      "h": 2.86
+     },
+     {
+      "i": 10,
+      "body": "folk0",
+      "h": 2.95
+     }
+    ],
+    "tris": 1067714
+   },
+   "_info": {
+    "env": {
+     "slot": "sky_syferfontein",
+     "id": "syferfontein_6d_clear_puresky",
+     "file": "syferfontein_6d_clear_puresky_1k.hdr",
+     "w": 1024,
+     "h": 512,
+     "sunU": 0.599,
+     "sunEl": 8,
+     "exposure": 1
+    },
+    "sun": {
+     "phiDeg": 54.3,
+     "el": 8,
+     "color": "#fff6aa"
+    },
+    "exposure": 1,
+    "errors": [],
+    "pack": {
+     "loaded": 18,
+     "missing": 0,
+     "error": null
+    }
+   },
+   "_buildSec": 85
+  }
+ }
+}
