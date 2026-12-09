@@ -279,7 +279,7 @@
    "role": "zeus",
    "pick": "owner",
    "ok": false,
-   "why": "digest error: Cannot read properties of undefined (reading 'children')",
+   "why": "digest error: TypeError: Cannot read properties of undefined (reading 'children') | at digestCharacter (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:108:19) | at process.processTicksAndRejections (node:internal/process/task_queues:103:5) | at async storeFetch (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:153:22) | at async file:///home/runner/work/blox_story/blox_story/scri",
    "rig": "R6"
   },
   {
@@ -714,7 +714,7 @@
    "role": "set",
    "pick": "G353",
    "ok": false,
-   "why": null,
+   "why": "digest ok but no meshes (kind accessory, keys kind,name,id,ok,attachment,tex,color,tris,mesh,role)",
    "rig": "none"
   },
   {
@@ -908,7 +908,7 @@
    "humanoid": true,
    "route": "store6 (r6genuine)",
    "ok": false,
-   "why": "digest error: Cannot read properties of undefined (reading 'children')",
+   "why": "digest error: TypeError: Cannot read properties of undefined (reading 'children') | at digestCharacter (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:108:19) | at process.processTicksAndRejections (node:internal/process/task_queues:103:5) | at async storeFetch (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:153:22) | at async file:///home/runner/work/blox_story/blox_story/scri",
    "scriptsImported": 0,
    "droppedTotal": 0
   },
@@ -1152,7 +1152,7 @@
    "face": false,
    "route": "roblox prop digest AS-IS",
    "ok": false,
-   "why": null,
+   "why": "digest ok but no meshes (kind accessory, keys kind,name,id,ok,attachment,tex,color,tris,mesh,role)",
    "tris": 1120,
    "digestParts": 0,
    "unionBoxes": 0,

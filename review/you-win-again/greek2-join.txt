@@ -1,32 +1,20 @@
-sheet greek2-cast.png (1536, 888)
-sheet greek2-cast-1.png (1520, 1092)
-sheet greek2-cast-2.png (1520, 1092)
-sheet greek2-cast-3.png (1520, 1092)
-sheet greek2-statue.png (960, 680)
+sheet greek2-cast.png (1536, 696)
+sheet greek2-cast-1.png (1520, 840)
+sheet greek2-cast-2.png (1520, 840)
+sheet greek2-cast-3.png (1520, 840)
+sheet greek2-statue.png (960, 520)
 sheet greek2-sets.png (764, 1600)
-tiles 24 gates failed ['C1_front', 'C1_q34', 'C2_front', 'C2_q34', 'P11_q34', 'HERMES_q34', 'STATUE_front', 'STATUE_q34', 'C4_front', 'C4_q34', 'C7_front', 'C7_q34', 'C8_front', 'C8_q34', 'C9_front', 'C9_q34', 'P10_front', 'P10_q34']
-look out-of-band tiles: 24 of 24
+tiles 26 gates failed ['C1_q34']
+look out-of-band tiles: 26 of 26
 FAIL
-  C3 front: asset_loaded FAIL zeus 2683482724 (digest error: Cannot read properties of undefined (reading 'children'))
-  C3 q34: asset_loaded FAIL zeus 2683482724 (digest error: Cannot read properties of undefined (reading 'children'))
-  C3 front: asset_loaded FAIL zeus 2683482724 (digest error: Cannot read properties of undefined (reading 'children'))
-  C3 q34: asset_loaded FAIL zeus 2683482724 (digest error: Cannot read properties of undefined (reading 'children'))
-  S12 wide: asset_loaded FAIL set 4001679610 (did not load)
-  S12 ground: asset_loaded FAIL set 4001679610 (did not load)
+  C3 front: asset_loaded FAIL zeus 2683482724 (digest error: TypeError: Cannot read properties of undefined (reading 'children') | at digestCharacter (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:108:19) | at process.processTicksAndRejections (node:internal/process/task_queues:103:5) | at async storeFetch (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:153:22) | at async file:///home/runner/work/blox_story/blox_story/scri)
+  C3 q34: asset_loaded FAIL zeus 2683482724 (digest error: TypeError: Cannot read properties of undefined (reading 'children') | at digestCharacter (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:108:19) | at process.processTicksAndRejections (node:internal/process/task_queues:103:5) | at async storeFetch (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:153:22) | at async file:///home/runner/work/blox_story/blox_story/scri)
+  C3 front: asset_loaded FAIL zeus 2683482724 (digest error: TypeError: Cannot read properties of undefined (reading 'children') | at digestCharacter (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:108:19) | at process.processTicksAndRejections (node:internal/process/task_queues:103:5) | at async storeFetch (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:153:22) | at async file:///home/runner/work/blox_story/blox_story/scri)
+  C3 q34: asset_loaded FAIL zeus 2683482724 (digest error: TypeError: Cannot read properties of undefined (reading 'children') | at digestCharacter (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:108:19) | at process.processTicksAndRejections (node:internal/process/task_queues:103:5) | at async storeFetch (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:153:22) | at async file:///home/runner/work/blox_story/blox_story/scri)
+  S12 wide: asset_loaded FAIL set 4001679610 (digest ok but no meshes (kind accessory, keys kind,name,id,ok,attachment,tex,color,tris,mesh,role))
+  S12 ground: asset_loaded FAIL set 4001679610 (digest ok but no meshes (kind accessory, keys kind,name,id,ok,attachment,tex,color,tris,mesh,role))
   S13 wide: asset_loaded FAIL set 81006639697888 (not downloadable ({"id":81006639697888,"why":"greek2 model","route":"none","keyHttp":200,"error":"[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customE))
   S13 ground: asset_loaded FAIL set 81006639697888 (not downloadable ({"id":81006639697888,"why":"greek2 model","route":"none","keyHttp":200,"error":"[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customE))
-  S14 wide: page.evaluate: TypeError: Assignment to constant variable.
-    at http://127.0.0.1:37861/engine/fixtures/greek2/greek2.js:50:72
-    at Mesh.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:12978:3)
-    at Group.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:12984:18)
-    at Group.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:12984:18)
-    at Group.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:1298
-  S14 ground: page.evaluate: TypeError: Assignment to constant variable.
-    at http://127.0.0.1:37861/engine/fixtures/greek2/greek2.js:50:72
-    at Mesh.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:12978:3)
-    at Group.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:12984:18)
-    at Group.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:12984:18)
-    at Group.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:1298
 # tests 14
 # suites 0
 # pass 14
@@ -34,5 +22,5 @@ FAIL
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 178.628972
+# duration_ms 123.097798
 PASS no Roblox files tracked (D6)

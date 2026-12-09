@@ -138,32 +138,32 @@
    "views": {
     "front": {
      "gate": {
-      "pass": false,
+      "pass": true,
       "rule": "pair",
-      "covered": 0.2133,
+      "covered": 0.2621,
       "subject": {
-       "silhouette": 0.0903,
-       "bbox": 0.165,
+       "silhouette": 0.1109,
+       "bbox": 0.2024,
        "unoccluded": 1,
-       "pixels": 27726
+       "pixels": 29996
       },
       "hero": {
-       "bbox": 0.0232,
+       "bbox": 0.0286,
        "unoccluded": 1,
-       "heightFrac": 0.159,
-       "pixels": 4384
+       "heightFrac": 0.204,
+       "pixels": 4811
       },
-      "clearance": null,
-      "setShare": 0.0903,
-      "frameShare": 0.682
+      "clearance": 11.65,
+      "setShare": 0.1109,
+      "frameShare": 0.683
      },
-     "tried": 15,
+     "tried": 1,
      "label": "off35 el6 x1.12",
      "cam": {
       "pos": [
-       21.16,
-       13.29,
-       66.85
+       16.01,
+       11.65,
+       52.16
       ],
       "target": [
        -2.94,
@@ -177,30 +177,30 @@
      "gate": {
       "pass": false,
       "rule": "pair",
-      "covered": 0.1875,
+      "covered": 0.23,
       "subject": {
-       "silhouette": 0.0891,
-       "bbox": 0.154,
+       "silhouette": 0.1103,
+       "bbox": 0.1904,
        "unoccluded": 1,
-       "pixels": 27383
+       "pixels": 29816
       },
       "hero": {
-       "bbox": 0.0167,
+       "bbox": 0.0199,
        "unoccluded": 1,
-       "heightFrac": 0.148,
-       "pixels": 3362
+       "heightFrac": 0.188,
+       "pixels": 3469
       },
       "clearance": null,
-      "setShare": 0.0891,
-      "frameShare": 0.682
+      "setShare": 0.1103,
+      "frameShare": 0.683
      },
      "tried": 15,
      "label": "off35 el6 x1.12",
      "cam": {
       "pos": [
-       23.06,
-       13.29,
-       65.41
+       17.91,
+       11.65,
+       50.72
       ],
       "target": [
        -1.03,
@@ -348,32 +348,32 @@
    "views": {
     "front": {
      "gate": {
-      "pass": false,
+      "pass": true,
       "rule": "pair",
-      "covered": 0.2486,
+      "covered": 0.3045,
       "subject": {
-       "silhouette": 0.0655,
-       "bbox": 0.1009,
+       "silhouette": 0.08,
+       "bbox": 0.1233,
        "unoccluded": 1,
-       "pixels": 20126
+       "pixels": 21626
       },
       "hero": {
-       "bbox": 0.116,
+       "bbox": 0.1417,
        "unoccluded": 1,
-       "heightFrac": 0.359,
-       "pixels": 22030
+       "heightFrac": 0.458,
+       "pixels": 23694
       },
-      "clearance": null,
-      "setShare": 0.0655,
-      "frameShare": 0.693
+      "clearance": 5.79,
+      "setShare": 0.08,
+      "frameShare": 0.697
      },
-     "tried": 15,
+     "tried": 1,
      "label": "off35 el6 x1.12",
      "cam": {
       "pos": [
-       8.19,
-       6.5,
-       30.31
+       5.94,
+       5.79,
+       23.9
       ],
       "target": [
        -2.21,
@@ -385,32 +385,32 @@
     },
     "q34": {
      "gate": {
-      "pass": false,
+      "pass": true,
       "rule": "pair",
-      "covered": 0.2211,
+      "covered": 0.2719,
       "subject": {
-       "silhouette": 0.0694,
-       "bbox": 0.1047,
+       "silhouette": 0.0878,
+       "bbox": 0.1323,
        "unoccluded": 1,
-       "pixels": 21320
+       "pixels": 23736
       },
       "hero": {
-       "bbox": 0.0944,
+       "bbox": 0.1118,
        "unoccluded": 0.977,
-       "heightFrac": 0.348,
-       "pixels": 18235
+       "heightFrac": 0.44,
+       "pixels": 19039
       },
-      "clearance": null,
-      "setShare": 0.0694,
-      "frameShare": 0.693
+      "clearance": 5.79,
+      "setShare": 0.0878,
+      "frameShare": 0.697
      },
-     "tried": 15,
+     "tried": 1,
      "label": "off35 el6 x1.12",
      "cam": {
       "pos": [
-       8.29,
-       6.5,
-       28.74
+       6.04,
+       5.79,
+       22.33
       ],
       "target": [
        -2.11,
@@ -481,30 +481,30 @@
      "gate": {
       "pass": true,
       "rule": "pair",
-      "covered": 0.2576,
+      "covered": 0.3181,
       "subject": {
-       "silhouette": 0.0318,
-       "bbox": 0.0647,
+       "silhouette": 0.0393,
+       "bbox": 0.0798,
        "unoccluded": 1,
-       "pixels": 9778
+       "pixels": 10631
       },
       "hero": {
-       "bbox": 0.1284,
+       "bbox": 0.1578,
        "unoccluded": 1,
-       "heightFrac": 0.378,
-       "pixels": 24409
+       "heightFrac": 0.483,
+       "pixels": 26276
       },
-      "clearance": 6.32,
-      "setShare": 0.0318,
-      "frameShare": 0.693
+      "clearance": 5.64,
+      "setShare": 0.0393,
+      "frameShare": 0.698
      },
      "tried": 1,
      "label": "off35 el6 x1.12",
      "cam": {
       "pos": [
-       7.65,
-       6.32,
-       28.77
+       5.52,
+       5.64,
+       22.72
       ],
       "target": [
        -2.17,
@@ -516,32 +516,32 @@
     },
     "q34": {
      "gate": {
-      "pass": false,
+      "pass": true,
       "rule": "pair",
-      "covered": 0.2458,
+      "covered": 0.3023,
       "subject": {
-       "silhouette": 0.0393,
-       "bbox": 0.075,
+       "silhouette": 0.05,
+       "bbox": 0.0943,
        "unoccluded": 1,
-       "pixels": 12085
+       "pixels": 13529
       },
       "hero": {
-       "bbox": 0.106,
+       "bbox": 0.1258,
        "unoccluded": 1,
-       "heightFrac": 0.369,
-       "pixels": 20932
+       "heightFrac": 0.467,
+       "pixels": 21925
       },
-      "clearance": null,
-      "setShare": 0.0393,
-      "frameShare": 0.692
+      "clearance": 5.64,
+      "setShare": 0.05,
+      "frameShare": 0.697
      },
-     "tried": 15,
+     "tried": 1,
      "label": "off35 el6 x1.12",
      "cam": {
       "pos": [
-       7.67,
-       6.32,
-       27.2
+       5.54,
+       5.64,
+       21.14
       ],
       "target": [
        -2.15,
@@ -695,30 +695,30 @@
      "gate": {
       "pass": true,
       "rule": "pair",
-      "covered": 0.2691,
+      "covered": 0.3289,
       "subject": {
-       "silhouette": 0.0698,
-       "bbox": 0.1256,
+       "silhouette": 0.0856,
+       "bbox": 0.153,
        "unoccluded": 1,
-       "pixels": 21438
+       "pixels": 23156
       },
       "hero": {
-       "bbox": 0.1155,
+       "bbox": 0.1417,
        "unoccluded": 1,
-       "heightFrac": 0.358,
-       "pixels": 21935
+       "heightFrac": 0.458,
+       "pixels": 23636
       },
-      "clearance": 6.77,
-      "setShare": 0.0698,
-      "frameShare": 0.693
+      "clearance": 6.05,
+      "setShare": 0.0856,
+      "frameShare": 0.694
      },
      "tried": 1,
      "label": "off35 el6 x1.12",
      "cam": {
       "pos": [
-       8.19,
-       6.77,
-       30.31
+       5.94,
+       6.05,
+       23.9
       ],
       "target": [
        -2.21,
@@ -730,32 +730,32 @@
     },
     "q34": {
      "gate": {
-      "pass": false,
+      "pass": true,
       "rule": "pair",
-      "covered": 0.2381,
+      "covered": 0.2951,
       "subject": {
-       "silhouette": 0.0773,
-       "bbox": 0.1304,
+       "silhouette": 0.0977,
+       "bbox": 0.1646,
        "unoccluded": 1,
-       "pixels": 23755
+       "pixels": 26408
       },
       "hero": {
-       "bbox": 0.0939,
+       "bbox": 0.1118,
        "unoccluded": 0.977,
-       "heightFrac": 0.347,
-       "pixels": 18218
+       "heightFrac": 0.44,
+       "pixels": 19015
       },
-      "clearance": null,
-      "setShare": 0.0773,
-      "frameShare": 0.693
+      "clearance": 6.05,
+      "setShare": 0.0977,
+      "frameShare": 0.697
      },
-     "tried": 15,
+     "tried": 1,
      "label": "off35 el6 x1.12",
      "cam": {
       "pos": [
-       8.29,
-       6.77,
-       28.74
+       6.04,
+       6.05,
+       22.33
       ],
       "target": [
        -2.11,
@@ -907,32 +907,32 @@
    "views": {
     "front": {
      "gate": {
-      "pass": false,
+      "pass": true,
       "rule": "pair",
-      "covered": 0.2424,
+      "covered": 0.2955,
       "subject": {
-       "silhouette": 0.0674,
-       "bbox": 0.1081,
+       "silhouette": 0.0826,
+       "bbox": 0.1315,
        "unoccluded": 1,
-       "pixels": 20719
+       "pixels": 22335
       },
       "hero": {
-       "bbox": 0.1131,
+       "bbox": 0.1373,
        "unoccluded": 1,
-       "heightFrac": 0.355,
-       "pixels": 21444
+       "heightFrac": 0.452,
+       "pixels": 23032
       },
-      "clearance": null,
-      "setShare": 0.0674,
-      "frameShare": 0.693
+      "clearance": 5.79,
+      "setShare": 0.0826,
+      "frameShare": 0.697
      },
-     "tried": 15,
+     "tried": 1,
      "label": "off35 el6 x1.12",
      "cam": {
       "pos": [
-       8.31,
-       6.5,
-       30.66
+       6.07,
+       5.79,
+       24.26
       ],
       "target": [
        -2.09,
@@ -944,32 +944,32 @@
     },
     "q34": {
      "gate": {
-      "pass": false,
+      "pass": true,
       "rule": "pair",
-      "covered": 0.2168,
+      "covered": 0.2678,
       "subject": {
-       "silhouette": 0.0734,
-       "bbox": 0.1133,
+       "silhouette": 0.0921,
+       "bbox": 0.1432,
        "unoccluded": 1,
-       "pixels": 22562
+       "pixels": 24896
       },
       "hero": {
-       "bbox": 0.0928,
+       "bbox": 0.11,
        "unoccluded": 0.977,
-       "heightFrac": 0.345,
-       "pixels": 17986
+       "heightFrac": 0.437,
+       "pixels": 18663
       },
-      "clearance": null,
-      "setShare": 0.0734,
-      "frameShare": 0.693
+      "clearance": 5.79,
+      "setShare": 0.0921,
+      "frameShare": 0.696
      },
-     "tried": 15,
+     "tried": 1,
      "label": "off35 el6 x1.12",
      "cam": {
       "pos": [
-       8.16,
-       6.5,
-       29.09
+       5.91,
+       5.79,
+       22.68
       ],
       "target": [
        -2.24,
@@ -985,7 +985,7 @@
    "id": 4001679610,
    "n": 12,
    "label": null,
-   "error": "asset_loaded FAIL set 4001679610 (did not load)",
+   "error": "asset_loaded FAIL set 4001679610 (digest ok but no meshes (kind accessory, keys kind,name,id,ok,attachment,tex,color,tris,mesh,role))",
    "build": null,
    "info": null,
    "views": {}
@@ -1003,16 +1003,144 @@
    "id": 2858677739,
    "n": 14,
    "label": "Set G346 Athenian Temple 2858677739",
-   "error": "page.evaluate: TypeError: Assignment to constant variable.\n    at http://127.0.0.1:37861/engine/fixtures/greek2/greek2.js:50:72\n    at Mesh.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:12978:3)\n    at Group.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:12984:18)\n    at Group.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:12984:18)\n    at Group.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:1298",
-   "build": null,
-   "info": null,
-   "views": {}
+   "error": null,
+   "build": {
+    "items": {
+     "S14": {
+      "ok": true,
+      "parts": 1853,
+      "merged": 1853,
+      "size": [
+       208.4,
+       71.7,
+       158
+      ],
+      "tris": 1367188
+     }
+    },
+    "errors": [],
+    "heroSpot": {
+     "x": 0,
+     "y": 8.66,
+     "z": 0,
+     "fromCentre": 0
+    },
+    "box": {
+     "min": [
+      -104.2,
+      0,
+      -79
+     ],
+     "max": [
+      104.2,
+      71.7,
+      79
+     ]
+    },
+    "subjectSize": [
+     208.36,
+     71.66,
+     157.95
+    ],
+    "heroSize": [
+     4,
+     6,
+     1.74
+    ],
+    "meshes": 30
+   },
+   "info": {
+    "slot": "sky_syferfontein",
+    "id": "syferfontein_6d_clear_puresky",
+    "file": "syferfontein_6d_clear_puresky_1k.hdr",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.599,
+    "sunEl": 8,
+    "exposure": 1
+   },
+   "views": {
+    "wide": {
+     "gate": {
+      "pass": true,
+      "rule": "set",
+      "covered": 0.2936,
+      "subject": {
+       "silhouette": 0.1856,
+       "bbox": 0.2936,
+       "unoccluded": 1,
+       "pixels": 47513
+      },
+      "hero": {
+       "bbox": 0,
+       "unoccluded": 0,
+       "heightFrac": 0,
+       "pixels": 0
+      },
+      "clearance": null,
+      "setShare": 0.1856,
+      "frameShare": 0.998
+     },
+     "tried": 1,
+     "label": "off35 el32 x1",
+     "cam": {
+      "pos": [
+       111.18,
+       245.86,
+       317.19
+      ],
+      "target": [
+       0,
+       35.83,
+       0
+      ],
+      "fov": 40
+     }
+    },
+    "ground": {
+     "gate": {
+      "pass": true,
+      "rule": "set",
+      "covered": 1,
+      "subject": {
+       "silhouette": 0.8526,
+       "bbox": 1,
+       "unoccluded": 0.997,
+       "pixels": 218274
+      },
+      "hero": {
+       "bbox": 0.006,
+       "unoccluded": 1,
+       "heightFrac": 0.182,
+       "pixels": 996
+      },
+      "clearance": 3.4,
+      "setShare": 0.8526,
+      "frameShare": 0.857
+     },
+     "tried": 36,
+     "label": "off-35 r32",
+     "cam": {
+      "pos": [
+       32,
+       12.06,
+       0.38
+      ],
+      "target": [
+       0,
+       11.66,
+       0
+      ],
+      "fov": 55
+     }
+    }
+   }
   },
   "C3": {
    "id": 2683482724,
    "n": 3,
    "label": null,
-   "error": "asset_loaded FAIL zeus 2683482724 (digest error: Cannot read properties of undefined (reading 'children'))",
+   "error": "asset_loaded FAIL zeus 2683482724 (digest error: TypeError: Cannot read properties of undefined (reading 'children') | at digestCharacter (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:108:19) | at process.processTicksAndRejections (node:internal/process/task_queues:103:5) | at async storeFetch (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:153:22) | at async file:///home/runner/work/blox_story/blox_story/scri)",
    "build": null,
    "info": null,
    "views": {}
@@ -1157,32 +1285,32 @@
    "views": {
     "front": {
      "gate": {
-      "pass": false,
+      "pass": true,
       "rule": "pair",
-      "covered": 0.2424,
+      "covered": 0.2955,
       "subject": {
-       "silhouette": 0.0674,
-       "bbox": 0.1081,
+       "silhouette": 0.0826,
+       "bbox": 0.1315,
        "unoccluded": 1,
-       "pixels": 20719
+       "pixels": 22335
       },
       "hero": {
-       "bbox": 0.1131,
+       "bbox": 0.1373,
        "unoccluded": 1,
-       "heightFrac": 0.355,
-       "pixels": 21444
+       "heightFrac": 0.452,
+       "pixels": 23032
       },
-      "clearance": null,
-      "setShare": 0.0674,
-      "frameShare": 0.693
+      "clearance": 5.79,
+      "setShare": 0.0826,
+      "frameShare": 0.697
      },
-     "tried": 15,
+     "tried": 1,
      "label": "off35 el6 x1.12",
      "cam": {
       "pos": [
-       8.31,
-       6.5,
-       30.66
+       6.07,
+       5.79,
+       24.26
       ],
       "target": [
        -2.09,
@@ -1194,32 +1322,32 @@
     },
     "q34": {
      "gate": {
-      "pass": false,
+      "pass": true,
       "rule": "pair",
-      "covered": 0.2168,
+      "covered": 0.2678,
       "subject": {
-       "silhouette": 0.0734,
-       "bbox": 0.1133,
+       "silhouette": 0.0921,
+       "bbox": 0.1432,
        "unoccluded": 1,
-       "pixels": 22562
+       "pixels": 24896
       },
       "hero": {
-       "bbox": 0.0928,
+       "bbox": 0.11,
        "unoccluded": 0.977,
-       "heightFrac": 0.345,
-       "pixels": 17986
+       "heightFrac": 0.437,
+       "pixels": 18663
       },
-      "clearance": null,
-      "setShare": 0.0734,
-      "frameShare": 0.693
+      "clearance": 5.79,
+      "setShare": 0.0921,
+      "frameShare": 0.696
      },
-     "tried": 15,
+     "tried": 1,
      "label": "off35 el6 x1.12",
      "cam": {
       "pos": [
-       8.16,
-       6.5,
-       29.09
+       5.91,
+       5.79,
+       22.68
       ],
       "target": [
        -2.24,
@@ -1371,32 +1499,32 @@
    "views": {
     "front": {
      "gate": {
-      "pass": false,
+      "pass": true,
       "rule": "pair",
-      "covered": 0.2486,
+      "covered": 0.3045,
       "subject": {
-       "silhouette": 0.0665,
-       "bbox": 0.1039,
+       "silhouette": 0.0812,
+       "bbox": 0.1268,
        "unoccluded": 1,
-       "pixels": 20428
+       "pixels": 21953
       },
       "hero": {
-       "bbox": 0.116,
+       "bbox": 0.1417,
        "unoccluded": 1,
-       "heightFrac": 0.359,
-       "pixels": 22030
+       "heightFrac": 0.458,
+       "pixels": 23694
       },
-      "clearance": null,
-      "setShare": 0.0665,
-      "frameShare": 0.693
+      "clearance": 5.79,
+      "setShare": 0.0812,
+      "frameShare": 0.697
      },
-     "tried": 15,
+     "tried": 1,
      "label": "off35 el6 x1.12",
      "cam": {
       "pos": [
-       8.19,
-       6.5,
-       30.31
+       5.94,
+       5.79,
+       23.9
       ],
       "target": [
        -2.21,
@@ -1408,32 +1536,32 @@
     },
     "q34": {
      "gate": {
-      "pass": false,
+      "pass": true,
       "rule": "pair",
-      "covered": 0.2211,
+      "covered": 0.2719,
       "subject": {
-       "silhouette": 0.071,
-       "bbox": 0.1081,
+       "silhouette": 0.0897,
+       "bbox": 0.1364,
        "unoccluded": 1,
-       "pixels": 21799
+       "pixels": 24243
       },
       "hero": {
-       "bbox": 0.0944,
+       "bbox": 0.1118,
        "unoccluded": 0.977,
-       "heightFrac": 0.348,
-       "pixels": 18235
+       "heightFrac": 0.44,
+       "pixels": 19039
       },
-      "clearance": null,
-      "setShare": 0.071,
-      "frameShare": 0.693
+      "clearance": 5.79,
+      "setShare": 0.0897,
+      "frameShare": 0.697
      },
-     "tried": 15,
+     "tried": 1,
      "label": "off35 el6 x1.12",
      "cam": {
       "pos": [
-       8.29,
-       6.5,
-       28.74
+       6.04,
+       5.79,
+       22.33
       ],
       "target": [
        -2.11,
@@ -1584,32 +1712,32 @@
    "views": {
     "front": {
      "gate": {
-      "pass": false,
+      "pass": true,
       "rule": "pair",
-      "covered": 0.2424,
+      "covered": 0.2955,
       "subject": {
-       "silhouette": 0.0688,
-       "bbox": 0.1081,
+       "silhouette": 0.084,
+       "bbox": 0.1315,
        "unoccluded": 1,
-       "pixels": 21147
+       "pixels": 22727
       },
       "hero": {
-       "bbox": 0.1131,
+       "bbox": 0.1373,
        "unoccluded": 1,
-       "heightFrac": 0.355,
-       "pixels": 21444
+       "heightFrac": 0.452,
+       "pixels": 23032
       },
-      "clearance": null,
-      "setShare": 0.0688,
-      "frameShare": 0.693
+      "clearance": 5.79,
+      "setShare": 0.084,
+      "frameShare": 0.697
      },
-     "tried": 15,
+     "tried": 1,
      "label": "off35 el6 x1.12",
      "cam": {
       "pos": [
-       8.31,
-       6.5,
-       30.66
+       6.07,
+       5.79,
+       24.26
       ],
       "target": [
        -2.09,
@@ -1621,32 +1749,32 @@
     },
     "q34": {
      "gate": {
-      "pass": false,
+      "pass": true,
       "rule": "pair",
-      "covered": 0.2168,
+      "covered": 0.2678,
       "subject": {
-       "silhouette": 0.0735,
-       "bbox": 0.1133,
+       "silhouette": 0.0921,
+       "bbox": 0.1432,
        "unoccluded": 1,
-       "pixels": 22564
+       "pixels": 24899
       },
       "hero": {
-       "bbox": 0.0928,
+       "bbox": 0.11,
        "unoccluded": 0.977,
-       "heightFrac": 0.345,
-       "pixels": 17986
+       "heightFrac": 0.437,
+       "pixels": 18662
       },
-      "clearance": null,
-      "setShare": 0.0735,
-      "frameShare": 0.693
+      "clearance": 5.79,
+      "setShare": 0.0921,
+      "frameShare": 0.696
      },
-     "tried": 15,
+     "tried": 1,
      "label": "off35 el6 x1.12",
      "cam": {
       "pos": [
-       8.16,
-       6.5,
-       29.09
+       5.91,
+       5.79,
+       22.68
       ],
       "target": [
        -2.24,
@@ -1795,32 +1923,32 @@
    "views": {
     "front": {
      "gate": {
-      "pass": false,
+      "pass": true,
       "rule": "pair",
-      "covered": 0.2486,
+      "covered": 0.3045,
       "subject": {
-       "silhouette": 0.0655,
-       "bbox": 0.1009,
+       "silhouette": 0.08,
+       "bbox": 0.1233,
        "unoccluded": 1,
-       "pixels": 20126
+       "pixels": 21626
       },
       "hero": {
-       "bbox": 0.116,
+       "bbox": 0.1417,
        "unoccluded": 1,
-       "heightFrac": 0.359,
-       "pixels": 22030
+       "heightFrac": 0.458,
+       "pixels": 23694
       },
-      "clearance": null,
-      "setShare": 0.0655,
-      "frameShare": 0.693
+      "clearance": 5.79,
+      "setShare": 0.08,
+      "frameShare": 0.697
      },
-     "tried": 15,
+     "tried": 1,
      "label": "off35 el6 x1.12",
      "cam": {
       "pos": [
-       8.19,
-       6.5,
-       30.31
+       5.94,
+       5.79,
+       23.9
       ],
       "target": [
        -2.21,
@@ -1832,32 +1960,32 @@
     },
     "q34": {
      "gate": {
-      "pass": false,
+      "pass": true,
       "rule": "pair",
-      "covered": 0.2211,
+      "covered": 0.2719,
       "subject": {
-       "silhouette": 0.0694,
-       "bbox": 0.1047,
+       "silhouette": 0.0878,
+       "bbox": 0.1323,
        "unoccluded": 1,
-       "pixels": 21320
+       "pixels": 23736
       },
       "hero": {
-       "bbox": 0.0944,
+       "bbox": 0.1118,
        "unoccluded": 0.977,
-       "heightFrac": 0.348,
-       "pixels": 18235
+       "heightFrac": 0.44,
+       "pixels": 19039
       },
-      "clearance": null,
-      "setShare": 0.0694,
-      "frameShare": 0.693
+      "clearance": 5.79,
+      "setShare": 0.0878,
+      "frameShare": 0.697
      },
-     "tried": 15,
+     "tried": 1,
      "label": "off35 el6 x1.12",
      "cam": {
       "pos": [
-       8.29,
-       6.5,
-       28.74
+       6.04,
+       5.79,
+       22.33
       ],
       "target": [
        -2.11,
@@ -1928,30 +2056,30 @@
      "gate": {
       "pass": true,
       "rule": "pair",
-      "covered": 0.4258,
+      "covered": 0.5203,
       "subject": {
-       "silhouette": 0.1517,
-       "bbox": 0.3112,
+       "silhouette": 0.186,
+       "bbox": 0.3791,
        "unoccluded": 1,
-       "pixels": 46597
+       "pixels": 50285
       },
       "hero": {
-       "bbox": 0.0235,
+       "bbox": 0.028,
        "unoccluded": 1,
-       "heightFrac": 0.161,
-       "pixels": 4488
+       "heightFrac": 0.202,
+       "pixels": 4645
       },
-      "clearance": 18.3,
-      "setShare": 0.1517,
-      "frameShare": 0.693
+      "clearance": 16.84,
+      "setShare": 0.186,
+      "frameShare": 0.715
      },
      "tried": 1,
      "label": "off35 el6 x1.12",
      "cam": {
       "pos": [
-       20.65,
-       18.3,
-       65.88
+       16.05,
+       16.84,
+       52.74
       ],
       "target": [
        -2.17,
@@ -1965,30 +2093,30 @@
      "gate": {
       "pass": true,
       "rule": "pair",
-      "covered": 0.4191,
+      "covered": 0.5009,
       "subject": {
-       "silhouette": 0.2285,
-       "bbox": 0.3773,
+       "silhouette": 0.275,
+       "bbox": 0.4564,
        "unoccluded": 1,
-       "pixels": 70201
+       "pixels": 74357
       },
       "hero": {
-       "bbox": 0.018,
-       "unoccluded": 0.999,
-       "heightFrac": 0.155,
-       "pixels": 3586
+       "bbox": 0.0205,
+       "unoccluded": 1,
+       "heightFrac": 0.19,
+       "pixels": 3565
       },
-      "clearance": 18.3,
-      "setShare": 0.2285,
-      "frameShare": 0.702
+      "clearance": 16.84,
+      "setShare": 0.275,
+      "frameShare": 0.726
      },
      "tried": 1,
      "label": "off35 el6 x1.12",
      "cam": {
       "pos": [
-       20.67,
-       18.3,
-       64.31
+       16.07,
+       16.84,
+       51.17
       ],
       "target": [
        -2.15,
@@ -2059,30 +2187,30 @@
      "gate": {
       "pass": true,
       "rule": "pair",
-      "covered": 0.2782,
+      "covered": 0.3435,
       "subject": {
-       "silhouette": 0.0709,
-       "bbox": 0.0719,
+       "silhouette": 0.0879,
+       "bbox": 0.0889,
        "unoccluded": 1,
-       "pixels": 21775
+       "pixels": 23779
       },
       "hero": {
-       "bbox": 0.1439,
+       "bbox": 0.1777,
        "unoccluded": 1,
-       "heightFrac": 0.402,
-       "pixels": 27317
+       "heightFrac": 0.513,
+       "pixels": 29602
       },
-      "clearance": 6.16,
-      "setShare": 0.0709,
-      "frameShare": 0.694
+      "clearance": 5.52,
+      "setShare": 0.0879,
+      "frameShare": 0.703
      },
      "tried": 1,
      "label": "off35 el6 x1.12",
      "cam": {
       "pos": [
-       7.11,
-       6.16,
-       27.23
+       5.09,
+       5.52,
+       21.47
       ],
       "target": [
        -2.21,
@@ -2096,30 +2224,30 @@
      "gate": {
       "pass": true,
       "rule": "pair",
-      "covered": 0.257,
+      "covered": 0.3207,
       "subject": {
-       "silhouette": 0.0838,
-       "bbox": 0.0901,
+       "silhouette": 0.1064,
+       "bbox": 0.1155,
        "unoccluded": 0.999,
-       "pixels": 25728
+       "pixels": 28770
       },
       "hero": {
-       "bbox": 0.1188,
-       "unoccluded": 0.958,
-       "heightFrac": 0.391,
-       "pixels": 22584
+       "bbox": 0.1422,
+       "unoccluded": 0.959,
+       "heightFrac": 0.496,
+       "pixels": 23720
       },
-      "clearance": 6.16,
-      "setShare": 0.0838,
-      "frameShare": 0.694
+      "clearance": 5.52,
+      "setShare": 0.1064,
+      "frameShare": 0.702
      },
      "tried": 1,
      "label": "off35 el6 x1.12",
      "cam": {
       "pos": [
-       7.21,
-       6.16,
-       25.66
+       5.19,
+       5.52,
+       19.9
       ],
       "target": [
        -2.11,
@@ -2188,32 +2316,32 @@
    "views": {
     "front": {
      "gate": {
-      "pass": false,
+      "pass": true,
       "rule": "pair",
-      "covered": 0.2402,
+      "covered": 0.2964,
       "subject": {
-       "silhouette": 0.0274,
-       "bbox": 0.0585,
+       "silhouette": 0.0346,
+       "bbox": 0.0726,
        "unoccluded": 1,
-       "pixels": 8415
+       "pixels": 9361
       },
       "hero": {
-       "bbox": 0.105,
+       "bbox": 0.1293,
        "unoccluded": 1,
-       "heightFrac": 0.341,
-       "pixels": 19953
+       "heightFrac": 0.437,
+       "pixels": 21581
       },
-      "clearance": null,
-      "setShare": 0.0274,
-      "frameShare": 0.693
+      "clearance": 5.91,
+      "setShare": 0.0346,
+      "frameShare": 0.696
      },
-     "tried": 15,
+     "tried": 1,
      "label": "off35 el6 x1.12",
      "cam": {
       "pos": [
-       8.69,
-       6.65,
-       31.76
+       6.35,
+       5.91,
+       25.07
       ],
       "target": [
        -2.17,
@@ -2225,32 +2353,32 @@
     },
     "q34": {
      "gate": {
-      "pass": false,
+      "pass": true,
       "rule": "pair",
-      "covered": 0.2182,
+      "covered": 0.2696,
       "subject": {
-       "silhouette": 0.0306,
-       "bbox": 0.0606,
+       "silhouette": 0.0396,
+       "bbox": 0.0772,
        "unoccluded": 1,
-       "pixels": 9406
+       "pixels": 10697
       },
       "hero": {
-       "bbox": 0.0856,
+       "bbox": 0.1011,
        "unoccluded": 1,
-       "heightFrac": 0.331,
-       "pixels": 16915
+       "heightFrac": 0.417,
+       "pixels": 17671
       },
-      "clearance": null,
-      "setShare": 0.0306,
-      "frameShare": 0.693
+      "clearance": 5.91,
+      "setShare": 0.0396,
+      "frameShare": 0.696
      },
-     "tried": 15,
+     "tried": 1,
      "label": "off35 el6 x1.12",
      "cam": {
       "pos": [
-       8.71,
-       6.65,
-       30.18
+       6.37,
+       5.91,
+       23.49
       ],
       "target": [
        -2.15,
@@ -2266,12 +2394,12 @@
  "lookmetrics": {
   "C1_front": {
    "metrics": {
-    "luma": 0.611,
-    "rms_contrast": 0.173,
-    "tonal_range": 0.545,
-    "colourfulness": 19.628,
-    "saturation": 0.13,
-    "detail": 144.261
+    "luma": 0.601,
+    "rms_contrast": 0.183,
+    "tonal_range": 0.557,
+    "colourfulness": 20.121,
+    "saturation": 0.14,
+    "detail": 161.477
    },
    "inBand": {
     "luma": true,
@@ -2290,12 +2418,12 @@
   },
   "C1_q34": {
    "metrics": {
-    "luma": 0.608,
-    "rms_contrast": 0.172,
-    "tonal_range": 0.533,
-    "colourfulness": 18.928,
-    "saturation": 0.129,
-    "detail": 129.196
+    "luma": 0.602,
+    "rms_contrast": 0.176,
+    "tonal_range": 0.537,
+    "colourfulness": 19.436,
+    "saturation": 0.134,
+    "detail": 129.962
    },
    "inBand": {
     "luma": true,
@@ -2314,18 +2442,18 @@
   },
   "C2_front": {
    "metrics": {
-    "luma": 0.674,
-    "rms_contrast": 0.103,
+    "luma": 0.676,
+    "rms_contrast": 0.102,
     "tonal_range": 0.239,
-    "colourfulness": 26.817,
-    "saturation": 0.107,
-    "detail": 89.212
+    "colourfulness": 28.3,
+    "saturation": 0.112,
+    "detail": 130.816
    },
    "inBand": {
     "luma": false,
     "rms_contrast": false,
     "tonal_range": false,
-    "colourfulness": false,
+    "colourfulness": true,
     "saturation": false,
     "detail": false
    },
@@ -2333,7 +2461,6 @@
     "luma",
     "rms_contrast",
     "tonal_range",
-    "colourfulness",
     "saturation",
     "detail"
    ]
@@ -2341,11 +2468,11 @@
   "C2_q34": {
    "metrics": {
     "luma": 0.659,
-    "rms_contrast": 0.101,
+    "rms_contrast": 0.1,
     "tonal_range": 0.239,
-    "colourfulness": 28.12,
-    "saturation": 0.11,
-    "detail": 69.465
+    "colourfulness": 29.614,
+    "saturation": 0.115,
+    "detail": 101.499
    },
    "inBand": {
     "luma": false,
@@ -2368,9 +2495,9 @@
     "luma": 0.66,
     "rms_contrast": 0.107,
     "tonal_range": 0.239,
-    "colourfulness": 20.831,
-    "saturation": 0.092,
-    "detail": 92.215
+    "colourfulness": 21.59,
+    "saturation": 0.095,
+    "detail": 118.827
    },
    "inBand": {
     "luma": false,
@@ -2391,12 +2518,12 @@
   },
   "P11_q34": {
    "metrics": {
-    "luma": 0.65,
+    "luma": 0.648,
     "rms_contrast": 0.106,
     "tonal_range": 0.239,
-    "colourfulness": 20.478,
-    "saturation": 0.092,
-    "detail": 67.3
+    "colourfulness": 21.229,
+    "saturation": 0.094,
+    "detail": 102.108
    },
    "inBand": {
     "luma": false,
@@ -2417,12 +2544,12 @@
   },
   "HERMES_front": {
    "metrics": {
-    "luma": 0.674,
+    "luma": 0.675,
     "rms_contrast": 0.106,
-    "tonal_range": 0.243,
-    "colourfulness": 22.005,
-    "saturation": 0.097,
-    "detail": 168.92
+    "tonal_range": 0.247,
+    "colourfulness": 23.181,
+    "saturation": 0.101,
+    "detail": 244.965
    },
    "inBand": {
     "luma": false,
@@ -2443,12 +2570,12 @@
   },
   "HERMES_q34": {
    "metrics": {
-    "luma": 0.659,
+    "luma": 0.658,
     "rms_contrast": 0.106,
     "tonal_range": 0.239,
-    "colourfulness": 21.146,
-    "saturation": 0.096,
-    "detail": 198.906
+    "colourfulness": 22.085,
+    "saturation": 0.1,
+    "detail": 253.765
    },
    "inBand": {
     "luma": false,
@@ -2469,12 +2596,12 @@
   },
   "STATUE_front": {
    "metrics": {
-    "luma": 0.672,
+    "luma": 0.674,
     "rms_contrast": 0.102,
     "tonal_range": 0.239,
-    "colourfulness": 19.366,
-    "saturation": 0.089,
-    "detail": 92.431
+    "colourfulness": 20.185,
+    "saturation": 0.092,
+    "detail": 128.678
    },
    "inBand": {
     "luma": false,
@@ -2498,9 +2625,9 @@
     "luma": 0.658,
     "rms_contrast": 0.102,
     "tonal_range": 0.239,
-    "colourfulness": 17.979,
-    "saturation": 0.084,
-    "detail": 75.727
+    "colourfulness": 18.485,
+    "saturation": 0.085,
+    "detail": 106.517
    },
    "inBand": {
     "luma": false,
@@ -2519,14 +2646,61 @@
     "detail"
    ]
   },
+  "S14_wide": {
+   "metrics": {
+    "luma": 0.523,
+    "rms_contrast": 0.076,
+    "tonal_range": 0.278,
+    "colourfulness": 28.848,
+    "saturation": 0.121,
+    "detail": 420.114
+   },
+   "inBand": {
+    "luma": true,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": true,
+    "saturation": false,
+    "detail": true
+   },
+   "outOfBand": [
+    "rms_contrast",
+    "tonal_range",
+    "saturation"
+   ]
+  },
+  "S14_ground": {
+   "metrics": {
+    "luma": 0.659,
+    "rms_contrast": 0.133,
+    "tonal_range": 0.451,
+    "colourfulness": 42.259,
+    "saturation": 0.174,
+    "detail": 951.141
+   },
+   "inBand": {
+    "luma": false,
+    "rms_contrast": false,
+    "tonal_range": false,
+    "colourfulness": true,
+    "saturation": false,
+    "detail": true
+   },
+   "outOfBand": [
+    "luma",
+    "rms_contrast",
+    "tonal_range",
+    "saturation"
+   ]
+  },
   "C4_front": {
    "metrics": {
     "luma": 0.652,
-    "rms_contrast": 0.128,
+    "rms_contrast": 0.13,
     "tonal_range": 0.29,
-    "colourfulness": 25.792,
-    "saturation": 0.113,
-    "detail": 204.574
+    "colourfulness": 25.703,
+    "saturation": 0.117,
+    "detail": 266.599
    },
    "inBand": {
     "luma": false,
@@ -2547,12 +2721,12 @@
   },
   "C4_q34": {
    "metrics": {
-    "luma": 0.638,
-    "rms_contrast": 0.134,
-    "tonal_range": 0.333,
-    "colourfulness": 24.026,
-    "saturation": 0.112,
-    "detail": 203.32
+    "luma": 0.636,
+    "rms_contrast": 0.136,
+    "tonal_range": 0.357,
+    "colourfulness": 23.74,
+    "saturation": 0.114,
+    "detail": 270.326
    },
    "inBand": {
     "luma": false,
@@ -2573,12 +2747,12 @@
   },
   "C7_front": {
    "metrics": {
-    "luma": 0.675,
+    "luma": 0.678,
     "rms_contrast": 0.106,
-    "tonal_range": 0.247,
-    "colourfulness": 22.42,
-    "saturation": 0.099,
-    "detail": 185.367
+    "tonal_range": 0.251,
+    "colourfulness": 23.691,
+    "saturation": 0.103,
+    "detail": 226.694
    },
    "inBand": {
     "luma": false,
@@ -2602,9 +2776,9 @@
     "luma": 0.659,
     "rms_contrast": 0.106,
     "tonal_range": 0.239,
-    "colourfulness": 20.957,
-    "saturation": 0.096,
-    "detail": 201.749
+    "colourfulness": 21.971,
+    "saturation": 0.1,
+    "detail": 251.657
    },
    "inBand": {
     "luma": false,
@@ -2625,12 +2799,12 @@
   },
   "C8_front": {
    "metrics": {
-    "luma": 0.667,
-    "rms_contrast": 0.12,
-    "tonal_range": 0.239,
-    "colourfulness": 20.687,
-    "saturation": 0.098,
-    "detail": 217.263
+    "luma": 0.669,
+    "rms_contrast": 0.123,
+    "tonal_range": 0.251,
+    "colourfulness": 21.738,
+    "saturation": 0.103,
+    "detail": 297.155
    },
    "inBand": {
     "luma": false,
@@ -2651,12 +2825,12 @@
   },
   "C8_q34": {
    "metrics": {
-    "luma": 0.654,
-    "rms_contrast": 0.119,
-    "tonal_range": 0.239,
-    "colourfulness": 19.373,
-    "saturation": 0.094,
-    "detail": 209.228
+    "luma": 0.652,
+    "rms_contrast": 0.122,
+    "tonal_range": 0.247,
+    "colourfulness": 20.172,
+    "saturation": 0.098,
+    "detail": 280.829
    },
    "inBand": {
     "luma": false,
@@ -2677,18 +2851,18 @@
   },
   "C9_front": {
    "metrics": {
-    "luma": 0.677,
-    "rms_contrast": 0.106,
+    "luma": 0.679,
+    "rms_contrast": 0.105,
     "tonal_range": 0.243,
-    "colourfulness": 26.491,
-    "saturation": 0.106,
-    "detail": 95.417
+    "colourfulness": 28.487,
+    "saturation": 0.112,
+    "detail": 136.717
    },
    "inBand": {
     "luma": false,
     "rms_contrast": false,
     "tonal_range": false,
-    "colourfulness": false,
+    "colourfulness": true,
     "saturation": false,
     "detail": false
    },
@@ -2696,7 +2870,6 @@
     "luma",
     "rms_contrast",
     "tonal_range",
-    "colourfulness",
     "saturation",
     "detail"
    ]
@@ -2704,17 +2877,17 @@
   "C9_q34": {
    "metrics": {
     "luma": 0.661,
-    "rms_contrast": 0.102,
+    "rms_contrast": 0.101,
     "tonal_range": 0.239,
-    "colourfulness": 26.817,
-    "saturation": 0.107,
-    "detail": 75.139
+    "colourfulness": 28.699,
+    "saturation": 0.113,
+    "detail": 107.039
    },
    "inBand": {
     "luma": false,
     "rms_contrast": false,
     "tonal_range": false,
-    "colourfulness": false,
+    "colourfulness": true,
     "saturation": false,
     "detail": false
    },
@@ -2722,22 +2895,21 @@
     "luma",
     "rms_contrast",
     "tonal_range",
-    "colourfulness",
     "saturation",
     "detail"
    ]
   },
   "P5_front": {
    "metrics": {
-    "luma": 0.627,
-    "rms_contrast": 0.131,
-    "tonal_range": 0.341,
-    "colourfulness": 15.605,
-    "saturation": 0.089,
-    "detail": 102.254
+    "luma": 0.617,
+    "rms_contrast": 0.134,
+    "tonal_range": 0.345,
+    "colourfulness": 15.95,
+    "saturation": 0.093,
+    "detail": 132.342
    },
    "inBand": {
-    "luma": false,
+    "luma": true,
     "rms_contrast": false,
     "tonal_range": false,
     "colourfulness": false,
@@ -2745,7 +2917,6 @@
     "detail": false
    },
    "outOfBand": [
-    "luma",
     "rms_contrast",
     "tonal_range",
     "colourfulness",
@@ -2755,12 +2926,12 @@
   },
   "P5_q34": {
    "metrics": {
-    "luma": 0.607,
-    "rms_contrast": 0.155,
+    "luma": 0.595,
+    "rms_contrast": 0.156,
     "tonal_range": 0.467,
-    "colourfulness": 17.235,
-    "saturation": 0.103,
-    "detail": 123.493
+    "colourfulness": 17.01,
+    "saturation": 0.105,
+    "detail": 153.235
    },
    "inBand": {
     "luma": true,
@@ -2781,11 +2952,11 @@
   "P6_front": {
    "metrics": {
     "luma": 0.67,
-    "rms_contrast": 0.103,
+    "rms_contrast": 0.102,
     "tonal_range": 0.239,
-    "colourfulness": 20.187,
-    "saturation": 0.091,
-    "detail": 87.478
+    "colourfulness": 21.092,
+    "saturation": 0.093,
+    "detail": 106.326
    },
    "inBand": {
     "luma": false,
@@ -2806,12 +2977,12 @@
   },
   "P6_q34": {
    "metrics": {
-    "luma": 0.653,
+    "luma": 0.652,
     "rms_contrast": 0.103,
     "tonal_range": 0.239,
-    "colourfulness": 18.568,
-    "saturation": 0.084,
-    "detail": 62.956
+    "colourfulness": 19.169,
+    "saturation": 0.086,
+    "detail": 84.984
    },
    "inBand": {
     "luma": false,
@@ -2835,9 +3006,9 @@
     "luma": 0.657,
     "rms_contrast": 0.108,
     "tonal_range": 0.239,
-    "colourfulness": 19.835,
-    "saturation": 0.09,
-    "detail": 72.832
+    "colourfulness": 20.461,
+    "saturation": 0.092,
+    "detail": 91.452
    },
    "inBand": {
     "luma": false,
@@ -2858,12 +3029,12 @@
   },
   "P10_q34": {
    "metrics": {
-    "luma": 0.649,
+    "luma": 0.648,
     "rms_contrast": 0.106,
     "tonal_range": 0.239,
-    "colourfulness": 18.894,
-    "saturation": 0.087,
-    "detail": 55.171
+    "colourfulness": 19.369,
+    "saturation": 0.089,
+    "detail": 79.541
    },
    "inBand": {
     "luma": false,
@@ -2965,7 +3136,7 @@
    "humanoid": true,
    "route": "store6 (r6genuine)",
    "ok": false,
-   "why": "digest error: Cannot read properties of undefined (reading 'children')",
+   "why": "digest error: TypeError: Cannot read properties of undefined (reading 'children') | at digestCharacter (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:108:19) | at process.processTicksAndRejections (node:internal/process/task_queues:103:5) | at async storeFetch (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:153:22) | at async file:///home/runner/work/blox_story/blox_story/scri",
    "scriptsImported": 0,
    "droppedTotal": 0
   },
@@ -3209,7 +3380,7 @@
    "face": false,
    "route": "roblox prop digest AS-IS",
    "ok": false,
-   "why": null,
+   "why": "digest ok but no meshes (kind accessory, keys kind,name,id,ok,attachment,tex,color,tris,mesh,role)",
    "tris": 1120,
    "digestParts": 0,
    "unionBoxes": 0,
@@ -3269,35 +3440,16 @@
   }
  ],
  "fails": [
-  "C3 front: asset_loaded FAIL zeus 2683482724 (digest error: Cannot read properties of undefined (reading 'children'))",
-  "C3 q34: asset_loaded FAIL zeus 2683482724 (digest error: Cannot read properties of undefined (reading 'children'))",
-  "C3 front: asset_loaded FAIL zeus 2683482724 (digest error: Cannot read properties of undefined (reading 'children'))",
-  "C3 q34: asset_loaded FAIL zeus 2683482724 (digest error: Cannot read properties of undefined (reading 'children'))",
-  "S12 wide: asset_loaded FAIL set 4001679610 (did not load)",
-  "S12 ground: asset_loaded FAIL set 4001679610 (did not load)",
+  "C3 front: asset_loaded FAIL zeus 2683482724 (digest error: TypeError: Cannot read properties of undefined (reading 'children') | at digestCharacter (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:108:19) | at process.processTicksAndRejections (node:internal/process/task_queues:103:5) | at async storeFetch (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:153:22) | at async file:///home/runner/work/blox_story/blox_story/scri)",
+  "C3 q34: asset_loaded FAIL zeus 2683482724 (digest error: TypeError: Cannot read properties of undefined (reading 'children') | at digestCharacter (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:108:19) | at process.processTicksAndRejections (node:internal/process/task_queues:103:5) | at async storeFetch (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:153:22) | at async file:///home/runner/work/blox_story/blox_story/scri)",
+  "C3 front: asset_loaded FAIL zeus 2683482724 (digest error: TypeError: Cannot read properties of undefined (reading 'children') | at digestCharacter (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:108:19) | at process.processTicksAndRejections (node:internal/process/task_queues:103:5) | at async storeFetch (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:153:22) | at async file:///home/runner/work/blox_story/blox_story/scri)",
+  "C3 q34: asset_loaded FAIL zeus 2683482724 (digest error: TypeError: Cannot read properties of undefined (reading 'children') | at digestCharacter (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:108:19) | at process.processTicksAndRejections (node:internal/process/task_queues:103:5) | at async storeFetch (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:153:22) | at async file:///home/runner/work/blox_story/blox_story/scri)",
+  "S12 wide: asset_loaded FAIL set 4001679610 (digest ok but no meshes (kind accessory, keys kind,name,id,ok,attachment,tex,color,tris,mesh,role))",
+  "S12 ground: asset_loaded FAIL set 4001679610 (digest ok but no meshes (kind accessory, keys kind,name,id,ok,attachment,tex,color,tris,mesh,role))",
   "S13 wide: asset_loaded FAIL set 81006639697888 (not downloadable ({\"id\":81006639697888,\"why\":\"greek2 model\",\"route\":\"none\",\"keyHttp\":200,\"error\":\"[{\\\"code\\\":403,\\\"message\\\":\\\"User is not authorized to access Asset.\\\",\\\"customE))",
-  "S13 ground: asset_loaded FAIL set 81006639697888 (not downloadable ({\"id\":81006639697888,\"why\":\"greek2 model\",\"route\":\"none\",\"keyHttp\":200,\"error\":\"[{\\\"code\\\":403,\\\"message\\\":\\\"User is not authorized to access Asset.\\\",\\\"customE))",
-  "S14 wide: page.evaluate: TypeError: Assignment to constant variable.\n    at http://127.0.0.1:37861/engine/fixtures/greek2/greek2.js:50:72\n    at Mesh.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:12978:3)\n    at Group.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:12984:18)\n    at Group.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:12984:18)\n    at Group.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:1298",
-  "S14 ground: page.evaluate: TypeError: Assignment to constant variable.\n    at http://127.0.0.1:37861/engine/fixtures/greek2/greek2.js:50:72\n    at Mesh.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:12978:3)\n    at Group.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:12984:18)\n    at Group.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:12984:18)\n    at Group.traverse (http://127.0.0.1:37861/node_modules/three/build/three.core.js:1298"
+  "S13 ground: asset_loaded FAIL set 81006639697888 (not downloadable ({\"id\":81006639697888,\"why\":\"greek2 model\",\"route\":\"none\",\"keyHttp\":200,\"error\":\"[{\\\"code\\\":403,\\\"message\\\":\\\"User is not authorized to access Asset.\\\",\\\"customE))"
  ],
  "gatesFailed": [
-  "C1_front",
-  "C1_q34",
-  "C2_front",
-  "C2_q34",
-  "P11_q34",
-  "HERMES_q34",
-  "STATUE_front",
-  "STATUE_q34",
-  "C4_front",
-  "C4_q34",
-  "C7_front",
-  "C7_q34",
-  "C8_front",
-  "C8_q34",
-  "C9_front",
-  "C9_q34",
-  "P10_front",
-  "P10_q34"
+  "C1_q34"
  ]
 }
