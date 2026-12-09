@@ -32,7 +32,10 @@ for (const id of SLOTS) for (const kind of ['front', 'q34', 'face']) FR.push({id
 // phone-390: hero + sister + captain with the GROUP VISIBILITY RULE (owner 2026-12-09; engine/shotkit.js groupRule): combined silhouette >= 25 %, every face 100 %, each body >= 85 %, nobody cut by the frame edge, staggered in
 // depth (front / middle / back); the camera is searched front-only with higher elevations (a staggered group fills a tall 9:16 frame from above)
 const GK = PR.map(i => SLOTS.indexOf(i));
-FR.push({id: 'L_GROUP_phone', char: 'GROUP', frame: 20, size: [390, 693], spec: spec({seaCast: SC({only: PR, group: PR, groupOffsets: [[-2.5, -1.6], [.2, 1.6], [2.6, 0]]}), fleet: {cam: {on: 'crew', k: SLOTS.indexOf('SISTER'), yaw: 180, dist: 15, el: 8, up: 2.9, fov: 38, light: 'dusk', azOff: 55, turn: 0, id: 'L_GROUP_phone', gate: {subjects: GK, rule: 'principal', n: 90, group: true, offs: [0, 10, -10, 20, -20, 30, -30, 45, -45, 60, -60], dEls: [0, 6, 12, 20, 30], scales: [1.5, 1.7, 1.3, 1.9, 1.1, 2.2]}}}})});
+// the trio is framed by the SHOT KIT (engine/shotkit.js group framing, full body, + the deoccluder) from a sweep of hull-relative yaws x 2 elevations; the join (cast-join.py) keeps the best candidate that passes the GROUP RULE
+// (parts/seashot.js measures it) as L_GROUP_phone.png; if none passes the best is REPORTED failing (never switched off)
+for (const el of [14, 28]) for (let yaw = 0; yaw < 360; yaw += 30) { const id = `L_GROUP_phone_s${yaw}_${el}`;
+  FR.push({id, char: 'GROUP', frame: 20, size: [390, 693], spec: spec({seaCast: SC({only: PR, group: PR, groupOffsets: [[-2.5, -1.6], [.2, 1.6], [2.6, 0]]}), fleet: {cam: {id, light: 'dusk', azOff: 55, shot: {type: 'GROUP', subjects: PR, angle: {yaw, el}, move: {kind: 'static'}, beat: 'story', dur: 1}}}})}); }
 // the whole cast (a wide: 8 % of the frame, the crowd / fleet rule)
 FR.push({id: 'L_ALL_wide', char: 'ALL', frame: 20, spec: spec({seaCast: SC({}), fleet: {cam: {on: 'crew', k: 0, up: 2, dist: 36, el: 22, yaw: 200, fov: 44, light: 'dusk', azOff: 55, turn: 0, id: 'L_ALL_wide', gate: {subjects: SLOTS.map((_, i) => i), rule: 'wide', n: 6}}}})});
 // B) SOURCES: every imported Creator Store model AS-IS (cast/searope.json SOURCES = its whole recipe, written by cast-remix.py), front + 3/4, through the fixture (?pack=0, strict)
@@ -50,8 +53,8 @@ const wireSea = async f => { const rel = `stories/sea-rope/smoke/cast_${f.id}.js
     const r = await p.evaluate(([n, w, h]) => window.__episode.renderFrameSea(n, w, h), [f.frame, w, h]), png = b64(await p.evaluate(() => document.querySelector('canvas').toDataURL('image/png')));
     writeFileSync(`${out}/${f.id}.png`, png);
     const cast = await p.evaluate(() => { const c = window.__episode.sea?.cast; return c ? {errors: c.errors, group: c.group ?? null, slots: c.slots, report: c.report, assetFails: c.assetFails ?? null, lean: c.lean ?? null} : null; });
-    const vis = await p.evaluate(() => window.__episode.sea?.gates ?? null);
-    res[f.id] = {vis: vis?.[f.id] ?? null, rendered: png.length > w * h / 50, bytes: png.length, ms: Math.round(r.ms), errors: errors.slice(0, 3), cast, seaErrors: await p.evaluate(() => window.__episode.sea?.errors ?? null), camPick: await p.evaluate(() => window.__episode.sea?.camPicks ?? null), camErrors: await p.evaluate(() => window.__episode.sea?.camErrors ?? null)};
+    const vis = await p.evaluate(() => window.__episode.sea?.gates ?? null), shot = await p.evaluate(id => window.__episode.sea?.shots?.[id] ?? null, f.id);
+    res[f.id] = {shot, vis: vis?.[f.id] ?? null, rendered: png.length > w * h / 50, bytes: png.length, ms: Math.round(r.ms), errors: errors.slice(0, 3), cast, seaErrors: await p.evaluate(() => window.__episode.sea?.errors ?? null), camPick: await p.evaluate(() => window.__episode.sea?.camPicks ?? null), camErrors: await p.evaluate(() => window.__episode.sea?.camErrors ?? null)};
   } catch (e) { res[f.id] = {rendered: false, error: String(e.message).slice(0, 300), errors: errors.slice(0, 3)}; }
   console.log(f.id, JSON.stringify({...res[f.id], cast: undefined})); await p.close(); rmSync(rel, {force: true}); };
 let fx = null;

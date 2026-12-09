@@ -21,6 +21,15 @@ for f in glob.glob(os.path.join(A.dir, '*.json')):
         if k == '_audit': shard.setdefault('_audit', {}).update(v)
         elif k == '_fixtureErrors': shard.setdefault('_fixtureErrors', []).extend(v)
         else: shard[k] = v
+# CAST-5: the phone-390 trio = the best SHOT-KIT candidate (L_GROUP_phone_s<yaw>_<el>) under the GROUP RULE; none passing -> the best one is kept and REPORTED failing
+import shutil
+cand = {k: v for k, v in shard.items() if k.startswith('L_GROUP_phone_s')}
+if cand:
+    def rank(kv):
+        sh = kv[1].get('shot') or {}; return (0 if sh.get('pass') else 1, len(sh.get('fails') or [9]), -((sh.get('m') or {}).get('sil') or 0))
+    bk, bv = sorted(cand.items(), key=rank)[0]; sh = bv.get('shot') or {}; m = dict(sh.get('m') or {})
+    if os.path.exists(os.path.join(A.dir, bk + '.png')): shutil.copy(os.path.join(A.dir, bk + '.png'), os.path.join(A.dir, 'L_GROUP_phone.png'))
+    shard['L_GROUP_phone'] = {**bv, 'vis': {'pass': bool(sh.get('pass')), 'fails': sh.get('fails'), 'chosen': {**m, 'sil': m.get('sil') or 0, 'unocc': m.get('unocc') or 0, 'clear': m.get('clear') or 0, 'pick': bk, 'cam': sh.get('cam')}, 'candidates': {k: {'pass': (v.get('shot') or {}).get('pass'), 'fails': (v.get('shot') or {}).get('fails')} for k, v in cand.items()}}}
 cast = json.load(open(A.cast)) if os.path.exists(A.cast) else {'CAST': {}, 'ITEMS': {}, 'STATS': {}}
 def img(name):
     p = os.path.join(A.dir, name + '.png'); return Image.open(p).convert('RGB') if os.path.exists(p) else None
