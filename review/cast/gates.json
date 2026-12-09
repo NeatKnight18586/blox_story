@@ -3,7 +3,7 @@
   "frames_rendered": {
    "pass": true,
    "missing": [],
-   "count": 109
+   "count": 121
   },
   "asset_loaded": {
    "pass": true,
@@ -742,81 +742,93 @@
    "fails": {
     "L_GROUP_phone": {
      "fails": [
-      "group silhouette 21.7 % < 25 %",
-      "HERO: face 45.7 % visible < 100 %",
-      "SISTER: face 42.9 % visible < 100 %",
-      "SISTER: body 73.3 % unoccluded < 85 %",
-      "KNOTMASTER: face 60.0 % visible < 100 %"
+      "group silhouette 19.2 % < 25 %",
+      "HERO: face 91.4 % visible < 100 %",
+      "HERO: body 50.9 % unoccluded < 85 %",
+      "SISTER: face 62.9 % visible < 100 %",
+      "KNOTMASTER: face 88.6 % visible < 100 %"
      ],
      "chosen": {
-      "sil": 0.2172,
-      "unocc": 0.9627,
-      "samples": 161,
+      "sil": 0.1924,
+      "unocc": 0.9451,
+      "samples": 164,
       "occluders": [
-       "pbr:ship_pinnace:ship_pinnace_details x6"
+       "pbr:ship_pinnace:ship_pinnace_hull x4",
+       "pbr:ship_pinnace:ship_pinnace_details x4",
+       "pbr:ship_pinnace:ship_pinnace_deck x1"
       ],
       "clear": 99,
       "chars": {
-       "HERO": 0.561,
-       "SISTER": 0.39,
-       "KNOTMASTER": 0.538
+       "HERO": 0.322,
+       "SISTER": 0.289,
+       "KNOTMASTER": 0.452
       },
       "each": [
        {
         "id": "HERO",
-        "face": 0.4571,
+        "face": 0.9143,
         "faceSil": 1,
-        "unocc": 1,
-        "sil": 0.1141,
+        "unocc": 0.5093,
+        "sil": 0.0664,
         "cut": false,
-        "occluders": [],
-        "depth": 14.96
+        "occluders": [
+         "pbr:ship_pinnace:ship_pinnace_hull x21",
+         "pbr:ship_pinnace:ship_pinnace_details x17",
+         "torso x14"
+        ],
+        "depth": 33.17
        },
        {
         "id": "SISTER",
-        "face": 0.4286,
+        "face": 0.6286,
         "faceSil": 1,
-        "unocc": 0.7326,
-        "sil": 0.0406,
+        "unocc": 0.9024,
+        "sil": 0.058,
         "cut": false,
         "occluders": [
-         "pbr:ship_pinnace:ship_pinnace_details x46"
+         "pbr:ship_pinnace:ship_pinnace_hull x16"
         ],
-        "depth": 17.21
+        "depth": 29.48
        },
        {
         "id": "KNOTMASTER",
-        "face": 0.6,
+        "face": 0.8857,
         "faceSil": 1,
-        "unocc": 1,
-        "sil": 0.0625,
+        "unocc": 0.9006,
+        "sil": 0.1008,
         "cut": false,
-        "occluders": [],
-        "depth": 19.39
+        "occluders": [
+         "rightArm x11",
+         "torso x4",
+         "cand_hair x2"
+        ],
+        "depth": 29.8
        }
       ],
       "depths": [
-       14.96,
-       17.21,
-       19.39
+       33.17,
+       29.48,
+       29.8
       ],
-      "pick": "L_GROUP_phone_s180_14",
+      "pick": "L_GROUP_phone_s280_14",
       "cam": {
        "p": [
-        -239.88,
-        18.98,
-        -50.01
+        -269.55,
+        22.63,
+        -27.73
        ],
        "t": [
-        -239.88,
-        14.83,
-        -33.37
+        -239.99,
+        15.14,
+        -32.94
        ],
-       "fov": 45.4
+       "fov": 34
       }
      },
      "occluders": [
-      "pbr:ship_pinnace:ship_pinnace_details x6"
+      "pbr:ship_pinnace:ship_pinnace_hull x4",
+      "pbr:ship_pinnace:ship_pinnace_details x4",
+      "pbr:ship_pinnace:ship_pinnace_deck x1"
      ]
     }
    },
@@ -858,7 +870,7 @@
      "striped": 7,
      "work": 21
     },
-    "rejected": 98
+    "rejected": 96
    },
    "distinct": 12,
    "plain_hats": 0,
@@ -903,11 +915,10 @@
     "16220003931 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "80026179874343 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "16974705892 Accessory (uzis): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "77980807134583 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "18573684019 Accessory (pattern): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "17233778914 Accessory (beanie with goggles: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): beanie with goggles",
-    "13989202923 Beanie Thumbnail: excluded: CAST-5 lineup-c (owner: no logos / goggles): beanie with goggles on top",
     "17038813685 Accessory (SleptBeanie): excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): black cap with a logo (modern cap)",
-    "15091010571 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "127480470528213 Accessory (Meshes/\u738b\u51a0\u6bdb\u5462\u5e3dAccesso: owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "109426935515004 Accessory (Wool HeadscarfAcces: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): headscarf that renders as a beard shape under the face (misfit)",
     "101634405481984 Accessory (<3_hat): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
@@ -933,7 +944,8 @@
     "10549802043 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)",
     "1395711215 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)",
     "2842247320 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)",
-    "6413914370 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)"
+    "6413914370 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)",
+    "97994656172509 Denim shirt: a tie / chest stripe (centre vs sides 0.34)"
    ],
    "rule": "no tie / button-down / dress shirt / logo / modern cap / goggles / neon hair / cat ears / bright yellow / red belt band on any crew recipe (name + pixel tests in cast-remix.py), no plain / modern caps"
   },
