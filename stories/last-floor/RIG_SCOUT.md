@@ -30,6 +30,13 @@ Many thick stems twisted around each other (owner picture; references are real p
 - BEANSTALK v3: "exactly like my picture": a NATURAL, IRREGULAR tangle of many thick stems, NOT a neat braid. Stems vary a lot in thickness, wander, knot, loop out and back in, split and merge, some hang loose; gnarled, mossy, dark crevices, leaves on tendrils. In the hook wide it fills about 1/3 of the frame width, with stems clearly separate. Scale: colossal (Roots town at its base looks small). References: real strangler figs, wisteria, banyan aerial roots; the owner's picture as mood only (no film frame matching).
 - STILL OPEN from RIG-2 (to fix in RIG-3): tunic missing in close/hug poses (bare torso; floating blue trouser pieces), body take B = A, shadow tile, faint fog, grey cloud tiers look like lumps, bare sand ground.
 
+## RIG-3 DECISIONS (Mark, 2026-12-09)
+- BODY: **B** (broader chest and belly; T7). A retired.
+- APPROVED + LOCKED after one short fix pass (RIG-3b): the natural-tangle stalk (geometry, scale, lean/bend) and giant B + face A dressed. No more full rig rounds.
+- Clouds, grass, the hero's size in frame and hook framing are solved in the HOOK PREVIS (rows 1–3), shot by shot, not on look-dev sheets.
+- SHADOW: test what row 19 shows (a shadow sweeping over a Gold kid's face), not a giant-shaped shadow on the clouds.
+- BEARD: smoother groom (fewer, bigger tapered clumps, root→tip colour fade, soft anisotropic hair highlight) + subtle SPRING BONES (4–5 beard bones, damped springs, lag behind head/breath, slight wind), deterministic: re-simulated from shot start at a fixed step, so farm shards match.
+
 ## A. Beanstalk → REUSE THE KRAKEN ARM RIG (recommended)
 - **What:** stand one kraken tentacle up and dress it as a plant. `parts/kraken.js` already sweeps a cross-section along the 17-bone chain from "Octopus rig" by Dirk.z (CC-BY-4.0, already in `assets/creatures/octopus_rig`, already credited). The kraken itself is not reused: no suckers, no eye, no skin.
 - **Why it fits the story:** the kit's motion params are the story's clues.
