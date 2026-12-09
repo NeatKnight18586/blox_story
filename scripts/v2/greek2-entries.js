@@ -13,6 +13,13 @@ export function splitHead(d) { const hats = [], hairs = [], extras = [];
   for (const a of d.accessories ?? []) { if (!a.ok || a.part !== 'head') continue; const att = a.attachment ?? '';
     if (att === 'HairAttachment' || (HAIR.test(a.name) && !/hat|cap|helmet|hood/i.test(a.name))) hairs.push(a); else if (FACE.test(a.name) || /^Face(Front|Center)Attachment$/.test(att)) extras.push(a); else hats.push(a); }
   return {hats, hairs, extras}; }
+// GREEK-3: a model whose accessory / mesh did not load is a hard FAIL naming the ids (LESSONS 4): the G38 Medusa rendered plain teal (crown + hair silently dropped) and was reported PASS
+export function loadFailures(d) { const bad = [];
+  for (const a of d.accessories ?? []) if (!a.ok) bad.push(`accessory ${a.key} ${a.name ?? ''} (${a.why ?? 'did not load'})`);
+  for (const w of d.weapons ?? []) if (!w.ok) bad.push(`weapon ${w.key} ${w.name ?? ''} (${w.why ?? 'did not load'})`);
+  for (const l of d.loose ?? []) if (l.why) bad.push(`piece ${l.name ?? ''} (${l.why})`);
+  for (const n of d.notes ?? []) if (/has no handle/.test(n)) bad.push(n);
+  return bad; }
 const he = (a, o = {}) => (a ? {id: a.key, name: a.name, ...o} : null);
 export function whole(d, mid, {dropHat = false, hat = null} = {}) {
   const {hats, hairs, extras} = splitHead(d), h0 = dropHat ? null : hats[0] ?? null, c = d.clothing ?? {};
@@ -28,7 +35,8 @@ if (process.argv[1] && import.meta.url === new URL('file://' + process.argv[1]).
   for (const m of G.models) { const r = byId[m.id] ?? {ok: false, why: 'no row (fetch did not run)'}, base = {n: m.n, id: m.id, name: m.name, role: m.role, pick: m.pick, ok: !!r.ok, why: r.why ?? null, rig: r.rig ?? null};
     if (m.role === 'set') { out.SETS.push(base); continue; }
     const d = r.ok && /^store6/.test(r.route ?? '') ? rd(`store/${m.id}.json`) : null;
-    if (d?.ok) out.ACTORS.push({...base, entry: whole(d, m.id), facts: {parts: r.parts, meshes: r.meshes, accessories: (d.accessories ?? []).length, weapons: (d.weapons ?? []).length, loose: (d.loose ?? []).length, extraModels: d.extraModels ?? [], notes: d.notes ?? [], dropped: d.dropped ?? {}}});
+    if (d?.ok && loadFailures(d).length) out.ACTORS.push({...base, ok: false, why: 'asset_loaded FAIL, did not load: ' + loadFailures(d).join('; ')});
+    else if (d?.ok) out.ACTORS.push({...base, entry: whole(d, m.id), facts: {parts: r.parts, meshes: r.meshes, accessories: (d.accessories ?? []).length, weapons: (d.weapons ?? []).length, loose: (d.loose ?? []).length, extraModels: d.extraModels ?? [], notes: d.notes ?? [], dropped: d.dropped ?? {}}});
     else if (/^store6/.test(r.route ?? '')) out.ACTORS.push({...base, ok: false, why: r.why ?? 'store digest missing'});
     else out.PROPS.push(base); }
   { const body = out.ACTORS.find(a => a.id === G.hermes.body), d = body?.ok ? rd(`store/${G.hermes.body}.json`) : null;

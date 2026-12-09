@@ -20,7 +20,7 @@
 | G11 | Arachne Gorgon | Mangacat | hair-accessory | - | - | - | OK | https://www.roblox.com/catalog/136952977708702 |
 | G12 | Medusa Gorgon | Mangacat | face-accessory | - | - | - | OK | https://www.roblox.com/catalog/98266762379038 |
 | G13 | 🐍 Viperine Gorgon Blonde Pink Snake Mh Hair | Fairytale Princess | hair-accessory | - | - | - | OK | https://www.roblox.com/catalog/78722496711359 |
-| G14 | MONSTER HIGH™ Deuce Gorgon Chibi Hair | Monster High Official | hair-accessory | - | - | - | OK | https://www.roblox.com/catalog/78834002793230 |
+| G14 | MONSTER HIGH™ Deuce Gorgon Chibi Hair | Monster High Official | hair-accessory | - | - | - | IP-RED | https://www.roblox.com/catalog/78834002793230 |
 | G15 | Gorgon Medusa Ancient Greek Shield | Holder UGCs | back-accessory | - | - | - | OK | https://www.roblox.com/catalog/136040693502106 |
 | G16 | Robloxian-Gorgon [HEAD OPENS UP] | Soulskor | bundle | - | - | - | OK | https://www.roblox.com/bundles/3308 |
 | G17 | Swirly Windy Snake Coil Hair (Aqua Mermaid) | loveanwgel | hair-accessory | - | - | - | OK | https://www.roblox.com/catalog/103474957836792 |

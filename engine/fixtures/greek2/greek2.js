@@ -53,6 +53,22 @@ function mergeByMaterial(root) {   // 30k+ parts -> one mesh per material (as-is
   for (const [mat, gs] of by) { const m = new T.Mesh(mergeGeometries(gs.map(g => (g.index ? g.toNonIndexed() : g)), false), mat); m.castShadow = m.receiveShadow = true; root.add(m); n += gs.length; }
   return n;
 }
+// GREEK-3 (opt-in per item): `hairCheck` = measure the hair on the head (width vs head width <= 2.2x, no gap / float) and scale an over-wide wig down about the head centre; `hideRe` = remove the prop parts whose name matches (the minotaur's axe),
+// every name reported so a miss is read from shard.json; `longest` = the prop's longest side in studs (the pet at cat size)
+function hairReport(a, root, errors, key) {
+  const ck = a.candKit, hair = ck?.hair; if (!hair) { errors.push(key + ': hair mesh missing (hard FAIL)'); return {error: 'no hair mesh'}; }
+  root.updateMatrixWorld(true); const head = new T.Box3().setFromObject(a.parts.head ?? a.pivots.head), hs = head.getSize(new T.Vector3()), box = () => new T.Box3().setFromObject(hair), sz = () => box().getSize(new T.Vector3());
+  const before = sz(), ratio0 = before.x / hs.x; let scaled = 1; if (ratio0 > 2.2) { scaled = 2.2 / ratio0 * .98; hair.scale.multiplyScalar(scaled); hair.updateMatrix(); root.updateMatrixWorld(true); }
+  const hb = box(), s2 = hb.getSize(new T.Vector3()), hc = head.getCenter(new T.Vector3()), hcen = hb.getCenter(new T.Vector3());
+  const rep = {headW: +hs.x.toFixed(2), headH: +hs.y.toFixed(2), hairW: +s2.x.toFixed(2), hairD: +s2.z.toFixed(2), hairH: +s2.y.toFixed(2), widthRatio: +(s2.x / hs.x).toFixed(2), widthBefore: +ratio0.toFixed(2), scaledBy: +scaled.toFixed(3),
+    bottomBelowHeadTop: +(head.max.y - hb.min.y).toFixed(2), centreOffsetX: +(hcen.x - hc.x).toFixed(2), centreOffsetZ: +(hcen.z - hc.z).toFixed(2), tris: hair.geometry.index ? hair.geometry.index.count / 3 : hair.geometry.attributes.position.count / 3};
+  rep.onHead = rep.bottomBelowHeadTop >= hs.y * .25 && Math.abs(rep.centreOffsetX) <= hs.x * .6 && Math.abs(rep.centreOffsetZ) <= hs.x * .8; rep.widthOk = rep.widthRatio <= 2.2; if (!rep.onHead) errors.push(key + ': hair not seated on the head ' + JSON.stringify(rep)); if (!rep.widthOk) errors.push(key + ': hair wider than 2.2x head ' + rep.widthRatio); return rep; }
+function hideParts(obj, re, repAll, key) {
+  const names = {}, drop = []; obj.traverse(o => { if (!o.isMesh) return; const n = o.name || 'part'; names[n] = (names[n] ?? 0) + 1; if (re.test(n)) drop.push(o); });
+  for (const o of drop) o.parent?.remove(o); (repAll.partNames ??= {})[key] = Object.entries(names).sort((x, y) => y[1] - x[1]).slice(0, 80);
+  if (!drop.length) repAll.errors.push(key + ': no part matched ' + re + ' (axe not identified, see partNames)');
+  obj.updateMatrixWorld(true); const b = new T.Box3().setFromObject(obj), c = b.getCenter(new T.Vector3()); obj.position.x -= c.x; obj.position.z -= c.z; obj.position.y -= b.min.y; obj.userData.size = b.getSize(new T.Vector3()).toArray();
+  return drop.map(o => o.name); }
 async function build(spec) {
   stage.rotation.y = 0; for (const c of [...stage.children]) stage.remove(c); cur.mode = spec.mode; cur.heroSpot = null; const rep = {items: {}, errors: []};
   const actor = async (key, entry, name) => { if (!actors.has(key)) { try { const r = await buildStoreCastActor(T, base, entry, {name, loadItem, strict: true, pack: FP}); if (entry.hero && entry.preset?.paint === 'crew') paintActor(T, r.a.root, null, CREW);   /* the hero's flat paint outfit (cream crewneck, forest pants), as cand_beanie */ applyPoseSample(r.a, samplePose('idle', 0), {position: [0, 0, 0], yaw: 0}); actors.set(key, r); } catch (e) { return {error: String(e.message ?? e).slice(0, 400)}; } }
@@ -60,15 +76,15 @@ async function build(spec) {
   const hero = spec.hero ? await actor('HERO', spec.hero, 'hero') : null; if (hero?.error) rep.errors.push('HERO: ' + hero.error);
   const things = [];
   for (const it of spec.items) { let obj = null, r = {};
-    if (it.kind === 'actor') { const x = await actor(it.key, it.entry, it.key); if (x.error) { rep.items[it.key] = {error: x.error}; rep.errors.push(it.key + ': ' + x.error); continue; } obj = x.root; r = {rep: {assets: x.rep.assets ?? null, r6: x.rep.r6 ?? null, weapons: x.rep.weapons ?? [], bodyAcc: x.rep.bodyAcc ?? []}}; }
+    if (it.kind === 'actor') { const x = await actor(it.key, it.entry, it.key); if (x.error) { rep.items[it.key] = {error: x.error}; rep.errors.push(it.key + ': ' + x.error); continue; } obj = x.root; r = {rep: {assets: x.rep.assets ?? null, r6: x.rep.r6 ?? null, weapons: x.rep.weapons ?? [], bodyAcc: x.rep.bodyAcc ?? [], head: x.rep.head?.hatFit ?? null, hair: it.hairCheck ? hairReport(x.a, x.root, rep.errors, it.key) : undefined}}; }
     else { const d = await loadItem(base, it.id); if (!d?.ok || !d.meshes?.length) { rep.items[it.key] = {error: `prop ${it.id} not in the cache (hard FAIL, LESSONS 4)`}; rep.errors.push(`prop ${it.id} missing`); continue; }
-      obj = robloxProp(T, base, d, {height: it.height ?? null}); const merged = it.merge ? mergeByMaterial(obj) : 0; r = {parts: d.meshes.length, merged, size: obj.userData.size?.map(v => +v.toFixed(1)), tris: d.tris ?? null}; }
+      obj = robloxProp(T, base, d, {height: it.height ?? null}); if (it.hideRe) r.hidden = hideParts(obj, new RegExp(it.hideRe, 'i'), rep, it.key); if (it.longest) { const m0 = Math.max(...obj.userData.size); obj.scale.setScalar(it.longest / m0); obj.userData.size = obj.userData.size.map(v => v * it.longest / m0); } const merged = it.merge ? mergeByMaterial(obj) : 0; r = {parts: d.meshes.length, merged, size: obj.userData.size?.map(v => +v.toFixed(1)), tris: d.tris ?? null}; }
     if (it.statue) obj.traverse(o => { if (o.isMesh) { o.material = STONE; o.castShadow = o.receiveShadow = true; } });
     obj.userData.tag = 'subject'; things.push({it, obj}); rep.items[it.key] = {ok: true, ...r}; }
   if (hero?.root) hero.root.userData.tag = 'hero';
   // layout: pair = subject at the origin, the hero beside it (viewer's left), same ground
   if (spec.mode === 'set') { const set = things[0]?.obj; if (set) stage.add(set); stage.updateMatrixWorld(true); const hp = await heroSpot(set); if (hero?.root) { hero.root.position.set(hp.x, hp.y, hp.z); stage.add(hero.root); } rep.heroSpot = hp; cur.heroSpot = hp; }
-  else { const s = things[0]?.obj; if (s) stage.add(s); stage.updateMatrixWorld(true); const bb = new T.Box3().setFromObject(s ?? new T.Group()); if (hero?.root) { hero.root.position.set(bb.min.x - 2.6, 0, 0); stage.add(hero.root); } }
+  else { const s = things[0]?.obj; if (s) stage.add(s); stage.updateMatrixWorld(true); const bb = new T.Box3().setFromObject(s ?? new T.Group()); if (hero?.root) { hero.root.position.set(bb.min.x - (spec.gap ?? 2.6), 0, 0); stage.add(hero.root); } }
   stage.updateMatrixWorld(true); const all = new T.Box3().setFromObject(stage); rep.box = {min: all.min.toArray().map(v => +v.toFixed(1)), max: all.max.toArray().map(v => +v.toFixed(1))};
   const sb = new T.Box3().setFromObject(things[0]?.obj ?? stage); rep.subjectSize = sb.getSize(new T.Vector3()).toArray().map(v => +v.toFixed(2));
   if (hero?.root) rep.heroSize = new T.Box3().setFromObject(hero.root).getSize(new T.Vector3()).toArray().map(v => +v.toFixed(2));

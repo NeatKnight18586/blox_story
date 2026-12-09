@@ -15,3 +15,13 @@ test('entries: hat / hair / face split, Hermes hat replaces the body hat, nothin
   const e = whole(d, 99); assert.equal(e.kit, 'store6'); assert.equal(e.rig, 'r6genuine'); assert.equal(e.body.from, 99); assert.equal(e.hat.id, 's1_1'); assert.equal(e.shirt, 5); assert.ok(!('pants' in e)); assert.equal(e.preset.skin, '#aabbcc'); assert.equal(e.bodyAcc.length, 1);
   const h = whole(d, 99, {dropHat: true, hat: {id: 11453532, scale: 1, lift: 0}}); assert.equal(h.hat.id, 11453532); assert.ok(!h.extras.some(x => x.id === 's1_1'));
 });
+import {loadFailures} from '../../scripts/v2/greek2-entries.js';
+test('GREEK-3: a model whose accessory / piece did not load is a hard FAIL naming the id (G38 rendered plain teal and was reported PASS)', () => {
+  assert.deepEqual(loadFailures({accessories: [{ok: true, key: 'a'}], weapons: [], loose: [], notes: []}), []);
+  const bad = loadFailures({accessories: [{ok: false, key: 's1_2', name: 'Crown', why: 'no mesh'}], weapons: [{ok: false, key: 's1_3', name: 'Sword'}], loose: [{name: 'Hair', why: 'bake failed'}], notes: ['accessory Wig has no handle']});
+  assert.equal(bad.length, 4); assert.ok(bad[0].includes('s1_2') && bad[0].includes('Crown')); assert.ok(bad.some(b => /Wig has no handle/.test(b)));
+});
+test('GREEK-3 list: bodies, owner hair G2, wreaths and the pet / minotaur are listed; ids unique', () => {
+  const g = JSON.parse(readFileSync('data/roblox.json', 'utf8')).greek3, ids = [...g.models, ...g.extraItems].map(m => m.id); assert.equal(new Set(ids).size, ids.length);
+  for (const id of [12476783909, 74764038491083, 1058144111, 2683482724, 303180922, 100153507472972]) assert.ok(ids.includes(id), 'listed ' + id);
+});

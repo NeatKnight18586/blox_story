@@ -49,6 +49,7 @@ jobs:
       run_greek: ${{ steps.p.outputs.run_greek }}
       run_greek2: ${{ steps.p.outputs.run_greek2 }}
       run_theatre: ${{ steps.p.outputs.run_theatre }}
+      run_greek3: ${{ steps.p.outputs.run_greek3 }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -710,6 +711,130 @@ jobs:
       - name: Red when the join, an asset or a gate failed
         if: steps.join.outcome == 'failure' || needs.greek2prep.result != 'success' || needs.greek2shard.result != 'success'
         run: echo "greek2 failed - see review/you-win-again/greek2-run.txt, greek2-join.txt, greek2-gates.json" && exit 1
+
+  # GREEK-3 (keyword `greek3`, You Win Again): the owner's Greek picks imported (characters through engine/store6.js r6genuine, creatures / sets through the roblox prop digest AS-IS) and rendered on the
+  # look5 stage (engine/fixtures/greek3: one HDRI + one sun + one exposure) with the red-bear-beanie hero beside for scale. prep fetches (key route, paced, cache only, D6); 20 shards render one asset each;
+  # the join builds review/you-win-again/greek3-*.png + greek3-gates.json and commits them ITSELF, ALWAYS (even when an asset failed: LESSONS 3/4/15); never the Roblox files.
+  greek3prep:
+    needs: plan
+    if: needs.plan.outputs.run_greek3 == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {render: 'false', roblox: 'false'}
+      - name: Fetch the hero parts + face pack + the greek3 list (paced key route, 429 back-off); a missing item is a hard FAIL naming its id
+        id: fetch
+        continue-on-error: true
+        env: {ROBLOX_API_KEY: '${{ secrets.ROBLOX_API_KEY }}'}
+        run: |
+          mkdir -p renders/greek3prep review/you-win-again
+          { node scripts/v2/roblox-fetch.js --facepack --cast --report renders/greek3prep/hero.json; node scripts/v2/roblox-fetch.js --greek3 --report renders/greek3prep/fetch.json; } 2>&1 | tee review/you-win-again/greek3-run.txt
+          test "${PIPESTATUS[0]}" = 0
+      - name: Recipes (cast/greek3.json) + script scan
+        if: always()
+        run: |
+          node scripts/v2/greek3-entries.js 2>&1 | tee -a review/you-win-again/greek3-run.txt
+          cp assets/roblox/greek3/rows.json renders/greek3prep/rows.json 2>/dev/null || true
+          node scripts/v2/noscripts.js --out renders/greek3prep/noscripts.json 2>&1 | tail -5 | tee -a review/you-win-again/greek3-run.txt || true
+          ls assets/roblox | head; du -sh assets/roblox
+      - name: Save the cache under this run's own key (the shards restore exactly this one)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: assets/roblox
+          key: roblox-greek3-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Stage
+        if: always()
+        run: mkdir -p out && cp --parents cast/greek3.json review/you-win-again/greek3-run.txt renders/greek3prep/*.json out/ 2>/dev/null || true; ls -R out | head
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: greek3prep-out, path: out, retention-days: 3}
+
+  greek3shard:
+    needs: [plan, greek3prep]
+    if: always() && needs.plan.outputs.run_greek3 == 'true' && needs.greek3prep.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: g0, cmd: 'node scripts/v2/greek3-shard.js --out renders/greek3 --shard 0/8'}
+          - {name: g1, cmd: 'node scripts/v2/greek3-shard.js --out renders/greek3 --shard 1/8'}
+          - {name: g2, cmd: 'node scripts/v2/greek3-shard.js --out renders/greek3 --shard 2/8'}
+          - {name: g3, cmd: 'node scripts/v2/greek3-shard.js --out renders/greek3 --shard 3/8'}
+          - {name: g4, cmd: 'node scripts/v2/greek3-shard.js --out renders/greek3 --shard 4/8'}
+          - {name: g5, cmd: 'node scripts/v2/greek3-shard.js --out renders/greek3 --shard 5/8'}
+          - {name: g6, cmd: 'node scripts/v2/greek3-shard.js --out renders/greek3 --shard 6/8'}
+          - {name: g7, cmd: 'node scripts/v2/greek3-shard.js --out renders/greek3 --shard 7/8'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - name: Restore EXACTLY the greek3prep cache (hard fail on a miss, no stale cache, no fallback)
+        uses: actions/cache/restore@v4
+        with:
+          path: assets/roblox
+          key: roblox-greek3-${{ github.run_id }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with: {name: greek3prep-out, path: art-g3}
+      - name: Recipes into the tree; render this shard
+        run: |
+          cp -a art-g3/cast/. cast/; mkdir -p renders/greek3
+          ${{ matrix.cmd }} | tee renders/greek3/${{ matrix.name }}.txt
+          N=$(ls renders/greek3/*.png 2>/dev/null | wc -l); echo "frames rendered in this shard: $N"
+          [ "$N" -ge 1 ] || echo "no frame in this shard (an asset failed or there is no task for it): see shard.json"
+          cp renders/greek3/shard.json renders/greek3/${{ matrix.name }}.json 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'greek3shard-${{ matrix.name }}', path: renders/greek3, retention-days: 2}
+
+  greek3:
+    needs: [plan, greek3prep, greek3shard]
+    if: always() && !cancelled() && needs.plan.outputs.run_greek3 == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: ./.github/actions/farm-setup
+        with: {render: 'false', roblox: 'false'}
+      - uses: actions/download-artifact@v4
+        if: always()
+        with: {path: art-g3s, pattern: 'greek3shard-*'}
+        continue-on-error: true
+      - uses: actions/download-artifact@v4
+        with: {name: greek3prep-out, path: art-g3p}
+        continue-on-error: true
+      - name: Join the shards; sheets (<= 1600 px); gates; tests
+        id: join
+        continue-on-error: true
+        run: |
+          pip install --break-system-packages pillow numpy opencv-python-headless >/dev/null 2>&1 || pip install pillow numpy opencv-python-headless
+          mkdir -p renders/g3j review/you-win-again cast; rc=0
+          cp art-g3p/cast/greek3.json cast/greek3.json 2>/dev/null || true
+          cp art-g3p/review/you-win-again/greek3-run.txt review/you-win-again/ 2>/dev/null || true
+          for d in art-g3s/greek3shard-*/; do n=$(basename "$d"); cp "$d"*.png renders/g3j/ 2>/dev/null || true; cp "$d"shard.json renders/g3j/$n.json 2>/dev/null || true; done
+          echo "frames joined: $(ls renders/g3j/*.png 2>/dev/null | wc -l)"
+          python3 scripts/v2/greek3-join.py --dir renders/g3j --out review/you-win-again 2>&1 | tee review/you-win-again/greek3-join.txt || rc=1
+          node --test tests/v2/store6.test.js tests/v2/cast5.test.js tests/v2/greek2.test.js 2>&1 | tail -8 | tee -a review/you-win-again/greek3-join.txt || rc=1
+          node tests/roblox-tracked.js | tee -a review/you-win-again/greek3-join.txt || rc=1
+          exit $rc
+      - name: Commit the results (always; never the Roblox files, D6)
+        if: always()
+        run: |
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
+          cp art-g3p/cast/greek3.json cast/greek3.json 2>/dev/null || true
+          git add review/you-win-again cast/greek3.json
+          if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
+          git diff --cached --quiet || { git commit -m "farm: GREEK-3 import + lineup sheets (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
+      - name: Red when the join, an asset or a gate failed
+        if: steps.join.outcome == 'failure' || needs.greek3prep.result != 'success' || needs.greek3shard.result != 'success'
+        run: echo "greek3 failed - see review/you-win-again/greek3-run.txt, greek3-join.txt, greek3-gates.json" && exit 1
+
 
   # GREEK-4 THEATRE (keyword `theatre`, You Win Again): the theatre kit (parts/locations/theatre.js) on its look-dev stage (engine/fixtures/theatre: real assets only, look5 = one HDRI + one sun + one exposure).
   # theatreprep fetches the GREEK-2 Roblox list again (key route, paced, cache only, D6) + the CC0 caches (assets/realism.json + scripts/v2/theatre-cc0.py: 3 warm low-sun Poly Haven

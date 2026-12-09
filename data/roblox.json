@@ -1472,5 +1472,123 @@
     90000
    ]
   }
+ },
+ "greek3": {
+  "_doc": "GREEK-3 (You Win Again episode cast, owner picks): ids only. Bodies = R6 store models (store6 r6genuine, layout + clothing templates); extraItems = catalog hairs / wreaths digested like the Hermes hat; the pet snake + minotaur = prop digests AS-IS. Any item that does not load is a hard FAIL naming its id (LESSONS 4).",
+  "models": [
+   {
+    "n": 1,
+    "name": "Townsfolk G206 (Medusa + Mom body, dress templates)",
+    "id": 1058144111,
+    "role": "townsfolk",
+    "pick": "G206"
+   },
+   {
+    "n": 2,
+    "name": "Townsfolk G245",
+    "id": 77566837,
+    "role": "townsfolk",
+    "pick": "G245"
+   },
+   {
+    "n": 3,
+    "name": "Townsfolk G247 (long hair + headband)",
+    "id": 823024702,
+    "role": "townsfolk",
+    "pick": "G247"
+   },
+   {
+    "n": 4,
+    "name": "Zeus (OWNER = G90)",
+    "id": 2683482724,
+    "role": "zeus",
+    "pick": "owner"
+   },
+   {
+    "n": 5,
+    "name": "Minotaur (OWNER)",
+    "id": 303180922,
+    "role": "minotaur",
+    "pick": "owner"
+   },
+   {
+    "n": 6,
+    "name": "Pet snake G292",
+    "id": 100153507472972,
+    "role": "snake",
+    "pick": "G292"
+   }
+  ],
+  "extraItems": [
+   {
+    "n": "a1",
+    "id": 12476783909,
+    "name": "Medusa Snake Wig (G2, owner pick)",
+    "role": "hair"
+   },
+   {
+    "n": "a2",
+    "id": 132414102328938,
+    "name": "Herm Locs (G112)",
+    "role": "hair"
+   },
+   {
+    "n": "a3",
+    "id": 126529591294612,
+    "name": "Silver Leaf Greek God Hair (G70)",
+    "role": "hair"
+   },
+   {
+    "n": "a4",
+    "id": 126795757748952,
+    "name": "Greek Mythology God Hair White (G73)",
+    "role": "hair"
+   },
+   {
+    "n": "a5",
+    "id": 75222819709981,
+    "name": "Zeus Hair (G63)",
+    "role": "hair"
+   },
+   {
+    "n": "a6",
+    "id": 74764038491083,
+    "name": "Gold Laurel Wreath (G190)",
+    "role": "hat"
+   },
+   {
+    "n": "a7",
+    "id": 118243975317446,
+    "name": "Silver Laurel Wreath (G191)",
+    "role": "hat"
+   },
+   {
+    "n": "a8",
+    "id": 71044758701924,
+    "name": "Laurel Wreath Leaves in White with Pearls (G194)",
+    "role": "hat"
+   },
+   {
+    "n": "a9",
+    "id": 85499110609748,
+    "name": "Laurel Wreath Leaves with Pearls (G195)",
+    "role": "hat"
+   },
+   {
+    "n": "a10",
+    "id": 79676148252560,
+    "name": "Ancient Greek Royal Diadem (G160)",
+    "role": "hat"
+   }
+  ],
+  "pace": {
+   "ms": 1500,
+   "retry429": [
+    5000,
+    15000,
+    40000,
+    90000
+   ]
+  }
  }
 }
