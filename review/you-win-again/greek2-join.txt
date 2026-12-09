@@ -3,18 +3,14 @@ sheet greek2-cast-1.png (1520, 840)
 sheet greek2-cast-2.png (1520, 840)
 sheet greek2-cast-3.png (1520, 840)
 sheet greek2-statue.png (960, 520)
-sheet greek2-sets.png (764, 1600)
-tiles 26 gates failed ['C1_q34']
-look out-of-band tiles: 26 of 26
+sheet greek2-sets.png (1280, 1320)
+tiles 28 gates failed ['C1_q34']
+look out-of-band tiles: 28 of 28
 FAIL
-  C3 front: asset_loaded FAIL zeus 2683482724 (digest error: TypeError: Cannot read properties of undefined (reading 'children') | at digestCharacter (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:108:19) | at process.processTicksAndRejections (node:internal/process/task_queues:103:5) | at async storeFetch (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:153:22) | at async file:///home/runner/work/blox_story/blox_story/scri)
-  C3 q34: asset_loaded FAIL zeus 2683482724 (digest error: TypeError: Cannot read properties of undefined (reading 'children') | at digestCharacter (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:108:19) | at process.processTicksAndRejections (node:internal/process/task_queues:103:5) | at async storeFetch (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:153:22) | at async file:///home/runner/work/blox_story/blox_story/scri)
-  C3 front: asset_loaded FAIL zeus 2683482724 (digest error: TypeError: Cannot read properties of undefined (reading 'children') | at digestCharacter (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:108:19) | at process.processTicksAndRejections (node:internal/process/task_queues:103:5) | at async storeFetch (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:153:22) | at async file:///home/runner/work/blox_story/blox_story/scri)
-  C3 q34: asset_loaded FAIL zeus 2683482724 (digest error: TypeError: Cannot read properties of undefined (reading 'children') | at digestCharacter (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:108:19) | at process.processTicksAndRejections (node:internal/process/task_queues:103:5) | at async storeFetch (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:153:22) | at async file:///home/runner/work/blox_story/blox_story/scri)
-  S12 wide: asset_loaded FAIL set 4001679610 (digest ok but no meshes (kind accessory, keys kind,name,id,ok,attachment,tex,color,tris,mesh,role))
-  S12 ground: asset_loaded FAIL set 4001679610 (digest ok but no meshes (kind accessory, keys kind,name,id,ok,attachment,tex,color,tris,mesh,role))
   S13 wide: asset_loaded FAIL set 81006639697888 (not downloadable ({"id":81006639697888,"why":"greek2 model","route":"none","keyHttp":200,"error":"[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customE))
   S13 ground: asset_loaded FAIL set 81006639697888 (not downloadable ({"id":81006639697888,"why":"greek2 model","route":"none","keyHttp":200,"error":"[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customE))
+  S14 wide: asset_loaded FAIL set 2858677739 (not downloadable ({"id":2858677739,"why":"greek2 model","route":"none","keyHttp":502,"error":"cdn"}))
+  S14 ground: asset_loaded FAIL set 2858677739 (not downloadable ({"id":2858677739,"why":"greek2 model","route":"none","keyHttp":502,"error":"cdn"}))
 # tests 14
 # suites 0
 # pass 14
@@ -22,5 +18,5 @@ FAIL
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 123.097798
+# duration_ms 171.738894
 PASS no Roblox files tracked (D6)

@@ -278,9 +278,96 @@
    "name": "Zeus (OWNER = G90)",
    "role": "zeus",
    "pick": "owner",
-   "ok": false,
-   "why": "digest error: TypeError: Cannot read properties of undefined (reading 'children') | at digestCharacter (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:108:19) | at process.processTicksAndRejections (node:internal/process/task_queues:103:5) | at async storeFetch (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:153:22) | at async file:///home/runner/work/blox_story/blox_story/scri",
-   "rig": "R6"
+   "ok": true,
+   "why": null,
+   "rig": "R6",
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "adult_m",
+     "scale": 1,
+     "face": "neutral",
+     "faceStyle": "v6",
+     "hair": null,
+     "skin": "#eab892"
+    },
+    "body": {
+     "from": 2683482724
+    },
+    "hair": {
+     "id": "s2683482724_2",
+     "name": "Hair_BushyLong"
+    },
+    "hat": null,
+    "extras": [],
+    "bodyAcc": [
+     {
+      "key": "s2683482724_1",
+      "part": "torso",
+      "name": "MeshPart"
+     }
+    ],
+    "weapons": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "neutral"
+     ],
+     "lifts": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    },
+    "source": 2683482724,
+    "shirt": 1692326862,
+    "pants": 769905203
+   },
+   "facts": {
+    "parts": 8,
+    "meshes": 2,
+    "accessories": 2,
+    "weapons": 0,
+    "loose": 0,
+    "extraModels": [],
+    "notes": [
+     "no BodyColors (the part colours are used)",
+     "accessory LaurelLeaves has no handle"
+    ],
+    "dropped": {}
+   }
   },
   {
    "n": 4,
@@ -713,8 +800,8 @@
    "name": "Set G353 Greek Temple",
    "role": "set",
    "pick": "G353",
-   "ok": false,
-   "why": "digest ok but no meshes (kind accessory, keys kind,name,id,ok,attachment,tex,color,tris,mesh,role)",
+   "ok": true,
+   "why": null,
    "rig": "none"
   },
   {
@@ -733,9 +820,9 @@
    "name": "Set G346 Athenian Temple",
    "role": "set",
    "pick": "G346",
-   "ok": true,
-   "why": null,
-   "rig": "none"
+   "ok": false,
+   "why": "not downloadable ({\"id\":2858677739,\"why\":\"greek2 model\",\"route\":\"none\",\"keyHttp\":502,\"error\":\"cdn\"})",
+   "rig": null
   }
  ],
  "HERMES": {
@@ -906,11 +993,27 @@
    "meshes": 2,
    "scriptsInSource": 0,
    "humanoid": true,
+   "face": 187335118,
    "route": "store6 (r6genuine)",
-   "ok": false,
-   "why": "digest error: TypeError: Cannot read properties of undefined (reading 'children') | at digestCharacter (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:108:19) | at process.processTicksAndRejections (node:internal/process/task_queues:103:5) | at async storeFetch (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:153:22) | at async file:///home/runner/work/blox_story/blox_story/scri",
+   "ok": true,
+   "why": null,
+   "scriptsStripped": {},
    "scriptsImported": 0,
-   "droppedTotal": 0
+   "droppedTotal": 0,
+   "accessories": [
+    "s2683482724_1 MeshPart @torso",
+    "s2683482724_2 Hair_BushyLong @head"
+   ],
+   "weapons": [],
+   "clothing": {
+    "shirt": 1692326862,
+    "pants": 769905203
+   },
+   "notes": [
+    "no BodyColors (the part colours are used)",
+    "accessory LaurelLeaves has no handle"
+   ],
+   "loose": []
   },
   {
    "n": 4,
@@ -1151,10 +1254,10 @@
    "humanoid": false,
    "face": false,
    "route": "roblox prop digest AS-IS",
-   "ok": false,
-   "why": "digest ok but no meshes (kind accessory, keys kind,name,id,ok,attachment,tex,color,tris,mesh,role)",
-   "tris": 1120,
-   "digestParts": 0,
+   "ok": true,
+   "why": null,
+   "tris": 34912,
+   "digestParts": 32348,
    "unionBoxes": 0,
    "scriptsStripped": {
     "Script": 0
@@ -1183,22 +1286,15 @@
    "name": "Set G346 Athenian Temple",
    "role": "set",
    "pick": "G346",
-   "rig": "none",
-   "parts": 1879,
-   "meshes": 0,
-   "scriptsInSource": 6,
-   "humanoid": false,
-   "face": false,
-   "route": "roblox prop digest AS-IS",
-   "ok": true,
-   "why": null,
-   "tris": 1367188,
-   "digestParts": 1853,
-   "unionBoxes": 0,
-   "scriptsStripped": {
-    "Script": 6
-   },
-   "scriptsImported": 0
+   "rig": null,
+   "parts": null,
+   "meshes": null,
+   "scriptsInSource": null,
+   "humanoid": null,
+   "face": null,
+   "route": null,
+   "ok": false,
+   "why": "not downloadable ({\"id\":2858677739,\"why\":\"greek2 model\",\"route\":\"none\",\"keyHttp\":502,\"error\":\"cdn\"})"
   },
   {
    "n": "H",

@@ -3,7 +3,7 @@ PASS asset_loaded hero 7 parts
 items 85 / 85 ok; routes {"key":905,"none":1,"undefined":1}
 greek2 #1 2209826477 OK  Medusa and snake (OWNER) | R6 parts 14 | store6 (r6genuine) | scripts stripped {"Animator":1}
 greek2 #2 10791189799 OK  Medusa (G38 backup) | R6 parts 29 | store6 (r6genuine) | scripts stripped {"LocalScript":1,"StringValue":8,"Animation":9,"NumberValue":3,"PointLight":1,"Script":1,"Animator":1}
-greek2 #3 2683482724 FAIL Zeus (OWNER = G90) | R6 parts 8 | store6 (r6genuine) | scripts stripped {} - digest error: TypeError: Cannot read properties of undefined (reading 'children') | at digestCharacter (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:108:19) | at process.processTicksAndRejections (node:internal/process/task_queues:103:5) | at async storeFetch (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:153:22) | at async file:///home/runner/work/blox_story/blox_story/scri
+greek2 #3 2683482724 OK  Zeus (OWNER = G90) | R6 parts 8 | store6 (r6genuine) | scripts stripped {}
 greek2 #4 112493464 OK  Perseus (OWNER, marble statue) | R6 parts 10 | store6 (r6genuine) | scripts stripped {"Script":11,"Fire":2}
 greek2 #5 303180922 OK  Minotaur (OWNER) | none parts 232 | roblox prop digest AS-IS | scripts stripped {"Script":0}
 greek2 #6 126535057692291 OK  Cyclops (OWNER) | none parts 1 | roblox prop digest AS-IS | scripts stripped {"Script":0}
@@ -12,11 +12,11 @@ greek2 #8 1058144111 OK  Townsfolk G206 | R6 parts 7 | store6 (r6genuine) | scri
 greek2 #9 77566837 OK  Townsfolk G245 | R6 parts 6 | store6 (r6genuine) | scripts stripped {"Script":3}
 greek2 #10 109290430228255 OK  Pet snake G278 | none parts 50 | roblox prop digest AS-IS | scripts stripped {"Script":3}
 greek2 #11 100153507472972 OK  Pet snake G292 | none parts 52 | roblox prop digest AS-IS | scripts stripped {"Script":3}
-greek2 #12 4001679610 FAIL Set G353 Greek Temple | none parts 32348 | roblox prop digest AS-IS | scripts stripped {"Script":0} - digest ok but no meshes (kind accessory, keys kind,name,id,ok,attachment,tex,color,tris,mesh,role)
+greek2 #12 4001679610 OK  Set G353 Greek Temple | none parts 32348 | roblox prop digest AS-IS | scripts stripped {"Script":0}
 greek2 #13 81006639697888 FAIL Set G343 Colosseum | - parts - | - | scripts stripped {} - not downloadable ({"id":81006639697888,"why":"greek2 model","route":"none","keyHttp":200,"error":"[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customE)
-greek2 #14 2858677739 OK  Set G346 Athenian Temple | none parts 1879 | roblox prop digest AS-IS | scripts stripped {"Script":6}
+greek2 #14 2858677739 FAIL Set G346 Athenian Temple | - parts - | - | scripts stripped {} - not downloadable ({"id":2858677739,"why":"greek2 model","route":"none","keyHttp":502,"error":"cdn"})
 greek2 #H 11453532 OK  Winged Helmet (G118) | - parts - | catalog accessory digest | scripts stripped {}
-FAIL asset_loaded greek2, missing: zeus 2683482724 (digest error: TypeError: Cannot read properties of undefined (reading 'children') | at digestCharacter (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:108:19) | at process.processTicksAndRejections (node:internal/process/task_queues:103:5) | at async storeFetch (file:///home/runner/work/blox_story/blox_story/scripts/v2/store-import.js:153:22) | at async file:///home/runner/work/blox_story/blox_story/scri); set 4001679610 (digest ok but no meshes (kind accessory, keys kind,name,id,ok,attachment,tex,color,tris,mesh,role)); set 81006639697888 (not downloadable ({"id":81006639697888,"why":"greek2 model","route":"none","keyHttp":200,"error":"[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customE))
-items 85 / 85 ok; routes {"key":67,"none":2,"undefined":1}
-greek2 entries: 7 actors, 4 props, 3 sets, hermes ok; not ok: 2683482724, 4001679610, 81006639697888
-PASS no_scripts_imported 14 digests 
+FAIL asset_loaded greek2, missing: set 81006639697888 (not downloadable ({"id":81006639697888,"why":"greek2 model","route":"none","keyHttp":200,"error":"[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customE)); set 2858677739 (not downloadable ({"id":2858677739,"why":"greek2 model","route":"none","keyHttp":502,"error":"cdn"}))
+items 85 / 85 ok; routes {"key":80,"none":3,"undefined":1}
+greek2 entries: 7 actors, 4 props, 3 sets, hermes ok; not ok: 81006639697888, 2858677739
+PASS no_scripts_imported 17 digests 
