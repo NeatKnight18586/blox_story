@@ -1,1 +1,1 @@
-farm wall time so far: 39 min 45 s (plan + gates + render jobs in parallel + collect)
+farm wall time so far: 74 min 46 s (plan + gates + render jobs in parallel + collect)

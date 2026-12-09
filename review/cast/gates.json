@@ -342,10 +342,10 @@
    "top_other": [
     "CREW08",
     {
-     "pixels": 227965,
-     "p98": 0.559,
-     "mean": 0.086,
-     "strongShare": 0.0954
+     "pixels": 227848,
+     "p98": 0.561,
+     "mean": 0.091,
+     "strongShare": 0.0969
     }
    ],
    "note": "REPORT: the owner decides if it fails"
@@ -742,11 +742,11 @@
    "fails": {
     "L_GROUP_phone": {
      "fails": [
-      "HERO: face 77.3 % visible < 100 %",
+      "HERO: face 94.3 % visible < 100 %",
       "HERO: cut by the frame edge",
-      "SISTER: face 4.3 % visible < 100 %",
+      "SISTER: face 5.7 % visible < 100 %",
       "SISTER: body 7.3 % unoccluded < 85 %",
-      "KNOTMASTER: face 79.6 % visible < 100 %",
+      "KNOTMASTER: face 82.9 % visible < 100 %",
       "KNOTMASTER: body 42.7 % unoccluded < 85 %",
       "KNOTMASTER: cut by the frame edge"
      ],
@@ -765,8 +765,8 @@
       "each": [
        {
         "id": "HERO",
-        "face": 0.7725,
-        "faceSil": 0.0373,
+        "face": 0.9429,
+        "faceSil": 1,
         "unocc": 0.9695,
         "sil": 0.376,
         "cut": true,
@@ -777,8 +777,8 @@
        },
        {
         "id": "SISTER",
-        "face": 0.0433,
-        "faceSil": 0.015,
+        "face": 0.0571,
+        "faceSil": 1,
         "unocc": 0.0727,
         "sil": 0.1452,
         "cut": false,
@@ -791,8 +791,8 @@
        },
        {
         "id": "KNOTMASTER",
-        "face": 0.7962,
-        "faceSil": 0.0188,
+        "face": 0.8286,
+        "faceSil": 1,
         "unocc": 0.4268,
         "sil": 0.1643,
         "cut": true,
@@ -847,7 +847,7 @@
      "headscarf": 0,
      "knitcap": 2,
      "sailorcap": 7,
-     "hair": 16,
+     "hair": 15,
      "plainhat": 0
     },
     "tops": {
@@ -855,7 +855,7 @@
      "striped": 7,
      "work": 22
     },
-    "rejected": 100
+    "rejected": 99
    },
    "distinct": 12,
    "plain_hats": 0,
