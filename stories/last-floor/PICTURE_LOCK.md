@@ -8,6 +8,7 @@ Rules for every row (NEXT.md + LESSONS):
 - Gates: subject ≥ 25 % of the frame (≥ 8 % on epic wides), ≥ 90 % unoccluded, camera ≥ 2 studs from geometry, no black/empty frames, V1 bands. Cameras come from the shot kit (group framing + deoccluder), never hand-typed.
 - **THE LADDER WIDE:** rows 1, 44 and 50 are one vertical DRONE WIDE composition (whole stalk from the Roots to the Last Floor, all five cloud tiers readable, the Creator Store town at the base). Row 1 introduces the rule; row 44 is the same frame with the town climbing DOWN; row 50 is the bookend, with the stalk straight and the giant's calm silhouette holding it.
 - Season 1: no text/labels on people or objects. Birthday photos, banners and scarves carry no writing; the tiers are read from colour and place only (Mist grey, Rain blue-grey, White, Gold, Roots brown).
+- GIANT CAMERA RULE (owner, 2026-12-10): never film the giant from behind; at most a side profile.
 - Family-safe: being "thrown down" is always shown as gentle (an open palm, a soft drop into hay). Nobody falls.
 
 ## Sequences (previs order: HOOK first, owner approves each)
