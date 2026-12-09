@@ -29,7 +29,7 @@ for (const id of SLOTS) for (const kind of ['front', 'q34', 'face']) FR.push({id
 // CAST-4 (owner): the captain's lean pose is DROPPED (no lean frame)
 // phone-390: hero + sister + captain side by side on one line (CAST-4: nobody covers anyone; the staggered trio hid the hero behind the sister), centred on the sister
 const GK = PR.map(i => SLOTS.indexOf(i));
-FR.push({id: 'L_GROUP_phone', char: 'GROUP', frame: 20, size: [390, 693], spec: spec({seaCast: SC({only: PR, group: PR, groupOffsets: [[-2.8, 0], [0, 0], [2.8, 0]]}), fleet: {cam: {on: 'crew', k: SLOTS.indexOf('SISTER'), yaw: 180, dist: 15, el: 5, up: 2.9, fov: 38, light: 'dusk', azOff: 55, turn: 0, id: 'L_GROUP_phone', gate: {subjects: GK, rule: 'principal', n: 6, each: true}}}})});
+FR.push({id: 'L_GROUP_phone', char: 'GROUP', frame: 20, size: [390, 693], spec: spec({seaCast: SC({only: PR, group: PR, groupOffsets: [[-2.8, 0], [0, 0], [2.8, 0]]}), fleet: {cam: {on: 'crew', k: SLOTS.indexOf('SISTER'), yaw: 180, dist: 15, el: 5, up: 2.9, fov: 38, light: 'dusk', azOff: 55, turn: 0, id: 'L_GROUP_phone', gate: {subjects: GK, rule: 'principal', n: 12, each: true, offs: [0, 12, -12, 24, -24, 32, -32], dEls: [0, 6, 12, 20], scales: [1, 1.2, .85, 1.45]}}}})});
 // the whole cast (a wide: 8 % of the frame, the crowd / fleet rule)
 FR.push({id: 'L_ALL_wide', char: 'ALL', frame: 20, spec: spec({seaCast: SC({}), fleet: {cam: {on: 'crew', k: 0, up: 2, dist: 36, el: 22, yaw: 200, fov: 44, light: 'dusk', azOff: 55, turn: 0, id: 'L_ALL_wide', gate: {subjects: SLOTS.map((_, i) => i), rule: 'wide', n: 6}}}})});
 // B) SOURCES: every imported Creator Store model AS-IS (cast/searope.json SOURCES = its whole recipe, written by cast-remix.py), front + 3/4, through the fixture (?pack=0, strict)
