@@ -1,3 +1,6 @@
+> **STALK LOCKED (Mark, 2026-12-10, at 68ccfce):** the natural-tangle beanstalk v3 (parts/beanstalk.js: geometry, scale, lean/sway/bend). Do not change it; clouds/grass/framing belong to the previs.
+> **GIANT:** rig, body B, face A, vest shape, beard spring bones approved. One HAIR-ONLY pass (RIG-3c), then lock.
+
 # THE LAST FLOOR — rig scout (2026-12-09)
 Goal: reusable rigs for the beanstalk and the cloud giant, under the locked look (realistic creature/spectacle, look5, one HDRI + one sun). Nothing is built yet. This note is for Mark to pick from, then a look-dev session renders candidates (LESSONS 9, 16).
 
@@ -36,6 +39,10 @@ Many thick stems twisted around each other (owner picture; references are real p
 - Clouds, grass, the hero's size in frame and hook framing are solved in the HOOK PREVIS (rows 1–3), shot by shot, not on look-dev sheets.
 - SHADOW: test what row 19 shows (a shadow sweeping over a Gold kid's face), not a giant-shaped shadow on the clouds.
 - BEARD: smoother groom (fewer, bigger tapered clumps, root→tip colour fade, soft anisotropic hair highlight) + subtle SPRING BONES (4–5 beard bones, damped springs, lag behind head/breath, slight wind), deterministic: re-simulated from shot start at a fixed step, so farm shards match.
+
+## RIG-3b DECISIONS (Mark, 2026-12-10)
+- Stalk LOCKED (see top).
+- Giant: one hair-only pass (RIG-3c), then lock. The method changes from "all cards" to a SOLID HAIR BASE + EDGE CARDS (sculpted beard/hair volume with a strand texture + normal map, cards only on the silhouette for breakup), so the 3/4 view has no shingles, no floating crown cards and no stiff moustache band. Spring bones are kept (they drive the base too). Plus: a patched-leather vest texture (stitches, patches, worn edges), and the pale forehead streak fixed (the brow scar sits ACROSS the brow).
 
 ## A. Beanstalk → REUSE THE KRAKEN ARM RIG (recommended)
 - **What:** stand one kraken tentacle up and dress it as a plant. `parts/kraken.js` already sweeps a cross-section along the 17-bone chain from "Octopus rig" by Dirk.z (CC-BY-4.0, already in `assets/creatures/octopus_rig`, already credited). The kraken itself is not reused: no suckers, no eye, no skin.
