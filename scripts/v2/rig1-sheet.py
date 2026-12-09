@@ -23,7 +23,7 @@ for k, tid in enumerate(ids):
     if os.path.exists(f):
         im = Image.open(f).convert('RGB'); sheet.paste(im.resize((TW, TH), Image.LANCZOS), (x, y))
         m = metrics(cv2.imread(f)); t['look'] = {k2: round(float(v), 3) for k2, v in m.items()}
-        t['look']['v1'] = {k2: lo <= m[k2] <= hi for k2, (lo, hi) in V1.items()}; t['look']['v1pass'] = all(t['look']['v1'].values())
+        t['look']['v1'] = {k2: bool(lo <= m[k2] <= hi) for k2, (lo, hi) in V1.items()}; t['look']['v1pass'] = bool(all(t['look']['v1'].values()))
         ok = t.get('gate', {}).get('pass'); col = (40, 200, 90) if ok else (220, 50, 40)
     else: col = (130, 130, 130); dr.text((x + 20, y + TH // 2), (t.get('skipped') or t.get('error') or 'not rendered')[:40], fill=(230, 230, 230), font=small)
     dr.rectangle([x + 6, y + 6, x + 58, y + 34], fill=(0, 0, 0)); dr.text((x + 11, y + 8), tid, fill=(255, 255, 255), font=font); dr.ellipse([x + 64, y + 12, x + 80, y + 28], fill=col)

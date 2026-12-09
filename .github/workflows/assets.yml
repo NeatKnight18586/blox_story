@@ -271,10 +271,9 @@ jobs:
           npm ci
           node scripts/v2/roblox-fetch.js --tse "$TSE" --verify --report renders/rig1-roblox.json | tail -3
           npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
-          pip install --break-system-packages pillow numpy >/dev/null 2>&1 || pip install pillow numpy
+          pip install --break-system-packages pillow numpy opencv-python-headless >/dev/null 2>&1 || pip install pillow numpy opencv-python-headless
           node scripts/v2/rig1.js --out renders/rig1 --json review/last-floor/rig1-gates.json | tee review/last-floor/rig1-log.txt
           python3 scripts/v2/rig1-sheet.py --dir renders/rig1 --gates review/last-floor/rig1-gates.json --out review/last-floor/rig1-sheet.png
-          python3 scripts/v2/lookmetrics.py review/last-floor/rig1-sheet.png --tiles 4x4 --json review/last-floor/rig1-look.json || true
       - name: RIG-1 commit (always) - review images + gates + giant report, even on failure
         if: always() && (inputs.rig1 || (github.event_name == 'push' && contains(steps.req.outputs.line, 'rig1')))
         run: |
