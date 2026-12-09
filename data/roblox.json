@@ -1265,7 +1265,52 @@
   "_doc": "GREEK-1 catalog discovery for 'You Win Again': grouped keywords, searched in BOTH the avatar catalog (accessories, classic + layered clothing, bundles) and the Creator Store models. scripts/v2/roblox-fetch.js --greek (same code path as --pirates). ipRed = ids the session judged IP look-alikes from the thumbnails (LESSONS 18).",
   "perKeyword": 8,
   "out": "review/you-win-again",
-  "ipRed": [],
+  "ipRed": [
+   103306140597593,
+   81462484267809,
+   102290123372274,
+   71294293838198,
+   105859111494691,
+   135623564149452,
+   875513285,
+   2747631934,
+   127729854171297,
+   85463432824066,
+   4654399484,
+   4558834252,
+   4558754923,
+   733917297,
+   70751952275052,
+   94607287588345,
+   104702199053400,
+   13060537884,
+   5247590668,
+   13060545641,
+   124077605044654,
+   92183255315806,
+   125820561231254,
+   113964730113428,
+   6183293742,
+   15507301964,
+   2120215486,
+   985587625,
+   240338633,
+   8727582483,
+   6207313378,
+   130411552107402,
+   86294924446457,
+   108259902882646,
+   116915404840585,
+   137198910211260,
+   138800407447538,
+   107917467243064,
+   112660539871469,
+   17833109126,
+   4534632705,
+   5057352640,
+   99056983966253,
+   5043176471
+  ],
   "groups": {
    "medusa": [
     "medusa",
@@ -1304,6 +1349,7 @@
     "marble columns",
     "ancient greek village"
    ]
-  }
+  },
+  "reuse": true
  }
 }

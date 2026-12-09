@@ -311,8 +311,9 @@ async function greekFetch(M, report) {
   const P = {keywords: Object.keys(kwGroup), perKeyword: G.perKeyword ?? 8, reject: [], catTypes: GREEK_CAT, bundles: true};
   const outDir = G.out ?? 'review/you-win-again', cands = [], seen = new Set(), tries = [];
   const add = c => { if (seen.has(c.id)) { const o = cands.find(x => x.id === c.id); if (!o.kws.includes(c.kw)) o.kws.push(c.kw); return; } seen.add(c.id); cands.push({id: c.id, name: c.name ?? null, creator: c.creator ?? null, kind: c.kind, cat: c.cat, group: kwGroup[c.kw], kws: [c.kw], desc: c.desc ?? ''}); };
-  let err = null;
-  try {
+  let err = null; const prev = join(outDir, 'greek-candidates.json');
+  if (G.reuse && existsSync(prev)) { const J = JSON.parse(readFileSync(prev, 'utf8')); cands.push(...J.candidates); tries.push(...J.tries); }   // re-screen only: keep the numbering, no search
+  else try {
     const D = await piratesDiscover(M, P); tries.push(...D.tries); report.greekRejected = D.rejected;
     for (const w of D.items) add({...w, kind: 'catalog'});
     PACE = {ms: 1500, retry429: [20000, 40000, 80000]};
@@ -323,9 +324,9 @@ async function greekFetch(M, report) {
       for (const d of (r.j?.data ?? []).slice(0, P.perKeyword)) { if (seen.has(d.id)) { add({id: d.id, kw, kind: 'model'}); continue; } await sleep(600); const t = await details(d.id); add({id: d.id, kw, kind: 'model', name: t.name ?? d.name ?? null, creator: t.creator ?? null, desc: t.desc ?? ''}); }
     }
     for (const c of cands) if (c.kind === 'model') { Object.assign(c, await modelInfo(c.id)); }
-    await greekThumbs(cands);
   } catch (e) { err = String(e?.stack ?? e).slice(0, 400); }
   PACE = null;
+  if (!err) try { await greekThumbs(cands); } catch (e) { err = String(e?.stack ?? e).slice(0, 400); }
   const manual = G.ipRed ?? [];
   let n = 0; const order = Object.fromEntries(groups.map((g, i) => [g, i])); cands.sort((a, b) => order[a.group] - order[b.group]);
   for (const c of cands) { c.n = ++n; c.num = 'G' + c.n; c.link = c.kind === 'model' ? `https://create.roblox.com/store/asset/${c.id}` : c.cat === 'bundle' ? `https://www.roblox.com/bundles/${c.id}` : `https://www.roblox.com/catalog/${c.id}`; c.ip = ipScreen(c, manual); }
