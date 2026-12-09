@@ -34,7 +34,8 @@ def grid(cells, cols, W):
     if not cells: return None
     cw, ch = cells[0].size; rows = (len(cells) + cols - 1) // cols; S = Image.new('RGB', (cols * cw, rows * ch), (16, 16, 16))
     for i, c in enumerate(cells): S.paste(c, ((i % cols) * cw, (i // cols) * ch))
-    if S.width > W: S = S.resize((W, int(S.height * W / S.width)), Image.LANCZOS)
+    k = W / max(S.width, S.height)
+    if k < 1: S = S.resize((int(S.width * k), int(S.height * k)), Image.LANCZOS)   # every side <= 1600 px
     return S
 def make(keys, views, tw, cols, name, W=1600):
     cells = []; 
