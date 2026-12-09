@@ -256,6 +256,7 @@ jobs:
           mkdir -p review/last-floor assets/creatures/giant
           sudo apt-get -o Acquire::Retries=5 update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 >/dev/null || true
           bash scripts/v2/giant-setup.sh renders/cache/rig1 2>&1 | tee review/last-floor/giant-setup.txt
+          . renders/cache/rig1/env.sh; echo "BLENDER=$BLENDER" >> "$GITHUB_ENV"
           "$BLENDER" -b --command extension install-file -r user_default -e "$MPFB_ZIP" 2>&1 | tail -5 | tee -a review/last-floor/giant-setup.txt
           "$BLENDER" -b --python scripts/v2/giant.py -- assets/creatures/giant/giant.glb review/last-floor/giant.json --pack "$PACK" 2>&1 | grep -E "^GIANT|Error|error|Traceback" | tail -60 | tee review/last-floor/giant-log.txt || true
           python3 scripts/v2/giant-licenses.py review/last-floor/giant.json assets/LICENSES.md

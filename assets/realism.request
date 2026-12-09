@@ -1,1 +1,1 @@
-rig1 giantonly  # RIG-1: the cloud giant GLB (Blender 4.2 + MPFB + MakeHuman CC0) + report; the look-dev sheet follows on 'rig1'
+rig1 giantonly  # RIG-1 run 2: the cloud giant GLB + report (env from the setup step sourced in-step)

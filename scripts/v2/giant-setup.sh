@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # scripts/v2/giant-setup.sh — RIG-1 farm setup for scripts/v2/giant.py (assets.yml request word `rig1`). Into <dir> (an actions/cache path):
 #   Blender 4.2 LTS (official tarball; the apt package is older), the MPFB extension zip (extensions.blender.org API, fallback: the GitHub release asset),
-#   the MakeHuman system assets CC0 pack (never the CC-BY pack). Prints BLENDER=<path> MPFB_ZIP=<path> PACK=<path> into $GITHUB_ENV when set.
+#   the MakeHuman system assets CC0 pack (never the CC-BY pack). Writes BLENDER=<path> MPFB_ZIP=<path> PACK=<path> to <dir>/env.sh.
 # Every download is paced + retried; a missing piece is a hard FAIL naming it.
 set -euo pipefail
 D=${1:-renders/cache/rig1}; mkdir -p "$D"; cd "$D"
@@ -29,4 +29,4 @@ fi
 PK=$(ls "$PWD"/makehuman_system_assets_cc0*.zip 2>/dev/null | head -1) || true
 [ -n "${PK:-}" ] || { echo "FAIL: makehuman_system_assets CC0 pack not found under files.makehumancommunity.org/asset_packs"; exit 1; }
 ls -la "$PK" mpfb.zip
-if [ -n "${GITHUB_ENV:-}" ]; then { echo "BLENDER=$BL"; echo "MPFB_ZIP=$PWD/mpfb.zip"; echo "PACK=$PK"; } >> "$GITHUB_ENV"; fi
+{ echo "BLENDER=$BL"; echo "MPFB_ZIP=$PWD/mpfb.zip"; echo "PACK=$PK"; } > env.sh   # source it in the same step ($GITHUB_ENV only reaches later steps)
