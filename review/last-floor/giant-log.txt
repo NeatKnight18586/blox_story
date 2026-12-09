@@ -1,0 +1,6 @@
+GIANT MPFB 1.0.0 user data /home/runner/.config/blender/4.2/extensions/.user/user_default/mpfb/data
+GIANT FAIL MPFB LICENSE.ASSETS.md (CC0) not found next to the data dir: /home/runner/.config/blender/4.2/extensions/user_default/mpfb/LICENSE.ASSETS.md
+GIANT FAIL exception: AttributeError("type object 'AssetService' has no attribute 'install_asset_pack_zip'")
+Traceback (most recent call last):
+AttributeError: type object 'AssetService' has no attribute 'install_asset_pack_zip'
+GIANT FAIL ["MPFB LICENSE.ASSETS.md (CC0) not found next to the data dir: /home/runner/.config/blender/4.2/extensions/user_default/mpfb/LICENSE.ASSETS.md", "exception: AttributeError(\"type object 'AssetService' has no attribute 'install_asset_pack_zip'\")"]

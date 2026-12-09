@@ -1,5 +1,9 @@
 Blender 4.2.15 LTS
 MPFB from https://extensions.blender.org/download/sha256:c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad/add-on-mpfb-v2.0.18.zip
--rw-r--r-- 1 runner runner 280737770 Dec  9 07:57 /home/runner/work/blox_story/blox_story/renders/cache/rig1/makehuman_system_assets_cc0.zip
--rw-r--r-- 1 runner runner  45956992 Dec  9 07:57 mpfb.zip
-/home/runner/work/_temp/5ffbfae6-738c-4b17-9c3f-cf8fcf9ec846.sh: line 4: : command not found
+-rw-r--r-- 1 runner runner 280737770 Dec  9 08:02 /home/runner/work/blox_story/blox_story/renders/cache/rig1/makehuman_system_assets_cc0.zip
+-rw-r--r-- 1 runner runner  45956992 Dec  9 08:02 mpfb.zip
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+Info: Preferences saved
+Blender 4.2.15 LTS (hash e8cd310002f4 built 2025-10-28 01:31:07)

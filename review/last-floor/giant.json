@@ -1,0 +1,17 @@
+{
+ "blender": "4.2.15 LTS",
+ "module": "bl_ext.user_default.mpfb",
+ "pack": "makehuman_system_assets_cc0.zip",
+ "assets": [],
+ "fails": [
+  "MPFB LICENSE.ASSETS.md (CC0) not found next to the data dir: /home/runner/.config/blender/4.2/extensions/user_default/mpfb/LICENSE.ASSETS.md",
+  "exception: AttributeError(\"type object 'AssetService' has no attribute 'install_asset_pack_zip'\")"
+ ],
+ "steps": [
+  "MPFB 1.0.0 user data /home/runner/.config/blender/4.2/extensions/.user/user_default/mpfb/data"
+ ],
+ "mpfb": "1.0.0",
+ "packFiles": 517,
+ "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/blox_story/blox_story/scripts/v2/giant.py\", line 86, in <module>\n    ok, err, fixed = AssetService.install_asset_pack_zip(PACK, USER, 'FIX'); AssetService.update_all_asset_lists(); step(f'pack installed ok={ok} err={err} files={len(zinfo)}')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: type object 'AssetService' has no attribute 'install_asset_pack_zip'\n",
+ "pass": false
+}
