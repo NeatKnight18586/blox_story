@@ -232,7 +232,9 @@
    "cc0": true
   }
  ],
- "fails": [],
+ "fails": [
+  "bodyB: take B moves at most 0.0256 (< 3 % of the height 1.753): the macros did not apply, B = A"
+ ],
  "steps": [
   "MPFB 2.0.18 user data /home/runner/.config/blender/4.2/extensions/.user/user_default/mpfb/data",
   "pack installed ok=True err=None files=517",
@@ -257,6 +259,10 @@
  "packFiles": 517,
  "packMeta": {
   "makehuman_system_assets.json": {}
+ },
+ "macroApplied": {
+  "A": 0.0,
+  "B": 0.0
  },
  "macros": {
   "gender": 1.0,
@@ -443,6 +449,11 @@
   "cheek/l-cheek-bones-incr.target.gz",
   "chin/chin-prominent-incr.target.gz"
  ],
+ "bodyBDelta": {
+  "max": 0.0256,
+  "height": 1.7528,
+  "share": 0.0146
+ },
  "macrosB": {
   "gender": 1.0,
   "age": 0.92,
@@ -557,5 +568,5 @@
   "giant_eyelashes": 368,
   "giant_clothes": 6986
  },
- "pass": true
+ "pass": false
 }
