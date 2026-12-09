@@ -121,7 +121,22 @@ try:
     for k, v in MACROS.items():
         if k == 'race': macro['race'].update(v)
         else: macro[k] = v
+    # RIG-3: the macro dict handed to create_human did not reach the mesh (RIG-2: bodyB moved ≤ 0.014 m, take B = A), so the macros are SET ON THE HUMAN after
+    # create_human (HumanObjectProperties) and the macro targets are rebuilt (TargetService.reapply_macro_details) before anything is fitted to it
+    def apply_macros(o, M, tag):
+        try: HOP = importlib.import_module(MODULE + '.entities.objectproperties').HumanObjectProperties
+        except Exception as e: fail(f'macros {tag}: HumanObjectProperties import: {e}'); return 0.0
+        def mx():
+            if not o.data.shape_keys: return [v.co.copy() for v in o.data.vertices]
+            k = o.shape_key_add(name='_m', from_mix=True); co = [v.co.copy() for v in k.data]; o.shape_key_remove(k); return co
+        before = mx()
+        for k, v in M.items():
+            for kk, vv in (v.items() if k == 'race' else [(k, v)]): HOP.set_value(kk, vv, entity_reference=o)
+        TargetService.reapply_macro_details(o)
+        after = mx()
+        d = max((a - b).length for a, b in zip(after, before)); R.setdefault('macroApplied', {})[tag] = round(d, 4); return d
     body = HumanService.create_human(mask_helpers=True, detailed_helpers=True, extra_vertex_groups=True, feet_on_ground=True, scale=.1, macro_detail_dict=macro)
+    if V2: apply_macros(body, MACROS, 'A')
     body.name = 'giant_body'; R['macros'] = MACROS; record('base mesh + macro targets', os.path.join(DATA, '3dobjs'), MPFB_LIC); step(f'human created: {len(body.data.vertices)} verts')
 
     skins = AssetService.list_mhmat_assets('skins'); R['skinsAvailable'] = sorted(os.path.basename(str(p)) for p in skins)[:60]
@@ -181,8 +196,12 @@ try:
         for k, v in MACROS2B.items():
             if k == 'race': mB['race'].update(v)
             else: mB[k] = v
-        hb = HumanService.create_human(mask_helpers=True, detailed_helpers=True, extra_vertex_groups=True, feet_on_ground=True, scale=.1, macro_detail_dict=mB); bco = mix(hb)
-        if len(bco) == len(base_co): bodyB_co = [bco[i] + (BASE_DELTA[1][i] - BASE_DELTA[0][i]) if BASE_DELTA else bco[i] for i in range(len(bco))]
+        hb = HumanService.create_human(mask_helpers=True, detailed_helpers=True, extra_vertex_groups=True, feet_on_ground=True, scale=.1, macro_detail_dict=mB); apply_macros(hb, MACROS2B, 'B'); bco = mix(hb)
+        if len(bco) == len(base_co):
+            bodyB_co = [bco[i] + (BASE_DELTA[1][i] - BASE_DELTA[0][i]) if BASE_DELTA else bco[i] for i in range(len(bco))]
+            dB = max((bodyB_co[i] - base_co[i]).length for i in range(len(bco))); hgt = max(c.z for c in base_co) - min(c.z for c in base_co)
+            R['bodyBDelta'] = {'max': round(dB, 4), 'height': round(hgt, 4), 'share': round(dB / max(1e-6, hgt), 4)}
+            if dB < .03 * hgt: fail(f'bodyB: take B moves at most {dB:.4f} (< 3 % of the height {hgt:.3f}): the macros did not apply, B = A')
         else: fail(f'bodyB: vertex count {len(bco)} != {len(base_co)}')
         bpy.data.objects.remove(hb, do_unlink=True); R['macrosB'] = MACROS2B; step('body take B built')
     for name, V in VARIANTS.items():

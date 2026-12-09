@@ -40,6 +40,16 @@ export const GIANT_V2 = {
   },
 };
 
+// RIG-3 (opt-in, owner 2026-12-09: face A only): the same kit with the outfit fixed (O.v3: one smoothed vest from the shirt, spine-rigid, darker leather that
+// never reads as skin, the body + shirt under it dropped, the shirt recoloured linen / trousers) and the scar ACROSS the brow (a diagonal cut over the brow ridge,
+// forehead → outer eye corner, not a forehead line). The hug opens wider for the tangle (hands further apart and forward: the RIG-3 stalk is thicker).
+export const GIANT_V3 = {...GIANT_V2, variants: ['faceA', 'faceB', 'faceC'],
+  outfit: {...GIANT_V2.outfit, v3: true, leather: '#4e331f', leatherDark: '#33210f', patch: ['#6e4a2a', '#3f2a18', '#7d5a38', '#2f2014'], stitch: '#cdbb8e', linen: '#c9bc9e', trousers: '#4d4236',
+    smooth: 16, vestW: 1.12, ease: .004, thick: .011},
+  face: {...GIANT_V2.face, scar: {from: [.2, .36], to: [.6, -.34], w: .065, alpha: .75}},
+  poses: {...GIANT_V2.poses, hugWide: {left: {hand: [.11, .6, .25], curl: 60}, right: {hand: [-.11, .61, .25], curl: 60}}},
+};
+
 // ---- pure: the beard shape. root (dx, dz in F units: |x from the centre line|, height above the mouth) → card length (× F) and its direction tweaks
 export function beardLen(B, dx, dz) {
   const c = 1 - clamp(dx / .95), lenC = B.len * lerp(B.side, 1, Math.pow(c, B.point ? 1.6 : .8));   // longest at the chin centre, `side` at the jaw corner
@@ -131,7 +141,7 @@ export function dressV2(T, kit, {G = GIANT_V2, patch = m => m, bark = null, bone
   const stroke = (g, S, w, style) => { for (const s of WR) { g.strokeStyle = style(s); g.lineWidth = Math.max(1, s.w * fU * S * w); g.lineCap = 'round'; g.beginPath(); s.pts.forEach((p, k) => { const [x, y] = FU(p[0], p[1], S); k ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); } };
   ax.filter = 'blur(1.5px)'; stroke(ax, AW, 1.0, s => `rgba(92,64,44,${.3 * s.d})`); ax.filter = 'none';
   ax.globalCompositeOperation = 'source-over';
-  { const [x0, y0] = FU(...Ssc.from, AW), [x1, y1] = FU(...Ssc.to, AW); ax.strokeStyle = 'rgba(150,98,84,.5)'; ax.lineWidth = Math.max(2, Ssc.w * fU * AW); ax.lineCap = 'round'; ax.beginPath(); ax.moveTo(x0, y0); ax.quadraticCurveTo((x0 + x1) / 2 + 4, (y0 + y1) / 2, x1, y1); ax.stroke(); }
+  { const [x0, y0] = FU(...Ssc.from, AW), [x1, y1] = FU(...Ssc.to, AW); ax.strokeStyle = `rgba(150,98,84,${Ssc.alpha ?? .5})`; ax.lineWidth = Math.max(2, Ssc.w * fU * AW); ax.lineCap = 'round'; ax.beginPath(); ax.moveTo(x0, y0); ax.quadraticCurveTo((x0 + x1) / 2 + 4, (y0 + y1) / 2, x1, y1); ax.stroke(); }
   const idx = BG.index.array, inB = new Uint8Array(NB); for (const i of beardV) inB[i] = 1; for (const i of scalpV) inB[i] = 2;
   ax.fillStyle = G.hair.under; for (let t = 0; t < idx.length; t += 3) { const a = idx[t], b = idx[t + 1], c = idx[t + 2]; if (!inB[a] || !inB[b] || !inB[c]) continue; ax.beginPath(); for (const [k, v] of [a, b, c].entries()) { const [u, w] = uvOf(v); k ? ax.lineTo(u * AW, w * AH) : ax.moveTo(u * AW, w * AH); } ax.closePath(); ax.fill(); }
   const albedo = new T.CanvasTexture(ac); albedo.colorSpace = T.SRGBColorSpace; albedo.flipY = false; albedo.anisotropy = 8;
@@ -242,14 +252,44 @@ function dressOutfit(T, ctx) {
   const leatherMat = patch(new T.MeshStandardMaterial({map: leather, roughness: O.roughness, metalness: 0, envMapIntensity: .7, side: T.DoubleSide}));
   // 3. the tunic: a shell over the torso (body + shirt vertices near the spine, never the arms or the neck), offset out, cylindrical UV round the spine; the skirt to the hem = a ring hull
   const hemY = O.hem * H, beltY = O.beltY * H, neckY = neck.y - .015 * H, axis = V3(pelvis.x, 0, pelvis.z);
-  { const tris = [], pos = [], uv = [], sk = [], sw = [], map = new Map();
-    for (const m of [body, clothes].filter(Boolean)) { const g = m.geometry, P = g.attributes.position, N = g.attributes.normal, ix = g.index.array, SI = g.attributes.skinIndex, SW = g.attributes.skinWeight, v = V3(0, 0, 0), ok = new Uint8Array(P.count), wp = [];
-      for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); const p = m.localToWorld(v.clone()); wp.push(p); ok[i] = p.y > beltY - .01 * H && p.y < neckY && !isArm(p) && !isHand(p) ? 1 : 0; }
+  // RIG-3 (opt-in O.v3, GIANT_V3): RIG-2's tunic was two skin-tight shells (body + shirt, each offset) that crossed each other and copied the pecs / abs, in a
+  // leather close to the tanned skin, and its shoulder vertices kept ARM weights (the hug stretched them into flaps) → it read as a bare, lumpy chest. v3: ONE shell
+  // from the shirt only, smoothed (no anatomy), a vest (cut short of the shoulder joints), weighted to the SPINE chain only (rigid under any arm pose); the body skin
+  // and the shirt under it are dropped (nothing to poke through), the shirt is recoloured from its own shading (no blue denim map) and eased out on the sleeves.
+  const V3T = !!O.v3, chestHalf = .5 * arms.L.sh.distanceTo(arms.R.sh) * (O.vestW ?? .78);
+  const inVest = p => p.y > beltY - .01 * H && p.y < neckY && !isArm(p) && !isHand(p) && (!V3T || Math.abs(p.x - pelvis.x) < chestHalf);
+  { const tris = [], pos = [], uv = [], sk = [], sw = [], map = new Map(), wy = [], wv = [];
+    for (const m of V3T ? [clothes ?? body] : [body, clothes].filter(Boolean)) { const g = m.geometry, P = g.attributes.position, N = g.attributes.normal, ix = g.index.array, SI = g.attributes.skinIndex, SW = g.attributes.skinWeight, v = V3(0, 0, 0), ok = new Uint8Array(P.count), wp = [];
+      for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); const p = m.localToWorld(v.clone()); wp.push(p); ok[i] = inVest(p) ? 1 : 0; }
       const nm = new T.Matrix3().getNormalMatrix(m.matrixWorld);
       for (let t = 0; t < ix.length; t += 3) { const a = ix[t], b = ix[t + 1], c = ix[t + 2]; if (!(ok[a] && ok[b] && ok[c])) continue;
-        for (const i of [a, b, c]) { const key = m.uuid + i; if (!map.has(key)) { const n = V3(N.getX(i), N.getY(i), N.getZ(i)).applyMatrix3(nm).normalize(), p = wp[i].clone().addScaledVector(n, O.thick * H), lp = body.worldToLocal(p);
-            map.set(key, pos.length / 3); pos.push(lp.x, lp.y, lp.z); const ang = Math.atan2(p.z - axis.z, p.x - axis.x); uv.push(ang / (2 * Math.PI) * 3, p.y / (.12 * H));
+        for (const i of [a, b, c]) { const key = V3T ? `${Math.round(wp[i].x * 20)}_${Math.round(wp[i].y * 20)}_${Math.round(wp[i].z * 20)}` : m.uuid + i; if (!map.has(key)) { const n = V3(N.getX(i), N.getY(i), N.getZ(i)).applyMatrix3(nm).normalize(), p = wp[i].clone().addScaledVector(n, O.thick * H), lp = body.worldToLocal(p);
+            map.set(key, pos.length / 3); pos.push(lp.x, lp.y, lp.z); const pw = wp[i].clone().addScaledVector(n, O.thick * H); wy.push(pw.y); wv.push(pw);   /* worldToLocal(p) mutated p: keep a world copy */ const ang = Math.atan2(p.z - axis.z, p.x - axis.x); uv.push(ang / (2 * Math.PI) * 3, p.y / (.12 * H));
             for (let k = 0; k < 4; k++) { sk.push(SI ? SI.getComponent(i, k) : (k ? 0 : bi('spine03'))); sw.push(SI ? SW.getComponent(i, k) : (k ? 0 : 1)); } } tris.push(map.get(key)); } } }
+    if (V3T) { const nV = pos.length / 3, nb = Array.from({length: nV}, () => new Set()), edge = new Map();   // Laplacian smoothing (boundary kept): no pecs, no folds
+      for (let t = 0; t < tris.length; t += 3) for (const [a, b] of [[tris[t], tris[t + 1]], [tris[t + 1], tris[t + 2]], [tris[t + 2], tris[t]]]) { nb[a].add(b); nb[b].add(a); const k = a < b ? a + '_' + b : b + '_' + a; edge.set(k, (edge.get(k) ?? 0) + 1); }
+      const bnd = new Uint8Array(nV); for (const [k, n] of edge) if (n === 1) for (const i of k.split('_')) bnd[+i] = 1;
+      // a stiff leather vest drapes OVER the chest: in (angle round the spine axis, height) the radius is the max of the shirt there, dilated + blurred, never inside
+      // the shirt (the dips between pecs / abs fill in; a smoothing pass alone keeps such low-frequency lumps)
+      const NA = 40, NY = 18, grid = new Float32Array(NA * NY), cell = p => { const a = (Math.atan2(p.z - axis.z, p.x - axis.x) / (2 * Math.PI) + 1) % 1, y = clamp((p.y - beltY) / (neckY - beltY), 0, .9999); return [Math.floor(a * NA) % NA, Math.floor(y * NY), a * NA, y * NY]; };
+      for (const p of wv) { const [i, j] = cell(p), r = Math.hypot(p.x - axis.x, p.z - axis.z); grid[j * NA + i] = Math.max(grid[j * NA + i], r); }
+      for (let pass = 0; pass < 3; pass++) { const g0 = grid.slice(); for (let j = 0; j < NY; j++) for (let i = 0; i < NA; i++) { let m = 0, sm2 = 0, c = 0; for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { const jj = j + dj; if (jj < 0 || jj >= NY) continue; const v = g0[jj * NA + (i + di + NA) % NA]; if (!v) continue; m = Math.max(m, v); sm2 += v; c++; }
+          grid[j * NA + i] = c ? (pass === 0 ? m : lerp(g0[j * NA + i] || sm2 / c, sm2 / c, .7)) : 0; } }
+      const at = (fa, fy) => { const i0 = Math.floor(fa - .5), j0 = clamp(Math.floor(fy - .5), 0, NY - 2), u = fa - .5 - i0, v = clamp(fy - .5 - j0), G = (i, j) => grid[j * NA + ((i % NA) + NA) % NA];
+        return lerp(lerp(G(i0, j0), G(i0 + 1, j0), u), lerp(G(i0, j0 + 1), G(i0 + 1, j0 + 1), u), v); };
+      wv.forEach((p, i) => { if (bnd[i]) return; const [, , fa, fy] = cell(p), r0 = Math.hypot(p.x - axis.x, p.z - axis.z), r = Math.max(r0, at(fa, fy)), k = r / Math.max(1e-6, r0);
+        const q = V3(axis.x + (p.x - axis.x) * k, p.y, axis.z + (p.z - axis.z) * k), lp = body.worldToLocal(q); pos[i * 3] = lp.x; pos[i * 3 + 1] = lp.y; pos[i * 3 + 2] = lp.z; });
+      const hull = pos.slice();
+      for (let it = 0; it < (O.smooth ?? 10); it++) { const q = pos.slice(), k = it % 2 ? -.53 : .5;   // then a light Taubin pass (no shrink) for the triangle-scale noise
+        for (let i = 0; i < nV; i++) { if (bnd[i] || !nb[i].size) continue; let x = 0, y = 0, z = 0; for (const j of nb[i]) { x += q[j * 3]; y += q[j * 3 + 1]; z += q[j * 3 + 2]; } const c = nb[i].size;
+          pos[i * 3] = lerp(q[i * 3], x / c, k); pos[i * 3 + 1] = lerp(q[i * 3 + 1], y / c, k); pos[i * 3 + 2] = lerp(q[i * 3 + 2], z / c, k); } }
+      { const lim = .015 * H / body.getWorldScale(V3(1, 1, 1)).x; let fixed = 0;   // a welded seam vertex with odd neighbours can run away: never more than 1.5 % H from the hull
+        for (let i = 0; i < nV; i++) { const dx = pos[i * 3] - hull[i * 3], dy = pos[i * 3 + 1] - hull[i * 3 + 1], dz = pos[i * 3 + 2] - hull[i * 3 + 2]; if (Math.hypot(dx, dy, dz) > lim) { pos[i * 3] = hull[i * 3]; pos[i * 3 + 1] = hull[i * 3 + 1]; pos[i * 3 + 2] = hull[i * 3 + 2]; fixed++; } } info.vestRunaway = fixed; }
+      // spine-only weights by height (rest pose): the vest is rigid on the spine chain, so a raised / hugging arm never drags it
+      const chain = ['spine05', 'spine04', 'spine03', 'spine02', 'spine01', 'neck01'].filter(n => bones.has(n) && bi(n) >= 0).map(n => ({i: bi(n), y: W(bones.get(n)).y}));
+      for (let i = 0; i < nV; i++) { const y = wy[i]; let a = chain[0], b = chain[0], f = 0; for (let k = 0; k < chain.length - 1; k++) if (y >= chain[k].y) { a = chain[k]; b = chain[k + 1]; f = clamp((y - a.y) / Math.max(1e-6, b.y - a.y)); }
+        sk.splice(i * 4, 4, a.i, b.i, 0, 0); sw.splice(i * 4, 4, 1 - f, f, 0, 0); }
+      info.vest = {verts: nV, boundary: bnd.reduce((a, b) => a + b, 0), chain: chain.length, smooth: O.smooth ?? 10, src: clothes ? "shirt" : "body"}; }
     // the skirt: rings from the belt down to the hem, radius = the widest hip / thigh vertex in that direction × (1 + flare)
     const RS = 48, YS = 7, base = pos.length / 3, sp = bi('spine05') >= 0 ? bi('spine05') : 0;
     for (let yk = 0; yk < YS; yk++) { const y = lerp(beltY, hemY, yk / (YS - 1));
@@ -298,7 +338,52 @@ function dressOutfit(T, ctx) {
         for (let i = 0; i < n; i++) { const w = V3(P.getX(i), P.getY(i), P.getZ(i)), q = segInfo(w, A.el, A.wr), d = w.clone().sub(q.q), f = surf(q.t, Math.atan2(d.dot(sd2), d.dot(up)));
           for (let c = 0; c < 4; c++) { SI[i * 4 + c] = SI0.getComponent(f.i, c); SW[i * 4 + c] = SW0.getComponent(f.i, c); } const lp = body.worldToLocal(w); P.setXYZ(i, lp.x, lp.y, lp.z); }
         tg.setAttribute('skinIndex', new T.Uint16BufferAttribute(SI, 4)); tg.setAttribute('skinWeight', new T.BufferAttribute(SW, 4)); tg.computeVertexNormals(); skinnedFrom(tg, vm, `giant_vine_${s}${k}`); } } }
+  if (V3T) dressV3Under(T, {O, H, body, clothes, inVest, beltY, out, info, V3, barkMat, skinnedFrom, arms, BGv});
   return out;
+}
+// RIG-3 (O.v3): under the vest nothing may show or poke through: the body skin + the shirt torso triangles under the vest are dropped (kept in `out.torsoProbe`
+// for the bare-skin gate: a hidden copy the fixture renders to prove the vest covers it), the shirt is recoloured from its own shading (linen above the belt,
+// trousers below: no blue denim map) and eased out along its normals so the muscular arms never cut through the sleeves.
+function dressV3Under(T, {O, H, body, clothes, inVest, beltY, out, info, V3, barkMat, skinnedFrom, arms, BGv}) {
+  const cut = (m, probe) => { const g = m.geometry, P = g.attributes.position, ix = g.index.array, v = V3(0, 0, 0), ok = new Uint8Array(P.count), keep = [], gone = [];
+    m.updateMatrixWorld(true); for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); ok[i] = inVest(m.localToWorld(v)) ? 1 : 0; }
+    for (let t = 0; t < ix.length; t += 3) (ok[ix[t]] && ok[ix[t + 1]] && ok[ix[t + 2]] ? gone : keep).push(ix[t], ix[t + 1], ix[t + 2]);
+    if (probe) { const pg = g.clone(); pg.setIndex(gone.slice()); const pm = new T.SkinnedMesh(pg, new T.MeshBasicMaterial({color: '#ff00ff'})); pm.name = 'giant_torsoProbe'; pm.visible = false; pm.frustumCulled = false;
+      pm.morphTargetInfluences = m.morphTargetInfluences; pm.morphTargetDictionary = m.morphTargetDictionary; m.parent.add(pm); pm.position.copy(m.position); pm.quaternion.copy(m.quaternion); pm.scale.copy(m.scale); pm.bind(m.skeleton, m.bindMatrix); out.torsoProbe = pm; }
+    g.setIndex(keep); return gone.length / 3; };
+  // ROOT CAUSE of RIG-2's floating cloth: giant.py deletes the body skin under the clothes and THEN gives every shirt vertex the weights of its nearest REMAINING body
+  // vertex (hands, forearms, neck, feet): the sleeves + trousers followed the wrong bones as soon as an arm moved. v3 re-skins the shirt to the skeleton itself:
+  // each vertex takes the 2 nearest limb / spine bone SEGMENTS (rest pose), weights ∝ 1 / d⁴ (no finger / face bones).
+  if (clothes) { const CG = clothes.geometry, CP = CG.attributes.position, CSI = CG.attributes.skinIndex, CSW = CG.attributes.skinWeight, sk = clothes.skeleton, v = V3(0, 0, 0);
+    clothes.updateMatrixWorld(true); const segs = [];
+    for (const [i, b] of sk.bones.entries()) { if (!/^(spine0[1-5]|neck01|clavicle|shoulder01|upperarm0[12]|lowerarm0[12]|pelvis|upperleg0[12]|lowerleg0[12]|root)/.test(b.name.replace(/[LR]$/, ''))) continue;
+      const c = b.children.find(q => q.isBone); if (!c) continue; segs.push({i, a: b.getWorldPosition(V3()), b: c.getWorldPosition(V3()), n: b.name}); }
+    const near = p => segs.map(sg => { const ab = sg.b.clone().sub(sg.a), t = clamp(p.clone().sub(sg.a).dot(ab) / Math.max(1e-9, ab.lengthSq())); return {i: sg.i, d: p.distanceTo(sg.a.clone().addScaledVector(ab, t)) + 1e-3 * H}; }).sort((x, y) => x.d - y.d);
+    for (let k = 0; k < CP.count; k++) { const p = clothes.localToWorld(v.fromBufferAttribute(CP, k).clone()), nn = near(p).slice(0, 2), w = nn.map(q => 1 / q.d ** 4), sw = w[0] + w[1];
+      CSI.setXYZW(k, nn[0].i, nn[1].i, 0, 0); CSW.setXYZW(k, w[0] / sw, w[1] / sw, 0, 0); }
+    CSI.needsUpdate = CSW.needsUpdate = true; info.v3w = {shirtReskinned: CP.count, segments: segs.length};
+    // shoulder bark plates: the GLB has no shoulder skin (deleted under the shirt), so the plates grow on the SHIRT's shoulder tops, above the vest, same bark + crack mask
+    const N = CG.attributes.normal, ix = CG.index.array, nm = new T.Matrix3().getNormalMatrix(clothes.matrixWorld), ok = new Uint8Array(CP.count), wp = [], pos = [], uv = [], skI = [], skW = [], tris = [], map = new Map();
+    for (let i = 0; i < CP.count; i++) { const p = clothes.localToWorld(v.fromBufferAttribute(CP, i).clone()); wp.push(p); ok[i] = ['L', 'R'].some(q => p.distanceTo(arms[q].sh) < (BGv.shoulderR3 ?? .1) * H && p.y > arms[q].sh.y - .005 * H) ? 1 : 0; }
+    for (let t = 0; t < ix.length; t += 3) { const tri = [ix[t], ix[t + 1], ix[t + 2]]; if (!tri.every(i => ok[i])) continue;
+      for (const i of tri) { if (!map.has(i)) { const n = V3(N.getX(i), N.getY(i), N.getZ(i)).applyMatrix3(nm).normalize(), pw = wp[i].clone().addScaledVector(n, (O.thick + .007) * H), lp = body.worldToLocal(pw.clone());
+          map.set(i, pos.length / 3); pos.push(lp.x, lp.y, lp.z); uv.push(wp[i].x / 13, wp[i].z / 13 + wp[i].y / 26); for (let c = 0; c < 4; c++) { skI.push(CSI.getComponent(i, c)); skW.push(CSW.getComponent(i, c)); } } tris.push(map.get(i)); } }
+    if (tris.length) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setAttribute('skinIndex', new T.Uint16BufferAttribute(skI, 4)); g.setAttribute('skinWeight', new T.Float32BufferAttribute(skW, 4)); g.setIndex(tris); g.computeVertexNormals();
+      out.barkShoulders = skinnedFrom(g, barkMat, 'giant_bark_shoulders'); } info.v3w.shoulderBarkTris = tris.length / 3; }
+  info.v3 = {bodyTrisUnderVest: cut(body, true)};
+  if (!clothes) return;
+  info.v3.shirtTrisUnderVest = cut(clothes, false);
+  const g = clothes.geometry, P = g.attributes.position, N = g.attributes.normal, n = P.count, col = new Float32Array(n * 3), v = V3(0, 0, 0), nm = new T.Matrix3().getNormalMatrix(clothes.matrixWorld);
+  const lin = new T.Color(O.linen), tr = new T.Color(O.trousers ?? '#4a4036'), ease = (O.ease ?? .004) * H;
+  for (let i = 0; i < n; i++) { v.fromBufferAttribute(P, i); const w = clothes.localToWorld(v.clone()), c = w.y > beltY - .02 * H ? lin : tr; col.set([c.r, c.g, c.b], i * 3);
+    const nn = V3(N.getX(i), N.getY(i), N.getZ(i)).applyMatrix3(nm).normalize(), lp = clothes.worldToLocal(w.addScaledVector(nn, ease)); P.setXYZ(i, lp.x, lp.y, lp.z); }
+  P.needsUpdate = true; g.setAttribute('color', new T.BufferAttribute(col, 3));
+  const cm = [].concat(clothes.material)[0], img = cm.map?.image;
+  if (img) { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d'); x.drawImage(img, 0, 0); const I = x.getImageData(0, 0, c.width, c.height), d = I.data; let sum = 0;
+    for (let i = 0; i < d.length; i += 4) sum += .3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2]; const mean = sum / (d.length / 4) || 1;
+    for (let i = 0; i < d.length; i += 4) { const l = clamp((.3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2]) / mean, .45, 1.25) * 200; d[i] = d[i + 1] = d[i + 2] = l; }
+    x.putImageData(I, 0, 0); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.flipY = cm.map.flipY; t.wrapS = cm.map.wrapS; t.wrapT = cm.map.wrapT; cm.map = t; }
+  cm.color = new T.Color('#ffffff'); cm.vertexColors = true; cm.needsUpdate = true; info.v3.shirt = {recolour: !!img, ease: +(ease).toFixed(2)};
 }
 // the limb surface radius round axis point q in direction angle a (max distance of nearby source points in that direction), for the vines
 function radialAt(src, q, ax, a, up, sd, maxR = 25) { let r = 0; for (const p of src) { const d = p.clone().sub(q), along = d.dot(ax); if (Math.abs(along) > 2.5) continue; const x = d.dot(up), y = d.dot(sd), ang = Math.atan2(y, x), da = Math.abs(Math.atan2(Math.sin(ang - a), Math.cos(ang - a))), rr = Math.hypot(x, y); if (da < .35 && rr < maxR) r = Math.max(r, rr); } return r; }
