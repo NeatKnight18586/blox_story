@@ -14,28 +14,29 @@
 import {armSpec, radiusAt, profileAt, fkJoints, helixJoints, spine, surfaceAt, EASE} from './kraken.js';
 
 export const STALK = {
-  // L = 4.8 × 100 = 480 studs (the hero R6 ≈ 5 studs: ~96 hero heights), base Ø 18 studs, gentle taper (≈ .37 × the base radius just under the top), never below tipR
-  scale: {deckL: 100, lengthK: 4.8, beam: 18, sub: 4, cone: .28, tipR: 2.4, tipFrom: .7, round: [.97, 1.03]},
+  // L = 12 × 100 = 1200 studs (the hero R6 ≈ 5 studs: ~230 hero heights), base Ø 48 studs, gentle taper (≈ .5 × the base radius under the Last Floor), never below tipR.
+  // Scale set by the cloud giant (~300 studs, palm ≥ 6 × the kid): his arms must close round the stalk under the Last Floor (row 37), so the top stays ≥ Ø 20.
+  scale: {deckL: 100, lengthK: 12, beam: 48, sub: 4, cone: .28, tipR: 6, tipFrom: .7, round: [.97, 1.03]},
   mesh: {rings: 480, seg: 96, ridges: 11, ridgeK: .035, uvAround: 4},
   bark: {slot: 'stalk_bark', tint: '#9aa877', roughness: .92, normalScale: 1.1, envMapIntensity: 1},   // green-brown: the CC0 bark albedo × a moss-green multiply (material colour, no grade)
   // five cloud tiers ringing the stalk (names = the story's clouds; colour read only from tint, no labels)
   tiers: [
-    {name: 'mist',  s: .20, r: 46, tint: '#c3c8cc'},
-    {name: 'rain',  s: .38, r: 52, tint: '#a9b3bd'},
-    {name: 'white', s: .56, r: 56, tint: '#f4f4f2'},
-    {name: 'gold',  s: .74, r: 54, tint: '#f1dcaa'},
-    {name: 'last',  s: .92, r: 44, tint: '#fbfbfa'},
+    {name: 'mist',  s: .20, r: 130, tint: '#c3c8cc'},
+    {name: 'rain',  s: .38, r: 150, tint: '#a9b3bd'},
+    {name: 'white', s: .56, r: 160, tint: '#f4f4f2'},
+    {name: 'gold',  s: .74, r: 150, tint: '#f1dcaa'},
+    {name: 'last',  s: .92, r: 120, tint: '#fbfbfa'},
   ],
-  cloud: {layers: 3, thick: 3.2, puffs: 70, puffR: [5, 11], opacity: .92},
-  leaves: {bigLen: 17, smallLen: [3.6, 6.5], perGap: 7, firstS: .012, below: .014, golden: 137.508, colour: '#4d6a2c', vein: '#6f8a43', back: '#5e7a3a', roughness: .6},
-  vine: {lengthK: 7.2, beam: 1.8, cone: .3, tipR: .3, sub: 16, pitchK: 40, stopS: .955, gap: .55},   // vine radius × gap = how far its axis sits outside the bark
+  cloud: {layers: 3, thick: 8, puffs: 90, puffR: [5, 11], opacity: .92},
+  leaves: {bigLen: 40, smallLen: [9, 16], perGap: 7, firstS: .005, below: .012, golden: 137.508, colour: '#4d6a2c', vein: '#6f8a43', back: '#5e7a3a', roughness: .6},
+  vine: {lengthK: 19, beam: 4.5, cone: .3, tipR: .8, sub: 16, pitchK: 40, stopS: .955, gap: .55},   // vine radius × gap = how far its axis sits outside the bark
   // FK parameter poses (kraken fkJoints vocabulary): lean (deg from vertical toward yaw), curl (total bend deg toward the top, weights (i+1)^bias), twist, sway (deg,
   // travelling wave per bone; the stalk has 68 bones so a tenth of a degree is a visible wind), swayHz. out = 1 always: the whole stalk stands above the ground.
   motion: {
     rest:       {to: {lean: 0, curl: 0, bias: 2, twist: 0, sway: 0, swayHz: .12}},
     still:      {dur: 1, ease: 'inOut', to: {lean: 0, curl: 0, sway: 0}},
     lean:       {dur: 3, ease: 'inOut', to: {lean: 4, sway: .03}},                // the year's lean: pose {lean: deg} (C1 birthday photos: 2°, 4°, 7° …)
-    sway:       {dur: 2, ease: 'inOut', to: {sway: .09, swayHz: .12}},           // wind; a climbing day = a bigger sway (C3)
+    sway:       {dur: 2, ease: 'inOut', to: {sway: .05, swayHz: .1}},           // wind; a climbing day = a bigger sway (C3)
     bend:       {dur: 2.5, ease: 'inOut', to: {curl: 24, bias: 3.4, sway: .05}},  // load at the top (Crest's palace, the crisis): the top bows over
     straighten: {dur: 4, ease: 'out', to: {lean: 0, curl: 0, sway: .02}},         // the payoff: back to straight
   },

@@ -10,7 +10,7 @@ const boneLens = J => J.slice(1).map((p, i) => Math.hypot(p[0] - J[i][0], p[1] -
 const close = (a, b, e = 1e-6) => Math.abs(a - b) <= e, D = Math.PI / 180;
 
 test('one code path: the stalk is the kraken rig chain (17 bones) at stalk scale; the kraken spec is unchanged', () => {
-  assert.equal(spec.rigBones, 17); assert.equal(spec.n, 17 * STALK.scale.sub); assert.ok(close(spec.L, 480, 1e-9)); assert.ok(close(spec.R0, 9, 1e-9));
+  assert.equal(spec.rigBones, 17); assert.equal(spec.n, 17 * STALK.scale.sub); assert.ok(close(spec.L, 1200, 1e-9)); assert.ok(close(spec.R0, 24, 1e-9));
   const k = armSpec(arm); assert.ok(close(k.L, KRAKEN.scale.lengthK * KRAKEN.scale.deckL, 1e-9)); assert.ok(close(k.R0, KRAKEN.scale.beam / 2, 1e-9));
   assert.equal(KRAKEN.scale.lengthK, 3); assert.equal(KRAKEN.mesh.rings, 720);
 });
@@ -38,7 +38,7 @@ test('motion presets are data; pure in t (same t → same joints, any call order
   for (const k of ['rest', 'still', 'lean', 'sway', 'bend', 'straighten']) assert.ok(STALK.motion[k]?.to, k);
   const seq = [{preset: 'sway', t0: -10}], a = stalkJoints(spec, seq, 3.7), _ = stalkJoints(spec, seq, 9.1), b = stalkJoints(spec, seq, 3.7);
   assert.deepEqual(a, b);
-  let mx = 0; for (let t = 0; t < 10; t += .25) mx = Math.max(mx, tipOffset(stalkJoints(spec, seq, t))); assert.ok(mx > .5 && mx < 8, 'wind sway at the top = ' + mx.toFixed(2) + ' studs');
+  let mx = 0; for (let t = 0; t < 10; t += .25) mx = Math.max(mx, tipOffset(stalkJoints(spec, seq, t))); assert.ok(mx > .5 && mx < 12, 'wind sway at the top = ' + mx.toFixed(2) + ' studs');
   assert.throws(() => stalkParams([{preset: 'nope', t0: 0}], 0), /unknown motion preset nope/);
   assert.equal(stalkParams([{preset: 'lean', t0: 0, pose: {lean: 7}}], 1).lean, 7);
 });
