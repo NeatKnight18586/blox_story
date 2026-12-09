@@ -1,218 +1,526 @@
 {
- "note": "Sunset Giant (ICE GIANT) preset, data for parts/icegiant.js. Base mesh = 'Fire/Ice/Stone Golem' by umask007 (CC-BY 3.0) from 'GOLEM' by hendori-sama (CC-BY 4.0), textures Yughues (assets/LICENSES.md). Model units = the golem's own (\u2248 6.2 tall); the world scales it. Lonely, not evil: muted cold palette, one faded orange scarf patch, one pale-blue eye.",
+ "note": "Sunset Giant preset v2 (look-dev round 2, owner brief: ancient, cold, heavy \u2014 a mountain that stood up; big blocks + sharp ridges, nothing round in the face). Data for parts/icegiant.js. Base mesh + rig + idle/walk/flinch = 'Fire/Ice/Stone Golem' by umask007 (CC-BY 3.0) from 'GOLEM' by hendori-sama (CC-BY 4.0) (assets/LICENSES.md); its crystal spikes (UV island `crystalUV`) and its head are cut away. Surface = parts/granitesnow.js (CC0 granite slot giant_granite + snow on up-facing surfaces). Ice ONLY in the beard. Model units = the golem's own (bind \u2248 6 tall); the world scales it.",
  "model": "assets/creatures/ice_giant/golem.gltf",
  "anims": [
   "idle",
   "walk",
   "flinch"
  ],
- "body": {
-  "tint": "#86b2e4",
-  "roughness": 0.28,
-  "normalScale": 1.2,
-  "envMapIntensity": 1.5,
-  "emissive": "#1d3a63",
-  "emissiveIntensity": 0.8,
-  "clearcoat": 0.8,
-  "clearcoatRoughness": 0.18
+ "graniteSlot": "giant_granite",
+ "pineModel": "city_tree_pine",
+ "cut": {
+  "crystalUV": [
+   0.44,
+   0.58
+  ],
+  "headBones": [
+   "head",
+   "jaws",
+   "eyebrow1.L",
+   "eyebrow2.L",
+   "eyebrow1.R",
+   "eyebrow2.R"
+  ],
+  "headWeight": 0.5
  },
- "eye": {
-  "at": [
+ "stone": {
+  "scale": 1.25,
+  "rock": "#3d424c",
+  "crevice": "#111318",
+  "snowFrom": 0.28,
+  "snowTo": 0.55,
+  "breakup": 0.4,
+  "bump": 1.0,
+  "strata": 0.6,
+  "sparkle": 1.2
+ },
+ "pose": {
+  "spine": 8,
+  "chest": 10,
+  "headPitch": -14,
+  "headDrop": [
    0,
-   4.62,
-   1.72
+   -0.18,
+   0.02
   ],
-  "r": 0.3,
-  "glow": "#a9dcff",
-  "hdr": 1.5,
-  "iris": "#3d8fd6",
-  "irisR": 0.19,
-  "pupil": "#0b1d33",
-  "pupilR": 0.085,
-  "lidPad": 1.07,
-  "irisK": 0.95,
-  "socket": [
-   0.335,
-   0.065
-  ]
+  "shoulderLift": 14,
+  "armScale": 1.28,
+  "fingerCurl": 0
  },
- "brow": {
-  "y": 4.9,
-  "z": 1.98,
-  "half": 0.56,
-  "len": 0.3,
-  "thick": 0.105,
-  "depth": 0.12,
-  "tilt": -6,
-  "spikes": 6,
-  "color": "#b9d0ea",
-  "emissive": "#2a4a73",
-  "emissiveIntensity": 0.45
- },
- "mouth": {
-  "y": 4.2,
-  "z": 1.97,
-  "half": 0.26,
-  "r": 0.04,
-  "color": "#13202f",
-  "lip": "#9fb6cc",
-  "bend": 1.0
- },
- "cheeks": {
-  "x": 0.4,
-  "y": 4.33,
-  "z": 1.84,
-  "r": 0.14
- },
- "beard": {
-  "top": 4.1,
-  "bottom": 3.2,
-  "half": 0.62,
-  "z": 1.98,
-  "curve": 0.9,
-  "bulge": 0.13,
-  "grooves": 15,
-  "groove": 0.035,
-  "tips": 9,
-  "tip": 0.22,
-  "part": 0.07,
-  "partDepth": 0.32,
-  "color": "#c9dbef",
-  "emissive": "#203a5c",
-  "emissiveIntensity": 0.4
- },
- "icicles": {
-  "seed": 11,
-  "n": 8,
-  "x": [
-   0.66,
-   0.92
+ "head": {
+  "dark": "#0b0d12",
+  "blocks": [
+   {
+    "n": "skull",
+    "at": [
+     0,
+     4.42,
+     1.08
+    ],
+    "size": [
+     1.72,
+     1.15,
+     1.34
+    ],
+    "rot": [
+     -6,
+     0,
+     0
+    ],
+    "seed": 1
+   },
+   {
+    "n": "cheek",
+    "at": [
+     0.47,
+     4.36,
+     1.84
+    ],
+    "size": [
+     0.62,
+     0.3,
+     0.42
+    ],
+    "rot": [
+     8,
+     18,
+     -10
+    ],
+    "seed": 5,
+    "bone": "cheek.L"
+   },
+   {
+    "n": "cheek",
+    "at": [
+     -0.47,
+     4.36,
+     1.84
+    ],
+    "size": [
+     0.62,
+     0.3,
+     0.42
+    ],
+    "rot": [
+     8,
+     -18,
+     10
+    ],
+    "seed": 6,
+    "bone": "cheek.R"
+   },
+   {
+    "n": "nose",
+    "at": [
+     0,
+     4.4,
+     1.98
+    ],
+    "size": [
+     0.34,
+     0.46,
+     0.42
+    ],
+    "rot": [
+     12,
+     0,
+     0
+    ],
+    "seed": 7,
+    "wedge": true
+   },
+   {
+    "n": "lip",
+    "at": [
+     0,
+     4.17,
+     1.94
+    ],
+    "size": [
+     0.52,
+     0.17,
+     0.42
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "seed": 8
+   },
+   {
+    "n": "lip",
+    "at": [
+     0.44,
+     4.19,
+     1.9
+    ],
+    "size": [
+     0.44,
+     0.17,
+     0.4
+    ],
+    "rot": [
+     0,
+     10,
+     -7
+    ],
+    "seed": 81,
+    "bone": "cheek.L"
+   },
+   {
+    "n": "lip",
+    "at": [
+     -0.44,
+     4.19,
+     1.9
+    ],
+    "size": [
+     0.44,
+     0.17,
+     0.4
+    ],
+    "rot": [
+     0,
+     -10,
+     7
+    ],
+    "seed": 82,
+    "bone": "cheek.R"
+   },
+   {
+    "n": "jowl",
+    "at": [
+     0.78,
+     4.02,
+     1.5
+    ],
+    "size": [
+     0.46,
+     0.72,
+     0.92
+    ],
+    "rot": [
+     0,
+     12,
+     0
+    ],
+    "seed": 9
+   },
+   {
+    "n": "jowl",
+    "at": [
+     -0.78,
+     4.02,
+     1.5
+    ],
+    "size": [
+     0.46,
+     0.72,
+     0.92
+    ],
+    "rot": [
+     0,
+     -12,
+     0
+    ],
+    "seed": 10
+   }
   ],
-  "y": 4.02,
-  "z": 1.62,
-  "len": [
-   0.2,
-   0.45
-  ],
-  "rad": [
-   0.025,
-   0.045
-  ],
-  "color": "#d6ecff"
- },
- "snow": [
-  {
-   "bone": "head",
+  "recess": {
    "at": [
     0,
-    1.35
+    4.6,
+    1.76
    ],
-   "maxY": 5.3,
-   "r": 0.3,
-   "lumps": 4,
-   "spread": 0.28
+   "size": [
+    1.36,
+    0.26,
+    0.12
+   ]
+  },
+  "brow": {
+   "half": 0.43,
+   "at": [
+    4.83,
+    1.98
+   ],
+   "size": [
+    0.92,
+    0.3,
+    0.7
+   ],
+   "pivotZ": 1.66,
+   "tilt": 10,
+   "seed": 20
+  },
+  "jaw": {
+   "pivot": [
+    0,
+    4.1,
+    1.42
+   ],
+   "centre": {
+    "at": [
+     0,
+     3.88,
+     1.92
+    ],
+    "size": [
+     0.66,
+     0.44,
+     0.56
+    ]
+   },
+   "corner": {
+    "pivotX": 0.32,
+    "at": [
+     0.58,
+     3.91,
+     1.82
+    ],
+    "size": [
+     0.52,
+     0.4,
+     0.5
+    ],
+    "rotY": 22
+   }
+  },
+  "mouthGlow": {
+   "y": 4.045,
+   "curve": 0.32,
+   "half": 0.62,
+   "n": 11,
+   "size": [
+    0.15,
+    0.09,
+    0.36
+   ],
+   "z": 1.9
+  }
+ },
+ "eyes": {
+  "at": [
+   0.31,
+   4.6,
+   1.86
+  ],
+  "size": [
+   0.066,
+   0.03,
+   0.03
+  ],
+  "halo": 0.55,
+  "haloOpacity": 0.42
+ },
+ "peaks": [
+  {
+   "bone": "shoulder.L",
+   "at": [
+    1.1,
+    4.05,
+    0.15
+   ],
+   "r": 0.95,
+   "h": 1.75,
+   "lean": [
+    4,
+    -12
+   ],
+   "sides": 5,
+   "seed": 31
+  },
+  {
+   "bone": "shoulder.L",
+   "at": [
+    1.65,
+    3.85,
+    0.0
+   ],
+   "r": 0.6,
+   "h": 0.9,
+   "lean": [
+    0,
+    -28
+   ],
+   "sides": 4,
+   "seed": 32
+  },
+  {
+   "bone": "shoulder.R",
+   "at": [
+    -1.1,
+    4.05,
+    0.15
+   ],
+   "r": 0.95,
+   "h": 1.75,
+   "lean": [
+    4,
+    12
+   ],
+   "sides": 5,
+   "seed": 34
+  },
+  {
+   "bone": "shoulder.R",
+   "at": [
+    -1.65,
+    3.85,
+    0.0
+   ],
+   "r": 0.6,
+   "h": 0.9,
+   "lean": [
+    0,
+    28
+   ],
+   "sides": 4,
+   "seed": 35
   },
   {
    "bone": "chest",
    "at": [
-    1.2,
-    0.9
+    0,
+    4.05,
+    -0.7
    ],
-   "maxY": 4.7,
-   "r": 0.32,
-   "lumps": 5,
-   "spread": 0.35
+   "r": 0.95,
+   "h": 0.95,
+   "lean": [
+    -24,
+    0
+   ],
+   "sides": 5,
+   "seed": 37
   },
   {
    "bone": "chest",
    "at": [
-    -1.2,
-    0.9
+    0.55,
+    3.6,
+    -0.95
    ],
-   "maxY": 4.7,
-   "r": 0.32,
-   "lumps": 5,
-   "spread": 0.35
+   "r": 0.7,
+   "h": 0.7,
+   "lean": [
+    -34,
+    -12
+   ],
+   "sides": 4,
+   "seed": 38
+  },
+  {
+   "bone": "chest",
+   "at": [
+    -0.55,
+    3.6,
+    -0.95
+   ],
+   "r": 0.7,
+   "h": 0.7,
+   "lean": [
+    -34,
+    12
+   ],
+   "sides": 4,
+   "seed": 39
   }
  ],
- "snowColor": "#e2ecf8",
- "scarf": {
-  "color": "#b07a57",
-  "bone": "upperhand.L",
-  "x": 1.95,
-  "w": 0.36,
-  "pad": 1.12,
-  "tail": {
-   "len": 0.9,
-   "w": 0.2
+ "pines": {
+  "n": 70,
+  "seed": 41,
+  "h": [
+   0.1,
+   0.19
+  ],
+  "minUp": 0.45
+ },
+ "beard": {
+  "seed": 51,
+  "n": 46,
+  "x": 0.78,
+  "rootY": [
+   3.66,
+   3.72
+  ],
+  "z": [
+   1.62,
+   2.18
+  ],
+  "len": [
+   0.22,
+   1.25
+  ],
+  "rad": [
+   0.03,
+   0.075
+  ],
+  "centreBias": 1.6,
+  "sheet": {
+   "at": [
+    0,
+    3.7,
+    1.9
+   ],
+   "size": [
+    1.5,
+    0.16,
+    0.5
+   ]
+  },
+  "color": "#cfe6ff",
+  "frost": "#f4f9ff",
+  "glow": "#4a86c8",
+  "glowK": 0.35,
+  "opacity": 0.8
+ },
+ "faces": {
+  "neutral": {
+   "eye": "#9fd8ff",
+   "eyeK": 5.0,
+   "halo": 1.0,
+   "browDrop": 0,
+   "browPitch": 0,
+   "jaw": 0,
+   "smile": 0,
+   "cheek": 0,
+   "mouth": "#ffc46a",
+   "mouthK": 0
+  },
+  "tired": {
+   "eye": "#3a6fb0",
+   "eyeK": 2.2,
+   "halo": 0.35,
+   "browDrop": 0.02,
+   "browPitch": 6,
+   "jaw": 0,
+   "smile": 0,
+   "cheek": -0.02,
+   "mouth": "#ffc46a",
+   "mouthK": 0
+  },
+  "kind": {
+   "eye": "#ffc05a",
+   "eyeK": 4.6,
+   "halo": 1.0,
+   "browDrop": -0.03,
+   "browPitch": -4,
+   "jaw": 10,
+   "smile": 1,
+   "cheek": 0.05,
+   "mouth": "#ffb347",
+   "mouthK": 5.0
   }
+ },
+ "smile": {
+  "corner": 16,
+  "cheekRot": 9
  },
  "rise": {
   "frac": 0.6,
   "from": "shoulder",
   "fromDrop": 0.35
- },
- "faces": {
-  "neutral": {
-   "lid": 0.22,
-   "lower": 0.0,
-   "browInner": 0,
-   "browY": 0,
-   "corner": 0.0,
-   "cheek": 0.0,
-   "open": 0.15,
-   "gaze": [
-    0,
-    -2
-   ]
-  },
-  "tired": {
-   "lid": 0.58,
-   "lower": 0.05,
-   "browInner": 30,
-   "browY": 0.03,
-   "corner": -0.7,
-   "cheek": 0.0,
-   "open": 0.08,
-   "gaze": [
-    0,
-    -9
-   ]
-  },
-  "smile": {
-   "lid": 0.12,
-   "lower": 0.32,
-   "browInner": 7,
-   "browY": 0.05,
-   "corner": 0.9,
-   "cheek": 1.0,
-   "open": 0.2,
-   "gaze": [
-    0,
-    0
-   ]
-  }
- },
- "armsDown": {
-  "shoulder": 48,
-  "upperhand": 22,
-  "bones": [
-   "shoulder",
-   "upperhand",
-   "arm",
-   "thumb1",
-   "thumb2",
-   "Thumb3",
-   "indexf1",
-   "indexf2",
-   "indexf3",
-   "widef1",
-   "widef2",
-   "widef3"
-  ]
- },
- "snowEmissive": [
-  "#2a4466",
-  0.22
- ]
+ }
 }
