@@ -108,10 +108,10 @@ function capWig(a) { const hair = a.candKit?.hair; if (!hair || hair.userData.ca
   if (ww / hw > 2.2) { hair.scale.multiplyScalar(2.2 / (ww / hw) * .98); hair.updateMatrix(); a.root.updateMatrixWorld(true); } }
 // cypress = a tall NARROW dark-green column with a rounded top (Greek), drawn once to a card texture: many small overlapping leaf strokes inside a column envelope, sunlit on one side
 function cypressCard() {
-  const W = 128, H = 512, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); let sd = 7; const u = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-  const hw = t => (t < .13 ? Math.sqrt(Math.max(0, 1 - ((.13 - t) / .13) ** 2)) : t > .93 ? .55 + (1 - t) / .07 * .45 : 1) * (.34 + .1 * Math.sin(t * 9));   // half-width as a fraction of the card
-  for (let i = 0; i < 9000; i++) { const t = .02 + u() * .97, w = hw(t), x = .5 + (u() * 2 - 1) * w, lit = Math.max(0, Math.min(1, .5 + (x - .5) / (2 * w + 1e-6) * .9 + (u() - .5) * .5)), l = 12 + lit * 17 + u() * 5;
-    g.fillStyle = `hsl(${104 + u() * 14},${34 + u() * 10}%,${l}%)`; g.beginPath(); g.ellipse(x * W, t * H, 3 + u() * 4, 5 + u() * 7, (u() - .5) * 1.2, 0, 6.283); g.fill(); }
+  const W = 96, H = 640, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); let sd = 7; const u = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  const hw = t => (t < .13 ? Math.sqrt(Math.max(0, 1 - ((.13 - t) / .13) ** 2)) : t > .93 ? .55 + (1 - t) / .07 * .45 : 1) * (.4 + .03 * Math.sin(t * 9));   // half-width as a fraction of the card
+  for (let i = 0; i < 7000; i++) { const t = .02 + u() * .97, w = hw(t), x = .5 + (u() * 2 - 1) * w, lit = Math.max(0, Math.min(1, .5 + (x - .5) / (2 * w + 1e-6) * .9 + (u() - .5) * .5)), l = 12 + lit * 17 + u() * 5;
+    g.fillStyle = `hsl(${104 + u() * 14},${34 + u() * 10}%,${l}%)`; g.beginPath(); g.ellipse(x * W, t * H, 2.5 + u() * 3, 5 + u() * 7, (u() - .5) * 1.2, 0, 6.283); g.fill(); }
   const tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 8; return {slot: 'cypress_column', id: 'procedural column card', tex, aspect: W / H, base: 0, size: [W / H, 1, W / H]};
 }
 async function actor(key, entry, {pose = 'idle'} = {}) {
@@ -162,7 +162,7 @@ async function build(spec) {
     const spots = treeSpots(), cyp = cypressCard(), oli = await impostor('city_bush_round', {fill: 2});
     world.add(cardForest(cyp, spots.filter(s => s.kind === 'cypress'), {pairs: 2}), cardForest(oli, spots.filter(s => s.kind === 'olive'), {pairs: 1, tint: THEATRE.trees.tint})); rep.trees = {cypress: {id: cyp.id, n: spots.filter(s => s.kind === 'cypress').length, h: [Math.min(...spots.filter(s => s.kind === 'cypress').map(s => s.h)), Math.max(...spots.filter(s => s.kind === 'cypress').map(s => s.h))].map(v => +v.toFixed(1))}, olive: {id: oli.id, n: spots.filter(s => s.kind === 'olive').length}};
     // Medusa (total height = THEATRE.medusaHeight), Zeus, the hero
-    const med = await actor('medusa', spec.actors.medusa); { const b = new T.Box3().setFromObject(med.a.root), h = b.max.y - b.min.y, k = THEATRE.medusaHeight / h, m = stageMark('medusa'); place(med.a.root, m.pos, m.yaw, k); med.a.root.userData.cls = 'medusa'; world.add(med.a.root);
+    const med = await actor('medusa', spec.actors.medusa); { const b = new T.Box3().setFromObject(med.a.root), h = b.max.y - b.min.y, k = THEATRE.medusaHeight / h, m = stageMark('medusa'); place(med.a.root, m.pos, m.yaw, k * med.a.root.scale.x);   /* the entry's own 2.5x is kept: k is measured WITH it (run 48432357402: place() reset it, Medusa stood 5 tall) */ med.a.root.userData.cls = 'medusa'; world.add(med.a.root);
       const bb = new T.Box3().setFromObject(med.a.root); rep.medusa = {scale: +k.toFixed(3), size: bb.getSize(new T.Vector3()).toArray().map(v => +v.toFixed(2)), box: [bb.min.toArray(), bb.max.toArray()].map(a => a.map(v => +v.toFixed(2)))}; S.med = med; }
     const zeus = await actor('zeus', spec.actors.zeus); { const m = stageMark('zeus'); place(zeus.a.root, m.pos, m.yaw, spec.zeusScale ?? 1.2); zeus.a.root.userData.cls = 'zeus'; world.add(zeus.a.root); S.zeus = zeus; }
     const hero = await actor('hero', spec.hero); hero.a.root.userData.cls = 'hero'; world.add(hero.a.root); S.hero = hero; heroAt('orchestra');
