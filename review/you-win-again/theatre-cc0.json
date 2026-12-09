@@ -69,6 +69,77 @@
     "dir": "renders/cache/theatre"
    }
   },
+  "ground": {
+   "G1": {
+    "id": "gravelly_sand",
+    "maps": {
+     "albedo": "gravelly_sand_diff_1k.jpg",
+     "normal": "gravelly_sand_nor_gl_1k.jpg",
+     "rough": "gravelly_sand_rough_1k.jpg"
+    },
+    "name": "Gravelly Sand",
+    "tags": [
+     "sand",
+     "gravel",
+     "stony",
+     "terrain",
+     "ground",
+     "dirt",
+     "coarse",
+     "debris",
+     "dusty"
+    ],
+    "url": "https://polyhaven.com/a/gravelly_sand",
+    "dir": "renders/cache/theatre"
+   },
+   "G2": {
+    "id": "grass_ground",
+    "maps": {
+     "albedo": "grass_ground_diff_1k.jpg",
+     "normal": "grass_ground_nor_gl_1k.jpg",
+     "rough": "grass_ground_rough_1k.jpg"
+    },
+    "name": "Grass Ground",
+    "tags": [
+     "grass",
+     "dry grass",
+     "dirt",
+     "root",
+     "dead grass",
+     "turf",
+     "dry"
+    ],
+    "url": "https://polyhaven.com/a/grass_ground",
+    "dir": "renders/cache/theatre"
+   },
+   "G3": {
+    "id": "rocky_terrain_02",
+    "maps": {
+     "albedo": "rocky_terrain_02_diff_1k.jpg",
+     "normal": "rocky_terrain_02_nor_gl_1k.jpg",
+     "rough": "rocky_terrain_02_rough_1k.jpg"
+    },
+    "name": "Rocky Terrain 02",
+    "tags": [
+     "rocky",
+     "terrain",
+     "uneven terrain",
+     "grass",
+     "drone",
+     "landscape",
+     "nature",
+     "nature",
+     "boulders",
+     "wilderness",
+     "scenic",
+     "mountain",
+     "landform",
+     "natural landscape"
+    ],
+    "url": "https://polyhaven.com/a/rocky_terrain_02",
+    "dir": "renders/cache/theatre"
+   }
+  },
   "grass": {
    "id": "dry_mud_field_001",
    "maps": {
