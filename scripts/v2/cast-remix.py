@@ -44,6 +44,14 @@ def is_red(hexs):   # a strong red garment (a red coat / sash) competes with the
     if not hexs: return False
     r, g, b = [int(hexs[i:i + 2], 16) / 255 for i in (1, 3, 5)]; h, l, sv = colorsys.rgb_to_hls(r, g, b)
     return sv > .28 and l > .12 and (h < .04 or h > .93)
+def red_share(tex):
+    """share of the OPAQUE pixels of a whole garment texture that read red / coral / maroon (a red coat's arms and sides, not just the torso median)"""
+    p = tex_path(tex)
+    if not p: return 0.0
+    a = np.asarray(Image.open(p).convert('RGBA'), dtype=np.float32)[..., :4]; op = a[..., 3] > 200
+    if op.sum() < 50: return 0.0
+    r, g, b = a[op][:, 0] / 255, a[op][:, 1] / 255, a[op][:, 2] / 255; mx, mn = np.maximum(np.maximum(r, g), b), np.minimum(np.minimum(r, g), b)
+    return float(((mx == r) & (r > g * 1.35) & (r > b * 1.25) & (mx - mn > .12) & (mx > .22)).mean())
 def weapon_ok(w):
     """a crew weapon must be a real blade / pistol: elongated mesh (CAST-2's 'sword Handle' was a 1 x 2.4 x 1.2 block = the black square on the chest) with a texture or colour that is not black"""
     it = os.path.join(A.cache, 'items', f"{w['key']}.json")
@@ -159,7 +167,8 @@ for mid in pool_ids:
         if c and c.get('ok'):
             m = measure(c.get('tex'), TORSO if kk == 'shirt' else LEG)
             if kk == 'shirt' and COAT.search(c.get('name') or ''): NOTES.append(f"crew: coat shirt {c['id']} ({c.get('name')}) kept off the crew"); continue
-            if m and is_red(m.get('hex')): NOTES.append(f"crew: red {kk} {c['id']} ({c.get('name')}, {m['hex']}) kept off the crew (the hero's red beanie is the only strong red)"); continue
+            rs_ = red_share(c.get('tex'))
+            if rs_ > .12 or (m and is_red(m.get('hex'))): NOTES.append(f"crew: red {kk} {c['id']} ({c.get('name')}, {m['hex']}) kept off the crew (the hero's red beanie is the only strong red; red share {rs_:.0%})"); continue
             P.append((mid, c, m))
     for w in weapons(d):
         if w['weapon'] not in ('sword', 'pistol', 'dagger'): continue

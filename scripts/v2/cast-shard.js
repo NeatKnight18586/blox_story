@@ -28,12 +28,12 @@ const CAPPOSE = {front: 'stand', q34: 'hatTip', face: 'stand'}, SC = (x = {}) =>
 for (const id of SLOTS) for (const kind of ['front', 'q34', 'face']) FR.push({id: `L_${id}_${kind}`, char: id, frame: 20, spec: spec({seaCast: SC({only: [id], ...(id === 'KNOTMASTER' ? {poses: {KNOTMASTER: CAPPOSE[kind]}} : {})}), fleet: {cam: cam(id, kind, {id: `L_${id}_${kind}`})}})});
 // the captain leans on the REAL rail (side-on, facing outboard, both hands on the rail top): the camera orbits the rail normal (+x = side 1), the actor keeps his facing (gate.face false)
 FR.push({id: 'L_CAPTAIN_lean', char: 'KNOTMASTER', frame: 20, spec: spec({seaCast: SC({only: ['KNOTMASTER'], poses: {KNOTMASTER: 'stand'}, lean: {id: 'KNOTMASTER', u: .3, side: 1}}),
-  fleet: {cam: {on: 'crew', k: SLOTS.indexOf('KNOTMASTER'), light: 'dusk', azOff: 55, id: 'L_CAPTAIN_lean', yaw: 90, dist: 7, el: 12, up: 3.4, fov: 34, turn: 0, gate: {subjects: [SLOTS.indexOf('KNOTMASTER')], rule: 'principal', n: 4, face: false}}}})});
+  fleet: {cam: {on: 'crew', k: SLOTS.indexOf('KNOTMASTER'), light: 'dusk', azOff: 55, id: 'L_CAPTAIN_lean', yaw: 90, dist: 9, el: 20, up: 3.0, fov: 40, turn: 0, gate: {subjects: [SLOTS.indexOf('KNOTMASTER')], rule: 'principal', n: 4, face: false}}}})});
 // phone-390: hero + sister + captain in a tight depth-staggered trio (sister in front), centred on the sister
 const GK = PR.map(i => SLOTS.indexOf(i));
 FR.push({id: 'L_GROUP_phone', char: 'GROUP', frame: 20, size: [390, 693], spec: spec({seaCast: SC({only: PR, group: PR, groupOffsets: [[-1.9, .7], [0, -.6], [1.9, .7]]}), fleet: {cam: {on: 'crew', k: SLOTS.indexOf('SISTER'), yaw: 180, dist: 15, el: 5, up: 2.9, fov: 38, light: 'dusk', azOff: 55, turn: 0, id: 'L_GROUP_phone', gate: {subjects: GK, rule: 'principal', n: 4}}}})});
 // the whole cast (a wide: 8 % of the frame, the crowd / fleet rule)
-FR.push({id: 'L_ALL_wide', char: 'ALL', frame: 20, spec: spec({seaCast: SC({}), fleet: {cam: {on: 'crew', k: 0, up: 2, dist: 36, el: 22, yaw: 200, fov: 44, light: 'dusk', azOff: 55, turn: 0, id: 'L_ALL_wide', gate: {subjects: SLOTS.map((_, i) => i), rule: 'wide', n: 4}}}})});
+FR.push({id: 'L_ALL_wide', char: 'ALL', frame: 20, spec: spec({seaCast: SC({}), fleet: {cam: {on: 'crew', k: 0, up: 2, dist: 36, el: 22, yaw: 200, fov: 44, light: 'dusk', azOff: 55, turn: 0, id: 'L_ALL_wide', gate: {subjects: SLOTS.map((_, i) => i), rule: 'wide', n: 6}}}})});
 // B) SOURCES: every imported Creator Store model AS-IS (cast/searope.json SOURCES = its whole recipe, written by cast-remix.py), front + 3/4, through the fixture (?pack=0, strict)
 const CASTF = existsSync('cast/searope.json') ? JSON.parse(readFileSync('cast/searope.json', 'utf8')) : {CAST: {}, SOURCES: {}};
 const CF = Object.values(CASTF.SOURCES ?? {}).flatMap(e => [{n: e.n, r: e, view: 'body', angle: 0, tag: 'f'}, {n: e.n, r: e, view: 'body', angle: 40, tag: 'q'}]);

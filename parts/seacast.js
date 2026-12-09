@@ -21,7 +21,7 @@ export async function mountSeaCast(T, FX, SEA, spec, base) {
   const entryOf = id => (id === 'HERO' ? {...heroCastEntry(hero), ...(cfg.kit === 'store6' ? {kit: 'store6', rig: file.CAST?.HERO?.rig ?? 'r6genuine'} : {})} : file.CAST[id]);
   const captain = cfg.poses || cfg.lean ? await (await fetch(new URL('cast/captain.json', base))).json() : null;   // CAST-2 F: named captain poses (cfg.poses = {slot: poseName})
   // CAST-3 (opt-in cfg.open): a spot must be OPEN: a clear 3 x 3 stud footprint with nothing between the floor and 6.5 studs above it (no wheel, mast, wall, crate beside the figure)
-  const {openSpotGrid} = await import('./seagate.js'), openFits = (x, z, ry) => { const f = C.figFits(C.hero.md, x, z, ry); return f && (!cfg.open || openSpotGrid((xx, zz, y0, y1) => C.blocked(C.hero.md, xx, zz, y0, y1), f.x, f.y, f.z)) ? f : null; };
+  const {openSpotGrid} = await import('./seagate.js'), openFits = (x, z, ry) => { const f = C.figFits(C.hero.md, x, z, ry); return f && (!cfg.open || openSpotGrid((xx, zz, y0, y1) => C.blocked(C.hero.md, xx, zz, y0, y1), f.x, f.y, f.z, {top: 11})) ? f : null; };
   const place = pickSpots((u, v) => C.hero.md.xz(u, v), openFits, SLOTS.length); rep.spots = place.spots.length; rep.spacing = place.spacing; rep.candidates = place.candidates;
   if (place.spots.length < SLOTS.length) { rep.errors.push(`deck: only ${place.spots.length} of ${SLOTS.length} spots fit`); }
   // the stand-in crew of the hero deck goes away (their materials stay in crewMats; the figures are simply removed)
@@ -63,7 +63,11 @@ async function leanOnRail(T, C, rep, actors, L, captain) {
   for (let th = 20; th <= 120; th += 4) { pose(th); const H = hands(), err = Math.abs(H[0].tip.y - railW.y - .03); if (!best || err < best.err) best = {th, err}; }
   pose(best.th); let H = hands(); const mid = H[0].tip.clone().add(H[1].tip).multiplyScalar(.5), railTarget = C.hero.group.localToWorld(new T.Vector3(rail.x - side * .05, rail.y, rail.z)), mv = C.hero.group.worldToLocal(mid.clone()), tg = C.hero.group.worldToLocal(railTarget.clone());
   a.root.position.x += tg.x - mv.x; cr.x = a.root.position.x; H = hands();
-  const rc = new T.Raycaster(); rc.camera = C.camera; const gaps = H.map(h => { const o = h.tip.clone(); o.y += .35; rc.set(o, new T.Vector3(0, -1, 0)); rc.far = 1; const hit = rc.intersectObject(C.hero.group, true).find(q => q.object.isMesh && visChain(q.object) && !(() => { for (let p = q.object; p; p = p.parent) if (p === a.root) return true; return false; })()); return hit ? +(hit.distance - .35).toFixed(3) : null; });
+  const rc = new T.Raycaster(); rc.camera = C.camera;
+  const gapsOf = () => hands().map(h => { const o = h.tip.clone(); o.y += .35; rc.set(o, new T.Vector3(0, -1, 0)); rc.far = 1; const hit = rc.intersectObject(C.hero.group, true).find(q => q.object.isMesh && visChain(q.object) && !(() => { for (let p = q.object; p; p = p.parent) if (p === a.root) return true; return false; })()); return hit ? +(hit.distance - .35).toFixed(3) : null; });
+  const z0 = a.root.position.z; let bestZ = z0, bestW = 9; for (let dz = -2; dz <= 2.001; dz += .25) { a.root.position.z = z0 + dz; const g = gapsOf(), w = g.some(v => v == null) ? 9 : Math.max(...g.map(Math.abs)); if (w < bestW) { bestW = w; bestZ = z0 + dz; } }
+  a.root.position.z = bestZ; cr.z = bestZ; H = hands();
+  const gaps = gapsOf(), _unused = H.map(h => { const o = h.tip.clone(); o.y += .35; rc.set(o, new T.Vector3(0, -1, 0)); rc.far = 1; const hit = rc.intersectObject(C.hero.group, true).find(q => q.object.isMesh && visChain(q.object) && !(() => { for (let p = q.object; p; p = p.parent) if (p === a.root) return true; return false; })()); return hit ? +(hit.distance - .35).toFixed(3) : null; });
   rep.lean = {id, rail: {x: +rail.x.toFixed(2), y: +rail.y.toFixed(2), z: +rail.z.toFixed(2), u: rail.u, side}, shoulderDeg: best.th, angleErr: +best.err.toFixed(3), handGaps: gaps, pass: gaps.every(g => g != null && Math.abs(g) <= .3), rule: 'both hand tips within .3 stud of the rail top'};
   if (!rep.lean.pass) rep.errors.push('lean: hands do not touch the rail ' + JSON.stringify(gaps));
 }
