@@ -1,5 +1,5 @@
 {
- "slug": "sunset-giant-lookdev",
+ "slug": "sunset-giant-lookdev2",
  "fps": 24,
  "format": 6,
  "acting": 6,
@@ -11,9 +11,9 @@
  "cues": "engine/fixtures/acting6/cues.json",
  "post": "cine",
  "grade": "clear",
- "look4": "dusk",
- "look": "dawn",
- "note": "Sunset Giant look-dev A (turntable) + B (faces): giantStage dusk, giant scale 8.",
+ "look4": "blueHour",
+ "look": "blueHour",
+ "note": "Sunset Giant look-dev 2 A (turntable) + B (faces): giantStage blue hour, giant scale 8.",
  "location": "giantStage",
  "skyDist": 760,
  "cast": {},
@@ -25,9 +25,9 @@
    0
   ],
   "anim": "idle",
-  "t0": 0.4,
+  "t0": 1.2,
   "face": "neutral",
-  "snowFall": false
+  "standIn": true
  },
  "shots": [
   {
@@ -41,12 +41,12 @@
    "from": {
     "position": [
      0,
-     27,
-     112
+     24,
+     150
     ],
     "target": [
      0,
-     25,
+     23,
      0
     ],
     "fov": 34
@@ -54,12 +54,12 @@
    "to": {
     "position": [
      0,
-     27,
-     112
+     24,
+     150
     ],
     "target": [
      0,
-     25,
+     23,
      0
     ],
     "fov": 34
@@ -76,12 +76,12 @@
    "from": {
     "position": [
      0,
-     27,
-     112
+     24,
+     150
     ],
     "target": [
      0,
-     25,
+     23,
      0
     ],
     "fov": 34
@@ -89,12 +89,12 @@
    "to": {
     "position": [
      0,
-     27,
-     112
+     24,
+     150
     ],
     "target": [
      0,
-     25,
+     23,
      0
     ],
     "fov": 34
@@ -111,12 +111,12 @@
    "from": {
     "position": [
      0,
-     27,
-     112
+     24,
+     150
     ],
     "target": [
      0,
-     25,
+     23,
      0
     ],
     "fov": 34
@@ -124,12 +124,12 @@
    "to": {
     "position": [
      0,
-     27,
-     112
+     24,
+     150
     ],
     "target": [
      0,
-     25,
+     23,
      0
     ],
     "fov": 34
@@ -146,12 +146,12 @@
    "from": {
     "position": [
      0,
-     27,
-     112
+     24,
+     150
     ],
     "target": [
      0,
-     25,
+     23,
      0
     ],
     "fov": 34
@@ -159,12 +159,12 @@
    "to": {
     "position": [
      0,
-     27,
-     112
+     24,
+     150
     ],
     "target": [
      0,
-     25,
+     23,
      0
     ],
     "fov": 34
@@ -174,33 +174,33 @@
    "id": "B1-neutral",
    "frames": 24,
    "duration": 1,
-   "size": "cu",
+   "size": "ws",
    "mood": "awe",
    "move": "static-drift",
    "angle": "eye",
    "from": {
     "position": [
-     -1.2,
-     38.6,
-     45
+     12,
+     28.5,
+     72
     ],
     "target": [
-     -3.4,
-     37,
-     13
+     0,
+     30.2,
+     17.7
     ],
     "fov": 30
    },
    "to": {
     "position": [
-     -1.2,
-     38.6,
-     45
+     12,
+     28.5,
+     72
     ],
     "target": [
-     -3.4,
-     37,
-     13
+     0,
+     30.2,
+     17.7
     ],
     "fov": 30
    }
@@ -209,68 +209,68 @@
    "id": "B2-tired",
    "frames": 24,
    "duration": 1,
-   "size": "cu",
+   "size": "ws",
    "mood": "awe",
    "move": "static-drift",
    "angle": "eye",
    "from": {
     "position": [
-     -1.2,
-     38.6,
-     45
+     12,
+     28.5,
+     72
     ],
     "target": [
-     -3.4,
-     37,
-     13
+     0,
+     30.2,
+     17.7
     ],
     "fov": 30
    },
    "to": {
     "position": [
-     -1.2,
-     38.6,
-     45
+     12,
+     28.5,
+     72
     ],
     "target": [
-     -3.4,
-     37,
-     13
+     0,
+     30.2,
+     17.7
     ],
     "fov": 30
    }
   },
   {
-   "id": "B3-smile",
+   "id": "B3-kind",
    "frames": 24,
    "duration": 1,
-   "size": "cu",
+   "size": "ws",
    "mood": "awe",
    "move": "static-drift",
    "angle": "eye",
    "from": {
     "position": [
-     -1.2,
-     38.6,
-     45
+     12,
+     28.5,
+     72
     ],
     "target": [
-     -3.4,
-     37,
-     13
+     0,
+     30.2,
+     17.7
     ],
     "fov": 30
    },
    "to": {
     "position": [
-     -1.2,
-     38.6,
-     45
+     12,
+     28.5,
+     72
     ],
     "target": [
-     -3.4,
-     37,
-     13
+     0,
+     30.2,
+     17.7
     ],
     "fov": 30
    }
@@ -314,13 +314,13 @@
    ],
    [
     6.01,
-    "smile"
+    "kind"
    ]
   ],
   "giantT": [
    [
     0,
-    0.4
+    1.2
    ]
   ]
  }

@@ -153,10 +153,10 @@
    30
   ],
   "dir": 2.0944,
-  "rows": 8,
+  "rows": 6,
   "from": 8,
   "step": 12,
-  "rise": 9,
+  "rise": 3.6,
   "span": 170,
   "density": 1.6,
   "roofs": "slate",
@@ -172,7 +172,7 @@
   "dir": 2.0944,
   "from": 8,
   "step": 12,
-  "rise": 9
+  "rise": 3.6
  },
  "mountain": {
   "at": [

@@ -14,72 +14,93 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? proces
 const OUT = arg('--out', 'renders/sunset-giant'), ONLY = arg('--only', null)?.split(','), DIR = 'stories/sunset-game/lookdev';
 mkdirSync(OUT, {recursive: true}); mkdirSync(DIR, {recursive: true}); mkdirSync('review/sunset-giant', {recursive: true});
 
-const base = {slug: 'sunset-giant-lookdev', fps: 24, format: 6, acting: 6, rig: 'r6', twos: false, faceLife: true, labels: false, world: 'stories/sunset-game/world.js',
-  cues: 'engine/fixtures/acting6/cues.json', post: 'cine', grade: 'clear', look4: 'dusk', look: 'dawn'};
+const STANDIN = process.argv.includes('--standin');   // LOCAL CODE TESTS ONLY (LESSONS 5): procedural granite + pines; the sheet refuses these tiles
+const base = {slug: 'sunset-giant-lookdev2', fps: 24, format: 6, acting: 6, rig: 'r6', twos: false, faceLife: true, labels: false, world: 'stories/sunset-game/world.js',
+  cues: 'engine/fixtures/acting6/cues.json', post: 'cine', grade: 'clear', look4: 'blueHour', look: 'blueHour'};
 const cam = (position, target, fov) => ({from: {position, target, fov}, to: {position, target, fov}});
 const shot = (id, c, extra = {}) => ({id, frames: 24, duration: 1, size: 'ws', mood: 'awe', move: 'static-drift', angle: 'eye', ...c, ...extra});
 
-// A + B: the stage (open snowy ground), giant 8 studs per model unit (≈ 50 studs tall), turntable by giantYaw, faces by giantFace
+// A + B: the stage (open snowy ground) at BLUE HOUR, giant 8 studs per model unit (≈ 48 studs to the peak tops), turntable by giantYaw, faces by giantFace
+// (eye ≈ model (0, 3.86, 2.21) in the hunched pose → world (0, 32.5, 17.7) at scale 8; B = a 3/4-front close-up from a little below)
 const S = 8, TT = [['A1-front', 0], ['A2-34', 40], ['A3-side', 90], ['A4-back', 180]];
-const stage = {...base, note: 'Sunset Giant look-dev A (turntable) + B (faces): giantStage dusk, giant scale 8.', location: 'giantStage', skyDist: 760, cast: {},
-  giant: {scale: S, at: [0, 0, 0], anim: 'idle', t0: .4, face: 'neutral', snowFall: false},
-  shots: [...TT.map(([id]) => shot(id, cam([0, 27, 112], [0, 25, 0], 34))),
-    ...['B1-neutral', 'B2-tired', 'B3-smile'].map(id => shot(id, cam([-1.2, 38.6, 45], [-3.4, 37.0, 13], 30), {size: 'cu'}))],
-  worldState: {giantYaw: [...TT.map(([, y], i) => [i + .01, y]), [4.01, 0]], giantFace: [[0, 'neutral'], [4.01, 'neutral'], [5.01, 'tired'], [6.01, 'smile']], giantT: [[0, .4]]}};
+const stage = {...base, note: 'Sunset Giant look-dev 2 A (turntable) + B (faces): giantStage blue hour, giant scale 8.', location: 'giantStage', skyDist: 760, cast: {},
+  giant: {scale: S, at: [0, 0, 0], anim: 'idle', t0: 1.2, face: 'neutral'},
+  shots: [...TT.map(([id]) => shot(id, cam([0, 24, 150], [0, 23, 0], 34))),
+    ...['B1-neutral', 'B2-tired', 'B3-kind'].map(id => shot(id, cam([12, 28.5, 72], [0, 30.2, 17.7], 30), {size: 'ws'}))],
+  worldState: {giantYaw: [...TT.map(([, y], i) => [i + .01, y]), [4.01, 0]], giantFace: [[0, 'neutral'], [4.01, 'neutral'], [5.01, 'tired'], [6.01, 'kind']], giantT: [[0, 1.2]]}};
 
-// C: FRAME 0 — festival plaza at dusk, lantern strings, the giant RISING behind the snowy ridge (backlit by the low sun), 3 kids frozen
-// mid-run in clear ice blocks, the hero foreground right.
-// staged in festivalPlaza's own coordinates (camera south of the maypole, looking up the establish axis), then rotated into sunsetPlaza
-const C0 = [10, 3.2, 50], F0 = [-.026, -1], R0 = [1, -.026], o3 = (d, o) => [C0[0] + F0[0] * d + R0[0] * o, 0, C0[2] + F0[1] * d + R0[1] * o];
-const W3 = p => { const [x, z] = rot([p[0], p[2]]); return [x, p[1], z]; }, CAM = W3(C0), FW = rot(F0);
-const at = (d, o) => W3(o3(d, o)), STREET = W3([0, 0, 6]), PEAK = W3([0, 200, -270]);
-const yawTo = (from, to) => +(Math.atan2(to[0] - from[0], to[2] - from[2]) * 180 / Math.PI).toFixed(1);   // actor rotation.y: rest faces +z
+// C: FRAME 0 — camera LOW in the snowy festival plaza looking UP; the Giant RISING behind the ridge ~1000 studs out, hands gripping two
+// ridge peaks, snow sheets avalanching off its shoulders, eyes just opened; it fills the top half of the frame. Staged in festivalPlaza's own
+// coordinates (camera south of the maypole, looking up the establish axis), rotated into sunsetPlaza. The location's titanCave mountain is
+// moved INTO the ridge line (world opt-in giant.locationMountain). Kids frozen mid-run in chunky ice; the hero back-3/4, midground right.
+const C0 = [+(arg('--cx', 22)), 2.2, 50], F0 = [-.026, -1], R0 = [1, -.026], o3 = (d, o, y = 0) => [C0[0] + F0[0] * d + R0[0] * o, y, C0[2] + F0[1] * d + R0[1] * o];
+const W3 = p => { const [x, z] = rot([p[0], p[2]]); return [+x.toFixed(2), p[1], +z.toFixed(2)]; }, CAM = W3(C0);
+const at = (d, o, y = 0) => W3(o3(d, o, y)), STREET = W3([0, 0, 6]);
+const yawTo = (from, to) => +(Math.atan2(to[0] - from[0], to[2] - from[2]) * 180 / Math.PI).toFixed(1);   // rotation.y that turns +z toward `to`
 const off = p => [+(p[0] - STREET[0]).toFixed(2), 0, +(p[2] - STREET[2]).toFixed(2)];
-const kidAt = [[at(17, -3.5), 'LEAD'], [at(23, 1.5), 'LITTLE'], [at(29, -6.5), 'LEAD']], heroAt = at(10.5, 3.3);
-const kids = kidAt.map(([p, tr], i) => ['kid' + i, tr, p, +(yawTo(p, CAM) + (i - 1) * 25).toFixed(1)]);   // running away from the giant, toward camera
-const heroYaw = (() => { const toCam = yawTo(heroAt, CAM), toG = yawTo(heroAt, PEAK); let d = toG - toCam; while (d > 180) d -= 360; while (d < -180) d += 360; return +(toCam + d * .3).toFixed(1); })();
-const target = [+(CAM[0] + FW[0] * 100).toFixed(1), +(CAM[1] + 100 * Math.tan(12 * Math.PI / 180)).toFixed(1), +(CAM[2] + FW[1] * 100).toFixed(1)];
-// a jagged RIDGE (library titan peaks) every 40 studs across the giant's shoulders: saddles ≈ 160, so only head + shoulders clear it
-const RIDGE = [-200, -160, -120, -80, -40, 40, 80, 120, 160, 200].map((side, i) => ({side, back: (i % 3) * 6 - 6, r: 150, h: Math.round(200 - Math.abs(side) * .12 - (i % 2) * 12), seed: 30 + i}));
-// giant root BEHIND the mountain centre (its face is 1.72 model units forward of the root); LIFT so its shoulder line sits on the ridge line as
-// the camera sees it (a nearer ridge hides more of a farther giant): apparent ridge height at the shoulder's distance, + 6
-const MTN = W3([0, 0, -270]), BEHIND = 190, TW = [-MTN[0], -MTN[2]].map(v => v / Math.hypot(MTN[0], MTN[2])), ROOT = [MTN[0] - TW[0] * BEHIND, MTN[2] - TW[1] * BEHIND];
-const dR = Math.hypot(MTN[0] - CAM[0], MTN[2] - CAM[2]), dS = Math.hypot(ROOT[0] + TW[0] * 25 - CAM[0], ROOT[1] + TW[1] * 25 - CAM[2]), RIDGE_H = 196, APPARENT = CAM[1] + (RIDGE_H - CAM[1]) * dS / dR, LIFT = Math.round(APPARENT - 200 - 22);   // ridge cuts at the upper chest (beard tips hidden)
-const frame0 = {...base, note: 'Sunset Giant look-dev C: FRAME 0 still (sunsetPlaza dusk): the giant rises behind the snowy ridge into the low sun; 3 kids frozen mid-run in ice; the hero foreground right.', location: 'sunsetPlaza', skyDist: 760,
+const tan = d => Math.tan(d * Math.PI / 180);
+const PITCH = 13, FOV = 60, DG = +(arg('--dg', 760)), E_TOP = +(arg('--etop', 34)), E_RIDGE = +(arg('--eridge', 17.5)), CUT = +(arg('--cut', 3.0)), TOP = 6.0;   // degrees above horizontal; model y of the ridge cut / peak tops
+const GS_ = +((tan(E_TOP) - tan(E_RIDGE)) * DG / (TOP - CUT)).toFixed(2), GY = +(C0[1] + DG * tan(E_TOP) - TOP * GS_).toFixed(1);   // giant scale + root height
+const GROOT = at(DG, 0), RIDGE_D = +(arg('--dr', 520)), ridgeH = d => C0[1] + d * tan(E_RIDGE);   // ridge peak height so its top sits on the E_RIDGE line
+const RIDGE = [-1.25, -.9, -.55, -.2, .2, .55, .9, 1.25].map((u, i) => { const lat = u * RIDGE_D * tan(18), d = RIDGE_D + (i % 3 - 1) * 40, h = Math.round(ridgeH(d) * (1 + ((i * 37) % 7 - 3) * .03)); const p = at(d, lat); return {at: [p[0], p[2]], r: Math.round(h * .95), h, seed: 30 + i}; });
+const LMTN = at(RIDGE_D + 40, -.05 * RIDGE_D), LMH = ridgeH(RIDGE_D + 60) * 1.04;
+const kidAt = [[at(16, -3.6), 'LEAD'], [at(21, 0.6), 'LITTLE'], [at(27, -7.0), 'LEAD']], heroAt = at(27, 6.2);
+const kids = kidAt.map(([p, tr], i) => ['kid' + i, tr, p, +(yawTo(p, CAM) + (i - 1) * 18).toFixed(1)]);   // running away from the giant, toward camera
+const heroYaw = +(yawTo(heroAt, GROOT) - 32).toFixed(1);   // back-3/4: faces the giant, turned a little toward the camera side
+const target = at(100, 0, +(C0[1] + 100 * tan(PITCH)).toFixed(1));
+const frame0 = {...base, note: 'Sunset Giant look-dev 2 C: FRAME 0 (sunsetPlaza, blue hour): low plaza camera looking up; the stone Giant rises behind the snowy ridge gripping two peaks, snow sheets slide off its shoulders, eyes just opened; kids frozen mid-run in chunky ice; the hero back-3/4 midground right.', location: 'sunsetPlaza', skyDist: 890,
   cast: {...Object.fromEntries(kids.map(([n, tr, p, yaw]) => [n, {style: 'v5', troupe: tr, at: 'street', offset: off(p), yaw, keys: [[0, 'run']], face: 'shock'}])),
     hero: {style: 'v5', troupe: 'HERO', at: 'street', offset: off(heroAt), yaw: heroYaw, keys: [[0, 'idle']], face: 'shock'}},
-  giant: {rise: true, behind: BEHIND, lift: LIFT, anim: 'idle', t0: 1.2, face: 'neutral', slide: {n: 700, size: 26, spread: .45}, snowFallN: 600, snowFallSize: 14, fog: false,
-    ridge: RIDGE,
+  giant: {standIn: STANDIN || undefined, place: {at: [GROOT[0], GROOT[2]], y: GY, yaw: yawTo(GROOT, CAM), scale: GS_, aimEyesAt: [CAM[0], CAM[2]]}, anim: 'idle', t0: 1.2, face: 'neutral', pose: {headPitch: -2, armScale: 1.0},
+    grip: {L: [2.25, 2.45, 2.2], R: [-2.25, 2.45, 2.2], pole: [4.5, 4.5, -.5], curl: 35}, gripPeaks: {r: 0.0, sink: .15, dx: 0},
+    ridge: RIDGE, locationMountain: {at: [LMTN[0], LMTN[2]], h: +LMH.toFixed(1)},
+    avalanche: {seed: 7, period: 8, billows: 9, sheets: [
+      {peak: 0, at: [1.45, 5.2, .55], dir: [.38, -.5, .78], side: [.9, 0, -.45], len: 2.8, w: .6, slide: .5, puff: .6, phase: .62},
+      {peak: 0, at: [.95, 5.7, .35], dir: [.15, -.55, .82], side: [1, 0, -.2], len: 2.3, w: .45, slide: .6, puff: .45, phase: .35},
+      {peak: 2, at: [-1.45, 5.2, .55], dir: [-.38, -.5, .78], side: [.9, 0, .45], len: 2.6, w: .55, slide: .5, puff: .55, phase: .74},
+      {peak: 2, at: [-.95, 5.7, .35], dir: [-.15, -.55, .82], side: [1, 0, .2], len: 2.1, w: .42, slide: .6, puff: .42, phase: .2}]},
+    birds: {n: 8, at: at(240, -15, +(C0[1] + 240 * tan(39)).toFixed(1)), dir: [R0[0], 0, R0[1]], span: 45, size: 6.5, seed: 3, speed: 9, color: '#18202e'},
     iceBlocks: kids.map(([, , p, yaw]) => ({at: p, yaw}))},
-  shots: [shot('C-frame0', cam(CAM, target, 62), {size: 'xw'})]};
+  worldState: {giantT: [[0, 1.2]]},
+  shots: [shot('C-frame0', cam(CAM, target, FOV), {size: 'ws'})]};
+{ const [dx, dz] = rot([R0[0], R0[1]]); frame0.giant.birds.dir = [dx, 0, dz]; }
+frame0.giant.gripPeaks.r = Math.round(GS_ * 1.3);
 writeFileSync(`${DIR}/stage.json`, JSON.stringify(stage, null, 1)); writeFileSync(`${DIR}/frame0.json`, JSON.stringify(frame0, null, 1));
+if (STANDIN) stage.giant.standIn = true;
+if (STANDIN) writeFileSync(`${DIR}/stage.json`, JSON.stringify(stage, null, 1));
+console.log('frame0: giant scale', GS_, 'root y', GY, 'dist', DG, 'ridge d', RIDGE_D, 'ridge h', RIDGE.map(r => r.h).join(','));
 
 const TILES = [...stage.shots.map((s, i) => ({spec: `${DIR}/stage.json`, id: s.id, frame: i * 24 + 12, W: 540, H: 960, subject: ['iceGiant']})),
-  {spec: `${DIR}/frame0.json`, id: 'C-frame0', frame: 12, W: 1080, H: 1920, subject: ['iceGiant', 'cast:hero'], above: Math.round(APPARENT + 4)}].filter(t => !ONLY || ONLY.includes(t.id) || ONLY.includes(t.id[0]));
+  {spec: `${DIR}/frame0.json`, id: 'C-frame0', frame: 12, W: 1080, H: 1920, subject: ['iceGiant', 'cast:hero'], giantOnly: ['iceGiant']}].filter(t => !ONLY || ONLY.includes(t.id) || ONLY.includes(t.id[0]));
 
 const server = await startServer(process.cwd()), browser = await launch(), gates = {}; let page = null, cur = null;
 try { for (const t of TILES) {
     if (t.spec !== cur) { await page?.close(); page = await browser.newPage(); const errs = []; page.on('pageerror', e => { errs.push(String(e).slice(0, 300)); if (process.env.IG_DEBUG) console.log('pageerror:', String(e).slice(0, 400)); }); page.on('console', m => { if (process.env.IG_DEBUG) console.log('console:', m.text().slice(0, 300)); });
-      await page.goto(`${server.url}/engine/episode.html?spec=${encodeURIComponent(t.spec)}&aa=1`); await page.waitForFunction(() => window.__episode, null, {timeout: +(process.env.IG_WAIT ?? 300000)}).catch(e => { throw Error(errs.join('\n') || e.message); }); cur = t.spec; }
-    const r = await page.evaluate(async ([f, W, H, subject, above]) => { const E = window.__episode; E.renderFrame(f, W, H); const url = E.debug.renderer.domElement.toDataURL('image/png');
+      await page.goto(`${server.url}/engine/episode.html?spec=${encodeURIComponent(t.spec)}&aa=1${STANDIN ? '&standin=1' : ''}`); await page.waitForFunction(() => window.__episode, null, {timeout: +(process.env.IG_WAIT ?? 300000)}).catch(e => { throw Error(errs.join('\n') || e.message); }); cur = t.spec; }
+    const r = await page.evaluate(async ([f, W, H, subject, giantOnly]) => { const E = window.__episode; E.renderFrame(f, W, H); const url = E.debug.renderer.domElement.toDataURL('image/png');
       const {scene, renderer, camera} = E.debug, T = await import('three');
-      const isSub = o => { for (let p = o; p; p = p.parent) { if (subject.includes(p.name)) return true; if (p.userData?.castName && subject.includes('cast:' + p.userData.castName)) return true; } return false; };
-      // cast roots: episode actors carry their name somewhere up the chain; fall back to the hero group named like the cast key
+      const inSet = (o, set) => { for (let p = o; p; p = p.parent) { if (set.includes(p.name)) return true; if (p.userData?.castName && set.includes('cast:' + p.userData.castName)) return true; } return false; };
       const heroRoot = subject.includes('cast:hero') ? (() => { let h = null; scene.traverse(o => { if (!h && (o.name === 'hero' || o.userData?.cast === 'hero' || o.userData?.name === 'hero')) h = o; }); return h; })() : null;
-      const sub = o => isSub(o) || (heroRoot && (() => { for (let p = o; p; p = p.parent) if (p === heroRoot) return true; return false; })());
+      const under = (o, r) => { for (let p = o; p; p = p.parent) if (p === r) return true; return false; };
+      const isRidge = o => { for (let p = o; p; p = p.parent) if (['mountain', 'ridgeMountain', 'gripPeak', 'titanMountain'].includes(p.name)) return true; return false; };
       const rt = new T.WebGLRenderTarget(W / 4, H / 4), w = W / 4, h = H / 4, px = new Uint8Array(w * h * 4), white = new T.MeshBasicMaterial({color: '#ffffff'}), black = new T.MeshBasicMaterial({color: '#000000'});
-      const pass = (hideOthers) => { const saved = []; scene.traverse(o => { if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite)) return; saved.push([o, o.material, o.visible]);
-          if (o.isPoints || o.isLine || o.isSprite || (o.material?.transparent && !sub(o))) { o.visible = false; return; } if (sub(o)) o.material = white; else if (hideOthers) o.visible = false; else o.material = black; });
+      // mode 'all': subject white, every other opaque thing black (depth occluders); 'alone': subject only; 'ridge': subject + the ridge/mountains as occluders
+      const pass = (sub, mode) => { const saved = []; scene.traverse(o => { if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite)) return; saved.push([o, o.material, o.visible]);
+          if (o.isPoints || o.isLine || o.isSprite || (o.material?.transparent && !sub(o))) { o.visible = false; return; } if (sub(o)) o.material = white; else if (mode === 'all' || (mode === 'ridge' && isRidge(o))) o.material = black; else o.visible = false; });
         const bg = scene.background, fog = scene.fog; scene.background = new T.Color('#000'); scene.fog = null; renderer.setRenderTarget(rt); renderer.clear(); renderer.render(scene, camera); renderer.readRenderTargetPixels(rt, 0, 0, w, h, px); renderer.setRenderTarget(null);
         scene.background = bg; scene.fog = fog; for (const [o, m, v] of saved) { o.material = m; o.visible = v; } let n = 0; for (let i = 0; i < w * h; i++) if (px[i * 4] > 127) n++; return n; };
-      const vis = pass(false), sil = pass(true);
-      let aboveRidge = null; if (above !== null) { const plane = new T.Plane(new T.Vector3(0, 1, 0), -above), wasClip = renderer.localClippingEnabled; renderer.localClippingEnabled = true; white.clippingPlanes = [plane];   // the giant's part above the ridge line (y > above) vs the hero kept whole
-        const keepHero = sub; const v2 = pass(false), s2 = pass(true); white.clippingPlanes = null; renderer.localClippingEnabled = wasClip; aboveRidge = {share: v2 / (w * h), unoccluded: s2 ? v2 / s2 : 0}; }
-      const ray = new T.Raycaster(), dirs = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1],[1,1,1],[1,1,-1],[1,-1,1],[1,-1,-1],[-1,1,1],[-1,1,-1],[-1,-1,1],[-1,-1,-1]]; let clr = Infinity;
+      const subAll = o => inSet(o, subject) || (heroRoot && under(o, heroRoot));
+      const vis = pass(subAll, 'all'), sil = pass(subAll, 'alone');
+      let aboveRidge = null; if (giantOnly) { const sg = o => inSet(o, giantOnly), v = pass(sg, 'all'), rr = pass(sg, 'ridge'), al = pass(sg, 'alone'); aboveRidge = {share: v / (w * h), unoccluded: rr ? v / rr : 0, ofWhole: al ? rr / al : 0}; }
+      const ray = new T.Raycaster(); ray.camera = camera; const dirs = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1],[1,1,1],[1,1,-1],[1,-1,1],[1,-1,-1],[-1,1,1],[-1,1,-1],[-1,-1,1],[-1,-1,-1]]; let clr = Infinity;
       for (const d of dirs) { ray.set(camera.position, new T.Vector3(...d).normalize()); ray.far = 50; const hit = ray.intersectObjects(scene.children, true).find(x => x.object.isMesh && x.object.visible && !x.object.material?.transparent); if (hit) clr = Math.min(clr, hit.distance); }
-      rt.dispose(); const cd = camera.getWorldDirection(new T.Vector3()); return {cam: camera.position.toArray().map(v => +v.toFixed(2)), dir: cd.toArray().map(v => +v.toFixed(2)), fov: camera.fov, url, aboveRidge, share: vis / (w * h), unoccluded: sil ? vis / sil : 0, clearance: clr, heroFound: !!heroRoot, eye: window.__sunset?.giant.eyeWorld().toArray().map(v => +v.toFixed(2)) ?? null}; }, [t.frame, t.W, t.H, t.subject, t.above ?? null]);
+      rt.dispose(); const cd = camera.getWorldDirection(new T.Vector3()); const S = window.__sunset;
+      return {cam: camera.position.toArray().map(v => +v.toFixed(2)), dir: cd.toArray().map(v => +v.toFixed(2)), fov: camera.fov, url, aboveRidge, share: vis / (w * h), unoccluded: sil ? vis / sil : 0, clearance: clr, heroFound: !!heroRoot,
+        standIn: !!S?.standIn, eye: S?.giant.eyeWorld().toArray().map(v => +v.toFixed(1)) ?? null, eyeNdc: S ? S.giant.eyeWorld().project(camera).toArray().slice(0, 2).map(v => +v.toFixed(3)) : null}; }, [t.frame, t.W, t.H, t.subject, t.giantOnly ?? null]);
     writeFileSync(`${OUT}/${t.id}.png`, Buffer.from(r.url.split(',')[1], 'base64')); delete r.url;
-    const min = t.id.startsWith('C') ? .08 : .25; r.pass = {share: r.share >= min, unoccluded: (r.aboveRidge?.unoccluded ?? r.unoccluded) >= .9, clearance: r.clearance >= 2}; if (r.aboveRidge) r.note = 'C: the giant rises behind the ridge by design; unoccluded is judged on its part above the ridge line (y > 196) + the hero; full-body figure kept as `unoccluded`'; r.minShare = min; gates[t.id] = r; console.log(t.id, JSON.stringify(r)); } }
+    const min = t.id.startsWith('C') ? .08 : .25; r.pass = {share: r.share >= min, unoccluded: (r.aboveRidge?.unoccluded ?? r.unoccluded) >= .9, clearance: r.clearance >= 2, ...(r.aboveRidge ? {aboveRidge20: r.aboveRidge.share >= .2} : {}), realAssets: !r.standIn};
+    if (r.aboveRidge) r.note = 'C: aboveRidge.share = the Giant\'s visible pixels (depth-tested against everything: the ridge hides the rest) / frame (gate >= 0.20); aboveRidge.unoccluded = visible / Giant-with-only-the-ridge-as-occluder (foreground occlusion, gate >= 0.9)';
+    r.minShare = min; gates[t.id] = r; console.log(t.id, JSON.stringify(r)); } }
 finally { await browser.close(); await server.close(); }
-const prev = (() => { try { return JSON.parse(readFileSync('review/sunset-giant/gates.json', 'utf8')); } catch { return {}; } })();
-writeFileSync('review/sunset-giant/gates.json', JSON.stringify({...prev, ...gates}, null, 1));
+const GATES = arg('--gates', 'review/sunset-giant/gates2.json'), prev = (() => { try { return JSON.parse(readFileSync(GATES, 'utf8')); } catch { return {}; } })();
+writeFileSync(GATES, JSON.stringify({...prev, ...gates}, null, 1));

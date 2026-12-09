@@ -15,8 +15,8 @@ if (process.argv[1]?.endsWith('sunset-location.js')) {
   L.streets = F.streets.map(s => ({...s, path: s.path.map(p => rot(p))}));
   L.houses = F.houses.map(h => ({...h, at: r3(h.at), rotY: +((h.rotY ?? 0) - PHI).toFixed(4)}));
   L.rows = F.rows.map(r => ({...r, line: r.line.map(p => rot(p))}));
-  L.terraces = {...F.terraces, centre: rot(F.terraces.centre), dir: rotDir(F.terraces.dir ?? 0)};
-  L.hill = {...F.hill, centre: rot(F.hill.centre), dir: rotDir(F.hill.dir ?? 0)};
+  L.terraces = {...F.terraces, centre: rot(F.terraces.centre), dir: rotDir(F.terraces.dir ?? 0), rows: 6, rise: 3.6};   // look-dev 2: a lower hillside town so the ridge + the Giant's hands clear the rooftops
+  L.hill = {...F.hill, centre: rot(F.hill.centre), dir: rotDir(F.hill.dir ?? 0), rise: 3.6};
   L.mountain = {at: r3([0, 0, -270]), r: 120, h: 200, seed: 11};
   L.props = F.props.map(p => ({...p, at: r3(p.at), rotY: +((p.rotY ?? 0) - PHI).toFixed(4)}));
   L.lanternStrings = F.lanternStrings.map(s => ({...s, from: r3(s.from), to: r3(s.to)}));

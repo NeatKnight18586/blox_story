@@ -87,8 +87,9 @@ export function buildIceGiant({P, gltf, tex, pine, standIn}, {M = null} = {}) {
 
   // HEAD: chamfered blocks (cheeks on their own bones for the smile lift)
   const cheeks = [];
-  for (const b of H.blocks) { if (b.bone) { let cb = bones[b.bone]; if (!cb) { cb = bone(face, b.bone, b.at); cb.userData.at = b.at; cb.userData.side = b.at[0] > 0 ? 1 : -1; cheeks.push(cb); } place(cb, blockGeo(b.size, b.seed), stoneM, b.at, b.rot, cb.userData.at); } else place(face, b.wedge ? wedgeGeo(b.size, b.seed) : blockGeo(b.size, b.seed), stoneM, b.at, b.rot); }
+  for (const b of H.blocks) { if (b.bone) { let cb = bones[b.bone]; if (!cb) { cb = bone(face, b.bone, b.at); cb.userData.at = b.at; cb.userData.side = b.at[0] > 0 ? 1 : -1; cheeks.push(cb); } place(cb, blockGeo(b.size, b.seed, {chamfer: b.chamfer ?? .26, jitter: b.jitter ?? .16}), stoneM, b.at, b.rot, cb.userData.at); } else place(face, b.wedge ? wedgeGeo(b.size, b.seed) : blockGeo(b.size, b.seed, {chamfer: b.chamfer ?? .26, jitter: b.jitter ?? .16}), stoneM, b.at, b.rot); }
   place(face, new T.BoxGeometry(...H.recess.size), darkM, H.recess.at, [0, 0, 0], [0, 0, 0], 'giantRecess');
+  if (H.crown) place(face, peakGeo(H.crown), stoneM, H.crown.at, [H.crown.lean[0], 0, H.crown.lean[1]], [0, 0, 0], 'giantCrown');   // a rocky ridge on the crown (no flat box top)
   // BROW LEDGE: two heavy slabs, each pivoting at its BACK edge (front droops = sag), outer ends tilted down
   const brows = {}; for (const s of [1, -1]) { const B = H.brow, piv = [s * B.half, B.at[0], B.pivotZ], b = bone(face, s > 0 ? 'brow.L' : 'brow.R', piv);
     place(b, blockGeo(B.size, B.seed + (s > 0 ? 0 : 1), {chamfer: .22}), stoneM, [s * B.half, B.at[0], B.at[1]], [0, 0, -s * B.tilt], piv, 'giantBrow'); brows[s] = b; }
@@ -142,7 +143,9 @@ export function buildIceGiant({P, gltf, tex, pine, standIn}, {M = null} = {}) {
 
   // animation: one AnimationMixer, ONE clip at a time, time set absolutely (stateless in t); the hunch + grip are layered on top
   const bind0 = []; model.traverse(o => { if (o.isBone) bind0.push([o, o.position.clone(), o.quaternion.clone(), o.scale.clone()]); });   // restored before every pose (the clip may not key every bone)
-  const mixer = new T.AnimationMixer(model), actions = Object.fromEntries(P.anims.map(n => [n, mixer.clipAction(gltf.animations.find(a => a.name === n))])); let cur = null;
+  // clips sampled DIRECTLY (interpolant.evaluate(t) per track → bone): stateless in t (an AnimationMixer skips unchanged values, which a reset to bind would lose)
+  const clips = Object.fromEntries(P.anims.map(n => { const c = gltf.animations.find(a => a.name === n); return [n, c.tracks.map(tr => { const pn = T.PropertyBinding.parseTrackName(tr.name), node = T.PropertyBinding.findNode(model, pn.nodeName); return node ? {node, prop: pn.propertyName, it: tr.createInterpolant(), dur: c.duration} : null; }).filter(Boolean)]; }));
+  const sample = (anim, t) => { for (const {node, prop, it, dur} of clips[anim]) { const v = it.evaluate(((t % dur) + dur) % dur); if (prop === 'quaternion') node.quaternion.fromArray(v).normalize(); else if (prop === 'position') node.position.fromArray(v); else if (prop === 'scale') node.scale.fromArray(v); } };
   const box0 = new T.Box3().setFromObject(body), riseFrom = bones['shoulder.L'].getWorldPosition(new T.Vector3()).y / (root.scale.y || 1) - P.rise.fromDrop;
   const q = new T.Quaternion(), qa = new T.Quaternion(), qp = new T.Quaternion(), qm = new T.Quaternion();
   function rotateWorld(b, axis, ang) { model.getWorldQuaternion(qm); b.parent.getWorldQuaternion(qp); b.getWorldQuaternion(q); qa.setFromAxisAngle(new T.Vector3(...axis).applyQuaternion(qm), ang); b.quaternion.copy(qp.invert().multiply(qa).multiply(q)); }   // axis in MODEL space
@@ -170,10 +173,9 @@ export function buildIceGiant({P, gltf, tex, pine, standIn}, {M = null} = {}) {
     for (const c of cheeks) { c.position.copy(c.userData.base); c.position.y += f.cheek; c.rotation.set(0, 0, c.userData.side * f.smile * P.smile.cheekRot * D2R); }
     mouthM.color.set(f.mouth).multiplyScalar(f.mouthK); }
   function setState({anim = 'idle', t = 0, face: f = 'neutral', grip: G = null} = {}) {
-    if (!actions[anim]) throw Error('ice giant: no clip ' + anim + ' (idle | walk | flinch only)');
-    if (cur !== anim) { mixer.stopAllAction(); actions[anim].play(); cur = anim; }
+    if (!clips[anim]) throw Error('ice giant: no clip ' + anim + ' (idle | walk | flinch only)');
     for (const [o, p, qq, sc] of bind0) { o.position.copy(p); o.quaternion.copy(qq); o.scale.copy(sc); }
-    mixer.setTime(t); root.updateMatrixWorld(true); hunch(); if (G) grip(G);
+    sample(anim, t); root.updateMatrixWorld(true); hunch(); if (G) grip(G);
     setFace(typeof f === 'string' ? P.faces[f === 'smile' ? 'kind' : f] : f); root.updateMatrixWorld(true); }
   setState();
   const eyeWorld = () => eyes[0].getWorldPosition(new T.Vector3()).add(eyes[1].getWorldPosition(new T.Vector3())).multiplyScalar(.5);
@@ -204,7 +206,9 @@ export function createAvalanche(g, {sheets = [], seed = 7, period = 7, billows =
     const pf = Array.from({length: billows}, () => { const sp = new T.Sprite(new T.SpriteMaterial({map: puff, color: '#e8eef8', transparent: true, depthWrite: false, opacity: .5})); sp.name = 'avalanchePuff'; grp.add(sp); return {sp, a: R(), b: R(), c: R()}; });
     return {s, geo, m, pf, ph: s.phase ?? R()}; });
   const v = new T.Vector3();
-  function update(t) { for (const {s, geo, pf, ph} of list) { const u = ((t / (s.period ?? period) + ph) % 1 + 1) % 1, p = geo.attributes.position, L = s.len * (.55 + .45 * u), o = new T.Vector3(...s.at), d = new T.Vector3(...s.dir).normalize(), side = new T.Vector3(...(s.side ?? [1, 0, 0])).normalize();
+  const anchorOf = s => { if (s.peak === undefined) return new T.Vector3(...s.at); const sp = g.parts.peaks[s.peak]?.parent; if (!sp) throw Error('avalanche: no peak ' + s.peak);   // a point on a shoulder peak (bind model coords) → giant root space, following the bone
+    g.root.updateMatrixWorld(true); return g.root.worldToLocal(sp.localToWorld(new T.Vector3(...s.at))).divideScalar(1); };
+  function update(t) { for (const {s, geo, pf, ph} of list) { const u = ((t / (s.period ?? period) + ph) % 1 + 1) % 1, p = geo.attributes.position, L = s.len * (.55 + .45 * u), o = anchorOf(s), d = new T.Vector3(...s.dir).normalize(), side = new T.Vector3(...(s.side ?? [1, 0, 0])).normalize();
       for (let i = 0; i < p.count; i++) { const uu = p.getX(i) + .5, vv = .5 - p.getY(i), a = vv * L, fall = Math.max(0, a - s.slide) ;   // slide along the slope, then curl over and drop
         const w = s.w * (1 + .9 * vv) * (1 + .15 * Math.sin(uu * 6 + k3(s) + t * .7)), lat = (uu - .5) * w;
         v.copy(o).addScaledVector(d, Math.min(a, s.slide)).addScaledVector(side, lat); v.y -= fall * 1.0 + .35 * fall * fall / Math.max(.3, L) ; v.addScaledVector(d, fall * .35);
