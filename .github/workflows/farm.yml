@@ -46,6 +46,7 @@ jobs:
       run_shipcache: ${{ steps.p.outputs.run_shipcache }}
       run_kraken: ${{ steps.p.outputs.run_kraken }}
       run_sea2: ${{ steps.p.outputs.run_sea2 }}
+      run_greek: ${{ steps.p.outputs.run_greek }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -532,6 +533,47 @@ jobs:
           ls -la shipcache/items
       - uses: actions/upload-artifact@v4
         with: {name: shipcache, path: shipcache, retention-days: 1}
+
+  # GREEK-1 (keyword `greek`, You Win Again): catalog + Creator Store discovery (roblox-fetch.js --greek, same code path as --pirates), official thumbnails, one numbered sheet per group.
+  # Own job (no render): commits review/you-win-again/greek-* ITSELF, ALWAYS (even when the search failed); never the Roblox files (D6).
+  greek:
+    needs: plan
+    if: always() && needs.plan.outputs.run_greek == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - run: npm ci
+      - uses: actions/cache@v4
+        with:
+          path: assets/roblox
+          key: roblox-greek-${{ hashFiles('data/roblox.json', 'scripts/v2/roblox-fetch.js') }}
+          restore-keys: roblox-greek-
+      - name: Search (paced, 429 back-off, LESSONS 15) + thumbnails + rig info
+        id: search
+        continue-on-error: true
+        env: {ROBLOX_API_KEY: '${{ secrets.ROBLOX_API_KEY }}'}
+        run: |
+          mkdir -p review/you-win-again renders
+          node scripts/v2/roblox-fetch.js --greek --report renders/greek-fetch.json 2>&1 | tee review/you-win-again/greek-run.txt
+      - name: Sheets
+        if: always()
+        run: |
+          pip install --break-system-packages pillow >/dev/null 2>&1 || pip install pillow
+          python3 scripts/v2/greek-sheet.py 2>&1 | tee -a review/you-win-again/greek-run.txt
+      - name: Commit the results (always; never the Roblox files, D6)
+        if: always()
+        run: |
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
+          git add review/you-win-again
+          if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
+          git diff --cached --quiet || { git commit -m "farm: GREEK-1 candidates (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
+      - name: Red when the search failed
+        if: steps.search.outcome == 'failure'
+        run: echo "the greek search failed - see review/you-win-again/greek-run.txt" && exit 1
 
   collect:
     needs: [plan, gates, golden, flight, move, lock, ocean, ocean-flight, ocean-gate, fleet, kraken, sea2]

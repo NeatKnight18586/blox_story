@@ -51,7 +51,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const now = {}, stamped = {}; for (const k of Object.keys(JOBS)) { now[k] = hashJob(k); stamped[k] = existsSync(JOBS[k].stamp) ? readFileSync(JOBS[k].stamp, 'utf8').trim() : null; }
     const P = plan(a ?? '', now, stamped), oNow = {}, oSt = {}; for (const k of Object.keys(JOBS_OPT)) { oNow[k] = hashJob(k); oSt[k] = existsSync(JOBS_OPT[k].stamp) ? readFileSync(JOBS_OPT[k].stamp, 'utf8').trim() : null; }
     const O = Object.fromEntries(Object.keys(JOBS_OPT).map(k => [k, planOpt(a ?? '', oNow, oSt, k)])), anyOpt = Object.values(O).some(o => o.want);
-    const out = [`line=${a ?? ''}`, `gates=${P.gates || anyOpt}`, `collect=${P.collect || anyOpt}`, `flight=${P.flight}`, ...Object.keys(JOBS).flatMap(k => [`run_${k}=${P.run[k]}`, `why_${k}=${P.why[k]}`]), ...Object.keys(JOBS_OPT).flatMap(k => [`run_${k}=${O[k].run}`, `why_${k}=${O[k].why}`])];
+    const out = [`line=${a ?? ''}`, `gates=${P.gates || anyOpt}`, `collect=${P.collect || anyOpt}`, `flight=${P.flight}`, ...Object.keys(JOBS).flatMap(k => [`run_${k}=${P.run[k]}`, `why_${k}=${P.why[k]}`]), ...Object.keys(JOBS_OPT).flatMap(k => [`run_${k}=${O[k].run}`, `why_${k}=${O[k].why}`]), `run_greek=${/\bgreek\b/.test(a ?? '')}`];   // GREEK-1: keyword `greek` (own job, never stamped, no collect)
     console.log(out.join('\n'));
   }
 }
