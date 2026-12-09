@@ -80,6 +80,13 @@ The farm run of `.github/workflows/assets.yml` resolves each slot (first candida
 | city_palm | glTF model 1k | island_tree_02, island_tree_03 / "palm" | harbour + beach palms |
 | city_bush | glTF model 1k | shrub_sorrel_01, shrub_01, shrub_02 / "shrub" | 1B+ dressing |
 | city_rock | glTF model 1k | boulder_01, rock_moss_set_01, namaqualand_boulder_02 / "boulder" | 1B+ dressing |
+| giant_leather | texture 1k | leather_red_02, brown_leather, leather_white, fabric_leather_02, fabric_leather_01 / "leather" | RIG-3c giant vest grain (luma + normal + roughness; patches/stitches/wear procedural on top) |
+
+## Procedural textures (RIG-3c giant hair, leaves, vest patches; generated in code, no source asset)
+
+`parts/hairsolid.js` (`strandMaps`, `clumpAtlas`, `leafCanvasTexture`) and `parts/giant2solid.js` (`vestLeather` patches, stitches,
+seams, scuffs, edge wear; `scarAcrossBrow`) paint every hair/leaf/patch texture on canvases at run time: original work, no third-party
+pixels. The only sampled image is the CC0 `giant_leather` slot above (Poly Haven, CC0 1.0).
 
 ## Roblox items (R1, owner D5–D10)
 Real Roblox catalog hair and Creator Store props/animations, listed by id, name and creator in `data/roblox.json`. The files are downloaded

@@ -64,7 +64,7 @@ export function solidGiantHair(T, ctx) {
       const n = V3(-gx, -gy, 1).normalize(); NN.push(n); C.push(V3(x, y, z).addScaledVector(n, q.rd * F * (MP.bury ?? .55))); }
     const base = mpos.length / 3; let arc = 0;
     MP.forEach((q, k) => { const tg = C[Math.min(k + 1, C.length - 1)].clone().sub(C[Math.max(k - 1, 0)]).normalize(), B = V3().crossVectors(tg, NN[k]).normalize(), N2 = V3().crossVectors(B, tg).normalize(); if (k) arc += C[k].distanceTo(C[k - 1]);
-      const fc = mix(mix(ROOT, MID, .55), TIP, .35 * q.u), ring = [];
+      const fc = mix(mix(ROOT, MID, .5 + .5 * Math.min(1, q.u * 4)), TIP, .25 + .3 * q.u), ring = [];   // dark only right under the nose, grey-brown out to the ends
       for (let r = 0; r <= NR; r++) { const a = r / NR * 2 * Math.PI, p = C[k].clone().addScaledVector(N2, Math.cos(a) * q.rd * F).addScaledVector(B, Math.sin(a) * q.rh * F); mpos.push(p.x, p.y, p.z); ring.push(p);
         muv.push(r / NR * (2 * Math.PI * q.rh * F) / tile * 1.3, arc / tile); const under = Math.max(0, Math.sin(a)); mcol.push(...mul(fc, 1 - .25 * under)); const t2 = N2.clone().multiplyScalar(-Math.sin(a)).addScaledVector(B, Math.cos(a)).normalize(); mtan.push(t2.x, t2.y, t2.z, 1); }
       mring.push({sg, k, u: q.u, ring, B, N2, c: C[k], q}); });
@@ -82,10 +82,12 @@ export function solidGiantHair(T, ctx) {
   for (let it = 0; it < 400 && queue.length; it++) { const nxt = new Set(); for (const v of queue) for (const [q, l] of nbr.get(v) ?? []) { const d = dist.get(v) + l; if (d < (dist.get(q) ?? Infinity)) { dist.set(q, d); nxt.add(q); } } queue.length = 0; queue.push(...nxt); }
   const BN = body.geometry.attributes.normal, nm = new T.Matrix3().getNormalMatrix(body.matrixWorld), sv = [...new Set(stri)], smap = new Map(), spos = [], suv = [], scol = [], stan = [], snrm = [], sinfo = [];
   for (const i of sv) { const n = V3(BN.getX(i), BN.getY(i), BN.getZ(i)).applyMatrix3(nm).normalize(), p = WP(i), w = smooth(0, HS.scalp.fall * F, dist.get(weld[i]) ?? 0);
-    const low = smooth(E.y + .6 * F, M.y, p.y), f0 = Math.min(fw[i], smooth(0, .22 * F, dist.get(weld[i]) ?? 0)), th = lerp(-HS.scalp.dive, HS.scalp.min + w * HS.scalp.thick * (.65 + .55 * low), smooth(0, .6, f0)) * F, q = p.clone().addScaledVector(n, th);
+    const low = smooth(E.y + .6 * F, M.y, p.y), f0 = Math.min(fw[i], smooth(0, .22 * F, dist.get(weld[i]) ?? 0)), a0 = Math.atan2(p.x - cx, -(p.z - hz)), yy = (E.y - p.y) / F;
+    const lump = 1 + HS.scalp.lump * Math.sin(a0 * 11 + yy * .8) * Math.sin(a0 * 5.3 - yy * 1.3 + .7);   // clumps that run down the head (no smooth helmet)
+    const th = lerp(-HS.scalp.dive, HS.scalp.min + w * HS.scalp.thick * (.65 + .55 * low) * lump, smooth(0, .6, f0)) * F, q = p.clone().addScaledVector(n, th);
     smap.set(i, spos.length / 3); spos.push(q.x, q.y, q.z); snrm.push(n.x, n.y, n.z);
     const ang = Math.atan2(p.x - cx, -(p.z - hz)); suv.push(ang * 1.4 * F / (tile * .7), (E.y + 2 * F - p.y) / (tile * .7));
-    const f = clamp(.35 + .35 * (1 - w) + .3 * low); scol.push(...mul(mix(ROOT, TIP, f), lerp(.8, 1, w))); const tg = V3(-(p.z - hz), 0, p.x - cx).normalize(); stan.push(tg.x, tg.y, tg.z, 1); sinfo.push({i, p: q, n, w: Math.min(w, f0), low, f0}); }
+    const f = clamp(.35 + .35 * (1 - w) + .3 * low), sc0 = mul(mix(ROOT, TIP, f), lerp(.8, 1, w) * (.94 + .12 * (lump - 1) / Math.max(.01, HS.scalp.lump))); scol.push(...sc0); const tg = V3(-(p.z - hz), 0, p.x - cx).normalize(); stan.push(tg.x, tg.y, tg.z, 1); sinfo.push({i, p: q, n, w: Math.min(w, f0), low, f0, c: sc0}); }
   const sidx = stri.map(i => smap.get(i));
   // -- the solid base meshes (one material, opaque)
   const maps = strandMaps(T, HS.strands ?? {}), mat = patch(solidHairMaterial(T, maps, HS.material ?? {})), mapsS = strandMaps(T, {...(HS.strands ?? {}), ...(HS.scalp.strands ?? {})}), matS = patch(solidHairMaterial(T, mapsS, HS.material ?? {}));
@@ -103,10 +105,10 @@ export function solidGiantHair(T, ctx) {
       cardsB.push({root: fieldPos(BF, c.i, c.j, BF.Rf[c.k] - .035 * F), dir: norm([o[0] * .07 + (rnd() - .5) * .2, -1, o[2] * .07]), nrm: o, len: (.2 + .12 * rnd()) * F, w: .1 * F, col: Math.floor(rnd() * 8), c0: mix(ROOT, TIP, Math.pow(f, .7)), c1: TIP}); }
     // the moustache's lower edge: short cards hanging over the lip line (breaks the band)
     for (const R of mring) { if (R.u < .04 || R.u > .9) continue; for (let m = 0; m < HS.cards.moustache; m++) { const a = Math.PI / 2 + (rnd() - .5) * .9, p = R.c.clone().addScaledVector(R.N2, Math.cos(a) * R.q.rd * F * .6).addScaledVector(R.B, Math.sin(a) * R.q.rh * F * .6);
-      const mc = mix(mix(ROOT, MID, .55), TIP, .35 * R.u); cardsB.push({root: R3(p), dir: norm([R.sg * .35 * (rnd() + .3), -1, .2]), nrm: R3(R.N2), len: (.08 + .07 * rnd()) * F, w: (.06 + .03 * rnd()) * F, col: Math.floor(rnd() * 8), c0: mul(mc, .8), c1: mc}); } }
+      const mc = mix(mix(ROOT, MID, .5 + .5 * Math.min(1, R.u * 4)), TIP, .25 + .3 * R.u); cardsB.push({root: R3(p), dir: norm([R.sg * .35 * (rnd() + .3), -1, .2]), nrm: R3(R.N2), len: (.08 + .1 * rnd()) * F, w: (.06 + .04 * rnd()) * F, col: Math.floor(rnd() * 8), c0: mul(mc, .8), c1: mc}); } }
     // the side / back hair: the outline band (heavier at the lower edge), lying down + back along the shell; short near the top edge (no crown fans)
-    for (const s of pickW(sinfo.filter(s => s.w < HS.cards.band && s.f0 > .35), HS.cards.scalp, s => .25 + 2.5 * s.low)) { const n = s.n, dd = V3(0, -1, -.35), dt = dd.clone().sub(n.clone().multiplyScalar(dd.dot(n))).normalize().addScaledVector(n, .1).normalize();
-      const root = s.p.clone().addScaledVector(n, -.035 * F); cardsS.push({root: R3(root), dir: R3(dt), nrm: R3(n), len: (.12 + .3 * s.low + .12 * rnd()) * F, w: (.11 + .05 * rnd()) * F, col: Math.floor(rnd() * 8), c0: mix(ROOT, TIP, .45), c1: mix(TIP, MID, .2)}); } }
+    for (const s of pickW(sinfo.filter(s => s.w < HS.cards.band && s.f0 > .35), HS.cards.scalp, s => .25 + 2.5 * s.low)) { const n = s.n, dd = V3((rnd() - .5) * .5, -1, -.35), dt = dd.clone().sub(n.clone().multiplyScalar(dd.dot(n))).normalize().addScaledVector(n, .1).normalize();
+      const root = s.p.clone().addScaledVector(n, -.035 * F); cardsS.push({root: R3(root), dir: R3(dt), nrm: R3(n), len: (.1 + .28 * s.low * (.5 + rnd())) * F, w: (.12 + .07 * rnd()) * F, col: Math.floor(rnd() * 8), c0: mul(s.c, .85), c1: s.c}); } }
   const atlas = clumpAtlas(T, {seed: 23}), cardMat = patch(groomMaterial()); cardMat.map = atlas;
   const cB = cardRibbons(cardsB, {seg: 5, droop: .15}), cS = cardRibbons(cardsS, {seg: 4, droop: .1});
   const cardBGeo = geoOf(T, cB.pos, cB.uv, cB.col, cB.tan, cB.idx), cardSGeo = geoOf(T, cS.pos, cS.uv, cS.col, cS.tan, cS.idx);

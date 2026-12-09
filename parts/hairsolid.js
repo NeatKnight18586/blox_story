@@ -26,7 +26,7 @@ export function rayTris(tri, ox, oy, oz, dx, dy, dz) { let best = Infinity;
 // hit(ox, oy, oz, dx, dy, dz) → distance to the body (skin, shirt, vest) along the ray. Returns the grid: per vertex the front / back radius, the footprint
 // weight (0 outside), the root→tip fade, and the column data. Units: world (the giant's rest pose).
 export const BEARD_SOLID = {NT: 100, NY: 100, thetaMax: 112, top: {chin: -.2, cheek: .42, side: -.05, chinW: .24, cheekW: .66, smooth: 4, band: .3}, backLimit: 1.45, len: {centre: 2.05, side: .8, pow: 1},
-  front: [.07, .36], back: 1.05, slope: .22, jump: .5, conv: .55, skin: .012, dive: .025, inner: .03, clump: {n: 9, amp: .16}, tipRound: .8};
+  front: [.07, .36], back: 1.05, slope: .22, jump: .5, conv: .55, hangAfter: .45, skin: .012, dive: .025, inner: .03, clump: {n: 9, amp: .16}, tipRound: .8};
 export function beardField(spec, L, hit) { const S = {...BEARD_SOLID, ...spec}, {cx, zA, F, Ey, My, front} = L, NT = S.NT, NY = S.NY, D = Math.PI / 180, Rfar = 5 * F;
   const yHi = Ey + .35 * F, yLo = My - (S.len.centre + .25) * F, th = [], ys = [];
   for (let i = 0; i < NT; i++) th.push(lerp(-S.thetaMax, S.thetaMax, i / (NT - 1)) * D); for (let j = 0; j < NY; j++) ys.push(lerp(yHi, yLo, j / (NY - 1)));
@@ -47,7 +47,7 @@ export function beardField(spec, L, hit) { const S = {...BEARD_SOLID, ...spec}, 
   const zFront = (x, y) => { const t = hit(x, y, front + 5 * F, 0, 0, -1); return Number.isFinite(t) ? front + 5 * F - t : -Infinity; }, tipC = My - S.len.centre * F;
   for (let i = 0; i < NT; i++) { const C = col[i], s = Math.sin(th[i]), c = Math.cos(th[i]); let Rc = 0, h0 = null;
     for (let j = 0; j < NY; j++) { const y = ys[j], k = j * NT + i, rs = Rs[k];
-      if (!h0) { if (y > C.top || j === 0) Rc = rs; else { const cur = Rc - S.slope * dyy; if (rs >= cur && rs - Rc < S.jump * F) Rc = rs; else h0 = {x: cx + s * Rc, z: zA + c * Rc, y: ys[j - 1], R: Rc}; } }
+      if (!h0) { if (y > C.top - S.hangAfter * F || j === 0) Rc = rs; else {   /* through its top band the beard lies ON the skin (never hangs off the lower lip) */ const cur = Rc - S.slope * dyy; if (rs >= cur && rs - Rc < S.jump * F) Rc = rs; else h0 = {x: cx + s * Rc, z: zA + c * Rc, y: ys[j - 1], R: Rc}; } }
       if (h0) { hang[k] = 1; const f = clamp((h0.y - y) / Math.max(1e-6, h0.y - tipC)), x = cx + (h0.x - cx) * (1 - S.conv * Math.pow(f, 1.3)), zc = h0.z - S.slope * (h0.y - y) * Math.max(0, c), z = Math.max(zc, zFront(x, y) + S.skin * F);
         PC.set([x, y, z], k * 3); Rc = (x - cx) * s + (z - zA) * c; }   // (the radius along this column's direction: offsets stay along n(θ))
       else PC.set([cx + s * Rc, y, zA + c * Rc], k * 3);
@@ -67,12 +67,12 @@ export const fieldPos = (G, i, j, R) => { const k = j * G.NT + i, d = R - G.RC[k
 // ---- pure: the moustache centre line (one side; mirror for the other), face units: dx right of the centre line, dy above the mouth centre; r = [half height,
 // half depth] (× F). It starts under the nose, arcs out over the upper lip, droops past the mouth corner and ends INSIDE the beard (the beard's cheek top is
 // above it there), so the moustache flows into the beard.
-export const MOUSTACHE = {pts: [[0, .28], [.16, .27], [.32, .225], [.46, .11], [.56, -.06], [.63, -.3], [.67, -.6]], r: [[.12, .06], [.145, .07], [.15, .072], [.135, .068], [.12, .062], [.11, .058], [.1, .055]], lump: .1, n: 22, bury: .3};
+export const MOUSTACHE = {pts: [[0, .28], [.16, .27], [.32, .225], [.46, .11], [.56, -.06], [.63, -.3], [.67, -.6]], r: [[.12, .06], [.145, .07], [.15, .072], [.135, .068], [.12, .062], [.11, .058], [.1, .055]], lump: .22, n: 26, bury: .3};
 export function moustachePath(spec = MOUSTACHE) { const P = spec.pts, R = spec.r, out = [];   // Catmull-Rom through the points, n samples per side
   const cr = (a, b, c, d, t) => .5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (-a + 3 * b - 3 * c + d) * t * t * t);
   for (let k = 0; k <= spec.n; k++) { const f = k / spec.n * (P.length - 1), s = Math.min(P.length - 2, Math.floor(f)), t = f - s, g = q => P[Math.max(0, Math.min(P.length - 1, q))];
     const x = cr(g(s - 1)[0], g(s)[0], g(s + 1)[0], g(s + 2)[0], t), y = cr(g(s - 1)[1], g(s)[1], g(s + 1)[1], g(s + 2)[1], t), rh = lerp(R[s][0], R[s + 1][0], t), rd = lerp(R[s][1], R[s + 1][1], t);
-    const lump = 1 + spec.lump * Math.sin(k * 2.1) * Math.sin(k * .7 + 1);   // clumps along the moustache (never one stiff band)
+    const lump = 1 + spec.lump * (.6 * Math.sin(k * 2.1) * Math.sin(k * .7 + 1) + .4 * Math.sin(k * 3.7 + 2));   // uneven clumps along the moustache (never one stiff band)
     out.push({x, y, rh: rh * lump, rd, u: k / spec.n}); } return out; }
 
 // ---- render: procedural strand maps (tileable both ways). Albedo = near-neutral strands (the vertex colours give the hue + the root→tip fade), height =
