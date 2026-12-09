@@ -26,5 +26,5 @@ Previs before animatic, sequence by sequence, owner approves each: HOOK (F1–F4
 - Episode branch claude/gallant-ptolemy-j8rs30 (NOT merged): voice + cues, PREFLIGHT.md, wiring (parts/seawire.js, match gate 0/255), knots + props kit, Creator Store importer + r6genuine (engine/store6.js), cast data (cast/searope.json, cast/captain.json).
 - Last result: CAST-2 lineup failed (cameras inside walls/behind the wheel, black squares on crew chests, red coats compete with the hero, 6 crew faces covered).
 - NEXT STEP: CAST-3 fix (visibility gate, sister candidates, captain visible). THEN: SHOT KIT (shot menu + group framing + deoccluder) + HOOK previs F1–F4.
-- store6 transplanted to main (PR #…); farm --store wiring + HERO v3 swap pending (arrive with the pirate merge or own phase).
+- store6 transplanted to main (PR #60); farm --store wiring + HERO v3 swap pending (arrive with the pirate merge or own phase).
 - Episode plan rules: the kids-format plan rules (pan cap, moving-shot cap, hero-first) do not fit this episode; use an episode rule profile approved by the owner, never switch rules off silently.
