@@ -60,7 +60,7 @@ export async function createSea(T, scene, renderer, OC, spec, {base, world = nul
   // (silhouette share, unoccluded share by rays through the silhouette pixels, clearance); the best by parts/seagate.js pickBest is kept and every number is REPORTED in SEA.gates[cam.id] (the join's visibility gate).
   SEA.gates = {};
   SEA.gatePick = async (e, t, w, h) => { const G = await import('./seagate.js'), C = FX.core, c = e.cam, g = c.gate, ks = g.subjects ?? [c.k ?? 0], rule = g.rule === 'wide' ? G.WIDE_RULE : G.RULE;
-    C.placeShips(t, {shadows: false}); const cr = C.hero.crew[c.k ?? 0], roots = ks.map(k => C.hero.crew[k]?.fig).filter(Boolean), mine = o => { for (let p = o; p; p = p.parent) if (roots.includes(p)) return true; return false; };
+    G.ctx.camera = C.camera; C.placeShips(t, {shadows: false}); const cr = C.hero.crew[c.k ?? 0], roots = ks.map(k => C.hero.crew[k]?.fig).filter(Boolean), mine = o => { for (let p = o; p; p = p.parent) if (roots.includes(p)) return true; return false; };
     const head = [cr.x, cr.y + (c.up ?? 4.6), cr.z], el0 = c.el ?? 18, d0 = c.dist ?? 20, base = {yaw: c.yaw ?? 180, el: el0, dist: d0}, ctx = {renderer, scene: C.scene, camera: C.camera, group: C.hero.group};
     const Gw = () => new T.Vector3(...C.W(C.hero, ...head)), at = (y, e_, d) => new T.Vector3(...C.W(C.hero, head[0] + Math.sin(y * D) * Math.cos(e_ * D) * d, head[1] + Math.sin(e_ * D) * d, head[2] + Math.cos(y * D) * Math.cos(e_ * D) * d));
     const face = y => { if (g.face !== false) for (const r of roots) r.rotation.y = (y + (c.turn ?? 0)) * D; C.hero.group.updateMatrixWorld(true); };

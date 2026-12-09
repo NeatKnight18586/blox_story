@@ -2,6 +2,9 @@
 // LESSONS 2: every review frame passes the gate: subject silhouette >= 25 % of the frame (>= 8 % for a crowd / fleet wide), >= 90 % of its pixels unoccluded (depth test = a ray through
 // every sampled silhouette pixel must hit the subject first), camera >= 2 studs from all geometry (26 rays, double-sided: a camera inside a wall / mast reads 0). A failing view is REPORTED
 // with its numbers (the join fails the gate), never switched off. PURE helpers (verdict / score / pickBest / candidates / openSpotGrid) are node-tested with fakes (tests/v2/seagate.test.js).
+// three's Sprite.raycast needs raycaster.camera (CAST-3 run 1 crashed every frame without it): every ray here carries the view camera
+export const ctx = {camera: null};
+const ray = T => { const r = new T.Raycaster(); r.camera = ctx.camera; return r; };
 export const RULE = {sil: .25, unocc: .9, clear: 2};
 export const WIDE_RULE = {sil: .08, unocc: .9, clear: 2};
 
@@ -36,13 +39,13 @@ const DIRS = (() => { const d = []; for (const x of [-1, 0, 1]) for (const y of 
 // distance from a point to the nearest visible non-subject mesh within `far` (26 rays, materials double-sided so that a camera INSIDE a closed wall reads ~0); Infinity = clear
 export function clearance(T, group, P, mine, far = 2) {
   const mats = new Set(); group.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (m) mats.add(m); }); const side = new Map([...mats].map(m => [m, m.side])); for (const m of mats) m.side = T.DoubleSide;
-  const rc = new T.Raycaster(); rc.near = 0; rc.far = far; let best = Infinity;
+  const rc = ray(T); rc.near = 0; rc.far = far; let best = Infinity;
   try { for (const d of DIRS) { rc.set(P, new T.Vector3(...d)); for (const h of rc.intersectObject(group, true)) { if (!h.object.isMesh || !visChain(h.object) || mine(h.object)) continue; best = Math.min(best, h.distance); break; } } }
   finally { for (const [m, s] of side) m.side = s; }
   return best; }
 // is the straight line head -> camera free of visible non-subject meshes (ignoring the last .4 stud at the head)
 export function sightFree(T, group, G, P, mine) {
-  const dir = P.clone().sub(G), far = dir.length(), rc = new T.Raycaster(); rc.set(G, dir.normalize()); rc.near = 0; rc.far = far;
+  const dir = P.clone().sub(G), far = dir.length(), rc = ray(T); rc.set(G, dir.normalize()); rc.near = 0; rc.far = far;
   return !rc.intersectObject(group, true).some(h => h.distance < far - .4 && h.object.isMesh && visChain(h.object) && !mine(h.object)); }
 // silhouette + occlusion of `roots` as seen by `camera` (already aimed, aspect set): a mask render (subject meshes alone on their own layer, white on clear) at 1/4 size, then one ray through each of <= `samples` mask pixels
 export function measureView(T, {renderer, scene, camera, group}, roots, w, h, {samples = 160} = {}) {
@@ -55,7 +58,7 @@ export function measureView(T, {renderer, scene, camera, group}, roots, w, h, {s
   finally { meshes.forEach((o, i) => { o.layers.mask = saved[i]; }); camera.layers.mask = prev.lay; scene.overrideMaterial = prev.mat; scene.background = prev.bg; scene.fog = prev.fog; renderer.shadowMap.autoUpdate = prev.au; renderer.setRenderTarget(prev.rt); renderer.setClearColor(prev.col, prev.al); camera.aspect = prev.aspect; camera.updateProjectionMatrix(); rt.dispose(); ov.dispose(); }
   const px = []; let n = 0; for (let j = 0; j < rh; j++) for (let i = 0; i < rw; i++) if (buf[(j * rw + i) * 4 + 3] > 128) { n++; px.push([i, j]); }
   const sil = n / (rw * rh); if (!n) return {sil: 0, unocc: 0, samples: 0, occluders: []};
-  const step = Math.max(1, Math.floor(px.length / samples)), rc = new T.Raycaster(), occ = {}; let seen = 0, blocked = 0; camera.updateMatrixWorld(true);
+  const step = Math.max(1, Math.floor(px.length / samples)), rc = ray(T), occ = {}; let seen = 0, blocked = 0; camera.updateMatrixWorld(true);
   for (let k = 0; k < px.length; k += step) { const [i, j] = px[k]; rc.setFromCamera({x: (i + .5) / rw * 2 - 1, y: (j + .5) / rh * 2 - 1}, camera); seen++;
     const f = rc.intersectObject(group, true).find(q => q.object.isMesh && visChain(q.object)); if (f && !mineSet.has(f.object)) { blocked++; const nm = f.object.name || f.object.parent?.name || f.object.material?.name || 'mesh'; occ[nm] = (occ[nm] ?? 0) + 1; } }
   return {sil: +sil.toFixed(4), unocc: +(1 - blocked / seen).toFixed(4), samples: seen, occluders: Object.entries(occ).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => k + ' x' + v)}; }

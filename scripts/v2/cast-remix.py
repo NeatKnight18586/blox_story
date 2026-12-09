@@ -104,7 +104,7 @@ sp_ = os.path.join(A.cache, 'sister.json')
 if os.path.exists(sp_): SIS_ROWS = [r for r in json.load(open(sp_)).get('items', []) if r.get('ok')]
 def calm(i, box, kind):
     d = item_digest(i); m = measure((d or {}).get('tex'), box) if d else None
-    if not m or not m.get('hex') or m['opaque'] < .45 or is_red(m['hex']) or m['sat'] > .6 or not (.28 <= m['light'] <= .9): return None
+    if not m or not m.get('hex') or m['opaque'] < .45 or is_red(m['hex']) or m['sat'] > .72 or not (.2 <= m['light'] <= .92): return None
     return {**m, 'warm': 1 if (m['hex'] and (lambda h: h < .17 or h > .72)(colorsys.rgb_to_hls(*[int(m['hex'][j:j + 2], 16) / 255 for j in (1, 3, 5)])[0])) else 0}
 sh_ = sorted([(r, c) for r in SIS_ROWS if r['cat'] == 'shirt' for c in [calm(r['id'], TORSO, 'shirt')] if c], key=lambda x: (-x[1]['warm'], abs(x[1]['sat'] - .3)))
 pa_ = sorted([(r, c) for r in SIS_ROWS if r['cat'] == 'pants' for c in [calm(r['id'], LEG, 'pants')] if c], key=lambda x: (-x[1]['warm'], abs(x[1]['sat'] - .3)))
