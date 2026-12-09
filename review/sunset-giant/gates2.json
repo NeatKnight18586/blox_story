@@ -1,0 +1,288 @@
+{
+ "A1-front": {
+  "cam": [
+   -0.15,
+   24.02,
+   149.91
+  ],
+  "dir": [
+   0,
+   -0.01,
+   -1
+  ],
+  "fov": 34,
+  "aboveRidge": null,
+  "share": 0.3194753086419753,
+  "unoccluded": 0.9253531199713928,
+  "clearance": 24.274220250975844,
+  "heroFound": false,
+  "standIn": false,
+  "eye": [
+   -0.1,
+   33.1,
+   17.6
+  ],
+  "eyeNdc": [
+   -0.003,
+   0.246
+  ],
+  "pass": {
+   "share": true,
+   "unoccluded": true,
+   "clearance": true,
+   "realAssets": true
+  },
+  "minShare": 0.25
+ },
+ "A2-34": {
+  "cam": [
+   -0.15,
+   24.02,
+   149.91
+  ],
+  "dir": [
+   0,
+   -0.01,
+   -1
+  ],
+  "fov": 34,
+  "aboveRidge": null,
+  "share": 0.3215432098765432,
+  "unoccluded": 0.9157876230661041,
+  "clearance": 24.274220250975844,
+  "heroFound": false,
+  "standIn": false,
+  "eye": [
+   11.2,
+   33.1,
+   13.6
+  ],
+  "eyeNdc": [
+   0.482,
+   0.24
+  ],
+  "pass": {
+   "share": true,
+   "unoccluded": true,
+   "clearance": true,
+   "realAssets": true
+  },
+  "minShare": 0.25
+ },
+ "A3-side": {
+  "cam": [
+   -0.15,
+   24.02,
+   149.91
+  ],
+  "dir": [
+   0,
+   -0.01,
+   -1
+  ],
+  "fov": 34,
+  "aboveRidge": null,
+  "share": 0.20419753086419754,
+  "unoccluded": 0.9364472753007785,
+  "clearance": 24.274220250975844,
+  "heroFound": false,
+  "standIn": false,
+  "eye": [
+   17.6,
+   33.1,
+   0.1
+  ],
+  "eyeNdc": [
+   0.686,
+   0.22
+  ],
+  "pass": {
+   "share": false,
+   "unoccluded": true,
+   "clearance": true,
+   "realAssets": true
+  },
+  "minShare": 0.25
+ },
+ "A4-back": {
+  "cam": [
+   -0.15,
+   24.02,
+   149.91
+  ],
+  "dir": [
+   0,
+   -0.01,
+   -1
+  ],
+  "fov": 34,
+  "aboveRidge": null,
+  "share": 0.3016666666666667,
+  "unoccluded": 0.9063427299703264,
+  "clearance": 24.274220250975844,
+  "heroFound": false,
+  "standIn": false,
+  "eye": [
+   0.1,
+   33.1,
+   -17.6
+  ],
+  "eyeNdc": [
+   0.006,
+   0.199
+  ],
+  "pass": {
+   "share": true,
+   "unoccluded": true,
+   "clearance": true,
+   "realAssets": true
+  },
+  "minShare": 0.25
+ },
+ "B1-neutral": {
+  "cam": [
+   11.85,
+   28.52,
+   71.91
+  ],
+  "dir": [
+   -0.21,
+   0.03,
+   -0.98
+  ],
+  "fov": 30,
+  "aboveRidge": null,
+  "share": 0.760895061728395,
+  "unoccluded": 1,
+  "clearance": 28.524220249485722,
+  "heroFound": false,
+  "standIn": false,
+  "eye": [
+   -0.1,
+   33.1,
+   17.6
+  ],
+  "eyeNdc": [
+   -0.007,
+   0.193
+  ],
+  "pass": {
+   "share": true,
+   "unoccluded": true,
+   "clearance": true,
+   "realAssets": true
+  },
+  "minShare": 0.25
+ },
+ "B2-tired": {
+  "cam": [
+   11.85,
+   28.52,
+   71.91
+  ],
+  "dir": [
+   -0.21,
+   0.03,
+   -0.98
+  ],
+  "fov": 30,
+  "aboveRidge": null,
+  "share": 0.760895061728395,
+  "unoccluded": 1,
+  "clearance": 28.524220249485722,
+  "heroFound": false,
+  "standIn": false,
+  "eye": [
+   -0.1,
+   33.1,
+   17.6
+  ],
+  "eyeNdc": [
+   -0.007,
+   0.193
+  ],
+  "pass": {
+   "share": true,
+   "unoccluded": true,
+   "clearance": true,
+   "realAssets": true
+  },
+  "minShare": 0.25
+ },
+ "B3-kind": {
+  "cam": [
+   11.85,
+   28.52,
+   71.91
+  ],
+  "dir": [
+   -0.21,
+   0.03,
+   -0.98
+  ],
+  "fov": 30,
+  "aboveRidge": null,
+  "share": 0.7614814814814815,
+  "unoccluded": 1,
+  "clearance": 28.524220249485722,
+  "heroFound": false,
+  "standIn": false,
+  "eye": [
+   -0.1,
+   33.1,
+   17.6
+  ],
+  "eyeNdc": [
+   -0.007,
+   0.193
+  ],
+  "pass": {
+   "share": true,
+   "unoccluded": true,
+   "clearance": true,
+   "realAssets": true
+  },
+  "minShare": 0.25
+ },
+ "C-frame0": {
+  "cam": [
+   32.15,
+   2.22,
+   -44.14
+  ],
+  "dir": [
+   -0.83,
+   0.22,
+   0.51
+  ],
+  "fov": 60,
+  "aboveRidge": {
+   "share": 0.2149614197530864,
+   "unoccluded": 0.9231559414142753,
+   "ofWhole": 0.7214784354977527
+  },
+  "share": 0.4019367283950617,
+  "unoccluded": 0.6709990725474031,
+  "clearance": 2.2242202494857173,
+  "heroFound": true,
+  "standIn": false,
+  "eye": [
+   -438.8,
+   312.1,
+   244.5
+  ],
+  "eyeNdc": [
+   0.002,
+   0.506
+  ],
+  "pass": {
+   "share": true,
+   "unoccluded": true,
+   "clearance": true,
+   "aboveRidge20": true,
+   "realAssets": true
+  },
+  "note": "C: aboveRidge.share = the Giant's visible pixels (depth-tested against everything: the ridge hides the rest) / frame (gate >= 0.20); aboveRidge.unoccluded = visible / Giant-with-only-the-ridge-as-occluder (foreground occlusion, gate >= 0.9)",
+  "minShare": 0.08
+ }
+}

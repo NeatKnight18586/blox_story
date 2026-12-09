@@ -196,6 +196,17 @@ jobs:
           git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           git add review/look3/look-sheet-farm.png review/look3/look3-farm-measures.json
           git diff --cached --quiet || { git commit -m "LOOK V3: farm sheet with CC0 textures (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
+      - name: Sunset Giant LOOK-DEV 2 with CC0 granite + pine (turntable, faces, frame 0, C-gray; request line `sunsetgiant`)
+        if: github.event_name == 'push' && contains(steps.req.outputs.line, 'sunsetgiant')
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
+          pip install --break-system-packages pillow numpy opencv-python-headless >/dev/null 2>&1 || pip install pillow numpy opencv-python-headless
+          node scripts/v2/icegiant-lookdev.js --out renders/sunset-giant --gates review/sunset-giant/gates2.json
+          python3 scripts/v2/icegiant-sheet.py --src renders/sunset-giant --out review/sunset-giant --gates review/sunset-giant/gates2.json
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
+          git add review/sunset-giant/lookdev2.png review/sunset-giant/lookdev2-390.png review/sunset-giant/frame0-2.png review/sunset-giant/gates2.json review/sunset-giant/lookmetrics2.json assets/LICENSES.md
+          git diff --cached --quiet || { git commit -m "Sunset Giant LOOK-DEV 2: farm sheet with CC0 granite + pine (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: S1 LOOK / S2 CAMERA golden set with CC0 textures + models (palette stills 1080x1920, G5 flight, s/frame, sheets, lookmetrics, framecheck)
         if: inputs.golden || (github.event_name == 'push' && contains(steps.req.outputs.line, 'herobody'))   # R2c: the golden set itself runs in farm.yml; here only as the first step of the herobody line
         run: |
@@ -243,7 +254,7 @@ jobs:
           git add review/hero
           git diff --cached --quiet || { git commit -m "HERO v2 H1b: farm body + faces gates, sheets, golden re-render (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: Realism spike (farm numbers + sheet)
-        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox')) || inputs.measure
+        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox') && !contains(steps.req.outputs.line, 'sunsetgiant')) || inputs.measure
         run: |
           npm ci
           npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
@@ -254,7 +265,7 @@ jobs:
           python3 scripts/v2/realism-ab.py
           cat review/realism/realism.json | head -c 4000
       - name: Blender headless bake probe
-        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox')) || inputs.blender
+        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox') && !contains(steps.req.outputs.line, 'sunsetgiant')) || inputs.blender
         run: |
           t0=$(date +%s); sudo apt-get update -qq && sudo apt-get install -y -qq blender >/dev/null; t1=$(date +%s)
           blender --version | head -1
@@ -271,7 +282,7 @@ jobs:
         if: always()
         with: {name: realism, path: 'review/realism/', retention-days: 14}
       - name: Commit review material (never the assets)
-        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox')) || inputs.measure || inputs.blender
+        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox') && !contains(steps.req.outputs.line, 'sunsetgiant')) || inputs.measure || inputs.blender
         run: |
           git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           git add review/realism assets/LICENSES.md

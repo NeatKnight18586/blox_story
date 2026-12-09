@@ -1,0 +1,370 @@
+{
+ "A1-front": {
+  "n": 1,
+  "median": {
+   "luma": 0.6238218651658194,
+   "rms_contrast": 0.18935409993734317,
+   "tonal_range": 0.5137254901960784,
+   "colourfulness": 57.60773502588442,
+   "saturation": 0.2330714415395788,
+   "detail": 863.0722224125767
+  },
+  "reference": {
+   "luma": 0.52,
+   "rms_contrast": 0.194,
+   "tonal_range": 0.64,
+   "colourfulness": 39,
+   "saturation": 0.25,
+   "detail": 664
+  },
+  "bands": {
+   "luma": [
+    0.38,
+    0.62
+   ],
+   "rms_contrast": [
+    0.17,
+    0.26
+   ],
+   "tonal_range": [
+    0.58,
+    0.8
+   ],
+   "colourfulness": [
+    28,
+    60
+   ],
+   "saturation": [
+    0.18,
+    0.38
+   ],
+   "detail": [
+    400,
+    99999
+   ]
+  },
+  "fails": 2
+ },
+ "A2-34": {
+  "n": 1,
+  "median": {
+   "luma": 0.6419325929960461,
+   "rms_contrast": 0.18755340934501472,
+   "tonal_range": 0.5058823529411764,
+   "colourfulness": 59.85372337398624,
+   "saturation": 0.24304017388848545,
+   "detail": 800.9162293286084
+  },
+  "reference": {
+   "luma": 0.52,
+   "rms_contrast": 0.194,
+   "tonal_range": 0.64,
+   "colourfulness": 39,
+   "saturation": 0.25,
+   "detail": 664
+  },
+  "bands": {
+   "luma": [
+    0.38,
+    0.62
+   ],
+   "rms_contrast": [
+    0.17,
+    0.26
+   ],
+   "tonal_range": [
+    0.58,
+    0.8
+   ],
+   "colourfulness": [
+    28,
+    60
+   ],
+   "saturation": [
+    0.18,
+    0.38
+   ],
+   "detail": [
+    400,
+    99999
+   ]
+  },
+  "fails": 2
+ },
+ "A3-side": {
+  "n": 1,
+  "median": {
+   "luma": 0.6752374324215283,
+   "rms_contrast": 0.18708187613530786,
+   "tonal_range": 0.5058823529411764,
+   "colourfulness": 65.03243576887047,
+   "saturation": 0.27242919389978215,
+   "detail": 548.224377116886
+  },
+  "reference": {
+   "luma": 0.52,
+   "rms_contrast": 0.194,
+   "tonal_range": 0.64,
+   "colourfulness": 39,
+   "saturation": 0.25,
+   "detail": 664
+  },
+  "bands": {
+   "luma": [
+    0.38,
+    0.62
+   ],
+   "rms_contrast": [
+    0.17,
+    0.26
+   ],
+   "tonal_range": [
+    0.58,
+    0.8
+   ],
+   "colourfulness": [
+    28,
+    60
+   ],
+   "saturation": [
+    0.18,
+    0.38
+   ],
+   "detail": [
+    400,
+    99999
+   ]
+  },
+  "fails": 3
+ },
+ "A4-back": {
+  "n": 1,
+  "median": {
+   "luma": 0.6207158274832567,
+   "rms_contrast": 0.19168136465101546,
+   "tonal_range": 0.4980392156862745,
+   "colourfulness": 59.72199622347817,
+   "saturation": 0.2374635378842895,
+   "detail": 722.144831841028
+  },
+  "reference": {
+   "luma": 0.52,
+   "rms_contrast": 0.194,
+   "tonal_range": 0.64,
+   "colourfulness": 39,
+   "saturation": 0.25,
+   "detail": 664
+  },
+  "bands": {
+   "luma": [
+    0.38,
+    0.62
+   ],
+   "rms_contrast": [
+    0.17,
+    0.26
+   ],
+   "tonal_range": [
+    0.58,
+    0.8
+   ],
+   "colourfulness": [
+    28,
+    60
+   ],
+   "saturation": [
+    0.18,
+    0.38
+   ],
+   "detail": [
+    400,
+    99999
+   ]
+  },
+  "fails": 2
+ },
+ "B1-neutral": {
+  "n": 1,
+  "median": {
+   "luma": 0.46433752925038324,
+   "rms_contrast": 0.20137775237143854,
+   "tonal_range": 0.6705882352941177,
+   "colourfulness": 37.41833754135658,
+   "saturation": 0.2670428366819979,
+   "detail": 951.3867796210565
+  },
+  "reference": {
+   "luma": 0.52,
+   "rms_contrast": 0.194,
+   "tonal_range": 0.64,
+   "colourfulness": 39,
+   "saturation": 0.25,
+   "detail": 664
+  },
+  "bands": {
+   "luma": [
+    0.38,
+    0.62
+   ],
+   "rms_contrast": [
+    0.17,
+    0.26
+   ],
+   "tonal_range": [
+    0.58,
+    0.8
+   ],
+   "colourfulness": [
+    28,
+    60
+   ],
+   "saturation": [
+    0.18,
+    0.38
+   ],
+   "detail": [
+    400,
+    99999
+   ]
+  },
+  "fails": 0
+ },
+ "B2-tired": {
+  "n": 1,
+  "median": {
+   "luma": 0.4268321330589848,
+   "rms_contrast": 0.18486659797185928,
+   "tonal_range": 0.6352941176470588,
+   "colourfulness": 32.89493192788271,
+   "saturation": 0.2745894355684661,
+   "detail": 953.8922839446637
+  },
+  "reference": {
+   "luma": 0.52,
+   "rms_contrast": 0.194,
+   "tonal_range": 0.64,
+   "colourfulness": 39,
+   "saturation": 0.25,
+   "detail": 664
+  },
+  "bands": {
+   "luma": [
+    0.38,
+    0.62
+   ],
+   "rms_contrast": [
+    0.17,
+    0.26
+   ],
+   "tonal_range": [
+    0.58,
+    0.8
+   ],
+   "colourfulness": [
+    28,
+    60
+   ],
+   "saturation": [
+    0.18,
+    0.38
+   ],
+   "detail": [
+    400,
+    99999
+   ]
+  },
+  "fails": 0
+ },
+ "B3-smile": {
+  "n": 1,
+  "median": {
+   "luma": 0.4533244069232631,
+   "rms_contrast": 0.20038771753995915,
+   "tonal_range": 0.6784313725490196,
+   "colourfulness": 35.993047809416936,
+   "saturation": 0.26860818607278303,
+   "detail": 1017.5300503580712
+  },
+  "reference": {
+   "luma": 0.52,
+   "rms_contrast": 0.194,
+   "tonal_range": 0.64,
+   "colourfulness": 39,
+   "saturation": 0.25,
+   "detail": 664
+  },
+  "bands": {
+   "luma": [
+    0.38,
+    0.62
+   ],
+   "rms_contrast": [
+    0.17,
+    0.26
+   ],
+   "tonal_range": [
+    0.58,
+    0.8
+   ],
+   "colourfulness": [
+    28,
+    60
+   ],
+   "saturation": [
+    0.18,
+    0.38
+   ],
+   "detail": [
+    400,
+    99999
+   ]
+  },
+  "fails": 0
+ },
+ "C-frame0": {
+  "n": 1,
+  "median": {
+   "luma": 0.5671388586298716,
+   "rms_contrast": 0.1533906941464295,
+   "tonal_range": 0.5764705882352941,
+   "colourfulness": 47.194985983326546,
+   "saturation": 0.2915243484224966,
+   "detail": 667.6210359166752
+  },
+  "reference": {
+   "luma": 0.52,
+   "rms_contrast": 0.194,
+   "tonal_range": 0.64,
+   "colourfulness": 39,
+   "saturation": 0.25,
+   "detail": 664
+  },
+  "bands": {
+   "luma": [
+    0.38,
+    0.62
+   ],
+   "rms_contrast": [
+    0.17,
+    0.26
+   ],
+   "tonal_range": [
+    0.58,
+    0.8
+   ],
+   "colourfulness": [
+    28,
+    60
+   ],
+   "saturation": [
+    0.18,
+    0.38
+   ],
+   "detail": [
+    400,
+    99999
+   ]
+  },
+  "fails": 2
+ }
+}

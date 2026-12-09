@@ -1,0 +1,408 @@
+{
+ "slug": "sunset-giant-lookdev2",
+ "fps": 24,
+ "format": 6,
+ "acting": 6,
+ "rig": "r6",
+ "twos": false,
+ "faceLife": true,
+ "labels": false,
+ "world": "stories/sunset-game/world.js",
+ "cues": "engine/fixtures/acting6/cues.json",
+ "post": "cine",
+ "grade": "clear",
+ "look4": "blueHour",
+ "look": "blueHour",
+ "note": "Sunset Giant look-dev 2 C: FRAME 0 (sunsetPlaza, blue hour): low plaza camera looking up; the stone Giant rises behind the snowy ridge gripping two peaks, snow sheets slide off its shoulders, eyes just opened; kids frozen mid-run in chunky ice; the hero back-3/4 midground right.",
+ "location": "sunsetPlaza",
+ "skyDist": 890,
+ "cast": {
+  "kid0": {
+   "style": "v5",
+   "troupe": "LEAD",
+   "at": "street",
+   "offset": [
+    15.33,
+    0,
+    -29.62
+   ],
+   "yaw": 116.2,
+   "keys": [
+    [
+     0,
+     "run"
+    ]
+   ],
+   "face": "shock"
+  },
+  "kid1": {
+   "style": "v5",
+   "troupe": "LITTLE",
+   "at": "street",
+   "offset": [
+    8.87,
+    0,
+    -30.59
+   ],
+   "yaw": 119.8,
+   "keys": [
+    [
+     0,
+     "run"
+    ]
+   ],
+   "face": "shock"
+  },
+  "kid2": {
+   "style": "v5",
+   "troupe": "LEAD",
+   "at": "street",
+   "offset": [
+    7.73,
+    0,
+    -20.97
+   ],
+   "yaw": 154,
+   "keys": [
+    [
+     0,
+     "run"
+    ]
+   ],
+   "face": "shock"
+  },
+  "hero": {
+   "style": "v5",
+   "troupe": "HERO",
+   "at": "street",
+   "offset": [
+    0.83,
+    0,
+    -32.23
+   ],
+   "yaw": -90,
+   "keys": [
+    [
+     0,
+     "idle"
+    ]
+   ],
+   "face": "shock"
+  }
+ },
+ "giant": {
+  "standIn": true,
+  "place": {
+   "at": [
+    -616,
+    353.06
+   ],
+   "y": -31.2,
+   "yaw": 121.5,
+   "scale": 91,
+   "aimEyesAt": [
+    32.3,
+    -44.05
+   ]
+  },
+  "anim": "idle",
+  "t0": 1.2,
+  "face": "neutral",
+  "pose": {
+   "headPitch": -2,
+   "armScale": 1
+  },
+  "grip": {
+   "L": [
+    2.25,
+    2.45,
+    2.2
+   ],
+   "R": [
+    -2.25,
+    2.45,
+    2.2
+   ],
+   "pole": [
+    4.5,
+    4.5,
+    -0.5
+   ],
+   "curl": 35
+  },
+  "gripPeaks": {
+   "r": 118,
+   "sink": 0.15,
+   "dx": 0
+  },
+  "ridge": [
+   {
+    "at": [
+     -266.8,
+     386.91
+    ],
+    "r": 133,
+    "h": 140,
+    "seed": 30
+   },
+   {
+    "at": [
+     -331.82,
+     357.37
+    ],
+    "r": 153,
+    "h": 161,
+    "seed": 31
+   },
+   {
+    "at": [
+     -396.84,
+     327.83
+    ],
+    "r": 175,
+    "h": 184,
+    "seed": 32
+   },
+   {
+    "at": [
+     -359.49,
+     235.58
+    ],
+    "r": 159,
+    "h": 167,
+    "seed": 33
+   },
+   {
+    "at": [
+     -428.93,
+     198.83
+    ],
+    "r": 148,
+    "h": 156,
+    "seed": 34
+   },
+   {
+    "at": [
+     -493.95,
+     169.29
+    ],
+    "r": 170,
+    "h": 179,
+    "seed": 35
+   },
+   {
+    "at": [
+     -456.61,
+     77.04
+    ],
+    "r": 155,
+    "h": 163,
+    "seed": 36
+   },
+   {
+    "at": [
+     -521.63,
+     47.5
+    ],
+    "r": 143,
+    "h": 151,
+    "seed": 37
+   }
+  ],
+  "locationMountain": {
+   "at": [
+    -431.81,
+    270.74
+   ],
+   "h": 192.5
+  },
+  "avalanche": {
+   "seed": 7,
+   "period": 8,
+   "billows": 9,
+   "sheets": [
+    {
+     "peak": 0,
+     "at": [
+      1.45,
+      5.2,
+      0.55
+     ],
+     "dir": [
+      0.38,
+      -0.5,
+      0.78
+     ],
+     "side": [
+      0.9,
+      0,
+      -0.45
+     ],
+     "len": 2.8,
+     "w": 0.6,
+     "slide": 0.5,
+     "puff": 0.6,
+     "phase": 0.62
+    },
+    {
+     "peak": 0,
+     "at": [
+      0.95,
+      5.7,
+      0.35
+     ],
+     "dir": [
+      0.15,
+      -0.55,
+      0.82
+     ],
+     "side": [
+      1,
+      0,
+      -0.2
+     ],
+     "len": 2.3,
+     "w": 0.45,
+     "slide": 0.6,
+     "puff": 0.45,
+     "phase": 0.35
+    },
+    {
+     "peak": 2,
+     "at": [
+      -1.45,
+      5.2,
+      0.55
+     ],
+     "dir": [
+      -0.38,
+      -0.5,
+      0.78
+     ],
+     "side": [
+      0.9,
+      0,
+      0.45
+     ],
+     "len": 2.6,
+     "w": 0.55,
+     "slide": 0.5,
+     "puff": 0.55,
+     "phase": 0.74
+    },
+    {
+     "peak": 2,
+     "at": [
+      -0.95,
+      5.7,
+      0.35
+     ],
+     "dir": [
+      -0.15,
+      -0.55,
+      0.82
+     ],
+     "side": [
+      1,
+      0,
+      0.2
+     ],
+     "len": 2.1,
+     "w": 0.42,
+     "slide": 0.6,
+     "puff": 0.42,
+     "phase": 0.2
+    }
+   ]
+  },
+  "birds": {
+   "n": 8,
+   "at": [
+    -164.59,
+    196.5,
+    94.15
+   ],
+   "dir": [
+    -0.523,
+    0,
+    -0.853
+   ],
+   "span": 45,
+   "size": 6.5,
+   "seed": 3,
+   "speed": 9,
+   "color": "#18202e"
+  },
+  "iceBlocks": [
+   {
+    "at": [
+     20.53,
+     0,
+     -32.62
+    ],
+    "yaw": 116.2
+   },
+   {
+    "at": [
+     14.07,
+     0,
+     -33.59
+    ],
+    "yaw": 119.8
+   },
+   {
+    "at": [
+     12.93,
+     0,
+     -23.97
+    ],
+    "yaw": 154
+   }
+  ]
+ },
+ "worldState": {
+  "giantT": [
+   [
+    0,
+    1.2
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "id": "C-frame0",
+   "frames": 24,
+   "duration": 1,
+   "size": "ws",
+   "mood": "awe",
+   "move": "static-drift",
+   "angle": "eye",
+   "from": {
+    "position": [
+     32.3,
+     2.2,
+     -44.05
+    ],
+    "target": [
+     -53,
+     25.3,
+     8.2
+    ],
+    "fov": 60
+   },
+   "to": {
+    "position": [
+     32.3,
+     2.2,
+     -44.05
+    ],
+    "target": [
+     -53,
+     25.3,
+     8.2
+    ],
+    "fov": 60
+   }
+  }
+ ]
+}

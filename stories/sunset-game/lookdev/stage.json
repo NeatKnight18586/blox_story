@@ -1,0 +1,327 @@
+{
+ "slug": "sunset-giant-lookdev2",
+ "fps": 24,
+ "format": 6,
+ "acting": 6,
+ "rig": "r6",
+ "twos": false,
+ "faceLife": true,
+ "labels": false,
+ "world": "stories/sunset-game/world.js",
+ "cues": "engine/fixtures/acting6/cues.json",
+ "post": "cine",
+ "grade": "clear",
+ "look4": "blueHour",
+ "look": "blueHour",
+ "note": "Sunset Giant look-dev 2 A (turntable) + B (faces): giantStage blue hour, giant scale 8.",
+ "location": "giantStage",
+ "skyDist": 760,
+ "cast": {},
+ "giant": {
+  "scale": 8,
+  "at": [
+   0,
+   0,
+   0
+  ],
+  "anim": "idle",
+  "t0": 1.2,
+  "face": "neutral",
+  "standIn": true
+ },
+ "shots": [
+  {
+   "id": "A1-front",
+   "frames": 24,
+   "duration": 1,
+   "size": "ws",
+   "mood": "awe",
+   "move": "static-drift",
+   "angle": "eye",
+   "from": {
+    "position": [
+     0,
+     24,
+     150
+    ],
+    "target": [
+     0,
+     23,
+     0
+    ],
+    "fov": 34
+   },
+   "to": {
+    "position": [
+     0,
+     24,
+     150
+    ],
+    "target": [
+     0,
+     23,
+     0
+    ],
+    "fov": 34
+   }
+  },
+  {
+   "id": "A2-34",
+   "frames": 24,
+   "duration": 1,
+   "size": "ws",
+   "mood": "awe",
+   "move": "static-drift",
+   "angle": "eye",
+   "from": {
+    "position": [
+     0,
+     24,
+     150
+    ],
+    "target": [
+     0,
+     23,
+     0
+    ],
+    "fov": 34
+   },
+   "to": {
+    "position": [
+     0,
+     24,
+     150
+    ],
+    "target": [
+     0,
+     23,
+     0
+    ],
+    "fov": 34
+   }
+  },
+  {
+   "id": "A3-side",
+   "frames": 24,
+   "duration": 1,
+   "size": "ws",
+   "mood": "awe",
+   "move": "static-drift",
+   "angle": "eye",
+   "from": {
+    "position": [
+     0,
+     24,
+     150
+    ],
+    "target": [
+     0,
+     23,
+     0
+    ],
+    "fov": 34
+   },
+   "to": {
+    "position": [
+     0,
+     24,
+     150
+    ],
+    "target": [
+     0,
+     23,
+     0
+    ],
+    "fov": 34
+   }
+  },
+  {
+   "id": "A4-back",
+   "frames": 24,
+   "duration": 1,
+   "size": "ws",
+   "mood": "awe",
+   "move": "static-drift",
+   "angle": "eye",
+   "from": {
+    "position": [
+     0,
+     24,
+     150
+    ],
+    "target": [
+     0,
+     23,
+     0
+    ],
+    "fov": 34
+   },
+   "to": {
+    "position": [
+     0,
+     24,
+     150
+    ],
+    "target": [
+     0,
+     23,
+     0
+    ],
+    "fov": 34
+   }
+  },
+  {
+   "id": "B1-neutral",
+   "frames": 24,
+   "duration": 1,
+   "size": "ws",
+   "mood": "awe",
+   "move": "static-drift",
+   "angle": "eye",
+   "from": {
+    "position": [
+     12,
+     28.5,
+     72
+    ],
+    "target": [
+     0,
+     30.2,
+     17.7
+    ],
+    "fov": 30
+   },
+   "to": {
+    "position": [
+     12,
+     28.5,
+     72
+    ],
+    "target": [
+     0,
+     30.2,
+     17.7
+    ],
+    "fov": 30
+   }
+  },
+  {
+   "id": "B2-tired",
+   "frames": 24,
+   "duration": 1,
+   "size": "ws",
+   "mood": "awe",
+   "move": "static-drift",
+   "angle": "eye",
+   "from": {
+    "position": [
+     12,
+     28.5,
+     72
+    ],
+    "target": [
+     0,
+     30.2,
+     17.7
+    ],
+    "fov": 30
+   },
+   "to": {
+    "position": [
+     12,
+     28.5,
+     72
+    ],
+    "target": [
+     0,
+     30.2,
+     17.7
+    ],
+    "fov": 30
+   }
+  },
+  {
+   "id": "B3-kind",
+   "frames": 24,
+   "duration": 1,
+   "size": "ws",
+   "mood": "awe",
+   "move": "static-drift",
+   "angle": "eye",
+   "from": {
+    "position": [
+     12,
+     28.5,
+     72
+    ],
+    "target": [
+     0,
+     30.2,
+     17.7
+    ],
+    "fov": 30
+   },
+   "to": {
+    "position": [
+     12,
+     28.5,
+     72
+    ],
+    "target": [
+     0,
+     30.2,
+     17.7
+    ],
+    "fov": 30
+   }
+  }
+ ],
+ "worldState": {
+  "giantYaw": [
+   [
+    0.01,
+    0
+   ],
+   [
+    1.01,
+    40
+   ],
+   [
+    2.01,
+    90
+   ],
+   [
+    3.01,
+    180
+   ],
+   [
+    4.01,
+    0
+   ]
+  ],
+  "giantFace": [
+   [
+    0,
+    "neutral"
+   ],
+   [
+    4.01,
+    "neutral"
+   ],
+   [
+    5.01,
+    "tired"
+   ],
+   [
+    6.01,
+    "kind"
+   ]
+  ],
+  "giantT": [
+   [
+    0,
+    1.2
+   ]
+  ]
+ }
+}

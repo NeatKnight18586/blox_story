@@ -1,0 +1,462 @@
+{
+ "note": "Sunset Game (GIANT LOOK-DEV, scripts/v2/sunset-location.js): festivalPlaza rotated -120° about the plaza centre so its establish axis looks into the low dusk sun; TITAN's mountain at the titanCave size (r 120, h 200) on that axis, the Ice Giant rises behind it, backlit. Generated: do not edit by hand.",
+ "colour": "dusk amber (dawn preset) → night lanterns (moonlit)",
+ "looks": [
+  "dusk",
+  "night",
+  "day"
+ ],
+ "ground": {
+  "size": [
+   140,
+   140
+  ],
+  "at": [
+   -8.66,
+   5
+  ],
+  "mat": "grass"
+ },
+ "streets": [
+  {
+   "path": [
+    [
+     13.5,
+     23.383
+    ],
+    [
+     0.173,
+     -0.1
+    ],
+    [
+     -13.5,
+     -23.383
+    ]
+   ],
+   "width": 54,
+   "layer": "plaza",
+   "mat": "cobble"
+  },
+  {
+   "path": [
+    [
+     22.517,
+     -13
+    ],
+    [
+     60.622,
+     -35
+    ]
+   ],
+   "width": 9,
+   "layer": "street"
+  }
+ ],
+ "houses": [
+  {
+   "preset": "hero",
+   "at": [
+    -1.887,
+    0,
+    39.955
+   ],
+   "rotY": 3.0944,
+   "seed": 60
+  },
+  {
+   "preset": "wide",
+   "at": [
+    -19.079,
+    0,
+    35.157
+   ],
+   "rotY": 2.6444,
+   "seed": 61
+  },
+  {
+   "preset": "tall",
+   "at": [
+    -39.986,
+    0,
+    -1.056
+   ],
+   "rotY": 1.5444,
+   "seed": 62
+  },
+  {
+   "preset": "cottage",
+   "at": [
+    -35.546,
+    0,
+    -18.343
+   ],
+   "rotY": 1.0944,
+   "seed": 63
+  },
+  {
+   "preset": "wide",
+   "at": [
+    -24.029,
+    0,
+    -31.979
+   ],
+   "rotY": 0.6444,
+   "seed": 64
+  },
+  {
+   "preset": "tall",
+   "at": [
+    15.68,
+    0,
+    36.799
+   ],
+   "rotY": 3.5444,
+   "seed": 65
+  }
+ ],
+ "rows": [
+  {
+   "line": [
+    [
+     63.641,
+     30.229
+    ],
+    [
+     -22.962,
+     80.229
+    ]
+   ],
+   "side": -1,
+   "seed": 61,
+   "setback": 2
+  },
+  {
+   "line": [
+    [
+     5.641,
+     -70.229
+    ],
+    [
+     -80.962,
+     -20.229
+    ]
+   ],
+   "side": 1,
+   "seed": 62,
+   "setback": 2
+  }
+ ],
+ "terraces": {
+  "seed": 13,
+  "centre": [
+   -51.962,
+   30
+  ],
+  "dir": 2.0944,
+  "rows": 6,
+  "from": 8,
+  "step": 12,
+  "rise": 3.6,
+  "span": 170,
+  "density": 1.6,
+  "roofs": "slate",
+  "roofK": 1.7,
+  "wallTop": 3.2,
+  "trees": 1.2
+ },
+ "hill": {
+  "centre": [
+   -51.962,
+   30
+  ],
+  "dir": 2.0944,
+  "from": 8,
+  "step": 12,
+  "rise": 3.6
+ },
+ "mountain": {
+  "at": [
+   -233.827,
+   0,
+   135
+  ],
+  "r": 120,
+  "h": 200,
+  "seed": 11
+ },
+ "props": [
+  {
+   "type": "stage",
+   "at": [
+    -18.187,
+    0,
+    10.5
+   ],
+   "w": 22,
+   "d": 11,
+   "rotY": 2.0944
+  },
+  {
+   "type": "post",
+   "at": [
+    3.464,
+    0,
+    -2
+   ],
+   "h": 18,
+   "rotY": 2.0944
+  },
+  {
+   "type": "barrel",
+   "at": [
+    -2.124,
+    0,
+    24.321
+   ],
+   "rotY": 2.0944
+  },
+  {
+   "type": "barrel",
+   "at": [
+    -0.212,
+    0,
+    24.833
+   ],
+   "rotY": 2.0944
+  },
+  {
+   "type": "hay",
+   "at": [
+    -20.892,
+    0,
+    -12.187
+   ],
+   "rotY": 2.0944
+  },
+  {
+   "type": "bench",
+   "at": [
+    19.124,
+    0,
+    5.124
+   ],
+   "rotY": 2.6944
+  },
+  {
+   "type": "bench",
+   "at": [
+    5.124,
+    0,
+    -19.124
+   ],
+   "rotY": 1.4944
+  },
+  {
+   "type": "crate",
+   "at": [
+    -2.572,
+    0,
+    -20.454
+   ],
+   "rotY": 2.0944
+  }
+ ],
+ "lanternStrings": [
+  {
+   "from": [
+    3.464,
+    17.5,
+    -2
+   ],
+   "to": [
+    11.748,
+    13,
+    31.906
+   ],
+   "sag": 2.2,
+   "every": 2.6
+  },
+  {
+   "from": [
+    3.464,
+    17.5,
+    -2
+   ],
+   "to": [
+    -11.509,
+    13,
+    31.993
+   ],
+   "sag": 2.2,
+   "every": 2.6
+  },
+  {
+   "from": [
+    3.464,
+    17.5,
+    -2
+   ],
+   "to": [
+    -29.381,
+    13,
+    17.11
+   ],
+   "sag": 2.2,
+   "every": 2.6
+  },
+  {
+   "from": [
+    3.464,
+    17.5,
+    -2
+   ],
+   "to": [
+    -33.505,
+    13,
+    -5.779
+   ],
+   "sag": 2.2,
+   "every": 2.6
+  },
+  {
+   "from": [
+    3.464,
+    17.5,
+    -2
+   ],
+   "to": [
+    -21.952,
+    13,
+    -25.964
+   ],
+   "sag": 2.2,
+   "every": 2.6
+  },
+  {
+   "from": [
+    3.464,
+    17.5,
+    -2
+   ],
+   "to": [
+    -0.127,
+    13,
+    -34
+   ],
+   "sag": 2.2,
+   "every": 2.6
+  },
+  {
+   "from": [
+    3.464,
+    17.5,
+    -2
+   ],
+   "to": [
+    21.757,
+    13,
+    -26.127
+   ],
+   "sag": 2.2,
+   "every": 2.6
+  },
+  {
+   "from": [
+    3.464,
+    17.5,
+    -2
+   ],
+   "to": [
+    33.461,
+    13,
+    -6.029
+   ],
+   "sag": 2.2,
+   "every": 2.6
+  },
+  {
+   "from": [
+    3.464,
+    17.5,
+    -2
+   ],
+   "to": [
+    29.508,
+    13,
+    16.89
+   ],
+   "sag": 2.2,
+   "every": 2.6
+  }
+ ],
+ "anchors": {
+  "street": {
+   "position": [
+    5.196,
+    0,
+    -3
+   ]
+  },
+  "stage": {
+   "position": [
+    -18.187,
+    1.6,
+    10.5
+   ]
+  },
+  "crowd": {
+   "position": [
+    8.66,
+    0,
+    -5
+   ]
+  },
+  "parade": {
+   "position": [
+    17.66,
+    0,
+    10.588
+   ]
+  }
+ },
+ "views": {
+  "establish": {
+   "position": [
+    55.426,
+    12,
+    -32
+   ],
+   "target": [
+    -34.641,
+    20,
+    20
+   ],
+   "fov": 52
+  },
+  "hero": {
+   "position": [
+    29.785,
+    4,
+    3.588
+   ],
+   "target": [
+    -16.588,
+    9,
+    7.268
+   ],
+   "fov": 46
+  }
+ },
+ "lightEvery": 8,
+ "maxLights": 12,
+ "skyDist": 760,
+ "lookMap": {
+  "dusk": "dusk"
+ },
+ "hillBand": [
+  0,
+  0.27,
+  1,
+  0.43
+ ]
+}
