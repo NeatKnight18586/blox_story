@@ -1,0 +1,210 @@
+{
+ "tiles": [
+  {
+   "id": "H1",
+   "title": "face A CU front (row 38)",
+   "skipped": "missing: giant",
+   "gate": {
+    "pass": false
+   }
+  },
+  {
+   "id": "H2",
+   "title": "3/4 left",
+   "skipped": "missing: giant",
+   "gate": {
+    "pass": false
+   }
+  },
+  {
+   "id": "H3",
+   "title": "3/4 right",
+   "skipped": "missing: giant",
+   "gate": {
+    "pass": false
+   }
+  },
+  {
+   "id": "H4",
+   "title": "profile (his left: the scar side)",
+   "skipped": "missing: giant",
+   "gate": {
+    "pass": false
+   }
+  },
+  {
+   "id": "H8",
+   "title": "back of the head",
+   "skipped": "missing: giant",
+   "gate": {
+    "pass": false
+   }
+  },
+  {
+   "id": "H5",
+   "title": "beard + moustache close-up",
+   "skipped": "missing: giant",
+   "gate": {
+    "pass": false
+   }
+  },
+  {
+   "id": "H6a",
+   "title": "head turn t=0s",
+   "skipped": "missing: giant",
+   "gate": {
+    "pass": false
+   }
+  },
+  {
+   "id": "H6b",
+   "title": "head turn t=0.7s",
+   "skipped": "missing: giant",
+   "gate": {
+    "pass": false
+   }
+  },
+  {
+   "id": "H6c",
+   "title": "head turn t=1.2s",
+   "skipped": "missing: giant",
+   "gate": {
+    "pass": false
+   }
+  },
+  {
+   "id": "H6d",
+   "title": "head turn t=1.5s",
+   "skipped": "missing: giant",
+   "gate": {
+    "pass": false
+   }
+  },
+  {
+   "id": "H6e",
+   "title": "head turn t=1.9s",
+   "skipped": "missing: giant",
+   "gate": {
+    "pass": false
+   }
+  },
+  {
+   "id": "H6f",
+   "title": "head turn t=3.2s",
+   "skipped": "missing: giant",
+   "gate": {
+    "pass": false
+   }
+  },
+  {
+   "id": "H7",
+   "title": "chest-up: the vest texture",
+   "skipped": "missing: giant",
+   "gate": {
+    "pass": false
+   }
+  }
+ ],
+ "errors": [],
+ "loadSeconds": 10.194,
+ "info": {
+  "hdri": {
+   "id": "kloofendal_48d_partly_cloudy_puresky",
+   "sunU": 0.595,
+   "sunEl": 48,
+   "peak": 58837.3
+  },
+  "lastfloor_meadow": "aerial_grass_rock",
+  "stalk_bark": "bark_willow_02",
+  "giant_leather": "leather_red_02",
+  "meadow": {
+   "seed": 11,
+   "clumps": 26000,
+   "houses": 9,
+   "houseRing": 203.4
+  },
+  "stems": 35,
+  "facePack": {
+   "loaded": 18,
+   "missing": []
+  },
+  "heroPlastic": {
+   "beveled": 0,
+   "materials": 6,
+   "strippedMaps": 0
+  },
+  "heroItems": {
+   "hair": {
+    "id": 14921100234,
+    "name": "Horn.002Accessory",
+    "tris": 1354
+   },
+   "hat": {
+    "id": 6413944746,
+    "name": "Red Bear Beanie",
+    "tris": 1813
+   },
+   "missing": [],
+   "fit": {
+    "pass": true,
+    "drop": 0.12,
+    "scale": 0.92
+   }
+  },
+  "heroFace": {
+   "packActive": true,
+   "faceY": 0.49,
+   "faceDrop": 0.23,
+   "cast": "hero-beanie"
+  },
+  "have": {
+   "stalk": true,
+   "hero": true,
+   "giant": false
+  },
+  "sun": {
+   "el": 47.98828125,
+   "I": 3.2,
+   "exposure": 1
+  }
+ },
+ "fixtureErrors": [
+  "giant v2: assets/creatures/giant/giant-v2.glb: giant v3c vest: the CC0 leather textures are missing (assets/realism.json slot giant_leather)"
+ ],
+ "titles": {
+  "H1": "face A CU front (row 38)",
+  "H2": "3/4 left",
+  "H3": "3/4 right",
+  "H4": "profile (his left: the scar side)",
+  "H8": "back of the head",
+  "H5": "beard + moustache close-up",
+  "H6a": "head turn t=0s",
+  "H6b": "head turn t=0.7s",
+  "H6c": "head turn t=1.2s",
+  "H6d": "head turn t=1.5s",
+  "H6e": "head turn t=1.9s",
+  "H6f": "head turn t=3.2s",
+  "H7": "chest-up: the vest texture"
+ },
+ "rendered": 0,
+ "gatesPass": 0,
+ "allPass": false,
+ "look": {
+  "v1Bands": {
+   "luma": [
+    0.38,
+    0.62
+   ],
+   "rms_contrast": [
+    0.17,
+    0.26
+   ],
+   "colourfulness": [
+    28,
+    60
+   ]
+  },
+  "tilesV1Pass": 0,
+  "tilesMeasured": 0
+ }
+}

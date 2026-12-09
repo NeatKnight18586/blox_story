@@ -1,0 +1,16 @@
+info {"hdri":{"id":"kloofendal_48d_partly_cloudy_puresky","sunU":0.595,"sunEl":48,"peak":58837.3},"lastfloor_meadow":"aerial_grass_rock","stalk_bark":"bark_willow_02","giant_leather":"leather_red_02","meadow":{"seed":11,"clumps":26000,"houses":9,"houseRing":203.4},"stems":35,"facePack":{"loaded":18,"missing":[]},"heroPlastic":{"beveled":0,"materials":6,"strippedMaps":0},"heroItems":{"hair":{"id":14921100234,"name":"Horn.002Accessory","tris":1354},"hat":{"id":6413944746,"name":"Red Bear Beanie","tris":1813},"missing":[],"fit":{"pass":true,"drop":0.12,"scale":0.92}},"heroFace":{"packActive":true,"faceY":0.49,"faceDrop":0.23,"cast":"hero-beanie"},"have":{"stalk":true,"hero":true,"giant":false},"sun":{"el":47.98828125,"I":3.2,"exposure":1}}
+FAIL asset: giant v2: assets/creatures/giant/giant-v2.glb: giant v3c vest: the CC0 leather textures are missing (assets/realism.json slot giant_leather)
+H1 SKIPPED missing: giant
+H2 SKIPPED missing: giant
+H3 SKIPPED missing: giant
+H4 SKIPPED missing: giant
+H8 SKIPPED missing: giant
+H5 SKIPPED missing: giant
+H6a SKIPPED missing: giant
+H6b SKIPPED missing: giant
+H6c SKIPPED missing: giant
+H6d SKIPPED missing: giant
+H6e SKIPPED missing: giant
+H6f SKIPPED missing: giant
+H7 SKIPPED missing: giant
+rendered 0 of 13 gates pass 0 shard undefined springs undefined ALL false
