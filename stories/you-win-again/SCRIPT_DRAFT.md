@@ -23,6 +23,7 @@ She's watching me.
 [warm] Only my big sister, *Mae*, trains me.
 Every night, we stare, and Mae blinks first.
 "You win again," she says.
+"One day, I'll win," she jokes.
 At dinner, Mom sets three plates.
 Mae quietly sets a *fourth*.
 [curious] So why does a champion's sister always lose?
