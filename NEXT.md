@@ -22,8 +22,9 @@ Current episode: stories/sea-rope ("The Sea Takes One Rope"): script.txt + voice
 Previs before animatic, sequence by sequence, owner approves each: HOOK (F1–F4) → MIDDLE → CLIMAX + PAYOFF → FINAL render. One phase per session; save as you go; the farm (20 shards, keywords on LINE 1 of assets/farm.request) always commits review images; the session opens its own sheets before reporting (LESSONS 1).
 
 ## Where we are (2026-12-09)
-- main: ocean, realistic fleet (look5 re-base), kraken kit, underwater + whirlpool (SEA-2b), LESSONS.md, this brief.
-- Episode branch claude/gallant-ptolemy-j8rs30 (NOT merged): voice + cues, PREFLIGHT.md, wiring (parts/seawire.js, match gate 0/255), knots + props kit, Creator Store importer + r6genuine (engine/store6.js), cast data (cast/searope.json, cast/captain.json).
-- Last result: CAST-2 lineup failed (cameras inside walls/behind the wheel, black squares on crew chests, red coats compete with the hero, 6 crew faces covered).
-- NEXT STEP: CAST-3 fix (visibility gate, sister candidates, captain visible). THEN: SHOT KIT (shot menu + group framing + deoccluder) + HOOK previs F1–F4.
-- Episode plan rules: the kids-format plan rules (pan cap, moving-shot cap, hero-first) do not fit this episode; use an episode rule profile approved by the owner, never switch rules off silently.
+- main: ocean, realistic fleet, kraken kit, underwater + whirlpool, LESSONS.md, this brief.
+- sea-rope episode branch claude/gallant-ptolemy-j8rs30 (NOT merged): CAST-3 fix, then SHOT KIT + HOOK previs F1-F4.
+- You Win Again branch claude/rostoriez-you-win-again: GREEK-2 imports; GREEK-4 theatre kit (parts/locations/theatre.js) + look-dev sheet review/you-win-again/theatre-sheet.png (run 48290772679).
+- GREEK-4 result: T1-T5 gates PASS, T6 phone crop FAIL (medusa + hero cover 7 % < 8 %); look under the Volze bands on every tile (rms 0.12-0.20, colourfulness 13-21 on the stone tiles). Stone pick C1 rock_wall_08 (score 1.001), dark grey, not limestone.
+- Owner decisions taken: crowd = the 3 GREEK-2 townsfolk (GREEK-3 remixes never ran); Medusa total height 12.5; stage depth 6 -> 11 (her hair clears the skene) needs owner OK.
+- NEXT STEP: owner review of the theatre sheet; fix T6 crop (centre on medusa + hero), a lighter CC0 limestone, crowd palette (gold G245 = a third of the crowd); then GREEK-3 remixes.

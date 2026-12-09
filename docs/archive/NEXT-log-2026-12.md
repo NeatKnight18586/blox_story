@@ -68,3 +68,6 @@ Before ending: update "Where we are" above and add any new lesson as one numbere
     - look5 DOF too strong in D5/R8 (background ships mush): lower it for ship shots (shots.json size / DOF_SIZE key).
     - REF shot renders the pinnace with LOD/alpha artifacts (blotchy hull, see-through sails, sea patch): use the full model for REF.
     - noLandSky still false-positives on ROPE (rigging): widen the mask (seaStats ship mask dilation).
+
+## 2026-12-09 GREEK-4 theatre kit
+Kit parts/locations/theatre.js (pure maths + buildTheatre, tests/v2/theatre.test.js 6/6), stage engine/fixtures/theatre, farm `theatre` (prep/mat/5 shards/join). Run 48289363554 stopped in prep on the known Colosseum fetch FAIL (fixed: hard-check of the theatre's own actors). Run 48290772679: materials C1 rock_wall_08 1.001 / C2 white_sandstone_blocks_02 1.168 / C3 castle_wall_slates 1.225 / C4 marble_01 1.199 (all rms ~0.10-0.12, colour ~20: under band); tiles T1-T5 PASS, T6 FAIL cov 0.071. Medusa M1 scale 0.94, hair dips 1.1 below the stage top, skene box overlap 0.79.
