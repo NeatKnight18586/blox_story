@@ -27,4 +27,5 @@ Previs before animatic, sequence by sequence, owner approves each: HOOK (F1–F4
 - You Win Again branch claude/rostoriez-you-win-again: GREEK-2 imports; GREEK-4 theatre kit (parts/locations/theatre.js) + look-dev sheet review/you-win-again/theatre-sheet.png (run 48290772679).
 - GREEK-4 result: T1-T5 gates PASS, T6 phone crop FAIL (medusa + hero cover 7 % < 8 %); look under the Volze bands on every tile (rms 0.12-0.20, colourfulness 13-21 on the stone tiles). Stone pick C1 rock_wall_08 (score 1.001), dark grey, not limestone.
 - Owner decisions taken: crowd = the 3 GREEK-2 townsfolk (GREEK-3 remixes never ran); Medusa total height 12.5; stage depth 6 -> 11 (her hair clears the skene) needs owner OK.
+- GREEK-3 cast (run 48426004213): review/you-win-again/greek3-cast.png, 16/16 tiles gate PASS (Medusa G2 wig 1x/2.5x, Mae M-A/B/C, Mom A/B, Zeus, Minotaur axe REMOVED by colour, pet, T1-T6); G38 importer hard-FAIL + G14 IP-RED done. Owner picks Mae + Mom.
 - NEXT STEP: owner review of the theatre sheet; fix T6 crop (centre on medusa + hero), a lighter CC0 limestone, crowd palette (gold G245 = a third of the crowd); then GREEK-3 remixes.

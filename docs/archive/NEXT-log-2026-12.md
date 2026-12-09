@@ -71,3 +71,5 @@ Before ending: update "Where we are" above and add any new lesson as one numbere
 
 ## 2026-12-09 GREEK-4 theatre kit
 Kit parts/locations/theatre.js (pure maths + buildTheatre, tests/v2/theatre.test.js 6/6), stage engine/fixtures/theatre, farm `theatre` (prep/mat/5 shards/join). Run 48289363554 stopped in prep on the known Colosseum fetch FAIL (fixed: hard-check of the theatre's own actors). Run 48290772679: materials C1 rock_wall_08 1.001 / C2 white_sandstone_blocks_02 1.168 / C3 castle_wall_slates 1.225 / C4 marble_01 1.199 (all rms ~0.10-0.12, colour ~20: under band); tiles T1-T5 PASS, T6 FAIL cov 0.071. Medusa M1 scale 0.94, hair dips 1.1 below the stage top, skene box overlap 0.79.
+
+## 2026-12-09 GREEK-3 (cast): 2 farm runs (48423924937 fixes found: 4 catalog meshes not downloadable, red headband on G247 hair, minotaur parts unnamed; 48426004213 16/16 PASS). Details in docs/LIBRARY.md + review/you-win-again/greek3-*.
