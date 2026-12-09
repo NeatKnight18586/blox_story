@@ -9,13 +9,15 @@ export const THEATRE = {
   cavea: {arcDeg: 200, r0: 16, tread: 2.4, riser: 1.2, h0: 1.0, lowerRows: 12, diazoma: 3, upperRows: 8, wallT: 1.4, wallUp: .9},
   aisles: {lower: 7, upper: 11, width: 1.6},
   stage: {w: 30, d: 11, h: 3, front: -14,   // d: the brief said 6; 11 so Medusa's snake hair (≈ 10 studs behind her at 12.5 tall) clears the skene (GREEK-4 local test)
-          columns: 6, colR: .42},
-  skene: {w: 34, d: 2, h: 12, doors: 3, doorW: 3.2, doorH: 6.5, doorSpan: 9},
-  statues: {n: 10, scale: .55, wingFrom: 9.4, step: 2.2, front: -23.4, back: -24.4, plinthH: [.45, 1.2], beanie: 6},
+          columns: 6, colR: .5, lintel: .4},   // fix round: engaged half-columns on the stage's front wall, full height, under a thin lintel
+  skene: {w: 34, d: 2, h: 12, doors: 3, doorW: 3.2, doorH: 6.5, doorSpan: 9, frame: .45, columns: [-16.1, -12.4, 12.4, 16.1], colR: .55, pediment: {w: 16, h: 2.4}},   // 4 columns flank the side doors (clear of Medusa's hair)
+  paraskenia: {from: 15, to: 34.6, front: -20.6, back: -25},   // the two side wings at stage height (the statue rows stand on them)
+  statues: {n: 10, scale: .55, plinth: {w: 2.4, d: 2, h: 1}, gap: 1.5, wingFrom: 17.4, z: -22.5, beanie: 6},   // ONE spaced row a wing (5 + 5), each statue on its own 1-stud plinth
   marks: {medusa: [0, -15.2, 0], challenger: [11.6, -14.9, -90], zeus: [-12.2, -14.9, 70], orchestra: [0, 2.5, 180]},   // [x, z, yawDeg]; y = the floor under the mark
   medusaHeight: 12.5,   // owner 2026-12-09: Medusa's TOTAL height (snake hair included) = 2.5 x a 5-stud character
-  hill: {slope: .22, maxY: 62, sideFall: 50, noise: 2.2, reach: 260},
-  trees: {olives: 70, cypress: 34, seed: 11},
+  hill: {slope: .32, maxY: 78, sideFall: 50, noise: 2.6, reach: 700, ridge: {r: 470, w: 160, h: [55, 125]}},
+  trees: {olives: 70, clusters: 11, perCluster: [3, 7], cypressH: [20, 30], seed: 11},
+  light: {sunPhiDeg: -130},   // the sun's azimuth in the theatre frame (behind the skene, stage left): the skene's shadow edge crosses the orchestra / lower rows = the episode's clock
   crowd: {n: 300, spacing: 2.2, every: 2, seed: 5, headYawDeg: 28},
 };
 const D = Math.PI / 180;
@@ -73,12 +75,12 @@ export function stageMark(name, P = THEATRE) {
   const onStage = name !== 'orchestra', y = onStage ? P.stage.h : 0;
   return {pos: [m[0], y, m[1]], yaw: +(m[2] * D).toFixed(5), onStage};
 }
-// statueSlot(i), i = 1..n: two wings of n/2 behind the marks (front tier 3 + back tier 2 a wing, on stepped plinths), slot `beanie` (6) = the first of the right wing's front tier
+// statueSlot(i), i = 1..n: ONE row a wing on the paraskenia, left wing 1..n/2 (outer -> inner), right wing n/2+1..n (inner -> outer); slot `beanie` (6) = the right wing's inner statue.
+// each statue on its own plinth (w x d x h), plinths `gap` apart; pos = the plinth top centre
 export function statueSlot(i, P = THEATRE) {
   const S = P.statues, half = S.n / 2; if (!(i >= 1 && i <= S.n)) throw Error('statue slot 1..' + S.n);
-  const right = i > half, k = right ? i - half - 1 : half - i, front = k < 3, j = front ? k : k - 3, sx = right ? 1 : -1;
-  const x = sx * (S.wingFrom + (front ? j * S.step : (j + .5) * S.step)), z = front ? S.front : S.back, y = P.stage.h + S.plinthH[front ? 0 : 1];
-  return {i, pos: [+x.toFixed(3), +y.toFixed(3), z], yaw: 0, scale: S.scale, beanie: i === S.beanie, wing: right ? 'R' : 'L', tier: front ? 'front' : 'back'};
+  const right = i > half, j = right ? i - half - 1 : half - i, pitch = S.plinth.w + S.gap, x = (right ? 1 : -1) * (S.wingFrom + j * pitch);
+  return {i, pos: [+x.toFixed(3), P.stage.h + S.plinth.h, S.z], yaw: 0, scale: S.scale, beanie: i === S.beanie, wing: right ? 'R' : 'L', plinth: {...S.plinth, at: [+x.toFixed(3), P.stage.h, S.z]}};
 }
 // aislePath(k): k = 0..lower-1 the lower stairways (orchestra walkway -> diazoma), k = lower..lower+upper-1 the upper ones (diazoma -> top); one point per half-riser step (centre of its tread)
 export function aislePath(k, P = THEATRE) {
@@ -94,35 +96,41 @@ export const aisleSteps = (row, P = THEATRE) => [{r0: row.inner, r1: row.inner +
 // ---- hillside + trees ----------------------------------------------------------------------------------------------------------------------------------------------------
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const vnoise = (x, z) => { const s = Math.sin(x * .061 + z * .023) * .55 + Math.sin(x * .017 - z * .049 + 1.7) * .9 + Math.sin(x * .13 + z * .11) * .2; return s; };
-// hillY(x, z): the terrain height. Inside the cavea footprint 0 (the solid rows stand there); behind it the hill keeps the cavea's own rake then rises gently;
-// the flanks (|theta| > half arc) fall off into a low embankment; the orchestra / stage / skene ground (and a margin) stays flat at 0.
+// hillY(x, z): the terrain height. Inside the cavea footprint 0 (the solid rows stand there); behind it the hill keeps the cavea's own rake then rises (slope) to a crest;
+// the flanks (|theta| > half arc) fall off into a low embankment; the orchestra / stage / skene / paraskenia ground (and a margin) stays flat at 0; a distant ridge ring (ridge.r) gives the silhouette.
 export function hillY(x, z, P = THEATRE) {
   const H = P.hill, r = Math.hypot(x, z), th = Math.atan2(x, z) / D, a = Math.abs(th), ha = halfArc(P), Ro = caveaOuter(P), c = P.cavea;
-  const rake = r <= c.r0 ? 0 : Math.min(c.h0 + c.riser * (r - c.r0) / c.tread, rows(P).at(-1).top + .6), behind = r > Ro ? (r - Ro) * H.slope : 0;
+  const rake = r <= c.r0 ? 0 : Math.min(c.h0 + c.riser * (r - c.r0) / c.tread, rows(P).at(-1).top + .6), behind = r > Ro ? Math.min((r - Ro) * H.slope, 52) : 0;
   let y = (rake - (r < Ro ? 1.4 : 0) + behind) * (1 - smooth(ha, ha + H.sideFall, a));
   if (r > Ro || a > ha) y += H.noise * vnoise(x, z) * smooth(Ro - 6, Ro + 20, r);
+  const R = H.ridge; if (R) { const k = smooth(R.r - R.w, R.r, r), crest = R.h[0] + (R.h[1] - R.h[0]) * (.5 + .5 * Math.sin(th * D * 3 + 1.1) * .6 + .5 * Math.sin(th * D * 7.3) * .4); y = Math.max(y, k * crest); }
   if (r < Ro + .5 && a <= ha + 1.5) y = 0;   // under the rows
-  const st = P.stage, sk = P.skene, nearStage = Math.abs(x) < sk.w / 2 + 8 && z < st.front + 2 && z > st.front - st.d - sk.d - 10;
+  const st = P.stage, sk = P.skene, pk = P.paraskenia, half = Math.max(sk.w / 2, pk?.to ?? 0) + 8, nearStage = Math.abs(x) < half && z < st.front + 2 && z > st.front - st.d - sk.d - 10;
   if (r < P.orchestra.r + P.orchestra.ring + 1.5 || nearStage) y = 0;
-  return +Math.max(-1, Math.min(H.maxY, y)).toFixed(3);
+  return +Math.max(-1, Math.min(H.maxY + (R ? R.h[1] : 0), y)).toFixed(3);
 }
-// tree spots (impostor cards): olives scattered on the hill behind / beside the cavea, cypress as a loose line on the rim + behind the skene; [{kind, pos, h, w}]
+// tree spots (impostor cards): olives scattered on the hill behind / beside the cavea; cypress in CLUSTERS (3-7 trees, 20-30 studs = 3.5-5 x the hero) on the rim, the flanks
+// and behind the skene; [{kind, pos, h, cluster?}]
 export function treeSpots(P = THEATRE) {
-  const T = P.trees, out = [], Ro = caveaOuter(P), ha = halfArc(P);
-  for (let i = 0; i < T.olives; i++) { const u = hash(T.seed, i) / 4294967296, v = hash(T.seed + 1, i) / 4294967296, th = (u * 2 - 1) * (ha + 30), r = Ro + 6 + v * 110; const x = +(r * Math.sin(th * D)).toFixed(2), z = +(r * Math.cos(th * D)).toFixed(2); out.push({kind: 'olive', pos: [x, hillY(x, z, P), z], h: +(7 + (hash(T.seed + 2, i) % 100) / 100 * 4).toFixed(2)}); }
-  for (let i = 0; i < T.cypress; i++) { let x, z; if (i < T.cypress * .6) { const th = -ha - 8 + (2 * ha + 16) * (i / (T.cypress * .6)) + ((hash(T.seed + 3, i) % 100) / 100 - .5) * 4, r = Ro + 4 + (hash(T.seed + 4, i) % 100) / 100 * 8; x = r * Math.sin(th * D); z = r * Math.cos(th * D); }
-    else { const k = i - Math.ceil(T.cypress * .6); x = -40 + k * 6.5 + ((hash(T.seed + 5, i) % 100) / 100 - .5) * 3; z = P.stage.front - P.stage.d - P.skene.d - 12 - (hash(T.seed + 6, i) % 100) / 100 * 14; }
-    x = +x.toFixed(2); z = +z.toFixed(2); out.push({kind: 'cypress', pos: [x, hillY(x, z, P), z], h: +(16 + (hash(T.seed + 7, i) % 100) / 100 * 8).toFixed(2)}); }
+  const T = P.trees, out = [], Ro = caveaOuter(P), ha = halfArc(P), u = (s, i) => hash(T.seed + s, i) / 4294967296;
+  for (let i = 0; i < T.olives; i++) { const th = (u(0, i) * 2 - 1) * (ha + 30), r = Ro + 8 + u(1, i) * 120; const x = +(r * Math.sin(th * D)).toFixed(2), z = +(r * Math.cos(th * D)).toFixed(2); out.push({kind: 'olive', pos: [x, hillY(x, z, P), z], h: +(6 + u(2, i) * 3).toFixed(2)}); }
+  for (let c = 0; c < T.clusters; c++) { let cx, cz; const back = c >= T.clusters - 3;
+    if (!back) { const th = -ha - 10 + (2 * ha + 20) * (c + .5 * u(3, c)) / (T.clusters - 3), r = Ro + 9 + u(4, c) * 26; cx = r * Math.sin(th * D); cz = r * Math.cos(th * D); }
+    else { const k = c - (T.clusters - 3); cx = -46 + k * 46 + (u(5, c) - .5) * 12; cz = P.stage.front - P.stage.d - P.skene.d - 22 - u(6, c) * 18; }
+    const n = T.perCluster[0] + (hash(T.seed + 8, c) % (T.perCluster[1] - T.perCluster[0] + 1));
+    for (let i = 0; i < n; i++) { const a = u(9, c * 16 + i) * 2 * Math.PI, rr = 2.2 + u(10, c * 16 + i) * 5.5, x = +(cx + Math.cos(a) * rr).toFixed(2), z = +(cz + Math.sin(a) * rr).toFixed(2);
+      out.push({kind: 'cypress', cluster: c, pos: [x, hillY(x, z, P), z], h: +(T.cypressH[0] + u(11, c * 16 + i) * (T.cypressH[1] - T.cypressH[0])).toFixed(2)}); } }
   return out;
 }
 // the whole set's bounding radius (cameras, shadow box)
 export const setRadius = (P = THEATRE) => caveaOuter(P) + 6;
 
 // ---- three.js builder ----------------------------------------------------------------------------------------------------------------------------------------------------
-// buildTheatre(T, {mats: {stone, ring, earth, dark}, P, tile}) -> {group, tagged: {cavea, orchestra, stage, skene, plinths, terrain}, stats}
+// buildTheatre(T, {mats: {stone, ring, wood, terrain}, P, tile}) -> {group, tagged: {cavea, orchestra, stage, skene, plinths, columns, doors, terrain}, stats}
+// the terrain is one indexed polar mesh with a `grassMix` attribute (0 = packed earth near the theatre, 1 = dry grass) for the caller's terrain material
 // geometry: annular sectors (top + riser + outer + ends) with world-planar UVs (`tile` studs a texture repeat), merged one mesh per material and part.
 export function buildTheatre(T, {mats, P = THEATRE, tile = 7, segDeg = 2} = {}) {
-  const G = {stone: {cavea: [], stage: [], skene: [], plinths: []}, ring: {orchestra: [], plinths: []}, earth: {terrain: []}, dark: {skene: []}};
+  const G = {stone: {cavea: [], stage: [], skene: []}, ring: {orchestra: [], plinths: [], columns: []}, wood: {doors: []}};
   let IN = [0, 0, 0];   // the current solid's inside point: every quad is wound + lit facing away from it
   const quad = (arr, a, b, c, d) => { let n = cross(sub(d, a), sub(b, a)); const m = [(a[0] + c[0]) / 2 - IN[0], (a[1] + c[1]) / 2 - IN[1], (a[2] + c[2]) / 2 - IN[2]];
     if (Math.hypot(...n) < 1e-9) return; n = norm(n); if (n[0] * m[0] + n[1] * m[1] + n[2] * m[2] < 0) { n = n.map(v => -v); [b, d] = [d, b]; } for (const p of [a, d, c, a, c, b]) arr.push({p, n}); };
@@ -136,9 +144,10 @@ export function buildTheatre(T, {mats, P = THEATRE, tile = 7, segDeg = 2} = {}) 
   const box = (arr, x0, x1, y0, y1, z0, z1) => { IN = [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2]; const v = (x, y, z) => [x, y, z];
     quad(arr, v(x0, y1, z0), v(x0, y1, z1), v(x1, y1, z1), v(x1, y1, z0)); quad(arr, v(x0, y0, z1), v(x1, y0, z1), v(x1, y1, z1), v(x0, y1, z1)); quad(arr, v(x1, y0, z0), v(x0, y0, z0), v(x0, y1, z0), v(x1, y1, z0));
     quad(arr, v(x1, y0, z1), v(x1, y0, z0), v(x1, y1, z0), v(x1, y1, z1)); quad(arr, v(x0, y0, z0), v(x0, y0, z1), v(x0, y1, z1), v(x0, y1, z0)); quad(arr, v(x0, y0, z0), v(x1, y0, z0), v(x1, y0, z1), v(x0, y0, z1)); };
-  const cyl = (arr, cx, cz, r, y0, y1, n = 14) => { for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI, b = (i + 1) / n * 2 * Math.PI, p = (t, y) => [cx + r * Math.sin(t), y, cz + r * Math.cos(t)]; quad(arr, p(a, y0), p(b, y0), p(b, y1), p(a, y1)); quad(arr, p(a, y1), p(b, y1), [cx, y1, cz], [cx, y1, cz]); } };
+  const tri = (arr, a, b, c) => { let n = cross(sub(b, a), sub(c, a)); if (Math.hypot(...n) < 1e-9) return; n = norm(n); const m = [(a[0] + b[0] + c[0]) / 3 - IN[0], (a[1] + b[1] + c[1]) / 3 - IN[1], (a[2] + b[2] + c[2]) / 3 - IN[2]]; if (n[0] * m[0] + n[1] * m[1] + n[2] * m[2] < 0) { n = n.map(v => -v); [b, c] = [c, b]; } for (const p of [a, b, c]) arr.push({p, n}); };
+  const cyl = (arr, cx, cz, r, y0, y1, n = 14) => { for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI, b = (i + 1) / n * 2 * Math.PI, p = (t, y) => [cx + r * Math.sin(t), y, cz + r * Math.cos(t)]; IN = [cx, (y0 + y1) / 2, cz]; quad(arr, p(a, y0), p(b, y0), p(b, y1), p(a, y1)); IN = [cx, y1 - 1, cz]; tri(arr, p(a, y1), p(b, y1), [cx, y1, cz]); } };
   // orchestra floor + white ring
-  const O = P.orchestra; { const n = 90; for (let i = 0; i < n; i++) { const a = i / n * 360 - 180, b = (i + 1) / n * 360 - 180, p = (r, t, y) => [r * Math.sin(t * D), y, r * Math.cos(t * D)]; quad(G.stone.cavea, [0, .02, 0], [0, .02, 0], p(O.r, b, .02), p(O.r, a, .02)); } }
+  const O = P.orchestra; { const n = 90; IN = [0, -1, 0]; for (let i = 0; i < n; i++) { const a = i / n * 360 - 180, b = (i + 1) / n * 360 - 180, p = (r, t, y) => [r * Math.sin(t * D), y, r * Math.cos(t * D)]; tri(G.stone.cavea, [0, .02, 0], p(O.r, b, .02), p(O.r, a, .02)); } }
   sector(G.ring.orchestra, O.r, O.r + O.ring, -180, 180, -.2, O.ringH);
   // the walkway between the ring and row 0 (stone, flush)
   sector(G.stone.cavea, O.r + O.ring, P.cavea.r0, -halfArc(P), halfArc(P), -.2, .04);
@@ -149,28 +158,42 @@ export function buildTheatre(T, {mats, P = THEATRE, tile = 7, segDeg = 2} = {}) 
   sector(G.stone.cavea, dzm.inner, dzm.outer, -halfArc(P), halfArc(P), 0, dzm.top);
   // retaining walls closing both ends: stepped blocks a little higher than each row, just outside the arc
   const C = P.cavea; for (const sgn of [-1, 1]) for (const row of [{inner: O.r + O.ring, outer: C.r0, top: .4}, ...R, {...dzm}]) { const rm = (row.inner + row.outer) / 2, w = C.wallT / rm / D, t0 = sgn * halfArc(P), t1 = t0 + sgn * w; sector(G.stone.cavea, row.inner, row.outer + .02, Math.min(t0, t1), Math.max(t0, t1), 0, row.top + C.wallUp); }
-  // stage platform + the columns on its front face
+  // stage platform + its front wall dressing: engaged half-columns (full height) under a thin lintel
   const S = P.stage, zf = S.front, zb = S.front - S.d; box(G.stone.stage, -S.w / 2, S.w / 2, 0, S.h, zb, zf);
-  for (let i = 0; i < S.columns; i++) { const x = -S.w / 2 + 2.5 + (S.w - 5) * i / (S.columns - 1); cyl(G.ring.plinths, x, zf + S.colR * .6, S.colR, 0, S.h); box(G.ring.plinths, x - .62, x + .62, S.h - .02, S.h + .14, zf - .4, zf + 1.1); }
-  // skene: a wall with doorways (blocks around the holes) + dark rooms behind each door
-  const K = P.skene, kz1 = zb, kz0 = zb - K.d, top = S.h + K.h, xs = Array.from({length: K.doors}, (_, i) => (i - (K.doors - 1) / 2) * K.doorSpan);
-  { let x = -K.w / 2; for (const cx of xs) { box(G.stone.skene, x, cx - K.doorW / 2, 0, top, kz0, kz1); box(G.stone.skene, cx - K.doorW / 2, cx + K.doorW / 2, S.h + K.doorH, top, kz0, kz1); x = cx + K.doorW / 2; box(G.dark.skene, cx - K.doorW / 2 - .1, cx + K.doorW / 2 + .1, S.h, S.h + K.doorH + .1, kz0 - 3, kz0 - .01); } box(G.stone.skene, x, K.w / 2, 0, top, kz0, kz1); }
+  const halfCyl = (arr, cx, cz, r, y0, y1, n = 10) => { IN = [cx, (y0 + y1) / 2, cz - .01]; for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + i / n * Math.PI, b = -Math.PI / 2 + (i + 1) / n * Math.PI, p = (t, y) => [cx + r * Math.sin(t), y, cz + r * Math.cos(t)]; quad(arr, p(a, y0), p(b, y0), p(b, y1), p(a, y1)); } };
+  for (let i = 0; i < S.columns; i++) { const x = -S.w / 2 + 2.5 + (S.w - 5) * i / (S.columns - 1); halfCyl(G.ring.columns, x, zf, S.colR, 0, S.h - S.lintel); }
+  box(G.ring.columns, -S.w / 2, S.w / 2, S.h - S.lintel, S.h, zf - .02, zf + S.colR + .08);
+  // paraskenia (the side wings at stage height)
+  const PK = P.paraskenia; if (PK) for (const sg of [-1, 1]) box(G.stone.stage, Math.min(sg * PK.from, sg * PK.to), Math.max(sg * PK.from, sg * PK.to), 0, S.h, PK.back, PK.front);
+  // skene: a wall with 3 doorways, each framed (marble jambs + lintel) and closed by a dark wood door set into the wall; 4 columns; cornice + a low pediment over the centre
+  const K = P.skene, kz1 = zb, kz0 = zb - K.d, top = S.h + K.h, xs = Array.from({length: K.doors}, (_, i) => (i - (K.doors - 1) / 2) * K.doorSpan), fr = K.frame;
+  { let x = -K.w / 2; for (const cx of xs) { box(G.stone.skene, x, cx - K.doorW / 2, 0, top, kz0, kz1); box(G.stone.skene, cx - K.doorW / 2, cx + K.doorW / 2, S.h + K.doorH, top, kz0, kz1); box(G.stone.skene, cx - K.doorW / 2, cx + K.doorW / 2, 0, S.h, kz0, kz1); x = cx + K.doorW / 2;
+      box(G.wood.doors, cx - K.doorW / 2, cx + K.doorW / 2, S.h, S.h + K.doorH, kz0 + .3, kz1 - .35);
+      for (const sx of [-1, 1]) box(G.ring.columns, cx + sx * (K.doorW / 2 + fr / 2) - fr / 2, cx + sx * (K.doorW / 2 + fr / 2) + fr / 2, S.h, S.h + K.doorH + fr, kz1 - .05, kz1 + .25);
+      box(G.ring.columns, cx - K.doorW / 2 - fr, cx + K.doorW / 2 + fr, S.h + K.doorH, S.h + K.doorH + fr, kz1 - .05, kz1 + .3); }
+    box(G.stone.skene, x, K.w / 2, 0, top, kz0, kz1); }
   box(G.stone.skene, -K.w / 2 - .3, K.w / 2 + .3, top, top + .6, kz0 - .3, kz1 + .3);   // cornice
-  box(G.stone.skene, -K.w / 2 + .2, K.w / 2 - .2, 0, top - .2, kz0 - 3.2, kz0 - .02);  // the back block (closes the door rooms)
-  // statue plinths (ring marble): stepped, one per tier per wing
-  const SS = P.statues; for (const sgn of [-1, 1]) { const x0 = sgn * (SS.wingFrom - 1.2), x1 = sgn * Math.min(S.w / 2, SS.wingFrom + 2 * SS.step + 1.15);
-    box(G.ring.plinths, Math.min(x0, x1), Math.max(x0, x1), S.h, S.h + SS.plinthH[0], SS.front - .9, SS.front + .9); box(G.ring.plinths, Math.min(x0, x1), Math.max(x0, x1), S.h, S.h + SS.plinthH[1], zb, SS.back + .7); }
-  // hillside terrain (polar-ish grid over the visible area only: behind and beside the cavea, the stage flanks)
-  { const Hh = P.hill, step = 3.2, x0 = -Hh.reach, x1 = Hh.reach, z0 = -90, z1 = Hh.reach, nx = Math.round((x1 - x0) / step), nz = Math.round((z1 - z0) / step), Y = (i, j) => { const x = x0 + i * step, z = z0 + j * step; return [x, hillY(x, z, P), z]; };
-    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const a = Y(i, j); IN = [a[0] + step / 2, Math.min(a[1], Y(i + 1, j + 1)[1]) - 50, a[2] + step / 2]; quad(G.earth.terrain, Y(i, j), Y(i, j + 1), Y(i + 1, j + 1), Y(i + 1, j)); } }
+  for (const cx of K.columns) { cyl(G.ring.columns, cx, kz1 + K.colR + .15, K.colR, S.h, top, 16); box(G.ring.columns, cx - K.colR - .15, cx + K.colR + .15, S.h, S.h + .3, kz1 + .05, kz1 + 2 * K.colR + .3); }
+  { const pw = K.pediment.w / 2, ph = K.pediment.h, y0 = top + .6, za = kz0 - .3, zb2 = kz1 + .3, zm = (za + zb2) / 2; IN = [0, y0 + ph / 3, zm];   // triangular prism, ridge along x
+    quad(G.stone.skene, [-pw, y0, zb2], [pw, y0, zb2], [pw, y0 + ph, zm], [-pw, y0 + ph, zm]); quad(G.stone.skene, [-pw, y0, za], [pw, y0, za], [pw, y0 + ph, zm], [-pw, y0 + ph, zm]);
+    tri(G.stone.skene, [-pw, y0, za], [-pw, y0, zb2], [-pw, y0 + ph, zm]); tri(G.stone.skene, [pw, y0, za], [pw, y0, zb2], [pw, y0 + ph, zm]); }
+  // statue plinths: one per statue (ring marble)
+  for (let i = 1; i <= P.statues.n; i++) { const pl = statueSlot(i, P).plinth; box(G.ring.plinths, pl.at[0] - pl.w / 2, pl.at[0] + pl.w / 2, pl.at[1], pl.at[1] + pl.h, pl.at[2] - pl.d / 2, pl.at[2] + pl.d / 2); }
   // -> meshes
   const group = new T.Group(); group.name = 'theatre'; const tagged = {}; let tris = 0;
   for (const [mk, parts] of Object.entries(G)) for (const [part, arr] of Object.entries(parts)) { if (!arr.length) continue;
     const pos = new Float32Array(arr.length * 3), nor = new Float32Array(arr.length * 3), uv = new Float32Array(arr.length * 2);
     arr.forEach(({p, n}, i) => { pos.set(p, i * 3); nor.set(n, i * 3); const ax = Math.abs(n[0]), ay = Math.abs(n[1]), az = Math.abs(n[2]); const u = ay >= ax && ay >= az ? [p[0], p[2]] : ax >= az ? [p[2], p[1]] : [p[0], p[1]]; uv[i * 2] = u[0] / tile; uv[i * 2 + 1] = u[1] / tile; });
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('normal', new T.BufferAttribute(nor, 3)); g.setAttribute('uv', new T.BufferAttribute(uv, 2));
-    if (mk === 'earth') g.computeVertexNormals();
-    const m = new T.Mesh(g, mats[mk]); m.name = `theatre:${part}:${mk}`; m.castShadow = mk !== 'earth'; m.receiveShadow = true; m.userData.tag = part; group.add(m); (tagged[part] ??= []).push(m); tris += arr.length / 3; }
+    const m = new T.Mesh(g, mats[mk]); m.name = `theatre:${part}:${mk}`; m.castShadow = true; m.receiveShadow = true; m.userData.tag = part; group.add(m); (tagged[part] ??= []).push(m); tris += arr.length / 3; }
+  // terrain: indexed polar mesh (smooth normals), rings growing outward to the ridge; `mix` 0 = packed earth (near the theatre), 1 = dry grass
+  { const Hh = P.hill, rs = [0]; let r = 0, dr = 1.6; while (r < Hh.reach) { r += dr; rs.push(+r.toFixed(3)); if (r > 80) dr = Math.min(dr * 1.045, 18); } const nt = 180, Ro = caveaOuter(P);
+    const pos = [], uv = [], mix = [], idx = [];
+    for (const rr of rs) for (let k = 0; k < nt; k++) { const a = k / nt * 2 * Math.PI, x = rr * Math.sin(a), z = rr * Math.cos(a), y = hillY(x, z, P); pos.push(x, y, z); uv.push(x / (tile * 1.7), z / (tile * 1.7));
+      mix.push(Math.min(1, Math.max(0, smooth(Ro + 2, Ro + 26, rr) * (.8 + .35 * vnoise(x * 1.7, z * 1.7)) + (rr > 30 && rr < Ro && Math.abs(Math.atan2(x, z) / D) > halfArc(P) + 6 ? .55 : 0)))); }
+    for (let i = 0; i < rs.length - 1; i++) for (let k = 0; k < nt; k++) { const a = i * nt + k, b = i * nt + (k + 1) % nt, c = (i + 1) * nt + (k + 1) % nt, d = (i + 1) * nt + k; idx.push(a, d, c, a, c, b); }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setAttribute('grassMix', new T.Float32BufferAttribute(mix, 1)); g.setIndex(idx); g.computeVertexNormals();
+    const m = new T.Mesh(g, mats.terrain); m.name = 'theatre:terrain'; m.receiveShadow = true; m.castShadow = true; m.userData.tag = 'terrain'; group.add(m); tagged.terrain = [m]; tris += idx.length / 3; }
   return {group, tagged, stats: {tris, rows: R.length, capacity: capacity(P), aisles: P.aisles.lower + P.aisles.upper}};
 }
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], norm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };

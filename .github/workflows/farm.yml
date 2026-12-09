@@ -712,9 +712,9 @@ jobs:
         run: echo "greek2 failed - see review/you-win-again/greek2-run.txt, greek2-join.txt, greek2-gates.json" && exit 1
 
   # GREEK-4 THEATRE (keyword `theatre`, You Win Again): the theatre kit (parts/locations/theatre.js) on its look-dev stage (engine/fixtures/theatre: real assets only, look5 = one HDRI + one sun + one exposure).
-  # theatreprep fetches the GREEK-2 Roblox list again (key route, paced, cache only, D6) + the CC0 cache (assets/realism.json theatre_* slots) and saves both under this run's key;
-  # theatremat renders the 4 stone candidates on T1's camera and PICKS by lookmetrics vs the Volze bands (LESSONS 9); 5 shards render T1..T6 with the pick; the join builds
-  # review/you-win-again/theatre-sheet.png + theatre-materials.png + theatre-gates.json and commits them ITSELF, ALWAYS (LESSONS 3/4/15); never the Roblox files.
+  # theatreprep fetches the GREEK-2 Roblox list again (key route, paced, cache only, D6) + the CC0 caches (assets/realism.json + scripts/v2/theatre-cc0.py: 3 warm low-sun Poly Haven
+  # HDRIs, dry grass, dark wood) and saves them under this run's key / its artifact; 15 shards = 3 HDRIs x 5 tile groups (stone C2, owner pick); the join builds
+  # review/you-win-again/theatre-hdri.png (the 3 skies side by side) + theatre-sheet-H1..H3.png + theatre-gates.json and commits them ITSELF, ALWAYS (LESSONS 3/4/15); never the Roblox files.
   theatreprep:
     needs: plan
     if: needs.plan.outputs.run_theatre == 'true'
@@ -733,6 +733,11 @@ jobs:
           node scripts/v2/greek2-entries.js 2>&1 | tee -a review/you-win-again/theatre-run.txt
           node -e "const G=require('./cast/greek2.json');const bad=[1,3,7,8,9].filter(n=>!G.ACTORS.find(a=>a.n===n&&a.ok&&a.entry));if(bad.length||!G.HERO){console.log('THEATRE ASSET FAIL: actors',bad,'hero',!!G.HERO);process.exit(1)}console.log('theatre actors OK: #1 #3 #7 #8 #9 + hero')" 2>&1 | tee -a review/you-win-again/theatre-run.txt
           python3 -c "import json;m=json.load(open('renders/cache/assets/manifest.json'));print('CC0', {k:v['id'] for k,v in m['materials'].items() if k.startswith('theatre') or k=='city_stone'}, {k:m['models'].get(k,{}).get('id') for k in ('city_tree_fir','city_bush_round')})" | tee -a review/you-win-again/theatre-run.txt
+      - name: Poly Haven CC0 discovery - 3 warm low-sun HDRI candidates + dry grass + dark wood (hard FAIL when any is missing)
+        run: |
+          python3 scripts/v2/theatre-cc0.py --out renders/cache/theatre --report renders/theatreprep/theatre-cc0.json 2>&1 | tee -a review/you-win-again/theatre-run.txt
+          cp renders/theatreprep/theatre-cc0.json review/you-win-again/theatre-cc0.json
+          python3 -c "import json;m=json.load(open('renders/cache/theatre/manifest.json'));bad=[k for k in ('H1','H2','H3') if m['hdri'].get(k,{}).get('error') or not m['hdri'].get(k,{}).get('file')]+[k for k in ('grass','wood') if m.get(k,{}).get('error')];print('THEATRE CC0', {k:v.get('id') for k,v in m['hdri'].items()}, m.get('grass',{}).get('id'), m.get('wood',{}).get('id'));exit(1 if bad else 0)" 2>&1 | tee -a review/you-win-again/theatre-run.txt; exit ${PIPESTATUS[0]}
       - name: Save the Roblox cache under this run's own key
         if: always()
         uses: actions/cache/save@v4
@@ -741,39 +746,13 @@ jobs:
           key: roblox-theatre-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Stage
         if: always()
-        run: mkdir -p out && cp --parents cast/greek2.json review/you-win-again/theatre-run.txt out/ 2>/dev/null || true
+        run: mkdir -p out && cp --parents cast/greek2.json review/you-win-again/theatre-run.txt review/you-win-again/theatre-cc0.json out/ 2>/dev/null || true; cp -a --parents renders/cache/theatre out/ 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: theatreprep-out, path: out, retention-days: 3}
 
-  theatremat:
-    needs: [plan, theatreprep]
-    if: needs.plan.outputs.run_theatre == 'true'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/farm-setup
-        with: {roblox: 'false'}
-      - name: Restore EXACTLY the theatreprep Roblox cache
-        uses: actions/cache/restore@v4
-        with:
-          path: assets/roblox
-          key: roblox-theatre-${{ github.run_id }}-${{ github.run_attempt }}
-          fail-on-cache-miss: true
-      - uses: actions/download-artifact@v4
-        with: {name: theatreprep-out, path: art-tp}
-      - name: 4 stone candidates on T1's camera + the pick (lookmetrics vs the Volze bands)
-        run: |
-          cp -a art-tp/cast/. cast/; mkdir -p renders/theatre-mat review/you-win-again
-          node scripts/v2/theatre-shard.js --out renders/theatre-mat --mat | tee renders/theatre-mat/mat.txt || true
-          python3 scripts/v2/theatre-join.py pick --dir renders/theatre-mat --out renders/theatre-mat --pick renders/theatre-mat/pick.json | tee -a renders/theatre-mat/mat.txt
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: theatremat-out, path: renders/theatre-mat, retention-days: 3}
-
   theatreshard:
-    needs: [plan, theatreprep, theatremat]
+    needs: [plan, theatreprep]
     if: needs.plan.outputs.run_theatre == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 120
@@ -781,11 +760,21 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: t16, cmd: 'node scripts/v2/theatre-shard.js --out renders/theatre --tiles T1,T6 --pick art-tm/pick.json'}
-          - {name: t2, cmd: 'node scripts/v2/theatre-shard.js --out renders/theatre --tiles T2 --pick art-tm/pick.json'}
-          - {name: t3, cmd: 'node scripts/v2/theatre-shard.js --out renders/theatre --tiles T3 --pick art-tm/pick.json'}
-          - {name: t4, cmd: 'node scripts/v2/theatre-shard.js --out renders/theatre --tiles T4 --pick art-tm/pick.json'}
-          - {name: t5, cmd: 'node scripts/v2/theatre-shard.js --out renders/theatre --tiles T5 --pick art-tm/pick.json'}
+          - {name: h1-t16, cmd: 'node scripts/v2/theatre-shard.js --hdri H1 --out renders/theatre --tiles T1,T6'}
+          - {name: h1-t2, cmd: 'node scripts/v2/theatre-shard.js --hdri H1 --out renders/theatre --tiles T2'}
+          - {name: h1-t3, cmd: 'node scripts/v2/theatre-shard.js --hdri H1 --out renders/theatre --tiles T3'}
+          - {name: h1-t4, cmd: 'node scripts/v2/theatre-shard.js --hdri H1 --out renders/theatre --tiles T4'}
+          - {name: h1-t5, cmd: 'node scripts/v2/theatre-shard.js --hdri H1 --out renders/theatre --tiles T5'}
+          - {name: h2-t16, cmd: 'node scripts/v2/theatre-shard.js --hdri H2 --out renders/theatre --tiles T1,T6'}
+          - {name: h2-t2, cmd: 'node scripts/v2/theatre-shard.js --hdri H2 --out renders/theatre --tiles T2'}
+          - {name: h2-t3, cmd: 'node scripts/v2/theatre-shard.js --hdri H2 --out renders/theatre --tiles T3'}
+          - {name: h2-t4, cmd: 'node scripts/v2/theatre-shard.js --hdri H2 --out renders/theatre --tiles T4'}
+          - {name: h2-t5, cmd: 'node scripts/v2/theatre-shard.js --hdri H2 --out renders/theatre --tiles T5'}
+          - {name: h3-t16, cmd: 'node scripts/v2/theatre-shard.js --hdri H3 --out renders/theatre --tiles T1,T6'}
+          - {name: h3-t2, cmd: 'node scripts/v2/theatre-shard.js --hdri H3 --out renders/theatre --tiles T2'}
+          - {name: h3-t3, cmd: 'node scripts/v2/theatre-shard.js --hdri H3 --out renders/theatre --tiles T3'}
+          - {name: h3-t4, cmd: 'node scripts/v2/theatre-shard.js --hdri H3 --out renders/theatre --tiles T4'}
+          - {name: h3-t5, cmd: 'node scripts/v2/theatre-shard.js --hdri H3 --out renders/theatre --tiles T5'}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/farm-setup
@@ -798,11 +787,9 @@ jobs:
           fail-on-cache-miss: true
       - uses: actions/download-artifact@v4
         with: {name: theatreprep-out, path: art-tp}
-      - uses: actions/download-artifact@v4
-        with: {name: theatremat-out, path: art-tm}
-      - name: Render this shard's tiles with the picked stone
+      - name: Render this shard's tiles (stone C2, this shard's HDRI)
         run: |
-          cp -a art-tp/cast/. cast/; mkdir -p renders/theatre
+          cp -a art-tp/cast/. cast/; mkdir -p renders/theatre renders/cache; cp -a art-tp/renders/cache/theatre renders/cache/
           ${{ matrix.cmd }} | tee renders/theatre/${{ matrix.name }}.txt || true
           cp renders/theatre/shard.json renders/theatre/${{ matrix.name }}.json 2>/dev/null || true; rm -f renders/theatre/shard.json
       - uses: actions/upload-artifact@v4
@@ -810,7 +797,7 @@ jobs:
         with: {name: 'theatreshard-${{ matrix.name }}', path: renders/theatre, retention-days: 2}
 
   theatre:
-    needs: [plan, theatreprep, theatremat, theatreshard]
+    needs: [plan, theatreprep, theatreshard]
     if: always() && !cancelled() && needs.plan.outputs.run_theatre == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -823,9 +810,6 @@ jobs:
         with: {path: art-ts, pattern: 'theatreshard-*'}
         continue-on-error: true
       - uses: actions/download-artifact@v4
-        with: {name: theatremat-out, path: art-tm}
-        continue-on-error: true
-      - uses: actions/download-artifact@v4
         with: {name: theatreprep-out, path: art-tp}
         continue-on-error: true
       - name: Join; sheet (<= 1600 px); gates; tests
@@ -835,9 +819,9 @@ jobs:
           pip install --break-system-packages pillow numpy opencv-python-headless >/dev/null 2>&1 || pip install pillow numpy opencv-python-headless
           mkdir -p review/you-win-again; rc=0
           cp art-tp/review/you-win-again/theatre-run.txt review/you-win-again/ 2>/dev/null || true
-          cp art-tm/theatre-materials.png art-tm/theatre-materials.json review/you-win-again/ 2>/dev/null || true
-          { cat art-tm/mat.txt 2>/dev/null; for f in art-ts/*/*.txt; do echo "== $f"; cat "$f"; done; } > review/you-win-again/theatre-join.txt
-          python3 scripts/v2/theatre-join.py sheet --dir art-ts --out review/you-win-again --mat art-tm 2>&1 | tee -a review/you-win-again/theatre-join.txt || rc=1
+          cp art-tp/review/you-win-again/theatre-cc0.json review/you-win-again/ 2>/dev/null || true
+          { for f in art-ts/*/*.txt; do echo "== $f"; cat "$f"; done; } > review/you-win-again/theatre-join.txt
+          python3 scripts/v2/theatre-join.py sheet --dir art-ts --out review/you-win-again 2>&1 | tee -a review/you-win-again/theatre-join.txt || rc=1
           node --test tests/v2/theatre.test.js 2>&1 | tail -8 | tee -a review/you-win-again/theatre-join.txt || rc=1
           exit $rc
       - name: Commit the results (always; never the Roblox files, D6)
@@ -846,9 +830,9 @@ jobs:
           git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           git add review/you-win-again
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
-          git diff --cached --quiet || { git commit -m "farm: GREEK-4 theatre sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
+          git diff --cached --quiet || { git commit -m "farm: GREEK-4 fix-round theatre sheets (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: Red when the join, an asset or a gate failed
-        if: steps.join.outcome == 'failure' || needs.theatreprep.result != 'success' || needs.theatremat.result != 'success'
+        if: steps.join.outcome == 'failure' || needs.theatreprep.result != 'success'
         run: echo "theatre failed - see review/you-win-again/theatre-join.txt, theatre-gates.json" && exit 1
 
   collect:
