@@ -31,10 +31,10 @@ VARIANTS = {
     'faceB': {'note': 'tired, patient: longer face, eyes set a little deeper, longer nose, lower mouth corners', 'targets': {'head/*head-scale-vert-incr*': .3, 'eyebrows/*eyebrows-angle-down*': .45, 'nose/*nose-scale-vert-incr*': .45, 'chin/*chin-height-incr*': .35, 'mouth/*mouth-angles-down*': .25}},
     'faceC': {'note': 'gentle grandfather: broader face, wider nose, wider calm mouth, round chin', 'targets': {'head/*head-scale-horiz-incr*': .3, 'nose/*nose-scale-horiz-incr*': .45, 'mouth/*mouth-scale-horiz-incr*': .35, 'chin/*chin-width-incr*': .4, 'cheek/*cheek-bones-decr*': .3}},
 }
-PICK = {'skin': [r'old.*(caucasian|lightskinned|light).*male', r'old.*male', r'middleage.*(caucasian|light).*male'],
+PICK = {'skin': [r'^old_(caucasian|lightskinned|light)_male\b', r'^old_[a-z]+_male\b', r'^middleage_(caucasian|light)_male\b'],   # '_male' never matches 'female'
         'eyes': [r'high.?poly', r'low.?poly'], 'eyes_mat': [r'(grey|gray|lightblue|blue|brown)'],
         'eyebrows': [r'eyebrow0(10|01|04|05)', r'eyebrow'], 'eyelashes': [r'eyelashes0?2', r'eyelashes'],
-        'hair': [r'(short0?4|short0?2|short0?1|bob|ponytail)', r'.*']}
+        'hair': [r'^short02', r'^short04', r'^short01', r'^short03', r'^short']}   # ordered: a short, thinning-friendly cut for an old man; never a bob / braid
 GREY_HAIR = (.80, .80, .78)     # soft grey-white (beard, brows, hair)
 PALE = (.94, .93, .95)          # cloud-pale skin target
 BEARD = {'layers': 6, 'step': .0016, 'firstOff': .0005}   # shell offsets in Blender units (MPFB scale .1: 1 unit ≈ 1 m)
