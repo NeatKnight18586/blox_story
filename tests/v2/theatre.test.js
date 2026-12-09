@@ -1,7 +1,7 @@
 // tests/v2/theatre.test.js — GREEK-4 theatre kit: the pure layout maths of parts/locations/theatre.js (no three.js).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {THEATRE, rows, diazoma, aisleAngles, wedges, seats, crowdSeats, stageMark, statueSlot, aislePath, hillY, treeSpots, caveaOuter, capacity} from '../../parts/locations/theatre.js';
+import {THEATRE, rows, diazoma, aisleAngles, wedges, seats, crowdSeats, stageMark, statueSlot, aislePath, hillY, treeSpots, caveaOuter, capacity, halfArc, sundial, sundialStep} from '../../parts/locations/theatre.js';
 const near = (a, b, e = 1e-6) => Math.abs(a - b) <= e;
 test('rows: lower r_i = 16 + 2.4 i, h_i = 1.0 + 1.2 i; a 3-stud diazoma; 8 upper rows on the same tread / riser', () => {
   const R = rows(); assert.equal(R.length, 20); for (let i = 0; i < 12; i++) { assert.ok(near(R[i].inner, 16 + 2.4 * i)); assert.ok(near(R[i].top, 1 + 1.2 * i)); }
@@ -50,4 +50,17 @@ test('hillside + trees: flat under the rows, the orchestra and the stage; the hi
   const T = treeSpots(), C = T.filter(t => t.kind === 'cypress'); assert.equal(T.length - C.length, THEATRE.trees.olives); assert.ok(C.length >= THEATRE.trees.clusters * 3);
   assert.ok(C.every(t => t.h >= 18), 'cypress >= 3 x the hero'); assert.equal(new Set(C.map(t => t.cluster)).size, THEATRE.trees.clusters);
   for (const t of T) { const r = Math.hypot(t.pos[0], t.pos[2]); assert.ok(near(t.pos[1], hillY(t.pos[0], t.pos[2]), 1e-3)); assert.ok(r > caveaOuter() || t.pos[2] < -40, JSON.stringify(t)); }
+});
+test('terrain: every visible slope <= 30 deg (no sheer walls; the rows and their retaining walls excluded)', () => {
+  const Ro = caveaOuter(), ha = halfArc(), D = Math.PI / 180, h = .5, lim = THEATRE.hill.maxSlopeDeg; let worst = 0;
+  for (let x = -600; x <= 600; x += 2.5) for (let z = -600; z <= 600; z += 2.5) { const r = Math.hypot(x, z), a = Math.abs(Math.atan2(x, z) / D); if (r > 620 || (r < Ro + 1 && a <= ha + 2 + THEATRE.cavea.wallT / Math.max(r, 1) / D)) continue;
+    const gx = (hillY(x + h, z) - hillY(x - h, z)) / (2 * h), gz = (hillY(x, z + h) - hillY(x, z - h)) / (2 * h); worst = Math.max(worst, Math.atan(Math.hypot(gx, gz)) / D); }
+  assert.ok(worst <= lim + .5, 'max slope ' + worst.toFixed(1));
+});
+test('sundial: the shadow tip is a pure function of t, from the first carved line to the last, on the front step', () => {
+  const S = THEATRE.sundial, st = sundialStep(); assert.deepEqual(sundial(17), sundial(17));
+  assert.equal(sundial(0).angleDeg, S.lines[0]); assert.equal(sundial(S.T / 2).angleDeg, S.lines[1]); assert.equal(sundial(S.T).angleDeg, S.lines[2]); assert.equal(sundial(-5).frac, 0); assert.equal(sundial(S.T * 3).frac, 1);
+  assert.deepEqual([0, S.T / 2, S.T].map(t => sundial(t).line), [0, 1, 2]);
+  for (let t = 0; t <= S.T; t += 1.5) { const d = sundial(t); assert.ok(d.tip[0] > st.x0 && d.tip[0] < st.x1 && d.tip[2] > st.z0 && d.tip[2] < st.z1, 'tip on the step ' + t); }
+  assert.ok(st.z0 === THEATRE.stage.front && st.h < THEATRE.stage.h, 'a step in front of the stage');
 });

@@ -21,15 +21,16 @@ try {
   page.setDefaultTimeout(1800000);
   await page.goto(`${server.url}/engine/fixtures/theatre/index.html?hdri=${hdri}`); await page.waitForFunction(() => window.__th, null, {timeout: 900000});
   const t0 = Date.now(), rep = await page.evaluate(s => window.__th.build(s), {hero, actors}); res._build = rep; res._info = await page.evaluate(() => window.__th.info()); res._buildSec = Math.round((Date.now() - t0) / 1000);
-  console.log('build', JSON.stringify({errors: rep.errors, materials: rep.materials, env: res._info.env, clock: rep.clock, statues: rep.statueCheck, trees: rep.trees, medusa: rep.medusa, tris: rep.tris, sec: res._buildSec}));
+  console.log('build', JSON.stringify({errors: rep.errors, materials: rep.materials, env: res._info.env, sundial: rep.sundial, statues: rep.statueCheck, trees: rep.trees, medusa: rep.medusa, tris: rep.tris, sec: res._buildSec}));
   if (rep.errors?.length) throw Error('asset_loaded FAIL ' + rep.errors.join('; '));
   {
     let T1raw = null;
     for (const name of tiles) { const t = Date.now(); try {
-        const r = await page.evaluate(([n, raw]) => { const o = window.__th.tile(n, n === 'T1' ? {w: 1920, h: 1080} : n === 'T6' ? {cam: raw} : {}); return {png: o.png, gate: o.gate, cam: o.cam, raw: o.raw ?? null, tried: o.tried}; }, [name, T1raw]);
+        const r = await page.evaluate(([n, raw]) => { const o = window.__th.tile(n, n === 'T1' ? {w: 1920, h: 1080} : n === 'T6' ? {cam: raw} : {}); return {png: o.png, pngs: o.pngs ?? null, states: o.states ?? null, gate: o.gate, cam: o.cam, raw: o.raw ?? null, tried: o.tried}; }, [name, T1raw]);
         if (name === 'T1') T1raw = r.raw;
         if (name === 'T6' && !T1raw) throw Error('T6 needs T1 in the same shard');
-        writeFileSync(`${out}/${name}.png`, b64(r.png)); res[name] = {file: `${name}.png`, gate: r.gate, cam: r.cam, tried: r.tried, sec: Math.round((Date.now() - t) / 1000)};
+        if (r.pngs) r.pngs.forEach((u, i) => writeFileSync(`${out}/${name}${'abc'[i]}.png`, b64(u))); else writeFileSync(`${out}/${name}.png`, b64(r.png));
+        res[name] = {file: r.pngs ? null : `${name}.png`, files: r.pngs ? r.pngs.map((_, i) => `${name}${'abc'[i]}.png`) : null, states: r.states, gate: r.gate, cam: r.cam, tried: r.tried, sec: Math.round((Date.now() - t) / 1000)};
         console.log(name, r.gate.pass ? 'GATE PASS' : 'GATE FAIL', JSON.stringify({covered: r.gate.covered, unocc: r.gate.unoccluded, clear: r.gate.clearance, cam: r.cam.label, tried: Array.isArray(r.tried) ? r.tried.length : r.tried, sec: res[name].sec}));
         if (!r.gate.pass) code = 1;
       } catch (e) { res[name] = {error: String(e.message ?? e).slice(0, 500)}; console.log(name, 'ERROR', res[name].error); code = 1; } }

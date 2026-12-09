@@ -71,6 +71,16 @@ def tex(slot, ranked):
             v = TX[k]; man[slot] = {'id': k, 'maps': maps, 'name': v.get('name'), 'tags': v.get('tags'), 'categories': v.get('categories'), 'score': s, 'url': f'https://polyhaven.com/a/{k}', 'dir': 'renders/cache/theatre'}; return
         except Exception as e: print(slot, k, e, file=sys.stderr)
     man[slot] = {'error': f'no {slot} texture on Poly Haven matched'}
+# final round: 3 explicit ground candidates (owner: warm earth / dry grass / grass + rock), picked by picture on the local sheet; the fixture's ?ground=G# chooses
+GROUND = {'G1': 'gravelly_sand', 'G2': 'grass_ground', 'G3': 'rocky_terrain_02'}
+for g, k in GROUND.items():
+    try:
+        files = get(f'{API}/files/{k}'); d = os.path.join(A.out, k); os.makedirs(d, exist_ok=True); maps = {}
+        for key, ph in {'albedo': 'Diffuse', 'normal': 'nor_gl', 'rough': 'Rough'}.items():
+            f = files.get(ph, {}).get('1k', {}).get('jpg')
+            if f: name = os.path.basename(f['url']); fetch(f['url'], os.path.join(d, name)); maps[key] = name
+        v = TX.get(k, {}); man.setdefault('ground', {})[g] = {'id': k, 'maps': maps, 'name': v.get('name'), 'tags': v.get('tags'), 'url': f'https://polyhaven.com/a/{k}', 'dir': 'renders/cache/theatre'} if 'albedo' in maps else {'id': k, 'error': 'no 1k Diffuse jpg'}
+    except Exception as e: man.setdefault('ground', {})[g] = {'id': k, 'error': str(e)[:200]}
 tex('grass', pick_tex(TX, [('grass', 'meadow', 'field')], ['dry', 'yellow', 'golden', 'autumn', 'wild', 'savanna', 'hay', 'brown'], avoid=('artificial', 'turf', 'synthetic', 'aerial')))
 tex('wood', pick_tex(TX, [('wood',), ('plank', 'board', 'door')], ['dark', 'weathered', 'old', 'brown', 'worn'], avoid=('floor', 'parquet', 'painted', 'white', 'laminate', 'bark')))
 json.dump(man, open(os.path.join(A.out, 'manifest.json'), 'w'), indent=1)

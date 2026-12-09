@@ -15,9 +15,15 @@ export const THEATRE = {
   statues: {n: 10, scale: .55, plinth: {w: 2.4, d: 2, h: 1}, gap: 1.5, wingFrom: 17.4, z: -22.5, beanie: 6},   // ONE spaced row a wing (5 + 5), each statue on its own 1-stud plinth
   marks: {medusa: [0, -15.2, 0], challenger: [11.6, -14.9, -90], zeus: [-12.2, -14.9, 70], orchestra: [0, 2.5, 180]},   // [x, z, yawDeg]; y = the floor under the mark
   medusaHeight: 12.5,   // owner 2026-12-09: Medusa's TOTAL height (snake hair included) = 2.5 x a 5-stud character
-  hill: {slope: .32, maxY: 78, sideFall: 50, noise: 2.6, reach: 700, ridge: {r: 470, w: 160, h: [55, 125]}},
-  trees: {olives: 70, clusters: 11, perCluster: [3, 7], cypressH: [20, 30], seed: 11},
-  light: {sunPhiDeg: -130},   // the sun's azimuth in the theatre frame (behind the skene, stage left): the skene's shadow edge crosses the orchestra / lower rows = the episode's clock
+  hill: {slope: .32, maxY: 78, sideFall: 80, noise: 2.6, reach: 700, maxSlopeDeg: 30, ridge: {r: 560, w: 330, h: [50, 115]}},   // final round: every slope <= 30 deg (no sheer walls)
+  trees: {olives: 70, clusters: 13, perCluster: [6, 10], spread: [1.4, 3.6], cypressH: [20, 30], seed: 11, tint: '#6f8460'},   // final round: denser clusters, darker green (a tint on the CC0 card)
+  ground: {pick: 'G2'},   // the far-ground CC0 candidate (scripts/v2/theatre-cc0.py GROUND: G1 warm earth, G2 dry grass, G3 grass + rock), picked by picture
+  // final round (owner): sun 32 deg high from the cavea side, 65 deg off the stage axis (T2 crowd faces + T4 stage front lit front / side), warm ~4500 K; one HDRI + one sun + one exposure
+  light: {sunPhiDeg: -65, sunElDeg: 32, sunColor: '#ffd9b4', sunIntensity: 3.8, envIntensity: .42, exposure: 1.12},
+  // warm haze on the far ground only (the terrain + tree cards): starts beyond the cavea's back wall, the ridge reads as a silhouette
+  haze: {from: 12, to: 560, max: .72, color: '#e6cfb2', power: 1.15},   // from = metres beyond caveaOuter
+  // the sundial = the episode's clock: a front step before the stage (stage-left), a marble gnomon, 3 carved lines to the step's front edge; sundial(t) = the shadow tip
+  sundial: {x: -9, w: 8, d: 3, h: 1.2, gnomon: {h: 1.7, len: 1.5, t: .4}, lines: [-38, 0, 38], lineW: .09, T: 60},
   crowd: {n: 300, spacing: 2.2, every: 2, seed: 5, headYawDeg: 28},
 };
 const D = Math.PI / 180;
@@ -82,6 +88,18 @@ export function statueSlot(i, P = THEATRE) {
   const right = i > half, j = right ? i - half - 1 : half - i, pitch = S.plinth.w + S.gap, x = (right ? 1 : -1) * (S.wingFrom + j * pitch);
   return {i, pos: [+x.toFixed(3), P.stage.h + S.plinth.h, S.z], yaw: 0, scale: S.scale, beanie: i === S.beanie, wing: right ? 'R' : 'L', plinth: {...S.plinth, at: [+x.toFixed(3), P.stage.h, S.z]}};
 }
+// sundial(t, P): the dial's shadow at time t (s): a pure function of t (LESSONS 10). The shadow sweeps from the first carved line (t = 0) to the last (t = T);
+// {base, tip, angleDeg (from +z, toward +x), len, frac (0..1), line (the nearest carved line 0..2)}. step: the front step box {x0, x1, z0, z1, h}.
+export function sundialStep(P = THEATRE) { const S = P.sundial, z0 = P.stage.front; return {x0: S.x - S.w / 2, x1: S.x + S.w / 2, z0, z1: z0 + S.d, h: S.h}; }
+export function sundial(t, P = THEATRE) {
+  const S = P.sundial, st = sundialStep(P), f = Math.min(1, Math.max(0, t / S.T)), a = S.lines[0] + (S.lines.at(-1) - S.lines[0]) * f;
+  const base = [S.x, S.h, st.z0 + .35], len = lineLen(a, P), tip = [base[0] + len * Math.sin(a * D), S.h, base[2] + len * Math.cos(a * D)];
+  let line = 0; S.lines.forEach((l, i) => { if (Math.abs(l - a) < Math.abs(S.lines[line] - a)) line = i; });
+  return {base, tip: tip.map(v => +v.toFixed(4)), angleDeg: +a.toFixed(3), len: +len.toFixed(4), frac: +f.toFixed(4), line};
+}
+// a carved line at angle a runs from the gnomon's foot to the step's front edge (the step down to the orchestra), .15 short of it
+function lineLen(a, P = THEATRE) { const S = P.sundial, st = sundialStep(P), bz = st.z0 + .35, c = Math.cos(a * D), sx = Math.sin(a * D);
+  let L = (st.z1 - .15 - bz) / Math.max(c, 1e-6); if (sx > 1e-6) L = Math.min(L, (st.x1 - .15 - S.x) / sx); if (sx < -1e-6) L = Math.min(L, (st.x0 + .15 - S.x) / sx); return L; }
 // aislePath(k): k = 0..lower-1 the lower stairways (orchestra walkway -> diazoma), k = lower..lower+upper-1 the upper ones (diazoma -> top); one point per half-riser step (centre of its tread)
 export function aislePath(k, P = THEATRE) {
   const nl = P.aisles.lower, sec = k < nl ? 'lower' : 'upper', A = aisleAngles(sec, P), th = A[sec === 'lower' ? k : k - nl]; if (th == null) throw Error('aisle 0..' + (nl + P.aisles.upper - 1));
@@ -99,14 +117,17 @@ const vnoise = (x, z) => { const s = Math.sin(x * .061 + z * .023) * .55 + Math.
 // hillY(x, z): the terrain height. Inside the cavea footprint 0 (the solid rows stand there); behind it the hill keeps the cavea's own rake then rises (slope) to a crest;
 // the flanks (|theta| > half arc) fall off into a low embankment; the orchestra / stage / skene / paraskenia ground (and a margin) stays flat at 0; a distant ridge ring (ridge.r) gives the silhouette.
 export function hillY(x, z, P = THEATRE) {
-  const H = P.hill, r = Math.hypot(x, z), th = Math.atan2(x, z) / D, a = Math.abs(th), ha = halfArc(P), Ro = caveaOuter(P), c = P.cavea;
+  const H = P.hill, r = Math.hypot(x, z), th = Math.atan2(x, z) / D, a = Math.abs(th), ha = halfArc(P), Ro = caveaOuter(P), c = P.cavea, maxS = Math.tan((H.maxSlopeDeg ?? 30) * D);
   const rake = r <= c.r0 ? 0 : Math.min(c.h0 + c.riser * (r - c.r0) / c.tread, rows(P).at(-1).top + .6), behind = r > Ro ? Math.min((r - Ro) * H.slope, 52) : 0;
-  let y = (rake - (r < Ro ? 1.4 : 0) + behind) * (1 - smooth(ha, ha + H.sideFall, a));
+  let y = (rake - 1.4 * (1 - smooth(Ro - 4, Ro, r)) + behind) * (1 - smooth(ha, ha + H.sideFall, a));
   if (r > Ro || a > ha) y += H.noise * vnoise(x, z) * smooth(Ro - 6, Ro + 20, r);
-  const R = H.ridge; if (R) { const k = smooth(R.r - R.w, R.r, r), crest = R.h[0] + (R.h[1] - R.h[0]) * (.5 + .5 * Math.sin(th * D * 3 + 1.1) * .6 + .5 * Math.sin(th * D * 7.3) * .4); y = Math.max(y, k * crest); }
-  if (r < Ro + .5 && a <= ha + 1.5) y = 0;   // under the rows
-  const st = P.stage, sk = P.skene, pk = P.paraskenia, half = Math.max(sk.w / 2, pk?.to ?? 0) + 8, nearStage = Math.abs(x) < half && z < st.front + 2 && z > st.front - st.d - sk.d - 10;
-  if (r < P.orchestra.r + P.orchestra.ring + 1.5 || nearStage) y = 0;
+  const R = H.ridge; if (R) { const k = smooth(R.r - R.w, R.r, r), crest = R.h[0] + (R.h[1] - R.h[0]) * (.5 + .5 * Math.sin(th * D * 3 + 1.1) * .6 + .5 * Math.sin(th * D * 7) * .4); y = Math.max(y, k * crest); }
+  if (r < Ro + .5 && a <= ha + 1.5) return 0;   // under the rows (hidden by the solid cavea)
+  // the flat ground (orchestra + the stage / skene / paraskenia apron) eases into the slopes over a band wide enough to keep every slope <= maxSlopeDeg (no sheer walls)
+  const st = P.stage, sk = P.skene, pk = P.paraskenia, half = Math.max(sk.w / 2, pk?.to ?? 0) + 4, z0 = st.front - st.d - sk.d - 6, z1 = st.front + 2;
+  const dRect = Math.hypot(Math.max(0, Math.abs(x) - half), Math.max(0, z0 - z, z - z1)), dOrch = Math.max(0, r - (P.orchestra.r + P.orchestra.ring + 1.5)) + 600 * (1 - smooth(ha, ha + 40, a)),   // the orchestra eases only toward the open sides (parodoi)
+    d = Math.min(dRect, dOrch);
+  y = Math.max(-1, y); const band = Math.max(5, 2.6 * Math.max(0, y) / maxS); y *= smooth(0, band, d);
   return +Math.max(-1, Math.min(H.maxY + (R ? R.h[1] : 0), y)).toFixed(3);
 }
 // tree spots (impostor cards): olives scattered on the hill behind / beside the cavea; cypress in CLUSTERS (3-7 trees, 20-30 studs = 3.5-5 x the hero) on the rim, the flanks
@@ -118,7 +139,7 @@ export function treeSpots(P = THEATRE) {
     if (!back) { const th = -ha - 10 + (2 * ha + 20) * (c + .5 * u(3, c)) / (T.clusters - 3), r = Ro + 9 + u(4, c) * 26; cx = r * Math.sin(th * D); cz = r * Math.cos(th * D); }
     else { const k = c - (T.clusters - 3); cx = -46 + k * 46 + (u(5, c) - .5) * 12; cz = P.stage.front - P.stage.d - P.skene.d - 22 - u(6, c) * 18; }
     const n = T.perCluster[0] + (hash(T.seed + 8, c) % (T.perCluster[1] - T.perCluster[0] + 1));
-    for (let i = 0; i < n; i++) { const a = u(9, c * 16 + i) * 2 * Math.PI, rr = 2.2 + u(10, c * 16 + i) * 5.5, x = +(cx + Math.cos(a) * rr).toFixed(2), z = +(cz + Math.sin(a) * rr).toFixed(2);
+    for (let i = 0; i < n; i++) { const a = u(9, c * 16 + i) * 2 * Math.PI, rr = (T.spread?.[0] ?? 2.2) + u(10, c * 16 + i) * ((T.spread?.[1] ?? 7.7) - (T.spread?.[0] ?? 2.2)), x = +(cx + Math.cos(a) * rr).toFixed(2), z = +(cz + Math.sin(a) * rr).toFixed(2);
       out.push({kind: 'cypress', cluster: c, pos: [x, hillY(x, z, P), z], h: +(T.cypressH[0] + u(11, c * 16 + i) * (T.cypressH[1] - T.cypressH[0])).toFixed(2)}); } }
   return out;
 }
@@ -130,7 +151,7 @@ export const setRadius = (P = THEATRE) => caveaOuter(P) + 6;
 // the terrain is one indexed polar mesh with a `grassMix` attribute (0 = packed earth near the theatre, 1 = dry grass) for the caller's terrain material
 // geometry: annular sectors (top + riser + outer + ends) with world-planar UVs (`tile` studs a texture repeat), merged one mesh per material and part.
 export function buildTheatre(T, {mats, P = THEATRE, tile = 7, segDeg = 2} = {}) {
-  const G = {stone: {cavea: [], stage: [], skene: []}, ring: {orchestra: [], plinths: [], columns: []}, wood: {doors: []}};
+  const G = {stone: {cavea: [], stage: [], skene: []}, ring: {orchestra: [], plinths: [], columns: [], gnomon: [], dial: []}, wood: {doors: [], dial: []}};
   let IN = [0, 0, 0];   // the current solid's inside point: every quad is wound + lit facing away from it
   const quad = (arr, a, b, c, d) => { let n = cross(sub(d, a), sub(b, a)); const m = [(a[0] + c[0]) / 2 - IN[0], (a[1] + c[1]) / 2 - IN[1], (a[2] + c[2]) / 2 - IN[2]];
     if (Math.hypot(...n) < 1e-9) return; n = norm(n); if (n[0] * m[0] + n[1] * m[1] + n[2] * m[2] < 0) { n = n.map(v => -v); [b, d] = [d, b]; } for (const p of [a, d, c, a, c, b]) arr.push({p, n}); };
@@ -179,6 +200,15 @@ export function buildTheatre(T, {mats, P = THEATRE, tile = 7, segDeg = 2} = {}) 
     tri(G.stone.skene, [-pw, y0, za], [-pw, y0, zb2], [-pw, y0 + ph, zm]); tri(G.stone.skene, [pw, y0, za], [pw, y0, zb2], [pw, y0 + ph, zm]); }
   // statue plinths: one per statue (ring marble)
   for (let i = 1; i <= P.statues.n; i++) { const pl = statueSlot(i, P).plinth; box(G.ring.plinths, pl.at[0] - pl.w / 2, pl.at[0] + pl.w / 2, pl.at[1], pl.at[1] + pl.h, pl.at[2] - pl.d / 2, pl.at[2] + pl.d / 2); }
+  // the sundial: the front step (stage stone), the gnomon (a marble fin, tall end at the back), 3 carved lines (dark inlay)
+  if (P.sundial) { const SD = P.sundial, st = sundialStep(P); box(G.stone.stage, st.x0, st.x1, 0, st.h, st.z0, st.z1);
+    const g = SD.gnomon, bz = st.z0 + .35, x0 = SD.x - g.t / 2, x1 = SD.x + g.t / 2, y = st.h; IN = [SD.x, y + g.h / 3, bz + g.len / 3];
+    const A = [bz, y], B = [bz + g.len, y], C = [bz, y + g.h], q3 = (p, q, r, xx) => [[xx, p[1], p[0]], [xx, q[1], q[0]], [xx, r[1], r[0]]];
+    tri(G.ring.gnomon, ...q3(A, B, C, x0)); tri(G.ring.gnomon, ...q3(A, B, C, x1));
+    quad(G.ring.gnomon, [x0, y, bz], [x1, y, bz], [x1, y + g.h, bz], [x0, y + g.h, bz]); quad(G.ring.gnomon, [x0, y, bz + g.len], [x1, y, bz + g.len], [x1, y + g.h, bz], [x0, y + g.h, bz]);
+    quad(G.ring.gnomon, [x0, y, bz], [x1, y, bz], [x1, y, bz + g.len], [x0, y, bz + g.len]);
+    for (const a of SD.lines) { const L = lineLen(a, P), w = SD.lineW / 2, s = Math.sin(a * D), c = Math.cos(a * D), px = c * w, pz = -s * w, e = [SD.x + s * L, bz + c * L], y1 = y + .03; IN = [SD.x + s * L / 2, y, bz + c * L / 2];
+      quad(G.wood.dial, [SD.x - px, y1, bz - pz], [SD.x + px, y1, bz + pz], [e[0] + px, y1, e[1] + pz], [e[0] - px, y1, e[1] - pz]); } }
   // -> meshes
   const group = new T.Group(); group.name = 'theatre'; const tagged = {}; let tris = 0;
   for (const [mk, parts] of Object.entries(G)) for (const [part, arr] of Object.entries(parts)) { if (!arr.length) continue;

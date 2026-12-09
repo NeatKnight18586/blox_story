@@ -713,8 +713,8 @@ jobs:
 
   # GREEK-4 THEATRE (keyword `theatre`, You Win Again): the theatre kit (parts/locations/theatre.js) on its look-dev stage (engine/fixtures/theatre: real assets only, look5 = one HDRI + one sun + one exposure).
   # theatreprep fetches the GREEK-2 Roblox list again (key route, paced, cache only, D6) + the CC0 caches (assets/realism.json + scripts/v2/theatre-cc0.py: 3 warm low-sun Poly Haven
-  # HDRIs, dry grass, dark wood) and saves them under this run's key / its artifact; 15 shards = 3 HDRIs x 5 tile groups (stone C2, owner pick); the join builds
-  # review/you-win-again/theatre-hdri.png (the 3 skies side by side) + theatre-sheet-H1..H3.png + theatre-gates.json and commits them ITSELF, ALWAYS (LESSONS 3/4/15); never the Roblox files.
+  # HDRIs, ground candidates, dark wood) and saves them under this run's key / its artifact; 5 shards under H1 (final round: stone C2, ground G2, preset sun); the join builds
+  # review/you-win-again/theatre-sheet.png (T1..T7) + theatre-gates.json and commits them ITSELF, ALWAYS (LESSONS 3/4/15); never the Roblox files.
   theatreprep:
     needs: plan
     if: needs.plan.outputs.run_theatre == 'true'
@@ -764,17 +764,7 @@ jobs:
           - {name: h1-t2, cmd: 'node scripts/v2/theatre-shard.js --hdri H1 --out renders/theatre --tiles T2'}
           - {name: h1-t3, cmd: 'node scripts/v2/theatre-shard.js --hdri H1 --out renders/theatre --tiles T3'}
           - {name: h1-t4, cmd: 'node scripts/v2/theatre-shard.js --hdri H1 --out renders/theatre --tiles T4'}
-          - {name: h1-t5, cmd: 'node scripts/v2/theatre-shard.js --hdri H1 --out renders/theatre --tiles T5'}
-          - {name: h2-t16, cmd: 'node scripts/v2/theatre-shard.js --hdri H2 --out renders/theatre --tiles T1,T6'}
-          - {name: h2-t2, cmd: 'node scripts/v2/theatre-shard.js --hdri H2 --out renders/theatre --tiles T2'}
-          - {name: h2-t3, cmd: 'node scripts/v2/theatre-shard.js --hdri H2 --out renders/theatre --tiles T3'}
-          - {name: h2-t4, cmd: 'node scripts/v2/theatre-shard.js --hdri H2 --out renders/theatre --tiles T4'}
-          - {name: h2-t5, cmd: 'node scripts/v2/theatre-shard.js --hdri H2 --out renders/theatre --tiles T5'}
-          - {name: h3-t16, cmd: 'node scripts/v2/theatre-shard.js --hdri H3 --out renders/theatre --tiles T1,T6'}
-          - {name: h3-t2, cmd: 'node scripts/v2/theatre-shard.js --hdri H3 --out renders/theatre --tiles T2'}
-          - {name: h3-t3, cmd: 'node scripts/v2/theatre-shard.js --hdri H3 --out renders/theatre --tiles T3'}
-          - {name: h3-t4, cmd: 'node scripts/v2/theatre-shard.js --hdri H3 --out renders/theatre --tiles T4'}
-          - {name: h3-t5, cmd: 'node scripts/v2/theatre-shard.js --hdri H3 --out renders/theatre --tiles T5'}
+          - {name: h1-t57, cmd: 'node scripts/v2/theatre-shard.js --hdri H1 --out renders/theatre --tiles T5,T7'}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/farm-setup
@@ -830,7 +820,7 @@ jobs:
           git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           git add review/you-win-again
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
-          git diff --cached --quiet || { git commit -m "farm: GREEK-4 fix-round theatre sheets (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
+          git diff --cached --quiet || { git commit -m "farm: GREEK-4 final-round theatre sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: Red when the join, an asset or a gate failed
         if: steps.join.outcome == 'failure' || needs.theatreprep.result != 'success'
         run: echo "theatre failed - see review/you-win-again/theatre-join.txt, theatre-gates.json" && exit 1
