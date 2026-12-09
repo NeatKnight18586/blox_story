@@ -34,8 +34,8 @@ for (const id of SLOTS) for (const kind of ['front', 'q34', 'face']) FR.push({id
 const GK = PR.map(i => SLOTS.indexOf(i));
 // the trio is framed by the SHOT KIT (engine/shotkit.js group framing, full body, + the deoccluder) from a sweep of hull-relative yaws x 2 elevations; the join (cast-join.py) keeps the best candidate that passes the GROUP RULE
 // (parts/seashot.js measures it) as L_GROUP_phone.png; if none passes the best is REPORTED failing (never switched off)
-for (const el of [14, 28]) for (let yaw = 0; yaw < 360; yaw += 30) { const id = `L_GROUP_phone_s${yaw}_${el}`;
-  FR.push({id, char: 'GROUP', frame: 20, size: [390, 693], spec: spec({seaCast: SC({only: PR, group: PR, groupOffsets: [[-2.5, -1.6], [.2, 1.6], [2.6, 0]]}), fleet: {cam: {id, light: 'dusk', azOff: 55, shot: {type: 'GROUP', subjects: PR, angle: {yaw, el}, move: {kind: 'static'}, beat: 'story', dur: 1}}}})}); }
+for (const el of [14, 28]) for (let yaw = 0; yaw < 360; yaw += 20) { const id = `L_GROUP_phone_s${yaw}_${el}`;
+  FR.push({id, char: 'GROUP', frame: 20, size: [390, 693], spec: spec({seaCast: SC({only: PR, group: PR, groupOffsets: [[-2.5, -1.6], [.2, 1.6], [2.6, 0]]}), fleet: {cam: {id, light: 'dusk', azOff: 55, shot: {type: 'GROUP', subjects: PR, angle: {yaw, el}, move: {kind: 'static'}, beat: 'story', dur: 1, faceCamera: true}}}})}); }
 // the whole cast (a wide: 8 % of the frame, the crowd / fleet rule)
 FR.push({id: 'L_ALL_wide', char: 'ALL', frame: 20, spec: spec({seaCast: SC({}), fleet: {cam: {on: 'crew', k: 0, up: 2, dist: 36, el: 22, yaw: 200, fov: 44, light: 'dusk', azOff: 55, turn: 0, id: 'L_ALL_wide', gate: {subjects: SLOTS.map((_, i) => i), rule: 'wide', n: 6}}}})});
 // B) SOURCES: every imported Creator Store model AS-IS (cast/searope.json SOURCES = its whole recipe, written by cast-remix.py), front + 3/4, through the fixture (?pack=0, strict)

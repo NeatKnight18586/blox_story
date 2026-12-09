@@ -51,7 +51,11 @@ export async function shotPick(T, SEA, FX, renderer, e, t, w, h) {
   G.ctx.camera = C.camera; C.placeShips(t, {shadows: false}); SEA.frame?.(t, null); C.scene.updateMatrixWorld(true);
   const names = [...new Set([...(s.subjects ?? []), ...(s.anchor ? [s.anchor] : [])])], R = resolveSubjects(T, SEA, FX, C.scene, names);
   if (R.missing.length) { rep.pass = false; rep.fails = ['subject not in the scene: ' + R.missing.join(', ')]; rep.missing = R.missing; (SEA.shots ??= {})[id] = rep; throw Error(`shot ${id}: subject not in the scene: ${R.missing.join(', ')}`); }   // no stand-in camera, no frame
-  const test = makeTest(T, C.scene, C.camera, R.roots), S = solveShot(s, R.subjects, {aspect: w / h, test});
+  let test = makeTest(T, C.scene, C.camera, R.roots), S = solveShot(s, R.subjects, {aspect: w / h, test});
+  if (s.faceCamera && S.sample) {   // opt-in shot.faceCamera: the actors turn to the camera they are framed by (a posed group: faces visible from any framing angle); solved twice (the boxes follow the turn)
+    for (let pass = 0; pass < 2; pass++) { const cp = new T.Vector3(...S.sample(0).position);
+      for (const n of s.subjects) { const q = R.subjects.find(x => x.name === n); if (q?.kind !== 'actor') continue; for (const o of R.roots[n]) { const l = o.parent.worldToLocal(cp.clone()); o.rotation.y = Math.atan2(l.x - o.position.x, l.z - o.position.z); } }
+      C.scene.updateMatrixWorld(true); const R2 = resolveSubjects(T, SEA, FX, C.scene, names); R.subjects = R2.subjects; R.roots = R2.roots; test = makeTest(T, C.scene, C.camera, R.roots); S = solveShot(s, R.subjects, {aspect: w / h, test}); } }
   rep.solve = {ok: S.ok, why: S.why, slide: +(S.slide ?? 0).toFixed(2), tried: S.tried?.length ?? 0};
   const pose = S.sample(s.lt ?? 0); C.aim(pose.position, pose.target, pose.fov); C.placeShips(t, {shadows: false}); C.aim(pose.position, pose.target, pose.fov); C.scene.updateMatrixWorld(true);
   const roots = names.filter(n => s.subjects.includes(n)).flatMap(n => R.roots[n]), ctx = {renderer, scene: C.scene, camera: C.camera, group: C.scene};
