@@ -13,6 +13,19 @@
  "grade": "clear",
  "look4": "blueHour",
  "look": "blueHour",
+ "skyGlow": {
+  "k": 0.15,
+  "r": [
+   0.3,
+   0.15
+  ]
+ },
+ "floorGrade": {
+  "from": 0.3,
+  "to": 0.15,
+  "k": 0.75
+ },
+ "bloomRadius": 0.12,
  "note": "Sunset Giant look-dev 2 C: FRAME 0 (sunsetPlaza, blue hour): low plaza camera looking up; the stone Giant rises behind the snowy ridge gripping two peaks, snow sheets slide off its shoulders, eyes just opened; kids frozen mid-run in chunky ice; the hero back-3/4 midground right.",
  "location": "sunsetPlaza",
  "skyDist": 890,
@@ -91,6 +104,10 @@
   }
  },
  "giant": {
+  "fogK": 0.5,
+  "skyGlow": {
+   "up": 0
+  },
   "place": {
    "at": [
     -616,

@@ -48,10 +48,11 @@ const kidAt = [[at(16, -3.6), 'LEAD'], [at(21, 0.6), 'LITTLE'], [at(27, -7.0), '
 const kids = kidAt.map(([p, tr], i) => ['kid' + i, tr, p, +(yawTo(p, CAM) + (i - 1) * 18).toFixed(1)]);   // running away from the giant, toward camera
 const heroYaw = +(yawTo(heroAt, GROOT) - 32).toFixed(1);   // back-3/4: faces the giant, turned a little toward the camera side
 const target = at(100, 0, +(C0[1] + 100 * tan(PITCH)).toFixed(1));
-const frame0 = {...base, note: 'Sunset Giant look-dev 2 C: FRAME 0 (sunsetPlaza, blue hour): low plaza camera looking up; the stone Giant rises behind the snowy ridge gripping two peaks, snow sheets slide off its shoulders, eyes just opened; kids frozen mid-run in chunky ice; the hero back-3/4 midground right.', location: 'sunsetPlaza', skyDist: 890,
+const C4 = {skyGlow: {k: .15, r: [.3, .15]}, floorGrade: {from: .3, to: .15, k: .75}, bloomRadius: .12};   // look-dev 3 C4 VALUE: sky band behind the head + shoulders (+15 %), plaza -25 %, lantern bloom radius .2 -> .12 (-40 %)
+const frame0 = {...base, ...C4, note: 'Sunset Giant look-dev 2 C: FRAME 0 (sunsetPlaza, blue hour): low plaza camera looking up; the stone Giant rises behind the snowy ridge gripping two peaks, snow sheets slide off its shoulders, eyes just opened; kids frozen mid-run in chunky ice; the hero back-3/4 midground right.', location: 'sunsetPlaza', skyDist: 890,
   cast: {...Object.fromEntries(kids.map(([n, tr, p, yaw]) => [n, {style: 'v5', troupe: tr, at: 'street', offset: off(p), yaw, keys: [[0, 'run']], face: 'shock'}])),
     hero: {style: 'v5', troupe: 'HERO', at: 'street', offset: off(heroAt), yaw: heroYaw, keys: [[0, 'idle']], face: 'shock'}},
-  giant: {standIn: STANDIN || undefined, place: {at: [GROOT[0], GROOT[2]], y: GY, yaw: yawTo(GROOT, CAM), scale: GS_, aimEyesAt: [CAM[0], CAM[2]]}, anim: 'idle', t0: 1.2, face: 'neutral', pose: {headPitch: -2, armScale: 1.0},
+  giant: {standIn: STANDIN || undefined, fogK: .5, skyGlow: {up: 0}, place: {at: [GROOT[0], GROOT[2]], y: GY, yaw: yawTo(GROOT, CAM), scale: GS_, aimEyesAt: [CAM[0], CAM[2]]}, anim: 'idle', t0: 1.2, face: 'neutral', pose: {headPitch: -2, armScale: 1.0},
     grip: {L: [2.25, 2.45, 2.2], R: [-2.25, 2.45, 2.2], pole: [4.5, 4.5, -.5], curl: 35}, gripPeaks: {r: 0.0, sink: .15, dx: 0},
     ridge: RIDGE, locationMountain: {at: [LMTN[0], LMTN[2]], h: +LMH.toFixed(1)},
     avalanche: {seed: 7, period: 8, billows: 9, sheets: [

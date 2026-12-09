@@ -52,6 +52,11 @@ function createBirds({n = 9, at, dir = [1, 0, 0], span = 60, size = 2.6, seed = 
   const tips = () => B.map((_, i) => [4, 10].map(j => new T.Vector3().fromArray(pos, (i * 12 + j) * 3)));   // look-dev M7: each bird's two wing tips (world)
   return {mesh: m, update, tips}; }
 
+// look-dev 3: scale three's fog on one material (chains its own onBeforeCompile; distinct program key)
+function fogScale(m, k) { const prev = m.onBeforeCompile, key = m.customProgramCacheKey?.bind(m);
+  m.onBeforeCompile = (sh, r) => { prev?.call(m, sh, r); sh.fragmentShader = sh.fragmentShader.replace('#include <fog_fragment>', T.ShaderChunk.fog_fragment.replace('mix( gl_FragColor.rgb, fogColor, fogFactor )', `mix( gl_FragColor.rgb, fogColor, fogFactor * ${k.toFixed(3)} )`)); };
+  m.customProgramCacheKey = () => (key ? key() : '') + '|fogK' + k; m.needsUpdate = true; }
+
 let FROST = null;   // frost blotches + rime (canvas, seeded): white where frosted, clear elsewhere (alpha follows)
 function frostTexture() { if (FROST || typeof document === 'undefined') return FROST; const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), R = IG.rng(17);
   x.fillStyle = 'rgba(214,235,248,1)'; x.fillRect(0, 0, 256, 256);
@@ -97,6 +102,8 @@ export function build(scene, ctx) {
   const mountains = []; scene.traverse(o => { if (o.name === 'mountain' && o.isMesh) { graniteOn(o, mountainM); o.userData.snowy = true; mountains.push(o); } }); if (!mountains.length) throw Error('sunset world: no titan mountain to granite');
   if (G.fog === false) root.traverse(o => { if (o.material) for (const m of [].concat(o.material)) m.fog = false; });
   if (B) { for (const m of mountains) m.material.fog = true; }   // blue haze grows with distance on the range + the giant (fog on)
+  if (G.fogK != null) { const seen = new Set(); root.traverse(o => { for (const m of [].concat(o.material ?? [])) if (m && !seen.has(m)) { seen.add(m); fogScale(m, G.fogK); } }); }   // look-dev 3 opt-in: the haze on the Giant x fogK
+  if (G.skyGlow) { const hp = g.bones.head.getWorldPosition(new T.Vector3()); scene.userData.skyGlowAt = hp.add(new T.Vector3(0, (G.skyGlow.up ?? 0) * scale, 0)); }   // engine/cinelook spec.skyGlow centres its sky band here
   const av = G.avalanche ? IG.createAvalanche(g, G.avalanche) : null; if (av) g.root.add(av.group);
   const birds = G.birds ? createBirds(G.birds) : null; if (birds) scene.add(birds.mesh);
   const blocks = (G.iceBlocks ?? []).map((b, i) => { const m = iceBlock(M, {seed: i + 1, ...b}, GI.RoundedBox); scene.add(m); return m; });
