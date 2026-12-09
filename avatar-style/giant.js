@@ -16,7 +16,7 @@
 //   giPatch                  small faded-orange patch (the one warm accent), root
 import * as T from 'three';
 
-export const GIANT = {frost: '#eef5fb', frost2: '#cfe0ee', ice: '#a9d4ee', grey: '#7d93a8', slate: '#566b82', deep: '#3a4a5e', skin: '#c3d1dd', glow: '#c8f0ff',
+export const GIANT = {frost: '#eef5fb', frost2: '#cfe0ee', ice: '#a9d4ee', grey: '#7d93a8', slate: '#566b82', deep: '#3a4a5e', skin: '#c3d1dd', glow: '#74d0ff',
   warm: '#d98a4a', warmDeep: '#b9703a'};
 const cache = new Map(), c = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); };
 const mat = (col, o = {}) => c('m:' + col + JSON.stringify(o), () => new T.MeshStandardMaterial({color: col, roughness: .6, flatShading: true, ...o}));
@@ -27,11 +27,11 @@ const slab = (pts, d, bevel = .04) => { const s = new T.Shape(pts.map(([x, y]) =
 const sym = prof => [...prof.map(([y, w]) => [-w, y]), ...prof.slice().reverse().map(([y, w]) => [w, y])];
 
 export function giEye(o = {}) {
-  const g = new T.Group(), r = o.r ?? .3, y = o.y ?? .6, z = .545;
+  const g = new T.Group(), r = o.r ?? .33, y = o.y ?? .6, z = .545;
   const glow = new T.MeshBasicMaterial({color: GIANT.glow, toneMapped: false}), ink = new T.MeshBasicMaterial({color: '#0d1b2a', polygonOffset: true, polygonOffsetFactor: -3}),
-    pup = new T.MeshBasicMaterial({color: '#2b5f86', polygonOffset: true, polygonOffsetFactor: -5}), halo = new T.MeshBasicMaterial({color: '#bfe9ff', transparent: true, opacity: .22, depthWrite: false, toneMapped: false});
+    pup = new T.MeshBasicMaterial({color: '#2b5f86', polygonOffset: true, polygonOffsetFactor: -5}), halo = new T.MeshBasicMaterial({color: '#8fdcff', transparent: true, opacity: .34, depthWrite: false, toneMapped: false});
   const dome = (rad, m, dz, sz = .22) => put(g, c('dome' + rad, () => new T.SphereGeometry(rad, 28, 10, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2)), m, [0, y, z + dz], [0, 0, 0], [1, 1, sz / rad]);
-  dome(r * 1.55, halo, -.02, .02); dome(r * 1.12, ink, 0, .04); dome(r, glow, .004, .05); dome(r * .46, pup, .01, .05);
+  dome(r * 1.7, halo, -.02, .02); dome(r * 1.12, ink, 0, .04); dome(r, glow, .004, .05); dome(r * .46, pup, .01, .05);
   g.userData.eyeAt = [0, y, z]; return g;
 }
 export function giBeard(o = {}) {
@@ -63,11 +63,11 @@ export function giHair(o = {}) {
   return g;
 }
 export function giHood(o = {}) {
-  const g = new T.Group(), m = mat(o.color ?? GIANT.slate, {side: T.DoubleSide}), tall = o.tall ?? 0;
-  // shell open toward the front (+z): phi measured round Y; the opening is centred on +z
-  const shell = new T.SphereGeometry(1, 20, 14, Math.PI / 2 + .85, Math.PI * 2 - 1.7, 0, Math.PI * .86);
-  put(g, shell, m, [0, .58 + tall * .12, -.08], [0, 0, 0], [.88 + (o.depth ?? 0) * .1, .86 + tall * .35, .96]);
-  if (tall) put(g, c('hoodtip', () => new T.ConeGeometry(.5, 1.5 * tall, 8)), m, [0, 1.32 + tall * .55, -.2], [-.28, 0, 0]);
+  const g = new T.Group(), m = mat(o.color ?? GIANT.slate), tall = o.tall ?? 0, d = o.depth ?? 0;
+  // a full dome sitting back on the head: its front stays behind the face plane (the decal reads in front), no cut edges
+  put(g, c('hooddome', () => new T.SphereGeometry(1, 20, 14, 0, Math.PI * 2, 0, Math.PI * .8)), m, [0, .62 + tall * .1, -.2], [0, 0, 0], [.86 + d * .05, .86 + tall * .3, .7 + d * .02]);
+  put(g, c('hoodfold', () => new T.TorusGeometry(.7, .16, 6, 18, Math.PI)), mat(GIANT.slate), [0, .36, -.02], [Math.PI / 2, 0, Math.PI], [1, 1, 1.15]);
+  if (tall) put(g, c('hoodtip', () => new T.ConeGeometry(.55, 1.7 * tall, 8)), m, [0, 1.35 + tall * .62, -.3], [-.25, 0, 0]);
   return g;
 }
 export function giCrown(o = {}) {
@@ -84,8 +84,8 @@ export function giCloak(o = {}) {
   put(g, c('clkh' + L, () => slab([[-1.2, 4.2], [1.2, 4.2], [(o.flare ?? 1.75) - .2 + L * .1, 4.2 - L * .96], [-(o.flare ?? 1.75) + .2 - L * .1, 4.2 - L * .96]], .12, .03)), m2, [0, 0, -.76]);
   if (o.capelet !== false) put(g, c('capelet', () => new T.CylinderGeometry(1.45, 1.75, .9, 12, 1, true, 0, Math.PI * 2)), mat(o.color ?? GIANT.slate, {side: T.DoubleSide}), [0, 4.0, -.05], [0, 0, 0], [1, 1, .82]);
   if (o.trail) { const tr = new T.Group(); tr.rotation.x = -(o.lean ?? 0) * Math.PI / 180; g.add(tr);   // counter-pitch: the train stays on the ground when the body leans
-    put(tr, c('train' + o.trail, () => slab([[-1.4, 0], [1.4, 0], [2.6, -o.trail], [-2.6, -o.trail]], .16, .04).rotateX(-Math.PI / 2)), m, [0, .12, -.7]); }
-  if (o.snow) { for (const [x, y, z, s] of [[-1.1, 4.45, -.2, .5], [1.0, 4.5, -.15, .55], [0, 4.5, -.5, .6], [-1.6, 4.1, -.1, .35], [1.65, 4.12, -.1, .38]]) put(g, c('snow', () => new T.IcosahedronGeometry(1, 0)), mat(GIANT.frost), [x, y, z], [x, y, 0], [s * 1.3, s * .55, s]);
+    put(tr, c('train' + o.trail, () => slab([[-1.4, 0], [1.4, 0], [2.6, -o.trail], [-2.6, -o.trail]], .16, .04).rotateX(-Math.PI / 2)), mat(GIANT.frost2), [0, .12, -.7]); }
+  if (o.snow) { for (const [x, y, z, s] of [[-1.75, 4.15, -.1, .5], [1.75, 4.18, -.1, .55], [-1.0, 4.1, -.62, .45], [1.0, 4.12, -.6, .5], [0, 3.6, -.75, .55]]) put(g, c('snow', () => new T.IcosahedronGeometry(1, 0)), mat(GIANT.frost), [x, y, z], [x, y, 0], [s * 1.3, s * .55, s]);
     put(g, c('snowline', () => new T.BoxGeometry(2.6, .16, .1)), mat(GIANT.frost), [0, 1.2, -.78]); }
   return g;
 }
@@ -100,8 +100,8 @@ export function giMantle(o = {}) {
   const g = new T.Group(), fur = mat(o.color ?? GIANT.frost2, {roughness: .9, side: T.DoubleSide}), fur2 = mat(GIANT.frost);
   put(g, c('mantskirt', () => new T.CylinderGeometry(1.0, 2.35, 1.05, 12, 1, true)), fur, [0, 3.95, 0], [0, 0, 0], [1, 1, .72]);
   // hanging fur locks: two staggered rows round the hem + a tuft row down the chest
-  for (let row = 0; row < 2; row++) for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2 + row * .2, x = Math.cos(a) * (2.15 - row * .35), z = Math.sin(a) * (1.55 - row * .25), h = 1.1 + ((i * 7 + row * 3) % 5) * .16;
-    put(g, c('lock', () => new T.ConeGeometry(.3, 1, 5).rotateX(Math.PI)), (i + row) % 2 ? fur2 : fur, [x, 3.55 - row * .35 - h / 2 + .5, z], [0, a, 0], [1, h, 1]); }
+  for (let row = 0; row < 2; row++) for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2 + row * .2, x = Math.cos(a) * (2.15 - row * .35), z = Math.sin(a) * (1.55 - row * .25), h = .75 + ((i * 7 + row * 3) % 5) * .12;
+    put(g, c('lock', () => new T.ConeGeometry(.4, 1, 5).rotateX(Math.PI)), (i + row) % 2 ? fur2 : fur, [x, 3.55 - row * .35 - h / 2 + .5, z], [0, a, 0], [1, h, 1]); }
   for (let i = 0; i < 5; i++) put(g, c('lock', () => new T.ConeGeometry(.3, 1, 5).rotateX(Math.PI)), i % 2 ? fur : fur2, [(i - 2) * .5, 3.4 - Math.abs(i - 2) * .15, .82], [0, 0, 0], [1.1, 1.4 - Math.abs(i - 2) * .15, 1]);
   put(g, c('mantcollar', () => new T.TorusGeometry(.95, .36, 7, 14)), fur2, [0, 4.32, -.02], [Math.PI / 2, 0, 0], [1.05, 1, .9]);
   return g;
@@ -109,7 +109,7 @@ export function giMantle(o = {}) {
 export function giScarf(o = {}) {
   const g = new T.Group(), n = o.turns ?? 1, m = mat(GIANT.warm, {roughness: .85}), md = mat(GIANT.warmDeep, {roughness: .85});
   for (let i = 0; i < n; i++) put(g, c('scf', () => new T.TorusGeometry(.68, .19, 7, 16)), i % 2 ? md : m, [0, 4.06 + i * .15, .0], [Math.PI / 2 + .06, 0, 0], [1.02, 1, 1.05]);
-  if (o.flag) for (let i = 0; i < 5; i++) put(g, c('scfflag' + i, () => slab([[0, -.2 + i * .02], [1.2, -.12], [1.2, .26 - i * .03], [0, .3]], .1, .03)), i % 2 ? md : m, [.62 + i * 1.12, 4.3 + Math.sin(i * 1.3) * .35 + i * .12, -.3 - i * .12], [0, -.35, Math.sin(i * 1.3) * .35]);
+  if (o.flag) put(g, c('scfflag', () => { const top = [], bot = []; for (let i = 0; i <= 14; i++) { const x = i * .34, y = .32 * Math.sin(i * .55) + i * .03, w = .5 * (1 - .65 * i / 14); top.push([x, y + w / 2]); bot.unshift([x, y - w / 2]); } return slab([...top, ...bot], .1, .03); }), m, [.6, 4.25, -.2], [0, -.45, .12]);
   put(g, c('scftail', () => slab([[-.28, 0], [.28, 0], [.34, -1.8], [-.34, -1.8]], .12, .03)), m, [.5, 3.3 - (o.tail ?? 0) * .2, .6], [0, 0, -.06]);
   put(g, c('scftail2', () => slab([[-.28, 0], [.28, 0], [.28, -1.2], [-.28, -1.2]], .12, .03)), md, [.3, 3.65, .52], [.1, 0, .12]);
   return g;

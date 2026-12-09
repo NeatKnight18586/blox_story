@@ -50,7 +50,7 @@ try {
       const tor = bx(box('torso')), gaps = {};
       for (const n of ['head', 'leftArm', 'rightArm', 'leftLeg', 'rightLeg']) { const q = bx(box(n)); gaps[n] = +Math.max(0, ...[0, 1, 2].map(k => Math.max(q[0][k] - tor[1][k], tor[0][k] - q[1][k]))).toFixed(3); }
       let eye = null; g.traverse(o => { if (o.name === 'acc_giEye') eye = o; });
-      const ep = eye.localToWorld(eye.parent.worldToLocal(eye.getWorldPosition(eye.position.clone())).set(0, .6, .6)); const v = ep.clone().project(cam);
+      const ep = eye.localToWorld(new cam.position.constructor(...(eye.userData.eyeAt ?? [0, .6, .6]))); const v = ep.clone().project(cam);
       let top = -1e9, bot = 1e9; for (const o of [tor, bx(box('head')), bx(box('leftLeg'))]) { top = Math.max(top, o[1][1]); bot = Math.min(bot, o[0][1]); }
       return {gaps, eyeNdc: [v.x, v.y, v.z], eyeWorld: ep.toArray(), top, bot, scale: g.scale.toArray(), tris: E.renderFrame(2, 54, 96).triangles}; });
     info.errs = errs.slice(0, 3); writeFileSync(`${OUT}/c${cand.n}.json`, JSON.stringify(info, null, 1)); console.log('c' + cand.n, JSON.stringify(info.gaps), 'eyeNdc', info.eyeNdc.map(x => +x.toFixed(2)).join(','), 'height', (info.top - info.bot).toFixed(1));

@@ -44,8 +44,9 @@
    "accessories": [
     {
      "name": "giHood",
-     "depth": 2.2,
-     "tall": 0.5,
+     "depth": 2,
+     "tall": 0.25,
+     "color": "#566b82",
      "lean": 6
     },
     {
@@ -57,7 +58,7 @@
     {
      "name": "giCloak",
      "len": 4.1,
-     "flare": 3,
+     "flare": 2.3,
      "lean": 6
     },
     "giPatch",
@@ -79,7 +80,7 @@
    "offset": [
     12,
     0,
-    -28
+    -16
    ],
    "yaw": 0,
    "keys": [
@@ -101,9 +102,9 @@
     ]
    ],
    "offset": [
-    5,
+    6,
     0,
-    -18
+    -4
    ]
   }
  },
@@ -118,27 +119,27 @@
    "angle": "low",
    "from": {
     "position": [
-     8,
      10,
-     72
+     13,
+     80
     ],
     "target": [
      12,
-     16,
-     -22
+     26,
+     -10
     ],
     "fov": 52
    },
    "to": {
     "position": [
-     8,
      10,
-     72
+     13,
+     80
     ],
     "target": [
      12,
-     16,
-     -22
+     26,
+     -10
     ],
     "fov": 52
    }

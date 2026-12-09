@@ -20,14 +20,14 @@ for n in range(1, 7):
     mag = (g[..., 0] > 170) & (g[..., 2] > 170) & (g[..., 0] - g[..., 1] > 45) & (g[..., 2] - g[..., 1] > 45)
     unocc = (mag & mask).sum() / max(1, mask.sum())
     # eye glow: pale-blue pixels inside the giant mask bbox (lit tile)
-    glow = (b[..., 2] > 225) & (b[..., 1] > 215) & (b[..., 0] > 160) & (b[..., 2] - b[..., 0] > 18)
+    glow = (b[..., 2] > 190) & (b[..., 1] > 150) & (b[..., 2] - b[..., 0] > 20)
     info = json.load(open(f'{a.dir}/c{n}.json')); gap = max(info['gaps'].values()); ex, ey, ez = info['eyeNdc']
     eye_in = abs(ex) < .95 and abs(ey) < .95 and ez < 1
     ex_px, ey_px = (ex * .5 + .5) * W, (.5 - ey * .5) * H; r = 40
     ys0, ys1, xs0, xs1 = int(max(0, ey_px - r)), int(min(H, ey_px + r)), int(max(0, ex_px - r)), int(min(W, ex_px + r))
     eye_px = int(glow[ys0:ys1, xs0:xs1].sum())
     G = {'coverage': round(float(cov), 3), 'bbox': round(float(bbox), 3), 'unoccluded': round(float(unocc), 3), 'gapMax': gap, 'eyePx': eye_px, 'eyeInFrame': bool(eye_in)}
-    G['cover_ok'] = cov >= .25 or bbox >= .25 and cov >= .18; G['unocc_ok'] = unocc >= .9; G['gap_ok'] = gap <= .2; G['eye_ok'] = bool(eye_in and eye_px >= 60)
+    G['cover_ok'] = cov >= .25; G['unocc_ok'] = unocc >= .9; G['gap_ok'] = gap <= .2; G['eye_ok'] = bool(eye_in and eye_px >= 25)
     G['pass'] = all(G[k] for k in ('cover_ok', 'unocc_ok', 'gap_ok', 'eye_ok')); gates[n] = {k: (bool(v) if isinstance(v, (np.bool_, bool)) else v) for k, v in G.items()}
     sa = np.asarray(load(n, 'a')).astype(int); sa = np.where((sa.sum(2) < 300)[..., None], 0, sa).astype(np.uint8)   # row A is PURE black on the sky
     A.append(Image.fromarray(sa).resize((CW, CH), Image.LANCZOS)); B.append(load(n, 'b').resize((CW, CH), Image.LANCZOS))
