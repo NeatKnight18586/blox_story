@@ -40,3 +40,11 @@ test('giant v2: the fog gate fails a bright cluster above the sky and passes sof
   const speck = Float32Array.from(L); speck[33 * w + 38] = 255;   // one hot pixel is not a cluster
   assert.equal(fogGate(speck, sky, w, h, [10, 10, 50, 50]).pass, true);
 });
+
+test('giant v2: the fog gate takes its sky reference from the frame without fog', () => {
+  const w = 40, h = 40, sky = new Uint8Array(w * h).fill(1), L0 = new Float32Array(w * h).fill(150), L = new Float32Array(w * h);
+  for (let y = 10; y < 20; y++) for (let x = 10; x < 20; x++) L[y * w + x] = 175;   // fog raised these over a sky of 150
+  assert.equal(fogGate(L, sky, w, h, [0, 0, 40, 40], L0).pass, false);
+  const soft = new Float32Array(w * h); for (let y = 10; y < 20; y++) for (let x = 10; x < 20; x++) soft[y * w + x] = 140;
+  assert.equal(fogGate(soft, sky, w, h, [0, 0, 40, 40], L0).pass, true);
+});

@@ -15,8 +15,8 @@ const D = Math.PI / 180, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)
 export const GIANT_V2 = {
   v2: true, height: 330, kidH: 5.2, palmK: 6, variants: ['faceA', 'faceB', 'faceC'], bodies: ['A', 'B'], shadowLayer: 2,
   // skin: the CC0 skin texture's own shading (luma) re-coloured sun-brown; wrap diffuse + a warm sss tint (the v1 kit shader), less sheen than v1 (weathered)
-  skin: {tan: '#94694f', tanDeep: '#6a4a37', keep: .18, tint: '#ffffff', roughness: .62, sheen: .12, sheenColor: '#ffd8c0', sheenRoughness: .7, specularIntensity: .3, wrap: .32, sss: '#c8704e', sssK: .2, envMapIntensity: .9,
-    normalScale: 1.25, map: 2048, pores: .55, dirt: .4},
+  skin: {tan: '#94694f', tanDeep: '#6a4a37', keep: .18, tint: '#ffffff', roughness: .66, sheen: .1, wrapDiffuseOnly: true, sheenColor: '#ffd8c0', sheenRoughness: .7, specularIntensity: .25, wrap: .32, sss: '#c8704e', sssK: .2, envMapIntensity: .9,
+    normalScale: .7, map: 2048, pores: .55, dirt: .4},
   // face detail in FACE UNITS (a = toward his left eye, b = up; eye line b = 0, mouth b = -1): wrinkles (grooves in the normal map + darker dirt), the scar
   face: {wrinkle: 1, scar: {from: [.28, .30], to: [.50, -.40], w: .04}},
   hair: {tint: '#ffffff', roughness: .74, alphaTest: .42,   // (v1 field names kept: the v1 material pass reads them)
@@ -32,7 +32,7 @@ export const GIANT_V2 = {
     hem: .385, beltY: .505, beltW: .028, thick: .007, flare: .05, roughness: .78},
   barkGrowth: {forearm: [.18, .98], shoulderR: .085, thick: .006, gap: .16, cell: 7, vines: 3, vineR: .0045, tint: '#8f9a70'},
   mist: {colour: '#eef1f6', opacity: 0, anchors: []},   // v1 mist cards OFF (they caught the sun: RIG-1 glowing dots); v2 = fog below
-  fog: {colour: '#dfe5ec', alpha: .24, size: [.05, .11], soft: .04, light: .82, anchors: [['wrist.R', 14, .07], ['lowerarm02.R', 8, .06], ['wrist.L', 10, .07], ['lowerarm02.L', 6, .06], ['spine03', 10, .14], ['pelvis.L', 6, .12], ['pelvis.R', 6, .12]], drift: .015},
+  fog: {colour: '#dfe5ec', alpha: .24, size: [.05, .11], soft: .04, near: .12, light: .55, anchors: [['wrist.R', 14, .07], ['lowerarm02.R', 8, .06], ['wrist.L', 10, .07], ['lowerarm02.L', 6, .06], ['spine03', 10, .14], ['pelvis.L', 6, .12], ['pelvis.R', 6, .12]], drift: .015},
   poses: {
     rest: {},
     openHand: {right: {hand: [-.12, .55, .26], palm: [0, 1, 0], curl: 8}},
@@ -54,11 +54,11 @@ export function fogLayout(G = GIANT_V2) { const out = []; let sd = 17; const rnd
   for (const [bone, n, r] of G.fog.anchors) for (let k = 0; k < n; k++) { const a = rnd() * 2 * Math.PI, z = rnd() * 2 - 1, q = Math.sqrt(1 - z * z), rr = r * Math.cbrt(rnd());
     out.push({bone, k, off: [Math.cos(a) * q * rr, z * rr * .7, Math.sin(a) * q * rr], size: lerp(G.fog.size[0], G.fog.size[1], rnd()), phase: rnd() * 2 * Math.PI}); } return out; }
 // the fog gate (RIG-2): inside the region round the hands, no 5 × 5 cluster of pixels brighter than the sky there (luma, 0..255); sky = pixels with no geometry
-export function fogGate(luma, sky, w, h, region) {
+export function fogGate(luma, sky, w, h, region, skyLuma = luma) {   // skyLuma: the reference frame (the same frame without the fog)
   const [x0, y0, x1, y1] = region.map(Math.round); let skyN = 0, skyS = 0, skyMax = 0, worst = 0, at = null; const S = [];
-  for (let y = Math.max(0, y0); y < Math.min(h, y1); y++) for (let x = Math.max(0, x0); x < Math.min(w, x1); x++) { const i = y * w + x; if (sky[i]) { skyN++; skyS += luma[i]; S.push(luma[i]); } }
+  for (let y = Math.max(0, y0); y < Math.min(h, y1); y++) for (let x = Math.max(0, x0); x < Math.min(w, x1); x++) { const i = y * w + x; if (sky[i]) { skyN++; skyS += skyLuma[i]; S.push(skyLuma[i]); } }
   S.sort((a, b) => a - b); const skyRef = S.length >= 20 ? S[Math.floor(S.length * .95)] : null;
-  if (skyRef == null) { for (let i = 0; i < w * h; i++) if (sky[i]) S.push(luma[i]); S.sort((a, b) => a - b); }
+  if (skyRef == null) { for (let i = 0; i < w * h; i++) if (sky[i]) S.push(skyLuma[i]); S.sort((a, b) => a - b); }
   const ref = skyRef ?? (S.length ? S[Math.floor(S.length * .95)] : 255);
   for (let y = Math.max(2, y0); y < Math.min(h - 2, y1); y++) for (let x = Math.max(2, x0); x < Math.min(w - 2, x1); x++) { let m = 255; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) m = Math.min(m, luma[(y + dy) * w + x + dx]);
     if (m > worst) { worst = m; at = [x, y]; } }
@@ -309,16 +309,16 @@ function makeFog(T, {G, bones, W, H, group}) {
   const L = fogLayout(G).filter(q => bones.has(q.bone)), n = L.length, geo = new T.InstancedBufferGeometry(); geo.copy(new T.PlaneGeometry(1, 1)); geo.instanceCount = n;
   const off = new Float32Array(n * 3), size = new Float32Array(n), ph = new Float32Array(n); geo.setAttribute('iOff', new T.InstancedBufferAttribute(off, 3)); geo.setAttribute('iSize', new T.InstancedBufferAttribute(size, 1)); geo.setAttribute('iPh', new T.InstancedBufferAttribute(ph, 1));
   const mat = new T.ShaderMaterial({transparent: true, depthWrite: false, depthTest: true, blending: T.NormalBlending, toneMapped: true,
-    uniforms: {tDepth: {value: null}, uRes: {value: new T.Vector2(1, 1)}, uNear: {value: .3}, uFar: {value: 2e4}, uSoft: {value: G.fog.soft * H}, uCol: {value: new T.Color(G.fog.colour).multiplyScalar(G.fog.light)}, uAlpha: {value: G.fog.alpha}, uHasDepth: {value: 0}},
+    uniforms: {tDepth: {value: null}, uRes: {value: new T.Vector2(1, 1)}, uNear: {value: .3}, uFar: {value: 2e4}, uSoft: {value: G.fog.soft * H}, uNearF: {value: (G.fog.near ?? G.fog.soft) * H}, uCol: {value: new T.Color(G.fog.colour).multiplyScalar(G.fog.light)}, uAlpha: {value: G.fog.alpha}, uHasDepth: {value: 0}},
     vertexShader: `attribute vec3 iOff; attribute float iSize; attribute float iPh; varying vec2 vUv; varying float vZ; varying float vPh;
       void main(){ vUv = uv; vPh = iPh; vec4 mv = viewMatrix * vec4(iOff, 1.0); mv.xy += position.xy * iSize; vZ = -mv.z; gl_Position = projectionMatrix * mv; }`,
     fragmentShader: `#include <packing>
-      uniform sampler2D tDepth; uniform vec2 uRes; uniform float uNear, uFar, uSoft, uAlpha, uHasDepth; uniform vec3 uCol; varying vec2 vUv; varying float vZ; varying float vPh;
+      uniform sampler2D tDepth; uniform vec2 uRes; uniform float uNear, uFar, uSoft, uNearF, uAlpha, uHasDepth; uniform vec3 uCol; varying vec2 vUv; varying float vZ; varying float vPh;
       float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
       void main(){ vec2 c = vUv - 0.5; float r = length(c) * 2.0; float n = vn(c * 3.0 + vPh * 7.0) * 0.6 + vn(c * 7.0 - vPh * 3.0) * 0.4; float a = smoothstep(1.0, 0.25, r + (n - 0.5) * 0.6);
         float soft = 1.0; if (uHasDepth > 0.5) { float d = texture2D(tDepth, gl_FragCoord.xy / uRes).x; float sz = -perspectiveDepthToViewZ(d, uNear, uFar); soft = clamp((sz - vZ) / uSoft, 0.0, 1.0); }
-        float nearFade = clamp((vZ - uSoft) / uSoft, 0.0, 1.0); gl_FragColor = vec4(uCol, a * uAlpha * soft * nearFade);
+        float nearFade = clamp((vZ - uNearF) / uNearF, 0.0, 1.0);   /* no veil over the lens: puffs near the camera fade out */ gl_FragColor = vec4(uCol, a * uAlpha * soft * nearFade);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`});

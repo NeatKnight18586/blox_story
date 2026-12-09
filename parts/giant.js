@@ -59,9 +59,11 @@ export function createGiant(T, gltf, {patch = m => m, G = GIANT, bark = null} = 
   // soft subsurface (kit material): wrap diffuse (light bleeds past the terminator) + a warm sss tint near the terminator; sheen for the soft rim
   const S = G.skin, LINE = 'float dotNL = saturate( dot( geometryNormal, directLight.direction ) );', wrapOk = T.ShaderChunk.lights_physical_pars_fragment.includes(LINE);
   const wrapSkin = m => { m.onBeforeCompile = sh => { sh.uniforms.uWrap = {value: S.wrap}; sh.uniforms.uSss = {value: new T.Color(S.sss)}; sh.uniforms.uSssK = {value: S.sssK};
-      sh.fragmentShader = 'uniform float uWrap; uniform vec3 uSss; uniform float uSssK;\n' + sh.fragmentShader.replace('#include <lights_physical_pars_fragment>', T.ShaderChunk.lights_physical_pars_fragment.replace(LINE,
-        'float dotNLr = dot( geometryNormal, directLight.direction ); float dotNL = saturate( ( dotNLr + uWrap ) / ( 1.0 + uWrap ) ); reflectedLight.directDiffuse += uSssK * uSss * directLight.color * BRDF_Lambert( material.diffuseColor ) * smoothstep( -0.4, 0.0, dotNLr ) * ( 1.0 - smoothstep( 0.0, 0.5, dotNLr ) );')); };
-    m.customProgramCacheKey = () => 'giantskin'; return m; };
+      sh.fragmentShader = 'uniform float uWrap; uniform vec3 uSss; uniform float uSssK;\n' + sh.fragmentShader.replace('#include <lights_physical_pars_fragment>', T.ShaderChunk.lights_physical_pars_fragment.replace(LINE, S.wrapDiffuseOnly
+        // opt-in (RIG-2, G.skin.wrapDiffuseOnly): the wrap feeds the DIFFUSE only; the specular keeps the true N·L (a wrapped N·L lit the GGX past the terminator → white beads on silhouettes)
+        ? 'float dotNLr = dot( geometryNormal, directLight.direction ); float dotNL = saturate( dotNLr ); reflectedLight.directDiffuse += ( saturate( ( dotNLr + uWrap ) / ( 1.0 + uWrap ) ) - dotNL ) * directLight.color * BRDF_Lambert( material.diffuseColor ) + uSssK * uSss * directLight.color * BRDF_Lambert( material.diffuseColor ) * smoothstep( -0.4, 0.0, dotNLr ) * ( 1.0 - smoothstep( 0.0, 0.5, dotNLr ) );'
+        : 'float dotNLr = dot( geometryNormal, directLight.direction ); float dotNL = saturate( ( dotNLr + uWrap ) / ( 1.0 + uWrap ) ); reflectedLight.directDiffuse += uSssK * uSss * directLight.color * BRDF_Lambert( material.diffuseColor ) * smoothstep( -0.4, 0.0, dotNLr ) * ( 1.0 - smoothstep( 0.0, 0.5, dotNLr ) );')); };
+    m.customProgramCacheKey = () => S.wrapDiffuseOnly ? 'giantskin2' : 'giantskin'; return m; };
   const report = {raw: +raw.toFixed(4), scale: +k.toFixed(3), meshes: meshes.map(m => m.name), morphs: [], wrapPatched: wrapOk};
   for (const m of meshes) { const old = m.material, n = /beard|hair|eyebrow|eyelash/i.test(m.name) ? 'hair' : /eye(?!brow|lash)/i.test(m.name) ? 'eye' : 'skin';
     if (n === 'eye') { m.material = patch(old); continue; }
