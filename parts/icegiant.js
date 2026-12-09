@@ -87,7 +87,7 @@ export function buildIceGiant({P, gltf, tex, pine, standIn}, {M = null} = {}) {
 
   // HEAD: chamfered blocks (cheeks on their own bones for the smile lift)
   const cheeks = [];
-  for (const b of H.blocks) { if (b.bone) { let cb = bones[b.bone]; if (!cb) { cb = bone(face, b.bone, b.at); cb.userData.at = b.at; cb.userData.side = b.at[0] > 0 ? 1 : -1; cheeks.push(cb); } place(cb, blockGeo(b.size, b.seed, {chamfer: b.chamfer ?? .26, jitter: b.jitter ?? .16}), stoneM, b.at, b.rot, cb.userData.at); } else place(face, b.wedge ? wedgeGeo(b.size, b.seed) : blockGeo(b.size, b.seed, {chamfer: b.chamfer ?? .26, jitter: b.jitter ?? .16}), stoneM, b.at, b.rot); }
+  for (const b of H.blocks) { let m; if (b.bone) { let cb = bones[b.bone]; if (!cb) { cb = bone(face, b.bone, b.at); cb.userData.at = b.at; cb.userData.side = b.at[0] > 0 ? 1 : -1; cheeks.push(cb); } m = place(cb, blockGeo(b.size, b.seed, {chamfer: b.chamfer ?? .26, jitter: b.jitter ?? .16}), stoneM, b.at, b.rot, cb.userData.at); } else m = place(face, b.wedge ? wedgeGeo(b.size, b.seed) : blockGeo(b.size, b.seed, {chamfer: b.chamfer ?? .26, jitter: b.jitter ?? .16}), stoneM, b.at, b.rot); m.userData.part = b.n; }   // part = the block's name (look-dev masks: face box)
   place(face, new T.BoxGeometry(...H.recess.size), darkM, H.recess.at, [0, 0, 0], [0, 0, 0], 'giantRecess');
   if (H.crown) place(face, peakGeo(H.crown), stoneM, H.crown.at, [H.crown.lean[0], 0, H.crown.lean[1]], [0, 0, 0], 'giantCrown');   // a rocky ridge on the crown (no flat box top)
   // BROW LEDGE: two heavy slabs, each pivoting at its BACK edge (front droops = sag), outer ends tilted down

@@ -26,8 +26,7 @@
   ],
   "anim": "idle",
   "t0": 1.2,
-  "face": "neutral",
-  "standIn": true
+  "face": "neutral"
  },
  "shots": [
   {

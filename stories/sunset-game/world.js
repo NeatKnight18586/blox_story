@@ -49,7 +49,8 @@ function createBirds({n = 9, at, dir = [1, 0, 0], span = 60, size = 2.6, seed = 
       for (const sd of [1, -1]) { const mid = p.clone().addScaledVector(side, sd * s * .5).addScaledVector(up, s * tip * .5), wt = p.clone().addScaledVector(side, sd * s).addScaledVector(up, s * tip).addScaledVector(d, -s * .15);
         put(nose); put(tail); put(mid); put(mid); put(wt); put(body.clone().addScaledVector(d, -s * .05)); } }
     geo.attributes.position.needsUpdate = true; geo.computeBoundingSphere(); }
-  return {mesh: m, update}; }
+  const tips = () => B.map((_, i) => [4, 10].map(j => new T.Vector3().fromArray(pos, (i * 12 + j) * 3)));   // look-dev M7: each bird's two wing tips (world)
+  return {mesh: m, update, tips}; }
 
 let FROST = null;   // frost blotches + rime (canvas, seeded): white where frosted, clear elsewhere (alpha follows)
 function frostTexture() { if (FROST || typeof document === 'undefined') return FROST; const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), R = IG.rng(17);
@@ -100,7 +101,7 @@ export function build(scene, ctx) {
   const birds = G.birds ? createBirds(G.birds) : null; if (birds) scene.add(birds.mesh);
   const blocks = (G.iceBlocks ?? []).map((b, i) => { const m = iceBlock(M, {seed: i + 1, ...b}, GI.RoundedBox); scene.add(m); return m; });
   const pose = t => { st.t = t; const tt = st.hold ?? (G.t0 ?? 0) + t; if (st.yaw !== null) root.rotation.y = st.yaw * Math.PI / 180; g.setState({anim: st.anim, t: tt, face: st.face, grip: G.grip ?? null}); av?.update(tt); birds?.update(t); };
-  const api = {giant: g, root, scale, blocks, mountains, ridge, gripPeaks, bind: g.bind, standIn: g.standIn || standIn, texel};
+  const api = {giant: g, root, scale, blocks, mountains, ridge, gripPeaks, bind: g.bind, standIn: g.standIn || standIn, texel, birdTips: () => birds?.tips() ?? null};
   if (typeof window !== 'undefined') window.__sunset = api;
   return {...w, sunset: api,
     update(t) { w.update?.(t); pose(t); },

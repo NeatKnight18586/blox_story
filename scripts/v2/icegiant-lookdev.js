@@ -14,7 +14,7 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? proces
 const OUT = arg('--out', 'renders/sunset-giant'), ONLY = arg('--only', null)?.split(','), DIR = 'stories/sunset-game/lookdev';
 mkdirSync(OUT, {recursive: true}); mkdirSync(DIR, {recursive: true}); mkdirSync('review/sunset-giant', {recursive: true});
 
-const STANDIN = process.argv.includes('--standin');   // LOCAL CODE TESTS ONLY (LESSONS 5): procedural granite + pines; the sheet refuses these tiles
+const STANDIN = process.argv.includes('--standin'), MASKS = process.argv.includes('--masks');   // --masks: write <tile>.masks.json/.png for scripts/v2/giantread.py   // LOCAL CODE TESTS ONLY (LESSONS 5): procedural granite + pines; the sheet refuses these tiles
 const base = {slug: 'sunset-giant-lookdev2', fps: 24, format: 6, acting: 6, rig: 'r6', twos: false, faceLife: true, labels: false, world: 'stories/sunset-game/world.js',
   cues: 'engine/fixtures/acting6/cues.json', post: 'cine', grade: 'clear', look4: 'blueHour', look: 'blueHour'};
 const cam = (position, target, fov) => ({from: {position, target, fov}, to: {position, target, fov}});
@@ -77,7 +77,7 @@ const server = await startServer(process.cwd()), browser = await launch(), gates
 try { for (const t of TILES) {
     if (t.spec !== cur) { await page?.close(); page = await browser.newPage(); const errs = []; page.on('pageerror', e => { errs.push(String(e).slice(0, 300)); if (process.env.IG_DEBUG) console.log('pageerror:', String(e).slice(0, 400)); }); page.on('console', m => { if (process.env.IG_DEBUG) console.log('console:', m.text().slice(0, 300)); });
       await page.goto(`${server.url}/engine/episode.html?spec=${encodeURIComponent(t.spec)}&aa=1${STANDIN ? '&standin=1' : ''}`); await page.waitForFunction(() => window.__episode, null, {timeout: +(process.env.IG_WAIT ?? 300000)}).catch(e => { throw Error(errs.join('\n') || e.message); }); cur = t.spec; }
-    const r = await page.evaluate(async ([f, W, H, subject, giantOnly]) => { const E = window.__episode; E.renderFrame(f, W, H); const url = E.debug.renderer.domElement.toDataURL('image/png');
+    const r = await page.evaluate(async ([f, W, H, subject, giantOnly, mk]) => { const E = window.__episode; E.renderFrame(f, W, H); const url = E.debug.renderer.domElement.toDataURL('image/png');
       const {scene, renderer, camera} = E.debug, T = await import('three');
       const inSet = (o, set) => { for (let p = o; p; p = p.parent) { if (set.includes(p.name)) return true; if (p.userData?.castName && set.includes('cast:' + p.userData.castName)) return true; } return false; };
       const heroRoot = subject.includes('cast:hero') ? (() => { let h = null; scene.traverse(o => { if (!h && (o.name === 'hero' || o.userData?.cast === 'hero' || o.userData?.name === 'hero')) h = o; }); return h; })() : null;
@@ -95,9 +95,29 @@ try { for (const t of TILES) {
       const ray = new T.Raycaster(); ray.camera = camera; const dirs = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1],[1,1,1],[1,1,-1],[1,-1,1],[1,-1,-1],[-1,1,1],[-1,1,-1],[-1,-1,1],[-1,-1,-1]]; let clr = Infinity;
       for (const d of dirs) { ray.set(camera.position, new T.Vector3(...d).normalize()); ray.far = 50; const hit = ray.intersectObjects(scene.children, true).find(x => x.object.isMesh && x.object.visible && !x.object.material?.transparent); if (hit) clr = Math.min(clr, hit.distance); }
       rt.dispose(); const cd = camera.getWorldDirection(new T.Vector3()); const S = window.__sunset;
+      // --masks (look-dev 3, scripts/v2/giantread.py): at 390 wide, depth-tested: R = giant (no avalanche), G = eyes, B = sky (no geometry); face box; bird spans
+      let masks = null; if (mk) { const mw = 390, mh = Math.round(390 * H / W), mrt = new T.WebGLRenderTarget(mw, mh), mp = new Uint8Array(mw * mh * 4);
+        const isAv = o => { for (let p = o; p; p = p.parent) if (p.name === 'giantAvalanche') return true; return false; };
+        const mpass = sel => { const saved = []; scene.traverse(o => { if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite)) return; saved.push([o, o.material, o.visible]); const k = sel(o);
+            if (k === 'w') o.material = white; else if (k === 'k') o.material = black; else o.visible = false; });
+          const bg = scene.background, fog = scene.fog; scene.background = new T.Color('#000'); scene.fog = null; renderer.setRenderTarget(mrt); renderer.clear(); renderer.render(scene, camera); renderer.readRenderTargetPixels(mrt, 0, 0, mw, mh, mp); renderer.setRenderTarget(null);
+          scene.background = bg; scene.fog = fog; for (const [o, m, v] of saved) { o.material = m; o.visible = v; } const out = new Uint8Array(mw * mh); for (let y = 0; y < mh; y++) for (let x = 0; x < mw; x++) out[y * mw + x] = mp[((mh - 1 - y) * mw + x) * 4] > 127 ? 255 : 0; return out; };
+        const occ = o => !(o.isPoints || o.isLine || o.isSprite || o.material?.transparent);
+        const gI = mpass(o => inSet(o, ['iceGiant']) && !isAv(o) && !o.isSprite && !o.isPoints ? 'w' : occ(o) ? 'k' : null);
+        const eI = mpass(o => o.name === 'giantEye' ? 'w' : occ(o) ? 'k' : null);
+        const anyI = mpass(o => (o.isMesh && o.visible) ? 'w' : null);
+        const cv = document.createElement('canvas'); cv.width = mw; cv.height = mh; const cx = cv.getContext('2d'), id = cx.createImageData(mw, mh);
+        for (let i = 0; i < mw * mh; i++) { id.data[i * 4] = gI[i]; id.data[i * 4 + 1] = eI[i]; id.data[i * 4 + 2] = 255 - anyI[i]; id.data[i * 4 + 3] = 255; } cx.putImageData(id, 0, 0);
+        const box = [Infinity, Infinity, -Infinity, -Infinity], v3 = new T.Vector3(); scene.updateMatrixWorld(true);
+        scene.traverse(o => { if (!o.isMesh || !(o.name === 'giantBrow' || o.name === 'giantJaw' || o.userData.part === 'cheek' || o.userData.part === 'nose')) return; const p = o.geometry.attributes.position;
+          for (let i = 0; i < p.count; i++) { v3.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld).project(camera); const x = (v3.x + 1) / 2 * mw, y = (1 - v3.y) / 2 * mh; box[0] = Math.min(box[0], x); box[1] = Math.min(box[1], y); box[2] = Math.max(box[2], x); box[3] = Math.max(box[3], y); } });
+        const tips = S?.birdTips?.() ?? null, birds = tips ? tips.map(([a, b]) => { const pa = a.clone().project(camera), pb = b.clone().project(camera); return {on: Math.abs(pa.x) < 1 && Math.abs(pa.y) < 1 && pa.z < 1, span: Math.hypot((pa.x - pb.x) / 2 * mw, (pa.y - pb.y) / 2 * mh)}; }).filter(b => b.on).map(b => +b.span.toFixed(2)) : null;
+        masks = {size: [mw, mh], png: cv.toDataURL('image/png'), faceBox: box.map(v => +v.toFixed(1)), plaza: .3, birds}; mrt.dispose(); }
       return {cam: camera.position.toArray().map(v => +v.toFixed(2)), dir: cd.toArray().map(v => +v.toFixed(2)), fov: camera.fov, url, aboveRidge, share: vis / (w * h), unoccluded: sil ? vis / sil : 0, clearance: clr, heroFound: !!heroRoot,
-        standIn: !!S?.standIn, eye: S?.giant.eyeWorld().toArray().map(v => +v.toFixed(1)) ?? null, eyeNdc: S ? S.giant.eyeWorld().project(camera).toArray().slice(0, 2).map(v => +v.toFixed(3)) : null}; }, [t.frame, t.W, t.H, t.subject, t.giantOnly ?? null]);
+        standIn: !!S?.standIn, eye: S?.giant.eyeWorld().toArray().map(v => +v.toFixed(1)) ?? null, eyeNdc: S ? S.giant.eyeWorld().project(camera).toArray().slice(0, 2).map(v => +v.toFixed(3)) : null, masks}; }, [t.frame, t.W, t.H, t.subject, t.giantOnly ?? null, MASKS]);
     writeFileSync(`${OUT}/${t.id}.png`, Buffer.from(r.url.split(',')[1], 'base64')); delete r.url;
+    if (r.masks) { writeFileSync(`${OUT}/${t.id}.masks.png`, Buffer.from(r.masks.png.split(',')[1], 'base64')); r.masks.png = `${t.id}.masks.png`; writeFileSync(`${OUT}/${t.id}.masks.json`, JSON.stringify(r.masks)); }
+    delete r.masks;
     const min = t.id.startsWith('C') ? .08 : .25; r.pass = {share: r.share >= min, unoccluded: (r.aboveRidge?.unoccluded ?? r.unoccluded) >= .9, clearance: r.clearance >= 2, ...(r.aboveRidge ? {aboveRidge20: r.aboveRidge.share >= .2} : {}), realAssets: !r.standIn};
     if (r.aboveRidge) r.note = 'C: aboveRidge.share = the Giant\'s visible pixels (depth-tested against everything: the ridge hides the rest) / frame (gate >= 0.20); aboveRidge.unoccluded = visible / Giant-with-only-the-ridge-as-occluder (foreground occlusion, gate >= 0.9)';
     r.minShare = min; gates[t.id] = r; console.log(t.id, JSON.stringify(r)); } }
