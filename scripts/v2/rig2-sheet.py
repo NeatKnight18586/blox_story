@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lookmetrics import metrics  # noqa: E402
 V1 = {'luma': (.38, .62), 'rms_contrast': (.17, .26), 'colourfulness': (28, 60)}
 
-ap = argparse.ArgumentParser(); ap.add_argument('--dir'); ap.add_argument('--gates'); ap.add_argument('--golden'); ap.add_argument('--out'); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument('--dir'); ap.add_argument('--gates'); ap.add_argument('--golden'); ap.add_argument('--out'); ap.add_argument('--v1', choices=['gate', 'guide'], default='gate', help='guide = look-dev sheet: V1 shown, never blocks (lookmetrics --guide)'); a = ap.parse_args()
 G = json.load(open(a.gates)); TW, TH, C, R = 260, 462, 6, 3
 sheet = Image.new('RGB', (TW * C, TH * R), (24, 24, 24)); dr = ImageDraw.Draw(sheet)
 try: font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 18); small = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 11)
@@ -22,7 +22,8 @@ except Exception: font = small = ImageFont.load_default()
 
 def look(f):
     m = metrics(cv2.imread(f)); L = {k: round(float(v), 3) for k, v in m.items()}
-    L['v1'] = {k: bool(lo <= m[k] <= hi) for k, (lo, hi) in V1.items()}; L['v1pass'] = bool(all(L['v1'].values())); return L
+    L['v1'] = {k: bool(lo <= m[k] <= hi) for k, (lo, hi) in V1.items()}; L['v1pass'] = bool(all(L['v1'].values())); L['v1mode'] = a.v1; return L
+V1X = ' V1 guide' if a.v1 == 'guide' else ' V1x'   # guide: the miss is shown as a note, never as a failure
 
 def badge(x, y, txt, col):
     w = 14 + 11 * len(txt); dr.rectangle([x + 5, y + 5, x + 5 + w, y + 30], fill=(0, 0, 0)); dr.text((x + 10, y + 7), txt, fill=(255, 255, 255), font=font)
@@ -35,7 +36,7 @@ def paste(f, k):
 by = {t['id']: t for t in G['tiles']}; lines = []
 if a.golden and os.path.exists(a.golden):
     x, y = paste(a.golden, 0); badge(x, y, 'G2', None); G['goldenLook'] = look(a.golden); L = G['goldenLook']
-    lines.append(f"G2 golden  L{L['luma']:.2f} C{L['rms_contrast']:.2f} F{L['colourfulness']:.0f}{'' if L['v1pass'] else ' V1x'}")
+    lines.append(f"G2 golden  L{L['luma']:.2f} C{L['rms_contrast']:.2f} F{L['colourfulness']:.0f}{'' if L['v1pass'] else V1X}")
 else: x, y = 0, 0; dr.text((x + 20, y + TH // 2), 'golden G2 missing', fill=(230, 230, 230), font=small)
 for k, tid in enumerate([f'T{i}' for i in range(1, 16)]):
     t = by.get(tid, {}); f = os.path.join(a.dir, tid + '.png')
@@ -46,7 +47,7 @@ for k, tid in enumerate([f'T{i}' for i in range(1, 16)]):
     badge(x, y, tid, col); g = t.get('gate', {}); L = t.get('look', {})
     extra = (' fog ' + ('ok' if g['fog']['pass'] else 'HOT')) if 'fog' in g else (' sh %.2f' % g['shadow']['share']) if 'shadow' in g else ''
     lines.append(f"{tid} {'PASS' if g.get('pass') else 'FAIL' if g else '----'} cov {g.get('vis', {}).get('coverage', '-')} un {g.get('vis', {}).get('unoccluded', '-')}{extra} "
-                 f"L{L.get('luma', 0):.2f} C{L.get('rms_contrast', 0):.2f} F{L.get('colourfulness', 0):.0f}{'' if L.get('v1pass') else ' V1x' if L else ''}")
+                 f"L{L.get('luma', 0):.2f} C{L.get('rms_contrast', 0):.2f} F{L.get('colourfulness', 0):.0f}{'' if L.get('v1pass') else V1X if L else ''}")
 fD = os.path.join(a.dir, 'D.png')
 if os.path.exists(fD): x, y = paste(fD, 16); badge(x, y, 'D', None)
 x, y = 5 * TW, 2 * TH; dr.rectangle([x, y, x + TW, y + TH], fill=(16, 16, 16))

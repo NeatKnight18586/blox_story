@@ -8,6 +8,8 @@ Every frame is resized to 270 px wide and only the top 60 % is scored (the capti
 the same way the reference was measured. Prints the median of each metric, the target band and PASS/FAIL.
 --tiles splits one contact sheet into COLS x ROWS equal tiles (blank tiles are skipped);
 --crop (fractions 0..1) keeps a region of each tile first, e.g. to drop a label strip.
+--guide (opt-in, owner RIG-2 decision): LOOK-DEV SHEETS only (rig1 / rig2 / rig3): the bands are printed as a GUIDE and never block
+(exit 0, verdict "GUIDE"). Episode frames and the golden gates never pass --guide: there V1 stays a gate (exit 1 on a miss).
 """
 import argparse
 import glob
@@ -81,6 +83,7 @@ def main():
     ap.add_argument("--crop")
     ap.add_argument("--json")
     ap.add_argument("--night", action="store_true", help="D-OCEAN-NIGHT band for night / dusk ocean frames")
+    ap.add_argument("--guide", action="store_true", help="look-dev sheets only: show the bands, never block (exit 0)")
     a = ap.parse_args()
     tiles = tuple(int(x) for x in a.tiles.lower().split("x")) if a.tiles else None
     crop = tuple(float(x) for x in a.crop.split(",")) if a.crop else None
@@ -97,11 +100,11 @@ def main():
         ok = lo <= med[k] <= hi
         fails += not ok
         print(f"  {k:14s} {med[k]:8.3f}   ref {REFERENCE[k]:8.3f}   band {lo}-{hi if hi < 99999 else 'up'}   {'PASS' if ok else 'FAIL'}")
-    print(f"LOOK {'PASS' if fails == 0 else 'FAIL'} ({fails} of {len(bands)} out of band)")
+    print(f"LOOK {'GUIDE' if a.guide else 'PASS' if fails == 0 else 'FAIL'} ({fails} of {len(bands)} out of band{', look-dev guide: never blocks' if a.guide else ''})")
     if a.json:
         with open(a.json, "w") as fh:
-            json.dump({"n": len(rows), "median": med, "reference": REFERENCE, "bands": bands, "fails": fails}, fh, indent=1)
-    sys.exit(0 if fails == 0 else 1)
+            json.dump({"n": len(rows), "median": med, "reference": REFERENCE, "bands": bands, "fails": fails, "mode": "guide" if a.guide else "gate"}, fh, indent=1)
+    sys.exit(0 if fails == 0 or a.guide else 1)
 
 
 if __name__ == "__main__":
