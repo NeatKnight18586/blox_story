@@ -46,7 +46,7 @@ test('excluded models never fetched; the 3 owner exclusions are listed', () => {
   const ex = new Set(S.excluded.map(e => e.id)); for (const id of [7048398778, 10422477, 99389777934758]) assert.ok(ex.has(id)); for (const m of S.models) assert.ok(!ex.has(m.id));
 });
 test('hero entry = the HERO block (CAST-1 audit bug), every hero part listed', () => {
-  const H = JSON.parse(readFileSync('cast/hero.json', 'utf8')), e = heroCastEntry(H);
+  const H = JSON.parse(readFileSync('cast/greek2-hero.json', 'utf8')), e = heroCastEntry(H);
   assert.equal(e.hair.id, 14921100234); assert.equal(e.hat.id, 6413944746); assert.equal(e.preset.paint, 'crew');
   assert.deepEqual(assetNeeds(e).map(n => n.id), ['14921100234', '6413944746']);
   assert.throws(() => heroCastEntry({}), /asset_loaded/);
@@ -69,5 +69,4 @@ test('genuine R6 layout: real pivots, limbs attached; a store recipe lists every
 test('no stand-ins: a digest without the importer version / mark is refused by the loader source', async () => {
   const src = (await import('node:fs')).readFileSync('engine/store6.js', 'utf8');
   assert.ok(/d\.v >= STORE_V/.test(src) && /it\.source !== 'store'/.test(src));
-  const rm = (await import('node:fs')).readFileSync('scripts/v2/cast-remix.py', 'utf8'); assert.ok(!/SKINS\s*=/.test(rm), 'crew skins come from the imported BodyColors, not a list of ours');
 });

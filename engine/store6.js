@@ -88,7 +88,7 @@ export async function buildStoreCastActor(T, base, entry, {name = 'cast', loadIt
     return g; };
   // body accessories (belts, sashes, coats' collars, back items) ride their part, as worn in the model
   rep.bodyAcc = [];
-  for (const b of entry.bodyAcc ?? []) { const it = got[need.findIndex(n => n.id === String(b.key))]; if (!it) continue; const part = a.parts[b.part] ?? a.parts.torso, g = piece(it, 'accessory'); part.add(g); rep.bodyAcc.push({key: b.key, part: b.part}); }
+  for (const b of entry.bodyAcc ?? []) { const it = got[need.findIndex(n => n.id === String(b.key))]; if (!it) continue; const part = a.parts[b.part] ?? a.parts.torso, g = await piece(it, 'accessory'); part.add(g); rep.bodyAcc.push({key: b.key, part: b.part}); }
   // weapons at REST (C): torso-parented, tip down; the import's own grip + long axis orient them
   rep.weapons = []; a.weapons = [];
   for (const w of entry.weapons ?? []) { const it = got[need.findIndex(n => n.id === String(w.key))]; if (!it) continue;

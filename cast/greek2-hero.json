@@ -1,0 +1,86 @@
+{
+ "note": "HERO v3 = the red bear beanie (owner D16, 2026-12-04, STYLE_LOCK hero entry + golden baseline updated): Actor v5 classic R6, skin #E3B9A2, Roblox hair Horn.002Accessory (14921100234) + Red Bear Beanie (6413944746) (ids only, D6) worn through engine/cand5.js attachCandidateHead AFTER plastic5; the hat pose (lift + tilt back) is SOLVED on the real face pixels (engine/hatfit5.js, `hatFit`) so the brows + eyes of every gated expression stay visible under the brim, and hair triangles that poke through the beanie / stand in front of the face are dropped. Own outfit (cream crewneck + forest-green pants + brown shoes, paint 'crew', flat paint, no geometry) so he stands out among pirates (D14). `targets` = the colours the lit render must hit (the sweater target drives the golden / move fill + the sweater gate). Face = the AltiWyre Face Pack neutral (faceDrop .23 -> pack drop .09). Previous hero (bucket hat + propeller + silver hair) = cast/hero-bucket.json.",
+ "HERO": {
+  "tier": "hero",
+  "body": "v5",
+  "scale": 1,
+  "skin": "#E3B9A2",
+  "hair": null,
+  "bodyKit": "paint",
+  "faceStyle": "v6",
+  "face": "neutral",
+  "faceDrop": 0.23,
+  "build": "adult_m",
+  "paint": "crew",
+  "robloxHair": {
+   "id": 14921100234,
+   "name": "Horn.002Accessory"
+  },
+  "robloxHat": {
+   "id": 6413944746,
+   "name": "Red Bear Beanie",
+   "scale": 0.94,
+   "lift": 0.14
+  },
+  "fit": {
+   "maxDrop": 0.12,
+   "maxScale": 0.08,
+   "clear": 0.03
+  },
+  "targets": {
+   "sweater": "#EFE6D6",
+   "trim": "#DCD1BF",
+   "pants": "#2E3F35",
+   "shoe": "#4A372B",
+   "sole": "#3A2B21",
+   "skin": "#E3B9A2"
+  },
+  "paintSpec": {
+   "sweater": "#EFE6D6",
+   "trim": "#DCD1BF",
+   "skin": "#E3B9A2",
+   "pants": "#2E3F35",
+   "waist": "#2E3F35",
+   "shoe": "#4A372B",
+   "sole": "#3A2B21"
+  },
+  "expressions": [
+   "neutral",
+   "worried",
+   "scared",
+   "determined",
+   "shocked",
+   "smug"
+  ],
+  "hatFit": {
+   "solve": true,
+   "faces": [
+    "neutral",
+    "worried",
+    "determined",
+    "smug"
+   ],
+   "facesInfo": [
+    "shocked",
+    "scared"
+   ]
+  },
+  "browStyle": "hero",
+  "regions": {
+   "torso": {
+    "main": "#EFE6D6"
+   },
+   "arms": {
+    "upper": "#EFE6D6",
+    "lower": "#E3B9A2",
+    "split": 0.85
+   },
+   "legs": {
+    "main": "#2E3F35",
+    "shoes": "#4A372B",
+    "shoeFrac": 0.12
+   }
+  }
+ },
+ "kitWiden": 1.45
+}
