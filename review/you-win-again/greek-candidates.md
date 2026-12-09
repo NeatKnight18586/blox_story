@@ -45,7 +45,7 @@
 | G36 | Medusa | MimicOctoberFan | model | none | 13/12 | no | OK | https://create.roblox.com/store/asset/8121259354 |
 | G37 | Craftwars : Medusa | GoobyJo28 | model | R6 | 69/54 | no | OK | https://create.roblox.com/store/asset/10931755798 |
 | G38 | Medusa | Whitmore3010 | model | R6 | 29/23 | no | OK | https://create.roblox.com/store/asset/10791189799 |
-| G39 | Medusa - Piggy Branched Realities | MAMICH435 | model | R15 | 8/7 | no | OK | https://create.roblox.com/store/asset/124077605044654 |
+| G39 | Medusa - Piggy Branched Realities | MAMICH435 | model | R15 | 8/7 | no | IP-RED | https://create.roblox.com/store/asset/124077605044654 |
 | G40 | Medusa Walk | Whitmore3010 | model | R6 | 29/23 | no | OK | https://create.roblox.com/store/asset/10791217000 |
 | G41 | Gorgonops | TRexMount | model | none | 2/2 | no | OK | https://create.roblox.com/store/asset/108890958575994 |
 | G42 | Gorgon | Gorgon300k | model | none | 5/5 | no | OK | https://create.roblox.com/store/asset/96482764728604 |
@@ -90,13 +90,13 @@
 | G76 | Greek Mythology God Beard Grey | U8DEV | face-accessory | - | - | - | OK | https://www.roblox.com/catalog/76239336562150 |
 | G77 | Fractured Golden Greek Mask | Pulley's UGC's | face-accessory | - | - | - | OK | https://www.roblox.com/catalog/130376299012130 |
 | G78 | Thunder God [R] | Multiverse UGC | shoulder-accessory | - | - | - | OK | https://www.roblox.com/catalog/118555025522957 |
-| G79 | TYBW Yoruichi Shihoin (Thunder God) L | Goobars Clothing Catalog For Idiots | shoulder-accessory | - | - | - | OK | https://www.roblox.com/catalog/103306140597593 |
+| G79 | TYBW Yoruichi Shihoin (Thunder God) L | Goobars Clothing Catalog For Idiots | shoulder-accessory | - | - | - | IP-RED | https://www.roblox.com/catalog/103306140597593 |
 | G80 | Thunder God [R] | Multiverse UGC | shoulder-accessory | - | - | - | OK | https://www.roblox.com/catalog/76873502519553 |
-| G81 | Yoruichi Thunder god form waist | Banana Ltd. | waist-accessory | - | - | - | OK | https://www.roblox.com/catalog/81462484267809 |
-| G82 | (3.0) Yoruichi thunder god form | Banana Ltd. | front-accessory | - | - | - | OK | https://www.roblox.com/catalog/102290123372274 |
-| G83 | Yoruichi Shihouin Thunder God Form TYBW | You Know Ball | hair-accessory | - | - | - | OK | https://www.roblox.com/catalog/71294293838198 |
-| G84 | Yoruichi Thunder god form | Banana Ltd. | front-accessory | - | - | - | OK | https://www.roblox.com/catalog/105859111494691 |
-| G85 | Yoruichi Shihouin Thunder God Form Right Arm [R] | You Know Ball | shoulder-accessory | - | - | - | OK | https://www.roblox.com/catalog/135623564149452 |
+| G81 | Yoruichi Thunder god form waist | Banana Ltd. | waist-accessory | - | - | - | IP-RED | https://www.roblox.com/catalog/81462484267809 |
+| G82 | (3.0) Yoruichi thunder god form | Banana Ltd. | front-accessory | - | - | - | IP-RED | https://www.roblox.com/catalog/102290123372274 |
+| G83 | Yoruichi Shihouin Thunder God Form TYBW | You Know Ball | hair-accessory | - | - | - | IP-RED | https://www.roblox.com/catalog/71294293838198 |
+| G84 | Yoruichi Thunder god form | Banana Ltd. | front-accessory | - | - | - | IP-RED | https://www.roblox.com/catalog/105859111494691 |
+| G85 | Yoruichi Shihouin Thunder God Form Right Arm [R] | You Know Ball | shoulder-accessory | - | - | - | IP-RED | https://www.roblox.com/catalog/135623564149452 |
 | G86 | Zeus | Dominattus | model | none | 6/6 | no | OK | https://create.roblox.com/store/asset/18227651212 |
 | G87 | Statue of Zeus | lospolloshermanos1s | model | none | 4/4 | no | OK | https://create.roblox.com/store/asset/17466685202 |
 | G88 | Zeus | Hitmen Inc. | model | R15 | 18/17 | yes | OK | https://create.roblox.com/store/asset/13020077566 |
@@ -107,17 +107,17 @@
 | G93 | Sword of Zeus | Jumpathy | model | none | 1/1 | no | OK | https://create.roblox.com/store/asset/6223757610 |
 | G94 | Hermes Greek god statue | Yama_Bunny | model | R6 | 8/1 | yes | OK | https://create.roblox.com/store/asset/214260090 |
 | G95 | Greek God Mountain | DeeDeezz | model | none | 97/0 | no | OK | https://create.roblox.com/store/asset/83513459 |
-| G96 | Hakari Satoru Adonis Statue Ancient Greek God Jjk | Neonneed5891 | model | R6 | 10/3 | yes | OK | https://create.roblox.com/store/asset/127729854171297 |
+| G96 | Hakari Satoru Adonis Statue Ancient Greek God Jjk | Neonneed5891 | model | R6 | 10/3 | yes | IP-RED | https://create.roblox.com/store/asset/127729854171297 |
 | G97 | For Hellofatty Greek Mythology Statue Ancient God | Crankneedle0649 | model | R6 | 21/3 | yes | OK | https://create.roblox.com/store/asset/94524795236304 |
 | G98 | Jimmy Adonis Greek Statue Mythology Ancient God | Ixbyte0161 | model | none | 7/7 | no | OK | https://create.roblox.com/store/asset/128086595785404 |
 | G99 | Eros IPS2 Statue Greek Mythology Ancient God Toga | Steelstep7228 | model | R15 | 17/15 | yes | OK | https://create.roblox.com/store/asset/101756614920104 |
 | G100 | 文殊師利菩薩 Adonis Greek Mythology Statue Ancient God | Gearbyte4131 | model | none | 6/6 | no | OK | https://create.roblox.com/store/asset/129849411543393 |
 | G101 | greek goddess look longterm episode 1 | glinduas | model | none | 55/3 | yes | OK | https://create.roblox.com/store/asset/914514636 |
 | G102 | Zuki's Os thunder god vfx | itsme12kai | model | R6 | 17/8 | yes | OK | https://create.roblox.com/store/asset/16559975337 |
-| G103 | Thor God Of Thunder | UndoneBuilder | model | R6 | 25/6 | no | OK | https://create.roblox.com/store/asset/875513285 |
+| G103 | Thor God Of Thunder | UndoneBuilder | model | R6 | 25/6 | no | IP-RED | https://create.roblox.com/store/asset/875513285 |
 | G104 | Zeus, God of Thunder | AndreTitan2022 | model | R15 | 17/16 | yes | OK | https://create.roblox.com/store/asset/11376844891 |
-| G105 | Luck Voltia [R15] [Thunder God's Boots] | sil_xm | model | R15 | 19/15 | yes | OK | https://create.roblox.com/store/asset/2747631934 |
-| G106 | Katana Zenitsu God of Thunder Sword Blade | Slicknee9224 | model | none | 1/1 | no | OK | https://create.roblox.com/store/asset/85463432824066 |
+| G105 | Luck Voltia [R15] [Thunder God's Boots] | sil_xm | model | R15 | 19/15 | yes | IP-RED | https://create.roblox.com/store/asset/2747631934 |
+| G106 | Katana Zenitsu God of Thunder Sword Blade | Slicknee9224 | model | none | 1/1 | no | IP-RED | https://create.roblox.com/store/asset/85463432824066 |
 | G107 | Thunder god | LUCASJBGAMES | model | none | 18/14 | yes | OK | https://create.roblox.com/store/asset/14351332432 |
 | G108 | Thunder God | Luczfiel | model | none | 17/5 | no | OK | https://create.roblox.com/store/asset/123852649 |
 | G109 | SabatonKentBacalan THUNDER GOD! | GrandMarshalKent | model | R15 | 45/17 | yes | OK | https://create.roblox.com/store/asset/3095317229 |
@@ -129,11 +129,11 @@
 | G110 | Black Wings Cap of Hermes (ADDON) | Addon Haven | hat | - | - | - | OK | https://www.roblox.com/catalog/72019309052611 |
 | G111 | Cap of Hermes Wing (L) | RlZE UGC’s | shoulder-accessory | - | - | - | OK | https://www.roblox.com/catalog/108766866512081 |
 | G112 | Herm Locs | Evo Evo | hair-accessory | - | - | - | OK | https://www.roblox.com/catalog/132414102328938 |
-| G113 | (3.0) Hermes Birkin 25 Bag | Playа | front-accessory | - | - | - | OK | https://www.roblox.com/catalog/70751952275052 |
+| G113 | (3.0) Hermes Birkin 25 Bag | Playа | front-accessory | - | - | - | IP-RED | https://www.roblox.com/catalog/70751952275052 |
 | G114 | Corona HERMES 🪽 | crissjonson54 | hat | - | - | - | OK | https://www.roblox.com/catalog/139924133268600 |
-| G115 | vintage elegant white bag hermes | StyledDolls | front-accessory | - | - | - | OK | https://www.roblox.com/catalog/94607287588345 |
+| G115 | vintage elegant white bag hermes | StyledDolls | front-accessory | - | - | - | IP-RED | https://www.roblox.com/catalog/94607287588345 |
 | G116 | Hermes | rad's cool group | hat | - | - | - | OK | https://www.roblox.com/catalog/16678522632 |
-| G117 | vintage elegant cyan bag hermes | StyledDolls | front-accessory | - | - | - | OK | https://www.roblox.com/catalog/104702199053400 |
+| G117 | vintage elegant cyan bag hermes | StyledDolls | front-accessory | - | - | - | IP-RED | https://www.roblox.com/catalog/104702199053400 |
 | G118 | Winged Helmet | Roblox | hat | - | - | - | OK | https://www.roblox.com/catalog/11453532 |
 | G119 | Blue Feather Wing Helmet | Rektway | hat | - | - | - | OK | https://www.roblox.com/catalog/119044253856098 |
 | G120 | Early Ming Pheonix Wing Helmet - 凤翅盔 | MANDATED | hat | - | - | - | OK | https://www.roblox.com/catalog/73119710126531 |
@@ -152,18 +152,18 @@
 | G133 | Black Yeezy Sandals | Suki Store | layered-pants | - | - | - | OK | https://www.roblox.com/catalog/117870121047991 |
 | G134 | Hermes (Dummies vs Noobs / DVN) | Vpusta | model | none | 49/17 | no | OK | https://create.roblox.com/store/asset/14347358274 |
 | G135 | boss_HERMES | Pohoien | model | R15 | 26/23 | yes | OK | https://create.roblox.com/store/asset/14258017804 |
-| G136 | Hermes Bordeaux Togo Birkin | hunchopurp | model | none | 2/2 | no | OK | https://create.roblox.com/store/asset/13060537884 |
-| G137 | Hermes Bordeaux Togo Birkin | MANS0RYx | model | none | 2/2 | no | OK | https://create.roblox.com/store/asset/5247590668 |
+| G136 | Hermes Bordeaux Togo Birkin | hunchopurp | model | none | 2/2 | no | IP-RED | https://create.roblox.com/store/asset/13060537884 |
+| G137 | Hermes Bordeaux Togo Birkin | MANS0RYx | model | none | 2/2 | no | IP-RED | https://create.roblox.com/store/asset/5247590668 |
 | G138 | Hermes boots 2.0 | RadiantShapes | model | none | 67/2 | no | OK | https://create.roblox.com/store/asset/11543794923 |
-| G139 | Hermes Bordeaux Togo Birkin | hunchopurp | model | none | 2/2 | no | OK | https://create.roblox.com/store/asset/13060545641 |
+| G139 | Hermes Bordeaux Togo Birkin | hunchopurp | model | none | 2/2 | no | IP-RED | https://create.roblox.com/store/asset/13060545641 |
 | G140 | Shield Armament™: Hermes-45X Assualt Rifle | GeorgeLaFlare | model | none | 43/0 | no | OK | https://create.roblox.com/store/asset/911314445 |
-| G141 | X-Wing Helmet | ALEGAMER20043 | model | none | 47/17 | no | OK | https://create.roblox.com/store/asset/4654399484 |
+| G141 | X-Wing Helmet | ALEGAMER20043 | model | none | 47/17 | no | IP-RED | https://create.roblox.com/store/asset/4654399484 |
 | G142 | Red Winged Helmet | Yourius | model | none | 1/1 | no | OK | https://create.roblox.com/store/asset/11513971 |
 | G143 | Winged_Helmet_0322115751_texture | FOX_GAMER1784 | model | none | 1/1 | no | OK | https://create.roblox.com/store/asset/88241413158620 |
-| G144 | X-Wing Helmet R15 | ALEGAMER20043 | model | R6 | 125/48 | no | OK | https://create.roblox.com/store/asset/4558834252 |
-| G145 | Star Wars X-Wing Helmet R6 | ALEGAMER20043 | model | R6 | 86/0 | no | OK | https://create.roblox.com/store/asset/4558754923 |
+| G144 | X-Wing Helmet R15 | ALEGAMER20043 | model | R6 | 125/48 | no | IP-RED | https://create.roblox.com/store/asset/4558834252 |
+| G145 | Star Wars X-Wing Helmet R6 | ALEGAMER20043 | model | R6 | 86/0 | no | IP-RED | https://create.roblox.com/store/asset/4558754923 |
 | G146 | Winged Camo helmet | FreshSoShiesty | model | none | 2/2 | no | OK | https://create.roblox.com/store/asset/186499574 |
-| G147 | (NEW) X-Wing Pilot Helmets Pack | Mattew912 | model | none | 50/0 | no | OK | https://create.roblox.com/store/asset/733917297 |
+| G147 | (NEW) X-Wing Pilot Helmets Pack | Mattew912 | model | none | 50/0 | no | IP-RED | https://create.roblox.com/store/asset/733917297 |
 | G148 | Knights of the Splintered Sky Wind Axe | Vaelzephius | model | none | 1/1 | no | OK | https://create.roblox.com/store/asset/982281667 |
 | G149 | my wingset | FindingMyBoat | model | none | 48/0 | no | OK | https://create.roblox.com/store/asset/244507283 |
 | G150 | Lizzy_Winkle Flying (with Angel Wings) | FunnehDreamsCake2 | model | R15 | 20/20 | yes | OK | https://create.roblox.com/store/asset/9575100849 |
@@ -186,14 +186,14 @@
 | G162 | LA PEACE KAI CENAT GREEK | $FE!N | hat | - | - | - | OK | https://www.roblox.com/catalog/80764551218316 |
 | G163 | Night Greek Tunic | Tilted Tree Studios | layered-dress | - | - | - | OK | https://www.roblox.com/catalog/78737392875952 |
 | G164 | Greek Art Cloud Eye Cover | rquim_ | face-accessory | - | - | - | OK | https://www.roblox.com/catalog/134753841004211 |
-| G165 | Toga | shaco | hair-accessory | - | - | - | OK | https://www.roblox.com/catalog/130411552107402 |
-| G166 | Toga | Fine Ill Do It Myself lol | shoulder-accessory | - | - | - | OK | https://www.roblox.com/catalog/86294924446457 |
-| G167 | Toga | Fijis Domain | hair-accessory | - | - | - | OK | https://www.roblox.com/catalog/108259902882646 |
-| G168 | Toga | Character Cosplays | face-accessory | - | - | - | OK | https://www.roblox.com/catalog/116915404840585 |
-| G169 | Toga | Vkz Unlimited | face-accessory | - | - | - | OK | https://www.roblox.com/catalog/137198910211260 |
-| G170 | Toga | Fijis Domain | hair-accessory | - | - | - | OK | https://www.roblox.com/catalog/138800407447538 |
-| G171 | Toga | Anicore | hair-accessory | - | - | - | OK | https://www.roblox.com/catalog/107917467243064 |
-| G172 | Toga | Fijis Domain | hair-accessory | - | - | - | OK | https://www.roblox.com/catalog/112660539871469 |
+| G165 | Toga | shaco | hair-accessory | - | - | - | IP-RED | https://www.roblox.com/catalog/130411552107402 |
+| G166 | Toga | Fine Ill Do It Myself lol | shoulder-accessory | - | - | - | IP-RED | https://www.roblox.com/catalog/86294924446457 |
+| G167 | Toga | Fijis Domain | hair-accessory | - | - | - | IP-RED | https://www.roblox.com/catalog/108259902882646 |
+| G168 | Toga | Character Cosplays | face-accessory | - | - | - | IP-RED | https://www.roblox.com/catalog/116915404840585 |
+| G169 | Toga | Vkz Unlimited | face-accessory | - | - | - | IP-RED | https://www.roblox.com/catalog/137198910211260 |
+| G170 | Toga | Fijis Domain | hair-accessory | - | - | - | IP-RED | https://www.roblox.com/catalog/138800407447538 |
+| G171 | Toga | Anicore | hair-accessory | - | - | - | IP-RED | https://www.roblox.com/catalog/107917467243064 |
+| G172 | Toga | Fijis Domain | hair-accessory | - | - | - | IP-RED | https://www.roblox.com/catalog/112660539871469 |
 | G173 | White Royal Lower Cloak/ Chiton w Silver Chains | Embryo | waist-accessory | - | - | - | OK | https://www.roblox.com/catalog/116672869960496 |
 | G174 | Red Golden Royal Ornate Chiton/Cloak | Embryo | back-accessory | - | - | - | OK | https://www.roblox.com/catalog/105423832755526 |
 | G175 | Black Royal Ornate Chiton/Cloak | Embryo | back-accessory | - | - | - | OK | https://www.roblox.com/catalog/111343364349433 |
@@ -229,19 +229,19 @@
 | G205 | SSJ Hair model | Dmoney9947 | model | none | 42/42 | no | OK | https://create.roblox.com/store/asset/6100516030 |
 | G206 | Princess | backshadow450 | model | R6 | 7/1 | yes | OK | https://create.roblox.com/store/asset/1058144111 |
 | G207 | Roman Emperor | cube3D | model | R15 | 61/0 | no | OK | https://create.roblox.com/store/asset/123731216396334 |
-| G208 | Jojo | dizonslays | model | R6 | 51/12 | yes | OK | https://create.roblox.com/store/asset/6183293742 |
+| G208 | Jojo | dizonslays | model | R6 | 51/12 | yes | IP-RED | https://create.roblox.com/store/asset/6183293742 |
 | G209 | Red and Blue Helm of Destruction | TheNmrat | model | none | 1/1 | no | OK | https://create.roblox.com/store/asset/96295820 |
 | G210 | New Me | un_sual | model | R15 | 17/15 | yes | OK | https://create.roblox.com/store/asset/2242748218 |
 | G211 | Patient Gown | cube3D | model | none | 67/0 | no | OK | https://create.roblox.com/store/asset/95927218727987 |
 | G212 | Bronze magic robe | flensosten | model | none | 1/1 | no | OK | https://create.roblox.com/store/asset/105426826153162 |
-| G213 | Toga [R6] | enzoking1e | model | R6 | 11/4 | yes | OK | https://create.roblox.com/store/asset/17833109126 |
-| G214 | Toga Himiko | GazTorTheCLown8 | model | R6 | 9/2 | yes | OK | https://create.roblox.com/store/asset/4534632705 |
-| G215 | picture of toga | Jcongo2018 | model | none | 1/0 | no | OK | https://create.roblox.com/store/asset/5057352640 |
-| G216 | Himiko Toga Area 51 Map | BatteryCurtis | model | R6 | 1899/16 | yes | OK | https://create.roblox.com/store/asset/99056983966253 |
+| G213 | Toga [R6] | enzoking1e | model | R6 | 11/4 | yes | IP-RED | https://create.roblox.com/store/asset/17833109126 |
+| G214 | Toga Himiko | GazTorTheCLown8 | model | R6 | 9/2 | yes | IP-RED | https://create.roblox.com/store/asset/4534632705 |
+| G215 | picture of toga | Jcongo2018 | model | none | 1/0 | no | IP-RED | https://create.roblox.com/store/asset/5057352640 |
+| G216 | Himiko Toga Area 51 Map | BatteryCurtis | model | R6 | 1899/16 | yes | IP-RED | https://create.roblox.com/store/asset/99056983966253 |
 | G217 | ToGA | DarkSoudJToH | model | R6 | 3823/8 | yes | OK | https://create.roblox.com/store/asset/9703704835 |
 | G218 | TOGA FOR LEGIONARI | cwxvqq | model | R6 | 7/0 | yes | OK | https://create.roblox.com/store/asset/228767913 |
 | G219 | ToGA Winroom | Deviluxx | model | none | 139/0 | no | OK | https://create.roblox.com/store/asset/17676278077 |
-| G220 | toga ball | Jcongo2018 | model | none | 1/0 | no | OK | https://create.roblox.com/store/asset/5043176471 |
+| G220 | toga ball | Jcongo2018 | model | none | 1/0 | no | IP-RED | https://create.roblox.com/store/asset/5043176471 |
 | G221 | Hound eye | gavinpgamer6199 | model | none | 2/2 | no | OK | https://create.roblox.com/store/asset/5511068041 |
 | G222 | Damaged ######### from black me sa | ACRG22 | model | none | 2/2 | no | OK | https://create.roblox.com/store/asset/5375438527 |
 | G223 | A portal? | divineMoai | model | none | 32/97 | no | OK | https://create.roblox.com/store/asset/385493109 |
@@ -342,13 +342,13 @@
 | G308 | Tattooed Near-Human Temple Guardsman | Maidenvault | face-accessory | - | - | - | OK | https://www.roblox.com/catalog/136546198057064 |
 | G309 | Relic of The Temple | Kipter | hat | - | - | - | OK | https://www.roblox.com/catalog/16441681857 |
 | G310 | we speak in jumps now Text | Text Bubbles | shoulder-accessory | - | - | - | OK | https://www.roblox.com/catalog/94619757150408 |
-| G311 | Hatsune Miku - Retry Now Face | Cosmic exiles | face-accessory | - | - | - | OK | https://www.roblox.com/catalog/92183255315806 |
+| G311 | Hatsune Miku - Retry Now Face | Cosmic exiles | face-accessory | - | - | - | IP-RED | https://www.roblox.com/catalog/92183255315806 |
 | G312 | NOW!! | Silliness Development | hat | - | - | - | OK | https://www.roblox.com/catalog/16114940544 |
 | G313 | agora | nymph' | shirt | - | - | - | OK | https://www.roblox.com/catalog/15107172648 |
 | G314 | agora | Imperfct | shirt | - | - | - | OK | https://www.roblox.com/catalog/15059847055 |
 | G315 | Uhmmm I guess the name makes more sense now | CelestialVoider | face-accessory | - | - | - | OK | https://www.roblox.com/catalog/99654947781426 |
-| G316 | Retry Now Miku Waist Plushie Cute Plush | Touhou UGC Store ~ | waist-accessory | - | - | - | OK | https://www.roblox.com/catalog/125820561231254 |
-| G317 | it's all so clear to me now | Holy Mary | face-accessory | - | - | - | OK | https://www.roblox.com/catalog/113964730113428 |
+| G316 | Retry Now Miku Waist Plushie Cute Plush | Touhou UGC Store ~ | waist-accessory | - | - | - | IP-RED | https://www.roblox.com/catalog/125820561231254 |
+| G317 | it's all so clear to me now | Holy Mary | face-accessory | - | - | - | IP-RED | https://www.roblox.com/catalog/113964730113428 |
 | G318 | ♾️ White draped column dress | Blue infinity studios | layered-dress | - | - | - | OK | https://www.roblox.com/catalog/73436299238975 |
 | G319 | ♾️ Red draped column dress | Blue infinity studios | layered-dress | - | - | - | OK | https://www.roblox.com/catalog/81379683624440 |
 | G320 | ♾️ Black draped column dress | Blue infinity studios | layered-dress | - | - | - | OK | https://www.roblox.com/catalog/113923196398537 |
@@ -402,11 +402,11 @@
 | G368 | Marble Column | hetebro | model | none | 7/0 | no | OK | https://create.roblox.com/store/asset/159475456 |
 | G369 | Marble Column | ilove_oxygen | model | none | 9/6 | no | OK | https://create.roblox.com/store/asset/4817234355 |
 | G370 | Marble Column | hetebro | model | none | 18/0 | no | OK | https://create.roblox.com/store/asset/139189642 |
-| G371 | MAPA CSGO MODIFIICADO | Jexemie | model | none | 3153/346 | no | OK | https://create.roblox.com/store/asset/15507301964 |
+| G371 | MAPA CSGO MODIFIICADO | Jexemie | model | none | 3153/346 | no | IP-RED | https://create.roblox.com/store/asset/15507301964 |
 | G372 | Greek Island Map / Village, Harbor & Temple | Phantom25870 | model | ? | - | - | OK | https://create.roblox.com/store/asset/137340411498225 |
-| G373 | CsGo Map | bandmanbenny | model | none | 3138/346 | no | OK | https://create.roblox.com/store/asset/2120215486 |
-| G374 | Counter Strike Map /De_dust | polikujm001 | model | none | 3138/346 | no | OK | https://create.roblox.com/store/asset/985587625 |
-| G375 | CS:GO - Dust 2 | BassBringer | model | none | 3138/346 | no | OK | https://create.roblox.com/store/asset/240338633 |
-| G376 | CS:GO map | GhostGamerY0T | model | none | 3138/346 | no | OK | https://create.roblox.com/store/asset/8727582483 |
+| G373 | CsGo Map | bandmanbenny | model | none | 3138/346 | no | IP-RED | https://create.roblox.com/store/asset/2120215486 |
+| G374 | Counter Strike Map /De_dust | polikujm001 | model | none | 3138/346 | no | IP-RED | https://create.roblox.com/store/asset/985587625 |
+| G375 | CS:GO - Dust 2 | BassBringer | model | none | 3138/346 | no | IP-RED | https://create.roblox.com/store/asset/240338633 |
+| G376 | CS:GO map | GhostGamerY0T | model | none | 3138/346 | no | IP-RED | https://create.roblox.com/store/asset/8727582483 |
 | G377 | Model | captncutlass | model | none | 700/0 | no | OK | https://create.roblox.com/store/asset/8278510836 |
-| G378 | CS:GO map (Complete) | Prislake | model | none | 3138/346 | no | OK | https://create.roblox.com/store/asset/6207313378 |
+| G378 | CS:GO map (Complete) | Prislake | model | none | 3138/346 | no | IP-RED | https://create.roblox.com/store/asset/6207313378 |
