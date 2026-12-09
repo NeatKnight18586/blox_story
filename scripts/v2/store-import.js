@@ -104,7 +104,8 @@ export async function digestCharacter(id, roots, ctx) {
   // accessories (Accessory / Hat): each in the frame of its body part (head: the head-centre frame cand5 expects)
   let k = 0;
   for (const acc of kids.filter(x => x.className === 'Accessory' || x.className === 'Hat')) {
-    const h = acc.children.find(c => nameOf(c) === 'Handle' && sizeOf(c.props)) ?? acc.children.find(c => c.props.CFrame && sizeOf(c.props));   // GREEK-2: a part with a size (an Attachment also has a CFrame) if (!h?.props.CFrame) { out.notes.push('accessory ' + nameOf(acc) + ' has no handle'); continue; }
+    const h = acc.children.find(c => nameOf(c) === 'Handle' && sizeOf(c.props)) ?? acc.children.find(c => c.props.CFrame && sizeOf(c.props));; // GREEK-2: a part with a size (an Attachment also has a CFrame)
+    if (!h?.props.CFrame) { out.notes.push('accessory ' + nameOf(acc) + ' has no handle'); continue; }
     const att = h.children.find(c => c.className === 'Attachment'), part = (att && ATT_PART(nameOf(att))) || nearest(h.props.CFrame), frame = frames[part] ?? T0;
     const wk = weaponKind(nameOf(acc) + ' ' + nameOf(h), S.weaponWords);
     const it = await ctx.digestParts([h], frame, {key: `s${id}_${++k}`, name: nameOf(acc), why: `${id} accessory`});

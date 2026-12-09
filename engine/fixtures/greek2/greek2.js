@@ -12,6 +12,7 @@ import {samplePose, applyPoseSample} from '../../poses.js';
 import {setFaceSet6, setDashBrows6} from '../../../avatar-style/faces6.js';
 import {loadItem, robloxProp} from '../../roblox.js';
 import {buildStoreCastActor} from '../../store6.js';
+import {paintActor, CREW} from '../../paint5.js';
 
 const base = new URL('../../../', import.meta.url), q = new URLSearchParams(location.search);
 const renderer = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); renderer.setPixelRatio(1); renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.toneMapping = T.NoToneMapping; document.body.appendChild(renderer.domElement);
@@ -54,7 +55,7 @@ function mergeByMaterial(root) {   // 30k+ parts -> one mesh per material (as-is
 }
 async function build(spec) {
   stage.rotation.y = 0; for (const c of [...stage.children]) stage.remove(c); cur.mode = spec.mode; cur.heroSpot = null; const rep = {items: {}, errors: []};
-  const actor = async (key, entry, name) => { if (!actors.has(key)) { try { const r = await buildStoreCastActor(T, base, entry, {name, loadItem, strict: true, pack: FP}); applyPoseSample(r.a, samplePose('idle', 0), {position: [0, 0, 0], yaw: 0}); actors.set(key, r); } catch (e) { return {error: String(e.message ?? e).slice(0, 400)}; } }
+  const actor = async (key, entry, name) => { if (!actors.has(key)) { try { const r = await buildStoreCastActor(T, base, entry, {name, loadItem, strict: true, pack: FP}); if (entry.hero && entry.preset?.paint === 'crew') paintActor(T, r.a.root, null, CREW);   /* the hero's flat paint outfit (cream crewneck, forest pants), as cand_beanie */ applyPoseSample(r.a, samplePose('idle', 0), {position: [0, 0, 0], yaw: 0}); actors.set(key, r); } catch (e) { return {error: String(e.message ?? e).slice(0, 400)}; } }
     const r = actors.get(key); r.a.root.position.set(0, 0, 0); r.a.root.rotation.set(0, 0, 0); r.a.root.updateMatrixWorld(true); return {a: r.a, rep: r.rep, root: r.a.root}; };
   const hero = spec.hero ? await actor('HERO', spec.hero, 'hero') : null; if (hero?.error) rep.errors.push('HERO: ' + hero.error);
   const things = [];

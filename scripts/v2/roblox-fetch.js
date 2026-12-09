@@ -207,7 +207,7 @@ async function digest0(id, meta) {
   const cl = findInstance(roots, x => x.className === 'Shirt' || x.className === 'Pants' || x.className === 'ShirtGraphic');
   if (cl) { const v = cl.props.ShirtTemplate ?? cl.props.PantsTemplate ?? cl.props.Graphic, ref = typeof v === 'string' ? v : (v?.Uri ?? v?.uri ?? ''), tid = assetId(ref), tex = tid ? await texture(tid, `${id} template`) : null;
     return {id, kind: cl.className === 'Shirt' ? 'shirt' : cl.className === 'Pants' ? 'pants' : 'tshirt', name: meta.name, ok: !!tex, why: tex ? null : 'template image not downloadable (' + (ref || 'no template reference') + ')', tex}; }
-  if (findInstance(roots, x => x.className === 'Accessory' || x.className === 'Hat')) return digestAccessory(id, roots, meta);
+  if (!meta.asModel && findInstance(roots, x => x.className === 'Accessory' || x.className === 'Hat')) return digestAccessory(id, roots, meta);   // GREEK-2 opt-in `asModel`: a set that merely contains a hat is still a model
   return digestModel(id, roots, meta);
 }
 // Town Story Engine prop bundles (assets/models/<id>/model.npz, Blender axes x, -z, y) → a baked item (scripts/v2/roblox-tse-models.py)
@@ -438,7 +438,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const sr = srows.find(r => r.id === m.id);
       if (sr) { const dropped = Object.values(sr.dropped ?? {}).reduce((a, b) => a + b, 0); rows.push({...row, route: 'store6 (r6genuine' + (i.rig === 'R15' ? ', from R15' : '') + ')', ok: !!sr.ok, why: sr.why, scriptsStripped: sr.dropped, scriptsImported: 0, droppedTotal: dropped, accessories: sr.accessories, weapons: sr.weapons, clothing: sr.clothing, face: sr.face, notes: sr.notes, loose: sr.loose}); continue; }
       let d = existsSync(join(CACHE, 'items', `${m.id}.json`)) ? JSON.parse(readFileSync(join(CACHE, 'items', `${m.id}.json`), 'utf8')) : null;
-      if (!d?.ok || !d.meshes) { try { d = await digest(m.id, {kind: 'prop', name: m.name}); } catch (e) { d = {ok: false, why: 'digest error: ' + String(e.message).slice(0, 160)}; } if (d.ok) writeFileSync(join(CACHE, 'items', `${m.id}.json`), JSON.stringify(d)); }
+      if (!d?.ok || !d.meshes) { try { d = await digest(m.id, {kind: 'prop', name: m.name, asModel: true}); } catch (e) { d = {ok: false, why: 'digest error: ' + String(e.message).slice(0, 160)}; } if (d.ok) writeFileSync(join(CACHE, 'items', `${m.id}.json`), JSON.stringify(d)); }
       rows.push({...row, route: 'roblox prop digest AS-IS', ok: !!(d.ok && d.meshes?.length), why: d.ok && d.meshes?.length ? null : d.ok ? `digest ok but no meshes (kind ${d.kind}, keys ${Object.keys(d).join(',').slice(0, 120)})` : d.why ?? 'digest failed', tris: d.tris ?? null, digestParts: d.meshes?.length ?? 0, unionBoxes: d.unionBoxes ?? 0, scriptsStripped: {Script: i.scripts ?? 0}, scriptsImported: 0}); }
     { const h = G.hermes; let d = existsSync(join(CACHE, 'items', `${h.hat}.json`)) ? JSON.parse(readFileSync(join(CACHE, 'items', `${h.hat}.json`), 'utf8')) : null; if (!d?.ok) { try { d = await digest(h.hat, {kind: 'accessory', name: h.hatName}); } catch (e) { d = {ok: false, why: 'digest error: ' + String(e.message).slice(0, 160)}; } if (d.ok) writeFileSync(join(CACHE, 'items', `${h.hat}.json`), JSON.stringify(d)); }
       rows.push({n: 'H', id: h.hat, name: h.hatName, role: 'hermes hat', route: 'catalog accessory digest', ok: !!(d.ok && d.mesh), why: d.ok ? (d.mesh ? null : 'no mesh') : d.why ?? 'digest failed', tris: d.tris ?? null}); }
