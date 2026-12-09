@@ -1,0 +1,1575 @@
+{
+ "_doc": "SEA-ROPE STAGES + MARKS (owner method 2026-12-10: TV stages and marks). A stage = a permanent, dressed, pre-lit place; camera marks (cams, ids STAGE-NN) and actor marks (A1..) are approved ONCE by the owner; every shot afterwards = stage + camera mark + actors on actor marks + animation (no per-shot camera solving). Hull frame: u along the keel (md.xz), v across (+1 = the rail TOWARD the other ship of the pair, -1 = the away / open-water rail). cam.yaw is hull-frame degrees: 0 = the +u end, +90 = toward the other ship, -90 = out over open water; el above the horizon. face: 'other' = toward the other ship, 'away' = to the open-water rail. Engine: parts/seastage.js (opt-in spec.seaStages). Dressing: every fade-able part (above the deck: masts, sails, rigging, rails, cabins, deck clutter; never the hull/deck an actor stands on, never a MUST SEE prop) that crosses a sight line from any of the stage's camera marks to its subjects, or sits within 2 studs of a camera mark, is hidden for the whole stage. Light: character rig (key from the sun side, fill, rim; identical everywhere) + dusk sun raised to 15 deg (HDRI tilted to match); night = moon + lanterns. UNDER / WHIRL use the approved SEA-2 kit views (their own cameras) until the under / whirl state is exposed to free cameras.",
+ "version": 1,
+ "status": "candidates (owner has NOT approved marks yet)",
+ "light": {
+  "raiseTo": 15,
+  "rig": {
+   "key": 0.55,
+   "keyEl": 35,
+   "fill": 0.22,
+   "fillOff": 110,
+   "fillEl": 15,
+   "rim": 0.9,
+   "rimOff": 180,
+   "rimEl": 30,
+   "rimPow": 2.5
+  }
+ },
+ "gates": {
+  "luma": [
+   0.38,
+   0.62
+  ],
+  "clear": 2,
+  "storyH": 0.16666666666666666,
+  "anchorH": 0.16666666666666666,
+  "camDist": [
+   6,
+   20
+  ]
+ },
+ "stages": [
+  {
+   "id": "DECK",
+   "name": "hero's deck",
+   "locations": [
+    "DECK"
+   ],
+   "light": "dusk",
+   "variants": [
+    "dusk",
+    "night"
+   ],
+   "t": 20.0,
+   "ship": "hero",
+   "actorMarks": [
+    {
+     "id": "A1",
+     "actor": "HERO",
+     "ship": "hero",
+     "u": 0.05,
+     "v": 0.45,
+     "face": "away"
+    },
+    {
+     "id": "A2",
+     "actor": "KNOTMASTER",
+     "ship": "hero",
+     "u": 0.25,
+     "v": 0.0,
+     "face": "away"
+    },
+    {
+     "id": "A3",
+     "actor": "KID01",
+     "ship": "hero",
+     "u": -0.15,
+     "v": 0.2,
+     "face": "away"
+    },
+    {
+     "id": "A4",
+     "actor": "KID02",
+     "ship": "hero",
+     "u": -0.25,
+     "v": -0.05,
+     "face": "away"
+    },
+    {
+     "id": "A5",
+     "actor": "KID03",
+     "ship": "hero",
+     "u": -0.1,
+     "v": -0.3,
+     "face": "away"
+    },
+    {
+     "id": "A6",
+     "actor": "TODDLER",
+     "ship": "hero",
+     "u": -0.45,
+     "v": 0.25,
+     "face": "away"
+    },
+    {
+     "id": "A7",
+     "actor": "CREW01",
+     "ship": "hero",
+     "u": 0.45,
+     "v": 0.3,
+     "face": "away"
+    },
+    {
+     "id": "A8",
+     "actor": "CREW02",
+     "ship": "hero",
+     "u": 0.45,
+     "v": -0.3,
+     "face": "away"
+    }
+   ],
+   "props": [
+    "babyNet",
+    "soupPot",
+    "hammock",
+    "washingLine"
+   ],
+   "cams": [
+    {
+     "id": "DECK-01",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "ship:hero"
+     ],
+     "yaw": -60,
+     "el": 34,
+     "beat": "spectacle",
+     "anchor": "HERO",
+     "framing": {
+      "anchorH": 0.3
+     },
+     "why": "whole deck over the away rail, hero foreground"
+    },
+    {
+     "id": "DECK-02",
+     "type": "GROUP",
+     "subjects": [
+      "HERO",
+      "KNOTMASTER"
+     ],
+     "yaw": -50,
+     "el": 12,
+     "beat": "story",
+     "why": "hero + Knotmaster, off the away rail"
+    },
+    {
+     "id": "DECK-03",
+     "type": "GROUP",
+     "subjects": [
+      "KID01",
+      "KID02",
+      "KID03"
+     ],
+     "yaw": -80,
+     "el": 18,
+     "beat": "story",
+     "why": "knot class trio"
+    },
+    {
+     "id": "DECK-04",
+     "type": "GROUP",
+     "subjects": [
+      "KID01",
+      "KID02",
+      "KID03",
+      "KNOTMASTER"
+     ],
+     "yaw": -30,
+     "el": 24,
+     "beat": "story",
+     "why": "knot class with the Knotmaster"
+    },
+    {
+     "id": "DECK-05",
+     "type": "CLOSE",
+     "subjects": [
+      "HERO"
+     ],
+     "yaw": -40,
+     "el": 6,
+     "beat": "story",
+     "framing": {
+      "fov": 12
+     },
+     "why": "hero CU"
+    },
+    {
+     "id": "DECK-06",
+     "type": "CLOSE",
+     "subjects": [
+      "KNOTMASTER"
+     ],
+     "yaw": -60,
+     "el": 4,
+     "beat": "story",
+     "framing": {
+      "fov": 12
+     },
+     "why": "Knotmaster CU"
+    },
+    {
+     "id": "DECK-07",
+     "type": "CLOSE",
+     "subjects": [
+      "TODDLER"
+     ],
+     "yaw": -70,
+     "el": 10,
+     "beat": "story",
+     "framing": {
+      "fov": 12
+     },
+     "why": "toddler CU"
+    },
+    {
+     "id": "DECK-08",
+     "type": "DETAIL",
+     "subjects": [
+      "prop:soupPot"
+     ],
+     "yaw": -60,
+     "el": 30,
+     "beat": "story",
+     "framing": {
+      "fov": 16
+     },
+     "why": "soup pot on the line"
+    },
+    {
+     "id": "DECK-09",
+     "type": "DETAIL",
+     "subjects": [
+      "prop:babyNet"
+     ],
+     "yaw": -50,
+     "el": 30,
+     "beat": "story",
+     "framing": {
+      "fov": 16
+     },
+     "why": "baby in the net hammock"
+    },
+    {
+     "id": "DECK-10",
+     "type": "GROUP",
+     "subjects": [
+      "HERO",
+      "CREW01",
+      "CREW02"
+     ],
+     "yaw": 180,
+     "el": 14,
+     "beat": "story",
+     "why": "from the bow end looking aft"
+    },
+    {
+     "id": "DECK-11",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "ship:hero"
+     ],
+     "yaw": 0,
+     "el": 40,
+     "beat": "spectacle",
+     "anchor": "KNOTMASTER",
+     "framing": {
+      "anchorH": 0.3
+     },
+     "why": "stern-high wide, Knotmaster foreground"
+    },
+    {
+     "id": "DECK-12",
+     "type": "GROUP",
+     "subjects": [
+      "HERO",
+      "TODDLER"
+     ],
+     "yaw": -100,
+     "el": 10,
+     "beat": "story",
+     "why": "hero + toddler two-shot"
+    }
+   ]
+  },
+  {
+   "id": "SISTER",
+   "name": "sister's deck",
+   "locations": [
+    "DECK"
+   ],
+   "light": "dusk",
+   "variants": [
+    "dusk",
+    "night"
+   ],
+   "t": 26.0,
+   "ship": "nb",
+   "actorMarks": [
+    {
+     "id": "A1",
+     "actor": "SISTER",
+     "ship": "nb",
+     "u": 0.0,
+     "v": 0.55,
+     "face": "other"
+    },
+    {
+     "id": "A2",
+     "actor": "CREW05",
+     "ship": "nb",
+     "u": 0.25,
+     "v": 0.1,
+     "face": "other"
+    },
+    {
+     "id": "A3",
+     "actor": "CREW06",
+     "ship": "nb",
+     "u": -0.25,
+     "v": 0.0,
+     "face": "other"
+    }
+   ],
+   "props": [],
+   "cams": [
+    {
+     "id": "SIS-01",
+     "type": "CLOSE",
+     "subjects": [
+      "SISTER"
+     ],
+     "yaw": 60,
+     "el": 6,
+     "beat": "story",
+     "framing": {
+      "fov": 12
+     },
+     "why": "her CU from the gap side, hero ship behind"
+    },
+    {
+     "id": "SIS-02",
+     "type": "CLOSE",
+     "subjects": [
+      "SISTER"
+     ],
+     "yaw": 110,
+     "el": 2,
+     "beat": "story",
+     "framing": {
+      "fov": 12
+     },
+     "why": "her CU, low"
+    },
+    {
+     "id": "SIS-03",
+     "type": "GROUP",
+     "subjects": [
+      "SISTER",
+      "CREW05"
+     ],
+     "yaw": 70,
+     "el": 12,
+     "beat": "story"
+    },
+    {
+     "id": "SIS-04",
+     "type": "GROUP",
+     "subjects": [
+      "SISTER",
+      "CREW05",
+      "CREW06"
+     ],
+     "yaw": 40,
+     "el": 20,
+     "beat": "story",
+     "why": "her family on deck"
+    },
+    {
+     "id": "SIS-05",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "ship:nb"
+     ],
+     "yaw": 120,
+     "el": 32,
+     "beat": "spectacle",
+     "anchor": "SISTER",
+     "framing": {
+      "anchorH": 0.3
+     },
+     "why": "her ship wide, her at the rail"
+    },
+    {
+     "id": "SIS-06",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "ship:nb"
+     ],
+     "yaw": -60,
+     "el": 36,
+     "beat": "spectacle",
+     "anchor": "SISTER",
+     "framing": {
+      "anchorH": 0.3
+     },
+     "why": "her ship from the away side"
+    },
+    {
+     "id": "SIS-07",
+     "type": "CLOSE",
+     "subjects": [
+      "SISTER"
+     ],
+     "yaw": 30,
+     "el": 14,
+     "beat": "story",
+     "framing": {
+      "fov": 12
+     },
+     "why": "over-the-gap high CU"
+    },
+    {
+     "id": "SIS-08",
+     "type": "GROUP",
+     "subjects": [
+      "SISTER",
+      "CREW06"
+     ],
+     "yaw": 150,
+     "el": 8,
+     "beat": "story"
+    },
+    {
+     "id": "SIS-09",
+     "type": "CLOSE",
+     "subjects": [
+      "SISTER"
+     ],
+     "yaw": 90,
+     "el": -4,
+     "beat": "story",
+     "framing": {
+      "fov": 12
+     },
+     "why": "heroic low CU"
+    },
+    {
+     "id": "SIS-10",
+     "type": "GROUP",
+     "subjects": [
+      "SISTER",
+      "CREW05",
+      "CREW06"
+     ],
+     "yaw": 100,
+     "el": 30,
+     "beat": "story",
+     "why": "family high"
+    },
+    {
+     "id": "SIS-11",
+     "type": "DETAIL",
+     "subjects": [
+      "SISTER"
+     ],
+     "yaw": 70,
+     "el": 20,
+     "beat": "story",
+     "framing": {
+      "fov": 10
+     },
+     "why": "hands / knot height on her"
+    },
+    {
+     "id": "SIS-12",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "ship:nb",
+      "ship:hero"
+     ],
+     "yaw": 90,
+     "el": 40,
+     "beat": "spectacle",
+     "anchor": "SISTER",
+     "framing": {
+      "anchorH": 0.3
+     },
+     "why": "both ships, her foreground"
+    }
+   ]
+  },
+  {
+   "id": "GAP",
+   "name": "the rope between the ships",
+   "locations": [
+    "SIDE"
+   ],
+   "light": "dusk",
+   "variants": [
+    "dusk",
+    "night",
+    "morning"
+   ],
+   "t": 6.0,
+   "ship": "hero",
+   "actorMarks": [
+    {
+     "id": "A1",
+     "actor": "HERO",
+     "ship": "hero",
+     "u": 0.0,
+     "v": 0.7,
+     "face": "other"
+    },
+    {
+     "id": "A2",
+     "actor": "SISTER",
+     "ship": "nb",
+     "u": 0.0,
+     "v": 0.7,
+     "face": "other"
+    }
+   ],
+   "props": [
+    "rope:nb"
+   ],
+   "cams": [
+    {
+     "id": "GAP-01",
+     "type": "GROUP",
+     "subjects": [
+      "HERO",
+      "SISTER"
+     ],
+     "yaw": 0,
+     "el": 10,
+     "beat": "story",
+     "why": "down the gap from the bow end: both rails"
+    },
+    {
+     "id": "GAP-02",
+     "type": "GROUP",
+     "subjects": [
+      "HERO",
+      "SISTER"
+     ],
+     "yaw": 180,
+     "el": 10,
+     "beat": "story",
+     "why": "down the gap from the stern end"
+    },
+    {
+     "id": "GAP-03",
+     "type": "CLOSE",
+     "subjects": [
+      "HERO"
+     ],
+     "yaw": 40,
+     "el": 6,
+     "beat": "story",
+     "framing": {
+      "fov": 12
+     },
+     "why": "hero CU over the gap"
+    },
+    {
+     "id": "GAP-04",
+     "type": "CLOSE",
+     "subjects": [
+      "SISTER"
+     ],
+     "yaw": 40,
+     "el": 6,
+     "beat": "story",
+     "framing": {
+      "fov": 12
+     },
+     "why": "sister CU over the gap"
+    },
+    {
+     "id": "GAP-05",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "ship:hero",
+      "ship:nb"
+     ],
+     "yaw": 0,
+     "el": 45,
+     "beat": "spectacle",
+     "anchor": "HERO",
+     "framing": {
+      "anchorH": 0.3
+     },
+     "why": "both ships high, hero anchor"
+    },
+    {
+     "id": "GAP-06",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "ship:hero",
+      "ship:nb"
+     ],
+     "yaw": 180,
+     "el": 45,
+     "beat": "spectacle",
+     "anchor": "SISTER",
+     "framing": {
+      "anchorH": 0.3
+     },
+     "why": "both ships high, sister anchor"
+    },
+    {
+     "id": "GAP-07",
+     "type": "GROUP",
+     "subjects": [
+      "HERO",
+      "SISTER"
+     ],
+     "yaw": 20,
+     "el": 30,
+     "beat": "story",
+     "why": "gap high three-quarter"
+    },
+    {
+     "id": "GAP-08",
+     "type": "GROUP",
+     "subjects": [
+      "HERO",
+      "SISTER"
+     ],
+     "yaw": 160,
+     "el": 30,
+     "beat": "story"
+    },
+    {
+     "id": "GAP-09",
+     "type": "TOPDOWN",
+     "subjects": [
+      "HERO",
+      "SISTER"
+     ],
+     "yaw": 0,
+     "el": 84,
+     "beat": "story",
+     "why": "straight down on the gap"
+    },
+    {
+     "id": "GAP-10",
+     "type": "CLOSE",
+     "subjects": [
+      "HERO"
+     ],
+     "yaw": 140,
+     "el": 4,
+     "beat": "story",
+     "framing": {
+      "fov": 12
+     }
+    },
+    {
+     "id": "GAP-11",
+     "type": "CLOSE",
+     "subjects": [
+      "SISTER"
+     ],
+     "yaw": 140,
+     "el": 4,
+     "beat": "story",
+     "framing": {
+      "fov": 12
+     }
+    },
+    {
+     "id": "GAP-12",
+     "type": "GROUP",
+     "subjects": [
+      "HERO",
+      "SISTER"
+     ],
+     "yaw": 0,
+     "el": -2,
+     "beat": "story",
+     "why": "waterline low, looking up the gap"
+    }
+   ]
+  },
+  {
+   "id": "SPIRAL",
+   "name": "the spiral fleet from above",
+   "locations": [
+    "SPIRAL"
+   ],
+   "light": "dusk",
+   "variants": [
+    "dusk",
+    "night",
+    "morning"
+   ],
+   "t": 8.8,
+   "ship": "hero",
+   "actorMarks": [
+    {
+     "id": "A1",
+     "actor": "HERO",
+     "ship": "hero",
+     "u": 0.0,
+     "v": -0.6,
+     "face": "away"
+    },
+    {
+     "id": "A2",
+     "actor": "SISTER",
+     "ship": "nb",
+     "u": 0.0,
+     "v": -0.6,
+     "face": "away"
+    }
+   ],
+   "props": [],
+   "cams": [
+    {
+     "id": "SPI-01",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "fleet"
+     ],
+     "yaw": -90,
+     "el": 35,
+     "beat": "spectacle",
+     "anchor": "HERO",
+     "framing": {
+      "anchorH": 0.2
+     },
+     "why": "fleet behind the hero, high"
+    },
+    {
+     "id": "SPI-02",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "fleet"
+     ],
+     "yaw": -90,
+     "el": 55,
+     "beat": "spectacle",
+     "anchor": "HERO",
+     "framing": {
+      "anchorH": 0.2
+     }
+    },
+    {
+     "id": "SPI-03",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "fleet"
+     ],
+     "yaw": -60,
+     "el": 25,
+     "beat": "spectacle",
+     "anchor": "HERO",
+     "framing": {
+      "anchorH": 0.2
+     }
+    },
+    {
+     "id": "SPI-04",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "fleet"
+     ],
+     "yaw": -120,
+     "el": 45,
+     "beat": "spectacle",
+     "anchor": "HERO",
+     "framing": {
+      "anchorH": 0.2
+     }
+    },
+    {
+     "id": "SPI-05",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "fleet"
+     ],
+     "yaw": -90,
+     "el": 35,
+     "beat": "spectacle",
+     "anchor": "SISTER",
+     "framing": {
+      "anchorH": 0.2
+     }
+    },
+    {
+     "id": "SPI-06",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "fleet"
+     ],
+     "yaw": -60,
+     "el": 55,
+     "beat": "spectacle",
+     "anchor": "SISTER",
+     "framing": {
+      "anchorH": 0.2
+     }
+    },
+    {
+     "id": "SPI-07",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "ship:hero",
+      "ship:nb"
+     ],
+     "yaw": -90,
+     "el": 50,
+     "beat": "spectacle",
+     "anchor": "HERO",
+     "framing": {
+      "anchorH": 0.25
+     },
+     "why": "two ships + neighbours"
+    },
+    {
+     "id": "SPI-08",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "fleet"
+     ],
+     "yaw": 0,
+     "el": 65,
+     "beat": "spectacle",
+     "anchor": "HERO",
+     "framing": {
+      "anchorH": 0.2
+     },
+     "why": "near overhead, hero at the bottom edge"
+    },
+    {
+     "id": "SPI-09",
+     "type": "TOPDOWN",
+     "subjects": [
+      "fleet"
+     ],
+     "yaw": 0,
+     "el": 86,
+     "beat": "spectacle",
+     "why": "frame 0 top-down (no anchor)"
+    },
+    {
+     "id": "SPI-10",
+     "type": "TOPDOWN",
+     "subjects": [
+      "fleet"
+     ],
+     "yaw": 0,
+     "el": 70,
+     "beat": "spectacle",
+     "why": "F1 70-deg high oblique (no anchor)"
+    },
+    {
+     "id": "SPI-11",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "fleet"
+     ],
+     "yaw": 180,
+     "el": 40,
+     "beat": "spectacle",
+     "anchor": "HERO",
+     "framing": {
+      "anchorH": 0.2
+     }
+    },
+    {
+     "id": "SPI-12",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "fleet"
+     ],
+     "yaw": -30,
+     "el": 30,
+     "beat": "spectacle",
+     "anchor": "SISTER",
+     "framing": {
+      "anchorH": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "KRAKEN",
+   "name": "open sea + kraken",
+   "locations": [
+    "SIDE",
+    "SPIRAL"
+   ],
+   "light": "dusk",
+   "variants": [
+    "dusk",
+    "night"
+   ],
+   "t": 1.2,
+   "ship": "hero",
+   "actorMarks": [
+    {
+     "id": "A1",
+     "actor": "HERO",
+     "ship": "hero",
+     "u": 0.1,
+     "v": 0.6,
+     "face": "other"
+    },
+    {
+     "id": "A2",
+     "actor": "SISTER",
+     "ship": "nb",
+     "u": 0.0,
+     "v": 0.6,
+     "face": "other"
+    }
+   ],
+   "props": [
+    "kraken"
+   ],
+   "cams": [
+    {
+     "id": "KRA-01",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "kraken"
+     ],
+     "yaw": 0,
+     "el": 20,
+     "beat": "spectacle",
+     "anchor": "HERO",
+     "framing": {
+      "anchorH": 0.2
+     }
+    },
+    {
+     "id": "KRA-02",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "kraken"
+     ],
+     "yaw": -30,
+     "el": 30,
+     "beat": "spectacle",
+     "anchor": "HERO",
+     "framing": {
+      "anchorH": 0.2
+     }
+    },
+    {
+     "id": "KRA-03",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "kraken"
+     ],
+     "yaw": 30,
+     "el": 12,
+     "beat": "spectacle",
+     "anchor": "HERO",
+     "framing": {
+      "anchorH": 0.25
+     }
+    },
+    {
+     "id": "KRA-04",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "kraken"
+     ],
+     "yaw": 0,
+     "el": 20,
+     "beat": "spectacle",
+     "anchor": "SISTER",
+     "framing": {
+      "anchorH": 0.2
+     }
+    },
+    {
+     "id": "KRA-05",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "kraken"
+     ],
+     "yaw": -30,
+     "el": 35,
+     "beat": "spectacle",
+     "anchor": "SISTER",
+     "framing": {
+      "anchorH": 0.2
+     }
+    },
+    {
+     "id": "KRA-06",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "kraken",
+      "ship:hero"
+     ],
+     "yaw": 0,
+     "el": 40,
+     "beat": "spectacle",
+     "anchor": "HERO",
+     "framing": {
+      "anchorH": 0.2
+     }
+    },
+    {
+     "id": "KRA-07",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "kraken",
+      "ship:nb"
+     ],
+     "yaw": 20,
+     "el": 40,
+     "beat": "spectacle",
+     "anchor": "SISTER",
+     "framing": {
+      "anchorH": 0.2
+     }
+    },
+    {
+     "id": "KRA-08",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "kraken"
+     ],
+     "yaw": 60,
+     "el": 8,
+     "beat": "spectacle",
+     "anchor": "HERO",
+     "framing": {
+      "anchorH": 0.3
+     },
+     "why": "low, hero big"
+    },
+    {
+     "id": "KRA-09",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "kraken",
+      "ship:hero",
+      "ship:nb"
+     ],
+     "yaw": -10,
+     "el": 50,
+     "beat": "spectacle",
+     "anchor": "HERO",
+     "framing": {
+      "anchorH": 0.2
+     }
+    },
+    {
+     "id": "KRA-10",
+     "type": "GROUP",
+     "subjects": [
+      "kraken",
+      "HERO"
+     ],
+     "yaw": 40,
+     "el": 15,
+     "beat": "spectacle",
+     "why": "hero + arm, no anchor framing"
+    },
+    {
+     "id": "KRA-11",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "kraken"
+     ],
+     "yaw": -60,
+     "el": 16,
+     "beat": "spectacle",
+     "anchor": "SISTER",
+     "framing": {
+      "anchorH": 0.3
+     }
+    },
+    {
+     "id": "KRA-12",
+     "type": "TOPDOWN",
+     "subjects": [
+      "kraken",
+      "ship:hero",
+      "ship:nb"
+     ],
+     "yaw": 0,
+     "el": 80,
+     "beat": "spectacle",
+     "why": "top-down arm between hulls (no anchor)"
+    }
+   ]
+  },
+  {
+   "id": "FOG",
+   "name": "fog wall / horizon",
+   "locations": [
+    "FOG"
+   ],
+   "light": "night",
+   "variants": [
+    "night",
+    "dusk"
+   ],
+   "t": 30.0,
+   "ship": "hero",
+   "actorMarks": [
+    {
+     "id": "A1",
+     "actor": "HERO",
+     "ship": "hero",
+     "u": 0.1,
+     "v": -0.6,
+     "face": "away"
+    },
+    {
+     "id": "A2",
+     "actor": "SISTER",
+     "ship": "nb",
+     "u": 0.0,
+     "v": -0.6,
+     "face": "away"
+    }
+   ],
+   "props": [
+    "clue"
+   ],
+   "cams": [
+    {
+     "id": "FOG-01",
+     "type": "CLOSE",
+     "subjects": [
+      "HERO"
+     ],
+     "yaw": 110,
+     "el": 4,
+     "beat": "story",
+     "framing": {
+      "fov": 12
+     },
+     "why": "hero CU, horizon behind him"
+    },
+    {
+     "id": "FOG-02",
+     "type": "CLOSE",
+     "subjects": [
+      "HERO"
+     ],
+     "yaw": 70,
+     "el": 2,
+     "beat": "story",
+     "framing": {
+      "fov": 12
+     }
+    },
+    {
+     "id": "FOG-03",
+     "type": "CLOSE",
+     "subjects": [
+      "SISTER"
+     ],
+     "yaw": 110,
+     "el": 4,
+     "beat": "story",
+     "framing": {
+      "fov": 12
+     },
+     "why": "sister CU, horizon behind"
+    },
+    {
+     "id": "FOG-04",
+     "type": "CLOSE",
+     "subjects": [
+      "SISTER"
+     ],
+     "yaw": 70,
+     "el": 8,
+     "beat": "story",
+     "framing": {
+      "fov": 12
+     }
+    },
+    {
+     "id": "FOG-05",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "ship:hero"
+     ],
+     "yaw": 160,
+     "el": 10,
+     "beat": "spectacle",
+     "anchor": "HERO",
+     "framing": {
+      "anchorH": 0.35
+     },
+     "why": "over his shoulder to the horizon"
+    },
+    {
+     "id": "FOG-06",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "ship:nb"
+     ],
+     "yaw": 160,
+     "el": 10,
+     "beat": "spectacle",
+     "anchor": "SISTER",
+     "framing": {
+      "anchorH": 0.35
+     },
+     "why": "over her shoulder to the fog"
+    },
+    {
+     "id": "FOG-07",
+     "type": "GROUP",
+     "subjects": [
+      "HERO"
+     ],
+     "yaw": 140,
+     "el": 6,
+     "beat": "story",
+     "why": "hero at the rail, waist up"
+    },
+    {
+     "id": "FOG-08",
+     "type": "GROUP",
+     "subjects": [
+      "SISTER"
+     ],
+     "yaw": 140,
+     "el": 6,
+     "beat": "story"
+    },
+    {
+     "id": "FOG-09",
+     "type": "CLOSE",
+     "subjects": [
+      "HERO"
+     ],
+     "yaw": 180,
+     "el": 0,
+     "beat": "story",
+     "framing": {
+      "fov": 12
+     },
+     "why": "profile"
+    },
+    {
+     "id": "FOG-10",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "ship:hero"
+     ],
+     "yaw": 120,
+     "el": 22,
+     "beat": "spectacle",
+     "anchor": "HERO",
+     "framing": {
+      "anchorH": 0.3
+     }
+    },
+    {
+     "id": "FOG-11",
+     "type": "CLOSE",
+     "subjects": [
+      "SISTER"
+     ],
+     "yaw": 180,
+     "el": 0,
+     "beat": "story",
+     "framing": {
+      "fov": 12
+     }
+    },
+    {
+     "id": "FOG-12",
+     "type": "DRONE_WIDE",
+     "subjects": [
+      "ship:nb"
+     ],
+     "yaw": 120,
+     "el": 22,
+     "beat": "spectacle",
+     "anchor": "SISTER",
+     "framing": {
+      "anchorH": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "KNOTS",
+   "name": "knot insert (ECU)",
+   "locations": [
+    "DECK (insert)"
+   ],
+   "light": "dusk",
+   "variants": [
+    "dusk",
+    "night"
+   ],
+   "t": 25.0,
+   "ship": null,
+   "actorMarks": [],
+   "props": [
+    "knot:k_lumpy",
+    "knot:k_perfect",
+    "knot:k_open"
+   ],
+   "cams": [
+    {
+     "id": "KNO-01",
+     "type": "DETAIL",
+     "subjects": [
+      "knot:k_lumpy"
+     ],
+     "yaw": 20,
+     "el": 30,
+     "beat": "story",
+     "framing": {
+      "fov": 18
+     }
+    },
+    {
+     "id": "KNO-02",
+     "type": "DETAIL",
+     "subjects": [
+      "knot:k_lumpy"
+     ],
+     "yaw": -30,
+     "el": 15,
+     "beat": "story",
+     "framing": {
+      "fov": 14
+     }
+    },
+    {
+     "id": "KNO-03",
+     "type": "DETAIL",
+     "subjects": [
+      "knot:k_lumpy"
+     ],
+     "yaw": 60,
+     "el": 45,
+     "beat": "story",
+     "framing": {
+      "fov": 18
+     }
+    },
+    {
+     "id": "KNO-04",
+     "type": "DETAIL",
+     "subjects": [
+      "knot:k_lumpy"
+     ],
+     "yaw": 0,
+     "el": 60,
+     "beat": "story",
+     "framing": {
+      "fov": 22
+     }
+    },
+    {
+     "id": "KNO-05",
+     "type": "DETAIL",
+     "subjects": [
+      "knot:k_perfect"
+     ],
+     "yaw": 20,
+     "el": 30,
+     "beat": "story",
+     "framing": {
+      "fov": 18
+     }
+    },
+    {
+     "id": "KNO-06",
+     "type": "DETAIL",
+     "subjects": [
+      "knot:k_perfect"
+     ],
+     "yaw": -30,
+     "el": 15,
+     "beat": "story",
+     "framing": {
+      "fov": 14
+     }
+    },
+    {
+     "id": "KNO-07",
+     "type": "DETAIL",
+     "subjects": [
+      "knot:k_perfect"
+     ],
+     "yaw": 60,
+     "el": 45,
+     "beat": "story",
+     "framing": {
+      "fov": 18
+     }
+    },
+    {
+     "id": "KNO-08",
+     "type": "DETAIL",
+     "subjects": [
+      "knot:k_perfect"
+     ],
+     "yaw": 0,
+     "el": 60,
+     "beat": "story",
+     "framing": {
+      "fov": 22
+     }
+    },
+    {
+     "id": "KNO-09",
+     "type": "DETAIL",
+     "subjects": [
+      "knot:k_open"
+     ],
+     "yaw": 20,
+     "el": 30,
+     "beat": "story",
+     "framing": {
+      "fov": 18
+     }
+    },
+    {
+     "id": "KNO-10",
+     "type": "DETAIL",
+     "subjects": [
+      "knot:k_open"
+     ],
+     "yaw": -30,
+     "el": 15,
+     "beat": "story",
+     "framing": {
+      "fov": 14
+     }
+    },
+    {
+     "id": "KNO-11",
+     "type": "DETAIL",
+     "subjects": [
+      "knot:k_open"
+     ],
+     "yaw": 60,
+     "el": 45,
+     "beat": "story",
+     "framing": {
+      "fov": 18
+     }
+    },
+    {
+     "id": "KNO-12",
+     "type": "DETAIL",
+     "subjects": [
+      "knot:k_open"
+     ],
+     "yaw": 0,
+     "el": 60,
+     "beat": "story",
+     "framing": {
+      "fov": 22
+     }
+    }
+   ]
+  },
+  {
+   "id": "UNDER",
+   "name": "underwater",
+   "locations": [
+    "UNDER"
+   ],
+   "light": "dusk",
+   "variants": [
+    "dusk"
+   ],
+   "t": 0,
+   "ship": null,
+   "actorMarks": [],
+   "props": [
+    "kraken"
+   ],
+   "kitViews": [
+    "A_SURF",
+    "A_SPLIT",
+    "B1",
+    "B2",
+    "B3"
+   ],
+   "cams": [
+    {
+     "id": "UND-01",
+     "view": "A_SURF",
+     "beat": "spectacle"
+    },
+    {
+     "id": "UND-02",
+     "view": "A_SPLIT",
+     "beat": "spectacle"
+    },
+    {
+     "id": "UND-03",
+     "view": "B1",
+     "beat": "spectacle"
+    },
+    {
+     "id": "UND-04",
+     "view": "B2",
+     "beat": "spectacle"
+    },
+    {
+     "id": "UND-05",
+     "view": "B3",
+     "beat": "spectacle"
+    }
+   ]
+  },
+  {
+   "id": "WHIRL",
+   "name": "whirlpool",
+   "locations": [
+    "WHIRL"
+   ],
+   "light": "dusk",
+   "variants": [
+    "dusk"
+   ],
+   "t": 0,
+   "ship": null,
+   "actorMarks": [],
+   "props": [
+    "whirl"
+   ],
+   "kitViews": [
+    "W0",
+    "W2",
+    "W4",
+    "W5",
+    "WDECK"
+   ],
+   "cams": [
+    {
+     "id": "WHI-01",
+     "view": "W0",
+     "beat": "spectacle"
+    },
+    {
+     "id": "WHI-02",
+     "view": "W2",
+     "beat": "spectacle"
+    },
+    {
+     "id": "WHI-03",
+     "view": "W4",
+     "beat": "spectacle"
+    },
+    {
+     "id": "WHI-04",
+     "view": "W5",
+     "beat": "spectacle"
+    },
+    {
+     "id": "WHI-05",
+     "view": "WDECK",
+     "beat": "spectacle"
+    }
+   ]
+  }
+ ]
+}

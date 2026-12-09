@@ -1,0 +1,1164 @@
+{
+ "_doc": "SEA-ROPE SHOTLIST DRAFT: every PICTURE_LOCK row = stage + suggested camera mark (stages.json) + actors on actor marks + action verb + SYNC word (cues.json word start, s). flag = a MUST SEE no stage can show today (needs a piece / kit). Camera marks are CANDIDATES until the owner approves review/sea-rope/marks-<stage>.png.",
+ "rows": [
+  {
+   "row": 1,
+   "stage": "KRAKEN",
+   "cam": "KRA-06",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "tentacle lifts the taut rope",
+   "sync": "rope",
+   "t": 1.76,
+   "light": "dusk",
+   "must": "tentacle lifts one taut ROPE",
+   "vo": "Every night, the sea takes one *rope*."
+  },
+  {
+   "row": 2,
+   "stage": "SPIRAL",
+   "cam": "SPI-07",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "a ship drifts out into the fog",
+   "sync": "gone",
+   "t": 3.76,
+   "light": "dusk",
+   "must": "slack rope, ship drifts, GONE",
+   "vo": "Whoever's on the other end is *gone*.",
+   "flag": "drift piece (parts/seapieces.js) not mounted on stages yet"
+  },
+  {
+   "row": 3,
+   "stage": "GAP",
+   "cam": "GAP-03",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "holds the rope to her ship",
+   "sync": "rope",
+   "t": 6.0,
+   "light": "dusk",
+   "must": "hero, rope to sister's ship, ROPE",
+   "vo": "Tonight, it's my little sister's rope."
+  },
+  {
+   "row": 4,
+   "stage": "SPIRAL",
+   "cam": "SPI-01",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "the spiral fleet",
+   "sync": "spiral",
+   "t": 8.84,
+   "light": "dusk",
+   "must": "the SPIRAL fleet",
+   "vo": "Our whole town is ships, roped together in a spiral."
+  },
+  {
+   "row": 5,
+   "stage": "DECK",
+   "cam": "DECK-09",
+   "actors": [],
+   "marks": [],
+   "verb": "baby asleep in the net",
+   "sync": "nets",
+   "t": 10.32,
+   "light": "dusk",
+   "must": "baby in a NETS hammock",
+   "vo": "Babies sleep in nets."
+  },
+  {
+   "row": 6,
+   "stage": "DECK",
+   "cam": "DECK-07",
+   "actors": [
+    "TODDLER"
+   ],
+   "marks": [
+    "A6"
+   ],
+   "verb": "toddler tugs a rope",
+   "sync": "tight",
+   "t": 11.88,
+   "light": "dusk",
+   "must": "toddler tugs, TIGHT",
+   "vo": "Their first word is \"*tight*.\""
+  },
+  {
+   "row": 7,
+   "stage": "GAP",
+   "cam": "GAP-05",
+   "actors": [
+    "HERO",
+    "SISTER"
+   ],
+   "marks": [
+    "A1",
+    "A2"
+   ],
+   "verb": "two ships tied together, families cheer",
+   "sync": "together",
+   "t": 14.32,
+   "light": "dusk",
+   "must": "ships tied TOGETHER",
+   "vo": "A wedding is two families tying their ships together."
+  },
+  {
+   "row": 8,
+   "stage": "DECK",
+   "cam": "DECK-08",
+   "actors": [],
+   "marks": [],
+   "verb": "soup pot slides along the line",
+   "sync": "line",
+   "t": 16.56,
+   "light": "dusk",
+   "must": "soup pot on the LINE",
+   "vo": "Dinner comes ship to ship on the washing line."
+  },
+  {
+   "row": 9,
+   "stage": "DECK",
+   "cam": "DECK-04",
+   "actors": [
+    "KID01",
+    "KID02",
+    "KID03",
+    "KNOTMASTER"
+   ],
+   "marks": [
+    "A3",
+    "A4",
+    "A5",
+    "A2"
+   ],
+   "verb": "knot class",
+   "sync": "class",
+   "t": 17.96,
+   "light": "dusk",
+   "must": "knot CLASS",
+   "vo": "School is knot class."
+  },
+  {
+   "row": 10,
+   "stage": "DECK",
+   "cam": "DECK-03",
+   "actors": [
+    "KID01",
+    "KID02",
+    "KID03"
+   ],
+   "marks": [
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "verb": "blindfolded kids tie perfect knots",
+   "sync": "blindfolded",
+   "t": 20.08,
+   "light": "dusk",
+   "must": "BLINDFOLDED kids",
+   "vo": "Every kid ties perfect knots blindfolded.",
+   "flag": "blindfolds on the KIDS (piece blind) not on stages yet"
+  },
+  {
+   "row": 11,
+   "stage": "KNOTS",
+   "cam": "KNO-01",
+   "actors": [],
+   "marks": [],
+   "verb": "ECU his lumpy knot",
+   "sync": "worst",
+   "t": 21.44,
+   "light": "dusk",
+   "must": "lumpy knot, WORST",
+   "vo": "I tie the *worst* knot on the whole sea.",
+   "flag": "hands not in the knot insert"
+  },
+  {
+   "row": 12,
+   "stage": "KNOTS",
+   "cam": "KNO-02",
+   "actors": [],
+   "marks": [],
+   "verb": "his knot slips",
+   "sync": "slips",
+   "t": 23.68,
+   "light": "dusk",
+   "must": "it SLIPS",
+   "vo": "Mine always slips."
+  },
+  {
+   "row": 13,
+   "stage": "KNOTS",
+   "cam": "KNO-05",
+   "actors": [],
+   "marks": [],
+   "verb": "her perfect knot",
+   "sync": "best",
+   "t": 25.24,
+   "light": "dusk",
+   "must": "perfect knot, BEST",
+   "vo": "My little sister ties the *best* one."
+  },
+  {
+   "row": 14,
+   "stage": "SISTER",
+   "cam": "SIS-01",
+   "actors": [
+    "SISTER"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "she grins at her rail",
+   "sync": "minnow",
+   "t": 26.32,
+   "light": "dusk",
+   "must": "sister grins, MINNOW",
+   "vo": "We call her Minnow."
+  },
+  {
+   "row": 15,
+   "stage": "GAP",
+   "cam": "GAP-01",
+   "actors": [
+    "HERO",
+    "SISTER"
+   ],
+   "marks": [
+    "A1",
+    "A2"
+   ],
+   "verb": "the rope twitches twice",
+   "sync": "twice",
+   "t": 28.32,
+   "light": "night",
+   "must": "two twitches, TWICE",
+   "vo": "Every night, she tugs our rope twice."
+  },
+  {
+   "row": 16,
+   "stage": "SISTER",
+   "cam": "SIS-01",
+   "actors": [
+    "SISTER"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "her lantern-lit face, \"Still here?\"",
+   "sync": "here",
+   "t": 29.12,
+   "light": "night",
+   "must": "her face, HERE",
+   "vo": "\"Still here?\""
+  },
+  {
+   "row": 17,
+   "stage": "GAP",
+   "cam": "GAP-03",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "he tugs twice",
+   "sync": "twice",
+   "t": 30.156,
+   "light": "night",
+   "must": "his tug, TWICE",
+   "vo": "I tug back twice."
+  },
+  {
+   "row": 18,
+   "stage": "DECK",
+   "cam": "DECK-05",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "his smile in the hammock",
+   "sync": "tied",
+   "t": 31.036,
+   "light": "night",
+   "must": "his smile, TIED",
+   "vo": "\"Still tied.\"",
+   "flag": "hero lying in the hammock (piece hammock) not on stages yet"
+  },
+  {
+   "row": 19,
+   "stage": "FOG",
+   "cam": "FOG-03",
+   "actors": [
+    "SISTER"
+   ],
+   "marks": [
+    "A2"
+   ],
+   "verb": "her at the bow, wishing",
+   "sync": "wish",
+   "t": 32.356,
+   "light": "dusk",
+   "must": "her at the bow, WISH",
+   "vo": "Minnow has one wish."
+  },
+  {
+   "row": 20,
+   "stage": "FOG",
+   "cam": "FOG-06",
+   "actors": [
+    "SISTER"
+   ],
+   "marks": [
+    "A2"
+   ],
+   "verb": "the fog wall on the horizon",
+   "sync": "fog",
+   "t": 33.876,
+   "light": "dusk",
+   "must": "the FOG wall",
+   "vo": "To see what's past the fog."
+  },
+  {
+   "row": 21,
+   "stage": "DECK",
+   "cam": "DECK-11",
+   "actors": [
+    "KNOTMASTER"
+   ],
+   "marks": [
+    "A2"
+   ],
+   "verb": "Knotmaster walks the gangplanks, yanks a knot",
+   "sync": "knot",
+   "t": 36.356,
+   "light": "dusk",
+   "must": "Knotmaster yanks a KNOT",
+   "vo": "Every dusk, the Knotmaster checks every knot."
+  },
+  {
+   "row": 22,
+   "stage": "DECK",
+   "cam": "DECK-06",
+   "actors": [
+    "KNOTMASTER"
+   ],
+   "marks": [
+    "A2"
+   ],
+   "verb": "his stern face, \"safe ships\"",
+   "sync": "safe",
+   "t": 37.216,
+   "light": "dusk",
+   "must": "his face, SAFE",
+   "vo": "\"Tight knots, safe ships,\" he says."
+  },
+  {
+   "row": 23,
+   "stage": "SPIRAL",
+   "cam": "SPI-02",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "families turn away from the rails, lanterns on",
+   "sync": "side",
+   "t": 39.436,
+   "light": "dusk",
+   "must": "backs to the rails, SIDE",
+   "vo": "Nobody looks over the side at night."
+  },
+  {
+   "row": 24,
+   "stage": "GAP",
+   "cam": "GAP-12",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "a rope hangs loose into the water",
+   "sync": "loose",
+   "t": 41.756,
+   "light": "morning",
+   "must": "rope hangs LOOSE",
+   "vo": "Some mornings, one rope hangs loose."
+  },
+  {
+   "row": 25,
+   "stage": "SPIRAL",
+   "cam": "SPI-09",
+   "actors": [],
+   "marks": [],
+   "verb": "an empty gap in the spiral",
+   "sync": "gone",
+   "t": 42.796,
+   "light": "morning",
+   "must": "the gap, GONE",
+   "vo": "A ship is gone.",
+   "flag": "needs the spiral with one hull removed"
+  },
+  {
+   "row": 26,
+   "stage": "SPIRAL",
+   "cam": "SPI-03",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "families at the gap edge waving",
+   "sync": "sailed on",
+   "t": 43.716,
+   "light": "morning",
+   "must": "waving, SAILED",
+   "vo": "We say it *sailed on*."
+  },
+  {
+   "row": 27,
+   "stage": "FOG",
+   "cam": "FOG-05",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "one low light blinks on",
+   "sync": "blinks",
+   "t": 45.916,
+   "light": "night",
+   "must": "a light BLINKS",
+   "vo": "On clear nights, a new star blinks on the horizon."
+  },
+  {
+   "row": 28,
+   "stage": "SPIRAL",
+   "cam": "SPI-04",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "the fleet asleep in hammocks",
+   "sync": "counts",
+   "t": 47.396,
+   "light": "night",
+   "must": "sleeping fleet, COUNTS",
+   "vo": "Nobody counts them."
+  },
+  {
+   "row": 29,
+   "stage": "DECK",
+   "cam": "DECK-05",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "hero awake, counting on his fingers",
+   "sync": "do",
+   "t": 48.236,
+   "light": "night",
+   "must": "hero counting, DO",
+   "vo": "I do."
+  },
+  {
+   "row": 30,
+   "stage": "FOG",
+   "cam": "FOG-10",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "a few lights on the horizon (CLUE 1)",
+   "sync": "ship",
+   "t": 49.436,
+   "light": "night",
+   "must": "the lights, SHIP",
+   "vo": "One star for every ship."
+  },
+  {
+   "row": 31,
+   "stage": "KNOTS",
+   "cam": "KNO-09",
+   "actors": [],
+   "marks": [],
+   "verb": "her knot half undone, suction marks",
+   "sync": "open",
+   "t": 51.916,
+   "light": "morning",
+   "must": "picked knot, OPEN",
+   "vo": "This morning, Minnow's knot was picked half open.",
+   "flag": "suction marks not in the knot kit"
+  },
+  {
+   "row": 32,
+   "stage": "KNOTS",
+   "cam": "KNO-12",
+   "actors": [],
+   "marks": [],
+   "verb": "Knotmaster hands yank it tight",
+   "sync": "tighter",
+   "t": 53.236,
+   "light": "morning",
+   "must": "yanked TIGHTER",
+   "vo": "The Knotmaster tied it tighter.",
+   "flag": "hands not in the knot insert"
+  },
+  {
+   "row": 33,
+   "stage": "DECK",
+   "cam": "DECK-01",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "over his shoulder, he creeps to the rail",
+   "sync": "nobody",
+   "t": 55.076,
+   "light": "night",
+   "must": "creeping, NOBODY",
+   "vo": "So tonight, I do the one thing nobody does."
+  },
+  {
+   "row": 34,
+   "stage": "GAP",
+   "cam": "GAP-12",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "the lens tips over the side",
+   "sync": "side",
+   "t": 56.476,
+   "light": "night",
+   "must": "over the SIDE",
+   "vo": "I look over the side."
+  },
+  {
+   "row": 35,
+   "stage": "UNDER",
+   "cam": "UND-03",
+   "actors": [],
+   "marks": [],
+   "verb": "a huge eye opens",
+   "sync": "eye",
+   "t": 57.231,
+   "light": "dusk",
+   "must": "the EYE",
+   "vo": "An eye looks back."
+  },
+  {
+   "row": 36,
+   "stage": "UNDER",
+   "cam": "UND-04",
+   "actors": [],
+   "marks": [],
+   "verb": "the kraken under every hull",
+   "sync": "town",
+   "t": 59.315,
+   "light": "dusk",
+   "must": "kraken under the TOWN",
+   "vo": "It's bigger than our whole town."
+  },
+  {
+   "row": 37,
+   "stage": "KRAKEN",
+   "cam": "KRA-07",
+   "actors": [
+    "SISTER"
+   ],
+   "marks": [
+    "A2"
+   ],
+   "verb": "tentacle on her rope",
+   "sync": "rope",
+   "t": 61.355,
+   "light": "night",
+   "must": "tentacle on her ROPE",
+   "vo": "A tentacle curls around Minnow's rope."
+  },
+  {
+   "row": 38,
+   "stage": "GAP",
+   "cam": "GAP-01",
+   "actors": [
+    "HERO",
+    "SISTER"
+   ],
+   "marks": [
+    "A1",
+    "A2"
+   ],
+   "verb": "the rope stays slack",
+   "sync": "pulling",
+   "t": 62.075,
+   "light": "night",
+   "must": "slack, PULLING",
+   "vo": "It isn't pulling."
+  },
+  {
+   "row": 39,
+   "stage": "UNDER",
+   "cam": "UND-05",
+   "actors": [],
+   "marks": [],
+   "verb": "tentacle tip picks at the knot",
+   "sync": "untying",
+   "t": 62.835,
+   "light": "dusk",
+   "must": "picking the knot, UNTYING",
+   "vo": "It's *untying*."
+  },
+  {
+   "row": 40,
+   "stage": "WHIRL",
+   "cam": "WHI-01",
+   "actors": [],
+   "marks": [],
+   "verb": "the sea turning round the fleet",
+   "sync": "turning",
+   "t": 64.835,
+   "light": "dusk",
+   "must": "water TURNING",
+   "vo": "Under us, the water is turning."
+  },
+  {
+   "row": 41,
+   "stage": "WHIRL",
+   "cam": "WHI-02",
+   "actors": [],
+   "marks": [],
+   "verb": "centre ships tilt",
+   "sync": "sink",
+   "t": 67.315,
+   "light": "dusk",
+   "must": "centre SINK",
+   "vo": "At midnight, the middle of our spiral starts to sink."
+  },
+  {
+   "row": 42,
+   "stage": "WHIRL",
+   "cam": "WHI-03",
+   "actors": [],
+   "marks": [],
+   "verb": "the funnel opens, spray",
+   "sync": "opens",
+   "t": 68.435,
+   "light": "dusk",
+   "must": "funnel OPENS",
+   "vo": "A whirlpool opens under the oldest ships."
+  },
+  {
+   "row": 43,
+   "stage": "WHIRL",
+   "cam": "WHI-04",
+   "actors": [],
+   "marks": [],
+   "verb": "spiral circles inward, ropes taut",
+   "sync": "rope",
+   "t": 70.715,
+   "light": "dusk",
+   "must": "circling, ROPE",
+   "vo": "We circle down, rope by rope."
+  },
+  {
+   "row": 44,
+   "stage": "DECK",
+   "cam": "DECK-06",
+   "actors": [
+    "KNOTMASTER"
+   ],
+   "marks": [
+    "A2"
+   ],
+   "verb": "Knotmaster on a mast: \"Tighter!\"",
+   "sync": "Tighter!",
+   "t": 71.753,
+   "light": "night",
+   "must": "TIGHTER",
+   "vo": "\"*Tighter!*\" the Knotmaster shouts.",
+   "flag": "Knotmaster ON A MAST: no mast mark (deck only)"
+  },
+  {
+   "row": 45,
+   "stage": "KRAKEN",
+   "cam": "KRA-10",
+   "actors": [
+    "SISTER"
+   ],
+   "marks": [
+    "A2"
+   ],
+   "verb": "tentacle tugs her knot",
+   "sync": "tugs",
+   "t": 73.715,
+   "light": "night",
+   "must": "TUGS",
+   "vo": "The tentacle tugs at Minnow's knot."
+  },
+  {
+   "row": 46,
+   "stage": "KNOTS",
+   "cam": "KNO-07",
+   "actors": [],
+   "marks": [],
+   "verb": "her knot holds",
+   "sync": "open",
+   "t": 75.235,
+   "light": "night",
+   "must": "holds, OPEN",
+   "vo": "It won't open."
+  },
+  {
+   "row": 47,
+   "stage": "SISTER",
+   "cam": "SIS-09",
+   "actors": [
+    "SISTER"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "she clings to her rail",
+   "sync": "best",
+   "t": 76.275,
+   "light": "night",
+   "must": "sister clinging, BEST",
+   "vo": "She ties the best knot on the sea."
+  },
+  {
+   "row": 48,
+   "stage": "WHIRL",
+   "cam": "WHI-05",
+   "actors": [],
+   "marks": [],
+   "verb": "her ship tips toward the funnel",
+   "sync": "middle",
+   "t": 78.395,
+   "light": "dusk",
+   "must": "tips, MIDDLE",
+   "vo": "Her ship tips toward the middle.",
+   "flag": "no cast in the WHIRL kit views"
+  },
+  {
+   "row": 49,
+   "stage": "FOG",
+   "cam": "FOG-01",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "hero looks up, music out",
+   "sync": "stars",
+   "t": 79.235,
+   "light": "night",
+   "must": "hero looks up, STARS",
+   "vo": "I count the stars one more time."
+  },
+  {
+   "row": 50,
+   "stage": "FOG",
+   "cam": "FOG-05",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "forty-one lights on the horizon",
+   "sync": "forty-one",
+   "t": 80.553,
+   "light": "night",
+   "must": "FORTY-ONE lights",
+   "vo": "Forty-one."
+  },
+  {
+   "row": 51,
+   "stage": "FOG",
+   "cam": "FOG-10",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "they resolve into lanterns",
+   "sync": "lit",
+   "t": 82.555,
+   "light": "night",
+   "must": "lanterns, LIT",
+   "vo": "Forty-one ships. All lit."
+  },
+  {
+   "row": 52,
+   "stage": "UNDER",
+   "cam": "UND-04",
+   "actors": [],
+   "marks": [],
+   "verb": "a tentacle nudges a drifting ship outward",
+   "sync": "ship",
+   "t": 83.835,
+   "light": "dusk",
+   "must": "nudged SHIP",
+   "vo": "The sea never took a ship.",
+   "flag": "nudge pose not in the UNDER kit views"
+  },
+  {
+   "row": 53,
+   "stage": "UNDER",
+   "cam": "UND-01",
+   "actors": [],
+   "marks": [],
+   "verb": "a loose rope sinking, the ship safe above",
+   "sync": "rope",
+   "t": 85.275,
+   "light": "dusk",
+   "must": "sinking ROPE",
+   "vo": "It only ever took the *rope*."
+  },
+  {
+   "row": 54,
+   "stage": "KNOTS",
+   "cam": "KNO-12",
+   "actors": [],
+   "marks": [],
+   "verb": "his hands cut her knot",
+   "sync": "cut",
+   "t": 85.868,
+   "light": "night",
+   "must": "CUT",
+   "vo": "I cut Minnow's knot.",
+   "flag": "hands + cut not in the knot insert"
+  },
+  {
+   "row": 55,
+   "stage": "KNOTS",
+   "cam": "KNO-01",
+   "actors": [],
+   "marks": [],
+   "verb": "he ties his lumpy one",
+   "sync": "mine",
+   "t": 87.195,
+   "light": "night",
+   "must": "MINE",
+   "vo": "I tie mine instead."
+  },
+  {
+   "row": 56,
+   "stage": "GAP",
+   "cam": "GAP-03",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "he holds the worst knot up",
+   "sync": "worst",
+   "t": 88.174,
+   "light": "night",
+   "must": "WORST knot held up",
+   "vo": "The worst knot on the whole sea."
+  },
+  {
+   "row": 57,
+   "stage": "GAP",
+   "cam": "GAP-10",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "\"Pull!\"",
+   "sync": "Pull!",
+   "t": 89.917,
+   "light": "night",
+   "must": "PULL",
+   "vo": "\"*Pull!*\""
+  },
+  {
+   "row": 58,
+   "stage": "GAP",
+   "cam": "GAP-11",
+   "actors": [
+    "SISTER"
+   ],
+   "marks": [
+    "A2"
+   ],
+   "verb": "she pulls",
+   "sync": "pulls",
+   "t": 90.686,
+   "light": "night",
+   "must": "PULLS",
+   "vo": "She pulls."
+  },
+  {
+   "row": 59,
+   "stage": "KNOTS",
+   "cam": "KNO-02",
+   "actors": [],
+   "marks": [],
+   "verb": "it slips",
+   "sync": "slips",
+   "t": 91.366,
+   "light": "night",
+   "must": "SLIPS",
+   "vo": "It *slips*."
+  },
+  {
+   "row": 60,
+   "stage": "KRAKEN",
+   "cam": "KRA-09",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "her ship spins out into the fog, tentacle guiding",
+   "sync": "fog",
+   "t": 94.446,
+   "light": "night",
+   "must": "ship into the FOG",
+   "vo": "Her ship spins free, past the whirlpool, into the fog.",
+   "flag": "her ship leaving: drift piece not on stages yet"
+  },
+  {
+   "row": 61,
+   "stage": "GAP",
+   "cam": "GAP-03",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "two tugs on the slack rope",
+   "sync": "tugs",
+   "t": 95.126,
+   "light": "night",
+   "must": "TUGS",
+   "vo": "Two tugs."
+  },
+  {
+   "row": 62,
+   "stage": "GAP",
+   "cam": "GAP-12",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "then still",
+   "sync": "slack",
+   "t": 96.446,
+   "light": "night",
+   "must": "SLACK",
+   "vo": "Then the rope goes slack."
+  },
+  {
+   "row": 63,
+   "stage": "DECK",
+   "cam": "DECK-01",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "hero runs the gangplanks tying knots",
+   "sync": "rope",
+   "t": 99.046,
+   "light": "night",
+   "must": "tying every ROPE",
+   "vo": "I run ship to ship, tying my knot on every rope."
+  },
+  {
+   "row": 64,
+   "stage": "SPIRAL",
+   "cam": "SPI-08",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "the whole fleet pulls",
+   "sync": "pull",
+   "t": 99.512,
+   "light": "night",
+   "must": "PULL",
+   "vo": "\"Pull!\""
+  },
+  {
+   "row": 65,
+   "stage": "SPIRAL",
+   "cam": "SPI-10",
+   "actors": [],
+   "marks": [],
+   "verb": "every rope slips at once",
+   "sync": "go",
+   "t": 101.126,
+   "light": "night",
+   "must": "GO",
+   "vo": "The whole town lets go."
+  },
+  {
+   "row": 66,
+   "stage": "DECK",
+   "cam": "DECK-02",
+   "actors": [
+    "HERO",
+    "KNOTMASTER"
+   ],
+   "marks": [
+    "A1",
+    "A2"
+   ],
+   "verb": "the Knotmaster's ship still tied",
+   "sync": "except",
+   "t": 101.63,
+   "light": "night",
+   "must": "EXCEPT",
+   "vo": "Except the Knotmaster."
+  },
+  {
+   "row": 67,
+   "stage": "DECK",
+   "cam": "DECK-02",
+   "actors": [
+    "HERO",
+    "KNOTMASTER"
+   ],
+   "marks": [
+    "A1",
+    "A2"
+   ],
+   "verb": "he yanks, nothing (laugh)",
+   "sync": "good",
+   "t": 103.846,
+   "light": "night",
+   "must": "yank, GOOD",
+   "vo": "His knot is too good."
+  },
+  {
+   "row": 68,
+   "stage": "DECK",
+   "cam": "DECK-02",
+   "actors": [
+    "HERO",
+    "KNOTMASTER"
+   ],
+   "marks": [
+    "A1",
+    "A2"
+   ],
+   "verb": "hero ties him a bad one, he drifts free",
+   "sync": "bad",
+   "t": 105.006,
+   "light": "night",
+   "must": "BAD knot, free",
+   "vo": "I tie him a bad one."
+  },
+  {
+   "row": 69,
+   "stage": "SPIRAL",
+   "cam": "SPI-09",
+   "actors": [],
+   "marks": [],
+   "verb": "the lantern spiral blooms outward",
+   "sync": "flower",
+   "t": 106.966,
+   "light": "night",
+   "must": "FLOWER",
+   "vo": "Our spiral opens like a flower.",
+   "flag": "top-down mirror of frame 0 has no character anchor"
+  },
+  {
+   "row": 70,
+   "stage": "KRAKEN",
+   "cam": "KRA-12",
+   "actors": [],
+   "marks": [],
+   "verb": "the funnel closes, the kraken sinks home",
+   "sync": "closes",
+   "t": 108.246,
+   "light": "night",
+   "must": "CLOSES",
+   "vo": "The whirlpool closes behind us."
+  },
+  {
+   "row": 71,
+   "stage": "GAP",
+   "cam": "GAP-03",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "hero holds the empty rope",
+   "sync": "rope",
+   "t": 110.886,
+   "light": "night",
+   "must": "empty ROPE",
+   "vo": "Every night, the sea took one rope."
+  },
+  {
+   "row": 72,
+   "stage": "FOG",
+   "cam": "FOG-01",
+   "actors": [
+    "HERO"
+   ],
+   "marks": [
+    "A1"
+   ],
+   "verb": "his face lit, a lantern blinks twice in the fog",
+   "sync": "them",
+   "t": 112.766,
+   "light": "night",
+   "must": "lantern blinks twice, THEM.",
+   "vo": "Tonight, we gave it all of them."
+  }
+ ]
+}
