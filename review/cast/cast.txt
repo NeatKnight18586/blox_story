@@ -1,7 +1,7 @@
 PASS frames_rendered 
 PASS asset_loaded 
 PASS face_visible 
-REPORT-FAIL hero_most_saturated {"report": true, "hero": {"pixels": 230106, "p98": 0.364, "mean": 0.039, "strongShare": 0.0069}, "top_other": ["CREW03", {"pixels": 227346, "p98": 0.57, "mean": 0.072, "strongShare": 0.04}], "note": "REPORT: the owner decides if it fails"}
+REPORT-FAIL hero_most_saturated {"report": true, "hero": {"pixels": 230106, "p98": 0.364, "mean": 0.039, "strongShare": 0.0069}, "top_other": ["CREW09", {"pixels": 206212, "p98": 0.625, "mean": 0.075, "strongShare": 0.0883}], "note": "REPORT: the owner decides if it fails"}
 PASS hero_no_clipping 
 PASS weapons_rest 
 PASS no_scripts_imported 
@@ -10,13 +10,13 @@ PASS r6_genuine_joints
 PASS deck_placement 
 PASS crew_palette 
 PASS crew_no_two_alike 
-FAIL visibility {"fails": {"L_GROUP_phone": {"fails": ["HERO: unoccluded 9.3 % < 90 % (covered by torso x60, rightArm x39, coat_front_l x12)", "SISTER: unoccluded 0.6 % < 90 % (covered by torso x69, rightArm x29, coat_front_l x22)"], "chosen": {"yaw": 100, "el": 5, "dist": 15, "sil": 0.4789, "unocc": 0.9939, "samples": 163, "occluders": ["pbr:ship_pinnace:ship_pinnace_details x1"], "each": [{"id": "HERO", "sil": 0.1814, "unocc": 0.0926, "samples": 162, "occluders": ["torso x60", "rightArm x39", "coat_front_l x1
+FAIL visibility {"fails": {"L_GROUP_phone": {"fails": ["HERO: unoccluded 77.6 % < 90 % (covered by rightArm x21, torso x10, pbr:ship_pinnace:ship_pinnace_details x2)", "SISTER: unoccluded 71.9 % < 90 % (covered by rightArm x38, torso x6, pbr:ship_pinnace:ship_pinnace_details x1)"], "chosen": {"yaw": 148, "el": 5, "dist": 15, "sil": 0.4914, "unocc": 0.9938, "samples": 161, "occluders": ["pbr:ship_pinnace:ship_pinnace_deck x1"], "each": [{"id": "HERO", "sil": 0.1699, "unocc": 0.7764, "samples": 161, "occluders": 
 PASS sister_locked 
 PASS crew_heads 
 PASS crew_tops 
 PASS crew_no_red 
 PASS captain_unique 
-  duration_ms: 0.496457
+  duration_ms: 0.42446
   type: 'test'
   ...
 1..28
@@ -27,6 +27,6 @@ PASS captain_unique
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 898.240264
+# duration_ms 823.328136
 PASS npm test
 PASS no Roblox files tracked (D6)

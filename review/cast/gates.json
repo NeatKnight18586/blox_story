@@ -340,12 +340,12 @@
     "strongShare": 0.0069
    },
    "top_other": [
-    "CREW03",
+    "CREW09",
     {
-     "pixels": 227346,
-     "p98": 0.57,
-     "mean": 0.072,
-     "strongShare": 0.04
+     "pixels": 206212,
+     "p98": 0.625,
+     "mean": 0.075,
+     "strongShare": 0.0883
     }
    ],
    "note": "REPORT: the owner decides if it fails"
@@ -706,54 +706,56 @@
    "fails": {
     "L_GROUP_phone": {
      "fails": [
-      "HERO: unoccluded 9.3 % < 90 % (covered by torso x60, rightArm x39, coat_front_l x12)",
-      "SISTER: unoccluded 0.6 % < 90 % (covered by torso x69, rightArm x29, coat_front_l x22)"
+      "HERO: unoccluded 77.6 % < 90 % (covered by rightArm x21, torso x10, pbr:ship_pinnace:ship_pinnace_details x2)",
+      "SISTER: unoccluded 71.9 % < 90 % (covered by rightArm x38, torso x6, pbr:ship_pinnace:ship_pinnace_details x1)"
      ],
      "chosen": {
-      "yaw": 100,
+      "yaw": 148,
       "el": 5,
       "dist": 15,
-      "sil": 0.4789,
-      "unocc": 0.9939,
-      "samples": 163,
+      "sil": 0.4914,
+      "unocc": 0.9938,
+      "samples": 161,
       "occluders": [
-       "pbr:ship_pinnace:ship_pinnace_details x1"
+       "pbr:ship_pinnace:ship_pinnace_deck x1"
       ],
       "each": [
        {
         "id": "HERO",
-        "sil": 0.1814,
-        "unocc": 0.0926,
-        "samples": 162,
+        "sil": 0.1699,
+        "unocc": 0.7764,
+        "samples": 161,
         "occluders": [
-         "torso x60",
-         "rightArm x39",
-         "coat_front_l x12"
+         "rightArm x21",
+         "torso x10",
+         "pbr:ship_pinnace:ship_pinnace_details x2"
         ]
        },
        {
         "id": "SISTER",
-        "sil": 0.1777,
-        "unocc": 0.006,
-        "samples": 168,
+        "sil": 0.1772,
+        "unocc": 0.7186,
+        "samples": 167,
         "occluders": [
-         "torso x69",
-         "rightArm x29",
-         "coat_front_l x22"
+         "rightArm x38",
+         "torso x6",
+         "pbr:ship_pinnace:ship_pinnace_details x1"
         ]
        },
        {
         "id": "KNOTMASTER",
-        "sil": 0.4614,
-        "unocc": 1,
+        "sil": 0.2305,
+        "unocc": 0.9877,
         "samples": 163,
-        "occluders": []
+        "occluders": [
+         "pbr:ship_pinnace:ship_pinnace_details x2"
+        ]
        }
       ],
       "clear": 99
      },
      "occluders": [
-      "pbr:ship_pinnace:ship_pinnace_details x1"
+      "pbr:ship_pinnace:ship_pinnace_deck x1"
      ]
     }
    },
@@ -785,17 +787,17 @@
     "heads": {
      "bandana": 3,
      "headscarf": 1,
-     "knitcap": 4,
+     "knitcap": 8,
      "sailorcap": 7,
-     "hair": 11,
-     "plainhat": 13
+     "hair": 10,
+     "plainhat": 12
     },
     "tops": {
      "vest": 0,
      "striped": 9,
      "work": 32
     },
-    "rejected": 29
+    "rejected": 27
    },
    "distinct": 12,
    "plain_hats": 2,
