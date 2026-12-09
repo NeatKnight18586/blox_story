@@ -1,22 +1,22 @@
 facepack 6557969904 rbxm 64341 B, 670 image refs, 669 fetched, sizes 420x420 1000x1000 810x810 1024x1024 800x800 512x512 115x115, classes {"Model":3,"Folder":35,"Part":881,"Decal":798,"SurfaceGui":55,"TextBox":55,"SpecialMesh":1,"Attachment":19,"Weld":6,"Motor6D":6,"Snap":2,"Humanoid":1,"HumanoidDescription":1,"BodyPartDescription":6,"MeshPart":1,"Shirt":1,"Pants":1,"Camera":1}
 PASS asset_loaded hero 7 parts
 items 85 / 85 ok; routes {"key":905,"none":1,"undefined":1}
-greek2 #1 2209826477 OK  Medusa and snake (OWNER) | R6 parts 14 | store6 (r6genuine) | scripts stripped {"Animator":1}
-greek2 #2 10791189799 OK  Medusa (G38 backup) | R6 parts 29 | store6 (r6genuine) | scripts stripped {"LocalScript":1,"StringValue":8,"Animation":9,"NumberValue":3,"PointLight":1,"Script":1,"Animator":1}
-greek2 #3 2683482724 OK  Zeus (OWNER = G90) | R6 parts 8 | store6 (r6genuine) | scripts stripped {}
-greek2 #4 112493464 OK  Perseus (OWNER, marble statue) | R6 parts 10 | store6 (r6genuine) | scripts stripped {"Script":11,"Fire":2}
-greek2 #5 303180922 OK  Minotaur (OWNER) | none parts 232 | roblox prop digest AS-IS | scripts stripped {"Script":0}
-greek2 #6 126535057692291 OK  Cyclops (OWNER) | none parts 1 | roblox prop digest AS-IS | scripts stripped {"Script":0}
-greek2 #7 823024702 OK  Townsfolk G247 (+ Hermes body) | R6 parts 10 | store6 (r6genuine) | scripts stripped {"Script":3,"LocalScript":2,"StringValue":8,"Animation":9,"NumberValue":2,"Sound":9,"Animator":1}
-greek2 #8 1058144111 OK  Townsfolk G206 | R6 parts 7 | store6 (r6genuine) | scripts stripped {"Script":1,"Fire":6}
-greek2 #9 77566837 OK  Townsfolk G245 | R6 parts 6 | store6 (r6genuine) | scripts stripped {"Script":3}
-greek2 #10 109290430228255 OK  Pet snake G278 | none parts 50 | roblox prop digest AS-IS | scripts stripped {"Script":3}
-greek2 #11 100153507472972 OK  Pet snake G292 | none parts 52 | roblox prop digest AS-IS | scripts stripped {"Script":3}
-greek2 #12 4001679610 OK  Set G353 Greek Temple | none parts 32348 | roblox prop digest AS-IS | scripts stripped {"Script":0}
-greek2 #13 81006639697888 FAIL Set G343 Colosseum | - parts - | - | scripts stripped {} - not downloadable ({"id":81006639697888,"why":"greek2 model","route":"none","keyHttp":200,"error":"[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customE)
-greek2 #14 2858677739 FAIL Set G346 Athenian Temple | - parts - | - | scripts stripped {} - not downloadable ({"id":2858677739,"why":"greek2 model","route":"none","keyHttp":502,"error":"cdn"})
+greek2 #1 2209826477 FAIL Medusa and snake (OWNER) | - parts - | - | scripts stripped {} - parse: k is not defined
+greek2 #2 10791189799 FAIL Medusa (G38 backup) | - parts - | - | scripts stripped {} - parse: k is not defined
+greek2 #3 2683482724 FAIL Zeus (OWNER = G90) | - parts - | - | scripts stripped {} - parse: k is not defined
+greek2 #4 112493464 FAIL Perseus (OWNER, marble statue) | - parts - | - | scripts stripped {} - parse: k is not defined
+greek2 #5 303180922 FAIL Minotaur (OWNER) | - parts - | - | scripts stripped {} - parse: k is not defined
+greek2 #6 126535057692291 FAIL Cyclops (OWNER) | - parts - | - | scripts stripped {} - parse: k is not defined
+greek2 #7 823024702 FAIL Townsfolk G247 (+ Hermes body) | - parts - | - | scripts stripped {} - parse: k is not defined
+greek2 #8 1058144111 FAIL Townsfolk G206 | - parts - | - | scripts stripped {} - parse: k is not defined
+greek2 #9 77566837 FAIL Townsfolk G245 | - parts - | - | scripts stripped {} - parse: k is not defined
+greek2 #10 109290430228255 FAIL Pet snake G278 | - parts - | - | scripts stripped {} - parse: k is not defined
+greek2 #11 100153507472972 FAIL Pet snake G292 | - parts - | - | scripts stripped {} - parse: k is not defined
+greek2 #12 4001679610 FAIL Set G353 Greek Temple | - parts - | - | scripts stripped {} - parse: k is not defined
+greek2 #13 81006639697888 FAIL Set G343 Colosseum | - parts - | - | scripts stripped {} - parse: k is not defined
+greek2 #14 2858677739 FAIL Set G346 Athenian Temple | - parts - | - | scripts stripped {} - parse: k is not defined
 greek2 #H 11453532 OK  Winged Helmet (G118) | - parts - | catalog accessory digest | scripts stripped {}
-FAIL asset_loaded greek2, missing: set 81006639697888 (not downloadable ({"id":81006639697888,"why":"greek2 model","route":"none","keyHttp":200,"error":"[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customE)); set 2858677739 (not downloadable ({"id":2858677739,"why":"greek2 model","route":"none","keyHttp":502,"error":"cdn"}))
-items 85 / 85 ok; routes {"key":80,"none":3,"undefined":1}
-greek2 entries: 7 actors, 4 props, 3 sets, hermes ok; not ok: 81006639697888, 2858677739
-PASS no_scripts_imported 17 digests 
+FAIL asset_loaded greek2, missing: medusa 2209826477 (parse: k is not defined); medusa 10791189799 (parse: k is not defined); zeus 2683482724 (parse: k is not defined); perseus 112493464 (parse: k is not defined); minotaur 303180922 (parse: k is not defined); cyclops 126535057692291 (parse: k is not defined); townsfolk 823024702 (parse: k is not defined); townsfolk 1058144111 (parse: k is not defined); townsfolk 77566837 (parse: k is not defined); snake 109290430228255 (parse: k is not defined); snake 100153507472972 (parse: k is not defined); set 4001679610 (parse: k is not defined); set 81006639697888 (parse: k is not defined); set 2858677739 (parse: k is not defined)
+items 85 / 85 ok; routes {"key":16,"none":2}
+greek2 entries: 0 actors, 11 props, 3 sets, hermes MISSING; not ok: 2209826477, 10791189799, 2683482724, 112493464, 303180922, 126535057692291, 823024702, 1058144111, 77566837, 109290430228255, 100153507472972, 4001679610, 81006639697888, 2858677739
+PASS no_scripts_imported 1 digests 
