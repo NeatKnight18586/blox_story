@@ -5,7 +5,7 @@
    "title": "face A CU front (row 38)",
    "gate": {
     "vis": {
-     "coverage": 0.623,
+     "coverage": 0.62,
      "unoccluded": 1,
      "min": 0.25,
      "pass": true
@@ -16,8 +16,8 @@
     },
     "dressed": {
      "inFrame": true,
-     "cloth": 16795,
-     "skin": 14,
+     "cloth": 16749,
+     "skin": 21,
      "clothShare": 0.999,
      "min": 0.7,
      "pass": true
@@ -37,20 +37,20 @@
     "solid": {
      "beard": {
       "verts": 20000,
-      "tris": 16292,
-      "hang": 6170
+      "tris": 16180,
+      "hang": 6020
      },
      "moustache": {
       "verts": 810,
       "tris": 1456
      },
      "scalp": {
-      "verts": 522,
-      "tris": 819
+      "verts": 524,
+      "tris": 822
      },
      "cards": {
-      "beard": 322,
-      "scalp": 160
+      "beard": 360,
+      "scalp": 220
      },
      "leaves": {
       "beard": 6,
@@ -64,8 +64,8 @@
      "at": 0.6,
      "browY": 0.06,
      "skinPts": 11,
-     "browPts": 3,
-     "widthPx": 4,
+     "browPts": 4,
+     "widthPx": 4.6,
      "lenF": 0.3,
      "cause": "RIG-3b: UV-frame stroke on the stretched forehead UVs, pale albedo + raised normal ridge (sky highlight); never crossed the brow mesh"
     }
@@ -77,11 +77,11 @@
    ],
    "look": {
     "luma": 0.381,
-    "rms_contrast": 0.169,
-    "tonal_range": 0.525,
-    "colourfulness": 28.287,
-    "saturation": 0.247,
-    "detail": 232.514,
+    "rms_contrast": 0.167,
+    "tonal_range": 0.51,
+    "colourfulness": 29.778,
+    "saturation": 0.266,
+    "detail": 233.103,
     "v1": {
      "luma": true,
      "rms_contrast": false,
@@ -96,7 +96,7 @@
    "title": "3/4 left",
    "gate": {
     "vis": {
-     "coverage": 0.556,
+     "coverage": 0.555,
      "unoccluded": 1,
      "min": 0.25,
      "pass": true
@@ -120,20 +120,20 @@
     "solid": {
      "beard": {
       "verts": 20000,
-      "tris": 16292,
-      "hang": 6170
+      "tris": 16180,
+      "hang": 6020
      },
      "moustache": {
       "verts": 810,
       "tris": 1456
      },
      "scalp": {
-      "verts": 522,
-      "tris": 819
+      "verts": 524,
+      "tris": 822
      },
      "cards": {
-      "beard": 322,
-      "scalp": 160
+      "beard": 360,
+      "scalp": 220
      },
      "leaves": {
       "beard": 6,
@@ -147,8 +147,8 @@
      "at": 0.6,
      "browY": 0.06,
      "skinPts": 11,
-     "browPts": 3,
-     "widthPx": 4,
+     "browPts": 4,
+     "widthPx": 4.6,
      "lenF": 0.3,
      "cause": "RIG-3b: UV-frame stroke on the stretched forehead UVs, pale albedo + raised normal ridge (sky highlight); never crossed the brow mesh"
     }
@@ -159,12 +159,12 @@
     756.1
    ],
    "look": {
-    "luma": 0.364,
+    "luma": 0.362,
     "rms_contrast": 0.189,
     "tonal_range": 0.569,
-    "colourfulness": 26.103,
-    "saturation": 0.247,
-    "detail": 194.632,
+    "colourfulness": 27.664,
+    "saturation": 0.273,
+    "detail": 192.919,
     "v1": {
      "luma": false,
      "rms_contrast": true,
@@ -179,7 +179,7 @@
    "title": "3/4 right",
    "gate": {
     "vis": {
-     "coverage": 0.556,
+     "coverage": 0.555,
      "unoccluded": 1,
      "min": 0.25,
      "pass": true
@@ -203,20 +203,20 @@
     "solid": {
      "beard": {
       "verts": 20000,
-      "tris": 16292,
-      "hang": 6170
+      "tris": 16180,
+      "hang": 6020
      },
      "moustache": {
       "verts": 810,
       "tris": 1456
      },
      "scalp": {
-      "verts": 522,
-      "tris": 819
+      "verts": 524,
+      "tris": 822
      },
      "cards": {
-      "beard": 322,
-      "scalp": 160
+      "beard": 360,
+      "scalp": 220
      },
      "leaves": {
       "beard": 6,
@@ -230,8 +230,8 @@
      "at": 0.6,
      "browY": 0.06,
      "skinPts": 11,
-     "browPts": 3,
-     "widthPx": 4,
+     "browPts": 4,
+     "widthPx": 4.6,
      "lenF": 0.3,
      "cause": "RIG-3b: UV-frame stroke on the stretched forehead UVs, pale albedo + raised normal ridge (sky highlight); never crossed the brow mesh"
     }
@@ -242,12 +242,12 @@
     956.3
    ],
    "look": {
-    "luma": 0.384,
-    "rms_contrast": 0.147,
-    "tonal_range": 0.427,
-    "colourfulness": 30.678,
-    "saturation": 0.263,
-    "detail": 237.239,
+    "luma": 0.388,
+    "rms_contrast": 0.144,
+    "tonal_range": 0.416,
+    "colourfulness": 31.779,
+    "saturation": 0.276,
+    "detail": 229.318,
     "v1": {
      "luma": true,
      "rms_contrast": false,
@@ -262,7 +262,7 @@
    "title": "profile (his left: the scar side)",
    "gate": {
     "vis": {
-     "coverage": 0.431,
+     "coverage": 0.429,
      "unoccluded": 1,
      "min": 0.25,
      "pass": true
@@ -286,20 +286,20 @@
     "solid": {
      "beard": {
       "verts": 20000,
-      "tris": 16292,
-      "hang": 6170
+      "tris": 16180,
+      "hang": 6020
      },
      "moustache": {
       "verts": 810,
       "tris": 1456
      },
      "scalp": {
-      "verts": 522,
-      "tris": 819
+      "verts": 524,
+      "tris": 822
      },
      "cards": {
-      "beard": 322,
-      "scalp": 160
+      "beard": 360,
+      "scalp": 220
      },
      "leaves": {
       "beard": 6,
@@ -313,8 +313,8 @@
      "at": 0.6,
      "browY": 0.06,
      "skinPts": 11,
-     "browPts": 3,
-     "widthPx": 4,
+     "browPts": 4,
+     "widthPx": 4.6,
      "lenF": 0.3,
      "cause": "RIG-3b: UV-frame stroke on the stretched forehead UVs, pale albedo + raised normal ridge (sky highlight); never crossed the brow mesh"
     }
@@ -325,12 +325,12 @@
     715.9
    ],
    "look": {
-    "luma": 0.384,
-    "rms_contrast": 0.237,
-    "tonal_range": 0.643,
-    "colourfulness": 20.409,
-    "saturation": 0.201,
-    "detail": 278.31,
+    "luma": 0.383,
+    "rms_contrast": 0.235,
+    "tonal_range": 0.639,
+    "colourfulness": 20.943,
+    "saturation": 0.218,
+    "detail": 275.926,
     "v1": {
      "luma": true,
      "rms_contrast": true,
@@ -345,7 +345,7 @@
    "title": "back of the head",
    "gate": {
     "vis": {
-     "coverage": 0.609,
+     "coverage": 0.604,
      "unoccluded": 1,
      "min": 0.25,
      "pass": true
@@ -369,20 +369,20 @@
     "solid": {
      "beard": {
       "verts": 20000,
-      "tris": 16292,
-      "hang": 6170
+      "tris": 16180,
+      "hang": 6020
      },
      "moustache": {
       "verts": 810,
       "tris": 1456
      },
      "scalp": {
-      "verts": 522,
-      "tris": 819
+      "verts": 524,
+      "tris": 822
      },
      "cards": {
-      "beard": 322,
-      "scalp": 160
+      "beard": 360,
+      "scalp": 220
      },
      "leaves": {
       "beard": 6,
@@ -396,8 +396,8 @@
      "at": 0.6,
      "browY": 0.06,
      "skinPts": 11,
-     "browPts": 3,
-     "widthPx": 4,
+     "browPts": 4,
+     "widthPx": 4.6,
      "lenF": 0.3,
      "cause": "RIG-3b: UV-frame stroke on the stretched forehead UVs, pale albedo + raised normal ridge (sky highlight); never crossed the brow mesh"
     }
@@ -408,15 +408,15 @@
     859.3
    ],
    "look": {
-    "luma": 0.438,
-    "rms_contrast": 0.268,
-    "tonal_range": 0.706,
-    "colourfulness": 21.227,
-    "saturation": 0.186,
-    "detail": 218.452,
+    "luma": 0.445,
+    "rms_contrast": 0.259,
+    "tonal_range": 0.686,
+    "colourfulness": 21.307,
+    "saturation": 0.177,
+    "detail": 217.318,
     "v1": {
      "luma": true,
-     "rms_contrast": false,
+     "rms_contrast": true,
      "colourfulness": false
     },
     "v1pass": false,
@@ -449,20 +449,20 @@
     "solid": {
      "beard": {
       "verts": 20000,
-      "tris": 16292,
-      "hang": 6170
+      "tris": 16180,
+      "hang": 6020
      },
      "moustache": {
       "verts": 810,
       "tris": 1456
      },
      "scalp": {
-      "verts": 522,
-      "tris": 819
+      "verts": 524,
+      "tris": 822
      },
      "cards": {
-      "beard": 322,
-      "scalp": 160
+      "beard": 360,
+      "scalp": 220
      },
      "leaves": {
       "beard": 6,
@@ -476,8 +476,8 @@
      "at": 0.6,
      "browY": 0.06,
      "skinPts": 11,
-     "browPts": 3,
-     "widthPx": 4,
+     "browPts": 4,
+     "widthPx": 4.6,
      "lenF": 0.3,
      "cause": "RIG-3b: UV-frame stroke on the stretched forehead UVs, pale albedo + raised normal ridge (sky highlight); never crossed the brow mesh"
     }
@@ -488,12 +488,12 @@
     835.6
    ],
    "look": {
-    "luma": 0.278,
-    "rms_contrast": 0.166,
-    "tonal_range": 0.518,
-    "colourfulness": 24.4,
-    "saturation": 0.273,
-    "detail": 154.91,
+    "luma": 0.288,
+    "rms_contrast": 0.159,
+    "tonal_range": 0.51,
+    "colourfulness": 25.324,
+    "saturation": 0.282,
+    "detail": 179.186,
     "v1": {
      "luma": false,
      "rms_contrast": false,
@@ -508,7 +508,7 @@
    "title": "head turn t=0s",
    "gate": {
     "vis": {
-     "coverage": 0.581,
+     "coverage": 0.578,
      "unoccluded": 1,
      "min": 0.25,
      "pass": true
@@ -533,12 +533,12 @@
     872.6
    ],
    "look": {
-    "luma": 0.412,
-    "rms_contrast": 0.152,
-    "tonal_range": 0.494,
-    "colourfulness": 33.771,
-    "saturation": 0.262,
-    "detail": 118.043,
+    "luma": 0.417,
+    "rms_contrast": 0.148,
+    "tonal_range": 0.475,
+    "colourfulness": 33.884,
+    "saturation": 0.261,
+    "detail": 135.288,
     "v1": {
      "luma": true,
      "rms_contrast": false,
@@ -553,7 +553,7 @@
    "title": "head turn t=0.7s",
    "gate": {
     "vis": {
-     "coverage": 0.588,
+     "coverage": 0.586,
      "unoccluded": 1,
      "min": 0.25,
      "pass": true
@@ -578,12 +578,12 @@
     872.6
    ],
    "look": {
-    "luma": 0.412,
-    "rms_contrast": 0.15,
-    "tonal_range": 0.486,
-    "colourfulness": 33.812,
-    "saturation": 0.261,
-    "detail": 116.329,
+    "luma": 0.416,
+    "rms_contrast": 0.146,
+    "tonal_range": 0.471,
+    "colourfulness": 34.157,
+    "saturation": 0.264,
+    "detail": 123.596,
     "v1": {
      "luma": true,
      "rms_contrast": false,
@@ -598,7 +598,7 @@
    "title": "head turn t=1.2s",
    "gate": {
     "vis": {
-     "coverage": 0.597,
+     "coverage": 0.596,
      "unoccluded": 1,
      "min": 0.25,
      "pass": true
@@ -623,12 +623,12 @@
     872.6
    ],
    "look": {
-    "luma": 0.411,
-    "rms_contrast": 0.148,
-    "tonal_range": 0.475,
-    "colourfulness": 33.463,
-    "saturation": 0.256,
-    "detail": 123.982,
+    "luma": 0.416,
+    "rms_contrast": 0.144,
+    "tonal_range": 0.459,
+    "colourfulness": 34.158,
+    "saturation": 0.263,
+    "detail": 122.835,
     "v1": {
      "luma": true,
      "rms_contrast": false,
@@ -643,7 +643,7 @@
    "title": "head turn t=1.5s",
    "gate": {
     "vis": {
-     "coverage": 0.597,
+     "coverage": 0.596,
      "unoccluded": 1,
      "min": 0.25,
      "pass": true
@@ -668,12 +668,12 @@
     872.6
    ],
    "look": {
-    "luma": 0.411,
-    "rms_contrast": 0.148,
-    "tonal_range": 0.475,
-    "colourfulness": 33.463,
-    "saturation": 0.256,
-    "detail": 124.174,
+    "luma": 0.416,
+    "rms_contrast": 0.144,
+    "tonal_range": 0.459,
+    "colourfulness": 34.155,
+    "saturation": 0.263,
+    "detail": 123.03,
     "v1": {
      "luma": true,
      "rms_contrast": false,
@@ -688,7 +688,7 @@
    "title": "head turn t=1.9s",
    "gate": {
     "vis": {
-     "coverage": 0.596,
+     "coverage": 0.595,
      "unoccluded": 1,
      "min": 0.25,
      "pass": true
@@ -713,12 +713,12 @@
     872.6
    ],
    "look": {
-    "luma": 0.411,
-    "rms_contrast": 0.148,
-    "tonal_range": 0.475,
-    "colourfulness": 33.463,
-    "saturation": 0.256,
-    "detail": 123.892,
+    "luma": 0.416,
+    "rms_contrast": 0.144,
+    "tonal_range": 0.459,
+    "colourfulness": 34.156,
+    "saturation": 0.263,
+    "detail": 122.777,
     "v1": {
      "luma": true,
      "rms_contrast": false,
@@ -733,7 +733,7 @@
    "title": "head turn t=3.2s",
    "gate": {
     "vis": {
-     "coverage": 0.596,
+     "coverage": 0.595,
      "unoccluded": 1,
      "min": 0.25,
      "pass": true
@@ -758,12 +758,12 @@
     872.6
    ],
    "look": {
-    "luma": 0.411,
-    "rms_contrast": 0.148,
-    "tonal_range": 0.475,
-    "colourfulness": 33.463,
-    "saturation": 0.256,
-    "detail": 123.748,
+    "luma": 0.416,
+    "rms_contrast": 0.144,
+    "tonal_range": 0.459,
+    "colourfulness": 34.156,
+    "saturation": 0.263,
+    "detail": 122.715,
     "v1": {
      "luma": true,
      "rms_contrast": false,
@@ -778,7 +778,7 @@
    "title": "chest-up: the vest texture",
    "gate": {
     "vis": {
-     "coverage": 0.508,
+     "coverage": 0.507,
      "unoccluded": 1,
      "min": 0.25,
      "pass": true
@@ -789,9 +789,9 @@
     },
     "dressed": {
      "inFrame": true,
-     "cloth": 11270,
-     "skin": 0,
-     "clothShare": 1,
+     "cloth": 11253,
+     "skin": 18,
+     "clothShare": 0.998,
      "min": 0.7,
      "pass": true
     },
@@ -825,12 +825,12 @@
     782.5
    ],
    "look": {
-    "luma": 0.401,
-    "rms_contrast": 0.161,
-    "tonal_range": 0.545,
-    "colourfulness": 36.078,
-    "saturation": 0.272,
-    "detail": 194.851,
+    "luma": 0.398,
+    "rms_contrast": 0.163,
+    "tonal_range": 0.537,
+    "colourfulness": 37.272,
+    "saturation": 0.297,
+    "detail": 190.799,
     "v1": {
      "luma": true,
      "rms_contrast": false,
@@ -842,7 +842,7 @@
   }
  ],
  "errors": [],
- "loadSeconds": 21.596,
+ "loadSeconds": 21.779,
  "info": {
   "hdri": {
    "id": "kloofendal_48d_partly_cloudy_puresky",
@@ -944,8 +944,8 @@
      "at": 0.6,
      "browY": 0.06,
      "skinPts": 11,
-     "browPts": 3,
-     "widthPx": 4,
+     "browPts": 4,
+     "widthPx": 4.6,
      "lenF": 0.3,
      "cause": "RIG-3b: UV-frame stroke on the stretched forehead UVs, pale albedo + raised normal ridge (sky highlight); never crossed the brow mesh"
     },
@@ -996,20 +996,20 @@
     "solid": {
      "beard": {
       "verts": 20000,
-      "tris": 16292,
-      "hang": 6170
+      "tris": 16180,
+      "hang": 6020
      },
      "moustache": {
       "verts": 810,
       "tris": 1456
      },
      "scalp": {
-      "verts": 522,
-      "tris": 819
+      "verts": 524,
+      "tris": 822
      },
      "cards": {
-      "beard": 322,
-      "scalp": 160
+      "beard": 360,
+      "scalp": 220
      },
      "leaves": {
       "beard": 6,
@@ -1020,7 +1020,7 @@
     },
     "springs": {
      "bones": 5,
-     "verts": 13089,
+     "verts": 13139,
      "chin": 1.418,
      "seg": 0.5,
      "dt": 0.004166666666666667,
