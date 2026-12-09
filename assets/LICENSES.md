@@ -100,14 +100,14 @@ MPFB 2.0.18 (code GPL-3.0, not shipped; its data = CC0 1.0, LICENSE.ASSETS.md); 
 | kind | file | licence | CC0 |
 |---|---|---|---|
 | base mesh + macro targets | `3dobjs` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
-| skin | `skins/old_caucasian_female/old_caucasian_female.mhmat` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
+| skin | `skins/old_caucasian_male/old_caucasian_male.mhmat` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
 | eyes | `eyes/high-poly/high-poly.mhclo` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
 | eyebrows | `eyebrows/eyebrow001/eyebrow001.mhclo` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
 | eyebrows material | `eyebrows/eyebrow001/eyebrow001.mhmat` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
 | eyelashes | `eyelashes/eyelashes02/eyelashes02.mhclo` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
 | eyelashes material | `eyelashes/eyelashes02/eyelashes02.mhmat` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
-| hair | `hair/bob01/bob01.mhclo` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
-| hair material | `hair/bob01/bob01.mhmat` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
+| hair | `hair/short02/short02.mhclo` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
+| hair material | `hair/short02/short02.mhmat` | CC0 1.0 (makehuman_system_assets_cc0 pack) | yes |
 | rig | `rig.default.json` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
 | target faceA | `l-cheek-volume-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
 | target faceA | `r-cheek-volume-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |

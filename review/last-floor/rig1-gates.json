@@ -1,0 +1,398 @@
+{
+ "tiles": [
+  {
+   "id": "T1",
+   "title": "stalk lean 0\u00b0",
+   "gate": {
+    "vis": {
+     "coverage": 0.171,
+     "unoccluded": 1,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.022,
+     "unoccluded": 0.981,
+     "min": 0,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "lean": 0,
+    "tipOffset": 0,
+    "tierTilt": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "cam": [
+    -30,
+    6,
+    760
+   ],
+   "look": {
+    "luma": 0.47,
+    "rms_contrast": 0.111,
+    "tonal_range": 0.373,
+    "colourfulness": 28.329,
+    "saturation": 0.257,
+    "detail": 119.292,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": true
+    },
+    "v1pass": false
+   }
+  },
+  {
+   "id": "T2",
+   "title": "stalk lean 4\u00b0",
+   "gate": {
+    "vis": {
+     "coverage": 0.171,
+     "unoccluded": 0.999,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.022,
+     "unoccluded": 0.981,
+     "min": 0,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "lean": 4,
+    "tipOffset": 83.7,
+    "tierTilt": [
+     4,
+     4,
+     4,
+     4,
+     4
+    ]
+   },
+   "cam": [
+    -30,
+    6,
+    760
+   ],
+   "look": {
+    "luma": 0.472,
+    "rms_contrast": 0.115,
+    "tonal_range": 0.388,
+    "colourfulness": 28.172,
+    "saturation": 0.253,
+    "detail": 122.013,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": true
+    },
+    "v1pass": false
+   }
+  },
+  {
+   "id": "T3",
+   "title": "stalk lean 8\u00b0",
+   "gate": {
+    "vis": {
+     "coverage": 0.173,
+     "unoccluded": 0.999,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.022,
+     "unoccluded": 0.981,
+     "min": 0,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "lean": 8,
+    "tipOffset": 167,
+    "tierTilt": [
+     8,
+     8,
+     8,
+     8,
+     8
+    ]
+   },
+   "cam": [
+    -30,
+    6,
+    760
+   ],
+   "look": {
+    "luma": 0.478,
+    "rms_contrast": 0.123,
+    "tonal_range": 0.408,
+    "colourfulness": 27.744,
+    "saturation": 0.244,
+    "detail": 123.268,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false
+   }
+  },
+  {
+   "id": "T4",
+   "title": "stalk bent under load",
+   "gate": {
+    "vis": {
+     "coverage": 0.172,
+     "unoccluded": 1,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.022,
+     "unoccluded": 0.981,
+     "min": 0,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "bend": true,
+    "tipOffset": 100.1,
+    "tierTilt": [
+     0.1,
+     0.5,
+     2.58,
+     7.3,
+     17.18
+    ]
+   },
+   "cam": [
+    -30,
+    6,
+    760
+   ],
+   "look": {
+    "luma": 0.469,
+    "rms_contrast": 0.113,
+    "tonal_range": 0.376,
+    "colourfulness": 28.26,
+    "saturation": 0.256,
+    "detail": 122.865,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": true
+    },
+    "v1pass": false
+   }
+  },
+  {
+   "id": "T5",
+   "title": "bark + leaf + the hero's hand",
+   "gate": {
+    "vis": {
+     "coverage": 0.734,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "handToBark": 1.16
+   },
+   "cam": [
+    35.6,
+    5.6,
+    -0.2
+   ],
+   "look": {
+    "luma": 0.236,
+    "rms_contrast": 0.186,
+    "tonal_range": 0.671,
+    "colourfulness": 21.877,
+    "saturation": 0.167,
+    "detail": 303.654,
+    "v1": {
+     "luma": false,
+     "rms_contrast": true,
+     "colourfulness": false
+    },
+    "v1pass": false
+   }
+  },
+  {
+   "id": "T6",
+   "title": "face faceA, sun beside the camera",
+   "skipped": "missing: giant",
+   "gate": {
+    "pass": false
+   }
+  },
+  {
+   "id": "T7",
+   "title": "face faceA, sun side / behind",
+   "skipped": "missing: giant",
+   "gate": {
+    "pass": false
+   }
+  },
+  {
+   "id": "T8",
+   "title": "face faceB, sun beside the camera",
+   "skipped": "missing: giant",
+   "gate": {
+    "pass": false
+   }
+  },
+  {
+   "id": "T9",
+   "title": "face faceB, sun side / behind",
+   "skipped": "missing: giant",
+   "gate": {
+    "pass": false
+   }
+  },
+  {
+   "id": "T10",
+   "title": "face faceC, sun beside the camera",
+   "skipped": "missing: giant",
+   "gate": {
+    "pass": false
+   }
+  },
+  {
+   "id": "T11",
+   "title": "face faceC, sun side / behind",
+   "skipped": "missing: giant",
+   "gate": {
+    "pass": false
+   }
+  },
+  {
+   "id": "T12",
+   "title": "open hand holding the hero",
+   "skipped": "missing: giant",
+   "gate": {
+    "pass": false
+   }
+  },
+  {
+   "id": "T13",
+   "title": "the giant hugging the stalk (row 37)",
+   "skipped": "missing: giant",
+   "gate": {
+    "pass": false
+   }
+  },
+  {
+   "id": "T14",
+   "title": "the giant's shadow across a cloud tier",
+   "skipped": "missing: giant",
+   "gate": {
+    "pass": false
+   }
+  }
+ ],
+ "errors": [],
+ "loadSeconds": 3.369,
+ "info": {
+  "hdri": {
+   "id": "kloofendal_48d_partly_cloudy_puresky",
+   "sunU": 0.595,
+   "sunEl": 48,
+   "peak": 58837.3
+  },
+  "city_grass": "leafy_grass",
+  "stalk_bark": "bark_willow_02",
+  "heroHead": {
+   "missing": [],
+   "hair": 14921100234,
+   "hat": 6413944746,
+   "fit": true
+  },
+  "have": {
+   "stalk": true,
+   "hero": true,
+   "giant": false
+  },
+  "sun": {
+   "el": 47.98828125,
+   "I": 3.2,
+   "exposure": 1
+  }
+ },
+ "fixtureErrors": [
+  "giant: assets/creatures/giant/giant.glb: giant: bones missing in the GLB: hand.L, hand.R"
+ ],
+ "titles": {
+  "T1": "stalk lean 0\u00b0",
+  "T2": "stalk lean 4\u00b0",
+  "T3": "stalk lean 8\u00b0",
+  "T4": "stalk bent under load",
+  "T5": "bark + leaf + the hero's hand",
+  "T6": "face faceA, sun beside the camera",
+  "T7": "face faceA, sun side / behind",
+  "T8": "face faceB, sun beside the camera",
+  "T9": "face faceB, sun side / behind",
+  "T10": "face faceC, sun beside the camera",
+  "T11": "face faceC, sun side / behind",
+  "T12": "open hand holding the hero",
+  "T13": "the giant hugging the stalk (row 37)",
+  "T14": "the giant's shadow across a cloud tier"
+ },
+ "rendered": 5,
+ "gatesPass": 5,
+ "look": {
+  "v1Bands": {
+   "luma": [
+    0.38,
+    0.62
+   ],
+   "rms_contrast": [
+    0.17,
+    0.26
+   ],
+   "colourfulness": [
+    28,
+    60
+   ]
+  },
+  "tilesV1Pass": 0,
+  "tilesMeasured": 5
+ }
+}
