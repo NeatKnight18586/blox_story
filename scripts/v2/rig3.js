@@ -1,8 +1,8 @@
-// scripts/v2/rig2.js — RIG-2 look-dev renders (THE LAST FLOOR; engine/fixtures/lastfloor/rig3.html, farm request word `rig2`): the 15 tiles T1–T15 at 540 × 960
-// + the per-tile gates (visibility, clearance, whole-in-frame, the T15 shadow share, the T13/T14 fog gate) + D.png = the RIG-1 hero port (diagnostic, part 0)
+// scripts/v2/rig3.js — RIG-3 look-dev renders (THE LAST FLOOR; engine/fixtures/lastfloor/rig3.html, farm request word `rig3`): the 12 tiles T1–T12 at 540 × 960
+// + the per-tile gates (visibility, clearance, whole-in-frame, the hook-wide stalk width, DRESSED cloth share, the T12 shadow share, the T10/T11 fog gate)
 // + the fixture's asset report (CC0 slots, hero Roblox items, giant GLB). Missing assets are errors naming the id; their tiles are skipped, never faked.
-//   node scripts/v2/rig2.js [--out renders/rig3] [--json review/last-floor/rig3-gates.json] [--only T1,T6] [--w 540 --h 960]
-// then: python3 scripts/v2/rig2-sheet.py (sheet ≤ 1600 px + lookmetrics per tile + the gate verdicts)
+//   node scripts/v2/rig3.js [--out renders/rig3] [--json review/last-floor/rig3-gates.json] [--only T1,T6] [--w 540 --h 960]   (RIG3_DEV=1: local smoke test)
+// then: python3 scripts/v2/rig3-sheet.py --v1 guide (sheet ≤ 1600 px + lookmetrics per tile as a GUIDE + the gate verdicts)
 import {writeFileSync, mkdirSync} from 'node:fs';
 import {launch} from './browser.js';
 import {startServer} from './server.js';
@@ -21,7 +21,6 @@ try {
     const r = await page.evaluate(([id, w, h]) => { try { return window.__rig3.render(id, w, h); } catch (e) { return {id, error: e.message + ' ' + (e.stack ?? '').split('\n')[1]}; } }, [id, W, H]);
     if (r.png) { writeFileSync(`${OUT}/${id}.png`, Buffer.from(r.png.split(',')[1], 'base64')); delete r.png; }
     rep.tiles.push(r); console.log(id, r.error ? 'ERROR ' + r.error : r.skipped ? 'SKIPPED ' + r.skipped : (r.gate.pass ? 'gate PASS ' : 'gate FAIL ') + JSON.stringify({gate: r.gate, extra: r.extra})); }
-  if (!ONLY || ONLY.split(',').includes('D')) { const png = await page.evaluate(([w, h]) => window.__rig3.renderPort(w, h), [W, H]); if (png) { writeFileSync(`${OUT}/D.png`, Buffer.from(png.split(',')[1], 'base64')); console.log('D (RIG-1 hero port, diagnostic) rendered'); } }
   rep.errors = perr.slice(0, 20);
 } finally { await browser.close(); await server.close(); }
 rep.rendered = rep.tiles.filter(t => !t.error && !t.skipped).length; rep.gatesPass = rep.tiles.filter(t => t.gate?.pass).length;

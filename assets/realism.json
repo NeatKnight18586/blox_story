@@ -162,6 +162,7 @@
       ],
       "search": "fabric"
     },
+    "lastfloor_meadow": {"candidates": ["aerial_grass_rock", "leafy_grass", "grass_path_2"], "search": "grass", "_doc": "RIG-3 meadow at the Roots (parts/meadow.js): the ground under the grass clumps, tinted meadow green"},
     "stalk_bark": {"candidates": ["bark_willow_02", "bark_brown_02", "bark_brown_01", "bark_willow", "pine_bark"], "search": "bark", "_doc": "RIG-1 beanstalk bark (parts/beanstalk.js STALK.bark.slot), tinted green-brown by the material colour"},
     "ship_iron": {
       "candidates": [

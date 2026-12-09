@@ -47,6 +47,7 @@ export const GIANT_V3 = {...GIANT_V2, variants: ['faceA', 'faceB', 'faceC'],
   outfit: {...GIANT_V2.outfit, v3: true, leather: '#4e331f', leatherDark: '#33210f', patch: ['#6e4a2a', '#3f2a18', '#7d5a38', '#2f2014'], stitch: '#cdbb8e', linen: '#c9bc9e', trousers: '#4d4236',
     smooth: 16, vestW: 1.12, ease: .004, thick: .011},
   face: {...GIANT_V2.face, scar: {from: [.2, .36], to: [.6, -.34], w: .065, alpha: .75}},
+  fog: {...GIANT_V2.fog, alpha: .32, size: [.06, .14], anchors: [['wrist.R', 20, .08], ['lowerarm02.R', 10, .07], ['wrist.L', 14, .08], ['lowerarm02.L', 8, .07], ['spine03', 8, .14], ['pelvis.L', 4, .12], ['pelvis.R', 4, .12]]},   // RIG-3: the fog round the hand reads (still soft: the fog gate holds)
   poses: {...GIANT_V2.poses, hugWide: {left: {hand: [.11, .6, .25], curl: 60}, right: {hand: [-.11, .61, .25], curl: 60}}},
 };
 
