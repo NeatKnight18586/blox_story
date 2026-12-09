@@ -46,7 +46,7 @@ const stage = new T.Group(); scene.add(stage); const actors = new Map(), cur = {
 const STONE = new T.MeshStandardMaterial({color: '#b9b6ae', roughness: .86, metalness: 0}); STONE.name = 'marble-statue';
 function mergeByMaterial(root) {   // 30k+ parts -> one mesh per material (as-is geometry, one draw call per material)
   root.updateMatrixWorld(true); const by = new Map(), drop = [];
-  root.traverse(o => { if (!o.isMesh) return; const g = o.geometry.clone().applyMatrix4(o.matrixWorld); for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(k)) g.deleteAttribute(k); if (!g.attributes.uv) g.setAttribute('uv', new T.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2));
+  root.traverse(o => { if (!o.isMesh) return; let g = o.geometry.clone().applyMatrix4(o.matrixWorld); for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(k)) g.deleteAttribute(k); if (!g.attributes.uv) g.setAttribute('uv', new T.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2));
     if (!g.attributes.normal) g.computeVertexNormals(); if (g.index) g = g.toNonIndexed?.() ?? g; (by.get(o.material) ?? by.set(o.material, []).get(o.material)).push(g); drop.push(o); });
   for (const o of drop) o.parent?.remove(o); let n = 0;
   for (const [mat, gs] of by) { const m = new T.Mesh(mergeGeometries(gs.map(g => (g.index ? g.toNonIndexed() : g)), false), mat); m.castShadow = m.receiveShadow = true; root.add(m); n += gs.length; }

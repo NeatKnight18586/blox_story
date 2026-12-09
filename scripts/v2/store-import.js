@@ -150,7 +150,7 @@ export async function storeFetch(M, report, H) {
     let roots; try { roots = H.parseRoots(bytes); } catch (e) { rows.push({...mdl, ok: false, why: 'parse: ' + e.message}); continue; }
     const {roots: clean, dropped} = stripTree(roots, S.dropClasses), det = await H.details(mdl.id);
     const ctx = {store: S, meshOf: H.meshOf, texture: H.texture, bake: H.bake, digestParts: async (parts, frame, o) => { const it = await H.bakeParts(parts, frame, o); if (it.ok) H.writeJson(`items/${it.key}.json`, it.item); return it; }};
-    let d; try { d = await digestCharacter(mdl.id, clean, ctx); } catch (e) { rows.push({...mdl, ok: false, why: 'digest error: ' + String(e.message).slice(0, 200)}); continue; }   // GREEK-2: one bad model never takes the others down (named, hard FAIL)
+    let d; try { d = await digestCharacter(mdl.id, clean, ctx); } catch (e) { rows.push({...mdl, ok: false, why: 'digest error: ' + String(e.stack ?? e.message).replace(/\n\s*/g, ' | ').slice(0, 420)}); continue; }   // GREEK-2: one bad model never takes the others down (named, hard FAIL)
     Object.assign(d, {v: STORE_V, n: mdl.n, role: mdl.role, storeName: det?.name ?? mdl.name ?? d.name, creator: det?.creator ?? null, dropped, scriptsImported: 0});
     if (mdl.check === 'no-injury') { const names = []; const w = l => l.forEach(x => { names.push(nameOf(x)); w(x.children); }); w(clean); names.push(det?.name ?? '', det?.desc ?? '');
       d.injury = injuryHits(names, S.injuryWords); d.poolOk = false; d.poolWhy = d.injury.length ? 'blood / injury words: ' + d.injury.join('; ') : 'owner checks it AS-IS on sources.png first (kept out of the crew pool)'; }

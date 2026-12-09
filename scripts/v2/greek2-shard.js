@@ -27,7 +27,7 @@ for (const t of mine) {
   if (t.hard) { rec.error = 'asset_loaded FAIL ' + t.hard; console.log(t.key, rec.error); continue; }
   try { const p = await open(), rep = await p.evaluate(s => window.__g.build(s), t.spec); rec.build = rep; rec.info = await p.evaluate(() => window.__g.info());
     if (rep.errors?.length) { rec.error = 'asset_loaded FAIL ' + rep.errors.join('; '); console.log(t.key, rec.error); continue; }
-    for (const v of t.views) { const [w, h] = t.spec.mode === 'set' ? [640, 400] : [480, 640], tag = `${t.key}_${v}`, r = await p.evaluate(([v, w, h]) => window.__g.view(v, w, h), [v, w, h]);
+    for (const v of t.views) { const [w, h] = t.spec.mode === 'set' ? [640, 400] : [520, 520], tag = `${t.key}_${v}`, r = await p.evaluate(([v, w, h]) => window.__g.view(v, w, h), [v, w, h]);
       writeFileSync(`${out}/${tag}.png`, b64(r.png)); rec.views[v] = {file: `${tag}.png`, gate: r.gate, tried: r.tried, chosen: r.chosen, label: r.label, cam: r.cam};
       console.log(tag, r.gate.pass ? 'GATE PASS' : 'GATE FAIL', JSON.stringify({covered: r.gate.covered, unocc: r.gate.subject.unoccluded, hero: r.gate.hero.unoccluded, clear: r.gate.clearance, tried: r.tried})); }
   } catch (e) { rec.error = String(e.message ?? e).slice(0, 500); console.log(t.key, 'ERROR', rec.error); }
