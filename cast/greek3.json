@@ -238,7 +238,7 @@
   {
    "key": "MA",
    "n": 3,
-   "label": "Mae M-A sky blue, long hair + headband",
+   "label": "Mae M-A sky blue, brown updo",
    "ok": true,
    "entry": {
     "kit": "store6",
@@ -257,8 +257,8 @@
      "from": 1058144111
     },
     "hair": {
-     "id": "s823024702_2",
-     "name": "LongHairHeadBand"
+     "id": "s1058144111_1",
+     "name": "Americasweetheart"
     },
     "hat": null,
     "extras": [],
@@ -308,19 +308,89 @@
     "torsoBase": "#5BB4E5",
     "legBase": "#5BB4E5"
    },
-   "name": "Mae"
+   "name": "Mae",
+   "hairCheck": true
   },
   {
    "key": "MB",
    "n": 4,
-   "label": "Mae M-B teal, locs",
-   "ok": false,
-   "why": "asset_loaded FAIL not digested: hair 132414102328938"
+   "label": "Mae M-B teal, white long hair",
+   "ok": true,
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "adult_m",
+     "scale": 1,
+     "face": "happy",
+     "faceStyle": "v6",
+     "hair": null,
+     "skin": "#E3B9A2"
+    },
+    "body": {
+     "from": 1058144111
+    },
+    "hair": {
+     "id": "126795757748952",
+     "name": "WHITE"
+    },
+    "hat": null,
+    "extras": [],
+    "bodyAcc": [],
+    "weapons": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "happy"
+     ],
+     "lifts": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    },
+    "source": 1058144111,
+    "torsoBase": "#1FA79A",
+    "legBase": "#1FA79A"
+   },
+   "name": "Mae",
+   "hairCheck": true
   },
   {
    "key": "MC",
    "n": 5,
-   "label": "Mae M-C lilac, long hair + pearl wreath",
+   "label": "Mae M-C lilac, brown updo + pearl wreath",
    "ok": true,
    "entry": {
     "kit": "store6",
@@ -339,8 +409,8 @@
      "from": 1058144111
     },
     "hair": {
-     "id": "s823024702_2",
-     "name": "LongHairHeadBand"
+     "id": "s1058144111_1",
+     "name": "Americasweetheart"
     },
     "hat": {
      "id": "71044758701924",
@@ -395,28 +465,241 @@
     "torsoBase": "#B18CE0",
     "legBase": "#B18CE0"
    },
-   "name": "Mae"
+   "name": "Mae",
+   "hairCheck": true
   },
   {
    "key": "OA",
    "n": 6,
-   "label": "Mom-A cream dress (G206 templates), Zeus-style hair",
-   "ok": false,
-   "why": "asset_loaded FAIL not digested: hair 75222819709981"
+   "label": "Mom-A cream dress (G206 templates), white bushy hair",
+   "ok": true,
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "adult_m",
+     "scale": 1.05,
+     "face": "neutral",
+     "faceStyle": "v6",
+     "hair": null,
+     "skin": "#E3B9A2"
+    },
+    "body": {
+     "from": 1058144111
+    },
+    "hair": {
+     "id": "s2683482724_2",
+     "name": "BushyLong"
+    },
+    "hat": null,
+    "extras": [],
+    "bodyAcc": [],
+    "weapons": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "neutral"
+     ],
+     "lifts": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    },
+    "source": 1058144111,
+    "shirt": 164852044,
+    "pants": 429244941
+   },
+   "name": "Mom",
+   "hairCheck": true
   },
   {
    "key": "OB",
    "n": 7,
-   "label": "Mom-B warm taupe tunic, silver-leaf hair",
-   "ok": false,
-   "why": "asset_loaded FAIL not digested: hair 126529591294612"
+   "label": "Mom-B warm taupe tunic, brown updo",
+   "ok": true,
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "adult_m",
+     "scale": 1.05,
+     "face": "neutral",
+     "faceStyle": "v6",
+     "hair": null,
+     "skin": "#F1C7A5"
+    },
+    "body": {
+     "from": 823024702
+    },
+    "hair": {
+     "id": "s1058144111_1",
+     "name": "Americasweetheart"
+    },
+    "hat": null,
+    "extras": [],
+    "bodyAcc": [],
+    "weapons": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "neutral"
+     ],
+     "lifts": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    },
+    "source": 823024702,
+    "torsoBase": "#B7A99A",
+    "legBase": "#B7A99A"
+   },
+   "name": "Mom",
+   "hairCheck": true
   },
   {
    "key": "ZEUS",
    "n": 8,
    "label": "Zeus 2683482724 (control)",
-   "ok": false,
-   "why": "asset_loaded FAIL zeus: accessory LaurelLeaves has no handle"
+   "ok": true,
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "adult_m",
+     "scale": 1,
+     "face": "neutral",
+     "faceStyle": "v6",
+     "hair": null,
+     "skin": "#eab892"
+    },
+    "body": {
+     "from": 2683482724
+    },
+    "hair": {
+     "id": "s2683482724_2",
+     "name": "Hair_BushyLong"
+    },
+    "hat": null,
+    "extras": [],
+    "bodyAcc": [
+     {
+      "key": "s2683482724_1",
+      "part": "torso",
+      "name": "MeshPart"
+     }
+    ],
+    "weapons": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "neutral"
+     ],
+     "lifts": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    },
+    "source": 2683482724,
+    "shirt": 1692326862,
+    "pants": 769905203
+   },
+   "knownDrop": "LaurelLeaves (no Handle in the model, as in GREEK-2)"
   },
   {
    "key": "MINO",
@@ -461,8 +744,8 @@
      "from": 77566837
     },
     "hair": {
-     "id": "126795757748952",
-     "name": "WHITE"
+     "id": "s2683482724_2",
+     "name": "BushyLong"
     },
     "hat": null,
     "extras": [],
@@ -512,7 +795,8 @@
     "torsoBase": "#A9B8A2",
     "legBase": "#A9B8A2"
    },
-   "name": "T1"
+   "name": "T1",
+   "hairCheck": true
   },
   {
    "key": "T2",
@@ -535,10 +819,7 @@
     "body": {
      "from": 1058144111
     },
-    "hair": {
-     "id": "s2683482724_2",
-     "name": "BushyLong"
-    },
+    "hair": null,
     "hat": {
      "id": "118243975317446",
      "name": "SILVERW",
@@ -592,21 +873,167 @@
     "shirt": 164852044,
     "pants": 429244941
    },
-   "name": "T2"
+   "name": "T2",
+   "hairCheck": false
   },
   {
    "key": "T3",
    "n": 13,
    "label": "Townsfolk T3",
-   "ok": false,
-   "why": "asset_loaded FAIL not digested: hair 126529591294612"
+   "ok": true,
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "adult_m",
+     "scale": 1,
+     "face": "neutral",
+     "faceStyle": "v6",
+     "hair": null,
+     "skin": "#FBDCC0"
+    },
+    "body": {
+     "from": 823024702
+    },
+    "hair": null,
+    "hat": {
+     "id": "85499110609748",
+     "name": "PEARL2",
+     "scale": 1,
+     "lift": 0
+    },
+    "extras": [],
+    "bodyAcc": [],
+    "weapons": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "neutral"
+     ],
+     "lifts": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    },
+    "source": 823024702,
+    "torsoBase": "#B3B58A",
+    "legBase": "#B3B58A"
+   },
+   "name": "T3",
+   "hairCheck": false
   },
   {
    "key": "T4",
    "n": 14,
    "label": "Townsfolk T4",
-   "ok": false,
-   "why": "asset_loaded FAIL not digested: hair 75222819709981"
+   "ok": true,
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "adult_m",
+     "scale": 1,
+     "face": "neutral",
+     "faceStyle": "v6",
+     "hair": null,
+     "skin": "#F1C7A5"
+    },
+    "body": {
+     "from": 77566837
+    },
+    "hair": {
+     "id": "s2683482724_2",
+     "name": "BushyLong"
+    },
+    "hat": {
+     "id": "71044758701924",
+     "name": "PEARLW",
+     "scale": 1,
+     "lift": 0
+    },
+    "extras": [],
+    "bodyAcc": [],
+    "weapons": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "neutral"
+     ],
+     "lifts": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    },
+    "source": 77566837,
+    "torsoBase": "#E8DFC8",
+    "legBase": "#E8DFC8"
+   },
+   "name": "T4",
+   "hairCheck": true
   },
   {
    "key": "T5",
@@ -631,8 +1058,8 @@
     },
     "hair": null,
     "hat": {
-     "id": "85499110609748",
-     "name": "PEARL2",
+     "id": "74764038491083",
+     "name": "GOLD",
      "scale": 1,
      "lift": 0
     },
@@ -683,14 +1110,81 @@
     "torsoBase": "#A9A3B8",
     "legBase": "#A9A3B8"
    },
-   "name": "T5"
+   "name": "T5",
+   "hairCheck": false
   },
   {
    "key": "T6",
    "n": 16,
    "label": "Townsfolk T6",
-   "ok": false,
-   "why": "asset_loaded FAIL not digested: hat 79676148252560"
+   "ok": true,
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "adult_m",
+     "scale": 1,
+     "face": "neutral",
+     "faceStyle": "v6",
+     "hair": null,
+     "skin": "#E3B9A2"
+    },
+    "body": {
+     "from": 823024702
+    },
+    "hair": null,
+    "hat": null,
+    "extras": [],
+    "bodyAcc": [],
+    "weapons": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "neutral"
+     ],
+     "lifts": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    },
+    "source": 823024702,
+    "torsoBase": "#D6C7A6",
+    "legBase": "#D6C7A6"
+   },
+   "name": "T6",
+   "hairCheck": false
   }
  ]
 }

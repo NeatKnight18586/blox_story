@@ -3,24 +3,7 @@ sheet greek3-cast-1.png (1600, 888)
 sheet greek3-cast-2.png (1600, 888)
 sheet greek3-cast-3.png (1600, 888)
 sheet greek3-cast-4.png (1600, 888)
-tiles 16 fails 16
-FAIL
-  MB Mae M-B teal, locs: asset_loaded FAIL asset_loaded FAIL not digested: hair 132414102328938
-  OA Mom-A cream dress (G206 templates), Zeus-style hair: asset_loaded FAIL asset_loaded FAIL not digested: hair 75222819709981
-  OB Mom-B warm taupe tunic, silver-leaf hair: asset_loaded FAIL asset_loaded FAIL not digested: hair 126529591294612
-  ZEUS Zeus 2683482724 (control): asset_loaded FAIL asset_loaded FAIL zeus: accessory LaurelLeaves has no handle
-  MINO Minotaur 303180922 (axe off): FAIL MINO: no part matched /axe|blade|weapon|hammer|club|mace|spear|sword/i (axe not identified, see partNames)
-  T3 Townsfolk T3: asset_loaded FAIL asset_loaded FAIL not digested: hair 126529591294612
-  T4 Townsfolk T4: asset_loaded FAIL asset_loaded FAIL not digested: hair 75222819709981
-  T6 Townsfolk T6: asset_loaded FAIL asset_loaded FAIL not digested: hat 79676148252560
-  MB Mae M-B teal, locs: asset_loaded FAIL asset_loaded FAIL not digested: hair 132414102328938
-  OA Mom-A cream dress (G206 templates), Zeus-style hair: asset_loaded FAIL asset_loaded FAIL not digested: hair 75222819709981
-  OB Mom-B warm taupe tunic, silver-leaf hair: asset_loaded FAIL asset_loaded FAIL not digested: hair 126529591294612
-  ZEUS Zeus 2683482724 (control): asset_loaded FAIL asset_loaded FAIL zeus: accessory LaurelLeaves has no handle
-  MINO Minotaur 303180922 (axe off): FAIL MINO: no part matched /axe|blade|weapon|hammer|club|mace|spear|sword/i (axe not identified, see partNames)
-  T3 Townsfolk T3: asset_loaded FAIL asset_loaded FAIL not digested: hair 126529591294612
-  T4 Townsfolk T4: asset_loaded FAIL asset_loaded FAIL not digested: hair 75222819709981
-  T6 Townsfolk T6: asset_loaded FAIL asset_loaded FAIL not digested: hat 79676148252560
+tiles 16 fails 0
 # tests 16
 # suites 0
 # pass 16
@@ -28,5 +11,5 @@ FAIL
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 236.238732
+# duration_ms 139.267476
 PASS no Roblox files tracked (D6)

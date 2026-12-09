@@ -8,32 +8,28 @@ greek3 #4 2683482724 OK  Zeus (OWNER = G90) | R6 parts 8 | store6 (r6genuine) | 
 greek3 #5 303180922 OK  Minotaur (OWNER) | none parts 232 | roblox prop digest AS-IS | scripts stripped {"Script":0}
 greek3 #6 100153507472972 OK  Pet snake G292 | none parts 52 | roblox prop digest AS-IS | scripts stripped {"Script":3}
 greek3 #a1 12476783909 OK  Medusa Snake Wig (G2, owner pick) | - parts - | catalog accessory digest | scripts stripped {}
-greek3 #a2 132414102328938 FAIL Herm Locs (G112) | - parts - | catalog accessory digest | scripts stripped {} - mesh 71828047824480 missing
-greek3 #a3 126529591294612 FAIL Silver Leaf Greek God Hair (G70) | - parts - | catalog accessory digest | scripts stripped {} - mesh 78740151889531 missing
 greek3 #a4 126795757748952 OK  Greek Mythology God Hair White (G73) | - parts - | catalog accessory digest | scripts stripped {}
-greek3 #a5 75222819709981 FAIL Zeus Hair (G63) | - parts - | catalog accessory digest | scripts stripped {} - mesh 115513912159478 missing
 greek3 #a6 74764038491083 OK  Gold Laurel Wreath (G190) | - parts - | catalog accessory digest | scripts stripped {}
 greek3 #a7 118243975317446 OK  Silver Laurel Wreath (G191) | - parts - | catalog accessory digest | scripts stripped {}
 greek3 #a8 71044758701924 OK  Laurel Wreath Leaves in White with Pearls (G194) | - parts - | catalog accessory digest | scripts stripped {}
 greek3 #a9 85499110609748 OK  Laurel Wreath Leaves with Pearls (G195) | - parts - | catalog accessory digest | scripts stripped {}
-greek3 #a10 79676148252560 FAIL Ancient Greek Royal Diadem (G160) | - parts - | catalog accessory digest | scripts stripped {} - mesh 92443768849501 missing
-FAIL asset_loaded greek2, missing: hair 132414102328938 (mesh 71828047824480 missing); hair 126529591294612 (mesh 78740151889531 missing); hair 75222819709981 (mesh 115513912159478 missing); hat 79676148252560 (mesh 92443768849501 missing)
-items 85 / 85 ok; routes {"key":62,"undefined":4}
+PASS asset_loaded greek2 12 items
+items 85 / 85 ok; routes {"key":54}
 greek3 MED1 OK  Medusa 1x
 greek3 MED2 OK  Medusa 2.5x
-greek3 MA OK  Mae M-A sky blue, long hair + headband
-greek3 MB FAIL Mae M-B teal, locs - asset_loaded FAIL not digested: hair 132414102328938
-greek3 MC OK  Mae M-C lilac, long hair + pearl wreath
-greek3 OA FAIL Mom-A cream dress (G206 templates), Zeus-style hair - asset_loaded FAIL not digested: hair 75222819709981
-greek3 OB FAIL Mom-B warm taupe tunic, silver-leaf hair - asset_loaded FAIL not digested: hair 126529591294612
-greek3 ZEUS FAIL Zeus 2683482724 (control) - asset_loaded FAIL zeus: accessory LaurelLeaves has no handle
+greek3 MA OK  Mae M-A sky blue, brown updo
+greek3 MB OK  Mae M-B teal, white long hair
+greek3 MC OK  Mae M-C lilac, brown updo + pearl wreath
+greek3 OA OK  Mom-A cream dress (G206 templates), white bushy hair
+greek3 OB OK  Mom-B warm taupe tunic, brown updo
+greek3 ZEUS OK  Zeus 2683482724 (control)
 greek3 MINO OK  Minotaur 303180922 (axe off)
 greek3 PET OK  Pet snake G292 (cat size)
 greek3 T1 OK  Townsfolk T1
 greek3 T2 OK  Townsfolk T2
-greek3 T3 FAIL Townsfolk T3 - asset_loaded FAIL not digested: hair 126529591294612
-greek3 T4 FAIL Townsfolk T4 - asset_loaded FAIL not digested: hair 75222819709981
+greek3 T3 OK  Townsfolk T3
+greek3 T4 OK  Townsfolk T4
 greek3 T5 OK  Townsfolk T5
-greek3 T6 FAIL Townsfolk T6 - asset_loaded FAIL not digested: hat 79676148252560
-greek3 entries: 9/16 ok; not ok: MB, OA, OB, ZEUS, T3, T4, T6
+greek3 T6 OK  Townsfolk T6
+greek3 entries: 16/16 ok; not ok: none
 PASS no_scripts_imported 11 digests 

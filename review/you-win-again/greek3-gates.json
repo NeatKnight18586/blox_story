@@ -297,13 +297,13 @@
   },
   "MINO": {
    "label": "Minotaur 303180922 (axe off)",
-   "error": "FAIL MINO: no part matched /axe|blade|weapon|hammer|club|mace|spear|sword/i (axe not identified, see partNames)",
+   "error": null,
    "hair": null,
    "fit": null,
    "size": [
-    14.76,
+    14.24,
     21.69,
-    20.09
+    18.11
    ],
    "heroSize": [
     4,
@@ -312,29 +312,127 @@
    ],
    "hidden": null,
    "partNames": {
-    "MINO": [
-     [
-      "Part",
-      179
+    "MINO": {
+     "names": [
+      [
+       "Part",
+       179
+      ],
+      [
+       "Handle",
+       36
+      ],
+      [
+       "Union",
+       17
+      ]
      ],
-     [
-      "Handle",
-      36
+     "census": [
+      [
+       "#5a4c42",
+       91
+      ],
+      [
+       "#564236",
+       53
+      ],
+      [
+       "#635f62 grey",
+       34
+      ],
+      [
+       "#6a3909",
+       21
+      ],
+      [
+       "#f8f8f8 grey",
+       8
+      ],
+      [
+       "#a3a2a5 grey",
+       6
+      ],
+      [
+       "#69665c grey",
+       6
+      ],
+      [
+       "#1b2a35",
+       4
+      ],
+      [
+       "#edeaea grey",
+       2
+      ],
+      [
+       "#ff0000",
+       2
+      ],
+      [
+       "#9fa1ac grey",
+       2
+      ],
+      [
+       "#5b5d69 grey",
+       2
+      ],
+      [
+       "#ffffff map",
+       1
+      ]
      ],
-     [
-      "Union",
-      17
+     "hidden": 38,
+     "of": 232,
+     "why": [
+      "grey #edeaea y0.77",
+      "grey #edeaea y0.77",
+      "grey #635f62 y0.76",
+      "grey #635f62 y0.47",
+      "grey #635f62 y0.47",
+      "grey #5b5d69 y0.50",
+      "grey #635f62 y0.47",
+      "grey #635f62 y0.48",
+      "grey #5b5d69 y0.50",
+      "grey #635f62 y0.48",
+      "grey #635f62 y0.43",
+      "grey #635f62 y0.44",
+      "grey #635f62 y0.41",
+      "grey #a3a2a5 y0.39",
+      "grey #a3a2a5 y0.34",
+      "grey #635f62 y0.42",
+      "grey #635f62 y0.48",
+      "grey #a3a2a5 y0.30",
+      "grey #635f62 y0.42",
+      "grey #a3a2a5 y0.40",
+      "grey #635f62 y0.37",
+      "grey #635f62 y0.43",
+      "grey #635f62 y0.42",
+      "grey #a3a2a5 y0.42",
+      "grey #635f62 y0.38",
+      "grey #a3a2a5 y0.49",
+      "grey #635f62 y0.51",
+      "grey #635f62 y0.33",
+      "grey #635f62 y0.42",
+      "grey #69665c y0.35",
+      "grey #69665c y0.30",
+      "grey #635f62 y0.17",
+      "grey #635f62 y0.17",
+      "grey #69665c y0.38",
+      "grey #69665c y0.30",
+      "grey #69665c y0.35",
+      "grey #635f62 y0.17",
+      "grey #69665c y0.38"
      ]
-    ]
+    }
    },
    "item": {
     "ok": true,
     "parts": 232,
     "merged": 0,
     "size": [
-     14.8,
+     14.2,
      21.7,
-     20.1
+     18.1
     ],
     "tris": 59488
    },
@@ -343,21 +441,21 @@
      "gate": {
       "pass": true,
       "rule": "pair",
-      "covered": 0.5203,
+      "covered": 0.5013,
       "subject": {
-       "silhouette": 0.186,
-       "bbox": 0.3791,
+       "silhouette": 0.1402,
+       "bbox": 0.3626,
        "unoccluded": 1,
-       "pixels": 50285
+       "pixels": 37902
       },
       "hero": {
-       "bbox": 0.028,
+       "bbox": 0.0282,
        "unoccluded": 1,
-       "heightFrac": 0.202,
-       "pixels": 4645
+       "heightFrac": 0.204,
+       "pixels": 4766
       },
-      "clearance": 16.84,
-      "setShare": 0.186,
+      "clearance": 16.77,
+      "setShare": 0.1402,
       "frameShare": 0.715
      },
      "tried": 1,
@@ -367,21 +465,21 @@
      "gate": {
       "pass": true,
       "rule": "pair",
-      "covered": 0.5009,
+      "covered": 0.5049,
       "subject": {
-       "silhouette": 0.275,
-       "bbox": 0.4564,
+       "silhouette": 0.2702,
+       "bbox": 0.4495,
        "unoccluded": 1,
-       "pixels": 74357
+       "pixels": 73060
       },
       "hero": {
-       "bbox": 0.0205,
+       "bbox": 0.0207,
        "unoccluded": 1,
-       "heightFrac": 0.19,
-       "pixels": 3565
+       "heightFrac": 0.192,
+       "pixels": 3667
       },
-      "clearance": 16.84,
-      "setShare": 0.275,
+      "clearance": 16.77,
+      "setShare": 0.2702,
       "frameShare": 0.726
      },
      "tried": 1,
@@ -784,9 +882,24 @@
    }
   },
   "MA": {
-   "label": "Mae M-A sky blue, long hair + headband",
+   "label": "Mae M-A sky blue, brown updo",
    "error": null,
-   "hair": null,
+   "hair": {
+    "headW": 1.19,
+    "headH": 1.2,
+    "hairW": 1.79,
+    "hairD": 1.77,
+    "hairH": 3.08,
+    "widthRatio": 1.51,
+    "widthBefore": 1.51,
+    "scaledBy": 1,
+    "bottomBelowHeadTop": 2.85,
+    "centreOffsetX": 0,
+    "centreOffsetZ": -0.12,
+    "tris": 1832,
+    "onHead": true,
+    "widthOk": true
+   },
    "fit": {
     "pass": true,
     "faces": [
@@ -811,7 +924,7 @@
       810
      ]
     ],
-    "hairFront": 0,
+    "hairFront": 24,
     "hidden": {
      "brow": [
       0,
@@ -836,8 +949,8 @@
    },
    "size": [
     4,
-    5.5,
-    1.42
+    5.44,
+    1.77
    ],
    "heroSize": [
     4,
@@ -851,7 +964,7 @@
     "rep": {
      "assets": {
       "need": [
-       "hair:s823024702_2",
+       "hair:s1058144111_1",
        "body:store:1058144111"
       ],
       "missing": [],
@@ -959,7 +1072,7 @@
         810
        ]
       ],
-      "hairFront": 0,
+      "hairFront": 24,
       "hidden": {
        "brow": [
         0,
@@ -981,6 +1094,22 @@
        ]
       },
       "seat": null
+     },
+     "hair": {
+      "headW": 1.19,
+      "headH": 1.2,
+      "hairW": 1.79,
+      "hairD": 1.77,
+      "hairH": 3.08,
+      "widthRatio": 1.51,
+      "widthBefore": 1.51,
+      "scaledBy": 1,
+      "bottomBelowHeadTop": 2.85,
+      "centreOffsetX": 0,
+      "centreOffsetZ": -0.12,
+      "tris": 1832,
+      "onHead": true,
+      "widthOk": true
      }
     }
    },
@@ -991,19 +1120,19 @@
       "rule": "pair",
       "covered": 0.3045,
       "subject": {
-       "silhouette": 0.0822,
-       "bbox": 0.1298,
+       "silhouette": 0.0842,
+       "bbox": 0.1286,
        "unoccluded": 1,
-       "pixels": 22230
+       "pixels": 22774
       },
       "hero": {
        "bbox": 0.1417,
        "unoccluded": 1,
        "heightFrac": 0.458,
-       "pixels": 23694
+       "pixels": 23689
       },
       "clearance": 5.79,
-      "setShare": 0.0822,
+      "setShare": 0.0842,
       "frameShare": 0.697
      },
      "tried": 1,
@@ -1013,21 +1142,21 @@
      "gate": {
       "pass": true,
       "rule": "pair",
-      "covered": 0.2719,
+      "covered": 0.2729,
       "subject": {
-       "silhouette": 0.0907,
-       "bbox": 0.1399,
+       "silhouette": 0.0927,
+       "bbox": 0.1391,
        "unoccluded": 1,
-       "pixels": 24519
+       "pixels": 25057
       },
       "hero": {
        "bbox": 0.1118,
        "unoccluded": 0.977,
        "heightFrac": 0.44,
-       "pixels": 19039
+       "pixels": 19030
       },
       "clearance": 5.79,
-      "setShare": 0.0907,
+      "setShare": 0.0927,
       "frameShare": 0.697
      },
      "tried": 1,
@@ -1048,7 +1177,22 @@
   "T1": {
    "label": "Townsfolk T1",
    "error": null,
-   "hair": null,
+   "hair": {
+    "headW": 1.19,
+    "headH": 1.2,
+    "hairW": 2.02,
+    "hairD": 1.79,
+    "hairH": 2.74,
+    "widthRatio": 1.71,
+    "widthBefore": 1.71,
+    "scaledBy": 1,
+    "bottomBelowHeadTop": 2.54,
+    "centreOffsetX": -0.01,
+    "centreOffsetZ": -0.23,
+    "tris": 2016,
+    "onHead": true,
+    "widthOk": true
+   },
    "fit": {
     "pass": true,
     "faces": [
@@ -1098,8 +1242,8 @@
    },
    "size": [
     4,
-    5.59,
-    1.51
+    5.4,
+    1.79
    ],
    "heroSize": [
     4,
@@ -1113,7 +1257,7 @@
     "rep": {
      "assets": {
       "need": [
-       "hair:126795757748952",
+       "hair:s2683482724_2",
        "body:store:77566837"
       ],
       "missing": [],
@@ -1243,6 +1387,315 @@
        ]
       },
       "seat": null
+     },
+     "hair": {
+      "headW": 1.19,
+      "headH": 1.2,
+      "hairW": 2.02,
+      "hairD": 1.79,
+      "hairH": 2.74,
+      "widthRatio": 1.71,
+      "widthBefore": 1.71,
+      "scaledBy": 1,
+      "bottomBelowHeadTop": 2.54,
+      "centreOffsetX": -0.01,
+      "centreOffsetZ": -0.23,
+      "tris": 2016,
+      "onHead": true,
+      "widthOk": true
+     }
+    }
+   },
+   "views": {
+    "front": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.3058,
+      "subject": {
+       "silhouette": 0.0848,
+       "bbox": 0.128,
+       "unoccluded": 1,
+       "pixels": 22937
+      },
+      "hero": {
+       "bbox": 0.1423,
+       "unoccluded": 1,
+       "heightFrac": 0.46,
+       "pixels": 23829
+      },
+      "clearance": 5.79,
+      "setShare": 0.0848,
+      "frameShare": 0.697
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12"
+    },
+    "q34": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.2729,
+      "subject": {
+       "silhouette": 0.0928,
+       "bbox": 0.1379,
+       "unoccluded": 1,
+       "pixels": 25090
+      },
+      "hero": {
+       "bbox": 0.1123,
+       "unoccluded": 0.977,
+       "heightFrac": 0.442,
+       "pixels": 19106
+      },
+      "clearance": 5.79,
+      "setShare": 0.0928,
+      "frameShare": 0.697
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12"
+    }
+   },
+   "info": {
+    "slot": "sky_syferfontein",
+    "id": "syferfontein_6d_clear_puresky",
+    "file": "syferfontein_6d_clear_puresky_1k.hdr",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.599,
+    "sunEl": 8,
+    "exposure": 1
+   }
+  },
+  "MB": {
+   "label": "Mae M-B teal, white long hair",
+   "error": null,
+   "hair": {
+    "headW": 1.19,
+    "headH": 1.2,
+    "hairW": 1.5,
+    "hairD": 1.51,
+    "hairH": 1.99,
+    "widthRatio": 1.27,
+    "widthBefore": 1.27,
+    "scaledBy": 1,
+    "bottomBelowHeadTop": 1.61,
+    "centreOffsetX": 0,
+    "centreOffsetZ": -0.11,
+    "tris": 2234,
+    "onHead": true,
+    "widthOk": true
+   },
+   "fit": {
+    "pass": true,
+    "faces": [
+     "happy"
+    ],
+    "facesInfo": [],
+    "samples": {
+     "brow": 1,
+     "eye": 79
+    },
+    "bands": [
+     [
+      303,
+      322
+     ],
+     [
+      356,
+      501
+     ],
+     [
+      732,
+      810
+     ]
+    ],
+    "hairFront": 0,
+    "hidden": {
+     "brow": [
+      0,
+      1
+     ],
+     "eye": [
+      0,
+      79
+     ]
+    },
+    "withPieces": {
+     "brow": [
+      0,
+      1
+     ],
+     "eye": [
+      0,
+      79
+     ]
+    },
+    "seat": null
+   },
+   "size": [
+    4,
+    5.59,
+    1.51
+   ],
+   "heroSize": [
+    4,
+    6,
+    1.74
+   ],
+   "hidden": null,
+   "partNames": null,
+   "item": {
+    "ok": true,
+    "rep": {
+     "assets": {
+      "need": [
+       "hair:126795757748952",
+       "body:store:1058144111"
+      ],
+      "missing": [],
+      "textures": {
+       "failed": []
+      }
+     },
+     "r6": {
+      "source": "r6",
+      "parts": {
+       "leftArm": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         -1.5,
+         4,
+         0
+        ]
+       },
+       "rightArm": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         1.5,
+         4,
+         0
+        ]
+       },
+       "leftLeg": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         -0.5,
+         2,
+         0
+        ]
+       },
+       "rightLeg": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         0.5,
+         2,
+         0
+        ]
+       },
+       "torso": {
+        "size": [
+         2,
+         2,
+         1
+        ],
+        "centre": [
+         0,
+         3,
+         0
+        ]
+       }
+      },
+      "gaps": {
+       "gaps": {
+        "leftArm": 0,
+        "rightArm": 0,
+        "leftLeg": 0,
+        "rightLeg": 0
+       },
+       "pass": true
+      }
+     },
+     "weapons": [],
+     "bodyAcc": [],
+     "head": {
+      "pass": true,
+      "faces": [
+       "happy"
+      ],
+      "facesInfo": [],
+      "samples": {
+       "brow": 1,
+       "eye": 79
+      },
+      "bands": [
+       [
+        303,
+        322
+       ],
+       [
+        356,
+        501
+       ],
+       [
+        732,
+        810
+       ]
+      ],
+      "hairFront": 0,
+      "hidden": {
+       "brow": [
+        0,
+        1
+       ],
+       "eye": [
+        0,
+        79
+       ]
+      },
+      "withPieces": {
+       "brow": [
+        0,
+        1
+       ],
+       "eye": [
+        0,
+        79
+       ]
+      },
+      "seat": null
+     },
+     "hair": {
+      "headW": 1.19,
+      "headH": 1.2,
+      "hairW": 1.5,
+      "hairD": 1.51,
+      "hairH": 1.99,
+      "widthRatio": 1.27,
+      "widthBefore": 1.27,
+      "scaledBy": 1,
+      "bottomBelowHeadTop": 1.61,
+      "centreOffsetX": 0,
+      "centreOffsetZ": -0.11,
+      "tris": 2234,
+      "onHead": true,
+      "widthOk": true
      }
     }
    },
@@ -1307,19 +1760,6 @@
     "exposure": 1
    }
   },
-  "MB": {
-   "label": "Mae M-B teal, locs",
-   "error": "asset_loaded FAIL asset_loaded FAIL not digested: hair 132414102328938",
-   "hair": null,
-   "fit": null,
-   "size": null,
-   "heroSize": null,
-   "hidden": null,
-   "partNames": null,
-   "item": null,
-   "views": {},
-   "info": null
-  },
   "T2": {
    "label": "Townsfolk T2",
    "error": null,
@@ -1352,8 +1792,6 @@
     "tilt": 0,
     "hatHidden": 0,
     "tried": 19,
-    "poked": 0,
-    "hairFront": 18,
     "hidden": {
      "brow": [
       0,
@@ -1385,7 +1823,7 @@
    "size": [
     4,
     5.32,
-    1.78
+    1.34
    ],
    "heroSize": [
     4,
@@ -1399,7 +1837,6 @@
     "rep": {
      "assets": {
       "need": [
-       "hair:s2683482724_2",
        "hat:118243975317446",
        "shirt:164852044",
        "pants:429244941",
@@ -1514,8 +1951,6 @@
       "tilt": 0,
       "hatHidden": 0,
       "tried": 19,
-      "poked": 0,
-      "hairFront": 18,
       "hidden": {
        "brow": [
         0,
@@ -1553,19 +1988,19 @@
       "rule": "pair",
       "covered": 0.3045,
       "subject": {
-       "silhouette": 0.0822,
+       "silhouette": 0.0802,
        "bbox": 0.125,
        "unoccluded": 1,
-       "pixels": 22234
+       "pixels": 21676
       },
       "hero": {
        "bbox": 0.1417,
        "unoccluded": 1,
        "heightFrac": 0.458,
-       "pixels": 23720
+       "pixels": 23694
       },
       "clearance": 5.79,
-      "setShare": 0.0822,
+      "setShare": 0.0802,
       "frameShare": 0.697
      },
      "tried": 1,
@@ -1575,21 +2010,21 @@
      "gate": {
       "pass": true,
       "rule": "pair",
-      "covered": 0.2729,
+      "covered": 0.2719,
       "subject": {
-       "silhouette": 0.0901,
-       "bbox": 0.1355,
+       "silhouette": 0.088,
+       "bbox": 0.1347,
        "unoccluded": 1,
-       "pixels": 24375
+       "pixels": 23794
       },
       "hero": {
        "bbox": 0.1118,
        "unoccluded": 0.977,
        "heightFrac": 0.44,
-       "pixels": 19049
+       "pixels": 19039
       },
       "clearance": 5.79,
-      "setShare": 0.0901,
+      "setShare": 0.088,
       "frameShare": 0.697
      },
      "tried": 1,
@@ -1608,9 +2043,24 @@
    }
   },
   "MC": {
-   "label": "Mae M-C lilac, long hair + pearl wreath",
+   "label": "Mae M-C lilac, brown updo + pearl wreath",
    "error": null,
-   "hair": null,
+   "hair": {
+    "headW": 1.19,
+    "headH": 1.2,
+    "hairW": 1.64,
+    "hairD": 1.63,
+    "hairH": 2.84,
+    "widthRatio": 1.39,
+    "widthBefore": 1.39,
+    "scaledBy": 1,
+    "bottomBelowHeadTop": 2.79,
+    "centreOffsetX": 0,
+    "centreOffsetZ": -0.11,
+    "tris": 1476,
+    "onHead": true,
+    "widthOk": true
+   },
    "fit": {
     "pass": true,
     "faces": [
@@ -1639,8 +2089,8 @@
     "tilt": 0,
     "hatHidden": 0,
     "tried": 19,
-    "poked": 100,
-    "hairFront": 24,
+    "poked": 332,
+    "hairFront": 48,
     "hidden": {
      "brow": [
       0,
@@ -1672,7 +2122,7 @@
    "size": [
     4,
     5.48,
-    1.6
+    1.65
    ],
    "heroSize": [
     4,
@@ -1686,7 +2136,7 @@
     "rep": {
      "assets": {
       "need": [
-       "hair:s823024702_2",
+       "hair:s1058144111_1",
        "hat:71044758701924",
        "body:store:1058144111"
       ],
@@ -1799,8 +2249,304 @@
       "tilt": 0,
       "hatHidden": 0,
       "tried": 19,
-      "poked": 100,
-      "hairFront": 24,
+      "poked": 332,
+      "hairFront": 48,
+      "hidden": {
+       "brow": [
+        0,
+        1
+       ],
+       "eye": [
+        0,
+        79
+       ]
+      },
+      "withPieces": {
+       "brow": [
+        0,
+        1
+       ],
+       "eye": [
+        0,
+        79
+       ]
+      },
+      "seat": {
+       "rimY": -0.354,
+       "crownY": 0.879,
+       "rimInnerR": 0.735,
+       "rimVerts": 31,
+       "gap": 0.135
+      }
+     },
+     "hair": {
+      "headW": 1.19,
+      "headH": 1.2,
+      "hairW": 1.64,
+      "hairD": 1.63,
+      "hairH": 2.84,
+      "widthRatio": 1.39,
+      "widthBefore": 1.39,
+      "scaledBy": 1,
+      "bottomBelowHeadTop": 2.79,
+      "centreOffsetX": 0,
+      "centreOffsetZ": -0.11,
+      "tris": 1476,
+      "onHead": true,
+      "widthOk": true
+     }
+    }
+   },
+   "views": {
+    "front": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.3045,
+      "subject": {
+       "silhouette": 0.0828,
+       "bbox": 0.1292,
+       "unoccluded": 1,
+       "pixels": 22379
+      },
+      "hero": {
+       "bbox": 0.1417,
+       "unoccluded": 1,
+       "heightFrac": 0.458,
+       "pixels": 23694
+      },
+      "clearance": 5.79,
+      "setShare": 0.0828,
+      "frameShare": 0.697
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12"
+    },
+    "q34": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.2719,
+      "subject": {
+       "silhouette": 0.0908,
+       "bbox": 0.1388,
+       "unoccluded": 1,
+       "pixels": 24553
+      },
+      "hero": {
+       "bbox": 0.1118,
+       "unoccluded": 0.977,
+       "heightFrac": 0.44,
+       "pixels": 19039
+      },
+      "clearance": 5.79,
+      "setShare": 0.0908,
+      "frameShare": 0.697
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12"
+    }
+   },
+   "info": {
+    "slot": "sky_syferfontein",
+    "id": "syferfontein_6d_clear_puresky",
+    "file": "syferfontein_6d_clear_puresky_1k.hdr",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.599,
+    "sunEl": 8,
+    "exposure": 1
+   }
+  },
+  "T3": {
+   "label": "Townsfolk T3",
+   "error": null,
+   "hair": null,
+   "fit": {
+    "pass": true,
+    "faces": [
+     "neutral"
+    ],
+    "facesInfo": [],
+    "samples": {
+     "brow": 1,
+     "eye": 79
+    },
+    "bands": [
+     [
+      303,
+      322
+     ],
+     [
+      356,
+      501
+     ],
+     [
+      728,
+      761
+     ]
+    ],
+    "lift": 0,
+    "tilt": 0,
+    "hatHidden": 0,
+    "tried": 19,
+    "hidden": {
+     "brow": [
+      0,
+      1
+     ],
+     "eye": [
+      0,
+      79
+     ]
+    },
+    "withPieces": {
+     "brow": [
+      0,
+      1
+     ],
+     "eye": [
+      0,
+      79
+     ]
+    },
+    "seat": {
+     "rimY": -0.354,
+     "crownY": 0.879,
+     "rimInnerR": 0.735,
+     "rimVerts": 31,
+     "gap": 0.135
+    }
+   },
+   "size": [
+    4,
+    5.48,
+    1.6
+   ],
+   "heroSize": [
+    4,
+    6,
+    1.74
+   ],
+   "hidden": null,
+   "partNames": null,
+   "item": {
+    "ok": true,
+    "rep": {
+     "assets": {
+      "need": [
+       "hat:85499110609748",
+       "body:store:823024702"
+      ],
+      "missing": [],
+      "textures": {
+       "failed": []
+      }
+     },
+     "r6": {
+      "source": "r6",
+      "parts": {
+       "leftArm": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         -1.5,
+         4,
+         0
+        ]
+       },
+       "rightArm": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         1.5,
+         4,
+         0
+        ]
+       },
+       "leftLeg": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         -0.5,
+         2,
+         0
+        ]
+       },
+       "rightLeg": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         0.5,
+         2,
+         0
+        ]
+       },
+       "torso": {
+        "size": [
+         2,
+         2,
+         1
+        ],
+        "centre": [
+         0,
+         3,
+         0
+        ]
+       }
+      },
+      "gaps": {
+       "gaps": {
+        "leftArm": 0,
+        "rightArm": 0,
+        "leftLeg": 0,
+        "rightLeg": 0
+       },
+       "pass": true
+      }
+     },
+     "weapons": [],
+     "bodyAcc": [],
+     "head": {
+      "pass": true,
+      "faces": [
+       "neutral"
+      ],
+      "facesInfo": [],
+      "samples": {
+       "brow": 1,
+       "eye": 79
+      },
+      "bands": [
+       [
+        303,
+        322
+       ],
+       [
+        356,
+        501
+       ],
+       [
+        728,
+        761
+       ]
+      ],
+      "lift": 0,
+      "tilt": 0,
+      "hatHidden": 0,
+      "tried": 19,
       "hidden": {
        "brow": [
         0,
@@ -1838,10 +2584,10 @@
       "rule": "pair",
       "covered": 0.3045,
       "subject": {
-       "silhouette": 0.082,
+       "silhouette": 0.0816,
        "bbox": 0.1292,
        "unoccluded": 1,
-       "pixels": 22162
+       "pixels": 22059
       },
       "hero": {
        "bbox": 0.1417,
@@ -1850,7 +2596,7 @@
        "pixels": 23694
       },
       "clearance": 5.79,
-      "setShare": 0.082,
+      "setShare": 0.0816,
       "frameShare": 0.697
      },
      "tried": 1,
@@ -1862,10 +2608,10 @@
       "rule": "pair",
       "covered": 0.2719,
       "subject": {
-       "silhouette": 0.0902,
+       "silhouette": 0.0897,
        "bbox": 0.1388,
        "unoccluded": 1,
-       "pixels": 24396
+       "pixels": 24262
       },
       "hero": {
        "bbox": 0.1118,
@@ -1874,7 +2620,7 @@
        "pixels": 19039
       },
       "clearance": 5.79,
-      "setShare": 0.0902,
+      "setShare": 0.0897,
       "frameShare": 0.697
      },
      "tried": 1,
@@ -1892,57 +2638,909 @@
     "exposure": 1
    }
   },
-  "T3": {
-   "label": "Townsfolk T3",
-   "error": "asset_loaded FAIL asset_loaded FAIL not digested: hair 126529591294612",
-   "hair": null,
-   "fit": null,
-   "size": null,
-   "heroSize": null,
-   "hidden": null,
-   "partNames": null,
-   "item": null,
-   "views": {},
-   "info": null
-  },
   "OA": {
-   "label": "Mom-A cream dress (G206 templates), Zeus-style hair",
-   "error": "asset_loaded FAIL asset_loaded FAIL not digested: hair 75222819709981",
-   "hair": null,
-   "fit": null,
-   "size": null,
-   "heroSize": null,
+   "label": "Mom-A cream dress (G206 templates), white bushy hair",
+   "error": null,
+   "hair": {
+    "headW": 1.24,
+    "headH": 1.26,
+    "hairW": 2.12,
+    "hairD": 1.88,
+    "hairH": 2.88,
+    "widthRatio": 1.71,
+    "widthBefore": 1.71,
+    "scaledBy": 1,
+    "bottomBelowHeadTop": 2.67,
+    "centreOffsetX": -0.02,
+    "centreOffsetZ": -0.24,
+    "tris": 2016,
+    "onHead": true,
+    "widthOk": true
+   },
+   "fit": {
+    "pass": true,
+    "faces": [
+     "neutral"
+    ],
+    "facesInfo": [],
+    "samples": {
+     "brow": 1,
+     "eye": 79
+    },
+    "bands": [
+     [
+      303,
+      322
+     ],
+     [
+      356,
+      501
+     ],
+     [
+      728,
+      761
+     ]
+    ],
+    "hairFront": 0,
+    "hidden": {
+     "brow": [
+      0,
+      1
+     ],
+     "eye": [
+      0,
+      79
+     ]
+    },
+    "withPieces": {
+     "brow": [
+      0,
+      1
+     ],
+     "eye": [
+      0,
+      79
+     ]
+    },
+    "seat": null
+   },
+   "size": [
+    4.2,
+    5.67,
+    1.88
+   ],
+   "heroSize": [
+    4,
+    6,
+    1.74
+   ],
    "hidden": null,
    "partNames": null,
-   "item": null,
-   "views": {},
-   "info": null
+   "item": {
+    "ok": true,
+    "rep": {
+     "assets": {
+      "need": [
+       "hair:s2683482724_2",
+       "shirt:164852044",
+       "pants:429244941",
+       "body:store:1058144111"
+      ],
+      "missing": [],
+      "textures": {
+       "failed": []
+      }
+     },
+     "r6": {
+      "source": "r6",
+      "parts": {
+       "leftArm": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         -1.5,
+         4,
+         0
+        ]
+       },
+       "rightArm": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         1.5,
+         4,
+         0
+        ]
+       },
+       "leftLeg": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         -0.5,
+         2,
+         0
+        ]
+       },
+       "rightLeg": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         0.5,
+         2,
+         0
+        ]
+       },
+       "torso": {
+        "size": [
+         2,
+         2,
+         1
+        ],
+        "centre": [
+         0,
+         3,
+         0
+        ]
+       }
+      },
+      "gaps": {
+       "gaps": {
+        "leftArm": 0,
+        "rightArm": 0,
+        "leftLeg": 0,
+        "rightLeg": 0
+       },
+       "pass": true
+      }
+     },
+     "weapons": [],
+     "bodyAcc": [],
+     "head": {
+      "pass": true,
+      "faces": [
+       "neutral"
+      ],
+      "facesInfo": [],
+      "samples": {
+       "brow": 1,
+       "eye": 79
+      },
+      "bands": [
+       [
+        303,
+        322
+       ],
+       [
+        356,
+        501
+       ],
+       [
+        728,
+        761
+       ]
+      ],
+      "hairFront": 0,
+      "hidden": {
+       "brow": [
+        0,
+        1
+       ],
+       "eye": [
+        0,
+        79
+       ]
+      },
+      "withPieces": {
+       "brow": [
+        0,
+        1
+       ],
+       "eye": [
+        0,
+        79
+       ]
+      },
+      "seat": null
+     },
+     "hair": {
+      "headW": 1.24,
+      "headH": 1.26,
+      "hairW": 2.12,
+      "hairD": 1.88,
+      "hairH": 2.88,
+      "widthRatio": 1.71,
+      "widthBefore": 1.71,
+      "scaledBy": 1,
+      "bottomBelowHeadTop": 2.67,
+      "centreOffsetX": -0.02,
+      "centreOffsetZ": -0.24,
+      "tris": 2016,
+      "onHead": true,
+      "widthOk": true
+     }
+    }
+   },
+   "views": {
+    "front": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.3024,
+      "subject": {
+       "silhouette": 0.0902,
+       "bbox": 0.1363,
+       "unoccluded": 1,
+       "pixels": 24400
+      },
+      "hero": {
+       "bbox": 0.1376,
+       "unoccluded": 1,
+       "heightFrac": 0.45,
+       "pixels": 22967
+      },
+      "clearance": 5.84,
+      "setShare": 0.0902,
+      "frameShare": 0.697
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12"
+    },
+    "q34": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.2676,
+      "subject": {
+       "silhouette": 0.0981,
+       "bbox": 0.1456,
+       "unoccluded": 1,
+       "pixels": 26531
+      },
+      "hero": {
+       "bbox": 0.1011,
+       "unoccluded": 0.972,
+       "heightFrac": 0.431,
+       "pixels": 18235
+      },
+      "clearance": 5.84,
+      "setShare": 0.0981,
+      "frameShare": 0.696
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12"
+    }
+   },
+   "info": {
+    "slot": "sky_syferfontein",
+    "id": "syferfontein_6d_clear_puresky",
+    "file": "syferfontein_6d_clear_puresky_1k.hdr",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.599,
+    "sunEl": 8,
+    "exposure": 1
+   }
   },
   "T4": {
    "label": "Townsfolk T4",
-   "error": "asset_loaded FAIL asset_loaded FAIL not digested: hair 75222819709981",
-   "hair": null,
-   "fit": null,
-   "size": null,
-   "heroSize": null,
+   "error": null,
+   "hair": {
+    "headW": 1.19,
+    "headH": 1.2,
+    "hairW": 1.86,
+    "hairD": 1.65,
+    "hairH": 2.52,
+    "widthRatio": 1.57,
+    "widthBefore": 1.57,
+    "scaledBy": 1,
+    "bottomBelowHeadTop": 2.5,
+    "centreOffsetX": -0.01,
+    "centreOffsetZ": -0.21,
+    "tris": 1766,
+    "onHead": true,
+    "widthOk": true
+   },
+   "fit": {
+    "pass": true,
+    "faces": [
+     "neutral"
+    ],
+    "facesInfo": [],
+    "samples": {
+     "brow": 1,
+     "eye": 79
+    },
+    "bands": [
+     [
+      303,
+      322
+     ],
+     [
+      356,
+      501
+     ],
+     [
+      728,
+      761
+     ]
+    ],
+    "lift": 0,
+    "tilt": 0,
+    "hatHidden": 0,
+    "tried": 19,
+    "poked": 232,
+    "hairFront": 18,
+    "hidden": {
+     "brow": [
+      0,
+      1
+     ],
+     "eye": [
+      0,
+      79
+     ]
+    },
+    "withPieces": {
+     "brow": [
+      0,
+      1
+     ],
+     "eye": [
+      0,
+      79
+     ]
+    },
+    "seat": {
+     "rimY": -0.354,
+     "crownY": 0.879,
+     "rimInnerR": 0.735,
+     "rimVerts": 31,
+     "gap": 0.135
+    }
+   },
+   "size": [
+    4,
+    5.48,
+    1.7
+   ],
+   "heroSize": [
+    4,
+    6,
+    1.74
+   ],
    "hidden": null,
    "partNames": null,
-   "item": null,
-   "views": {},
-   "info": null
+   "item": {
+    "ok": true,
+    "rep": {
+     "assets": {
+      "need": [
+       "hair:s2683482724_2",
+       "hat:71044758701924",
+       "body:store:77566837"
+      ],
+      "missing": [],
+      "textures": {
+       "failed": []
+      }
+     },
+     "r6": {
+      "source": "r6",
+      "parts": {
+       "leftArm": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         -1.5,
+         4,
+         0
+        ]
+       },
+       "rightArm": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         1.5,
+         4,
+         0
+        ]
+       },
+       "leftLeg": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         -0.5,
+         2,
+         0
+        ]
+       },
+       "rightLeg": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         0.5,
+         2,
+         0
+        ]
+       },
+       "torso": {
+        "size": [
+         2,
+         2,
+         1
+        ],
+        "centre": [
+         0,
+         3,
+         0
+        ]
+       }
+      },
+      "gaps": {
+       "gaps": {
+        "leftArm": 0,
+        "rightArm": 0,
+        "leftLeg": 0,
+        "rightLeg": 0
+       },
+       "pass": true
+      }
+     },
+     "weapons": [],
+     "bodyAcc": [],
+     "head": {
+      "pass": true,
+      "faces": [
+       "neutral"
+      ],
+      "facesInfo": [],
+      "samples": {
+       "brow": 1,
+       "eye": 79
+      },
+      "bands": [
+       [
+        303,
+        322
+       ],
+       [
+        356,
+        501
+       ],
+       [
+        728,
+        761
+       ]
+      ],
+      "lift": 0,
+      "tilt": 0,
+      "hatHidden": 0,
+      "tried": 19,
+      "poked": 232,
+      "hairFront": 18,
+      "hidden": {
+       "brow": [
+        0,
+        1
+       ],
+       "eye": [
+        0,
+        79
+       ]
+      },
+      "withPieces": {
+       "brow": [
+        0,
+        1
+       ],
+       "eye": [
+        0,
+        79
+       ]
+      },
+      "seat": {
+       "rimY": -0.354,
+       "crownY": 0.879,
+       "rimInnerR": 0.735,
+       "rimVerts": 31,
+       "gap": 0.135
+      }
+     },
+     "hair": {
+      "headW": 1.19,
+      "headH": 1.2,
+      "hairW": 1.86,
+      "hairD": 1.65,
+      "hairH": 2.52,
+      "widthRatio": 1.57,
+      "widthBefore": 1.57,
+      "scaledBy": 1,
+      "bottomBelowHeadTop": 2.5,
+      "centreOffsetX": -0.01,
+      "centreOffsetZ": -0.21,
+      "tris": 1766,
+      "onHead": true,
+      "widthOk": true
+     }
+    }
+   },
+   "views": {
+    "front": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.3045,
+      "subject": {
+       "silhouette": 0.0833,
+       "bbox": 0.1292,
+       "unoccluded": 1,
+       "pixels": 22519
+      },
+      "hero": {
+       "bbox": 0.1417,
+       "unoccluded": 1,
+       "heightFrac": 0.458,
+       "pixels": 23720
+      },
+      "clearance": 5.79,
+      "setShare": 0.0833,
+      "frameShare": 0.697
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12"
+    },
+    "q34": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.2729,
+      "subject": {
+       "silhouette": 0.0913,
+       "bbox": 0.1396,
+       "unoccluded": 1,
+       "pixels": 24681
+      },
+      "hero": {
+       "bbox": 0.1118,
+       "unoccluded": 0.977,
+       "heightFrac": 0.44,
+       "pixels": 19049
+      },
+      "clearance": 5.79,
+      "setShare": 0.0913,
+      "frameShare": 0.697
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12"
+    }
+   },
+   "info": {
+    "slot": "sky_syferfontein",
+    "id": "syferfontein_6d_clear_puresky",
+    "file": "syferfontein_6d_clear_puresky_1k.hdr",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.599,
+    "sunEl": 8,
+    "exposure": 1
+   }
   },
   "OB": {
-   "label": "Mom-B warm taupe tunic, silver-leaf hair",
-   "error": "asset_loaded FAIL asset_loaded FAIL not digested: hair 126529591294612",
-   "hair": null,
-   "fit": null,
-   "size": null,
-   "heroSize": null,
+   "label": "Mom-B warm taupe tunic, brown updo",
+   "error": null,
+   "hair": {
+    "headW": 1.24,
+    "headH": 1.26,
+    "hairW": 1.88,
+    "hairD": 1.86,
+    "hairH": 3.24,
+    "widthRatio": 1.51,
+    "widthBefore": 1.51,
+    "scaledBy": 1,
+    "bottomBelowHeadTop": 2.99,
+    "centreOffsetX": 0,
+    "centreOffsetZ": -0.12,
+    "tris": 1832,
+    "onHead": true,
+    "widthOk": true
+   },
+   "fit": {
+    "pass": true,
+    "faces": [
+     "neutral"
+    ],
+    "facesInfo": [],
+    "samples": {
+     "brow": 1,
+     "eye": 79
+    },
+    "bands": [
+     [
+      303,
+      322
+     ],
+     [
+      356,
+      501
+     ],
+     [
+      728,
+      761
+     ]
+    ],
+    "hairFront": 24,
+    "hidden": {
+     "brow": [
+      0,
+      1
+     ],
+     "eye": [
+      0,
+      79
+     ]
+    },
+    "withPieces": {
+     "brow": [
+      0,
+      1
+     ],
+     "eye": [
+      0,
+      79
+     ]
+    },
+    "seat": null
+   },
+   "size": [
+    4.2,
+    5.71,
+    1.86
+   ],
+   "heroSize": [
+    4,
+    6,
+    1.74
+   ],
    "hidden": null,
    "partNames": null,
-   "item": null,
-   "views": {},
-   "info": null
+   "item": {
+    "ok": true,
+    "rep": {
+     "assets": {
+      "need": [
+       "hair:s1058144111_1",
+       "body:store:823024702"
+      ],
+      "missing": [],
+      "textures": {
+       "failed": []
+      }
+     },
+     "r6": {
+      "source": "r6",
+      "parts": {
+       "leftArm": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         -1.5,
+         4,
+         0
+        ]
+       },
+       "rightArm": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         1.5,
+         4,
+         0
+        ]
+       },
+       "leftLeg": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         -0.5,
+         2,
+         0
+        ]
+       },
+       "rightLeg": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         0.5,
+         2,
+         0
+        ]
+       },
+       "torso": {
+        "size": [
+         2,
+         2,
+         1
+        ],
+        "centre": [
+         0,
+         3,
+         0
+        ]
+       }
+      },
+      "gaps": {
+       "gaps": {
+        "leftArm": 0,
+        "rightArm": 0,
+        "leftLeg": 0,
+        "rightLeg": 0
+       },
+       "pass": true
+      }
+     },
+     "weapons": [],
+     "bodyAcc": [],
+     "head": {
+      "pass": true,
+      "faces": [
+       "neutral"
+      ],
+      "facesInfo": [],
+      "samples": {
+       "brow": 1,
+       "eye": 79
+      },
+      "bands": [
+       [
+        303,
+        322
+       ],
+       [
+        356,
+        501
+       ],
+       [
+        728,
+        761
+       ]
+      ],
+      "hairFront": 24,
+      "hidden": {
+       "brow": [
+        0,
+        1
+       ],
+       "eye": [
+        0,
+        79
+       ]
+      },
+      "withPieces": {
+       "brow": [
+        0,
+        1
+       ],
+       "eye": [
+        0,
+        79
+       ]
+      },
+      "seat": null
+     },
+     "hair": {
+      "headW": 1.24,
+      "headH": 1.26,
+      "hairW": 1.88,
+      "hairD": 1.86,
+      "hairH": 3.24,
+      "widthRatio": 1.51,
+      "widthBefore": 1.51,
+      "scaledBy": 1,
+      "bottomBelowHeadTop": 2.99,
+      "centreOffsetX": 0,
+      "centreOffsetZ": -0.12,
+      "tris": 1832,
+      "onHead": true,
+      "widthOk": true
+     }
+    }
+   },
+   "views": {
+    "front": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.2994,
+      "subject": {
+       "silhouette": 0.0892,
+       "bbox": 0.1355,
+       "unoccluded": 1,
+       "pixels": 24115
+      },
+      "hero": {
+       "bbox": 0.1367,
+       "unoccluded": 1,
+       "heightFrac": 0.45,
+       "pixels": 22794
+      },
+      "clearance": 5.84,
+      "setShare": 0.0892,
+      "frameShare": 0.696
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12"
+    },
+    "q34": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.2665,
+      "subject": {
+       "silhouette": 0.0978,
+       "bbox": 0.1462,
+       "unoccluded": 1,
+       "pixels": 26437
+      },
+      "hero": {
+       "bbox": 0.1006,
+       "unoccluded": 0.972,
+       "heightFrac": 0.429,
+       "pixels": 18096
+      },
+      "clearance": 5.84,
+      "setShare": 0.0978,
+      "frameShare": 0.696
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12"
+    }
+   },
+   "info": {
+    "slot": "sky_syferfontein",
+    "id": "syferfontein_6d_clear_puresky",
+    "file": "syferfontein_6d_clear_puresky_1k.hdr",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.599,
+    "sunEl": 8,
+    "exposure": 1
+   }
   },
   "T5": {
    "label": "Townsfolk T5",
@@ -1997,17 +3595,17 @@
      ]
     },
     "seat": {
-     "rimY": -0.354,
-     "crownY": 0.879,
-     "rimInnerR": 0.735,
-     "rimVerts": 31,
-     "gap": 0.135
+     "rimY": 0.318,
+     "crownY": 0.721,
+     "rimInnerR": 0.736,
+     "rimVerts": 114,
+     "gap": 0.136
     }
    },
    "size": [
     4,
-    5.48,
-    1.6
+    5.32,
+    1.34
    ],
    "heroSize": [
     4,
@@ -2021,7 +3619,7 @@
     "rep": {
      "assets": {
       "need": [
-       "hat:85499110609748",
+       "hat:74764038491083",
        "body:store:1058144111"
       ],
       "missing": [],
@@ -2154,11 +3752,11 @@
        ]
       },
       "seat": {
-       "rimY": -0.354,
-       "crownY": 0.879,
-       "rimInnerR": 0.735,
-       "rimVerts": 31,
-       "gap": 0.135
+       "rimY": 0.318,
+       "crownY": 0.721,
+       "rimInnerR": 0.736,
+       "rimVerts": 114,
+       "gap": 0.136
       }
      }
     }
@@ -2170,10 +3768,10 @@
       "rule": "pair",
       "covered": 0.3045,
       "subject": {
-       "silhouette": 0.0816,
-       "bbox": 0.1292,
+       "silhouette": 0.0802,
+       "bbox": 0.125,
        "unoccluded": 1,
-       "pixels": 22059
+       "pixels": 21676
       },
       "hero": {
        "bbox": 0.1417,
@@ -2182,7 +3780,7 @@
        "pixels": 23694
       },
       "clearance": 5.79,
-      "setShare": 0.0816,
+      "setShare": 0.0802,
       "frameShare": 0.697
      },
      "tried": 1,
@@ -2194,10 +3792,10 @@
       "rule": "pair",
       "covered": 0.2719,
       "subject": {
-       "silhouette": 0.0897,
-       "bbox": 0.1388,
+       "silhouette": 0.088,
+       "bbox": 0.1347,
        "unoccluded": 1,
-       "pixels": 24262
+       "pixels": 23794
       },
       "hero": {
        "bbox": 0.1118,
@@ -2206,7 +3804,7 @@
        "pixels": 19039
       },
       "clearance": 5.79,
-      "setShare": 0.0897,
+      "setShare": 0.088,
       "frameShare": 0.697
      },
      "tried": 1,
@@ -2226,47 +3824,443 @@
   },
   "ZEUS": {
    "label": "Zeus 2683482724 (control)",
-   "error": "asset_loaded FAIL asset_loaded FAIL zeus: accessory LaurelLeaves has no handle",
+   "error": null,
    "hair": null,
-   "fit": null,
-   "size": null,
-   "heroSize": null,
+   "fit": {
+    "pass": true,
+    "faces": [
+     "neutral"
+    ],
+    "facesInfo": [],
+    "samples": {
+     "brow": 1,
+     "eye": 79
+    },
+    "bands": [
+     [
+      303,
+      322
+     ],
+     [
+      356,
+      501
+     ],
+     [
+      728,
+      761
+     ]
+    ],
+    "hairFront": 0,
+    "hidden": {
+     "brow": [
+      0,
+      1
+     ],
+     "eye": [
+      0,
+      79
+     ]
+    },
+    "withPieces": {
+     "brow": [
+      0,
+      1
+     ],
+     "eye": [
+      0,
+      79
+     ]
+    },
+    "seat": null
+   },
+   "size": [
+    4,
+    5.4,
+    1.97
+   ],
+   "heroSize": [
+    4,
+    6,
+    1.74
+   ],
    "hidden": null,
    "partNames": null,
-   "item": null,
-   "views": {},
-   "info": null
+   "item": {
+    "ok": true,
+    "rep": {
+     "assets": {
+      "need": [
+       "hair:s2683482724_2",
+       "shirt:1692326862",
+       "pants:769905203",
+       "body:store:2683482724",
+       "body accessory:s2683482724_1"
+      ],
+      "missing": [],
+      "textures": {
+       "failed": []
+      }
+     },
+     "r6": {
+      "source": "r6",
+      "parts": {
+       "leftArm": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         -1.5,
+         4,
+         0
+        ]
+       },
+       "rightArm": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         1.5,
+         4,
+         0
+        ]
+       },
+       "leftLeg": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         -0.5,
+         2,
+         0
+        ]
+       },
+       "rightLeg": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         0.5,
+         2,
+         0
+        ]
+       },
+       "torso": {
+        "size": [
+         2,
+         2,
+         1
+        ],
+        "centre": [
+         0,
+         3,
+         0
+        ]
+       }
+      },
+      "gaps": {
+       "gaps": {
+        "leftArm": 0,
+        "rightArm": 0,
+        "leftLeg": 0,
+        "rightLeg": 0
+       },
+       "pass": true
+      }
+     },
+     "weapons": [],
+     "bodyAcc": [
+      {
+       "key": "s2683482724_1",
+       "part": "torso"
+      }
+     ],
+     "head": {
+      "pass": true,
+      "faces": [
+       "neutral"
+      ],
+      "facesInfo": [],
+      "samples": {
+       "brow": 1,
+       "eye": 79
+      },
+      "bands": [
+       [
+        303,
+        322
+       ],
+       [
+        356,
+        501
+       ],
+       [
+        728,
+        761
+       ]
+      ],
+      "hairFront": 0,
+      "hidden": {
+       "brow": [
+        0,
+        1
+       ],
+       "eye": [
+        0,
+        79
+       ]
+      },
+      "withPieces": {
+       "brow": [
+        0,
+        1
+       ],
+       "eye": [
+        0,
+        79
+       ]
+      },
+      "seat": null
+     }
+    }
+   },
+   "views": {
+    "front": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.3045,
+      "subject": {
+       "silhouette": 0.0844,
+       "bbox": 0.1274,
+       "unoccluded": 1,
+       "pixels": 22820
+      },
+      "hero": {
+       "bbox": 0.1417,
+       "unoccluded": 1,
+       "heightFrac": 0.458,
+       "pixels": 23722
+      },
+      "clearance": 5.79,
+      "setShare": 0.0844,
+      "frameShare": 0.697
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12"
+    },
+    "q34": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.2729,
+      "subject": {
+       "silhouette": 0.0923,
+       "bbox": 0.137,
+       "unoccluded": 1,
+       "pixels": 24965
+      },
+      "hero": {
+       "bbox": 0.1118,
+       "unoccluded": 0.977,
+       "heightFrac": 0.44,
+       "pixels": 19025
+      },
+      "clearance": 5.79,
+      "setShare": 0.0923,
+      "frameShare": 0.696
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12"
+    }
+   },
+   "info": {
+    "slot": "sky_syferfontein",
+    "id": "syferfontein_6d_clear_puresky",
+    "file": "syferfontein_6d_clear_puresky_1k.hdr",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.599,
+    "sunEl": 8,
+    "exposure": 1
+   }
   },
   "T6": {
    "label": "Townsfolk T6",
-   "error": "asset_loaded FAIL asset_loaded FAIL not digested: hat 79676148252560",
+   "error": null,
    "hair": null,
    "fit": null,
-   "size": null,
-   "heroSize": null,
+   "size": [
+    4,
+    5.2,
+    1.2
+   ],
+   "heroSize": [
+    4,
+    6,
+    1.74
+   ],
    "hidden": null,
    "partNames": null,
-   "item": null,
-   "views": {},
-   "info": null
+   "item": {
+    "ok": true,
+    "rep": {
+     "assets": {
+      "need": [
+       "body:store:823024702"
+      ],
+      "missing": [],
+      "textures": {
+       "failed": []
+      }
+     },
+     "r6": {
+      "source": "r6",
+      "parts": {
+       "leftArm": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         -1.5,
+         4,
+         0
+        ]
+       },
+       "rightArm": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         1.5,
+         4,
+         0
+        ]
+       },
+       "leftLeg": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         -0.5,
+         2,
+         0
+        ]
+       },
+       "rightLeg": {
+        "size": [
+         1,
+         2,
+         1
+        ],
+        "pivot": [
+         0.5,
+         2,
+         0
+        ]
+       },
+       "torso": {
+        "size": [
+         2,
+         2,
+         1
+        ],
+        "centre": [
+         0,
+         3,
+         0
+        ]
+       }
+      },
+      "gaps": {
+       "gaps": {
+        "leftArm": 0,
+        "rightArm": 0,
+        "leftLeg": 0,
+        "rightLeg": 0
+       },
+       "pass": true
+      }
+     },
+     "weapons": [],
+     "bodyAcc": [],
+     "head": null
+    }
+   },
+   "views": {
+    "front": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.3045,
+      "subject": {
+       "silhouette": 0.08,
+       "bbox": 0.1233,
+       "unoccluded": 1,
+       "pixels": 21626
+      },
+      "hero": {
+       "bbox": 0.1417,
+       "unoccluded": 1,
+       "heightFrac": 0.458,
+       "pixels": 23694
+      },
+      "clearance": 5.79,
+      "setShare": 0.08,
+      "frameShare": 0.697
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12"
+    },
+    "q34": {
+     "gate": {
+      "pass": true,
+      "rule": "pair",
+      "covered": 0.2719,
+      "subject": {
+       "silhouette": 0.0878,
+       "bbox": 0.1323,
+       "unoccluded": 1,
+       "pixels": 23736
+      },
+      "hero": {
+       "bbox": 0.1118,
+       "unoccluded": 0.977,
+       "heightFrac": 0.44,
+       "pixels": 19039
+      },
+      "clearance": 5.79,
+      "setShare": 0.0878,
+      "frameShare": 0.697
+     },
+     "tried": 1,
+     "label": "off35 el6 x1.12"
+    }
+   },
+   "info": {
+    "slot": "sky_syferfontein",
+    "id": "syferfontein_6d_clear_puresky",
+    "file": "syferfontein_6d_clear_puresky_1k.hdr",
+    "w": 1024,
+    "h": 512,
+    "sunU": 0.599,
+    "sunEl": 8,
+    "exposure": 1
+   }
   }
  },
- "fails": [
-  "MB Mae M-B teal, locs: asset_loaded FAIL asset_loaded FAIL not digested: hair 132414102328938",
-  "OA Mom-A cream dress (G206 templates), Zeus-style hair: asset_loaded FAIL asset_loaded FAIL not digested: hair 75222819709981",
-  "OB Mom-B warm taupe tunic, silver-leaf hair: asset_loaded FAIL asset_loaded FAIL not digested: hair 126529591294612",
-  "ZEUS Zeus 2683482724 (control): asset_loaded FAIL asset_loaded FAIL zeus: accessory LaurelLeaves has no handle",
-  "MINO Minotaur 303180922 (axe off): FAIL MINO: no part matched /axe|blade|weapon|hammer|club|mace|spear|sword/i (axe not identified, see partNames)",
-  "T3 Townsfolk T3: asset_loaded FAIL asset_loaded FAIL not digested: hair 126529591294612",
-  "T4 Townsfolk T4: asset_loaded FAIL asset_loaded FAIL not digested: hair 75222819709981",
-  "T6 Townsfolk T6: asset_loaded FAIL asset_loaded FAIL not digested: hat 79676148252560",
-  "MB Mae M-B teal, locs: asset_loaded FAIL asset_loaded FAIL not digested: hair 132414102328938",
-  "OA Mom-A cream dress (G206 templates), Zeus-style hair: asset_loaded FAIL asset_loaded FAIL not digested: hair 75222819709981",
-  "OB Mom-B warm taupe tunic, silver-leaf hair: asset_loaded FAIL asset_loaded FAIL not digested: hair 126529591294612",
-  "ZEUS Zeus 2683482724 (control): asset_loaded FAIL asset_loaded FAIL zeus: accessory LaurelLeaves has no handle",
-  "MINO Minotaur 303180922 (axe off): FAIL MINO: no part matched /axe|blade|weapon|hammer|club|mace|spear|sword/i (axe not identified, see partNames)",
-  "T3 Townsfolk T3: asset_loaded FAIL asset_loaded FAIL not digested: hair 126529591294612",
-  "T4 Townsfolk T4: asset_loaded FAIL asset_loaded FAIL not digested: hair 75222819709981",
-  "T6 Townsfolk T6: asset_loaded FAIL asset_loaded FAIL not digested: hat 79676148252560"
- ]
+ "fails": []
 }
