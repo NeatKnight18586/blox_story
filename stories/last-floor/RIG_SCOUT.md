@@ -7,6 +7,22 @@ Rule line approved · tyrant = **Crest** · tiers = clouds (Roots / Mist / Rain 
 ## APPROVED (Mark, 2026-12-09): A (kraken arm rig → beanstalk) and B (MakeHuman CC0 old man → cloud giant).
 GUARDRAIL (owner IP rule, LESSONS 18): the giant must NOT look like the giants of any Jack and the Beanstalk film (e.g. Jack the Giant Slayer, 2013) or any other film/TV giant. Do not use film stills or film designs as references. The design target is our own: one calm, elderly, cloud-pale giant with a soft grey beard, tired, patient eyes and mist at the edges. No warts, rotten teeth, armour, crown, two heads or snarling. The look-dev sheet is judged against this line, not against any movie.
 
+## GIANT DESIGN v2 (Mark, 2026-12-09, after RIG-1): replaces the "cloud-pale" target
+Mark asked for the Jack the Giant Slayer giants. Claude declined to copy or mix them (IP + owner rule), and Mark let Claude decide the face and outfit. Our own design:
+- BODY: a muscular labourer, heavy-shouldered and slightly stooped (centuries of holding the stalk). Big worker's hands.
+- FACE: a weathered old farmer. Deep wrinkles, a big crooked nose (broken long ago), one old scar across the brow, sun-browned skin with visible pores and dirt in the creases. A thick tangled grey-brown beard with bits of leaf caught in it (hair CARDS, not a shell). Deep-set, kind eyes. Asymmetric: one eyelid a little lower.
+- SCARINESS 5/10: rough and imposing from far away, gentle up close. No snarl, bared teeth, warts or gore.
+- OUTFIT (tougher): a patched leather tunic + wide belt, stitched many times. Bark plates and vines have GROWN onto his forearms and shoulders from holding the beanstalk, so he is partly grown into it (the signature silhouette; same bark as the stalk).
+- 3 face variants must differ at a glance in a SILHOUETTE test (nose, brow, beard shape), not just in tiny morphs.
+- ANIMATION FEEL: slow in/out, a delay before beard, belly and cloth follow (secondary motion), a breathing idle; never quick moves (fast = small).
+- Still no film references, no film look-alike, no "mix of film characters".
+
+## BEANSTALK v2 (Mark, 2026-12-09): a BRAIDED stalk
+Many thick stems twisted around each other (owner picture; references are real plants: strangler fig, wisteria trunks, braided ficus, NOT the film frame). Build:
+- 8–14 stems, each a kraken-arm sweep (radiusAt) on helixJoints around one hidden SPINE chain, with its own radius, phase, twist rate and taper.
+- A few thin stems peel off and rejoin; small tendrils carry the leaves. Gaps between stems show depth (dark crevices).
+- lean / sway / bend / straighten act on the SPINE only, so every stem follows (clues C1, C3 unchanged).
+
 ## A. Beanstalk → REUSE THE KRAKEN ARM RIG (recommended)
 - **What:** stand one kraken tentacle up and dress it as a plant. `parts/kraken.js` already sweeps a cross-section along the 17-bone chain from "Octopus rig" by Dirk.z (CC-BY-4.0, already in `assets/creatures/octopus_rig`, already credited). The kraken itself is not reused: no suckers, no eye, no skin.
 - **Why it fits the story:** the kit's motion params are the story's clues.
