@@ -1,7 +1,7 @@
 PASS frames_rendered 
 PASS asset_loaded 
 PASS face_visible 
-REPORT-FAIL hero_most_saturated {"report": true, "hero": {"pixels": 230106, "p98": 0.364, "mean": 0.039, "strongShare": 0.0069}, "top_other": ["CREW08", {"pixels": 227848, "p98": 0.561, "mean": 0.091, "strongShare": 0.0969}], "note": "REPORT: the owner decides if it fails"}
+REPORT-FAIL hero_most_saturated {"report": true, "hero": {"pixels": 230106, "p98": 0.364, "mean": 0.039, "strongShare": 0.0069}, "top_other": ["CREW08", {"pixels": 227965, "p98": 0.559, "mean": 0.086, "strongShare": 0.0954}], "note": "REPORT: the owner decides if it fails"}
 PASS hero_no_clipping 
 PASS weapons_rest 
 PASS no_scripts_imported 
@@ -10,7 +10,7 @@ PASS r6_genuine_joints
 PASS deck_placement 
 PASS crew_palette 
 PASS crew_no_two_alike 
-FAIL visibility {"fails": {"L_GROUP_phone": {"fails": ["group silhouette 19.2 % < 25 %", "HERO: face 91.4 % visible < 100 %", "HERO: body 50.9 % unoccluded < 85 %", "SISTER: face 62.9 % visible < 100 %", "KNOTMASTER: face 88.6 % visible < 100 %"], "chosen": {"sil": 0.1924, "unocc": 0.9451, "samples": 164, "occluders": ["pbr:ship_pinnace:ship_pinnace_hull x4", "pbr:ship_pinnace:ship_pinnace_details x4", "pbr:ship_pinnace:ship_pinnace_deck x1"], "clear": 99, "chars": {"HERO": 0.322, "SISTER": 0.289, "KNOTMASTER":
+FAIL visibility {"fails": {"L_GROUP_phone": {"fails": ["HERO: body 57.1 % unoccluded < 85 %", "SISTER: face 0.0 % visible < 100 %", "SISTER: body 13.1 % unoccluded < 85 %", "KNOTMASTER: face 97.1 % visible < 100 %", "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 51)"], "chosen": {"sil": 0.2736, "unocc": 0.988, "samples": 166, "occluders": ["pbr:ship_pinnace:ship_pinnace_deck x1", "pbr:ship_pinnace:ship_pinnace_deck:nn x1"], "clear": 99, "chars": {"HERO": 0.41, "SISTER": 0.346,
 PASS sister_locked 
 PASS crew_heads 
 PASS crew_tops 
@@ -19,7 +19,7 @@ PASS crew_deckhands
 PASS crew_pirate_parts 
 PASS hook_cast 
 PASS captain_unique 
-  duration_ms: 0.643025
+  duration_ms: 0.647114
   type: 'test'
   ...
 1..28
@@ -30,6 +30,6 @@ PASS captain_unique
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1259.029714
+# duration_ms 753.010749
 PASS npm test
 PASS no Roblox files tracked (D6)
