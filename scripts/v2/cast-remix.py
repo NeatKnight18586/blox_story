@@ -168,6 +168,41 @@ if KNOT in D:
     CAST['KNOTMASTER'] = k
 else: CAST['KNOTMASTER'] = {'missing': f'store model {KNOT} not imported'}
 
+def red_or_coral(h, l, sv):   # CAST-4: red / maroon (hue < 15 deg or > 335 deg) or coral / salmon (hue 15-25 deg, light + saturated); browns (dark, hue ~25-35 deg) are NOT red
+    return ((h < .042) | (h > .93)) & (sv > .28) & (l > .12) | ((h >= .042) & (h < .07) & (sv > .45) & (l > .35))
+# CAST-5 (owner 2026-12-09: crew = DECKHANDS, not office workers): pixel + name exclusions on top of CAST-4's. EXCLUDE: ties, button-down dress shirts, logos, modern caps, goggles, neon / anime hair, cat ears, bright yellow,
+# red belt bands. Crew clothes come mainly from the imported pirate models' own pieces (pool shirts, pants, sashes) + striped / plain shirts.
+EXCL_TOP_NAME = re.compile(r'\btie\b|necktie|button|dress|formal|suit|office|business|polo|collar|logo|brand|supreme|nike|adidas|uniform|hoodie|jersey', re.I)
+PLAIN_OK = re.compile(r'plain|basic|simple|\btee\b|t-?shirt|solid|linen|rolled|canvas|sleeve', re.I)   # a catalog 'work' shirt is only crew if its name says plain / basic / linen ...
+EXCL_HEAD_NAME = re.compile(r'goggle|\bcat\b|ears?\b|neon|anime|kawaii|logo|baseball|snapback|trucker|hip ?hop|supreme|nike|adidas|visor|headphone|rainbow|glow|bunny|blinged|flat ?brim|fitted|\bcap with', re.I)
+def px(tex):
+    p = tex_path(tex)
+    if not p: return None
+    a = np.asarray(Image.open(p).convert('RGBA'), dtype=np.float32); op = a[..., 3] > 200
+    return a, op
+def hls_arrays(rgb):
+    mx, mn = rgb.max(1), rgb.min(1); d = np.maximum(mx - mn, 1e-6); l = (mx + mn) / 2; sv = np.where(l < .5, d / np.maximum(mx + mn, 1e-6), d / np.maximum(2 - mx - mn, 1e-6))
+    r, g, b = rgb[:, 0], rgb[:, 1], rgb[:, 2]; h = np.where(mx == r, ((g - b) / d) % 6, np.where(mx == g, (b - r) / d + 2, (r - g) / d + 4)) / 6
+    return h, l, sv, mx - mn
+def yellow_share(tex):   # CAST-5: bright yellow (hue 45-65 deg, saturated, light) share of the opaque pixels
+    q = px(tex)
+    if not q or q[1].sum() < 50: return 0.0
+    h, l, sv, c = hls_arrays(q[0][q[1]][:, :3] / 255); return float(((h > .125) & (h < .18) & (sv > .5) & (l > .45) & (c > .25)).mean())
+def neon_share(tex):     # CAST-5: neon / anime hair = saturated pixels whose hue is NOT a natural hair colour (black, brown, blond, ginger, grey, white): purple / pink / blue / green / cyan
+    q = px(tex)
+    if not q or q[1].sum() < 50: return 0.0
+    h, l, sv, c = hls_arrays(q[0][q[1]][:, :3] / 255); return float((((h > .26) & (h < .93)) & (sv > .35) & (c > .15) & (l > .12) & (l < .9)).mean())
+def tie_like(tex, box=TORSO):   # CAST-5: a dark / contrasting vertical band down the chest centre (a tie or a placket stripe) vs the chest sides, upper 65 % rows
+    q = px(tex)
+    if not q: return 0.0
+    x, y, w, h = box; a = q[0][y:y + int(h * .65), x:x + w, :3] / 255; L = .299 * a[..., 0] + .587 * a[..., 1] + .114 * a[..., 2]
+    cx = L[:, int(w * .44):int(w * .56)].mean(); side = np.concatenate([L[:, int(w * .12):int(w * .3)], L[:, int(w * .7):int(w * .88)]], 1).mean(); return float(abs(cx - side))
+def waist_red(tex, box=TORSO):   # CAST-5: a red / coral belt band = the bottom 20 % of the torso template
+    q = px(tex)
+    if not q: return 0.0
+    x, y, w, h = box; a = q[0][y + int(h * .8):y + h, x:x + w]; op = a[..., 3] > 200
+    if op.sum() < 20: return 0.0
+    hh, l, sv, c = hls_arrays(a[op][:, :3] / 255); return float((red_or_coral(hh, l, sv) & (c > .08)).mean())
 # CREW pool (the sister's + the captain's own pieces never used)
 hatsP, hairP, extraP, shirtP, pantsP, weapP, bodyP = [], [], [], [], [], [], []
 for mid in pool_ids:
@@ -203,8 +238,6 @@ KIND = [('bandana', re.compile(r'bandan+a|kerchief|do-?rag|du-?rag', re.I)), ('h
 NOT_CREW_HEAD = re.compile(r'skull|tricorn|tricorne|bicorn|captain|admiral|pirate hat|piratehat|feather|plume|crown|horn', re.I)
 CREW_COAT = re.compile(r'captain|admiral|commodore|tailcoat|frock|overcoat|trench|(?<!waist)coat|jacket', re.I)   # CAST-5: a waistcoat / vest is deckhand wear (CAST-4 rejected every one as 'coat')
 TOP_KIND = [('vest', re.compile(r'vest|waistcoat', re.I)), ('striped', re.compile(r'strip|sailor|breton|marin', re.I)), ('work', re.compile(r'work|flannel|plain|rolled|sleeve|shirt|button|linen|tee', re.I))]
-def red_or_coral(h, l, sv):   # CAST-4: red / maroon (hue < 15 deg or > 335 deg) or coral / salmon (hue 15-25 deg, light + saturated); browns (dark, hue ~25-35 deg) are NOT red
-    return ((h < .042) | (h > .93)) & (sv > .28) & (l > .12) | ((h >= .042) & (h < .07) & (sv > .45) & (l > .35))
 def is_red_crew(hexs):   # the hero's red beanie is the only strong red: red AND coral off the crew
     if not hexs: return False
     r, g, b = [int(hexs[i:i + 2], 16) / 255 for i in (1, 3, 5)]; h, l, sv = colorsys.rgb_to_hls(r, g, b)
@@ -222,39 +255,6 @@ def acc_size(d):
     m = (d or {}).get('mesh'); pos = (m or {}).get('pos') or []
     if not pos: return None
     return [max(pos[k::3]) - min(pos[k::3]) for k in range(3)]
-# CAST-5 (owner 2026-12-09: crew = DECKHANDS, not office workers): pixel + name exclusions on top of CAST-4's. EXCLUDE: ties, button-down dress shirts, logos, modern caps, goggles, neon / anime hair, cat ears, bright yellow,
-# red belt bands. Crew clothes come mainly from the imported pirate models' own pieces (pool shirts, pants, sashes) + striped / plain shirts.
-EXCL_TOP_NAME = re.compile(r'\btie\b|necktie|button|dress|formal|suit|office|business|polo|collar|logo|brand|supreme|nike|adidas|uniform|hoodie|jersey', re.I)
-PLAIN_OK = re.compile(r'plain|basic|simple|\btee\b|t-?shirt|solid|linen|rolled|canvas|sleeve', re.I)   # a catalog 'work' shirt is only crew if its name says plain / basic / linen ...
-EXCL_HEAD_NAME = re.compile(r'goggle|\bcat\b|ears?\b|neon|anime|kawaii|logo|baseball|snapback|trucker|hip ?hop|supreme|nike|adidas|visor|headphone|rainbow|glow|bunny|blinged|flat ?brim|fitted|\bcap with', re.I)
-def px(tex):
-    p = tex_path(tex)
-    if not p: return None
-    a = np.asarray(Image.open(p).convert('RGBA'), dtype=np.float32); op = a[..., 3] > 200
-    return a, op
-def hls_arrays(rgb):
-    mx, mn = rgb.max(1), rgb.min(1); d = np.maximum(mx - mn, 1e-6); l = (mx + mn) / 2; sv = np.where(l < .5, d / np.maximum(mx + mn, 1e-6), d / np.maximum(2 - mx - mn, 1e-6))
-    r, g, b = rgb[:, 0], rgb[:, 1], rgb[:, 2]; h = np.where(mx == r, ((g - b) / d) % 6, np.where(mx == g, (b - r) / d + 2, (r - g) / d + 4)) / 6
-    return h, l, sv, mx - mn
-def yellow_share(tex):   # CAST-5: bright yellow (hue 45-65 deg, saturated, light) share of the opaque pixels
-    q = px(tex)
-    if not q or q[1].sum() < 50: return 0.0
-    h, l, sv, c = hls_arrays(q[0][q[1]][:, :3] / 255); return float(((h > .125) & (h < .18) & (sv > .5) & (l > .45) & (c > .25)).mean())
-def neon_share(tex):     # CAST-5: neon / anime hair = saturated pixels whose hue is NOT a natural hair colour (black, brown, blond, ginger, grey, white): purple / pink / blue / green / cyan
-    q = px(tex)
-    if not q or q[1].sum() < 50: return 0.0
-    h, l, sv, c = hls_arrays(q[0][q[1]][:, :3] / 255); return float((((h > .26) & (h < .93)) & (sv > .35) & (c > .15) & (l > .12) & (l < .9)).mean())
-def tie_like(tex, box=TORSO):   # CAST-5: a dark / contrasting vertical band down the chest centre (a tie or a placket stripe) vs the chest sides, upper 65 % rows
-    q = px(tex)
-    if not q: return 0.0
-    x, y, w, h = box; a = q[0][y:y + int(h * .65), x:x + w, :3] / 255; L = .299 * a[..., 0] + .587 * a[..., 1] + .114 * a[..., 2]
-    cx = L[:, int(w * .44):int(w * .56)].mean(); side = np.concatenate([L[:, int(w * .12):int(w * .3)], L[:, int(w * .7):int(w * .88)]], 1).mean(); return float(abs(cx - side))
-def waist_red(tex, box=TORSO):   # CAST-5: a red / coral belt band = the bottom 20 % of the torso template
-    q = px(tex)
-    if not q: return 0.0
-    x, y, w, h = box; a = q[0][y + int(h * .8):y + h, x:x + w]; op = a[..., 3] > 200
-    if op.sum() < 20: return 0.0
-    hh, l, sv, c = hls_arrays(a[op][:, :3] / 255); return float((red_or_coral(hh, l, sv) & (c > .08)).mean())
 CW = []
 cwp = os.path.join(A.cache, 'crewwear.json')
 if os.path.exists(cwp): CW = [r for r in json.load(open(cwp)).get('items', []) if r.get('ok')]
