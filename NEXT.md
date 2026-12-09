@@ -22,8 +22,7 @@ Current episode: stories/sea-rope ("The Sea Takes One Rope"): script.txt + voice
 Previs before animatic, sequence by sequence, owner approves each: HOOK (F1–F4) → MIDDLE → CLIMAX + PAYOFF → FINAL render. One phase per session; save as you go; the farm (20 shards, keywords on LINE 1 of assets/farm.request) always commits review images; the session opens its own sheets before reporting (LESSONS 1).
 
 ## Where we are (2026-12-09)
-- main: ocean, realistic fleet (look5 re-base), kraken kit, underwater + whirlpool (SEA-2b), LESSONS.md, this brief.
-- Episode branch claude/gallant-ptolemy-j8rs30 (NOT merged): voice + cues, PREFLIGHT.md, wiring (parts/seawire.js, match gate 0/255), knots + props kit, Creator Store importer + r6genuine (engine/store6.js), cast data (cast/searope.json, cast/captain.json).
-- Last result: CAST-2 lineup failed (cameras inside walls/behind the wheel, black squares on crew chests, red coats compete with the hero, 6 crew faces covered).
-- NEXT STEP: CAST-3 fix (visibility gate, sister candidates, captain visible). THEN: SHOT KIT (shot menu + group framing + deoccluder) + HOOK previs F1–F4.
-- Episode plan rules: the kids-format plan rules (pan cap, moving-shot cap, hero-first) do not fit this episode; use an episode rule profile approved by the owner, never switch rules off silently.
+- main: ocean, fleet, kraken kit, underwater + whirlpool, LESSONS.md, this brief. Episode branch claude/gallant-ptolemy-j8rs30 (NOT merged): voice + cues, wiring, knots/props, Creator Store importer, cast data.
+- CAST-3 (3 farm runs, last 48199670580): visibility gate live (parts/seagate.js: 4 candidate cameras, silhouette/unoccluded/clearance, reported per view); open 3x3 spots; black squares gone (weapon block excluded, textures awaited); crew skin 6 tones; faces all visible; 6 sister candidates (review/cast/sister-candidates.png, owner picks; #1 in lineup).
+- STILL FAILING: visibility (SISTER 3/4 camera 1.2 studs from geometry), captain_lean_rail (right hand never lands on the rail, lean tile shows no rail), CREW05 coral vest competes with the hero's red (report gate).
+- NEXT STEP: fix those 3 (lean: find a rail with a clear stretch, camera that shows it), owner picks the sister, THEN SHOT KIT + HOOK previs F1-F4.
