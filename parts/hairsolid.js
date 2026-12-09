@@ -26,7 +26,7 @@ export function rayTris(tri, ox, oy, oz, dx, dy, dz) { let best = Infinity;
 // hit(ox, oy, oz, dx, dy, dz) → distance to the body (skin, shirt, vest) along the ray. Returns the grid: per vertex the front / back radius, the footprint
 // weight (0 outside), the root→tip fade, and the column data. Units: world (the giant's rest pose).
 export const BEARD_SOLID = {NT: 100, NY: 100, thetaMax: 112, top: {chin: -.2, cheek: .42, side: -.05, chinW: .24, cheekW: .66, smooth: 4, band: .3}, backLimit: 1.45, len: {centre: 2.05, side: .8, pow: 1},
-  front: [.07, .36], back: 1.05, slope: .22, jump: .5, conv: .55, hangAfter: .45, skin: .012, dive: .025, inner: .03, clump: {n: 9, amp: .16}, tipRound: .8};
+  front: [.07, .36], back: 1.05, slope: .22, jump: .5, conv: .55, hangAfter: .45, skin: .012, dive: .025, inner: .03, clump: {n: 9, amp: .16}, tipRound: .8, smooth: 0, rootBand: 0, rootLift: .55, drape: 0, noRetreat: false, fill: 0};
 export function beardField(spec, L, hit) { const S = {...BEARD_SOLID, ...spec}, {cx, zA, F, Ey, My, front} = L, NT = S.NT, NY = S.NY, D = Math.PI / 180, Rfar = 5 * F;
   const yHi = Ey + .35 * F, yLo = My - (S.len.centre + .25) * F, th = [], ys = [];
   for (let i = 0; i < NT; i++) th.push(lerp(-S.thetaMax, S.thetaMax, i / (NT - 1)) * D); for (let j = 0; j < NY; j++) ys.push(lerp(yHi, yLo, j / (NY - 1)));
@@ -47,18 +47,36 @@ export function beardField(spec, L, hit) { const S = {...BEARD_SOLID, ...spec}, 
   const zFront = (x, y) => { const t = hit(x, y, front + 5 * F, 0, 0, -1); return Number.isFinite(t) ? front + 5 * F - t : -Infinity; }, tipC = My - S.len.centre * F;
   for (let i = 0; i < NT; i++) { const C = col[i], s = Math.sin(th[i]), c = Math.cos(th[i]); let Rc = 0, h0 = null;
     for (let j = 0; j < NY; j++) { const y = ys[j], k = j * NT + i, rs = Rs[k];
-      if (!h0) { if (y > C.top - S.hangAfter * F || j === 0) Rc = rs; else {   /* through its top band the beard lies ON the skin (never hangs off the lower lip) */ const cur = Rc - S.slope * dyy; if (rs >= cur && rs - Rc < S.jump * F) Rc = rs; else h0 = {x: cx + s * Rc, z: zA + c * Rc, y: ys[j - 1], R: Rc}; } }
-      if (h0) { hang[k] = 1; const f = clamp((h0.y - y) / Math.max(1e-6, h0.y - tipC)), x = cx + (h0.x - cx) * (1 - S.conv * Math.pow(f, 1.3)), zc = h0.z - S.slope * (h0.y - y) * Math.max(0, c), z = Math.max(zc, zFront(x, y) + S.skin * F);
+      if (!h0) { if (y > C.top - S.hangAfter * F || j === 0) Rc = rs; else {   /* through its top band the beard lies ON the skin (never hangs off the lower lip) */ const cur = S.noRetreat ? Rc : Rc - S.slope * dyy;   /* (opt-in noRetreat) a skin that curls in under the jaw starts the hang: the core never follows it inward (a dent that self-shadowed) */ if (rs >= cur && rs - Rc < S.jump * F) Rc = rs; else h0 = {x: cx + s * Rc, z: zA + c * Rc, y: ys[j - 1], R: Rc}; } }
+      if (h0) { hang[k] = 1; const f = clamp((h0.y - y) / Math.max(1e-6, h0.y - tipC)), x = cx + (h0.x - cx) * (1 - S.conv * Math.pow(f, 1.3)), zc = h0.z - S.slope * (h0.y - y) * Math.max(0, c), z = Math.max(zc, zFront(x, y) + S.skin * F, S.drape > 0 && hang[k - NT] ? PC[(k - NT) * 3 + 2] - S.drape * dyy : -Infinity);   // (opt-in drape) once the chest pushes it forward the curtain falls on, never folds back in under the pec (that fold self-shadowed as a dark hole)
         PC.set([x, y, z], k * 3); Rc = (x - cx) * s + (z - zA) * c; }   // (the radius along this column's direction: offsets stay along n(θ))
       else PC.set([cx + s * Rc, y, zA + c * Rc], k * 3);
-      RC[k] = Rc;
+      RC[k] = Rc; } }
+  // (opt-in, S.smooth > 0) SMOOTH THE CORE SURFACE: neighbouring columns leave the skin at different heights, so the raw core steps (ledges / terraces along
+  // the jaw that read as dark blocks at 3/4). A few Laplacian passes over the grid (x, z; y fixed), then nothing inside the skin (on-skin points) or behind
+  // where it hung (hanging points keep z ≥ their raw z, which already rested on the chest).
+  if (S.smooth > 0) { const P0 = PC.slice(), P1 = new Float32Array(PC.length);
+    for (let it = 0; it < S.smooth; it++) { P1.set(PC);
+      for (let j = 0; j < NY; j++) for (let i = 0; i < NT; i++) { const k = j * NT + i; let ax = 0, az = 0, n = 0;
+        for (const [di, dj] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) { const a = i + di, b = j + dj; if (a < 0 || a >= NT || b < 0 || b >= NY) continue; const q = (b * NT + a) * 3; ax += P1[q]; az += P1[q + 2]; n++; }
+        PC[k * 3] = lerp(P1[k * 3], ax / n, .5); PC[k * 3 + 2] = lerp(P1[k * 3 + 2], az / n, .5); } }
+    for (let j = 0; j < NY; j++) for (let i = 0; i < NT; i++) { const k = j * NT + i, s = Math.sin(th[i]), c = Math.cos(th[i]);
+      if (hang[k]) { PC[k * 3 + 2] = Math.max(PC[k * 3 + 2], P0[k * 3 + 2]); RC[k] = (PC[k * 3] - cx) * s + (PC[k * 3 + 2] - zA) * c; }
+      else { let R = (PC[k * 3] - cx) * s + (PC[k * 3 + 2] - zA) * c; R = Math.max(R, Rs[k]); RC[k] = R; PC[k * 3] = cx + s * R; PC[k * 3 + 2] = zA + c * R; } } }
+  for (let i = 0; i < NT; i++) { const C = col[i];
+    for (let j = 0; j < NY; j++) { const y = ys[j], k = j * NT + i, rs = Rs[k], Rc = RC[k];
       const tipY = C.tip + F * .06 * Math.sin(th[i] * 23 + 2) * (1 - Math.abs(th[i]) / (S.thetaMax * D));   // a slightly ragged spade edge (the cards finish it)
       const wv = smooth(C.top, C.top - S.top.band * F, y) * smooth(tipY, tipY + .55 * F, y) * C.wSide; w[k] = wv;
       const yf = (My - y) / F, cl = 1 + S.clump.amp * Math.sin(th[i] * S.clump.n * 2.3 + 1.1 + yf * .9) * Math.sin(th[i] * S.clump.n * .9 + .4 - yf * .6);   // rope-like clumps that twist a little as they fall
       const tf = lerp(S.front[0], S.front[1], smooth(C.top, My - .7 * F, y)) * F * cl, tb = S.back * F * smooth(tipY, tipY + .6 * F, y);
       Rf[k] = hang[k] ? Rc + S.skin * F * (wv > 0 ? 1 : 0) + wv * tf : Rc + lerp(-S.dive, S.skin, smooth(0, .2, wv)) * F + wv * tf;   // on the skin the edge DIVES under it: the hairline is the soft skin / hair crossing, no ledge
       Rb[k] = hang[k] ? (wv > 0 ? Math.min(Rf[k] - .01 * F, Rc - S.skin * F - wv * tb) : Rc) : (wv > 0 ? Math.min(Rf[k] - .01 * F, Math.max(Rc - S.skin * F - wv * tb, rs - S.inner * F)) : rs - S.inner * F);
-      fade[k] = clamp((C.top - y) / Math.max(1e-6, C.top - C.tip)); } }
+      fade[k] = clamp((C.top - y) / Math.max(1e-6, C.top - C.tip)); if (S.rootBand) fade[k] = Math.max(fade[k], S.rootLift * smooth(0, S.rootBand * F, C.top - y)); } }   // (opt-in) dark only at the roots, not down a whole long sideburn
+  // (opt-in, S.fill > 0) FILL THE DENTS of the front surface: a heavy beard bridges the hollows it lies over (the groove under the lower lip, the jaw's turn
+  // into the curtain) instead of following them; each pass lifts a point to its neighbours' mean where that is higher (never lowers: bumps stay).
+  if (S.fill > 0) { const tmp = new Float32Array(Rf.length);
+    for (let it = 0; it < S.fill; it++) { tmp.set(Rf); for (let j = 1; j < NY - 1; j++) for (let i = 1; i < NT - 1; i++) { const k = j * NT + i; if (w[k] <= 0) continue;
+      const m = (tmp[k - 1] + tmp[k + 1] + tmp[k - NT] + tmp[k + NT]) / 4; if (m > tmp[k]) Rf[k] = lerp(tmp[k], m, w[k]); } } }
   return {NT, NY, th, ys, Rs, Rf, Rb, RC, PC, w, fade, hang, col, axis: [cx, zA], yHi, yLo, dy: dyy};
 }
 // the grid → world xyz at radius R along the column's direction n(θ) (the core point + n · (R − core radius))

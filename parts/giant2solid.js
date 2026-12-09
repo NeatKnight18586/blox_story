@@ -33,7 +33,7 @@ export function uvOnSurface(T, wp, index, UV, p, r) { const tri = new T.Triangle
 // → a weight 0..1 (soft: the shell dives under the skin where it falls to 0, so the bald line is a smooth crossing, not triangle steps)
 export function scalpFringe(HS, {E, M, F, cx}, p) { const SC = HS.scalp, hz = E.z - SC.axisBack * F, back = smooth(hz + .2 * F, hz - 1.1 * F, p.z), topY = E.y + (SC.top + SC.topBack * back) * F;
   const e = ((p.y - (E.y + SC.ear[0] * F)) / (SC.ear[2] * F)) ** 2 + ((p.z - (hz + SC.ear[1] * F)) / (SC.ear[3] * F)) ** 2, ear = Math.abs(p.x - cx) > .5 * F ? smooth(1.15, .75, e) : 0;
-  const hem = M.y + (.2 + .1 * Math.sin((p.x - cx) / F * 7.3) + .06 * Math.sin((p.x - cx) / F * 17.1 + 1)) * F;   // a ragged nape hem, not a bowl-cut line
+  const hem = M.y + ((SC.hem ?? .2) + (SC.hemRag ?? .1) * Math.sin((p.x - cx) / F * 7.3) + .06 * Math.sin((p.x - cx) / F * 17.1 + 1) - (SC.nape ?? 0) * Math.exp(-(((p.x - cx) / F) ** 2) / .5)) * F;   // a ragged nape hem, not a bowl-cut line
   return smooth(topY + SC.soft * F, topY - SC.soft * F, p.y) * (1 - ear) * smooth(hem, hem + .22 * F, p.y); }
 
 // ---- 1. THE SOLID HAIR -----------------------------------------------------------------------------------------------------------------------------------------
@@ -60,13 +60,16 @@ export function solidGiantHair(T, ctx) {
   const skinZ = (x, y) => { const t = hit(x, y, front + 4 * F, 0, 0, -1); return Number.isFinite(t) ? front + 4 * F - t : front; };
   const MSPEC = {...(HS.moustache ?? {})}, MP = Object.assign(moustachePath(Object.keys(MSPEC).length ? {...MOUSTACHE_DEF, ...MSPEC} : undefined), {bury: MSPEC.bury ?? MOUSTACHE_DEF.bury}), NR = 14, mpos = [], muv = [], mcol = [], mtan = [], midx = [], mring = [];
   for (const sg of [-1, 1]) { const C = [], NN = [];
-    for (const q of MP) { const x = cx + sg * q.x * F, y = M.y + q.y * F, e = .04 * F, z = skinZ(x, y), gx = (skinZ(x + e, y) - skinZ(x - e, y)) / (2 * e), gy = (skinZ(x, y + e) - skinZ(x, y - e)) / (2 * e);
+    const lipZ = HS.moustacheLip ? (x, y) => Math.min(skinZ(x, y), skinZ(x, y - .06 * F), skinZ(x, y - .12 * F) + .03 * F) : skinZ;   // (opt-in) a ray under the nose can hit its underside (the RIG-3c profile "horn"): take the lip
+    for (const q of MP) { const x = cx + sg * q.x * F, y = M.y + q.y * F, e = .04 * F, z = lipZ(x, y), gx = (skinZ(x + e, y) - skinZ(x - e, y)) / (2 * e), gy = (skinZ(x, y + e) - skinZ(x, y - e)) / (2 * e);
       const n = V3(-gx, -gy, 1).normalize(); NN.push(n); C.push(V3(x, y, z).addScaledVector(n, q.rd * F * (MP.bury ?? .55))); }
     const base = mpos.length / 3; let arc = 0;
     MP.forEach((q, k) => { const tg = C[Math.min(k + 1, C.length - 1)].clone().sub(C[Math.max(k - 1, 0)]).normalize(), B = V3().crossVectors(tg, NN[k]).normalize(), N2 = V3().crossVectors(B, tg).normalize(); if (k) arc += C[k].distanceTo(C[k - 1]);
       const fc = mix(mix(ROOT, MID, .5 + .5 * Math.min(1, q.u * 4)), TIP, .25 + .3 * q.u), ring = [];   // dark only right under the nose, grey-brown out to the ends
       for (let r = 0; r <= NR; r++) { const a = r / NR * 2 * Math.PI, p = C[k].clone().addScaledVector(N2, Math.cos(a) * q.rd * F).addScaledVector(B, Math.sin(a) * q.rh * F); mpos.push(p.x, p.y, p.z); ring.push(p);
-        muv.push(r / NR * (2 * Math.PI * q.rh * F) / tile * 1.3, arc / tile); const under = Math.max(0, Math.sin(a)); mcol.push(...mul(fc, 1 - .25 * under)); const t2 = N2.clone().multiplyScalar(-Math.sin(a)).addScaledVector(B, Math.cos(a)).normalize(); mtan.push(t2.x, t2.y, t2.z, 1); }
+        const under = Math.max(0, Math.sin(a)); mcol.push(...mul(fc, 1 - .25 * under)); const t2 = N2.clone().multiplyScalar(-Math.sin(a)).addScaledVector(B, Math.cos(a)).normalize();
+        if (HS.moustacheFlow) { muv.push(arc / tile * 1.6, r / NR * (2 * Math.PI * q.rh * F) / tile * 1.3); mtan.push(tg.x, tg.y, tg.z, 1); }   // (opt-in) the strands run AROUND the tube (root at the lip → over → down): hair that falls, not a twisted rope
+        else { muv.push(r / NR * (2 * Math.PI * q.rh * F) / tile * 1.3, arc / tile); mtan.push(t2.x, t2.y, t2.z, 1); } }
       mring.push({sg, k, u: q.u, ring, B, N2, c: C[k], q}); });
     for (let k = 0; k < MP.length - 1; k++) for (let r = 0; r < NR; r++) { const a = base + k * (NR + 1) + r, b = a + 1, c = a + NR + 1, d = c + 1; sg > 0 ? midx.push(a, c, b, b, c, d) : midx.push(a, b, c, b, d, c); } }
   // -- the side / back hair: a shell over the scalp region (body triangles), lifted by w = distance to the region's edge (thin at the edge, full inside)
@@ -87,7 +90,7 @@ export function solidGiantHair(T, ctx) {
     const th = lerp(-HS.scalp.dive, HS.scalp.min + w * HS.scalp.thick * (.65 + .55 * low) * lump, smooth(0, .6, f0)) * F, q = p.clone().addScaledVector(n, th);
     smap.set(i, spos.length / 3); spos.push(q.x, q.y, q.z); snrm.push(n.x, n.y, n.z);
     const ang = Math.atan2(p.x - cx, -(p.z - hz)); suv.push(ang * 1.4 * F / (tile * .7), (E.y + 2 * F - p.y) / (tile * .7));
-    const f = clamp(.35 + .35 * (1 - w) + .3 * low), sc0 = mul(mix(ROOT, TIP, f), lerp(.8, 1, w) * (.94 + .12 * (lump - 1) / Math.max(.01, HS.scalp.lump))); scol.push(...sc0); const tg = V3(-(p.z - hz), 0, p.x - cx).normalize(); stan.push(tg.x, tg.y, tg.z, 1); sinfo.push({i, p: q, n, w: Math.min(w, f0), low, f0, c: sc0}); }
+    const f = clamp((HS.scalp.tone ?? .35) + .35 * (1 - w) + .3 * low), sc0 = mul(mix(ROOT, TIP, f), lerp(.8, 1, w) * (.94 + .12 * (lump - 1) / Math.max(.01, HS.scalp.lump))); scol.push(...sc0); const tg = V3(-(p.z - hz), 0, p.x - cx).normalize(); stan.push(tg.x, tg.y, tg.z, 1); sinfo.push({i, p: q, n, w: Math.min(w, f0), low, f0, c: sc0}); }
   const sidx = stri.map(i => smap.get(i));
   // -- the solid base meshes (one material, opaque)
   const maps = strandMaps(T, HS.strands ?? {}), mat = patch(solidHairMaterial(T, maps, HS.material ?? {})), mapsS = strandMaps(T, {...(HS.strands ?? {}), ...(HS.scalp.strands ?? {})}), matS = patch(solidHairMaterial(T, mapsS, HS.material ?? {}));
@@ -95,9 +98,9 @@ export function solidGiantHair(T, ctx) {
   // -- EDGE CARDS (outline only, rooted inside the base)
   const cardsB = [], cardsS = [], R3 = v => [v.x, v.y, v.z];
   const pickW = (list, n, wt) => { const tot = list.reduce((a, x) => a + wt(x), 0), outL = []; for (let k = 0; k < n && list.length; k++) { let r = rnd() * tot; for (const x of list) { r -= wt(x); if (r <= 0) { outL.push(x); break; } } } return outL; };
-  { const cand = []; for (let j = 0; j < NY; j++) for (let i = 0; i < NT; i++) { const k = j * NT + i, w = BF.w[k]; if (w > .015 && w < HS.cards.band) cand.push({i, j, k}); }
+  { const cand = []; for (let j = 0; j < NY; j++) for (let i = 0; i < NT; i++) { const k = j * NT + i, w = BF.w[k]; if (w > .015 && w < HS.cards.band && BF.fade[k] >= (HS.cards.minFade ?? 0)) cand.push({i, j, k}); }   // (opt-in minFade) never on the top hairline (on the skin): only the outline
     for (const c of pickW(cand, HS.cards.beard, x => .3 + 2 * BF.fade[x.k])) { const th = BF.th[c.i], o = [Math.sin(th), 0, Math.cos(th)], t = [Math.cos(th), 0, -Math.sin(th)], depth = Math.min(.4 * (BF.Rf[c.k] - BF.Rb[c.k]), .12 * F);
-      const root = fieldPos(BF, c.i, c.j, BF.Rf[c.k] - depth), side = Math.abs(th) > .8 ? Math.sign(th) * .25 : 0, lat = (rnd() - .5) * .3 + side;
+      const root = fieldPos(BF, c.i, c.j, BF.Rf[c.k] - depth), side = Math.abs(th) > .8 ? Math.sign(th) * (HS.cards.sideLat ?? .25) : 0, lat = (rnd() - .5) * .3 + side;
       const dir = norm([o[0] * .12 + t[0] * lat, -1, o[2] * .12 + t[2] * lat]), f = BF.fade[c.k], r = rnd();
       const cb = mix(ROOT, TIP, Math.pow(f, .7)); cardsB.push({root, dir, nrm: o, len: (.18 + .3 * r) * F * (.7 + .6 * f), w: (.16 + .1 * rnd()) * F, col: Math.floor(rnd() * 8), c0: cb, c1: mix(cb, TIP, .4)}); }
     const surf = []; for (let j = 0; j < NY; j++) for (let i = 0; i < NT; i++) { const k = j * NT + i; if (BF.w[k] > .6 && BF.hang[k]) surf.push({i, j, k}); }
@@ -105,7 +108,7 @@ export function solidGiantHair(T, ctx) {
       cardsB.push({root: fieldPos(BF, c.i, c.j, BF.Rf[c.k] - .035 * F), dir: norm([o[0] * .07 + (rnd() - .5) * .2, -1, o[2] * .07]), nrm: o, len: (.2 + .12 * rnd()) * F, w: .1 * F, col: Math.floor(rnd() * 8), c0: mix(ROOT, TIP, Math.pow(f, .7)), c1: TIP}); }
     // the moustache's lower edge: short cards hanging over the lip line (breaks the band)
     for (const R of mring) { if (R.u < .04 || R.u > .9) continue; for (let m = 0; m < HS.cards.moustache; m++) { const a = Math.PI / 2 + (rnd() - .5) * .9, p = R.c.clone().addScaledVector(R.N2, Math.cos(a) * R.q.rd * F * .6).addScaledVector(R.B, Math.sin(a) * R.q.rh * F * .6);
-      const mc = mix(mix(ROOT, MID, .5 + .5 * Math.min(1, R.u * 4)), TIP, .25 + .3 * R.u); cardsB.push({root: R3(p), dir: norm([R.sg * .35 * (rnd() + .3), -1, .2]), nrm: R3(R.N2), len: (.08 + .1 * rnd()) * F, w: (.06 + .04 * rnd()) * F, col: Math.floor(rnd() * 8), c0: mul(mc, .8), c1: mc}); } }
+      const mc = mix(mix(ROOT, MID, .5 + .5 * Math.min(1, R.u * 4)), TIP, .25 + .3 * R.u); cardsB.push({root: R3(p), dir: norm([R.sg * .35 * (rnd() + .3), -1, .2]), nrm: R3(R.N2), len: (HS.cards.mLen ?? [.08, .1])[0] * F + (HS.cards.mLen ?? [.08, .1])[1] * rnd() * F, w: (.06 + .04 * rnd()) * F, col: Math.floor(rnd() * 8), c0: mul(mc, .8), c1: mc}); } }
     // the side / back hair: the outline band (heavier at the lower edge), lying down + back along the shell; short near the top edge (no crown fans)
     for (const s of pickW(sinfo.filter(s => s.w < HS.cards.band && s.f0 > .35), HS.cards.scalp, s => .25 + 2.5 * s.low)) { const n = s.n, dd = V3((rnd() - .5) * .5, -1, -.35), dt = dd.clone().sub(n.clone().multiplyScalar(dd.dot(n))).normalize().addScaledVector(n, .1).normalize();
       const root = s.p.clone().addScaledVector(n, -.035 * F); cardsS.push({root: R3(root), dir: R3(dt), nrm: R3(n), len: (.1 + .28 * s.low * (.5 + rnd())) * F, w: (.12 + .07 * rnd()) * F, col: Math.floor(rnd() * 8), c0: mul(s.c, .85), c1: s.c}); } }
@@ -126,13 +129,20 @@ export function solidGiantHair(T, ctx) {
     const m = new T.SkinnedMesh(geo, matl); m.name = name; m.frustumCulled = false; m.castShadow = m.receiveShadow = true; body.parent.add(m); m.position.copy(body.position); m.quaternion.copy(body.quaternion); m.scale.copy(body.scale);
     m.bind(body.skeleton, body.bindMatrix); ctx.meshes.push(m); return m; };
   const leafGeo = l => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(l.pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(l.uv, 2)); g.setAttribute('normal', new T.Float32BufferAttribute(l.nrm, 3)); g.setIndex(l.idx); return g; };
-  const beard = make(beardGeo, mat, 'giant_hair_beard', beardV), moustache = make(mouGeo, mat, 'giant_hair_moustache', beardV), scalp = make(scalpGeo, matS, 'giant_hair_scalp', scalpV);
+  // (moustacheOffset, opt-in) where the moustache flows into the beard the two surfaces coincide: z-fighting whose winner depended on the draw order (a shard
+  // mismatch, H6d alone vs in the run); a polygon offset makes the moustache always win
+  const beard = make(beardGeo, mat, 'giant_hair_beard', beardV), moustache = make(mouGeo, HS.moustacheOffset ? Object.assign(patch(solidHairMaterial(T, maps, HS.material ?? {})), {polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2}) : mat, 'giant_hair_moustache', beardV), scalp = make(scalpGeo, matS, 'giant_hair_scalp', scalpV);
+  if (HS.shadowPush) for (const m of [beard, moustache, scalp]) m.customDepthMaterial = pushedDepth(T, HS.shadowPush * F);   // (opt-in) no hard self-shadow ovals on the solid hair; it still shadows the chest / neck
   const cardsBeard = make(cardBGeo, cardMat, 'giant_haircards_beard', beardV), cardsScalp = make(cardSGeo, cardMat, 'giant_haircards_scalp', scalpV);
   const leafBeard = leafB.length ? make(leafGeo(lB), leafMat, 'giant_leaves_beard', beardV) : null, leafScalp = leafS.length ? make(leafGeo(lS), leafMat, 'giant_leaves_scalp', scalpV) : null;
   info.solid = {beard: {verts: nv * 2, tris: bidx.length / 3, hang: BF.hang.reduce((a, b) => a + b, 0)}, moustache: {verts: mpos.length / 3, tris: midx.length / 3}, scalp: {verts: spos.length / 3, tris: sidx.length / 3},
     cards: {beard: cardsB.length, scalp: cardsS.length}, leaves: {beard: leafB.length, scalp: leafS.length}, soupTris: soup.length / 9, axisBack: HS.axisBack};
   return {spring: [beard, moustache, cardsBeard, leafBeard].filter(Boolean), still: [scalp, cardsScalp, leafScalp].filter(Boolean), maps, field: BF};
 }
+// the shadow-map depth of a solid hair base pushed AWAY from the light by `push` (world units, light view space): the base does not hard-shadow itself (a
+// smooth volume lit at a grazing sun read as dark holes), anything farther than `push` behind it (the chest, the neck) is still shadowed. Skinning as usual.
+export function pushedDepth(T, push) { const m = new T.MeshDepthMaterial({depthPacking: T.RGBADepthPacking}); m.onBeforeCompile = sh => { sh.uniforms.uPush = {value: push};
+  sh.vertexShader = 'uniform float uPush;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n\tmvPosition.z -= uPush; gl_Position = projectionMatrix * mvPosition;'); }; m.customProgramCacheKey = () => 'pushedDepth' + push; return m; }
 const norm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
 function geoOf(T, pos, uv, col, tan, idx) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('uv', new T.BufferAttribute(uv, 2)); g.setAttribute('color', new T.BufferAttribute(col, 3));
   g.setAttribute('tangent', new T.BufferAttribute(tan, 4)); g.setIndex(idx); g.computeVertexNormals(); return g; }
@@ -244,7 +254,7 @@ export function vestLeather(T, {O, tunic, body, H, axis, hemY, neckY, leather, r
     let X = -dx + gxn, Y = dy + gyn, Z = 1; const l = Math.hypot(X, Y, Z), i = (y * Wc + x) * 4; N[i] = (X / l * .5 + .5) * 255; N[i + 1] = (Y / l * .5 + .5) * 255; N[i + 2] = (Z / l * .5 + .5) * 255; N[i + 3] = 255; }
   nx.putImageData(NI, 0, 0);
   const map = new T.CanvasTexture(ac), nmap = new T.CanvasTexture(nc); map.colorSpace = T.SRGBColorSpace; for (const t of [map, nmap]) { t.anisotropy = 8; t.wrapS = T.RepeatWrapping; t.wrapT = T.ClampToEdgeWrapping; }
-  const rough = leather.roughnessMap ?? null; if (rough) { rough.wrapS = rough.wrapT = T.RepeatWrapping; rough.repeat.set(circ / O.grain, hgt / O.grain); }
-  const m = patch(new T.MeshStandardMaterial({map, normalMap: nmap, normalScale: new T.Vector2(1, 1), roughnessMap: rough, roughness: O.roughness, metalness: 0, envMapIntensity: .7, side: T.DoubleSide, vertexColors: true}));
+  const rough = O.noRoughMap ? null : leather.roughnessMap ?? null; if (rough) { rough.wrapS = rough.wrapT = T.RepeatWrapping; rough.repeat.set(circ / O.grain, hgt / O.grain); }
+  const m = patch(new T.MeshStandardMaterial({map, normalMap: nmap, normalScale: new T.Vector2(1, 1), roughnessMap: rough, roughness: O.roughness, metalness: 0, envMapIntensity: O.env ?? .7, side: T.DoubleSide, vertexColors: true}));
   tunic.material = m; return {canvas: [Wc, Hc], pxPerUnit: +kp.toFixed(2), circ: +circ.toFixed(1), patches: patches.length, seams: O.seams.length, seamSplit: extra.length, edgeBand: O.wear.band, grainFrom: leather.map ? "albedo" : leather.aoMap ? "ao" : "rough"};
 }
