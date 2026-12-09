@@ -1,19 +1,22 @@
 PASS frames_rendered 
 PASS asset_loaded 
-PASS face_visible 
-REPORT-FAIL hero_most_saturated {"report": true, "hero": {"pixels": 230106, "p98": 0.364, "mean": 0.039, "strongShare": 0.0069}, "top_other": ["CREW05", {"pixels": 222101, "p98": 0.66, "mean": 0.063, "strongShare": 0.0339}], "note": "REPORT: the owner decides if it fails"}
+FAIL face_visible {"hidden_by_slot": {"HERO": {"brow": [0, 26], "eye": [0, 118], "withPieces": {"brow": [0, 26], "eye": [0, 118]}, "pieces_ok": true}, "SISTER": {"brow": [0, 10], "eye": [0, 30], "withPieces": {"brow": [0, 10], "eye": [0, 30]}, "pieces_ok": true}, "CREW01": {"brow": [0, 10], "eye": [0, 30], "withPieces": {"brow": [0, 10], "eye": [0, 30]}, "pieces_ok": true}, "CREW02": {"brow": [0, 10], "eye": [0, 34], "withPieces": {"brow": [0, 10], "eye": [0, 34]}, "pieces_ok": true}, "KNOTMASTER": {"brow": [0, 1
+REPORT-FAIL hero_most_saturated {"report": true, "hero": {"pixels": 230106, "p98": 0.364, "mean": 0.039, "strongShare": 0.0069}, "top_other": ["CREW03", {"pixels": 227346, "p98": 0.57, "mean": 0.072, "strongShare": 0.04}], "note": "REPORT: the owner decides if it fails"}
 PASS hero_no_clipping 
 PASS weapons_rest 
 PASS no_scripts_imported 
 PASS surface_gate 
 PASS r6_genuine_joints 
-FAIL deck_placement {"errors": {"L_CAPTAIN_lean": ["lean: hands do not touch the rail [-0.076,null]"]}}
+PASS deck_placement 
 PASS crew_palette 
 PASS crew_no_two_alike 
-FAIL visibility {"fails": {"L_SISTER_q34": {"fails": ["camera 1.19 studs from geometry < 2"], "chosen": {"yaw": 130, "el": 6, "dist": 9.78, "sil": 0.404, "unocc": 1, "samples": 162, "occluders": [], "clear": 1.19}, "occluders": []}}, "rule": "subject silhouette >= 25 % of the frame (>= 8 % for the whole-cast wide), >= 90 % unoccluded (rays through the silhouette pixels), camera >= 2 studs from all geometry; best of up to 4 candidate cameras per view"}
-FAIL captain_lean_rail {"lean": {"id": "KNOTMASTER", "rail": {"x": 13.95, "y": 16.02, "z": 15.2, "u": 0.3, "side": 1}, "shoulderDeg": 96, "angleErr": 0.097, "handGaps": [-0.076, null], "pass": false, "rule": "both hand tips within .3 stud of the rail top"}, "rule": "both hand tips within .3 stud of the ship rail top"}
-PASS sister_candidates 
-  duration_ms: 0.509544
+FAIL visibility {"fails": {"L_SISTER_q34": {"fails": ["camera 1.19 studs from geometry < 2"], "chosen": {"yaw": 130, "el": 6, "dist": 9.78, "sil": 0.404, "unocc": 1, "samples": 162, "occluders": [], "clear": 1.19}, "occluders": []}, "L_GROUP_phone": {"fails": ["HERO: unoccluded 50.3 % < 90 % (covered by torso x30, rightArm x26, rightLeg x14)", "KNOTMASTER: unoccluded 75.1 % < 90 % (covered by leftArm x19, torso x13, face_decal x5)"], "chosen": {"yaw": 155, "el": 5, "dist": 15, "sil": 0.4558, "unocc": 0.9938, "s
+PASS sister_locked 
+PASS crew_heads 
+PASS crew_tops 
+PASS crew_no_red 
+PASS captain_unique 
+  duration_ms: 0.425264
   type: 'test'
   ...
 1..28
@@ -24,6 +27,6 @@ PASS sister_candidates
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 892.144878
+# duration_ms 830.307549
 PASS npm test
 PASS no Roblox files tracked (D6)

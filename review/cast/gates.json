@@ -3,14 +3,14 @@
   "frames_rendered": {
    "pass": true,
    "missing": [],
-   "count": 74
+   "count": 73
   },
   "asset_loaded": {
    "pass": true,
    "missing": {}
   },
   "face_visible": {
-   "pass": true,
+   "pass": false,
    "hidden_by_slot": {
     "HERO": {
      "brow": [
@@ -140,24 +140,24 @@
     },
     "CREW04": {
      "brow": [
-      0,
+      10,
       10
      ],
      "eye": [
-      0,
+      12,
       30
      ],
      "withPieces": {
       "brow": [
-       0,
+       10,
        10
       ],
       "eye": [
-       0,
+       12,
        30
       ]
      },
-     "pieces_ok": true
+     "pieces_ok": false
     },
     "CREW05": {
      "brow": [
@@ -204,13 +204,23 @@
     "CREW07": {
      "brow": [
       0,
-      0
+      10
      ],
      "eye": [
       0,
-      0
+      30
      ],
-     "note": "no head parts"
+     "withPieces": {
+      "brow": [
+       0,
+       10
+      ],
+      "eye": [
+       0,
+       30
+      ]
+     },
+     "pieces_ok": true
     },
     "CREW08": {
      "brow": [
@@ -302,20 +312,20 @@
       10
      ],
      "eye": [
-      0,
+      30,
       30
      ],
      "withPieces": {
       "brow": [
-       5,
+       0,
        10
       ],
       "eye": [
-       16,
+       30,
        30
       ]
      },
-     "pieces_ok": true
+     "pieces_ok": false
     }
    },
    "note": "brow / eye samples hidden by hat + hair from a fan of cameras (first number = hidden): none allowed; a face piece (eyepatch / beard) may cover <= 55 % (one eye + its brow)"
@@ -330,12 +340,12 @@
     "strongShare": 0.0069
    },
    "top_other": [
-    "CREW05",
+    "CREW03",
     {
-     "pixels": 222101,
-     "p98": 0.66,
-     "mean": 0.063,
-     "strongShare": 0.0339
+     "pixels": 227346,
+     "p98": 0.57,
+     "mean": 0.072,
+     "strongShare": 0.04
     }
    ],
    "note": "REPORT: the owner decides if it fails"
@@ -364,7 +374,7 @@
   "weapons_rest": {
    "pass": true,
    "fails": {},
-   "rule": "every sword / pistol / dagger rides the torso (never an arm), tip within 40 deg of straight down, in every pose (deck frames incl. captain stand / hat tip / lean, sources, audits)"
+   "rule": "every sword / pistol / dagger rides the torso (never an arm), tip within 40 deg of straight down, in every pose (deck frames incl. captain stand / hat tip, sources, audits)"
   },
   "no_scripts_imported": {
    "pass": true,
@@ -678,12 +688,8 @@
    }
   },
   "deck_placement": {
-   "pass": false,
-   "errors": {
-    "L_CAPTAIN_lean": [
-     "lean: hands do not touch the rail [-0.076,null]"
-    ]
-   }
+   "pass": true,
+   "errors": {}
   },
   "crew_palette": {
    "pass": true,
@@ -713,44 +719,138 @@
       "clear": 1.19
      },
      "occluders": []
+    },
+    "L_GROUP_phone": {
+     "fails": [
+      "HERO: unoccluded 50.3 % < 90 % (covered by torso x30, rightArm x26, rightLeg x14)",
+      "KNOTMASTER: unoccluded 75.1 % < 90 % (covered by leftArm x19, torso x13, face_decal x5)"
+     ],
+     "chosen": {
+      "yaw": 155,
+      "el": 5,
+      "dist": 15,
+      "sil": 0.4558,
+      "unocc": 0.9938,
+      "samples": 161,
+      "occluders": [
+       "pbr:ship_pinnace:ship_pinnace_details x1"
+      ],
+      "each": [
+       {
+        "id": "HERO",
+        "sil": 0.2012,
+        "unocc": 0.5031,
+        "samples": 163,
+        "occluders": [
+         "torso x30",
+         "rightArm x26",
+         "rightLeg x14"
+        ]
+       },
+       {
+        "id": "SISTER",
+        "sil": 0.1774,
+        "unocc": 0.9881,
+        "samples": 168,
+        "occluders": [
+         "pbr:ship_pinnace:ship_pinnace_details x1",
+         "rightArm x1"
+        ]
+       },
+       {
+        "id": "KNOTMASTER",
+        "sil": 0.2237,
+        "unocc": 0.7515,
+        "samples": 165,
+        "occluders": [
+         "leftArm x19",
+         "torso x13",
+         "face_decal x5"
+        ]
+       }
+      ],
+      "clear": 99
+     },
+     "occluders": [
+      "pbr:ship_pinnace:ship_pinnace_details x1"
+     ]
     }
    },
    "rule": "subject silhouette >= 25 % of the frame (>= 8 % for the whole-cast wide), >= 90 % unoccluded (rays through the silhouette pixels), camera >= 2 studs from all geometry; best of up to 4 candidate cameras per view"
   },
-  "captain_lean_rail": {
-   "pass": false,
-   "lean": {
-    "id": "KNOTMASTER",
-    "rail": {
-     "x": 13.95,
-     "y": 16.02,
-     "z": 15.2,
-     "u": 0.3,
-     "side": 1
-    },
-    "shoulderDeg": 96,
-    "angleErr": 0.097,
-    "handGaps": [
-     -0.076,
-     null
-    ],
-    "pass": false,
-    "rule": "both hand tips within .3 stud of the rail top"
-   },
-   "rule": "both hand tips within .3 stud of the ship rail top"
-  },
-  "sister_candidates": {
+  "sister_locked": {
    "pass": true,
-   "rendered": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-   ],
-   "found": 6,
-   "sheet": "review/cast/sister-candidates.png"
+   "candidate": 1,
+   "scale": 0.85,
+   "rule": "owner pick #1 locked by id, scale 0.85"
+  },
+  "crew_heads": {
+   "pass": true,
+   "heads": {
+    "CREW01": "bandana",
+    "CREW02": "knitcap",
+    "CREW03": "hair",
+    "CREW04": "headscarf",
+    "CREW05": "bandana",
+    "CREW06": "sailorcap",
+    "CREW07": "plainhat",
+    "CREW08": "knitcap",
+    "CREW09": "hair",
+    "CREW10": "headscarf",
+    "CREW11": "knitcap",
+    "CREW12": "plainhat"
+   },
+   "found": {
+    "heads": {
+     "bandana": 2,
+     "headscarf": 2,
+     "knitcap": 8,
+     "sailorcap": 7,
+     "hair": 12,
+     "plainhat": 11
+    },
+    "tops": {
+     "vest": 0,
+     "striped": 11,
+     "work": 26
+    },
+    "rejected": 11
+   },
+   "distinct": 12,
+   "plain_hats": 2,
+   "kinds": 6,
+   "rule": "no skull tricorn / captain hat on the crew, 12 different heads, >= 4 kinds (bandana, headscarf, knit cap, sailor cap, messy hair), <= 2 small plain hats"
+  },
+  "crew_tops": {
+   "pass": true,
+   "tops": {
+    "CREW01": "striped",
+    "CREW02": "striped",
+    "CREW03": "work",
+    "CREW04": "striped",
+    "CREW05": "striped",
+    "CREW06": "work",
+    "CREW07": "striped",
+    "CREW08": "striped",
+    "CREW09": "work",
+    "CREW10": "striped",
+    "CREW11": "striped",
+    "CREW12": "work"
+   },
+   "coats": 0,
+   "rule": "vests, striped / plain work shirts; <= 3 coats"
+  },
+  "crew_no_red": {
+   "pass": true,
+   "red": {},
+   "rule": "no red / coral garment on the crew (the hero beanie is the only strong red)"
+  },
+  "captain_unique": {
+   "pass": true,
+   "hat": "Hat",
+   "coat": 169978193,
+   "coat_on_crew": [],
+   "rule": "the only skull tricorn + feather, long teal coat from the pool (never on the crew), sword at rest"
   }
  },
  "ok": false
