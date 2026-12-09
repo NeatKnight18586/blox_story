@@ -1,4 +1,261 @@
 {
+ "SISTER_CANDIDATES": [
+  {
+   "n": 1,
+   "shirt": {
+    "id": 133978763695084,
+    "name": "Cute shirt \u2661 ",
+    "hex": "#d9a98b",
+    "link": "https://www.roblox.com/catalog/133978763695084"
+   },
+   "pants": {
+    "id": 15785072199,
+    "name": "Girl pants",
+    "hex": "#aeaeae",
+    "link": "https://www.roblox.com/catalog/15785072199"
+   },
+   "hair": {
+    "id": 121457713458895,
+    "name": "Accessory (Meshes/MA22Accessory)",
+    "link": "https://www.roblox.com/catalog/121457713458895"
+   },
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "youth",
+     "age": 11,
+     "scale": 0.85,
+     "skin": "#F1C27D",
+     "face": "happy",
+     "faceStyle": "v6",
+     "hair": null
+    },
+    "shirt": 133978763695084,
+    "pants": 15785072199,
+    "hair": {
+     "id": 121457713458895,
+     "name": "Accessory (Meshes/MA22Accessory)"
+    },
+    "hat": null,
+    "extras": [],
+    "weapons": [],
+    "bodyAcc": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "happy"
+     ],
+     "lifts": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    }
+   }
+  },
+  {
+   "n": 2,
+   "shirt": {
+    "id": 1370589751,
+    "name": "Hoodie Girl",
+    "hex": "#c1c1be",
+    "link": "https://www.roblox.com/catalog/1370589751"
+   },
+   "pants": {
+    "id": 5134500102,
+    "name": "Girl pants",
+    "hex": "#98b7d5",
+    "link": "https://www.roblox.com/catalog/5134500102"
+   },
+   "hair": {
+    "id": 110842783614914,
+    "name": "Accessory (pigtails)",
+    "link": "https://www.roblox.com/catalog/110842783614914"
+   },
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "youth",
+     "age": 11,
+     "scale": 0.85,
+     "skin": "#F1C27D",
+     "face": "happy",
+     "faceStyle": "v6",
+     "hair": null
+    },
+    "shirt": 1370589751,
+    "pants": 5134500102,
+    "hair": {
+     "id": 110842783614914,
+     "name": "Accessory (pigtails)"
+    },
+    "hat": null,
+    "extras": [],
+    "weapons": [],
+    "bodyAcc": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "happy"
+     ],
+     "lifts": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    }
+   }
+  },
+  {
+   "n": 3,
+   "shirt": {
+    "id": 15409113851,
+    "name": "Hoodie Girl",
+    "hex": "#969496",
+    "link": "https://www.roblox.com/catalog/15409113851"
+   },
+   "pants": {
+    "id": 7206402973,
+    "name": "Girl pants",
+    "hex": "#606e7a",
+    "link": "https://www.roblox.com/catalog/7206402973"
+   },
+   "hair": {
+    "id": 128969661862452,
+    "name": "Accessory (pigtails)",
+    "link": "https://www.roblox.com/catalog/128969661862452"
+   },
+   "entry": {
+    "kit": "store6",
+    "rig": "r6genuine",
+    "preset": {
+     "tier": "hero",
+     "body": "v5",
+     "build": "youth",
+     "age": 11,
+     "scale": 0.85,
+     "skin": "#F1C27D",
+     "face": "happy",
+     "faceStyle": "v6",
+     "hair": null
+    },
+    "shirt": 15409113851,
+    "pants": 7206402973,
+    "hair": {
+     "id": 128969661862452,
+     "name": "Accessory (pigtails)"
+    },
+    "hat": null,
+    "extras": [],
+    "weapons": [],
+    "bodyAcc": [],
+    "hatFit": {
+     "solve": true,
+     "faces": [
+      "happy"
+     ],
+     "lifts": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ],
+     "tilts": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    }
+   }
+  }
+ ],
  "_doc": "CAST-2 (owner 2026-12-08): the SEA-ROPE cast on GENUINE R6 from imported Creator Store models (ids only, D6; scripts/v2/cast-remix.py on the farm). HERO = cast/hero.json; KNOTMASTER = THE CAPTAIN (cast/captain.json).",
  "CAST": {
   "HERO": {
@@ -16,63 +273,21 @@
     "build": "youth",
     "age": 11,
     "scale": 0.85,
+    "skin": "#F1C27D",
     "face": "happy",
     "faceStyle": "v6",
-    "hair": null,
-    "skin": "#cc8e69"
+    "hair": null
    },
-   "body": {
-    "from": 9746574539
-   },
+   "shirt": 133978763695084,
+   "pants": 15785072199,
    "hair": {
-    "id": "s9746574539_2",
-    "name": "blondeAccessory"
+    "id": 121457713458895,
+    "name": "Accessory (Meshes/MA22Accessory)"
    },
-   "hat": {
-    "id": "s9746574539_1",
-    "name": "LadyPirateHat",
-    "scale": 1,
-    "lift": 0
-   },
+   "hat": null,
    "extras": [],
-   "bodyAcc": [
-    {
-     "key": "s9746574539_3",
-     "part": "torso",
-     "name": "Lovebird"
-    }
-   ],
-   "weapons": [
-    {
-     "key": "s9746574539_4",
-     "kind": "sword",
-     "name": "Anglers SabreAccessory",
-     "rest": {
-      "size": [
-       0.437,
-       1.101,
-       4.558
-      ],
-      "axis": 2,
-      "dir": [
-       0,
-       0,
-       1
-      ],
-      "centre": [
-       1.435,
-       -1.231,
-       -1.521
-      ],
-      "grip": [
-       1.435,
-       -1.231,
-       -1.521
-      ],
-      "length": 4.558
-     }
-    }
-   ],
+   "weapons": [],
+   "bodyAcc": [],
    "hatFit": {
     "solve": true,
     "faces": [
@@ -113,9 +328,7 @@
      30
     ]
    },
-   "source": 9746574539,
-   "shirt": 6636232134,
-   "pants": 6636229385
+   "candidate": 1
   },
   "KNOTMASTER": {
    "kit": "store6",
@@ -145,34 +358,34 @@
    "bodyAcc": [],
    "weapons": [
     {
-     "key": "s24059013_2",
+     "key": "s9746574539_4",
      "kind": "sword",
-     "name": "Handle",
+     "name": "Anglers SabreAccessory",
      "rest": {
       "size": [
-       1.045,
-       2.385,
-       1.171
+       0.437,
+       1.101,
+       4.558
       ],
-      "axis": 1,
+      "axis": 2,
       "dir": [
        0,
-       1,
-       0
+       0,
+       1
       ],
       "centre": [
-       1.102,
-       0.004,
-       0.02
+       1.435,
+       -1.231,
+       -1.521
       ],
       "grip": [
-       1.1,
-       0,
-       0
+       1.435,
+       -1.231,
+       -1.521
       ],
-      "length": 2.385
+      "length": 4.558
      },
-     "from": 24059013
+     "from": 9746574539
     }
    ],
    "hatFit": {
@@ -241,50 +454,17 @@
     "faceStyle": "v6",
     "hair": null
    },
-   "shirt": 13561104,
-   "pants": 970817861,
+   "shirt": 169978193,
+   "pants": 11316978,
    "hat": {
     "id": "s78647369494182_1",
     "name": "PirateHat",
     "scale": 1,
     "lift": 0
    },
-   "hair": {
-    "id": "s10483006031_3",
-    "name": "NerdHair"
-   },
+   "hair": null,
    "extras": [],
-   "weapons": [
-    {
-     "key": "s24059013_2",
-     "kind": "sword",
-     "name": "Handle",
-     "rest": {
-      "size": [
-       1.045,
-       2.385,
-       1.171
-      ],
-      "axis": 1,
-      "dir": [
-       0,
-       1,
-       0
-      ],
-      "centre": [
-       1.102,
-       0.004,
-       0.02
-      ],
-      "grip": [
-       1.1,
-       0,
-       0
-      ],
-      "length": 2.385
-     }
-    }
-   ],
+   "weapons": [],
    "bodyAcc": [],
    "hatFit": {
     "solve": true,
@@ -327,17 +507,17 @@
     ]
    },
    "recipe": {
-    "shirt": "13561104 from #5",
-    "pants": "970817861 from #13",
+    "shirt": "169978193 from #4",
+    "pants": "11316978 from #5",
     "hat": "PirateHat from #8",
-    "hair": "NerdHair from #13",
+    "hair": null,
     "extra": null,
-    "weapon": "sword Handle from #5 (at rest)",
+    "weapon": null,
     "skin": "#FFCC99",
     "face": "neutral",
     "colors": {
-     "shirt": "#191912",
-     "pants": "#2a1d1e"
+     "shirt": "#271f20",
+     "pants": "#402105"
     }
    }
   },
@@ -349,13 +529,13 @@
     "body": "v5",
     "build": "adult_m",
     "scale": 1.01,
-    "skin": "#FFCC99",
+    "skin": "#6B4423",
     "face": "happy",
     "faceStyle": "v6",
     "hair": null
    },
-   "shirt": 467720337,
-   "pants": 169978310,
+   "shirt": 185799058,
+   "pants": 185799203,
    "hat": {
     "id": "s78785171058444_1",
     "name": "PirateHat",
@@ -367,37 +547,7 @@
     "name": "NerdHair"
    },
    "extras": [],
-   "weapons": [
-    {
-     "key": "s24059013_2",
-     "kind": "sword",
-     "name": "Handle",
-     "rest": {
-      "size": [
-       1.045,
-       2.385,
-       1.171
-      ],
-      "axis": 1,
-      "dir": [
-       0,
-       1,
-       0
-      ],
-      "centre": [
-       1.102,
-       0.004,
-       0.02
-      ],
-      "grip": [
-       1.1,
-       0,
-       0
-      ],
-      "length": 2.385
-     }
-    }
-   ],
+   "weapons": [],
    "bodyAcc": [],
    "hatFit": {
     "solve": true,
@@ -440,17 +590,17 @@
     ]
    },
    "recipe": {
-    "shirt": "467720337 from #8",
-    "pants": "169978310 from #9",
+    "shirt": "185799058 from #7",
+    "pants": "185799203 from #7",
     "hat": "PirateHat from #9",
     "hair": "NerdHair from #13",
     "extra": null,
-    "weapon": "sword Handle from #5 (at rest)",
-    "skin": "#FFCC99",
+    "weapon": null,
+    "skin": "#6B4423",
     "face": "happy",
     "colors": {
-     "shirt": "#3b1f28",
-     "pants": "#1c222a"
+     "shirt": "#85765e",
+     "pants": "#303030"
     }
    }
   },
@@ -462,13 +612,13 @@
     "body": "v5",
     "build": "adult_m",
     "scale": 0.96,
-    "skin": "#CC8E69",
+    "skin": "#8D5524",
     "face": "neutral",
     "faceStyle": "v6",
     "hair": null
    },
-   "shirt": 169978193,
-   "pants": 970817861,
+   "shirt": 13561104,
+   "pants": 169978310,
    "hat": {
     "id": "s72445839506815_2",
     "name": "PirateHat",
@@ -476,153 +626,8 @@
     "lift": 0
    },
    "hair": null,
-   "extras": [
-    {
-     "id": "s10483006031_1",
-     "name": "StitchedEyepath"
-    }
-   ],
-   "weapons": [
-    {
-     "key": "s24059013_2",
-     "kind": "sword",
-     "name": "Handle",
-     "rest": {
-      "size": [
-       1.045,
-       2.385,
-       1.171
-      ],
-      "axis": 1,
-      "dir": [
-       0,
-       1,
-       0
-      ],
-      "centre": [
-       1.102,
-       0.004,
-       0.02
-      ],
-      "grip": [
-       1.1,
-       0,
-       0
-      ],
-      "length": 2.385
-     }
-    }
-   ],
-   "bodyAcc": [],
-   "hatFit": {
-    "solve": true,
-    "faces": [
-     "neutral"
-    ],
-    "lifts": [
-     0.0,
-     0.05,
-     0.1,
-     0.15,
-     0.2,
-     0.25,
-     0.3,
-     0.35,
-     0.4,
-     0.45,
-     0.5,
-     0.55,
-     0.6,
-     0.65,
-     0.7,
-     0.75,
-     0.8,
-     0.85,
-     0.9
-    ],
-    "tilts": [
-     0,
-     3,
-     6,
-     9,
-     12,
-     15,
-     18,
-     21,
-     24,
-     27,
-     30
-    ]
-   },
-   "recipe": {
-    "shirt": "169978193 from #12",
-    "pants": "970817861 from #13",
-    "hat": "PirateHat from #10",
-    "hair": null,
-    "extra": "StitchedEyepath from #13",
-    "weapon": "sword Handle from #5 (at rest)",
-    "skin": "#CC8E69",
-    "face": "neutral",
-    "colors": {
-     "shirt": "#271f20",
-     "pants": "#2a1d1e"
-    }
-   }
-  },
-  "CREW04": {
-   "kit": "store6",
-   "rig": "r6genuine",
-   "preset": {
-    "tier": "hero",
-    "body": "v5",
-    "build": "adult_m",
-    "scale": 0.98,
-    "skin": "#FFCC99",
-    "face": "neutral",
-    "faceStyle": "v6",
-    "hair": null
-   },
-   "shirt": 13561104,
-   "pants": 169978310,
-   "hat": null,
-   "hair": null,
-   "extras": [
-    {
-     "id": "s10483006031_1",
-     "name": "StitchedEyepath"
-    }
-   ],
-   "weapons": [
-    {
-     "key": "s24059013_2",
-     "kind": "sword",
-     "name": "Handle",
-     "rest": {
-      "size": [
-       1.045,
-       2.385,
-       1.171
-      ],
-      "axis": 1,
-      "dir": [
-       0,
-       1,
-       0
-      ],
-      "centre": [
-       1.102,
-       0.004,
-       0.02
-      ],
-      "grip": [
-       1.1,
-       0,
-       0
-      ],
-      "length": 2.385
-     }
-    }
-   ],
+   "extras": [],
+   "weapons": [],
    "bodyAcc": [],
    "hatFit": {
     "solve": true,
@@ -666,12 +671,12 @@
    },
    "recipe": {
     "shirt": "13561104 from #5",
-    "pants": "169978310 from #9",
-    "hat": null,
+    "pants": "169978310 from #4",
+    "hat": "PirateHat from #10",
     "hair": null,
-    "extra": "StitchedEyepath from #13",
-    "weapon": "sword Handle from #5 (at rest)",
-    "skin": "#FFCC99",
+    "extra": null,
+    "weapon": null,
+    "skin": "#8D5524",
     "face": "neutral",
     "colors": {
      "shirt": "#191912",
@@ -679,7 +684,7 @@
     }
    }
   },
-  "CREW05": {
+  "CREW04": {
    "kit": "store6",
    "rig": "r6genuine",
    "preset": {
@@ -687,252 +692,22 @@
     "body": "v5",
     "build": "adult_m",
     "scale": 0.98,
-    "skin": "#CC8E69",
-    "face": "smug",
-    "faceStyle": "v6",
-    "hair": null
-   },
-   "shirt": 169978193,
-   "pants": 467720539,
-   "hat": {
-    "id": "s16307433058_1",
-    "name": "PirateHat",
-    "scale": 1,
-    "lift": 0
-   },
-   "hair": null,
-   "extras": [
-    {
-     "id": "s72445839506815_1",
-     "name": "EyePatch"
-    }
-   ],
-   "weapons": [],
-   "bodyAcc": [],
-   "hatFit": {
-    "solve": true,
-    "faces": [
-     "smug"
-    ],
-    "lifts": [
-     0.0,
-     0.05,
-     0.1,
-     0.15,
-     0.2,
-     0.25,
-     0.3,
-     0.35,
-     0.4,
-     0.45,
-     0.5,
-     0.55,
-     0.6,
-     0.65,
-     0.7,
-     0.75,
-     0.8,
-     0.85,
-     0.9
-    ],
-    "tilts": [
-     0,
-     3,
-     6,
-     9,
-     12,
-     15,
-     18,
-     21,
-     24,
-     27,
-     30
-    ]
-   },
-   "recipe": {
-    "shirt": "169978193 from #12",
-    "pants": "467720539 from #8",
-    "hat": "PirateHat from #12",
-    "hair": null,
-    "extra": "EyePatch from #10",
-    "weapon": null,
-    "skin": "#CC8E69",
-    "face": "smug",
-    "colors": {
-     "shirt": "#271f20",
-     "pants": "#753a34"
-    }
-   }
-  },
-  "CREW06": {
-   "kit": "store6",
-   "rig": "r6genuine",
-   "preset": {
-    "tier": "hero",
-    "body": "v5",
-    "build": "adult_m",
-    "scale": 0.99,
-    "skin": "#FFCC99",
-    "face": "neutral",
-    "faceStyle": "v6",
-    "hair": null
-   },
-   "shirt": 970817782,
-   "pants": 169978310,
-   "hat": {
-    "id": "s16307433058_1",
-    "name": "PirateHat",
-    "scale": 1,
-    "lift": 0
-   },
-   "hair": null,
-   "extras": [
-    {
-     "id": "s72445839506815_1",
-     "name": "EyePatch"
-    }
-   ],
-   "weapons": [
-    {
-     "key": "s24059013_2",
-     "kind": "sword",
-     "name": "Handle",
-     "rest": {
-      "size": [
-       1.045,
-       2.385,
-       1.171
-      ],
-      "axis": 1,
-      "dir": [
-       0,
-       1,
-       0
-      ],
-      "centre": [
-       1.102,
-       0.004,
-       0.02
-      ],
-      "grip": [
-       1.1,
-       0,
-       0
-      ],
-      "length": 2.385
-     }
-    }
-   ],
-   "bodyAcc": [],
-   "hatFit": {
-    "solve": true,
-    "faces": [
-     "neutral"
-    ],
-    "lifts": [
-     0.0,
-     0.05,
-     0.1,
-     0.15,
-     0.2,
-     0.25,
-     0.3,
-     0.35,
-     0.4,
-     0.45,
-     0.5,
-     0.55,
-     0.6,
-     0.65,
-     0.7,
-     0.75,
-     0.8,
-     0.85,
-     0.9
-    ],
-    "tilts": [
-     0,
-     3,
-     6,
-     9,
-     12,
-     15,
-     18,
-     21,
-     24,
-     27,
-     30
-    ]
-   },
-   "recipe": {
-    "shirt": "970817782 from #13",
-    "pants": "169978310 from #9",
-    "hat": "PirateHat from #12",
-    "hair": null,
-    "extra": "EyePatch from #10",
-    "weapon": "sword Handle from #5 (at rest)",
-    "skin": "#FFCC99",
-    "face": "neutral",
-    "colors": {
-     "shirt": "#271c1c",
-     "pants": "#1c222a"
-    }
-   }
-  },
-  "CREW07": {
-   "kit": "store6",
-   "rig": "r6genuine",
-   "preset": {
-    "tier": "hero",
-    "body": "v5",
-    "build": "adult_m",
-    "scale": 1.0,
-    "skin": "#CC8E69",
+    "skin": "#C68642",
     "face": "neutral",
     "faceStyle": "v6",
     "hair": null
    },
    "shirt": 185799058,
-   "pants": 185799203,
+   "pants": 970817861,
    "hat": {
-    "id": "s72445839506815_2",
+    "id": "s9062853442_1",
     "name": "PirateHat",
     "scale": 1,
     "lift": 0
    },
    "hair": null,
    "extras": [],
-   "weapons": [
-    {
-     "key": "s24059013_2",
-     "kind": "sword",
-     "name": "Handle",
-     "rest": {
-      "size": [
-       1.045,
-       2.385,
-       1.171
-      ],
-      "axis": 1,
-      "dir": [
-       0,
-       1,
-       0
-      ],
-      "centre": [
-       1.102,
-       0.004,
-       0.02
-      ],
-      "grip": [
-       1.1,
-       0,
-       0
-      ],
-      "length": 2.385
-     }
-    }
-   ],
+   "weapons": [],
    "bodyAcc": [],
    "hatFit": {
     "solve": true,
@@ -976,16 +751,261 @@
    },
    "recipe": {
     "shirt": "185799058 from #7",
-    "pants": "185799203 from #7",
-    "hat": "PirateHat from #10",
+    "pants": "970817861 from #13",
+    "hat": "PirateHat from #4",
     "hair": null,
     "extra": null,
-    "weapon": "sword Handle from #5 (at rest)",
-    "skin": "#CC8E69",
+    "weapon": null,
+    "skin": "#C68642",
     "face": "neutral",
     "colors": {
      "shirt": "#85765e",
-     "pants": "#303030"
+     "pants": "#2a1d1e"
+    }
+   }
+  },
+  "CREW05": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 0.98,
+    "skin": "#E0AC69",
+    "face": "smug",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "shirt": 8807382,
+   "pants": 970817861,
+   "hat": {
+    "id": "s16307433058_1",
+    "name": "PirateHat",
+    "scale": 1,
+    "lift": 0
+   },
+   "hair": null,
+   "extras": [
+    {
+     "id": "s72445839506815_1",
+     "name": "EyePatch"
+    }
+   ],
+   "weapons": [],
+   "bodyAcc": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "smug"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "recipe": {
+    "shirt": "8807382 from #6",
+    "pants": "970817861 from #13",
+    "hat": "PirateHat from #12",
+    "hair": null,
+    "extra": "EyePatch from #10",
+    "weapon": null,
+    "skin": "#E0AC69",
+    "face": "smug",
+    "colors": {
+     "shirt": "#17170b",
+     "pants": "#2a1d1e"
+    }
+   }
+  },
+  "CREW06": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 0.99,
+    "skin": "#F1C27D",
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "shirt": 13561104,
+   "pants": 970817861,
+   "hat": {
+    "id": "s16307433058_1",
+    "name": "PirateHat",
+    "scale": 1,
+    "lift": 0
+   },
+   "hair": null,
+   "extras": [],
+   "weapons": [],
+   "bodyAcc": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "recipe": {
+    "shirt": "13561104 from #5",
+    "pants": "970817861 from #13",
+    "hat": "PirateHat from #12",
+    "hair": null,
+    "extra": null,
+    "weapon": null,
+    "skin": "#F1C27D",
+    "face": "neutral",
+    "colors": {
+     "shirt": "#191912",
+     "pants": "#2a1d1e"
+    }
+   }
+  },
+  "CREW07": {
+   "kit": "store6",
+   "rig": "r6genuine",
+   "preset": {
+    "tier": "hero",
+    "body": "v5",
+    "build": "adult_m",
+    "scale": 1.0,
+    "skin": "#FFCC99",
+    "face": "neutral",
+    "faceStyle": "v6",
+    "hair": null
+   },
+   "shirt": 169978193,
+   "pants": 970817861,
+   "hat": {
+    "id": "s72445839506815_2",
+    "name": "PirateHat",
+    "scale": 1,
+    "lift": 0
+   },
+   "hair": null,
+   "extras": [],
+   "weapons": [],
+   "bodyAcc": [],
+   "hatFit": {
+    "solve": true,
+    "faces": [
+     "neutral"
+    ],
+    "lifts": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9
+    ],
+    "tilts": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ]
+   },
+   "recipe": {
+    "shirt": "169978193 from #11",
+    "pants": "970817861 from #13",
+    "hat": "PirateHat from #10",
+    "hair": null,
+    "extra": null,
+    "weapon": null,
+    "skin": "#FFCC99",
+    "face": "neutral",
+    "colors": {
+     "shirt": "#271f20",
+     "pants": "#2a1d1e"
     }
    }
   },
@@ -997,14 +1017,19 @@
     "body": "v5",
     "build": "adult_m",
     "scale": 1.01,
-    "skin": "#FFCC99",
+    "skin": "#6B4423",
     "face": "happy",
     "faceStyle": "v6",
     "hair": null
    },
-   "shirt": 13561104,
-   "pants": 169978310,
-   "hat": null,
+   "shirt": 970817782,
+   "pants": 185799203,
+   "hat": {
+    "id": "s9062853442_1",
+    "name": "PirateHat",
+    "scale": 1,
+    "lift": 0
+   },
    "hair": null,
    "extras": [],
    "weapons": [],
@@ -1050,17 +1075,17 @@
     ]
    },
    "recipe": {
-    "shirt": "13561104 from #5",
-    "pants": "169978310 from #11",
-    "hat": null,
+    "shirt": "970817782 from #13",
+    "pants": "185799203 from #7",
+    "hat": "PirateHat from #4",
     "hair": null,
     "extra": null,
     "weapon": null,
-    "skin": "#FFCC99",
+    "skin": "#6B4423",
     "face": "happy",
     "colors": {
-     "shirt": "#191912",
-     "pants": "#1c222a"
+     "shirt": "#271c1c",
+     "pants": "#303030"
     }
    }
   },
@@ -1072,47 +1097,22 @@
     "body": "v5",
     "build": "adult_m",
     "scale": 0.97,
-    "skin": "#CC8E69",
+    "skin": "#8D5524",
     "face": "determined",
     "faceStyle": "v6",
     "hair": null
    },
    "shirt": 169978193,
-   "pants": 169978310,
-   "hat": null,
+   "pants": 970817861,
+   "hat": {
+    "id": "s16307433058_1",
+    "name": "PirateHat",
+    "scale": 1,
+    "lift": 0
+   },
    "hair": null,
    "extras": [],
-   "weapons": [
-    {
-     "key": "s24059013_2",
-     "kind": "sword",
-     "name": "Handle",
-     "rest": {
-      "size": [
-       1.045,
-       2.385,
-       1.171
-      ],
-      "axis": 1,
-      "dir": [
-       0,
-       1,
-       0
-      ],
-      "centre": [
-       1.102,
-       0.004,
-       0.02
-      ],
-      "grip": [
-       1.1,
-       0,
-       0
-      ],
-      "length": 2.385
-     }
-    }
-   ],
+   "weapons": [],
    "bodyAcc": [],
    "hatFit": {
     "solve": true,
@@ -1155,17 +1155,17 @@
     ]
    },
    "recipe": {
-    "shirt": "169978193 from #10",
-    "pants": "169978310 from #10",
-    "hat": null,
+    "shirt": "169978193 from #12",
+    "pants": "970817861 from #13",
+    "hat": "PirateHat from #12",
     "hair": null,
     "extra": null,
-    "weapon": "sword Handle from #5 (at rest)",
-    "skin": "#CC8E69",
+    "weapon": null,
+    "skin": "#8D5524",
     "face": "determined",
     "colors": {
      "shirt": "#271f20",
-     "pants": "#1c222a"
+     "pants": "#2a1d1e"
     }
    }
   },
@@ -1177,55 +1177,25 @@
     "body": "v5",
     "build": "adult_m",
     "scale": 1.0,
-    "skin": "#FFCC99",
+    "skin": "#C68642",
     "face": "neutral",
     "faceStyle": "v6",
     "hair": null
    },
    "shirt": 169978193,
-   "pants": 970817861,
-   "hat": null,
+   "pants": 8006011,
+   "hat": {
+    "id": "s10795343195_2",
+    "name": "PirateHat",
+    "scale": 1,
+    "lift": 0
+   },
    "hair": {
     "id": "s10483006031_3",
     "name": "NerdHair"
    },
-   "extras": [
-    {
-     "id": "s10483006031_1",
-     "name": "StitchedEyepath"
-    }
-   ],
-   "weapons": [
-    {
-     "key": "s24059013_2",
-     "kind": "sword",
-     "name": "Handle",
-     "rest": {
-      "size": [
-       1.045,
-       2.385,
-       1.171
-      ],
-      "axis": 1,
-      "dir": [
-       0,
-       1,
-       0
-      ],
-      "centre": [
-       1.102,
-       0.004,
-       0.02
-      ],
-      "grip": [
-       1.1,
-       0,
-       0
-      ],
-      "length": 2.385
-     }
-    }
-   ],
+   "extras": [],
+   "weapons": [],
    "bodyAcc": [],
    "hatFit": {
     "solve": true,
@@ -1268,17 +1238,17 @@
     ]
    },
    "recipe": {
-    "shirt": "169978193 from #11",
-    "pants": "970817861 from #13",
-    "hat": null,
+    "shirt": "169978193 from #4",
+    "pants": "8006011 from #6",
+    "hat": "PirateHat from #11",
     "hair": "NerdHair from #13",
-    "extra": "StitchedEyepath from #13",
-    "weapon": "sword Handle from #5 (at rest)",
-    "skin": "#FFCC99",
+    "extra": null,
+    "weapon": null,
+    "skin": "#C68642",
     "face": "neutral",
     "colors": {
      "shirt": "#271f20",
-     "pants": "#2a1d1e"
+     "pants": "#1f1f1f"
     }
    }
   },
@@ -1290,12 +1260,12 @@
     "body": "v5",
     "build": "adult_m",
     "scale": 1.03,
-    "skin": "#CC8E69",
+    "skin": "#E0AC69",
     "face": "worried",
     "faceStyle": "v6",
     "hair": null
    },
-   "shirt": 169978193,
+   "shirt": 970817782,
    "pants": 11316978,
    "hat": {
     "id": "s78647369494182_1",
@@ -1305,37 +1275,7 @@
    },
    "hair": null,
    "extras": [],
-   "weapons": [
-    {
-     "key": "s24059013_2",
-     "kind": "sword",
-     "name": "Handle",
-     "rest": {
-      "size": [
-       1.045,
-       2.385,
-       1.171
-      ],
-      "axis": 1,
-      "dir": [
-       0,
-       1,
-       0
-      ],
-      "centre": [
-       1.102,
-       0.004,
-       0.02
-      ],
-      "grip": [
-       1.1,
-       0,
-       0
-      ],
-      "length": 2.385
-     }
-    }
-   ],
+   "weapons": [],
    "bodyAcc": [],
    "hatFit": {
     "solve": true,
@@ -1378,16 +1318,16 @@
     ]
    },
    "recipe": {
-    "shirt": "169978193 from #11",
+    "shirt": "970817782 from #13",
     "pants": "11316978 from #5",
     "hat": "PirateHat from #8",
     "hair": null,
     "extra": null,
-    "weapon": "sword Handle from #5 (at rest)",
-    "skin": "#CC8E69",
+    "weapon": null,
+    "skin": "#E0AC69",
     "face": "worried",
     "colors": {
-     "shirt": "#271f20",
+     "shirt": "#271c1c",
      "pants": "#402105"
     }
    }
@@ -1400,7 +1340,7 @@
     "body": "v5",
     "build": "adult_m",
     "scale": 0.96,
-    "skin": "#FFCC99",
+    "skin": "#F1C27D",
     "face": "smug",
     "faceStyle": "v6",
     "hair": null
@@ -1420,37 +1360,7 @@
      "name": "EyePatch"
     }
    ],
-   "weapons": [
-    {
-     "key": "s24059013_2",
-     "kind": "sword",
-     "name": "Handle",
-     "rest": {
-      "size": [
-       1.045,
-       2.385,
-       1.171
-      ],
-      "axis": 1,
-      "dir": [
-       0,
-       1,
-       0
-      ],
-      "centre": [
-       1.102,
-       0.004,
-       0.02
-      ],
-      "grip": [
-       1.1,
-       0,
-       0
-      ],
-      "length": 2.385
-     }
-    }
-   ],
+   "weapons": [],
    "bodyAcc": [],
    "hatFit": {
     "solve": true,
@@ -1493,13 +1403,13 @@
     ]
    },
    "recipe": {
-    "shirt": "169978193 from #10",
+    "shirt": "169978193 from #9",
     "pants": "169978310 from #10",
     "hat": "PirateHat from #8",
     "hair": null,
     "extra": "EyePatch from #10",
-    "weapon": "sword Handle from #5 (at rest)",
-    "skin": "#FFCC99",
+    "weapon": null,
+    "skin": "#F1C27D",
     "face": "smug",
     "colors": {
      "shirt": "#271f20",
@@ -2568,19 +2478,27 @@
   "hats": 7,
   "hairs": 1,
   "extras": 5,
-  "shirts": 10,
-  "pants": 10,
-  "weapons": 1,
+  "shirts": 9,
+  "pants": 9,
+  "weapons": 0,
   "crew_garments": 24,
-  "crew_accent_garments": 1,
-  "crew_accent_share": 0.042,
-  "crew_skin_tones": 2,
+  "crew_accent_garments": 0,
+  "crew_accent_share": 0.0,
+  "crew_skin_tones": 6,
   "skin_pool": [
-   "#CC8E69",
-   "#FFCC99"
+   "#FFCC99",
+   "#F1C27D",
+   "#E0AC69",
+   "#C68642",
+   "#8D5524",
+   "#6B4423"
   ],
   "crew_unique": 12,
   "notes": [
+   "sister: only 3 of 6 candidate outfits found",
+   "crew: weapon s24059013_2 (Handle) kept off: not elongated (block-like, [1.04, 1.17, 2.38])",
+   "crew: red shirt 467720337 (Clothing, #3b1f28) kept off the crew (the hero's red beanie is the only strong red)",
+   "crew: red pants 467720539 (Clothing, #753a34) kept off the crew (the hero's red beanie is the only strong red)",
    "crew: big / captain hat s10483006031_2 Captain's Tricorn kept off the crew"
   ]
  }

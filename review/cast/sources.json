@@ -95,30 +95,6 @@
    }
   },
   {
-   "n": 3,
-   "id": 17101645349,
-   "role": "pool",
-   "name": "Pirate",
-   "creator": "TheUItraDogeKing",
-   "ok": false,
-   "why": "no character (no Humanoid / Torso) in the model",
-   "body": null,
-   "clothing": {},
-   "face": null,
-   "accessories": [],
-   "weapons": [],
-   "dropped": {},
-   "notes": [],
-   "extraModels": [],
-   "loose": [],
-   "injury": null,
-   "poolOk": true,
-   "poolWhy": null,
-   "link": "https://create.roblox.com/store/asset/17101645349",
-   "colors": null,
-   "clothingMeasured": {}
-  },
-  {
    "n": 4,
    "id": 9062853442,
    "role": "pool",
@@ -864,6 +840,10 @@
   {
    "id": 99389777934758,
    "why": "owner: a map, not a character"
+  },
+  {
+   "id": 17101645349,
+   "why": "CAST-3: not a character (no Humanoid / Torso in the model: CAST-2 asset_loaded FAIL); dropped from the pool, the other 12 pool models cover the crew"
   }
  ]
 }

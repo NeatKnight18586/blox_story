@@ -1,16 +1,19 @@
-PASS frames_rendered 
-FAIL asset_loaded {"missing": {"store #3 17101645349": "no character (no Humanoid / Torso) in the model"}}
-FAIL face_visible {"hidden_by_slot": {"HERO": {"brow": [0, 26], "eye": [0, 118], "withPieces": {"brow": [0, 26], "eye": [0, 118]}, "pieces_ok": true}, "SISTER": {"brow": [0, 10], "eye": [0, 30], "withPieces": {"brow": [0, 10], "eye": [0, 30]}, "pieces_ok": true}, "CREW01": {"brow": [0, 10], "eye": [0, 30], "withPieces": {"brow": [0, 10], "eye": [0, 30]}, "pieces_ok": true}, "CREW02": {"brow": [0, 10], "eye": [0, 30], "withPieces": {"brow": [0, 10], "eye": [0, 30]}, "pieces_ok": true}, "KNOTMASTER": {"brow": [0, 1
-REPORT-FAIL hero_most_saturated {"report": true, "hero": {"pixels": 230106, "p98": 0.364, "mean": 0.039, "strongShare": 0.0069}, "top_other": ["CREW02", {"pixels": 225945, "p98": 0.563, "mean": 0.097, "strongShare": 0.094}], "note": "REPORT: the owner decides if it fails"}
+FAIL frames_rendered {"missing": ["L_HERO_front", "L_HERO_q34", "L_HERO_face", "L_SISTER_front", "L_SISTER_q34", "L_SISTER_face", "L_CREW01_front", "L_CREW01_q34", "L_CREW01_face", "L_CREW02_front", "L_CREW02_q34", "L_CREW02_face", "L_KNOTMASTER_front", "L_KNOTMASTER_q34", "L_KNOTMASTER_face", "L_CREW03_front", "L_CREW03_q34", "L_CREW03_face", "L_CREW04_front", "L_CREW04_q34", "L_CREW04_face", "L_CREW05_front", "L_CREW05_q34", "L_CREW05_face", "L_CREW06_front", "L_CREW06_q34", "L_CREW06_face", "L_CREW07_front", "L_C
+PASS asset_loaded 
+PASS face_visible 
+REPORT-FAIL hero_most_saturated {"report": true, "hero": {"pixels": 230106, "p98": 0.364, "mean": 0.039, "strongShare": 0.0069}, "top_other": ["CREW11", {"pixels": 219999, "p98": 0.677, "mean": 0.083, "strongShare": 0.0591}], "note": "REPORT: the owner decides if it fails"}
 PASS hero_no_clipping 
 PASS weapons_rest 
 PASS no_scripts_imported 
 PASS surface_gate 
 PASS r6_genuine_joints 
 PASS deck_placement 
-FAIL crew_palette {"accent_share": 0.042, "skin_tones": 2, "rule": "~85 % neutral garments (<= 15 % accent), varied skin"}
+PASS crew_palette 
 PASS crew_no_two_alike 
-  duration_ms: 0.650041
+FAIL visibility {"fails": {"L_HERO_front": "no gate data: frame missing", "L_HERO_q34": "no gate data: frame missing", "L_HERO_face": "no gate data: frame missing", "L_SISTER_front": "no gate data: frame missing", "L_SISTER_q34": "no gate data: frame missing", "L_SISTER_face": "no gate data: frame missing", "L_CREW01_front": "no gate data: frame missing", "L_CREW01_q34": "no gate data: frame missing", "L_CREW01_face": "no gate data: frame missing", "L_CREW02_front": "no gate data: frame missing", "L_CREW02_q34"
+FAIL captain_lean_rail {"lean": null, "rule": "both hand tips within .3 stud of the ship rail top"}
+FAIL sister_candidates {"rendered": [1, 2, 3], "found": 3, "sheet": "review/cast/sister-candidates.png"}
+  duration_ms: 0.37132
   type: 'test'
   ...
 1..28
@@ -21,6 +24,6 @@ PASS crew_no_two_alike
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1066.15432
+# duration_ms 707.144732
 PASS npm test
 PASS no Roblox files tracked (D6)

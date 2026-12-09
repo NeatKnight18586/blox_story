@@ -1,0 +1,64 @@
+{
+ "candidates": [
+  {
+   "n": 1,
+   "shirt": {
+    "id": 133978763695084,
+    "name": "Cute shirt \u2661 ",
+    "hex": "#d9a98b",
+    "link": "https://www.roblox.com/catalog/133978763695084"
+   },
+   "pants": {
+    "id": 15785072199,
+    "name": "Girl pants",
+    "hex": "#aeaeae",
+    "link": "https://www.roblox.com/catalog/15785072199"
+   },
+   "hair": {
+    "id": 121457713458895,
+    "name": "Accessory (Meshes/MA22Accessory)",
+    "link": "https://www.roblox.com/catalog/121457713458895"
+   }
+  },
+  {
+   "n": 2,
+   "shirt": {
+    "id": 1370589751,
+    "name": "Hoodie Girl",
+    "hex": "#c1c1be",
+    "link": "https://www.roblox.com/catalog/1370589751"
+   },
+   "pants": {
+    "id": 5134500102,
+    "name": "Girl pants",
+    "hex": "#98b7d5",
+    "link": "https://www.roblox.com/catalog/5134500102"
+   },
+   "hair": {
+    "id": 110842783614914,
+    "name": "Accessory (pigtails)",
+    "link": "https://www.roblox.com/catalog/110842783614914"
+   }
+  },
+  {
+   "n": 3,
+   "shirt": {
+    "id": 15409113851,
+    "name": "Hoodie Girl",
+    "hex": "#969496",
+    "link": "https://www.roblox.com/catalog/15409113851"
+   },
+   "pants": {
+    "id": 7206402973,
+    "name": "Girl pants",
+    "hex": "#606e7a",
+    "link": "https://www.roblox.com/catalog/7206402973"
+   },
+   "hair": {
+    "id": 128969661862452,
+    "name": "Accessory (pigtails)",
+    "link": "https://www.roblox.com/catalog/128969661862452"
+   }
+  }
+ ]
+}
