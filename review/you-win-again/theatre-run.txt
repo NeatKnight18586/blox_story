@@ -22,3 +22,6 @@ items 85 / 85 ok; routes {"key":92,"none":2,"undefined":1}
 greek2 entries: 7 actors, 4 props, 3 sets, hermes ok; not ok: 81006639697888
 theatre actors OK: #1 #3 #7 #8 #9 + hero
 CC0 {'city_stone': 'white_sandstone_blocks_02', 'theatre_limestone': 'rock_wall_08', 'theatre_weathered': 'castle_wall_slates', 'theatre_marble': 'marble_01', 'theatre_earth': 'dry_ground_01'} {'city_tree_fir': 'fir_sapling', 'city_bush_round': 'shrub_03'}
+{"H1": "lonely_road_afternoon_puresky", "H2": "kloppenheim_06_puresky", "H3": "belfast_sunset_puresky", "grass": "dry_mud_field_001", "wood": "wood_table_worn"}
+ranked {"hdriRanked": [["lonely_road_afternoon_puresky", 8.0], ["kloppenheim_06_puresky", 7.85], ["belfast_sunset_puresky", 7.81]], "grassRanked": [["dry_mud_field_001", 6.3], ["brown_mud_leaves_01", 4.87], ["forrest_ground_01", 4.76], ["thatch_roof_angled", 4.35], ["burned_ground_01", 4.32]], "woodRanked": [["wood_table_worn", 8.81], ["planks_brown_10", 8.59], ["yellow_plaster_02", 8.04], ["rough_wood", 6.68], ["dark_wood", 6.68]]}
+THEATRE CC0 {'H1': 'lonely_road_afternoon_puresky', 'H2': 'kloppenheim_06_puresky', 'H3': 'belfast_sunset_puresky'} dry_mud_field_001 wood_table_worn

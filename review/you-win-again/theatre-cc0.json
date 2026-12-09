@@ -1,0 +1,192 @@
+{
+ "manifest": {
+  "source": "https://polyhaven.com (CC0)",
+  "hdri": {
+   "H1": {
+    "id": "lonely_road_afternoon_puresky",
+    "file": "lonely_road_afternoon_puresky_1k.hdr",
+    "bytes": 1198770,
+    "name": "Lonely Road Afternoon (Pure Sky)",
+    "categories": [
+     "outdoor",
+     "natural light",
+     "nature",
+     "skies",
+     "clear",
+     "sunrise-sunset",
+     "high contrast",
+     "pure skies"
+    ],
+    "tags": [
+     "pure skies"
+    ],
+    "score": 8.0,
+    "url": "https://polyhaven.com/a/lonely_road_afternoon_puresky",
+    "dir": "renders/cache/theatre"
+   },
+   "H2": {
+    "id": "kloppenheim_06_puresky",
+    "file": "kloppenheim_06_puresky_1k.hdr",
+    "bytes": 1173154,
+    "name": "Kloppenheim 06 (Pure Sky)",
+    "categories": [
+     "outdoor",
+     "skies",
+     "nature",
+     "sunrise-sunset",
+     "partly cloudy",
+     "low contrast",
+     "natural light",
+     "pure skies"
+    ],
+    "tags": [
+     "pure skies"
+    ],
+    "score": 7.85,
+    "url": "https://polyhaven.com/a/kloppenheim_06_puresky",
+    "dir": "renders/cache/theatre"
+   },
+   "H3": {
+    "id": "belfast_sunset_puresky",
+    "file": "belfast_sunset_puresky_1k.hdr",
+    "bytes": 1190247,
+    "name": "Belfast Sunset (Pure Sky)",
+    "categories": [
+     "natural light",
+     "outdoor",
+     "nature",
+     "low contrast",
+     "partly cloudy",
+     "sunrise-sunset",
+     "skies",
+     "pure skies"
+    ],
+    "tags": [
+     "pure skies"
+    ],
+    "score": 7.81,
+    "url": "https://polyhaven.com/a/belfast_sunset_puresky",
+    "dir": "renders/cache/theatre"
+   }
+  },
+  "grass": {
+   "id": "dry_mud_field_001",
+   "maps": {
+    "albedo": "dry_mud_field_001_diff_1k.jpg",
+    "normal": "dry_mud_field_001_nor_gl_1k.jpg",
+    "rough": "dry_mud_field_001_rough_1k.jpg"
+   },
+   "name": "Dry Mud Field 001",
+   "tags": [
+    "road",
+    "mud",
+    "dry",
+    "uneven",
+    "dirt",
+    "farm",
+    "ground",
+    "rough",
+    "brown"
+   ],
+   "categories": [
+    "outdoor",
+    "terrain",
+    "natural"
+   ],
+   "score": 6.3,
+   "url": "https://polyhaven.com/a/dry_mud_field_001",
+   "dir": "renders/cache/theatre"
+  },
+  "wood": {
+   "id": "wood_table_worn",
+   "maps": {
+    "albedo": "wood_table_worn_diff_1k.jpg",
+    "normal": "wood_table_worn_nor_gl_1k.jpg",
+    "rough": "wood_table_worn_rough_1k.jpg"
+   },
+   "name": "Wood Table Worn",
+   "tags": [
+    "rough",
+    "planks",
+    "table",
+    "worn",
+    "old",
+    "damaged",
+    "discolored",
+    "stained",
+    "brown",
+    "dry",
+    "furniture",
+    "grain",
+    "scratched"
+   ],
+   "categories": [
+    "man made",
+    "wood",
+    "dirty",
+    "raw wood"
+   ],
+   "score": 8.81,
+   "url": "https://polyhaven.com/a/wood_table_worn",
+   "dir": "renders/cache/theatre"
+  }
+ },
+ "hdriRanked": [
+  [
+   "lonely_road_afternoon_puresky",
+   8.0
+  ],
+  [
+   "kloppenheim_06_puresky",
+   7.85
+  ],
+  [
+   "belfast_sunset_puresky",
+   7.81
+  ]
+ ],
+ "grassRanked": [
+  [
+   "dry_mud_field_001",
+   6.3
+  ],
+  [
+   "brown_mud_leaves_01",
+   4.87
+  ],
+  [
+   "forrest_ground_01",
+   4.76
+  ],
+  [
+   "thatch_roof_angled",
+   4.35
+  ],
+  [
+   "burned_ground_01",
+   4.32
+  ]
+ ],
+ "woodRanked": [
+  [
+   "wood_table_worn",
+   8.81
+  ],
+  [
+   "planks_brown_10",
+   8.59
+  ],
+  [
+   "yellow_plaster_02",
+   8.04
+  ],
+  [
+   "rough_wood",
+   6.68
+  ],
+  [
+   "dark_wood",
+   6.68
+  ]
+ ]
+}
