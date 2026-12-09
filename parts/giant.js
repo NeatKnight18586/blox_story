@@ -42,7 +42,7 @@ export function twoBoneElbow(S, a, b, P, pole) {
 }
 
 // ---- render part (three) ------------------------------------------------------------------------------------------------------------------------------------------
-export function createGiant(T, gltf, {patch = m => m, G = GIANT, bark = null} = {}) {
+export function createGiant(T, gltf, {patch = m => m, G = GIANT, bark = null, leather = null} = {}) {   // leather: RIG-3c opt-in (GIANT_V3C vest grain)
   const root = gltf.scene, group = new T.Group(); group.name = 'giant'; group.add(root);
   // three's GLTFLoader sanitises node names (PropertyBinding: '.', ':', '/', '[', ']' dropped: 'hand.L' → 'handL'), so bones are keyed by the normalised name
   const key = n => String(n).replace(/[\[\]\.:\/\s]/g, ''), meshes = [], bonesRaw = new Map(); let skel = null;
@@ -119,7 +119,7 @@ export function createGiant(T, gltf, {patch = m => m, G = GIANT, bark = null} = 
   // the shadow use: the giant is drawn only into the sun's shadow map (camera layers exclude it)
   function shadowOnly(on, light = null) { const L = on ? G.shadowLayer : 0; group.traverse(o => o.layers.set(L)); if (light) light.shadow.camera.layers.enable(G.shadowLayer); }
   const out = {group, height: G.height, bones, bone: n => bones.get(n), setVariant, aimBone, armIK, palmTo, curlFingers, palm, pose, resetPose, mist, cards, shadowOnly, meshes, report, skeleton: skel};
-  if (G.v2) return dressV2(T, out, {G, patch, bark, bonesRaw, rest, W, rotateWorld});
+  if (G.v2) return dressV2(T, out, {G, patch, bark, leather, bonesRaw, rest, W, rotateWorld});
   setVariant(G.variants[0]);
   return {group, height: G.height, bones, bone: n => bones.get(n), setVariant, aimBone, armIK, palmTo, curlFingers, palm, pose, resetPose, mist, cards, shadowOnly, meshes, report, skeleton: skel};
 }

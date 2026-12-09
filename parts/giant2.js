@@ -10,6 +10,8 @@
 // (procedural canvas: ours, CC0-compatible); the only image assets are the GLB's MakeHuman CC0 textures and the Poly Haven CC0 bark (assets/LICENSES.md).
 // Pure part (Node-testable): GIANT_V2, beardLen, beardDir, fogLayout, fogGate. Render part: dressV2(T, kit, ctx) → the kit + {setBody, fog, dress, ...}.
 
+import {solidGiantHair, scarAcrossBrow, vestLeather} from './giant2solid.js';
+
 const D = Math.PI / 180, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, f) => a + (b - a) * f, sm = x => x * x * (3 - 2 * x);
 
 export const GIANT_V2 = {
@@ -61,6 +63,23 @@ export const GIANT_V3B = {...GIANT_V3,
     aniso: .5, spec: .3, sheen: .12, roughness: .6, dither: [.2, .7]}},
   springs: {},   // BEARD_SPRINGS defaults (5 bones, dt 1/240, f0 1 Hz, ζ .75)
   fog: {...GIANT_V2.fog, light: .36},   // T10: back to the RIG-2 density (alpha .24, puffs .05–.11 H, RIG-2 anchors): RIG-3's denser fog read brighter than the farm sky (fog gate)
+};
+
+// RIG-3c (opt-in, owner 2026-12-10, the hair-only pass, then the giant LOCK): the all-cards beard / moustache / side + back hair are replaced by SOLID BASE
+// volumes + edge cards (parts/hairsolid.js, parts/giant2solid.js: hair.solid), driven by the same spring bones (hairSpringRig: the RIG-3b bones + weight
+// formula, applied to the base AND its cards); the brow scar ACROSS the left brow (face.scar.brow: a short diagonal + a break in the brow hair, the
+// forehead streak gone); the vest's patched-leather texture (outfit.v3c: CC0 leather grain + procedural patches / stitches / scuffs, worn edges). Rig, body,
+// face A, vest SHAPE and spring math unchanged.
+export const GIANT_V3C = {...GIANT_V3B,
+  hair: {...GIANT_V3B.hair, solid: {seed: 31, axisBack: 1.3, tile: 1.6, colour: {root: '#2b241e', mid: '#6b6153', tip: '#a1968a'},
+    beard: {}, scalp: {axisBack: .9, fall: .4, min: .018, thick: .15, top: .95, topBack: .35, soft: .2, dive: .02, ear: [-.05, -.1, .5, .4], strands: {clumps: 24, groove: .2, grooveDark: .1, seed: 9}}, strands: {S: 1024, strands: 1500, clumps: 7},
+    material: {roughness: .62, aniso: .45, spec: .3, sheen: .14, normalScale: .9}, cards: {band: .55, beard: 120, surface: 70, moustache: 1, scalp: 140},
+    leaves: {beard: 6, scalp: 3, size: .13, colour: '#34491f'}}},
+  face: {...GIANT_V3B.face, scar: {brow: true, at: .6, dx: .07, up: .15, down: .11, w: .035, gap: .05, colour: '168,122,100', alpha: .5, rim: .3, depth: .3}},
+  outfit: {...GIANT_V3B.outfit, v3c: true, grain: 14, bump: 3, grainBump: .6, scuffs: 220, roughness: .8, stitchCol: '#bba67c', stitchStep: 1.6, stitchLen: 1.1, stitchW: .3,
+    wear: {dark: .35, band: .025}, patchTones: ['#5c3d24', '#3c2817', '#6b4a2c', '#46301e', '#57392a'],
+    patches: [[.44, .7, .075, .17], [.585, .5, .06, .13], [.3, .6, .05, .14], [.88, .68, .075, .18], [.53, .13, .065, .13]],
+    seams: [[[.25, .3], [.25, .97]], [[.75, .3], [.75, .97]], [[.33, .87], [.42, .85], [.5, .845], [.58, .85], [.67, .87]]]},
 };
 
 // ---- pure: the beard shape. root (dx, dz in F units: |x from the centre line|, height above the mouth) → card length (× F) and its direction tweaks
@@ -124,7 +143,7 @@ export function smallIslandMask(index, nVerts, minShare) { const {root, size} = 
 function smallIslands(g, minShare) { return smallIslandMask(g.index.array, g.attributes.position.count, minShare); }
 
 // ---- render part -----------------------------------------------------------------------------------------------------------------------------------------------
-export function dressV2(T, kit, {G = GIANT_V2, patch = m => m, bark = null, bonesRaw, rest, W, rotateWorld}) {
+export function dressV2(T, kit, {G = GIANT_V2, patch = m => m, bark = null, leather = null, bonesRaw, rest, W, rotateWorld}) {
   const {group, meshes, bones} = kit, rep = kit.report, V3 = (...a) => new T.Vector3(...a);
   group.updateMatrixWorld(true);
   const body = meshes.find(m => m.isSkinnedMesh && /body/i.test(m.name)) ?? meshes.find(m => m.isSkinnedMesh && m.geometry.attributes.position.count > 5000);
@@ -149,7 +168,7 @@ export function dressV2(T, kit, {G = GIANT_V2, patch = m => m, bark = null, bone
     if (dz > .06 * F && dx > .55 * F) return false; if (dx > 1.05 * F) return false; const lip = (dz / (.16 * F)) ** 2 + (dx / (.42 * F)) ** 2 < 1 && dy < .35 * F; return !lip; };
   const inScalp = (p, i) => { if (wOf(i, headI) < .5) return false; const back = p.z < E.z - .55 * F, hair = .95 + .55 * clamp((p.z - (E.z - .9 * F)) / (.9 * F));   // receding at the front
     return p.y > E.y + hair * F || (back && p.y > M.y + .15 * F) || (Math.abs(p.x - cx) > .78 * F && p.y > E.y + .1 * F && p.z < E.z - .25 * F); };
-  const beardV = [], scalpV = []; for (let i = 0; i < NB; i++) { const p = WP(i); if (inBeard(p)) beardV.push(i); else if (inScalp(p, i)) scalpV.push(i); }
+  const beardV = [], scalpV = [], HSo = G.hair.solid; for (let i = 0; i < NB; i++) { const p = WP(i); if (inBeard(p)) beardV.push(i); else if (inScalp(p, i)) scalpV.push(i); }
   info.beardVerts = beardV.length; info.scalpVerts = scalpV.length;
   if (beardV.length < 60 || scalpV.length < 60) throw new Error(`giant v2: hair regions too small (beard ${beardV.length}, scalp ${scalpV.length} verts)`);
 
@@ -189,16 +208,17 @@ export function dressV2(T, kit, {G = GIANT_V2, patch = m => m, bark = null, bone
   const stroke = (g, S, w, style) => { for (const s of WR) { g.strokeStyle = style(s); g.lineWidth = Math.max(1, s.w * fU * S * w); g.lineCap = 'round'; g.beginPath(); s.pts.forEach((p, k) => { const [x, y] = FU(p[0], p[1], S); k ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); } };
   ax.filter = 'blur(1.5px)'; stroke(ax, AW, 1.0, s => `rgba(92,64,44,${.3 * s.d})`); ax.filter = 'none';
   ax.globalCompositeOperation = 'source-over';
-  { const [x0, y0] = FU(...Ssc.from, AW), [x1, y1] = FU(...Ssc.to, AW); ax.strokeStyle = `rgba(150,98,84,${Ssc.alpha ?? .5})`; ax.lineWidth = Math.max(2, Ssc.w * fU * AW); ax.lineCap = 'round'; ax.beginPath(); ax.moveTo(x0, y0); ax.quadraticCurveTo((x0 + x1) / 2 + 4, (y0 + y1) / 2, x1, y1); ax.stroke(); }
+  if (!Ssc.brow) { const [x0, y0] = FU(...Ssc.from, AW), [x1, y1] = FU(...Ssc.to, AW); ax.strokeStyle = `rgba(150,98,84,${Ssc.alpha ?? .5})`; ax.lineWidth = Math.max(2, Ssc.w * fU * AW); ax.lineCap = 'round'; ax.beginPath(); ax.moveTo(x0, y0); ax.quadraticCurveTo((x0 + x1) / 2 + 4, (y0 + y1) / 2, x1, y1); ax.stroke(); }
   const idx = BG.index.array, inB = new Uint8Array(NB); for (const i of beardV) inB[i] = 1; for (const i of scalpV) inB[i] = 2;
-  ax.fillStyle = G.hair.under; for (let t = 0; t < idx.length; t += 3) { const a = idx[t], b = idx[t + 1], c = idx[t + 2]; if (!inB[a] || !inB[b] || !inB[c]) continue; ax.beginPath(); for (const [k, v] of [a, b, c].entries()) { const [u, w] = uvOf(v); k ? ax.lineTo(u * AW, w * AH) : ax.moveTo(u * AW, w * AH); } ax.closePath(); ax.fill(); }
+  if (!HSo) ax.fillStyle = G.hair.under; if (!HSo) for (let t = 0; t < idx.length; t += 3) { const a = idx[t], b = idx[t + 1], c = idx[t + 2]; if (!inB[a] || !inB[b] || !inB[c]) continue; ax.beginPath(); for (const [k, v] of [a, b, c].entries()) { const [u, w] = uvOf(v); k ? ax.lineTo(u * AW, w * AH) : ax.moveTo(u * AW, w * AH); } ax.closePath(); ax.fill(); }
   const albedo = new T.CanvasTexture(ac); albedo.colorSpace = T.SRGBColorSpace; albedo.flipY = false; albedo.anisotropy = 8;
   // height → normal (pores: fine value noise everywhere; wrinkles = grooves; scar = a raised ridge)
   const hc = cv(MS, MS), hx = hc.getContext('2d', {willReadFrequently: true}); hx.fillStyle = '#808080'; hx.fillRect(0, 0, MS, MS);
   { const HI = hx.getImageData(0, 0, MS, MS), Hd = HI.data; for (let i = 0; i < Hd.length; i += 4) { const v = 128 + (rnd() - .5) * 70 * G.skin.pores; Hd[i] = Hd[i + 1] = Hd[i + 2] = v; } hx.putImageData(HI, 0, 0); hx.filter = 'blur(.8px)'; hx.drawImage(hc, 0, 0); hx.filter = 'none';
     for (let k = 0; k < 2200; k++) { const x = rnd() * MS, y = rnd() * MS; hx.fillStyle = `rgba(60,60,60,${.25 + rnd() * .3})`; hx.beginPath(); hx.arc(x, y, .9 + rnd() * 1.6, 0, 7); hx.fill(); } }   // pores
   hx.filter = 'blur(5px)'; stroke(hx, MS, 1.6, s => `rgba(0,0,0,${.55 * s.d * G.face.wrinkle})`); hx.filter = 'none';   // soft grooves: a steep groove catches the sky as a white streak
-  { const [x0, y0] = FU(...Ssc.from, MS), [x1, y1] = FU(...Ssc.to, MS); hx.filter = 'blur(2px)'; hx.strokeStyle = 'rgba(255,255,255,.6)'; hx.lineWidth = Math.max(3, Ssc.w * fU * MS); hx.beginPath(); hx.moveTo(x0, y0); hx.quadraticCurveTo((x0 + x1) / 2 + 8, (y0 + y1) / 2, x1, y1); hx.stroke();
+  if (Ssc.brow) scarAcrossBrow(T, {G, body, meshes, eL, cx, F, albedoCtx: ax, AW, AH, heightCtx: hx, MS, info});   // RIG-3c: across the left brow (see giant2solid.js)
+  else { const [x0, y0] = FU(...Ssc.from, MS), [x1, y1] = FU(...Ssc.to, MS); hx.filter = 'blur(2px)'; hx.strokeStyle = 'rgba(255,255,255,.6)'; hx.lineWidth = Math.max(3, Ssc.w * fU * MS); hx.beginPath(); hx.moveTo(x0, y0); hx.quadraticCurveTo((x0 + x1) / 2 + 8, (y0 + y1) / 2, x1, y1); hx.stroke();
     hx.strokeStyle = 'rgba(0,0,0,.8)'; hx.lineWidth = Math.max(1, Ssc.w * fU * MS * .3); hx.stroke(); hx.filter = 'none'; }
   const nc = cv(MS, MS), nx = nc.getContext('2d'); { const Hd = hx.getImageData(0, 0, MS, MS).data, NI = nx.createImageData(MS, MS), N = NI.data, h = (x, y) => Hd[(((y + MS) % MS) * MS + ((x + MS) % MS)) * 4] / 255, k = 3.5;
     for (let y = 0; y < MS; y++) for (let x = 0; x < MS; x++) { const dx = (h(x + 1, y) - h(x - 1, y)) * k, dy = (h(x, y + 1) - h(x, y - 1)) * k, l = Math.hypot(dx, dy, 1), i = (y * MS + x) * 4;
@@ -226,7 +246,8 @@ export function dressV2(T, kit, {G = GIANT_V2, patch = m => m, bark = null, bone
     const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; })();
   const HC = G.hair, seg = HC.seg, cards = [];   // {root vertex, kind, w, col, colour, jitter}
   const pick = (list, n, kind) => { for (let k = 0; k < n; k++) { const i = list[Math.floor(rnd() * list.length)]; cards.push({i, kind, j: [rnd() - .5, rnd() - .5], r: rnd(), r2: rnd(), r3: rnd()}); } };
-  pick(beardV, GR?.beardCards ?? HC.beardCards, 'beard'); pick(scalpV, GR?.scalpCards ?? HC.scalpCards, 'scalp');
+  const SOLID = HC.solid ?? null;   // RIG-3c: the solid base replaces the all-cards hair (its own edge cards are built after the outfit)
+  if (!SOLID) { pick(beardV, GR?.beardCards ?? HC.beardCards, 'beard'); pick(scalpV, GR?.scalpCards ?? HC.scalpCards, 'scalp'); }
   const nV = cards.length * (seg + 1) * 2, CP = new Float32Array(nV * 3), CN = new Float32Array(nV * 3), CU = new Float32Array(nV * 2), CC = new Float32Array(nV * 3), CI = new Uint16Array(nV * 4), CW = new Float32Array(nV * 4), CIdx = [];
   const variantPos = (i, vi) => { const p = V3(BP.getX(i), BP.getY(i), BP.getZ(i)); if (vi >= 0 && morphs[vi]) { const m = morphs[vi]; p.add(V3(m.getX(i), m.getY(i), m.getZ(i))); } return p; };   // body-local
   const shapes = {base: null}; const vIdx = n => morphNames.indexOf(n);
@@ -259,7 +280,7 @@ export function dressV2(T, kit, {G = GIANT_V2, patch = m => m, bark = null, bone
   body.parent.add(hairCards); hairCards.position.copy(body.position); hairCards.quaternion.copy(body.quaternion); hairCards.scale.copy(body.scale); hairCards.bind(skel, body.bindMatrix);
   hairCards.morphTargetDictionary = Object.fromEntries(G.variants.map((v, k) => [v, k])); hairCards.morphTargetInfluences = G.variants.map(() => 0);
   meshes.push(hairCards); info.cards = {beard: GR?.beardCards ?? HC.beardCards, scalp: GR?.scalpCards ?? HC.scalpCards, tris: CIdx.length / 3, groom: !!GR};
-  const springs = G.springs ? beardSpringBones(T, {G, S: {...BEARD_SPRINGS, ...G.springs}, body, skel, bones, hairCards, cards, seg, F, E, M, cx, front, CW, CI, info}) : null;
+  let springs = G.springs && !SOLID ? beardSpringBones(T, {G, S: {...BEARD_SPRINGS, ...G.springs}, body, skel, bones, hairCards, cards, seg, F, E, M, cx, front, CW, CI, info}) : null;
 
   // ---- variants + body takes + the stoop
   let variant = G.variants[0], take = 'A';
@@ -274,13 +295,16 @@ export function dressV2(T, kit, {G = GIANT_V2, patch = m => m, bark = null, bone
     for (const s of ['left', 'right']) { const q = P[s]; if (!q) continue; out[s] = kit.armIK(s, q.hand); if (q.palm) kit.palmTo(s, q.palm); if (q.curl) kit.curlFingers(s, q.curl); }
     group.updateMatrixWorld(true); return out; }
 
-  const dressed = dressOutfit(T, {G, patch, bark, body, clothes, skel, bones, bi, W, H, rnd, group, meshes, info, E, F, cx});
+  const dressed = dressOutfit(T, {G, patch, bark, leather, body, clothes, skel, bones, bi, W, H, rnd, group, meshes, info, E, F, cx});
+  let solid = null; if (SOLID) { hairCards.parent.remove(hairCards); meshes.splice(meshes.indexOf(hairCards), 1); delete info.cards;   // (empty: no card was picked)
+    solid = solidGiantHair(T, {G, patch, body, clothes, out: dressed, beardV, scalpV, E, M, F, cx, front, H, info, meshes, groomMaterial: () => groomMaterial(T, null, GR, HC)});
+    if (G.springs) springs = hairSpringRig(T, {S: {...BEARD_SPRINGS, ...G.springs}, body, skel, bones, F, M, cx, front, all: [...solid.spring, ...solid.still], spring: solid.spring, info}); }
   const fog = makeFog(T, {G, bones, W, H, group});
   setVariant(variant); pose('rest');
   // the head turn (RIG-3b look-dev): yaw (deg, + = toward the giant's left) about the world up, 40 % in the neck, 60 % in the head; call after pose()
   function turnHead(yawDeg = 0) { if (!yawDeg) return; group.updateMatrixWorld(true); const up = V3(0, 1, 0);
     for (const [n, k] of [['neck01', .2], ['neck02', .2], ['head', .6]]) if (bones.has(n)) rotateWorld(bones.get(n), new T.Quaternion().setFromAxisAngle(up, yawDeg * k * D)); group.updateMatrixWorld(true); }
-  return {...kit, setVariant, setBody, pose, stoop, fog, hairCards, dressed, F, springs, turnHead, get variant() { return variant; }, get take() { return take; }};
+  return {...kit, setVariant, setBody, pose, stoop, fog, hairCards: SOLID ? null : hairCards, solidHair: solid, dressed, F, springs, turnHead, get variant() { return variant; }, get take() { return take; }};
 }
 
 // ---- RIG-3b groom material: the strand atlas on a physical material with a soft ANISOTROPIC highlight along the strands (three's anisotropy on an explicit
@@ -316,11 +340,36 @@ function beardSpringBones(T, {S, body, skel, bones, hairCards, cards, seg, F, E,
   return {bones: B, spec: SS, rest() { for (const b of B) b.quaternion.identity(); },
     at(t, motion) { const A = beardSim(SS, motion, t); apply(A); const tip = A[S.K - 1]; return {tipSideDeg: +(tip.absSide / D).toFixed(3), tipForeDeg: +(tip.absFore / D).toFixed(3), angles: A}; }, apply}; }
 
+// ---- RIG-3c SPRING RIG for the solid hair: the SAME bones (beardSpringBones: K bones from the chin down, children of `head`) and the SAME weight formula
+// (depth below the chin along the chain, blended in over the first .35 F; the moustache stays on the face), applied to every spring mesh: the solid beard,
+// the moustache, their edge cards and leaves move as one. The side / back hair binds to the same skeleton with its head weights (no swing).
+function hairSpringRig(T, {S, body, skel, bones, F, M, cx, front, all, spring, info}) {
+  const V3 = (...a) => new T.Vector3(...a), head = bones.get('head'); if (!head) throw new Error('giant v3c springs: no head bone');
+  body.updateMatrixWorld(true); head.updateMatrixWorld(true);
+  const dir = V3(0, -1, .3).normalize(), P0 = V3(cx, M.y - .2 * F, front - .4 * F), segL = S.seg * F, B = [];
+  for (let k = 0; k < S.K; k++) { const b = new T.Bone(); b.name = 'beard' + k; const pw = P0.clone().addScaledVector(dir, k * segL), par = k ? B[k - 1] : head; par.updateMatrixWorld(true); b.position.copy(par.worldToLocal(pw.clone())); par.add(b); b.updateMatrixWorld(true); B.push(b); }
+  const hi = skel.bones.indexOf(head), inv = B.map(b => b.matrixWorld.clone().invert().multiply(head.matrixWorld).multiply(skel.boneInverses[hi]));
+  const sk2 = new T.Skeleton([...skel.bones, ...B], [...skel.boneInverses, ...inv]), b0 = skel.bones.length; for (const m of all) m.bind(sk2, body.bindMatrix);
+  const v = V3(0, 0, 0); let nB = 0;
+  for (const m of spring) { const P = m.geometry.attributes.position, SIa = m.geometry.attributes.skinIndex, SWa = m.geometry.attributes.skinWeight;
+    for (let o = 0; o < P.count; o++) { body.localToWorld(v.fromBufferAttribute(P, o));
+      const d = v.clone().sub(P0).dot(dir), ws = clamp(d / (.35 * F)) * clamp((M.y - v.y) / (.25 * F) + .3); if (ws <= 0) continue;
+      const kf = clamp(d / segL, 0, S.K - 1), a = Math.min(S.K - 2, Math.floor(kf)), f = kf - a, r = [0, 1, 2, 3].map(q => [SIa.getComponent(o, q), SWa.getComponent(o, q)]).sort((x, y) => y[1] - x[1]).slice(0, 2), rs = r[0][1] + r[1][1] || 1;
+      SIa.setXYZW(o, r[0][0], r[1][0], b0 + a, b0 + a + 1); SWa.setXYZW(o, (1 - ws) * r[0][1] / rs, (1 - ws) * r[1][1] / rs, ws * (1 - f), ws * f); nB++; }
+    SIa.needsUpdate = SWa.needsUpdate = true; }
+  const hp = head.getWorldPosition(V3()), hl = head.worldToLocal(hp.clone()), fwdH = head.worldToLocal(hp.clone().add(V3(0, 0, 1))).sub(hl).normalize(), latH = head.worldToLocal(hp.clone().add(V3(1, 0, 0))).sub(hl).normalize();
+  const nk = bones.get('neck01'), chin = nk ? Math.hypot(P0.x - nk.getWorldPosition(V3()).x, P0.z - nk.getWorldPosition(V3()).z) / F : S.chin, SS = {...S, chin: +chin.toFixed(3)};
+  info.springs = {bones: S.K, verts: nB, chin: SS.chin, seg: S.seg, dt: S.dt, meshes: spring.map(m => m.name)};
+  const qa = new T.Quaternion(), qb = new T.Quaternion();
+  function apply(A) { A.forEach((x, k) => { qa.setFromAxisAngle(fwdH, x.side); qb.setFromAxisAngle(latH, -x.fore); B[k].quaternion.copy(qa.multiply(qb)); }); }
+  return {bones: B, spec: SS, rest() { for (const b of B) b.quaternion.identity(); },
+    at(t, motion) { const A = beardSim(SS, motion, t); apply(A); const tip = A[S.K - 1]; return {tipSideDeg: +(tip.absSide / D).toFixed(3), tipForeDeg: +(tip.absFore / D).toFixed(3), angles: A}; }, apply}; }
+
 // ---- the outfit + the bark growth (render part) ------------------------------------------------------------------------------------------------------------------
 // geometry-only region tests against the rest skeleton (works on skinned and unskinned meshes): the distance to a bone segment and the position along it
 function segInfo(p, a, b) { const ab = b.clone().sub(a), t = clamp(p.clone().sub(a).dot(ab) / ab.lengthSq(), -.5, 1.5), q = a.clone().addScaledVector(ab, clamp(t)); return {t, d: p.distanceTo(q), q}; }
 function dressOutfit(T, ctx) {
-  const {G, patch, bark, body, clothes, skel, bones, bi, W, H, rnd, group, meshes, info} = ctx, O = G.outfit, BGv = G.barkGrowth, V3 = (...a) => new T.Vector3(...a), out = {};
+  const {G, patch, bark, leather: cc0Leather, body, clothes, skel, bones, bi, W, H, rnd, group, meshes, info} = ctx, O = G.outfit, BGv = G.barkGrowth, V3 = (...a) => new T.Vector3(...a), out = {};
   const sideArm = s => ({sh: W(bones.get('upperarm01.' + s)), el: W(bones.get('lowerarm01.' + s)), wr: W(bones.get('wrist.' + s)), cl: W(bones.get('shoulder01.' + s) ?? bones.get('clavicle.' + s))});
   const arms = {L: sideArm('L'), R: sideArm('R')}, pelvis = W(bones.get('spine05') ?? bones.get('root')), chest = W(bones.get('spine02') ?? bones.get('spine03')), neck = W(bones.get('neck01'));
   const isForearm = p => { for (const s of ['L', 'R']) { const A = arms[s], q = segInfo(p, A.el, A.wr); if (q.t > BGv.forearm[0] && q.t < BGv.forearm[1] && q.d < .06 * H) return s; } return null; };
@@ -409,7 +458,8 @@ function dressOutfit(T, ctx) {
         pos.push(lp.x, lp.y, lp.z); uv.push(k / RS * 3, y / (.12 * H)); sk.push(sp, 0, 0, 0); sw.push(1, 0, 0, 0); } }
     for (let yk = 0; yk < YS - 1; yk++) for (let k = 0; k < RS; k++) { const a = base + yk * (RS + 1) + k, b = a + RS + 1; tris.push(a, b, a + 1, a + 1, b, b + 1); }
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setAttribute('skinIndex', new T.Uint16BufferAttribute(sk, 4)); g.setAttribute('skinWeight', new T.Float32BufferAttribute(sw, 4)); g.setIndex(tris); g.computeVertexNormals();
-    out.tunic = skinnedFrom(g, leatherMat, 'giant_tunic'); info.tunicTris = tris.length / 3; }
+    out.tunic = skinnedFrom(g, leatherMat, 'giant_tunic'); info.tunicTris = tris.length / 3;
+    if (O.v3c) info.vest3c = vestLeather(T, {O, tunic: out.tunic, body, H, axis, hemY, neckY, leather: cc0Leather, rnd, patch}); }   // RIG-3c: the patched-leather texture (shape unchanged)
   // 4. the wide belt (a ring hull at beltY, dark leather) + a buckle; rolled cuffs at the elbows (linen rings)
   const ring = (c, y, h, rOf, mat, name, rigid) => { const RS = 48, pos = [], uv = [], ix = [];
     for (const [j, yy] of [y - h / 2, y + h / 2].entries()) for (let k = 0; k <= RS; k++) { const a = k / RS * 2 * Math.PI, r = rOf(a, yy), lp = body.worldToLocal(V3(c.x + Math.cos(a) * r, yy, c.z + Math.sin(a) * r)); pos.push(lp.x, lp.y, lp.z); uv.push(k / RS * 4, j); }
