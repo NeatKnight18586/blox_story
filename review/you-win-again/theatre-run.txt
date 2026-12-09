@@ -18,10 +18,37 @@ greek2 #14 2858677739 OK  Set G346 Athenian Temple | none parts 1879 | roblox pr
 greek2 #H 11453532 OK  Winged Helmet (G118) | - parts - | catalog accessory digest | scripts stripped {}
 FAIL asset_loaded greek2, missing: set 81006639697888 (not downloadable ({"id":81006639697888,"why":"greek2 model","route":"none","keyHttp":200,"error":"[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customE))
 items 85 / 85 ok; routes {"key":92,"none":2,"undefined":1}
+greek3 #1 1058144111 OK  Townsfolk G206 (Medusa + Mom body, dress templates) | R6 parts 7 | store6 (r6genuine) | scripts stripped {"Script":1,"Fire":6}
+greek3 #2 77566837 OK  Townsfolk G245 | R6 parts 6 | store6 (r6genuine) | scripts stripped {"Script":3}
+greek3 #3 823024702 OK  Townsfolk G247 (long hair + headband) | R6 parts 10 | store6 (r6genuine) | scripts stripped {"Script":3,"LocalScript":2,"StringValue":8,"Animation":9,"NumberValue":2,"Sound":9,"Animator":1}
+greek3 #4 2683482724 OK  Zeus (OWNER = G90) | R6 parts 8 | store6 (r6genuine) | scripts stripped {}
+greek3 #5 303180922 OK  Minotaur (OWNER) | none parts 232 | roblox prop digest AS-IS | scripts stripped {"Script":0}
+greek3 #6 100153507472972 OK  Pet snake G292 | none parts 52 | roblox prop digest AS-IS | scripts stripped {"Script":3}
+greek3 #a1 12476783909 OK  Medusa Snake Wig (G2, owner pick) | - parts - | catalog accessory digest | scripts stripped {}
+greek3 #a4 126795757748952 OK  Greek Mythology God Hair White (G73) | - parts - | catalog accessory digest | scripts stripped {}
+greek3 #a6 74764038491083 OK  Gold Laurel Wreath (G190) | - parts - | catalog accessory digest | scripts stripped {}
+greek3 #a7 118243975317446 OK  Silver Laurel Wreath (G191) | - parts - | catalog accessory digest | scripts stripped {}
+greek3 #a8 71044758701924 OK  Laurel Wreath Leaves in White with Pearls (G194) | - parts - | catalog accessory digest | scripts stripped {}
+greek3 #a9 85499110609748 OK  Laurel Wreath Leaves with Pearls (G195) | - parts - | catalog accessory digest | scripts stripped {}
+PASS asset_loaded greek2 12 items
+items 85 / 85 ok; routes {"key":16}
 (the greek2 list carries the known non-downloadable Colosseum set #13, a red fetch; the theatre needs only #1 #3 #7 #8 #9 + the hero: hard-checked below)
-greek2 entries: 7 actors, 4 props, 3 sets, hermes ok; not ok: 81006639697888
-theatre actors OK: #1 #3 #7 #8 #9 + hero
-CC0 {'city_stone': 'white_sandstone_blocks_02', 'theatre_limestone': 'rock_wall_08', 'theatre_weathered': 'castle_wall_slates', 'theatre_marble': 'marble_01', 'theatre_earth': 'dry_ground_01'} {'city_tree_fir': 'fir_sapling', 'city_bush_round': 'shrub_03'}
-{"H1": "lonely_road_afternoon_puresky", "H2": "kloppenheim_06_puresky", "H3": "belfast_sunset_puresky", "grass": "dry_mud_field_001", "wood": "wood_table_worn"}
-ranked {"hdriRanked": [["lonely_road_afternoon_puresky", 8.0], ["kloppenheim_06_puresky", 7.85], ["belfast_sunset_puresky", 7.81]], "grassRanked": [["dry_mud_field_001", 6.3], ["brown_mud_leaves_01", 4.87], ["forrest_ground_01", 4.76], ["thatch_roof_angled", 4.35], ["burned_ground_01", 4.32]], "woodRanked": [["wood_table_worn", 8.81], ["planks_brown_10", 8.59], ["yellow_plaster_02", 8.04], ["rough_wood", 6.68], ["dark_wood", 6.68]]}
-THEATRE CC0 {'H1': 'lonely_road_afternoon_puresky', 'H2': 'kloppenheim_06_puresky', 'H3': 'belfast_sunset_puresky'} dry_mud_field_001 wood_table_worn
+greek2 entries: 7 actors, 4 props, 3 sets, hermes ok; not ok: 2683482724, 81006639697888
+greek3 MED1 OK  Medusa 1x
+greek3 MED2 OK  Medusa 2.5x
+greek3 MA OK  Mae M-A sky blue, brown updo
+greek3 MB OK  Mae M-B teal, white long hair
+greek3 MC OK  Mae M-C lilac, brown updo + pearl wreath
+greek3 OA OK  Mom-A cream dress (G206 templates), white bushy hair
+greek3 OB OK  Mom-B warm taupe tunic, brown updo
+greek3 ZEUS OK  Zeus 2683482724 (control)
+greek3 MINO OK  Minotaur 303180922 (axe off)
+greek3 PET OK  Pet snake G292 (cat size)
+greek3 T1 OK  Townsfolk T1
+greek3 T2 OK  Townsfolk T2
+greek3 T3 OK  Townsfolk T3
+greek3 T4 OK  Townsfolk T4
+greek3 T5 OK  Townsfolk T5
+greek3 T6 OK  Townsfolk T6
+greek3 entries: 16/16 ok; not ok: none
+THEATRE ASSET FAIL: actors [ 3 ] hero true
