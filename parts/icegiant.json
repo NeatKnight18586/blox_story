@@ -403,7 +403,13 @@
     -14,
     4
    ]
-  }
+  },
+  "scale": 0.38,
+  "pivot": [
+   0,
+   3.9,
+   1.6
+  ]
  },
  "eyes": {
   "at": [
@@ -670,7 +676,7 @@
  "faces": {
   "neutral": {
    "eye": "#9fd8ff",
-   "eyeK": 5.0,
+   "eyeK": 7.5,
    "halo": 1.0,
    "browDrop": 0,
    "browPitch": 0,
@@ -682,7 +688,7 @@
   },
   "tired": {
    "eye": "#3a6fb0",
-   "eyeK": 1.4,
+   "eyeK": 2.1,
    "halo": 0.35,
    "browDrop": 0.06,
    "browPitch": 12,
@@ -694,7 +700,7 @@
   },
   "kind": {
    "eye": "#ffc05a",
-   "eyeK": 4.6,
+   "eyeK": 6.9,
    "halo": 1.0,
    "browDrop": -0.03,
    "browPitch": -4,

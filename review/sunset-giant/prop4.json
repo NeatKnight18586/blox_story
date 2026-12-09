@@ -1,0 +1,119 @@
+{
+ "note": "Sunset Giant look-dev 4: scripts/v2/giantprop.js per ladder step (P1–P7 in head units h; rest pose = bind + pose layer without the bend; P7 in the hunched idle t 1.2).",
+ "steps": {
+  "BASELINE": {
+   "P1": {
+    "headsTall": 3.051,
+    "pass": false
+   },
+   "P2": {
+    "skullTop": 5.215,
+    "shoulderTop": 4.966,
+    "overH": 0.14,
+    "pass": true
+   },
+   "P3": {
+    "shoulderPerHead": 1.243,
+    "shoulderPerHip": 1.416,
+    "chestPerHip": 1.276,
+    "pass": false
+   },
+   "P4": {
+    "hipPerH": 0.451,
+    "legPerArm": 0.836,
+    "pass": false
+   },
+   "P5": {
+    "handL_h": 1.927,
+    "handW_h": 0.94,
+    "pass": false
+   },
+   "P6": {
+    "footL_h": 0.885,
+    "pass": false
+   },
+   "P7": {
+    "reachPerH": -0.23,
+    "pass": true
+   },
+   "passed": 2,
+   "raw": {
+    "h": 1.776,
+    "H": 5.419,
+    "floor": -0.205,
+    "skullTop": 5.215,
+    "shoulderTop": 4.966,
+    "headW": 2.288,
+    "shoulderW": 2.842,
+    "hipW": 2.008,
+    "chestD": 2.161,
+    "hipD": 1.693,
+    "hipJ": 2.442,
+    "upperArmT": 1.052,
+    "thighT": 0.662,
+    "shinT": 1.096,
+    "handL": 3.423,
+    "handW": 1.67,
+    "footL": 1.572,
+    "reach": -1.246
+   }
+  },
+  "R1": {
+   "P1": {
+    "headsTall": 7.661,
+    "pass": true
+   },
+   "P2": {
+    "skullTop": 4.288,
+    "shoulderTop": 4.966,
+    "overH": -1.004,
+    "pass": true
+   },
+   "P3": {
+    "shoulderPerHead": 3.27,
+    "shoulderPerHip": 1.416,
+    "chestPerHip": 1.276,
+    "pass": false
+   },
+   "P4": {
+    "hipPerH": 0.472,
+    "legPerArm": 0.836,
+    "pass": false
+   },
+   "P5": {
+    "handL_h": 5.071,
+    "handW_h": 2.475,
+    "pass": true
+   },
+   "P6": {
+    "footL_h": 2.329,
+    "pass": true
+   },
+   "P7": {
+    "reachPerH": -0.241,
+    "pass": true
+   },
+   "passed": 5,
+   "raw": {
+    "h": 0.675,
+    "H": 5.17,
+    "floor": -0.205,
+    "skullTop": 4.288,
+    "shoulderTop": 4.966,
+    "headW": 0.869,
+    "shoulderW": 2.842,
+    "hipW": 2.008,
+    "chestD": 2.161,
+    "hipD": 1.693,
+    "hipJ": 2.442,
+    "upperArmT": 1.052,
+    "thighT": 0.662,
+    "shinT": 1.096,
+    "handL": 3.423,
+    "handW": 1.67,
+    "footL": 1.572,
+    "reach": -1.246
+   }
+  }
+ }
+}

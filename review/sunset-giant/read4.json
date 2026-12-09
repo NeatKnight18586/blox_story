@@ -1,0 +1,361 @@
+{
+ "note": "Sunset Giant look-dev 4: scripts/v2/giantread.py on frame C at 390 wide per ladder step (C3-final = round-3 final, re-rendered locally with the CC0 cache = read3 C-final exactly). gates = scripts/v2/icegiant-lookdev.js C gates.",
+ "steps": {
+  "R1-attempt1": {
+   "decision": "REVERTED",
+   "note": "head.scale .38 pivot [0,3.9,1.6]: M1 -19 %, M3 -28 % (avalanche billows revealed)",
+   "read": {
+    "M1": {
+     "face": 0.0891,
+     "global": 0.1613,
+     "ratio": 0.552,
+     "pass": false
+    },
+    "M2": {
+     "eye": 0.968,
+     "p99": 0.8768,
+     "pass": true
+    },
+    "M3": {
+     "giant": 0.4592,
+     "ring": 0.6311,
+     "diff": 0.1719,
+     "pass": true
+    },
+    "M4": {
+     "plaza": 0.6064,
+     "giantLit": 0.7354,
+     "ratio": 0.825,
+     "pass": true
+    },
+    "M5": {
+     "peaks": 15,
+     "top2": [
+      [
+       277,
+       94.3
+      ],
+      [
+       109,
+       114.3
+      ]
+     ],
+     "centre": 195.5,
+     "catEars": false,
+     "pass": false
+    },
+    "M6": {
+     "clusters": [
+      [
+       0.286,
+       0.789
+      ],
+      [
+       0.379,
+       0.129
+      ],
+      [
+       0.533,
+       0.072
+      ],
+      [
+       0.821,
+       0.01
+      ]
+     ],
+     "big": 3,
+     "minGap": 0.093,
+     "pass": true
+    },
+    "M7": {
+     "birds": 5,
+     "min": 15.4,
+     "pass": true
+    },
+    "passed": 5
+   },
+   "gates": {
+    "aboveRidge": {
+     "share": 0.16767746913580248,
+     "unoccluded": 0.8877405122758283,
+     "ofWhole": 0.679500346981263
+    },
+    "share": 0.37417438271604936,
+    "pass": {
+     "share": true,
+     "unoccluded": false,
+     "clearance": true,
+     "aboveRidge20": false,
+     "realAssets": true
+    }
+   }
+  },
+  "R1-attempt2": {
+   "decision": "REVERTED",
+   "note": "+ head snow lumps scale with the head, faces eyeK x1.5: M1 -13 %, M3 -28 %; diagnostic with billows 0: M3 .286",
+   "read": {
+    "M1": {
+     "face": 0.0958,
+     "global": 0.1614,
+     "ratio": 0.594,
+     "pass": false
+    },
+    "M2": {
+     "eye": 0.9798,
+     "p99": 0.8772,
+     "pass": true
+    },
+    "M3": {
+     "giant": 0.4584,
+     "ring": 0.6311,
+     "diff": 0.1727,
+     "pass": true
+    },
+    "M4": {
+     "plaza": 0.6064,
+     "giantLit": 0.7354,
+     "ratio": 0.825,
+     "pass": true
+    },
+    "M5": {
+     "peaks": 15,
+     "top2": [
+      [
+       277,
+       94.3
+      ],
+      [
+       109,
+       114.3
+      ]
+     ],
+     "centre": 195.5,
+     "catEars": false,
+     "pass": false
+    },
+    "M6": {
+     "clusters": [
+      [
+       0.287,
+       0.74
+      ],
+      [
+       0.372,
+       0.166
+      ],
+      [
+       0.527,
+       0.076
+      ],
+      [
+       0.793,
+       0.018
+      ]
+     ],
+     "big": 3,
+     "minGap": 0.085,
+     "pass": true
+    },
+    "M7": {
+     "birds": 5,
+     "min": 15.4,
+     "pass": true
+    },
+    "passed": 5
+   },
+   "gates": {
+    "aboveRidge": {
+     "share": 0.16765432098765432,
+     "unoccluded": 0.8877267527373753,
+     "ofWhole": 0.6794736549886181
+    },
+    "share": 0.3741512345679012,
+    "pass": {
+     "share": true,
+     "unoccluded": false,
+     "clearance": true,
+     "aboveRidge20": false,
+     "realAssets": true
+    }
+   }
+  },
+  "R1": {
+   "decision": "KEPT (owner decision)",
+   "note": "attempt 2 + avalanche billows 18 -> 6, puff x .6 (owner): M3 +12 %, M1 -14 %, M4 FAIL 1.14 (the puffs had lit the giant)",
+   "read": {
+    "M1": {
+     "face": 0.0958,
+     "global": 0.163,
+     "ratio": 0.588,
+     "pass": false
+    },
+    "M2": {
+     "eye": 0.9798,
+     "p99": 0.8767,
+     "pass": true
+    },
+    "M3": {
+     "giant": 0.3626,
+     "ring": 0.6303,
+     "diff": 0.2676,
+     "pass": true
+    },
+    "M4": {
+     "plaza": 0.6064,
+     "giantLit": 0.5319,
+     "ratio": 1.14,
+     "pass": false
+    },
+    "M5": {
+     "peaks": 15,
+     "top2": [
+      [
+       277,
+       94.3
+      ],
+      [
+       109,
+       114.3
+      ]
+     ],
+     "centre": 195.5,
+     "catEars": false,
+     "pass": false
+    },
+    "M6": {
+     "clusters": [
+      [
+       0.287,
+       0.74
+      ],
+      [
+       0.372,
+       0.166
+      ],
+      [
+       0.527,
+       0.076
+      ],
+      [
+       0.793,
+       0.018
+      ]
+     ],
+     "big": 3,
+     "minGap": 0.085,
+     "pass": true
+    },
+    "M7": {
+     "birds": 5,
+     "min": 15.4,
+     "pass": true
+    },
+    "passed": 4
+   },
+   "gates": {
+    "aboveRidge": {
+     "share": 0.16765432098765432,
+     "unoccluded": 0.8877267527373753,
+     "ofWhole": 0.6794736549886181
+    },
+    "share": 0.3741512345679012,
+    "pass": {
+     "share": true,
+     "unoccluded": false,
+     "clearance": true,
+     "aboveRidge20": false,
+     "realAssets": true
+    }
+   }
+  },
+  "C3-final": {
+   "decision": "BASE",
+   "note": "round-3 final",
+   "read": {
+    "M1": {
+     "face": 0.1176,
+     "global": 0.1719,
+     "ratio": 0.684,
+     "pass": false
+    },
+    "M2": {
+     "eye": 0.9887,
+     "p99": 0.8842,
+     "pass": true
+    },
+    "M3": {
+     "giant": 0.3832,
+     "ring": 0.6222,
+     "diff": 0.2389,
+     "pass": true
+    },
+    "M4": {
+     "plaza": 0.6064,
+     "giantLit": 0.6524,
+     "ratio": 0.929,
+     "pass": true
+    },
+    "M5": {
+     "peaks": 12,
+     "top2": [
+      [
+       193,
+       92.0
+      ],
+      [
+       278,
+       94.0
+      ]
+     ],
+     "centre": 195.5,
+     "catEars": false,
+     "pass": false
+    },
+    "M6": {
+     "clusters": [
+      [
+       0.233,
+       0.269
+      ],
+      [
+       0.28,
+       0.573
+      ],
+      [
+       0.458,
+       0.084
+      ],
+      [
+       0.647,
+       0.074
+      ]
+     ],
+     "big": 4,
+     "minGap": 0.048,
+     "pass": false
+    },
+    "M7": {
+     "birds": 5,
+     "min": 15.4,
+     "pass": true
+    },
+    "passed": 4
+   },
+   "gates": {
+    "aboveRidge": {
+     "share": 0.1947685185185185,
+     "unoccluded": 0.9016610108948027,
+     "ofWhole": 0.7061420103417834
+    },
+    "share": 0.4012654320987654,
+    "pass": {
+     "share": true,
+     "unoccluded": true,
+     "clearance": true,
+     "aboveRidge20": false,
+     "realAssets": true
+    }
+   }
+  }
+ }
+}

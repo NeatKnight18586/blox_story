@@ -83,7 +83,11 @@ export function buildIceGiant({P, gltf, tex, pine, standIn}, {M = null} = {}) {
   const space = (bone, name) => { const o = new T.Object3D(); o.name = name; root.add(o); root.updateMatrixWorld(true); bones[bone].attach(o); return o; };
   const bone = (parent, name, at) => { const b = new T.Bone(); b.name = name; b.position.set(...at); parent.add(b); b.userData.base = b.position.clone(); bones[name] = b; return b; };
   const place = (parent, geo, mat, at, rot = [0, 0, 0], origin = [0, 0, 0], name = 'giantStone') => { const m = new T.Mesh(geo, mat); m.name = name; m.position.set(at[0] - origin[0], at[1] - origin[1], at[2] - origin[2]); m.rotation.set(...rot.map(v => v * D2R)); parent.add(m); return m; };
-  const H = P.head, face = space('head', 'giantFace');
+  const H = P.head, faceSpace = space('head', 'giantFace');
+  // HEAD SCALE (opt-in P.head.scale about P.head.pivot, bind model coords; look-dev 4 GIANT PROPORTIONS): every head block, the brow ledge,
+  // jaw, eyes + halos, mouth glow and the icicle beard (on the jaw) live in this group, so they shrink together; default 1 = unchanged.
+  const face = new T.Group(); face.name = 'giantHeadScale'; faceSpace.add(face);
+  if (H.scale && H.scale !== 1) { const k = H.scale, pv = H.pivot ?? [0, 0, 0]; face.scale.setScalar(k); face.position.set(pv[0] * (1 - k), pv[1] * (1 - k), pv[2] * (1 - k)); face.updateMatrixWorld(true); }
 
   // HEAD: chamfered blocks (cheeks on their own bones for the smile lift)
   const cheeks = [];
@@ -154,7 +158,8 @@ export function buildIceGiant({P, gltf, tex, pine, standIn}, {M = null} = {}) {
       let parent = h.object; if (h.object === body) { let best = -1, bw = 0; for (let k = 0; k < 4; k++) { const w = Wt.getComponent(h.face.a, k); if (w > bw) { bw = w; best = J.getComponent(h.face.a, k); } } const bn = names[best]; if (!bn || !okBone.test(bn)) continue; parent = body.skeleton.bones[best]; }
       const r = lerp(SL.r[0], SL.r[1], R()), g = new T.IcosahedronGeometry(1, 2), p = g.attributes.position, RL = rng(SL.seed * 97 + lumps.length);
       const seedN = [RL() * 6.3, RL() * 6.3, RL() * 6.3]; for (let i = 0; i < p.count; i++) { const v = new T.Vector3().fromBufferAttribute(p, i), k = 1 + .22 * Math.sin(v.x * 3.1 + seedN[0]) * Math.sin(v.y * 2.7 + seedN[1]) + .12 * Math.sin(v.z * 5.3 + seedN[2]); v.multiplyScalar(k); v.y = v.y * (v.y > 0 ? .55 : .25); p.setXYZ(i, v.x, v.y, v.z); }
-      g.computeVertexNormals(); const m = new T.Mesh(g, snowM); m.name = 'giantSnowLump'; const ws = root.getWorldScale(new T.Vector3()).x; m.scale.setScalar(r * ws * (.9 + .3 * RL()) * (SL.k ?? 1)); m.position.copy(h.point).addScaledVector(n, -.08 * r * ws);
+      g.computeVertexNormals(); const m = new T.Mesh(g, snowM); m.name = 'giantSnowLump'; const ws = root.getWorldScale(new T.Vector3()).x; let inHead = false; for (let o = parent; o; o = o.parent) if (o === face) inHead = true;   // look-dev 4: a lump on the (scaled) stone head shrinks with it
+      m.scale.setScalar(r * ws * (.9 + .3 * RL()) * (SL.k ?? 1) * (inHead ? face.scale.x : 1)); m.position.copy(h.point).addScaledVector(n, -.08 * r * ws);
       m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), n.clone().lerp(new T.Vector3(0, 1, 0), .5).normalize()); m.rotateY(RL() * 6.3); root.add(m); m.updateMatrixWorld(true); parent.attach(m); lumps.push(m); } }
 
   root.traverse(o => { if (o.isMesh || o.isSprite) { o.userData.live = true; o.castShadow = false; } });
@@ -169,12 +174,18 @@ export function buildIceGiant({P, gltf, tex, pine, standIn}, {M = null} = {}) {
   function rotateWorld(b, axis, ang) { model.getWorldQuaternion(qm); b.parent.getWorldQuaternion(qp); b.getWorldQuaternion(q); qa.setFromAxisAngle(new T.Vector3(...axis).applyQuaternion(qm), ang); b.quaternion.copy(qp.invert().multiply(qa).multiply(q)); }   // axis in MODEL space
   function alignWorld(b, from, to) { b.parent.getWorldQuaternion(qp); b.getWorldQuaternion(q); qa.setFromUnitVectors(from.clone().normalize(), to.clone().normalize()); b.quaternion.copy(qp.invert().multiply(qa).multiply(q)); }
   const wpos = o => o.getWorldPosition(new T.Vector3()), toModel = v => model.worldToLocal(v.clone()), toWorld = v => model.localToWorld(v.clone());
-  function hunch() { const Po = P.pose;
-    rotateWorld(bones.spine, [1, 0, 0], Po.spine * D2R); root.updateMatrixWorld(true); rotateWorld(bones.chest, [1, 0, 0], Po.chest * D2R); root.updateMatrixWorld(true);
-    for (const s of [1, -1]) { rotateWorld(bones[s > 0 ? 'shoulder.L' : 'shoulder.R'], [0, 0, 1], s * Po.shoulderLift * D2R); }
-    root.updateMatrixWorld(true); rotateWorld(bones.head, [1, 0, 0], Po.headPitch * D2R); root.updateMatrixWorld(true);
+  // rest (opt-in, look-dev 4 proportion checker): the pose layer WITHOUT the bend (spine / chest / shoulderLift / headPitch = 0) on the bind skeleton
+  function hunch(rest = false) { const Po = P.pose, k = rest ? 0 : 1;
+    rotateWorld(bones.spine, [1, 0, 0], k * Po.spine * D2R); root.updateMatrixWorld(true); rotateWorld(bones.chest, [1, 0, 0], k * Po.chest * D2R); root.updateMatrixWorld(true);
+    for (const s of [1, -1]) { rotateWorld(bones[s > 0 ? 'shoulder.L' : 'shoulder.R'], [0, 0, 1], k * s * Po.shoulderLift * D2R); }
+    root.updateMatrixWorld(true); rotateWorld(bones.head, [1, 0, 0], k * Po.headPitch * D2R); root.updateMatrixWorld(true);
     const hw = toModel(wpos(bones.head)).add(new T.Vector3(...Po.headDrop)), nl = bones.head.parent.worldToLocal(toWorld(hw)); bones.head.position.copy(nl);
     for (const s of ['L', 'R']) for (const n of ['upperhand', 'arm']) bones[n + '.' + s].scale.set(1, Po.armScale, 1);
+    // BONE SCALES (opt-in P.boneScale, look-dev 4 GIANT PROPORTIONS): {bone: [sx, sy, sz]} in the bone's own axes (y = along the bone),
+    // multiplied onto the pose scale; each scaled bone's direct child BONES get the inverse (a scale does not leak down the chain; the
+    // stone head, peaks and snow lumps parented to a scaled bone follow it). Listed parent → child so compensation composes.
+    if (P.boneScale) { for (const [n, sc] of Object.entries(P.boneScale)) { const b = bones[n]; if (!b) throw Error('ice giant: boneScale: no bone ' + n); b.scale.multiply(new T.Vector3(...sc));
+        for (const c of b.children) if (c.isBone) c.scale.divide(new T.Vector3(...sc)); } }
     root.updateMatrixWorld(true); }
   function grip(G) { for (const [s, side] of [[1, 'L'], [-1, 'R']]) { const tgt = G[side]; if (!tgt) continue; const A = bones['upperhand.' + side], B = bones['arm.' + side], C = bones['indexf1.' + side];
       const a = toModel(wpos(A)), b = toModel(wpos(B)), c = toModel(wpos(C)), l1 = a.distanceTo(b), l2 = b.distanceTo(c), pole = G.pole ? [s * G.pole[0], G.pole[1], G.pole[2]] : [s * (a.x + 2), a.y - 1, a.z - 2];
@@ -190,10 +201,10 @@ export function buildIceGiant({P, gltf, tex, pine, standIn}, {M = null} = {}) {
     jaw.rotation.set(f.jaw * D2R, 0, 0); corners.forEach((b, i) => b.rotation.set(0, 0, (i ? -1 : 1) * f.smile * P.smile.corner * D2R));
     for (const c of cheeks) { c.position.copy(c.userData.base); c.position.y += f.cheek; c.rotation.set(0, 0, c.userData.side * f.smile * P.smile.cheekRot * D2R); }
     mouthM.color.set(f.mouth).multiplyScalar(f.mouthK); }
-  function setState({anim = 'idle', t = 0, face: f = 'neutral', grip: G = null} = {}) {
+  function setState({anim = 'idle', t = 0, face: f = 'neutral', grip: G = null, rest = false} = {}) {
     if (!clips[anim]) throw Error('ice giant: no clip ' + anim + ' (idle | walk | flinch only)');
     for (const [o, p, qq, sc] of bind0) { o.position.copy(p); o.quaternion.copy(qq); o.scale.copy(sc); }
-    sample(anim, t); root.updateMatrixWorld(true); hunch(); if (G) grip(G);
+    if (!rest) sample(anim, t); root.updateMatrixWorld(true); hunch(rest); if (G) grip(G);
     setFace(typeof f === 'string' ? P.faces[f === 'smile' ? 'kind' : f] : f); root.updateMatrixWorld(true); }
   setState();
   const eyeWorld = () => eyes[0].getWorldPosition(new T.Vector3()).add(eyes[1].getWorldPosition(new T.Vector3())).multiplyScalar(.5);

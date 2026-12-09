@@ -57,11 +57,11 @@ const frame0 = {...base, ...C4, note: 'Sunset Giant look-dev 2 C: FRAME 0 (sunse
     grip: {L: [2.25, 2.45, 2.2], R: [-2.25, 2.45, 2.2], pole: [4.5, 4.5, -.5], curl: 35}, gripPeaks: {r: 0.0, sink: .15, dx: 0},
     ridge: RIDGE, locationMountain: {at: [LMTN[0], LMTN[2]], h: +LMH.toFixed(1)},
     // look-dev 3 C5: 4 big sheets off BOTH shoulders (peaks 5 = seed 131 left, 8 = seed 134 right; len >= .6 x the 4.0 shoulder span), 18 billows each
-    avalanche: {seed: 7, period: 8, billows: 18, sheets: [
-      {peak: 5, at: [1.55, 5.2, .75], dir: [.4, -.5, .76], side: [.9, 0, -.45], len: 3.0, w: .85, slide: .5, puff: .5, phase: .62},
-      {peak: 5, at: [1.1, 5.4, .6], dir: [.18, -.55, .82], side: [1, 0, -.2], len: 2.5, w: .7, slide: .6, puff: .45, phase: .35},
-      {peak: 8, at: [-1.45, 5.0, .75], dir: [-.4, -.5, .76], side: [.9, 0, .45], len: 2.8, w: .8, slide: .5, puff: .5, phase: .74},
-      {peak: 8, at: [-1.05, 5.15, .6], dir: [-.18, -.55, .82], side: [1, 0, .2], len: 2.4, w: .65, slide: .6, puff: .4, phase: .2}]},
+    avalanche: {seed: 7, period: 8, billows: 6, sheets: [   // look-dev 4 R1 (owner): billows 18 -> 6, puff x .6 (the small head no longer hides them)
+      {peak: 5, at: [1.55, 5.2, .75], dir: [.4, -.5, .76], side: [.9, 0, -.45], len: 3.0, w: .85, slide: .5, puff: .3, phase: .62},
+      {peak: 5, at: [1.1, 5.4, .6], dir: [.18, -.55, .82], side: [1, 0, -.2], len: 2.5, w: .7, slide: .6, puff: .27, phase: .35},
+      {peak: 8, at: [-1.45, 5.0, .75], dir: [-.4, -.5, .76], side: [.9, 0, .45], len: 2.8, w: .8, slide: .5, puff: .3, phase: .74},
+      {peak: 8, at: [-1.05, 5.15, .6], dir: [-.18, -.55, .82], side: [1, 0, .2], len: 2.4, w: .65, slide: .6, puff: .24, phase: .2}]},
     // look-dev 3 C5: 6 birds on the beast kit BIRD rig (CINDER's mesh, glow parts stripped, slate), ~150 studs out on the camera -> chest ray
     birds: {n: 5, chestRay: {from: CAM, d: 150, up: .55}, dir: [R0[0], 0, R0[1]], span: 34, rise: 6, size: 11, seed: 3, speed: 5, rig: {preset: 'CINDER', colors: {body: '#3b4556', dark: '#2a3240', pale: '#56627a', bone: '#9aa3b2'}}},
     iceBlocks: kids.map(([, , p, yaw]) => ({at: p, yaw, bevel: .15, bubbles: 26, edge: {pow: 1.5, k: 1}}))},   // look-dev 3: frosted white edges, inner bubbles, .15 bevel

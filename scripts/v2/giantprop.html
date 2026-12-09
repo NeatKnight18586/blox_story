@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><title>giantprop</title>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/addons/":"../../node_modules/three/examples/jsm/"}}</script>
+</head><body><script type="module">
+// scripts/v2/giantprop.html — loaded by scripts/v2/giantprop.js: builds the Sunset Giant (parts/icegiant.js, the same code path) and
+// exposes window.giantProbe(presetOverride) → labelled model-space point sets for scripts/v2/giantprop-lib.js.
+import * as T from 'three';
+import * as IG from '../../parts/icegiant.js';
+window.giantProbe = async (over = {}, {standIn = false} = {}) => {
+  await IG.loadHull(); const base = new URL('../../', location.href);
+  const GI = await IG.preloadIceGiant(base, undefined, {standIn});
+  const P = JSON.parse(JSON.stringify(GI.P)); for (const [k, v] of Object.entries(over)) P[k] = v && typeof v === 'object' && !Array.isArray(v) ? {...P[k], ...v} : v;
+  const g = IG.buildIceGiant({...GI, P});
+  const out = {};
+  for (const [mode, st] of [['rest', {rest: true}], ['idle', {anim: 'idle', t: 1.2}]]) {
+    g.setState(st); g.root.updateMatrixWorld(true);
+    const model = g.body.parent ? (() => { let m = g.body; while (m.parent && m.parent !== g.root) m = m.parent; return m; })() : g.root;
+    const inv = new T.Matrix4().copy(g.root.matrixWorld).invert(), v = new T.Vector3();
+    const body = g.body, sk = body.skeleton, names = sk.bones.map(b => b.name.replace(/(L|R)$/, '.$1').replace(/^(master|Bone|hip|spine|chest|head|jaws)\.?$/, '$1'));
+    const J = body.geometry.attributes.skinIndex, W = body.geometry.attributes.skinWeight, pos = body.geometry.attributes.position, idx = body.geometry.index.array;
+    const used = new Uint8Array(pos.count); for (const i of idx) used[i] = 1;
+    const byBone = {};
+    for (let i = 0; i < pos.count; i++) { if (!used[i]) continue; let best = -1, bw = 0; for (let k = 0; k < 4; k++) { const w = W.getComponent(i, k); if (w > bw) { bw = w; best = J.getComponent(i, k); } }
+      body.getVertexPosition(i, v); v.applyMatrix4(body.matrixWorld).applyMatrix4(inv); const n = sk.bones[best].name; (byBone[n] ??= []).push([+v.x.toFixed(4), +v.y.toFixed(4), +v.z.toFixed(4)]); }
+    const meshPts = filt => { const pts = []; g.root.traverse(o => { if (!o.isMesh || !filt(o)) return; const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld).applyMatrix4(inv); pts.push([+v.x.toFixed(4), +v.y.toFixed(4), +v.z.toFixed(4)]); } }); return pts; };
+    const inHead = o => { for (let p = o; p; p = p.parent) { if (p.name === 'giantFace') return true; } return false; };
+    const headPts = meshPts(o => inHead(o) && ['giantStone', 'giantBrow', 'giantJaw'].includes(o.name));
+    const bonesW = {}; for (const b of sk.bones) { b.getWorldPosition(v); v.applyMatrix4(inv); bonesW[b.name] = [+v.x.toFixed(4), +v.y.toFixed(4), +v.z.toFixed(4)]; }
+    const eyes = g.parts.eyes.map(e => { e.getWorldPosition(v); v.applyMatrix4(inv); return v.toArray().map(x => +x.toFixed(4)); });
+    const peaks = meshPts(o => o.name === 'giantPeak');
+    out[mode] = {byBone, headPts, bones: bonesW, eyes, peakTop: peaks.reduce((m, p) => Math.max(m, p[1]), -1e9)};
+  }
+  return out;
+};
+window.giantProbeReady = true;
+</script></body></html>
