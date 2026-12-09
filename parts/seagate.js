@@ -79,12 +79,12 @@ export function measureGroup(T, ctx, actors, w, h) {
   return {each, depths: each.map(e => e.depth)};
 }
 
-// the FACE test: a 7 x 5 grid over the face decal's own plane; a point is seen when the first thing the camera ray hits is at (or within .08 stud of) the point = the decal itself / the head surface it lies on; a hat brim,
+// the FACE test: a 7 x 5 grid over the middle 70 % of the face decal's plane (the features; the decal quad's rim is blank skin); a point is seen when the first thing the camera ray hits is at (or within .08 stud of) the point = the decal itself / the head surface it lies on; a hat brim,
 // hair, an arm or a rail in front of it hits first and hides it. (measureView with the decal alone was blocked by its own head mesh.)
 export function faceVisible(T, ctx, decals) {
   const cam = ctx.camera, P = cam.getWorldPosition(new T.Vector3()), rc = ray(T); let seen = 0, tot = 0;
   for (const d of decals) { d.updateWorldMatrix(true, false); if (!d.geometry.boundingBox) d.geometry.computeBoundingBox(); const b = d.geometry.boundingBox;
-    for (let i = 0; i < 7; i++) for (let j = 0; j < 5; j++) { const p = new T.Vector3(b.min.x + (b.max.x - b.min.x) * (i + .5) / 7, b.min.y + (b.max.y - b.min.y) * (j + .5) / 5, (b.min.z + b.max.z) / 2).applyMatrix4(d.matrixWorld), dir = p.clone().sub(P), far = dir.length(); rc.set(P, dir.normalize()); rc.near = 0; rc.far = far + .3;
+    for (let i = 0; i < 7; i++) for (let j = 0; j < 5; j++) { const p = new T.Vector3(b.min.x + (b.max.x - b.min.x) * (.15 + .7 * (i + .5) / 7), b.min.y + (b.max.y - b.min.y) * (.15 + .7 * (j + .5) / 5), (b.min.z + b.max.z) / 2).applyMatrix4(d.matrixWorld), dir = p.clone().sub(P), far = dir.length(); rc.set(P, dir.normalize()); rc.near = 0; rc.far = far + .3;
       const hit = rc.intersectObject(ctx.group, true).find(q => q.object.isMesh && visChain(q.object) && !(q.object.geometry.boundingSphere?.radius > 1500)); tot++; if (!hit || hit.distance >= far - .08 || hit.object === d) seen++; } }
   return {unocc: tot ? +(seen / tot).toFixed(4) : 0, sil: tot ? 1 : 0};
 }
