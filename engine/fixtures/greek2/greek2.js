@@ -80,7 +80,7 @@ async function heroSpot(set) {
   const targets = []; set.traverse(o => o.isMesh && targets.push(o)); const B = new T.Box3().setFromObject(set), c = B.getCenter(new T.Vector3()), top = B.max.y + 10;
   const hits = (o, d, far = 4000) => { rc.set(o, d); rc.far = far; return rc.intersectObjects(targets, false); };
   const floorAt = (x, z) => { const hs = hits(new T.Vector3(x, top, z), new T.Vector3(0, -1, 0)).filter(h => (h.face?.normal.clone().transformDirection(h.object.matrixWorld).y ?? 1) > .5).map(h => h.point.y).sort((a, b) => a - b);
-    for (let i = hs.length - 1; i >= 0; i--) { const above = hits(new T.Vector3(x, hs[i] + .05, z), new T.Vector3(0, 1, 0), 7.2); if (!above.length) return hs[i]; } return hs.length ? null : 0; };
+    for (let i = 0; i < hs.length; i++) { const above = hits(new T.Vector3(x, hs[i] + .05, z), new T.Vector3(0, 1, 0), 7.2); if (!above.length) return hs[i]; } return hs.length ? null : 0; };   // the LOWEST up-facing surface with 7 studs of head room: the ground / the temple floor, never the roof
   const free = (x, y, z) => { for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, d = new T.Vector3(Math.cos(a), 0, Math.sin(a)); for (const h of [1.2, 3.2]) if (hits(new T.Vector3(x, y + h, z), d, 2.2).length) return false; } return true; };
   const R = Math.max(B.max.x - B.min.x, B.max.z - B.min.z) / 2;
   let tries = 0; for (let r = 0; r <= R && tries < 160; r += 1.5) for (let k = 0; k < (r ? Math.max(8, Math.round(r * 1.2)) : 1); k++) { tries++; const a = (k / Math.max(8, Math.round(r * 1.2))) * Math.PI * 2, x = c.x + Math.cos(a) * r, z = c.z + Math.sin(a) * r, y = floorAt(x, z); if (y != null && free(x, y, z)) return {x: +x.toFixed(2), y: +y.toFixed(2), z: +z.toFixed(2), fromCentre: +r.toFixed(1)}; }
@@ -115,7 +115,7 @@ function measure(cam, w, h, rule) {
   const targets = []; stage.traverse(o => o.isMesh && targets.push(o)); targets.push(ground);
   const subj = {silhouette: +(A.n.subject / tot).toFixed(4), bbox: +bbArea(A.box.subject).toFixed(4), unoccluded: B.n.subject ? +(A.n.subject / B.n.subject).toFixed(3) : 0, pixels: A.n.subject};
   const her = {bbox: +bbArea(A.box.hero).toFixed(4), unoccluded: Hh.n.hero ? +(A.n.hero / Hh.n.hero).toFixed(3) : null, heightFrac: A.box.hero[2] >= A.box.hero[0] ? +((A.box.hero[3] - A.box.hero[1] + 1) / h).toFixed(3) : 0, pixels: A.n.hero};
-  const covered = rule === 'set' ? subj.bbox : +bbArea(group).toFixed(4), seen = covered >= .25 && subj.unoccluded >= .9 && (her.pixels ? her.unoccluded >= .9 && (rule !== 'set' || her.heightFrac >= .02) : true) && A.n.subject > 0;
+  const isSet = rule === 'set' || rule === 'setwide', covered = isSet ? subj.bbox : +bbArea(group).toFixed(4), seen = covered >= .25 && subj.unoccluded >= .9 && (her.pixels ? her.unoccluded >= .9 && (rule !== 'set' || her.heightFrac >= .02) : true) && A.n.subject > 0;
   const clear = seen ? clearance(camera.position, targets) : null, pass = seen && clear >= 2;   // the camera clearance (26 rays) only when the sight lines already pass (a 30k-part set is slow to ray-cast)
   return {pass, rule, covered, subject: subj, hero: her, clearance: clear == null ? null : +clear.toFixed(2), setShare: +(A.n.subject / tot).toFixed(4), frameShare: +((A.n.subject + A.n.hero + A.n.other) / tot).toFixed(3)};
 }
@@ -143,7 +143,7 @@ function candidates(kind, w, h) {
   for (const off of [35, -35, 0, 60, -60, 90, -90, 140, -140]) for (const r of [14, 22, 32, 46]) { const phi = sunAz + off * D; out.push({label: `off${off} r${r}`, fov, pos: [hp.x + Math.cos(phi) * r, hp.y + 3.4, hp.z + Math.sin(phi) * r], target: [hp.x, hp.y + 3.0, hp.z], shadowR: Math.max(30, r * 1.6)}); }
   return out;
 }
-function view(kind, w, h) { return pick(candidates(kind, w, h), w, h, {rule: cur.mode === 'set' ? 'set' : 'pair', best: cur.mode === 'set' && kind === 'ground'}); }
+function view(kind, w, h) { return pick(candidates(kind, w, h), w, h, {rule: cur.mode === 'set' ? (kind === 'wide' ? 'setwide' : 'set') : 'pair', best: cur.mode === 'set' && kind === 'ground'}); }
 // the sun azimuth in the stage frame (cameras sit with the sun beside / behind them)
 const info = () => ({env: ENV.info, sun: {az: +(sunAz * 180 / Math.PI).toFixed(1), el: +ENV.sunEl.toFixed(1), color: ENV.sunColor}, exposure: EXPO, errors, pack: FP ? {loaded: FP.loaded ?? 0, missing: FP.missing ?? [], error: FP.error ?? null} : null});
 window.__g = {build, view, shot, pick, measure, info, T, sunAz: () => sunAz, box: () => new T.Box3().setFromObject(stage)};
