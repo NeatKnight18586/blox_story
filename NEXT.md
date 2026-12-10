@@ -23,7 +23,7 @@ Previs before animatic, sequence by sequence, owner approves each: HOOK (F1–F4
 
 ## Where we are (2026-12-10)
 - Episode branch claude/gallant-ptolemy-j8rs30 (NOT merged): voice + cues, wiring, knots + props, cast data, BUILT deck set (parts/seastage.js buildSet, stories/sea-rope/sets.json).
-- DECK SET MATCH: five frames A medium / B two-shot / C close-up / D group / E scale (+ 3 alternates) composed from screen terms (shotkit ONE / TWO / GROUP / SCALE, per-frame marks + turn). Targets in sets.json `reference` are NUMBERS FROM THE PROMPT WORDING: the reference images never reached the session, so they are not pixel measurements.
+- DECK SET MATCH v2: five frames A medium / B two-shot / C close-up / D group / E scale (+ 3 alternates) composed from the OWNER-MEASURED numbers (sets.json `reference`), camera 5-10 deg below eye level, 24x28 set with coloured lanterns.
 - Review: review/sea-rope/deckset-match.png (ours + TEXT targets + gate numbers), deckset.png (all 8). Farm keywords `cast deckset force`.
 - NEXT STEP: owner compares the sheet with A-E (or supplies them so the session re-measures), picks the numbers; then SHOT KIT for the hook previs F1-F4.
 - Episode plan rules: use an episode rule profile approved by the owner, never switch rules off silently.

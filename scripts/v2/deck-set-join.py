@@ -109,7 +109,7 @@ for i, fr in enumerate(prim):
     M.paste(t, (x0, y0)); md.rectangle([x0, y0, x0 + MW - 1, y0 + MH - 1], outline=GREEN if v['pass'] else RED, width=3)
     md.rectangle([x0, y0, x0 + 190, y0 + 20], fill=(0, 0, 0)); md.text((x0 + 4, y0 + 3), '%s  %s  %s' % (fr.get('ref'), k, 'PASS' if v['pass'] else 'FAIL'), fill=GOLD, font=F)
     L = [(GOLD, 'REFERENCE %s (text only): %s' % (fr.get('ref'), ref.get('shot', '?')))]
-    for key, lab in (('head', 'head / frame height'), ('eyeY', 'eye line from top'), ('xCentre', 'x centre'), ('xFaces', 'faces x')):
+    for key, lab in (('head', 'head / frame height'), ('eyeY', 'eye line from top'), ('figH', 'figure height'), ('xCentre', 'x centre'), ('xFaces', 'faces x')):
         if key in ref: L.append((WHITE, '  %s: %s' % (lab, ' - '.join('%.0f%%' % (100 * q) for q in ref[key]) if key != 'xFaces' else ' / '.join('%.0f%%' % (100 * q) for q in ref[key]))))
     for key, lab in (('bodyShown', 'body shown'), ('camHeightVsEyes', 'camera height'), ('camera', 'camera'), ('set', 'set'), ('light', 'light')):
         if key in ref: L.append((WHITE, '  %s: %s' % (lab, ref[key])))
@@ -121,6 +121,8 @@ for i, fr in enumerate(prim):
         ok_h = inr(n.get('head'), ref.get('head', (0, 1))); ok_e = inr(n.get('eyeY'), ref.get('eyeY', (0, 1)))
         L.append((GREEN if ok_h else RED, '  %s head %s (target %s)' % (aid[:6], pc(n.get('head')), '-'.join('%.0f' % (100 * q) for q in ref.get('head', (0, 0))) + '%')))
         L.append((GREEN if ok_e else RED, '  %s eye line %s x %s' % (aid[:6], pc(n.get('eyeY')), pc(n.get('x')))))
+        if fr.get('ref') in ('B', 'D'): L.append((GREEN if inr(e.get('height'), ref.get('figH', (0, 1))) else RED, '  %s figure height %s (target %s)' % (aid[:6], pc(e.get('height')), '-'.join('%.0f' % (100 * q) for q in ref.get('figH', (0, 0))) + '%')))
+        if fr.get('ref') == 'A' and n.get('head'): L.append((WHITE, '  %s head-to-knee %s (owner 42%%)' % (aid[:6], pc(3.5 * n['head']))))
         L.append((GREEN if (e.get('face') or 0) >= .995 else RED, '  %s face %s body %s luma %s' % (aid[:6], pc(e.get('face')), pc(e.get('body')), '-' if e.get('faceLuma') is None else '%.2f' % e['faceLuma'])))
     cy = nn.get('camY'); ey = eyes.get(fr['subjects'][0]); rel = None if (cy is None or not ey) else cy - ey[1]
     L.append((WHITE, '  camera %.1f studs, %.1f above the floor, %s vs eyes, horizon %s' % (nn.get('dist', 0), (cy or 0), '-' if rel is None else '%+.1f studs' % rel, pc(nn.get('horizon')))))

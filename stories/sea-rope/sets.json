@@ -9,7 +9,7 @@
    "t": 20.0,
    "size": [
     24,
-    20
+    28
    ],
    "clipH": 6.0,
    "zoneR": 30,
@@ -48,22 +48,22 @@
        "turn": 0
       },
       "SISTER": {
-       "a": 4.4,
+       "a": 5.5,
        "b": 1,
        "turn": 0
       },
       "KNOTMASTER": {
-       "a": -4.4,
+       "a": -5.5,
        "b": 1.5,
        "turn": 0
       }
      },
-     "yaw": -12,
+     "yaw": -10,
      "spec": {
-      "head": 0.15,
-      "eyeTop": 0.24,
+      "head": 0.12,
+      "eyeTop": 0.48,
       "x": 0.5,
-      "el": 2
+      "el": -6
      },
      "light": "dusk",
      "ref": "A"
@@ -78,29 +78,29 @@
      ],
      "marks": {
       "HERO": {
-       "a": -1.3,
+       "a": -1.65,
        "b": 0,
        "turn": 30
       },
       "SISTER": {
-       "a": 1.3,
+       "a": 1.65,
        "b": 0.3,
        "turn": -30
       },
       "KNOTMASTER": {
-       "a": -5.5,
+       "a": -6.5,
        "b": 2,
        "turn": 0
       }
      },
-     "yaw": 10,
+     "yaw": 8,
      "spec": {
-      "eyeTop": 0.27,
+      "eyeTop": 0.4,
       "xs": [
-       0.27,
-       0.73
+       0.3,
+       0.7
       ],
-      "el": 2
+      "el": -6
      },
      "light": "dusk",
      "ref": "B"
@@ -119,22 +119,22 @@
        "turn": 10
       },
       "SISTER": {
-       "a": 4.6,
+       "a": 5.0,
        "b": 1,
        "turn": 0
       },
       "KNOTMASTER": {
-       "a": -4.6,
+       "a": -5.0,
        "b": 1.5,
        "turn": 0
       }
      },
-     "yaw": -15,
+     "yaw": -12,
      "spec": {
-      "head": 0.2,
-      "eyeTop": 0.27,
+      "head": 0.17,
+      "eyeTop": 0.5,
       "x": 0.5,
-      "el": 0
+      "el": -5
      },
      "light": "dusk",
      "ref": "C"
@@ -150,29 +150,30 @@
      ],
      "marks": {
       "HERO": {
-       "a": -1.6,
+       "a": -2.15,
        "b": 0,
        "turn": 15
       },
       "SISTER": {
-       "a": 1.6,
+       "a": 2.15,
        "b": 0,
        "turn": -15
       },
       "KNOTMASTER": {
-       "a": 0,
-       "b": 1.7,
+       "a": 0.3,
+       "b": 1.6,
        "turn": 0
       }
      },
      "yaw": 0,
      "spec": {
-      "eyeTop": 0.34,
+      "fov": 65,
+      "eyeTop": 0.38,
       "xs": [
-       0.27,
-       0.73
+       0.36,
+       0.64
       ],
-      "el": 6
+      "el": -6
      },
      "light": "dusk",
      "ref": "D"
@@ -188,32 +189,32 @@
       "HERO": {
        "a": 0,
        "b": 0,
-       "turn": 20
+       "turn": 15
       },
       "SISTER": {
-       "a": -5,
+       "a": -5.5,
        "b": 1,
        "turn": 0
       },
       "KNOTMASTER": {
-       "a": 5,
+       "a": 5.5,
        "b": 2,
        "turn": 0
       }
      },
-     "yaw": -15,
+     "yaw": -12,
      "spec": {
-      "head": 0.12,
-      "eyeTop": 0.56,
-      "x": 0.4,
+      "head": 0.18,
+      "eyeTop": 0.8,
+      "x": 0.7,
       "fov": 60,
-      "el": 4
+      "el": -6
      },
      "light": "dusk",
      "ref": "E",
      "clip": {
       "clipH": 6,
-      "zoneR": 18
+      "zoneR": 12
      }
     },
     {
@@ -230,22 +231,22 @@
        "turn": 0
       },
       "SISTER": {
-       "a": 4.4,
+       "a": 5.5,
        "b": 1,
        "turn": 0
       },
       "KNOTMASTER": {
-       "a": -4.4,
+       "a": -5.5,
        "b": 1.5,
        "turn": 0
       }
      },
-     "yaw": 14,
+     "yaw": 12,
      "spec": {
-      "head": 0.17,
-      "eyeTop": 0.22,
+      "head": 0.12,
+      "eyeTop": 0.46,
       "x": 0.46,
-      "el": 2
+      "el": -9
      },
      "light": "dusk",
      "ref": "A",
@@ -262,12 +263,12 @@
      ],
      "marks": {
       "HERO": {
-       "a": -1.7,
+       "a": -2.3,
        "b": 0,
        "turn": 20
       },
       "SISTER": {
-       "a": 1.7,
+       "a": 2.3,
        "b": 0,
        "turn": -20
       },
@@ -279,12 +280,13 @@
      },
      "yaw": -18,
      "spec": {
-      "eyeTop": 0.32,
+      "fov": 70,
+      "eyeTop": 0.36,
       "xs": [
-       0.25,
-       0.75
+       0.34,
+       0.66
       ],
-      "el": 10
+      "el": -9
      },
      "light": "dusk",
      "ref": "D",
@@ -304,27 +306,31 @@
        "turn": -15
       },
       "SISTER": {
-       "a": -5,
+       "a": -5.5,
        "b": 1,
        "turn": 0
       },
       "KNOTMASTER": {
-       "a": 5,
+       "a": 5.5,
        "b": 2,
        "turn": 0
       }
      },
      "yaw": 20,
      "spec": {
-      "head": 0.13,
-      "eyeTop": 0.58,
-      "x": 0.6,
+      "head": 0.18,
+      "eyeTop": 0.78,
+      "x": 0.3,
       "fov": 55,
-      "el": 6
+      "el": -8
      },
      "light": "dusk",
      "ref": "E",
-     "alt": true
+     "alt": true,
+     "clip": {
+      "clipH": 6,
+      "zoneR": 12
+     }
     }
    ],
    "gates": {
@@ -359,48 +365,48 @@
    "z0": 17.6,
    "lift": 0.12,
    "mast": {
-    "a": -8.5,
-    "b": 6.0
+    "a": -9.0,
+    "b": 10.0
    },
    "barrels": [
     {
-     "a": -3.0,
-     "b": 8.4
+     "a": -3.2,
+     "b": 12.3
     },
     {
-     "a": 6.2,
-     "b": 8.4
+     "a": 6.4,
+     "b": 12.3
     },
     {
-     "a": -7.5,
-     "b": -6.0
+     "a": -9.0,
+     "b": -8.0
     }
    ],
    "crates": [
     {
-     "a": 3.4,
-     "b": 8.6
+     "a": 3.6,
+     "b": 12.6
     }
    ],
    "hammock": {
     "A": {
-     "a": 8.6,
-     "b": -2.0
+     "a": 9.2,
+     "b": 2.0
     },
     "B": {
-     "a": 8.6,
-     "b": 4.5
+     "a": 9.2,
+     "b": 9.0
     },
     "h": 3.2
    },
    "washingLine": {
     "A": {
      "a": -8.0,
-     "b": 8.8
+     "b": 12.4
     },
     "B": {
      "a": 8.0,
-     "b": 8.8
+     "b": 12.4
     },
     "h": 7.8
    },
@@ -411,7 +417,79 @@
     "min": 0.6,
     "max": 3.0,
     "steps": 4
-   }
+   },
+   "lanterns": [
+    {
+     "a": -6,
+     "b": 13.85,
+     "y": 3.4,
+     "col": [
+      1,
+      0.62,
+      0.2
+     ]
+    },
+    {
+     "a": -2,
+     "b": 13.85,
+     "y": 3.4,
+     "col": [
+      0.2,
+      0.9,
+      0.8
+     ]
+    },
+    {
+     "a": 2,
+     "b": 13.85,
+     "y": 3.4,
+     "col": [
+      1,
+      0.62,
+      0.2
+     ]
+    },
+    {
+     "a": 6,
+     "b": 13.85,
+     "y": 3.4,
+     "col": [
+      0.55,
+      1,
+      0.55
+     ]
+    },
+    {
+     "a": -4,
+     "b": 19.9,
+     "y": 4.3,
+     "col": [
+      0.2,
+      0.9,
+      0.8
+     ]
+    },
+    {
+     "a": 4,
+     "b": 19.9,
+     "y": 4.3,
+     "col": [
+      1,
+      0.62,
+      0.2
+     ]
+    },
+    {
+     "a": 0,
+     "b": 19.9,
+     "y": 4.3,
+     "col": [
+      0.55,
+      1,
+      0.55
+     ]
+    }
+   ]
   }
  ],
  "light": {
@@ -455,7 +533,7 @@
   }
  },
  "reference": {
-  "status": "NUMBERS ONLY, never the images (other creators' frames, public repo). The five reference frames A-E named in the owner prompt did NOT reach this session (no image was in the conversation), so these are NOT pixel measurements: they are TARGETS written from the prompt wording + the repo's owner-measured defaults (engine/shotkit.js: Gneef / Noobified hits: MED eye line 30-38 % from the top, CU face 25-35 %, groups on the thirds, eye level or 5-10 deg low, sun beside / behind the camera). Re-measure with scripts when A-E are supplied and overwrite these numbers.",
+  "status": "OWNER-MEASURED numbers (2026-12-10, percent of frame height from the top, measured by the owner on the reference frames; numbers only, never the images). They replace the earlier guesses. Derived: head = head height / frame height (R6 head 1.2 studs, full figure 5.2, head-to-knee 4.2); a figure = head to feet. All frames: camera at eye level or 5-10 deg below, faces in the centre band (not the upper third), front-lit by the key, coloured lantern lights visible in the set.",
   "ours_before": {
    "file": "review/sea-rope/deckset.png (v2 run)",
    "MED": "head-to-waist 45-52 % of the frame, camera 7.4 studs: torso fills the bottom third",
@@ -465,105 +543,125 @@
   },
   "frames": {
    "A": {
-    "shot": "MEDIUM, one character head to knee",
+    "shot": "MEDIUM: eyes ~48 %, head-to-knee ~42 % of the frame height, the set fills the top ~40 % above the head",
+    "owner": {
+     "eyeY": 0.48,
+     "headToKnee": 0.42,
+     "setAboveHead": 0.4
+    },
     "head": [
-     0.13,
-     0.17
+     0.1,
+     0.14
     ],
     "eyeY": [
-     0.2,
-     0.28
+     0.44,
+     0.52
     ],
     "xCentre": [
      0.4,
-     0.55
+     0.6
     ],
-    "bodyShown": "head to knee (about 4.2 of 8 studs)",
-    "camHeightVsEyes": "eye level (-0.5 .. +1 stud)",
-    "camera": "about 8.6 studs, fov 50",
-    "set": "rail, neighbour hull and fleet visible behind and beside him",
-    "light": "sun beside / behind the camera, face lit, not backlit"
+    "bodyShown": "head to knee",
+    "camHeightVsEyes": "eye level to 5-10 deg below",
+    "light": "front-lit by the key, lanterns in the set"
    },
    "B": {
-    "shot": "TWO-SHOT, two characters facing each other or the camera",
+    "shot": "TWO-SHOT: eyes ~40 %, each figure ~35 % tall, left / right thirds, facing each other, background fills the top half",
+    "owner": {
+     "eyeY": 0.4,
+     "figH": 0.35
+    },
     "head": [
-     0.1,
-     0.14
+     0.07,
+     0.1
     ],
     "eyeY": [
-     0.24,
-     0.32
+     0.36,
+     0.44
     ],
     "xFaces": [
+     0.33,
+     0.67
+    ],
+    "figH": [
+     0.3,
+     0.4
+    ],
+    "bodyShown": "full figures",
+    "camHeightVsEyes": "eye level to 5-10 deg below",
+    "light": "front-lit by the key, lanterns in the set"
+   },
+   "C": {
+    "shot": "CLOSE-UP: eyes ~50 %, face ~17 % of the frame height, head + chest fill the lower ~60 %, the set fills the top ~40 %",
+    "owner": {
+     "eyeY": 0.5,
+     "face": 0.17,
+     "setAbove": 0.4
+    },
+    "head": [
+     0.15,
+     0.19
+    ],
+    "eyeY": [
+     0.46,
+     0.54
+    ],
+    "xCentre": [
+     0.4,
+     0.6
+    ],
+    "bodyShown": "head and chest",
+    "camHeightVsEyes": "eye level to 5-10 deg below",
+    "light": "front-lit by the key, lanterns in the set"
+   },
+   "D": {
+    "shot": "GROUP: eyes ~38 %, three figures ~19 % tall each, mid-frame, slightly staggered, deck and fleet above and around",
+    "owner": {
+     "eyeY": 0.38,
+     "figH": 0.19
+    },
+    "head": [
+     0.035,
+     0.055
+    ],
+    "eyeY": [
+     0.34,
+     0.42
+    ],
+    "xFaces": [
+     0.36,
+     0.5,
+     0.64
+    ],
+    "figH": [
+     0.16,
+     0.22
+    ],
+    "bodyShown": "full figures",
+    "camHeightVsEyes": "eye level to 5-10 deg below",
+    "light": "front-lit by the key, lanterns in the set"
+   },
+   "E": {
+    "shot": "SCALE: hero eyes ~80 % (lower frame, right or left third), head ~18 % of the frame height, the fleet / tentacle fills everything above",
+    "owner": {
+     "eyeY": 0.8,
+     "head": 0.18
+    },
+    "head": [
+     0.15,
+     0.21
+    ],
+    "eyeY": [
+     0.74,
+     0.86
+    ],
+    "xCentre": [
      0.25,
      0.75
     ],
-    "bodyShown": "head to waist",
-    "camHeightVsEyes": "eye level (0 .. +1 stud)",
-    "camera": "about 11 studs, fov 50",
-    "set": "rail, flat, barrel and crate layers behind, faces clear",
-    "light": "sun beside / behind the camera"
-   },
-   "C": {
-    "shot": "CLOSE-UP, head and chest (not a giant face)",
-    "head": [
-     0.17,
-     0.23
-    ],
-    "eyeY": [
-     0.23,
-     0.31
-    ],
-    "xCentre": [
-     0.45,
-     0.55
-    ],
-    "bodyShown": "head and chest down to the waist",
-    "camHeightVsEyes": "eye level",
-    "camera": "about 6.4 studs, fov 50",
-    "set": "rail, neighbour hull and the fleet readable behind",
-    "light": "sun beside / behind the camera"
-   },
-   "D": {
-    "shot": "GROUP of three mid-frame, all faces visible",
-    "head": [
-     0.08,
-     0.12
-    ],
-    "eyeY": [
-     0.3,
-     0.38
-    ],
-    "xFaces": [
-     0.27,
-     0.5,
-     0.73
-    ],
-    "bodyShown": "head to waist",
-    "camHeightVsEyes": "slightly above eye level (+1 .. +2 studs)",
-    "camera": "about 12 studs, fov 50",
-    "set": "deck, washing line, rail, flat and fleet behind",
-    "light": "sun beside / behind the camera"
-   },
-   "E": {
-    "shot": "SCALE: hero big in the foreground, the fleet huge behind",
-    "head": [
-     0.1,
-     0.14
-    ],
-    "eyeY": [
-     0.5,
-     0.62
-    ],
-    "xCentre": [
-     0.35,
-     0.5
-    ],
-    "bodyShown": "head to waist, lower half of the frame",
-    "camHeightVsEyes": "eye level, aimed up past him",
-    "camera": "about 8.7 studs, fov 60",
-    "set": "the neighbour ships and sails fill the upper two thirds",
-    "light": "sun beside / behind the camera, never backlit"
+    "bodyShown": "head and shoulders, lower frame",
+    "camHeightVsEyes": "eye level to 5-10 deg below, aimed up",
+    "light": "front-lit by the key, never backlit, lanterns in the set"
    }
   }
  }

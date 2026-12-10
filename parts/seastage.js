@@ -228,6 +228,12 @@ export async function mountStages(T, FX, SEA, spec, base) {
       g.traverse(o => { if (o.isMesh) { o.frustumCulled = false; o.castShadow = o.receiveShadow = true; } }); grp.add(g); cnt[kind]++; };
     if (set.hammock) slung('hammock', set.hammock.A, set.hammock.B, set.hammock.h ?? 3.2, {w: 2.2});
     if (set.washingLine) slung('washingLine', set.washingLine.A, set.washingLine.B, set.washingLine.h ?? 6.6, {});
+    // practical LANTERNS (coloured emissive cores + a soft additive glow, set.lanterns [{a, b, y, col}]): visible lights in the set, no scene lights, nothing camera-attached
+    if (set.lanterns?.length) { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const cx = cv.getContext('2d'), gr = cx.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.25, 'rgba(255,255,255,.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64); const glowTex = new T.CanvasTexture(cv), dark = new T.MeshStandardMaterial({color: 0x2a2018, roughness: .8});
+      for (const q of set.lanterns) { const g = new T.Group(); g.position.set(X(q.b), F + q.y, Z(q.a)); const col = new T.Color(...q.col);
+        const core = new T.Mesh(new T.CylinderGeometry(.2, .2, .5, 12), new T.MeshBasicMaterial({color: col})); g.add(core); const cap = new T.Mesh(new T.ConeGeometry(.3, .22, 12), dark); cap.position.y = .36; g.add(cap); const base = new T.Mesh(new T.CylinderGeometry(.25, .25, .08, 12), dark); base.position.y = -.28; g.add(base);
+        const glow = new T.Sprite(new T.SpriteMaterial({map: glowTex, color: col, blending: T.AdditiveBlending, transparent: true, depthWrite: false, opacity: .85})); glow.scale.set(2.4, 2.4, 1); g.add(glow);
+        g.traverse(o => { o.frustumCulled = false; }); grp.add(g); cnt.lanterns = (cnt.lanterns ?? 0) + 1; } }
     grp.updateMatrixWorld(true); undo.push(() => { grp.parent?.remove(grp); grp.traverse(o => { if (o.isMesh) o.geometry.dispose(); }); });
     // HIDE the real hero geometry inside the set's bounds: triangles whose centroid lies in the footprint column (+ margin) at or above the real deck, and the deck dressing (crates, barrels, flags) in it
     const mA = LA / 2 + .3, mB = LB / 2 + .3, hid = {tris: 0, dressing: 0, meshes: 0};

@@ -1,2 +1,2 @@
 cast deckset force
-# DECKSET MATCH: 5 reference-match frames A-E (DS-A..DS-E) + 3 alternates (DS-A2, DS-D2, DS-E2) in a 24x20 built set; one frame per shard (8 shards), one calibrated exposure on DS-A. Join -> review/sea-rope/deckset.png + deckset-match.png. No golden / lock / rebaseline, STYLE_LOCK untouched.
+# DECKSET MATCH v2: the owner's MEASURED numbers (A eyes 48 % head-to-knee 42 %, B eyes 40 % figures 35 %, C eyes 50 % face 17 %, D eyes 38 % figures 19 %, E eyes 80 % head 18 %), camera 5-10 deg below eye level, 24x28 set with coloured lanterns. 8 frames (A-E + A2 D2 E2), one per shard, one exposure calibrated on DS-A. No golden / lock / rebaseline, STYLE_LOCK untouched.
