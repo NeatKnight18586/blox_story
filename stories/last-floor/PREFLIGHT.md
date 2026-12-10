@@ -137,3 +137,11 @@ Plus one decision: **V-SMILE** (row 48) touches the locked giant face.
 | 4 | HOOK-GLUE: K-GLUE + V-MOUNT (first leaf) + K-CLOUD clearance, tests | Sonnet | glue + gates |
 | 5 | HOOK PREVIS: rows 1–3 stills (row 3 = 3 stills of the rise), farm, gates, sheet | Opus | Mark approves the HOOK |
 After the hook: store6 port decision + C-NEW (Opus), then the approved NEW KITs, one per session (Opus).
+
+## OWNER DECISIONS (Mark, 2026-12-10)
+- GIANT_V3D (RIG-3d tiny fix) is the LOCKED giant.
+- K-SHOT port APPROVED and DONE: engine/shotkit.js + tests/v2/shotkit.test.js copied as files only from claude/gallant-ptolemy-j8rs30 (no other sea-rope files). shotkit tests 13/13 pass. Full `npm test` could not run in the chat workspace (no `three` installed, installs blocked there; it fails the same on the unchanged branch): the next session must run the full `npm test` on its side.
+- NEW KITS APPROVED: W-SETS (tier sets), crowds climbing the stalk (rows 29, 32, 44), animated climbing. NOT approved: the water-sheet kit (row 31).
+- ROW 31 WITHOUT A WATER KIT: Crest's pool is a solid tub/basin that tips and SLIDES OFF the tilting Gold cloud whole, with floaties and a towel flying (props only); no water sheet. The line "Crest's pool slid off" stays true.
+- ROW 48 SMILE: approved as an EXPRESSION only (face-bone pose on the locked face A); the design doesn't change.
+- VOICE: Mark records at a natural pace (the 133 s placeholder includes 50 × ¼-second row gaps; 397 words read naturally ≈ 2:00). Trim only if the real recording runs over 2:05.
