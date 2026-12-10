@@ -16,8 +16,8 @@
 //     nothing camera-attached); the DUSK sun raised to raiseTo deg (engine/fixtures/fleet/world.js ENV.raiseTo: key + drawn HDRI sky + HDRI env tilted together); night = moon + lanterns.
 // STORY SETS (opt-in `seaStages.sets`, stories/sea-rope/sets.json; owner method change 2026-12-10): a character-scale SET on the real hero deck = a 14 x 10-stud patch flush to the rail + the neighbour's rail across the gap, with every
 //   fade-able part above head height (sails, rigging, yards, flags) hidden inside the set zone (the hull, the deck, the masts, the rails, the barrels, the hammock, the washing line stay; the fleet + sky stay as BACKDROP).
-//   The patch slides along the rail (choosePatch, pure) to hold as many of the needs as possible (hammock, washing line, a mast base, barrels, 3 open actor marks, camera + sight-line clearance of the props); every need that is NOT
-//   met is REPORTED by name (never faked). FIXED SETUPS (engine/shotkit.js setupCamera: MED / CU / WIDE, composed from screen terms, no solver) are computed from the actors' real eye positions;
+//   v2 (owner 2026-12-10 'BUILD the set, film-style; do not carve it from the real ship'): the set is BUILT, standalone, in set space (buildSet below): planked deck, 2 rails, a mast base, barrels / crates, the hammock + washing line props and a
+//   NEIGHBOUR FLAT (hull side + rail 6 studs across the gap; a set-only cheat, the fleet layout stays frozen), placed on the hero ship's deck height with the real hero geometry inside its bounds hidden; the real fleet + sky stay beyond as BACKDROP. FIXED SETUPS (engine/shotkit.js setupCamera: MED / CU / WIDE, composed from screen terms, no solver) are computed from the actors' real eye positions;
 //   LIGHT RIG PER SETUP: setRig({mode: 'camera'...}) turns the character rig camera-relative (key camera-left 45 deg above, fill camera-right, warm / cool rim from behind), one episode exposure.
 // Camera-mark yaw is hull-frame (0 = +u end, +90 = toward the other ship, -90 = out over open water), turned to world yaw by the ship's own orientation here; stages without a ship use world yaw.
 import {resolveSubjects, makeTest} from './seashot.js';
@@ -65,26 +65,6 @@ export const isMastBase = (b, deckY) => isSpar(b) && b.min[1] < deckY + 1.5 && b
 const overlaps2 = (b, x0, x1, z0, z1) => b.max[0] >= x0 && b.min[0] <= x1 && b.max[2] >= z0 && b.min[2] <= z1;
 const segHitsBox = (p, q, b) => { let t0 = 0, t1 = 1; for (let k = 0; k < 3; k++) { const d = q[k] - p[k]; if (Math.abs(d) < 1e-9) { if (p[k] < b.min[k] || p[k] > b.max[k]) return false; } else { let a = (b.min[k] - p[k]) / d, c = (b.max[k] - p[k]) / d; if (a > c) [a, c] = [c, a]; t0 = Math.max(t0, a); t1 = Math.min(t1, c); if (t0 > t1) return false; } } return true; };
 const distBox = (p, b) => Math.hypot(...[0, 1, 2].map(k => Math.max(b.min[k] - p[k], 0, p[k] - b.max[k])));
-// where along the rail the set stands. Hull-local frame: the rail at x = railX, the set's inside = -side. Set frame: a = camera-right (+z * side), b = toward the rail (+x * side). Returns the best z0 (centre of the patch along the hull)
-// and the report of every need: {z0, score, needs: {name: bool}, why: [...], cams: [{id, p, clear}]}. items = [{name, min, max}] hull-local boxes (hammock, washingLine); masts = [[x, z]]; barrels = [[x, z]];
-// marks = [{id, a, b}] set-frame offsets of the group; fits(x, z) = the figure fits there (open deck); camOffs = [{id, a, b}] set-frame camera offsets (nominal MED / CU / WIDE x yaw variants); eyeY / camY heights above the deck.
-export function choosePatch({side = 1, railX, size = [14, 10], zRange, items = [], masts = [], barrels = [], marks, fits, camOffs = [], eyeY = 4.4, camY = 3.7, groupIn = 4.5, reach = 4, step = .5, clearMin = 2.3, deckY = 0}) {
-  const xg = railX - side * groupIn, hx = [Math.min(railX, railX - side * size[1]), Math.max(railX, railX - side * size[1])]; let best = null;
-  for (let z0 = zRange[0]; z0 <= zRange[1] + 1e-9; z0 += step) {
-    const zs = [z0 - size[0] / 2, z0 + size[0] / 2], needs = {rail: true}, why = [];
-    for (const it of items) { const b = {min: [it.min[0], 0, it.min[2]], max: [it.max[0], 0, it.max[2]]}; needs[it.name] = overlaps2(b, hx[0] - .5, hx[1] + .5, zs[0] - .5, zs[1] + .5); if (!needs[it.name]) why.push(it.name + ' outside the patch'); }
-    needs.mastBase = masts.some(([x, z]) => x >= hx[0] - reach && x <= hx[1] + reach && z >= zs[0] - reach && z <= zs[1] + reach); if (!needs.mastBase) why.push('no mast base within ' + reach + ' studs of the patch');
-    needs.barrels = barrels.some(([x, z]) => x >= hx[0] && x <= hx[1] && z >= zs[0] && z <= zs[1]); if (!needs.barrels) why.push('no barrel in the patch');
-    const mk = marks.map(m => ({id: m.id, x: xg + side * m.b, z: z0 + side * m.a})); needs.marks = mk.every(m => fits(m.x, m.z)); if (!needs.marks) why.push('actor mark not open: ' + mk.filter(m => !fits(m.x, m.z)).map(m => m.id).join(','));
-    const cams = camOffs.map(c => { const p = [xg + side * c.b, deckY + camY, z0 + side * c.a], clear = Math.min(99, ...items.map(it => distBox(p, it))); let blocked = false;
-      for (const m of mk) for (const it of items) if (segHitsBox(p, [m.x, deckY + eyeY, m.z], it)) blocked = true; return {id: c.id, p, clear: +clear.toFixed(2), blocked}; });
-    needs.camClear = cams.every(c => c.clear >= clearMin && !c.blocked); if (!needs.camClear) why.push('camera too close to / behind a prop: ' + cams.filter(c => c.clear < clearMin || c.blocked).map(c => c.id).join(','));
-    const hard = needs.marks ? 1 : 0, sc = hard * 1000 + Object.values(needs).filter(Boolean).length * 100 + (needs.camClear ? 50 : 0) - Math.abs(z0 - (zRange[0] + zRange[1]) / 2) * .01;
-    if (!best || sc > best.score) best = {z0, score: sc, needs, why, cams, group: [xg, z0]}; }
-  return best;
-}
-// the set-frame offsets of a camera for a setup distance and yaw variant (degrees): a = right, b = toward the rail; the camera stands `dist` studs from the group centre on the interior side, turned by yaw round it
-export const camOffset = (dist, yaw) => ({a: -dist * Math.sin(yaw * Math.PI / 180), b: -dist * Math.cos(yaw * Math.PI / 180)});
 
 // ---- browser ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 export async function mountStages(T, FX, SEA, spec, base) {
@@ -125,7 +105,7 @@ export async function mountStages(T, FX, SEA, spec, base) {
   const camShot = (stage, c) => { const S = shipOf(stage.ship); return {type: c.type, subjects: c.subjects, ...(c.anchor ? {anchor: c.anchor} : {}), angle: {yaw: worldYaw(S, c.yaw), el: c.el}, ...(c.framing ? {framing: c.framing} : {}), move: {kind: 'static'}, beat: c.beat ?? 'story', dur: 1}; };
   // ---- dressing state (undone on the next enter) ----
   let undo = [];
-  const restore = () => { for (const f of undo) f(); undo = []; };
+  const restore = () => { for (const f of undo.reverse()) f(); undo = []; };   // LIFO: a later change (the dressing's geometry copy) is undone before the earlier one (the set's)
   const compCache = new WeakMap();
   const partsOf = (mesh, deckY) => { let P = compCache.get(mesh.geometry); if (P) return P; const g = mesh.geometry, ix = g.index.array, {comp, n} = triComponents(ix, g.attributes.position.count), pos = g.attributes.position.array, bb = Array.from({length: n}, () => ({min: [1e9, 1e9, 1e9], max: [-1e9, -1e9, -1e9]}));
     for (let t = 0; t < comp.length; t++) { const b = bb[comp[t]]; for (let j = 0; j < 3; j++) { const v = ix[t * 3 + j] * 3; for (let q = 0; q < 3; q++) { const x = pos[v + q]; if (x < b.min[q]) b.min[q] = x; if (x > b.max[q]) b.max[q] = x; } } }
@@ -207,44 +187,79 @@ export async function mountStages(T, FX, SEA, spec, base) {
     const f = sub[0].facing, r = setupCamera(frame.setup, sub, {facing: f, yawVariant: frame.yaw ?? 0, aspect: W / H, spec: set.setups?.[frame.setup] ?? null});
     return {...r, actors: sub.map(a => a.id), inputs: sub.map(a => ({id: a.id, eyes: a.eyes.map(v => +v.toFixed(4)), headH: +a.headH.toFixed(4), feetY: +a.feetY.toFixed(4), facing: a.facing.map(v => +v.toFixed(6))})), spec: {setup: frame.setup, yaw: frame.yaw ?? 0, aspect: W / H}};
   }
+  // ---- BUILD the set (standalone, set space) --------------------------------------------------------------------------------------------------------------------------
+  // Set space: a = camera-right (hull +z * side), b = toward the rail (hull +x * side), y up from the set floor F. The deck patch is size[0] (a) x size[1] (b) studs, its rail edge on the hero's own rail line,
+  // placed at the hero ship's deck height at hull z0. Every part is axis-aligned in the hull frame (no group rotation, no handedness traps).
+  async function buildSet(set, S, side, rep) {
+    const sp = await import('./seaprops.js'); sp.usePBR(C.heroTex, m => C.OC.patch(m));
+    const nbS = other(S), B = S.B, railX = side * B / 2, [LA, LB] = set.size, xc = railX - side * LB / 2, z0 = set.z0, fl = C.walk(S.md, xc, z0), F = (fl?.y ?? S.md.deckY) + (set.lift ?? .12);
+    const X = b => xc + side * b, Z = a => z0 + side * a, nm = {};
+    const woodOf = (Sh, key, rep_) => { let m = null; Sh.full.traverse(o => { if (!m && o.isMesh) for (const mm of [].concat(o.material)) if (!m && mm?.map && C.isWoodMaterial(mm.name)) m = mm; });
+      if (m) { rep.set.wood[key] = 'ship material ' + (m.name || '?'); return m; } rep.set.wood[key] = "PM.wood (the hero's own wood texture set, heroTex.wood): no named hull wood material on this ship"; return sp.PM.wood(); };
+    const woodHero = woodOf(S, 'deck'), woodNb = woodOf(nbS, 'flat');
+    const mk = (src, rep2, tint) => { const m = src.clone(); for (const k of ['map', 'normalMap', 'roughnessMap']) if (m[k]) { m[k] = m[k].clone(); m[k].wrapS = m[k].wrapT = T.RepeatWrapping; m[k].repeat.set(...rep2); m[k].needsUpdate = true; } if (tint && m.color) m.color.multiplyScalar(tint); return C.OC.patch(m); };
+    const grp = new T.Group(); grp.name = 'deck_set'; S.group.add(grp);   // name: the stage dressing never hides a deck_* object
+    const cnt = {planks: 0, rails: 0, posts: 0, barrels: 0, crates: 0, mast: 0, hammock: 0, washingLine: 0, flatStrakes: 0};
+    const put = (m, shadow = true) => { m.castShadow = shadow; m.receiveShadow = true; m.frustumCulled = false; grp.add(m); return m; };
+    const box = (a0, a1, b0, b1, y0, y1, mat) => { const xa = X(b0), xb = X(b1), za = Z(a0), zb = Z(a1); return put(new T.Mesh(new T.BoxGeometry(Math.abs(xb - xa), y1 - y0, Math.abs(zb - za)), mat), true).translateX((xa + xb) / 2).translateY(F + (y0 + y1) / 2).translateZ((za + zb) / 2); };
+    const rnd = (i, k = 1) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+    // deck planks (run along a), 1 stud wide, a thin slab under the top so no real deck level shows through
+    for (let i = 0; i < LB; i++) { box(-LA / 2, LA / 2, -LB / 2 + i, -LB / 2 + i + .98, -.6, 0, mk(woodHero, [3, 1], .88 + .12 * rnd(i))); cnt.planks++; }
+    // rails: along the rail edge (b = +LB/2) and the stage-right end (a = +LA/2): posts every 2 studs, a top bar and a mid bar
+    const railMat = mk(woodHero, [2, 1], .9), rb = LB / 2, ra = LA / 2;
+    for (let a = -ra; a <= ra + 1e-6; a += 2) { box(a - .15, a + .15, rb - .3, rb, 0, 3, railMat); cnt.posts++; }
+    box(-ra, ra, rb - .35, rb + .05, 2.8, 3.1, railMat); box(-ra, ra, rb - .3, rb, 1.4, 1.6, railMat); cnt.rails++;
+    for (let b = -rb; b <= rb - 1.9; b += 2.5) { box(ra - .3, ra, b - .15, b + .15, 0, 3, railMat); cnt.posts++; }
+    box(ra - .35, ra + .05, -rb, rb, 2.8, 3.1, railMat); box(ra - .3, ra, -rb, rb, 1.4, 1.6, railMat); cnt.rails++;
+    // the NEIGHBOUR FLAT: a cut section of a hull side + rail, `gap` studs across the gap from our rail, wood of the neighbour ship; it reaches down toward the sea so a high camera sees a hull, not a floating panel
+    const bf = rb + (set.gap ?? 6), flatMat = mk(woodNb, [4, 1], .78);
+    for (let y = -13.5, i = 0; y < 3; y += 1.5, i++) { box(-ra, ra, bf - .25, bf + .25, y, y + 1.5, mk(woodNb, [4, 1], .72 + .12 * rnd(i, 5))); cnt.flatStrakes++; }
+    for (let a = -ra; a <= ra + 1e-6; a += 2) { box(a - .15, a + .15, bf - .25, bf + .1, 3, 4, flatMat); cnt.posts++; }
+    box(-ra, ra, bf - .3, bf + .15, 3.9, 4.2, flatMat); cnt.rails++;
+    // the mast base at the back (stage-left, beside the rail): a stump with a collar
+    { const g = new T.Mesh(new T.CylinderGeometry(.85, .95, 8.5, 14), mk(woodHero, [2, 2], .95)); g.position.set(X(set.mast?.b ?? 3.4), F + 4.25, Z(set.mast?.a ?? -4.2)); put(g); const c = new T.Mesh(new T.CylinderGeometry(1.15, 1.15, .35, 14), railMat); c.position.set(g.position.x, F + .2, g.position.z); put(c); cnt.mast++; }
+    // barrels + crates: the existing deck-prop materials (the fixture's own barrelMat / crateMat)
+    for (const q of set.barrels ?? []) { const m = new T.Mesh(new T.CylinderGeometry(.9, .9, 2.4, 14), C.barrelMat); m.position.set(X(q.b), F + 1.2, Z(q.a)); m.rotation.y = rnd(q.a, 9) * 3; put(m); cnt.barrels++; }
+    for (const q of set.crates ?? []) { const m = new T.Mesh(new T.BoxGeometry(1.9, 1.9, 1.9), C.crateMat); m.position.set(X(q.b), F + .95, Z(q.a)); m.rotation.y = rnd(q.a, 4) * 1.2; put(m); cnt.crates++; }
+    // the hammock and the washing line (parts/seaprops.js, slung between two posts like the deck props of parts/seawire.js), frozen at the set time
+    const slung = (kind, A, Bq, H, P0) => { const aA = [X(A.b), Z(A.a)], bB = [X(Bq.b), Z(Bq.a)], L = Math.hypot(bB[0] - aA[0], bB[1] - aA[1]), g = new T.Group(); g.position.set((aA[0] + bB[0]) / 2, F, (aA[1] + bB[1]) / 2); g.rotation.y = Math.atan2(-(bB[1] - aA[1]), bB[0] - aA[0]);
+      const prop = kind === 'washingLine' ? sp.SEAPROPS.washingLine({...P0, a: [-L / 2, H, 0], b: [L / 2, H, 0]}) : sp.SEAPROPS.hammock({...P0, len: Math.max(2, L - .8)}); if (kind === 'hammock') prop.position.y = H; g.add(prop); prop.userData.anim?.(set.t ?? 0);
+      for (const sg of [-1, 1]) { const post = new T.Mesh(new T.CylinderGeometry(.16, .2, H + .3, 10), sp.PM.wood()); post.position.set(sg * L / 2, (H + .3) / 2, 0); post.castShadow = true; g.add(post); }
+      g.traverse(o => { if (o.isMesh) { o.frustumCulled = false; o.castShadow = o.receiveShadow = true; } }); grp.add(g); cnt[kind]++; };
+    if (set.hammock) slung('hammock', set.hammock.A, set.hammock.B, set.hammock.h ?? 3.2, {w: 2.2});
+    if (set.washingLine) slung('washingLine', set.washingLine.A, set.washingLine.B, set.washingLine.h ?? 6.6, {});
+    grp.updateMatrixWorld(true); undo.push(() => { grp.parent?.remove(grp); grp.traverse(o => { if (o.isMesh) o.geometry.dispose(); }); });
+    // HIDE the real hero geometry inside the set's bounds: triangles whose centroid lies in the footprint column (+ margin) at or above the real deck, and the deck dressing (crates, barrels, flags) in it
+    const mA = LA / 2 + .3, mB = LB / 2 + .3, hid = {tris: 0, dressing: 0, meshes: 0};
+    S.full.traverse(o => { if (!o.isMesh || !o.geometry.index || !o.geometry.attributes.position) return; const g0 = o.geometry, ix = g0.index.array, ps = g0.attributes.position.array, keep = [];
+      for (let t = 0; t < ix.length; t += 3) { const i0 = ix[t] * 3, i1 = ix[t + 1] * 3, i2 = ix[t + 2] * 3, cx = (ps[i0] + ps[i1] + ps[i2]) / 3, cy = (ps[i0 + 1] + ps[i1 + 1] + ps[i2 + 1]) / 3, cz = (ps[i0 + 2] + ps[i1 + 2] + ps[i2 + 2]) / 3, a = (cz - z0) * side, b = (cx - xc) * side;
+        if (Math.abs(a) <= mA && b >= -mB && b <= mB && cy > F - .12 - .45) hid.tris++; else keep.push(ix[t], ix[t + 1], ix[t + 2]); }
+      if (keep.length !== ix.length) { const g = g0.clone(); g.setIndex(keep); o.geometry = g; hid.meshes++; undo.push(() => { o.geometry = g0; g.dispose(); }); } });
+    for (const ch of S.group.children) { if (ch === S.full || ch === S.lod || ch === grp || ch.name?.startsWith('deck_')) continue; const l = new T.Vector3(); ch.getWorldPosition(l); S.group.worldToLocal(l);
+      if (Math.abs((l.z - z0) * side) <= mA + 1 && (l.x - xc) * side >= -mB - 1 && (l.x - xc) * side <= mB + 1 && l.y > F - 1) { const v = ch.visible; ch.visible = false; undo.push(() => { ch.visible = v; }); hid.dressing++; } }
+    rep.set = {...rep.set, id: set.id, ship: set.ship, side, railX: +railX.toFixed(2), xc: +xc.toFixed(2), z0, floorY: +F.toFixed(2), floorFrom: fl ? 'deck hit at the set centre' : 'ship md.deckY (no deck hit at the set centre)', size: set.size, gap: set.gap ?? 6, built: cnt, hidden: hid};
+    return {xc, z0, F, X, Z};
+  }
   async function enterSet(stage, rep) {
-    const set = stage.set, S = shipOf(set.ship), side = sideOf(S), ctrl = {};
+    const set = stage.set, S = shipOf(set.ship), side = sideOf(S);
     if (!S) { rep.fails.push('set ' + set.id + ': no ship ' + set.ship); reports[set.id] = rep; return rep; }
-    const B = S.B ?? S.md?.dims?.B; if (!(B > 0)) { rep.fails.push('set ' + set.id + ': the ship has no beam (S.B)'); reports[set.id] = rep; return rep; }
-    const railX = side * B / 2, inSet = new Set(set.actors.map(m => m.actor)); void ctrl;
+    if (!(S.B > 0)) { rep.fails.push('set ' + set.id + ': the ship has no beam (S.B)'); reports[set.id] = rep; return rep; }
+    const inSet = new Set(set.actors.map(m => m.actor));
     for (const [aid, a] of Object.entries(actors)) { const was = {vis: a.root.visible, parent: a.root.parent, pos: a.root.position.clone(), ry: a.root.rotation.y}; undo.push(() => { was.parent?.add(a.root); a.root.position.copy(was.pos); a.root.rotation.y = was.ry; a.root.visible = was.vis; });
       if (!inSet.has(aid)) { a.root.visible = false; rep.hidden.push(aid); } }
+    rep.set = {wood: {}}; let G;
+    try { G = await buildSet(set, S, side, rep); } catch (e) { rep.fails.push('set ' + set.id + ' build: ' + String(e.message).slice(0, 300)); reports[set.id] = rep; return rep; }
+    // actor marks in SET coordinates (open deck by construction), facing the camera side (the interior)
+    const gb = (set.size[1] / 2 - (set.groupIn ?? 4.5));   // the group centre, b from the patch centre
+    for (const m of set.actors) { const a = actors[m.actor]; if (!a) { rep.fails.push(`set mark ${m.actor}: actor not built`); continue; }
+      S.group.add(a.root); a.root.position.set(G.X(gb + m.b), G.F, G.Z(m.a)); a.root.visible = true; a.root.rotation.y = -side * Math.PI / 2;
+      const cr = crewOf(m.actor); if (cr) { cr.x = a.root.position.x; cr.y = G.F; cr.z = a.root.position.z; }
+      rep.marks[m.actor] = {actor: m.actor, ship: set.ship, x: +a.root.position.x.toFixed(2), y: +G.F.toFixed(2), z: +a.root.position.z.toFixed(2), a: m.a, b: gb + m.b}; }
     C.scene.updateMatrixWorld(true);
-    // the set's own things, in hull-local boxes: deck props (hammock, washing line), mast bases, barrels
-    const boxOf = o => { const bb = new T.Box3().setFromObject(o), pts = []; for (const x of [bb.min.x, bb.max.x]) for (const y of [bb.min.y, bb.max.y]) for (const z of [bb.min.z, bb.max.z]) pts.push(S.group.worldToLocal(new T.Vector3(x, y, z)));
-      return {min: [0, 1, 2].map(k => Math.min(...pts.map(p => [p.x, p.y, p.z][k]))), max: [0, 1, 2].map(k => Math.max(...pts.map(p => [p.x, p.y, p.z][k])))}; };
-    const items = [], fails = [];
-    for (const [name, obj] of [['hammock', 'deck_hammock'], ['washingLine', 'deck_washingLine']]) { const o = C.scene.getObjectByName(obj); if (!o) { fails.push(`${name}: ${obj} is not in the scene`); continue; } items.push({name, ...boxOf(o)}); }
-    const masts = [], rails = [], deckY = S.md.deckY; S.full.traverse(o => { if (!o.isMesh || !o.geometry.index) return; const P = partsOf(o, deckY);
-      for (let c = 0; c < P.n; c++) { const b = P.bb[c]; if (isMastBase(b, deckY)) masts.push([(b.min[0] + b.max[0]) / 2, (b.min[2] + b.max[2]) / 2]);
-        if (Math.abs((b.min[0] + b.max[0]) / 2 - railX) < 2.2 && b.max[2] - b.min[2] >= 6 && b.min[1] > deckY - .2 && b.min[1] < deckY + 5) rails.push(c); } });
-    const barrels = S.group.children.filter(ch => ch.geometry?.type === 'CylinderGeometry' && Math.abs((ch.geometry.parameters?.height ?? 0) - 2.4) < 1e-6).map(ch => [ch.position.x, ch.position.z]);
-    const zs = [S.md.xz(-.6, 0)[1], S.md.xz(.6, 0)[1]], zRange = [Math.min(...zs) + set.size[0] / 2, Math.max(...zs) - set.size[0] / 2];
-    const camOffs = ['MED', 'CU'].flatMap(k => [-1, 1].map(sg => { const q = set.setups?.[k]?.nominalDist ?? ({MED: 8, CU: 4.3})[k]; return {id: k + sg, ...camOffset(q, sg * (set.yaw ?? 25))}; }));
-    const open = (x, z) => !!openAt(S, x, z);
-    const best = choosePatch({side, railX, size: set.size, zRange, items, masts, barrels, marks: set.actors.map(m => ({id: m.actor, a: m.a, b: m.b})), fits: open, camOffs, deckY, groupIn: set.groupIn ?? 4.5, camY: set.camY ?? 3.7, eyeY: set.eyeY ?? 4.4});
-    const unmet = []; for (const f of fails) unmet.push(f); for (const [k, v] of Object.entries(best.needs)) if (!v) unmet.push(k + ': ' + (best.why.find(w => w.startsWith(k) || (k === 'camClear' && w.startsWith('camera')) || (k === 'mastBase' && w.startsWith('no mast')) || (k === 'barrels' && w.startsWith('no barrel')) || (k === 'marks' && w.startsWith('actor mark'))) ?? 'not met'));
-    if (!rails.length) unmet.push('rail: no rail part found along x ' + railX.toFixed(1));
-    const [xg, z0] = best.group, edge = C.gapEdge(z0, side, other(S)), gap = +(((edge - railX) * side).toFixed(2));
-    if (!(Math.abs(gap - (set.gap?.target ?? 6)) <= (set.gap?.tol ?? 3))) unmet.push(`nbRail: the neighbour's hull starts ${gap} studs across the gap (asked ${set.gap?.target ?? 6} +- ${set.gap?.tol ?? 3})`);
-    rep.set = {id: set.id, ship: set.ship, side, railX: +railX.toFixed(2), z0, group: [xg, z0].map(v => +v.toFixed(2)), gap, items: items.map(i => ({name: i.name, min: i.min.map(v => +v.toFixed(1)), max: i.max.map(v => +v.toFixed(1))})), masts: masts.length, mastNearest: masts.length ? +Math.min(...masts.map(([x, z]) => Math.hypot(x - xg, z - z0))).toFixed(1) : null, barrels: barrels.length, railParts: rails.length, needs: best.needs, cams: best.cams, unmet};
-    rep.unmet = unmet;   // REPORTED by name (the join paints them red on the sheet); the frames still render so the owner sees what the set holds
-    // actors on the set marks, facing the camera side (the interior): exact positions, never moved silently
-    for (const m of set.actors) { const a = actors[m.actor], x = xg + side * m.b, z = z0 + side * m.a, f = openAt(S, x, z);
-      if (!a || !f) { rep.fails.push(`set mark ${m.actor}: ${a ? 'no open deck spot at the exact set position (' + x.toFixed(1) + ', ' + z.toFixed(1) + ')' : 'actor not built'}`); if (a) a.root.visible = false; continue; }
-      S.group.add(a.root); a.root.position.set(f.x, f.y, f.z); a.root.visible = true; a.root.rotation.y = -side * Math.PI / 2;
-      const cr = crewOf(m.actor); if (cr) { cr.x = f.x; cr.y = f.y; cr.z = f.z; }
-      rep.marks[m.actor] = {actor: m.actor, ship: set.ship, x: +f.x.toFixed(2), y: +f.y.toFixed(2), z: +f.z.toFixed(2), a: m.a, b: m.b}; }
-    C.scene.updateMatrixWorld(true);
-    if (rep.fails.length) { reports[set.id] = rep; return rep; }   // a set that is not built is REPORTED, with the actors where they stand; no frames are composed on top of a broken set
+    if (rep.fails.length) { reports[set.id] = rep; return rep; }
     const W = 540, H = 960, poses = [];
     for (const fr of set.frames.filter(q => q.setup)) { const r = setCams(set.id, fr, W, H), R = resolveSubjects(T, SEA, FX, C.scene, r.actors); poses.push({id: fr.id, P: new T.Vector3(...r.cam.position), boxes: R.subjects.map(q => q.box)}); }
-    dress(stage, poses, rep, {clipH: set.clipH ?? 6, zoneR: set.zoneR ?? 30, centre: [xg, z0]}); rep.poses = poses.length; reports[set.id] = rep; return rep;
+    dress(stage, poses, rep, {clipH: set.clipH ?? 6, zoneR: set.zoneR ?? 30, centre: [G.xc, G.z0]}); rep.poses = poses.length; reports[set.id] = rep; return rep;
   }
   // the numbers of one rendered set frame (after renderFrameSea left the camera on its pose): per character height % of the frame (full box + head-to-waist), face visible, body unoccluded, camera clearance
   async function measureSet(setId, frame, w, h) {
@@ -263,11 +278,13 @@ export async function mountStages(T, FX, SEA, spec, base) {
   const screenOfEyes = (cam, eyes, A) => projectPt(cam, eyes, A);
   const projectPt = (cam, p, A) => { const f = new T.Vector3(...cam.target).sub(new T.Vector3(...cam.position)).normalize(), rr = new T.Vector3().crossVectors(f, new T.Vector3(0, 1, 0)).normalize(), u = new T.Vector3().crossVectors(rr, f), e = new T.Vector3(...p).sub(new T.Vector3(...cam.position)), z = e.dot(f), ty = Math.tan(cam.fov * D / 2);
     return {x: (e.dot(rr) / z / (ty * A) + 1) / 2, y: (1 - e.dot(u) / z / ty) / 2, z}; };
+  // the ONE episode exposure (core EXPO, the same number for every frame); returns the previous value
+  const setExposure = v => { const o = C.EXPO.v; if (v != null) C.EXPO.v = v; return o; };
   // art-directed rig: set the camera-relative rig (setRig(null) restores the sun-relative STAGES-1 rig)
   function setRig(o) {
     if (!o) { RU.rigM.value.set(0, 0, 0, 0); RU.rigK.value.set(rig.key, rig.keyEl * D, 0, 0); RU.rigF.value.set(rig.fill, rig.fillEl * D, rig.fillOff * D, 0); RU.rigR.value.set(rig.rim, rig.rimEl * D, rig.rimOff * D, rig.rimPow); RU.rigKC.value.set(1, 1, 1); RU.rigRC.value.set(1, 1, 1); return; }
     RU.rigM.value.set(o.mode === 'camera' ? 1 : 0, (o.keyOff ?? 45) * D, 0, 0); RU.rigK.value.set(o.key, (o.keyEl ?? 45) * D, 0, 0); RU.rigF.value.set(o.fill, (o.fillEl ?? 15) * D, (o.fillOff ?? 95) * D, 0); RU.rigR.value.set(o.rim, (o.rimEl ?? 30) * D, (o.rimOff ?? 225) * D, o.rimPow ?? 2.5);
     RU.rigKC.value.set(...(o.keyCol ?? [1, 1, 1])); RU.rigRC.value.set(...(o.rimCol ?? [1, 1, 1])); }
-  SEA.stage = {data: file, sets, enter, setCams, measureSet, setRig, camShot: (sid, cid) => { const s = stageById(sid); return camShot(s, s.cams.find(c => c.id === cid)); }, rig: {...rig, materials: rigged.size, skipped: skipped.slice(0, 8), fails: () => rigFails}, raiseTo, reports, errors};
+  SEA.stage = {data: file, sets, enter, setCams, measureSet, setRig, setExposure, camShot: (sid, cid) => { const s = stageById(sid); return camShot(s, s.cams.find(c => c.id === cid)); }, rig: {...rig, materials: rigged.size, skipped: skipped.slice(0, 8), fails: () => rigFails}, raiseTo, reports, errors};
   return SEA.stage;
 }

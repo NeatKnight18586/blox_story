@@ -6,6 +6,7 @@
 import {writeFileSync, mkdirSync, readFileSync, rmSync} from 'node:fs';
 import {launch} from './browser.js';
 import {startServer} from './server.js';
+import {decodePng} from './png.js';
 const A = process.argv.slice(2), arg = (k, d) => { const i = A.indexOf('--' + k); return i >= 0 ? A[i + 1] : d; };
 const out = arg('out', 'renders/ds'), W = +arg('w', 540), H = +arg('h', 960), [si, sn] = arg('shard', '0/1').split('/').map(Number), only = arg('only', '').split(',').filter(Boolean);
 const EP = JSON.parse(readFileSync('stories/sea-rope/episode.json', 'utf8')), SETS = JSON.parse(readFileSync('stories/sea-rope/sets.json', 'utf8')), SET = SETS.sets[0], LIGHT = SETS.light;
@@ -21,16 +22,32 @@ const p = await browser.newPage({viewport: {width: 360, height: 640}}); p.on('pa
 const fps = EP.fps ?? 60, png = async () => Buffer.from((await p.evaluate(() => document.querySelector('canvas').toDataURL('image/png'))).split(',')[1], 'base64');
 const rigOf = tod => ({mode: LIGHT.mode, keyOff: LIGHT.keyOff, keyEl: LIGHT.keyEl, fillOff: LIGHT.fillOff, fillEl: LIGHT.fillEl, rimOff: LIGHT.rimOff, rimEl: LIGHT.rimEl, rimPow: LIGHT.rimPow, ...LIGHT[tod]});
 const warm = async (t, light) => { await p.evaluate(([light]) => { window.__episode.sea.viewOverride = {t0: 0, cam: {p: [0, 60, 120], t: [0, 0, 0], fov: 50, light}}; }, [light]); await p.evaluate(([n, w, h]) => window.__episode.renderFrameSea(n, w, h), [Math.round(t * fps), W, H]); };
+
+// ONE episode exposure: calibrated once on the reference frame (sets.json exposure.ref: dusk MED) to its target luma, then the SAME number is used by every frame (dusk, night, SPI-01).
+// Pure in the data (every shard repeats the same steps on the same frame), never per shot.
+async function calibrate(stageId, t) {
+  const E = SET.exposure, ref = SET.frames.find(f => f.id === E.ref), trace = []; let e = E.start;
+  const c = await p.evaluate(([sid, f]) => window.__episode.sea.stage.setCams(sid, f, 540, 960), [SET.id, ref]);
+  await p.evaluate(r => window.__episode.sea.stage.setRig(r), rigOf(ref.light));
+  await p.evaluate(([cid, light, cam]) => { window.__episode.sea.viewOverride = {t0: 0, cam: {id: cid, light, azOff: 55, p: cam.position, t: cam.target, fov: cam.fov}}; }, [ref.id, ref.light, c.cam]);
+  for (let i = 0; i <= E.steps; i++) {
+    await p.evaluate(v => window.__episode.sea.stage.setExposure(v), e); await p.evaluate(([n, w, h]) => window.__episode.renderFrameSea(n, w, h), [Math.round(t * fps), W, H]);
+    const im = decodePng(await png()); let sum = 0; for (let k = 0; k < im.w * im.h; k++) sum += .299 * im.rgb[k * 3] + .587 * im.rgb[k * 3 + 1] + .114 * im.rgb[k * 3 + 2]; const L = sum / (im.w * im.h) / 255; trace.push({exposure: +e.toFixed(3), luma: +L.toFixed(3)});
+    if (Math.abs(L - E.target) < .01 || i === E.steps) break; e = Math.min(E.max, Math.max(E.min, e * Math.pow(E.target / L, .9))); }
+  return {exposure: e, trace};
+}
 try {
   await p.goto(`${server.url}/engine/episode.html?spec=${encodeURIComponent(rel)}&aa=0`); await p.waitForFunction(() => window.__episode, null, {timeout: 900000});
   castRep = await p.evaluate(() => { const c = window.__episode.sea?.cast; return c ? {errors: c.errors, assetFails: c.assetFails ?? null} : null; });
   rigRep = await p.evaluate(() => { const s = window.__episode.sea?.stage; return s ? {rig: s.rig, rigFails: s.rig.fails(), raiseTo: s.raiseTo, errors: s.errors} : null; });
-  let cur = null;
+  let cur = null, expo = null;
   for (const q of mine) { let r = null;
     try {
       const t = q.stage ? ST_T(q.stage) : SET.t, n = Math.round(t * fps), stageId = q.stage ?? SET.id;
       if (cur !== stageId) { await warm(t, 'dusk'); const rep = await p.evaluate(([id, t]) => window.__episode.sea.stage.enter(id, t).then(r => JSON.parse(JSON.stringify(r))), [stageId, t]); if (q.stage) spiRep = rep; else setRep = rep; cur = stageId; await warm(t, 'dusk');
         if (!q.stage && rep.fails?.length) throw Error('set not built: ' + rep.fails.join(' | ').slice(0, 400)); }
+      if (!expo) { if (q.stage) { await p.evaluate(([sid]) => window.__episode.sea.stage.enter(sid, 20), [SET.id]); } expo = await calibrate(SET.id, SET.t); if (q.stage) { await p.evaluate(([sid, t]) => window.__episode.sea.stage.enter(sid, t), [stageId, t]); } }
+      await p.evaluate(v => window.__episode.sea.stage.setExposure(v), expo.exposure);
       await p.evaluate(r => window.__episode.sea.stage.setRig(r), rigOf(q.light));   // the rig of THIS frame's light (identical across the set)
       let shot = null, meas = null, inputs = null;
       if (q.stage) { await p.evaluate(([sid, cid, light]) => { const S = window.__episode.sea; S.viewOverride = {t0: 0, cam: {id: cid, light, azOff: 55, shot: S.stage.camShot(sid, cid)}}; }, [q.stage, q.cam, q.light]); }
@@ -39,7 +56,7 @@ try {
       if (q.stage) shot = await p.evaluate(id => window.__episode.sea.shots?.[id] ?? null, q.cam); else meas = await p.evaluate(([sid, f, w, h]) => window.__episode.sea.stage.measureSet(sid, f, w, h), [SET.id, q, W, H]);
       r = {n: q.n, setup: q.setup ?? 'KIT', yaw: q.yaw ?? null, light: q.light, rendered: img.length > W * H / 80, bytes: img.length, ms: Date.now() - t0, numbers: q.stage ? null : shot, inputs, shot: q.stage ? shot : null, measured: meas}; }
     catch (e) { r = {n: q.n, setup: q.setup ?? 'KIT', yaw: q.yaw ?? null, light: q.light, rendered: false, error: String(e.message).slice(0, 500)}; }
-    res[q.id] = r; console.log(q.id, r.rendered ? 'rendered' : 'NOT rendered', JSON.stringify({err: r.error, pass: r.shot?.pass, fails: r.shot?.fails, each: r.measured && Object.fromEntries(Object.entries(r.measured.each).map(([k, v]) => [k, [v.height, v.face]])), clear: r.measured?.clear}).slice(0, 600)); }
+    if (r) r.exposure = expo; res[q.id] = r; console.log(q.id, r.rendered ? 'rendered' : 'NOT rendered', JSON.stringify({err: r.error, pass: r.shot?.pass, fails: r.shot?.fails, each: r.measured && Object.fromEntries(Object.entries(r.measured.each).map(([k, v]) => [k, [v.height, v.face]])), clear: r.measured?.clear}).slice(0, 600)); }
 } catch (e) { errors.push('page: ' + String(e.message).slice(0, 300)); }
 function ST_T(id) { return JSON.parse(readFileSync('stories/sea-rope/stages.json', 'utf8')).stages.find(s => s.id === id).t; }
 writeFileSync(`${out}/ds-${si}.json`, JSON.stringify({shard: `${si}/${sn}`, cast: castRep, rig: rigRep, set: setRep, spiral: spiRep, errors: errors.slice(0, 8), frames: res}, null, 1));

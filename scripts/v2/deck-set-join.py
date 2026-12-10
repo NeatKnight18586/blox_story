@@ -39,6 +39,11 @@ for fr in SET['frames']:
     elif r.get('rendered'):
         if m.get('clear') is None or m['clear'] < G['clear']: fails.append('camera %s studs from geometry < %s' % (m.get('clear'), G['clear']))
         for aid, e in each.items():
+            if e.get('inFrame') and im is not None:   # FACE luma: the head crop around the eye point (not the frame mean)
+                a2 = np.asarray(im, dtype=np.float32) / 255; L2 = .299 * a2[..., 0] + .587 * a2[..., 1] + .114 * a2[..., 2]; hh, ww = L2.shape; hd = ((e.get('num') or {}).get('head') or .1)
+                half = max(5, int(.32 * hd * hh)); cx, cy = int(e['eyes']['x'] * ww), int(e['eyes']['y'] * hh); crop = L2[max(0, cy - half):cy + half, max(0, cx - half):cx + half]
+                e['faceLuma'] = float(crop.mean()) if crop.size else None
+                if e['faceLuma'] is None or not (G['faceLuma'][0] <= e['faceLuma'] <= G['faceLuma'][1]): fails.append('%s face luma %s outside %.2f-%.2f' % (aid, '-' if e['faceLuma'] is None else '%.2f' % e['faceLuma'], *G['faceLuma']))
             if not e.get('inFrame'): continue
             if not (e.get('face') is not None and e['face'] >= G['face'] - .005): fails.append('%s face %s visible < 100%%' % (aid, pc(e.get('face'))))
             if not (e.get('body') is not None and e['body'] >= G['body']): fails.append('%s body %s unoccluded < 85%%' % (aid, pc(e.get('body'))))
@@ -50,7 +55,7 @@ for fr in SET['frames']:
         lines = ['%s yaw %+d %s: cam %.1f studs, y %.1f' % (fr['setup'], fr['yaw'], fr['light'], nums.get('dist', 0), nums.get('camY', 0))]
         for aid, e in each.items():
             n = e.get('num') or {}
-            lines.append('%s%s h %s w2w %s face %s' % (aid[:5], '' if e.get('inFrame') else '(out)', pc(e.get('height')), pc(n.get('headToWaist')), pc(e.get('face'))))
+            lines.append('%s%s h %s w2w %s face %s fl %s' % (aid[:5], '' if e.get('inFrame') else '(out)', pc(e.get('height')), pc(n.get('headToWaist')), pc(e.get('face')), '-' if e.get('faceLuma') is None else '%.2f' % e['faceLuma']))
         lines.append('clear %s studs  eye line %s' % (m.get('clear'), pc(next((e['num']['eyeY'] for e in each.values() if e.get('num')), None))))
     V[k] = {'n': fr['n'], 'setup': fr.get('setup') or 'KIT', 'yaw': fr.get('yaw'), 'light': fr['light'], 'luma': None if luma is None else round(luma, 3), 'pass': not fails, 'fails': fails, 'numbers': nums, 'measured': m, 'kit': r.get('shot') if fr.get('stage') else None}
 unmet = (setrep or {}).get('unmet') or []; hard = (setrep or {}).get('fails') or []
@@ -61,10 +66,11 @@ rows = (len(SET['frames']) + cols - 1) // cols; HEAD = 92
 Sh = Image.new('RGB', (cols * (TW + 6) + 6, HEAD + rows * (TH + TX + 6)), (24, 24, 28)); d = ImageDraw.Draw(Sh)
 GREEN, RED, WHITE, GOLD = (120, 235, 140), (255, 90, 90), (230, 230, 230), (255, 215, 0)
 sr = setrep or {}; sx = sr.get('items') or []
-d.text((6, 4), 'DECK STORY SET - 14 x 10 studs flush to the rail, group %s, gap to the neighbour %s studs, %s mast base(s) (nearest %s), %s barrel(s), %s rail part(s); hammock + washing line boxes: %s' % (sr.get('group'), sr.get('gap'), sr.get('masts'), sr.get('mastNearest'), sr.get('barrels'), sr.get('railParts'), ', '.join(i['name'] for i in sx) or '-'), fill=WHITE, font=FS)
-d.text((6, 20), 'UNMET SET NEEDS: ' + ('; '.join(unmet)[:230] if unmet else 'none'), fill=RED if unmet else GREEN, font=FS)
-cl = (sr.get('fade') or {}); cp = sr.get('clip') or {}
-d.text((6, 36), 'clip above head height (%s studs) in %s studs: %s parts + %s deck items hidden; sight-line fade: %s parts. Rig: camera-relative key / fill / rim (sets.json light). Actors: %s' % (cp.get('clipH'), cp.get('zoneR'), cp.get('parts'), cp.get('dressing'), cl.get('parts'), ', '.join('%s (%s,%s)' % (k, v['x'], v['z']) for k, v in (sr.get('marks') or {}).items())), fill=WHITE, font=FS)
+ex = next(((R.get(f['id']) or {}).get('exposure') for f in SET['frames'] if (R.get(f['id']) or {}).get('exposure')), None) or {}
+bt = sr.get('built') or {}; hd = sr.get('hidden') or {}; wd = sr.get('wood') or {}; cp = sr.get('clip') or {}
+d.text((6, 4), 'BUILT DECK SET %s x %s studs, floor y %s at hull z %s; built: %s; real hero geometry hidden in its bounds: %s tris in %s meshes + %s deck items' % (SET['size'][0], SET['size'][1], sr.get('floorY'), sr.get('z0'), ', '.join('%s %s' % (k, v) for k, v in bt.items() if v), hd.get('tris'), hd.get('meshes'), hd.get('dressing')), fill=WHITE, font=FS)
+d.text((6, 20), 'wood: deck = %s | flat = %s | neighbour flat %s studs across the gap | actors: %s' % (wd.get('deck'), wd.get('flat'), sr.get('gap'), ', '.join('%s (%s,%s)' % (k, v['x'], v['z']) for k, v in (sr.get('marks') or {}).items())), fill=WHITE, font=FS)
+d.text((6, 36), 'ONE EXPOSURE %s (calibration on %s to luma %s: %s); rig camera-relative key / fill / rim; clip above head: %s parts + %s deck items; sight-line fade %s parts' % (round(ex['exposure'], 3) if ex.get('exposure') else None, SET['exposure']['ref'], SET['exposure']['target'], ' -> '.join('%s=%s' % (q['exposure'], q['luma']) for q in ex.get('trace', [])), cp.get('parts'), cp.get('dressing'), (sr.get('fade') or {}).get('parts')), fill=WHITE, font=FS)
 if hard: d.text((6, 52), 'SET FAILS: ' + '; '.join(hard)[:230], fill=RED, font=FS)
 d.text((6, 68), 'frames: ' + '  '.join('%d %s %s' % (f['n'], f['id'], 'PASS' if V[f['id']]['pass'] else 'FAIL') for f in SET['frames']), fill=WHITE, font=FS)
 for i, fr in enumerate(SET['frames']):
@@ -82,7 +88,7 @@ for i, fr in enumerate(SET['frames']):
         nn = v['numbers'] or {}; each = (v['measured'] or {}).get('each') or {}
         lines = ['%s yaw %+d %s  cam %.1f studs, %.1f up' % (fr['setup'], fr['yaw'], fr['light'], nn.get('dist', 0), nn.get('camY', 0))]
         for aid, e in each.items():
-            n = e.get('num') or {}; lines.append('%s%s ht %s w2w %s face %s body %s' % (aid[:5], '' if e.get('inFrame') else '(out)', pc(e.get('height')), pc(n.get('headToWaist')), pc(e.get('face')), pc(e.get('body'))))
+            n = e.get('num') or {}; lines.append('%s%s ht %s w2w %s face %s body %s fluma %s' % (aid[:5], '' if e.get('inFrame') else '(out)', pc(e.get('height')), pc(n.get('headToWaist')), pc(e.get('face')), pc(e.get('body')), '-' if e.get('faceLuma') is None else '%.2f' % e['faceLuma']))
         lines.append('clear %s  roll %s  horizon %s' % ((v['measured'] or {}).get('clear'), nn.get('roll'), nn.get('horizon')))
     L += lines + ['! ' + f[:58] for f in v['fails'][:3]]
     for k, tx in enumerate(L): d.text((x0 + 2, y0 + TH + 2 + k * 14), tx, fill=col if k == 0 or tx.startswith('!') else WHITE, font=FS)

@@ -1,5 +1,5 @@
 {
- "_doc": "SEA-ROPE STORY SETS (owner method change 2026-12-10). Auto-solved camera marks failed 93/94 (cameras in rigging, groups 35-120 studs away, dark decks); the reference hits (Gneef, Noobified) use SMALL camera-facing sets, characters at 30-60 % of the frame height, eye-level mediums and close-ups, art-directed light. A SET = a character-scale patch of the real hero deck (size [along the rail, across] studs, flush to the rail) + the neighbour's rail across the gap; every fade-able part above head height (deck + clipH) inside zoneR studs is hidden (sails, rigging, yards, flags); the realistic fleet + sky stay as backdrop. Actors stand on 3 marks (a = camera-right, b = toward the rail, studs from the group centre; the group centre is groupIn studs inside the rail), facing the camera side. FIXED SETUPS (engine/shotkit.js COMPOSITION, composed from screen terms, no solver): MED / CU / WIDE x yaw variants. LIGHT RIG per setup (identical across the set): key from camera-left 45 deg above, soft fill camera-right, warm-orange rim from behind at dusk / cool-blue at night; one episode exposure. Not met = reported by name, never faked. Camera height: the owner's '1.6 studs up' reads as knee height on a 5-stud R6; the setups use the characters' EYE level, 5 deg low (COMPOSITION.el), a one-number change.",
+ "_doc": "SEA-ROPE STORY SETS v2 (owner 2026-12-10: BUILD the set, film-style; do not carve it from the real ship). A SET is BUILT standalone in set space (parts/seastage.js buildSet): a planked deck patch size [a, b] studs (a = camera-right along the rail, b = toward the rail; the rail edge sits on the hero's own rail line, the floor at the hero deck height at hull z0, wood = the hero ship's own hull wood), rails on 2 sides, a mast base, barrels / crates (the fixture's deck-prop materials), the hammock + washing line (parts/seaprops.js) and a NEIGHBOUR FLAT (hull side + rail of the neighbour's wood, `gap` studs across the gap: a set-only cheat, the real fleet layout stays frozen). The real hero geometry inside the set's bounds is hidden; the realistic fleet + sky stay beyond as BACKDROP. Actors stand on 3 marks in SET coordinates (a, b from the group centre which sits groupIn studs inside the rail), facing the camera side. FIXED SETUPS (engine/shotkit.js COMPOSITION, composed from screen terms, no solver): MED = hero + sister two-shot (captain staggered behind) / CU / WIDE x yaw variants. LIGHT: camera-relative rig + ONE episode exposure, calibrated once on the reference frame (exposure.ref) to its target luma and then used unchanged by every frame (the same number in every shard). Camera height: the owner's '1.6 studs up' reads as knee height on a 5-stud R6; the setups use the characters' EYE level, 5 deg low.",
  "version": 1,
  "sets": [
   {
@@ -7,36 +7,214 @@
    "name": "deck story set",
    "ship": "hero",
    "t": 20.0,
-   "size": [14, 10],
+   "size": [
+    14,
+    10
+   ],
    "clipH": 6.0,
    "zoneR": 30,
    "groupIn": 4.5,
    "yaw": 25,
-   "camY": 3.7,
-   "eyeY": 4.4,
-   "gap": {"target": 6, "tol": 3},
+   "gap": 6,
    "actors": [
-    {"actor": "HERO", "a": 1.2, "b": 0.0},
-    {"actor": "SISTER", "a": -1.2, "b": 0.0},
-    {"actor": "KNOTMASTER", "a": 0.0, "b": 1.6}
+    {
+     "actor": "HERO",
+     "a": -1.2,
+     "b": 0.0
+    },
+    {
+     "actor": "SISTER",
+     "a": 1.2,
+     "b": 0.0
+    },
+    {
+     "actor": "KNOTMASTER",
+     "a": 0.0,
+     "b": 1.6
+    }
    ],
    "frames": [
-    {"id": "DS-01", "n": 1, "setup": "MED", "yaw": -25, "light": "dusk"},
-    {"id": "DS-02", "n": 2, "setup": "MED", "yaw": 25, "light": "dusk"},
-    {"id": "DS-03", "n": 3, "setup": "CU", "yaw": -25, "light": "dusk", "subject": "HERO"},
-    {"id": "DS-04", "n": 4, "setup": "CU", "yaw": 25, "light": "dusk", "subject": "HERO"},
-    {"id": "DS-05", "n": 5, "setup": "WIDE", "yaw": -25, "light": "dusk"},
-    {"id": "DS-06", "n": 6, "setup": "WIDE", "yaw": 25, "light": "dusk"},
-    {"id": "DS-07", "n": 7, "setup": "MED", "yaw": -25, "light": "night"},
-    {"id": "SPI-01", "n": 8, "stage": "SPIRAL", "cam": "SPI-01", "light": "dusk"}
+    {
+     "id": "DS-01",
+     "n": 1,
+     "setup": "MED",
+     "yaw": -25,
+     "light": "dusk"
+    },
+    {
+     "id": "DS-02",
+     "n": 2,
+     "setup": "MED",
+     "yaw": 25,
+     "light": "dusk"
+    },
+    {
+     "id": "DS-03",
+     "n": 3,
+     "setup": "CU",
+     "yaw": -25,
+     "light": "dusk",
+     "subject": "HERO"
+    },
+    {
+     "id": "DS-04",
+     "n": 4,
+     "setup": "CU",
+     "yaw": 25,
+     "light": "dusk",
+     "subject": "HERO"
+    },
+    {
+     "id": "DS-05",
+     "n": 5,
+     "setup": "WIDE",
+     "yaw": -25,
+     "light": "dusk"
+    },
+    {
+     "id": "DS-06",
+     "n": 6,
+     "setup": "WIDE",
+     "yaw": 25,
+     "light": "dusk"
+    },
+    {
+     "id": "DS-07",
+     "n": 7,
+     "setup": "MED",
+     "yaw": -25,
+     "light": "night"
+    },
+    {
+     "id": "SPI-01",
+     "n": 8,
+     "stage": "SPIRAL",
+     "cam": "SPI-01",
+     "light": "dusk"
+    }
    ],
-   "gates": {"luma": [0.42, 0.55], "face": 1.0, "body": 0.85, "clear": 2, "medHead": [0.35, 0.60], "cuFace": [0.25, 0.35], "wideH": 0.1667, "wideW": [0.70, 0.95]}
+   "gates": {
+    "luma": [
+     0.42,
+     0.55
+    ],
+    "face": 1.0,
+    "body": 0.85,
+    "clear": 2,
+    "medHead": [
+     0.35,
+     0.6
+    ],
+    "cuFace": [
+     0.25,
+     0.35
+    ],
+    "wideH": 0.1667,
+    "wideW": [
+     0.7,
+     0.95
+    ],
+    "faceLuma": [
+     0.3,
+     0.85
+    ]
+   },
+   "z0": 17.6,
+   "lift": 0.12,
+   "mast": {
+    "a": -4.2,
+    "b": 3.4
+   },
+   "barrels": [
+    {
+     "a": -6.1,
+     "b": 3.9
+    },
+    {
+     "a": 5.2,
+     "b": 3.9
+    },
+    {
+     "a": -5.9,
+     "b": -3.6
+    }
+   ],
+   "crates": [
+    {
+     "a": 2.6,
+     "b": 4.0
+    }
+   ],
+   "hammock": {
+    "A": {
+     "a": 5.4,
+     "b": -2.4
+    },
+    "B": {
+     "a": 5.4,
+     "b": 1.8
+    },
+    "h": 3.2
+   },
+   "washingLine": {
+    "A": {
+     "a": -3.0,
+     "b": 3.2
+    },
+    "B": {
+     "a": 6.3,
+     "b": 2.4
+    },
+    "h": 6.6
+   },
+   "exposure": {
+    "ref": "DS-01",
+    "target": 0.485,
+    "start": 1.0,
+    "min": 0.6,
+    "max": 3.0,
+    "steps": 4
+   }
   }
  ],
  "light": {
   "mode": "camera",
-  "keyOff": 45, "keyEl": 45, "fillOff": 95, "fillEl": 15, "rimOff": 225, "rimEl": 30, "rimPow": 2.5,
-  "dusk": {"key": 3.2, "fill": 1.0, "rim": 3.5, "keyCol": [1.0, 0.93, 0.80], "rimCol": [1.0, 0.52, 0.20]},
-  "night": {"key": 1.8, "fill": 0.7, "rim": 3.0, "keyCol": [0.70, 0.78, 1.0], "rimCol": [0.35, 0.55, 1.0]}
+  "keyOff": 45,
+  "keyEl": 45,
+  "fillOff": 95,
+  "fillEl": 15,
+  "rimOff": 225,
+  "rimEl": 30,
+  "rimPow": 2.5,
+  "dusk": {
+   "key": 3.2,
+   "fill": 1.0,
+   "rim": 3.5,
+   "keyCol": [
+    1.0,
+    0.93,
+    0.8
+   ],
+   "rimCol": [
+    1.0,
+    0.52,
+    0.2
+   ]
+  },
+  "night": {
+   "key": 1.8,
+   "fill": 0.7,
+   "rim": 3.0,
+   "keyCol": [
+    0.7,
+    0.78,
+    1.0
+   ],
+   "rimCol": [
+    0.35,
+    0.55,
+    1.0
+   ]
+  }
  }
 }
