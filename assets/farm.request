@@ -1,2 +1,2 @@
-cast stagemarks force
-# STAGES-1: stages + marks candidates (stories/sea-rope/stages.json, 9 stages, 94 camera marks) on the real cast: actor marks, occlusion-fade dressing, character light rig, dusk sun raised to 15 deg. stagemarks (20 shards) runs after the cast job; every mark keeps its visibility / clearance / V1 luma / no-black / 6-20 stud gates. No golden / lock / rebaseline. No previs, no animatic.
+cast deckset force
+# DECKSET: the DECK story set (stories/sea-rope/sets.json): hero + sister + captain on 3 marks, MED / CU / WIDE x 2 yaws at dusk + MED at night + SPI-01, camera-relative art-directed light rig, one exposure. 8 shards (one frame each, <= 20). Frames -> review/sea-rope/deckset.png + deckset.json. No golden / lock / rebaseline, STYLE_LOCK untouched.
