@@ -1,0 +1,740 @@
+{
+ "step1": {
+  "before": {
+   "eyes": [
+    {
+     "area": 806,
+     "r": 21.3,
+     "haloR": 1.2,
+     "base": 0.342,
+     "core": 0.868,
+     "coreLin": [
+      0.407,
+      0.825,
+      0.977
+     ],
+     "bMinusR": 0.57,
+     "white": 0.959,
+     "topRim": 0.641,
+     "browDark": 0.262
+    }
+   ],
+   "HALO": [
+    1.2,
+    false,
+    "halo radius >= 1.5 x eye radius (main eye)"
+   ],
+   "CORE": [
+    0.57,
+    false,
+    "core B > R + .10, no white disc"
+   ],
+   "BROW": [
+    0.262,
+    true,
+    "top rim >= 15 % darker than the core"
+   ],
+   "pass": false
+  },
+  "after": {
+   "eyes": [
+    {
+     "area": 806,
+     "r": 21.3,
+     "haloR": 2.1,
+     "base": 0.209,
+     "core": 0.981,
+     "coreLin": [
+      0.87,
+      0.982,
+      0.993
+     ],
+     "bMinusR": 0.122,
+     "white": 1.0,
+     "topRim": 0.907,
+     "browDark": 0.076
+    }
+   ],
+   "HALO": [
+    2.1,
+    true,
+    "halo radius >= 1.5 x eye radius (main eye)"
+   ],
+   "CORE": [
+    0.122,
+    false,
+    "core B > R + .10, no white disc"
+   ],
+   "BROW": [
+    0.076,
+    false,
+    "top rim >= 15 % darker than the core"
+   ],
+   "pass": false
+  }
+ },
+ "step2": {
+  "guards": {
+   "MOUTH_KIND": [
+    16.1,
+    true,
+    "mouth-corner shift NEUTRAL\u2192KIND >= 4 px @390"
+   ],
+   "MOUTH_TIRED": [
+    23.0,
+    true,
+    "mouth-corner shift NEUTRAL\u2192TIRED >= 4 px @390"
+   ],
+   "LIDS": [
+    0.459,
+    true,
+    "TIRED eye area <= 60 % of NEUTRAL"
+   ],
+   "DIFF_TIRED": [
+    0.1363,
+    true,
+    "face-crop mean abs diff NEUTRAL\u2192TIRED >= 8 %"
+   ],
+   "DIFF_KIND": [
+    0.0519,
+    false,
+    "face-crop mean abs diff NEUTRAL\u2192KIND >= 8 %"
+   ]
+  },
+  "eyeArea": {
+   "XN": 809,
+   "XT": 371,
+   "XK": 635
+  },
+  "kindEyeArea": 0.785,
+  "crop390": [
+   138,
+   122,
+   252,
+   258
+  ],
+  "mouthCorner390": {
+   "XN": [
+    231.0,
+    233.4
+   ],
+   "XT": [
+    235.2,
+    256.0
+   ],
+   "XK": [
+    230.8,
+    217.3
+   ]
+  },
+  "eyes": {
+   "XN": [
+    {
+     "area": 806,
+     "r": 21.3,
+     "haloR": 2.1,
+     "base": 0.209,
+     "core": 0.981,
+     "coreLin": [
+      0.87,
+      0.982,
+      0.993
+     ],
+     "bMinusR": 0.122,
+     "white": 1.0,
+     "topRim": 0.907,
+     "browDark": 0.076
+    },
+    null
+   ],
+   "XT": [
+    {
+     "area": 340,
+     "r": 21.3,
+     "haloR": 1.1,
+     "base": 0.175,
+     "core": 0.899,
+     "coreLin": [
+      0.566,
+      0.839,
+      0.991
+     ],
+     "bMinusR": 0.425,
+     "white": 1.0,
+     "topRim": null,
+     "browDark": null
+    },
+    {
+     "area": 31,
+     "r": 20.7,
+     "haloR": 1.8,
+     "base": 0.122,
+     "core": 0.687,
+     "coreLin": [
+      0.24,
+      0.48,
+      0.79
+     ],
+     "bMinusR": 0.551,
+     "white": 0.258,
+     "topRim": null,
+     "browDark": null
+    }
+   ],
+   "XK": [
+    {
+     "area": 618,
+     "r": 21.3,
+     "haloR": 2.0,
+     "base": 0.206,
+     "core": 0.97,
+     "coreLin": [
+      0.993,
+      0.947,
+      0.656
+     ],
+     "bMinusR": -0.337,
+     "white": 1.0,
+     "topRim": 0.878,
+     "browDark": 0.095
+    },
+    null
+   ]
+  },
+  "pass": false
+ },
+ "step3": {
+  "HOOK_POWER": {
+   "LIMBS": [
+    0.0362,
+    true,
+    "arm clearance vs body / legs / other arm / ridge >= -.02 S"
+   ],
+   "limbs": [
+    {
+     "side": "L",
+     "body": 0.0369,
+     "ridge": 0.4408,
+     "leg": 0.1452,
+     "otherArm": 0.7237,
+     "worst": {
+      "body": [
+       0.53,
+       "upper"
+      ],
+      "ridge": [
+       0.44,
+       "fore"
+      ]
+     }
+    },
+    {
+     "side": "R",
+     "body": 0.0362,
+     "ridge": 0.4413,
+     "leg": 0.1388,
+     "otherArm": 0.7237,
+     "worst": {
+      "body": [
+       0.53,
+       "upper"
+      ],
+      "ridge": [
+       0.44,
+       "fore"
+      ]
+     }
+    }
+   ],
+   "frame": {
+    "headTop": [
+     0.1596,
+     true,
+     "whole head + horns in frame, top >= 6 %"
+    ],
+    "eyesIn": [
+     [
+      [
+       618.4,
+       502.4
+      ],
+      [
+       461.6,
+       502.4
+      ]
+     ],
+     true,
+     "both eyes in frame"
+    ],
+    "eyesFromTop": [
+     0.2617,
+     true,
+     "eyes 24\u201332 % from the top"
+    ],
+    "aboveRidge": [
+     0.3029,
+     true,
+     "above-ridge share >= .30"
+    ],
+    "gaps": [
+     {
+      "L": [],
+      "R": [],
+      "armOff": [
+       0.732,
+       0.718
+      ]
+     },
+     true,
+     "side sky gaps (arms on screen)"
+    ],
+    "M2": [
+     [
+      0.9416,
+      0.8994
+     ],
+     true,
+     "eyes brightest"
+    ],
+    "catEars": [
+     false,
+     true,
+     "no cat ears (M5)"
+    ]
+   },
+   "ABOVE": [
+    0.3029,
+    true,
+    "above-ridge share >= .30"
+   ],
+   "M2": [
+    [
+     0.9416,
+     0.8994
+    ],
+    true,
+    "eyes brightest"
+   ],
+   "pass": true
+  },
+  "LEAN_DOWN": {
+   "LIMBS": [
+    0.0305,
+    true,
+    "arm clearance vs body / legs / other arm / ridge >= -.02 S"
+   ],
+   "limbs": [
+    {
+     "side": "L",
+     "body": 0.0448,
+     "ridge": 0.0672,
+     "leg": 0.1551,
+     "otherArm": 0.6914,
+     "worst": {
+      "body": [
+       0.53,
+       "upper"
+      ],
+      "ridge": [
+       0.88,
+       "fore"
+      ]
+     }
+    },
+    {
+     "side": "R",
+     "body": 0.0688,
+     "ridge": 0.1329,
+     "leg": 0.0305,
+     "otherArm": 0.6914,
+     "worst": {
+      "body": [
+       0.53,
+       "upper"
+      ],
+      "ridge": [
+       0.5,
+       "fore"
+      ]
+     }
+    }
+   ],
+   "shot": {
+    "cam": {
+     "pos": [
+      10.16,
+      6.05,
+      -38.97
+     ],
+     "tgt": [
+      -232.24,
+      55.35,
+      118.75
+     ],
+     "fov": 50
+    },
+    "eyes": [
+     [
+      677.1,
+      478.6
+     ],
+     [
+      403.4,
+      481.4
+     ]
+    ],
+    "eyesY": 0.25,
+    "giantShare": 0.396,
+    "heroShare": 0.143,
+    "clearance": 6.05,
+    "eyeWorldY": 119.7,
+    "heroH": 6.44,
+    "eyesHeroHeights": 18.59
+   },
+   "EYES_IN": [
+    [
+     [
+      677.1,
+      478.6
+     ],
+     [
+      403.4,
+      481.4
+     ]
+    ],
+    true,
+    "both eyes in frame"
+   ],
+   "CLEAR": [
+    6.05,
+    true,
+    "camera >= 2 studs from geometry"
+   ],
+   "EYE_HEIGHT": [
+    18.59,
+    false,
+    "eyes ~2 hero-heights above the plaza (world)"
+   ],
+   "pass": false
+  },
+  "TIRED_HUNCH": {
+   "LIMBS": [
+    -0.01,
+    true,
+    "arm clearance vs body / legs / other arm / ridge >= -.02 S"
+   ],
+   "limbs": [
+    {
+     "side": "L",
+     "body": 0.0696,
+     "ridge": null,
+     "leg": 0.3163,
+     "otherArm": 0.5559,
+     "worst": {
+      "body": [
+       0.53,
+       "upper"
+      ]
+     }
+    },
+    {
+     "side": "R",
+     "body": 0.0752,
+     "ridge": 0.2319,
+     "leg": -0.01,
+     "otherArm": 0.5559,
+     "worst": {
+      "body": [
+       0.53,
+       "upper"
+      ],
+      "ridge": [
+       0.53,
+       "upper"
+      ]
+     }
+    }
+   ],
+   "shot": {
+    "cam": {
+     "pos": [
+      -27.65,
+      3.72,
+      -145.87
+     ],
+     "tgt": [
+      -278.05,
+      148.37,
+      146.3
+     ],
+     "fov": 46.47
+    },
+    "eyes": [
+     [
+      644.2,
+      1006.8
+     ],
+     [
+      421.6,
+      1010.4
+     ]
+    ],
+    "eyesY": 0.525,
+    "giantShare": 0.489,
+    "heroShare": 0.0,
+    "clearance": 3.97,
+    "eyeWorldY": 130.1,
+    "heroH": 6.44,
+    "eyesHeroHeights": 20.2
+   },
+   "EYES_IN": [
+    [
+     [
+      644.2,
+      1006.8
+     ],
+     [
+      421.6,
+      1010.4
+     ]
+    ],
+    true,
+    "both eyes in frame"
+   ],
+   "CLEAR": [
+    3.97,
+    true,
+    "camera >= 2 studs from geometry"
+   ],
+   "pass": true
+  },
+  "CHEST_TAP": {
+   "LIMBS": [
+    -0.0274,
+    false,
+    "arm clearance vs body / legs / other arm / ridge >= -.02 S"
+   ],
+   "limbs": [
+    {
+     "side": "L",
+     "body": 0.0369,
+     "ridge": 0.4408,
+     "leg": 0.1452,
+     "otherArm": 0.3993,
+     "worst": {
+      "body": [
+       0.53,
+       "upper"
+      ],
+      "ridge": [
+       0.44,
+       "fore"
+      ]
+     }
+    },
+    {
+     "side": "R",
+     "body": -0.0274,
+     "ridge": 0.293,
+     "leg": 0.2191,
+     "otherArm": 0.3993,
+     "worst": {
+      "body": [
+       0.88,
+       "fore"
+      ],
+      "ridge": [
+       0.53,
+       "upper"
+      ]
+     }
+    }
+   ],
+   "shot": {
+    "cam": {
+     "pos": [
+      32.15,
+      3.72,
+      -44.14
+     ],
+     "tgt": [
+      -303.96,
+      168.3,
+      162.21
+     ],
+     "fov": 41.64
+    },
+    "eyes": [
+     [
+      655.5,
+      714.5
+     ],
+     [
+      424.5,
+      714.5
+     ]
+    ],
+    "eyesY": 0.372,
+    "giantShare": 0.48,
+    "heroShare": 0.002,
+    "clearance": 3.72,
+    "eyeWorldY": 201,
+    "heroH": 6.44,
+    "eyesHeroHeights": 31.21
+   },
+   "EYES_IN": [
+    [
+     [
+      655.5,
+      714.5
+     ],
+     [
+      424.5,
+      714.5
+     ]
+    ],
+    true,
+    "both eyes in frame"
+   ],
+   "CLEAR": [
+    3.72,
+    true,
+    "camera >= 2 studs from geometry"
+   ],
+   "pass": false
+  },
+  "KNEEL_SMILE": {
+   "LIMBS": [
+    0.0588,
+    true,
+    "arm clearance vs body / legs / other arm / ridge >= -.02 S"
+   ],
+   "limbs": [
+    {
+     "side": "L",
+     "body": 0.068,
+     "ridge": 0.1494,
+     "leg": 0.0588,
+     "otherArm": 0.367,
+     "worst": {
+      "body": [
+       0.53,
+       "upper"
+      ],
+      "ridge": [
+       0.44,
+       "fore"
+      ]
+     }
+    },
+    {
+     "side": "R",
+     "body": 0.0684,
+     "ridge": 0.1746,
+     "leg": 0.0648,
+     "otherArm": 0.367,
+     "worst": {
+      "body": [
+       0.53,
+       "upper"
+      ],
+      "ridge": [
+       0.44,
+       "fore"
+      ]
+     }
+    }
+   ],
+   "frame": {
+    "headTop": [
+     0.2086,
+     true,
+     "whole head + horns in frame, top >= 6 %"
+    ],
+    "eyesIn": [
+     [
+      [
+       616.4,
+       620.2
+      ],
+      [
+       458.8,
+       599.6
+      ]
+     ],
+     true,
+     "both eyes in frame"
+    ],
+    "eyesFromTop": [
+     0.3177,
+     true,
+     "eyes 24\u201332 % from the top"
+    ],
+    "aboveRidge": [
+     0.2567,
+     false,
+     "above-ridge share >= .30"
+    ],
+    "gaps": [
+     {
+      "L": [],
+      "R": [],
+      "armOff": [
+       0.589,
+       0.589
+      ]
+     },
+     true,
+     "side sky gaps (arms on screen)"
+    ],
+    "M2": [
+     [
+      0.9095,
+      0.8952
+     ],
+     true,
+     "eyes brightest"
+    ],
+    "catEars": [
+     false,
+     true,
+     "no cat ears (M5)"
+    ]
+   },
+   "ABOVE": [
+    0.2567,
+    true,
+    "above-ridge share >= .25"
+   ],
+   "M2": [
+    [
+     0.9095,
+     0.8952
+    ],
+    true,
+    "eyes brightest"
+   ],
+   "pass": true
+  }
+ },
+ "step4": {
+  "luma": [
+   0.414,
+   0.414
+  ],
+  "VALUE": [
+   0.0001,
+   true,
+   "Giant mean luma change <= 3 %"
+  ],
+  "M2": [
+   [
+    0.9416,
+    0.8992
+   ],
+   true,
+   "eyes brightest"
+  ],
+  "pass": true
+ }
+}

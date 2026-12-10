@@ -26,7 +26,7 @@ test('faces: smooth forms only, eyes within the guards, brow overhang >= 0.06 S,
     const f = J(id); assert.ok(f.blobs.every(b => b.t === 'e' || b.t === 'c'), id + ': no boxes');
     assert.ok(f.eyes.r * 2 <= .04 && f.eyes.c[0] * 2 >= .10, id + ' eyes'); assert.ok(browOver(v, f) >= .06, id + ' brow');
     for (const e of ['tired', 'kind']) { const a = buildForm(v, f), b = buildForm(v, f, e); assert.ok(a.some((x, i) => JSON.stringify(x) !== JSON.stringify(b[i])), id + ' ' + e); }
-    assert.deepEqual(Object.keys(faceMarks(f)).sort(), ['browShadow', 'eye', 'mouth', 'muzzle']);
+    assert.deepEqual(Object.keys(faceMarks(f)).sort(), ['browShadow', 'eye', 'mouth', 'muzzle'].concat(f.marks.mouthCorner ? ['mouthCorner'] : []).sort());
     const hc = v.head.c; assert.ok(sdForm(buildForm(v, f), hc[0], hc[1], hc[2]) < 0, id + ' head is solid');
   }
 });

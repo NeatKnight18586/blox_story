@@ -12,15 +12,18 @@ import {mkdirSync, writeFileSync, readFileSync} from 'node:fs';
 import {startServer} from './server.js';
 import {launch} from './browser.js';
 import {allTop, partTop} from './giant-blockout.js';
-import {poseGuards} from './giant-pose-lib.js';
+import {poseGuards, holdAt} from './giant-pose-lib.js';
 import {hornGuards} from './giant-horn.js';
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const OUT = arg('--out', 'renders/sunset-giant/pose'), DIR = 'stories/sunset-game/blockout', SPEC = 'stories/sunset-game/lookdev/frame0.json';
 const list = (k, d) => { const s = arg(k, d); return s === '-' ? [] : s.split(','); };
-const JOBS = list('--jobs', 'P1,P2,P3,P4,A1,A2,A3'), CLOSE = list('--close', 'P1,P3,P2,P4');
+const JOBS = list('--jobs', 'P1,P2,P3,P4,A1,A2,A3'), CLOSE = list('--close', 'P1,P3,P2,P4'), SHOTS = list('--shots', '-');
+// POLISH opt-ins: --close-post (the close-up goes through frame C's engine post: bloom + tone map, eyes x gainC; the old LDR close-up is kept
+// as <id>-closeLDR.png), --shots ids (each job's v.shot story camera, through the same post: <id>-shot.png), v.holdT (idle sway, holdAt)
+const CLOSE_POST = process.argv.includes('--close-post');
 mkdirSync(OUT, {recursive: true});
 const J = f => JSON.parse(readFileSync(`${DIR}/${f}.json`, 'utf8'));
-const prep = v => ({...v, _top: allTop(v), _massTop: Math.max(...v.parts.filter(p => p.mass).map(partTop))});
+const prep = v0 => { const v = holdAt(v0, v0.holdT ?? 0); return {...v, _top: allTop(v0.topRef ? J(v0.topRef) : v0), _massTop: Math.max(...v.parts.filter(p => p.mass).map(partTop))}; };   // placement from the authored pose (sway never moves the root)
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const server = await startServer(process.cwd()), browser = await launch(), results = {};
@@ -30,12 +33,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     page.on('console', m => { if (m.type() === 'error' || m.text().startsWith('pose')) console.log('page:', m.text().slice(0, 300)); });
     await page.goto(`${server.url}/engine/episode.html?spec=${encodeURIComponent(SPEC)}&aa=1`);
     await page.waitForFunction(() => window.__episode, null, {timeout: 900000}).catch(e => { throw Error(errs.join('\n') || e.message); });
-    for (const id of [...new Set([...JOBS, ...CLOSE])]) {
-      const v = J(id), want = {C: JOBS.includes(id), close: CLOSE.includes(id)};
+    for (const id of [...new Set([...JOBS, ...CLOSE, ...SHOTS])]) {
+      const v = J(id), want = {C: JOBS.includes(id), close: CLOSE.includes(id), closePost: CLOSE_POST, shot: SHOTS.includes(id) ? v.shot : null};
       const r = await page.evaluate(build, {v: prep(v), face: J(v.face), want}).catch(e => { throw Error(id + ': ' + e.message + '\n' + errs.join('\n')); });
       if (r.body) { save(`${id}.body.png`, r.body); delete r.body; }
       if (want.C) { save(`${id}-C.png`, r.png.C); save(`${id}-K.png`, r.png.K); save(`${id}.masks.png`, r.masks.png); r.masks.png = `${id}.masks.png`; writeFileSync(`${OUT}/${id}.masks.json`, JSON.stringify(r.masks)); }
-      if (want.close) { save(`${id}-close.png`, r.close.png); save(`${id}-close.eyes.png`, r.close.eyes); delete r.close.png; delete r.close.eyes; }
+      if (want.close) { save(`${id}-close.png`, r.close.png); save(`${id}-close.eyes.png`, r.close.eyes); if (r.close.ldr) save(`${id}-closeLDR.png`, r.close.ldr); delete r.close.png; delete r.close.eyes; delete r.close.ldr; }
+      if (r.shot) { save(`${id}-shot.png`, r.shot.png); save(`${id}-shot.masks.png`, r.shot.masks); delete r.shot.png; delete r.shot.masks; }
       r.data = {pose: poseGuards(v, partTop, v.want ?? {}), horns: v.horns ? hornGuards(v.horns) : null, reach: r.arms.map(a => +a.short.toFixed(3))};
       delete r.png; delete r.masks; results[id] = r; console.log(id, JSON.stringify({screen: r.screen, arms: r.arms.map(a => +a.short.toFixed(3))}));
     }
@@ -126,6 +130,9 @@ export async function build({v, face, want}) {
   for (const a of v.arms) {
     const Sh = new T.Vector3(...a.shoulder); let Tg;
     if (a.to.peak) { const pw = peaks[a.to.peak]; if (!pw) throw Error('no peak ' + a.to.peak); Tg = toLocal(pw).add(new T.Vector3(...(a.to.off ?? [0, 0, 0]))); Tg.y += a.hand.h / 2 - (a.to.sink ?? .02); }
+    else if (a.to.ridgeAt) {   // POLISH opt-in: the hand rests on the ridge surface at local (x, z) (raycast down onto the ridge meshes)
+      const RM = []; scene.traverse(o => { if (o.isMesh && under(o, RIDGE)) RM.push(o); }); const w0 = G.localToWorld(new T.Vector3(a.to.ridgeAt[0], 3, a.to.ridgeAt[1])), rc = new T.Raycaster(w0, new T.Vector3(0, -1, 0));
+      const h = rc.intersectObjects(RM, false)[0]; if (!h) throw Error('ridgeAt: no ridge under ' + a.to.ridgeAt); Tg = toLocal(h.point); Tg.y += a.hand.h / 2 - (a.to.sink ?? .02); }
     else Tg = new T.Vector3(...a.to.p);
     const dirH = Tg.clone().sub(Sh); if (a.hang) dirH.set(0, 0, 1); dirH.y = 0; dirH.normalize();
     const Wr = a.hang ? Tg.clone().add(new T.Vector3(0, a.hand.l / 2, 0)) : Tg.clone().addScaledVector(dirH, -a.hand.l / 2);
@@ -141,11 +148,32 @@ export async function build({v, face, want}) {
     arms.push({side: a.side, short, shoulder: Sh.toArray().map(n => +n.toFixed(3)), elbow: El.toArray().map(n => +n.toFixed(3)), wrist: Wr.toArray().map(n => +n.toFixed(3)), target: Tg.toArray().map(n => +n.toFixed(3))});
   }
   G.updateMatrixWorld(true);
+  // POLISH: render any camera through the engine's own frame path (E.renderFrame: look, fog, cinelook HDR → bloom → grade) by posing the
+  // scene camera inside its updateProjectionMatrix for one frame (the engine is not changed; the shot's own camera is simply replaced)
+  const shootPost = (pos, tgt, fov, w, h) => { const P0 = camera.updateProjectionMatrix;
+    camera.updateProjectionMatrix = function () { this.position.copy(pos); this.up.set(0, 1, 0); this.lookAt(tgt); this.fov = fov; this.aspect = w / h; P0.call(this); };
+    try { E.renderFrame(FRAME, w, h); } finally { camera.updateProjectionMatrix = P0; } camera.updateMatrixWorld(true); return renderer.domElement.toDataURL('image/png'); };
+  // POLISH limb guard: no arm may intersect the body (smooth-sculpt SDF incl. head + face), a leg, the other arm, or the ridge. Sampled along
+  // each arm capsule (the shoulder socket, first 25 % of the upper arm, is the joint and exempt; so is the hand's own contact target, the last
+  // 12 % of the forearm when the hand rests on something). clearance = SDF - radius (S units, - = inside).
+  const limbs = (() => { const RM = []; scene.traverse(o => { if (o.isMesh && under(o, RIDGE) && o.visible !== false) RM.push(o); });
+    const rc = new T.Raycaster(), lerp = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t), out = [];
+    for (const [ai, a] of arms.entries()) { const A = v.arms[ai], rr = A.r, segs = [[a.shoulder, a.elbow, rr[0], rr[1], .25, 1], [a.elbow, a.wrist, rr[1], rr[2], 0, A.to.peak || A.to.p ? .88 : 1]];
+      let body = Infinity, ridge = Infinity, leg = Infinity, other = Infinity; const worst = {};
+      for (const [p0, p1, r0, r1, t0, t1] of segs) for (let k = 0; k <= 16; k++) { const t = t0 + (t1 - t0) * k / 16, p = lerp(p0, p1, t), r = r0 + (r1 - r0) * t;
+        if (Math.hypot(p[0] - a.shoulder[0], p[1] - a.shoulder[1], p[2] - a.shoulder[2]) < (A.socket ?? .34)) continue;   // the shoulder socket (deltoid r + upper-arm r) is the joint
+        { const sd = SDF.sdForm(blobs, ...p) - r; if (sd < body) { body = sd; worst.body = [+t.toFixed(2), p0 === a.shoulder ? 'upper' : 'fore']; } }
+        const w = G.localToWorld(new T.Vector3(...p)); rc.set(new T.Vector3(w.x, w.y + 4000, w.z), new T.Vector3(0, -1, 0)); const h = rc.intersectObjects(RM, false)[0];
+        if (h && (w.y - h.point.y) / S - r < ridge) { ridge = (w.y - h.point.y) / S - r; worst.ridge = [+t.toFixed(2), p0 === a.shoulder ? 'upper' : 'fore']; }
+        for (const l of v.legs) { leg = Math.min(leg, PL.segDist(p0, p1, l.hip, l.knee) - Math.max(r0, r1) - l.r[0], PL.segDist(p0, p1, l.knee, l.ankle) - Math.max(r0, r1) - l.r[1]); } }
+      const o = arms[1 - ai]; if (o) other = Math.min(PL.segDist(a.elbow, a.wrist, o.elbow, o.wrist), PL.segDist(a.shoulder, a.elbow, o.elbow, o.wrist), PL.segDist(a.elbow, a.wrist, o.shoulder, o.elbow)) - rr[1] - v.arms[1 - ai].r[1];
+      out.push({side: A.side, body: +body.toFixed(4), ridge: ridge === Infinity ? null : +ridge.toFixed(4), leg: +leg.toFixed(4), otherArm: +other.toFixed(4), worst}); }
+    return out; })();
   // opt-in v.surface (SURFACE brief): materials + FX on the same grey form (scripts/v2/giant-surface-lib.js); FX meshes carry userData.fx
   let surf = null; if (v.surface) { const SL = await import('/scripts/v2/giant-surface-lib.js'); surf = await SL.applySurface({T, E, scene, camera, G, v, face, blobs, SDF, grey, coarse, headM, eyes, arms, horns: PL.poseHorns(v), S}); G.updateMatrixWorld(true); }
   const isG = o => { for (let p = o; p; p = p.parent) if (p === G) return true; return false; };
   const isArmN = o => ['upperArm', 'forearm', 'hand'].includes(o.name);
-  const out = {arms, root: root.toArray().map(n => +n.toFixed(1)), png: {}, peaks: Object.fromEntries(Object.entries(peaks).map(([k, p]) => [k, toLocal(p).toArray().map(n => +n.toFixed(3))]))};
+  const out = {limbs, arms, root: root.toArray().map(n => +n.toFixed(1)), png: {}, peaks: Object.fromEntries(Object.entries(peaks).map(([k, p]) => [k, toLocal(p).toArray().map(n => +n.toFixed(3))]))};
   const v3 = new T.Vector3();
 
   if (want.C) {
@@ -202,7 +230,9 @@ export async function build({v, face, want}) {
     const CW = 780, yaw = 20 * Math.PI / 180, el = -6 * Math.PI / 180, dist = 1.25, tgt = [hc[0], hc[1] - .06, hc[2] + .06];
     const cl = new T.PerspectiveCamera(30, 1, 1, 20000), dir = new T.Vector3(Math.sin(yaw) * Math.cos(el), Math.sin(el), Math.cos(yaw) * Math.cos(el));
     cl.position.copy(G.localToWorld(new T.Vector3(...tgt).addScaledVector(dir, dist))); cl.up.set(0, 1, 0); cl.lookAt(G.localToWorld(new T.Vector3(...tgt))); cl.updateMatrixWorld(true);
-    renderer.setRenderTarget(null); renderer.setSize(CW, CW, false); renderer.render(scene, cl); const png = renderer.domElement.toDataURL('image/png');
+    renderer.setRenderTarget(null); renderer.setSize(CW, CW, false); renderer.render(scene, cl); let png = renderer.domElement.toDataURL('image/png'), ldr = null;
+    if (want.closePost) { ldr = png; eyeM.uniforms.uC.value.setRGB(...ev.tint.map(x => x * ev.gain * (ev.gainC ?? 1)), T.LinearSRGBColorSpace);
+      png = shootPost(cl.position, G.localToWorld(new T.Vector3(...tgt)), cl.fov, CW, CW); eyeM.uniforms.uC.value.setRGB(...ev.tint.map(x => x * ev.gain), T.LinearSRGBColorSpace); renderer.setSize(CW, CW, false); }
     // eye id mask (depth-tested against the Giant): R = eye 0, G = eye 1
     const saved = []; const m0 = new T.MeshBasicMaterial({color: '#f00'}), m1 = new T.MeshBasicMaterial({color: '#0f0'}), mk = new T.MeshBasicMaterial({color: '#000'});
     scene.traverse(o => { if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite)) return; saved.push([o, o.material, o.visible]); if (o === eyes[0]) o.material = m0; else if (o === eyes[1]) o.material = m1; else if (isG(o) && o.isMesh) o.material = mk; else o.visible = false; });
@@ -211,9 +241,39 @@ export async function build({v, face, want}) {
     const proj = p => { const w = p.clone().project(cl); return [(w.x + 1) / 2 * CW, (1 - w.y) / 2 * CW]; };
     const right = new T.Vector3().setFromMatrixColumn(cl.matrixWorld, 0);
     const eyeP = eyes.map(e => { const c = e.getWorldPosition(new T.Vector3()), a = proj(c), b = proj(c.clone().addScaledVector(right, er * S)); return {c: a.map(n => +n.toFixed(1)), r: +Math.hypot(b[0] - a[0], b[1] - a[1]).toFixed(1)}; });
-    out.close = {png, eyes: eyesPng, eyeP, size: CW};
+    const mk2 = PL.poseMarks(v, face, v.expr ?? 'neutral'), marks = Object.fromEntries(Object.entries(mk2).map(([k, ps]) => [k, ps.map(q => proj(G.localToWorld(new T.Vector3(...q))).map(n => +n.toFixed(1)))]));
+    out.close = {png, ldr, eyes: eyesPng, eyeP, marks, size: CW, post: !!want.closePost};
     renderer.setSize(W, H, false);
   }
+  // ---- POLISH story shot (opt-in v.shot): kind 'shoulder' = a two-shot from behind the hero's shoulder (camera back / side / up of the hero's
+  // head, aimed so the Giant's eyes sit at eyesY of the frame height); kind 'plaza' = a medium shot from the plaza (from camera C moved lat
+  // studs sideways + up, fov fitted to the Giant's local y range fit[0..1] with margin). Rendered through the engine post (shootPost).
+  if (want.shot) { const sh = want.shot, SW = 1080, SH = 1920; eyeM.uniforms.uC.value.setRGB(...ev.tint.map(x => x * ev.gain * (ev.gainC ?? 1)), T.LinearSRGBColorSpace);
+    const eyeW = eyes.map(e => e.getWorldPosition(new T.Vector3())), eyeMid = eyeW[0].clone().add(eyeW[1]).multiplyScalar(.5);
+    const heroR = E.castRoots().hero, heroBox = new T.Box3().setFromObject(heroR), heroH = heroBox.max.y - heroBox.min.y; let pos, tgt, fov = sh.fov ?? 40;
+    if (sh.kind === 'shoulder') { const hp = heroR.position.clone(), headW = new T.Vector3(hp.x, heroBox.min.y + heroH * (sh.headAt ?? .78), hp.z), u = (sh.alongC ? headW.clone().sub(cam) : eyeMid.clone().sub(headW)).setY(0).normalize(), sd = new T.Vector3(-u.z, 0, u.x);   // alongC: behind the hero on camera C's clear sight line
+      pos = headW.clone().addScaledVector(u, -(sh.back ?? 5)).addScaledVector(sd, sh.side ?? 1.6).add(new T.Vector3(0, sh.up ?? .4, 0));
+      const d = eyeMid.clone().sub(pos), ang = Math.atan((.5 - (sh.eyesY ?? .3)) * 2 * Math.tan(fov * Math.PI / 360)), ax = new T.Vector3().crossVectors(d, new T.Vector3(0, 1, 0)).normalize();
+      tgt = pos.clone().add(d.applyAxisAngle(ax, -ang)); }
+    else { const c0 = cam.clone(), fwd = eyeMid.clone().sub(c0).setY(0).normalize(), sd = new T.Vector3(-fwd.z, 0, fwd.x); pos = c0.addScaledVector(sd, sh.lat ?? 0).add(new T.Vector3(0, sh.up ?? 0, 0));
+      const lo = G.localToWorld(new T.Vector3(0, sh.fit[0], v.head.c[2])), hi = G.localToWorld(new T.Vector3(0, sh.fit[1], v.head.c[2])), mid = lo.clone().add(hi).multiplyScalar(.5);
+      const a0 = Math.atan2(lo.y - pos.y, Math.hypot(lo.x - pos.x, lo.z - pos.z)), a1 = Math.atan2(hi.y - pos.y, Math.hypot(hi.x - pos.x, hi.z - pos.z));
+      fov = (a1 - a0) * 180 / Math.PI * (sh.margin ?? 1.15); tgt = mid; }
+    const png = shootPost(pos, tgt, fov, SW, SH); eyeM.uniforms.uC.value.setRGB(...ev.tint.map(x => x * ev.gain), T.LinearSRGBColorSpace);
+    const pr = w => { const q = w.clone().project(camera); return [+((q.x + 1) / 2 * SW).toFixed(1), +((1 - q.y) / 2 * SH).toFixed(1)]; };
+    // masks at 390: R = Giant (visible), G = eyes, B = hero
+    const mw = 390, mh = Math.round(390 * SH / SW), rt = new T.WebGLRenderTarget(mw, mh), px = new Uint8Array(mw * mh * 4), sv = [], isHero = o => { for (let p = o; p; p = p.parent) if (p === heroR) return true; return false; };
+    const mR = new T.MeshBasicMaterial({color: '#f00'}), mG = new T.MeshBasicMaterial({color: '#0f0'}), mB = new T.MeshBasicMaterial({color: '#00f'}), mK = new T.MeshBasicMaterial({color: '#000'});
+    scene.traverse(o => { if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite)) return; sv.push([o, o.material, o.visible]); if (!o.visible) return;
+      if (o.name === 'giantEye') o.material = mG; else if (isG(o) && o.isMesh) o.material = mR; else if (isHero(o) && o.isMesh) o.material = mB; else if (o.isMesh && !o.material?.transparent && !under(o, ['sky', 'skyDome'])) o.material = mK; else o.visible = false; });
+    const bg = scene.background, fg0 = scene.fog; scene.background = new T.Color('#000'); scene.fog = null; renderer.setRenderTarget(rt); renderer.clear(); renderer.render(scene, camera); renderer.readRenderTargetPixels(rt, 0, 0, mw, mh, px); renderer.setRenderTarget(null);
+    scene.background = bg; scene.fog = fg0; for (const [o, m, vv] of sv) { o.material = m; o.visible = vv; } rt.dispose();
+    const mc = document.createElement('canvas'); mc.width = mw; mc.height = mh; const mx = mc.getContext('2d'), md = mx.createImageData(mw, mh);
+    for (let y = 0; y < mh; y++) for (let x = 0; x < mw; x++) { const i = ((mh - 1 - y) * mw + x) * 4, o = (y * mw + x) * 4; md.data[o] = px[i]; md.data[o + 1] = px[i + 1]; md.data[o + 2] = px[i + 2]; md.data[o + 3] = 255; } mx.putImageData(md, 0, 0);
+    let clear = Infinity; { const rc = new T.Raycaster(), ms = []; scene.traverse(o => { if (o.isMesh && o.visible && !o.isInstancedMesh && !under(o, ['sky', 'skyDome'])) ms.push(o); });
+      for (const dv of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) { rc.set(pos, new T.Vector3(...dv)); rc.far = 50; const h = rc.intersectObjects(ms, false)[0]; if (h) clear = Math.min(clear, h.distance); } }
+    out.shot = {png, masks: mc.toDataURL('image/png'), kind: sh.kind, cam: {pos: pos.toArray().map(n => +n.toFixed(2)), tgt: tgt.toArray().map(n => +n.toFixed(2)), fov: +fov.toFixed(2)}, W: SW, H: SH,
+      eyes: eyeW.map(pr), eyeWorldY: +eyeMid.y.toFixed(1), plazaY: 0, heroH: +heroH.toFixed(2), eyesHeroHeights: +(eyeMid.y / heroH).toFixed(2), heroBox: [pr(heroBox.min), pr(heroBox.max)], clearance: clear === Infinity ? null : +clear.toFixed(2)}; }
   if (surf) { out.surface = surf.info; surf.dispose(); }
   G.removeFromParent(); for (const [o, vv] of hidden) o.visible = vv; faceL.forEach(l => l.visible = true); for (const [o, y] of ridgeS) o.scale.y = y;
   return out;

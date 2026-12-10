@@ -49,7 +49,9 @@ export async function applySurface({E, scene, camera, G, v, face, blobs, SDF, gr
   const {tex} = await loadSlot(base, 'giant_granite'); if (!tex) throw Error('surface: missing CC0 granite (farm cache slot giant_granite) — run scripts/v2/fetch-assets.py');
   const U2 = {sfLocal: {value: new T.Matrix4().copy(G.matrixWorld).invert()}, sfSkin: {value: new T.Color(SK.skin)}, sfSkinR: {value: SK.skinRough}, sfFrost: {value: SK.frost}, sfSpark: {value: SK.sparkle},
     sfIce: {value: new T.Color(SK.ice)}, sfIceR: {value: SK.iceRough}, sfBeardOn: {value: steps.has('beard') ? 1 : 0}, sfMask: {value: 0},
-    sfThick: {value: SK.thick ?? 0}, sfSF: {value: SK.snowFrom ?? .28}, sfST: {value: SK.snowTo ?? .52}};
+    sfThick: {value: SK.thick ?? 0}, sfSF: {value: SK.snowFrom ?? .28}, sfST: {value: SK.snowTo ?? .52},
+    // POLISH step 4 (opt-in P.detail): fine frost through roughness + normal only (no colour / value change); 0 = off
+    sfDetN: {value: P.detail?.normal ?? 0}, sfDetR: {value: P.detail?.rough ?? 0}, sfDetF: {value: P.detail?.freq ?? 12}};
   // skin DROPPED from the ladder (greyBase): the same material in grey mode = the grey-ref look (grey #8a8f99, rough .9, no snow / stone /
   // frost / sparkle / bump, no fog), so the later steps (ice beard zone, horns, FX) still sit on one mesh
   const greyBase = !steps.has('skin'); info.base = greyBase ? 'grey' : 'skin';
@@ -66,7 +68,7 @@ export async function applySurface({E, scene, camera, G, v, face, blobs, SDF, gr
       '#include <project_vertex>', `{ mat3 L = mat3(sfLocal * modelMatrix); vec3 nl = normalize(transpose(inverse(L)) * objectNormal); float up = smoothstep(sfSF, sfST, gsWN.y) * (1. - aSf.y);
         transformed += inverse(L) * nl * sfThick * up; }   // packed-snow coat thickness (local S units) on up-facing skin
 #include <project_vertex>`);
-    let f = 'uniform vec3 sfSkin; uniform float sfSkinR; uniform float sfFrost; uniform float sfSpark; uniform vec3 sfIce; uniform float sfIceR; uniform float sfBeardOn; uniform float sfMask; uniform float sfGreyBase; varying vec2 vSf; float sfStoneG; float sfBeardG;\n' + sh.fragmentShader;
+    let f = 'uniform float sfDetN; uniform float sfDetR; uniform float sfDetF; uniform vec3 sfSkin; uniform float sfSkinR; uniform float sfFrost; uniform float sfSpark; uniform vec3 sfIce; uniform float sfIceR; uniform float sfBeardOn; uniform float sfMask; uniform float sfGreyBase; varying vec2 vSf; float sfStoneG; float sfBeardG;\n' + sh.fragmentShader;
     f = rp(f, 'diffuseColor.rgb *= mix(rockC, snowC, gsSnowM);', `float sfB = sfBeardOn * vSf.y; sfBeardG = sfB;
   float sfN = gsF(gsP * 2.7 + 5.3);
   sfStoneG = smoothstep(.4, .7, vSf.x + (sfN - .5) * .5) * (1. - smoothstep(.2, .55, gsSnowM)) * (1. - sfB);
@@ -79,13 +81,16 @@ export async function applySurface({E, scene, camera, G, v, face, blobs, SDF, gr
   diffuseColor.rgb *= mix(bodyC, snowC, gsSnowM);`);
     f = rp(f, '* gsBumpK * (1. - .75 * gsSnowM)', '* gsBumpK * (1. - .75 * gsSnowM) * mix(.18, 1., sfStoneG)');
     f = f.replace(/(float roughnessFactor = [^\n]*;)/, '$1\n  roughnessFactor = mix(roughnessFactor, mix(sfSkinR, sfIceR, sfBeardG), (1. - sfStoneG) * (1. - gsSnowM));');
+    if (P.detail) {   // frost grain height (two octaves of value noise on the local position, so it sticks to the body); beard / ice excluded
+      f = f.replace(/(roughnessFactor = mix\(roughnessFactor, mix\(sfSkinR[^\n]*;)/, '$1\n  float sfDetH = (gsN(gsP * sfDetF) * .65 + gsN(gsP * sfDetF * 2.6 + 3.1) * .35) * (1. - vSf.y * sfBeardOn); roughnessFactor = clamp(roughnessFactor + sfDetR * (sfDetH - .5) * 2., .04, 1.);');
+      f = rp(f, 'faceDirection);', 'faceDirection);\n  normal = gsBump(-vViewPosition, normal, vec2(dFdx(sfDetH), dFdy(sfDetH)) * sfDetN, faceDirection);'); }
     f = rp(f, '#include <emissivemap_fragment>', `#include <emissivemap_fragment>
   { vec3 cl = floor(gsP * 44.); float vw = smoothstep(.3, .9, dot(normal, normalize(vViewPosition)));
     totalEmissiveRadiance += vec3(.75, .88, 1.) * sfSpark * (1. - gsSnowM) * (1. - sfStoneG) * step(.993, gsH(cl)) * (.3 + gsH(cl + 7.)) * vw;
     totalEmissiveRadiance += sfB * vec3(.16, .3, .42) * (.35 + .65 * pow(1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.), 2.)); }`);   // ice: a cold inner glow strongest at grazing angles (fake translucency)
     f = rp(f, '#include <dithering_fragment>', '#include <dithering_fragment>\n  if (sfMask > .5) gl_FragColor = vec4(vec3(step(.5, sfStoneG)), 1.);');
     sh.fragmentShader = f; };
-  skin.customProgramCacheKey = () => 'giantSurfaceSkin|' + fxK + '|' + greyBase; if (!greyBase) fogK(skin, fxK);
+  skin.customProgramCacheKey = () => 'giantSurfaceSkin|' + fxK + '|' + greyBase + '|' + !!P.detail; if (!greyBase) fogK(skin, fxK);
   for (const m of skinMeshes) m.material = skin;
 
   // ---- S2 BEARD ICICLES: the beard surface itself made of clustered tapered icicle strands lying along it, tips down (mixed lengths); the

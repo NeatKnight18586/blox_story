@@ -1,0 +1,46 @@
+{
+ "note": "Sunset Giant named poses (POLISH): the Brief calls a preset by name; each is a pose job file in this folder (giant-pose.js), hold = idle sway (giant-pose-lib holdAt, pure in t)",
+ "poses": {
+  "HOOK_POWER": {
+   "file": "HOOK_POWER.json",
+   "expr": "neutral",
+   "read": "P1 + ram horns (2x thick, curl 0.22 S): rise above the brow, sweep back, curl down round the ear, tips forward beside the cheeks",
+   "camera": "frameC",
+   "birds": true
+  },
+  "LEAN_DOWN": {
+   "file": "LEAN_DOWN.json",
+   "expr": "neutral",
+   "read": "upper body bent 32° forward over the ridge about the hips, head pitched 24° down at the plaza, screen-left hand on the ridge",
+   "camera": "shoulder",
+   "birds": false
+  },
+  "TIRED_HUNCH": {
+   "file": "TIRED_HUNCH.json",
+   "expr": "tired",
+   "read": "V15b hunch, screen-left hand on its own knee, TIRED face, head yawed 15° toward the camera",
+   "camera": "plaza",
+   "birds": false
+  },
+  "CHEST_TAP": {
+   "file": "CHEST_TAP.json",
+   "expr": "kindSoft",
+   "read": "upright, the Giant's right hand's knuckles on its chest centre, kind-to-neutral face",
+   "camera": "plaza",
+   "birds": false
+  },
+  "KNEEL_SMILE": {
+   "file": "KNEEL_SMILE.json",
+   "expr": "kind",
+   "read": "one knee down behind the ridge, chest upright, head tilted 8°, KIND face, gold eyes",
+   "camera": "frameC",
+   "birds": false
+  }
+ },
+ "expressions": {
+  "neutral": "F2 as locked, glow 1.0 pale blue",
+  "tired": "POLISH brief: brow inner +.03 / outer -.02; upper lids cover 45 % of each eye; mouth corners -.015; head pitch down 8; glow .7 colder blue",
+  "kind": "POLISH brief: cheeks +.02 up; mouth corners +.025; mouth opens .015; lower lids rise 15 %; brow inner +.01; glow gold #FFC86B, 1.0",
+  "kindSoft": "KIND-to-NEUTRAL: every kind delta x .5; glow stays neutral blue (gold is kept for the payoff)"
+ }
+}
