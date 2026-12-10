@@ -114,9 +114,13 @@ export async function build({v, face, want}) {
   // ---- the eyes: glowing core (no white, no flat disc): colour = tint x gain x falloff(facing), a cool shade on the upper rim (the brow's
   // shadow side), + a soft additive halo sprite at the eye centre (the eye sphere itself hides the halo's middle: only the glow ring shows)
   const ev = {tint: [.62, 1.0, 1.6], gain: 1, edge: .3, ...(v.eyes ?? {})};
-  const eyeM = new T.ShaderMaterial({uniforms: {uC: {value: new T.Color().setRGB(...ev.tint.map(x => x * ev.gain), T.LinearSRGBColorSpace)}, uEdge: {value: ev.edge}, uTop: {value: ev.top ?? .6}},
+  // POLISH 2 (owner D1): ONE global eye-core transform for every job and camera (hook included; no per-shot setting): the core colour's red
+  // is scaled by core.red and the colour is capped hue-preserving at core.cap on its largest channel, so the post's tone map keeps it blue
+  // instead of clipping to white; the rim falloff + the brow shade (uTop) apply after the cap, so the top edge stays darker than the core
+  const core = want.eyeCore ?? null;
+  const eyeM = new T.ShaderMaterial({uniforms: {uC: {value: new T.Color().setRGB(...ev.tint.map(x => x * ev.gain), T.LinearSRGBColorSpace)}, uEdge: {value: ev.edge}, uTop: {value: ev.top ?? .6}, uCore: {value: new T.Vector3(core ? 1 : 0, core?.red ?? 1, core?.cap ?? 1e9)}},
     vertexShader: 'varying vec3 vN; varying vec3 vV; varying vec3 vO; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vO = normalize(position); gl_Position = projectionMatrix * mv; }',
-    fragmentShader: 'uniform vec3 uC; uniform float uEdge; uniform float uTop; varying vec3 vN; varying vec3 vV; varying vec3 vO; void main(){ float f = clamp(dot(normalize(vN), normalize(vV)), 0., 1.); float k = mix(uEdge, 1., smoothstep(.4, .95, f)); k *= 1. - uTop * smoothstep(.2, .9, vO.y); gl_FragColor = vec4(uC * k, 1.);\n#include <colorspace_fragment>\n}',
+    fragmentShader: 'uniform vec3 uC; uniform float uEdge; uniform float uTop; uniform vec3 uCore; varying vec3 vN; varying vec3 vV; varying vec3 vO; void main(){ float f = clamp(dot(normalize(vN), normalize(vV)), 0., 1.); float k = mix(uEdge, 1., smoothstep(.4, .95, f)); k *= 1. - uTop * smoothstep(.2, .9, vO.y); vec3 c = uC; if (uCore.x > .5) { c.r *= uCore.y; c *= min(1., uCore.z / max(c.r, max(c.g, c.b))); } gl_FragColor = vec4(c * k, 1.);\n#include <colorspace_fragment>\n}',
     toneMapped: false});
   const halo = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
     g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.25, 'rgba(255,255,255,.55)'); g.addColorStop(.6, 'rgba(255,255,255,.12)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
@@ -207,6 +211,9 @@ export async function build({v, face, want}) {
     const gI = pass(mw, mh, o => isG(o) ? 'w' : occ(o) ? 'k' : null), eI = pass(mw, mh, o => o.name === 'giantEye' ? 'w' : occ(o) ? 'k' : null), anyI = pass(mw, mh, o => o.isMesh ? 'w' : null);
     const cv = document.createElement('canvas'); cv.width = mw; cv.height = mh; const cx = cv.getContext('2d'), idt = cx.createImageData(mw, mh);
     for (let i = 0; i < mw * mh; i++) { idt.data[i * 4] = gI[i] * 255; idt.data[i * 4 + 1] = eI[i] * 255; idt.data[i * 4 + 2] = 255 - anyI[i] * 255; idt.data[i * 4 + 3] = 255; } cx.putImageData(idt, 0, 0);
+    if (want.eyeMaskC) {   // POLISH 2 opt-in: full-res eye mask of frame C (depth-tested), for the eye guards + the outside-the-eyes diff
+      const eF = pass(W, H, o => o.name === 'giantEye' ? 'w' : occ(o) ? 'k' : null), ec = document.createElement('canvas'); ec.width = W; ec.height = H; const ex = ec.getContext('2d'), ed = ex.createImageData(W, H);
+      for (let i = 0; i < W * H; i++) { ed.data[i * 4] = ed.data[i * 4 + 1] = ed.data[i * 4 + 2] = eF[i] * 255; ed.data[i * 4 + 3] = 255; } ex.putImageData(ed, 0, 0); out.png.E = ec.toDataURL('image/png'); }
     out.masks = {size: [mw, mh], png: cv.toDataURL('image/png'), faceBox: hb.map((n, k) => +(n * mw / W).toFixed(1)), plaza: .3, birds: null};
     if (v.ridge || v.surface) {   // opt-in: ridge line (median top of the ridge meshes alone, centre 60 % of columns), body mask (Giant without FX; FX hidden), stone share
       const rI = pass(mw, mh, o => under(o, RIDGE) ? 'w' : null), tops = [];
