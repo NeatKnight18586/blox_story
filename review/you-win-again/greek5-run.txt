@@ -5,7 +5,7 @@ greek 183 candidates, thumbs missing 0
   chariot 32
   street 20
   mirror 36
-items 85 / 85 ok; routes {"none":4}
+items 85 / 85 ok; routes {"key":2,"none":3}
 review/you-win-again/greek5-house.png (1600, 1016) 29 tiles
 review/you-win-again/greek5-market.png (1600, 1270) 36 tiles
 review/you-win-again/greek5-stoa.png (1600, 1016) 30 tiles
