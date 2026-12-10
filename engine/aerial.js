@@ -4,16 +4,27 @@
 // the in-scattered colour is the SKY's own: `lo` = the HDRI's horizon band, `hi` = its band at ~15–30° elevation (both measured from the one HDRI by the caller),
 // blended by the point's height (h0 → h1). Far terrain therefore melts into the horizon colour of the same HDRI: no hard ground / sky line.
 //   aerialOD(c, p, P) / aerialT(c, p, P, k)   pure (Node-testable): optical depth / transmittance from the camera c to the point p
-//   AERIAL_GLSL                               the same maths in GLSL: aerialMix(col, p, c, A, lo, hi, H)  (A = vec4(rho0, rho1, ymax, k), H = vec2(h0, h1))
+//   AERIAL_GLSL                               the same maths in GLSL: aerialMix(col, p, c, A, lo, hi, H)  (A = vec4(rho0, rho1, ymax, k), H = vec2(h0, h1));
+//                                             aerialMix3 / aerialTr3 take B = vec4(d0, y0, wc, wp) too (HW3 presets)
 //   installAerial(T, scene, {preset, lo, hi}) → {set(k), k, P, lo, hi, uniforms()}  replaces three's fog chunks (this page only: call before the first render)
 //                                               so EVERY fog-enabled material (standard, basic, instanced, skinned, sprites) gets the same haze; k = 0 → off
 //                                               (identical pixels to no haze), k = 1 → the preset. Custom shaders (parts/cloudvol.js decks) take uniforms().
+// HOOK-WORLD-3 opt-in preset fields (all default to the HW2 model, identical numbers): d0 = a NEAR-CLEAR distance (the path length counts as
+// Leff = L − d0·(1 − e^(−L/d0)): ≈ L²/2d0 near the lens, ≈ L − d0 far away: ~no haze within the first few hundred studs), y0 = the height the "thickening upward"
+// starts at (below it the air is clear), w = [wc, wp] the weights of the camera's / the point's height in the height term (HW2: the path average [.5, .5]).
 export const AERIAL = {
   // THE LAST FLOOR (stories/last-floor): ~20 % haze on the stalk's foot from the ladder-wide distance (~1.4–2.1 k studs), ~50 % at its top, far hills 65–90 % → horizon
   lastfloor: {rho0: 1.4e-4, rho1: 3.5e-7, ymax: 2400, h: [0, 1300]},
+  // HOOK-WORLD-3 (owner 2026-12-10, after HW2: "the near stalk SOLID, haze only with distance and height"): ONE preset for every shot of the episode. Clear within
+  // ~250 studs of the lens and below the Mist deck (y0 = 200, under its base); the height term follows the POINT (a high camera does not fog the ground under it):
+  // the near stalk ~0 %, the stalk above the Mist deck ~20–25 % at ~500 studs, the White / Gold decks from the ground 60–85 %, the far land from Rain height
+  // ~30 % at 4 k studs → ~80 % at 17 k (the horizon fades, never one flat band).
+  lastfloor3: {rho0: 1.0e-4, rho1: 4.0e-6, ymax: 2400, h: [0, 1300], d0: 250, y0: 200, w: [0, 1]},
 };
-export function aerialOD(c, p, P) { const L = Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]), cl = y => Math.min(P.ymax, Math.max(0, y));
-  return L * (P.rho0 + P.rho1 * .5 * (cl(c[1]) + cl(p[1]))); }
+const B4 = P => [P.d0 ?? 0, P.y0 ?? 0, P.w?.[0] ?? .5, P.w?.[1] ?? .5];
+export function aerialOD(c, p, P) { const L = Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]), [d0, y0, wc, wp] = B4(P), cl = y => Math.min(P.ymax, Math.max(0, y - y0));
+  const Le = d0 > 0 ? L - d0 * (1 - Math.exp(-L / d0)) : L;
+  return Le * (P.rho0 + P.rho1 * (wc * cl(c[1]) + wp * cl(p[1]))); }
 export const aerialT = (c, p, P, k = 1) => Math.exp(-k * aerialOD(c, p, P));
 
 export const AERIAL_GLSL = `
@@ -21,7 +32,12 @@ vec3 aerialMix(vec3 col, vec3 p, vec3 c, vec4 A, vec3 lo, vec3 hi, vec2 H) {
   float L = length(p - c), od = A.w * L * (A.x + A.y * 0.5 * (clamp(c.y, 0.0, A.z) + clamp(p.y, 0.0, A.z)));
   return mix(mix(lo, hi, smoothstep(H.x, H.y, p.y)), col, exp(-od)); }
 float aerialTr(vec3 p, vec3 c, vec4 A) { float L = length(p - c); return exp(-A.w * L * (A.x + A.y * 0.5 * (clamp(c.y, 0.0, A.z) + clamp(p.y, 0.0, A.z)))); }
-vec3 aerialHz(vec3 p, vec3 lo, vec3 hi, vec2 H) { return mix(lo, hi, smoothstep(H.x, H.y, p.y)); }`;
+vec3 aerialHz(vec3 p, vec3 lo, vec3 hi, vec2 H) { return mix(lo, hi, smoothstep(H.x, H.y, p.y)); }
+// HOOK-WORLD-3: the same with the opt-in fields B = vec4(d0, y0, wc, wp) (B = (0, 0, .5, .5) = the functions above)
+float aerialOD3(vec3 p, vec3 c, vec4 A, vec4 B) { float L = length(p - c), Le = L - B.x * (1.0 - exp(-L / max(B.x, 1e-3)));
+  return A.w * Le * (A.x + A.y * (B.z * clamp(c.y - B.y, 0.0, A.z) + B.w * clamp(p.y - B.y, 0.0, A.z))); }
+vec3 aerialMix3(vec3 col, vec3 p, vec3 c, vec4 A, vec4 B, vec3 lo, vec3 hi, vec2 H) { return mix(mix(lo, hi, smoothstep(H.x, H.y, p.y)), col, exp(-aerialOD3(p, c, A, B))); }
+float aerialTr3(vec3 p, vec3 c, vec4 A, vec4 B) { return exp(-aerialOD3(p, c, A, B)); }`;
 
 const f = v => Number(v).toExponential(6), v3 = c => `vec3(${f(c.r)}, ${f(c.g)}, ${f(c.b)})`;
 export function installAerial(T, scene, {preset = 'lastfloor', lo, hi} = {}) {
@@ -32,9 +48,11 @@ export function installAerial(T, scene, {preset = 'lastfloor', lo, hi} = {}) {
   C.fog_pars_vertex = `#ifdef USE_FOG\n varying float vFogDepth; varying vec3 vAerialW;\n#endif`;
   C.fog_vertex = `#ifdef USE_FOG\n vFogDepth = - mvPosition.z; vAerialW = (inverse(viewMatrix) * vec4(mvPosition.xyz, 1.0)).xyz;\n#endif`;
   C.fog_pars_fragment = `#ifdef USE_FOG\n uniform vec3 fogColor; varying float vFogDepth; varying vec3 vAerialW;\n #ifdef FOG_EXP2\n uniform float fogDensity;\n #else\n uniform float fogNear; uniform float fogFar;\n #endif\n${AERIAL_GLSL}\n#endif`;
-  C.fog_fragment = `#ifdef USE_FOG\n #ifdef FOG_EXP2\n gl_FragColor.rgb = aerialMix(gl_FragColor.rgb, vAerialW, cameraPosition, vec4(${f(P.rho0)}, ${f(P.rho1)}, ${f(P.ymax)}, fogDensity), fogColor, ${v3(HI)}, vec2(${f(P.h[0])}, ${f(P.h[1])}));\n #endif\n#endif`;
+  const B = B4(P), hw3 = P.d0 != null || P.y0 != null || P.w != null;   // the HW2 preset keeps its exact shader text
+  C.fog_fragment = hw3 ? `#ifdef USE_FOG\n #ifdef FOG_EXP2\n gl_FragColor.rgb = aerialMix3(gl_FragColor.rgb, vAerialW, cameraPosition, vec4(${f(P.rho0)}, ${f(P.rho1)}, ${f(P.ymax)}, fogDensity), vec4(${B.map(f).join(', ')}), fogColor, ${v3(HI)}, vec2(${f(P.h[0])}, ${f(P.h[1])}));\n #endif\n#endif`
+    : `#ifdef USE_FOG\n #ifdef FOG_EXP2\n gl_FragColor.rgb = aerialMix(gl_FragColor.rgb, vAerialW, cameraPosition, vec4(${f(P.rho0)}, ${f(P.rho1)}, ${f(P.ymax)}, fogDensity), fogColor, ${v3(HI)}, vec2(${f(P.h[0])}, ${f(P.h[1])}));\n #endif\n#endif`;
   scene.fog = new T.FogExp2(LO.clone(), 1);
   const api = {P, lo: LO, hi: HI, k: 1, set(k) { api.k = k; scene.fog.density = k; return api; },
-    uniforms: () => ({A: new T.Vector4(P.rho0, P.rho1, P.ymax, api.k), lo: new T.Vector3(LO.r, LO.g, LO.b), hi: new T.Vector3(HI.r, HI.g, HI.b), H: new T.Vector2(P.h[0], P.h[1])})};
+    uniforms: () => ({A: new T.Vector4(P.rho0, P.rho1, P.ymax, api.k), B: new T.Vector4(...B), lo: new T.Vector3(LO.r, LO.g, LO.b), hi: new T.Vector3(HI.r, HI.g, HI.b), H: new T.Vector2(P.h[0], P.h[1])})};
   return api;
 }

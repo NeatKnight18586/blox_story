@@ -195,6 +195,7 @@
     "sky_syferfontein": {"candidates": ["syferfontein_6d_clear_puresky"], "search": "", "format": "hdr", "_doc": "KRAKEN-1d sky test / time-of-day preset (engine/fixtures/fleet/tod.json)"},
     "sky_qwantani_morning": {"candidates": ["qwantani_mid_morning_puresky"], "search": "", "format": "hdr", "_doc": "KRAKEN-1d sky test / time-of-day preset (engine/fixtures/fleet/tod.json)"},
     "sky_lastfloor": {"candidates": ["kloofendal_48d_partly_cloudy_puresky"], "search": "", "format": "hdr", "_doc": "RIG-1 look-dev sky (THE LAST FLOOR, review/last-floor/rig1-sheet.png): the one HDRI of the sheet"},
+    "sky_lastfloor_clear": {"candidates": ["kloofendal_43d_clear_puresky"], "search": "", "format": "hdr", "_doc": "HOOK-WORLD-3 (THE LAST FLOOR): the clearer-sky hook HDRI (no clouds of its own, so the cloud decks are the clouds; the same Kloofendal site and sun family as sky_lastfloor). One HDRI + one sun + one exposure for the hook"},
     "sky_moonrise": {"candidates": ["qwantani_moonrise_puresky"], "search": "", "format": "hdr", "_doc": "KRAKEN-1d sky test / time-of-day preset (engine/fixtures/fleet/tod.json)"},
     "street_late": {
       "candidates": [

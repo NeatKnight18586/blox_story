@@ -60,6 +60,7 @@ They are downloaded by the farm job `.github/workflows/assets.yml` into a cache 
 - venice_sunset_1k.hdr: CC0, Poly Haven via three.js examples, https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/equirectangular/venice_sunset_1k.hdr
 - pedestrian_overpass_1k.hdr (stands in for royal_esplanade_1k.hdr, which 404s there): CC0, Poly Haven via three.js examples, https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/equirectangular/pedestrian_overpass_1k.hdr
 - quarry_01_1k.hdr: CC0, Poly Haven via three.js examples, https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/equirectangular/quarry_01_1k.hdr
+- sky_lastfloor_clear (HOOK-WORLD-3, THE LAST FLOOR hook sky): Kloofendal 43d Clear (Pure Sky) (`kloofendal_43d_clear_puresky`), CC0 1.0, Poly Haven, https://polyhaven.com/a/kloofendal_43d_clear_puresky (requested in `assets/realism.json`, downloaded by the farm into the cache, never committed; the farm adds its table row with the byte size).
 
 ## Phase 1A city library (requested in `assets/realism.json`; Poly Haven, CC0 1.0; downloaded by the farm, never committed)
 

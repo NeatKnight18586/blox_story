@@ -140,7 +140,7 @@ const n3 = v => Number(v).toFixed(4);
 const FSDECK = (C = CLOUDDECK) => `
 #include <packing>
 uniform float uRIn, uA, uFront, uBack, uH, uSeed, uSigma, uSoft, uPowder, uHasDepth, uNear, uFar;
-uniform vec2 uAxis, uRes, uAerH; uniform vec4 uAer;
+uniform vec2 uAxis, uRes, uAerH; uniform vec4 uAer, uAerB;
 uniform vec3 uCamL, uSunL, uSunRad, uAmbTop, uAmbBot, uTint, uG, uCamFwd, uAerLo, uAerHi;
 uniform sampler2D tDepth;
 varying vec3 vL; varying vec3 vW;
@@ -182,7 +182,7 @@ void main() {
       vec3 S = uSunRad * Tl * ph * pw + mix(uAmbBot, uAmbTop, hf) * (0.55 + 0.45 * exp(-uSigma * 0.5 * tl));
       float ext = exp(-uSigma * d * dt), wgt = Tr * (1.0 - ext); col += wgt * S * uTint; tw += wgt * t; ww += wgt; Tr *= ext; if (Tr < 0.01) break; } }
   float al = 1.0 - Tr; if (al < 0.003) discard;
-  vec3 pw = cameraPosition + rdW * (tw / max(ww, 1e-6)); float ta = aerialTr(pw, cameraPosition, uAer);
+  vec3 pw = cameraPosition + rdW * (tw / max(ww, 1e-6)); float ta = aerialTr3(pw, cameraPosition, uAer, uAerB);   /* uAerB = (0, 0, .5, .5) = aerialTr (HW2); HW3 presets set it */
   col = col * ta + aerialHz(pw, uAerLo, uAerHi, uAerH) * (1.0 - ta) * al;
   gl_FragColor = vec4(col, al);
 }`;
@@ -194,7 +194,7 @@ export function deckTier(T, {rIn, a, front, back, H = CLOUDDECK.H, seed = 1, tin
     uniforms: {uRIn: u(rIn), uA: u(a), uFront: u(front), uBack: u(back), uH: u(H), uSeed: u(seed), uSigma: u(C.sigma), uSoft: u(CLOUDVOL.soft), uPowder: u(CLOUDVOL.powder), uAxis: u(new T.Vector2(0, 1)),
       uHasDepth: u(0), uNear: u(.3), uFar: u(20000), uCamL: u(new T.Vector3()), uSunL: u(new T.Vector3(0, 1, 0)), uSunRad: u(new T.Vector3(1, 1, 1)), uAmbTop: u(new T.Vector3(.35, .4, .5)), uAmbBot: u(new T.Vector3(.2, .22, .22)),
       uTint: u(new T.Color(tint)), uG: u(new T.Vector3(...CLOUDVOL.g)), uCamFwd: u(new T.Vector3(0, 0, -1)), uRes: u(new T.Vector2(1, 1)), tDepth: u(null),
-      uAer: u(new T.Vector4(0, 0, 1, 0)), uAerLo: u(new T.Vector3(1, 1, 1)), uAerHi: u(new T.Vector3(1, 1, 1)), uAerH: u(new T.Vector2(0, 1))}});
+      uAer: u(new T.Vector4(0, 0, 1, 0)), uAerB: u(new T.Vector4(0, 0, .5, .5)), uAerLo: u(new T.Vector3(1, 1, 1)), uAerHi: u(new T.Vector3(1, 1, 1)), uAerH: u(new T.Vector2(0, 1))}});
   const mesh = new T.Mesh(g, mat); mesh.frustumCulled = false; mesh.renderOrder = 4; mesh.castShadow = false; mesh.receiveShadow = false;
   return {mesh, params: P};
 }
@@ -202,4 +202,4 @@ export function deckTier(T, {rIn, a, front, back, H = CLOUDDECK.H, seed = 1, tin
 export function setDeckAxis(T, mesh, params, dir) { mesh.updateMatrixWorld(true); const inv = mesh.matrixWorld.clone().invert(), o = new T.Vector3().applyMatrix4(inv), d = dir.clone().applyMatrix4(inv).sub(o);
   const l = Math.hypot(d.x, d.z) || 1; params.axis = [d.x / l, d.z / l]; mesh.material.uniforms.uAxis.value.set(d.x / l, d.z / l); return params.axis; }
 // the episode's aerial haze on a deck (engine/aerial.js installAerial(...).uniforms())
-export function setDeckAerial(mesh, a) { const U = mesh.material.uniforms; U.uAer.value.copy(a.A); U.uAerLo.value.copy(a.lo); U.uAerHi.value.copy(a.hi); U.uAerH.value.copy(a.H); }
+export function setDeckAerial(mesh, a) { const U = mesh.material.uniforms; U.uAer.value.copy(a.A); if (a.B) U.uAerB.value.copy(a.B); U.uAerLo.value.copy(a.lo); U.uAerHi.value.copy(a.hi); U.uAerH.value.copy(a.H); }
