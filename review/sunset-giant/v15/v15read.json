@@ -1,0 +1,443 @@
+{
+ "bodies": {
+  "V15a": {
+   "gaps": {
+    "bbox": [
+     26,
+     51,
+     360,
+     316
+    ],
+    "gaps": [
+     {
+      "px": 3562,
+      "frac": 0.04,
+      "cx": 199,
+      "cy": 273
+     },
+     {
+      "px": 2880,
+      "frac": 0.0323,
+      "cx": 115,
+      "cy": 212
+     },
+     {
+      "px": 2820,
+      "frac": 0.0316,
+      "cx": 272,
+      "cy": 214
+     }
+    ],
+    "big": 3,
+    "pass": true
+   },
+   "M2": {
+    "eye": 0.9225,
+    "p99": 0.8759,
+    "pass": true
+   },
+   "M5": {
+    "peaks": 1,
+    "top2": [
+     [
+      194,
+      51.0
+     ]
+    ],
+    "centre": 194.5,
+    "catEars": false,
+    "pass": false
+   },
+   "catEars": false
+  },
+  "V15b": {
+   "gaps": {
+    "bbox": [
+     20,
+     53,
+     366,
+     316
+    ],
+    "gaps": [
+     {
+      "px": 3151,
+      "frac": 0.0344,
+      "cx": 198,
+      "cy": 274
+     },
+     {
+      "px": 3008,
+      "frac": 0.0328,
+      "cx": 274,
+      "cy": 217
+     },
+     {
+      "px": 3005,
+      "frac": 0.0328,
+      "cx": 114,
+      "cy": 215
+     }
+    ],
+    "big": 3,
+    "pass": true
+   },
+   "M2": {
+    "eye": 0.9492,
+    "p99": 0.8764,
+    "pass": true
+   },
+   "M5": {
+    "peaks": 1,
+    "top2": [
+     [
+      194,
+      53.0
+     ]
+    ],
+    "centre": 195.0,
+    "catEars": false,
+    "pass": false
+   },
+   "catEars": false
+  },
+  "V15c": {
+   "gaps": {
+    "bbox": [
+     20,
+     53,
+     366,
+     316
+    ],
+    "gaps": [
+     {
+      "px": 3278,
+      "frac": 0.0358,
+      "cx": 272,
+      "cy": 214
+     },
+     {
+      "px": 3275,
+      "frac": 0.0358,
+      "cx": 115,
+      "cy": 211
+     },
+     {
+      "px": 3151,
+      "frac": 0.0344,
+      "cx": 198,
+      "cy": 274
+     }
+    ],
+    "big": 3,
+    "pass": true
+   },
+   "M2": {
+    "eye": 0.9492,
+    "p99": 0.8764,
+    "pass": true
+   },
+   "M5": {
+    "peaks": 1,
+    "top2": [
+     [
+      194,
+      53.0
+     ]
+    ],
+    "centre": 194.5,
+    "catEars": false,
+    "pass": false
+   },
+   "catEars": false
+  }
+ },
+ "faces": {
+  "F1": {
+   "gaps": {
+    "bbox": [
+     20,
+     53,
+     366,
+     316
+    ],
+    "gaps": [
+     {
+      "px": 3151,
+      "frac": 0.0344,
+      "cx": 198,
+      "cy": 274
+     },
+     {
+      "px": 3008,
+      "frac": 0.0328,
+      "cx": 274,
+      "cy": 217
+     },
+     {
+      "px": 3005,
+      "frac": 0.0328,
+      "cx": 114,
+      "cy": 215
+     }
+    ],
+    "big": 3,
+    "pass": true
+   },
+   "M2": {
+    "eye": 0.9492,
+    "p99": 0.8764,
+    "pass": true
+   },
+   "M5": {
+    "peaks": 1,
+    "top2": [
+     [
+      194,
+      53.0
+     ]
+    ],
+    "centre": 195.0,
+    "catEars": false,
+    "pass": false
+   },
+   "catEars": false
+  },
+  "F2": {
+   "gaps": {
+    "bbox": [
+     20,
+     53,
+     366,
+     316
+    ],
+    "gaps": [
+     {
+      "px": 3151,
+      "frac": 0.0344,
+      "cx": 198,
+      "cy": 274
+     },
+     {
+      "px": 3008,
+      "frac": 0.0328,
+      "cx": 274,
+      "cy": 217
+     },
+     {
+      "px": 3005,
+      "frac": 0.0328,
+      "cx": 114,
+      "cy": 215
+     }
+    ],
+    "big": 3,
+    "pass": true
+   },
+   "M2": {
+    "eye": 0.9706,
+    "p99": 0.8806,
+    "pass": true
+   },
+   "M5": {
+    "peaks": 1,
+    "top2": [
+     [
+      194,
+      53.0
+     ]
+    ],
+    "centre": 195.0,
+    "catEars": false,
+    "pass": false
+   },
+   "catEars": false
+  },
+  "F3": {
+   "gaps": {
+    "bbox": [
+     20,
+     53,
+     366,
+     316
+    ],
+    "gaps": [
+     {
+      "px": 3151,
+      "frac": 0.0344,
+      "cx": 198,
+      "cy": 274
+     },
+     {
+      "px": 3008,
+      "frac": 0.0328,
+      "cx": 274,
+      "cy": 217
+     },
+     {
+      "px": 3005,
+      "frac": 0.0328,
+      "cx": 114,
+      "cy": 215
+     }
+    ],
+    "big": 3,
+    "pass": true
+   },
+   "M2": {
+    "eye": 0.9624,
+    "p99": 0.8775,
+    "pass": true
+   },
+   "M5": {
+    "peaks": 1,
+    "top2": [
+     [
+      194,
+      53.0
+     ]
+    ],
+    "centre": 194.5,
+    "catEars": false,
+    "pass": false
+   },
+   "catEars": false
+  }
+ },
+ "close": {
+  "F1-neutral": {
+   "luma": {
+    "browShadow": 0.247,
+    "eye": 0.538,
+    "muzzle": 0.34,
+    "mouth": 0.226
+   },
+   "checks": {
+    "eyes light in dark sockets": true,
+    "muzzle lighter than brow shadow": true,
+    "muzzle lighter than mouth": true,
+    "order brow > eyes > muzzle > mouth": true
+   },
+   "pass": true
+  },
+  "F1-tired": {
+   "luma": {
+    "browShadow": 0.206,
+    "eye": 0.653,
+    "muzzle": 0.354,
+    "mouth": 0.226
+   },
+   "checks": {
+    "eyes light in dark sockets": true,
+    "muzzle lighter than brow shadow": true,
+    "muzzle lighter than mouth": true,
+    "order brow > eyes > muzzle > mouth": true
+   },
+   "pass": true
+  },
+  "F1-kind": {
+   "luma": {
+    "browShadow": 0.252,
+    "eye": 0.668,
+    "muzzle": 0.353,
+    "mouth": 0.238
+   },
+   "checks": {
+    "eyes light in dark sockets": true,
+    "muzzle lighter than brow shadow": true,
+    "muzzle lighter than mouth": true,
+    "order brow > eyes > muzzle > mouth": true
+   },
+   "pass": true
+  },
+  "F2-neutral": {
+   "luma": {
+    "browShadow": 0.251,
+    "eye": 0.503,
+    "muzzle": 0.36,
+    "mouth": 0.179
+   },
+   "checks": {
+    "eyes light in dark sockets": true,
+    "muzzle lighter than brow shadow": true,
+    "muzzle lighter than mouth": true,
+    "order brow > eyes > muzzle > mouth": true
+   },
+   "pass": true
+  },
+  "F2-tired": {
+   "luma": {
+    "browShadow": 0.254,
+    "eye": 0.68,
+    "muzzle": 0.36,
+    "mouth": 0.178
+   },
+   "checks": {
+    "eyes light in dark sockets": true,
+    "muzzle lighter than brow shadow": true,
+    "muzzle lighter than mouth": true,
+    "order brow > eyes > muzzle > mouth": true
+   },
+   "pass": true
+  },
+  "F2-kind": {
+   "luma": {
+    "browShadow": 0.275,
+    "eye": 0.687,
+    "muzzle": 0.36,
+    "mouth": 0.154
+   },
+   "checks": {
+    "eyes light in dark sockets": true,
+    "muzzle lighter than brow shadow": true,
+    "muzzle lighter than mouth": true,
+    "order brow > eyes > muzzle > mouth": true
+   },
+   "pass": true
+  },
+  "F3-neutral": {
+   "luma": {
+    "browShadow": 0.21,
+    "eye": 0.574,
+    "muzzle": 0.339,
+    "mouth": 0.286
+   },
+   "checks": {
+    "eyes light in dark sockets": true,
+    "muzzle lighter than brow shadow": true,
+    "muzzle lighter than mouth": true,
+    "order brow > eyes > muzzle > mouth": true
+   },
+   "pass": true
+  },
+  "F3-tired": {
+   "luma": {
+    "browShadow": 0.164,
+    "eye": 0.885,
+    "muzzle": 0.343,
+    "mouth": 0.286
+   },
+   "checks": {
+    "eyes light in dark sockets": true,
+    "muzzle lighter than brow shadow": true,
+    "muzzle lighter than mouth": true,
+    "order brow > eyes > muzzle > mouth": true
+   },
+   "pass": true
+  },
+  "F3-kind": {
+   "luma": {
+    "browShadow": 0.217,
+    "eye": 0.601,
+    "muzzle": 0.342,
+    "mouth": 0.289
+   },
+   "checks": {
+    "eyes light in dark sockets": true,
+    "muzzle lighter than brow shadow": true,
+    "muzzle lighter than mouth": true,
+    "order brow > eyes > muzzle > mouth": true
+   },
+   "pass": true
+  }
+ }
+}
