@@ -20,7 +20,7 @@ const list = (k, d) => { const s = arg(k, d); return s === '-' ? [] : s.split(',
 const JOBS = list('--jobs', 'P1,P2,P3,P4,A1,A2,A3'), CLOSE = list('--close', 'P1,P3,P2,P4'), SHOTS = list('--shots', '-');
 // POLISH opt-ins: --close-post (the close-up goes through frame C's engine post: bloom + tone map, eyes x gainC; the old LDR close-up is kept
 // as <id>-closeLDR.png), --shots ids (each job's v.shot story camera, through the same post: <id>-shot.png), v.holdT (idle sway, holdAt)
-const CLOSE_POST = process.argv.includes('--close-post');
+const CLOSE_POST = process.argv.includes('--close-post'), CLOSE_CAM = arg('--close-cam', null);   // POLISH 2: --close-cam eye = the D3 eye-level close-up
 mkdirSync(OUT, {recursive: true});
 const J = f => JSON.parse(readFileSync(`${DIR}/${f}.json`, 'utf8'));
 const prep = v0 => { const v = holdAt(v0, v0.holdT ?? 0); return {...v, _top: allTop(v0.topRef ? J(v0.topRef) : v0), _massTop: Math.max(...v.parts.filter(p => p.mass).map(partTop))}; };   // placement from the authored pose (sway never moves the root)
@@ -34,12 +34,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     await page.goto(`${server.url}/engine/episode.html?spec=${encodeURIComponent(SPEC)}&aa=1`);
     await page.waitForFunction(() => window.__episode, null, {timeout: 900000}).catch(e => { throw Error(errs.join('\n') || e.message); });
     for (const id of [...new Set([...JOBS, ...CLOSE, ...SHOTS])]) {
-      const v = J(id), want = {C: JOBS.includes(id), close: CLOSE.includes(id), closePost: CLOSE_POST, shot: SHOTS.includes(id) ? v.shot : null};
+      const v = J(id), want = {C: JOBS.includes(id), close: CLOSE.includes(id), closePost: CLOSE_POST, closeCam: CLOSE_CAM, eyeMaskC: process.argv.includes('--eye-mask'), shot: SHOTS.includes(id) ? v.shot : null};
       const r = await page.evaluate(build, {v: prep(v), face: J(v.face), want}).catch(e => { throw Error(id + ': ' + e.message + '\n' + errs.join('\n')); });
       if (r.body) { save(`${id}.body.png`, r.body); delete r.body; }
-      if (want.C) { save(`${id}-C.png`, r.png.C); save(`${id}-K.png`, r.png.K); save(`${id}.masks.png`, r.masks.png); r.masks.png = `${id}.masks.png`; writeFileSync(`${OUT}/${id}.masks.json`, JSON.stringify(r.masks)); }
+      if (want.C) { if (r.png.E) save(`${id}-E.png`, r.png.E); save(`${id}-C.png`, r.png.C); save(`${id}-K.png`, r.png.K); save(`${id}.masks.png`, r.masks.png); r.masks.png = `${id}.masks.png`; writeFileSync(`${OUT}/${id}.masks.json`, JSON.stringify(r.masks)); }
       if (want.close) { save(`${id}-close.png`, r.close.png); save(`${id}-close.eyes.png`, r.close.eyes); if (r.close.ldr) save(`${id}-closeLDR.png`, r.close.ldr); delete r.close.png; delete r.close.eyes; delete r.close.ldr; }
-      if (r.shot) { save(`${id}-shot.png`, r.shot.png); save(`${id}-shot.masks.png`, r.shot.masks); delete r.shot.png; delete r.shot.masks; }
+      if (r.shots) { r.shots.forEach((sh, i) => { const sfx = i ? `-shot${i}` : '-shot'; save(`${id}${sfx}.png`, sh.png); save(`${id}${sfx}.masks.png`, sh.masks); delete sh.png; delete sh.masks;
+        if (sh.face?.mask) { save(`${id}${sfx}.faceocc.png`, sh.face.mask); delete sh.face.mask; }
+        if (sh.word) { save(`${id}${sfx}.word.png`, sh.word.vis); save(`${id}${sfx}.wordflat.png`, sh.word.flat); delete sh.word.vis; delete sh.word.flat; } }); r.shot = r.shots[0]; }
       r.data = {pose: poseGuards(v, partTop, v.want ?? {}), horns: v.horns ? hornGuards(v.horns) : null, reach: r.arms.map(a => +a.short.toFixed(3))};
       delete r.png; delete r.masks; results[id] = r; console.log(id, JSON.stringify({screen: r.screen, arms: r.arms.map(a => +a.short.toFixed(3))}));
     }
@@ -117,16 +119,21 @@ export async function build({v, face, want}) {
   // POLISH 2 (owner D1): ONE global eye-core transform for every job and camera (hook included; no per-shot setting): the core colour's red
   // is scaled by core.red and the colour is capped hue-preserving at core.cap on its largest channel, so the post's tone map keeps it blue
   // instead of clipping to white; the rim falloff + the brow shade (uTop) apply after the cap, so the top edge stays darker than the core
-  const core = want.eyeCore ?? null;
-  const eyeM = new T.ShaderMaterial({uniforms: {uC: {value: new T.Color().setRGB(...ev.tint.map(x => x * ev.gain), T.LinearSRGBColorSpace)}, uEdge: {value: ev.edge}, uTop: {value: ev.top ?? .6}, uCore: {value: new T.Vector3(core ? 1 : 0, core?.red ?? 1, core?.cap ?? 1e9)}},
-    vertexShader: 'varying vec3 vN; varying vec3 vV; varying vec3 vO; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vO = normalize(position); gl_Position = projectionMatrix * mv; }',
-    fragmentShader: 'uniform vec3 uC; uniform float uEdge; uniform float uTop; uniform vec3 uCore; varying vec3 vN; varying vec3 vV; varying vec3 vO; void main(){ float f = clamp(dot(normalize(vN), normalize(vV)), 0., 1.); float k = mix(uEdge, 1., smoothstep(.4, .95, f)); k *= 1. - uTop * smoothstep(.2, .9, vO.y); vec3 c = uC; if (uCore.x > .5) { c.r *= uCore.y; c *= min(1., uCore.z / max(c.r, max(c.g, c.b))); } gl_FragColor = vec4(c * k, 1.);\n#include <colorspace_fragment>\n}',
+  // owner D1 (option A): DEFAULT for every job and camera = {red .3, cap 2.6}; want.eyeCore overrides it for look-dev sweeps only (null = the old
+  // shader). top / topLo = the brow's shadow on the eye's upper part (material: strength, onset on the eye's local height), also global.
+  const EYE_CORE = {red: .3, cap: 2.6, top: .6, topLo: .2, topHi: .9, browAO: 0, browW: .02}, core = want.eyeCore === undefined ? EYE_CORE : want.eyeCore && {...EYE_CORE, ...want.eyeCore};
+  const eyeM = new T.ShaderMaterial({uniforms: {uC: {value: new T.Color().setRGB(...ev.tint.map(x => x * ev.gain), T.LinearSRGBColorSpace)}, uEdge: {value: ev.edge}, uTop: {value: core?.top ?? ev.top ?? .6}, uTopLo: {value: core?.topLo ?? .2}, uTopHi: {value: core?.topHi ?? .9}, uAO: {value: new T.Vector2(core?.browAO ?? 0, core?.browW ?? .02)}, uCore: {value: new T.Vector3(core ? 1 : 0, core?.red ?? 1, core?.cap ?? 1e9)}},
+    vertexShader: 'attribute float aBrow; varying float vBrow; varying vec3 vN; varying vec3 vV; varying vec3 vO; void main(){ vBrow = aBrow; vec4 mv = modelViewMatrix * vec4(position, 1.); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vO = normalize(position); gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'uniform vec3 uC; uniform float uEdge; uniform float uTop; uniform float uTopLo; uniform float uTopHi; uniform vec2 uAO; uniform vec3 uCore; varying float vBrow; varying vec3 vN; varying vec3 vV; varying vec3 vO; void main(){ float f = clamp(dot(normalize(vN), normalize(vV)), 0., 1.); float k = mix(uEdge, 1., smoothstep(.4, .95, f)); k *= 1. - uTop * smoothstep(uTopLo, uTopHi, vO.y); k *= 1. - uAO.x * (1. - smoothstep(0., uAO.y, vBrow)); vec3 c = uC; if (uCore.x > .5) { c.r *= uCore.y; c *= min(1., uCore.z / max(c.r, max(c.g, c.b))); } gl_FragColor = vec4(c * k, 1.);\n#include <colorspace_fragment>\n}',
     toneMapped: false});
   const halo = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
     g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.25, 'rgba(255,255,255,.55)'); g.addColorStop(.6, 'rgba(255,255,255,.12)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
     const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; })();
   const eyeC = PL.poseEyes(v, face), er = v.eyeR ?? face.eyes.r, halos = [];
-  const eyes = eyeC.map(c => { const m = add(new T.SphereGeometry(er, 32, 24), c, null, 'giantEye', eyeM); m.name = 'giantEye';
+  const eyeGeo = c => { const g = new T.SphereGeometry(er, 32, 24), p = g.attributes.position, a = new Float32Array(p.count);
+    for (let i = 0; i < p.count; i++) a[i] = Math.max(0, SDF.sdForm(blobs, c[0] + p.getX(i), c[1] + p.getY(i), c[2] + p.getZ(i)));   // distance to the form (brow overhang + socket wall)
+    g.setAttribute('aBrow', new T.BufferAttribute(a, 1)); return g; };
+  const eyes = eyeC.map(c => { const m = add(eyeGeo(c), c, null, 'giantEye', eyeM); m.name = 'giantEye';
     const sm = new T.SpriteMaterial({map: halo, color: new T.Color().setRGB(...ev.tint.map(x => x * ev.gain * (ev.halo ?? .5)), T.LinearSRGBColorSpace), blending: T.AdditiveBlending, depthWrite: false, toneMapped: false, transparent: true});
     const s = new T.Sprite(sm); s.position.set(c[0], c[1], c[2] + er * (ev.haloFwd ?? 0)); s.scale.setScalar(er * (ev.haloSize ?? 4.5)); s.name = 'eyeHalo'; G.add(s); halos.push(s); return m; });
 
@@ -237,6 +244,16 @@ export async function build({v, face, want}) {
     const CW = 780, yaw = 20 * Math.PI / 180, el = -6 * Math.PI / 180, dist = 1.25, tgt = [hc[0], hc[1] - .06, hc[2] + .06];
     const cl = new T.PerspectiveCamera(30, 1, 1, 20000), dir = new T.Vector3(Math.sin(yaw) * Math.cos(el), Math.sin(el), Math.cos(yaw) * Math.cos(el));
     cl.position.copy(G.localToWorld(new T.Vector3(...tgt).addScaledVector(dir, dist))); cl.up.set(0, 1, 0); cl.lookAt(G.localToWorld(new T.Vector3(...tgt))); cl.updateMatrixWorld(true);
+    let camInfo = null;
+    if (want.closeCam === 'eye') {   // POLISH 2 (owner D3) opt-in: EYE-LEVEL emotional close-up: camera height = the eyes' mid height, 3/4 at yaw 20°, aimed at the
+      // middle of [beard top = mouth mark - .04 S, cranium top + .02 S] (pitch must stay within ±5°), fov fitted to that span x 1.15
+      const mk = PL.poseMarks(v, face, v.expr ?? 'neutral'), em = eyeC[0].map((x, i) => (x + eyeC[1][i]) / 2), lo = mk.mouth[0][1] - .04, hi = hc[1] + v.head.h / 2 + .02, D2 = 1.0;
+      const pos = [em[0] + Math.sin(yaw) * D2, em[1], em[2] + Math.cos(yaw) * D2], tg = [em[0], (lo + hi) / 2, em[2]];
+      const pitch = Math.atan2(tg[1] - pos[1], Math.hypot(tg[0] - pos[0], tg[2] - pos[2])) * 180 / Math.PI;
+      if (Math.abs(pitch) > 5) throw Error('closeCam eye: pitch ' + pitch.toFixed(1) + ' outside ±5°');
+      cl.fov = 2 * Math.atan((hi - lo) * 1.15 / 2 / D2) * 180 / Math.PI; cl.updateProjectionMatrix();
+      cl.position.copy(G.localToWorld(new T.Vector3(...pos))); cl.lookAt(G.localToWorld(new T.Vector3(...tg))); cl.updateMatrixWorld(true);
+      tgt.splice(0, 3, ...tg); camInfo = {heightMinusEyeS: +(pos[1] - em[1]).toFixed(4), pitchDeg: +pitch.toFixed(2), yawDeg: 20, fov: +cl.fov.toFixed(2), span: [+lo.toFixed(3), +hi.toFixed(3)]}; }
     renderer.setRenderTarget(null); renderer.setSize(CW, CW, false); renderer.render(scene, cl); let png = renderer.domElement.toDataURL('image/png'), ldr = null;
     if (want.closePost) { ldr = png; eyeM.uniforms.uC.value.setRGB(...ev.tint.map(x => x * ev.gain * (ev.gainC ?? 1)), T.LinearSRGBColorSpace);
       png = shootPost(cl.position, G.localToWorld(new T.Vector3(...tgt)), cl.fov, CW, CW); eyeM.uniforms.uC.value.setRGB(...ev.tint.map(x => x * ev.gain), T.LinearSRGBColorSpace); renderer.setSize(CW, CW, false); }
@@ -249,38 +266,76 @@ export async function build({v, face, want}) {
     const right = new T.Vector3().setFromMatrixColumn(cl.matrixWorld, 0);
     const eyeP = eyes.map(e => { const c = e.getWorldPosition(new T.Vector3()), a = proj(c), b = proj(c.clone().addScaledVector(right, er * S)); return {c: a.map(n => +n.toFixed(1)), r: +Math.hypot(b[0] - a[0], b[1] - a[1]).toFixed(1)}; });
     const mk2 = PL.poseMarks(v, face, v.expr ?? 'neutral'), marks = Object.fromEntries(Object.entries(mk2).map(([k, ps]) => [k, ps.map(q => proj(G.localToWorld(new T.Vector3(...q))).map(n => +n.toFixed(1)))]));
-    out.close = {png, ldr, eyes: eyesPng, eyeP, marks, size: CW, post: !!want.closePost};
+    if (camInfo) { const rc = new T.Raycaster(), hits = []; for (const e of eyes) { const c = e.getWorldPosition(new T.Vector3()); rc.set(cl.position, c.clone().sub(cl.position).normalize()); rc.far = cl.position.distanceTo(c) + 1;
+      const ms = []; scene.traverse(o => { if (o.isMesh && o.visible) ms.push(o); }); hits.push(rc.intersectObjects(ms, false).slice(0, 4).map(h => [h.object.name || h.object.type, h.object.parent?.name, +h.distance.toFixed(1), !!h.object.material?.transparent])); } camInfo.rayToEyes = hits; }   // what the eye-level camera sees first on the line to each eye
+    out.close = {png, ldr, eyes: eyesPng, eyeP, marks, size: CW, post: !!want.closePost, cam: camInfo};
     renderer.setSize(W, H, false);
   }
   // ---- POLISH story shot (opt-in v.shot): kind 'shoulder' = a two-shot from behind the hero's shoulder (camera back / side / up of the hero's
   // head, aimed so the Giant's eyes sit at eyesY of the frame height); kind 'plaza' = a medium shot from the plaza (from camera C moved lat
   // studs sideways + up, fov fitted to the Giant's local y range fit[0..1] with margin). Rendered through the engine post (shootPost).
-  if (want.shot) { const sh = want.shot, SW = 1080, SH = 1920; eyeM.uniforms.uC.value.setRGB(...ev.tint.map(x => x * ev.gain * (ev.gainC ?? 1)), T.LinearSRGBColorSpace);
+  // POLISH 2 opt-ins: want.shot may be an ARRAY (candidate cameras in one build → out.shots, out.shot = the first); per shot sh.faceGuard
+  // (what covers the Giant's face box: the Giant alone vs everything in front, sprites + lines included) and the gaze (angle between the
+  // head's forward and the line from the eyes to the hero's head, + the headRot that would aim at it); v.itMark (owner D4) = frost letters
+  // (parts/frostletters.js makeFrostWord, itMarkAt) formed on the beard front, facing the shot camera, + letter masks (visible, flat).
+  if (want.shot) { const SW = 1080, SH = 1920, shots = Array.isArray(want.shot) ? want.shot : [want.shot]; out.shots = [];
+    const FL = v.itMark ? await import('/parts/frostletters.js') : null, FR = FL ? await FL.preloadFrost(new URL('/', location.href)) : null;
+    for (const sh of shots) { eyeM.uniforms.uC.value.setRGB(...ev.tint.map(x => x * ev.gain * (ev.gainC ?? 1)), T.LinearSRGBColorSpace);
     const eyeW = eyes.map(e => e.getWorldPosition(new T.Vector3())), eyeMid = eyeW[0].clone().add(eyeW[1]).multiplyScalar(.5);
     const heroR = E.castRoots().hero, heroBox = new T.Box3().setFromObject(heroR), heroH = heroBox.max.y - heroBox.min.y; let pos, tgt, fov = sh.fov ?? 40;
     if (sh.kind === 'shoulder') { const hp = heroR.position.clone(), headW = new T.Vector3(hp.x, heroBox.min.y + heroH * (sh.headAt ?? .78), hp.z), u = (sh.alongC ? headW.clone().sub(cam) : eyeMid.clone().sub(headW)).setY(0).normalize(), sd = new T.Vector3(-u.z, 0, u.x);   // alongC: behind the hero on camera C's clear sight line
-      pos = headW.clone().addScaledVector(u, -(sh.back ?? 5)).addScaledVector(sd, sh.side ?? 1.6).add(new T.Vector3(0, sh.up ?? .4, 0));
+      const back = sh.backFrac ? sh.backFrac * Math.hypot(headW.x - cam.x, headW.z - cam.z) : sh.back ?? 5;   // POLISH 2: backFrac = a fraction of the hero → camera C distance (alongC)
+      pos = headW.clone().addScaledVector(u, -back).addScaledVector(sd, sh.side ?? 1.6).add(new T.Vector3(0, sh.up ?? .4, 0)); if (sh.absY !== undefined) pos.y = cam.y + sh.absY;
       const d = eyeMid.clone().sub(pos), ang = Math.atan((.5 - (sh.eyesY ?? .3)) * 2 * Math.tan(fov * Math.PI / 360)), ax = new T.Vector3().crossVectors(d, new T.Vector3(0, 1, 0)).normalize();
-      tgt = pos.clone().add(d.applyAxisAngle(ax, -ang)); }
+      tgt = pos.clone().add(d.applyAxisAngle(ax, -ang));
+      if (sh.screenX) { const rr = new T.Vector3().crossVectors(d, new T.Vector3(0, 1, 0)).normalize(); tgt.addScaledVector(rr, -Math.tan(sh.screenX * fov * Math.PI / 180 * SW / SH) * d.length()); } }   // POLISH 2: the eyes moved off-centre by screenX (frac of the hfov)
     else { const c0 = cam.clone(), fwd = eyeMid.clone().sub(c0).setY(0).normalize(), sd = new T.Vector3(-fwd.z, 0, fwd.x); pos = c0.addScaledVector(sd, sh.lat ?? 0).add(new T.Vector3(0, sh.up ?? 0, 0));
       const lo = G.localToWorld(new T.Vector3(0, sh.fit[0], v.head.c[2])), hi = G.localToWorld(new T.Vector3(0, sh.fit[1], v.head.c[2])), mid = lo.clone().add(hi).multiplyScalar(.5);
       const a0 = Math.atan2(lo.y - pos.y, Math.hypot(lo.x - pos.x, lo.z - pos.z)), a1 = Math.atan2(hi.y - pos.y, Math.hypot(hi.x - pos.x, hi.z - pos.z));
       fov = (a1 - a0) * 180 / Math.PI * (sh.margin ?? 1.15); tgt = mid; }
+    // owner D4: the frost word on the beard front (local beard-front point, head-rotated), facing this camera, grown by itMarkAt
+    let word = null, itS = null; if (v.itMark) { const M = v.itMark, ev2 = FL.itMark({at: 0, word: M.word ?? 'IT', style: M.style ?? 'L3'}); itS = FL.itMarkAt(ev2, M.t ?? 1);
+      const lp = PL.poseMouth(v, {...face, mouthAt: M.at ?? [0, -.175, .2]}, 0), wp = G.localToWorld(new T.Vector3(...lp));
+      word = FL.makeFrostWord(ev2.word, ev2.style, {D: FR.D, font: FR.font, cap: (M.cap ?? .07) * S}); word.group.position.copy(wp); word.group.lookAt(pos); word.group.scale.setScalar(itS.on ? itS.scale : 1e-4);
+      word.group.traverse(o => { for (const m of [].concat(o.material ?? [])) { const u = m.userData?.frost; if (u?.uRimC) { u.uRimC.value.multiplyScalar(itS.glow); } if (m.emissiveIntensity !== undefined) m.emissiveIntensity *= .35 + .65 * itS.glow; } });
+      scene.add(word.group); word.group.updateMatrixWorld(true); }
     const png = shootPost(pos, tgt, fov, SW, SH); eyeM.uniforms.uC.value.setRGB(...ev.tint.map(x => x * ev.gain), T.LinearSRGBColorSpace);
     const pr = w => { const q = w.clone().project(camera); return [+((q.x + 1) / 2 * SW).toFixed(1), +((1 - q.y) / 2 * SH).toFixed(1)]; };
     // masks at 390: R = Giant (visible), G = eyes, B = hero
-    const mw = 390, mh = Math.round(390 * SH / SW), rt = new T.WebGLRenderTarget(mw, mh), px = new Uint8Array(mw * mh * 4), sv = [], isHero = o => { for (let p = o; p; p = p.parent) if (p === heroR) return true; return false; };
-    const mR = new T.MeshBasicMaterial({color: '#f00'}), mG = new T.MeshBasicMaterial({color: '#0f0'}), mB = new T.MeshBasicMaterial({color: '#00f'}), mK = new T.MeshBasicMaterial({color: '#000'});
-    scene.traverse(o => { if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite)) return; sv.push([o, o.material, o.visible]); if (!o.visible) return;
-      if (o.name === 'giantEye') o.material = mG; else if (isG(o) && o.isMesh) o.material = mR; else if (isHero(o) && o.isMesh) o.material = mB; else if (o.isMesh && !o.material?.transparent && !under(o, ['sky', 'skyDome'])) o.material = mK; else o.visible = false; });
-    const bg = scene.background, fg0 = scene.fog; scene.background = new T.Color('#000'); scene.fog = null; renderer.setRenderTarget(rt); renderer.clear(); renderer.render(scene, camera); renderer.readRenderTargetPixels(rt, 0, 0, mw, mh, px); renderer.setRenderTarget(null);
-    scene.background = bg; scene.fog = fg0; for (const [o, m, vv] of sv) { o.material = m; o.visible = vv; } rt.dispose();
-    const mc = document.createElement('canvas'); mc.width = mw; mc.height = mh; const mx = mc.getContext('2d'), md = mx.createImageData(mw, mh);
-    for (let y = 0; y < mh; y++) for (let x = 0; x < mw; x++) { const i = ((mh - 1 - y) * mw + x) * 4, o = (y * mw + x) * 4; md.data[o] = px[i]; md.data[o + 1] = px[i + 1]; md.data[o + 2] = px[i + 2]; md.data[o + 3] = 255; } mx.putImageData(md, 0, 0);
-    let clear = Infinity; { const rc = new T.Raycaster(), ms = []; scene.traverse(o => { if (o.isMesh && o.visible && !o.isInstancedMesh && !under(o, ['sky', 'skyDome'])) ms.push(o); });
+    const mw = 390, mh = Math.round(390 * SH / SW), sv = [], isHero = o => { for (let p = o; p; p = p.parent) if (p === heroR) return true; return false; };
+    const isWord = o => { if (!word) return false; for (let p = o; p; p = p.parent) if (p === word.group) return true; return false; };
+    const mR = new T.MeshBasicMaterial({color: '#f00'}), mG = new T.MeshBasicMaterial({color: '#0f0'}), mB = new T.MeshBasicMaterial({color: '#00f'}), mK = new T.MeshBasicMaterial({color: '#000'}), mW = new T.MeshBasicMaterial({color: '#fff'});
+    const sK = new T.SpriteMaterial({color: '#000'}), lK = new T.LineBasicMaterial({color: '#000'}), pK = new T.PointsMaterial({color: '#000', size: 2, sizeAttenuation: false});
+    const mpass = sel => { const rt = new T.WebGLRenderTarget(mw, mh), px = new Uint8Array(mw * mh * 4), sv2 = [];
+      scene.traverse(o => { if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite)) return; sv2.push([o, o.material, o.visible]); if (!o.visible) return; const m = sel(o); if (m) { if (o.isSprite && m.isSpriteMaterial) { const sm = m.clone(); sm.map = o.material.map; sm.alphaTest = .25; o.material = sm; } else o.material = m; } else o.visible = false; });
+      const bg = scene.background, fg0 = scene.fog; scene.background = new T.Color('#000'); scene.fog = null; renderer.setRenderTarget(rt); renderer.clear(); renderer.render(scene, camera); renderer.readRenderTargetPixels(rt, 0, 0, mw, mh, px); renderer.setRenderTarget(null);
+      scene.background = bg; scene.fog = fg0; for (const [o, m, vv] of sv2) { o.material = m; o.visible = vv; } rt.dispose();
+      const flip = new Uint8Array(mw * mh * 4); for (let y = 0; y < mh; y++) flip.set(px.subarray((mh - 1 - y) * mw * 4, (mh - y) * mw * 4), y * mw * 4); return flip; };
+    const toPng = px => { const mc = document.createElement('canvas'); mc.width = mw; mc.height = mh; const mx = mc.getContext('2d'), md = mx.createImageData(mw, mh); md.data.set(px); for (let i = 3; i < md.data.length; i += 4) md.data[i] = 255; mx.putImageData(md, 0, 0); return mc.toDataURL('image/png'); };
+    const masksPx = mpass(o => o.name === 'giantEye' ? mG : isG(o) && o.isMesh ? mR : isHero(o) && o.isMesh ? mB : isWord(o) && o.isMesh ? mW : o.isMesh && !o.material?.transparent && !under(o, ['sky', 'skyDome']) ? mK : null);
+    let clear = Infinity; { const rc = new T.Raycaster(), ms = []; scene.traverse(o => { if (o.isMesh && o.visible && !o.isInstancedMesh && !under(o, ['sky', 'skyDome']) && !isWord(o)) ms.push(o); });
       for (const dv of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) { rc.set(pos, new T.Vector3(...dv)); rc.far = 50; const h = rc.intersectObjects(ms, false)[0]; if (h) clear = Math.min(clear, h.distance); } }
-    out.shot = {png, masks: mc.toDataURL('image/png'), kind: sh.kind, cam: {pos: pos.toArray().map(n => +n.toFixed(2)), tgt: tgt.toArray().map(n => +n.toFixed(2)), fov: +fov.toFixed(2)}, W: SW, H: SH,
-      eyes: eyeW.map(pr), eyeWorldY: +eyeMid.y.toFixed(1), plazaY: 0, heroH: +heroH.toFixed(2), eyesHeroHeights: +(eyeMid.y / heroH).toFixed(2), heroBox: [pr(heroBox.min), pr(heroBox.max)], clearance: clear === Infinity ? null : +clear.toFixed(2)}; }
+    const res = {png, masks: toPng(masksPx), kind: sh.kind, cam: {pos: pos.toArray().map(n => +n.toFixed(2)), tgt: tgt.toArray().map(n => +n.toFixed(2)), fov: +fov.toFixed(2)}, W: SW, H: SH,
+      heroToC: +Math.hypot(heroR.position.x - cam.x, heroR.position.z - cam.z).toFixed(1), camCY: +cam.y.toFixed(1), heroY: +heroBox.min.y.toFixed(1), eyes: eyeW.map(pr), eyeWorldY: +eyeMid.y.toFixed(1), plazaY: 0, heroH: +heroH.toFixed(2), eyesHeroHeights: +(eyeMid.y / heroH).toFixed(2), heroBox: [pr(heroBox.min), pr(heroBox.max)], clearance: clear === Infinity ? null : +clear.toFixed(2), name: sh.name ?? null};
+    { const d = new T.Vector3(...pos.toArray()).sub(eyeMid).normalize(); res.camPitch = +(Math.asin(-d.y) * 180 / Math.PI).toFixed(1); }
+    if (sh.faceGuard) {   // the Giant's face box (eyes + mouth marks, padded) in the 390 mask: Giant-alone silhouette vs visible Giant; anything else in front = occluder
+      const mk = PL.poseMarks(v, face, v.expr ?? 'neutral'), fp = [...eyeW.map(pr), ...['mouth', 'browShadow', 'mouthCorner'].flatMap(k => (mk[k] ?? []).map(q => pr(G.localToWorld(new T.Vector3(...q)))))].map(([x, y]) => [x * mw / SW, y * mh / SH]);
+      const xs = fp.map(p => p[0]), ys = fp.map(p => p[1]), bw = Math.max(...xs) - Math.min(...xs), bh = Math.max(...ys) - Math.min(...ys), fb = [Math.min(...xs) - bw * .25, Math.min(...ys) - bh * .35, Math.max(...xs) + bw * .25, Math.max(...ys)].map(Math.round);   // the face = brow to mouth (no padding below the mouth: the beard is not the face)
+      const alone = mpass(o => isG(o) && (o.isMesh) ? mW : null), all = mpass(o => isG(o) ? (o.isMesh ? mW : null) : o.isMesh && !under(o, ['sky', 'skyDome']) ? mK : o.isSprite ? sK : o.isLine ? lK : o.isPoints ? pK : null);
+      let gs = 0, occ = 0; for (let y = Math.max(0, fb[1]); y < Math.min(mh, fb[3]); y++) for (let x = Math.max(0, fb[0]); x < Math.min(mw, fb[2]); x++) { const i = (y * mw + x) * 4; if (alone[i] > 127) { gs++; if (all[i] < 127) occ++; } }
+      const om = new Uint8Array(mw * mh * 4); for (let i = 0; i < mw * mh; i++) { om[i * 4] = alone[i * 4] > 127 ? 90 : 0; om[i * 4 + 1] = alone[i * 4] > 127 && all[i * 4] < 127 ? 255 : 0; }
+      res.face = {box390: fb, giantPx: gs, occludedPx: occ, occluded: +(occ / Math.max(1, gs)).toFixed(4), mask: toPng(om)}; }
+    { const hh = new T.Vector3(heroR.position.x, heroBox.max.y - heroH * .2, heroR.position.z), Mh = PL.headMatrix(v.headRot), fl = new T.Vector3(Mh[0][2], Mh[1][2], Mh[2][2]).normalize();
+      const fw = fl.clone().transformDirection(G.matrixWorld), toH = hh.clone().sub(eyeMid).normalize(), eL = G.worldToLocal(eyeMid.clone()), hL = G.worldToLocal(hh.clone()), dl = hL.clone().sub(eL);
+      res.gaze = {deg: +(fw.angleTo(toH) * 180 / Math.PI).toFixed(1), aimHeadRot: {pitch: +(Math.atan2(-dl.y, Math.hypot(dl.x, dl.z)) * 180 / Math.PI).toFixed(1), yaw: +(Math.atan2(dl.x, dl.z) * 180 / Math.PI).toFixed(1)}}; }
+    if (word) {   // letter masks at 390: visible (depth-tested) + flat (the letters alone); cap height px, facing angle
+      const vis = mpass(o => isWord(o) && o.isMesh ? mW : o.isMesh && !o.material?.transparent && !under(o, ['sky', 'skyDome']) ? mK : null), flat = mpass(o => isWord(o) && o.isMesh ? mW : null);
+      const capPx = word.letters.map(L => { const a = pr(L.localToWorld(new T.Vector3(0, -word.cap / 2, 0))), b = pr(L.localToWorld(new T.Vector3(0, word.cap / 2, 0))); return +(Math.hypot(b[0] - a[0], b[1] - a[1]) * mw / SW).toFixed(1); });
+      const nW = new T.Vector3(0, 0, 1).applyQuaternion(word.group.getWorldQuaternion(new T.Quaternion())), toC = pos.clone().sub(word.group.getWorldPosition(new T.Vector3())).normalize();
+      res.word = {vis: toPng(vis), flat: toPng(flat), capPx390: capPx, faceDeg: +(nW.angleTo(toC) * 180 / Math.PI).toFixed(1), it: itS};
+      word.group.removeFromParent(); }
+    out.shots.push(res); }
+    out.shot = out.shots[0]; }
   if (want.keep) {   // opt-in (B3 FROST LETTERS look-dev): keep the built Giant in the scene; window.__giantKeep = {G, mouth (world), restore()}
     const mo = G.localToWorld(new T.Vector3(...PL.poseMouth(v, face))); window.__giantKeep = {G, S, mouth: mo.toArray(), eyes: eyes.map(e => e.getWorldPosition(new T.Vector3()).toArray()), surf, eyeM, gainC: ev.gainC ?? 1, tint: ev.tint, gain: ev.gain,
       restore() { if (surf) surf.dispose(); G.removeFromParent(); for (const [o, vv] of hidden) o.visible = vv; faceL.forEach(l => l.visible = true); for (const [o, y] of ridgeS) o.scale.y = y; }};

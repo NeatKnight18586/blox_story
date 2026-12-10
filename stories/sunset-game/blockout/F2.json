@@ -324,48 +324,48 @@
    "brow": {
     "da": [
      0,
-     0.01,
+     0.015,
      0
     ]
    },
    "cheek": {
     "dc": [
      0,
-     0.02,
+     0.03,
      0
     ]
    },
    "moustache": {
     "db": [
      0,
-     0.025,
+     0.0375,
      0
     ]
    },
    "mouth": {
     "dr": [
      0,
-     0.0075,
+     0.01,
      0
     ]
    },
    "lidLow": {
     "dc": [
-     0,
-     0.0285,
-     0.022
+     0.0,
+     0.0418,
+     0.03227
     ],
     "dr": [
-     0.004,
-     0,
-     0.006
+     0.00587,
+     0.0,
+     0.0088
     ],
-    "note": "15 % of the VISIBLE eye from the close-up camera (the socket floor already hides the lowest rim)"
+    "note": "POLISH 2: x 22/15 of the round-1 15 % rise"
    },
    "_marks": {
     "mouthCorner": [
      0,
-     0.025,
+     0.0375,
      0
     ]
    },
@@ -377,7 +377,12 @@
     ],
     "gain": 1.0
    },
-   "_spec": "POLISH brief: cheeks +.02 up; mouth corners +.025; mouth opens .015; lower lids rise 15 %; brow inner +.01; glow gold #FFC86B, 1.0"
+   "_spec": "POLISH 2 (owner D2, KIND x1.5): cheeks +.03 up; mouth corners +.0375; mouth opens .02; lower lids rise 22 %; brow inner +.015; glow gold #FFC86B, 1.0; mouth interior warm dark",
+   "_mouthIn": {
+    "color": "#3b2420",
+    "near": 0.006,
+    "note": "POLISH 2 (D2): the open mouth interior = warm dark, no ice / icicles inside"
+   }
   },
   "kindSoft": {
    "brow": {
@@ -515,6 +520,65 @@
      0
     ]
    }
+  },
+  "kind_r1": {
+   "brow": {
+    "da": [
+     0,
+     0.01,
+     0
+    ]
+   },
+   "cheek": {
+    "dc": [
+     0,
+     0.02,
+     0
+    ]
+   },
+   "moustache": {
+    "db": [
+     0,
+     0.025,
+     0
+    ]
+   },
+   "mouth": {
+    "dr": [
+     0,
+     0.0075,
+     0
+    ]
+   },
+   "lidLow": {
+    "dc": [
+     0,
+     0.0285,
+     0.022
+    ],
+    "dr": [
+     0.004,
+     0,
+     0.006
+    ],
+    "note": "15 % of the VISIBLE eye from the close-up camera (the socket floor already hides the lowest rim)"
+   },
+   "_marks": {
+    "mouthCorner": [
+     0,
+     0.025,
+     0
+    ]
+   },
+   "_glow": {
+    "tint": [
+     1.27,
+     0.735,
+     0.187
+    ],
+    "gain": 1.0
+   },
+   "_spec": "POLISH brief: cheeks +.02 up; mouth corners +.025; mouth opens .015; lower lids rise 15 %; brow inner +.01; glow gold #FFC86B, 1.0"
   }
  },
  "marksNote": "mouthCorner = the moustache tip (outer end b): the readable mouth corner at giant scale; moves with the moustache db deltas"

@@ -1,6 +1,6 @@
 {
- "id": "CHEST_TAP",
- "name": "CHEST_TAP (row 47)",
+ "id": "chest_tap_prev",
+ "name": "CHEST_TAP (row 47) — retired by owner D4 (POLISH 2), data kept",
  "read": "upright, the Giant's right hand's knuckles on its chest centre, kind-to-neutral face",
  "units": "every size below is a ratio of the shoulder width S (S in studs). Local frame: x = screen right, y = up from the Giant's ground, z = toward camera C. parts.mass = the shoulder mass (guard: skull top 0.10-0.20 S below its top)",
  "S": 380,
@@ -434,7 +434,7 @@
    -0.1
   ]
  },
- "preset": true,
+ "preset": false,
  "shot": {
   "kind": "plaza",
   "lat": 0,

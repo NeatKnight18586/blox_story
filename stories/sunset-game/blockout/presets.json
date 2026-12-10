@@ -11,7 +11,7 @@
   "LEAN_DOWN": {
    "file": "LEAN_DOWN.json",
    "expr": "neutral",
-   "read": "upper body bent 32° forward over the ridge about the hips, head pitched 24° down at the plaza, screen-left hand on the ridge",
+   "read": "upper body bent 32° forward over the ridge about the hips, head aimed at the hero, screen-left hand on the ridge",
    "camera": "shoulder",
    "birds": false
   },
@@ -22,11 +22,12 @@
    "camera": "plaza",
    "birds": false
   },
-  "CHEST_TAP": {
-   "file": "CHEST_TAP.json",
-   "expr": "kindSoft",
-   "read": "upright, the Giant's right hand's knuckles on its chest centre, kind-to-neutral face",
+  "IT_MARK": {
+   "file": "IT_MARK.json",
+   "expr": "tired",
+   "read": "TIRED_HUNCH body, head raised to level, TIRED face; frost letters IT form on the beard front and hold, glowing",
    "camera": "plaza",
+   "timeline": "itMark({at}) + itMarkAt(ev, t), parts/frostletters.js: grow 0.4 s from 0.6 + overshoot, then hold",
    "birds": false
   },
   "KNEEL_SMILE": {
@@ -40,7 +41,7 @@
  "expressions": {
   "neutral": "F2 as locked, glow 1.0 pale blue",
   "tired": "POLISH brief: brow inner +.03 / outer -.02; upper lids cover 45 % of each eye; mouth corners -.015; head pitch down 8; glow .7 colder blue",
-  "kind": "POLISH brief: cheeks +.02 up; mouth corners +.025; mouth opens .015; lower lids rise 15 %; brow inner +.01; glow gold #FFC86B, 1.0",
+  "kind": "POLISH 2 (owner D2, KIND x1.5): cheeks +.03 up; mouth corners +.0375; mouth opens .02; lower lids rise 22 %; brow inner +.015; glow gold #FFC86B, 1.0; mouth interior warm dark",
   "kindSoft": "KIND-to-NEUTRAL: every kind delta x .5; glow stays neutral blue (gold is kept for the payoff)"
  }
 }

@@ -21,7 +21,8 @@ try {
   await page.waitForFunction(() => window.__episode, null, {timeout: 900000});
   for (const [ci, core] of CANDS.entries()) for (const [id, kind] of JOBS) {
     const v = J(id), want = {C: kind === 'C', close: kind === 'close', closePost: true, eyeMaskC: true, eyeCore: core, closeCam: arg('--close-cam', null)};
-    const r = await page.evaluate(build, {v: prep(v), face: J(v.face), want}).catch(e => { throw Error(id + ': ' + e.message + '\n' + errs.join('\n')); });
+    const face = J(v.face), bm = core?._brow; if (bm) for (const b of face.blobs) if (b.n === 'brow') for (const k of ['a', 'b']) b[k] = [b[k][0], b[k][1] + bm[1], b[k][2] + bm[0]];   // look-dev: brow overhang test {_brow: [dz, dy]}
+    const r = await page.evaluate(build, {v: prep(v), face, want}).catch(e => { throw Error(id + ': ' + e.message + '\n' + errs.join('\n')); });
     const tag = `c${ci}-${id}`;
     if (want.C) { save(`${tag}-C.png`, r.png.C); save(`${tag}-E.png`, r.png.E); save(`${tag}.masks.png`, r.masks.png); r.masks.png = `${tag}.masks.png`; writeFileSync(`${OUT}/${tag}.masks.json`, JSON.stringify(r.masks)); }
     if (want.close) { save(`${tag}-close.png`, r.close.png); save(`${tag}-close.eyes.png`, r.close.eyes); }

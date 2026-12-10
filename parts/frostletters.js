@@ -103,6 +103,19 @@ export function debrisAt(ev, geo, i, k, t, D, {flake = false} = {}) {
   return {pos, size, alpha: fade, rot: (hash(k, 7, seed) - .5) * 8 * a + k};
 }
 
+// POLISH 2 (owner D4) "IT" MARK: the word forms ON the Giant's chest / beard front (no flight). itMark({at}) = the timeline a Brief anchors
+// to the VO word *It*: grow [at, at + grow] (scale from0 → 1 with the kit's overshootEase, glow ramps in as the frost packs), then hold.
+// itMarkAt(ev, t) → {on, u, scale, glow, phase}; pure in t.
+export function itMark({at, word = 'IT', style = 'L3', grow = .4, from = .6, fps = 60} = {}) {
+  if (!Number.isFinite(at)) throw Error('itMark: at required');
+  return {kind: 'itMark', word, style, at, grow: [at, at + grow], hold: at + grow, from, fps, frames: {start: Math.round(at * fps), formed: Math.round((at + grow) * fps)}};
+}
+export function itMarkAt(ev, t) {
+  if (t < ev.at) return {on: false, u: 0, scale: 0, glow: 0, phase: 'before'};
+  const u = clamp01((t - ev.at) / (ev.grow[1] - ev.grow[0]));
+  return {on: true, u: +u.toFixed(4), scale: +(ev.from + (1 - ev.from) * overshootEase(u)).toFixed(4), glow: +(u * u * (3 - 2 * u)).toFixed(4), phase: u < 1 ? 'grow' : 'hold'};
+}
+
 // ---------------------------------------------------------------------------------------------- three (page)
 export async function preloadFrost(base) {
   const D = await (await fetch(new URL('parts/frostletters.json', base))).json();

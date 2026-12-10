@@ -37,10 +37,15 @@ export async function applySurface({E, scene, camera, G, v, face, blobs, SDF, gr
   for (const b of blobs.filter(b => b.n.startsWith('brow') && b.c)) { const r = Array.isArray(b.r) ? b.r : [b.r, b.r, b.r]; zones.push({c: [b.c[0], b.c[1] - r[1] * .25, b.c[2] + r[2] * .55], r: Z.brow ?? .028}); }
   const stoneAt = p => { let w = 0; for (const z of zones) { const d = Math.hypot(p.x - z.c[0], p.y - z.c[1], p.z - z.c[2]); w = Math.max(w, 1 - sstep(z.r * .45, z.r, d)); } return w; };
   const beardRe = /^(beard|moustache)/, q = new T.Vector3();
+  // POLISH 2 (owner D2) opt-in by expression data (F2.expr[expr]._mouthIn {color, near}): the open mouth's carved wall is a warm dark
+  // (no ice, no icicles inside); expressions without it (neutral = the hook) build exactly as before
+  const MI0 = face.expr?.[v.expr ?? 'neutral']?._mouthIn, mouthB = blobs.find(b => b.n === 'mouth'), MI = MI0 && mouthB ? {near: .006, ...MI0} : null; info.mouthIn = !!MI;
   for (const m of body) {
     const n = m.geometry.attributes.position.count, cnt = m === coarse || m === headM ? m.count : n, a = new Float32Array(n * 2);
     for (let i = 0; i < cnt; i++) { localOf(m, i, q); a[i * 2] = m.name === 'horn' ? 0 : stoneAt(q); if (m === headM || m === coarse) a[i * 2 + 1] = beardRe.test(SDF.nearestBlob(blobs, q.x, q.y, q.z)) ? 1 : 0; }
     m.geometry.setAttribute('aSf', new T.BufferAttribute(a, 2)); m.userData.sfStone = true;
+    if (MI) { const mi = new Float32Array(n); if (m === headM) for (let i = 0; i < cnt; i++) { localOf(m, i, q); mi[i] = 1 - sstep(MI.near * .4, MI.near, SDF.sdBlob(q.x, q.y, q.z, mouthB)); if (mi[i] > .5) a[i * 2 + 1] = 0; }
+      m.geometry.setAttribute('aMi', new T.BufferAttribute(mi, 1)); }
   }
   info.zones = zones.length;
 
@@ -51,7 +56,7 @@ export async function applySurface({E, scene, camera, G, v, face, blobs, SDF, gr
     sfIce: {value: new T.Color(SK.ice)}, sfIceR: {value: SK.iceRough}, sfBeardOn: {value: steps.has('beard') ? 1 : 0}, sfMask: {value: 0},
     sfThick: {value: SK.thick ?? 0}, sfSF: {value: SK.snowFrom ?? .28}, sfST: {value: SK.snowTo ?? .52},
     // POLISH step 4 (opt-in P.detail): fine frost through roughness + normal only (no colour / value change); 0 = off
-    sfDetN: {value: P.detail?.normal ?? 0}, sfDetR: {value: P.detail?.rough ?? 0}, sfDetF: {value: P.detail?.freq ?? 12}};
+    sfMouthC: {value: new T.Color(MI?.color ?? '#000')}, sfDetN: {value: P.detail?.normal ?? 0}, sfDetR: {value: P.detail?.rough ?? 0}, sfDetF: {value: P.detail?.freq ?? 12}};
   // skin DROPPED from the ladder (greyBase): the same material in grey mode = the grey-ref look (grey #8a8f99, rough .9, no snow / stone /
   // frost / sparkle / bump, no fog), so the later steps (ice beard zone, horns, FX) still sit on one mesh
   const greyBase = !steps.has('skin'); info.base = greyBase ? 'grey' : 'skin';
@@ -62,13 +67,13 @@ export async function applySurface({E, scene, camera, G, v, face, blobs, SDF, gr
   const gsCompile = skin.onBeforeCompile; skin.userData.uniforms2 = U2;
   skin.onBeforeCompile = (sh, r) => { gsCompile(sh, r); Object.assign(sh.uniforms, U2);
     const rp = (s, a, b) => { if (!s.includes(a)) throw Error('surface shader: missing ' + a.slice(0, 50)); return s.replace(a, b); };
-    sh.vertexShader = 'attribute vec2 aSf; varying vec2 vSf; uniform mat4 sfLocal; uniform float sfThick; uniform float sfSF; uniform float sfST;\n' + rp(rp(rp(sh.vertexShader,
-      'gsWN = normalize(mat3(modelMatrix) * objectNormal); gsON = normal;', 'gsWN = normalize(transpose(inverse(mat3(modelMatrix))) * objectNormal); gsON = normalize(transpose(inverse(mat3(sfLocal * modelMatrix))) * objectNormal); vSf = aSf;'),
+    sh.vertexShader = (MI ? 'attribute float aMi; varying float vMi;\n#define SF_MI\n' : '') + 'attribute vec2 aSf; varying vec2 vSf; uniform mat4 sfLocal; uniform float sfThick; uniform float sfSF; uniform float sfST;\n' + rp(rp(rp(sh.vertexShader,
+      'gsWN = normalize(mat3(modelMatrix) * objectNormal); gsON = normal;', 'gsWN = normalize(transpose(inverse(mat3(modelMatrix))) * objectNormal); gsON = normalize(transpose(inverse(mat3(sfLocal * modelMatrix))) * objectNormal); vSf = aSf;' + (MI ? ' vMi = aMi;' : '')),
       'gsP = position * gsScale;', 'gsP = (sfLocal * modelMatrix * vec4(position, 1.)).xyz * gsScale;'),
       '#include <project_vertex>', `{ mat3 L = mat3(sfLocal * modelMatrix); vec3 nl = normalize(transpose(inverse(L)) * objectNormal); float up = smoothstep(sfSF, sfST, gsWN.y) * (1. - aSf.y);
         transformed += inverse(L) * nl * sfThick * up; }   // packed-snow coat thickness (local S units) on up-facing skin
 #include <project_vertex>`);
-    let f = 'uniform float sfDetN; uniform float sfDetR; uniform float sfDetF; uniform vec3 sfSkin; uniform float sfSkinR; uniform float sfFrost; uniform float sfSpark; uniform vec3 sfIce; uniform float sfIceR; uniform float sfBeardOn; uniform float sfMask; uniform float sfGreyBase; varying vec2 vSf; float sfStoneG; float sfBeardG;\n' + sh.fragmentShader;
+    let f = (MI ? 'varying float vMi; uniform vec3 sfMouthC;\n' : '') + 'uniform float sfDetN; uniform float sfDetR; uniform float sfDetF; uniform vec3 sfSkin; uniform float sfSkinR; uniform float sfFrost; uniform float sfSpark; uniform vec3 sfIce; uniform float sfIceR; uniform float sfBeardOn; uniform float sfMask; uniform float sfGreyBase; varying vec2 vSf; float sfStoneG; float sfBeardG;\n' + sh.fragmentShader;
     f = rp(f, 'diffuseColor.rgb *= mix(rockC, snowC, gsSnowM);', `float sfB = sfBeardOn * vSf.y; sfBeardG = sfB;
   float sfN = gsF(gsP * 2.7 + 5.3);
   sfStoneG = smoothstep(.4, .7, vSf.x + (sfN - .5) * .5) * (1. - smoothstep(.2, .55, gsSnowM)) * (1. - sfB);
@@ -78,7 +83,7 @@ export async function applySurface({E, scene, camera, G, v, face, blobs, SDF, gr
   iceC = mix(iceC, vec3(.86, .93, 1.), smoothstep(.6, .82, gsF(gsP * 6. + 3.)) * .55);   // frost patches
   sfStoneG *= 1. - sfGreyBase; vec3 bodyC = mix(mix(mix(skinC, rockC, sfStoneG), vec3(1.), sfGreyBase), iceC / max(vec3(.05), diffuse), sfB);   // diffuse = the material colour (grey in grey mode): the ice is absolute
   gsSnowM *= 1. - .7 * sfB;
-  diffuseColor.rgb *= mix(bodyC, snowC, gsSnowM);`);
+  diffuseColor.rgb *= mix(bodyC, snowC, gsSnowM);` + (MI ? ' diffuseColor.rgb = mix(diffuseColor.rgb, sfMouthC, vMi);' : ''));
     f = rp(f, '* gsBumpK * (1. - .75 * gsSnowM)', '* gsBumpK * (1. - .75 * gsSnowM) * mix(.18, 1., sfStoneG)');
     f = f.replace(/(float roughnessFactor = [^\n]*;)/, '$1\n  roughnessFactor = mix(roughnessFactor, mix(sfSkinR, sfIceR, sfBeardG), (1. - sfStoneG) * (1. - gsSnowM));');
     if (P.detail) {   // frost grain height (two octaves of value noise on the local position, so it sticks to the body); beard / ice excluded
@@ -90,7 +95,7 @@ export async function applySurface({E, scene, camera, G, v, face, blobs, SDF, gr
     totalEmissiveRadiance += sfB * vec3(.16, .3, .42) * (.35 + .65 * pow(1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.), 2.)); }`);   // ice: a cold inner glow strongest at grazing angles (fake translucency)
     f = rp(f, '#include <dithering_fragment>', '#include <dithering_fragment>\n  if (sfMask > .5) gl_FragColor = vec4(vec3(step(.5, sfStoneG)), 1.);');
     sh.fragmentShader = f; };
-  skin.customProgramCacheKey = () => 'giantSurfaceSkin|' + fxK + '|' + greyBase + '|' + !!P.detail; if (!greyBase) fogK(skin, fxK);
+  skin.customProgramCacheKey = () => 'giantSurfaceSkin|' + fxK + '|' + greyBase + '|' + !!P.detail + '|' + !!MI; if (!greyBase) fogK(skin, fxK);
   for (const m of skinMeshes) m.material = skin;
 
   // ---- S2 BEARD ICICLES: the beard surface itself made of clustered tapered icicle strands lying along it, tips down (mixed lengths); the
@@ -108,6 +113,7 @@ export async function applySurface({E, scene, camera, G, v, face, blobs, SDF, gr
         g.translate(0, L / 2, 0);   // base at the origin, tip at +y
         const tg = down.clone().addScaledVector(bn, -down.dot(bn)).normalize().addScaledVector(bn, .12 + R() * .1).normalize();   // along the surface, tipped slightly off it
         g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), tg)); g.translate(bp.x - bn.x * r0 * .6, bp.y - bn.y * r0 * .6, bp.z - bn.z * r0 * .6); geos.push(g); } }
+    if (MI) { const keep = geos.filter(g => { g.computeBoundingSphere(); const c = g.boundingSphere.center; return SDF.sdBlob(c.x, c.y, c.z, mouthB) > g.boundingSphere.radius + MI.near; }); info.iciclesInMouth = geos.length - keep.length; geos.length = 0; geos.push(...keep); }   // D2: none inside the open mouth (same layout otherwise)
     for (const g of geos) { const m = new T.Mesh(g, iceM); m.name = 'giantIcicle'; G.add(m); }
     info.icicles = geos.length;
   }

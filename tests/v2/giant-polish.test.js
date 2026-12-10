@@ -13,6 +13,13 @@ assert.deepEqual(holdAt(v, 0), v); const h = holdAt(v, 1.7); assert.notDeepEqual
 assert.ok(Math.abs(holdAt(v, 7.3 * 5.1 * 10).head.c[1] - v.head.c[1]) < 1e-6, 'sway is periodic (pure in t)');
 assert.equal(segDist([0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0]), 1);
 const P = JSON.parse(readFileSync('stories/sunset-game/blockout/presets.json', 'utf8'));
-assert.deepEqual(Object.keys(P.poses), ['HOOK_POWER', 'LEAN_DOWN', 'TIRED_HUNCH', 'CHEST_TAP', 'KNEEL_SMILE']);
+assert.deepEqual(Object.keys(P.poses), ['HOOK_POWER', 'LEAN_DOWN', 'TIRED_HUNCH', 'IT_MARK', 'KNEEL_SMILE']);   // POLISH 2: CHEST_TAP retired (chest_tap_prev.json kept)
+assert.equal(J('chest_tap_prev').preset, false);
 for (const k of Object.keys(P.poses)) { const p = J(k); assert.ok(p.hold, k + ' hold'); assert.equal(p.surface.steps.includes('birds'), k === 'HOOK_POWER', k + ' birds'); }
+// POLISH 2: the IT mark timeline (pure in t): before = off, starts at .6, overshoots, formed = 1 at at + .4, then holds
+const {itMark, itMarkAt} = await import('../../parts/frostletters.js');
+const it = itMark({at: 3}); assert.deepEqual(it.grow, [3, 3.4]); assert.equal(itMarkAt(it, 2.99).on, false); assert.equal(itMarkAt(it, 3).scale, .6);
+assert.ok(Math.max(...[3.1, 3.15, 3.2, 3.25].map(t => itMarkAt(it, t).scale)) > 1, 'overshoot'); assert.equal(itMarkAt(it, 3.4).scale, 1); assert.equal(itMarkAt(it, 9).phase, 'hold');
+assert.deepEqual(itMarkAt(it, 3.2), itMarkAt(it, 3.2)); assert.throws(() => itMark({}));
+const im = J('IT_MARK'); assert.equal(im.itMark.word, 'IT'); assert.equal(im.itMark.style, 'L3'); assert.equal(im.headRot.pitch, 0); assert.equal(im.expr, 'tired');
 console.log('giant-polish: ok');

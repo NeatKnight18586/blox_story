@@ -1,7 +1,7 @@
 {
  "id": "LEAN_DOWN",
  "name": "LEAN_DOWN (row 44 two-shot)",
- "read": "upper body bent 32° forward over the ridge about the hips, head pitched 24° down at the plaza, screen-left hand on the ridge",
+ "read": "upper body bent 32° forward over the ridge about the hips, head aimed at the hero, screen-left hand on the ridge",
  "units": "every size below is a ratio of the shoulder width S (S in studs). Local frame: x = screen right, y = up from the Giant's ground, z = toward camera C. parts.mass = the shoulder mass (guard: skull top 0.10-0.20 S below its top)",
  "S": 380,
  "place": {
@@ -455,6 +455,18 @@
  },
  "preset": true,
  "shot": {
+  "name": "C70r+2",
+  "kind": "shoulder",
+  "fov": 50,
+  "eyesY": 0.27,
+  "headAt": 0.8,
+  "faceGuard": true,
+  "alongC": true,
+  "backFrac": 0.7,
+  "side": 1.4,
+  "up": 2
+ },
+ "shot_r1": {
   "kind": "shoulder",
   "back": 5.5,
   "side": 0.9,
