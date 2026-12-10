@@ -170,3 +170,8 @@ After the hook: store6 port decision + C-NEW (Opus), then the approved NEW KITs,
 - ROW 3: the camera rises to WHITE/GOLD tier height (not Rain) and looks AWAY from W1, out over the fields (W1 a speck at the frame edge or out of frame); W1 stays where it is; keep the near-stalk contrast gate and the town ≤ .06 gate. The decks below must read as FLOATING (a soft shadow under them, haze between them and the ground), not as snow on the ground.
 - Farm: split rows 1–2 and row 3 into separate shards (row-3 variants take ~3 min each; the last run hit the 60-min job timeout).
 
+## HOOK PREVIS 2 DECISIONS (Mark, 2026-12-11)
+- FACE GATE (row 2 and all later hero CUs in this episode): calibrate to the real hero. Measure the approved red-bear-beanie hero (same hat + hair, Face Pack, frontal CU, the same gate code); the pass line = that frontal value minus a small documented margin. The gate stays ON; record the reference value + margin in hook-shots.json and the report.
+- ROW 2 POSE: a real HUG: the body pressed to the stem, facing it; both arms wrapped forward around it; the head turned back over the shoulder toward the camera, scared face. The camera SIDE-ON (profile hug + face), a bit lower, so the ground shows just below the leaf. The placement stays pinned (stem2-big).
+- ROW 3: build on R3c (Gold height): a big GAP in the deck right below/ahead of the camera so you look down at GREEN fields far below; haze grows toward the horizon only (the near ground keeps colour); no ghost stem shapes through the cloud.
+
