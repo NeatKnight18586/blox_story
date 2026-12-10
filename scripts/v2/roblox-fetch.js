@@ -10,6 +10,10 @@
 //   --discover : public catalog / toolbox search for candidate hairs + props → <cache>/candidates.json (the farm; never committed)
 //   --candidates: also fetch + digest the discovered candidates (for the curation sheet)
 //   --ships    : SHIP-1b, only the manifest `ships` (the 3 fleet models) → <cache>/items/<id>.json
+//   --towns-discover : HOOK-WORLD (THE LAST FLOOR, W-TOWN): toolbox search for free town / village MODELS (manifest `townDiscover.keywords`), details
+//                (name, creator, free / public-domain flags), digest each UNTOUCHED (same digestModel as the ships) + numbers (size, parts, ground,
+//                decal / text / script counts) → <cache>/towns.json + the report (ids, names, numbers only; no geometry, no pixels)
+//   --towns    : only the manifest `towns` (the picked Roots town candidates) → <cache>/items/<id>.json
 import {readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import * as zlib from 'node:zlib';
@@ -19,6 +23,7 @@ import {parseMesh, lodIndices} from '../../third_party/blockrig/mesh.js';
 import {parseRbxm, findInstance, assetId, describeAccessory} from '../../third_party/blockrig/rbxm.js';
 import {decodeCsgMesh, meshBounds} from '../../third_party/blockrig/csg.js';
 import {brickColorHex} from '../../third_party/blockrig/brickcolor.js';
+import {measureTown} from '../../parts/townkit.js';
 
 const argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; }, flag = k => argv.includes(k);
 const MANIFEST = arg('--manifest', 'data/roblox.json'), CACHE = arg('--cache', 'assets/roblox'), TSE = arg('--tse', null), REPORT = arg('--report', null);
@@ -186,6 +191,36 @@ async function discover(M) {
   return out;
 }
 
+// ---- HOOK-WORLD town discovery (farm; public toolbox search + economy details, key route for the files) -------------------------------------
+const TEXTY = /^(Decal|Texture|SurfaceGui|BillboardGui|ScreenGui|TextLabel|TextButton|TextBox|ImageLabel|SurfaceAppearance)$/, SCRIPTY = /^(Script|LocalScript|ModuleScript)$/;
+async function townDetails(id) { const r = await getJson(`https://economy.roblox.com/v2/assets/${id}/details`); const j = r.j;
+  return j ? {name: j.Name, creator: j.Creator?.Name, creatorType: j.Creator?.CreatorType, creatorId: j.Creator?.CreatorTargetId ?? j.Creator?.Id, verified: !!j.Creator?.HasVerifiedBadge, type: j.AssetTypeId,
+    publicDomain: !!j.IsPublicDomain, forSale: !!j.IsForSale, price: j.PriceInRobux ?? null, desc: (j.Description ?? '').replace(/\s+/g, ' ').slice(0, 160), created: j.Created, updated: j.Updated} : {http: r.http}; }
+async function discoverTowns(M) {
+  const D = M.townDiscover ?? {}, kws = D.keywords ?? ['village', 'medieval village', 'town', 'small town', 'farm village', 'village houses', 'market town', 'cottages'], per = D.perKeyword ?? 8, cap = D.max ?? 32;
+  const ids = [], tries = [], t0 = Date.now();
+  for (const kw of kws) { const r = await getJson(`https://apis.roblox.com/toolbox-service/v1/marketplace/10?keyword=${encodeURIComponent(kw)}&limit=${per}`); tries.push({kw, http: r.http, n: r.j?.data?.length ?? 0});
+    for (const d of (r.j?.data ?? []).slice(0, per)) if (!ids.find(x => x.id === d.id)) ids.push({id: d.id, keyword: kw}); await sleep(400); }
+  const out = [];
+  for (const c of ids.slice(0, cap)) {
+    if (Date.now() - t0 > (D.minutes ?? 22) * 60000) { out.push({...c, skipped: 'time budget'}); continue; }
+    await sleep(350); const det = await townDetails(c.id), row = {...c, ...det};
+    if (det.type !== 10) { out.push({...row, ok: false, why: 'not a model (type ' + det.type + ')'}); continue; }
+    const b = await getAsset(c.id, {why: 'town candidate'}); if (!b) { out.push({...row, ok: false, why: 'not downloadable'}); continue; }
+    if (b.length > (D.maxBytes ?? 30e6)) { out.push({...row, ok: false, why: 'too big (' + b.length + ' B)'}); continue; }
+    const k = kindOf(b); let roots; try { roots = parseRbxm(k === 'rbxmx' ? Buffer.from(b).toString('utf8') : b, {zstd}); } catch (e) { out.push({...row, ok: false, why: 'parse ' + e.message}); continue; }
+    const cls = {}, names = []; const walk = l => l.forEach(x => { cls[x.className] = (cls[x.className] ?? 0) + 1; if (x.props.Name) names.push(String(x.props.Name)); walk(x.children); }); walk(roots);
+    const texty = Object.entries(cls).filter(([n]) => TEXTY.test(n)).reduce((a, [, v]) => a + v, 0), scripts = Object.entries(cls).filter(([n]) => SCRIPTY.test(n)).reduce((a, [, v]) => a + v, 0);
+    const brandy = names.filter(n => /roblox|logo|brand|™|®/i.test(n)).slice(0, 6);
+    let d = existsSync(join(CACHE, 'items', `${c.id}.json`)) ? JSON.parse(readFileSync(join(CACHE, 'items', `${c.id}.json`), 'utf8')) : null;
+    if (!d) { d = await digest(c.id, {kind: 'prop', name: det.name}); if (d.ok) writeFileSync(join(CACHE, 'items', `${c.id}.json`), JSON.stringify(d)); }
+    const m = d.ok ? measureTown(d) : null;
+    out.push({...row, ok: !!d.ok, why: d.ok ? null : d.why, bytes: b.length, tris: d.tris ?? null, unionBoxes: d.unionBoxes ?? 0, parts: m?.parts ?? null, size: m?.size?.map(v => +v.toFixed(1)) ?? null,
+      ground: m ? +m.ground.toFixed(2) : null, baseplate: m?.baseplate ?? null, texty, scripts, brandy, classes: Object.fromEntries(Object.entries(cls).sort((a, b) => b[1] - a[1]).slice(0, 10))});
+    console.log('town', c.id, JSON.stringify(out.at(-1)).slice(0, 300));
+  }
+  return {tries, candidates: out};
+}
 
 // ---- D11 FACE PACK (owner 2026-12-03): AltiWyre's Face Pack = the face set of everyone. Fetch the asset by key, list what it holds (face parts
 // or whole faces, how many), follow every Decal / Texture / image reference into tex/<id>.<ext> (cache only, D6) and write
@@ -235,8 +270,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   if (flag('--facepack')) { report.facepack = await facepack(M); const f = report.facepack; console.log('facepack', f.id, f.ok ? `${f.kind} ${f.bytes} B, ${f.items} image refs, ${f.fetched} fetched, sizes ${f.sizes.join(' ')}, classes ${JSON.stringify(f.classes)}` : 'NO ' + f.why); mkdirSync('review/faces', {recursive: true}); { const {tree, list, ...rest} = f; writeFileSync('review/faces/facepack.json', JSON.stringify(rest, null, 1)); writeFileSync('review/faces/facepack-tree.json', JSON.stringify({tree, list})); } }
   if (flag('--discover')) { report.discover = await discover(M); writeFileSync(join(CACHE, 'candidates.json'), JSON.stringify(report.discover, null, 1)); console.log('discover', report.discover.hair.length, 'hairs', report.discover.prop.length, 'props', JSON.stringify(report.discover.tries)); }
+  if (flag('--towns-discover')) { report.towns = await discoverTowns(M); writeFileSync(join(CACHE, 'towns.json'), JSON.stringify(report.towns, null, 1)); console.log('towns', report.towns.candidates.filter(c => c.ok).length, 'digested of', report.towns.candidates.length, JSON.stringify(report.towns.tries)); }
   // SHIP-1b `--ships`: only the fleet ships (manifest `ships`, Creator Store models by key; the farm job `fleet`), nothing else is fetched or re-digested
-  const want = flag('--ships') ? (M.ships ?? []).map(x => ({...x, kind: 'prop'})) : [...M.hair.map(h => ({...h, kind: 'hair'})), ...M.props.map(p => ({...p, kind: 'prop'})), ...M.animations.ids.map(a => ({...a, kind: 'animation'}))];
+  const want = flag('--towns-discover') ? [] : flag('--towns') ? (M.towns ?? []).map(x => ({...x, kind: 'prop'})) : flag('--ships') ? (M.ships ?? []).map(x => ({...x, kind: 'prop'})) : [...M.hair.map(h => ({...h, kind: 'hair'})), ...M.props.map(p => ({...p, kind: 'prop'})), ...M.animations.ids.map(a => ({...a, kind: 'animation'}))];
   if (flag('--candidates') && existsSync(join(CACHE, 'candidates.json'))) { const C = JSON.parse(readFileSync(join(CACHE, 'candidates.json'), 'utf8')); const have = new Set(want.map(w => w.id));
     for (const h of C.hair) if (!have.has(h.id)) want.push({...h, kind: 'hair', candidate: true}); for (const p of C.prop) if (!have.has(p.id)) want.push({...p, kind: 'prop', candidate: true}); }
   if (flag('--discover')) for (const w of want) if (w.kind === 'prop' && !w.creator && !w.candidate) { await sleep(350); const d = await details(w.id); if (d.creator) Object.assign(w, {creator: d.creator, storeName: d.name}); }

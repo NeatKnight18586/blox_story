@@ -809,5 +809,22 @@
    "source": "store",
    "use": true
   }
- ]
+ ],
+ "townDiscover": {
+  "_doc": "HOOK-WORLD (THE LAST FLOOR, W-TOWN): toolbox search words for free Creator Store town / village MODELS (roblox-fetch --towns-discover); candidates are digested UNTOUCHED and judged on review/last-floor/towns-discover-N.png before any is picked into `towns`",
+  "keywords": [
+   "village",
+   "medieval village",
+   "town",
+   "small town",
+   "farm village",
+   "village houses",
+   "market town",
+   "cottages"
+  ],
+  "perKeyword": 8,
+  "max": 32,
+  "minutes": 22,
+  "maxBytes": 30000000
+ }
 }
