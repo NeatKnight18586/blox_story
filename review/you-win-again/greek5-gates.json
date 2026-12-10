@@ -1,0 +1,939 @@
+{
+ "tiles": {
+  "AG1": {
+   "gate": {
+    "pass": true,
+    "rule": {
+     "min": 0.08,
+     "union": [
+      "hero",
+      "crowd",
+      "banner",
+      "prop"
+     ],
+     "unocc": [
+      "hero"
+     ],
+     "hide": [],
+     "need": [
+      "banner"
+     ]
+    },
+    "covered": 0.135,
+    "unoccluded": {
+     "hero": 0.933
+    },
+    "clearance": 46.27,
+    "pixels": {
+     "hero": 554,
+     "crowd": 1695,
+     "banner": 549,
+     "prop": 709,
+     "agora": 94844,
+     "house": 325,
+     "bed": 22,
+     "sign": 284,
+     "other": 395
+    }
+   },
+   "cam": {
+    "label": "az-20 el32",
+    "pos": [
+     -17.55,
+     32.42,
+     40.73
+    ],
+    "target": [
+     -2,
+     4,
+     -2
+    ],
+    "fov": 42,
+    "sunAngle": 135
+   },
+   "states": null,
+   "look": [
+    {
+     "luma": 0.4943,
+     "rms_contrast": 0.1469,
+     "tonal_range": 0.4941,
+     "colourfulness": 45.4538,
+     "saturation": 0.2796,
+     "detail": 1806.6903
+    }
+   ],
+   "lookInBand": [
+    false
+   ],
+   "sec": 4
+  },
+  "AG2": {
+   "gate": {
+    "pass": true,
+    "rule": {
+     "min": 0.25,
+     "union": [
+      "teacher",
+      "hero",
+      "kid"
+     ],
+     "unocc": [
+      "teacher",
+      "hero"
+     ],
+     "hide": [],
+     "need": []
+    },
+    "covered": 0.2508,
+    "unoccluded": {
+     "teacher": 0.901,
+     "hero": 0.999
+    },
+    "clearance": 10.05,
+    "pixels": {
+     "hero": 6631,
+     "teacher": 5267,
+     "kid": 5424,
+     "banner": 4321,
+     "agora": 106532,
+     "house": 28,
+     "bed": 202,
+     "sign": 67,
+     "other": 18
+    }
+   },
+   "cam": {
+    "label": "az-15 el20",
+    "pos": [
+     -22.4,
+     9.75,
+     13.8
+    ],
+    "target": [
+     -17.6,
+     3,
+     -4.12
+    ],
+    "fov": 34,
+    "sunAngle": 130
+   },
+   "states": null,
+   "look": [
+    {
+     "luma": 0.4787,
+     "rms_contrast": 0.1342,
+     "tonal_range": 0.3961,
+     "colourfulness": 33.5519,
+     "saturation": 0.1982,
+     "detail": 1049.0542
+    }
+   ],
+   "lookInBand": [
+    false
+   ],
+   "sec": 7
+  },
+  "AG3": {
+   "gate": {
+    "pass": false,
+    "rule": {
+     "min": 0.25,
+     "union": [
+      "hero",
+      "prop"
+     ],
+     "unocc": [
+      "hero",
+      "prop"
+     ],
+     "hide": [],
+     "need": []
+    },
+    "covered": 0.463,
+    "unoccluded": {
+     "hero": 1,
+     "prop": 0.521
+    },
+    "clearance": null,
+    "pixels": {
+     "hero": 19023,
+     "prop": 8396,
+     "agora": 87591,
+     "house": 465,
+     "sign": 104,
+     "other": 506
+    }
+   },
+   "cam": {
+    "label": "az0 el4",
+    "pos": [
+     15.3,
+     3.97,
+     17.05
+    ],
+    "target": [
+     15.3,
+     3,
+     3.17
+    ],
+    "fov": 36,
+    "sunAngle": 115
+   },
+   "states": null,
+   "look": [
+    {
+     "luma": 0.5458,
+     "rms_contrast": 0.1898,
+     "tonal_range": 0.5843,
+     "colourfulness": 37.9039,
+     "saturation": 0.2285,
+     "detail": 2304.4796
+    }
+   ],
+   "lookInBand": [
+    true
+   ],
+   "sec": 21
+  },
+  "HO4": {
+   "gate": {
+    "pass": true,
+    "rule": {
+     "min": 0.25,
+     "union": [
+      "mom",
+      "mae",
+      "table",
+      "plate"
+     ],
+     "unocc": [
+      "mom",
+      "mae"
+     ],
+     "hide": [],
+     "need": [
+      "plate"
+     ]
+    },
+    "covered": 0.2873,
+    "unoccluded": {
+     "mom": 0.946,
+     "mae": 0.9
+    },
+    "clearance": 11.95,
+    "pixels": {
+     "mae": 6814,
+     "mom": 11680,
+     "plate": 171,
+     "table": 815,
+     "house": 70372,
+     "bed": 5904,
+     "stageset": 13,
+     "other": 1166
+    }
+   },
+   "cam": {
+    "label": "dine dx-1 z15",
+    "pos": [
+     -4.7,
+     6.4,
+     15
+    ],
+    "target": [
+     -3.7,
+     3.1,
+     -1.4
+    ],
+    "fov": 40,
+    "sunAngle": 100
+   },
+   "states": null,
+   "look": [
+    {
+     "luma": 0.6246,
+     "rms_contrast": 0.1327,
+     "tonal_range": 0.3725,
+     "colourfulness": 28.9929,
+     "saturation": 0.1632,
+     "detail": 976.0776
+    }
+   ],
+   "lookInBand": [
+    false
+   ],
+   "sec": 3
+  },
+  "HO5": {
+   "gate": {
+    "pass": false,
+    "rule": {
+     "min": 0.25,
+     "union": [
+      "mae",
+      "hero"
+     ],
+     "unocc": [
+      "mae",
+      "hero"
+     ],
+     "hide": [],
+     "need": []
+    },
+    "covered": 0.2463,
+    "unoccluded": {
+     "mae": 0.948,
+     "hero": 0.937
+    },
+    "clearance": null,
+    "pixels": {
+     "hero": 6211,
+     "mae": 7327,
+     "medusa": 8,
+     "table": 107,
+     "mirrorface": 1072,
+     "agora": 19,
+     "house": 92383,
+     "bed": 11812,
+     "sign": 12,
+     "other": 1016
+    }
+   },
+   "cam": {
+    "label": "az0 el6",
+    "pos": [
+     4.25,
+     4.61,
+     13.01
+    ],
+    "target": [
+     4.25,
+     3.15,
+     -0.9
+    ],
+    "fov": 36,
+    "sunAngle": 115
+   },
+   "states": null,
+   "look": [
+    {
+     "luma": 0.5823,
+     "rms_contrast": 0.1418,
+     "tonal_range": 0.4431,
+     "colourfulness": 27.5639,
+     "saturation": 0.1701,
+     "detail": 1207.7984
+    }
+   ],
+   "lookInBand": [
+    false
+   ],
+   "sec": 7
+  },
+  "HO6": {
+   "gate": {
+    "pass": false,
+    "rule": {
+     "min": 0.25,
+     "union": [
+      "mae",
+      "hero",
+      "pet"
+     ],
+     "unocc": [
+      "mae",
+      "hero"
+     ],
+     "hide": [],
+     "need": []
+    },
+    "covered": 0.2423,
+    "unoccluded": {
+     "mae": 0.938,
+     "hero": 0.935
+    },
+    "clearance": null,
+    "pixels": {
+     "hero": 6099,
+     "mae": 7119,
+     "pet": 29,
+     "medusa": 11,
+     "table": 138,
+     "mirrorface": 1076,
+     "agora": 19,
+     "house": 91004,
+     "bed": 11575,
+     "sign": 32,
+     "other": 950
+    }
+   },
+   "cam": {
+    "label": "az0 el6",
+    "pos": [
+     4.29,
+     4.66,
+     13.14
+    ],
+    "target": [
+     4.29,
+     3.15,
+     -1.28
+    ],
+    "fov": 36,
+    "sunAngle": 115
+   },
+   "states": null,
+   "look": [
+    {
+     "luma": 0.4417,
+     "rms_contrast": 0.1798,
+     "tonal_range": 0.5843,
+     "colourfulness": 27.9909,
+     "saturation": 0.198,
+     "detail": 1379.2964
+    }
+   ],
+   "lookInBand": [
+    false
+   ],
+   "sec": 7
+  },
+  "HO7": {
+   "gate": {
+    "pass": true,
+    "rule": {
+     "min": 0.25,
+     "union": [
+      "mae",
+      "mirrorface"
+     ],
+     "unocc": [
+      "mae",
+      "mirrorface"
+     ],
+     "hide": [],
+     "need": [
+      "mirrorface"
+     ]
+    },
+    "covered": 0.6305,
+    "unoccluded": {
+     "mae": 0.986,
+     "mirrorface": 0.934
+    },
+    "clearance": 2.93,
+    "pixels": {
+     "mae": 43425,
+     "medusa": 1,
+     "plate": 113,
+     "table": 1395,
+     "mirrorface": 6765,
+     "house": 43119,
+     "bed": 2958,
+     "stageset": 7,
+     "other": 5314
+    }
+   },
+   "cam": {
+    "label": "mirror cam 5,3.5 fov34",
+    "pos": [
+     5,
+     4.2,
+     3.5
+    ],
+    "target": [
+     1.3,
+     3.5,
+     -3.3
+    ],
+    "fov": 34,
+    "sunAngle": 180
+   },
+   "states": null,
+   "look": [
+    {
+     "luma": 0.5839,
+     "rms_contrast": 0.1662,
+     "tonal_range": 0.502,
+     "colourfulness": 35.3202,
+     "saturation": 0.1981,
+     "detail": 993.6707
+    }
+   ],
+   "lookInBand": [
+    false
+   ],
+   "sec": 1
+  },
+  "TH8": {
+   "gate": {
+    "pass": true,
+    "rule": {
+     "min": 0.2,
+     "union": [
+      "sundial"
+     ],
+     "unocc": [
+      "sundial"
+     ],
+     "hide": [],
+     "need": []
+    },
+    "covered": 0.3575,
+    "unoccluded": {
+     "sundial": 1
+    },
+    "clearance": 10.18,
+    "pixels": {
+     "sundial": 30973,
+     "agora": 20,
+     "house": 348,
+     "stageset": 8751,
+     "other": 89074
+    }
+   },
+   "cam": {
+    "label": "topdown h11.5",
+    "pos": [
+     -9,
+     11.5,
+     -8.22
+    ],
+    "target": [
+     -9,
+     0.42,
+     -8.2
+    ],
+    "fov": 34,
+    "sunAngle": 180
+   },
+   "states": [
+    {
+     "t": 0,
+     "line": 0,
+     "angleDeg": -38,
+     "tip": [
+      -10.3237,
+      0.42,
+      -6.5058
+     ]
+    },
+    {
+     "t": 30,
+     "line": 1,
+     "angleDeg": 0,
+     "tip": [
+      -9,
+      0.42,
+      -6.05
+     ]
+    },
+    {
+     "t": 60,
+     "line": 2,
+     "angleDeg": 38,
+     "tip": [
+      -7.6763,
+      0.42,
+      -6.5058
+     ]
+    }
+   ],
+   "look": [
+    {
+     "luma": 0.4925,
+     "rms_contrast": 0.1333,
+     "tonal_range": 0.4118,
+     "colourfulness": 28.2579,
+     "saturation": 0.2604,
+     "detail": 853.2523
+    },
+    {
+     "luma": 0.4925,
+     "rms_contrast": 0.1333,
+     "tonal_range": 0.4118,
+     "colourfulness": 28.2478,
+     "saturation": 0.2605,
+     "detail": 846.1274
+    },
+    {
+     "luma": 0.4925,
+     "rms_contrast": 0.1332,
+     "tonal_range": 0.4118,
+     "colourfulness": 28.2683,
+     "saturation": 0.2604,
+     "detail": 845.339
+    }
+   ],
+   "lookInBand": [
+    false,
+    false,
+    false
+   ],
+   "sec": 7
+  },
+  "TH9": {
+   "gate": {
+    "pass": true,
+    "rule": {
+     "min": 0.25,
+     "union": [
+      "kidpair",
+      "medusa"
+     ],
+     "unocc": [
+      "kidpair",
+      "medusa"
+     ],
+     "hide": [],
+     "need": []
+    },
+    "covered": 0.2967,
+    "unoccluded": {
+     "kidpair": 0.999,
+     "medusa": 1
+    },
+    "clearance": 11.75,
+    "pixels": {
+     "kidpair": 3759,
+     "medusa": 15705,
+     "sundial": 12,
+     "agora": 6,
+     "house": 261,
+     "stageset": 70767,
+     "other": 21825
+    }
+   },
+   "cam": {
+    "label": "az-25 el6",
+    "pos": [
+     -11.94,
+     11.77,
+     6.1
+    ],
+    "target": [
+     -1.82,
+     9.25,
+     -15.6
+    ],
+    "fov": 40,
+    "sunAngle": 140
+   },
+   "states": [
+    {
+     "face": "neutral"
+    },
+    {
+     "face": "sad_soft",
+     "gate": true
+    }
+   ],
+   "look": [
+    {
+     "luma": 0.5213,
+     "rms_contrast": 0.1637,
+     "tonal_range": 0.5804,
+     "colourfulness": 31.9596,
+     "saturation": 0.2275,
+     "detail": 1046.9024
+    },
+    {
+     "luma": 0.5213,
+     "rms_contrast": 0.1637,
+     "tonal_range": 0.5804,
+     "colourfulness": 31.9597,
+     "saturation": 0.2275,
+     "detail": 1047.5515
+    }
+   ],
+   "lookInBand": [
+    false,
+    false
+   ],
+   "sec": 5
+  },
+  "PET": {
+   "gate": {
+    "pass": false,
+    "rule": {
+     "min": 0.25,
+     "union": [
+      "pet"
+     ],
+     "unocc": [
+      "pet"
+     ],
+     "hide": [],
+     "need": []
+    },
+    "covered": 0.3467,
+    "unoccluded": {
+     "pet": 0.994
+    },
+    "clearance": 1.25,
+    "pixels": {
+     "pet": 20266,
+     "agora": 66,
+     "house": 66358,
+     "bed": 26550,
+     "other": 7534
+    }
+   },
+   "cam": {
+    "label": "pet az-90 el40",
+    "pos": [
+     1.5,
+     7.31,
+     -3.05
+    ],
+    "target": [
+     6,
+     3.53,
+     -3.05
+    ],
+    "fov": 30,
+    "sunAngle": 180
+   },
+   "states": [
+    {
+     "eyes": "open"
+    },
+    {
+     "eyes": "closed"
+    }
+   ],
+   "look": [
+    {
+     "luma": 0.4965,
+     "rms_contrast": 0.1179,
+     "tonal_range": 0.3451,
+     "colourfulness": 37.5477,
+     "saturation": 0.254,
+     "detail": 781.8769
+    },
+    {
+     "luma": 0.4952,
+     "rms_contrast": 0.1142,
+     "tonal_range": 0.3373,
+     "colourfulness": 37.7006,
+     "saturation": 0.2573,
+     "detail": 669.7812
+    }
+   ],
+   "lookInBand": [
+    false,
+    false
+   ],
+   "sec": 4
+  },
+  "TH11": {
+   "gate": {
+    "pass": true,
+    "rule": {
+     "min": 0.25,
+     "union": [
+      "crowd"
+     ],
+     "unocc": [
+      "crowd"
+     ],
+     "hide": [],
+     "need": []
+    },
+    "covered": 0.5185,
+    "unoccluded": {
+     "crowd": 0.997
+    },
+    "clearance": 2.4,
+    "pixels": {
+     "crowd": 35309,
+     "other": 41328
+    }
+   },
+   "cam": {
+    "label": "crowd ty14 fov58 tx0",
+    "pos": [
+     0,
+     5.4,
+     -13.7
+    ],
+    "target": [
+     0,
+     14,
+     42
+    ],
+    "fov": 58,
+    "sunAngle": 100
+   },
+   "states": null,
+   "look": [
+    {
+     "luma": 0.5493,
+     "rms_contrast": 0.1808,
+     "tonal_range": 0.5688,
+     "colourfulness": 34.1711,
+     "saturation": 0.2218,
+     "detail": 1567.6858
+    }
+   ],
+   "lookInBand": [
+    true
+   ],
+   "sec": 5
+  }
+ },
+ "fails": [
+  "3 AG BUS STOP: gate FAIL cov 0.463 unocc {'hero': 1, 'prop': 0.521} clear None px {'hero': 19023, 'prop': 8396, 'agora': 87591, 'house': 465, 'sign': 104, 'other': 506}",
+  "5 HO BEDROOM day: gate FAIL cov 0.2463 unocc {'mae': 0.948, 'hero': 0.937} clear None px {'hero': 6211, 'mae': 7327, 'medusa': 8, 'table': 107, 'mirrorface': 1072, 'agora': 19, 'house': 92383, 'bed': 11812, 'sign': 12, 'other': 1016}",
+  "6 HO BEDROOM night: gate FAIL cov 0.2423 unocc {'mae': 0.938, 'hero': 0.935} clear None px {'hero': 6099, 'mae': 7119, 'pet': 29, 'medusa': 11, 'table': 138, 'mirrorface': 1076, 'agora': 19, 'house': 91004, 'bed': 11575, 'sign': 32, 'other': 950}",
+  "10 PET blink: gate FAIL cov 0.3467 unocc {'pet': 0.994} clear 1.25 px {'pet': 20266, 'agora': 66, 'house': 66358, 'bed': 26550, 'other': 7534}"
+ ],
+ "build": {
+  "materials": {
+   "stone": "white_sandstone_blocks_02",
+   "marble": "marble_01",
+   "earth": "dry_ground_01",
+   "ground": "G2 grass_ground",
+   "wood": "wood_table_worn"
+  },
+  "agora": {
+   "tris": 4424
+  },
+  "house": {
+   "tris": 3075
+  },
+  "temple": {
+   "id": 2858677739,
+   "size": [
+    40.7,
+    14,
+    30.9
+   ]
+  },
+  "templeNote": null,
+  "crowd": {
+   "n": 300,
+   "variants": 10,
+   "kids": 4,
+   "youngShare": 0.62,
+   "bushy": 0,
+   "tris": 1682508
+  },
+  "medusa": {
+   "size": [
+    8.38,
+    12.5,
+    4.39
+   ]
+  },
+  "pet": {
+   "size": [
+    1.95,
+    1.96,
+    2.3
+   ],
+   "ax": "z",
+   "dir": -1,
+   "len": 2.3,
+   "head": [
+    0.08,
+    0.43,
+    -0.83
+   ],
+   "r": 0.2
+  },
+  "cypress": {
+   "id": "procedural column card (slim, pointed)",
+   "n": 14
+  },
+  "cypressTheatre": 103,
+  "store": {
+   "used": [
+    {
+     "id": 11889362267,
+     "role": "chariot G122",
+     "size": [
+      4.55,
+      4.1,
+      9.52
+     ]
+    },
+    {
+     "id": 633342608,
+     "role": "house G19",
+     "size": [
+      16.41,
+      7.5,
+      16.7
+     ]
+    },
+    {
+     "id": 73534949077766,
+     "role": "amphora G61",
+     "size": [
+      1.74,
+      2.3,
+      1.22
+     ]
+    },
+    {
+     "id": 73534949077766,
+     "role": "amphora G61",
+     "size": [
+      1.74,
+      2.3,
+      1.22
+     ]
+    },
+    {
+     "id": 73534949077766,
+     "role": "amphora G61",
+     "size": [
+      1.74,
+      2.3,
+      1.22
+     ]
+    },
+    {
+     "id": 99168734403554,
+     "role": "hand mirror G174",
+     "size": [
+      0.65,
+      0.15,
+      1.5
+     ]
+    }
+   ],
+   "missing": []
+  },
+  "tris": 3340974,
+  "errors": []
+ },
+ "info": {
+  "env": {
+   "key": "H1",
+   "id": "lonely_road_afternoon_puresky",
+   "name": "Lonely Road Afternoon (Pure Sky)",
+   "file": "lonely_road_afternoon_puresky_1k.hdr",
+   "w": 1024,
+   "h": 512,
+   "sunU": 0.6,
+   "sunEl": 32,
+   "exposure": 1.12,
+   "hdriSunEl": 9,
+   "sunColor": "#ffd9b4"
+  },
+  "sun": {
+   "phiDeg": 54,
+   "el": 32,
+   "color": "#ffd9b4",
+   "psiDeg": 119
+  },
+  "exposure": 1.12,
+  "errors": [],
+  "pack": {
+   "loaded": 18,
+   "missing": 0,
+   "error": null
+  }
+ }
+}

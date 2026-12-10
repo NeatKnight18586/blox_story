@@ -1,0 +1,63 @@
+facepack 6557969904 rbxm 64341 B, 670 image refs, 669 fetched, sizes 420x420 1000x1000 810x810 1024x1024 800x800 512x512 115x115, classes {"Model":3,"Folder":35,"Part":881,"Decal":798,"SurfaceGui":55,"TextBox":55,"SpecialMesh":1,"Attachment":19,"Weld":6,"Motor6D":6,"Snap":2,"Humanoid":1,"HumanoidDescription":1,"BodyPartDescription":6,"MeshPart":1,"Shirt":1,"Pants":1,"Camera":1}
+PASS asset_loaded hero 7 parts
+items 85 / 85 ok; routes {"key":905,"none":1,"undefined":1}
+greek2 #1 2209826477 OK  Medusa and snake (OWNER) | R6 parts 14 | store6 (r6genuine) | scripts stripped {"Animator":1}
+greek2 #2 10791189799 OK  Medusa (G38 backup) | R6 parts 29 | store6 (r6genuine) | scripts stripped {"LocalScript":1,"StringValue":8,"Animation":9,"NumberValue":3,"PointLight":1,"Script":1,"Animator":1}
+greek2 #3 2683482724 OK  Zeus (OWNER = G90) | R6 parts 8 | store6 (r6genuine) | scripts stripped {}
+greek2 #4 112493464 OK  Perseus (OWNER, marble statue) | R6 parts 10 | store6 (r6genuine) | scripts stripped {"Script":11,"Fire":2}
+greek2 #5 303180922 OK  Minotaur (OWNER) | none parts 232 | roblox prop digest AS-IS | scripts stripped {"Script":0}
+greek2 #6 126535057692291 OK  Cyclops (OWNER) | none parts 1 | roblox prop digest AS-IS | scripts stripped {"Script":0}
+greek2 #7 823024702 OK  Townsfolk G247 (+ Hermes body) | R6 parts 10 | store6 (r6genuine) | scripts stripped {"Script":3,"LocalScript":2,"StringValue":8,"Animation":9,"NumberValue":2,"Sound":9,"Animator":1}
+greek2 #8 1058144111 OK  Townsfolk G206 | R6 parts 7 | store6 (r6genuine) | scripts stripped {"Script":1,"Fire":6}
+greek2 #9 77566837 OK  Townsfolk G245 | R6 parts 6 | store6 (r6genuine) | scripts stripped {"Script":3}
+greek2 #10 109290430228255 OK  Pet snake G278 | none parts 50 | roblox prop digest AS-IS | scripts stripped {"Script":3}
+greek2 #11 100153507472972 OK  Pet snake G292 | none parts 52 | roblox prop digest AS-IS | scripts stripped {"Script":3}
+greek2 #12 4001679610 OK  Set G353 Greek Temple | none parts 32348 | roblox prop digest AS-IS | scripts stripped {"Script":0}
+greek2 #13 81006639697888 FAIL Set G343 Colosseum | - parts - | - | scripts stripped {} - not downloadable ({"id":81006639697888,"why":"greek2 model","route":"none","keyHttp":200,"error":"[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customE)
+greek2 #14 2858677739 OK  Set G346 Athenian Temple | none parts 1879 | roblox prop digest AS-IS | scripts stripped {"Script":6}
+greek2 #H 11453532 OK  Winged Helmet (G118) | - parts - | catalog accessory digest | scripts stripped {}
+FAIL asset_loaded greek2, missing: set 81006639697888 (not downloadable ({"id":81006639697888,"why":"greek2 model","route":"none","keyHttp":200,"error":"[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customE))
+items 85 / 85 ok; routes {"key":92,"none":2,"undefined":1}
+greek3 #1 1058144111 OK  Townsfolk G206 (Medusa + Mom body, dress templates) | R6 parts 7 | store6 (r6genuine) | scripts stripped {"Script":1,"Fire":6}
+greek3 #2 77566837 OK  Townsfolk G245 | R6 parts 6 | store6 (r6genuine) | scripts stripped {"Script":3}
+greek3 #3 823024702 OK  Townsfolk G247 (long hair + headband) | R6 parts 10 | store6 (r6genuine) | scripts stripped {"Script":3,"LocalScript":2,"StringValue":8,"Animation":9,"NumberValue":2,"Sound":9,"Animator":1}
+greek3 #4 2683482724 OK  Zeus (OWNER = G90) | R6 parts 8 | store6 (r6genuine) | scripts stripped {}
+greek3 #5 303180922 OK  Minotaur (OWNER) | none parts 232 | roblox prop digest AS-IS | scripts stripped {"Script":0}
+greek3 #6 100153507472972 OK  Pet snake G292 | none parts 52 | roblox prop digest AS-IS | scripts stripped {"Script":3}
+greek3 #7 633342608 OK  Greek House G19 (agora facade) | none parts 624 | roblox prop digest AS-IS | scripts stripped {"Script":0}
+greek3 #8 11889362267 OK  Updated Chariot G122 (cart + 2 horses) | R6 parts 93 | roblox prop digest AS-IS | scripts stripped {"Script":4}
+greek3 #9 104880663352388 OK  Chariot G121 (Roman cart, spare) | none parts 58 | roblox prop digest AS-IS | scripts stripped {"Script":3}
+greek3 #10 99168734403554 OK  Hand mirror G174 | none parts 45 | roblox prop digest AS-IS | scripts stripped {"Script":3}
+greek3 #11 73534949077766 OK  Amphora G61 | none parts 98 | roblox prop digest AS-IS | scripts stripped {"Script":3}
+greek3 #a1 12476783909 OK  Medusa Snake Wig (G2, owner pick) | - parts - | catalog accessory digest | scripts stripped {}
+greek3 #a4 126795757748952 OK  Greek Mythology God Hair White (G73) | - parts - | catalog accessory digest | scripts stripped {}
+greek3 #a6 74764038491083 OK  Gold Laurel Wreath (G190) | - parts - | catalog accessory digest | scripts stripped {}
+greek3 #a7 118243975317446 OK  Silver Laurel Wreath (G191) | - parts - | catalog accessory digest | scripts stripped {}
+greek3 #a8 71044758701924 OK  Laurel Wreath Leaves in White with Pearls (G194) | - parts - | catalog accessory digest | scripts stripped {}
+greek3 #a9 85499110609748 OK  Laurel Wreath Leaves with Pearls (G195) | - parts - | catalog accessory digest | scripts stripped {}
+PASS asset_loaded greek2 17 items
+items 85 / 85 ok; routes {"key":70}
+(the greek2 list carries the known non-downloadable Colosseum set #13, a red fetch; GREEK-5 needs the hero + MA OA MED2 T1-T6 PET + the G346 temple: hard-checked below)
+greek2 entries: 7 actors, 4 props, 3 sets, hermes ok; not ok: 81006639697888
+greek3 MED1 OK  Medusa 1x
+greek3 MED2 OK  Medusa 2.5x
+greek3 MA OK  Mae M-A sky blue, brown updo
+greek3 MB OK  Mae M-B teal, white long hair
+greek3 MC OK  Mae M-C lilac, brown updo + pearl wreath
+greek3 OA OK  Mom-A cream dress (G206 templates), white bushy hair
+greek3 OB OK  Mom-B warm taupe tunic, brown updo
+greek3 ZEUS OK  Zeus 2683482724 (control)
+greek3 MINO OK  Minotaur 303180922 (axe off)
+greek3 PET OK  Pet snake G292 (cat size)
+greek3 T1 OK  Townsfolk T1
+greek3 T2 OK  Townsfolk T2
+greek3 T3 OK  Townsfolk T3
+greek3 T4 OK  Townsfolk T4
+greek3 T5 OK  Townsfolk T5
+greek3 T6 OK  Townsfolk T6
+greek3 entries: 16/16 ok; not ok: none
+greek5 cast OK
+G346 temple OK
+{"H1": "lonely_road_afternoon_puresky", "H2": "kloppenheim_06_puresky", "H3": "belfast_sunset_puresky", "grass": "dry_mud_field_001", "wood": "wood_table_worn"}
+ranked {"hdriRanked": [["lonely_road_afternoon_puresky", 8.0], ["kloppenheim_06_puresky", 7.85], ["belfast_sunset_puresky", 7.81]], "grassRanked": [["dry_mud_field_001", 6.3], ["brown_mud_leaves_01", 4.87], ["forrest_ground_01", 4.76], ["thatch_roof_angled", 4.35], ["burned_ground_01", 4.32]], "woodRanked": [["wood_table_worn", 8.81], ["planks_brown_10", 8.59], ["yellow_plaster_02", 8.04], ["rough_wood", 6.68], ["dark_wood", 6.68]]}
+GREEK5 CC0 {'H1': 'lonely_road_afternoon_puresky', 'H2': 'kloppenheim_06_puresky', 'H3': 'belfast_sunset_puresky'} dry_mud_field_001 wood_table_worn
