@@ -65,12 +65,12 @@ TW, TH, TX, cols = 372, 662, 92, 4
 rows = (len(SET['frames']) + cols - 1) // cols; HEAD = 92
 Sh = Image.new('RGB', (cols * (TW + 6) + 6, HEAD + rows * (TH + TX + 6)), (24, 24, 28)); d = ImageDraw.Draw(Sh)
 GREEN, RED, WHITE, GOLD = (120, 235, 140), (255, 90, 90), (230, 230, 230), (255, 215, 0)
-sr = setrep or {}; sx = sr.get('items') or []
+er = setrep or {}; sr = er.get('set') or {}; sx = sr.get('items') or []
 ex = next(((R.get(f['id']) or {}).get('exposure') for f in SET['frames'] if (R.get(f['id']) or {}).get('exposure')), None) or {}
-bt = sr.get('built') or {}; hd = sr.get('hidden') or {}; wd = sr.get('wood') or {}; cp = sr.get('clip') or {}
+bt = sr.get('built') or {}; hd = sr.get('hidden') or {}; wd = sr.get('wood') or {}; cp = er.get('clip') or {}
 d.text((6, 4), 'BUILT DECK SET %s x %s studs, floor y %s at hull z %s; built: %s; real hero geometry hidden in its bounds: %s tris in %s meshes + %s deck items' % (SET['size'][0], SET['size'][1], sr.get('floorY'), sr.get('z0'), ', '.join('%s %s' % (k, v) for k, v in bt.items() if v), hd.get('tris'), hd.get('meshes'), hd.get('dressing')), fill=WHITE, font=FS)
-d.text((6, 20), 'wood: deck = %s | flat = %s | neighbour flat %s studs across the gap | actors: %s' % (wd.get('deck'), wd.get('flat'), sr.get('gap'), ', '.join('%s (%s,%s)' % (k, v['x'], v['z']) for k, v in (sr.get('marks') or {}).items())), fill=WHITE, font=FS)
-d.text((6, 36), 'ONE EXPOSURE %s (calibration on %s to luma %s: %s); rig camera-relative key / fill / rim; clip above head: %s parts + %s deck items; sight-line fade %s parts' % (round(ex['exposure'], 3) if ex.get('exposure') else None, SET['exposure']['ref'], SET['exposure']['target'], ' -> '.join('%s=%s' % (q['exposure'], q['luma']) for q in ex.get('trace', [])), cp.get('parts'), cp.get('dressing'), (sr.get('fade') or {}).get('parts')), fill=WHITE, font=FS)
+d.text((6, 20), 'wood: deck = %s | flat = %s | neighbour flat %s studs across the gap | actors: %s' % (wd.get('deck'), wd.get('flat'), sr.get('gap'), ', '.join('%s (%s,%s)' % (k, v['x'], v['z']) for k, v in (er.get('marks') or {}).items())), fill=WHITE, font=FS)
+d.text((6, 36), 'ONE EXPOSURE %s (calibration on %s to luma %s: %s); rig camera-relative key / fill / rim; clip above head: %s parts + %s deck items; sight-line fade %s parts' % (round(ex['exposure'], 3) if ex.get('exposure') else None, SET['exposure']['ref'], SET['exposure']['target'], ' -> '.join('%s=%s' % (q['exposure'], q['luma']) for q in ex.get('trace', [])), cp.get('parts'), cp.get('dressing'), (er.get('fade') or {}).get('parts')), fill=WHITE, font=FS)
 if hard: d.text((6, 52), 'SET FAILS: ' + '; '.join(hard)[:230], fill=RED, font=FS)
 d.text((6, 68), 'frames: ' + '  '.join('%d %s %s' % (f['n'], f['id'], 'PASS' if V[f['id']]['pass'] else 'FAIL') for f in SET['frames']), fill=WHITE, font=FS)
 for i, fr in enumerate(SET['frames']):

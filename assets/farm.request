@@ -1,2 +1,3 @@
 cast deckset force
 # DECKSET v2: BUILT deck set (parts/seastage.js buildSet, stories/sea-rope/sets.json) + 7 DS frames (MED/CU/WIDE x 2 yaws dusk + MED night) + SPI-01, camera-relative rig, one calibrated exposure. 8 shards, one frame each. No golden / lock / rebaseline, STYLE_LOCK untouched.
+# rerun: join script read the enter report's nested set (fix)
