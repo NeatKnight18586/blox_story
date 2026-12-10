@@ -175,3 +175,7 @@ After the hook: store6 port decision + C-NEW (Opus), then the approved NEW KITs,
 - ROW 2 POSE: a real HUG: the body pressed to the stem, facing it; both arms wrapped forward around it; the head turned back over the shoulder toward the camera, scared face. The camera SIDE-ON (profile hug + face), a bit lower, so the ground shows just below the leaf. The placement stays pinned (stem2-big).
 - ROW 3: build on R3c (Gold height): a big GAP in the deck right below/ahead of the camera so you look down at GREEN fields far below; haze grows toward the horizon only (the near ground keeps colour); no ghost stem shapes through the cloud.
 
+## HOOK PREVIS 3 DECISIONS (Mark, 2026-12-11)
+- ROW 1 APPROVED: R1a. ROW 2 APPROVED: **R2b** (70° over the shoulder, push; face 0.774 ≥ 0.753 calibrated line). A true wrap is impossible on stem2-big at hero scale; "pressed to the bark, too scared to move" is accepted as the read.
+- ROW 3: one last row-3-only fix from R3b: find why the lastfloor3h haze removes ~2/3 of the ground colour straight down (more than its own maths predicts: likely a double application, e.g. scene fog + aerial, or haze applied in the wrong colour space), use a greener CC0 ground, remove the ghost stem silhouettes. Nothing else changes.
+
