@@ -1,0 +1,12 @@
+PASS FREF face reference: unoccluded 0.803 (with torso 0.777), off-lens 3 deg, spread 0.799-0.813; margin 0.05 -> row-2 pass line 0.753
+PASS R1a row 1 W static 
+PASS ROW 1 DRONE_WIDE (W) passing: R1a 
+FAIL R2a row 2 CU static face
+PASS R2b row 2 CU push 
+PASS R2c row 2 CU drift 
+PASS ROW 2 CLOSE (CU) passing: R2b,R2c 
+FAIL R3a row 3 W rise groundColour
+FAIL R3b row 3 W drift groundColour
+FAIL R3c row 3 W rise groundColour
+FAIL ROW 3 DRONE_WIDE (W) passing: - no variant passes
+rows passing 2 / 3; ok False
