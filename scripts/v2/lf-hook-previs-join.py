@@ -19,9 +19,25 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lookmetrics import metrics  # noqa: E402
 
 ap = argparse.ArgumentParser(); ap.add_argument('--dir', required=True); ap.add_argument('--raw', required=True); ap.add_argument('--shots', default='stories/last-floor/hook-shots.json')
-ap.add_argument('--match', default='review/last-floor/hookworld3-tiles/R1a.png'); ap.add_argument('--out', default='review/last-floor'); A = ap.parse_args(); os.makedirs(A.out, exist_ok=True)
+ap.add_argument('--match', default='review/last-floor/hookworld3-tiles/R1a.png'); ap.add_argument('--out', default='review/last-floor'); ap.add_argument('--log', default=None); A = ap.parse_args(); os.makedirs(A.out, exist_ok=True)
 V1 = {'luma': (.38, .62), 'rms_contrast': (.17, .26), 'colourfulness': (28, 60)}
-HS = json.load(open(A.shots)); RAW = json.load(open(A.raw)); TILE = {t['id']: t for t in RAW['tiles']}; STRIP = {}
+def from_log(path):   # a run cut off by the job timeout writes no raw JSON: rebuild it from the driver's log lines (the gate objects are whole; extras may be cut)
+    import re; raw = {'tiles': [], 'strips': [], 'pages': [], 'fromLog': path}; dec = json.JSONDecoder()
+    for ln in open(path):
+        m = re.match(r'^(R\d\w) gate (PASS|FAIL) (.*)', ln)
+        if m:
+            s = m.group(3); g, j = dec.raw_decode(s, s.index('"gate":') + 7); t = {'id': m.group(1), 'gate': g}
+            try: t['extra'] = dec.raw_decode(s, s.index('"extra":', j) + 8)[0]
+            except Exception: t['extra'] = {'cut': 'log line truncated'}
+            raw['tiles'].append(t); continue
+        m = re.match(r'^ (R\d\w) strip u=([\d.]+) (PASS|FAIL)(.*)', ln)
+        if m:
+            u = float(m.group(2)); u = int(u) if u in (0, 1) else u
+            try: g = json.loads(m.group(4).strip()) if m.group(3) == 'FAIL' else {'log': {'pass': True}}
+            except Exception: g = {'log': {'pass': m.group(3) == 'PASS'}}
+            raw['strips'].append({'id': m.group(1), 'u': u, 'gate': g})
+    return raw
+HS = json.load(open(A.shots)); RAW = json.load(open(A.raw)) if os.path.exists(A.raw) or not A.log else from_log(A.log); TILE = {t['id']: t for t in RAW['tiles']}; STRIP = {}
 for s in RAW['strips']: STRIP.setdefault(s['id'], {})[s['u']] = s
 SIZE = {'DRONE_WIDE': 'W', 'CLOSE': 'CU', 'GROUP': 'M', 'DETAIL': 'ECU', 'TOPDOWN': 'XW'}
 def png(k): p = os.path.join(A.dir, k + '.png'); return p if os.path.exists(p) else None
@@ -32,7 +48,7 @@ def match(a, b):
     x = np.asarray(Image.open(a).convert('RGB')).astype(int); y = np.asarray(Image.open(b).convert('RGB')).astype(int)
     if x.shape != y.shape: return {'pass': False, 'why': 'size %s vs %s' % (x.shape, y.shape)}
     d = np.abs(x - y); return {'against': b, 'maxDiff': int(d.max()), 'meanDiff': round(float(d.mean()), 4), 'over2': int((d > 2).sum()), 'pass': bool(d.max() <= 2)}
-OUT = {'plan': A.shots, 'pages': [{k: p.get(k) for k in ('rows', 'query', 'loadSeconds', 'fixtureErrors')} | {'aerial': (p.get('info') or {}).get('aerial'), 'farland': (p.get('info') or {}).get('farland'), 'leaf1': (p.get('info') or {}).get('leaf1'), 'hdri': (p.get('info') or {}).get('hdri')} for p in RAW['pages']],
+OUT = {'plan': A.shots, 'fromLog': RAW.get('fromLog'), 'pages': [{k: p.get(k) for k in ('rows', 'query', 'loadSeconds', 'fixtureErrors')} | {'aerial': (p.get('info') or {}).get('aerial'), 'farland': (p.get('info') or {}).get('farland'), 'leaf1': (p.get('info') or {}).get('leaf1'), 'hdri': (p.get('info') or {}).get('hdri')} for p in RAW['pages']],
        'errors': RAW.get('errors', [])[:12], 'variants': {}, 'rows': []}
 lines, prev = [], None
 for row in HS['rows']:
@@ -70,7 +86,7 @@ try: F = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.tt
 except Exception: F = FS = ImageFont.load_default()
 VW, VH, SW, SH, BH = 200, 356, 100, 178, 452
 S = Image.new('RGB', (1600, 34 + BH * len(HS['rows'])), (22, 22, 26)); d = ImageDraw.Draw(S)
-d.text((8, 8), 'THE LAST FLOOR - HOOK PREVIS rows 1-3: variants at the SYNC frame (large) + motion strips u 0/.5/1 (small). Dot: green = every gate PASS, red = FAIL. Times = PLACEHOLDER VO.', fill=(255, 255, 255), font=F)
+d.text((8, 8), 'THE LAST FLOOR - HOOK PREVIS rows 1-3: variants at the SYNC frame (large) + motion strips u 0/.5/1 (small). Dot: green = every gate PASS, red = FAIL. Times = PLACEHOLDER VO.' + ('  [gates rebuilt from the farm log: run cut off]' if RAW.get('fromLog') else ''), fill=(255, 255, 255), font=F)
 def put(f, x, y, w, h, badge, col):
     if f: im = Image.open(f).convert('RGB'); im.thumbnail((w, h)); S.paste(im, (x + (w - im.width) // 2, y + (h - im.height) // 2))
     else: d.rectangle([x, y, x + w, y + h], fill=(50, 50, 56)); d.text((x + 6, y + h // 2), 'NOT RENDERED', fill=(255, 90, 90), font=FS)

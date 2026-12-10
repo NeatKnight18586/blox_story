@@ -1,0 +1,13 @@
+PASS R1a row 1 W static 
+FAIL R1b row 1 W tilt hero
+FAIL R1c row 1 W push hero
+PASS ROW 1 DRONE_WIDE (W) passing: R1a 
+FAIL R2a row 2 CU static vis; kit; face; hero
+FAIL R2b row 2 CU push vis; kit; face; hero
+FAIL R2c row 2 CU drift vis; kit; face; hero
+FAIL ROW 2 CLOSE (CU) passing: - no variant passes
+FAIL R3a row 3 W rise townTiny
+FAIL R3b row 3 W drift townTiny
+FAIL R3c row 3 W rise not in the driver report (a frame on disk alone is never a pass); not rendered: frame missing; strip u=0: not rendered; strip u=0.5: not rendered; strip u=1: not rendered
+FAIL ROW 3 DRONE_WIDE (W) passing: - no variant passes
+rows passing 1 / 3; ok False
