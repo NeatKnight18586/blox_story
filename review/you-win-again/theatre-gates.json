@@ -20,24 +20,24 @@
       },
       "covered": 0.3195,
       "unoccluded": {
-       "medusa": 0.981,
+       "medusa": 1,
        "hero": 1.058
       },
       "clearance": 48.44,
       "pixels": {
-       "medusa": 51,
+       "medusa": 378,
        "hero": 91,
        "zeus": 69,
        "crowd": 16169,
        "statuesR": 76,
        "beanie": 20,
        "statuesL": 102,
-       "stageset": 4393,
+       "stageset": 4009,
        "sundial": 5,
        "other": 107553
       },
       "heightFrac": {
-       "medusa": 0.041,
+       "medusa": 0.104,
        "hero": 0.052,
        "zeus": 0.059,
        "crowd": 0.478,
@@ -66,12 +66,12 @@
       "sunAngle": 135
      },
      "look": {
-      "luma": 0.4466,
-      "rms_contrast": 0.1353,
-      "tonal_range": 0.4902,
-      "colourfulness": 27.3813,
-      "saturation": 0.2707,
-      "detail": 1498.7213
+      "luma": 0.4539,
+      "rms_contrast": 0.1274,
+      "tonal_range": 0.4549,
+      "colourfulness": 27.0756,
+      "saturation": 0.2649,
+      "detail": 1488.7059
      },
      "lookInBand": false,
      "sec": 9
@@ -91,33 +91,35 @@
        ],
        "hide": []
       },
-      "covered": 0.2297,
+      "covered": 0.2223,
       "unoccluded": {
        "medusa": 1,
-       "hero": 1.013
+       "hero": 1.017
       },
       "clearance": 48.44,
       "pixels": {
-       "medusa": 4234,
-       "hero": 6703,
-       "crowd": 29939,
-       "beanie": 60,
-       "stageset": 123225,
-       "sundial": 8,
-       "other": 105286
+       "medusa": 14467,
+       "hero": 3463,
+       "zeus": 1673,
+       "crowd": 39081,
+       "beanie": 805,
+       "stageset": 95585,
+       "sundial": 324,
+       "other": 113414
       },
       "heightFrac": {
-       "medusa": 0.133,
-       "hero": 0.172,
-       "crowd": 0.154,
-       "beanie": 0.03,
-       "stageset": 0.567,
-       "sundial": 0.012,
-       "other": 0.999
+       "medusa": 0.247,
+       "hero": 0.124,
+       "zeus": 0.137,
+       "crowd": 0.254,
+       "beanie": 0.063,
+       "stageset": 0.534,
+       "sundial": 0.055,
+       "other": 1
       }
      },
      "cam": {
-      "label": "T1 crop 785,289,189,336",
+      "label": "T1 crop 732,187,262,466",
       "pos": [
        -35.85,
        79.7,
@@ -132,19 +134,19 @@
       "psiDeg": 119,
       "sunAngle": 135,
       "crop": [
-       785,
-       289,
-       189,
-       336
+       732,
+       187,
+       262,
+       466
       ]
      },
      "look": {
-      "luma": 0.5081,
-      "rms_contrast": 0.1203,
-      "tonal_range": 0.4,
-      "colourfulness": 23.4617,
-      "saturation": 0.2318,
-      "detail": 559.7039
+      "luma": 0.4785,
+      "rms_contrast": 0.1352,
+      "tonal_range": 0.451,
+      "colourfulness": 27.2869,
+      "saturation": 0.2503,
+      "detail": 545.2277
      },
      "lookInBand": false,
      "sec": 2
@@ -164,27 +166,27 @@
         "medusa"
        ]
       },
-      "covered": 0.5963,
+      "covered": 0.6778,
       "unoccluded": {
-       "crowd": 1.008
+       "crowd": 1.016
       },
-      "clearance": 3.77,
+      "clearance": 8.96,
       "pixels": {
-       "hero": 3149,
-       "crowd": 40606,
-       "other": 38146
+       "hero": 2184,
+       "crowd": 49084,
+       "other": 36715
       },
       "heightFrac": {
-       "hero": 0.326,
-       "crowd": 0.596,
-       "other": 0.711
+       "hero": 0.211,
+       "crowd": 0.678,
+       "other": 0.73
       }
      },
      "cam": {
       "label": "eye ty12 fov62 tx12",
       "pos": [
        0,
-       6.77,
+       11.96,
        -14.6
       ],
       "target": [
@@ -197,12 +199,12 @@
       "sunAngle": 77.4
      },
      "look": {
-      "luma": 0.533,
-      "rms_contrast": 0.1727,
-      "tonal_range": 0.5765,
-      "colourfulness": 37.0435,
-      "saturation": 0.2305,
-      "detail": 1399.4302
+      "luma": 0.5349,
+      "rms_contrast": 0.1736,
+      "tonal_range": 0.5608,
+      "colourfulness": 34.9809,
+      "saturation": 0.2147,
+      "detail": 1367.479
      },
      "lookInBand": true,
      "sec": 6
@@ -231,19 +233,19 @@
       },
       "clearance": 3.3,
       "pixels": {
-       "medusa": 379,
+       "medusa": 2507,
        "hero": 793,
        "zeus": 455,
        "crowd": 38243,
        "statuesR": 411,
        "beanie": 116,
        "statuesL": 613,
-       "stageset": 21515,
+       "stageset": 19226,
        "sundial": 46,
        "other": 66114
       },
       "heightFrac": {
-       "medusa": 0.107,
+       "medusa": 0.281,
        "hero": 0.159,
        "zeus": 0.159,
        "crowd": 0.674,
@@ -272,12 +274,12 @@
       "sunAngle": 138.4
      },
      "look": {
-      "luma": 0.4931,
-      "rms_contrast": 0.1399,
-      "tonal_range": 0.5373,
-      "colourfulness": 24.2419,
-      "saturation": 0.2673,
-      "detail": 634.7713
+      "luma": 0.502,
+      "rms_contrast": 0.1306,
+      "tonal_range": 0.4549,
+      "colourfulness": 24.2643,
+      "saturation": 0.2558,
+      "detail": 678.2996
      },
      "lookInBand": false,
      "sec": 5
@@ -299,61 +301,61 @@
        ],
        "hide": []
       },
-      "covered": 0.3103,
+      "covered": 0.5335,
       "unoccluded": {
-       "hero": 1.014,
+       "hero": 1.01,
        "medusa": 1,
-       "zeus": 1.011
+       "zeus": 1.015
       },
-      "clearance": 8.77,
+      "clearance": 11.17,
       "pixels": {
-       "medusa": 2021,
-       "hero": 2063,
-       "zeus": 4496,
-       "statuesR": 1011,
-       "beanie": 2,
-       "statuesL": 313,
-       "stageset": 79324,
-       "sundial": 331,
-       "other": 35497
+       "medusa": 12507,
+       "hero": 1897,
+       "zeus": 3995,
+       "statuesR": 1156,
+       "beanie": 28,
+       "statuesL": 644,
+       "stageset": 63678,
+       "sundial": 210,
+       "other": 33517
       },
       "heightFrac": {
-       "medusa": 0.252,
-       "hero": 0.278,
-       "zeus": 0.404,
-       "statuesR": 0.111,
-       "beanie": 0.007,
+       "medusa": 0.641,
+       "hero": 0.267,
+       "zeus": 0.385,
+       "statuesR": 0.115,
+       "beanie": 0.019,
        "statuesL": 0.137,
-       "stageset": 1,
-       "sundial": 0.148,
+       "stageset": 0.904,
+       "sundial": 0.093,
        "other": 1
       }
      },
      "cam": {
       "label": "az-20 el9",
       "pos": [
-       -10.14,
-       10.64,
-       11.19
+       -10.45,
+       13.79,
+       11.96
       ],
       "target": [
        -0.65,
-       6.24,
-       -14.9
+       9.25,
+       -14.97
       ],
       "fov": 38,
       "psiDeg": 119,
       "sunAngle": 135
      },
      "look": {
-      "luma": 0.4767,
-      "rms_contrast": 0.1666,
-      "tonal_range": 0.6039,
-      "colourfulness": 26.2967,
-      "saturation": 0.2419,
-      "detail": 981.0353
+      "luma": 0.517,
+      "rms_contrast": 0.1718,
+      "tonal_range": 0.6353,
+      "colourfulness": 28.4234,
+      "saturation": 0.2253,
+      "detail": 938.0828
      },
-     "lookInBand": false,
+     "lookInBand": true,
      "sec": 5
     },
     "T5": {
@@ -408,12 +410,12 @@
       "sunAngle": 145
      },
      "look": {
-      "luma": 0.466,
-      "rms_contrast": 0.1402,
-      "tonal_range": 0.549,
-      "colourfulness": 26.2112,
-      "saturation": 0.2965,
-      "detail": 327.0228
+      "luma": 0.4744,
+      "rms_contrast": 0.1283,
+      "tonal_range": 0.5412,
+      "colourfulness": 25.0941,
+      "saturation": 0.2855,
+      "detail": 317.4294
      },
      "lookInBand": false,
      "sec": 5
@@ -509,20 +511,20 @@
     "medusa": {
      "scale": 0.866,
      "size": [
-      3.47,
-      5,
-      1.56
+      8.66,
+      12.5,
+      3.89
      ],
      "box": [
       [
-       -1.73,
+       -4.33,
        3,
-       -16.12
+       -17.5
       ],
       [
-       1.73,
-       8,
-       -14.56
+       4.33,
+       15.5,
+       -13.6
       ]
      ],
      "skeneOverlap": 0

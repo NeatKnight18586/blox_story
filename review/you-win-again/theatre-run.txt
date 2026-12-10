@@ -1,6 +1,6 @@
 facepack 6557969904 rbxm 64341 B, 670 image refs, 669 fetched, sizes 420x420 1000x1000 810x810 1024x1024 800x800 512x512 115x115, classes {"Model":3,"Folder":35,"Part":881,"Decal":798,"SurfaceGui":55,"TextBox":55,"SpecialMesh":1,"Attachment":19,"Weld":6,"Motor6D":6,"Snap":2,"Humanoid":1,"HumanoidDescription":1,"BodyPartDescription":6,"MeshPart":1,"Shirt":1,"Pants":1,"Camera":1}
 PASS asset_loaded hero 7 parts
-items 85 / 85 ok; routes {"key":905,"none":1,"undefined":1}
+items 85 / 85 ok; routes {"key":904,"none":2,"undefined":1}
 greek2 #1 2209826477 OK  Medusa and snake (OWNER) | R6 parts 14 | store6 (r6genuine) | scripts stripped {"Animator":1}
 greek2 #2 10791189799 OK  Medusa (G38 backup) | R6 parts 29 | store6 (r6genuine) | scripts stripped {"LocalScript":1,"StringValue":8,"Animation":9,"NumberValue":3,"PointLight":1,"Script":1,"Animator":1}
 greek2 #3 2683482724 OK  Zeus (OWNER = G90) | R6 parts 8 | store6 (r6genuine) | scripts stripped {}
