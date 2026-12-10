@@ -230,11 +230,11 @@
       "kind": "rise",
       "studs": 20
      },
-     "note": "R3c's Gold height, 3.5 stem widths off the stalk + a GAP (cone 35 deg at the lower right) through every deck below, a slow rise (20 studs)",
+     "note": "R3c's Gold height (90 studs over the Gold deck), 3.5 stem widths off the stalk, looking away from W1 (yaw -50) + a GAP (cone 35 deg, lower right) through every deck below, a slow rise (20 studs)",
      "at": {
       "deck": "gold",
       "side": "over",
-      "by": 35
+      "by": 90
      },
      "pitches": [
       -28
@@ -243,7 +243,7 @@
       3.5
      ],
      "fov": 62,
-     "sx": -1.1,
+     "sx": -1.3,
      "nearR": 450,
      "groundF": 20
     },
@@ -276,7 +276,7 @@
      "at": {
       "deck": "gold",
       "side": "over",
-      "by": 35
+      "by": 90
      },
      "pitches": [
       -28
@@ -285,7 +285,7 @@
       3.5
      ],
      "fov": 62,
-     "sx": -1.1,
+     "sx": -1.3,
      "nearR": 450,
      "groundF": 20
     },
@@ -313,11 +313,11 @@
       "kind": "rise",
       "studs": 20
      },
-     "note": "turned 30 deg further from W1 (yaw -80, the sun more behind the lens) + a GAP (cone 35 deg), a slow rise",
+     "note": "turned 30 deg further from W1 (yaw -80, the sun more behind the lens) + a GAP (cone 35 deg), a slow rise (20 studs)",
      "at": {
       "deck": "gold",
       "side": "over",
-      "by": 35
+      "by": 90
      },
      "pitches": [
       -28
@@ -326,13 +326,13 @@
       3.5
      ],
      "fov": 62,
-     "sx": -1.1,
+     "sx": -1.3,
      "nearR": 450,
      "groundF": 20
     }
    ],
    "viewNote": "the view azimuth = W1's azimuth + 180 + yaw. Measured in dev (sweep of 10 yaws at Gold height): yaw 0 to +100 (straight away from W1 and east) looks into the ONE sun's half (az 55): every deck shadow falls behind the lens; yaw -50 (view ~az 336, 50 deg off straight-away) keeps W1 out of frame, puts the sun ~80 deg to the right (side light: the decks' shadows fall across the view) and passes drop / near-stalk / town; -80 / -106 are the next candidates (sun more behind the lens).",
-   "viewNote3": "PREVIS 3: the lens 3.5 stem widths off the stalk (was 1.6: the gap shaft then grazed the stalk collar and the lower holes had to be clamped), pitch -28; the gap aim / cone are NDC / degrees from the lens (hookworld.js resolveGaps), the hole radius per deck = tan(cone) x the ray length, clamped outside the stalk collar (reported)."
+   "viewNote3": "PREVIS 3 (dev): the lens 3.5 stem widths off the stalk (at 1.6 the gap shaft grazed the stalk collar and the lower holes had to be clamped to slivers), 90 studs over the Gold deck (at 35 the Gold collar mounds right under the lens, stem tips poking out, read as pale ghost shapes in the lower left), the stalk axis at screen x -1.3 (the near stalk at the left edge), pitch -28; gap aim / cone = NDC / degrees from the lens (hookworld.js resolveGaps): hole radius per deck = tan(cone) x the ray length, clamped outside the stalk collar (reported). nearR 450 (the near-stalk haze gate radius: the stalk surface is ~370 studs from the lens now)."
   }
  ],
  "pages": {
