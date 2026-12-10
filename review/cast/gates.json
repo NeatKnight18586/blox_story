@@ -747,16 +747,15 @@
    "report": true,
    "rendered": true,
    "fails": [
-    "SISTER: face 57.1 % visible < 100 %",
-    "SISTER: body 61.7 % unoccluded < 85 %",
-    "KNOTMASTER: face 74.3 % visible < 100 %",
-    "KNOTMASTER: body 26.5 % unoccluded < 85 %"
+    "group silhouette 18.5 % < 25 %",
+    "HERO: body 81.7 % unoccluded < 85 %",
+    "KNOTMASTER: body 59.2 % unoccluded < 85 %"
    ],
    "numbers": {
-    "sil": 0.2522,
-    "unocc": 0.8545,
+    "sil": 0.1848,
+    "unocc": 0.9515,
     "clear": 99,
-    "pick": "L_GROUP_phone_s200_8"
+    "pick": "L_GROUP_phone_s240_20"
    },
    "rule": "REPORT-ONLY cast review crop (owner CAST-6, LESSONS 11): sister front-centre, hero + captain one step behind, all faces visible; shown on the cast sheet with its numbers, never blocks the chain"
   },
@@ -835,6 +834,7 @@
    "bad_by_name": {},
    "plain_hats": 0,
    "excluded_by_owner": [
+    "76395967556758 Accessory (defaultAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "18664908871 Accessory (Meshes/f5 (1)Access: owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "76025097721444 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "104323382225377 Accessory (OG Head Bandana (Yw: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): bright yellow bandana",
@@ -845,14 +845,15 @@
     "86725266172881 Accessory (gun): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "7667285673 usesthsi: neon / anime colour 31% (owner: natural hair only)",
     "80026179874343 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
-    "77980807134583 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "86639063893461 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "18866762219 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "18573684019 Accessory (pattern): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "18684047005 Accessory (defaultAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
-    "108824353091822 Accessory (defaultAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "17233778914 Accessory (beanie with goggles: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): beanie with goggles",
     "492859611 AcornCap: owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "15898302944 Accessory (Handle): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "101392157859800 Accessory (defaultAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
-    "13989202923 Beanie Thumbnail: excluded: CAST-5 lineup-c (owner: no logos / goggles): beanie with goggles on top",
+    "79055365070199 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "14414022336 Basic Knit Cat Beanie: owner exclusion by name (goggles / cat ears / modern cap / logo / neon)",
     "127480470528213 Accessory (Meshes/\u738b\u51a0\u6bdb\u5462\u5e3dAccesso: owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "109426935515004 Accessory (Wool HeadscarfAcces: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): headscarf that renders as a beard shape under the face (misfit)",
@@ -860,7 +861,6 @@
     "121287962883341 Accessory (Meshes/beanie4Acces: excluded: CAST-5 lineup-c (owner: no logos / goggles): loud patterned logo beanie",
     "14218728596 ISTJ Chn Hat And Hair: owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "116345044522556 Accessory (Marine_Hat_Blue.001: neon / anime colour 32% (owner: natural hair only)",
-    "18238547576 Accessory (hair): excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): neon purple anime hair",
     "11524781811 Work shirt: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): beige button-down shirt",
     "11322415950 work shirt: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): white button-down dress shirt",
     "17636986879 Work shirt: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): white shirt with a tie",
@@ -873,8 +873,7 @@
     "8944282269 FLANNEL SHIRT: a tie / chest stripe (centre vs sides 0.66)",
     "4577257312 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)",
     "15624543996 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)",
-    "10549802043 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)",
-    "1395711215 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)"
+    "10549802043 Waistcoat: owner: dress waistcoat with a shirt collar / tie (office look, CAST-5 lineup)"
    ],
    "rule": "no tie / button-down / dress shirt / logo / modern cap / goggles / neon hair / cat ears / bright yellow / red belt band on any crew recipe (name + pixel tests in cast-remix.py), no plain / modern caps"
   },

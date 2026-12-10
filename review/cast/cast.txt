@@ -11,7 +11,7 @@ PASS deck_placement
 PASS crew_palette 
 PASS crew_no_two_alike 
 PASS visibility 
-REPORT-FAIL phone_trio {"report": true, "rendered": true, "fails": ["SISTER: face 57.1 % visible < 100 %", "SISTER: body 61.7 % unoccluded < 85 %", "KNOTMASTER: face 74.3 % visible < 100 %", "KNOTMASTER: body 26.5 % unoccluded < 85 %"], "numbers": {"sil": 0.2522, "unocc": 0.8545, "clear": 99, "pick": "L_GROUP_phone_s200_8"}, "rule": "REPORT-ONLY cast review crop (owner CAST-6, LESSONS 11): sister front-centre, hero + captain one step behind, all faces visible; shown on the cast sheet with its numbers, never blocks the
+REPORT-FAIL phone_trio {"report": true, "rendered": true, "fails": ["group silhouette 18.5 % < 25 %", "HERO: body 81.7 % unoccluded < 85 %", "KNOTMASTER: body 59.2 % unoccluded < 85 %"], "numbers": {"sil": 0.1848, "unocc": 0.9515, "clear": 99, "pick": "L_GROUP_phone_s240_20"}, "rule": "REPORT-ONLY cast review crop (owner CAST-6, LESSONS 11): sister front-centre, hero + captain one step behind, all faces visible; shown on the cast sheet with its numbers, never blocks the chain"}
 PASS sister_locked 
 PASS crew_heads 
 PASS crew_tops 
@@ -20,7 +20,7 @@ PASS crew_deckhands
 PASS crew_pirate_parts 
 PASS hook_cast 
 PASS captain_unique 
-  duration_ms: 0.573872
+  duration_ms: 0.571316
   type: 'test'
   ...
 1..28
@@ -31,6 +31,6 @@ PASS captain_unique
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 880.555874
+# duration_ms 831.520394
 PASS npm test
 PASS no Roblox files tracked (D6)
