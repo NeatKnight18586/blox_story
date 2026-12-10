@@ -67,7 +67,7 @@
      },
      "light": "dusk",
      "ref": "A",
-     "golden": true
+     "golden": "candidate (undressed); NOT saved until the owner approves"
     },
     {
      "id": "DS-B",
@@ -259,7 +259,7 @@
      "light": "dusk",
      "ref": "A",
      "alt": true,
-     "golden": true
+     "golden": "candidate (undressed); NOT saved until the owner approves"
     },
     {
      "id": "DS-D2",
@@ -343,6 +343,82 @@
      },
      "dress": true,
      "flatH": 16
+    },
+    {
+     "id": "DS-Ad",
+     "n": 9,
+     "setup": "ONE",
+     "subjects": [
+      "HERO"
+     ],
+     "marks": {
+      "HERO": {
+       "a": 0,
+       "b": 0,
+       "turn": 0
+      },
+      "SISTER": {
+       "a": 5.5,
+       "b": 1,
+       "turn": 0
+      },
+      "KNOTMASTER": {
+       "a": -5.5,
+       "b": 1.5,
+       "turn": 0
+      }
+     },
+     "yaw": -10,
+     "spec": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "light": "dusk",
+     "ref": "A",
+     "dress": true,
+     "alt": true,
+     "showMatch": true,
+     "note": "same camera + numbers as DS-A, WITH the set dressing (owner asked to compare before any golden shot is saved)"
+    },
+    {
+     "id": "DS-A2d",
+     "n": 10,
+     "setup": "ONE",
+     "subjects": [
+      "HERO"
+     ],
+     "marks": {
+      "HERO": {
+       "a": 0,
+       "b": 0,
+       "turn": 0
+      },
+      "SISTER": {
+       "a": 5.5,
+       "b": 1,
+       "turn": 0
+      },
+      "KNOTMASTER": {
+       "a": -5.5,
+       "b": 1.5,
+       "turn": 0
+      }
+     },
+     "yaw": 12,
+     "spec": {
+      "head": 0.12,
+      "eyeTop": 0.46,
+      "x": 0.46,
+      "el": -9
+     },
+     "light": "dusk",
+     "ref": "A",
+     "alt": true,
+     "dress": true,
+     "showMatch": false,
+     "note": "same camera + numbers as DS-A2, WITH the set dressing (owner asked to compare before any golden shot is saved)"
     }
    ],
    "gates": {

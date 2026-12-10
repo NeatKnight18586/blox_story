@@ -1,2 +1,2 @@
 cast deckset force
-# DECKSET FIXES: face gate = eyes + mouth, per-shot exposure trim (+-0.5 stop), dressed set (lanterns, clothes, coils, nets, crates), E scale (kraken arm on E, tall hull on E2). A and A2 unchanged (golden candidates, saved from this run). 8 frames, one per shard. No golden / lock / rebaseline, STYLE_LOCK untouched.
+# DECKSET FIXES + DRESSED A: face gate = eyes + mouth, per-shot exposure trim (+-0.5 stop), dressed set; 10 frames: A A2 (undressed, golden CANDIDATES, not saved), Ad A2d (same cameras WITH the dressing), B C D E D2 E2. 10 shards, one frame each. No golden saved / lock / rebaseline, STYLE_LOCK untouched.

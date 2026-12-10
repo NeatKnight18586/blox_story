@@ -45,7 +45,7 @@ try {
   for (const q of mine) { let r = null;
     try {
       const t = q.stage ? ST_T(q.stage) : SET.t, n = Math.round(t * fps), stageId = q.stage ?? SET.id;
-      if (cur !== stageId) { await warm(t, 'dusk'); const rep = await p.evaluate(([id, t, fr]) => window.__episode.sea.stage.enter(id, t, fr).then(r => JSON.parse(JSON.stringify(r))), [stageId, t, q.stage ? null : q]); if (q.stage) spiRep = rep; else setRep = rep; cur = stageId; await warm(t, 'dusk');
+      if (cur !== stageId + ':' + q.id) { await warm(t, 'dusk'); const rep = await p.evaluate(([id, t, fr]) => window.__episode.sea.stage.enter(id, t, fr).then(r => JSON.parse(JSON.stringify(r))), [stageId, t, q.stage ? null : q]); if (q.stage) spiRep = rep; else setRep = rep; cur = stageId + ':' + q.id; await warm(t, 'dusk');
         if (!q.stage && rep.fails?.length) throw Error('set not built: ' + rep.fails.join(' | ').slice(0, 400)); }
       if (!expo) { const other = q.stage || q.id !== SET.exposure.ref, refFr = SET.frames.find(f => f.id === SET.exposure.ref);   // the exposure is calibrated on the reference frame WITH ITS OWN marks (every shard repeats the same steps), then this frame's marks are entered again
         if (other) { await p.evaluate(([sid, t, fr]) => window.__episode.sea.stage.enter(sid, t, fr).then(() => 1), [SET.id, SET.t, refFr]); await warm(SET.t, 'dusk'); }

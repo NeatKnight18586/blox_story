@@ -61,7 +61,7 @@ for fr in SET['frames']:
 unmet = (setrep or {}).get('unmet') or []; hard = (setrep or {}).get('fails') or []
 OK = all(((R.get(f['id']) or {}).get('rendered')) for f in SET['frames'])
 json.dump({'set': setrep, 'spiral': spi, 'frames': V, 'unmet': unmet, 'cast': cast, 'rig': rig, 'errors': errs[:10], 'ok': OK}, open(os.path.join(A.out, 'deckset.json'), 'w'), indent=1)
-TW, TH, TX, cols = 372, 662, 92, 4
+TW, TH, TX, cols = 330, 587, 92, 5
 rows = (len(SET['frames']) + cols - 1) // cols; HEAD = 92
 Sh = Image.new('RGB', (cols * (TW + 6) + 6, HEAD + rows * (TH + TX + 6)), (24, 24, 28)); d = ImageDraw.Draw(Sh)
 GREEN, RED, WHITE, GOLD = (120, 235, 140), (255, 90, 90), (230, 230, 230), (255, 215, 0)
@@ -96,8 +96,8 @@ Sh.thumbnail((1600, 1600)); Sh.save(os.path.join(A.out, 'deckset.png'))
 # ---- deckset-match.png: our 5 primary frames, each next to a TEXT description of its reference's numbers (NO reference pixels) + the measured numbers of ours + the gate numbers ----
 import textwrap
 REF = (S.get('reference') or {}).get('frames') or {}
-prim = [f for f in SET['frames'] if not f.get('alt')]
-MW, MH, MX = 300, 533, 330
+prim = [f for f in SET['frames'] if not f.get('alt') or f.get('showMatch')]
+MW = int(1560 / max(1, len(prim))) - 6; MH, MX = int(MW * 16 / 9), 330
 M = Image.new('RGB', (len(prim) * (MW + 6) + 6, 56 + MH + MX), (24, 24, 28)); md = ImageDraw.Draw(M)
 md.text((6, 4), 'REFERENCE MATCH: our frame (top) vs the TEXT numbers of its reference (no reference pixels). Reference numbers = the OWNER-MEASURED numbers (sets.json reference), text only. Face gate: both eyes + the mouth fully visible.', fill=WHITE, font=FS)
 md.text((6, 20), 'gates (safety nets): camera >= 2 studs from geometry, both eyes + mouth of every face in frame fully visible, luma %.2f-%.2f. Green = number inside the target range, red = outside / failed.' % LUMA, fill=WHITE, font=FS)
@@ -132,7 +132,7 @@ for i, fr in enumerate(prim):
     for f in v['fails'][:3]: L.append((RED, '! ' + f[:90]))
     yy = y0 + MH + 4
     for col, tx in L:
-        for j, ln in enumerate(textwrap.wrap(tx, 50, subsequent_indent='    ') or ['']):
+        for j, ln in enumerate(textwrap.wrap(tx, max(30, MW // 6), subsequent_indent='    ') or ['']):
             if yy < M.height - 12: md.text((x0 + 2, yy), ln, fill=col, font=FS)
             yy += 13
 M.thumbnail((1600, 1600)); M.save(os.path.join(A.out, 'deckset-match.png'))

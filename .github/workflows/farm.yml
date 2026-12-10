@@ -953,14 +953,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: s0, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 0/8'}
-          - {name: s1, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 1/8'}
-          - {name: s2, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 2/8'}
-          - {name: s3, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 3/8'}
-          - {name: s4, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 4/8'}
-          - {name: s5, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 5/8'}
-          - {name: s6, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 6/8'}
-          - {name: s7, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 7/8'}
+          - {name: s0, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 0/10'}
+          - {name: s1, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 1/10'}
+          - {name: s2, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 2/10'}
+          - {name: s3, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 3/10'}
+          - {name: s4, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 4/10'}
+          - {name: s5, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 5/10'}
+          - {name: s6, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 6/10'}
+          - {name: s7, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 7/10'}
+          - {name: s8, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 8/10'}
+          - {name: s9, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 9/10'}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/farm-setup
@@ -1000,7 +1002,7 @@ jobs:
           mkdir -p renders/dsj review/sea-rope; rc=0
           for d in art-ds/decksetshard-*/; do cp "$d"*.png renders/dsj/ 2>/dev/null || true; cp "$d"ds-*.json renders/dsj/ 2>/dev/null || true; done
           rm -f renders/dsj/ships-real*.png
-          echo "frames joined: $(ls renders/dsj/DS-*.png renders/dsj/SPI-*.png 2>/dev/null | wc -l) of 8" | tee review/sea-rope/deckset.txt
+          echo "frames joined: $(ls renders/dsj/DS-*.png renders/dsj/SPI-*.png 2>/dev/null | wc -l) of 10" | tee review/sea-rope/deckset.txt
           python3 scripts/v2/deck-set-join.py --dir renders/dsj --out review/sea-rope | tee -a review/sea-rope/deckset.txt || rc=1
           node --test tests/v2/seaset.test.js tests/v2/composition.test.js tests/v2/golden-shots.test.js tests/v2/seastage.test.js tests/v2/shotkit.test.js 2>&1 | tail -8 | tee -a review/sea-rope/deckset.txt || rc=1
           node scripts/v2/golden-shots-check.js --dir renders/dsj | tee -a review/sea-rope/deckset.txt || rc=1
