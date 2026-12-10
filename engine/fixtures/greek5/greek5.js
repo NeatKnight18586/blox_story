@@ -21,16 +21,16 @@ import {HOUSE, buildHouse, mark as houseMark, plateSpots, candleAt} from '../../
 import {cypressCard} from '../../../parts/locations/cypress.js';
 import {kidOf, MEDUSA_FACES, petEyes, youngShareOf} from '../../castvariants.js';
 
-const base = new URL('../../../', import.meta.url), q = new URLSearchParams(location.search), D = Math.PI / 180;
+const base = new URL('../../../', import.meta.url), q = new URLSearchParams(location.search), D = Math.PI / 180, LOCAL = q.get('local') === '1';   // LOCAL = plain colours + dummy R6 actors: a local FRAMING check only (LESSONS 5: never a farm sheet)
 const renderer = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); renderer.setPixelRatio(1); renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.toneMapping = T.NoToneMapping; document.body.appendChild(renderer.domElement);
 const scene = new T.Scene(), camera = new T.PerspectiveCamera(40, 16 / 9, .1, 6000), errors = [];
 const LP = THEATRE.light, HKEY = q.get('hdri') ?? 'H1', GKEY = q.get('ground') ?? THEATRE.ground?.pick ?? 'G2', EXPO0 = LP.exposure ?? 1;
 const MAN = await fetch(new URL('renders/cache/assets/manifest.json', base)).then(r => (r.ok ? r.json() : null)).catch(() => null);
 const TM = await fetch(new URL('renders/cache/theatre/manifest.json', base)).then(r => (r.ok ? r.json() : null)).catch(() => null);
-if (!MAN) errors.push('no CC0 manifest (renders/cache/assets/manifest.json)'); if (!TM) errors.push('no theatre CC0 manifest (renders/cache/theatre/manifest.json)');
+if (!LOCAL && !MAN) errors.push('no CC0 manifest (renders/cache/assets/manifest.json)'); if (!LOCAL && !TM) errors.push('no theatre CC0 manifest (renders/cache/theatre/manifest.json)');
 // ---- ONE HDRI (env + sky) + ONE sun: the theatre stage's block, unchanged ------------------------------------------------------------------------------------------------------
 const ENV = {sunU: 0, sunEl: 30, sunColor: '#fff3e2', info: null};
-{ const h = TM?.hdri?.[HKEY];
+if (LOCAL) { scene.background = new T.Color('#a9c6e4'); scene.add(new T.HemisphereLight('#dfe9ff', '#9a8a6a', 1.6)); } else { const h = TM?.hdri?.[HKEY];
   if (!h || h.error || !h.file) errors.push(`no HDRI ${HKEY} in the theatre CC0 cache` + (h?.error ? ': ' + h.error : '')); else {
     const {HDRLoader} = await import('three/addons/loaders/HDRLoader.js'), tx = await new HDRLoader().setDataType(T.HalfFloatType).loadAsync(new URL(`${h.dir}/${h.id}/${h.file}`, base).href);
     const im = tx.image, w = im.width, hh = im.height, ch = im.data.length / (w * hh), Dd = im.data, f = v => T.DataUtils.fromHalfFloat(v); let best = -1, bx = 0, by = 0;
@@ -49,12 +49,13 @@ const uExp = {value: EXPO0}, composer = new EffectComposer(renderer), rp = new R
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
   fragmentShader: `uniform sampler2D tDiffuse; uniform float uExp; varying vec2 vUv;\n${GRADE_GLSL}\nvoid main(){ vec3 c = texture2D(tDiffuse, vUv).rgb * uExp; gl_FragColor = vec4(toSRGB(agxTM(c)), 1.); }`}); composer.addPass(rp); composer.addPass(grade);
 setFaceSet6('classic'); setDashBrows6(true);
-let FP = null; try { FP = await (await import('../../facepack.js')).loadFacePack(base); } catch (e) { FP = {error: String(e)}; errors.push('face pack: ' + e); }
+let FP = null; if (!LOCAL) try { FP = await (await import('../../facepack.js')).loadFacePack(base); } catch (e) { FP = {error: String(e)}; errors.push('face pack: ' + e); }
 
 // ---- CC0 materials ------------------------------------------------------------------------------------------------------------------------------------------------------------
 const TL = new T.TextureLoader(), matCache = new Map();
 async function cc0(slot, theatre = false) {
   if (matCache.has(slot)) return matCache.get(slot);
+  if (LOCAL) { const col = {city_stone: '#d8c9a8', theatre_marble: '#ece6da', theatre_earth: '#b79b72', wood: '#8a6238'}[slot] ?? '#8c9a5a', r = {slot, id: 'local', mat: new T.MeshStandardMaterial({color: col, roughness: .9, side: T.DoubleSide})}; matCache.set(slot, r); return r; }
   const e = theatre ? (slot.startsWith('ground:') ? TM?.ground?.[slot.slice(7)] : TM?.[slot]) : MAN?.materials?.[slot]; if (!e || e.error || !e.maps) throw Error(`CC0 material slot ${slot} not in the ${theatre ? 'theatre ' : ''}cache (hard FAIL, LESSONS 4)` + (e?.error ? ': ' + e.error : ''));
   const dir = theatre ? e.dir : 'renders/cache/assets';
   const ld = async (k, srgb) => { const f = e.maps?.[k]; if (!f) return null; const t = await TL.loadAsync(new URL(`${dir}/${e.id}/${f}`, base).href); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = T.SRGBColorSpace; return t; };
@@ -75,8 +76,17 @@ function terrainMat(earth, grass) { const m = earth.mat.clone(), gm = grass.mat.
 const STONE = new T.MeshStandardMaterial({color: '#b9b6ae', roughness: .86, metalness: 0});
 
 // ---- actors -------------------------------------------------------------------------------------------------------------------------------------------------------------------
+function dummyActor(entry) {   // LOCAL stand-in: a plain-colour R6 body (same pivots + rest layout as the store cast), sized by the entry's scale
+  const root = new T.Group(), col = new T.Color().setHSL(((entry?.preset?.skin?.length ?? 3) * .137 + (entry?.hat?.id ?? entry?.hair?.id ?? 7) % 10 * .09) % 1, .45, .5), mat = new T.MeshStandardMaterial({color: col, roughness: .8}), skin = new T.MeshStandardMaterial({color: '#e2b98f', roughness: .8});
+  const box = (m, sz, at, par) => { const x = new T.Mesh(new T.BoxGeometry(...sz), m); x.position.set(...at); x.castShadow = x.receiveShadow = true; par.add(x); return x; };
+  box(mat, [2, 2, 1], [0, 3, 0], root); const pv = {}, rest = {head: [0, 4, 0], leftShoulder: [-1.5, 4, 0], rightShoulder: [1.5, 4, 0], leftHip: [-.5, 2, 0], rightHip: [.5, 2, 0]};
+  for (const k of Object.keys(rest)) { pv[k] = new T.Group(); pv[k].position.set(...rest[k]); root.add(pv[k]); }
+  box(skin, [2, 1, 1], [0, .5, 0], pv.head); box(skin, [1, 2, 1], [0, -1, 0], pv.leftShoulder); box(skin, [1, 2, 1], [0, -1, 0], pv.rightShoulder); box(mat, [1, 2, 1], [0, -1, 0], pv.leftHip); box(mat, [1, 2, 1], [0, -1, 0], pv.rightHip);
+  const nose = box(skin, [.3, .3, .3], [0, .5, .6], pv.head); nose.name = 'face'; root.scale.setScalar(entry?.preset?.scale ?? 1); return {root, pivots: pv, restPositions: rest, parts: {head: pv.head}}; }
+function localSnake() { const g = new T.Group(), m = new T.MeshStandardMaterial({color: '#4f8a3a'}); for (let i = 0; i < 8; i++) { const r = .35 - i * .02, x = new T.Mesh(new T.SphereGeometry(r + .1, 10, 8), m); x.position.set(0, r + .1, i * .3); x.userData.part = 1; g.add(x); } g.userData.size = [.9, .8, 2.6]; return g; }
 const actorCache = new Map(), A = {};   // A[name] = {a, root, cls}
 async function actor(key, entry, {pose = 'idle', ground = false} = {}) {
+  if (LOCAL) { if (!actorCache.has(key)) actorCache.set(key, {a: dummyActor(entry), loc: true}); const r = actorCache.get(key); applyPoseSample(r.a, samplePose(pose, 0, ground ? {ground: true} : {}), {position: [0, 0, 0], yaw: 0}); r.a.root.updateMatrixWorld(true); return r; }
   if (!actorCache.has(key)) actorCache.set(key, (async () => { const r = await buildStoreCastActor(T, base, entry, {name: key, loadItem, strict: true, pack: FP}); if (entry.hero && entry.preset?.paint === 'crew') paintActor(T, r.a.root, null, CREW); return r; })());
   const r = await actorCache.get(key); applyPoseSample(r.a, samplePose(pose, 0, ground ? {ground: true} : {}), {position: [0, 0, 0], yaw: 0}); r.a.root.updateMatrixWorld(true); return r;
 }
@@ -153,7 +163,7 @@ async function build(spec) {
     for (const [i, k] of spec.kids.entries()) await mk('kid' + i, k, {cls: 'kid', pose: 'sit', ground: true});
     for (const [i, k] of spec.folk.entries()) await mk('folk' + i, k, {cls: 'crowd'});
     await mk('heroKid', kidOf(spec.hero), {cls: 'kidpair', world: W.TH}); await mk('maeKid', kidOf(spec.mae), {cls: 'kidpair', world: W.TH});
-    { const d = await loadItem(base, spec.pet.id); if (!d?.ok || !d.meshes?.length) { rep.errors.push(`prop ${spec.pet.id} (pet) not in the cache (hard FAIL, LESSONS 4)`); } else { const pet = robloxProp(T, base, d, {height: null}); const m0 = Math.max(...pet.userData.size); pet.scale.setScalar(spec.pet.longest / m0); pet.updateMatrixWorld(true); const bb = new T.Box3().setFromObject(pet), c = bb.getCenter(new T.Vector3()); const hold = new T.Group(); pet.position.set(-c.x, -bb.min.y, -c.z); hold.add(pet); hold.updateMatrixWorld(true); hold.userData.cls = 'pet'; hold.visible = false; W.HO.add(hold); S.pet = {hold, pet, ...petBlinkKit(pet, spec.pet, hold)}; rep.pet = {size: bb.getSize(new T.Vector3()).toArray().map(v => +v.toFixed(2)), ...S.pet.info}; } }
+    { const d = LOCAL ? {ok: true, meshes: [1]} : await loadItem(base, spec.pet.id); if (!d?.ok || !d.meshes?.length) { rep.errors.push(`prop ${spec.pet.id} (pet) not in the cache (hard FAIL, LESSONS 4)`); } else { const pet = LOCAL ? localSnake() : robloxProp(T, base, d, {height: null}); const m0 = Math.max(...pet.userData.size); pet.scale.setScalar(spec.pet.longest / m0); pet.updateMatrixWorld(true); const bb = new T.Box3().setFromObject(pet), c = bb.getCenter(new T.Vector3()); const hold = new T.Group(); pet.position.set(-c.x, -bb.min.y, -c.z); hold.add(pet); hold.updateMatrixWorld(true); hold.userData.cls = 'pet'; hold.visible = false; W.HO.add(hold); S.pet = {hold, pet, ...petBlinkKit(pet, spec.pet, hold)}; rep.pet = {size: bb.getSize(new T.Vector3()).toArray().map(v => +v.toFixed(2)), ...S.pet.info}; } }
     world.updateMatrixWorld(true); let tris = 0; world.traverse(o => { if (o.isMesh && o.geometry) tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); }); rep.tris = Math.round(tris);
   } catch (e) { rep.errors.push(String(e.message ?? e).slice(0, 500)); }
   return rep;
@@ -164,12 +174,14 @@ function setDial(t) { const d = sundialDisc(t), a = d.angleDeg * D, w = THEATRE.
   const TP = S.tip.geometry.attributes.position; TP.setXYZ(0, mid[0] - px * .55, y, mid[1] - pz * .55); TP.setXYZ(1, tp[0], y, tp[2]); TP.setXYZ(2, mid[0] + px * .55, y, mid[1] + pz * .55); TP.needsUpdate = true; S.tip.geometry.computeBoundingSphere(); return d; }
 
 // ---- scene setup per tile ------------------------------------------------------------------------------------------------------------------------------------------------------
+let curSet = 'AG';   // the set group the actors stand in (an actor left in a hidden set group = 0 % visible: GREEK-5 run 2 HO4/6/7)
 function show(set, {night = false, t = 0} = {}) {
+  curSet = set;
   for (const [k, g] of Object.entries(W)) g.visible = k === set; for (const a of Object.values(A)) a.root.visible = false; if (S.pet) S.pet.hold.visible = false;
   sun.intensity = SUN_I * (night && set === 'HO' ? HOUSE.light.night.sunScale : 1); sun.color.set(night && set === 'HO' ? HOUSE.light.night.moonColor : ENV.sunColor);
   scene.environmentIntensity = ENV_I * (set === 'HO' ? (night ? HOUSE.light.night.envScale : HOUSE.light.day.envScale ?? 1) : 1);  uExp.value = EXPO0 * (night && set === 'HO' ? HOUSE.light.night.exposureGain : 1); if (set === 'HO') S.ho.apply(night, t); }
 // stand(name, pos, yaw, pose, opts): place an actor with a pose (applyPoseSample sets position + yaw, so place AFTER posing is wrong; the pose carries the origin). A seated pose uses {ground: true} (dy -1.5 x scale), pos = the seat surface.
-const stand = (name, pos, yaw, pose = 'idle', opts = {}) => { const a = A[name]; applyPoseSample(a.a, samplePose(pose, 0, opts), {position: pos, yaw}); a.root.visible = true; a.root.updateMatrixWorld(true); return a; };
+const stand = (name, pos, yaw, pose = 'idle', opts = {}) => { const a = A[name]; if (a.root.parent !== W[curSet]) W[curSet].add(a.root); applyPoseSample(a.a, samplePose(pose, 0, opts), {position: pos, yaw}); a.root.visible = true; a.root.updateMatrixWorld(true); return a; };
 const sit = (name, pos, yaw) => stand(name, pos, yaw, 'sit', {ground: true});
 const standMark = (name, m, pose = 'idle', opts = {}) => stand(name, m.pos, m.yaw, pose, opts);
 function chariotSet(t) { const c = chariotAt(t); S.chariot.position.set(...c.pos); S.chariot.rotation.set(0, c.yaw, 0); S.chariot.visible = true; S.chariot.userData.wheels.forEach(w => { w.rotation.x = c.wheel; }); const dd = dustAt(t); S.dust.forEach((m, i) => { const d = dd[i]; m.visible = !!d; if (d) { m.position.set(...d.pos); m.scale.setScalar(d.r); m.material.opacity = d.opacity; } }); return c; }
@@ -184,7 +196,7 @@ const tilePlan = {
   PET: closed => { show('HO', {night: true, t: 40}); petOnPillow(closed); },
   TH8: () => show('TH'),
   TH11: () => show('TH'),
-  TH9: moved => { show('TH'); const m = stageMark('medusa'); A.medusa.root.visible = true; setFace6(A.medusa.a, moved ? MEDUSA_FACES.moved : MEDUSA_FACES.calm); stand('heroKid', [m.pos[0] - 4.4, m.pos[1], m.pos[2] + .5], .12); stand('maeKid', [m.pos[0] - 6.4, m.pos[1], m.pos[2] + .7], .1); },
+  TH9: moved => { show('TH'); const m = stageMark('medusa'); A.medusa.root.visible = true; if (!LOCAL) setFace6(A.medusa.a, moved ? MEDUSA_FACES.moved : MEDUSA_FACES.calm); stand('heroKid', [m.pos[0] - 4.4, m.pos[1], m.pos[2] + .5], .12); stand('maeKid', [m.pos[0] - 6.4, m.pos[1], m.pos[2] + .7], .1); },
 };
 const boxOf = cls => { world.rotation.y = 0; world.updateMatrixWorld(true); const b = new T.Box3(); world.traverse(o => { if (o.visible && o.userData?.cls === cls && (o.isMesh || o.isGroup || o.isObject3D)) { let vis = true; for (let p = o; p; p = p.parent) if (!p.visible) vis = false; if (vis) b.expandByObject(o); } }); return b; };
 const boxPts = b => { const o = []; for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) o.push(new T.Vector3(x, y, z)); return o; };

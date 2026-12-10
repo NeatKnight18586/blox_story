@@ -1062,6 +1062,13 @@ jobs:
           cp -a art-tp/cast/. cast/; mkdir -p renders/greek5 renders/cache; cp -a art-tp/renders/cache/theatre renders/cache/
           ${{ matrix.cmd }} | tee renders/greek5/${{ matrix.name }}.txt || true
           cp renders/greek5/shard.json renders/greek5/${{ matrix.name }}.json 2>/dev/null || true; rm -f renders/greek5/shard.json
+      - name: SAVE AS YOU GO - commit this shard's tiles + gate JSON before the join (never the Roblox files, D6)
+        if: always()
+        run: |
+          mkdir -p review/you-win-again/greek5-tiles; cp renders/greek5/*.png renders/greek5/*.json renders/greek5/*.txt review/you-win-again/greek5-tiles/ 2>/dev/null || true
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
+          git add review/you-win-again/greek5-tiles
+          git diff --cached --quiet || { git commit -m "farm: GREEK-5 tiles ${{ matrix.name }} (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4 5 6; do git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((RANDOM % 8 + 3)); done; }
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: 'greek5shard-${{ matrix.name }}', path: renders/greek5, retention-days: 2}
@@ -1076,9 +1083,8 @@ jobs:
         with: {fetch-depth: 0}
       - uses: ./.github/actions/farm-setup
         with: {render: 'false', roblox: 'false'}
-      - uses: actions/download-artifact@v4
-        with: {path: art-ts, pattern: 'greek5shard-*'}
-        continue-on-error: true
+      - name: Pull the shards' committed tiles (the join only assembles, from the repo)
+        run: git pull --rebase --autostash origin ${{ github.ref_name }} || true
       - uses: actions/download-artifact@v4
         with: {name: greek5prep-out, path: art-tp}
         continue-on-error: true
@@ -1089,8 +1095,8 @@ jobs:
           pip install --break-system-packages pillow numpy opencv-python-headless >/dev/null 2>&1 || pip install pillow numpy opencv-python-headless
           mkdir -p review/you-win-again; rc=0
           cp art-tp/review/you-win-again/greek5-prep.txt review/you-win-again/ 2>/dev/null || true
-          { for f in art-ts/*/*.txt; do echo "== $f"; cat "$f"; done; } > review/you-win-again/greek5-join.txt
-          python3 scripts/v2/greek5-join.py sheet --dir art-ts --out review/you-win-again 2>&1 | tee -a review/you-win-again/greek5-join.txt || rc=1
+          { for f in review/you-win-again/greek5-tiles/*.txt; do echo "== $f"; cat "$f"; done; } > review/you-win-again/greek5-join.txt
+          python3 scripts/v2/greek5-join.py sheet --dir review/you-win-again/greek5-tiles --out review/you-win-again 2>&1 | tee -a review/you-win-again/greek5-join.txt || rc=1
           node --test tests/v2/greek5.test.js tests/v2/theatre.test.js 2>&1 | tail -8 | tee -a review/you-win-again/greek5-join.txt || rc=1
           exit $rc
       - name: Commit the results (always; never the Roblox files, D6)
