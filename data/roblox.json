@@ -826,5 +826,79 @@
   "max": 32,
   "minutes": 22,
   "maxBytes": 30000000
- }
+ },
+ "towns": [
+  {
+   "id": 89668928964280,
+   "name": "Farm Town Models Map Farmhouse Village Farmer Hall",
+   "creator": "Content Deleted - 158552482",
+   "look": "farm village: ~20 cream houses with red/orange roofs, fences, a hall (317 x 27 x 292)",
+   "source": "store",
+   "free": true,
+   "publicDomainFlag": true,
+   "decalsDropped": 95,
+   "scripts": 2,
+   "use": true
+  },
+  {
+   "id": 11435084405,
+   "name": "Town map",
+   "creator": "Bruno_B44",
+   "look": "suburban town map: houses, roads, many trees (667 x 113 x 666)",
+   "source": "store",
+   "free": true,
+   "publicDomainFlag": true,
+   "decalsDropped": 0,
+   "scripts": 0,
+   "use": true
+  },
+  {
+   "id": 87269681289893,
+   "name": "Small Medieval Town",
+   "creator": "Ilves1555",
+   "look": "small walled medieval town, grey stone, towers (56 x 18 x 56; a miniature at native scale)",
+   "source": "store",
+   "free": true,
+   "publicDomainFlag": true,
+   "decalsDropped": 20,
+   "scripts": 0,
+   "use": true
+  },
+  {
+   "id": 10724836790,
+   "name": "Napoleonic Village (Farm)",
+   "creator": "Annomilies",
+   "look": "small walled farm: stone wall round two wheat fields (48 x 7 x 48)",
+   "source": "store",
+   "free": true,
+   "publicDomainFlag": true,
+   "decalsDropped": 0,
+   "scripts": 2,
+   "use": true
+  },
+  {
+   "id": 8915687805,
+   "name": "Village House",
+   "creator": "TannyTzx9",
+   "look": "one tall Tudor village house, timber frame, octagonal tower (40 x 47 x 40)",
+   "source": "store",
+   "free": true,
+   "publicDomainFlag": true,
+   "decalsDropped": 52,
+   "scripts": 0,
+   "use": true
+  },
+  {
+   "id": 15485395576,
+   "name": "Village House",
+   "creator": "Thiagozts",
+   "look": "one small village house, white walls, brown roof (43 x 33 x 33)",
+   "source": "store",
+   "free": true,
+   "publicDomainFlag": true,
+   "decalsDropped": 0,
+   "scripts": 0,
+   "use": true
+  }
+ ]
 }

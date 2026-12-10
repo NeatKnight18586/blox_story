@@ -95,6 +95,23 @@ on the farm (Open Cloud key route or the Town Story Engine fallback) into an act
 are never committed (D6). Items are used under the Roblox Terms of Use; no item with a brand logo or text mark is curated (D5); the Roblox
 logo / wordmark never appears.
 
+### HOOK-WORLD Roots town candidates (THE LAST FLOOR, W-TOWN; `data/roblox.json` `towns`)
+Free Creator Store models found by `roblox-fetch.js --towns-discover` (run 48454429526, review/last-floor/towns-discover-1/2.png), each marked free and
+public-domain-flagged (economy `IsPublicDomain: true`) on the store, used under the Roblox Terms of Use, UNTOUCHED (no recolour / kitbash / part removal; native
+studs; placement + heading only). Files live only in the farm cache + the gitignored `assets/roblox/` (D6). Decals, textures and GUIs are never drawn (D5), so no
+store text or logo can appear. Dropped at curation: "Town of Robloxia" (brand in the name), "small town pack" (Roblox-named parts, 1924 scripts), "Fallout Red
+Rocket" (game IP), the zombie and "dead town" maps (not kid-friendly), a 1649-stud city (the hero would stand inside it).
+
+| W | Creator Store id | name | creator | notes |
+|---|---|---|---|---|
+| 1 | 89668928964280 | Farm Town Models Map Farmhouse Village Farmer Hall | (creator account deleted: "Content Deleted - 158552482") | free + PD flag; 95 decals dropped, 2 scripts never run; creator gone, so the store page is the only licence record |
+| 2 | 11435084405 | Town map | Bruno_B44 | free + PD flag; no decals, no scripts |
+| 3 | 87269681289893 | Small Medieval Town | Ilves1555 | free + PD flag; 20 decals dropped |
+| 4 | 10724836790 | Napoleonic Village (Farm) | Annomilies | free + PD flag; 2 scripts never run |
+| 5 | 8915687805 | Village House | TannyTzx9 | free + PD flag; 52 decals dropped |
+| 6 | 15485395576 | Village House | Thiagozts | free + PD flag; no decals, no scripts |
+Store pages: https://create.roblox.com/store/asset/<id>.
+
 ## Code credits (R1)
 - **BlockRig** by dimasma0305, MIT (https://github.com/dimasma0305/blockrig, commit c44baf2): the Roblox file readers (.mesh, .rbxm/.rbxmx,
   CSG unions, BrickColor) vendored in `third_party/blockrig/` with its LICENSE.
