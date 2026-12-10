@@ -116,15 +116,19 @@
     1.96,
     2.3
    ],
-   "ax": "z",
-   "dir": -1,
-   "len": 2.3,
    "head": [
-    0.08,
-    0.43,
-    -0.83
+    -0.01,
+    1.62,
+    0.33
    ],
-   "r": 0.2
+   "headSize": [
+    0.68,
+    0.69,
+    0.88
+   ],
+   "fwdYaw": -0.022,
+   "r": 0.136,
+   "parts": 52
   },
   "tris": 3340974
  },
@@ -156,7 +160,7 @@
    "error": null
   }
  },
- "_buildSec": 43,
+ "_buildSec": 49,
  "TH8": {
   "file": null,
   "files": [
@@ -249,7 +253,7 @@
     "clear": 10.18
    }
   ],
-  "sec": 7
+  "sec": 8
  },
  "TH9": {
   "file": null,
@@ -325,7 +329,7 @@
     "clear": 11.75
    }
   ],
-  "sec": 5
+  "sec": 6
  },
  "PET": {
   "file": null,
@@ -342,7 +346,7 @@
    }
   ],
   "gate": {
-   "pass": false,
+   "pass": true,
    "rule": {
     "min": 0.25,
     "union": [
@@ -354,307 +358,47 @@
     "hide": [],
     "need": []
    },
-   "covered": 0.3467,
+   "covered": 0.3306,
    "unoccluded": {
-    "pet": 0.994
+    "pet": 0.999
    },
-   "clearance": 1.25,
+   "clearance": 2.08,
    "pixels": {
-    "pet": 20266,
-    "agora": 66,
-    "house": 66358,
-    "bed": 26550,
-    "other": 7534
+    "pet": 23016,
+    "agora": 40,
+    "house": 67496,
+    "bed": 9623,
+    "other": 11409
    }
   },
   "cam": {
-   "label": "pet az-90 el40",
+   "label": "pet az0 el30",
    "pos": [
-    1.5,
-    7.31,
-    -3.05
+    6,
+    6.83,
+    2.54
    ],
    "target": [
     6,
-    3.53,
-    -3.05
+    3.57,
+    -3.1
    ],
-   "fov": 30,
+   "fov": 22,
    "sunAngle": 180
   },
   "tried": [
    {
     "i": 0,
     "label": "pet az0 el30",
-    "pass": false,
-    "covered": 0.2197,
-    "unocc": {
-     "pet": 1
-    },
-    "clear": null
-   },
-   {
-    "i": 1,
-    "label": "pet az0 el40",
-    "pass": false,
-    "covered": 0.2174,
-    "unocc": {
-     "pet": 0.993
-    },
-    "clear": null
-   },
-   {
-    "i": 2,
-    "label": "pet az0 el22",
-    "pass": false,
-    "covered": 0.229,
+    "pass": true,
+    "covered": 0.3306,
     "unocc": {
      "pet": 0.999
     },
-    "clear": null
-   },
-   {
-    "i": 3,
-    "label": "pet az20 el30",
-    "pass": false,
-    "covered": 0,
-    "unocc": {
-     "pet": 0
-    },
-    "clear": null
-   },
-   {
-    "i": 4,
-    "label": "pet az20 el40",
-    "pass": false,
-    "covered": 0.163,
-    "unocc": {
-     "pet": 0.989
-    },
-    "clear": null
-   },
-   {
-    "i": 5,
-    "label": "pet az20 el22",
-    "pass": false,
-    "covered": 0,
-    "unocc": {
-     "pet": 0
-    },
-    "clear": null
-   },
-   {
-    "i": 6,
-    "label": "pet az-20 el30",
-    "pass": false,
-    "covered": 0.1894,
-    "unocc": {
-     "pet": 0.998
-    },
-    "clear": null
-   },
-   {
-    "i": 7,
-    "label": "pet az-20 el40",
-    "pass": false,
-    "covered": 0.1823,
-    "unocc": {
-     "pet": 1
-    },
-    "clear": null
-   },
-   {
-    "i": 8,
-    "label": "pet az-20 el22",
-    "pass": false,
-    "covered": 0.2009,
-    "unocc": {
-     "pet": 0.997
-    },
-    "clear": null
-   },
-   {
-    "i": 9,
-    "label": "pet az40 el30",
-    "pass": false,
-    "covered": 0,
-    "unocc": {
-     "pet": 0
-    },
-    "clear": null
-   },
-   {
-    "i": 10,
-    "label": "pet az40 el40",
-    "pass": false,
-    "covered": 0,
-    "unocc": {
-     "pet": 0
-    },
-    "clear": null
-   },
-   {
-    "i": 11,
-    "label": "pet az40 el22",
-    "pass": false,
-    "covered": 0,
-    "unocc": {
-     "pet": 0
-    },
-    "clear": null
-   },
-   {
-    "i": 12,
-    "label": "pet az-40 el30",
-    "pass": false,
-    "covered": 0.1783,
-    "unocc": {
-     "pet": 0.998
-    },
-    "clear": null
-   },
-   {
-    "i": 13,
-    "label": "pet az-40 el40",
-    "pass": false,
-    "covered": 0.1699,
-    "unocc": {
-     "pet": 0.999
-    },
-    "clear": null
-   },
-   {
-    "i": 14,
-    "label": "pet az-40 el22",
-    "pass": false,
-    "covered": 0.1882,
-    "unocc": {
-     "pet": 0.996
-    },
-    "clear": null
-   },
-   {
-    "i": 15,
-    "label": "pet az60 el30",
-    "pass": false,
-    "covered": 0,
-    "unocc": {
-     "pet": 0
-    },
-    "clear": null
-   },
-   {
-    "i": 16,
-    "label": "pet az60 el40",
-    "pass": false,
-    "covered": 0,
-    "unocc": {
-     "pet": 0
-    },
-    "clear": null
-   },
-   {
-    "i": 17,
-    "label": "pet az60 el22",
-    "pass": false,
-    "covered": 0,
-    "unocc": {
-     "pet": 0
-    },
-    "clear": null
-   },
-   {
-    "i": 18,
-    "label": "pet az-60 el30",
-    "pass": false,
-    "covered": 0.2076,
-    "unocc": {
-     "pet": 0.998
-    },
-    "clear": null
-   },
-   {
-    "i": 19,
-    "label": "pet az-60 el40",
-    "pass": false,
-    "covered": 0.205,
-    "unocc": {
-     "pet": 0.998
-    },
-    "clear": null
-   },
-   {
-    "i": 20,
-    "label": "pet az-60 el22",
-    "pass": false,
-    "covered": 0.2141,
-    "unocc": {
-     "pet": 0.997
-    },
-    "clear": null
-   },
-   {
-    "i": 21,
-    "label": "pet az90 el30",
-    "pass": false,
-    "covered": 0,
-    "unocc": {
-     "pet": 0
-    },
-    "clear": null
-   },
-   {
-    "i": 22,
-    "label": "pet az90 el40",
-    "pass": false,
-    "covered": 0,
-    "unocc": {
-     "pet": 0
-    },
-    "clear": null
-   },
-   {
-    "i": 23,
-    "label": "pet az90 el22",
-    "pass": false,
-    "covered": 0,
-    "unocc": {
-     "pet": 0
-    },
-    "clear": null
-   },
-   {
-    "i": 24,
-    "label": "pet az-90 el30",
-    "pass": false,
-    "covered": 0.3403,
-    "unocc": {
-     "pet": 0.992
-    },
-    "clear": 0.58
-   },
-   {
-    "i": 25,
-    "label": "pet az-90 el40",
-    "pass": false,
-    "covered": 0.3467,
-    "unocc": {
-     "pet": 0.994
-    },
-    "clear": 1.25
-   },
-   {
-    "i": 26,
-    "label": "pet az-90 el22",
-    "pass": false,
-    "covered": 0.3451,
-    "unocc": {
-     "pet": 0.989
-    },
-    "clear": 0.27
+    "clear": 2.08
    }
   ],
-  "sec": 4
+  "sec": 3
  },
  "TH11": {
   "file": "TH11.png",
