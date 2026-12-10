@@ -1,0 +1,856 @@
+{
+ "tiles": [
+  {
+   "id": "H1",
+   "title": "the ladder wide v2 (row 1), vertical fov 35\u00b0",
+   "gate": {
+    "vis": {
+     "coverage": 0.183,
+     "unoccluded": 0.935,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": 2.46,
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.049,
+     "unoccluded": 0.965,
+     "min": 0,
+     "pass": true
+    },
+    "wide": {
+     "stalkW": 0.339,
+     "band": [
+      0.25,
+      0.45
+     ],
+     "heroH": 0.288,
+     "heroMin": 0.25,
+     "pass": true
+    },
+    "town": {
+     "coverage": 0.004,
+     "unoccluded": 0.629,
+     "screenH": 0.021,
+     "maxH": 0.15,
+     "pass": true
+    },
+    "kit": {
+     "pass": true
+    },
+    "top": {
+     "touchPx": 58,
+     "tipY": 1.34,
+     "topDeckY": 1.19,
+     "decksInFrame": [
+      "mist",
+      "rain",
+      "white",
+      "gold"
+     ],
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "haze": {
+     "top": 0.0174,
+     "bottom": 0.0299,
+     "topMean": 0.475,
+     "bottomMean": 0.428,
+     "pass": true,
+     "withDecks": {
+      "top": 0.0398,
+      "bottom": 0.0366
+     }
+    },
+    "pass": true
+   },
+   "extra": {
+    "kit": {
+     "ok": true,
+     "why": null,
+     "slide": 0,
+     "fov": 35,
+     "swing": 5.55,
+     "standOff": 34.75,
+     "anchorH": 0.3,
+     "anchorErr": 0.002
+    },
+    "Dh": 2007,
+    "town": {
+     "at": [
+      -236.90514266129705,
+      -231.00322733001056
+     ],
+     "yaw": -2.3435817592697297,
+     "k": 1,
+     "d": 330.88750000000005,
+     "depthHalf": 146,
+     "widthHalf": 158.5,
+     "side": 135,
+     "stalkFootX": 0.495,
+     "clear": 184.9
+    },
+    "stalkWidthShare": 0.339,
+    "heroH": 0.288,
+    "haze": 1
+   },
+   "cam": [
+    2041.6,
+    2.4,
+    -29
+   ],
+   "fov": 35,
+   "seconds": 24.114,
+   "look": {
+    "luma": 0.528,
+    "rms_contrast": 0.087,
+    "tonal_range": 0.251,
+    "colourfulness": 25.468,
+    "saturation": 0.172,
+    "detail": 57.315,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  },
+  {
+   "id": "H2",
+   "title": "the ladder wide v2 (row 1), vertical fov 42\u00b0",
+   "gate": {
+    "vis": {
+     "coverage": 0.179,
+     "unoccluded": 0.934,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": 2.46,
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.047,
+     "unoccluded": 0.966,
+     "min": 0,
+     "pass": true
+    },
+    "wide": {
+     "stalkW": 0.339,
+     "band": [
+      0.25,
+      0.45
+     ],
+     "heroH": 0.285,
+     "heroMin": 0.25,
+     "pass": true
+    },
+    "town": {
+     "coverage": 0.004,
+     "unoccluded": 0.628,
+     "screenH": 0.021,
+     "maxH": 0.15,
+     "pass": true
+    },
+    "kit": {
+     "pass": true
+    },
+    "top": {
+     "touchPx": 52,
+     "tipY": 1.28,
+     "topDeckY": 1.14,
+     "decksInFrame": [
+      "mist",
+      "rain",
+      "white",
+      "gold"
+     ],
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "haze": {
+     "top": 0.021,
+     "bottom": 0.0345,
+     "topMean": 0.456,
+     "bottomMean": 0.406,
+     "pass": true,
+     "withDecks": {
+      "top": 0.0455,
+      "bottom": 0.0422
+     }
+    },
+    "pass": true
+   },
+   "extra": {
+    "kit": {
+     "ok": true,
+     "why": null,
+     "slide": 0,
+     "fov": 42,
+     "swing": 6.7,
+     "standOff": 29.09,
+     "anchorH": 0.3,
+     "anchorErr": 0.001
+    },
+    "Dh": 1660.7,
+    "town": {
+     "at": [
+      -236.90514266129705,
+      -231.00322733001056
+     ],
+     "yaw": -2.3435817592697297,
+     "k": 1,
+     "d": 330.88750000000005,
+     "depthHalf": 146,
+     "widthHalf": 158.5,
+     "side": 135,
+     "stalkFootX": 0.5,
+     "clear": 184.9
+    },
+    "stalkWidthShare": 0.339,
+    "heroH": 0.285,
+    "haze": 1
+   },
+   "cam": [
+    1689.7,
+    2.4,
+    -24.6
+   ],
+   "fov": 42,
+   "seconds": 21.9,
+   "look": {
+    "luma": 0.508,
+    "rms_contrast": 0.102,
+    "tonal_range": 0.302,
+    "colourfulness": 28.468,
+    "saturation": 0.2,
+    "detail": 68.149,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": true
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  },
+  {
+   "id": "H3",
+   "title": "the ladder wide v2 (row 1), vertical fov 50\u00b0",
+   "gate": {
+    "vis": {
+     "coverage": 0.175,
+     "unoccluded": 0.933,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": 2.46,
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.046,
+     "unoccluded": 0.973,
+     "min": 0,
+     "pass": true
+    },
+    "wide": {
+     "stalkW": 0.339,
+     "band": [
+      0.25,
+      0.45
+     ],
+     "heroH": 0.282,
+     "heroMin": 0.25,
+     "pass": true
+    },
+    "town": {
+     "coverage": 0.004,
+     "unoccluded": 0.618,
+     "screenH": 0.021,
+     "maxH": 0.15,
+     "pass": true
+    },
+    "kit": {
+     "pass": true
+    },
+    "top": {
+     "touchPx": 43,
+     "tipY": 1.21,
+     "topDeckY": 1.09,
+     "decksInFrame": [
+      "mist",
+      "rain",
+      "white",
+      "gold"
+     ],
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "haze": {
+     "top": 0.0248,
+     "bottom": 0.0393,
+     "topMean": 0.439,
+     "bottomMean": 0.384,
+     "pass": true,
+     "withDecks": {
+      "top": 0.0499,
+      "bottom": 0.0476
+     }
+    },
+    "pass": true
+   },
+   "extra": {
+    "kit": {
+     "ok": true,
+     "why": null,
+     "slide": 0,
+     "fov": 50,
+     "swing": 8.1,
+     "standOff": 24.54,
+     "anchorH": 0.3,
+     "anchorErr": 0
+    },
+    "Dh": 1372.4,
+    "town": {
+     "at": [
+      -236.90514266129705,
+      -231.00322733001056
+     ],
+     "yaw": -2.3435817592697297,
+     "k": 1,
+     "d": 330.88750000000005,
+     "depthHalf": 146,
+     "widthHalf": 158.5,
+     "side": 135,
+     "stalkFootX": 0.494,
+     "clear": 184.9
+    },
+    "stalkWidthShare": 0.339,
+    "heroH": 0.282,
+    "haze": 1
+   },
+   "cam": [
+    1396.7,
+    2.4,
+    -20.9
+   ],
+   "fov": 50,
+   "seconds": 23.919,
+   "look": {
+    "luma": 0.483,
+    "rms_contrast": 0.113,
+    "tonal_range": 0.322,
+    "colourfulness": 31.086,
+    "saturation": 0.231,
+    "detail": 80.503,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": true
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  },
+  {
+   "id": "H4",
+   "title": "the ladder wide v2 (row 1), vertical fov 42\u00b0, aerial haze OFF (rule-2 proof)",
+   "gate": {
+    "vis": {
+     "coverage": 0.179,
+     "unoccluded": 0.934,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": 2.46,
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.047,
+     "unoccluded": 0.966,
+     "min": 0,
+     "pass": true
+    },
+    "wide": {
+     "stalkW": 0.339,
+     "band": [
+      0.25,
+      0.45
+     ],
+     "heroH": 0.285,
+     "heroMin": 0.25,
+     "pass": true
+    },
+    "town": {
+     "coverage": 0.004,
+     "unoccluded": 0.628,
+     "screenH": 0.021,
+     "maxH": 0.15,
+     "pass": true
+    },
+    "kit": {
+     "pass": true
+    },
+    "top": {
+     "touchPx": 52,
+     "tipY": 1.28,
+     "topDeckY": 1.14,
+     "decksInFrame": [
+      "mist",
+      "rain",
+      "white",
+      "gold"
+     ],
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "kit": {
+     "ok": true,
+     "why": null,
+     "slide": 0,
+     "fov": 42,
+     "swing": 6.7,
+     "standOff": 29.09,
+     "anchorH": 0.3,
+     "anchorErr": 0.001
+    },
+    "Dh": 1660.7,
+    "town": {
+     "at": [
+      -236.90514266129705,
+      -231.00322733001056
+     ],
+     "yaw": -2.3435817592697297,
+     "k": 1,
+     "d": 330.88750000000005,
+     "depthHalf": 146,
+     "widthHalf": 158.5,
+     "side": 135,
+     "stalkFootX": 0.5,
+     "clear": 184.9
+    },
+    "stalkWidthShare": 0.339,
+    "heroH": 0.285,
+    "haze": 0,
+    "hazeOff": {
+     "top": 0.0898,
+     "bottom": 0.1008,
+     "topMean": 0.19,
+     "bottomMean": 0.203,
+     "pass": true,
+     "withDecks": {
+      "top": 0.1379,
+      "bottom": 0.1103
+     },
+     "note": "haze OFF: the same measure, shown for comparison (not a gate on the proof tile)"
+    }
+   },
+   "cam": [
+    1689.7,
+    2.4,
+    -24.6
+   ],
+   "fov": 42,
+   "seconds": 21.888,
+   "look": {
+    "luma": 0.455,
+    "rms_contrast": 0.175,
+    "tonal_range": 0.557,
+    "colourfulness": 31.234,
+    "saturation": 0.213,
+    "detail": 299.268,
+    "v1": {
+     "luma": true,
+     "rms_contrast": true,
+     "colourfulness": true
+    },
+    "v1pass": true,
+    "v1mode": "guide"
+   }
+  },
+  {
+   "id": "H5",
+   "title": "row 3: the rise at mid-shot, the camera UNDER the Mist deck looking up through it",
+   "gate": {
+    "vis": {
+     "coverage": 0.256,
+     "unoccluded": 0.998,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "kit": {
+     "pass": true
+    },
+    "under": {
+     "deckAbove": 9,
+     "below": 45,
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "kit": {
+     "ok": true,
+     "fov": 70,
+     "side": 80,
+     "r": 300,
+     "drop": 45,
+     "off": 0,
+     "el": 74,
+     "tried": 288
+    },
+    "mistBase": 209.4,
+    "camY": 164.4,
+    "camR": 300
+   },
+   "cam": [
+    48.4,
+    164.4,
+    -296.1
+   ],
+   "fov": 70,
+   "seconds": 74.328,
+   "look": {
+    "luma": 0.721,
+    "rms_contrast": 0.075,
+    "tonal_range": 0.255,
+    "colourfulness": 12.921,
+    "saturation": 0.059,
+    "detail": 3.258,
+    "v1": {
+     "luma": false,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  },
+  {
+   "id": "H6",
+   "title": "ground-level feet CU: the hero on the grass by the wet mud",
+   "gate": {
+    "vis": {
+     "coverage": 0.979,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": 3.22,
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "kit": {
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "kit": {
+     "ok": true,
+     "why": null,
+     "slide": 0,
+     "yaw": 60,
+     "el": 13,
+     "tried": 1,
+     "dist": 11.5,
+     "camY": 3.14
+    },
+    "mudAlphaAtFeet": 0.46,
+    "grass": 176
+   },
+   "cam": [
+    363.7,
+    3.1,
+    -14.2
+   ],
+   "fov": 20,
+   "seconds": 3.416,
+   "look": {
+    "luma": 0.253,
+    "rms_contrast": 0.147,
+    "tonal_range": 0.396,
+    "colourfulness": 13.542,
+    "saturation": 0.323,
+    "detail": 210.227,
+    "v1": {
+     "luma": false,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  }
+ ],
+ "errors": [],
+ "loadSeconds": 4.808,
+ "info": {
+  "hdri": {
+   "id": "kloofendal_48d_partly_cloudy_puresky",
+   "sunU": 0.595,
+   "sunEl": 48,
+   "peak": 58837.3
+  },
+  "aerial": {
+   "preset": "lastfloor",
+   "rho0": 0.00014,
+   "rho1": 3.5e-07,
+   "ymax": 2400,
+   "h": [
+    0,
+    1300
+   ],
+   "lo": [
+    0.434,
+    0.467,
+    0.565
+   ],
+   "hi": [
+    0.297,
+    0.377,
+    0.608
+   ]
+  },
+  "stalk_bark": "bark_willow_02",
+  "stems": 35,
+  "clouds": "decks",
+  "stalkR": 170.9,
+  "lastfloor_mud": "brown_mud_leaves_01",
+  "mud": {
+   "r0": 256.33125,
+   "r1": 444.30750000000006,
+   "seed": 3,
+   "tile": 16
+  },
+  "lastfloor_meadow_real": "leafy_grass",
+  "grass": {
+   "id": "grass_medium_01",
+   "meshes": 17,
+   "tris": 24730
+  },
+  "meadow": {
+   "seed": 11,
+   "look": "real",
+   "clump": {
+    "tris": 24730,
+    "height": 0.343,
+    "budget": 7000000,
+    "maxInstances": 283
+   }
+  },
+  "horizon": {
+   "r0": 3600,
+   "r1": 17000,
+   "ridge": {
+    "r": 11500,
+    "w": 3800,
+    "h": 620
+   },
+   "tris": 103680,
+   "maps": true
+  },
+  "towns": [
+   {
+    "id": 89668928964280,
+    "name": "Farm Town Models Map Farmhouse Village Farmer Hall",
+    "size": [
+     317,
+     27.2,
+     292
+    ],
+    "parts": 4928,
+    "tris": 59136,
+    "ground": 332.5,
+    "baseplate": true
+   }
+  ],
+  "facePack": {
+   "loaded": 18,
+   "missing": []
+  },
+  "heroPlastic": {
+   "beveled": 0,
+   "materials": 6,
+   "strippedMaps": 0
+  },
+  "heroItems": {
+   "hair": {
+    "id": 14921100234,
+    "name": "Horn.002Accessory",
+    "tris": 1354
+   },
+   "hat": {
+    "id": 6413944746,
+    "name": "Red Bear Beanie",
+    "tris": 1813
+   },
+   "missing": [],
+   "fit": {
+    "pass": true,
+    "drop": 0.12,
+    "scale": 0.92
+   }
+  },
+  "heroFace": {
+   "packActive": true,
+   "faceY": 0.49,
+   "faceDrop": 0.23,
+   "cast": "hero-beanie"
+  },
+  "deckAxis": {
+   "tier-mist": [
+    -1,
+    0.013
+   ],
+   "tier-rain": [
+    -1,
+    0.013
+   ],
+   "tier-white": [
+    -1,
+    0.013
+   ],
+   "tier-gold": [
+    -1,
+    0.013
+   ],
+   "tier-last": [
+    -1,
+    0.013
+   ]
+  },
+  "have": {
+   "stalk": true,
+   "hero": true,
+   "meadow": true,
+   "mud": true,
+   "aerial": true,
+   "town0": true
+  },
+  "sun": {
+   "el": 47.98828125,
+   "I": 3.2,
+   "exposure": 1
+  },
+  "skyAmb": {
+   "top": [
+    0.383,
+    0.45,
+    0.666
+   ]
+  }
+ },
+ "fixtureErrors": [],
+ "titles": {
+  "H1": "the ladder wide v2 (row 1), vertical fov 35\u00b0",
+  "H2": "the ladder wide v2 (row 1), vertical fov 42\u00b0",
+  "H3": "the ladder wide v2 (row 1), vertical fov 50\u00b0",
+  "H4": "the ladder wide v2 (row 1), vertical fov 42\u00b0, aerial haze OFF (rule-2 proof)",
+  "H5": "row 3: the rise at mid-shot, the camera UNDER the Mist deck looking up through it",
+  "H6": "ground-level feet CU: the hero on the grass by the wet mud"
+ },
+ "rendered": 6,
+ "gatesPass": 6,
+ "beforeLook": {
+  "luma": 0.465,
+  "rms_contrast": 0.143,
+  "tonal_range": 0.384,
+  "colourfulness": 33.348,
+  "saturation": 0.284,
+  "detail": 60.951,
+  "v1": {
+   "luma": true,
+   "rms_contrast": false,
+   "colourfulness": true
+  },
+  "v1pass": false,
+  "v1mode": "guide"
+ },
+ "look": {
+  "v1Bands": {
+   "luma": [
+    0.38,
+    0.62
+   ],
+   "rms_contrast": [
+    0.17,
+    0.26
+   ],
+   "colourfulness": [
+    28,
+    60
+   ]
+  },
+  "mode": "guide",
+  "tilesV1Pass": 1,
+  "tilesMeasured": 6
+ }
+}
