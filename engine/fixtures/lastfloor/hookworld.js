@@ -22,7 +22,7 @@ import {solveShot, heightFrac, partBox, movePose, deocclude} from '../../shotkit
 import {project} from '../../cine.js';
 import {loadItem, robloxProp} from '../../roblox.js';
 import {createStalk, stalkJoints, stalkStill, STALK} from '../../../parts/beanstalk.js';
-import {CLOUDVOL, CLOUDDECK, cloudClearance, cloudEnvelope, setDeckAxis, setDeckAerial, deckSlab} from '../../../parts/cloudvol.js';
+import {CLOUDVOL, CLOUDDECK, cloudClearance, cloudEnvelope, setDeckAxis, setDeckAerial, deckSlab, deckShadowProxy} from '../../../parts/cloudvol.js';
 import {installAerial} from '../../aerial.js';
 import {createHorizon} from '../../../parts/horizon.js';
 import {lookUpFrame} from '../../shotkit.js';
@@ -169,7 +169,7 @@ const W = o => o.getWorldPosition(new T.Vector3());
 
 // ---- gates (as RIG-3, rig3.js): coverage + unoccluded (id masks), clearance, whole-in-frame
 const MW = 180, MH = 320, mrt = new T.WebGLRenderTarget(MW, MH), px = new Uint8Array(MW * MH * 4), WHITE = new T.MeshBasicMaterial({color: '#fff', fog: false}), BLACK = new T.MeshBasicMaterial({color: '#000', fog: false});
-const hidden = o => /mist|fog|cloudvol|^horizon$|^farland|^treeImpostors|^tree3d_/.test(o.name);   // the volume clouds are judged by K-CLOUD (their own density field), never as a mask occluder
+const hidden = o => /mist|fog|cloudvol|^cloudshadow|^horizon$|^farland|^treeImpostors|^tree3d_/.test(o.name);   // the volume clouds are judged by K-CLOUD (their own density field), never as a mask occluder
 let maskClip = null, lastMask = null;
 function maskCount(subjects, occluders) { WHITE.clippingPlanes = maskClip ? [maskClip] : null; renderer.localClippingEnabled = !!maskClip; WHITE.needsUpdate = true; const saved = [], subj = new Set(); for (const s of subjects) s.traverse(o => o.isMesh && subj.add(o));
   scene.traverse(o => { if (!o.isMesh) return; saved.push([o, o.material, o.visible]); if (hidden(o)) { o.visible = false; return; } if (subj.has(o)) { const src = [].concat(o.material)[0]; if (src?.alphaTest) { const m = WHITE.clone(); m.alphaTest = /^cloud-/.test(o.name) ? .35 : src.alphaTest; m.map = src.map ?? null; m.alphaMap = src.alphaMap ?? null; m.side = T.DoubleSide; o.material = m; } else o.material = WHITE; }
@@ -249,6 +249,11 @@ function heroScreenH() { const b = heroBox(), a = new T.Vector3(b.min.x, b.min.y
 // The decks' `back` reach points AWAY from the ladder-wide side (setDeckAxis), so from row 1 each deck is a wide thin layer with sky between the tiers.
 const LADDER = {anchorH: .3, anchorX: -.5, subjectX: .04, horizonY: -.42, camH: 2.4, stalkW: .34, townSide: [75, 135]};
 if (HWX && stalk?.deckClouds) { const away = HW3 && Q.get('deckdir') === 'toward' ? hookDir() : hookDir().negate(); stalk.tiers.forEach(tg => { const m = tg.children[0]; info.deckAxis = info.deckAxis ?? {}; info.deckAxis[tg.name] = setDeckAxis(T, m, tg.userData.vol, away).map(v => +v.toFixed(3)); }); }
+// HOOK PREVIS 2 (row-3 page only, &cshadow=1): the decks' CLOUD SHADOW from the one sun (parts/cloudvol.js deckShadowProxy: caster-only sheets, alpha = the deck's own
+// vertical opacity); the far-land fields receive it too (the meadow already does). Rows 1–2 (R1a locked) are built without it: their shadow frustum is ~30 studs anyway.
+const CSHADOW = HP && Q.has('cshadow') && !!stalk?.deckClouds;
+if (CSHADOW) { info.cloudShadow = {}; stalk.tiers.forEach(tg => { const m = tg.children.find(c => /^cloudvol-/.test(c.name)), px = deckShadowProxy(T, m, tg.userData.vol, {slant: 1 / Math.max(.2, setSun().y)}); tg.add(px); info.cloudShadow[tg.name] = px.userData.meanAlpha; });
+  farland?.ring && (farland.ring.receiveShadow = true); }
 // the town BESIDE the base: the smallest turn (townkit `side`, 75–135°, toward screen-right, the side away from the hero) at which the whole town box sits to the
 // right of the stalk's foot on screen (never in front of it); without a camera (H5 / H6) the middle of the range
 function showTownBeside(k, cam = false) { towns.forEach((t, i) => { if (t) t.prop.visible = i === k; }); const t = towns[k]; if (!t) return null; const d = hookDir();
@@ -401,6 +406,7 @@ function heroHug(p, yawDeg, headTurn) { const s = samplePose('idle', 0); s.pivot
 // at LEAF1.y studs, blade out along the bark normal (lifted LEAF1.lift°), the first leaf's length; on the sunlit side LEAF1.az° from the sun, away from the row-1
 // lens (R1a is checked against its farm tile by the MATCH gate). Static world piece (in every HP frame).
 const LEAF1 = {az: +(Q.get('leafaz') ?? -100), ys: [5, 7, 9, 11], lift: 6, sink: 1.2};
+const HPLAN = HP ? await fetchJson('stories/last-floor/hook-shots.json') : null;   // (read early: the legacy first leaf is placed only for a legacy row-2 plan)
 let leaf1 = null;
 function placeLeaf1() { if (!stalk || leaf1) return leaf1; scene.updateMatrixWorld(true); const az = (sunAz() + LEAF1.az) * D, d = new T.Vector3(Math.sin(az), 0, Math.cos(az)), bark = []; stalk.stalk.traverse(m => { if (m.isMesh && m.visible) { m.geometry.computeBoundingSphere(); m.geometry.computeBoundingBox(); bark.push(m); } });
   let h = null, azUsed = null, bestR = -1, yUsed = null; for (const yy of LEAF1.ys) { for (let o = -30; o <= 30; o += 2.5) { const a2 = az + o * D, d2 = new T.Vector3(Math.sin(a2), 0, Math.cos(a2)); rc.set(d2.clone().multiplyScalar(900).setY(yy), d2.clone().negate()); rc.far = 900;
@@ -413,7 +419,7 @@ function placeLeaf1() { if (!stalk || leaf1) return leaf1; scene.updateMatrixWor
   const len = stalk.leaves.geometry && (() => { const M = new T.Matrix4(); stalk.leaves.getMatrixAt(0, M); return new T.Vector3().setFromMatrixScale(M).x; })();
   leaf1 = new T.Mesh(stalk.leaves.geometry, stalk.leaves.material); leaf1.name = 'leaf-first'; leaf1.castShadow = true; leaf1.receiveShadow = true; leaf1.position.copy(h.point).addScaledVector(n, -LEAF1.sink); leaf1.quaternion.copy(q); leaf1.scale.setScalar(len);
   scene.add(leaf1); leaf1.updateMatrixWorld(true); leaf1.userData = {root: h.point.clone(), n, len, stem: h.object.name, az: azUsed, y: yUsed}; return leaf1; }
-if (HP && Q.get('rows') !== '3') { try { placeLeaf1(); } catch (e) { info.leaf1 = {error: e.message}; } if (leaf1) info.leaf1 = {stem: leaf1.userData.stem, az: leaf1.userData.az, y: leaf1.userData.y, root: leaf1.userData.root.toArray().map(v => +v.toFixed(1)), len: +leaf1.userData.len.toFixed(1)}; }
+if (HP && Q.get('rows') !== '3' && !HPLAN?.rows.find(r => r.row === 2)?.insert) { try { placeLeaf1(); } catch (e) { info.leaf1 = {error: e.message}; } if (leaf1) info.leaf1 = {stem: leaf1.userData.stem, az: leaf1.userData.az, y: leaf1.userData.y, root: leaf1.userData.root.toArray().map(v => +v.toFixed(1)), len: +leaf1.userData.len.toFixed(1)}; }
 // the standing spot: feet on the blade (a ray down onto it) at x studs out from the root, chest ~1.4 studs from the bark (a ray back along the bark normal)
 function firstLeafSpot() { const L = leaf1; if (!L) return {tried: 0, why: {noLeaf: 'leaf not placed'}}; const bark = []; stalk.stalk.traverse(m => { if (m.isMesh && m.visible) bark.push(m); }); let best = null, tried = 0; const why = {noLeaf: 0, noBark: 0};
   const {root, n} = L.userData;
@@ -443,6 +449,60 @@ function hpRow2(v) { return {title: `row 2 ${v.id}: ` + v.note, need: ['stalk', 
     leaf: {piece: 'leaf-first (stalk leaf geometry + material, rooted in ' + leaf1.userData.stem + ')', xStuds: S0.x, slopeDeg: S0.slopeDeg, feetY: +feet.y.toFixed(2), aboveGround: +(feet.y - groundY0).toFixed(2), barkGap: +S0.barkD.toFixed(2), tried: S0.tried},
     pose: 'hug (HUG pose data) + head turn ' + headTurn + '°', lensFromBody: lensRel, freeAz: free, face: v.face, faceNote: "Face Pack has no eyes-shut face; '" + v.face + "' is the nearest mapped expression", move: {...v.move, u: +u.toFixed(3)}},
     after: () => { setFace6(hero, 'neutral'); }}; }}; }
+// ---- ROW 2 v2 = THE INSERT SET (HOOK PREVIS 2, owner 2026-12-10 "cheat the shot"): the CAMERA spot was chosen FIRST (a search over the outer faces of the outermost
+// big stems near the ground: open air outside, the meadow behind, the sun beside), then ONE extra first leaf (the stalk's own leaf geometry + material) rooted on
+// that stem's surface and the hero on it. The placement is DATA (hook-shots.json row 2 `insert`: stem id, surface point, outward normal), the same on the farm as
+// locally; it is ASSERTED on load: a ray back along the normal must hit THAT stem within .5 stud of the point, else a hard FAIL naming both ids (no fallback).
+// The insert leaf exists only while a row-2 frame is rendered (an insert set: it is never in the row-1 frames, so R1a's MATCH is untouched).
+// The hug (HUG2 pose data; pivots are XYZ Euler: [-~π/2, 0, θ] = the arm level and forward, opened θ to the side): body pressed to the bark (chest ~.7 stud
+// from it), both arms reaching ROUND the stem (the far arm forward and ~50° wide round the curve of the bark, not straight out in front; the face-side arm reaches UP round the stem above his head,
+// clinging: an arm on the lens side at chest height crossed his face in every lens spot, measured), head turned
+// to the lens (the cheek on the bark), Face Pack 'scared'.
+const HUG2 = {shoulder: [-1.45, 0, .85], upArm: [-2.55, 0, .3], leftHip: [-.12, 0, -.08], rightHip: [.1, 0, .08], lean: .06, chest: .7};
+function heroHug2(p, yawDeg, headTurn) { const s = samplePose('idle', 0); s.pivots.rightShoulder = [HUG2.shoulder[0], 0, HUG2.shoulder[2]]; s.pivots.leftShoulder = [HUG2.shoulder[0], 0, -HUG2.shoulder[2]];
+  s.pivots.leftHip = HUG2.leftHip; s.pivots.rightHip = HUG2.rightHip; if (headTurn > 0) s.pivots.leftShoulder = [HUG2.upArm[0], 0, -HUG2.upArm[2]]; else s.pivots.rightShoulder = [HUG2.upArm[0], 0, HUG2.upArm[2]];   // the face-side (near) arm reaches UP round the stem above his head (clinging): it never crosses the face
+  s.pivots.head = [.05, headTurn, 0]; s.root.lean = HUG2.lean; applyPoseSample(hero, s, {position: p.toArray(), yaw: yawDeg * D}); hero.root.updateMatrixWorld(true); }
+const INS = {leaf: null, check: null};
+function insertCheck(ins) { if (INS.check) return INS.check; scene.updateMatrixWorld(true); const bark = []; stalk.stalk.traverse(m => { if (m.isMesh && m.visible) bark.push(m); });
+  const P = new T.Vector3(...ins.point), n = new T.Vector3(...ins.normal).setY(0).normalize(); rc.set(P.clone().addScaledVector(n, 25), n.clone().negate()); rc.far = 40; const h = rc.intersectObjects(bark, false)[0];
+  const got = h?.object.name ?? null, miss = h ? +h.point.distanceTo(P).toFixed(2) : null; INS.check = {want: ins.stem, got, missStuds: miss, pass: got === ins.stem && miss != null && miss <= .5,
+    why: got !== ins.stem ? `FAIL: the insert stem is ${got} here, the plan says ${ins.stem}` : miss > .5 ? `FAIL: the ${got} surface is ${miss} studs from the planned point` : null}; return INS.check; }
+function insertLeaf(ins) { if (INS.leaf) return INS.leaf; const P = new T.Vector3(...ins.point), n = new T.Vector3(...ins.normal).setY(0).normalize(), lift = ins.lift * D, out = n.clone().multiplyScalar(Math.cos(lift)).setY(Math.sin(lift)).normalize();
+  const side = new T.Vector3().crossVectors(new T.Vector3(0, 1, 0), out).normalize(), up = new T.Vector3().crossVectors(out, side).normalize(), q = new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(out, up, side.clone().negate()));
+  const M = new T.Matrix4(); stalk.leaves.getMatrixAt(0, M); const len = new T.Vector3().setFromMatrixScale(M).x * ins.leafK;
+  const L = new T.Mesh(stalk.leaves.geometry, stalk.leaves.material); L.name = 'leaf-insert'; L.castShadow = true; L.receiveShadow = true; L.position.copy(P).addScaledVector(n, -ins.sink); L.quaternion.copy(q); L.scale.setScalar(len); L.visible = false;
+  scene.add(L); L.updateMatrixWorld(true); L.userData = {root: P.clone(), n, len}; INS.leaf = L; return L; }
+// the standing spot: feet on the blade (a ray down onto it), the chest HUG2.chest studs from the bark (a ray back along the normal at chest height)
+function insertSpot(ins) { const L = INS.leaf, bark = []; stalk.stalk.traverse(m => { if (m.isMesh && m.visible) bark.push(m); }); const {root, n} = L.userData; let best = null;
+  for (let x = .5; x <= 6; x += .125) { const q = root.clone().addScaledVector(n, x - ins.sink); rc.set(q.clone().setY(q.y + 12), new T.Vector3(0, -1, 0)); rc.far = 30; const h = rc.intersectObject(L, false)[0]; if (!h) continue;
+    const feet = h.point.clone(); rc.set(feet.clone().setY(feet.y + 3), n.clone().negate()); rc.far = 30; const b = rc.intersectObjects(bark, false)[0]; if (!b) continue;
+    const sc = Math.abs(b.distance - HUG2.chest); if (!best || sc < best.sc) best = {sc, feet, barkD: b.distance, x}; }
+  return best; }
+// GROUND BELOW: ground pixels (meadow ground + grass + mud) in the frame's lower third (occluders drawn) > 0
+function groundBelow() { const g = []; for (const o of [meadow?.group, mud?.mesh]) o?.traverse(m => m.isMesh && g.push(m)); maskCount(g, true); let n = 0, all = 0; for (let y = 0; y < Math.floor(MH / 3); y++) for (let x = 0; x < MW; x++) if (lastMask[(y * MW + x) * 4] > 127) n++;   // mask rows are bottom-up
+  for (let i = 0; i < lastMask.length; i += 4) if (lastMask[i] > 127) all++; return {lowerThird: +(n / (MW * Math.floor(MH / 3))).toFixed(3), frame: +(all / (MW * MH)).toFixed(3), pass: n > 0}; }
+function hpRow2i(v, ins) { return {title: `row 2 ${v.id}: ` + v.note, need: ['stalk', 'hero', 'meadow', 'mud', 'aerial'], f: (u = 0) => {
+  setSun(); aerial.set(1); showTownSide(0, WORM.townSide); const chk = insertCheck(ins);
+  if (!chk.pass) return {subjects: [hero.root], min: .25, kitOk: false, placement: chk, extra: {insert: chk}, focus: 20};
+  const L = insertLeaf(ins); L.visible = true; const S0 = insertSpot(ins);
+  if (!S0) return {subjects: [hero.root], min: .25, kitOk: false, placement: {...chk, pass: false, why: 'FAIL: no standable spot on the insert leaf'}, extra: {insert: chk}, focus: 20, after: () => { L.visible = false; }};
+  const n = L.userData.n, toB = n.clone().negate(), feet = S0.feet.clone(), yawB = Math.atan2(toB.x, toB.z) / D, nAz = Math.atan2(n.x, n.z) / D;
+  // the lens: v.th° round from the face normal (sign = the side), v.el° up; the head turns toward it (cheek on the bark), the kit frames him (CLOSE) and verifies the move
+  const sideSign = Math.sign(v.th), lensAz = nAz + v.th, rel = ((lensAz - yawB + 540) % 360) - 180, headTurn = Math.sign(rel) * Math.min(v.turnMax ?? 90, Math.max(40, Math.abs(rel) - v.yaw));   // rel = the lens's azimuth from his facing (as HP row 2)
+  heroHug2(feet, yawB, headTurn * D); setFace6(hero, v.face);
+  const b = heroBox(), hb = partBox(arr(b), 'head', 'actor'), sub = [{name: 'hero', kind: 'thing', box: {min: [Math.min(feet.x - 1.2, hb.min[0]), feet.y + v.cutY, Math.min(feet.z - 1.2, hb.min[2])], max: [Math.max(feet.x + 1.2, hb.max[0]), b.max.y, Math.max(feet.z + 1.2, hb.max[2])]}}];
+  const test = kitTest(rayObjs(), [['hero', heroSamples(), isHero]]); let S = null, shot = null, tried = 0;
+  for (const dy of [0, 8, -8, 16]) { for (const de of [0, 6]) { tried++;
+    const sh = {type: 'CLOSE', subjects: ['hero'], angle: {yaw: lensAz + dy * sideSign, el: v.el + de}, framing: {fov: v.fov, fill: v.fill, part: 'all'}, move: v.move.kind === 'static' ? {kind: 'static'} : {kind: v.move.kind, k: v.move.k, dir: v.move.dir ?? 1}, dur: 1};
+    const c = solveShot(sh, sub, {aspect: camera.aspect, test, deocc: {step: .5, maxForward: .15, maxBack: .15}}); if (!S || (c.ok && !S.ok)) { S = c; shot = sh; } if (c.ok) break; } if (S.ok) break; }
+  look(S.sample(u)); fitShadow(feet, 40);
+  if (DEV && Q.has('dbg2')) { const P = feet.clone().addScaledVector(n, 14).add(new T.Vector3(0, 6, 0)).addScaledVector(new T.Vector3(-n.z, 0, n.x), 10); look({position: P.toArray(), target: feet.clone().setY(feet.y + 2.5).toArray(), fov: 45}); }   // ?dev only: an overview of the staging
+  const groundY0 = (() => { rc.set(feet.clone().setY(feet.y - .3), new T.Vector3(0, -1, 0)); rc.far = 100; const g = rc.intersectObjects(meadow ? [meadow.group, ...(mud ? [mud.mesh] : [])] : [], true)[0]; return g ? g.point.y : 0; })();
+  return {subjects: [hero.root], min: .25, kitOk: S.ok, face: true, ground: true, placement: chk, focus: camera.position.distanceTo(feet),
+    extra: {kit: {ok: S.ok, why: S.why, slide: S.slide, fov: +camera.fov.toFixed(1), yaw: +shot.angle.yaw.toFixed(1), el: shot.angle.el, tried, lensFromNormal: v.th},
+      insert: {...chk, stem: ins.stem, point: ins.point, normal: ins.normal, piece: 'leaf-insert (stalk leaf geometry + material, rooted on ' + ins.stem + ')', xStuds: S0.x, feetY: +feet.y.toFixed(2), aboveGround: +(feet.y - groundY0).toFixed(2), chestToBark: +S0.barkD.toFixed(2)},
+      pose: 'hug2 (arms round the stem) + head turn ' + Math.round(headTurn) + '°', face: v.face, faceNote: "Face Pack has no eyes-shut face; '" + v.face + "' is the nearest mapped expression", move: {...v.move, u: +u.toFixed(3)}},
+    after: () => { setFace6(hero, 'neutral'); L.visible = false; }}; }}; }
 // ROW 3: the lens under (or at) the Rain deck, near the stems; candidates scored: the kit's ray test + clearance + K-CLOUD ok, W1 visible, W1 SMALLEST on screen
 function hpRow3(v) { return {title: `row 3 ${v.id}: ` + v.note, need: ['stalk', 'aerial', 'town0', 'meadow', 'land'], f: (u = 0) => {
   setSun(); aerial.set(1); const TP = showTownSide(0, WORM.townSide); hero.root.visible = false;
@@ -461,6 +521,43 @@ function hpRow3(v) { return {title: `row 3 ${v.id}: ` + v.note, need: ['stalk', 
     extra: {kit: {ok: best.chk.ok, side: best.side, townAz: +townAz.toFixed(1), standOffWidths: best.k, pitch: best.pitch, fov: v.fov, sx: v.sx, tried, check: best.chk}, camY: +camera.position.y.toFixed(1), camR: +Math.hypot(camera.position.x, camera.position.z).toFixed(1),
       stemR: +best.rS.toFixed(1), stemsFromLens: +best.nearD.toFixed(1), rainBase: +deckBase(rain).toFixed(1), town: TP, townDist: +camera.position.clone().setY(0).distanceTo(tc.clone().setY(0)).toFixed(1), move: {...v.move, u: +u.toFixed(3)}},
     after: () => { hero.root.visible = true; }}; }}; }
+// ROW 3 v2 (HOOK PREVIS 2, owner 2026-12-10: "the camera at White / Gold height beside the stalk, looking AWAY from W1 out over the fields"; W1 does not move):
+// the view azimuth = W1's azimuth + 180° + v.yaws[i] (the town BEHIND the lens), the pitch from v.pitches; the lens sits beside the stalk so the stalk's axis lands
+// at screen x = v.sx (the near stalk solid at the frame's edge), v.outs stem widths off the stems' surface at that height; height from v.at = {deck, side, by}
+// (over: by studs above the deck's top; under: below its base; between: halfway between two decks). Candidates in plan order; the first one whose move clears
+// the kit's ray test + K-CLOUD + the town gate (W1 out of frame or <= .06) wins (deterministic). Move: rise / drift (pure in u).
+function lensY(at) { const tg = n => stalk.tiers.find(t => t.name === 'tier-' + n); if (at.side === 'over') return deckTop(tg(at.deck)) + at.by; if (at.side === 'under') return deckBase(tg(at.deck)) - at.by;
+  return (deckTop(tg(at.deck)) + deckBase(tg(at.to))) / 2 + (at.by ?? 0); }
+function hpRow3g(v) { return {title: `row 3 ${v.id}: ` + v.note, need: ['stalk', 'aerial', 'town0', 'meadow', 'land'], f: (u = 0) => {
+  setSun(); aerial.set(1); const TP = showTownSide(0, WORM.townSide); hero.root.visible = false;
+  const y = lensY(v.at), objs = rayObjs(), town = towns[0].prop, tc = boxOf(town).getCenter(new T.Vector3()), townAz = Math.atan2(tc.x, tc.z) / D, tanH = Math.tan(v.fov / 2 * D) * camera.aspect; let pick = null, first = null, tried = 0;
+  cands: for (const yo of v.yaws) for (const pitch of v.pitches) for (const k of v.outs) { tried++;
+    const az = townAz + 180 + yo, f = new T.Vector3(Math.sin(az * D), 0, Math.cos(az * D)), right = new T.Vector3(-f.z, 0, f.x), al = Math.atan(v.sx * tanH);   // the axis at screen x = sx (horizontal angle al from the view)
+    const toAx = f.clone().multiplyScalar(Math.cos(al)).addScaledVector(right, Math.sin(al)), azS = Math.atan2(-toAx.x, -toAx.z) / D, rS = stemSurfaceR(y, azS); if (rS == null) continue;
+    const P = toAx.clone().multiplyScalar(-(rS + k * 2 * rS)).setY(y), tgt = P.clone().add(new T.Vector3(f.x * Math.cos(pitch * D), Math.sin(pitch * D), f.z * Math.cos(pitch * D)).multiplyScalar(300));
+    const P0 = {position: P.toArray(), target: tgt.toArray(), fov: v.fov}, poseAt = uu => movePose(P0, {kind: v.move.kind, k: v.move.studs * (v.move.kind === 'rise' ? 2 : 1) / 300, dir: v.move.dir ?? 1}, SM(uu), 0);
+    const chk = checkMove(poseAt, kitTest(objs, [['stalk', stalkSamples().filter(p => Math.abs(p.y - y) < 260), isStalk, .3]])); look(poseAt(u)); const tg = townGate(town), townOk = tg.coverage <= .0005 || tg.screenH <= .06;
+    const c = {P0, poseAt, yo, pitch, k, rS, azS, chk, town: tg, townOk, ok: chk.ok && townOk}; first = first ?? c; if (c.ok) { pick = c; break cands; } }
+  const best = pick ?? first; if (!best) return {subjects: [stalk.stalk], min: .08, kcloud: true, kitOk: false, extra: {kit: {ok: false, why: 'no candidate', tried}}, focus: 400, after: () => { hero.root.visible = true; }};
+  look(best.poseAt(u)); fitShadow(new T.Vector3(0, 300, 0), 1800);
+  return {subjects: [stalk.stalk], min: .08, kcloud: true, kitOk: best.ok, townAway: town, nearStalk: v.nearR, drop: true, cshadow: true, focus: 400,
+    extra: {kit: {ok: best.chk.ok, picked: !!pick, lookAz: +(townAz + 180 + best.yo).toFixed(1), townAz: +townAz.toFixed(1), yawFromAway: best.yo, standOffWidths: best.k, pitch: best.pitch, fov: v.fov, sx: v.sx, tried, check: best.chk},
+      at: v.at, camY: +camera.position.y.toFixed(1), camR: +Math.hypot(camera.position.x, camera.position.z).toFixed(1), stemR: +best.rS.toFixed(1), town: TP,
+      townDist: +camera.position.clone().setY(0).distanceTo(tc.clone().setY(0)).toFixed(1), decks: Object.fromEntries(stalk.tiers.map(t => [t.name.replace('tier-', ''), [+deckBase(t).toFixed(0), +deckTop(t).toFixed(0)]])), move: {...v.move, u: +u.toFixed(3)}},
+    after: () => { hero.root.visible = true; }}; }}; }
+// TOWN AWAY (row 3 v2): W1 out of frame (coverage 0), or a speck at the edge (its projected box height <= .06)
+function townAway(prop) { const g = townGate(prop), out = g.coverage <= .0005; return {coverage: g.coverage, screenH: g.screenH, out, maxH: .06, pass: out || g.screenH <= .06}; }
+// CLOUD SHADOW (row 3 v2, "the decks read as floating"): the ground pixels (meadow / far land) that the deck shadows darken by >= 4 % (the same frame rendered with
+// the caster sheets hidden, decks not drawn in both); >= 1 % of the frame
+function cloudShadowGate(w, h, focus) { const prox = []; scene.traverse(o => { if (/^cloudshadow/.test(o.name)) prox.push(o); }); if (!prox.length) return {pass: false, why: 'no cloud-shadow casters (&cshadow)'};
+  const grounds = new Set(); for (const o of [meadow?.group, mud?.mesh, horizon?.mesh, farland?.group]) o?.traverse(m => m.isMesh && grounds.add(m));
+  const saved = []; scene.traverse(o => { if (!o.isMesh) return; saved.push([o, o.material, o.visible]); if (/cloudvol|mist|fog/.test(o.name)) { o.visible = false; return; } if (/^cloudshadow/.test(o.name)) return; o.material = grounds.has(o) ? WHITE : BLACK; });
+  const bg = scene.background, env = scene.environment; scene.background = null; scene.environment = null; renderer.setRenderTarget(mrt); renderer.setClearColor('#000', 1); renderer.clear(); renderer.render(scene, camera);
+  renderer.readRenderTargetPixels(mrt, 0, 0, MW, MH, px); renderer.setRenderTarget(null); for (const [o, m, vv] of saved) { o.material = m; o.visible = vv; } scene.background = bg; scene.environment = env; const gm = px.slice();
+  const V = vols(), P = {w, h, exposure: EXPO, dofK: 0, focus, bloom: .5, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true}; V.forEach(o => { o.visible = false; });
+  post.render(scene, camera, P); const Lon = lumaFrame(MW, MH); prox.forEach(o => { o.visible = false; }); post.render(scene, camera, P); const Loff = lumaFrame(MW, MH); prox.forEach(o => { o.visible = true; }); V.forEach(o => { o.visible = true; });
+  let g = 0, sh = 0; for (let y = 0; y < MH; y++) { const yi = MH - 1 - y; for (let x = 0; x < MW; x++) if (gm[(yi * MW + x) * 4] > 127) { g++; if (Lon[y * MW + x] < Loff[y * MW + x] * .96) sh++; } }
+  return {groundShare: +(g / (MW * MH)).toFixed(3), shadowShare: +(sh / (MW * MH)).toFixed(3), ofGround: g ? +(sh / g).toFixed(3) : 0, min: .01, pass: sh / (MW * MH) >= .01}; }
 // GATES (HOOK PREVIS, computed AFTER the tile's png is captured, so they never touch the saved frame):
 // TOWN TINY: W1's projected box height <= .06 of the frame (and visible), the visible mask height reported
 function townTiny(prop) { const g = townGate(prop); maskCount([prop], true); let y0 = MH, y1 = -1; for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) if (lastMask[(y * MW + x) * 4] > 127) { y0 = Math.min(y0, y); y1 = Math.max(y1, y); break; }
@@ -499,7 +596,7 @@ function faceGate() { const fl = hero.faceLayer; if (!fl) return {pass: false, w
 const HS = HP ? await fetchJson('stories/last-floor/hook-shots.json') : null, HPV = {};
 if (HP) { for (const k of Object.keys(TILES)) delete TILES[k];
   for (const row of HS.rows) if ((Q.get('rows') ?? '1,2,3').split(',').map(Number).includes(row.row)) for (const v of row.variants) { HPV[v.id] = {row: row.row, syncU: row.syncU};
-    TILES[v.id] = row.row === 1 ? hpRow1(v) : row.row === 2 ? hpRow2(v) : hpRow3(v); } }
+    TILES[v.id] = row.row === 1 ? hpRow1(v) : row.row === 2 ? (v.insert ? hpRow2i(v, row.insert) : hpRow2(v)) : v.at ? hpRow3g(v) : hpRow3(v); } }
 // ROW-1 hero gate: the hero's on-screen height (his visible mask rows, clipped to the frame) >= 1/6, >= 90 % unoccluded, his head (face) inside the frame
 function heroGate() { const v = visibility([hero.root], 0); maskCount([hero.root], false); let y0 = MH, y1 = -1; for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) if (lastMask[(y * MW + x) * 4] > 127) { y0 = Math.min(y0, y); y1 = Math.max(y1, y); break; }
   const hh = y1 >= y0 ? (y1 - y0 + 1) / MH : 0, hb = partBox(arr(heroBox()), 'head', 'actor'); let headIn = true; for (const x of [hb.min[0], hb.max[0]]) for (const y of [hb.min[1], hb.max[1]]) for (const z of [hb.min[2], hb.max[2]]) { const q = new T.Vector3(x, y, z).project(camera); if (Math.abs(q.x) > 1 || Math.abs(q.y) > 1 || q.z >= 1) headIn = false; }
@@ -553,6 +650,7 @@ function render(id, w, h, u = HPV[id]?.syncU) {
   if (r.wideGate) { const wg = r.wideGate, sw = r.extra.stalkWidthShare, hh = r.extra.heroH; gate.wide = {stalkW: sw, band: wg.stalkW, heroH: hh, heroMin: +wg.heroH.toFixed(3), pass: sw >= wg.stalkW[0] && sw <= wg.stalkW[1] && hh >= wg.heroH}; }
   if (r.town) gate.town = townGate(r.town);
   if (r.kitOk != null) gate.kit = {pass: !!r.kitOk};
+  if (r.placement) gate.placement = r.placement;
   if (r.under) gate.under = r.under;
   if (r.heroGate) gate.hero = heroGate(r.heroGate);
   if (r.worm) gate.lens = {camY: +camera.position.y.toFixed(2), min: 2, pass: camera.position.y >= 2};   // the ground is flat y = 0 here (the mud is not a clearance occluder)
@@ -568,6 +666,9 @@ function render(id, w, h, u = HPV[id]?.syncU) {
   if (HP) { const Lwith = lumaFrame(MW, MH);   // HOOK PREVIS gates: measured after the frame is saved (they render their own masks / on-off frames)
     if (r.face) { gate.face = faceGate(); gate.hero = heroGate(); gate.hero.pass = gate.hero.headInFrame && gate.hero.unoccluded >= .9; gate.lens = {camY: +camera.position.y.toFixed(2), pass: true}; }
     if (r.townTiny) gate.townTiny = townTiny(r.townTiny);
+    if (r.townAway) gate.townTiny = townAway(r.townAway);
+    if (r.ground) gate.groundBelow = groundBelow();
+    if (r.cshadow) gate.cloudShadow = cloudShadowGate(w, h, r.focus ?? 50);
     if (r.nearStalk) gate.nearStalk = nearStalk(r.nearStalk, w, h, r.focus ?? 50);
     if (r.drop) gate.drop = dropGate(w, h, r.focus ?? 50, Lwith); }
   r.after?.();
@@ -583,4 +684,4 @@ function renderStrip(id, w, h, u) { const t = TILES[id], miss = t.need.filter(k 
   return {id, u, png, gate, cam: camera.position.toArray().map(v => +v.toFixed(1)), fov: +camera.fov.toFixed(1), move: r.extra?.move ?? null}; }
 info.have = have; info.sun = {el: SUN.el, I: SUN.I, exposure: EXPO}; info.skyAmb = {top: SKYAMB.top.toArray().map(v => +v.toFixed(3))};
 window.__hookworld = {ready: true, errors, info, renderStrip, hp: HP ? HPV : null, tiles: Object.keys(TILES), titles: Object.fromEntries(Object.entries(TILES).map(([k, v]) => [k, v.title])), render};
-if (DEV) window.__hwdbg = {T, scene, stalk, meadow, mud, towns, camera, SUN};
+if (DEV) window.__hwdbg = {T, scene, stalk, meadow, mud, towns, camera, SUN, probe: src => eval(src)};   // ?dev only: probe = the page's own functions for staging searches (never on the farm)

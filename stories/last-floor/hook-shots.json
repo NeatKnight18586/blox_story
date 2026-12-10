@@ -1,6 +1,6 @@
 {
  "episode": "last-floor",
- "doc": "HOOK PREVIS plan (rows 1-3 = PICTURE_LOCK S1 HOOK). Per row: shot type, MUST SEE + SYNC word (PICTURE_LOCK v1 rows 1-3), PLACEHOLDER VO times (PREFLIGHT row table, 3.3 words/s + .25 s gaps; real cues after Mark records), the shot window (row VO start -> next row VO start), syncU = the shot-local fraction where the SYNC phrase's centre lands (word position in the line). Variants a/b/c; every move is a pure function of u (smoothstep). Rendered by engine/fixtures/lastfloor/hookworld.html?set=hp through scripts/v2/lf-hook-previs.js. Row-1/2 page: haze lastfloor3 (R1a); row-3 page: haze lastfloor3c + the far land (&land=1).",
+ "doc": "HOOK PREVIS plan (rows 1-3 = PICTURE_LOCK S1 HOOK). Per row: shot type, MUST SEE + SYNC word (PICTURE_LOCK v1 rows 1-3), PLACEHOLDER VO times (PREFLIGHT row table, 3.3 words/s + .25 s gaps; real cues after Mark records), the shot window (row VO start -> next row VO start), syncU = the shot-local fraction where the SYNC phrase's centre lands (word position in the line). Variants a/b/c; every move is a pure function of u (smoothstep). Rendered by engine/fixtures/lastfloor/hookworld.html?set=hp through scripts/v2/lf-hook-previs.js. Row-1/2 page: haze lastfloor3 (R1a); row-3 page: haze lastfloor3c + the far land (&land=1). PREVIS 2 (2026-12-10): row 1 = R1a only (regression), row 2 = the INSERT SET (row 2 `insert`: pinned stem / point / normal, asserted), row 3 = the Gold-height view away from W1 (&haze=lastfloor3g&land=1&cshadow=1).",
  "rows": [
   {
    "row": 1,
@@ -34,28 +34,9 @@
       "kind": "static"
      },
      "note": "= HOOK-WORLD-3 R1a exactly (owner-approved row-1 base; MATCH gate vs its farm tile)"
-    },
-    {
-     "id": "R1b",
-     "pitch": 30,
-     "fov": 60,
-     "move": {
-      "kind": "tilt",
-      "deg": 6
-     },
-     "note": "R1a + a slow tilt up along the stalk (6 deg over the shot, the lens fixed)"
-    },
-    {
-     "id": "R1c",
-     "pitch": 30,
-     "fov": 60,
-     "move": {
-      "kind": "push",
-      "studs": 4
-     },
-     "note": "R1a + a slow push in (4 studs along the view ray)"
     }
-   ]
+   ],
+   "note2": "PREVIS 2: R1a only (approved; re-rendered once as the regression check, MATCH vs its HOOK-WORLD-3 farm tile)"
   },
   {
    "row": 2,
@@ -79,50 +60,76 @@
    ],
    "syncU": 0.78,
    "page": "base",
-   "must": "the hero hugging the stalk on the FIRST LEAF, barely off the ground (the ground visible below), eyes squeezed shut / scared",
+   "must": "INSERT SET (PREVIS 2, owner 'cheat the shot'): the hero on an extra first leaf on the outer face of the outermost big stem, hugging the stem (body pressed to the bark, arms reaching round it), the scared face, just off the ground (the ground visible below him), the meadow behind; the near stalk solid, no haze on him",
    "variants": [
     {
      "id": "R2a",
-     "headTurn": 85,
-     "yaw": 35,
-     "el": 6,
-     "fov": 30,
-     "fill": 0.95,
-     "face": "scared",
+     "th": -92,
+     "el": 10,
      "move": {
       "kind": "static"
      },
-     "note": "CU from the face side (the cheek on the bark, the lens just outside the bark tangent), slightly above (static)"
+     "note": "his side, the lens along the bark (92 deg round from the facet's normal; the sun beside the lens), slightly above, static",
+     "insert": true,
+     "face": "scared",
+     "fov": 32,
+     "fill": 0.92,
+     "yaw": 35,
+     "cutY": -0.6,
+     "turnMax": 70
     },
     {
      "id": "R2b",
-     "headTurn": 85,
-     "yaw": 35,
-     "el": 6,
-     "fov": 30,
-     "fill": 0.95,
-     "face": "scared",
+     "th": -84,
+     "el": 22,
      "move": {
       "kind": "push",
-      "k": 0.1
+      "k": 0.08
      },
-     "note": "R2a + a slow push in (10 % of the distance)"
+     "note": "the same side, higher (more of the leaf and the ground below), a slow push in",
+     "insert": true,
+     "face": "scared",
+     "fov": 32,
+     "fill": 0.92,
+     "yaw": 35,
+     "cutY": -0.6,
+     "turnMax": 70
     },
     {
      "id": "R2c",
-     "headTurn": 85,
-     "yaw": 45,
-     "el": 14,
-     "fov": 30,
-     "fill": 0.95,
-     "face": "scared",
+     "th": -70,
+     "el": 16,
      "move": {
       "kind": "drift",
       "k": 0.06
      },
-     "note": "higher, more of the leaf and the ground below, a slow drift"
+     "note": "70 deg round (more of his back, the face over his shoulder), a slow drift",
+     "insert": true,
+     "face": "scared",
+     "fov": 32,
+     "fill": 0.92,
+     "yaw": 35,
+     "cutY": -0.6,
+     "turnMax": 70
     }
-   ]
+   ],
+   "insert": {
+    "doc": "chosen camera-first by a search over the outer faces of the outermost big stems near the ground (az 0-360, 3 deg, ray at y 4): stem2-big at az 90 = the outermost big stem (r 160.5), its flat outer facet faces az 70; camera spots round it scored on clearance, a clear line of sight, the background (meadow vs bark) and the sun side. The fixture ASSERTS the stem id + point (a ray back along the normal hits stem2-big within .5 stud) and FAILS otherwise.",
+    "stem": "stem2-big",
+    "point": [
+     160.5,
+     2.6,
+     0.0
+    ],
+    "normal": [
+     0.941,
+     0,
+     0.3384
+    ],
+    "lift": 6,
+    "sink": 0.6,
+    "leafK": 0.16
+   }
   },
   {
    "row": 3,
@@ -145,104 +152,108 @@
     7
    ],
    "syncU": 0.78,
-   "page": "row3",
-   "must": "HIGH VIEW ACROSS (v3): the camera risen to Rain-tier height beside the stalk, looking across / slightly down; the stalk massive and SOLID in the foreground, the cloud decks around it, the landscape and W1 tiny and hazy far below; the drop reads through a gap in the decks below",
+   "page": "row3 (&haze=lastfloor3g&land=1&cshadow=1)",
+   "must": "GOLD-HEIGHT VIEW AWAY FROM THE TOWN (PREVIS 2, owner 2026-12-10): the camera at White / Gold tier height beside the stalk (the near stalk solid at the frame's edge), looking out over the fields AWAY from W1 (W1 out of frame or a speck at the edge); the decks below read as FLOATING clouds (a soft cloud shadow on the ground under them from the one sun, haze between them and the ground, soft broken edges); the drop and the far landscape fading into haze are the star",
    "variants": [
     {
      "id": "R3a",
-     "under": 25,
-     "sides": [
-      180,
-      150,
-      210,
-      120,
-      240,
-      90,
-      270
-     ],
-     "outs": [
-      0.9,
-      1.1,
-      1.3
+     "at": {
+      "deck": "white",
+      "side": "over",
+      "by": 35
+     },
+     "yaws": [
+      -60,
+      -75,
+      -45,
+      -90
      ],
      "pitches": [
-      -16,
-      -20,
-      -24
+      -26,
+      -32,
+      -20
+     ],
+     "outs": [
+      1.6,
+      1.3,
+      2.0
      ],
      "fov": 62,
-     "sx": -0.9,
+     "sx": -1.0,
      "nearR": 300,
      "move": {
       "kind": "rise",
       "studs": 16
      },
-     "note": "25 studs under the Rain deck, a slow rise (16 studs)"
+     "note": "White height (35 studs over the White deck), looking away from W1, a slow rise (16 studs)"
     },
     {
      "id": "R3b",
-     "under": 25,
-     "sides": [
-      180,
-      150,
-      210,
-      120,
-      240,
-      90,
-      270
-     ],
-     "outs": [
-      0.9,
-      1.1,
-      1.3
+     "at": {
+      "deck": "white",
+      "side": "between",
+      "to": "gold"
+     },
+     "yaws": [
+      -60,
+      -75,
+      -45,
+      -90
      ],
      "pitches": [
-      -16,
-      -20,
-      -24
+      -26,
+      -32,
+      -20
+     ],
+     "outs": [
+      1.6,
+      1.3,
+      2.0
      ],
      "fov": 62,
-     "sx": -0.9,
+     "sx": -1.0,
      "nearR": 300,
      "move": {
       "kind": "drift",
       "studs": 30,
       "dir": 1
      },
-     "note": "25 studs under the Rain deck, a slow drift (30 studs sideways)"
+     "note": "between White and Gold, looking away from W1, a slow drift (30 studs sideways)"
     },
     {
      "id": "R3c",
-     "under": 45,
-     "sides": [
-      180,
-      150,
-      210,
-      120,
-      240,
-      90,
-      270
-     ],
-     "outs": [
-      0.9,
-      1.1,
-      1.3
+     "at": {
+      "deck": "gold",
+      "side": "over",
+      "by": 35
+     },
+     "yaws": [
+      -60,
+      -75,
+      -45,
+      -90
      ],
      "pitches": [
-      -22,
       -26,
-      -30
+      -32,
+      -20
      ],
-     "fov": 70,
-     "sx": -0.9,
+     "outs": [
+      1.6,
+      1.3,
+      2.0
+     ],
+     "fov": 62,
+     "sx": -1.0,
      "nearR": 300,
      "move": {
       "kind": "rise",
       "studs": 20
      },
-     "note": "45 studs under the deck, steeper and wider (more drop), a slow rise (20 studs)"
+     "note": "Gold height (35 studs over the Gold deck), looking away from W1 over every deck below, a slow rise (20 studs)"
     }
-   ]
+   ],
+   "viewNote": "'away from W1' = the view azimuth W1 + 180 + yaw: yaw -60 first (W1 ~120 deg off the view, out of frame; the ONE sun ~90 deg to the right: side light, and the decks' shadows fall INTO the view; looking straight away (yaw 0) points into the sun's half: every deck shadow falls behind the lens, measured 0 %)"
   }
  ]
 }

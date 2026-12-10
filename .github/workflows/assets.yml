@@ -545,7 +545,7 @@ jobs:
       # Request line: `lfhookprevis`. Collect ALWAYS commits (sheet, json, txt, tiles, log), even on failure.
       - name: HOOK PREVIS (rows 1-3 variants + motion strips; R1a match, town / near-stalk / drop / face gates)
         id: lfhookprevis
-        if: github.event_name == 'push' && contains(steps.req.outputs.line, 'lfhookprevis')
+        if: github.event_name == 'push' && contains(steps.req.outputs.line, 'lfhookprevis') && !contains(steps.req.outputs.line, 'lfhookprevis2')
         env:
           ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
         run: |
@@ -560,7 +560,7 @@ jobs:
           node scripts/v2/lf-hook-previs.js --out renders/lfhp --json review/last-floor/hook-previs-raw.json 2>&1 | tee review/last-floor/hookprevis-log.txt
           python3 scripts/v2/lf-hook-previs-join.py --dir renders/lfhp --raw review/last-floor/hook-previs-raw.json --match review/last-floor/hookworld3-tiles/R1a.png --out review/last-floor | tee -a review/last-floor/hookprevis-log.txt
       - name: HOOK PREVIS commit (always) - sheet, json, txt, tiles, even on failure
-        if: always() && github.event_name == 'push' && contains(steps.req.outputs.line, 'lfhookprevis')
+        if: always() && github.event_name == 'push' && contains(steps.req.outputs.line, 'lfhookprevis') && !contains(steps.req.outputs.line, 'lfhookprevis2')
         run: |
           git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           mkdir -p review/last-floor/hookprevis-tiles; cp renders/lfhp/*.png review/last-floor/hookprevis-tiles/ 2>/dev/null || true
@@ -600,3 +600,81 @@ jobs:
           git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           git add review/realism assets/LICENSES.md
           git diff --cached --quiet || { git commit -m "Phase R: farm realism numbers + sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git push origin HEAD:${{ github.ref_name }}; }
+
+  # HOOK PREVIS 2 (THE LAST FLOOR rows 1-3, owner 2026-12-10; request line `lfhookprevis2`): SHARDED so no job can reach the 60-min timeout (the single-job run
+  # 48540683062 was cut off during R3c): shard r12 = R1a (the regression check) + the row-2 insert set R2a-R2c; shards r3a / r3b / r3c = one row-3 variant each
+  # (~3 min a variant + the page load). Each shard uploads its frames + raw JSON + log; `lfhp2collect` ALWAYS runs: it joins whatever arrived (a missing shard
+  # = its variants FAIL as not rendered, never faked) and commits the sheet, JSON, txt, tiles and logs, even on failure.
+  lfhp2req:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs: {line: '${{ steps.r.outputs.line }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        run: echo "line=$(head -n1 assets/realism.request 2>/dev/null | tr -d '\r')" >> "$GITHUB_OUTPUT"
+  lfhp2:
+    needs: lfhp2req
+    if: contains(needs.lfhp2req.outputs.line, 'lfhookprevis2')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: r12, only: 'R1a,R2a,R2b,R2c'}
+          - {name: r3a, only: 'R3a'}
+          - {name: r3b, only: 'R3b'}
+          - {name: r3c, only: 'R3c'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - uses: actions/cache/restore@v4
+        with: {path: renders/cache/assets, key: 'cc0-${{ hashFiles(''assets/realism.json'') }}'}
+      - uses: actions/cache/restore@v4
+        with: {path: assets/roblox, key: 'roblox-${{ hashFiles(''data/roblox.json'', ''scripts/v2/roblox-fetch.js'', ''scripts/v2/roblox-tse-models.py'') }}', restore-keys: roblox-}
+      - name: 'Assets (CC0 + Roblox - Face Pack, hero items, the W1 town), browser, python'
+        env: {ROBLOX_API_KEY: '${{ secrets.ROBLOX_API_KEY }}'}
+        run: |
+          python3 scripts/v2/fetch-assets.py
+          TSE="$RUNNER_TEMP/tse"; SHA=$(python3 -c "import json; print(json.load(open('data/roblox.json'))['tse']['commit'])")
+          git init -q "$TSE" && git -C "$TSE" fetch -q --depth 1 https://github.com/CocajolaOffical/town-story-engine "$SHA" && git -C "$TSE" checkout -q FETCH_HEAD
+          npm ci
+          mkdir -p renders/lfhp2
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --verify --facepack --report renders/lfhp2/roblox.json | tail -3
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --towns --report renders/lfhp2/towns.json | tail -8
+          npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
+      - name: Render shard ${{ matrix.name }} (${{ matrix.only }})
+        run: node scripts/v2/lf-hook-previs.js --out renders/lfhp2 --json renders/lfhp2/raw-${{ matrix.name }}.json --only ${{ matrix.only }} 2>&1 | tee renders/lfhp2/log-${{ matrix.name }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'lfhp2-${{ matrix.name }}', path: 'renders/lfhp2/*.png', retention-days: 3}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'lfhp2meta-${{ matrix.name }}', path: 'renders/lfhp2/*-${{ matrix.name }}.*', retention-days: 3}
+  lfhp2collect:
+    needs: [lfhp2req, lfhp2]
+    if: always() && !cancelled() && contains(needs.lfhp2req.outputs.line, 'lfhookprevis2')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: art, pattern: 'lfhp2*', merge-multiple: true}
+      - name: Join (sheet <= 1600 px, json, txt; R1a MATCH vs its HOOK-WORLD-3 farm tile)
+        run: |
+          pip install --break-system-packages pillow numpy opencv-python-headless >/dev/null 2>&1 || pip install pillow numpy opencv-python-headless
+          mkdir -p review/last-floor/hookprevis2-tiles; ls art | head -60
+          RAW=$(ls art/raw-*.json 2>/dev/null | paste -sd, -); LOG=$(ls art/log-*.txt 2>/dev/null | paste -sd, -); echo "raw: $RAW"; echo "logs: $LOG"
+          cat art/log-*.txt > review/last-floor/hookprevis2-log.txt 2>/dev/null || true
+          python3 scripts/v2/lf-hook-previs-join.py --dir art --raw "${RAW:-none}" --log "${LOG:-}" --match review/last-floor/hookworld3-tiles/R1a.png --out review/last-floor --name 2 --run ${{ github.run_id }} | tee -a review/last-floor/hookprevis2-log.txt
+      - name: HOOK PREVIS 2 commit (always) - sheet, json, txt, tiles, logs, even on failure
+        if: always()
+        run: |
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
+          cp art/*.png review/last-floor/hookprevis2-tiles/ 2>/dev/null || true
+          git add review/last-floor
+          git diff --cached --quiet || { git commit -m "HOOK PREVIS 2: farm sheet (run ${{ github.run_id }}, 4 shards)" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 5)); done; }
+

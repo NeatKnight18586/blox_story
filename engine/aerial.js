@@ -27,15 +27,25 @@ export const AERIAL = {
   // ground (c.y ≤ nearY[0] = 150: every row-1 / row-2 camera) gets g = 1 EXACTLY = lastfloor3 (same numbers; the bubble is closed). The far land, the high decks
   // and the far stalk keep the lastfloor3 haze. Opt-in: only installAerial(…, {preset: 'lastfloor3c'}) uses it.
   lastfloor3c: {rho0: 1.0e-4, rho1: 1.3e-5, ymax: 2400, h: [0, 1300], d0: 600, y0: 200, w: [0, 1], near: [320, 1400], nearY: [150, 350]},
+  // HOOK PREVIS 2 (owner 2026-12-10, row 3: "the decks FLOATING, haze between the decks and the ground", "the far landscape fading into haze"): lastfloor3c +
+  // (1) a LOW GROUND-HAZE LAYER: extra density rho2 · e^(−y / Hs) (real air: densest at the ground), integrated exactly along the ray (analytic ∫ e^(−y(t)/Hs) dt),
+  // (2) the "thickening upward" term (rho1, the row-1 art direction: the stalk dissolving as it climbs, seen from the GROUND) faded out for a HIGH lens: measured
+  // from Gold height it made every deck hazier than the ground under it (inverted aerial perspective: the decks read as snow ON the ground).
+  // Both × the clear bubble's own openness open(c.y): a lens on the ground (c.y ≤ nearY[0], every row-1 / row-2 camera) gets lastfloor3 EXACTLY (open = 0).
+  // Opt-in: only installAerial(…, {preset: 'lastfloor3g'}).
+  lastfloor3g: {rho0: 1.0e-4, rho1: 1.3e-5, ymax: 2400, h: [0, 1300], d0: 600, y0: 200, w: [0, 1], near: [320, 1400], nearY: [150, 350], low: [1.1e-3, 170]},
 };
 const B4 = P => [P.d0 ?? 0, P.y0 ?? 0, P.w?.[0] ?? .5, P.w?.[1] ?? .5];
 const smoothstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 // the clear bubble (lastfloor3c): 1 = no bubble (every preset without `near`, and any lens at or below nearY[0])
 export function aerialBubble(c, L, P) { if (!P.near) return 1; const o = smoothstep(P.nearY[0], P.nearY[1], c[1]); return o === 0 ? 1 : 1 - o * (1 - smoothstep(P.near[0], P.near[1], L)); }
-export function aerialOD(c, p, P) { const L = Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]), [d0, y0, wc, wp] = B4(P), cl = y => Math.min(P.ymax, Math.max(0, y - y0));
+export function aerialOD(c, p, P) { const L = Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]), [d0, y0, wc, wp] = B4(P), cl = y => Math.min(P.ymax, Math.max(0, y - y0)), hk = P.low ? 1 - smoothstep(P.nearY[0], P.nearY[1], c[1]) : 1;
   const Le = d0 > 0 ? L - d0 * (1 - Math.exp(-L / d0)) : L;
-  return Le * (P.rho0 + P.rho1 * (wc * cl(c[1]) + wp * cl(p[1]))) * aerialBubble(c, L, P); }
-export const aerialT = (c, p, P, k = 1) => Math.exp(-k * aerialOD(c, p, P));
+  return Le * (P.rho0 + hk * P.rho1 * (wc * cl(c[1]) + wp * cl(p[1]))) * aerialBubble(c, L, P); }
+// the low ground-haze layer (lastfloor3g): rho2 · ∫ e^(−y/Hs) dt along the ray c → p (exact), × open(c.y); 0 for every preset without `low`
+export function aerialLowOD(c, p, P) { if (!P.low) return 0; const o = smoothstep(P.nearY[0], P.nearY[1], c[1]); if (o === 0) return 0; const [rho2, Hs] = P.low, L = Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]);
+  const yc = Math.max(0, c[1]), yp = Math.max(0, p[1]), dy = yp - yc, I = Math.abs(dy) < 1e-2 * Hs ? L * Math.exp(-(yc + yp) / (2 * Hs)) : L * Hs * (Math.exp(-yc / Hs) - Math.exp(-yp / Hs)) / dy; return o * rho2 * I; }
+export const aerialT = (c, p, P, k = 1) => Math.exp(-k * (aerialOD(c, p, P) + aerialLowOD(c, p, P)));
 
 export const AERIAL_GLSL = `
 vec3 aerialMix(vec3 col, vec3 p, vec3 c, vec4 A, vec3 lo, vec3 hi, vec2 H) {
@@ -51,7 +61,12 @@ float aerialTr3(vec3 p, vec3 c, vec4 A, vec4 B) { return exp(-aerialOD3(p, c, A,
 // HOOK PREVIS (lastfloor3c): the clear bubble C = vec4(near0, near1, nearY0, nearY1) round the lens (g = 1 when the lens is at or below nearY0)
 float aerialBub(vec3 p, vec3 c, vec4 C) { float o = smoothstep(C.z, C.w, c.y); return 1.0 - o * (1.0 - smoothstep(C.x, C.y, length(p - c))); }
 vec3 aerialMix3c(vec3 col, vec3 p, vec3 c, vec4 A, vec4 B, vec4 C, vec3 lo, vec3 hi, vec2 H) { return mix(mix(lo, hi, smoothstep(H.x, H.y, p.y)), col, exp(-aerialOD3(p, c, A, B) * aerialBub(p, c, C))); }
-float aerialTr3c(vec3 p, vec3 c, vec4 A, vec4 B, vec4 C) { return exp(-aerialOD3(p, c, A, B) * aerialBub(p, c, C)); }`;
+float aerialTr3c(vec3 p, vec3 c, vec4 A, vec4 B, vec4 C) { return exp(-aerialOD3(p, c, A, B) * aerialBub(p, c, C)); }
+// HOOK PREVIS 2 (lastfloor3g): the low ground-haze layer G = vec2(rho2, Hs) (G.x = 0: none), × the bubble's openness; k = A.w
+float aerialLowOD(vec3 p, vec3 c, vec4 A, vec4 C, vec2 G) { float o = smoothstep(C.z, C.w, c.y); if (o <= 0.0 || G.x <= 0.0) return 0.0; float L = length(p - c), yc = max(c.y, 0.0), yp = max(p.y, 0.0), dy = yp - yc;
+  float I = abs(dy) < 0.01 * G.y ? L * exp(-(yc + yp) / (2.0 * G.y)) : L * G.y * (exp(-yc / G.y) - exp(-yp / G.y)) / dy; return A.w * o * G.x * I; }
+vec3 aerialMix3g(vec3 col, vec3 p, vec3 c, vec4 A, vec4 B, vec4 C, vec2 G, vec3 lo, vec3 hi, vec2 H) { vec4 Aq = vec4(A.x, A.y * (1.0 - smoothstep(C.z, C.w, c.y)), A.z, A.w);
+  return mix(mix(lo, hi, smoothstep(H.x, H.y, p.y)), col, exp(-aerialOD3(p, c, Aq, B) * aerialBub(p, c, C) - aerialLowOD(p, c, A, C, G))); }`;
 
 const f = v => Number(v).toExponential(6), v3 = c => `vec3(${f(c.r)}, ${f(c.g)}, ${f(c.b)})`;
 export function installAerial(T, scene, {preset = 'lastfloor', lo, hi} = {}) {
@@ -63,11 +78,13 @@ export function installAerial(T, scene, {preset = 'lastfloor', lo, hi} = {}) {
   C.fog_vertex = `#ifdef USE_FOG\n vFogDepth = - mvPosition.z; vAerialW = (inverse(viewMatrix) * vec4(mvPosition.xyz, 1.0)).xyz;\n#endif`;
   C.fog_pars_fragment = `#ifdef USE_FOG\n uniform vec3 fogColor; varying float vFogDepth; varying vec3 vAerialW;\n #ifdef FOG_EXP2\n uniform float fogDensity;\n #else\n uniform float fogNear; uniform float fogFar;\n #endif\n${AERIAL_GLSL}\n#endif`;
   const B = B4(P), hw3 = P.d0 != null || P.y0 != null || P.w != null, CB = P.near ? [...P.near, ...P.nearY] : null;   // the HW2 / HW3 presets keep their exact shader text
-  C.fog_fragment = CB ? `#ifdef USE_FOG\n #ifdef FOG_EXP2\n gl_FragColor.rgb = aerialMix3c(gl_FragColor.rgb, vAerialW, cameraPosition, vec4(${f(P.rho0)}, ${f(P.rho1)}, ${f(P.ymax)}, fogDensity), vec4(${B.map(f).join(', ')}), vec4(${CB.map(f).join(', ')}), fogColor, ${v3(HI)}, vec2(${f(P.h[0])}, ${f(P.h[1])}));\n #endif\n#endif`
+  const G = P.low ? P.low : null;
+  C.fog_fragment = G ? `#ifdef USE_FOG\n #ifdef FOG_EXP2\n gl_FragColor.rgb = aerialMix3g(gl_FragColor.rgb, vAerialW, cameraPosition, vec4(${f(P.rho0)}, ${f(P.rho1)}, ${f(P.ymax)}, fogDensity), vec4(${B.map(f).join(', ')}), vec4(${CB.map(f).join(', ')}), vec2(${G.map(f).join(', ')}), fogColor, ${v3(HI)}, vec2(${f(P.h[0])}, ${f(P.h[1])}));\n #endif\n#endif`
+    : CB ? `#ifdef USE_FOG\n #ifdef FOG_EXP2\n gl_FragColor.rgb = aerialMix3c(gl_FragColor.rgb, vAerialW, cameraPosition, vec4(${f(P.rho0)}, ${f(P.rho1)}, ${f(P.ymax)}, fogDensity), vec4(${B.map(f).join(', ')}), vec4(${CB.map(f).join(', ')}), fogColor, ${v3(HI)}, vec2(${f(P.h[0])}, ${f(P.h[1])}));\n #endif\n#endif`
     : hw3 ? `#ifdef USE_FOG\n #ifdef FOG_EXP2\n gl_FragColor.rgb = aerialMix3(gl_FragColor.rgb, vAerialW, cameraPosition, vec4(${f(P.rho0)}, ${f(P.rho1)}, ${f(P.ymax)}, fogDensity), vec4(${B.map(f).join(', ')}), fogColor, ${v3(HI)}, vec2(${f(P.h[0])}, ${f(P.h[1])}));\n #endif\n#endif`
     : `#ifdef USE_FOG\n #ifdef FOG_EXP2\n gl_FragColor.rgb = aerialMix(gl_FragColor.rgb, vAerialW, cameraPosition, vec4(${f(P.rho0)}, ${f(P.rho1)}, ${f(P.ymax)}, fogDensity), fogColor, ${v3(HI)}, vec2(${f(P.h[0])}, ${f(P.h[1])}));\n #endif\n#endif`;
   scene.fog = new T.FogExp2(LO.clone(), 1);
   const api = {P, lo: LO, hi: HI, k: 1, set(k) { api.k = k; scene.fog.density = k; return api; },
-    uniforms: () => ({A: new T.Vector4(P.rho0, P.rho1, P.ymax, api.k), B: new T.Vector4(...B), ...(CB ? {C: new T.Vector4(...CB)} : {}), lo: new T.Vector3(LO.r, LO.g, LO.b), hi: new T.Vector3(HI.r, HI.g, HI.b), H: new T.Vector2(P.h[0], P.h[1])})};
+    uniforms: () => ({A: new T.Vector4(P.rho0, P.rho1, P.ymax, api.k), B: new T.Vector4(...B), ...(CB ? {C: new T.Vector4(...CB)} : {}), ...(G ? {G: new T.Vector2(...G)} : {}), lo: new T.Vector3(LO.r, LO.g, LO.b), hi: new T.Vector3(HI.r, HI.g, HI.b), H: new T.Vector2(P.h[0], P.h[1])})};
   return api;
 }

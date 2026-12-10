@@ -140,7 +140,7 @@ const n3 = v => Number(v).toFixed(4);
 const FSDECK = (C = CLOUDDECK) => `
 #include <packing>
 uniform float uRIn, uA, uFront, uBack, uH, uSeed, uSigma, uSoft, uPowder, uHasDepth, uNear, uFar;
-uniform vec2 uAxis, uRes, uAerH; uniform vec4 uAer, uAerB, uAerC;
+uniform vec2 uAxis, uRes, uAerH, uAerG; uniform vec4 uAer, uAerB, uAerC;
 uniform vec3 uCamL, uSunL, uSunRad, uAmbTop, uAmbBot, uTint, uG, uCamFwd, uAerLo, uAerHi;
 uniform sampler2D tDepth;
 varying vec3 vL; varying vec3 vW;
@@ -182,7 +182,8 @@ void main() {
       vec3 S = uSunRad * Tl * ph * pw + mix(uAmbBot, uAmbTop, hf) * (0.55 + 0.45 * exp(-uSigma * 0.5 * tl));
       float ext = exp(-uSigma * d * dt), wgt = Tr * (1.0 - ext); col += wgt * S * uTint; tw += wgt * t; ww += wgt; Tr *= ext; if (Tr < 0.01) break; } }
   float al = 1.0 - Tr; if (al < 0.003) discard;
-  vec3 pw = cameraPosition + rdW * (tw / max(ww, 1e-6)); float ta = uAerC.y > uAerC.x ? aerialTr3c(pw, cameraPosition, uAer, uAerB, uAerC) : aerialTr3(pw, cameraPosition, uAer, uAerB);   /* uAerB = (0, 0, .5, .5) = aerialTr (HW2); HW3 presets set it; uAerC = the lastfloor3c clear bubble (0 = none: the HW3 maths exactly) */
+  vec3 pw = cameraPosition + rdW * (tw / max(ww, 1e-6)); vec4 Aq = uAerG.x > 0.0 ? vec4(uAer.x, uAer.y * (1.0 - smoothstep(uAerC.z, uAerC.w, cameraPosition.y)), uAer.z, uAer.w) : uAer;   /* lastfloor3g: the upward term fades out for a high lens (= uAer exactly otherwise) */
+  float ta = uAerC.y > uAerC.x ? aerialTr3c(pw, cameraPosition, Aq, uAerB, uAerC) : aerialTr3(pw, cameraPosition, Aq, uAerB); if (uAerG.x > 0.0) ta *= exp(-aerialLowOD(pw, cameraPosition, uAer, uAerC, uAerG));   /* uAerB = (0, 0, .5, .5) = aerialTr (HW2); HW3 presets set it; uAerC = the lastfloor3c clear bubble (0 = none: the HW3 maths exactly) */
   col = col * ta + aerialHz(pw, uAerLo, uAerHi, uAerH) * (1.0 - ta) * al;
   gl_FragColor = vec4(col, al);
 }`;
@@ -194,7 +195,7 @@ export function deckTier(T, {rIn, a, front, back, H = CLOUDDECK.H, seed = 1, tin
     uniforms: {uRIn: u(rIn), uA: u(a), uFront: u(front), uBack: u(back), uH: u(H), uSeed: u(seed), uSigma: u(C.sigma), uSoft: u(CLOUDVOL.soft), uPowder: u(CLOUDVOL.powder), uAxis: u(new T.Vector2(0, 1)),
       uHasDepth: u(0), uNear: u(.3), uFar: u(20000), uCamL: u(new T.Vector3()), uSunL: u(new T.Vector3(0, 1, 0)), uSunRad: u(new T.Vector3(1, 1, 1)), uAmbTop: u(new T.Vector3(.35, .4, .5)), uAmbBot: u(new T.Vector3(.2, .22, .22)),
       uTint: u(new T.Color(tint)), uG: u(new T.Vector3(...CLOUDVOL.g)), uCamFwd: u(new T.Vector3(0, 0, -1)), uRes: u(new T.Vector2(1, 1)), tDepth: u(null),
-      uAer: u(new T.Vector4(0, 0, 1, 0)), uAerB: u(new T.Vector4(0, 0, .5, .5)), uAerC: u(new T.Vector4(0, 0, 0, 0)), uAerLo: u(new T.Vector3(1, 1, 1)), uAerHi: u(new T.Vector3(1, 1, 1)), uAerH: u(new T.Vector2(0, 1))}});
+      uAer: u(new T.Vector4(0, 0, 1, 0)), uAerB: u(new T.Vector4(0, 0, .5, .5)), uAerC: u(new T.Vector4(0, 0, 0, 0)), uAerG: u(new T.Vector2(0, 0)), uAerLo: u(new T.Vector3(1, 1, 1)), uAerHi: u(new T.Vector3(1, 1, 1)), uAerH: u(new T.Vector2(0, 1))}});
   const mesh = new T.Mesh(g, mat); mesh.frustumCulled = false; mesh.renderOrder = 4; mesh.castShadow = false; mesh.receiveShadow = false;
   return {mesh, params: P};
 }
@@ -202,4 +203,25 @@ export function deckTier(T, {rIn, a, front, back, H = CLOUDDECK.H, seed = 1, tin
 export function setDeckAxis(T, mesh, params, dir) { mesh.updateMatrixWorld(true); const inv = mesh.matrixWorld.clone().invert(), o = new T.Vector3().applyMatrix4(inv), d = dir.clone().applyMatrix4(inv).sub(o);
   const l = Math.hypot(d.x, d.z) || 1; params.axis = [d.x / l, d.z / l]; mesh.material.uniforms.uAxis.value.set(d.x / l, d.z / l); return params.axis; }
 // the episode's aerial haze on a deck (engine/aerial.js installAerial(...).uniforms())
-export function setDeckAerial(mesh, a) { const U = mesh.material.uniforms; U.uAer.value.copy(a.A); if (a.B) U.uAerB.value.copy(a.B); if (a.C) U.uAerC.value.copy(a.C); U.uAerLo.value.copy(a.lo); U.uAerHi.value.copy(a.hi); U.uAerH.value.copy(a.H); }
+export function setDeckAerial(mesh, a) { const U = mesh.material.uniforms; U.uAer.value.copy(a.A); if (a.B) U.uAerB.value.copy(a.B); if (a.C) U.uAerC.value.copy(a.C); if (a.G) U.uAerG.value.copy(a.G); U.uAerLo.value.copy(a.lo); U.uAerHi.value.copy(a.hi); U.uAerH.value.copy(a.H); }
+// ---- HOOK PREVIS 2 CLOUD SHADOW (opt-in; owner 2026-12-10 row 3: "the decks must read as FLOATING: a soft cloud shadow on the ground under them, from the one sun")
+// The deck is a ray-marched volume (it cannot write the shadow map), so its shadow comes from a CASTER-ONLY proxy: one horizontal sheet at the slab's middle
+// height in the deck's own frame, whose alpha = the deck's vertical opacity 1 − e^(−σ ∫ density dy), integrated from the SAME pure density (deckDensity) the
+// shader draws. The sheet is never drawn by the camera (colorWrite off, no depth); the ONE sun's shadow map sees it through an alpha-HASHED depth material, so a
+// thin wisp casts a partial, soft shadow and a thick cell a full one (no per-shot light, no gain: the ground simply loses the sun where a cloud is above it).
+// deckShadowProxy(T, volMesh, params, {res, steps}) → a Mesh named 'cloudshadow-…' (add it to the tier group: it copies the vol mesh's local transform).
+// slant = the sun ray's path through the slab per stud of height (1 / sin(sun elevation))
+export function deckOpacityMap(P, {res = 192, steps = 12, slant = 1, C = CLOUDDECK} = {}) { const R = deckRadius(P, C), [yb, yt] = deckSlab(P, C), dy = (yt - yb) / steps, a = new Float32Array(res * res);
+  for (let j = 0; j < res; j++) for (let i = 0; i < res; i++) { const x = -R + 2 * R * (i + .5) / res, z = R - 2 * R * (j + .5) / res; let s = 0;
+    for (let k = 0; k < steps; k++) s += deckDensity([x, yb + (k + .5) * dy, z], P, C) * dy;
+    a[j * res + i] = 1 - Math.exp(-C.sigma * s * slant); }
+  return {R, y: (yb + yt) / 2, res, alpha: a}; }
+export function deckShadowProxy(T, volMesh, P, {res = 192, steps = 12, slant = 1, C = CLOUDDECK} = {}) { const M = deckOpacityMap(P, {res, steps, slant, C}), d = new Uint8Array(res * res * 4);
+  for (let k = 0; k < res * res; k++) { const v = Math.round(255 * M.alpha[k]); d.set([v, v, v, 255], k * 4); }
+  const tex = new T.DataTexture(d, res, res, T.RGBAFormat); tex.magFilter = T.LinearFilter; tex.minFilter = T.LinearFilter; tex.needsUpdate = true;
+  const g = new T.PlaneGeometry(2 * M.R, 2 * M.R).rotateX(-Math.PI / 2).translate(0, M.y, 0);
+  const mesh = new T.Mesh(g, new T.MeshBasicMaterial({colorWrite: false, depthWrite: false, transparent: true, opacity: 0, alphaMap: tex, side: T.DoubleSide}));   // three's shadow pass copies alphaMap + side from THIS material onto the depth material (alphaHash stays the custom one's)
+  mesh.customDepthMaterial = new T.MeshDepthMaterial({depthPacking: T.RGBADepthPacking, alphaMap: tex, alphaHash: true, side: T.DoubleSide});
+  mesh.name = 'cloudshadow-' + volMesh.name.replace(/^cloudvol-/, ''); mesh.castShadow = true; mesh.receiveShadow = false; mesh.frustumCulled = false; mesh.renderOrder = -1;
+  mesh.position.copy(volMesh.position); mesh.quaternion.copy(volMesh.quaternion); mesh.scale.copy(volMesh.scale);
+  const cover = M.alpha.reduce((s, v) => s + v, 0) / M.alpha.length; mesh.userData = {R: M.R, y: M.y, res, meanAlpha: +cover.toFixed(3)}; return mesh; }
