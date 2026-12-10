@@ -1,5 +1,5 @@
 // scripts/v2/deck-set.js — SEA-ROPE STORY SET render (owner method change 2026-12-10): the DECK set (stories/sea-rope/sets.json) through engine/episode.html (renderFrameSea, the fleet world, the real cast):
-// hero + sister + captain on 3 marks, 3 fixed setups (MED / CU / WIDE, composed from screen terms: engine/shotkit.js setupCamera) x 2 yaws at dusk + MED at night, + SPI-01 (the stage kit's best SPIRAL wide)
+// hero + sister + captain on per-frame marks; REFERENCE-MATCH frames A-E (+ 3 alternates) composed from screen terms (engine/shotkit.js setupCamera ONE / TWO / GROUP / SCALE)
 // all lit by the camera-relative art-directed rig (parts/seastage.js setRig); one episode exposure. Every frame is MEASURED (per-character height %, face visible, body unoccluded, camera clearance); luma is read by the join.
 //   node scripts/v2/deck-set.js --out renders/ds [--w 540 --h 960] [--shard i/N] [--only DS-01,SPI-01]
 // Writes <out>/<ID>.png + <out>/ds-<i>.json {frames: {id: {...}}, set: enter report, rig, cast, errors}. Join: scripts/v2/deck-set-join.py.
@@ -44,9 +44,12 @@ try {
   for (const q of mine) { let r = null;
     try {
       const t = q.stage ? ST_T(q.stage) : SET.t, n = Math.round(t * fps), stageId = q.stage ?? SET.id;
-      if (cur !== stageId) { await warm(t, 'dusk'); const rep = await p.evaluate(([id, t]) => window.__episode.sea.stage.enter(id, t).then(r => JSON.parse(JSON.stringify(r))), [stageId, t]); if (q.stage) spiRep = rep; else setRep = rep; cur = stageId; await warm(t, 'dusk');
+      if (cur !== stageId) { await warm(t, 'dusk'); const rep = await p.evaluate(([id, t, fr]) => window.__episode.sea.stage.enter(id, t, fr).then(r => JSON.parse(JSON.stringify(r))), [stageId, t, q.stage ? null : q]); if (q.stage) spiRep = rep; else setRep = rep; cur = stageId; await warm(t, 'dusk');
         if (!q.stage && rep.fails?.length) throw Error('set not built: ' + rep.fails.join(' | ').slice(0, 400)); }
-      if (!expo) { if (q.stage) { await p.evaluate(([sid]) => window.__episode.sea.stage.enter(sid, 20), [SET.id]); } expo = await calibrate(SET.id, SET.t); if (q.stage) { await p.evaluate(([sid, t]) => window.__episode.sea.stage.enter(sid, t), [stageId, t]); } }
+      if (!expo) { const other = q.stage || q.id !== SET.exposure.ref, refFr = SET.frames.find(f => f.id === SET.exposure.ref);   // the exposure is calibrated on the reference frame WITH ITS OWN marks (every shard repeats the same steps), then this frame's marks are entered again
+        if (other) { await p.evaluate(([sid, t, fr]) => window.__episode.sea.stage.enter(sid, t, fr).then(() => 1), [SET.id, SET.t, refFr]); await warm(SET.t, 'dusk'); }
+        expo = await calibrate(SET.id, SET.t);
+        if (other) { await p.evaluate(([sid, t, fr]) => window.__episode.sea.stage.enter(sid, t, fr).then(() => 1), [stageId, t, q.stage ? null : q]); await warm(t, 'dusk'); } }
       await p.evaluate(v => window.__episode.sea.stage.setExposure(v), expo.exposure);
       await p.evaluate(r => window.__episode.sea.stage.setRig(r), rigOf(q.light));   // the rig of THIS frame's light (identical across the set)
       let shot = null, meas = null, inputs = null;

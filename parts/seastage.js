@@ -144,11 +144,11 @@ export async function mountStages(T, FX, SEA, spec, base) {
     for (const o of hideDress) { const v = o.visible; o.visible = false; undo.push(() => { o.visible = v; }); rep.fade.dressing++; }
     rep.fade.list = rep.fade.list.slice(0, 60);
   }
-  async function enter(id, t = 0) {
+  async function enter(id, t = 0, frame = null) {
     const stage = stageById(id); if (!stage) throw Error('stage: unknown ' + id);
     restore(); const rep = {id, marks: {}, fails: [], fade: {parts: 0, dressing: 0, list: []}, light: {raiseTo, rig}, hidden: []};
     C.placeShips(t, {shadows: false}); SEA.frame?.(t, null); C.scene.updateMatrixWorld(true);
-    if (stage.set) return enterSet(stage, rep, t);   // STORY SET: its own actor layout, camera setups, head-height clip (below)
+    if (stage.set) return enterSet(stage, rep, t, frame);   // STORY SET: its own actor layout, camera setups, head-height clip (below)
     // 1 actor marks
     const onMark = new Set((stage.actorMarks ?? []).map(m => m.actor));
     for (const [aid, a] of Object.entries(actors)) { const was = {vis: a.root.visible, parent: a.root.parent, pos: a.root.position.clone(), ry: a.root.rotation.y}; undo.push(() => { was.parent?.add(a.root); a.root.position.copy(was.pos); a.root.rotation.y = was.ry; a.root.visible = was.vis; });
@@ -182,9 +182,9 @@ export async function mountStages(T, FX, SEA, spec, base) {
   // one frame of the set: the fixed setup composed from screen terms (engine/shotkit.js setupCamera) from the actors' real positions; no solver, no search
   function setCams(setId, frame, W = 540, H = 960) {
     const set = setById(setId); if (!set) throw Error('set: unknown ' + setId);
-    const all = setActors(set, set.actors.map(m => m.actor)), sub = frame.setup === 'CU' ? all.filter(a => a.id === (frame.subject ?? set.actors[0].actor)) : all;
+    const all = setActors(set, set.actors.map(m => m.actor)), sub = frame.subjects ? frame.subjects.map(id => all.find(a => a.id === id)).filter(Boolean) : frame.setup === 'CU' ? all.filter(a => a.id === (frame.subject ?? set.actors[0].actor)) : all;
     if (!sub.length) throw Error(`set ${setId} frame ${frame.id}: CU subject ${frame.subject} is not on the set`);
-    const f = sub[0].facing, r = setupCamera(frame.setup, sub, {facing: f, yawVariant: frame.yaw ?? 0, aspect: W / H, spec: set.setups?.[frame.setup] ?? null});
+    const th = Math.atan2(sub[0].facing[0], sub[0].facing[1]) - (frame.marks?.[sub[0].id]?.turn ?? 0) * D, f = [Math.sin(th), Math.cos(th)], r = setupCamera(frame.setup, sub, {facing: f, yawVariant: frame.yaw ?? 0, aspect: W / H, spec: {...(set.setups?.[frame.setup] ?? {}), ...(frame.spec ?? {})}});   // the camera aims from the interior direction: the first actor's world facing with its own turn taken out (a turned actor must not turn the camera)
     return {...r, actors: sub.map(a => a.id), inputs: sub.map(a => ({id: a.id, eyes: a.eyes.map(v => +v.toFixed(4)), headH: +a.headH.toFixed(4), feetY: +a.feetY.toFixed(4), facing: a.facing.map(v => +v.toFixed(6))})), spec: {setup: frame.setup, yaw: frame.yaw ?? 0, aspect: W / H}};
   }
   // ---- BUILD the set (standalone, set space) --------------------------------------------------------------------------------------------------------------------------
@@ -240,7 +240,7 @@ export async function mountStages(T, FX, SEA, spec, base) {
     rep.set = {...rep.set, id: set.id, ship: set.ship, side, railX: +railX.toFixed(2), xc: +xc.toFixed(2), z0, floorY: +F.toFixed(2), floorFrom: fl ? 'deck hit at the set centre' : 'ship md.deckY (no deck hit at the set centre)', size: set.size, gap: set.gap ?? 6, built: cnt, hidden: hid};
     return {xc, z0, F, X, Z};
   }
-  async function enterSet(stage, rep) {
+  async function enterSet(stage, rep, t = 0, frame = null) {   // frame (opt-in): this frame's own actor marks (frame.marks {ACTOR: {a, b, turn}}) and clip (frame.clip {clipH, zoneR}); poses of this frame only
     const set = stage.set, S = shipOf(set.ship), side = sideOf(S);
     if (!S) { rep.fails.push('set ' + set.id + ': no ship ' + set.ship); reports[set.id] = rep; return rep; }
     if (!(S.B > 0)) { rep.fails.push('set ' + set.id + ': the ship has no beam (S.B)'); reports[set.id] = rep; return rep; }
@@ -252,14 +252,14 @@ export async function mountStages(T, FX, SEA, spec, base) {
     // actor marks in SET coordinates (open deck by construction), facing the camera side (the interior)
     const gb = (set.size[1] / 2 - (set.groupIn ?? 4.5));   // the group centre, b from the patch centre
     for (const m of set.actors) { const a = actors[m.actor]; if (!a) { rep.fails.push(`set mark ${m.actor}: actor not built`); continue; }
-      S.group.add(a.root); a.root.position.set(G.X(gb + m.b), G.F, G.Z(m.a)); a.root.visible = true; a.root.rotation.y = -side * Math.PI / 2;
+      const mk = {...m, ...(frame?.marks?.[m.actor] ?? {})}; S.group.add(a.root); a.root.position.set(G.X(gb + mk.b), G.F, G.Z(mk.a)); a.root.visible = true; a.root.rotation.y = -side * Math.PI / 2 + (mk.turn ?? 0) * D;   // turn: degrees toward the camera's right
       const cr = crewOf(m.actor); if (cr) { cr.x = a.root.position.x; cr.y = G.F; cr.z = a.root.position.z; }
-      rep.marks[m.actor] = {actor: m.actor, ship: set.ship, x: +a.root.position.x.toFixed(2), y: +G.F.toFixed(2), z: +a.root.position.z.toFixed(2), a: m.a, b: gb + m.b}; }
+      rep.marks[m.actor] = {actor: m.actor, ship: set.ship, x: +a.root.position.x.toFixed(2), y: +G.F.toFixed(2), z: +a.root.position.z.toFixed(2), a: mk.a, b: gb + mk.b, turn: mk.turn ?? 0}; }
     C.scene.updateMatrixWorld(true);
     if (rep.fails.length) { reports[set.id] = rep; return rep; }
     const W = 540, H = 960, poses = [];
-    for (const fr of set.frames.filter(q => q.setup)) { const r = setCams(set.id, fr, W, H), R = resolveSubjects(T, SEA, FX, C.scene, r.actors); poses.push({id: fr.id, P: new T.Vector3(...r.cam.position), boxes: R.subjects.map(q => q.box)}); }
-    dress(stage, poses, rep, {clipH: set.clipH ?? 6, zoneR: set.zoneR ?? 30, centre: [G.xc, G.z0]}); rep.poses = poses.length; reports[set.id] = rep; return rep;
+    for (const fr of (frame ? [frame] : set.frames).filter(q => q.setup)) { const r = setCams(set.id, fr, W, H), R = resolveSubjects(T, SEA, FX, C.scene, r.actors); poses.push({id: fr.id, P: new T.Vector3(...r.cam.position), boxes: R.subjects.map(q => q.box)}); }
+    dress(stage, poses, rep, {clipH: frame?.clip?.clipH ?? set.clipH ?? 6, zoneR: frame?.clip?.zoneR ?? set.zoneR ?? 30, centre: [G.xc, G.z0]}); rep.poses = poses.length; reports[set.id] = rep; return rep;
   }
   // the numbers of one rendered set frame (after renderFrameSea left the camera on its pose): per character height % of the frame (full box + head-to-waist), face visible, body unoccluded, camera clearance
   async function measureSet(setId, frame, w, h) {

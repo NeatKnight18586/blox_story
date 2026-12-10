@@ -181,6 +181,11 @@ export const COMPOSITION = {
   MED: {fov: 50, el: -5, eyeTop: .34, xs: [.2, .8], nominalDist: 8, band: {eyeTop: [.30, .38], headToWaist: [.35, .60]}},
   CU: {fov: 50, el: -3, eyeTop: 1 / 3, x: .5, face: .30, nominalDist: 4, band: {eyeTop: [.28, .38], face: [.25, .35]}},
   WIDE: {fov: 60, el: 20, centre: {x: .5, y: .62}, setW: 14, widthFrac: .85, nominalDist: 25, band: {widthFrac: [.7, .95]}},
+  // REFERENCE-MATCH setups (opt-in, deck-set match 2026-12-10; the numbers are TARGETS from stories/sea-rope/sets.json reference.frames, overridden per frame by frame.spec)
+  ONE: {fov: 50, el: 2, eyeTop: .24, x: .5, head: .15, nominalDist: 9},                 // A MEDIUM (head to knee) / C CLOSE-UP (head and chest): one subject, head = head height / frame height
+  TWO: {fov: 50, el: 2, eyeTop: .27, xs: [.27, .73], nominalDist: 11},                  // B TWO-SHOT: the pair on the left / right thirds
+  GROUP: {fov: 50, el: 6, eyeTop: .34, xs: [.27, .73], nominalDist: 12},                // D GROUP: the outer two on the thirds, the third staggered between them in depth
+  SCALE: {fov: 60, el: 4, eyeTop: .56, x: .42, head: .12, nominalDist: 9},              // E SCALE: one subject big in the lower frame, the camera looking up past it at the fleet
 };
 const ndc = (x, y) => [2 * x - 1, 1 - 2 * y];
 const tanHalf = fov => Math.tan(fov * D / 2);
@@ -242,7 +247,7 @@ export function setupCamera(kind, actors, {facing, yawVariant = 0, aspect = 9 / 
   if (!n) throw Error('setupCamera: no actors');
   const centre = scl(actors.reduce((s, a) => add(s, a.eyes), [0, 0, 0]), 1 / n), numbers = {kind, yawVariant, yaw: +yaw.toFixed(2), n};
   let cam;
-  if (kind === 'CU') { const a = actors[0]; cam = composeOne(a, {x: S.x, y: S.eyeTop, head: S.face}, {fov: S.fov, aspect, yaw, el: S.el}); }
+  if (kind === 'CU' || kind === 'ONE' || kind === 'SCALE') { const a = actors[0]; cam = composeOne(a, {x: S.x, y: S.eyeTop, head: S.head ?? S.face}, {fov: S.fov, aspect, yaw, el: S.el}); }
   else if (kind === 'WIDE') { const g = {eyes: [centre[0], actors[0].feetY + 1.2, centre[2]]};   // the set's centre point at deck + 1.2 studs
     cam = composeOne(g, {x: S.centre.x, y: S.centre.y, extent: S.setW, frac: S.widthFrac, axis: 'w'}, {fov: S.fov, aspect, yaw, el: S.el}); }
   else { const ordered = [...actors].sort((p, q) => dot(sub(p.eyes, centre), facingRight(facing)) - dot(sub(q.eyes, centre), facingRight(facing)));   // left → right as the camera sees them

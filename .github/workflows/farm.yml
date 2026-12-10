@@ -1009,7 +1009,7 @@ jobs:
           exit $rc
       - name: Stage the results (artifact root = the repo root)
         if: always()
-        run: mkdir -p out && cp --parents review/sea-rope/deckset.png review/sea-rope/deckset.json review/sea-rope/deckset.txt review/sea-rope/.inputs-deckset out/ 2>/dev/null || true; ls -R out | head -14
+        run: mkdir -p out && cp --parents review/sea-rope/deckset.png review/sea-rope/deckset-match.png review/sea-rope/deckset.json review/sea-rope/deckset.txt review/sea-rope/.inputs-deckset out/ 2>/dev/null || true; ls -R out | head -14
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: deckset-out, path: out, retention-days: 3}

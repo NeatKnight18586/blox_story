@@ -93,6 +93,45 @@ for i, fr in enumerate(SET['frames']):
     L += lines + ['! ' + f[:58] for f in v['fails'][:3]]
     for k, tx in enumerate(L): d.text((x0 + 2, y0 + TH + 2 + k * 14), tx, fill=col if k == 0 or tx.startswith('!') else WHITE, font=FS)
 Sh.thumbnail((1600, 1600)); Sh.save(os.path.join(A.out, 'deckset.png'))
+# ---- deckset-match.png: our 5 primary frames, each next to a TEXT description of its reference's numbers (NO reference pixels) + the measured numbers of ours + the gate numbers ----
+import textwrap
+REF = (S.get('reference') or {}).get('frames') or {}
+prim = [f for f in SET['frames'] if not f.get('alt')]
+MW, MH, MX = 300, 533, 330
+M = Image.new('RGB', (len(prim) * (MW + 6) + 6, 56 + MH + MX), (24, 24, 28)); md = ImageDraw.Draw(M)
+md.text((6, 4), 'REFERENCE MATCH: our frame (top) vs the TEXT numbers of its reference (no reference pixels). Reference numbers are TARGETS from the prompt wording + repo defaults: the images did not reach the session (see sets.json reference.status).', fill=WHITE, font=FS)
+md.text((6, 20), 'gates (safety nets): camera >= 2 studs from geometry, every face in frame 100%% visible, luma %.2f-%.2f. Green = number inside the target range, red = outside / failed.' % LUMA, fill=WHITE, font=FS)
+inr = lambda v, r: isinstance(v, (int, float)) and r[0] <= v <= r[1]
+for i, fr in enumerate(prim):
+    k = fr['id']; v = V[k]; r = R.get(k) or {}; ref = REF.get(fr.get('ref'), {}); x0 = 6 + i * (MW + 6); y0 = 56; im = img(k)
+    t = Image.new('RGB', (MW, MH), (40, 40, 44))
+    if im is not None: im = im.copy(); im.thumbnail((MW, MH)); t.paste(im, ((MW - im.width) // 2, (MH - im.height) // 2))
+    M.paste(t, (x0, y0)); md.rectangle([x0, y0, x0 + MW - 1, y0 + MH - 1], outline=GREEN if v['pass'] else RED, width=3)
+    md.rectangle([x0, y0, x0 + 190, y0 + 20], fill=(0, 0, 0)); md.text((x0 + 4, y0 + 3), '%s  %s  %s' % (fr.get('ref'), k, 'PASS' if v['pass'] else 'FAIL'), fill=GOLD, font=F)
+    L = [(GOLD, 'REFERENCE %s (text only): %s' % (fr.get('ref'), ref.get('shot', '?')))]
+    for key, lab in (('head', 'head / frame height'), ('eyeY', 'eye line from top'), ('xCentre', 'x centre'), ('xFaces', 'faces x')):
+        if key in ref: L.append((WHITE, '  %s: %s' % (lab, ' - '.join('%.0f%%' % (100 * q) for q in ref[key]) if key != 'xFaces' else ' / '.join('%.0f%%' % (100 * q) for q in ref[key]))))
+    for key, lab in (('bodyShown', 'body shown'), ('camHeightVsEyes', 'camera height'), ('camera', 'camera'), ('set', 'set'), ('light', 'light')):
+        if key in ref: L.append((WHITE, '  %s: %s' % (lab, ref[key])))
+    m = r.get('measured') or {}; each = m.get('each') or {}; nn = r.get('numbers') or {}; eyes = {q['id']: q['eyes'] for q in (r.get('inputs') or [])}
+    L.append((GOLD, 'OURS (measured on the render):'))
+    for aid in fr['subjects']:
+        e = each.get(aid) or {}; n = e.get('num') or {}
+        if not n: L.append((RED, '  %s: no numbers' % aid)); continue
+        ok_h = inr(n.get('head'), ref.get('head', (0, 1))); ok_e = inr(n.get('eyeY'), ref.get('eyeY', (0, 1)))
+        L.append((GREEN if ok_h else RED, '  %s head %s (target %s)' % (aid[:6], pc(n.get('head')), '-'.join('%.0f' % (100 * q) for q in ref.get('head', (0, 0))) + '%')))
+        L.append((GREEN if ok_e else RED, '  %s eye line %s x %s' % (aid[:6], pc(n.get('eyeY')), pc(n.get('x')))))
+        L.append((GREEN if (e.get('face') or 0) >= .995 else RED, '  %s face %s body %s luma %s' % (aid[:6], pc(e.get('face')), pc(e.get('body')), '-' if e.get('faceLuma') is None else '%.2f' % e['faceLuma'])))
+    cy = nn.get('camY'); ey = eyes.get(fr['subjects'][0]); rel = None if (cy is None or not ey) else cy - ey[1]
+    L.append((WHITE, '  camera %.1f studs, %.1f above the floor, %s vs eyes, horizon %s' % (nn.get('dist', 0), (cy or 0), '-' if rel is None else '%+.1f studs' % rel, pc(nn.get('horizon')))))
+    L.append((GREEN if v['luma'] is not None and LUMA[0] <= v['luma'] <= LUMA[1] else RED, '  frame luma %s  clear %s studs' % ('-' if v['luma'] is None else '%.2f' % v['luma'], m.get('clear'))))
+    for f in v['fails'][:3]: L.append((RED, '! ' + f[:90]))
+    yy = y0 + MH + 4
+    for col, tx in L:
+        for j, ln in enumerate(textwrap.wrap(tx, 50, subsequent_indent='    ') or ['']):
+            if yy < M.height - 12: md.text((x0 + 2, yy), ln, fill=col, font=FS)
+            yy += 13
+M.thumbnail((1600, 1600)); M.save(os.path.join(A.out, 'deckset-match.png'))
 for fr in SET['frames']:
     v = V[fr['id']]; print('%d %-7s %s luma %s %s' % (fr['n'], fr['id'], 'PASS' if v['pass'] else 'FAIL', v['luma'], ' | '.join(v['fails'])[:300]))
 print('unmet set needs:', unmet or 'none'); print('set fails:', hard or 'none'); print('rendered all', OK); sys.exit(0 if OK else 1)

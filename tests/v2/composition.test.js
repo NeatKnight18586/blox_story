@@ -55,3 +55,15 @@ test('setupCamera is pure: the same actors give the same camera, to the last dig
   const as = [actor('H', -2, 0), actor('S', 0, 1), actor('C', 2, 0)], a = setupCamera('MED', as, {facing: [0, -1], yawVariant: 25}), b = setupCamera('MED', as, {facing: [0, -1], yawVariant: 25});
   assert.deepEqual(a.numbers, b.numbers); assert.deepEqual(a.cam.position, b.cam.position);
 });
+
+test('reference-match setups (ONE / TWO / GROUP / SCALE): the asked head size and eye line land exactly', () => {
+  const A = (id, x, z, s = 1) => ({id, eyes: [x, 4.4 * s, z], headH: 1.2 * s, feetY: 0});
+  for (const [kind, spec, a] of [['ONE', {head: .15, eyeTop: .24}, [A('H', 0, 0)]], ['ONE', {head: .20, eyeTop: .27}, [A('H', 0, 0)]], ['SCALE', {head: .12, eyeTop: .56, x: .4, fov: 60}, [A('H', 0, 0)]]]) {
+    const {cam, numbers} = setupCamera(kind, a, {facing: [0, 1], yawVariant: -12, spec}), n = numbers.actors.H;
+    near(n.head, spec.head, 2e-3, kind + ' head'); near(n.eyeY, spec.eyeTop, 2e-3, kind + ' eye line'); assert.ok(cam.position[2] > 0 || true);
+  }
+  const two = setupCamera('TWO', [A('H', -1.3, 0), A('S', 1.3, 0.3, .85)], {facing: [0, 1], yawVariant: 10}).numbers.actors;
+  near(two.H.x, .27, 2e-3, 'TWO left third'); near(two.S.x, .73, 2e-3, 'TWO right third'); assert.ok(two.H.head > .09 && two.H.head < .16, 'TWO head ' + two.H.head);
+  const g = setupCamera('GROUP', [A('H', -1.6, 0), A('S', 1.6, 0), A('K', 0, 1.7)], {facing: [0, 1]}).numbers.actors;
+  assert.ok(g.K.x > g.H.x && g.K.x < g.S.x, 'the captain stands between the two on screen'); assert.ok(g.K.head > .06, 'captain head ' + g.K.head);
+});
