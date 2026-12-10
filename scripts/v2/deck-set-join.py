@@ -45,7 +45,7 @@ for fr in SET['frames']:
                 e['faceLuma'] = float(crop.mean()) if crop.size else None
                 if e['faceLuma'] is None or not (G['faceLuma'][0] <= e['faceLuma'] <= G['faceLuma'][1]): fails.append('%s face luma %s outside %.2f-%.2f' % (aid, '-' if e['faceLuma'] is None else '%.2f' % e['faceLuma'], *G['faceLuma']))
             if not e.get('inFrame'): continue
-            if not (e.get('face') is not None and e['face'] >= G['face'] - .005): fails.append('%s face %s visible < 100%%' % (aid, pc(e.get('face'))))
+            if not (e.get('face') is not None and e['face'] >= G['face'] - .005): fails.append('%s eyes+mouth %s visible < 100%%' % (aid, pc(e.get('face'))))
             if not (e.get('body') is not None and e['body'] >= G['body']): fails.append('%s body %s unoccluded < 85%%' % (aid, pc(e.get('body'))))
             n = e.get('num') or {}
             if fr['setup'] == 'MED' and not (G['medHead'][0] <= (n.get('headToWaist') or 0) <= G['medHead'][1]): fails.append('%s head-to-waist %s outside 35-60%%' % (aid, pc(n.get('headToWaist'))))
@@ -99,8 +99,8 @@ REF = (S.get('reference') or {}).get('frames') or {}
 prim = [f for f in SET['frames'] if not f.get('alt')]
 MW, MH, MX = 300, 533, 330
 M = Image.new('RGB', (len(prim) * (MW + 6) + 6, 56 + MH + MX), (24, 24, 28)); md = ImageDraw.Draw(M)
-md.text((6, 4), 'REFERENCE MATCH: our frame (top) vs the TEXT numbers of its reference (no reference pixels). Reference numbers are TARGETS from the prompt wording + repo defaults: the images did not reach the session (see sets.json reference.status).', fill=WHITE, font=FS)
-md.text((6, 20), 'gates (safety nets): camera >= 2 studs from geometry, every face in frame 100%% visible, luma %.2f-%.2f. Green = number inside the target range, red = outside / failed.' % LUMA, fill=WHITE, font=FS)
+md.text((6, 4), 'REFERENCE MATCH: our frame (top) vs the TEXT numbers of its reference (no reference pixels). Reference numbers = the OWNER-MEASURED numbers (sets.json reference), text only. Face gate: both eyes + the mouth fully visible.', fill=WHITE, font=FS)
+md.text((6, 20), 'gates (safety nets): camera >= 2 studs from geometry, both eyes + mouth of every face in frame fully visible, luma %.2f-%.2f. Green = number inside the target range, red = outside / failed.' % LUMA, fill=WHITE, font=FS)
 inr = lambda v, r: isinstance(v, (int, float)) and r[0] <= v <= r[1]
 for i, fr in enumerate(prim):
     k = fr['id']; v = V[k]; r = R.get(k) or {}; ref = REF.get(fr.get('ref'), {}); x0 = 6 + i * (MW + 6); y0 = 56; im = img(k)
@@ -123,10 +123,12 @@ for i, fr in enumerate(prim):
         L.append((GREEN if ok_e else RED, '  %s eye line %s x %s' % (aid[:6], pc(n.get('eyeY')), pc(n.get('x')))))
         if fr.get('ref') in ('B', 'D'): L.append((GREEN if inr(e.get('height'), ref.get('figH', (0, 1))) else RED, '  %s figure height %s (target %s)' % (aid[:6], pc(e.get('height')), '-'.join('%.0f' % (100 * q) for q in ref.get('figH', (0, 0))) + '%')))
         if fr.get('ref') == 'A' and n.get('head'): L.append((WHITE, '  %s head-to-knee %s (owner 42%%)' % (aid[:6], pc(3.5 * n['head']))))
-        L.append((GREEN if (e.get('face') or 0) >= .995 else RED, '  %s face %s body %s luma %s' % (aid[:6], pc(e.get('face')), pc(e.get('body')), '-' if e.get('faceLuma') is None else '%.2f' % e['faceLuma'])))
+        ft = e.get('features') or {}
+        L.append((GREEN if (e.get('face') or 0) >= .995 else RED, '  %s eyes %s/%s mouth %s body %s luma %s' % (aid[:6], pc(ft.get('eyeL')), pc(ft.get('eyeR')), pc(ft.get('mouth')), pc(e.get('body')), '-' if e.get('faceLuma') is None else '%.2f' % e['faceLuma'])))
     cy = nn.get('camY'); ey = eyes.get(fr['subjects'][0]); rel = None if (cy is None or not ey) else cy - ey[1]
     L.append((WHITE, '  camera %.1f studs, %.1f above the floor, %s vs eyes, horizon %s' % (nn.get('dist', 0), (cy or 0), '-' if rel is None else '%+.1f studs' % rel, pc(nn.get('horizon')))))
-    L.append((GREEN if v['luma'] is not None and LUMA[0] <= v['luma'] <= LUMA[1] else RED, '  frame luma %s  clear %s studs' % ('-' if v['luma'] is None else '%.2f' % v['luma'], m.get('clear'))))
+    ex = r.get('exposure') or {}; dr = (r.get('dressed') if False else None)
+    L.append((GREEN if v['luma'] is not None and LUMA[0] <= v['luma'] <= LUMA[1] else RED, '  frame luma %s  clear %s studs  exposure trim %+.2f stop (limit +-0.5)' % ('-' if v['luma'] is None else '%.2f' % v['luma'], m.get('clear'), ex.get('stops') or 0)))
     for f in v['fails'][:3]: L.append((RED, '! ' + f[:90]))
     yy = y0 + MH + 4
     for col, tx in L:

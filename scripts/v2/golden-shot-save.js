@@ -10,5 +10,5 @@ const meas = fr.measured, num = fr.numbers; if (!meas || !num?.cam) { console.er
 const inputs = fr.inputs ?? R.frames?.[id]?.inputs; if (!inputs) { console.error(id + ': the report has no actor inputs (re-run the deckset job)'); process.exit(1); }
 const th = thumb(decodePng(readFileSync(png))), hash = dhash(th); mkdirSync('tests/v2/golden-shots', {recursive: true}); writeFileSync(`tests/v2/golden-shots/${id}.png`, encodePng(th));
 const G = JSON.parse(readFileSync('tests/v2/golden-shots.json', 'utf8')); G.shots = G.shots.filter(s => s.id !== id);
-G.shots.push({id, note: arg('note') ?? 'owner approved', spec: {setup: fr.setup, yaw: fr.yaw, light: fr.light, aspect: 540 / 960}, inputs, camera: {position: num.cam.position, target: num.cam.target, fov: num.cam.fov}, thumb: `tests/v2/golden-shots/${id}.png`, hash});
+G.shots.push({id, note: arg('note') ?? 'owner approved', spec: {setup: fr.setup, yaw: fr.yaw, light: fr.light, aspect: 540 / 960, params: (JSON.parse(readFileSync('stories/sea-rope/sets.json', 'utf8')).sets[0].frames.find(f => f.id === id) ?? {}).spec ?? null}, inputs, camera: {position: num.cam.position, target: num.cam.target, fov: num.cam.fov}, thumb: `tests/v2/golden-shots/${id}.png`, hash});
 writeFileSync('tests/v2/golden-shots.json', JSON.stringify(G, null, 1) + '\n'); console.log('saved golden shot', id, hash.slice(0, 16) + '...');

@@ -73,14 +73,26 @@ export function measureView(T, {renderer, scene, camera, group}, roots, w, h, {s
 export function measureGroup(T, ctx, actors, w, h) {
   const cam = ctx.camera, P0 = cam.getWorldPosition(new T.Vector3()), view = cam.getWorldDirection(new T.Vector3()), each = [];
   for (const [id, rt] of Object.entries(actors)) { const face = []; rt.forEach(r => r.traverse(o => { if (o.name === 'face_decal' && o.isMesh && visChain(o)) face.push(o); }));
-    const body = measureView(T, ctx, rt, w, h), fc = face.length ? faceVisible(T, ctx, face) : {unocc: 0, sil: 0}, bb = new T.Box3(); rt.forEach(r => bb.expandByObject(r));
+    const body = measureView(T, ctx, rt, w, h), fc = face.length ? featuresVisible(T, ctx, face) : {unocc: 0, sil: 0}, bb = new T.Box3(); rt.forEach(r => bb.expandByObject(r));
     const pts = [bb.min.x, bb.max.x].flatMap(x => [bb.min.y, bb.max.y].flatMap(y => [bb.min.z, bb.max.z].map(z => new T.Vector3(x, y, z)))), cut = pts.some(p => !(p.clone().sub(P0).dot(view) > 0) || Math.abs(p.clone().project(cam).x) > 1 || Math.abs(p.clone().project(cam).y) > 1);
-    each.push({id, face: fc.unocc, faceSil: fc.sil, unocc: body.unocc, sil: body.sil, cut, occluders: body.occluders, depth: +bb.getCenter(new T.Vector3()).sub(P0).dot(view).toFixed(2)}); }
+    each.push({id, face: fc.unocc, faceFeatures: fc.features ?? null, faceGrid: face.length ? faceVisible(T, ctx, face).unocc : 0, faceSil: fc.sil, unocc: body.unocc, sil: body.sil, cut, occluders: body.occluders, depth: +bb.getCenter(new T.Vector3()).sub(P0).dot(view).toFixed(2)}); }
   return {each, depths: each.map(e => e.depth)};
 }
 
 // the FACE test: a 7 x 5 grid over the middle 70 % of the face decal's plane (the features; the decal quad's rim is blank skin); a point is seen when the first thing the camera ray hits is at (or within .08 stud of) the point = the decal itself / the head surface it lies on; a hat brim,
 // hair, an arm or a rail in front of it hits first and hides it. (measureView with the decal alone was blocked by its own head mesh.)
+// FACE GATE v2 (owner 2026-12-10): "both eyes and the mouth fully visible" (a hat or hair may cover the brow and the forehead). Feature boxes in the decal's own frame (u 0 = left .. 1 = right, v 0 = top .. 1 = bottom): the two eyes
+// and the mouth; each is sampled on a 3 x 3 grid with the same first-hit test as faceVisible. The face passes when EVERY feature has all its samples seen.
+export const FACE_FEATURES = {eyeL: {u: [.2, .42], v: [.34, .52]}, eyeR: {u: [.58, .8], v: [.34, .52]}, mouth: {u: [.38, .62], v: [.62, .78]}};
+export const featurePoints = (f, n = 3) => { const o = []; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) o.push({u: f.u[0] + (f.u[1] - f.u[0]) * (i + .5) / n, v: f.v[0] + (f.v[1] - f.v[0]) * (j + .5) / n}); return o; };
+export function featuresVisible(T, ctx, decals) {
+  const cam = ctx.camera, P = cam.getWorldPosition(new T.Vector3()), rc = ray(T), per = {}; for (const k of Object.keys(FACE_FEATURES)) per[k] = {seen: 0, tot: 0};
+  for (const d of decals) { d.updateWorldMatrix(true, false); if (!d.geometry.boundingBox) d.geometry.computeBoundingBox(); const b = d.geometry.boundingBox;
+    for (const [k, f] of Object.entries(FACE_FEATURES)) for (const q of featurePoints(f)) { const p = new T.Vector3(b.min.x + (b.max.x - b.min.x) * q.u, b.max.y - (b.max.y - b.min.y) * q.v, (b.min.z + b.max.z) / 2).applyMatrix4(d.matrixWorld), dir = p.clone().sub(P), far = dir.length(); rc.set(P, dir.normalize()); rc.near = 0; rc.far = far + .3;
+      const hit = rc.intersectObject(ctx.group, true).find(h => h.object.isMesh && visChain(h.object) && !(h.object.geometry.boundingSphere?.radius > 1500)); per[k].tot++; if (!hit || hit.distance >= far - .08 || hit.object === d) per[k].seen++; } }
+  const share = Object.fromEntries(Object.entries(per).map(([k, v]) => [k, v.tot ? +(v.seen / v.tot).toFixed(4) : 0]));
+  return {unocc: Math.min(...Object.values(share)), features: share, sil: 1};   // unocc = the worst feature (1 = every feature fully visible)
+}
 export function faceVisible(T, ctx, decals) {
   const cam = ctx.camera, P = cam.getWorldPosition(new T.Vector3()), rc = ray(T); let seen = 0, tot = 0;
   for (const d of decals) { d.updateWorldMatrix(true, false); if (!d.geometry.boundingBox) d.geometry.computeBoundingBox(); const b = d.geometry.boundingBox;

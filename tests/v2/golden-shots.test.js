@@ -8,7 +8,7 @@ import {setupCamera, COMPOSITION} from '../../engine/shotkit.js';
 import {decodePng, encodePng, thumb, dhash, hamming} from '../../scripts/v2/png.js';
 
 const G = JSON.parse(readFileSync(new URL('./golden-shots.json', import.meta.url), 'utf8')), root = new URL('../../', import.meta.url);
-const recompute = (s, spec = null) => setupCamera(s.spec.setup, s.inputs.map(a => ({id: a.id, eyes: a.eyes, headH: a.headH, feetY: a.feetY})), {facing: s.inputs[0].facing, yawVariant: s.spec.yaw, aspect: s.spec.aspect, spec});
+const recompute = (s, spec = null) => setupCamera(s.spec.setup, s.inputs.map(a => ({id: a.id, eyes: a.eyes, headH: a.headH, feetY: a.feetY})), {facing: s.inputs[0].facing, yawVariant: s.spec.yaw, aspect: s.spec.aspect, spec: spec ?? s.spec.params ?? null});   // params = the frame's own screen-term numbers (sets.json frame.spec)
 const drift = (a, b) => Math.max(...a.position.map((v, i) => Math.abs(v - b.position[i])), ...a.target.map((v, i) => Math.abs(v - b.target[i])), Math.abs(a.fov - b.fov));
 const synthetic = () => { const act = (id, x, z, h = 5) => ({id, eyes: [x, h - .6, z], headH: 1.2, feetY: 0, facing: [0, -1]}), inputs = [act('HERO', 1.2, 0), act('SISTER', -1.2, 0, 4.2), act('KNOTMASTER', 0, 1.6, 5.4)], spec = {setup: 'MED', yaw: 25, aspect: 9 / 16};
   const s = {id: 'synthetic', spec, inputs}; s.camera = {...recompute(s).cam}; return s; };

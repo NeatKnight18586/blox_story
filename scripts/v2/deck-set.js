@@ -15,6 +15,7 @@ const spec = {...world, labels: false, shots: [{id: 'S1', at: 0, move: 'static-d
   seaCast: {kit: 'store6', strict: true, open: true, yaw: 180, hideStandIns: true, extras: ['TODDLER', 'KID01', 'KID02', 'KID03']}, seaStages: {file: 'stories/sea-rope/stages.json', sets: 'stories/sea-rope/sets.json'}};
 spec.deck = (EP.deck ?? []).filter(d => d.prop !== 'blindfold');
 const tasks = SET.frames.filter(f => !only.length || only.includes(f.id)), lo = Math.floor(si * tasks.length / sn), hi = Math.floor((si + 1) * tasks.length / sn), mine = tasks.slice(lo, hi);
+const krFr = mine.find(f => f.kraken); if (krFr) spec.krakenAt = [{t0: SET.t - 1, t1: SET.t + 1, tau0: krFr.kraken.tau ?? 1.2, rate: 0}];   // frames with a kraken: the arm posed at a fixed arm clock (a pure function of t)
 mkdirSync(out, {recursive: true}); mkdirSync('stories/sea-rope/smoke', {recursive: true});
 const rel = `stories/sea-rope/smoke/ds-${si}.json`; writeFileSync(rel, JSON.stringify(spec));
 const server = await startServer(process.cwd()), browser = await launch(), res = {}, errors = []; let setRep = null, spiRep = null, castRep = null, rigRep = null;
@@ -55,11 +56,16 @@ try {
       let shot = null, meas = null, inputs = null;
       if (q.stage) { await p.evaluate(([sid, cid, light]) => { const S = window.__episode.sea; S.viewOverride = {t0: 0, cam: {id: cid, light, azOff: 55, shot: S.stage.camShot(sid, cid)}}; }, [q.stage, q.cam, q.light]); }
       else { const c = await p.evaluate(([sid, f]) => window.__episode.sea.stage.setCams(sid, f, 540, 960), [SET.id, q]); shot = c.numbers; inputs = c.inputs; await p.evaluate(([cid, light, cam]) => { window.__episode.sea.viewOverride = {t0: 0, cam: {id: cid, light, azOff: 55, p: cam.position, t: cam.target, fov: cam.fov}}; }, [q.id, q.light, c.cam]); }
-      const t0 = Date.now(); await p.evaluate(([n, w, h]) => window.__episode.renderFrameSea(n, w, h), [n, W, H]); const img = await png(); writeFileSync(`${out}/${q.id}.png`, img);
+      // PER-SHOT EXPOSURE TRIM (owner 2026-12-10): the base exposure stays; a frame outside the luma band is trimmed by EXPOSURE ONLY, within +-0.5 stop of the base (no grade, no gain, no light change) until it lands in the band
+      const t0 = Date.now(), lumaOf = b => { const im = decodePng(b); let sum = 0; for (let k = 0; k < im.w * im.h; k++) sum += .299 * im.rgb[k * 3] + .587 * im.rgb[k * 3 + 1] + .114 * im.rgb[k * 3 + 2]; return sum / (im.w * im.h) / 255; };
+      const lo = expo.exposure * Math.pow(2, -.5), hi = expo.exposure * Math.pow(2, .5), trim = []; let ex = expo.exposure, img = null;
+      for (let it = 0; it < 5; it++) { await p.evaluate(v => window.__episode.sea.stage.setExposure(v), ex); await p.evaluate(([n, w, h]) => window.__episode.renderFrameSea(n, w, h), [n, W, H]); img = await png(); const L = lumaOf(img); trim.push({exposure: +ex.toFixed(3), luma: +L.toFixed(3)});
+        if ((L >= .42 && L <= .55) || it === 4) break; const nx = Math.min(hi, Math.max(lo, ex * Math.pow(.485 / L, .9))); if (Math.abs(nx - ex) < 1e-3) break; ex = nx; }
+      expo.trim = trim; expo.used = ex; expo.stops = +Math.log2(ex / expo.exposure).toFixed(3); writeFileSync(`${out}/${q.id}.png`, img);
       if (q.stage) shot = await p.evaluate(id => window.__episode.sea.shots?.[id] ?? null, q.cam); else meas = await p.evaluate(([sid, f, w, h]) => window.__episode.sea.stage.measureSet(sid, f, w, h), [SET.id, q, W, H]);
       r = {n: q.n, setup: q.setup ?? 'KIT', yaw: q.yaw ?? null, light: q.light, rendered: img.length > W * H / 80, bytes: img.length, ms: Date.now() - t0, numbers: q.stage ? null : shot, inputs, shot: q.stage ? shot : null, measured: meas}; }
     catch (e) { r = {n: q.n, setup: q.setup ?? 'KIT', yaw: q.yaw ?? null, light: q.light, rendered: false, error: String(e.message).slice(0, 500)}; }
-    if (r) r.exposure = expo; res[q.id] = r; console.log(q.id, r.rendered ? 'rendered' : 'NOT rendered', JSON.stringify({err: r.error, pass: r.shot?.pass, fails: r.shot?.fails, each: r.measured && Object.fromEntries(Object.entries(r.measured.each).map(([k, v]) => [k, [v.height, v.face]])), clear: r.measured?.clear}).slice(0, 600)); }
+    if (r) r.exposure = {...expo}; res[q.id] = r; console.log(q.id, r.rendered ? 'rendered' : 'NOT rendered', JSON.stringify({err: r.error, pass: r.shot?.pass, fails: r.shot?.fails, each: r.measured && Object.fromEntries(Object.entries(r.measured.each).map(([k, v]) => [k, [v.height, v.face]])), clear: r.measured?.clear}).slice(0, 600)); }
 } catch (e) { errors.push('page: ' + String(e.message).slice(0, 300)); }
 function ST_T(id) { return JSON.parse(readFileSync('stories/sea-rope/stages.json', 'utf8')).stages.find(s => s.id === id).t; }
 writeFileSync(`${out}/ds-${si}.json`, JSON.stringify({shard: `${si}/${sn}`, cast: castRep, rig: rigRep, set: setRep, spiral: spiRep, errors: errors.slice(0, 8), frames: res}, null, 1));

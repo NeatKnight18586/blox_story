@@ -1,7 +1,7 @@
 // CAST-3: the visibility gate's pure parts (parts/seagate.js)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {verdict, score, pickBest, candidates, openSpotGrid, leanAngle, faceSide, RULE, WIDE_RULE} from '../../parts/seagate.js';
+import {verdict, score, pickBest, candidates, openSpotGrid, leanAngle, faceSide, RULE, WIDE_RULE, FACE_FEATURES, featurePoints} from '../../parts/seagate.js';
 
 test('verdict: silhouette >= 25 %, unoccluded >= 90 %, clearance >= 2', () => {
   assert.equal(verdict({sil: .3, unocc: .95, clear: 3}).pass, true);
@@ -32,4 +32,11 @@ test('openSpotGrid: a 3 x 3 stud footprint with nothing above the floor', () => 
 test('lean: the shoulder angle puts the hand tips on the rail top; unreachable heights give null', () => {
   const a = leanAngle(3.8, 3.3, 2.16); assert.ok(a > 70 && a < 80);
   assert.equal(leanAngle(3.8, 9, 2.16), null); assert.equal(faceSide(1), 90); assert.equal(faceSide(-1), -90);
+});
+
+test('FACE GATE v2 (owner 2026-12-10): the features are both eyes + the mouth, never the brow / forehead (a hat or hair may cover it)', () => {
+  const F = FACE_FEATURES; assert.deepEqual(Object.keys(F).sort(), ['eyeL', 'eyeR', 'mouth']);
+  for (const [k, f] of Object.entries(F)) { assert.ok(f.v[0] >= .3, k + ' starts below the brow band (v >= .30)'); assert.ok(f.u[0] >= 0 && f.u[1] <= 1 && f.v[1] <= 1, k + ' inside the decal'); }
+  assert.ok(F.eyeL.u[1] < F.eyeR.u[0], 'two separate eyes'); assert.ok(Math.abs((F.eyeL.u[0] + F.eyeL.u[1]) / 2 + (F.eyeR.u[0] + F.eyeR.u[1]) / 2 - 1) < 1e-9, 'the eyes are symmetric'); assert.ok(F.mouth.v[0] > F.eyeL.v[1], 'the mouth is below the eyes');
+  const pts = featurePoints(F.mouth); assert.equal(pts.length, 9); assert.ok(pts.every(p => p.u > F.mouth.u[0] && p.u < F.mouth.u[1] && p.v > F.mouth.v[0] && p.v < F.mouth.v[1]));
 });

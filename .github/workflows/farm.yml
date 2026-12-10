@@ -1005,11 +1005,12 @@ jobs:
           node --test tests/v2/seaset.test.js tests/v2/composition.test.js tests/v2/golden-shots.test.js tests/v2/seastage.test.js tests/v2/shotkit.test.js 2>&1 | tail -8 | tee -a review/sea-rope/deckset.txt || rc=1
           node scripts/v2/golden-shots-check.js --dir renders/dsj | tee -a review/sea-rope/deckset.txt || rc=1
           node tests/roblox-tracked.js | tee -a review/sea-rope/deckset.txt || rc=1
+          mkdir -p review/sea-rope/frames; cp renders/dsj/DS-A.png renders/dsj/DS-A2.png review/sea-rope/frames/ 2>/dev/null || true   # the golden candidates, full frames (the farm artifact expires; the session saves them with scripts/v2/golden-shot-save.js)
           node scripts/v2/farminputs.js stamp deckset || true
           exit $rc
       - name: Stage the results (artifact root = the repo root)
         if: always()
-        run: mkdir -p out && cp --parents review/sea-rope/deckset.png review/sea-rope/deckset-match.png review/sea-rope/deckset.json review/sea-rope/deckset.txt review/sea-rope/.inputs-deckset out/ 2>/dev/null || true; ls -R out | head -14
+        run: mkdir -p out && cp --parents review/sea-rope/frames/DS-A.png review/sea-rope/frames/DS-A2.png review/sea-rope/deckset.png review/sea-rope/deckset-match.png review/sea-rope/deckset.json review/sea-rope/deckset.txt review/sea-rope/.inputs-deckset out/ 2>/dev/null || true; ls -R out | head -14
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: deckset-out, path: out, retention-days: 3}

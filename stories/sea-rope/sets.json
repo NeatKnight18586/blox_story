@@ -66,7 +66,8 @@
       "el": -6
      },
      "light": "dusk",
-     "ref": "A"
+     "ref": "A",
+     "golden": true
     },
     {
      "id": "DS-B",
@@ -103,7 +104,8 @@
       "el": -6
      },
      "light": "dusk",
-     "ref": "B"
+     "ref": "B",
+     "dress": true
     },
     {
      "id": "DS-C",
@@ -137,7 +139,8 @@
       "el": -5
      },
      "light": "dusk",
-     "ref": "C"
+     "ref": "C",
+     "dress": true
     },
     {
      "id": "DS-D",
@@ -167,7 +170,7 @@
      },
      "yaw": 0,
      "spec": {
-      "fov": 65,
+      "fov": 72,
       "eyeTop": 0.38,
       "xs": [
        0.36,
@@ -176,7 +179,8 @@
       "el": -6
      },
      "light": "dusk",
-     "ref": "D"
+     "ref": "D",
+     "dress": true
     },
     {
      "id": "DS-E",
@@ -215,6 +219,10 @@
      "clip": {
       "clipH": 6,
       "zoneR": 12
+     },
+     "dress": true,
+     "kraken": {
+      "tau": 1.2
      }
     },
     {
@@ -250,7 +258,8 @@
      },
      "light": "dusk",
      "ref": "A",
-     "alt": true
+     "alt": true,
+     "golden": true
     },
     {
      "id": "DS-D2",
@@ -280,7 +289,7 @@
      },
      "yaw": -18,
      "spec": {
-      "fov": 70,
+      "fov": 80,
       "eyeTop": 0.36,
       "xs": [
        0.34,
@@ -290,7 +299,8 @@
      },
      "light": "dusk",
      "ref": "D",
-     "alt": true
+     "alt": true,
+     "dress": true
     },
     {
      "id": "DS-E2",
@@ -330,7 +340,9 @@
      "clip": {
       "clipH": 6,
       "zoneR": 12
-     }
+     },
+     "dress": true,
+     "flatH": 16
     }
    ],
    "gates": {
@@ -338,7 +350,7 @@
      0.42,
      0.55
     ],
-    "face": 1.0,
+    "face": "both eyes and the mouth fully visible (a hat or hair may cover the brow / forehead); parts/seagate.js featuresVisible",
     "body": 0.85,
     "clear": 2,
     "medHead": [
@@ -360,7 +372,8 @@
     ],
     "match": {
      "note": "safety nets only: camera >= 2 studs from geometry, every face in frame fully visible, frame luma 0.42-0.55; the head / eye-line numbers are shown against the targets, not gated"
-    }
+    },
+    "exposureTrimStops": 0.5
    },
    "z0": 17.6,
    "lift": 0.12,

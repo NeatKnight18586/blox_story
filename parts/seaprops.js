@@ -31,8 +31,10 @@ const R = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 
 // ---- washing line with cloth ---------------------------------------------------------------------------------------------------------------------
 export function washingLine(p = {}) {
   const g = new T.Group(), L = {a: p.a ?? [-8, 5, 0], b: p.b ?? [8, 5, 0], slack: p.slack ?? 1, sag: p.sag ?? 1.1}, rope = createKnot(T, {rope: true, ...lineSpec(L), samples: 40}, {}); g.add(rope);
-  const rnd = R(p.seed ?? 3), n = p.items ?? 5, cols = ['#e9e4d6', '#b9c6d6', '#c9a98a', '#d8d2c4', '#9db0a2', '#cdb8b0'], items = [];
-  for (let i = 0; i < n; i++) { const f = (i + .7 + rnd() * .3) / (n + .6), w = 1.4 + rnd() * 1.2, h = 1.6 + rnd() * 1.6, geo = new T.PlaneGeometry(w, h, 8, 8); geo.translate(0, -h / 2, 0); const m = add(g, geo, canvasM(cols[i % cols.length])); m.userData = {f, w, h, base: geo.attributes.position.array.slice(), ph: rnd() * 6.28, kind: i % 3};
+  const rnd = R(p.seed ?? 3), n = p.items ?? 5, cols = p.cols ?? ['#e9e4d6', '#b9c6d6', '#c9a98a', '#d8d2c4', '#9db0a2', '#cdb8b0'], items = [];   // opt-in p.cols (hex tints) + p.stripes (item indices drawn as 4 bands of their tint and the next one)
+  for (let i = 0; i < n; i++) { const f = (i + .7 + rnd() * .3) / (n + .6), w = 1.4 + rnd() * 1.2, h = 1.6 + rnd() * 1.6, geo = new T.PlaneGeometry(w, h, 8, 8); geo.translate(0, -h / 2, 0);
+    let cm = canvasM(cols[i % cols.length]); if (p.stripes?.includes(i)) { const c2 = canvasM(cols[(i + 1) % cols.length]); for (let r = 0; r < 8; r++) geo.addGroup(r * 48, 48, r % 2); cm = [cm, c2]; }
+    const m = add(g, geo, cm); m.userData = {f, w, h, base: geo.attributes.position.array.slice(), ph: rnd() * 6.28, kind: i % 3};
     items.push(m); const peg = add(g, new T.BoxGeometry(.09, .3, .12), wood()); peg.userData = {f, peg: true, dx: 0}; items.push(peg); }
   g.userData.pointAt = (f, t = 0) => ropeAt(lineSpec(L), t, f);
   g.userData.anim = t => { rope.userData.setT(t); const wind = Math.sin(t * 1.3) * .5 + .6;

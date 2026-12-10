@@ -190,7 +190,9 @@ export async function mountStages(T, FX, SEA, spec, base) {
   // ---- BUILD the set (standalone, set space) --------------------------------------------------------------------------------------------------------------------------
   // Set space: a = camera-right (hull +z * side), b = toward the rail (hull +x * side), y up from the set floor F. The deck patch is size[0] (a) x size[1] (b) studs, its rail edge on the hero's own rail line,
   // placed at the hero ship's deck height at hull z0. Every part is axis-aligned in the hull frame (no group rotation, no handedness traps).
-  async function buildSet(set, S, side, rep) {
+  async function buildSet(set, S, side, rep, frame = null) {
+    const CLOTH = ['#2f8f9d', '#e0a83a', '#3a6fb5', '#d98ab0', '#6fae5a', '#8c5ab0', '#f2efe6', '#e07a3a'];   // colourful cloth tints: teal, mustard, blue, pink, green, violet, white, orange (no strong red: the hero's beanie is the only one)
+    const v2 = !!frame?.dress;   // opt-in per frame (frame.dress): the dressed set (colourful washing lines, rope coils, nets, more crates / barrels, a taller neighbour hull); frames without it build EXACTLY as before (the golden shots)
     const sp = await import('./seaprops.js'); sp.usePBR(C.heroTex, m => C.OC.patch(m));
     const nbS = other(S), B = S.B, railX = side * B / 2, [LA, LB] = set.size, xc = railX - side * LB / 2, z0 = set.z0, fl = C.walk(S.md, xc, z0), F = (fl?.y ?? S.md.deckY) + (set.lift ?? .12);
     const X = b => xc + side * b, Z = a => z0 + side * a, nm = {};
@@ -213,9 +215,12 @@ export async function mountStages(T, FX, SEA, spec, base) {
     box(ra - .35, ra + .05, -rb, rb, 2.8, 3.1, railMat); box(ra - .3, ra, -rb, rb, 1.4, 1.6, railMat); cnt.rails++;
     // the NEIGHBOUR FLAT: a cut section of a hull side + rail, `gap` studs across the gap from our rail, wood of the neighbour ship; it reaches down toward the sea so a high camera sees a hull, not a floating panel
     const bf = rb + (set.gap ?? 6), flatMat = mk(woodNb, [4, 1], .78);
-    for (let y = -13.5, i = 0; y < 3; y += 1.5, i++) { box(-ra, ra, bf - .25, bf + .25, y, y + 1.5, mk(woodNb, [4, 1], .72 + .12 * rnd(i, 5))); cnt.flatStrakes++; }
-    for (let a = -ra; a <= ra + 1e-6; a += 2) { box(a - .15, a + .15, bf - .25, bf + .1, 3, 4, flatMat); cnt.posts++; }
-    box(-ra, ra, bf - .3, bf + .15, 3.9, 4.2, flatMat); cnt.rails++;
+    const fT = v2 && frame.flatH ? frame.flatH : 4;   // the top of the neighbour flat (4 = the old rail height)
+    for (let y = -13.5, i = 0; y < fT - 1; y += 1.5, i++) { box(-ra, ra, bf - .25, bf + .25, y, y + 1.5, mk(woodNb, [4, 1], .72 + .12 * rnd(i, 5))); cnt.flatStrakes++; }
+    for (let a = -ra; a <= ra + 1e-6; a += 2) { box(a - .15, a + .15, bf - .25, bf + .1, fT - 1, fT, flatMat); cnt.posts++; }
+    box(-ra, ra, bf - .3, bf + .15, fT - .1, fT + .2, flatMat); cnt.rails++;
+    if (fT > 6) { const dk = mk(woodNb, [1, 1], .35); for (let y = 2; y < fT - 2; y += 3.2) for (let a = -ra + 1.5; a < ra; a += 3) box(a - .45, a + .45, bf - .4, bf - .22, y, y + .9, dk);   // gun ports / dark wales: the hull reads as a hull
+      box(-ra, ra, bf - .38, bf - .2, fT * .5, fT * .5 + .35, dk); }
     // the mast base at the back (stage-left, beside the rail): a stump with a collar
     { const g = new T.Mesh(new T.CylinderGeometry(.85, .95, 8.5, 14), mk(woodHero, [2, 2], .95)); g.position.set(X(set.mast?.b ?? 3.4), F + 4.25, Z(set.mast?.a ?? -4.2)); put(g); const c = new T.Mesh(new T.CylinderGeometry(1.15, 1.15, .35, 14), railMat); c.position.set(g.position.x, F + .2, g.position.z); put(c); cnt.mast++; }
     // barrels + crates: the existing deck-prop materials (the fixture's own barrelMat / crateMat)
@@ -227,13 +232,22 @@ export async function mountStages(T, FX, SEA, spec, base) {
       for (const sg of [-1, 1]) { const post = new T.Mesh(new T.CylinderGeometry(.16, .2, H + .3, 10), sp.PM.wood()); post.position.set(sg * L / 2, (H + .3) / 2, 0); post.castShadow = true; g.add(post); }
       g.traverse(o => { if (o.isMesh) { o.frustumCulled = false; o.castShadow = o.receiveShadow = true; } }); grp.add(g); cnt[kind]++; };
     if (set.hammock) slung('hammock', set.hammock.A, set.hammock.B, set.hammock.h ?? 3.2, {w: 2.2});
-    if (set.washingLine) slung('washingLine', set.washingLine.A, set.washingLine.B, set.washingLine.h ?? 6.6, {});
-    // practical LANTERNS (coloured emissive cores + a soft additive glow, set.lanterns [{a, b, y, col}]): visible lights in the set, no scene lights, nothing camera-attached
-    if (set.lanterns?.length) { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const cx = cv.getContext('2d'), gr = cx.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.25, 'rgba(255,255,255,.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64); const glowTex = new T.CanvasTexture(cv), dark = new T.MeshStandardMaterial({color: 0x2a2018, roughness: .8});
-      for (const q of set.lanterns) { const g = new T.Group(); g.position.set(X(q.b), F + q.y, Z(q.a)); const col = new T.Color(...q.col);
-        const core = new T.Mesh(new T.CylinderGeometry(.2, .2, .5, 12), new T.MeshBasicMaterial({color: col})); g.add(core); const cap = new T.Mesh(new T.ConeGeometry(.3, .22, 12), dark); cap.position.y = .36; g.add(cap); const base = new T.Mesh(new T.CylinderGeometry(.25, .25, .08, 12), dark); base.position.y = -.28; g.add(base);
-        const glow = new T.Sprite(new T.SpriteMaterial({map: glowTex, color: col, blending: T.AdditiveBlending, transparent: true, depthWrite: false, opacity: .85})); glow.scale.set(2.4, 2.4, 1); g.add(glow);
-        g.traverse(o => { o.frustumCulled = false; }); grp.add(g); cnt.lanterns = (cnt.lanterns ?? 0) + 1; } }
+    if (set.washingLine) slung('washingLine', set.washingLine.A, set.washingLine.B, set.washingLine.h ?? 6.6, v2 ? {items: 9, seed: 5, cols: CLOTH, stripes: [1, 5]} : {});
+    if (v2) { slung('washingLine', {a: -9, b: 12.0}, {a: 9, b: 12.0}, 5.9, {items: 10, seed: 11, cols: CLOTH.slice().reverse(), stripes: [2, 6]});
+      const coil = (a, b, n = 2) => { const m = new T.MeshStandardMaterial({color: '#b89a6a', roughness: .95}); C.OC.patch(m); for (let k = 0; k < n; k++) { const t = new T.Mesh(new T.TorusGeometry(.62 - k * .04, .16, 8, 22), m); t.rotation.x = Math.PI / 2; t.position.set(X(b), F + .17 + k * .3, Z(a)); put(t, false); } cnt.coils = (cnt.coils ?? 0) + 1; };
+      for (const q of [[-2.4, 12.7, 3], [1.4, 12.9, 2], [8.0, 11.0, 3], [-8.6, 10.6, 2]]) coil(q[0], q[1], q[2]);
+      const net = (a0, a1, y0, y1) => { const m = new T.MeshStandardMaterial({color: '#a88c5c', roughness: .95}); C.OC.patch(m); const nb = rb - .42; for (let a = a0; a <= a1 + 1e-6; a += .55) box(a - .03, a + .03, nb - .03, nb + .03, y0, y1, m); for (let y = y0; y <= y1 + 1e-6; y += .5) box(a0, a1, nb - .03, nb + .03, y - .03, y + .03, m); cnt.nets = (cnt.nets ?? 0) + 1; };
+      net(-7.2, -3.6, .3, 2.8); net(3.8, 7.4, .3, 2.8);
+      for (const q of [[-6.4, 12.3], [7.8, 12.1], [-9.6, 11.2]]) { const m = new T.Mesh(new T.CylinderGeometry(.9, .9, 2.4, 14), C.barrelMat); m.position.set(X(q[1]), F + 1.2, Z(q[0])); m.rotation.y = rnd(q[0], 9) * 3; put(m); cnt.barrels++; }
+      for (const q of [[5.4, 12.6, 0], [5.5, 12.6, 1.9], [-8.0, 12.2, 0], [9.8, 10.4, 0]]) { const m = new T.Mesh(new T.BoxGeometry(1.9, 1.9, 1.9), C.crateMat); m.position.set(X(q[1]), F + .95 + q[2], Z(q[0])); m.rotation.y = rnd(q[0], 4) * 1.2; put(m); cnt.crates++; } }
+    // practical LANTERNS (coloured emissive cores + a soft additive glow, set.lanterns [{a, b, y, col, sc?}]; frames with frame.dress add warm ones inside their own frame, see frameDress): visible lights in the set, no scene lights, nothing camera-attached
+    let glowTex = null, darkM = null;
+    const lantern = q => { if (!glowTex) { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const cx = cv.getContext('2d'), gr = cx.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.25, 'rgba(255,255,255,.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64); glowTex = new T.CanvasTexture(cv); darkM = new T.MeshStandardMaterial({color: 0x2a2018, roughness: .8}); }
+      const g = new T.Group(); g.position.set(X(q.b), F + q.y, Z(q.a)); if (q.sc) g.scale.setScalar(q.sc); const col = new T.Color(...q.col);
+      const core = new T.Mesh(new T.CylinderGeometry(.2, .2, .5, 12), new T.MeshBasicMaterial({color: col})); g.add(core); const cap = new T.Mesh(new T.ConeGeometry(.3, .22, 12), darkM); cap.position.y = .36; g.add(cap); const base = new T.Mesh(new T.CylinderGeometry(.25, .25, .08, 12), darkM); base.position.y = -.28; g.add(base);
+      const glow = new T.Sprite(new T.SpriteMaterial({map: glowTex, color: col, blending: T.AdditiveBlending, transparent: true, depthWrite: false, opacity: .85})); glow.scale.set(2.4, 2.4, 1); g.add(glow);
+      g.traverse(o => { o.frustumCulled = false; }); grp.add(g); g.updateMatrixWorld(true); cnt.lanterns = (cnt.lanterns ?? 0) + 1; return g; };
+    for (const q of set.lanterns ?? []) lantern(q);
     grp.updateMatrixWorld(true); undo.push(() => { grp.parent?.remove(grp); grp.traverse(o => { if (o.isMesh) o.geometry.dispose(); }); });
     // HIDE the real hero geometry inside the set's bounds: triangles whose centroid lies in the footprint column (+ margin) at or above the real deck, and the deck dressing (crates, barrels, flags) in it
     const mA = LA / 2 + .3, mB = LB / 2 + .3, hid = {tris: 0, dressing: 0, meshes: 0};
@@ -244,7 +258,34 @@ export async function mountStages(T, FX, SEA, spec, base) {
     for (const ch of S.group.children) { if (ch === S.full || ch === S.lod || ch === grp || ch.name?.startsWith('deck_')) continue; const l = new T.Vector3(); ch.getWorldPosition(l); S.group.worldToLocal(l);
       if (Math.abs((l.z - z0) * side) <= mA + 1 && (l.x - xc) * side >= -mB - 1 && (l.x - xc) * side <= mB + 1 && l.y > F - 1) { const v = ch.visible; ch.visible = false; undo.push(() => { ch.visible = v; }); hid.dressing++; } }
     rep.set = {...rep.set, id: set.id, ship: set.ship, side, railX: +railX.toFixed(2), xc: +xc.toFixed(2), z0, floorY: +F.toFixed(2), floorFrom: fl ? 'deck hit at the set centre' : 'ship md.deckY (no deck hit at the set centre)', size: set.size, gap: set.gap ?? 6, built: cnt, hidden: hid};
-    return {xc, z0, F, X, Z};
+    return {xc, z0, F, X, Z, lantern, put, grp, rb, bf, LA, LB, rnd};
+  }
+  // FRAME DRESS (opt-in frame.dress; deck-set match 2026-12-10): from THIS frame's solved camera, (1) 2-3 WARM lanterns on the rail / neighbour-hull posts that land inside the frame, clear of the actors, scaled with distance so they read; (2) low props (crates, barrels,
+  // rope coils) on the floor in the lower frame so little bare planking shows: a prop is only placed where its base lands below every actor's feet line on screen or clear of the actors in x. Pure in the frame data (no clock, no Math.random).
+  function frameDress(set, frame, G, side) {
+    const r = setCams(set.id, frame, 540, 960), cam = {position: r.cam.position, target: r.cam.target, fov: r.cam.fov}, A = 540 / 960, th = Math.tan(cam.fov * D / 2);
+    const P = new T.Vector3(...cam.position), f = new T.Vector3(...cam.target).sub(P).normalize(), rr = new T.Vector3().crossVectors(f, new T.Vector3(0, 1, 0)).normalize(), u = new T.Vector3().crossVectors(rr, f);
+    const proj = p => projectPt(cam, p, A), act = Object.entries(r.numbers.actors).map(([id, n]) => ({id, x: n.x, hw: 1.15 / (2 * n.depth * th * A) + .03, foot: n.eyeY + 4.65 * n.head / 1.2}));
+    const free = (x, pad = 0) => act.every(q => Math.abs(x - q.x) > q.hw + pad), footMax = Math.max(...act.map(q => q.foot));
+    const out = {lanterns: [], props: []}, fT = frame.flatH ?? 4;
+    const cand = []; for (let a = -G.LA / 2; a <= G.LA / 2 + 1e-6; a += 2) { cand.push({a, b: G.rb - .15, y: 3.5}); if (!frame.flatH) cand.push({a, b: G.bf - .1, y: fT + .35}); }
+    if (frame.flatH) for (let a = -G.LA / 2 + 1.5; a < G.LA / 2; a += 3) for (const y of [4.6, 7.2, 9.8]) if (y < fT - 1) cand.push({a, b: G.bf - .55, y});
+    const seen = cand.map(q => { const w = [G.X(q.b), G.F + q.y, G.Z(q.a)], s = proj(w); return {...q, s}; }).filter(q => q.s.z > 0 && q.s.x > .1 && q.s.x < .9 && q.s.y > .06 && q.s.y < .8 && free(q.s.x, .02));
+    const WARM = [[1, .62, .2], [1, .78, .32], [1, .5, .16]], used = new Set();
+    [.16, .5, .84].forEach((tx, k) => { const best = seen.filter(q => !used.has(q)).sort((p, q) => Math.abs(p.s.x - tx) - Math.abs(q.s.x - tx))[0]; if (!best) return; used.add(best); G.lantern({a: best.a, b: best.b, y: best.y, col: WARM[k], sc: Math.min(2.6, Math.max(1, best.s.z / 11))}); out.lanterns.push({a: best.a, b: best.b, y: best.y, x: +best.s.x.toFixed(3), yS: +best.s.y.toFixed(3)}); });
+    const mk = new T.MeshStandardMaterial({color: '#b89a6a', roughness: .95}); C.OC.patch(mk);
+    const marks = set.actors.map(m => { const q = frame.marks?.[m.actor] ?? m; return [q.a ?? m.a, (set.size[1] / 2 - (set.groupIn ?? 4.5)) + (q.b ?? m.b)]; }), taken = [];
+    let k = 0; for (const yS of [.66, .74, .82, .90, .97]) for (const xS of [.12, .32, .5, .68, .88]) { k++; const xx = xS + (Math.round(yS * 100) % 2 ? .07 : -.03) + G.rnd(k, 2) * .06 - .03;
+      const ray = f.clone().add(rr.clone().multiplyScalar((2 * xx - 1) * th * A)).add(u.clone().multiplyScalar((1 - 2 * yS) * th)); if (!(ray.y < -1e-4)) continue; const t = (G.F - P.y) / ray.y, w = P.clone().add(ray.multiplyScalar(t));
+      const a = (w.z - G.Z(0)) * side, b = (w.x - G.X(0)) * side; if (Math.abs(a) > G.LA / 2 - 1.2 || b < -G.LB / 2 + 1.2 || b > G.rb - 3) continue;
+      if (marks.some(m => Math.hypot(m[0] - a, m[1] - b) < 1.9) || taken.some(q => Math.hypot(q[0] - a, q[1] - b) < 1.5)) continue;
+      const s0 = proj([w.x, G.F, w.z]); if (!(s0.y > footMax + .03 || free(s0.x, .05))) continue; taken.push([a, b]);
+      const kind = Math.floor(G.rnd(k, 7) * 4);
+      if (kind === 0) { const m = new T.Mesh(new T.BoxGeometry(1.4, 1.4, 1.4), C.crateMat); m.position.set(w.x, G.F + .7, w.z); m.rotation.y = G.rnd(k, 4) * 1.5; G.put(m); }
+      else if (kind === 1) { const m = new T.Mesh(new T.CylinderGeometry(.65, .65, 1.8, 14), C.barrelMat); m.position.set(w.x, G.F + .9, w.z); G.put(m); }
+      else { for (let i = 0; i < (kind === 2 ? 3 : 2); i++) { const c = new T.Mesh(new T.TorusGeometry(.6 - i * .04, .16, 8, 22), mk); c.rotation.x = Math.PI / 2; c.position.set(w.x, G.F + .17 + i * .3, w.z); G.put(c, false); } }
+      out.props.push({a: +a.toFixed(1), b: +b.toFixed(1), kind}); }
+    return out;
   }
   async function enterSet(stage, rep, t = 0, frame = null) {   // frame (opt-in): this frame's own actor marks (frame.marks {ACTOR: {a, b, turn}}) and clip (frame.clip {clipH, zoneR}); poses of this frame only
     const set = stage.set, S = shipOf(set.ship), side = sideOf(S);
@@ -254,7 +295,7 @@ export async function mountStages(T, FX, SEA, spec, base) {
     for (const [aid, a] of Object.entries(actors)) { const was = {vis: a.root.visible, parent: a.root.parent, pos: a.root.position.clone(), ry: a.root.rotation.y}; undo.push(() => { was.parent?.add(a.root); a.root.position.copy(was.pos); a.root.rotation.y = was.ry; a.root.visible = was.vis; });
       if (!inSet.has(aid)) { a.root.visible = false; rep.hidden.push(aid); } }
     rep.set = {wood: {}}; let G;
-    try { G = await buildSet(set, S, side, rep); } catch (e) { rep.fails.push('set ' + set.id + ' build: ' + String(e.message).slice(0, 300)); reports[set.id] = rep; return rep; }
+    try { G = await buildSet(set, S, side, rep, frame); } catch (e) { rep.fails.push('set ' + set.id + ' build: ' + String(e.message).slice(0, 300)); reports[set.id] = rep; return rep; }
     // actor marks in SET coordinates (open deck by construction), facing the camera side (the interior)
     const gb = (set.size[1] / 2 - (set.groupIn ?? 4.5));   // the group centre, b from the patch centre
     for (const m of set.actors) { const a = actors[m.actor]; if (!a) { rep.fails.push(`set mark ${m.actor}: actor not built`); continue; }
@@ -263,6 +304,7 @@ export async function mountStages(T, FX, SEA, spec, base) {
       rep.marks[m.actor] = {actor: m.actor, ship: set.ship, x: +a.root.position.x.toFixed(2), y: +G.F.toFixed(2), z: +a.root.position.z.toFixed(2), a: mk.a, b: gb + mk.b, turn: mk.turn ?? 0}; }
     C.scene.updateMatrixWorld(true);
     if (rep.fails.length) { reports[set.id] = rep; return rep; }
+    if (frame?.dress) { try { rep.dressed = frameDress(set, frame, G, side); } catch (e) { rep.fails.push('frame dress ' + frame.id + ': ' + String(e.message).slice(0, 300)); reports[set.id] = rep; return rep; } C.scene.updateMatrixWorld(true); }
     const W = 540, H = 960, poses = [];
     for (const fr of (frame ? [frame] : set.frames).filter(q => q.setup)) { const r = setCams(set.id, fr, W, H), R = resolveSubjects(T, SEA, FX, C.scene, r.actors); poses.push({id: fr.id, P: new T.Vector3(...r.cam.position), boxes: R.subjects.map(q => q.box)}); }
     dress(stage, poses, rep, {clipH: frame?.clip?.clipH ?? set.clipH ?? 6, zoneR: frame?.clip?.zoneR ?? set.zoneR ?? 30, centre: [G.xc, G.z0]}); rep.poses = poses.length; reports[set.id] = rep; return rep;
@@ -277,7 +319,7 @@ export async function mountStages(T, FX, SEA, spec, base) {
     try { const test = makeTest(T, C.scene, C.camera, R.roots); clear = +test({position: cam.position}).clear.toFixed(2);
       const M = G.measureGroup(T, ctx, Object.fromEntries(r.actors.map(id => [id, R.roots[id]])), w, h);
       for (const e of M.each) { const q = R.subjects.find(x => x.name === e.id), eyes = setActors(set, [e.id])[0].eyes, s = screenOfEyes(cam, eyes, A), inFrame = s.z > 0 && s.x >= 0 && s.x <= 1 && s.y >= 0 && s.y <= 1;
-        each[e.id] = {inFrame, face: e.face, body: e.unocc, cut: e.cut, height: +heightFrac(cam, q.box, A).toFixed(3), eyes: {x: +s.x.toFixed(3), y: +s.y.toFixed(3)}, num: r.numbers.actors[e.id] ?? null}; } }
+        each[e.id] = {inFrame, face: e.face, features: e.faceFeatures ?? null, faceGrid: e.faceGrid ?? null, body: e.unocc, cut: e.cut, height: +heightFrac(cam, q.box, A).toFixed(3), eyes: {x: +s.x.toFixed(3), y: +s.y.toFixed(3)}, num: r.numbers.actors[e.id] ?? null}; } }
     finally { huge.forEach(o => { o.visible = true; }); }
     return {id: frame.id, setup: frame.setup, yaw: frame.yaw ?? 0, light: frame.light, clear, each, numbers: {dist: r.numbers.dist, roll: r.numbers.roll, err: r.numbers.err, horizon: r.numbers.horizon, camY: r.numbers.camY, cam: r.numbers.cam}};
   }
