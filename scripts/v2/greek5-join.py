@@ -30,7 +30,7 @@ STATE = {'TH8': ['t=0 line 1', 't=T/2 line 2', 't=T line 3'], 'TH9': ['Medusa ca
 W, H, LAB = 400, 225, 40
 G = {'tiles': {}, 'fails': [], 'build': None, 'info': None}
 for meta in META:
-    if meta.get('_build') and not G['build']: G['build'] = {k: meta['_build'].get(k) for k in ('materials', 'agora', 'house', 'temple', 'templeNote', 'crowd', 'medusa', 'pet', 'cypress', 'cypressTheatre', 'tris', 'errors')}; G['info'] = meta.get('_info')
+    if meta.get('_build') and not G['build']: G['build'] = {k: meta['_build'].get(k) for k in ('materials', 'agora', 'house', 'temple', 'templeNote', 'crowd', 'medusa', 'pet', 'cypress', 'cypressTheatre', 'store', 'tris', 'errors')}; G['info'] = meta.get('_info')
     for k in ('_error', '_pageErrors', '_404'):
         if meta.get(k): G['fails'].append(f'shard {k}: {str(meta[k])[:300]}')
 def cell(img, top, bottom, ok):
@@ -56,7 +56,7 @@ COLS = 4; rows = (len(cells) + 1 + COLS - 1) // COLS; S = Image.new('RGB', (COLS
 for i, c in enumerate(cells): S.paste(c, ((i % COLS) * W, (i // COLS) * (H + LAB)))
 b = G['build'] or {}; env = (G['info'] or {}).get('env') or {}; cr = b.get('crowd') or {}; d = ImageDraw.Draw(S); x0, y0 = (len(cells) % COLS) * W + 8, (len(cells) // COLS) * (H + LAB) + 6
 for j, line in enumerate([f"HDRI {env.get('id')} sun el {env.get('sunEl')} exp {env.get('exposure')} (one HDRI + one sun + one exposure)", f"materials {b.get('materials')}", f"crowd n {cr.get('n')} variants {cr.get('variants')} kids {cr.get('kids')} young share {cr.get('youngShare')} bushy {cr.get('bushy')}",
-                          f"temple {b.get('temple') or b.get('templeNote')}", f"cypress {b.get('cypress')} pet {b.get('pet')}", f"FAILS: {len(G['fails'])}" + (' ' + '; '.join(G['fails'])[:200] if G['fails'] else ' (none)')]):
+                          f"store used {[(x['id'], x['role']) for x in (b.get('store') or {}).get('used', [])]} missing {(b.get('store') or {}).get('missing')}", f"temple {b.get('temple') or b.get('templeNote')}", f"cypress {b.get('cypress')} pet {b.get('pet')}", f"FAILS: {len(G['fails'])}" + (' ' + '; '.join(G['fails'])[:200] if G['fails'] else ' (none)')]):
     d.text((x0, y0 + j * 14), line[:int((W * 1.9) / 6.2)], fill=(230, 230, 230), font=FS)
 if max(S.size) > 1600: k = 1600 / max(S.size); S = S.resize((int(S.width * k), int(S.height * k)), Image.LANCZOS)
 os.makedirs(A.out, exist_ok=True); S.save(os.path.join(A.out, 'greek5-sets.png')); json.dump(G, open(os.path.join(A.out, 'greek5-gates.json'), 'w'), indent=1)

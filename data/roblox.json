@@ -1517,6 +1517,41 @@
     "id": 100153507472972,
     "role": "snake",
     "pick": "G292"
+   },
+   {
+    "n": 7,
+    "name": "Greek House G19 (agora facade)",
+    "id": 633342608,
+    "role": "set",
+    "pick": "house"
+   },
+   {
+    "n": 8,
+    "name": "Updated Chariot G122 (cart + 2 horses)",
+    "id": 11889362267,
+    "role": "set",
+    "pick": "chariot"
+   },
+   {
+    "n": 9,
+    "name": "Chariot G121 (Roman cart, spare)",
+    "id": 104880663352388,
+    "role": "set",
+    "pick": "chariot"
+   },
+   {
+    "n": 10,
+    "name": "Hand mirror G174",
+    "id": 99168734403554,
+    "role": "set",
+    "pick": "mirror"
+   },
+   {
+    "n": 11,
+    "name": "Amphora G61",
+    "id": 73534949077766,
+    "role": "set",
+    "pick": "amphora"
    }
   ],
   "extraItems": [

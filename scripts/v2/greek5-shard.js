@@ -23,7 +23,7 @@ try {
   page.setDefaultTimeout(1800000);
   await page.goto(`${server.url}/engine/fixtures/greek5/index.html`); await page.waitForFunction(() => window.__g5, null, {timeout: 900000});
   const t0 = Date.now(), rep = await page.evaluate(s => window.__g5.build(s), spec); res._build = rep; res._info = await page.evaluate(() => window.__g5.info()); res._buildSec = Math.round((Date.now() - t0) / 1000);
-  console.log('build', JSON.stringify({errors: rep.errors, materials: rep.materials, env: res._info.env, agora: rep.agora, house: rep.house, temple: rep.temple, templeNote: rep.templeNote, crowd: rep.crowd, medusa: rep.medusa, pet: rep.pet, tris: rep.tris, sec: res._buildSec}));
+  console.log('build', JSON.stringify({errors: rep.errors, materials: rep.materials, env: res._info.env, agora: rep.agora, house: rep.house, temple: rep.temple, templeNote: rep.templeNote, crowd: rep.crowd, medusa: rep.medusa, pet: rep.pet, store: rep.store, tris: rep.tris, sec: res._buildSec}));
   if (rep.errors?.length) throw Error('asset_loaded FAIL ' + rep.errors.join('; '));
   for (const name of tiles) { const t = Date.now(); try {
       const r = await page.evaluate(n => { const o = window.__g5.tile(n); return {png: o.png ?? null, pngs: o.pngs ?? null, states: o.states ?? null, gate: o.gate, cam: o.cam, tried: o.tried}; }, name);
