@@ -131,21 +131,26 @@ export async function applySurface({E, scene, camera, G, v, face, blobs, SDF, gr
 
   // ---- S4 PINES + POWDER SHEETS (fx)
   if (steps.has('pines')) {
-    const PN = {n: 11, h: [.035, .06], minUp: .55, seed: 5, zones: [{x: [-.3, .3], z: [-.34, -.02]}, {x: [.3, .6], z: [-.2, .14]}, {x: [-.6, -.3], z: [-.2, .14]}], per: [5, 3, 3], ...(P.pines ?? {})};
+    const PN = {n: 11, h: [.035, .06], minUp: .55, seed: 5, tries: 3000, zones: [{x: [-.3, .3], z: [-.34, -.02]}, {x: [.3, .6], z: [-.2, .14]}, {x: [-.6, -.3], z: [-.2, .14]}], per: [5, 3, 3], ...(P.pines ?? {})};
     const man = await (await fetch(new URL('renders/cache/assets/manifest.json', base))).json(), pe = man?.models?.city_tree_pine; if (!pe) throw Error('surface: missing CC0 pine (farm cache model city_tree_pine)');
     const {GLTFLoader} = await import('three/addons/loaders/GLTFLoader.js'), src = (await new GLTFLoader().loadAsync(new URL(`renders/cache/assets/${pe.id}/${pe.file}`, base).href)).scene;
     src.updateMatrixWorld(true); const bb = new T.Box3().setFromObject(src), ph = bb.max.y - bb.min.y, parts = [];
     src.traverse(o => { if (!o.isMesh) return; const g = o.geometry.clone().applyMatrix4(o.matrixWorld); g.translate(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2); g.scale(1 / ph, 1 / ph, 1 / ph);
-      const mm = [].concat(o.material).map(x => { const c = x.clone(); addSnow(c, {from: .25, to: .6, breakup: .45, amount: .85, scale: .35}); fogK(c, fxK); return c; }); parts.push({g, m: mm.length > 1 ? mm : mm[0]}); });
+      const mm = [].concat(o.material).map(x => { const c = x.clone(); if (c.alphaTest && PN.alphaTest != null) c.alphaTest = PN.alphaTest; if (PN.tint) c.color.multiply(new T.Color(PN.tint)); addSnow(c, {from: .25, to: .6, breakup: .45, amount: .85, scale: .35}); fogK(c, fxK); return c; }); parts.push({g, m: mm.length > 1 ? mm : mm[0]}); });
     const R = rng(PN.seed), ray = new T.Raycaster(), targets = body.filter(o => o.name !== 'horn'), placed = [];
-    for (const [zi, zn] of PN.zones.entries()) { let k = 0, guard = 0; while (k < PN.per[zi] && guard++ < 400) {
+    for (const [zi, zn] of PN.zones.entries()) { let k = 0, guard = 0; while (k < PN.per[zi] && guard++ < PN.tries) {
       const x = zn.x[0] + R() * (zn.x[1] - zn.x[0]), z = zn.z[0] + R() * (zn.z[1] - zn.z[0]);
       ray.set(G.localToWorld(new T.Vector3(x, 2, z)), new T.Vector3(0, -1, 0)); const h = ray.intersectObjects(targets, false)[0]; if (!h) continue;
       const nw = h.face.normal.clone().transformDirection(h.object.matrixWorld); if (nw.y < PN.minUp) continue; const lp = G.worldToLocal(h.point.clone());
-      if (placed.some(p => Math.hypot(p.x - lp.x, p.z - lp.z) < .035)) continue; placed.push(lp); k++; } }
+      if (placed.some(p => Math.hypot(p.x - lp.x, p.z - lp.z) < .035)) continue;
+      // seen from camera C (low, looking up) a flat shoulder top hides behind the shoulder's front curve: keep a pine only if the camera ray
+      // to a point 45 % up its height reaches it unblocked (the pine's upper half reads above the silhouette)
+      const tipW = G.localToWorld(lp.clone().add(new T.Vector3(0, PN.h[0] * (PN.seeAt ?? .45), 0))), cw = camera.getWorldPosition(new T.Vector3()), dir = tipW.clone().sub(cw), dist = dir.length();
+      ray.set(cw, dir.normalize()); const occ = ray.intersectObjects(targets.concat(hornMeshes), false)[0]; if (occ && occ.distance < dist - .5) continue;
+      placed.push(lp); k++; } }
     for (const lp of placed) { const s = PN.h[0] + R() * (PN.h[1] - PN.h[0]), grp = new T.Group(); grp.position.copy(lp).add(new T.Vector3(0, -s * .06, 0)); grp.rotation.y = R() * 6.28; grp.scale.setScalar(s);
-      for (const {g, m} of parts) { const mm = new T.Mesh(g, m); mm.userData.fx = true; mm.name = 'giantPine'; grp.add(mm); } grp.userData.fx = true; G.add(grp); }
-    info.pines = placed.length; info.pineH = PN.h;
+      for (const {g, m} of parts) { const mm = new T.Mesh(g, m); mm.userData.fx = true; mm.name = 'giantPine'; grp.add(mm); } grp.userData.fx = true; G.add(grp);  G.updateMatrixWorld(true); const pb = new T.Box3(); G.children.filter(o => o.userData.fx && o.isGroup).forEach(o => pb.expandByObject(o)); info.pineBox = [pb.min.toArray().map(x => +x.toFixed(1)), pb.max.toArray().map(x => +x.toFixed(1))]; info.pineParts = parts.map(p => [p.g.attributes.position.count, [].concat(p.m).map(x => x.type + ':' + x.transparent + ':' + x.alphaTest + ':' + x.visible)]); }
+    info.pines = placed.length; info.pineH = PN.h; info.pineAt = placed.map(p => p.toArray().map(x => +x.toFixed(3)));
     // powder sheets: a ribbon that follows the shoulder surface outward (raycast), then leaves the edge and falls in a soft arc; alpha = fbm
     // billows faded at the edges + soft puff sprites along the falling front
     const SH = P.sheets ?? [{from: [.42, -.06], dir: [.35, 1], w: .17, len: .5}, {from: [-.44, -.04], dir: [-.3, 1], w: .19, len: .55}, {from: [.62, -.02], dir: [.15, 1], w: .12, len: .4}];
@@ -153,7 +158,7 @@ export async function applySurface({E, scene, camera, G, v, face, blobs, SDF, gr
     const grid = Array.from({length: 33 * 65}, () => Rn()), vn = (x, y) => { const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, s = t => t * t * (3 - 2 * t), g = (a, b) => grid[(b % 65) * 33 + (a % 33)];
       return (g(i, j) * (1 - s(fx)) + g(i + 1, j) * s(fx)) * (1 - s(fy)) + (g(i, j + 1) * (1 - s(fx)) + g(i + 1, j + 1) * s(fx)) * s(fy); };
     for (let y = 0; y < 256; y++) for (let x = 0; x < 128; x++) { const u = x / 127, w = y / 255, n = .55 * vn(u * 8, w * 16) + .3 * vn(u * 16 + 3, w * 32) + .15 * vn(u * 32, w * 64);
-      const edge = sstep(0, .3, u) * sstep(1, .7, u), lenF = sstep(0, .15, w) * sstep(1, .6, w), a = Math.max(0, Math.min(1, (n * 1.4 - .35) * edge * lenF * 1.6));
+      const edge = sstep(0, .3, u) * sstep(1, .7, u), lenF = sstep(0, P.sheetFadeIn ?? .15, w) * sstep(1, .6, w), a = Math.max(0, Math.min(1, (n * 1.4 - .35) * edge * lenF * 1.6));
       const o = (y * 128 + x) * 4; id.data[o] = id.data[o + 1] = id.data[o + 2] = 255; id.data[o + 3] = a * 255; }
     tx.putImageData(id, 0, 0); const at = new T.CanvasTexture(tcan); at.colorSpace = T.SRGBColorSpace;
     const sheetM = new T.MeshStandardMaterial({color: '#eef4fc', map: at, transparent: true, depthWrite: false, side: T.DoubleSide, roughness: 1, metalness: 0, emissive: '#3a4c66', emissiveIntensity: .35, fog: true}); fogK(sheetM, fxK);
@@ -169,7 +174,7 @@ export async function applySurface({E, scene, camera, G, v, face, blobs, SDF, gr
       for (let i = 0; i < N; i++) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
       const m = new T.Mesh(g, sheetM); m.name = 'powderSheet'; m.userData.fx = true; m.renderOrder = 5; G.add(m); nsh++;
-      for (let k = 0; k < 9; k++) { const i = Math.floor(N * (.45 + .55 * RS())), c = rows[i]; const sm = new T.SpriteMaterial({map: puffT, color: new T.Color('#e4edf8'), transparent: true, depthWrite: false, opacity: .55, fog: true});
+      for (let k = 0; k < (P.puffs ?? 9); k++) { const i = Math.floor(N * (.45 + .55 * RS())), c = rows[i]; const sm = new T.SpriteMaterial({map: puffT, color: new T.Color('#e4edf8'), transparent: true, depthWrite: false, opacity: .55, fog: true});
         const sp = new T.Sprite(sm); sp.position.copy(c).addScaledVector(side, (RS() - .5) * sd.w * 1.4).add(new T.Vector3(0, (RS() - .3) * .03, 0)); sp.scale.setScalar(.05 + RS() * .07); sp.userData.fx = true; sp.name = 'powderPuff'; G.add(sp); } }
     info.sheets = nsh;
   }

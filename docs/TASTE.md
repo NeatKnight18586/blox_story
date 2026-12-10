@@ -10,3 +10,5 @@
 - Grey silhouette first = the process that worked.
 - Hunch = weak/tired, never in the hook.
 - Too big for the frame = huge; shrinking to fit = wrong trade.
+- Thin horns at giant scale = wire springs / headphones.
+- Gaze-down hides the eye glow.

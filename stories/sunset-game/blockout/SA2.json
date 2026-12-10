@@ -346,10 +346,60 @@
   "pines": {
    "n": 11,
    "h": [
-    0.035,
-    0.06
+    0.07,
+    0.11
    ],
-   "seed": 5
+   "seed": 5,
+   "minUp": 0.5,
+   "note": "at d 440 only x within +-.29 S is in frame: zones = the visible shoulder line left / right + the hump behind the head",
+   "zones": [
+    {
+     "x": [
+      0.15,
+      0.33
+     ],
+     "z": [
+      -0.3,
+      0.1
+     ]
+    },
+    {
+     "x": [
+      -0.33,
+      -0.15
+     ],
+     "z": [
+      -0.3,
+      0.1
+     ]
+    },
+    {
+     "x": [
+      -0.14,
+      0.14
+     ],
+     "z": [
+      -0.34,
+      -0.12
+     ]
+    }
+   ],
+   "per": [
+    6,
+    6,
+    3
+   ],
+   "alphaTest": 0.2,
+   "tint": "#7f8f86",
+   "seeAt": 0.5,
+   "attempt": 2,
+   "attempt1": {
+    "h": [
+     0.035,
+     0.06
+    ],
+    "why": "the sapling needles mip away at this distance (faint specks); only 5 of 11 places visible from C"
+   }
   },
   "value": {
    "fogK": 0.5,
@@ -361,6 +411,47 @@
   },
   "dropped": [
    "skin"
-  ]
+  ],
+  "sheets": [
+   {
+    "from": [
+     0.25,
+     -0.12
+    ],
+    "dir": [
+     0.4,
+     1
+    ],
+    "w": 0.12,
+    "len": 0.45
+   },
+   {
+    "from": [
+     -0.26,
+     -0.1
+    ],
+    "dir": [
+     -0.4,
+     1
+    ],
+    "w": 0.13,
+    "len": 0.5
+   },
+   {
+    "from": [
+     0.12,
+     -0.24
+    ],
+    "dir": [
+     0.25,
+     1
+    ],
+    "w": 0.09,
+    "len": 0.5
+   }
+  ],
+  "puffs": 0,
+  "sheetFadeIn": 0.4,
+  "sheetsAttempt1": "9 puff sprites per sheet read as round fog balls; the sheet start reads as a plank seen edge-on"
  }
 }
