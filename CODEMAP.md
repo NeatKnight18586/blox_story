@@ -299,6 +299,7 @@ parts/city/world.js — Phase 1A: the permanent island city as a reusable world 
 parts/cloudvol.js — HOOK-WORLD VOLUME CLOUD TIERS (THE LAST FLOOR, W-TIER look fix; opt-in `createStalk(T, {clouds: 'volume'})`, the RIG-3 'soft' billboards
 parts/creatures.js — FEAR BELL CREATURE KIT (Phase 1G; reusable). Eight cartoon creatures, each a three.js builder + acts that are
 parts/eggs.js — Season 1 episode 1 eggs: nine original designs (stories/egg/beats.md), one shared shape, a painted shell
+parts/farland.js — HOOK PREVIS FAR LAND (THE LAST FLOOR, PICTURE_LOCK row 3 "the landscape tiny and hazy far below"; owner 2026-12-10: "a REAL distant
 parts/fleet.js — SEA-1d FLEET LAYOUTS as data (the sea-rope F1 spiral; the SHIP kit reuses these presets). Pure maths, no three.
 parts/giant.js — RIG-1 CLOUD GIANT KIT (opt-in; THE LAST FLOOR). The giant = ONE GLB generated on the farm by scripts/v2/giant.py (MPFB / MakeHuman, CC0 only
 parts/giant2.js — GIANT DESIGN v2 (stories/last-floor/RIG_SCOUT.md, owner 2026-12-09), opt-in: createGiant(T, gltf, {G: GIANT_V2, bark}) (parts/giant.js calls
@@ -514,6 +515,7 @@ scripts/v2/kit2-sheet.js — tuft 2B: ONE sheet + phone read + demo → review/b
 scripts/v2/kraken-prep.js — KRAKEN-1b: the base of the kraken tentacle = ONE arm of the CC-BY-4.0 "Octopus rig" by Dirk.z
 scripts/v2/kraken.js — KRAKEN-1b renders (engine/fixtures/fleet/?kraken; farm job `kraken`, 20 shards). The fleet must be prepared first (ship-real-prep.js + ocean
 scripts/v2/layout.js — node scripts/v2/layout.js <episode.json> → the laid-out shots (engine/timeline.js) as JSON on stdout, for the Python tools.
+scripts/v2/lf-hook-previs.js — HOOK PREVIS (THE LAST FLOOR, PICTURE_LOCK rows 1–3; the plan stories/last-floor/hook-shots.json), modelled on the sea-rope
 scripts/v2/lib6.js — the set library as brief2spec sees it (P4): which locations, anchors and props already exist.
 scripts/v2/look-ab4.js — format v4 Phase 2 sheet: review/v4/look-ab-390.png. The v4look fixture, today vs v4, comedy and
 scripts/v2/look-gate.js — Look Signature gate (city): cityDay2 × outline off / classic / classicPlus on the four key-art cameras,
