@@ -9,16 +9,16 @@
 |---|---|---|---|---|---|---|---|---|
 | G1 | Robot Mecha Mini Me Interior | Flobodos | back-accessory | - | - | - | OK | https://www.roblox.com/catalog/108747594985445 |
 | G2 | Black Gloves With Red Interior | Drew Original UGC | layered-shirt | - | - | - | OK | https://www.roblox.com/catalog/14950930275 |
-| G3 | Luxe Tote M - Red Interior | LOVE CHELSIE | front-accessory | - | - | - | OK | https://www.roblox.com/catalog/14745678854 |
-| G4 | Luxe Tote M - Chess (Pink Interior) | LOVE CHELSIE | front-accessory | - | - | - | OK | https://www.roblox.com/catalog/14745892713 |
-| G5 | ADDON / Blue Rotten Pumpkin Interior Recolor | Remixed! | hat | - | - | - | OK | https://www.roblox.com/catalog/81047695021853 |
-| G6 | White Modern Hood With Dark Interior | Drew Original UGC | hat | - | - | - | OK | https://www.roblox.com/catalog/18353498258 |
-| G7 | Caduceus Ancient Greek Wand Necklace 1.0 | Raptureveil | neck-accessory | - | - | - | OK | https://www.roblox.com/catalog/118282722754092 |
-| G8 | Ancient Greek and Roman Sun Crown | · Empire of the Romans · | hat | - | - | - | OK | https://www.roblox.com/catalog/77041378310221 |
-| G9 | Dirty Face Bandage Ancient Greek Wand Necklace | Raptureveil | hat | - | - | - | OK | https://www.roblox.com/catalog/91601817509048 |
-| G10 | [Left] Ancient greek sculpture y2k | Velvet EXE | back-accessory | - | - | - | OK | https://www.roblox.com/catalog/120033837411944 |
-| G11 | Ancient Greek Spartan War Helmet - Crimson Crest | WICKED Friends | hat | - | - | - | OK | https://www.roblox.com/catalog/134447013224214 |
-| G12 | Ancient Greek Royal Diadem | AHumanOfChrist | hat | - | - | - | OK | https://www.roblox.com/catalog/79676148252560 |
+| G3 | Luxe Tote M - Chess (Pink Interior) | LOVE CHELSIE | front-accessory | - | - | - | OK | https://www.roblox.com/catalog/14745892713 |
+| G4 | White Modern Hood With Dark Interior | Drew Original UGC | hat | - | - | - | OK | https://www.roblox.com/catalog/18353498258 |
+| G5 | ADDON / Red Rotten Pumpkin Interior Recolor | Remixed! | hat | - | - | - | OK | https://www.roblox.com/catalog/132333981370389 |
+| G6 | White Interior Pumpkin Addon V2 | Workpatch | hat | - | - | - | OK | https://www.roblox.com/catalog/17900836881 |
+| G7 | Ancient Greek and Roman Sun Crown | · Empire of the Romans · | hat | - | - | - | OK | https://www.roblox.com/catalog/77041378310221 |
+| G8 | Dirty Face Bandage Ancient Greek Wand Necklace | Raptureveil | hat | - | - | - | OK | https://www.roblox.com/catalog/91601817509048 |
+| G9 | [Left] Ancient greek sculpture y2k | Velvet EXE | back-accessory | - | - | - | OK | https://www.roblox.com/catalog/120033837411944 |
+| G10 | Ancient Greek Spartan War Helmet - Crimson Crest | WICKED Friends | hat | - | - | - | OK | https://www.roblox.com/catalog/134447013224214 |
+| G11 | Ancient Greek Royal Diadem | AHumanOfChrist | hat | - | - | - | OK | https://www.roblox.com/catalog/79676148252560 |
+| G12 | Ancient Greek "Gorgoneion" Aspis 2 | RichardEinherjar | back-accessory | - | - | - | OK | https://www.roblox.com/catalog/82403107119392 |
 | G13 | Mirror Room | puddledog | model | none | 279/0 | no | OK | https://create.roblox.com/store/asset/10606319649 |
 | G14 | Lantern Scriptorium & Bookbindery | Alex1460 | model | ? | - | - | OK | https://create.roblox.com/store/asset/105493203495994 |
 | G15 | complex. | arhtist | model | none | 559/0 | no | OK | https://create.roblox.com/store/asset/706151996 |
@@ -28,8 +28,8 @@
 | G19 | Ancient Greek House | DemonicSIlvercolt | model | none | 624/0 | no | OK | https://create.roblox.com/store/asset/633342608 |
 | G20 | Ancient Greek House | Corrupt_Roblox1an | model | none | 101/0 | no | OK | https://create.roblox.com/store/asset/4910943359 |
 | G21 | Ancient Greek House 2 | memr_2011 | model | none | 345/0 | no | OK | https://create.roblox.com/store/asset/79669912300658 |
-| G22 | Ancient Greek House 1 | memr_2011 | model | none | 631/0 | no | OK | https://create.roblox.com/store/asset/130824167173649 |
-| G23 | Ancient Greek House 2 | DemonicSIlvercolt | model | none | 624/0 | no | OK | https://create.roblox.com/store/asset/633343763 |
+| G22 | Ancient Greek House 2 | DemonicSIlvercolt | model | none | 624/0 | no | OK | https://create.roblox.com/store/asset/633343763 |
+| G23 | Ancient Greek House 1 | memr_2011 | model | none | 631/0 | no | OK | https://create.roblox.com/store/asset/130824167173649 |
 | G24 | 🏛️ [UPD!] Greek House Villa Ancient Athens Mythol | 67czarodziejskipies | model | ? | - | - | OK | https://create.roblox.com/store/asset/71289846908660 |
 | G25 | port | OncleRenault | model | none | 6/0 | no | OK | https://create.roblox.com/store/asset/3149135321 |
 | G26 | [VB] The Governor's Bassinet | MrWeilord | model | none | 27/0 | no | OK | https://create.roblox.com/store/asset/2808038497 |
@@ -42,17 +42,17 @@
 | # | name | creator | kind | rig | parts/meshes | face | IP | link |
 |---|---|---|---|---|---|---|---|---|
 | G30 | Saudi Arab Tea Stall | VmC UGC | waist-accessory | - | - | - | OK | https://www.roblox.com/catalog/103269808095910 |
-| G31 | Larb Isan Stall ลาบอีสาน | Speketta Studio | back-accessory | - | - | - | OK | https://www.roblox.com/catalog/138174117903947 |
-| G32 | Stall Gerobak Dimsum Mentai | Indopride Universe Store | waist-accessory | - | - | - | OK | https://www.roblox.com/catalog/124099860578795 |
-| G33 | Potato Corner Food Stall [v1] | Krei's Stuff! | back-accessory | - | - | - | OK | https://www.roblox.com/catalog/93233898168521 |
-| G34 | Cute Cake Stall | Tycoon Company | waist-accessory | - | - | - | OK | https://www.roblox.com/catalog/118315660483454 |
-| G35 | Cute Cake Stall | Tycoon Company | waist-accessory | - | - | - | OK | https://www.roblox.com/catalog/72214659082439 |
-| G36 | Cute Cake Stall | Tycoon Company | waist-accessory | - | - | - | OK | https://www.roblox.com/catalog/140344216631009 |
-| G37 | Mini Bicycle Food Stall | CarloWeston | waist-accessory | - | - | - | OK | https://www.roblox.com/catalog/139726638352133 |
-| G38 | Cute Cake Stall | Tycoon Company | waist-accessory | - | - | - | OK | https://www.roblox.com/catalog/74522598965816 |
-| G39 | Stall | AspiredDespair | hat | - | - | - | OK | https://www.roblox.com/catalog/76433161676464 |
-| G40 | asesoris stall V1 | sunraku_071 | hat | - | - | - | OK | https://www.roblox.com/catalog/119335593347533 |
-| G41 | Stall Warning Sign | NahNotAdam | hat | - | - | - | OK | https://www.roblox.com/catalog/105174066936528 |
+| G31 | Potato Corner Food Stall [v1] | Krei's Stuff! | back-accessory | - | - | - | OK | https://www.roblox.com/catalog/93233898168521 |
+| G32 | Cute Cake Stall | Tycoon Company | waist-accessory | - | - | - | OK | https://www.roblox.com/catalog/118315660483454 |
+| G33 | Cute Cake Stall | Tycoon Company | waist-accessory | - | - | - | OK | https://www.roblox.com/catalog/72214659082439 |
+| G34 | Cute Cake Stall | Tycoon Company | waist-accessory | - | - | - | OK | https://www.roblox.com/catalog/140344216631009 |
+| G35 | Cute Cake Stall | Tycoon Company | waist-accessory | - | - | - | OK | https://www.roblox.com/catalog/74522598965816 |
+| G36 | asesoris stall V1 | sunraku_071 | hat | - | - | - | OK | https://www.roblox.com/catalog/119335593347533 |
+| G37 | Cute Cake Stall | Tycoon Company | waist-accessory | - | - | - | OK | https://www.roblox.com/catalog/133935968125373 |
+| G38 | ♡ cute octopus ketchup bottle stall backpack | mintiko | back-accessory | - | - | - | OK | https://www.roblox.com/catalog/119474132415011 |
+| G39 | Cute Cake Stall | Tycoon Company | waist-accessory | - | - | - | OK | https://www.roblox.com/catalog/125432057717887 |
+| G40 | Larb Isan Stall ลาบอีสาน | Speketta Studio | back-accessory | - | - | - | OK | https://www.roblox.com/catalog/138174117903947 |
+| G41 | Stall Gerobak Dimsum Mentai | Indopride Universe Store | waist-accessory | - | - | - | OK | https://www.roblox.com/catalog/124099860578795 |
 | G42 | Greek Art Cloud Eye Cover | rquim_ | face-accessory | - | - | - | OK | https://www.roblox.com/catalog/134753841004211 |
 | G43 | Greek Mythology God Beard Black | U8DEV | face-accessory | - | - | - | OK | https://www.roblox.com/catalog/72775095656198 |
 | G44 | Agamemnon's Greek Hero Helmet | Untitled UGC Emporium | hat | - | - | - | OK | https://www.roblox.com/catalog/86683303132850 |
@@ -88,12 +88,12 @@
 | G69 | COLORABLE / SToA - Funtime Foxy [-] | ARC: Rentals | pants | - | - | - | OK | https://www.roblox.com/catalog/92823863855026 |
 | G70 | COLORABLE / SToA - Funtime Foxy [+] | ARC: Rentals | shirt | - | - | - | OK | https://www.roblox.com/catalog/90451884551772 |
 | G71 | Stoa | Piando Corporation | shirt | - | - | - | OK | https://www.roblox.com/catalog/135195904295737 |
-| G72 | Gold Greek Key Crown | Noveo | hat | - | - | - | OK | https://www.roblox.com/catalog/128138134066131 |
-| G73 | CHECK DESC Black Iron Greek Letter Sigma | Skybound UGC | hat | - | - | - | OK | https://www.roblox.com/catalog/18238911159 |
-| G74 | [Right] Ancient greek sculpture y2k | Velvet EXE | back-accessory | - | - | - | OK | https://www.roblox.com/catalog/122072842624683 |
-| G75 | Ruined Greek Mask | Divine Messenger | face-accessory | - | - | - | OK | https://www.roblox.com/catalog/135991718615633 |
-| G76 | Black Marble Greek Statue Eye Cover Face | Acuack | face-accessory | - | - | - | OK | https://www.roblox.com/catalog/118872554291307 |
-| G77 | Pink Greek geometric design arm band cuff [3.0] | amorea | shoulder-accessory | - | - | - | OK | https://www.roblox.com/catalog/124700200645430 |
+| G72 | Pink Greek geometric design arm band cuff [3.0] | amorea | shoulder-accessory | - | - | - | OK | https://www.roblox.com/catalog/124700200645430 |
+| G73 | Gold Greek Key Crown | Noveo | hat | - | - | - | OK | https://www.roblox.com/catalog/128138134066131 |
+| G74 | CHECK DESC Black Iron Greek Letter Sigma | Skybound UGC | hat | - | - | - | OK | https://www.roblox.com/catalog/18238911159 |
+| G75 | [Right] Ancient greek sculpture y2k | Velvet EXE | back-accessory | - | - | - | OK | https://www.roblox.com/catalog/122072842624683 |
+| G76 | Ruined Greek Mask | Divine Messenger | face-accessory | - | - | - | OK | https://www.roblox.com/catalog/135991718615633 |
+| G77 | Black Marble Greek Statue Eye Cover Face | Acuack | face-accessory | - | - | - | OK | https://www.roblox.com/catalog/118872554291307 |
 | G78 | Stoa | cube3D | model | none | 54/0 | no | OK | https://create.roblox.com/store/asset/78673186043114 |
 | G79 | SToA Portal Kit | Strenuous Towers of Aggravation | model | none | 177/0 | no | OK | https://create.roblox.com/store/asset/98560638941320 |
 | G80 | stoapg | AzureMagikz | model | none | 73/0 | no | OK | https://create.roblox.com/store/asset/138546963 |
@@ -154,7 +154,7 @@
 
 | # | name | creator | kind | rig | parts/meshes | face | IP | link |
 |---|---|---|---|---|---|---|---|---|
-| G128 | Ancient Greek "Gorgoneion" Aspis 2 | RichardEinherjar | back-accessory | - | - | - | OK | https://www.roblox.com/catalog/82403107119392 |
+| G128 | Caduceus Ancient Greek Wand Necklace 1.0 | Raptureveil | neck-accessory | - | - | - | OK | https://www.roblox.com/catalog/118282722754092 |
 | G129 | Ancient Greek Mask | $Limiteds | face-accessory | - | - | - | OK | https://www.roblox.com/catalog/109471206858172 |
 | G130 | Ancient Greece Greek God Robe | Manga Infinite | back-accessory | - | - | - | OK | https://www.roblox.com/catalog/87233169181342 |
 | G131 | Ancient Greek Black Muse Dress ✨ Hercules | Fairytale Princess | layered-dress | - | - | - | IP-RED | https://www.roblox.com/catalog/112194130098078 |
@@ -191,10 +191,10 @@
 | G157 | Horror Silver Creepy Hand Mirror | R3dux | back-accessory | - | - | - | OK | https://www.roblox.com/catalog/103298818923921 |
 | G158 | Big Horror White Creepy Hand Mirror | R3dux | back-accessory | - | - | - | OK | https://www.roblox.com/catalog/137570951278571 |
 | G159 | Broken Black Mirror w Hands Horror | Cool Untapped UGC | back-accessory | - | - | - | OK | https://www.roblox.com/catalog/103151469128544 |
-| G160 | Fancy Mirror Glistening Pink Bow Head (DW) | 7 Fans UGC'S | hat | - | - | - | OK | https://www.roblox.com/catalog/133319108411079 |
-| G161 | Goth Princess Rose Mirror in Black and Red | Sweet Hearted | back-accessory | - | - | - | OK | https://www.roblox.com/catalog/126349322183822 |
-| G162 | your mirror deserves an award Text | Text Bubbles | shoulder-accessory | - | - | - | OK | https://www.roblox.com/catalog/98376417820817 |
-| G163 | Wild Hunt - Fragmented Mirror Sword | God Tier Anime UGC | back-accessory | - | - | - | OK | https://www.roblox.com/catalog/132168623888239 |
+| G160 | White & Pink Kitty Mirror | amorea | hat | - | - | - | OK | https://www.roblox.com/catalog/78180966557071 |
+| G161 | your mirror deserves an award Text | Text Bubbles | shoulder-accessory | - | - | - | OK | https://www.roblox.com/catalog/98376417820817 |
+| G162 | Wild Hunt - Fragmented Mirror Sword | God Tier Anime UGC | back-accessory | - | - | - | OK | https://www.roblox.com/catalog/132168623888239 |
+| G163 | Cute Cat Face Mirror (Pink) | Maki Salon | face-accessory | - | - | - | OK | https://www.roblox.com/catalog/81319499688700 |
 | G164 | Blossoming Reflection: Bloom of the Mirror | kiss the scientist?! | hat | - | - | - | OK | https://www.roblox.com/catalog/18842487203 |
 | G165 | Cute Purple Doll Mirror | Jelly Dodo Store | face-accessory | - | - | - | OK | https://www.roblox.com/catalog/92589143219851 |
 | G166 | Rock1 | ReZeN_DevS | model | none | 1/1 | no | OK | https://create.roblox.com/store/asset/11845300962 |
