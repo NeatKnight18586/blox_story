@@ -23,6 +23,8 @@ They are downloaded by the farm job `.github/workflows/assets.yml` into a cache 
 | city_cliff | Rock Face (`rock_face`) | texture | 2598477 | https://polyhaven.com/a/rock_face |
 | ship_wood | Weathered Planks (`weathered_planks`) | texture | 2094112 | https://polyhaven.com/a/weathered_planks |
 | ship_canvas | Fabric Pattern 07 (`fabric_pattern_07`) | texture | 1733122 | https://polyhaven.com/a/fabric_pattern_07 |
+| lastfloor_meadow_real | Leafy Grass (`leafy_grass`) | texture | 4229130 | https://polyhaven.com/a/leafy_grass |
+| lastfloor_mud | Brown Mud Leaves 01 (`brown_mud_leaves_01`) | texture | 4369039 | https://polyhaven.com/a/brown_mud_leaves_01 |
 | lastfloor_meadow | Aerial Grass Rock (`aerial_grass_rock`) | texture | 2440353 | https://polyhaven.com/a/aerial_grass_rock |
 | giant_leather | Leather Red 02 (`leather_red_02`) | texture | 2742339 | https://polyhaven.com/a/leather_red_02 |
 | stalk_bark | Bark Willow 02 (`bark_willow_02`) | texture | 3835179 | https://polyhaven.com/a/bark_willow_02 |
@@ -37,6 +39,7 @@ They are downloaded by the farm job `.github/workflows/assets.yml` into a cache 
 | sky_moonrise | Qwantani Moonrise (Pure Sky) (`qwantani_moonrise_puresky`) | hdri | 1272812 | https://polyhaven.com/a/qwantani_moonrise_puresky |
 | street_late | Venice Sunset (`venice_sunset`) | hdri | 1440400 | https://polyhaven.com/a/venice_sunset |
 | city_late_morning | Kloofendal 48d Partly Cloudy (Pure Sky) (`kloofendal_48d_partly_cloudy_puresky`) | hdri | 1435119 | https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky |
+| lastfloor_grass | Grass Medium 01 (`grass_medium_01`) | model (glTF) | 3065099 | https://polyhaven.com/a/grass_medium_01 |
 | ship_pinnace | Ship Pinnace (`ship_pinnace`) | model (glTF) | 61172506 | https://polyhaven.com/a/ship_pinnace |
 | ship_dutch_01 | Dutch Ship Large 01 (`dutch_ship_large_01`) | model (glTF) | 29745610 | https://polyhaven.com/a/dutch_ship_large_01 |
 | ship_dutch_02 | Dutch Ship Large 02 (`dutch_ship_large_02`) | model (glTF) | 28763690 | https://polyhaven.com/a/dutch_ship_large_02 |

@@ -1,0 +1,1011 @@
+{
+ "tiles": [
+  {
+   "id": "W1",
+   "title": "the ladder wide (row 1) with Roots town candidate 1 (89668928964280)",
+   "gate": {
+    "vis": {
+     "coverage": 0.102,
+     "unoccluded": 0.87,
+     "min": 0.08,
+     "pass": false
+    },
+    "clear": {
+     "min": 3.96,
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.015,
+     "unoccluded": 0.995,
+     "min": 0,
+     "pass": true
+    },
+    "wide": {
+     "stalkW": 0.25,
+     "band": [
+      0.25,
+      0.45
+     ],
+     "heroH": 0.169,
+     "heroMin": 0.167,
+     "pass": true
+    },
+    "town": {
+     "coverage": 0.015,
+     "unoccluded": 0.859,
+     "screenH": 0.042,
+     "maxH": 0.15,
+     "pass": true
+    },
+    "kit": {
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "pass": false
+   },
+   "extra": {
+    "kit": {
+     "ok": true,
+     "why": null,
+     "slide": 0,
+     "fov": 80
+    },
+    "town": {
+     "at": [
+      330.86118139479765,
+      -4.173284352741575
+     ],
+     "yaw": 1.583409057717512,
+     "k": 1,
+     "d": 330.88750000000005,
+     "depthHalf": 146,
+     "widthHalf": 158.5,
+     "clear": 184.9
+    },
+    "stalkWidthShare": 0.25,
+    "heroH": 0.169
+   },
+   "cam": [
+    989.5,
+    3.9,
+    -5.6
+   ],
+   "fov": 80,
+   "seconds": 14.763,
+   "look": {
+    "luma": 0.465,
+    "rms_contrast": 0.143,
+    "tonal_range": 0.384,
+    "colourfulness": 33.348,
+    "saturation": 0.284,
+    "detail": 60.951,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": true
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  },
+  {
+   "id": "W2",
+   "title": "the ladder wide (row 1) with Roots town candidate 2 (11435084405)",
+   "gate": {
+    "vis": {
+     "coverage": 0.084,
+     "unoccluded": 0.712,
+     "min": 0.08,
+     "pass": false
+    },
+    "clear": {
+     "min": 3.96,
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.015,
+     "unoccluded": 0.995,
+     "min": 0,
+     "pass": true
+    },
+    "wide": {
+     "stalkW": 0.25,
+     "band": [
+      0.25,
+      0.45
+     ],
+     "heroH": 0.169,
+     "heroMin": 0.167,
+     "pass": true
+    },
+    "town": {
+     "coverage": 0.107,
+     "unoccluded": 0.451,
+     "screenH": 0.53,
+     "maxH": 0.15,
+     "pass": false
+    },
+    "kit": {
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "pass": false
+   },
+   "extra": {
+    "kit": {
+     "ok": true,
+     "why": null,
+     "slide": 0,
+     "fov": 80
+    },
+    "town": {
+     "at": [
+      517.9075645503344,
+      -6.53257516095659
+     ],
+     "yaw": 1.583409057717512,
+     "k": 1,
+     "d": 517.9487619028472,
+     "depthHalf": 333.06126190284715,
+     "widthHalf": 333.3722772136808,
+     "clear": 184.9
+    },
+    "stalkWidthShare": 0.25,
+    "heroH": 0.169
+   },
+   "cam": [
+    989.5,
+    3.9,
+    -5.6
+   ],
+   "fov": 80,
+   "seconds": 11.299,
+   "look": {
+    "luma": 0.465,
+    "rms_contrast": 0.143,
+    "tonal_range": 0.384,
+    "colourfulness": 33.348,
+    "saturation": 0.284,
+    "detail": 60.951,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": true
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  },
+  {
+   "id": "W3",
+   "title": "the ladder wide (row 1) with Roots town candidate 3 (87269681289893)",
+   "gate": {
+    "vis": {
+     "coverage": 0.111,
+     "unoccluded": 0.941,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": 3.96,
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.015,
+     "unoccluded": 0.995,
+     "min": 0,
+     "pass": true
+    },
+    "wide": {
+     "stalkW": 0.25,
+     "band": [
+      0.25,
+      0.45
+     ],
+     "heroH": 0.169,
+     "heroMin": 0.167,
+     "pass": true
+    },
+    "town": {
+     "coverage": 0,
+     "unoccluded": 1,
+     "screenH": 0.019,
+     "maxH": 0.15,
+     "pass": false
+    },
+    "kit": {
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "pass": false
+   },
+   "extra": {
+    "kit": {
+     "ok": true,
+     "why": null,
+     "slide": 0,
+     "fov": 80
+    },
+    "town": {
+     "at": [
+      212.87056704827165,
+      -2.685021563656143
+     ],
+     "yaw": 1.583409057717512,
+     "k": 1,
+     "d": 212.88750000000002,
+     "depthHalf": 28,
+     "widthHalf": 28,
+     "clear": 184.9
+    },
+    "stalkWidthShare": 0.25,
+    "heroH": 0.169
+   },
+   "cam": [
+    989.5,
+    3.9,
+    -5.6
+   ],
+   "fov": 80,
+   "seconds": 10.216,
+   "look": {
+    "luma": 0.465,
+    "rms_contrast": 0.143,
+    "tonal_range": 0.384,
+    "colourfulness": 33.348,
+    "saturation": 0.284,
+    "detail": 60.951,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": true
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  },
+  {
+   "id": "W4",
+   "title": "the ladder wide (row 1) with Roots town candidate 4 (10724836790)",
+   "gate": {
+    "vis": {
+     "coverage": 0.111,
+     "unoccluded": 0.945,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": 3.96,
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.015,
+     "unoccluded": 0.995,
+     "min": 0,
+     "pass": true
+    },
+    "wide": {
+     "stalkW": 0.25,
+     "band": [
+      0.25,
+      0.45
+     ],
+     "heroH": 0.169,
+     "heroMin": 0.167,
+     "pass": true
+    },
+    "town": {
+     "coverage": 0,
+     "unoccluded": 0.65,
+     "screenH": 0.008,
+     "maxH": 0.15,
+     "pass": false
+    },
+    "kit": {
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "pass": false
+   },
+   "extra": {
+    "kit": {
+     "ok": true,
+     "why": null,
+     "slide": 0,
+     "fov": 80
+    },
+    "town": {
+     "at": [
+      208.8208055664013,
+      -2.6339403030701263
+     ],
+     "yaw": 1.583409057717512,
+     "k": 1,
+     "d": 208.83741637676164,
+     "depthHalf": 23.94991637676162,
+     "widthHalf": 24.03234879789786,
+     "clear": 184.9
+    },
+    "stalkWidthShare": 0.25,
+    "heroH": 0.169
+   },
+   "cam": [
+    989.5,
+    3.9,
+    -5.6
+   ],
+   "fov": 80,
+   "seconds": 10.271,
+   "look": {
+    "luma": 0.465,
+    "rms_contrast": 0.143,
+    "tonal_range": 0.384,
+    "colourfulness": 33.348,
+    "saturation": 0.284,
+    "detail": 60.951,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": true
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  },
+  {
+   "id": "W5",
+   "title": "the ladder wide (row 1) with Roots town candidate 5 (8915687805)",
+   "gate": {
+    "vis": {
+     "coverage": 0.11,
+     "unoccluded": 0.935,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": 3.96,
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.015,
+     "unoccluded": 0.995,
+     "min": 0,
+     "pass": true
+    },
+    "wide": {
+     "stalkW": 0.25,
+     "band": [
+      0.25,
+      0.45
+     ],
+     "heroH": 0.169,
+     "heroMin": 0.167,
+     "pass": true
+    },
+    "town": {
+     "coverage": 0.002,
+     "unoccluded": 0.669,
+     "screenH": 0.049,
+     "maxH": 0.15,
+     "pass": true
+    },
+    "kit": {
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "kit": {
+     "ok": true,
+     "why": null,
+     "slide": 0,
+     "fov": 80
+    },
+    "town": {
+     "at": [
+      204.70395459714464,
+      -2.582012815958645
+     ],
+     "yaw": 3.1542053845124087,
+     "k": 1,
+     "d": 204.72023792945245,
+     "depthHalf": 19.832737929452435,
+     "widthHalf": 20.2245044783312,
+     "clear": 184.9
+    },
+    "stalkWidthShare": 0.25,
+    "heroH": 0.169
+   },
+   "cam": [
+    989.5,
+    3.9,
+    -5.6
+   ],
+   "fov": 80,
+   "seconds": 10.263,
+   "look": {
+    "luma": 0.465,
+    "rms_contrast": 0.143,
+    "tonal_range": 0.384,
+    "colourfulness": 33.348,
+    "saturation": 0.284,
+    "detail": 60.951,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": true
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  },
+  {
+   "id": "W6",
+   "title": "the ladder wide (row 1) with Roots town candidate 6 (15485395576)",
+   "gate": {
+    "vis": {
+     "coverage": 0.11,
+     "unoccluded": 0.931,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": 3.96,
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.015,
+     "unoccluded": 0.995,
+     "min": 0,
+     "pass": true
+    },
+    "wide": {
+     "stalkW": 0.25,
+     "band": [
+      0.25,
+      0.45
+     ],
+     "heroH": 0.169,
+     "heroMin": 0.167,
+     "pass": true
+    },
+    "town": {
+     "coverage": 0.002,
+     "unoccluded": 0.914,
+     "screenH": 0.033,
+     "maxH": 0.15,
+     "pass": true
+    },
+    "kit": {
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "kit": {
+     "ok": true,
+     "why": null,
+     "slide": 0,
+     "fov": 80
+    },
+    "town": {
+     "at": [
+      201.1353824542748,
+      -2.5370009888754987
+     ],
+     "yaw": 1.583409057717512,
+     "k": 1,
+     "d": 201.15138192178782,
+     "depthHalf": 16.2638819217878,
+     "widthHalf": 21.572259147021157,
+     "clear": 184.9
+    },
+    "stalkWidthShare": 0.25,
+    "heroH": 0.169
+   },
+   "cam": [
+    989.5,
+    3.9,
+    -5.6
+   ],
+   "fov": 80,
+   "seconds": 10.123,
+   "look": {
+    "luma": 0.465,
+    "rms_contrast": 0.143,
+    "tonal_range": 0.384,
+    "colourfulness": 33.348,
+    "saturation": 0.284,
+    "detail": 60.951,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": true
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  },
+  {
+   "id": "W7",
+   "title": "row 3: the rise, mid-shot, just below the Mist tier looking up the stalk",
+   "gate": {
+    "vis": {
+     "coverage": 0.37,
+     "unoccluded": 1,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "kit": {
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "kit": {
+     "ok": true,
+     "why": null,
+     "slide": 0,
+     "fov": 70.5,
+     "el": -20,
+     "spanTop": 520,
+     "tried": 24
+    },
+    "mistBase": 224.2,
+    "camY": 218.8,
+    "camR": 650.6
+   },
+   "cam": [
+    650.4,
+    218.8,
+    -13.9
+   ],
+   "fov": 70.5,
+   "seconds": 14.445,
+   "look": {
+    "luma": 0.531,
+    "rms_contrast": 0.147,
+    "tonal_range": 0.475,
+    "colourfulness": 19.126,
+    "saturation": 0.105,
+    "detail": 111.625,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  },
+  {
+   "id": "W8",
+   "title": "ground-level detail: grass + mud at the hero's feet",
+   "gate": {
+    "vis": {
+     "coverage": 0.827,
+     "unoccluded": 0.998,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": 0.21,
+     "pass": false
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "kit": {
+     "pass": false
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "pass": false
+   },
+   "extra": {
+    "kit": {
+     "ok": false,
+     "why": "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 17)",
+     "slide": 0,
+     "dist": 14.7,
+     "feet": [
+      348.5,
+      0,
+      -6.2,
+      352.1,
+      1.5,
+      -2.6
+     ]
+    },
+    "mudAlphaAtFeet": 0.58,
+    "grass": 3
+   },
+   "cam": [
+    363.3,
+    2.9,
+    -10.5
+   ],
+   "fov": 38,
+   "seconds": 2.092,
+   "look": {
+    "luma": 0.419,
+    "rms_contrast": 0.202,
+    "tonal_range": 0.663,
+    "colourfulness": 23.721,
+    "saturation": 0.224,
+    "detail": 234.224,
+    "v1": {
+     "luma": true,
+     "rms_contrast": true,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  },
+  {
+   "id": "W9",
+   "title": "the RIG-3 T2 camera with the new look (before/after)",
+   "gate": {
+    "vis": {
+     "coverage": 0.111,
+     "unoccluded": 0.911,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.013,
+     "unoccluded": 0.995,
+     "min": 0,
+     "pass": true
+    },
+    "wide": {
+     "stalkW": 0.289,
+     "band": [
+      0.25,
+      0.5
+     ],
+     "heroH": 0.134,
+     "heroMin": 0.08,
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "stalkWidthShare": 0.289,
+    "heroH": 0.134
+   },
+   "cam": [
+    1149.9,
+    4.2,
+    -14.5
+   ],
+   "fov": 70,
+   "seconds": 9.991,
+   "look": {
+    "luma": 0.456,
+    "rms_contrast": 0.148,
+    "tonal_range": 0.416,
+    "colourfulness": 34.809,
+    "saturation": 0.258,
+    "detail": 135.733,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": true
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  }
+ ],
+ "errors": [],
+ "loadSeconds": 4.968,
+ "info": {
+  "hdri": {
+   "id": "kloofendal_48d_partly_cloudy_puresky",
+   "sunU": 0.595,
+   "sunEl": 48,
+   "peak": 58837.3
+  },
+  "stalk_bark": "bark_willow_02",
+  "stems": 35,
+  "clouds": "volume",
+  "stalkR": 170.9,
+  "lastfloor_mud": "brown_mud_leaves_01",
+  "mud": {
+   "r0": 256.33125,
+   "r1": 444.30750000000006,
+   "seed": 3,
+   "tile": 16
+  },
+  "lastfloor_meadow_real": "leafy_grass",
+  "grass": {
+   "id": "grass_medium_01",
+   "meshes": 17,
+   "tris": 24730
+  },
+  "meadow": {
+   "seed": 11,
+   "look": "real",
+   "clump": {
+    "tris": 24730,
+    "height": 0.343,
+    "budget": 4500000,
+    "maxInstances": 181
+   }
+  },
+  "towns": [
+   {
+    "id": 89668928964280,
+    "name": "Farm Town Models Map Farmhouse Village Farmer Hall",
+    "size": [
+     317,
+     27.2,
+     292
+    ],
+    "parts": 4928,
+    "tris": 59136,
+    "ground": 332.5,
+    "baseplate": true
+   },
+   {
+    "id": 11435084405,
+    "name": "Town map",
+    "size": [
+     666.7,
+     113.4,
+     666.1
+    ],
+    "parts": 3072,
+    "tris": 43820,
+    "ground": 23.07,
+    "baseplate": false
+   },
+   {
+    "id": 87269681289893,
+    "name": "Small Medieval Town",
+    "size": [
+     56,
+     17.6,
+     56
+    ],
+    "parts": 20,
+    "tris": 3642,
+    "ground": 0,
+    "baseplate": false
+   },
+   {
+    "id": 10724836790,
+    "name": "Napoleonic Village (Farm)",
+    "size": [
+     48.1,
+     7.4,
+     47.9
+    ],
+    "parts": 165,
+    "tris": 7076,
+    "ground": 0,
+    "baseplate": true
+   },
+   {
+    "id": 8915687805,
+    "name": "Village House",
+    "size": [
+     39.7,
+     46.8,
+     40.4
+    ],
+    "parts": 675,
+    "tris": 10816,
+    "ground": 10.2,
+    "baseplate": true
+   },
+   {
+    "id": 15485395576,
+    "name": "Village House",
+    "size": [
+     43.1,
+     32.5,
+     32.5
+    ],
+    "parts": 201,
+    "tris": 2412,
+    "ground": 21.59,
+    "baseplate": true
+   }
+  ],
+  "facePack": {
+   "loaded": 18,
+   "missing": []
+  },
+  "heroPlastic": {
+   "beveled": 0,
+   "materials": 6,
+   "strippedMaps": 0
+  },
+  "heroItems": {
+   "hair": {
+    "id": 14921100234,
+    "name": "Horn.002Accessory",
+    "tris": 1354
+   },
+   "hat": {
+    "id": 6413944746,
+    "name": "Red Bear Beanie",
+    "tris": 1813
+   },
+   "missing": [],
+   "fit": {
+    "pass": true,
+    "drop": 0.12,
+    "scale": 0.92
+   }
+  },
+  "heroFace": {
+   "packActive": true,
+   "faceY": 0.49,
+   "faceDrop": 0.23,
+   "cast": "hero-beanie"
+  },
+  "have": {
+   "stalk": true,
+   "hero": true,
+   "meadow": true,
+   "mud": true,
+   "town0": true,
+   "town1": true,
+   "town2": true,
+   "town3": true,
+   "town4": true,
+   "town5": true
+  },
+  "sun": {
+   "el": 47.98828125,
+   "I": 3.2,
+   "exposure": 1
+  },
+  "skyAmb": {
+   "top": [
+    0.383,
+    0.45,
+    0.666
+   ]
+  }
+ },
+ "fixtureErrors": [],
+ "titles": {
+  "W1": "the ladder wide (row 1) with Roots town candidate 1 (89668928964280)",
+  "W2": "the ladder wide (row 1) with Roots town candidate 2 (11435084405)",
+  "W3": "the ladder wide (row 1) with Roots town candidate 3 (87269681289893)",
+  "W4": "the ladder wide (row 1) with Roots town candidate 4 (10724836790)",
+  "W5": "the ladder wide (row 1) with Roots town candidate 5 (8915687805)",
+  "W6": "the ladder wide (row 1) with Roots town candidate 6 (15485395576)",
+  "W7": "row 3: the rise, mid-shot, just below the Mist tier looking up the stalk",
+  "W8": "ground-level detail: grass + mud at the hero's feet",
+  "W9": "the RIG-3 T2 camera with the new look (before/after)"
+ },
+ "rendered": 9,
+ "gatesPass": 4,
+ "beforeLook": {
+  "luma": 0.371,
+  "rms_contrast": 0.104,
+  "tonal_range": 0.365,
+  "colourfulness": 30.937,
+  "saturation": 0.331,
+  "detail": 59.961,
+  "v1": {
+   "luma": false,
+   "rms_contrast": false,
+   "colourfulness": true
+  },
+  "v1pass": false,
+  "v1mode": "guide"
+ },
+ "look": {
+  "v1Bands": {
+   "luma": [
+    0.38,
+    0.62
+   ],
+   "rms_contrast": [
+    0.17,
+    0.26
+   ],
+   "colourfulness": [
+    28,
+    60
+   ]
+  },
+  "mode": "guide",
+  "tilesV1Pass": 0,
+  "tilesMeasured": 9
+ }
+}
