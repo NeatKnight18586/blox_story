@@ -162,6 +162,8 @@
       ],
       "search": "fabric"
     },
+    "lastfloor_meadow_real": {"candidates": ["leafy_grass", "grass_path_2", "aerial_grass_rock"], "search": "grass", "_doc": "HOOK-WORLD W-GRASS (opt-in meadow look real): the meadow ground under the CC0 grass clumps"},
+    "lastfloor_mud": {"candidates": ["brown_mud_leaves_01", "brown_mud_02", "brown_mud", "mud_forest"], "search": "mud", "_doc": "HOOK-WORLD Roots: the muddy patch round the stalk base (parts/roots.js)"},
     "lastfloor_meadow": {"candidates": ["aerial_grass_rock", "leafy_grass", "grass_path_2"], "search": "grass", "_doc": "RIG-3 meadow at the Roots (parts/meadow.js): the ground under the grass clumps, tinted meadow green"},
     "giant_leather": {"candidates": ["leather_red_02", "brown_leather", "leather_white", "fabric_leather_02", "fabric_leather_01"], "search": "leather", "_doc": "RIG-3c giant vest grain (parts/giant2solid.js vestLeather): only the CC0 grain (albedo luma + normal + roughness) is used under the procedural patch / stitch mask; the vest palette gives the colour"},
     "stalk_bark": {"candidates": ["bark_willow_02", "bark_brown_02", "bark_brown_01", "bark_willow", "pine_bark"], "search": "bark", "_doc": "RIG-1 beanstalk bark (parts/beanstalk.js STALK.bark.slot), tinted green-brown by the material colour"},
@@ -216,6 +218,7 @@
   },
   "maxFileBytes": 5000000,
   "models": {
+    "lastfloor_grass": {"candidates": ["grass_medium_01", "grass_medium_02", "grass_bermuda_01"], "search": "grass", "_doc": "HOOK-WORLD W-GRASS: one CC0 grass clump (glTF, alpha-tipped blades) instanced by parts/meadow.js look real"},
     "ship_pinnace": {"candidates": ["ship_pinnace"], "search": "", "resolution": "2k", "maxBytes": 60000000},
     "ship_dutch_01": {"candidates": ["dutch_ship_large_01"], "search": "", "resolution": "2k", "maxBytes": 60000000},
     "ship_dutch_02": {"candidates": ["dutch_ship_large_02"], "search": "", "resolution": "2k", "maxBytes": 60000000},

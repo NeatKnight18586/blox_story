@@ -11,6 +11,7 @@
 //   · motion: presets as DATA (STALK.motion: still, lean, sway (wind), bend (load at the top), straighten) blended by a timeline, pure in t (LESSONS 10).
 // Pure part (Node-testable): STALK, stalkSpec, vineSpec, stalkParams, stalkJoints, stalkStill, stalkSpine, tierFrames, leafLayout, leafPlace, vineRest, vinePoints, tipOffset.
 // Render part (three): createStalk(T, {arm, patch, bark}) → {group, spec, set(J) → {F, tiers, leaves, vine}, materials}.
+import * as cloudVol from './cloudvol.js';
 import {armSpec, radiusAt, profileAt, fkJoints, helixJoints, spine, surfaceAt, EASE} from './kraken.js';
 
 export const STALK = {
@@ -344,8 +345,8 @@ export function createStalk(T, {arm, patch = m => m, bark, opts = {}, braid = fa
     for (let yy = 0; yy < S; yy++) for (let xx = 0; xx < S; xx++) { const u = xx / S * 2 - 1, v = yy / S * 2 - 1, r = Math.hypot(u, v); let n = 0, a = .5, f = 4; for (let o = 0; o < 5; o++) { n += a * vn(u * f + 9, v * f + 3); a *= .5; f *= 2; }
       const edge = 1 - clamp((r - .55 - .3 * (n - .5)) / .3), al = clamp(edge * (.55 + .7 * n)), i = (yy * S + xx) * 4, gv = Math.round(al * 255); im.data.set([gv, gv, gv, 255], i); }
     x.putImageData(im, 0, 0); return new T.CanvasTexture(c); })();
-  const SOFT = clouds === 'soft' || (clouds == null && !!TG);
-  const C = STALK.cloud, tierGroups = SOFT ? softTiers() : STALK.tiers.map((q, ti) => { const tg = new T.Group(); tg.name = 'tier-' + q.name;
+  const SOFT = clouds === 'soft' || (clouds == null && !!TG), VOL = clouds === 'volume';   // HOOK-WORLD: 'volume' = parts/cloudvol.js (one soft ray-marched layer per tier, opt-in)
+  const C = STALK.cloud, tierGroups = VOL ? volTiers() : SOFT ? softTiers() : STALK.tiers.map((q, ti) => { const tg = new T.Group(); tg.name = 'tier-' + q.name;
     const mat = patch(new T.MeshStandardMaterial({color: q.tint, roughness: 1, metalness: 0, transparent: true, alphaMap: cloudTex, opacity: C.opacity, depthWrite: false, side: T.DoubleSide, envMapIntensity: 1.1}));
     for (let l = 0; l < C.layers; l++) { const d = new T.Mesh(new T.CircleGeometry(q.r * (1 - l * .12), 96).rotateX(-Math.PI / 2), mat); d.position.y = (l - (C.layers - 1) / 2) * C.thick; d.rotation.y = l * 1.7; d.renderOrder = 3; tg.add(d); }
     const pm = patch(new T.MeshStandardMaterial({color: q.tint, roughness: 1, metalness: 0, envMapIntensity: 1.1})), pg = new T.IcosahedronGeometry(1, 3), puffs = new T.InstancedMesh(pg, pm, C.puffs), m4 = new T.Matrix4();
@@ -353,6 +354,9 @@ export function createStalk(T, {arm, patch = m => m, bark, opts = {}, braid = fa
     for (let k = 0; k < C.puffs; k++) { const a = rnd() * 2 * Math.PI, rr = q.r * (.45 + .5 * Math.sqrt(rnd())), R = lerp(C.puffR[0], C.puffR[1], rnd()) * (q.r / 50);
       m4.compose(new T.Vector3(Math.cos(a) * rr, (rnd() - .4) * C.thick, Math.sin(a) * rr), new T.Quaternion(), new T.Vector3(R * 1.3, R * .45, R)); puffs.setMatrixAt(k, m4); }
     puffs.frustumCulled = false; tg.add(puffs); group.add(tg); return tg; });
+  function volTiers() { const CV = cloudVol.CLOUDVOL; return STALK.tiers.map((q, ti) => { const tg = new T.Group(); tg.name = 'tier-' + q.name;
+      const v = cloudVol.cloudTier(T, {rIn: radiusAt(spec, q.s) * .62, R1: q.r * CV.rK, H: CV.H, seed: 3 + ti * 11, tint: new T.Color(q.tint).lerp(new T.Color('#ffffff'), .75)});
+      v.mesh.name = 'cloudvol-' + q.name; tg.add(v.mesh); tg.userData.vol = v.params; group.add(tg); return tg; }); }
   function softTiers() { const SC = STALK.softCloud, S = SC.tex, cvs = document.createElement('canvas'); cvs.width = cvs.height = S; const x = cvs.getContext('2d'), im = x.createImageData(S, S);
     const hash = (i, j) => { const h = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return h - Math.floor(h); }, vn = (u, v) => { const i = Math.floor(u), j = Math.floor(v), fu = u - i, fv = v - j, q = t => t * t * (3 - 2 * t);
       return lerp(lerp(hash(i, j), hash(i + 1, j), q(fu)), lerp(hash(i, j + 1), hash(i + 1, j + 1), q(fu)), q(fv)); };
@@ -379,7 +383,7 @@ export function createStalk(T, {arm, patch = m => m, bark, opts = {}, braid = fa
       x2.putImageData(id, 0, 0); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; } }
   const _cq = new T.Quaternion(), _tq = new T.Quaternion(), _cm = new T.Matrix4(), _cv = new T.Vector3(), _cs = new T.Vector3(), _cc = new T.Color(), _lit = new T.Color(STALK.softCloud.lit), _sh = new T.Color(STALK.softCloud.shade);
   // turn the puffs to the camera, shade them by the one sun, sort back to front (soft tiers only; call before each render)
-  function updateClouds(camera, sunDir) { if (!SOFT) return; const SC = STALK.softCloud;
+  function updateClouds(camera, sunDir, vo = {}) { if (VOL) { for (const tg of tierGroups) cloudVol.updateVolume(T, tg.children[0], camera, {sunDir, ...vo}); return; } if (!SOFT) return; const SC = STALK.softCloud;
     for (const tg of tierGroups) { tg.updateMatrixWorld(true); const im2 = tg.children[0], {list, tint} = im2.userData; tg.getWorldQuaternion(_tq); _cq.copy(_tq).invert().multiply(camera.quaternion);
       const camL = tg.worldToLocal(camera.position.clone()), sunL = sunDir ? sunDir.clone().applyQuaternion(_tq.clone().invert()).normalize() : new T.Vector3(0, 1, 0);
       const order = list.map((q, k) => [k, -((q.p[0] - camL.x) ** 2 + (q.p[1] - camL.y) ** 2 + (q.p[2] - camL.z) ** 2)]).sort((a, b) => a[1] - b[1]);
@@ -426,5 +430,5 @@ export function createStalk(T, {arm, patch = m => m, bark, opts = {}, braid = fa
     const tf = tierFrames(F); tf.forEach((q, i) => { tierGroups[i].position.set(...q.c); tierGroups[i].quaternion.setFromUnitVectors(_y, new T.Vector3(...q.normal)); });
     return {F, tiers: tf, leaves: placed, vine: vp, stems: TG ? tposed : stemPts};
   }
-  return {group, spec, vspec, set, stalk, leaves, tiers: tierGroups, layout, stems: TG ? tangleDefs : stems, stemMeshes, core, braid: !!braid, tangle: !!TG, tangleRest: TG ? tRest : null, updateClouds, softClouds: SOFT, materials: {barkMat, vineMat, leafMat, coreMat, thinMat}, get vine() { return vine; }, get tendrils() { return tendrils; }};
+  return {group, spec, vspec, set, stalk, leaves, tiers: tierGroups, layout, stems: TG ? tangleDefs : stems, stemMeshes, core, braid: !!braid, tangle: !!TG, tangleRest: TG ? tRest : null, updateClouds, softClouds: SOFT, volClouds: VOL, materials: {barkMat, vineMat, leafMat, coreMat, thinMat}, get vine() { return vine; }, get tendrils() { return tendrils; }};
 }
