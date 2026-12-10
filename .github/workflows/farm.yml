@@ -51,6 +51,7 @@ jobs:
       run_cast: ${{ steps.p.outputs.run_cast }}
       run_hookprevis: ${{ steps.p.outputs.run_hookprevis }}
       run_stagemarks: ${{ steps.p.outputs.run_stagemarks }}
+      run_deckset: ${{ steps.p.outputs.run_deckset }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -940,6 +941,79 @@ jobs:
         if: always()
         with: {name: stagemarks-out, path: out, retention-days: 3}
 
+  # SEA-ROPE STORY SET (keyword `deckset`, with `cast` in the same request: the shards restore EXACTLY that run's castprep cache): the DECK set (stories/sea-rope/sets.json) with hero + sister + captain,
+  # 3 fixed setups (MED / CU / WIDE, composed from screen terms) x 2 yaws at dusk + MED at night + SPI-01, camera-relative art-directed rig. 8 frames = 8 shards (<= 20, LESSONS 15), one frame each;
+  # the join (scripts/v2/deck-set-join.py) measures luma and gates every frame -> review/sea-rope/deckset.png + deckset.json. FAILS unless every frame rendered; a failed gate / unmet set need is REPORTED on the sheet.
+  decksetshard:
+    needs: [plan, castprep, cast]
+    if: always() && !cancelled() && needs.plan.outputs.run_deckset == 'true' && needs.cast.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: s0, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 0/8'}
+          - {name: s1, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 1/8'}
+          - {name: s2, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 2/8'}
+          - {name: s3, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 3/8'}
+          - {name: s4, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 4/8'}
+          - {name: s5, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 5/8'}
+          - {name: s6, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 6/8'}
+          - {name: s7, cmd: 'node scripts/v2/deck-set.js --out renders/ds --w 540 --h 960 --shard 7/8'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - name: Restore EXACTLY the castprep cache of this run (hard fail on a miss)
+        uses: actions/cache/restore@v4
+        with:
+          path: assets/roblox
+          key: roblox-cast-${{ github.run_id }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with: {name: castprep-out, path: art-cp}
+      - name: Cast data into the tree; ship cache + ocean bake; render this shard's frame
+        run: |
+          cp -a art-cp/cast/. cast/ ; mkdir -p renders/ds
+          node scripts/v2/ship-real-prep.js --json renders/ds/ships-real.json > renders/ds/ships-real.txt
+          python3 scripts/v2/ocean-bake.py
+          ${{ matrix.cmd }} | tee renders/ds/${{ matrix.name }}.txt
+          N=$(ls renders/ds/*.png 2>/dev/null | wc -l); echo "frames rendered in this shard: $N"; [ "$N" -ge 1 ] || { echo "::error::no frames rendered"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'decksetshard-${{ matrix.name }}', path: renders/ds, retention-days: 2}
+
+  deckset:
+    needs: [plan, cast, decksetshard]
+    if: always() && !cancelled() && needs.plan.outputs.run_deckset == 'true' && needs.cast.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - uses: actions/download-artifact@v4
+        with: {path: art-ds, pattern: 'decksetshard-*'}
+      - name: Join the shards; luma + gates; deckset.png (<= 1600 px) + deckset.json; set + composition tests
+        run: |
+          mkdir -p renders/dsj review/sea-rope; rc=0
+          for d in art-ds/decksetshard-*/; do cp "$d"*.png renders/dsj/ 2>/dev/null || true; cp "$d"ds-*.json renders/dsj/ 2>/dev/null || true; done
+          rm -f renders/dsj/ships-real*.png
+          echo "frames joined: $(ls renders/dsj/DS-*.png renders/dsj/SPI-*.png 2>/dev/null | wc -l) of 8" | tee review/sea-rope/deckset.txt
+          python3 scripts/v2/deck-set-join.py --dir renders/dsj --out review/sea-rope | tee -a review/sea-rope/deckset.txt || rc=1
+          node --test tests/v2/seaset.test.js tests/v2/composition.test.js tests/v2/golden-shots.test.js tests/v2/seastage.test.js tests/v2/shotkit.test.js 2>&1 | tail -8 | tee -a review/sea-rope/deckset.txt || rc=1
+          node scripts/v2/golden-shots-check.js --dir renders/dsj | tee -a review/sea-rope/deckset.txt || rc=1
+          node tests/roblox-tracked.js | tee -a review/sea-rope/deckset.txt || rc=1
+          node scripts/v2/farminputs.js stamp deckset || true
+          exit $rc
+      - name: Stage the results (artifact root = the repo root)
+        if: always()
+        run: mkdir -p out && cp --parents review/sea-rope/deckset.png review/sea-rope/deckset.json review/sea-rope/deckset.txt review/sea-rope/.inputs-deckset out/ 2>/dev/null || true; ls -R out | head -14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: deckset-out, path: out, retention-days: 3}
+
   # SHIP-1c PLAN A (owner): `shipcache` uploads ONLY our processed ship cache (the digested item JSON + the per-ship frame <id>.ship.json we render from;
   # no original Roblox files, no textures) as a 1-day artifact, so a kit session can render the real models locally. The session downloads it into the
   # gitignored assets/roblox/items and deletes the artifact via the API right away; it is never committed (D6) and never staged by collect.
@@ -971,7 +1045,7 @@ jobs:
         with: {name: shipcache, path: shipcache, retention-days: 1}
 
   collect:
-    needs: [plan, gates, golden, flight, move, lock, ocean, ocean-flight, ocean-gate, fleet, kraken, sea2, searope, searopeanim, cast, hookprevis, stagemarks]
+    needs: [plan, gates, golden, flight, move, lock, ocean, ocean-flight, ocean-gate, fleet, kraken, sea2, searope, searopeanim, cast, hookprevis, stagemarks, deckset]
     if: always() && !cancelled() && needs.plan.outputs.collect == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -986,7 +1060,7 @@ jobs:
       - name: Put the artifacts back in the tree; encode the flight
         run: |
           ls art 2>/dev/null || true
-          for d in art/*/; do case "$d" in art/flight-*|art/oceanframes-*|art/ocean-stills/|art/fleetshard-*|art/krakenshard-*|art/sea2shard-*|art/searopeshard-*|art/searopeanimshard-*|art/castshard-*|art/castprep-out/|art/hookprevisshard-*|art/stagemarksshard-*) ;; *) cp -a "$d." ./ ;; esac; done
+          for d in art/*/; do case "$d" in art/flight-*|art/oceanframes-*|art/ocean-stills/|art/fleetshard-*|art/krakenshard-*|art/sea2shard-*|art/searopeshard-*|art/searopeanimshard-*|art/castshard-*|art/castprep-out/|art/hookprevisshard-*|art/stagemarksshard-*|art/decksetshard-*) ;; *) cp -a "$d." ./ ;; esac; done
           if ls art/flight-*/ >/dev/null 2>&1; then mkdir -p renders/golden-flight; for d in art/flight-*/; do cp -a "$d." renders/golden-flight/; done
             ls renders/golden-flight | wc -l
             ffmpeg -y -loglevel error -framerate 60 -i renders/golden-flight/F%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart review/golden/S2-flight.mp4; fi
@@ -1020,5 +1094,5 @@ jobs:
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
           git diff --cached --quiet || { git commit -m "farm: review results (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git stash -u -q || true; for i in 1 2 3 4; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); [ $i -lt 4 ] || exit 1; done; }   # P1: the branch may have moved during the run (a push while the farm renders): stash the artifact copies, rebase onto it, retry the push
       - name: Red when any job failed
-        if: needs.stagemarks.result == 'failure' || needs.hookprevis.result == 'failure' || needs.cast.result == 'failure' || needs.gates.result == 'failure' || needs.golden.result == 'failure' || needs.flight.result == 'failure' || needs.move.result == 'failure' || needs.lock.result == 'failure' || needs.ocean.result == 'failure' || needs.ocean-flight.result == 'failure' || needs.ocean-gate.result == 'failure' || needs.fleet.result == 'failure' || needs.kraken.result == 'failure' || needs.sea2.result == 'failure' || needs.searope.result == 'failure' || needs.searopeanim.result == 'failure'
+        if: needs.deckset.result == 'failure' || needs.stagemarks.result == 'failure' || needs.hookprevis.result == 'failure' || needs.cast.result == 'failure' || needs.gates.result == 'failure' || needs.golden.result == 'failure' || needs.flight.result == 'failure' || needs.move.result == 'failure' || needs.lock.result == 'failure' || needs.ocean.result == 'failure' || needs.ocean-flight.result == 'failure' || needs.ocean-gate.result == 'failure' || needs.fleet.result == 'failure' || needs.kraken.result == 'failure' || needs.sea2.result == 'failure' || needs.searope.result == 'failure' || needs.searopeanim.result == 'failure'
         run: echo "a farm job failed - see its log and the committed review files" && exit 1

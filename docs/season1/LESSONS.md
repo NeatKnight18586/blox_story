@@ -25,3 +25,5 @@
 ## Look + content (owner decisions)
 17. Volze contrast: realistic world (Poly Haven CC0 ships/props/skies, look5), genuine Roblox R6 characters from real Creator Store/catalog assets. The hero's red beanie is the only strong red; crew calm.
 18. Family-safe: weapons only worn/at rest, never aimed or used on anyone; no blood/injury. No film/TV characters or look-alikes, whatever the store says (IP belongs to the rights holder, not the uploader).
+19. COMPOSE WITH SMALL SETS, NOT SOLVERS. Compose with small camera-facing story sets + fixed camera setups relative to the actors + an art-directed light rig per setup; solvers only search, never compose. (Auto-solved camera marks failed 93/94: cameras in rigging, groups 35-120 studs away, dark decks.)
+20. COMPOSE BY CONSTRUCTION. Shots are specified in screen terms (where each face sits, how big) and the camera is solved from them; approved compositions become golden tests. (engine/shotkit.js COMPOSITION + tests/v2/golden-shots.test.js)

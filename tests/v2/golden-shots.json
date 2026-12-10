@@ -1,0 +1,6 @@
+{
+ "_doc": "GOLDEN SHOTS (owner 2026-12-10, LESSONS 20): when the owner approves a deck-set frame, scripts/v2/golden-shot-save.js stores its SPEC (setup, yaw, aspect), the ACTOR INPUTS (eye points, head heights, feet, facing), the solved CAMERA and a 270x480 THUMBNAIL (tests/v2/golden-shots/<id>.png) + its 256-bit dHash here. tests/v2/golden-shots.test.js recomputes the camera from spec + inputs with the current code (engine/shotkit.js setupCamera) and fails when it moves, and checks the stored thumbnail against its hash; scripts/v2/golden-shots-check.js compares fresh farm renders with the stored hashes. Nothing is approved yet: the list is empty on purpose (no frame is added before the owner says so).",
+ "version": 1,
+ "tol": {"cam": 0.001, "fov": 0.001, "hamming": 24},
+ "shots": []
+}

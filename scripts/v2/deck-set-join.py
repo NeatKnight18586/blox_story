@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""scripts/v2/deck-set-join.py — DECK STORY SET join (SEA-ROPE, owner method change 2026-12-10).
+Reads the shard reports (<dir>/ds-*.json) + frames (<dir>/<ID>.png), measures luma, applies the set's gates and writes
+  review/sea-rope/deckset.png   (<= 1600 px): numbered tiles 1-8 (7 set frames + SPI-01), gate numbers per tile (per-character height % of the frame, face visible %, luma), set report on top
+  review/sea-rope/deckset.json  every number + verdict + the set report (needs met / NOT met by name)
+GATES (stories/sea-rope/sets.json): luma 0.42-0.55; every character IN FRAME: face 100 % visible, body >= 85 % unoccluded; MED: head-to-waist 35-60 % of the frame height; CU: face 25-35 %; WIDE: each character >= 1/6
+of the frame height and the set width 70-95 % of the frame; camera >= 2 studs from geometry. SPI-01 (kit shot): its own shot-kit verdict + luma. A frame that did not render, an unmet set need, a failed gate = REPORTED red (never switched off).
+Exit 1 unless every frame rendered (gate failures are reported on the sheet, they do not stop the sheet).
+"""
+import argparse, glob, json, os, sys
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+ap = argparse.ArgumentParser(); ap.add_argument('--dir', required=True); ap.add_argument('--sets', default='stories/sea-rope/sets.json'); ap.add_argument('--out', default='review/sea-rope')
+A = ap.parse_args(); os.makedirs(A.out, exist_ok=True)
+try: F = ImageFont.load_default(size=15); FS = ImageFont.load_default(size=11)
+except TypeError: F = FS = ImageFont.load_default()
+S = json.load(open(A.sets)); SET = S['sets'][0]; G = SET['gates']; LUMA = tuple(G['luma'])
+R, setrep, errs, cast, rig, spi = {}, None, [], None, None, None
+for f in sorted(glob.glob(os.path.join(A.dir, 'ds-*.json'))):
+    d = json.load(open(f)); R.update(d.get('frames') or {}); errs += d.get('errors') or []; cast = cast or d.get('cast'); rig = rig or d.get('rig'); setrep = setrep or d.get('set'); spi = spi or d.get('spiral')
+def img(k):
+    p = os.path.join(A.dir, k + '.png'); return Image.open(p).convert('RGB') if os.path.exists(p) else None
+pc = lambda v: '-' if not isinstance(v, (int, float)) else '%.0f%%' % (100 * v)
+V = {}
+for fr in SET['frames']:
+    k = fr['id']; r = R.get(k) or {}; im = img(k); fails = []; luma = None
+    if not r.get('rendered') or im is None: fails.append('not rendered: ' + str(r.get('error') or 'frame missing')[:200])
+    else:
+        a = np.asarray(im, dtype=np.float32) / 255; L = .299 * a[..., 0] + .587 * a[..., 1] + .114 * a[..., 2]; luma = float(L.mean())
+        if luma < .06 or L.std() < .03: fails.append('black / empty frame (luma %.2f)' % luma)
+        elif not (LUMA[0] <= luma <= LUMA[1]): fails.append('luma %.2f outside %.2f-%.2f' % (luma, *LUMA))
+    m = r.get('measured') or {}; each = m.get('each') or {}; lines = []; nums = r.get('numbers') or {}
+    if fr.get('stage'):
+        sh = r.get('shot') or {}; mm = sh.get('m') or {}
+        if not sh: fails.append('no shot-kit report')
+        elif not sh.get('pass'): fails += ['kit: ' + x for x in (sh.get('fails') or ['gate failed'])]
+        lines = ['kit shot SPIRAL / SPI-01', 'sil %s unocc %s clr %s' % (pc(mm.get('sil')), pc(mm.get('unocc')), mm.get('clear')), 'anchor HERO %s of frame' % pc(mm.get('anchorH'))]
+    elif r.get('rendered'):
+        if m.get('clear') is None or m['clear'] < G['clear']: fails.append('camera %s studs from geometry < %s' % (m.get('clear'), G['clear']))
+        for aid, e in each.items():
+            if not e.get('inFrame'): continue
+            if not (e.get('face') is not None and e['face'] >= G['face'] - .005): fails.append('%s face %s visible < 100%%' % (aid, pc(e.get('face'))))
+            if not (e.get('body') is not None and e['body'] >= G['body']): fails.append('%s body %s unoccluded < 85%%' % (aid, pc(e.get('body'))))
+            n = e.get('num') or {}
+            if fr['setup'] == 'MED' and not (G['medHead'][0] <= (n.get('headToWaist') or 0) <= G['medHead'][1]): fails.append('%s head-to-waist %s outside 35-60%%' % (aid, pc(n.get('headToWaist'))))
+            if fr['setup'] == 'CU' and not (G['cuFace'][0] <= (n.get('head') or 0) <= G['cuFace'][1]): fails.append('%s face size %s outside 25-35%%' % (aid, pc(n.get('head'))))
+            if fr['setup'] == 'WIDE' and not (e.get('height') or 0) >= G['wideH']: fails.append('%s height %s < 17%% of the frame' % (aid, pc(e.get('height'))))
+        if not any(e.get('inFrame') for e in each.values()): fails.append('no character in frame')
+        lines = ['%s yaw %+d %s: cam %.1f studs, y %.1f' % (fr['setup'], fr['yaw'], fr['light'], nums.get('dist', 0), nums.get('camY', 0))]
+        for aid, e in each.items():
+            n = e.get('num') or {}
+            lines.append('%s%s h %s w2w %s face %s' % (aid[:5], '' if e.get('inFrame') else '(out)', pc(e.get('height')), pc(n.get('headToWaist')), pc(e.get('face'))))
+        lines.append('clear %s studs  eye line %s' % (m.get('clear'), pc(next((e['num']['eyeY'] for e in each.values() if e.get('num')), None))))
+    V[k] = {'n': fr['n'], 'setup': fr.get('setup') or 'KIT', 'yaw': fr.get('yaw'), 'light': fr['light'], 'luma': None if luma is None else round(luma, 3), 'pass': not fails, 'fails': fails, 'numbers': nums, 'measured': m, 'kit': r.get('shot') if fr.get('stage') else None}
+unmet = (setrep or {}).get('unmet') or []; hard = (setrep or {}).get('fails') or []
+OK = all(((R.get(f['id']) or {}).get('rendered')) for f in SET['frames'])
+json.dump({'set': setrep, 'spiral': spi, 'frames': V, 'unmet': unmet, 'cast': cast, 'rig': rig, 'errors': errs[:10], 'ok': OK}, open(os.path.join(A.out, 'deckset.json'), 'w'), indent=1)
+TW, TH, TX, cols = 372, 662, 92, 4
+rows = (len(SET['frames']) + cols - 1) // cols; HEAD = 92
+Sh = Image.new('RGB', (cols * (TW + 6) + 6, HEAD + rows * (TH + TX + 6)), (24, 24, 28)); d = ImageDraw.Draw(Sh)
+GREEN, RED, WHITE, GOLD = (120, 235, 140), (255, 90, 90), (230, 230, 230), (255, 215, 0)
+sr = setrep or {}; sx = sr.get('items') or []
+d.text((6, 4), 'DECK STORY SET - 14 x 10 studs flush to the rail, group %s, gap to the neighbour %s studs, %s mast base(s) (nearest %s), %s barrel(s), %s rail part(s); hammock + washing line boxes: %s' % (sr.get('group'), sr.get('gap'), sr.get('masts'), sr.get('mastNearest'), sr.get('barrels'), sr.get('railParts'), ', '.join(i['name'] for i in sx) or '-'), fill=WHITE, font=FS)
+d.text((6, 20), 'UNMET SET NEEDS: ' + ('; '.join(unmet)[:230] if unmet else 'none'), fill=RED if unmet else GREEN, font=FS)
+cl = (sr.get('fade') or {}); cp = sr.get('clip') or {}
+d.text((6, 36), 'clip above head height (%s studs) in %s studs: %s parts + %s deck items hidden; sight-line fade: %s parts. Rig: camera-relative key / fill / rim (sets.json light). Actors: %s' % (cp.get('clipH'), cp.get('zoneR'), cp.get('parts'), cp.get('dressing'), cl.get('parts'), ', '.join('%s (%s,%s)' % (k, v['x'], v['z']) for k, v in (sr.get('marks') or {}).items())), fill=WHITE, font=FS)
+if hard: d.text((6, 52), 'SET FAILS: ' + '; '.join(hard)[:230], fill=RED, font=FS)
+d.text((6, 68), 'frames: ' + '  '.join('%d %s %s' % (f['n'], f['id'], 'PASS' if V[f['id']]['pass'] else 'FAIL') for f in SET['frames']), fill=WHITE, font=FS)
+for i, fr in enumerate(SET['frames']):
+    v = V[fr['id']]; x0, y0 = 6 + (i % cols) * (TW + 6), HEAD + (i // cols) * (TH + TX + 6); col = GREEN if v['pass'] else RED; im = img(fr['id'])
+    t = Image.new('RGB', (TW, TH), (40, 40, 44))
+    if im is not None: im = im.copy(); im.thumbnail((TW, TH)); t.paste(im, ((TW - im.width) // 2, (TH - im.height) // 2))
+    else: ImageDraw.Draw(t).text((8, TH // 2), 'NOT RENDERED', fill=RED, font=F)
+    Sh.paste(t, (x0, y0)); d.rectangle([x0, y0, x0 + TW - 1, y0 + TH - 1], outline=col, width=3)
+    d.rectangle([x0, y0, x0 + 150, y0 + 22], fill=(0, 0, 0)); d.text((x0 + 4, y0 + 3), '%d  %s' % (fr['n'], fr['id']), fill=GOLD, font=F)
+    L = [('PASS' if v['pass'] else 'FAIL') + '  luma %s' % ('-' if v['luma'] is None else '%.2f' % v['luma'])]
+    lines = []
+    if fr.get('stage'):
+        sh = v.get('kit') or {}; mm = sh.get('m') or {}; lines = ['kit SPIRAL SPI-01', 'sil %s unocc %s clr %s' % (pc(mm.get('sil')), pc(mm.get('unocc')), mm.get('clear')), 'anchor HERO %s' % pc(mm.get('anchorH'))]
+    else:
+        nn = v['numbers'] or {}; each = (v['measured'] or {}).get('each') or {}
+        lines = ['%s yaw %+d %s  cam %.1f studs, %.1f up' % (fr['setup'], fr['yaw'], fr['light'], nn.get('dist', 0), nn.get('camY', 0))]
+        for aid, e in each.items():
+            n = e.get('num') or {}; lines.append('%s%s ht %s w2w %s face %s body %s' % (aid[:5], '' if e.get('inFrame') else '(out)', pc(e.get('height')), pc(n.get('headToWaist')), pc(e.get('face')), pc(e.get('body'))))
+        lines.append('clear %s  roll %s  horizon %s' % ((v['measured'] or {}).get('clear'), nn.get('roll'), nn.get('horizon')))
+    L += lines + ['! ' + f[:58] for f in v['fails'][:3]]
+    for k, tx in enumerate(L): d.text((x0 + 2, y0 + TH + 2 + k * 14), tx, fill=col if k == 0 or tx.startswith('!') else WHITE, font=FS)
+Sh.thumbnail((1600, 1600)); Sh.save(os.path.join(A.out, 'deckset.png'))
+for fr in SET['frames']:
+    v = V[fr['id']]; print('%d %-7s %s luma %s %s' % (fr['n'], fr['id'], 'PASS' if v['pass'] else 'FAIL', v['luma'], ' | '.join(v['fails'])[:300]))
+print('unmet set needs:', unmet or 'none'); print('set fails:', hard or 'none'); print('rendered all', OK); sys.exit(0 if OK else 1)
