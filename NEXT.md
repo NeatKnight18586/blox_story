@@ -21,9 +21,8 @@ Current episode: stories/sea-rope ("The Sea Takes One Rope"): script.txt + voice
 ## Process
 Previs before animatic, sequence by sequence, owner approves each: HOOK (F1–F4) → MIDDLE → CLIMAX + PAYOFF → FINAL render. One phase per session; save as you go; the farm (20 shards, keywords on LINE 1 of assets/farm.request) always commits review images; the session opens its own sheets before reporting (LESSONS 1).
 
-## Where we are (2026-12-09, CAST-6 + HOOK PREVIS run 48350994588)
-- Episode branch claude/gallant-ptolemy-j8rs30 (NOT merged). CAST job PASSES (all hard gates; npm test green after the R1 test fix: D17 made 'clothing' a Roblox role on non-hero R6).
-- Phone-390 trio = report-only review crop (LESSONS 11), staged sister front-centre; it still reports FAIL (sister face 57 %, captain body 26 % unoccluded: the captain stands behind the sister and the ship's rigging crosses the frame).
-- Crew headwear now draws on the pirate models' own small hats (<= 4 bare heads), gate crew_heads PASS.
-- HOOK PREVIS: 1/18 rows pass (row 18). Failing: V1 luma too dark on 11 rows (0.14-0.29 vs 0.38-0.62), CU/detail knots too small (sil 2-4 %, rows 11-13, 15), cameras inside rigging/sails (rows 1, 2, 3, 5, 9: deoccluder found no slide), anchor not visible (rows 7, 9), group rows 17 (hero face 89 %).
-- Hook animatic NOT rendered (a failed row gate stops the chain). NEXT STEP: fix the hook shot kit (exposure/sun for dusk deck views, knot framing distance, rigging deoccluder, row 7/9 anchors), re-run hookprevis.
+## Where we are (2026-12-10, STAGES-1 stage-marks run 48429317321)
+- Branch claude/gallant-ptolemy-j8rs30 (NOT merged). New opt-in system: stories/sea-rope/stages.json (9 stages, 94 candidate camera marks + actor marks), parts/seastage.js (spec.seaStages: actor marks, per-stage occlusion fade, character key/fill/rim rig, dusk sun raised to 15 deg), shotlist.json (72 rows -> stage + mark, 13 flagged). Owner has NOT approved any mark yet.
+- Farm: 86/94 frames rendered (8 KNOTS frames: k_lumpy / k_open not in the scene at t 25). Gates: 1/94 pass (SIS-09). Sheets: review/sea-rope/marks-<STAGE>.png.
+- Seen: (1) story frames still too dark, luma 0.10-0.30 (the rig does not lift ship-shadow decks enough); faces in CUs read well. (2) CLOSE marks crop to the head only; GROUP marks solve 35-120 studs out, so people are specks (camDist 6-20 not enforced in the solver). (3) DECK actor marks land on wrong levels (Knotmaster below deck y 5.9, KID02 on the poop deck); several DECK cams sit inside hull/cabin walls. (4) Spectacle anchors are behind the camera or occluded (anchor 0 %). (5) UNDER/WHIRL kit views have no cast anchor by design; WHI-05 is a deck texture.
+- NEXT STEP: fix seastage (actor marks on the deck level of the mark, solver distance clamp for GROUP/CLOSE framing, anchor placed in front of drone cams, knot times per knot, stronger rig or exposure on story marks), re-run stagemarks, then the owner approves 6 marks per stage.
