@@ -340,12 +340,12 @@
     "strongShare": 0.0069
    },
    "top_other": [
-    "CREW02",
+    "CREW08",
     {
-     "pixels": 225977,
-     "p98": 0.551,
-     "mean": 0.081,
-     "strongShare": 0.0924
+     "pixels": 229252,
+     "p98": 0.569,
+     "mean": 0.082,
+     "strongShare": 0.0718
     }
    ],
    "note": "REPORT: the owner decides if it fails"
@@ -772,7 +772,7 @@
     "CREW02": "knitcap",
     "CREW03": "hair",
     "CREW04": "knitcap",
-    "CREW05": "knitcap",
+    "CREW05": "sailorcap",
     "CREW06": "sailorcap",
     "CREW07": "hair",
     "CREW08": "sailorcap",
@@ -785,10 +785,10 @@
     "heads": {
      "bandana": 1,
      "headscarf": 0,
-     "knitcap": 3,
+     "knitcap": 2,
      "sailorcap": 6,
      "tiedcloth": 0,
-     "hair": 18,
+     "hair": 17,
      "plainhat": 0
     },
     "tops": {
@@ -796,7 +796,7 @@
      "striped": 8,
      "work": 22
     },
-    "rejected": 109
+    "rejected": 111
    },
    "distinct": 12,
    "plain_hats": 0,
@@ -849,18 +849,18 @@
     "18866762219 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "18573684019 Accessory (pattern): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "18684047005 Accessory (defaultAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
+    "102651733144556 Accessory (headband): bright yellow 49% (owner: no bright yellow)",
     "17233778914 Accessory (beanie with goggles: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): beanie with goggles",
     "492859611 AcornCap: owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
-    "15898302944 Accessory (Handle): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "101392157859800 Accessory (defaultAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "79055365070199 Accessory (MeshPartAccessory): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
-    "14414022336 Basic Knit Cat Beanie: owner exclusion by name (goggles / cat ears / modern cap / logo / neon)",
     "127480470528213 Accessory (Meshes/\u738b\u51a0\u6bdb\u5462\u5e3dAccesso: owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "109426935515004 Accessory (Wool HeadscarfAcces: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): headscarf that renders as a beard shape under the face (misfit)",
     "101634405481984 Accessory (<3_hat): owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "121287962883341 Accessory (Meshes/beanie4Acces: excluded: CAST-5 lineup-c (owner: no logos / goggles): loud patterned logo beanie",
     "14218728596 ISTJ Chn Hat And Hair: owner: heads are bandanas / headscarves / knit caps / a sailor cap / bare natural hair (no modern or plain caps)",
     "116345044522556 Accessory (Marine_Hat_Blue.001: neon / anime colour 32% (owner: natural hair only)",
+    "18238547576 Accessory (hair): excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): neon purple anime hair",
     "11524781811 Work shirt: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): beige button-down shirt",
     "11322415950 work shirt: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): white button-down dress shirt",
     "17636986879 Work shirt: excluded: CAST-4 lineup-c (owner 2026-12-09: deckhands, not office workers): white shirt with a tie",
