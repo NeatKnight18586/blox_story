@@ -39,6 +39,8 @@ for row in HS['rows']:
     vs = []
     for v in row['variants']:
         t = TILE.get(v['id'], {}); f = png(v['id']); g = t.get('gate') or {}; fails = []
+        if not t: fails.append('not in the driver report (a frame on disk alone is never a pass)')
+        elif not g: fails.append('no gates in the driver report')
         if not f or t.get('error') or t.get('skipped'): fails.append('not rendered: ' + str(t.get('error') or t.get('skipped') or 'frame missing')[:200])
         fails += [k for k, x in g.items() if isinstance(x, dict) and x.get('pass') is False]
         strip = None
@@ -48,6 +50,7 @@ for row in HS['rows']:
                 s = (STRIP.get(v['id']) or {}).get(u) or {}; sf = png('%s_m%d' % (v['id'], k)); sg = s.get('gate') or {}
                 sl = look(sf) if sf else None; bad = [n for n, x in sg.items() if isinstance(x, dict) and x.get('pass') is False]
                 if not sf: bad.append('not rendered')
+                elif not sg: bad.append('no gates in the driver report')
                 strip.append({'u': u, 'file': sf, 'gate': sg, 'fails': bad, 'look': sl, 'cam': s.get('cam'), 'fov': s.get('fov')}); fails += ['strip u=%s: %s' % (u, b) for b in bad]
         mt = match(f, A.match) if v['id'] == 'R1a' else None
         if mt is not None and not mt['pass']: fails.append('MATCH vs HOOK-WORLD-3 R1a: ' + str(mt.get('maxDiff', mt.get('why'))))
