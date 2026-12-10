@@ -12,7 +12,18 @@
    "span": 2.2,
    "face": "scared"
   },
-  "reference": null,
+  "reference": {
+   "unoccluded": 0.803,
+   "unoccludedWithTorso": 0.777,
+   "offLensDeg": 3,
+   "coverage": 0.141,
+   "spread": [
+    0.799,
+    0.813
+   ],
+   "run": "48617915370 (HOOK PREVIS 3 farm, tile FREF)",
+   "line": 0.753
+  },
   "margin": 0.05,
   "drift": 0.02,
   "offLensMax": 75

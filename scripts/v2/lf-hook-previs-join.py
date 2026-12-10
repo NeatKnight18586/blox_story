@@ -133,7 +133,7 @@ def num(r):
     if 'vis' in g: s.append('cov %.2f un %.2f' % (g['vis']['coverage'], g['vis']['unoccluded']))
     if 'hero' in g: s.append('hero H %.2f' % g['hero']['screenH'])
     if 'face' in g: s.append('face %s off %s un %s/%s' % ('ok' if g['face'].get('pass') else 'NO', g['face'].get('offLensDeg'), g['face'].get('unoccluded'), g['face'].get('unoccludedWithTorso')))
-    if 'face' in g and g['face'].get('line') is not None: s[-1] = 'face %s un %s >= %s (ref %s-%s) off %s' % ('ok' if g['face'].get('pass') else 'NO', g['face'].get('unoccluded'), g['face'].get('line'), g['face'].get('reference'), g['face'].get('margin'), g['face'].get('offLensDeg'))
+    if 'face' in g and g['face'].get('line') is not None: s[-1] = 'face %s %s>=%s off%s' % ('ok' if g['face'].get('pass') else 'NO', g['face'].get('unoccluded'), g['face'].get('line'), g['face'].get('offLensDeg'))   # (ref + margin on the FREF tile)
     if 'armBark' in g: s.append('arm-bark min %s %s' % (g['armBark'].get('armsMin'), 'ok' if g['armBark'].get('pass') else 'NO'))
     if 'groundColour' in g: s.append('ground F %s (>= %s) %s' % (g['groundColour'].get('F'), g['groundColour'].get('min'), 'ok' if g['groundColour'].get('pass') else 'NO'))
     if 'gap' in g: s.append('gap %s decks %s' % (g['gap'].get('decks'), 'ok' if g['gap'].get('pass') else 'NO'))
