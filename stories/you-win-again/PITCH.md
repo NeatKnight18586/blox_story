@@ -7,7 +7,7 @@
 - Big sister = MAE. Hero = the red-bear-beanie recurring lead (only recurring cast member).
 - World = a Greek-mythology town: marble agora + an amphitheatre for Blink Day. Gods kept to two: ZEUS (host, comic rule-maker, comforting lie) + HERMES (announces the pick). Everyone else = townsfolk in tunics.
 - Characters/sets from the Roblox Creator Store / catalog where clean; every god model passes an IP screen (no Percy Jackson, God of War, Hades game, Disney Hercules, Epic musical look-alikes). Medusa's myth origin is never referenced (not family-safe).
-- Pending Mark: loophole (L1/L2/L3), echo (E1/E2/E3), approval of this card, the catalog candidate sheet.
+- 2026-12-10: loophole = L1, echo = E1, Medusa hair = G2 (GREEK-3 MED2 at 2.5x), Mae = M-A (sky blue), Mom = Mom-A, pet = G292 (blinks via eye decals), Hermes/Perseus/Cyclops/Hydra cut. Theatre set approved (GREEK-4). SCRIPT APPROVED (script.txt). Picture lock v1 = PICTURE_LOCK.md. Next: Mark voices at 1.20x; GREEK-5 builds the AG + HO sets.
 
 ## Hook (0–10 s)
 - Frame 0: Blink Day, YEARS AGO. Amphitheatre; Medusa on stage facing one small kid; hundreds staring from the stone tiers; Zeus with a scroll; her garden of small marble statues behind the stage; in the crowd a little girl covers her eyes. Rewind bait: the small kid wears a red beanie.

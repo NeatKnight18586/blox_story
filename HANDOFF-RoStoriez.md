@@ -62,6 +62,9 @@ Written 2026-12-09 by the pirate-episode chat session. Read this whole file firs
 - Mark locked: Medusa replaces the Eye (forgotten-brother twist kept), her pet = a tiny snake with eyelids, sister = Mae, Greek-myth town (agora + amphitheatre), gods = Zeus + Hermes only, IP screen on every god model.
 - Next: GREEK-1 catalog discovery phase (Claude Code, Sonnet) → numbered candidate sheet with asset links; Mark picks the loophole + echo and approves the card; then the script.
 
+## 5c. Update 2026-12-10
+- Script approved (stories/you-win-again/script.txt), picture lock v1 (PICTURE_LOCK.md), cast + theatre approved; see PITCH.md "Locked by Mark". Next: voice at 1.20x, GREEK-5 sets (agora + house), then HOOK previs.
+
 ## 6. The next step
 OWNER DECISION (2026-12-09): the episode is seed #1, "YOU WIN AGAIN" (staring contest × Sixth-Sense reveal). It is LOCKED. Do not re-pitch other seeds, do not ask which idea; start building it at once:
 1. Run the originality web check on the rule (staring contest + "forgets you"); if a close copy exists, change the details, not the core.
