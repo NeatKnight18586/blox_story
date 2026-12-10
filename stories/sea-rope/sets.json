@@ -426,7 +426,7 @@
      0.42,
      0.55
     ],
-    "face": "both eyes and the mouth fully visible (a hat or hair may cover the brow / forehead); parts/seagate.js featuresVisible",
+    "face": 1.0,
     "body": 0.85,
     "clear": 2,
     "medHead": [
@@ -449,7 +449,8 @@
     "match": {
      "note": "safety nets only: camera >= 2 studs from geometry, every face in frame fully visible, frame luma 0.42-0.55; the head / eye-line numbers are shown against the targets, not gated"
     },
-    "exposureTrimStops": 0.5
+    "exposureTrimStops": 0.5,
+    "faceRule": "both eyes and the mouth fully visible (a hat or hair may cover the brow / forehead); parts/seagate.js featuresVisible"
    },
    "z0": 17.6,
    "lift": 0.12,

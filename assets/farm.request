@@ -1,2 +1,2 @@
 cast deckset force
-# DECKSET FIXES + DRESSED A: face gate = eyes + mouth, per-shot exposure trim (+-0.5 stop), dressed set; 10 frames: A A2 (undressed, golden CANDIDATES, not saved), Ad A2d (same cameras WITH the dressing), B C D E D2 E2. 10 shards, one frame each. No golden saved / lock / rebaseline, STYLE_LOCK untouched.
+# DECKSET FIXES + DRESSED A (rerun: the join crashed on a string in gates.face, fixed): face gate = eyes + mouth, per-shot exposure trim (+-0.5 stop), dressed set; 10 frames: A A2 (undressed, golden CANDIDATES, not saved), Ad A2d (same cameras WITH the dressing), B C D E D2 E2. No golden saved / lock / rebaseline, STYLE_LOCK untouched.
