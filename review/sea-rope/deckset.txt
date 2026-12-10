@@ -1,4 +1,15 @@
 frames joined: 8 of 8
+1 DS-01   FAIL luma 0.473 camera 0.48 studs from geometry < 2 | SISTER face 80% visible < 100% | SISTER body 67% unoccluded < 85% | KNOTMASTER face 54% visible < 100% | KNOTMASTER body 11% unoccluded < 85%
+2 DS-02   FAIL luma 0.444 camera 0.35 studs from geometry < 2 | HERO face 23% visible < 100% | HERO body 41% unoccluded < 85% | SISTER face 94% visible < 100% | SISTER body 71% unoccluded < 85% | KNOTMASTER face 63% visible < 100% | KNOTMASTER body 17% unoccluded < 85%
+3 DS-03   FAIL luma 0.586 luma 0.59 outside 0.42-0.55 | HERO face 94% visible < 100%
+4 DS-04   FAIL luma 0.573 luma 0.57 outside 0.42-0.55 | camera 1 studs from geometry < 2 | HERO face 97% visible < 100%
+5 DS-05   FAIL luma 0.227 luma 0.23 outside 0.42-0.55 | HERO face luma 0.13 outside 0.30-0.85 | HERO face 0% visible < 100% | HERO body 7% unoccluded < 85% | SISTER face luma 0.27 outside 0.30-0.85 | SISTER face 0% visible < 100% | SISTER body 0% unoccluded < 85% | KNOTMASTER face 26% visible < 100% | KNOTMASTER body 10% uno
+6 DS-06   FAIL luma 0.31 luma 0.31 outside 0.42-0.55 | HERO face luma 0.16 outside 0.30-0.85 | HERO face 11% visible < 100% | HERO body 13% unoccluded < 85% | SISTER face luma 0.10 outside 0.30-0.85 | SISTER face 0% visible < 100% | SISTER body 1% unoccluded < 85% | KNOTMASTER face 89% visible < 100% | KNOTMASTER body 21% u
+7 DS-07   FAIL luma 0.432 camera 0.48 studs from geometry < 2 | SISTER face 80% visible < 100% | SISTER body 67% unoccluded < 85% | KNOTMASTER face 54% visible < 100% | KNOTMASTER body 11% unoccluded < 85%
+8 SPI-01  FAIL luma 0.367 luma 0.37 outside 0.42-0.55
+unmet set needs: none
+set fails: none
+rendered all True
 # tests 37
 # suites 0
 # pass 37
@@ -6,6 +17,6 @@ frames joined: 8 of 8
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 280.429191
+# duration_ms 150.912093
 golden shots: none approved yet, nothing to compare
 PASS no Roblox files tracked (D6)
