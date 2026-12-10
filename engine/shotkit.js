@@ -17,7 +17,7 @@
 //   STAGGERED in depth (front / middle / back: >= 2 distinct depth bands along the view axis, spread >= GROUP_RULE.depth studs). groupRule(m) is the pure verdict; parts/seashot.js measures m.
 // SCALE RULES (sequenceRules): story beats: every character >= 1/6 of the frame height; spectacle beats: epic, WITH a readable foreground anchor >= 1/6; never two
 //   consecutive shots of the same size class (XW topdown · W drone · M group · CU close · ECU detail).
-import {project, basis} from './cine.js';
+import {project, basis, aimAt} from './cine.js';
 
 const D = Math.PI / 180, add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], scl = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], len = a => Math.hypot(a[0], a[1], a[2]), norm = a => scl(a, 1 / (len(a) || 1)), clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -107,6 +107,23 @@ export function anchorFrame(anchor, boxes, {dir, fov, aspect = 9 / 16, fill = .8
   return {position: P, target: T, fov: f, dist: len(sub(T, P))};
 }
 
+// LOOK-UP ANCHOR FRAMING (opt-in `framing.lookUp: {anchorX, subjectX, horizonY, camH}` on an anchored shot; HOOK-WORLD-2, owner 2026-12-10 "the five scale rules"):
+// a FIXED lens (the fov is never widened: the colossal subject is NOT fitted, it leaves the frame at the top), the camera LOW (camH studs above the anchor's feet)
+// behind / beside the anchor, looking UP. Solved (pure, a 1-D search on the swing round the anchor + aimAt): the anchor is `anchorH` of the frame height at screen
+// x `anchorX`; the spectacle's foot (the centre of its box at its lowest y) at screen x `subjectX`; the horizon at screen y `horizonY` (NDC, < 0 = below the centre).
+export function lookUpFrame(anchor, spec, {fov, aspect = 9 / 16, anchorH = .3, anchorX = -.45, subjectX = .15, horizonY = -.55, camH = 2} = {}) {
+  const ac = boxCentre(anchor), H = anchor.max[1] - anchor.min[1], sc = boxCentre(spec), S = [sc[0], spec.min[1], sc[2]], back = norm([ac[0] - S[0], 0, ac[2] - S[2]]);
+  const pose = (swing, dh) => { const c = Math.cos(swing * D), s = Math.sin(swing * D), b = [back[0] * c + back[2] * s, 0, -back[0] * s + back[2] * c];
+    const P = [ac[0] + b[0] * dh, anchor.min[1] + camH, ac[2] + b[2] * dh], h = norm([S[0] - P[0], 0, S[2] - P[2]]), far = add(P, scl(h, 1e5));
+    return {position: P, target: aimAt(P, far, subjectX, horizonY, fov, aspect), fov}; };
+  const fit = swing => { let dh = H / (2 * Math.tan(fov * D / 2) * anchorH); for (let k = 0; k < 5; k++) { const hf = heightFrac(pose(swing, dh), anchor, aspect); if (!(hf > 0)) break; dh *= hf / anchorH; } return dh; };
+  let best = null;
+  for (let sw = -70; sw <= 70; sw += 1) { const dh = fit(sw), p = pose(sw, dh), q = project(p, ac, aspect); if (!(q.z > 0)) continue; const e = Math.abs(q.x - anchorX); if (!best || e < best.e) best = {e, sw, dh}; }
+  if (!best) return null;
+  for (let sw = best.sw - 1; sw <= best.sw + 1; sw += .05) { const dh = fit(sw), q = project(pose(sw, dh), ac, aspect); const e = Math.abs(q.x - anchorX); if (e < best.e) best = {e, sw, dh}; }
+  const p = pose(best.sw, best.dh); return {...p, dist: len(sub(p.target, p.position)), swing: +best.sw.toFixed(2), standOff: +best.dh.toFixed(2), anchorH: +heightFrac(p, anchor, aspect).toFixed(3), anchorErr: +best.e.toFixed(3)};
+}
+
 // DEOCCLUDER: slide the camera along its view ray (forward first) until ctx.test(pose) reports nothing blocked and clearance >= clear for EVERY pose of the move;
 // the fov is refitted at each slide so the group stays in frame. Returns {slide, ok, tried, poses} (ok false = REPORTED, never hidden).
 export function deocclude(poseAt, ctx, {step = DEOCC.step, maxForward = DEOCC.maxForward, maxBack = DEOCC.maxBack, clear = DEOCC.clear, samples = [0, .5, 1], refit = null} = {}) {
@@ -137,13 +154,15 @@ export function solveShot(shot, subjects, ctx = {}) {
   if (shot.anchor && !anchor) return {ok: false, why: 'anchor not found: ' + shot.anchor, missing: [shot.anchor]};
   const ref = shot.angle?.ref ? boxCentre(subjects.find(s => s.name === shot.angle.ref)?.box ?? boxes[0]) : null;   // optional: yaw relative to the direction ref → group (e.g. "from the hero's side")
   let y = yaw; if (ref) { const c = boxCentre(unionBox(boxes)); y += Math.atan2(ref[0] - c[0], ref[2] - c[2]) / D; }
-  const base = anchor ? anchorFrame(partBox(anchor.box, 'all', anchor.kind), boxes, {dir: {yaw, el}, fov, aspect, fill, anchorH: shot.framing?.anchorH ?? ty.anchorH ?? .2, fovMax: ty.fovMax ?? 80})
-    : groupFrame(boxes, {dir: viewDir(y, el), fov, aspect, fill});
+  const LU = anchor && shot.framing?.lookUp ? lookUpFrame(partBox(anchor.box, 'all', anchor.kind), unionBox(boxes), {fov, aspect, anchorH: shot.framing?.anchorH ?? ty.anchorH ?? .2, ...shot.framing.lookUp}) : null;
+  if (anchor && shot.framing?.lookUp && !LU) return {ok: false, why: 'lookUp: no swing puts the anchor in front of the lens'};
+  const base = LU ?? (anchor ? anchorFrame(partBox(anchor.box, 'all', anchor.kind), boxes, {dir: {yaw, el}, fov, aspect, fill, anchorH: shot.framing?.anchorH ?? ty.anchorH ?? .2, fovMax: ty.fovMax ?? 80})
+    : groupFrame(boxes, {dir: viewDir(y, el), fov, aspect, fill}));
   const allPts = [...boxes.flatMap(corners), ...(anchor ? corners(anchor.box) : [])];
-  const poseAt = (u, sl) => movePose(base, shot.move, smooth(u), sl), refit = p => Math.max(base.fov, fitFov(allPts, p.position, p.target, aspect, fill, [base.fov, anchor ? (ty.fovMax ?? 80) : Math.min(90, base.fov * 1.6)]));
+  const poseAt = (u, sl) => movePose(base, shot.move, smooth(u), sl), refit = LU ? () => base.fov : p => Math.max(base.fov, fitFov(allPts, p.position, p.target, aspect, fill, [base.fov, anchor ? (ty.fovMax ?? 80) : Math.min(90, base.fov * 1.6)]));
   const dz = ctx.test ? deocclude(poseAt, ctx, {refit, ...(ctx.deocc ?? {})}) : {slide: 0, ok: true, tried: [], poses: []};
   const dur = shot.dur ?? 3, sample = lt => { const p = poseAt(clamp(lt / dur, 0, 1), dz.slide); return {...p, fov: refit(p)}; };
-  return {ok: dz.ok, why: dz.ok ? null : 'deoccluder: no slide along the view ray clears every subject with ' + DEOCC.clear + ' studs (tried ' + dz.tried.length + ')', base, slide: dz.slide, tried: dz.tried, sample, size: ty.size, type: shot.type, anchor: shot.anchor ?? null};
+  return {ok: dz.ok, why: dz.ok ? null : 'deoccluder: no slide along the view ray clears every subject with ' + DEOCC.clear + ' studs (tried ' + dz.tried.length + ')', base, lookUp: LU ? {swing: LU.swing, standOff: LU.standOff, anchorH: LU.anchorH, anchorErr: LU.anchorErr} : null, slide: dz.slide, tried: dz.tried, sample, size: ty.size, type: shot.type, anchor: shot.anchor ?? null};
 }
 // SCALE RULES over a picked sequence: [{row, size, beat, chars: [heightFrac], anchorH}] → {pass, fails}
 export function sequenceRules(seq) {

@@ -29,6 +29,10 @@ export const STALK = {
     {name: 'last',  s: .92, r: 120, tint: '#fbfbfa'},
   ],
   cloud: {layers: 3, thick: 8, puffs: 90, puffR: [5, 11], opacity: .92},
+  // HOOK-WORLD-2 DECKS (opt-in `createStalk(T, {clouds: 'decks'})`, parts/cloudvol.js deckTier; owner scale rule 4): per tier a WIDE THIN deck: a = half-width to each
+  // side, front / back = reach from the axis toward / away from the deck axis (setDeckAxis: this world turns `back` away from the Roots' ladder-wide side), each
+  // higher deck smaller; clear sky between the tiers from the ladder wide (front kept short so a lower deck's near rim stays under the next deck's far rim).
+  decks: {mist: {a: 760, front: 165, back: 470, H: 36}, rain: {a: 640, front: 150, back: 420, H: 32}, white: {a: 540, front: 130, back: 300, H: 30}, gold: {a: 440, front: 115, back: 250, H: 28}, last: {a: 340, front: 95, back: 200, H: 26}},
   // RIG-3 SOFT CLOUD TIERS (opt-in `createStalk(T, {clouds: 'soft'})`, default with the tangle): each tier = layered soft billboards (fbm puff alpha, lit top / shaded
   // bottom baked in the sprite, + a per-puff sun term from the ONE sun: sun side bright, far side cool grey), normals = world up so the deck RECEIVES the sun's
   // shadows (the giant's shadow), never casts; turned to the camera + sorted back to front each frame (`updateClouds(camera, sunDir)`). Ring from just outside the
@@ -345,7 +349,7 @@ export function createStalk(T, {arm, patch = m => m, bark, opts = {}, braid = fa
     for (let yy = 0; yy < S; yy++) for (let xx = 0; xx < S; xx++) { const u = xx / S * 2 - 1, v = yy / S * 2 - 1, r = Math.hypot(u, v); let n = 0, a = .5, f = 4; for (let o = 0; o < 5; o++) { n += a * vn(u * f + 9, v * f + 3); a *= .5; f *= 2; }
       const edge = 1 - clamp((r - .55 - .3 * (n - .5)) / .3), al = clamp(edge * (.55 + .7 * n)), i = (yy * S + xx) * 4, gv = Math.round(al * 255); im.data.set([gv, gv, gv, 255], i); }
     x.putImageData(im, 0, 0); return new T.CanvasTexture(c); })();
-  const SOFT = clouds === 'soft' || (clouds == null && !!TG), VOL = clouds === 'volume';   // HOOK-WORLD: 'volume' = parts/cloudvol.js (one soft ray-marched layer per tier, opt-in)
+  const SOFT = clouds === 'soft' || (clouds == null && !!TG), DECKS = clouds === 'decks', VOL = clouds === 'volume' || DECKS;   // HOOK-WORLD-2: 'decks' = wide thin layers (cloudvol deckTier)   // HOOK-WORLD: 'volume' = parts/cloudvol.js (one soft ray-marched layer per tier, opt-in)
   const C = STALK.cloud, tierGroups = VOL ? volTiers() : SOFT ? softTiers() : STALK.tiers.map((q, ti) => { const tg = new T.Group(); tg.name = 'tier-' + q.name;
     const mat = patch(new T.MeshStandardMaterial({color: q.tint, roughness: 1, metalness: 0, transparent: true, alphaMap: cloudTex, opacity: C.opacity, depthWrite: false, side: T.DoubleSide, envMapIntensity: 1.1}));
     for (let l = 0; l < C.layers; l++) { const d = new T.Mesh(new T.CircleGeometry(q.r * (1 - l * .12), 96).rotateX(-Math.PI / 2), mat); d.position.y = (l - (C.layers - 1) / 2) * C.thick; d.rotation.y = l * 1.7; d.renderOrder = 3; tg.add(d); }
@@ -355,7 +359,8 @@ export function createStalk(T, {arm, patch = m => m, bark, opts = {}, braid = fa
       m4.compose(new T.Vector3(Math.cos(a) * rr, (rnd() - .4) * C.thick, Math.sin(a) * rr), new T.Quaternion(), new T.Vector3(R * 1.3, R * .45, R)); puffs.setMatrixAt(k, m4); }
     puffs.frustumCulled = false; tg.add(puffs); group.add(tg); return tg; });
   function volTiers() { const CV = cloudVol.CLOUDVOL; return STALK.tiers.map((q, ti) => { const tg = new T.Group(); tg.name = 'tier-' + q.name;
-      const v = cloudVol.cloudTier(T, {rIn: radiusAt(spec, q.s) * .62, R1: q.r * CV.rK, H: CV.H, seed: 3 + ti * 11, tint: new T.Color(q.tint).lerp(new T.Color('#ffffff'), .75)});
+      const v = DECKS ? cloudVol.deckTier(T, {rIn: radiusAt(spec, q.s) * .62, ...STALK.decks[q.name], seed: 3 + ti * 11, tint: new T.Color(q.tint).lerp(new T.Color('#ffffff'), .75)})
+        : cloudVol.cloudTier(T, {rIn: radiusAt(spec, q.s) * .62, R1: q.r * CV.rK, H: CV.H, seed: 3 + ti * 11, tint: new T.Color(q.tint).lerp(new T.Color('#ffffff'), .75)});
       v.mesh.name = 'cloudvol-' + q.name; tg.add(v.mesh); tg.userData.vol = v.params; group.add(tg); return tg; }); }
   function softTiers() { const SC = STALK.softCloud, S = SC.tex, cvs = document.createElement('canvas'); cvs.width = cvs.height = S; const x = cvs.getContext('2d'), im = x.createImageData(S, S);
     const hash = (i, j) => { const h = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return h - Math.floor(h); }, vn = (u, v) => { const i = Math.floor(u), j = Math.floor(v), fu = u - i, fv = v - j, q = t => t * t * (3 - 2 * t);
@@ -430,5 +435,5 @@ export function createStalk(T, {arm, patch = m => m, bark, opts = {}, braid = fa
     const tf = tierFrames(F); tf.forEach((q, i) => { tierGroups[i].position.set(...q.c); tierGroups[i].quaternion.setFromUnitVectors(_y, new T.Vector3(...q.normal)); });
     return {F, tiers: tf, leaves: placed, vine: vp, stems: TG ? tposed : stemPts};
   }
-  return {group, spec, vspec, set, stalk, leaves, tiers: tierGroups, layout, stems: TG ? tangleDefs : stems, stemMeshes, core, braid: !!braid, tangle: !!TG, tangleRest: TG ? tRest : null, updateClouds, softClouds: SOFT, volClouds: VOL, materials: {barkMat, vineMat, leafMat, coreMat, thinMat}, get vine() { return vine; }, get tendrils() { return tendrils; }};
+  return {group, spec, vspec, set, stalk, leaves, tiers: tierGroups, layout, stems: TG ? tangleDefs : stems, stemMeshes, core, braid: !!braid, tangle: !!TG, tangleRest: TG ? tRest : null, updateClouds, softClouds: SOFT, volClouds: VOL, deckClouds: DECKS, materials: {barkMat, vineMat, leafMat, coreMat, thinMat}, get vine() { return vine; }, get tendrils() { return tendrils; }};
 }

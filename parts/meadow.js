@@ -26,8 +26,8 @@ function bladeTexture(T, o) { const c = document.createElement('canvas'); c.widt
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; }
 const upNormals = (m, tag) => { m.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <beginnormal_vertex>', 'vec3 objectNormal = vec3(0.0, 1.0, 0.0);'); }; m.customProgramCacheKey = () => tag; return m; };
 
-export function createMeadow(T, {maps = null, seed = MEADOW.seed, o = MEADOW, look = null, clump = null, exclude = null} = {}) {
-  if (look === 'real') return createRealMeadow(T, {maps, seed, o: {...o, ...MEADOW_REAL}, clump, exclude});
+export function createMeadow(T, {maps = null, seed = MEADOW.seed, o = MEADOW, look = null, clump = null, exclude = null, real = null} = {}) {
+  if (look === 'real') return createRealMeadow(T, {maps, seed, o: {...o, ...MEADOW_REAL, ...(real ?? {})}, clump, exclude});   // real: opt-in overrides (HOOK-WORLD-2: triBudget)
   const group = new T.Group(); group.name = 'meadow'; const report = {seed, clumps: o.clumps};
   // the ground disc: CC0 maps repeated every `tile` studs + a seeded macro tint (vertex colours)
   const g = new T.CircleGeometry(o.radius, o.seg * 2, 0, Math.PI * 2); g.rotateX(-Math.PI / 2); const P = g.attributes.position, col = new Float32Array(P.count * 3), uv = g.attributes.uv, cs = o.macro.map(([c, k]) => [new T.Color(c), k]), tmp = new T.Color();
@@ -90,7 +90,7 @@ function createRealMeadow(T, {maps, seed, o, clump, exclude}) {
   function patch(center, r = 60, more = [], avoid = []) { const list = [{center, r, share: 1}, ...more], tot = list.reduce((a, p) => a + p.share, 0); let i = 0, tries = 0; const R = rng(seed + 7);
     for (const p of list) { const n = Math.floor(N * p.share / tot);
       for (let k = 0; k < n && tries < N * 6; tries++) { const a = R() * Math.PI * 2, d = p.r * Math.pow(R(), .8), x = p.center.x + Math.cos(a) * d, z = p.center.z + Math.sin(a) * d;
-        if ((exclude && exclude(x, z)) || avoid.some(a => Math.hypot(x - a.x, z - a.z) < a.r)) continue; const low = avoid.some(a => a.low && Math.hypot(x - a.x, z - a.z) < a.low), hh = (o.clumpH[0] + (o.clumpH[1] - o.clumpH[0]) * R()) / h0 * (low ? .4 : 1);   // short lawn right round the feet (avoid[].low)
+        if ((exclude && exclude(x, z)) || avoid.some(a => Math.hypot(x - a.x, z - a.z) < a.r)) continue; const low = avoid.find(a => a.low && Math.hypot(x - a.x, z - a.z) < a.low), hh = (o.clumpH[0] + (o.clumpH[1] - o.clumpH[0]) * R()) / h0 * (low ? low.lowK ?? .4 : 1) * (p.k ?? 1);   // lowK (opt-in): the lawn factor   // p.k (opt-in, HOOK-WORLD-2): bigger clumps in that patch   // short lawn right round the feet (avoid[].low)
         q.setFromAxisAngle(Y, R() * Math.PI * 2); sv.set(hh * (.8 + .5 * R()), hh, hh * (.8 + .5 * R())); pv.set(x, 0, z); im.setMatrixAt(i, m4.compose(pv, q, sv));
         const nn = macroNoise(x + 1e4, z - 3e3, o.macroScale); gc.setHSL(H[0] + H[1] * (nn - .5) + .02 * (R() - .5), H[2] + H[3] * R(), H[4] + H[5] * R()); im.setColorAt(i, gc); i++; k++; } }
     im.count = i; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; report.patch = {list: list.map(p => ({c: [+p.center.x.toFixed(1), +p.center.z.toFixed(1)], r: p.r})), instances: i}; }

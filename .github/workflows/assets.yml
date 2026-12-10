@@ -467,7 +467,7 @@ jobs:
       # W9 the RIG-3 T2 frame. V1 is a GUIDE. Request line: `hookworld`. Collect ALWAYS commits.
       - name: HOOK-WORLD sheet (W1-W9, look5, V1 guide, wide / town / K-CLOUD / white-out gates)
         id: hookworld
-        if: github.event_name == 'push' && contains(steps.req.outputs.line, 'hookworld') && !contains(steps.req.outputs.line, 'discover')
+        if: github.event_name == 'push' && contains(steps.req.outputs.line, 'hookworld') && !contains(steps.req.outputs.line, 'discover') && !contains(steps.req.outputs.line, 'hookworld2')
         env:
           ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
         run: |
@@ -482,12 +482,38 @@ jobs:
           node scripts/v2/hookworld.js --out renders/hookworld --json review/last-floor/hookworld-gates.json 2>&1 | tee review/last-floor/hookworld-log.txt
           python3 scripts/v2/hookworld-sheet.py --dir renders/hookworld --gates review/last-floor/hookworld-gates.json --before review/last-floor/rig3-tiles/T2.png --out review/last-floor/hookworld-sheet.png
       - name: HOOK-WORLD commit (always) - review images + gates, even on failure
-        if: always() && github.event_name == 'push' && contains(steps.req.outputs.line, 'hookworld') && !contains(steps.req.outputs.line, 'discover')
+        if: always() && github.event_name == 'push' && contains(steps.req.outputs.line, 'hookworld') && !contains(steps.req.outputs.line, 'discover') && !contains(steps.req.outputs.line, 'hookworld2')
         run: |
           git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           mkdir -p review/last-floor/hookworld-tiles; cp renders/hookworld/*.png review/last-floor/hookworld-tiles/ 2>/dev/null || true
           git add review/last-floor assets/LICENSES.md
           git diff --cached --quiet || { git commit -m "HOOK-WORLD: farm sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
+      # HOOK-WORLD-2 sheet (THE LAST FLOOR, the five scale rules): H1-H3 the row-1 LADDER WIDE v2 at fov 35/42/50 (shot kit look-up anchor framing, aerial haze,
+      # cloud decks, far horizon, town W1 beside the base), H4 = H2 without haze, H5 the row-3 rise under the Mist deck, H6 the feet CU on grass by the wet mud,
+      # H7 = HOOK-WORLD W1 (before). V1 is a GUIDE. Request line: `hookworld2`. Collect ALWAYS commits.
+      - name: HOOK-WORLD-2 sheet (H1-H7, look5 + aerial haze, top / haze / wide / town / K-CLOUD / under / white-out gates)
+        id: hookworld2
+        if: github.event_name == 'push' && contains(steps.req.outputs.line, 'hookworld2')
+        env:
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
+        run: |
+          mkdir -p review/last-floor
+          TSE="$RUNNER_TEMP/tse"; SHA=$(python3 -c "import json; print(json.load(open('data/roblox.json'))['tse']['commit'])")
+          git init -q "$TSE" && git -C "$TSE" fetch -q --depth 1 https://github.com/CocajolaOffical/town-story-engine "$SHA" && git -C "$TSE" checkout -q FETCH_HEAD
+          npm ci
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --verify --facepack --report renders/hookworld2-roblox.json | tail -3
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --towns --report renders/hookworld2-towns.json | tail -8
+          npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
+          pip install --break-system-packages pillow numpy opencv-python-headless >/dev/null 2>&1 || pip install pillow numpy opencv-python-headless
+          node scripts/v2/hookworld.js --set hw2 --out renders/hookworld2 --json review/last-floor/hookworld2-gates.json 2>&1 | tee review/last-floor/hookworld2-log.txt
+          python3 scripts/v2/hookworld2-sheet.py --dir renders/hookworld2 --gates review/last-floor/hookworld2-gates.json --before review/last-floor/hookworld-tiles/W1.png --out review/last-floor/hookworld2-sheet.png
+      - name: HOOK-WORLD-2 commit (always) - review images + gates, even on failure
+        if: always() && github.event_name == 'push' && contains(steps.req.outputs.line, 'hookworld2')
+        run: |
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
+          mkdir -p review/last-floor/hookworld2-tiles; cp renders/hookworld2/*.png review/last-floor/hookworld2-tiles/ 2>/dev/null || true
+          git add review/last-floor assets/LICENSES.md
+          git diff --cached --quiet || { git commit -m "HOOK-WORLD-2: farm sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: Realism spike (farm numbers + sheet)
         if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox') && !contains(steps.req.outputs.line, 'rig1') && !contains(steps.req.outputs.line, 'rig2') && !contains(steps.req.outputs.line, 'rig3') && !contains(steps.req.outputs.line, 'hookworld')) || inputs.measure
         run: |

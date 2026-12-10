@@ -27,7 +27,9 @@ export function measureTown(item) {
 }
 
 // dir = unit [x, z] from the stalk axis toward the camera. The town's longer side faces the camera; its near edge sits stalkR + gap from the axis.
-export function placeTown(m, {stalkR, dir, gap = TOWNKIT.gap, k = TOWNKIT.k} = {}) {
+// HOOK-WORLD-2 (opt-in `side`, deg): the town stands BESIDE the stalk's base, not in front of it: dir is turned by `side` round +y first (±90 = beside, as seen from dir).
+export function placeTown(m, {stalkR, dir, gap = TOWNKIT.gap, k = TOWNKIT.k, side = 0} = {}) {
+  if (side) { const c = Math.cos(side * Math.PI / 180), s = Math.sin(side * Math.PI / 180); dir = [dir[0] * c + dir[1] * s, -dir[0] * s + dir[1] * c]; }
   const longX = m.half[0] >= m.half[1], yawFace = Math.atan2(dir[0], dir[1]);   // turn the model so its local +z points at the camera
   const yaw = longX ? yawFace : yawFace + Math.PI / 2, depthHalf = (longX ? m.half[1] : m.half[0]) * k, d = stalkR + gap + depthHalf;
   return {at: [dir[0] * d, dir[1] * d], yaw, k, d, depthHalf, widthHalf: (longX ? m.half[0] : m.half[1]) * k};
