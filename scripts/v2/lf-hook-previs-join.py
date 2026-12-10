@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""scripts/v2/lf-hook-previs-join.py — HOOK PREVIS join (THE LAST FLOOR, PICTURE_LOCK rows 1-3; the sea-rope previs format: scripts/v2/hook-previs-join.py).
+Reads the driver report (scripts/v2/lf-hook-previs.js --json) + the frames (<dir>/<id>.png at the SYNC frame, <dir>/<id>_m0|1|2.png = the motion strip u 0 / .5 / 1),
+gates EVERY variant and writes:
+  review/last-floor/hook-previs.png (<= 1600 px): one band per picture-lock row: the variants a/b/c (sync frame) + the motion strip of every variant that moves,
+      labelled with row #, shot type, SYNC word, placeholder time, the gate dot (green PASS / red FAIL) and the numbers; tile ids only in corner badges (no labels on people)
+  review/last-floor/hook-previs.json: per variant the gates + numbers + lookmetrics (V1 = GUIDE), the strips, the R1a MATCH gate, the sequence rule, ok
+  review/last-floor/hookprevis.txt: PASS / FAIL lines per variant and per row (like sea-rope)
+VARIANT passes = rendered + every fixture gate (tile: vis / clear / kcloud / kit / white + row-1 hero / top / haze / lens, row-2 face / hero, row-3 townTiny / nearStalk / drop)
+  + every strip frame's gates (clearance, K-CLOUD, white-out, the hero's head in frame on rows 1-2) + (R1a) MATCH vs the HOOK-WORLD-3 farm tile (max channel diff <= 2/255).
+ROW passes = at least one variant passes and its size class differs from the previous row's (DRONE WIDE W, CLOSE CU).
+  python3 scripts/v2/lf-hook-previs-join.py --dir renders/lfhp --raw review/last-floor/hook-previs-raw.json --match review/last-floor/hookworld3-tiles/R1a.png --out review/last-floor
+"""
+import argparse, json, os, sys
+import cv2
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lookmetrics import metrics  # noqa: E402
+
+ap = argparse.ArgumentParser(); ap.add_argument('--dir', required=True); ap.add_argument('--raw', required=True); ap.add_argument('--shots', default='stories/last-floor/hook-shots.json')
+ap.add_argument('--match', default='review/last-floor/hookworld3-tiles/R1a.png'); ap.add_argument('--out', default='review/last-floor'); A = ap.parse_args(); os.makedirs(A.out, exist_ok=True)
+V1 = {'luma': (.38, .62), 'rms_contrast': (.17, .26), 'colourfulness': (28, 60)}
+HS = json.load(open(A.shots)); RAW = json.load(open(A.raw)); TILE = {t['id']: t for t in RAW['tiles']}; STRIP = {}
+for s in RAW['strips']: STRIP.setdefault(s['id'], {})[s['u']] = s
+SIZE = {'DRONE_WIDE': 'W', 'CLOSE': 'CU', 'GROUP': 'M', 'DETAIL': 'ECU', 'TOPDOWN': 'XW'}
+def png(k): p = os.path.join(A.dir, k + '.png'); return p if os.path.exists(p) else None
+def look(f):
+    m = metrics(cv2.imread(f)); L = {k: round(float(v), 3) for k, v in m.items()}; L['v1'] = {k: bool(lo <= m[k] <= hi) for k, (lo, hi) in V1.items()}; L['v1pass'] = all(L['v1'].values()); L['v1mode'] = 'guide'; return L
+def match(a, b):
+    if not a or not b or not os.path.exists(b): return {'pass': False, 'why': 'missing frame ' + str(b if a else a)}
+    x = np.asarray(Image.open(a).convert('RGB')).astype(int); y = np.asarray(Image.open(b).convert('RGB')).astype(int)
+    if x.shape != y.shape: return {'pass': False, 'why': 'size %s vs %s' % (x.shape, y.shape)}
+    d = np.abs(x - y); return {'against': b, 'maxDiff': int(d.max()), 'meanDiff': round(float(d.mean()), 4), 'over2': int((d > 2).sum()), 'pass': bool(d.max() <= 2)}
+OUT = {'plan': A.shots, 'pages': [{k: p.get(k) for k in ('rows', 'query', 'loadSeconds', 'fixtureErrors')} | {'aerial': (p.get('info') or {}).get('aerial'), 'farland': (p.get('info') or {}).get('farland'), 'leaf1': (p.get('info') or {}).get('leaf1'), 'hdri': (p.get('info') or {}).get('hdri')} for p in RAW['pages']],
+       'errors': RAW.get('errors', [])[:12], 'variants': {}, 'rows': []}
+lines, prev = [], None
+for row in HS['rows']:
+    vs = []
+    for v in row['variants']:
+        t = TILE.get(v['id'], {}); f = png(v['id']); g = t.get('gate') or {}; fails = []
+        if not f or t.get('error') or t.get('skipped'): fails.append('not rendered: ' + str(t.get('error') or t.get('skipped') or 'frame missing')[:200])
+        fails += [k for k, x in g.items() if isinstance(x, dict) and x.get('pass') is False]
+        strip = None
+        if v['move']['kind'] != 'static':
+            strip = []
+            for k, u in enumerate([0, .5, 1]):
+                s = (STRIP.get(v['id']) or {}).get(u) or {}; sf = png('%s_m%d' % (v['id'], k)); sg = s.get('gate') or {}
+                sl = look(sf) if sf else None; bad = [n for n, x in sg.items() if isinstance(x, dict) and x.get('pass') is False]
+                if not sf: bad.append('not rendered')
+                strip.append({'u': u, 'file': sf, 'gate': sg, 'fails': bad, 'look': sl, 'cam': s.get('cam'), 'fov': s.get('fov')}); fails += ['strip u=%s: %s' % (u, b) for b in bad]
+        mt = match(f, A.match) if v['id'] == 'R1a' else None
+        if mt is not None and not mt['pass']: fails.append('MATCH vs HOOK-WORLD-3 R1a: ' + str(mt.get('maxDiff', mt.get('why'))))
+        rec = {'row': row['row'], 'type': row['type'], 'size': SIZE[row['type']], 'move': v['move'], 'note': v['note'], 'u': t.get('u'), 'gate': g, 'extra': t.get('extra'), 'cam': t.get('cam'), 'fov': t.get('fov'),
+               'look': look(f) if f else None, 'strip': strip, 'match': mt, 'pass': not fails, 'fails': fails, 'seconds': t.get('seconds')}
+        OUT['variants'][v['id']] = rec; vs.append((v['id'], rec))
+        lines.append('%s %s row %d %s %s %s' % ('PASS' if rec['pass'] else 'FAIL', v['id'], row['row'], rec['size'], v['move']['kind'], '; '.join(fails)))
+    ok = [i for i, r in vs if r['pass']]; size = SIZE[row['type']]; why = []
+    if not ok: why.append('no variant passes')
+    if size == prev: why.append('same size %s as the previous row' % size)
+    OUT['rows'].append({'row': row['row'], 'type': row['type'], 'size': size, 'sync': row['sync'], 'vo': row['vo'], 'passing': ok, 'pass': not why, 'why': why}); prev = size
+    lines.append('%s ROW %d %s (%s) passing: %s %s' % ('PASS' if not why else 'FAIL', row['row'], row['type'], size, ','.join(ok) or '-', '; '.join(why)))
+OUT['ok'] = all(r['pass'] for r in OUT['rows']); lines.append('rows passing %d / %d; ok %s' % (sum(r['pass'] for r in OUT['rows']), len(OUT['rows']), OUT['ok']))
+json.dump(OUT, open(os.path.join(A.out, 'hook-previs.json'), 'w'), indent=1); open(os.path.join(A.out, 'hookprevis.txt'), 'w').write('\n'.join(lines) + '\n')
+# ---- the sheet: 1600 wide, one band per row: variants 200 x 356, strip frames 100 x 178 ------------------------------------------------------------------------
+try: F = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 14); FS = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 10)
+except Exception: F = FS = ImageFont.load_default()
+VW, VH, SW, SH, BH = 200, 356, 100, 178, 452
+S = Image.new('RGB', (1600, 34 + BH * len(HS['rows'])), (22, 22, 26)); d = ImageDraw.Draw(S)
+d.text((8, 8), 'THE LAST FLOOR - HOOK PREVIS rows 1-3: variants at the SYNC frame (large) + motion strips u 0/.5/1 (small). Dot: green = every gate PASS, red = FAIL. Times = PLACEHOLDER VO.', fill=(255, 255, 255), font=F)
+def put(f, x, y, w, h, badge, col):
+    if f: im = Image.open(f).convert('RGB'); im.thumbnail((w, h)); S.paste(im, (x + (w - im.width) // 2, y + (h - im.height) // 2))
+    else: d.rectangle([x, y, x + w, y + h], fill=(50, 50, 56)); d.text((x + 6, y + h // 2), 'NOT RENDERED', fill=(255, 90, 90), font=FS)
+    d.rectangle([x + 3, y + 3, x + 7 + 7 * len(badge), y + 17], fill=(0, 0, 0)); d.text((x + 5, y + 4), badge, fill=(255, 255, 255), font=FS)
+    if col: d.ellipse([x + w - 16, y + 4, x + w - 4, y + 16], fill=col)
+def num(r):
+    g, e = r['gate'], r.get('extra') or {}; s = []
+    if 'vis' in g: s.append('cov %.2f un %.2f' % (g['vis']['coverage'], g['vis']['unoccluded']))
+    if 'hero' in g: s.append('hero H %.2f' % g['hero']['screenH'])
+    if 'face' in g: s.append('face %s off %s' % ('ok' if g['face'].get('pass') else 'NO', g['face'].get('offLensDeg')))
+    if 'haze' in g and 'bottomRatio' in g['haze']: s.append('haze b%.2f t%.2f' % (g['haze']['bottomRatio'], g['haze']['topRatio']))
+    if 'townTiny' in g: s.append('town %.3f' % g['townTiny']['screenH'])
+    if 'nearStalk' in g: s.append('near %s' % g['nearStalk'].get('ratio'))
+    if 'drop' in g: s.append('drop %.2f' % g['drop']['throughGaps'])
+    if 'clear' in g: s.append('cl %s' % g['clear']['min'])
+    if r.get('match'): s.append('match %s' % r['match'].get('maxDiff'))
+    L = r.get('look')
+    if L: s.append('L%.2f C%.2f F%.0f' % (L['luma'], L['rms_contrast'], L['colourfulness']))
+    return s
+for bi, row in enumerate(HS['rows']):
+    y0 = 34 + bi * BH; RR = OUT['rows'][bi]
+    d.text((8, y0), 'ROW %d  %s  SYNC "%s"  VO %.1f-%.1f s (placeholder)  %s' % (row['row'], row['type'].replace('_', ' '), row['sync'], row['vo'][0], row['vo'][1], 'PASS' if RR['pass'] else 'FAIL: ' + '; '.join(RR['why'])),
+           fill=(120, 235, 140) if RR['pass'] else (255, 110, 110), font=F)
+    x = 8
+    for v in row['variants']:
+        r = OUT['variants'][v['id']]; put(png(v['id']), x, y0 + 20, VW, VH, v['id'] + ' ' + v['move']['kind'], (40, 200, 90) if r['pass'] else (220, 50, 40))
+        for i, l in enumerate(num(r)[:6]): d.text((x + 2, y0 + 22 + VH + i * 11), l, fill=(210, 210, 210), font=FS)
+        x += VW + 5
+    x += 6
+    for v in row['variants']:
+        r = OUT['variants'][v['id']]
+        if not r['strip']: continue
+        if x + 3 * SW > 1600: break
+        d.text((x, y0 + 20), '%s %s strip' % (v['id'], v['move']['kind']), fill=(200, 200, 200), font=FS)
+        for k, s in enumerate(r['strip']): put(s['file'], x + k * SW, y0 + 34, SW - 2, SH, 'u%s' % s['u'], (40, 200, 90) if not s['fails'] else (220, 50, 40))
+        x += 3 * SW + 4
+        if x + 3 * SW > 1600: x = 8 + 3 * (VW + 5) + 6; y0 += SH + 20   # wrap the strips to a second line under the first
+S.save(os.path.join(A.out, 'hook-previs.png')); print('\n'.join(lines)); print('sheet', S.size)

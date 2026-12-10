@@ -1,0 +1,35 @@
+// scripts/v2/lf-hook-previs.js — HOOK PREVIS (THE LAST FLOOR, PICTURE_LOCK rows 1–3; the plan stories/last-floor/hook-shots.json), modelled on the sea-rope
+// previs format (scripts/v2/hook-previs.js): every variant rendered THROUGH the HOOK-WORLD-3 page (engine/fixtures/lastfloor/hookworld.html?set=hp, the same
+// world, kits and gates) at its SYNC frame + a 3-frame MOTION STRIP (u = 0 / .5 / 1) for every variant that moves. Two page loads: rows 1–2 (haze lastfloor3 =
+// the approved R1a) and row 3 (&haze=lastfloor3c&land=1: the clear bubble round the high lens + the far land). Missing assets = FAIL naming the id (never faked).
+//   node scripts/v2/lf-hook-previs.js [--out renders/lfhp] [--json review/last-floor/hook-previs-raw.json] [--w 540 --h 960] [--only R1a,R3b]   (HW_DEV=1: local smoke)
+// then: python3 scripts/v2/lf-hook-previs-join.py (sheet review/last-floor/hook-previs.png, hook-previs.json, hookprevis.txt)
+import {writeFileSync, mkdirSync, readFileSync} from 'node:fs';
+import {launch} from './browser.js';
+import {startServer} from './server.js';
+const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
+const OUT = arg('--out', 'renders/lfhp'), JSON_OUT = arg('--json', 'review/last-floor/hook-previs-raw.json'), ONLY = arg('--only', null)?.split(','), W = +arg('--w', 540), H = +arg('--h', 960);
+const HS = JSON.parse(readFileSync('stories/last-floor/hook-shots.json', 'utf8')), TOWN = String(JSON.parse(readFileSync('data/roblox.json', 'utf8')).towns.filter(t => t.use)[0].id);
+mkdirSync(OUT, {recursive: true}); mkdirSync(JSON_OUT.replace(/\/[^/]+$/, ''), {recursive: true});
+const PAGES = [{rows: [1, 2], q: ''}, {rows: [3], q: '&haze=lastfloor3c&land=1'}];
+const server = await startServer(process.cwd()), browser = await launch(), rep = {plan: 'stories/last-floor/hook-shots.json', pages: [], tiles: [], strips: [], errors: []};
+try {
+  for (const PG of PAGES) { const ids = HS.rows.filter(r => PG.rows.includes(r.row)).flatMap(r => r.variants.map(v => ({id: v.id, moves: v.move.kind !== 'static'}))).filter(x => !ONLY || ONLY.includes(x.id)); if (!ids.length) continue;
+    const page = await browser.newPage({viewport: {width: 360, height: 640}}), perr = []; page.on('pageerror', e => perr.push(e.message)); page.on('console', m => { if (m.type() === 'error') perr.push(m.text()); });
+    page.on('response', r => r.status() >= 400 && perr.push(`${r.status()} ${r.url().replace(server.url, '')}`));
+    const t0 = Date.now(); await page.goto(`${server.url}/engine/fixtures/lastfloor/hookworld.html?set=hp&towns=${TOWN}&rows=${PG.rows.join(',')}${PG.q}${process.env.HW_DEV ? '&dev=1' : ''}`);
+    await page.waitForFunction(() => window.__hookworld?.ready || null, null, {timeout: 1500000}).catch(e => { console.error(perr.join('\n')); throw e; });
+    const P = {rows: PG.rows, query: PG.q, loadSeconds: (Date.now() - t0) / 1000, ...(await page.evaluate(() => ({info: window.__hookworld.info, fixtureErrors: window.__hookworld.errors, hp: window.__hookworld.hp})))};
+    rep.pages.push(P); console.log('page rows', PG.rows.join(','), 'info', JSON.stringify(P.info).slice(0, 600)); for (const e of P.fixtureErrors) console.log('FAIL asset:', e);
+    for (const {id, moves} of ids) {   // the variant at its SYNC frame (the order of the plan: R1a first, as in HOOK-WORLD-3), then its strip
+      const ts = Date.now(), r = await page.evaluate(([id, w, h]) => { try { return window.__hookworld.render(id, w, h); } catch (e) { return {id, error: e.message + ' ' + (e.stack ?? '').split('\n')[1]}; } }, [id, W, H]);
+      r.seconds = (Date.now() - ts) / 1000; if (r.png) { writeFileSync(`${OUT}/${id}.png`, Buffer.from(r.png.split(',')[1], 'base64')); delete r.png; }
+      rep.tiles.push(r); console.log(id, r.error ? 'ERROR ' + r.error : r.skipped ? 'SKIPPED ' + r.skipped : (r.gate.pass ? 'gate PASS ' : 'gate FAIL ') + JSON.stringify({gate: r.gate, extra: r.extra}).slice(0, 2500));
+      if (!moves) continue;
+      for (const [k, u] of [[0, 0], [1, .5], [2, 1]]) { const s = await page.evaluate(([id, w, h, u]) => { try { return window.__hookworld.renderStrip(id, w, h, u); } catch (e) { return {id, u, error: e.message}; } }, [id, W, H, u]);
+        if (s.png) { writeFileSync(`${OUT}/${id}_m${k}.png`, Buffer.from(s.png.split(',')[1], 'base64')); delete s.png; } rep.strips.push(s); console.log(` ${id} strip u=${u}`, s.error ?? (s.gate?.pass ? 'PASS' : 'FAIL ' + JSON.stringify(s.gate))); } }
+    rep.errors.push(...perr.slice(0, 20)); await page.close(); }
+} finally { await browser.close(); await server.close(); }
+rep.rendered = rep.tiles.filter(t => !t.error && !t.skipped).length; rep.gatesPass = rep.tiles.filter(t => t.gate?.pass).length;
+writeFileSync(JSON_OUT, JSON.stringify(rep, null, 1)); console.log('rendered', rep.rendered, 'of', rep.tiles.length, 'gates pass', rep.gatesPass, 'strip frames', rep.strips.filter(s => !s.error && !s.skipped).length);
+process.exit(rep.rendered ? 0 : 1);

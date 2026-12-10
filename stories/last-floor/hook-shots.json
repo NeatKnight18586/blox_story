@@ -1,0 +1,248 @@
+{
+ "episode": "last-floor",
+ "doc": "HOOK PREVIS plan (rows 1-3 = PICTURE_LOCK S1 HOOK). Per row: shot type, MUST SEE + SYNC word (PICTURE_LOCK v1 rows 1-3), PLACEHOLDER VO times (PREFLIGHT row table, 3.3 words/s + .25 s gaps; real cues after Mark records), the shot window (row VO start -> next row VO start), syncU = the shot-local fraction where the SYNC phrase's centre lands (word position in the line). Variants a/b/c; every move is a pure function of u (smoothstep). Rendered by engine/fixtures/lastfloor/hookworld.html?set=hp through scripts/v2/lf-hook-previs.js. Row-1/2 page: haze lastfloor3 (R1a); row-3 page: haze lastfloor3c + the far land (&land=1).",
+ "rows": [
+  {
+   "row": 1,
+   "type": "DRONE_WIDE",
+   "size": "W",
+   "beat": "spectacle",
+   "line": "In this town, how high you climb is who you are.",
+   "sync": "climb",
+   "vo": [
+    0.0,
+    3.3
+   ],
+   "shot": [
+    0.0,
+    3.6
+   ],
+   "syncWord": [
+    7,
+    1,
+    11
+   ],
+   "syncU": 0.54,
+   "page": "base",
+   "must": "WORM'S-EYE LADDER WIDE (v3): camera low at the grass near the stalk base, tilted steeply UP past the hero (big, lower foreground, face side readable); the stalk wide at the bottom, narrowing out of the top of the frame; the decks overhead from BELOW with sky gaps; the near stalk solid, haze only high up; W1 small at the base",
+   "variants": [
+    {
+     "id": "R1a",
+     "pitch": 30,
+     "fov": 60,
+     "move": {
+      "kind": "static"
+     },
+     "note": "= HOOK-WORLD-3 R1a exactly (owner-approved row-1 base; MATCH gate vs its farm tile)"
+    },
+    {
+     "id": "R1b",
+     "pitch": 30,
+     "fov": 60,
+     "move": {
+      "kind": "tilt",
+      "deg": 6
+     },
+     "note": "R1a + a slow tilt up along the stalk (6 deg over the shot, the lens fixed)"
+    },
+    {
+     "id": "R1c",
+     "pitch": 30,
+     "fov": 60,
+     "move": {
+      "kind": "push",
+      "studs": 4
+     },
+     "note": "R1a + a slow push in (4 studs along the view ray)"
+    }
+   ]
+  },
+  {
+   "row": 2,
+   "type": "CLOSE",
+   "size": "CU",
+   "beat": "story",
+   "line": "I've never made it past the first leaf.",
+   "sync": "first leaf",
+   "vo": [
+    3.6,
+    6.0
+   ],
+   "shot": [
+    3.6,
+    6.3
+   ],
+   "syncWord": [
+    7,
+    2,
+    8
+   ],
+   "syncU": 0.78,
+   "page": "base",
+   "must": "the hero hugging the stalk on the FIRST LEAF, barely off the ground (the ground visible below), eyes squeezed shut / scared",
+   "variants": [
+    {
+     "id": "R2a",
+     "headTurn": 85,
+     "yaw": 15,
+     "el": 18,
+     "fov": 30,
+     "fill": 0.9,
+     "face": "scared",
+     "move": {
+      "kind": "static"
+     },
+     "note": "CU from the face side (the cheek on the bark, the lens just outside the bark tangent), slightly above (static)"
+    },
+    {
+     "id": "R2b",
+     "headTurn": 85,
+     "yaw": 15,
+     "el": 18,
+     "fov": 30,
+     "fill": 0.9,
+     "face": "scared",
+     "move": {
+      "kind": "push",
+      "k": 0.1
+     },
+     "note": "R2a + a slow push in (10 % of the distance)"
+    },
+    {
+     "id": "R2c",
+     "headTurn": 85,
+     "yaw": 28,
+     "el": 30,
+     "fov": 30,
+     "fill": 0.9,
+     "face": "scared",
+     "move": {
+      "kind": "drift",
+      "k": 0.06
+     },
+     "note": "higher, more of the leaf and the ground below, a slow drift"
+    }
+   ]
+  },
+  {
+   "row": 3,
+   "type": "DRONE_WIDE",
+   "size": "W",
+   "beat": "spectacle",
+   "line": "Our beanstalk goes up through five clouds.",
+   "sync": "five clouds",
+   "vo": [
+    6.3,
+    8.4
+   ],
+   "shot": [
+    6.3,
+    8.6
+   ],
+   "syncWord": [
+    6,
+    2,
+    7
+   ],
+   "syncU": 0.78,
+   "page": "row3",
+   "must": "HIGH VIEW ACROSS (v3): the camera risen to Rain-tier height beside the stalk, looking across / slightly down; the stalk massive and SOLID in the foreground, the cloud decks around it, the landscape and W1 tiny and hazy far below; the drop reads through a gap in the decks below",
+   "variants": [
+    {
+     "id": "R3a",
+     "under": 25,
+     "sides": [
+      180,
+      150,
+      210,
+      120,
+      240,
+      90,
+      270
+     ],
+     "outs": [
+      0.5,
+      0.8,
+      1.0
+     ],
+     "pitches": [
+      -16,
+      -20,
+      -24
+     ],
+     "fov": 62,
+     "sx": -0.75,
+     "nearR": 300,
+     "move": {
+      "kind": "rise",
+      "studs": 16
+     },
+     "note": "25 studs under the Rain deck, a slow rise (16 studs)"
+    },
+    {
+     "id": "R3b",
+     "under": 25,
+     "sides": [
+      180,
+      150,
+      210,
+      120,
+      240,
+      90,
+      270
+     ],
+     "outs": [
+      0.5,
+      0.8,
+      1.0
+     ],
+     "pitches": [
+      -16,
+      -20,
+      -24
+     ],
+     "fov": 62,
+     "sx": -0.75,
+     "nearR": 300,
+     "move": {
+      "kind": "drift",
+      "studs": 30,
+      "dir": 1
+     },
+     "note": "25 studs under the Rain deck, a slow drift (30 studs sideways)"
+    },
+    {
+     "id": "R3c",
+     "under": 45,
+     "sides": [
+      180,
+      150,
+      210,
+      120,
+      240,
+      90,
+      270
+     ],
+     "outs": [
+      0.5,
+      0.8,
+      1.0
+     ],
+     "pitches": [
+      -22,
+      -26,
+      -30
+     ],
+     "fov": 70,
+     "sx": -0.7,
+     "nearR": 300,
+     "move": {
+      "kind": "rise",
+      "studs": 20
+     },
+     "note": "45 studs under the deck, steeper and wider (more drop), a slow rise (20 studs)"
+    }
+   ]
+  }
+ ]
+}
