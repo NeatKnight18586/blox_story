@@ -20,7 +20,7 @@ PASS crew_deckhands
 PASS crew_pirate_parts 
 PASS hook_cast 
 PASS captain_unique 
-  duration_ms: 0.667282
+  duration_ms: 0.573872
   type: 'test'
   ...
 1..28
@@ -31,6 +31,6 @@ PASS captain_unique
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1079.049998
+# duration_ms 880.555874
 PASS npm test
 PASS no Roblox files tracked (D6)
