@@ -79,5 +79,9 @@ test('giant v3b vest: small mesh islands (pockets, straps, rivets) are found and
   assert.equal(r.islands, 3); assert.equal(r.dropped, 2); assert.equal(r.droppedVerts, 8);
   assert.equal(r.mask[0], 0); assert.equal(r.mask[n], 1); assert.equal(r.mask[n + 7], 1);
   assert.equal(GIANT_V3B.outfit.v3b, true); assert.ok(GIANT_V3B.hair.groom.beardCards <= GIANT_V3B.hair.beardCards / 2.5 && GIANT_V3B.hair.groom.beardW >= 1.7 * GIANT_V3B.hair.beardW, 'fewer, bigger clumps');
-  assert.deepEqual(GIANT_V3B.fog, GIANT_V2.fog, 'RIG-3b fog = the RIG-2 density');
+  // RIG-3b (8f1852dd, T10): the fog DENSITY is back to RIG-2 (every field equal) and only its light factor is .36 (was .55):
+  // at .55 the RIG-2 fog read brighter than the farm sky (fog gate). The giant is locked at that value (GIANT_V3D), so it is pinned here.
+  const {light: l3b, ...dens3b} = GIANT_V3B.fog, {light: l2, ...dens2} = GIANT_V2.fog;
+  assert.deepEqual(dens3b, dens2, 'RIG-3b fog = the RIG-2 density');
+  assert.equal(l2, .55); assert.equal(l3b, .36, 'RIG-3b fog light factor .36 (fog never brighter than the sky)');
 });
