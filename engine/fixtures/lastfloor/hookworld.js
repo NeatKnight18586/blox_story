@@ -18,10 +18,11 @@ import {buildActor} from '../../actors.js';
 import {samplePose, applyPoseSample} from '../../poses.js';
 import {setFaceSet6, setDashBrows6, facePack6} from '../../../avatar-style/faces6.js';
 import {attachCandidateHead} from '../../cand5.js';
-import {solveShot, heightFrac} from '../../shotkit.js';
+import {solveShot, heightFrac, partBox} from '../../shotkit.js';
+import {project} from '../../cine.js';
 import {loadItem, robloxProp} from '../../roblox.js';
 import {createStalk, stalkJoints, stalkStill, STALK} from '../../../parts/beanstalk.js';
-import {CLOUDVOL, CLOUDDECK, cloudClearance, cloudEnvelope, setDeckAxis, setDeckAerial} from '../../../parts/cloudvol.js';
+import {CLOUDVOL, CLOUDDECK, cloudClearance, cloudEnvelope, setDeckAxis, setDeckAerial, deckSlab} from '../../../parts/cloudvol.js';
 import {installAerial} from '../../aerial.js';
 import {createHorizon} from '../../../parts/horizon.js';
 import {lookUpFrame} from '../../shotkit.js';
@@ -36,7 +37,8 @@ const renderer = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: tr
 document.body.appendChild(renderer.domElement);
 const scene = new T.Scene(), camera = new T.PerspectiveCamera(50, 9 / 16, .3, 20000), post = createPost(renderer);
 const HW2 = Q.get('set') === 'hw2';   // HOOK-WORLD-2 (owner 2026-12-10, the five scale rules): tiles H1–H6, aerial haze, cloud decks, far horizon, wet mud, look-up ladder wide
-const EXPO = 1.0, CLOUDS = Q.get('clouds') ?? (HW2 ? 'decks' : 'volume');
+const HW3 = Q.get('set') === 'hw3', HWX = HW2 || HW3;   // HOOK-WORLD-3 (owner 2026-12-10 after HW2): the HW2 world + the clearer sky + the near-clear haze preset; tiles R1a–R1c, R1n, R3a, R3b
+const EXPO = 1.0, CLOUDS = Q.get('clouds') ?? (HWX ? 'decks' : 'volume');
 // DEV stand-ins (local smoke test only): a canvas noise texture
 const devTex = (c0, c1, seed = 1) => { const S = 256, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'), im = x.createImageData(S, S); let s = seed * 9301;
   const r = () => (s = (s * 16807) % 2147483647) / 2147483647, A = new T.Color(c0), B = new T.Color(c1), t = new T.Color();
@@ -58,8 +60,9 @@ function band(Dd, w, hh, ch, f, e0, e1) { let s = [0, 0, 0], n = 0; for (let y =
 let envTex = null, skyTex = null; const SKYAMB = {top: new T.Vector3(.4, .5, .65), bot: new T.Vector3(.2, .2, .2)};
 function devMaps(slot) { const C = {stalk_bark: ['#5a4a30', '#8a7a50'], lastfloor_meadow: ['#4d6a2c', '#7f9a4a'], lastfloor_mud: ['#4a3a2a', '#7a6248']}[slot] ?? ['#777', '#999'];
   info[slot] = 'DEV stand-in'; return {albedo: devTex(C[0], C[1], slot.length), normal: devNormal(), rough: null}; }
-{ const h = man?.hdri?.sky_lastfloor;
-  if (!h) errors.push('CC0 HDRI missing: realism.json slot sky_lastfloor');
+const SKYSLOT = HW3 ? 'sky_lastfloor_clear' : 'sky_lastfloor';   // HW3: a clearer-sky CC0 HDRI (few clouds of its own: the decks are the clouds)
+{ const h = man?.hdri?.[SKYSLOT];
+  if (!h) errors.push('CC0 HDRI missing: realism.json slot ' + SKYSLOT);
   else { const tx = await new HDRLoader().setDataType(T.HalfFloatType).loadAsync(new URL(`renders/cache/assets/${h.id}/${h.file}`, base).href), im = tx.image, w = im.width, hh = im.height, ch = im.data.length / (w * hh), Dd = im.data;
     const f = v => T.DataUtils.fromHalfFloat(v), g = v => T.DataUtils.toHalfFloat(v); let best = -1, bx = 0, by = 0;
     for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) { const o = (y * w + x) * ch, l = f(Dd[o]) + f(Dd[o + 1]) + f(Dd[o + 2]); if (l > best) { best = l; bx = x; by = y; } }
@@ -76,9 +79,10 @@ if (!skyTex && DEV) { const W2 = 256, H2 = 128, a = new Float32Array(W2 * H2 * 4
     a.set(e > 0 ? [.35 + .5 * (1 - k), .5 + .45 * (1 - k), .9, 1] : [.25, .27, .22, 1], o); } } const dt = new T.DataTexture(a, W2, H2, T.RGBAFormat, T.FloatType); dt.mapping = T.EquirectangularReflectionMapping; dt.needsUpdate = true;
   skyTex = dt; envTex = new T.PMREMGenerator(renderer).fromEquirectangular(dt).texture; SUN.az0 = .6; SUN.el = 48; SKYAMB.top.set(.55, .68, .9); HZ.lo = band(a, W2, H2, 4, v => v, .5, 4); HZ.hi = band(a, W2, H2, 4, v => v, 14, 28); }
 scene.environment = envTex; scene.background = skyTex;
-const aerial = HW2 && HZ.lo ? installAerial(T, scene, {preset: 'lastfloor', lo: HZ.lo, hi: HZ.hi}) : null;   // ONE haze model for every H tile (engine/aerial.js)
-if (HW2 && !aerial) errors.push('aerial haze: no HDRI to measure the haze colours from');
-if (aerial) info.aerial = {preset: 'lastfloor', ...aerial.P, lo: aerial.lo.toArray().map(v => +v.toFixed(3)), hi: aerial.hi.toArray().map(v => +v.toFixed(3))};
+const AERPRESET = HW3 ? 'lastfloor3' : 'lastfloor';
+const aerial = HWX && HZ.lo ? installAerial(T, scene, {preset: AERPRESET, lo: HZ.lo, hi: HZ.hi}) : null;   // ONE haze model for every H / R tile (engine/aerial.js)
+if (HWX && !aerial) errors.push('aerial haze: no HDRI to measure the haze colours from');
+if (aerial) info.aerial = {preset: AERPRESET, ...aerial.P, lo: aerial.lo.toArray().map(v => +v.toFixed(3)), hi: aerial.hi.toArray().map(v => +v.toFixed(3))};
 function hdriDir(phi, elDeg) { const e = elDeg * D; return new T.Vector3(Math.cos(e) * Math.cos(phi), Math.sin(e), Math.cos(e) * Math.sin(phi)).normalize(); }
 const sun = new T.DirectionalLight(SUN.color, SUN.I); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -.0003; sun.shadow.normalBias = .05; scene.add(sun, sun.target);
 function setSun() { SUN.dir.copy(hdriDir(SUN.az0, SUN.el)); return SUN.dir; }
@@ -104,7 +108,7 @@ info.clouds = CLOUDS; info.stalkR = +STALK_R.toFixed(1);
 
 // ---- the Roots ground: CC0 mud round the base (slot lastfloor_mud) + the 'real' meadow (CC0 ground slot lastfloor_meadow_real + CC0 glTF grass slot lastfloor_grass)
 const MUD = {r0: STALK_R * 1.5, r1: STALK_R * 2.6};
-const mudMaps = await mapsOf('lastfloor_mud'); let mud = null; if (mudMaps) { mud = createMud(T, {maps: mudMaps, ...MUD, ...(HW2 ? {o: ROOTS_WET} : {})}); scene.add(mud.mesh); info.mud = mud.report; }
+const mudMaps = await mapsOf('lastfloor_mud'); let mud = null; if (mudMaps) { mud = createMud(T, {maps: mudMaps, ...MUD, ...(HWX ? {o: ROOTS_WET} : {})}); scene.add(mud.mesh); info.mud = mud.report; }
 async function grassClump() { const m = man?.models?.lastfloor_grass;
   if (!m) { if (!DEV) { errors.push('CC0 grass model missing: realism.json models slot lastfloor_grass'); return null; }
     const tex = devTex('#3f6a22', '#9abb55', 3), gs = [0, 60, 120].map(a => new T.PlaneGeometry(1, 1).translate(0, .5, 0).rotateY(a * D)); info.grass = 'DEV stand-in';
@@ -115,8 +119,8 @@ async function grassClump() { const m = man?.models?.lastfloor_grass;
   mat = mat.clone(); mat.transparent = false; mat.alphaTest = Math.max(.4, mat.alphaTest || 0); mat.depthWrite = true; info.grass = {id: m.id, meshes: geos.length, tris: geo.attributes.position.count / 3};
   return {geometry: geo, material: mat}; }
 const groundMaps = await mapsOf('lastfloor_meadow_real'), clump = await grassClump();
-let meadow = null; if (groundMaps && clump) { meadow = createMeadow(T, {maps: groundMaps, look: 'real', clump, exclude: mud ? (x, z) => mud.alpha(x, z) > .35 : null, ...(HW2 ? {real: {triBudget: 7e6}} : {})}); scene.add(meadow.group); info.meadow = meadow.report; }
-let horizon = null; if (HW2 && groundMaps) { horizon = createHorizon(T, {maps: groundMaps}); scene.add(horizon.mesh); info.horizon = horizon.report; }
+let meadow = null; if (groundMaps && clump) { meadow = createMeadow(T, {maps: groundMaps, look: 'real', clump, exclude: mud ? (x, z) => mud.alpha(x, z) > .35 : null, ...(HWX ? {real: {triBudget: 7e6}} : {})}); scene.add(meadow.group); info.meadow = meadow.report; }
+let horizon = null; if (HWX && groundMaps) { horizon = createHorizon(T, {maps: groundMaps}); scene.add(horizon.mesh); info.horizon = horizon.report; }
 
 // ---- the Roots town candidates (Creator Store, UNTOUCHED, native studs; ?towns=id,…; the sheet order = W1…W6)
 const TOWN_IDS = (Q.get('towns') ?? '').split(',').filter(Boolean).map(Number), towns = [];
@@ -178,7 +182,7 @@ const rc = new T.Raycaster(), skipRay = o => /^cloud|grass|^mud$|^horizon$/.test
 function rayObjs() { const objs = []; scene.traverse(o => { if (o.isMesh && !skipRay(o) && !o.isSkinnedMesh) objs.push(o); }); return objs; }
 function kitTest(objs, samples) { return pose => { camera.position.set(...pose.position); camera.lookAt(...pose.target); camera.fov = pose.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   const blocked = []; for (const [name, pts, own, share = .1] of samples) { let hit = 0; for (const p of pts) { const d = p.clone().sub(camera.position), L = d.length(); rc.set(camera.position, d.normalize()); rc.far = L - .5; const h = rc.intersectObjects(objs, false)[0]; if (h && !own(h.object)) hit++; } if (hit > pts.length * share) blocked.push(name); }
-  return {blocked, clear: clearance().min === '>4' ? 4 : clearance().min}; }; }
+  const cm = clearance().min; return {blocked, clear: cm === '>4' ? 4 : cm}; }; }   // one clearance pass (same result, half the rays)
 const isHero = o => { for (let p = o; p; p = p.parent) if (p === hero.root) return true; return false; }, isStalk = o => { for (let p = o; p; p = p.parent) if (p === stalk.group) return true; return false; };
 const look = (P) => { camera.fov = P.fov; camera.position.set(...P.position); camera.lookAt(...P.target); camera.updateProjectionMatrix(); camera.updateMatrixWorld(); };
 
@@ -233,7 +237,7 @@ function heroScreenH() { const b = heroBox(), a = new T.Vector3(b.min.x, b.min.y
 // H6 = a ground-level feet CU of the hero on the grass by the wet mud (shot kit DETAIL, candidate stand-offs until one is clear). H7 (the sheet) = HOOK-WORLD W1.
 // The decks' `back` reach points AWAY from the ladder-wide side (setDeckAxis), so from row 1 each deck is a wide thin layer with sky between the tiers.
 const LADDER = {anchorH: .3, anchorX: -.5, subjectX: .04, horizonY: -.42, camH: 2.4, stalkW: .34, townSide: [75, 135]};
-if (HW2 && stalk?.deckClouds) { const away = hookDir().negate(); stalk.tiers.forEach(tg => { const m = tg.children[0]; info.deckAxis = info.deckAxis ?? {}; info.deckAxis[tg.name] = setDeckAxis(T, m, tg.userData.vol, away).map(v => +v.toFixed(3)); }); }
+if (HWX && stalk?.deckClouds) { const away = HW3 && Q.get('deckdir') === 'toward' ? hookDir() : hookDir().negate(); stalk.tiers.forEach(tg => { const m = tg.children[0]; info.deckAxis = info.deckAxis ?? {}; info.deckAxis[tg.name] = setDeckAxis(T, m, tg.userData.vol, away).map(v => +v.toFixed(3)); }); }
 // the town BESIDE the base: the smallest turn (townkit `side`, 75–135°, toward screen-right, the side away from the hero) at which the whole town box sits to the
 // right of the stalk's foot on screen (never in front of it); without a camera (H5 / H6) the middle of the range
 function showTownBeside(k, cam = false) { towns.forEach((t, i) => { if (t) t.prop.visible = i === k; }); const t = towns[k]; if (!t) return null; const d = hookDir();
@@ -290,6 +294,87 @@ const H6 = {title: "ground-level feet CU: the hero on the grass by the wet mud",
   look(S.sample(0)); fitShadow(hp, 30);
   return {subjects: [mud.mesh, meadow.grass, hero.root], min: .25, extra: {kit: {ok: S.ok, why: S.why, slide: S.slide, yaw: S.yo, el: S.el, tried: tried.length, dist: +camera.position.distanceTo(hp).toFixed(1), camY: +camera.position.y.toFixed(2)}, mudAlphaAtFeet: +mud.alpha(hp.x, hp.z).toFixed(2), grass: meadow.report.patch?.instances ?? null}, focus: camera.position.distanceTo(hp), kitOk: S.ok}; }};
 if (HW2) { for (const k of Object.keys(TILES)) delete TILES[k]; Object.assign(TILES, {H1: ladderTile(35), H2: ladderTile(42), H3: ladderTile(50), H4: ladderTile(42, {haze: false}), H5, H6}); }
+// ---- HOOK-WORLD-3 tiles (?set=hw3; owner 2026-12-10 after HW2: PICTURE_LOCK rows 1 + 3 v3). The HW2 world (decks, horizon, wet mud, town W1) with the clearer-sky
+// HDRI and the near-clear haze preset `lastfloor3` (engine/aerial.js). R1a–R1c = ROW 1, THE WORM'S-EYE: the hero a few studs from the root flare, the lens low
+// behind / beside him (shot kit lookUp: fixed lens, camH studs up), pitched steeply UP (the horizon below the frame), the close stalk wide at the bottom and
+// converging out of the top, the decks overhead seen from below; the hero big in the lower foreground, turned 3/4 so his face side reads. R1n = R1b, haze OFF.
+// R3a / R3b = ROW 3, THE HIGH VIEW ACROSS: the lens at Rain-tier height (under / over the Rain deck), a stalk-width or two out from the stems, looking across
+// and slightly down; candidates round the stalk (side × stand-off × pitch), the kit's ray test + K-CLOUD pick the first clear one.
+const WORM = {gap: +(Q.get('gap') ?? 6), bottomW: +(Q.get('bw') ?? .65), rCap: 420, camH: 2.4, anchorH: .26, anchorX: -.55, subjectX: +(Q.get('sx') ?? .6), faceTurn: +(Q.get('turn') ?? 110), townSide: 115};
+function showTownSide(k, side) { towns.forEach((t, i) => { if (t) t.prop.visible = i === k; }); const t = towns[k]; if (!t) return null; const d = hookDir(), P = placeTown(t.m, {stalkR: STALK_R, dir: [d.x, d.z], side});
+  t.prop.position.set(P.at[0], 0, P.at[1]); t.prop.rotation.set(0, P.yaw, 0); t.prop.updateMatrixWorld(true); return {...P, side, clear: +townClear(t.m, P).toFixed(1)}; }
+const camFwdH = () => camera.getWorldDirection(new T.Vector3()).setY(0).normalize();
+// the hero turned faceTurn° from the lens's view direction toward screen-right (120° = 3/4 front-side: the face side reads), the lookUp pose (head tipped back)
+function heroFaceTurn(hp) { const f = camFwdH(), right = new T.Vector3(-f.z, 0, f.x), az = Math.atan2(f.x, f.z) / D, dirOf = a => new T.Vector3(Math.sin(a * D), 0, Math.cos(a * D));
+  const yaw = dirOf(az + WORM.faceTurn).dot(right) > dirOf(az - WORM.faceTurn).dot(right) ? az + WORM.faceTurn : az - WORM.faceTurn; heroLook(hp, yaw);
+  const toCam = camera.position.clone().sub(hp).setY(0).normalize(); return +(Math.acos(Math.max(-1, Math.min(1, dirOf(yaw).dot(toCam)))) / D).toFixed(1); }   // 0 = facing the lens, 180 = the back
+function wormShot(fov, pitch, test = null, anchorH = WORM.anchorH, subjectX = WORM.subjectX) { const horizonY = -Math.tan(pitch * D) / Math.tan(fov / 2 * D), subj = [{name: 'hero', kind: 'actor', box: arr(heroBox())}, {name: 'stalk', kind: 'thing', box: arr(stalkBox())}];
+  return solveShot({type: 'DRONE_WIDE', subjects: ['stalk'], anchor: 'hero', framing: {fov, anchorH, lookUp: {anchorX: WORM.anchorX, subjectX, horizonY, camH: WORM.camH}}}, subj,
+    {aspect: camera.aspect, ...(test ? {test, deocc: {maxForward: 4e-5, maxBack: 0, step: .5}} : {})}); }   // lookUp aims at a point 1e5 studs out: up to 4 studs forward (a back slide would sink the up-tilted lens into the ground)
+const pitchOf = () => +(Math.asin(camera.getWorldDirection(new T.Vector3()).y) / D).toFixed(1);
+function wormTile(pitch, fov, {haze = true, label = '', anchorH = WORM.anchorH, sx = WORM.subjectX} = {}) { return {title: `row 1 worm's-eye: pitch ${pitch}° up, vertical fov ${fov}°` + (haze ? '' : ', haze OFF (the near-stalk proof)') + label,
+  need: ['stalk', 'hero', 'meadow', 'mud', 'town0', 'aerial'], f: () => {
+  setSun(); aerial.set(haze ? 1 : 0); const TP = showTownSide(0, WORM.townSide);
+  // the hero's distance from the stalk: solved on the mask so the stalk fills ~WORM.bottomW of the frame width in the bottom band (wide, not a wall), capped
+  // so the lens stays close enough that the stalk tip and the top deck sit above the frame's top edge (rule 1: the top is never shown)
+  const topEl = pitch + fov / 2, rMax = Math.min(WORM.rCap, .92 * STALK.tiers[STALK.tiers.length - 1].s * 1200 / Math.tan(Math.min(89, topEl) * D));   // rCap: the near stalk inside the haze's clear zone
+  let gap = WORM.gap, hp = null, S = null, turn = 0, bw = 0;
+  for (let it = 0; it < 5; it++) { hp = heroSpot(STALK_R + gap); heroLook(hp, Math.atan2(-hp.x, -hp.z) / D); S = wormShot(fov, pitch, null, anchorH, sx); look(S.sample(0));
+    for (let j = 0; j < 2; j++) { turn = heroFaceTurn(hp); S = wormShot(fov, pitch, null, anchorH, sx); look(S.sample(0)); }
+    bw = stalkBandW(0, .15); const camR = Math.hypot(camera.position.x, camera.position.z); if (!(bw > 0)) break;
+    let ng = Math.max(WORM.gap, (STALK_R + gap) * (bw > .98 ? 1.6 : Math.tan(Math.atan(bw) ) / Math.tan(Math.atan(WORM.bottomW))) - STALK_R); ng = Math.min(ng, gap + (rMax - camR));
+    if (Math.abs(ng - gap) < 4) break; gap = ng; }
+  const cp = camera.position.clone().setY(0), nL = Math.max(1, Math.ceil(cp.distanceTo(hp.clone().setY(0)) / 1.2)), lane = Array.from({length: nL + 1}, (_, i) => i / nL).map(f => { const q = cp.clone().lerp(hp, f); return {x: q.x, z: q.z, r: 0, low: 2.5, lowK: .12}; });
+  meadow.patch(hp, 40, [], [{x: hp.x, z: hp.z, r: 1.6, low: 7, lowK: .2}, ...lane]);
+  S = wormShot(fov, pitch, kitTest(rayObjs(), [['hero', heroSamples(), isHero], ['stalk', stalkSamples().filter(p => p.y < 700), isStalk, .3]]), anchorH, sx); look(S.sample(0)); fitShadow(new T.Vector3(0, 300, 0), 900);
+  const turnNow = (() => { const toCam = camera.position.clone().sub(hp).setY(0).normalize(), fh = new T.Vector3(0, 0, 1).applyQuaternion(hero.root.getWorldQuaternion(new T.Quaternion())).setY(0).normalize(); return +(Math.acos(Math.max(-1, Math.min(1, fh.dot(toCam)))) / D).toFixed(1); })();
+  return {subjects: [stalk.stalk], min: .08, worm: true, hazeGate: haze, heroGate: true, town: null,
+    extra: {kit: {ok: S.ok, why: S.why, slide: S.slide, fov: +camera.fov.toFixed(1), pitch: pitchOf(), ...(S.lookUp ?? {})}, heroGapToFlare: +gap.toFixed(1), rMax: +rMax.toFixed(1), heroR: +Math.hypot(hp.x, hp.z).toFixed(1), stalkR: +STALK_R.toFixed(1),
+      camR: +Math.hypot(camera.position.x, camera.position.z).toFixed(1), camY: +camera.position.y.toFixed(2), heroFaceTurn: turnNow, heroFaceTurnSolved: turn, town: TP, townInFrame: townGate(towns[0].prop), haze: haze ? 1 : 0,
+      stalkBottomW: stalkBandW(.0, .15), stalkTopW: stalkBandW(.85, 1)},
+    focus: camera.position.distanceTo(hp), kitOk: S.ok, after: () => aerial.set(1)}; }}; }
+// the stalk's on-screen width share in a horizontal band of the frame (fractions of the height from the bottom: a0..a1)
+function stalkBandW(a0, a1) { maskCount([stalk.stalk], false); let best = 0; for (let y = Math.floor(a0 * MH); y < Math.min(MH, Math.ceil(a1 * MH)); y++) { let n = 0; for (let x = 0; x < MW; x++) if (lastMask[(y * MW + x) * 4] > 127) n++; best = Math.max(best, n / MW); } return +best.toFixed(3); }
+// ROW 3: the lens height from the decks (under = 25 studs under the Rain deck's lowest base; over = 30 studs over its highest top), the stems' surface radius there
+// by a ray from outside, stand-off = k × the stalk's width at that height; the stalk axis on screen at x sx; pitch down; K-CLOUD + the kit's ray test pick
+function stemSurfaceR(y, az) { const d = new T.Vector3(Math.sin(az * D), 0, Math.cos(az * D)), o = d.clone().multiplyScalar(1500).setY(y); rc.set(o, d.clone().negate()); rc.far = 1500;
+  const objs = []; stalk.stalk.traverse(m => { if (m.isMesh && m.visible) objs.push(m); }); const h = rc.intersectObjects(objs, false)[0]; return h ? 1500 - h.distance : null; }
+function deckTop(tg) { const P = tg.userData.vol; return tg.getWorldPosition(new T.Vector3()).y + deckSlab(P)[1]; }
+function cloudMin(P) { let mn = 6; stalk.tiers.forEach(tg => { const m = tg.children[0]; m.updateMatrixWorld(true); mn = Math.min(mn, cloudClearance(P.clone().applyMatrix4(m.matrixWorld.clone().invert()).toArray(), tg.userData.vol)); }); return mn; }
+function highTile({at, sides, outs, pitches, fov, sx, label}) { return {title: `row 3 high view across (${label})`, need: ['stalk', 'aerial', 'town0', 'meadow'], f: () => {
+  setSun(); aerial.set(1); const TP = showTownSide(0, WORM.townSide); hero.root.visible = false;
+  const rain = stalk.tiers[1], y = at === 'under' ? deckBase(rain) - 25 : deckTop(rain) + 30, objs = rayObjs(); let best = null, tried = 0;
+  search: for (const side of sides) for (const k of outs) for (const pitch of pitches) { tried++;
+    const az = sunAz() + 35 + side, rS = stemSurfaceR(y, az); if (rS == null) continue; const W = 2 * rS, d = new T.Vector3(Math.sin(az * D), 0, Math.cos(az * D)), P = d.clone().multiplyScalar(rS + k * W).setY(y);
+    // the view: pitch down, yawed so the stalk axis lands at screen x = sx (1-D search on the yaw offset)
+    const toAx = Math.atan2(-P.x, -P.z); let bo = null; for (let o = -60; o <= 60; o += .5) { const yw = toAx + o * D, tgt = P.clone().add(new T.Vector3(Math.sin(yw) * Math.cos(pitch * D), Math.sin(pitch * D), Math.cos(yw) * Math.cos(pitch * D)).multiplyScalar(300));
+      const q = project({position: P.toArray(), target: tgt.toArray(), fov}, [0, y, 0], camera.aspect); if (!(q.z > 0)) continue; const e = Math.abs(q.x - sx); if (!bo || e < bo.e) bo = {e, tgt}; }
+    if (!bo) continue; const pose = {position: P.toArray(), target: bo.tgt.toArray(), fov}, r = kitTest(objs, [['stalk', stalkSamples().filter(p => Math.abs(p.y - y) < 260), isStalk, .3]])(pose), kc = cloudMin(P);
+    const ok = !r.blocked.length && r.clear >= 2 && kc >= 2; if (ok) { best = {pose, side, k, pitch, rS, ok, kc, clear: r.clear}; break search; } if (!best) best = {pose, side, k, pitch, rS, ok, kc, clear: r.clear, blocked: r.blocked}; }
+  look(best.pose); fitShadow(new T.Vector3(0, 300, 0), 1500);
+  return {subjects: [stalk.stalk], min: .08, kcloud: true, extra: {kit: {ok: best.ok, side: best.side, standOffWidths: best.k, pitch: best.pitch, fov, sx, tried}, camY: +camera.position.y.toFixed(1), camR: +Math.hypot(camera.position.x, camera.position.z).toFixed(1),
+      stemR: +best.rS.toFixed(1), rainBase: +deckBase(rain).toFixed(1), rainTop: +deckTop(rain).toFixed(1), town: TP, townInFrame: townGate(towns[0].prop)}, focus: 400, kitOk: best.ok, after: () => { hero.root.visible = true; }}; }}; }
+if (HW3) { for (const k of Object.keys(TILES)) delete TILES[k];
+  Object.assign(TILES, {R1a: wormTile(30, 60), R1b: wormTile(40, 66), R1c: wormTile(35, 74, {sx: .75, label: ', the wide lens (45° / 50° fail the kit: the face leaves the frame or the lens jams on the hero)'}), R1n: wormTile(40, 66, {haze: false}),
+    R3a: highTile({at: 'under', sides: [70, 110, 40, 140, -70, -110], outs: [2, 1.5], pitches: [-18, -22, -14], fov: 62, sx: -.8, label: '25 studs under the Rain deck, looking across and down'}),
+    R3b: highTile({at: 'over', sides: [70, 110, 40, 140, -70, -110], outs: [2, 1.5], pitches: [-26, -30, -22], fov: 62, sx: -.8, label: '30 studs over the Rain deck, looking across and down'})}); }
+// ROW-1 hero gate: the hero's on-screen height (his visible mask rows, clipped to the frame) >= 1/6, >= 90 % unoccluded, his head (face) inside the frame
+function heroGate() { const v = visibility([hero.root], 0); maskCount([hero.root], false); let y0 = MH, y1 = -1; for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) if (lastMask[(y * MW + x) * 4] > 127) { y0 = Math.min(y0, y); y1 = Math.max(y1, y); break; }
+  const hh = y1 >= y0 ? (y1 - y0 + 1) / MH : 0, hb = partBox(arr(heroBox()), 'head', 'actor'); let headIn = true; for (const x of [hb.min[0], hb.max[0]]) for (const y of [hb.min[1], hb.max[1]]) for (const z of [hb.min[2], hb.max[2]]) { const q = new T.Vector3(x, y, z).project(camera); if (Math.abs(q.x) > 1 || Math.abs(q.y) > 1 || q.z >= 1) headIn = false; }
+  return {screenH: +hh.toFixed(3), min: +(1 / 6).toFixed(3), unoccluded: v.unoccluded, headInFrame: headIn, pass: hh >= 1 / 6 && v.unoccluded >= .9 && headIn}; }
+// RULE (HW3 haze curve): the stalk's bottom-third RMS contrast with haze >= 85 % of the same with haze OFF, and the top third's ratio clearly lower (>= .10 under)
+function hazeOnOff(w, h, focus) { const V = vols(), k0 = aerial.k, P = {w, h, exposure: EXPO, dofK: 0, focus: focus ?? 50, bloom: .5, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true};
+  V.forEach(o => { o.visible = false; }); aerial.set(1); post.render(scene, camera, P); const Lon = lumaFrame(MW, MH), on = hazeRows(Lon), gOn = hazeGate(Lon); aerial.set(0); post.render(scene, camera, P); const Loff = lumaFrame(MW, MH), off = hazeRows(Loff), gOff = hazeGate(Loff); aerial.set(k0); V.forEach(o => { o.visible = true; });
+  if (!(off.bottom > 0) || !(off.top > 0)) return {pass: false, why: 'no visible stalk', on, off};
+  const bot = on.bottom / off.bottom, top = on.top / off.top; return {bottomOn: on.bottom, bottomOff: off.bottom, topOn: on.top, topOff: off.top, bottomRatio: +bot.toFixed(3), topRatio: +top.toFixed(3), need: 'bottom >= .85, top <= bottom - .10',
+    measure: 'RMS luma contrast per frame row inside each third of the visible stalk (mean over rows), so the haze ramp up the stalk is not counted as contrast',
+    wholeThird: {bottomRatio: +(gOn.bottom / gOff.bottom).toFixed(3), topRatio: +(gOn.top / gOff.top).toFixed(3), note: 'the HW2 measure (one RMS over the whole third), reported'}, pass: bot >= .85 && top <= bot - .10}; }
+// the stalk's contrast per frame row (RMS of the visible stalk pixels' luma in that row), averaged over the rows of the bottom / top third of its on-screen height
+function hazeRows(L) { const rows = []; for (let y = 0; y < MH; y++) { const yi = MH - 1 - y, v = []; for (let x = 0; x < MW; x++) if (hazeMask[(yi * MW + x) * 4] > 127) v.push(L[y * MW + x] / 255); if (v.length >= 6) rows.push([y, v]); }
+  if (!rows.length) return {top: 0, bottom: 0}; const y0 = rows[0][0], y1 = rows[rows.length - 1][0], h = (y1 - y0 + 1) / 3;
+  const rms = v => { const m = v.reduce((a, b) => a + b, 0) / v.length; return Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / v.length); };
+  const band = (a, b) => { const r = rows.filter(([y]) => y >= a && y < b).map(([, v]) => rms(v)); return r.length ? r.reduce((p, q) => p + q, 0) / r.length : 0; };
+  return {top: +band(y0, y0 + h).toFixed(4), bottom: +band(y1 + 1 - h, y1 + 1).toFixed(4)}; }
 // RULE-1 gate (never show the top): the stalk's silhouette reaches the top frame edge; the stalk tip and the top deck (the stack's top) are above the frame
 function topGate() { maskCount([stalk.stalk], false); let touch = 0; for (let y = MH - 2; y < MH; y++) for (let x = 0; x < MW; x++) if (lastMask[(y * MW + x) * 4] > 127) touch++;
   const tipY = new T.Vector3(0, stalkBox().max.y, 0).project(camera).y, last = stalk.tiers[stalk.tiers.length - 1], lp = last.getWorldPosition(new T.Vector3()), lastY = lp.clone().setY(lp.y + CLOUDDECK.y0 * last.userData.vol.H).project(camera).y;
@@ -327,11 +412,15 @@ function render(id, w, h) {
   if (r.town) gate.town = townGate(r.town);
   if (r.kitOk != null) gate.kit = {pass: !!r.kitOk};
   if (r.under) gate.under = r.under;
+  if (r.heroGate) gate.hero = heroGate(r.heroGate);
+  if (r.worm) gate.lens = {camY: +camera.position.y.toFixed(2), min: 2, pass: camera.position.y >= 2};   // the ground is flat y = 0 here (the mud is not a clearance occluder)
+  let hzw = null; if (r.worm) { gate.top = topGate(); hazeMaskGrab(); hzw = hazeOnOff(w, h, r.focus); }   // before the final frame (it renders the stalk without decks, haze on / off)
   if (r.ladder) { gate.top = topGate(); hazeMaskGrab(); }
   let stalkOnly = null; if (r.ladder) { const V = vols(); V.forEach(o => { o.visible = false; }); post.render(scene, camera, {w, h, exposure: EXPO, dofK: 0, focus: r.focus ?? 50, bloom: .5, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true});
     stalkOnly = lumaFrame(MW, MH); V.forEach(o => { o.visible = true; }); }   // RULE 2 is about the STALK: its contrast measured on the same frame with the decks not drawn
   cloudPrepass(w, h);
   post.render(scene, camera, {w, h, exposure: EXPO, dofK: 0, focus: r.focus ?? 50, bloom: .5, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true});
+  if (r.worm) { const hz = hzw; if (r.hazeGate) gate.haze = hz; else r.extra.hazeOff = {...hz, pass: undefined, note: 'haze OFF tile: the same on / off measure, shown for comparison (not a gate on the proof tile)'}; }
   gate.white = whiteout(); if (r.ladder) { const hg = {...hazeGate(stalkOnly), withDecks: (({top, bottom}) => ({top, bottom}))(hazeGate())}; if (r.hazeGate) gate.haze = hg; else r.extra.hazeOff = {...hg, note: 'haze OFF: the same measure, shown for comparison (not a gate on the proof tile)'}; }
   const png = renderer.domElement.toDataURL('image/png'); r.after?.();
   gate.pass = Object.entries(gate).every(([k, g]) => k === 'pass' || g.pass !== false);

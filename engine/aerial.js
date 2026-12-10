@@ -16,10 +16,10 @@ export const AERIAL = {
   // THE LAST FLOOR (stories/last-floor): ~20 % haze on the stalk's foot from the ladder-wide distance (~1.4–2.1 k studs), ~50 % at its top, far hills 65–90 % → horizon
   lastfloor: {rho0: 1.4e-4, rho1: 3.5e-7, ymax: 2400, h: [0, 1300]},
   // HOOK-WORLD-3 (owner 2026-12-10, after HW2: "the near stalk SOLID, haze only with distance and height"): ONE preset for every shot of the episode. Clear within
-  // ~250 studs of the lens and below the Mist deck (y0 = 200, under its base); the height term follows the POINT (a high camera does not fog the ground under it):
-  // the near stalk ~0 %, the stalk above the Mist deck ~20–25 % at ~500 studs, the White / Gold decks from the ground 60–85 %, the far land from Rain height
-  // ~30 % at 4 k studs → ~80 % at 17 k (the horizon fades, never one flat band).
-  lastfloor3: {rho0: 1.0e-4, rho1: 4.0e-6, ymax: 2400, h: [0, 1300], d0: 250, y0: 200, w: [0, 1]},
+  // a few hundred studs of the lens (d0 = 600: ~3 % at 500 studs) and below the Mist deck (y0 = 200, under its base); the height term follows the POINT (a high
+  // camera does not fog the ground under it): the stalk above the Mist deck ~40–95 % from the worm's-eye, the White / Gold decks from the ground mostly haze,
+  // the far land from Rain height ~30 % at 4 k studs → ~80 % at 17 k (the horizon fades, never one flat band).
+  lastfloor3: {rho0: 1.0e-4, rho1: 1.3e-5, ymax: 2400, h: [0, 1300], d0: 600, y0: 200, w: [0, 1]},
 };
 const B4 = P => [P.d0 ?? 0, P.y0 ?? 0, P.w?.[0] ?? .5, P.w?.[1] ?? .5];
 export function aerialOD(c, p, P) { const L = Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]), [d0, y0, wc, wp] = B4(P), cl = y => Math.min(P.ymax, Math.max(0, y - y0));

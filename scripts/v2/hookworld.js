@@ -8,9 +8,9 @@ import {launch} from './browser.js';
 import {startServer} from './server.js';
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const OUT = arg('--out', 'renders/hookworld'), JSON_OUT = arg('--json', 'review/last-floor/hookworld-gates.json'), ONLY = arg('--only', null), W = +arg('--w', 540), H = +arg('--h', 960);
-const SET = arg('--set', null);   // --set hw2 = HOOK-WORLD-2 (tiles H1–H6: the five scale rules; the owner's town W1 = the first `towns` entry only)
+const SET = arg('--set', null);   // --set hw2 = HOOK-WORLD-2 (tiles H1–H6: the five scale rules; the owner's town W1 = the first `towns` entry only); --set hw3 = HOOK-WORLD-3 (R1a–R1c, R1n, R3a, R3b)
 const TOWN_LIST = JSON.parse(readFileSync('data/roblox.json', 'utf8')).towns.filter(t => t.use).map(t => t.id);
-const TOWNS = process.env.HW_TOWNS ?? (SET === 'hw2' ? String(TOWN_LIST[0]) : TOWN_LIST.join(','));
+const TOWNS = process.env.HW_TOWNS ?? (SET === 'hw2' || SET === 'hw3' ? String(TOWN_LIST[0]) : TOWN_LIST.join(','));
 mkdirSync(OUT, {recursive: true}); mkdirSync(JSON_OUT.replace(/\/[^/]+$/, ''), {recursive: true});
 const server = await startServer(process.cwd()), browser = await launch(), rep = {tiles: [], errors: []};
 try {
