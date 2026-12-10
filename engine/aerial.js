@@ -5,7 +5,8 @@
 // blended by the point's height (h0 → h1). Far terrain therefore melts into the horizon colour of the same HDRI: no hard ground / sky line.
 //   aerialOD(c, p, P) / aerialT(c, p, P, k)   pure (Node-testable): optical depth / transmittance from the camera c to the point p
 //   AERIAL_GLSL                               the same maths in GLSL: aerialMix(col, p, c, A, lo, hi, H)  (A = vec4(rho0, rho1, ymax, k), H = vec2(h0, h1));
-//                                             aerialMix3 / aerialTr3 take B = vec4(d0, y0, wc, wp) too (HW3 presets)
+//                                             aerialMix3 / aerialTr3 take B = vec4(d0, y0, wc, wp) too (HW3 presets); aerialMix3c / aerialTr3c also
+//                                             C = vec4(near0, near1, nearY0, nearY1): the clear bubble round a high lens (preset lastfloor3c, HOOK PREVIS)
 //   installAerial(T, scene, {preset, lo, hi}) → {set(k), k, P, lo, hi, uniforms()}  replaces three's fog chunks (this page only: call before the first render)
 //                                               so EVERY fog-enabled material (standard, basic, instanced, skinned, sprites) gets the same haze; k = 0 → off
 //                                               (identical pixels to no haze), k = 1 → the preset. Custom shaders (parts/cloudvol.js decks) take uniforms().
@@ -20,11 +21,20 @@ export const AERIAL = {
   // camera does not fog the ground under it): the stalk above the Mist deck ~40–95 % from the worm's-eye, the White / Gold decks from the ground mostly haze,
   // the far land from Rain height ~30 % at 4 k studs → ~80 % at 17 k (the horizon fades, never one flat band).
   lastfloor3: {rho0: 1.0e-4, rho1: 1.3e-5, ymax: 2400, h: [0, 1300], d0: 600, y0: 200, w: [0, 1]},
+  // HOOK PREVIS (owner 2026-12-10, row 3 'the near stalk solid at Rain height'): lastfloor3 + a CLEAR BUBBLE round the lens, measured by the DISTANCE FROM THE
+  // CAMERA: the optical depth × g, g = 1 − open(c.y) · (1 − smoothstep(near[0], near[1], L)); open(c.y) = smoothstep(nearY[0], nearY[1], camera height). So a lens
+  // up at Rain height (~400 studs) sees the stalk beside it solid (no haze within near[0] = 320 studs, full haze again from near[1] = 1400), while a lens on the
+  // ground (c.y ≤ nearY[0] = 150: every row-1 / row-2 camera) gets g = 1 EXACTLY = lastfloor3 (same numbers; the bubble is closed). The far land, the high decks
+  // and the far stalk keep the lastfloor3 haze. Opt-in: only installAerial(…, {preset: 'lastfloor3c'}) uses it.
+  lastfloor3c: {rho0: 1.0e-4, rho1: 1.3e-5, ymax: 2400, h: [0, 1300], d0: 600, y0: 200, w: [0, 1], near: [320, 1400], nearY: [150, 350]},
 };
 const B4 = P => [P.d0 ?? 0, P.y0 ?? 0, P.w?.[0] ?? .5, P.w?.[1] ?? .5];
+const smoothstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+// the clear bubble (lastfloor3c): 1 = no bubble (every preset without `near`, and any lens at or below nearY[0])
+export function aerialBubble(c, L, P) { if (!P.near) return 1; const o = smoothstep(P.nearY[0], P.nearY[1], c[1]); return o === 0 ? 1 : 1 - o * (1 - smoothstep(P.near[0], P.near[1], L)); }
 export function aerialOD(c, p, P) { const L = Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]), [d0, y0, wc, wp] = B4(P), cl = y => Math.min(P.ymax, Math.max(0, y - y0));
   const Le = d0 > 0 ? L - d0 * (1 - Math.exp(-L / d0)) : L;
-  return Le * (P.rho0 + P.rho1 * (wc * cl(c[1]) + wp * cl(p[1]))); }
+  return Le * (P.rho0 + P.rho1 * (wc * cl(c[1]) + wp * cl(p[1]))) * aerialBubble(c, L, P); }
 export const aerialT = (c, p, P, k = 1) => Math.exp(-k * aerialOD(c, p, P));
 
 export const AERIAL_GLSL = `
@@ -37,7 +47,11 @@ vec3 aerialHz(vec3 p, vec3 lo, vec3 hi, vec2 H) { return mix(lo, hi, smoothstep(
 float aerialOD3(vec3 p, vec3 c, vec4 A, vec4 B) { float L = length(p - c), Le = L - B.x * (1.0 - exp(-L / max(B.x, 1e-3)));
   return A.w * Le * (A.x + A.y * (B.z * clamp(c.y - B.y, 0.0, A.z) + B.w * clamp(p.y - B.y, 0.0, A.z))); }
 vec3 aerialMix3(vec3 col, vec3 p, vec3 c, vec4 A, vec4 B, vec3 lo, vec3 hi, vec2 H) { return mix(mix(lo, hi, smoothstep(H.x, H.y, p.y)), col, exp(-aerialOD3(p, c, A, B))); }
-float aerialTr3(vec3 p, vec3 c, vec4 A, vec4 B) { return exp(-aerialOD3(p, c, A, B)); }`;
+float aerialTr3(vec3 p, vec3 c, vec4 A, vec4 B) { return exp(-aerialOD3(p, c, A, B)); }
+// HOOK PREVIS (lastfloor3c): the clear bubble C = vec4(near0, near1, nearY0, nearY1) round the lens (g = 1 when the lens is at or below nearY0)
+float aerialBub(vec3 p, vec3 c, vec4 C) { float o = smoothstep(C.z, C.w, c.y); return 1.0 - o * (1.0 - smoothstep(C.x, C.y, length(p - c))); }
+vec3 aerialMix3c(vec3 col, vec3 p, vec3 c, vec4 A, vec4 B, vec4 C, vec3 lo, vec3 hi, vec2 H) { return mix(mix(lo, hi, smoothstep(H.x, H.y, p.y)), col, exp(-aerialOD3(p, c, A, B) * aerialBub(p, c, C))); }
+float aerialTr3c(vec3 p, vec3 c, vec4 A, vec4 B, vec4 C) { return exp(-aerialOD3(p, c, A, B) * aerialBub(p, c, C)); }`;
 
 const f = v => Number(v).toExponential(6), v3 = c => `vec3(${f(c.r)}, ${f(c.g)}, ${f(c.b)})`;
 export function installAerial(T, scene, {preset = 'lastfloor', lo, hi} = {}) {
@@ -48,11 +62,12 @@ export function installAerial(T, scene, {preset = 'lastfloor', lo, hi} = {}) {
   C.fog_pars_vertex = `#ifdef USE_FOG\n varying float vFogDepth; varying vec3 vAerialW;\n#endif`;
   C.fog_vertex = `#ifdef USE_FOG\n vFogDepth = - mvPosition.z; vAerialW = (inverse(viewMatrix) * vec4(mvPosition.xyz, 1.0)).xyz;\n#endif`;
   C.fog_pars_fragment = `#ifdef USE_FOG\n uniform vec3 fogColor; varying float vFogDepth; varying vec3 vAerialW;\n #ifdef FOG_EXP2\n uniform float fogDensity;\n #else\n uniform float fogNear; uniform float fogFar;\n #endif\n${AERIAL_GLSL}\n#endif`;
-  const B = B4(P), hw3 = P.d0 != null || P.y0 != null || P.w != null;   // the HW2 preset keeps its exact shader text
-  C.fog_fragment = hw3 ? `#ifdef USE_FOG\n #ifdef FOG_EXP2\n gl_FragColor.rgb = aerialMix3(gl_FragColor.rgb, vAerialW, cameraPosition, vec4(${f(P.rho0)}, ${f(P.rho1)}, ${f(P.ymax)}, fogDensity), vec4(${B.map(f).join(', ')}), fogColor, ${v3(HI)}, vec2(${f(P.h[0])}, ${f(P.h[1])}));\n #endif\n#endif`
+  const B = B4(P), hw3 = P.d0 != null || P.y0 != null || P.w != null, CB = P.near ? [...P.near, ...P.nearY] : null;   // the HW2 / HW3 presets keep their exact shader text
+  C.fog_fragment = CB ? `#ifdef USE_FOG\n #ifdef FOG_EXP2\n gl_FragColor.rgb = aerialMix3c(gl_FragColor.rgb, vAerialW, cameraPosition, vec4(${f(P.rho0)}, ${f(P.rho1)}, ${f(P.ymax)}, fogDensity), vec4(${B.map(f).join(', ')}), vec4(${CB.map(f).join(', ')}), fogColor, ${v3(HI)}, vec2(${f(P.h[0])}, ${f(P.h[1])}));\n #endif\n#endif`
+    : hw3 ? `#ifdef USE_FOG\n #ifdef FOG_EXP2\n gl_FragColor.rgb = aerialMix3(gl_FragColor.rgb, vAerialW, cameraPosition, vec4(${f(P.rho0)}, ${f(P.rho1)}, ${f(P.ymax)}, fogDensity), vec4(${B.map(f).join(', ')}), fogColor, ${v3(HI)}, vec2(${f(P.h[0])}, ${f(P.h[1])}));\n #endif\n#endif`
     : `#ifdef USE_FOG\n #ifdef FOG_EXP2\n gl_FragColor.rgb = aerialMix(gl_FragColor.rgb, vAerialW, cameraPosition, vec4(${f(P.rho0)}, ${f(P.rho1)}, ${f(P.ymax)}, fogDensity), fogColor, ${v3(HI)}, vec2(${f(P.h[0])}, ${f(P.h[1])}));\n #endif\n#endif`;
   scene.fog = new T.FogExp2(LO.clone(), 1);
   const api = {P, lo: LO, hi: HI, k: 1, set(k) { api.k = k; scene.fog.density = k; return api; },
-    uniforms: () => ({A: new T.Vector4(P.rho0, P.rho1, P.ymax, api.k), B: new T.Vector4(...B), lo: new T.Vector3(LO.r, LO.g, LO.b), hi: new T.Vector3(HI.r, HI.g, HI.b), H: new T.Vector2(P.h[0], P.h[1])})};
+    uniforms: () => ({A: new T.Vector4(P.rho0, P.rho1, P.ymax, api.k), B: new T.Vector4(...B), ...(CB ? {C: new T.Vector4(...CB)} : {}), lo: new T.Vector3(LO.r, LO.g, LO.b), hi: new T.Vector3(HI.r, HI.g, HI.b), H: new T.Vector2(P.h[0], P.h[1])})};
   return api;
 }
