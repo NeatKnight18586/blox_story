@@ -25,6 +25,8 @@ export const THEATRE = {
   // the sundial = the episode's clock: a front step before the stage (stage-left), a marble gnomon, 3 carved lines to the step's front edge; sundial(t) = the shadow tip
   sundial: {x: -9, w: 8, d: 3, h: 1.2, gnomon: {h: 1.7, len: 1.5, t: .4}, lines: [-38, 0, 38], lineW: .09, T: 60},
   crowd: {n: 300, spacing: 2.2, every: 2, seed: 5, headYawDeg: 28},
+  // GREEK-5 (opt-in, buildTheatre({disc: true})): a round marble SUNDIAL DISC on the orchestra floor, readable from straight above: 3 carved radial lines, a small gnomon at the centre; the shadow tip lands on line 1 / 2 / 3 at t = 0 / T/2 / T
+  sundialDisc: {x: -9, z: -8.2, r: 2.5, h: .42, lines: [-38, 0, 38], lineW: .1, gnomon: {h: .9, w: .28, len: .9}, tipR: .86, T: 60},
 };
 const D = Math.PI / 180;
 export const deg = D;
@@ -97,6 +99,13 @@ export function sundial(t, P = THEATRE) {
   let line = 0; S.lines.forEach((l, i) => { if (Math.abs(l - a) < Math.abs(S.lines[line] - a)) line = i; });
   return {base, tip: tip.map(v => +v.toFixed(4)), angleDeg: +a.toFixed(3), len: +len.toFixed(4), frac: +f.toFixed(4), line};
 }
+// sundialDisc(t, P): the round disc's shadow (GREEK-5), a pure function of t: the shadow runs from the gnomon's foot (disc centre) at angleDeg (from +z toward +x, line 0 at t = 0, line 2 at t = T) to tipR * r;
+// {centre: [x, topY, z], tip, angleDeg, len, frac, line (nearest carved line 0..2)}
+export function sundialDisc(t, P = THEATRE) {
+  const S = P.sundialDisc, f = Math.min(1, Math.max(0, t / S.T)), a = S.lines[0] + (S.lines.at(-1) - S.lines[0]) * f, len = S.r * S.tipR, c = [S.x, S.h, S.z];
+  let line = 0; S.lines.forEach((l, i) => { if (Math.abs(l - a) < Math.abs(S.lines[line] - a)) line = i; });
+  return {centre: c, tip: [+(c[0] + len * Math.sin(a * D)).toFixed(4), S.h, +(c[2] + len * Math.cos(a * D)).toFixed(4)], angleDeg: +a.toFixed(3), len: +len.toFixed(4), frac: +f.toFixed(4), line};
+}
 // a carved line at angle a runs from the gnomon's foot to the step's front edge (the step down to the orchestra), .15 short of it
 function lineLen(a, P = THEATRE) { const S = P.sundial, st = sundialStep(P), bz = st.z0 + .35, c = Math.cos(a * D), sx = Math.sin(a * D);
   let L = (st.z1 - .15 - bz) / Math.max(c, 1e-6); if (sx > 1e-6) L = Math.min(L, (st.x1 - .15 - S.x) / sx); if (sx < -1e-6) L = Math.min(L, (st.x0 + .15 - S.x) / sx); return L; }
@@ -150,7 +159,7 @@ export const setRadius = (P = THEATRE) => caveaOuter(P) + 6;
 // buildTheatre(T, {mats: {stone, ring, wood, terrain}, P, tile}) -> {group, tagged: {cavea, orchestra, stage, skene, plinths, columns, doors, terrain}, stats}
 // the terrain is one indexed polar mesh with a `grassMix` attribute (0 = packed earth near the theatre, 1 = dry grass) for the caller's terrain material
 // geometry: annular sectors (top + riser + outer + ends) with world-planar UVs (`tile` studs a texture repeat), merged one mesh per material and part.
-export function buildTheatre(T, {mats, P = THEATRE, tile = 7, segDeg = 2} = {}) {
+export function buildTheatre(T, {mats, P = THEATRE, tile = 7, segDeg = 2, disc = false} = {}) {
   const G = {stone: {cavea: [], stage: [], skene: []}, ring: {orchestra: [], plinths: [], columns: [], gnomon: [], dial: []}, wood: {doors: [], dial: []}};
   let IN = [0, 0, 0];   // the current solid's inside point: every quad is wound + lit facing away from it
   const quad = (arr, a, b, c, d) => { let n = cross(sub(d, a), sub(b, a)); const m = [(a[0] + c[0]) / 2 - IN[0], (a[1] + c[1]) / 2 - IN[1], (a[2] + c[2]) / 2 - IN[2]];
@@ -209,6 +218,12 @@ export function buildTheatre(T, {mats, P = THEATRE, tile = 7, segDeg = 2} = {}) 
     quad(G.ring.gnomon, [x0, y, bz], [x1, y, bz], [x1, y, bz + g.len], [x0, y, bz + g.len]);
     for (const a of SD.lines) { const L = lineLen(a, P), w = SD.lineW / 2, s = Math.sin(a * D), c = Math.cos(a * D), px = c * w, pz = -s * w, e = [SD.x + s * L, bz + c * L], y1 = y + .03; IN = [SD.x + s * L / 2, y, bz + c * L / 2];
       quad(G.wood.dial, [SD.x - px, y1, bz - pz], [SD.x + px, y1, bz + pz], [e[0] + px, y1, e[1] + pz], [e[0] - px, y1, e[1] - pz]); } }
+  // GREEK-5 opt-in: the round marble sundial disc on the orchestra floor (a cylinder of marble, 3 carved dark lines on top, a small marble fin at the centre)
+  if (disc && P.sundialDisc) { const SD = P.sundialDisc, n = 48, y = SD.h; IN = [SD.x, y / 2, SD.z]; const pt = (a, r, yy) => [SD.x + r * Math.sin(a), yy, SD.z + r * Math.cos(a)];
+    for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI, b = (i + 1) / n * 2 * Math.PI; tri(G.ring.dial, [SD.x, y, SD.z], pt(b, SD.r, y), pt(a, SD.r, y)); quad(G.ring.dial, pt(a, SD.r, 0), pt(b, SD.r, 0), pt(b, SD.r, y), pt(a, SD.r, y)); }
+    for (const a of SD.lines) { const s = Math.sin(a * D), c = Math.cos(a * D), w = SD.lineW / 2, px = c * w, pz = -s * w, e = [SD.x + s * SD.r * .97, SD.z + c * SD.r * .97], y1 = y + .02; IN = [SD.x, y, SD.z];
+      quad(G.wood.dial, [SD.x - px, y1, SD.z - pz], [SD.x + px, y1, SD.z + pz], [e[0] + px, y1, e[1] + pz], [e[0] - px, y1, e[1] - pz]); }
+    { const g = SD.gnomon; box(G.ring.gnomon, SD.x - g.w / 2, SD.x + g.w / 2, y, y + g.h, SD.z - g.len / 2, SD.z + .05); } }
   // -> meshes
   const group = new T.Group(); group.name = 'theatre'; const tagged = {}; let tris = 0;
   for (const [mk, parts] of Object.entries(G)) for (const [part, arr] of Object.entries(parts)) { if (!arr.length) continue;
