@@ -17,7 +17,7 @@
 //   STAGGERED in depth (front / middle / back: >= 2 distinct depth bands along the view axis, spread >= GROUP_RULE.depth studs). groupRule(m) is the pure verdict; parts/seashot.js measures m.
 // SCALE RULES (sequenceRules): story beats: every character >= 1/6 of the frame height; spectacle beats: epic, WITH a readable foreground anchor >= 1/6; never two
 //   consecutive shots of the same size class (XW topdown · W drone · M group · CU close · ECU detail).
-import {project, basis} from './cine.js';
+import {project, basis, aimAt} from './cine.js';
 
 const D = Math.PI / 180, add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], scl = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], len = a => Math.hypot(a[0], a[1], a[2]), norm = a => scl(a, 1 / (len(a) || 1)), clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -162,3 +162,98 @@ export function pickVariants(rows) {
     out.push({row: r.row, pick: best?.v ?? null, pass: !!best?.pass && best.size !== prev, sizeRepeat: best?.size === prev}); prev = best?.size ?? prev; }
   return out;
 }
+
+// ======================================================================================================================================================================================
+// COMPOSE BY CONSTRUCTION (owner 2026-12-10). The published math of Lino & Christie, "Efficient Composition for Virtual Camera Control" (SCA 2012) and "The Toric Space" (SIGGRAPH 2015), re-derived
+// here (no code copied): a shot is specified in SCREEN terms (where each subject's eyes sit, how big its head is) + a vantage direction, and the camera is SOLVED EXACTLY, no search, no scoring.
+//   ONE subject (composeOne): the distance from the fov (head height / frame height = headFrac  →  d = headH / (headFrac · 2 tan(fov/2)); an `extent` + `frac` + axis 'h' | 'w' sizes a set instead of a head);
+//     the camera stands on the vantage ray from the eyes; its aim is turned (2-D Newton, cine.js aimAt) until the eyes land on the asked screen point. Exact to 1e-6 NDC.
+//   TWO subjects (composeToric): the TORIC manifold. Rays through the two screen points subtend the angle alpha at the camera (known from the fov + the two NDC points); the camera lies on the surface of revolution
+//     {C : angle(A - C, B - C) = alpha} round the A-B axis. The vantage (yaw, el) picks the point of that surface on the ray from the midpoint of A and B (the angle falls monotonically from pi at the midpoint to 0,
+//     so the distance is found by bisection: exact, not a search over cameras). The orientation then comes from the two ray pairs (a triad rotation, no roll constraint): both subjects land EXACTLY on their screen points.
+//     THREE subjects: the toric pair is the outer two (left / right third); the third is placed by the staggering of the actors and only REPORTED (screen point + head size).
+// All numbers are fractions of the frame from the TOP-LEFT (x 0 = left, y 0 = top), like a director reads a monitor; NDC conversion inside.
+export const R6 = {head: 1.2, torso: 2.0, eyeBelowTop: .55};   // R6 studs: head height, torso (head to waist = head + torso), eyes sit .55 below the top of the head
+// default numbers measured from the owner's reference hits (Gneef, Noobified): MED eye line 30-38 % from the top, head-to-waist 45-60 % of the frame height, eye level or 5-10 deg low;
+// CU face 25-35 % of the frame height, eyes on the upper third; two/three-shots on the left / right thirds, staggered in depth; WIDE one centred subject, the fleet beyond.
+export const COMPOSITION = {
+  // MED (9:16 portrait: at 8 studs the frame is only ~3.7 studs wide, so a waist-up two-shot of figures 2.4 studs apart puts the two faces at x .2 / .8 = inside the left / right thirds; the third actor stands behind them in depth)
+  MED: {fov: 50, el: -5, eyeTop: .34, xs: [.2, .8], nominalDist: 8, band: {eyeTop: [.30, .38], headToWaist: [.35, .60]}},
+  CU: {fov: 50, el: -3, eyeTop: 1 / 3, x: .5, face: .30, nominalDist: 4, band: {eyeTop: [.28, .38], face: [.25, .35]}},
+  WIDE: {fov: 60, el: 20, centre: {x: .5, y: .62}, setW: 14, widthFrac: .85, nominalDist: 25, band: {widthFrac: [.7, .95]}},
+};
+const ndc = (x, y) => [2 * x - 1, 1 - 2 * y];
+const tanHalf = fov => Math.tan(fov * D / 2);
+// unit vector FROM the subject TO the camera for a vantage yaw round +y from +z (viewDir) and el above the horizon
+export const vantageDir = (yaw, el) => viewDir(yaw, el);
+// frame height at depth z for a vertical fov
+export const frameHeightAt = (z, fov) => 2 * z * tanHalf(fov);
+// ONE subject. subject = {eyes: [x, y, z], headH?} ; spec = {x, y (screen fractions of the eyes), head (head height / frame height) | extent + frac + axis}; vantage = {yaw, el, ref?: [x,y,z] the point the vantage ray starts from (default eyes)}
+export function composeOne(subject, spec, {fov, aspect = 9 / 16, yaw = 0, el = 0, ref = null} = {}) {
+  const E = subject.eyes, [xn, yn] = ndc(spec.x, spec.y), th = tanHalf(fov), axis = spec.axis ?? 'h';
+  const extent = spec.extent ?? subject.headH ?? R6.head, frac = spec.frac ?? spec.head;
+  if (!(frac > 0)) throw Error('composeOne: no size (spec.head or spec.frac)');
+  const depth = extent / (frac * 2 * th * (axis === 'w' ? aspect : 1));   // depth along the optical axis
+  const dir = vantageDir(yaw, el), R = ref ?? E; let dist = depth, P = null, T = null;
+  for (let k = 0; k < 6; k++) {   // the eyes sit off the optical axis: depth = dist · cos(off-axis angle); refine dist until the depth is the asked one
+    P = add(R, scl(dir, dist)); T = aimAt(P, E, xn, yn, fov, aspect);
+    const z = project({position: P, target: T, fov}, E, aspect).z; if (Math.abs(z - depth) < 1e-9) break; dist *= depth / z; }
+  return {position: P, target: T, fov, dist, depth, ndc: [xn, yn], pitch: Math.asin(clamp(norm(sub(T, P))[1], -1, 1)) / D};
+}
+// the angle (rad) the segment A-B subtends at C
+const subtended = (A, B, C) => { const a = norm(sub(A, C)), b = norm(sub(B, C)); return Math.acos(clamp(dot(a, b), -1, 1)); };
+// TWO subjects (toric). A, B = world points (the eyes); sA, sB = {x, y} screen fractions. Returns the exact camera {position, target, fov, roll (deg), err (max NDC error of the no-roll camera the engine renders), alpha, dist}
+export function composeToric(A, B, sA, sB, {fov, aspect = 9 / 16, yaw = 0, el = 0, level = true} = {}) {
+  let yB = sB.y, out = null;
+  for (let it = 0; it < (level ? 24 : 1); it++) {   // LEVEL: eyes at different heights make the exact toric camera roll; pin A and slide B's screen height until the camera has no roll (the engine renders no roll)
+    out = toric(A, B, sA, {x: sB.x, y: yB}, {fov, aspect, yaw, el}); if (!level || Math.abs(out.roll) < 1e-4) break;
+    yB = screenOf(out, B, aspect).y; }
+  return out;
+}
+function toric(A, B, sA, sB, {fov, aspect, yaw, el}) {
+  const ty = tanHalf(fov), tx = ty * aspect, [ax, ay] = ndc(sA.x, sA.y), [bx, by] = ndc(sB.x, sB.y);
+  const cA = norm([ax * tx, ay * ty, -1]), cB = norm([bx * tx, by * ty, -1]), alpha = Math.acos(clamp(dot(cA, cB), -1, 1));   // camera coordinates (right, up, back): right-handed, like the world
+  if (!(alpha > 1e-4)) throw Error('composeToric: the two screen points coincide');
+  const M = scl(add(A, B), .5), dir = vantageDir(yaw, el), D0 = len(sub(B, A));
+  let lo = 1e-3, hi = Math.max(400, D0 * 400); if (subtended(A, B, add(M, scl(dir, lo))) < alpha) throw Error('composeToric: the subjects are too close for this screen separation (no camera on the vantage ray)');
+  for (let k = 0; k < 80; k++) { const mid = (lo + hi) / 2; if (subtended(A, B, add(M, scl(dir, mid))) > alpha) lo = mid; else hi = mid; }   // angle falls with distance
+  const dist = (lo + hi) / 2, C = add(M, scl(dir, dist));
+  // orientation: the triad rotation taking the world rays (C to A, C to B) onto the camera rays (cA, cB)
+  const wA = norm(sub(A, C)), wB = norm(sub(B, C)), w3 = norm(cross3(wA, wB)), w2 = cross3(w3, wA), c3 = norm(cross3(cA, cB)), c2 = cross3(c3, cA);
+  const comb = k => add(add(scl(wA, cA[k]), scl(w2, c2[k])), scl(w3, c3[k]));   // camera axis k (0 right, 1 up, 2 back) in world coordinates: a proper rotation
+  const r = comb(0), u = comb(1), f = scl(comb(2), -1), r0 = norm(cross3(f, [0, 1, 0])), roll = Math.asin(clamp(dot(u, r0), -1, 1)) / D;
+  if (!(u[1] > 0)) throw Error('composeToric: the camera would be upside down (the subjects are in the wrong screen order for this vantage side)');
+  const cam = {position: C, target: add(C, scl(f, dist)), fov};   // what the engine renders: no roll
+  const err = Math.max(...[[A, ax, ay], [B, bx, by]].map(([p, x, y]) => { const q = project(cam, p, aspect); return Math.max(Math.abs(q.x - x), Math.abs(q.y - y)); }));
+  return {...cam, dist, alpha: alpha / D, roll, err};
+}
+const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+// where a world point lands (fractions from the top-left) and its head size, for a camera: the numbers every gate reads
+export function screenOf(cam, p, aspect = 9 / 16) { const q = project(cam, p, aspect); return {x: (q.x + 1) / 2, y: (1 - q.y) / 2, z: q.z}; }
+export const headFrac = (cam, eyes, headH = R6.head) => headH / frameHeightAt(project(cam, eyes, 9 / 16).z, cam.fov);
+// the horizon line as a fraction from the top (infinite distance): negative / above 1 = off screen. Camera pitch p (down positive) puts it at (1 - tan(p) / tan(fov/2)) / 2 from the top.
+export function horizonY(cam) { const f = norm(sub(cam.target, cam.position)), pitch = Math.asin(clamp(-f[1], -1, 1)); return (1 - Math.tan(pitch) / tanHalf(cam.fov)) / 2; }
+// ---- the three set-camera templates: each returns {cam, numbers} from the actors' world positions -----------------------------------------------------------------------------
+// actors = [{id, eyes: [x,y,z], headH, feetY}] in screen order left → right. yawVariant: degrees round the group centre (0 = the camera straight on the side the actors face; +25 / -25).
+// `facing` = the horizontal unit direction [x, z] the actors face (toward the camera side): yaw 0 puts the camera on that line.
+export function setupCamera(kind, actors, {facing, yawVariant = 0, aspect = 9 / 16, spec = null} = {}) {
+  const S = {...COMPOSITION[kind], ...(spec ?? {})}; if (!S.fov) throw Error('setupCamera: unknown setup ' + kind);
+  const base = Math.atan2(facing[0], facing[1]) / D, yaw = base + yawVariant, n = actors.length;
+  if (!n) throw Error('setupCamera: no actors');
+  const centre = scl(actors.reduce((s, a) => add(s, a.eyes), [0, 0, 0]), 1 / n), numbers = {kind, yawVariant, yaw: +yaw.toFixed(2), n};
+  let cam;
+  if (kind === 'CU') { const a = actors[0]; cam = composeOne(a, {x: S.x, y: S.eyeTop, head: S.face}, {fov: S.fov, aspect, yaw, el: S.el}); }
+  else if (kind === 'WIDE') { const g = {eyes: [centre[0], actors[0].feetY + 1.2, centre[2]]};   // the set's centre point at deck + 1.2 studs
+    cam = composeOne(g, {x: S.centre.x, y: S.centre.y, extent: S.setW, frac: S.widthFrac, axis: 'w'}, {fov: S.fov, aspect, yaw, el: S.el}); }
+  else { const ordered = [...actors].sort((p, q) => dot(sub(p.eyes, centre), facingRight(facing)) - dot(sub(q.eyes, centre), facingRight(facing)));   // left → right as the camera sees them
+    const L = ordered[0], Rr = ordered[ordered.length - 1];
+    if (n === 1) cam = composeOne(L, {x: .5, y: S.eyeTop, head: S.headToWaist * R6.head / (R6.head + R6.torso)}, {fov: S.fov, aspect, yaw, el: S.el});
+    else cam = composeToric(L.eyes, Rr.eyes, {x: S.xs[0], y: S.eyeTop}, {x: S.xs[1], y: S.eyeTop}, {fov: S.fov, aspect, yaw, el: S.el}); }
+  numbers.cam = {position: cam.position.map(v => +v.toFixed(3)), target: cam.target.map(v => +v.toFixed(3)), fov: cam.fov}; numbers.dist = +len(sub(cam.position, centre)).toFixed(2); numbers.roll = cam.roll == null ? 0 : +cam.roll.toFixed(2); numbers.err = cam.err == null ? 0 : +cam.err.toFixed(6);
+  numbers.actors = Object.fromEntries(actors.map(a => { const s = screenOf(cam, a.eyes, aspect), h = (a.headH ?? R6.head) / frameHeightAt(s.z, cam.fov);
+    return [a.id, {x: +s.x.toFixed(3), eyeY: +s.y.toFixed(3), head: +h.toFixed(3), headToWaist: +(h * (R6.head + R6.torso) / R6.head).toFixed(3), depth: +s.z.toFixed(2)}]; }));
+  numbers.horizon = +horizonY(cam).toFixed(3); numbers.camY = +cam.position[1].toFixed(2);
+  return {cam, numbers};
+}
+// the camera's right in the world for actors facing `facing` (camera looking against it): used to order the actors left → right
+const facingRight = facing => { const f = [-facing[0], 0, -facing[1]]; return cross3(f, [0, 1, 0]); };
