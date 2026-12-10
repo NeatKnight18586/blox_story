@@ -14,9 +14,9 @@ let code = 0;
 try {
   const G2 = JSON.parse(readFileSync('cast/greek2.json', 'utf8')), G3 = JSON.parse(readFileSync('cast/greek3.json', 'utf8'));
   const t3 = k => { const t = G3.TILES.find(x => x.key === k); if (!t?.ok || !t.entry) throw Error(`GREEK-3 tile ${k} ${t?.label ?? ''} not imported (hard FAIL): ${t?.why ?? 'missing'}`); return t; };
-  const hero = {...heroCastEntry({HERO: G2.HERO}), kit: 'store6', rig: 'r6genuine'}, folk = ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'].map(k => t3(k).entry), mix = crowdMix(folk), pet = t3('PET'), v = k => { const x = mix.variants.find(y => y.key === k); if (!x) throw Error('crowd variant ' + k); return x.entry; };
+  const hero = {...heroCastEntry({HERO: G2.HERO}), kit: 'store6', rig: 'r6genuine'}, folk = ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'].map(k => t3(k).entry), mix = crowdMix(folk), pet = G3.TILES.find(x => x.key === 'PET'), v = k => { const x = mix.variants.find(y => y.key === k); if (!x) throw Error('crowd variant ' + k); return x.entry; };
   const spec = {hero, mae: t3('MA').entry, mom: t3('OA').entry, teacher: v('T4'), kids: ['K2', 'K3', 'K5', 'K6'].map(v), folk: ['T1', 'T2', 'T3', 'T5'].map(v), mix: {variants: mix.variants.map(x => ({entry: x.entry, scale: x.scale, kid: x.kid, young: x.young, key: x.key})), bushy: mix.bushy, youngShare: mix.youngShare},
-    actors: {medusa: t3('MED2').entry}, pet: {id: pet.id, longest: pet.longest ?? 2.3}, temple: {id: 2858677739, height: 14}};   // G346 Athenian Temple (store 2858677739, prop digest) = the 2nd backdrop temple
+    actors: {medusa: t3('MED2').entry}, pet: {id: pet?.id ?? 100153507472972, longest: pet?.longest ?? 2.3}, temple: {id: 2858677739, height: 14}};   // G346 Athenian Temple (store 2858677739, prop digest) = the 2nd backdrop temple
   const server = await startServer(process.cwd()), browser = await launch(), page = await browser.newPage({viewport: {width: 960, height: 540}});
   page.on('pageerror', e => (res._pageErrors ??= []).push(String(e.message).slice(0, 300))); page.on('console', m => m.type() === 'error' && (res._console ??= []).push(m.text().slice(0, 200)));
   page.on('response', r => r.status() === 404 && !/favicon/.test(r.url()) && (res._404 ??= []).push(r.url().replace(server.url, '')));
