@@ -158,3 +158,9 @@ After the hook: store6 port decision + C-NEW (Opus), then the approved NEW KITs,
 - ROW 3 = the high view across from Rain-tier height (the owner's reference mood): the landscape + village tiny and hazy far below. Replaces the under-the-Mist rise (H5 was white mush).
 - The feet-CU test (W8/H6) is dropped: no picture-lock row needs it.
 - HOOK-WORLD-3 build (2026-12-10): haze preset `lastfloor3` (clear within ~600 studs and below y 200, height term on the point: near stalk solid, high decks + far land hazy); HDRI slot `sky_lastfloor_clear` = kloofendal_43d_clear_puresky; tiles R1a (30°/60), R1b (40°/66), R1c (35°/74 wide lens), R1n (R1b haze off), R3a (25 under the Rain deck), R3b (30 over it). Geometry found: the root flare is ~171 studs radius, so 'a few studs from the roots' puts the lens in a wall of stems; the hero's distance is solved on the mask (stalk ~65 % of the bottom band) and capped so the tip + top deck stay above the frame (lens 310–420 studs from the axis). 45°/50° pitch cannot keep the hero's face in frame with the tip hidden (kit lookUp fit). Haze gate measured per row inside each third (whole-third numbers reported).
+
+## HOOK-WORLD-3 DECISIONS (Mark, 2026-12-10)
+- ROW 1 APPROVED: **R1a** (30° up, fov 60; haze preset lastfloor3; HDRI kloofendal_43d_clear_puresky). Farm run 48486275168.
+- Row 3 is fixed INSIDE the hook previs: haze by DISTANCE FROM THE CAMERA (the near stalk solid at any height), W1 far below and tiny, a real distant landscape instead of flat grey strips.
+- Next session = HOOK PREVIS rows 1–3 (house format: per-row stills with 2–3 camera variants + gates + a 3-frame motion strip per row). The failing giant-vest test in tests/v2 (pre-existing since RIG-3d or earlier) is fixed first.
+
