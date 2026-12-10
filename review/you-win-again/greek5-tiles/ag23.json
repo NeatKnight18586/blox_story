@@ -1,0 +1,609 @@
+{
+ "_meta": {
+  "tiles": [
+   "AG2",
+   "AG3"
+  ]
+ },
+ "_build": {
+  "errors": [],
+  "items": {},
+  "materials": {
+   "stone": "white_sandstone_blocks_02",
+   "marble": "marble_01",
+   "earth": "dry_ground_01",
+   "ground": "G2 grass_ground",
+   "wood": "wood_table_worn"
+  },
+  "agora": {
+   "tris": 4424
+  },
+  "temple": {
+   "id": 2858677739,
+   "size": [
+    40.7,
+    14,
+    30.9
+   ]
+  },
+  "store": {
+   "used": [
+    {
+     "id": 11889362267,
+     "role": "chariot G122",
+     "size": [
+      4.55,
+      4.1,
+      9.52
+     ]
+    },
+    {
+     "id": 633342608,
+     "role": "house G19",
+     "size": [
+      16.41,
+      7.5,
+      16.7
+     ]
+    },
+    {
+     "id": 73534949077766,
+     "role": "amphora G61",
+     "size": [
+      1.74,
+      2.3,
+      1.22
+     ]
+    },
+    {
+     "id": 73534949077766,
+     "role": "amphora G61",
+     "size": [
+      1.74,
+      2.3,
+      1.22
+     ]
+    },
+    {
+     "id": 73534949077766,
+     "role": "amphora G61",
+     "size": [
+      1.74,
+      2.3,
+      1.22
+     ]
+    },
+    {
+     "id": 99168734403554,
+     "role": "hand mirror G174",
+     "size": [
+      0.65,
+      0.15,
+      1.5
+     ]
+    }
+   ],
+   "missing": []
+  },
+  "cypress": {
+   "id": "procedural column card (slim, pointed)",
+   "n": 14
+  },
+  "house": {
+   "tris": 3075
+  },
+  "cypressTheatre": 103,
+  "medusa": {
+   "size": [
+    8.38,
+    12.5,
+    4.39
+   ]
+  },
+  "crowd": {
+   "n": 300,
+   "variants": 10,
+   "kids": 4,
+   "youngShare": 0.62,
+   "bushy": 0,
+   "tris": 1682508
+  },
+  "pet": {
+   "size": [
+    1.95,
+    1.96,
+    2.3
+   ],
+   "ax": "z",
+   "dir": -1,
+   "len": 2.3,
+   "head": [
+    0.08,
+    0.43,
+    -0.83
+   ],
+   "r": 0.2
+  },
+  "tris": 3340974
+ },
+ "_info": {
+  "env": {
+   "key": "H1",
+   "id": "lonely_road_afternoon_puresky",
+   "name": "Lonely Road Afternoon (Pure Sky)",
+   "file": "lonely_road_afternoon_puresky_1k.hdr",
+   "w": 1024,
+   "h": 512,
+   "sunU": 0.6,
+   "sunEl": 32,
+   "exposure": 1.12,
+   "hdriSunEl": 9,
+   "sunColor": "#ffd9b4"
+  },
+  "sun": {
+   "phiDeg": 54,
+   "el": 32,
+   "color": "#ffd9b4",
+   "psiDeg": 119
+  },
+  "exposure": 1.12,
+  "errors": [],
+  "pack": {
+   "loaded": 18,
+   "missing": 0,
+   "error": null
+  }
+ },
+ "_buildSec": 62,
+ "AG2": {
+  "file": "AG2.png",
+  "files": null,
+  "states": null,
+  "gate": {
+   "pass": true,
+   "rule": {
+    "min": 0.25,
+    "union": [
+     "teacher",
+     "hero",
+     "kid"
+    ],
+    "unocc": [
+     "teacher",
+     "hero"
+    ],
+    "hide": [],
+    "need": []
+   },
+   "covered": 0.2508,
+   "unoccluded": {
+    "teacher": 0.901,
+    "hero": 0.999
+   },
+   "clearance": 10.05,
+   "pixels": {
+    "hero": 6631,
+    "teacher": 5267,
+    "kid": 5424,
+    "banner": 4321,
+    "agora": 106532,
+    "house": 28,
+    "bed": 202,
+    "sign": 67,
+    "other": 18
+   }
+  },
+  "cam": {
+   "label": "az-15 el20",
+   "pos": [
+    -22.4,
+    9.75,
+    13.8
+   ],
+   "target": [
+    -17.6,
+    3,
+    -4.12
+   ],
+   "fov": 34,
+   "sunAngle": 130
+  },
+  "tried": [
+   {
+    "i": 0,
+    "label": "az-15 el8",
+    "pass": false,
+    "covered": 0.3636,
+    "unocc": {
+     "teacher": 0.833,
+     "hero": 0.999
+    },
+    "clear": null
+   },
+   {
+    "i": 1,
+    "label": "az-15 el14",
+    "pass": false,
+    "covered": 0.2886,
+    "unocc": {
+     "teacher": 0.881,
+     "hero": 0.999
+    },
+    "clear": null
+   },
+   {
+    "i": 2,
+    "label": "az-15 el4",
+    "pass": false,
+    "covered": 0.4187,
+    "unocc": {
+     "teacher": 0.833,
+     "hero": 0.998
+    },
+    "clear": null
+   },
+   {
+    "i": 3,
+    "label": "az-15 el20",
+    "pass": true,
+    "covered": 0.2508,
+    "unocc": {
+     "teacher": 0.901,
+     "hero": 0.999
+    },
+    "clear": 10.05
+   }
+  ],
+  "sec": 7
+ },
+ "AG3": {
+  "file": "AG3.png",
+  "files": null,
+  "states": null,
+  "gate": {
+   "pass": false,
+   "rule": {
+    "min": 0.25,
+    "union": [
+     "hero",
+     "prop"
+    ],
+    "unocc": [
+     "hero",
+     "prop"
+    ],
+    "hide": [],
+    "need": []
+   },
+   "covered": 0.463,
+   "unoccluded": {
+    "hero": 1,
+    "prop": 0.521
+   },
+   "clearance": null,
+   "pixels": {
+    "hero": 19023,
+    "prop": 8396,
+    "agora": 87591,
+    "house": 465,
+    "sign": 104,
+    "other": 506
+   }
+  },
+  "cam": {
+   "label": "az0 el4",
+   "pos": [
+    15.3,
+    3.97,
+    17.05
+   ],
+   "target": [
+    15.3,
+    3,
+    3.17
+   ],
+   "fov": 36,
+   "sunAngle": 115
+  },
+  "tried": [
+   {
+    "i": 0,
+    "label": "az-15 el8",
+    "pass": false,
+    "covered": 0.3111,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.526
+    },
+    "clear": null
+   },
+   {
+    "i": 1,
+    "label": "az-15 el14",
+    "pass": false,
+    "covered": 0.2674,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.545
+    },
+    "clear": null
+   },
+   {
+    "i": 2,
+    "label": "az-15 el4",
+    "pass": false,
+    "covered": 0.3478,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.527
+    },
+    "clear": null
+   },
+   {
+    "i": 3,
+    "label": "az-30 el8",
+    "pass": false,
+    "covered": 0.2754,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.527
+    },
+    "clear": null
+   },
+   {
+    "i": 4,
+    "label": "az-30 el14",
+    "pass": false,
+    "covered": 0.2346,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.539
+    },
+    "clear": null
+   },
+   {
+    "i": 5,
+    "label": "az-30 el4",
+    "pass": false,
+    "covered": 0.3114,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.518
+    },
+    "clear": null
+   },
+   {
+    "i": 6,
+    "label": "az0 el8",
+    "pass": false,
+    "covered": 0.4241,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.503
+    },
+    "clear": null
+   },
+   {
+    "i": 7,
+    "label": "az0 el14",
+    "pass": false,
+    "covered": 0.3781,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.492
+    },
+    "clear": null
+   },
+   {
+    "i": 8,
+    "label": "az0 el4",
+    "pass": false,
+    "covered": 0.463,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.521
+    },
+    "clear": null
+   },
+   {
+    "i": 9,
+    "label": "az-45 el8",
+    "pass": false,
+    "covered": 0.2746,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.634
+    },
+    "clear": null
+   },
+   {
+    "i": 10,
+    "label": "az-45 el14",
+    "pass": false,
+    "covered": 0.2346,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.636
+    },
+    "clear": null
+   },
+   {
+    "i": 11,
+    "label": "az-45 el4",
+    "pass": false,
+    "covered": 0.3101,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.64
+    },
+    "clear": null
+   },
+   {
+    "i": 12,
+    "label": "az15 el8",
+    "pass": false,
+    "covered": 0.324,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.507
+    },
+    "clear": null
+   },
+   {
+    "i": 13,
+    "label": "az15 el14",
+    "pass": false,
+    "covered": 0.2906,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.489
+    },
+    "clear": null
+   },
+   {
+    "i": 14,
+    "label": "az15 el4",
+    "pass": false,
+    "covered": 0.3846,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.527
+    },
+    "clear": null
+   },
+   {
+    "i": 15,
+    "label": "az-60 el8",
+    "pass": false,
+    "covered": 0.2677,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.788
+    },
+    "clear": null
+   },
+   {
+    "i": 16,
+    "label": "az-60 el14",
+    "pass": false,
+    "covered": 0.2311,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.806
+    },
+    "clear": null
+   },
+   {
+    "i": 17,
+    "label": "az-60 el4",
+    "pass": false,
+    "covered": 0.3025,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.781
+    },
+    "clear": null
+   },
+   {
+    "i": 18,
+    "label": "az30 el8",
+    "pass": false,
+    "covered": 0.2595,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.529
+    },
+    "clear": null
+   },
+   {
+    "i": 19,
+    "label": "az30 el14",
+    "pass": false,
+    "covered": 0.2227,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.512
+    },
+    "clear": null
+   },
+   {
+    "i": 20,
+    "label": "az30 el4",
+    "pass": false,
+    "covered": 0.3254,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.545
+    },
+    "clear": null
+   },
+   {
+    "i": 21,
+    "label": "az45 el8",
+    "pass": false,
+    "covered": 0.2441,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.542
+    },
+    "clear": null
+   },
+   {
+    "i": 22,
+    "label": "az45 el14",
+    "pass": false,
+    "covered": 0.2084,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.53
+    },
+    "clear": null
+   },
+   {
+    "i": 23,
+    "label": "az45 el4",
+    "pass": false,
+    "covered": 0.2781,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.569
+    },
+    "clear": null
+   },
+   {
+    "i": 24,
+    "label": "az60 el8",
+    "pass": false,
+    "covered": 0.2249,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.652
+    },
+    "clear": null
+   },
+   {
+    "i": 25,
+    "label": "az60 el14",
+    "pass": false,
+    "covered": 0.1908,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.643
+    },
+    "clear": null
+   },
+   {
+    "i": 26,
+    "label": "az60 el4",
+    "pass": false,
+    "covered": 0.2532,
+    "unocc": {
+     "hero": 1,
+     "prop": 0.66
+    },
+    "clear": null
+   }
+  ],
+  "sec": 21
+ }
+}
