@@ -1,0 +1,715 @@
+{
+ "_meta": {
+  "tiles": [
+   "TH8",
+   "TH9",
+   "PET",
+   "TH11"
+  ]
+ },
+ "_build": {
+  "errors": [],
+  "items": {},
+  "materials": {
+   "stone": "white_sandstone_blocks_02",
+   "marble": "marble_01",
+   "earth": "dry_ground_01",
+   "ground": "G2 grass_ground",
+   "wood": "wood_table_worn"
+  },
+  "agora": {
+   "tris": 4424
+  },
+  "temple": {
+   "id": 2858677739,
+   "size": [
+    40.7,
+    14,
+    30.9
+   ]
+  },
+  "store": {
+   "used": [
+    {
+     "id": 11889362267,
+     "role": "chariot G122",
+     "size": [
+      4.55,
+      4.1,
+      9.52
+     ]
+    },
+    {
+     "id": 633342608,
+     "role": "house G19",
+     "size": [
+      16.41,
+      7.5,
+      16.7
+     ]
+    },
+    {
+     "id": 73534949077766,
+     "role": "amphora G61",
+     "size": [
+      1.74,
+      2.3,
+      1.22
+     ]
+    },
+    {
+     "id": 73534949077766,
+     "role": "amphora G61",
+     "size": [
+      1.74,
+      2.3,
+      1.22
+     ]
+    },
+    {
+     "id": 73534949077766,
+     "role": "amphora G61",
+     "size": [
+      1.74,
+      2.3,
+      1.22
+     ]
+    },
+    {
+     "id": 99168734403554,
+     "role": "hand mirror G174",
+     "size": [
+      0.65,
+      0.15,
+      1.5
+     ]
+    }
+   ],
+   "missing": []
+  },
+  "cypress": {
+   "id": "procedural column card (slim, pointed)",
+   "n": 14
+  },
+  "house": {
+   "tris": 3075
+  },
+  "cypressTheatre": 103,
+  "medusa": {
+   "size": [
+    8.38,
+    12.5,
+    4.39
+   ]
+  },
+  "crowd": {
+   "n": 300,
+   "variants": 10,
+   "kids": 4,
+   "youngShare": 0.62,
+   "bushy": 0,
+   "tris": 1682508
+  },
+  "pet": {
+   "size": [
+    1.95,
+    1.96,
+    2.3
+   ],
+   "ax": "z",
+   "dir": -1,
+   "len": 2.3,
+   "head": [
+    0.08,
+    0.43,
+    -0.83
+   ],
+   "r": 0.2
+  },
+  "tris": 3340974
+ },
+ "_info": {
+  "env": {
+   "key": "H1",
+   "id": "lonely_road_afternoon_puresky",
+   "name": "Lonely Road Afternoon (Pure Sky)",
+   "file": "lonely_road_afternoon_puresky_1k.hdr",
+   "w": 1024,
+   "h": 512,
+   "sunU": 0.6,
+   "sunEl": 32,
+   "exposure": 1.12,
+   "hdriSunEl": 9,
+   "sunColor": "#ffd9b4"
+  },
+  "sun": {
+   "phiDeg": 54,
+   "el": 32,
+   "color": "#ffd9b4",
+   "psiDeg": 119
+  },
+  "exposure": 1.12,
+  "errors": [],
+  "pack": {
+   "loaded": 18,
+   "missing": 0,
+   "error": null
+  }
+ },
+ "_buildSec": 43,
+ "TH8": {
+  "file": null,
+  "files": [
+   "TH8a.png",
+   "TH8b.png",
+   "TH8c.png"
+  ],
+  "states": [
+   {
+    "t": 0,
+    "line": 0,
+    "angleDeg": -38,
+    "tip": [
+     -10.3237,
+     0.42,
+     -6.5058
+    ]
+   },
+   {
+    "t": 30,
+    "line": 1,
+    "angleDeg": 0,
+    "tip": [
+     -9,
+     0.42,
+     -6.05
+    ]
+   },
+   {
+    "t": 60,
+    "line": 2,
+    "angleDeg": 38,
+    "tip": [
+     -7.6763,
+     0.42,
+     -6.5058
+    ]
+   }
+  ],
+  "gate": {
+   "pass": true,
+   "rule": {
+    "min": 0.2,
+    "union": [
+     "sundial"
+    ],
+    "unocc": [
+     "sundial"
+    ],
+    "hide": [],
+    "need": []
+   },
+   "covered": 0.3575,
+   "unoccluded": {
+    "sundial": 1
+   },
+   "clearance": 10.18,
+   "pixels": {
+    "sundial": 30973,
+    "agora": 20,
+    "house": 348,
+    "stageset": 8751,
+    "other": 89074
+   }
+  },
+  "cam": {
+   "label": "topdown h11.5",
+   "pos": [
+    -9,
+    11.5,
+    -8.22
+   ],
+   "target": [
+    -9,
+    0.42,
+    -8.2
+   ],
+   "fov": 34,
+   "sunAngle": 180
+  },
+  "tried": [
+   {
+    "i": 0,
+    "label": "topdown h11.5",
+    "pass": true,
+    "covered": 0.3575,
+    "unocc": {
+     "sundial": 1
+    },
+    "clear": 10.18
+   }
+  ],
+  "sec": 7
+ },
+ "TH9": {
+  "file": null,
+  "files": [
+   "TH9a.png",
+   "TH9b.png"
+  ],
+  "states": [
+   {
+    "face": "neutral"
+   },
+   {
+    "face": "sad_soft",
+    "gate": true
+   }
+  ],
+  "gate": {
+   "pass": true,
+   "rule": {
+    "min": 0.25,
+    "union": [
+     "kidpair",
+     "medusa"
+    ],
+    "unocc": [
+     "kidpair",
+     "medusa"
+    ],
+    "hide": [],
+    "need": []
+   },
+   "covered": 0.2967,
+   "unoccluded": {
+    "kidpair": 0.999,
+    "medusa": 1
+   },
+   "clearance": 11.75,
+   "pixels": {
+    "kidpair": 3759,
+    "medusa": 15705,
+    "sundial": 12,
+    "agora": 6,
+    "house": 261,
+    "stageset": 70767,
+    "other": 21825
+   }
+  },
+  "cam": {
+   "label": "az-25 el6",
+   "pos": [
+    -11.94,
+    11.77,
+    6.1
+   ],
+   "target": [
+    -1.82,
+    9.25,
+    -15.6
+   ],
+   "fov": 40,
+   "sunAngle": 140
+  },
+  "tried": [
+   {
+    "i": 0,
+    "label": "az-25 el6",
+    "pass": true,
+    "covered": 0.2967,
+    "unocc": {
+     "kidpair": 0.999,
+     "medusa": 1
+    },
+    "clear": 11.75
+   }
+  ],
+  "sec": 5
+ },
+ "PET": {
+  "file": null,
+  "files": [
+   "PETa.png",
+   "PETb.png"
+  ],
+  "states": [
+   {
+    "eyes": "open"
+   },
+   {
+    "eyes": "closed"
+   }
+  ],
+  "gate": {
+   "pass": false,
+   "rule": {
+    "min": 0.25,
+    "union": [
+     "pet"
+    ],
+    "unocc": [
+     "pet"
+    ],
+    "hide": [],
+    "need": []
+   },
+   "covered": 0.3467,
+   "unoccluded": {
+    "pet": 0.994
+   },
+   "clearance": 1.25,
+   "pixels": {
+    "pet": 20266,
+    "agora": 66,
+    "house": 66358,
+    "bed": 26550,
+    "other": 7534
+   }
+  },
+  "cam": {
+   "label": "pet az-90 el40",
+   "pos": [
+    1.5,
+    7.31,
+    -3.05
+   ],
+   "target": [
+    6,
+    3.53,
+    -3.05
+   ],
+   "fov": 30,
+   "sunAngle": 180
+  },
+  "tried": [
+   {
+    "i": 0,
+    "label": "pet az0 el30",
+    "pass": false,
+    "covered": 0.2197,
+    "unocc": {
+     "pet": 1
+    },
+    "clear": null
+   },
+   {
+    "i": 1,
+    "label": "pet az0 el40",
+    "pass": false,
+    "covered": 0.2174,
+    "unocc": {
+     "pet": 0.993
+    },
+    "clear": null
+   },
+   {
+    "i": 2,
+    "label": "pet az0 el22",
+    "pass": false,
+    "covered": 0.229,
+    "unocc": {
+     "pet": 0.999
+    },
+    "clear": null
+   },
+   {
+    "i": 3,
+    "label": "pet az20 el30",
+    "pass": false,
+    "covered": 0,
+    "unocc": {
+     "pet": 0
+    },
+    "clear": null
+   },
+   {
+    "i": 4,
+    "label": "pet az20 el40",
+    "pass": false,
+    "covered": 0.163,
+    "unocc": {
+     "pet": 0.989
+    },
+    "clear": null
+   },
+   {
+    "i": 5,
+    "label": "pet az20 el22",
+    "pass": false,
+    "covered": 0,
+    "unocc": {
+     "pet": 0
+    },
+    "clear": null
+   },
+   {
+    "i": 6,
+    "label": "pet az-20 el30",
+    "pass": false,
+    "covered": 0.1894,
+    "unocc": {
+     "pet": 0.998
+    },
+    "clear": null
+   },
+   {
+    "i": 7,
+    "label": "pet az-20 el40",
+    "pass": false,
+    "covered": 0.1823,
+    "unocc": {
+     "pet": 1
+    },
+    "clear": null
+   },
+   {
+    "i": 8,
+    "label": "pet az-20 el22",
+    "pass": false,
+    "covered": 0.2009,
+    "unocc": {
+     "pet": 0.997
+    },
+    "clear": null
+   },
+   {
+    "i": 9,
+    "label": "pet az40 el30",
+    "pass": false,
+    "covered": 0,
+    "unocc": {
+     "pet": 0
+    },
+    "clear": null
+   },
+   {
+    "i": 10,
+    "label": "pet az40 el40",
+    "pass": false,
+    "covered": 0,
+    "unocc": {
+     "pet": 0
+    },
+    "clear": null
+   },
+   {
+    "i": 11,
+    "label": "pet az40 el22",
+    "pass": false,
+    "covered": 0,
+    "unocc": {
+     "pet": 0
+    },
+    "clear": null
+   },
+   {
+    "i": 12,
+    "label": "pet az-40 el30",
+    "pass": false,
+    "covered": 0.1783,
+    "unocc": {
+     "pet": 0.998
+    },
+    "clear": null
+   },
+   {
+    "i": 13,
+    "label": "pet az-40 el40",
+    "pass": false,
+    "covered": 0.1699,
+    "unocc": {
+     "pet": 0.999
+    },
+    "clear": null
+   },
+   {
+    "i": 14,
+    "label": "pet az-40 el22",
+    "pass": false,
+    "covered": 0.1882,
+    "unocc": {
+     "pet": 0.996
+    },
+    "clear": null
+   },
+   {
+    "i": 15,
+    "label": "pet az60 el30",
+    "pass": false,
+    "covered": 0,
+    "unocc": {
+     "pet": 0
+    },
+    "clear": null
+   },
+   {
+    "i": 16,
+    "label": "pet az60 el40",
+    "pass": false,
+    "covered": 0,
+    "unocc": {
+     "pet": 0
+    },
+    "clear": null
+   },
+   {
+    "i": 17,
+    "label": "pet az60 el22",
+    "pass": false,
+    "covered": 0,
+    "unocc": {
+     "pet": 0
+    },
+    "clear": null
+   },
+   {
+    "i": 18,
+    "label": "pet az-60 el30",
+    "pass": false,
+    "covered": 0.2076,
+    "unocc": {
+     "pet": 0.998
+    },
+    "clear": null
+   },
+   {
+    "i": 19,
+    "label": "pet az-60 el40",
+    "pass": false,
+    "covered": 0.205,
+    "unocc": {
+     "pet": 0.998
+    },
+    "clear": null
+   },
+   {
+    "i": 20,
+    "label": "pet az-60 el22",
+    "pass": false,
+    "covered": 0.2141,
+    "unocc": {
+     "pet": 0.997
+    },
+    "clear": null
+   },
+   {
+    "i": 21,
+    "label": "pet az90 el30",
+    "pass": false,
+    "covered": 0,
+    "unocc": {
+     "pet": 0
+    },
+    "clear": null
+   },
+   {
+    "i": 22,
+    "label": "pet az90 el40",
+    "pass": false,
+    "covered": 0,
+    "unocc": {
+     "pet": 0
+    },
+    "clear": null
+   },
+   {
+    "i": 23,
+    "label": "pet az90 el22",
+    "pass": false,
+    "covered": 0,
+    "unocc": {
+     "pet": 0
+    },
+    "clear": null
+   },
+   {
+    "i": 24,
+    "label": "pet az-90 el30",
+    "pass": false,
+    "covered": 0.3403,
+    "unocc": {
+     "pet": 0.992
+    },
+    "clear": 0.58
+   },
+   {
+    "i": 25,
+    "label": "pet az-90 el40",
+    "pass": false,
+    "covered": 0.3467,
+    "unocc": {
+     "pet": 0.994
+    },
+    "clear": 1.25
+   },
+   {
+    "i": 26,
+    "label": "pet az-90 el22",
+    "pass": false,
+    "covered": 0.3451,
+    "unocc": {
+     "pet": 0.989
+    },
+    "clear": 0.27
+   }
+  ],
+  "sec": 4
+ },
+ "TH11": {
+  "file": "TH11.png",
+  "files": null,
+  "states": null,
+  "gate": {
+   "pass": true,
+   "rule": {
+    "min": 0.25,
+    "union": [
+     "crowd"
+    ],
+    "unocc": [
+     "crowd"
+    ],
+    "hide": [],
+    "need": []
+   },
+   "covered": 0.5185,
+   "unoccluded": {
+    "crowd": 0.997
+   },
+   "clearance": 2.4,
+   "pixels": {
+    "crowd": 35309,
+    "other": 41328
+   }
+  },
+  "cam": {
+   "label": "crowd ty14 fov58 tx0",
+   "pos": [
+    0,
+    5.4,
+    -13.7
+   ],
+   "target": [
+    0,
+    14,
+    42
+   ],
+   "fov": 58,
+   "sunAngle": 100
+  },
+  "tried": [
+   {
+    "i": 0,
+    "label": "crowd ty14 fov58 tx0",
+    "pass": true,
+    "covered": 0.5185,
+    "unocc": {
+     "crowd": 0.997
+    },
+    "clear": 2.4
+   }
+  ],
+  "sec": 5
+ }
+}
