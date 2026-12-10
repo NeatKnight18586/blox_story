@@ -11,7 +11,7 @@ export const AGORA = {
   lectern: {x: -17.5, z: -9.3, h: 3.1},
   temples: [{x: -14, z: -26, cols: 6, w: 18, h: 12, d: 8}, {x: 20, z: -28, store: 'G346', cols: 6, w: 18, h: 12, d: 8}],   // backdrop temple fronts; G346 (Athenian Temple, store 2858677739) is swapped in by the fixture when it is cached
   stalls: [{x: 2, z: -8.6, awning: ['#b9553a', '#efe3c9']}, {x: 8.4, z: -8.6, awning: ['#3f6f8f', '#efe3c9']}, {x: 14.8, z: -8.6, awning: ['#c8a23a', '#efe3c9']}],
-  banner: {between: [6, 7], w: 5.2, h: 2.6, y: 5.0},   // hung between stoa columns (index in 0..cols-1) -> x from colX()
+  banner: {between: [5, 7], w: 5.8, h: 3.2, y: 4.5},   // hung between two stoa columns (index in 0..cols-1, 2 bays apart) -> x from colX()
   signpost: {x: 3.2, z: 5.6, h: 6.2, pointsTo: -1},   // the theatre is to +x; the arrow points -x (the wrong way)
   busStop: {x: 17, z: 4.6, sign: 3.8},
   chariot: {z: 2.2, speed: 13, x0: 40, x1: -40, wheelR: 1.1},   // rolls along -x at z = chariot.z

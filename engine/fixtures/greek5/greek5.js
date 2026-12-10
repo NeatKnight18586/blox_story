@@ -1,0 +1,266 @@
+// engine/fixtures/greek5/greek5.js — GREEK-5 look-dev stage: the AG agora kit + HO house kit (parts/locations/agora.js, house.js) + the theatre kit's stage (parts/locations/theatre.js) with the review fixes
+// (round marble sundial disc, slim pointed cypress, crowd hair mix with kids), real assets only (LESSONS 5): CC0 materials, Roblox cast through store6 r6genuine, the G346 Athenian Temple store model as the second backdrop,
+// the pet snake G292 (prop digest) with open / closed eye decals. Light = look5 EXACTLY as the theatre stage: ONE HDRI (H1) + ONE sun (THEATRE.light: 32 deg, warm) + ONE exposure; the world is turned by one fixed PSI;
+// HO adds only practical lamps (lamp, candle, window, moon) and its night variant swaps the sun for the moon (never too dark: HOUSE.light.night.exposureGain). A missing asset is a hard FAIL naming it (LESSONS 4).
+// window.__g5: async build(spec) -> report;  tile(name, opts) -> {png | pngs, states, gate, cam};  info()
+import * as T from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {Reflector} from 'three/addons/objects/Reflector.js';
+import {GRADE_GLSL} from '../../lookv3.js';
+import {samplePose, applyPoseSample} from '../../poses.js';
+import {setFaceSet6, setDashBrows6, setFace6} from '../../../avatar-style/faces6.js';
+import {loadItem, robloxProp} from '../../roblox.js';
+import {buildStoreCastActor} from '../../store6.js';
+import {paintActor, CREW} from '../../paint5.js';
+import {THEATRE, buildTheatre, crowdSeats, stageMark, treeSpots, caveaOuter, sundialDisc} from '../../../parts/locations/theatre.js';
+import {AGORA, buildAgora, buildChariot, mark as agoraMark, benchSeats, chariotAt, dustAt, colX, extent} from '../../../parts/locations/agora.js';
+import {HOUSE, buildHouse, mark as houseMark, plateSpots, candleAt} from '../../../parts/locations/house.js';
+import {cypressCard} from '../../../parts/locations/cypress.js';
+import {kidOf, MEDUSA_FACES, petEyes, youngShareOf} from '../../castvariants.js';
+
+const base = new URL('../../../', import.meta.url), q = new URLSearchParams(location.search), D = Math.PI / 180;
+const renderer = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); renderer.setPixelRatio(1); renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.toneMapping = T.NoToneMapping; document.body.appendChild(renderer.domElement);
+const scene = new T.Scene(), camera = new T.PerspectiveCamera(40, 16 / 9, .1, 6000), errors = [];
+const LP = THEATRE.light, HKEY = q.get('hdri') ?? 'H1', GKEY = q.get('ground') ?? THEATRE.ground?.pick ?? 'G2', EXPO0 = LP.exposure ?? 1;
+const MAN = await fetch(new URL('renders/cache/assets/manifest.json', base)).then(r => (r.ok ? r.json() : null)).catch(() => null);
+const TM = await fetch(new URL('renders/cache/theatre/manifest.json', base)).then(r => (r.ok ? r.json() : null)).catch(() => null);
+if (!MAN) errors.push('no CC0 manifest (renders/cache/assets/manifest.json)'); if (!TM) errors.push('no theatre CC0 manifest (renders/cache/theatre/manifest.json)');
+// ---- ONE HDRI (env + sky) + ONE sun: the theatre stage's block, unchanged ------------------------------------------------------------------------------------------------------
+const ENV = {sunU: 0, sunEl: 30, sunColor: '#fff3e2', info: null};
+{ const h = TM?.hdri?.[HKEY];
+  if (!h || h.error || !h.file) errors.push(`no HDRI ${HKEY} in the theatre CC0 cache` + (h?.error ? ': ' + h.error : '')); else {
+    const {HDRLoader} = await import('three/addons/loaders/HDRLoader.js'), tx = await new HDRLoader().setDataType(T.HalfFloatType).loadAsync(new URL(`${h.dir}/${h.id}/${h.file}`, base).href);
+    const im = tx.image, w = im.width, hh = im.height, ch = im.data.length / (w * hh), Dd = im.data, f = v => T.DataUtils.fromHalfFloat(v); let best = -1, bx = 0, by = 0;
+    for (let y = 0; y < hh; y++) { const el = (.5 - (y + .5) / hh) * Math.PI; if (Math.abs(el) > 1.4) continue; for (let x = 0; x < w; x++) { const o = (y * w + x) * ch, l = f(Dd[o]) + f(Dd[o + 1]) + f(Dd[o + 2]); if (l > best) { best = l; bx = x; by = y; } } }
+    const sun = [0, 0, 0]; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const yy = Math.min(hh - 1, Math.max(0, by + dy)), xx = (bx + dx + w) % w, o = (yy * w + xx) * ch; for (let c = 0; c < 3; c++) sun[c] += f(Dd[o + c]); }
+    const mx = Math.max(...sun, 1e-6); ENV.sunColor = '#' + new T.Color().setRGB(...sun.map(v => Math.min(1, v / mx)), T.LinearSRGBColorSpace).getHexString(); ENV.sunU = (bx + .5) / w; ENV.sunEl = Math.max(8, (.5 - (by + .5) / hh) * 180);
+    const out = new Uint16Array(Dd.length), cl = T.DataUtils.toHalfFloat(12); for (let i = 0; i < Dd.length; i++) out[i] = (i % ch) < 3 && f(Dd[i]) > 12 ? cl : Dd[i];
+    const dt = new T.DataTexture(out, w, hh, tx.format, tx.type); dt.colorSpace = T.LinearSRGBColorSpace; dt.flipY = tx.flipY; dt.minFilter = dt.magFilter = T.LinearFilter; dt.generateMipmaps = false; dt.needsUpdate = true;
+    const pm = new T.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(dt).texture; dt.mapping = T.EquirectangularReflectionMapping; scene.background = dt; scene.environmentIntensity = 1; scene.backgroundIntensity = 1;
+    ENV.info = {key: HKEY, id: h.id, name: h.name, file: h.file, w, h: hh, sunU: +ENV.sunU.toFixed(3), sunEl: +ENV.sunEl.toFixed(1), exposure: EXPO0}; } }
+if (LP.sunElDeg != null) { ENV.hdriSunEl = ENV.sunEl; ENV.sunEl = LP.sunElDeg; if (LP.sunColor) ENV.sunColor = LP.sunColor; if (ENV.info) Object.assign(ENV.info, {hdriSunEl: +ENV.hdriSunEl.toFixed(1), sunEl: LP.sunElDeg, sunColor: ENV.sunColor}); }
+const ENV_I = LP.envIntensity ?? 1; scene.environmentIntensity = ENV_I;
+const sunAz = (ENV.sunU - .5) * 2 * Math.PI, sunDir = new T.Vector3(Math.cos(sunAz) * Math.cos(ENV.sunEl * D), Math.sin(ENV.sunEl * D), Math.sin(sunAz) * Math.cos(ENV.sunEl * D));
+const SUN_I = LP.sunIntensity ?? 2.4, sun = new T.DirectionalLight(ENV.sunColor, SUN_I); sun.castShadow = true; sun.shadow.bias = -.0004; sun.shadow.normalBias = .03; sun.shadow.radius = 3; scene.add(sun, sun.target);
+const uExp = {value: EXPO0}, composer = new EffectComposer(renderer), rp = new RenderPass(scene, camera), grade = new ShaderPass({uniforms: {tDiffuse: {value: null}, uExp},
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uExp; varying vec2 vUv;\n${GRADE_GLSL}\nvoid main(){ vec3 c = texture2D(tDiffuse, vUv).rgb * uExp; gl_FragColor = vec4(toSRGB(agxTM(c)), 1.); }`}); composer.addPass(rp); composer.addPass(grade);
+setFaceSet6('classic'); setDashBrows6(true);
+let FP = null; try { FP = await (await import('../../facepack.js')).loadFacePack(base); } catch (e) { FP = {error: String(e)}; errors.push('face pack: ' + e); }
+
+// ---- CC0 materials ------------------------------------------------------------------------------------------------------------------------------------------------------------
+const TL = new T.TextureLoader(), matCache = new Map();
+async function cc0(slot, theatre = false) {
+  if (matCache.has(slot)) return matCache.get(slot);
+  const e = theatre ? (slot.startsWith('ground:') ? TM?.ground?.[slot.slice(7)] : TM?.[slot]) : MAN?.materials?.[slot]; if (!e || e.error || !e.maps) throw Error(`CC0 material slot ${slot} not in the ${theatre ? 'theatre ' : ''}cache (hard FAIL, LESSONS 4)` + (e?.error ? ': ' + e.error : ''));
+  const dir = theatre ? e.dir : 'renders/cache/assets';
+  const ld = async (k, srgb) => { const f = e.maps?.[k]; if (!f) return null; const t = await TL.loadAsync(new URL(`${dir}/${e.id}/${f}`, base).href); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = T.SRGBColorSpace; return t; };
+  const [map, normalMap, roughnessMap] = await Promise.all([ld('albedo', true), ld('normal'), ld('rough')]); if (!map) throw Error(`CC0 material ${slot} (${e.id}) has no albedo map`);
+  const mat = new T.MeshStandardMaterial({map, normalMap, roughnessMap, roughness: 1, metalness: 0, side: T.DoubleSide}); mat.name = `cc0:${slot}:${e.id}`; const r = {slot, id: e.id, mat}; matCache.set(slot, r); return r;
+}
+const HZ = THEATRE.haze, HZC = new T.Color(HZ.color);   // warm haze on the far ground only (the theatre's), distance from the world origin
+function hazeify(m, k0, k1) { const prev = m.onBeforeCompile;
+  m.onBeforeCompile = (sh, r) => { prev?.call(m, sh, r); Object.assign(sh.uniforms, {hz0: {value: k0}, hz1: {value: k1}, hzMax: {value: HZ.max}, hzPow: {value: HZ.power ?? 1}, hzCol: {value: HZC.clone()}});
+    sh.vertexShader = 'varying vec3 vHzW;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vec4 hzW = vec4(transformed, 1.);\n#ifdef USE_INSTANCING\n hzW = instanceMatrix * hzW;\n#endif\n vHzW = (modelMatrix * hzW).xyz;');
+    sh.fragmentShader = 'uniform float hz0, hz1, hzMax, hzPow; uniform vec3 hzCol; varying vec3 vHzW;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n float hzK = hzMax * pow(clamp((length(vHzW.xz) - hz0) / (hz1 - hz0), 0., 1.), hzPow);\n gl_FragColor.rgb = mix(gl_FragColor.rgb, hzCol, hzK);'); };
+  const key = m.customProgramCacheKey?.() ?? ''; m.customProgramCacheKey = () => key + '|haze' + k0; return m; }
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+function terrainMat(earth, grass) { const m = earth.mat.clone(), gm = grass.mat.map;
+  m.onBeforeCompile = sh => { sh.uniforms.gMap = {value: gm}; sh.vertexShader = 'attribute float grassMix;\nvarying float vGrass;\n' + sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n vGrass = grassMix;');
+    sh.fragmentShader = 'uniform sampler2D gMap;\nvarying float vGrass;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#ifdef USE_MAP\n vec4 sampledDiffuseColor = mix(texture2D(map, vMapUv), texture2D(gMap, vMapUv * .8), clamp(vGrass, 0., 1.));\n diffuseColor *= sampledDiffuseColor;\n#endif'); };
+  m.customProgramCacheKey = () => 'g5-terrain'; return hazeify(m, caveaOuter() + HZ.from, caveaOuter() + HZ.from + HZ.to); }
+const STONE = new T.MeshStandardMaterial({color: '#b9b6ae', roughness: .86, metalness: 0});
+
+// ---- actors -------------------------------------------------------------------------------------------------------------------------------------------------------------------
+const actorCache = new Map(), A = {};   // A[name] = {a, root, cls}
+async function actor(key, entry, {pose = 'idle', ground = false} = {}) {
+  if (!actorCache.has(key)) actorCache.set(key, (async () => { const r = await buildStoreCastActor(T, base, entry, {name: key, loadItem, strict: true, pack: FP}); if (entry.hero && entry.preset?.paint === 'crew') paintActor(T, r.a.root, null, CREW); return r; })());
+  const r = await actorCache.get(key); applyPoseSample(r.a, samplePose(pose, 0, ground ? {ground: true} : {}), {position: [0, 0, 0], yaw: 0}); r.a.root.updateMatrixWorld(true); return r;
+}
+const place = (root, pos, yaw, scale = null) => { if (scale != null) root.scale.setScalar(scale); root.position.set(...pos); root.rotation.set(0, yaw, 0); root.updateMatrixWorld(true); };
+function bakeSeated(a) {   // the theatre fixture's baker: one townsfolk -> merged body + head geometry per material
+  a.root.updateMatrixWorld(true); const inv = a.root.matrixWorld.clone().invert(), hp = a.pivots.head, hInv = hp.matrixWorld.clone().invert(), out = {body: new Map(), head: new Map()};
+  const inHead = o => { for (let p = o; p; p = p.parent) if (p === hp) return true; return false; };
+  a.root.traverse(o => { if (!o.isMesh || !o.visible) return; const head = inHead(o), M = (head ? hInv : inv).clone().multiply(o.matrixWorld); let g = o.geometry.clone().applyMatrix4(M);
+    for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k); if (!g.attributes.uv) g.setAttribute('uv', new T.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2)); if (!g.attributes.normal) g.computeVertexNormals();
+    g = g.index ? g.toNonIndexed() : g; const bag = out[head ? 'head' : 'body']; for (const m of [].concat(o.material)) (bag.get(m) ?? bag.set(m, []).get(m)).push(g); });
+  const pivot = new T.Vector3().setFromMatrixPosition(hp.matrixWorld).applyMatrix4(inv);
+  return {body: [...out.body].map(([m, gs]) => ({mat: m, geo: mergeGeometries(gs, false)})), head: [...out.head].map(([m, gs]) => ({mat: m, geo: mergeGeometries(gs, false)})), pivot}; }
+function crowdMeshes(bakes, scales, members) {   // as the theatre's, with a per-variant uniform scale (kids 0.7) about the root, sitting on the seat
+  const group = new T.Group(); group.name = 'crowd'; const M = new T.Matrix4(), H = new T.Matrix4(), Qn = new T.Quaternion(), Y = new T.Vector3(0, 1, 0); let tris = 0;
+  bakes.forEach((b, v) => { const mine = members.filter(m => m.variant === v); if (!mine.length) return; const s = scales[v];
+    for (const part of ['body', 'head']) for (const {mat, geo} of b[part]) { const im = new T.InstancedMesh(geo, mat, mine.length); im.castShadow = im.receiveShadow = true; im.userData.cls = 'crowd';
+      mine.forEach((m, i) => { M.compose(new T.Vector3(m.pos[0], m.pos[1] - 1.5 * s, m.pos[2]), Qn.setFromAxisAngle(Y, m.yaw), new T.Vector3(s, s, s));
+        if (part === 'head') { H.makeTranslation(b.pivot.x, b.pivot.y, b.pivot.z).multiply(new T.Matrix4().makeRotationY(m.headYaw)); M.multiply(H); } im.setMatrixAt(i, M); });
+      im.computeBoundingSphere(); group.add(im); tris += (geo.attributes.position.count / 3) * mine.length; } });
+  return {group, tris}; }
+// the PET: eye decals (open / closed) on the pet's head end; a blink = swap. The head end = the end of the longest axis whose bounding slice is thicker; the decals sit on its upper front.
+function petBlinkKit(pet, spec, hold) {
+  const b = new T.Box3().setFromObject(pet), sz = b.getSize(new T.Vector3()), ax = sz.x >= sz.z ? 'x' : 'z', other = ax === 'x' ? 'z' : 'x', len = sz[ax], pts = [];
+  pet.traverse(o => { if (o.isMesh) { const bb = new T.Box3().setFromObject(o), c = bb.getCenter(new T.Vector3()); pts.push({c, vol: (bb.max.x - bb.min.x) * (bb.max.y - bb.min.y) * (bb.max.z - bb.min.z), top: bb.max.y}); } });
+  const lo = pts.filter(p => p.c[ax] < b.min[ax] + len * .25), hi = pts.filter(p => p.c[ax] > b.max[ax] - len * .25), v = a => a.reduce((s, p) => s + p.vol, 0) / Math.max(1, a.length), headHi = v(hi) >= v(lo), dir = headHi ? 1 : -1, ends = headHi ? hi : lo;
+  const headTop = Math.max(...ends.map(p => p.top), b.min.y + sz.y * .5), headC = ends.reduce((c, p) => c.add(p.c), new T.Vector3()).divideScalar(Math.max(1, ends.length));
+  const E = petEyes([sz.x, sz.y, sz.z]), r = Math.max(.07, Math.min(.16, sz.y * .12)), open = new T.Group(), closed = new T.Group(); open.name = 'pet:eyes:open'; closed.name = 'pet:eyes:closed';
+  const white = new T.MeshBasicMaterial({color: E.open.white}), pupil = new T.MeshBasicMaterial({color: E.open.pupil}), lid = new T.MeshBasicMaterial({color: E.closed.line});
+  for (const s of [-1, 1]) { const e = new T.Mesh(new T.CircleGeometry(r, 20), white), p2 = new T.Mesh(new T.CircleGeometry(r * .55, 16), pupil); p2.position.z = .003; e.add(p2); const l = new T.Mesh(new T.PlaneGeometry(r * 1.9, r * .24), lid); for (const m of [e, l]) m.position.set(s * E.spacing * .5 * (sz.y / .8 > 1 ? 1 : 1), 0, 0); open.add(e); closed.add(l); }
+  const kit = new T.Group(); kit.add(open, closed); kit.userData.cls = 'pet'; const pos = headC.clone(); pos[ax] = headC[ax] + dir * (len * .1); pos.y = headTop + r * .12;
+  // the eye plane faces up-forward along the head direction; two eyes side by side along `other`
+  kit.position.copy(pos); kit.rotation.set(-Math.PI / 2 + .45, ax === 'x' ? (dir > 0 ? Math.PI / 2 : -Math.PI / 2) : (dir > 0 ? 0 : Math.PI), 0, 'YXZ'); hold.add(kit);   // in the hold group (unscaled), like the box that was measured
+  const swap = on => { open.visible = on === 'open'; closed.visible = on !== 'open'; }; swap('open'); return {kit, swap, info: {ax, dir, len: +len.toFixed(2), head: headC.toArray().map(v => +v.toFixed(2)), r: +r.toFixed(3)}}; }
+
+// ---- build ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+const world = new T.Group(); world.name = 'world'; scene.add(world); const W = {AG: new T.Group(), HO: new T.Group(), TH: new T.Group()}, S = {}; for (const [k, g] of Object.entries(W)) { g.name = k; world.add(g); }
+const rotY = (v, a) => [v[0] * Math.cos(a) + v[2] * Math.sin(a), v[1], -v[0] * Math.sin(a) + v[2] * Math.cos(a)];
+const phi = (x, z) => Math.atan2(x, z), sunPhi = phi(sunDir.x, sunDir.z), PSI = sunPhi - LP.sunPhiDeg * D;   // ONE fixed turn for every tile: the sun stands at THEATRE.light.sunPhiDeg in the set frame
+async function build(spec) {
+  const rep = {errors: [...errors], items: {}};
+  try {
+    const stone = await cc0('city_stone'), marble = await cc0('theatre_marble'), earth = await cc0('theatre_earth'), grass = await cc0('ground:' + GKEY, true), wood = await cc0('wood', true);
+    const wall = stone.mat.clone(); wall.color = new T.Color('#e9dcc2'); const floor = wood.mat.clone(), ground = hazeify(earth.mat.clone(), 70, 520);
+    rep.materials = {stone: stone.id, marble: marble.id, earth: earth.id, ground: `${GKEY} ${grass.id}`, wood: wood.id};
+    // AG: the agora; the G346 Athenian Temple (store model, prop digest) replaces the 2nd primitive temple when it loads
+    let skip = [], temple = null;
+    if (spec.temple) { try { const d = await loadItem(base, spec.temple.id); if (d?.ok && d.meshes?.length) { temple = robloxProp(T, base, d, {height: spec.temple.height ?? 14}); skip = ['G346']; } else rep.templeNote = `store temple ${spec.temple.id} not in the cache (own temple front used)`; } catch (e) { rep.templeNote = String(e).slice(0, 160); } }
+    const ag = buildAgora(T, {mats: {stone: stone.mat, marble: marble.mat, wood: wood.mat, ground}, skipStore: skip}); W.AG.add(ag.group); S.ag = ag; rep.agora = ag.stats;
+    if (temple) { const t = AGORA.temples.find(x => x.store); temple.updateMatrixWorld(true); const bb = new T.Box3().setFromObject(temple), c = bb.getCenter(new T.Vector3()); temple.position.set(t.x - c.x, -bb.min.y, t.z - c.z); temple.userData.cls = 'agora'; temple.traverse(o => { o.castShadow = o.receiveShadow = true; }); W.AG.add(temple); rep.temple = {id: spec.temple.id, size: bb.getSize(new T.Vector3()).toArray().map(v => +v.toFixed(1))}; }
+    const chariot = buildChariot(T, {mats: {wood: wood.mat}}); chariot.userData.cls = 'prop'; W.AG.add(chariot); S.chariot = chariot; S.dust = []; for (let i = 0; i < 7; i++) { const m = new T.Mesh(new T.SphereGeometry(1, 10, 8), new T.MeshBasicMaterial({color: '#c9b38f', transparent: true, opacity: .4, depthWrite: false})); m.userData.cls = 'ignore'; m.visible = false; W.AG.add(m); S.dust.push(m); }
+    const cyp = cypressCard(T), cs = treeSpots().filter(s => s.kind === 'cypress'); S.cyp = cyp;
+    { const qa = new T.PlaneGeometry(cyp.aspect, 1).translate(0, .5, 0), geo = mergeGeometries([qa.clone(), qa.clone().rotateY(Math.PI / 2)]); const nr = geo.attributes.normal; for (let i = 0; i < nr.count; i++) nr.setXYZ(i, 0, 1, 0);
+      const mat = hazeify(new T.MeshStandardMaterial({map: cyp.tex, alphaTest: .3, side: T.DoubleSide, roughness: .9}), 70, 520), spots = []; for (let i = 0; i < 14; i++) spots.push({x: -36 + i * 5.6 + (i % 3) * 1.1, z: -34 - (i % 4) * 3.2, h: 22 + (i % 5) * 2.6});
+      const im = new T.InstancedMesh(geo, mat, spots.length), M = new T.Matrix4(); spots.forEach((s, i) => { M.compose(new T.Vector3(s.x, -.3, s.z), new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), i * 2.399), new T.Vector3(s.h, s.h, s.h)); im.setMatrixAt(i, M); }); im.userData.cls = 'ignore'; W.AG.add(im); rep.cypress = {id: cyp.id, n: spots.length}; }
+    // HO: the house (Reflector mirror)
+    const ho = buildHouse(T, {mats: {wall, floor, wood: wood.mat, marble: marble.mat}, Reflector}); W.HO.add(ho.group); S.ho = ho; rep.house = ho.stats; ho.mirror.userData.cls = 'mirrorface'; S.mirrorProxy = new T.Mesh(ho.mirror.geometry, new T.MeshBasicMaterial()); S.mirrorProxy.position.copy(ho.mirror.position); S.mirrorProxy.rotation.copy(ho.mirror.rotation); S.mirrorProxy.userData.cls = 'mirrorface'; S.mirrorProxy.visible = false; ho.group.add(S.mirrorProxy);
+    // TH: the theatre with the disc dial, the young crowd, the stage; trees
+    const th = buildTheatre(T, {mats: {stone: stone.mat, ring: marble.mat, wood: wood.mat, terrain: terrainMat(earth, grass)}, disc: true}); W.TH.add(th.group); S.th = th;
+    for (const [part, ms] of Object.entries(th.tagged)) for (const m of ms) m.userData.cls = ['gnomon', 'dial'].includes(part) ? 'sundial' : ['stage', 'skene', 'plinths', 'columns', 'doors'].includes(part) ? 'stageset' : 'other';
+    for (const m of th.tagged.gnomon ?? []) m.castShadow = false;
+    { const sd = THEATRE.sundialDisc, g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(18), 3)); g.setIndex([0, 1, 2, 3, 4, 5]); const m = new T.Mesh(g, new T.MeshBasicMaterial({color: '#120e0a', transparent: true, opacity: .82, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2})); m.name = 'sundial:shadow'; m.userData.cls = 'sundial'; m.renderOrder = 2; W.TH.add(m); S.dial = m; setDial(0); void sd; }
+    { const qa = new T.PlaneGeometry(cyp.aspect, 1).translate(0, .5, 0), geo = mergeGeometries([qa.clone(), qa.clone().rotateY(Math.PI / 2)]), nr = geo.attributes.normal; for (let i = 0; i < nr.count; i++) nr.setXYZ(i, 0, 1, 0);
+      const mat = hazeify(new T.MeshStandardMaterial({map: cyp.tex, alphaTest: .3, side: T.DoubleSide, roughness: .9}), caveaOuter() + HZ.from, caveaOuter() + HZ.from + HZ.to), im = new T.InstancedMesh(geo, mat, cs.length), M = new T.Matrix4();
+      cs.forEach((s, i) => { M.compose(new T.Vector3(s.pos[0], s.pos[1] - .3, s.pos[2]), new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), (i * 2.399) % 6.283), new T.Vector3(s.h, s.h, s.h)); im.setMatrixAt(i, M); }); im.userData.cls = 'ignore'; W.TH.add(im); rep.cypressTheatre = cs.length; }
+    // Medusa (total height THEATRE.medusaHeight, the entry's own 2.5x kept) on the stage
+    const med = await actor('medusa', spec.actors.medusa); { const b = new T.Box3().setFromObject(med.a.root), h = b.max.y - b.min.y, k = THEATRE.medusaHeight / h, m = stageMark('medusa'); place(med.a.root, m.pos, m.yaw, k * med.a.root.scale.x); med.a.root.userData.cls = 'medusa'; W.TH.add(med.a.root);
+      const bb = new T.Box3().setFromObject(med.a.root); rep.medusa = {size: bb.getSize(new T.Vector3()).toArray().map(v => +v.toFixed(2))}; A.medusa = med; }
+    // the young crowd: the mix variants seated (kids 0.7), one InstancedMesh per part + material
+    const bakes = [], scales = []; for (const [i, v] of spec.mix.variants.entries()) { const f = await actor('crowd' + i, v.entry, {pose: 'sit'}); bakes.push(bakeSeated(f.a)); scales.push(v.scale); applyPoseSample(f.a, samplePose('idle', 0), {position: [0, 0, 0], yaw: 0}); }
+    const members = crowdSeats({variants: bakes.length}), cr = crowdMeshes(bakes, scales, members); W.TH.add(cr.group); rep.crowd = {n: members.length, variants: bakes.length, kids: scales.filter(s => s < 1).length, youngShare: youngShareOf(members, spec.mix.variants), bushy: spec.mix.bushy, tris: Math.round(cr.tris)};
+    // the cast: HERO, MAE, MOM, TEACHER, the stoa kids + street folk (standing), HERO-KID, MAE-KID, the pet
+    const mk = async (name, entry, o = {}) => { const r = await actor(name, entry, o); r.a.root.userData.cls = o.cls ?? name; r.a.root.visible = false; (o.world ?? W.AG).add(r.a.root); A[name] = {...r, cls: o.cls ?? name, scale: r.a.root.scale.x}; return r; };
+    await mk('hero', spec.hero, {cls: 'hero'}); await mk('mae', spec.mae, {cls: 'mae'}); await mk('mom', spec.mom, {cls: 'mom'}); await mk('teacher', spec.teacher, {cls: 'teacher'});
+    for (const [i, k] of spec.kids.entries()) await mk('kid' + i, k, {cls: 'kid', pose: 'sit', ground: true});
+    for (const [i, k] of spec.folk.entries()) await mk('folk' + i, k, {cls: 'crowd'});
+    await mk('heroKid', kidOf(spec.hero), {cls: 'kidpair', world: W.TH}); await mk('maeKid', kidOf(spec.mae), {cls: 'kidpair', world: W.TH});
+    { const d = await loadItem(base, spec.pet.id); if (!d?.ok || !d.meshes?.length) { rep.errors.push(`prop ${spec.pet.id} (pet) not in the cache`); } else { const pet = robloxProp(T, base, d, {height: null}); const m0 = Math.max(...pet.userData.size); pet.scale.setScalar(spec.pet.longest / m0); pet.updateMatrixWorld(true); const bb = new T.Box3().setFromObject(pet), c = bb.getCenter(new T.Vector3()); const hold = new T.Group(); pet.position.set(-c.x, -bb.min.y, -c.z); hold.add(pet); hold.updateMatrixWorld(true); hold.userData.cls = 'pet'; hold.visible = false; W.HO.add(hold); S.pet = {hold, pet, ...petBlinkKit(pet, spec.pet, hold)}; rep.pet = {size: bb.getSize(new T.Vector3()).toArray().map(v => +v.toFixed(2)), ...S.pet.info}; } }
+    world.updateMatrixWorld(true); let tris = 0; world.traverse(o => { if (o.isMesh && o.geometry) tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); }); rep.tris = Math.round(tris);
+  } catch (e) { rep.errors.push(String(e.message ?? e).slice(0, 500)); }
+  return rep;
+}
+function setDial(t) { const d = sundialDisc(t), a = d.angleDeg * D, w = THEATRE.sundialDisc.gnomon.w * .8, px = Math.cos(a) * w, pz = -Math.sin(a) * w, y = d.centre[1] + .06, b = d.centre, tp = d.tip, mid = [b[0] + (tp[0] - b[0]) * .8, b[2] + (tp[2] - b[2]) * .8];
+  const P = S.dial.geometry.attributes.position; [[b[0] - px, y, b[2] - pz], [mid[0] - px * .55, y, mid[1] - pz * .55], [mid[0] + px * .55, y, mid[1] + pz * .55], [b[0] - px, y, b[2] - pz], [mid[0] + px * .55, y, mid[1] + pz * .55], [b[0] + px, y, b[2] + pz]].forEach((v, i) => P.setXYZ(i, ...v)); P.needsUpdate = true; S.dial.geometry.computeBoundingSphere();
+  S.tip ??= (() => { const tg = new T.BufferGeometry(); tg.setAttribute('position', new T.BufferAttribute(new Float32Array(9), 3)); const tm = new T.Mesh(tg, S.dial.material); tm.userData.cls = 'sundial'; tm.renderOrder = 2; W.TH.add(tm); return tm; })();
+  const TP = S.tip.geometry.attributes.position; TP.setXYZ(0, mid[0] - px * .55, y, mid[1] - pz * .55); TP.setXYZ(1, tp[0], y, tp[2]); TP.setXYZ(2, mid[0] + px * .55, y, mid[1] + pz * .55); TP.needsUpdate = true; S.tip.geometry.computeBoundingSphere(); return d; }
+
+// ---- scene setup per tile ------------------------------------------------------------------------------------------------------------------------------------------------------
+function show(set, {night = false, t = 0} = {}) {
+  for (const [k, g] of Object.entries(W)) g.visible = k === set; for (const a of Object.values(A)) a.root.visible = false; if (S.pet) S.pet.hold.visible = false;
+  sun.intensity = SUN_I * (night && set === 'HO' ? HOUSE.light.night.sunScale : 1); sun.color.set(night && set === 'HO' ? HOUSE.light.night.moonColor : ENV.sunColor);
+  scene.environmentIntensity = ENV_I * (set === 'HO' ? (night ? HOUSE.light.night.envScale : HOUSE.light.day.envScale ?? 1) : 1);  uExp.value = EXPO0 * (night && set === 'HO' ? HOUSE.light.night.exposureGain : 1); if (set === 'HO') S.ho.apply(night, t); }
+// stand(name, pos, yaw, pose, opts): place an actor with a pose (applyPoseSample sets position + yaw, so place AFTER posing is wrong; the pose carries the origin). A seated pose uses {ground: true} (dy -1.5 x scale), pos = the seat surface.
+const stand = (name, pos, yaw, pose = 'idle', opts = {}) => { const a = A[name]; applyPoseSample(a.a, samplePose(pose, 0, opts), {position: pos, yaw}); a.root.visible = true; a.root.updateMatrixWorld(true); return a; };
+const sit = (name, pos, yaw) => stand(name, pos, yaw, 'sit', {ground: true});
+const standMark = (name, m, pose = 'idle', opts = {}) => stand(name, m.pos, m.yaw, pose, opts);
+function chariotSet(t) { const c = chariotAt(t); S.chariot.position.set(...c.pos); S.chariot.rotation.set(0, c.yaw, 0); S.chariot.visible = true; S.chariot.userData.wheels.forEach(w => { w.rotation.x = c.wheel; }); const dd = dustAt(t); S.dust.forEach((m, i) => { const d = dd[i]; m.visible = !!d; if (d) { m.position.set(...d.pos); m.scale.setScalar(d.r); m.material.opacity = d.opacity; } }); return c; }
+const petOnPillow = closed => { const pm = houseMark('petPillow'); S.pet.hold.position.set(pm.pos[0], HOUSE.bed.h + HOUSE.bed.mattress + .5, pm.pos[2] + .5); S.pet.hold.rotation.set(0, Math.PI * .5, 0); S.pet.hold.visible = true; S.pet.swap(closed ? 'closed' : 'open'); };
+const tilePlan = {
+  AG1: () => { show('AG'); chariotSet(1.2); standMark('hero', agoraMark('hero')); [[-3, 2.2, 90], [6.5, 4.4, -90], [-9, 1.2, 0], [22, 1.4, 180]].forEach(([x, z, y], i) => stand('folk' + i, [x, 0, z], y * D)); },
+  AG2: () => { show('AG'); S.chariot.visible = false; standMark('teacher', agoraMark('teacher')); const seats = benchSeats(); [0, 3, 4, 7].forEach((si, i) => sit('kid' + i, seats[si].pos, seats[si].yaw)); sit('hero', seats[5].pos, seats[5].yaw); },
+  AG3: () => { show('AG'); const bs = AGORA.busStop; chariotSet(1.9); stand('hero', [bs.x - 1.6, 0, bs.z + .6], Math.PI * .9); },
+  HO4: () => { show('HO'); standMark('mom', houseMark('mom')); standMark('mae', houseMark('maeDining')); },
+  HO5: night => { show('HO', {night, t: night ? 40 : 0}); const hb = houseMark('heroBed'), mf = houseMark('maeFloor'); sit('hero', hb.pos, hb.yaw); sit('mae', mf.pos, mf.yaw); if (night && S.pet) petOnPillow(false); },
+  HO7: () => { show('HO', {t: 0}); standMark('mae', houseMark('maeMirror')); },
+  PET: closed => { show('HO', {night: true, t: 40}); petOnPillow(closed); },
+  TH8: () => show('TH'),
+  TH11: () => show('TH'),
+  TH9: moved => { show('TH'); const m = stageMark('medusa'); A.medusa.root.visible = true; setFace6(A.medusa.a, moved ? MEDUSA_FACES.moved : MEDUSA_FACES.calm); stand('heroKid', [m.pos[0] - 4.4, m.pos[1], m.pos[2] + .5], .12); stand('maeKid', [m.pos[0] - 6.4, m.pos[1], m.pos[2] + .7], .1); },
+};
+const boxOf = cls => { world.rotation.y = 0; world.updateMatrixWorld(true); const b = new T.Box3(); world.traverse(o => { if (o.visible && o.userData?.cls === cls && (o.isMesh || o.isGroup || o.isObject3D)) { let vis = true; for (let p = o; p; p = p.parent) if (!p.visible) vis = false; if (vis) b.expandByObject(o); } }); return b; };
+const boxPts = b => { const o = []; for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) o.push(new T.Vector3(x, y, z)); return o; };
+const V = (...a) => new T.Vector3(...a);
+// ---- camera + gates (the theatre stage's: group framing, ID pass, visibility + clearance) -------------------------------------------------------------------------------------
+function aim(cam, w, h) { world.rotation.y = PSI; world.updateMatrixWorld(true);
+  if (renderer.domElement.width !== w || renderer.domElement.height !== h) { renderer.setSize(w, h, false); composer.setSize(w, h); }
+  camera.aspect = w / h; camera.fov = cam.fov; camera.near = .1; camera.far = 6000; camera.position.fromArray(rotY(cam.pos, PSI)); camera.up.set(0, 1, 0); camera.lookAt(...rotY(cam.target, PSI)); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  const tg = new T.Vector3(...rotY(cam.target, PSI)), R = cam.shadowR ?? 30; sun.position.copy(tg).addScaledVector(sunDir, R * 4); sun.target.position.copy(tg); sun.target.updateMatrixWorld();
+  Object.assign(sun.shadow.camera, {left: -R, right: R, top: R, bottom: -R, near: 1, far: R * 10}); sun.shadow.camera.updateProjectionMatrix(); sun.shadow.mapSize.set(4096, 4096); sun.shadow.map?.dispose(); sun.shadow.map = null; }
+function fitDistance(pts, centre, dir, fov, aspect, margin) { const c = new T.PerspectiveCamera(fov, aspect, .1, 6000), ok = d => { c.position.copy(centre).addScaledVector(dir, -d); c.lookAt(centre); c.updateMatrixWorld(); c.updateProjectionMatrix(); return pts.every(p => { const v = p.clone().project(c); return v.z < 1 && Math.abs(v.x) * margin <= 1 && Math.abs(v.y) * margin <= 1; }); };
+  let lo = 1, hi = 3000; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (ok(m)) hi = m; else lo = m; } return hi; }
+const sunAngle = (pos, target) => { const v = [target[0] - pos[0], target[2] - pos[2]], a = Math.abs(((phi(v[0], v[1]) - LP.sunPhiDeg * D) / D % 360 + 540) % 360 - 180); return +a.toFixed(1); };
+// group candidates: every (azimuth, elevation) fits the listed classes' union box, margin = framing size; the sun is beside / behind (>= minSun) where the set is lit by it
+function groupCands(classes, {azs, els, fov = 36, margin = 1.12, shadowR = 24, minSun = 50, centreY = null, extra = []} = {}) {
+  const b = new T.Box3(); for (const c of classes) { const x = boxOf(c); if (!x.isEmpty()) b.union(x); } if (b.isEmpty()) return []; const pts = boxPts(b), centre = b.getCenter(new T.Vector3()); if (centreY != null) centre.y = centreY; const out = [];
+  for (const az of azs) for (const el of els) { const dir = V(-Math.sin(az * D) * Math.cos(el * D), -Math.sin(el * D), -Math.cos(az * D) * Math.cos(el * D)), d = fitDistance(pts, centre, dir, fov, 16 / 9, margin), pos = centre.clone().addScaledVector(dir, -d); out.push({label: `az${az} el${el}`, fov, pos: pos.toArray(), target: centre.toArray(), shadowR, sunAngle: sunAngle(pos.toArray(), centre.toArray())}); }
+  return [...out.filter(c => c.sunAngle >= minSun).sort((a, b) => Math.abs(a.sunAngle - 135) - Math.abs(b.sunAngle - 135)), ...out.filter(c => c.sunAngle < minSun), ...extra]; }
+const PAL = {hero: [0, 255, 0], mae: [255, 0, 0], mom: [0, 0, 255], teacher: [255, 255, 0], kid: [255, 0, 255], kidpair: [0, 255, 255], crowd: [255, 128, 0], pet: [128, 255, 0], medusa: [255, 64, 64], banner: [128, 0, 255], prop: [255, 255, 255], plate: [0, 128, 255], table: [200, 100, 50], mirrorface: [255, 190, 190], sundial: [250, 250, 120], agora: [128, 128, 128], house: [96, 96, 96], bed: [140, 90, 160], stageset: [100, 100, 160], sign: [90, 160, 90], other: [64, 64, 64]};
+const IDM = Object.fromEntries(Object.entries(PAL).map(([k, c]) => [k, new T.MeshBasicMaterial({color: new T.Color().setRGB(c[0] / 255, c[1] / 255, c[2] / 255, T.SRGBColorSpace), side: T.DoubleSide})]));
+const clsOf = o => { for (let p = o; p; p = p.parent) if (p.userData?.cls) return p.userData.cls; return 'other'; };
+function idPass(w, h, {only = null, hide = []} = {}) {
+  const rf = S.ho?.mirror, rfWas = rf?.visible, px = S.mirrorProxy; if (rf && px) { px.visible = rfWas && W.HO.visible && (!only || only.includes('mirrorface')) && !hide.includes('mirrorface'); rf.visible = false; px.material = IDM.mirrorface; }   // a Reflector's onBeforeRender needs its own shader: a plain disc stands in for it in the ID pass
+  const saved = []; world.traverse(o => { if (!o.isMesh || o === px || o === rf) return; const c = clsOf(o); saved.push([o, o.material, o.visible]); if (c === 'ignore' || hide.includes(c) || (only && !only.includes(c))) { o.visible = false; return; } o.material = IDM[c] ?? IDM.other; });
+  const bg = scene.background, env = scene.environment; scene.background = new T.Color(0); scene.environment = null; const sm = renderer.shadowMap.enabled; renderer.shadowMap.enabled = false;
+  renderer.render(scene, camera); const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d', {willReadFrequently: true}); g.drawImage(renderer.domElement, 0, 0); const d = g.getImageData(0, 0, w, h).data;
+  for (const [o, m, v] of saved) { o.material = m; o.visible = v; } if (rf && px) { rf.visible = rfWas; px.visible = false; } scene.background = bg; scene.environment = env; renderer.shadowMap.enabled = sm;
+  const n = {}, box = {}, keys = Object.keys(PAL); for (const k of keys) { n[k] = 0; box[k] = [w, h, -1, -1]; }
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; let k = null; for (const kk of keys) { const c = PAL[kk]; if (Math.abs(d[i] - c[0]) < 24 && Math.abs(d[i + 1] - c[1]) < 24 && Math.abs(d[i + 2] - c[2]) < 24) { k = kk; break; } } if (!k) continue; n[k]++; const b = box[k]; if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y; }
+  return {n, box}; }
+const rc = new T.Raycaster(), DIRS = []; for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) for (const z of [-1, 0, 1]) if (x || y || z) DIRS.push(new T.Vector3(x, y, z).normalize());
+function clearance(hide = []) { const targets = []; world.traverse(o => { if (o.isMesh && o.visible) { let vis = true; for (let p = o; p; p = p.parent) if (!p.visible) vis = false; const c = clsOf(o); if (vis && c !== 'ignore' && c !== 'mirrorface' && !hide.includes(c)) targets.push(o); } }); let m = Infinity;
+  for (const dd of DIRS) { rc.set(camera.position, dd); rc.far = 60; const hh = rc.intersectObjects(targets, false)[0]; if (hh) m = Math.min(m, hh.distance); } return m; }
+function measure(cam, w, h, rule) {
+  aim(cam, w, h); const hide = rule.hide ?? [], A0 = idPass(w, h, {hide}), tot = w * h, u = [w, h, -1, -1];
+  for (const k of rule.union) { const b = A0.box[k]; if (b[2] < 0) continue; u[0] = Math.min(u[0], b[0]); u[1] = Math.min(u[1], b[1]); u[2] = Math.max(u[2], b[2]); u[3] = Math.max(u[3], b[3]); }
+  const covered = u[2] >= 0 ? (u[2] - u[0] + 1) * (u[3] - u[1] + 1) / tot : 0, unocc = {};
+  for (const k of rule.unocc) { const iso = idPass(w, h, {only: [k]}); unocc[k] = iso.n[k] ? +(A0.n[k] / iso.n[k]).toFixed(3) : 0; }
+  const px = Object.fromEntries(Object.keys(PAL).filter(k => A0.n[k]).map(k => [k, A0.n[k]])), seen = covered >= rule.min && rule.unocc.every(k => unocc[k] >= .9) && rule.union.some(k => A0.n[k] > 0) && (rule.need ?? []).every(k => (A0.n[k] ?? 0) > (rule.needPx ?? 40));
+  const clear = seen ? clearance(hide) : null, pass = seen && clear >= 2;
+  return {pass, rule: {min: rule.min, union: rule.union, unocc: rule.unocc, hide, need: rule.need ?? []}, covered: +covered.toFixed(4), unoccluded: unocc, clearance: clear == null ? null : +clear.toFixed(2), pixels: px}; }
+function render(cam, w, h) { aim(cam, w, h); composer.render(); return renderer.domElement.toDataURL('image/png'); }
+function pick(cands, mw, mh, rule) { const tried = []; let win = null;
+  for (const [i, cam] of cands.entries()) { const m = measure(cam, mw, mh, rule); tried.push({i, label: cam.label, pass: m.pass, covered: m.covered, unocc: m.unoccluded, clear: m.clearance}); if (m.pass) { win = {i, cam, m}; break; } if (!win || m.covered > win.m.covered) win = {i, cam, m}; }
+  return {win, tried}; }
+const AZ = [0, 180, -150, 150, -120, 120, -90, 90, -60, 60, -30, 30];
+const camOut = c => ({label: c.label, pos: c.pos.map(v => +(+v).toFixed(2)), target: c.target.map(v => +(+v).toFixed(2)), fov: c.fov, sunAngle: c.sunAngle ?? sunAngle(c.pos, c.target)});
+const RULES = {
+  AG1: {union: ['hero', 'crowd', 'banner', 'prop'], min: .08, unocc: ['hero'], need: ['banner']}, AG2: {union: ['teacher', 'hero', 'kid'], min: .25, unocc: ['teacher', 'hero']}, AG3: {union: ['hero', 'prop'], min: .25, unocc: ['hero', 'prop']},
+  HO4: {union: ['mom', 'mae', 'table', 'plate'], min: .25, unocc: ['mom', 'mae'], need: ['plate']}, HO5: {union: ['mae', 'hero'], min: .25, unocc: ['mae', 'hero']}, HO6: {union: ['mae', 'hero', 'pet'], min: .25, unocc: ['mae', 'hero']},
+  HO7: {union: ['mae', 'mirrorface'], min: .25, unocc: ['mae', 'mirrorface'], need: ['mirrorface']}, TH8: {union: ['sundial'], min: .2, unocc: ['sundial']}, TH9: {union: ['kidpair', 'medusa'], min: .25, unocc: ['kidpair', 'medusa']}, PET: {union: ['pet'], min: .2, unocc: ['pet']}, TH11: {union: ['crowd'], min: .25, unocc: ['crowd']},
+};
+function candsFor(name) {
+  if (name === 'AG1') { const e = extent(), c = V(-2, 4, -2), pts = [V(e.minX + 6, 0, e.minZ + 18), V(e.maxX - 6, 0, e.minZ + 18), V(e.minX + 6, 9, 8), V(e.maxX - 6, 9, 8), ...boxPts(boxOf('hero')), ...boxPts(boxOf('banner'))], out = [];
+    for (const az of [-20, 10, -35, 25, 0, 40, -50]) for (const el of [32, 24, 40]) { const dir = V(-Math.sin(az * D) * Math.cos(el * D), -Math.sin(el * D), -Math.cos(az * D) * Math.cos(el * D)), d = fitDistance(pts, c, dir, 42, 16 / 9, 1.04), pos = c.clone().addScaledVector(dir, -d); out.push({label: `az${az} el${el}`, fov: 42, pos: pos.toArray(), target: c.toArray(), shadowR: 55, sunAngle: sunAngle(pos.toArray(), c.toArray())}); }
+    return [...out.filter(c => c.sunAngle >= 50), ...out.filter(c => c.sunAngle < 50)]; }
+  if (name === 'AG2') return groupCands(['teacher', 'hero', 'kid'], {azs: [0, 15, -15, 30, -30, 45, -45, 60, -60, 90, -90], els: [8, 14, 4, 20], fov: 34, margin: 1.12});
+  if (name === 'AG3') return groupCands(['hero', 'prop'], {azs: [0, -15, 15, -30, 30, -45, 45, -60, 60], els: [8, 14, 4], fov: 36, margin: 1.1, shadowR: 28});
+  if (name === 'HO4') return groupCands(['mom', 'mae', 'table'], {azs: [0, 20, -20, 40, -40, 60, -60], els: [18, 26, 12], fov: 40, margin: 1.1, minSun: 0, shadowR: 14});
+  if (name === 'HO5' || name === 'HO6') return groupCands(name === 'HO6' ? ['mae', 'hero', 'pet'] : ['mae', 'hero'], {azs: [0, 20, -20, 160, 180, -160, 40, -40, 90, -90], els: [12, 18, 6, 26], fov: 36, margin: 1.12, minSun: 0, shadowR: 14});
+  if (name === 'HO7') { const m = houseMark('maeMirror'), out = []; for (const [dx, dz, y] of [[1.6, 2.6, 1.9], [-1.4, 2.6, 1.9], [2.6, 1.6, 2.4], [0, 3.6, 2.2], [.6, 2.2, 2.6]]) for (const fov of [38, 46]) out.push({label: `mirror ${dx},${dz} fov${fov}`, fov, pos: [m.pos[0] + dx, y + 1.2, m.pos[2] + dz], target: [HOUSE.mirror.x - .25, 3.9, HOUSE.mirror.z + 1], shadowR: 12, sunAngle: 180}); return out; }
+  if (name === 'TH11') { const m = stageMark('medusa'), out = []; for (const ty of [14, 10, 18]) for (const fov of [58, 48, 66]) for (const tx of [0, 14, -14]) out.push({label: `crowd ty${ty} fov${fov} tx${tx}`, fov, pos: [m.pos[0], 5.4, m.pos[2] + 1.5], target: [tx, ty, 42], shadowR: 60, sunAngle: 100}); return out; }
+  if (name === 'TH8') { const sd = THEATRE.sundialDisc, c = V(sd.x, sd.h, sd.z), out = []; for (const [h, fov] of [[11.5, 34], [13, 30], [9.8, 44]]) out.push({label: `topdown h${h}`, fov, pos: [c.x + .001, h, c.z - .02], target: c.toArray(), shadowR: 9, sunAngle: 180}); return out; }
+  if (name === 'TH9') return groupCands(['kidpair', 'medusa'], {azs: [0, 12, -12, 25, -25, 40, -40, 55, -55], els: [6, 12, 3, 18], fov: 40, margin: 1.1, shadowR: 24, minSun: 40});
+  if (name === 'PET') { const b = new T.Box3().setFromObject(S.pet.hold), c = b.getCenter(new T.Vector3()), out = []; for (const az of [90, 60, 120, 30, 150, 0, 180, -60, -90]) for (const el of [24, 38, 14]) { const dir = V(-Math.sin(az * D) * Math.cos(el * D), -Math.sin(el * D), -Math.cos(az * D) * Math.cos(el * D)), d = fitDistance(boxPts(b), c, dir, 30, 16 / 9, 1.9), pos = c.clone().addScaledVector(dir, -d); out.push({label: `pet az${az} el${el}`, fov: 30, pos: pos.toArray(), target: c.toArray(), shadowR: 8, sunAngle: 180}); } return out; }
+  throw Error('unknown tile ' + name);
+}
+// tile(name, {w, h}) -> {png | pngs, states, gate, cam, tried}. Multi-state tiles (sundial 3, Medusa calm/moved, pet open/closed) keep ONE camera and swap the state.
+function tile(name, {w = 960, h = 540} = {}) {
+  const cl = {AG1: () => tilePlan.AG1(), AG2: () => tilePlan.AG2(), AG3: () => tilePlan.AG3(), HO4: () => tilePlan.HO4(), HO5: () => tilePlan.HO5(false), HO6: () => tilePlan.HO5(true), HO7: () => tilePlan.HO7(), TH8: () => tilePlan.TH8(), TH11: () => tilePlan.TH11(), TH9: () => tilePlan.TH9(false), PET: () => tilePlan.PET(false)};
+  cl[name](); if (name === 'TH8') setDial(0); const {win, tried} = pick(candsFor(name), 480, 270, RULES[name]);
+  if (name === 'TH8') { const ts = [0, THEATRE.sundialDisc.T / 2, THEATRE.sundialDisc.T], pngs = [], states = []; for (const t of ts) { const d = setDial(t); states.push({t, line: d.line, angleDeg: d.angleDeg, tip: d.tip}); pngs.push(render(win.cam, w, h)); } setDial(0); return {pngs, states, gate: win.m, cam: camOut(win.cam), tried}; }
+  if (name === 'TH9') { const pngs = [render(win.cam, w, h)]; tilePlan.TH9(true); pngs.push(render(win.cam, w, h)); const m2 = measure(win.cam, 480, 270, RULES.TH9); return {pngs, states: [{face: MEDUSA_FACES.calm}, {face: MEDUSA_FACES.moved, gate: m2.pass}], gate: win.m.pass && !m2.pass ? m2 : win.m, cam: camOut(win.cam), tried}; }
+  if (name === 'PET') { const pngs = [render(win.cam, w, h)]; tilePlan.PET(true); pngs.push(render(win.cam, w, h)); const m2 = measure(win.cam, 480, 270, RULES.PET); return {pngs, states: [{eyes: 'open'}, {eyes: 'closed'}], gate: win.m.pass && !m2.pass ? m2 : win.m, cam: camOut(win.cam), tried}; }
+  if (name === 'AG1') chariotSet(1.2);
+  return {png: render(win.cam, w, h), gate: win.m, cam: camOut(win.cam), tried};
+}
+const info = () => ({env: ENV.info, sun: {phiDeg: +(sunPhi / D).toFixed(1), el: +ENV.sunEl.toFixed(1), color: ENV.sunColor, psiDeg: +(PSI / D).toFixed(1)}, exposure: EXPO0, errors, pack: FP ? {loaded: FP.loaded ?? 0, missing: (FP.missing ?? []).length, error: FP.error ?? null} : null});
+window.__g5 = {build, tile, info, T};

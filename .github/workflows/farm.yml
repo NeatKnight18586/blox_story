@@ -50,6 +50,7 @@ jobs:
       run_greek2: ${{ steps.p.outputs.run_greek2 }}
       run_theatre: ${{ steps.p.outputs.run_theatre }}
       run_greek3: ${{ steps.p.outputs.run_greek3 }}
+      run_greek5: ${{ steps.p.outputs.run_greek5 }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -950,6 +951,158 @@ jobs:
       - name: Red when the join, an asset or a gate failed
         if: steps.join.outcome == 'failure' || needs.theatreprep.result != 'success'
         run: echo "theatre failed - see review/you-win-again/theatre-join.txt, theatre-gates.json" && exit 1
+
+  # GREEK-5 STORE SEARCH (keyword `greek5`, You Win Again): the SAME catalog + Creator Store search as `greek` (roblox-fetch.js --greek5, list `greek5` in data/roblox.json: greek house interior, market stall, stoa, chariot, street,
+  # bronze mirror), own numbering + files review/you-win-again/greek5-*; commits ITSELF, ALWAYS; never the Roblox files (D6). Cache only, IP screen as before.
+  greek5search:
+    needs: plan
+    if: always() && needs.plan.outputs.run_greek5 == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - run: npm ci
+      - uses: actions/cache@v4
+        with:
+          path: assets/roblox
+          key: roblox-greek5s-${{ hashFiles('data/roblox.json', 'scripts/v2/roblox-fetch.js') }}
+          restore-keys: roblox-greek5s-
+      - name: Search (paced, 429 back-off, LESSONS 15) + thumbnails + rig info
+        id: search
+        continue-on-error: true
+        env: {ROBLOX_API_KEY: '${{ secrets.ROBLOX_API_KEY }}'}
+        run: |
+          mkdir -p review/you-win-again renders
+          node scripts/v2/roblox-fetch.js --greek5 --report renders/greek5-fetch.json 2>&1 | tee review/you-win-again/greek5-run.txt
+      - name: Sheets
+        if: always()
+        run: |
+          pip install --break-system-packages pillow >/dev/null 2>&1 || pip install pillow
+          python3 scripts/v2/greek-sheet.py --prefix greek5 2>&1 | tee -a review/you-win-again/greek5-run.txt
+      - name: Commit the results (always; never the Roblox files, D6)
+        if: always()
+        run: |
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
+          git add review/you-win-again
+          if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
+          git diff --cached --quiet || { git commit -m "farm: GREEK-5 store search (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep 5; done; }
+      - name: Red when the search failed
+        if: steps.search.outcome == 'failure'
+        run: echo "the greek5 search failed - see review/you-win-again/greek5-run.txt" && exit 1
+
+  # GREEK-5 SETS (keyword `greek5`, You Win Again): the AG agora + HO house kits (parts/locations/agora.js, house.js) + the theatre's review fixes (sundial disc, slim pointed cypress, young crowd) + the cast variants
+  # (HERO-KID / MAE-KID 0.7, PET eye decals, Medusa calm -> moved) on ONE look-dev stage (engine/fixtures/greek5: real assets only, one HDRI H1 + one sun + one exposure).
+  # greek5prep = theatreprep (Roblox greek2 + greek3 lists incl. the G346 temple, CC0 caches, key route, paced, cache only, D6); 5 shards; the join builds review/you-win-again/greek5-sets.png + greek5-gates.json and commits them ITSELF, ALWAYS.
+  greek5prep:
+    needs: plan
+    if: needs.plan.outputs.run_greek5 == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {render: 'false', roblox: 'false'}
+      - name: Fetch the hero parts + face pack + the greek2 / greek3 lists (paced key route, 429 back-off); a missing item is a hard FAIL naming its id
+        env: {ROBLOX_API_KEY: '${{ secrets.ROBLOX_API_KEY }}'}
+        run: |
+          mkdir -p renders/greek5prep review/you-win-again
+          { node scripts/v2/roblox-fetch.js --facepack --cast --report renders/greek5prep/hero.json; node scripts/v2/roblox-fetch.js --greek2 --report renders/greek5prep/fetch.json; node scripts/v2/roblox-fetch.js --greek3 --report renders/greek5prep/fetch3.json; } 2>&1 | tee review/you-win-again/greek5-prep.txt || true
+          echo "(the greek2 list carries the known non-downloadable Colosseum set #13, a red fetch; GREEK-5 needs the hero + MA OA MED2 T1-T6 PET + the G346 temple: hard-checked below)" | tee -a review/you-win-again/greek5-prep.txt
+          node scripts/v2/greek2-entries.js 2>&1 | tee -a review/you-win-again/greek5-prep.txt
+          node scripts/v2/greek3-entries.js 2>&1 | tee -a review/you-win-again/greek5-prep.txt
+          node -e "const G=require('./cast/greek3.json');const bad=['MA','OA','MED2','PET','T1','T2','T3','T4','T5','T6'].filter(k=>!G.TILES.find(t=>t.key===k&&t.ok&&(t.entry||t.kind==='prop')));if(bad.length||!require('./cast/greek2.json').HERO){console.log('GREEK5 ASSET FAIL: tiles',bad);process.exit(1)}console.log('greek5 cast OK');const S=require('./cast/greek2.json').SETS.find(s=>s.id===2858677739);console.log('G346 temple', S&&S.ok?'OK':'NOT IMPORTED (the fixture falls back to the own temple front, reported)')" 2>&1 | tee -a review/you-win-again/greek5-prep.txt; exit ${PIPESTATUS[0]}
+      - name: Poly Haven CC0 - HDRI H1, ground grass, dark wood (the theatre caches)
+        run: |
+          python3 scripts/v2/theatre-cc0.py --out renders/cache/theatre --report renders/greek5prep/theatre-cc0.json 2>&1 | tee -a review/you-win-again/greek5-prep.txt
+          python3 -c "import json;m=json.load(open('renders/cache/theatre/manifest.json'));bad=[k for k in ('H1',) if m['hdri'].get(k,{}).get('error') or not m['hdri'].get(k,{}).get('file')]+[k for k in ('grass','wood') if m.get(k,{}).get('error')];print('GREEK5 CC0', {k:v.get('id') for k,v in m['hdri'].items()}, m.get('grass',{}).get('id'), m.get('wood',{}).get('id'));exit(1 if bad else 0)" 2>&1 | tee -a review/you-win-again/greek5-prep.txt; exit ${PIPESTATUS[0]}
+      - name: Save the Roblox cache under this run's own key
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: assets/roblox
+          key: roblox-greek5-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Stage
+        if: always()
+        run: mkdir -p out && cp --parents cast/greek2.json cast/greek3.json review/you-win-again/greek5-prep.txt out/ 2>/dev/null || true; cp -a --parents renders/cache/theatre out/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: greek5prep-out, path: out, retention-days: 3}
+
+  greek5shard:
+    needs: [plan, greek5prep]
+    if: needs.plan.outputs.run_greek5 == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: ag1, cmd: 'node scripts/v2/greek5-shard.js --out renders/greek5 --tiles AG1'}
+          - {name: ag23, cmd: 'node scripts/v2/greek5-shard.js --out renders/greek5 --tiles AG2,AG3'}
+          - {name: ho45, cmd: 'node scripts/v2/greek5-shard.js --out renders/greek5 --tiles HO4,HO5'}
+          - {name: ho67, cmd: 'node scripts/v2/greek5-shard.js --out renders/greek5 --tiles HO6,HO7'}
+          - {name: th, cmd: 'node scripts/v2/greek5-shard.js --out renders/greek5 --tiles TH8,TH9,PET,TH11'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - name: Restore EXACTLY the greek5prep Roblox cache
+        uses: actions/cache/restore@v4
+        with:
+          path: assets/roblox
+          key: roblox-greek5-${{ github.run_id }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with: {name: greek5prep-out, path: art-tp}
+      - name: Render this shard's tiles
+        run: |
+          cp -a art-tp/cast/. cast/; mkdir -p renders/greek5 renders/cache; cp -a art-tp/renders/cache/theatre renders/cache/
+          ${{ matrix.cmd }} | tee renders/greek5/${{ matrix.name }}.txt || true
+          cp renders/greek5/shard.json renders/greek5/${{ matrix.name }}.json 2>/dev/null || true; rm -f renders/greek5/shard.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'greek5shard-${{ matrix.name }}', path: renders/greek5, retention-days: 2}
+
+  greek5:
+    needs: [plan, greek5prep, greek5shard]
+    if: always() && !cancelled() && needs.plan.outputs.run_greek5 == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: ./.github/actions/farm-setup
+        with: {render: 'false', roblox: 'false'}
+      - uses: actions/download-artifact@v4
+        with: {path: art-ts, pattern: 'greek5shard-*'}
+        continue-on-error: true
+      - uses: actions/download-artifact@v4
+        with: {name: greek5prep-out, path: art-tp}
+        continue-on-error: true
+      - name: Join; sheet (<= 1600 px); gates; tests
+        id: join
+        continue-on-error: true
+        run: |
+          pip install --break-system-packages pillow numpy opencv-python-headless >/dev/null 2>&1 || pip install pillow numpy opencv-python-headless
+          mkdir -p review/you-win-again; rc=0
+          cp art-tp/review/you-win-again/greek5-prep.txt review/you-win-again/ 2>/dev/null || true
+          { for f in art-ts/*/*.txt; do echo "== $f"; cat "$f"; done; } > review/you-win-again/greek5-join.txt
+          python3 scripts/v2/greek5-join.py sheet --dir art-ts --out review/you-win-again 2>&1 | tee -a review/you-win-again/greek5-join.txt || rc=1
+          node --test tests/v2/greek5.test.js tests/v2/theatre.test.js 2>&1 | tail -8 | tee -a review/you-win-again/greek5-join.txt || rc=1
+          exit $rc
+      - name: Commit the results (always; never the Roblox files, D6)
+        if: always()
+        run: |
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
+          git add review/you-win-again
+          if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
+          git diff --cached --quiet || { git commit -m "farm: GREEK-5 sets sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep 5; done; }
+      - name: Red when the join, an asset or a gate failed
+        if: steps.join.outcome == 'failure' || needs.greek5prep.result != 'success'
+        run: echo "greek5 failed - see review/you-win-again/greek5-join.txt, greek5-gates.json" && exit 1
 
   collect:
     needs: [plan, gates, golden, flight, move, lock, ocean, ocean-flight, ocean-gate, fleet, kraken, sea2]

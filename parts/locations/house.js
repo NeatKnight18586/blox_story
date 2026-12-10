@@ -13,10 +13,11 @@ export const HOUSE = {
   candle: {x: 3.35, z: -4.3, tableH: 2.1, h: .9, burnT: 60},
   lamp: {x: -4, z: -1, y: 2.5},
   marks: {mom: [-4, 2.7, 180], maeDining: [-.9, -1.1, 90], heroStool: [-2.4, 1.1, 180], heroBed: [5.9, -1.4, 270], petPillow: [6.0, -3.6, 0], maeFloor: [2.6, -.4, 90], maeMirror: [1.9, -2.5, 180], heroDoor: [0, 0, 90], maeDoor: [3.2, 0.6, 270], petSill: [4.2, 0, -4.3]},   // [x, z, yawDeg]
-  light: {day: {sunColor: '#ffe2b8', windowColor: '#cfe2ff', windowI: 28, lampI: 12, candleI: 4}, night: {sunScale: .15, moonColor: '#9db6ff', moonI: 60, lampI: 26, candleI: 8, exposureGain: 1.5, envScale: .55}},   // night: moon through the window + lamp, exposure gain keeps it readable
+  light: {day: {sunColor: '#ffe2b8', windowColor: '#cfe2ff', windowI: 55, lampI: 12, candleI: 4, envScale: 1.8}, night: {sunScale: .15, moonColor: '#9db6ff', moonI: 60, lampI: 26, candleI: 8, exposureGain: 1.5, envScale: .55}},   // night: moon through the window + lamp, exposure gain keeps it readable
 };
 const D = Math.PI / 180;
-export function mark(name, P = HOUSE) { const m = P.marks[name]; if (!m) throw Error('unknown house mark ' + name); const bed = name === 'heroBed' ? P.bed.h + P.bed.mattress : 0; return {pos: [m[0], bed, m[1]], yaw: +(m[2] * D).toFixed(5)}; }
+// mark(name): heroBed y = the mattress top
+export function mark(name, P = HOUSE) { const m = P.marks[name]; if (!m) throw Error('unknown house mark ' + name); const bed = name === 'heroBed' ? P.bed.h + P.bed.mattress - .25 : 0; return {pos: [m[0], bed, m[1]], yaw: +(m[2] * D).toFixed(5)}; }
 export const stoolSpots = (P = HOUSE) => P.stools.map(([x, z], i) => ({i, pos: [x, 0, z], seat: P.stoolH, facing: z < P.table.z ? 0 : Math.PI}));   // facing the table
 export const plateSpots = (P = HOUSE) => P.stools.map(([x, z], i) => ({i, pos: [x, P.table.h + .04, z + (z < P.table.z ? 1.0 : -1.0)], r: .6}));
 export const bedBox = (P = HOUSE) => ({...P.bed, cx: (P.bed.x0 + P.bed.x1) / 2, cz: (P.bed.z0 + P.bed.z1) / 2});
@@ -52,10 +53,10 @@ export function buildHouse(T, {mats, P = HOUSE, Reflector = null, tile = 6} = {}
   p.box(Bd.cx, Bd.h + P.bed.mattress + .03, Bd.cz + 1.2, Bd.x1 - Bd.x0 - .4, .1, Bd.z1 - Bd.z0 - 2.9, flat(T, '#d9c9a4'), {cls: 'bed', tiled: false});
   const pil = p.sph(Bd.cx, Bd.h + P.bed.mattress + .25, Bd.z0 + .95, .9, linen, {sx: 1.4, sy: .45, sz: 1.0, seg: 16, cls: 'pillow', tiled: false, name: 'pillow'});
   p.box(Bd.cx, Bd.h - .1, Bd.z0 - .1, Bd.x1 - Bd.x0, 2.2, .3, mats.wood, {cls: 'bed'});   // headboard
-  const M = P.mirror; p.cyl(M.x, 0, M.z, .45, .3, mats.wood, {cls: 'mirror', seg: 12}); p.cyl(M.x, .3, M.z, .09, M.standH - .3, bronze, {cls: 'mirror', seg: 8}); p.box(M.x, M.standH + M.r - .02, M.z - .12, M.r * 2 + .35, M.r * 2 + .35, .14, bronze, {cls: 'mirror'});
+  const M = P.mirror; p.cyl(M.x, 0, M.z, .45, .3, mats.wood, {cls: 'mirror', seg: 12}); p.cyl(M.x, .3, M.z, .09, M.standH - .3, bronze, {cls: 'mirror', seg: 8}); { const ring = new T.TorusGeometry(M.r + .07, .08, 8, 40); ring.rotateX(M.tilt); ring.translate(M.x, M.standH + M.r - .02, M.z - .05); p.add(ring, bronze, {cls: 'mirror', tiled: false}); }   // a bronze rim round the disc
   let mirrorMesh; { const geo = new T.CircleGeometry(M.r, 40);
     if (Reflector) { mirrorMesh = new Reflector(geo, {color: 0xd9c08c, textureWidth: 768, textureHeight: 768, clipBias: .003}); } else { mirrorMesh = new T.Mesh(geo, bronze); }
-    mirrorMesh.position.set(M.x, M.standH + M.r - .02, M.z - .04); mirrorMesh.rotation.x = M.tilt; mirrorMesh.userData.cls = 'mirrorface'; mirrorMesh.name = 'mirror:bronze'; group.add(mirrorMesh); }
+    mirrorMesh.position.set(M.x, M.standH + M.r - .02, M.z - .03); mirrorMesh.rotation.x = M.tilt; mirrorMesh.userData.cls = 'mirrorface'; mirrorMesh.name = 'mirror:bronze'; group.add(mirrorMesh); }
   const C = P.candle; p.box(C.x, C.tableH / 2 - .1, C.z, 1.6, C.tableH, 1.2, mats.wood, {cls: 'house'}); p.cyl(C.x, C.tableH, C.z, .3, .08, bronze, {cls: 'house', seg: 12});
   const candle = p.cyl(C.x, 0, C.z, .17, 1, wax, {cls: 'candle', seg: 10, name: 'candle'}); candle.position.y = C.tableH + .04; candle.geometry.translate(0, -.5, 0); candle.geometry.translate(0, .5, 0);   // origin at its base; scale.y = height
   const flame = new T.Mesh(new T.SphereGeometry(.15, 10, 8), new T.MeshBasicMaterial({color: '#ffcc66'})); flame.scale.set(1, 1.8, 1); flame.userData.cls = 'flame'; group.add(flame);

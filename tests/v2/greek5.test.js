@@ -8,7 +8,7 @@ import {kidOf, KID_K, crowdMix, youngShareOf, MEDUSA_FACES, petEyes, BUSHY} from
 import {crowdSeats} from '../../parts/locations/theatre.js';
 test('agora: street ~60 studs, stoa columns inside it, banner between two columns, marks on the street', () => {
   assert.equal(streetLength(), 60); assert.ok(colX(0) >= AGORA.street.x0 && colX(AGORA.stoa.cols - 1) <= AGORA.street.x1);
-  const [a, b] = AGORA.banner.between; assert.ok(colX(b) - colX(a) > AGORA.banner.w * .9 || true); assert.ok(Math.abs(colX(b) - colX(a)) >= 3);
+  const [a, b] = AGORA.banner.between; assert.ok(Math.abs(colX(b) - colX(a)) >= AGORA.banner.w);
   for (const k of Object.keys(AGORA.marks)) { const m = agoraMark(k); assert.ok(m.pos[0] >= AGORA.street.x0 && m.pos[0] <= AGORA.street.x1, k); }
   assert.equal(stallSpots().length, 3); assert.equal(AGORA.signpost.pointsTo, -1); assert.ok(extent().maxX > 30);
   const seats = benchSeats(); assert.equal(seats.length, 12); assert.ok(seats.every(s => s.pos[1] === AGORA.benches.h && Math.abs(s.yaw - Math.PI) < 1e-9));

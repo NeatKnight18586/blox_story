@@ -309,12 +309,12 @@ async function greekThumbs(rows) {
     } }
   for (const r of rows) r.thumb = existsSync(join(CACHE, 'thumbs', `${r.id}.png`));
 }
-async function greekFetch(M, report) {
-  const G = M.greek, groups = Object.keys(G.groups), kwGroup = {}; for (const g of groups) for (const kw of G.groups[g]) kwGroup[kw] ??= g;
+async function greekFetch(M, report, key = 'greek', prefix = 'greek') {   // GREEK-5: the same search for the list `greek5` (prefix greek5-): own numbering, the GREEK-1 files untouched
+  const G = M[key], groups = Object.keys(G.groups), kwGroup = {}; for (const g of groups) for (const kw of G.groups[g]) kwGroup[kw] ??= g;
   const P = {keywords: Object.keys(kwGroup), perKeyword: G.perKeyword ?? 8, reject: [], catTypes: GREEK_CAT, bundles: true};
   const outDir = G.out ?? 'review/you-win-again', cands = [], seen = new Set(), tries = [];
   const add = c => { if (seen.has(c.id)) { const o = cands.find(x => x.id === c.id); if (!o.kws.includes(c.kw)) o.kws.push(c.kw); return; } seen.add(c.id); cands.push({id: c.id, name: c.name ?? null, creator: c.creator ?? null, kind: c.kind, cat: c.cat, group: kwGroup[c.kw], kws: [c.kw], desc: c.desc ?? ''}); };
-  let err = null; const prev = join(outDir, 'greek-candidates.json');
+  let err = null; const prev = join(outDir, `${prefix}-candidates.json`);
   if (G.reuse && existsSync(prev)) { const J = JSON.parse(readFileSync(prev, 'utf8')); cands.push(...J.candidates); tries.push(...J.tries); }   // re-screen only: keep the numbering, no search
   else try {
     const D = await piratesDiscover(M, P); tries.push(...D.tries); report.greekRejected = D.rejected;
@@ -335,14 +335,14 @@ async function greekFetch(M, report) {
   for (const c of cands) { c.n = ++n; c.num = 'G' + c.n; c.link = c.kind === 'model' ? `https://create.roblox.com/store/asset/${c.id}` : c.cat === 'bundle' ? `https://www.roblox.com/bundles/${c.id}` : `https://www.roblox.com/catalog/${c.id}`; c.ip = ipScreen(c, manual); }
   const missing = cands.filter(c => !c.thumb).map(c => c.id);
   mkdirSync(outDir, {recursive: true});
-  writeFileSync(join(outDir, 'greek-candidates.json'), JSON.stringify({error: err, tries, groups: G.groups, count: cands.length, missingThumbs: missing, candidates: cands}, null, 1));
+  writeFileSync(join(outDir, `${prefix}-candidates.json`), JSON.stringify({error: err, tries, groups: G.groups, count: cands.length, missingThumbs: missing, candidates: cands}, null, 1));
   const esc = t => String(t ?? '').replace(/\|/g, '/').replace(/\s+/g, ' ').trim();
-  const md = ['# GREEK-1 candidates (You Win Again)', '', err ? `**SEARCH ERROR:** ${esc(err)}` : '', `${cands.length} candidates; missing thumbnails: ${missing.length ? missing.join(', ') : 'none'}`, ''];
+  const md = [`# ${prefix.toUpperCase()} candidates (You Win Again)`, '', err ? `**SEARCH ERROR:** ${esc(err)}` : '', `${cands.length} candidates; missing thumbnails: ${missing.length ? missing.join(', ') : 'none'}`, ''];
   for (const g of groups) { md.push(`## ${g}`, '', '| # | name | creator | kind | rig | parts/meshes | face | IP | link |', '|---|---|---|---|---|---|---|---|---|');
     for (const c of cands.filter(x => x.group === g)) md.push(`| ${c.num} | ${esc(c.name)} | ${esc(c.creator)} | ${c.kind === 'model' ? 'model' : c.cat} | ${c.kind === 'model' ? (c.rig ?? '?') : '-'} | ${c.kind === 'model' && c.ok ? c.parts + '/' + c.meshes : '-'} | ${c.kind === 'model' && c.ok ? (c.face ? 'yes' : 'no') : '-'} | ${c.ip} | ${c.link} |`);
     md.push(''); }
-  writeFileSync(join(outDir, 'greek-candidates.md'), md.join('\n'));
-  report.greek = {count: cands.length, missingThumbs: missing, error: err, tries};
+  writeFileSync(join(outDir, `${prefix}-candidates.md`), md.join('\n'));
+  report[prefix] = {count: cands.length, missingThumbs: missing, error: err, tries};
   console.log('greek', cands.length, 'candidates, thumbs missing', missing.length, err ? 'ERROR ' + err : ''); for (const g of groups) console.log(' ', g, cands.filter(c => c.group === g).length);
 }
 
@@ -405,7 +405,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (!d) { d = await digest(w.id, w); if (!d.ok && w.kind === 'prop') d = tseModel(w.id, w) ?? d; if (d.ok) writeFileSync(join(CACHE, 'items', `${w.id}.json`), JSON.stringify(d)); }
     report.items.push({id: w.id, kind: w.kind, name: d.name ?? w.name, creator: w.creator ?? d.creator ?? null, unionBoxes: d.unionBoxes ?? 0, ok: d.ok, why: d.why ?? null, tris: d.tris ?? null, source: d.source ?? null, candidate: !!w.candidate});
   }
-  if (flag('--greek')) await greekFetch(M, report);   // GREEK-1 (list key `greek`, same search code as --pirates)
+  if (flag('--greek')) await greekFetch(M, report);
+  if (flag('--greek5')) await greekFetch(M, report, 'greek5', 'greek5');   // GREEK-5: store search for the two missing sets (house interior, market, stoa, chariot, street, mirror)   // GREEK-1 (list key `greek`, same search code as --pirates)
   if (flag('--pirates')) await piratesFetch(M, report);   // SEA-ROPE D17
   if (flag('--sister')) await piratesFetch(M, report, 'sister');
   if (flag('--crewwear')) await piratesFetch(M, report, 'crewwear');   // CAST-4: crew heads (bandanas, headscarves, knit caps, sailor cap, messy hair) + work tops, numbered, <cache>/crewwear.json   // CAST-3 5: sister candidates (casual shirts / pants / hair), numbered, <cache>/sister.json

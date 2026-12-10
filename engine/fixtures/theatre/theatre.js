@@ -19,6 +19,7 @@ import {setFaceSet6, setDashBrows6} from '../../../avatar-style/faces6.js';
 import {loadItem} from '../../roblox.js';
 import {buildStoreCastActor} from '../../store6.js';
 import {paintActor, CREW} from '../../paint5.js';
+import {cypressCard as cypressCardKit} from '../../../parts/locations/cypress.js';
 import {THEATRE, buildTheatre, crowdSeats, stageMark, statueSlot, treeSpots, rows, caveaOuter, sundial} from '../../../parts/locations/theatre.js';
 
 const base = new URL('../../../', import.meta.url), q = new URLSearchParams(location.search), D = Math.PI / 180;
@@ -106,14 +107,8 @@ const actorCache = new Map();
 function capWig(a) { const hair = a.candKit?.hair; if (!hair || hair.userData.capped) return; hair.userData.capped = 1; a.root.updateMatrixWorld(true);
   const hw = new T.Box3().setFromObject(a.parts.head ?? a.pivots.head).getSize(new T.Vector3()).x, ww = new T.Box3().setFromObject(hair).getSize(new T.Vector3()).x;
   if (ww / hw > 2.2) { hair.scale.multiplyScalar(2.2 / (ww / hw) * .98); hair.updateMatrix(); a.root.updateMatrixWorld(true); } }
-// cypress = a tall NARROW dark-green column with a rounded top (Greek), drawn once to a card texture: many small overlapping leaf strokes inside a column envelope, sunlit on one side
-function cypressCard() {
-  const W = 96, H = 640, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); let sd = 7; const u = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-  const hw = t => (t < .13 ? Math.sqrt(Math.max(0, 1 - ((.13 - t) / .13) ** 2)) : t > .93 ? .55 + (1 - t) / .07 * .45 : 1) * (.4 + .03 * Math.sin(t * 9));   // half-width as a fraction of the card
-  for (let i = 0; i < 7000; i++) { const t = .02 + u() * .97, w = hw(t), x = .5 + (u() * 2 - 1) * w, lit = Math.max(0, Math.min(1, .5 + (x - .5) / (2 * w + 1e-6) * .9 + (u() - .5) * .5)), l = 12 + lit * 17 + u() * 5;
-    g.fillStyle = `hsl(${104 + u() * 14},${34 + u() * 10}%,${l}%)`; g.beginPath(); g.ellipse(x * W, t * H, 2.5 + u() * 3, 5 + u() * 7, (u() - .5) * 1.2, 0, 6.283); g.fill(); }
-  const tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 8; return {slot: 'cypress_column', id: 'procedural column card', tex, aspect: W / H, base: 0, size: [W / H, 1, W / H]};
-}
+// cypress = a SLIM dark-green column with a POINTED tip (GREEK-5 fix, shared with the greek5 stage): parts/locations/cypress.js
+const cypressCard = () => cypressCardKit(T);
 async function actor(key, entry, {pose = 'idle'} = {}) {
   if (!actorCache.has(key)) actorCache.set(key, (async () => { const r = await buildStoreCastActor(T, base, entry, {name: key, loadItem, strict: true, pack: FP}); if (entry.hero && entry.preset?.paint === 'crew') paintActor(T, r.a.root, null, CREW); return r; })());
   const r = await actorCache.get(key); capWig(r.a); applyPoseSample(r.a, samplePose(pose, 0), {position: [0, 0, 0], yaw: 0}); r.a.root.updateMatrixWorld(true); return r;

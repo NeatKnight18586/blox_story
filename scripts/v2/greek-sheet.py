@@ -34,8 +34,8 @@ def tile(c, thumbs):
     return im
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--dir', default='review/you-win-again'); ap.add_argument('--thumbs', default='assets/roblox/thumbs'); a = ap.parse_args()
-    J = json.load(open(os.path.join(a.dir, 'greek-candidates.json'))); miss = []
+    ap = argparse.ArgumentParser(); ap.add_argument('--dir', default='review/you-win-again'); ap.add_argument('--thumbs', default='assets/roblox/thumbs'); ap.add_argument('--prefix', default='greek'); a = ap.parse_args()
+    J = json.load(open(os.path.join(a.dir, f'{a.prefix}-candidates.json'))); miss = []
     for g in J['groups']:
         cs = [c for c in J['candidates'] if c['group'] == g]
         if not cs: print(f'{g}: 0 candidates'); continue
@@ -46,6 +46,6 @@ def main():
             for i, c in enumerate(chunk):
                 sheet.paste(tile(c, a.thumbs), ((i % COLS) * W, (i // COLS) * (TH + LAB)))
                 if not os.path.exists(os.path.join(a.thumbs, f"{c['id']}.png")): miss.append(f"{c['num']} id {c['id']}")
-            out = os.path.join(a.dir, f"greek-{g}{'' if pg == 0 else '-' + str(pg // per + 1)}.png"); sheet.save(out); print(out, sheet.size, len(chunk), 'tiles')
+            out = os.path.join(a.dir, f"{a.prefix}-{g}{'' if pg == 0 else '-' + str(pg // per + 1)}.png"); sheet.save(out); print(out, sheet.size, len(chunk), 'tiles')
     if miss: print('MISSING THUMBNAILS (FAIL):', ', '.join(miss))
 main()
