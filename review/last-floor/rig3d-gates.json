@@ -1,0 +1,579 @@
+{
+ "tiles": [
+  {
+   "id": "H1",
+   "title": "face A CU front (row 38)",
+   "gate": {
+    "vis": {
+     "coverage": 0.646,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "dressed": {
+     "inFrame": true,
+     "cloth": 17231,
+     "skin": 21,
+     "clothShare": 0.999,
+     "min": 0.7,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "variant": "faceA",
+    "take": "B",
+    "view": "face A CU front (row 38)",
+    "springs": {
+     "t": 2,
+     "headYaw": 0,
+     "tipSideDeg": -0.424,
+     "tipForeDeg": 0.135
+    },
+    "solid": {
+     "beard": {
+      "verts": 20000,
+      "tris": 16180,
+      "hang": 6020
+     },
+     "moustache": {
+      "verts": 810,
+      "tris": 1456
+     },
+     "scalp": {
+      "verts": 524,
+      "tris": 822
+     },
+     "cards": {
+      "beard": 360,
+      "scalp": 59
+     },
+     "leaves": {
+      "beard": 6,
+      "scalp": 3
+     },
+     "earCut": 161,
+     "soupTris": 9482,
+     "axisBack": 1.3
+    },
+    "scar": {
+     "side": "eye.L",
+     "at": 0.6,
+     "browY": 0.06,
+     "skinPts": 11,
+     "browPts": 4,
+     "widthPx": 4.6,
+     "lenF": 0.3,
+     "cause": "RIG-3b: UV-frame stroke on the stretched forehead UVs, pale albedo + raised normal ridge (sky highlight); never crossed the brow mesh"
+    }
+   },
+   "cam": [
+    107.9,
+    283.7,
+    832.1
+   ]
+  },
+  {
+   "id": "H4",
+   "title": "profile (his left: the scar side)",
+   "gate": {
+    "vis": {
+     "coverage": 0.503,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "variant": "faceA",
+    "take": "B",
+    "view": "profile (his left: the scar side)",
+    "springs": {
+     "t": 2,
+     "headYaw": 0,
+     "tipSideDeg": -0.424,
+     "tipForeDeg": 0.135
+    },
+    "solid": {
+     "beard": {
+      "verts": 20000,
+      "tris": 16180,
+      "hang": 6020
+     },
+     "moustache": {
+      "verts": 810,
+      "tris": 1456
+     },
+     "scalp": {
+      "verts": 524,
+      "tris": 822
+     },
+     "cards": {
+      "beard": 360,
+      "scalp": 59
+     },
+     "leaves": {
+      "beard": 6,
+      "scalp": 3
+     },
+     "earCut": 161,
+     "soupTris": 9482,
+     "axisBack": 1.3
+    },
+    "scar": {
+     "side": "eye.L",
+     "at": 0.6,
+     "browY": 0.06,
+     "skinPts": 11,
+     "browPts": 4,
+     "widthPx": 4.6,
+     "lenF": 0.3,
+     "cause": "RIG-3b: UV-frame stroke on the stretched forehead UVs, pale albedo + raised normal ridge (sky highlight); never crossed the brow mesh"
+    }
+   },
+   "cam": [
+    -35.1,
+    283.7,
+    715.9
+   ]
+  },
+  {
+   "id": "H6a",
+   "title": "head turn t=0s",
+   "gate": {
+    "vis": {
+     "coverage": 0.615,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "springs": {
+     "t": 0,
+     "headYaw": 0,
+     "tipSideDeg": 0,
+     "tipForeDeg": 0
+    }
+   },
+   "cam": [
+    89.1,
+    290.7,
+    872.6
+   ]
+  },
+  {
+   "id": "H6b",
+   "title": "head turn t=0.7s",
+   "gate": {
+    "vis": {
+     "coverage": 0.619,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "springs": {
+     "t": 0.7,
+     "headYaw": 15,
+     "tipSideDeg": -1.685,
+     "tipForeDeg": -0.16
+    }
+   },
+   "cam": [
+    89.1,
+    290.7,
+    872.6
+   ]
+  },
+  {
+   "id": "H6c",
+   "title": "head turn t=1.2s",
+   "gate": {
+    "vis": {
+     "coverage": 0.626,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "springs": {
+     "t": 1.2,
+     "headYaw": 30,
+     "tipSideDeg": -1.568,
+     "tipForeDeg": -1.499
+    }
+   },
+   "cam": [
+    89.1,
+    290.7,
+    872.6
+   ]
+  },
+  {
+   "id": "H6d",
+   "title": "head turn t=1.5s",
+   "gate": {
+    "vis": {
+     "coverage": 0.625,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "springs": {
+     "t": 1.5,
+     "headYaw": 30,
+     "tipSideDeg": 5.022,
+     "tipForeDeg": 0.443
+    }
+   },
+   "cam": [
+    89.1,
+    290.7,
+    872.6
+   ]
+  },
+  {
+   "id": "H6e",
+   "title": "head turn t=1.9s",
+   "gate": {
+    "vis": {
+     "coverage": 0.625,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "springs": {
+     "t": 1.9,
+     "headYaw": 30,
+     "tipSideDeg": 2.586,
+     "tipForeDeg": 1.921
+    }
+   },
+   "cam": [
+    89.1,
+    290.7,
+    872.6
+   ]
+  },
+  {
+   "id": "H6f",
+   "title": "head turn t=3.2s",
+   "gate": {
+    "vis": {
+     "coverage": 0.625,
+     "unoccluded": 1,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "springs": {
+     "t": 3.2,
+     "headYaw": 30,
+     "tipSideDeg": 0.605,
+     "tipForeDeg": 0.218
+    }
+   },
+   "cam": [
+    89.1,
+    290.7,
+    872.6
+   ]
+  }
+ ],
+ "errors": [],
+ "loadSeconds": 17.628,
+ "info": {
+  "hdri": {
+   "id": "kloofendal_48d_partly_cloudy_puresky",
+   "sunU": 0.595,
+   "sunEl": 48,
+   "peak": 58837.3
+  },
+  "lastfloor_meadow": "aerial_grass_rock",
+  "stalk_bark": "bark_willow_02",
+  "giant_leather": "leather_red_02",
+  "meadow": {
+   "seed": 11,
+   "clumps": 26000,
+   "houses": 9,
+   "houseRing": 203.4
+  },
+  "stems": 35,
+  "facePack": {
+   "loaded": 18,
+   "missing": []
+  },
+  "heroPlastic": {
+   "beveled": 0,
+   "materials": 6,
+   "strippedMaps": 0
+  },
+  "heroItems": {
+   "hair": {
+    "id": 14921100234,
+    "name": "Horn.002Accessory",
+    "tris": 1354
+   },
+   "hat": {
+    "id": 6413944746,
+    "name": "Red Bear Beanie",
+    "tris": 1813
+   },
+   "missing": [],
+   "fit": {
+    "pass": true,
+    "drop": 0.12,
+    "scale": 0.92
+   }
+  },
+  "heroFace": {
+   "packActive": true,
+   "faceY": 0.49,
+   "faceDrop": 0.23,
+   "cast": "hero-beanie"
+  },
+  "giant": {
+   "raw": 1.824,
+   "scale": 180.922,
+   "meshes": [
+    "giant_body",
+    "giant_clothes",
+    "giant_eyebrows",
+    "giant_eyelashes",
+    "giant_eyes"
+   ],
+   "morphs": [
+    "faceA",
+    "faceB",
+    "faceC",
+    "bodyB"
+   ],
+   "wrapPatched": true,
+   "v2": {
+    "F": 13.92,
+    "eye": [
+     0,
+     301.1,
+     21.8
+    ],
+    "mouth": [
+     0,
+     287.2,
+     25.3
+    ],
+    "beardVerts": 541,
+    "scalpVerts": 1159,
+    "faceUV": {
+     "eyeL": [
+      0.823,
+      0.489
+     ],
+     "eyeR": [
+      0.823,
+      0.545
+     ],
+     "mouth": [
+      0.898,
+      0.517
+     ],
+     "fU": 0.075
+    },
+    "scar": {
+     "side": "eye.L",
+     "at": 0.6,
+     "browY": 0.06,
+     "skinPts": 11,
+     "browPts": 4,
+     "widthPx": 4.6,
+     "lenF": 0.3,
+     "cause": "RIG-3b: UV-frame stroke on the stretched forehead UVs, pale albedo + raised normal ridge (sky highlight); never crossed the brow mesh"
+    },
+    "bodyB": true,
+    "sleeveTrisCut": 0,
+    "v3b": {
+     "islands": 11,
+     "dropped": 8,
+     "droppedVerts": 1021,
+     "edgeSmoothed": 332
+    },
+    "vestRunaway": 9,
+    "vest": {
+     "verts": 1749,
+     "boundary": 332,
+     "chain": 6,
+     "smooth": 16,
+     "src": "shirt"
+    },
+    "tunicTris": 3746,
+    "vest3c": {
+     "canvas": [
+      2048,
+      1534
+     ],
+     "pxPerUnit": 10.01,
+     "circ": 204.5,
+     "patches": 5,
+     "seams": 3,
+     "seamSplit": 125,
+     "edgeBand": 0.025,
+     "grainFrom": "ao"
+    },
+    "barkTris": 686,
+    "v3w": {
+     "shirtReskinned": 3962,
+     "segments": 29,
+     "shoulderBarkTris": 526,
+     "shoulder3d": {
+      "tint": "#5d6646",
+      "env": 0.55
+     }
+    },
+    "v3": {
+     "bodyTrisUnderVest": 110,
+     "shirtTrisUnderVest": 4551,
+     "shirt": {
+      "recolour": true,
+      "ease": 1.32
+     }
+    },
+    "solid": {
+     "beard": {
+      "verts": 20000,
+      "tris": 16180,
+      "hang": 6020
+     },
+     "moustache": {
+      "verts": 810,
+      "tris": 1456
+     },
+     "scalp": {
+      "verts": 524,
+      "tris": 822
+     },
+     "cards": {
+      "beard": 360,
+      "scalp": 59
+     },
+     "leaves": {
+      "beard": 6,
+      "scalp": 3
+     },
+     "earCut": 161,
+     "soupTris": 9482,
+     "axisBack": 1.3
+    },
+    "springs": {
+     "bones": 5,
+     "verts": 13139,
+     "chin": 1.418,
+     "seg": 0.5,
+     "dt": 0.004166666666666667,
+     "meshes": [
+      "giant_hair_beard",
+      "giant_hair_moustache",
+      "giant_haircards_beard",
+      "giant_leaves_beard"
+     ]
+    }
+   }
+  },
+  "have": {
+   "stalk": true,
+   "hero": true,
+   "giant": true
+  },
+  "sun": {
+   "el": 47.98828125,
+   "I": 3.2,
+   "exposure": 1
+  }
+ },
+ "fixtureErrors": [],
+ "titles": {
+  "H1": "face A CU front (row 38)",
+  "H2": "3/4 left",
+  "H3": "3/4 right",
+  "H4": "profile (his left: the scar side)",
+  "H8": "back of the head",
+  "H5": "beard + moustache close-up",
+  "H6a": "head turn t=0s",
+  "H6b": "head turn t=0.7s",
+  "H6c": "head turn t=1.2s",
+  "H6d": "head turn t=1.5s",
+  "H6e": "head turn t=1.9s",
+  "H6f": "head turn t=3.2s",
+  "H7": "chest-up: the vest texture"
+ },
+ "shard": {
+  "tile": "H6d",
+  "maxDiff": 0,
+  "over2": 0,
+  "same": true,
+  "tipAlone": 5.022,
+  "tipInRun": 5.022,
+  "pass": true
+ },
+ "springs": {
+  "tips": [
+   0,
+   -1.685,
+   -1.568,
+   5.022,
+   2.586,
+   0.605
+  ],
+  "maxTipDeg": 5.02,
+  "limit": 8,
+  "pass": true
+ },
+ "rendered": 8,
+ "gatesPass": 8,
+ "allPass": true
+}
