@@ -8,3 +8,5 @@
 - V2's sky gaps between arms and body = GOOD.
 - V1's hunched mass = GOOD.
 - Grey silhouette first = the process that worked.
+- Hunch = weak/tired, never in the hook.
+- Too big for the frame = huge; shrinking to fit = wrong trade.

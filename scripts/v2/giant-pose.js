@@ -1,0 +1,201 @@
+// scripts/v2/giant-pose.js — Sunset Giant POSE + SCALE + HORNS (grey; the only colour = the two glowing eyes). Data only:
+//   stories/sunset-game/blockout/P1..P4.json  power-pose variants (V1 body schema in S ratios + headRot, horns, eyes)
+//   stories/sunset-game/blockout/A1..A3.json  acting arc HOOK / TWIST / PAYOFF (same schema; A1 = a copy of the chosen P)
+// Same build as scripts/v2/giant-v15.js (one smooth SDF form for torso + head + face via MarchingCubes, capsule arms with 2-bone IK onto
+// the ridge peaks, frame C = stories/sunset-game/lookdev/frame0.json UNCHANGED), plus: whole-head rotation (giant-pose-lib.js), ram horns
+// (giant-horn.js, a tapered ringed tube), and the FIXED EYES: a glowing core (pale blue, brightness falling toward the rim, never white),
+// a soft additive halo sprite behind it, set deep in the socket.
+// Per job: <id>-C.png, <id>-K.png (pure black on the sky), <id>.masks.png/json (giantread: R giant, G eyes, B sky), screen guards.
+// Close-ups (--close P1,P3): <id>-close.png (head + shoulders, 3/4 front) + <id>-close.eyes.png (eye id mask) + projected eye centres/radii.
+//   node scripts/v2/giant-pose.js [--jobs P1,P2,P3,P4,A1,A2,A3] [--close P1,P3,P2,P4] [--out renders/sunset-giant/pose]
+import {mkdirSync, writeFileSync, readFileSync} from 'node:fs';
+import {startServer} from './server.js';
+import {launch} from './browser.js';
+import {allTop, partTop, dataGuards} from './giant-blockout.js';
+import {poseGuards} from './giant-pose-lib.js';
+import {hornGuards} from './giant-horn.js';
+const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
+const OUT = arg('--out', 'renders/sunset-giant/pose'), DIR = 'stories/sunset-game/blockout', SPEC = 'stories/sunset-game/lookdev/frame0.json';
+const list = (k, d) => { const s = arg(k, d); return s === '-' ? [] : s.split(','); };
+const JOBS = list('--jobs', 'P1,P2,P3,P4,A1,A2,A3'), CLOSE = list('--close', 'P1,P3,P2,P4');
+mkdirSync(OUT, {recursive: true});
+const J = f => JSON.parse(readFileSync(`${DIR}/${f}.json`, 'utf8'));
+const prep = v => ({...v, _top: allTop(v), _massTop: Math.max(...v.parts.filter(p => p.mass).map(partTop))});
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const server = await startServer(process.cwd()), browser = await launch(), results = {};
+  const save = (name, url) => writeFileSync(`${OUT}/${name}`, Buffer.from(url.split(',')[1], 'base64'));
+  try {
+    const page = await browser.newPage(); const errs = []; page.on('pageerror', e => errs.push(String(e).slice(0, 300)));
+    page.on('console', m => { if (m.type() === 'error' || m.text().startsWith('pose')) console.log('page:', m.text().slice(0, 300)); });
+    await page.goto(`${server.url}/engine/episode.html?spec=${encodeURIComponent(SPEC)}&aa=1`);
+    await page.waitForFunction(() => window.__episode, null, {timeout: 900000}).catch(e => { throw Error(errs.join('\n') || e.message); });
+    for (const id of [...new Set([...JOBS, ...CLOSE])]) {
+      const v = J(id), want = {C: JOBS.includes(id), close: CLOSE.includes(id)};
+      const r = await page.evaluate(build, {v: prep(v), face: J(v.face), want}).catch(e => { throw Error(id + ': ' + e.message + '\n' + errs.join('\n')); });
+      if (want.C) { save(`${id}-C.png`, r.png.C); save(`${id}-K.png`, r.png.K); save(`${id}.masks.png`, r.masks.png); r.masks.png = `${id}.masks.png`; writeFileSync(`${OUT}/${id}.masks.json`, JSON.stringify(r.masks)); }
+      if (want.close) { save(`${id}-close.png`, r.close.png); save(`${id}-close.eyes.png`, r.close.eyes); delete r.close.png; delete r.close.eyes; }
+      r.data = {pose: poseGuards(v, partTop, v.want ?? {}), horns: v.horns ? hornGuards(v.horns) : null, reach: r.arms.map(a => +a.short.toFixed(3))};
+      delete r.png; delete r.masks; results[id] = r; console.log(id, JSON.stringify({screen: r.screen, arms: r.arms.map(a => +a.short.toFixed(3))}));
+    }
+  } finally { await browser.close(); await server.close(); }
+  const prev = (() => { try { return JSON.parse(readFileSync(`${OUT}/pose.json`, 'utf8')); } catch { return {}; } })();
+  writeFileSync(`${OUT}/pose.json`, JSON.stringify({...prev, ...results}, null, 1));
+}
+
+// ---- runs in the page (engine/episode.html, frame C loaded)
+async function build({v, face, want}) {
+  const E = window.__episode, {scene, renderer, camera} = E.debug, T = await import('three');
+  const {MarchingCubes} = await import('three/addons/objects/MarchingCubes.js'), SDF = await import('/scripts/v2/giant-sdf.js'), PL = await import('/scripts/v2/giant-pose-lib.js');
+  const W = 1080, H = 1920, FRAME = 12;
+  E.renderFrame(FRAME, 270, 480);
+  const under = (o, names) => { for (let p = o; p; p = p.parent) if (names.includes(p.name)) return p.name; return null; };
+  const RIDGE = ['mountain', 'ridgeMountain', 'gripPeak', 'titanMountain'];
+  const hidden = []; scene.traverse(o => { if (!(o.isMesh || o.isPoints || o.isSprite || o.isLine)) return;
+    const g = under(o, ['sunsetGiant', 'giantAvalanche', 'birds']); if (g && !under(o, RIDGE)) { hidden.push([o, o.visible]); o.visible = false; } });
+  scene.getObjectByName('giantBlockout')?.removeFromParent();
+  const faceL = ['giantFaceKey', 'giantFaceFill'].map(n => scene.getObjectByName(n)).filter(Boolean); faceL.forEach(l => l.visible = false);
+  scene.updateMatrixWorld(true);
+  const SS = window.__sunset, peaks = {}, topOf = g => { let top = null; const w = new T.Vector3(); g.traverse(m => { if (!m.isMesh) return; const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) { w.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); if (!top || w.y > top.y) top = w.clone(); } }); return top; };
+  SS.gripPeaks.forEach((g, i) => peaks['grip' + 'LR'[i]] = topOf(g)); SS.ridge.forEach((g, i) => peaks['ridge' + i] = topOf(g));
+  const cam = camera.position.clone(), fw = camera.getWorldDirection(new T.Vector3()); const fh = new T.Vector3(fw.x, 0, fw.z).normalize(), rt = new T.Vector3(-fh.z, 0, fh.x);
+  const S = v.S, P = v.place, root = cam.clone().addScaledVector(fh, P.d).addScaledVector(rt, (P.lat ?? 0));
+  root.y = cam.y + P.d * Math.tan(P.topElev * Math.PI / 180) - v._top * S;
+  const G = new T.Group(); G.name = 'giantBlockout'; G.position.copy(root); G.rotation.y = Math.atan2(-fh.x, -fh.z); G.scale.setScalar(S); scene.add(G); G.updateMatrixWorld(true);
+  const toLocal = w => G.worldToLocal(w.clone());
+
+  const grey = new T.MeshStandardMaterial({color: '#8a8f99', roughness: .9, metalness: 0, fog: false});
+  const eul = a => new T.Euler(...(a ?? [0, 0, 0]).map(d => d * Math.PI / 180), 'YXZ');
+  const add = (geo, c, rot, name, mat = grey) => { const m = new T.Mesh(geo, mat); m.position.set(...c); if (rot) m.rotation.copy(rot); m.name = name; m.userData.part = name; G.add(m); return m; };
+  const box = (c, s, rot, name) => add(new T.BoxGeometry(...s), c, eul(rot), name);
+  const capsule = (a, b, ra, rb, name) => { const A = new T.Vector3(...a), B = new T.Vector3(...b), L = A.distanceTo(B), pts = [], n = 12;
+    const d = (ra - rb) / L, ang = Math.asin(Math.max(-1, Math.min(1, d)));
+    for (let i = 0; i <= n; i++) { const t = -Math.PI / 2 + (Math.PI / 2 + ang) * i / n; pts.push(new T.Vector2(Math.cos(t) * ra, Math.sin(t) * ra)); }
+    for (let i = 0; i <= n; i++) { const t = ang + (Math.PI / 2 - ang) * i / n; pts.push(new T.Vector2(Math.cos(t) * rb, L + Math.sin(t) * rb)); }
+    const g = new T.LatheGeometry(pts, 32); const m = new T.Mesh(g, grey); m.position.copy(A); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), B.clone().sub(A).normalize()); m.name = name; m.userData.part = name; G.add(m); return m; };
+
+  // ---- the smooth sculpt (torso + neck + head + face, head-rotated)
+  const blobs = PL.buildPoseForm(v, face, v.expr ?? 'neutral'), hc = v.head.c;
+  const FB = face.box ?? {lo: [-.2, -.32, -.16], hi: [.2, .17, .26]};
+  const fine = {c: FB.lo.map((l, k) => hc[k] + (l + FB.hi[k]) / 2), h: FB.lo.map((l, k) => (FB.hi[k] - l) / 2)};
+  const all = SDF.formBounds(blobs, .05);
+  const mcMesh = (size, dom, carve, name, polys) => { const mc = new MarchingCubes(size, grey, false, false, polys); mc.isolation = 0;
+    SDF.fillField(mc.field, size, dom.c, dom.h, blobs, carve); mc.update(); mc.position.set(...dom.c); mc.scale.set(...dom.h); mc.name = name; mc.userData.part = name; mc.frustumCulled = false; G.add(mc); return mc; };
+  const coarse = mcMesh(v.res?.coarse ?? 112, all, {c: fine.c, h: fine.h.map(x => x - .025)}, 'torsoForm', 300000);
+  const headM = mcMesh(face.res ?? 136, fine, null, 'headForm', 400000);
+  for (const m of [coarse, headM]) if (m.count / 3 > (m === coarse ? 300000 : 400000)) throw Error('marching cubes buffer too small: ' + m.name);
+
+  for (const [i, l] of v.legs.entries()) { const knee = l.knee, ank = l.ankle; capsule(l.hip, knee, l.r[0], l.r[1], 'thigh' + i); capsule(knee, ank, l.r[1], l.r[1] * .85, 'shin' + i);
+    box([ank[0], ank[1] - l.r[1] * .5, ank[2] + (l.footZ ?? .06)], [l.r[1] * 2.2, l.r[1] * 1.1, l.r[1] * 3], l.footRot ?? [0, 0, 0], 'foot' + i); }
+
+  // ---- horns: tapered ringed tubes along the spiral (parallel-transport frames), blunt rounded tip
+  const horns = PL.poseHorns(v);
+  for (const hn of horns) {
+    const P3 = hn.pts.map(q => new T.Vector3(...q.p)), n = P3.length, seg = 24, pos = [], nor = [], idx = [];
+    const tan = P3.map((p, i) => P3[Math.min(n - 1, i + 1)].clone().sub(P3[Math.max(0, i - 1)]).normalize());
+    let N = new T.Vector3(0, 1, 0).cross(tan[0]).normalize(); if (N.lengthSq() < .1) N = new T.Vector3(1, 0, 0);
+    for (let i = 0; i < n; i++) { if (i) { const ax = tan[i - 1].clone().cross(tan[i]); const s = ax.length(); if (s > 1e-6) N.applyAxisAngle(ax.normalize(), Math.asin(Math.min(1, s))); }
+      const B = tan[i].clone().cross(N).normalize(), Nn = B.clone().cross(tan[i]).normalize(); N.copy(Nn);
+      for (let j = 0; j <= seg; j++) { const a = j / seg * Math.PI * 2, d = Nn.clone().multiplyScalar(Math.cos(a)).addScaledVector(B, Math.sin(a)); pos.push(...P3[i].clone().addScaledVector(d, hn.pts[i].r).toArray()); nor.push(...d.toArray()); } }
+    for (let i = 0; i < n - 1; i++) for (let j = 0; j < seg; j++) { const a = i * (seg + 1) + j, b = a + seg + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); g.setIndex(idx); g.computeVertexNormals();
+    const m = new T.Mesh(g, grey); m.name = 'horn'; m.userData.part = 'horn'; G.add(m);
+    add(new T.SphereGeometry(hn.pts[n - 1].r, 20, 14), P3[n - 1].toArray(), null, 'horn');   // blunt tip
+  }
+
+  // ---- the eyes: glowing core (no white, no flat disc): colour = tint x gain x falloff(facing), a cool shade on the upper rim (the brow's
+  // shadow side), + a soft additive halo sprite at the eye centre (the eye sphere itself hides the halo's middle: only the glow ring shows)
+  const ev = {tint: [.62, 1.0, 1.6], gain: 1, edge: .3, ...(v.eyes ?? {})};
+  const eyeM = new T.ShaderMaterial({uniforms: {uC: {value: new T.Color().setRGB(...ev.tint.map(x => x * ev.gain), T.LinearSRGBColorSpace)}, uEdge: {value: ev.edge}, uTop: {value: ev.top ?? .45}},
+    vertexShader: 'varying vec3 vN; varying vec3 vV; varying vec3 vO; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vO = normalize(position); gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'uniform vec3 uC; uniform float uEdge; uniform float uTop; varying vec3 vN; varying vec3 vV; varying vec3 vO; void main(){ float f = clamp(dot(normalize(vN), normalize(vV)), 0., 1.); float k = mix(uEdge, 1., smoothstep(.25, .9, f)); k *= 1. - uTop * smoothstep(.35, .95, vO.y); gl_FragColor = vec4(uC * k, 1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}',
+    toneMapped: false});
+  const halo = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.25, 'rgba(255,255,255,.55)'); g.addColorStop(.6, 'rgba(255,255,255,.12)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; })();
+  const eyeC = PL.poseEyes(v, face), er = v.eyeR ?? face.eyes.r, halos = [];
+  const eyes = eyeC.map(c => { const m = add(new T.SphereGeometry(er, 32, 24), c, null, 'giantEye', eyeM); m.name = 'giantEye';
+    const sm = new T.SpriteMaterial({map: halo, color: new T.Color().setRGB(...ev.tint.map(x => x * ev.gain * (ev.halo ?? .5)), T.LinearSRGBColorSpace), blending: T.AdditiveBlending, depthWrite: false, toneMapped: false, transparent: true});
+    const s = new T.Sprite(sm); s.position.set(...c); s.scale.setScalar(er * (ev.haloSize ?? 4.5)); s.name = 'eyeHalo'; G.add(s); halos.push(s); return m; });
+
+  const arms = [];
+  for (const a of v.arms) {
+    const Sh = new T.Vector3(...a.shoulder); let Tg;
+    if (a.to.peak) { const pw = peaks[a.to.peak]; if (!pw) throw Error('no peak ' + a.to.peak); Tg = toLocal(pw).add(new T.Vector3(...(a.to.off ?? [0, 0, 0]))); Tg.y += a.hand.h / 2 - (a.to.sink ?? .02); }
+    else Tg = new T.Vector3(...a.to.p);
+    const dirH = Tg.clone().sub(Sh); if (a.hang) dirH.set(0, 0, 1); dirH.y = 0; dirH.normalize();
+    const Wr = a.hang ? Tg.clone().add(new T.Vector3(0, a.hand.l / 2, 0)) : Tg.clone().addScaledVector(dirH, -a.hand.l / 2);
+    const d = Sh.distanceTo(Wr), L1 = a.upper, L2 = a.fore, reach = L1 + L2; let El, short = 0;
+    const u = Wr.clone().sub(Sh).normalize();
+    if (d >= reach) { short = d - reach; El = Sh.clone().addScaledVector(u, L1); Wr.copy(Sh).addScaledVector(u, reach); }
+    else { const x = (d * d + L1 * L1 - L2 * L2) / (2 * d), y = Math.sqrt(Math.max(0, L1 * L1 - x * x)); const pole = new T.Vector3(...a.pole); pole.addScaledVector(u, -pole.dot(u)).normalize();
+      El = Sh.clone().addScaledVector(u, x).addScaledVector(pole, y); }
+    capsule(Sh.toArray(), El.toArray(), a.r[0], a.r[1], 'upperArm'); capsule(El.toArray(), Wr.toArray(), a.r[1] * 1.05, a.r[2], 'forearm');
+    const hd = a.hang ? Wr.clone().sub(El).normalize().multiplyScalar(a.hand.l) : Tg.clone().sub(Wr), hc2 = a.hang ? Wr.clone().addScaledVector(hd, .5) : Wr.clone().add(Tg).multiplyScalar(.5);
+    const hm = box(hc2.toArray(), [a.hand.w, a.hand.h, Math.max(a.hand.l, hd.length())], null, 'hand');
+    hm.rotation.set(0, Math.atan2(hd.x, hd.z), 0); hm.rotateX(-Math.atan2(hd.y, Math.hypot(hd.x, hd.z)));
+    arms.push({side: a.side, short, shoulder: Sh.toArray().map(n => +n.toFixed(3)), elbow: El.toArray().map(n => +n.toFixed(3)), wrist: Wr.toArray().map(n => +n.toFixed(3)), target: Tg.toArray().map(n => +n.toFixed(3))});
+  }
+  G.updateMatrixWorld(true);
+  const isG = o => { for (let p = o; p; p = p.parent) if (p === G) return true; return false; };
+  const isArmN = o => ['upperArm', 'forearm', 'hand'].includes(o.name);
+  const out = {arms, root: root.toArray().map(n => +n.toFixed(1)), png: {}, peaks: Object.fromEntries(Object.entries(peaks).map(([k, p]) => [k, toLocal(p).toArray().map(n => +n.toFixed(3))]))};
+  const v3 = new T.Vector3();
+
+  if (want.C) {
+    E.renderFrame(FRAME, W, H); out.png.C = renderer.domElement.toDataURL('image/png'); camera.updateMatrixWorld(true);
+    // screen guards: head (cranium + face blobs, from the fine mesh labelled by nearest blob), horns, eyes, arms per side
+    const headCls = new Set(['cranium', ...blobs.filter(b => face.blobs.some(f => b.n.startsWith(f.n)) && !b.n.startsWith('neck') && !b.n.startsWith('beardLow')).map(b => b.n)]);
+    const box2 = () => [Infinity, Infinity, -Infinity, -Infinity], grow = (b, x, y) => { b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); };
+    const hb = box2(), hornB = box2(); { const p = headM.geometry.attributes.position;
+      for (let i = 0; i < headM.count; i += 3) { v3.fromBufferAttribute(p, i).applyMatrix4(headM.matrixWorld); const l = G.worldToLocal(v3.clone()); if (!headCls.has(SDF.nearestBlob(blobs, l.x, l.y, l.z))) continue;
+        v3.project(camera); grow(hb, (v3.x + 1) / 2 * W, (1 - v3.y) / 2 * H); } }
+    G.traverse(o => { if (o.name !== 'horn') return; const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i++) { v3.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld).project(camera); grow(hornB, (v3.x + 1) / 2 * W, (1 - v3.y) / 2 * H); } });
+    const eyeS = eyes.map(e => { e.getWorldPosition(v3).project(camera); return [+((v3.x + 1) / 2 * W).toFixed(1), +((1 - v3.y) / 2 * H).toFixed(1)]; });
+    // per-arm off-frame share: the arm meshes were added in order upperArm, forearm, hand per arm
+    const armMeshes = G.children.filter(isArmN), perArm = [armMeshes.slice(0, 3), armMeshes.slice(3, 6)].map(ms => { let off = 0, tot = 0;
+      for (const o of ms) { const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i += 2) { v3.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld).project(camera); tot++; if (Math.abs(v3.x) > 1 || Math.abs(v3.y) > 1) off++; } } return +(off / tot).toFixed(3); });
+    halos.forEach(s => s.visible = false);
+    const pass = (w, hh, sel) => { const rtg = new T.WebGLRenderTarget(w, hh), px = new Uint8Array(w * hh * 4), white = new T.MeshBasicMaterial({color: '#fff'}), black = new T.MeshBasicMaterial({color: '#000'}), saved = [];
+      scene.traverse(o => { if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite)) return; saved.push([o, o.material, o.visible]); if (!o.visible) return; const k = sel(o);
+        if (k === 'w') o.material = white; else if (k === 'k') o.material = black; else o.visible = false; });
+      const bg = scene.background, fog = scene.fog; scene.background = new T.Color('#000'); scene.fog = null; renderer.setRenderTarget(rtg); renderer.clear(); renderer.render(scene, camera); renderer.readRenderTargetPixels(rtg, 0, 0, w, hh, px); renderer.setRenderTarget(null);
+      scene.background = bg; scene.fog = fog; for (const [o, m, vv] of saved) { o.material = m; o.visible = vv; } rtg.dispose();
+      const o2 = new Uint8Array(w * hh); for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) o2[y * w + x] = px[((hh - 1 - y) * w + x) * 4] > 127 ? 1 : 0; return o2; };
+    const occ = o => !(o.isPoints || o.isLine || o.isSprite || o.material?.transparent);
+    const w4 = W / 4, h4 = H / 4, cnt = a => a.reduce((s, x) => s + x, 0);
+    const vis = cnt(pass(w4, h4, o => isG(o) ? 'w' : occ(o) ? 'k' : null));
+    out.screen = {aboveRidge: +(vis / (w4 * h4)).toFixed(4), head: hb.map(n => +n.toFixed(1)), headTopFrac: +(hb[1] / H).toFixed(4), horns: horns.length ? hornB.map(n => +n.toFixed(1)) : null,
+      eyes: eyeS, eyesFromTop: +(eyeS.reduce((s, e) => s + e[1], 0) / 2 / H).toFixed(4), armOffFrame: perArm, W, H};
+    const mw = 390, mh = Math.round(390 * H / W);
+    const gI = pass(mw, mh, o => isG(o) ? 'w' : occ(o) ? 'k' : null), eI = pass(mw, mh, o => o.name === 'giantEye' ? 'w' : occ(o) ? 'k' : null), anyI = pass(mw, mh, o => o.isMesh ? 'w' : null);
+    const cv = document.createElement('canvas'); cv.width = mw; cv.height = mh; const cx = cv.getContext('2d'), idt = cx.createImageData(mw, mh);
+    for (let i = 0; i < mw * mh; i++) { idt.data[i * 4] = gI[i] * 255; idt.data[i * 4 + 1] = eI[i] * 255; idt.data[i * 4 + 2] = 255 - anyI[i] * 255; idt.data[i * 4 + 3] = 255; } cx.putImageData(idt, 0, 0);
+    out.masks = {size: [mw, mh], png: cv.toDataURL('image/png'), faceBox: hb.map((n, k) => +(n * mw / W).toFixed(1)), plaza: .3, birds: null};
+    const isSky = o => !!under(o, ['sky', 'skyDome']);
+    const blackM = new T.MeshBasicMaterial({color: '#000', fog: false, side: T.DoubleSide}), sv = []; scene.traverse(o => { if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite)) return; sv.push([o, o.material, o.visible]); if (isG(o) && !o.isSprite) o.material = blackM; else if (!isSky(o)) o.visible = false; });
+    renderer.setRenderTarget(null); renderer.setSize(W, H, false); renderer.render(scene, camera); out.png.K = renderer.domElement.toDataURL('image/png');
+    for (const [o, m, vv] of sv) { o.material = m; o.visible = vv; }
+    halos.forEach(s => s.visible = true);
+  }
+
+  // ---- close-up: head + shoulders, 3/4 front (yaw 20°), a little below eye level, wide enough for the horns (same camera with or without)
+  if (want.close) {
+    const CW = 780, yaw = 20 * Math.PI / 180, el = -6 * Math.PI / 180, dist = 1.25, tgt = [hc[0], hc[1] - .06, hc[2] + .06];
+    const cl = new T.PerspectiveCamera(30, 1, 1, 20000), dir = new T.Vector3(Math.sin(yaw) * Math.cos(el), Math.sin(el), Math.cos(yaw) * Math.cos(el));
+    cl.position.copy(G.localToWorld(new T.Vector3(...tgt).addScaledVector(dir, dist))); cl.up.set(0, 1, 0); cl.lookAt(G.localToWorld(new T.Vector3(...tgt))); cl.updateMatrixWorld(true);
+    renderer.setRenderTarget(null); renderer.setSize(CW, CW, false); renderer.render(scene, cl); const png = renderer.domElement.toDataURL('image/png');
+    // eye id mask (depth-tested against the Giant): R = eye 0, G = eye 1
+    const saved = []; const m0 = new T.MeshBasicMaterial({color: '#f00'}), m1 = new T.MeshBasicMaterial({color: '#0f0'}), mk = new T.MeshBasicMaterial({color: '#000'});
+    scene.traverse(o => { if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite)) return; saved.push([o, o.material, o.visible]); if (o === eyes[0]) o.material = m0; else if (o === eyes[1]) o.material = m1; else if (isG(o) && o.isMesh) o.material = mk; else o.visible = false; });
+    const bg = scene.background, fog = scene.fog; scene.background = new T.Color('#000'); scene.fog = null; renderer.render(scene, cl); const eyesPng = renderer.domElement.toDataURL('image/png');
+    scene.background = bg; scene.fog = fog; for (const [o, m, vv] of saved) { o.material = m; o.visible = vv; }
+    const proj = p => { const w = p.clone().project(cl); return [(w.x + 1) / 2 * CW, (1 - w.y) / 2 * CW]; };
+    const right = new T.Vector3().setFromMatrixColumn(cl.matrixWorld, 0);
+    const eyeP = eyes.map(e => { const c = e.getWorldPosition(new T.Vector3()), a = proj(c), b = proj(c.clone().addScaledVector(right, er * S)); return {c: a.map(n => +n.toFixed(1)), r: +Math.hypot(b[0] - a[0], b[1] - a[1]).toFixed(1)}; });
+    out.close = {png, eyes: eyesPng, eyeP, size: CW};
+    renderer.setSize(W, H, false);
+  }
+  G.removeFromParent(); for (const [o, vv] of hidden) o.visible = vv; faceL.forEach(l => l.visible = true);
+  return out;
+}
