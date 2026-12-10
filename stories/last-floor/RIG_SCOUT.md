@@ -1,7 +1,8 @@
 > **STALK LOCKED (Mark, 2026-12-10, at 68ccfce):** the natural-tangle beanstalk v3 (parts/beanstalk.js: geometry, scale, lean/sway/bend). Do not change it; clouds/grass/framing belong to the previs.
 > **GIANT LOCKED (Mark, 2026-12-10, at af1065f):** giant v2 (parts/giant2.js + scripts/v2/giant.py): rig, body B, face A, dressed patched-leather vest, solid hair base + edge cards (RIG-3c), beard spring bones. Accepted as-is ("build to camera").
 > **CAMERA RULE (giant):** never film the giant from behind; the widest allowed angle is a side profile. The back hair cap (H8) is never on screen. Every picture-lock row with the giant is front/side already (20, 37, 38, 39, 48, 50).
-> **TINY FIX (do first in the next session):** remove the spiky edge-card tufts at both ears; tone down the white "broken tile" look of the shoulder bark where it shows in profile. No other giant changes.
+> **TINY FIX DONE (RIG-3d, farm run 48436553687, 8/8 gates, shard 0/255, springs 5.02°):** GIANT_V3D = GIANT_V3C + no scalp edge cards round the ears (161 cut) + solid darker shoulder bark. Sheet review/last-floor/rig3d-sheet.png. Mark: adopt V3D as the locked giant?
+> (Done above.) **TINY FIX (do first in the next session):** remove the spiky edge-card tufts at both ears; tone down the white "broken tile" look of the shoulder bark where it shows in profile. No other giant changes.
 > (Superseded by GIANT LOCKED above.) **RIG-3c status (2026-12-10, farm run 48430363656, 13/13 gates, shard 0/255, springs 5.0°): not locked at report time.** Fixed: beard ledges/dent/dark oval, moustache rope + profile horn, scar now across the brow, vest matte (no lavender side). Still open (by eye): back/side hair = a smooth dark CAP with a straight saw-tooth hem (H8), spiky dark card tufts at both ears (H1, H8), side patch not visible in profile (H4). Owner decides: one more scalp-only pass, or accept.
 
 # THE LAST FLOOR — rig scout (2026-12-09)

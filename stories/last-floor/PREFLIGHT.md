@@ -1,0 +1,139 @@
+# PREFLIGHT — "THE LAST FLOOR" (2026-12-10, branch claude/noobified-last-floor, read-only analysis)
+LESSONS 6: every MUST SEE vs what THIS branch can show today. Classes: **EXISTS** (file:line) · **SMALL** = small opt-in (≤ ~1 session, existing kit) · **NEW KIT** = STOP, needs Mark's approval.
+Locked and unchanged: stalk, giant (plus the RIG-3d tiny fix), script, picture-lock rows. Giant camera rule: never from behind.
+
+## 1. Kit codes (used in the row table)
+| Code | What | Status on this branch |
+|---|---|---|
+| **W-STALK** | stalk + lean / sway / bend / straighten, tiers tilt with the spine | EXISTS parts/beanstalk.js:259, :95 (LOCKED) |
+| **W-TIER** | soft cloud tiers (puffs + decks) | EXISTS beanstalk.js:36, :356 · look fix SMALL (RIG-3 T2: grey dotted rings) |
+| **W-GRASS** | meadow ground + grass clumps | EXISTS parts/meadow.js:24 · look fix SMALL (dark spike grass) |
+| **W-LEAF** | first leaf + one big leaf per tier (platforms) | EXISTS beanstalk.js:125–139 (firstS :38) |
+| **W-TOWN** | Roots town (Creator Store models, mud, market) | SMALL + Mark picks models. No town importer anywhere; the route for untouched Creator Store models = `roblox-fetch.js --ships` + parts/shipkit.js:10. Today only plain house stand-ins (meadow.js:52) |
+| **W-SETS** | sets ON the tiers: Mist shacks on leaves + rope bridges, Rain balconies, White porches, Gold palace + roof pool, Gold-edge rope line | **NEW KIT** (walkable decks on tilting soft clouds + building sets riding tierFrames, beanstalk.js:122) |
+| **W-SKY** | HDRI + one sun (sky_lastfloor = kloofendal partly cloudy) | EXISTS (rig3c log); stormy S6 light = SMALL (sky preset pick, one HDRI per sequence) |
+| **C-HERO** | red bear beanie hero + Face Pack | EXISTS cast/hero-beanie.json (fixture rig3c.js:73) |
+| **C-CROWD** | calm crowd on the ground (calm14, Roblox hair, Face Pack) | EXISTS engine/crowd5.js:98 |
+| **C-DECK** | crowd on tier decks / leaves | SMALL (crowdRows rect → tier frame), after W-SETS |
+| **C-STEM** | crowd climbing ON the stems | **NEW KIT** (with V-CLIMB) |
+| **C-NEW** | Crest, Mom, Dad, Gold kid, 13-yo girl, birthday kid, Mist kid, Rain kid, servant kid, whisper kids | NEW cast DATA. Genuine Creator Store clothing needs the store6 port (§3.2); without it: SMALL via cand5 (Roblox hair/hat) like hero-beanie |
+| **C-GIANT** | giant v2 (GIANT_V3C; V3D = tiny fix) | EXISTS parts/giant2.js:73 (LOCKED) |
+| **V-ACT** | point, arms_cross, reach_for, grab, hug, look_around, cheer, comfort_kneel; wave, sit, cower, lookAround | EXISTS engine/acting6.js:308, engine/r6clips.js |
+| **V-POSE** | wring sock, hold up turnip, whisper, palm flat on bark, eyes shut | SMALL (pose data) |
+| **V-MOUNT** | an R6 kid placed ON a stem / leaf at arc s, facing the stem, hug or climb-clip frame (stills) | SMALL (climb clip EXISTS r6clips.js:45, rbx_climb rbxclips.js:277; mount = tanglePoints beanstalk.js:249) |
+| **V-CLIMB** | animated climb up / down a stem following lean + sway, hands and feet on irregular bark | **NEW KIT** (animatic only; previs uses V-MOUNT) |
+| **V-GIANT** | hug (giant.js:27), openHand (:26) | EXISTS · wave, trembling fingers, reach out of the cloud, lift away = SMALL (pose data + pure-in-t blend) |
+| **V-SMILE** | giant's small smile (row 48) | changes the LOCKED face → **Mark decides** (or play it with no smile) |
+| **V-CARRY** | the giant's hand sets a kid down | SMALL adapter: creature6 `carriedBy` (creature6.js:151) does NOT fit (box-rig FK); parent the kid to the giant's hand bone + contact check |
+| **K-SHOT** | shot menu, group + anchor framing, deoccluder, moves (rise / push / orbit / drift), sequence rules | NOT here. On claude/gallant-ptolemy-j8rs30 only (§3.1) → port = SMALL |
+| **K-GLUE** | last-floor shot glue: subject boxes (stalk, tiers, giant, kids), deoccluder rays, gates, giant-not-from-behind check | SMALL (model: gallant parts/seashot.js) |
+| **K-CLOUD** | camera rising THROUGH the soft tiers (clearance ≥ 2 studs vs puffs, no white-out frames) | SMALL, risky (judge on the hook previs) |
+| **F-FOG** | giant mist (soft fog) | EXISTS giant2.js (fog) |
+| **F-SHADOW** | shadow sweep over a face / cloud (row 19) | SMALL: lives only in a fixture (rig3b.js:168) → move into a kit (LESSONS 7) |
+| **F-RING** | puddle rings | SMALL (parts/water.js:17 rippleHeight) |
+| **F-SHEET** | water sheeting off the tilting palace roof | **NEW KIT** |
+| **F-TREM** | bark tremble / creak, finger tremble | SMALL (pure-in-t noise) |
+| **P-…** | props: photo wall (frames show the stalk at lean k), bark notches, hay pile, turnip cart, stepladder, balloons, tier scarves, sock | SMALL each (realistic CC0 / Roblox pick; existing ones are old blocky style: photoFrame2 props6.js:34, hay village/build.js:176, cart props.js:160, scarf props7.js:361). Photo wall = render-to-texture of the stalk at 5 leans. Notches = decals over the bark (stalk untouched) |
+
+## 2. Row table (VO = PLACEHOLDER from word count at 3.3 words/s + 0.25 s gaps; real cues after Mark records)
+| # | Shot | VO s (PH) | World | Cast | Props | Verbs | Cam | FX | Worst |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | DW | 0.0–3.3 | STALK TIER GRASS TOWN | HERO CROWD | — | V-ACT lookUp | K-SHOT anchor | — | SMALL |
+| 2 | CU | 3.6–6.0 | STALK LEAF | HERO | — | V-MOUNT hug, eyes shut | K-SHOT | — | SMALL |
+| 3 | DW | 6.3–8.4 | STALK TIER | — | — | — | K-SHOT rise, K-CLOUD | — | SMALL |
+| 4 | GR | 8.6–12.3 | STALK TOWN GRASS | birthday kid, CROWD | balloons | V-ACT | K-SHOT group | — | SMALL |
+| 5 | DE | 12.5–14.6 | LEAF | kid (hand) | scarf | V-POSE | K-SHOT detail | — | SMALL |
+| 6 | DW | 14.9–17.3 | TIER **SETS** (Mist) | Mist kid, C-DECK | rope bridge | V-ACT | K-SHOT | F-FOG | **NEW KIT** |
+| 7 | DE | 17.6–19.4 | **SETS** (Rain balcony) | Rain kid | sock | V-POSE | K-SHOT | drips SMALL | **NEW KIT** |
+| 8 | GR | 19.6–21.1 | **SETS** (White porch) | family (C-NEW) | — | V-ACT | K-SHOT group | — | **NEW KIT** |
+| 9 | DW | 21.4–22.9 | **SETS** (Gold palaces) TIER SKY | Gold kid | — | — | K-SHOT anchor | — | **NEW KIT** |
+| 10 | TD | 23.2–24.7 | STALK TIER TOWN | — | — | — | K-SHOT topdown | — | SMALL |
+| 11 | CU | 24.9–25.5 | TOWN (mud) | HERO | — | wave | K-SHOT | — | SMALL |
+| 12 | GR | 25.8–29.1 | LEAF TOWN | HERO CROWD | balloons | V-MOUNT, look down | K-SHOT group | — | SMALL |
+| 13 | DW | 29.4–32.4 | STALK TOWN | HERO, Mom, CROWD | stepladder | reach_for | K-SHOT | — | SMALL |
+| 14 | CU | 32.6–34.5 | TOWN STALK | HERO | — | lookUp | K-SHOT | — | SMALL |
+| 15 | DE | 34.7–36.8 | STALK (bark) | HERO (palm) | — | V-POSE palm | K-SHOT detail | F-TREM | SMALL |
+| 16 | GR | 37.1–39.2 | TOWN STALK | HERO, climber | puddles | kneel, V-MOUNT | K-SHOT | F-RING | SMALL |
+| 17 | DE | 39.5–44.0 | TOWN wall | — | photo wall | — | K-SHOT push | — | SMALL |
+| 18 | DW | 44.3–45.5 | **SETS** (Gold edge) TIER | kids, C-DECK | rope line | — | K-SHOT | — | **NEW KIT** |
+| 19 | CU | 45.7–49.0 | **SETS** (Gold deck) TIER | Gold kid | — | lookUp | K-SHOT | F-SHADOW | **NEW KIT** |
+| 20 | DW | 49.3–54.1 | STALK TIER | kid on stem, GIANT hands | — | V-MOUNT, V-GIANT reach + hug | K-SHOT (giant front/side) | F-FOG | SMALL |
+| 21 | GR | 54.4–58.3 | TOWN | HERO, kid, GIANT fingers | hay pile | sit, V-CARRY lift away | K-SHOT group | — | SMALL |
+| 22 | DW | 58.6–61.3 | TOWN | CROWD, kid | hay pile | point | K-SHOT | — | SMALL |
+| 23 | CU | 61.6–62.5 | **SETS** (balcony) | **Crest** | gold scarf | arms_cross | K-SHOT | — | **NEW KIT** |
+| 24 | DE | 62.7–65.4 | STALK (bark) | — | notches | — | K-SHOT detail | — | SMALL |
+| 25 | DW | 65.7–68.4 | **SETS** (palace + roof pool) TIER | servant kid | pool | — | K-SHOT anchor | — | **NEW KIT** |
+| 26 | CU | 68.7–71.4 | **SETS** | Crest | — | point up | K-SHOT | — | **NEW KIT** |
+| 27 | GR | 71.7–75.3 | TOWN | HERO, 2 kids | — | V-POSE whisper | K-SHOT group | soft shadow (F-SHADOW) | SMALL |
+| 28 | CU | 75.5–77.4 | TOWN market | Dad | turnip cart | V-POSE hold up | K-SHOT | — | SMALL |
+| 29 | DW | 77.6–80.3 | STALK TIER **SETS** | **C-STEM**, C-DECK, climbing kid | — | V-MOUNT | K-SHOT anchor | — | **NEW KIT** |
+| 30 | CU | 80.6–83.6 | TOWN STALK roots | HERO | — | V-POSE palm | K-SHOT | F-TREM, roots shift SMALL | SMALL |
+| 31 | DW | 83.9–86.9 | STALK bend, TIER tilt, **SETS** | clinging kid | pool | V-MOUNT | K-SHOT anchor | **F-SHEET** | **NEW KIT** |
+| 32 | GR | 87.1–88.7 | STALK | **C-STEM** climbers | — | V-MOUNT (stills) | K-SHOT | — | **NEW KIT** |
+| 33 | CU | 88.9–91.9 | STALK | HERO | — | grab bark, V-MOUNT | K-SHOT | — | SMALL |
+| 34 | DW | 92.2–94.9 | STALK TIER (Mist, Rain) | HERO on stem | — | V-MOUNT (still) | K-SHOT rise, K-CLOUD | — | SMALL |
+| 35 | TD | 95.2–95.8 | STALK TOWN | HERO (sneakers) | — | V-MOUNT | K-SHOT topdown | — | SMALL |
+| 36 | CU | 96.0–98.4 | TIER (Last Floor) | HERO | — | V-MOUNT | K-SHOT, K-CLOUD | — | SMALL |
+| 37 | DW | 98.7–101.4 | STALK TIER | GIANT, HERO | — | V-GIANT hug (strain) | K-SHOT anchor (front/side) | F-FOG | SMALL |
+| 38 | CU | 101.7–103.2 | TIER | GIANT face A | — | — | K-SHOT (RIG-3c H1 framing) | F-FOG | SMALL |
+| 39 | DE | 103.4–105.0 | STALK | GIANT fingers | — | V-GIANT tremble | K-SHOT detail | F-TREM | SMALL |
+| 40 | TD | 105.2–107.0 | STALK bent, TIER, **SETS** | C-DECK crowds | — | — | K-SHOT topdown | — | **NEW KIT** |
+| 41 | CU | 107.3–111.2 | STALK | HERO | — | V-POSE eyes shut → mouth open (Face Pack) | K-SHOT | — | SMALL |
+| 42 | GR | 111.5–112.1 | TIER **SETS** | HERO (back), faces on tiers | — | lookUp | K-SHOT | — | **NEW KIT** |
+| 43 | CU | 112.3–115.0 | **SETS** (Gold) | Gold kid | — | head_nod, start down | K-SHOT | — | **NEW KIT** |
+| 44 | DW | 115.3–117.7 | LADDER WIDE: STALK TIER TOWN **SETS** | **C-STEM** going down, Crest | — | V-MOUNT | K-SHOT anchor | — | **NEW KIT** |
+| 45 | GR | 118.0–121.9 | **SETS** (Gold edge) | HERO, Crest | — | reach_for | K-SHOT group | — | **NEW KIT** |
+| 46 | DE | 122.2–123.1 | — | HERO + Crest hands | — | grab / clasp | K-SHOT detail | — | SMALL |
+| 47 | DW | 123.3–124.2 | STALK straighten, TIER level, **SETS** | people on a tier (C-DECK) | — | — | K-SHOT | — | **NEW KIT** |
+| 48 | CU | 124.5–127.2 | TIER | GIANT face + hand | — | V-GIANT wave, **V-SMILE** | K-SHOT | F-FOG | Mark decides |
+| 49 | GR | 127.5–129.6 | TOWN STALK | 13-yo girl, HERO, kids | — | V-POSE palm | K-SHOT group | — | SMALL |
+| 50 | DW | 129.8–132.6 | LADDER WIDE: STALK TIER TOWN | GIANT silhouette, HERO | — | V-GIANT hug (calm) | K-SHOT rise + anchor | F-FOG | SMALL |
+
+Totals: SMALL 31 · NEW KIT 18 (all through W-SETS, C-STEM or F-SHEET) · Mark decides 1 · EXISTS-only 0 (every row needs at least K-SHOT).
+VO NOTE: 397 words / 3.3 = 120 s spoken; with 0.25 s between rows ≈ 133 s, over the 2:05 cap. Mark's read needs ~3.6 words/s or tight gaps.
+
+## 3. The known risks, answered
+1. **SHOT KIT** — built only on **claude/gallant-ptolemy-j8rs30** (not merged): `engine/shotkit.js` (commit 87f5f046 SHOT KIT B; b504e548 group visibility rule; a779a4e2 faceCamera) + `tests/v2/shotkit.test.js`; sea glue `parts/seashot.js` (28024086) + `parts/seastage.js` (a40c3f3). shotkit.js is pure, imports only engine/cine.js (identical on both branches) → port = SMALL, zero golden risk (new file). Glue must be re-written for last-floor (K-GLUE), not ported.
+2. **CREATOR STORE (store6 + r6genuine)** — characters only (no town). A port needs: NEW `engine/store6.js`, `engine/cast5.js`, `scripts/v2/store-import.js`, `scripts/v2/noscripts.js`, `tests/v2/store6.test.js`, `tests/v2/cast5.test.js` (+ optional `engine/captain6.js`, cast-pick/remix .py); CHANGED `scripts/v2/roblox-fetch.js` (+100, store route), `data/roblox.json` (+538, store section), `engine/roblox.js` (+1: role 'clothing'); farm cast steps. Commits: e761beeb, 2c66db3a, 4e84c936, 8a80fc35, d8fde239, 673074b3, 4e731e09, 945f89bc, 58f0e677, 469ae6c1, b4f966b6, 64de95a4, 8f632f28, ac737571, 2c93a3a2, 0373de37 (mixed with sea-only files: port files, not commits). **Golden risk:** gallant also changes `cast/hero.json` (ecd9b696: hero = beanie), `engine/episode.js`, `engine/flight.js`, `engine/plancheck.js` (sea opt-ins) — do NOT port those; then golden:check risk is low (new files + one ROBLOX_ROLES line), but run golden:check on the farm after.
+3. **R6 CLIMB** — the clip exists (r6clips.js:45 `climb`, genuine `rbx_climb` rbxclips.js:277; episode.js:479 rises `tr.climb`). Placing a kid ON a stem for stills = SMALL (V-MOUNT). An animated climb that follows lean / sway with hands on bark = **NEW KIT** (needed at the animatic, not for previs).
+4. **CROWDS on tiers / stems** — crowd5 places on a ground rect only. Tier decks: SMALL once decks exist (W-SETS). On stems: **NEW KIT** (C-STEM).
+5. **GIANT HAND carrying a kid** — creature6 `carriedBy` rides a creature6 box-rig joint (creatureFk), so it does not fit giant2 (skinned MakeHuman bones). SMALL adapter (hand bone + openHand pose + contact check). Row 21 shows only the fingers lifting away.
+6. **CLOUDS / GRASS / hero in the hook foreground** — soft tiers (beanstalk.js:36) and meadow grass (meadow.js) exist; RIG-3 T2 defects (grey dotted rings, dark spike grass) are open → SMALL opt-in look pass with a candidate sheet on the hook camera. Hero foreground = K-SHOT anchor framing (on gallant).
+7. **Props** — water sheet (row 31): **NEW KIT**. Photo wall, notches, hay, turnip cart, stepladder, balloons, scarves: SMALL each (realistic picks; the existing ones are old blocky style).
+8. **CAST** — hero EXISTS (cast/hero-beanie.json). Crest, Mom, Dad, Gold kid, 13-yo: no data anywhere (gallant has sea cast only: cast/searope.json, cast/captain.json). New data; Crest: unique look, no strong red.
+9. **VOICE** — placeholder timing in the row table (column VO). PLACEHOLDER only.
+
+## 4. GAP LIST (blocking order)
+| # | Gap | Blocks | Class |
+|---|---|---|---|
+| 1 | K-SHOT port (shotkit.js + test) | every row; HOOK 1–3 | SMALL (port; Mark OK to port) |
+| 2 | K-GLUE last-floor (boxes, deocc rays, gates, giant-front check) | every row; HOOK | SMALL |
+| 3 | W-TIER + W-GRASS look pass (no dotted rings, no spike grass) | HOOK 1, 3 | SMALL |
+| 4 | W-TOWN: Roots town models (candidates → Mark picks) | HOOK 1; S2–S3 | SMALL + owner pick |
+| 5 | V-MOUNT (first leaf hug, stem mount for stills) | HOOK 2; 12, 16, 20, 33–36 | SMALL |
+| 6 | K-CLOUD (rise through tiers) | HOOK 3; 34, 36 | SMALL (risky) |
+| 7 | C-NEW cast data (+ store6 port decision) | S2 onward (4, 8, 13, 23, 28, 49) | SMALL / port |
+| 8 | **W-SETS tier decks + sets** | 6–9, 18–19, 23, 25–26, 29, 31, 40, 42–45, 47 | **NEW KIT** |
+| 9 | **C-STEM** climbing crowds | 29, 32, 44 | **NEW KIT** |
+| 10 | **F-SHEET** water off the roof | 31 | **NEW KIT** |
+| 11 | **V-CLIMB** animated climb | animatic of 2, 12, 32–36, 44 | **NEW KIT** |
+| 12 | V-SMILE on the locked giant | 48 | Mark decides |
+| 13 | props, V-POSE, V-GIANT poses, V-CARRY, F-SHADOW/RING/TREM | various | SMALL |
+
+## 5. NEW KITS for Mark (STOP until approved)
+1. **W-SETS** — walkable decks + building sets riding the tilting cloud tiers (Mist shacks on leaves, Rain balconies, White porches, Gold palace + roof pool). Biggest gap: 19 rows.
+2. **C-STEM** — crowds climbing on the stalk (rows 29, 32, 44).
+3. **F-SHEET** — water sheeting off the palace roof (row 31).
+4. **V-CLIMB** — animated R6 climb on the stems following lean / sway (animatic only).
+Plus one decision: **V-SMILE** (row 48) touches the locked giant face.
+
+## 6. Session order to "HOOK previs approved"
+| # | Session | Model | Output |
+|---|---|---|---|
+| 0 | Mark: approve this list; OK to port shotkit.js; record VO (optional for hook) | — | decisions |
+| 1 | PORT-SHOT: copy engine/shotkit.js + tests/v2/shotkit.test.js from gallant (files only), npm test | Sonnet | K-SHOT here |
+| 2 | TOWN-PICK: 4–6 Roots town candidates (Creator Store via the --ships route, untouched) on one sheet | Opus | Mark picks |
+| 3 | HOOK-LOOK: tier clouds + grass opt-in pass, candidates on the row-1 camera | Opus | Mark picks |
+| 4 | HOOK-GLUE: K-GLUE + V-MOUNT (first leaf) + K-CLOUD clearance, tests | Sonnet | glue + gates |
+| 5 | HOOK PREVIS: rows 1–3 stills (row 3 = 3 stills of the rise), farm, gates, sheet | Opus | Mark approves the HOOK |
+After the hook: store6 port decision + C-NEW (Opus), then the approved NEW KITs, one per session (Opus).
