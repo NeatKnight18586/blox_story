@@ -114,15 +114,19 @@
     1.96,
     2.3
    ],
-   "ax": "z",
-   "dir": -1,
-   "len": 2.3,
    "head": [
-    0.08,
-    0.43,
-    -0.83
+    -0.01,
+    1.62,
+    0.33
    ],
-   "r": 0.2
+   "headSize": [
+    0.68,
+    0.69,
+    0.88
+   ],
+   "fwdYaw": -0.022,
+   "r": 0.136,
+   "parts": 52
   },
   "tris": 3340974
  },
@@ -154,7 +158,7 @@
    "error": null
   }
  },
- "_buildSec": 62,
+ "_buildSec": 44,
  "AG2": {
   "file": "AG2.png",
   "files": null,
@@ -254,14 +258,14 @@
     "clear": 10.05
    }
   ],
-  "sec": 7
+  "sec": 5
  },
  "AG3": {
   "file": "AG3.png",
   "files": null,
   "states": null,
   "gate": {
-   "pass": false,
+   "pass": true,
    "rule": {
     "min": 0.25,
     "union": [
@@ -275,335 +279,49 @@
     "hide": [],
     "need": []
    },
-   "covered": 0.463,
+   "covered": 0.5162,
    "unoccluded": {
     "hero": 1,
-    "prop": 0.521
+    "prop": 0.951
    },
-   "clearance": null,
+   "clearance": 5.5,
    "pixels": {
-    "hero": 19023,
-    "prop": 8396,
-    "agora": 87591,
-    "house": 465,
-    "sign": 104,
-    "other": 506
+    "hero": 14899,
+    "prop": 12949,
+    "agora": 83054,
+    "house": 762,
+    "sign": 140,
+    "other": 810
    }
   },
   "cam": {
-   "label": "az0 el4",
+   "label": "az-15 el8",
    "pos": [
-    15.3,
-    3.97,
-    17.05
+    9.19,
+    5.2,
+    17.47
    ],
    "target": [
-    15.3,
+    13.25,
     3,
-    3.17
+    2.34
    ],
    "fov": 36,
-   "sunAngle": 115
+   "sunAngle": 130
   },
   "tried": [
    {
     "i": 0,
     "label": "az-15 el8",
-    "pass": false,
-    "covered": 0.3111,
+    "pass": true,
+    "covered": 0.5162,
     "unocc": {
      "hero": 1,
-     "prop": 0.526
+     "prop": 0.951
     },
-    "clear": null
-   },
-   {
-    "i": 1,
-    "label": "az-15 el14",
-    "pass": false,
-    "covered": 0.2674,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.545
-    },
-    "clear": null
-   },
-   {
-    "i": 2,
-    "label": "az-15 el4",
-    "pass": false,
-    "covered": 0.3478,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.527
-    },
-    "clear": null
-   },
-   {
-    "i": 3,
-    "label": "az-30 el8",
-    "pass": false,
-    "covered": 0.2754,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.527
-    },
-    "clear": null
-   },
-   {
-    "i": 4,
-    "label": "az-30 el14",
-    "pass": false,
-    "covered": 0.2346,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.539
-    },
-    "clear": null
-   },
-   {
-    "i": 5,
-    "label": "az-30 el4",
-    "pass": false,
-    "covered": 0.3114,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.518
-    },
-    "clear": null
-   },
-   {
-    "i": 6,
-    "label": "az0 el8",
-    "pass": false,
-    "covered": 0.4241,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.503
-    },
-    "clear": null
-   },
-   {
-    "i": 7,
-    "label": "az0 el14",
-    "pass": false,
-    "covered": 0.3781,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.492
-    },
-    "clear": null
-   },
-   {
-    "i": 8,
-    "label": "az0 el4",
-    "pass": false,
-    "covered": 0.463,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.521
-    },
-    "clear": null
-   },
-   {
-    "i": 9,
-    "label": "az-45 el8",
-    "pass": false,
-    "covered": 0.2746,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.634
-    },
-    "clear": null
-   },
-   {
-    "i": 10,
-    "label": "az-45 el14",
-    "pass": false,
-    "covered": 0.2346,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.636
-    },
-    "clear": null
-   },
-   {
-    "i": 11,
-    "label": "az-45 el4",
-    "pass": false,
-    "covered": 0.3101,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.64
-    },
-    "clear": null
-   },
-   {
-    "i": 12,
-    "label": "az15 el8",
-    "pass": false,
-    "covered": 0.324,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.507
-    },
-    "clear": null
-   },
-   {
-    "i": 13,
-    "label": "az15 el14",
-    "pass": false,
-    "covered": 0.2906,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.489
-    },
-    "clear": null
-   },
-   {
-    "i": 14,
-    "label": "az15 el4",
-    "pass": false,
-    "covered": 0.3846,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.527
-    },
-    "clear": null
-   },
-   {
-    "i": 15,
-    "label": "az-60 el8",
-    "pass": false,
-    "covered": 0.2677,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.788
-    },
-    "clear": null
-   },
-   {
-    "i": 16,
-    "label": "az-60 el14",
-    "pass": false,
-    "covered": 0.2311,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.806
-    },
-    "clear": null
-   },
-   {
-    "i": 17,
-    "label": "az-60 el4",
-    "pass": false,
-    "covered": 0.3025,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.781
-    },
-    "clear": null
-   },
-   {
-    "i": 18,
-    "label": "az30 el8",
-    "pass": false,
-    "covered": 0.2595,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.529
-    },
-    "clear": null
-   },
-   {
-    "i": 19,
-    "label": "az30 el14",
-    "pass": false,
-    "covered": 0.2227,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.512
-    },
-    "clear": null
-   },
-   {
-    "i": 20,
-    "label": "az30 el4",
-    "pass": false,
-    "covered": 0.3254,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.545
-    },
-    "clear": null
-   },
-   {
-    "i": 21,
-    "label": "az45 el8",
-    "pass": false,
-    "covered": 0.2441,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.542
-    },
-    "clear": null
-   },
-   {
-    "i": 22,
-    "label": "az45 el14",
-    "pass": false,
-    "covered": 0.2084,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.53
-    },
-    "clear": null
-   },
-   {
-    "i": 23,
-    "label": "az45 el4",
-    "pass": false,
-    "covered": 0.2781,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.569
-    },
-    "clear": null
-   },
-   {
-    "i": 24,
-    "label": "az60 el8",
-    "pass": false,
-    "covered": 0.2249,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.652
-    },
-    "clear": null
-   },
-   {
-    "i": 25,
-    "label": "az60 el14",
-    "pass": false,
-    "covered": 0.1908,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.643
-    },
-    "clear": null
-   },
-   {
-    "i": 26,
-    "label": "az60 el4",
-    "pass": false,
-    "covered": 0.2532,
-    "unocc": {
-     "hero": 1,
-     "prop": 0.66
-    },
-    "clear": null
+    "clear": 5.5
    }
   ],
-  "sec": 21
+  "sec": 3
  }
 }
