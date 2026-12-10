@@ -12,7 +12,7 @@ export const HOUSE = {
   mirror: {x: 1.9, z: -4.35, standH: 3.0, r: .95, tilt: -.12},   // bronze disc on a post, facing +z
   candle: {x: 3.35, z: -4.3, tableH: 2.1, h: .9, burnT: 60},
   lamp: {x: -4, z: -1, y: 2.5},
-  marks: {mom: [-4, 2.7, 180], maeDining: [-.9, -1.1, 90], heroStool: [-2.4, 1.1, 180], heroBed: [5.9, -1.4, 270], petPillow: [6.0, -3.6, 0], maeFloor: [2.6, -.4, 90], maeMirror: [1.9, -2.5, 180], heroDoor: [0, 0, 90], maeDoor: [3.2, 0.6, 270], petSill: [4.2, 0, -4.3]},   // [x, z, yawDeg]
+  marks: {mom: [-6.5, 1.8, 40], maeDining: [-1, 1.6, -130], heroStool: [-2.4, 1.1, 180], heroBed: [5.9, -1.4, 270], petPillow: [6.0, -3.6, 0], maeFloor: [2.6, -.4, 90], maeMirror: [.3, -2.3, 70], heroDoor: [0, 0, 90], maeDoor: [3.2, 0.6, 270], petSill: [4.2, 0, -4.3]},   // [x, z, yawDeg]
   light: {day: {sunColor: '#ffe2b8', windowColor: '#cfe2ff', windowI: 55, lampI: 12, candleI: 4, envScale: 1.8}, night: {sunScale: .15, moonColor: '#9db6ff', moonI: 60, lampI: 26, candleI: 8, exposureGain: 1.5, envScale: .55}},   // night: moon through the window + lamp, exposure gain keeps it readable
 };
 const D = Math.PI / 180;
