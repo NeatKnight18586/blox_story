@@ -36,6 +36,10 @@ export function scalpFringe(HS, {E, M, F, cx}, p) { const SC = HS.scalp, hz = E.
   const hem = M.y + ((SC.hem ?? .2) + (SC.hemRag ?? .1) * Math.sin((p.x - cx) / F * 7.3) + .06 * Math.sin((p.x - cx) / F * 17.1 + 1) - (SC.nape ?? 0) * Math.exp(-(((p.x - cx) / F) ** 2) / .5)) * F;   // a ragged nape hem, not a bowl-cut line
   return smooth(topY + SC.soft * F, topY - SC.soft * F, p.y) * (1 - ear) * smooth(hem, hem + .22 * F, p.y); }
 
+// (RIG-3d) the ear zone: the same ellipse as scalpFringe's ear cut-out (side of the head only), grown ×√k (k = 1: the cut-out itself)
+export function earZone(HS, {E, F, cx}, p, k) { const SC = HS.scalp, hz = E.z - SC.axisBack * F;
+  const e = ((p.y - (E.y + SC.ear[0] * F)) / (SC.ear[2] * F)) ** 2 + ((p.z - (hz + SC.ear[1] * F)) / (SC.ear[3] * F)) ** 2; return Math.abs(p.x - cx) > .5 * F && e < k; }
+
 // ---- 1. THE SOLID HAIR -----------------------------------------------------------------------------------------------------------------------------------------
 export function solidGiantHair(T, ctx) {
   const {G, patch, body, clothes, out, beardV, scalpV, E, M, F, cx, front, H, info, groomMaterial} = ctx, HS = G.hair.solid, V3 = (...a) => new T.Vector3(...a), rnd = rng(HS.seed ?? 31);
@@ -96,7 +100,7 @@ export function solidGiantHair(T, ctx) {
   const maps = strandMaps(T, HS.strands ?? {}), mat = patch(solidHairMaterial(T, maps, HS.material ?? {})), mapsS = strandMaps(T, {...(HS.strands ?? {}), ...(HS.scalp.strands ?? {})}), matS = patch(solidHairMaterial(T, mapsS, HS.material ?? {}));
   const beardGeo = geoOf(T, bp, buv, bcol, btan, bidx), mouGeo = geoOf(T, new Float32Array(mpos), new Float32Array(muv), new Float32Array(mcol), new Float32Array(mtan), midx), scalpGeo = geoOf(T, new Float32Array(spos), new Float32Array(suv), new Float32Array(scol), new Float32Array(stan), sidx);
   // -- EDGE CARDS (outline only, rooted inside the base)
-  const cardsB = [], cardsS = [], R3 = v => [v.x, v.y, v.z];
+  const cardsB = [], cardsS = [], R3 = v => [v.x, v.y, v.z]; let earCut = 0;
   const pickW = (list, n, wt) => { const tot = list.reduce((a, x) => a + wt(x), 0), outL = []; for (let k = 0; k < n && list.length; k++) { let r = rnd() * tot; for (const x of list) { r -= wt(x); if (r <= 0) { outL.push(x); break; } } } return outL; };
   { const cand = []; for (let j = 0; j < NY; j++) for (let i = 0; i < NT; i++) { const k = j * NT + i, w = BF.w[k]; if (w > .015 && w < HS.cards.band && BF.fade[k] >= (HS.cards.minFade ?? 0)) cand.push({i, j, k}); }   // (opt-in minFade) never on the top hairline (on the skin): only the outline
     for (const c of pickW(cand, HS.cards.beard, x => .3 + 2 * BF.fade[x.k])) { const th = BF.th[c.i], o = [Math.sin(th), 0, Math.cos(th)], t = [Math.cos(th), 0, -Math.sin(th)], depth = Math.min(.4 * (BF.Rf[c.k] - BF.Rb[c.k]), .12 * F);
@@ -111,7 +115,9 @@ export function solidGiantHair(T, ctx) {
       const mc = mix(mix(ROOT, MID, .5 + .5 * Math.min(1, R.u * 4)), TIP, .25 + .3 * R.u); cardsB.push({root: R3(p), dir: norm([R.sg * .35 * (rnd() + .3), -1, .2]), nrm: R3(R.N2), len: (HS.cards.mLen ?? [.08, .1])[0] * F + (HS.cards.mLen ?? [.08, .1])[1] * rnd() * F, w: (.06 + .04 * rnd()) * F, col: Math.floor(rnd() * 8), c0: mul(mc, .8), c1: mc}); } }
     // the side / back hair: the outline band (heavier at the lower edge), lying down + back along the shell; short near the top edge (no crown fans)
     for (const s of pickW(sinfo.filter(s => s.w < HS.cards.band && s.f0 > .35), HS.cards.scalp, s => .25 + 2.5 * s.low)) { const n = s.n, dd = V3((rnd() - .5) * .5, -1, -.35), dt = dd.clone().sub(n.clone().multiplyScalar(dd.dot(n))).normalize().addScaledVector(n, .1).normalize();
-      const root = s.p.clone().addScaledVector(n, -.035 * F); cardsS.push({root: R3(root), dir: R3(dt), nrm: R3(n), len: (.1 + .28 * s.low * (.5 + rnd())) * F, w: (.12 + .07 * rnd()) * F, col: Math.floor(rnd() * 8), c0: mul(s.c, .85), c1: s.c}); } }
+      const root = s.p.clone().addScaledVector(n, -.035 * F), card = {root: R3(root), dir: R3(dt), nrm: R3(n), len: (.1 + .28 * s.low * (.5 + rnd())) * F, w: (.12 + .07 * rnd()) * F, col: Math.floor(rnd() * 8), c0: mul(s.c, .85), c1: s.c};
+      if (HS.cards.earClear && earZone(HS, {E, F, cx}, s.p, HS.cards.earClear)) { earCut++; continue; }   // (opt-in, RIG-3d) drawn, then dropped: the other cards keep their random draws
+      cardsS.push(card); } }
   const atlas = clumpAtlas(T, {seed: 23}), cardMat = patch(groomMaterial()); cardMat.map = atlas;
   const cB = cardRibbons(cardsB, {seg: 5, droop: .15}), cS = cardRibbons(cardsS, {seg: 4, droop: .1});
   const cardBGeo = geoOf(T, cB.pos, cB.uv, cB.col, cB.tan, cB.idx), cardSGeo = geoOf(T, cS.pos, cS.uv, cS.col, cS.tan, cS.idx);
@@ -136,7 +142,7 @@ export function solidGiantHair(T, ctx) {
   const cardsBeard = make(cardBGeo, cardMat, 'giant_haircards_beard', beardV), cardsScalp = make(cardSGeo, cardMat, 'giant_haircards_scalp', scalpV);
   const leafBeard = leafB.length ? make(leafGeo(lB), leafMat, 'giant_leaves_beard', beardV) : null, leafScalp = leafS.length ? make(leafGeo(lS), leafMat, 'giant_leaves_scalp', scalpV) : null;
   info.solid = {beard: {verts: nv * 2, tris: bidx.length / 3, hang: BF.hang.reduce((a, b) => a + b, 0)}, moustache: {verts: mpos.length / 3, tris: midx.length / 3}, scalp: {verts: spos.length / 3, tris: sidx.length / 3},
-    cards: {beard: cardsB.length, scalp: cardsS.length}, leaves: {beard: leafB.length, scalp: leafS.length}, soupTris: soup.length / 9, axisBack: HS.axisBack};
+    cards: {beard: cardsB.length, scalp: cardsS.length}, leaves: {beard: leafB.length, scalp: leafS.length}, ...(HS.cards.earClear ? {earCut} : {}), soupTris: soup.length / 9, axisBack: HS.axisBack};
   return {spring: [beard, moustache, cardsBeard, leafBeard].filter(Boolean), still: [scalp, cardsScalp, leafScalp].filter(Boolean), maps, field: BF};
 }
 // the shadow-map depth of a solid hair base pushed AWAY from the light by `push` (world units, light view space): the base does not hard-shadow itself (a

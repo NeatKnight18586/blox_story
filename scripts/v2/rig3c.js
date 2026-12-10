@@ -8,12 +8,15 @@ import {launch} from './browser.js';
 import {startServer} from './server.js';
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const OUT = arg('--out', 'renders/rig3c'), JSON_OUT = arg('--json', 'review/last-floor/rig3c-gates.json'), ONLY = arg('--only', null), W = +arg('--w', 540), H = +arg('--h', 960);
+// (opt-in, RIG-3d) --giant v3d: the fixture's GIANT_V3D (the tiny fix); --shard: run the shard check even with --only (it needs H6d in the list)
+const GQ = arg('--giant', null), SHARD = process.argv.includes('--shard');
 mkdirSync(OUT, {recursive: true}); mkdirSync(JSON_OUT.replace(/\/[^/]+$/, ''), {recursive: true});
 const server = await startServer(process.cwd()), browser = await launch(), rep = {tiles: [], errors: []};
 try {
   const page = await browser.newPage({viewport: {width: 360, height: 640}}), perr = []; page.on('pageerror', e => perr.push(e.message)); page.on('console', m => { if (m.type() === 'error') perr.push(m.text()); });
   page.on('response', r => r.status() >= 400 && perr.push(`${r.status()} ${r.url().replace(server.url, '')}`));
-  const t0 = Date.now(); await page.goto(`${server.url}/engine/fixtures/lastfloor/rig3c.html${process.env.RIG3C_DEV ? "?dev=1" + (process.env.RIG3C_DEV.length > 1 ? "&" + process.env.RIG3C_DEV : "") : ""}`);
+  const t0 = Date.now(); const QS = [process.env.RIG3C_DEV ? "dev=1" + (process.env.RIG3C_DEV.length > 1 ? "&" + process.env.RIG3C_DEV : "") : "", GQ ? "giant=" + GQ : ""].filter(Boolean).join("&");
+  await page.goto(`${server.url}/engine/fixtures/lastfloor/rig3c.html${QS ? "?" + QS : ""}`);
   await page.waitForFunction(() => window.__rig3c?.ready || null, null, {timeout: 600000}).catch(e => { console.error(perr.join('\n')); throw e; });
   rep.loadSeconds = (Date.now() - t0) / 1000; Object.assign(rep, await page.evaluate(() => ({info: window.__rig3c.info, fixtureErrors: window.__rig3c.errors, titles: window.__rig3c.titles})));
   console.log('info', JSON.stringify(rep.info)); for (const e of rep.fixtureErrors) console.log('FAIL asset:', e);
@@ -23,7 +26,7 @@ try {
     rep.tiles.push(r); console.log(id, r.error ? 'ERROR ' + r.error : r.skipped ? 'SKIPPED ' + r.skipped : (r.gate.pass ? 'gate PASS ' : 'gate FAIL ') + JSON.stringify({gate: r.gate, extra: r.extra})); }
   // the SHARD check: H6d alone in a fresh page (nothing rendered before it) vs H6d inside the run
   const inRun = rep.tiles.find(t => t.id === 'H6d' && !t.error && !t.skipped);
-  if (inRun && !ONLY) { const p2 = await browser.newPage({viewport: {width: 360, height: 640}}); await p2.goto(page.url()); await p2.waitForFunction(() => window.__rig3c?.ready || null, null, {timeout: 600000});
+  if (inRun && (!ONLY || SHARD)) { const p2 = await browser.newPage({viewport: {width: 360, height: 640}}); await p2.goto(page.url()); await p2.waitForFunction(() => window.__rig3c?.ready || null, null, {timeout: 600000});
     const a = await p2.evaluate(([w, h]) => window.__rig3c.render('H6d', w, h), [W, H]), b = 'data:image/png;base64,' + (await import('node:fs')).readFileSync(`${OUT}/H6d.png`).toString('base64');
     const d = await p2.evaluate(async ([u1, u2]) => { const im = async u => { const i = new Image(); i.src = u; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); return x.getImageData(0, 0, c.width, c.height).data; };
       const A = await im(u1), B = await im(u2); let m = 0, n = 0; for (let i = 0; i < A.length; i++) { const q = Math.abs(A[i] - B[i]); if (q > m) m = q; if (q > 2) n++; } return {maxDiff: m, over2: n, same: u1 === u2}; }, [a.png, b]);

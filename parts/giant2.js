@@ -83,6 +83,14 @@ export const GIANT_V3C = {...GIANT_V3B,
     seams: [[[.25, .3], [.25, .97]], [[.75, .3], [.75, .97]], [[.33, .87], [.42, .85], [.5, .845], [.58, .85], [.67, .87]]]},
 };
 
+// RIG-3d (opt-in, owner 2026-12-10, the TINY FIX after the giant LOCK; nothing else changes): no scalp edge cards rooted round the ears (the spiky dark
+// tufts at both ears: hair.solid.cards.earClear = the ear ellipse of scalpFringe grown ×√k; the other cards keep their random draws, so every other card is
+// unchanged), and the shoulder bark plates solid + darker (barkGrowth.shoulder3d: no crack-mask holes showing the white shirt = the "broken tile" look).
+export const GIANT_V3D = {...GIANT_V3C,
+  hair: {...GIANT_V3C.hair, solid: {...GIANT_V3C.hair.solid, cards: {...GIANT_V3C.hair.solid.cards, earClear: 1.8}}},
+  barkGrowth: {...GIANT_V3C.barkGrowth, shoulder3d: {tint: '#5d6646', env: .55}},
+};
+
 // ---- pure: the beard shape. root (dx, dz in F units: |x from the centre line|, height above the mouth) → card length (× F) and its direction tweaks
 export function beardLen(B, dx, dz) {
   const c = 1 - clamp(dx / .95), lenC = B.len * lerp(B.side, 1, Math.pow(c, B.point ? 1.6 : .8));   // longest at the chin centre, `side` at the jaw corner
@@ -534,7 +542,10 @@ function dressV3Under(T, {O, H, body, clothes, inVest, beltY, out, info, V3, bar
           if (O.v3b) { const q = wp[i].distanceTo(arms.L.sh) < wp[i].distanceTo(arms.R.sh) ? arms.L.sh : arms.R.sh, d = wp[i].clone().sub(q), R = (BGv.shoulderR3 ?? .1) * H;   // v3b: spherical UV round the shoulder joint (v3's planar x/z map streaked into vertical fringes on the arm side)
             uv.push(Math.atan2(d.z, d.x) * R / 13, Math.acos(clamp(d.y / Math.max(1e-6, d.length()), -1, 1)) * R / 13); } else uv.push(wp[i].x / 13, wp[i].z / 13 + wp[i].y / 26); for (let c = 0; c < 4; c++) { skI.push(CSI.getComponent(i, c)); skW.push(CSW.getComponent(i, c)); } } tris.push(map.get(i)); } }
     if (tris.length) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setAttribute('skinIndex', new T.Uint16BufferAttribute(skI, 4)); g.setAttribute('skinWeight', new T.Float32BufferAttribute(skW, 4)); g.setIndex(tris); g.computeVertexNormals();
-      out.barkShoulders = skinnedFrom(g, barkMat, 'giant_bark_shoulders'); } info.v3w.shoulderBarkTris = tris.length / 3; }
+      // (opt-in BGv.shoulder3d, RIG-3d) the shoulder plates in their own SOLID, darker bark material: the crack-mask holes showed the white linen shirt through
+      // every gap (the white "broken tile" look in profile); the forearm bark keeps barkMat unchanged
+      const S3 = BGv.shoulder3d, sMat = S3 ? (() => { const m = barkMat.clone(); m.alphaMap = null; m.alphaTest = 0; m.color = new T.Color(S3.tint); m.envMapIntensity = S3.env ?? 1; m.roughness = S3.roughness ?? m.roughness; if (barkMat.onBeforeCompile) m.onBeforeCompile = barkMat.onBeforeCompile; m.needsUpdate = true; return m; })() : barkMat;
+      out.barkShoulders = skinnedFrom(g, sMat, 'giant_bark_shoulders'); } info.v3w.shoulderBarkTris = tris.length / 3; if (BGv.shoulder3d) info.v3w.shoulder3d = {...BGv.shoulder3d}; }
   info.v3 = {bodyTrisUnderVest: cut(body, true)};
   if (!clothes) return;
   info.v3.shirtTrisUnderVest = cut(clothes, false);

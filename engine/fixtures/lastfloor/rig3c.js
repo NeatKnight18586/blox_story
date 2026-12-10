@@ -18,10 +18,11 @@ import {createStalk, stalkJoints, stalkStill, STALK, tipOffset, tanglePoints, ta
 import {radiusAt} from '../../../parts/kraken.js';
 import {createMeadow, MEADOW} from '../../../parts/meadow.js';
 import {createGiant, palmCheck} from '../../../parts/giant.js';
-import {GIANT_V3C, fogGate, headTurn} from '../../../parts/giant2.js';
+import {GIANT_V3C, GIANT_V3D, fogGate, headTurn} from '../../../parts/giant2.js';
 
 
-const base = new URL('../../../', import.meta.url), errors = [], info = {}, D = Math.PI / 180, GIANT = GIANT_V3C;
+// (opt-in, RIG-3d) ?giant=v3d (engine/fixtures/lastfloor/rig3d.html): the tiny fix after the LOCK (GIANT_V3D); default = GIANT_V3C, unchanged
+const base = new URL('../../../', import.meta.url), errors = [], info = {}, D = Math.PI / 180, GIANT = new URLSearchParams(location.search).get('giant') === 'v3d' ? GIANT_V3D : GIANT_V3C;
 const fetchJson = async p => { const r = await fetch(new URL(p, base)); if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); };
 const renderer = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); renderer.setPixelRatio(1); renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
 document.body.appendChild(renderer.domElement);
