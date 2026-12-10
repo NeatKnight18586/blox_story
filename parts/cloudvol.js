@@ -130,7 +130,12 @@ export function deckEnvelope(p, P, C = CLOUDDECK) { const [x, y, z] = p, r = Mat
   const col = 1 - smooth(P.rIn * 1.06, P.rIn * C.collar.k, r), yb = y0 + H * C.baseVar * (fbm2(x / C.baseN + 3, z / C.baseN, sd + 3) * 2 - 1) - col * C.collar.drop * H;
   const th = H * (C.thick[0] + (C.thick[1] - C.thick[0]) * fbm2(x / C.thickN, z / C.thickN + 7, sd + 5)) + col * C.collar.h * H;
   const vy = smooth(yb, yb + .3 * th, y) * (1 - smooth(yb + .5 * th, yb + th, y)), cov = Math.max(smooth(C.cover[0], C.cover[1], fbm2(x / C.cell, z / C.cell, sd + 11)), col);
-  return radial * vy * cov; }
+  return radial * vy * cov * deckGapMask(x, z, P); }
+// HOOK PREVIS 3 (opt-in, owner 2026-12-11 row 3: "a big GAP in the deck below / ahead of the camera"): LOCAL DECK COVERAGE. P.gap = {c: [x, z] (the tier's local
+// frame), r, soft, rim}: the coverage × a hole of radius r with a soft edge (the last soft × r studs ramp), the hole's rim broken by the deck's own rim noise
+// (rim × r of wobble) so it reads as a natural break in the cloud, not a cut circle. No gap (P.gap absent / r = 0) = × 1 exactly (every existing deck).
+export function deckGapMask(x, z, P, C = CLOUDDECK) { const g = P.gap; if (!g || !(g.r > 0)) return 1; const d = Math.hypot(x - g.c[0], z - g.c[1]), w = g.r * (1 + (g.rim ?? 0) * (fbm2(x / C.rimNoise + 5, z / C.rimNoise, (P.seed | 0) + 17) * 2 - 1));
+  return smooth(w * (1 - (g.soft ?? .3)), w, d); }
 export function deckDensity(p, P, C = CLOUDDECK) { const e = deckEnvelope(p, P, C); if (e <= 0) return 0; const n = fbm3(p[0] / C.erodeScale, p[1] / C.erodeScale + P.seed * 7, p[2] / C.erodeScale, 3);
   return Math.min(1, Math.max(0, (e * (.55 + .9 * n) - C.erode) * 2.4)); }
 export const deckSlab = (P, C = CLOUDDECK) => { const y0 = C.y0 * P.H; return [y0 - P.H * (C.baseVar + C.collar.drop) - 2, y0 + P.H * (C.baseVar + C.thick[1] + C.collar.h) + 2]; };
@@ -140,7 +145,7 @@ const n3 = v => Number(v).toFixed(4);
 const FSDECK = (C = CLOUDDECK) => `
 #include <packing>
 uniform float uRIn, uA, uFront, uBack, uH, uSeed, uSigma, uSoft, uPowder, uHasDepth, uNear, uFar;
-uniform vec2 uAxis, uRes, uAerH, uAerG; uniform vec4 uAer, uAerB, uAerC;
+uniform vec2 uAxis, uRes, uAerH, uAerG; uniform vec4 uAer, uAerB, uAerC, uGap; uniform float uGapRim;
 uniform vec3 uCamL, uSunL, uSunRad, uAmbTop, uAmbBot, uTint, uG, uCamFwd, uAerLo, uAerHi;
 uniform sampler2D tDepth;
 varying vec3 vL; varying vec3 vW;
@@ -156,6 +161,7 @@ float envelope(vec3 p) { float r = length(p.xz), H = uH, y0 = ${n3(C.y0)} * H; i
   float th = H * (${n3(C.thick[0])} + ${n3(C.thick[1] - C.thick[0])} * fbm2(vec2(p.x / ${n3(C.thickN)}, p.z / ${n3(C.thickN)} + 7.0), sd + 5)) + col * ${n3(C.collar.h)} * H;
   float vy = smoothstep(yb, yb + 0.3 * th, p.y) * (1.0 - smoothstep(yb + 0.5 * th, yb + th, p.y));
   float cov = max(smoothstep(${n3(C.cover[0])}, ${n3(C.cover[1])}, fbm2(p.xz / ${n3(C.cell)}, sd + 11)), col);
+  if (uGap.z > 0.0) { float gw = uGap.z * (1.0 + uGapRim * (fbm2(vec2(p.x / ${n3(C.rimNoise)} + 5.0, p.z / ${n3(C.rimNoise)}), sd + 17) * 2.0 - 1.0)); cov *= smoothstep(gw * (1.0 - uGap.w), gw, length(p.xz - uGap.xy)); }   /* HOOK PREVIS 3 opt-in gap (uGap.z = 0: none) */
   return radial * vy * cov; }
 float density(vec3 p) { float e = envelope(p); if (e <= 0.0) return 0.0; float n = fbm3o(vec3(p.x / ${n3(C.erodeScale)}, p.y / ${n3(C.erodeScale)} + uSeed * 7.0, p.z / ${n3(C.erodeScale)}));
   return clamp((e * (0.55 + 0.9 * n) - ${n3(C.erode)}) * 2.4, 0.0, 1.0); }
@@ -195,13 +201,16 @@ export function deckTier(T, {rIn, a, front, back, H = CLOUDDECK.H, seed = 1, tin
     uniforms: {uRIn: u(rIn), uA: u(a), uFront: u(front), uBack: u(back), uH: u(H), uSeed: u(seed), uSigma: u(C.sigma), uSoft: u(CLOUDVOL.soft), uPowder: u(CLOUDVOL.powder), uAxis: u(new T.Vector2(0, 1)),
       uHasDepth: u(0), uNear: u(.3), uFar: u(20000), uCamL: u(new T.Vector3()), uSunL: u(new T.Vector3(0, 1, 0)), uSunRad: u(new T.Vector3(1, 1, 1)), uAmbTop: u(new T.Vector3(.35, .4, .5)), uAmbBot: u(new T.Vector3(.2, .22, .22)),
       uTint: u(new T.Color(tint)), uG: u(new T.Vector3(...CLOUDVOL.g)), uCamFwd: u(new T.Vector3(0, 0, -1)), uRes: u(new T.Vector2(1, 1)), tDepth: u(null),
-      uAer: u(new T.Vector4(0, 0, 1, 0)), uAerB: u(new T.Vector4(0, 0, .5, .5)), uAerC: u(new T.Vector4(0, 0, 0, 0)), uAerG: u(new T.Vector2(0, 0)), uAerLo: u(new T.Vector3(1, 1, 1)), uAerHi: u(new T.Vector3(1, 1, 1)), uAerH: u(new T.Vector2(0, 1))}});
+      uAer: u(new T.Vector4(0, 0, 1, 0)), uAerB: u(new T.Vector4(0, 0, .5, .5)), uAerC: u(new T.Vector4(0, 0, 0, 0)), uAerG: u(new T.Vector2(0, 0)), uAerLo: u(new T.Vector3(1, 1, 1)), uAerHi: u(new T.Vector3(1, 1, 1)), uAerH: u(new T.Vector2(0, 1)), uGap: u(new T.Vector4(0, 0, 0, .3)), uGapRim: u(0)}});
   const mesh = new T.Mesh(g, mat); mesh.frustumCulled = false; mesh.renderOrder = 4; mesh.castShadow = false; mesh.receiveShadow = false;
   return {mesh, params: P};
 }
 // turn a deck so its `back` reach points along the WORLD direction dir (a T.Vector3, horizontal): the local axis + the pure twin's params together
 export function setDeckAxis(T, mesh, params, dir) { mesh.updateMatrixWorld(true); const inv = mesh.matrixWorld.clone().invert(), o = new T.Vector3().applyMatrix4(inv), d = dir.clone().applyMatrix4(inv).sub(o);
   const l = Math.hypot(d.x, d.z) || 1; params.axis = [d.x / l, d.z / l]; mesh.material.uniforms.uAxis.value.set(d.x / l, d.z / l); return params.axis; }
+// HOOK PREVIS 3: open / close a deck's gap (gap = {c: [x, z] local, r, soft, rim} or null): the shader uniform + the pure twin's params together
+export function setDeckGap(mesh, params, gap) { const U = mesh.material.uniforms; if (gap && gap.r > 0) { params.gap = {c: [...gap.c], r: gap.r, soft: gap.soft ?? .3, rim: gap.rim ?? 0}; U.uGap.value.set(gap.c[0], gap.c[1], gap.r, gap.soft ?? .3); U.uGapRim.value = gap.rim ?? 0; }
+  else { delete params.gap; U.uGap.value.set(0, 0, 0, .3); U.uGapRim.value = 0; } return params.gap ?? null; }
 // the episode's aerial haze on a deck (engine/aerial.js installAerial(...).uniforms())
 export function setDeckAerial(mesh, a) { const U = mesh.material.uniforms; U.uAer.value.copy(a.A); if (a.B) U.uAerB.value.copy(a.B); if (a.C) U.uAerC.value.copy(a.C); if (a.G) U.uAerG.value.copy(a.G); U.uAerLo.value.copy(a.lo); U.uAerHi.value.copy(a.hi); U.uAerH.value.copy(a.H); }
 // ---- HOOK PREVIS 2 CLOUD SHADOW (opt-in; owner 2026-12-10 row 3: "the decks must read as FLOATING: a soft cloud shadow on the ground under them, from the one sun")

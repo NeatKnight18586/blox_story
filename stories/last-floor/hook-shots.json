@@ -1,6 +1,6 @@
 {
  "episode": "last-floor",
- "doc": "HOOK PREVIS plan (rows 1-3 = PICTURE_LOCK S1 HOOK). Per row: shot type, MUST SEE + SYNC word (PICTURE_LOCK v1 rows 1-3), PLACEHOLDER VO times (PREFLIGHT row table, 3.3 words/s + .25 s gaps; real cues after Mark records), the shot window (row VO start -> next row VO start), syncU = the shot-local fraction where the SYNC phrase's centre lands (word position in the line). Variants a/b/c; every move is a pure function of u (smoothstep). Rendered by engine/fixtures/lastfloor/hookworld.html?set=hp through scripts/v2/lf-hook-previs.js. Row-1/2 page: haze lastfloor3 (R1a); row-3 page: haze lastfloor3c + the far land (&land=1). PREVIS 2 (2026-12-10): row 1 = R1a only (regression), row 2 = the INSERT SET (row 2 `insert`: pinned stem / point / normal, asserted), row 3 = the Gold-height view away from W1 (&haze=lastfloor3g&land=1&cshadow=1).",
+ "doc": "HOOK PREVIS plan (rows 1-3 = PICTURE_LOCK S1 HOOK). Per row: shot type, MUST SEE + SYNC word (PICTURE_LOCK v1 rows 1-3), PLACEHOLDER VO times (PREFLIGHT row table, 3.3 words/s + .25 s gaps; real cues after Mark records), the shot window (row VO start -> next row VO start), syncU = the shot-local fraction where the SYNC phrase's centre lands (word position in the line). Variants a/b/c; every move is a pure function of u (smoothstep). Rendered by engine/fixtures/lastfloor/hookworld.html?set=hp through scripts/v2/lf-hook-previs.js. Row-1/2 page: haze lastfloor3 (R1a); row-3 page: haze lastfloor3c + the far land (&land=1). PREVIS 2 (2026-12-10): row 1 = R1a only (regression), row 2 = the INSERT SET (row 2 `insert`: pinned stem / point / normal, asserted), row 3 = the Gold-height view away from W1 (&haze=lastfloor3g&land=1&cshadow=1). PREVIS 3 (2026-12-11): faceGate = the calibrated face gate (FREF reference tile); row 2 = the HUG (row 2 `hug`: pose data through the R6 joint API, hpRow2h) filmed side-on; row 3 = R3c's Gold height + a GAP in the decks (variant `gap`: local deck coverage) on the lastfloor3h haze page (pages['3']).",
  "faceGate": {
   "doc": "HOOK PREVIS 3 FACE GATE CALIBRATION (owner 2026-12-11; the gate stays ON). Tile FREF = the approved red-bear-beanie hero (cast/hero-beanie.json: Horn.002 hair + Red Bear Beanie + the AltiWyre Face Pack) standing on the open meadow `out` studs from the row-2 insert point, a FRONTAL CU (lens on the sun's side: neutral frontal light), measured by the SAME faceGate() code as row 2 (face decal mask, his torso not an occluder, arms / hat / hair / world are). reference.unoccluded = that value (never computed from the failing row-2 frames). Row-2 pass line = reference - margin; the decal must also face the lens (<= offLensMax deg) and be in frame. Margin 0.05: the reference's own spread with the lens nudged +-6 deg round / up / down (reported as faceRef.spread) plus the mask's pixel quantisation on a ~1-2 k-pixel face (one edge row of the 180x320 mask = ~2-3 %); 0.05 covers framing noise only, so a real occlusion (an arm or the bark over the face) still fails. reference = null until a farm FREF is recorded (then the live FREF of the page is the reference and is reported); once stored, the live FREF must agree within `drift`.",
   "ref": {
@@ -76,57 +76,60 @@
    ],
    "syncU": 0.78,
    "page": "base",
-   "must": "INSERT SET (PREVIS 2, owner 'cheat the shot'): the hero on an extra first leaf on the outer face of the outermost big stem, hugging the stem (body pressed to the bark, arms reaching round it), the scared face, just off the ground (the ground visible below him), the meadow behind; the near stalk solid, no haze on him",
+   "must": "THE HUG (PREVIS 3, owner 2026-12-11): the hero on the insert first leaf of stem2-big (placement pinned), body facing the stem, pressed to the bark; BOTH arms wrapped forward round it (shoulders forward, hands on the bark beside him); the head turned back over the shoulder to the lens, the scared Face Pack face; feet on the leaf; the lens SIDE-ON (the hug in profile + his face), a bit low, the ground just below the leaf",
    "variants": [
     {
      "id": "R2a",
-     "th": -72,
-     "el": 12,
+     "th": 76,
+     "el": 14,
      "move": {
       "kind": "static"
      },
-     "note": "behind his shoulder (72 deg round from the facet's normal, the sun beside the lens), the face turned to the lens over the shoulder, slightly above, static",
+     "note": "NEAR SIDE-ON (76 deg round from the facet normal, just behind his left shoulder: the hug in profile, the near arm wrapped down round the bark, the far arm up), his head turned back to the lens, lens el 14 (lower than PREVIS 2's 12-22 band's top; the ground below the leaf), static",
      "insert": true,
+     "hug3": true,
      "face": "scared",
      "fov": 32,
-     "fill": 0.92,
-     "yaw": 35,
-     "cutY": -0.6,
-     "turnMax": 70
+     "fill": 0.95,
+     "yaw": 15,
+     "cutY": -0.5,
+     "groundMin": 0.05
     },
     {
      "id": "R2b",
-     "th": 66,
-     "el": 22,
+     "th": 70,
+     "el": 16,
      "move": {
       "kind": "push",
-      "k": 0.08
+      "k": 0.06
      },
-     "note": "the OTHER side (66 deg round), higher (the leaf and the ground below), a slow push in",
+     "note": "3/4 OVER-THE-SHOULDER (70 deg round, el 16): his back three-quarter, both arms round the stem, the scared face looking back over the shoulder, a slow push in",
      "insert": true,
+     "hug3": true,
      "face": "scared",
      "fov": 32,
-     "fill": 0.92,
-     "yaw": 35,
-     "cutY": -0.6,
-     "turnMax": 70
+     "fill": 0.96,
+     "yaw": 15,
+     "cutY": -0.9,
+     "groundMin": 0.05
     },
     {
      "id": "R2c",
-     "th": -60,
-     "el": 20,
+     "th": 64,
+     "el": 13,
      "move": {
       "kind": "drift",
-      "k": 0.06
+      "k": 0.05
      },
-     "note": "60 deg round on the sun side, a slow drift",
+     "note": "a little further round behind (64 deg, el 13): more of the leaf and the ground below, a slow drift",
      "insert": true,
+     "hug3": true,
      "face": "scared",
      "fov": 32,
-     "fill": 0.92,
-     "yaw": 35,
-     "cutY": -0.6,
-     "turnMax": 70
+     "fill": 0.96,
+     "yaw": 15,
+     "cutY": -0.9,
+     "groundMin": 0.05
     }
    ],
    "insert": {
@@ -145,7 +148,39 @@
     "lift": 6,
     "sink": 0.6,
     "leafK": 0.12
-   }
+   },
+   "hug": {
+    "doc": "R6 joint pivots (XYZ radians, the engine/poses.js applyPoseSample shape), solved in dev against the bark (stem2-big rays along the facet normal; the fixture's limbBark is the gate). At his scale stem2-big is a near-flat wall (flat 3 studs to his right, curving away to his left, leaning back above his shoulders): with the body square to it an arm can only lie along the bark, and the lens-side arm then crosses his face from any side-on lens (measured: face unoccluded .2-.5). So: insertSpot at chest 0.8 then `back` 0.4 stud out along the normal (feet re-seated on the blade), the body `open` 15 deg toward the lens side (still facing the stem); LEFT arm (lens side) forward-down round the bark at his waist, below the face line (pivot [-0.5, 0, -0.3]; at chest height it covered his lower face: dev face unoccluded .54-.66); RIGHT arm up along the bark above his head, clinging (pivot from the unit direction 60 deg up, 10 deg back); hips back so the legs clear the leaf-root flare. turnMax = the head turn cap (deg).",
+    "pivots": {
+     "leftShoulder": [
+      -0.5,
+      0,
+      -0.3
+     ],
+     "rightShoulder": [
+      0.092,
+      0.325,
+      2.595
+     ],
+     "leftHip": [
+      0.12,
+      0,
+      -0.05
+     ],
+     "rightHip": [
+      0.06,
+      0,
+      0.05
+     ]
+    },
+    "lean": 0.06,
+    "headTilt": -0.2,
+    "chest": 0.8,
+    "turnMax": 75,
+    "back": 0.4,
+    "open": 15
+   },
+   "camNote": "PREVIS 3 (measured in dev, no hair/hat): a pure side-on lens (84-90 deg) looks along his lens-side arm, which can only lie along the near-flat bark at shoulder-to-waist height, into his face (face unoccluded .18-.73); 108 deg (front-side) reads as him facing the lens, not hugging (no bark behind him). 64-78 deg with the lens at el 13-16 keeps the face clear of the arm (dev .82-.95) and still shows the hug in profile."
   },
   {
    "row": 3,
@@ -168,105 +203,139 @@
     7
    ],
    "syncU": 0.78,
-   "page": "row3 (&haze=lastfloor3g&land=1&cshadow=1)",
-   "must": "GOLD-HEIGHT VIEW AWAY FROM THE TOWN (PREVIS 2, owner 2026-12-10): the camera at White / Gold tier height beside the stalk (the near stalk solid at the frame's edge), looking out over the fields AWAY from W1 (W1 out of frame or a speck at the edge); the decks below read as FLOATING clouds (a soft cloud shadow on the ground under them from the one sun, haze between them and the ground, soft broken edges); the drop and the far landscape fading into haze are the star",
+   "page": "row3 (&haze=lastfloor3h&land=1&cshadow=1)",
+   "must": "GOLD HEIGHT + A GAP (PREVIS 3, owner 2026-12-11, built on R3c): the lens 35 studs over the Gold deck beside the stalk (near stalk solid at the frame's edge), looking out AWAY from W1; a big GAP in the decks below / ahead of the lens so the view drops straight through to GREEN fields far below; haze grows toward the horizon only (the ground below keeps its colour); no ghost stem shapes through the cloud; it must feel HIGH",
    "variants": [
     {
      "id": "R3a",
-     "at": {
-      "deck": "white",
-      "side": "over",
-      "by": 35
-     },
      "yaws": [
-      -50,
-      -80,
-      -106
+      -50
      ],
-     "pitches": [
-      -24,
-      -20,
-      -28
-     ],
-     "outs": [
-      1.6,
-      1.3,
-      2.0
-     ],
-     "fov": 62,
-     "sx": -1.1,
-     "nearR": 300,
+     "gap": {
+      "aim": [
+       0.6,
+       -0.5
+      ],
+      "cone": 35,
+      "decks": [
+       "gold",
+       "white",
+       "rain",
+       "mist"
+      ],
+      "soft": 0.45,
+      "rim": 0.25
+     },
      "move": {
       "kind": "rise",
-      "studs": 16
+      "studs": 20
      },
-     "note": "White height (35 studs over the White deck), looking away from W1, a slow rise (16 studs)"
-    },
-    {
-     "id": "R3b",
-     "at": {
-      "deck": "white",
-      "side": "between",
-      "to": "gold"
-     },
-     "yaws": [
-      -50,
-      -80,
-      -106
-     ],
-     "pitches": [
-      -24,
-      -20,
-      -28
-     ],
-     "outs": [
-      1.6,
-      1.3,
-      2.0
-     ],
-     "fov": 62,
-     "sx": -1.1,
-     "nearR": 300,
-     "move": {
-      "kind": "drift",
-      "studs": 30,
-      "dir": 1
-     },
-     "note": "between White and Gold, looking away from W1, a slow drift (30 studs sideways)"
-    },
-    {
-     "id": "R3c",
+     "note": "R3c's Gold height, 3.5 stem widths off the stalk + a GAP (cone 35 deg at the lower right) through every deck below, a slow rise (20 studs)",
      "at": {
       "deck": "gold",
       "side": "over",
       "by": 35
      },
-     "yaws": [
-      -50,
-      -80,
-      -106
-     ],
      "pitches": [
-      -24,
-      -20,
       -28
      ],
      "outs": [
-      1.6,
-      1.3,
-      2.0
+      3.5
      ],
      "fov": 62,
      "sx": -1.1,
-     "nearR": 300,
+     "nearR": 450,
+     "groundF": 20
+    },
+    {
+     "id": "R3b",
+     "yaws": [
+      -50
+     ],
+     "gap": {
+      "aim": [
+       0.6,
+       -0.5
+      ],
+      "cone": 45,
+      "decks": [
+       "gold",
+       "white",
+       "rain",
+       "mist"
+      ],
+      "soft": 0.45,
+      "rim": 0.25
+     },
+     "move": {
+      "kind": "drift",
+      "studs": 30,
+      "dir": 1
+     },
+     "note": "the same lens + a BIGGER GAP (cone 45 deg), a slow drift (30 studs sideways)",
+     "at": {
+      "deck": "gold",
+      "side": "over",
+      "by": 35
+     },
+     "pitches": [
+      -28
+     ],
+     "outs": [
+      3.5
+     ],
+     "fov": 62,
+     "sx": -1.1,
+     "nearR": 450,
+     "groundF": 20
+    },
+    {
+     "id": "R3c",
+     "yaws": [
+      -80
+     ],
+     "gap": {
+      "aim": [
+       0.6,
+       -0.5
+      ],
+      "cone": 35,
+      "decks": [
+       "gold",
+       "white",
+       "rain",
+       "mist"
+      ],
+      "soft": 0.45,
+      "rim": 0.25
+     },
      "move": {
       "kind": "rise",
       "studs": 20
      },
-     "note": "Gold height (35 studs over the Gold deck), looking away from W1 over every deck below, a slow rise (20 studs)"
+     "note": "turned 30 deg further from W1 (yaw -80, the sun more behind the lens) + a GAP (cone 35 deg), a slow rise",
+     "at": {
+      "deck": "gold",
+      "side": "over",
+      "by": 35
+     },
+     "pitches": [
+      -28
+     ],
+     "outs": [
+      3.5
+     ],
+     "fov": 62,
+     "sx": -1.1,
+     "nearR": 450,
+     "groundF": 20
     }
    ],
-   "viewNote": "the view azimuth = W1's azimuth + 180 + yaw. Measured in dev (sweep of 10 yaws at Gold height): yaw 0 to +100 (straight away from W1 and east) looks into the ONE sun's half (az 55): every deck shadow falls behind the lens; yaw -50 (view ~az 336, 50 deg off straight-away) keeps W1 out of frame, puts the sun ~80 deg to the right (side light: the decks' shadows fall across the view) and passes drop / near-stalk / town; -80 / -106 are the next candidates (sun more behind the lens)."
+   "viewNote": "the view azimuth = W1's azimuth + 180 + yaw. Measured in dev (sweep of 10 yaws at Gold height): yaw 0 to +100 (straight away from W1 and east) looks into the ONE sun's half (az 55): every deck shadow falls behind the lens; yaw -50 (view ~az 336, 50 deg off straight-away) keeps W1 out of frame, puts the sun ~80 deg to the right (side light: the decks' shadows fall across the view) and passes drop / near-stalk / town; -80 / -106 are the next candidates (sun more behind the lens).",
+   "viewNote3": "PREVIS 3: the lens 3.5 stem widths off the stalk (was 1.6: the gap shaft then grazed the stalk collar and the lower holes had to be clamped), pitch -28; the gap aim / cone are NDC / degrees from the lens (hookworld.js resolveGaps), the hole radius per deck = tan(cone) x the ray length, clamped outside the stalk collar (reported)."
   }
- ]
+ ],
+ "pages": {
+  "3": "&haze=lastfloor3h&land=1&cshadow=1"
+ }
 }

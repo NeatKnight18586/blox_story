@@ -34,6 +34,13 @@ export const AERIAL = {
   // Both × the clear bubble's own openness open(c.y): a lens on the ground (c.y ≤ nearY[0], every row-1 / row-2 camera) gets lastfloor3 EXACTLY (open = 0).
   // Opt-in: only installAerial(…, {preset: 'lastfloor3g'}).
   lastfloor3g: {rho0: 1.0e-4, rho1: 1.3e-5, ymax: 2400, h: [0, 1300], d0: 600, y0: 200, w: [0, 1], near: [320, 1400], nearY: [150, 350], low: [1.1e-3, 170]},
+  // HOOK PREVIS 3 (owner 2026-12-11, row 3: "haze grows toward the horizon only; the ground below keeps its colour"): lastfloor3g with the haze carried by the
+  // LOW layer (real air: densest at the ground) instead of the flat rho0 term. Looking from Gold height (~1 k studs) the optical depth to a ground point is
+  // ≈ rho2 · Hs / sin(depression): straight down ~.1 (the fields below keep ~90 % of their colour), at 5–6° depression (the far land, ~10 k studs) ~1 + the
+  // rho0 term → the horizon fades out. rho0 drops to 3e-5 (the flat term no longer greys the near drop). Same model, same shader (aerialMix3g); a lens on the
+  // ground (c.y ≤ nearY[0]) gets the lastfloor3 model with rho0 3e-5 — this preset is for the row-3 page only (rows 1–2 keep lastfloor3, R1a untouched).
+  // Opt-in: only installAerial(…, {preset: 'lastfloor3h'}).
+  lastfloor3h: {rho0: 3.0e-5, rho1: 1.3e-5, ymax: 2400, h: [0, 1300], d0: 600, y0: 200, w: [0, 1], near: [320, 1400], nearY: [150, 350], low: [1.0e-3, 100]},
 };
 const B4 = P => [P.d0 ?? 0, P.y0 ?? 0, P.w?.[0] ?? .5, P.w?.[1] ?? .5];
 const smoothstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };

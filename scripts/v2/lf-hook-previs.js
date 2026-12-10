@@ -12,7 +12,7 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? proces
 const OUT = arg('--out', 'renders/lfhp'), JSON_OUT = arg('--json', 'review/last-floor/hook-previs-raw.json'), ONLY = arg('--only', null)?.split(','), W = +arg('--w', 540), H = +arg('--h', 960);
 const HS = JSON.parse(readFileSync('stories/last-floor/hook-shots.json', 'utf8')), TOWN = String(JSON.parse(readFileSync('data/roblox.json', 'utf8')).towns.filter(t => t.use)[0].id);
 mkdirSync(OUT, {recursive: true}); mkdirSync(JSON_OUT.replace(/\/[^/]+$/, ''), {recursive: true});
-const PAGES = [{rows: [1, 2], q: ''}, {rows: [3], q: '&haze=lastfloor3g&land=1&cshadow=1'}];
+const PAGES = [{rows: [1, 2], q: ''}, {rows: [3], q: HS.pages?.['3'] ?? '&haze=lastfloor3g&land=1&cshadow=1'}];   // PREVIS 3: the row-3 page query from the plan (hook-shots.json pages)
 const server = await startServer(process.cwd()), browser = await launch(), rep = {plan: 'stories/last-floor/hook-shots.json', pages: [], tiles: [], strips: [], errors: []};
 try {
   for (const PG of PAGES) { const ids = HS.rows.filter(r => PG.rows.includes(r.row)).flatMap(r => r.variants.map(v => ({id: v.id, moves: v.move.kind !== 'static'}))).filter(x => !ONLY || ONLY.includes(x.id)); if (!ids.length) continue;

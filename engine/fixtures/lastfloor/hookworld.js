@@ -22,7 +22,7 @@ import {solveShot, heightFrac, partBox, movePose, deocclude} from '../../shotkit
 import {project} from '../../cine.js';
 import {loadItem, robloxProp} from '../../roblox.js';
 import {createStalk, stalkJoints, stalkStill, STALK} from '../../../parts/beanstalk.js';
-import {CLOUDVOL, CLOUDDECK, cloudClearance, cloudEnvelope, setDeckAxis, setDeckAerial, deckSlab, deckShadowProxy} from '../../../parts/cloudvol.js';
+import {CLOUDVOL, CLOUDDECK, cloudClearance, cloudEnvelope, setDeckAxis, setDeckAerial, deckSlab, deckShadowProxy, deckOpacityMap, setDeckGap} from '../../../parts/cloudvol.js';
 import {installAerial} from '../../aerial.js';
 import {createHorizon} from '../../../parts/horizon.js';
 import {lookUpFrame} from '../../shotkit.js';
@@ -503,6 +503,47 @@ function hpRow2i(v, ins) { return {title: `row 2 ${v.id}: ` + v.note, need: ['st
       insert: {...chk, stem: ins.stem, point: ins.point, normal: ins.normal, piece: 'leaf-insert (stalk leaf geometry + material, rooted on ' + ins.stem + ')', xStuds: S0.x, feetY: +feet.y.toFixed(2), aboveGround: +(feet.y - groundY0).toFixed(2), chestToBark: +S0.barkD.toFixed(2)},
       pose: 'hug2 (arms round the stem) + head turn ' + Math.round(headTurn) + '°', face: v.face, faceNote: "Face Pack has no eyes-shut face; '" + v.face + "' is the nearest mapped expression", move: {...v.move, u: +u.toFixed(3)}},
     after: () => { setFace6(hero, 'neutral'); L.visible = false; }}; }}; }
+// ROW 2 v3 (HOOK PREVIS 3, owner 2026-12-11 "a real HUG"): the pose is DATA (hook-shots.json row 2 `hug`: the R6 joint pivots, XYZ radians, applied through the
+// same applyPoseSample as every pose): the body faces the stem, pressed to the bark (chest `chest` studs from it), BOTH arms forward round it (shoulders turned
+// forward, opened round the curve of the bark: at his scale the outermost big stem is a near-flat wall, so the hands lie flat on the bark beside his chest, the
+// lens side's one where the bark curves away), the head turned back over the shoulder to the lens (capped at hug.turnMax), Face Pack scared, feet on the leaf.
+function heroHug3(p, yawDeg, headTurn, H) { const s = samplePose('idle', 0); for (const k of ['leftShoulder', 'rightShoulder', 'leftHip', 'rightHip']) s.pivots[k] = [...H.pivots[k]];
+  s.pivots.head = [H.headTilt ?? 0, headTurn, 0]; s.root.lean = H.lean ?? 0; applyPoseSample(hero, s, {position: p.toArray(), yaw: yawDeg * D}); hero.root.updateMatrixWorld(true); }
+// ARM-TO-BARK: the signed distance (studs) from his arms (and legs, reported) to the bark: points on each limb's surface (a 3 x 7 x 3 grid on its box), each
+// measured (1) along the facet normal from outside (a point BEHIND the bark surface = negative: inside the stem) and (2) by the nearest bark hit over 26 ray
+// directions (outside points). min <= 0 = an arm inside the bark = FAIL.
+function limbBark(n) { const near = heroBox().expandByScalar(8), bark = []; stalk.stalk.traverse(m => { if (m.isMesh && m.visible && new T.Box3().setFromObject(m).intersectsBox(near)) bark.push(m); }); const out = {}, dirs = [];   // only the bark meshes near him (exact: a farther mesh cannot be nearer than 6 studs)
+  for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) for (const z of [-1, 0, 1]) if (x || y || z) dirs.push(new T.Vector3(x, y, z).normalize());
+  hero.root.traverse(m => { if (!m.isMesh || !/^(left|right)(Arm|Leg)$/.test(m.name)) return; m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox; let mn = Infinity;
+    for (let i = 0; i <= 2; i++) for (let j = 0; j <= 6; j++) for (let k = 0; k <= 2; k++) { if (i % 2 && k % 2 && j % 6) continue;
+      const q = new T.Vector3(b.min.x + (b.max.x - b.min.x) * i / 2, b.min.y + (b.max.y - b.min.y) * j / 6, b.min.z + (b.max.z - b.min.z) * k / 2).applyMatrix4(m.matrixWorld);
+      rc.set(q.clone().addScaledVector(n, 30), n.clone().negate()); rc.far = 60; const h = rc.intersectObjects(bark, false)[0]; let d = h ? h.distance - 30 : Infinity;
+      if (d > 0) for (const dv of dirs) { rc.set(q, dv); rc.far = Math.min(d, 6); const g = rc.intersectObjects(bark, false)[0]; if (g) d = Math.min(d, g.distance); }
+      mn = Math.min(mn, d); }
+    out[m.name] = +mn.toFixed(3); });
+  const arms = Math.min(out.leftArm ?? Infinity, out.rightArm ?? Infinity); return {...out, armsMin: arms, pass: arms > 0}; }
+function hpRow2h(v, ins, H) { return {title: `row 2 ${v.id}: ` + v.note, need: ['stalk', 'hero', 'meadow', 'mud', 'aerial'], f: (u = 0) => {
+  setSun(); aerial.set(1); showTownSide(0, WORM.townSide); const chk = insertCheck(ins);
+  if (!chk.pass) return {subjects: [hero.root], min: .25, kitOk: false, placement: chk, extra: {insert: chk}, focus: 20};
+  const L = insertLeaf(ins); L.visible = true; const c0 = HUG2.chest; HUG2.chest = H.chest; const S0 = insertSpot(ins); HUG2.chest = c0;
+  if (!S0) return {subjects: [hero.root], min: .25, kitOk: false, placement: {...chk, pass: false, why: 'FAIL: no standable spot on the insert leaf'}, extra: {insert: chk}, focus: 20, after: () => { L.visible = false; }};
+  const n = L.userData.n, toB = n.clone().negate(), feet = S0.feet.clone(), yawB = Math.atan2(toB.x, toB.z) / D, nAz = Math.atan2(n.x, n.z) / D;
+  if (H.back) { feet.addScaledVector(n, H.back); rc.set(feet.clone().setY(feet.y + 6), new T.Vector3(0, -1, 0)); rc.far = 20; const hh = rc.intersectObject(L, false)[0]; if (hh) feet.y = hh.point.y; }   // H.back: his feet moved out along the normal (re-seated on the blade)
+  const sideSign = Math.sign(v.th) || 1, lensAz = nAz + v.th, rel0 = ((lensAz - yawB + 540) % 360) - 180, yawH = yawB + Math.sign(rel0) * (H.open ?? 0), rel = ((lensAz - yawH + 540) % 360) - 180;   // H.open: his body half-turned toward the lens side (deg)
+  const headTurn = Math.sign(rel) * Math.min(H.turnMax, Math.max(40, Math.abs(rel) - v.yaw)); heroHug3(feet, yawH, headTurn * D, H); setFace6(hero, v.face);
+  const b = heroBox(), hb = partBox(arr(b), 'head', 'actor'), sub = [{name: 'hero', kind: 'thing', box: {min: [Math.min(feet.x - 1.2, hb.min[0]), feet.y + v.cutY, Math.min(feet.z - 1.2, hb.min[2])], max: [Math.max(feet.x + 1.2, hb.max[0]), b.max.y, Math.max(feet.z + 1.2, hb.max[2])]}}];
+  const test = kitTest(rayObjs(), [['hero', heroSamples(), isHero]]); let S = null, shot = null, tried = 0;
+  for (const dy of [0, 8, -8, 16]) { for (const de of [0, 4]) { tried++;
+    const sh = {type: 'CLOSE', subjects: ['hero'], angle: {yaw: lensAz - dy * sideSign, el: v.el + de}, framing: {fov: v.fov, fill: v.fill, part: 'all'}, move: v.move.kind === 'static' ? {kind: 'static'} : {kind: v.move.kind, k: v.move.k, dir: v.move.dir ?? 1}, dur: 1};
+    const c = solveShot(sh, sub, {aspect: camera.aspect, test, deocc: {step: .5, maxForward: .15, maxBack: .15}}); if (!S || (c.ok && !S.ok)) { S = c; shot = sh; } if (c.ok) break; } if (S.ok) break; }
+  look(S.sample(u)); fitShadow(feet, 40);
+  const groundY0 = (() => { rc.set(feet.clone().setY(feet.y - .3), new T.Vector3(0, -1, 0)); rc.far = 100; const g = rc.intersectObjects(meadow ? [meadow.group, ...(mud ? [mud.mesh] : [])] : [], true)[0]; return g ? g.point.y : 0; })();
+  const lb = limbBark(n);
+  return {subjects: [hero.root], min: .25, kitOk: S.ok, face: true, faceCal: true, ground: true, groundMin: v.groundMin, armBark: lb, placement: chk, focus: camera.position.distanceTo(feet),
+    extra: {kit: {ok: S.ok, why: S.why, slide: S.slide, fov: +camera.fov.toFixed(1), yaw: +shot.angle.yaw.toFixed(1), el: shot.angle.el, tried, lensFromNormal: v.th, lensFromHisFacing: +rel.toFixed(1)},
+      insert: {...chk, stem: ins.stem, point: ins.point, normal: ins.normal, piece: 'leaf-insert (stalk leaf geometry + material, rooted on ' + ins.stem + ')', xStuds: S0.x, feetY: +feet.y.toFixed(2), aboveGround: +(feet.y - groundY0).toFixed(2), chestToBark: +S0.barkD.toFixed(2)},
+      limbs: lb, pose: 'hug3 (hook-shots.json row 2 hug: both arms forward round the stem) + head turn ' + Math.round(headTurn) + '°', face: v.face, move: {...v.move, u: +u.toFixed(3)}},
+    after: () => { setFace6(hero, 'neutral'); L.visible = false; }}; }}; }
 // ROW 3: the lens under (or at) the Rain deck, near the stems; candidates scored: the kit's ray test + clearance + K-CLOUD ok, W1 visible, W1 SMALLEST on screen
 function hpRow3(v) { return {title: `row 3 ${v.id}: ` + v.note, need: ['stalk', 'aerial', 'town0', 'meadow', 'land'], f: (u = 0) => {
   setSun(); aerial.set(1); const TP = showTownSide(0, WORM.townSide); hero.root.visible = false;
@@ -539,12 +580,35 @@ function hpRow3g(v) { return {title: `row 3 ${v.id}: ` + v.note, need: ['stalk',
     const chk = checkMove(poseAt, kitTest(objs, [['stalk', stalkSamples().filter(p => Math.abs(p.y - y) < 260), isStalk, .3]])); look(poseAt(u)); const tg = townGate(town), townOk = tg.coverage <= .0005 || tg.screenH <= .06;
     const c = {P0, poseAt, yo, pitch, k, rS, azS, chk, town: tg, townOk, ok: chk.ok && townOk}; first = first ?? c; if (c.ok) { pick = c; break cands; } }
   const best = pick ?? first; if (!best) return {subjects: [stalk.stalk], min: .08, kcloud: true, kitOk: false, extra: {kit: {ok: false, why: 'no candidate', tried}}, focus: 400, after: () => { hero.root.visible = true; }};
+  let gaps = null, gapGate = null; if (v.gap) { gaps = resolveGaps(v, best.poseAt(0)); const secs = openGaps(v, gaps); const bad = gaps.filter(g => !g.c || !g.clearOfCollar);
+    gapGate = {decks: gaps.length, pass: !bad.length, ...(bad.length ? {why: 'FAIL: ' + bad.map(g => g.deck + ' ' + (g.why ?? 'hole reaches the stalk collar')).join('; ')} : {}), ...(secs ? {reintegrateSeconds: secs} : {})}; }
   look(best.poseAt(u)); fitShadow(new T.Vector3(0, 300, 0), 1800);
-  return {subjects: [stalk.stalk], min: .08, kcloud: true, kitOk: best.ok, townAway: town, nearStalk: v.nearR, drop: true, cshadow: true, focus: 400,
+  return {subjects: [stalk.stalk], min: .08, kcloud: true, kitOk: best.ok, townAway: town, nearStalk: v.nearR, drop: true, cshadow: true, focus: 400, groundF: v.groundF ?? null, gapGate, gapHole: (() => { const g = gaps?.find(x => x.c); return g ? {y: g.world[1], c: [g.world[0], g.world[2]], r: g.r * (1 - (v.gap.soft ?? .3))} : null; })(),
     extra: {kit: {ok: best.chk.ok, picked: !!pick, lookAz: +(townAz + 180 + best.yo).toFixed(1), townAz: +townAz.toFixed(1), yawFromAway: best.yo, standOffWidths: best.k, pitch: best.pitch, fov: v.fov, sx: v.sx, tried, check: best.chk},
       at: v.at, camY: +camera.position.y.toFixed(1), camR: +Math.hypot(camera.position.x, camera.position.z).toFixed(1), stemR: +best.rS.toFixed(1), town: TP,
-      townDist: +camera.position.clone().setY(0).distanceTo(tc.clone().setY(0)).toFixed(1), decks: Object.fromEntries(stalk.tiers.map(t => [t.name.replace('tier-', ''), [+deckBase(t).toFixed(0), +deckTop(t).toFixed(0)]])), move: {...v.move, u: +u.toFixed(3)}},
+      townDist: +camera.position.clone().setY(0).distanceTo(tc.clone().setY(0)).toFixed(1), decks: Object.fromEntries(stalk.tiers.map(t => [t.name.replace('tier-', ''), [+deckBase(t).toFixed(0), +deckTop(t).toFixed(0)]])), move: {...v.move, u: +u.toFixed(3)}, ...(gaps ? {gaps, gapSpec: v.gap} : {})},
     after: () => { hero.root.visible = true; }}; }}; }
+// ROW 3 v3 GAP (HOOK PREVIS 3, owner 2026-12-11 "a big GAP in the deck below / ahead of the camera, so you look down at GREEN fields far below"): LOCAL DECK
+// COVERAGE as data (hook-shots.json row 3 variant `gap` = {aim: [x, y] NDC, cone (deg), decks, soft, rim}): resolved ONCE per variant from its base pose (u = 0):
+// the ray through the screen point `aim` meets each listed deck's middle height there; that deck's coverage gets a hole of radius tan(cone) × the ray length (one
+// cone = one shaft of clear air down to the ground), fixed in the world for the whole move (stateless in u). The hole must stay outside the stalk collar (else
+// FAIL). The decks' cloud-shadow sheets are re-integrated from the same density (so no shadow without its cloud). Closed again after the frame.
+const GAPS = {cache: {}, open: null};
+function deckOf(name) { return stalk.tiers.find(t => t.name === 'tier-' + name); }
+function proxyOf(tg) { return tg.children.find(c => /^cloudshadow/.test(c.name)) ?? null; }
+function reproxy(tg) { const px = proxyOf(tg); if (!px) return null; const t0 = performance.now(), M = deckOpacityMap(tg.userData.vol, {slant: 1 / Math.max(.2, SUN.dir.y), steps: 32}), d = px.material.alphaMap.image.data;
+  for (let k = 0; k < M.alpha.length; k++) { const v = Math.round(255 * M.alpha[k]); d[k * 4] = d[k * 4 + 1] = d[k * 4 + 2] = v; } px.material.alphaMap.needsUpdate = true; return +((performance.now() - t0) / 1000).toFixed(1); }
+function resolveGaps(v, pose) { if (GAPS.cache[v.id]) return GAPS.cache[v.id]; look(pose); const G = v.gap, r = new T.Raycaster(); r.setFromCamera(new T.Vector2(...G.aim), camera); const o = r.ray.origin, d = r.ray.direction, out = [];
+  for (const name of G.decks) { const tg = deckOf(name), m = tg.children.find(c => /^cloudvol-/.test(c.name)), P = tg.userData.vol, ym = (deckBase(tg) + deckTop(tg)) / 2, t = (ym - o.y) / d.y;
+    if (!(t > 0)) { out.push({deck: name, why: 'FAIL: the aim ray does not reach this deck'}); continue; } const w = o.clone().addScaledVector(d, t); m.updateMatrixWorld(true);
+    const l = w.clone().applyMatrix4(m.matrixWorld.clone().invert()), sc = new T.Vector3().setFromMatrixScale(m.matrixWorld).x, Rc = Math.tan(G.cone * D) * t / sc, collar = P.rIn * CLOUDDECK.collar.k, rr = Math.hypot(l.x, l.z);
+    const Rmax = (rr - collar * 1.15) / (1 + (G.rim ?? 0)), R = Math.min(Rc, Rmax);   // the hole never reaches the stalk collar: clamped there (reported), never cut into it
+    out.push({deck: name, c: [+l.x.toFixed(1), +l.z.toFixed(1)], r: +R.toFixed(1), cone: +Rc.toFixed(1), clamped: R < Rc, world: w.toArray().map(x => +x.toFixed(0)), rayLen: +t.toFixed(0), axisDist: +rr.toFixed(0), collarR: +collar.toFixed(0), clearOfCollar: R > 0 && rr - R * (1 + (G.rim ?? 0)) > collar}); }
+  GAPS.cache[v.id] = out; return out; }
+function openGaps(v, gaps) { const key = v.id; if (GAPS.open === key) return null; closeGaps(); const secs = {};
+  for (const g of gaps) { if (!g.c) continue; const tg = deckOf(g.deck), m = tg.children.find(c => /^cloudvol-/.test(c.name)); setDeckGap(m, tg.userData.vol, {c: g.c, r: g.r, soft: v.gap.soft, rim: v.gap.rim}); secs[g.deck] = reproxy(tg); }
+  GAPS.open = key; return secs; }
+function closeGaps() { if (!GAPS.open) return; for (const tg of stalk.tiers) { if (!tg.userData.vol.gap) continue; const m = tg.children.find(c => /^cloudvol-/.test(c.name)); setDeckGap(m, tg.userData.vol, null); reproxy(tg); } GAPS.open = null; }
 // TOWN AWAY (row 3 v2): W1 out of frame (coverage 0), or a speck at the edge (its projected box height <= .06)
 function townAway(prop) { const g = townGate(prop), out = g.coverage <= .0005; return {coverage: g.coverage, screenH: g.screenH, out, maxH: .06, pass: out || g.screenH <= .06}; }
 // CLOUD SHADOW (row 3 v2, "the decks read as floating"): the ground pixels (meadow / far land) that the deck shadows darken by >= 4 % (the same frame rendered with
@@ -579,13 +643,23 @@ function nearStalk(R, w, h, focus) { NEARW.userData.sh && (NEARW.userData.sh.uni
   return {R, share: +(n / (MW * MH)).toFixed(3), rmsOn: +on.toFixed(4), rmsOff: +off.toFixed(4), ratio: +ratio.toFixed(3), wholeRatio: +(all(Lon) / (all(Loff) || 1)).toFixed(3), need: '>= .85', pass: ratio >= .85}; }
 // DROP: the ground far below reads THROUGH the decks: ground pixels (meadow / mud / fields / town / far hills) whose luma barely changes when the decks are drawn
 // (|dL| < .05: no cloud in front of them) cover >= 5 % of the frame, and the lens is >= 300 studs above that ground
-function dropGate(w, h, focus, Lwith) { const grounds = new Set(); for (const o of [meadow?.group, mud?.mesh, horizon?.mesh, farland?.group, towns[0]?.prop]) o?.traverse(m => m.isMesh && grounds.add(m));
+function dropGate(w, h, focus, Lwith, RGBwith = null) { const grounds = new Set(); for (const o of [meadow?.group, mud?.mesh, horizon?.mesh, farland?.group, towns[0]?.prop]) o?.traverse(m => m.isMesh && grounds.add(m));
   const saved = []; scene.traverse(o => { if (!o.isMesh) return; saved.push([o, o.material, o.visible]); if (/cloudvol|^cloudshadow|mist|fog/.test(o.name)) { o.visible = false; return; }   /* the caster-only cloud-shadow sheets are not occluders */ o.material = grounds.has(o) ? WHITE : BLACK; });
   const bg = scene.background, env = scene.environment; scene.background = null; scene.environment = null; renderer.setRenderTarget(mrt); renderer.setClearColor('#000', 1); renderer.clear(); renderer.render(scene, camera);
   renderer.readRenderTargetPixels(mrt, 0, 0, MW, MH, px); renderer.setRenderTarget(null); for (const [o, m, vv] of saved) { o.material = m; o.visible = vv; } scene.background = bg; scene.environment = env; const gm = px.slice();
   const V = vols(); V.forEach(o => { o.visible = false; }); post.render(scene, camera, {w, h, exposure: EXPO, dofK: 0, focus, bloom: .5, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true}); const Lno = lumaFrame(MW, MH); V.forEach(o => { o.visible = true; });
-  let g = 0, clear = 0; for (let y = 0; y < MH; y++) { const yi = MH - 1 - y; for (let x = 0; x < MW; x++) if (gm[(yi * MW + x) * 4] > 127) { g++; if (Math.abs(Lwith[y * MW + x] - Lno[y * MW + x]) < 12.75) clear++; } }
-  const s = clear / (MW * MH); return {groundShare: +(g / (MW * MH)).toFixed(3), throughGaps: +s.toFixed(3), lensAboveGround: +camera.position.y.toFixed(1), min: .05, pass: s >= .05 && camera.position.y >= 300}; }
+  let g = 0, clear = 0; const cm = []; for (let y = 0; y < MH; y++) { const yi = MH - 1 - y; for (let x = 0; x < MW; x++) if (gm[(yi * MW + x) * 4] > 127) { g++; if (Math.abs(Lwith[y * MW + x] - Lno[y * MW + x]) < 12.75) { clear++; cm.push(y * MW + x); } } }
+  const s = clear / (MW * MH); return {groundShare: +(g / (MW * MH)).toFixed(3), throughGaps: +s.toFixed(3), lensAboveGround: +camera.position.y.toFixed(1), min: .05, pass: s >= .05 && camera.position.y >= 300, ...(RGBwith ? {colour: groundColour(RGBwith, cm), idx: cm} : {})}; }
+// HOOK PREVIS 3 GROUND COLOUR (row 3): the colourfulness F (lookmetrics' Hasler-Süsstrunk formula, 0-255 channels) of the final frame's pixels where the ground is
+// seen THROUGH the decks (the drop gate's clear-ground mask: ground drawn, no cloud in front); the near ground below must keep its colour, haze only far away
+// (PREVIS 3) `hole` = {y, c: [x, z], r} (world): only the pixels whose view ray crosses height y inside that circle (the top gapped deck's open core) count
+function inHole(idx, hole) { if (!hole) return idx; const o = camera.position, v = new T.Vector3(), out = [];
+  for (const i of idx) { const x = i % MW, y = Math.floor(i / MW); v.set((x + .5) / MW * 2 - 1, 1 - (y + .5) / MH * 2, .5).unproject(camera).sub(o); if (v.y >= 0) continue; const t = (hole.y - o.y) / v.y;
+    if (Math.hypot(o.x + v.x * t - hole.c[0], o.z + v.z * t - hole.c[1]) < hole.r) out.push(i); } return out; }
+function groundColour(RGB, idx) { if (idx.length < 50) return {pixels: idx.length, F: 0, pass: false, why: 'FAIL: < 50 ground pixels seen through the decks'}; let mr = 0, my = 0; const rg = [], yb = [];
+  for (const i of idx) { const r = RGB[i * 4], g = RGB[i * 4 + 1], b = RGB[i * 4 + 2], a = r - g, c = .5 * (r + g) - b; rg.push(a); yb.push(c); mr += a; my += c; } mr /= idx.length; my /= idx.length;
+  const sd = (v, m) => Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / v.length), F = Math.hypot(sd(rg, mr), sd(yb, my)) + .3 * Math.hypot(mr, my);
+  let G = 0; for (const i of idx) G += RGB[i * 4 + 1]; return {pixels: idx.length, F: +F.toFixed(1), meanRG: +mr.toFixed(1), meanYB: +my.toFixed(1), meanG: +(G / idx.length).toFixed(1)}; }
 // FACE: the face decal faces the lens (<= 75° off) and >= 90 % unoccluded, inside the frame
 // the decal's lowest rows sit in the neck seam inside his own torso top at EVERY angle (measured R2a dev: .848 with, .986 without the torso), so his torso is not
 // counted as an occluder; his arms, legs, the leaf, the stems and the world are (raw = with the torso, reported)
@@ -621,7 +695,7 @@ const HS = HP ? await fetchJson('stories/last-floor/hook-shots.json') : null, HP
 if (HP) { for (const k of Object.keys(TILES)) delete TILES[k];
   if (HS.faceGate && (Q.get('rows') ?? '1,2,3').split(',').map(Number).includes(2)) { const r2 = HS.rows.find(r => r.row === 2); TILES[HS.faceGate.ref.tile] = hpFaceRef(HS.faceGate, r2.insert); HPV[HS.faceGate.ref.tile] = {row: 0, syncU: 0}; }   // FREF first (the live reference)
   for (const row of HS.rows) if ((Q.get('rows') ?? '1,2,3').split(',').map(Number).includes(row.row)) for (const v of row.variants) { HPV[v.id] = {row: row.row, syncU: row.syncU};
-    TILES[v.id] = row.row === 1 ? hpRow1(v) : row.row === 2 ? (v.insert ? hpRow2i(v, row.insert) : hpRow2(v)) : v.at ? hpRow3g(v) : hpRow3(v); } }
+    TILES[v.id] = row.row === 1 ? hpRow1(v) : row.row === 2 ? (v.hug3 ? hpRow2h(v, row.insert, {...row.hug, ...(v.hug ?? {}), pivots: {...row.hug.pivots, ...(v.hug?.pivots ?? {})}}) : v.insert ? hpRow2i(v, row.insert) : hpRow2(v)) : v.at ? hpRow3g(v) : hpRow3(v); } }
 // ROW-1 hero gate: the hero's on-screen height (his visible mask rows, clipped to the frame) >= 1/6, >= 90 % unoccluded, his head (face) inside the frame
 function heroGate() { const v = visibility([hero.root], 0); maskCount([hero.root], false); let y0 = MH, y1 = -1; for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) if (lastMask[(y * MW + x) * 4] > 127) { y0 = Math.min(y0, y); y1 = Math.max(y1, y); break; }
   const hh = y1 >= y0 ? (y1 - y0 + 1) / MH : 0, hb = partBox(arr(heroBox()), 'head', 'actor'); let headIn = true; for (const x of [hb.min[0], hb.max[0]]) for (const y of [hb.min[1], hb.max[1]]) for (const z of [hb.min[2], hb.max[2]]) { const q = new T.Vector3(x, y, z).project(camera); if (Math.abs(q.x) > 1 || Math.abs(q.y) > 1 || q.z >= 1) headIn = false; }
@@ -659,6 +733,7 @@ const vols = () => { const v = []; scene.traverse(o => { if (o.isMesh && /^cloud
 function cloudPrepass(w, h) { if (!stalk?.volClouds) { stalk?.updateClouds?.(camera, SUN.dir); return; } const V = vols(); V.forEach(o => { o.visible = false; }); const rt = depthOf(w, h), bg = scene.background; scene.background = null;
   renderer.setRenderTarget(rt); renderer.clear(); renderer.render(scene, camera); renderer.setRenderTarget(null); scene.background = bg; V.forEach(o => { o.visible = true; });
   stalk.updateClouds(camera, SUN.dir, {...cloudLight(), depth: rt.depthTexture, w, h}); if (aerial && stalk.deckClouds) { const a = aerial.uniforms(); V.forEach(o => setDeckAerial(o, a)); } }
+function rgbFrame(w, h) { const c = renderer.domElement, g = document.createElement('canvas'); g.width = w; g.height = h; const x = g.getContext('2d'); x.drawImage(c, 0, 0, w, h); return x.getImageData(0, 0, w, h).data.slice(); }
 function lumaFrame(w, h) { const c = renderer.domElement, g = document.createElement('canvas'); g.width = w; g.height = h; const x = g.getContext('2d'); x.drawImage(c, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data, L = new Float32Array(w * h); for (let i = 0; i < w * h; i++) L[i] = .2126 * d[i * 4] + .7152 * d[i * 4 + 1] + .0722 * d[i * 4 + 2]; return L; }
 // K-CLOUD: the camera ≥ 2 studs outside every tier's cloud envelope (the same pure field the shader draws), and no white-out (≤ 30 % of the frame near-white)
 function kcloud() { if (!stalk?.volClouds) return {pass: true, note: 'not the volume preset'}; let min = 6; stalk.tiers.forEach(tg => { const m = tg.children[0]; m.updateMatrixWorld(true); const p = camera.position.clone().applyMatrix4(m.matrixWorld.clone().invert()); min = Math.min(min, cloudClearance(p.toArray(), tg.userData.vol)); });
@@ -688,16 +763,20 @@ function render(id, w, h, u = HPV[id]?.syncU) {
   if (r.worm) { const hz = hzw; if (r.hazeGate) gate.haze = hz; else r.extra.hazeOff = {...hz, pass: undefined, note: 'haze OFF tile: the same on / off measure, shown for comparison (not a gate on the proof tile)'}; }
   gate.white = whiteout(); if (r.ladder) { const hg = {...hazeGate(stalkOnly), withDecks: (({top, bottom}) => ({top, bottom}))(hazeGate())}; if (r.hazeGate) gate.haze = hg; else r.extra.hazeOff = {...hg, note: 'haze OFF: the same measure, shown for comparison (not a gate on the proof tile)'}; }
   const png = renderer.domElement.toDataURL('image/png');
-  if (HP) { const Lwith = lumaFrame(MW, MH);   // HOOK PREVIS gates: measured after the frame is saved (they render their own masks / on-off frames)
+  if (HP) { const Lwith = lumaFrame(MW, MH), RGBwith = rgbFrame(MW, MH);   // HOOK PREVIS gates: measured after the frame is saved (they render their own masks / on-off frames)
     if (r.faceRef) { const fr = faceGate(0), FG = HS.faceGate; FREF.live = fr; gate.faceRef = {...fr, pass: fr.offLensDeg <= 20 && fr.coverage > .002, spread: faceRefSpread(), margin: FG.margin, line: +(fr.unoccluded - FG.margin).toFixed(3)};
       if (FG.reference?.unoccluded != null) { const dv = +Math.abs(fr.unoccluded - FG.reference.unoccluded).toFixed(3); gate.faceRef.stored = FG.reference.unoccluded; gate.faceRef.drift = dv; gate.faceRef.line = +(FG.reference.unoccluded - FG.margin).toFixed(3); if (dv > FG.drift) { gate.faceRef.pass = false; gate.faceRef.why = `FAIL: live reference ${fr.unoccluded} vs stored ${FG.reference.unoccluded} (> ${FG.drift})`; } } }
     if (r.face) { gate.face = r.faceCal ? faceGateCal() : faceGate(); gate.hero = heroGate(); gate.hero.pass = gate.hero.headInFrame && gate.hero.unoccluded >= .9; gate.lens = {camY: +camera.position.y.toFixed(2), pass: true}; }
     if (r.townTiny) gate.townTiny = townTiny(r.townTiny);
     if (r.townAway) gate.townTiny = townAway(r.townAway);
-    if (r.ground) gate.groundBelow = groundBelow();
+    if (r.ground) { gate.groundBelow = groundBelow(); if (r.groundMin != null) { gate.groundBelow.min = r.groundMin; gate.groundBelow.pass = gate.groundBelow.lowerThird >= r.groundMin; } }
+    if (r.armBark) gate.armBark = r.armBark;
+    if (r.gapGate) gate.gap = r.gapGate;
     if (r.cshadow) gate.cloudShadow = cloudShadowGate(w, h, r.focus ?? 50);
     if (r.nearStalk) gate.nearStalk = nearStalk(r.nearStalk, w, h, r.focus ?? 50);
-    if (r.drop) gate.drop = dropGate(w, h, r.focus ?? 50, Lwith); }
+    if (r.drop) { gate.drop = dropGate(w, h, r.focus ?? 50, Lwith, r.groundF ? RGBwith : null); if (r.groundF) { const all = gate.drop.idx.length, idx = inHole(gate.drop.idx, r.gapHole), c = groundColour(RGBwith, idx); c.allClearGround = all; c.region = r.gapHole ? 'through the gap (rays inside the top hole\'s open core)' : 'all clear ground'; delete gate.drop.colour; delete gate.drop.idx;
+      aerial.set(0); cloudPrepass(w, h); post.render(scene, camera, {w, h, exposure: EXPO, dofK: 0, focus: r.focus ?? 50, bloom: .5, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true}); const c0 = groundColour(rgbFrame(MW, MH), idx); aerial.set(1);   // the same pixels with the haze OFF (reported: how much colour the haze keeps)
+      gate.groundColour = {...c, hazeOffF: c0.F, kept: c0.F > 0 ? +(c.F / c0.F).toFixed(2) : null, min: r.groundF, pass: c.pass !== false && c.F >= r.groundF}; } } }
   r.after?.();
   gate.pass = Object.entries(gate).every(([k, g]) => k === 'pass' || g.pass !== false);
   return {id, title: t.title, png, gate, extra: r.extra, cam: camera.position.toArray().map(v => +v.toFixed(1)), fov: +camera.fov.toFixed(1), u: u ?? null};

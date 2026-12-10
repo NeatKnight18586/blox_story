@@ -29,7 +29,7 @@ V1 = {'luma': (.38, .62), 'rms_contrast': (.17, .26), 'colourfulness': (28, 60)}
 def from_log(path):   # a run cut off by the job timeout writes no raw JSON: rebuild it from the driver's log lines (the gate objects are whole; extras may be cut)
     import re; raw = {'tiles': [], 'strips': [], 'pages': [], 'fromLog': path}; dec = json.JSONDecoder()
     for ln in open(path):
-        m = re.match(r'^(R\d\w) gate (PASS|FAIL) (.*)', ln)
+        m = re.match(r'^(R\d\w|FREF) gate (PASS|FAIL) (.*)', ln)
         if m:
             s = m.group(3); g, j = dec.raw_decode(s, s.index('"gate":') + 7); t = {'id': m.group(1), 'gate': g}
             try: t['extra'] = dec.raw_decode(s, s.index('"extra":', j) + 8)[0]
@@ -101,6 +101,19 @@ for row in HS['rows']:
     if size == prev: why.append('same size %s as the previous row' % size)
     OUT['rows'].append({'row': row['row'], 'type': row['type'], 'size': size, 'sync': row['sync'], 'vo': row['vo'], 'passing': ok, 'pass': not why, 'why': why}); prev = size
     lines.append('%s ROW %d %s (%s) passing: %s %s' % ('PASS' if not why else 'FAIL', row['row'], row['type'], size, ','.join(ok) or '-', '; '.join(why)))
+# PREVIS 3: the FACE REFERENCE tile (hook-shots.json faceGate): the calibration of the row-2 face gate; a failed / missing reference fails row 2 (the gate stays ON)
+FG = HS.get('faceGate'); FREF = None
+if FG:
+    fid = FG['ref']['tile']; t = TILE.get(fid, {}); f = png(fid); g = t.get('gate') or {}; fails = [k for k, x in g.items() if isinstance(x, dict) and x.get('pass') is False]
+    if not t or not f: fails.append('not rendered')
+    fr = g.get('faceRef') or {}
+    FREF = {'id': fid, 'file': f, 'gate': g, 'extra': t.get('extra'), 'cam': t.get('cam'), 'fov': t.get('fov'), 'look': look(f) if f else None, 'reference': fr.get('stored', fr.get('unoccluded')), 'live': fr.get('unoccluded'),
+            'margin': FG['margin'], 'line': fr.get('line'), 'spread': fr.get('spread'), 'stored': FG.get('reference'), 'pass': not fails, 'fails': fails}
+    OUT['faceRef'] = FREF
+    lines.insert(0, '%s %s face reference: unoccluded %s (with torso %s), off-lens %s deg, spread %s-%s; margin %s -> row-2 pass line %s%s' % ('PASS' if FREF['pass'] else 'FAIL', fid, fr.get('unoccluded'), fr.get('unoccludedWithTorso'), fr.get('offLensDeg'),
+                 (fr.get('spread') or {}).get('min'), (fr.get('spread') or {}).get('max'), FG['margin'], fr.get('line'), ('' if FREF['pass'] else ' ; ' + '; '.join(fails))))
+    for R in OUT['rows']:
+        if R['row'] == 2 and not FREF['pass']: R['why'].append('face reference %s failed' % fid); R['pass'] = False
 OUT['ok'] = all(r['pass'] for r in OUT['rows']); lines.append('rows passing %d / %d; ok %s' % (sum(r['pass'] for r in OUT['rows']), len(OUT['rows']), OUT['ok']))
 OUT['run'] = A.run; OUT['shards'] = RAW.get('shards')
 json.dump(OUT, open(os.path.join(A.out, 'hook-previs%s.json' % SUF), 'w'), indent=1); open(os.path.join(A.out, 'hookprevis%s.txt' % SUF), 'w').write('\n'.join(lines) + '\n')
@@ -120,6 +133,10 @@ def num(r):
     if 'vis' in g: s.append('cov %.2f un %.2f' % (g['vis']['coverage'], g['vis']['unoccluded']))
     if 'hero' in g: s.append('hero H %.2f' % g['hero']['screenH'])
     if 'face' in g: s.append('face %s off %s un %s/%s' % ('ok' if g['face'].get('pass') else 'NO', g['face'].get('offLensDeg'), g['face'].get('unoccluded'), g['face'].get('unoccludedWithTorso')))
+    if 'face' in g and g['face'].get('line') is not None: s[-1] = 'face %s un %s >= %s (ref %s-%s) off %s' % ('ok' if g['face'].get('pass') else 'NO', g['face'].get('unoccluded'), g['face'].get('line'), g['face'].get('reference'), g['face'].get('margin'), g['face'].get('offLensDeg'))
+    if 'armBark' in g: s.append('arm-bark min %s %s' % (g['armBark'].get('armsMin'), 'ok' if g['armBark'].get('pass') else 'NO'))
+    if 'groundColour' in g: s.append('ground F %s (>= %s) %s' % (g['groundColour'].get('F'), g['groundColour'].get('min'), 'ok' if g['groundColour'].get('pass') else 'NO'))
+    if 'gap' in g: s.append('gap %s decks %s' % (g['gap'].get('decks'), 'ok' if g['gap'].get('pass') else 'NO'))
     if 'placement' in g: s.append('stem %s %s' % (g['placement'].get('got'), 'ok' if g['placement'].get('pass') else 'NO (plan ' + str(g['placement'].get('want')) + ')'))
     if 'groundBelow' in g: s.append('ground low3 %s' % g['groundBelow'].get('lowerThird'))
     if 'cloudShadow' in g: s.append('cloud shadow %s' % g['cloudShadow'].get('shadowShare'))
@@ -152,4 +169,11 @@ for bi, row in enumerate(HS['rows']):
             if L: d.text((x + k * SW + 2, y0 + 36 + SH), 'L%.2f C%.2f F%.0f' % (L['luma'], L['rms_contrast'], L['colourfulness']), fill=(210, 210, 210), font=FS)
         x += 3 * SW + 4
         if x + 3 * SW > 1600: x = 8 + 3 * (VW + 5) + 6; y0 += SH + 30   # wrap the strips to a second line under the first
+if FREF:   # the face reference tile: in row 2's band, right of the strips
+    bi = [r['row'] for r in HS['rows']].index(2); y0 = 34 + bi * BH; x = 1600 - VW - 8
+    put(FREF['file'], x, y0 + 20, VW, VH, FREF['id'] + ' face ref', (40, 200, 90) if FREF['pass'] else (220, 50, 40)); fr = FREF['gate'].get('faceRef') or {}; L = FREF.get('look')
+    for i, l in enumerate(['FACE REFERENCE (frontal CU)', 'unoccluded %s (stored %s)' % (fr.get('unoccluded'), (FREF.get('stored') or {}).get('unoccluded') if FREF.get('stored') else '-'),
+                           'off-lens %s  cov %s' % (fr.get('offLensDeg'), fr.get('coverage')), 'spread %s-%s' % ((fr.get('spread') or {}).get('min'), (fr.get('spread') or {}).get('max')),
+                           'margin %s -> line %s' % (FREF['margin'], fr.get('line'))] + (['L%.2f C%.2f F%.0f' % (L['luma'], L['rms_contrast'], L['colourfulness'])] if L else [])):
+        d.text((x + 2, y0 + 22 + VH + i * 11), l, fill=(210, 210, 210), font=FS)
 S.save(os.path.join(A.out, 'hook-previs%s.png' % SUF)); print('\n'.join(lines)); print('sheet', S.size)
