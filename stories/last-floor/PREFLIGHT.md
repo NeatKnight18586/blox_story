@@ -151,3 +151,10 @@ After the hook: store6 port decision + C-NEW (Opus), then the approved NEW KITs,
 - Row-1 ladder wide rebuilt with the FIVE SCALE RULES: (1) never show the stalk's top; (2) aerial perspective/haze with distance and height; (3) a real far horizon of hills/fields in haze, no baseplate edge; (4) tiers = wide thin layers far beyond the stalk with clear sky between; (5) a low camera looking up + a longer lens. PICTURE_LOCK row 1 + the ladder-wide header updated.
 
 - HOOK-WORLD-2 build (2026-12-10): the five rules as opt-ins — (1) shot kit `framing.lookUp` (fixed lens, no 80° widening; gate `top`: the stalk touches the top edge, tip + top deck above the frame); (2) `engine/aerial.js` preset `lastfloor` (one haze model, colours measured from the one HDRI; gate `haze`: top-third RMS < bottom-third on the stalk, decks not drawn for the measure, the with-decks number reported too); (3) `parts/horizon.js` hill ring 3.6–17 k studs under the same haze; (4) `clouds: 'decks'` (wide thin broken decks, back reach away from the ladder-wide side, stalk collar); (5) the ladder wide at fov 35 / 42 / 50, hero .3 of the frame height at x −.5, stalk ~1/3 width. Town W1 `placeTown({side})` 75–135° to screen-right; wet mud `ROOTS_WET`; bigger grass clumps beside the lens → hero sight line (a short lawn on it). Sheet `review/last-floor/hookworld2-sheet.png`.
+
+## HOOK-WORLD-2 DECISIONS (Mark, 2026-12-10)
+- None of H1–H3 picked: all were a LEVEL camera with the stalk far away, so haze made it a distant ghost and the decks read edge-on as paper strips.
+- ROW 1 = a true worm's-eye view: a low camera at the grass near the base, a steep tilt up; the stalk close and converging upward; the decks seen from below as broken ceilings with sky gaps; the near stalk solid like H4 (no haze); haze ONLY with height/distance; a clearer-sky HDRI so its own clouds don't compete.
+- ROW 3 = the high view across from Rain-tier height (the owner's reference mood): the landscape + village tiny and hazy far below. Replaces the under-the-Mist rise (H5 was white mush).
+- The feet-CU test (W8/H6) is dropped: no picture-lock row needs it.
+

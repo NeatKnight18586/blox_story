@@ -26,9 +26,9 @@ Rules for every row (NEXT.md + LESSONS):
 ## Rows
 | # | Script line | MUST SEE | SYNC | Shot |
 |---|---|---|---|---|
-| 1 | In this town, how high you climb is who you are. | THE LADDER WIDE v2: a low camera looking up past the hero (big, lower foreground, looking up) at the colossal stalk climbing out of the top of the frame through wide hazy cloud layers; the W1 village small at its base; a far hazy horizon | climb | DRONE WIDE |
+| 1 | In this town, how high you climb is who you are. | WORM'S-EYE LADDER WIDE (v3): camera low at the grass near the stalk base, tilted steeply UP past the hero (big, lower foreground, looking up, face side readable); the stalk close, wide at the bottom and narrowing as it climbs out of the top of the frame; the cloud tiers overhead seen from BELOW as broken ceilings with sky gaps; the near stalk solid (no haze), haze only high up; W1 village small at the base | climb | DRONE WIDE |
 | 2 | I've never made it past the first leaf. | the hero hugging the stalk on the first leaf, barely off the ground, eyes squeezed shut | first leaf | CLOSE-UP |
-| 3 | Our beanstalk goes up through five clouds. | slow rise up the stalk punching through the cloud tiers one after another (motion = rise) | five clouds | DRONE WIDE |
+| 3 | Our beanstalk goes up through five clouds. | HIGH VIEW ACROSS (v3, the owner's reference mood): the camera has risen to Rain-tier height beside the stalk and looks across/slightly down; the stalk massive in the foreground, the cloud decks around it, the landscape and the W1 village tiny and hazy far below (aerial perspective) | five clouds | DRONE WIDE |
 | 4 | On your thirteenth birthday, you climb it. Once. In front of everyone. | a birthday kid at the stalk's base with balloons, the whole town in a ring watching | everyone | GROUP |
 | 5 | Wherever you stop, that's you. For life. | a kid's hand stops on a leaf; a scarf in that cloud's colour is tied round the wrist | stop | DETAIL |
 | 6 | Mist kids live in shacks on the leaves. | the Mist tier: leaf-top shacks in grey mist, kids on rope bridges; one Mist kid in the foreground | shacks | DRONE WIDE |
