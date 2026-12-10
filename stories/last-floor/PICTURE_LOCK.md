@@ -6,7 +6,7 @@ Rules for every row (NEXT.md + LESSONS):
 - Never the same shot type twice in a row (checked below). Wide → close for emotion, close → wide for reveals.
 - Spectacle DRONE WIDEs (stalk, clouds, giant) keep a readable FOREGROUND ANCHOR: the hero (red bear beanie) or the row's named kid near the camera. Story beats: characters ≥ 1/6 of frame height.
 - Gates: subject ≥ 25 % of the frame (≥ 8 % on epic wides), ≥ 90 % unoccluded, camera ≥ 2 studs from geometry, no black/empty frames, V1 bands. Cameras come from the shot kit (group framing + deoccluder), never hand-typed.
-- **THE LADDER WIDE:** rows 1, 44 and 50 are one vertical DRONE WIDE composition (whole stalk from the Roots to the Last Floor, all five cloud tiers readable, the Creator Store town at the base). Row 1 introduces the rule; row 44 is the same frame with the town climbing DOWN; row 50 is the bookend, with the stalk straight and the giant's calm silhouette holding it.
+- **THE LADDER WIDE (v2, owner 2026-12-10: the five scale rules):** rows 1, 44 and 50 share one composition: a LOW camera behind/beside the hero, looking UP, longer lens (no 80° wide clamp); the stalk climbs OUT OF THE TOP of the frame (its top is NEVER shown); the cloud tiers read as wide, thin layers stretching far beyond the stalk, with clear sky between them, each higher one smaller, paler and hazier (aerial perspective); a real horizon of distant hills/fields fading into haze; the Roots town (W1 farm village) ringing the stalk BESIDE it, small. Row 1 introduces the rule; row 44 is the same frame with the town climbing DOWN; row 50 is the bookend (the camera rises up the straight stalk to the giant's calm silhouette).
 - Season 1: no text/labels on people or objects. Birthday photos, banners and scarves carry no writing; the tiers are read from colour and place only (Mist grey, Rain blue-grey, White, Gold, Roots brown).
 - GIANT CAMERA RULE (owner, 2026-12-10): never film the giant from behind; at most a side profile.
 - Family-safe: being "thrown down" is always shown as gentle (an open palm, a soft drop into hay). Nobody falls.
@@ -26,7 +26,7 @@ Rules for every row (NEXT.md + LESSONS):
 ## Rows
 | # | Script line | MUST SEE | SYNC | Shot |
 |---|---|---|---|---|
-| 1 | In this town, how high you climb is who you are. | THE LADDER WIDE: the whole beanstalk, five cloud tiers ringing it, the town at the Roots; the hero big in the lower foreground looking up | climb | DRONE WIDE |
+| 1 | In this town, how high you climb is who you are. | THE LADDER WIDE v2: a low camera looking up past the hero (big, lower foreground, looking up) at the colossal stalk climbing out of the top of the frame through wide hazy cloud layers; the W1 village small at its base; a far hazy horizon | climb | DRONE WIDE |
 | 2 | I've never made it past the first leaf. | the hero hugging the stalk on the first leaf, barely off the ground, eyes squeezed shut | first leaf | CLOSE-UP |
 | 3 | Our beanstalk goes up through five clouds. | slow rise up the stalk punching through the cloud tiers one after another (motion = rise) | five clouds | DRONE WIDE |
 | 4 | On your thirteenth birthday, you climb it. Once. In front of everyone. | a birthday kid at the stalk's base with balloons, the whole town in a ring watching | everyone | GROUP |

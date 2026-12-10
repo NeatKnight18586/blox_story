@@ -145,3 +145,8 @@ After the hook: store6 port decision + C-NEW (Opus), then the approved NEW KITs,
 - ROW 31 WITHOUT A WATER KIT: Crest's pool is a solid tub/basin that tips and SLIDES OFF the tilting Gold cloud whole, with floaties and a towel flying (props only); no water sheet. The line "Crest's pool slid off" stays true.
 - ROW 48 SMILE: approved as an EXPRESSION only (face-bone pose on the locked face A); the design doesn't change.
 - VOICE: Mark records at a natural pace (the 133 s placeholder includes 50 × ¼-second row gaps; 397 words read naturally ≈ 2:00). Trim only if the real recording runs over 2:05.
+
+## HOOK-WORLD DECISIONS (Mark, 2026-12-10)
+- Roots town = **W1 farm village** (asset 89668928964280), re-placed so the houses ring the stalk BESIDE it, not in front of the base.
+- Row-1 ladder wide rebuilt with the FIVE SCALE RULES: (1) never show the stalk's top; (2) aerial perspective/haze with distance and height; (3) a real far horizon of hills/fields in haze, no baseplate edge; (4) tiers = wide thin layers far beyond the stalk with clear sky between; (5) a low camera looking up + a longer lens. PICTURE_LOCK row 1 + the ladder-wide header updated.
+
