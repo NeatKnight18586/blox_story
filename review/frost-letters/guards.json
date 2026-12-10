@@ -1,0 +1,85 @@
+{
+ "ocrCloseL1": "",
+ "ocrCloseL2": "",
+ "ocrCloseL3": "L",
+ "miloMid": {
+  "ocr": "MILQ",
+  "pass": false,
+  "capMin": 14.1,
+  "capOk": true,
+  "faceMax": 5.5
+ },
+ "nobodyMid": {
+  "ocr": "BOBORY",
+  "pass": false,
+  "capMin": 13.9,
+  "capOk": false,
+  "faceMax": 6.4
+ },
+ "miloBright": {
+  "letters_p95": 216.8024,
+  "eyes_p95": 252.44879999999998,
+  "rest_p999": 249.90099999999998,
+  "rest_max": 253.33939999999996,
+  "letterPx": 4267,
+  "eyePx": 2937,
+  "rank": [
+   "eyes",
+   "rest",
+   "letters"
+  ],
+  "pass": false
+ },
+ "nobodyBright": {
+  "letters_p95": 222.29579999999999,
+  "eyes_p95": 252.2362,
+  "rest_p999": 248.897,
+  "rest_max": 253.33939999999996,
+  "letterPx": 7597,
+  "eyePx": 2135,
+  "rank": [
+   "eyes",
+   "rest",
+   "letters"
+  ],
+  "pass": false
+ },
+ "timing": {
+  "spillFlightHit": 1.233,
+  "ok": true,
+  "impactPlanned": 83,
+  "impactSeen": [
+   83
+  ],
+  "impactOk": true,
+  "strike": [
+   1.28,
+   1.38
+  ],
+  "blockFrames": [
+   84,
+   85,
+   86
+  ],
+  "blink": [
+   2.033,
+   2.117
+  ]
+ },
+ "noHarm": {
+  "redPx": {
+   "impact": 0,
+   "snap1": 696,
+   "snap2": 632,
+   "snap3": 619,
+   "blink": 603
+  },
+  "heroMinAxisDist": {
+   "crack": 35.74,
+   "split": null,
+   "fall1": null,
+   "fall2": 4.23,
+   "settled": 2.23
+  }
+ }
+}

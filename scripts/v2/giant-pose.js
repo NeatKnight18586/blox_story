@@ -274,6 +274,10 @@ export async function build({v, face, want}) {
       for (const dv of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) { rc.set(pos, new T.Vector3(...dv)); rc.far = 50; const h = rc.intersectObjects(ms, false)[0]; if (h) clear = Math.min(clear, h.distance); } }
     out.shot = {png, masks: mc.toDataURL('image/png'), kind: sh.kind, cam: {pos: pos.toArray().map(n => +n.toFixed(2)), tgt: tgt.toArray().map(n => +n.toFixed(2)), fov: +fov.toFixed(2)}, W: SW, H: SH,
       eyes: eyeW.map(pr), eyeWorldY: +eyeMid.y.toFixed(1), plazaY: 0, heroH: +heroH.toFixed(2), eyesHeroHeights: +(eyeMid.y / heroH).toFixed(2), heroBox: [pr(heroBox.min), pr(heroBox.max)], clearance: clear === Infinity ? null : +clear.toFixed(2)}; }
+  if (want.keep) {   // opt-in (B3 FROST LETTERS look-dev): keep the built Giant in the scene; window.__giantKeep = {G, mouth (world), restore()}
+    const mo = G.localToWorld(new T.Vector3(...PL.poseMouth(v, face))); window.__giantKeep = {G, S, mouth: mo.toArray(), eyes: eyes.map(e => e.getWorldPosition(new T.Vector3()).toArray()), surf, eyeM, gainC: ev.gainC ?? 1, tint: ev.tint, gain: ev.gain,
+      restore() { if (surf) surf.dispose(); G.removeFromParent(); for (const [o, vv] of hidden) o.visible = vv; faceL.forEach(l => l.visible = true); for (const [o, y] of ridgeS) o.scale.y = y; }};
+    out.mouth = mo.toArray(); if (surf) out.surface = surf.info; return out; }
   if (surf) { out.surface = surf.info; surf.dispose(); }
   G.removeFromParent(); for (const [o, vv] of hidden) o.visible = vv; faceL.forEach(l => l.visible = true); for (const [o, y] of ridgeS) o.scale.y = y;
   return out;
