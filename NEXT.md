@@ -22,8 +22,8 @@ Current episode: stories/sea-rope ("The Sea Takes One Rope"): script.txt + voice
 Previs before animatic, sequence by sequence, owner approves each: HOOK (F1–F4) → MIDDLE → CLIMAX + PAYOFF → FINAL render. One phase per session; save as you go; the farm (20 shards, keywords on LINE 1 of assets/farm.request) always commits review images; the session opens its own sheets before reporting (LESSONS 1).
 
 ## Where we are (2026-12-10)
-- DECK SET v2 (built set, film-style) pushed on claude/gallant-ptolemy-j8rs30; farm run 48499993963 (earlier run's join crashed, fixed). All 8 frames RENDERED, set BUILT (planks 10, rails 3, posts 20, barrels 3, crate 1, mast 1, hammock, washing line, flat strakes 11; 2160 real tris hidden). ALL 8 FAIL their gates. Sheet review/sea-rope/deckset.png.
-- Exposure: ONE value 1.308 (calibrated on DS-01 to luma .485; trace .428>.447>.459>.467>.473). Frame luma: DS-01 .47, DS-02 .44, DS-07 night .43 pass; DS-03 .59, DS-04 .57 too bright; DS-05 .23, DS-06 .31, SPI-01 .37 too dark. Face luma .57-.69 on MED/CU (lit).
-- MED/CU: framing wrong. Camera 4-7 studs from the group but the built deck/rails/neighbour flat are NOT visible; backdrop is the real fleet; a large flat cream block (torso) fills the lower frame; mast/hammock sit between camera and the actors (DS-02: HERO face 23%, captain body 11-17% unoccluded); clearance .35-.48 studs < 2.
-- WIDE (DS-05/06): characters ~11-19% high, tiny on a real boat; the built deck is not what the camera sees, 0-11% face visible, dark.
-- NEXT (owner decides): verify camera/set coordinates (set space vs ship space; camera aimed at wrong deck?), move the mast/hammock out of the sight-line, lift the WIDE exposure only via light rig (one exposure stays).
+- Episode branch claude/gallant-ptolemy-j8rs30 (NOT merged): voice + cues, wiring, knots + props, cast data, BUILT deck set (parts/seastage.js buildSet, stories/sea-rope/sets.json).
+- DECK SET MATCH: five frames A medium / B two-shot / C close-up / D group / E scale (+ 3 alternates) composed from screen terms (shotkit ONE / TWO / GROUP / SCALE, per-frame marks + turn). Targets in sets.json `reference` are NUMBERS FROM THE PROMPT WORDING: the reference images never reached the session, so they are not pixel measurements.
+- Review: review/sea-rope/deckset-match.png (ours + TEXT targets + gate numbers), deckset.png (all 8). Farm keywords `cast deckset force`.
+- NEXT STEP: owner compares the sheet with A-E (or supplies them so the session re-measures), picks the numbers; then SHOT KIT for the hook previs F1-F4.
+- Episode plan rules: use an episode rule profile approved by the owner, never switch rules off silently.
