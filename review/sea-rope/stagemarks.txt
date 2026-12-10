@@ -1,0 +1,21 @@
+frames joined: 86 of 94
+DECK     0 / 12 pass; suggest DECK-07 DECK-01 DECK-11 DECK-03 DECK-04 DECK-09
+SISTER   1 / 12 pass; suggest SIS-09 SIS-01 SIS-11 SIS-05 SIS-12 SIS-04
+GAP      0 / 12 pass; suggest GAP-04 GAP-03 GAP-05 GAP-06 GAP-07 GAP-09
+SPIRAL   0 / 12 pass; suggest SPI-03 SPI-01 SPI-09 SPI-10 SPI-04 SPI-02
+KRAKEN   0 / 12 pass; suggest KRA-07 KRA-09 KRA-12 KRA-10 KRA-04 KRA-06
+FOG      0 / 12 pass; suggest FOG-03 FOG-04 FOG-07 FOG-08 FOG-10 FOG-05
+KNOTS    0 / 12 pass; suggest KNO-06 KNO-07 KNO-05 KNO-08 KNO-01 KNO-02
+UNDER    0 /  5 pass; suggest UND-01 UND-03 UND-04 UND-02 UND-05
+WHIRL    0 /  5 pass; suggest WHI-01 WHI-02 WHI-03 WHI-04 WHI-05
+STAGE KNOTS fails: KNO-01: subject not in the scene: knot:k_lumpy; KNO-02: subject not in the scene: knot:k_lumpy; KNO-03: subject not in the scene: knot:k_lumpy; KNO-04: subject not in the scene: knot:k_lumpy; KNO-09: subject not in the scene: knot:k_open; KNO-10: subject not in the scene: knot:k_open; KNO-11: subject not in the scene: knot:k_open; KNO-12: subject not in the scene: knot:k_open
+ok False
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 77.66398
+PASS no Roblox files tracked (D6)

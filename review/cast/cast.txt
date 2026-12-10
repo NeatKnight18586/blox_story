@@ -1,7 +1,7 @@
 PASS frames_rendered 
 PASS asset_loaded 
 PASS face_visible 
-REPORT-FAIL hero_most_saturated {"report": true, "hero": {"pixels": 230106, "p98": 0.364, "mean": 0.039, "strongShare": 0.0069}, "top_other": ["CREW08", {"pixels": 228007, "p98": 0.574, "mean": 0.089, "strongShare": 0.103}], "note": "REPORT: the owner decides if it fails"}
+REPORT-FAIL hero_most_saturated {"report": true, "hero": {"pixels": 230106, "p98": 0.364, "mean": 0.039, "strongShare": 0.0069}, "top_other": ["CREW08", {"pixels": 229252, "p98": 0.569, "mean": 0.082, "strongShare": 0.0718}], "note": "REPORT: the owner decides if it fails"}
 PASS hero_no_clipping 
 PASS weapons_rest 
 PASS no_scripts_imported 
@@ -20,7 +20,7 @@ PASS crew_deckhands
 PASS crew_pirate_parts 
 PASS hook_cast 
 PASS captain_unique 
-  duration_ms: 0.441326
+  duration_ms: 0.567469
   type: 'test'
   ...
 1..28
@@ -31,6 +31,6 @@ PASS captain_unique
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 837.753601
+# duration_ms 1265.524686
 PASS npm test
 PASS no Roblox files tracked (D6)
