@@ -131,11 +131,11 @@
    "lookInBand": [
     false
    ],
-   "sec": 7
+   "sec": 5
   },
   "AG3": {
    "gate": {
-    "pass": false,
+    "pass": true,
     "rule": {
      "min": 0.25,
      "union": [
@@ -149,51 +149,51 @@
      "hide": [],
      "need": []
     },
-    "covered": 0.463,
+    "covered": 0.5162,
     "unoccluded": {
      "hero": 1,
-     "prop": 0.521
+     "prop": 0.951
     },
-    "clearance": null,
+    "clearance": 5.5,
     "pixels": {
-     "hero": 19023,
-     "prop": 8396,
-     "agora": 87591,
-     "house": 465,
-     "sign": 104,
-     "other": 506
+     "hero": 14899,
+     "prop": 12949,
+     "agora": 83054,
+     "house": 762,
+     "sign": 140,
+     "other": 810
     }
    },
    "cam": {
-    "label": "az0 el4",
+    "label": "az-15 el8",
     "pos": [
-     15.3,
-     3.97,
-     17.05
+     9.19,
+     5.2,
+     17.47
     ],
     "target": [
-     15.3,
+     13.25,
      3,
-     3.17
+     2.34
     ],
     "fov": 36,
-    "sunAngle": 115
+    "sunAngle": 130
    },
    "states": null,
    "look": [
     {
-     "luma": 0.5458,
-     "rms_contrast": 0.1898,
-     "tonal_range": 0.5843,
-     "colourfulness": 37.9039,
-     "saturation": 0.2285,
-     "detail": 2304.4796
+     "luma": 0.5509,
+     "rms_contrast": 0.2044,
+     "tonal_range": 0.6235,
+     "colourfulness": 36.9687,
+     "saturation": 0.2274,
+     "detail": 2537.6566
     }
    ],
    "lookInBand": [
     true
    ],
-   "sec": 21
+   "sec": 3
   },
   "HO4": {
    "gate": {
@@ -265,7 +265,7 @@
   },
   "HO5": {
    "gate": {
-    "pass": false,
+    "pass": true,
     "rule": {
      "min": 0.25,
      "union": [
@@ -279,59 +279,60 @@
      "hide": [],
      "need": []
     },
-    "covered": 0.2463,
+    "covered": 0.2671,
     "unoccluded": {
-     "mae": 0.948,
-     "hero": 0.937
+     "mae": 0.961,
+     "hero": 0.938
     },
-    "clearance": null,
+    "clearance": 18.98,
     "pixels": {
-     "hero": 6211,
-     "mae": 7327,
-     "medusa": 8,
-     "table": 107,
-     "mirrorface": 1072,
-     "agora": 19,
-     "house": 92383,
-     "bed": 11812,
-     "sign": 12,
-     "other": 1016
+     "hero": 8482,
+     "mae": 8920,
+     "plate": 437,
+     "table": 2672,
+     "mirrorface": 1049,
+     "agora": 59,
+     "house": 84651,
+     "bed": 11881,
+     "stageset": 22,
+     "sign": 20,
+     "other": 988
     }
    },
    "cam": {
-    "label": "az0 el6",
+    "label": "az-20 el6",
     "pos": [
-     4.25,
-     4.61,
-     13.01
+     -1.19,
+     4.82,
+     14.05
     ],
     "target": [
      4.25,
      3.15,
      -0.9
     ],
-    "fov": 36,
-    "sunAngle": 115
+    "fov": 30,
+    "sunAngle": 135
    },
    "states": null,
    "look": [
     {
-     "luma": 0.5823,
-     "rms_contrast": 0.1418,
-     "tonal_range": 0.4431,
-     "colourfulness": 27.5639,
-     "saturation": 0.1701,
-     "detail": 1207.7984
+     "luma": 0.6281,
+     "rms_contrast": 0.1365,
+     "tonal_range": 0.4471,
+     "colourfulness": 28.2692,
+     "saturation": 0.1936,
+     "detail": 1117.8277
     }
    ],
    "lookInBand": [
     false
    ],
-   "sec": 7
+   "sec": 2
   },
   "HO6": {
    "gate": {
-    "pass": false,
+    "pass": true,
     "rule": {
      "min": 0.25,
      "union": [
@@ -346,56 +347,57 @@
      "hide": [],
      "need": []
     },
-    "covered": 0.2423,
+    "covered": 0.2617,
     "unoccluded": {
-     "mae": 0.938,
-     "hero": 0.935
+     "mae": 0.955,
+     "hero": 0.937
     },
-    "clearance": null,
+    "clearance": 19.26,
     "pixels": {
-     "hero": 6099,
-     "mae": 7119,
-     "pet": 29,
-     "medusa": 11,
-     "table": 138,
-     "mirrorface": 1076,
-     "agora": 19,
-     "house": 91004,
-     "bed": 11575,
-     "sign": 32,
-     "other": 950
+     "hero": 8344,
+     "mae": 8707,
+     "pet": 24,
+     "plate": 480,
+     "table": 2686,
+     "mirrorface": 868,
+     "agora": 54,
+     "house": 85085,
+     "bed": 11677,
+     "stageset": 24,
+     "sign": 35,
+     "other": 732
     }
    },
    "cam": {
-    "label": "az0 el6",
+    "label": "az-20 el6",
     "pos": [
-     4.29,
-     4.66,
-     13.14
+     -1.33,
+     4.87,
+     14.15
     ],
     "target": [
      4.29,
      3.15,
      -1.28
     ],
-    "fov": 36,
-    "sunAngle": 115
+    "fov": 30,
+    "sunAngle": 135
    },
    "states": null,
    "look": [
     {
-     "luma": 0.4417,
-     "rms_contrast": 0.1798,
-     "tonal_range": 0.5843,
-     "colourfulness": 27.9909,
-     "saturation": 0.198,
-     "detail": 1379.2964
+     "luma": 0.4885,
+     "rms_contrast": 0.1725,
+     "tonal_range": 0.5804,
+     "colourfulness": 30.2612,
+     "saturation": 0.2007,
+     "detail": 1152.0016
     }
    ],
    "lookInBand": [
-    false
+    true
    ],
-   "sec": 7
+   "sec": 3
   },
   "HO7": {
    "gate": {
@@ -569,7 +571,7 @@
     false,
     false
    ],
-   "sec": 7
+   "sec": 8
   },
   "TH9": {
    "gate": {
@@ -649,11 +651,11 @@
     false,
     false
    ],
-   "sec": 5
+   "sec": 6
   },
   "PET": {
    "gate": {
-    "pass": false,
+    "pass": true,
     "rule": {
      "min": 0.25,
      "union": [
@@ -665,32 +667,32 @@
      "hide": [],
      "need": []
     },
-    "covered": 0.3467,
+    "covered": 0.3306,
     "unoccluded": {
-     "pet": 0.994
+     "pet": 0.999
     },
-    "clearance": 1.25,
+    "clearance": 2.08,
     "pixels": {
-     "pet": 20266,
-     "agora": 66,
-     "house": 66358,
-     "bed": 26550,
-     "other": 7534
+     "pet": 23016,
+     "agora": 40,
+     "house": 67496,
+     "bed": 9623,
+     "other": 11409
     }
    },
    "cam": {
-    "label": "pet az-90 el40",
+    "label": "pet az0 el30",
     "pos": [
-     1.5,
-     7.31,
-     -3.05
+     6,
+     6.83,
+     2.54
     ],
     "target": [
      6,
-     3.53,
-     -3.05
+     3.57,
+     -3.1
     ],
-    "fov": 30,
+    "fov": 22,
     "sunAngle": 180
    },
    "states": [
@@ -703,27 +705,27 @@
    ],
    "look": [
     {
-     "luma": 0.4965,
-     "rms_contrast": 0.1179,
-     "tonal_range": 0.3451,
-     "colourfulness": 37.5477,
-     "saturation": 0.254,
-     "detail": 781.8769
+     "luma": 0.4387,
+     "rms_contrast": 0.1694,
+     "tonal_range": 0.5725,
+     "colourfulness": 43.4373,
+     "saturation": 0.3365,
+     "detail": 703.4069
     },
     {
-     "luma": 0.4952,
-     "rms_contrast": 0.1142,
-     "tonal_range": 0.3373,
-     "colourfulness": 37.7006,
-     "saturation": 0.2573,
-     "detail": 669.7812
+     "luma": 0.4345,
+     "rms_contrast": 0.1638,
+     "tonal_range": 0.5531,
+     "colourfulness": 43.983,
+     "saturation": 0.3446,
+     "detail": 541.2772
     }
    ],
    "lookInBand": [
     false,
     false
    ],
-   "sec": 4
+   "sec": 3
   },
   "TH11": {
    "gate": {
@@ -781,12 +783,7 @@
    "sec": 5
   }
  },
- "fails": [
-  "3 AG BUS STOP: gate FAIL cov 0.463 unocc {'hero': 1, 'prop': 0.521} clear None px {'hero': 19023, 'prop': 8396, 'agora': 87591, 'house': 465, 'sign': 104, 'other': 506}",
-  "5 HO BEDROOM day: gate FAIL cov 0.2463 unocc {'mae': 0.948, 'hero': 0.937} clear None px {'hero': 6211, 'mae': 7327, 'medusa': 8, 'table': 107, 'mirrorface': 1072, 'agora': 19, 'house': 92383, 'bed': 11812, 'sign': 12, 'other': 1016}",
-  "6 HO BEDROOM night: gate FAIL cov 0.2423 unocc {'mae': 0.938, 'hero': 0.935} clear None px {'hero': 6099, 'mae': 7119, 'pet': 29, 'medusa': 11, 'table': 138, 'mirrorface': 1076, 'agora': 19, 'house': 91004, 'bed': 11575, 'sign': 32, 'other': 950}",
-  "10 PET blink: gate FAIL cov 0.3467 unocc {'pet': 0.994} clear 1.25 px {'pet': 20266, 'agora': 66, 'house': 66358, 'bed': 26550, 'other': 7534}"
- ],
+ "fails": [],
  "build": {
   "materials": {
    "stone": "white_sandstone_blocks_02",
@@ -831,15 +828,19 @@
     1.96,
     2.3
    ],
-   "ax": "z",
-   "dir": -1,
-   "len": 2.3,
    "head": [
-    0.08,
-    0.43,
-    -0.83
+    -0.01,
+    1.62,
+    0.33
    ],
-   "r": 0.2
+   "headSize": [
+    0.68,
+    0.69,
+    0.88
+   ],
+   "fwdYaw": -0.022,
+   "r": 0.136,
+   "parts": 52
   },
   "cypress": {
    "id": "procedural column card (slim, pointed)",
