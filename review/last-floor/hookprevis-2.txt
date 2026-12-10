@@ -1,0 +1,11 @@
+PASS R1a row 1 W static 
+PASS ROW 1 DRONE_WIDE (W) passing: R1a 
+FAIL R2a row 2 CU static face
+FAIL R2b row 2 CU push face
+FAIL R2c row 2 CU drift face
+FAIL ROW 2 CLOSE (CU) passing: - no variant passes
+PASS R3a row 3 W rise 
+PASS R3b row 3 W drift 
+PASS R3c row 3 W rise 
+PASS ROW 3 DRONE_WIDE (W) passing: R3a,R3b,R3c 
+rows passing 2 / 3; ok False
