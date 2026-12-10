@@ -10,7 +10,7 @@ D = sys.argv[1] if len(sys.argv) > 1 else 'renders/sunset-giant/pose'
 R, RD = json.load(open(f'{D}/pose.json')), json.load(open(f'{D}/poseread.json'))
 BL = 'stories/sunset-game/blockout'
 F = lambda s, b=False: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf' % ('-Bold' if b else ''), s)
-TW, G, X0, LH = 390, 13, 4, 104
+TW, G, X0, LH = 390, 13, 4, 118
 GREEN, RED, BLACK = (0, 110, 0), (170, 0, 0), (0, 0, 0)
 ok = lambda p: GREEN if p else RED
 pf = lambda p: 'PASS' if p else 'FAIL'
@@ -36,7 +36,10 @@ def frame_lines(k):
          ('sky gaps L %s R %s %s · hands reach %s' % (f['gaps'][0]['L'] or '—', f['gaps'][0]['R'] or '—', pf(f['gaps'][1]), pf(all(s <= .02 for s in r['data']['reach']))), ok(f['gaps'][1] and all(s <= .02 for s in r['data']['reach'])), False)]
     g = p['guards']
     if g: L.append((' · '.join('%s %s %s' % (n, x[0], pf(x[1])) for n, x in g.items() if n != 'chestForward'), ok(all(x[1] for x in g.values())), False))
-    if hz: L.append(('horns: ' + ' · '.join('%s %s' % (n, pf(x[1])) for n, x in hz['guards'].items() if n in ('turns', 'curlDia', 'width', 'rings', 'tipForward')) + ' (turns %.2f)' % hz['guards']['turns'][0], ok(hz['pass']), False))
+    if hz:
+        hg = hz['guards']; rest = [(n, x) for n, x in hg.items() if n != 'turns']
+        L.append(('horns: turns %.2f — superseded by owner (0.8)' % hg['turns'][0], BLACK, False))
+        for part in (rest[:4], rest[4:]): L.append(('  ' + ' · '.join('%s %s' % (n, pf(x[1])) for n, x in part), ok(all(x[1] for n, x in part)), False))
     return L
 
 

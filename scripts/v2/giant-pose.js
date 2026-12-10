@@ -11,7 +11,7 @@
 import {mkdirSync, writeFileSync, readFileSync} from 'node:fs';
 import {startServer} from './server.js';
 import {launch} from './browser.js';
-import {allTop, partTop, dataGuards} from './giant-blockout.js';
+import {allTop, partTop} from './giant-blockout.js';
 import {poseGuards} from './giant-pose-lib.js';
 import {hornGuards} from './giant-horn.js';
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
@@ -106,9 +106,9 @@ async function build({v, face, want}) {
   // ---- the eyes: glowing core (no white, no flat disc): colour = tint x gain x falloff(facing), a cool shade on the upper rim (the brow's
   // shadow side), + a soft additive halo sprite at the eye centre (the eye sphere itself hides the halo's middle: only the glow ring shows)
   const ev = {tint: [.62, 1.0, 1.6], gain: 1, edge: .3, ...(v.eyes ?? {})};
-  const eyeM = new T.ShaderMaterial({uniforms: {uC: {value: new T.Color().setRGB(...ev.tint.map(x => x * ev.gain), T.LinearSRGBColorSpace)}, uEdge: {value: ev.edge}, uTop: {value: ev.top ?? .45}},
+  const eyeM = new T.ShaderMaterial({uniforms: {uC: {value: new T.Color().setRGB(...ev.tint.map(x => x * ev.gain), T.LinearSRGBColorSpace)}, uEdge: {value: ev.edge}, uTop: {value: ev.top ?? .6}},
     vertexShader: 'varying vec3 vN; varying vec3 vV; varying vec3 vO; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vO = normalize(position); gl_Position = projectionMatrix * mv; }',
-    fragmentShader: 'uniform vec3 uC; uniform float uEdge; uniform float uTop; varying vec3 vN; varying vec3 vV; varying vec3 vO; void main(){ float f = clamp(dot(normalize(vN), normalize(vV)), 0., 1.); float k = mix(uEdge, 1., smoothstep(.25, .9, f)); k *= 1. - uTop * smoothstep(.35, .95, vO.y); gl_FragColor = vec4(uC * k, 1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}',
+    fragmentShader: 'uniform vec3 uC; uniform float uEdge; uniform float uTop; varying vec3 vN; varying vec3 vV; varying vec3 vO; void main(){ float f = clamp(dot(normalize(vN), normalize(vV)), 0., 1.); float k = mix(uEdge, 1., smoothstep(.4, .95, f)); k *= 1. - uTop * smoothstep(.2, .9, vO.y); gl_FragColor = vec4(uC * k, 1.);\n#include <colorspace_fragment>\n}',
     toneMapped: false});
   const halo = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
     g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.25, 'rgba(255,255,255,.55)'); g.addColorStop(.6, 'rgba(255,255,255,.12)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
@@ -116,7 +116,7 @@ async function build({v, face, want}) {
   const eyeC = PL.poseEyes(v, face), er = v.eyeR ?? face.eyes.r, halos = [];
   const eyes = eyeC.map(c => { const m = add(new T.SphereGeometry(er, 32, 24), c, null, 'giantEye', eyeM); m.name = 'giantEye';
     const sm = new T.SpriteMaterial({map: halo, color: new T.Color().setRGB(...ev.tint.map(x => x * ev.gain * (ev.halo ?? .5)), T.LinearSRGBColorSpace), blending: T.AdditiveBlending, depthWrite: false, toneMapped: false, transparent: true});
-    const s = new T.Sprite(sm); s.position.set(...c); s.scale.setScalar(er * (ev.haloSize ?? 4.5)); s.name = 'eyeHalo'; G.add(s); halos.push(s); return m; });
+    const s = new T.Sprite(sm); s.position.set(c[0], c[1], c[2] + er * (ev.haloFwd ?? 0)); s.scale.setScalar(er * (ev.haloSize ?? 4.5)); s.name = 'eyeHalo'; G.add(s); halos.push(s); return m; });
 
   const arms = [];
   for (const a of v.arms) {
@@ -143,6 +143,8 @@ async function build({v, face, want}) {
   const v3 = new T.Vector3();
 
   if (want.C) {
+    // frame C goes through the engine's HDR post (bloom + tone map): the eyes emit x gainC there; the close-up path renders LDR direct
+    eyeM.uniforms.uC.value.setRGB(...ev.tint.map(x => x * ev.gain * (ev.gainC ?? 1)), T.LinearSRGBColorSpace);
     E.renderFrame(FRAME, W, H); out.png.C = renderer.domElement.toDataURL('image/png'); camera.updateMatrixWorld(true);
     // screen guards: head (cranium + face blobs, from the fine mesh labelled by nearest blob), horns, eyes, arms per side
     const headCls = new Set(['cranium', ...blobs.filter(b => face.blobs.some(f => b.n.startsWith(f.n)) && !b.n.startsWith('neck') && !b.n.startsWith('beardLow')).map(b => b.n)]);
@@ -177,6 +179,7 @@ async function build({v, face, want}) {
     renderer.setRenderTarget(null); renderer.setSize(W, H, false); renderer.render(scene, camera); out.png.K = renderer.domElement.toDataURL('image/png');
     for (const [o, m, vv] of sv) { o.material = m; o.visible = vv; }
     halos.forEach(s => s.visible = true);
+    eyeM.uniforms.uC.value.setRGB(...ev.tint.map(x => x * ev.gain), T.LinearSRGBColorSpace);
   }
 
   // ---- close-up: head + shoulders, 3/4 front (yaw 20°), a little below eye level, wide enough for the horns (same camera with or without)

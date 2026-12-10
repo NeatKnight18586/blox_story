@@ -1,0 +1,232 @@
+{
+ "id": "A3",
+ "name": "A3 PAYOFF (one knee, kind, gold)",
+ "read": "kneeling on one knee behind the ridge (body 0.2 S lower), chest upright, head tilted 8\u00b0, kind face (cheeks up, corners up), glow warmed to gold",
+ "units": "every size below is a ratio of the shoulder width S (S in studs). Local frame: x = screen right, y = up from the Giant's ground, z = toward camera C. parts.mass = the shoulder mass (guard: skull top 0.10-0.20 S below its top)",
+ "S": 380,
+ "place": {
+  "d": 740,
+  "lat": 0,
+  "topElev": 28.0
+ },
+ "parts": [
+  {
+   "n": "traps",
+   "t": "ellipsoid",
+   "c": [
+    0,
+    0.95,
+    -0.14
+   ],
+   "r": [
+    0.46,
+    0.12,
+    0.22
+   ],
+   "mass": true
+  },
+  {
+   "n": "deltoidL",
+   "t": "ellipsoid",
+   "c": [
+    0.42,
+    0.88,
+    -0.04
+   ],
+   "r": [
+    0.17,
+    0.17,
+    0.18
+   ],
+   "mass": true
+  },
+  {
+   "n": "deltoidR",
+   "t": "ellipsoid",
+   "c": [
+    -0.42,
+    0.88,
+    -0.04
+   ],
+   "r": [
+    0.17,
+    0.17,
+    0.18
+   ],
+   "mass": true
+  },
+  {
+   "n": "chest",
+   "t": "ellipsoid",
+   "c": [
+    0,
+    0.76,
+    0.0
+   ],
+   "r": [
+    0.4,
+    0.22,
+    0.24
+   ],
+   "rot": [
+    10,
+    0,
+    0
+   ]
+  },
+  {
+   "n": "belly",
+   "t": "ellipsoid",
+   "c": [
+    0,
+    0.56,
+    -0.06
+   ],
+   "r": [
+    0.3,
+    0.2,
+    0.26
+   ]
+  }
+ ],
+ "head": {
+  "c": [
+   0,
+   0.915,
+   0.12
+  ],
+  "w": 0.25,
+  "h": 0.25,
+  "d": 0.24
+ },
+ "legs": [
+  {
+   "hip": [
+    0.2,
+    0.46,
+    -0.1
+   ],
+   "knee": [
+    0.3,
+    0.52,
+    0.3
+   ],
+   "ankle": [
+    0.3,
+    0.1,
+    0.32
+   ],
+   "r": [
+    0.12,
+    0.1
+   ]
+  },
+  {
+   "hip": [
+    -0.2,
+    0.46,
+    -0.1
+   ],
+   "knee": [
+    -0.26,
+    0.06,
+    0.08
+   ],
+   "ankle": [
+    -0.26,
+    0.1,
+    -0.34
+   ],
+   "r": [
+    0.12,
+    0.1
+   ]
+  }
+ ],
+ "arms": [
+  {
+   "side": "L",
+   "shoulder": [
+    0.46,
+    0.88,
+    -0.04
+   ],
+   "upper": 0.66,
+   "fore": 0.77,
+   "r": [
+    0.158,
+    0.135,
+    0.11
+   ],
+   "hand": {
+    "w": 0.32,
+    "h": 0.12,
+    "l": 0.24
+   },
+   "to": {
+    "peak": "ridge5"
+   },
+   "pole": [
+    1,
+    0.3,
+    -0.3
+   ]
+  },
+  {
+   "side": "R",
+   "shoulder": [
+    -0.46,
+    0.88,
+    -0.04
+   ],
+   "upper": 0.66,
+   "fore": 0.77,
+   "r": [
+    0.158,
+    0.135,
+    0.11
+   ],
+   "hand": {
+    "w": 0.32,
+    "h": 0.12,
+    "l": 0.24
+   },
+   "to": {
+    "peak": "ridge2"
+   },
+   "pole": [
+    -1,
+    0.3,
+    -0.3
+   ]
+  }
+ ],
+ "face": "F2",
+ "headRot": {
+  "pitch": 6,
+  "roll": 8
+ },
+ "expr": "kind",
+ "eyesAt": [
+  0.05,
+  -0.004,
+  0.07
+ ],
+ "eyes": {
+  "tint": [
+   1.6,
+   0.95,
+   0.3
+  ],
+  "gain": 0.9,
+  "edge": 0.22,
+  "halo": 0.6,
+  "haloSize": 6,
+  "haloFwd": 0.3,
+  "gainC": 1.8
+ },
+ "base": "V15b",
+ "want": {
+  "upright": true
+ }
+}

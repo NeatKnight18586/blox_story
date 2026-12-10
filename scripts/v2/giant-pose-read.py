@@ -48,13 +48,15 @@ def frame_guards(D, k, r):
 
 def eye_guards(D, k, c):
     im = np.asarray(Image.open(f'{D}/{k}-close.png').convert('RGB')).astype(np.float64) / 255
-    m = np.asarray(Image.open(f'{D}/{k}-close.eyes.png').convert('RGB'))
+    m = np.asarray(Image.open(f'{D}/{k}-close.eyes.png').convert('RGB')).astype(int)   # eye 0 = red-dominant, eye 1 = green-dominant (the engine tints flat colours)
     L = luma(im * 255); h, w = L.shape; yy, xx = np.mgrid[0:h, 0:w]; res = []
     for i, e in enumerate(c['eyeP']):
-        mask = m[..., i] > 127
+        mask = (m[..., i] > m[..., 1 - i] + 60) & (m[..., i] > 100)
         if mask.sum() < 20: res.append({'visible': False}); continue
         d = np.hypot(xx - e['c'][0], yy - e['c'][1]) / e['r']
         core, edge = mask & (d <= .3), mask & (d >= .75) & (d <= 1.0)
+        if core.sum() < 3:   # the brow / lid hides the projected centre (head tipped down): the core = the middle of the visible glow
+            ys, xs = np.where(mask); dc = np.hypot(xx - xs.mean(), yy - ys.mean()) / e['r']; core = mask & (dc <= .3)
         if core.sum() < 3 or edge.sum() < 3: res.append({'visible': False}); continue
         lc, le = float(L[core].mean()), float(L[edge].mean()); cl = lin(im[core]).mean(0)
         top, bot = mask & (d >= .6) & (yy < e['c'][1] - .4 * e['r']), mask & (d >= .6) & (yy > e['c'][1] + .4 * e['r'])

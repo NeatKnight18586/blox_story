@@ -1,0 +1,532 @@
+{
+ "P1": {
+  "frame": {
+   "headTop": [
+    0.1912,
+    true,
+    "whole head in frame, top >= 6 %"
+   ],
+   "eyesIn": [
+    [
+     [
+      583,
+      472.3
+     ],
+     [
+      497,
+      472.3
+     ]
+    ],
+    true,
+    "both eyes in frame"
+   ],
+   "eyesFromTop": [
+    0.246,
+    true,
+    "eyes 24\u201332 % from the top"
+   ],
+   "aboveRidge": [
+    0.1888,
+    false,
+    "above-ridge share >= .30"
+   ],
+   "gaps": [
+    {
+     "L": [],
+     "R": [],
+     "armOff": [
+      0.533,
+      0.536
+     ]
+    },
+    true,
+    "side sky gaps (arms on screen)"
+   ],
+   "M2": [
+    [
+     0.9368,
+     0.8819
+    ],
+    true,
+    "eyes brightest"
+   ],
+   "catEars": [
+    false,
+    true,
+    "no cat ears (M5)"
+   ]
+  },
+  "close": {
+   "eyes": [
+    {
+     "core": 0.868,
+     "edge": 0.584,
+     "drop": 0.327,
+     "coreLin": [
+      0.407,
+      0.825,
+      0.977
+     ],
+     "bMinusR": 0.57,
+     "topRim": 0.618,
+     "bottomRim": 0.641
+    },
+    {
+     "visible": false
+    }
+   ],
+   "drop": [
+    0.327,
+    true,
+    "centre-to-edge luma drop >= 30 %"
+   ],
+   "blue": [
+    0.57,
+    true,
+    "core pale blue: B > R + .10 (linear), not white"
+   ],
+   "pass": true
+  }
+ },
+ "P2": {
+  "frame": {
+   "headTop": [
+    0.2022,
+    true,
+    "whole head in frame, top >= 6 %"
+   ],
+   "eyesIn": [
+    [
+     [
+      583,
+      484.7
+     ],
+     [
+      497,
+      484.7
+     ]
+    ],
+    true,
+    "both eyes in frame"
+   ],
+   "eyesFromTop": [
+    0.2524,
+    true,
+    "eyes 24\u201332 % from the top"
+   ],
+   "aboveRidge": [
+    0.1868,
+    false,
+    "above-ridge share >= .30"
+   ],
+   "gaps": [
+    {
+     "L": [],
+     "R": [],
+     "armOff": [
+      0.533,
+      0.536
+     ]
+    },
+    true,
+    "side sky gaps (arms on screen)"
+   ],
+   "M2": [
+    [
+     0.9356,
+     0.8871
+    ],
+    true,
+    "eyes brightest"
+   ],
+   "catEars": [
+    false,
+    true,
+    "no cat ears (M5)"
+   ]
+  },
+  "close": {
+   "eyes": [
+    {
+     "core": 0.708,
+     "edge": 0.584,
+     "drop": 0.176,
+     "coreLin": [
+      0.262,
+      0.53,
+      0.827
+     ],
+     "bMinusR": 0.565,
+     "topRim": null,
+     "bottomRim": 0.638
+    },
+    {
+     "visible": false
+    }
+   ],
+   "drop": [
+    0.176,
+    false,
+    "centre-to-edge luma drop >= 30 %"
+   ],
+   "blue": [
+    0.565,
+    true,
+    "core pale blue: B > R + .10 (linear), not white"
+   ],
+   "pass": false
+  }
+ },
+ "P3": {
+  "frame": {
+   "headTop": [
+    0.1912,
+    true,
+    "whole head + horns in frame, top >= 6 %"
+   ],
+   "eyesIn": [
+    [
+     [
+      583,
+      472.3
+     ],
+     [
+      497,
+      472.3
+     ]
+    ],
+    true,
+    "both eyes in frame"
+   ],
+   "eyesFromTop": [
+    0.246,
+    true,
+    "eyes 24\u201332 % from the top"
+   ],
+   "aboveRidge": [
+    0.1913,
+    false,
+    "above-ridge share >= .30"
+   ],
+   "gaps": [
+    {
+     "L": [],
+     "R": [],
+     "armOff": [
+      0.533,
+      0.536
+     ]
+    },
+    true,
+    "side sky gaps (arms on screen)"
+   ],
+   "M2": [
+    [
+     0.9368,
+     0.8819
+    ],
+    true,
+    "eyes brightest"
+   ],
+   "catEars": [
+    false,
+    true,
+    "no cat ears (M5)"
+   ]
+  },
+  "close": {
+   "eyes": [
+    {
+     "core": 0.868,
+     "edge": 0.584,
+     "drop": 0.327,
+     "coreLin": [
+      0.407,
+      0.825,
+      0.977
+     ],
+     "bMinusR": 0.57,
+     "topRim": 0.618,
+     "bottomRim": 0.641
+    },
+    {
+     "visible": false
+    }
+   ],
+   "drop": [
+    0.327,
+    true,
+    "centre-to-edge luma drop >= 30 %"
+   ],
+   "blue": [
+    0.57,
+    true,
+    "core pale blue: B > R + .10 (linear), not white"
+   ],
+   "pass": true
+  }
+ },
+ "P4": {
+  "frame": {
+   "headTop": [
+    0.2022,
+    true,
+    "whole head + horns in frame, top >= 6 %"
+   ],
+   "eyesIn": [
+    [
+     [
+      583,
+      484.7
+     ],
+     [
+      497,
+      484.7
+     ]
+    ],
+    true,
+    "both eyes in frame"
+   ],
+   "eyesFromTop": [
+    0.2524,
+    true,
+    "eyes 24\u201332 % from the top"
+   ],
+   "aboveRidge": [
+    0.19,
+    false,
+    "above-ridge share >= .30"
+   ],
+   "gaps": [
+    {
+     "L": [],
+     "R": [],
+     "armOff": [
+      0.533,
+      0.536
+     ]
+    },
+    true,
+    "side sky gaps (arms on screen)"
+   ],
+   "M2": [
+    [
+     0.9356,
+     0.8871
+    ],
+    true,
+    "eyes brightest"
+   ],
+   "catEars": [
+    false,
+    true,
+    "no cat ears (M5)"
+   ]
+  },
+  "close": {
+   "eyes": [
+    {
+     "core": 0.708,
+     "edge": 0.584,
+     "drop": 0.176,
+     "coreLin": [
+      0.262,
+      0.53,
+      0.827
+     ],
+     "bMinusR": 0.565,
+     "topRim": null,
+     "bottomRim": 0.638
+    },
+    {
+     "visible": false
+    }
+   ],
+   "drop": [
+    0.176,
+    false,
+    "centre-to-edge luma drop >= 30 %"
+   ],
+   "blue": [
+    0.565,
+    true,
+    "core pale blue: B > R + .10 (linear), not white"
+   ],
+   "pass": false
+  }
+ },
+ "A1": {
+  "frame": {
+   "headTop": [
+    0.1912,
+    true,
+    "whole head in frame, top >= 6 %"
+   ],
+   "eyesIn": [
+    [
+     [
+      583,
+      472.3
+     ],
+     [
+      497,
+      472.3
+     ]
+    ],
+    true,
+    "both eyes in frame"
+   ],
+   "eyesFromTop": [
+    0.246,
+    true,
+    "eyes 24\u201332 % from the top"
+   ],
+   "aboveRidge": [
+    0.1888,
+    false,
+    "above-ridge share >= .30"
+   ],
+   "gaps": [
+    {
+     "L": [],
+     "R": [],
+     "armOff": [
+      0.533,
+      0.536
+     ]
+    },
+    true,
+    "side sky gaps (arms on screen)"
+   ],
+   "M2": [
+    [
+     0.9368,
+     0.8819
+    ],
+    true,
+    "eyes brightest"
+   ],
+   "catEars": [
+    false,
+    true,
+    "no cat ears (M5)"
+   ]
+  }
+ },
+ "A2": {
+  "frame": {
+   "headTop": [
+    0.2426,
+    true,
+    "whole head in frame, top >= 6 %"
+   ],
+   "eyesIn": [
+    [
+     [
+      585.7,
+      582.7
+     ],
+     [
+      494.3,
+      582.7
+     ]
+    ],
+    true,
+    "both eyes in frame"
+   ],
+   "eyesFromTop": [
+    0.3035,
+    true,
+    "eyes 24\u201332 % from the top"
+   ],
+   "aboveRidge": [
+    0.1945,
+    false,
+    "above-ridge share >= .30"
+   ],
+   "gaps": [
+    {
+     "L": [],
+     "R": [],
+     "armOff": [
+      0.73,
+      0.732
+     ]
+    },
+    true,
+    "side sky gaps (arms on screen)"
+   ],
+   "M2": [
+    [
+     0.9154,
+     0.8857
+    ],
+    true,
+    "eyes brightest"
+   ],
+   "catEars": [
+    false,
+    true,
+    "no cat ears (M5)"
+   ]
+  }
+ },
+ "A3": {
+  "frame": {
+   "headTop": [
+    0.2447,
+    true,
+    "whole head in frame, top >= 6 %"
+   ],
+   "eyesIn": [
+    [
+     [
+      581.8,
+      572.3
+     ],
+     [
+      495.5,
+      561.2
+     ]
+    ],
+    true,
+    "both eyes in frame"
+   ],
+   "eyesFromTop": [
+    0.2952,
+    true,
+    "eyes 24\u201332 % from the top"
+   ],
+   "aboveRidge": [
+    0.1575,
+    false,
+    "above-ridge share >= .30"
+   ],
+   "gaps": [
+    {
+     "L": [],
+     "R": [],
+     "armOff": [
+      0.493,
+      0.493
+     ]
+    },
+    true,
+    "side sky gaps (arms on screen)"
+   ],
+   "M2": [
+    [
+     0.9355,
+     0.8857
+    ],
+    true,
+    "eyes brightest"
+   ],
+   "catEars": [
+    false,
+    true,
+    "no cat ears (M5)"
+   ]
+  }
+ }
+}

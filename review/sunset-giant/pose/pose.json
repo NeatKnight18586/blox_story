@@ -1,0 +1,1364 @@
+{
+ "P1": {
+  "arms": [
+   {
+    "side": "L",
+    "short": 0,
+    "shoulder": [
+     0.46,
+     0.88,
+     -0.04
+    ],
+    "elbow": [
+     1.113,
+     0.783,
+     -0.054
+    ],
+    "wrist": [
+     0.524,
+     0.498,
+     0.352
+    ],
+    "target": [
+     0.543,
+     0.498,
+     0.471
+    ]
+   },
+   {
+    "side": "R",
+    "short": 0,
+    "shoulder": [
+     -0.46,
+     0.88,
+     -0.04
+    ],
+    "elbow": [
+     -1.112,
+     0.777,
+     -0.043
+    ],
+    "wrist": [
+     -0.517,
+     0.498,
+     0.358
+    ],
+    "target": [
+     -0.534,
+     0.498,
+     0.477
+    ]
+   }
+  ],
+  "root": [
+   -598.5,
+   31.5,
+   343
+  ],
+  "peaks": {
+   "gripL": [
+    0.543,
+    0.458,
+    0.471
+   ],
+   "gripR": [
+    -0.534,
+    0.458,
+    0.477
+   ],
+   "ridge0": [
+    -0.555,
+    0.285,
+    0.683
+   ],
+   "ridge1": [
+    -0.399,
+    0.341,
+    0.578
+   ],
+   "ridge2": [
+    -0.244,
+    0.401,
+    0.473
+   ],
+   "ridge3": [
+    -0.088,
+    0.357,
+    0.684
+   ],
+   "ridge4": [
+    0.09,
+    0.328,
+    0.579
+   ],
+   "ridge5": [
+    0.246,
+    0.388,
+    0.474
+   ],
+   "ridge6": [
+    0.401,
+    0.346,
+    0.684
+   ],
+   "ridge7": [
+    0.557,
+    0.314,
+    0.579
+   ]
+  },
+  "screen": {
+   "aboveRidge": 0.1888,
+   "head": [
+    412.4,
+    367.1,
+    667.6,
+    640.1
+   ],
+   "headTopFrac": 0.1912,
+   "horns": null,
+   "eyes": [
+    [
+     583,
+     472.3
+    ],
+    [
+     497,
+     472.3
+    ]
+   ],
+   "eyesFromTop": 0.246,
+   "armOffFrame": [
+    0.533,
+    0.536
+   ],
+   "W": 1080,
+   "H": 1920
+  },
+  "close": {
+   "eyeP": [
+    {
+     "c": [
+      441.6,
+      320.8
+     ],
+     "r": 21.3
+    },
+    {
+     "c": [
+      331.9,
+      326.8
+     ],
+     "r": 20.7
+    }
+   ],
+   "size": 780
+  },
+  "data": {
+   "pose": {
+    "torsoBack": 4.7,
+    "headSunk": 0.03,
+    "massTop": 1.07,
+    "guards": {
+     "torsoBack": [
+      4.7,
+      true,
+      "torso 0–10° back from vertical"
+     ],
+     "headSunk": [
+      0.03,
+      true,
+      "head top 0–0.05 S below the shoulder line"
+     ],
+     "chestForward": [
+      0.16,
+      true,
+      "chest front ahead of the shoulder mass"
+     ],
+     "headPitch": [
+      0,
+      true,
+      "head pitch -2–2° (+ = down)"
+     ]
+    },
+    "pass": true
+   },
+   "horns": null,
+   "reach": [
+    0,
+    0
+   ]
+  }
+ },
+ "P2": {
+  "arms": [
+   {
+    "side": "L",
+    "short": 0,
+    "shoulder": [
+     0.46,
+     0.88,
+     -0.04
+    ],
+    "elbow": [
+     1.113,
+     0.783,
+     -0.054
+    ],
+    "wrist": [
+     0.524,
+     0.498,
+     0.352
+    ],
+    "target": [
+     0.543,
+     0.498,
+     0.471
+    ]
+   },
+   {
+    "side": "R",
+    "short": 0,
+    "shoulder": [
+     -0.46,
+     0.88,
+     -0.04
+    ],
+    "elbow": [
+     -1.112,
+     0.777,
+     -0.043
+    ],
+    "wrist": [
+     -0.517,
+     0.498,
+     0.358
+    ],
+    "target": [
+     -0.534,
+     0.498,
+     0.477
+    ]
+   }
+  ],
+  "root": [
+   -598.5,
+   31.5,
+   343
+  ],
+  "peaks": {
+   "gripL": [
+    0.543,
+    0.458,
+    0.471
+   ],
+   "gripR": [
+    -0.534,
+    0.458,
+    0.477
+   ],
+   "ridge0": [
+    -0.555,
+    0.285,
+    0.683
+   ],
+   "ridge1": [
+    -0.399,
+    0.341,
+    0.578
+   ],
+   "ridge2": [
+    -0.244,
+    0.401,
+    0.473
+   ],
+   "ridge3": [
+    -0.088,
+    0.357,
+    0.684
+   ],
+   "ridge4": [
+    0.09,
+    0.328,
+    0.579
+   ],
+   "ridge5": [
+    0.246,
+    0.388,
+    0.474
+   ],
+   "ridge6": [
+    0.401,
+    0.346,
+    0.684
+   ],
+   "ridge7": [
+    0.557,
+    0.314,
+    0.579
+   ]
+  },
+  "screen": {
+   "aboveRidge": 0.1868,
+   "head": [
+    411.9,
+    388.3,
+    668.1,
+    649.3
+   ],
+   "headTopFrac": 0.2023,
+   "horns": null,
+   "eyes": [
+    [
+     583,
+     484.7
+    ],
+    [
+     497,
+     484.7
+    ]
+   ],
+   "eyesFromTop": 0.2524,
+   "armOffFrame": [
+    0.533,
+    0.536
+   ],
+   "W": 1080,
+   "H": 1920
+  },
+  "close": {
+   "eyeP": [
+    {
+     "c": [
+      442.5,
+      338.1
+     ],
+     "r": 21.3
+    },
+    {
+     "c": [
+      332.9,
+      343.6
+     ],
+     "r": 20.7
+    }
+   ],
+   "size": 780
+  },
+  "data": {
+   "pose": {
+    "torsoBack": 4.7,
+    "headSunk": 0.033,
+    "massTop": 1.07,
+    "guards": {
+     "torsoBack": [
+      4.7,
+      true,
+      "torso 0–10° back from vertical"
+     ],
+     "headSunk": [
+      0.033,
+      true,
+      "head top 0–0.05 S below the shoulder line"
+     ],
+     "chestForward": [
+      0.16,
+      true,
+      "chest front ahead of the shoulder mass"
+     ],
+     "headPitch": [
+      12,
+      true,
+      "head pitch 10–15° (+ = down)"
+     ]
+    },
+    "pass": true
+   },
+   "horns": null,
+   "reach": [
+    0,
+    0
+   ]
+  }
+ },
+ "P3": {
+  "arms": [
+   {
+    "side": "L",
+    "short": 0,
+    "shoulder": [
+     0.46,
+     0.88,
+     -0.04
+    ],
+    "elbow": [
+     1.113,
+     0.783,
+     -0.054
+    ],
+    "wrist": [
+     0.524,
+     0.498,
+     0.352
+    ],
+    "target": [
+     0.543,
+     0.498,
+     0.471
+    ]
+   },
+   {
+    "side": "R",
+    "short": 0,
+    "shoulder": [
+     -0.46,
+     0.88,
+     -0.04
+    ],
+    "elbow": [
+     -1.112,
+     0.777,
+     -0.043
+    ],
+    "wrist": [
+     -0.517,
+     0.498,
+     0.358
+    ],
+    "target": [
+     -0.534,
+     0.498,
+     0.477
+    ]
+   }
+  ],
+  "root": [
+   -598.5,
+   31.5,
+   343
+  ],
+  "peaks": {
+   "gripL": [
+    0.543,
+    0.458,
+    0.471
+   ],
+   "gripR": [
+    -0.534,
+    0.458,
+    0.477
+   ],
+   "ridge0": [
+    -0.555,
+    0.285,
+    0.683
+   ],
+   "ridge1": [
+    -0.399,
+    0.341,
+    0.578
+   ],
+   "ridge2": [
+    -0.244,
+    0.401,
+    0.473
+   ],
+   "ridge3": [
+    -0.088,
+    0.357,
+    0.684
+   ],
+   "ridge4": [
+    0.09,
+    0.328,
+    0.579
+   ],
+   "ridge5": [
+    0.246,
+    0.388,
+    0.474
+   ],
+   "ridge6": [
+    0.401,
+    0.346,
+    0.684
+   ],
+   "ridge7": [
+    0.557,
+    0.314,
+    0.579
+   ]
+  },
+  "screen": {
+   "aboveRidge": 0.1913,
+   "head": [
+    412.4,
+    367.1,
+    667.6,
+    640.1
+   ],
+   "headTopFrac": 0.1912,
+   "horns": [
+    313.2,
+    410.1,
+    766.8,
+    525.6
+   ],
+   "eyes": [
+    [
+     583,
+     472.3
+    ],
+    [
+     497,
+     472.3
+    ]
+   ],
+   "eyesFromTop": 0.246,
+   "armOffFrame": [
+    0.533,
+    0.536
+   ],
+   "W": 1080,
+   "H": 1920
+  },
+  "close": {
+   "eyeP": [
+    {
+     "c": [
+      441.6,
+      320.8
+     ],
+     "r": 21.3
+    },
+    {
+     "c": [
+      331.9,
+      326.8
+     ],
+     "r": 20.7
+    }
+   ],
+   "size": 780
+  },
+  "data": {
+   "pose": {
+    "torsoBack": 4.7,
+    "headSunk": 0.03,
+    "massTop": 1.07,
+    "guards": {
+     "torsoBack": [
+      4.7,
+      true,
+      "torso 0–10° back from vertical"
+     ],
+     "headSunk": [
+      0.03,
+      true,
+      "head top 0–0.05 S below the shoulder line"
+     ],
+     "chestForward": [
+      0.16,
+      true,
+      "chest front ahead of the shoulder mass"
+     ],
+     "headPitch": [
+      0,
+      true,
+      "head pitch -2–2° (+ = down)"
+     ]
+    },
+    "pass": true
+   },
+   "horns": {
+    "guards": {
+     "turns": [
+      0.8,
+      true,
+      "superseded by owner (0.8): brief said 1.1–1.3 turns (tangent winding in the side plane)",
+      "superseded"
+     ],
+     "curlDia": [
+      0.16,
+      true,
+      "outer diameter ≈ 0.16 S"
+     ],
+     "width": [
+      0.55,
+      true,
+      "head + horns ≈ 0.55 S"
+     ],
+     "rootDia": [
+      0.054,
+      true,
+      "root ≈ 0.05 S"
+     ],
+     "rings": [
+      14,
+      true,
+      "12–16 growth rings"
+     ],
+     "tipForward": [
+      [
+       0.33,
+       0.24,
+       0.91
+      ],
+      true,
+      "tip points forward (+z dominant)"
+     ],
+     "sweepsBack": [
+      -0.066,
+      true,
+      "curl passes behind the root (sweeps back)"
+     ],
+     "notUp": [
+      0.112,
+      true,
+      "horn top ≤ 0.14 S above head centre (never points up)"
+     ]
+    },
+    "pass": true
+   },
+   "reach": [
+    0,
+    0
+   ]
+  }
+ },
+ "P4": {
+  "arms": [
+   {
+    "side": "L",
+    "short": 0,
+    "shoulder": [
+     0.46,
+     0.88,
+     -0.04
+    ],
+    "elbow": [
+     1.113,
+     0.783,
+     -0.054
+    ],
+    "wrist": [
+     0.524,
+     0.498,
+     0.352
+    ],
+    "target": [
+     0.543,
+     0.498,
+     0.471
+    ]
+   },
+   {
+    "side": "R",
+    "short": 0,
+    "shoulder": [
+     -0.46,
+     0.88,
+     -0.04
+    ],
+    "elbow": [
+     -1.112,
+     0.777,
+     -0.043
+    ],
+    "wrist": [
+     -0.517,
+     0.498,
+     0.358
+    ],
+    "target": [
+     -0.534,
+     0.498,
+     0.477
+    ]
+   }
+  ],
+  "root": [
+   -598.5,
+   31.5,
+   343
+  ],
+  "peaks": {
+   "gripL": [
+    0.543,
+    0.458,
+    0.471
+   ],
+   "gripR": [
+    -0.534,
+    0.458,
+    0.477
+   ],
+   "ridge0": [
+    -0.555,
+    0.285,
+    0.683
+   ],
+   "ridge1": [
+    -0.399,
+    0.341,
+    0.578
+   ],
+   "ridge2": [
+    -0.244,
+    0.401,
+    0.473
+   ],
+   "ridge3": [
+    -0.088,
+    0.357,
+    0.684
+   ],
+   "ridge4": [
+    0.09,
+    0.328,
+    0.579
+   ],
+   "ridge5": [
+    0.246,
+    0.388,
+    0.474
+   ],
+   "ridge6": [
+    0.401,
+    0.346,
+    0.684
+   ],
+   "ridge7": [
+    0.557,
+    0.314,
+    0.579
+   ]
+  },
+  "screen": {
+   "aboveRidge": 0.19,
+   "head": [
+    411.9,
+    388.3,
+    668.1,
+    649.3
+   ],
+   "headTopFrac": 0.2023,
+   "horns": [
+    313.2,
+    405.8,
+    766.8,
+    518.1
+   ],
+   "eyes": [
+    [
+     583,
+     484.7
+    ],
+    [
+     497,
+     484.7
+    ]
+   ],
+   "eyesFromTop": 0.2524,
+   "armOffFrame": [
+    0.533,
+    0.536
+   ],
+   "W": 1080,
+   "H": 1920
+  },
+  "close": {
+   "eyeP": [
+    {
+     "c": [
+      442.5,
+      338.1
+     ],
+     "r": 21.3
+    },
+    {
+     "c": [
+      332.9,
+      343.6
+     ],
+     "r": 20.7
+    }
+   ],
+   "size": 780
+  },
+  "data": {
+   "pose": {
+    "torsoBack": 4.7,
+    "headSunk": 0.033,
+    "massTop": 1.07,
+    "guards": {
+     "torsoBack": [
+      4.7,
+      true,
+      "torso 0–10° back from vertical"
+     ],
+     "headSunk": [
+      0.033,
+      true,
+      "head top 0–0.05 S below the shoulder line"
+     ],
+     "chestForward": [
+      0.16,
+      true,
+      "chest front ahead of the shoulder mass"
+     ],
+     "headPitch": [
+      12,
+      true,
+      "head pitch 10–15° (+ = down)"
+     ]
+    },
+    "pass": true
+   },
+   "horns": {
+    "guards": {
+     "turns": [
+      0.8,
+      true,
+      "superseded by owner (0.8): brief said 1.1–1.3 turns (tangent winding in the side plane)",
+      "superseded"
+     ],
+     "curlDia": [
+      0.16,
+      true,
+      "outer diameter ≈ 0.16 S"
+     ],
+     "width": [
+      0.55,
+      true,
+      "head + horns ≈ 0.55 S"
+     ],
+     "rootDia": [
+      0.054,
+      true,
+      "root ≈ 0.05 S"
+     ],
+     "rings": [
+      14,
+      true,
+      "12–16 growth rings"
+     ],
+     "tipForward": [
+      [
+       0.33,
+       0.24,
+       0.91
+      ],
+      true,
+      "tip points forward (+z dominant)"
+     ],
+     "sweepsBack": [
+      -0.066,
+      true,
+      "curl passes behind the root (sweeps back)"
+     ],
+     "notUp": [
+      0.112,
+      true,
+      "horn top ≤ 0.14 S above head centre (never points up)"
+     ]
+    },
+    "pass": true
+   },
+   "reach": [
+    0,
+    0
+   ]
+  }
+ },
+ "A1": {
+  "arms": [
+   {
+    "side": "L",
+    "short": 0,
+    "shoulder": [
+     0.46,
+     0.88,
+     -0.04
+    ],
+    "elbow": [
+     1.113,
+     0.783,
+     -0.054
+    ],
+    "wrist": [
+     0.524,
+     0.498,
+     0.352
+    ],
+    "target": [
+     0.543,
+     0.498,
+     0.471
+    ]
+   },
+   {
+    "side": "R",
+    "short": 0,
+    "shoulder": [
+     -0.46,
+     0.88,
+     -0.04
+    ],
+    "elbow": [
+     -1.112,
+     0.777,
+     -0.043
+    ],
+    "wrist": [
+     -0.517,
+     0.498,
+     0.358
+    ],
+    "target": [
+     -0.534,
+     0.498,
+     0.477
+    ]
+   }
+  ],
+  "root": [
+   -598.5,
+   31.5,
+   343
+  ],
+  "peaks": {
+   "gripL": [
+    0.543,
+    0.458,
+    0.471
+   ],
+   "gripR": [
+    -0.534,
+    0.458,
+    0.477
+   ],
+   "ridge0": [
+    -0.555,
+    0.285,
+    0.683
+   ],
+   "ridge1": [
+    -0.399,
+    0.341,
+    0.578
+   ],
+   "ridge2": [
+    -0.244,
+    0.401,
+    0.473
+   ],
+   "ridge3": [
+    -0.088,
+    0.357,
+    0.684
+   ],
+   "ridge4": [
+    0.09,
+    0.328,
+    0.579
+   ],
+   "ridge5": [
+    0.246,
+    0.388,
+    0.474
+   ],
+   "ridge6": [
+    0.401,
+    0.346,
+    0.684
+   ],
+   "ridge7": [
+    0.557,
+    0.314,
+    0.579
+   ]
+  },
+  "screen": {
+   "aboveRidge": 0.1888,
+   "head": [
+    412.4,
+    367.1,
+    667.6,
+    640.1
+   ],
+   "headTopFrac": 0.1912,
+   "horns": null,
+   "eyes": [
+    [
+     583,
+     472.3
+    ],
+    [
+     497,
+     472.3
+    ]
+   ],
+   "eyesFromTop": 0.246,
+   "armOffFrame": [
+    0.533,
+    0.536
+   ],
+   "W": 1080,
+   "H": 1920
+  },
+  "data": {
+   "pose": {
+    "torsoBack": 4.7,
+    "headSunk": 0.03,
+    "massTop": 1.07,
+    "guards": {
+     "torsoBack": [
+      4.7,
+      true,
+      "torso 0–10° back from vertical"
+     ],
+     "headSunk": [
+      0.03,
+      true,
+      "head top 0–0.05 S below the shoulder line"
+     ],
+     "chestForward": [
+      0.16,
+      true,
+      "chest front ahead of the shoulder mass"
+     ],
+     "headPitch": [
+      0,
+      true,
+      "head pitch -2–2° (+ = down)"
+     ]
+    },
+    "pass": true
+   },
+   "horns": null,
+   "reach": [
+    0,
+    0
+   ]
+  }
+ },
+ "A2": {
+  "arms": [
+   {
+    "side": "L",
+    "short": 0,
+    "shoulder": [
+     0.44,
+     0.87,
+     0.08
+    ],
+    "elbow": [
+     1.028,
+     0.892,
+     0.379
+    ],
+    "wrist": [
+     0.62,
+     0.24,
+     0.42
+    ],
+    "target": [
+     0.62,
+     0.12,
+     0.42
+    ]
+   },
+   {
+    "side": "R",
+    "short": 0,
+    "shoulder": [
+     -0.44,
+     0.87,
+     0.08
+    ],
+    "elbow": [
+     -1.028,
+     0.892,
+     0.379
+    ],
+    "wrist": [
+     -0.62,
+     0.24,
+     0.42
+    ],
+    "target": [
+     -0.62,
+     0.12,
+     0.42
+    ]
+   }
+  ],
+  "root": [
+   -598.5,
+   -16.9,
+   343
+  ],
+  "peaks": {
+   "gripL": [
+    0.543,
+    0.585,
+    0.471
+   ],
+   "gripR": [
+    -0.534,
+    0.585,
+    0.477
+   ],
+   "ridge0": [
+    -0.555,
+    0.413,
+    0.683
+   ],
+   "ridge1": [
+    -0.399,
+    0.468,
+    0.578
+   ],
+   "ridge2": [
+    -0.244,
+    0.529,
+    0.473
+   ],
+   "ridge3": [
+    -0.088,
+    0.484,
+    0.684
+   ],
+   "ridge4": [
+    0.09,
+    0.455,
+    0.579
+   ],
+   "ridge5": [
+    0.246,
+    0.516,
+    0.474
+   ],
+   "ridge6": [
+    0.401,
+    0.473,
+    0.684
+   ],
+   "ridge7": [
+    0.557,
+    0.442,
+    0.579
+   ]
+  },
+  "screen": {
+   "aboveRidge": 0.1945,
+   "head": [
+    403,
+    465.8,
+    677,
+    769.3
+   ],
+   "headTopFrac": 0.2426,
+   "horns": null,
+   "eyes": [
+    [
+     585.7,
+     582.7
+    ],
+    [
+     494.3,
+     582.7
+    ]
+   ],
+   "eyesFromTop": 0.3035,
+   "armOffFrame": [
+    0.73,
+    0.732
+   ],
+   "W": 1080,
+   "H": 1920
+  },
+  "data": {
+   "pose": {
+    "torsoBack": -32.5,
+    "headSunk": 0.199,
+    "massTop": 1.197,
+    "guards": {},
+    "pass": true
+   },
+   "horns": null,
+   "reach": [
+    0,
+    0
+   ]
+  }
+ },
+ "A3": {
+  "arms": [
+   {
+    "side": "L",
+    "short": 0,
+    "shoulder": [
+     0.46,
+     0.88,
+     -0.04
+    ],
+    "elbow": [
+     1.034,
+     0.692,
+     0.226
+    ],
+    "wrist": [
+     0.292,
+     0.54,
+     0.363
+    ],
+    "target": [
+     0.246,
+     0.54,
+     0.474
+    ]
+   },
+   {
+    "side": "R",
+    "short": 0,
+    "shoulder": [
+     -0.46,
+     0.88,
+     -0.04
+    ],
+    "elbow": [
+     -1.034,
+     0.703,
+     0.233
+    ],
+    "wrist": [
+     -0.29,
+     0.553,
+     0.363
+    ],
+    "target": [
+     -0.244,
+     0.553,
+     0.473
+    ]
+   }
+  ],
+  "root": [
+   -598.5,
+   -10.9,
+   343
+  ],
+  "peaks": {
+   "gripL": [
+    0.543,
+    0.569,
+    0.471
+   ],
+   "gripR": [
+    -0.534,
+    0.569,
+    0.477
+   ],
+   "ridge0": [
+    -0.555,
+    0.397,
+    0.683
+   ],
+   "ridge1": [
+    -0.399,
+    0.452,
+    0.578
+   ],
+   "ridge2": [
+    -0.244,
+    0.513,
+    0.473
+   ],
+   "ridge3": [
+    -0.088,
+    0.468,
+    0.684
+   ],
+   "ridge4": [
+    0.09,
+    0.439,
+    0.579
+   ],
+   "ridge5": [
+    0.246,
+    0.5,
+    0.474
+   ],
+   "ridge6": [
+    0.401,
+    0.458,
+    0.684
+   ],
+   "ridge7": [
+    0.557,
+    0.426,
+    0.579
+   ]
+  },
+  "screen": {
+   "aboveRidge": 0.1575,
+   "head": [
+    410.9,
+    469.9,
+    668.5,
+    751
+   ],
+   "headTopFrac": 0.2447,
+   "horns": null,
+   "eyes": [
+    [
+     581.8,
+     572.3
+    ],
+    [
+     495.5,
+     561.2
+    ]
+   ],
+   "eyesFromTop": 0.2952,
+   "armOffFrame": [
+    0.493,
+    0.493
+   ],
+   "W": 1080,
+   "H": 1920
+  },
+  "data": {
+   "pose": {
+    "torsoBack": 4.7,
+    "headSunk": 0.031,
+    "massTop": 1.07,
+    "guards": {
+     "torsoBack": [
+      4.7,
+      true,
+      "torso 0–10° back from vertical"
+     ],
+     "headSunk": [
+      0.031,
+      true,
+      "head top 0–0.05 S below the shoulder line"
+     ],
+     "chestForward": [
+      0.16,
+      true,
+      "chest front ahead of the shoulder mass"
+     ]
+    },
+    "pass": true
+   },
+   "horns": null,
+   "reach": [
+    0,
+    0
+   ]
+  }
+ }
+}
