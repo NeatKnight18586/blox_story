@@ -392,7 +392,7 @@ function hpRow1(v) { const base = wormTile(v.pitch, v.fov); return {title: `row 
   const chk = checkMove(poseAt, kitTest(rayObjs(), [['hero', heroSamples(), isHero], ['stalk', stalkSamples().filter(p => p.y < 700), isStalk, .3]]));
   look(poseAt(u)); return {...r, kitOk: r.kitOk && chk.ok, extra: {...r.extra, move: {...v.move, u: +u.toFixed(3), check: chk}}}; }}; }
 // the hug: arms forward and wide round the bark, chest leaning in, head turned toward the lens side (cheek to the stalk), knees a little bent (pose data, V-POSE)
-const HUG = {rightShoulder: [-1.5, 0, .62], leftShoulder: [-1.5, 0, -.62], lowArm: [-.95, 0, .75], leftHip: [-.18, 0, -.04], rightHip: [.12, 0, .04], lean: .1};
+const HUG = {rightShoulder: [-1.45, 0, .3], leftShoulder: [-1.45, 0, -.3], lowArm: [-1.05, 0, .32], leftHip: [-.18, 0, -.04], rightHip: [.12, 0, .04], lean: .1};
 function heroHug(p, yawDeg, headTurn) { const s = samplePose('idle', 0); s.pivots.rightShoulder = HUG.rightShoulder; s.pivots.leftShoulder = HUG.leftShoulder; s.pivots.leftHip = HUG.leftHip; s.pivots.rightHip = HUG.rightHip;
   if (headTurn > 0) s.pivots.leftShoulder = [HUG.lowArm[0], 0, -HUG.lowArm[2]]; else s.pivots.rightShoulder = HUG.lowArm;   // the arm on the face side hugs LOWER: it never crosses the face
   s.pivots.head = [.08, headTurn, 0]; s.root.lean = HUG.lean; applyPoseSample(hero, s, {position: p.toArray(), yaw: yawDeg * D}); hero.root.updateMatrixWorld(true); }
@@ -400,19 +400,20 @@ function heroHug(p, yawDeg, headTurn) { const s = samplePose('idle', 0); s.pivot
 // hug the bark. The prompt's allowance: "a leaf instance in the stalk's leaf style". ONE extra blade = the stalk's leaf geometry + material verbatim, rooted IN a stem
 // at LEAF1.y studs, blade out along the bark normal (lifted LEAF1.lift°), the first leaf's length; on the sunlit side LEAF1.az° from the sun, away from the row-1
 // lens (R1a is checked against its farm tile by the MATCH gate). Static world piece (in every HP frame).
-const LEAF1 = {az: +(Q.get('leafaz') ?? -100), y: 4.5, lift: 6, sink: 1.2};
+const LEAF1 = {az: +(Q.get('leafaz') ?? -100), ys: [5, 7, 9, 11], lift: 6, sink: 1.2};
 let leaf1 = null;
 function placeLeaf1() { if (!stalk || leaf1) return leaf1; scene.updateMatrixWorld(true); const az = (sunAz() + LEAF1.az) * D, d = new T.Vector3(Math.sin(az), 0, Math.cos(az)), bark = []; stalk.stalk.traverse(m => { if (m.isMesh && m.visible) { m.geometry.computeBoundingSphere(); m.geometry.computeBoundingBox(); bark.push(m); } });
-  let h = null, azUsed = null, bestR = -1; for (let o = -30; o <= 30; o += 2.5) { const a2 = az + o * D, d2 = new T.Vector3(Math.sin(a2), 0, Math.cos(a2)); rc.set(d2.clone().multiplyScalar(900).setY(LEAF1.y), d2.clone().negate()); rc.far = 900;
-    const hh = rc.intersectObjects(bark, false)[0]; if (!hh?.face || !/big|med/.test(hh.object.name)) continue; const r = Math.hypot(hh.point.x, hh.point.z) - Math.abs(o) * .5;
-    if (r > bestR) { bestR = r; h = hh; azUsed = LEAF1.az + o; } }   // the OUTERMOST big / medium stem within ±30° (a kid on the outside of the tangle, no stem between him and the lens)
+  let h = null, azUsed = null, bestR = -1, yUsed = null; for (const yy of LEAF1.ys) { for (let o = -30; o <= 30; o += 2.5) { const a2 = az + o * D, d2 = new T.Vector3(Math.sin(a2), 0, Math.cos(a2)); rc.set(d2.clone().multiplyScalar(900).setY(yy), d2.clone().negate()); rc.far = 900;
+    const hh = rc.intersectObjects(bark, false)[0]; if (!hh?.face || !/big|med/.test(hh.object.name)) continue; const nn = hh.face.normal.clone().transformDirection(hh.object.matrixWorld);
+    if (Math.abs(nn.y) > .45 || nn.x * d2.x + nn.z * d2.z < .5) continue;   // a near-VERTICAL bark face looking out (not the top of a root lying on the ground)
+    const r = Math.hypot(hh.point.x, hh.point.z) - Math.abs(o) * .5; if (r > bestR) { bestR = r; h = hh; azUsed = LEAF1.az + o; yUsed = yy; } } if (h) break; }   // the OUTERMOST big / medium stem within ±30° (a kid on the outside of the tangle, no stem between him and the lens)
   if (!h) { info.leaf1 = {error: 'no stem hit within ±30° of az ' + LEAF1.az, bark: bark.length}; return null; }
   const n = h.face.normal.clone().transformDirection(h.object.matrixWorld).setY(0).normalize(), lift = LEAF1.lift * D, out = n.clone().multiplyScalar(Math.cos(lift)).setY(Math.sin(lift)).normalize();
   const side = new T.Vector3().crossVectors(new T.Vector3(0, 1, 0), out).normalize(), up = new T.Vector3().crossVectors(out, side).normalize(), q = new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(out, up, side.clone().negate()));
   const len = stalk.leaves.geometry && (() => { const M = new T.Matrix4(); stalk.leaves.getMatrixAt(0, M); return new T.Vector3().setFromMatrixScale(M).x; })();
   leaf1 = new T.Mesh(stalk.leaves.geometry, stalk.leaves.material); leaf1.name = 'leaf-first'; leaf1.castShadow = true; leaf1.receiveShadow = true; leaf1.position.copy(h.point).addScaledVector(n, -LEAF1.sink); leaf1.quaternion.copy(q); leaf1.scale.setScalar(len);
-  scene.add(leaf1); leaf1.updateMatrixWorld(true); leaf1.userData = {root: h.point.clone(), n, len, stem: h.object.name, az: azUsed}; return leaf1; }
-if (HP && Q.get('rows') !== '3') { try { placeLeaf1(); } catch (e) { info.leaf1 = {error: e.message}; } if (leaf1) info.leaf1 = {stem: leaf1.userData.stem, root: leaf1.userData.root.toArray().map(v => +v.toFixed(1)), len: +leaf1.userData.len.toFixed(1)}; }
+  scene.add(leaf1); leaf1.updateMatrixWorld(true); leaf1.userData = {root: h.point.clone(), n, len, stem: h.object.name, az: azUsed, y: yUsed}; return leaf1; }
+if (HP && Q.get('rows') !== '3') { try { placeLeaf1(); } catch (e) { info.leaf1 = {error: e.message}; } if (leaf1) info.leaf1 = {stem: leaf1.userData.stem, az: leaf1.userData.az, y: leaf1.userData.y, root: leaf1.userData.root.toArray().map(v => +v.toFixed(1)), len: +leaf1.userData.len.toFixed(1)}; }
 // the standing spot: feet on the blade (a ray down onto it) at x studs out from the root, chest ~1.4 studs from the bark (a ray back along the bark normal)
 function firstLeafSpot() { const L = leaf1; if (!L) return {tried: 0, why: {noLeaf: 'leaf not placed'}}; const bark = []; stalk.stalk.traverse(m => { if (m.isMesh && m.visible) bark.push(m); }); let best = null, tried = 0; const why = {noLeaf: 0, noBark: 0};
   const {root, n} = L.userData;
@@ -424,17 +425,23 @@ function hpRow2(v) { return {title: `row 2 ${v.id}: ` + v.note, need: ['stalk', 
   setSun(); aerial.set(1); showTownSide(0, WORM.townSide); const S0 = firstLeafSpot();
   if (!S0.feet) return {subjects: [hero.root], min: .25, kitOk: false, extra: {leaf: {error: 'no standable spot on the first leaf', tried: S0.tried, why: S0.why}}, focus: 20};
   const toB = leaf1.userData.n.clone().negate(), feet = S0.feet.clone(), yawB = Math.atan2(toB.x, toB.z) / D;
-  const turn = v.headTurn * D; heroHug(feet, yawB, turn); setFace6(hero, v.face);
-  const faceAz = yawB + v.headTurn, b = heroBox(), sub = [{name: 'hero', kind: 'thing', box: arr(b)}];
+  // the lens side: the azimuths round his head with 20 studs of free air (rays vs the stems / leaf / ground props), the one whose swing from his body's facing is
+  // nearest the plan's (headTurn + yaw); the head turns toward it (clamped to ±90°: the cheek on the bark), the plan's yaw stays the lens's offset from his face
+  heroHug(feet, yawB, 0); const head0 = heroBox().getCenter(new T.Vector3()).setY(feet.y + 4.4), objs0 = rayObjs().filter(o => !isHero(o)), free = [];
+  for (let a = 0; a < 360; a += 10) { const dd = new T.Vector3(Math.sin((yawB + a) * D), Math.sin(v.el * D), Math.cos((yawB + a) * D)).normalize(); rc.set(head0, dd); rc.far = 20; if (!rc.intersectObjects(objs0, false).length) free.push(a > 180 ? a - 360 : a); }
+  const want = v.headTurn + v.yaw, lensRel = free.length ? free.reduce((b, a) => Math.abs(a - want) < Math.abs(b - want) ? a : b) : want, sideSign = Math.sign(lensRel) || 1;
+  const headTurn = sideSign * Math.min(90, Math.max(30, Math.abs(lensRel) - Math.abs(v.yaw))), turn = headTurn * D; heroHug(feet, yawB, turn); setFace6(hero, v.face);
+  const faceAz = yawB + headTurn, b = heroBox(), hb = partBox(arr(b), 'head', 'actor'), sub = [{name: 'hero', kind: 'thing', box: {min: [Math.min(feet.x - 1.2, hb.min[0]), feet.y + 1.9, Math.min(feet.z - 1.2, hb.min[2])], max: [Math.max(feet.x + 1.2, hb.max[0]), b.max.y, Math.max(feet.z + 1.2, hb.max[2])]}}];   // waist up, body column + the head gate's head box (arms may crop): a CU (coverage gate .25)
   const test = kitTest(rayObjs(), [['hero', heroSamples(), isHero]]); let S = null, shot = null, tried = 0;
-  for (const dy of [0, 10, 20, 30]) { for (const de of [0, 10]) { tried++;   // + = the lens swings OUT from the bark tangent   // the plan's angle first, then the nearest ones, until the kit's deoccluder clears him
-    const sh = {type: 'CLOSE', subjects: ['hero'], angle: {yaw: faceAz + v.yaw + dy, el: v.el + de}, framing: {fov: v.fov, fill: v.fill, part: 'all'}, move: v.move.kind === 'static' ? {kind: 'static'} : {kind: v.move.kind, k: v.move.k}, dur: 1};
+  for (const dy of [0, 10, -10, 20]) { for (const de of [0, 10]) { tried++;   // the plan's angle first, then the nearest ones, until the kit's deoccluder clears him
+    const sh = {type: 'CLOSE', subjects: ['hero'], angle: {yaw: yawB + lensRel + sideSign * dy, el: v.el + de}, framing: {fov: v.fov, fill: v.fill, part: 'all'}, move: v.move.kind === 'static' ? {kind: 'static'} : {kind: v.move.kind, k: v.move.k}, dur: 1};
     const c = solveShot(sh, sub, {aspect: camera.aspect, test, deocc: {step: .5, maxForward: .15, maxBack: .15}}); if (!S || (c.ok && !S.ok)) { S = c; shot = sh; } if (c.ok) break; } if (S.ok) break; }
   look(S.sample(u)); fitShadow(feet, 40);
+  if (DEV && Q.has('dbg2')) { const n = leaf1.userData.n, P = feet.clone().addScaledVector(n, 45).setY(feet.y + 18); look({position: P.toArray(), target: feet.toArray(), fov: 50}); }   // ?dev only: an overview of the staging
   const groundY0 = (() => { rc.set(feet.clone().setY(feet.y - .3), new T.Vector3(0, -1, 0)); rc.far = 100; const g = rc.intersectObjects(meadow ? [meadow.group, ...(mud ? [mud.mesh] : [])] : [], true)[0]; return g ? g.point.y : 0; })();
   return {subjects: [hero.root], min: .25, kitOk: S.ok, face: true, focus: camera.position.distanceTo(feet), extra: {kit: {ok: S.ok, why: S.why, slide: S.slide, fov: +camera.fov.toFixed(1), yaw: +shot.angle.yaw.toFixed(1), el: shot.angle.el, tried},
     leaf: {piece: 'leaf-first (stalk leaf geometry + material, rooted in ' + leaf1.userData.stem + ')', xStuds: S0.x, slopeDeg: S0.slopeDeg, feetY: +feet.y.toFixed(2), aboveGround: +(feet.y - groundY0).toFixed(2), barkGap: +S0.barkD.toFixed(2), tried: S0.tried},
-    pose: 'hug (HUG pose data) + head turn ' + v.headTurn + '°', face: v.face, faceNote: "Face Pack has no eyes-shut face; '" + v.face + "' is the nearest mapped expression", move: {...v.move, u: +u.toFixed(3)}},
+    pose: 'hug (HUG pose data) + head turn ' + headTurn + '°', lensFromBody: lensRel, freeAz: free, face: v.face, faceNote: "Face Pack has no eyes-shut face; '" + v.face + "' is the nearest mapped expression", move: {...v.move, u: +u.toFixed(3)}},
     after: () => { setFace6(hero, 'neutral'); }}; }}; }
 // ROW 3: the lens under (or at) the Rain deck, near the stems; candidates scored: the kit's ray test + clearance + K-CLOUD ok, W1 visible, W1 SMALLEST on screen
 function hpRow3(v) { return {title: `row 3 ${v.id}: ` + v.note, need: ['stalk', 'aerial', 'town0', 'meadow', 'land'], f: (u = 0) => {
@@ -483,9 +490,12 @@ function dropGate(w, h, focus, Lwith) { const grounds = new Set(); for (const o 
   let g = 0, clear = 0; for (let y = 0; y < MH; y++) { const yi = MH - 1 - y; for (let x = 0; x < MW; x++) if (gm[(yi * MW + x) * 4] > 127) { g++; if (Math.abs(Lwith[y * MW + x] - Lno[y * MW + x]) < 12.75) clear++; } }
   const s = clear / (MW * MH); return {groundShare: +(g / (MW * MH)).toFixed(3), throughGaps: +s.toFixed(3), lensAboveGround: +camera.position.y.toFixed(1), min: .05, pass: s >= .05 && camera.position.y >= 300}; }
 // FACE: the face decal faces the lens (<= 75° off) and >= 90 % unoccluded, inside the frame
-function faceGate() { const fl = hero.faceLayer; if (!fl) return {pass: false, why: 'no face layer'}; const v = visibility([fl], 0), q = new T.Quaternion(); hero.pivots.head.getWorldQuaternion(q);
+// the decal's lowest rows sit in the neck seam inside his own torso top at EVERY angle (measured R2a dev: .848 with, .986 without the torso), so his torso is not
+// counted as an occluder; his arms, legs, the leaf, the stems and the world are (raw = with the torso, reported)
+function faceGate() { const fl = hero.faceLayer; if (!fl) return {pass: false, why: 'no face layer'}; const raw = visibility([fl], 0), tor = []; hero.root.traverse(o => { if (o.isMesh && o.name === 'torso' && o.visible) { tor.push(o); o.visible = false; } });
+  const v = visibility([fl], 0), q = new T.Quaternion(); tor.forEach(o => { o.visible = true; }); hero.pivots.head.getWorldQuaternion(q);
   const fwd = new T.Vector3(0, 0, 1).applyQuaternion(q), toCam = camera.position.clone().sub(fl.getWorldPosition(new T.Vector3())).normalize(), off = Math.acos(Math.max(-1, Math.min(1, fwd.dot(toCam)))) / D;
-  return {offLensDeg: +off.toFixed(1), coverage: v.coverage, unoccluded: v.unoccluded, pass: off <= 75 && v.unoccluded >= .9 && v.coverage > .002}; }
+  return {offLensDeg: +off.toFixed(1), coverage: v.coverage, unoccluded: v.unoccluded, unoccludedWithTorso: raw.unoccluded, pass: tor.length === 1 && off <= 75 && v.unoccluded >= .9 && v.coverage > .002}; }
 const HS = HP ? await fetchJson('stories/last-floor/hook-shots.json') : null, HPV = {};
 if (HP) { for (const k of Object.keys(TILES)) delete TILES[k];
   for (const row of HS.rows) if ((Q.get('rows') ?? '1,2,3').split(',').map(Number).includes(row.row)) for (const v of row.variants) { HPV[v.id] = {row: row.row, syncU: row.syncU};

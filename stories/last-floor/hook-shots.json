@@ -84,10 +84,10 @@
     {
      "id": "R2a",
      "headTurn": 85,
-     "yaw": 15,
-     "el": 18,
+     "yaw": 35,
+     "el": 6,
      "fov": 30,
-     "fill": 0.9,
+     "fill": 0.95,
      "face": "scared",
      "move": {
       "kind": "static"
@@ -97,10 +97,10 @@
     {
      "id": "R2b",
      "headTurn": 85,
-     "yaw": 15,
-     "el": 18,
+     "yaw": 35,
+     "el": 6,
      "fov": 30,
-     "fill": 0.9,
+     "fill": 0.95,
      "face": "scared",
      "move": {
       "kind": "push",
@@ -111,10 +111,10 @@
     {
      "id": "R2c",
      "headTurn": 85,
-     "yaw": 28,
-     "el": 30,
+     "yaw": 45,
+     "el": 14,
      "fov": 30,
-     "fill": 0.9,
+     "fill": 0.95,
      "face": "scared",
      "move": {
       "kind": "drift",

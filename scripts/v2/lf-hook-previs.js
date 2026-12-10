@@ -17,7 +17,7 @@ try {
   for (const PG of PAGES) { const ids = HS.rows.filter(r => PG.rows.includes(r.row)).flatMap(r => r.variants.map(v => ({id: v.id, moves: v.move.kind !== 'static'}))).filter(x => !ONLY || ONLY.includes(x.id)); if (!ids.length) continue;
     const page = await browser.newPage({viewport: {width: 360, height: 640}}), perr = []; page.on('pageerror', e => perr.push(e.message)); page.on('console', m => { if (m.type() === 'error') perr.push(m.text()); });
     page.on('response', r => r.status() >= 400 && perr.push(`${r.status()} ${r.url().replace(server.url, '')}`));
-    const t0 = Date.now(); await page.goto(`${server.url}/engine/fixtures/lastfloor/hookworld.html?set=hp&towns=${TOWN}&rows=${PG.rows.join(',')}${PG.q}${process.env.HW_DEV ? '&dev=1' : ''}`);
+    const t0 = Date.now(); await page.goto(`${server.url}/engine/fixtures/lastfloor/hookworld.html?set=hp&towns=${TOWN}&rows=${PG.rows.join(',')}${PG.q}${process.env.HW_DEV ? '&dev=1' + (process.env.HW_DEV.length > 1 ? '&' + process.env.HW_DEV : '') : ''}`);
     await page.waitForFunction(() => window.__hookworld?.ready || null, null, {timeout: 1500000}).catch(e => { console.error(perr.join('\n')); throw e; });
     const P = {rows: PG.rows, query: PG.q, loadSeconds: (Date.now() - t0) / 1000, ...(await page.evaluate(() => ({info: window.__hookworld.info, fixtureErrors: window.__hookworld.errors, hp: window.__hookworld.hp})))};
     rep.pages.push(P); console.log('page rows', PG.rows.join(','), 'info', JSON.stringify(P.info).slice(0, 600)); for (const e of P.fixtureErrors) console.log('FAIL asset:', e);
