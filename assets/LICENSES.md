@@ -36,6 +36,7 @@ They are downloaded by the farm job `.github/workflows/assets.yml` into a cache 
 | sky_syferfontein | Syferfontein 6d Clear (Pure Sky) (`syferfontein_6d_clear_puresky`) | hdri | 1129809 | https://polyhaven.com/a/syferfontein_6d_clear_puresky |
 | sky_qwantani_morning | Qwantani Mid Morning (Pure Sky) (`qwantani_mid_morning_puresky`) | hdri | 1121866 | https://polyhaven.com/a/qwantani_mid_morning_puresky |
 | sky_lastfloor | Kloofendal 48d Partly Cloudy (Pure Sky) (`kloofendal_48d_partly_cloudy_puresky`) | hdri | 1435119 | https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky |
+| sky_lastfloor_clear | Kloofendal 43d Clear (Pure Sky) (`kloofendal_43d_clear_puresky`) | hdri | 1184531 | https://polyhaven.com/a/kloofendal_43d_clear_puresky |
 | sky_moonrise | Qwantani Moonrise (Pure Sky) (`qwantani_moonrise_puresky`) | hdri | 1272812 | https://polyhaven.com/a/qwantani_moonrise_puresky |
 | street_late | Venice Sunset (`venice_sunset`) | hdri | 1440400 | https://polyhaven.com/a/venice_sunset |
 | city_late_morning | Kloofendal 48d Partly Cloudy (Pure Sky) (`kloofendal_48d_partly_cloudy_puresky`) | hdri | 1435119 | https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky |
