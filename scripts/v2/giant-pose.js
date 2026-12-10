@@ -214,6 +214,10 @@ export async function build({v, face, want}) {
     out.close = {png, eyes: eyesPng, eyeP, size: CW};
     renderer.setSize(W, H, false);
   }
+  if (want.keep) {   // opt-in (B3 FROST LETTERS look-dev): keep the built Giant in the scene; window.__giantKeep = {G, mouth (world), restore()}
+    const mo = G.localToWorld(new T.Vector3(...PL.poseMouth(v, face))); window.__giantKeep = {G, S, mouth: mo.toArray(), eyes: eyes.map(e => e.getWorldPosition(new T.Vector3()).toArray()), surf, eyeM, gainC: ev.gainC ?? 1, tint: ev.tint, gain: ev.gain,
+      restore() { if (surf) surf.dispose(); G.removeFromParent(); for (const [o, vv] of hidden) o.visible = vv; faceL.forEach(l => l.visible = true); for (const [o, y] of ridgeS) o.scale.y = y; }};
+    out.mouth = mo.toArray(); if (surf) out.surface = surf.info; return out; }
   if (surf) { out.surface = surf.info; surf.dispose(); }
   G.removeFromParent(); for (const [o, vv] of hidden) o.visible = vv; faceL.forEach(l => l.visible = true); for (const [o, y] of ridgeS) o.scale.y = y;
   return out;

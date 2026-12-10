@@ -31,6 +31,10 @@ export function buildPoseForm(v, face, expr = 'neutral') {
   return blobs;
 }
 export const poseEyes = (v, face) => { const X = xf(headMatrix(v.headRot), v.head.c), e = v.eyesAt ?? face.eyes.c; return [1, -1].map(sx => X([sx * e[0], e[1], e[2]])); };
+// opt-in (B3 FROST LETTERS): the mouth slot (local, S ratios): the face's mouth blob centre pushed to its front surface (+ z by the blob's
+// z radius + `fwd`), head-rotated like the eyes; face.mouthAt overrides
+export const poseMouth = (v, face, fwd = .02) => { const b = face.blobs.find(x => x.n === 'mouth'), X = xf(headMatrix(v.headRot), v.head.c);
+  const p = face.mouthAt ?? (b ? [b.c[0], b.c[1], b.c[2] + (b.r?.[2] ?? 0) + fwd] : [0, -.13, .24]); return X(p); };
 export function poseMarks(v, face, expr = 'neutral') {
   const X = xf(headMatrix(v.headRot), v.head.c), m = faceMarks({...face, pitch: 0}, expr, [0, 0, 0]), out = {};
   for (const [k, pts] of Object.entries(m)) out[k] = pts.map(X); return out;
