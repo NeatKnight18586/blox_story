@@ -21,7 +21,7 @@ test('chariot + dust: pure functions of t, the chariot rolls -x and ends at x1',
 test('house: marks inside the room, 4 stools + 4 plates on the table, doorway on the dividing wall, bed against the end wall', () => {
   for (const k of Object.keys(HOUSE.marks)) { const m = houseMark(k); assert.ok(inRoom(m.pos[0], m.pos[2]), k); }
   assert.equal(stoolSpots().length, 4); const T = HOUSE.table; for (const p of plateSpots()) assert.ok(Math.abs(p.pos[0] - T.x) <= T.w / 2 && Math.abs(p.pos[2] - T.z) <= T.d / 2 + .1, 'plate on the table ' + p.i);
-  assert.equal(HOUSE.door.x, 0); assert.ok(bedBox().x1 <= HOUSE.room.x1); assert.ok(HOUSE.mirror.z - HOUSE.mirror.r > HOUSE.room.zBack);
+  assert.equal(HOUSE.door.x, 0); assert.ok(bedBox().x1 <= HOUSE.room.x1); assert.ok(HOUSE.mirror.z - .5 > HOUSE.room.zBack);
   assert.ok(HOUSE.windows.length === 2 && HOUSE.light.night.moonI > 0 && HOUSE.light.night.lampI > HOUSE.light.day.lampI);
 });
 test('candle: a pure function of t, burns from full to .3 x', () => {
