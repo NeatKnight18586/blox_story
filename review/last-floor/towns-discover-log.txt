@@ -1,0 +1,45 @@
+town 8915687805 {"id":8915687805,"keyword":"village","name":"Village House","creator":"TannyTzx9","creatorType":"User","creatorId":1876768308,"verified":false,"type":10,"publicDomain":true,"forSale":false,"price":null,"desc":"made by me","created":"2022-02-23T18:47:26.023Z","updated":"2022-02-23T18:47:26.04Z","ok":
+town 15485395576 {"id":15485395576,"keyword":"village","name":"Village House","creator":"Thiagozts","creatorType":"User","creatorId":1249445308,"verified":false,"type":10,"publicDomain":true,"forSale":false,"price":null,"desc":"a small village house.","created":"2023-11-28T01:44:01.507Z","updated":"2024-02-05T14:45:
+town 11435084405 {"id":11435084405,"keyword":"town","name":"Town map","creator":"Bruno_B44","creatorType":"User","creatorId":3637007869,"verified":false,"type":10,"publicDomain":true,"forSale":false,"price":null,"desc":"...","created":"2022-10-31T18:21:23.42Z","updated":"2022-10-31T18:21:23.423Z","ok":true,"why":nul
+town 14823232878 {"id":14823232878,"keyword":"town","name":"Town of Robloxia","creator":"castlejack","creatorType":"User","creatorId":41180798,"verified":false,"type":10,"publicDomain":true,"forSale":false,"price":null,"desc":"","created":"2023-09-19T14:39:21.983Z","updated":"2023-09-19T22:40:00.95Z","ok":true,"why"
+town 18854477091 {"id":18854477091,"keyword":"town","name":"Mapa (Abandoned town)","creator":"xXkicho2012Xx2","creatorType":"User","creatorId":2271859830,"verified":false,"type":10,"publicDomain":true,"forSale":false,"price":null,"desc":"Map inspired in dead town","created":"2024-08-08T01:36:21.283Z","updated":"2024
+town 135220655840526 {"id":135220655840526,"keyword":"small town","name":"Medieval Beautiful Small Town House Exterior Inter","creator":"fedeloz13","creatorType":"User","creatorId":5087250605,"verified":false,"type":10,"publicDomain":true,"forSale":false,"price":null,"desc":"Best Model","created":"2026-02-05T13:11:18.42
+town 487658541 {"id":487658541,"keyword":"small town","name":"Small Town (V1.1.0)","creator":"timefast","creatorType":"User","creatorId":6422764,"verified":false,"type":10,"publicDomain":true,"forSale":false,"price":null,"desc":"Just a small town that can be used for roleplaying in your games! Water needed to be a
+town 3198221818 {"id":3198221818,"keyword":"small town","name":"Small town For zombie map","creator":"SpaceClord","creatorType":"User","creatorId":148275498,"verified":false,"type":10,"publicDomain":true,"forSale":false,"price":null,"desc":"This was made By TACHASEDX","created":"2019-05-19T23:52:03.81Z","updated":"
+town 103342942113324 {"id":103342942113324,"keyword":"small town","name":"small town pack","creator":"YT_kraky","creatorType":"User","creatorId":3302750677,"verified":false,"type":10,"publicDomain":true,"forSale":false,"price":null,"desc":"a small town model for use in games :>","created":"2025-03-21T18:46:54.04Z","upda
+town 85384269969305 {"id":85384269969305,"keyword":"small town","name":"Small Building Brick House Town City Buildings Kit","creator":"Content Deleted - 158552482","creatorType":"Group","creatorId":158552482,"verified":false,"type":10,"publicDomain":true,"forSale":false,"price":null,"desc":"Small Building 575 parts, 4 
+town 13991147764 {"id":13991147764,"keyword":"small town","name":"Fallout Red Rocket Small Town","creator":"Soja4life","creatorType":"User","creatorId":2419700169,"verified":false,"type":10,"publicDomain":true,"forSale":false,"price":null,"desc":"Fallout Red Rocket Small Town","created":"2023-07-08T01:34:08.633Z","u
+town 87269681289893 {"id":87269681289893,"keyword":"small town","name":"Small Medieval Town","creator":"Ilves1555","creatorType":"User","creatorId":1753342756,"verified":false,"type":10,"publicDomain":true,"forSale":false,"price":null,"desc":"A small fantasy medieval town/city/village/castle/fort/fortress I made in ble
+town 89668928964280 {"id":89668928964280,"keyword":"farm village","name":"Farm Town Models Map Farmhouse Village Farmer Hall","creator":"Content Deleted - 158552482","creatorType":"Group","creatorId":158552482,"verified":false,"type":10,"publicDomain":true,"forSale":false,"price":null,"desc":"Farm Town Models A whole m
+town 10724836790 {"id":10724836790,"keyword":"farm village","name":"Napoleonic Village (Farm)","creator":"Annomilies","creatorType":"User","creatorId":1559222395,"verified":false,"type":10,"publicDomain":true,"forSale":false,"price":null,"desc":"","created":"2022-08-26T19:18:37.24Z","updated":"2022-08-26T19:18:37.25
+towns 14 digested of 32 [{"kw":"village","http":200,"n":8},{"kw":"medieval village","http":200,"n":8},{"kw":"town","http":200,"n":8},{"kw":"small town","http":200,"n":8},{"kw":"farm village","http":200,"n":8},{"kw":"village houses","http":200,"n":8},{"kw":"market town","http":200,"n":8},{"kw":"cottages","http":200,"n":8}]
+items 0 / 0 ok; routes {"none":106,"key":1239,"undefined":18}
+8915687805 A ok [39.7,46.8,40.4]
+8915687805 B ok [39.7,46.8,40.4]
+15485395576 A ok [43.1,32.5,32.5]
+15485395576 B ok [43.1,32.5,32.5]
+11435084405 A ok [666.7,113.4,666.1]
+11435084405 B ok [666.7,113.4,666.1]
+14823232878 A ok [1828,362,1756]
+14823232878 B ok [1828,362,1756]
+18854477091 A ok [607.8,124,702]
+18854477091 B ok [607.8,124,702]
+135220655840526 A ok [50.7,67.8,37.5]
+135220655840526 B ok [50.7,67.8,37.5]
+487658541 A ok [1649,159.4,1591]
+487658541 B ok [1649,159.4,1591]
+3198221818 A ok [368.7,56,217.3]
+3198221818 B ok [368.7,56,217.3]
+103342942113324 A ok [2928.4,251.7,3029.6]
+103342942113324 B ok [2928.4,251.7,3029.6]
+85384269969305 A ok [34.3,24.4,28.7]
+85384269969305 B ok [34.3,24.4,28.7]
+13991147764 A ok [337.8,83.8,268.7]
+13991147764 B ok [337.8,83.8,268.7]
+87269681289893 A ok [56,17.6,56]
+87269681289893 B ok [56,17.6,56]
+89668928964280 A ok [317,27.2,292]
+89668928964280 B ok [317,27.2,292]
+10724836790 A ok [48.1,7.4,47.9]
+10724836790 B ok [48.1,7.4,47.9]
+candidates 32 digested 14 renders 28
