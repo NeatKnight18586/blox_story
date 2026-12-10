@@ -164,3 +164,9 @@ After the hook: store6 port decision + C-NEW (Opus), then the approved NEW KITs,
 - Row 3 is fixed INSIDE the hook previs: haze by DISTANCE FROM THE CAMERA (the near stalk solid at any height), W1 far below and tiny, a real distant landscape instead of flat grey strips.
 - Next session = HOOK PREVIS rows 1–3 (house format: per-row stills with 2–3 camera variants + gates + a 3-frame motion strip per row). The failing giant-vest test in tests/v2 (pre-existing since RIG-3d or earlier) is fixed first.
 
+## HOOK PREVIS DECISIONS (Mark, 2026-12-10)
+- ROW 1 APPROVED as previs: R1a (static).
+- ROW 2 = an INSERT SET ("cheat the shot"): choose a clear camera spot first (the outer face of an outermost big stem with open air outside it: the ground just below, the meadow/W1 behind), then place an extra first leaf (stalk geometry + material) and the hero there; the camera looks back at him. The stalk itself is unchanged.
+- ROW 3: the camera rises to WHITE/GOLD tier height (not Rain) and looks AWAY from W1, out over the fields (W1 a speck at the frame edge or out of frame); W1 stays where it is; keep the near-stalk contrast gate and the town ≤ .06 gate. The decks below must read as FLOATING (a soft shadow under them, haze between them and the ground), not as snow on the ground.
+- Farm: split rows 1–2 and row 3 into separate shards (row-3 variants take ~3 min each; the last run hit the 60-min job timeout).
+
