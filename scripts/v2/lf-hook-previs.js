@@ -1,7 +1,8 @@
 // scripts/v2/lf-hook-previs.js — HOOK PREVIS (THE LAST FLOOR, PICTURE_LOCK rows 1–3; the plan stories/last-floor/hook-shots.json), modelled on the sea-rope
 // previs format (scripts/v2/hook-previs.js): every variant rendered THROUGH the HOOK-WORLD-3 page (engine/fixtures/lastfloor/hookworld.html?set=hp, the same
 // world, kits and gates) at its SYNC frame + a 3-frame MOTION STRIP (u = 0 / .5 / 1) for every variant that moves. Two page loads: rows 1–2 (haze lastfloor3 =
-// the approved R1a) and row 3 (&haze=lastfloor3c&land=1: the clear bubble round the high lens + the far land). Missing assets = FAIL naming the id (never faked).
+// the approved R1a) and row 3 (PREVIS 2: &haze=lastfloor3g&land=1&cshadow=1: the clear bubble + the low ground haze round the high lens, the far land, the decks'
+// cloud shadow). Missing assets = FAIL naming the id (never faked). PREVIS 2 farm: 4 shards via --only (assets.yml jobs lfhp2 / lfhp2collect, keyword lfhookprevis2).
 //   node scripts/v2/lf-hook-previs.js [--out renders/lfhp] [--json review/last-floor/hook-previs-raw.json] [--w 540 --h 960] [--only R1a,R3b]   (HW_DEV=1: local smoke)
 // then: python3 scripts/v2/lf-hook-previs-join.py (sheet review/last-floor/hook-previs.png, hook-previs.json, hookprevis.txt)
 import {writeFileSync, mkdirSync, readFileSync} from 'node:fs';

@@ -252,7 +252,7 @@ if (HWX && stalk?.deckClouds) { const away = HW3 && Q.get('deckdir') === 'toward
 // HOOK PREVIS 2 (row-3 page only, &cshadow=1): the decks' CLOUD SHADOW from the one sun (parts/cloudvol.js deckShadowProxy: caster-only sheets, alpha = the deck's own
 // vertical opacity); the far-land fields receive it too (the meadow already does). Rows 1–2 (R1a locked) are built without it: their shadow frustum is ~30 studs anyway.
 const CSHADOW = HP && Q.has('cshadow') && !!stalk?.deckClouds;
-if (CSHADOW) { info.cloudShadow = {}; stalk.tiers.forEach(tg => { const m = tg.children.find(c => /^cloudvol-/.test(c.name)), px = deckShadowProxy(T, m, tg.userData.vol, {slant: 1 / Math.max(.2, setSun().y)}); tg.add(px); info.cloudShadow[tg.name] = px.userData.meanAlpha; });
+if (CSHADOW) { info.cloudShadow = {}; stalk.tiers.forEach(tg => { const m = tg.children.find(c => /^cloudvol-/.test(c.name)), px = deckShadowProxy(T, m, tg.userData.vol, {slant: 1 / Math.max(.2, setSun().y), steps: 32}); tg.add(px); info.cloudShadow[tg.name] = px.userData.meanAlpha; });
   farland?.ring && (farland.ring.receiveShadow = true); }
 // the town BESIDE the base: the smallest turn (townkit `side`, 75–135°, toward screen-right, the side away from the hero) at which the whole town box sits to the
 // right of the stalk's foot on screen (never in front of it); without a camera (H5 / H6) the middle of the range
@@ -455,10 +455,10 @@ function hpRow2(v) { return {title: `row 2 ${v.id}: ` + v.note, need: ['stalk', 
 // locally; it is ASSERTED on load: a ray back along the normal must hit THAT stem within .5 stud of the point, else a hard FAIL naming both ids (no fallback).
 // The insert leaf exists only while a row-2 frame is rendered (an insert set: it is never in the row-1 frames, so R1a's MATCH is untouched).
 // The hug (HUG2 pose data; pivots are XYZ Euler: [-~π/2, 0, θ] = the arm level and forward, opened θ to the side): body pressed to the bark (chest ~.7 stud
-// from it), both arms reaching ROUND the stem (the far arm forward and ~50° wide round the curve of the bark, not straight out in front; the face-side arm reaches UP round the stem above his head,
+// from it), both arms reaching ROUND the stem (the far arm forward, ~20° down and ~50° wide round the curve of the bark (under his chin from the lens side), not straight out in front; the face-side arm reaches UP round the stem above his head,
 // clinging: an arm on the lens side at chest height crossed his face in every lens spot, measured), head turned
 // to the lens (the cheek on the bark), Face Pack 'scared'.
-const HUG2 = {shoulder: [-1.45, 0, .85], upArm: [-2.55, 0, .3], leftHip: [-.12, 0, -.08], rightHip: [.1, 0, .08], lean: .06, chest: .7};
+const HUG2 = {shoulder: [-1.2, 0, .85], upArm: [-2.55, 0, .3], leftHip: [-.12, 0, -.08], rightHip: [.1, 0, .08], lean: .06, chest: .7};
 function heroHug2(p, yawDeg, headTurn) { const s = samplePose('idle', 0); s.pivots.rightShoulder = [HUG2.shoulder[0], 0, HUG2.shoulder[2]]; s.pivots.leftShoulder = [HUG2.shoulder[0], 0, -HUG2.shoulder[2]];
   s.pivots.leftHip = HUG2.leftHip; s.pivots.rightHip = HUG2.rightHip; if (headTurn > 0) s.pivots.leftShoulder = [HUG2.upArm[0], 0, -HUG2.upArm[2]]; else s.pivots.rightShoulder = [HUG2.upArm[0], 0, HUG2.upArm[2]];   // the face-side (near) arm reaches UP round the stem above his head (clinging): it never crosses the face
   s.pivots.head = [.05, headTurn, 0]; s.root.lean = HUG2.lean; applyPoseSample(hero, s, {position: p.toArray(), yaw: yawDeg * D}); hero.root.updateMatrixWorld(true); }
@@ -580,7 +580,7 @@ function nearStalk(R, w, h, focus) { NEARW.userData.sh && (NEARW.userData.sh.uni
 // DROP: the ground far below reads THROUGH the decks: ground pixels (meadow / mud / fields / town / far hills) whose luma barely changes when the decks are drawn
 // (|dL| < .05: no cloud in front of them) cover >= 5 % of the frame, and the lens is >= 300 studs above that ground
 function dropGate(w, h, focus, Lwith) { const grounds = new Set(); for (const o of [meadow?.group, mud?.mesh, horizon?.mesh, farland?.group, towns[0]?.prop]) o?.traverse(m => m.isMesh && grounds.add(m));
-  const saved = []; scene.traverse(o => { if (!o.isMesh) return; saved.push([o, o.material, o.visible]); if (/cloudvol|mist|fog/.test(o.name)) { o.visible = false; return; } o.material = grounds.has(o) ? WHITE : BLACK; });
+  const saved = []; scene.traverse(o => { if (!o.isMesh) return; saved.push([o, o.material, o.visible]); if (/cloudvol|^cloudshadow|mist|fog/.test(o.name)) { o.visible = false; return; }   /* the caster-only cloud-shadow sheets are not occluders */ o.material = grounds.has(o) ? WHITE : BLACK; });
   const bg = scene.background, env = scene.environment; scene.background = null; scene.environment = null; renderer.setRenderTarget(mrt); renderer.setClearColor('#000', 1); renderer.clear(); renderer.render(scene, camera);
   renderer.readRenderTargetPixels(mrt, 0, 0, MW, MH, px); renderer.setRenderTarget(null); for (const [o, m, vv] of saved) { o.material = m; o.visible = vv; } scene.background = bg; scene.environment = env; const gm = px.slice();
   const V = vols(); V.forEach(o => { o.visible = false; }); post.render(scene, camera, {w, h, exposure: EXPO, dofK: 0, focus, bloom: .5, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true}); const Lno = lumaFrame(MW, MH); V.forEach(o => { o.visible = true; });

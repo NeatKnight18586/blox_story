@@ -64,12 +64,12 @@
    "variants": [
     {
      "id": "R2a",
-     "th": -92,
-     "el": 10,
+     "th": -72,
+     "el": 12,
      "move": {
       "kind": "static"
      },
-     "note": "his side, the lens along the bark (92 deg round from the facet's normal; the sun beside the lens), slightly above, static",
+     "note": "behind his shoulder (72 deg round from the facet's normal, the sun beside the lens), the face turned to the lens over the shoulder, slightly above, static",
      "insert": true,
      "face": "scared",
      "fov": 32,
@@ -80,13 +80,13 @@
     },
     {
      "id": "R2b",
-     "th": -84,
+     "th": 66,
      "el": 22,
      "move": {
       "kind": "push",
       "k": 0.08
      },
-     "note": "the same side, higher (more of the leaf and the ground below), a slow push in",
+     "note": "the OTHER side (66 deg round), higher (the leaf and the ground below), a slow push in",
      "insert": true,
      "face": "scared",
      "fov": 32,
@@ -97,13 +97,13 @@
     },
     {
      "id": "R2c",
-     "th": -70,
-     "el": 16,
+     "th": -60,
+     "el": 20,
      "move": {
       "kind": "drift",
       "k": 0.06
      },
-     "note": "70 deg round (more of his back, the face over his shoulder), a slow drift",
+     "note": "60 deg round on the sun side, a slow drift",
      "insert": true,
      "face": "scared",
      "fov": 32,
@@ -128,7 +128,7 @@
     ],
     "lift": 6,
     "sink": 0.6,
-    "leafK": 0.16
+    "leafK": 0.12
    }
   },
   {
@@ -163,15 +163,14 @@
       "by": 35
      },
      "yaws": [
-      -60,
-      -75,
-      -45,
-      -90
+      -50,
+      -80,
+      -106
      ],
      "pitches": [
-      -26,
-      -32,
-      -20
+      -24,
+      -20,
+      -28
      ],
      "outs": [
       1.6,
@@ -179,7 +178,7 @@
       2.0
      ],
      "fov": 62,
-     "sx": -1.0,
+     "sx": -1.1,
      "nearR": 300,
      "move": {
       "kind": "rise",
@@ -195,15 +194,14 @@
       "to": "gold"
      },
      "yaws": [
-      -60,
-      -75,
-      -45,
-      -90
+      -50,
+      -80,
+      -106
      ],
      "pitches": [
-      -26,
-      -32,
-      -20
+      -24,
+      -20,
+      -28
      ],
      "outs": [
       1.6,
@@ -211,7 +209,7 @@
       2.0
      ],
      "fov": 62,
-     "sx": -1.0,
+     "sx": -1.1,
      "nearR": 300,
      "move": {
       "kind": "drift",
@@ -228,15 +226,14 @@
       "by": 35
      },
      "yaws": [
-      -60,
-      -75,
-      -45,
-      -90
+      -50,
+      -80,
+      -106
      ],
      "pitches": [
-      -26,
-      -32,
-      -20
+      -24,
+      -20,
+      -28
      ],
      "outs": [
       1.6,
@@ -244,7 +241,7 @@
       2.0
      ],
      "fov": 62,
-     "sx": -1.0,
+     "sx": -1.1,
      "nearR": 300,
      "move": {
       "kind": "rise",
@@ -253,7 +250,7 @@
      "note": "Gold height (35 studs over the Gold deck), looking away from W1 over every deck below, a slow rise (20 studs)"
     }
    ],
-   "viewNote": "'away from W1' = the view azimuth W1 + 180 + yaw: yaw -60 first (W1 ~120 deg off the view, out of frame; the ONE sun ~90 deg to the right: side light, and the decks' shadows fall INTO the view; looking straight away (yaw 0) points into the sun's half: every deck shadow falls behind the lens, measured 0 %)"
+   "viewNote": "the view azimuth = W1's azimuth + 180 + yaw. Measured in dev (sweep of 10 yaws at Gold height): yaw 0 to +100 (straight away from W1 and east) looks into the ONE sun's half (az 55): every deck shadow falls behind the lens; yaw -50 (view ~az 336, 50 deg off straight-away) keeps W1 out of frame, puts the sun ~80 deg to the right (side light: the decks' shadows fall across the view) and passes drop / near-stalk / town; -80 / -106 are the next candidates (sun more behind the lens)."
   }
  ]
 }
