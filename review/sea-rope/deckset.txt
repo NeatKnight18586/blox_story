@@ -1,0 +1,22 @@
+frames joined: 1 of 8
+1 DS-01   FAIL luma None not rendered: set not built: set mark KNOTMASTER: no open deck spot at the exact set position (-12.3, 17.6)
+2 DS-02   FAIL luma None not rendered: set not built: set mark KNOTMASTER: no open deck spot at the exact set position (-12.3, 17.6)
+3 DS-03   FAIL luma None not rendered: set not built: set mark KNOTMASTER: no open deck spot at the exact set position (-12.3, 17.6)
+4 DS-04   FAIL luma None not rendered: set not built: set mark KNOTMASTER: no open deck spot at the exact set position (-12.3, 17.6)
+5 DS-05   FAIL luma None not rendered: set not built: set mark KNOTMASTER: no open deck spot at the exact set position (-12.3, 17.6)
+6 DS-06   FAIL luma None not rendered: set not built: set mark KNOTMASTER: no open deck spot at the exact set position (-12.3, 17.6)
+7 DS-07   FAIL luma None not rendered: set not built: set mark KNOTMASTER: no open deck spot at the exact set position (-12.3, 17.6)
+8 SPI-01  FAIL luma 0.323 luma 0.32 outside 0.42-0.55
+unmet set needs: ['mastBase: no mast base within 4 studs of the patch', 'barrels: no barrel in the patch', 'marks: actor mark not open: KNOTMASTER', "nbRail: the neighbour's hull starts 25 studs across the gap (asked 6 +- 3)"]
+set fails: ['set mark KNOTMASTER: no open deck spot at the exact set position (-12.3, 17.6)']
+rendered all False
+# tests 41
+# suites 0
+# pass 41
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 165.758438
+golden shots: none approved yet, nothing to compare
+PASS no Roblox files tracked (D6)
