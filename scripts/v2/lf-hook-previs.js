@@ -16,6 +16,7 @@ const PAGES = [{rows: [1, 2], q: ''}, {rows: [3], q: '&haze=lastfloor3g&land=1&c
 const server = await startServer(process.cwd()), browser = await launch(), rep = {plan: 'stories/last-floor/hook-shots.json', pages: [], tiles: [], strips: [], errors: []};
 try {
   for (const PG of PAGES) { const ids = HS.rows.filter(r => PG.rows.includes(r.row)).flatMap(r => r.variants.map(v => ({id: v.id, moves: v.move.kind !== 'static'}))).filter(x => !ONLY || ONLY.includes(x.id)); if (!ids.length) continue;
+    if (HS.faceGate && PG.rows.includes(2) && ids.some(x => /^R2/.test(x.id))) ids.unshift({id: HS.faceGate.ref.tile, moves: false});   // PREVIS 3: the face reference first (the live calibration of the row-2 face gate)
     const page = await browser.newPage({viewport: {width: 360, height: 640}}), perr = []; page.on('pageerror', e => perr.push(e.message)); page.on('console', m => { if (m.type() === 'error') perr.push(m.text()); });
     page.on('response', r => r.status() >= 400 && perr.push(`${r.status()} ${r.url().replace(server.url, '')}`));
     const t0 = Date.now(); await page.goto(`${server.url}/engine/fixtures/lastfloor/hookworld.html?set=hp&towns=${TOWN}&rows=${PG.rows.join(',')}${PG.q}${process.env.HW_DEV ? '&dev=1' + (process.env.HW_DEV.length > 1 ? '&' + process.env.HW_DEV : '') : ''}`);

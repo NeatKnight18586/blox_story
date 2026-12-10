@@ -589,12 +589,37 @@ function dropGate(w, h, focus, Lwith) { const grounds = new Set(); for (const o 
 // FACE: the face decal faces the lens (<= 75° off) and >= 90 % unoccluded, inside the frame
 // the decal's lowest rows sit in the neck seam inside his own torso top at EVERY angle (measured R2a dev: .848 with, .986 without the torso), so his torso is not
 // counted as an occluder; his arms, legs, the leaf, the stems and the world are (raw = with the torso, reported)
-function faceGate() { const fl = hero.faceLayer; if (!fl) return {pass: false, why: 'no face layer'}; const raw = visibility([fl], 0), tor = []; hero.root.traverse(o => { if (o.isMesh && o.name === 'torso' && o.visible) { tor.push(o); o.visible = false; } });
+function faceGate(minUn = .9) { const fl = hero.faceLayer; if (!fl) return {pass: false, why: 'no face layer'}; const raw = visibility([fl], 0), tor = []; hero.root.traverse(o => { if (o.isMesh && o.name === 'torso' && o.visible) { tor.push(o); o.visible = false; } });
   const v = visibility([fl], 0), q = new T.Quaternion(); tor.forEach(o => { o.visible = true; }); hero.pivots.head.getWorldQuaternion(q);
   const fwd = new T.Vector3(0, 0, 1).applyQuaternion(q), toCam = camera.position.clone().sub(fl.getWorldPosition(new T.Vector3())).normalize(), off = Math.acos(Math.max(-1, Math.min(1, fwd.dot(toCam)))) / D;
-  return {offLensDeg: +off.toFixed(1), coverage: v.coverage, unoccluded: v.unoccluded, unoccludedWithTorso: raw.unoccluded, pass: tor.length === 1 && off <= 75 && v.unoccluded >= .9 && v.coverage > .002}; }
+  return {offLensDeg: +off.toFixed(1), coverage: v.coverage, unoccluded: v.unoccluded, unoccludedWithTorso: raw.unoccluded, pass: tor.length === 1 && off <= 75 && v.unoccluded >= minUn && v.coverage > .002}; }
+// HOOK PREVIS 3 FACE GATE CALIBRATION (owner 2026-12-11; the gate stays ON): the pass line is calibrated on the REAL hero, never on the failing frames. Tile FREF =
+// the approved red-bear-beanie hero (cast/hero-beanie.json: same hat + hair, Face Pack) standing on the open meadow, a FRONTAL CU in neutral light (the sun behind
+// the lens), measured by the SAME faceGate() code: its `unoccluded` is the reference (the hat brim + hair cover part of the decal even straight on). The pass line
+// = reference − margin (hook-shots.json faceGate.margin). The stored reference (hook-shots.json faceGate.reference, from a farm FREF) is used when present; the
+// live FREF is then re-measured and must agree within faceGate.drift (else FAIL); with none stored the live FREF of this page is the reference (rendered first).
+const FREF = {live: null};
+function faceGateCal() { const FG = HS?.faceGate; if (!FG) return faceGate(); const st = FG.reference?.unoccluded ?? null, ref = st ?? FREF.live?.unoccluded ?? null;
+  if (ref == null) return {...faceGate(), pass: false, why: 'FAIL: no face reference (FREF not rendered on this page and none stored in hook-shots.json)'};
+  const line = +(ref - FG.margin).toFixed(3), g = faceGate(line); return {...g, reference: ref, refSource: st != null ? 'stored (hook-shots.json faceGate.reference)' : 'live FREF (this page)', margin: FG.margin, line}; }
+function hpFaceRef(FG, ins) { return {title: 'FACE REFERENCE: the approved hero, frontal CU, neutral light (the face gate calibration)', need: ['hero', 'meadow'], f: () => {
+  setSun(); aerial.set(1); showTownSide(0, WORM.townSide); const R = FG.ref, n = new T.Vector3(...ins.normal).setY(0).normalize(), P0 = new T.Vector3(...ins.point).addScaledVector(n, R.out);
+  rc.set(P0.clone().setY(60), new T.Vector3(0, -1, 0)); rc.far = 200; const g = rc.intersectObjects(meadow ? [meadow.group, ...(mud ? [mud.mesh] : [])] : [], true)[0], feet = P0.clone().setY(g ? g.point.y : 0);
+  const sh = dirAz(sunAz()), camAz = Math.atan2(sh.x, sh.z) / D;   // the lens on the sun's side (the sun behind the lens: neutral, frontal light); he faces it
+  applyPoseSample(hero, samplePose('idle', 0), {position: feet.toArray(), yaw: camAz * D}); hero.root.updateMatrixWorld(true); setFace6(hero, R.face);
+  const b = heroBox(), hb = partBox(arr(b), 'head', 'actor'), sub = [{name: 'hero', kind: 'thing', box: {min: [hb.min[0], b.max.y - R.span, hb.min[2]], max: [hb.max[0], b.max.y, hb.max[2]]}}];
+  const test = kitTest(rayObjs(), [['hero', heroSamples(), isHero]]), S = solveShot({type: 'CLOSE', subjects: ['hero'], angle: {yaw: camAz, el: R.el}, framing: {fov: R.fov, fill: R.fill, part: 'all'}, move: {kind: 'static'}, dur: 1}, sub, {aspect: camera.aspect, test, deocc: {step: .5, maxForward: .15, maxBack: .15}});
+  look(S.sample(0)); fitShadow(feet, 40);
+  return {subjects: [hero.root], min: .25, kitOk: S.ok, faceRef: true, focus: camera.position.distanceTo(feet), extra: {kit: {ok: S.ok, why: S.why, fov: +camera.fov.toFixed(1), camAz: +camAz.toFixed(1), el: R.el}, feet: feet.toArray().map(v => +v.toFixed(2)), face: R.face, cast: 'cast/hero-beanie.json', light: 'the one sun behind the lens (frontal)'},
+    after: () => { setFace6(hero, 'neutral'); }}; }}; }
+// the reference's own spread: the same face gate with the lens nudged ±6° round / up / down from the frontal pose (shows how much the value moves with framing alone)
+function faceRefSpread() { const P = camPose(), c = new T.Vector3(...P.position), hb = partBox(arr(heroBox()), 'head', 'actor'), H = new T.Vector3((hb.min[0] + hb.max[0]) / 2, (hb.min[1] + hb.max[1]) / 2, (hb.min[2] + hb.max[2]) / 2), out = [];
+  for (const [dy, de] of [[6, 0], [-6, 0], [0, 6], [0, -6]]) { const v = c.clone().sub(H), r = v.length(), az = Math.atan2(v.x, v.z) + dy * D, el = Math.asin(v.y / r) + de * D, q = H.clone().add(new T.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(r));
+    look({position: q.toArray(), target: H.toArray(), fov: P.fov}); out.push({dYaw: dy, dEl: de, unoccluded: faceGate().unoccluded}); }
+  look(P); const u = out.map(o => o.unoccluded); return {nudges: out, min: Math.min(...u), max: Math.max(...u)}; }
 const HS = HP ? await fetchJson('stories/last-floor/hook-shots.json') : null, HPV = {};
 if (HP) { for (const k of Object.keys(TILES)) delete TILES[k];
+  if (HS.faceGate && (Q.get('rows') ?? '1,2,3').split(',').map(Number).includes(2)) { const r2 = HS.rows.find(r => r.row === 2); TILES[HS.faceGate.ref.tile] = hpFaceRef(HS.faceGate, r2.insert); HPV[HS.faceGate.ref.tile] = {row: 0, syncU: 0}; }   // FREF first (the live reference)
   for (const row of HS.rows) if ((Q.get('rows') ?? '1,2,3').split(',').map(Number).includes(row.row)) for (const v of row.variants) { HPV[v.id] = {row: row.row, syncU: row.syncU};
     TILES[v.id] = row.row === 1 ? hpRow1(v) : row.row === 2 ? (v.insert ? hpRow2i(v, row.insert) : hpRow2(v)) : v.at ? hpRow3g(v) : hpRow3(v); } }
 // ROW-1 hero gate: the hero's on-screen height (his visible mask rows, clipped to the frame) >= 1/6, >= 90 % unoccluded, his head (face) inside the frame
@@ -664,7 +689,9 @@ function render(id, w, h, u = HPV[id]?.syncU) {
   gate.white = whiteout(); if (r.ladder) { const hg = {...hazeGate(stalkOnly), withDecks: (({top, bottom}) => ({top, bottom}))(hazeGate())}; if (r.hazeGate) gate.haze = hg; else r.extra.hazeOff = {...hg, note: 'haze OFF: the same measure, shown for comparison (not a gate on the proof tile)'}; }
   const png = renderer.domElement.toDataURL('image/png');
   if (HP) { const Lwith = lumaFrame(MW, MH);   // HOOK PREVIS gates: measured after the frame is saved (they render their own masks / on-off frames)
-    if (r.face) { gate.face = faceGate(); gate.hero = heroGate(); gate.hero.pass = gate.hero.headInFrame && gate.hero.unoccluded >= .9; gate.lens = {camY: +camera.position.y.toFixed(2), pass: true}; }
+    if (r.faceRef) { const fr = faceGate(0), FG = HS.faceGate; FREF.live = fr; gate.faceRef = {...fr, pass: fr.offLensDeg <= 20 && fr.coverage > .002, spread: faceRefSpread(), margin: FG.margin, line: +(fr.unoccluded - FG.margin).toFixed(3)};
+      if (FG.reference?.unoccluded != null) { const dv = +Math.abs(fr.unoccluded - FG.reference.unoccluded).toFixed(3); gate.faceRef.stored = FG.reference.unoccluded; gate.faceRef.drift = dv; gate.faceRef.line = +(FG.reference.unoccluded - FG.margin).toFixed(3); if (dv > FG.drift) { gate.faceRef.pass = false; gate.faceRef.why = `FAIL: live reference ${fr.unoccluded} vs stored ${FG.reference.unoccluded} (> ${FG.drift})`; } } }
+    if (r.face) { gate.face = r.faceCal ? faceGateCal() : faceGate(); gate.hero = heroGate(); gate.hero.pass = gate.hero.headInFrame && gate.hero.unoccluded >= .9; gate.lens = {camY: +camera.position.y.toFixed(2), pass: true}; }
     if (r.townTiny) gate.townTiny = townTiny(r.townTiny);
     if (r.townAway) gate.townTiny = townAway(r.townAway);
     if (r.ground) gate.groundBelow = groundBelow();

@@ -1,6 +1,22 @@
 {
  "episode": "last-floor",
  "doc": "HOOK PREVIS plan (rows 1-3 = PICTURE_LOCK S1 HOOK). Per row: shot type, MUST SEE + SYNC word (PICTURE_LOCK v1 rows 1-3), PLACEHOLDER VO times (PREFLIGHT row table, 3.3 words/s + .25 s gaps; real cues after Mark records), the shot window (row VO start -> next row VO start), syncU = the shot-local fraction where the SYNC phrase's centre lands (word position in the line). Variants a/b/c; every move is a pure function of u (smoothstep). Rendered by engine/fixtures/lastfloor/hookworld.html?set=hp through scripts/v2/lf-hook-previs.js. Row-1/2 page: haze lastfloor3 (R1a); row-3 page: haze lastfloor3c + the far land (&land=1). PREVIS 2 (2026-12-10): row 1 = R1a only (regression), row 2 = the INSERT SET (row 2 `insert`: pinned stem / point / normal, asserted), row 3 = the Gold-height view away from W1 (&haze=lastfloor3g&land=1&cshadow=1).",
+ "faceGate": {
+  "doc": "HOOK PREVIS 3 FACE GATE CALIBRATION (owner 2026-12-11; the gate stays ON). Tile FREF = the approved red-bear-beanie hero (cast/hero-beanie.json: Horn.002 hair + Red Bear Beanie + the AltiWyre Face Pack) standing on the open meadow `out` studs from the row-2 insert point, a FRONTAL CU (lens on the sun's side: neutral frontal light), measured by the SAME faceGate() code as row 2 (face decal mask, his torso not an occluder, arms / hat / hair / world are). reference.unoccluded = that value (never computed from the failing row-2 frames). Row-2 pass line = reference - margin; the decal must also face the lens (<= offLensMax deg) and be in frame. Margin 0.05: the reference's own spread with the lens nudged +-6 deg round / up / down (reported as faceRef.spread) plus the mask's pixel quantisation on a ~1-2 k-pixel face (one edge row of the 180x320 mask = ~2-3 %); 0.05 covers framing noise only, so a real occlusion (an arm or the bark over the face) still fails. reference = null until a farm FREF is recorded (then the live FREF of the page is the reference and is reported); once stored, the live FREF must agree within `drift`.",
+  "ref": {
+   "tile": "FREF",
+   "out": 40,
+   "el": 0,
+   "fov": 30,
+   "fill": 0.9,
+   "span": 2.2,
+   "face": "scared"
+  },
+  "reference": null,
+  "margin": 0.05,
+  "drift": 0.02,
+  "offLensMax": 75
+ },
  "rows": [
   {
    "row": 1,
