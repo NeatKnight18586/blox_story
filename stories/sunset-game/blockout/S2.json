@@ -1,0 +1,333 @@
+{
+ "id": "S2",
+ "name": "S2 +BEARD",
+ "read": "P1 + ram horns (2x thick, curl 0.22 S): rise above the brow, sweep back, curl down round the ear, tips forward beside the cheeks",
+ "units": "every size below is a ratio of the shoulder width S (S in studs). Local frame: x = screen right, y = up from the Giant's ground, z = toward camera C. parts.mass = the shoulder mass (guard: skull top 0.10-0.20 S below its top)",
+ "S": 380,
+ "place": {
+  "d": 440,
+  "lat": 0,
+  "topElev": 30.5
+ },
+ "parts": [
+  {
+   "n": "traps",
+   "t": "ellipsoid",
+   "c": [
+    0,
+    0.95,
+    -0.14
+   ],
+   "r": [
+    0.46,
+    0.12,
+    0.22
+   ],
+   "mass": true
+  },
+  {
+   "n": "deltoidL",
+   "t": "ellipsoid",
+   "c": [
+    0.42,
+    0.88,
+    -0.04
+   ],
+   "r": [
+    0.17,
+    0.17,
+    0.18
+   ],
+   "mass": true
+  },
+  {
+   "n": "deltoidR",
+   "t": "ellipsoid",
+   "c": [
+    -0.42,
+    0.88,
+    -0.04
+   ],
+   "r": [
+    0.17,
+    0.17,
+    0.18
+   ],
+   "mass": true
+  },
+  {
+   "n": "chest",
+   "t": "ellipsoid",
+   "c": [
+    0,
+    0.76,
+    0.0
+   ],
+   "r": [
+    0.4,
+    0.22,
+    0.24
+   ],
+   "rot": [
+    10,
+    0,
+    0
+   ]
+  },
+  {
+   "n": "belly",
+   "t": "ellipsoid",
+   "c": [
+    0,
+    0.56,
+    -0.06
+   ],
+   "r": [
+    0.3,
+    0.2,
+    0.26
+   ]
+  }
+ ],
+ "head": {
+  "c": [
+   0,
+   0.915,
+   0.12
+  ],
+  "w": 0.25,
+  "h": 0.25,
+  "d": 0.24
+ },
+ "legs": [
+  {
+   "hip": [
+    0.2,
+    0.46,
+    -0.1
+   ],
+   "knee": [
+    0.28,
+    0.27,
+    0.06
+   ],
+   "ankle": [
+    0.26,
+    0.05,
+    -0.08
+   ],
+   "r": [
+    0.12,
+    0.1
+   ]
+  },
+  {
+   "hip": [
+    -0.2,
+    0.46,
+    -0.1
+   ],
+   "knee": [
+    -0.28,
+    0.27,
+    0.06
+   ],
+   "ankle": [
+    -0.26,
+    0.05,
+    -0.08
+   ],
+   "r": [
+    0.12,
+    0.1
+   ]
+  }
+ ],
+ "arms": [
+  {
+   "side": "L",
+   "shoulder": [
+    0.46,
+    0.88,
+    -0.04
+   ],
+   "upper": 0.66,
+   "fore": 0.77,
+   "r": [
+    0.158,
+    0.135,
+    0.11
+   ],
+   "hand": {
+    "w": 0.32,
+    "h": 0.12,
+    "l": 0.24
+   },
+   "to": {
+    "peak": "gripL"
+   },
+   "pole": [
+    1,
+    0.4,
+    -0.6
+   ]
+  },
+  {
+   "side": "R",
+   "shoulder": [
+    -0.46,
+    0.88,
+    -0.04
+   ],
+   "upper": 0.66,
+   "fore": 0.77,
+   "r": [
+    0.158,
+    0.135,
+    0.11
+   ],
+   "hand": {
+    "w": 0.32,
+    "h": 0.12,
+    "l": 0.24
+   },
+   "to": {
+    "peak": "gripR"
+   },
+   "pole": [
+    -1,
+    0.4,
+    -0.6
+   ]
+  }
+ ],
+ "face": "F2",
+ "headRot": {
+  "pitch": 0,
+  "roll": 0
+ },
+ "expr": "neutral",
+ "eyesAt": [
+  0.05,
+  -0.004,
+  0.07
+ ],
+ "eyes": {
+  "tint": [
+   0.42,
+   0.85,
+   1.6
+  ],
+  "gain": 1,
+  "edge": 0.22,
+  "halo": 0.6,
+  "haloSize": 6,
+  "haloFwd": 0.3,
+  "gainC": 1.8
+ },
+ "base": "V15b",
+ "want": {
+  "upright": true,
+  "pitch": [
+   -2,
+   2
+  ]
+ },
+ "horns": {
+  "turns": 0.8,
+  "psi0": 90,
+  "tipFlare": 0.05,
+  "dia": 0.22,
+  "width": 0.66,
+  "r0": 0.0482,
+  "rTip": 0.022,
+  "rings": 14,
+  "ringH": 0.14,
+  "root": [
+   0.1,
+   0.02,
+   0.04
+  ],
+  "target": {
+   "dia": 0.22,
+   "root": 0.11,
+   "notUp": 0.16
+  }
+ },
+ "ridge": {
+  "ky": 0.5
+ },
+ "surface": {
+  "steps": [
+   "beard"
+  ],
+  "skin": {
+   "skin": "#7f90a6",
+   "skinRough": 0.5,
+   "frost": 0.1,
+   "sparkle": 0.5,
+   "texScale": 7,
+   "snowFrom": 0.02,
+   "snowTo": 0.3,
+   "breakup": 0.45,
+   "zones": {
+    "elbow": 0.085,
+    "knuckle": 0.08,
+    "crest": 0.07,
+    "brow": 0.028
+   },
+   "thick": 0,
+   "attempt": 2,
+   "attempt1": {
+    "skin": "#9fb0c4",
+    "snowFrom": 0.28,
+    "snowTo": 0.52,
+    "thick": 0,
+    "why": "M3 .21 -> .12 (haze), giantread 3 -> 2: DROPPED values"
+   },
+   "attempt2why": "M2 .881 < p99 .891 (darker skin dims the eye at 390, snow on the brow competes), M3 .14, giantread 3 -> 1: DROPPED",
+   "ice": "#7ea3c0"
+  },
+  "beard": {
+   "clusters": 46,
+   "per": [
+    4,
+    8
+   ],
+   "len": [
+    0.02,
+    0.07
+   ],
+   "rad": [
+    0.0035,
+    0.009
+   ],
+   "spread": 0.045,
+   "seed": 11
+  },
+  "horns": {
+   "color": "#5d4a3a",
+   "ridge": "#8a7360",
+   "snow": "#e8eff8"
+  },
+  "pines": {
+   "n": 11,
+   "h": [
+    0.035,
+    0.06
+   ],
+   "seed": 5
+  },
+  "value": {
+   "fogK": 0.5,
+   "glowUp": 0.05
+  },
+  "birds": {
+   "d": 150,
+   "up": 0
+  },
+  "dropped": [
+   "skin"
+  ]
+ }
+}

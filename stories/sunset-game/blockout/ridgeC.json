@@ -1,0 +1,9 @@
+{
+ "note": "frame C ridge for the SURFACE hook (owner: lower the ridge line to 55-60 % down the frame): every ridge / location / grip-peak mountain scaled in height by ky about its base; place.d 740 -> 440 (the town roofline at ~50 %, not the ridge, limits the above-ridge share: .225 at d 740, .2585 at 600, .2973 at 460, .3001 at 440)",
+ "ridge": {
+  "ky": 0.5
+ },
+ "place": {
+  "d": 440
+ }
+}

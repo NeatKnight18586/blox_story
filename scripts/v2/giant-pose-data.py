@@ -11,7 +11,13 @@ p1 = J('P1'); p1['want'] = {'upright': True, 'pitch': [-2, 2]}; W(p1)
 HORNS = {'turns': .8, 'psi0': 90, 'tipFlare': .05, 'dia': .16, 'width': .55}
 p2 = copy.deepcopy(p1); p2.update(id='P2', name='P2 UPRIGHT, GAZE DOWN', headRot={'pitch': 12, 'roll': 0}, want={'upright': True, 'pitch': [10, 15]},
   read='as P1, the head tipped 12° down: the eyes look at the plaza / camera (looming), the brow shadows the eyes'); W(p2)
-p3 = copy.deepcopy(p1); p3.update(id='P3', name='P3 UPRIGHT + RAM HORNS', horns=HORNS, read='P1 + ram horns: rise above the brow, sweep back, curl down round the ear, tips forward beside the cheeks'); W(p3)
+# owner 2026-12-10 (SURFACE brief): the hook P3 gets horns TWICE as thick and bigger (thin horns at giant scale = wire springs), and frame C's
+# ridge is lowered (ridge.ky: the ridge / location mountain / grip peaks scaled in height about their base; camera, plaza, kids, hero unchanged)
+HORNS2 = {'turns': .8, 'psi0': 90, 'tipFlare': .05, 'dia': .22, 'width': .66, 'r0': .0482, 'rTip': .022, 'rings': 14, 'ringH': .14, 'root': [.1, .02, .04],
+          'target': {'dia': .22, 'root': .11, 'notUp': .16}}
+RIDGE = json.load(open(B + 'ridgeC.json'))
+p3 = copy.deepcopy(p1); p3.update(id='P3', name='P3 UPRIGHT + RAM HORNS', horns=HORNS2, ridge=RIDGE['ridge'], place={**p1['place'], **RIDGE.get('place', {})},
+  read='P1 + ram horns (2x thick, curl 0.22 S): rise above the brow, sweep back, curl down round the ear, tips forward beside the cheeks'); W(p3)
 p4 = copy.deepcopy(p2); p4.update(id='P4', name='P4 GAZE DOWN + RAM HORNS', horns=HORNS, read='P2 + the same ram horns'); W(p4)
 h = J(hook); a1 = copy.deepcopy(h); a1.update(id='A1', name='A1 HOOK = ' + hook, read='the power pose %s, neutral face, eyes neutral glow' % hook); W(a1)
 # TWIST: the V15b hunch at the hook's scale: V15b torso + head + legs, head low, shoulders forward, arms hanging; tired face, glow dimmer

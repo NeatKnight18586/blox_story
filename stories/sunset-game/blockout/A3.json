@@ -5,7 +5,7 @@
  "units": "every size below is a ratio of the shoulder width S (S in studs). Local frame: x = screen right, y = up from the Giant's ground, z = toward camera C. parts.mass = the shoulder mass (guard: skull top 0.10-0.20 S below its top)",
  "S": 380,
  "place": {
-  "d": 740,
+  "d": 440,
   "lat": 0,
   "topElev": 28.0
  },
@@ -228,5 +228,29 @@
  "base": "V15b",
  "want": {
   "upright": true
+ },
+ "horns": {
+  "turns": 0.8,
+  "psi0": 90,
+  "tipFlare": 0.05,
+  "dia": 0.22,
+  "width": 0.66,
+  "r0": 0.0482,
+  "rTip": 0.022,
+  "rings": 14,
+  "ringH": 0.14,
+  "root": [
+   0.1,
+   0.02,
+   0.04
+  ],
+  "target": {
+   "dia": 0.22,
+   "root": 0.11,
+   "notUp": 0.16
+  }
+ },
+ "ridge": {
+  "ky": 0.5
  }
 }

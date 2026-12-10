@@ -1,0 +1,97 @@
+{
+ "note": "Sunset Giant SURFACE (owner brief 2026-12-10): the ladder S1-S6 (cumulative) on the hook P3, frame C. Params read by scripts/v2/giant-surface-lib.js.",
+ "ladder": [
+  [
+   "S1",
+   "skin"
+  ],
+  [
+   "S2",
+   "beard"
+  ],
+  [
+   "S3",
+   "horns"
+  ],
+  [
+   "S4",
+   "pines"
+  ],
+  [
+   "S5",
+   "value"
+  ],
+  [
+   "S6",
+   "birds"
+  ]
+ ],
+ "skin": {
+  "skin": "#7f90a6",
+  "skinRough": 0.5,
+  "frost": 0.1,
+  "sparkle": 0.5,
+  "texScale": 7,
+  "snowFrom": 0.02,
+  "snowTo": 0.3,
+  "breakup": 0.45,
+  "zones": {
+   "elbow": 0.085,
+   "knuckle": 0.08,
+   "crest": 0.07,
+   "brow": 0.028
+  },
+  "thick": 0,
+  "attempt": 2,
+  "attempt1": {
+   "skin": "#9fb0c4",
+   "snowFrom": 0.28,
+   "snowTo": 0.52,
+   "thick": 0,
+   "why": "M3 .21 -> .12 (haze), giantread 3 -> 2: DROPPED values"
+  },
+  "attempt2why": "M2 .881 < p99 .891 (darker skin dims the eye at 390, snow on the brow competes), M3 .14, giantread 3 -> 1: DROPPED",
+  "ice": "#7ea3c0"
+ },
+ "beard": {
+  "clusters": 46,
+  "per": [
+   4,
+   8
+  ],
+  "len": [
+   0.02,
+   0.07
+  ],
+  "rad": [
+   0.0035,
+   0.009
+  ],
+  "spread": 0.045,
+  "seed": 11
+ },
+ "horns": {
+  "color": "#5d4a3a",
+  "ridge": "#8a7360",
+  "snow": "#e8eff8"
+ },
+ "pines": {
+  "n": 11,
+  "h": [
+   0.035,
+   0.06
+  ],
+  "seed": 5
+ },
+ "value": {
+  "fogK": 0.5,
+  "glowUp": 0.05
+ },
+ "birds": {
+  "d": 150,
+  "up": 0
+ },
+ "dropped": [
+  "skin"
+ ]
+}

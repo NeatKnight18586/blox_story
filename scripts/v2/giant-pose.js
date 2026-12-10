@@ -33,6 +33,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     for (const id of [...new Set([...JOBS, ...CLOSE])]) {
       const v = J(id), want = {C: JOBS.includes(id), close: CLOSE.includes(id)};
       const r = await page.evaluate(build, {v: prep(v), face: J(v.face), want}).catch(e => { throw Error(id + ': ' + e.message + '\n' + errs.join('\n')); });
+      if (r.body) { save(`${id}.body.png`, r.body); delete r.body; }
       if (want.C) { save(`${id}-C.png`, r.png.C); save(`${id}-K.png`, r.png.K); save(`${id}.masks.png`, r.masks.png); r.masks.png = `${id}.masks.png`; writeFileSync(`${OUT}/${id}.masks.json`, JSON.stringify(r.masks)); }
       if (want.close) { save(`${id}-close.png`, r.close.png); save(`${id}-close.eyes.png`, r.close.eyes); delete r.close.png; delete r.close.eyes; }
       r.data = {pose: poseGuards(v, partTop, v.want ?? {}), horns: v.horns ? hornGuards(v.horns) : null, reach: r.arms.map(a => +a.short.toFixed(3))};
@@ -44,7 +45,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 }
 
 // ---- runs in the page (engine/episode.html, frame C loaded)
-async function build({v, face, want}) {
+export async function build({v, face, want}) {
   const E = window.__episode, {scene, renderer, camera} = E.debug, T = await import('three');
   const {MarchingCubes} = await import('three/addons/objects/MarchingCubes.js'), SDF = await import('/scripts/v2/giant-sdf.js'), PL = await import('/scripts/v2/giant-pose-lib.js');
   const W = 1080, H = 1920, FRAME = 12;
@@ -54,6 +55,9 @@ async function build({v, face, want}) {
   const hidden = []; scene.traverse(o => { if (!(o.isMesh || o.isPoints || o.isSprite || o.isLine)) return;
     const g = under(o, ['sunsetGiant', 'giantAvalanche', 'birds']); if (g && !under(o, RIDGE)) { hidden.push([o, o.visible]); o.visible = false; } });
   scene.getObjectByName('giantBlockout')?.removeFromParent();
+  // opt-in v.ridge {ky} (SURFACE brief): the ridge line lowered by scaling every ridge / location / grip-peak mountain's height about its
+  // base (camera, plaza, kids, hero untouched); restored at the end of the job
+  const ridgeS = []; if (v.ridge) scene.traverse(o => { if (RIDGE.includes(o.name) && !(o.parent && under(o.parent, RIDGE))) { ridgeS.push([o, o.scale.y]); o.scale.y *= v.ridge.ky ?? 1; } });
   const faceL = ['giantFaceKey', 'giantFaceFill'].map(n => scene.getObjectByName(n)).filter(Boolean); faceL.forEach(l => l.visible = false);
   scene.updateMatrixWorld(true);
   const SS = window.__sunset, peaks = {}, topOf = g => { let top = null; const w = new T.Vector3(); g.traverse(m => { if (!m.isMesh) return; const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) { w.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); if (!top || w.y > top.y) top = w.clone(); } }); return top; };
@@ -137,6 +141,8 @@ async function build({v, face, want}) {
     arms.push({side: a.side, short, shoulder: Sh.toArray().map(n => +n.toFixed(3)), elbow: El.toArray().map(n => +n.toFixed(3)), wrist: Wr.toArray().map(n => +n.toFixed(3)), target: Tg.toArray().map(n => +n.toFixed(3))});
   }
   G.updateMatrixWorld(true);
+  // opt-in v.surface (SURFACE brief): materials + FX on the same grey form (scripts/v2/giant-surface-lib.js); FX meshes carry userData.fx
+  let surf = null; if (v.surface) { const SL = await import('/scripts/v2/giant-surface-lib.js'); surf = await SL.applySurface({T, E, scene, camera, G, v, face, blobs, SDF, grey, coarse, headM, eyes, arms, horns: PL.poseHorns(v), S}); G.updateMatrixWorld(true); }
   const isG = o => { for (let p = o; p; p = p.parent) if (p === G) return true; return false; };
   const isArmN = o => ['upperArm', 'forearm', 'hand'].includes(o.name);
   const out = {arms, root: root.toArray().map(n => +n.toFixed(1)), png: {}, peaks: Object.fromEntries(Object.entries(peaks).map(([k, p]) => [k, toLocal(p).toArray().map(n => +n.toFixed(3))]))};
@@ -160,7 +166,7 @@ async function build({v, face, want}) {
     halos.forEach(s => s.visible = false);
     const pass = (w, hh, sel) => { const rtg = new T.WebGLRenderTarget(w, hh), px = new Uint8Array(w * hh * 4), white = new T.MeshBasicMaterial({color: '#fff'}), black = new T.MeshBasicMaterial({color: '#000'}), saved = [];
       scene.traverse(o => { if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite)) return; saved.push([o, o.material, o.visible]); if (!o.visible) return; const k = sel(o);
-        if (k === 'w') o.material = white; else if (k === 'k') o.material = black; else o.visible = false; });
+        if (k === 'w') o.material = white; else if (k === 'k') o.material = black; else if (k !== 'm') o.visible = false; });
       const bg = scene.background, fog = scene.fog; scene.background = new T.Color('#000'); scene.fog = null; renderer.setRenderTarget(rtg); renderer.clear(); renderer.render(scene, camera); renderer.readRenderTargetPixels(rtg, 0, 0, w, hh, px); renderer.setRenderTarget(null);
       scene.background = bg; scene.fog = fog; for (const [o, m, vv] of saved) { o.material = m; o.visible = vv; } rtg.dispose();
       const o2 = new Uint8Array(w * hh); for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) o2[y * w + x] = px[((hh - 1 - y) * w + x) * 4] > 127 ? 1 : 0; return o2; };
@@ -174,6 +180,15 @@ async function build({v, face, want}) {
     const cv = document.createElement('canvas'); cv.width = mw; cv.height = mh; const cx = cv.getContext('2d'), idt = cx.createImageData(mw, mh);
     for (let i = 0; i < mw * mh; i++) { idt.data[i * 4] = gI[i] * 255; idt.data[i * 4 + 1] = eI[i] * 255; idt.data[i * 4 + 2] = 255 - anyI[i] * 255; idt.data[i * 4 + 3] = 255; } cx.putImageData(idt, 0, 0);
     out.masks = {size: [mw, mh], png: cv.toDataURL('image/png'), faceBox: hb.map((n, k) => +(n * mw / W).toFixed(1)), plaza: .3, birds: null};
+    if (v.ridge || v.surface) {   // opt-in: ridge line (median top of the ridge meshes alone, centre 60 % of columns), body mask (Giant without FX; FX hidden), stone share
+      const rI = pass(mw, mh, o => under(o, RIDGE) ? 'w' : null), tops = [];
+      for (let x = Math.round(mw * .2); x < Math.round(mw * .8); x++) for (let y = 0; y < mh; y++) if (rI[y * mw + x]) { tops.push(y); break; }
+      tops.sort((a, b) => a - b); out.screen.ridgeLine = tops.length ? +(tops[tops.length >> 1] / mh).toFixed(4) : null;
+      const bI = pass(mw, mh, o => isG(o) && !o.userData.fx ? 'w' : o.userData.fx ? null : occ(o) ? 'k' : null), bc = document.createElement('canvas'); bc.width = mw; bc.height = mh;
+      const bx = bc.getContext('2d'), bd = bx.createImageData(mw, mh); for (let i = 0; i < mw * mh; i++) { bd.data[i * 4] = bd.data[i * 4 + 1] = bd.data[i * 4 + 2] = bI[i] * 255; bd.data[i * 4 + 3] = 255; } bx.putImageData(bd, 0, 0); out.body = bc.toDataURL('image/png');
+      if (surf) { surf.maskMode(true); const sI = pass(mw, mh, o => isG(o) && !o.userData.fx ? (o.userData.sfStone ? 'm' : 'k') : o.userData.fx ? null : occ(o) ? 'k' : null); surf.maskMode(false);
+        out.screen.stone = +(cnt(sI) / Math.max(1, cnt(bI))).toFixed(4); out.masks.birds = surf.birdSpans?.(camera, W, H, mw) ?? null; }
+    }
     const isSky = o => !!under(o, ['sky', 'skyDome']);
     const blackM = new T.MeshBasicMaterial({color: '#000', fog: false, side: T.DoubleSide}), sv = []; scene.traverse(o => { if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite)) return; sv.push([o, o.material, o.visible]); if (isG(o) && !o.isSprite) o.material = blackM; else if (!isSky(o)) o.visible = false; });
     renderer.setRenderTarget(null); renderer.setSize(W, H, false); renderer.render(scene, camera); out.png.K = renderer.domElement.toDataURL('image/png');
@@ -199,6 +214,7 @@ async function build({v, face, want}) {
     out.close = {png, eyes: eyesPng, eyeP, size: CW};
     renderer.setSize(W, H, false);
   }
-  G.removeFromParent(); for (const [o, vv] of hidden) o.visible = vv; faceL.forEach(l => l.visible = true);
+  if (surf) { out.surface = surf.info; surf.dispose(); }
+  G.removeFromParent(); for (const [o, vv] of hidden) o.visible = vv; faceL.forEach(l => l.visible = true); for (const [o, y] of ridgeS) o.scale.y = y;
   return out;
 }

@@ -24,7 +24,10 @@ export function hornCurve(h, n = 260) {
 }
 
 // guards on the curve (head-local, before any head rotation)
+// h.target (opt-in, owner SURFACE brief): {dia, root, notUp} replaces the default targets (curl 0.16, root 0.05, top 0.14); width is then
+// reported only (it follows from the thicker tube), ring count + tip + sweep guards unchanged
 export function hornGuards(h, c = hornCurve(h)) {
+  const TG = {dia: .16, root: .05, notUp: .14, ...(h.target ?? {})}, tol = h.target ? {dia: .02, root: .01} : {dia: .02, root: .006};
   const P = c.pts, n = P.length; let wind = 0;
   const ang = []; for (let i = 1; i < n; i++) ang.push(Math.atan2(P[i].p[1] - P[i - 1].p[1], P[i].p[2] - P[i - 1].p[2]));
   for (let i = 1; i < ang.length; i++) { let d = ang[i] - ang[i - 1]; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; wind += d; }
@@ -36,13 +39,13 @@ export function hornGuards(h, c = hornCurve(h)) {
   const turns = +(wind / (2 * Math.PI)).toFixed(2), dia = +Math.max(zh - zl, yh - yl).toFixed(3), width = +(2 * wx).toFixed(3);
   const g = {
     turns: [turns, Math.abs(turns - .8) <= .05, 'superseded by owner (0.8): brief said 1.1–1.3 turns (tangent winding in the side plane)', 'superseded'],
-    curlDia: [dia, Math.abs(dia - .16) <= .02, 'outer diameter ≈ 0.16 S'],
-    width: [width, Math.abs(width - .55) <= .03, 'head + horns ≈ 0.55 S'],
-    rootDia: [+(2 * P[0].r).toFixed(3), Math.abs(2 * P[0].r - .05) <= .006, 'root ≈ 0.05 S'],
+    curlDia: [dia, Math.abs(dia - TG.dia) <= tol.dia, `outer diameter ≈ ${TG.dia} S`],
+    width: [width, h.target ? true : Math.abs(width - .55) <= .03, h.target ? 'head + horns width (reported)' : 'head + horns ≈ 0.55 S'],
+    rootDia: [+(2 * P[0].r).toFixed(3), Math.abs(2 * P[0].r - TG.root) <= tol.root, `root ≈ ${TG.root} S`],
     rings: [rings, rings >= 12 && rings <= 16, '12–16 growth rings'],
     tipForward: [tip, tip[2] > Math.abs(tip[1]) && tip[2] > Math.abs(tip[0]), 'tip points forward (+z dominant)'],
     sweepsBack: [+(Math.min(...P.map(q => q.p[2]))).toFixed(3), Math.min(...P.map(q => q.p[2])) < P[0].p[2] - .08, 'curl passes behind the root (sweeps back)'],
-    notUp: [+(yh).toFixed(3), yh <= .14, 'horn top ≤ 0.14 S above head centre (never points up)'],
+    notUp: [+(yh).toFixed(3), yh <= TG.notUp, `horn top ≤ ${TG.notUp} S above head centre (never points up)`],
   };
   return {guards: g, pass: Object.values(g).every(x => x[1])};
 }
