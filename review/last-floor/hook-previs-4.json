@@ -2180,10 +2180,10 @@
   {
    "tag": "final:R3b",
    "file": "art/R3b.png",
-   "F": null,
-   "hazeOffF": null,
-   "kept": null,
-   "note": null
+   "F": 25.2,
+   "hazeOffF": 32,
+   "kept": 0.79,
+   "note": "AFTER: the PREVIS 4 frame (filled in from its own gate; the farm join drew this tile as F None: fixed in the join)"
   }
  ]
 }

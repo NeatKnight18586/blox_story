@@ -21,9 +21,7 @@ Current episode: stories/sea-rope ("The Sea Takes One Rope"): script.txt + voice
 ## Process
 Previs before animatic, sequence by sequence, owner approves each: HOOK (F1–F4) → MIDDLE → CLIMAX + PAYOFF → FINAL render. One phase per session; save as you go; the farm (20 shards, keywords on LINE 1 of assets/farm.request) always commits review images; the session opens its own sheets before reporting (LESSONS 1).
 
-## Where we are (2026-12-09)
-- main: ocean, realistic fleet (look5 re-base), kraken kit, underwater + whirlpool (SEA-2b), LESSONS.md, this brief.
-- Episode branch claude/gallant-ptolemy-j8rs30 (NOT merged): voice + cues, PREFLIGHT.md, wiring (parts/seawire.js, match gate 0/255), knots + props kit, Creator Store importer + r6genuine (engine/store6.js), cast data (cast/searope.json, cast/captain.json).
-- Last result: CAST-2 lineup failed (cameras inside walls/behind the wheel, black squares on crew chests, red coats compete with the hero, 6 crew faces covered).
-- NEXT STEP: CAST-3 fix (visibility gate, sister candidates, captain visible). THEN: SHOT KIT (shot menu + group framing + deoccluder) + HOOK previs F1–F4.
-- Episode plan rules: the kids-format plan rules (pan cap, moving-shot cap, hero-first) do not fit this episode; use an episode rule profile approved by the owner, never switch rules off silently.
+## Where we are (2026-12-11)
+- Episode: stories/last-floor ("THE LAST FLOOR"), branch claude/noobified-last-floor. HOOK rows 1 (R1a) + 2 (R2b) approved.
+- HOOK PREVIS 4 (row 3 only): colour bug found (Koschmieder veil/ground ratio, not a double/space bug), fixed in the opt-in preset lastfloor3k2 + green ground green4 + ghost FILL; all gates PASS, pick R3b. Sheet review/last-floor/hook-previs-4.png, lab review/last-floor/colour-lab.png; details stories/last-floor/PREFLIGHT.md "HOOK PREVIS 4 RESULT".
+- NEXT STEP: Mark approves the hook (or notes: flat lawn-green gap, blue "lake" patches, row-1/row-3 ground continuity). Then MIDDLE previs.

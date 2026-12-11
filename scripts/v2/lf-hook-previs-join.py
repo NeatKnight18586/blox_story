@@ -191,7 +191,10 @@ if AB:   # PREVIS 4: the colour A/B strip (the colour lab's R3b tiles: the same 
     d.text((8, y0), 'COLOUR A/B (R3b view, colour lab): BEFORE = lastfloor3h + the old ground  ->  AFTER = the fix; ground F through the gap (gate >= 20), F with the haze off, kept', fill=(255, 220, 120), font=F)
     x = 8
     for tag, f in AB:
-        e = LJ.get(tag, {}); put(f if os.path.exists(f) else None, x, y0 + 20, 140, 249, tag, (40, 200, 90) if (e.get('F') or 0) >= 20 else (220, 50, 40))
+        e = LJ.get(tag, {})
+        if tag.startswith('final:'):   # the PREVIS frame itself: its own groundColour gate (not in the lab json)
+            gc = (OUT['variants'].get(tag[6:], {}).get('gate') or {}).get('groundColour') or {}; e = {'F': gc.get('F'), 'hazeOffF': gc.get('hazeOffF'), 'kept': gc.get('kept'), 'note': 'AFTER: the PREVIS 4 frame'}; LJ[tag] = e
+        put(f if os.path.exists(f) else None, x, y0 + 20, 140, 249, tag, (40, 200, 90) if (e.get('F') or 0) >= 20 else (220, 50, 40))
         d.text((x + 2, y0 + 272), 'F %s off %s kept %s' % (e.get('F'), e.get('hazeOffF'), e.get('kept')), fill=(210, 210, 210), font=FS); d.text((x + 2, y0 + 284), (e.get('note') or '')[:30], fill=(170, 170, 170), font=FS); x += 150
     OUT['ab'] = [{'tag': t, 'file': f, **{k: LJ.get(t, {}).get(k) for k in ('F', 'hazeOffF', 'kept', 'note')}} for t, f in AB]
     json.dump(OUT, open(os.path.join(A.out, 'hook-previs%s.json' % SUF), 'w'), indent=1)

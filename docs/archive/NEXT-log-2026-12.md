@@ -68,3 +68,6 @@ Before ending: update "Where we are" above and add any new lesson as one numbere
     - look5 DOF too strong in D5/R8 (background ships mush): lower it for ship shots (shots.json size / DOF_SIZE key).
     - REF shot renders the pinnace with LOD/alpha artifacts (blotchy hull, see-through sails, sea patch): use the full model for REF.
     - noLandSky still false-positives on ROPE (rigging): widen the mask (seaStats ship mask dilation).
+
+## 2026-12-11 HOOK PREVIS 4 (row 3 only)
+Colour lab run 48681710979 + hook sheet run 48686609380. Diagnosis: haze applied once, linear, world space; colour loss = bright in-scatter over a dark albedo² ground (Koschmieder). Fix: lastfloor3k2 + parts/groundgreen.js green4 + parts/cloudvol.js collar fill. R1a / R2b match 0. Row 3 R3a/b/c PASS (F 24.0 / 25.2 / 22.2); pick R3b. See PREFLIGHT "HOOK PREVIS 4 RESULT".
