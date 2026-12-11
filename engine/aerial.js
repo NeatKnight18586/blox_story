@@ -41,7 +41,24 @@ export const AERIAL = {
   // ground (c.y ≤ nearY[0]) gets the lastfloor3 model with rho0 3e-5 — this preset is for the row-3 page only (rows 1–2 keep lastfloor3, R1a untouched).
   // Opt-in: only installAerial(…, {preset: 'lastfloor3h'}).
   lastfloor3h: {rho0: 3.0e-5, rho1: 1.3e-5, ymax: 2400, h: [0, 1300], d0: 600, y0: 200, w: [0, 1], near: [320, 1400], nearY: [150, 350], low: [1.0e-3, 100]},
+  // HOOK PREVIS 4 (owner 2026-12-11, row 3: "lastfloor3h removes ~2/3 of the ground's colourfulness straight down, more than its own maths predicts"). MEASURED
+  // (scripts: hookworld &diag=1, the colour lab): the shader IS the maths: the linear transmittance read back from the HDR target equals aerialT to 3 decimals
+  // (applied ONCE, blended in LINEAR HDR before the tone map, distance + heights in WORLD space). The error was the PREDICTION: "T = .9 keeps ~90 % of the colour"
+  // is wrong when the in-scattered radiance La (the HDRI's horizon band, ~.7) is ~10x the sunlit ground's radiance Lg: a veil keeps the ground's contrast /
+  // chroma by Koschmieder, kept = T·Lg / (T·Lg + (1 − T)·La) (aerialKept below), so T = .83 keeps only ~.3. lastfloor3k = lastfloor3h with the haze re-solved by
+  // that rule: the LOW layer thinned (rho2 1e-3 → 3.5e-4: the near drop T ≈ .92 at 45° down from Gold height) and the flat term carrying the horizon fade with a
+  // long near-clear distance (d0 600 → 3000: Leff ≈ L²/2d0 for the first km, ≈ L − 3000 far away), so the far land still fades (T ≈ .27 at 5° down, .10 at 3°).
+  // Same shader (aerialMix3g), same HDRI band colours. Opt-in: only installAerial(…, {preset: 'lastfloor3k'}) (the row-3 page). lastfloor3k2 = the stronger
+  // candidate of the same rule (lab). Diagnostic presets (the colour lab's A/B, never on a sheet tile): lastfloor3h_srgb = 3h blended in DISPLAY space (test b),
+  // lastfloor3h_hi = 3h with the in-scatter colour = the HDRI's 14–28° band (sky-blue) instead of the horizon band (test c; the fixture reads `band`).
+  lastfloor3k: {rho0: 1.0e-4, rho1: 1.3e-5, ymax: 2400, h: [0, 1300], d0: 3000, y0: 200, w: [0, 1], near: [320, 1400], nearY: [150, 350], low: [3.5e-4, 100]},
+  lastfloor3k2: {rho0: 1.2e-4, rho1: 1.3e-5, ymax: 2400, h: [0, 1300], d0: 4000, y0: 200, w: [0, 1], near: [320, 1400], nearY: [150, 350], low: [2.0e-4, 100]},
+  lastfloor3h_srgb: {rho0: 3.0e-5, rho1: 1.3e-5, ymax: 2400, h: [0, 1300], d0: 600, y0: 200, w: [0, 1], near: [320, 1400], nearY: [150, 350], low: [1.0e-3, 100], srgbBlend: true},
+  lastfloor3h_hi: {rho0: 3.0e-5, rho1: 1.3e-5, ymax: 2400, h: [0, 1300], d0: 600, y0: 200, w: [0, 1], near: [320, 1400], nearY: [150, 350], low: [1.0e-3, 100], band: 'hi'},
 };
+// HOOK PREVIS 4: the colour a veil keeps (Koschmieder): transmittance T over a ground of radiance Lg seen through in-scattered radiance La → the ground's own
+// contrast / chroma that survives (1 = all, 0 = none). Pure; used by the colour lab's report and the preset's design note above.
+export const aerialKept = (T, Lg, La) => { const a = T * Lg, b = (1 - T) * La; return a + b > 0 ? a / (a + b) : 0; };
 const B4 = P => [P.d0 ?? 0, P.y0 ?? 0, P.w?.[0] ?? .5, P.w?.[1] ?? .5];
 const smoothstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 // the clear bubble (lastfloor3c): 1 = no bubble (every preset without `near`, and any lens at or below nearY[0])
@@ -73,7 +90,11 @@ float aerialTr3c(vec3 p, vec3 c, vec4 A, vec4 B, vec4 C) { return exp(-aerialOD3
 float aerialLowOD(vec3 p, vec3 c, vec4 A, vec4 C, vec2 G) { float o = smoothstep(C.z, C.w, c.y); if (o <= 0.0 || G.x <= 0.0) return 0.0; float L = length(p - c), yc = max(c.y, 0.0), yp = max(p.y, 0.0), dy = yp - yc;
   float I = abs(dy) < 0.01 * G.y ? L * exp(-(yc + yp) / (2.0 * G.y)) : L * G.y * (exp(-yc / G.y) - exp(-yp / G.y)) / dy; return A.w * o * G.x * I; }
 vec3 aerialMix3g(vec3 col, vec3 p, vec3 c, vec4 A, vec4 B, vec4 C, vec2 G, vec3 lo, vec3 hi, vec2 H) { vec4 Aq = vec4(A.x, A.y * (1.0 - smoothstep(C.z, C.w, c.y)), A.z, A.w);
-  return mix(mix(lo, hi, smoothstep(H.x, H.y, p.y)), col, exp(-aerialOD3(p, c, Aq, B) * aerialBub(p, c, C) - aerialLowOD(p, c, A, C, G))); }`;
+  return mix(mix(lo, hi, smoothstep(H.x, H.y, p.y)), col, exp(-aerialOD3(p, c, Aq, B) * aerialBub(p, c, C) - aerialLowOD(p, c, A, C, G))); }
+// HOOK PREVIS 4 colour lab, test (b) ONLY (preset srgbBlend): the same transmittance, blended in display (sRGB-encoded) space instead of linear
+vec3 aerialMix3gS(vec3 col, vec3 p, vec3 c, vec4 A, vec4 B, vec4 C, vec2 G, vec3 lo, vec3 hi, vec2 H) { vec4 Aq = vec4(A.x, A.y * (1.0 - smoothstep(C.z, C.w, c.y)), A.z, A.w);
+  float tr = exp(-aerialOD3(p, c, Aq, B) * aerialBub(p, c, C) - aerialLowOD(p, c, A, C, G)); vec3 hz = mix(lo, hi, smoothstep(H.x, H.y, p.y)), e = vec3(1.0 / 2.2);
+  return pow(mix(pow(max(hz, 0.0), e), pow(max(col, 0.0), e), tr), vec3(2.2)); }`;
 
 const f = v => Number(v).toExponential(6), v3 = c => `vec3(${f(c.r)}, ${f(c.g)}, ${f(c.b)})`;
 export function installAerial(T, scene, {preset = 'lastfloor', lo, hi} = {}) {
@@ -86,7 +107,7 @@ export function installAerial(T, scene, {preset = 'lastfloor', lo, hi} = {}) {
   C.fog_pars_fragment = `#ifdef USE_FOG\n uniform vec3 fogColor; varying float vFogDepth; varying vec3 vAerialW;\n #ifdef FOG_EXP2\n uniform float fogDensity;\n #else\n uniform float fogNear; uniform float fogFar;\n #endif\n${AERIAL_GLSL}\n#endif`;
   const B = B4(P), hw3 = P.d0 != null || P.y0 != null || P.w != null, CB = P.near ? [...P.near, ...P.nearY] : null;   // the HW2 / HW3 presets keep their exact shader text
   const G = P.low ? P.low : null;
-  C.fog_fragment = G ? `#ifdef USE_FOG\n #ifdef FOG_EXP2\n gl_FragColor.rgb = aerialMix3g(gl_FragColor.rgb, vAerialW, cameraPosition, vec4(${f(P.rho0)}, ${f(P.rho1)}, ${f(P.ymax)}, fogDensity), vec4(${B.map(f).join(', ')}), vec4(${CB.map(f).join(', ')}), vec2(${G.map(f).join(', ')}), fogColor, ${v3(HI)}, vec2(${f(P.h[0])}, ${f(P.h[1])}));\n #endif\n#endif`
+  C.fog_fragment = G ? `#ifdef USE_FOG\n #ifdef FOG_EXP2\n gl_FragColor.rgb = ${P.srgbBlend ? 'aerialMix3gS' : 'aerialMix3g'}(gl_FragColor.rgb, vAerialW, cameraPosition, vec4(${f(P.rho0)}, ${f(P.rho1)}, ${f(P.ymax)}, fogDensity), vec4(${B.map(f).join(', ')}), vec4(${CB.map(f).join(', ')}), vec2(${G.map(f).join(', ')}), fogColor, ${v3(HI)}, vec2(${f(P.h[0])}, ${f(P.h[1])}));\n #endif\n#endif`
     : CB ? `#ifdef USE_FOG\n #ifdef FOG_EXP2\n gl_FragColor.rgb = aerialMix3c(gl_FragColor.rgb, vAerialW, cameraPosition, vec4(${f(P.rho0)}, ${f(P.rho1)}, ${f(P.ymax)}, fogDensity), vec4(${B.map(f).join(', ')}), vec4(${CB.map(f).join(', ')}), fogColor, ${v3(HI)}, vec2(${f(P.h[0])}, ${f(P.h[1])}));\n #endif\n#endif`
     : hw3 ? `#ifdef USE_FOG\n #ifdef FOG_EXP2\n gl_FragColor.rgb = aerialMix3(gl_FragColor.rgb, vAerialW, cameraPosition, vec4(${f(P.rho0)}, ${f(P.rho1)}, ${f(P.ymax)}, fogDensity), vec4(${B.map(f).join(', ')}), fogColor, ${v3(HI)}, vec2(${f(P.h[0])}, ${f(P.h[1])}));\n #endif\n#endif`
     : `#ifdef USE_FOG\n #ifdef FOG_EXP2\n gl_FragColor.rgb = aerialMix(gl_FragColor.rgb, vAerialW, cameraPosition, vec4(${f(P.rho0)}, ${f(P.rho1)}, ${f(P.ymax)}, fogDensity), fogColor, ${v3(HI)}, vec2(${f(P.h[0])}, ${f(P.h[1])}));\n #endif\n#endif`;

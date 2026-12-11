@@ -304,6 +304,7 @@ parts/fleet.js — SEA-1d FLEET LAYOUTS as data (the sea-rope F1 spiral; the SHI
 parts/giant.js — RIG-1 CLOUD GIANT KIT (opt-in; THE LAST FLOOR). The giant = ONE GLB generated on the farm by scripts/v2/giant.py (MPFB / MakeHuman, CC0 only
 parts/giant2.js — GIANT DESIGN v2 (stories/last-floor/RIG_SCOUT.md, owner 2026-12-09), opt-in: createGiant(T, gltf, {G: GIANT_V2, bark}) (parts/giant.js calls
 parts/giant2solid.js — RIG-3c (owner 2026-12-10, the hair-only pass before the giant lock), opt-in through GIANT_V3C (parts/giant2.js):
+parts/groundgreen.js — HOOK PREVIS 4 GREEN GROUND (THE LAST FLOOR row 3, owner 2026-12-11: "the plain reads olive-khaki (F 18–20 even with no haze)").
 parts/hairsolid.js — SOLID HAIR BASE + EDGE CARDS (RIG-3c, owner 2026-12-10): the standard real-time hair method. A sculpted SOLID volume carries the
 parts/horizon.js — HOOK-WORLD-2 FAR HORIZON (THE LAST FLOOR, owner 2026-12-10 scale rule 3: "a REAL horizon"): a ring of distant rolling hills, fields and fore
 parts/kraken-arm.json — (no header)

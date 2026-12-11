@@ -62,6 +62,7 @@ They are downloaded by the farm job `.github/workflows/assets.yml` into a cache 
 - pedestrian_overpass_1k.hdr (stands in for royal_esplanade_1k.hdr, which 404s there): CC0, Poly Haven via three.js examples, https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/equirectangular/pedestrian_overpass_1k.hdr
 - quarry_01_1k.hdr: CC0, Poly Haven via three.js examples, https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/equirectangular/quarry_01_1k.hdr
 - sky_lastfloor_clear (HOOK-WORLD-3, THE LAST FLOOR hook sky): Kloofendal 43d Clear (Pure Sky) (`kloofendal_43d_clear_puresky`), CC0 1.0, Poly Haven, https://polyhaven.com/a/kloofendal_43d_clear_puresky (requested in `assets/realism.json`, downloaded by the farm into the cache, never committed; the farm adds its table row with the byte size).
+- HOOK PREVIS 4 GREEN GROUND (THE LAST FLOOR row 3, `parts/groundgreen.js`, opt-in `&ground=green` on the row-3 page): NO new asset. The same CC0 ground map, Leafy Grass (`leafy_grass`, slot `lastfloor_meadow_real`), CC0 1.0, Poly Haven, https://polyhaven.com/a/leafy_grass, under the one sun: the map is divided by its own mean colour (used as texture detail only) and the meadow / far-land / horizon land-use palettes are green (our own colour data, no licence).
 
 ## Phase 1A city library (requested in `assets/realism.json`; Poly Haven, CC0 1.0; downloaded by the farm, never committed)
 

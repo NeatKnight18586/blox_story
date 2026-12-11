@@ -24,7 +24,12 @@ from lookmetrics import metrics  # noqa: E402
 
 ap = argparse.ArgumentParser(); ap.add_argument('--dir', required=True); ap.add_argument('--raw', required=True); ap.add_argument('--shots', default='stories/last-floor/hook-shots.json')
 ap.add_argument('--match', default='review/last-floor/hookworld3-tiles/R1a.png'); ap.add_argument('--out', default='review/last-floor'); ap.add_argument('--log', default=None)
-ap.add_argument('--name', default=''); ap.add_argument('--run', default=None); A = ap.parse_args(); os.makedirs(A.out, exist_ok=True); SUF = '-' + A.name if A.name else ''
+ap.add_argument('--name', default=''); ap.add_argument('--run', default=None)
+# PREVIS 4: --only = the variants on this sheet (the rest of the plan's variants are not shown or judged: rows 1-2 are approved, only R1a + R2b re-render);
+# --matches id=frame,... = REGRESSION matches (each variant's frame vs its approved farm tile, max channel diff <= --matchMax); --ab tagA=file,tagB=file,... = the
+# colour A/B strip (before / after at the same view, the colour lab's tiles) drawn under row 3 with each tile's ground F from --abjson (the lab's colour-lab.json)
+ap.add_argument('--only', default=None); ap.add_argument('--matches', default=None); ap.add_argument('--matchMax', type=int, default=2); ap.add_argument('--ab', default=None); ap.add_argument('--abjson', default=None)
+A = ap.parse_args(); os.makedirs(A.out, exist_ok=True); SUF = '-' + A.name if A.name else ''
 V1 = {'luma': (.38, .62), 'rms_contrast': (.17, .26), 'colourfulness': (28, 60)}
 def from_log(path):   # a run cut off by the job timeout writes no raw JSON: rebuild it from the driver's log lines (the gate objects are whole; extras may be cut)
     import re; raw = {'tiles': [], 'strips': [], 'pages': [], 'fromLog': path}; dec = json.JSONDecoder()
@@ -62,11 +67,15 @@ SIZE = {'DRONE_WIDE': 'W', 'CLOSE': 'CU', 'GROUP': 'M', 'DETAIL': 'ECU', 'TOPDOW
 def png(k): p = os.path.join(A.dir, k + '.png'); return p if os.path.exists(p) else None
 def look(f):
     m = metrics(cv2.imread(f)); L = {k: round(float(v), 3) for k, v in m.items()}; L['v1'] = {k: bool(lo <= m[k] <= hi) for k, (lo, hi) in V1.items()}; L['v1pass'] = all(L['v1'].values()); L['v1mode'] = 'guide'; return L
+ONLY = A.only.split(',') if A.only else None
+MATCHES = dict(x.split('=', 1) for x in A.matches.split(',')) if A.matches else {'R1a': A.match}
+if ONLY:
+    for row in HS['rows']: row['variants'] = [v for v in row['variants'] if v['id'] in ONLY]
 def match(a, b):
     if not a or not b or not os.path.exists(b): return {'pass': False, 'why': 'missing frame ' + str(b if a else a)}
     x = np.asarray(Image.open(a).convert('RGB')).astype(int); y = np.asarray(Image.open(b).convert('RGB')).astype(int)
     if x.shape != y.shape: return {'pass': False, 'why': 'size %s vs %s' % (x.shape, y.shape)}
-    d = np.abs(x - y); return {'against': b, 'maxDiff': int(d.max()), 'meanDiff': round(float(d.mean()), 4), 'over2': int((d > 2).sum()), 'pass': bool(d.max() <= 2)}
+    d = np.abs(x - y); return {'against': b, 'maxDiff': int(d.max()), 'meanDiff': round(float(d.mean()), 4), 'over2': int((d > 2).sum()), 'max': A.matchMax, 'pass': bool(d.max() <= A.matchMax)}
 OUT = {'plan': A.shots, 'fromLog': RAW.get('fromLog'), 'pages': [{k: p.get(k) for k in ('rows', 'query', 'loadSeconds', 'fixtureErrors')} | {'aerial': (p.get('info') or {}).get('aerial'), 'farland': (p.get('info') or {}).get('farland'), 'leaf1': (p.get('info') or {}).get('leaf1'), 'hdri': (p.get('info') or {}).get('hdri')} for p in RAW['pages']],
        'errors': RAW.get('errors', [])[:12], 'variants': {}, 'rows': []}
 lines, prev = [], None
@@ -88,8 +97,8 @@ for row in HS['rows']:
                 elif not sg: bad.append('no gates in the driver report')
                 strip.append({'u': u, 'file': sf, 'gate': sg, 'fails': bad, 'look': sl, 'cam': s.get('cam'), 'fov': s.get('fov')}); fails += ['strip u=%s: %s' % (u, b) for b in bad]
             for sfr in strip: sfr['dotPass'] = not sfr['fails']   # set again below, once the variant's own verdict is known
-        mt = match(f, A.match) if v['id'] == 'R1a' else None
-        if mt is not None and not mt['pass']: fails.append('MATCH vs HOOK-WORLD-3 R1a: ' + str(mt.get('maxDiff', mt.get('why'))))
+        mt = match(f, MATCHES[v['id']]) if v['id'] in MATCHES else None
+        if mt is not None and not mt['pass']: fails.append('MATCH vs the approved %s: %s' % (v['id'], mt.get('maxDiff', mt.get('why'))))
         rec = {'row': row['row'], 'type': row['type'], 'size': SIZE[row['type']], 'move': v['move'], 'note': v['note'], 'u': t.get('u'), 'gate': g, 'extra': t.get('extra'), 'cam': t.get('cam'), 'fov': t.get('fov'),
                'look': look(f) if f else None, 'strip': strip, 'match': mt, 'pass': not fails, 'fails': fails, 'seconds': t.get('seconds')}
         if strip:
@@ -121,7 +130,8 @@ json.dump(OUT, open(os.path.join(A.out, 'hook-previs%s.json' % SUF), 'w'), inden
 try: F = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 14); FS = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 10)
 except Exception: F = FS = ImageFont.load_default()
 VW, VH, SW, SH, BH = 200, 356, 100, 178, 476
-S = Image.new('RGB', (1600, 34 + BH * len(HS['rows'])), (22, 22, 26)); d = ImageDraw.Draw(S)
+AB = [x.split('=', 1) for x in A.ab.split(',')] if A.ab else []; ABH = 300 if AB else 0
+S = Image.new('RGB', (1600, 34 + BH * len(HS['rows']) + ABH), (22, 22, 26)); d = ImageDraw.Draw(S)
 d.text((8, 8), 'THE LAST FLOOR - HOOK PREVIS%s rows 1-3: variants at the SYNC frame (large) + motion strips u 0/.5/1 (small). Dot: green = every gate PASS, red = FAIL. Times = PLACEHOLDER VO.' % (' ' + A.name if A.name else '') + ('  [some gates rebuilt from a farm log: shard cut off]' if RAW.get('fromLog') else '') + ('  run %s' % A.run if A.run else ''), fill=(255, 255, 255), font=F)
 def put(f, x, y, w, h, badge, col):
     if f: im = Image.open(f).convert('RGB'); im.thumbnail((w, h)); S.paste(im, (x + (w - im.width) // 2, y + (h - im.height) // 2))
@@ -176,4 +186,14 @@ if FREF:   # the face reference tile: in row 2's band, right of the strips
                            'off-lens %s  cov %s' % (fr.get('offLensDeg'), fr.get('coverage')), 'spread %s-%s' % ((fr.get('spread') or {}).get('min'), (fr.get('spread') or {}).get('max')),
                            'margin %s -> line %s' % (FREF['margin'], fr.get('line'))] + (['L%.2f C%.2f F%.0f' % (L['luma'], L['rms_contrast'], L['colourfulness'])] if L else [])):
         d.text((x + 2, y0 + 22 + VH + i * 11), l, fill=(210, 210, 210), font=FS)
+if AB:   # PREVIS 4: the colour A/B strip (the colour lab's R3b tiles: the same view, haze preset x ground look), under the rows
+    LJ = {e['tag']: e for e in json.load(open(A.abjson))['entries']} if A.abjson and os.path.exists(A.abjson) else {}; y0 = 34 + BH * len(HS['rows'])
+    d.text((8, y0), 'COLOUR A/B (R3b view, colour lab): BEFORE = lastfloor3h + the old ground  ->  AFTER = the fix; ground F through the gap (gate >= 20), F with the haze off, kept', fill=(255, 220, 120), font=F)
+    x = 8
+    for tag, f in AB:
+        e = LJ.get(tag, {}); put(f if os.path.exists(f) else None, x, y0 + 20, 140, 249, tag, (40, 200, 90) if (e.get('F') or 0) >= 20 else (220, 50, 40))
+        d.text((x + 2, y0 + 272), 'F %s off %s kept %s' % (e.get('F'), e.get('hazeOffF'), e.get('kept')), fill=(210, 210, 210), font=FS); d.text((x + 2, y0 + 284), (e.get('note') or '')[:30], fill=(170, 170, 170), font=FS); x += 150
+    OUT['ab'] = [{'tag': t, 'file': f, **{k: LJ.get(t, {}).get(k) for k in ('F', 'hazeOffF', 'kept', 'note')}} for t, f in AB]
+    json.dump(OUT, open(os.path.join(A.out, 'hook-previs%s.json' % SUF), 'w'), indent=1)
+if max(S.size) > 1600: S.thumbnail((1600, 1600), Image.LANCZOS)   # the sheet stays <= 1600 px (the A/B band makes it taller)
 S.save(os.path.join(A.out, 'hook-previs%s.png' % SUF)); print('\n'.join(lines)); print('sheet', S.size)

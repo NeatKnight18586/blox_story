@@ -1,6 +1,6 @@
 {
  "episode": "last-floor",
- "doc": "HOOK PREVIS plan (rows 1-3 = PICTURE_LOCK S1 HOOK). Per row: shot type, MUST SEE + SYNC word (PICTURE_LOCK v1 rows 1-3), PLACEHOLDER VO times (PREFLIGHT row table, 3.3 words/s + .25 s gaps; real cues after Mark records), the shot window (row VO start -> next row VO start), syncU = the shot-local fraction where the SYNC phrase's centre lands (word position in the line). Variants a/b/c; every move is a pure function of u (smoothstep). Rendered by engine/fixtures/lastfloor/hookworld.html?set=hp through scripts/v2/lf-hook-previs.js. Row-1/2 page: haze lastfloor3 (R1a); row-3 page: haze lastfloor3c + the far land (&land=1). PREVIS 2 (2026-12-10): row 1 = R1a only (regression), row 2 = the INSERT SET (row 2 `insert`: pinned stem / point / normal, asserted), row 3 = the Gold-height view away from W1 (&haze=lastfloor3g&land=1&cshadow=1). PREVIS 3 (2026-12-11): faceGate = the calibrated face gate (FREF reference tile); row 2 = the HUG (row 2 `hug`: pose data through the R6 joint API, hpRow2h) filmed side-on; row 3 = R3c's Gold height + a GAP in the decks (variant `gap`: local deck coverage) on the lastfloor3h haze page (pages['3']).",
+ "doc": "HOOK PREVIS plan (rows 1-3 = PICTURE_LOCK S1 HOOK). Per row: shot type, MUST SEE + SYNC word (PICTURE_LOCK v1 rows 1-3), PLACEHOLDER VO times (PREFLIGHT row table, 3.3 words/s + .25 s gaps; real cues after Mark records), the shot window (row VO start -> next row VO start), syncU = the shot-local fraction where the SYNC phrase's centre lands (word position in the line). Variants a/b/c; every move is a pure function of u (smoothstep). Rendered by engine/fixtures/lastfloor/hookworld.html?set=hp through scripts/v2/lf-hook-previs.js. Row-1/2 page: haze lastfloor3 (R1a); row-3 page: haze lastfloor3c + the far land (&land=1). PREVIS 2 (2026-12-10): row 1 = R1a only (regression), row 2 = the INSERT SET (row 2 `insert`: pinned stem / point / normal, asserted), row 3 = the Gold-height view away from W1 (&haze=lastfloor3g&land=1&cshadow=1). PREVIS 3 (2026-12-11): faceGate = the calibrated face gate (FREF reference tile); row 2 = the HUG (row 2 `hug`: pose data through the R6 joint API, hpRow2h) filmed side-on; row 3 = R3c's Gold height + a GAP in the decks (variant `gap`: local deck coverage) on the lastfloor3h haze page (pages['3']). PREVIS 4 (2026-12-11): rows 1-2 = R1a + R2b (approved, regression: match 0); row 3 = variants a/b/c AROUND R3b (small azimuth / height changes, a slow drift / rise) + variant `fill` = local deck density (parts/cloudvol.js deckFillMask: no ghost stems through the Gold deck), on the row-3 page pages['3'] (the corrected haze preset + the green ground); `lab` = the colour lab (one page per entry: haze preset x ground look at R3b's view, &diag=1).",
  "faceGate": {
   "doc": "HOOK PREVIS 3 FACE GATE CALIBRATION (owner 2026-12-11; the gate stays ON). Tile FREF = the approved red-bear-beanie hero (cast/hero-beanie.json: Horn.002 hair + Red Bear Beanie + the AltiWyre Face Pack) standing on the open meadow `out` studs from the row-2 insert point, a FRONTAL CU (lens on the sun's side: neutral frontal light), measured by the SAME faceGate() code as row 2 (face decal mask, his torso not an occluder, arms / hat / hair / world are). reference.unoccluded = that value (never computed from the failing row-2 frames). Row-2 pass line = reference - margin; the decal must also face the lens (<= offLensMax deg) and be in frame. Margin 0.05: the reference's own spread with the lens nudged +-6 deg round / up / down (reported as faceRef.spread) plus the mask's pixel quantisation on a ~1-2 k-pixel face (one edge row of the 180x320 mask = ~2-3 %); 0.05 covers framing noise only, so a real occlusion (an arm or the bark over the face) still fails. reference = null until a farm FREF is recorded (then the live FREF of the page is the reference and is reported); once stored, the live FREF must agree within `drift`.",
   "ref": {
@@ -215,19 +215,22 @@
    ],
    "syncU": 0.78,
    "page": "row3 (&haze=lastfloor3h&land=1&cshadow=1)",
-   "must": "GOLD HEIGHT + A GAP (PREVIS 3, owner 2026-12-11, built on R3c): the lens 35 studs over the Gold deck beside the stalk (near stalk solid at the frame's edge), looking out AWAY from W1; a big GAP in the decks below / ahead of the lens so the view drops straight through to GREEN fields far below; haze grows toward the horizon only (the ground below keeps its colour); no ghost stem shapes through the cloud; it must feel HIGH",
+   "must": "GOLD HEIGHT + A GAP (PREVIS 4, owner 2026-12-11: from R3b; the colour bug found + fixed, a GREEN ground, no ghost shapes): the lens 35 studs over the Gold deck beside the stalk (near stalk solid at the frame's edge), looking out AWAY from W1; a big GAP in the decks below / ahead of the lens so the view drops straight through to GREEN fields far below; haze grows toward the horizon only (the ground below keeps its colour); no ghost stem shapes through the cloud; it must feel HIGH",
    "variants": [
     {
      "id": "R3a",
      "yaws": [
-      -50
+      -40,
+      -36,
+      -44,
+      -32
      ],
      "gap": {
       "aim": [
        0.6,
        -0.5
       ],
-      "cone": 35,
+      "cone": 45,
       "decks": [
        "gold",
        "white",
@@ -238,10 +241,11 @@
       "rim": 0.25
      },
      "move": {
-      "kind": "rise",
-      "studs": 20
+      "kind": "drift",
+      "studs": 30,
+      "dir": 1
      },
-     "note": "R3c's Gold height (90 studs over the Gold deck), 3.5 stem widths off the stalk, looking away from W1 (yaw -50) + a GAP (cone 35 deg, lower right) through every deck below, a slow rise (20 studs)",
+     "note": "R3b turned toward W1's side (yaw -40, the kit's first clear one of -40/-36/-44/-32), the same height + gap (cone 45) + fill, a slow drift (30 studs)",
      "at": {
       "deck": "gold",
       "side": "over",
@@ -256,7 +260,20 @@
      "fov": 62,
      "sx": -1.3,
      "nearR": 450,
-     "groundF": 20
+     "groundF": 20,
+     "fill": {
+      "aim": [
+       -0.55,
+       -0.82
+      ],
+      "cone": 35,
+      "decks": [
+       "white",
+       "rain"
+      ],
+      "soft": 0.4,
+      "k": 1.8
+     }
     },
     {
      "id": "R3b",
@@ -283,7 +300,7 @@
       "studs": 30,
       "dir": 1
      },
-     "note": "the same lens + a BIGGER GAP (cone 45 deg), a slow drift (30 studs sideways)",
+     "note": "R3b (PREVIS 3) exactly: yaw -50, 90 studs over the Gold deck, gap cone 45, + the ghost FILL on the Gold deck under the lens, a slow drift (30 studs)",
      "at": {
       "deck": "gold",
       "side": "over",
@@ -298,19 +315,34 @@
      "fov": 62,
      "sx": -1.3,
      "nearR": 450,
-     "groundF": 20
+     "groundF": 20,
+     "fill": {
+      "aim": [
+       -0.55,
+       -0.82
+      ],
+      "cone": 35,
+      "decks": [
+       "white",
+       "rain"
+      ],
+      "soft": 0.4,
+      "k": 1.8
+     }
     },
     {
      "id": "R3c",
      "yaws": [
-      -80
+      -54,
+      -50,
+      -46
      ],
      "gap": {
       "aim": [
        0.6,
        -0.5
       ],
-      "cone": 35,
+      "cone": 45,
       "decks": [
        "gold",
        "white",
@@ -322,13 +354,13 @@
      },
      "move": {
       "kind": "rise",
-      "studs": 20
+      "studs": 25
      },
-     "note": "turned 30 deg further from W1 (yaw -80, the sun more behind the lens) + a GAP (cone 35 deg), a slow rise (20 studs)",
+     "note": "R3b 20 studs higher (110 over the Gold deck: at 120-130 the stem tangle leaves no stem surface at these azimuths, measured in dev) and turned slightly (yaw -54/-50/-46, the kit's first clear one), gap cone 45 + fill, a slow rise (25 studs)",
      "at": {
       "deck": "gold",
       "side": "over",
-      "by": 90
+      "by": 110
      },
      "pitches": [
       -28
@@ -339,14 +371,110 @@
      "fov": 62,
      "sx": -1.3,
      "nearR": 450,
-     "groundF": 20
+     "groundF": 20,
+     "fill": {
+      "aim": [
+       -0.55,
+       -0.82
+      ],
+      "cone": 35,
+      "decks": [
+       "white",
+       "rain"
+      ],
+      "soft": 0.4,
+      "k": 1.8
+     }
     }
    ],
    "viewNote": "the view azimuth = W1's azimuth + 180 + yaw. Measured in dev (sweep of 10 yaws at Gold height): yaw 0 to +100 (straight away from W1 and east) looks into the ONE sun's half (az 55): every deck shadow falls behind the lens; yaw -50 (view ~az 336, 50 deg off straight-away) keeps W1 out of frame, puts the sun ~80 deg to the right (side light: the decks' shadows fall across the view) and passes drop / near-stalk / town; -80 / -106 are the next candidates (sun more behind the lens).",
-   "viewNote3": "PREVIS 3 (dev): the lens 3.5 stem widths off the stalk (at 1.6 the gap shaft grazed the stalk collar and the lower holes had to be clamped to slivers), 90 studs over the Gold deck (at 35 the Gold collar mounds right under the lens, stem tips poking out, read as pale ghost shapes in the lower left), the stalk axis at screen x -1.3 (the near stalk at the left edge), pitch -28; gap aim / cone = NDC / degrees from the lens (hookworld.js resolveGaps): hole radius per deck = tan(cone) x the ray length, clamped outside the stalk collar (reported). nearR 450 (the near-stalk haze gate radius: the stalk surface is ~370 studs from the lens now)."
+   "viewNote3": "PREVIS 3 (dev): the lens 3.5 stem widths off the stalk (at 1.6 the gap shaft grazed the stalk collar and the lower holes had to be clamped to slivers), 90 studs over the Gold deck (at 35 the Gold collar mounds right under the lens, stem tips poking out, read as pale ghost shapes in the lower left), the stalk axis at screen x -1.3 (the near stalk at the left edge), pitch -28; gap aim / cone = NDC / degrees from the lens (hookworld.js resolveGaps): hole radius per deck = tan(cone) x the ray length, clamped outside the stalk collar (reported). nearR 450 (the near-stalk haze gate radius: the stalk surface is ~370 studs from the lens now).",
+   "viewNote4": "PREVIS 4: all three keep R3b's lens recipe (3.5 stem widths off, sx -1.3, pitch -28, fov 62, gap aim [.6, -.5] cone 45 through all four decks) and add `fill` = a local deck density boost on the White + Rain decks under the lower-left of the frame (the Gold deck is gapped away there: the ghosts are the White deck's embedded stems seen through Gold's gap) (aim [-.55, -.82], cone 35, k 1.8, soft .4): the deck there has no cell holes and is opaque, the deck takes its own collar profile there (raised top, always covered, × k): the stems rising into it are buried, so the gaps between them cannot read as pale figures."
   }
  ],
  "pages": {
-  "3": "&haze=lastfloor3h&land=1&cshadow=1"
- }
+  "3": "&haze=lastfloor3k&land=1&cshadow=1&ground=green"
+ },
+ "lab": [
+  {
+   "tag": "H0G0",
+   "q": "&haze=lastfloor3h&land=1&cshadow=1&diag=1",
+   "only": [
+    "R3b"
+   ],
+   "note": "BEFORE: lastfloor3h + the ground as it was (PREVIS 3 R3b + the fill)"
+  },
+  {
+   "tag": "HsG0",
+   "q": "&haze=lastfloor3h_srgb&land=1&cshadow=1&diag=1",
+   "only": [
+    "R3b"
+   ],
+   "note": "test b: the same haze blended in display space"
+  },
+  {
+   "tag": "HbG0",
+   "q": "&haze=lastfloor3h_hi&land=1&cshadow=1&diag=1",
+   "only": [
+    "R3b"
+   ],
+   "note": "test c: the in-scatter colour = the HDRI's 14-28 deg band (sky-blue)"
+  },
+  {
+   "tag": "H0G1",
+   "q": "&haze=lastfloor3h&land=1&cshadow=1&diag=1&ground=green",
+   "only": [
+    "R3b"
+   ],
+   "note": "ground G1 only (green palette, the map as detail)"
+  },
+  {
+   "tag": "H0G2",
+   "q": "&haze=lastfloor3h&land=1&cshadow=1&diag=1&ground=green2",
+   "only": [
+    "R3b"
+   ],
+   "note": "ground G2 only (green palette x the map)"
+  },
+  {
+   "tag": "H1G0",
+   "q": "&haze=lastfloor3k&land=1&cshadow=1&diag=1",
+   "only": [
+    "R3b"
+   ],
+   "note": "haze fix 3k only"
+  },
+  {
+   "tag": "H1G1",
+   "q": "&haze=lastfloor3k&land=1&cshadow=1&diag=1&ground=green",
+   "only": [
+    "R3b"
+   ],
+   "note": "3k + G1"
+  },
+  {
+   "tag": "H1G3",
+   "q": "&haze=lastfloor3k&land=1&cshadow=1&diag=1&ground=green3",
+   "only": [
+    "R3b"
+   ],
+   "note": "3k + G3 (G1 at 60 % albedo)"
+  },
+  {
+   "tag": "H2G1",
+   "q": "&haze=lastfloor3k2&land=1&cshadow=1&diag=1&ground=green",
+   "only": [
+    "R3b"
+   ],
+   "note": "3k2 + G1"
+  },
+  {
+   "tag": "H2G2",
+   "q": "&haze=lastfloor3k2&land=1&cshadow=1&diag=1&ground=green2",
+   "only": [
+    "R3b"
+   ],
+   "note": "3k2 + G2"
+  }
+ ]
 }

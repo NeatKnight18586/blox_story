@@ -22,9 +22,10 @@ import {solveShot, heightFrac, partBox, movePose, deocclude} from '../../shotkit
 import {project} from '../../cine.js';
 import {loadItem, robloxProp} from '../../roblox.js';
 import {createStalk, stalkJoints, stalkStill, STALK} from '../../../parts/beanstalk.js';
-import {CLOUDVOL, CLOUDDECK, cloudClearance, cloudEnvelope, setDeckAxis, setDeckAerial, deckSlab, deckShadowProxy, deckOpacityMap, setDeckGap} from '../../../parts/cloudvol.js';
-import {installAerial} from '../../aerial.js';
-import {createHorizon} from '../../../parts/horizon.js';
+import {CLOUDVOL, CLOUDDECK, cloudClearance, cloudEnvelope, setDeckAxis, setDeckAerial, deckSlab, deckShadowProxy, deckOpacityMap, setDeckGap, setDeckFill} from '../../../parts/cloudvol.js';
+import {installAerial, AERIAL, aerialT, aerialKept} from '../../aerial.js';
+import {createHorizon, HORIZON} from '../../../parts/horizon.js';
+import {GROUND_LOOKS, meadowMacro, horizonGreen, applyGroundLook} from '../../../parts/groundgreen.js';
 import {lookUpFrame} from '../../shotkit.js';
 import {radiusAt} from '../../../parts/kraken.js';
 import {createMeadow} from '../../../parts/meadow.js';
@@ -81,7 +82,7 @@ if (!skyTex && DEV) { const W2 = 256, H2 = 128, a = new Float32Array(W2 * H2 * 4
   skyTex = dt; envTex = new T.PMREMGenerator(renderer).fromEquirectangular(dt).texture; SUN.az0 = .6; SUN.el = 48; SKYAMB.top.set(.55, .68, .9); HZ.lo = band(a, W2, H2, 4, v => v, .5, 4); HZ.hi = band(a, W2, H2, 4, v => v, 14, 28); }
 scene.environment = envTex; scene.background = skyTex;
 const AERPRESET = HP && Q.get('haze') ? Q.get('haze') : HW3 ? 'lastfloor3' : 'lastfloor';   // HP: &haze=lastfloor3c on the row-3 page (rows 1–2 keep lastfloor3 = R1a)
-const aerial = HWX && HZ.lo ? installAerial(T, scene, {preset: AERPRESET, lo: HZ.lo, hi: HZ.hi}) : null;   // ONE haze model for every H / R tile (engine/aerial.js)
+const aerial = HWX && HZ.lo ? installAerial(T, scene, {preset: AERPRESET, lo: AERIAL[AERPRESET]?.band === 'hi' ? HZ.hi : HZ.lo, hi: HZ.hi}) : null;   // band 'hi' = the colour lab's test (c) preset only   // ONE haze model for every H / R tile (engine/aerial.js)
 if (HWX && !aerial) errors.push('aerial haze: no HDRI to measure the haze colours from');
 if (aerial) info.aerial = {preset: AERPRESET, ...aerial.P, lo: aerial.lo.toArray().map(v => +v.toFixed(3)), hi: aerial.hi.toArray().map(v => +v.toFixed(3))};
 function hdriDir(phi, elDeg) { const e = elDeg * D; return new T.Vector3(Math.cos(e) * Math.cos(phi), Math.sin(e), Math.cos(e) * Math.sin(phi)).normalize(); }
@@ -120,8 +121,10 @@ async function grassClump() { const m = man?.models?.lastfloor_grass;
   mat = mat.clone(); mat.transparent = false; mat.alphaTest = Math.max(.4, mat.alphaTest || 0); mat.depthWrite = true; info.grass = {id: m.id, meshes: geos.length, tris: geo.attributes.position.count / 3};
   return {geometry: geo, material: mat}; }
 const groundMaps = await mapsOf('lastfloor_meadow_real'), clump = await grassClump();
-let meadow = null; if (groundMaps && clump) { meadow = createMeadow(T, {maps: groundMaps, look: 'real', clump, exclude: mud ? (x, z) => mud.alpha(x, z) > .35 : null, ...(HWX ? {real: {triBudget: 7e6}} : {})}); scene.add(meadow.group); info.meadow = meadow.report; }
-let horizon = null; if (HWX && groundMaps) { horizon = createHorizon(T, {maps: groundMaps}); scene.add(horizon.mesh); info.horizon = horizon.report; }
+// HOOK PREVIS 4 (opt-in, the row-3 page only: &ground=<look>, parts/groundgreen.js): a GREEN ground (the land-use palettes + the CC0 map as detail); absent = as before
+const GLOOK = HP && Q.get('ground') ? GROUND_LOOKS[Q.get('ground')] : null; if (HP && Q.get('ground') && !GLOOK) errors.push('ground look unknown: ' + Q.get('ground'));
+let meadow = null; if (groundMaps && clump) { meadow = createMeadow(T, {maps: groundMaps, look: 'real', clump, exclude: mud ? (x, z) => mud.alpha(x, z) > .35 : null, ...(HWX ? {real: {triBudget: 7e6, ...(GLOOK ? {macro: meadowMacro(GLOOK)} : {})}} : {})}); scene.add(meadow.group); info.meadow = meadow.report; }
+let horizon = null; if (HWX && groundMaps) { horizon = createHorizon(T, {maps: groundMaps, ...(GLOOK ? {o: horizonGreen(GLOOK, HORIZON)} : {})}); scene.add(horizon.mesh); info.horizon = horizon.report; }
 // HOOK PREVIS &land=1 (row-3 page): the FAR LAND (parts/farland.js): field patchwork + forest / hedgerow cards baked from real CC0 tree models (realism.json models
 // slots FARLAND.models, the farm cache) by the city impostor kit (parts/city/trees.js). A missing model = a hard FAIL naming the slots (never a stand-in; ?dev only:
 // the kit's procedural tree, local smoke test).
@@ -131,8 +134,9 @@ if (HP && Q.has('land') && groundMaps) { const TK = await import('../../../parts
     try { const g = await new GLTFLoader().loadAsync(new URL(`renders/cache/assets/${m.id}/${m.file}`, base).href); species[slot] = {...TK.prepModel(g.scene, 1e9), source: 'cc0:' + m.id}; }
     catch (e) { errors.push('CC0 tree model failed to load: realism.json models slot ' + slot + ' (' + m.id + '): ' + e.message); } }
   if (!Object.keys(species).length) { if (DEV) { const p = TK.proceduralSpecies(); species.dev = {...p[Object.keys(p)[0]], source: 'DEV stand-in'}; } else errors.push('CC0 tree model missing: realism.json models slots ' + FL.FARLAND.models.join(' / ') + ' (far-land forest cards)'); }
-  if (Object.keys(species).length) { const atlases = TK.bakeImpostors(species, {views: 8, cell: 256}); farland = FL.createFarLand(T, {maps: groundMaps, trees: {species, atlases, treeField: TK.treeField}}); scene.add(farland.group); info.farland = farland.report; } }
+  if (Object.keys(species).length) { const atlases = TK.bakeImpostors(species, {views: 8, cell: 256}); farland = FL.createFarLand(T, {maps: groundMaps, trees: {species, atlases, treeField: TK.treeField}, ...(GLOOK ? {H: horizonGreen(GLOOK, HORIZON)} : {})}); scene.add(farland.group); info.farland = farland.report; } }
 
+if (GLOOK) info.ground = {look: Q.get('ground'), ...applyGroundLook(T, GLOOK, {maps: groundMaps, materials: [meadow?.group.children.find(c => c.name === 'ground')?.material, horizon?.mesh.material, farland?.ring.material]})};   // HOOK PREVIS 4: the map as detail (norm looks)
 // ---- the Roots town candidates (Creator Store, UNTOUCHED, native studs; ?towns=id,…; the sheet order = W1…W6)
 const TOWN_IDS = (Q.get('towns') ?? '').split(',').filter(Boolean).map(Number), towns = [];
 for (const id of TOWN_IDS) { const it = await loadItem(base, id).catch(() => null);
@@ -580,20 +584,20 @@ function hpRow3g(v) { return {title: `row 3 ${v.id}: ` + v.note, need: ['stalk',
     const chk = checkMove(poseAt, kitTest(objs, [['stalk', stalkSamples().filter(p => Math.abs(p.y - y) < 260), isStalk, .3]])); look(poseAt(u)); const tg = townGate(town), townOk = tg.coverage <= .0005 || tg.screenH <= .06;
     const c = {P0, poseAt, yo, pitch, k, rS, azS, chk, town: tg, townOk, ok: chk.ok && townOk}; first = first ?? c; if (c.ok) { pick = c; break cands; } }
   const best = pick ?? first; if (!best) return {subjects: [stalk.stalk], min: .08, kcloud: true, kitOk: false, extra: {kit: {ok: false, why: 'no candidate', tried}}, focus: 400, after: () => { hero.root.visible = true; }};
-  let gaps = null, gapGate = null; if (v.gap) { gaps = resolveGaps(v, best.poseAt(0)); const secs = openGaps(v, gaps); const bad = gaps.filter(g => !g.c || !g.clearOfCollar);
+  let gaps = null, gapGate = null, fills = v.fill ? resolveFills(v, best.poseAt(0)) : null; if (v.gap) { gaps = resolveGaps(v, best.poseAt(0)); const secs = openGaps(v, gaps); const bad = [...gaps.filter(g => !g.c || !g.clearOfCollar), ...(fills ?? []).filter(f => !f.c)];
     gapGate = {decks: gaps.length, pass: !bad.length, ...(bad.length ? {why: 'FAIL: ' + bad.map(g => g.deck + ' ' + (g.why ?? 'hole reaches the stalk collar')).join('; ')} : {}), ...(secs ? {reintegrateSeconds: secs} : {})}; }
   look(best.poseAt(u)); fitShadow(new T.Vector3(0, 300, 0), 1800);
   return {subjects: [stalk.stalk], min: .08, kcloud: true, kitOk: best.ok, townAway: town, nearStalk: v.nearR, drop: true, cshadow: true, focus: 400, groundF: v.groundF ?? null, gapGate, gapHole: (() => { const g = gaps?.find(x => x.c); return g ? {y: g.world[1], c: [g.world[0], g.world[2]], r: g.r * (1 - (v.gap.soft ?? .3))} : null; })(),
     extra: {kit: {ok: best.chk.ok, picked: !!pick, lookAz: +(townAz + 180 + best.yo).toFixed(1), townAz: +townAz.toFixed(1), yawFromAway: best.yo, standOffWidths: best.k, pitch: best.pitch, fov: v.fov, sx: v.sx, tried, check: best.chk},
       at: v.at, camY: +camera.position.y.toFixed(1), camR: +Math.hypot(camera.position.x, camera.position.z).toFixed(1), stemR: +best.rS.toFixed(1), town: TP,
-      townDist: +camera.position.clone().setY(0).distanceTo(tc.clone().setY(0)).toFixed(1), decks: Object.fromEntries(stalk.tiers.map(t => [t.name.replace('tier-', ''), [+deckBase(t).toFixed(0), +deckTop(t).toFixed(0)]])), move: {...v.move, u: +u.toFixed(3)}, ...(gaps ? {gaps, gapSpec: v.gap} : {})},
+      townDist: +camera.position.clone().setY(0).distanceTo(tc.clone().setY(0)).toFixed(1), decks: Object.fromEntries(stalk.tiers.map(t => [t.name.replace('tier-', ''), [+deckBase(t).toFixed(0), +deckTop(t).toFixed(0)]])), move: {...v.move, u: +u.toFixed(3)}, ...(gaps ? {gaps, gapSpec: v.gap} : {}), ...(fills ? {fills, fillSpec: v.fill} : {})},
     after: () => { hero.root.visible = true; }}; }}; }
 // ROW 3 v3 GAP (HOOK PREVIS 3, owner 2026-12-11 "a big GAP in the deck below / ahead of the camera, so you look down at GREEN fields far below"): LOCAL DECK
 // COVERAGE as data (hook-shots.json row 3 variant `gap` = {aim: [x, y] NDC, cone (deg), decks, soft, rim}): resolved ONCE per variant from its base pose (u = 0):
 // the ray through the screen point `aim` meets each listed deck's middle height there; that deck's coverage gets a hole of radius tan(cone) × the ray length (one
 // cone = one shaft of clear air down to the ground), fixed in the world for the whole move (stateless in u). The hole must stay outside the stalk collar (else
 // FAIL). The decks' cloud-shadow sheets are re-integrated from the same density (so no shadow without its cloud). Closed again after the frame.
-const GAPS = {cache: {}, open: null};
+const GAPS = {cache: {}, fills: {}, open: null};
 function deckOf(name) { return stalk.tiers.find(t => t.name === 'tier-' + name); }
 function proxyOf(tg) { return tg.children.find(c => /^cloudshadow/.test(c.name)) ?? null; }
 function reproxy(tg) { const px = proxyOf(tg); if (!px) return null; const t0 = performance.now(), M = deckOpacityMap(tg.userData.vol, {slant: 1 / Math.max(.2, SUN.dir.y), steps: 32}), d = px.material.alphaMap.image.data;
@@ -605,10 +609,22 @@ function resolveGaps(v, pose) { if (GAPS.cache[v.id]) return GAPS.cache[v.id]; l
     const Rmax = (rr - collar * 1.15) / (1 + (G.rim ?? 0)), R = Math.min(Rc, Rmax);   // the hole never reaches the stalk collar: clamped there (reported), never cut into it
     out.push({deck: name, c: [+l.x.toFixed(1), +l.z.toFixed(1)], r: +R.toFixed(1), cone: +Rc.toFixed(1), clamped: R < Rc, world: w.toArray().map(x => +x.toFixed(0)), rayLen: +t.toFixed(0), axisDist: +rr.toFixed(0), collarR: +collar.toFixed(0), clearOfCollar: R > 0 && rr - R * (1 + (G.rim ?? 0)) > collar}); }
   GAPS.cache[v.id] = out; return out; }
-function openGaps(v, gaps) { const key = v.id; if (GAPS.open === key) return null; closeGaps(); const secs = {};
-  for (const g of gaps) { if (!g.c) continue; const tg = deckOf(g.deck), m = tg.children.find(c => /^cloudvol-/.test(c.name)); setDeckGap(m, tg.userData.vol, {c: g.c, r: g.r, soft: v.gap.soft, rim: v.gap.rim}); secs[g.deck] = reproxy(tg); }
+function openGaps(v, gaps) { const key = v.id; if (GAPS.open === key) return null; closeGaps(); const secs = {}, fills = GAPS.fills[key] ?? [], touched = new Set();
+  for (const g of gaps) { if (!g.c) continue; const tg = deckOf(g.deck), m = tg.children.find(c => /^cloudvol-/.test(c.name)); setDeckGap(m, tg.userData.vol, {c: g.c, r: g.r, soft: v.gap.soft, rim: v.gap.rim}); touched.add(tg); }
+  for (const f of fills) { if (!f.c) continue; const tg = deckOf(f.deck), m = tg.children.find(c => /^cloudvol-/.test(c.name)); setDeckFill(m, tg.userData.vol, {c: f.c, r: f.r, soft: v.fill.soft, k: v.fill.k}); touched.add(tg); }
+  for (const tg of touched) secs[tg.name.replace('tier-', '')] = reproxy(tg);
   GAPS.open = key; return secs; }
-function closeGaps() { if (!GAPS.open) return; for (const tg of stalk.tiers) { if (!tg.userData.vol.gap) continue; const m = tg.children.find(c => /^cloudvol-/.test(c.name)); setDeckGap(m, tg.userData.vol, null); reproxy(tg); } GAPS.open = null; }
+function closeGaps() { if (!GAPS.open) return; for (const tg of stalk.tiers) { if (!tg.userData.vol.gap && !tg.userData.vol.fill) continue; const m = tg.children.find(c => /^cloudvol-/.test(c.name)); setDeckGap(m, tg.userData.vol, null); setDeckFill(m, tg.userData.vol, null); reproxy(tg); } GAPS.open = null; }
+// HOOK PREVIS 4 FILL (owner 2026-12-11 row 3 "no ghosts": the pale stem / collar shapes seen through the thin parts of the deck right under the lens): LOCAL DECK
+// DENSITY as data (hook-shots.json row 3 variant `fill` = {aim: [x, y] NDC, cone (deg), decks, soft, k}), resolved ONCE per variant from its base pose exactly like
+// the gap (the ray through `aim` meets each listed deck's middle height; radius tan(cone) × the ray length): inside it the deck has no cell holes and its density
+// × k (parts/cloudvol.js deckFillMask / setDeckFill), fixed in the world for the whole move; its cloud-shadow sheet re-integrated from the same density.
+function resolveFills(v, pose) { if (GAPS.fills[v.id]) return GAPS.fills[v.id]; look(pose); const F = v.fill, r = new T.Raycaster(); r.setFromCamera(new T.Vector2(...F.aim), camera); const o = r.ray.origin, d = r.ray.direction, out = [];
+  for (const name of F.decks) { const tg = deckOf(name), m = tg.children.find(c => /^cloudvol-/.test(c.name)), ym = (deckBase(tg) + deckTop(tg)) / 2, t = (ym - o.y) / d.y;
+    if (!(t > 0)) { out.push({deck: name, why: 'FAIL: the fill aim ray does not reach this deck'}); continue; } const w = o.clone().addScaledVector(d, t); m.updateMatrixWorld(true);
+    const l = w.clone().applyMatrix4(m.matrixWorld.clone().invert()), sc = new T.Vector3().setFromMatrixScale(m.matrixWorld).x;
+    out.push({deck: name, c: [+l.x.toFixed(1), +l.z.toFixed(1)], r: +(Math.tan(F.cone * D) * t / sc).toFixed(1), k: F.k, world: w.toArray().map(x => +x.toFixed(0)), rayLen: +t.toFixed(0)}); }
+  GAPS.fills[v.id] = out; return out; }
 // TOWN AWAY (row 3 v2): W1 out of frame (coverage 0), or a speck at the edge (its projected box height <= .06)
 function townAway(prop) { const g = townGate(prop), out = g.coverage <= .0005; return {coverage: g.coverage, screenH: g.screenH, out, maxH: .06, pass: out || g.screenH <= .06}; }
 // CLOUD SHADOW (row 3 v2, "the decks read as floating"): the ground pixels (meadow / far land) that the deck shadows darken by >= 4 % (the same frame rendered with
@@ -776,11 +792,42 @@ function render(id, w, h, u = HPV[id]?.syncU) {
     if (r.nearStalk) gate.nearStalk = nearStalk(r.nearStalk, w, h, r.focus ?? 50);
     if (r.drop) { gate.drop = dropGate(w, h, r.focus ?? 50, Lwith, r.groundF ? RGBwith : null); if (r.groundF) { const all = gate.drop.idx.length, idx = inHole(gate.drop.idx, r.gapHole), c = groundColour(RGBwith, idx); c.allClearGround = all; c.region = r.gapHole ? 'through the gap (rays inside the top hole\'s open core)' : 'all clear ground'; delete gate.drop.colour; delete gate.drop.idx;
       aerial.set(0); cloudPrepass(w, h); post.render(scene, camera, {w, h, exposure: EXPO, dofK: 0, focus: r.focus ?? 50, bloom: .5, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true}); const c0 = groundColour(rgbFrame(MW, MH), idx); aerial.set(1);   // the same pixels with the haze OFF (reported: how much colour the haze keeps)
-      gate.groundColour = {...c, hazeOffF: c0.F, kept: c0.F > 0 ? +(c.F / c0.F).toFixed(2) : null, min: r.groundF, pass: c.pass !== false && c.F >= r.groundF}; } } }
+      gate.groundColour = {...c, hazeOffF: c0.F, kept: c0.F > 0 ? +(c.F / c0.F).toFixed(2) : null, min: r.groundF, pass: c.pass !== false && c.F >= r.groundF};
+      if (Q.has('diag')) r.extra.colourDiag = colourDiag(idx, w, h, r.focus ?? 50, gate.groundColour); } } }
   r.after?.();
   gate.pass = Object.entries(gate).every(([k, g]) => k === 'pass' || g.pass !== false);
   return {id, title: t.title, png, gate, extra: r.extra, cam: camera.position.toArray().map(v => +v.toFixed(1)), fov: +camera.fov.toFixed(1), u: u ?? null};
 }
+// HOOK PREVIS 4 COLOUR DIAGNOSIS (opt-in &diag=1, the colour lab; numbers only, the saved frame is untouched): on the gap's ground pixels (the groundColour mask)
+// (1) the LINEAR HDR scene (no tone map, decks not drawn) read back with the haze on / off: T measured per pixel = (on − haze)/(off − haze) vs aerialT predicted in
+//     WORLD space and in VIEW space (test d), and the linear identity on = T·off + (1 − T)·haze (max error: test b, the blend is linear);
+// (2) the ground's own albedo: the same pixels on a white Lambert ground (MeshStandard white, roughness 1) → albedo = off / white; Lg / La (La = the haze colour);
+// (3) test a (applied twice?): F with scene.fog REMOVED vs F with the haze at k = 0 (identical = no other haze path), and F with the decks' own haze off (ground on);
+// (4) Koschmieder: aerialKept(T, Lg, La) predicted vs the measured F kept; horizonT = the mean predicted T of the ground pixels < 6° below the horizon.
+function colourDiag(idx, w, h, focus, gc) { if (idx.length < 50) return {why: 'too few gap pixels'}; const P = aerial.P, o = camera.position.clone(), vv = new T.Vector3(), lum = c => .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
+  const rt = new T.WebGLRenderTarget(MW, MH, {type: T.FloatType}), buf = new Float32Array(MW * MH * 4), V = vols(), bg = scene.background;
+  const lin = () => { V.forEach(q => { q.visible = false; }); renderer.setRenderTarget(rt); renderer.setClearColor('#000', 1); renderer.clear(); renderer.render(scene, camera); renderer.readRenderTargetPixels(rt, 0, 0, MW, MH, buf); renderer.setRenderTarget(null); V.forEach(q => { q.visible = true; }); return buf.slice(); };
+  aerial.set(1); const on = lin(); aerial.set(0); const off = lin(); const grounds = new Set(); for (const g of [meadow?.group, mud?.mesh, horizon?.mesh, farland?.group]) g?.traverse(m => m.isMesh && grounds.add(m));
+  const WL = new T.MeshStandardMaterial({color: '#ffffff', roughness: 1, metalness: 0}), sv = []; for (const m of grounds) { sv.push([m, m.material]); m.material = WL; } const white = lin(); for (const [m, mm] of sv) m.material = mm; aerial.set(1);
+  const vm = camera.matrixWorldInverse, step = Math.max(1, Math.floor(idx.length / 600)); let n = 0, sTm = 0, sTw = 0, sTv = 0, idErr = 0; const sOff = [0, 0, 0], sOn = [0, 0, 0], sW = [0, 0, 0], hz = new T.Vector3();
+  for (let j = 0; j < idx.length; j += step) { const i = idx[j], x = i % MW, y = Math.floor(i / MW), q = ((MH - 1 - y) * MW + x) * 4; vv.set((x + .5) / MW * 2 - 1, 1 - (y + .5) / MH * 2, .5).unproject(camera).sub(o).normalize(); if (vv.y >= 0) continue;
+    const t = -o.y / vv.y, pw = [o.x + vv.x * t, 0, o.z + vv.z * t], Tw = aerialT(o.toArray(), pw, P, 1), pv = new T.Vector3(...pw).applyMatrix4(vm).toArray(), Tv = aerialT([0, 0, 0], pv, P, 1);
+    const hc = [aerial.lo.r, aerial.lo.g, aerial.lo.b].map((lo, c) => lo + ([aerial.hi.r, aerial.hi.g, aerial.hi.b][c] - lo) * (P.h ? Math.min(1, Math.max(0, (0 - P.h[0]) / (P.h[1] - P.h[0]))) : 0));
+    let a = 0, b = 0; for (let c = 0; c < 3; c++) { a += on[q + c] - hc[c]; b += off[q + c] - hc[c]; sOff[c] += off[q + c]; sOn[c] += on[q + c]; sW[c] += white[q + c]; idErr = Math.max(idErr, Math.abs(on[q + c] - (Tw * off[q + c] + (1 - Tw) * hc[c]))); }
+    sTm += a / b; sTw += Tw; sTv += Tv; n++; }
+  const mOff = sOff.map(v => v / n), mOn = sOn.map(v => v / n), mW = sW.map(v => v / n), La = lum([aerial.lo.r, aerial.lo.g, aerial.lo.b]), Lg = lum(mOff), Tm = sTm / n;
+  // test a: F with scene.fog removed (every material recompiled without fog) vs F at k = 0; F with the decks' own haze off but the ground's on
+  const Pp = {w, h, exposure: EXPO, dofK: 0, focus, bloom: .5, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true}, Fof = () => groundColour(rgbFrame(MW, MH), idx).F;
+  aerial.set(0); cloudPrepass(w, h); post.render(scene, camera, Pp); const Fk0 = Fof(); const fog = scene.fog; scene.fog = null; cloudPrepass(w, h); post.render(scene, camera, Pp); const Fnull = Fof(); scene.fog = fog; aerial.set(1);
+  cloudPrepass(w, h); V.forEach(q => { q.material.uniforms.uAer.value.w = 0; }); post.render(scene, camera, Pp); const FdeckOff = Fof(); cloudPrepass(w, h);
+  // the horizon: mean predicted T of the ground pixels within 6° of the horizon (y = 0 plane), all pixels below the horizon line
+  let hn = 0, hs = 0; for (let y = 0; y < MH; y += 2) for (let x = 0; x < MW; x += 2) { vv.set((x + .5) / MW * 2 - 1, 1 - (y + .5) / MH * 2, .5).unproject(camera).sub(o).normalize(); const dep = -Math.asin(vv.y) / D; if (dep <= 0 || dep > 6) continue; const t = -o.y / vv.y; hs += aerialT(o.toArray(), [o.x + vv.x * t, 0, o.z + vv.z * t], P, 1); hn++; }
+  rt.dispose(); scene.background = bg;
+  return {pixels: n, preset: AERPRESET, ground: Q.get('ground') ?? 'as before', haze: {lo: [aerial.lo.r, aerial.lo.g, aerial.lo.b].map(v => +v.toFixed(3)), hi: [aerial.hi.r, aerial.hi.g, aerial.hi.b].map(v => +v.toFixed(3)), La: +La.toFixed(3)},
+    T: {measured: +Tm.toFixed(3), predictedWorld: +(sTw / n).toFixed(3), predictedView: +(sTv / n).toFixed(3), linearIdentityMaxErr: +idErr.toFixed(4)},
+    linear: {off: mOff.map(v => +v.toFixed(4)), on: mOn.map(v => +v.toFixed(4)), whiteLambert: mW.map(v => +v.toFixed(3)), albedo: mOff.map((v, c) => +(v / mW[c]).toFixed(3)), Lg: +Lg.toFixed(4), LgOverLa: +(Lg / La).toFixed(3)},
+    testA: {Fk0, FfogRemoved: Fnull, same: Math.abs(Fk0 - Fnull) < .05, FdecksHazeOff: FdeckOff, Fon: gc.F},
+    kept: {byT: +Tm.toFixed(2), koschmieder: +aerialKept(Tm, Lg, La).toFixed(2), measuredF: gc.kept}, horizonT: hn ? +(hs / hn).toFixed(2) : null, horizonPixels: hn}; }
 // HOOK PREVIS motion strip: the frame at move fraction u (0 / .5 / 1) + the light gates (clearance, K-CLOUD, white-out; the hero's head in frame on rows 1–2)
 function renderStrip(id, w, h, u) { const t = TILES[id], miss = t.need.filter(k => !have[k]); if (miss.length) return {id, u, skipped: 'missing: ' + miss.join(', '), gate: {pass: false}};
   renderer.setSize(w, h, false); camera.aspect = w / h; hero.root.visible = true; stalk.group.visible = true; const r = t.f(u); scene.updateMatrixWorld(true);
