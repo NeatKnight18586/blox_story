@@ -1,0 +1,7 @@
+THE LAST FLOOR - CAST look-dev (run 48712931739)
+distinct (cast-wide): FAIL  {"minTopDE": null, "sameHair": null}
+hook R1a match 0 PASS
+hook R2b match 0 PASS
+hook R3b match 0 PASS
+no_scripts_imported: PASS {"files": 100, "hits": []}
+hero reference: FAIL no render report (the cast shard did not finish)

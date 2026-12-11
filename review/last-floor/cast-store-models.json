@@ -1,0 +1,483 @@
+{
+ "key": "lastfloorStore",
+ "tries": [
+  {
+   "kw": "npc",
+   "http": 200,
+   "n": 4
+  },
+  {
+   "kw": "villager npc",
+   "http": 200,
+   "n": 4
+  },
+  {
+   "kw": "farmer npc",
+   "http": 200,
+   "n": 4
+  },
+  {
+   "kw": "girl npc",
+   "http": 200,
+   "n": 4
+  },
+  {
+   "kw": "boy npc",
+   "http": 200,
+   "n": 4
+  },
+  {
+   "kw": "kid npc",
+   "http": 200,
+   "n": 4
+  },
+  {
+   "kw": "mom npc",
+   "http": 200,
+   "n": 4
+  },
+  {
+   "kw": "dad npc",
+   "http": 200,
+   "n": 4
+  },
+  {
+   "kw": "shopkeeper npc",
+   "http": 200,
+   "n": 4
+  },
+  {
+   "kw": "rich npc",
+   "http": 200,
+   "n": 4
+  },
+  {
+   "kw": "r6 npc",
+   "http": 200,
+   "n": 4
+  },
+  {
+   "kw": "townsperson npc",
+   "http": 200,
+   "n": 4
+  }
+ ],
+ "rejected": [
+  {
+   "id": 4446576906,
+   "kw": "npc",
+   "name": "Noob NPC",
+   "why": "name rejected"
+  },
+  {
+   "id": 118400431811478,
+   "kw": "mom npc",
+   "name": "Mom's NPC Mom's Character Model R6 Roleplay Roblox",
+   "why": "name rejected"
+  },
+  {
+   "id": 137821963656917,
+   "kw": "shopkeeper npc",
+   "name": "Gun Shop Owner NPC Shopkeeper Roleplay RP Store",
+   "why": "name rejected"
+  }
+ ],
+ "models": [
+  {
+   "n": 1,
+   "id": 7732869964,
+   "name": "Bacon NPC",
+   "role": "npc",
+   "creator": "MontrousAdi",
+   "creatorType": "User",
+   "creatorId": 968327711,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 2,
+   "id": 80608769509945,
+   "name": "NPC Dialogue System",
+   "role": "npc",
+   "creator": "supdoggyDev",
+   "creatorType": "User",
+   "creatorId": 108032301,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 3,
+   "id": 2128423326,
+   "name": "Human NPC",
+   "role": "npc",
+   "creator": "repoosted",
+   "creatorType": "User",
+   "creatorId": 124318057,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 4,
+   "id": 109527057825914,
+   "name": "Medieval Fantasy Characters x40 RPG NPC Villager",
+   "role": "villager npc",
+   "creator": "Lukami_th",
+   "creatorType": "User",
+   "creatorId": 9761447621,
+   "publicDomain": false,
+   "price": 0
+  },
+  {
+   "n": 5,
+   "id": 108353437405585,
+   "name": "⛏️ Minecraft Villager! NPC Farm Iron Golem RP",
+   "role": "villager npc",
+   "creator": "MeneerMaan",
+   "creatorType": "User",
+   "creatorId": 41019612,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 6,
+   "id": 9436861676,
+   "name": "Talking Villager NPC",
+   "role": "villager npc",
+   "creator": "Fallenstarr666",
+   "creatorType": "User",
+   "creatorId": 680575656,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 7,
+   "id": 136788598632839,
+   "name": "NPC Quest Giver 1 Villager Talking NPCs Animation",
+   "role": "villager npc",
+   "creator": "Gearco9722",
+   "creatorType": "User",
+   "creatorId": 11418124734,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 8,
+   "id": 131340947332707,
+   "name": "Animated Medieval Farmer NPC - 9 Animations",
+   "role": "farmer npc",
+   "creator": "Naviworx",
+   "creatorType": "User",
+   "creatorId": 5457749119,
+   "publicDomain": false,
+   "price": 0
+  },
+  {
+   "n": 9,
+   "id": 110512601705839,
+   "name": "[✨⭐] farm kid roleplay farmer child npc",
+   "role": "farmer npc",
+   "creator": "1vdgm",
+   "creatorType": "User",
+   "creatorId": 10863820591,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 10,
+   "id": 94395909110051,
+   "name": "🎮 Farmer! Gear NPC Furniture",
+   "role": "farmer npc",
+   "creator": "cepit393C0",
+   "creatorType": "User",
+   "creatorId": 10979041085,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 11,
+   "id": 15730048772,
+   "name": "Farmer NPCs",
+   "role": "farmer npc",
+   "creator": "roblox_user_2522246094",
+   "creatorType": "User",
+   "creatorId": 2522246094,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 12,
+   "id": 15244528687,
+   "name": "dancing NPC girl",
+   "role": "girl npc",
+   "creator": "Lynx4923",
+   "creatorType": "User",
+   "creatorId": 3760798111,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 13,
+   "id": 6423577901,
+   "name": "Girl NPC 2",
+   "role": "girl npc",
+   "creator": "REX03",
+   "creatorType": "User",
+   "creatorId": 1918124,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 14,
+   "id": 14675675318,
+   "name": "Become A Girl Simulator NPC",
+   "role": "girl npc",
+   "creator": "ChoclatrLover15",
+   "creatorType": "User",
+   "creatorId": 894257050,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 15,
+   "id": 72426476097716,
+   "name": "NPC Dialog System Talking Dialogue NPCs Girl Human",
+   "role": "girl npc",
+   "creator": "Leezcr1065",
+   "creatorType": "User",
+   "creatorId": 11420550526,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 16,
+   "id": 8188608019,
+   "name": "Normal Boy NPC",
+   "role": "boy npc",
+   "creator": "MikeyBlueBlox",
+   "creatorType": "User",
+   "creatorId": 311242514,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 17,
+   "id": 4904844800,
+   "name": "NPC boy",
+   "role": "boy npc",
+   "creator": "poolkool12370",
+   "creatorType": "User",
+   "creatorId": 1440572075,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 18,
+   "id": 140471849933649,
+   "name": "NPC boy",
+   "role": "boy npc",
+   "creator": "lallllubhaii_123",
+   "creatorType": "User",
+   "creatorId": 4918860644,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 19,
+   "id": 2596210241,
+   "name": "Boy NPC",
+   "role": "boy npc",
+   "creator": "Fuddelys",
+   "creatorType": "User",
+   "creatorId": 203791495,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 20,
+   "id": 9897396789,
+   "name": "NPC kid",
+   "role": "kid npc",
+   "creator": "LazyLeroy8",
+   "creatorType": "User",
+   "creatorId": 2011353170,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 21,
+   "id": 14398349863,
+   "name": "funny kid npc",
+   "role": "kid npc",
+   "creator": "jedimaster1235",
+   "creatorType": "User",
+   "creatorId": 20272113,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 22,
+   "id": 134118408153465,
+   "name": "kid roleplay npc character kid npc roleplay charac",
+   "role": "kid npc",
+   "creator": "led25bridge",
+   "creatorType": "User",
+   "creatorId": 10064357666,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 23,
+   "id": 11316516669,
+   "name": "Kid npc (Walking)",
+   "role": "kid npc",
+   "creator": "Lizzy_Lessah11escola",
+   "creatorType": "User",
+   "creatorId": 1904849411,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 24,
+   "id": 8243272714,
+   "name": "Mom's NPC",
+   "role": "mom npc",
+   "creator": "RAMAS_RMZ",
+   "creatorType": "User",
+   "creatorId": 1760263316,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 25,
+   "id": 303274595,
+   "name": "NPC Mom",
+   "role": "mom npc",
+   "creator": "KakashiHatake34123",
+   "creatorType": "User",
+   "creatorId": 31329473,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 26,
+   "id": 115886553093503,
+   "name": "GUI NPC Kit",
+   "role": "mom npc",
+   "creator": "alecdixi",
+   "creatorType": "User",
+   "creatorId": 1202060795,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 27,
+   "id": 8243277366,
+   "name": "Dad's NPC",
+   "role": "dad npc",
+   "creator": "RAMAS_RMZ",
+   "creatorType": "User",
+   "creatorId": 1760263316,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 28,
+   "id": 123802377044235,
+   "name": "Angry Dad Model Ladder NPC Family Man Character R6",
+   "role": "dad npc",
+   "creator": "Content Deleted - 158552482",
+   "creatorType": "Group",
+   "creatorId": 158552482,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 29,
+   "id": 127197512129715,
+   "name": "Angry Dad From India Kreekcraft Model NPC Munci R6",
+   "role": "dad npc",
+   "creator": "Content Deleted - 158552482",
+   "creatorType": "Group",
+   "creatorId": 158552482,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 30,
+   "id": 116832094406423,
+   "name": "Weird Strict Dad Ladder Long Legs NPC Angry Rig",
+   "role": "dad npc",
+   "creator": "Content Deleted - 158552482",
+   "creatorType": "Group",
+   "creatorId": 158552482,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 31,
+   "id": 79287746635594,
+   "name": "Shop Keeper 2 Shopkeeper NPC Merchant Vendor Shops",
+   "role": "shopkeeper npc",
+   "creator": "Zephwhis6105",
+   "creatorType": "User",
+   "creatorId": 11421236654,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 32,
+   "id": 123152051193151,
+   "name": "Shop Guy with Animation Shopkeeper Dummy R6 NPC",
+   "role": "shopkeeper npc",
+   "creator": "Frosw5825",
+   "creatorType": "User",
+   "creatorId": 11420259787,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 33,
+   "id": 90864049473483,
+   "name": "✨ shopkeeper npc merchant vendor roleplay rp",
+   "role": "shopkeeper npc",
+   "creator": "FREE_feds1",
+   "creatorType": "User",
+   "creatorId": 10902753214,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 34,
+   "id": 2667556497,
+   "name": "RICH NPC",
+   "role": "rich npc",
+   "creator": "hakobmher",
+   "creatorType": "User",
+   "creatorId": 662006145,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 35,
+   "id": 8559959424,
+   "name": "Rich NPC.",
+   "role": "rich npc",
+   "creator": "sstreamer",
+   "creatorType": "User",
+   "creatorId": 866050682,
+   "publicDomain": true,
+   "price": 0
+  },
+  {
+   "n": 36,
+   "id": 4517298407,
+   "name": "RICH NPC PACK",
+   "role": "rich npc",
+   "creator": "pugaku",
+   "creatorType": "User",
+   "creatorId": 210979576,
+   "publicDomain": true,
+   "price": 0
+  }
+ ]
+}
