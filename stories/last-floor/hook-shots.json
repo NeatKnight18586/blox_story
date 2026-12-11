@@ -393,7 +393,7 @@
   }
  ],
  "pages": {
-  "3": "&haze=lastfloor3k&land=1&cshadow=1&ground=green"
+  "3": "&haze=lastfloor3k2&land=1&cshadow=1&ground=green4"
  },
  "lab": [
   {
@@ -476,5 +476,13 @@
    ],
    "note": "3k2 + G2"
   }
- ]
+ ],
+ "ab": [
+  "H0G0",
+  "H1G0",
+  "H0G1",
+  "H2G1",
+  "final:R3b"
+ ],
+ "abNote": "colour A/B at R3b's view: H0G0 = BEFORE (lastfloor3h + the old ground), H1G0 = the haze fix alone, H0G1 = the green ground alone, H2G1 = 3k2 + G1 (lab best), final:R3b = the PREVIS 4 frame (lastfloor3k2 + G4)"
 }

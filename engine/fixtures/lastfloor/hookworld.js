@@ -25,7 +25,7 @@ import {createStalk, stalkJoints, stalkStill, STALK} from '../../../parts/beanst
 import {CLOUDVOL, CLOUDDECK, cloudClearance, cloudEnvelope, setDeckAxis, setDeckAerial, deckSlab, deckShadowProxy, deckOpacityMap, setDeckGap, setDeckFill} from '../../../parts/cloudvol.js';
 import {installAerial, AERIAL, aerialT, aerialKept} from '../../aerial.js';
 import {createHorizon, HORIZON} from '../../../parts/horizon.js';
-import {GROUND_LOOKS, meadowMacro, horizonGreen, applyGroundLook} from '../../../parts/groundgreen.js';
+import {GROUND_LOOKS, meadowReal, horizonGreen, applyGroundLook} from '../../../parts/groundgreen.js';
 import {lookUpFrame} from '../../shotkit.js';
 import {radiusAt} from '../../../parts/kraken.js';
 import {createMeadow} from '../../../parts/meadow.js';
@@ -123,7 +123,7 @@ async function grassClump() { const m = man?.models?.lastfloor_grass;
 const groundMaps = await mapsOf('lastfloor_meadow_real'), clump = await grassClump();
 // HOOK PREVIS 4 (opt-in, the row-3 page only: &ground=<look>, parts/groundgreen.js): a GREEN ground (the land-use palettes + the CC0 map as detail); absent = as before
 const GLOOK = HP && Q.get('ground') ? GROUND_LOOKS[Q.get('ground')] : null; if (HP && Q.get('ground') && !GLOOK) errors.push('ground look unknown: ' + Q.get('ground'));
-let meadow = null; if (groundMaps && clump) { meadow = createMeadow(T, {maps: groundMaps, look: 'real', clump, exclude: mud ? (x, z) => mud.alpha(x, z) > .35 : null, ...(HWX ? {real: {triBudget: 7e6, ...(GLOOK ? {macro: meadowMacro(GLOOK)} : {})}} : {})}); scene.add(meadow.group); info.meadow = meadow.report; }
+let meadow = null; if (groundMaps && clump) { meadow = createMeadow(T, {maps: groundMaps, look: 'real', clump, exclude: mud ? (x, z) => mud.alpha(x, z) > .35 : null, ...(HWX ? {real: {triBudget: 7e6, ...(GLOOK ? meadowReal(GLOOK) : {})}} : {})}); scene.add(meadow.group); info.meadow = meadow.report; }
 let horizon = null; if (HWX && groundMaps) { horizon = createHorizon(T, {maps: groundMaps, ...(GLOOK ? {o: horizonGreen(GLOOK, HORIZON)} : {})}); scene.add(horizon.mesh); info.horizon = horizon.report; }
 // HOOK PREVIS &land=1 (row-3 page): the FAR LAND (parts/farland.js): field patchwork + forest / hedgerow cards baked from real CC0 tree models (realism.json models
 // slots FARLAND.models, the farm cache) by the city impostor kit (parts/city/trees.js). A missing model = a hard FAIL naming the slots (never a stand-in; ?dev only:

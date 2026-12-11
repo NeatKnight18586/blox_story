@@ -14,7 +14,14 @@ export const GREEN = {
   fields: ['#4f7a34', '#5f8b3b', '#6f9a45', '#7a9446'], forest: '#2e4a22',
   macro: [['#56803a', 0], ['#5f8b3d', .45], ['#6a9443', .75], ['#729546', 1]],
 };
+// G4 (after the colour lab, run 48681710979: G1 kept .79 of its colour under lastfloor3k2 but its own F was only 24 with the haze off: too pale and one flat
+// patch): more saturated greens (higher G − R, still grass albedos) and a finer meadow macro (220 studs instead of 650) so the drop reads as varied fields
+export const GREEN4 = {
+  fields: ['#3f7a26', '#56902c', '#6ea436', '#47702a'], forest: '#284a1c',
+  macro: [['#43802a', 0], ['#5a9630', .35], ['#6ea83a', .65], ['#4d7a2c', 1]], macroScale: 220,
+};
 export const GROUND_LOOKS = {
+  green4: {palette: GREEN4, norm: true, scale: 1},   // G4: the row-3 pick (saturated, finer macro, the map as detail)
   green: {palette: GREEN, norm: true, scale: 1},     // G1: the green palette is the albedo (the map = detail only)
   green2: {palette: GREEN, norm: false, scale: 1},   // G2: the green palette × the CC0 map as before (palette change only)
   green3: {palette: GREEN, norm: true, scale: .6},   // G3: G1 at 60 % albedo (darker grass)
@@ -23,6 +30,7 @@ const lin = c => c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4), en
 const hexScale = (hex, k) => { if (k === 1) return hex; const n = parseInt(hex.slice(1), 16), ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v => Math.round(255 * enc(Math.min(1, lin(v / 255) * k))));
   return '#' + ch.map(v => v.toString(16).padStart(2, '0')).join(''); };
 export const meadowMacro = look => look.palette.macro.map(([c, k]) => [hexScale(c, look.scale ?? 1), k]);
+export const meadowReal = look => ({macro: meadowMacro(look), ...(look.palette.macroScale ? {macroScale: look.palette.macroScale} : {})});
 export const horizonGreen = (look, H) => ({...H, fields: look.palette.fields.map(c => hexScale(c, look.scale ?? 1)), forest: hexScale(look.palette.forest, look.scale ?? 1)});
 // the linear mean colour of an albedo texture's pixels (sRGB-decoded), sampled on a 128² grid of the image
 export function albedoMean(tex, doc = globalThis.document) { const im = tex?.image; if (!im || !doc) return null; const S = 128, c = doc.createElement('canvas'); c.width = c.height = S;

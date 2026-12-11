@@ -36,9 +36,9 @@ test('green ground: palettes are green (G > R > B), no khaki / straw stop, the d
   const H = horizonGreen(GROUND_LOOKS.green, HORIZON); for (const c of [...H.fields, H.forest]) { const [r, g, b] = rgb(c); assert.ok(g > r + 20 && r > b, c); }
   assert.equal(H.r0, HORIZON.r0, 'only the colours change'); const d = horizonGreen(GROUND_LOOKS.green3, HORIZON); assert.ok(rgb(d.fields[0])[1] < rgb(H.fields[0])[1]);
 });
-test('plan: row 3 = R3a/b/c around R3b with the fill on the White + Rain decks; the row-3 page = lastfloor3k + the green ground; the lab has a BEFORE entry', () => {
+test('plan: row 3 = R3a/b/c around R3b with the fill on the White + Rain decks; the row-3 page = lastfloor3k2 + the green ground G4; the lab has a BEFORE entry', () => {
   const HS = JSON.parse(readFileSync('stories/last-floor/hook-shots.json', 'utf8')), r3 = HS.rows.find(r => r.row === 3);
   assert.deepEqual(r3.variants.map(v => v.id), ['R3a', 'R3b', 'R3c']); for (const v of r3.variants) { assert.ok(v.fill && v.fill.decks.includes('white')); assert.equal(v.groundF, 20); assert.equal(v.gap.cone, 45); }
-  assert.ok(/haze=lastfloor3k\b/.test(HS.pages['3']) && /ground=green\b/.test(HS.pages['3'])); assert.ok(HS.lab.some(e => e.tag === 'H0G0' && /haze=lastfloor3h&/.test(e.q)));
+  assert.ok(/haze=lastfloor3k2\b/.test(HS.pages['3']) && /ground=green4\b/.test(HS.pages['3'])); assert.ok(HS.lab.some(e => e.tag === 'H0G0' && /haze=lastfloor3h&/.test(e.q)));
   for (const e of HS.lab) { const m = /haze=([\w]+)/.exec(e.q)[1]; assert.ok(AERIAL[m], m); const g = /ground=(\w+)/.exec(e.q)?.[1]; if (g) assert.ok(GROUND_LOOKS[g], g); }
 });

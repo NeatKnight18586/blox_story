@@ -875,7 +875,7 @@ jobs:
           mkdir -p review/last-floor/hookprevis4-tiles; ls art | head -60
           RAW=$(ls art/raw-*.json 2>/dev/null | paste -sd, -); LOG=$(ls art/log-*.txt 2>/dev/null | paste -sd, -); echo "raw: $RAW"; echo "logs: $LOG"
           cat art/log-*.txt > review/last-floor/hookprevis4-log.txt 2>/dev/null || true
-          AB=$(python3 -c "import json; print(','.join(t + '=review/last-floor/colourlab-tiles/R3b@' + t + '.png' for t in json.load(open('stories/last-floor/hook-shots.json')).get('ab', [])))")
+          AB=$(python3 -c "import json; print(','.join((t + '=art/' + t[6:] + '.png') if t.startswith('final:') else (t + '=review/last-floor/colourlab-tiles/R3b@' + t + '.png') for t in json.load(open('stories/last-floor/hook-shots.json')).get('ab', [])))")
           python3 scripts/v2/lf-hook-previs-join.py --dir art --raw "${RAW:-none}" --log "${LOG:-}" --out review/last-floor --name 4 --run ${{ github.run_id }} --only R1a,R2b,R3a,R3b,R3c --matches R1a=review/last-floor/hookworld3-tiles/R1a.png,R2b=review/last-floor/hookprevis3-tiles/R2b.png --matchMax 0 ${AB:+--ab "$AB"} --abjson review/last-floor/colour-lab.json | tee -a review/last-floor/hookprevis4-log.txt
       - name: HOOK PREVIS 4 commit (always) - sheet, json, txt, tiles, logs, even on failure
         if: always()
