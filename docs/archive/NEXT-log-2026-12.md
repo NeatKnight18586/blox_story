@@ -71,3 +71,7 @@ Before ending: update "Where we are" above and add any new lesson as one numbere
 
 ## 2026-12-11 HOOK PREVIS 4 (row 3 only)
 Colour lab run 48681710979 + hook sheet run 48686609380. Diagnosis: haze applied once, linear, world space; colour loss = bright in-scatter over a dark albedo² ground (Koschmieder). Fix: lastfloor3k2 + parts/groundgreen.js green4 + parts/cloudvol.js collar fill. R1a / R2b match 0. Row 3 R3a/b/c PASS (F 24.0 / 25.2 / 22.2); pick R3b. See PREFLIGHT "HOOK PREVIS 4 RESULT".
+
+## CAST session (2026-12-11)
+- Part 1: store6 port, files only (engine/store6.js, engine/cast5.js, scripts/v2/store-import.js, scripts/v2/noscripts.js, tests/v2/store6.test.js, tests/v2/cast5.test.js; roblox-fetch.js store route + --catalog <section>, data/roblox.json castHero + store, engine/roblox.js 'clothing' + its roblox.test.js hunk). golden:check PASS run 48709898710.
+- Part 2 code: roblox-fetch opt-ins (free, neck, kwTypes, exclude, --storeDiscover), lf-cast-pick.py, fixture lastfloor/cast.html, lf-cast.js, lf-cast-join.py, assets.yml lfcast jobs. Farm run 48712931739: prep OK (188 free catalog items, 69 readable; 36 free store models digested, no scripts), picker crashed (python3 -I, no numpy) -> no looks; hook regression match 0 x3. Fixes committed, not re-run (one farm run rule).

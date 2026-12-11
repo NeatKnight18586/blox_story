@@ -192,3 +192,9 @@ After the hook: store6 port decision + C-NEW (Opus), then the approved NEW KITs,
 - Deferred to the animatic stage (owner-visible later, not now): ONE ground palette across the whole episode (row 1 still shows the old khaki meadow), meadow variety in the row-3 gap, the meadow/forest hard edge.
 - NEXT: CAST (Creator Store avatar items, picked on a sheet, 3 looks each) → needs the store6 port (files only, per §3.2; NOT cast/hero.json, engine/episode.js, engine/flight.js, engine/plancheck.js) + golden:check on the farm. Then W-SETS (approved new kit), then S2 previs (rows 4–12).
 
+
+## CAST RESULT (2026-12-11, farm runs 48709898710 golden:check + 48712931739 lfcast) — awaiting Mark
+- PORT DONE (files only, §3.2): golden:check PASS (G1-G3 + G5 dE 0); hook regression R1a / R2b / R3b match 0 after the port.
+- LOOK-DEV FAILED, chain stopped: the picker crashed (`python3 -I` hid numpy) -> no cast/lastfloor.json -> the cast shard failed (strict, no stand-in). Fixed in assets.yml, not re-run.
+- Catalog facts: no free classic shirts at all (shirts must come from free Creator Store NPC models: 36 digested); 119 / 188 free accessories unreadable ("mesh missing", likely Draco-compressed v7 meshes; the blockrig reader needs a Draco decoder), incl. all 11 free scarves -> the gold-scarf slots (Crest, Gold kid) cannot be filled by free readable items today.
+- Decision for Mark: (a) re-run as is (scarf looks FAIL named), (b) approve a Draco decoder for v7 meshes (new dependency in the fetch tool), or (c) allow paid catalog scarves (licence note).

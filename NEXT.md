@@ -21,7 +21,10 @@ Current episode: stories/sea-rope ("The Sea Takes One Rope"): script.txt + voice
 ## Process
 Previs before animatic, sequence by sequence, owner approves each: HOOK (F1–F4) → MIDDLE → CLIMAX + PAYOFF → FINAL render. One phase per session; save as you go; the farm (20 shards, keywords on LINE 1 of assets/farm.request) always commits review images; the session opens its own sheets before reporting (LESSONS 1).
 
-## Where we are (2026-12-11)
-- Episode: stories/last-floor ("THE LAST FLOOR"), branch claude/noobified-last-floor. HOOK rows 1 (R1a) + 2 (R2b) approved.
-- HOOK PREVIS 4 (row 3 only): colour bug found (Koschmieder veil/ground ratio, not a double/space bug), fixed in the opt-in preset lastfloor3k2 + green ground green4 + ghost FILL; all gates PASS, pick R3b. Sheet review/last-floor/hook-previs-4.png, lab review/last-floor/colour-lab.png; details stories/last-floor/PREFLIGHT.md "HOOK PREVIS 4 RESULT".
-- NEXT STEP: Mark approves the hook (or notes: flat lawn-green gap, blue "lake" patches, row-1/row-3 ground continuity). Then MIDDLE previs.
+## Where we are (2026-12-11, CAST session)
+- Episode: stories/last-floor, branch claude/noobified-last-floor. HOOK APPROVED (R1a, R2b, R3b).
+- CAST PART 1 DONE: store6 port (files only from sea-rope, PREFLIGHT §3.2); npm test PASS; golden:check PASS on the farm (run 48709898710, all 6 frames dE 0).
+- CAST PART 2 FAILED (run 48712931739), chain stopped: the picker ran as `python3 -I` (numpy hidden) so cast/lastfloor.json was never written and the cast shard failed. Fixed in assets.yml (not re-run).
+- Found on that run: 0 free classic SHIRTS in the catalog (shirts only from the 36 free Creator Store NPC models); 119 of 188 free accessories (all 11 scarves) unreadable ("mesh missing", likely Draco v7 meshes); prep took 59m46s of 60 (limit now 120).
+- Hook regression after the port: R1a / R2b / R3b match 0. No scripts imported (100 digests).
+- NEXT STEP: Mark decides: re-run `lfcast` as is (Crest / Gold kid scarf slots will FAIL: no readable free scarf), or approve a Draco mesh decoder for v7 accessories / allow paid scarves. Sheet: review/last-floor/cast-sheet.png.

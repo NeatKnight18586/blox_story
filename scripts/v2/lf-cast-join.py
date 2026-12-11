@@ -61,10 +61,15 @@ hero = RAW.get('hero') or {}; lines.append('hero reference: ' + ('FAIL ' + hero[
 try: F = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 15); FS = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 11); FB = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 12)
 except Exception: F = FS = FB = ImageFont.load_default()
 LW, PW, PH, FW, CW, RH, TOP, HW = 150, 250, 250, 120, 384, 286, 44, 300
-W = LW + 3 * CW + HW; H = TOP + len(ORDER) * RH + 8
+W = LW + 3 * CW + HW; H = max(TOP + len(ORDER) * RH + 8, TOP + 22 + 3 * (210 + 30) + 80)   # never shorter than the hook column
 S = Image.new('RGB', (W, H), (22, 22, 26)); d = ImageDraw.Draw(S)
 d.text((10, 8), 'THE LAST FLOOR - CAST look-dev: per role 3 looks (a/b/c) = the HERO (left) beside the candidate + face close-up. Dot: green = every gate PASS, red = FAIL (named).', fill=(255, 255, 255), font=FB)
 d.text((10, 25), 'Free Roblox avatar items (ids + creators: cast/lastfloor.json, assets/LICENSES.md), engine/cast5.js strict build, Face Pack.  run %s' % A.run, fill=(190, 190, 190), font=FS)
+if not ORDER:   # no looks at all: say why, large (the picker never wrote cast/lastfloor.json, or it is empty)
+    d.text((20, TOP + 20), 'CAST FAIL: no looks to show', fill=(255, 90, 90), font=F)
+    for i, t in enumerate(['cast/lastfloor.json was not written (' + str(CAST.get('distinct', {}).get('why', 'no roles')) + ').', 'Shard report: ' + str(hero.get('error') or 'hero built'),
+                           'See review/last-floor/cast.txt, cast-prep-log.txt, cast-render-log.txt.']):
+        d.text((20, TOP + 50 + i * 20), t, fill=(230, 230, 230), font=FB)
 def put(f, x, y, w, h):
     if f and os.path.exists(f): im = Image.open(f).convert('RGB'); im.thumbnail((w, h)); S.paste(im, (x + (w - im.width) // 2, y + (h - im.height) // 2)); return True
     d.rectangle([x, y, x + w, y + h], fill=(50, 50, 56)); d.text((x + 6, y + h // 2 - 6), 'NOT RENDERED', fill=(255, 90, 90), font=FS); return False

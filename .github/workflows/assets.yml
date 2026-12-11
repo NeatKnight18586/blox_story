@@ -903,7 +903,7 @@ jobs:
     needs: lfcastreq
     if: contains(needs.lfcastreq.outputs.line, 'lfcast')
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 120   # run 48712931739: the paced catalog + store fetch took 59 m 46 s of 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -922,7 +922,8 @@ jobs:
           node scripts/v2/roblox-fetch.js --tse "$TSE" --catalog lastfloorCast --report renders/lfcastprep/catalog.json 2>&1 | tail -40 | tee renders/lfcastprep/catalog.txt
           node scripts/v2/roblox-fetch.js --tse "$TSE" --storeDiscover lastfloorStore --store --report renders/lfcastprep/store.json 2>&1 | tail -60 | tee renders/lfcastprep/store.txt
           node scripts/v2/noscripts.js --out renders/lfcastprep/noscripts.json | tee renders/lfcastprep/noscripts.txt
-          python3 -I scripts/v2/lf-cast-pick.py --run ${{ github.run_id }} | tee renders/lfcastprep/pick.txt
+          python3 scripts/v2/lf-cast-pick.py --run ${{ github.run_id }} | tee renders/lfcastprep/pick.txt   # not -I: run 48712931739 lost numpy (user site) in isolated mode
+          test -s cast/lastfloor.json || { echo '::error::cast/lastfloor.json not written (picker failed)'; exit 1; }
           ls assets/roblox | head; du -sh assets/roblox
       - name: Save the cache under this run's own key (the cast shard restores exactly this one)
         uses: actions/cache/save@v4
