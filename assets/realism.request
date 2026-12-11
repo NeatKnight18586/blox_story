@@ -1,1 +1,1 @@
-lfhookprevis4lab  # HOOK PREVIS 4 colour lab (2 shards): R3b view x haze preset (3h, 3h_srgb, 3h_hi, 3k, 3k2) x ground (as before, green, green2, green3), &diag=1 -> review/last-floor/colour-lab.png + colour-lab.json + colourlab.txt
+lfhookprevis4  # HOOK PREVIS 4 (2 shards: r12 = FREF + R1a + R2b regressions, r3 = R3a-c on lastfloor3k2 + ground green4 + fill) -> review/last-floor/hook-previs-4.png + hook-previs-4.json + hookprevis-4.txt (+ the colour A/B strip)
