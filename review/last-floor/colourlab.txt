@@ -1,0 +1,19 @@
+HOOK PREVIS 4 COLOUR LAB (run 48681710979)
+
+(a) haze applied twice? H0G0: F with scene.fog REMOVED 19.1 vs haze k=0 19.1 (same = no second haze path); decks' own haze off 6.4 vs on 6.4; T measured 0.83 vs predicted 0.83 (once = equal)
+(b) colour space: linear identity max error 0 (0 = blended in linear HDR); display-space blend (HsG0): F 11.7 kept 0.68, identity error 0.0808
+(c) haze colour: lo (horizon band) [0.637, 0.69, 0.768] vs hi (14-28 deg) [0.398, 0.531, 0.762]; with hi (HbG0): F 5.8 kept 0.32
+(d) distance space: T measured 0.83 = predicted in WORLD space 0.83; a VIEW-space distance / height would give 0.969
+CAUSE: the veil-to-ground ratio: ground albedo [0.099, 0.108, 0.033], Lg 0.1025 vs haze La 0.684 (Lg/La 0.15): colour kept by Koschmieder 0.42 vs by T 0.83; measured 0.34
+
+tag   | F    | off  | kept | T meas | Kosch | albedo                | Lg/La | horizonT | gates failing
+H0G0  | 6.4  | 19.1 | 0.34 | 0.83   | 0.42  | [0.099, 0.108, 0.033] | 0.15  | 0.1      | groundColour
+HsG0  | 11.7 | 17.2 | 0.68 | 0.908  | 0.6   | [0.099, 0.108, 0.033] | 0.15  | 0.1      | groundColour
+HbG0  | 5.8  | 17.9 | 0.32 | 0.83   | 0.49  | [0.099, 0.108, 0.033] | 0.197 | 0.1      | groundColour
+H0G1  | 14.5 | 26.4 | 0.55 | 0.83   | 0.63  | [0.138, 0.284, 0.071] | 0.354 | 0.1      | groundColour
+H0G2  | 4.8  | 14.6 | 0.33 | 0.83   | 0.35  | [0.058, 0.083, 0.028] | 0.109 | 0.1      | groundColour
+H1G0  | 9.3  | 17.1 | 0.54 | 0.913  | 0.61  | [0.099, 0.108, 0.033] | 0.15  | 0.12     | groundColour
+H1G1  | 17.9 | 24.7 | 0.72 | 0.913  | 0.79  | [0.138, 0.283, 0.071] | 0.353 | 0.12     | groundColour
+H1G3  | 12.6 | 19.1 | 0.66 | 0.913  | 0.7   | [0.091, 0.18, 0.052]  | 0.225 | 0.12     | groundColour
+H2G1  | 19.1 | 24.3 | 0.79 | 0.937  | 0.84  | [0.138, 0.284, 0.071] | 0.354 | 0.13     | groundColour
+H2G2  | 7.8  | 12.8 | 0.61 | 0.937  | 0.62  | [0.058, 0.083, 0.028] | 0.109 | 0.13     | groundColour

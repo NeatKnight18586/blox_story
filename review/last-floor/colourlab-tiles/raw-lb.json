@@ -1,0 +1,2957 @@
+{
+ "plan": "stories/last-floor/hook-shots.json",
+ "pages": [
+  {
+   "rows": [
+    3
+   ],
+   "query": "&haze=lastfloor3k&land=1&cshadow=1&diag=1",
+   "lab": "H1G0",
+   "note": "haze fix 3k only",
+   "loadSeconds": 12.468,
+   "info": {
+    "hdri": {
+     "id": "kloofendal_43d_clear_puresky",
+     "sunU": 0.6,
+     "sunEl": 43.1,
+     "peak": 65248
+    },
+    "aerial": {
+     "preset": "lastfloor3k",
+     "rho0": 0.0001,
+     "rho1": 0.000013,
+     "ymax": 2400,
+     "h": [
+      0,
+      1300
+     ],
+     "d0": 3000,
+     "y0": 200,
+     "w": [
+      0,
+      1
+     ],
+     "near": [
+      320,
+      1400
+     ],
+     "nearY": [
+      150,
+      350
+     ],
+     "low": [
+      0.00035,
+      100
+     ],
+     "lo": [
+      0.637,
+      0.69,
+      0.768
+     ],
+     "hi": [
+      0.398,
+      0.531,
+      0.762
+     ]
+    },
+    "stalk_bark": "bark_willow_02",
+    "stems": 35,
+    "clouds": "decks",
+    "stalkR": 170.9,
+    "lastfloor_mud": "brown_mud_leaves_01",
+    "mud": {
+     "r0": 256.33125,
+     "r1": 444.30750000000006,
+     "seed": 3,
+     "tile": 16
+    },
+    "lastfloor_meadow_real": "leafy_grass",
+    "grass": {
+     "id": "grass_medium_01",
+     "meshes": 17,
+     "tris": 24730
+    },
+    "meadow": {
+     "seed": 11,
+     "look": "real",
+     "clump": {
+      "tris": 24730,
+      "height": 0.343,
+      "budget": 7000000,
+      "maxInstances": 283
+     }
+    },
+    "horizon": {
+     "r0": 3600,
+     "r1": 17000,
+     "ridge": {
+      "r": 11500,
+      "w": 3800,
+      "h": 620
+     },
+     "tris": 103680,
+     "maps": true
+    },
+    "farland": {
+     "r0": 1300,
+     "r1": 7200,
+     "tris": 242000,
+     "maps": true,
+     "trees": 73552,
+     "cards": 73552,
+     "kinds": {
+      "city_tree_fir": "cc0:fir_sapling",
+      "city_tree_pine": "cc0:pine_sapling_small"
+     }
+    },
+    "towns": [
+     {
+      "id": 89668928964280,
+      "name": "Farm Town Models Map Farmhouse Village Farmer Hall",
+      "size": [
+       317,
+       27.2,
+       292
+      ],
+      "parts": 4928,
+      "tris": 59136,
+      "ground": 332.5,
+      "baseplate": true
+     }
+    ],
+    "facePack": {
+     "loaded": 18,
+     "missing": []
+    },
+    "heroPlastic": {
+     "beveled": 0,
+     "materials": 6,
+     "strippedMaps": 0
+    },
+    "heroItems": {
+     "hair": {
+      "id": 14921100234,
+      "name": "Horn.002Accessory",
+      "tris": 1354
+     },
+     "hat": {
+      "id": 6413944746,
+      "name": "Red Bear Beanie",
+      "tris": 1813
+     },
+     "missing": [],
+     "fit": {
+      "pass": true,
+      "drop": 0.12,
+      "scale": 0.92
+     }
+    },
+    "heroFace": {
+     "packActive": true,
+     "faceY": 0.49,
+     "faceDrop": 0.23,
+     "cast": "hero-beanie"
+    },
+    "deckAxis": {
+     "tier-mist": [
+      -1,
+      -0.018
+     ],
+     "tier-rain": [
+      -1,
+      -0.018
+     ],
+     "tier-white": [
+      -1,
+      -0.018
+     ],
+     "tier-gold": [
+      -1,
+      -0.018
+     ],
+     "tier-last": [
+      -1,
+      -0.018
+     ]
+    },
+    "cloudShadow": {
+     "tier-mist": 0.068,
+     "tier-rain": 0.069,
+     "tier-white": 0.053,
+     "tier-gold": 0.053,
+     "tier-last": 0.074
+    },
+    "have": {
+     "stalk": true,
+     "hero": true,
+     "meadow": true,
+     "mud": true,
+     "aerial": true,
+     "land": true,
+     "town0": true
+    },
+    "sun": {
+     "el": 43.06640625,
+     "I": 3.2,
+     "exposure": 1
+    },
+    "skyAmb": {
+     "top": [
+      0.303,
+      0.408,
+      0.594
+     ]
+    }
+   },
+   "fixtureErrors": [],
+   "hp": {
+    "R3a": {
+     "row": 3,
+     "syncU": 0.78
+    },
+    "R3b": {
+     "row": 3,
+     "syncU": 0.78
+    },
+    "R3c": {
+     "row": 3,
+     "syncU": 0.78
+    }
+   }
+  },
+  {
+   "rows": [
+    3
+   ],
+   "query": "&haze=lastfloor3k&land=1&cshadow=1&diag=1&ground=green",
+   "lab": "H1G1",
+   "note": "3k + G1",
+   "loadSeconds": 12.575,
+   "info": {
+    "hdri": {
+     "id": "kloofendal_43d_clear_puresky",
+     "sunU": 0.6,
+     "sunEl": 43.1,
+     "peak": 65248
+    },
+    "aerial": {
+     "preset": "lastfloor3k",
+     "rho0": 0.0001,
+     "rho1": 0.000013,
+     "ymax": 2400,
+     "h": [
+      0,
+      1300
+     ],
+     "d0": 3000,
+     "y0": 200,
+     "w": [
+      0,
+      1
+     ],
+     "near": [
+      320,
+      1400
+     ],
+     "nearY": [
+      150,
+      350
+     ],
+     "low": [
+      0.00035,
+      100
+     ],
+     "lo": [
+      0.637,
+      0.69,
+      0.768
+     ],
+     "hi": [
+      0.398,
+      0.531,
+      0.762
+     ]
+    },
+    "stalk_bark": "bark_willow_02",
+    "stems": 35,
+    "clouds": "decks",
+    "stalkR": 170.9,
+    "lastfloor_mud": "brown_mud_leaves_01",
+    "mud": {
+     "r0": 256.33125,
+     "r1": 444.30750000000006,
+     "seed": 3,
+     "tile": 16
+    },
+    "lastfloor_meadow_real": "leafy_grass",
+    "grass": {
+     "id": "grass_medium_01",
+     "meshes": 17,
+     "tris": 24730
+    },
+    "meadow": {
+     "seed": 11,
+     "look": "real",
+     "clump": {
+      "tris": 24730,
+      "height": 0.343,
+      "budget": 7000000,
+      "maxInstances": 283
+     }
+    },
+    "horizon": {
+     "r0": 3600,
+     "r1": 17000,
+     "ridge": {
+      "r": 11500,
+      "w": 3800,
+      "h": 620
+     },
+     "tris": 103680,
+     "maps": true
+    },
+    "farland": {
+     "r0": 1300,
+     "r1": 7200,
+     "tris": 242000,
+     "maps": true,
+     "trees": 73552,
+     "cards": 73552,
+     "kinds": {
+      "city_tree_fir": "cc0:fir_sapling",
+      "city_tree_pine": "cc0:pine_sapling_small"
+     }
+    },
+    "ground": {
+     "look": "green",
+     "norm": true,
+     "mapMean": [
+      0.318,
+      0.234,
+      0.105
+     ],
+     "factor": [
+      3.14,
+      4.28,
+      9.55
+     ]
+    },
+    "towns": [
+     {
+      "id": 89668928964280,
+      "name": "Farm Town Models Map Farmhouse Village Farmer Hall",
+      "size": [
+       317,
+       27.2,
+       292
+      ],
+      "parts": 4928,
+      "tris": 59136,
+      "ground": 332.5,
+      "baseplate": true
+     }
+    ],
+    "facePack": {
+     "loaded": 18,
+     "missing": []
+    },
+    "heroPlastic": {
+     "beveled": 0,
+     "materials": 6,
+     "strippedMaps": 0
+    },
+    "heroItems": {
+     "hair": {
+      "id": 14921100234,
+      "name": "Horn.002Accessory",
+      "tris": 1354
+     },
+     "hat": {
+      "id": 6413944746,
+      "name": "Red Bear Beanie",
+      "tris": 1813
+     },
+     "missing": [],
+     "fit": {
+      "pass": true,
+      "drop": 0.12,
+      "scale": 0.92
+     }
+    },
+    "heroFace": {
+     "packActive": true,
+     "faceY": 0.49,
+     "faceDrop": 0.23,
+     "cast": "hero-beanie"
+    },
+    "deckAxis": {
+     "tier-mist": [
+      -1,
+      -0.018
+     ],
+     "tier-rain": [
+      -1,
+      -0.018
+     ],
+     "tier-white": [
+      -1,
+      -0.018
+     ],
+     "tier-gold": [
+      -1,
+      -0.018
+     ],
+     "tier-last": [
+      -1,
+      -0.018
+     ]
+    },
+    "cloudShadow": {
+     "tier-mist": 0.068,
+     "tier-rain": 0.069,
+     "tier-white": 0.053,
+     "tier-gold": 0.053,
+     "tier-last": 0.074
+    },
+    "have": {
+     "stalk": true,
+     "hero": true,
+     "meadow": true,
+     "mud": true,
+     "aerial": true,
+     "land": true,
+     "town0": true
+    },
+    "sun": {
+     "el": 43.06640625,
+     "I": 3.2,
+     "exposure": 1
+    },
+    "skyAmb": {
+     "top": [
+      0.303,
+      0.408,
+      0.594
+     ]
+    }
+   },
+   "fixtureErrors": [],
+   "hp": {
+    "R3a": {
+     "row": 3,
+     "syncU": 0.78
+    },
+    "R3b": {
+     "row": 3,
+     "syncU": 0.78
+    },
+    "R3c": {
+     "row": 3,
+     "syncU": 0.78
+    }
+   }
+  },
+  {
+   "rows": [
+    3
+   ],
+   "query": "&haze=lastfloor3k&land=1&cshadow=1&diag=1&ground=green3",
+   "lab": "H1G3",
+   "note": "3k + G3 (G1 at 60 % albedo)",
+   "loadSeconds": 12.55,
+   "info": {
+    "hdri": {
+     "id": "kloofendal_43d_clear_puresky",
+     "sunU": 0.6,
+     "sunEl": 43.1,
+     "peak": 65248
+    },
+    "aerial": {
+     "preset": "lastfloor3k",
+     "rho0": 0.0001,
+     "rho1": 0.000013,
+     "ymax": 2400,
+     "h": [
+      0,
+      1300
+     ],
+     "d0": 3000,
+     "y0": 200,
+     "w": [
+      0,
+      1
+     ],
+     "near": [
+      320,
+      1400
+     ],
+     "nearY": [
+      150,
+      350
+     ],
+     "low": [
+      0.00035,
+      100
+     ],
+     "lo": [
+      0.637,
+      0.69,
+      0.768
+     ],
+     "hi": [
+      0.398,
+      0.531,
+      0.762
+     ]
+    },
+    "stalk_bark": "bark_willow_02",
+    "stems": 35,
+    "clouds": "decks",
+    "stalkR": 170.9,
+    "lastfloor_mud": "brown_mud_leaves_01",
+    "mud": {
+     "r0": 256.33125,
+     "r1": 444.30750000000006,
+     "seed": 3,
+     "tile": 16
+    },
+    "lastfloor_meadow_real": "leafy_grass",
+    "grass": {
+     "id": "grass_medium_01",
+     "meshes": 17,
+     "tris": 24730
+    },
+    "meadow": {
+     "seed": 11,
+     "look": "real",
+     "clump": {
+      "tris": 24730,
+      "height": 0.343,
+      "budget": 7000000,
+      "maxInstances": 283
+     }
+    },
+    "horizon": {
+     "r0": 3600,
+     "r1": 17000,
+     "ridge": {
+      "r": 11500,
+      "w": 3800,
+      "h": 620
+     },
+     "tris": 103680,
+     "maps": true
+    },
+    "farland": {
+     "r0": 1300,
+     "r1": 7200,
+     "tris": 242000,
+     "maps": true,
+     "trees": 73552,
+     "cards": 73552,
+     "kinds": {
+      "city_tree_fir": "cc0:fir_sapling",
+      "city_tree_pine": "cc0:pine_sapling_small"
+     }
+    },
+    "ground": {
+     "look": "green3",
+     "norm": true,
+     "mapMean": [
+      0.318,
+      0.234,
+      0.105
+     ],
+     "factor": [
+      3.14,
+      4.28,
+      9.55
+     ]
+    },
+    "towns": [
+     {
+      "id": 89668928964280,
+      "name": "Farm Town Models Map Farmhouse Village Farmer Hall",
+      "size": [
+       317,
+       27.2,
+       292
+      ],
+      "parts": 4928,
+      "tris": 59136,
+      "ground": 332.5,
+      "baseplate": true
+     }
+    ],
+    "facePack": {
+     "loaded": 18,
+     "missing": []
+    },
+    "heroPlastic": {
+     "beveled": 0,
+     "materials": 6,
+     "strippedMaps": 0
+    },
+    "heroItems": {
+     "hair": {
+      "id": 14921100234,
+      "name": "Horn.002Accessory",
+      "tris": 1354
+     },
+     "hat": {
+      "id": 6413944746,
+      "name": "Red Bear Beanie",
+      "tris": 1813
+     },
+     "missing": [],
+     "fit": {
+      "pass": true,
+      "drop": 0.12,
+      "scale": 0.92
+     }
+    },
+    "heroFace": {
+     "packActive": true,
+     "faceY": 0.49,
+     "faceDrop": 0.23,
+     "cast": "hero-beanie"
+    },
+    "deckAxis": {
+     "tier-mist": [
+      -1,
+      -0.018
+     ],
+     "tier-rain": [
+      -1,
+      -0.018
+     ],
+     "tier-white": [
+      -1,
+      -0.018
+     ],
+     "tier-gold": [
+      -1,
+      -0.018
+     ],
+     "tier-last": [
+      -1,
+      -0.018
+     ]
+    },
+    "cloudShadow": {
+     "tier-mist": 0.068,
+     "tier-rain": 0.069,
+     "tier-white": 0.053,
+     "tier-gold": 0.053,
+     "tier-last": 0.074
+    },
+    "have": {
+     "stalk": true,
+     "hero": true,
+     "meadow": true,
+     "mud": true,
+     "aerial": true,
+     "land": true,
+     "town0": true
+    },
+    "sun": {
+     "el": 43.06640625,
+     "I": 3.2,
+     "exposure": 1
+    },
+    "skyAmb": {
+     "top": [
+      0.303,
+      0.408,
+      0.594
+     ]
+    }
+   },
+   "fixtureErrors": [],
+   "hp": {
+    "R3a": {
+     "row": 3,
+     "syncU": 0.78
+    },
+    "R3b": {
+     "row": 3,
+     "syncU": 0.78
+    },
+    "R3c": {
+     "row": 3,
+     "syncU": 0.78
+    }
+   }
+  },
+  {
+   "rows": [
+    3
+   ],
+   "query": "&haze=lastfloor3k2&land=1&cshadow=1&diag=1&ground=green",
+   "lab": "H2G1",
+   "note": "3k2 + G1",
+   "loadSeconds": 12.365,
+   "info": {
+    "hdri": {
+     "id": "kloofendal_43d_clear_puresky",
+     "sunU": 0.6,
+     "sunEl": 43.1,
+     "peak": 65248
+    },
+    "aerial": {
+     "preset": "lastfloor3k2",
+     "rho0": 0.00012,
+     "rho1": 0.000013,
+     "ymax": 2400,
+     "h": [
+      0,
+      1300
+     ],
+     "d0": 4000,
+     "y0": 200,
+     "w": [
+      0,
+      1
+     ],
+     "near": [
+      320,
+      1400
+     ],
+     "nearY": [
+      150,
+      350
+     ],
+     "low": [
+      0.0002,
+      100
+     ],
+     "lo": [
+      0.637,
+      0.69,
+      0.768
+     ],
+     "hi": [
+      0.398,
+      0.531,
+      0.762
+     ]
+    },
+    "stalk_bark": "bark_willow_02",
+    "stems": 35,
+    "clouds": "decks",
+    "stalkR": 170.9,
+    "lastfloor_mud": "brown_mud_leaves_01",
+    "mud": {
+     "r0": 256.33125,
+     "r1": 444.30750000000006,
+     "seed": 3,
+     "tile": 16
+    },
+    "lastfloor_meadow_real": "leafy_grass",
+    "grass": {
+     "id": "grass_medium_01",
+     "meshes": 17,
+     "tris": 24730
+    },
+    "meadow": {
+     "seed": 11,
+     "look": "real",
+     "clump": {
+      "tris": 24730,
+      "height": 0.343,
+      "budget": 7000000,
+      "maxInstances": 283
+     }
+    },
+    "horizon": {
+     "r0": 3600,
+     "r1": 17000,
+     "ridge": {
+      "r": 11500,
+      "w": 3800,
+      "h": 620
+     },
+     "tris": 103680,
+     "maps": true
+    },
+    "farland": {
+     "r0": 1300,
+     "r1": 7200,
+     "tris": 242000,
+     "maps": true,
+     "trees": 73552,
+     "cards": 73552,
+     "kinds": {
+      "city_tree_fir": "cc0:fir_sapling",
+      "city_tree_pine": "cc0:pine_sapling_small"
+     }
+    },
+    "ground": {
+     "look": "green",
+     "norm": true,
+     "mapMean": [
+      0.318,
+      0.234,
+      0.105
+     ],
+     "factor": [
+      3.14,
+      4.28,
+      9.55
+     ]
+    },
+    "towns": [
+     {
+      "id": 89668928964280,
+      "name": "Farm Town Models Map Farmhouse Village Farmer Hall",
+      "size": [
+       317,
+       27.2,
+       292
+      ],
+      "parts": 4928,
+      "tris": 59136,
+      "ground": 332.5,
+      "baseplate": true
+     }
+    ],
+    "facePack": {
+     "loaded": 18,
+     "missing": []
+    },
+    "heroPlastic": {
+     "beveled": 0,
+     "materials": 6,
+     "strippedMaps": 0
+    },
+    "heroItems": {
+     "hair": {
+      "id": 14921100234,
+      "name": "Horn.002Accessory",
+      "tris": 1354
+     },
+     "hat": {
+      "id": 6413944746,
+      "name": "Red Bear Beanie",
+      "tris": 1813
+     },
+     "missing": [],
+     "fit": {
+      "pass": true,
+      "drop": 0.12,
+      "scale": 0.92
+     }
+    },
+    "heroFace": {
+     "packActive": true,
+     "faceY": 0.49,
+     "faceDrop": 0.23,
+     "cast": "hero-beanie"
+    },
+    "deckAxis": {
+     "tier-mist": [
+      -1,
+      -0.018
+     ],
+     "tier-rain": [
+      -1,
+      -0.018
+     ],
+     "tier-white": [
+      -1,
+      -0.018
+     ],
+     "tier-gold": [
+      -1,
+      -0.018
+     ],
+     "tier-last": [
+      -1,
+      -0.018
+     ]
+    },
+    "cloudShadow": {
+     "tier-mist": 0.068,
+     "tier-rain": 0.069,
+     "tier-white": 0.053,
+     "tier-gold": 0.053,
+     "tier-last": 0.074
+    },
+    "have": {
+     "stalk": true,
+     "hero": true,
+     "meadow": true,
+     "mud": true,
+     "aerial": true,
+     "land": true,
+     "town0": true
+    },
+    "sun": {
+     "el": 43.06640625,
+     "I": 3.2,
+     "exposure": 1
+    },
+    "skyAmb": {
+     "top": [
+      0.303,
+      0.408,
+      0.594
+     ]
+    }
+   },
+   "fixtureErrors": [],
+   "hp": {
+    "R3a": {
+     "row": 3,
+     "syncU": 0.78
+    },
+    "R3b": {
+     "row": 3,
+     "syncU": 0.78
+    },
+    "R3c": {
+     "row": 3,
+     "syncU": 0.78
+    }
+   }
+  },
+  {
+   "rows": [
+    3
+   ],
+   "query": "&haze=lastfloor3k2&land=1&cshadow=1&diag=1&ground=green2",
+   "lab": "H2G2",
+   "note": "3k2 + G2",
+   "loadSeconds": 12.456,
+   "info": {
+    "hdri": {
+     "id": "kloofendal_43d_clear_puresky",
+     "sunU": 0.6,
+     "sunEl": 43.1,
+     "peak": 65248
+    },
+    "aerial": {
+     "preset": "lastfloor3k2",
+     "rho0": 0.00012,
+     "rho1": 0.000013,
+     "ymax": 2400,
+     "h": [
+      0,
+      1300
+     ],
+     "d0": 4000,
+     "y0": 200,
+     "w": [
+      0,
+      1
+     ],
+     "near": [
+      320,
+      1400
+     ],
+     "nearY": [
+      150,
+      350
+     ],
+     "low": [
+      0.0002,
+      100
+     ],
+     "lo": [
+      0.637,
+      0.69,
+      0.768
+     ],
+     "hi": [
+      0.398,
+      0.531,
+      0.762
+     ]
+    },
+    "stalk_bark": "bark_willow_02",
+    "stems": 35,
+    "clouds": "decks",
+    "stalkR": 170.9,
+    "lastfloor_mud": "brown_mud_leaves_01",
+    "mud": {
+     "r0": 256.33125,
+     "r1": 444.30750000000006,
+     "seed": 3,
+     "tile": 16
+    },
+    "lastfloor_meadow_real": "leafy_grass",
+    "grass": {
+     "id": "grass_medium_01",
+     "meshes": 17,
+     "tris": 24730
+    },
+    "meadow": {
+     "seed": 11,
+     "look": "real",
+     "clump": {
+      "tris": 24730,
+      "height": 0.343,
+      "budget": 7000000,
+      "maxInstances": 283
+     }
+    },
+    "horizon": {
+     "r0": 3600,
+     "r1": 17000,
+     "ridge": {
+      "r": 11500,
+      "w": 3800,
+      "h": 620
+     },
+     "tris": 103680,
+     "maps": true
+    },
+    "farland": {
+     "r0": 1300,
+     "r1": 7200,
+     "tris": 242000,
+     "maps": true,
+     "trees": 73552,
+     "cards": 73552,
+     "kinds": {
+      "city_tree_fir": "cc0:fir_sapling",
+      "city_tree_pine": "cc0:pine_sapling_small"
+     }
+    },
+    "ground": {
+     "look": "green2",
+     "norm": false
+    },
+    "towns": [
+     {
+      "id": 89668928964280,
+      "name": "Farm Town Models Map Farmhouse Village Farmer Hall",
+      "size": [
+       317,
+       27.2,
+       292
+      ],
+      "parts": 4928,
+      "tris": 59136,
+      "ground": 332.5,
+      "baseplate": true
+     }
+    ],
+    "facePack": {
+     "loaded": 18,
+     "missing": []
+    },
+    "heroPlastic": {
+     "beveled": 0,
+     "materials": 6,
+     "strippedMaps": 0
+    },
+    "heroItems": {
+     "hair": {
+      "id": 14921100234,
+      "name": "Horn.002Accessory",
+      "tris": 1354
+     },
+     "hat": {
+      "id": 6413944746,
+      "name": "Red Bear Beanie",
+      "tris": 1813
+     },
+     "missing": [],
+     "fit": {
+      "pass": true,
+      "drop": 0.12,
+      "scale": 0.92
+     }
+    },
+    "heroFace": {
+     "packActive": true,
+     "faceY": 0.49,
+     "faceDrop": 0.23,
+     "cast": "hero-beanie"
+    },
+    "deckAxis": {
+     "tier-mist": [
+      -1,
+      -0.018
+     ],
+     "tier-rain": [
+      -1,
+      -0.018
+     ],
+     "tier-white": [
+      -1,
+      -0.018
+     ],
+     "tier-gold": [
+      -1,
+      -0.018
+     ],
+     "tier-last": [
+      -1,
+      -0.018
+     ]
+    },
+    "cloudShadow": {
+     "tier-mist": 0.068,
+     "tier-rain": 0.069,
+     "tier-white": 0.053,
+     "tier-gold": 0.053,
+     "tier-last": 0.074
+    },
+    "have": {
+     "stalk": true,
+     "hero": true,
+     "meadow": true,
+     "mud": true,
+     "aerial": true,
+     "land": true,
+     "town0": true
+    },
+    "sun": {
+     "el": 43.06640625,
+     "I": 3.2,
+     "exposure": 1
+    },
+    "skyAmb": {
+     "top": [
+      0.303,
+      0.408,
+      0.594
+     ]
+    }
+   },
+   "fixtureErrors": [],
+   "hp": {
+    "R3a": {
+     "row": 3,
+     "syncU": 0.78
+    },
+    "R3b": {
+     "row": 3,
+     "syncU": 0.78
+    },
+    "R3c": {
+     "row": 3,
+     "syncU": 0.78
+    }
+   }
+  }
+ ],
+ "tiles": [
+  {
+   "id": "R3b",
+   "title": "row 3 R3b: R3b (PREVIS 3) exactly: yaw -50, 90 studs over the Gold deck, gap cone 45, + the ghost FILL on the Gold deck under the lens, a slow drift (30 studs)",
+   "gate": {
+    "vis": {
+     "coverage": 0.161,
+     "unoccluded": 0.924,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "kit": {
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "townTiny": {
+     "coverage": 0,
+     "screenH": -0.204,
+     "out": true,
+     "maxH": 0.06,
+     "pass": true
+    },
+    "gap": {
+     "decks": 4,
+     "pass": true,
+     "reintegrateSeconds": {
+      "gold": 0.3,
+      "white": 0.4,
+      "rain": 0.3,
+      "mist": 0.3
+     }
+    },
+    "cloudShadow": {
+     "groundShare": 0.657,
+     "shadowShare": 0.081,
+     "ofGround": 0.123,
+     "min": 0.01,
+     "pass": true
+    },
+    "nearStalk": {
+     "R": 450,
+     "share": 0.088,
+     "rmsOn": 0.0313,
+     "rmsOff": 0.0282,
+     "ratio": 1.11,
+     "wholeRatio": 1.068,
+     "need": ">= .85",
+     "pass": true
+    },
+    "drop": {
+     "groundShare": 0.657,
+     "throughGaps": 0.377,
+     "lensAboveGround": 1037.4,
+     "min": 0.05,
+     "pass": true
+    },
+    "groundColour": {
+     "pixels": 6891,
+     "F": 9.3,
+     "meanRG": -3,
+     "meanYB": 18.9,
+     "meanG": 104.4,
+     "allClearGround": 21712,
+     "region": "through the gap (rays inside the top hole's open core)",
+     "hazeOffF": 17.1,
+     "kept": 0.54,
+     "min": 20,
+     "pass": false
+    },
+    "pass": false
+   },
+   "extra": {
+    "kit": {
+     "ok": true,
+     "picked": true,
+     "lookAz": -26,
+     "townAz": -156,
+     "yawFromAway": -50,
+     "standOffWidths": 3.5,
+     "pitch": -28,
+     "fov": 62,
+     "sx": -1.3,
+     "tried": 1,
+     "check": {
+      "ok": true,
+      "kitOk": true,
+      "kcloudMin": 6,
+      "worst": null
+     }
+    },
+    "at": {
+     "deck": "gold",
+     "side": "over",
+     "by": 90
+    },
+    "camY": 1037.4,
+    "camR": 386.6,
+    "stemR": 47.7,
+    "town": {
+     "at": [
+      -134.39856850313674,
+      -302.3632954585554
+     ],
+     "yaw": -2.7233272254263086,
+     "k": 1,
+     "d": 330.88750000000005,
+     "depthHalf": 146,
+     "widthHalf": 158.5,
+     "side": 115,
+     "clear": 184.9
+    },
+    "townDist": 163.1,
+    "decks": {
+     "mist": [
+      209,
+      316
+     ],
+     "rain": [
+      429,
+      524
+     ],
+     "white": [
+      647,
+      736
+     ],
+     "gold": [
+      864,
+      947
+     ],
+     "last": [
+      1082,
+      1159
+     ]
+    },
+    "move": {
+     "kind": "drift",
+     "studs": 30,
+     "dir": 1,
+     "u": 0.78
+    },
+    "gaps": [
+     {
+      "deck": "gold",
+      "c": [
+       -62.1,
+       -271.6
+      ],
+      "r": 151.5,
+      "cone": 190.5,
+      "clamped": true,
+      "world": [
+       -62,
+       906,
+       -272
+      ],
+      "rayLen": 191,
+      "axisDist": 279,
+      "collarR": 78,
+      "clearOfCollar": true
+     },
+     {
+      "deck": "white",
+      "c": [
+       -210.5,
+       -102.8
+      ],
+      "r": 98.3,
+      "cone": 501.5,
+      "clamped": true,
+      "world": [
+       -211,
+       691,
+       -103
+      ],
+      "rayLen": 501,
+      "axisDist": 234,
+      "collarR": 97,
+      "clearOfCollar": true
+     },
+     {
+      "deck": "rain",
+      "c": [
+       -359,
+       66.1
+      ],
+      "r": 189.1,
+      "cone": 812.4,
+      "clamped": true,
+      "world": [
+       -359,
+       476,
+       66
+      ],
+      "rayLen": 812,
+      "axisDist": 365,
+      "collarR": 112,
+      "clearOfCollar": true
+     },
+     {
+      "deck": "mist",
+      "c": [
+       -506.6,
+       234
+      ],
+      "r": 331.9,
+      "cone": 1121.7,
+      "clamped": true,
+      "world": [
+       -507,
+       263,
+       234
+      ],
+      "rayLen": 1122,
+      "axisDist": 558,
+      "collarR": 124,
+      "clearOfCollar": true
+     }
+    ],
+    "gapSpec": {
+     "aim": [
+      0.6,
+      -0.5
+     ],
+     "cone": 45,
+     "decks": [
+      "gold",
+      "white",
+      "rain",
+      "mist"
+     ],
+     "soft": 0.45,
+     "rim": 0.25
+    },
+    "fills": [
+     {
+      "deck": "white",
+      "c": [
+       -16.7,
+       -119.6
+      ],
+      "r": 303.1,
+      "k": 1.8,
+      "world": [
+       -17,
+       691,
+       -120
+      ],
+      "rayLen": 433
+     },
+     {
+      "deck": "rain",
+      "c": [
+       -44.9,
+       38.8
+      ],
+      "r": 491,
+      "k": 1.8,
+      "world": [
+       -45,
+       476,
+       39
+      ],
+      "rayLen": 701
+     }
+    ],
+    "fillSpec": {
+     "aim": [
+      -0.55,
+      -0.82
+     ],
+     "cone": 35,
+     "decks": [
+      "white",
+      "rain"
+     ],
+     "soft": 0.4,
+     "k": 1.8
+    },
+    "colourDiag": {
+     "pixels": 627,
+     "preset": "lastfloor3k",
+     "ground": "as before",
+     "haze": {
+      "lo": [
+       0.637,
+       0.69,
+       0.768
+      ],
+      "hi": [
+       0.398,
+       0.531,
+       0.762
+      ],
+      "La": 0.684
+     },
+     "T": {
+      "measured": 0.913,
+      "predictedWorld": 0.913,
+      "predictedView": 0.964,
+      "linearIdentityMaxErr": 0
+     },
+     "linear": {
+      "off": [
+       0.0974,
+       0.1107,
+       0.0369
+      ],
+      "on": [
+       0.1441,
+       0.1608,
+       0.1002
+      ],
+      "whiteLambert": [
+       0.981,
+       1.022,
+       1.131
+      ],
+      "albedo": [
+       0.099,
+       0.108,
+       0.033
+      ],
+      "Lg": 0.1025,
+      "LgOverLa": 0.15
+     },
+     "testA": {
+      "Fk0": 17.1,
+      "FfogRemoved": 17.1,
+      "same": true,
+      "FdecksHazeOff": 9.3,
+      "Fon": 9.3
+     },
+     "kept": {
+      "byT": 0.91,
+      "koschmieder": 0.61,
+      "measuredF": 0.54
+     },
+     "horizonT": 0.12,
+     "horizonPixels": 1599
+    }
+   },
+   "cam": [
+    5.3,
+    1037.4,
+    -386.6
+   ],
+   "fov": 62,
+   "u": 0.78,
+   "seconds": 321.678,
+   "lab": "H1G0"
+  },
+  {
+   "id": "R3b",
+   "title": "row 3 R3b: R3b (PREVIS 3) exactly: yaw -50, 90 studs over the Gold deck, gap cone 45, + the ghost FILL on the Gold deck under the lens, a slow drift (30 studs)",
+   "gate": {
+    "vis": {
+     "coverage": 0.161,
+     "unoccluded": 0.924,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "kit": {
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "townTiny": {
+     "coverage": 0,
+     "screenH": -0.204,
+     "out": true,
+     "maxH": 0.06,
+     "pass": true
+    },
+    "gap": {
+     "decks": 4,
+     "pass": true,
+     "reintegrateSeconds": {
+      "gold": 0.3,
+      "white": 0.3,
+      "rain": 0.3,
+      "mist": 0.3
+     }
+    },
+    "cloudShadow": {
+     "groundShare": 0.657,
+     "shadowShare": 0.081,
+     "ofGround": 0.123,
+     "min": 0.01,
+     "pass": true
+    },
+    "nearStalk": {
+     "R": 450,
+     "share": 0.088,
+     "rmsOn": 0.0313,
+     "rmsOff": 0.0286,
+     "ratio": 1.095,
+     "wholeRatio": 1.06,
+     "need": ">= .85",
+     "pass": true
+    },
+    "drop": {
+     "groundShare": 0.657,
+     "throughGaps": 0.39,
+     "lensAboveGround": 1037.4,
+     "min": 0.05,
+     "pass": true
+    },
+    "groundColour": {
+     "pixels": 7356,
+     "F": 17.9,
+     "meanRG": -23.6,
+     "meanYB": 24.3,
+     "meanG": 140.2,
+     "allClearGround": 22485,
+     "region": "through the gap (rays inside the top hole's open core)",
+     "hazeOffF": 24.7,
+     "kept": 0.72,
+     "min": 20,
+     "pass": false
+    },
+    "pass": false
+   },
+   "extra": {
+    "kit": {
+     "ok": true,
+     "picked": true,
+     "lookAz": -26,
+     "townAz": -156,
+     "yawFromAway": -50,
+     "standOffWidths": 3.5,
+     "pitch": -28,
+     "fov": 62,
+     "sx": -1.3,
+     "tried": 1,
+     "check": {
+      "ok": true,
+      "kitOk": true,
+      "kcloudMin": 6,
+      "worst": null
+     }
+    },
+    "at": {
+     "deck": "gold",
+     "side": "over",
+     "by": 90
+    },
+    "camY": 1037.4,
+    "camR": 386.6,
+    "stemR": 47.7,
+    "town": {
+     "at": [
+      -134.39856850313674,
+      -302.3632954585554
+     ],
+     "yaw": -2.7233272254263086,
+     "k": 1,
+     "d": 330.88750000000005,
+     "depthHalf": 146,
+     "widthHalf": 158.5,
+     "side": 115,
+     "clear": 184.9
+    },
+    "townDist": 163.1,
+    "decks": {
+     "mist": [
+      209,
+      316
+     ],
+     "rain": [
+      429,
+      524
+     ],
+     "white": [
+      647,
+      736
+     ],
+     "gold": [
+      864,
+      947
+     ],
+     "last": [
+      1082,
+      1159
+     ]
+    },
+    "move": {
+     "kind": "drift",
+     "studs": 30,
+     "dir": 1,
+     "u": 0.78
+    },
+    "gaps": [
+     {
+      "deck": "gold",
+      "c": [
+       -62.1,
+       -271.6
+      ],
+      "r": 151.5,
+      "cone": 190.5,
+      "clamped": true,
+      "world": [
+       -62,
+       906,
+       -272
+      ],
+      "rayLen": 191,
+      "axisDist": 279,
+      "collarR": 78,
+      "clearOfCollar": true
+     },
+     {
+      "deck": "white",
+      "c": [
+       -210.5,
+       -102.8
+      ],
+      "r": 98.3,
+      "cone": 501.5,
+      "clamped": true,
+      "world": [
+       -211,
+       691,
+       -103
+      ],
+      "rayLen": 501,
+      "axisDist": 234,
+      "collarR": 97,
+      "clearOfCollar": true
+     },
+     {
+      "deck": "rain",
+      "c": [
+       -359,
+       66.1
+      ],
+      "r": 189.1,
+      "cone": 812.4,
+      "clamped": true,
+      "world": [
+       -359,
+       476,
+       66
+      ],
+      "rayLen": 812,
+      "axisDist": 365,
+      "collarR": 112,
+      "clearOfCollar": true
+     },
+     {
+      "deck": "mist",
+      "c": [
+       -506.6,
+       234
+      ],
+      "r": 331.9,
+      "cone": 1121.7,
+      "clamped": true,
+      "world": [
+       -507,
+       263,
+       234
+      ],
+      "rayLen": 1122,
+      "axisDist": 558,
+      "collarR": 124,
+      "clearOfCollar": true
+     }
+    ],
+    "gapSpec": {
+     "aim": [
+      0.6,
+      -0.5
+     ],
+     "cone": 45,
+     "decks": [
+      "gold",
+      "white",
+      "rain",
+      "mist"
+     ],
+     "soft": 0.45,
+     "rim": 0.25
+    },
+    "fills": [
+     {
+      "deck": "white",
+      "c": [
+       -16.7,
+       -119.6
+      ],
+      "r": 303.1,
+      "k": 1.8,
+      "world": [
+       -17,
+       691,
+       -120
+      ],
+      "rayLen": 433
+     },
+     {
+      "deck": "rain",
+      "c": [
+       -44.9,
+       38.8
+      ],
+      "r": 491,
+      "k": 1.8,
+      "world": [
+       -45,
+       476,
+       39
+      ],
+      "rayLen": 701
+     }
+    ],
+    "fillSpec": {
+     "aim": [
+      -0.55,
+      -0.82
+     ],
+     "cone": 35,
+     "decks": [
+      "white",
+      "rain"
+     ],
+     "soft": 0.4,
+     "k": 1.8
+    },
+    "colourDiag": {
+     "pixels": 613,
+     "preset": "lastfloor3k",
+     "ground": "green",
+     "haze": {
+      "lo": [
+       0.637,
+       0.69,
+       0.768
+      ],
+      "hi": [
+       0.398,
+       0.531,
+       0.762
+      ],
+      "La": 0.684
+     },
+     "T": {
+      "measured": 0.913,
+      "predictedWorld": 0.913,
+      "predictedView": 0.964,
+      "linearIdentityMaxErr": 0
+     },
+     "linear": {
+      "off": [
+       0.1352,
+       0.2895,
+       0.0807
+      ],
+      "on": [
+       0.1786,
+       0.3241,
+       0.1402
+      ],
+      "whiteLambert": [
+       0.98,
+       1.021,
+       1.13
+      ],
+      "albedo": [
+       0.138,
+       0.283,
+       0.071
+      ],
+      "Lg": 0.2416,
+      "LgOverLa": 0.353
+     },
+     "testA": {
+      "Fk0": 24.7,
+      "FfogRemoved": 24.7,
+      "same": true,
+      "FdecksHazeOff": 17.9,
+      "Fon": 17.9
+     },
+     "kept": {
+      "byT": 0.91,
+      "koschmieder": 0.79,
+      "measuredF": 0.72
+     },
+     "horizonT": 0.12,
+     "horizonPixels": 1599
+    }
+   },
+   "cam": [
+    5.3,
+    1037.4,
+    -386.6
+   ],
+   "fov": 62,
+   "u": 0.78,
+   "seconds": 319.345,
+   "lab": "H1G1"
+  },
+  {
+   "id": "R3b",
+   "title": "row 3 R3b: R3b (PREVIS 3) exactly: yaw -50, 90 studs over the Gold deck, gap cone 45, + the ghost FILL on the Gold deck under the lens, a slow drift (30 studs)",
+   "gate": {
+    "vis": {
+     "coverage": 0.161,
+     "unoccluded": 0.924,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "kit": {
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "townTiny": {
+     "coverage": 0,
+     "screenH": -0.204,
+     "out": true,
+     "maxH": 0.06,
+     "pass": true
+    },
+    "gap": {
+     "decks": 4,
+     "pass": true,
+     "reintegrateSeconds": {
+      "gold": 0.3,
+      "white": 0.3,
+      "rain": 0.3,
+      "mist": 0.3
+     }
+    },
+    "cloudShadow": {
+     "groundShare": 0.657,
+     "shadowShare": 0.081,
+     "ofGround": 0.124,
+     "min": 0.01,
+     "pass": true
+    },
+    "nearStalk": {
+     "R": 450,
+     "share": 0.088,
+     "rmsOn": 0.0313,
+     "rmsOff": 0.0284,
+     "ratio": 1.103,
+     "wholeRatio": 1.065,
+     "need": ">= .85",
+     "pass": true
+    },
+    "drop": {
+     "groundShare": 0.657,
+     "throughGaps": 0.381,
+     "lensAboveGround": 1037.4,
+     "min": 0.05,
+     "pass": true
+    },
+    "groundColour": {
+     "pixels": 7031,
+     "F": 12.6,
+     "meanRG": -20.7,
+     "meanYB": 17.6,
+     "meanG": 121.8,
+     "allClearGround": 21947,
+     "region": "through the gap (rays inside the top hole's open core)",
+     "hazeOffF": 19.1,
+     "kept": 0.66,
+     "min": 20,
+     "pass": false
+    },
+    "pass": false
+   },
+   "extra": {
+    "kit": {
+     "ok": true,
+     "picked": true,
+     "lookAz": -26,
+     "townAz": -156,
+     "yawFromAway": -50,
+     "standOffWidths": 3.5,
+     "pitch": -28,
+     "fov": 62,
+     "sx": -1.3,
+     "tried": 1,
+     "check": {
+      "ok": true,
+      "kitOk": true,
+      "kcloudMin": 6,
+      "worst": null
+     }
+    },
+    "at": {
+     "deck": "gold",
+     "side": "over",
+     "by": 90
+    },
+    "camY": 1037.4,
+    "camR": 386.6,
+    "stemR": 47.7,
+    "town": {
+     "at": [
+      -134.39856850313674,
+      -302.3632954585554
+     ],
+     "yaw": -2.7233272254263086,
+     "k": 1,
+     "d": 330.88750000000005,
+     "depthHalf": 146,
+     "widthHalf": 158.5,
+     "side": 115,
+     "clear": 184.9
+    },
+    "townDist": 163.1,
+    "decks": {
+     "mist": [
+      209,
+      316
+     ],
+     "rain": [
+      429,
+      524
+     ],
+     "white": [
+      647,
+      736
+     ],
+     "gold": [
+      864,
+      947
+     ],
+     "last": [
+      1082,
+      1159
+     ]
+    },
+    "move": {
+     "kind": "drift",
+     "studs": 30,
+     "dir": 1,
+     "u": 0.78
+    },
+    "gaps": [
+     {
+      "deck": "gold",
+      "c": [
+       -62.1,
+       -271.6
+      ],
+      "r": 151.5,
+      "cone": 190.5,
+      "clamped": true,
+      "world": [
+       -62,
+       906,
+       -272
+      ],
+      "rayLen": 191,
+      "axisDist": 279,
+      "collarR": 78,
+      "clearOfCollar": true
+     },
+     {
+      "deck": "white",
+      "c": [
+       -210.5,
+       -102.8
+      ],
+      "r": 98.3,
+      "cone": 501.5,
+      "clamped": true,
+      "world": [
+       -211,
+       691,
+       -103
+      ],
+      "rayLen": 501,
+      "axisDist": 234,
+      "collarR": 97,
+      "clearOfCollar": true
+     },
+     {
+      "deck": "rain",
+      "c": [
+       -359,
+       66.1
+      ],
+      "r": 189.1,
+      "cone": 812.4,
+      "clamped": true,
+      "world": [
+       -359,
+       476,
+       66
+      ],
+      "rayLen": 812,
+      "axisDist": 365,
+      "collarR": 112,
+      "clearOfCollar": true
+     },
+     {
+      "deck": "mist",
+      "c": [
+       -506.6,
+       234
+      ],
+      "r": 331.9,
+      "cone": 1121.7,
+      "clamped": true,
+      "world": [
+       -507,
+       263,
+       234
+      ],
+      "rayLen": 1122,
+      "axisDist": 558,
+      "collarR": 124,
+      "clearOfCollar": true
+     }
+    ],
+    "gapSpec": {
+     "aim": [
+      0.6,
+      -0.5
+     ],
+     "cone": 45,
+     "decks": [
+      "gold",
+      "white",
+      "rain",
+      "mist"
+     ],
+     "soft": 0.45,
+     "rim": 0.25
+    },
+    "fills": [
+     {
+      "deck": "white",
+      "c": [
+       -16.7,
+       -119.6
+      ],
+      "r": 303.1,
+      "k": 1.8,
+      "world": [
+       -17,
+       691,
+       -120
+      ],
+      "rayLen": 433
+     },
+     {
+      "deck": "rain",
+      "c": [
+       -44.9,
+       38.8
+      ],
+      "r": 491,
+      "k": 1.8,
+      "world": [
+       -45,
+       476,
+       39
+      ],
+      "rayLen": 701
+     }
+    ],
+    "fillSpec": {
+     "aim": [
+      -0.55,
+      -0.82
+     ],
+     "cone": 35,
+     "decks": [
+      "white",
+      "rain"
+     ],
+     "soft": 0.4,
+     "k": 1.8
+    },
+    "colourDiag": {
+     "pixels": 640,
+     "preset": "lastfloor3k",
+     "ground": "green3",
+     "haze": {
+      "lo": [
+       0.637,
+       0.69,
+       0.768
+      ],
+      "hi": [
+       0.398,
+       0.531,
+       0.762
+      ],
+      "La": 0.684
+     },
+     "T": {
+      "measured": 0.913,
+      "predictedWorld": 0.913,
+      "predictedView": 0.964,
+      "linearIdentityMaxErr": 0
+     },
+     "linear": {
+      "off": [
+       0.0887,
+       0.1832,
+       0.0591
+      ],
+      "on": [
+       0.1362,
+       0.2271,
+       0.1205
+      ],
+      "whiteLambert": [
+       0.978,
+       1.02,
+       1.129
+      ],
+      "albedo": [
+       0.091,
+       0.18,
+       0.052
+      ],
+      "Lg": 0.1542,
+      "LgOverLa": 0.225
+     },
+     "testA": {
+      "Fk0": 19.1,
+      "FfogRemoved": 19.1,
+      "same": true,
+      "FdecksHazeOff": 12.6,
+      "Fon": 12.6
+     },
+     "kept": {
+      "byT": 0.91,
+      "koschmieder": 0.7,
+      "measuredF": 0.66
+     },
+     "horizonT": 0.12,
+     "horizonPixels": 1599
+    }
+   },
+   "cam": [
+    5.3,
+    1037.4,
+    -386.6
+   ],
+   "fov": 62,
+   "u": 0.78,
+   "seconds": 317.873,
+   "lab": "H1G3"
+  },
+  {
+   "id": "R3b",
+   "title": "row 3 R3b: R3b (PREVIS 3) exactly: yaw -50, 90 studs over the Gold deck, gap cone 45, + the ghost FILL on the Gold deck under the lens, a slow drift (30 studs)",
+   "gate": {
+    "vis": {
+     "coverage": 0.161,
+     "unoccluded": 0.924,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "kit": {
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "townTiny": {
+     "coverage": 0,
+     "screenH": -0.204,
+     "out": true,
+     "maxH": 0.06,
+     "pass": true
+    },
+    "gap": {
+     "decks": 4,
+     "pass": true,
+     "reintegrateSeconds": {
+      "gold": 0.3,
+      "white": 0.3,
+      "rain": 0.3,
+      "mist": 0.3
+     }
+    },
+    "cloudShadow": {
+     "groundShare": 0.657,
+     "shadowShare": 0.081,
+     "ofGround": 0.124,
+     "min": 0.01,
+     "pass": true
+    },
+    "nearStalk": {
+     "R": 450,
+     "share": 0.088,
+     "rmsOn": 0.0311,
+     "rmsOff": 0.0286,
+     "ratio": 1.088,
+     "wholeRatio": 1.056,
+     "need": ">= .85",
+     "pass": true
+    },
+    "drop": {
+     "groundShare": 0.657,
+     "throughGaps": 0.388,
+     "lensAboveGround": 1037.4,
+     "min": 0.05,
+     "pass": true
+    },
+    "groundColour": {
+     "pixels": 7302,
+     "F": 19.1,
+     "meanRG": -25.1,
+     "meanYB": 27.4,
+     "meanG": 138.4,
+     "allClearGround": 22335,
+     "region": "through the gap (rays inside the top hole's open core)",
+     "hazeOffF": 24.3,
+     "kept": 0.79,
+     "min": 20,
+     "pass": false
+    },
+    "pass": false
+   },
+   "extra": {
+    "kit": {
+     "ok": true,
+     "picked": true,
+     "lookAz": -26,
+     "townAz": -156,
+     "yawFromAway": -50,
+     "standOffWidths": 3.5,
+     "pitch": -28,
+     "fov": 62,
+     "sx": -1.3,
+     "tried": 1,
+     "check": {
+      "ok": true,
+      "kitOk": true,
+      "kcloudMin": 6,
+      "worst": null
+     }
+    },
+    "at": {
+     "deck": "gold",
+     "side": "over",
+     "by": 90
+    },
+    "camY": 1037.4,
+    "camR": 386.6,
+    "stemR": 47.7,
+    "town": {
+     "at": [
+      -134.39856850313674,
+      -302.3632954585554
+     ],
+     "yaw": -2.7233272254263086,
+     "k": 1,
+     "d": 330.88750000000005,
+     "depthHalf": 146,
+     "widthHalf": 158.5,
+     "side": 115,
+     "clear": 184.9
+    },
+    "townDist": 163.1,
+    "decks": {
+     "mist": [
+      209,
+      316
+     ],
+     "rain": [
+      429,
+      524
+     ],
+     "white": [
+      647,
+      736
+     ],
+     "gold": [
+      864,
+      947
+     ],
+     "last": [
+      1082,
+      1159
+     ]
+    },
+    "move": {
+     "kind": "drift",
+     "studs": 30,
+     "dir": 1,
+     "u": 0.78
+    },
+    "gaps": [
+     {
+      "deck": "gold",
+      "c": [
+       -62.1,
+       -271.6
+      ],
+      "r": 151.5,
+      "cone": 190.5,
+      "clamped": true,
+      "world": [
+       -62,
+       906,
+       -272
+      ],
+      "rayLen": 191,
+      "axisDist": 279,
+      "collarR": 78,
+      "clearOfCollar": true
+     },
+     {
+      "deck": "white",
+      "c": [
+       -210.5,
+       -102.8
+      ],
+      "r": 98.3,
+      "cone": 501.5,
+      "clamped": true,
+      "world": [
+       -211,
+       691,
+       -103
+      ],
+      "rayLen": 501,
+      "axisDist": 234,
+      "collarR": 97,
+      "clearOfCollar": true
+     },
+     {
+      "deck": "rain",
+      "c": [
+       -359,
+       66.1
+      ],
+      "r": 189.1,
+      "cone": 812.4,
+      "clamped": true,
+      "world": [
+       -359,
+       476,
+       66
+      ],
+      "rayLen": 812,
+      "axisDist": 365,
+      "collarR": 112,
+      "clearOfCollar": true
+     },
+     {
+      "deck": "mist",
+      "c": [
+       -506.6,
+       234
+      ],
+      "r": 331.9,
+      "cone": 1121.7,
+      "clamped": true,
+      "world": [
+       -507,
+       263,
+       234
+      ],
+      "rayLen": 1122,
+      "axisDist": 558,
+      "collarR": 124,
+      "clearOfCollar": true
+     }
+    ],
+    "gapSpec": {
+     "aim": [
+      0.6,
+      -0.5
+     ],
+     "cone": 45,
+     "decks": [
+      "gold",
+      "white",
+      "rain",
+      "mist"
+     ],
+     "soft": 0.45,
+     "rim": 0.25
+    },
+    "fills": [
+     {
+      "deck": "white",
+      "c": [
+       -16.7,
+       -119.6
+      ],
+      "r": 303.1,
+      "k": 1.8,
+      "world": [
+       -17,
+       691,
+       -120
+      ],
+      "rayLen": 433
+     },
+     {
+      "deck": "rain",
+      "c": [
+       -44.9,
+       38.8
+      ],
+      "r": 491,
+      "k": 1.8,
+      "world": [
+       -45,
+       476,
+       39
+      ],
+      "rayLen": 701
+     }
+    ],
+    "fillSpec": {
+     "aim": [
+      -0.55,
+      -0.82
+     ],
+     "cone": 35,
+     "decks": [
+      "white",
+      "rain"
+     ],
+     "soft": 0.4,
+     "k": 1.8
+    },
+    "colourDiag": {
+     "pixels": 609,
+     "preset": "lastfloor3k2",
+     "ground": "green",
+     "haze": {
+      "lo": [
+       0.637,
+       0.69,
+       0.768
+      ],
+      "hi": [
+       0.398,
+       0.531,
+       0.762
+      ],
+      "La": 0.684
+     },
+     "T": {
+      "measured": 0.937,
+      "predictedWorld": 0.937,
+      "predictedView": 0.966,
+      "linearIdentityMaxErr": 0
+     },
+     "linear": {
+      "off": [
+       0.1353,
+       0.2901,
+       0.0807
+      ],
+      "on": [
+       0.167,
+       0.3153,
+       0.1241
+      ],
+      "whiteLambert": [
+       0.982,
+       1.023,
+       1.132
+      ],
+      "albedo": [
+       0.138,
+       0.284,
+       0.071
+      ],
+      "Lg": 0.2421,
+      "LgOverLa": 0.354
+     },
+     "testA": {
+      "Fk0": 24.3,
+      "FfogRemoved": 24.3,
+      "same": true,
+      "FdecksHazeOff": 19.1,
+      "Fon": 19.1
+     },
+     "kept": {
+      "byT": 0.94,
+      "koschmieder": 0.84,
+      "measuredF": 0.79
+     },
+     "horizonT": 0.13,
+     "horizonPixels": 1599
+    }
+   },
+   "cam": [
+    5.3,
+    1037.4,
+    -386.6
+   ],
+   "fov": 62,
+   "u": 0.78,
+   "seconds": 319.138,
+   "lab": "H2G1"
+  },
+  {
+   "id": "R3b",
+   "title": "row 3 R3b: R3b (PREVIS 3) exactly: yaw -50, 90 studs over the Gold deck, gap cone 45, + the ghost FILL on the Gold deck under the lens, a slow drift (30 studs)",
+   "gate": {
+    "vis": {
+     "coverage": 0.161,
+     "unoccluded": 0.924,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "kit": {
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "townTiny": {
+     "coverage": 0,
+     "screenH": -0.204,
+     "out": true,
+     "maxH": 0.06,
+     "pass": true
+    },
+    "gap": {
+     "decks": 4,
+     "pass": true,
+     "reintegrateSeconds": {
+      "gold": 0.3,
+      "white": 0.3,
+      "rain": 0.3,
+      "mist": 0.3
+     }
+    },
+    "cloudShadow": {
+     "groundShare": 0.657,
+     "shadowShare": 0.081,
+     "ofGround": 0.124,
+     "min": 0.01,
+     "pass": true
+    },
+    "nearStalk": {
+     "R": 450,
+     "share": 0.088,
+     "rmsOn": 0.031,
+     "rmsOff": 0.028,
+     "ratio": 1.106,
+     "wholeRatio": 1.065,
+     "need": ">= .85",
+     "pass": true
+    },
+    "drop": {
+     "groundShare": 0.657,
+     "throughGaps": 0.372,
+     "lensAboveGround": 1037.4,
+     "min": 0.05,
+     "pass": true
+    },
+    "groundColour": {
+     "pixels": 6777,
+     "F": 7.8,
+     "meanRG": -10.2,
+     "meanYB": 13.6,
+     "meanG": 90.5,
+     "allClearGround": 21452,
+     "region": "through the gap (rays inside the top hole's open core)",
+     "hazeOffF": 12.8,
+     "kept": 0.61,
+     "min": 20,
+     "pass": false
+    },
+    "pass": false
+   },
+   "extra": {
+    "kit": {
+     "ok": true,
+     "picked": true,
+     "lookAz": -26,
+     "townAz": -156,
+     "yawFromAway": -50,
+     "standOffWidths": 3.5,
+     "pitch": -28,
+     "fov": 62,
+     "sx": -1.3,
+     "tried": 1,
+     "check": {
+      "ok": true,
+      "kitOk": true,
+      "kcloudMin": 6,
+      "worst": null
+     }
+    },
+    "at": {
+     "deck": "gold",
+     "side": "over",
+     "by": 90
+    },
+    "camY": 1037.4,
+    "camR": 386.6,
+    "stemR": 47.7,
+    "town": {
+     "at": [
+      -134.39856850313674,
+      -302.3632954585554
+     ],
+     "yaw": -2.7233272254263086,
+     "k": 1,
+     "d": 330.88750000000005,
+     "depthHalf": 146,
+     "widthHalf": 158.5,
+     "side": 115,
+     "clear": 184.9
+    },
+    "townDist": 163.1,
+    "decks": {
+     "mist": [
+      209,
+      316
+     ],
+     "rain": [
+      429,
+      524
+     ],
+     "white": [
+      647,
+      736
+     ],
+     "gold": [
+      864,
+      947
+     ],
+     "last": [
+      1082,
+      1159
+     ]
+    },
+    "move": {
+     "kind": "drift",
+     "studs": 30,
+     "dir": 1,
+     "u": 0.78
+    },
+    "gaps": [
+     {
+      "deck": "gold",
+      "c": [
+       -62.1,
+       -271.6
+      ],
+      "r": 151.5,
+      "cone": 190.5,
+      "clamped": true,
+      "world": [
+       -62,
+       906,
+       -272
+      ],
+      "rayLen": 191,
+      "axisDist": 279,
+      "collarR": 78,
+      "clearOfCollar": true
+     },
+     {
+      "deck": "white",
+      "c": [
+       -210.5,
+       -102.8
+      ],
+      "r": 98.3,
+      "cone": 501.5,
+      "clamped": true,
+      "world": [
+       -211,
+       691,
+       -103
+      ],
+      "rayLen": 501,
+      "axisDist": 234,
+      "collarR": 97,
+      "clearOfCollar": true
+     },
+     {
+      "deck": "rain",
+      "c": [
+       -359,
+       66.1
+      ],
+      "r": 189.1,
+      "cone": 812.4,
+      "clamped": true,
+      "world": [
+       -359,
+       476,
+       66
+      ],
+      "rayLen": 812,
+      "axisDist": 365,
+      "collarR": 112,
+      "clearOfCollar": true
+     },
+     {
+      "deck": "mist",
+      "c": [
+       -506.6,
+       234
+      ],
+      "r": 331.9,
+      "cone": 1121.7,
+      "clamped": true,
+      "world": [
+       -507,
+       263,
+       234
+      ],
+      "rayLen": 1122,
+      "axisDist": 558,
+      "collarR": 124,
+      "clearOfCollar": true
+     }
+    ],
+    "gapSpec": {
+     "aim": [
+      0.6,
+      -0.5
+     ],
+     "cone": 45,
+     "decks": [
+      "gold",
+      "white",
+      "rain",
+      "mist"
+     ],
+     "soft": 0.45,
+     "rim": 0.25
+    },
+    "fills": [
+     {
+      "deck": "white",
+      "c": [
+       -16.7,
+       -119.6
+      ],
+      "r": 303.1,
+      "k": 1.8,
+      "world": [
+       -17,
+       691,
+       -120
+      ],
+      "rayLen": 433
+     },
+     {
+      "deck": "rain",
+      "c": [
+       -44.9,
+       38.8
+      ],
+      "r": 491,
+      "k": 1.8,
+      "world": [
+       -45,
+       476,
+       39
+      ],
+      "rayLen": 701
+     }
+    ],
+    "fillSpec": {
+     "aim": [
+      -0.55,
+      -0.82
+     ],
+     "cone": 35,
+     "decks": [
+      "white",
+      "rain"
+     ],
+     "soft": 0.4,
+     "k": 1.8
+    },
+    "colourDiag": {
+     "pixels": 617,
+     "preset": "lastfloor3k2",
+     "ground": "green2",
+     "haze": {
+      "lo": [
+       0.637,
+       0.69,
+       0.768
+      ],
+      "hi": [
+       0.398,
+       0.531,
+       0.762
+      ],
+      "La": 0.684
+     },
+     "T": {
+      "measured": 0.937,
+      "predictedWorld": 0.937,
+      "predictedView": 0.966,
+      "linearIdentityMaxErr": 0
+     },
+     "linear": {
+      "off": [
+       0.0566,
+       0.0845,
+       0.032
+      ],
+      "on": [
+       0.0931,
+       0.1226,
+       0.0783
+      ],
+      "whiteLambert": [
+       0.98,
+       1.021,
+       1.13
+      ],
+      "albedo": [
+       0.058,
+       0.083,
+       0.028
+      ],
+      "Lg": 0.0748,
+      "LgOverLa": 0.109
+     },
+     "testA": {
+      "Fk0": 12.8,
+      "FfogRemoved": 12.8,
+      "same": true,
+      "FdecksHazeOff": 7.8,
+      "Fon": 7.8
+     },
+     "kept": {
+      "byT": 0.94,
+      "koschmieder": 0.62,
+      "measuredF": 0.61
+     },
+     "horizonT": 0.13,
+     "horizonPixels": 1599
+    }
+   },
+   "cam": [
+    5.3,
+    1037.4,
+    -386.6
+   ],
+   "fov": 62,
+   "u": 0.78,
+   "seconds": 318.601,
+   "lab": "H2G2"
+  }
+ ],
+ "strips": [],
+ "errors": [],
+ "rendered": 5,
+ "gatesPass": 0
+}
