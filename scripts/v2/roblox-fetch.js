@@ -148,6 +148,8 @@ async function digestAccessory(id, roots, meta) {
   let handle;
   if (a.attachment && R6_HEAD_ATT[a.attachment.name]) handle = cfMul({rot: I3, pos: R6_HEAD_ATT[a.attachment.name]}, cfInv(a.attachment.cframe));
   else if (acc?.props.AttachmentPoint) handle = cfMul({rot: I3, pos: [0, .5, 0]}, cfInv(acc.props.AttachmentPoint));
+  // THE LAST FLOOR cast (opt-in meta.neck, catalog sections with `neck: true`): a NECK accessory (scarf) in the same head frame: the R6 NeckAttachment sits on the torso top = .5 below the head centre
+  else if (meta.neck && a.attachment?.name === 'NeckAttachment') handle = cfMul({rot: I3, pos: [0, -.5, 0]}, cfInv(a.attachment.cframe));
   else return {id, kind: 'accessory', name: a.name, ok: false, why: 'attachment ' + (a.attachment?.name ?? 'none') + ' is not on the head'};
   const m = await meshOf(a.meshId, `${id} mesh`); if (!m) return {id, kind: 'accessory', name: a.name, ok: false, why: 'mesh ' + a.meshId + ' missing'};
   const h = findInstance(roots, x => x.props.Name === 'Handle'), special = h && findInstance(h.children, x => x.className === 'SpecialMesh');
@@ -275,29 +277,38 @@ async function piratesDiscover(M, P = M.pirates) {
   const out = {tries: [], items: [], rejected: []}, seen = new Set(), bad = new RegExp(P.reject.map(r => r.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'i');
   // CAST-4: pinned ids first (an owner pick, e.g. the locked sister); `locked` = ONLY the pins, no keyword search (the pick can never drift with the catalog order)
   for (const q of P.pin ?? []) { seen.add(q.id); out.items.push({id: q.id, name: q.name ?? null, creator: null, cat: q.cat, kw: 'pinned', price: null, pinned: true}); }
+  // THE LAST FLOOR cast opt-ins: P.free = FREE items only (the price filter in the query, then price 0 / 'Free' checked on every row; a 400 on the price filter retries without it, the row check stays),
+  // P.exclude = ids never taken (owner / earlier-run rejects), P.kwTypes = {keyword: [asset types]} keeps a keyword to the types it was written for
+  const exclude = new Set((P.exclude ?? []).map(e => +(e.id ?? e))), isFree = d => d.price === 0 || /^free$/i.test(String(d.priceStatus ?? ''));
+  let priceQ = P.free ? '&MinPrice=0&MaxPrice=0' : '';
+  const searchUrl = kw => `https://catalog.roblox.com/v1/search/items/details?Keyword=${encodeURIComponent(kw)}&Limit=30&SortType=0&IncludeNotForSale=${P.free ? 'false' : 'true'}${priceQ}`;
   for (const kw of P.locked ? [] : P.keywords) {
     await sleep(3000);   // the catalog search rate-limits hard (429 on every 2nd keyword in the first farm run): pace it, then retry a 429 with a long back-off
-    let r = await getJson(`https://catalog.roblox.com/v1/search/items/details?Keyword=${encodeURIComponent(kw)}&Limit=30&SortType=0&IncludeNotForSale=true`);
-    for (let k = 0; k < 4 && (r.http === 429 || r.http >= 500); k++) { await sleep(20000 * (k + 1)); r = await getJson(`https://catalog.roblox.com/v1/search/items/details?Keyword=${encodeURIComponent(kw)}&Limit=30&SortType=0&IncludeNotForSale=true`); }
+    let r = await getJson(searchUrl(kw));
+    if (priceQ && r.http === 400) { priceQ = ''; out.tries.push({kw, http: 400, note: 'price filter refused: retried without it (rows still checked free)'}); r = await getJson(searchUrl(kw)); }
+    for (let k = 0; k < 4 && (r.http === 429 || r.http >= 500); k++) { await sleep(20000 * (k + 1)); r = await getJson(searchUrl(kw)); }
     out.tries.push({kw, http: r.http, n: r.j?.data?.length ?? 0});
     let kept = 0;
     for (const d of r.j?.data ?? []) {
       if (kept >= P.perKeyword) break; if (d.itemType && d.itemType !== 'Asset') continue; if (seen.has(d.id)) continue;
+      if (exclude.has(d.id)) { out.rejected.push({id: d.id, name: d.name, kw, why: 'excluded'}); continue; }
+      if (P.free && !isFree(d)) { out.rejected.push({id: d.id, name: d.name, kw, why: 'not free (price ' + (d.price ?? d.priceStatus ?? 'n/a') + ')'}); continue; }
+      if (P.kwTypes?.[kw] && d.assetType != null && !P.kwTypes[kw].includes(d.assetType)) continue;
       let type = d.assetType ?? null, creator = d.creatorName ?? null, name = d.name; if (type == null) { await sleep(350); const t = await details(d.id); type = t.type ?? null; creator ??= t.creator ?? null; name ??= t.name; }
       if (!CAT_NAME[type]) { out.rejected.push({id: d.id, name, kw, why: 'type ' + type + ' (layered / unsupported)'}); continue; }
       if (bad.test(name ?? '')) { out.rejected.push({id: d.id, name, kw, why: 'name says layered / realistic'}); continue; }
-      seen.add(d.id); kept++; out.items.push({id: d.id, name, creator, cat: CAT_NAME[type], kw, price: d.price ?? null}); }
+      seen.add(d.id); kept++; out.items.push({id: d.id, name, creator, cat: CAT_NAME[type], kw, price: d.price ?? null, ...(P.free ? {creatorType: d.creatorType ?? null, creatorId: d.creatorTargetId ?? null, priceStatus: d.priceStatus ?? null} : {})}); }
     await sleep(500); }
   return out;
 }
 async function piratesFetch(M, report, key = 'pirates') {
   const P = M[key], D = await piratesDiscover(M, P), rows = []; report[key] = {tries: D.tries, rejected: D.rejected, found: D.items.length};   // CAST-3: key 'sister' = the everyday-clothes catalog search for the little sister (same code path)
   for (const w of D.items) { let d = existsSync(join(CACHE, 'items', `${w.id}.json`)) ? JSON.parse(readFileSync(join(CACHE, 'items', `${w.id}.json`), 'utf8')) : null;
-    if (!d) { d = await digest(w.id, {...w, kind: w.cat}); if (d.ok) writeFileSync(join(CACHE, 'items', `${w.id}.json`), JSON.stringify(d)); }
+    if (!d) { d = await digest(w.id, {...w, kind: w.cat, ...(P.neck ? {neck: true} : {})}); if (d.ok) writeFileSync(join(CACHE, 'items', `${w.id}.json`), JSON.stringify(d)); }
     let ok = !!d.ok, why = d.why ?? null; const kind = d.kind === 'accessory' ? 'accessory' : d.kind;
     if (ok && kind === 'accessory') { const m = d.mesh; if (d.tris > P.maxTris) { ok = false; why = `${d.tris} triangles > ${P.maxTris} (too detailed for the classic look)`; }
       else if (m) { const xs = [0, 1, 2].map(k => { let lo = 1e9, hi = -1e9; for (let i = k; i < m.pos.length; i += 3) { lo = Math.min(lo, m.pos[i]); hi = Math.max(hi, m.pos[i]); } return hi - lo; }); if (Math.max(...xs) > 4.5) { ok = false; why = 'larger than 4.5 studs (not a head accessory)'; } } }
-    rows.push({id: w.id, name: d.name ?? w.name, creator: w.creator, cat: w.cat, kw: w.kw, kind, ok, why, tris: d.tris ?? null, attachment: d.attachment ?? null, tex: d.tex ? d.tex.id : null}); }
+    rows.push({id: w.id, name: d.name ?? w.name, creator: w.creator, cat: w.cat, kw: w.kw, kind, ok, why, tris: d.tris ?? null, attachment: d.attachment ?? null, tex: d.tex ? d.tex.id : null, ...(P.free ? {price: w.price, priceStatus: w.priceStatus, creatorType: w.creatorType, creatorId: w.creatorId, color: d.color ?? null, texFile: d.tex?.file ?? null} : {})}); }
   // numbers: the downloadable ones, in discovery order (keyword order, catalog order) — the owner swaps by number
   let n = 0; for (const r of rows) if (r.ok) r.n = ++n;
   writeFileSync(join(CACHE, key + '.json'), JSON.stringify({items: rows}, null, 1)); report[key].items = rows.map(({tex, ...r}) => r);
@@ -373,6 +384,17 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     for (const lid of [].concat(M.faces.map[H.face] ?? [])) { const have = ['png', 'jpg'].some(e => existsSync(join(CACHE, 'tex', `${lid}.${e}`))); const t = have ? true : !!(await texture(lid, 'hero face layer')); rows.push({id: lid, role: 'face layer (' + H.face + ')', ok: t, why: t ? null : 'face layer not downloadable'}); }
     const miss = rows.filter(r => !r.ok); report.assetLoaded = {pass: !miss.length, rows, missing: miss.map(r => `${r.role} ${r.id}`)};
     console.log((miss.length ? 'FAIL' : 'PASS') + ' asset_loaded hero', miss.length ? 'missing: ' + report.assetLoaded.missing.join(', ') : rows.length + ' parts'); }
+  // THE LAST FLOOR cast (opt-in, `--storeDiscover <section>` with `--store`): FREE Creator Store character models found by toolbox keyword search (section.keywords, perKeyword, max),
+  // each checked on its store page (price 0 / not for sale = free; IsPublicDomain reported), owner excludes skipped → they REPLACE store.models for this run only (the manifest's sea list is not touched)
+  if (flag('--storeDiscover')) { const key = arg('--storeDiscover'), D = M[key] ?? {}, seen = new Set((D.exclude ?? []).map(e => +(e.id ?? e))), models = [], tries = [], rejected = [];
+    for (const kw of D.keywords ?? []) { await sleep(600); const r = await getJson(`https://apis.roblox.com/toolbox-service/v1/marketplace/10?keyword=${encodeURIComponent(kw)}&limit=${D.perKeyword ?? 6}`); tries.push({kw, http: r.http, n: r.j?.data?.length ?? 0});
+      for (const x of (r.j?.data ?? []).slice(0, D.perKeyword ?? 6)) { if (seen.has(x.id) || models.length >= (D.max ?? 40)) continue; seen.add(x.id); await sleep(350); const det = await townDetails(x.id);
+        if (det.type !== 10) { rejected.push({id: x.id, kw, why: 'not a model (type ' + det.type + ')'}); continue; }
+        if ((det.price ?? 0) > 0) { rejected.push({id: x.id, kw, name: det.name, why: 'not free (' + det.price + ' Robux)'}); continue; }
+        if (new RegExp((D.reject ?? ['roblox']).join('|'), 'i').test(det.name ?? '')) { rejected.push({id: x.id, kw, name: det.name, why: 'name rejected'}); continue; }
+        models.push({n: models.length + 1, id: x.id, name: det.name, role: kw, creator: det.creator, creatorType: det.creatorType, creatorId: det.creatorId, publicDomain: det.publicDomain, price: det.price ?? 0}); } }
+    M.store = {...M.store, models}; report.storeDiscover = {key, tries, rejected, models}; writeFileSync(join(CACHE, key + '.json'), JSON.stringify(report.storeDiscover, null, 1));
+    console.log('storeDiscover', key, models.length, 'free models', JSON.stringify(tries)); }
   if (flag('--store')) { const {storeFetch} = await import('./store-import.js'); mkdirSync(join(CACHE, 'store'), {recursive: true}); PACE = M.store.pace;
     const rows = await storeFetch(M, report, {getAsset, meshOf, texture, bake, bakeParts, details, lastLog: () => log.at(-1),
       parseRoots: b => { const k = kindOf(b); if (k !== 'rbxm' && k !== 'rbxmx') throw Error('not a model (' + k + ')'); return parseRbxm(k === 'rbxmx' ? Buffer.from(b).toString('utf8') : b, {zstd}); },

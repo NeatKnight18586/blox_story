@@ -1092,5 +1092,309 @@
     90000
    ]
   }
+ },
+ "lastfloorCast": {
+  "_doc": "THE LAST FLOOR CAST (owner 2026-12-11): FREE catalog avatar items for the 5 new roles (Crest, Mom, Dad, the Gold kid, the new 13-year-old), classic only (shirts / pants templates, hair, hats, neck scarves on R6). roblox-fetch.js --catalog lastfloorCast (the ported sea-rope catalog route + opt-ins: free = price 0 only, neck = scarves in the head frame, kwTypes, exclude) -> <cache>/lastfloorCast.json; scripts/v2/lf-cast-pick.py builds 3 looks per role -> cast/lastfloor.json; the owner picks on review/last-floor/cast-sheet.png.",
+  "free": true,
+  "neck": true,
+  "keywords": [
+   "slicked back hair",
+   "swept hair",
+   "side part hair",
+   "blonde hair",
+   "brown hair",
+   "black hair",
+   "short hair",
+   "ponytail",
+   "pigtails",
+   "braids",
+   "bun hair",
+   "long brown hair",
+   "curly hair",
+   "bob hair",
+   "flat cap",
+   "newsboy cap",
+   "straw hat",
+   "farmer hat",
+   "baseball cap",
+   "beret",
+   "top hat",
+   "fedora",
+   "scarf",
+   "gold scarf",
+   "yellow scarf",
+   "knit scarf",
+   "winter scarf",
+   "vest",
+   "sweater vest",
+   "sweater",
+   "cardigan",
+   "apron",
+   "overalls",
+   "flannel shirt",
+   "polo shirt",
+   "button up shirt",
+   "plain shirt",
+   "plain t shirt",
+   "blouse",
+   "dress",
+   "work shirt",
+   "hoodie",
+   "jeans",
+   "khaki pants",
+   "brown pants",
+   "grey pants",
+   "white pants",
+   "skirt",
+   "overall pants",
+   "pants"
+  ],
+  "kwTypes": {
+   "slicked back hair": [
+    41
+   ],
+   "swept hair": [
+    41
+   ],
+   "side part hair": [
+    41
+   ],
+   "blonde hair": [
+    41
+   ],
+   "brown hair": [
+    41
+   ],
+   "black hair": [
+    41
+   ],
+   "short hair": [
+    41
+   ],
+   "ponytail": [
+    41
+   ],
+   "pigtails": [
+    41
+   ],
+   "braids": [
+    41
+   ],
+   "bun hair": [
+    41
+   ],
+   "long brown hair": [
+    41
+   ],
+   "curly hair": [
+    41
+   ],
+   "bob hair": [
+    41
+   ],
+   "flat cap": [
+    8
+   ],
+   "newsboy cap": [
+    8
+   ],
+   "straw hat": [
+    8
+   ],
+   "farmer hat": [
+    8
+   ],
+   "baseball cap": [
+    8
+   ],
+   "beret": [
+    8
+   ],
+   "top hat": [
+    8
+   ],
+   "fedora": [
+    8
+   ],
+   "scarf": [
+    43
+   ],
+   "gold scarf": [
+    43
+   ],
+   "yellow scarf": [
+    43
+   ],
+   "knit scarf": [
+    43
+   ],
+   "winter scarf": [
+    43
+   ],
+   "vest": [
+    11
+   ],
+   "sweater vest": [
+    11
+   ],
+   "sweater": [
+    11
+   ],
+   "cardigan": [
+    11
+   ],
+   "apron": [
+    11
+   ],
+   "overalls": [
+    11
+   ],
+   "flannel shirt": [
+    11
+   ],
+   "polo shirt": [
+    11
+   ],
+   "button up shirt": [
+    11
+   ],
+   "plain shirt": [
+    11
+   ],
+   "plain t shirt": [
+    11
+   ],
+   "blouse": [
+    11
+   ],
+   "dress": [
+    11
+   ],
+   "work shirt": [
+    11
+   ],
+   "hoodie": [
+    11
+   ],
+   "jeans": [
+    12
+   ],
+   "khaki pants": [
+    12
+   ],
+   "brown pants": [
+    12
+   ],
+   "grey pants": [
+    12
+   ],
+   "white pants": [
+    12
+   ],
+   "skirt": [
+    12
+   ],
+   "overall pants": [
+    12
+   ],
+   "pants": [
+    12
+   ]
+  },
+  "perKeyword": 8,
+  "maxTris": 8000,
+  "reject": [
+   "layered",
+   "r15",
+   "realistic",
+   "hyper",
+   "4k",
+   "hd ",
+   "3d ",
+   "photo",
+   "sexy",
+   "bikini",
+   "swim",
+   "lingerie",
+   "crop",
+   "goth",
+   "emo",
+   "bloody",
+   "blood",
+   "zombie",
+   "scar ",
+   "costume",
+   "cosplay",
+   "anime",
+   "naruto",
+   "pokemon",
+   "sonic",
+   "mario",
+   "disney",
+   "frozen",
+   "elsa",
+   "marvel",
+   "batman",
+   "spider",
+   "roblox",
+   "bacon",
+   "adopt",
+   "girlfriend",
+   "boyfriend",
+   "gun",
+   "knife",
+   "sword",
+   "logo",
+   "nike",
+   "adidas",
+   "gucci",
+   "supreme",
+   "red ",
+   "crimson",
+   "neon",
+   "rainbow",
+   "glow",
+   "sparkle",
+   "skull",
+   "horn",
+   "devil",
+   "demon"
+  ],
+  "exclude": []
+ },
+ "lastfloorStore": {
+  "_doc": "THE LAST FLOOR CAST: FREE Creator Store character models (toolbox search; price 0 checked on the store page) whose classic Shirt / Pants templates and head accessories join the cast pools. roblox-fetch.js --storeDiscover lastfloorStore --store (the ported store6 importer: scripts stripped and counted, never copied; gate no_scripts_imported) -> <cache>/store/*.json + items/.",
+  "keywords": [
+   "npc",
+   "villager npc",
+   "farmer npc",
+   "girl npc",
+   "boy npc",
+   "kid npc",
+   "mom npc",
+   "dad npc",
+   "shopkeeper npc",
+   "rich npc",
+   "r6 npc",
+   "townsperson npc"
+  ],
+  "perKeyword": 4,
+  "max": 36,
+  "reject": [
+   "roblox",
+   "zombie",
+   "blood",
+   "gun",
+   "sword",
+   "knife",
+   "monster",
+   "killer",
+   "scary",
+   "horror",
+   "noob",
+   "guest",
+   "builderman"
+  ],
+  "exclude": []
  }
 }
