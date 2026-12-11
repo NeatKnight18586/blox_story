@@ -186,3 +186,9 @@ After the hook: store6 port decision + C-NEW (Opus), then the approved NEW KITs,
 - FIX (opt-in, row-3 page only): haze `lastfloor3k2` (low layer 2e-4, rho0 1.2e-4, d0 4000: T .94 at 45° down, horizon T .13) + ground `green4` (parts/groundgreen.js: the CC0 map as detail, green palettes, finer macro). lastfloor3 untouched (no such bug in the row-1 view; R1a match 0).
 - Ghosts: a negative silhouette (gaps between stems buried in the White deck, seen through Gold's gap); fixed by the local collar FILL on White + Rain (shot data `fill`).
 - Row 3: R3a F 24.0, R3b F 25.2 (haze off 32.0, kept .79), R3c F 22.2; all gates PASS. Pick R3b. Visible defects: the gap meadow is one flat lawn-bright green with a fine repeating texture (reads as turf, not fields far below); pale-blue far patches read as lakes; a hard meadow/forest edge; rows 1–2 keep the old (khaki) meadow, so the ground colour changes between row 1 and row 3.
+
+## HOOK APPROVED (Mark, 2026-12-11)
+- THE HOOK IS APPROVED: rows 1–3 = **R1a, R2b, R3b** (HOOK PREVIS 4, run 48686609380). Row 3 uses lastfloor3k2 + green4.
+- Deferred to the animatic stage (owner-visible later, not now): ONE ground palette across the whole episode (row 1 still shows the old khaki meadow), meadow variety in the row-3 gap, the meadow/forest hard edge.
+- NEXT: CAST (Creator Store avatar items, picked on a sheet, 3 looks each) → needs the store6 port (files only, per §3.2; NOT cast/hero.json, engine/episode.js, engine/flight.js, engine/plancheck.js) + golden:check on the farm. Then W-SETS (approved new kit), then S2 previs (rows 4–12).
+
