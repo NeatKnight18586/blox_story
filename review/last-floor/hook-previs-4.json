@@ -1,0 +1,2189 @@
+{
+ "plan": "stories/last-floor/hook-shots.json",
+ "fromLog": null,
+ "pages": [
+  {
+   "rows": [
+    1,
+    2
+   ],
+   "query": "",
+   "loadSeconds": 7.849,
+   "fixtureErrors": [],
+   "aerial": {
+    "preset": "lastfloor3",
+    "rho0": 0.0001,
+    "rho1": 1.3e-05,
+    "ymax": 2400,
+    "h": [
+     0,
+     1300
+    ],
+    "d0": 600,
+    "y0": 200,
+    "w": [
+     0,
+     1
+    ],
+    "lo": [
+     0.637,
+     0.69,
+     0.768
+    ],
+    "hi": [
+     0.398,
+     0.531,
+     0.762
+    ]
+   },
+   "farland": null,
+   "leaf1": null,
+   "hdri": {
+    "id": "kloofendal_43d_clear_puresky",
+    "sunU": 0.6,
+    "sunEl": 43.1,
+    "peak": 65248
+   }
+  },
+  {
+   "rows": [
+    3
+   ],
+   "query": "&haze=lastfloor3k2&land=1&cshadow=1&ground=green4",
+   "loadSeconds": 13.069,
+   "fixtureErrors": [],
+   "aerial": {
+    "preset": "lastfloor3k2",
+    "rho0": 0.00012,
+    "rho1": 1.3e-05,
+    "ymax": 2400,
+    "h": [
+     0,
+     1300
+    ],
+    "d0": 4000,
+    "y0": 200,
+    "w": [
+     0,
+     1
+    ],
+    "near": [
+     320,
+     1400
+    ],
+    "nearY": [
+     150,
+     350
+    ],
+    "low": [
+     0.0002,
+     100
+    ],
+    "lo": [
+     0.637,
+     0.69,
+     0.768
+    ],
+    "hi": [
+     0.398,
+     0.531,
+     0.762
+    ]
+   },
+   "farland": {
+    "r0": 1300,
+    "r1": 7200,
+    "tris": 242000,
+    "maps": true,
+    "trees": 73552,
+    "cards": 73552,
+    "kinds": {
+     "city_tree_fir": "cc0:fir_sapling",
+     "city_tree_pine": "cc0:pine_sapling_small"
+    }
+   },
+   "leaf1": null,
+   "hdri": {
+    "id": "kloofendal_43d_clear_puresky",
+    "sunU": 0.6,
+    "sunEl": 43.1,
+    "peak": 65248
+   }
+  }
+ ],
+ "errors": [],
+ "variants": {
+  "R1a": {
+   "row": 1,
+   "type": "DRONE_WIDE",
+   "size": "W",
+   "move": {
+    "kind": "static"
+   },
+   "note": "= HOOK-WORLD-3 R1a exactly (owner-approved row-1 base; MATCH gate vs its farm tile)",
+   "u": 0.54,
+   "gate": {
+    "vis": {
+     "coverage": 0.621,
+     "unoccluded": 0.942,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": 2.46,
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "kit": {
+     "pass": true
+    },
+    "hero": {
+     "screenH": 0.206,
+     "min": 0.167,
+     "unoccluded": 1,
+     "headInFrame": true,
+     "pass": true
+    },
+    "lens": {
+     "camY": 2.4,
+     "min": 2,
+     "pass": true
+    },
+    "top": {
+     "touchPx": 140,
+     "tipY": 1.5,
+     "topDeckY": 1.41,
+     "decksInFrame": [
+      "mist",
+      "rain",
+      "white"
+     ],
+     "pass": true
+    },
+    "haze": {
+     "bottomOn": 0.0683,
+     "bottomOff": 0.0727,
+     "topOn": 0.0327,
+     "topOff": 0.1047,
+     "bottomRatio": 0.939,
+     "topRatio": 0.312,
+     "need": "bottom >= .85, top <= bottom - .10",
+     "measure": "RMS luma contrast per frame row inside each third of the visible stalk (mean over rows), so the haze ramp up the stalk is not counted as contrast",
+     "wholeThird": {
+      "bottomRatio": 0.926,
+      "topRatio": 0.71,
+      "note": "the HW2 measure (one RMS over the whole third), reported"
+     },
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "kit": {
+     "ok": true,
+     "why": null,
+     "slide": 0,
+     "fov": 60,
+     "pitch": 30,
+     "swing": 19.35,
+     "standOff": 16.85,
+     "anchorH": 0.26,
+     "anchorErr": 0
+    },
+    "heroGapToFlare": 233,
+    "rMax": 420,
+    "heroR": 403.9,
+    "stalkR": 170.9,
+    "camR": 420,
+    "camY": 2.4,
+    "heroFaceTurn": 62.9,
+    "heroFaceTurnSolved": 62.9,
+    "town": {
+     "at": [
+      -134.39856850313674,
+      -302.3632954585554
+     ],
+     "yaw": -2.7233272254263086,
+     "k": 1,
+     "d": 330.88750000000005,
+     "depthHalf": 146,
+     "widthHalf": 158.5,
+     "side": 115,
+     "clear": 184.9
+    },
+    "townInFrame": {
+     "coverage": 0,
+     "unoccluded": 0,
+     "screenH": 0.088,
+     "maxH": 0.15,
+     "pass": false
+    },
+    "haze": 1,
+    "stalkBottomW": 0.967,
+    "stalkTopW": 0.528,
+    "move": {
+     "kind": "static",
+     "u": 0.54
+    }
+   },
+   "cam": [
+    420,
+    2.4,
+    2.9
+   ],
+   "fov": 60,
+   "look": {
+    "luma": 0.485,
+    "rms_contrast": 0.154,
+    "tonal_range": 0.478,
+    "colourfulness": 20.894,
+    "saturation": 0.144,
+    "detail": 117.021,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   },
+   "strip": null,
+   "match": {
+    "against": "review/last-floor/hookworld3-tiles/R1a.png",
+    "maxDiff": 0,
+    "meanDiff": 0.0,
+    "over2": 0,
+    "max": 0,
+    "pass": true
+   },
+   "pass": true,
+   "fails": [],
+   "seconds": 72.493
+  },
+  "R2b": {
+   "row": 2,
+   "type": "CLOSE",
+   "size": "CU",
+   "move": {
+    "kind": "push",
+    "k": 0.06
+   },
+   "note": "3/4 OVER-THE-SHOULDER (70 deg round, el 16): his back three-quarter, both arms round the stem, the scared face looking back over the shoulder, a slow push in",
+   "u": 0.78,
+   "gate": {
+    "vis": {
+     "coverage": 0.258,
+     "unoccluded": 0.995,
+     "min": 0.25,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "kit": {
+     "pass": true
+    },
+    "placement": {
+     "want": "stem2-big",
+     "got": "stem2-big",
+     "missStuds": 0,
+     "pass": true,
+     "why": null
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "face": {
+     "offLensDeg": 21.1,
+     "coverage": 0.033,
+     "unoccluded": 0.774,
+     "unoccludedWithTorso": 0.71,
+     "pass": true,
+     "reference": 0.803,
+     "refSource": "stored (hook-shots.json faceGate.reference)",
+     "margin": 0.05,
+     "line": 0.753
+    },
+    "hero": {
+     "screenH": 0.806,
+     "min": 0.167,
+     "unoccluded": 0.995,
+     "headInFrame": true,
+     "pass": true
+    },
+    "lens": {
+     "camY": 8.82,
+     "pass": true
+    },
+    "groundBelow": {
+     "lowerThird": 0.147,
+     "frame": 0.082,
+     "pass": true,
+     "min": 0.05
+    },
+    "armBark": {
+     "leftArm": 0.081,
+     "rightArm": 0.132,
+     "leftLeg": 0.565,
+     "rightLeg": 0.299,
+     "armsMin": 0.081,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "kit": {
+     "ok": true,
+     "why": null,
+     "slide": 0,
+     "fov": 33.8,
+     "yaw": 140.2,
+     "el": 16,
+     "tried": 1,
+     "lensFromNormal": 70,
+     "lensFromHisFacing": -95
+    },
+    "insert": {
+     "want": "stem2-big",
+     "got": "stem2-big",
+     "missStuds": 0,
+     "pass": true,
+     "why": null,
+     "stem": "stem2-big",
+     "point": [
+      160.5,
+      2.6,
+      0
+     ],
+     "normal": [
+      0.941,
+      0,
+      0.3384
+     ],
+     "piece": "leaf-insert (stalk leaf geometry + material, rooted on stem2-big)",
+     "xStuds": 1.25,
+     "feetY": 2.72,
+     "aboveGround": 2.68,
+     "chestToBark": 0.81
+    },
+    "limbs": {
+     "leftArm": 0.081,
+     "rightArm": 0.132,
+     "leftLeg": 0.565,
+     "rightLeg": 0.299,
+     "armsMin": 0.081,
+     "pass": true
+    },
+    "pose": "hug3 (hook-shots.json row 2 hug: both arms forward round the stem) + head turn -75\u00b0",
+    "face": "scared",
+    "move": {
+     "kind": "push",
+     "k": 0.06,
+     "u": 0.78
+    }
+   },
+   "cam": [
+    169.7,
+    8.8,
+    -9.5
+   ],
+   "fov": 33.8,
+   "look": {
+    "luma": 0.39,
+    "rms_contrast": 0.153,
+    "tonal_range": 0.455,
+    "colourfulness": 25.771,
+    "saturation": 0.144,
+    "detail": 392.737,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   },
+   "strip": [
+    {
+     "u": 0,
+     "file": "art/R2b_m0.png",
+     "gate": {
+      "clear": {
+       "min": ">4",
+       "pass": true
+      },
+      "kcloud": {
+       "clear": 6,
+       "pass": true
+      },
+      "head": {
+       "inFrame": true,
+       "pass": true
+      },
+      "white": {
+       "share": 0,
+       "max": 0.3,
+       "pass": true
+      },
+      "pass": true
+     },
+     "fails": [],
+     "look": {
+      "luma": 0.391,
+      "rms_contrast": 0.152,
+      "tonal_range": 0.451,
+      "colourfulness": 25.857,
+      "saturation": 0.144,
+      "detail": 386.358,
+      "v1": {
+       "luma": true,
+       "rms_contrast": false,
+       "colourfulness": false
+      },
+      "v1pass": false,
+      "v1mode": "guide"
+     },
+     "cam": [
+      170.1,
+      9,
+      -10
+     ],
+     "fov": 32,
+     "dotPass": true
+    },
+    {
+     "u": 0.5,
+     "file": "art/R2b_m1.png",
+     "gate": {
+      "clear": {
+       "min": ">4",
+       "pass": true
+      },
+      "kcloud": {
+       "clear": 6,
+       "pass": true
+      },
+      "head": {
+       "inFrame": true,
+       "pass": true
+      },
+      "white": {
+       "share": 0,
+       "max": 0.3,
+       "pass": true
+      },
+      "pass": true
+     },
+     "fails": [],
+     "look": {
+      "luma": 0.391,
+      "rms_contrast": 0.152,
+      "tonal_range": 0.455,
+      "colourfulness": 25.81,
+      "saturation": 0.144,
+      "detail": 390.376,
+      "v1": {
+       "luma": true,
+       "rms_contrast": false,
+       "colourfulness": false
+      },
+      "v1pass": false,
+      "v1mode": "guide"
+     },
+     "cam": [
+      169.9,
+      8.9,
+      -9.7
+     ],
+     "fov": 33,
+     "dotPass": true
+    },
+    {
+     "u": 1,
+     "file": "art/R2b_m2.png",
+     "gate": {
+      "clear": {
+       "min": ">4",
+       "pass": true
+      },
+      "kcloud": {
+       "clear": 6,
+       "pass": true
+      },
+      "head": {
+       "inFrame": true,
+       "pass": true
+      },
+      "white": {
+       "share": 0,
+       "max": 0.3,
+       "pass": true
+      },
+      "pass": true
+     },
+     "fails": [],
+     "look": {
+      "luma": 0.39,
+      "rms_contrast": 0.153,
+      "tonal_range": 0.455,
+      "colourfulness": 25.761,
+      "saturation": 0.145,
+      "detail": 396.979,
+      "v1": {
+       "luma": true,
+       "rms_contrast": false,
+       "colourfulness": false
+      },
+      "v1pass": false,
+      "v1mode": "guide"
+     },
+     "cam": [
+      169.6,
+      8.8,
+      -9.4
+     ],
+     "fov": 34,
+     "dotPass": true
+    }
+   ],
+   "match": {
+    "against": "review/last-floor/hookprevis3-tiles/R2b.png",
+    "maxDiff": 0,
+    "meanDiff": 0.0,
+    "over2": 0,
+    "max": 0,
+    "pass": true
+   },
+   "pass": true,
+   "fails": [],
+   "seconds": 28.679
+  },
+  "R3a": {
+   "row": 3,
+   "type": "DRONE_WIDE",
+   "size": "W",
+   "move": {
+    "kind": "drift",
+    "studs": 30,
+    "dir": 1
+   },
+   "note": "R3b turned toward W1's side (yaw -40, the kit's first clear one of -40/-36/-44/-32), the same height + gap (cone 45) + fill, a slow drift (30 studs)",
+   "u": 0.78,
+   "gate": {
+    "vis": {
+     "coverage": 0.17,
+     "unoccluded": 0.975,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "kit": {
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "townTiny": {
+     "coverage": 0,
+     "screenH": -0.295,
+     "out": true,
+     "maxH": 0.06,
+     "pass": true
+    },
+    "gap": {
+     "decks": 4,
+     "pass": true,
+     "reintegrateSeconds": {
+      "gold": 0.3,
+      "white": 0.4,
+      "rain": 0.4,
+      "mist": 0.3
+     }
+    },
+    "cloudShadow": {
+     "groundShare": 0.654,
+     "shadowShare": 0.047,
+     "ofGround": 0.072,
+     "min": 0.01,
+     "pass": true
+    },
+    "nearStalk": {
+     "R": 450,
+     "share": 0.117,
+     "rmsOn": 0.0322,
+     "rmsOff": 0.0299,
+     "ratio": 1.077,
+     "wholeRatio": 1.04,
+     "need": ">= .85",
+     "pass": true
+    },
+    "drop": {
+     "groundShare": 0.654,
+     "throughGaps": 0.391,
+     "lensAboveGround": 1037.4,
+     "min": 0.05,
+     "pass": true
+    },
+    "groundColour": {
+     "pixels": 7375,
+     "F": 24,
+     "meanRG": -32.1,
+     "meanYB": 35.7,
+     "meanG": 147,
+     "allClearGround": 22541,
+     "region": "through the gap (rays inside the top hole's open core)",
+     "hazeOffF": 30.3,
+     "kept": 0.79,
+     "min": 20,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "kit": {
+     "ok": true,
+     "picked": true,
+     "lookAz": -16,
+     "townAz": -156,
+     "yawFromAway": -40,
+     "standOffWidths": 3.5,
+     "pitch": -28,
+     "fov": 62,
+     "sx": -1.3,
+     "tried": 1,
+     "check": {
+      "ok": true,
+      "kitOk": true,
+      "kcloudMin": 6,
+      "worst": null
+     }
+    },
+    "at": {
+     "deck": "gold",
+     "side": "over",
+     "by": 90
+    },
+    "camY": 1037.4,
+    "camR": 378.6,
+    "stemR": 46.7,
+    "town": {
+     "at": [
+      -134.39856850313674,
+      -302.3632954585554
+     ],
+     "yaw": -2.7233272254263086,
+     "k": 1,
+     "d": 330.88750000000005,
+     "depthHalf": 146,
+     "widthHalf": 158.5,
+     "side": 115,
+     "clear": 184.9
+    },
+    "townDist": 102.5,
+    "decks": {
+     "mist": [
+      209,
+      316
+     ],
+     "rain": [
+      429,
+      524
+     ],
+     "white": [
+      647,
+      736
+     ],
+     "gold": [
+      864,
+      947
+     ],
+     "last": [
+      1082,
+      1159
+     ]
+    },
+    "move": {
+     "kind": "drift",
+     "studs": 30,
+     "dir": 1,
+     "u": 0.78
+    },
+    "gaps": [
+     {
+      "deck": "gold",
+      "c": [
+       -107.2,
+       -248.8
+      ],
+      "r": 145.3,
+      "cone": 190.5,
+      "clamped": true,
+      "world": [
+       -107,
+       906,
+       -249
+      ],
+      "rayLen": 191,
+      "axisDist": 271,
+      "collarR": 78,
+      "clearOfCollar": true
+     },
+     {
+      "deck": "white",
+      "c": [
+       -224.1,
+       -56.7
+      ],
+      "r": 95.8,
+      "cone": 501.5,
+      "clamped": true,
+      "world": [
+       -224,
+       691,
+       -57
+      ],
+      "rayLen": 501,
+      "axisDist": 231,
+      "collarR": 97,
+      "clearOfCollar": true
+     },
+     {
+      "deck": "rain",
+      "c": [
+       -341,
+       135.4
+      ],
+      "r": 190.6,
+      "cone": 812.4,
+      "clamped": true,
+      "world": [
+       -341,
+       476,
+       135
+      ],
+      "rayLen": 812,
+      "axisDist": 367,
+      "collarR": 112,
+      "clearOfCollar": true
+     },
+     {
+      "deck": "mist",
+      "c": [
+       -457.2,
+       326.4
+      ],
+      "r": 334.9,
+      "cone": 1121.7,
+      "clamped": true,
+      "world": [
+       -457,
+       263,
+       326
+      ],
+      "rayLen": 1122,
+      "axisDist": 562,
+      "collarR": 124,
+      "clearOfCollar": true
+     }
+    ],
+    "gapSpec": {
+     "aim": [
+      0.6,
+      -0.5
+     ],
+     "cone": 45,
+     "decks": [
+      "gold",
+      "white",
+      "rain",
+      "mist"
+     ],
+     "soft": 0.45,
+     "rim": 0.25
+    },
+    "fills": [
+     {
+      "deck": "white",
+      "c": [
+       -36.1,
+       -106.9
+      ],
+      "r": 303.1,
+      "k": 1.8,
+      "world": [
+       -36,
+       691,
+       -107
+      ],
+      "rayLen": 433
+     },
+     {
+      "deck": "rain",
+      "c": [
+       -36.4,
+       54
+      ],
+      "r": 491,
+      "k": 1.8,
+      "world": [
+       -36,
+       476,
+       54
+      ],
+      "rayLen": 701
+     }
+    ],
+    "fillSpec": {
+     "aim": [
+      -0.55,
+      -0.82
+     ],
+     "cone": 35,
+     "decks": [
+      "white",
+      "rain"
+     ],
+     "soft": 0.4,
+     "k": 1.8
+    }
+   },
+   "cam": [
+    -60.8,
+    1037.4,
+    -373.7
+   ],
+   "fov": 62,
+   "look": {
+    "luma": 0.528,
+    "rms_contrast": 0.152,
+    "tonal_range": 0.486,
+    "colourfulness": 17.53,
+    "saturation": 0.122,
+    "detail": 587.578,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   },
+   "strip": [
+    {
+     "u": 0,
+     "file": "art/R3a_m0.png",
+     "gate": {
+      "clear": {
+       "min": ">4",
+       "pass": true
+      },
+      "kcloud": {
+       "clear": 6,
+       "pass": true
+      },
+      "white": {
+       "share": 0,
+       "max": 0.3,
+       "pass": true
+      },
+      "pass": true
+     },
+     "fails": [],
+     "look": {
+      "luma": 0.496,
+      "rms_contrast": 0.191,
+      "tonal_range": 0.631,
+      "colourfulness": 16.544,
+      "saturation": 0.142,
+      "detail": 501.857,
+      "v1": {
+       "luma": true,
+       "rms_contrast": true,
+       "colourfulness": false
+      },
+      "v1pass": false,
+      "v1mode": "guide"
+     },
+     "cam": [
+      -35.6,
+      1037.4,
+      -366.5
+     ],
+     "fov": 62,
+     "dotPass": true
+    },
+    {
+     "u": 0.5,
+     "file": "art/R3a_m1.png",
+     "gate": {
+      "clear": {
+       "min": ">4",
+       "pass": true
+      },
+      "kcloud": {
+       "clear": 6,
+       "pass": true
+      },
+      "white": {
+       "share": 0,
+       "max": 0.3,
+       "pass": true
+      },
+      "pass": true
+     },
+     "fails": [],
+     "look": {
+      "luma": 0.516,
+      "rms_contrast": 0.171,
+      "tonal_range": 0.631,
+      "colourfulness": 17.086,
+      "saturation": 0.131,
+      "detail": 550.289,
+      "v1": {
+       "luma": true,
+       "rms_contrast": true,
+       "colourfulness": false
+      },
+      "v1pass": false,
+      "v1mode": "guide"
+     },
+     "cam": [
+      -50,
+      1037.4,
+      -370.6
+     ],
+     "fov": 62,
+     "dotPass": true
+    },
+    {
+     "u": 1,
+     "file": "art/R3a_m2.png",
+     "gate": {
+      "clear": {
+       "min": ">4",
+       "pass": true
+      },
+      "kcloud": {
+       "clear": 6,
+       "pass": true
+      },
+      "white": {
+       "share": 0,
+       "max": 0.3,
+       "pass": true
+      },
+      "pass": true
+     },
+     "fails": [],
+     "look": {
+      "luma": 0.532,
+      "rms_contrast": 0.145,
+      "tonal_range": 0.4,
+      "colourfulness": 17.654,
+      "saturation": 0.119,
+      "detail": 582.732,
+      "v1": {
+       "luma": true,
+       "rms_contrast": false,
+       "colourfulness": false
+      },
+      "v1pass": false,
+      "v1mode": "guide"
+     },
+     "cam": [
+      -64.4,
+      1037.4,
+      -374.7
+     ],
+     "fov": 62,
+     "dotPass": true
+    }
+   ],
+   "match": null,
+   "pass": true,
+   "fails": [],
+   "seconds": 145.822
+  },
+  "R3b": {
+   "row": 3,
+   "type": "DRONE_WIDE",
+   "size": "W",
+   "move": {
+    "kind": "drift",
+    "studs": 30,
+    "dir": 1
+   },
+   "note": "R3b (PREVIS 3) exactly: yaw -50, 90 studs over the Gold deck, gap cone 45, + the ghost FILL on the Gold deck under the lens, a slow drift (30 studs)",
+   "u": 0.78,
+   "gate": {
+    "vis": {
+     "coverage": 0.161,
+     "unoccluded": 0.924,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "kit": {
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "townTiny": {
+     "coverage": 0,
+     "screenH": -0.204,
+     "out": true,
+     "maxH": 0.06,
+     "pass": true
+    },
+    "gap": {
+     "decks": 4,
+     "pass": true,
+     "reintegrateSeconds": {
+      "gold": 0.4,
+      "white": 0.5,
+      "rain": 0.5,
+      "mist": 0.4
+     }
+    },
+    "cloudShadow": {
+     "groundShare": 0.657,
+     "shadowShare": 0.081,
+     "ofGround": 0.124,
+     "min": 0.01,
+     "pass": true
+    },
+    "nearStalk": {
+     "R": 450,
+     "share": 0.088,
+     "rmsOn": 0.0312,
+     "rmsOff": 0.0287,
+     "ratio": 1.086,
+     "wholeRatio": 1.055,
+     "need": ">= .85",
+     "pass": true
+    },
+    "drop": {
+     "groundShare": 0.657,
+     "throughGaps": 0.392,
+     "lensAboveGround": 1037.4,
+     "min": 0.05,
+     "pass": true
+    },
+    "groundColour": {
+     "pixels": 7446,
+     "F": 25.2,
+     "meanRG": -32.1,
+     "meanYB": 35.1,
+     "meanG": 146.2,
+     "allClearGround": 22595,
+     "region": "through the gap (rays inside the top hole's open core)",
+     "hazeOffF": 32,
+     "kept": 0.79,
+     "min": 20,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "kit": {
+     "ok": true,
+     "picked": true,
+     "lookAz": -26,
+     "townAz": -156,
+     "yawFromAway": -50,
+     "standOffWidths": 3.5,
+     "pitch": -28,
+     "fov": 62,
+     "sx": -1.3,
+     "tried": 1,
+     "check": {
+      "ok": true,
+      "kitOk": true,
+      "kcloudMin": 6,
+      "worst": null
+     }
+    },
+    "at": {
+     "deck": "gold",
+     "side": "over",
+     "by": 90
+    },
+    "camY": 1037.4,
+    "camR": 386.6,
+    "stemR": 47.7,
+    "town": {
+     "at": [
+      -134.39856850313674,
+      -302.3632954585554
+     ],
+     "yaw": -2.7233272254263086,
+     "k": 1,
+     "d": 330.88750000000005,
+     "depthHalf": 146,
+     "widthHalf": 158.5,
+     "side": 115,
+     "clear": 184.9
+    },
+    "townDist": 163.1,
+    "decks": {
+     "mist": [
+      209,
+      316
+     ],
+     "rain": [
+      429,
+      524
+     ],
+     "white": [
+      647,
+      736
+     ],
+     "gold": [
+      864,
+      947
+     ],
+     "last": [
+      1082,
+      1159
+     ]
+    },
+    "move": {
+     "kind": "drift",
+     "studs": 30,
+     "dir": 1,
+     "u": 0.78
+    },
+    "gaps": [
+     {
+      "deck": "gold",
+      "c": [
+       -62.1,
+       -271.6
+      ],
+      "r": 151.5,
+      "cone": 190.5,
+      "clamped": true,
+      "world": [
+       -62,
+       906,
+       -272
+      ],
+      "rayLen": 191,
+      "axisDist": 279,
+      "collarR": 78,
+      "clearOfCollar": true
+     },
+     {
+      "deck": "white",
+      "c": [
+       -210.5,
+       -102.8
+      ],
+      "r": 98.3,
+      "cone": 501.5,
+      "clamped": true,
+      "world": [
+       -211,
+       691,
+       -103
+      ],
+      "rayLen": 501,
+      "axisDist": 234,
+      "collarR": 97,
+      "clearOfCollar": true
+     },
+     {
+      "deck": "rain",
+      "c": [
+       -359,
+       66.1
+      ],
+      "r": 189.1,
+      "cone": 812.4,
+      "clamped": true,
+      "world": [
+       -359,
+       476,
+       66
+      ],
+      "rayLen": 812,
+      "axisDist": 365,
+      "collarR": 112,
+      "clearOfCollar": true
+     },
+     {
+      "deck": "mist",
+      "c": [
+       -506.6,
+       234
+      ],
+      "r": 331.9,
+      "cone": 1121.7,
+      "clamped": true,
+      "world": [
+       -507,
+       263,
+       234
+      ],
+      "rayLen": 1122,
+      "axisDist": 558,
+      "collarR": 124,
+      "clearOfCollar": true
+     }
+    ],
+    "gapSpec": {
+     "aim": [
+      0.6,
+      -0.5
+     ],
+     "cone": 45,
+     "decks": [
+      "gold",
+      "white",
+      "rain",
+      "mist"
+     ],
+     "soft": 0.45,
+     "rim": 0.25
+    },
+    "fills": [
+     {
+      "deck": "white",
+      "c": [
+       -16.7,
+       -119.6
+      ],
+      "r": 303.1,
+      "k": 1.8,
+      "world": [
+       -17,
+       691,
+       -120
+      ],
+      "rayLen": 433
+     },
+     {
+      "deck": "rain",
+      "c": [
+       -44.9,
+       38.8
+      ],
+      "r": 491,
+      "k": 1.8,
+      "world": [
+       -45,
+       476,
+       39
+      ],
+      "rayLen": 701
+     }
+    ],
+    "fillSpec": {
+     "aim": [
+      -0.55,
+      -0.82
+     ],
+     "cone": 35,
+     "decks": [
+      "white",
+      "rain"
+     ],
+     "soft": 0.4,
+     "k": 1.8
+    }
+   },
+   "cam": [
+    5.3,
+    1037.4,
+    -386.6
+   ],
+   "fov": 62,
+   "look": {
+    "luma": 0.524,
+    "rms_contrast": 0.147,
+    "tonal_range": 0.569,
+    "colourfulness": 18.602,
+    "saturation": 0.133,
+    "detail": 474.332,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   },
+   "strip": [
+    {
+     "u": 0,
+     "file": "art/R3b_m0.png",
+     "gate": {
+      "clear": {
+       "min": ">4",
+       "pass": true
+      },
+      "kcloud": {
+       "clear": 6,
+       "pass": true
+      },
+      "white": {
+       "share": 0,
+       "max": 0.3,
+       "pass": true
+      },
+      "pass": true
+     },
+     "fails": [],
+     "look": {
+      "luma": 0.493,
+      "rms_contrast": 0.185,
+      "tonal_range": 0.616,
+      "colourfulness": 17.799,
+      "saturation": 0.148,
+      "detail": 413.134,
+      "v1": {
+       "luma": true,
+       "rms_contrast": true,
+       "colourfulness": false
+      },
+      "v1pass": false,
+      "v1mode": "guide"
+     },
+     "cam": [
+      28.9,
+      1037.4,
+      -375.1
+     ],
+     "fov": 62,
+     "dotPass": true
+    },
+    {
+     "u": 0.5,
+     "file": "art/R3b_m1.png",
+     "gate": {
+      "clear": {
+       "min": ">4",
+       "pass": true
+      },
+      "kcloud": {
+       "clear": 6,
+       "pass": true
+      },
+      "white": {
+       "share": 0,
+       "max": 0.3,
+       "pass": true
+      },
+      "pass": true
+     },
+     "fails": [],
+     "look": {
+      "luma": 0.511,
+      "rms_contrast": 0.166,
+      "tonal_range": 0.616,
+      "colourfulness": 18.21,
+      "saturation": 0.141,
+      "detail": 441.706,
+      "v1": {
+       "luma": true,
+       "rms_contrast": false,
+       "colourfulness": false
+      },
+      "v1pass": false,
+      "v1mode": "guide"
+     },
+     "cam": [
+      15.4,
+      1037.4,
+      -381.7
+     ],
+     "fov": 62,
+     "dotPass": true
+    },
+    {
+     "u": 1,
+     "file": "art/R3b_m2.png",
+     "gate": {
+      "clear": {
+       "min": ">4",
+       "pass": true
+      },
+      "kcloud": {
+       "clear": 6,
+       "pass": true
+      },
+      "white": {
+       "share": 0,
+       "max": 0.3,
+       "pass": true
+      },
+      "pass": true
+     },
+     "fails": [],
+     "look": {
+      "luma": 0.528,
+      "rms_contrast": 0.141,
+      "tonal_range": 0.376,
+      "colourfulness": 18.73,
+      "saturation": 0.13,
+      "detail": 483.001,
+      "v1": {
+       "luma": true,
+       "rms_contrast": false,
+       "colourfulness": false
+      },
+      "v1pass": false,
+      "v1mode": "guide"
+     },
+     "cam": [
+      2,
+      1037.4,
+      -388.2
+     ],
+     "fov": 62,
+     "dotPass": true
+    }
+   ],
+   "match": null,
+   "pass": true,
+   "fails": [],
+   "seconds": 142.094
+  },
+  "R3c": {
+   "row": 3,
+   "type": "DRONE_WIDE",
+   "size": "W",
+   "move": {
+    "kind": "rise",
+    "studs": 25
+   },
+   "note": "R3b 20 studs higher (110 over the Gold deck: at 120-130 the stem tangle leaves no stem surface at these azimuths, measured in dev) and turned slightly (yaw -54/-50/-46, the kit's first clear one), gap cone 45 + fill, a slow rise (25 studs)",
+   "u": 0.78,
+   "gate": {
+    "vis": {
+     "coverage": 0.218,
+     "unoccluded": 0.927,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "kit": {
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "townTiny": {
+     "coverage": 0,
+     "screenH": -0.201,
+     "out": true,
+     "maxH": 0.06,
+     "pass": true
+    },
+    "gap": {
+     "decks": 4,
+     "pass": true,
+     "reintegrateSeconds": {
+      "gold": 0.4,
+      "white": 0.5,
+      "rain": 0.5,
+      "mist": 0.3
+     }
+    },
+    "cloudShadow": {
+     "groundShare": 0.65,
+     "shadowShare": 0.083,
+     "ofGround": 0.127,
+     "min": 0.01,
+     "pass": true
+    },
+    "nearStalk": {
+     "R": 450,
+     "share": 0.147,
+     "rmsOn": 0.0442,
+     "rmsOff": 0.0426,
+     "ratio": 1.038,
+     "wholeRatio": 1.031,
+     "need": ">= .85",
+     "pass": true
+    },
+    "drop": {
+     "groundShare": 0.65,
+     "throughGaps": 0.4,
+     "lensAboveGround": 1079.3,
+     "min": 0.05,
+     "pass": true
+    },
+    "groundColour": {
+     "pixels": 5159,
+     "F": 22.2,
+     "meanRG": -33.2,
+     "meanYB": 37.7,
+     "meanG": 145.9,
+     "allClearGround": 23019,
+     "region": "through the gap (rays inside the top hole's open core)",
+     "hazeOffF": 27.9,
+     "kept": 0.8,
+     "min": 20,
+     "pass": true
+    },
+    "pass": true
+   },
+   "extra": {
+    "kit": {
+     "ok": true,
+     "picked": true,
+     "lookAz": -22,
+     "townAz": -156,
+     "yawFromAway": -46,
+     "standOffWidths": 3.5,
+     "pitch": -28,
+     "fov": 62,
+     "sx": -1.3,
+     "tried": 3,
+     "check": {
+      "ok": true,
+      "kitOk": true,
+      "kcloudMin": 6,
+      "worst": null
+     }
+    },
+    "at": {
+     "deck": "gold",
+     "side": "over",
+     "by": 110
+    },
+    "camY": 1079.3,
+    "camR": 348.9,
+    "stemR": 43.6,
+    "town": {
+     "at": [
+      -134.39856850313674,
+      -302.3632954585554
+     ],
+     "yaw": -2.7233272254263086,
+     "k": 1,
+     "d": 330.88750000000005,
+     "depthHalf": 146,
+     "widthHalf": 158.5,
+     "side": 115,
+     "clear": 184.9
+    },
+    "townDist": 132.5,
+    "decks": {
+     "mist": [
+      209,
+      316
+     ],
+     "rain": [
+      429,
+      524
+     ],
+     "white": [
+      647,
+      736
+     ],
+     "gold": [
+      864,
+      947
+     ],
+     "last": [
+      1082,
+      1159
+     ]
+    },
+    "move": {
+     "kind": "rise",
+     "studs": 25,
+     "u": 0.78
+    },
+    "gaps": [
+     {
+      "deck": "gold",
+      "c": [
+       -106.5,
+       -222.6
+      ],
+      "r": 126,
+      "cone": 219.5,
+      "clamped": true,
+      "world": [
+       -106,
+       906,
+       -223
+      ],
+      "rayLen": 219,
+      "axisDist": 247,
+      "collarR": 78,
+      "clearOfCollar": true
+     },
+     {
+      "deck": "white",
+      "c": [
+       -242.8,
+       -43.8
+      ],
+      "r": 108.3,
+      "cone": 530.4,
+      "clamped": true,
+      "world": [
+       -243,
+       691,
+       -44
+      ],
+      "rayLen": 530,
+      "axisDist": 247,
+      "collarR": 97,
+      "clearOfCollar": true
+     },
+     {
+      "deck": "rain",
+      "c": [
+       -379.1,
+       135
+      ],
+      "r": 219.1,
+      "cone": 841.4,
+      "clamped": true,
+      "world": [
+       -379,
+       476,
+       135
+      ],
+      "rayLen": 841,
+      "axisDist": 402,
+      "collarR": 112,
+      "clearOfCollar": true
+     },
+     {
+      "deck": "mist",
+      "c": [
+       -514.7,
+       312.8
+      ],
+      "r": 367.3,
+      "cone": 1150.6,
+      "clamped": true,
+      "world": [
+       -515,
+       263,
+       313
+      ],
+      "rayLen": 1151,
+      "axisDist": 602,
+      "collarR": 124,
+      "clearOfCollar": true
+     }
+    ],
+    "gapSpec": {
+     "aim": [
+      0.6,
+      -0.5
+     ],
+     "cone": 45,
+     "decks": [
+      "gold",
+      "white",
+      "rain",
+      "mist"
+     ],
+     "soft": 0.45,
+     "rim": 0.25
+    },
+    "fills": [
+     {
+      "deck": "white",
+      "c": [
+       -39.5,
+       -75.9
+      ],
+      "r": 320.6,
+      "k": 1.8,
+      "world": [
+       -39,
+       691,
+       -76
+      ],
+      "rayLen": 458
+     },
+     {
+      "deck": "rain",
+      "c": [
+       -56.6,
+       84.2
+      ],
+      "r": 508.5,
+      "k": 1.8,
+      "world": [
+       -57,
+       476,
+       84
+      ],
+      "rayLen": 726
+     }
+    ],
+    "fillSpec": {
+     "aim": [
+      -0.55,
+      -0.82
+     ],
+     "cone": 35,
+     "decks": [
+      "white",
+      "rain"
+     ],
+     "soft": 0.4,
+     "k": 1.8
+    }
+   },
+   "cam": [
+    -10.3,
+    1079.3,
+    -348.8
+   ],
+   "fov": 62,
+   "look": {
+    "luma": 0.489,
+    "rms_contrast": 0.171,
+    "tonal_range": 0.608,
+    "colourfulness": 19.572,
+    "saturation": 0.152,
+    "detail": 542.656,
+    "v1": {
+     "luma": true,
+     "rms_contrast": true,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   },
+   "strip": [
+    {
+     "u": 0,
+     "file": "art/R3c_m0.png",
+     "gate": {
+      "clear": {
+       "min": ">4",
+       "pass": true
+      },
+      "kcloud": {
+       "clear": 6,
+       "pass": true
+      },
+      "white": {
+       "share": 0,
+       "max": 0.3,
+       "pass": true
+      },
+      "pass": true
+     },
+     "fails": [],
+     "look": {
+      "luma": 0.502,
+      "rms_contrast": 0.177,
+      "tonal_range": 0.62,
+      "colourfulness": 17.045,
+      "saturation": 0.139,
+      "detail": 515.548,
+      "v1": {
+       "luma": true,
+       "rms_contrast": true,
+       "colourfulness": false
+      },
+      "v1pass": false,
+      "v1mode": "guide"
+     },
+     "cam": [
+      -10.3,
+      1057.4,
+      -348.8
+     ],
+     "fov": 62,
+     "dotPass": true
+    },
+    {
+     "u": 0.5,
+     "file": "art/R3c_m1.png",
+     "gate": {
+      "clear": {
+       "min": ">4",
+       "pass": true
+      },
+      "kcloud": {
+       "clear": 6,
+       "pass": true
+      },
+      "white": {
+       "share": 0,
+       "max": 0.3,
+       "pass": true
+      },
+      "pass": true
+     },
+     "fails": [],
+     "look": {
+      "luma": 0.494,
+      "rms_contrast": 0.173,
+      "tonal_range": 0.612,
+      "colourfulness": 18.505,
+      "saturation": 0.147,
+      "detail": 536.385,
+      "v1": {
+       "luma": true,
+       "rms_contrast": true,
+       "colourfulness": false
+      },
+      "v1pass": false,
+      "v1mode": "guide"
+     },
+     "cam": [
+      -10.3,
+      1069.9,
+      -348.8
+     ],
+     "fov": 62,
+     "dotPass": true
+    },
+    {
+     "u": 1,
+     "file": "art/R3c_m2.png",
+     "gate": {
+      "clear": {
+       "min": ">4",
+       "pass": true
+      },
+      "kcloud": {
+       "clear": 6,
+       "pass": true
+      },
+      "white": {
+       "share": 0,
+       "max": 0.3,
+       "pass": true
+      },
+      "pass": true
+     },
+     "fails": [],
+     "look": {
+      "luma": 0.487,
+      "rms_contrast": 0.17,
+      "tonal_range": 0.608,
+      "colourfulness": 19.915,
+      "saturation": 0.154,
+      "detail": 543.839,
+      "v1": {
+       "luma": true,
+       "rms_contrast": true,
+       "colourfulness": false
+      },
+      "v1pass": false,
+      "v1mode": "guide"
+     },
+     "cam": [
+      -10.3,
+      1082.4,
+      -348.8
+     ],
+     "fov": 62,
+     "dotPass": true
+    }
+   ],
+   "match": null,
+   "pass": true,
+   "fails": [],
+   "seconds": 180.231
+  }
+ },
+ "rows": [
+  {
+   "row": 1,
+   "type": "DRONE_WIDE",
+   "size": "W",
+   "sync": "climb",
+   "vo": [
+    0.0,
+    3.3
+   ],
+   "passing": [
+    "R1a"
+   ],
+   "pass": true,
+   "why": []
+  },
+  {
+   "row": 2,
+   "type": "CLOSE",
+   "size": "CU",
+   "sync": "first leaf",
+   "vo": [
+    3.6,
+    6.0
+   ],
+   "passing": [
+    "R2b"
+   ],
+   "pass": true,
+   "why": []
+  },
+  {
+   "row": 3,
+   "type": "DRONE_WIDE",
+   "size": "W",
+   "sync": "five clouds",
+   "vo": [
+    6.3,
+    8.4
+   ],
+   "passing": [
+    "R3a",
+    "R3b",
+    "R3c"
+   ],
+   "pass": true,
+   "why": []
+  }
+ ],
+ "faceRef": {
+  "id": "FREF",
+  "file": "art/FREF.png",
+  "gate": {
+   "vis": {
+    "coverage": 0.528,
+    "unoccluded": 1,
+    "min": 0.25,
+    "pass": true
+   },
+   "clear": {
+    "min": ">4",
+    "pass": true
+   },
+   "kcloud": {
+    "clear": 6,
+    "pass": true
+   },
+   "kit": {
+    "pass": true
+   },
+   "white": {
+    "share": 0,
+    "max": 0.3,
+    "pass": true
+   },
+   "faceRef": {
+    "offLensDeg": 3,
+    "coverage": 0.141,
+    "unoccluded": 0.803,
+    "unoccludedWithTorso": 0.777,
+    "pass": true,
+    "spread": {
+     "nudges": [
+      {
+       "dYaw": 6,
+       "dEl": 0,
+       "unoccluded": 0.81
+      },
+      {
+       "dYaw": -6,
+       "dEl": 0,
+       "unoccluded": 0.803
+      },
+      {
+       "dYaw": 0,
+       "dEl": 6,
+       "unoccluded": 0.799
+      },
+      {
+       "dYaw": 0,
+       "dEl": -6,
+       "unoccluded": 0.813
+      }
+     ],
+     "min": 0.799,
+     "max": 0.813
+    },
+    "margin": 0.05,
+    "line": 0.753,
+    "stored": 0.803,
+    "drift": 0
+   },
+   "pass": true
+  },
+  "extra": {
+   "kit": {
+    "ok": true,
+    "why": null,
+    "fov": 30,
+    "camAz": 54,
+    "el": 0
+   },
+   "feet": [
+    198.14,
+    0,
+    13.54
+   ],
+   "face": "scared",
+   "cast": "cast/hero-beanie.json",
+   "light": "the one sun behind the lens (frontal)"
+  },
+  "cam": [
+   204.2,
+   4.9,
+   17.9
+  ],
+  "fov": 30,
+  "look": {
+   "luma": 0.417,
+   "rms_contrast": 0.16,
+   "tonal_range": 0.529,
+   "colourfulness": 48.97,
+   "saturation": 0.269,
+   "detail": 598.366,
+   "v1": {
+    "luma": true,
+    "rms_contrast": false,
+    "colourfulness": true
+   },
+   "v1pass": false,
+   "v1mode": "guide"
+  },
+  "reference": 0.803,
+  "live": 0.803,
+  "margin": 0.05,
+  "line": 0.753,
+  "spread": {
+   "nudges": [
+    {
+     "dYaw": 6,
+     "dEl": 0,
+     "unoccluded": 0.81
+    },
+    {
+     "dYaw": -6,
+     "dEl": 0,
+     "unoccluded": 0.803
+    },
+    {
+     "dYaw": 0,
+     "dEl": 6,
+     "unoccluded": 0.799
+    },
+    {
+     "dYaw": 0,
+     "dEl": -6,
+     "unoccluded": 0.813
+    }
+   ],
+   "min": 0.799,
+   "max": 0.813
+  },
+  "stored": {
+   "unoccluded": 0.803,
+   "unoccludedWithTorso": 0.777,
+   "offLensDeg": 3,
+   "coverage": 0.141,
+   "spread": [
+    0.799,
+    0.813
+   ],
+   "run": "48617915370 (HOOK PREVIS 3 farm, tile FREF)",
+   "line": 0.753
+  },
+  "pass": true,
+  "fails": []
+ },
+ "ok": true,
+ "run": "48686609380",
+ "shards": [
+  {
+   "raw": "art/raw-r12.json"
+  },
+  {
+   "raw": "art/raw-r3.json"
+  }
+ ],
+ "ab": [
+  {
+   "tag": "H0G0",
+   "file": "review/last-floor/colourlab-tiles/R3b@H0G0.png",
+   "F": 6.4,
+   "hazeOffF": 19.1,
+   "kept": 0.34,
+   "note": "BEFORE: lastfloor3h + the ground as it was (PREVIS 3 R3b + the fill)"
+  },
+  {
+   "tag": "H1G0",
+   "file": "review/last-floor/colourlab-tiles/R3b@H1G0.png",
+   "F": 9.3,
+   "hazeOffF": 17.1,
+   "kept": 0.54,
+   "note": "haze fix 3k only"
+  },
+  {
+   "tag": "H0G1",
+   "file": "review/last-floor/colourlab-tiles/R3b@H0G1.png",
+   "F": 14.5,
+   "hazeOffF": 26.4,
+   "kept": 0.55,
+   "note": "ground G1 only (green palette, the map as detail)"
+  },
+  {
+   "tag": "H2G1",
+   "file": "review/last-floor/colourlab-tiles/R3b@H2G1.png",
+   "F": 19.1,
+   "hazeOffF": 24.3,
+   "kept": 0.79,
+   "note": "3k2 + G1"
+  },
+  {
+   "tag": "final:R3b",
+   "file": "art/R3b.png",
+   "F": null,
+   "hazeOffF": null,
+   "kept": null,
+   "note": null
+  }
+ ]
+}
