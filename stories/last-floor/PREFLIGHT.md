@@ -198,3 +198,9 @@ After the hook: store6 port decision + C-NEW (Opus), then the approved NEW KITs,
 - LOOK-DEV FAILED, chain stopped: the picker crashed (`python3 -I` hid numpy) -> no cast/lastfloor.json -> the cast shard failed (strict, no stand-in). Fixed in assets.yml, not re-run.
 - Catalog facts: no free classic shirts at all (shirts must come from free Creator Store NPC models: 36 digested); 119 / 188 free accessories unreadable ("mesh missing", likely Draco-compressed v7 meshes; the blockrig reader needs a Draco decoder), incl. all 11 free scarves -> the gold-scarf slots (Crest, Gold kid) cannot be filled by free readable items today.
 - Decision for Mark: (a) re-run as is (scarf looks FAIL named), (b) approve a Draco decoder for v7 meshes (new dependency in the fetch tool), or (c) allow paid catalog scarves (licence note).
+
+## CAST DECISIONS (Mark, 2026-12-11)
+- store6 port ACCEPTED (golden:check PASS, run 48709898710; hook matches 0).
+- SCARVES = OUR OWN RECOLOURABLE TIER SCARF (option d): one scarf mesh (a small opt-in prop attached to the R6 torso/neck, shading under the shared look), recoloured per tier: Roots brown, Mist grey, Rain blue-grey, White, Gold. No text or logos. Crest, the Gold kid and every crowd kid use it (PICTURE_LOCK rows 5, 19, 23, 43…). It replaces catalog scarves for the whole episode.
+- DIAGNOSE (no new dependency): check ONE failing catalog accessory's mesh header/version and report whether the "compressed (Draco, v7) mesh" guess is right. Decide on a decoder later.
+
