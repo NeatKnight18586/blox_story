@@ -42,5 +42,6 @@
    99999
   ]
  },
- "fails": 0
+ "fails": 0,
+ "mode": "gate"
 }
