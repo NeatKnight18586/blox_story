@@ -8,7 +8,7 @@
 // Axes: items are in Roblox axes (+Y up, the character faces -Z); our actors face +Z, so every item is turned 180° about Y on load.
 
 export const ROBLOX_DIR = 'assets/roblox/';
-export const ROBLOX_ROLES = ['hair', 'accessory', 'prop'];
+export const ROBLOX_ROLES = ['hair', 'accessory', 'prop', 'clothing'];   // D17: 'clothing' = a classic Roblox shirt / pants template on a non-hero R6 (engine/cast5.js)
 
 // ---- pure --------------------------------------------------------------------------------------------------------------------------
 // FNV-1a over (seed, index): the crowd's hair pick never touches the layout RNG, so layouts stay identical with or without Roblox hair

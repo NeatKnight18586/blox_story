@@ -9,6 +9,9 @@
 //   --verify   : key route only, one hair + one prop + one animation (manifest `verify`), every kind it reaches reported
 //   --discover : public catalog / toolbox search for candidate hairs + props → <cache>/candidates.json (the farm; never committed)
 //   --candidates: also fetch + digest the discovered candidates (for the curation sheet)
+//   --catalog K: SEA-ROPE D17 catalog route (piratesFetch, ported for THE LAST FLOOR cast): keyword search of the public catalog with data/roblox.json section K → <cache>/K.json (numbered)
+//   --cast     : CAST-2 A, the hero parts (manifest `castHero`), each checked (asset_loaded)
+//   --store    : CAST-2 B, Creator Store character models (manifest `store`, scripts/v2/store-import.js; paced key route, 429 back-off)
 //   --ships    : SHIP-1b, only the manifest `ships` (the 3 fleet models) → <cache>/items/<id>.json
 //   --towns-discover : HOOK-WORLD (THE LAST FLOOR, W-TOWN): toolbox search for free town / village MODELS (manifest `townDiscover.keywords`), details
 //                (name, creator, free / public-domain flags), digest each UNTOUCHED (same digestModel as the ships) + numbers (size, parts, ground,
@@ -30,6 +33,8 @@ const MANIFEST = arg('--manifest', 'data/roblox.json'), CACHE = arg('--cache', '
 const KEY = process.env.ROBLOX_API_KEY || '';
 const zstd = (b, n) => { if (!zlib.zstdDecompressSync) throw new Error('this Node has no zstd (need ≥ 22.15)'); return new Uint8Array(zlib.zstdDecompressSync(b)); };
 
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
 // ---- download routes ------------------------------------------------------------------------------------------------------------
 const log = [];
 export function kindOf(b) {
@@ -38,10 +43,16 @@ export function kindOf(b) {
   if (b[0] === 0x89 && h.slice(1, 4) === 'PNG') return 'png'; if (b[0] === 0xff && b[1] === 0xd8) return 'jpg'; if (h.startsWith('CSGMDL') ) return 'csg'; return 'unknown';
 }
 const unzip = b => (b[0] === 0x1f && b[1] === 0x8b ? new Uint8Array(gunzipSync(b)) : b);
+// CAST-2 B (opt-in, --store): pace the key route (ms between calls) and retry a 429 with a back-off list; off (null) for every other mode
+let PACE = null, lastCall = 0;
 async function viaKey(id) {
   if (!KEY) return {ok: false, why: 'no key'};
   let r;
-  try { r = await fetch(`https://apis.roblox.com/asset-delivery-api/v1/assetId/${id}`, {headers: {'x-api-key': KEY, 'User-Agent': 'blox-story-farm'}}); } catch (e) { return {ok: false, why: 'network ' + e.code}; }
+  for (let k = 0; ; k++) {
+    if (PACE) { const wait = lastCall + PACE.ms - Date.now(); if (wait > 0) await sleep(wait); lastCall = Date.now(); }
+    try { r = await fetch(`https://apis.roblox.com/asset-delivery-api/v1/assetId/${id}`, {headers: {'x-api-key': KEY, 'User-Agent': 'blox-story-farm'}}); } catch (e) { return {ok: false, why: 'network ' + e.code}; }
+    if (!(PACE && r.status === 429 && k < PACE.retry429.length)) break;
+    log.push({id, why: '429 back-off', route: 'key', http: 429, waitMs: PACE.retry429[k]}); await sleep(PACE.retry429[k]); }
   const text = await r.text();
   if (!r.ok) return {ok: false, http: r.status, why: text.replace(/[\r\n]+/g, ' ').slice(0, 160)};
   let info; try { info = JSON.parse(text); } catch { return {ok: false, http: r.status, why: 'not JSON'}; }
@@ -96,6 +107,39 @@ async function texture(id, why) {
 }
 async function meshOf(id, why) { if (!id) return null; const b = await getAsset(id, {why}); if (!b || kindOf(b) !== 'mesh') return null; try { return parseMesh(b); } catch (e) { log.push({id, why, error: 'mesh: ' + e.message}); return null; } }
 
+// CAST-2 B: bake a set of parts (an accessory handle or a weapon's parts) in the frame `frame` (a body part's CFrame) → one item digest (key) holding every piece as a mesh
+// (SpecialMesh FileMesh / MeshPart / union / plain block, cylinder, ball), the concatenated positions (long axis) and the grip point. Scripts / effects never reach here (stripTree).
+function primMesh(shape, size) {   // a unit primitive in the part frame: box (1), ball (0), cylinder along x (2); pos / nrm / uv / idx
+  const pos = [], nrm = [], uv = [], idx = []; const push = (p, n, t) => { pos.push(...p); nrm.push(...n); uv.push(...t); return pos.length / 3 - 1; };
+  if (shape === 0 || shape === 2) { const S = 12, R = shape === 0 ? 6 : 1;
+    if (shape === 2) { for (let i = 0; i <= S; i++) { const a = i / S * Math.PI * 2, y = Math.cos(a) * .5, z = Math.sin(a) * .5; push([-.5 * size[0], y * size[1], z * size[2]], [0, y * 2, z * 2], [0, i / S]); push([.5 * size[0], y * size[1], z * size[2]], [0, y * 2, z * 2], [1, i / S]); }
+      for (let i = 0; i < S; i++) { const a = i * 2; idx.push(a, a + 1, a + 3, a, a + 3, a + 2); }
+      for (const sx of [-1, 1]) { const c = push([sx * .5 * size[0], 0, 0], [sx, 0, 0], [.5, .5]), b = pos.length / 3; for (let i = 0; i <= S; i++) { const a = i / S * Math.PI * 2; push([sx * .5 * size[0], Math.cos(a) * .5 * size[1], Math.sin(a) * .5 * size[2]], [sx, 0, 0], [.5, .5]); } for (let i = 0; i < S; i++) sx > 0 ? idx.push(c, b + i, b + i + 1) : idx.push(c, b + i + 1, b + i); }
+    } else { for (let i = 0; i <= R; i++) for (let j = 0; j <= S; j++) { const th = i / R * Math.PI, ph = j / S * Math.PI * 2, n = [Math.sin(th) * Math.cos(ph), Math.cos(th), Math.sin(th) * Math.sin(ph)]; push(n.map((v, k) => v * .5 * size[k]), n, [j / S, i / R]); }
+      for (let i = 0; i < R; i++) for (let j = 0; j < S; j++) { const a = i * (S + 1) + j, b = a + S + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); } }
+    return {pos, nrm, uv, idx}; }
+  const F = [[[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[-1, 0, 0], [0, 1, 0], [0, 0, -1]], [[0, 1, 0], [0, 0, 1], [1, 0, 0]], [[0, -1, 0], [0, 0, -1], [1, 0, 0]], [[0, 0, 1], [0, 1, 0], [-1, 0, 0]], [[0, 0, -1], [0, 1, 0], [1, 0, 0]]];
+  for (const [n, u, v] of F) { const b = pos.length / 3; for (const [su, sv] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) push([0, 1, 2].map(k => (n[k] + su * u[k] * -1 + sv * v[k]) * .5 * size[k]), n, [(su + 1) / 2, (sv + 1) / 2]); idx.push(b, b + 1, b + 2, b, b + 2, b + 3); }
+  return {pos, nrm, uv, idx};
+}
+const xform = (m, cf) => { const pos = [], nrm = []; for (let i = 0; i < m.pos.length; i += 3) { const q = apply(cf, [m.pos[i], m.pos[i + 1], m.pos[i + 2]]); pos.push(...q.map(r4)); const n = [0, 1, 2].map(r => cf.rot[r * 3] * m.nrm[i] + cf.rot[r * 3 + 1] * m.nrm[i + 1] + cf.rot[r * 3 + 2] * m.nrm[i + 2]); nrm.push(...n.map(r4)); } return {pos, nrm, uv: m.uv, idx: m.idx}; };
+export async function bakeParts(parts, frame, {key, name, why, grip = null}) {
+  const inv = cfInv(frame), meshes = []; let fileMeshes = 0, tris = 0, firstTex = null, firstColor = null, missing = [];
+  for (const x of parts) { const p = x.props, size = (p.size || p.Size).slice(), cf = cfMul(inv, p.CFrame), tr = p.Transparency ?? 0; if (tr >= .98) continue;
+    const special = x.children.find(c => c.className === 'SpecialMesh'), mp = x.className === 'MeshPart'; let g = null, tex = null;
+    if (mp || (special && special.props.MeshType === 5)) { const mid = assetId(mp ? (p.MeshId ?? p.MeshContent) : special.props.MeshId), m = mid ? await meshOf(mid, why) : null;
+      if (!m) { missing.push(mid); continue; }
+      g = mp ? bake(m, {fit: size, cf}) : bake(m, {scale: special.props.Scale ?? [1, 1, 1], offset: special.props.Offset ?? [0, 0, 0], cf});
+      const sa = x.children.find(c => c.className === 'SurfaceAppearance'); tex = await texture(sa ? assetId(sa.props.ColorMap) : assetId(mp ? (p.TextureID ?? p.TextureContent) : special.props.TextureId), why + ' texture'); }
+    else { const shape = x.className === 'Part' ? (p.shape ?? p.Shape ?? 1) : 1, sc = special?.props.Scale ?? [1, 1, 1]; g = xform(primMesh(+shape, size.map((s, k) => s * sc[k])), cf); }
+    const color = c3(p); firstTex ??= tex; firstColor ??= color; tris += g.idx.length / 3; if (mp || special?.props.MeshType === 5) fileMeshes++; meshes.push({name: p.Name ?? x.className, tex, color, ...g}); }
+  const ok = meshes.length > 0 && !missing.length, all = meshes.flatMap(m => m.pos), gp = grip ? apply(inv, grip.pos).map(r4) : null;
+  const B = all.length ? [0, 1, 2].map(k => { let lo = 1e9, hi = -1e9; for (let i = k; i < all.length; i += 3) { lo = Math.min(lo, all[i]); hi = Math.max(hi, all[i]); } return r4(hi - lo); }) : null;
+  const hexOf = c => '#' + c.map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
+  const item = {id: key, kind: 'accessory', name, ok, source: 'store', tris, mesh: meshes[0] ? {pos: meshes[0].pos, nrm: meshes[0].nrm, uv: meshes[0].uv, idx: meshes[0].idx} : null, tex: firstTex, color: firstTex ? [1, 1, 1] : firstColor, meshes};
+  return {ok, key, item, tris, fileMeshes, size: B, pos: all, grip: gp, colorHex: firstColor ? hexOf(firstColor) : null, why: missing.length ? 'mesh ' + missing.join(', ') + ' missing' : (meshes.length ? null : 'no visible part')};
+}
+export {getAsset as getAssetCached};
 // classic R6 head attachments (the Head part's frame; HairAttachment / HatAttachment at (0, .6, 0))
 export const R6_HEAD_ATT = {HairAttachment: [0, .6, 0], HatAttachment: [0, .6, 0], FaceFrontAttachment: [0, 0, -.6], FaceCenterAttachment: [0, 0, 0]};
 async function digestAccessory(id, roots, meta) {
@@ -161,6 +205,10 @@ async function digest0(id, meta) {
   const k = kindOf(b); if (k !== 'rbxm' && k !== 'rbxmx') return {id, ok: false, why: 'not a model (' + k + ')'};
   let roots; try { roots = parseRbxm(k === 'rbxmx' ? Buffer.from(b).toString('utf8') : b, {zstd}); } catch (e) { return {id, ok: false, why: e.message}; }
   if (findInstance(roots, x => x.className === 'KeyframeSequence')) { const a = digestKeyframes(roots); writeFileSync(join(CACHE, 'anims', `${id}.json`), JSON.stringify(a)); return {id, kind: 'animation', ok: true, length: a.length, parts: Object.keys(a.tracks)}; }
+  // SEA-ROPE (D17): classic clothing = a template image (585 x 559): Shirt.ShirtTemplate / Pants.PantsTemplate / ShirtGraphic.Graphic → tex/<imageId>.png (cache only, D6)
+  const cl = findInstance(roots, x => x.className === 'Shirt' || x.className === 'Pants' || x.className === 'ShirtGraphic');
+  if (cl) { const v = cl.props.ShirtTemplate ?? cl.props.PantsTemplate ?? cl.props.Graphic, ref = typeof v === 'string' ? v : (v?.Uri ?? v?.uri ?? ''), tid = assetId(ref), tex = tid ? await texture(tid, `${id} template`) : null;
+    return {id, kind: cl.className === 'Shirt' ? 'shirt' : cl.className === 'Pants' ? 'pants' : 'tshirt', name: meta.name, ok: !!tex, why: tex ? null : 'template image not downloadable (' + (ref || 'no template reference') + ')', tex}; }
   if (findInstance(roots, x => x.className === 'Accessory' || x.className === 'Hat')) return digestAccessory(id, roots, meta);
   return digestModel(id, roots, meta);
 }
@@ -173,7 +221,6 @@ function tseModel(id, meta) {
 }
 
 // ---- discovery (farm: public catalog + toolbox search, no key) ----------------------------------------------------------------------
-const sleep = ms => new Promise(r => setTimeout(r, ms));
 // public catalog / economy JSON, with a back-off on 429 (the economy API rate-limits at a few calls a second)
 async function getJson(url) { for (let k = 0; k < 5; k++) { try { const r = await fetch(url, {headers: {'User-Agent': 'blox-story-farm', Accept: 'application/json'}}); if (r.status === 429) { await sleep(1500 * 2 ** k); continue; } return {http: r.status, j: r.ok ? await r.json() : null}; } catch (e) { return {http: 0, err: e.code}; } } return {http: 429}; }
 async function details(id) { const r = await getJson(`https://economy.roblox.com/v2/assets/${id}/details`); return r.j ? {name: r.j.Name, creator: r.j.Creator?.Name, verified: !!r.j.Creator?.HasVerifiedBadge, type: r.j.AssetTypeId, desc: (r.j.Description ?? '').slice(0, 80)} : {http: r.http}; }
@@ -220,6 +267,41 @@ async function discoverTowns(M) {
     console.log('town', c.id, JSON.stringify(out.at(-1)).slice(0, 300));
   }
   return {tries, candidates: out};
+}
+
+// ---- SEA-ROPE pirate catalog (owner D17): public catalog keyword search → classic-looking items only (shirts, pants, simple head accessories) → fetched with the key + digested ----------
+const CAT_NAME = {8: 'hat', 41: 'hair-accessory', 42: 'face-accessory', 43: 'neck-accessory', 11: 'shirt', 12: 'pants'};
+async function piratesDiscover(M, P = M.pirates) {
+  const out = {tries: [], items: [], rejected: []}, seen = new Set(), bad = new RegExp(P.reject.map(r => r.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'i');
+  // CAST-4: pinned ids first (an owner pick, e.g. the locked sister); `locked` = ONLY the pins, no keyword search (the pick can never drift with the catalog order)
+  for (const q of P.pin ?? []) { seen.add(q.id); out.items.push({id: q.id, name: q.name ?? null, creator: null, cat: q.cat, kw: 'pinned', price: null, pinned: true}); }
+  for (const kw of P.locked ? [] : P.keywords) {
+    await sleep(3000);   // the catalog search rate-limits hard (429 on every 2nd keyword in the first farm run): pace it, then retry a 429 with a long back-off
+    let r = await getJson(`https://catalog.roblox.com/v1/search/items/details?Keyword=${encodeURIComponent(kw)}&Limit=30&SortType=0&IncludeNotForSale=true`);
+    for (let k = 0; k < 4 && (r.http === 429 || r.http >= 500); k++) { await sleep(20000 * (k + 1)); r = await getJson(`https://catalog.roblox.com/v1/search/items/details?Keyword=${encodeURIComponent(kw)}&Limit=30&SortType=0&IncludeNotForSale=true`); }
+    out.tries.push({kw, http: r.http, n: r.j?.data?.length ?? 0});
+    let kept = 0;
+    for (const d of r.j?.data ?? []) {
+      if (kept >= P.perKeyword) break; if (d.itemType && d.itemType !== 'Asset') continue; if (seen.has(d.id)) continue;
+      let type = d.assetType ?? null, creator = d.creatorName ?? null, name = d.name; if (type == null) { await sleep(350); const t = await details(d.id); type = t.type ?? null; creator ??= t.creator ?? null; name ??= t.name; }
+      if (!CAT_NAME[type]) { out.rejected.push({id: d.id, name, kw, why: 'type ' + type + ' (layered / unsupported)'}); continue; }
+      if (bad.test(name ?? '')) { out.rejected.push({id: d.id, name, kw, why: 'name says layered / realistic'}); continue; }
+      seen.add(d.id); kept++; out.items.push({id: d.id, name, creator, cat: CAT_NAME[type], kw, price: d.price ?? null}); }
+    await sleep(500); }
+  return out;
+}
+async function piratesFetch(M, report, key = 'pirates') {
+  const P = M[key], D = await piratesDiscover(M, P), rows = []; report[key] = {tries: D.tries, rejected: D.rejected, found: D.items.length};   // CAST-3: key 'sister' = the everyday-clothes catalog search for the little sister (same code path)
+  for (const w of D.items) { let d = existsSync(join(CACHE, 'items', `${w.id}.json`)) ? JSON.parse(readFileSync(join(CACHE, 'items', `${w.id}.json`), 'utf8')) : null;
+    if (!d) { d = await digest(w.id, {...w, kind: w.cat}); if (d.ok) writeFileSync(join(CACHE, 'items', `${w.id}.json`), JSON.stringify(d)); }
+    let ok = !!d.ok, why = d.why ?? null; const kind = d.kind === 'accessory' ? 'accessory' : d.kind;
+    if (ok && kind === 'accessory') { const m = d.mesh; if (d.tris > P.maxTris) { ok = false; why = `${d.tris} triangles > ${P.maxTris} (too detailed for the classic look)`; }
+      else if (m) { const xs = [0, 1, 2].map(k => { let lo = 1e9, hi = -1e9; for (let i = k; i < m.pos.length; i += 3) { lo = Math.min(lo, m.pos[i]); hi = Math.max(hi, m.pos[i]); } return hi - lo; }); if (Math.max(...xs) > 4.5) { ok = false; why = 'larger than 4.5 studs (not a head accessory)'; } } }
+    rows.push({id: w.id, name: d.name ?? w.name, creator: w.creator, cat: w.cat, kw: w.kw, kind, ok, why, tris: d.tris ?? null, attachment: d.attachment ?? null, tex: d.tex ? d.tex.id : null}); }
+  // numbers: the downloadable ones, in discovery order (keyword order, catalog order) — the owner swaps by number
+  let n = 0; for (const r of rows) if (r.ok) r.n = ++n;
+  writeFileSync(join(CACHE, key + '.json'), JSON.stringify({items: rows}, null, 1)); report[key].items = rows.map(({tex, ...r}) => r);
+  console.log(key, 'found', D.items.length, 'ok', n, 'tries', JSON.stringify(D.tries)); for (const r of rows.filter(r => !r.ok)) console.log('  not usable', r.cat, r.id, r.name ?? '', '-', r.why);
 }
 
 // ---- D11 FACE PACK (owner 2026-12-03): AltiWyre's Face Pack = the face set of everyone. Fetch the asset by key, list what it holds (face parts
@@ -282,6 +364,20 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (!d) { d = await digest(w.id, w); if (!d.ok && w.kind === 'prop') d = tseModel(w.id, w) ?? d; if (d.ok) writeFileSync(join(CACHE, 'items', `${w.id}.json`), JSON.stringify(d)); }
     report.items.push({id: w.id, kind: w.kind, name: d.name ?? w.name, creator: w.creator ?? d.creator ?? null, unionBoxes: d.unionBoxes ?? 0, ok: d.ok, why: d.why ?? null, tris: d.tris ?? null, source: d.source ?? null, candidate: !!w.candidate});
   }
+  if (flag('--catalog')) await piratesFetch(M, report, arg('--catalog'));   // THE LAST FLOOR cast: the ported catalog route with a manifest section by name
+  // CAST-2 A: the hero's parts, each one checked (asset_loaded): a missing id is listed by id, never replaced
+  if (flag('--cast')) { const H = M.castHero, rows = [];
+    for (const it of H.items) { let d = existsSync(join(CACHE, 'items', `${it.id}.json`)) ? JSON.parse(readFileSync(join(CACHE, 'items', `${it.id}.json`), 'utf8')) : null;
+      if (!d?.ok) { d = await digest(it.id, {...it}); if (d.ok) writeFileSync(join(CACHE, 'items', `${it.id}.json`), JSON.stringify(d)); }
+      rows.push({id: it.id, name: it.name, role: it.kind, ok: !!(d.ok && (d.mesh || d.tex)), why: d.ok ? null : d.why ?? 'not downloaded'}); }
+    for (const lid of [].concat(M.faces.map[H.face] ?? [])) { const have = ['png', 'jpg'].some(e => existsSync(join(CACHE, 'tex', `${lid}.${e}`))); const t = have ? true : !!(await texture(lid, 'hero face layer')); rows.push({id: lid, role: 'face layer (' + H.face + ')', ok: t, why: t ? null : 'face layer not downloadable'}); }
+    const miss = rows.filter(r => !r.ok); report.assetLoaded = {pass: !miss.length, rows, missing: miss.map(r => `${r.role} ${r.id}`)};
+    console.log((miss.length ? 'FAIL' : 'PASS') + ' asset_loaded hero', miss.length ? 'missing: ' + report.assetLoaded.missing.join(', ') : rows.length + ' parts'); }
+  if (flag('--store')) { const {storeFetch} = await import('./store-import.js'); mkdirSync(join(CACHE, 'store'), {recursive: true}); PACE = M.store.pace;
+    const rows = await storeFetch(M, report, {getAsset, meshOf, texture, bake, bakeParts, details, lastLog: () => log.at(-1),
+      parseRoots: b => { const k = kindOf(b); if (k !== 'rbxm' && k !== 'rbxmx') throw Error('not a model (' + k + ')'); return parseRbxm(k === 'rbxmx' ? Buffer.from(b).toString('utf8') : b, {zstd}); },
+      exists: f => existsSync(join(CACHE, f)), readJson: f => JSON.parse(readFileSync(join(CACHE, f), 'utf8')), writeJson: (f, o) => writeFileSync(join(CACHE, f), JSON.stringify(o))});
+    PACE = null; for (const r of rows) { console.log(`store #${r.n} ${r.id} ${r.ok ? 'OK' : 'NO'} ${r.name ?? ''} body ${r.body} acc ${r.accessories?.length ?? 0} weapons ${r.weapons?.length ?? 0} dropped ${Object.keys(r.dropped ?? {}).length} classes${r.why ? ' - ' + r.why : ''}`); if (r.ok) console.log('    weapons:', JSON.stringify(r.weapons), '| acc:', JSON.stringify(r.accessories), '| loose:', JSON.stringify(r.loose ?? []).slice(0, 400)); } }
   // the R6 animation set of the Town Story Engine (fallback; clips listed, R2 plays them)
   if (TSE && existsSync(join(TSE, 'assets/anims/r6.json'))) copyFileSync(join(TSE, 'assets/anims/r6.json'), join(CACHE, 'anims', 'r6.json'));
   report.routes = log; report.byRoute = log.reduce((a, r) => (a[r.route] = (a[r.route] ?? 0) + 1, a), {});

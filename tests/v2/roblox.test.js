@@ -17,8 +17,10 @@ test('R1 surface gate: a Roblox map is allowed on hair / accessory / prop meshes
   // served through the page's base URL
   assert.equal(robloxMapAllowed(mat('hair', tex('http://127.0.0.1:8000/' + ROBLOX_DIR + 'tex/1.png')), 'map'), true);
 });
-test('R1 surface gate: everything else still fails (clothing keeps the paint rule; no other slot; not from the cache; never the hero, D7)', () => {
-  assert.equal(robloxMapAllowed(mat('clothing', tex(ROBLOX_DIR + 'tex/1.png')), 'map'), false, 'clothing role');
+test('R1 surface gate: everything else still fails (no other slot; not from the cache; never the hero, D7; a clothing template only on a non-hero R6, D17)', () => {
+  // D17 (engine/roblox.js ROBLOX_ROLES): a classic shirt / pants template is a Roblox map on a NON-hero R6 (cast5); the hero keeps the paint rule
+  assert.equal(robloxMapAllowed(mat('clothing', tex(ROBLOX_DIR + 'tex/1.png')), 'map'), true, 'clothing role on a non-hero R6 (D17)');
+  assert.equal(robloxMapAllowed(mat('clothing', tex(ROBLOX_DIR + 'tex/1.png')), 'map', {hero: true}), false, 'clothing role never on the hero');
   assert.equal(robloxMapAllowed(mat(null, tex(ROBLOX_DIR + 'tex/1.png')), 'map'), false, 'no role');
   assert.equal(robloxMapAllowed(mat('hair', tex('renders/cache/assets/fabric.png')), 'map'), false, 'not the Roblox cache');
   assert.equal(robloxMapAllowed(mat('hair', {userData: {src: ROBLOX_DIR + 'tex/1.png'}}), 'map'), false, 'texture not flagged');
