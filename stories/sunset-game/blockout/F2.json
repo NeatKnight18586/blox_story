@@ -379,8 +379,8 @@
    },
    "_spec": "POLISH 2 (owner D2, KIND x1.5): cheeks +.03 up; mouth corners +.0375; mouth opens .02; lower lids rise 22 %; brow inner +.015; glow gold #FFC86B, 1.0; mouth interior warm dark",
    "_mouthIn": {
-    "color": "#3b2420",
-    "near": 0.006,
+    "color": "#6b3a2c",
+    "near": 0.002,
     "note": "POLISH 2 (D2): the open mouth interior = warm dark, no ice / icicles inside"
    }
   },
