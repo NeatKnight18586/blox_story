@@ -8,6 +8,8 @@ Every template / accessory is MEASURED (mean colour of the opaque torso-front / 
 is assembled by rules (docs/STYLE_LOCK.md calm palette: tops light / mid, no navy / near-black, no red anywhere (the hero's beanie is the only strong red),
 hair calm black / brown / blonde; each look distinct from the hero (cream top, forest-green pants) and from every other role). A slot no free item can fill is
 written as `missing` (no stand-in): the strict build then FAILS that look naming the slot.
+CAST 2 (owner 2026-12-11): shirts ONLY from the imported store NPC models; Crest + the Gold kid wear OUR tier scarf (entry scarf: 'GOLD', parts/scarf.js) instead of a catalog
+scarf; Mom / Dad / the 13-year-old look a carry scarfOption: 'ROOTS' (rendered with and without; Mark decides).
 Writes cast/lastfloor.json (roles -> variants a/b/c, ids only), review/last-floor/cast-candidates.json (pools, measures, picks, rule notes) and the LICENSES rows.
   python3 -I scripts/v2/lf-cast-pick.py [--cache assets/roblox] [--out cast/lastfloor.json] [--review review/last-floor] [--licenses assets/LICENSES.md]
 """
@@ -125,6 +127,9 @@ for row in S.get('models', []):
         if kind: add(kind, {'id': a['key'], 'name': nm, **src, 'colour': acc_colour(it) or a.get('colorHex'), 'attachment': a.get('attachment'), 'tris': a.get('tris')})
 # dedupe by id
 for k in pool: pool[k] = list({str(r['id']): r for r in pool[k]}.values())
+# CAST 2 (owner 2026-12-11): shirts come ONLY from the imported Creator Store NPC models (run 48712931739: 0 free classic catalog shirts exist)
+_cat_shirts = [r for r in pool['shirt'] if r.get('source') == 'catalog']; pool['shirt'] = [r for r in pool['shirt'] if str(r.get('source', '')).startswith('store model')]
+for r in _cat_shirts: rejected.append({**{k: r.get(k) for k in ('id', 'name', 'source')}, 'why': 'CAST 2: shirts only from the imported NPC models'})
 
 # ---- rules -----------------------------------------------------------------------------------------------------------------------------------------------------------------
 def top_ok(m, allow_blue=True):
@@ -164,7 +169,7 @@ ROLES = {
  'CREST': {'rows': [23, 25, 26, 44, 45], 'about': 'the top-floor kid, 13, proud and rich: gold scarf, sharp neat look, unique hair / hat silhouette, no strong red',
    'preset': {'build': 'adult_m', 'scale': 1.0, 'face': 'smug'}, 'skins': ['#F0CDB4', '#EBC4A8', '#D9A98B'],
    'tops': ['#8FA6C9', '#9C8AB8', '#6FA3A0'], 'pants': ['#D8D2C4', '#9A9388', '#C9BFA9'], 'shirtW': r'vest|blazer|suit|polo|button|collar|formal|prince|rich|neat|uniform|sweater',
-   'hair': (r'slick|swept|quiff|pompadour|spik|side.?part|comb|fringe|flow|wave', ('blonde', 'brown', 'black')), 'scarf': '#C9A13A', 'hat': r'top hat|fedora|boater|beret|newsboy'},
+   'hair': (r'slick|swept|quiff|pompadour|spik|side.?part|comb|fringe|flow|wave', ('blonde', 'brown', 'black')), 'scarf': 'GOLD', 'hat': r'top hat|fedora|boater|beret|newsboy'},
  'MOM': {'rows': [13], 'about': "warm, practical, root-town clothes (muted), recognisably the hero's mom (matching hair tone)",
    'preset': {'build': 'adult_m', 'scale': 1.12, 'face': 'happy'}, 'skins': ['#E3B9A2', '#E3B9A2', '#E3B9A2'],
    'tops': ['#B79C82', '#9DAA8A', '#C4A88E'], 'pants': ['#6E6258', '#5F6E7A', '#7A6A55'], 'shirtW': r'cardigan|sweater|blouse|apron|dress|knit|mom|jumper',
@@ -176,7 +181,7 @@ ROLES = {
  'GOLDKID': {'rows': [19, 43], 'about': 'a Gold-tier girl: a gold-tier scarf, distinct from Crest',
    'preset': {'build': 'adult_m', 'scale': .96, 'face': 'neutral'}, 'skins': ['#C99A7C', '#8D5F45', '#B07D5B'],
    'tops': ['#F0E2A8', '#C9DDE8', '#E8D3E6'], 'pants': ['#E8E0D0', '#D9CBB5', '#C8C2D6'], 'shirtW': r'dress|blouse|pastel|cute|sweater|girl',
-   'hair': (r'pigtail|braid|bun|pony|long|curl|wavy|bob', ('blonde', 'brown', 'black')), 'scarf': '#E3C24A'},
+   'hair': (r'pigtail|braid|bun|pony|long|curl|wavy|bob', ('blonde', 'brown', 'black')), 'scarf': 'GOLD'},
  'NEW13': {'rows': [49], 'about': 'a root-town girl, 13: simple clothes, a hopeful look',
    'preset': {'build': 'adult_m', 'scale': .98, 'face': 'happy'}, 'skins': ['#8D5F45', '#6F4A36', '#A56F4E'],
    'tops': ['#A7B59A', '#C2AA8A', '#9FB4C4'], 'pants': ['#4F5D73', '#6B5A48', '#5E6658'], 'shirtW': r'tshirt|t-shirt|tee|plain|simple|basic|shirt|top',
@@ -220,19 +225,8 @@ for role in ORDER:
                 return c
             p['hair'] = take(best2(pool['hair'], hair_cost, notes, 'hair'))
             if not p['hair']: notes.append('no free calm-tone hair')
-        # Crest: the gold scarf (+ c: a hat for a unique silhouette when a free one exists); the Gold kid: a gold-tier scarf != Crest's (other item, other tone)
-        if R.get('scarf'):
-            def scarf_cost(r):
-                col = r.get('colour')
-                if not col: return None
-                h, s, l = hsl(col)
-                if is_red(col) or not (30 <= h <= 62 and s >= .35 and .3 <= l <= .85): return None
-                c = de2000(col, R['scarf'])
-                if role == 'GOLDKID' and scarves_used.get(v) and de2000(col, scarves_used[v]) < 8: c += 20   # distinct from Crest's scarf
-                return c - (5 if re.search(r'gold|yellow|scarf', NAME(r)) else 0)
-            p['scarf'] = take(best2(pool['neck'], scarf_cost, notes, 'scarf'))
-            if not p['scarf']: notes.append('no free gold / yellow neck scarf')
-            elif role == 'CREST': scarves_used[v] = p['scarf'].get('colour')
+        # CAST 2 (owner option d): Crest and the Gold kid wear OUR tier scarf (parts/scarf.js), GOLD; catalog scarves are no longer used (unreadable meshes)
+        if R.get('scarf'): p['scarfTier'] = R['scarf']
         if role == 'CREST' and v == 'c':
             p['hat'] = take(best(pool['hat'], lambda r: (0 if re.search(R['hat'], NAME(r)) else None) if not is_red(r.get('colour') or '#808080') else None))
             if not p['hat']: notes.append('no free top hat / fedora / boater / beret: look c keeps a hair silhouette')
@@ -256,14 +250,16 @@ for role, R in ROLES.items():
              'shirt': ref(p.get('shirt'), 'shirt'), 'pants': ref(p.get('pants'), 'pants'),
              'hair': {'id': ref(p['hair'], 'hair'), 'name': p['hair'].get('name')} if p.get('hair') else None,
              'hat': {'id': ref(p['hat'], 'hat'), 'name': p['hat'].get('name')} if p.get('hat') else None,
-             'extras': [{'id': ref(p['scarf'], 'neck scarf'), 'name': p['scarf'].get('name')}] if p.get('scarf') else [],
+             'extras': [],
+             **({'scarf': p['scarfTier']} if p.get('scarfTier') else {}),
+             **({'scarfOption': 'ROOTS'} if role in ('MOM', 'DAD', 'NEW13') and v == 'a' else {}),   # CAST 2: shown with AND without a ROOTS scarf (Mark decides)
              'hatFit': {'solve': True, 'faces': [face]}}
-        need = ['shirt', 'pants'] + ([] if (role == 'DAD' and v == 'c') else ['hair']) + (['scarf'] if R.get('scarf') else [])
+        need = ['shirt', 'pants'] + ([] if (role == 'DAD' and v == 'c') else ['hair'])
         miss = [k for k in need if not p.get(k)]
         if miss: e['missing'] = 'no free item passes the rules for: ' + ', '.join(miss)
         if role == 'DAD' and v == 'c': e['bald'] = True
         e['measured'] = {'top': (p.get('shirt') or {}).get('m', {}).get('hex'), 'pants': (p.get('pants') or {}).get('m', {}).get('hex'), 'hair': (p.get('hair') or {}).get('colour'),
-                         'scarf': (p.get('scarf') or {}).get('colour'), 'topVsHeroDE': round(de2000(p['shirt']['m']['hex'], HERO['top']), 1) if p.get('shirt') else None}
+                         'scarf': p.get('scarfTier'), 'topVsHeroDE': round(de2000(p['shirt']['m']['hex'], HERO['top']), 1) if p.get('shirt') else None}
         e['notes'] = p['notes']; vs[v] = e
     CAST[role] = {'about': R['about'], 'rows': R['rows'], 'variants': vs}
 # distinctness across roles (every pair of looks of two different roles): top ΔE2000 + the same hair item
@@ -293,7 +289,7 @@ print('distinct', json.dumps(distinct)[:400])
 if os.path.exists(A.licenses):
     L = open(A.licenses).read(); H = '## THE LAST FLOOR cast look-dev (free Roblox avatar items, CAST session)'
     rows = [H, 'Free catalog avatar items and free Creator Store character models (their classic clothing templates and head accessories), fetched by the farm key route into the',
-            'cache only (D6, never committed), used under the Roblox Terms of Use, unmodified. Ids, names and creators as the store lists them; only the looks on review/last-floor/cast-sheet.png.', '',
+            'cache only (D6, never committed), used under the Roblox Terms of Use, unmodified. Ids, names and creators as the store lists them; only the looks on review/last-floor/cast-sheet-2.png.', '',
             '| id | name | kind | creator | source | price |', '|---|---|---|---|---|---|']
     for i, it in sorted(ITEMS.items(), key=lambda x: x[0]): rows.append('| %s | %s | %s | %s | %s | %s |' % (i, (it.get('name') or '').replace('|', '/'), it['kind'], it.get('creator') or 'n/a', it.get('source'), 'free' if not it.get('price') else it.get('price')))
     sec = '\n'.join(rows) + '\n'

@@ -4,7 +4,7 @@
 // Light: a soft sky + one sun key, AgX (lookv3 GRADE_GLSL), as the sea-rope cast turntable (look-dev only; the episode lights them with its one HDRI + sun).
 // window.__lfcast:
 //   await show(list)            list = [{entry, name, x}] → builds every actor (strict), places it at x (front = +z, faces the camera); returns the build reports
-//   png(mode, i, w, h)          mode 'group' (everyone full body, front) | 'body' (actor i full body) | 'face' (actor i head close-up, 12° off front) → PNG data URL
+//   png(mode, i, w, h)          mode 'group' (everyone full body, front) | 'body' (actor i full body) | 'bust' (actor i head + chest, front; CAST 2 scarf strip) | 'face' (actor i head close-up, 12° off front) → PNG data URL
 //   audit(i)                    character-surface audit + face visibility of actor i (engine/cast5.js auditCast) + its height
 //   colourStats(i)              actor i alone on flat grey, front: figure pixels, strong-red share (hue ≤ 20° or ≥ 340°, S > .3, .2 < L < .85: calibrated so the hero's red beanie counts after AgX), mean hue / sat / light
 import * as T from 'three';
@@ -52,13 +52,14 @@ function place(mode, i, w, h) {
   camera.aspect = w / h; camera.fov = 28; camera.updateProjectionMatrix(); let tgt;
   if (mode === 'face') { const c = cast[i], hy = (4.6 + .05) * c.scale, a = 12 * Math.PI / 180, d = 7.4 * c.scale; tgt = new T.Vector3(c.x, hy + .1 * c.scale, 0);
     camera.position.set(c.x + Math.sin(a) * d, hy + .25 * c.scale, Math.cos(a) * d); camera.lookAt(tgt); }
+  else if (mode === 'bust') { const B = new T.Box3().expandByObject(cast[i].a.root), y0 = B.min.y + (B.max.y - B.min.y) * .42; B.min.y = y0; tgt = frameBox(B, w, h, 1.12); }   // CAST 2: head + chest (the scarf strip)
   else { const B = new T.Box3(); (mode === 'body' ? [cast[i]] : cast).forEach(c => B.expandByObject(c.a.root)); tgt = frameBox(B, w, h); }
   camera.updateMatrixWorld();
   const k = new T.Vector3(-3.2, 6, 4.6); sun.position.copy(tgt).add(k.multiplyScalar(2.6)); sun.target.position.copy(tgt); sun.target.updateMatrixWorld();
   Object.assign(sun.shadow.camera, {left: -12, right: 12, top: 12, bottom: -12, near: .5, far: 80}); sun.shadow.camera.updateProjectionMatrix();
 }
 function png(mode = 'group', i = 0, w = 480, h = 640) {
-  const vis = cast.map(c => c.a.root.visible); if (mode === 'body' || mode === 'face') cast.forEach((c, k) => { c.a.root.visible = k === i || mode === 'face'; });
+  const vis = cast.map(c => c.a.root.visible); if (mode === 'body' || mode === 'face' || mode === 'bust') cast.forEach((c, k) => { c.a.root.visible = k === i || mode === 'face'; });
   place(mode, i, w, h); composer.render(); const u = renderer.domElement.toDataURL('image/png'); cast.forEach((c, k) => { c.a.root.visible = vis[k]; }); return u;
 }
 function audit(i) { const c = cast[i]; return {...auditCast(T, c.a, c.rep), assets: c.rep?.assets ?? null, pack: FP ? {loaded: FP.loaded ?? 0, missing: FP.missing ?? [], error: FP.error ?? null} : null}; }

@@ -889,7 +889,7 @@ jobs:
   #                lastfloorStore --store, scripts stripped: no_scripts_imported), the picker (lf-cast-pick.py -> cast/lastfloor.json + cast-candidates.json + LICENSES rows);
   #                saves the Roblox cache under THIS run's own key (the cast shard restores exactly it, no stale cache)
   #   lfcast       2 shards: `cast` = every look beside the hero + face CU (engine/fixtures/lastfloor/cast.html, cast5 strict) ; `hook` = R1a + R2b + R3b re-rendered (regression)
-  #   lfcastcollect  the hook join (match vs the approved HOOK PREVIS 4 tiles, max diff 0) + the cast sheet (review/last-floor/cast-sheet.png <= 1600 px); ALWAYS commits
+  #   lfcastcollect  the hook join (match vs the approved HOOK PREVIS 4 tiles, max diff 0) + the cast sheet (CAST 2: review/last-floor/cast-sheet-2.png <= 1600 px, cast2-*); ALWAYS commits
   lfcastreq:
     if: github.event_name == 'push'
     runs-on: ubuntu-24.04
@@ -1012,21 +1012,21 @@ jobs:
       - name: Join (hook regression match 0 vs HOOK PREVIS 4; the cast sheet <= 1600 px; gates)
         run: |
           pip install --break-system-packages pillow numpy opencv-python-headless >/dev/null 2>&1 || pip install pillow numpy opencv-python-headless
-          mkdir -p review/last-floor/cast-tiles renders/lfhookreg; ls art-c | head -80
+          mkdir -p review/last-floor/cast2-tiles renders/lfhookreg; ls art-c | head -80
           cp art-cp/cast/lastfloor.json cast/lastfloor.json 2>/dev/null || true; cp art-cp/review/last-floor/cast-candidates.json review/last-floor/ 2>/dev/null || true; cp art-cp/assets/LICENSES.md assets/LICENSES.md 2>/dev/null || true
-          cat art-cp/renders/lfcastprep/*.txt > review/last-floor/cast-prep-log.txt 2>/dev/null || true
+          cat art-cp/renders/lfcastprep/*.txt > review/last-floor/cast2-prep-log.txt 2>/dev/null || true
           cp art-cp/renders/lfcastprep/mesh-diag.json review/last-floor/mesh-diag.json 2>/dev/null || true; cp art-cp/renders/lfcastprep/mesh-diag.txt review/last-floor/mesh-diag.txt 2>/dev/null || true
-          cp art-cp/renders/lfcastprep/catalog-items.json review/last-floor/cast-catalog-items.json 2>/dev/null || true; cp art-cp/renders/lfcastprep/store-models.json review/last-floor/cast-store-models.json 2>/dev/null || true
-          cat art-c/log-*.txt > review/last-floor/cast-render-log.txt 2>/dev/null || true
-          python3 scripts/v2/lf-hook-previs-join.py --dir art-c --raw art-c/raw-hook.json --log art-c/log-hook.txt --out renders/lfhookreg --name cast --run ${{ github.run_id }} --only R1a,R2b,R3b --matches R1a=review/last-floor/hookprevis4-tiles/R1a.png,R2b=review/last-floor/hookprevis4-tiles/R2b.png,R3b=review/last-floor/hookprevis4-tiles/R3b.png --matchMax 0 | tail -20 | tee review/last-floor/cast-hook-regression.txt || true
-          cp renders/lfhookreg/hook-previs-cast.json review/last-floor/cast-hook-regression.json 2>/dev/null || true
-          python3 scripts/v2/lf-cast-join.py --dir art-c --raw art-c/raw-cast.json --cast cast/lastfloor.json --hook renders/lfhookreg/hook-previs-cast.json --noscripts art-cp/renders/lfcastprep/noscripts.json --out review/last-floor --run ${{ github.run_id }}
-      - name: CAST commit (always) - sheet, json, txt, picks, LICENSES, tiles, logs, even on failure
+          cp art-cp/renders/lfcastprep/catalog-items.json review/last-floor/cast2-catalog-items.json 2>/dev/null || true; cp art-cp/renders/lfcastprep/store-models.json review/last-floor/cast2-store-models.json 2>/dev/null || true
+          cat art-c/log-*.txt > review/last-floor/cast2-render-log.txt 2>/dev/null || true
+          python3 scripts/v2/lf-hook-previs-join.py --dir art-c --raw art-c/raw-hook.json --log art-c/log-hook.txt --out renders/lfhookreg --name cast2 --run ${{ github.run_id }} --only R1a,R2b,R3b --matches R1a=review/last-floor/hookprevis4-tiles/R1a.png,R2b=review/last-floor/hookprevis4-tiles/R2b.png,R3b=review/last-floor/hookprevis4-tiles/R3b.png --matchMax 0 | tail -20 | tee review/last-floor/cast2-hook-regression.txt || true
+          cp renders/lfhookreg/hook-previs-cast2.json review/last-floor/cast2-hook-regression.json 2>/dev/null || true
+          python3 scripts/v2/lf-cast-join.py --dir art-c --raw art-c/raw-cast.json --cast cast/lastfloor.json --hook renders/lfhookreg/hook-previs-cast2.json --noscripts art-cp/renders/lfcastprep/noscripts.json --out review/last-floor --sheet cast-sheet-2.png --stem cast2 --run ${{ github.run_id }}
+      - name: CAST 2 commit (always) - sheet, json, txt, picks, LICENSES, tiles, logs, mesh diagnosis, even on failure
         if: always()
         run: |
           git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
-          cp art-c/*_pair.png art-c/*_face.png art-c/HERO_*.png review/last-floor/cast-tiles/ 2>/dev/null || true
-          for k in R1a R2b R3b; do cp art-c/$k.png review/last-floor/cast-tiles/hook-$k.png 2>/dev/null || true; done
+          cp art-c/*_pair.png art-c/*_face.png art-c/HERO_*.png art-c/SCARF_*.png review/last-floor/cast2-tiles/ 2>/dev/null || true
+          for k in R1a R2b R3b; do cp art-c/$k.png review/last-floor/cast2-tiles/hook-$k.png 2>/dev/null || true; done
           git add review/last-floor cast/lastfloor.json assets/LICENSES.md 2>/dev/null || git add review/last-floor
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
-          git diff --cached --quiet || { git commit -m "CAST look-dev: farm sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 10)); done; }
+          git diff --cached --quiet || { git commit -m "CAST 2 look-dev: farm sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 10)); done; }
