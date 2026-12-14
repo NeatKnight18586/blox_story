@@ -234,6 +234,7 @@ export async function mountStages(T, FX, SEA, spec, base) {
     if (set.hammock) slung('hammock', set.hammock.A, set.hammock.B, set.hammock.h ?? 3.2, {w: 2.2});
     if (set.washingLine) slung('washingLine', set.washingLine.A, set.washingLine.B, set.washingLine.h ?? 6.6, v2 ? {items: 9, seed: 5, cols: CLOTH, stripes: [1, 5]} : {});
     if (v2) { slung('washingLine', {a: -9, b: 12.0}, {a: 9, b: 12.0}, 5.9, {items: 10, seed: 11, cols: CLOTH.slice().reverse(), stripes: [2, 6]});
+      if (frame.dress === 'dense') slung('washingLine', {a: -9, b: 12.9}, {a: 9, b: 12.9}, 4.7, {items: 11, seed: 17, cols: CLOTH.slice(3).concat(CLOTH.slice(0, 3)), stripes: [0, 4, 8]});
       const coil = (a, b, n = 2) => { const m = new T.MeshStandardMaterial({color: '#b89a6a', roughness: .95}); C.OC.patch(m); for (let k = 0; k < n; k++) { const t = new T.Mesh(new T.TorusGeometry(.62 - k * .04, .16, 8, 22), m); t.rotation.x = Math.PI / 2; t.position.set(X(b), F + .17 + k * .3, Z(a)); put(t, false); } cnt.coils = (cnt.coils ?? 0) + 1; };
       for (const q of [[-2.4, 12.7, 3], [1.4, 12.9, 2], [8.0, 11.0, 3], [-8.6, 10.6, 2]]) coil(q[0], q[1], q[2]);
       const net = (a0, a1, y0, y1) => { const m = new T.MeshStandardMaterial({color: '#a88c5c', roughness: .95}); C.OC.patch(m); const nb = rb - .42; for (let a = a0; a <= a1 + 1e-6; a += .55) box(a - .03, a + .03, nb - .03, nb + .03, y0, y1, m); for (let y = y0; y <= y1 + 1e-6; y += .5) box(a0, a1, nb - .03, nb + .03, y - .03, y + .03, m); cnt.nets = (cnt.nets ?? 0) + 1; };
@@ -265,23 +266,32 @@ export async function mountStages(T, FX, SEA, spec, base) {
   function frameDress(set, frame, G, side) {
     const r = setCams(set.id, frame, 540, 960), cam = {position: r.cam.position, target: r.cam.target, fov: r.cam.fov}, A = 540 / 960, th = Math.tan(cam.fov * D / 2);
     const P = new T.Vector3(...cam.position), f = new T.Vector3(...cam.target).sub(P).normalize(), rr = new T.Vector3().crossVectors(f, new T.Vector3(0, 1, 0)).normalize(), u = new T.Vector3().crossVectors(rr, f);
-    const proj = p => projectPt(cam, p, A), act = Object.entries(r.numbers.actors).map(([id, n]) => ({id, x: n.x, hw: 1.15 / (2 * n.depth * th * A) + .03, foot: n.eyeY + 4.65 * n.head / 1.2}));
+    const proj = p => projectPt(cam, p, A), act = Object.entries(r.numbers.actors).map(([id, n]) => ({id, x: n.x, hw: 1.15 / (2 * n.depth * th * A) + .03, foot: n.eyeY + 4.65 * n.head / 1.2, top: n.eyeY - .55 * n.head / 1.2}));
     const free = (x, pad = 0) => act.every(q => Math.abs(x - q.x) > q.hw + pad), footMax = Math.max(...act.map(q => q.foot));
     const out = {lanterns: [], props: []}, fT = frame.flatH ?? 4;
     const cand = []; for (let a = -G.LA / 2; a <= G.LA / 2 + 1e-6; a += 2) { cand.push({a, b: G.rb - .15, y: 3.5}); if (!frame.flatH) cand.push({a, b: G.bf - .1, y: fT + .35}); }
     if (frame.flatH) for (let a = -G.LA / 2 + 1.5; a < G.LA / 2; a += 3) for (const y of [4.6, 7.2, 9.8]) if (y < fT - 1) cand.push({a, b: G.bf - .55, y});
     const seen = cand.map(q => { const w = [G.X(q.b), G.F + q.y, G.Z(q.a)], s = proj(w); return {...q, s}; }).filter(q => q.s.z > 0 && q.s.x > .1 && q.s.x < .9 && q.s.y > .06 && q.s.y < .8 && free(q.s.x, .02));
-    const WARM = [[1, .62, .2], [1, .78, .32], [1, .5, .16]], used = new Set();
-    [.16, .5, .84].forEach((tx, k) => { const best = seen.filter(q => !used.has(q)).sort((p, q) => Math.abs(p.s.x - tx) - Math.abs(q.s.x - tx))[0]; if (!best) return; used.add(best); G.lantern({a: best.a, b: best.b, y: best.y, col: WARM[k], sc: Math.min(2.6, Math.max(1, best.s.z / 11))}); out.lanterns.push({a: best.a, b: best.b, y: best.y, x: +best.s.x.toFixed(3), yS: +best.s.y.toFixed(3)}); });
+    const WARM = [[1, .62, .2], [1, .78, .32], [1, .5, .16]], used = new Set(), dense = frame.dress === 'dense';
+    if (frame.lanternsV2) {   // LANTERNS v2: hung in FRONT of the cloth line (plane b = 11.5), at screen points in the upper background, clear of the actors (x) or above their heads; each with a cord up to the line; every one logged
+      const hang = (xS, yS, k) => { const ray = f.clone().add(rr.clone().multiplyScalar((2 * xS - 1) * th * A)).add(u.clone().multiplyScalar((1 - 2 * yS) * th)), bw = G.X(11.5), t = (bw - P.x) / ray.x; if (!(t > 0)) return null; const w = P.clone().add(ray.clone().multiplyScalar(t)); w.y = Math.min(G.F + 5.4, Math.max(G.F + 3.8, w.y)); return w; };
+      const headTop = Math.min(...act.map(q => q.top)); let k2 = 0;
+      for (const [xS, yS] of [[.13, .27], [.87, .27], [.5, .14], [.3, .2], [.7, .2]]) { if (out.lanterns.filter(q => q.v2).length >= 3) break; const w = hang(xS, yS, k2); if (!w) continue; const s1 = proj([w.x, w.y, w.z]); if (!(s1.z > 0 && s1.x > .06 && s1.x < .94 && s1.y > .05 && s1.y < .7)) continue; if (!(free(s1.x, .02) || s1.y < headTop - .06)) continue;
+        const a = (w.z - G.Z(0)) * side, b = (w.x - G.X(0)) * side, g = G.lantern({a, b, y: w.y - G.F, col: WARM[k2 % 3], sc: Math.min(2.6, Math.max(1.3, s1.z / 9))}); const cord = new T.Mesh(new T.CylinderGeometry(.03, .03, 2, 6), new T.MeshBasicMaterial({color: 0x3a2a18})); cord.position.copy(g.position); cord.position.y += 1.3; G.put(cord, false); k2++;
+        out.lanterns.push({v2: true, set: {a: +a.toFixed(2), b: +b.toFixed(2), y: +(w.y - G.F).toFixed(2)}, world: [w.x, w.y, w.z].map(v => +v.toFixed(2)), screen: {x: +s1.x.toFixed(3), y: +s1.y.toFixed(3)}, inFrame: true}); } }
+    for (const q of set.lanterns ?? []) { const w = [G.X(q.b), G.F + q.y, G.Z(q.a)], s1 = proj(w); out.lanterns.push({static: true, set: {a: q.a, b: q.b, y: q.y}, world: w.map(v => +v.toFixed(2)), screen: {x: +s1.x.toFixed(3), y: +s1.y.toFixed(3)}, inFrame: s1.z > 0 && s1.x > 0 && s1.x < 1 && s1.y > 0 && s1.y < 1}); }   // every lantern of the set: where it is and whether this frame sees it
+    if (!frame.lanternsV2) [.16, .5, .84].forEach((tx, k) => { const best = seen.filter(q => !used.has(q)).sort((p, q) => Math.abs(p.s.x - tx) - Math.abs(q.s.x - tx))[0]; if (!best) return; used.add(best); G.lantern({a: best.a, b: best.b, y: best.y, col: WARM[k], sc: Math.min(2.6, Math.max(1, best.s.z / 11))}); out.lanterns.push({placed: true, set: {a: best.a, b: best.b, y: best.y}, screen: {x: +best.s.x.toFixed(3), y: +best.s.y.toFixed(3)}, inFrame: true}); });
     const mk = new T.MeshStandardMaterial({color: '#b89a6a', roughness: .95}); C.OC.patch(mk);
     const marks = set.actors.map(m => { const q = frame.marks?.[m.actor] ?? m; return [q.a ?? m.a, (set.size[1] / 2 - (set.groupIn ?? 4.5)) + (q.b ?? m.b)]; }), taken = [];
-    let k = 0; for (const yS of [.66, .74, .82, .90, .97]) for (const xS of [.12, .32, .5, .68, .88]) { k++; const xx = xS + (Math.round(yS * 100) % 2 ? .07 : -.03) + G.rnd(k, 2) * .06 - .03;
+    let k = 0; const ROWS = dense ? [.64, .69, .74, .79, .84, .89, .94, .99] : [.66, .74, .82, .90, .97], COLS = dense ? [.07, .2, .34, .5, .66, .8, .93] : [.12, .32, .5, .68, .88], sep = dense ? 1.05 : 1.5;
+    for (const yS of ROWS) for (const xS of COLS) { k++; const xx = xS + (Math.round(yS * 100) % 2 ? .07 : -.03) + G.rnd(k, 2) * .06 - .03;
       const ray = f.clone().add(rr.clone().multiplyScalar((2 * xx - 1) * th * A)).add(u.clone().multiplyScalar((1 - 2 * yS) * th)); if (!(ray.y < -1e-4)) continue; const t = (G.F - P.y) / ray.y, w = P.clone().add(ray.multiplyScalar(t));
       const a = (w.z - G.Z(0)) * side, b = (w.x - G.X(0)) * side; if (Math.abs(a) > G.LA / 2 - 1.2 || b < -G.LB / 2 + 1.2 || b > G.rb - 3) continue;
-      if (marks.some(m => Math.hypot(m[0] - a, m[1] - b) < 1.9) || taken.some(q => Math.hypot(q[0] - a, q[1] - b) < 1.5)) continue;
+      if (marks.some(m => Math.hypot(m[0] - a, m[1] - b) < 1.9) || taken.some(q => Math.hypot(q[0] - a, q[1] - b) < sep) || (dense && P.distanceTo(w) < 3.6)) continue;
       const s0 = proj([w.x, G.F, w.z]); if (!(s0.y > footMax + .03 || free(s0.x, .05))) continue; taken.push([a, b]);
-      const kind = Math.floor(G.rnd(k, 7) * 4);
-      if (kind === 0) { const m = new T.Mesh(new T.BoxGeometry(1.4, 1.4, 1.4), C.crateMat); m.position.set(w.x, G.F + .7, w.z); m.rotation.y = G.rnd(k, 4) * 1.5; G.put(m); }
+      const kind = dense && Math.abs(xS - .5) > .38 ? 4 : Math.floor(G.rnd(k, 7) * 4);
+      if (kind === 4) { const m = new T.Mesh(new T.CylinderGeometry(.9, .9, 2.4, 14), C.barrelMat); m.position.set(w.x, G.F + 1.2, w.z); G.put(m); const c2 = new T.Mesh(new T.BoxGeometry(1.5, 1.5, 1.5), C.crateMat); c2.position.set(w.x, G.F + 3.15, w.z); c2.rotation.y = G.rnd(k, 4) * 1.5; G.put(c2); }   // frame-edge stack: a barrel with a crate on it
+      else if (kind === 0) { const m = new T.Mesh(new T.BoxGeometry(1.4, 1.4, 1.4), C.crateMat); m.position.set(w.x, G.F + .7, w.z); m.rotation.y = G.rnd(k, 4) * 1.5; G.put(m); }
       else if (kind === 1) { const m = new T.Mesh(new T.CylinderGeometry(.65, .65, 1.8, 14), C.barrelMat); m.position.set(w.x, G.F + .9, w.z); G.put(m); }
       else { for (let i = 0; i < (kind === 2 ? 3 : 2); i++) { const c = new T.Mesh(new T.TorusGeometry(.6 - i * .04, .16, 8, 22), mk); c.rotation.x = Math.PI / 2; c.position.set(w.x, G.F + .17 + i * .3, w.z); G.put(c, false); } }
       out.props.push({a: +a.toFixed(1), b: +b.toFixed(1), kind}); }

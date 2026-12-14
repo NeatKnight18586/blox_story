@@ -105,7 +105,8 @@
      },
      "light": "dusk",
      "ref": "B",
-     "dress": true
+     "dress": true,
+     "golden": "owner approved 2026-12-14 (dressed); dressing + camera frozen, do not change without a new approval"
     },
     {
      "id": "DS-C",
@@ -140,7 +141,8 @@
      },
      "light": "dusk",
      "ref": "C",
-     "dress": true
+     "dress": true,
+     "golden": "owner approved 2026-12-14 (dressed); dressing + camera frozen, do not change without a new approval"
     },
     {
      "id": "DS-D",
@@ -153,34 +155,35 @@
      ],
      "marks": {
       "HERO": {
-       "a": -2.15,
-       "b": 0,
+       "a": -3.5,
+       "b": -1.5,
        "turn": 15
       },
       "SISTER": {
-       "a": 2.15,
-       "b": 0,
+       "a": 3.5,
+       "b": -1.5,
        "turn": -15
       },
       "KNOTMASTER": {
-       "a": 0.3,
-       "b": 1.6,
+       "a": 0,
+       "b": 1.5,
        "turn": 0
       }
      },
      "yaw": 0,
      "spec": {
-      "fov": 72,
+      "fov": 80,
       "eyeTop": 0.38,
       "xs": [
-       0.36,
-       0.64
+       0.17,
+       0.83
       ],
-      "el": -6
+      "el": -4
      },
      "light": "dusk",
      "ref": "D",
-     "dress": true
+     "dress": "dense",
+     "lanternsV2": true
     },
     {
      "id": "DS-E",
@@ -223,7 +226,8 @@
      "dress": true,
      "kraken": {
       "tau": 1.2
-     }
+     },
+     "lanternsV2": true
     },
     {
      "id": "DS-A2",
@@ -272,35 +276,36 @@
      ],
      "marks": {
       "HERO": {
-       "a": -2.3,
-       "b": 0,
+       "a": -3.3,
+       "b": -1.2,
        "turn": 20
       },
       "SISTER": {
-       "a": 2.3,
-       "b": 0,
+       "a": 3.3,
+       "b": -1.2,
        "turn": -20
       },
       "KNOTMASTER": {
-       "a": 0,
-       "b": 1.9,
+       "a": 0.8,
+       "b": 1.4,
        "turn": 0
       }
      },
-     "yaw": -18,
+     "yaw": -14,
      "spec": {
-      "fov": 80,
+      "fov": 76,
       "eyeTop": 0.36,
       "xs": [
-       0.34,
-       0.66
+       0.18,
+       0.82
       ],
-      "el": -9
+      "el": -3
      },
      "light": "dusk",
      "ref": "D",
      "alt": true,
-     "dress": true
+     "dress": "dense",
+     "lanternsV2": true
     },
     {
      "id": "DS-E2",
@@ -342,7 +347,8 @@
       "zoneR": 12
      },
      "dress": true,
-     "flatH": 16
+     "flatH": 16,
+     "golden": "owner approved 2026-12-14 (dressed); dressing + camera frozen, do not change without a new approval"
     },
     {
      "id": "DS-Ad",
@@ -380,7 +386,8 @@
      "dress": true,
      "alt": true,
      "showMatch": true,
-     "note": "same camera + numbers as DS-A, WITH the set dressing (owner asked to compare before any golden shot is saved)"
+     "note": "same camera + numbers as DS-A, WITH the set dressing (owner asked to compare before any golden shot is saved)",
+     "golden": "owner approved 2026-12-14 (dressed); dressing + camera frozen, do not change without a new approval"
     },
     {
      "id": "DS-A2d",
@@ -418,7 +425,8 @@
      "alt": true,
      "dress": true,
      "showMatch": false,
-     "note": "same camera + numbers as DS-A2, WITH the set dressing (owner asked to compare before any golden shot is saved)"
+     "note": "same camera + numbers as DS-A2, WITH the set dressing (owner asked to compare before any golden shot is saved)",
+     "golden": "owner approved 2026-12-14 (dressed); dressing + camera frozen, do not change without a new approval"
     }
    ],
    "gates": {
@@ -729,7 +737,8 @@
     ],
     "bodyShown": "full figures",
     "camHeightVsEyes": "eye level to 5-10 deg below",
-    "light": "front-lit by the key, lanterns in the set"
+    "light": "front-lit by the key, lanterns in the set",
+    "camera": "owner 2026-12-14: the three 8-12 studs from the camera, eye level or slightly low, in front of the colourful washing lines, props at the frame edges, <= ~20 % bare planks, captain body >= 85 %"
    },
    "E": {
     "shot": "SCALE: hero eyes ~80 % (lower frame, right or left third), head ~18 % of the frame height, the fleet / tentacle fills everything above",

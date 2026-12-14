@@ -19,6 +19,7 @@ S = json.load(open(A.sets)); SET = S['sets'][0]; G = SET['gates']; LUMA = tuple(
 R, setrep, errs, cast, rig, spi = {}, None, [], None, None, None
 for f in sorted(glob.glob(os.path.join(A.dir, 'ds-*.json'))):
     d = json.load(open(f)); R.update(d.get('frames') or {}); errs += d.get('errors') or []; cast = cast or d.get('cast'); rig = rig or d.get('rig'); setrep = setrep or d.get('set'); spi = spi or d.get('spiral')
+    if any(k == 'DS-Ad' for k in (d.get('frames') or {})): setrep = d.get('set')   # the set report comes from the shard that rendered a DRESSED frame (DS-Ad)
 def img(k):
     p = os.path.join(A.dir, k + '.png'); return Image.open(p).convert('RGB') if os.path.exists(p) else None
 pc = lambda v: '-' if not isinstance(v, (int, float)) else '%.0f%%' % (100 * v)
@@ -57,7 +58,7 @@ for fr in SET['frames']:
             n = e.get('num') or {}
             lines.append('%s%s h %s w2w %s face %s fl %s' % (aid[:5], '' if e.get('inFrame') else '(out)', pc(e.get('height')), pc(n.get('headToWaist')), pc(e.get('face')), '-' if e.get('faceLuma') is None else '%.2f' % e['faceLuma']))
         lines.append('clear %s studs  eye line %s' % (m.get('clear'), pc(next((e['num']['eyeY'] for e in each.values() if e.get('num')), None))))
-    V[k] = {'n': fr['n'], 'setup': fr.get('setup') or 'KIT', 'yaw': fr.get('yaw'), 'light': fr['light'], 'luma': None if luma is None else round(luma, 3), 'pass': not fails, 'fails': fails, 'numbers': nums, 'measured': m, 'kit': r.get('shot') if fr.get('stage') else None}
+    V[k] = {'n': fr['n'], 'setup': fr.get('setup') or 'KIT', 'yaw': fr.get('yaw'), 'light': fr['light'], 'luma': None if luma is None else round(luma, 3), 'pass': not fails, 'fails': fails, 'dressed': r.get('dressed'), 'built': r.get('built'), 'numbers': nums, 'measured': m, 'kit': r.get('shot') if fr.get('stage') else None}
 unmet = (setrep or {}).get('unmet') or []; hard = (setrep or {}).get('fails') or []
 OK = all(((R.get(f['id']) or {}).get('rendered')) for f in SET['frames'])
 json.dump({'set': setrep, 'spiral': spi, 'frames': V, 'unmet': unmet, 'cast': cast, 'rig': rig, 'errors': errs[:10], 'ok': OK}, open(os.path.join(A.out, 'deckset.json'), 'w'), indent=1)
@@ -126,6 +127,9 @@ for i, fr in enumerate(prim):
         ft = e.get('features') or {}
         L.append((GREEN if (e.get('face') or 0) >= .995 else RED, '  %s eyes %s/%s mouth %s body %s luma %s' % (aid[:6], pc(ft.get('eyeL')), pc(ft.get('eyeR')), pc(ft.get('mouth')), pc(e.get('body')), '-' if e.get('faceLuma') is None else '%.2f' % e['faceLuma'])))
     cy = nn.get('camY'); ey = eyes.get(fr['subjects'][0]); rel = None if (cy is None or not ey) else cy - ey[1]
+    dr = r.get('dressed') or {}; ln = dr.get('lanterns') or []
+    if ln: L.append((WHITE, '  lanterns in view %d of %d: %s' % (sum(1 for q in ln if q.get('inFrame')), len(ln), ' '.join('(%.2f,%.2f)' % (q['screen']['x'], q['screen']['y']) for q in ln if q.get('inFrame')) or '-')))
+    if dr.get('props'): L.append((WHITE, '  floor props %d, built %s' % (len(dr['props']), ', '.join('%s %s' % (k, v) for k, v in (r.get('built') or {}).items() if k in ('coils', 'nets', 'barrels', 'crates', 'washingLine') and v))))
     L.append((WHITE, '  camera %.1f studs, %.1f above the floor, %s vs eyes, horizon %s' % (nn.get('dist', 0), (cy or 0), '-' if rel is None else '%+.1f studs' % rel, pc(nn.get('horizon')))))
     ex = r.get('exposure') or {}; dr = (r.get('dressed') if False else None)
     L.append((GREEN if v['luma'] is not None and LUMA[0] <= v['luma'] <= LUMA[1] else RED, '  frame luma %s  clear %s studs  exposure trim %+.2f stop (limit +-0.5)' % ('-' if v['luma'] is None else '%.2f' % v['luma'], m.get('clear'), ex.get('stops') or 0)))

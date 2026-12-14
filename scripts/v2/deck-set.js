@@ -63,7 +63,7 @@ try {
         if ((L >= .42 && L <= .55) || it === 4) break; const nx = Math.min(hi, Math.max(lo, ex * Math.pow(.485 / L, .9))); if (Math.abs(nx - ex) < 1e-3) break; ex = nx; }
       expo.trim = trim; expo.used = ex; expo.stops = +Math.log2(ex / expo.exposure).toFixed(3); writeFileSync(`${out}/${q.id}.png`, img);
       if (q.stage) shot = await p.evaluate(id => window.__episode.sea.shots?.[id] ?? null, q.cam); else meas = await p.evaluate(([sid, f, w, h]) => window.__episode.sea.stage.measureSet(sid, f, w, h), [SET.id, q, W, H]);
-      r = {n: q.n, setup: q.setup ?? 'KIT', yaw: q.yaw ?? null, light: q.light, rendered: img.length > W * H / 80, bytes: img.length, ms: Date.now() - t0, numbers: q.stage ? null : shot, inputs, shot: q.stage ? shot : null, measured: meas}; }
+      r = {dressed: q.stage ? null : (setRep?.dressed ?? null), built: q.stage ? null : (setRep?.set?.built ?? null), n: q.n, setup: q.setup ?? 'KIT', yaw: q.yaw ?? null, light: q.light, rendered: img.length > W * H / 80, bytes: img.length, ms: Date.now() - t0, numbers: q.stage ? null : shot, inputs, shot: q.stage ? shot : null, measured: meas}; }
     catch (e) { r = {n: q.n, setup: q.setup ?? 'KIT', yaw: q.yaw ?? null, light: q.light, rendered: false, error: String(e.message).slice(0, 500)}; }
     if (r) r.exposure = {...expo}; res[q.id] = r; console.log(q.id, r.rendered ? 'rendered' : 'NOT rendered', JSON.stringify({err: r.error, pass: r.shot?.pass, fails: r.shot?.fails, each: r.measured && Object.fromEntries(Object.entries(r.measured.each).map(([k, v]) => [k, [v.height, v.face]])), clear: r.measured?.clear}).slice(0, 600)); }
 } catch (e) { errors.push('page: ' + String(e.message).slice(0, 300)); }
