@@ -21,10 +21,9 @@ Current episode: stories/sea-rope ("The Sea Takes One Rope"): script.txt + voice
 ## Process
 Previs before animatic, sequence by sequence, owner approves each: HOOK (F1–F4) → MIDDLE → CLIMAX + PAYOFF → FINAL render. One phase per session; save as you go; the farm (20 shards, keywords on LINE 1 of assets/farm.request) always commits review images; the session opens its own sheets before reporting (LESSONS 1).
 
-## Where we are (2026-12-10)
-- Episode branch claude/gallant-ptolemy-j8rs30 (NOT merged): voice + cues, wiring, knots + props, cast data, BUILT deck set (parts/seastage.js buildSet, stories/sea-rope/sets.json).
-- DECK SET MATCH v2: five frames A medium / B two-shot / C close-up / D group / E scale (+ 3 alternates) composed from the OWNER-MEASURED numbers (sets.json `reference`), camera 5-10 deg below eye level, 24x28 set with coloured lanterns.
-- RESULT (run 48534055609, 8/8 rendered): head sizes + eye lines match the owner numbers; A, A2 pass gates; B/C/D/E fail luma (B .39, D .33, C .59, E .60) and hero face 97 % when turned; D camera 1.97 studs; lanterns built (7) but NOT visible in any frame; floor fills D; rail + neighbour hull barely read behind. Fix next: face 97 % (hero turn), per-frame light, lantern placement into the frame, set backdrop.
-- Review: review/sea-rope/deckset-match.png (ours + TEXT targets + gate numbers), deckset.png (all 8). Farm keywords `cast deckset force`.
-- NEXT STEP: owner compares the sheet with A-E (or supplies them so the session re-measures), picks the numbers; then SHOT KIT for the hook previs F1-F4.
-- Episode plan rules: use an episode rule profile approved by the owner, never switch rules off silently.
+## Where we are (2026-12-14)
+- Episode branch claude/gallant-ptolemy-j8rs30 (NOT merged): voice + cues, wiring, knots + props, cast data, BUILT deck set, face gate v2 (eyes + mouth), per-shot exposure trim (+-0.5 stop), dressed set (frame.dress).
+- DECK SET run 48590576778, 10/10 rendered, 8 pass the gates: A, A2, Ad, A2d, B, C, E, E2. FAIL: D (luma 0.39, captain body 55 % unoccluded), D2 (luma 0.32, camera 1.95 studs, sister left eye 78 %, captain 54 %).
+- NO GOLDEN SHOT SAVED: owner approves A / A2 (undressed, unchanged: same luma + numbers as before) or Ad / A2d (dressed) from review/sea-rope/deckset.png, then `golden-shot-save.js` (frames in review/sea-rope/frames/).
+- Open: lanterns are NOT visible in any frame; B / D / D2 still show ~30-45 % bare planks; E has no kraken in view (E2 shows the tall hull instead); B hero figure 48 % (target 30-40), D hero 24 % (16-22).
+- NEXT STEP: owner picks goldens; fix D (captain staggered clear of the two, luma), lanterns, floor cover.
