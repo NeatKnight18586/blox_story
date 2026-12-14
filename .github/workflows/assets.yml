@@ -920,6 +920,15 @@ jobs:
           node scripts/v2/roblox-fetch.js --tse "$TSE" --verify --facepack --report renders/lfcastprep/roblox.json | tail -3
           node scripts/v2/roblox-fetch.js --tse "$TSE" --cast --report renders/lfcastprep/hero.json | tail -3
           node scripts/v2/roblox-fetch.js --tse "$TSE" --catalog lastfloorCast --report renders/lfcastprep/catalog.json 2>&1 | tail -40 | tee renders/lfcastprep/catalog.txt
+          # CAST 2 mesh diagnosis (owner 2026-12-11, builds nothing): ONE accessory the catalog reported "mesh <id> missing" (a neck scarf first) -> header bytes + where parseMesh rejects it
+          python3 - > renders/lfcastprep/mesh-diag.args <<'PYEOF' || true
+          import json, re
+          it = [i for i in json.load(open('assets/roblox/lastfloorCast.json'))['items'] if not i.get('ok') and re.match(r'mesh \d+ missing', i.get('why') or '')]
+          sc = [i for i in it if i.get('cat') == 'neck-accessory'] or it
+          if sc: print(re.match(r'mesh (\d+)', sc[0]['why']).group(1), sc[0]['id'], re.sub(r'\s+', '_', sc[0].get('name') or ''))
+          PYEOF
+          read MID IID INAME < renders/lfcastprep/mesh-diag.args || true
+          if [ -n "$MID" ]; then node scripts/v2/mesh-diag.js --mesh "$MID" --item "$IID" --name "$INAME" --out renders/lfcastprep/mesh-diag.json 2>&1 | tee renders/lfcastprep/mesh-diag.txt; else echo "mesh-diag: no accessory failed with 'mesh ... missing'" | tee renders/lfcastprep/mesh-diag.txt; fi
           node scripts/v2/roblox-fetch.js --tse "$TSE" --storeDiscover lastfloorStore --store --report renders/lfcastprep/store.json 2>&1 | tail -60 | tee renders/lfcastprep/store.txt
           node scripts/v2/noscripts.js --out renders/lfcastprep/noscripts.json | tee renders/lfcastprep/noscripts.txt
           python3 scripts/v2/lf-cast-pick.py --run ${{ github.run_id }} | tee renders/lfcastprep/pick.txt   # not -I: run 48712931739 lost numpy (user site) in isolated mode
@@ -932,7 +941,7 @@ jobs:
         if: always()
         run: |
           mkdir -p out; cp --parents cast/lastfloor.json review/last-floor/cast-candidates.json assets/LICENSES.md out/ 2>/dev/null || true
-          cp --parents renders/lfcastprep/*.txt renders/lfcastprep/noscripts.json out/ 2>/dev/null || true
+          cp --parents renders/lfcastprep/*.txt renders/lfcastprep/noscripts.json renders/lfcastprep/mesh-diag.json out/ 2>/dev/null || cp --parents renders/lfcastprep/*.txt renders/lfcastprep/noscripts.json out/ 2>/dev/null || true
           cp assets/roblox/lastfloorCast.json out/renders/lfcastprep/catalog-items.json 2>/dev/null || true; cp assets/roblox/lastfloorStore.json out/renders/lfcastprep/store-models.json 2>/dev/null || true
           python3 - <<'EOF' || true
           import json; r = json.load(open('renders/lfcastprep/catalog.json')); print('catalog tries', json.dumps(r.get('lastfloorCast', {}).get('tries'))[:3000])
@@ -1006,6 +1015,7 @@ jobs:
           mkdir -p review/last-floor/cast-tiles renders/lfhookreg; ls art-c | head -80
           cp art-cp/cast/lastfloor.json cast/lastfloor.json 2>/dev/null || true; cp art-cp/review/last-floor/cast-candidates.json review/last-floor/ 2>/dev/null || true; cp art-cp/assets/LICENSES.md assets/LICENSES.md 2>/dev/null || true
           cat art-cp/renders/lfcastprep/*.txt > review/last-floor/cast-prep-log.txt 2>/dev/null || true
+          cp art-cp/renders/lfcastprep/mesh-diag.json review/last-floor/mesh-diag.json 2>/dev/null || true; cp art-cp/renders/lfcastprep/mesh-diag.txt review/last-floor/mesh-diag.txt 2>/dev/null || true
           cp art-cp/renders/lfcastprep/catalog-items.json review/last-floor/cast-catalog-items.json 2>/dev/null || true; cp art-cp/renders/lfcastprep/store-models.json review/last-floor/cast-store-models.json 2>/dev/null || true
           cat art-c/log-*.txt > review/last-floor/cast-render-log.txt 2>/dev/null || true
           python3 scripts/v2/lf-hook-previs-join.py --dir art-c --raw art-c/raw-hook.json --log art-c/log-hook.txt --out renders/lfhookreg --name cast --run ${{ github.run_id }} --only R1a,R2b,R3b --matches R1a=review/last-floor/hookprevis4-tiles/R1a.png,R2b=review/last-floor/hookprevis4-tiles/R2b.png,R3b=review/last-floor/hookprevis4-tiles/R3b.png --matchMax 0 | tail -20 | tee review/last-floor/cast-hook-regression.txt || true
