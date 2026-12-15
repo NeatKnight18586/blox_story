@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import * as T from 'three';
 import {SCARF_TIERS, SCARF_ROUGHNESS, R6_HEAD, scarfTier, scarfSpec, ringCentre, ringPoint, endPoint, scarfAttach, buildScarf, attachScarf} from '../../parts/scarf.js';
 import {PARTS} from '../../avatar-style/body.js';
+import {deltaE2000} from '../../avatar-style/deltae.js';
 
 const hsl = hx => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hx.slice(i, i + 2), 16) / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
   const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1)); let h = 0; if (d) h = mx === r ? 60 * (((g - b) / d) % 6) : mx === g ? 60 * ((b - r) / d + 2) : 60 * ((r - g) / d + 4); return [(h + 360) % 360, s, l]; };
@@ -15,10 +16,11 @@ test('presets: exactly the five tiers, valid hex; names are case-insensitive; an
   assert.equal(scarfTier('gold'), 'GOLD'); assert.equal(scarfTier(' Roots '), 'ROOTS');
   for (const bad of ['red', '', null, 'GOLDEN', 'toString']) assert.throws(() => scarfTier(bad), /unknown tier/);
 });
-test('preset colours read as their tier: ROOTS brown, MIST grey, RAIN blue-grey, WHITE, GOLD warm yellow-gold (not orange, not red)', () => {
+test('preset colours read as their tier: ROOTS brown, MIST grey, RAIN blue (apart from MIST), WHITE, GOLD warm yellow-gold (not orange, not red)', () => {
   const [hR, sR, lR] = hsl(SCARF_TIERS.ROOTS); assert.ok(hR >= 20 && hR <= 40 && sR > .15 && lR > .2 && lR < .45, 'ROOTS brown ' + [hR, sR, lR]);
   const [, sM, lM] = hsl(SCARF_TIERS.MIST); assert.ok(sM < .08 && lM > .55 && lM < .75, 'MIST mid-light neutral grey');
-  const [hB, sB, lB] = hsl(SCARF_TIERS.RAIN); assert.ok(hB >= 195 && hB <= 225 && sB > .08 && sB < .3 && lB > .4 && lB < .65, 'RAIN muted blue-grey ' + [hB, sB, lB]);
+  const [hB, sB, lB] = hsl(SCARF_TIERS.RAIN); assert.ok(hB >= 205 && hB <= 225 && sB >= .28 && sB < .45 && lB > .4 && lB < .65, 'RAIN a calm blue (CAST 3: bluer, was a muted blue-grey) ' + [hB, sB, lB]);
+  assert.ok(deltaE2000(SCARF_TIERS.RAIN, SCARF_TIERS.MIST) >= 15, 'RAIN separates from MIST: dE ' + deltaE2000(SCARF_TIERS.RAIN, SCARF_TIERS.MIST).toFixed(1));
   const [, , lW] = hsl(SCARF_TIERS.WHITE); assert.ok(lW > .85, 'WHITE light');
   const [hG, sG, lG] = hsl(SCARF_TIERS.GOLD); assert.ok(hG >= 38 && hG <= 52, 'GOLD hue ' + hG + ' (orange < 35, red < 20)'); assert.ok(sG > .6 && lG > .45 && lG < .65, 'GOLD saturated mid-light');
   for (const k of ['ROOTS', 'MIST', 'RAIN', 'GOLD']) { const [h, sat] = hsl(SCARF_TIERS[k]); assert.ok(!((h <= 20 || h >= 340) && sat > .45), k + ' is not red (the hero owns red)'); }
@@ -46,6 +48,11 @@ test('one short hanging end on the chest: in front of the torso, inside its widt
   assert.ok(E.len >= .8 && E.len <= 1.2, 'short: ' + E.len); assert.ok(minY - S.fringe.len > -S.torso[1] / 2 + .3, 'ends above the waist');
   const top = endPoint(S, 0, 0, 0), rc = ringCentre(S, 0).p; assert.ok(Math.abs(top[2] - rc[2]) < S.ring.tubeR && Math.abs(top[1] - rc[1]) < S.ring.tubeV, 'the end starts inside the roll (no seam shows)');
   const w0 = endPoint(S, .995, 1, 0)[0] - endPoint(S, .995, -1, 0)[0], w1 = endPoint(S, .5, 1, 0)[0] - endPoint(S, .5, -1, 0)[0]; assert.ok(w0 < w1 / 2, 'the bottom rounds shut');
+});
+test('CAST 3 polish: a slim roll (no neck pillow): tube radius <= .1 stud, the roll at most .26 stud tall at the sides (CAST 2 roll: ~.35), still round the neck', () => {
+  assert.ok(S.ring.tubeR <= .1 && S.ring.tubeV <= .11, 'slim tube ' + [S.ring.tubeR, S.ring.tubeV]);
+  let lo = 9, hi = -9; for (let i = 0; i < N; i++) for (let j = 0; j < 24; j++) { const y = ringPoint(S, i / N, j / 24)[1]; if (Math.abs(ringCentre(S, i / N).p[2]) > .3) continue; lo = Math.min(lo, y); hi = Math.max(hi, y); }
+  assert.ok(hi - lo <= .26, 'roll height at the sides ' + (hi - lo).toFixed(3));
 });
 test('knit relief: rib ridges on the roll, stitch columns on the end (geometry only)', () => {
   const r = u => { const p = ringPoint(S, u, 0), c = ringCentre(S, u).p; return Math.hypot(p[0] - c[0], p[2] - c[2]); }, rs = Array.from({length: 300}, (_, i) => r(.25 + i / 3000));

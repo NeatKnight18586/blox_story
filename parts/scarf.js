@@ -1,9 +1,9 @@
 // parts/scarf.js — THE LAST FLOOR tier scarf (owner decision 2026-12-11, option d; opt-in prop, nothing else changes). One soft knitted-looking scarf,
-// recoloured per tier: a thick roll wrapped round the R6 neck (on the shoulders, round the base of the head) + ONE short hanging end down the chest with a
+// recoloured per tier: a slim roll (CAST 3) wrapped round the R6 neck (on the shoulders, round the base of the head) + ONE short hanging end down the chest with a
 // small fringe. It is a CHILD OF THE TORSO MESH, so it follows every pose the torso takes (root lean / roll / yaw, broad torso scale, actor scale).
 // Knit = geometry only (rib ridges across the roll, stitch columns + rows on the end): no texture map, no glow (emissive 0), metalness 0, matte wool
 // roughness, one MeshStandardMaterial per tier colour, lit by the shared look like every other part. No text, no logos.
-//   SCARF_TIERS                 tier → sRGB hex (ROOTS brown, MIST grey, RAIN blue-grey, WHITE warm off-white, GOLD warm yellow-gold)
+//   SCARF_TIERS                 tier → sRGB hex (ROOTS brown, MIST grey, RAIN blue (CAST 3: bluer, apart from MIST), WHITE warm off-white, GOLD warm yellow-gold)
 //   scarfTier(name)             'gold' | 'GOLD' → 'GOLD'; an unknown tier throws (a cast typo is a hard FAIL, never a default colour)
 //   scarfSpec([w, h, d])        pure layout in TORSO-LOCAL studs (the torso mesh's own frame: centre at 0, top at +h/2, front = +z)
 //   ringPoint(S, u, v)          a point of the roll surface (u around the neck 0..1, from the front centre; v around the tube 0..1) — pure
@@ -11,7 +11,7 @@
 //   scarfAttach(build)          {parent: 'torso', position, rotation, scale} — where the scarf group sits (identity in the torso frame) — pure
 //   buildScarf(T, tier, spec)   → THREE.Group 'scarf' (roll + end + fringe)
 //   attachScarf(T, actor, tier) → {tier, hex, parent, meshes} ; adds the group to actor.parts.torso
-export const SCARF_TIERS = Object.freeze({ROOTS: '#7A5A3F', MIST: '#A6AAAE', RAIN: '#7C8EA0', WHITE: '#ECE8DF', GOLD: '#D69E1A'});
+export const SCARF_TIERS = Object.freeze({ROOTS: '#7A5A3F', MIST: '#A6AAAE', RAIN: '#6A8AB4', WHITE: '#ECE8DF', GOLD: '#D69E1A'});
 export const SCARF_ROUGHNESS = .9;
 export function scarfTier(name) {
   const k = String(name ?? '').trim().toUpperCase();
@@ -23,7 +23,7 @@ export const R6_HEAD = {r: .6, bottomAbove: .01, mouthAbove: .3};
 export function scarfSpec([w, h, d] = [2, 2, 1]) {
   const top = h / 2;
   return {torso: [w, h, d], top,
-    ring: {y: top + .06, ax: .84, az: .8, azF: .68, n: 3, tubeR: .135, tubeV: .15, drop: .2, ribs: 30, rib: .08, groove: .05},   // squircle path round the neck (back az, front azF); the front droops .2 onto the chest, below the chin
+    ring: {y: top + .04, ax: .74, az: .72, azF: .64, n: 3, tubeR: .095, tubeV: .105, drop: .17, ribs: 30, rib: .07, groove: .05},   // CAST 3 polish: slimmer roll (was tubeR .135 / tubeV .15: read as a neck pillow in the face CU)   // squircle path round the neck (back az, front azF); the front droops .2 onto the chest, below the chin
     end: {x: .3, yTop: top - .06, len: 1.05, w: .42, t: .12, zChest: d / 2 + .02, zTop: .68, swing: 5 * Math.PI / 180, cols: 5, col: .22, rowStep: .09, row: .05},
     fringe: {n: 5, len: .13, r: .03}};
 }
