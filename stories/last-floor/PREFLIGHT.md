@@ -227,3 +227,11 @@ After the hook: store6 port decision + C-NEW (Opus), then the approved NEW KITs,
 - MOM hair = **#3** (101540524155223, a soft ash-brown bob).
 - Next: pin both, one lfcast4 re-run (all five look a), and if clean write CAST.md "CAST LOCKED" + the LIBRARY line.
 
+## W-SETS DECISIONS (Mark, 2026-12-16)
+- golden:check after the deck kit: PASS (run 49536547408; G1–G3 + G5 ΔE 0).
+- MIST style family = **Mist #1** (84549432, a broken-down wooden hut with a grey roof + red roof panels). Mist #2 is out (text "BEACH SHACK"). No pick yet for Rain/White/Gold.
+- THREE SET RULES (owner-approved):
+  1. ISLANDS, NOT PLAINS: each tier is a cloud RING/ISLAND around the stalk, not an endless white plain. The colossal stems rise through every tier shot; the deck EDGE and the DROP are visible; billowy uneven tops + wisps at the feet; never a flat white horizon (it reads as snow).
+  2. LIGHT TELLS THE RANK (same one sun + one HDRI, physically): lower tiers sit in the SHADOW of the decks above: Mist dim, cool, foggy; Rain grey, wet (darker cloud overhead, puddles, drips); White clean, brighter; Gold above everything in full warm sun. Done with deck shadows + local haze per tier in shared presets, not per-shot grading.
+  3. BUILDINGS GROW ON THE BEANSTALK: shacks on the big leaves, houses leaning against/built into the stems, rope bridges between stems; ONE style family per tier (Creator Store, untouched, picked by number per LESSONS 19): Mist = wooden shacks (Mist #1's family); Rain = brick/slate houses with balconies; White = clean white cottages with porches; Gold = a golden palace (search "palace", "castle", "golden"), Crest's palace with the roof tub pool + floaties + towel, and a rope line at the edge.
+
