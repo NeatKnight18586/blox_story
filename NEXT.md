@@ -21,9 +21,7 @@ Current episode: stories/sea-rope ("The Sea Takes One Rope"): script.txt + voice
 ## Process
 Previs before animatic, sequence by sequence, owner approves each: HOOK (F1–F4) → MIDDLE → CLIMAX + PAYOFF → FINAL render. One phase per session; save as you go; the farm (20 shards, keywords on LINE 1 of assets/farm.request) always commits review images; the session opens its own sheets before reporting (LESSONS 1).
 
-## Where we are (2026-12-14)
-- Episode branch claude/gallant-ptolemy-j8rs30 (NOT merged): voice + cues, wiring, knots + props, cast data, BUILT deck set, face gate v2 (eyes + mouth), per-shot exposure trim (+-0.5 stop), dressed set (frame.dress).
-- DECK SET run 48590576778, 10/10 rendered, 8 pass the gates: A, A2, Ad, A2d, B, C, E, E2. FAIL: D (luma 0.39, captain body 55 % unoccluded), D2 (luma 0.32, camera 1.95 studs, sister left eye 78 %, captain 54 %).
-- NO GOLDEN SHOT SAVED: owner approves A / A2 (undressed, unchanged: same luma + numbers as before) or Ad / A2d (dressed) from review/sea-rope/deckset.png, then `golden-shot-save.js` (frames in review/sea-rope/frames/).
-- Open: lanterns are NOT visible in any frame; B / D / D2 still show ~30-45 % bare planks; E has no kraken in view (E2 shows the tall hull instead); B hero figure 48 % (target 30-40), D hero 24 % (16-22).
-- NEXT STEP: owner picks goldens; fix D (captain staggered clear of the two, luma), lanterns, floor cover.
+## Where we are (2026-12-15)
+- Golden shots SAVED (owner-approved, dressed): DS-Ad, DS-A2d, DS-B, DS-C, DS-E2 (tests/v2/golden-shots*, farm check dHash distance 0).
+- Run 49435341194 (worldFix for D/D2/E): D FAIL luma 0.38, D2 FAIL luma 0.29. The fix put floor props and edge stacks in frame, but the big crate/barrel stacks now stand IN FRONT of the hero and sister (face 0 %, body 10-18 %); only the captain shows (body 88-89 %). No lantern visible in any frame; E has no kraken in view.
+- Next: move edge stacks outward or shrink them so they do not cover the pair, lift D/D2 exposure (trim limit), find where lanterns land on screen (log says in view, but they read as none), kraken position for E.
