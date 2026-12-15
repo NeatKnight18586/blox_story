@@ -1,0 +1,448 @@
+{
+ "_meta": {
+  "rows": [
+   10,
+   11,
+   12
+  ],
+  "only": [],
+  "local": false,
+  "w": 540,
+  "h": 960
+ },
+ "_build": {
+  "errors": [],
+  "items": {},
+  "materials": {
+   "stone": "white_sandstone_blocks_02",
+   "marble": "marble_01",
+   "earth": "dry_ground_01",
+   "ground": "G2 grass_ground",
+   "wood": "wood_table_worn"
+  },
+  "agora": {
+   "tris": 4424
+  },
+  "temple": {
+   "id": 2858677739,
+   "size": [
+    40.7,
+    14,
+    30.9
+   ]
+  },
+  "store": {
+   "used": [
+    {
+     "id": 11889362267,
+     "role": "chariot G122",
+     "size": [
+      4.55,
+      4.1,
+      9.52
+     ]
+    },
+    {
+     "id": 633342608,
+     "role": "house G19",
+     "size": [
+      16.41,
+      7.5,
+      16.7
+     ]
+    },
+    {
+     "id": 73534949077766,
+     "role": "amphora G61",
+     "size": [
+      1.74,
+      2.3,
+      1.22
+     ]
+    },
+    {
+     "id": 73534949077766,
+     "role": "amphora G61",
+     "size": [
+      1.74,
+      2.3,
+      1.22
+     ]
+    },
+    {
+     "id": 73534949077766,
+     "role": "amphora G61",
+     "size": [
+      1.74,
+      2.3,
+      1.22
+     ]
+    },
+    {
+     "id": 99168734403554,
+     "role": "hand mirror G174",
+     "size": [
+      0.65,
+      0.15,
+      1.5
+     ]
+    }
+   ],
+   "missing": []
+  },
+  "cypress": {
+   "id": "procedural column card (slim, pointed)",
+   "n": 14
+  },
+  "house": {
+   "tris": 3075
+  },
+  "cypressTheatre": 103,
+  "medusa": {
+   "size": [
+    8.38,
+    12.5,
+    4.39
+   ]
+  },
+  "crowd": {
+   "n": 300,
+   "variants": 10,
+   "kids": 4,
+   "youngShare": 0.62,
+   "bushy": 0,
+   "tris": 1682508
+  },
+  "pet": {
+   "size": [
+    1.95,
+    1.96,
+    2.3
+   ],
+   "head": [
+    -0.01,
+    1.62,
+    0.33
+   ],
+   "headSize": [
+    0.68,
+    0.69,
+    0.88
+   ],
+   "fwdYaw": -0.022,
+   "r": 0.136,
+   "parts": 52
+  },
+  "previs": {
+   "statues": [
+    {
+     "i": 1,
+     "beanie": false
+    },
+    {
+     "i": 2,
+     "beanie": false
+    },
+    {
+     "i": 3,
+     "beanie": false
+    },
+    {
+     "i": 4,
+     "beanie": false
+    },
+    {
+     "i": 5,
+     "beanie": false
+    },
+    {
+     "i": 6,
+     "beanie": true
+    },
+    {
+     "i": 7,
+     "beanie": false
+    },
+    {
+     "i": 8,
+     "beanie": false
+    },
+    {
+     "i": 9,
+     "beanie": false
+    },
+    {
+     "i": 10,
+     "beanie": false
+    }
+   ],
+   "axe": {
+    "hidden": 38,
+    "of": 232
+   }
+  },
+  "axe": {
+   "hidden": 38,
+   "of": 232
+  },
+  "tris": 3451781
+ },
+ "_info": {
+  "env": {
+   "key": "H1",
+   "id": "lonely_road_afternoon_puresky",
+   "name": "Lonely Road Afternoon (Pure Sky)",
+   "file": "lonely_road_afternoon_puresky_1k.hdr",
+   "w": 1024,
+   "h": 512,
+   "sunU": 0.6,
+   "sunEl": 32,
+   "exposure": 1.12,
+   "hdriSunEl": 9,
+   "sunColor": "#ffd9b4"
+  },
+  "sun": {
+   "phiDeg": 54,
+   "el": 32,
+   "color": "#ffd9b4",
+   "psiDeg": 119
+  },
+  "exposure": 1.12,
+  "errors": [],
+  "pack": {
+   "loaded": 18,
+   "missing": 0,
+   "error": null
+  }
+ },
+ "_buildSec": 49,
+ "10a": {
+  "file": "R10a.png",
+  "pass": true,
+  "fails": [],
+  "gate": {
+   "pass": true,
+   "rule": {
+    "min": 0.08,
+    "union": [
+     "hero"
+    ],
+    "unocc": [
+     "hero"
+    ],
+    "hide": [],
+    "need": []
+   },
+   "covered": 0.4078,
+   "unoccluded": {
+    "hero": 0.959
+   },
+   "clearance": 7.69,
+   "pixels": {
+    "hero": 30261,
+    "agora": 66909,
+    "house": 506,
+    "sign": 7853,
+    "other": 517
+   }
+  },
+  "sol": {
+   "ok": true,
+   "slide": 0,
+   "tried": 1,
+   "why": null
+  },
+  "cam": {
+   "pos": [
+    2.82,
+    5.13,
+    19.54
+   ],
+   "target": [
+    6.15,
+    4.3,
+    3.87
+   ],
+   "fov": 34.00000000000002,
+   "sunAngle": 127
+  },
+  "lt": 0,
+  "size": "M",
+  "shot": "GROUP",
+  "beat": "story",
+  "heights": {
+   "hero": 0.694
+  },
+  "faces": [
+   {
+    "id": "hero",
+    "face": 1,
+    "facing": 0.98
+   }
+  ],
+  "sunAngle": 127,
+  "subjects": [
+   "HERO"
+  ],
+  "sec": 3
+ },
+ "11a": {
+  "file": "R11a.png",
+  "pass": true,
+  "fails": [],
+  "gate": {
+   "pass": true,
+   "rule": {
+    "min": 0.08,
+    "union": [
+     "hero",
+     "crowd"
+    ],
+    "unocc": [
+     "hero",
+     "crowd"
+    ],
+    "hide": [],
+    "need": []
+   },
+   "covered": 0.3052,
+   "unoccluded": {
+    "hero": 0.953,
+    "crowd": 0.918
+   },
+   "clearance": 37.81,
+   "pixels": {
+    "hero": 10799,
+    "crowd": 14537,
+    "prop": 186,
+    "agora": 72268,
+    "house": 455,
+    "sign": 3138,
+    "other": 534
+   }
+  },
+  "sol": {
+   "ok": true,
+   "slide": 0,
+   "tried": 1,
+   "why": null
+  },
+  "cam": {
+   "pos": [
+    4,
+    4.43,
+    28.84
+   ],
+   "target": [
+    6.51,
+    2.75,
+    4.99
+   ],
+   "fov": 36,
+   "sunAngle": 121
+  },
+  "lt": 0,
+  "size": "M",
+  "shot": "GROUP",
+  "beat": "story",
+  "heights": {
+   "hero": 0.402,
+   "folk0": 0.402,
+   "folk1": 0.386
+  },
+  "faces": [
+   {
+    "id": "hero",
+    "face": 1,
+    "facing": 0.91
+   },
+   {
+    "id": "folk0",
+    "face": 1,
+    "facing": 0.24
+   },
+   {
+    "id": "folk1",
+    "face": 1,
+    "facing": 0.06
+   }
+  ],
+  "sunAngle": 121,
+  "subjects": [
+   "HERO",
+   "FOLK:folk0",
+   "FOLK:folk1"
+  ],
+  "sec": 2
+ },
+ "12a": {
+  "file": "R12a.png",
+  "pass": true,
+  "fails": [],
+  "gate": {
+   "pass": true,
+   "rule": {
+    "min": 0.08,
+    "union": [
+     "mino",
+     "sign"
+    ],
+    "unocc": [
+     "mino"
+    ],
+    "hide": [],
+    "need": [
+     "mino",
+     "sign"
+    ]
+   },
+   "covered": 0.1593,
+   "unoccluded": {
+    "mino": 0.997
+   },
+   "clearance": null,
+   "pixels": {
+    "banner": 1085,
+    "prop": 1481,
+    "agora": 58418,
+    "house": 226,
+    "bed": 99,
+    "sign": 683,
+    "other": 172,
+    "mino": 1830
+   }
+  },
+  "sol": {
+   "ok": true,
+   "slide": 0,
+   "tried": 1,
+   "why": null
+  },
+  "cam": {
+   "pos": [
+    6.51,
+    28.55,
+    58.04
+   ],
+   "target": [
+    -6.4,
+    4.78,
+    6.24
+   ],
+   "fov": 44,
+   "sunAngle": 101
+  },
+  "lt": 1.5,
+  "size": "W",
+  "shot": "DRONE_WIDE",
+  "beat": "story",
+  "heights": {},
+  "faces": [],
+  "sunAngle": 101,
+  "subjects": [
+   "MINO",
+   "SIGN"
+  ],
+  "sec": 1
+ }
+}
