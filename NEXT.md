@@ -21,9 +21,8 @@ Current episode: stories/sea-rope ("The Sea Takes One Rope"): script.txt + voice
 ## Process
 Previs before animatic, sequence by sequence, owner approves each: HOOK (F1–F4) → MIDDLE → CLIMAX + PAYOFF → FINAL render. One phase per session; save as you go; the farm (20 shards, keywords on LINE 1 of assets/farm.request) always commits review images; the session opens its own sheets before reporting (LESSONS 1).
 
-## Where we are (2026-12-15, CAST 5 session)
-- Episode: stories/last-floor, branch claude/noobified-last-floor. HOOK APPROVED; hook match 0 again (run 49522488801).
-- LOCKED by Mark: Crest a, Gold kid a, New 13 a (moss), hook, wardrobe, scarf. NOT locked: Dad a hat, Mom a hair.
-- CAST 5 sheet review/last-floor/cast-sheet-5.png (notes cast5-review.md): Dad hats #1-#5, Mom hair #1-#4 (#1 = current). Nothing pinned (LESSONS 19).
-- Recommend Dad hat #5 (cream wide-brim straw hat, 15463896993 etc. in cast5-candidates.json) and Mom hair #3 (ash-brown to cream bob).
-- NEXT STEP: Mark picks by number; then pin the two ids (cast/lastfloor.json, lastfloorCast3, LICENSES), one lfcast4 re-run, write CAST.md + LIBRARY line.
+## Where we are (2026-12-15, CAST 6 session)
+- Episode: stories/last-floor, branch claude/noobified-last-floor. HOOK APPROVED; hook match 0 (run 49526298307).
+- CAST LOCKED (owner picks, 2026-12-15): stories/last-floor/CAST.md. All five look a clean on cast-sheet-4 (Dad: worn wide-brim straw hat s79287746635594_1; Mom: ash-brown bob 101540524155223).
+- Retired items kept as data (cast/lastfloor.json retiredItems); CAST 5 candidates archived in docs/archive/last-floor-cast5-candidates.json.
+- NEXT STEP: Mark decides the next phase (the rest of the episode previs: rows beyond the hook, with this cast).
