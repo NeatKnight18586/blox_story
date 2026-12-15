@@ -34,6 +34,7 @@ try { const r = await page.evaluate(l => window.__lfcast.show(l), [{entry: HERO,
 console.log('HERO', JSON.stringify(rep.hero).slice(0, 400));
 for (const [role, R] of Object.entries(CAST.roles)) for (const [v, entry] of Object.entries(R.variants)) {
   const id = `${role}_${v}`, t0 = Date.now(), errs0 = perr.length;
+  if (entry.retired) { rep.looks[id] = {rendered: false, retired: entry.retired}; continue; }   // CAST 4: the owner picked look a; b / c are data only
   if (entry.missing) { rep.looks[id] = {rendered: false, fail: 'asset_loaded FAIL ' + id + ': ' + entry.missing}; console.log(id, rep.looks[id].fail); continue; }
   try {
     const r = await page.evaluate(l => window.__lfcast.show(l), [{entry: HERO, name: 'hero', x: -2.25}, {entry, name: id, x: 2.25}]);
@@ -46,7 +47,7 @@ for (const [role, R] of Object.entries(CAST.roles)) for (const [v, entry] of Obj
 }
 // CAST 2: Mom / Dad / the 13-year-old, look a, shown again WITH the ROOTS tier scarf (entry.scarfOption; Mark decides) — <ROLE>_a_scarf_pair.png / _face.png
 for (const [role, R] of Object.entries(CAST.roles)) for (const [v, entry] of Object.entries(R.variants)) {
-  if (!entry.scarfOption) continue; const id = `${role}_${v}_scarf`;
+  if (!entry.scarfOption || entry.retired) continue; const id = `${role}_${v}_scarf`;
   if (entry.missing || !rep.looks[`${role}_${v}`]?.rendered) { rep.looks[id] = {rendered: false, fail: 'the look without the scarf did not render (' + (entry.missing ?? rep.looks[`${role}_${v}`]?.fail ?? 'no report') + ')'}; console.log(id, 'FAIL', rep.looks[id].fail); continue; }
   try { const r = await page.evaluate(l => window.__lfcast.show(l), [{entry: HERO, name: 'hero', x: -2.25}, {entry: {...entry, scarf: entry.scarfOption}, name: id, x: 2.25}]);
     await shot(`${id}_pair`, 'group', 0, 400, 400); await shot(`${id}_face`, 'face', 1, 300, 300);
@@ -66,7 +67,7 @@ for (const [role, R] of Object.entries(CAST.roles)) for (const [v, entry] of Obj
 }
 // CAST 3: the cast-wide distinct gate from the wardrobe's own measure (parts/wardrobe.js measureOutfit): top dE2000 >= 10 between any two looks of different roles, no shared hair item
 { const {measureOutfit} = await import('../../parts/wardrobe.js'), {deltaE2000} = await import('../../avatar-style/deltae.js'), L = [];
-  for (const [role, R] of Object.entries(CAST.roles)) for (const [v, e] of Object.entries(R.variants)) if (e.wardrobe) L.push({id: role + v, role, top: measureOutfit(e.wardrobe).top, hair: e.hair?.id != null ? String(e.hair.id) : null});
+  for (const [role, R] of Object.entries(CAST.roles)) for (const [v, e] of Object.entries(R.variants)) if (e.wardrobe && !e.retired) L.push({id: role + v, role, top: measureOutfit(e.wardrobe).top, hair: e.hair?.id != null ? String(e.hair.id) : null});
   const pairs = []; for (const a of L) for (const b of L) if (a.role < b.role) pairs.push({a: a.id, b: b.id, topDE: +deltaE2000(a.top, b.top).toFixed(1), sameHair: !!(a.hair && a.hair === b.hair)});
   const mn = pairs.reduce((m, p) => (!m || p.topDE < m.topDE ? p : m), null);
   rep.distinct = {minTopDE: mn, need: 'top dE2000 >= 10 between any two looks of different roles, no shared hair item', sameHair: pairs.filter(p => p.sameHair), pass: !!pairs.length && mn.topDE >= 10 && !pairs.some(p => p.sameHair)};

@@ -1,5 +1,5 @@
 {
- "_doc": "THE LAST FLOOR cast look-dev, CAST 3 (owner decisions 2026-12-15): 5 roles x 3 looks. Clothes = OUR wardrobe kit (parts/wardrobe.js: classic R6 shirt / pants templates drawn in-repo, entry.wardrobe = {top: {g, c}, bottom: {g, c}}, palette colours, no text / prints); hair + hats = Creator Store / catalog items PINNED by id (data/roblox.json lastfloorCast3, fetched by roblox-fetch.js --pinned on the farm; cache only, D6); Face Pack faces; tier scarves (parts/scarf.js). Built by engine/cast5.js buildCastActor STRICT (a missing asset = AssetMissing naming its id) + the visibility gate (every hair / hat / scarf must draw pixels). Hand-written (CAST 3), not by the picker; `measured` = parts/wardrobe.js measureOutfit. Hero = cast/hero-beanie.json (unchanged).",
+ "_doc": "THE LAST FLOOR cast look-dev, CAST 3 (owner decisions 2026-12-15): 5 roles x 3 looks. Clothes = OUR wardrobe kit (parts/wardrobe.js: classic R6 shirt / pants templates drawn in-repo, entry.wardrobe = {top: {g, c}, bottom: {g, c}}, palette colours, no text / prints); hair + hats = Creator Store / catalog items PINNED by id (data/roblox.json lastfloorCast3, fetched by roblox-fetch.js --pinned on the farm; cache only, D6); Face Pack faces; tier scarves (parts/scarf.js). Built by engine/cast5.js buildCastActor STRICT (a missing asset = AssetMissing naming its id) + the visibility gate (every hair / hat / scarf must draw pixels). Hand-written (CAST 3), not by the picker; `measured` = parts/wardrobe.js measureOutfit. Hero = cast/hero-beanie.json (unchanged). CAST 4 (owner picks 2026-12-15): look a of every role is the pick; looks b / c stay as data, marked `retired` (not rendered, not in the distinct gate). Fixes: NEW13 a tunic MOSS GREEN (wardrobe mosstop), DAD a straw hat without red (pinned 84675967666946), MOM a ash-grey hair (pinned 16358815092).",
  "run": "",
  "hero": "cast/hero-beanie.json",
  "roles": {
@@ -111,7 +111,8 @@
       "pants": "#8A7F70",
       "topVsHeroDE": 28.8,
       "scarf": "GOLD"
-     }
+     },
+     "retired": "CAST 4: owner picked look a (2026-12-15); kept as data, not rendered"
     },
     "c": {
      "preset": {
@@ -161,7 +162,8 @@
       "pants": "#5D5E64",
       "topVsHeroDE": 16.8,
       "scarf": "GOLD"
-     }
+     },
+     "retired": "CAST 4: owner picked look a (2026-12-15); kept as data, not rendered"
     }
    }
   },
@@ -261,7 +263,8 @@
       "pants": "#6C938F",
       "topVsHeroDE": 30.7,
       "scarf": null
-     }
+     },
+     "retired": "CAST 4: owner picked look a (2026-12-15); kept as data, not rendered"
     },
     "c": {
      "preset": {
@@ -308,7 +311,8 @@
       "pants": "#6D9491",
       "topVsHeroDE": 27,
       "scarf": null
-     }
+     },
+     "retired": "CAST 4: owner picked look a (2026-12-15); kept as data, not rendered"
     }
    }
   },
@@ -414,7 +418,8 @@
       "pants": "#7A614F",
       "topVsHeroDE": 29.5,
       "scarf": null
-     }
+     },
+     "retired": "CAST 4: owner picked look a (2026-12-15); kept as data, not rendered"
     },
     "c": {
      "preset": {
@@ -456,7 +461,8 @@
       "pants": "#675142",
       "topVsHeroDE": 26.8,
       "scarf": null
-     }
+     },
+     "retired": "CAST 4: owner picked look a (2026-12-15); kept as data, not rendered"
     }
    }
   },
@@ -556,7 +562,8 @@
       "pants": "#7B6474",
       "topVsHeroDE": 31.3,
       "scarf": "GOLD"
-     }
+     },
+     "retired": "CAST 4: owner picked look a (2026-12-15); kept as data, not rendered"
     },
     "c": {
      "preset": {
@@ -603,12 +610,13 @@
       "pants": "#897E70",
       "topVsHeroDE": 31.3,
       "scarf": "GOLD"
-     }
+     },
+     "retired": "CAST 4: owner picked look a (2026-12-15); kept as data, not rendered"
     }
    }
   },
   "NEW13": {
-   "about": "a root-town girl, 13: a simple tunic / tee in warm apricot, a hopeful look",
+   "about": "a root-town girl, 13: a simple tunic in moss green (CAST 4: apricot read as bare skin), a hopeful look",
    "rows": [
     49
    ],
@@ -628,7 +636,7 @@
       "top": {
        "g": "tunic",
        "c": {
-        "main": "#E3A878"
+        "main": "#879360"
        }
       },
       "bottom": {
@@ -652,9 +660,9 @@
       ]
      },
      "measured": {
-      "top": "#D9A173",
+      "top": "#818C5C",
       "pants": "#6C7884",
-      "topVsHeroDE": 21.2,
+      "topVsHeroDE": 29.6,
       "scarf": null
      }
     },
@@ -701,7 +709,8 @@
       "pants": "#79604E",
       "topVsHeroDE": 22.7,
       "scarf": null
-     }
+     },
+     "retired": "CAST 4: owner picked look a (2026-12-15); kept as data, not rendered"
     },
     "c": {
      "preset": {
@@ -746,7 +755,8 @@
       "pants": "#675142",
       "topVsHeroDE": 23.7,
       "scarf": null
-     }
+     },
+     "retired": "CAST 4: owner picked look a (2026-12-15); kept as data, not rendered"
     }
    }
   }

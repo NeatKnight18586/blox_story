@@ -101,10 +101,19 @@ test('cast: Crest always wears the owner\'s top hat 116538314513981 + long blond
 test('cast: roles never share a hair item, and no two looks of different roles share a colour family (top hue family) + silhouette (top garment + hat)', () => {
   const hair = new Map(); for (const [role, v, e] of looks()) if (e.hair?.id != null) { const k = String(e.hair.id), o = hair.get(k); assert.ok(!o || o === role, `hair ${k} on ${o} and ${role}`); hair.set(k, role); }
   const fam = h => { const [hh, s, l] = hsl(h); return s < .12 ? 'neutral' : hh < 50 ? 'warm' : hh < 75 ? 'yellow-olive' : hh < 160 ? 'green' : hh < 200 ? 'teal' : hh < 255 ? 'blue' : hh < 300 ? 'violet' : 'pink'; };
-  const L = looks().map(([role, v, e]) => ({id: role + v, role, top: measureOutfit(e.wardrobe).top, g: e.wardrobe.top.g, hat: e.hat?.id ?? null}));
+  const L = looks().filter(([, , e]) => !e.retired).map(([role, v, e]) => ({id: role + v, role, top: measureOutfit(e.wardrobe).top, g: e.wardrobe.top.g, hat: e.hat?.id ?? null}));   // CAST 4: retired looks (b / c) are data only
   for (const a of L) for (const b of L) { if (a.role >= b.role) continue;
     assert.ok(deltaE2000(a.top, b.top) >= 10, `${a.id} vs ${b.id}: tops dE ${deltaE2000(a.top, b.top).toFixed(1)} < 10`);
     assert.ok(!(fam(a.top) === fam(b.top) && a.g === b.g && String(a.hat) === String(b.hat)), `${a.id} vs ${b.id}: same colour family + silhouette`); }
   // the Gold kid: a different colour family AND hair from Crest (both GOLD)
   for (const g of Object.values(CAST.roles.GOLDKID.variants)) for (const c of Object.values(CAST.roles.CREST.variants)) { assert.notEqual(fam(measureOutfit(g.wardrobe).top), fam(measureOutfit(c.wardrobe).top)); assert.notEqual(String(g.hair?.id), String(c.hair?.id)); }
+});
+
+// ---- CAST 4 (owner picks 2026-12-15): look a of every role; b / c retired (kept as data); the three fixes ----------------------------------------------------------------------
+test('cast 4: look a is the pick of every role, b / c retired; NEW13 a moss green (not skin, >= 10 from Crest sage)', () => {
+  for (const [role, v, e] of looks()) assert.equal(!!e.retired, v !== 'a', role + v);
+  const n = CAST.roles.NEW13.variants.a, top = measureOutfit(n.wardrobe).top, crest = measureOutfit(CAST.roles.CREST.variants.a.wardrobe).top;
+  assert.equal(n.wardrobe.top.c.main, P.mosstop); const [h] = hsl(top); assert.ok(h >= 60 && h <= 100, 'moss hue ' + h);
+  assert.ok(deltaE2000(top, crest) >= 10, `NEW13 a vs CREST a sage dE ${deltaE2000(top, crest).toFixed(1)} < 10`);
+  assert.ok(deltaE2000(top, n.preset.skin) >= 20, `NEW13 a top vs her skin dE ${deltaE2000(top, n.preset.skin).toFixed(1)} < 20`);
 });

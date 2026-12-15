@@ -21,7 +21,8 @@ export const WARDROBE_PALETTE = Object.freeze({
   ivory: '#E6DECB', oat: '#D3C3A3', stone: '#B9AE9B', dove: '#A9AAAD', charcoal: '#5E5F66', taupe: '#8C8172', shoe: '#5A4636', sole: '#3E3128',
   sage: '#93AE8C', slate: '#7F93B0', moss: '#7F8A5C', khaki: '#A8986E', tan: '#B49572', brown: '#7B6250', umber: '#6A5444', canvas: '#C2B28E',
   seaglass: '#86ABA6', teal: '#6E9692', rose: '#D49AB4', mauve: '#B48BA6', lavender: '#B3A0CF', apricot: '#E3A878', peach: '#E8BC94', sand: '#D8B98F',
-  denimgrey: '#6E7A86', plum: '#7D6676'});
+  denimgrey: '#6E7A86', plum: '#7D6676',
+  mosstop: '#879360'});   // CAST 4 (owner 2026-12-15): moss green lifted just enough for the top lightness rule (moss #7F8A5C measures .43 < .45 as a top)
 export const GARMENTS = Object.freeze({
   tee: {layer: 'shirt', need: ['main'], opt: ['trim'], about: 'plain tee: ribbed crew neck, short sleeves, hem stitching'},
   collared: {layer: 'shirt', need: ['main'], opt: ['button'], about: 'collared shirt: collar, button placket, chest pocket, long sleeves with cuffs'},
