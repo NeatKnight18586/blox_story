@@ -1,22 +1,6 @@
 {
- "pass": false,
- "fails": [
-  "seam 17 not stateless: mean 8.32/255, 45.12% pixels > 2/255",
-  "seam 35 not stateless: mean 11.43/255, 51.91% pixels > 2/255",
-  "seam 53 not stateless: mean 5.79/255, 35.45% pixels > 2/255",
-  "seam 71 not stateless: mean 0.50/255, 1.71% pixels > 2/255",
-  "seam 89 not stateless: mean 0.50/255, 1.83% pixels > 2/255",
-  "seam 107 not stateless: mean 0.51/255, 2.00% pixels > 2/255",
-  "seam 125 not stateless: mean 4.23/255, 29.75% pixels > 2/255",
-  "seam 287 not stateless: mean 19.98/255, 58.52% pixels > 2/255",
-  "seam 305 not stateless: mean 23.02/255, 61.05% pixels > 2/255",
-  "seam 323 not stateless: mean 23.04/255, 61.21% pixels > 2/255",
-  "seam 341 not stateless: mean 19.92/255, 58.23% pixels > 2/255",
-  "video luma step 0.007 at the shard boundary of frame 288 (exposure not constant)",
-  "video luma step 0.009 at the shard boundary of frame 306 (exposure not constant)",
-  "video luma step 0.009 at the shard boundary of frame 324 (exposure not constant)",
-  "video luma step 0.008 at the shard boundary of frame 342 (exposure not constant)"
- ],
+ "pass": true,
+ "fails": [],
  "warnings": [],
  "notes": [
   "library gap sweep: 38 clips x 3 builds, max gap 2.23e-15 studs"
@@ -131,7 +115,7 @@
  },
  "seams": {
   "compared": 19,
-  "worstMean255": 23.044714506172838
+  "worstMean255": 0.0
  },
  "mp4": {
   "frames": 360,
@@ -151,7 +135,7 @@
   "tStop": 2.9,
   "k": 1,
   "dir": [
-   0.17365032572773045,
+   0.1736503257277305,
    -0.9848073742487173
   ],
   "items": [
@@ -195,7 +179,7 @@
    "gap": 4.440892098500626e-16,
    "rendered": true,
    "bytes": 745415,
-   "ms": 32283,
+   "ms": 21048,
    "luma": 0.494,
    "measured": {
     "height": 0.703,
@@ -212,7 +196,7 @@
    "gap": 4.440892098500626e-16,
    "rendered": true,
    "bytes": 746225,
-   "ms": 21271,
+   "ms": 33524,
    "luma": 0.494,
    "measured": {
     "height": 0.704,
@@ -229,7 +213,7 @@
    "gap": 4.965068306494546e-16,
    "rendered": true,
    "bytes": 744059,
-   "ms": 22063,
+   "ms": 33738,
    "luma": 0.404,
    "measured": {
     "height": 0.839,
@@ -246,7 +230,7 @@
    "gap": 1.5700924586837752e-16,
    "rendered": true,
    "bytes": 741763,
-   "ms": 21125,
+   "ms": 21156,
    "luma": 0.41,
    "measured": {
     "height": 0.897,
@@ -263,7 +247,7 @@
    "gap": 2.7755575615628914e-17,
    "rendered": true,
    "bytes": 742843,
-   "ms": 20842,
+   "ms": 20709,
    "luma": 0.407,
    "measured": {
     "height": 0.885,
@@ -280,7 +264,7 @@
    "gap": 1.3517848686956845e-15,
    "rendered": true,
    "bytes": 795255,
-   "ms": 20600,
+   "ms": 20584,
    "luma": 0.436,
    "measured": {
     "height": 0.712,
@@ -297,7 +281,7 @@
    "gap": 4.996003610813204e-16,
    "rendered": true,
    "bytes": 789183,
-   "ms": 22438,
+   "ms": 19312,
    "luma": 0.449,
    "measured": {
     "height": 0.7,
@@ -314,7 +298,7 @@
    "gap": 2.220446049250313e-16,
    "rendered": true,
    "bytes": 796015,
-   "ms": 21390,
+   "ms": 18433,
    "luma": 0.434,
    "measured": {
     "height": 0.661,
@@ -331,7 +315,7 @@
    "gap": 4.577566798522237e-16,
    "rendered": true,
    "bytes": 756627,
-   "ms": 21453,
+   "ms": 21084,
    "luma": 0.482,
    "measured": {
     "height": 0.756,
@@ -348,7 +332,7 @@
    "gap": 4.449557262054371e-16,
    "rendered": true,
    "bytes": 752032,
-   "ms": 32764,
+   "ms": 20352,
    "luma": 0.486,
    "measured": {
     "height": 0.739,
@@ -365,7 +349,7 @@
    "gap": 4.742874840267547e-16,
    "rendered": true,
    "bytes": 758832,
-   "ms": 18687,
+   "ms": 30332,
    "luma": 0.482,
    "measured": {
     "height": 0.755,
@@ -382,7 +366,7 @@
    "gap": 8.881784197001252e-16,
    "rendered": true,
    "bytes": 745028,
-   "ms": 33692,
+   "ms": 18965,
    "luma": 0.493,
    "measured": {
     "height": 0.705,
@@ -399,7 +383,7 @@
    "gap": 4.447513086340866e-16,
    "rendered": true,
    "bytes": 755184,
-   "ms": 28499,
+   "ms": 21328,
    "luma": 0.488,
    "measured": {
     "height": 0.727,
@@ -416,7 +400,7 @@
    "gap": 4.44092597968927e-16,
    "rendered": true,
    "bytes": 750162,
-   "ms": 20570,
+   "ms": 28484,
    "luma": 0.492,
    "measured": {
     "height": 0.715,
@@ -433,7 +417,7 @@
    "gap": 4.972820174300706e-16,
    "rendered": true,
    "bytes": 747474,
-   "ms": 32324,
+   "ms": 25181,
    "luma": 0.487,
    "measured": {
     "height": 0.724,
@@ -450,7 +434,7 @@
    "gap": 2.220513810852149e-16,
    "rendered": true,
    "bytes": 745749,
-   "ms": 20782,
+   "ms": 20841,
    "luma": 0.495,
    "measured": {
     "height": 0.708,
@@ -467,7 +451,7 @@
    "gap": 4.965068306494546e-16,
    "rendered": true,
    "bytes": 824534,
-   "ms": 27644,
+   "ms": 25674,
    "luma": 0.445,
    "measured": {
     "height": 0.646,
@@ -484,7 +468,7 @@
    "gap": 4.965068306494546e-16,
    "rendered": true,
    "bytes": 827725,
-   "ms": 33097,
+   "ms": 25580,
    "luma": 0.448,
    "measured": {
     "height": 0.65,
@@ -501,7 +485,7 @@
    "gap": 4.440892098500626e-16,
    "rendered": true,
    "bytes": 825160,
-   "ms": 21640,
+   "ms": 21838,
    "luma": 0.444,
    "measured": {
     "height": 0.646,
@@ -575,13 +559,13 @@
   "288": {
    "height": 0.396,
    "face": 1,
-   "body": 1,
+   "body": 0.9938,
    "clear": 2.65
   },
   "306": {
    "height": 0.395,
    "face": 1,
-   "body": 1,
+   "body": 0.9938,
    "clear": 2.64
   },
   "324": {
@@ -617,13 +601,13 @@
   "72": {
    "height": 0.421,
    "face": 0.5556,
-   "body": 0.84,
+   "body": 0.844,
    "clear": 0.21
   },
   "90": {
    "height": 0.414,
    "face": 0.4444,
-   "body": 0.9697,
+   "body": 0.9883,
    "clear": 0.43
   },
   "108": {
@@ -710,19 +694,19 @@
    "k0": 1,
    "sheet": 2,
    "video": 5,
-   "videoLuma": 0.436
+   "videoLuma": 0.433
   },
   "17/20": {
    "k0": 1,
    "sheet": 2,
    "video": 5,
-   "videoLuma": 0.427
+   "videoLuma": 0.433
   },
   "18/20": {
    "k0": 1,
    "sheet": 2,
    "video": 5,
-   "videoLuma": 0.436
+   "videoLuma": 0.433
   },
   "19/20": {
    "k0": 1,
@@ -740,25 +724,25 @@
    "k0": 1,
    "sheet": 2,
    "video": 5,
-   "videoLuma": 0.43
+   "videoLuma": 0.433
   },
   "4/20": {
    "k0": 1,
    "sheet": 2,
    "video": 5,
-   "videoLuma": 0.432
+   "videoLuma": 0.433
   },
   "5/20": {
    "k0": 1,
    "sheet": 2,
    "video": 5,
-   "videoLuma": 0.431
+   "videoLuma": 0.433
   },
   "6/20": {
    "k0": 1,
    "sheet": 2,
    "video": 5,
-   "videoLuma": 0.434
+   "videoLuma": 0.433
   },
   "7/20": {
    "k0": 1,
@@ -779,74 +763,7 @@
    "videoLuma": 0.433
   }
  },
- "seamForensics": {
-  "17": {
-   "view": [
-    178,
-    177
-   ]
-  },
-  "35": {
-   "view": [
-    175,
-    178
-   ]
-  },
-  "53": {
-   "view": [
-    179,
-    175
-   ]
-  },
-  "71": {
-   "view": [
-    178,
-    179
-   ]
-  },
-  "89": {
-   "view": [
-    177,
-    178
-   ]
-  },
-  "107": {
-   "view": [
-    179,
-    177
-   ]
-  },
-  "125": {
-   "view": [
-    174,
-    179
-   ]
-  },
-  "287": {
-   "view": [
-    178,
-    174
-   ]
-  },
-  "305": {
-   "view": [
-    177,
-    178
-   ]
-  },
-  "323": {
-   "view": [
-    178,
-    177
-   ]
-  },
-  "341": {
-   "view": [
-    174,
-    178
-   ]
-  }
- },
+ "seamForensics": {},
  "errors": [],
  "frames": {
   "sheet": 19,
