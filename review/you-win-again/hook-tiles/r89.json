@@ -136,43 +136,53 @@
    "statues": [
     {
      "i": 1,
-     "beanie": false
+     "beanie": false,
+     "pose": "idle"
     },
     {
      "i": 2,
-     "beanie": false
+     "beanie": false,
+     "pose": "shrug"
     },
     {
      "i": 3,
-     "beanie": false
+     "beanie": false,
+     "pose": "thinker"
     },
     {
      "i": 4,
-     "beanie": false
+     "beanie": false,
+     "pose": "idle"
     },
     {
      "i": 5,
-     "beanie": false
+     "beanie": false,
+     "pose": "point"
     },
     {
      "i": 6,
-     "beanie": true
+     "beanie": true,
+     "pose": "idle"
     },
     {
      "i": 7,
-     "beanie": false
+     "beanie": false,
+     "pose": "wave"
     },
     {
      "i": 8,
-     "beanie": false
+     "beanie": false,
+     "pose": "idle"
     },
     {
      "i": 9,
-     "beanie": false
+     "beanie": false,
+     "pose": "sit"
     },
     {
      "i": 10,
-     "beanie": false
+     "beanie": false,
+     "pose": "idle"
     }
    ],
    "axe": {
@@ -214,12 +224,13 @@
    "error": null
   }
  },
- "_buildSec": 53,
+ "_buildSec": 54,
  "8a": {
   "file": "R08a.png",
   "pass": false,
   "fails": [
-   "visibility: covered 0.3269, unoccluded {\"zeus\":0.671,\"jar\":1}, clearance null, need []"
+   "visibility: covered 0, unoccluded {}, clearance null, need []",
+   "face zeus: 0 % visible, facing 0.99"
   ],
   "gate": {
    "pass": false,
@@ -229,67 +240,54 @@
      "zeus",
      "jar"
     ],
-    "unocc": [
-     "zeus",
-     "jar"
-    ],
+    "unocc": [],
     "hide": [],
     "need": []
    },
-   "covered": 0.3269,
-   "unoccluded": {
-    "zeus": 0.671,
-    "jar": 1
-   },
+   "covered": 0,
+   "unoccluded": {},
    "clearance": null,
    "pixels": {
-    "banner": 6025,
-    "prop": 15319,
-    "agora": 46048,
-    "house": 133,
-    "bed": 98,
-    "sign": 7122,
-    "other": 66,
-    "zeus": 13352,
-    "jar": 3293,
-    "beanie": 32
+    "agora": 126888,
+    "house": 51,
+    "other": 61
    }
   },
   "sol": {
    "ok": true,
    "slide": 0,
-   "tried": 1,
+   "tried": 0,
    "why": null
   },
   "cam": {
    "pos": [
-    5.47,
-    8.94,
-    25.07
+    3,
+    5.8,
+    -15.6
    ],
    "target": [
-    -1.64,
-    6.68,
-    0.29
+    -14,
+    4.4,
+    -21.2
    ],
-   "fov": 34.000000000000014,
-   "sunAngle": 99
+   "fov": 40,
+   "sunAngle": 43.2
   },
   "lt": 0,
   "size": "M",
   "shot": "GROUP",
   "beat": "story",
   "heights": {
-   "zeus": 0.515
+   "zeus": 0.587
   },
   "faces": [
    {
     "id": "zeus",
-    "face": 1,
-    "facing": 1
+    "face": 0,
+    "facing": 0.99
    }
   ],
-  "sunAngle": 99,
+  "sunAngle": 43.2,
   "subjects": [
    "ZEUS",
    "JAR"
@@ -298,12 +296,10 @@
  },
  "9a": {
   "file": "R09a.png",
-  "pass": false,
-  "fails": [
-   "visibility: covered 0.65, unoccluded {\"zeus\":1}, clearance 1.76, need []"
-  ],
+  "pass": true,
+  "fails": [],
   "gate": {
-   "pass": false,
+   "pass": true,
    "rule": {
     "min": 0.08,
     "union": [
@@ -313,43 +309,45 @@
      "zeus"
     ],
     "hide": [],
-    "need": []
+    "need": [
+     "crowd"
+    ]
    },
-   "covered": 0.65,
+   "covered": 0.8167,
    "unoccluded": {
     "zeus": 1
    },
-   "clearance": 1.76,
+   "clearance": 5.1,
    "pixels": {
-    "banner": 993,
-    "agora": 19787,
-    "house": 183,
-    "bed": 27,
-    "other": 43,
-    "zeus": 73922
+    "crowd": 14784,
+    "medusa": 254,
+    "agora": 15807,
+    "house": 117,
+    "other": 99,
+    "zeus": 71731
    }
   },
   "sol": {
    "ok": true,
    "slide": 0,
-   "tried": 1,
+   "tried": 0,
    "why": null
   },
   "cam": {
    "pos": [
-    -0.02,
-    6.52,
-    5.28
+    -1.3,
+    4.8,
+    8.6
    ],
    "target": [
-    -1.16,
-    6.32,
-    -0.07
+    -1,
+    4.8,
+    0.5
    ],
-   "fov": 41.73098603601478,
-   "sunAngle": 103
+   "fov": 44,
+   "sunAngle": 117.1
   },
-  "lt": 1.5,
+  "lt": 0,
   "size": "CU",
   "shot": "CLOSE",
   "beat": "story",
@@ -358,10 +356,10 @@
    {
     "id": "zeus",
     "face": 1,
-    "facing": 1
+    "facing": 0.99
    }
   ],
-  "sunAngle": 103,
+  "sunAngle": 117.1,
   "subjects": [
    "ZEUS"
   ],
