@@ -51,6 +51,7 @@ jobs:
       run_theatre: ${{ steps.p.outputs.run_theatre }}
       run_greek3: ${{ steps.p.outputs.run_greek3 }}
       run_greek5: ${{ steps.p.outputs.run_greek5 }}
+      run_ywaprevis: ${{ steps.p.outputs.run_ywaprevis }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -1109,6 +1110,124 @@ jobs:
       - name: Red when the join, an asset or a gate failed
         if: steps.join.outcome == 'failure' || needs.greek5prep.result != 'success'
         run: echo "greek5 failed - see review/you-win-again/greek5-join.txt, greek5-gates.json" && exit 1
+
+  # YWA-PREVIS-1 (keyword `ywaprevis`, You Win Again): the HOOK previs rows 1-12 of stories/you-win-again/hook.json through engine/fixtures/greek5 (real assets, look5) with the SHOT KIT camera (engine/shotkit.js).
+  # ywaprevisprep = greek5prep (Roblox greek2 + greek3 lists incl. ZEUS + MINO, CC0 caches, paced, cache only, D6); 5 shards commit their own tiles + gate JSON BEFORE the join; the join only assembles from the repo
+  # -> review/you-win-again/hook-previs.png + hook-previs-phone.png + hook-gates.json + hook-seq.json and commits them ITSELF, ALWAYS.
+  ywaprevisprep:
+    needs: plan
+    if: needs.plan.outputs.run_ywaprevis == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {render: 'false', roblox: 'false'}
+      - name: Fetch the hero parts + face pack + the greek2 / greek3 lists (paced key route, 429 back-off); a missing item is a hard FAIL naming its id
+        env: {ROBLOX_API_KEY: '${{ secrets.ROBLOX_API_KEY }}'}
+        run: |
+          mkdir -p renders/ywaprevisprep review/you-win-again
+          { node scripts/v2/roblox-fetch.js --facepack --cast --report renders/ywaprevisprep/hero.json; node scripts/v2/roblox-fetch.js --greek2 --report renders/ywaprevisprep/fetch.json; node scripts/v2/roblox-fetch.js --greek3 --report renders/ywaprevisprep/fetch3.json; } 2>&1 | tee review/you-win-again/hook-prep.txt || true
+          echo "(the greek2 list carries the known non-downloadable Colosseum set #13, a red fetch; GREEK-5 needs the hero + MA OA MED2 T1-T6 PET + the G346 temple: hard-checked below)" | tee -a review/you-win-again/hook-prep.txt
+          node scripts/v2/greek2-entries.js 2>&1 | tee -a review/you-win-again/hook-prep.txt
+          node scripts/v2/greek3-entries.js 2>&1 | tee -a review/you-win-again/hook-prep.txt
+          node -e "const G=require('./cast/greek3.json');const bad=['MA','OA','MED2','PET','ZEUS','MINO','T1','T2','T3','T4','T5','T6'].filter(k=>!G.TILES.find(t=>t.key===k&&t.ok&&(t.entry||t.kind==='prop')));if(bad.length||!require('./cast/greek2.json').HERO){console.log('YWAPREVIS ASSET FAIL: tiles',bad);process.exit(1)}console.log('greek5 cast OK');const S=require('./cast/greek2.json').SETS.find(s=>s.id===2858677739);console.log('G346 temple', S&&S.ok?'OK':'NOT IMPORTED (the fixture falls back to the own temple front, reported)')" 2>&1 | tee -a review/you-win-again/hook-prep.txt; exit ${PIPESTATUS[0]}
+      - name: Poly Haven CC0 - HDRI H1, ground grass, dark wood (the theatre caches)
+        run: |
+          python3 scripts/v2/theatre-cc0.py --out renders/cache/theatre --report renders/ywaprevisprep/theatre-cc0.json 2>&1 | tee -a review/you-win-again/hook-prep.txt
+          python3 -c "import json;m=json.load(open('renders/cache/theatre/manifest.json'));bad=[k for k in ('H1',) if m['hdri'].get(k,{}).get('error') or not m['hdri'].get(k,{}).get('file')]+[k for k in ('grass','wood') if m.get(k,{}).get('error')];print('YWAPREVIS CC0', {k:v.get('id') for k,v in m['hdri'].items()}, m.get('grass',{}).get('id'), m.get('wood',{}).get('id'));exit(1 if bad else 0)" 2>&1 | tee -a review/you-win-again/hook-prep.txt; exit ${PIPESTATUS[0]}
+      - name: Save the Roblox cache under this run's own key
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: assets/roblox
+          key: roblox-ywa-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Stage
+        if: always()
+        run: mkdir -p out && cp --parents cast/greek2.json cast/greek3.json review/you-win-again/hook-prep.txt out/ 2>/dev/null || true; cp -a --parents renders/cache/theatre out/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: ywaprevisprep-out, path: out, retention-days: 3}
+
+  ywaprevisshard:
+    needs: [plan, ywaprevisprep]
+    if: needs.plan.outputs.run_ywaprevis == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: r1, cmd: 'node scripts/v2/ywa-previs-shard.js --out renders/ywa --rows 1'}
+          - {name: r234, cmd: 'node scripts/v2/ywa-previs-shard.js --out renders/ywa --rows 2,3,4'}
+          - {name: r567, cmd: 'node scripts/v2/ywa-previs-shard.js --out renders/ywa --rows 5,6,7'}
+          - {name: r89, cmd: 'node scripts/v2/ywa-previs-shard.js --out renders/ywa --rows 8,9'}
+          - {name: r1012, cmd: 'node scripts/v2/ywa-previs-shard.js --out renders/ywa --rows 10,11,12'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - name: Restore EXACTLY the ywaprevisprep Roblox cache
+        uses: actions/cache/restore@v4
+        with:
+          path: assets/roblox
+          key: roblox-ywa-${{ github.run_id }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with: {name: ywaprevisprep-out, path: art-tp}
+      - name: Render this shard's tiles
+        run: |
+          cp -a art-tp/cast/. cast/; mkdir -p renders/ywa renders/cache; cp -a art-tp/renders/cache/theatre renders/cache/
+          ${{ matrix.cmd }} | tee renders/ywa/${{ matrix.name }}.txt || true
+          cp renders/ywa/shard.json renders/ywa/${{ matrix.name }}.json 2>/dev/null || true; rm -f renders/ywa/shard.json
+      - name: SAVE AS YOU GO - commit this shard's tiles + gate JSON before the join (never the Roblox files, D6)
+        if: always()
+        run: |
+          mkdir -p review/you-win-again/hook-tiles; cp renders/ywa/*.png renders/ywa/*.json renders/ywa/*.txt review/you-win-again/hook-tiles/ 2>/dev/null || true
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
+          git add review/you-win-again/hook-tiles
+          git diff --cached --quiet || { git commit -m "farm: YWA previs tiles ${{ matrix.name }} (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4 5 6; do git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((RANDOM % 8 + 3)); done; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'ywaprevisshard-${{ matrix.name }}', path: renders/ywa, retention-days: 2}
+
+  ywaprevis:
+    needs: [plan, ywaprevisprep, ywaprevisshard]
+    if: always() && !cancelled() && needs.plan.outputs.run_ywaprevis == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: ./.github/actions/farm-setup
+        with: {render: 'false', roblox: 'false'}
+      - name: Pull the shards' committed tiles (the join only assembles, from the repo)
+        run: git pull --rebase --autostash origin ${{ github.ref_name }} || true
+      - uses: actions/download-artifact@v4
+        with: {name: ywaprevisprep-out, path: art-tp}
+        continue-on-error: true
+      - name: Join the committed tiles -> review/you-win-again/hook-previs.png (<= 1600 px) + hook-previs-phone.png + hook-gates.json; sequenceRules; tests
+        id: join
+        continue-on-error: true
+        run: |
+          pip install --break-system-packages pillow >/dev/null 2>&1 || pip install pillow
+          mkdir -p review/you-win-again; rc=0
+          cp art-tp/review/you-win-again/hook-prep.txt review/you-win-again/ 2>/dev/null || true
+          { for f in review/you-win-again/hook-tiles/*.txt; do echo "== $f"; cat "$f"; done; } > review/you-win-again/hook-join.txt
+          python3 scripts/v2/ywa-previs-join.py --dir review/you-win-again/hook-tiles --out review/you-win-again 2>&1 | tee -a review/you-win-again/hook-join.txt || rc=1
+          node scripts/v2/ywa-previs-seq.js review/you-win-again 2>&1 | tee -a review/you-win-again/hook-join.txt || rc=1
+          node --test tests/v2/ywa-hook.test.js tests/v2/shotkit.test.js 2>&1 | tail -8 | tee -a review/you-win-again/hook-join.txt || rc=1
+          exit $rc
+      - name: Commit the results (always; never the Roblox files, D6)
+        if: always()
+        run: |
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
+          git add review/you-win-again
+          if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
+          git diff --cached --quiet || { git commit -m "farm: YWA hook previs sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3; do git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep 5; done; }
+      - name: Red when the join, an asset or a gate failed
+        if: steps.join.outcome == 'failure' || needs.ywaprevisprep.result != 'success'
+        run: echo "ywaprevis failed - see review/you-win-again/hook-join.txt, hook-gates.json" && exit 1
 
   collect:
     needs: [plan, gates, golden, flight, move, lock, ocean, ocean-flight, ocean-gate, fleet, kraken, sea2]

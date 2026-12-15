@@ -15,7 +15,8 @@ import {setFaceSet6, setDashBrows6, setFace6} from '../../../avatar-style/faces6
 import {loadItem, robloxProp} from '../../roblox.js';
 import {buildStoreCastActor} from '../../store6.js';
 import {paintActor, CREW} from '../../paint5.js';
-import {THEATRE, buildTheatre, crowdSeats, stageMark, treeSpots, caveaOuter, sundialDisc} from '../../../parts/locations/theatre.js';
+import {THEATRE, buildTheatre, crowdSeats, stageMark, treeSpots, caveaOuter, sundialDisc, statueSlot} from '../../../parts/locations/theatre.js';
+import {solveShot, heightFrac, groupRule, isGroupShot, SHOT_TYPES, unionBox} from '../../shotkit.js';   // YWA hook previs (opt-in spec.previs)
 import {AGORA, buildAgora, buildChariot, mark as agoraMark, benchSeats, chariotAt, dustAt, colX, extent} from '../../../parts/locations/agora.js';
 import {HOUSE, buildHouse, mark as houseMark, plateSpots, candleAt} from '../../../parts/locations/house.js';
 import {cypressCard} from '../../../parts/locations/cypress.js';
@@ -178,6 +179,7 @@ async function build(spec) {
     for (const [i, k] of spec.folk.entries()) await mk('folk' + i, k, {cls: 'crowd'});
     await mk('heroKid', kidOf(spec.hero), {cls: 'kidpair', world: W.TH}); await mk('maeKid', kidOf(spec.mae), {cls: 'kidpair', world: W.TH});
     { const d = LOCAL ? {ok: true, meshes: [1]} : await loadItem(base, spec.pet.id); if (!d?.ok || !d.meshes?.length) { rep.errors.push(`prop ${spec.pet.id} (pet) not in the cache (hard FAIL, LESSONS 4)`); } else { const pet = LOCAL ? localSnake() : robloxProp(T, base, d, {height: null}); const m0 = Math.max(...pet.userData.size); pet.scale.setScalar(spec.pet.longest / m0); pet.updateMatrixWorld(true); const bb = new T.Box3().setFromObject(pet), c = bb.getCenter(new T.Vector3()); const hold = new T.Group(); pet.position.set(-c.x, -bb.min.y, -c.z); hold.add(pet); hold.updateMatrixWorld(true); hold.userData.cls = 'pet'; hold.visible = false; W.HO.add(hold); S.pet = {hold, pet, ...petBlinkKit(pet, spec.pet, hold)}; rep.pet = {size: bb.getSize(new T.Vector3()).toArray().map(v => +v.toFixed(2)), ...S.pet.info}; } }
+    if (spec.previs) await buildPrevis(spec, rep);   // YWA-PREVIS-1 (opt-in): Zeus, the statue row, the name jar, the Minotaur
     world.updateMatrixWorld(true); let tris = 0; world.traverse(o => { if (o.isMesh && o.geometry) tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); }); rep.tris = Math.round(tris);
   } catch (e) { rep.errors.push(String(e.message ?? e).slice(0, 500)); }
   return rep;
@@ -289,4 +291,92 @@ function tile(name, {w = 960, h = 540} = {}) {
   return {png: render(win.cam, w, h), gate: win.m, cam: camOut(win.cam), tried};
 }
 const info = () => ({env: ENV.info, sun: {phiDeg: +(sunPhi / D).toFixed(1), el: +ENV.sunEl.toFixed(1), color: ENV.sunColor, psiDeg: +(PSI / D).toFixed(1)}, exposure: EXPO0, errors, pack: FP ? {loaded: FP.loaded ?? 0, missing: (FP.missing ?? []).length, error: FP.error ?? null} : null});
-window.__g5 = {build, tile, info, T, fitStore, S};
+// ---- YWA HOOK PREVIS (YWA-PREVIS-1, opt-in: build(spec with spec.previs) + window.__g5.previs(row, variant)) -----------------------------------------------------------------------------
+// The PICTURE_LOCK hook rows 1-12 (stories/you-win-again/hook.json) rendered through THIS stage (same look5 light, same assets as the GREEK-5 sets) with the SHOT KIT camera (engine/shotkit.js:
+// group framing + deoccluder + group rule, 9:16). Adds only: Zeus (GREEK-2 #3, 1.2x), the 10 marble statues + the beanie statue on the theatre's plinths, the name jar (store amphora on a stand),
+// the Minotaur prop (axe removed by name / grey, as greek2's hideParts), staging per row, and the gate. A missing asset = hard FAIL naming its id (LESSONS 4); LOCAL stand-ins never reach a farm sheet (LESSONS 5).
+for (const [k, c] of Object.entries({zeus: [255, 0, 128], jar: [60, 255, 140], mino: [200, 0, 255], statuesR: [255, 200, 120], statuesL: [120, 200, 255], beanie: [255, 120, 200]})) { PAL[k] = c; IDM[k] = new T.MeshBasicMaterial({color: new T.Color().setRGB(c[0] / 255, c[1] / 255, c[2] / 255, T.SRGBColorSpace), side: T.DoubleSide}); }
+const PV = {hook: null, spec: null};
+function hideAxe(obj, rep) {
+  obj.updateMatrixWorld(true); const B0 = new T.Box3().setFromObject(obj), H = B0.max.y - B0.min.y, drop = [], re = /axe|blade|weapon|hammer|club|mace|spear|sword/i; let total = 0;
+  obj.traverse(o => { if (!o.isMesh) return; total++; const c = o.material?.color, map = o.material?.map, b = new T.Box3().setFromObject(o), cy = (b.min.y + b.max.y) / 2 - B0.min.y, mx = c ? Math.max(c.r, c.g, c.b) : 0, spread = c && mx > 1e-4 ? (mx - Math.min(c.r, c.g, c.b)) / mx : 1;
+    if (re.test(o.name || '') || (c && !map && spread < .3 && cy < .8 * H)) drop.push(o); });
+  for (const o of drop) o.parent?.remove(o);
+  if (!drop.length) rep.errors.push('mino: no axe part matched (hard FAIL)'); else if (drop.length > .35 * total) rep.errors.push(`mino: ${drop.length} of ${total} parts hidden (> 35 %)`);
+  obj.updateMatrixWorld(true); const b = new T.Box3().setFromObject(obj), c = b.getCenter(new T.Vector3()); obj.position.x -= c.x; obj.position.z -= c.z; obj.position.y -= b.min.y; rep.axe = {hidden: drop.length, of: total}; }
+async function buildPrevis(spec, rep) {
+  const P = spec.previs, R = rep.previs = {statues: [], axe: null}; PV.hook = P.hook; PV.spec = spec;
+  const marble = await cc0('theatre_marble');
+  { const r = await actor('zeus', P.zeus); r.a.root.scale.setScalar(P.zeusScale ?? 1.2); r.a.root.userData.cls = 'zeus'; r.a.root.visible = false; W.AG.add(r.a.root); A.zeus = {a: r.a, root: r.a.root, cls: 'zeus', scale: r.a.root.scale.x}; }
+  for (let i = 1; i <= THEATRE.statues.n; i++) { const s = statueSlot(i), fi = (i - 1) % spec.folk.length, r = await actor('statue' + i, s.beanie ? spec.hero : spec.folk[fi]), c = r.a.root;   // each statue its own build (never a clone); the beanie statue = the hero body in marble (no red)
+    c.traverse(o => { if (o.isMesh) { o.material = marble.mat; o.castShadow = o.receiveShadow = true; } }); place(c, s.pos, s.yaw, s.scale); c.userData.cls = s.beanie ? 'beanie' : s.wing === 'R' ? 'statuesR' : 'statuesL'; W.TH.add(c); R.statues.push({i, beanie: !!s.beanie}); }
+  { const grp = new T.Group(); grp.name = 'jar'; grp.userData.cls = 'jar'; let vessel;
+    if (LOCAL) { vessel = new T.Mesh(new T.LatheGeometry([[.001, 0], [.5, .05], [.9, .5], [.8, 1.1], [.35, 1.4], [.4, 1.6]].map(([x, y]) => new T.Vector2(x, y)), 16), new T.MeshStandardMaterial({color: '#b8683a'})); vessel.scale.setScalar(1.6); }
+    else { const d = await loadItem(base, P.jar.id); if (!d?.ok || !d.meshes?.length) throw Error(`prop ${P.jar.id} (name jar) not in the cache (hard FAIL, LESSONS 4)`); vessel = fitStore(robloxProp(T, base, d, {}), {hgt: P.jar.hgt ?? 2.6}); }
+    vessel.traverse(o => { o.castShadow = o.receiveShadow = true; }); const ped = new T.Mesh(new T.BoxGeometry(1.9, 2, 1.9), marble.mat); ped.position.y = 1; ped.castShadow = ped.receiveShadow = true; grp.add(vessel, ped); grp.visible = false; W.TH.add(grp); S.jar = {grp, vessel, ped}; }
+  { let g; if (LOCAL) { g = new T.Group(); const m = new T.Mesh(new T.BoxGeometry(3.4, 8, 2.6), new T.MeshStandardMaterial({color: '#6a4a3a'})); m.position.y = 4; g.add(m); }
+    else { const d = await loadItem(base, P.mino.id); if (!d?.ok || !d.meshes?.length) throw Error(`prop ${P.mino.id} (Minotaur) not in the cache (hard FAIL, LESSONS 4)`); g = robloxProp(T, base, d, {height: P.mino.height ?? 8.5}); hideAxe(g, rep); R.axe = rep.axe; }
+    g.traverse(o => { o.castShadow = o.receiveShadow = true; }); g.userData.cls = 'mino'; g.visible = false; W.AG.add(g); S.mino = g; }
+}
+// roots of a subject: actors by id (their R6 root), things by class (the highest visible object of that class)
+const visChain = o => { for (let p = o; p; p = p.parent) if (p.visible === false) return false; return true; };
+function rootsOfCls(cls) { const out = []; const walk = o => { if (o.userData?.cls === cls && visChain(o)) { out.push(o); return; } for (const c of o.children) walk(c); }; walk(world); return out; }
+const SUBJ = {MEDUSA: {actors: ['medusa']}, 'HERO-KID': {actors: ['heroKid']}, ZEUS: {actors: ['zeus']}, HERO: {actors: ['hero']}, FOLK: {actors: ['folk0', 'folk1', 'folk2', 'folk3']}, CROWD: {cls: ['crowd']}, 'CROWD-FRONT': {cls: ['crowd'], fixed: {min: [-12, 1, 14], max: [12, 6, 20]}},   // the first tier rows above the orchestra (a framing volume: the packed tiers in the frame)
+   STATUES: {cls: ['statuesL', 'statuesR', 'beanie']}, 'STATUES-R': {cls: ['statuesR', 'beanie']},
+  JAR: {cls: ['jar']}, BANNER: {cls: ['banner']}, SIGN: {cls: ['sign']}, MINO: {cls: ['mino']}, 'MEDUSA-HAIR': {actors: ['medusa'], slice: [.78, 1]}};
+function subjectsFor(names) {
+  world.rotation.y = 0; world.updateMatrixWorld(true); const out = [];
+  for (const n of names) { const d = SUBJ[n]; if (!d) throw Error('previs: unknown subject ' + n);
+    if (d.actors) { for (const id of d.actors) { const a = A[id]; if (!a || !visChain(a.root)) continue; const b = new T.Box3().setFromObject(a.root); if (b.isEmpty()) continue; if (d.slice) { const h = b.max.y - b.min.y; b.min.y += h * d.slice[0]; b.max.y = b.min.y - h * d.slice[0] + h * d.slice[1]; }
+        out.push({name: d.actors.length > 1 ? n + ':' + id : n, group: n, box: {min: b.min.toArray(), max: b.max.toArray()}, kind: d.slice ? 'thing' : 'actor', roots: [a.root], actor: id, classes: [a.cls]}); } }
+    else { const roots = d.cls.flatMap(rootsOfCls); if (!roots.length) continue; const b = new T.Box3(); if (d.fixed) b.set(new T.Vector3(...d.fixed.min), new T.Vector3(...d.fixed.max)); else roots.forEach(o => b.expandByObject(o)); out.push({name: n, group: n, box: {min: b.min.toArray(), max: b.max.toArray()}, kind: 'thing', roots, classes: d.cls}); } }
+  return out;
+}
+function applyStage(st) {
+  show(st.set); const crowd = W.TH.children.find(c => c.name === 'crowd'); if (crowd) crowd.visible = !st.hideCrowd;
+  if (S.jar) S.jar.grp.visible = false; if (S.mino) S.mino.visible = false;
+  for (const a of st.actors ?? []) { const o = A[a.id]; if (!o) throw Error('previs: no actor ' + a.id); if (o.root.parent !== W[curSet]) W[curSet].add(o.root);
+    applyPoseSample(o.a, samplePose(a.pose ?? 'idle', a.t ?? 0, {}), {position: a.at, yaw: (a.yaw ?? 0) * D}); o.root.visible = true; o.root.updateMatrixWorld(true);
+    if (!LOCAL && a.face) setFace6(o.a, a.face, {blink: !!a.blink}); }
+  for (const p of st.props ?? []) { if (p.id === 'jar') { const j = S.jar; j.grp.visible = true; if (j.grp.parent !== W[curSet]) W[curSet].add(j.grp); j.ped.visible = !!p.stand; j.vessel.position.y = p.stand ? 2 : 0; j.grp.position.set(...p.at); j.grp.rotation.set(0, 0, (p.tilt ?? 0) * D); j.grp.updateMatrixWorld(true); }
+    else if (p.id === 'mino') { const m = S.mino; m.visible = true; m.position.set(...p.at); m.rotation.set(0, (p.yaw ?? 0) * D, 0); m.updateMatrixWorld(true); } }
+  world.rotation.y = 0; world.updateMatrixWorld(true);
+}
+// ray tests for the deoccluder (shotkit ctx.test): a subject is blocked when >= 2 of its 3 sample points are hidden by a mesh that is not its own; clear = the nearest geometry in 26 directions
+function makeTest(subs) {
+  const solid = []; world.traverse(o => { if (o.isMesh && visChain(o) && clsOf(o) !== 'ignore' && clsOf(o) !== 'mirrorface') solid.push(o); }); const rc2 = new T.Raycaster(), own = (o, s) => { for (let p = o; p; p = p.parent) if (s.roots.includes(p)) return true; return false; };
+  return pose => { const Pp = new T.Vector3(...pose.position), blocked = [];
+    for (const s of subs) { const b = s.box, c = [(b.min[0] + b.max[0]) / 2, 0, (b.min[2] + b.max[2]) / 2], h = b.max[1] - b.min[1]; let hid = 0;
+      for (const f of [.5, .8, .35]) { const q = new T.Vector3(c[0], b.min[1] + f * h, c[2]), d = q.clone().sub(Pp), far = d.length(); rc2.set(Pp, d.normalize()); rc2.near = 0; rc2.far = far + .5; const hit = rc2.intersectObjects(solid, false)[0]; if (hit && !own(hit.object, s) && hit.distance < far - .3) hid++; }
+      if (hid >= 2) blocked.push(s.name); }
+    let m = Infinity; for (const dd of DIRS) { rc2.set(Pp, dd); rc2.near = 0; rc2.far = 60; const hh = rc2.intersectObjects(solid, false)[0]; if (hh) m = Math.min(m, hh.distance); }
+    return {blocked, clear: m}; };
+}
+// FACE visibility (group rule: 100 %): 5 rays to the face (centre, +-0.3 head width, +-0.25 head height), the first hit must belong to the actor; facing = the actor's forward . direction to the camera
+function faceCheck(s, camPos, solid) {
+  const a = A[s.actor]; if (!a) return null; world.rotation.y = 0; world.updateMatrixWorld(true); const hp = a.a.pivots.head.getWorldPosition(new T.Vector3()), sc = a.root.scale.x, hs = 1.2 * sc, cp = new T.Vector3(...camPos), up = new T.Vector3(0, 1, 0), c0 = hp.clone().addScaledVector(up, .6 * sc);
+  const toCam = cp.clone().sub(c0).normalize(), right = new T.Vector3().crossVectors(up, toCam).normalize(), pts = [c0, c0.clone().addScaledVector(right, .3 * hs), c0.clone().addScaledVector(right, -.3 * hs), c0.clone().addScaledVector(up, .25 * hs), c0.clone().addScaledVector(up, -.25 * hs)];
+  let ok = 0; const rc2 = new T.Raycaster(); for (const q of pts) { const d = q.clone().sub(cp), far = d.length(); rc2.set(cp, d.normalize()); rc2.near = 0; rc2.far = far + .5; const hit = rc2.intersectObjects(solid, false)[0]; let mine = true; if (hit && hit.distance < far - .15) { mine = false; for (let p = hit.object; p; p = p.parent) if (p === a.root) mine = true; } if (mine) ok++; }
+  const yaw = a.root.rotation.y, fwd = new T.Vector3(Math.sin(yaw), 0, Math.cos(yaw)), facing = +fwd.dot(new T.Vector3(toCam.x, 0, toCam.z).normalize()).toFixed(2);
+  return {id: s.actor, face: ok / pts.length, facing}; }
+const solidList = () => { const o = []; world.traverse(m => { if (m.isMesh && visChain(m) && clsOf(m) !== 'ignore' && clsOf(m) !== 'mirrorface') o.push(m); }); return o; };
+function previs(rowNo, vk, {w = 540, h = 960} = {}) {
+  const row = PV.hook.rows.find(r => r.row === rowNo), v = row.variants.find(x => x.k === vk); if (!row || !v) throw Error(`previs: no row ${rowNo} variant ${vk}`);
+  applyStage(row.stage); const subs = subjectsFor(v.subjects ?? row.subjects), names = subs.map(s => s.name), aspect = w / h;
+  const missing = (v.subjects ?? row.subjects).filter(n => !subs.some(s => s.group === n)); if (missing.length) return {error: 'subjects not in the scene: ' + missing.join(', '), fails: ['subjects missing: ' + missing.join(', ')], pass: false};
+  const shot = {type: row.shot, subjects: names, framing: v.framing, angle: v.angle, move: v.move, dur: v.dur, beat: v.beat ?? row.beat, anchor: v.anchor ? subs.find(s => s.group === v.anchor)?.name : undefined}, test = makeTest(subs), sol = solveShot(shot, subs, {aspect, test});
+  const lt = v.lt ?? (v.move?.kind === 'static' ? 0 : v.dur / 2), pose = sol.sample(lt), dist = Math.hypot(...pose.position.map((p, i) => p - pose.target[i])), cam = {pos: pose.position, target: pose.target, fov: pose.fov, shadowR: Math.min(90, Math.max(16, dist * .9 + 10)), sunAngle: sunAngle(pose.position, pose.target)};
+  const cls = [...new Set(subs.flatMap(s => s.classes))], g = {...row.gate, ...(v.gate ?? {})}, rule = {union: cls, min: g.min, unocc: (g.unocc ?? []).filter(k => cls.includes(k) || true), need: g.need ?? [], needPx: g.needPx ?? 40};
+  const fails = []; if (!sol.ok) fails.push(sol.why);
+  const solid = solidList(), group = isGroupShot(shot, subs), actorSubs = subs.filter(s => s.kind === 'actor' && s.actor), faces = actorSubs.map(s => faceCheck(s, pose.position, solid)).filter(Boolean);
+  const mw = 270, mh = Math.round(270 / aspect), m = measure(cam, mw, mh, rule); if (!m.pass) fails.push(`visibility: covered ${m.covered}, unoccluded ${JSON.stringify(m.unoccluded)}, clearance ${m.clearance}, need ${JSON.stringify(rule.need)}`);
+  const need = new Set([...(g.faces ?? []), ...(group ? actorSubs.map(s => s.actor) : [])]); for (const f of faces) if (need.has(f.id) && (f.face < .995 || f.facing < -.15)) fails.push(`face ${f.id}: ${(f.face * 100).toFixed(0)} % visible, facing ${f.facing}`);
+  const heights = {}; if (['GROUP', 'DRONE_WIDE'].includes(row.shot)) for (const s of actorSubs) heights[s.actor] = +heightFrac({position: pose.position, target: pose.target, fov: pose.fov}, s.box, aspect).toFixed(3);
+  if (group) { const each = actorSubs.map(s => { const f = faces.find(x => x.id === s.actor), iso = idPass(mw, mh, {only: s.classes}), tot = iso.n[s.classes[0]] ?? 0; return {id: s.actor, face: f?.face ?? 0, unocc: m.unoccluded[s.classes[0]] ?? (tot ? 1 : 0), cut: false}; });
+    const depths = actorSubs.map(s => { const c = [(s.box.min[0] + s.box.max[0]) / 2, (s.box.min[1] + s.box.max[1]) / 2, (s.box.min[2] + s.box.max[2]) / 2], f = [pose.target[0] - pose.position[0], pose.target[1] - pose.position[1], pose.target[2] - pose.position[2]], L = Math.hypot(...f); return ((c[0] - pose.position[0]) * f[0] + (c[1] - pose.position[1]) * f[1] + (c[2] - pose.position[2]) * f[2]) / L; });
+    const gr = groupRule({sil: m.covered, each, depths}); if (!gr.pass) fails.push(...gr.fails.map(x => 'group rule: ' + x)); }
+  const png = render(cam, w, h); world.rotation.y = 0;
+  return {png, pass: !fails.length, fails, gate: m, sol: {ok: sol.ok, slide: sol.slide, tried: sol.tried.length, why: sol.why}, cam: camOut(cam), lt, size: SHOT_TYPES[row.shot].size, shot: row.shot, beat: row.beat, heights, faces, sunAngle: cam.sunAngle, subjects: names};
+}
+
+window.__g5 = {build, tile, info, T, fitStore, S, previs};

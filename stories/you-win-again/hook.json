@@ -1,0 +1,931 @@
+{
+ "story": "you-win-again",
+ "doc": "HOOK previs rows 1-12 (PICTURE_LOCK v1, 0:00-0:20). Built by scripts/v2/ywa-hook-build.py from cues.json; HERO-KID 0.7, MEDUSA = MED2 2.5x; FAIR-PLAY RULE on every row.",
+ "aspect": [
+  9,
+  16
+ ],
+ "rows": [
+  {
+   "row": 1,
+   "vo": "In this world, lose to *Medusa*, and the whole town forgets you.",
+   "sync": {
+    "line": 1,
+    "word": "Medusa",
+    "t": 1.24
+   },
+   "must": "FRAME 0 = FLASHBACK BLINK DAY already happening: packed theatre, MEDUSA 2.5x on stage staring down HERO-KID (beanie readable), ZEUS with jar at side, statue row behind, crowd in the tiers; readable as bizarre in < 1 s on a phone",
+   "mustShort": "giant Medusa stares down the tiny beanie kid; Zeus + jar; statues behind; packed tiers",
+   "shot": "DRONE_WIDE",
+   "loc": "TH",
+   "subjects": [
+    "MEDUSA",
+    "HERO-KID",
+    "ZEUS"
+   ],
+   "beat": "story",
+   "stage": {
+    "set": "TH",
+    "actors": [
+     {
+      "id": "medusa",
+      "at": [
+       -0.5,
+       3,
+       -17.5
+      ],
+      "yaw": 62,
+      "face": "neutral",
+      "looks": "heroKid",
+      "role": "MEDUSA"
+     },
+     {
+      "id": "heroKid",
+      "at": [
+       3.0,
+       3,
+       -15.0
+      ],
+      "yaw": -80,
+      "face": "neutral",
+      "looks": "medusa",
+      "role": "HERO-KID"
+     },
+     {
+      "id": "zeus",
+      "at": [
+       -5.6,
+       3,
+       -21.0
+      ],
+      "yaw": 25,
+      "face": "smile",
+      "looks": "crowd",
+      "role": "ZEUS"
+     }
+    ],
+    "props": [
+     {
+      "id": "jar",
+      "at": [
+       -7.4,
+       3,
+       -18.6
+      ],
+      "stand": true
+     }
+    ]
+   },
+   "variants": [
+    {
+     "gate": {
+      "unocc": [
+       "medusa",
+       "kidpair"
+      ]
+     },
+     "subjects": [
+      "MEDUSA",
+      "HERO-KID"
+     ],
+     "k": "a",
+     "angle": {
+      "yaw": 6,
+      "el": 20
+     },
+     "framing": {
+      "fov": 22,
+      "fill": 0.95
+     },
+     "move": {
+      "kind": "push",
+      "k": 0.1
+     },
+     "dur": 3
+    },
+    {
+     "gate": {
+      "unocc": [
+       "medusa",
+       "kidpair"
+      ]
+     },
+     "subjects": [
+      "MEDUSA",
+      "HERO-KID"
+     ],
+     "k": "b",
+     "angle": {
+      "yaw": -72,
+      "el": 9
+     },
+     "framing": {
+      "fov": 34,
+      "fill": 0.95
+     },
+     "move": {
+      "kind": "push",
+      "k": 0.1
+     },
+     "dur": 3
+    },
+    {
+     "subjects": [
+      "MEDUSA",
+      "HERO-KID",
+      "ZEUS",
+      "CROWD-FRONT"
+     ],
+     "k": "c",
+     "angle": {
+      "yaw": 0,
+      "el": 30
+     },
+     "framing": {
+      "fov": 50,
+      "fill": 0.95
+     },
+     "move": {
+      "kind": "push",
+      "k": 0.06
+     },
+     "dur": 3
+    }
+   ],
+   "gate": {
+    "min": 0.08,
+    "unocc": [
+     "medusa",
+     "kidpair",
+     "zeus"
+    ],
+    "need": [
+     "crowd"
+    ],
+    "needPx": 1500,
+    "beat": "story"
+   },
+   "fair": "the crowd faces the stage (Medusa), Zeus faces the crowd; only MEDUSA looks at the kid"
+  },
+  {
+   "row": 2,
+   "vo": "We say they *blinked out*.",
+   "sync": {
+    "line": 2,
+    "word": "blinked",
+    "t": 4.08
+   },
+   "must": "HERO-KID blinks (eye-closed face, 1 frame hold) -> hard cut; beanie readable",
+   "mustShort": "kid, eyes closed, beanie",
+   "shot": "CLOSE",
+   "loc": "TH",
+   "subjects": [
+    "HERO-KID"
+   ],
+   "beat": "story",
+   "stage": {
+    "set": "TH",
+    "actors": [
+     {
+      "id": "heroKid",
+      "at": [
+       3.0,
+       3,
+       -15.0
+      ],
+      "yaw": 0,
+      "face": "neutral",
+      "looks": "camera",
+      "role": "HERO-KID",
+      "blink": true
+     }
+    ],
+    "hideCrowd": false
+   },
+   "variants": [
+    {
+     "k": "a",
+     "angle": {
+      "yaw": 14,
+      "el": 3
+     },
+     "framing": {
+      "fov": 26,
+      "fill": 0.86
+     },
+     "move": {
+      "kind": "static"
+     },
+     "dur": 3
+    }
+   ],
+   "gate": {
+    "min": 0.08,
+    "unocc": [
+     "kidpair"
+    ],
+    "faces": [
+     "heroKid"
+    ]
+   },
+   "fair": "alone in frame; nobody looks at him"
+  },
+  {
+   "row": 3,
+   "vo": "Medusa never blinks.",
+   "sync": {
+    "line": 3,
+    "word": "blinks",
+    "t": 5.76
+   },
+   "must": "Medusa's open eyes, unblinking, snakes curl",
+   "mustShort": "Medusa face, open eyes, snakes",
+   "shot": "CLOSE",
+   "loc": "TH",
+   "subjects": [
+    "MEDUSA"
+   ],
+   "beat": "story",
+   "stage": {
+    "set": "TH",
+    "actors": [
+     {
+      "id": "medusa",
+      "at": [
+       -0.5,
+       3,
+       -17.5
+      ],
+      "yaw": 0,
+      "face": "neutral",
+      "looks": "camera",
+      "role": "MEDUSA"
+     }
+    ]
+   },
+   "variants": [
+    {
+     "k": "a",
+     "angle": {
+      "yaw": 10,
+      "el": 2
+     },
+     "framing": {
+      "fov": 26,
+      "fill": 0.86
+     },
+     "move": {
+      "kind": "static"
+     },
+     "dur": 3
+    }
+   ],
+   "gate": {
+    "min": 0.08,
+    "unocc": [
+     "medusa"
+    ],
+    "faces": [
+     "medusa"
+    ]
+   },
+   "fair": "Medusa looks into the lens: allowed (only MAE, MEDUSA, PET look at him)"
+  },
+  {
+   "row": 4,
+   "vo": "Snakes don't have *eyelids*.",
+   "sync": {
+    "line": 4,
+    "word": "eyelids",
+    "t": 7.2
+   },
+   "must": "Snake heads in her hair, lidless eyes (macro)",
+   "mustShort": "snake heads in her hair, macro",
+   "shot": "DETAIL",
+   "loc": "TH",
+   "subjects": [
+    "MEDUSA-HAIR"
+   ],
+   "beat": "story",
+   "stage": {
+    "set": "TH",
+    "actors": [
+     {
+      "id": "medusa",
+      "at": [
+       -0.5,
+       3,
+       -17.5
+      ],
+      "yaw": 0,
+      "face": "neutral",
+      "looks": "camera",
+      "role": "MEDUSA"
+     }
+    ]
+   },
+   "variants": [
+    {
+     "k": "a",
+     "angle": {
+      "yaw": 12,
+      "el": 14
+     },
+     "framing": {
+      "fov": 30,
+      "fill": 0.8
+     },
+     "move": {
+      "kind": "static"
+     },
+     "dur": 3
+    }
+   ],
+   "gate": {
+    "min": 0.08,
+    "unocc": [
+     "medusa"
+    ]
+   },
+   "fair": "Medusa only"
+  },
+  {
+   "row": 5,
+   "vo": "Beat her, and she gives them all back.",
+   "sync": {
+    "line": 5,
+    "word": "back",
+    "t": 9.28
+   },
+   "must": "The statue row (10 marble kids on plinths); slow drift along it; slot 6 beanie statue in frame (clue 1)",
+   "mustShort": "10 marble kids, beanie statue (slot 6) in frame",
+   "shot": "DETAIL",
+   "loc": "TH",
+   "subjects": [
+    "STATUES-R"
+   ],
+   "beat": "story",
+   "stage": {
+    "set": "TH",
+    "actors": [],
+    "hideCrowd": true
+   },
+   "variants": [
+    {
+     "k": "a",
+     "angle": {
+      "yaw": -50,
+      "el": 11
+     },
+     "framing": {
+      "fov": 30,
+      "fill": 0.86
+     },
+     "move": {
+      "kind": "drift",
+      "k": 0.06
+     },
+     "dur": 3
+    }
+   ],
+   "gate": {
+    "min": 0.08,
+    "unocc": [
+     "statuesR",
+     "beanie"
+    ],
+    "need": [
+     "beanie"
+    ],
+    "needPx": 300
+   },
+   "fair": "statues only"
+  },
+  {
+   "row": 6,
+   "vo": "Nobody ever has.",
+   "sync": {
+    "line": 6,
+    "word": "Nobody",
+    "t": 9.824
+   },
+   "must": "Empty stage, jar on its stand (dusk: see report)",
+   "mustShort": "empty stage, jar on its stand",
+   "shot": "GROUP",
+   "loc": "TH",
+   "subjects": [
+    "JAR"
+   ],
+   "beat": "story",
+   "stage": {
+    "set": "TH",
+    "actors": [],
+    "props": [
+     {
+      "id": "jar",
+      "at": [
+       0,
+       3,
+       -16.4
+      ],
+      "stand": true
+     }
+    ],
+    "hideCrowd": true
+   },
+   "variants": [
+    {
+     "k": "a",
+     "angle": {
+      "yaw": 16,
+      "el": 12
+     },
+     "framing": {
+      "fov": 34,
+      "fill": 0.6
+     },
+     "move": {
+      "kind": "static"
+     },
+     "dur": 3
+    }
+   ],
+   "gate": {
+    "min": 0.04,
+    "unocc": [
+     "jar"
+    ]
+   },
+   "fair": "nobody on stage"
+  },
+  {
+   "row": 7,
+   "vo": "Friday is Blink Day.",
+   "sync": {
+    "line": 7,
+    "word": "Blink",
+    "t": 11.72
+   },
+   "must": "Agora: Blink Day banner going up between columns, townsfolk busy",
+   "mustShort": "banner between columns, busy townsfolk",
+   "shot": "DRONE_WIDE",
+   "loc": "AG",
+   "subjects": [
+    "BANNER",
+    "FOLK"
+   ],
+   "beat": "story",
+   "stage": {
+    "set": "AG",
+    "actors": [
+     {
+      "id": "folk0",
+      "at": [
+       -11,
+       0,
+       5.2
+      ],
+      "yaw": 90,
+      "pose": "walk",
+      "looks": "away",
+      "role": "TOWNSFOLK"
+     },
+     {
+      "id": "folk1",
+      "at": [
+       -5,
+       0,
+       3.4
+      ],
+      "yaw": -90,
+      "pose": "walk",
+      "looks": "away",
+      "role": "TOWNSFOLK"
+     },
+     {
+      "id": "folk2",
+      "at": [
+       -8.4,
+       0,
+       1.6
+      ],
+      "yaw": 175,
+      "looks": "banner",
+      "role": "TOWNSFOLK"
+     },
+     {
+      "id": "folk3",
+      "at": [
+       -6.2,
+       0,
+       -3.0
+      ],
+      "yaw": 200,
+      "pose": "pointUp",
+      "looks": "banner",
+      "role": "TOWNSFOLK"
+     }
+    ]
+   },
+   "variants": [
+    {
+     "k": "a",
+     "angle": {
+      "yaw": 8,
+      "el": 20
+     },
+     "framing": {
+      "fov": 46,
+      "fill": 0.9
+     },
+     "move": {
+      "kind": "rise",
+      "k": 0.12
+     },
+     "dur": 3
+    }
+   ],
+   "gate": {
+    "min": 0.08,
+    "unocc": [],
+    "need": [
+     "banner"
+    ],
+    "needPx": 600
+   },
+   "fair": "townsfolk look at the banner or walk on; no hero in frame"
+  },
+  {
+   "row": 8,
+   "vo": "Zeus picks one kid from the jar.",
+   "sync": {
+    "line": 8,
+    "word": "jar",
+    "t": 13.84
+   },
+   "must": "ZEUS shakes the name jar on the temple steps",
+   "mustShort": "Zeus shaking the jar",
+   "shot": "GROUP",
+   "loc": "AG",
+   "subjects": [
+    "ZEUS",
+    "JAR"
+   ],
+   "beat": "story",
+   "stage": {
+    "set": "AG",
+    "actors": [
+     {
+      "id": "zeus",
+      "at": [
+       -1,
+       0.5,
+       0.5
+      ],
+      "yaw": 10,
+      "pose": "pointUp",
+      "face": "smile",
+      "looks": "crowd",
+      "role": "ZEUS"
+     }
+    ],
+    "props": [
+     {
+      "id": "jar",
+      "at": [
+       -3.2,
+       7.3,
+       0.9
+      ],
+      "tilt": 14
+     }
+    ]
+   },
+   "variants": [
+    {
+     "k": "a",
+     "angle": {
+      "yaw": 16,
+      "el": 5
+     },
+     "framing": {
+      "fov": 34,
+      "fill": 0.8
+     },
+     "move": {
+      "kind": "static"
+     },
+     "dur": 3
+    }
+   ],
+   "gate": {
+    "min": 0.08,
+    "unocc": [
+     "zeus",
+     "jar"
+    ]
+   },
+   "fair": "Zeus looks at the street, no hero"
+  },
+  {
+   "row": 9,
+   "vo": "\"Nobody loses on Blink Day!\" he says.",
+   "sync": {
+    "line": 9,
+    "word": "Nobody",
+    "t": 14.443
+   },
+   "must": "ZEUS beams, arms wide, crowd cheers",
+   "mustShort": "Zeus beaming, arms wide, cheering crowd",
+   "shot": "CLOSE",
+   "loc": "AG",
+   "subjects": [
+    "ZEUS"
+   ],
+   "beat": "story",
+   "stage": {
+    "set": "AG",
+    "actors": [
+     {
+      "id": "zeus",
+      "at": [
+       -1,
+       0.5,
+       0.5
+      ],
+      "yaw": 8,
+      "pose": "heroPose",
+      "face": "smile",
+      "looks": "crowd",
+      "role": "ZEUS"
+     },
+     {
+      "id": "folk0",
+      "at": [
+       -5.5,
+       0,
+       6
+      ],
+      "yaw": 160,
+      "pose": "fistPump",
+      "looks": "zeus",
+      "role": "TOWNSFOLK"
+     },
+     {
+      "id": "folk1",
+      "at": [
+       3.5,
+       0,
+       7
+      ],
+      "yaw": 200,
+      "pose": "fistPump",
+      "looks": "zeus",
+      "role": "TOWNSFOLK"
+     }
+    ]
+   },
+   "variants": [
+    {
+     "k": "a",
+     "angle": {
+      "yaw": 12,
+      "el": 2
+     },
+     "framing": {
+      "fov": 40,
+      "fill": 0.82
+     },
+     "move": {
+      "kind": "push",
+      "k": 0.08
+     },
+     "dur": 3
+    }
+   ],
+   "gate": {
+    "min": 0.08,
+    "unocc": [
+     "zeus"
+    ],
+    "faces": [
+     "zeus"
+    ]
+   },
+   "fair": "the crowd looks at Zeus, no hero"
+  },
+  {
+   "row": 10,
+   "vo": "I'm the best starer in town.",
+   "sync": {
+    "line": 10,
+    "word": "starer",
+    "t": 17.32
+   },
+   "must": "HERO (adult-sized) strikes a stare pose in the street, hero on screen by ~0:13",
+   "mustShort": "hero in a stare pose, street",
+   "shot": "GROUP",
+   "loc": "AG",
+   "subjects": [
+    "HERO"
+   ],
+   "beat": "story",
+   "stage": {
+    "set": "AG",
+    "actors": [
+     {
+      "id": "hero",
+      "at": [
+       6,
+       0,
+       3.6
+      ],
+      "yaw": 0,
+      "pose": "armsCrossed",
+      "face": "neutral",
+      "looks": "camera",
+      "role": "HERO"
+     }
+    ]
+   },
+   "variants": [
+    {
+     "k": "a",
+     "angle": {
+      "yaw": -12,
+      "el": 3
+     },
+     "framing": {
+      "fov": 34,
+      "fill": 0.8
+     },
+     "move": {
+      "kind": "static"
+     },
+     "dur": 3
+    }
+   ],
+   "gate": {
+    "min": 0.08,
+    "unocc": [
+     "hero"
+    ],
+    "faces": [
+     "hero"
+    ]
+   },
+   "fair": "the hero looks into the street; nobody else in frame"
+  },
+  {
+   "row": 11,
+   "vo": "Nobody even *dares* look at me.",
+   "sync": {
+    "line": 11,
+    "word": "dares",
+    "t": 18.92
+   },
+   "must": "Townsfolk walk past him, eyes elsewhere; he smirks (clue 2)",
+   "mustShort": "townsfolk walk past, eyes elsewhere; he smirks",
+   "shot": "GROUP",
+   "loc": "AG",
+   "subjects": [
+    "HERO",
+    "FOLK"
+   ],
+   "beat": "story",
+   "stage": {
+    "set": "AG",
+    "actors": [
+     {
+      "id": "hero",
+      "at": [
+       6,
+       0,
+       3.6
+      ],
+      "yaw": 20,
+      "pose": "armsCrossed",
+      "face": "smile",
+      "looks": "camera",
+      "role": "HERO"
+     },
+     {
+      "id": "folk0",
+      "at": [
+       3.6,
+       0,
+       5.6
+      ],
+      "yaw": -75,
+      "pose": "walk",
+      "looks": "away",
+      "role": "TOWNSFOLK"
+     },
+     {
+      "id": "folk1",
+      "at": [
+       8.6,
+       0,
+       5.8
+      ],
+      "yaw": 75,
+      "pose": "walk",
+      "looks": "away",
+      "role": "TOWNSFOLK"
+     }
+    ]
+   },
+   "variants": [
+    {
+     "k": "a",
+     "angle": {
+      "yaw": -6,
+      "el": 4
+     },
+     "framing": {
+      "fov": 36,
+      "fill": 0.95
+     },
+     "move": {
+      "kind": "static"
+     },
+     "dur": 3
+    }
+   ],
+   "gate": {
+    "min": 0.08,
+    "unocc": [
+     "hero",
+     "crowd"
+    ],
+    "faces": [
+     "hero"
+    ]
+   },
+   "fair": "both townsfolk walk along the street (profile) looking ahead, never at him"
+  },
+  {
+   "row": 12,
+   "vo": "The Minotaur never finds the stage.",
+   "sync": {
+    "line": 12,
+    "word": "stage",
+    "t": 21.2
+   },
+   "must": "MINO stands lost at a wrong street corner (scratching head), theatre sign pointing the other way",
+   "mustShort": "Minotaur lost at a corner; sign points away",
+   "shot": "DRONE_WIDE",
+   "loc": "AG",
+   "subjects": [
+    "MINO",
+    "SIGN"
+   ],
+   "beat": "story",
+   "stage": {
+    "set": "AG",
+    "actors": [],
+    "props": [
+     {
+      "id": "mino",
+      "at": [
+       -14,
+       0,
+       6.5
+      ],
+      "yaw": 20
+     }
+    ]
+   },
+   "variants": [
+    {
+     "k": "a",
+     "angle": {
+      "yaw": 14,
+      "el": 24
+     },
+     "framing": {
+      "fov": 44,
+      "fill": 0.9
+     },
+     "move": {
+      "kind": "drift",
+      "k": 0.06
+     },
+     "dur": 3
+    }
+   ],
+   "gate": {
+    "min": 0.08,
+    "unocc": [
+     "mino"
+    ],
+    "need": [
+     "mino",
+     "sign"
+    ],
+    "needPx": 300
+   },
+   "fair": "MINO only; no townsperson"
+  }
+ ]
+}
