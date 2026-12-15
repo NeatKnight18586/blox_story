@@ -1,0 +1,5 @@
+{
+ "place": "ROOTS",
+ "page": "engine/fixtures/lastfloor/hookworld.html?set=hp&rows=1,2&towns=89668928964280",
+ "note": "THE LAST FLOOR reel page (engine/presets/lastfloor.js PAGES): rendered by its own fixture page + engine/fixtures/lastfloor/ep.js (&ep=<segment spec>)"
+}

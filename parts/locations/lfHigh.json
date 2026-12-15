@@ -1,0 +1,5 @@
+{
+ "place": "STALK",
+ "page": "engine/fixtures/lastfloor/hookworld.html?set=hp&rows=3&towns=89668928964280&haze=lastfloor3k2&land=1&cshadow=1&ground=green4",
+ "note": "THE LAST FLOOR reel page (engine/presets/lastfloor.js PAGES): rendered by its own fixture page + engine/fixtures/lastfloor/ep.js (&ep=<segment spec>)"
+}

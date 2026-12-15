@@ -238,4 +238,10 @@ function render(id, w, h) {
 }
 info.have = have; info.sun = {el: SUN.el, I: SUN.I, exposure: EXPO};
 window.__rig3c = {ready: true, errors, info, tiles: Object.keys(TILES), titles: Object.fromEntries(Object.entries(TILES).map(([k, v]) => [k, v.title])), render};
+// REEL 1 (opt-in &ep=<segment spec>): the episode driver over these tiles (engine/fixtures/lastfloor/ep.js): window.__episode for render.js / plan.js
+if (DEVQ.has('ep')) { try { const {installEpisode} = await import('./ep.js'); await installEpisode({T, renderer, camera, scene, TILES, have, errors, defaultU: () => undefined,
+  prep: (w, h) => { renderer.setSize(w, h, false); camera.aspect = w / h; hero.root.visible = true; kid.root.visible = false; if (giant) { giant.group.visible = true; giant.shadowOnly(false); } if (stalk) stalk.group.visible = true; if (meadow) meadow.group.visible = true; },
+  draw: (w, h, r) => { if (stalk?.updateClouds) stalk.updateClouds(camera, SUN.dir); if (giant?.fog && giant.group.visible && !r.sil) fogPrepass(w, h); if (giant?.fog) giant.fog.mesh.visible = !!r.fogGate && !r.sil;
+    post.render(scene, camera, {w, h, exposure: EXPO, dofK: 0, focus: r.focus ?? 50, bloom: r.sil ? 0 : .5, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: r.sil ? 0 : LOOK5.vignette, fxaa: true}); },
+  clearance, kcloud: null, visibility, boxOf: o => new T.Box3().setFromObject(o), actors: () => ({hero, kids: {}})}); } catch (e) { errors.push('ep: ' + e.message); document.title = 'error'; } }
 if (DEVQ.has('dev')) window.__rig3cdbg = {giant, T, scene, stalk, meadow, kid, kidHead, camera, visibility, maskCount, setClip: y => { maskClip = y == null ? null : new T.Plane(new T.Vector3(0, 1, 0), -y); }};

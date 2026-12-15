@@ -32,7 +32,7 @@ export function segmentSpec(spec, loc, data = {}, {fps = spec.fps ?? 30} = {}) {
   return out;
 }
 
-// Node side: [{loc, specPath, shotIds: Set | null}]. null shotIds = every shot (the spec has no `locations`).
+// Node side: [{loc, specPath, page?, shotIds: Set | null}]. `page` (opt-in, REEL 1): the location JSON names its own fixture page (rendered with &ep=<segment spec>). null shotIds = every shot (the spec has no `locations`).
 export function segmentPlan(specPath, {root = '.'} = {}) {
   const spec = JSON.parse(readFileSync(specPath, 'utf8'));
   if (!spec.locations?.length) return {spec, segments: [{loc: null, specPath, shotIds: null}]};
@@ -41,7 +41,7 @@ export function segmentPlan(specPath, {root = '.'} = {}) {
     const f = `${root}/parts/locations/${loc}.json`, data = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : {};
     const p = path.join(dir, `${path.basename(specPath, '.json')}.${loc}.json`);
     writeFileSync(p, JSON.stringify(segmentSpec(spec, loc, data), null, 1) + '\n');
-    return {loc, specPath: p, shotIds: new Set(spec.shots.filter(s => (s.loc ?? spec.locations[0]) === loc).map(s => s.id))};
+    return {loc, specPath: p, ...(data.page ? {page: data.page} : {}), shotIds: new Set(spec.shots.filter(s => (s.loc ?? spec.locations[0]) === loc).map(s => s.id))};
   }).filter(s => s.shotIds.size);
   return {spec, segments};
 }

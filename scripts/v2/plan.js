@@ -21,6 +21,8 @@ const story = arg('story'), specPath = arg('spec') ?? `stories/${story}/episode.
 if (!story && !arg('spec')) { console.error('usage: plan.js --story <slug> [--spec file] [--cues file]'); process.exit(2); }
 const spec = JSON.parse(readFileSync(specPath, 'utf8')), cues = JSON.parse(readFileSync(cuesPath, 'utf8')), fps = spec.fps ?? 30;
 const shots = layoutShots(spec);
+// REEL 1 (opt-in by the spec): preset lastfloor → its own pages + the episode rule profile (scripts/v2/planlf.js). Other specs: unchanged.
+if (spec.preset === 'lastfloor') { const r = await (await import('./planlf.js')).planLF({spec, cues, specPath, cuesPath, slug: story ?? spec.slug, only: arg('loc')?.split(',')}); process.exit(r.hard.length ? 1 : 0); }
 
 const server = await startServer(), browser = await launch();
 let info = new Array(shots.length), meas = [], insertH = {}, actingPlans = [];

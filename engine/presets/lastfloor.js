@@ -91,6 +91,6 @@ export function briefToSpecLF(brief, cues, lib, {slug} = {}) {
     note: `Written by scripts/v2/brief2spec.js (preset lastfloor, engine/presets/lastfloor.js) from stories/${slug}/BRIEF.md (${shots.length} shots). Edit the Brief, not this file.`,
     brief: {title: meta.title, ruleLine: brief.premise?.['rule line'], setting: brief.world?.setting},
     locations: Object.keys(PAGES).filter(p => used.has(p)), cast: {hero: {file: 'cast/hero-beanie.json'}, ...Object.fromEntries([...roles].filter(r => r !== 'hero').map(r => [r, {file: 'cast/lastfloor.json', role: ROLES[r], look: 'a'}]))},
-    creatures: CREATURE, stalkTime: STALK_ROWS.map(q => ({t: rowAt(q.row), preset: q.preset, ...(q.lean != null ? {lean: q.lean} : {})})), emphasis, shots};
+    creatures: Object.entries(CREATURE).map(([name, c]) => ({name, ...c, loc: 'lfGiant'})), stalkTime: STALK_ROWS.map(q => ({t: rowAt(q.row), preset: q.preset, ...(q.lean != null ? {lean: q.lean} : {})})), emphasis, shots};
   return {spec, errors, missing: {locations: [], props: []}, tplLog: []};
 }

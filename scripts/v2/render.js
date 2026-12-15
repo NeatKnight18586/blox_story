@@ -1,6 +1,6 @@
 // scripts/v2/render.js — render an episode's frames (docs/V2_BRIEF.md §5.4).
 //   node scripts/v2/render.js --story <slug> | --spec <path/to/episode.json>
-//        [--out <dir>] [--final | --width 1080 --height 1920] [--from N --to M] [--every K] [--workers 1] [--aa 0|1]
+//        [--out <dir>] [--final | --width 1080 --height 1920] [--from N --to M] [--every K] [--workers 1] [--aa 0|1] [--loc <location>]
 // Frames are captured as PNG (toDataURL): measured at 1440, raw readPixels transfer is 2.4× slower (A2 §E).
 // Per-shot cache: <out>/cache/<shot>-<hash>/<n>.png, hash = engine + avatar code + the episode's
 // non-shot data + that shot's own JSON, so fixing one shot re-renders only that shot.
@@ -46,7 +46,9 @@ const {segments} = segmentPlan(specPath);   // 4A: spec.locations → one page p
 const segOf = f => segments.find(g => !g.shotIds || g.shotIds.has(shotOf(f).id));
 const file = f => { const s = shotOf(f); return path.join(dirOf(s), `${String(f - s.start).padStart(4, '0')}.png`); };
 
-const todo = []; for (let f = from; f < to; f += every) if (!existsSync(file(f))) todo.push(f);
+const onlyLoc = arg('loc');   // REEL 1 (opt-in): a farm shard renders only the frames of one location's page (one page load per shard)
+const linkOnly = argv.includes('--link-only');   // REEL 1 (opt-in): the farm collect step only links the merged shard caches (renders nothing)
+const todo = []; if (!linkOnly) for (let f = from; f < to; f += every) if (!existsSync(file(f)) && (!onlyLoc || segOf(f)?.loc === onlyLoc)) todo.push(f);
 for (const s of shots) await mkdir(dirOf(s), {recursive: true});
 await mkdir(path.join(out, 'frames'), {recursive: true});
 const progress = {spec: specPath, width, height, frames: total, range: [from, to], every, todo: todo.length, done: 0, cached: 0, status: 'running', started: new Date().toISOString(), msPerFrame: null, perShot: {}};
@@ -56,14 +58,16 @@ await saveProgress();
 console.log(`${specPath}: ${total} frames; ${progress.cached} cached, ${todo.length} to render at ${width}×${height}, ${workers} worker(s)`);
 
 const server = await startServer(process.cwd());
-const pageOf = seg => `${server.url}/engine/episode.html?spec=${encodeURIComponent(seg.specPath)}&aa=${aa}`;   // tuft 1B fix: post 'cine' = MSAA 4× on its HDR target when aa (no supersample)
+const pageOf = seg => seg.page ? `${server.url}/${seg.page}&ep=${encodeURIComponent(seg.specPath)}&aa=${aa}`   // REEL 1 (opt-in): a location's own fixture page + the episode driver
+  : `${server.url}/engine/episode.html?spec=${encodeURIComponent(seg.specPath)}&aa=${aa}`;   // tuft 1B fix: post 'cine' = MSAA 4× on its HDR target when aa (no supersample)
 const t0 = Date.now(), times = [];
 async function worker(seg, list, q) {
   const browser = await launch();
   try {
     const p = await browser.newPage({viewport: {width: 360, height: 640}});
     const errors = []; p.on('pageerror', e => errors.push(e.message));
-    await p.goto(pageOf(seg)); await p.waitForFunction(() => window.__episode, null, {timeout: 120000});
+    await p.goto(pageOf(seg)); await p.waitForFunction(() => window.__episode || document.title === 'error', null, {timeout: seg.page ? 600000 : 120000});
+    if (!(await p.evaluate(() => !!window.__episode))) throw Error(`page ${seg.loc} failed: ${await p.evaluate(() => (window.__hookworld?.errors ?? window.__rig3c?.errors ?? []).join('; ')).catch(() => '')} ${errors.join('; ')}`);
     while (q.next < list.length) {
       const f = list[q.next++];
       const r = await p.evaluate(([f, w, h]) => window.__episode.renderFrame(f, w, h), [f, width, height]);

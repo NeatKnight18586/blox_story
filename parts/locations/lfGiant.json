@@ -1,0 +1,5 @@
+{
+ "place": "LAST FLOOR",
+ "page": "engine/fixtures/lastfloor/rig3c.html?giant=v3d",
+ "note": "THE LAST FLOOR reel page (engine/presets/lastfloor.js PAGES): rendered by its own fixture page + engine/fixtures/lastfloor/ep.js (&ep=<segment spec>)"
+}

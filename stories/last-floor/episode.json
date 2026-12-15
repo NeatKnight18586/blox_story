@@ -49,14 +49,16 @@
    "look": "a"
   }
  },
- "creatures": {
-  "giant": {
+ "creatures": [
+  {
+   "name": "giant",
    "kind": "giant2",
    "variant": "GIANT_V3D",
    "file": "assets/creatures/giant/giant-v2.glb",
-   "rule": "never from behind (side profile at most)"
+   "rule": "never from behind (side profile at most)",
+   "loc": "lfGiant"
   }
- },
+ ],
  "stalkTime": [
   {
    "t": 0,

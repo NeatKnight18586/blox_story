@@ -839,10 +839,16 @@ function renderStrip(id, w, h, u) { const t = TILES[id], miss = t.need.filter(k 
   gate.white = whiteout(); const png = renderer.domElement.toDataURL('image/png'); r.after?.(); gate.pass = Object.values(gate).every(g => g.pass !== false);
   return {id, u, png, gate, cam: camera.position.toArray().map(v => +v.toFixed(1)), fov: +camera.fov.toFixed(1), move: r.extra?.move ?? null}; }
 // W-SETS (?set=sets&sets=mist:id,id,id;rain:…;white:…;gold:…): the tier decks + sets tiles (engine/fixtures/lastfloor/sets.js), the same world / light / gates
+let SETSR = null;   // REEL 1: the sets' own handles (kids per tier) for the episode driver
 if (SETS) { for (const k of Object.keys(TILES)) delete TILES[k]; const {installSets} = await import(SETS2 ? './sets2.js' : './sets.js');
-  try { await installSets({T, scene, camera, stalk, hero, TILES, have, info, errors, Q, base, FPK, DEV, STALK, aerial, arr, boxOf, rayObjs, kitTest, solveShot, look, fitShadow, setSun, sunAz, showTownSide, sun, SUN, visibility, maskOf: (subj, occ) => { maskCount(subj, occ); return {px: lastMask, w: MW, h: MH}; },
+  try { SETSR = await installSets({T, scene, camera, stalk, hero, TILES, have, info, errors, Q, base, FPK, DEV, STALK, aerial, arr, boxOf, rayObjs, kitTest, solveShot, look, fitShadow, setSun, sunAz, showTownSide, sun, SUN, visibility, maskOf: (subj, occ) => { maskCount(subj, occ); return {px: lastMask, w: MW, h: MH}; },
     setPose: seq => { pose = stalk.set(stalkJoints(stalk.spec, seq, 0, {anchor: [0, 0], yaw: 90})); scene.updateMatrixWorld(true); return pose; }}); }
   catch (e) { errors.push('sets: ' + e.message + ' ' + (e.stack ?? '').split('\n')[1]); } }
 info.have = have; info.sun = {el: SUN.el, I: SUN.I, exposure: EXPO}; info.skyAmb = {top: SKYAMB.top.toArray().map(v => +v.toFixed(3))};
 window.__hookworld = {ready: true, errors, info, renderStrip, hp: HP ? HPV : null, tiles: Object.keys(TILES), titles: Object.fromEntries(Object.entries(TILES).map(([k, v]) => [k, v.title])), render};
+// REEL 1 (opt-in &ep=<segment spec>): the episode driver over these tiles (engine/fixtures/lastfloor/ep.js): window.__episode for render.js / plan.js
+if (Q.has('ep')) { try { const {installEpisode} = await import('./ep.js'); await installEpisode({T, renderer, camera, scene, TILES, have, errors, defaultU: id => HPV[id]?.syncU,
+  prep: (w, h) => { renderer.setSize(w, h, false); camera.aspect = w / h; hero.root.visible = true; if (stalk) stalk.group.visible = true; },
+  draw: (w, h, r) => { cloudPrepass(w, h); post.render(scene, camera, {w, h, exposure: EXPO, dofK: 0, focus: r.focus ?? 50, bloom: .5, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true}); },
+  clearance, kcloud, visibility, boxOf, actors: () => ({hero, kids: SETSR?.kids ?? {}})}); } catch (e) { errors.push('ep: ' + e.message); document.title = 'error'; } }
 if (DEV) window.__hwdbg = {T, scene, stalk, meadow, mud, towns, camera, SUN, probe: src => eval(src)};   // ?dev only: probe = the page's own functions for staging searches (never on the farm)
