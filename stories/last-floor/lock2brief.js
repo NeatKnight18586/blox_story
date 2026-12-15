@@ -101,7 +101,7 @@ const HEAD = cues => `# EPISODE BRIEF: last-floor (REEL 1; mechanical conversion
 - pinned comment: Who's holding up YOUR town? Did you find the loophole before me?
 - comment question: Who's holding up YOUR town?
 - length target: ${fmt(cues.duration)} (${cues.synthetic ? 'SYNTHETIC cues.json, no voice yet: stories/last-floor/make_cues.js' : 'voice'})
-- SPEC FLAGS: \`preset: lastfloor\`
+SPEC FLAGS: \`preset: lastfloor\`
 
 ## PREMISE
 - feeling: awe

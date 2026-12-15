@@ -6,7 +6,7 @@
 - pinned comment: Who's holding up YOUR town? Did you find the loophole before me?
 - comment question: Who's holding up YOUR town?
 - length target: 120.44 (SYNTHETIC cues.json, no voice yet: stories/last-floor/make_cues.js)
-- SPEC FLAGS: `preset: lastfloor`
+SPEC FLAGS: `preset: lastfloor`
 
 ## PREMISE
 - feeling: awe

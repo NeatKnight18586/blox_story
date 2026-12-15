@@ -16,6 +16,8 @@ import {parseTpl, KINDS as TPL_KINDS} from '../../engine/camtpl.js';
 import {KINDS as CREATURE_KINDS} from '../../parts/creatures.js';
 import {keyArt, anchor as cityAnchor} from '../../parts/city/plan.js';
 import {GOV_VERBS, FB_VERBS} from '../../engine/acting6.js';
+import {briefToSpecLF} from '../../engine/presets/lastfloor.js';   // REEL 1 (opt-in SPEC FLAGS `preset: lastfloor`): THE LAST FLOOR's locations / setups / giant / stalk time
+import {POSE_NAMES} from '../../engine/poses.js';
 // fearbell pass 2 (owner A4, format ≥ 7 + a WORLD setting naming parts/city): Brief locations resolve to the city sets (parts/locations/city.json anchors,
 // heroHouse, cityClassroom, cityDining, the diner counter and bus stop kits); first matching keyword wins ([location file, city anchor]).
 export const CITY_LOC = [[/classroom|school room/i, ['cityClassroom']], [/dining|dinner|kitchen/i, ['cityDining']], [/suburb/i, ['city', 'suburbStreet']], [/hero (house|home)|\byard\b|porch/i, ['city', 'heroHouse']],
@@ -31,7 +33,7 @@ export const SIZES6 = ['wide', 'medium', 'close', 'insert', 'ecu'], EFFECTS6 = [
 const FACE_ALIAS = {awe_small: 'o_small'};
 const SLOT_SCALE = {LITTLE: .62, LEAD: .82, SECOND: .82, RIVAL: .95};   // E2: partner scale picks the carry (cast/troupe6.json)   // Brief vocabulary → faces6 name (the small round-mouth wonder face)
 const PROP_H = {streetLamp: 5.2, crate: 1.2, porch: 3.5, shack: 5, deadTree: 6, birdhouse: 1.5, powerLine: 9};   // library prop heights (insert camera fit)
-export const FLAG_KEYS = ['format', 'season', 'acting', 'rig', 'twos', 'post', 'camera', 'grade', 'faceLife', 'beastPlace', 'lengthVariant', 'fps'];   // camera v2: `fps: 60` (format 8 defaults to it)   // 4C-2: beastPlace (beasts honour later place: marks)   // SPEC FLAGS keys (+ `night look <name>`)
+export const FLAG_KEYS = ['format', 'season', 'acting', 'rig', 'twos', 'post', 'camera', 'grade', 'faceLife', 'beastPlace', 'lengthVariant', 'fps', 'preset'];   // camera v2: `fps: 60` (format 8 defaults to it)   // 4C-2: beastPlace (beasts honour later place: marks)   // SPEC FLAGS keys (+ `night look <name>`)
 export const P2B = ['spider', 'toaster', 'spaghettiPlates', 'giantCage', 'chains', 'lanternSea'];   // engine/powersrt.js props2b kinds
 const P2B_H = {spider: .25, toaster: 1, spaghettiPlates: .5, chains: 6, dinnerTable: 3.4};   // insert camera fit heights (giantCage / lanternSea / locations use the location view)
 const NIGHTS = ['night', 'nightBright', 'storm', 'fireNight', 'moonlit'], LOOKS_IN = [...LOOKS, 'moonlit', 'dusk', 'dawn'];
@@ -138,6 +140,8 @@ export function cityCam(loc, anc, root = '.') {
   const j = JSON.parse(readFileSync(`${root}/parts/locations/${loc}.json`, 'utf8')), a = Object.values(j.anchors ?? {}).find(x => x.camera); return {from: {...a.camera}};
 }
 export function briefToSpec(brief, cues, lib, {slug, root = '.'} = {}) {
+  if (brief.flags?.preset === 'lastfloor') return briefToSpecLF(brief, cues, {moods: MOOD_NAMES, poses: POSE_NAMES, sizes: SIZES6, words: cueWords(cues)}, {slug});   // opt-in preset (engine/presets/lastfloor.js)
+  if (brief.flags?.preset) return {spec: null, errors: [`SPEC FLAGS: unknown preset "${brief.flags.preset}" (lastfloor)`], missing: {locations: [], props: []}, tplLog: []};
   const errors = [], tplLog = [], missing = {locations: [], props: []}, E = (where, msg) => errors.push(`${where}: ${msg}`);
   const words = cueWords(cues), {meta, world, rows} = brief;
   if (meta.slug && slug && meta.slug !== slug) E('META', `slug "${meta.slug}" ≠ story folder "${slug}"`);
@@ -393,5 +397,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const l of tplLog ?? []) console.log('TPL ' + l);
   if (errors.length || missing.locations.length || missing.props.length) process.exit(1);
   const out = arg('out', `stories/${slug}/episode.json`); writeFileSync(out, JSON.stringify(spec, null, 1) + '\n');
-  console.log(`wrote ${out}: ${spec.shots.length} shots, ${spec.emphasis6.length} emphasis words, end ${spec.end} s`);
+  console.log(`wrote ${out}: ${spec.shots.length} shots, ${(spec.emphasis6 ?? spec.emphasis).length} emphasis words, end ${spec.end} s`);
 }
