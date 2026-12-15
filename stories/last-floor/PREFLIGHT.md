@@ -235,3 +235,9 @@ After the hook: store6 port decision + C-NEW (Opus), then the approved NEW KITs,
   2. LIGHT TELLS THE RANK (same one sun + one HDRI, physically): lower tiers sit in the SHADOW of the decks above: Mist dim, cool, foggy; Rain grey, wet (darker cloud overhead, puddles, drips); White clean, brighter; Gold above everything in full warm sun. Done with deck shadows + local haze per tier in shared presets, not per-shot grading.
   3. BUILDINGS GROW ON THE BEANSTALK: shacks on the big leaves, houses leaning against/built into the stems, rope bridges between stems; ONE style family per tier (Creator Store, untouched, picked by number per LESSONS 19): Mist = wooden shacks (Mist #1's family); Rain = brick/slate houses with balconies; White = clean white cottages with porches; Gold = a golden palace (search "palace", "castle", "golden"), Crest's palace with the roof tub pool + floaties + towel, and a rope line at the edge.
 
+
+## PROCESS CHANGE (owner, 2026-12-16, LESSONS 0): REEL FIRST
+- Dropped: further candidate/look-dev rounds (W-SETS 2 is the last; its best pick per tier is taken by the session), the custom lf-hook-previs shot path (code kept), soft gates as blockers, the climb/crowd-on-stem/pool-slide/hand-carry kits before the reel (fix list).
+- Kept: script, picture lock (50 rows → 45 shots by merging 4+5, 8+9, 21+22, 42+43, 45+46), hook frames, stalk, giant, decks, cast, wardrobe, scarf.
+- Locations (4): ROOTS, STALK, TIERS (Mist/Rain/White/Gold presets), LAST FLOOR.
+- Next: REEL 1 (PROMPT-REEL1.md): merge main, BRIEF.md, synthetic cues until Mark records the voice, brief2spec presets, v2:plan, the whole low-res reel + fix list.
