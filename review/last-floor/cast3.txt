@@ -1,0 +1,52 @@
+THE LAST FLOOR - CAST look-dev (run 49449602098)
+CREST      a  PASS  {"top": "#97AF8E", "pants": "#5D5E64", "topVsHeroDE": 21.6, "scarf": "GOLD"}
+CREST      b  PASS  {"top": "#8596AF", "pants": "#8A7F70", "topVsHeroDE": 28.8, "scarf": "GOLD"}
+CREST      c  PASS  {"top": "#ABABAC", "pants": "#5D5E64", "topVsHeroDE": 16.8, "scarf": "GOLD"}
+MOM        a  PASS  {"top": "#84A59F", "pants": "#79604E", "topVsHeroDE": 24.6, "scarf": null}
+MOM        b  PASS  {"top": "#6A918D", "pants": "#6C938F", "topVsHeroDE": 30.7, "scarf": null}
+MOM        c  PASS  {"top": "#799E9A", "pants": "#6D9491", "topVsHeroDE": 27, "scarf": null}
+DAD        a  PASS  {"top": "#ADA07B", "pants": "#8B8055", "topVsHeroDE": 19.4, "scarf": null}
+DAD        b  FAIL visible ({"fails": ["hair 376548738"], "items": [{"role": "hair", "id": "376548738", "px": 264, "regionShare": 0.0049, "tris": 1881, "pass": false}, {"role": "hat", "id")  {"top": "#907D5E", "pants": "#7A614F", "topVsHeroDE": 29.5, "scarf": null}
+DAD        c  PASS  {"top": "#8B9465", "pants": "#675142", "topVsHeroDE": 26.8, "scarf": null}
+GOLDKID    a  PASS  {"top": "#CC94AD", "pants": "#D097B0", "topVsHeroDE": 29.8, "scarf": "GOLD"}
+GOLDKID    b  PASS  {"top": "#AB99C6", "pants": "#7B6474", "topVsHeroDE": 31.3, "scarf": "GOLD"}
+GOLDKID    c  PASS  {"top": "#AF89A1", "pants": "#897E70", "topVsHeroDE": 31.3, "scarf": "GOLD"}
+NEW13      a  PASS  {"top": "#D9A173", "pants": "#6C7884", "topVsHeroDE": 21.2, "scarf": null}
+NEW13      b  PASS  {"top": "#DA9C6A", "pants": "#79604E", "topVsHeroDE": 22.7, "scarf": null}
+NEW13      c  PASS  {"top": "#C69564", "pants": "#675142", "topVsHeroDE": 23.7, "scarf": null}
+MOM        a + ROOTS scarf  PASS
+DAD        a + ROOTS scarf  PASS
+NEW13      a + ROOTS scarf  PASS
+scarf strip (kid NEW13_a): PASS
+distinct (cast-wide): PASS  {"minTopDE": {"a": "CRESTa", "b": "DADc", "topDE": 10.2, "sameHair": false}, "sameHair": []}
+hook R1a match 0 PASS
+hook R2b match 0 PASS
+hook R3b match 0 PASS
+no_scripts_imported: PASS {"files": 112, "hits": []}
+hero reference: built (hair + Red Bear Beanie, missing []), red share 0.0716
+hero visibility: PASS [["hair", "14921100234", 0.0379], ["hat", "6413944746", 0.1693]]
+visible CREST_a    hair   376526888          OK regionShare 0.1126 tris 908
+visible CREST_a    hat    116538314513981    OK regionShare 0.1982 tris 2370
+visible CREST_a    scarf  GOLD               OK regionShare 0.0979 tris 12600
+visible CREST_b    hair   376526888          OK regionShare 0.1126 tris 908
+visible CREST_b    hat    116538314513981    OK regionShare 0.1982 tris 2370
+visible CREST_b    scarf  GOLD               OK regionShare 0.0979 tris 12600
+visible CREST_c    hair   376526888          OK regionShare 0.1126 tris 908
+visible CREST_c    hat    116538314513981    OK regionShare 0.1982 tris 2370
+visible CREST_c    scarf  GOLD               OK regionShare 0.0979 tris 12600
+visible MOM_a      hair   120318231228497    OK regionShare 0.1919 tris 3422
+visible MOM_b      hair   s8188608019_1      OK regionShare 0.1126 tris 1762
+visible MOM_c      hair   75431530846477     OK regionShare 0.1718 tris 3690
+visible DAD_a      hair   s7732869964_1      OK regionShare 0.0533 tris 1388
+visible DAD_a      hat    s110512601705839_2 OK regionShare 0.174 tris 1448
+visible DAD_b      hair   376548738          INVISIBLE (FAIL) regionShare 0.0049 tris 1881
+visible DAD_b      hat    16154545741        OK regionShare 0.1233 tris 3820
+visible GOLDKID_a  hair   121814793694589    OK regionShare 0.2384 tris 3719
+visible GOLDKID_a  scarf  GOLD               OK regionShare 0.0947 tris 12600
+visible GOLDKID_b  hair   140079565904054    OK regionShare 0.2177 tris 3865
+visible GOLDKID_b  scarf  GOLD               OK regionShare 0.0981 tris 12600
+visible GOLDKID_c  hair   376527350          OK regionShare 0.1256 tris 947
+visible GOLDKID_c  scarf  GOLD               OK regionShare 0.09 tris 12600
+visible NEW13_a    hair   s8243272714_2      OK regionShare 0.3444 tris 2351
+visible NEW13_b    hair   124952074212942    OK regionShare 0.1571 tris 3618
+visible NEW13_c    hair   79080950315874     OK regionShare 0.1453 tris 2467
