@@ -1,27 +1,34 @@
 # LESSONS (owner rule: never repeat a mistake). Read before every session. Each line = a mistake we paid for + the rule.
 
-## Verify (the biggest gap: sessions rendered blind and reported "done")
-1. LOOK BEFORE YOU REPORT. After a farm run, `git pull` the results commit, open every review sheet yourself (Read, ≤ 1600 px), and check each tile against its MUST SEE. Report what you SAW, tile by tile. Never report a sheet you did not open. (Slop animatic, blocked cast lineup.)
-2. VISIBILITY GATE on every review frame and shot: the subject covers ≥ 25 % of the frame (≥ 8 % for XW crowd/fleet shots), ≥ 90 % of its pixels unoccluded (depth test), camera ≥ 2 studs from all geometry, never inside a wall/mast/hull/tentacle. No black, empty-sea or inside-geometry frames. (Animatic: a third of frames empty/black.)
-3. A FAILED GATE STOPS THE CHAIN. Never switch a rule or gate off, never add fake events to pass it, never render the next stage (animatic, final) on top of a failure. Report it. (Previs opted out of 3 plan rules.)
-4. NO SILENT FALLBACKS. A missing asset/texture/model is a hard FAIL naming its id; never a default body, black box or stand-in. (Hero rendered as a bare default head.)
-5. REAL ASSETS ON EVERY SHEET. Stand-ins/synthetic meshes are for local code tests only and never reach a farm or review sheet. (Faceless dummies in the animatic.)
+## 0. THE PRODUCTION LINE (owner decision 2026-12-16; overrides anything below that conflicts)
+Since late November we built tools instead of episodes: kits polished alone, test sheets, candidate rounds, blocking gates. Nothing reached the end. The old line shipped episodes in ~2 days. So:
+- REEL FIRST (Pixar story reel / tracer bullet). Script → voice → BRIEF.md → brief2spec → v2:plan → WHOLE low-res animatic → owner writes ONE fix list → ONE fix round → final. A second fix round only for a real story problem.
+- OWNER APPROVES TWICE per episode: the reel and the final. A brand-new spectacle world may get ONE look-dev approval before the reel; nothing else.
+- NO NEW KIT, LOOK-DEV OR TEST SHEET before the episode's whole reel exists. Anything missing goes on the fix list, shown with the closest existing shot.
+- ONE PIPELINE. New kits plug into brief2spec as opt-in presets (camera templates, locations, verbs); never a parallel shot system.
+- PREFLIGHT = grep docs/LIBRARY.md before building anything (the R6 acting library was rebuilt by mistake).
+- SCOPE: ≤ 45 shots, ≤ 4 locations; reuse sets and worlds first.
+
+## Verify
+1. LOOK BEFORE YOU REPORT. After a farm run, `git pull` the results commit, open the review sheet yourself (Read, ≤ 1600 px), and report what you SAW. Never report a sheet you did not open.
+2. HARD GATES BLOCK, SOFT GATES REPORT. Hard: black or empty frames, a missing asset (named by id), a camera inside geometry, detached or floating limbs. Soft (report only, the owner judges in the reel): visibility %, luma bands, framing numbers. Never switch a gate off or fake a pass.
+3. NO SILENT FALLBACKS. A missing asset is a hard FAIL naming its id; never a default body, black box or stand-in.
+4. REAL ASSETS ON EVERY SHEET. Stand-ins are for local code tests only.
 
 ## Build
-6. PREFLIGHT FIRST: list every MUST SEE vs what the engine can show today; STOP on any gap that needs a new kit. (Kits lived only in a fixture; caught in time.)
-7. REUSE, DON'T RE-CREATE: one code path. A kit used in the episode must call the same code as its look-dev fixture; MATCH GATE (same camera, ≤ 2/255). (seawire rebuilt the look: box ships, red kraken.)
-8. ROOT CAUSE, NOT HACKS: no per-shot gains, colour grades, camera-attached lights or exposure loops. Light = one HDRI + one sun + one exposure on look5. (Pink then milky wood, 4 wasted rounds.)
-9. MEASURE, THEN CHOOSE FROM CANDIDATES: lookmetrics vs Volze bands; render 4–6 candidates (cameras, skies, outfits) and pick, never guess. (Sky test fixed the gloom in one run.)
-10. STATELESS IN t: every animated thing is a pure function of time (shard seams must match ≤ 2/255).
-11. ONE PHASE PER SESSION, decoupled: never couple a risky task (golden baseline, catalog search) with the main task. (Golden failure blocked the cast.)
+5. REUSE, DON'T RE-CREATE: one code path; a kit in the episode calls the same code as its look-dev (match gate ≤ 2/255).
+6. ROOT CAUSE, NOT HACKS: light = one HDRI + one sun + one exposure on look5 (per-shot exposure trim ±0.5 stop allowed); no per-shot colour grades or camera-attached lights.
+7. STATELESS IN t: every animated thing is a pure function of time (shard seams ≤ 2/255).
+8. COMPOSE WITH SMALL SETS + FIXED SETUPS, NOT SOLVERS; approved compositions become golden tests (engine/shotkit.js, tests/v2/golden-shots.test.js).
+9. Candidates only for a decision the owner actually has to make (a new world, a new character); everything else the session decides and lists as assumptions.
 
 ## Process
-12. PREVIS BEFORE ANIMATIC, SEQUENCE BY SEQUENCE: one still per row until every row shows its MUST SEE, owner approves, then animate that sequence. Hook (F1–F4) first. (72-row animatic of broken staging.)
-13. VOLZE CAMERA: each flight group is one continuous move; open each place WIDE AND DENSE (whole scene, characters readable, 3 depth layers); bimodal sizes; sun beside/behind camera; subjects in narration order.
-14. SAVE AS YOU GO: commit + push after each part (usage limits stopped sessions mid-work and lost files).
-15. FARM: keywords on LINE 1 of assets/farm.request; ≤ 20 shards; collect ALWAYS commits images + gates.json (even on failure); external APIs (Roblox, Poly Haven) paced with backoff + cache (429s).
-16. OWNER DECIDES, WITH EVIDENCE: show links/images (asset pages, candidate sheets with numbers) before asking for approval.
+10. ONE PHASE PER SESSION; never couple a risky side task with the main task.
+11. SAVE AS YOU GO: commit + push after each part.
+12. FARM: keywords on LINE 1 of assets/farm.request; ≤ 20 shards; collect ALWAYS commits images + gates.json; external APIs paced with backoff + cache.
+13. Prompts state the finished thing; decisions happen with the owner in chat; the session never interviews, it chooses and lists assumptions.
+14. Show the owner links/images before asking him to approve anything.
 
 ## Look + content (owner decisions)
-17. Volze contrast: realistic world (Poly Haven CC0 ships/props/skies, look5), genuine Roblox R6 characters from real Creator Store/catalog assets. The hero's red beanie is the only strong red; crew calm.
-18. Family-safe: weapons only worn/at rest, never aimed or used on anyone; no blood/injury.
+15. Volze contrast: realistic world (Poly Haven CC0, look5) + genuine Roblox R6 characters from real Creator Store/catalog assets.
+16. Family-safe: weapons only worn/at rest, never aimed or used on anyone; no blood/injury. No film/TV characters or look-alikes; no Roblox logo.
