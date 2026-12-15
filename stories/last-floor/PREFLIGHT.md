@@ -216,3 +216,9 @@ After the hook: store6 port decision + C-NEW (Opus), then the approved NEW KITs,
 - FIXES before locking: NEW 13's tunic → MOSS GREEN (apricot read as bare skin); DAD's hat → a similar farmer/straw hat with NO red (pinned id, visible-gate checked); MOM's hair → soft ash-grey / light, to read as the silver-haired hero's family.
 - Then one lfcast3 re-run WITH the texture-race fix (the page waits for every map); if clean, the CAST is LOCKED.
 
+## CAST 4 DECISIONS (Mark, 2026-12-15)
+- Crest a, Gold kid a, New 13 a (moss #879360): APPROVED as rendered in cast-sheet-4.
+- DAD: pick the hat FROM PICTURES: 3–4 farmer/straw hat candidates (no red, no animals/food/novelty), each on Dad a with a face CU; Mark picks. 84675967666946 (cat/watermelon) is retired.
+- MOM: show 2–3 darker ash options (mid ash-grey, light ash-brown) next to the current 16358815092, with a face CU each; Mark picks (the current near-white reads as a grandma).
+- The network host productionresultssa11.blob.core.windows.net added by CAST 4: KEPT by the owner; future settings changes must be asked first (LESSONS 20).
+

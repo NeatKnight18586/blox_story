@@ -25,3 +25,5 @@
 ## Look + content (owner decisions)
 17. Volze contrast: realistic world (Poly Haven CC0 ships/props/skies, look5), genuine Roblox R6 characters from real Creator Store/catalog assets. The hero's red beanie is the only strong red; crew calm.
 18. Family-safe: weapons only worn/at rest, never aimed or used on anyone; no blood/injury. No film/TV characters or look-alikes, whatever the store says (IP belongs to the rights holder, not the uploader).
+19. SEE BEFORE YOU PIN: never pin a catalog/store asset by its name, keyword or thumbnail colour alone; render it on a candidate sheet (with a face CU for anything on the head) and let the owner pick (CAST 4: a "straw hat" was a cat head in a watermelon).
+20. NO SETTINGS CHANGES WITHOUT THE OWNER: never change environment, network allowlist, permission or account settings on your own; stop and ask (CAST 4 added a host without asking; owner kept it, 2026-12-15).
