@@ -25,7 +25,7 @@ try {
   const page = await browser.newPage();
   const errs = []; page.on('pageerror', e => errs.push(e.message));
   await page.goto(`${server.url}/engine/episode.html?spec=${encodeURIComponent(seg.specPath)}&aa=0`);
-  await page.waitForFunction(() => window.__episode || document.title === 'error', null, {timeout: 180000});
+  await page.waitForFunction(() => window.__episode || document.title === 'error', null, {timeout: Number(process.env.EP_BOOT_MS) || 180000});
   if (errs.length) throw Error(errs.join('; '));
   const idx = shots.map((s, i) => i).filter(i => !seg.shotIds || seg.shotIds.has(shots[i].id));
   const part = await page.evaluate(list => list.map(s => {

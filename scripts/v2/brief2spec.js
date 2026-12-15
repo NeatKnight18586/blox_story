@@ -16,6 +16,9 @@ import {parseTpl, KINDS as TPL_KINDS} from '../../engine/camtpl.js';
 import {KINDS as CREATURE_KINDS} from '../../parts/creatures.js';
 import {keyArt, anchor as cityAnchor} from '../../parts/city/plan.js';
 import {GOV_VERBS, FB_VERBS} from '../../engine/acting6.js';
+import * as GR from '../../engine/giantreel.js';   // SUNSET reel presets (opt-in notes giant: / gcam: / frost: / itmark / ice: / thaw / fx: / pose: / face:)
+import {allTop, partTop} from './giant-blockout.js';
+import {holdAt} from './giant-pose-lib.js';
 // fearbell pass 2 (owner A4, format ≥ 7 + a WORLD setting naming parts/city): Brief locations resolve to the city sets (parts/locations/city.json anchors,
 // heroHouse, cityClassroom, cityDining, the diner counter and bus stop kits); first matching keyword wins ([location file, city anchor]).
 export const CITY_LOC = [[/classroom|school room/i, ['cityClassroom']], [/dining|dinner|kitchen/i, ['cityDining']], [/suburb/i, ['city', 'suburbStreet']], [/hero (house|home)|\byard\b|porch/i, ['city', 'heroHouse']],
@@ -31,7 +34,7 @@ export const SIZES6 = ['wide', 'medium', 'close', 'insert', 'ecu'], EFFECTS6 = [
 const FACE_ALIAS = {awe_small: 'o_small'};
 const SLOT_SCALE = {LITTLE: .62, LEAD: .82, SECOND: .82, RIVAL: .95};   // E2: partner scale picks the carry (cast/troupe6.json)   // Brief vocabulary → faces6 name (the small round-mouth wonder face)
 const PROP_H = {streetLamp: 5.2, crate: 1.2, porch: 3.5, shack: 5, deadTree: 6, birdhouse: 1.5, powerLine: 9};   // library prop heights (insert camera fit)
-export const FLAG_KEYS = ['format', 'season', 'acting', 'rig', 'twos', 'post', 'camera', 'grade', 'faceLife', 'beastPlace', 'lengthVariant', 'fps'];   // camera v2: `fps: 60` (format 8 defaults to it)   // 4C-2: beastPlace (beasts honour later place: marks)   // SPEC FLAGS keys (+ `night look <name>`)
+export const FLAG_KEYS = ['format', 'season', 'acting', 'rig', 'twos', 'post', 'camera', 'grade', 'faceLife', 'beastPlace', 'lengthVariant', 'fps', 'moods', 'moodLight', 'ruleProfile'];   // camera v2: `fps: 60` (format 8 defaults to it)   // 4C-2: beastPlace (beasts honour later place: marks)   // SPEC FLAGS keys (+ `night look <name>`)
 export const P2B = ['spider', 'toaster', 'spaghettiPlates', 'giantCage', 'chains', 'lanternSea'];   // engine/powersrt.js props2b kinds
 const P2B_H = {spider: .25, toaster: 1, spaghettiPlates: .5, chains: 6, dinnerTable: 3.4};   // insert camera fit heights (giantCage / lanternSea / locations use the location view)
 const NIGHTS = ['night', 'nightBright', 'storm', 'fireNight', 'moonlit'], LOOKS_IN = [...LOOKS, 'moonlit', 'dusk', 'dawn'];
@@ -137,12 +140,50 @@ export function cityCam(loc, anc, root = '.') {
   if (loc === 'city') { const k = keyArt(anc ?? 'plazaWide'); return {from: {position: k.position.map(v => +v.toFixed(3)), target: k.target.map(v => +v.toFixed(3)), fov: k.fov}}; }
   const j = JSON.parse(readFileSync(`${root}/parts/locations/${loc}.json`, 'utf8')), a = Object.values(j.anchors ?? {}).find(x => x.camera); return {from: {...a.camera}};
 }
+// SUNSET reel (opt-in, engine/giantreel.js): frame C = the locked hook camera (stories/<slug>/lookdev/frame0.json), the named Giant poses the Brief calls
+// (prepared EXACTLY as scripts/v2/giant-pose.js prep() does, embedded as data), frostCall events, itMark, ice windows, thaw, word-anchored effects.
+const frame0Of = (root, slug) => JSON.parse(readFileSync(`${root}/stories/${slug}/lookdev/frame0.json`, 'utf8')), frameCOf = (root, slug) => frame0Of(root, slug).shots[0].from;
+export function giantReelOf({gnotes, fxNotes, shots, root = '.', slug}) {
+  const J = f => JSON.parse(readFileSync(`${root}/stories/${slug}/blockout/${f}.json`, 'utf8')), base = frame0Of(root, slug), errors = [];
+  const prep = v0 => { const v = holdAt(v0, v0.holdT ?? 0); return {...v, _top: allTop(v0.topRef ? J(v0.topRef) : v0), _massTop: Math.max(...v.parts.filter(p => p.mass).map(partTop))}; };
+  const reel = {location: base.location, frameC: base.shots[0].from, poses: {}, kit: {}, frosts: [], itmarks: [], ice: [], iceWho: []}, effects = [], open = new Map();
+  for (const g of gnotes) {
+    if (g.key === 'giant') g.sh.giant = g.preset === 'EYE_ECU' ? {...(g.sh.giant ?? {}), preset: 'HOOK_POWER', cam: 'ecu'} : {...(g.sh.giant ?? {}), preset: g.preset};   // EYE_ECU = the HOOK_POWER body (neutral, same pose) through the kit's ecu camera: one build less
+    else if (g.key === 'gcam') { g.sh.frame = false;   // the authored camera (frame C / the kit's own solved camera): no cine re-framing
+      if (g.cam !== 'frameC') { if (!g.sh.giant) { errors.push(`shot ${g.sh.id}: gcam: ${g.cam} needs a giant: preset on the row`); continue; } g.sh.giant.cam = g.cam; if (g.who) g.sh.giant.who = g.who; } }
+  }
+  for (const sh of shots) if (sh.giant) { if (!reel.poses[sh.giant.preset]) { const v0 = J(sh.giant.preset); reel.poses[sh.giant.preset] = {v: prep(v0), face: J(v0.face)}; } if (sh.giant.cam === 'shoulder' && !sh.giant.who) sh.giant.who = 'hero'; }
+  for (const [kc, pn] of Object.entries(GR.KIT)) if (shots.some(x => x.giant?.cam === kc)) reel.kit[kc] = J(pn).shot;
+  let nF = 0; for (const g of gnotes) {
+    if (g.key === 'frost') { const preset = g.sh.giant?.preset; if (!preset) { errors.push(`shot ${g.sh.id}: frost: needs a giant: preset on the row`); continue; } reel.frosts.push({id: 'F' + ++nF, word: g.word, to: g.to, mode: g.mode, at: g.t, anchor: g.mode === 'hit' ? 'impact' : 'start', preset}); if (g.mode === 'hit' && !reel.iceWho.includes(g.to)) reel.iceWho.push(g.to); }
+    else if (g.key === 'itmark') { const preset = g.sh.giant?.preset; if (!preset) { errors.push(`shot ${g.sh.id}: itmark needs a giant: preset on the row`); continue; } reel.itmarks.push({at: g.t, preset}); }
+    else if (g.key === 'ice') for (const w of g.who) { if (!open.has(w)) { const q = {who: w, from: g.rowAt, to: null}; reel.ice.push(q); open.set(w, q); if (!reel.iceWho.includes(w)) reel.iceWho.push(w); } }
+    else if (g.key === 'unice') for (const w of g.who) { const q = open.get(w); if (q) { q.to = g.rowAt; open.delete(w); } }
+    else if (g.key === 'thaw') { g.sh.thawAt = g.t; for (const q of open.values()) q.melt = g.t; }
+  }
+  // a hit's own block: from the hit on (frostCall grows it); the kid's ice window starts at the strike
+  for (const f of reel.frosts) if (f.mode === 'hit' && !reel.ice.some(q => q.who === f.to)) reel.ice.push({who: f.to, from: f.at, to: null});
+  const oneOf = (sh) => shots.find(x => x === sh);
+  for (const f of fxNotes) {
+    const at = f.t, o = a => ({actor: a, offset: [0, 4, 0]});
+    if (f.kind === 'shake') effects.push({type: 'shake', dur: 1.2, amp: .5, at});
+    else if (f.kind === 'snow') effects.push({type: 'particles', preset: 'snow', origin: {actor: 'hero', offset: [0, 4, 0]}, area: [14, 10, 14], dur: 4, at});
+    else if (f.kind === 'ring') effects.push({type: 'ring', origin: {actor: 'dad', offset: [0, .2, 0]}, radius: 7, color: '#dbe8ff', dur: 1, at});
+    else if (f.kind === 'shockwave') effects.push({type: 'shockwave', origin: {actor: 'hero', offset: [0, .3, 0]}, radius: 30, dur: 1.5, at});
+    else if (f.kind === 'petals') { const who = f.sh.thawAt != null || gnotes.some(g => g.key === 'thaw' && g.sh === f.sh) ? reel.ice.filter(q => q.to == null).map(q => q.who) : f.sh.subject === 'grandma' ? ['grandma'] : ['ka', 'kb', 'kc'];
+      for (const a of who) effects.push({type: 'particles', preset: 'petals', origin: {actor: a, offset: a === 'grandma' ? [2.5, 3, 0] : [0, 4, 0]}, count: 120, scale: 2.2, spread: 1.6, dur: 1.6, at}); }
+    else errors.push(`fx: "${f.kind}" (shake | snow | ring | shockwave | petals)`);
+  }
+  return {reel, effects, errors, base};
+}
 export function briefToSpec(brief, cues, lib, {slug, root = '.'} = {}) {
   const errors = [], tplLog = [], missing = {locations: [], props: []}, E = (where, msg) => errors.push(`${where}: ${msg}`);
   const words = cueWords(cues), {meta, world, rows} = brief;
   if (meta.slug && slug && meta.slug !== slug) E('META', `slug "${meta.slug}" ≠ story folder "${slug}"`);
   if (!rows.length) E('BEATS', 'no table rows');
   // WORLD: locations + props against the set library
+  const variants = Object.fromEntries((world.variants ?? '').split(/[,;]/).map(x => /^\s*(\w+)\s*=\s*(\w+)\s*:\s*(\w+)\s*$/.exec(x)).filter(Boolean).map(m => [m[1], {of: m[2], look4: m[3]}]));   // opt-in WORLD `variants: name = location : look4` (a second page of the same set)
+  for (const [k, v] of Object.entries(variants)) if (lib.locations[v.of]) lib.locations[k] = {...lib.locations[v.of], anchors: [k], variantOf: v.of};
   const locs = (world.locations ?? '').split(/[,;·]/).map(x => x.replace(/\(.*?\)/g, '').trim()).filter(Boolean);
   const CITYW = (+(brief.flags?.format ?? 6)) >= 7 && /parts\/city/.test(world.setting ?? ''), cityAnchors = lib.locations.city?.anchorNames ?? [];
   for (const l of locs) if (!lib.locations[l] && !(CITYW && cityLocOf(l, cityAnchors))) missing.locations.push(l);
@@ -152,7 +193,7 @@ export function briefToSpec(brief, cues, lib, {slug, root = '.'} = {}) {
   if (!worldMod) E('WORLD', `no world module for ${locs.join(', ') || 'any location'} (add one to parts/library6.json or write stories/${slug}/world.js)`);
   // CAST
   const castKeys = {}, cast = {}, pos = {}, yawOf = {}, props7 = [], worldObjs = new Set();
-  const VIL = /parts\/village\//.test(worldMod ?? ''), flags = brief.flags ?? {};
+  const VIL = /parts\/village\//.test(worldMod ?? '') || world['village world'] === 'yes', flags = brief.flags ?? {};
   const CITY7 = (+(flags.format ?? 6)) >= 7 && /parts\/city/.test(world.setting ?? '');   // fearbell pass 2 (A4)
   for (const m of brief.flagErrors ?? []) errors.push(m);
   const orgOf = L => { try { return JSON.parse(readFileSync(`${root}/parts/library6.json`, 'utf8')).locations?.[L]?.origin ?? [0, 0, 0]; } catch { return [0, 0, 0]; } };
@@ -182,6 +223,7 @@ export function briefToSpec(brief, cues, lib, {slug, root = '.'} = {}) {
     const base = {spider: {at: [hx, 4, hz + .8]}, toaster: {at: [tb[0] + 2, 3.2, tb[2]], yaw: -20}, spaghettiPlates: {at: [tb[0], 3.2, tb[2]], scale: .9}, giantCage: {at: [st[0], st[1], st[2] - 3], scale: .3},
       chains: {at: [st[0], st[1] + 4.2, st[2]], n: 6}, lanternSea: {at: [0, 0, -10], ...LANTERNS}}[kind];
     const e = {id: kind + (p2b.filter(q => q.kind === kind).length || ''), kind, ...base, from: +from.toFixed(3), until: +until.toFixed(3), loc}; p2b.push(e); return e; };
+  const gnotes = [], poseNotes = [], fxNotes = [];   // SUNSET reel (opt-in): Giant / frost / IT / ice / thaw notes, loco pose keys, effect notes
   const st6 = {drains: [], blooms: [], crowd: null, hand: [], tumbles: [], airCatch: [], splashes: [], tags: [], spawns: [], sits: [], rises: [], lies: []};   // E2 story markers
   rows.forEach((r, i) => {
     const R = `row ${r['#']}`, bad = (col, v, ok) => E(`${R} (${col})`, `unknown ${col} "${v}"${ok ? ` (${ok})` : ''}`);
@@ -239,7 +281,18 @@ export function briefToSpec(brief, cues, lib, {slug, root = '.'} = {}) {
       return !/^(MUST SEE|lock notes|sync)\s*:/i.test(seg.trim()); }).join(';') : null;   // fearbell pass 2 (A4/A2): ' · ' segments; free text (MUST SEE, lock notes, sync) is never a marker; `fg:` is the only way a format 7 shot gets a foreground element
     if (CITY7 && cityLoc) { curLoc = cityLoc[0]; sh.cityAnchor = cityLoc[1] ?? null; } else if (CITY7) sh.cityAnchor = shots.at(-1)?.cityAnchor ?? null;
     for (const tok of (notes7 ?? r.notes ?? '').split(/[;,]/).map(x => x.trim()).filter(Boolean)) {
-      let g; const mk = S6.markerOf(tok); if (mk) { s6m.push(mk); continue; }   // E2 story markers (engine/story6.js)
+      let g; const gk = GR.noteOf(tok);
+      if (gk) {   // SUNSET reel presets (engine/giantreel.js): word anchors resolve against the row's cues; everything else is resolved after the rows
+        if (gk.key === 'giant' && !GR.PRESETS.includes(gk.preset)) { E(`${R} (notes)`, `giant: "${gk.preset}" is not a Giant preset (${GR.PRESETS.join(' | ')})`); continue; }
+        if (gk.key === 'gcam' && !GR.GCAMS.includes(gk.cam)) { E(`${R} (notes)`, `gcam: "${gk.cam}" (${GR.GCAMS.join(' | ')})`); continue; }
+        if (['frost', 'itmark', 'thaw'].includes(gk.key)) { const f = find(gk.at, 'notes'); if (!f) continue; gk.t = +f.t.toFixed(3); }
+        for (const w of [].concat(gk.to ?? [], gk.who ?? [])) if (w && !castKeys[w]) E(`${R} (notes)`, `${gk.key}: "${w}" is not a CAST role`);
+        if (gk.key === 'gcam' && gk.cam === 'frameC') { const C = frameCOf(root, slug); camNote = {position: C.position, target: C.target}; fovNote = C.fov; }   // frame C's own camera = the locked hook camera (a `cam:` row: push: k moves along it)
+        gnotes.push({...gk, sh, rowAt: at}); continue; }
+      if ((g = /^pose\s*:\s*(\w+)\s+(idle|walk|run|look_react)$/.exec(tok))) { const w = g[1].toLowerCase(); if (!castKeys[w]) E(`${R} (notes)`, `pose: "${w}" is not a CAST role`); else poseNotes.push({who: w, key: g[2], t: at}); continue; }   // loco key from the cut (the previs poses)
+      if ((g = /^face\s*:\s*(\w+)\s+(\w+)$/.exec(tok))) { const w = g[1].toLowerCase(), fc = FACE_ALIAS[g[2]] ?? g[2], er = faceError6(fc); if (!castKeys[w]) E(`${R} (notes)`, `face: "${w}" is not a CAST role`); else if (er) bad('expression', fc, 'a faces v6 / v5 name'); else actions.push({actor: w, face: fc, at: 0}); continue; }   // any actor's face at the cut
+      if ((g = /^fx\s*:\s*(\w+)\s*@\s*(\S+)$/.exec(tok))) { const f = find(g[2], 'notes'); if (f) fxNotes.push({kind: g[1], t: +f.t.toFixed(3), sh}); continue; }   // effect on a word: shake | snow | ring | shockwave | petals
+      const mk = S6.markerOf(tok); if (mk) { s6m.push(mk); continue; }   // E2 story markers (engine/story6.js)
       if ((g = /^cam(b?)\s*:\s*(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+at\s+(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)$/.exec(tok))) { const c = {position: [+g[2], +g[3], +g[4]], target: [+g[5], +g[6], +g[7]]}; if (g[1]) camB = c; else camNote = c; continue; }   // E2: explicit world camera (camb: the split screen's second half)
       if ((g = /^keep\s*:\s*([\w ]+)$/.exec(tok))) { sh.keep = g[1].trim().split(/\s+/).map(x => x.toLowerCase()); continue; }   // E3b D1: dummies `clear` never hides in this shot (a staged non-subject)
       if (tok === 'clear') { sh.clear = true; continue; } if (/^clear\s*:\s*off$/.test(tok)) { sh.clear = false; continue; }   // E3b D1: clean the foreground (engine/clear6.js); META `clear:` sets the default per size
@@ -360,6 +413,9 @@ export function briefToSpec(brief, cues, lib, {slug, root = '.'} = {}) {
     for (const e of emphasis6) if (e.row === r['#']) e.shot = sh.id;
     shots.push(sh);
   });
+  let giantReel = null;
+  if (gnotes.length || fxNotes.length) { giantReel = giantReelOf({gnotes, fxNotes, shots, root, slug}); for (const e of giantReel.errors) errors.push(e); }   // SUNSET reel (opt-in): shot.giant + the reel data
+  for (const q of poseNotes) { const ks = cast[q.who].keys; if (q.t > ks.at(-1)[0] + 1e-6) ks.push([q.t, q.key]); else if (ks.at(-1)[1] !== q.key) ks.push([+(ks.at(-1)[0] + .001).toFixed(3), q.key]); }   // loco keys from the cut (a later cut after an earlier key)
   if ((+(flags.format ?? 6)) >= 8) { const fg = flightGroups(shots, rows, emphasis6); shots.splice(0, shots.length, ...fg.shots); for (const e of emphasis6) if (e.shot) e.shot = fg.idOf[e.shot] ?? e.shot; }   // format 8: flights
   for (const sh of shots) locFirstLook[sh.loc] ??= VIL ? sh.look : null;
   for (const c of cageRows.filter(c => c.key === 'cage')) ensure2b('giantCage', c.loc, c.from - .05, Math.max(...cageRows.filter(q => q.key === 'chains').map(q => q.until), c.until) + .1);
@@ -374,6 +430,15 @@ export function briefToSpec(brief, cues, lib, {slug, root = '.'} = {}) {
     cast, ...(props7.length ? {props: props7} : {}), ...(p2b.length ? {props2b: p2b} : {}), ...(worldObjs.size ? {worldObjects: [...worldObjs]} : {}), emphasis6: emphasis6.map(({row, ...e}) => e), effects, shots};
   const {nightLook, ...fl} = flags; Object.assign(spec, fl);   // 4A: SPEC FLAGS → spec (format, season, acting, rig, twos, post, camera, grade)
   if (VIL && used.length) { spec.location = used[0]; spec.look4 = locFirstLook[used[0]] ?? 'comedy'; if (used.length > 1) { spec.locations = used; spec.locationLook4 = Object.fromEntries(used.map(L => [L, locFirstLook[L] ?? 'comedy'])); } }
+  if (giantReel) {   // SUNSET reel: the world data of the locked frame C + the reel data; every page carries its own look4 (the spring variant is dawn)
+    const {reel, effects: fx6, base} = giantReel, L4 = world.look4 ?? base.look4;
+    for (const k of ['skyGlow', 'floorGrade', 'bloomRadius', 'worldState', 'skyDist']) if (base[k] !== undefined) spec[k] = base[k];
+    spec.giant = {...base.giant, iceBlocks: reel.iceWho.map(() => ({at: [0, -200, 0], yaw: 0, bevel: .15, bubbles: 26, edge: {pow: 1.5, k: 1}}))};
+    spec.giantReel = reel; spec.effects = [...(spec.effects ?? []), ...fx6];
+    spec.look4 = L4; spec.look = L4; spec.location = used[0]; if (used.length > 1) { spec.locations = used; spec.locationLook4 = Object.fromEntries(used.map(L => [L, variants[L]?.look4 ?? L4])); }
+    if (Object.keys(variants).length) spec.locationVariants = variants;
+    for (const sh of shots) sh.look = spec.locationLook4?.[sh.loc] ?? L4;
+  }
   if (CITY7) { spec.look4 = /cityDay\s*v?2/i.test(world.palette ?? '') ? 'cityDay2' : 'cityDay'; if (used.length > 1) spec.locations = used; else spec.location = used[0]; }   // fearbell pass 2 (A4): city segments (scripts/v2/segments.js)
   if (crowdArea && st6.crowd) { st6.crowd.area = crowdArea; st6.crowd.spread = true; st6.crowd.partial = true; if (crowdAvoid.length) st6.crowd.avoid = crowdAvoid; }   // E3b: spread start, kept-clear boxes, a marker's n moves only that many
   else if (st6.crowd) for (const q of st6.crowd.steps) delete q.n;   // legacy specs: steps unchanged   // E3b: the crowd starts spread over its wander box

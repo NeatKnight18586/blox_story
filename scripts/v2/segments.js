@@ -12,8 +12,10 @@ export function segmentSpec(spec, loc, data = {}, {fps = spec.fps ?? 30} = {}) {
   const shots = layoutShots(spec);
   const mine = t => { const s = shots.findLast(q => t >= q.start / fps - 1e-6); return !s || (s.loc ?? spec.locations[0]) === loc; };
   const anchors = new Set(Object.keys(data.anchors ?? {}));
-  const out = {...spec, location: loc, look4: spec.locationLook4?.[loc] ?? spec.look4, look: spec.locationLook4?.[loc] ?? spec.look, skyDist: data.skyDist ?? 650, ...(data.puffBall ? {puffBall: data.puffBall} : {})};
+  const V = spec.locationVariants?.[loc];   // opt-in (SUNSET reel): a variant page = another look of the same set (own look4, same location file)
+  const out = {...spec, location: V?.of ?? loc, look4: spec.locationLook4?.[loc] ?? spec.look4, look: spec.locationLook4?.[loc] ?? spec.look, skyDist: data.skyDist ?? 650, ...(data.puffBall ? {puffBall: data.puffBall} : {})};
   delete out.locations; delete out.locationLook4;
+  if (spec.giantReel && (V || loc !== spec.giantReel.location)) { out.giant = {fogK: spec.giant?.fogK ?? .5, anim: 'idle', t0: 1.2, face: 'neutral', scale: .01, at: [0, -500, 0]}; delete out.giantReel; delete out.worldState; delete out.skyGlow; delete out.floorGrade; }   // the Giant lives on the winter plaza page only (interiors / spring: a 1 cm Giant far below, as the previs did)
   out.shots = spec.shots.map(sh => (sh.loc ?? spec.locations[0]) === loc ? sh : {...sh, ...(sh.beasts ? {beasts: sh.beasts.map(({to, ...b}) => b)} : {})});
   for (const k of ['props2b', 'props']) if (spec[k]) out[k] = spec[k].filter(p => !p.loc || p.loc === loc);
   // fearbell ENGINE fix (opt-in by data): a location JSON that names its own `world` (parts/locations/cityDining.json → parts/city/rooms.js) renders
@@ -38,7 +40,7 @@ export function segmentPlan(specPath, {root = '.'} = {}) {
   if (!spec.locations?.length) return {spec, segments: [{loc: null, specPath, shotIds: null}]};
   const dir = path.join(path.dirname(specPath), 'build', 'segments'); mkdirSync(dir, {recursive: true});
   const segments = spec.locations.map(loc => {
-    const f = `${root}/parts/locations/${loc}.json`, data = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : {};
+    const f = `${root}/parts/locations/${spec.locationVariants?.[loc]?.of ?? loc}.json`, data = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : {};
     const p = path.join(dir, `${path.basename(specPath, '.json')}.${loc}.json`);
     writeFileSync(p, JSON.stringify(segmentSpec(spec, loc, data), null, 1) + '\n');
     return {loc, specPath: p, shotIds: new Set(spec.shots.filter(s => (s.loc ?? spec.locations[0]) === loc).map(s => s.id))};

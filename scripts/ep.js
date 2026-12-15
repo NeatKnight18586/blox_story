@@ -7,12 +7,14 @@ const STAGES = ['align', 'spec', 'plan', 'animatic', 'final'];
 if (!slug || !STAGES.includes(stage)) { console.error('usage: npm run ep -- --story <slug> --stage <align|spec|plan|animatic|final>'); process.exit(2); }
 const spec = `stories/${slug}/episode.json`, rev = `review/${slug}`, anim = `renders/v2/${slug}-animatic`, fin = `renders/v2/${slug}-final`, logs = `stories/${slug}/logs`;
 mkdirSync(logs, {recursive: true});
+const J0 = f => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return null; } };
+if (J0(spec)?.giantReel) process.env.EP_BOOT_MS ??= '1800000';   // opt-in: the reel builds six named Giant poses at page load (scripts/v2/giant-build.js)
 const J = f => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return null; } };
 // A step = {name, cmd, args, ok?(result) -> {pass, note}}; default pass = exit code 0.
 const S = {
   align: [{name: 'v2:align', cmd: 'python3', args: ['scripts/v2/align.py', '--story', slug], note: () => J(`stories/${slug}/build/cues.json`)?.lines ? `${J(`stories/${slug}/build/cues.json`).lines.length} lines` : ''}],
   spec: [{name: 'brief2spec', cmd: 'node', args: ['scripts/v2/brief2spec.js', '--story', slug], note: () => { const e = J(spec); return e ? `${e.shots?.length ?? '?'} shots, format ${e.format}` : ''; }}],
-  plan: [{name: 'v2:plan', cmd: 'node', args: ['scripts/v2/plan.js', '--story', slug], note: () => { const p = J(`${rev}/plan.json`); return p ? `${p.errors?.length ?? 0} errors, ${p.warnings?.length ?? 0} warnings` : ''; }},
+  plan: [{name: 'v2:plan', cmd: 'node', args: ['scripts/v2/plan.js', '--story', slug], note: () => { const p = J(`${rev}/plan.json`); return p ? `${p.errors?.length ?? 0} errors, ${p.soft?.length ?? 0} soft, ${p.warnings?.length ?? 0} warnings` : ''; }},
     {name: 'v2:fgleak', cmd: 'node', args: ['scripts/v2/fgleak.js', '--spec', spec, '--out', `${rev}/fgleak.json`], skip: () => (J(spec)?.format ?? 0) < 7, note: () => { const r = J(`${rev}/fgleak.json`); return r ? `max cover ${Math.max(0, ...r.rows.map(x => x.cover)).toFixed(3)} (≤ 0.10)` : ''; }}],
   animatic: [
     {name: 'v2:stability', cmd: 'node', args: ['scripts/v2/stability.js', '--story', slug], note: () => { const r = J(`${rev}/stability.json`); return r ? `flicker ${r.worst ?? r.maxPct ?? r.pct ?? '?'}` : ''; }},

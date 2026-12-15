@@ -19,7 +19,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   try {
     const page = await browser.newPage(), errs = []; page.on('pageerror', e => errs.push(e.message));
     await page.goto(`${server.url}/engine/episode.html?spec=${encodeURIComponent(specPath)}&aa=0`);
-    await page.waitForFunction(() => window.__episode || document.title === 'error', null, {timeout: 240000});
+    await page.waitForFunction(() => window.__episode || document.title === 'error', null, {timeout: Number(process.env.EP_BOOT_MS) || 240000});
     if (errs.length) throw Error(errs.join('; '));
     const fr = frames ?? await page.evaluate(fps => { const E = window.__episode, out = []; for (const s of E.flight.shots()) { E.flight.cam(s.start); for (const st of E.flight.report(s.id).stops) { const n = s.start + Math.round(st.arrive * E.FPS); out.push(n, Math.min(s.start + s.frames - 1, n + 20)); } } return [...new Set(out)]; });
     rows = await page.evaluate(fs => fs.map(f => window.__episode.leakMeasure(f)), fr);

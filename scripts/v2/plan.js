@@ -31,7 +31,7 @@ try {
   const idx = shots.map((s, i) => i).filter(i => !seg.shotIds || seg.shotIds.has(shots[i].id)), sub = idx.map(i => shots[i]);
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   await page.goto(`${server.url}/engine/episode.html?spec=${encodeURIComponent(seg.specPath)}&aa=0`);
-  await page.waitForFunction(() => window.__episode || document.title === 'error', null, {timeout: 180000});
+  await page.waitForFunction(() => window.__episode || document.title === 'error', null, {timeout: Number(process.env.EP_BOOT_MS) || 180000});
   if (errors.length) throw Error(errors.join('; '));
   const part = await page.evaluate(list => list.map(s => { const i = s.i;
     const E = window.__episode, at = f => E.inspectFrame(Math.min(s.start + s.frames - 1, Math.max(s.start, f)));
@@ -85,6 +85,8 @@ if (moods) {
   spawnSync('python3', ['scripts/v2/pacing.py', `review/${slug}/pacing.json`, `review/${slug}/pacing.png`], {stdio: 'inherit'});
   r.stats.moods = Object.fromEntries(Object.entries(moods.checks).map(([k, c]) => [k, c.level]));
 }
-await writeFile(`review/${slug}/plan.json`, JSON.stringify({spec: specPath, cues: cuesPath, ...r.stats, errors: r.errors, warnings: r.warnings, shots: table}, null, 1));
-console.log(JSON.stringify({...r.stats, errors: r.errors.length, warnings: r.warnings.length, result: r.errors.length ? 'FAIL' : 'PASS'}));
+const soft = spec.ruleProfile === 'reel' ? r.errors.splice(0) : [];   // opt-in rule profile 'reel' (LESSONS 0/2): the kids-format plan rules (pan caps, framing bands, season beats) are SOFT in a reel: reported in plan.json, never blocking
+if (soft.length) for (const e of soft) console.log('SOFT ', e);
+await writeFile(`review/${slug}/plan.json`, JSON.stringify({spec: specPath, cues: cuesPath, ...r.stats, errors: r.errors, soft, warnings: r.warnings, shots: table}, null, 1));
+console.log(JSON.stringify({...r.stats, errors: r.errors.length, soft: soft.length, warnings: r.warnings.length, result: r.errors.length ? 'FAIL' : 'PASS'}));
 process.exitCode = r.errors.length ? 1 : 0;

@@ -63,7 +63,7 @@ async function worker(seg, list, q) {
   try {
     const p = await browser.newPage({viewport: {width: 360, height: 640}});
     const errors = []; p.on('pageerror', e => errors.push(e.message));
-    await p.goto(pageOf(seg)); await p.waitForFunction(() => window.__episode, null, {timeout: 120000});
+    await p.goto(pageOf(seg)); await p.waitForFunction(() => window.__episode, null, {timeout: Number(process.env.EP_BOOT_MS) || 120000});
     while (q.next < list.length) {
       const f = list[q.next++];
       const r = await p.evaluate(([f, w, h]) => window.__episode.renderFrame(f, w, h), [f, width, height]);

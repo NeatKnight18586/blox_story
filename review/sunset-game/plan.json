@@ -1,0 +1,966 @@
+{
+ "spec": "stories/sunset-game/episode.json",
+ "cues": "stories/sunset-game/cues.json",
+ "shots": [
+  {
+   "id": "S01",
+   "beat": false,
+   "t": 0,
+   "dur": 3.13,
+   "size": "wide",
+   "move": "push",
+   "loc": "sunsetPlaza",
+   "speed": 11,
+   "subject": "hero@88,54",
+   "why": "awe: In this world, if the Giant says your name, you freeze."
+  },
+  {
+   "id": "S02",
+   "beat": false,
+   "t": 3.13,
+   "dur": 3.1,
+   "size": "wide",
+   "move": "static-drift",
+   "loc": "sunsetPlaza",
+   "speed": 307,
+   "subject": "milo@50,45",
+   "why": "tension: Until spring. Tonight, it calls my best friend."
+  },
+  {
+   "id": "S03",
+   "beat": false,
+   "t": 6.23,
+   "dur": 1.2,
+   "size": "close",
+   "move": "push",
+   "loc": "sunsetPlaza",
+   "speed": 18,
+   "subject": "hero@40,33",
+   "why": "emotion: My name is Nobody."
+  },
+  {
+   "id": "S04",
+   "beat": false,
+   "t": 7.43,
+   "dur": 1.93,
+   "size": "medium",
+   "move": "static-drift",
+   "loc": "sunsetPlaza",
+   "speed": 110,
+   "subject": "hero@33,41",
+   "why": "tension: I'm the only kid the Giant can't freeze."
+  },
+  {
+   "id": "S05",
+   "beat": false,
+   "t": 9.37,
+   "dur": 1.33,
+   "size": "wide",
+   "move": "static-drift",
+   "loc": "sunsetPlaza",
+   "speed": 0,
+   "subject": "kc@34,33",
+   "why": "comedy: I've also never been picked."
+  },
+  {
+   "id": "S06",
+   "beat": false,
+   "t": 10.7,
+   "dur": 3.13,
+   "size": "wide",
+   "move": "drone",
+   "loc": "sunsetPlaza",
+   "speed": 36,
+   "subject": "kc@66,33",
+   "why": "fun: dad:arms_cross"
+  },
+  {
+   "id": "S07",
+   "beat": false,
+   "t": 13.83,
+   "dur": 4.2,
+   "size": "medium",
+   "move": "static-drift",
+   "loc": "sunsetPlaza",
+   "speed": 0,
+   "subject": "kb@34,33",
+   "why": "tension: mom:reach_for"
+  },
+  {
+   "id": "S08",
+   "beat": false,
+   "t": 18.03,
+   "dur": 1.7,
+   "size": "medium",
+   "move": "static-drift",
+   "loc": "beastClass",
+   "speed": 0,
+   "subject": "teacher@62,33",
+   "why": "comedy: At school, the teacher calls roll."
+  },
+  {
+   "id": "S09",
+   "beat": false,
+   "t": 19.73,
+   "dur": 2.9,
+   "size": "medium",
+   "move": "push",
+   "loc": "beastClass",
+   "speed": 1997,
+   "subject": "teacher@16,33",
+   "why": "comedy: look_around"
+  },
+  {
+   "id": "S10",
+   "beat": false,
+   "t": 22.63,
+   "dur": 3.9,
+   "size": "wide",
+   "move": "push",
+   "loc": "homeDining",
+   "speed": 324,
+   "subject": "hero@66,33",
+   "why": "emotion: grandma:reach_for"
+  },
+  {
+   "id": "S11",
+   "beat": false,
+   "t": 26.53,
+   "dur": 4.57,
+   "size": "medium",
+   "move": "push",
+   "loc": "sunsetPlaza",
+   "speed": 69,
+   "subject": "milo@29,37",
+   "why": "emotion: point"
+  },
+  {
+   "id": "S12",
+   "beat": false,
+   "t": 31.1,
+   "dur": 2.43,
+   "size": "wide",
+   "move": "static-drift",
+   "loc": "sunsetPlaza",
+   "speed": 0,
+   "subject": "kd@34,33",
+   "why": "comedy: His team groans. \"So we have… nobody?\""
+  },
+  {
+   "id": "S13",
+   "beat": false,
+   "t": 33.53,
+   "dur": 3.93,
+   "size": "wide",
+   "move": "static-drift",
+   "loc": "sunsetPlaza",
+   "speed": 0,
+   "subject": "milo@66,33",
+   "why": "emotion: comfort_kneel"
+  },
+  {
+   "id": "S14",
+   "beat": false,
+   "t": 37.47,
+   "dur": 3.6,
+   "size": "medium",
+   "move": "push",
+   "loc": "homeDining",
+   "speed": 13873,
+   "subject": "grandma@33,32",
+   "why": "emotion: tug_pull"
+  },
+  {
+   "id": "S15",
+   "beat": false,
+   "t": 41.07,
+   "dur": 3.6,
+   "size": "close",
+   "move": "push",
+   "loc": "homeDining",
+   "speed": 8075,
+   "subject": "hero@60,33",
+   "why": "emotion: reach_for"
+  },
+  {
+   "id": "S16",
+   "beat": false,
+   "t": 44.67,
+   "dur": 1.3,
+   "size": "medium",
+   "move": "static-drift",
+   "loc": "homeDining",
+   "speed": 119,
+   "subject": "hero@28,33",
+   "why": "tension: grandma:reach_for"
+  },
+  {
+   "id": "S17",
+   "beat": false,
+   "t": 45.97,
+   "dur": 2.07,
+   "size": "wide",
+   "move": "push",
+   "loc": "sunsetPlaza",
+   "speed": 324,
+   "subject": "hero@66,33",
+   "why": "awe: For the first time, I play at sunset."
+  },
+  {
+   "id": "S18",
+   "beat": false,
+   "t": 48.03,
+   "dur": 2.67,
+   "size": "wide",
+   "move": "push",
+   "loc": "sunsetPlaza",
+   "speed": 7,
+   "subject": "hero@87,54",
+   "why": "awe: milo:gasp_step_back"
+  },
+  {
+   "id": "S19",
+   "beat": false,
+   "t": 50.7,
+   "dur": 2.3,
+   "size": "close",
+   "move": "static-drift",
+   "loc": "sunsetPlaza",
+   "speed": 26,
+   "subject": "hero@35,40",
+   "why": "awe: Glowing eyes. A beard made of ice."
+  },
+  {
+   "id": "S20",
+   "beat": false,
+   "t": 53,
+   "dur": 2.73,
+   "size": "wide",
+   "move": "static-drift",
+   "loc": "sunsetPlaza",
+   "speed": 0,
+   "subject": "kg@66,33",
+   "why": "tension: It says a name. Crack. That kid is ice."
+  },
+  {
+   "id": "S21",
+   "beat": false,
+   "t": 55.73,
+   "dur": 1.4,
+   "size": "medium",
+   "move": "static-drift",
+   "loc": "sunsetPlaza",
+   "speed": 7,
+   "subject": "hero@55,38",
+   "why": "tension: It turns to me and roars."
+  },
+  {
+   "id": "S22",
+   "beat": false,
+   "t": 57.13,
+   "dur": 0.97,
+   "size": "medium",
+   "move": "crashZoom",
+   "loc": "sunsetPlaza",
+   "speed": 16,
+   "subject": "hero@51,38",
+   "why": "tension: \"NOBODY!\""
+  },
+  {
+   "id": "S23",
+   "beat": false,
+   "t": 58.1,
+   "dur": 1.67,
+   "size": "medium",
+   "move": "static-drift",
+   "loc": "sunsetPlaza",
+   "speed": 151,
+   "subject": "hero@45,39",
+   "why": "tension: The letters fly at me and fall apart."
+  },
+  {
+   "id": "S24",
+   "beat": false,
+   "t": 59.77,
+   "dur": 3.2,
+   "size": "wide",
+   "move": "static-drift",
+   "loc": "sunsetPlaza",
+   "speed": 2020,
+   "subject": "hero@66,33",
+   "why": "tension: Everyone says it means nobody escapes. The sun touches the mountain."
+  },
+  {
+   "id": "S25",
+   "beat": false,
+   "t": 62.97,
+   "dur": 1.47,
+   "size": "wide",
+   "move": "track",
+   "loc": "sunsetPlaza",
+   "speed": 0,
+   "subject": "milo@34,33",
+   "why": "tension: Milo is the last kid running."
+  },
+  {
+   "id": "S26",
+   "beat": false,
+   "t": 64.43,
+   "dur": 0.77,
+   "size": "medium",
+   "move": "crashZoom",
+   "loc": "sunsetPlaza",
+   "speed": 16,
+   "subject": "hero@60,38",
+   "why": "tension: \"MILO!\""
+  },
+  {
+   "id": "S27",
+   "beat": false,
+   "t": 65.2,
+   "dur": 1.6,
+   "size": "wide",
+   "move": "static-drift",
+   "loc": "sunsetPlaza",
+   "speed": 0,
+   "subject": "milo@34,33",
+   "why": "tension: reach_for"
+  },
+  {
+   "id": "S28",
+   "beat": false,
+   "t": 66.8,
+   "dur": 2.8,
+   "size": "medium",
+   "move": "push",
+   "loc": "sunsetPlaza",
+   "speed": 10,
+   "subject": "hero@77,32",
+   "why": "emotion: reach_for; milo:reach_for"
+  },
+  {
+   "id": "S29",
+   "beat": false,
+   "t": 69.6,
+   "dur": 1.63,
+   "size": "close",
+   "move": "push",
+   "loc": "sunsetPlaza",
+   "speed": 12,
+   "subject": "hero@32,41",
+   "why": "tension: The Giant's eyes find me again."
+  },
+  {
+   "id": "S30",
+   "beat": false,
+   "t": 71.23,
+   "dur": 2.87,
+   "size": "medium",
+   "move": "push",
+   "loc": "sunsetPlaza",
+   "speed": 12,
+   "subject": "hero@51,38",
+   "why": "emotion: \"NOBODY!\" It isn't a threat. It's calling me."
+  },
+  {
+   "id": "S31",
+   "beat": false,
+   "t": 74.1,
+   "dur": 1.93,
+   "size": "medium",
+   "move": "static-drift",
+   "loc": "homeDining",
+   "speed": 5707,
+   "subject": "hero@62,33",
+   "why": "emotion: Every night. For twelve years."
+  },
+  {
+   "id": "S32",
+   "beat": false,
+   "t": 76.03,
+   "dur": 1.27,
+   "size": "wide",
+   "move": "static-drift",
+   "loc": "sunsetPlaza",
+   "speed": 1,
+   "subject": "hero@46,40",
+   "why": "emotion: The Giant isn't hunting us."
+  },
+  {
+   "id": "S33",
+   "beat": false,
+   "t": 77.3,
+   "dur": 1.33,
+   "size": "wide",
+   "move": "push",
+   "loc": "sunsetPlaza",
+   "speed": 0,
+   "subject": "hero@47,40",
+   "why": "emotion: It's stuck being It."
+  },
+  {
+   "id": "S34",
+   "beat": false,
+   "t": 78.63,
+   "dur": 2.33,
+   "size": "wide",
+   "move": "topDown",
+   "loc": "sunsetPlaza",
+   "speed": 2,
+   "subject": "hero@108,36",
+   "why": "awe: milo:reach_for"
+  },
+  {
+   "id": "S35",
+   "beat": false,
+   "t": 80.97,
+   "dur": 2.53,
+   "size": "close",
+   "move": "push",
+   "loc": "sunsetPlaza",
+   "speed": 9,
+   "subject": "hero@60,33",
+   "why": "emotion: The winter… is me."
+  },
+  {
+   "id": "S36",
+   "beat": false,
+   "t": 83.5,
+   "dur": 3.5,
+   "size": "close",
+   "move": "static-drift",
+   "loc": "sunsetPlaza",
+   "speed": 0,
+   "subject": "hero@44,33",
+   "why": "emotion: knees_collapse"
+  },
+  {
+   "id": "S37",
+   "beat": false,
+   "t": 87,
+   "dur": 2.4,
+   "size": "wide",
+   "move": "static-drift",
+   "loc": "sunsetPlaza",
+   "speed": 9048,
+   "subject": "hero@66,33",
+   "why": "awe: milo:reach_for"
+  },
+  {
+   "id": "S38",
+   "beat": false,
+   "t": 89.4,
+   "dur": 1.9,
+   "size": "medium",
+   "move": "push",
+   "loc": "sunsetPlaza",
+   "speed": 59,
+   "subject": "hero@73,38",
+   "why": "tension: arms_cross; milo:reach_for"
+  },
+  {
+   "id": "S39",
+   "beat": false,
+   "t": 91.3,
+   "dur": 2.8,
+   "size": "wide",
+   "move": "crane",
+   "loc": "sunsetPlaza",
+   "speed": 7687,
+   "subject": "hero@66,33",
+   "why": "awe: milo:reach_for"
+  },
+  {
+   "id": "S40",
+   "beat": false,
+   "t": 94.1,
+   "dur": 3.47,
+   "size": "wide",
+   "move": "static-drift",
+   "loc": "sunsetPlaza",
+   "speed": 1,
+   "subject": "hero@86,54",
+   "why": "payoff: The Giant kneels. It smiles. Then it blows home as snow."
+  },
+  {
+   "id": "S41",
+   "beat": false,
+   "t": 97.57,
+   "dur": 3.33,
+   "size": "wide",
+   "move": "static-drift",
+   "loc": "sunsetPlazaSpring",
+   "speed": 0,
+   "subject": "milo@34,33",
+   "why": "comedy: trip_fall"
+  },
+  {
+   "id": "S42",
+   "beat": false,
+   "t": 100.9,
+   "dur": 2.57,
+   "size": "medium",
+   "move": "push",
+   "loc": "sunsetPlazaSpring",
+   "speed": 814,
+   "subject": "hero@34,15",
+   "why": "payoff: comfort_kneel; milo:trip_fall"
+  },
+  {
+   "id": "S43",
+   "beat": false,
+   "t": 103.47,
+   "dur": 2.83,
+   "size": "wide",
+   "move": "push",
+   "loc": "homeDining",
+   "speed": 1196,
+   "subject": "grandma@34,33",
+   "why": "emotion: arms_cross"
+  },
+  {
+   "id": "S44",
+   "beat": false,
+   "t": 106.3,
+   "dur": 2.97,
+   "size": "wide",
+   "move": "push",
+   "loc": "sunsetPlazaSpring",
+   "speed": 6,
+   "subject": "hero@88,58",
+   "why": "awe: In this world, if the Giant says your name, you freeze."
+  },
+  {
+   "id": "S45",
+   "beat": false,
+   "t": 109.27,
+   "dur": 2.37,
+   "size": "medium",
+   "move": "heroLow",
+   "loc": "sunsetPlazaSpring",
+   "speed": 2193,
+   "subject": "hero@29,21",
+   "why": "payoff: Mine melted the whole world."
+  }
+ ],
+ "meanShot": 2.46,
+ "end": 111.63,
+ "gamecam": 0,
+ "wides": 22,
+ "partners": [],
+ "format5": {
+  "lengthS": 111.63,
+  "averageShotS": 2.48,
+  "insertH": {}
+ },
+ "season": true,
+ "framing": [
+  {
+   "shot": "S03",
+   "part": "head",
+   "frac": 0.455,
+   "need": 0.45
+  },
+  {
+   "shot": "S04",
+   "part": "full",
+   "frac": 1.129,
+   "need": 0.3
+  },
+  {
+   "shot": "S07",
+   "part": "full",
+   "frac": 0.415,
+   "need": 0.3
+  },
+  {
+   "shot": "S08",
+   "part": "full",
+   "frac": 0.866,
+   "need": 0.3
+  },
+  {
+   "shot": "S09",
+   "part": "full",
+   "frac": 0.367,
+   "need": 0.3
+  },
+  {
+   "shot": "S11",
+   "part": "full",
+   "frac": 0.332,
+   "need": 0.3
+  },
+  {
+   "shot": "S14",
+   "part": "full",
+   "frac": 0.525,
+   "need": 0.3
+  },
+  {
+   "shot": "S15",
+   "part": "head",
+   "frac": 0.419,
+   "need": 0.45
+  },
+  {
+   "shot": "S16",
+   "part": "full",
+   "frac": 0.478,
+   "need": 0.3
+  },
+  {
+   "shot": "S19",
+   "part": "head",
+   "frac": 0.629,
+   "need": 0.45
+  },
+  {
+   "shot": "S21",
+   "part": "full",
+   "frac": 1.118,
+   "need": 0.3
+  },
+  {
+   "shot": "S22",
+   "part": "full",
+   "frac": 0.752,
+   "need": 0.3
+  },
+  {
+   "shot": "S23",
+   "part": "full",
+   "frac": 1.174,
+   "need": 0.3
+  },
+  {
+   "shot": "S26",
+   "part": "full",
+   "frac": -0.231,
+   "need": 0.3
+  },
+  {
+   "shot": "S28",
+   "part": "full",
+   "frac": 0.574,
+   "need": 0.3
+  },
+  {
+   "shot": "S29",
+   "part": "head",
+   "frac": 0.626,
+   "need": 0.45
+  },
+  {
+   "shot": "S30",
+   "part": "full",
+   "frac": 0.602,
+   "need": 0.3
+  },
+  {
+   "shot": "S31",
+   "part": "full",
+   "frac": 0.801,
+   "need": 0.3
+  },
+  {
+   "shot": "S35",
+   "part": "head",
+   "frac": 0.419,
+   "need": 0.45
+  },
+  {
+   "shot": "S36",
+   "part": "head",
+   "frac": 0.47,
+   "need": 0.45
+  },
+  {
+   "shot": "S38",
+   "part": "full",
+   "frac": 1.125,
+   "need": 0.3
+  },
+  {
+   "shot": "S42",
+   "part": "full",
+   "frac": 0.562,
+   "need": 0.3
+  },
+  {
+   "shot": "S45",
+   "part": "full",
+   "frac": 0.592,
+   "need": 0.3
+  }
+ ],
+ "uiItems": 0,
+ "eggs": [],
+ "overlaps": 0,
+ "crowdCover": [
+  {
+   "shot": "S01",
+   "cover": 0
+  },
+  {
+   "shot": "S02",
+   "cover": 0
+  },
+  {
+   "shot": "S03",
+   "cover": 0
+  },
+  {
+   "shot": "S04",
+   "cover": 0
+  },
+  {
+   "shot": "S05",
+   "cover": 0
+  },
+  {
+   "shot": "S06",
+   "cover": 0
+  },
+  {
+   "shot": "S07",
+   "cover": 0
+  },
+  {
+   "shot": "S08",
+   "cover": 0
+  },
+  {
+   "shot": "S09",
+   "cover": 0
+  },
+  {
+   "shot": "S10",
+   "cover": 0
+  },
+  {
+   "shot": "S11",
+   "cover": 0
+  },
+  {
+   "shot": "S12",
+   "cover": 0
+  },
+  {
+   "shot": "S13",
+   "cover": 0
+  },
+  {
+   "shot": "S14",
+   "cover": 0
+  },
+  {
+   "shot": "S15",
+   "cover": 0
+  },
+  {
+   "shot": "S16",
+   "cover": 0
+  },
+  {
+   "shot": "S17",
+   "cover": 0
+  },
+  {
+   "shot": "S18",
+   "cover": 0
+  },
+  {
+   "shot": "S19",
+   "cover": 0
+  },
+  {
+   "shot": "S20",
+   "cover": 0
+  },
+  {
+   "shot": "S21",
+   "cover": 0
+  },
+  {
+   "shot": "S22",
+   "cover": 0
+  },
+  {
+   "shot": "S23",
+   "cover": 0
+  },
+  {
+   "shot": "S24",
+   "cover": 0
+  },
+  {
+   "shot": "S25",
+   "cover": 0
+  },
+  {
+   "shot": "S26",
+   "cover": 0
+  },
+  {
+   "shot": "S27",
+   "cover": 0
+  },
+  {
+   "shot": "S28",
+   "cover": 0
+  },
+  {
+   "shot": "S29",
+   "cover": 0
+  },
+  {
+   "shot": "S30",
+   "cover": 0
+  },
+  {
+   "shot": "S31",
+   "cover": 0
+  },
+  {
+   "shot": "S32",
+   "cover": 0
+  },
+  {
+   "shot": "S33",
+   "cover": 0
+  },
+  {
+   "shot": "S34",
+   "cover": 0
+  },
+  {
+   "shot": "S35",
+   "cover": 0
+  },
+  {
+   "shot": "S36",
+   "cover": 0
+  },
+  {
+   "shot": "S37",
+   "cover": 0
+  },
+  {
+   "shot": "S38",
+   "cover": 0
+  },
+  {
+   "shot": "S39",
+   "cover": 0
+  },
+  {
+   "shot": "S40",
+   "cover": 0
+  },
+  {
+   "shot": "S41",
+   "cover": 0
+  },
+  {
+   "shot": "S42",
+   "cover": 0
+  },
+  {
+   "shot": "S43",
+   "cover": 0
+  },
+  {
+   "shot": "S44",
+   "cover": 0
+  },
+  {
+   "shot": "S45",
+   "cover": 0
+  }
+ ],
+ "clockBoard": [],
+ "pan": {},
+ "errors": [
+  "S01: subject hero head at x 88 % y 54 % (want x 15–85, y 18–58)",
+  "S02: pan speed 307 %/s > 35 %",
+  "S04: pan speed 110 %/s > 35 %",
+  "S06: pan speed 36 %/s > 35 %",
+  "S09: pan speed 1997 %/s > 35 %",
+  "S10: pan speed 324 %/s > 35 %",
+  "S11: pan speed 69 %/s > 35 %",
+  "S14: pan speed 13873 %/s > 35 %",
+  "S15: pan speed 8075 %/s > 35 %",
+  "S16: pan speed 119 %/s > 35 %",
+  "S17: pan speed 324 %/s > 35 %",
+  "S18: subject hero head at x 87 % y 54 % (want x 15–85, y 18–58)",
+  "S23: pan speed 151 %/s > 35 %",
+  "S24: pan speed 2020 %/s > 35 %",
+  "S31: pan speed 5707 %/s > 35 %",
+  "S34: subject hero head at x 108 % y 36 % (want x 15–85, y 18–58)",
+  "S37: pan speed 9048 %/s > 35 %",
+  "S38: pan speed 59 %/s > 35 %",
+  "S39: pan speed 7687 %/s > 35 %",
+  "S40: subject hero head at x 86 % y 54 % (want x 15–85, y 18–58)",
+  "S42: pan speed 814 %/s > 35 %",
+  "S42: subject hero head at x 34 % y 15 % (want x 15–85, y 18–58)",
+  "S43: pan speed 1196 %/s > 35 %",
+  "S44: subject hero head at x 88 % y 58 % (want x 15–85, y 18–58)",
+  "S45: pan speed 2193 %/s > 35 %",
+  "season: beats.B1 missing or not a valid [fromShot, toShot] range",
+  "season: beats.B2 missing or not a valid [fromShot, toShot] range",
+  "season: beats.B3 missing or not a valid [fromShot, toShot] range",
+  "season: beats.B4 missing or not a valid [fromShot, toShot] range",
+  "season: beats.B5 missing or not a valid [fromShot, toShot] range",
+  "season: beats.B6 missing or not a valid [fromShot, toShot] range",
+  "season: beats.B7 missing or not a valid [fromShot, toShot] range",
+  "season: beats.B8 missing or not a valid [fromShot, toShot] range",
+  "season: beats.B9 missing or not a valid [fromShot, toShot] range",
+  "season: clues must list exactly three shot ids",
+  "season: afk must list exactly two shot ids",
+  "season: twist \"undefined\" is not a shot id",
+  "season: moneyShot \"undefined\" is not a shot id",
+  "B1: first narration line has 11 words (≤ 9)",
+  "B1: shot 1 (S01) is tagged neither spectacle nor ruleImage",
+  "B1: no shot starting ≤ 5 s shows hero's face at ≥ 20 % (best 0.0 %)",
+  "S01: wide subject hero at x 88 % (first frame), outside the middle 60 %",
+  "S02: wide subject milo at x 13 % (first frame), outside the middle 60 %",
+  "S18: wide subject hero at x 87 % (mid frame), outside the middle 60 %",
+  "S34: wide subject hero at x 104 % (first frame), outside the middle 60 %",
+  "S40: wide subject hero at x 85 % (first frame), outside the middle 60 %",
+  "S44: wide subject hero at x 86 % (first frame), outside the middle 60 %",
+  "S34: hero's face (-236–405 %) in the caption band",
+  "S36: hero's face (12–66 %) in the caption band",
+  "S44: hero's face (56–61 %) in the caption band",
+  "S07: framing empty ground 34.5 % > 28.000000000000004 %",
+  "S09: framing empty ground 35.6 % > 28.000000000000004 %",
+  "S11: framing empty ground 35.4 % > 28.000000000000004 %",
+  "S15: framing subject 41.9 % < 45 %",
+  "S26: framing subject -23.1 % < 30 %",
+  "S35: framing subject 41.9 % < 45 %",
+  "S42: framing empty ground 37.5 % > 28.000000000000004 %",
+  "S45: framing empty ground 41.4 % > 28.000000000000004 %",
+  "average shot 2.48 s outside 1.2–2.2 s",
+  "S02: static framing 3.10 s > 2.5",
+  "S07: static framing 4.20 s > 2.5",
+  "S10: moving shot 3.90 s > 3.5",
+  "S11: moving shot 4.57 s > 3.5",
+  "S13: static framing 3.93 s > 2.5",
+  "S14: moving shot 3.60 s > 3.5",
+  "S15: moving shot 3.60 s > 3.5",
+  "S20: static framing 2.73 s > 2.5",
+  "S24: static framing 3.20 s > 2.5",
+  "S36: static framing 3.50 s > 2.5",
+  "S40: static framing 3.47 s > 2.5",
+  "S41: static framing 3.33 s > 2.5"
+ ],
+ "warnings": [
+  "S02: \"milo\" (see) not in frame by frame 6",
+  "S02: wide shot with no tagged character in the foreground",
+  "S34: \"hero\" (see) not in frame by frame 6",
+  "S34: wide shot with no tagged character in the foreground",
+  "S22: shows no person doing its line (a static medium); static objects only as an insert ≤ 1.5 s",
+  "S26: shows no person doing its line (a static medium); static objects only as an insert ≤ 1.5 s",
+  "S29: shows no person doing its line (a static close); static objects only as an insert ≤ 1.5 s"
+ ]
+}

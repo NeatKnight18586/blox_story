@@ -30,7 +30,7 @@ try {
   const page = await browser.newPage({viewport: {width: 360, height: 640}});
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(`${server.url}/engine/episode.html?spec=${encodeURIComponent(seg.specPath)}&aa=1`);
-  await page.waitForFunction(() => window.__episode, null, {timeout: 180000});
+  await page.waitForFunction(() => window.__episode, null, {timeout: Number(process.env.EP_BOOT_MS) || 180000});
   // In-page: render a view twice (as-is, then nudged 4 mm along the camera's right+up+back diagonal) and compare.
   await page.evaluate(([src, thresh]) => {
     const flicker = new Function('return ' + src)();
