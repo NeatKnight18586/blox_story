@@ -27,7 +27,7 @@ BRIEF → brief2spec → plan → reel → one fix list → one fix round → fi
 - Kraken arm in E.
 
 ## Where we are (2026-12-15)
-- Golden shots SAVED (owner-approved, dressed): DS-Ad, DS-A2d, DS-B, DS-C, DS-E2. Run 49435341194 (worldFix): D FAIL luma 0.38, D2 FAIL luma 0.29; edge stacks cover the pair, no lantern/kraken in view (see Later).
-- ANIM-1 (this session): animation kit built. engine/animlib.js + data/animlib.json (Roblox R6 Animate/emote clips via farm cache + 6 authored acting poses), player = 0.2 s crossfade, pure in t; scripts/v2/anim-fetch.js; farm keyword `anim` -> review/sea-rope/anim-sheet.png + anim.mp4.
-- Farm round 5 PASS: 360/360 video + 19/19 sheet frames, joint gap 0, shard seams exact (cause of earlier fails: camera solved from the previous frame's pose), video luma 0.40-0.43. Official Roblox ids (11 Animate/emote KeyframeSequences) fetched + parsed; same length/keys/loop as the TSE clips we play (review/sea-rope/anim-fetch.json).
-- Next: owner looks at anim-sheet.png / anim.mp4; then SHOT KIT + HOOK previs F1-F4 with these clips.
+- REEL DONE (run 49595208676): stories/sea-rope animatic through the old line: BRIEF.md (45 shots, 72 lock rows each covered once) -> brief2spec (sea: reel) -> plan -> 20-shard farm render. HARD GATES PASS (6830/6830 frames, 0 black, clearance min 1.97, joint gap 0).
+- Owner: watch review/sea-rope/animatic.mp4 (540x960, 60 fps, voice, 113.8 s), sheet review/sea-rope/reel-sheet.png, notes review/sea-rope/reel.txt. Write ONE fix list.
+- Fix-list seeds: 33 shots carry `flag:` (no fitting preset; see BRIEF.md MERGES); deck shots have a frozen ocean (t=20); luma soft flags on view shots; deck face/body visibility reads 0.00 (metric not wired for reel); seam jump at frame 3755.
+- Presets: engine/seapresets.js (golden + spectacle + deck marks + verbs); reel2spec.js; searope-reel.js. Next: owner fix list -> one fix round -> final.
