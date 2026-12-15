@@ -1,0 +1,16 @@
+Model Information:
+* title:   Fire/Ice/Stone Golem (ice material only; fire + stone dropped; attack/attack2/die animations dropped)
+* source:  https://opengameart.org/content/fireicestone-golem (file golem.blend)
+* author:  umask007 (rig, UVs, animations, baked materials)
+* base:    "GOLEM" by hendori-sama, https://blendswap.com/blend/9415 (old URL http://www.blendswap.com/blends/view/68618), CC-BY 4.0
+* textures used for the bake: by Yughues (OpenGameArt; stated CC0 by umask007)
+
+Model License:
+* used under: CC-BY 3.0 (https://creativecommons.org/licenses/by/3.0/) — the page offers CC-BY 3.0 OR CC-BY-SA 3.0; we use CC-BY 3.0
+* base mesh:  CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+* requirements: credit the authors; commercial use + modification allowed.
+
+Credit (video description):
+Ice Giant based on "Fire/Ice/Stone Golem" (https://opengameart.org/content/fireicestone-golem) by umask007, licensed CC-BY 3.0, derived from "GOLEM" (https://blendswap.com/blend/9415) by hendori-sama, licensed CC-BY 4.0, textures by Yughues. Modified.
+
+Converted by scripts/v2/icegiant-import.py (bpy 5.3, glTF separate: golem.gltf + golem.bin + textures/).

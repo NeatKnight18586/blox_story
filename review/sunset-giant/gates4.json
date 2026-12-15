@@ -1,0 +1,480 @@
+{
+ "A1-front": {
+  "ruler": [
+   [
+    0,
+    652.1
+   ],
+   [
+    1,
+    609.8
+   ],
+   [
+    2,
+    567.4
+   ],
+   [
+    3,
+    525.1
+   ],
+   [
+    4,
+    482.7
+   ],
+   [
+    5,
+    440.3
+   ],
+   [
+    6,
+    397.8
+   ],
+   [
+    7,
+    355.4
+   ],
+   [
+    8,
+    312.9
+   ],
+   [
+    9,
+    270.4
+   ],
+   [
+    "H",
+    291.3,
+    8.51
+   ]
+  ],
+  "cam": [
+   -0.15,
+   24.02,
+   199.91
+  ],
+  "dir": [
+   0,
+   -0.01,
+   -1
+  ],
+  "fov": 34,
+  "aboveRidge": null,
+  "share": 0.2705246913580247,
+  "unoccluded": 0.8439245137685346,
+  "clearance": 24.274220250975844,
+  "heroFound": false,
+  "standIn": false,
+  "eye": [
+   -0.1,
+   29.2,
+   16.3
+  ],
+  "eyeNdc": [
+   -0.001,
+   0.126
+  ],
+  "pass": {
+   "share": true,
+   "unoccluded": false,
+   "clearance": true,
+   "realAssets": true
+  },
+  "minShare": 0.25
+ },
+ "A2-34": {
+  "ruler": [
+   [
+    0,
+    652.1
+   ],
+   [
+    1,
+    609.8
+   ],
+   [
+    2,
+    567.4
+   ],
+   [
+    3,
+    525.1
+   ],
+   [
+    4,
+    482.7
+   ],
+   [
+    5,
+    440.3
+   ],
+   [
+    6,
+    397.8
+   ],
+   [
+    7,
+    355.4
+   ],
+   [
+    8,
+    312.9
+   ],
+   [
+    9,
+    270.4
+   ],
+   [
+    "H",
+    291.3,
+    8.51
+   ]
+  ],
+  "cam": [
+   -0.15,
+   24.02,
+   199.91
+  ],
+  "dir": [
+   0,
+   -0.01,
+   -1
+  ],
+  "fov": 34,
+  "aboveRidge": null,
+  "share": 0.25098765432098763,
+  "unoccluded": 0.810848539236215,
+  "clearance": 24.274220250975844,
+  "heroFound": false,
+  "standIn": false,
+  "eye": [
+   10.4,
+   29.2,
+   12.6
+  ],
+  "eyeNdc": [
+   0.325,
+   0.124
+  ],
+  "pass": {
+   "share": true,
+   "unoccluded": false,
+   "clearance": true,
+   "realAssets": true
+  },
+  "minShare": 0.25
+ },
+ "A3-side": {
+  "ruler": [
+   [
+    0,
+    717.2
+   ],
+   [
+    1,
+    658.9
+   ],
+   [
+    2,
+    600.5
+   ],
+   [
+    3,
+    542.1
+   ],
+   [
+    4,
+    483.7
+   ],
+   [
+    5,
+    425.2
+   ],
+   [
+    6,
+    366.6
+   ],
+   [
+    7,
+    307.9
+   ],
+   [
+    8,
+    249.2
+   ],
+   [
+    9,
+    190.5
+   ],
+   [
+    "H",
+    219.5,
+    8.51
+   ]
+  ],
+  "cam": [
+   -0.15,
+   24.02,
+   144.91
+  ],
+  "dir": [
+   0,
+   -0.01,
+   -1
+  ],
+  "fov": 34,
+  "aboveRidge": null,
+  "share": 0.26228395061728393,
+  "unoccluded": 0.8260108864696734,
+  "clearance": 24.274220250975844,
+  "heroFound": false,
+  "standIn": false,
+  "eye": [
+   16.3,
+   29.2,
+   0.1
+  ],
+  "eyeNdc": [
+   0.657,
+   0.163
+  ],
+  "pass": {
+   "share": true,
+   "unoccluded": false,
+   "clearance": true,
+   "realAssets": true
+  },
+  "minShare": 0.25
+ },
+ "A4-back": {
+  "ruler": [
+   [
+    0,
+    652.1
+   ],
+   [
+    1,
+    609.8
+   ],
+   [
+    2,
+    567.4
+   ],
+   [
+    3,
+    525.1
+   ],
+   [
+    4,
+    482.7
+   ],
+   [
+    5,
+    440.3
+   ],
+   [
+    6,
+    397.8
+   ],
+   [
+    7,
+    355.4
+   ],
+   [
+    8,
+    312.9
+   ],
+   [
+    9,
+    270.4
+   ],
+   [
+    "H",
+    291.3,
+    8.51
+   ]
+  ],
+  "cam": [
+   -0.15,
+   24.02,
+   199.91
+  ],
+  "dir": [
+   0,
+   -0.01,
+   -1
+  ],
+  "fov": 34,
+  "aboveRidge": null,
+  "share": 0.27608024691358024,
+  "unoccluded": 0.8212449504223284,
+  "clearance": 24.274220250975844,
+  "heroFound": false,
+  "standIn": false,
+  "eye": [
+   0.1,
+   29.2,
+   -16.3
+  ],
+  "eyeNdc": [
+   0.004,
+   0.112
+  ],
+  "pass": {
+   "share": true,
+   "unoccluded": false,
+   "clearance": true,
+   "realAssets": true
+  },
+  "minShare": 0.25
+ },
+ "B1-neutral": {
+  "ruler": null,
+  "cam": [
+   7.45,
+   28.42,
+   50.91
+  ],
+  "dir": [
+   -0.21,
+   0.02,
+   -0.98
+  ],
+  "fov": 30,
+  "aboveRidge": null,
+  "share": 0.7868518518518518,
+  "unoccluded": 1,
+  "clearance": 28.424220249485714,
+  "heroFound": false,
+  "standIn": false,
+  "eye": [
+   -0.1,
+   29.2,
+   16.3
+  ],
+  "eyeNdc": [
+   -0.011,
+   0.023
+  ],
+  "pass": {
+   "share": true,
+   "unoccluded": true,
+   "clearance": true,
+   "realAssets": true
+  },
+  "minShare": 0.25
+ },
+ "B2-tired": {
+  "ruler": null,
+  "cam": [
+   7.45,
+   28.42,
+   50.91
+  ],
+  "dir": [
+   -0.21,
+   0.02,
+   -0.98
+  ],
+  "fov": 30,
+  "aboveRidge": null,
+  "share": 0.7870987654320988,
+  "unoccluded": 1,
+  "clearance": 28.424220249485714,
+  "heroFound": false,
+  "standIn": false,
+  "eye": [
+   -0.1,
+   29.2,
+   16.3
+  ],
+  "eyeNdc": [
+   -0.011,
+   0.023
+  ],
+  "pass": {
+   "share": true,
+   "unoccluded": true,
+   "clearance": true,
+   "realAssets": true
+  },
+  "minShare": 0.25
+ },
+ "B3-kind": {
+  "ruler": null,
+  "cam": [
+   7.45,
+   28.42,
+   50.91
+  ],
+  "dir": [
+   -0.21,
+   0.02,
+   -0.98
+  ],
+  "fov": 30,
+  "aboveRidge": null,
+  "share": 0.7908641975308642,
+  "unoccluded": 1,
+  "clearance": 28.424220249485714,
+  "heroFound": false,
+  "standIn": false,
+  "eye": [
+   -0.1,
+   29.2,
+   16.3
+  ],
+  "eyeNdc": [
+   -0.011,
+   0.023
+  ],
+  "pass": {
+   "share": true,
+   "unoccluded": true,
+   "clearance": true,
+   "realAssets": true
+  },
+  "minShare": 0.25
+ },
+ "C-frame0": {
+  "ruler": null,
+  "cam": [
+   32.15,
+   2.22,
+   -44.14
+  ],
+  "dir": [
+   -0.83,
+   0.22,
+   0.51
+  ],
+  "fov": 60,
+  "aboveRidge": {
+   "share": 0.23956018518518518,
+   "unoccluded": 0.8213274781090447,
+   "ofWhole": 0.7555062557460926
+  },
+  "share": 0.4460570987654321,
+  "unoccluded": 0.7060382520335132,
+  "clearance": 2.2242202494857173,
+  "heroFound": true,
+  "standIn": false,
+  "eye": [
+   -458.1,
+   272.5,
+   256.4
+  ],
+  "eyeNdc": [
+   0.002,
+   0.374
+  ],
+  "pass": {
+   "share": true,
+   "unoccluded": false,
+   "clearance": true,
+   "aboveRidge20": true,
+   "realAssets": true
+  },
+  "note": "C: aboveRidge.share = the Giant's visible pixels (depth-tested against everything: the ridge hides the rest) / frame (gate >= 0.20); aboveRidge.unoccluded = visible / Giant-with-only-the-ridge-as-occluder (foreground occlusion, gate >= 0.9)",
+  "minShare": 0.08
+ }
+}
