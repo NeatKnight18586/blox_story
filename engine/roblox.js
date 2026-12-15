@@ -8,7 +8,7 @@
 // Axes: items are in Roblox axes (+Y up, the character faces -Z); our actors face +Z, so every item is turned 180° about Y on load.
 
 export const ROBLOX_DIR = 'assets/roblox/';
-export const ROBLOX_ROLES = ['hair', 'accessory', 'prop'];
+export const ROBLOX_ROLES = ['hair', 'accessory', 'prop', 'clothing'];   // D17: 'clothing' = a classic Roblox shirt / pants template on a non-hero R6 (engine/cast5.js)
 
 // ---- pure --------------------------------------------------------------------------------------------------------------------------
 // FNV-1a over (seed, index): the crowd's hair pick never touches the layout RNG, so layouts stay identical with or without Roblox hair
@@ -23,7 +23,7 @@ export function hairPick(hairs, i, seed = 5, hairless = false) { if (hairless ||
 //   4. it is not on the hero (D7: the hero keeps our hat, hair, face and Casual paint outfit) and not clothing (clothing keeps the paint rule).
 // Everything else is unchanged: the face decal and clothing PAINT are judged by their own rules; any other map still FAILS.
 export function robloxMapAllowed(material, slot, {hero = false} = {}) {
-  if (hero || slot !== 'map' || !material || !material[slot]) return false;
+  if ((hero && !material?.userData?.roblox?.candidate) || slot !== 'map' || !material || !material[slot]) return false;   // C1: a test candidate (cast/candidates) may wear Roblox hair / hats; the shipped hero never
   const role = material.userData?.roblox?.role, tex = material[slot], src = String(tex.userData?.src ?? '');
   return ROBLOX_ROLES.includes(role) && tex.userData?.roblox === true && (src.startsWith(ROBLOX_DIR) || src.includes('/' + ROBLOX_DIR)) && !tex.userData?.paint;
 }
@@ -71,10 +71,10 @@ export function meshGeometry(T, m, k = 1) {
 }
 // hair: geometry in the classic R6 HEAD frame (head centre = origin, studs); the crowd puts it on the member's head matrix.
 // Material = the look5 character plastic spec (roughness .58, specular .3, no metal / clearcoat) + the Roblox colour map (alpha-tested).
-export function robloxHair(T, base, item, {plastic = {roughness: .58, specularIntensity: .3, envMapIntensity: .9}} = {}) {
+export function robloxHair(T, base, item, {plastic = {roughness: .58, specularIntensity: .3, envMapIntensity: .9}, role = 'hair', candidate = false} = {}) {
   const g = meshGeometry(T, item.mesh), map = robloxTexture(T, base, item.tex);
   const mat = new T.MeshPhysicalMaterial({color: map ? 0xffffff : new T.Color().setRGB(...(item.color ?? [.3, .22, .16]), T.SRGBColorSpace), map, roughness: plastic.roughness, metalness: 0, specularIntensity: plastic.specularIntensity, envMapIntensity: plastic.envMapIntensity, clearcoat: 0, alphaTest: map ? .5 : 0, side: T.DoubleSide});
-  mat.name = 'roblox-hair:' + item.id; mat.userData.roblox = {role: 'hair', id: item.id};
+  mat.name = 'roblox-' + role + ':' + item.id; mat.userData.roblox = {role, id: item.id, ...(candidate ? {candidate: true} : {})};
   return {id: item.id, geo: g, mat};
 }
 // a prop at real-world size: scaled so its height is `height` studs (else its own Roblox size), base on y = 0, centred on x/z
@@ -101,4 +101,32 @@ export function robloxProp(T, base, item, {height = null, shadows = true} = {}) 
   const fitted = new T.Group(); fitted.add(inner); fitted.scale.setScalar(k);
   const prop = new T.Group(); prop.add(fitted); prop.name = 'roblox-prop:' + item.id; prop.userData = {roblox: {role: 'prop', id: item.id, name: item.name}, size: sz.clone().multiplyScalar(k).toArray()};
   return prop;
+}
+
+// ---- C1 candidate fit (pure, Node-testable) -----------------------------------------------------------------------------------------
+// Hair must not poke through a worn hat (both in the head frame, our axes, head centre = origin). The hat's outer surface is a height field top(x, z)
+// (max y of its vertices per cell, gaps filled from the nearest filled cell); a hair vertex pokes when its y > top - clear. The search pushes the hair
+// down (≤ maxDrop studs) and then scales it about the head centre (≤ maxScale = 8 %); the cheapest (drop, scale) with zero pokes wins.
+export function hatTop(hatP, cell = .1) {
+  const m = new Map(), key = (i, j) => i + ',' + j;
+  for (let n = 0; n < hatP.length; n += 3) { const k = key(Math.floor(hatP[n] / cell), Math.floor(hatP[n + 2] / cell)); m.set(k, Math.max(m.get(k) ?? -Infinity, hatP[n + 1])); }
+  return (x, z) => { const i = Math.floor(x / cell), j = Math.floor(z / cell); if (m.has(key(i, j))) return m.get(key(i, j));
+    let best = null; for (let r = 1; r <= 2 && best == null; r++) for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) { const v = m.get(key(i + a, j + b)); if (v != null && (best == null || v > best)) best = v; } return best; };
+}
+export function pokeCount(hairP, top, {drop = 0, scale = 1, clear = .03} = {}) {
+  let n = 0, worst = 0; for (let i = 0; i < hairP.length; i += 3) { const x = hairP[i] * scale, y = hairP[i + 1] * scale - drop, z = hairP[i + 2] * scale, t = top(x, z); if (t != null && y > t - clear) { n++; worst = Math.max(worst, y - (t - clear)); } }
+  return {pokes: n, worst: +worst.toFixed(3)};
+}
+export function fitHairUnderHat(hairP, hatP, {maxDrop = .12, maxScale = .08, clear = .03, cell = .1} = {}) {
+  const top = hatTop(hatP, cell), base = pokeCount(hairP, top, {clear}); if (!base.pokes) return {drop: 0, scale: 1, before: base, after: base, pass: true};
+  let best = null;
+  for (let d = 0; d <= maxDrop + 1e-9; d += .01) for (let s = 0; s <= maxScale + 1e-9; s += .01) { const k = 1 - s, r = pokeCount(hairP, top, {drop: d, scale: k, clear}); if (r.pokes) continue; const cost = d / maxDrop + s / maxScale; if (!best || cost < best.cost) best = {drop: +d.toFixed(2), scale: +k.toFixed(2), after: r, cost}; }
+  if (best) return {drop: best.drop, scale: best.scale, before: base, after: best.after, pass: true};
+  const w = pokeCount(hairP, top, {drop: maxDrop, scale: 1 - maxScale, clear}); return {drop: maxDrop, scale: +(1 - maxScale).toFixed(2), before: base, after: w, pass: false};
+}
+// the hat's seat on the head (head 1.2 wide: half-width .6): the rim wraps the head (inner radius ≈ .6, rim at / below the brow), nothing floats
+export function hatSeat(hatP, {half = .6} = {}) {
+  let lo = Infinity, hi = -Infinity; for (let i = 1; i < hatP.length; i += 3) { lo = Math.min(lo, hatP[i]); hi = Math.max(hi, hatP[i]); }
+  let rin = Infinity, n = 0; for (let i = 0; i < hatP.length; i += 3) if (hatP[i + 1] < lo + .06) { rin = Math.min(rin, Math.hypot(hatP[i], hatP[i + 2])); n++; }
+  return {rimY: +lo.toFixed(3), crownY: +hi.toFixed(3), rimInnerR: +rin.toFixed(3), rimVerts: n, gap: +Math.max(0, rin - half).toFixed(3)};
 }

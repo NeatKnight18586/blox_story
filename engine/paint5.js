@@ -51,6 +51,8 @@ export function atlasUV(g, dims, px = PX) {
 // 'sides' = left + front + right + back (each drawn on its own rect); a rect {x, y, w, h}; a poly {pts: [[x, y]…]}; an ellipse {x, y, rx, ry} (centre).
 export const SKIN = '#EECEBF';
 export const CASUAL = {sweater: '#808BBB', trim: '#6C77A7', skin: SKIN, pants: '#CBBDB3', waist: '#B9AC9F', shoe: '#F1F0F2', sole: '#DAD8DC'};
+// C1 candidate cand_beanie (cast/candidates/beanie.json `paint: 'crew'`): cream crewneck (painted ribbed collar band + cuffs), forest pants, brown shoe band + sole line; calibrated on the render (scripts/v2/candidate.js)
+export const CREW = {sweater: '#EFE6D6', trim: '#DCD1BF', skin: '#E3B9A2', pants: '#2E3F35', waist: '#2E3F35', shoe: '#4A372B', sole: '#3A2B21', crew: true};
 export const DIMS = {torso: [2, 2, 1], arm: [1, 2, 1], leg: [1, 2, 1]};
 // the V-neck on the torso front: band .08 wide outlining a shallow V .25 deep, skin inside (top centre)
 export function vNeck({half = .4, depth = .25, band = .08} = {}) {
@@ -59,6 +61,7 @@ export function vNeck({half = .4, depth = .25, band = .08} = {}) {
 }
 export function partPaint(part, P = CASUAL) {
   const all = c => ({f: 'all', k: 'rect', x: 0, y: 0, w: 99, h: 99, c});
+  if (part === 'torso' && P.crew) return [all(P.sweater), {f: 'front', k: 'rect', x: .42, y: 0, w: 1.16, h: .17, c: P.trim}, {f: 'back', k: 'rect', x: .42, y: 0, w: 1.16, h: .17, c: P.trim}];   // crew collar: a faint ribbed band, front + back
   if (part === 'torso') { const v = vNeck();
     return [all(P.sweater), {f: 'front', k: 'poly', pts: v.outer, c: P.trim}, {f: 'front', k: 'poly', pts: v.inner, c: P.skin}]; }
   if (part === 'arm') return [all(P.sweater), {f: 'sides', k: 'rect', x: 0, y: 1.45, w: 1, h: .2, c: P.trim}, {f: 'sides', k: 'rect', x: 0, y: 1.65, w: 1, h: .35, c: P.skin}, {f: 'bottom', k: 'rect', x: 0, y: 0, w: 1, h: 1, c: P.skin}];
