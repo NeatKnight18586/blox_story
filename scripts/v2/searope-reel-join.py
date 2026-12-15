@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""SEA-ROPE REEL join (farm keyword `reel`): the shards' frames (F00000.png ..., SEAM*.png, rl-<i>.json) -> review/sea-rope/animatic.mp4 (60 fps, voice, ends 0.85 s after the last word),
+reel-sheet.png (1 frame per shot: shot #, VO words, camera, verb, soft flags; <= 1600 px), reel.txt (every shot + every gate) and gates-reel.json.
+HARD gates (block): black / empty frame, missing asset or clip (named by id), camera inside geometry, detached limbs, missing frames. Everything else is REPORTED (luma, head size, face, seams)."""
+import argparse, glob, json, os, subprocess, sys, textwrap
+from PIL import Image, ImageDraw, ImageFont
+ap = argparse.ArgumentParser()
+ap.add_argument('--frames', required=True); ap.add_argument('--spec', default='stories/sea-rope/episode.json'); ap.add_argument('--cues', default='stories/sea-rope/cues.json')
+ap.add_argument('--voice', default='stories/sea-rope/voice.flac'); ap.add_argument('--out', default='review/sea-rope'); ap.add_argument('--plan', default=None)
+a = ap.parse_args()
+spec = json.load(open(a.spec)); cues = json.load(open(a.cues)); shots = spec['seaReel']['shots']; fps = spec.get('fps', 60); total = round(spec['end'] * fps)
+os.makedirs(a.out, exist_ok=True)
+try: F = ImageFont.truetype('DejaVuSans.ttf', 9); FB = ImageFont.truetype('DejaVuSans-Bold.ttf', 10); FH = ImageFont.truetype('DejaVuSans-Bold.ttf', 13)
+except Exception: F = FB = FH = ImageFont.load_default()
+# ---- shard reports
+rl = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(a.frames, 'rl-*.json')))]
+fr = {}; errs = []; black = []; assets = []; clearFails = []; gaps = 0.0; clearMin = None; shotInfo = {}; spf = []; exposure = None
+for r in rl:
+    for k, v in r.get('frames', {}).items(): fr[int(k)] = v
+    errs += r.get('errors', []); black += r['gates']['black']; assets += r['gates']['assets']; clearFails += r['gates']['clearFails']; gaps = max(gaps, r['gates'].get('gaps', 0) or 0)
+    cm = r['gates'].get('clearMin'); clearMin = cm if clearMin is None or (cm is not None and cm < clearMin) else clearMin
+    for k, v in r.get('shots', {}).items(): shotInfo.setdefault(k, v)
+    if r.get('spf'): spf.append(r['spf'])
+    exposure = exposure or r.get('exposure')
+have = {n for n in range(total) if os.path.exists(os.path.join(a.frames, 'F%05d.png' % n))}; miss = sorted(set(range(total)) - have)
+# ---- seams: SEAMnnnnn.png (shard i re-renders the frame before its range) vs F(nnnnn).png of the previous shard (soft: reported, a deck-set seam is a pose / light difference)
+def diff(p, q):
+    A = Image.open(p).convert('RGB'); B = Image.open(q).convert('RGB'); s = 0; n = 0
+    for x, y in zip(A.getdata(), B.getdata()):
+        s += abs(x[0] - y[0]) + abs(x[1] - y[1]) + abs(x[2] - y[2]); n += 3
+    return s / n
+seams = []
+for p in sorted(glob.glob(os.path.join(a.frames, 'SEAM*.png'))):
+    n = int(os.path.basename(p)[4:9]); q = os.path.join(a.frames, 'F%05d.png' % n)
+    if os.path.exists(q): seams.append({'frame': n, 'meanAbs': round(diff(p, q), 3)})
+# ---- the hard gates
+hard = []
+if miss: hard.append(f'{len(miss)} frames missing (first {miss[0]})')
+if black: hard.append(f'{len(black)} black / empty frames (first {black[0]["frame"]} shot {black[0]["shot"]})')
+if assets: hard.append('missing assets: ' + '; '.join(sorted(set(assets))[:6]))
+if clearFails: hard.append('camera inside geometry: ' + ', '.join(f'{c["shot"]} {c["clear"]}' for c in clearFails[:6]))
+if gaps > .01: hard.append(f'detached limbs: joint gap {gaps:.3f} studs')
+g = {'pass': not hard, 'hard': hard, 'frames': len(have), 'expected': total, 'black': len(black), 'clearMin': clearMin, 'clearFails': clearFails, 'gap': round(gaps, 5), 'assets': sorted(set(assets)),
+     'seams': {'n': len(seams), 'maxMeanAbs': max([s['meanAbs'] for s in seams], default=None), 'over2': [s for s in seams if s['meanAbs'] > 2]}, 'spfMean': round(sum(spf) / len(spf), 2) if spf else None, 'exposure': exposure, 'errors': errs[:8]}
+json.dump(g, open(os.path.join(a.out, 'gates-reel.json'), 'w'), indent=1)
+# ---- animatic.mp4: 60 fps, voice, ends 0.85 s after the last word (rendered even when a hard gate failed, so the owner can still see what is there)
+seq = a.frames
+if not miss:
+    end = cues['duration'] + 0.85
+    r = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(fps), '-i', os.path.join(seq, 'F%05d.png'), '-i', a.voice, '-t', f'{end:.3f}', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '30',
+                        '-preset', 'veryfast', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', os.path.join(a.out, 'animatic.mp4')])
+    if r.returncode: hard.append('ffmpeg failed')
+# ---- per shot: the frame to show, the soft flags
+def frame_of(s):
+    t = s['wordT'] + .15; n = round(min(s['t1'] - .05, max(s['t0'] + .05, t)) * fps); return max(0, min(total - 1, n))
+def soft_of(s):
+    fl = list(s.get('flags') or []); info = shotInfo.get(s['id'], {}); f = fr.get(frame_of(s), {}); L = f.get('luma')
+    if L is not None and not (.38 <= L <= .62): fl.append(f'luma {L:.2f} (V1 .38-.62)')
+    for k, v in (info.get('measured') or {}).items():
+        if k in (s.get('subjects') or []):
+            if v.get('face') is not None and v['face'] < 1: fl.append(f'{k} face {v["face"]:.2f}')
+            if v.get('body') is not None and v['body'] < .85: fl.append(f'{k} body {v["body"]:.2f}')
+            if v.get('inFrame') is False: fl.append(f'{k} out of frame')
+    if s['dur'] > 4.2: fl.append(f'hold {s["dur"]:.1f} s')
+    return fl
+def verbs(s):
+    out = []
+    for k, ac in (s.get('acts') or {}).items():
+        for x in ac: out.append(f'{k.lower()}:{x["verb"]}@{x["t"]:.1f}')
+    return '; '.join(out) or '-'
+# ---- reel-sheet.png (<= 1600 px): 9 x 5 tiles
+COLS = 9; TW, TH = 140, 249; CW, CH = 158, 315; ROWS = (len(shots) + COLS - 1) // COLS; HEAD = 26
+sheet = Image.new('RGB', (COLS * CW, HEAD + ROWS * CH), (22, 24, 30)); d = ImageDraw.Draw(sheet)
+d.text((8, 6), f'REEL sea-rope: {len(shots)} shots · 1 frame per shot at its SYNC word · hard gates {"PASS" if not hard else "FAIL: " + "; ".join(hard)[:150]}', fill=(235, 235, 240), font=FH)
+for i, s in enumerate(shots):
+    x = (i % COLS) * CW + 9; y = HEAD + (i // COLS) * CH; p = os.path.join(seq, 'F%05d.png' % frame_of(s))
+    if os.path.exists(p): sheet.paste(Image.open(p).convert('RGB').resize((TW, TH)), (x, y))
+    else: d.rectangle([x, y, x + TW, y + TH], outline=(200, 60, 60))
+    d.text((x, y + TH + 2), f'#{s["n"]}  {s["camera"]}  {s["t0"]:.1f}s +{s["dur"]:.1f}', fill=(255, 210, 120), font=FB)
+    lines = textwrap.wrap(s['vo'], 28)[:2]; ty = y + TH + 15
+    for l in lines: d.text((x, ty), l, fill=(225, 225, 230), font=F); ty += 11
+    d.text((x, ty), 'verb: ' + textwrap.shorten(verbs(s), 24, placeholder='…'), fill=(150, 200, 255), font=F); ty += 11
+    sf = soft_of(s)
+    for l in textwrap.wrap('! ' + '; '.join(sf), 30)[:3] if sf else []:
+        d.text((x, ty), l, fill=(255, 150, 130), font=F); ty += 11
+sheet.save(os.path.join(a.out, 'reel-sheet.png'))
+# ---- reel.txt
+lines = [f'REEL sea-rope: {len(shots)} shots, {total} frames at {fps} fps, end {spec["end"]} s; lock rows covered {sum(len(s["rows"]) for s in shots)}', f'HARD GATES: {"PASS" if not hard else "FAIL"}'] + [f'  HARD {h}' for h in hard]
+lines += [f'frames {len(have)}/{total}; black {len(black)}; clearance min {clearMin}; joint gap max {gaps:.5f}; seams {len(seams)} (max mean abs {g["seams"]["maxMeanAbs"]}); s/frame {g["spfMean"]}; exposure {exposure}', '']
+for s in shots:
+    f = fr.get(frame_of(s), {}); sf = soft_of(s)
+    lines.append(f'#{s["n"]:>2} {s["t0"]:7.2f} +{s["dur"]:4.1f}s rows {s["rows"][0]}-{s["rows"][-1]} {s["camera"]:<7} {s["kind"]:<4} light {s["light"]:<5} verbs {verbs(s)} | {s["vo"]} | luma {f.get("luma")}')
+    for x in sf: lines.append(f'      soft: {x}')
+if g['seams']['over2']: lines += ['', 'SEAMS over 2/255 (soft): ' + json.dumps(g['seams']['over2'][:10])]
+if errs: lines += ['', 'PAGE ERRORS:'] + ['  ' + e for e in errs[:12]]
+if a.plan and os.path.exists(a.plan): lines += ['', 'v2:plan (every check, reported):'] + ['  ' + l.rstrip() for l in open(a.plan).read().splitlines()[:80]]
+open(os.path.join(a.out, 'reel.txt'), 'w').write('\n'.join(lines) + '\n'); print('\n'.join(lines[:6])); print(json.dumps({k: g[k] for k in ('pass', 'frames', 'expected', 'black', 'clearMin', 'gap')}))
+sys.exit(0 if not hard else 1)

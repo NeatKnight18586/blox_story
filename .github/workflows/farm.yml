@@ -53,6 +53,7 @@ jobs:
       run_stagemarks: ${{ steps.p.outputs.run_stagemarks }}
       run_deckset: ${{ steps.p.outputs.run_deckset }}
       run_anim: ${{ steps.p.outputs.run_anim }}
+      run_reel: ${{ steps.p.outputs.run_reel }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -590,7 +591,7 @@ jobs:
   # saves the cache under the exact farm key; 20 shards render the lineup frames on the REAL hero deck + every numbered candidate on an R6 + the character audits; the join builds review/cast/*.
   castprep:
     needs: [plan, gates]
-    if: needs.plan.outputs.run_cast == 'true' || needs.plan.outputs.run_anim == 'true'
+    if: needs.plan.outputs.run_cast == 'true' || needs.plan.outputs.run_anim == 'true' || needs.plan.outputs.run_reel == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -1107,6 +1108,123 @@ jobs:
         if: always()
         with: {name: anim-out, path: out, retention-days: 3}
 
+  # SEA-ROPE REEL (keyword `reel`, owner 2026-12-16): the whole 45-shot low-res animatic of stories/sea-rope/episode.json (BRIEF.md -> brief2spec REEL mode) in ONE run, 20 shards x 1/20 of the 60 fps frames
+  # (540x960, presets: golden deck cameras + spectacle cameras). `reelplan` runs v2:plan and REPORTS every check (never blocks); the join builds animatic.mp4 (voice, ends 0.85 s after the last word),
+  # reel-sheet.png (<= 1600 px), reel.txt, gates-reel.json. HARD gates only: black / empty frames, a missing asset (named by id), a camera inside geometry, detached limbs.
+  reelplan:
+    needs: [plan, castprep]
+    if: always() && !cancelled() && needs.plan.outputs.run_reel == 'true' && needs.castprep.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - name: Restore EXACTLY the castprep cache of this run (hard fail on a miss)
+        uses: actions/cache/restore@v4
+        with:
+          path: assets/roblox
+          key: roblox-cast-${{ github.run_id }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with: {name: castprep-out, path: art-cp}
+      - name: brief2spec (REEL mode) then v2:plan; every check is reported, none blocks
+        run: |
+          cp -a art-cp/cast/. cast/ ; mkdir -p renders/rp review/sea-rope
+          node scripts/v2/ship-real-prep.js --json renders/rp/ships-real.json > renders/rp/ships-real.txt
+          python3 scripts/v2/ocean-bake.py
+          node scripts/v2/brief2spec.js --story sea-rope --out renders/rp/episode-check.json | tee renders/rp/brief2spec.txt
+          cmp renders/rp/episode-check.json stories/sea-rope/episode.json && echo "episode.json is current" | tee -a renders/rp/brief2spec.txt || echo "WARNING: episode.json differs from brief2spec output" | tee -a renders/rp/brief2spec.txt
+          npm run v2:plan -- --story sea-rope 2>&1 | tee renders/rp/plan.txt || echo "(v2:plan exit non-zero: reported, not blocking)" | tee -a renders/rp/plan.txt
+      - name: Stage the plan report
+        if: always()
+        run: mkdir -p out && cp --parents renders/rp/plan.txt renders/rp/brief2spec.txt review/sea-rope/plan.json out/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: reelplan-out, path: out, retention-days: 3}
+
+  reelshard:
+    needs: [plan, castprep]
+    if: always() && !cancelled() && needs.plan.outputs.run_reel == 'true' && needs.castprep.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: s0, cmd: 'node scripts/v2/searope-reel.js --out renders/rl --w 540 --h 960 --shard 0/20'}
+          - {name: s1, cmd: 'node scripts/v2/searope-reel.js --out renders/rl --w 540 --h 960 --shard 1/20'}
+          - {name: s2, cmd: 'node scripts/v2/searope-reel.js --out renders/rl --w 540 --h 960 --shard 2/20'}
+          - {name: s3, cmd: 'node scripts/v2/searope-reel.js --out renders/rl --w 540 --h 960 --shard 3/20'}
+          - {name: s4, cmd: 'node scripts/v2/searope-reel.js --out renders/rl --w 540 --h 960 --shard 4/20'}
+          - {name: s5, cmd: 'node scripts/v2/searope-reel.js --out renders/rl --w 540 --h 960 --shard 5/20'}
+          - {name: s6, cmd: 'node scripts/v2/searope-reel.js --out renders/rl --w 540 --h 960 --shard 6/20'}
+          - {name: s7, cmd: 'node scripts/v2/searope-reel.js --out renders/rl --w 540 --h 960 --shard 7/20'}
+          - {name: s8, cmd: 'node scripts/v2/searope-reel.js --out renders/rl --w 540 --h 960 --shard 8/20'}
+          - {name: s9, cmd: 'node scripts/v2/searope-reel.js --out renders/rl --w 540 --h 960 --shard 9/20'}
+          - {name: s10, cmd: 'node scripts/v2/searope-reel.js --out renders/rl --w 540 --h 960 --shard 10/20'}
+          - {name: s11, cmd: 'node scripts/v2/searope-reel.js --out renders/rl --w 540 --h 960 --shard 11/20'}
+          - {name: s12, cmd: 'node scripts/v2/searope-reel.js --out renders/rl --w 540 --h 960 --shard 12/20'}
+          - {name: s13, cmd: 'node scripts/v2/searope-reel.js --out renders/rl --w 540 --h 960 --shard 13/20'}
+          - {name: s14, cmd: 'node scripts/v2/searope-reel.js --out renders/rl --w 540 --h 960 --shard 14/20'}
+          - {name: s15, cmd: 'node scripts/v2/searope-reel.js --out renders/rl --w 540 --h 960 --shard 15/20'}
+          - {name: s16, cmd: 'node scripts/v2/searope-reel.js --out renders/rl --w 540 --h 960 --shard 16/20'}
+          - {name: s17, cmd: 'node scripts/v2/searope-reel.js --out renders/rl --w 540 --h 960 --shard 17/20'}
+          - {name: s18, cmd: 'node scripts/v2/searope-reel.js --out renders/rl --w 540 --h 960 --shard 18/20'}
+          - {name: s19, cmd: 'node scripts/v2/searope-reel.js --out renders/rl --w 540 --h 960 --shard 19/20'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - name: Restore EXACTLY the castprep cache of this run (hard fail on a miss)
+        uses: actions/cache/restore@v4
+        with:
+          path: assets/roblox
+          key: roblox-cast-${{ github.run_id }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with: {name: castprep-out, path: art-cp}
+      - name: Cast data into the tree; ship cache + ocean bake; render this shard's frames
+        run: |
+          cp -a art-cp/cast/. cast/ ; mkdir -p renders/rl
+          node scripts/v2/ship-real-prep.js --json renders/rl/ships-real.json > renders/rl/ships-real.txt
+          python3 scripts/v2/ocean-bake.py
+          ${{ matrix.cmd }} | tee renders/rl/${{ matrix.name }}.txt
+          N=$(ls renders/rl/*.png 2>/dev/null | wc -l); echo "frames rendered in this shard: $N"; [ "$N" -ge 1 ] || { echo "::error::no frames rendered"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'reelshard-${{ matrix.name }}', path: renders/rl, retention-days: 2}
+
+  reel:
+    needs: [plan, castprep, reelplan, reelshard]
+    if: always() && !cancelled() && needs.plan.outputs.run_reel == 'true' && needs.castprep.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - uses: actions/download-artifact@v4
+        with: {path: art-rl, pattern: 'reelshard-*'}
+      - uses: actions/download-artifact@v4
+        with: {name: reelplan-out, path: art-rp}
+        continue-on-error: true
+      - name: Join the shards; animatic.mp4 + reel-sheet.png + reel.txt + gates-reel.json
+        run: |
+          mkdir -p renders/rlj review/sea-rope; rc=0
+          for d in art-rl/reelshard-*/; do cp -n "$d"F*.png renders/rlj/ 2>/dev/null || true; cp "$d"SEAM*.png renders/rlj/ 2>/dev/null || true; cp "$d"rl-*.json renders/rlj/ 2>/dev/null || true; done
+          echo "frames joined: $(ls renders/rlj/F*.png 2>/dev/null | wc -l)"
+          python3 scripts/v2/searope-reel-join.py --frames renders/rlj --plan art-rp/renders/rp/plan.txt --out review/sea-rope | tee review/sea-rope/reel-join.txt || rc=1
+          cp art-rp/review/sea-rope/plan.json review/sea-rope/plan.json 2>/dev/null || true
+          node scripts/v2/farminputs.js stamp reel || true
+          exit $rc
+      - name: Stage the results (artifact root = the repo root)
+        if: always()
+        run: mkdir -p out && cp --parents review/sea-rope/animatic.mp4 review/sea-rope/reel-sheet.png review/sea-rope/reel.txt review/sea-rope/gates-reel.json review/sea-rope/reel-join.txt review/sea-rope/plan.json review/sea-rope/.inputs-reel out/ 2>/dev/null || true; ls -R out | head -14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: reel-out, path: out, retention-days: 3}
+
   # SHIP-1c PLAN A (owner): `shipcache` uploads ONLY our processed ship cache (the digested item JSON + the per-ship frame <id>.ship.json we render from;
   # no original Roblox files, no textures) as a 1-day artifact, so a kit session can render the real models locally. The session downloads it into the
   # gitignored assets/roblox/items and deletes the artifact via the API right away; it is never committed (D6) and never staged by collect.
@@ -1138,7 +1256,7 @@ jobs:
         with: {name: shipcache, path: shipcache, retention-days: 1}
 
   collect:
-    needs: [plan, gates, golden, flight, move, lock, ocean, ocean-flight, ocean-gate, fleet, kraken, sea2, searope, searopeanim, cast, hookprevis, stagemarks, deckset, anim]
+    needs: [plan, gates, golden, flight, move, lock, ocean, ocean-flight, ocean-gate, fleet, kraken, sea2, searope, searopeanim, cast, hookprevis, stagemarks, deckset, anim, reel]
     if: always() && !cancelled() && needs.plan.outputs.collect == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -1153,7 +1271,7 @@ jobs:
       - name: Put the artifacts back in the tree; encode the flight
         run: |
           ls art 2>/dev/null || true
-          for d in art/*/; do case "$d" in art/flight-*|art/oceanframes-*|art/ocean-stills/|art/fleetshard-*|art/krakenshard-*|art/sea2shard-*|art/searopeshard-*|art/searopeanimshard-*|art/castshard-*|art/castprep-out/|art/hookprevisshard-*|art/stagemarksshard-*|art/decksetshard-*|art/animshard-*) ;; *) cp -a "$d." ./ ;; esac; done
+          for d in art/*/; do case "$d" in art/flight-*|art/oceanframes-*|art/ocean-stills/|art/fleetshard-*|art/krakenshard-*|art/sea2shard-*|art/searopeshard-*|art/searopeanimshard-*|art/castshard-*|art/castprep-out/|art/hookprevisshard-*|art/stagemarksshard-*|art/decksetshard-*|art/animshard-*|art/reelshard-*|art/reelplan-out/) ;; *) cp -a "$d." ./ ;; esac; done
           if ls art/flight-*/ >/dev/null 2>&1; then mkdir -p renders/golden-flight; for d in art/flight-*/; do cp -a "$d." renders/golden-flight/; done
             ls renders/golden-flight | wc -l
             ffmpeg -y -loglevel error -framerate 60 -i renders/golden-flight/F%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart review/golden/S2-flight.mp4; fi
@@ -1176,6 +1294,7 @@ jobs:
           [ "${{ needs.sea2.result }}" = success ] && node scripts/v2/farminputs.js stamp sea2
           [ "${{ needs.cast.result }}" = success ] && node scripts/v2/farminputs.js stamp cast
           [ "${{ needs.anim.result }}" = success ] && node scripts/v2/farminputs.js stamp anim
+          [ "${{ needs.reel.result }}" = success ] && node scripts/v2/farminputs.js stamp reel
           [ "${{ needs.golden.result }}" = success ] && [ "${{ needs.flight.result }}" = success ] && node scripts/v2/farminputs.js stamp golden
           [ "${{ needs.move.result }}" = success ] && node scripts/v2/farminputs.js stamp move
           [ "${{ needs.lock.result }}" = success ] && node scripts/v2/farminputs.js stamp lock
@@ -1188,5 +1307,5 @@ jobs:
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
           git diff --cached --quiet || { git commit -m "farm: review results (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git stash -u -q || true; for i in 1 2 3 4; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); [ $i -lt 4 ] || exit 1; done; }   # P1: the branch may have moved during the run (a push while the farm renders): stash the artifact copies, rebase onto it, retry the push
       - name: Red when any job failed
-        if: needs.anim.result == 'failure' || needs.deckset.result == 'failure' || needs.stagemarks.result == 'failure' || needs.hookprevis.result == 'failure' || needs.cast.result == 'failure' || needs.gates.result == 'failure' || needs.golden.result == 'failure' || needs.flight.result == 'failure' || needs.move.result == 'failure' || needs.lock.result == 'failure' || needs.ocean.result == 'failure' || needs.ocean-flight.result == 'failure' || needs.ocean-gate.result == 'failure' || needs.fleet.result == 'failure' || needs.kraken.result == 'failure' || needs.sea2.result == 'failure' || needs.searope.result == 'failure' || needs.searopeanim.result == 'failure'
+        if: needs.reel.result == 'failure' || needs.anim.result == 'failure' || needs.deckset.result == 'failure' || needs.stagemarks.result == 'failure' || needs.hookprevis.result == 'failure' || needs.cast.result == 'failure' || needs.gates.result == 'failure' || needs.golden.result == 'failure' || needs.flight.result == 'failure' || needs.move.result == 'failure' || needs.lock.result == 'failure' || needs.ocean.result == 'failure' || needs.ocean-flight.result == 'failure' || needs.ocean-gate.result == 'failure' || needs.fleet.result == 'failure' || needs.kraken.result == 'failure' || needs.sea2.result == 'failure' || needs.searope.result == 'failure' || needs.searopeanim.result == 'failure'
         run: echo "a farm job failed - see its log and the committed review files" && exit 1
