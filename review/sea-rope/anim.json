@@ -1,17 +1,21 @@
 {
  "pass": false,
  "fails": [
-  "seam 17 not stateless: mean 7.46/255, 41.55% pixels > 2/255",
-  "seam 35 not stateless: mean 10.23/255, 49.07% pixels > 2/255",
-  "seam 53 not stateless: mean 5.21/255, 31.99% pixels > 2/255",
-  "seam 71 not stateless: mean 0.44/255, 1.56% pixels > 2/255",
-  "seam 89 not stateless: mean 0.44/255, 1.65% pixels > 2/255",
-  "seam 107 not stateless: mean 0.46/255, 1.81% pixels > 2/255",
-  "seam 125 not stateless: mean 3.79/255, 26.74% pixels > 2/255",
-  "seam 287 not stateless: mean 17.86/255, 57.53% pixels > 2/255",
-  "seam 305 not stateless: mean 20.63/255, 60.43% pixels > 2/255",
-  "seam 323 not stateless: mean 20.67/255, 60.62% pixels > 2/255",
-  "seam 341 not stateless: mean 17.81/255, 57.32% pixels > 2/255"
+  "seam 17 not stateless: mean 8.32/255, 45.12% pixels > 2/255",
+  "seam 35 not stateless: mean 11.43/255, 51.91% pixels > 2/255",
+  "seam 53 not stateless: mean 5.79/255, 35.45% pixels > 2/255",
+  "seam 71 not stateless: mean 0.50/255, 1.71% pixels > 2/255",
+  "seam 89 not stateless: mean 0.50/255, 1.83% pixels > 2/255",
+  "seam 107 not stateless: mean 0.51/255, 2.00% pixels > 2/255",
+  "seam 125 not stateless: mean 4.23/255, 29.75% pixels > 2/255",
+  "seam 287 not stateless: mean 19.98/255, 58.52% pixels > 2/255",
+  "seam 305 not stateless: mean 23.02/255, 61.05% pixels > 2/255",
+  "seam 323 not stateless: mean 23.04/255, 61.21% pixels > 2/255",
+  "seam 341 not stateless: mean 19.92/255, 58.23% pixels > 2/255",
+  "video luma step 0.007 at the shard boundary of frame 288 (exposure not constant)",
+  "video luma step 0.009 at the shard boundary of frame 306 (exposure not constant)",
+  "video luma step 0.009 at the shard boundary of frame 324 (exposure not constant)",
+  "video luma step 0.008 at the shard boundary of frame 342 (exposure not constant)"
  ],
  "warnings": [],
  "notes": [
@@ -127,7 +131,7 @@
  },
  "seams": {
   "compared": 19,
-  "worstMean255": 20.670055941358026
+  "worstMean255": 23.044714506172838
  },
  "mp4": {
   "frames": 360,
@@ -162,25 +166,25 @@
   ]
  },
  "luma": {
-  "S-00": 0.47151368856430054,
-  "S-01": 0.4718822240829468,
-  "S-02": 0.47123196721076965,
-  "S-03": 0.46631377935409546,
-  "S-04": 0.47045502066612244,
-  "S-05": 0.4654967784881592,
-  "S-06": 0.47248485684394836,
-  "S-07": 0.42293357849121094,
-  "S-08": 0.4255392551422119,
-  "S-09": 0.42226240038871765,
-  "S-10": 0.38213831186294556,
-  "S-11": 0.38857266306877136,
-  "S-12": 0.38550516963005066,
-  "S-13": 0.4139655828475952,
-  "S-14": 0.4269702434539795,
-  "S-15": 0.41191366314888,
-  "S-16": 0.45998674631118774,
-  "S-17": 0.46398690342903137,
-  "S-18": 0.4595949053764343
+  "S-00": 0.49360740184783936,
+  "S-01": 0.4939825236797333,
+  "S-02": 0.49332737922668457,
+  "S-03": 0.4882992208003998,
+  "S-04": 0.4924028515815735,
+  "S-05": 0.4874334931373596,
+  "S-06": 0.4945606589317322,
+  "S-07": 0.44488582015037537,
+  "S-08": 0.44754478335380554,
+  "S-09": 0.44418463110923767,
+  "S-10": 0.4036881923675537,
+  "S-11": 0.4100196063518524,
+  "S-12": 0.40710094571113586,
+  "S-13": 0.43601733446121216,
+  "S-14": 0.44895434379577637,
+  "S-15": 0.4335293173789978,
+  "S-16": 0.4821070730686188,
+  "S-17": 0.48622432351112366,
+  "S-18": 0.4816305935382843
  },
  "sheet": {
   "S-00": {
@@ -190,9 +194,9 @@
    "clip": "rbx_idle",
    "gap": 4.440892098500626e-16,
    "rendered": true,
-   "bytes": 744691,
-   "ms": 28356,
-   "luma": 0.472,
+   "bytes": 745415,
+   "ms": 20269,
+   "luma": 0.494,
    "measured": {
     "height": 0.703,
     "face": 1,
@@ -207,9 +211,9 @@
    "clip": "rbx_idle",
    "gap": 4.440892098500626e-16,
    "rendered": true,
-   "bytes": 745869,
-   "ms": 33810,
-   "luma": 0.472,
+   "bytes": 746225,
+   "ms": 21628,
+   "luma": 0.494,
    "measured": {
     "height": 0.704,
     "face": 1,
@@ -224,9 +228,9 @@
    "clip": "rbx_point",
    "gap": 4.965068306494546e-16,
    "rendered": true,
-   "bytes": 738087,
-   "ms": 25678,
-   "luma": 0.382,
+   "bytes": 744059,
+   "ms": 17637,
+   "luma": 0.404,
    "measured": {
     "height": 0.839,
     "face": 1,
@@ -241,9 +245,9 @@
    "clip": "rbx_point",
    "gap": 1.5700924586837752e-16,
    "rendered": true,
-   "bytes": 734294,
-   "ms": 33513,
-   "luma": 0.389,
+   "bytes": 741763,
+   "ms": 21112,
+   "luma": 0.41,
    "measured": {
     "height": 0.897,
     "face": 1,
@@ -258,9 +262,9 @@
    "clip": "rbx_point",
    "gap": 2.7755575615628914e-17,
    "rendered": true,
-   "bytes": 736954,
-   "ms": 21309,
-   "luma": 0.386,
+   "bytes": 742843,
+   "ms": 31685,
+   "luma": 0.407,
    "measured": {
     "height": 0.885,
     "face": 1,
@@ -275,9 +279,9 @@
    "clip": "rbx_cheer",
    "gap": 1.3517848686956845e-15,
    "rendered": true,
-   "bytes": 790093,
-   "ms": 25211,
-   "luma": 0.414,
+   "bytes": 795255,
+   "ms": 32787,
+   "luma": 0.436,
    "measured": {
     "height": 0.712,
     "face": 1,
@@ -292,9 +296,9 @@
    "clip": "rbx_cheer",
    "gap": 4.996003610813204e-16,
    "rendered": true,
-   "bytes": 783999,
-   "ms": 21384,
-   "luma": 0.427,
+   "bytes": 789183,
+   "ms": 32347,
+   "luma": 0.449,
    "measured": {
     "height": 0.7,
     "face": 1,
@@ -309,9 +313,9 @@
    "clip": "rbx_cheer",
    "gap": 2.220446049250313e-16,
    "rendered": true,
-   "bytes": 788601,
-   "ms": 21096,
-   "luma": 0.412,
+   "bytes": 796015,
+   "ms": 32142,
+   "luma": 0.434,
    "measured": {
     "height": 0.661,
     "face": 1,
@@ -326,9 +330,9 @@
    "clip": "pull_rope",
    "gap": 4.577566798522237e-16,
    "rendered": true,
-   "bytes": 752334,
-   "ms": 27065,
-   "luma": 0.46,
+   "bytes": 756627,
+   "ms": 20898,
+   "luma": 0.482,
    "measured": {
     "height": 0.756,
     "face": 1,
@@ -343,9 +347,9 @@
    "clip": "pull_rope",
    "gap": 4.449557262054371e-16,
    "rendered": true,
-   "bytes": 747189,
-   "ms": 25308,
-   "luma": 0.464,
+   "bytes": 752032,
+   "ms": 32341,
+   "luma": 0.486,
    "measured": {
     "height": 0.739,
     "face": 1,
@@ -360,9 +364,9 @@
    "clip": "pull_rope",
    "gap": 4.742874840267547e-16,
    "rendered": true,
-   "bytes": 753130,
-   "ms": 17541,
-   "luma": 0.46,
+   "bytes": 758832,
+   "ms": 24791,
+   "luma": 0.482,
    "measured": {
     "height": 0.755,
     "face": 1,
@@ -377,9 +381,9 @@
    "clip": "rbx_idle",
    "gap": 8.881784197001252e-16,
    "rendered": true,
-   "bytes": 744355,
-   "ms": 25103,
-   "luma": 0.471,
+   "bytes": 745028,
+   "ms": 32884,
+   "luma": 0.493,
    "measured": {
     "height": 0.705,
     "face": 1,
@@ -394,9 +398,9 @@
    "clip": "rbx_walk",
    "gap": 4.447513086340866e-16,
    "rendered": true,
-   "bytes": 753145,
-   "ms": 33103,
-   "luma": 0.466,
+   "bytes": 755184,
+   "ms": 21298,
+   "luma": 0.488,
    "measured": {
     "height": 0.727,
     "face": 1,
@@ -411,9 +415,9 @@
    "clip": "rbx_walk",
    "gap": 4.44092597968927e-16,
    "rendered": true,
-   "bytes": 747855,
-   "ms": 20512,
-   "luma": 0.47,
+   "bytes": 750162,
+   "ms": 20804,
+   "luma": 0.492,
    "measured": {
     "height": 0.715,
     "face": 1,
@@ -428,9 +432,9 @@
    "clip": "rbx_walk",
    "gap": 4.972820174300706e-16,
    "rendered": true,
-   "bytes": 744696,
-   "ms": 20861,
-   "luma": 0.465,
+   "bytes": 747474,
+   "ms": 32431,
+   "luma": 0.487,
    "measured": {
     "height": 0.724,
     "face": 1,
@@ -445,9 +449,9 @@
    "clip": "rbx_walk",
    "gap": 2.220513810852149e-16,
    "rendered": true,
-   "bytes": 744827,
-   "ms": 20604,
-   "luma": 0.472,
+   "bytes": 745749,
+   "ms": 21462,
+   "luma": 0.495,
    "measured": {
     "height": 0.708,
     "face": 1,
@@ -462,9 +466,9 @@
    "clip": "rbx_wave",
    "gap": 4.965068306494546e-16,
    "rendered": true,
-   "bytes": 818678,
-   "ms": 21502,
-   "luma": 0.423,
+   "bytes": 824534,
+   "ms": 21044,
+   "luma": 0.445,
    "measured": {
     "height": 0.646,
     "face": 0.8889,
@@ -479,9 +483,9 @@
    "clip": "rbx_wave",
    "gap": 4.965068306494546e-16,
    "rendered": true,
-   "bytes": 821541,
-   "ms": 18717,
-   "luma": 0.426,
+   "bytes": 827725,
+   "ms": 26684,
+   "luma": 0.448,
    "measured": {
     "height": 0.65,
     "face": 0.8889,
@@ -496,9 +500,9 @@
    "clip": "rbx_wave",
    "gap": 4.440892098500626e-16,
    "rendered": true,
-   "bytes": 819145,
-   "ms": 33551,
-   "luma": 0.422,
+   "bytes": 825160,
+   "ms": 33230,
+   "luma": 0.444,
    "measured": {
     "height": 0.646,
     "face": 0.7778,
@@ -651,6 +655,128 @@
    "face": 0.6667,
    "body": 1,
    "clear": 99
+  }
+ },
+ "exposure": {
+  "0/20": {
+   "k0": 1,
+   "sheet": 2,
+   "video": 5,
+   "videoLuma": 0.433
+  },
+  "1/20": {
+   "k0": 1,
+   "sheet": 2,
+   "video": 5,
+   "videoLuma": 0.433
+  },
+  "10/20": {
+   "k0": 1,
+   "sheet": 2,
+   "video": 5,
+   "videoLuma": 0.433
+  },
+  "11/20": {
+   "k0": 1,
+   "sheet": 2,
+   "video": 5,
+   "videoLuma": 0.433
+  },
+  "12/20": {
+   "k0": 1,
+   "sheet": 2,
+   "video": 5,
+   "videoLuma": 0.433
+  },
+  "13/20": {
+   "k0": 1,
+   "sheet": 2,
+   "video": 5,
+   "videoLuma": 0.433
+  },
+  "14/20": {
+   "k0": 1,
+   "sheet": 2,
+   "video": 5,
+   "videoLuma": 0.433
+  },
+  "15/20": {
+   "k0": 1,
+   "sheet": 2,
+   "video": 5,
+   "videoLuma": 0.433
+  },
+  "16/20": {
+   "k0": 1,
+   "sheet": 2,
+   "video": 5,
+   "videoLuma": 0.436
+  },
+  "17/20": {
+   "k0": 1,
+   "sheet": 2,
+   "video": 5,
+   "videoLuma": 0.427
+  },
+  "18/20": {
+   "k0": 1,
+   "sheet": 2,
+   "video": 5,
+   "videoLuma": 0.436
+  },
+  "19/20": {
+   "k0": 1,
+   "sheet": 2,
+   "video": 5,
+   "videoLuma": 0.433
+  },
+  "2/20": {
+   "k0": 1,
+   "sheet": 2,
+   "video": 5,
+   "videoLuma": 0.433
+  },
+  "3/20": {
+   "k0": 1,
+   "sheet": 2,
+   "video": 5,
+   "videoLuma": 0.43
+  },
+  "4/20": {
+   "k0": 1,
+   "sheet": 2,
+   "video": 5,
+   "videoLuma": 0.432
+  },
+  "5/20": {
+   "k0": 1,
+   "sheet": 2,
+   "video": 5,
+   "videoLuma": 0.431
+  },
+  "6/20": {
+   "k0": 1,
+   "sheet": 2,
+   "video": 5,
+   "videoLuma": 0.434
+  },
+  "7/20": {
+   "k0": 1,
+   "sheet": 2,
+   "video": 5,
+   "videoLuma": 0.433
+  },
+  "8/20": {
+   "k0": 1,
+   "sheet": 2,
+   "video": 5,
+   "videoLuma": 0.433
+  },
+  "9/20": {
+   "k0": 1,
+   "sheet": 2,
+   "video": 5,
+   "videoLuma": 0.433
   }
  },
  "errors": [],

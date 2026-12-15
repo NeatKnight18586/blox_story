@@ -1,18 +1,22 @@
 frames joined: 360 video + 19 sheet + 19 seam
 anim-sheet.png (1318, 1570)
 frames rendered: sheet 19/19, video 360/360 | joint gap max 2.23e-15 | seams 19 compared | mp4 {'frames': 360, 'w': 540, 'h': 960, 'fps': '60/1', 'duration': '6.000000'}
-FAIL seam 17 not stateless: mean 7.46/255, 41.55% pixels > 2/255
-FAIL seam 35 not stateless: mean 10.23/255, 49.07% pixels > 2/255
-FAIL seam 53 not stateless: mean 5.21/255, 31.99% pixels > 2/255
-FAIL seam 71 not stateless: mean 0.44/255, 1.56% pixels > 2/255
-FAIL seam 89 not stateless: mean 0.44/255, 1.65% pixels > 2/255
-FAIL seam 107 not stateless: mean 0.46/255, 1.81% pixels > 2/255
-FAIL seam 125 not stateless: mean 3.79/255, 26.74% pixels > 2/255
-FAIL seam 287 not stateless: mean 17.86/255, 57.53% pixels > 2/255
-FAIL seam 305 not stateless: mean 20.63/255, 60.43% pixels > 2/255
-FAIL seam 323 not stateless: mean 20.67/255, 60.62% pixels > 2/255
-FAIL seam 341 not stateless: mean 17.81/255, 57.32% pixels > 2/255
-FAIL (11)
+FAIL seam 17 not stateless: mean 8.32/255, 45.12% pixels > 2/255
+FAIL seam 35 not stateless: mean 11.43/255, 51.91% pixels > 2/255
+FAIL seam 53 not stateless: mean 5.79/255, 35.45% pixels > 2/255
+FAIL seam 71 not stateless: mean 0.50/255, 1.71% pixels > 2/255
+FAIL seam 89 not stateless: mean 0.50/255, 1.83% pixels > 2/255
+FAIL seam 107 not stateless: mean 0.51/255, 2.00% pixels > 2/255
+FAIL seam 125 not stateless: mean 4.23/255, 29.75% pixels > 2/255
+FAIL seam 287 not stateless: mean 19.98/255, 58.52% pixels > 2/255
+FAIL seam 305 not stateless: mean 23.02/255, 61.05% pixels > 2/255
+FAIL seam 323 not stateless: mean 23.04/255, 61.21% pixels > 2/255
+FAIL seam 341 not stateless: mean 19.92/255, 58.23% pixels > 2/255
+FAIL video luma step 0.007 at the shard boundary of frame 288 (exposure not constant)
+FAIL video luma step 0.009 at the shard boundary of frame 306 (exposure not constant)
+FAIL video luma step 0.009 at the shard boundary of frame 324 (exposure not constant)
+FAIL video luma step 0.008 at the shard boundary of frame 342 (exposure not constant)
+FAIL (15)
 # tests 5
 # suites 0
 # pass 5
@@ -20,6 +24,6 @@ FAIL (11)
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 8500.255962
+# duration_ms 10386.746892
 PASS npm test
 PASS no Roblox files tracked (D6)
