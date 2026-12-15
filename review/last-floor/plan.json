@@ -1,0 +1,4117 @@
+{
+ "spec": "stories/last-floor/episode.json",
+ "cues": "stories/last-floor/cues.json",
+ "preset": "lastfloor",
+ "synthetic": true,
+ "profile": "episode (hard: page / asset / camera-in-geometry / black frame / detached limb; soft: the rest)",
+ "pages": {
+  "lfBase": {
+   "loadS": 7.4,
+   "pageErrors": [],
+   "have": {
+    "stalk": true,
+    "hero": true,
+    "meadow": true,
+    "mud": true,
+    "aerial": true,
+    "land": false,
+    "town0": true
+   }
+  },
+  "lfHigh": {
+   "loadS": 12.5,
+   "pageErrors": [],
+   "have": {
+    "stalk": true,
+    "hero": true,
+    "meadow": true,
+    "mud": true,
+    "aerial": true,
+    "land": true,
+    "town0": true
+   }
+  },
+  "lfTiers": {
+   "loadS": 11.7,
+   "pageErrors": [],
+   "have": {
+    "stalk": true,
+    "hero": true,
+    "meadow": true,
+    "mud": true,
+    "aerial": true,
+    "land": false,
+    "town0": true,
+    "set2_mist0": true,
+    "set2_mistg": true,
+    "set2_rain0": true,
+    "set2_raing": true,
+    "set2_white0": true,
+    "set2_whiteg": true,
+    "set2_gold0": true,
+    "set2_goldg": true
+   }
+  },
+  "lfGiant": {
+   "loadS": 21.8,
+   "pageErrors": [],
+   "have": {
+    "stalk": true,
+    "hero": true,
+    "giant": true
+   }
+  }
+ },
+ "hard": [],
+ "soft": [
+  "S32: visibility at 2602 (R3c): coverage 0.165 (min 0.08), unoccluded 0.89",
+  "S05: visibility at 406 (MIST_W1): coverage 0.028 (min 0.08), unoccluded 0.995",
+  "S05: visibility at 438 (MIST_W1): coverage 0.028 (min 0.08), unoccluded 0.993",
+  "S05: visibility at 470 (MIST_W1): coverage 0.028 (min 0.08), unoccluded 0.992",
+  "S07: visibility at 523 (WHITE_W1): coverage 0.004 (min 0.08), unoccluded 0.499",
+  "S07: visibility at 567 (WHITE_W1): coverage 0.004 (min 0.08), unoccluded 0.511",
+  "S15: visibility at 1058 (TILT_0): coverage 0.37 (min 0.04), unoccluded 0.861",
+  "S15: visibility at 1122 (TILT_8): coverage 0.399 (min 0.04), unoccluded 0.874",
+  "S15: visibility at 1185 (TILT_8): coverage 0.421 (min 0.04), unoccluded 0.881",
+  "S22: visibility at 1755 (TILT_0): coverage 0.369 (min 0.04), unoccluded 0.859",
+  "S22: visibility at 1795 (TILT_0): coverage 0.369 (min 0.04), unoccluded 0.861",
+  "S22: visibility at 1834 (TILT_0): coverage 0.37 (min 0.04), unoccluded 0.863",
+  "S26: visibility at 2093 (LADDER_MIST): coverage 0.222 (min 0.05), unoccluded 0.51",
+  "S26: visibility at 2130 (LADDER_MIST): coverage 0.235 (min 0.05), unoccluded 0.518",
+  "S26: visibility at 2167 (LADDER_MIST): coverage 0.247 (min 0.05), unoccluded 0.523",
+  "S28: visibility at 2255 (TILT_8): coverage 0.377 (min 0.04), unoccluded 0.868",
+  "S28: visibility at 2302 (TILT_8): coverage 0.377 (min 0.04), unoccluded 0.868",
+  "S28: visibility at 2349 (TILT_B): coverage 0.376 (min 0.04), unoccluded 0.866",
+  "S31: visibility at 2488 (LADDER_MIST): coverage 0.222 (min 0.05), unoccluded 0.51",
+  "S31: visibility at 2532 (LADDER_RAIN): coverage 0.247 (min 0.05), unoccluded 0.582",
+  "S31: visibility at 2575 (LADDER_RAIN): coverage 0.261 (min 0.05), unoccluded 0.589",
+  "S33: K-CLOUD clearance 0 < 2 at 2603 (WHITE_G)",
+  "S33: K-CLOUD clearance 0 < 2 at 2637 (WHITE_G)",
+  "S33: K-CLOUD clearance 0 < 2 at 2671 (WHITE_G)",
+  "S39: visibility at 3028 (LADDER_GOLD): coverage 0.204 (min 0.05), unoccluded 0.569",
+  "S39: visibility at 3082 (LADDER_GOLD): coverage 0.224 (min 0.05), unoccluded 0.577",
+  "S42: visibility at 3358 (TILT_B): coverage 0.376 (min 0.04), unoccluded 0.866",
+  "S42: visibility at 3374 (TILT_0): coverage 0.37 (min 0.04), unoccluded 0.861",
+  "S42: visibility at 3389 (TILT_0): coverage 0.37 (min 0.04), unoccluded 0.861"
+ ],
+ "kidsRules": {
+  "note": "kids-format checkPlan rules, reported only (episode profile)",
+  "errors": [
+   "last frame ends at 120.93 s, want voice + 0.85 = 121.29 s (format 6)",
+   "format 6: no hero named (spec.hero or a cast entry with troupe HERO)",
+   "format 6: final shot S45 is a wide (close-up or two-shot on the payoff)"
+  ],
+  "warnings": []
+ },
+ "shots": [
+  {
+   "id": "S01",
+   "t": 0,
+   "dur": 3,
+   "loc": "lfBase",
+   "setup": "R1a",
+   "then": null,
+   "move": "static",
+   "size": "wide",
+   "standin": null,
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 0,
+     "tile": "R1a",
+     "luma": {
+      "mean": 0.439,
+      "std": 0.17,
+      "white": 0
+     },
+     "clear": 2.46,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.621,
+      "unoccluded": 0.942,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      420,
+      2.4,
+      2.9
+     ]
+    },
+    {
+     "f": 45,
+     "tile": "R1a",
+     "luma": {
+      "mean": 0.439,
+      "std": 0.17,
+      "white": 0
+     },
+     "clear": 2.46,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.621,
+      "unoccluded": 0.942,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      420,
+      2.4,
+      2.9
+     ]
+    },
+    {
+     "f": 89,
+     "tile": "R1a",
+     "luma": {
+      "mean": 0.439,
+      "std": 0.17,
+      "white": 0
+     },
+     "clear": 2.46,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.621,
+      "unoccluded": 0.942,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      420,
+      2.4,
+      2.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "t": 3,
+   "dur": 2.53,
+   "loc": "lfBase",
+   "setup": "R2b",
+   "then": null,
+   "move": "tile",
+   "size": "close",
+   "standin": null,
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 90,
+     "tile": "R2b",
+     "luma": {
+      "mean": 0.346,
+      "std": 0.148,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.258,
+      "unoccluded": 0.995,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      170.1,
+      9,
+      -10
+     ]
+    },
+    {
+     "f": 128,
+     "tile": "R2b",
+     "luma": {
+      "mean": 0.346,
+      "std": 0.148,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.258,
+      "unoccluded": 0.995,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      169.8,
+      8.9,
+      -9.7
+     ]
+    },
+    {
+     "f": 165,
+     "tile": "R2b",
+     "luma": {
+      "mean": 0.346,
+      "std": 0.149,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.258,
+      "unoccluded": 0.995,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      169.6,
+      8.8,
+      -9.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "t": 5.53,
+   "dur": 1.97,
+   "loc": "lfHigh",
+   "setup": "R3b",
+   "then": null,
+   "move": "tile",
+   "size": "wide",
+   "standin": null,
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 166,
+     "tile": "R3b",
+     "luma": {
+      "mean": 0.514,
+      "std": 0.203,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.251,
+      "unoccluded": 0.939,
+      "min": 0.08
+     },
+     "limb": null,
+     "cam": [
+      28.9,
+      1037.4,
+      -375.1
+     ]
+    },
+    {
+     "f": 195,
+     "tile": "R3b",
+     "luma": {
+      "mean": 0.534,
+      "std": 0.184,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.197,
+      "unoccluded": 0.925,
+      "min": 0.08
+     },
+     "limb": null,
+     "cam": [
+      15.4,
+      1037.4,
+      -381.7
+     ]
+    },
+    {
+     "f": 224,
+     "tile": "R3b",
+     "luma": {
+      "mean": 0.552,
+      "std": 0.162,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.15,
+      "unoccluded": 0.925,
+      "min": 0.08
+     },
+     "limb": null,
+     "cam": [
+      2,
+      1037.4,
+      -388.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "t": 7.5,
+   "dur": 6.03,
+   "loc": "lfBase",
+   "setup": "R1a",
+   "then": null,
+   "move": "push",
+   "size": "medium",
+   "standin": "birthday kid at the base in the ladder wide: no balloons, no town ring watching, no hand-on-leaf / wrist-scarf insert (merged 4+5)",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 225,
+     "tile": "R1a",
+     "luma": {
+      "mean": 0.444,
+      "std": 0.173,
+      "white": 0
+     },
+     "clear": 2.46,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.614,
+      "unoccluded": 0.931,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      420,
+      2.4,
+      2.9
+     ]
+    },
+    {
+     "f": 315,
+     "tile": "R1a",
+     "luma": {
+      "mean": 0.442,
+      "std": 0.173,
+      "white": 0
+     },
+     "clear": 2.99,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.618,
+      "unoccluded": 0.936,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      419.1,
+      2.9,
+      3
+     ]
+    },
+    {
+     "f": 405,
+     "tile": "R1a",
+     "luma": {
+      "mean": 0.44,
+      "std": 0.173,
+      "white": 0
+     },
+     "clear": 3.52,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.621,
+      "unoccluded": 0.94,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      418.2,
+      3.4,
+      3.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "t": 13.53,
+   "dur": 2.17,
+   "loc": "lfTiers",
+   "setup": "MIST_W1",
+   "then": null,
+   "move": "drift",
+   "size": "wide",
+   "standin": "no rope-bridge kids (one Mist kid only)",
+   "hard": [],
+   "soft": [
+    "visibility at 406 (MIST_W1): coverage 0.028 (min 0.08), unoccluded 0.995",
+    "visibility at 438 (MIST_W1): coverage 0.028 (min 0.08), unoccluded 0.993",
+    "visibility at 470 (MIST_W1): coverage 0.028 (min 0.08), unoccluded 0.992"
+   ],
+   "frames": [
+    {
+     "f": 406,
+     "tile": "MIST_W1",
+     "luma": {
+      "mean": 0.533,
+      "std": 0.094,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.028,
+      "unoccluded": 0.995,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      -226.8,
+      264.5,
+      51
+     ]
+    },
+    {
+     "f": 438,
+     "tile": "MIST_W1",
+     "luma": {
+      "mean": 0.533,
+      "std": 0.094,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.028,
+      "unoccluded": 0.993,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      -227.2,
+      264.5,
+      50.5
+     ]
+    },
+    {
+     "f": 470,
+     "tile": "MIST_W1",
+     "luma": {
+      "mean": 0.533,
+      "std": 0.094,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.028,
+      "unoccluded": 0.992,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      -227.7,
+      264.5,
+      50
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "t": 15.7,
+   "dur": 1.73,
+   "loc": "lfTiers",
+   "setup": "RAIN_G",
+   "then": null,
+   "move": "push",
+   "size": "insert",
+   "standin": "no sock wringing (arms-up lift pose), no dripping balcony (Rain has no balconies)",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 471,
+     "tile": "RAIN_G",
+     "luma": {
+      "mean": 0.499,
+      "std": 0.203,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 4,
+     "vis": {
+      "coverage": 0.067,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      -150.8,
+      465.1,
+      123.7
+     ]
+    },
+    {
+     "f": 497,
+     "tile": "RAIN_G",
+     "luma": {
+      "mean": 0.493,
+      "std": 0.205,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 3.5,
+     "vis": {
+      "coverage": 0.079,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      -149.2,
+      464.9,
+      122.4
+     ]
+    },
+    {
+     "f": 522,
+     "tile": "RAIN_G",
+     "luma": {
+      "mean": 0.487,
+      "std": 0.206,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 3,
+     "vis": {
+      "coverage": 0.093,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      -147.6,
+      464.7,
+      121.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "t": 17.43,
+   "dur": 2.93,
+   "loc": "lfTiers",
+   "setup": "WHITE_W1",
+   "then": "GOLD_W1",
+   "move": "drift",
+   "size": "medium",
+   "standin": "tilt White→Gold = a cut between the two tier wides at \"Gold\", no family on a porch (one kid)",
+   "hard": [],
+   "soft": [
+    "visibility at 523 (WHITE_W1): coverage 0.004 (min 0.08), unoccluded 0.499",
+    "visibility at 567 (WHITE_W1): coverage 0.004 (min 0.08), unoccluded 0.511"
+   ],
+   "frames": [
+    {
+     "f": 523,
+     "tile": "WHITE_W1",
+     "luma": {
+      "mean": 0.656,
+      "std": 0.173,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.004,
+      "unoccluded": 0.499,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      123.2,
+      697.9,
+      179.1
+     ]
+    },
+    {
+     "f": 567,
+     "tile": "WHITE_W1",
+     "luma": {
+      "mean": 0.656,
+      "std": 0.173,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.004,
+      "unoccluded": 0.511,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      122.7,
+      697.9,
+      179.6
+     ]
+    },
+    {
+     "f": 610,
+     "tile": "GOLD_W1",
+     "luma": {
+      "mean": 0.649,
+      "std": 0.148,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.264,
+      "unoccluded": 0.981,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      127.7,
+      905.4,
+      169.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "t": 20.37,
+   "dur": 1.5,
+   "loc": "lfHigh",
+   "setup": "R3b",
+   "then": null,
+   "move": "push",
+   "size": "wide",
+   "standin": "TOP-DOWN from Gold to the muddy Roots: the approved high view across (not straight down)",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 611,
+     "tile": "R3b",
+     "luma": {
+      "mean": 0.548,
+      "std": 0.168,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.161,
+      "unoccluded": 0.924,
+      "min": 0.08
+     },
+     "limb": null,
+     "cam": [
+      5.3,
+      1037.4,
+      -386.6
+     ]
+    },
+    {
+     "f": 633,
+     "tile": "R3b",
+     "luma": {
+      "mean": 0.554,
+      "std": 0.157,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.138,
+      "unoccluded": 0.941,
+      "min": 0.08
+     },
+     "limb": null,
+     "cam": [
+      -8.7,
+      1020.5,
+      -358
+     ]
+    },
+    {
+     "f": 655,
+     "tile": "R3b",
+     "luma": {
+      "mean": 0.559,
+      "std": 0.148,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.114,
+      "unoccluded": 0.958,
+      "min": 0.08
+     },
+     "limb": null,
+     "cam": [
+      -22.6,
+      1003.5,
+      -329.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "t": 21.87,
+   "dur": 1.17,
+   "loc": "lfBase",
+   "setup": "FREF",
+   "then": null,
+   "move": "static",
+   "size": "close",
+   "standin": "hero CU on the meadow (no mud at his feet in frame)",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 656,
+     "tile": "FREF",
+     "luma": {
+      "mean": 0.524,
+      "std": 0.214,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.518,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      204.2,
+      5,
+      17.9
+     ]
+    },
+    {
+     "f": 673,
+     "tile": "FREF",
+     "luma": {
+      "mean": 0.524,
+      "std": 0.214,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.517,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      204.2,
+      5,
+      17.9
+     ]
+    },
+    {
+     "f": 690,
+     "tile": "FREF",
+     "luma": {
+      "mean": 0.524,
+      "std": 0.214,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.517,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      204.2,
+      5,
+      17.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "t": 23.03,
+   "dur": 3.23,
+   "loc": "lfBase",
+   "setup": "R2a",
+   "then": null,
+   "move": "push",
+   "size": "medium",
+   "standin": "first leaf from the hook set: no birthday crowd below, no look-down move",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 691,
+     "tile": "R2a",
+     "luma": {
+      "mean": 0.343,
+      "std": 0.145,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.251,
+      "unoccluded": 0.994,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      168.7,
+      8.6,
+      -10.6
+     ]
+    },
+    {
+     "f": 739,
+     "tile": "R2a",
+     "luma": {
+      "mean": 0.35,
+      "std": 0.152,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.292,
+      "unoccluded": 0.994,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      168.2,
+      8.4,
+      -9.8
+     ]
+    },
+    {
+     "f": 787,
+     "tile": "R2a",
+     "luma": {
+      "mean": 0.358,
+      "std": 0.16,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.338,
+      "unoccluded": 0.994,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      167.7,
+      8.2,
+      -9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "t": 26.27,
+   "dur": 3.23,
+   "loc": "lfBase",
+   "setup": "R1a",
+   "then": null,
+   "move": "push",
+   "size": "wide",
+   "standin": "Mom in the ladder wide: no stepladder, the hero not up on the stalk, no town watching",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 788,
+     "tile": "R1a",
+     "luma": {
+      "mean": 0.441,
+      "std": 0.171,
+      "white": 0
+     },
+     "clear": 2.46,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.618,
+      "unoccluded": 0.938,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      420,
+      2.4,
+      2.9
+     ]
+    },
+    {
+     "f": 836,
+     "tile": "R1a",
+     "luma": {
+      "mean": 0.44,
+      "std": 0.171,
+      "white": 0
+     },
+     "clear": 2.99,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.621,
+      "unoccluded": 0.942,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      419.1,
+      2.9,
+      3
+     ]
+    },
+    {
+     "f": 884,
+     "tile": "R1a",
+     "luma": {
+      "mean": 0.438,
+      "std": 0.171,
+      "white": 0
+     },
+     "clear": 3.52,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.625,
+      "unoccluded": 0.946,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      418.2,
+      3.4,
+      3.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S12",
+   "t": 29.5,
+   "dur": 1.83,
+   "loc": "lfBase",
+   "setup": "FREF",
+   "then": null,
+   "move": "push",
+   "size": "close",
+   "standin": null,
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 885,
+     "tile": "FREF",
+     "luma": {
+      "mean": 0.514,
+      "std": 0.218,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.456,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      204.2,
+      5,
+      17.9
+     ]
+    },
+    {
+     "f": 912,
+     "tile": "FREF",
+     "luma": {
+      "mean": 0.515,
+      "std": 0.218,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.466,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      203.8,
+      5,
+      17.6
+     ]
+    },
+    {
+     "f": 939,
+     "tile": "FREF",
+     "luma": {
+      "mean": 0.514,
+      "std": 0.215,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.479,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      203.3,
+      5,
+      17.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S13",
+   "t": 31.33,
+   "dur": 1.97,
+   "loc": "lfBase",
+   "setup": "R2c",
+   "then": null,
+   "move": "push",
+   "size": "insert",
+   "standin": "palm flat on the bark DETAIL: the first-leaf hug CU (no palm insert, no tremble)",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 940,
+     "tile": "R2c",
+     "luma": {
+      "mean": 0.358,
+      "std": 0.156,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.275,
+      "unoccluded": 0.995,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      171.2,
+      8.4,
+      -9.5
+     ]
+    },
+    {
+     "f": 969,
+     "tile": "R2c",
+     "luma": {
+      "mean": 0.368,
+      "std": 0.163,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.32,
+      "unoccluded": 0.995,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      170.5,
+      8.1,
+      -8.8
+     ]
+    },
+    {
+     "f": 998,
+     "tile": "R2c",
+     "luma": {
+      "mean": 0.378,
+      "std": 0.171,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.37,
+      "unoccluded": 0.995,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      169.8,
+      7.9,
+      -8.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S14",
+   "t": 33.3,
+   "dur": 1.97,
+   "loc": "lfBase",
+   "setup": "R1a",
+   "then": null,
+   "move": "push",
+   "size": "medium",
+   "standin": "no puddle, no rings, no climber on the stalk behind",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 999,
+     "tile": "R1a",
+     "luma": {
+      "mean": 0.439,
+      "std": 0.17,
+      "white": 0
+     },
+     "clear": 2.46,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.623,
+      "unoccluded": 0.944,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      420,
+      2.4,
+      2.9
+     ]
+    },
+    {
+     "f": 1028,
+     "tile": "R1a",
+     "luma": {
+      "mean": 0.435,
+      "std": 0.168,
+      "white": 0
+     },
+     "clear": 2.99,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.632,
+      "unoccluded": 0.958,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      419.1,
+      2.9,
+      3
+     ]
+    },
+    {
+     "f": 1057,
+     "tile": "R1a",
+     "luma": {
+      "mean": 0.433,
+      "std": 0.168,
+      "white": 0
+     },
+     "clear": 3.52,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.64,
+      "unoccluded": 0.969,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      418.2,
+      3.4,
+      3.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S15",
+   "t": 35.27,
+   "dur": 4.27,
+   "loc": "lfTiers",
+   "setup": "TILT_0",
+   "then": "TILT_8",
+   "move": "push",
+   "size": "insert",
+   "standin": "photo wall: no wall / frames, the lean shown on the Gold deck (lean 0 → 8°) instead",
+   "hard": [],
+   "soft": [
+    "visibility at 1058 (TILT_0): coverage 0.37 (min 0.04), unoccluded 0.861",
+    "visibility at 1122 (TILT_8): coverage 0.399 (min 0.04), unoccluded 0.874",
+    "visibility at 1185 (TILT_8): coverage 0.421 (min 0.04), unoccluded 0.881"
+   ],
+   "frames": [
+    {
+     "f": 1058,
+     "tile": "TILT_0",
+     "luma": {
+      "mean": 0.657,
+      "std": 0.131,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.37,
+      "unoccluded": 0.861,
+      "min": 0.04
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      110.1,
+      969.5,
+      205.1
+     ]
+    },
+    {
+     "f": 1122,
+     "tile": "TILT_8",
+     "luma": {
+      "mean": 0.664,
+      "std": 0.138,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.399,
+      "unoccluded": 0.874,
+      "min": 0.04
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      240.5,
+      941.9,
+      201.7
+     ]
+    },
+    {
+     "f": 1185,
+     "tile": "TILT_8",
+     "luma": {
+      "mean": 0.661,
+      "std": 0.139,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.421,
+      "unoccluded": 0.881,
+      "min": 0.04
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      237,
+      939.2,
+      198.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S16",
+   "t": 39.53,
+   "dur": 1.27,
+   "loc": "lfTiers",
+   "setup": "GOLD_W1",
+   "then": null,
+   "move": "drift",
+   "size": "wide",
+   "standin": "one Gold kid at the rope line (not kids), the stalk into the ceiling above not framed",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 1186,
+     "tile": "GOLD_W1",
+     "luma": {
+      "mean": 0.629,
+      "std": 0.16,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.263,
+      "unoccluded": 0.974,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      252.8,
+      882.9,
+      169.1
+     ]
+    },
+    {
+     "f": 1205,
+     "tile": "GOLD_W1",
+     "luma": {
+      "mean": 0.63,
+      "std": 0.161,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.262,
+      "unoccluded": 0.974,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      252.4,
+      882.9,
+      169.6
+     ]
+    },
+    {
+     "f": 1223,
+     "tile": "GOLD_W1",
+     "luma": {
+      "mean": 0.63,
+      "std": 0.161,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.261,
+      "unoccluded": 0.974,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      252,
+      882.9,
+      170.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S17",
+   "t": 40.8,
+   "dur": 3.23,
+   "loc": "lfTiers",
+   "setup": "GOLD_G",
+   "then": null,
+   "move": "push",
+   "size": "close",
+   "standin": "no giant shadow sweep across her face / the ceiling",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 1224,
+     "tile": "GOLD_G",
+     "luma": {
+      "mean": 0.647,
+      "std": 0.128,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.079,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      167.9,
+      881.6,
+      166.6
+     ]
+    },
+    {
+     "f": 1272,
+     "tile": "GOLD_G",
+     "luma": {
+      "mean": 0.644,
+      "std": 0.13,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.092,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      167.5,
+      881.4,
+      164.8
+     ]
+    },
+    {
+     "f": 1320,
+     "tile": "GOLD_G",
+     "luma": {
+      "mean": 0.642,
+      "std": 0.131,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.107,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      167,
+      881.2,
+      163
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S18",
+   "t": 44.03,
+   "dur": 4.13,
+   "loc": "lfGiant",
+   "setup": "H7",
+   "then": null,
+   "move": "push",
+   "size": "wide",
+   "standin": "the giant chest-up: no hand the size of a barn out of the clouds, no kid above Gold, no other hand on the stalk",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 1321,
+     "tile": "H7",
+     "luma": {
+      "mean": 0.318,
+      "std": 0.167,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": null,
+     "vis": {
+      "coverage": 0.523,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": null,
+     "cam": [
+      154.1,
+      246,
+      782.5
+     ]
+    },
+    {
+     "f": 1383,
+     "tile": "H7",
+     "luma": {
+      "mean": 0.309,
+      "std": 0.164,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": null,
+     "vis": {
+      "coverage": 0.567,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": null,
+     "cam": [
+      139.6,
+      246.3,
+      787.8
+     ]
+    },
+    {
+     "f": 1444,
+     "tile": "H7",
+     "luma": {
+      "mean": 0.298,
+      "std": 0.159,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": null,
+     "vis": {
+      "coverage": 0.613,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": null,
+     "cam": [
+      125.4,
+      246.5,
+      793.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S19",
+   "t": 48.17,
+   "dur": 6.63,
+   "loc": "lfBase",
+   "setup": "R1a",
+   "then": null,
+   "move": "push",
+   "size": "medium",
+   "standin": "the kid set down at the base: no hay pile, no fingers lifting away, no town gathered round (merged 21+22)",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 1445,
+     "tile": "R1a",
+     "luma": {
+      "mean": 0.441,
+      "std": 0.171,
+      "white": 0
+     },
+     "clear": 2.46,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.614,
+      "unoccluded": 0.932,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      420,
+      2.4,
+      2.9
+     ]
+    },
+    {
+     "f": 1544,
+     "tile": "R1a",
+     "luma": {
+      "mean": 0.44,
+      "std": 0.17,
+      "white": 0
+     },
+     "clear": 2.99,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.62,
+      "unoccluded": 0.94,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      419.1,
+      2.9,
+      3
+     ]
+    },
+    {
+     "f": 1643,
+     "tile": "R1a",
+     "luma": {
+      "mean": 0.437,
+      "std": 0.169,
+      "white": 0
+     },
+     "clear": 3.52,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.626,
+      "unoccluded": 0.949,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      418.2,
+      3.4,
+      3.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S20",
+   "t": 54.8,
+   "dur": 1.03,
+   "loc": "lfTiers",
+   "setup": "GOLD_G",
+   "then": null,
+   "move": "push",
+   "size": "close",
+   "standin": "Crest on the Gold deck (no balcony)",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 1644,
+     "tile": "GOLD_G",
+     "luma": {
+      "mean": 0.644,
+      "std": 0.13,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.07,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      167.9,
+      881.6,
+      166.6
+     ]
+    },
+    {
+     "f": 1659,
+     "tile": "GOLD_G",
+     "luma": {
+      "mean": 0.641,
+      "std": 0.131,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.081,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      167.5,
+      881.4,
+      164.8
+     ]
+    },
+    {
+     "f": 1674,
+     "tile": "GOLD_G",
+     "luma": {
+      "mean": 0.638,
+      "std": 0.133,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.095,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      167,
+      881.2,
+      163
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S21",
+   "t": 55.83,
+   "dur": 2.67,
+   "loc": "lfBase",
+   "setup": "R2c",
+   "then": null,
+   "move": "drift",
+   "size": "insert",
+   "standin": "no climbing notches in the bark (bark close shot of the first-leaf set)",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 1675,
+     "tile": "R2c",
+     "luma": {
+      "mean": 0.353,
+      "std": 0.152,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.267,
+      "unoccluded": 0.995,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      170.9,
+      8.4,
+      -9.7
+     ]
+    },
+    {
+     "f": 1715,
+     "tile": "R2c",
+     "luma": {
+      "mean": 0.358,
+      "std": 0.156,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.275,
+      "unoccluded": 0.995,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      171.2,
+      8.4,
+      -9.4
+     ]
+    },
+    {
+     "f": 1754,
+     "tile": "R2c",
+     "luma": {
+      "mean": 0.363,
+      "std": 0.159,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.283,
+      "unoccluded": 0.995,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      171.4,
+      8.4,
+      -9.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S22",
+   "t": 58.5,
+   "dur": 2.67,
+   "loc": "lfTiers",
+   "setup": "TILT_0",
+   "then": null,
+   "move": "drift",
+   "size": "wide",
+   "standin": "grey castle (not a golden palace), the roof tub too small to read, no servant kid in the foreground",
+   "hard": [],
+   "soft": [
+    "visibility at 1755 (TILT_0): coverage 0.369 (min 0.04), unoccluded 0.859",
+    "visibility at 1795 (TILT_0): coverage 0.369 (min 0.04), unoccluded 0.861",
+    "visibility at 1834 (TILT_0): coverage 0.37 (min 0.04), unoccluded 0.863"
+   ],
+   "frames": [
+    {
+     "f": 1755,
+     "tile": "TILT_0",
+     "luma": {
+      "mean": 0.656,
+      "std": 0.131,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.369,
+      "unoccluded": 0.859,
+      "min": 0.04
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      111.3,
+      969.5,
+      204
+     ]
+    },
+    {
+     "f": 1795,
+     "tile": "TILT_0",
+     "luma": {
+      "mean": 0.657,
+      "std": 0.131,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.369,
+      "unoccluded": 0.861,
+      "min": 0.04
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      110.1,
+      969.5,
+      205.1
+     ]
+    },
+    {
+     "f": 1834,
+     "tile": "TILT_0",
+     "luma": {
+      "mean": 0.658,
+      "std": 0.131,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.37,
+      "unoccluded": 0.863,
+      "min": 0.04
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      108.9,
+      969.5,
+      206.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S23",
+   "t": 61.17,
+   "dur": 2.9,
+   "loc": "lfTiers",
+   "setup": "GOLD_G",
+   "then": null,
+   "move": "push",
+   "size": "close",
+   "standin": null,
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 1835,
+     "tile": "GOLD_G",
+     "luma": {
+      "mean": 0.633,
+      "std": 0.124,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.094,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      43.7,
+      895.3,
+      165.3
+     ]
+    },
+    {
+     "f": 1878,
+     "tile": "GOLD_G",
+     "luma": {
+      "mean": 0.631,
+      "std": 0.125,
+      "white": 0
+     },
+     "clear": 3.81,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.109,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      43.2,
+      895.1,
+      163.6
+     ]
+    },
+    {
+     "f": 1921,
+     "tile": "GOLD_G",
+     "luma": {
+      "mean": 0.628,
+      "std": 0.128,
+      "white": 0
+     },
+     "clear": 3.55,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.128,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      42.8,
+      894.9,
+      161.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S24",
+   "t": 64.07,
+   "dur": 3.37,
+   "loc": "lfBase",
+   "setup": "FREF",
+   "then": null,
+   "move": "push",
+   "size": "medium",
+   "standin": "no two whispering kids beside him, no soft shadow from above",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 1922,
+     "tile": "FREF",
+     "luma": {
+      "mean": 0.553,
+      "std": 0.191,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.633,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      204.2,
+      5,
+      17.9
+     ]
+    },
+    {
+     "f": 1972,
+     "tile": "FREF",
+     "luma": {
+      "mean": 0.56,
+      "std": 0.189,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.66,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      203.8,
+      5,
+      17.6
+     ]
+    },
+    {
+     "f": 2022,
+     "tile": "FREF",
+     "luma": {
+      "mean": 0.566,
+      "std": 0.187,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.689,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      203.3,
+      5,
+      17.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S25",
+   "t": 67.43,
+   "dur": 2.33,
+   "loc": "lfBase",
+   "setup": "FREF",
+   "then": null,
+   "move": "static",
+   "size": "close",
+   "standin": "Dad CU on the meadow: no turnip cart, no turnip in his hand",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 2023,
+     "tile": "FREF",
+     "luma": {
+      "mean": 0.454,
+      "std": 0.162,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.443,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      204.2,
+      5,
+      17.9
+     ]
+    },
+    {
+     "f": 2058,
+     "tile": "FREF",
+     "luma": {
+      "mean": 0.454,
+      "std": 0.162,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.443,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      204.2,
+      5,
+      17.9
+     ]
+    },
+    {
+     "f": 2092,
+     "tile": "FREF",
+     "luma": {
+      "mean": 0.454,
+      "std": 0.162,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.443,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      204.2,
+      5,
+      17.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S26",
+   "t": 69.77,
+   "dur": 2.5,
+   "loc": "lfTiers",
+   "setup": "LADDER_MIST",
+   "then": null,
+   "move": "rise",
+   "size": "wide",
+   "standin": "crowds on the stem / every tier: none (empty tiers), no climbing kid in the foreground",
+   "hard": [],
+   "soft": [
+    "visibility at 2093 (LADDER_MIST): coverage 0.222 (min 0.05), unoccluded 0.51",
+    "visibility at 2130 (LADDER_MIST): coverage 0.235 (min 0.05), unoccluded 0.518",
+    "visibility at 2167 (LADDER_MIST): coverage 0.247 (min 0.05), unoccluded 0.523"
+   ],
+   "frames": [
+    {
+     "f": 2093,
+     "tile": "LADDER_MIST",
+     "luma": {
+      "mean": 0.495,
+      "std": 0.086,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.222,
+      "unoccluded": 0.51,
+      "min": 0.05
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      -329.9,
+      297.8,
+      -6
+     ]
+    },
+    {
+     "f": 2130,
+     "tile": "LADDER_MIST",
+     "luma": {
+      "mean": 0.49,
+      "std": 0.083,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.235,
+      "unoccluded": 0.518,
+      "min": 0.05
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      -329.9,
+      301.6,
+      -6
+     ]
+    },
+    {
+     "f": 2167,
+     "tile": "LADDER_MIST",
+     "luma": {
+      "mean": 0.486,
+      "std": 0.08,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.247,
+      "unoccluded": 0.523,
+      "min": 0.05
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      -329.9,
+      305.4,
+      -6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S27",
+   "t": 72.27,
+   "dur": 2.9,
+   "loc": "lfBase",
+   "setup": "R2a",
+   "then": null,
+   "move": "push",
+   "size": "close",
+   "standin": "hero pressed to the stem (first-leaf set): no empty Roots, no roots shifting in the mud",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 2168,
+     "tile": "R2a",
+     "luma": {
+      "mean": 0.343,
+      "std": 0.145,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.251,
+      "unoccluded": 0.994,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      168.7,
+      8.6,
+      -10.6
+     ]
+    },
+    {
+     "f": 2211,
+     "tile": "R2a",
+     "luma": {
+      "mean": 0.35,
+      "std": 0.152,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.292,
+      "unoccluded": 0.994,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      168.2,
+      8.4,
+      -9.8
+     ]
+    },
+    {
+     "f": 2254,
+     "tile": "R2a",
+     "luma": {
+      "mean": 0.358,
+      "std": 0.16,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.338,
+      "unoccluded": 0.994,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      167.7,
+      8.2,
+      -9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S28",
+   "t": 75.17,
+   "dur": 3.17,
+   "loc": "lfTiers",
+   "setup": "TILT_8",
+   "then": "TILT_B",
+   "move": "static",
+   "size": "wide",
+   "standin": "the stalk bend as a cut lean 8° → bend, Crest's pool tub doesn't slide off yet, no floaties / towel, no clinging kid",
+   "hard": [],
+   "soft": [
+    "visibility at 2255 (TILT_8): coverage 0.377 (min 0.04), unoccluded 0.868",
+    "visibility at 2302 (TILT_8): coverage 0.377 (min 0.04), unoccluded 0.868",
+    "visibility at 2349 (TILT_B): coverage 0.376 (min 0.04), unoccluded 0.866"
+   ],
+   "frames": [
+    {
+     "f": 2255,
+     "tile": "TILT_8",
+     "luma": {
+      "mean": 0.666,
+      "std": 0.137,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.377,
+      "unoccluded": 0.868,
+      "min": 0.04
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      244,
+      944.8,
+      205.1
+     ]
+    },
+    {
+     "f": 2302,
+     "tile": "TILT_8",
+     "luma": {
+      "mean": 0.666,
+      "std": 0.137,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.377,
+      "unoccluded": 0.868,
+      "min": 0.04
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      244,
+      944.8,
+      205.1
+     ]
+    },
+    {
+     "f": 2349,
+     "tile": "TILT_B",
+     "luma": {
+      "mean": 0.665,
+      "std": 0.136,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.376,
+      "unoccluded": 0.866,
+      "min": 0.04
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      136.1,
+      954.6,
+      204.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S29",
+   "t": 78.33,
+   "dur": 1.87,
+   "loc": "lfTiers",
+   "setup": "RAIN_G",
+   "then": null,
+   "move": "rise",
+   "size": "medium",
+   "standin": "climbers scrambling up the stem: one kid in a climb pose on the deck (no climb cycle, no crowd on the stem)",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 2350,
+     "tile": "RAIN_G",
+     "luma": {
+      "mean": 0.517,
+      "std": 0.206,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 3,
+     "vis": {
+      "coverage": 0.08,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      -150.8,
+      464.3,
+      123.7
+     ]
+    },
+    {
+     "f": 2378,
+     "tile": "RAIN_G",
+     "luma": {
+      "mean": 0.502,
+      "std": 0.202,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 4,
+     "vis": {
+      "coverage": 0.075,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      -150.8,
+      465.2,
+      123.7
+     ]
+    },
+    {
+     "f": 2405,
+     "tile": "RAIN_G",
+     "luma": {
+      "mean": 0.486,
+      "std": 0.198,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 4.5,
+     "vis": {
+      "coverage": 0.074,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      -150.8,
+      466,
+      123.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S30",
+   "t": 80.2,
+   "dur": 2.73,
+   "loc": "lfBase",
+   "setup": "R2b",
+   "then": null,
+   "move": "push",
+   "size": "close",
+   "standin": "hero CU = the approved first-leaf hug (no determined grab, no climb cycle)",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 2406,
+     "tile": "R2b",
+     "luma": {
+      "mean": 0.346,
+      "std": 0.148,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.258,
+      "unoccluded": 0.995,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      169.7,
+      8.8,
+      -9.5
+     ]
+    },
+    {
+     "f": 2447,
+     "tile": "R2b",
+     "luma": {
+      "mean": 0.356,
+      "std": 0.154,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.302,
+      "unoccluded": 0.995,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      169.1,
+      8.6,
+      -8.8
+     ]
+    },
+    {
+     "f": 2487,
+     "tile": "R2b",
+     "luma": {
+      "mean": 0.366,
+      "std": 0.161,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.344,
+      "unoccluded": 0.995,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      168.5,
+      8.3,
+      -8.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S31",
+   "t": 82.93,
+   "dur": 2.93,
+   "loc": "lfTiers",
+   "setup": "LADDER_MIST",
+   "then": "LADDER_RAIN",
+   "move": "rise",
+   "size": "wide",
+   "standin": "rise with the hero through Mist → Rain: a cut between the two ladder frames, the hero not on the stem (no climb cycle)",
+   "hard": [],
+   "soft": [
+    "visibility at 2488 (LADDER_MIST): coverage 0.222 (min 0.05), unoccluded 0.51",
+    "visibility at 2532 (LADDER_RAIN): coverage 0.247 (min 0.05), unoccluded 0.582",
+    "visibility at 2575 (LADDER_RAIN): coverage 0.261 (min 0.05), unoccluded 0.589"
+   ],
+   "frames": [
+    {
+     "f": 2488,
+     "tile": "LADDER_MIST",
+     "luma": {
+      "mean": 0.495,
+      "std": 0.086,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.222,
+      "unoccluded": 0.51,
+      "min": 0.05
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      -329.9,
+      297.8,
+      -6
+     ]
+    },
+    {
+     "f": 2532,
+     "tile": "LADDER_RAIN",
+     "luma": {
+      "mean": 0.542,
+      "std": 0.072,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.247,
+      "unoccluded": 0.582,
+      "min": 0.05
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      -329.9,
+      517.3,
+      -6
+     ]
+    },
+    {
+     "f": 2575,
+     "tile": "LADDER_RAIN",
+     "luma": {
+      "mean": 0.54,
+      "std": 0.071,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.261,
+      "unoccluded": 0.589,
+      "min": 0.05
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      -329.9,
+      521.2,
+      -6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S32",
+   "t": 85.87,
+   "dur": 0.9,
+   "loc": "lfHigh",
+   "setup": "R3c",
+   "then": null,
+   "move": "push",
+   "size": "wide",
+   "standin": "TOP-DOWN past his sneakers: the high view across (no sneakers, not straight down)",
+   "hard": [],
+   "soft": [
+    "visibility at 2602 (R3c): coverage 0.165 (min 0.08), unoccluded 0.89"
+   ],
+   "frames": [
+    {
+     "f": 2576,
+     "tile": "R3c",
+     "luma": {
+      "mean": 0.524,
+      "std": 0.185,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.218,
+      "unoccluded": 0.927,
+      "min": 0.08
+     },
+     "limb": null,
+     "cam": [
+      -10.3,
+      1079.3,
+      -348.8
+     ]
+    },
+    {
+     "f": 2589,
+     "tile": "R3c",
+     "luma": {
+      "mean": 0.527,
+      "std": 0.182,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.194,
+      "unoccluded": 0.906,
+      "min": 0.08
+     },
+     "limb": null,
+     "cam": [
+      -22,
+      1060,
+      -319.7
+     ]
+    },
+    {
+     "f": 2602,
+     "tile": "R3c",
+     "luma": {
+      "mean": 0.535,
+      "std": 0.171,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.165,
+      "unoccluded": 0.89,
+      "min": 0.08
+     },
+     "limb": null,
+     "cam": [
+      -33.8,
+      1040.8,
+      -290.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S33",
+   "t": 86.77,
+   "dur": 2.3,
+   "loc": "lfTiers",
+   "setup": "WHITE_G",
+   "then": null,
+   "move": "rise",
+   "size": "close",
+   "standin": "the hero on a deck (White tier set), not rising out of the top cloud",
+   "hard": [],
+   "soft": [
+    "K-CLOUD clearance 0 < 2 at 2603 (WHITE_G)",
+    "K-CLOUD clearance 0 < 2 at 2637 (WHITE_G)",
+    "K-CLOUD clearance 0 < 2 at 2671 (WHITE_G)"
+   ],
+   "frames": [
+    {
+     "f": 2603,
+     "tile": "WHITE_G",
+     "luma": {
+      "mean": 0.587,
+      "std": 0.225,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 0,
+     "vis": {
+      "coverage": 0.072,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      77.3,
+      680.8,
+      71.9
+     ]
+    },
+    {
+     "f": 2637,
+     "tile": "WHITE_G",
+     "luma": {
+      "mean": 0.562,
+      "std": 0.234,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 0,
+     "vis": {
+      "coverage": 0.072,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      77.3,
+      681.7,
+      71.9
+     ]
+    },
+    {
+     "f": 2671,
+     "tile": "WHITE_G",
+     "luma": {
+      "mean": 0.537,
+      "std": 0.24,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 0,
+     "vis": {
+      "coverage": 0.071,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      77.3,
+      682.6,
+      71.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S34",
+   "t": 89.07,
+   "dur": 2.93,
+   "loc": "lfGiant",
+   "setup": "H2",
+   "then": null,
+   "move": "push",
+   "size": "wide",
+   "standin": "the giant 3/4 head + shoulders: no both-arms hug of the stalk, no straining, no hero tiny in the foreground",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 2672,
+     "tile": "H2",
+     "luma": {
+      "mean": 0.297,
+      "std": 0.176,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": null,
+     "vis": {
+      "coverage": 0.574,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": null,
+     "cam": [
+      65.5,
+      283.7,
+      756.1
+     ]
+    },
+    {
+     "f": 2716,
+     "tile": "H2",
+     "luma": {
+      "mean": 0.286,
+      "std": 0.171,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": null,
+     "vis": {
+      "coverage": 0.609,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": null,
+     "cam": [
+      58.5,
+      282.1,
+      763.3
+     ]
+    },
+    {
+     "f": 2759,
+     "tile": "H2",
+     "luma": {
+      "mean": 0.274,
+      "std": 0.166,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": null,
+     "vis": {
+      "coverage": 0.649,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": null,
+     "cam": [
+      51.7,
+      280.7,
+      770.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S35",
+   "t": 92,
+   "dur": 1.5,
+   "loc": "lfGiant",
+   "setup": "H1",
+   "then": null,
+   "move": "push",
+   "size": "close",
+   "standin": null,
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 2760,
+     "tile": "H1",
+     "luma": {
+      "mean": 0.311,
+      "std": 0.161,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": null,
+     "vis": {
+      "coverage": 0.646,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": null,
+     "cam": [
+      107.9,
+      283.7,
+      832.1
+     ]
+    },
+    {
+     "f": 2782,
+     "tile": "H1",
+     "luma": {
+      "mean": 0.304,
+      "std": 0.158,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": null,
+     "vis": {
+      "coverage": 0.679,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": null,
+     "cam": [
+      100.6,
+      282.5,
+      833.4
+     ]
+    },
+    {
+     "f": 2804,
+     "tile": "H1",
+     "luma": {
+      "mean": 0.295,
+      "std": 0.153,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": null,
+     "vis": {
+      "coverage": 0.714,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": null,
+     "cam": [
+      93.2,
+      281.4,
+      834.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S36",
+   "t": 93.5,
+   "dur": 1.5,
+   "loc": "lfGiant",
+   "setup": "H4",
+   "then": null,
+   "move": "push",
+   "size": "insert",
+   "standin": "fingers trembling round the stalk: the giant profile instead (no hand insert, no tremble)",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 2805,
+     "tile": "H4",
+     "luma": {
+      "mean": 0.346,
+      "std": 0.215,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": null,
+     "vis": {
+      "coverage": 0.503,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": null,
+     "cam": [
+      -35.1,
+      283.7,
+      715.9
+     ]
+    },
+    {
+     "f": 2827,
+     "tile": "H4",
+     "luma": {
+      "mean": 0.332,
+      "std": 0.214,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": null,
+     "vis": {
+      "coverage": 0.537,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": null,
+     "cam": [
+      -35,
+      282.2,
+      725.8
+     ]
+    },
+    {
+     "f": 2849,
+     "tile": "H4",
+     "luma": {
+      "mean": 0.323,
+      "std": 0.215,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": null,
+     "vis": {
+      "coverage": 0.558,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": null,
+     "cam": [
+      -34.9,
+      280.7,
+      735.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S37",
+   "t": 95,
+   "dur": 2.1,
+   "loc": "lfHigh",
+   "setup": "R3b",
+   "then": null,
+   "move": "push",
+   "size": "wide",
+   "standin": "straight down the BENT stalk with crowds on every tier: the straight stalk high view, no crowds",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 2850,
+     "tile": "R3b",
+     "luma": {
+      "mean": 0.548,
+      "std": 0.168,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.161,
+      "unoccluded": 0.924,
+      "min": 0.08
+     },
+     "limb": null,
+     "cam": [
+      5.3,
+      1037.4,
+      -386.6
+     ]
+    },
+    {
+     "f": 2881,
+     "tile": "R3b",
+     "luma": {
+      "mean": 0.554,
+      "std": 0.157,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.138,
+      "unoccluded": 0.941,
+      "min": 0.08
+     },
+     "limb": null,
+     "cam": [
+      -8.7,
+      1020.5,
+      -358
+     ]
+    },
+    {
+     "f": 2912,
+     "tile": "R3b",
+     "luma": {
+      "mean": 0.559,
+      "std": 0.148,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.114,
+      "unoccluded": 0.958,
+      "min": 0.08
+     },
+     "limb": null,
+     "cam": [
+      -22.6,
+      1003.5,
+      -329.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S38",
+   "t": 97.1,
+   "dur": 3.83,
+   "loc": "lfTiers",
+   "setup": "GOLD_G",
+   "then": null,
+   "move": "push",
+   "size": "close",
+   "standin": "palm on the stalk / eyes closed → eyes open: one pose (cheer) on the Gold deck",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 2913,
+     "tile": "GOLD_G",
+     "luma": {
+      "mean": 0.632,
+      "std": 0.125,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.096,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      43.7,
+      895.3,
+      165.3
+     ]
+    },
+    {
+     "f": 2970,
+     "tile": "GOLD_G",
+     "luma": {
+      "mean": 0.63,
+      "std": 0.127,
+      "white": 0
+     },
+     "clear": 3.81,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.111,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      43.2,
+      895.1,
+      163.6
+     ]
+    },
+    {
+     "f": 3027,
+     "tile": "GOLD_G",
+     "luma": {
+      "mean": 0.628,
+      "std": 0.129,
+      "white": 0
+     },
+     "clear": 3.55,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.13,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      42.8,
+      894.9,
+      161.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S39",
+   "t": 100.93,
+   "dur": 3.6,
+   "loc": "lfTiers",
+   "setup": "LADDER_GOLD",
+   "then": "GOLD_G",
+   "move": "push",
+   "size": "medium",
+   "standin": "from behind the hero at the top: the Gold ladder frame (no hero, no faces on the tiers turning up), the Gold kid waves (no nod, no starting down) (merged 42+43)",
+   "hard": [],
+   "soft": [
+    "visibility at 3028 (LADDER_GOLD): coverage 0.204 (min 0.05), unoccluded 0.569",
+    "visibility at 3082 (LADDER_GOLD): coverage 0.224 (min 0.05), unoccluded 0.577"
+   ],
+   "frames": [
+    {
+     "f": 3028,
+     "tile": "LADDER_GOLD",
+     "luma": {
+      "mean": 0.625,
+      "std": 0.095,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.204,
+      "unoccluded": 0.569,
+      "min": 0.05
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      134,
+      948.8,
+      301.6
+     ]
+    },
+    {
+     "f": 3082,
+     "tile": "LADDER_GOLD",
+     "luma": {
+      "mean": 0.625,
+      "std": 0.101,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.224,
+      "unoccluded": 0.577,
+      "min": 0.05
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      129.8,
+      947.5,
+      292
+     ]
+    },
+    {
+     "f": 3135,
+     "tile": "GOLD_G",
+     "luma": {
+      "mean": 0.629,
+      "std": 0.129,
+      "white": 0
+     },
+     "clear": 3.55,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.121,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      42.8,
+      894.9,
+      161.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S40",
+   "t": 104.53,
+   "dur": 2.43,
+   "loc": "lfBase",
+   "setup": "R1a",
+   "then": null,
+   "move": "static",
+   "size": "wide",
+   "standin": "THE LADDER WIDE reversed: no town streaming down the stalk, no Crest on a balcony",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 3136,
+     "tile": "R1a",
+     "luma": {
+      "mean": 0.439,
+      "std": 0.17,
+      "white": 0
+     },
+     "clear": 2.46,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.621,
+      "unoccluded": 0.942,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      420,
+      2.4,
+      2.9
+     ]
+    },
+    {
+     "f": 3172,
+     "tile": "R1a",
+     "luma": {
+      "mean": 0.439,
+      "std": 0.17,
+      "white": 0
+     },
+     "clear": 2.46,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.621,
+      "unoccluded": 0.942,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      420,
+      2.4,
+      2.9
+     ]
+    },
+    {
+     "f": 3208,
+     "tile": "R1a",
+     "luma": {
+      "mean": 0.439,
+      "std": 0.17,
+      "white": 0
+     },
+     "clear": 2.46,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.621,
+      "unoccluded": 0.942,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      420,
+      2.4,
+      2.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S41",
+   "t": 106.97,
+   "dur": 4.97,
+   "loc": "lfTiers",
+   "setup": "GOLD_G",
+   "then": null,
+   "move": "push",
+   "size": "medium",
+   "standin": "Crest alone holding a hand out: the hero not in frame, no two hands clasping (merged 45+46)",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 3209,
+     "tile": "GOLD_G",
+     "luma": {
+      "mean": 0.634,
+      "std": 0.125,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.088,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      43.7,
+      895.3,
+      165.3
+     ]
+    },
+    {
+     "f": 3283,
+     "tile": "GOLD_G",
+     "luma": {
+      "mean": 0.632,
+      "std": 0.126,
+      "white": 0
+     },
+     "clear": 3.81,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.102,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0.006,
+      "at": "rightHip"
+     },
+     "cam": [
+      43.2,
+      895.1,
+      163.6
+     ]
+    },
+    {
+     "f": 3357,
+     "tile": "GOLD_G",
+     "luma": {
+      "mean": 0.629,
+      "std": 0.128,
+      "white": 0
+     },
+     "clear": 3.55,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.119,
+      "unoccluded": 1,
+      "min": 0.02
+     },
+     "limb": {
+      "gap": 0.02,
+      "at": "rightHip"
+     },
+     "cam": [
+      42.8,
+      894.9,
+      161.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S42",
+   "t": 111.93,
+   "dur": 1.07,
+   "loc": "lfTiers",
+   "setup": "TILT_B",
+   "then": "TILT_0",
+   "move": "static",
+   "size": "wide",
+   "standin": "the straightening = a cut bend → lean 0 (no continuous straighten), no people on the tier in the foreground",
+   "hard": [],
+   "soft": [
+    "visibility at 3358 (TILT_B): coverage 0.376 (min 0.04), unoccluded 0.866",
+    "visibility at 3374 (TILT_0): coverage 0.37 (min 0.04), unoccluded 0.861",
+    "visibility at 3389 (TILT_0): coverage 0.37 (min 0.04), unoccluded 0.861"
+   ],
+   "frames": [
+    {
+     "f": 3358,
+     "tile": "TILT_B",
+     "luma": {
+      "mean": 0.665,
+      "std": 0.136,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.376,
+      "unoccluded": 0.866,
+      "min": 0.04
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      136.1,
+      954.6,
+      204.8
+     ]
+    },
+    {
+     "f": 3374,
+     "tile": "TILT_0",
+     "luma": {
+      "mean": 0.657,
+      "std": 0.131,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.37,
+      "unoccluded": 0.861,
+      "min": 0.04
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      110.1,
+      969.5,
+      205.1
+     ]
+    },
+    {
+     "f": 3389,
+     "tile": "TILT_0",
+     "luma": {
+      "mean": 0.657,
+      "std": 0.131,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.37,
+      "unoccluded": 0.861,
+      "min": 0.04
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      110.1,
+      969.5,
+      205.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S43",
+   "t": 113,
+   "dur": 3,
+   "loc": "lfGiant",
+   "setup": "H6",
+   "then": null,
+   "move": "tile",
+   "size": "close",
+   "standin": "the giant's head turn strip: no wave of one hand, no small smile (approved as an expression, not built)",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 3390,
+     "tile": "H6a",
+     "luma": {
+      "mean": 0.347,
+      "std": 0.148,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": null,
+     "vis": {
+      "coverage": 0.615,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": null,
+     "cam": [
+      89.1,
+      290.7,
+      872.6
+     ]
+    },
+    {
+     "f": 3435,
+     "tile": "H6d",
+     "luma": {
+      "mean": 0.346,
+      "std": 0.144,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": null,
+     "vis": {
+      "coverage": 0.625,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": null,
+     "cam": [
+      89.1,
+      290.7,
+      872.6
+     ]
+    },
+    {
+     "f": 3479,
+     "tile": "H6f",
+     "luma": {
+      "mean": 0.346,
+      "std": 0.144,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": null,
+     "vis": {
+      "coverage": 0.625,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": null,
+     "cam": [
+      89.1,
+      290.7,
+      872.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S44",
+   "t": 116,
+   "dur": 1.97,
+   "loc": "lfBase",
+   "setup": "FREF",
+   "then": null,
+   "move": "push",
+   "size": "medium",
+   "standin": "the new 13-year-old CU on the meadow: no palm on the bark, no hero beside her, no other kids",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 3480,
+     "tile": "FREF",
+     "luma": {
+      "mean": 0.517,
+      "std": 0.219,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.479,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      204.2,
+      5,
+      17.9
+     ]
+    },
+    {
+     "f": 3509,
+     "tile": "FREF",
+     "luma": {
+      "mean": 0.522,
+      "std": 0.219,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.493,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      203.8,
+      5,
+      17.6
+     ]
+    },
+    {
+     "f": 3538,
+     "tile": "FREF",
+     "luma": {
+      "mean": 0.522,
+      "std": 0.219,
+      "white": 0
+     },
+     "clear": ">4",
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.506,
+      "unoccluded": 1,
+      "min": 0.25
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      203.3,
+      5,
+      17.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S45",
+   "t": 117.97,
+   "dur": 2.97,
+   "loc": "lfBase",
+   "setup": "R1a",
+   "then": null,
+   "move": "static",
+   "size": "wide",
+   "standin": "the bookend: the ladder wide held (no rise up the straight stalk to the giant's calm silhouette)",
+   "hard": [],
+   "soft": [],
+   "frames": [
+    {
+     "f": 3539,
+     "tile": "R1a",
+     "luma": {
+      "mean": 0.439,
+      "std": 0.17,
+      "white": 0
+     },
+     "clear": 2.46,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.621,
+      "unoccluded": 0.942,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      420,
+      2.4,
+      2.9
+     ]
+    },
+    {
+     "f": 3583,
+     "tile": "R1a",
+     "luma": {
+      "mean": 0.439,
+      "std": 0.17,
+      "white": 0
+     },
+     "clear": 2.46,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.621,
+      "unoccluded": 0.942,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      420,
+      2.4,
+      2.9
+     ]
+    },
+    {
+     "f": 3627,
+     "tile": "R1a",
+     "luma": {
+      "mean": 0.439,
+      "std": 0.17,
+      "white": 0
+     },
+     "clear": 2.46,
+     "kcloud": 6,
+     "vis": {
+      "coverage": 0.621,
+      "unoccluded": 0.942,
+      "min": 0.08
+     },
+     "limb": {
+      "gap": 0,
+      "at": null
+     },
+     "cam": [
+      420,
+      2.4,
+      2.9
+     ]
+    }
+   ]
+  }
+ ]
+}

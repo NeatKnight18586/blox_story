@@ -1,0 +1,86 @@
+
+> v2:plan
+> node scripts/v2/plan.js --story last-floor
+
+┌─────────┬───────┬────────┬──────┬───────────┬───────────────────────────┬──────────┬──────┬──────┐
+│ (index) │ id    │ t      │ dur  │ loc       │ setup                     │ move     │ hard │ soft │
+├─────────┼───────┼────────┼──────┼───────────┼───────────────────────────┼──────────┼──────┼──────┤
+│ 0       │ 'S01' │ 0      │ 3    │ 'lfBase'  │ 'R1a'                     │ 'static' │ 0    │ 0    │
+│ 1       │ 'S02' │ 3      │ 2.53 │ 'lfBase'  │ 'R2b'                     │ 'tile'   │ 0    │ 0    │
+│ 2       │ 'S03' │ 5.53   │ 1.97 │ 'lfHigh'  │ 'R3b'                     │ 'tile'   │ 0    │ 0    │
+│ 3       │ 'S04' │ 7.5    │ 6.03 │ 'lfBase'  │ 'R1a'                     │ 'push'   │ 0    │ 0    │
+│ 4       │ 'S05' │ 13.53  │ 2.17 │ 'lfTiers' │ 'MIST_W1'                 │ 'drift'  │ 0    │ 3    │
+│ 5       │ 'S06' │ 15.7   │ 1.73 │ 'lfTiers' │ 'RAIN_G'                  │ 'push'   │ 0    │ 0    │
+│ 6       │ 'S07' │ 17.43  │ 2.93 │ 'lfTiers' │ 'WHITE_W1→GOLD_W1'        │ 'drift'  │ 0    │ 2    │
+│ 7       │ 'S08' │ 20.37  │ 1.5  │ 'lfHigh'  │ 'R3b'                     │ 'push'   │ 0    │ 0    │
+│ 8       │ 'S09' │ 21.87  │ 1.17 │ 'lfBase'  │ 'FREF'                    │ 'static' │ 0    │ 0    │
+│ 9       │ 'S10' │ 23.03  │ 3.23 │ 'lfBase'  │ 'R2a'                     │ 'push'   │ 0    │ 0    │
+│ 10      │ 'S11' │ 26.27  │ 3.23 │ 'lfBase'  │ 'R1a'                     │ 'push'   │ 0    │ 0    │
+│ 11      │ 'S12' │ 29.5   │ 1.83 │ 'lfBase'  │ 'FREF'                    │ 'push'   │ 0    │ 0    │
+│ 12      │ 'S13' │ 31.33  │ 1.97 │ 'lfBase'  │ 'R2c'                     │ 'push'   │ 0    │ 0    │
+│ 13      │ 'S14' │ 33.3   │ 1.97 │ 'lfBase'  │ 'R1a'                     │ 'push'   │ 0    │ 0    │
+│ 14      │ 'S15' │ 35.27  │ 4.27 │ 'lfTiers' │ 'TILT_0→TILT_8'           │ 'push'   │ 0    │ 3    │
+│ 15      │ 'S16' │ 39.53  │ 1.27 │ 'lfTiers' │ 'GOLD_W1'                 │ 'drift'  │ 0    │ 0    │
+│ 16      │ 'S17' │ 40.8   │ 3.23 │ 'lfTiers' │ 'GOLD_G'                  │ 'push'   │ 0    │ 0    │
+│ 17      │ 'S18' │ 44.03  │ 4.13 │ 'lfGiant' │ 'H7'                      │ 'push'   │ 0    │ 0    │
+│ 18      │ 'S19' │ 48.17  │ 6.63 │ 'lfBase'  │ 'R1a'                     │ 'push'   │ 0    │ 0    │
+│ 19      │ 'S20' │ 54.8   │ 1.03 │ 'lfTiers' │ 'GOLD_G'                  │ 'push'   │ 0    │ 0    │
+│ 20      │ 'S21' │ 55.83  │ 2.67 │ 'lfBase'  │ 'R2c'                     │ 'drift'  │ 0    │ 0    │
+│ 21      │ 'S22' │ 58.5   │ 2.67 │ 'lfTiers' │ 'TILT_0'                  │ 'drift'  │ 0    │ 3    │
+│ 22      │ 'S23' │ 61.17  │ 2.9  │ 'lfTiers' │ 'GOLD_G'                  │ 'push'   │ 0    │ 0    │
+│ 23      │ 'S24' │ 64.07  │ 3.37 │ 'lfBase'  │ 'FREF'                    │ 'push'   │ 0    │ 0    │
+│ 24      │ 'S25' │ 67.43  │ 2.33 │ 'lfBase'  │ 'FREF'                    │ 'static' │ 0    │ 0    │
+│ 25      │ 'S26' │ 69.77  │ 2.5  │ 'lfTiers' │ 'LADDER_MIST'             │ 'rise'   │ 0    │ 3    │
+│ 26      │ 'S27' │ 72.27  │ 2.9  │ 'lfBase'  │ 'R2a'                     │ 'push'   │ 0    │ 0    │
+│ 27      │ 'S28' │ 75.17  │ 3.17 │ 'lfTiers' │ 'TILT_8→TILT_B'           │ 'static' │ 0    │ 3    │
+│ 28      │ 'S29' │ 78.33  │ 1.87 │ 'lfTiers' │ 'RAIN_G'                  │ 'rise'   │ 0    │ 0    │
+│ 29      │ 'S30' │ 80.2   │ 2.73 │ 'lfBase'  │ 'R2b'                     │ 'push'   │ 0    │ 0    │
+│ 30      │ 'S31' │ 82.93  │ 2.93 │ 'lfTiers' │ 'LADDER_MIST→LADDER_RAIN' │ 'rise'   │ 0    │ 3    │
+│ 31      │ 'S32' │ 85.87  │ 0.9  │ 'lfHigh'  │ 'R3c'                     │ 'push'   │ 0    │ 1    │
+│ 32      │ 'S33' │ 86.77  │ 2.3  │ 'lfTiers' │ 'WHITE_G'                 │ 'rise'   │ 0    │ 3    │
+│ 33      │ 'S34' │ 89.07  │ 2.93 │ 'lfGiant' │ 'H2'                      │ 'push'   │ 0    │ 0    │
+│ 34      │ 'S35' │ 92     │ 1.5  │ 'lfGiant' │ 'H1'                      │ 'push'   │ 0    │ 0    │
+│ 35      │ 'S36' │ 93.5   │ 1.5  │ 'lfGiant' │ 'H4'                      │ 'push'   │ 0    │ 0    │
+│ 36      │ 'S37' │ 95     │ 2.1  │ 'lfHigh'  │ 'R3b'                     │ 'push'   │ 0    │ 0    │
+│ 37      │ 'S38' │ 97.1   │ 3.83 │ 'lfTiers' │ 'GOLD_G'                  │ 'push'   │ 0    │ 0    │
+│ 38      │ 'S39' │ 100.93 │ 3.6  │ 'lfTiers' │ 'LADDER_GOLD→GOLD_G'      │ 'push'   │ 0    │ 2    │
+│ 39      │ 'S40' │ 104.53 │ 2.43 │ 'lfBase'  │ 'R1a'                     │ 'static' │ 0    │ 0    │
+│ 40      │ 'S41' │ 106.97 │ 4.97 │ 'lfTiers' │ 'GOLD_G'                  │ 'push'   │ 0    │ 0    │
+│ 41      │ 'S42' │ 111.93 │ 1.07 │ 'lfTiers' │ 'TILT_B→TILT_0'           │ 'static' │ 0    │ 3    │
+│ 42      │ 'S43' │ 113    │ 3    │ 'lfGiant' │ 'H6'                      │ 'tile'   │ 0    │ 0    │
+│ 43      │ 'S44' │ 116    │ 1.97 │ 'lfBase'  │ 'FREF'                    │ 'push'   │ 0    │ 0    │
+│ 44      │ 'S45' │ 117.97 │ 2.97 │ 'lfBase'  │ 'R1a'                     │ 'static' │ 0    │ 0    │
+└─────────┴───────┴────────┴──────┴───────────┴───────────────────────────┴──────────┴──────┴──────┘
+SOFT  S32: visibility at 2602 (R3c): coverage 0.165 (min 0.08), unoccluded 0.89
+SOFT  S05: visibility at 406 (MIST_W1): coverage 0.028 (min 0.08), unoccluded 0.995
+SOFT  S05: visibility at 438 (MIST_W1): coverage 0.028 (min 0.08), unoccluded 0.993
+SOFT  S05: visibility at 470 (MIST_W1): coverage 0.028 (min 0.08), unoccluded 0.992
+SOFT  S07: visibility at 523 (WHITE_W1): coverage 0.004 (min 0.08), unoccluded 0.499
+SOFT  S07: visibility at 567 (WHITE_W1): coverage 0.004 (min 0.08), unoccluded 0.511
+SOFT  S15: visibility at 1058 (TILT_0): coverage 0.37 (min 0.04), unoccluded 0.861
+SOFT  S15: visibility at 1122 (TILT_8): coverage 0.399 (min 0.04), unoccluded 0.874
+SOFT  S15: visibility at 1185 (TILT_8): coverage 0.421 (min 0.04), unoccluded 0.881
+SOFT  S22: visibility at 1755 (TILT_0): coverage 0.369 (min 0.04), unoccluded 0.859
+SOFT  S22: visibility at 1795 (TILT_0): coverage 0.369 (min 0.04), unoccluded 0.861
+SOFT  S22: visibility at 1834 (TILT_0): coverage 0.37 (min 0.04), unoccluded 0.863
+SOFT  S26: visibility at 2093 (LADDER_MIST): coverage 0.222 (min 0.05), unoccluded 0.51
+SOFT  S26: visibility at 2130 (LADDER_MIST): coverage 0.235 (min 0.05), unoccluded 0.518
+SOFT  S26: visibility at 2167 (LADDER_MIST): coverage 0.247 (min 0.05), unoccluded 0.523
+SOFT  S28: visibility at 2255 (TILT_8): coverage 0.377 (min 0.04), unoccluded 0.868
+SOFT  S28: visibility at 2302 (TILT_8): coverage 0.377 (min 0.04), unoccluded 0.868
+SOFT  S28: visibility at 2349 (TILT_B): coverage 0.376 (min 0.04), unoccluded 0.866
+SOFT  S31: visibility at 2488 (LADDER_MIST): coverage 0.222 (min 0.05), unoccluded 0.51
+SOFT  S31: visibility at 2532 (LADDER_RAIN): coverage 0.247 (min 0.05), unoccluded 0.582
+SOFT  S31: visibility at 2575 (LADDER_RAIN): coverage 0.261 (min 0.05), unoccluded 0.589
+SOFT  S33: K-CLOUD clearance 0 < 2 at 2603 (WHITE_G)
+SOFT  S33: K-CLOUD clearance 0 < 2 at 2637 (WHITE_G)
+SOFT  S33: K-CLOUD clearance 0 < 2 at 2671 (WHITE_G)
+SOFT  S39: visibility at 3028 (LADDER_GOLD): coverage 0.204 (min 0.05), unoccluded 0.569
+SOFT  S39: visibility at 3082 (LADDER_GOLD): coverage 0.224 (min 0.05), unoccluded 0.577
+SOFT  S42: visibility at 3358 (TILT_B): coverage 0.376 (min 0.04), unoccluded 0.866
+SOFT  S42: visibility at 3374 (TILT_0): coverage 0.37 (min 0.04), unoccluded 0.861
+SOFT  S42: visibility at 3389 (TILT_0): coverage 0.37 (min 0.04), unoccluded 0.861
+KIDS  last frame ends at 120.93 s, want voice + 0.85 = 121.29 s (format 6)
+KIDS  format 6: no hero named (spec.hero or a cast entry with troupe HERO)
+KIDS  format 6: final shot S45 is a wide (close-up or two-shot on the payoff)
+{"preset":"lastfloor","shots":45,"hard":0,"soft":29,"kidsRules":3,"result":"PASS"}
