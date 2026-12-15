@@ -38,8 +38,9 @@ const renderer = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: tr
 document.body.appendChild(renderer.domElement);
 const scene = new T.Scene(), camera = new T.PerspectiveCamera(50, 9 / 16, .3, 20000), post = createPost(renderer);
 const HW2 = Q.get('set') === 'hw2';   // HOOK-WORLD-2 (owner 2026-12-10, the five scale rules): tiles H1–H6, aerial haze, cloud decks, far horizon, wet mud, look-up ladder wide
-const HP = Q.get('set') === 'hp';   // HOOK PREVIS (rows 1–3, stories/last-floor/hook-shots.json): the HW3 world + tiles from the shot plan (block near the end)
-const HW3 = Q.get('set') === 'hw3' || HP, HWX = HW2 || HW3;   // HOOK-WORLD-3 (owner 2026-12-10 after HW2): the HW2 world + the clearer sky + the near-clear haze preset; tiles R1a–R1c, R1n, R3a, R3b
+const HP = Q.get('set') === 'hp';
+const SETS = Q.get('set') === 'sets';   // W-SETS (stories/last-floor/PROMPT-SETS.md): the HW3 world + the tier decks / sets tiles (engine/fixtures/lastfloor/sets.js, block near the end)   // HOOK PREVIS (rows 1–3, stories/last-floor/hook-shots.json): the HW3 world + tiles from the shot plan (block near the end)
+const HW3 = Q.get('set') === 'hw3' || HP || SETS, HWX = HW2 || HW3;   // HOOK-WORLD-3 (owner 2026-12-10 after HW2): the HW2 world + the clearer sky + the near-clear haze preset; tiles R1a–R1c, R1n, R3a, R3b
 const EXPO = 1.0, CLOUDS = Q.get('clouds') ?? (HWX ? 'decks' : 'volume');
 // DEV stand-ins (local smoke test only): a canvas noise texture
 const devTex = (c0, c1, seed = 1) => { const S = 256, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'), im = x.createImageData(S, S); let s = seed * 9301;
@@ -81,7 +82,7 @@ if (!skyTex && DEV) { const W2 = 256, H2 = 128, a = new Float32Array(W2 * H2 * 4
     a.set(e > 0 ? [.35 + .5 * (1 - k), .5 + .45 * (1 - k), .9, 1] : [.25, .27, .22, 1], o); } } const dt = new T.DataTexture(a, W2, H2, T.RGBAFormat, T.FloatType); dt.mapping = T.EquirectangularReflectionMapping; dt.needsUpdate = true;
   skyTex = dt; envTex = new T.PMREMGenerator(renderer).fromEquirectangular(dt).texture; SUN.az0 = .6; SUN.el = 48; SKYAMB.top.set(.55, .68, .9); HZ.lo = band(a, W2, H2, 4, v => v, .5, 4); HZ.hi = band(a, W2, H2, 4, v => v, 14, 28); }
 scene.environment = envTex; scene.background = skyTex;
-const AERPRESET = HP && Q.get('haze') ? Q.get('haze') : HW3 ? 'lastfloor3' : 'lastfloor';   // HP: &haze=lastfloor3c on the row-3 page (rows 1–2 keep lastfloor3 = R1a)
+const AERPRESET = (HP || SETS) && Q.get('haze') ? Q.get('haze') : HW3 ? 'lastfloor3' : 'lastfloor';   // HP: &haze=lastfloor3c on the row-3 page (rows 1–2 keep lastfloor3 = R1a)
 const aerial = HWX && HZ.lo ? installAerial(T, scene, {preset: AERPRESET, lo: AERIAL[AERPRESET]?.band === 'hi' ? HZ.hi : HZ.lo, hi: HZ.hi}) : null;   // band 'hi' = the colour lab's test (c) preset only   // ONE haze model for every H / R tile (engine/aerial.js)
 if (HWX && !aerial) errors.push('aerial haze: no HDRI to measure the haze colours from');
 if (aerial) info.aerial = {preset: AERPRESET, ...aerial.P, lo: aerial.lo.toArray().map(v => +v.toFixed(3)), hi: aerial.hi.toArray().map(v => +v.toFixed(3))};
@@ -122,14 +123,14 @@ async function grassClump() { const m = man?.models?.lastfloor_grass;
   return {geometry: geo, material: mat}; }
 const groundMaps = await mapsOf('lastfloor_meadow_real'), clump = await grassClump();
 // HOOK PREVIS 4 (opt-in, the row-3 page only: &ground=<look>, parts/groundgreen.js): a GREEN ground (the land-use palettes + the CC0 map as detail); absent = as before
-const GLOOK = HP && Q.get('ground') ? GROUND_LOOKS[Q.get('ground')] : null; if (HP && Q.get('ground') && !GLOOK) errors.push('ground look unknown: ' + Q.get('ground'));
+const GLOOK = (HP || SETS) && Q.get('ground') ? GROUND_LOOKS[Q.get('ground')] : null; if ((HP || SETS) && Q.get('ground') && !GLOOK) errors.push('ground look unknown: ' + Q.get('ground'));
 let meadow = null; if (groundMaps && clump) { meadow = createMeadow(T, {maps: groundMaps, look: 'real', clump, exclude: mud ? (x, z) => mud.alpha(x, z) > .35 : null, ...(HWX ? {real: {triBudget: 7e6, ...(GLOOK ? meadowReal(GLOOK) : {})}} : {})}); scene.add(meadow.group); info.meadow = meadow.report; }
 let horizon = null; if (HWX && groundMaps) { horizon = createHorizon(T, {maps: groundMaps, ...(GLOOK ? {o: horizonGreen(GLOOK, HORIZON)} : {})}); scene.add(horizon.mesh); info.horizon = horizon.report; }
 // HOOK PREVIS &land=1 (row-3 page): the FAR LAND (parts/farland.js): field patchwork + forest / hedgerow cards baked from real CC0 tree models (realism.json models
 // slots FARLAND.models, the farm cache) by the city impostor kit (parts/city/trees.js). A missing model = a hard FAIL naming the slots (never a stand-in; ?dev only:
 // the kit's procedural tree, local smoke test).
 let farland = null;
-if (HP && Q.has('land') && groundMaps) { const TK = await import('../../../parts/city/trees.js'), FL = await import('../../../parts/farland.js'), species = {};
+if ((HP || SETS) && Q.has('land') && groundMaps) { const TK = await import('../../../parts/city/trees.js'), FL = await import('../../../parts/farland.js'), species = {};
   for (const slot of FL.FARLAND.models) { const m = man?.models?.[slot]; if (!m || Object.keys(species).length >= 2) continue;
     try { const g = await new GLTFLoader().loadAsync(new URL(`renders/cache/assets/${m.id}/${m.file}`, base).href); species[slot] = {...TK.prepModel(g.scene, 1e9), source: 'cc0:' + m.id}; }
     catch (e) { errors.push('CC0 tree model failed to load: realism.json models slot ' + slot + ' (' + m.id + '): ' + e.message); } }
@@ -173,7 +174,7 @@ const W = o => o.getWorldPosition(new T.Vector3());
 
 // ---- gates (as RIG-3, rig3.js): coverage + unoccluded (id masks), clearance, whole-in-frame
 const MW = 180, MH = 320, mrt = new T.WebGLRenderTarget(MW, MH), px = new Uint8Array(MW * MH * 4), WHITE = new T.MeshBasicMaterial({color: '#fff', fog: false}), BLACK = new T.MeshBasicMaterial({color: '#000', fog: false});
-const hidden = o => /mist|fog|cloudvol|^cloudshadow|^horizon$|^farland|^treeImpostors|^tree3d_/.test(o.name);   // the volume clouds are judged by K-CLOUD (their own density field), never as a mask occluder
+const hidden = o => /mist|fog|cloudvol|^cloudshadow|^horizon$|^farland|^treeImpostors|^tree3d_|^deckpad-fuzz|^fx-/.test(o.name);   // W-SETS: the soft fuzz shells + small FX are not occluders   // the volume clouds are judged by K-CLOUD (their own density field), never as a mask occluder
 let maskClip = null, lastMask = null;
 function maskCount(subjects, occluders) { WHITE.clippingPlanes = maskClip ? [maskClip] : null; renderer.localClippingEnabled = !!maskClip; WHITE.needsUpdate = true; const saved = [], subj = new Set(); for (const s of subjects) s.traverse(o => o.isMesh && subj.add(o));
   scene.traverse(o => { if (!o.isMesh) return; saved.push([o, o.material, o.visible]); if (hidden(o)) { o.visible = false; return; } if (subj.has(o)) { const src = [].concat(o.material)[0]; if (src?.alphaTest) { const m = WHITE.clone(); m.alphaTest = /^cloud-/.test(o.name) ? .35 : src.alphaTest; m.map = src.map ?? null; m.alphaMap = src.alphaMap ?? null; m.side = T.DoubleSide; o.material = m; } else o.material = WHITE; }
@@ -193,7 +194,7 @@ const arr = b => ({min: b.min.toArray(), max: b.max.toArray()});
 const boxOf = (o, re = null) => { const b = new T.Box3(); o.updateMatrixWorld(true); o.traverse(m => { if (m.isMesh && m.visible && (!re || re.test(m.name))) b.union(new T.Box3().setFromObject(m)); }); return b; };
 function stalkBox(y0 = 0, y1 = Infinity) { const b = boxOf(stalk.stalk); b.min.y = Math.max(b.min.y, y0); b.max.y = Math.min(b.max.y, y1); return b; }
 function tiersBox() { const b = new T.Box3(); for (const tg of stalk.tiers) { const p = tg.getWorldPosition(new T.Vector3()), R = (tg.userData.vol?.R1 ?? STALK.tiers[0].r * 2.3) * .85; b.union(new T.Box3(p.clone().add(new T.Vector3(-R, -20, -R)), p.clone().add(new T.Vector3(R, 60, R)))); } return b; }
-const rc = new T.Raycaster(), skipRay = o => /^cloud|grass|^mud$|^horizon$|^farland|^treeImpostors|^tree3d_/.test(o.name) || !o.visible;
+const rc = new T.Raycaster(), skipRay = o => /^cloud|grass|^mud$|^horizon$|^farland|^treeImpostors|^tree3d_|^deckpad-fuzz|^fx-/.test(o.name) || !o.visible;
 function rayObjs() { const objs = []; scene.traverse(o => { if (o.isMesh && !skipRay(o) && !o.isSkinnedMesh) objs.push(o); }); return objs; }
 function kitTest(objs, samples) { return pose => { camera.position.set(...pose.position); camera.lookAt(...pose.target); camera.fov = pose.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   const blocked = []; for (const [name, pts, own, share = .1] of samples) { let hit = 0; for (const p of pts) { const d = p.clone().sub(camera.position), L = d.length(); rc.set(camera.position, d.normalize()); rc.far = L - .5; const h = rc.intersectObjects(objs, false)[0]; if (h && !own(h.object)) hit++; } if (hit > pts.length * share) blocked.push(name); }
@@ -835,6 +836,11 @@ function renderStrip(id, w, h, u) { const t = TILES[id], miss = t.need.filter(k 
   cloudPrepass(w, h); post.render(scene, camera, {w, h, exposure: EXPO, dofK: 0, focus: r.focus ?? 50, bloom: .5, tone: LOOK5.tone, agxLook: LOOK5.agxLook, vignette: LOOK5.vignette, fxaa: true});
   gate.white = whiteout(); const png = renderer.domElement.toDataURL('image/png'); r.after?.(); gate.pass = Object.values(gate).every(g => g.pass !== false);
   return {id, u, png, gate, cam: camera.position.toArray().map(v => +v.toFixed(1)), fov: +camera.fov.toFixed(1), move: r.extra?.move ?? null}; }
+// W-SETS (?set=sets&sets=mist:id,id,id;rain:…;white:…;gold:…): the tier decks + sets tiles (engine/fixtures/lastfloor/sets.js), the same world / light / gates
+if (SETS) { for (const k of Object.keys(TILES)) delete TILES[k]; const {installSets} = await import('./sets.js');
+  try { await installSets({T, scene, camera, stalk, hero, TILES, have, info, errors, Q, base, FPK, DEV, STALK, aerial, arr, boxOf, rayObjs, kitTest, solveShot, look, fitShadow, setSun, sunAz, showTownSide,
+    setPose: seq => { pose = stalk.set(stalkJoints(stalk.spec, seq, 0, {anchor: [0, 0], yaw: 90})); scene.updateMatrixWorld(true); return pose; }}); }
+  catch (e) { errors.push('sets: ' + e.message + ' ' + (e.stack ?? '').split('\n')[1]); } }
 info.have = have; info.sun = {el: SUN.el, I: SUN.I, exposure: EXPO}; info.skyAmb = {top: SKYAMB.top.toArray().map(v => +v.toFixed(3))};
 window.__hookworld = {ready: true, errors, info, renderStrip, hp: HP ? HPV : null, tiles: Object.keys(TILES), titles: Object.fromEntries(Object.entries(TILES).map(([k, v]) => [k, v.title])), render};
 if (DEV) window.__hwdbg = {T, scene, stalk, meadow, mud, towns, camera, SUN, probe: src => eval(src)};   // ?dev only: probe = the page's own functions for staging searches (never on the farm)

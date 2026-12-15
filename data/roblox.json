@@ -1547,5 +1547,81 @@
     "creator": "Zephwhis6105"
    }
   ]
+ },
+ "setsMist": {
+  "_doc": "W-SETS (THE LAST FLOOR tier sets, owner-approved new kit): toolbox search words for free Creator Store building MODELS per tier (roblox-fetch --towns-discover --section <key>); digested UNTOUCHED, shortlisted by numbers (scripts/v2/lf-sets-pick.py) and shown on review/last-floor/sets-sheet.png; NOTHING is pinned until the owner picks by number (LESSONS 19). MIST: shabby shacks / huts (grey mist, rope bridges in-repo)",
+  "keywords": [
+   "wooden shack",
+   "shack",
+   "small hut",
+   "wooden hut",
+   "shanty",
+   "old cabin"
+  ],
+  "size": [
+   8,
+   90
+  ],
+  "perKeyword": 6,
+  "max": 16,
+  "minutes": 11,
+  "maxBytes": 20000000
+ },
+ "setsRain": {
+  "_doc": "W-SETS (THE LAST FLOOR tier sets, owner-approved new kit): toolbox search words for free Creator Store building MODELS per tier (roblox-fetch --towns-discover --section <key>); digested UNTOUCHED, shortlisted by numbers (scripts/v2/lf-sets-pick.py) and shown on review/last-floor/sets-sheet.png; NOTHING is pinned until the owner picks by number (LESSONS 19). RAIN: houses with balconies / rooftop terraces (wet look, drips = small FX in-repo)",
+  "keywords": [
+   "balcony house",
+   "apartment balcony",
+   "townhouse",
+   "rooftop terrace",
+   "small apartment",
+   "house balcony"
+  ],
+  "size": [
+   12,
+   120
+  ],
+  "perKeyword": 6,
+  "max": 16,
+  "minutes": 11,
+  "maxBytes": 20000000
+ },
+ "setsWhite": {
+  "_doc": "W-SETS (THE LAST FLOOR tier sets, owner-approved new kit): toolbox search words for free Creator Store building MODELS per tier (roblox-fetch --towns-discover --section <key>); digested UNTOUCHED, shortlisted by numbers (scripts/v2/lf-sets-pick.py) and shown on review/last-floor/sets-sheet.png; NOTHING is pinned until the owner picks by number (LESSONS 19). WHITE: clean real houses with porches",
+  "keywords": [
+   "house porch",
+   "suburban house",
+   "family house",
+   "cozy house",
+   "cottage",
+   "modern house"
+  ],
+  "size": [
+   14,
+   120
+  ],
+  "perKeyword": 6,
+  "max": 16,
+  "minutes": 11,
+  "maxBytes": 20000000
+ },
+ "setsGold": {
+  "_doc": "W-SETS (THE LAST FLOOR tier sets, owner-approved new kit): toolbox search words for free Creator Store building MODELS per tier (roblox-fetch --towns-discover --section <key>); digested UNTOUCHED, shortlisted by numbers (scripts/v2/lf-sets-pick.py) and shown on review/last-floor/sets-sheet.png; NOTHING is pinned until the owner picks by number (LESSONS 19). GOLD: sunlit palaces (Crest's palace + roof pool tub in-repo)",
+  "keywords": [
+   "palace",
+   "mansion",
+   "royal palace",
+   "villa",
+   "luxury mansion",
+   "golden palace"
+  ],
+  "size": [
+   20,
+   220
+  ],
+  "perKeyword": 6,
+  "max": 16,
+  "minutes": 11,
+  "maxBytes": 20000000
  }
 }

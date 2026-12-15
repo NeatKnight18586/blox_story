@@ -16,6 +16,7 @@
 //   --towns-discover : HOOK-WORLD (THE LAST FLOOR, W-TOWN): toolbox search for free town / village MODELS (manifest `townDiscover.keywords`), details
 //                (name, creator, free / public-domain flags), digest each UNTOUCHED (same digestModel as the ships) + numbers (size, parts, ground,
 //                decal / text / script counts) → <cache>/towns.json + the report (ids, names, numbers only; no geometry, no pixels)
+//                W-SETS (opt-in `--section <key>`): the same route with the manifest section <key> (setsMist / setsRain / setsWhite / setsGold) → <cache>/<key>.json
 //   --towns    : only the manifest `towns` (the picked Roots town candidates) → <cache>/items/<id>.json
 import {readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
@@ -245,8 +246,8 @@ const TEXTY = /^(Decal|Texture|SurfaceGui|BillboardGui|ScreenGui|TextLabel|TextB
 async function townDetails(id) { const r = await getJson(`https://economy.roblox.com/v2/assets/${id}/details`); const j = r.j;
   return j ? {name: j.Name, creator: j.Creator?.Name, creatorType: j.Creator?.CreatorType, creatorId: j.Creator?.CreatorTargetId ?? j.Creator?.Id, verified: !!j.Creator?.HasVerifiedBadge, type: j.AssetTypeId,
     publicDomain: !!j.IsPublicDomain, forSale: !!j.IsForSale, price: j.PriceInRobux ?? null, desc: (j.Description ?? '').replace(/\s+/g, ' ').slice(0, 160), created: j.Created, updated: j.Updated} : {http: r.http}; }
-async function discoverTowns(M) {
-  const D = M.townDiscover ?? {}, kws = D.keywords ?? ['village', 'medieval village', 'town', 'small town', 'farm village', 'village houses', 'market town', 'cottages'], per = D.perKeyword ?? 8, cap = D.max ?? 32;
+async function discoverTowns(M, key = 'townDiscover') {
+  const D = M[key] ?? {}, kws = D.keywords ?? ['village', 'medieval village', 'town', 'small town', 'farm village', 'village houses', 'market town', 'cottages'], per = D.perKeyword ?? 8, cap = D.max ?? 32;
   const ids = [], tries = [], t0 = Date.now();
   for (const kw of kws) { const r = await getJson(`https://apis.roblox.com/toolbox-service/v1/marketplace/10?keyword=${encodeURIComponent(kw)}&limit=${per}`); tries.push({kw, http: r.http, n: r.j?.data?.length ?? 0});
     for (const d of (r.j?.data ?? []).slice(0, per)) if (!ids.find(x => x.id === d.id)) ids.push({id: d.id, keyword: kw}); await sleep(400); }
@@ -363,7 +364,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   if (flag('--facepack')) { report.facepack = await facepack(M); const f = report.facepack; console.log('facepack', f.id, f.ok ? `${f.kind} ${f.bytes} B, ${f.items} image refs, ${f.fetched} fetched, sizes ${f.sizes.join(' ')}, classes ${JSON.stringify(f.classes)}` : 'NO ' + f.why); mkdirSync('review/faces', {recursive: true}); { const {tree, list, ...rest} = f; writeFileSync('review/faces/facepack.json', JSON.stringify(rest, null, 1)); writeFileSync('review/faces/facepack-tree.json', JSON.stringify({tree, list})); } }
   if (flag('--discover')) { report.discover = await discover(M); writeFileSync(join(CACHE, 'candidates.json'), JSON.stringify(report.discover, null, 1)); console.log('discover', report.discover.hair.length, 'hairs', report.discover.prop.length, 'props', JSON.stringify(report.discover.tries)); }
-  if (flag('--towns-discover')) { report.towns = await discoverTowns(M); writeFileSync(join(CACHE, 'towns.json'), JSON.stringify(report.towns, null, 1)); console.log('towns', report.towns.candidates.filter(c => c.ok).length, 'digested of', report.towns.candidates.length, JSON.stringify(report.towns.tries)); }
+  if (flag('--towns-discover')) { const SEC = arg('--section', 'townDiscover'); report.towns = await discoverTowns(M, SEC); writeFileSync(join(CACHE, SEC === 'townDiscover' ? 'towns.json' : SEC + '.json'), JSON.stringify(report.towns, null, 1)); console.log('towns', report.towns.candidates.filter(c => c.ok).length, 'digested of', report.towns.candidates.length, JSON.stringify(report.towns.tries)); }
   // SHIP-1b `--ships`: only the fleet ships (manifest `ships`, Creator Store models by key; the farm job `fleet`), nothing else is fetched or re-digested
   const want = flag('--towns-discover') ? [] : flag('--towns') ? (M.towns ?? []).map(x => ({...x, kind: 'prop'})) : flag('--ships') ? (M.ships ?? []).map(x => ({...x, kind: 'prop'})) : [...M.hair.map(h => ({...h, kind: 'hair'})), ...M.props.map(p => ({...p, kind: 'prop'})), ...M.animations.ids.map(a => ({...a, kind: 'animation'}))];
   if (flag('--candidates') && existsSync(join(CACHE, 'candidates.json'))) { const C = JSON.parse(readFileSync(join(CACHE, 'candidates.json'), 'utf8')); const have = new Set(want.map(w => w.id));
