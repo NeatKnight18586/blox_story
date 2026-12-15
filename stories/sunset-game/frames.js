@@ -36,7 +36,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
         await page.goto(`${server.url}/engine/episode.html?spec=${encodeURIComponent(specPath)}&aa=1`);
         await page.waitForFunction(() => window.__episode, null, {timeout: 900000}).catch(e => { throw Error(errs.join('\n') || e.message); });
         let png = null, info = {};
-        const kitShot = cam.giant && KIT[cam.giant] && !P.frost;
+        const kitShot = cam.giant && KIT[cam.giant] && !P.frost && !cam.who;   // shoulder on another actor (cam.who) / with frost: the same kit formula, solved here
         if (P.giant) {
           const v = J(P.giant), shotSrc = kitShot ? (v.shot ?? J(KIT[cam.giant]).shot) : null;
           const want = kitShot ? {shot: {...shotSrc, size: [W, H]}} : {keep: true};
@@ -83,7 +83,7 @@ export async function still({P, W, H, kitCam = null, dressOnly = false}) {
   // camera: the row shot's template (engine) unless the row solves its own here (palette / insert / Giant kit camera with frost)
   let ov = null; const aspect = W / H, v3 = new T.Vector3();
   const footOf = a => { const r = roots[a].position; return [r.x, r.y, r.z]; };
-  if (P.cam.palette === 'topDown') { const names = Object.keys(roots).filter(k => roots[k]), c = footOf(P.cam.subject); let r = 3.2;
+  if (P.cam.palette === 'topDown') { const names = Object.keys(roots).filter(k => roots[k]), c = new T.Box3().setFromObject(roots[P.cam.subject]).getCenter(new T.Vector3()).setY(roots[P.cam.subject].position.y).toArray(); let r = P.cam.r ?? 3.2;
     for (const k of names) { const f = footOf(k); r = Math.max(r, Math.hypot(f[0] - c[0], f[2] - c[2]) + 2.6); }
     for (const b of blocks) if (b.visible) r = Math.max(r, Math.hypot(b.position.x - c[0], b.position.z - c[2]) + 2.6);
     const s = CT.solvePalette('topDown', {pattern: {centre: c, r}}, {aspect, bearing: 300}); ov = {position: s.position, target: s.target, fov: s.fov, up: s.up}; info.cam = {palette: 'topDown', r: +r.toFixed(1)}; }
@@ -96,11 +96,11 @@ export async function still({P, W, H, kitCam = null, dressOnly = false}) {
     E.renderFrame(12, W, H); const cam = camera.position.clone();   // frame C's camera (shot C)
     if (P.cam.giant === 'mouth') {   // the kit's ECU grammar (frame C's own camera zoomed: the hook's angle, light, fog, post) widened from the eyes to the mouth
       const tgt = mouth.clone().lerp(eyeMid, .45), span = eyeMid.distanceTo(mouth) * 2.6, d = cam.distanceTo(tgt); ov = {position: cam.toArray(), target: tgt.toArray(), fov: 2 * Math.atan(span / 2 / d) * 180 / Math.PI}; info.cam = {giant: 'mouth (ecu grammar, frame C zoomed)'}; }
-    else { const sh = kitCam, heroR = roots.hero, hb = new T.Box3().setFromObject(heroR), hh = hb.max.y - hb.min.y, hp = heroR.position.clone(), headW = new T.Vector3(hp.x, hb.min.y + hh * (sh.headAt ?? .78), hp.z);   // giant-pose.js 'shoulder' (copied)
+    else { const sh = kitCam, heroR = roots[P.cam.who ?? 'hero'], hb = new T.Box3().setFromObject(heroR), hh = hb.max.y - hb.min.y, hp = heroR.position.clone(), headW = new T.Vector3(hp.x, hb.min.y + hh * (sh.headAt ?? .78), hp.z);   // giant-pose.js 'shoulder' (copied)
       const u = (sh.alongC ? headW.clone().sub(cam) : eyeMid.clone().sub(headW)).setY(0).normalize(), sd = new T.Vector3(-u.z, 0, u.x), back = sh.backFrac ? sh.backFrac * Math.hypot(headW.x - cam.x, headW.z - cam.z) : sh.back ?? 5;
       const pos = headW.clone().addScaledVector(u, -back).addScaledVector(sd, sh.side ?? 1.6).add(new T.Vector3(0, sh.up ?? .4, 0)), fov = sh.fov ?? 40;
       const dd = eyeMid.clone().sub(pos), ang = Math.atan((.5 - (sh.eyesY ?? .3)) * 2 * Math.tan(fov * Math.PI / 360)), ax = new T.Vector3().crossVectors(dd, new T.Vector3(0, 1, 0)).normalize();
-      ov = {position: pos.toArray(), target: pos.clone().add(dd.applyAxisAngle(ax, -ang)).toArray(), fov}; info.cam = {giant: 'shoulder (kit, ' + sh.name + ')'}; } }
+      ov = {position: pos.toArray(), target: pos.clone().add(dd.applyAxisAngle(ax, -ang)).toArray(), fov}; info.cam = {giant: 'shoulder (kit, ' + sh.name + ') on ' + (P.cam.who ?? 'hero')}; } }
   if (K) K.eyeM.uniforms.uC.value.setRGB(...K.tint.map(x => x * K.gain * K.gainC), T.LinearSRGBColorSpace);   // the eyes as frame C renders them
   // frost letters (frost-lookdev setup, same resolve; MILO hit grows the target's own block, crumble breaks round the hero)
   let frost = null, ft = null;

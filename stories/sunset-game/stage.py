@@ -12,6 +12,7 @@ BASE = json.load(open('stories/sunset-game/lookdev/frame0.json'))
 LOC = {'plaza': 'sunsetPlaza', 'class': 'beastClass', 'home': 'homeDining'}
 STREET = {k: json.load(open(f'parts/locations/{v}.json'))['anchors']['street']['position'] for k, v in LOC.items()}
 FRAME, T_STILL = 36, 1.5
+LOCO = ('idle', 'walk', 'run', 'look_react')   # engine/poses.js loco keys; everything else is an acting-6 verb
 SPRING = {'look4': 'dawn', 'look': 'dawn'}   # spring rows: the same world + post, morning light, the village unsnowed (its own grass)
 OUT = 'stories/sunset-game/build/previs'
 
@@ -22,10 +23,12 @@ def spec_for(n, r):
     s['note'] = f'sunset-game previs row {n} (stage.json)'
     if r.get('look') == 'spring': s.update(SPRING)
     s.pop('worldState', None) if loc != 'plaza' else None
-    cast = {}
+    cast = {}; acts = []
     for a, v in r.get('p', {}).items():
         c = STAGE['cast'][a]; x, z, yaw, pose, face = v[:5]
-        e = {'style': 'v5', 'troupe': c['troupe'], 'at': 'street', 'offset': [x, 0, z], 'yaw': yaw, 'keys': [[0, pose]] if gcam else [[0, 'idle'], [round(tS - k, 3), pose]], 'face': face}
+        loco = pose in LOCO
+        e = {'style': 'v5', 'troupe': c['troupe'], 'at': 'street', 'offset': [x, 0, z], 'yaw': yaw, 'keys': [[0, pose if loco else 'idle']], 'face': face}
+        if not loco: acts.append({'actor': a, 'verb': pose, 'at': round(max(0, tS - k), 3)})   # acting-6 verbs (R6 keys) = shot actions (shot C starts at 0)
         if c.get('costume'): e['costume'] = c['costume']
         cast[a] = e
     s['cast'] = cast
@@ -50,7 +53,7 @@ def spec_for(n, r):
         elif len(w2) > 1: t['who'] = w2[1]
         shot['tpl'] = t
         if cam.get('subject'): shot['subject'] = cam['subject']
-    s['shots'] = [copy.deepcopy(c0), shot]
+    s['shots'] = [{**copy.deepcopy(c0), 'actions': acts}, shot]
     s['effects'] = [{**{k2: v2 for k2, v2 in e.items() if k2 != 'u'}, 'at': round(tS - e.get('u', .5) * e.get('dur', 1), 3)} for e in r.get('fx', [])]
     s['previs'] = {'row': n, 'street': st, 'frame': frame, 't': tS, 'frostBlock': [b['who'] for b in blocks if b.get('frost')], 'loc': loc, 'giant': r.get('giant'), 'cam': cam, 'ice': [b['who'] for b in blocks], 'frost': r.get('frost'), 'it': r.get('it'),
                    'ph': r.get('ph', []), 'melt': r.get('melt'), 'spring': r.get('look') == 'spring'}
