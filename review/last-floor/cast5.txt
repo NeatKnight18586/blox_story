@@ -1,0 +1,14 @@
+THE LAST FLOOR - CAST 5 candidates (run 49522488801). NOTHING pinned: Mark picks by number.
+DAD    #1 131428011494396      FAIL face {"brow": [1, 1], "eye": [79, 79]}, red {"share": 0.1395}  item {"role": "hat", "built": true, "px": 13150, "redShare": 0.1395, "mean": "#b7a6a4", "meanLight": 0.68, "meanSat": 0.13}
+DAD    #2 15463896993          PASS  item {"role": "hat", "built": true, "px": 5320, "redShare": 0.0004, "mean": "#b1a58c", "meanLight": 0.621, "meanSat": 0.25}
+DAD    #3 17895835574          PASS  item {"role": "hat", "built": true, "px": 4204, "redShare": 0, "mean": "#b2a998", "meanLight": 0.646, "meanSat": 0.191}
+DAD    #4 3499972183           FAIL red {"share": 0.0109}  item {"role": "hat", "built": true, "px": 5990, "redShare": 0.0109, "mean": "#4e4e4c", "meanLight": 0.302, "meanSat": 0.353}
+DAD    #5 s79287746635594_1    PASS  item {"role": "hat", "built": true, "px": 4922, "redShare": 0.0018, "mean": "#bcaa92", "meanLight": 0.654, "meanSat": 0.272}
+MOM    #1 16358815092          PASS  item {"role": "hair", "built": true, "px": 8577, "redShare": 0, "mean": "#c0c0bf", "meanLight": 0.753, "meanSat": 0.013}
+MOM    #2 129884462527217      PASS  item {"role": "hair", "built": true, "px": 13153, "redShare": 0, "mean": "#343433", "meanLight": 0.202, "meanSat": 0.025}
+MOM    #3 101540524155223      PASS  item {"role": "hair", "built": true, "px": 6162, "redShare": 0, "mean": "#a29289", "meanLight": 0.586, "meanSat": 0.162}
+MOM    #4 124952074212942      PASS  item {"role": "hair", "built": true, "px": 8440, "redShare": 0, "mean": "#a49893", "meanLight": 0.61, "meanSat": 0.13}
+hook R1a match 0 PASS
+hook R2b match 0 PASS
+hook R3b match 0 PASS
+no_scripts_imported: PASS

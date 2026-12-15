@@ -1,0 +1,814 @@
+{
+ "run": "49522488801",
+ "cands": {
+  "DAD_1": {
+   "id": "131428011494396",
+   "n": 1,
+   "pass": false,
+   "fails": [
+    "face",
+    "red"
+   ],
+   "gates": {
+    "build": {
+     "pass": true,
+     "missing": []
+    },
+    "visible": {
+     "pass": true,
+     "fails": [],
+     "items": [
+      {
+       "role": "hair",
+       "id": "s7732869964_1",
+       "regionShare": 0.0456,
+       "mapsLoaded": true,
+       "pass": true
+      },
+      {
+       "role": "hat",
+       "id": "131428011494396",
+       "regionShare": 0.2447,
+       "mapsLoaded": true,
+       "pass": true
+      }
+     ]
+    },
+    "face": {
+     "pass": false,
+     "brow": [
+      1,
+      1
+     ],
+     "eye": [
+      79,
+      79
+     ]
+    },
+    "red": {
+     "pass": false,
+     "share": 0.1395
+    }
+   },
+   "item": {
+    "role": "hat",
+    "built": true,
+    "px": 13150,
+    "redShare": 0.1395,
+    "mean": "#b7a6a4",
+    "meanLight": 0.68,
+    "meanSat": 0.13
+   },
+   "note": null
+  },
+  "DAD_2": {
+   "id": "15463896993",
+   "n": 2,
+   "pass": true,
+   "fails": [],
+   "gates": {
+    "build": {
+     "pass": true,
+     "missing": []
+    },
+    "visible": {
+     "pass": true,
+     "fails": [],
+     "items": [
+      {
+       "role": "hair",
+       "id": "s7732869964_1",
+       "regionShare": 0.0706,
+       "mapsLoaded": true,
+       "pass": true
+      },
+      {
+       "role": "hat",
+       "id": "15463896993",
+       "regionShare": 0.099,
+       "mapsLoaded": true,
+       "pass": true
+      }
+     ]
+    },
+    "face": {
+     "pass": true,
+     "brow": [
+      0,
+      1
+     ],
+     "eye": [
+      0,
+      79
+     ]
+    },
+    "red": {
+     "pass": true,
+     "share": 0.0004
+    }
+   },
+   "item": {
+    "role": "hat",
+    "built": true,
+    "px": 5320,
+    "redShare": 0.0004,
+    "mean": "#b1a58c",
+    "meanLight": 0.621,
+    "meanSat": 0.25
+   },
+   "note": null
+  },
+  "DAD_3": {
+   "id": "17895835574",
+   "n": 3,
+   "pass": true,
+   "fails": [],
+   "gates": {
+    "build": {
+     "pass": true,
+     "missing": []
+    },
+    "visible": {
+     "pass": true,
+     "fails": [],
+     "items": [
+      {
+       "role": "hair",
+       "id": "s7732869964_1",
+       "regionShare": 0.0658,
+       "mapsLoaded": true,
+       "pass": true
+      },
+      {
+       "role": "hat",
+       "id": "17895835574",
+       "regionShare": 0.0782,
+       "mapsLoaded": true,
+       "pass": true
+      }
+     ]
+    },
+    "face": {
+     "pass": true,
+     "brow": [
+      0,
+      1
+     ],
+     "eye": [
+      0,
+      79
+     ]
+    },
+    "red": {
+     "pass": true,
+     "share": 0
+    }
+   },
+   "item": {
+    "role": "hat",
+    "built": true,
+    "px": 4204,
+    "redShare": 0,
+    "mean": "#b2a998",
+    "meanLight": 0.646,
+    "meanSat": 0.191
+   },
+   "note": null
+  },
+  "DAD_4": {
+   "id": "3499972183",
+   "n": 4,
+   "pass": false,
+   "fails": [
+    "red"
+   ],
+   "gates": {
+    "build": {
+     "pass": true,
+     "missing": []
+    },
+    "visible": {
+     "pass": true,
+     "fails": [],
+     "items": [
+      {
+       "role": "hair",
+       "id": "s7732869964_1",
+       "regionShare": 0.0547,
+       "mapsLoaded": true,
+       "pass": true
+      },
+      {
+       "role": "hat",
+       "id": "3499972183",
+       "regionShare": 0.1115,
+       "mapsLoaded": true,
+       "pass": true
+      }
+     ]
+    },
+    "face": {
+     "pass": true,
+     "brow": [
+      0,
+      1
+     ],
+     "eye": [
+      0,
+      79
+     ]
+    },
+    "red": {
+     "pass": false,
+     "share": 0.0109
+    }
+   },
+   "item": {
+    "role": "hat",
+    "built": true,
+    "px": 5990,
+    "redShare": 0.0109,
+    "mean": "#4e4e4c",
+    "meanLight": 0.302,
+    "meanSat": 0.353
+   },
+   "note": null
+  },
+  "DAD_5": {
+   "id": "s79287746635594_1",
+   "n": 5,
+   "pass": true,
+   "fails": [],
+   "gates": {
+    "build": {
+     "pass": true,
+     "missing": []
+    },
+    "visible": {
+     "pass": true,
+     "fails": [],
+     "items": [
+      {
+       "role": "hair",
+       "id": "s7732869964_1",
+       "regionShare": 0.059,
+       "mapsLoaded": true,
+       "pass": true
+      },
+      {
+       "role": "hat",
+       "id": "s79287746635594_1",
+       "regionShare": 0.0912,
+       "mapsLoaded": true,
+       "pass": true
+      }
+     ]
+    },
+    "face": {
+     "pass": true,
+     "brow": [
+      0,
+      1
+     ],
+     "eye": [
+      0,
+      79
+     ]
+    },
+    "red": {
+     "pass": true,
+     "share": 0.0018
+    }
+   },
+   "item": {
+    "role": "hat",
+    "built": true,
+    "px": 4922,
+    "redShare": 0.0018,
+    "mean": "#bcaa92",
+    "meanLight": 0.654,
+    "meanSat": 0.272
+   },
+   "note": null
+  },
+  "MOM_1": {
+   "id": "16358815092",
+   "n": 1,
+   "pass": true,
+   "fails": [],
+   "gates": {
+    "build": {
+     "pass": true,
+     "missing": []
+    },
+    "visible": {
+     "pass": true,
+     "fails": [],
+     "items": [
+      {
+       "role": "hair",
+       "id": "16358815092",
+       "regionShare": 0.1595,
+       "mapsLoaded": true,
+       "pass": true
+      }
+     ]
+    },
+    "face": {
+     "pass": true,
+     "brow": [
+      0,
+      1
+     ],
+     "eye": [
+      0,
+      79
+     ]
+    }
+   },
+   "item": {
+    "role": "hair",
+    "built": true,
+    "px": 8577,
+    "redShare": 0,
+    "mean": "#c0c0bf",
+    "meanLight": 0.753,
+    "meanSat": 0.013
+   },
+   "note": "current (near-white, for comparison)"
+  },
+  "MOM_2": {
+   "id": "129884462527217",
+   "n": 2,
+   "pass": true,
+   "fails": [],
+   "gates": {
+    "build": {
+     "pass": true,
+     "missing": []
+    },
+    "visible": {
+     "pass": true,
+     "fails": [],
+     "items": [
+      {
+       "role": "hair",
+       "id": "129884462527217",
+       "regionShare": 0.2215,
+       "mapsLoaded": true,
+       "pass": true
+      }
+     ]
+    },
+    "face": {
+     "pass": true,
+     "brow": [
+      0,
+      1
+     ],
+     "eye": [
+      0,
+      79
+     ]
+    }
+   },
+   "item": {
+    "role": "hair",
+    "built": true,
+    "px": 13153,
+    "redShare": 0,
+    "mean": "#343433",
+    "meanLight": 0.202,
+    "meanSat": 0.025
+   },
+   "note": null
+  },
+  "MOM_3": {
+   "id": "101540524155223",
+   "n": 3,
+   "pass": true,
+   "fails": [],
+   "gates": {
+    "build": {
+     "pass": true,
+     "missing": []
+    },
+    "visible": {
+     "pass": true,
+     "fails": [],
+     "items": [
+      {
+       "role": "hair",
+       "id": "101540524155223",
+       "regionShare": 0.1147,
+       "mapsLoaded": true,
+       "pass": true
+      }
+     ]
+    },
+    "face": {
+     "pass": true,
+     "brow": [
+      0,
+      1
+     ],
+     "eye": [
+      0,
+      79
+     ]
+    }
+   },
+   "item": {
+    "role": "hair",
+    "built": true,
+    "px": 6162,
+    "redShare": 0,
+    "mean": "#a29289",
+    "meanLight": 0.586,
+    "meanSat": 0.162
+   },
+   "note": null
+  },
+  "MOM_4": {
+   "id": "124952074212942",
+   "n": 4,
+   "pass": true,
+   "fails": [],
+   "gates": {
+    "build": {
+     "pass": true,
+     "missing": []
+    },
+    "visible": {
+     "pass": true,
+     "fails": [],
+     "items": [
+      {
+       "role": "hair",
+       "id": "124952074212942",
+       "regionShare": 0.1571,
+       "mapsLoaded": true,
+       "pass": true
+      }
+     ]
+    },
+    "face": {
+     "pass": true,
+     "brow": [
+      0,
+      1
+     ],
+     "eye": [
+      0,
+      79
+     ]
+    }
+   },
+   "item": {
+    "role": "hair",
+    "built": true,
+    "px": 8440,
+    "redShare": 0,
+    "mean": "#a49893",
+    "meanLight": 0.61,
+    "meanSat": 0.13
+   },
+   "note": null
+  }
+ },
+ "hook": {
+  "R1a": {
+   "maxDiff": 0,
+   "pass": true,
+   "approved": "review/last-floor/hookprevis4-tiles/R1a.png"
+  },
+  "R2b": {
+   "maxDiff": 0,
+   "pass": true,
+   "approved": "review/last-floor/hookprevis4-tiles/R2b.png"
+  },
+  "R3b": {
+   "maxDiff": 0,
+   "pass": true,
+   "approved": "review/last-floor/hookprevis4-tiles/R3b.png"
+  }
+ },
+ "noscripts": {
+  "pass": true,
+  "files": 112,
+  "hits": [],
+  "dropped": {
+   "303274595": {},
+   "2128423326": {},
+   "2596210241": {
+    "Animator": 1
+   },
+   "2667556497": {
+    "Script": 2,
+    "LocalScript": 2,
+    "StringValue": 8,
+    "Animation": 9,
+    "NumberValue": 2,
+    "Animator": 1,
+    "Sparkles": 1
+   },
+   "108353437405585": {
+    "Script": 11,
+    "ModuleScript": 6,
+    "StringValue": 11,
+    "Animation": 11,
+    "NumberValue": 2,
+    "Folder": 1,
+    "NumberPose": 2,
+    "Sound": 1
+   },
+   "110512601705839": {
+    "Script": 1,
+    "NumberPose": 1
+   },
+   "11316516669": {
+    "Script": 6,
+    "Animator": 1
+   },
+   "115886553093503": {
+    "LocalScript": 3,
+    "StringValue": 16,
+    "Animation": 18,
+    "NumberValue": 6,
+    "BindableFunction": 2,
+    "Animator": 2,
+    "RemoteEvent": 1,
+    "Script": 1
+   },
+   "116832094406423": {
+    "Script": 4,
+    "NumberValue": 3,
+    "StringValue": 8,
+    "Animation": 9,
+    "Folder": 1,
+    "InputContext": 1,
+    "InputAction": 9,
+    "InputBinding": 20,
+    "ScreenGui": 1,
+    "Sound": 1,
+    "CanvasGroup": 2,
+    "Frame": 56,
+    "TextLabel": 43,
+    "UICorner": 46,
+    "UISizeConstraint": 1,
+    "TextButton": 6,
+    "UIStroke": 50,
+    "ImageLabel": 44,
+    "UIScale": 37,
+    "ScrollingFrame": 2,
+    "UIListLayout": 38,
+    "UIPadding": 46,
+    "TextBox": 1,
+    "RemoteFunction": 1,
+    "LocalScript": 1
+   },
+   "123152051193151": {
+    "Script": 3,
+    "Folder": 2,
+    "NumberValue": 1,
+    "InputContext": 1,
+    "InputAction": 9,
+    "InputBinding": 20,
+    "ScreenGui": 1,
+    "Sound": 1,
+    "CanvasGroup": 2,
+    "Frame": 56,
+    "TextLabel": 43,
+    "UICorner": 46,
+    "UISizeConstraint": 1,
+    "TextButton": 6,
+    "UIStroke": 50,
+    "ImageLabel": 44,
+    "UIScale": 37,
+    "ScrollingFrame": 2,
+    "UIListLayout": 38,
+    "UIPadding": 46,
+    "TextBox": 1,
+    "RemoteFunction": 1,
+    "LocalScript": 1,
+    "BoolValue": 1,
+    "Animation": 1,
+    "ProximityPrompt": 1,
+    "Animator": 1
+   },
+   "123802377044235": {
+    "Animator": 1,
+    "Script": 1,
+    "Folder": 1,
+    "InputContext": 1,
+    "InputAction": 9,
+    "InputBinding": 20,
+    "ScreenGui": 1,
+    "Sound": 1,
+    "CanvasGroup": 2,
+    "Frame": 56,
+    "TextLabel": 43,
+    "UICorner": 46,
+    "UISizeConstraint": 1,
+    "TextButton": 6,
+    "UIStroke": 50,
+    "ImageLabel": 44,
+    "UIScale": 37,
+    "ScrollingFrame": 2,
+    "UIListLayout": 38,
+    "UIPadding": 46,
+    "TextBox": 1,
+    "RemoteFunction": 1,
+    "LocalScript": 1
+   },
+   "125503080234918": {
+    "Script": 23,
+    "SunRaysEffect": 1,
+    "Folder": 1,
+    "ScreenGui": 22,
+    "TextBox": 22,
+    "LocalScript": 110,
+    "UICorner": 66,
+    "Frame": 44,
+    "TextLabel": 44,
+    "TextButton": 44,
+    "ImageLabel": 22
+   },
+   "127197512129715": {
+    "Sound": 4,
+    "Fire": 6,
+    "Script": 1,
+    "Folder": 1,
+    "InputContext": 1,
+    "InputAction": 9,
+    "InputBinding": 20,
+    "ScreenGui": 1,
+    "CanvasGroup": 2,
+    "Frame": 56,
+    "TextLabel": 43,
+    "UICorner": 46,
+    "UISizeConstraint": 1,
+    "TextButton": 6,
+    "UIStroke": 50,
+    "ImageLabel": 44,
+    "UIScale": 37,
+    "ScrollingFrame": 2,
+    "UIListLayout": 38,
+    "UIPadding": 46,
+    "TextBox": 1,
+    "RemoteFunction": 1,
+    "LocalScript": 1
+   },
+   "129593427015407": {},
+   "134118408153465": {
+    "Script": 7,
+    "ModuleScript": 2,
+    "NumberPose": 1,
+    "Animator": 1,
+    "BindableEvent": 1
+   },
+   "136788598632839": {
+    "Script": 1,
+    "Folder": 1,
+    "InputContext": 1,
+    "InputAction": 9,
+    "InputBinding": 20,
+    "ScreenGui": 1,
+    "Sound": 1,
+    "CanvasGroup": 2,
+    "Frame": 56,
+    "TextLabel": 43,
+    "UICorner": 46,
+    "UISizeConstraint": 1,
+    "TextButton": 6,
+    "UIStroke": 50,
+    "ImageLabel": 44,
+    "UIScale": 37,
+    "ScrollingFrame": 2,
+    "UIListLayout": 38,
+    "UIPadding": 46,
+    "TextBox": 1,
+    "RemoteFunction": 1,
+    "LocalScript": 1,
+    "Animator": 1
+   },
+   "140471849933649": {},
+   "14398349863": {},
+   "14675675318": {
+    "LocalScript": 1,
+    "StringValue": 15,
+    "Animation": 17,
+    "NumberValue": 5,
+    "BindableFunction": 1,
+    "Script": 4,
+    "Animator": 1
+   },
+   "15244528687": {
+    "Script": 1,
+    "Animation": 1,
+    "Animator": 1
+   },
+   "4517298407": {},
+   "4904844800": {},
+   "6423577901": {},
+   "7732869964": {
+    "Script": 1
+   },
+   "79287746635594": {
+    "Script": 5,
+    "LocalScript": 2,
+    "Folder": 1,
+    "InputContext": 1,
+    "InputAction": 9,
+    "InputBinding": 20,
+    "ScreenGui": 1,
+    "Sound": 1,
+    "CanvasGroup": 2,
+    "Frame": 56,
+    "TextLabel": 43,
+    "UICorner": 46,
+    "UISizeConstraint": 1,
+    "TextButton": 6,
+    "UIStroke": 50,
+    "ImageLabel": 44,
+    "UIScale": 37,
+    "ScrollingFrame": 2,
+    "UIListLayout": 38,
+    "UIPadding": 46,
+    "TextBox": 1,
+    "RemoteFunction": 1
+   },
+   "80608769509945": {
+    "LocalScript": 2,
+    "ModuleScript": 1,
+    "Folder": 1,
+    "Sound": 2,
+    "ScreenGui": 1,
+    "Frame": 1,
+    "UIListLayout": 1,
+    "ImageButton": 1,
+    "TextLabel": 4,
+    "UIStroke": 4,
+    "Script": 1,
+    "ProximityPrompt": 1,
+    "BillboardGui": 1,
+    "Animator": 1,
+    "SurfaceLight": 1
+   },
+   "8188608019": {},
+   "8243272714": {
+    "Script": 2
+   },
+   "8243277366": {
+    "Script": 2
+   },
+   "8559959424": {
+    "Script": 5,
+    "ParticleEmitter": 5,
+    "LocalScript": 1,
+    "Sound": 5,
+    "Beam": 1,
+    "PointLight": 1
+   },
+   "90864049473483": {
+    "Script": 12,
+    "ScreenGui": 12,
+    "TextBox": 12,
+    "LocalScript": 60,
+    "UICorner": 36,
+    "Frame": 24,
+    "TextLabel": 24,
+    "TextButton": 24,
+    "ImageLabel": 12,
+    "Animator": 1
+   },
+   "9436861676": {
+    "ScreenGui": 2,
+    "Frame": 1,
+    "TextLabel": 2,
+    "LocalScript": 1,
+    "ImageLabel": 1,
+    "Script": 5,
+    "ClickDetector": 1
+   },
+   "94395909110051": {
+    "Script": 1,
+    "ScreenGui": 1,
+    "TextBox": 1,
+    "LocalScript": 5,
+    "PlaneConstraint": 1,
+    "UICorner": 3,
+    "Frame": 2,
+    "TextLabel": 2,
+    "TextButton": 2,
+    "ImageLabel": 1
+   },
+   "9897396789": {
+    "Script": 1,
+    "Animation": 3,
+    "NumberValue": 2
+   }
+  }
+ },
+ "pass": false
+}
