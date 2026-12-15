@@ -1,6 +1,6 @@
 PASS no_scripts_imported 112 digests 
 pinned cache check: PASS (every listed hair / hat digested)
-PASS pinned lastfloorCast3 13 items  ; store models 8188608019 7732869964 110512601705839 8243272714
+PASS pinned lastfloorCast3 14 items  ; store models 8188608019 7732869964 110512601705839 8243272714 79287746635594
 store #1 8188608019 OK Normal Boy NPC body r6 acc 3 weapons 0 dropped 0 classes
     weapons: [] | acc: ["s8188608019_1 BrownLongPartedHair @head","s8188608019_2 Hat @head","s8188608019_3 WhiteHoodie @torso"] | loose: []
 store #2 7732869964 OK Bacon NPC body r15 acc 1 weapons 1 dropped 1 classes
@@ -9,4 +9,6 @@ store #3 110512601705839 OK [✨⭐] farm kid roleplay farmer child npc body r15
     weapons: [] | acc: ["s110512601705839_1 WesternWheat @head","s110512601705839_2 Straw Hat @head"] | loose: ["RightUpperLeg(MeshPart,1,near leftLeg,len 1.217)"]
 store #4 8243272714 OK Mom's NPC body r6 acc 3 weapons 0 dropped 1 classes
     weapons: [] | acc: ["s8243272714_1 FashionableWhiteShoulderPurse @torso","s8243272714_2 HighPigtails @head","s8243272714_3 Bucket hatAccessory @head"] | loose: []
+store #5 79287746635594 OK Shop Keeper 2 Shopkeeper NPC Merchant Vendor Shops body r6 acc 1 weapons 0 dropped 22 classes
+    weapons: [] | acc: ["s79287746635594_1 Tilted Hat @head"] | loose: []
 items 83 / 83 ok; routes {}

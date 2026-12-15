@@ -1,5 +1,5 @@
 {
- "run": "49515679162",
+ "run": "49526298307",
  "looks": {
   "CREST_a": {
    "gates": {
@@ -232,9 +232,9 @@
      "items": [
       {
        "role": "hair",
-       "id": "16358815092",
-       "px": 8577,
-       "regionShare": 0.1595,
+       "id": "101540524155223",
+       "px": 6162,
+       "regionShare": 0.1147,
        "mapsLoaded": true,
        "pass": true
       }
@@ -247,13 +247,13 @@
     "cast4": {
      "pass": true,
      "what": "hair ash-grey",
-     "id": "16358815092",
+     "id": "101540524155223",
      "redShare": 0,
-     "mean": "#c0c0bf",
-     "meanLight": 0.753,
-     "meanSat": 0.013,
-     "px": 8577,
-     "vsHeroDE": 13,
+     "mean": "#a29289",
+     "meanLight": 0.586,
+     "meanSat": 0.162,
+     "px": 6162,
+     "vsHeroDE": 7.3,
      "need": "hair mean lightness >= .45 and saturation <= .25"
     }
    },
@@ -266,28 +266,28 @@
     "scarf": null
    },
    "colour": {
-    "pixels": 99526,
+    "pixels": 98309,
     "redShare": 0,
-    "meanSat": 0.122,
-    "meanLight": 0.645,
-    "hue": 76
+    "meanSat": 0.136,
+    "meanLight": 0.63,
+    "hue": 67
    },
    "items": {
     "hair": {
      "role": "hair",
      "built": true,
-     "px": 8577,
+     "px": 6162,
      "redShare": 0,
-     "mean": "#c0c0bf",
-     "meanLight": 0.753,
-     "meanSat": 0.013
+     "mean": "#a29289",
+     "meanLight": 0.586,
+     "meanSat": 0.162
     },
     "hat": null
    },
    "build": {
     "assets": {
      "need": [
-      "hair:16358815092"
+      "hair:101540524155223"
      ],
      "missing": []
     },
@@ -316,7 +316,7 @@
     },
     "head": {
      "missing": [],
-     "hair": 16358815092,
+     "hair": 101540524155223,
      "hat": null,
      "extras": [],
      "hatFit": {
@@ -343,7 +343,7 @@
         810
        ]
       ],
-      "hairFront": 66,
+      "hairFront": 19,
       "hidden": {
        "brow": [
         0,
@@ -380,41 +380,39 @@
      "bad": []
     },
     "face": {
-     "pass": false,
+     "pass": true,
      "brow": [
-      1,
+      0,
       1
      ],
      "eye": [
-      79,
+      0,
       79
      ]
     },
     "red": {
      "pass": true,
-     "share": 0,
+     "share": 0.0043,
      "max": 0.02,
      "heroShare": 0.0716
     },
     "visible": {
-     "pass": false,
-     "fails": [
-      "hair s7732869964_1"
-     ],
+     "pass": true,
+     "fails": [],
      "items": [
       {
        "role": "hair",
        "id": "s7732869964_1",
-       "px": 157,
-       "regionShare": 0.0029,
+       "px": 3170,
+       "regionShare": 0.059,
        "mapsLoaded": true,
-       "pass": false
+       "pass": true
       },
       {
        "role": "hat",
-       "id": "84675967666946",
-       "px": 18045,
-       "regionShare": 0.3358,
+       "id": "s79287746635594_1",
+       "px": 4922,
+       "regionShare": 0.0912,
        "mapsLoaded": true,
        "pass": true
       }
@@ -427,20 +425,17 @@
     "cast4": {
      "pass": true,
      "what": "hat no red",
-     "id": "84675967666946",
-     "redShare": 0,
-     "mean": "#96a087",
-     "meanLight": 0.579,
-     "meanSat": 0.219,
-     "px": 18045,
+     "id": "s79287746635594_1",
+     "redShare": 0.0018,
+     "mean": "#bcaa92",
+     "meanLight": 0.654,
+     "meanSat": 0.272,
+     "px": 4922,
      "need": "hat red share <= .002"
     }
    },
-   "pass": false,
-   "fails": [
-    "face",
-    "visible"
-   ],
+   "pass": true,
+   "fails": [],
    "measured": {
     "top": "#ADA07B",
     "pants": "#8B8055",
@@ -448,37 +443,37 @@
     "scarf": null
    },
    "colour": {
-    "pixels": 99094,
-    "redShare": 0,
-    "meanSat": 0.219,
-    "meanLight": 0.627,
-    "hue": 45
+    "pixels": 96425,
+    "redShare": 0.0043,
+    "meanSat": 0.232,
+    "meanLight": 0.631,
+    "hue": 33
    },
    "items": {
     "hair": {
      "role": "hair",
      "built": true,
-     "px": 157,
-     "redShare": 0,
-     "mean": "#a97746",
-     "meanLight": 0.468,
-     "meanSat": 0.466
+     "px": 3170,
+     "redShare": 0.1246,
+     "mean": "#70401f",
+     "meanLight": 0.279,
+     "meanSat": 0.611
     },
     "hat": {
      "role": "hat",
      "built": true,
-     "px": 18045,
-     "redShare": 0,
-     "mean": "#96a087",
-     "meanLight": 0.579,
-     "meanSat": 0.219
+     "px": 4922,
+     "redShare": 0.0018,
+     "mean": "#bcaa92",
+     "meanLight": 0.654,
+     "meanSat": 0.272
     }
    },
    "build": {
     "assets": {
      "need": [
       "hair:s7732869964_1",
-      "hat:84675967666946"
+      "hat:s79287746635594_1"
      ],
      "missing": []
     },
@@ -507,10 +502,10 @@
     "head": {
      "missing": [],
      "hair": "s7732869964_1",
-     "hat": 84675967666946,
+     "hat": "s79287746635594_1",
      "extras": [],
      "hatFit": {
-      "pass": false,
+      "pass": true,
       "faces": [
        "happy"
       ],
@@ -534,37 +529,37 @@
        ]
       ],
       "lift": 0,
-      "tilt": 0,
-      "hatHidden": 80,
-      "tried": 153,
-      "poked": 171,
-      "hairFront": 37,
+      "tilt": 6,
+      "hatHidden": 0,
+      "tried": 26,
+      "poked": 348,
+      "hairFront": 46,
       "hidden": {
        "brow": [
-        1,
+        0,
         1
        ],
        "eye": [
-        79,
+        0,
         79
        ]
       },
       "withPieces": {
        "brow": [
-        1,
+        0,
         1
        ],
        "eye": [
-        79,
+        0,
         79
        ]
       },
       "seat": {
-       "rimY": -0.798,
-       "crownY": 1.354,
-       "rimInnerR": 0,
-       "rimVerts": 28,
-       "gap": 0
+       "rimY": -0.001,
+       "crownY": 1.116,
+       "rimInnerR": 1.056,
+       "rimVerts": 24,
+       "gap": 0.456
       }
      }
     }
@@ -912,14 +907,14 @@
     "items": [
      {
       "role": "hair",
-      "id": "16358815092",
+      "id": "101540524155223",
       "loaded": true,
-      "tris": 3922,
+      "tris": 3974,
       "mapsLoaded": true,
-      "px": 8334,
-      "share": 0.0926,
-      "inRegion": 8330,
-      "regionShare": 0.155,
+      "px": 5865,
+      "share": 0.0652,
+      "inRegion": 5865,
+      "regionShare": 0.1091,
       "pass": true
      },
      {
@@ -928,10 +923,10 @@
       "loaded": true,
       "tris": 12600,
       "mapsLoaded": true,
-      "px": 3182,
-      "share": 0.0354,
-      "inRegion": 3182,
-      "regionShare": 0.1004,
+      "px": 3081,
+      "share": 0.0342,
+      "inRegion": 3081,
+      "regionShare": 0.0971,
       "pass": true
      }
     ],
@@ -941,32 +936,32 @@
   },
   "DAD_a": {
    "tier": "ROOTS",
-   "pass": false,
-   "fail": "INVISIBLE: hair s7732869964_1",
+   "pass": true,
+   "fail": null,
    "visibility": {
     "items": [
      {
       "role": "hair",
       "id": "s7732869964_1",
       "loaded": true,
-      "tris": 1354,
+      "tris": 1168,
       "mapsLoaded": true,
-      "px": 157,
-      "share": 0.0017,
-      "inRegion": 157,
-      "regionShare": 0.0029,
-      "pass": false
+      "px": 3170,
+      "share": 0.0352,
+      "inRegion": 3170,
+      "regionShare": 0.059,
+      "pass": true
      },
      {
       "role": "hat",
-      "id": "84675967666946",
+      "id": "s79287746635594_1",
       "loaded": true,
-      "tris": 2200,
+      "tris": 400,
       "mapsLoaded": true,
-      "px": 18029,
-      "share": 0.2003,
-      "inRegion": 18029,
-      "regionShare": 0.3355,
+      "px": 4922,
+      "share": 0.0547,
+      "inRegion": 4902,
+      "regionShare": 0.0912,
       "pass": true
      },
      {
@@ -975,17 +970,15 @@
       "loaded": true,
       "tris": 12600,
       "mapsLoaded": true,
-      "px": 3013,
-      "share": 0.0335,
-      "inRegion": 3013,
-      "regionShare": 0.0996,
+      "px": 3022,
+      "share": 0.0336,
+      "inRegion": 3022,
+      "regionShare": 0.1035,
       "pass": true
      }
     ],
-    "pass": false,
-    "fails": [
-     "hair s7732869964_1"
-    ]
+    "pass": true,
+    "fails": []
    }
   },
   "NEW13_a": {
@@ -1404,26 +1397,26 @@
  "heroVisible": true,
  "cast4": {
   "dadHatNoRed": {
-   "id": "84675967666946",
+   "id": "s79287746635594_1",
    "role": "hat",
    "built": true,
-   "px": 18045,
-   "redShare": 0,
-   "mean": "#96a087",
-   "meanLight": 0.579,
-   "meanSat": 0.219,
+   "px": 4922,
+   "redShare": 0.0018,
+   "mean": "#bcaa92",
+   "meanLight": 0.654,
+   "meanSat": 0.272,
    "need": "hat red share <= .002",
    "pass": true
   },
   "momHairAsh": {
-   "id": "16358815092",
+   "id": "101540524155223",
    "role": "hair",
    "built": true,
-   "px": 8577,
+   "px": 6162,
    "redShare": 0,
-   "mean": "#c0c0bf",
-   "meanLight": 0.753,
-   "meanSat": 0.013,
+   "mean": "#a29289",
+   "meanLight": 0.586,
+   "meanSat": 0.162,
    "hero": {
     "role": "hair",
     "built": true,
@@ -1433,7 +1426,7 @@
     "meanLight": 0.577,
     "meanSat": 0.015
    },
-   "vsHeroDE": 13,
+   "vsHeroDE": 7.3,
    "need": "hair mean lightness >= .45 and saturation <= .25",
    "pass": true
   },
@@ -1447,5 +1440,5 @@
   },
   "pass": true
  },
- "pass": false
+ "pass": true
 }

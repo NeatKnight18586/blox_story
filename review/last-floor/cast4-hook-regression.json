@@ -8,7 +8,7 @@
     2
    ],
    "query": "",
-   "loadSeconds": 5.218,
+   "loadSeconds": 6.123,
    "fixtureErrors": [],
    "aerial": {
     "preset": "lastfloor3",
@@ -50,7 +50,7 @@
     3
    ],
    "query": "&haze=lastfloor3k2&land=1&cshadow=1&ground=green4",
-   "loadSeconds": 8.606,
+   "loadSeconds": 8.975,
    "fixtureErrors": [],
    "aerial": {
     "preset": "lastfloor3k2",
@@ -266,7 +266,7 @@
    },
    "pass": true,
    "fails": [],
-   "seconds": 45.488
+   "seconds": 40.504
   },
   "R2b": {
    "row": 2,
@@ -421,7 +421,7 @@
    "strip": [
     {
      "u": 0,
-     "file": "/tmp/claude-0/s/037214911375/scratchpad/art/c/R2b_m0.png",
+     "file": "art-c/R2b_m0.png",
      "gate": {
       "clear": {
        "min": ">4",
@@ -468,7 +468,7 @@
     },
     {
      "u": 0.5,
-     "file": "/tmp/claude-0/s/037214911375/scratchpad/art/c/R2b_m1.png",
+     "file": "art-c/R2b_m1.png",
      "gate": {
       "clear": {
        "min": ">4",
@@ -515,7 +515,7 @@
     },
     {
      "u": 1,
-     "file": "/tmp/claude-0/s/037214911375/scratchpad/art/c/R2b_m2.png",
+     "file": "art-c/R2b_m2.png",
      "gate": {
       "clear": {
        "min": ">4",
@@ -571,7 +571,7 @@
    },
    "pass": true,
    "fails": [],
-   "seconds": 17.677
+   "seconds": 18.882
   },
   "R3b": {
    "row": 3,
@@ -895,7 +895,7 @@
    "strip": [
     {
      "u": 0,
-     "file": "/tmp/claude-0/s/037214911375/scratchpad/art/c/R3b_m0.png",
+     "file": "art-c/R3b_m0.png",
      "gate": {
       "clear": {
        "min": ">4",
@@ -938,7 +938,7 @@
     },
     {
      "u": 0.5,
-     "file": "/tmp/claude-0/s/037214911375/scratchpad/art/c/R3b_m1.png",
+     "file": "art-c/R3b_m1.png",
      "gate": {
       "clear": {
        "min": ">4",
@@ -981,7 +981,7 @@
     },
     {
      "u": 1,
-     "file": "/tmp/claude-0/s/037214911375/scratchpad/art/c/R3b_m2.png",
+     "file": "art-c/R3b_m2.png",
      "gate": {
       "clear": {
        "min": ">4",
@@ -1033,7 +1033,7 @@
    },
    "pass": true,
    "fails": [],
-   "seconds": 90.325
+   "seconds": 87.123
   }
  },
  "rows": [
@@ -1085,7 +1085,7 @@
  ],
  "faceRef": {
   "id": "FREF",
-  "file": "/tmp/claude-0/s/037214911375/scratchpad/art/c/FREF.png",
+  "file": "art-c/FREF.png",
   "gate": {
    "vis": {
     "coverage": 0.528,
@@ -1232,10 +1232,10 @@
   "fails": []
  },
  "ok": true,
- "run": "49515679162",
+ "run": "49526298307",
  "shards": [
   {
-   "raw": "/tmp/claude-0/s/037214911375/scratchpad/art/c/raw-hook.json"
+   "raw": "art-c/raw-hook.json"
   }
  ]
 }
