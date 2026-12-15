@@ -1,0 +1,9 @@
+PASS FREF face reference: unoccluded 0.803 (with torso 0.777), off-lens 3 deg, spread 0.799-0.813; margin 0.05 -> row-2 pass line 0.753
+PASS R1a row 1 W static 
+PASS ROW 1 DRONE_WIDE (W) passing: R1a 
+PASS R2b row 2 CU push 
+PASS ROW 2 CLOSE (CU) passing: R2b 
+PASS R3b row 3 W drift 
+PASS ROW 3 DRONE_WIDE (W) passing: R3b 
+rows passing 3 / 3; ok True
+sheet (1600, 1462)

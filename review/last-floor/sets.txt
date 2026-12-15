@@ -1,0 +1,22 @@
+W-SETS sheet (run 49537795578): nothing pinned (LESSONS 19); the owner picks by number
+MIST #1 84549432 Wooden Shack (Hypermatter) size [38, 26.3, 31.5]: PASS | V1 in (guide)
+MIST #2 14726266643 Beach Shack (DaveElFeivel54) size [46.4, 13.3, 46.5]: PASS | V1 out (guide)
+MIST #3 17811728329 Small Shack (TheMagicalGreg) size [16, 16.8, 13.8]: FAIL vis | V1 out (guide)
+MIST group view (kid on the deck, candidate #1): PASS
+RAIN #1 2789074292 balcony house of keys (savagetank) size [27, 12, 41.1]: FAIL vis | V1 out (guide)
+RAIN #2 5666884412 [FM] City Building 5 (V2) (codylee826) size [27.3, 47, 35.6]: PASS | V1 out (guide)
+RAIN #3 80369507839214 TownHouse Modular Minka Pack (epilogueStar) size [50.5, 13.2, 16.5]: FAIL vis | V1 out (guide)
+RAIN group view (kid on the deck, candidate #1): PASS
+WHITE #1 12134642244 Old Medieval House With Porch (Bloxilitous) size [55.1, 59.2, 55.4]: FAIL vis | V1 out (guide)
+WHITE #2 12134644031 Blue Tiled Medieval House With Porch (Bloxilitous) size [55.1, 59.2, 55.4]: FAIL vis | V1 out (guide)
+WHITE #3 16455440638 house (porch) (bonez16marner) size [35.5, 23.5, 43.7]: FAIL vis | V1 out (guide)
+WHITE group view (kid on the deck, candidate #1): PASS
+GOLD #1 120206385379824 Grand Mansion GEOHOMES  (captaincrunch14) size [113.6, 37.8, 205.2]: FAIL vis | V1 out (guide)
+GOLD group view (kid on the deck, candidate #1): PASS
+TILT_0 (lean 0°, deck tilt 0 deg): FAIL vis
+TILT_8 (lean 8°, deck tilt 8 deg): FAIL vis
+TILT_B (bend, deck tilt 7.01 deg): FAIL vis
+hook R1a regression: match maxDiff 0 (max 0) -> PASS
+hook R2b regression: match maxDiff 0 (max 0) -> PASS
+hook R3b regression: match maxDiff 0 (max 0) -> PASS
+ALL GATES FAIL (17 set tiles + 3 hook)

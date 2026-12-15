@@ -256,3 +256,22 @@ Same terms as CAST 3 / 4: free items, fetched by the farm into the cache only (D
 | 101540524155223 | Accessory (Blonde Bob Hair) (an ash-brown bob) | hair | Aiden Bogo UGC | MOM a |
 
 RETIRED (kept as data, no longer worn): 84675967666946 (CAST 4 Dad hat, a cat head in a watermelon) and 16358815092 (CAST 4 Mom hair, near-white).
+
+<!-- W-SETS candidates: begin -->
+### W-SETS tier set CANDIDATES (THE LAST FLOOR; NOT pinned: shown on review/last-floor/sets-sheet.png for the owner's pick, LESSONS 19)
+Free Creator Store models found by `roblox-fetch.js --towns-discover --section setsMist|setsRain|setsWhite|setsGold` (run 49537795578), digested UNTOUCHED (native studs, no recolour /
+kitbash; decals, text and GUIs are never drawn, scripts never run). Licence = the Roblox Terms of Use for free Creator Store models; the store page is the record.
+
+| tier | # | id | name | creator | notes |
+|---|---|---|---|---|---|
+| MIST | 1 | 84549432 | Wooden Shack | Hypermatter | free + PD flag; 0 texty dropped, 0 scripts never run |
+| MIST | 2 | 14726266643 | Beach Shack | DaveElFeivel54 | free + PD flag; 0 texty dropped, 0 scripts never run |
+| MIST | 3 | 17811728329 | Small Shack | TheMagicalGreg | free + PD flag; 0 texty dropped, 0 scripts never run |
+| RAIN | 1 | 2789074292 | balcony house of keys | savagetank | free + PD flag; 3 texty dropped, 1 scripts never run |
+| RAIN | 2 | 5666884412 | [FM] City Building 5 (V2) | codylee826 | free + PD flag; 3 texty dropped, 0 scripts never run |
+| RAIN | 3 | 80369507839214 | TownHouse Modular Minka Pack | epilogueStar | free + PD flag; 81 texty dropped, 0 scripts never run |
+| WHITE | 1 | 12134642244 | Old Medieval House With Porch | Bloxilitous | free + PD flag; 0 texty dropped, 0 scripts never run |
+| WHITE | 2 | 12134644031 | Blue Tiled Medieval House With Porch | Bloxilitous | free + PD flag; 0 texty dropped, 0 scripts never run |
+| WHITE | 3 | 16455440638 | house (porch) | bonez16marner | free + PD flag; 0 texty dropped, 0 scripts never run |
+| GOLD | 1 | 120206385379824 | Grand Mansion GEOHOMES  | captaincrunch14 | free + PD flag; 271 texty dropped, 142 scripts never run |
+<!-- W-SETS candidates: end -->

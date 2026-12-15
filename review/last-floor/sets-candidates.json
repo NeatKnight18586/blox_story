@@ -1,0 +1,1358 @@
+{
+ "tiers": {
+  "mist": [
+   {
+    "id": 84549432,
+    "name": "Wooden Shack",
+    "creator": "Hypermatter",
+    "creatorType": "User",
+    "keyword": "wooden shack",
+    "publicDomain": true,
+    "size": [
+     38,
+     26.3,
+     31.5
+    ],
+    "tris": 0,
+    "parts": 63,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 5.2,
+    "baseplate": false
+   },
+   {
+    "id": 14726266643,
+    "name": "Beach Shack",
+    "creator": "DaveElFeivel54",
+    "creatorType": "User",
+    "keyword": "shack",
+    "publicDomain": true,
+    "size": [
+     46.4,
+     13.3,
+     46.5
+    ],
+    "tris": 4152,
+    "parts": 772,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 1.1,
+    "baseplate": false
+   },
+   {
+    "id": 17811728329,
+    "name": "Small Shack",
+    "creator": "TheMagicalGreg",
+    "creatorType": "User",
+    "keyword": "shack",
+    "publicDomain": true,
+    "size": [
+     16,
+     16.8,
+     13.8
+    ],
+    "tris": 0,
+    "parts": 265,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 0.25,
+    "baseplate": false
+   }
+  ],
+  "rain": [
+   {
+    "id": 2789074292,
+    "name": "balcony house of keys",
+    "creator": "savagetank",
+    "creatorType": "User",
+    "keyword": "balcony house",
+    "publicDomain": true,
+    "size": [
+     27,
+     12,
+     41.1
+    ],
+    "tris": 1530,
+    "parts": 93,
+    "texty": 3,
+    "scripts": 1,
+    "ground": 1,
+    "baseplate": false
+   },
+   {
+    "id": 5666884412,
+    "name": "[FM] City Building 5 (V2)",
+    "creator": "codylee826",
+    "creatorType": "User",
+    "keyword": "apartment balcony",
+    "publicDomain": true,
+    "size": [
+     27.3,
+     47,
+     35.6
+    ],
+    "tris": 0,
+    "parts": 1,
+    "texty": 3,
+    "scripts": 0,
+    "ground": 48.06,
+    "baseplate": false
+   },
+   {
+    "id": 80369507839214,
+    "name": "TownHouse Modular Minka Pack",
+    "creator": "epilogueStar",
+    "creatorType": "User",
+    "keyword": "townhouse",
+    "publicDomain": true,
+    "size": [
+     50.5,
+     13.2,
+     16.5
+    ],
+    "tris": 700,
+    "parts": 109,
+    "texty": 81,
+    "scripts": 0,
+    "ground": 0.81,
+    "baseplate": false
+   }
+  ],
+  "white": [
+   {
+    "id": 12134642244,
+    "name": "Old Medieval House With Porch",
+    "creator": "Bloxilitous",
+    "creatorType": "User",
+    "keyword": "house porch",
+    "publicDomain": true,
+    "size": [
+     55.1,
+     59.2,
+     55.4
+    ],
+    "tris": 6524,
+    "parts": 1,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 12.91,
+    "baseplate": false
+   },
+   {
+    "id": 12134644031,
+    "name": "Blue Tiled Medieval House With Porch",
+    "creator": "Bloxilitous",
+    "creatorType": "User",
+    "keyword": "house porch",
+    "publicDomain": true,
+    "size": [
+     55.1,
+     59.2,
+     55.4
+    ],
+    "tris": 6524,
+    "parts": 1,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 13.21,
+    "baseplate": false
+   },
+   {
+    "id": 16455440638,
+    "name": "house (porch)",
+    "creator": "bonez16marner",
+    "creatorType": "User",
+    "keyword": "house porch",
+    "publicDomain": true,
+    "size": [
+     35.5,
+     23.5,
+     43.7
+    ],
+    "tris": 17298,
+    "parts": 166,
+    "texty": 0,
+    "scripts": 0,
+    "ground": -137.77,
+    "baseplate": false
+   }
+  ],
+  "gold": [
+   {
+    "id": 120206385379824,
+    "name": "Grand Mansion GEOHOMES ",
+    "creator": "captaincrunch14",
+    "creatorType": "User",
+    "keyword": "mansion",
+    "publicDomain": true,
+    "size": [
+     113.6,
+     37.8,
+     205.2
+    ],
+    "tris": 256220,
+    "parts": 2306,
+    "texty": 271,
+    "scripts": 142,
+    "ground": 1,
+    "baseplate": false
+   }
+  ]
+ },
+ "dropped": {
+  "mist": [
+   {
+    "id": 15287276688,
+    "name": "Abandoned Wooden Shack",
+    "creator": "s1ix6",
+    "creatorType": "User",
+    "keyword": "wooden shack",
+    "publicDomain": true,
+    "size": [
+     25.9,
+     20.8,
+     21.3
+    ],
+    "tris": 1596,
+    "parts": 12,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 0.75,
+    "baseplate": false,
+    "why": "name / description word (brand / IP / not kid-friendly)"
+   },
+   {
+    "id": 99380069063650,
+    "name": "Broken House Ruined Abandoned Wooden Shack Cabin",
+    "creator": "Content Deleted - 158552482",
+    "creatorType": "Group",
+    "keyword": "wooden shack",
+    "publicDomain": true,
+    "size": [
+     32,
+     18,
+     20.1
+    ],
+    "tris": 0,
+    "parts": 198,
+    "texty": 380,
+    "scripts": 8,
+    "ground": 10.2,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 123920615792158,
+    "name": "Wooden Hut Dave House Cabin Cottage Shack Wall Old",
+    "creator": "Content Deleted - 158552482",
+    "creatorType": "Group",
+    "keyword": "wooden shack",
+    "publicDomain": true,
+    "size": [
+     29.3,
+     16.8,
+     26.1
+    ],
+    "tris": 32580,
+    "parts": 75,
+    "texty": 104,
+    "scripts": 2,
+    "ground": 18.54,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 18220973512,
+    "name": "Wooden Shack with Bed",
+    "creator": "Theticpanda64",
+    "creatorType": "User",
+    "keyword": "wooden shack",
+    "publicDomain": true,
+    "size": [
+     22,
+     12.8,
+     18.2
+    ],
+    "tris": 0,
+    "parts": 61,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 1.6,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 45497294,
+    "name": "RI-wooden shack",
+    "creator": "fabregas485",
+    "creatorType": "User",
+    "keyword": "wooden shack",
+    "publicDomain": true,
+    "size": [
+     18.4,
+     13.6,
+     19.9
+    ],
+    "tris": 0,
+    "parts": 49,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 0.79,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 86052317420088,
+    "name": "Palmira Island: Beach Shack, Lagoon & Bungalows",
+    "creator": "acted",
+    "creatorType": "User",
+    "keyword": "shack",
+    "publicDomain": false,
+    "size": null,
+    "tris": null,
+    "parts": null,
+    "texty": null,
+    "scripts": null,
+    "ground": null,
+    "baseplate": null,
+    "why": "not downloadable"
+   },
+   {
+    "id": 2374596260,
+    "name": "shack",
+    "creator": "CptOofhead",
+    "creatorType": "User",
+    "keyword": "shack",
+    "publicDomain": true,
+    "size": [
+     49.9,
+     36.7,
+     41.7
+    ],
+    "tris": 10524,
+    "parts": 173,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 11.54,
+    "baseplate": false,
+    "why": "shortlist full"
+   },
+   {
+    "id": 8304866095,
+    "name": "Shack",
+    "creator": "devilmorgue",
+    "creatorType": "User",
+    "keyword": "shack",
+    "publicDomain": true,
+    "size": [
+     25.8,
+     14.3,
+     26.2
+    ],
+    "tris": 1496,
+    "parts": 66,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 11.4,
+    "baseplate": false,
+    "why": "shortlist full"
+   },
+   {
+    "id": 1842199613,
+    "name": "Small Hut",
+    "creator": "Illjadk",
+    "creatorType": "User",
+    "keyword": "small hut",
+    "publicDomain": true,
+    "size": [
+     22.5,
+     9.9,
+     11.8
+    ],
+    "tris": 0,
+    "parts": 5,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 10.53,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 11601890690,
+    "name": "wood small hut",
+    "creator": "LegendaryOscar0",
+    "creatorType": "User",
+    "keyword": "small hut",
+    "publicDomain": true,
+    "size": [
+     19.4,
+     13.4,
+     20.9
+    ],
+    "tris": 0,
+    "parts": 92,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 4.21,
+    "baseplate": false,
+    "why": "shortlist full"
+   },
+   {
+    "id": 4662868572,
+    "name": "Small old hut",
+    "creator": "eIIosky",
+    "creatorType": "User",
+    "keyword": "small hut",
+    "publicDomain": true,
+    "size": [
+     38.1,
+     26,
+     28.7
+    ],
+    "tris": 281333,
+    "parts": 2272,
+    "texty": 0,
+    "scripts": 1,
+    "ground": 8.07,
+    "baseplate": false,
+    "why": "shortlist full"
+   },
+   {
+    "id": 116960537696653,
+    "name": "Small Old Hut House Shack Cabin Rusty Metal Huts",
+    "creator": "Kegakogi462",
+    "creatorType": "User",
+    "keyword": "small hut",
+    "publicDomain": true,
+    "size": [
+     38.1,
+     26,
+     28.7
+    ],
+    "tris": 277789,
+    "parts": 2272,
+    "texty": 95,
+    "scripts": 3,
+    "ground": 8.07,
+    "baseplate": false,
+    "why": "shortlist full"
+   },
+   {
+    "id": 750992393,
+    "name": "Small Lumberjack's Hut",
+    "creator": "Ferrarif340",
+    "creatorType": "User",
+    "keyword": "small hut",
+    "publicDomain": true,
+    "size": [
+     33.4,
+     12.7,
+     17.5
+    ],
+    "tris": 6244,
+    "parts": 178,
+    "texty": 14,
+    "scripts": 6,
+    "ground": 0.47,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   }
+  ],
+  "rain": [
+   {
+    "id": 18883301365,
+    "name": "Classic Looking Big House With Balcony",
+    "creator": "Ca5h134",
+    "creatorType": "User",
+    "keyword": "balcony house",
+    "publicDomain": true,
+    "size": [
+     63.9,
+     42.1,
+     40
+    ],
+    "tris": 0,
+    "parts": 204,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 15,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 92770157553581,
+    "name": "\u2b50 Classic Roblox House With Balcony Old Roblox RP",
+    "creator": "Manestronomer",
+    "creatorType": "User",
+    "keyword": "balcony house",
+    "publicDomain": true,
+    "size": [
+     81,
+     61.6,
+     68
+    ],
+    "tris": 0,
+    "parts": 909,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 1.55,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 135641780021474,
+    "name": "\u2b50 Classic Roblox House With Balcony Old Roblox RP",
+    "creator": "Brikto8001",
+    "creatorType": "User",
+    "keyword": "balcony house",
+    "publicDomain": true,
+    "size": [
+     81,
+     61.6,
+     68
+    ],
+    "tris": 0,
+    "parts": 909,
+    "texty": 7,
+    "scripts": 7,
+    "ground": 1.55,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 3167259334,
+    "name": "house with balcony",
+    "creator": "Gordo0nline",
+    "creatorType": "User",
+    "keyword": "balcony house",
+    "publicDomain": true,
+    "size": [
+     40,
+     27.3,
+     33.5
+    ],
+    "tris": 0,
+    "parts": 66,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 69,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 9614665310,
+    "name": "House + Balcony",
+    "creator": "ImpaleThe",
+    "creatorType": "User",
+    "keyword": "balcony house",
+    "publicDomain": true,
+    "size": [
+     58.7,
+     27.5,
+     63
+    ],
+    "tris": 0,
+    "parts": 343,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 1.25,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 2683061485,
+    "name": "1 Bedroom Apartment w/ Balcony",
+    "creator": "Nicholas3285",
+    "creatorType": "User",
+    "keyword": "apartment balcony",
+    "publicDomain": true,
+    "size": [
+     45,
+     14.1,
+     85.5
+    ],
+    "tris": 224863,
+    "parts": 1766,
+    "texty": 65,
+    "scripts": 64,
+    "ground": 0.1,
+    "baseplate": false,
+    "why": "name / description word (brand / IP / not kid-friendly)"
+   },
+   {
+    "id": 80588709876184,
+    "name": "Modern-Day Israeli Apartment Balcony Design 3",
+    "creator": "taashur",
+    "creatorType": "User",
+    "keyword": "apartment balcony",
+    "publicDomain": true,
+    "size": [
+     19.6,
+     6.6,
+     30.3
+    ],
+    "tris": 198,
+    "parts": 4,
+    "texty": 1,
+    "scripts": 0,
+    "ground": 6.98,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 87570487707174,
+    "name": "Modern-Day Israeli Apartment Balcony Design 2",
+    "creator": "taashur",
+    "creatorType": "User",
+    "keyword": "apartment balcony",
+    "publicDomain": true,
+    "size": [
+     19.6,
+     6.6,
+     29.8
+    ],
+    "tris": 990,
+    "parts": 15,
+    "texty": 2,
+    "scripts": 0,
+    "ground": 0,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 80815006917448,
+    "name": "Apartment Entry and Balcony Set (Low Poly)",
+    "creator": "newdevjev",
+    "creatorType": "User",
+    "keyword": "apartment balcony",
+    "publicDomain": false,
+    "size": null,
+    "tris": null,
+    "parts": null,
+    "texty": null,
+    "scripts": null,
+    "ground": null,
+    "baseplate": null,
+    "why": "not downloadable"
+   },
+   {
+    "id": 81128398420935,
+    "name": "Apartment Entry and Balcony Toon Set (Low Poly)",
+    "creator": "newdevjev",
+    "creatorType": "User",
+    "keyword": "apartment balcony",
+    "publicDomain": false,
+    "size": null,
+    "tris": null,
+    "parts": null,
+    "texty": null,
+    "scripts": null,
+    "ground": null,
+    "baseplate": null,
+    "why": "not downloadable"
+   },
+   {
+    "id": 75921698545516,
+    "name": "City House Brick Townhouse Model Map Building Pack",
+    "creator": "Storflin6564",
+    "creatorType": "User",
+    "keyword": "townhouse",
+    "publicDomain": true,
+    "size": [
+     371.6,
+     178.8,
+     116
+    ],
+    "tris": 0,
+    "parts": 9059,
+    "texty": 380,
+    "scripts": 8,
+    "ground": 72.57,
+    "baseplate": true,
+    "why": "footprint 372 studs outside [12, 120]"
+   },
+   {
+    "id": 76439304731862,
+    "name": "The Town Hall Building Townhall House Townhouse",
+    "creator": "Content Deleted - 158552482",
+    "creatorType": "Group",
+    "keyword": "townhouse",
+    "publicDomain": true,
+    "size": [
+     0.2,
+     4,
+     8
+    ],
+    "tris": 0,
+    "parts": 2,
+    "texty": 96,
+    "scripts": 2,
+    "ground": 3.89,
+    "baseplate": true,
+    "why": "footprint 8 studs outside [12, 120]"
+   },
+   {
+    "id": 25320138,
+    "name": "Working townhouse model",
+    "creator": "Handsprime",
+    "creatorType": "User",
+    "keyword": "townhouse",
+    "publicDomain": true,
+    "size": [
+     94,
+     33.6,
+     123
+    ],
+    "tris": 0,
+    "parts": 147,
+    "texty": 232,
+    "scripts": 0,
+    "ground": 0.8,
+    "baseplate": false,
+    "why": "footprint 123 studs outside [12, 120]"
+   }
+  ],
+  "white": [
+   {
+    "id": 56832932,
+    "name": "talta village house porch stairs",
+    "creator": "Archalium",
+    "creatorType": "User",
+    "keyword": "house porch",
+    "publicDomain": true,
+    "size": null,
+    "tris": null,
+    "parts": null,
+    "texty": 272,
+    "scripts": 58,
+    "ground": null,
+    "baseplate": null,
+    "why": "measure: no triangles"
+   },
+   {
+    "id": 78183897,
+    "name": "House Porch",
+    "creator": "enumBenjamin",
+    "creatorType": "User",
+    "keyword": "house porch",
+    "publicDomain": true,
+    "size": [
+     58,
+     14,
+     21
+    ],
+    "tris": 0,
+    "parts": 97,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 67.3,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 248041542,
+    "name": "Nice House Porch",
+    "creator": "TooTooTim",
+    "creatorType": "User",
+    "keyword": "house porch",
+    "publicDomain": true,
+    "size": [
+     24.6,
+     17,
+     13
+    ],
+    "tris": 0,
+    "parts": 29,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 4.97,
+    "baseplate": false,
+    "why": "shortlist full"
+   },
+   {
+    "id": 317197851,
+    "name": "Suburban House - camcool12354",
+    "creator": "camcool12354",
+    "creatorType": "User",
+    "keyword": "suburban house",
+    "publicDomain": true,
+    "size": [
+     104.6,
+     48.8,
+     138.8
+    ],
+    "tris": 147543,
+    "parts": 4755,
+    "texty": 320,
+    "scripts": 1,
+    "ground": 0.2,
+    "baseplate": false,
+    "why": "footprint 139 studs outside [14, 120]"
+   },
+   {
+    "id": 18609718207,
+    "name": "SUBURBAN HOUSE",
+    "creator": "Rubzlc",
+    "creatorType": "User",
+    "keyword": "suburban house",
+    "publicDomain": true,
+    "size": [
+     97.1,
+     37.5,
+     107
+    ],
+    "tris": 657,
+    "parts": 811,
+    "texty": 30,
+    "scripts": 14,
+    "ground": 0.97,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 122528025998700,
+    "name": "Realistic American Suburban House [PBR] - Complex ",
+    "creator": "Revbuilds",
+    "creatorType": "User",
+    "keyword": "suburban house",
+    "publicDomain": false,
+    "size": null,
+    "tris": null,
+    "parts": null,
+    "texty": null,
+    "scripts": null,
+    "ground": null,
+    "baseplate": null,
+    "why": "not downloadable"
+   },
+   {
+    "id": 75732502836700,
+    "name": "Neighborhood & Suburban Houses: 16 Furnished Homes",
+    "creator": "lsstudios25",
+    "creatorType": "User",
+    "keyword": "suburban house",
+    "publicDomain": false,
+    "size": null,
+    "tris": null,
+    "parts": null,
+    "texty": null,
+    "scripts": null,
+    "ground": null,
+    "baseplate": null,
+    "why": "not downloadable"
+   },
+   {
+    "id": 100986821326972,
+    "name": "Suburban Housing Pack (3 Houses - Customizable)",
+    "creator": "kizashi_ko",
+    "creatorType": "User",
+    "keyword": "suburban house",
+    "publicDomain": false,
+    "size": null,
+    "tris": null,
+    "parts": null,
+    "texty": null,
+    "scripts": null,
+    "ground": null,
+    "baseplate": null,
+    "why": "not downloadable"
+   },
+   {
+    "id": 11107324912,
+    "name": "Roblox Suburban House",
+    "creator": "kubzub14",
+    "creatorType": "User",
+    "keyword": "suburban house",
+    "publicDomain": true,
+    "size": [
+     132.2,
+     26.8,
+     115.8
+    ],
+    "tris": 20966,
+    "parts": 974,
+    "texty": 0,
+    "scripts": 31,
+    "ground": 3.2,
+    "baseplate": false,
+    "why": "footprint 132 studs outside [14, 120]"
+   },
+   {
+    "id": 13772974182,
+    "name": "New York City 2 Family House",
+    "creator": "Lihtsameelseke",
+    "creatorType": "User",
+    "keyword": "family house",
+    "publicDomain": true,
+    "size": [
+     97.2,
+     35.4,
+     48
+    ],
+    "tris": 16372,
+    "parts": 1834,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 1,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 70675500,
+    "name": "Rich Family House ",
+    "creator": "Fournette",
+    "creatorType": "User",
+    "keyword": "family house",
+    "publicDomain": true,
+    "size": [
+     166.5,
+     45.6,
+     127.1
+    ],
+    "tris": 49690,
+    "parts": 2507,
+    "texty": 443,
+    "scripts": 8,
+    "ground": 0.8,
+    "baseplate": false,
+    "why": "footprint 166 studs outside [14, 120]"
+   },
+   {
+    "id": 16105308810,
+    "name": "Small Family House (FOR FREE AND EMPTY)",
+    "creator": "NiqhtRiders",
+    "creatorType": "User",
+    "keyword": "family house",
+    "publicDomain": true,
+    "size": [
+     85.4,
+     36.5,
+     70.8
+    ],
+    "tris": 105668,
+    "parts": 1325,
+    "texty": 107,
+    "scripts": 20,
+    "ground": 1.12,
+    "baseplate": false,
+    "why": "shortlist full"
+   },
+   {
+    "id": 13838674884,
+    "name": "New York City 2 Family House",
+    "creator": "Lihtsameelseke",
+    "creatorType": "User",
+    "keyword": "family house",
+    "publicDomain": true,
+    "size": [
+     96.2,
+     39.6,
+     48
+    ],
+    "tris": 5096,
+    "parts": 1421,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 1,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   }
+  ],
+  "gold": [
+   {
+    "id": 77573727658372,
+    "name": "Realistic Victorian Palaces [PBR] - 19th Century ",
+    "creator": "Revbuilds",
+    "creatorType": "User",
+    "keyword": "palace",
+    "publicDomain": false,
+    "size": null,
+    "tris": null,
+    "parts": null,
+    "texty": null,
+    "scripts": null,
+    "ground": null,
+    "baseplate": null,
+    "why": "not downloadable"
+   },
+   {
+    "id": 133853769873585,
+    "name": "Palace / Government Building / Trading Center",
+    "creator": "Connergolf8",
+    "creatorType": "User",
+    "keyword": "palace",
+    "publicDomain": false,
+    "size": null,
+    "tris": null,
+    "parts": null,
+    "texty": null,
+    "scripts": null,
+    "ground": null,
+    "baseplate": null,
+    "why": "not downloadable"
+   },
+   {
+    "id": 4677068534,
+    "name": "Castle (palace)",
+    "creator": "Aqriss",
+    "creatorType": "User",
+    "keyword": "palace",
+    "publicDomain": true,
+    "size": null,
+    "tris": null,
+    "parts": null,
+    "texty": 14163,
+    "scripts": 111,
+    "ground": null,
+    "baseplate": null,
+    "why": "measure: no triangles"
+   },
+   {
+    "id": 115115535296250,
+    "name": "Enchanted Winter Palace Sky",
+    "creator": "DeathBy_SnSNu",
+    "creatorType": "User",
+    "keyword": "palace",
+    "publicDomain": false,
+    "size": null,
+    "tris": null,
+    "parts": null,
+    "texty": null,
+    "scripts": null,
+    "ground": null,
+    "baseplate": null,
+    "why": "not downloadable"
+   },
+   {
+    "id": 6905192773,
+    "name": "palace",
+    "creator": "MisterMaresciallo",
+    "creatorType": "User",
+    "keyword": "palace",
+    "publicDomain": true,
+    "size": [
+     186.1,
+     91.1,
+     256.5
+    ],
+    "tris": 283120,
+    "parts": 1703,
+    "texty": 257,
+    "scripts": 0,
+    "ground": 40.88,
+    "baseplate": false,
+    "why": "footprint 256 studs outside [20, 220]"
+   },
+   {
+    "id": 12263650576,
+    "name": "Ottoman Palace (100+ Sales)",
+    "creator": "Zero196761gg",
+    "creatorType": "User",
+    "keyword": "palace",
+    "publicDomain": true,
+    "size": [
+     88.2,
+     31.3,
+     125.2
+    ],
+    "tris": 1269250,
+    "parts": 1675,
+    "texty": 4,
+    "scripts": 0,
+    "ground": 8.7,
+    "baseplate": false,
+    "why": "too heavy (1269250 tris)"
+   },
+   {
+    "id": 119443559396722,
+    "name": "Mansion",
+    "creator": "WRBLX_GAMES",
+    "creatorType": "User",
+    "keyword": "mansion",
+    "publicDomain": false,
+    "size": null,
+    "tris": null,
+    "parts": null,
+    "texty": null,
+    "scripts": null,
+    "ground": null,
+    "baseplate": null,
+    "why": "not downloadable"
+   },
+   {
+    "id": 105721521616429,
+    "name": "Mansion",
+    "creator": "itsMattDev",
+    "creatorType": "User",
+    "keyword": "mansion",
+    "publicDomain": false,
+    "size": null,
+    "tris": null,
+    "parts": null,
+    "texty": null,
+    "scripts": null,
+    "ground": null,
+    "baseplate": null,
+    "why": "not downloadable"
+   },
+   {
+    "id": 5653282219,
+    "name": "Mansion",
+    "creator": "RareToyota",
+    "creatorType": "User",
+    "keyword": "mansion",
+    "publicDomain": true,
+    "size": [
+     207,
+     57.5,
+     233
+    ],
+    "tris": 12580,
+    "parts": 2880,
+    "texty": 13,
+    "scripts": 34,
+    "ground": 1.86,
+    "baseplate": false,
+    "why": "footprint 233 studs outside [20, 220]"
+   },
+   {
+    "id": 134312834702847,
+    "name": "Bellcrest Mansion: Modern Luxury House",
+    "creator": "acted",
+    "creatorType": "User",
+    "keyword": "mansion",
+    "publicDomain": false,
+    "size": null,
+    "tris": null,
+    "parts": null,
+    "texty": null,
+    "scripts": null,
+    "ground": null,
+    "baseplate": null,
+    "why": "not downloadable"
+   },
+   {
+    "id": 90134467456681,
+    "name": "Modern House Pack & Mansion - 5 Furnished Homes",
+    "creator": "lsstudios25",
+    "creatorType": "User",
+    "keyword": "mansion",
+    "publicDomain": false,
+    "size": null,
+    "tris": null,
+    "parts": null,
+    "texty": null,
+    "scripts": null,
+    "ground": null,
+    "baseplate": null,
+    "why": "not downloadable"
+   },
+   {
+    "id": 6830071238,
+    "name": "Royal Palace (Won't let me name it the #### #####",
+    "creator": "hoboflapjacks",
+    "creatorType": "User",
+    "keyword": "royal palace",
+    "publicDomain": true,
+    "size": [
+     437.2,
+     135,
+     380
+    ],
+    "tris": 27242,
+    "parts": 12654,
+    "texty": 24,
+    "scripts": 1,
+    "ground": 3,
+    "baseplate": false,
+    "why": "footprint 437 studs outside [20, 220]"
+   },
+   {
+    "id": 7986347554,
+    "name": "[BEEZLEBERRY] British Royal Palace",
+    "creator": "Beezleberry",
+    "creatorType": "Group",
+    "keyword": "royal palace",
+    "publicDomain": true,
+    "size": [
+     377,
+     114.6,
+     328
+    ],
+    "tris": 55562,
+    "parts": 12995,
+    "texty": 6,
+    "scripts": 1,
+    "ground": 84.01,
+    "baseplate": false,
+    "why": "footprint 377 studs outside [20, 220]"
+   },
+   {
+    "id": 54172903,
+    "name": "pillar for my royal palace",
+    "creator": "HIRUKO888",
+    "creatorType": "User",
+    "keyword": "royal palace",
+    "publicDomain": true,
+    "size": [
+     6,
+     15.9,
+     6
+    ],
+    "tris": 0,
+    "parts": 7,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 1.4,
+    "baseplate": true,
+    "why": "footprint 6 studs outside [20, 220]"
+   },
+   {
+    "id": 16515233239,
+    "name": "Royal Palace",
+    "creator": "ChillSpoks",
+    "creatorType": "User",
+    "keyword": "royal palace",
+    "publicDomain": true,
+    "size": null,
+    "tris": null,
+    "parts": null,
+    "texty": 102,
+    "scripts": 26,
+    "ground": null,
+    "baseplate": null,
+    "why": "measure: no triangles"
+   }
+  ]
+ },
+ "tries": {
+  "mist": [
+   {
+    "kw": "wooden shack",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "shack",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "small hut",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "wooden hut",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "shanty",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "old cabin",
+    "http": 200,
+    "n": 6
+   }
+  ],
+  "rain": [
+   {
+    "kw": "balcony house",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "apartment balcony",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "townhouse",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "rooftop terrace",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "small apartment",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "house balcony",
+    "http": 200,
+    "n": 6
+   }
+  ],
+  "white": [
+   {
+    "kw": "house porch",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "suburban house",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "family house",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "cozy house",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "cottage",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "modern house",
+    "http": 200,
+    "n": 6
+   }
+  ],
+  "gold": [
+   {
+    "kw": "palace",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "mansion",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "royal palace",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "villa",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "luxury mansion",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "golden palace",
+    "http": 200,
+    "n": 6
+   }
+  ]
+ }
+}
