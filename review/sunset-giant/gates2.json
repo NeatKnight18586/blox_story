@@ -1,9 +1,10 @@
 {
  "A1-front": {
+  "ruler": null,
   "cam": [
    -0.15,
    24.02,
-   149.91
+   199.91
   ],
   "dir": [
    0,
@@ -12,33 +13,34 @@
   ],
   "fov": 34,
   "aboveRidge": null,
-  "share": 0.3194753086419753,
-  "unoccluded": 0.9253531199713928,
+  "share": 0.2705246913580247,
+  "unoccluded": 0.8439245137685346,
   "clearance": 24.274220250975844,
   "heroFound": false,
   "standIn": false,
   "eye": [
    -0.1,
-   33.1,
-   17.6
+   29.2,
+   16.3
   ],
   "eyeNdc": [
-   -0.003,
-   0.246
+   -0.001,
+   0.126
   ],
   "pass": {
    "share": true,
-   "unoccluded": true,
+   "unoccluded": false,
    "clearance": true,
    "realAssets": true
   },
   "minShare": 0.25
  },
  "A2-34": {
+  "ruler": null,
   "cam": [
    -0.15,
    24.02,
-   149.91
+   199.91
   ],
   "dir": [
    0,
@@ -47,33 +49,34 @@
   ],
   "fov": 34,
   "aboveRidge": null,
-  "share": 0.3215432098765432,
-  "unoccluded": 0.9157876230661041,
+  "share": 0.25098765432098763,
+  "unoccluded": 0.810848539236215,
   "clearance": 24.274220250975844,
   "heroFound": false,
   "standIn": false,
   "eye": [
-   11.2,
-   33.1,
-   13.6
+   10.4,
+   29.2,
+   12.6
   ],
   "eyeNdc": [
-   0.482,
-   0.24
+   0.325,
+   0.124
   ],
   "pass": {
    "share": true,
-   "unoccluded": true,
+   "unoccluded": false,
    "clearance": true,
    "realAssets": true
   },
   "minShare": 0.25
  },
  "A3-side": {
+  "ruler": null,
   "cam": [
    -0.15,
    24.02,
-   149.91
+   144.91
   ],
   "dir": [
    0,
@@ -82,33 +85,34 @@
   ],
   "fov": 34,
   "aboveRidge": null,
-  "share": 0.20419753086419754,
-  "unoccluded": 0.9364472753007785,
+  "share": 0.26228395061728393,
+  "unoccluded": 0.8260108864696734,
   "clearance": 24.274220250975844,
   "heroFound": false,
   "standIn": false,
   "eye": [
-   17.6,
-   33.1,
+   16.3,
+   29.2,
    0.1
   ],
   "eyeNdc": [
-   0.686,
-   0.22
+   0.657,
+   0.163
   ],
   "pass": {
-   "share": false,
-   "unoccluded": true,
+   "share": true,
+   "unoccluded": false,
    "clearance": true,
    "realAssets": true
   },
   "minShare": 0.25
  },
  "A4-back": {
+  "ruler": null,
   "cam": [
    -0.15,
    24.02,
-   149.91
+   199.91
   ],
   "dir": [
    0,
@@ -117,54 +121,55 @@
   ],
   "fov": 34,
   "aboveRidge": null,
-  "share": 0.3016666666666667,
-  "unoccluded": 0.9063427299703264,
+  "share": 0.27608024691358024,
+  "unoccluded": 0.8212449504223284,
   "clearance": 24.274220250975844,
   "heroFound": false,
   "standIn": false,
   "eye": [
    0.1,
-   33.1,
-   -17.6
+   29.2,
+   -16.3
   ],
   "eyeNdc": [
-   0.006,
-   0.199
+   0.004,
+   0.112
   ],
   "pass": {
    "share": true,
-   "unoccluded": true,
+   "unoccluded": false,
    "clearance": true,
    "realAssets": true
   },
   "minShare": 0.25
  },
  "B1-neutral": {
+  "ruler": null,
   "cam": [
-   11.85,
-   28.52,
-   71.91
+   7.45,
+   28.42,
+   50.91
   ],
   "dir": [
    -0.21,
-   0.03,
+   0.02,
    -0.98
   ],
   "fov": 30,
   "aboveRidge": null,
-  "share": 0.760895061728395,
+  "share": 0.7868518518518518,
   "unoccluded": 1,
-  "clearance": 28.524220249485722,
+  "clearance": 28.424220249485714,
   "heroFound": false,
   "standIn": false,
   "eye": [
    -0.1,
-   33.1,
-   17.6
+   29.2,
+   16.3
   ],
   "eyeNdc": [
-   -0.007,
-   0.193
+   -0.011,
+   0.023
   ],
   "pass": {
    "share": true,
@@ -175,31 +180,32 @@
   "minShare": 0.25
  },
  "B2-tired": {
+  "ruler": null,
   "cam": [
-   11.85,
-   28.52,
-   71.91
+   7.45,
+   28.42,
+   50.91
   ],
   "dir": [
    -0.21,
-   0.03,
+   0.02,
    -0.98
   ],
   "fov": 30,
   "aboveRidge": null,
-  "share": 0.760895061728395,
+  "share": 0.7870987654320988,
   "unoccluded": 1,
-  "clearance": 28.524220249485722,
+  "clearance": 28.424220249485714,
   "heroFound": false,
   "standIn": false,
   "eye": [
    -0.1,
-   33.1,
-   17.6
+   29.2,
+   16.3
   ],
   "eyeNdc": [
-   -0.007,
-   0.193
+   -0.011,
+   0.023
   ],
   "pass": {
    "share": true,
@@ -210,31 +216,32 @@
   "minShare": 0.25
  },
  "B3-kind": {
+  "ruler": null,
   "cam": [
-   11.85,
-   28.52,
-   71.91
+   7.45,
+   28.42,
+   50.91
   ],
   "dir": [
    -0.21,
-   0.03,
+   0.02,
    -0.98
   ],
   "fov": 30,
   "aboveRidge": null,
-  "share": 0.7614814814814815,
+  "share": 0.7908641975308642,
   "unoccluded": 1,
-  "clearance": 28.524220249485722,
+  "clearance": 28.424220249485714,
   "heroFound": false,
   "standIn": false,
   "eye": [
    -0.1,
-   33.1,
-   17.6
+   29.2,
+   16.3
   ],
   "eyeNdc": [
-   -0.007,
-   0.193
+   -0.011,
+   0.023
   ],
   "pass": {
    "share": true,
@@ -245,6 +252,7 @@
   "minShare": 0.25
  },
  "C-frame0": {
+  "ruler": null,
   "cam": [
    32.15,
    2.22,
@@ -257,27 +265,27 @@
   ],
   "fov": 60,
   "aboveRidge": {
-   "share": 0.2149614197530864,
-   "unoccluded": 0.9231559414142753,
-   "ofWhole": 0.7214784354977527
+   "share": 0.23956018518518518,
+   "unoccluded": 0.8213274781090447,
+   "ofWhole": 0.7555062557460926
   },
-  "share": 0.4019367283950617,
-  "unoccluded": 0.6709990725474031,
+  "share": 0.4460570987654321,
+  "unoccluded": 0.7060382520335132,
   "clearance": 2.2242202494857173,
   "heroFound": true,
   "standIn": false,
   "eye": [
-   -438.8,
-   312.1,
-   244.5
+   -458.1,
+   272.5,
+   256.4
   ],
   "eyeNdc": [
    0.002,
-   0.506
+   0.374
   ],
   "pass": {
    "share": true,
-   "unoccluded": true,
+   "unoccluded": false,
    "clearance": true,
    "aboveRidge20": true,
    "realAssets": true
