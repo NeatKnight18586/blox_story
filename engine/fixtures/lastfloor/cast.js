@@ -6,6 +6,7 @@
 //   await show(list)            list = [{entry, name, x}] → builds every actor (strict), places it at x (front = +z, faces the camera); returns the build reports
 //   png(mode, i, w, h)          mode 'group' (everyone full body, front) | 'body' (actor i full body) | 'bust' (actor i head + chest, front; CAST 2 scarf strip) | 'face' (actor i head close-up, 12° off front) → PNG data URL
 //   audit(i)                    character-surface audit + face visibility of actor i (engine/cast5.js auditCast) + its height
+//   visibility(i, listed)       CAST 3 gate: every listed hair / hat / extra / scarf draws pixels in its region (mask render) → {items, pass, fails}
 //   colourStats(i)              actor i alone on flat grey, front: figure pixels, strong-red share (hue ≤ 20° or ≥ 340°, S > .3, .2 < L < .85: calibrated so the hero's red beanie counts after AgX), mean hue / sat / light
 import * as T from 'three';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
@@ -75,4 +76,38 @@ function colourStats(i, w = 360, h = 640) {
   scene.background = old[0]; floor.visible = old[1]; cast.forEach((c, k) => { c.a.root.visible = old[2][k]; });
   return {pixels: n, redShare: +(red / (n || 1)).toFixed(4), meanSat: +(ss / (n || 1)).toFixed(3), meanLight: +(sl / (n || 1)).toFixed(3), hue: +((Math.atan2(sy, sx) * 180 / Math.PI + 360) % 360).toFixed(0)};
 }
-window.__lfcast = {show, png, audit, colourStats, pack: FP ? {loaded: FP.loaded ?? 0, names: FP.names ?? [], missing: FP.missing ?? []} : null};
+// CAST 3 VISIBILITY GATE (owner 2026-12-15: Crest b's hair 7193386173 loaded with no error and drew nothing): every listed hair / hat / extra + the scarf of actor i is
+// drawn flat white, everything else flat black (the depth test keeps: hair inside the head draws nothing), from the face close-up camera (head items) and the
+// bust camera (the scarf). share = item pixels / frame pixels; also inside the item's expected region (the head box, widened 1.6x, up to 1.2 heads above / the torso top).
+function maskShare(i, mode, items, region) {
+  const w = 300, h = 300, keep = new Map(), white = new T.MeshBasicMaterial({color: '#ffffff'}), black = new T.MeshBasicMaterial({color: '#000000'}), set = new Set(items);
+  scene.traverse(o => { if (o.isMesh) { keep.set(o, o.material); o.material = set.has(o) ? white : black; } });
+  const old = [scene.background, floor.visible, cast.map(c => c.a.root.visible), scene.environment]; scene.background = new T.Color('#000000'); floor.visible = false; cast.forEach((c, k) => { c.a.root.visible = k === i; });
+  place(mode, i, w, h); renderer.render(scene, camera);
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d', {willReadFrequently: true}); g.drawImage(renderer.domElement, 0, 0); const d = g.getImageData(0, 0, w, h).data;
+  // the expected region in screen px (project the region box corners)
+  let x0 = w, y0 = h, x1 = 0, y1 = 0; const v = new T.Vector3();
+  for (const X of [region.min.x, region.max.x]) for (const Y of [region.min.y, region.max.y]) for (const Z of [region.min.z, region.max.z]) { v.set(X, Y, Z).project(camera); const sx = (v.x + 1) / 2 * w, sy = (1 - v.y) / 2 * h; x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); }
+  let n = 0, inR = 0; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { if (d[(y * w + x) * 4] < 128) continue; n++; if (x >= x0 && x <= x1 && y >= y0 && y <= y1) inR++; }
+  for (const [o, m] of keep) o.material = m; scene.background = old[0]; floor.visible = old[1]; cast.forEach((c, k) => { c.a.root.visible = old[2][k]; });
+  return {px: n, share: +(n / (w * h)).toFixed(4), inRegion: inR, regionShare: +(inR / Math.max(1, (Math.min(w, x1) - Math.max(0, x0)) * (Math.min(h, y1) - Math.max(0, y0)))).toFixed(4)};
+}
+const meshesOf = o => { const l = []; o?.traverse?.(x => { if (x.isMesh) l.push(x); }); return l; };
+const trisOf = o => { let t = 0; for (const m of meshesOf(o)) t += (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3; return t; };
+function visibility(i, listed = {}) {
+  const c = cast[i], a = c.a, ck = a.candKit ?? {}, out = []; a.root.updateMatrixWorld(true);
+  const head = a.parts?.head; if (!head) throw Error('visibility: actor has no head part');
+  const HB = new T.Box3().setFromObject(head, true), hs = HB.getSize(new T.Vector3()), hc = HB.getCenter(new T.Vector3());
+  const headR = new T.Box3(new T.Vector3(hc.x - hs.x * .8, HB.min.y - hs.y * .6, hc.z - hs.z * .8), new T.Vector3(hc.x + hs.x * .8, HB.max.y + hs.y * 1.2, hc.z + hs.z * .8));
+  const add = (role, id, obj, mode, region) => { if (!obj) { out.push({role, id: String(id), loaded: false, px: 0, pass: false, why: 'not built (no mesh)'}); return; }
+    const r = maskShare(i, mode, meshesOf(obj), region); out.push({role, id: String(id), loaded: true, tris: Math.round(trisOf(obj)), ...r, pass: r.inRegion > 0 && r.regionShare >= .01}); };
+  if (listed.hair) add('hair', listed.hair, ck.hair, 'face', headR);
+  if (listed.hat) add('hat', listed.hat, ck.hat, 'face', headR);
+  (listed.extras ?? []).forEach((id, k) => add('extra', id, ck.extras?.[k], 'face', headR));
+  if (listed.scarf) { const sc = a.attachments?.scarf, TB = new T.Box3().setFromObject(a.parts.torso), ts = TB.getSize(new T.Vector3());
+    add('scarf', listed.scarf, sc, 'bust', new T.Box3(new T.Vector3(TB.min.x - ts.x * .1, TB.min.y + ts.y * .3, TB.min.z - ts.z), new T.Vector3(TB.max.x + ts.x * .1, TB.max.y + ts.y * .25, TB.max.z + ts.z))); }
+  return {items: out, pass: out.every(x => x.pass), fails: out.filter(x => !x.pass).map(x => `${x.role} ${x.id}`)};
+}
+// CAST 3 wardrobe swatch: a garment flat on the template (parts/wardrobe.js layerImage, the pixels the cast wears) → PNG data URL
+async function swatch(L) { const W = await import('../../../parts/wardrobe.js'); return W.imageCanvas(W.layerImage(L)).toDataURL('image/png'); }
+window.__lfcast = {show, png, audit, colourStats, visibility, swatch, pack: FP ? {loaded: FP.loaded ?? 0, names: FP.names ?? [], missing: FP.missing ?? []} : null};

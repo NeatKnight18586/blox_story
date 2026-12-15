@@ -38,6 +38,9 @@ def gates(role, v, e, L):
         c = L.get('colour') or {}; lim = min(.02, .5 * HREF) if HREF else .02; g['red'] = {'pass': c.get('redShare', 1) <= lim, 'share': c.get('redShare'), 'max': round(lim, 4), 'heroShare': HREF}
     m = e.get('measured') or {}
     g['hero'] = {'pass': (m.get('topVsHeroDE') or 0) >= 15, 'topDE': m.get('topVsHeroDE')}
+    if L and L.get('rendered'):   # CAST 3 visibility gate: every listed hair / hat / extra / scarf drew pixels in its region (a loaded-but-invisible item = a hard FAIL naming the id)
+        V = L.get('visibility')
+        g['visible'] = {'pass': bool(V and V.get('pass')), 'fails': (V or {}).get('fails') if V else ['no visibility report'], 'items': [{k: x.get(k) for k in ('role', 'id', 'px', 'regionShare', 'tris', 'pass')} for x in (V or {}).get('items', [])]}
     if e.get('scarf') and L and L.get('rendered'): g['scarf'] = {'pass': (L.get('scarf') or {}).get('tier') == e['scarf'], 'want': e['scarf'], 'got': (L.get('scarf') or {}).get('tier')}   # CAST 2: the tier scarf is on
     return g
 HREF = ((RAW.get('hero') or {}).get('colour') or {}).get('redShare') or 0   # the calibration: the hero's own red (his beanie) on the same measure
@@ -54,7 +57,8 @@ for role in ORDER:
     for v, e in CAST['roles'][role]['variants'].items():
         if not e.get('scarfOption'): continue
         L = RAW['looks'].get(f'{role}_{v}_scarf') or {}; ok = bool(L.get('rendered')) and (L.get('scarf') or {}).get('tier') == e['scarfOption']
-        opts[f'{role}_{v}'] = {'tier': e['scarfOption'], 'pass': ok, 'fail': None if ok else (L.get('fail') or 'scarf not on'), 'redShare': (L.get('colour') or {}).get('redShare')}
+        V = L.get('visibility'); vis = bool(V and V.get('pass')) if L.get('rendered') else False
+        opts[f'{role}_{v}'] = {'tier': e['scarfOption'], 'pass': ok and vis, 'fail': None if ok and vis else (L.get('fail') or ('scarf not on' if not ok else 'INVISIBLE: ' + ', '.join((V or {}).get('fails') or ['no visibility report']))), 'redShare': (L.get('colour') or {}).get('redShare'), 'visibility': V}
         lines.append('%-10s %s + %s scarf  %s' % (role, v, e['scarfOption'], 'PASS' if ok else 'FAIL ' + str(opts[f'{role}_{v}']['fail'])[:200]))
 STRIP = RAW.get('scarfStrip') or {'kid': None, 'tiers': {}, 'fail': 'no scarf strip in the shard report'}
 strip_pass = bool(STRIP.get('kid')) and all((STRIP['tiers'].get(t) or {}).get('rendered') for t in ('ROOTS', 'MIST', 'RAIN', 'WHITE', 'GOLD'))
@@ -62,7 +66,7 @@ lines.append('scarf strip (kid %s): %s' % (STRIP.get('kid'), 'PASS' if strip_pas
 gaps = {r: [v for v in CAST['roles'][r]['variants'] if not looks[f'{r}_{v}']['gates'].get('asset_loaded', {}).get('pass')] for r in ORDER}
 for r, g in gaps.items():
     if g: lines.append('GAP %s: %d of %d looks rendered (missing %s)' % (r, len(CAST['roles'][r]['variants']) - len(g), len(CAST['roles'][r]['variants']), ', '.join(g)))
-D = CAST.get('distinct') or {}; lines.append('distinct (cast-wide): %s  %s' % ('PASS' if D.get('pass') else 'FAIL', json.dumps({k: D.get(k) for k in ('minTopDE', 'sameHair')})[:300]))
+D = CAST.get('distinct') or RAW.get('distinct') or {}; lines.append('distinct (cast-wide): %s  %s' % ('PASS' if D.get('pass') else 'FAIL', json.dumps({k: D.get(k) for k in ('minTopDE', 'sameHair')})[:300]))
 # hook regression
 APP = dict(x.split('=', 1) for x in A.approved.split(',')); hook = {}
 for k, ap_ in APP.items():
@@ -72,15 +76,24 @@ for k, ap_ in APP.items():
 NS = load(A.noscripts) if A.noscripts else None
 lines.append('no_scripts_imported: ' + ('PASS' if NS and NS.get('pass') else 'FAIL') + ' ' + json.dumps({k: (NS or {}).get(k) for k in ('files', 'hits')}))
 hero = RAW.get('hero') or {}; lines.append('hero reference: ' + ('FAIL ' + hero['error'] if hero.get('error') else 'built (hair + Red Bear Beanie, missing %s), red share %s' % ((hero.get('build', {}).get('head') or {}).get('missing'), (hero.get('colour') or {}).get('redShare'))))
+HV = hero.get('visibility'); hero_vis = bool(HV and HV.get('pass')) if 'visibility' in hero or A.stem == 'cast3' else True
+if 'visibility' in hero or A.stem == 'cast3': lines.append('hero visibility: %s %s' % ('PASS' if hero_vis else 'FAIL', json.dumps([(x.get('role'), x.get('id'), x.get('regionShare')) for x in (HV or {}).get('items', [])])))
+# CAST 3: every visibility result in one list (the report names each invisible id)
+for k, lk in looks.items():
+    for x in (lk['gates'].get('visible') or {}).get('items') or []:
+        lines.append('visible %-10s %-6s %-18s %s regionShare %s tris %s' % (k, x.get('role'), x.get('id'), 'OK' if x.get('pass') else 'INVISIBLE (FAIL)', x.get('regionShare'), x.get('tris')))
+SW_FILES = sorted(f for f in os.listdir(A.dir) if f.startswith('WARDROBE_') and f.endswith('.png')) if os.path.isdir(A.dir) else []
 
 # ---- the sheet ------------------------------------------------------------------------------------------------------------------------------------------------------------
 try: F = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 15); FS = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 11); FB = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 12)
 except Exception: F = FS = FB = ImageFont.load_default()
 LW, PW, PH, FW, CW, RH, TOP, SW, BH = 150, 250, 250, 120, 384, 286, 44, 210, 300   # CAST 2: SW = the 'a + ROOTS scarf' column; BH = the bottom band (scarf strip + hook)
-W = LW + 3 * CW + SW; H = TOP + max(1, len(ORDER)) * RH + BH; HW = 0
+WB = 190 if A.stem == 'cast3' else 0   # CAST 3: the wardrobe swatch band (each garment flat on the template)
+W = LW + 3 * CW + SW; H = TOP + max(1, len(ORDER)) * RH + BH + WB; HW = 0
 S = Image.new('RGB', (W, H), (22, 22, 26)); d = ImageDraw.Draw(S)
-d.text((10, 8), 'THE LAST FLOOR - CAST look-dev%s: per role 3 looks (a/b/c) = the HERO (left) beside the candidate + face close-up; right: look a + ROOTS scarf (Mom / Dad / 13-yo). Dot: green = all gates PASS, red = FAIL.' % (' 2' if A.stem == 'cast2' else ''), fill=(255, 255, 255), font=FB)
-d.text((10, 25), 'Free Roblox avatar items (ids + creators: cast/lastfloor.json, assets/LICENSES.md), engine/cast5.js strict build, Face Pack.  run %s' % A.run, fill=(190, 190, 190), font=FS)
+TAG = {'cast2': ' 2', 'cast3': ' 3'}.get(A.stem, '')
+d.text((10, 8), 'THE LAST FLOOR - CAST look-dev%s: per role 3 looks (a/b/c) = the HERO (left) beside the candidate + face close-up; right: look a + ROOTS scarf (Mom / Dad / 13-yo). Dot: green = all gates PASS, red = FAIL.' % TAG, fill=(255, 255, 255), font=FB)
+d.text((10, 25), ('CAST 3: clothes = OUR wardrobe kit (parts/wardrobe.js, no text / prints); hair + hats = pinned Creator Store / catalog ids (cast/lastfloor.json); visibility gate on every listed item. ' if A.stem == 'cast3' else 'Free Roblox avatar items (ids + creators: cast/lastfloor.json, assets/LICENSES.md), ') + 'engine/cast5.js strict build, Face Pack.  run %s' % A.run, fill=(190, 190, 190), font=FS)
 if not ORDER:   # no looks at all: say why, large (the picker never wrote cast/lastfloor.json, or it is empty)
     d.text((20, TOP + 20), 'CAST FAIL: no looks to show', fill=(255, 90, 90), font=F)
     for i, t in enumerate(['cast/lastfloor.json was not written (' + str(CAST.get('distinct', {}).get('why', 'no roles')) + ').', 'Shard report: ' + str(hero.get('error') or 'hero built'),
@@ -111,10 +124,11 @@ for ri, role in enumerate(ORDER):
         put(os.path.join(A.dir, k + '_pair.png'), x0, y0 + 4, PW, PH); put(os.path.join(A.dir, k + '_face.png'), x0 + PW + 6, y0 + 4, FW, FW)
         dot(x0 + 4, y0 + 8, lk['pass']); d.text((x0 + 20, y0 + 6), v, fill=(255, 255, 255), font=F)
         tx, ty = x0 + PW + 6, y0 + FW + 10; m = e.get('measured') or {}
-        info = ['top %s' % (m.get('top') or '-'), 'pants %s' % (m.get('pants') or '-'), 'hair %s' % ((e.get('hair') or {}).get('id') or ('bald' if e.get('bald') else '-')),
+        info = ([('%s + %s' % (e['wardrobe']['top']['g'], e['wardrobe']['bottom']['g']))] if e.get('wardrobe') else []) + ['top %s' % (m.get('top') or '-'), 'pants %s' % (m.get('pants') or '-'), 'hair %s' % ((e.get('hair') or {}).get('id') or ('bald' if e.get('bald') else '-')),
                 'hat %s' % ((e.get('hat') or {}).get('id') or '-')] + (['scarf %s' % e['scarf']] if e.get('scarf') else []) + ['dE hero %s' % m.get('topVsHeroDE'), 'red %s' % ((lk.get('colour') or {}).get('redShare'))]
         for t in info: d.text((tx, ty), str(t)[:20], fill=(210, 210, 210), font=FS); ty += 13
         for f_ in lk['fails'][:3]: d.text((tx, ty), ('FAIL ' + f_)[:20], fill=(255, 90, 90), font=FS); ty += 13
+        for x in ((lk['gates'].get('visible') or {}).get('fails') or [])[:2]: d.text((x0 + 6, y0 + PH - 16), ('INVISIBLE ' + str(x))[:44], fill=(255, 90, 90), font=FB)
         if e.get('missing'): d.text((x0 + 6, y0 + PH - 30), e['missing'][:44], fill=(255, 90, 90), font=FS)
 # bottom band: the scarf strip (5 tiers on one kid) + the HOOK regression (approved | now)
 by = TOP + max(1, len(ORDER)) * RH; d.rectangle([0, by, W, H], fill=(26, 26, 32))
@@ -127,10 +141,16 @@ hx = 10 + 5 * 152 + 20; d.text((hx, by + 4), 'HOOK regression (approved | now)',
 for i, (k, h) in enumerate(hook.items()):
     x = hx + i * (2 * tw + 22); dot(x, by + 24, h['pass']); d.text((x + 16, by + 22), '%s match %s %s' % (k, h['maxDiff'] if h['maxDiff'] is not None else 'n/a', 'PASS' if h['pass'] else 'FAIL'), fill=(255, 255, 255), font=FB)
     put(h['approved'], x, by + 42, tw, th); put(os.path.join(A.hookdir or A.dir, k + '.png'), x + tw + 4, by + 42, tw, th)
-d.text((10, H - 40), 'distinct: %s (min top dE %s)   no scripts imported: %s   hero red share (beanie): %s' % ('PASS' if D.get('pass') else 'FAIL', (D.get('minTopDE') or {}).get('topDE'), 'PASS' if NS and NS.get('pass') else 'FAIL',
+if WB:   # CAST 3: the wardrobe swatch strip (each garment flat on the classic template, demo colours; the cast's own outfits are in review/last-floor/wardrobe/)
+    wy = by + BH - 30; d.rectangle([0, wy, W, wy + WB], fill=(30, 30, 36)); d.text((10, wy + 4), 'WARDROBE KIT: each garment flat on the classic R6 shirt / pants template (parts/wardrobe.js; checker = transparent = skin / no cloth)', fill=(255, 220, 120), font=FB)
+    sw = (W - 20) // max(1, len(SW_FILES) or 11)
+    for i, f in enumerate(SW_FILES):
+        x = 10 + i * sw; put(os.path.join(A.dir, f), x, wy + 22, sw - 6, WB - 50); d.text((x + 4, wy + WB - 24), f[len('WARDROBE_'):-4], fill=(255, 255, 255), font=FB)
+    if not SW_FILES: d.text((20, wy + 60), 'NO SWATCHES (wardrobe-swatch.js did not run)', fill=(255, 90, 90), font=F)
+d.text((10, H - 40 - (0 if not WB else 0)), 'distinct: %s (min top dE %s)   no scripts imported: %s   hero red share (beanie): %s' % ('PASS' if D.get('pass') else 'FAIL', (D.get('minTopDE') or {}).get('topDE'), 'PASS' if NS and NS.get('pass') else 'FAIL',
        ((RAW.get('hero') or {}).get('colour') or {}).get('redShare')), fill=(60, 200, 90) if D.get('pass') and NS and NS.get('pass') else (255, 90, 90), font=FB)
 if max(S.size) > 1600: S.thumbnail((1600, 1600))
 S.save(os.path.join(A.out, A.sheet))
-OUT = {'run': A.run, 'looks': looks, 'scarfOptions': opts, 'scarfStrip': STRIP, 'gaps': gaps, 'distinct': D, 'hook': hook, 'hero': {k: hero.get(k) for k in ('error', 'build', 'colour')}, 'noscripts': NS, 'pass': all(x['pass'] for x in looks.values()) and bool(D.get('pass')) and all(h['pass'] for h in hook.values()) and bool(NS and NS.get('pass')) and all(o['pass'] for o in opts.values()) and strip_pass}
+OUT = {'run': A.run, 'looks': looks, 'scarfOptions': opts, 'scarfStrip': STRIP, 'gaps': gaps, 'distinct': D, 'hook': hook, 'hero': {k: hero.get(k) for k in ('error', 'build', 'colour')}, 'noscripts': NS, 'heroVisible': hero_vis, 'pass': hero_vis and all(x['pass'] for x in looks.values()) and bool(D.get('pass')) and all(h['pass'] for h in hook.values()) and bool(NS and NS.get('pass')) and all(o['pass'] for o in opts.values()) and strip_pass}
 json.dump(OUT, open(os.path.join(A.out, A.stem + '-sheet.json'), 'w'), indent=1); open(os.path.join(A.out, A.stem + '.txt'), 'w').write('\n'.join(lines) + '\n')
 print('\n'.join(lines)); print('sheet', S.size, 'ALL PASS' if OUT['pass'] else 'SOME FAIL')
