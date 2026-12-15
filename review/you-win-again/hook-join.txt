@@ -1,0 +1,37 @@
+== review/you-win-again/hook-tiles/r1.txt
+build {"errors":[],"materials":{"stone":"white_sandstone_blocks_02","marble":"marble_01","earth":"dry_ground_01","ground":"G2 grass_ground","wood":"wood_table_worn"},"env":{"key":"H1","id":"lonely_road_afternoon_puresky","name":"Lonely Road Afternoon (Pure Sky)","file":"lonely_road_afternoon_puresky_1k.hdr","w":1024,"h":512,"sunU":0.6,"sunEl":32,"exposure":1.12,"hdriSunEl":9,"sunColor":"#ffd9b4"},"previs":{"statues":[{"i":1,"beanie":false},{"i":2,"beanie":false},{"i":3,"beanie":false},{"i":4,"beanie":false},{"i":5,"beanie":false},{"i":6,"beanie":true},{"i":7,"beanie":false},{"i":8,"beanie":false},{"i":9,"beanie":false},{"i":10,"beanie":false}],"axe":{"hidden":38,"of":232}},"axe":{"hidden":38,"of":232},"store":[],"medusa":{"size":[8.38,12.5,4.39]},"tris":3451781,"sec":57}
+1a GATE FAIL {"fails":["visibility: covered 0.6314, unoccluded {\"medusa\":1.001,\"kidpair\":1}, clearance null, need [\"crowd\"]"],"covered":0.6314,"clear":null,"heights":{"medusa":0.874,"heroKid":0.312},"sun":109,"slide":0,"sec":6}
+1b GATE FAIL {"fails":["visibility: covered 0.4677, unoccluded {\"medusa\":1,\"kidpair\":0.729}, clearance null, need [\"crowd\"]"],"covered":0.4677,"clear":null,"heights":{"medusa":0.741,"heroKid":0.212},"sun":173,"slide":0,"sec":3}
+1c GATE FAIL {"fails":["visibility: covered 0.7583, unoccluded {\"medusa\":0.998,\"kidpair\":1,\"zeus\":0.827}, clearance null, need [\"crowd\"]"],"covered":0.7583,"clear":null,"heights":{"medusa":0.198,"heroKid":0.067,"zeus":0.092},"sun":115,"slide":0,"sec":3}
+== review/you-win-again/hook-tiles/r1012.txt
+build {"errors":[],"materials":{"stone":"white_sandstone_blocks_02","marble":"marble_01","earth":"dry_ground_01","ground":"G2 grass_ground","wood":"wood_table_worn"},"env":{"key":"H1","id":"lonely_road_afternoon_puresky","name":"Lonely Road Afternoon (Pure Sky)","file":"lonely_road_afternoon_puresky_1k.hdr","w":1024,"h":512,"sunU":0.6,"sunEl":32,"exposure":1.12,"hdriSunEl":9,"sunColor":"#ffd9b4"},"previs":{"statues":[{"i":1,"beanie":false},{"i":2,"beanie":false},{"i":3,"beanie":false},{"i":4,"beanie":false},{"i":5,"beanie":false},{"i":6,"beanie":true},{"i":7,"beanie":false},{"i":8,"beanie":false},{"i":9,"beanie":false},{"i":10,"beanie":false}],"axe":{"hidden":38,"of":232}},"axe":{"hidden":38,"of":232},"store":[],"medusa":{"size":[8.38,12.5,4.39]},"tris":3451781,"sec":49}
+10a GATE PASS {"fails":[],"covered":0.4078,"clear":7.69,"heights":{"hero":0.694},"sun":127,"slide":0,"sec":3}
+11a GATE PASS {"fails":[],"covered":0.3052,"clear":37.81,"heights":{"hero":0.402,"folk0":0.402,"folk1":0.386},"sun":121,"slide":0,"sec":2}
+12a GATE PASS {"fails":[],"covered":0.1593,"clear":null,"heights":{},"sun":101,"slide":0,"sec":1}
+== review/you-win-again/hook-tiles/r234.txt
+build {"errors":[],"materials":{"stone":"white_sandstone_blocks_02","marble":"marble_01","earth":"dry_ground_01","ground":"G2 grass_ground","wood":"wood_table_worn"},"env":{"key":"H1","id":"lonely_road_afternoon_puresky","name":"Lonely Road Afternoon (Pure Sky)","file":"lonely_road_afternoon_puresky_1k.hdr","w":1024,"h":512,"sunU":0.6,"sunEl":32,"exposure":1.12,"hdriSunEl":9,"sunColor":"#ffd9b4"},"previs":{"statues":[{"i":1,"beanie":false},{"i":2,"beanie":false},{"i":3,"beanie":false},{"i":4,"beanie":false},{"i":5,"beanie":false},{"i":6,"beanie":true},{"i":7,"beanie":false},{"i":8,"beanie":false},{"i":9,"beanie":false},{"i":10,"beanie":false}],"axe":{"hidden":38,"of":232}},"axe":{"hidden":38,"of":232},"store":[],"medusa":{"size":[8.38,12.5,4.39]},"tris":3451781,"sec":76}
+2a GATE PASS {"fails":[],"covered":0.6937,"clear":5.22,"heights":{},"sun":101,"slide":0,"sec":7}
+3a GATE PASS {"fails":[],"covered":0.7146,"clear":14.6,"heights":{},"sun":105,"slide":0,"sec":3}
+4a GATE PASS {"fails":[],"covered":0.4151,"clear":19.14,"heights":{},"sun":103,"slide":0,"sec":4}
+== review/you-win-again/hook-tiles/r567.txt
+build {"errors":[],"materials":{"stone":"white_sandstone_blocks_02","marble":"marble_01","earth":"dry_ground_01","ground":"G2 grass_ground","wood":"wood_table_worn"},"env":{"key":"H1","id":"lonely_road_afternoon_puresky","name":"Lonely Road Afternoon (Pure Sky)","file":"lonely_road_afternoon_puresky_1k.hdr","w":1024,"h":512,"sunU":0.6,"sunEl":32,"exposure":1.12,"hdriSunEl":9,"sunColor":"#ffd9b4"},"previs":{"statues":[{"i":1,"beanie":false},{"i":2,"beanie":false},{"i":3,"beanie":false},{"i":4,"beanie":false},{"i":5,"beanie":false},{"i":6,"beanie":true},{"i":7,"beanie":false},{"i":8,"beanie":false},{"i":9,"beanie":false},{"i":10,"beanie":false}],"axe":{"hidden":38,"of":232}},"axe":{"hidden":38,"of":232},"store":[],"medusa":{"size":[8.38,12.5,4.39]},"tris":3451781,"sec":52}
+5a GATE PASS {"fails":[],"covered":0.1728,"clear":14.25,"heights":{},"sun":165,"slide":0,"sec":2}
+6a GATE PASS {"fails":[],"covered":0.2947,"clear":7.99,"heights":{},"sun":99,"slide":0,"sec":2}
+7a GATE FAIL {"fails":["deoccluder: no slide along the view ray clears every subject with 2 studs (tried 56)"],"covered":0.37,"clear":16.72,"heights":{"folk0":0.372,"folk1":0.35,"folk2":0.289,"folk3":0.28},"sun":107,"slide":0,"sec":3}
+== review/you-win-again/hook-tiles/r89.txt
+build {"errors":[],"materials":{"stone":"white_sandstone_blocks_02","marble":"marble_01","earth":"dry_ground_01","ground":"G2 grass_ground","wood":"wood_table_worn"},"env":{"key":"H1","id":"lonely_road_afternoon_puresky","name":"Lonely Road Afternoon (Pure Sky)","file":"lonely_road_afternoon_puresky_1k.hdr","w":1024,"h":512,"sunU":0.6,"sunEl":32,"exposure":1.12,"hdriSunEl":9,"sunColor":"#ffd9b4"},"previs":{"statues":[{"i":1,"beanie":false},{"i":2,"beanie":false},{"i":3,"beanie":false},{"i":4,"beanie":false},{"i":5,"beanie":false},{"i":6,"beanie":true},{"i":7,"beanie":false},{"i":8,"beanie":false},{"i":9,"beanie":false},{"i":10,"beanie":false}],"axe":{"hidden":38,"of":232}},"axe":{"hidden":38,"of":232},"store":[],"medusa":{"size":[8.38,12.5,4.39]},"tris":3451781,"sec":53}
+8a GATE FAIL {"fails":["visibility: covered 0.3269, unoccluded {\"zeus\":0.671,\"jar\":1}, clearance null, need []"],"covered":0.3269,"clear":null,"heights":{"zeus":0.515},"sun":99,"slide":0,"sec":3}
+9a GATE FAIL {"fails":["visibility: covered 0.65, unoccluded {\"zeus\":1}, clearance 1.76, need []"],"covered":0.65,"clear":1.76,"heights":{},"sun":103,"slide":0,"sec":2}
+sheet (1368, 1593) phone (1190, 693) tiles 14 with a frame 14 pass 8
+sequenceRules FAIL
+ - rows 2-3: two consecutive CU shots
+ - rows 4-5: two consecutive ECU shots
+ - rows 10-11: two consecutive M shots
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 142.75029

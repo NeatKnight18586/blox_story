@@ -1,0 +1,70 @@
+{
+ "picks": [
+  {
+   "row": 1,
+   "shot": "DRONE_WIDE",
+   "size": "DRONE_WIDE"
+  },
+  {
+   "row": 2,
+   "shot": "CLOSE",
+   "size": "CLOSE"
+  },
+  {
+   "row": 3,
+   "shot": "CLOSE",
+   "size": "CLOSE"
+  },
+  {
+   "row": 4,
+   "shot": "DETAIL",
+   "size": "DETAIL"
+  },
+  {
+   "row": 5,
+   "shot": "DETAIL",
+   "size": "DETAIL"
+  },
+  {
+   "row": 6,
+   "shot": "GROUP",
+   "size": "GROUP"
+  },
+  {
+   "row": 7,
+   "shot": "DRONE_WIDE",
+   "size": "DRONE_WIDE"
+  },
+  {
+   "row": 8,
+   "shot": "GROUP",
+   "size": "GROUP"
+  },
+  {
+   "row": 9,
+   "shot": "CLOSE",
+   "size": "CLOSE"
+  },
+  {
+   "row": 10,
+   "shot": "GROUP",
+   "size": "GROUP"
+  },
+  {
+   "row": 11,
+   "shot": "GROUP",
+   "size": "GROUP"
+  },
+  {
+   "row": 12,
+   "shot": "DRONE_WIDE",
+   "size": "DRONE_WIDE"
+  }
+ ],
+ "pass": false,
+ "fails": [
+  "rows 2-3: two consecutive CU shots",
+  "rows 4-5: two consecutive ECU shots",
+  "rows 10-11: two consecutive M shots"
+ ]
+}
