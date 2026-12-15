@@ -1,6 +1,284 @@
 {
  "_doc": "GOLDEN SHOTS (owner 2026-12-10, LESSONS 20): when the owner approves a deck-set frame, scripts/v2/golden-shot-save.js stores its SPEC (setup, yaw, aspect), the ACTOR INPUTS (eye points, head heights, feet, facing), the solved CAMERA and a 270x480 THUMBNAIL (tests/v2/golden-shots/<id>.png) + its 256-bit dHash here. tests/v2/golden-shots.test.js recomputes the camera from spec + inputs with the current code (engine/shotkit.js setupCamera) and fails when it moves, and checks the stored thumbnail against its hash; scripts/v2/golden-shots-check.js compares fresh farm renders with the stored hashes. Nothing is approved yet: the list is empty on purpose (no frame is added before the owner says so).",
  "version": 1,
- "tol": {"cam": 0.001, "fov": 0.001, "hamming": 24},
- "shots": []
+ "tol": {
+  "cam": 0.001,
+  "fov": 0.001,
+  "hamming": 24
+ },
+ "shots": [
+  {
+   "id": "DS-Ad",
+   "note": "owner approved 2026-12-14 (dressed)",
+   "spec": {
+    "setup": "ONE",
+    "yaw": -10,
+    "light": "dusk",
+    "aspect": 0.5625,
+    "params": {
+     "head": 0.12,
+     "eyeTop": 0.48,
+     "x": 0.5,
+     "el": -6
+    },
+    "turn": 0,
+    "subjects": [
+     "HERO"
+    ]
+   },
+   "inputs": [
+    {
+     "id": "HERO",
+     "eyes": [
+      -249.6806,
+      21.6116,
+      -51.2259
+     ],
+     "headH": 1.1633,
+     "feetY": 17.1037,
+     "facing": [
+      -0.160764,
+      0.986987
+     ]
+    }
+   ],
+   "camera": {
+    "position": [
+     -253.09,
+     20.525,
+     -41.464
+    ],
+    "target": [
+     -249.675,
+     21.419,
+     -51.243
+    ],
+    "fov": 50
+   },
+   "thumb": "tests/v2/golden-shots/DS-Ad.png",
+   "hash": "640b671b206b283b20713a71281788c3064f126f1b2711b761b120734277e37b"
+  },
+  {
+   "id": "DS-A2d",
+   "note": "owner approved 2026-12-14 (dressed)",
+   "spec": {
+    "setup": "ONE",
+    "yaw": 12,
+    "light": "dusk",
+    "aspect": 0.5625,
+    "params": {
+     "head": 0.12,
+     "eyeTop": 0.46,
+     "x": 0.46,
+     "el": -9
+    },
+    "turn": 0,
+    "subjects": [
+     "HERO"
+    ]
+   },
+   "inputs": [
+    {
+     "id": "HERO",
+     "eyes": [
+      -249.6806,
+      21.6116,
+      -51.2259
+     ],
+     "headH": 1.1633,
+     "feetY": 17.1037,
+     "facing": [
+      -0.160764,
+      0.986987
+     ]
+    }
+   ],
+   "camera": {
+    "position": [
+     -249.188,
+     19.984,
+     -40.961
+    ],
+    "target": [
+     -249.464,
+     21.228,
+     -51.288
+    ],
+    "fov": 50
+   },
+   "thumb": "tests/v2/golden-shots/DS-A2d.png",
+   "hash": "2309c3194719870d058dc368e1e4e1e012471047106700670a6d1a06c2b0fc5a"
+  },
+  {
+   "id": "DS-B",
+   "note": "owner approved 2026-12-14 (dressed)",
+   "spec": {
+    "setup": "TWO",
+    "yaw": 8,
+    "light": "dusk",
+    "aspect": 0.5625,
+    "params": {
+     "eyeTop": 0.4,
+     "xs": [
+      0.3,
+      0.7
+     ],
+     "el": -6
+    },
+    "turn": 30,
+    "subjects": [
+     "HERO",
+     "SISTER"
+    ]
+   },
+   "inputs": [
+    {
+     "id": "HERO",
+     "eyes": [
+      -251.1234,
+      21.6212,
+      -51.5099
+     ],
+     "headH": 1.163,
+     "feetY": 17.1146,
+     "facing": [
+      0.354258,
+      0.935148
+     ]
+    },
+    {
+     "id": "SISTER",
+     "eyes": [
+      -248.144,
+      21.0035,
+      -51.374
+     ],
+     "headH": 1.0095,
+     "feetY": 17.0918,
+     "facing": [
+      -0.63271,
+      0.774365
+     ]
+    }
+   ],
+   "camera": {
+    "position": [
+     -249.943,
+     19.823,
+     -37.277
+    ],
+    "target": [
+     -249.627,
+     20.292,
+     -51.512
+    ],
+    "fov": 50
+   },
+   "thumb": "tests/v2/golden-shots/DS-B.png",
+   "hash": "86340e340e140b340d3047c347cf5fdf47da1eda8f9e8f8e8fd707970fcf7d87"
+  },
+  {
+   "id": "DS-C",
+   "note": "owner approved 2026-12-14 (dressed)",
+   "spec": {
+    "setup": "ONE",
+    "yaw": -12,
+    "light": "dusk",
+    "aspect": 0.5625,
+    "params": {
+     "head": 0.17,
+     "eyeTop": 0.5,
+     "x": 0.5,
+     "el": -5
+    },
+    "turn": 10,
+    "subjects": [
+     "HERO"
+    ]
+   },
+   "inputs": [
+    {
+     "id": "HERO",
+     "eyes": [
+      -249.6179,
+      21.6112,
+      -51.2213
+     ],
+     "headH": 1.1632,
+     "feetY": 17.1037,
+     "facing": [
+      0.013063,
+      0.999913
+     ]
+    }
+   ],
+   "camera": {
+    "position": [
+     -252.267,
+     20.972,
+     -44.409
+    ],
+    "target": [
+     -249.618,
+     21.611,
+     -51.221
+    ],
+    "fov": 50
+   },
+   "thumb": "tests/v2/golden-shots/DS-C.png",
+   "hash": "c813cc3350575473d6e3b672594b316901739e57913791b3d99bc8ffcfd88458"
+  },
+  {
+   "id": "DS-E2",
+   "note": "owner approved 2026-12-14 (dressed)",
+   "spec": {
+    "setup": "SCALE",
+    "yaw": 20,
+    "light": "dusk",
+    "aspect": 0.5625,
+    "params": {
+     "head": 0.18,
+     "eyeTop": 0.78,
+     "x": 0.3,
+     "fov": 55,
+     "el": -8
+    },
+    "turn": -15,
+    "subjects": [
+     "HERO"
+    ]
+   },
+   "inputs": [
+    {
+     "id": "HERO",
+     "eyes": [
+      -249.7707,
+      21.6122,
+      -51.2531
+     ],
+     "headH": 1.1635,
+     "feetY": 17.1037,
+     "facing": [
+      -0.410732,
+      0.911743
+     ]
+    }
+   ],
+   "camera": {
+    "position": [
+     -248.569,
+     20.706,
+     -44.922
+    ],
+    "target": [
+     -249.01,
+     23.385,
+     -50.836
+    ],
+    "fov": 55
+   },
+   "thumb": "tests/v2/golden-shots/DS-E2.png",
+   "hash": "06012300070023833f8d692fb1af51bc53ab40ca89e187e18fe101c761070107"
+  }
+ ]
 }
