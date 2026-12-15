@@ -1,5 +1,6 @@
 # YOU WIN AGAIN — PICTURE LOCK v1 (chat-owned; Claude Code never edits narration). Script approved by Mark 2026-12-10 (script.txt, 73 lines, 396 words, ~2:00 at 1.20x).
 
+v1.1 (2026-12-16, after HOOK previs 1): rows 1, 3, 4, 5, 6, 11 restaged so no two shots of the same size are adjacent.
 Shots = NEXT.md shot menu: DW drone wide · GR group (2–4, waist up) · CU close-up · DT detail · TD top-down. Group framing on every row (list = subjects). Slow moves + cuts, never two of the same size in a row.
 Locations: TH theatre (have: parts/locations/theatre.js) · AG agora street (BUILD: temple backdrop G353/G346, stoa with benches = outdoor school, chariot-bus stop, market stalls) · HO house (BUILD: one Greek home: dining table, bedroom with bed + bronze hand mirror).
 Cast: HERO (red-bear-beanie) · HERO-KID (same, 0.7 scale, flashback only) · MAE (M-A sky blue) · MAE-KID (0.7, flashback) · MOM (Mom-A) · ZEUS · MEDUSA (MED2 2.5x on stage; 1x nowhere) · PET (G292, blinks: open/closed eye decals) · MINO (Minotaur, axe off) · TEACHER (a T1–T6 remix) · CROWD (T1–T6).
@@ -7,17 +8,17 @@ FAIR-PLAY RULE (every row): no grown-up or townsperson ever looks at, answers or
 
 | # | VO (sync word in CAPS) | MUST SEE | Shot | Loc | Subjects |
 |---|---|---|---|---|---|
-| 1 | lose to MEDUSA… forgets you | FRAME 0 = FLASHBACK BLINK DAY, already happening: packed theatre, MEDUSA 2.5x on stage staring down HERO-KID (beanie readable), ZEUS with jar at side, statue row behind; push-in starts on "Medusa" | DW | TH | MEDUSA, HERO-KID, ZEUS, CROWD |
+| 1 | lose to MEDUSA… forgets you | FRAME 0 = FLASHBACK BLINK DAY, already happening. PROFILE stare-off: camera perpendicular to the stare line at stage height; MEDUSA fills the left side top to bottom (unblinking wide stare face), HERO-KID bottom-right facing her (beanie readable, ≥ 1/6 frame height), the packed tiers curving up behind them; ZEUS + jar small but whole at the stage edge (never cropped). Slow push-in from "Medusa" | DW | TH | MEDUSA, HERO-KID, ZEUS, CROWD |
 | 2 | BLINKED out | HERO-KID blinks (eye-closed face, 1 frame hold) → hard cut | CU | TH | HERO-KID |
-| 3 | never BLINKS | Medusa's open eyes, unblinking, snakes curl (only her hair moves) | CU | TH | MEDUSA |
-| 4 | EYELIDS | Snake heads in her hair, lidless eyes (macro) | DT | TH | MEDUSA hair |
-| 5 | gives them all BACK | The statue row behind her (10 marble kids on plinths); slow drift along it; slot 6 beanie statue in frame (clue 1) | DT | TH | statues |
-| 6 | NOBODY ever has | Empty stage at dusk, jar on its stand | GR | TH | jar |
+| 3 | never BLINKS | LOW ANGLE from the kid's eye height up at MEDUSA (waist up), her open unblinking eyes, snakes curling; the kid's beanie edge in the lower corner for scale | GROUP | TH | MEDUSA |
+| 4 | EYELIDS | MACRO: 2–3 snake heads from her hair fill the frame, lidless eyes staring at the lens | DT | TH | MEDUSA hair |
+| 5 | gives them all BACK | WIDE on the statue row behind the stage: 10 marble kids on plinths in natural kid poses (never T-pose), slow drift; the beanie statue in frame (clue 1) | DW | TH | statues |
+| 6 | NOBODY ever has | Empty stage, the jar on its stand, long late-afternoon shadows | GR | TH | jar |
 | 7 | BLINK DAY | Agora: Blink Day banner going up between columns, townsfolk busy | DW | AG | CROWD, banner |
 | 8 | the JAR | ZEUS shakes the name jar on the temple steps | GR | AG | ZEUS |
 | 9 | NOBODY loses | ZEUS beams, arms wide, crowd cheers | CU | AG | ZEUS |
 | 10 | best STARER | HERO (present day, adult-sized) strikes a stare pose in the street — hero on screen (by ~0:13; frame 0 already holds HERO-KID) | GR | AG | HERO |
-| 11 | DARES look | Townsfolk walk past him, eyes elsewhere; he smirks, sure they're scared (clue 2) | GR | AG | HERO, CROWD |
+| 11 | DARES look | CLOSE on HERO's smug smirk; townsfolk walk past behind him mid-stride, eyes elsewhere (clue 2) | CU | AG | HERO, CROWD |
 | 12 | never finds the STAGE | MINO stands lost at a wrong street corner, scratching his head, theatre sign pointing the other way | DW | AG | MINO |
 | 13 | skips my NAME | Stoa school: TEACHER reading a scroll; HERO's hand up, ignored (clue 3) | GR | AG | TEACHER, HERO, kids |
 | 14 | EVERYONE'S here | TEACHER rolls up the scroll, smiling; HERO's seat looks empty to the class | CU | AG | TEACHER |
