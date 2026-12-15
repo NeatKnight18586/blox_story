@@ -9,507 +9,404 @@
  "look": "day",
  "cues": "stories/sea-rope/cues.json",
  "end": 113.838,
- "note": "Written by scripts/v2/brief2spec.js from stories/sea-rope/BRIEF.md (0 shots). Edit the Brief, not this file.",
+ "note": "Written by scripts/v2/brief2spec.js (REEL mode) from stories/sea-rope/BRIEF.md (45 shots). Edit the Brief, not this file.",
  "brief": {
   "title": "The Sea Takes One Rope",
   "ruleLine": "Every night, the sea takes one rope.",
-  "palette": "muted sea + dusk / night / morning light; the lanterns and the hero's red top carry the colour",
+  "palette": "muted sea + dusk / night light; lanterns and the hero's red beanie carry the colour",
   "colourScript": "dusk hook, night ritual, midnight crisis, lantern bloom",
-  "setting": "the open sea, a spiral fleet (parts/ocean.js + engine/fixtures/fleet, Poly Haven CC0 hulls, R6 crew)",
-  "props": [],
-  "payoff": {}
+  "setting": "the open sea, a spiral fleet; the deck set (stories/sea-rope/sets.json DECKSET) with the golden cameras"
  },
  "cast": {},
  "emphasis6": [
   {
    "word": "rope",
    "t": 1.76,
-   "shot": "F1"
+   "shot": "S01"
   },
   {
    "word": "gone",
    "t": 3.76,
-   "shot": "F1"
+   "shot": "S02"
   },
   {
    "word": "rope",
    "t": 6,
-   "shot": "F1"
+   "shot": "S03"
   },
   {
    "word": "spiral",
    "t": 8.84,
-   "shot": "F1"
+   "shot": "S04"
   },
   {
    "word": "nets",
    "t": 10.32,
-   "shot": "F2"
+   "shot": "S05"
   },
   {
    "word": "tight",
    "t": 11.88,
-   "shot": "F2"
+   "shot": "S05"
   },
   {
    "word": "together",
    "t": 14.32,
-   "shot": "F2"
+   "shot": "S06"
   },
   {
    "word": "line",
    "t": 16.56,
-   "shot": "F2"
+   "shot": "S07"
   },
   {
    "word": "class",
    "t": 17.96,
-   "shot": "F2"
+   "shot": "S08"
   },
   {
    "word": "blindfolded",
    "t": 20.08,
-   "shot": "F2"
+   "shot": "S08"
   },
   {
    "word": "worst",
    "t": 21.44,
-   "shot": "F3a"
+   "shot": "S09"
   },
   {
    "word": "slips",
    "t": 23.68,
-   "shot": "F3a"
+   "shot": "S09"
   },
   {
    "word": "best",
    "t": 25.24,
-   "shot": "F3b"
+   "shot": "S10"
   },
   {
    "word": "Minnow",
    "t": 26.32,
-   "shot": "F3b"
+   "shot": "S10"
   },
   {
    "word": "twice",
    "t": 28.32,
-   "shot": "F4"
+   "shot": "S11"
   },
   {
    "word": "here",
    "t": 29.12,
-   "shot": "F4"
+   "shot": "S12"
   },
   {
    "word": "twice",
    "t": 30.156,
-   "shot": "F4"
+   "shot": "S12"
   },
   {
    "word": "tied",
    "t": 31.036,
-   "shot": "F4"
+   "shot": "S12"
   },
   {
    "word": "wish",
    "t": 32.356,
-   "shot": "F5"
+   "shot": "S13"
   },
   {
    "word": "fog",
    "t": 33.876,
-   "shot": "F5"
+   "shot": "S14"
   },
   {
    "word": "knot",
    "t": 36.356,
-   "shot": "F6"
+   "shot": "S15"
   },
   {
    "word": "safe",
    "t": 37.216,
-   "shot": "F6"
+   "shot": "S15"
   },
   {
    "word": "side",
    "t": 39.436,
-   "shot": "F6"
+   "shot": "S16"
   },
   {
    "word": "loose",
    "t": 41.756,
-   "shot": "F7"
+   "shot": "S17"
   },
   {
    "word": "gone",
    "t": 42.796,
-   "shot": "F7"
+   "shot": "S18"
   },
   {
    "word": "sailed",
    "t": 43.716,
-   "shot": "F7"
+   "shot": "S18"
   },
   {
    "word": "blinks",
    "t": 45.916,
-   "shot": "F8"
+   "shot": "S19"
   },
   {
    "word": "counts",
    "t": 47.396,
-   "shot": "F8"
+   "shot": "S19"
   },
   {
    "word": "do",
    "t": 48.236,
-   "shot": "F8"
+   "shot": "S20"
   },
   {
    "word": "ship",
    "t": 49.436,
-   "shot": "F8"
+   "shot": "S21"
   },
   {
    "word": "open",
    "t": 51.916,
-   "shot": "F9a"
+   "shot": "S22"
   },
   {
    "word": "tighter",
    "t": 53.236,
-   "shot": "F9a"
+   "shot": "S22"
   },
   {
    "word": "nobody",
    "t": 55.076,
-   "shot": "F9b"
+   "shot": "S23"
   },
   {
    "word": "side",
    "t": 56.476,
-   "shot": "F9b"
+   "shot": "S23"
   },
   {
    "word": "eye",
    "t": 57.231,
-   "shot": "F10"
+   "shot": "S24"
   },
   {
    "word": "town",
    "t": 59.315,
-   "shot": "F10"
+   "shot": "S25"
   },
   {
    "word": "rope",
    "t": 61.355,
-   "shot": "F10"
+   "shot": "S26"
   },
   {
    "word": "pulling",
    "t": 62.075,
-   "shot": "F10"
+   "shot": "S26"
   },
   {
    "word": "untying",
    "t": 62.835,
-   "shot": "F10"
+   "shot": "S26"
   },
   {
    "word": "turning",
    "t": 64.835,
-   "shot": "F11"
+   "shot": "S27"
   },
   {
    "word": "sink",
    "t": 67.315,
-   "shot": "F11"
+   "shot": "S27"
   },
   {
    "word": "opens",
    "t": 68.435,
-   "shot": "F11"
+   "shot": "S28"
   },
   {
    "word": "rope",
    "t": 70.715,
-   "shot": "F11"
+   "shot": "S28"
+  },
+  {
+   "word": "rope",
+   "t": 70.715,
+   "shot": "S28"
   },
   {
    "word": "Tighter",
    "t": 71.753,
-   "shot": "F12a"
+   "shot": "S29"
   },
   {
    "word": "tugs",
    "t": 73.715,
-   "shot": "F12b"
+   "shot": "S30"
   },
   {
    "word": "open",
    "t": 75.235,
-   "shot": "F12b"
+   "shot": "S30"
   },
   {
    "word": "best",
    "t": 76.275,
-   "shot": "F12c"
+   "shot": "S31"
   },
   {
    "word": "middle",
    "t": 78.395,
-   "shot": "F12d"
+   "shot": "S32"
   },
   {
    "word": "stars",
    "t": 79.235,
-   "shot": "F13"
+   "shot": "S33"
   },
   {
    "word": "Forty-one",
    "t": 80.553,
-   "shot": "F13"
+   "shot": "S34"
   },
   {
    "word": "lit",
    "t": 82.555,
-   "shot": "F13"
+   "shot": "S34"
   },
   {
    "word": "ship",
    "t": 83.835,
-   "shot": "F13"
+   "shot": "S35"
   },
   {
    "word": "rope",
    "t": 85.275,
-   "shot": "F13"
+   "shot": "S35"
   },
   {
    "word": "cut",
    "t": 85.868,
-   "shot": "F14a"
+   "shot": "S36"
   },
   {
    "word": "mine",
    "t": 87.195,
-   "shot": "F14a"
+   "shot": "S36"
   },
   {
    "word": "worst",
    "t": 88.174,
-   "shot": "F14a"
+   "shot": "S36"
   },
   {
    "word": "Pull",
    "t": 89.917,
-   "shot": "F14b"
+   "shot": "S37"
   },
   {
    "word": "pulls",
    "t": 90.686,
-   "shot": "F14c"
+   "shot": "S37"
   },
   {
    "word": "slips",
    "t": 91.366,
-   "shot": "F14d"
+   "shot": "S37"
   },
   {
    "word": "fog",
    "t": 94.446,
-   "shot": "F14d"
+   "shot": "S38"
   },
   {
    "word": "tugs",
    "t": 95.126,
-   "shot": "F14d"
+   "shot": "S39"
   },
   {
    "word": "slack",
    "t": 96.446,
-   "shot": "F14d"
+   "shot": "S39"
   },
   {
    "word": "rope",
    "t": 99.046,
-   "shot": "F15"
+   "shot": "S40"
   },
   {
    "word": "Pull",
    "t": 99.512,
-   "shot": "F15"
+   "shot": "S41"
   },
   {
    "word": "go",
    "t": 101.126,
-   "shot": "F15"
+   "shot": "S41"
   },
   {
    "word": "Except",
    "t": 101.63,
-   "shot": "F15"
+   "shot": "S42"
   },
   {
    "word": "good",
    "t": 103.846,
-   "shot": "F15"
+   "shot": "S42"
   },
   {
    "word": "bad",
    "t": 105.006,
-   "shot": "F15"
+   "shot": "S42"
   },
   {
    "word": "flower",
    "t": 106.966,
-   "shot": "F16"
+   "shot": "S43"
   },
   {
    "word": "closes",
    "t": 108.246,
-   "shot": "F16"
+   "shot": "S44"
   },
   {
    "word": "rope",
    "t": 110.886,
-   "shot": "F16"
+   "shot": "S45"
   },
   {
    "word": "them",
    "t": 112.766,
-   "shot": "F16"
+   "shot": "S45"
   }
  ],
  "effects": [],
  "shots": [
   {
-   "id": "F1",
+   "id": "S01",
    "at": 0,
-   "move": "push",
-   "duration": 9.563,
+   "move": "static-drift",
+   "duration": 2.501,
    "size": "wide",
-   "lockSize": "wide",
    "sea": true,
-   "rowCuts": [
-    1.76,
-    3.76,
-    6,
-    8.84
-   ],
-   "arrivals": [
-    1.66,
-    3.66,
-    5.9,
-    8.74
-   ],
-   "camEvents": [
-    0.88,
-    1.76,
-    2.66,
-    3.76,
-    4.66,
-    5.56,
-    6,
-    6.9,
-    7.8,
-    8.84
-   ],
    "mood": "awe",
    "see": [
-    "tentacle lifts one taut ROPE",
-    "slack rope, ship drifts, GONE",
-    "hero, rope to sister's ship, ROPE",
-    "the SPIRAL fleet"
+    "Every night, the sea takes one rope."
    ],
-   "vo": "Every night, the sea takes one rope. Whoever's on the other end is gone. Tonight, it's my little sister's rope. Our whole town is ships, roped together in a spiral.",
+   "vo": "Every night, the sea takes one rope.",
    "cue": [
     0,
-    9.15
+    1.95
    ],
    "rows": [
-    1,
-    2,
-    3,
-    4
+    1
    ],
-   "why": "F1: tentacle lifts one taut ROPE → slack rope, ship drifts, GONE → hero, rope to sister's ship, ROPE → the SPIRAL fleet",
-   "from": {
-    "position": [
-     0,
-     70,
-     20
-    ],
-    "target": [
-     0,
-     0,
-     -300
-    ],
-    "fov": 60
-   },
-   "openHit": true
-  },
-  {
-   "id": "F2",
-   "at": 9.563,
-   "move": "push",
-   "duration": 11.472,
-   "size": "close",
-   "lockSize": "close",
-   "sea": true,
-   "rowCuts": [
-    0.757,
-    2.317,
-    4.757,
-    6.997,
-    8.397,
-    10.517
-   ],
-   "arrivals": [
-    0.657,
-    2.217,
-    4.657,
-    6.897,
-    8.297,
-    10.417
-   ],
-   "camEvents": [
-    0.757,
-    1.537,
-    2.317,
-    3.217,
-    4.117,
-    4.757,
-    5.877,
-    6.997,
-    8.397,
-    9.457,
-    10.517
-   ],
-   "mood": "fun",
-   "see": [
-    "baby in a NETS hammock",
-    "toddler tugs, TIGHT",
-    "ships tied TOGETHER",
-    "soup pot on the LINE",
-    "knot CLASS",
-    "BLINDFOLDED kids"
-   ],
-   "vo": "Babies sleep in nets. Their first word is \"tight.\" A wedding is two families tying their ships together. Dinner comes ship to ship on the washing line. School is knot class. Every kid ties perfect knots blindfolded.",
-   "cue": [
-    9.56,
-    20.69
-   ],
-   "rows": [
-    5,
-    6,
-    7,
-    8,
-    9,
-    10
-   ],
-   "why": "F2: baby in a NETS hammock → toddler tugs, TIGHT → ships tied TOGETHER → soup pot on the LINE → knot CLASS → BLINDFOLDED kids",
+   "why": "S01 D1: Every night, the sea takes one rope.",
    "from": {
     "position": [
      0,
@@ -525,30 +422,255 @@
    }
   },
   {
-   "id": "F3a",
+   "id": "S02",
+   "at": 2.501,
+   "move": "static-drift",
+   "duration": 2.049,
+   "size": "wide",
+   "sea": true,
+   "mood": "awe",
+   "see": [
+    "Whoever's on the other end is gone."
+   ],
+   "vo": "Whoever's on the other end is gone.",
+   "cue": [
+    2.5,
+    4.06
+   ],
+   "rows": [
+    2
+   ],
+   "why": "S02 R8: Whoever's on the other end is gone.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S03",
+   "at": 4.55,
+   "move": "static-drift",
+   "duration": 2.077,
+   "size": "close",
+   "sea": true,
+   "mood": "awe",
+   "see": [
+    "Tonight, it's my little sister's rope."
+   ],
+   "vo": "Tonight, it's my little sister's rope.",
+   "cue": [
+    4.55,
+    6.18
+   ],
+   "rows": [
+    3
+   ],
+   "why": "S03 DS-B: Tonight, it's my little sister's rope.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S04",
+   "at": 6.627,
+   "move": "static-drift",
+   "duration": 2.936,
+   "size": "wide",
+   "sea": true,
+   "mood": "awe",
+   "see": [
+    "Our whole town is ships, roped together in a spiral."
+   ],
+   "vo": "Our whole town is ships, roped together in a spiral.",
+   "cue": [
+    6.63,
+    9.15
+   ],
+   "rows": [
+    4
+   ],
+   "why": "S04 F3: Our whole town is ships, roped together in a spiral.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S05",
+   "at": 9.563,
+   "move": "static-drift",
+   "duration": 3.038,
+   "size": "close",
+   "sea": true,
+   "mood": "fun",
+   "see": [
+    "Babies sleep in nets. Their first word is \"tight.\""
+   ],
+   "vo": "Babies sleep in nets. Their first word is \"tight.\"",
+   "cue": [
+    9.56,
+    12.22
+   ],
+   "rows": [
+    5,
+    6
+   ],
+   "why": "S05 D5: Babies sleep in nets. Their first word is \"tight.\"",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S06",
+   "at": 12.601,
+   "move": "static-drift",
+   "duration": 2.367,
+   "size": "wide",
+   "sea": true,
+   "mood": "fun",
+   "see": [
+    "A wedding is two families tying their ships together."
+   ],
+   "vo": "A wedding is two families tying their ships together.",
+   "cue": [
+    12.6,
+    14.63
+   ],
+   "rows": [
+    7
+   ],
+   "why": "S06 H4: A wedding is two families tying their ships together.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S07",
+   "at": 14.968,
+   "move": "static-drift",
+   "duration": 2.114,
+   "size": "close",
+   "sea": true,
+   "mood": "fun",
+   "see": [
+    "Dinner comes ship to ship on the washing line."
+   ],
+   "vo": "Dinner comes ship to ship on the washing line.",
+   "cue": [
+    14.97,
+    16.71
+   ],
+   "rows": [
+    8
+   ],
+   "why": "S07 DS-E2: Dinner comes ship to ship on the washing line.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S08",
+   "at": 17.082,
+   "move": "static-drift",
+   "duration": 3.953,
+   "size": "close",
+   "sea": true,
+   "mood": "fun",
+   "see": [
+    "School is knot class. Every kid ties perfect knots blindfolded."
+   ],
+   "vo": "School is knot class. Every kid ties perfect knots blindfolded.",
+   "cue": [
+    17.08,
+    20.69
+   ],
+   "rows": [
+    9,
+    10
+   ],
+   "why": "S08 D5: School is knot class. Every kid ties perfect knots blindfolded.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S09",
    "at": 21.035,
-   "move": "push",
+   "move": "static-drift",
    "duration": 3.322,
    "size": "close",
-   "lockSize": "ecu",
    "sea": true,
-   "rowCuts": [
-    0.405,
-    2.645
-   ],
-   "arrivals": [
-    0.305,
-    2.545
-   ],
-   "camEvents": [
-    0.405,
-    1.525,
-    2.645
-   ],
    "mood": "comedy",
    "see": [
-    "lumpy knot, WORST",
-    "it SLIPS"
+    "I tie the worst knot on the whole sea. Mine always slips."
    ],
    "vo": "I tie the worst knot on the whole sea. Mine always slips.",
    "cue": [
@@ -559,7 +681,7 @@
     11,
     12
    ],
-   "why": "F3a: lumpy knot, WORST → it SLIPS",
+   "why": "S09 DS-C: I tie the worst knot on the whole sea. Mine always slips.",
    "from": {
     "position": [
      0,
@@ -575,29 +697,15 @@
    }
   },
   {
-   "id": "F3b",
+   "id": "S10",
    "at": 24.357,
-   "move": "push",
+   "move": "static-drift",
    "duration": 2.573,
    "size": "close",
-   "lockSize": "ecu",
    "sea": true,
-   "rowCuts": [
-    0.883,
-    1.963
-   ],
-   "arrivals": [
-    0.783,
-    1.863
-   ],
-   "camEvents": [
-    0.883,
-    1.963
-   ],
    "mood": "comedy",
    "see": [
-    "perfect knot, BEST",
-    "sister grins, MINNOW"
+    "My little sister ties the best one. We call her Minnow."
    ],
    "vo": "My little sister ties the best one. We call her Minnow.",
    "cue": [
@@ -608,7 +716,7 @@
     13,
     14
    ],
-   "why": "F3b: perfect knot, BEST → sister grins, MINNOW",
+   "why": "S10 DS-Ad: My little sister ties the best one. We call her Minnow.",
    "from": {
     "position": [
      0,
@@ -624,50 +732,61 @@
    }
   },
   {
-   "id": "F4",
+   "id": "S11",
    "at": 26.93,
-   "move": "push",
-   "duration": 4.672,
+   "move": "static-drift",
+   "duration": 2.004,
    "size": "close",
-   "lockSize": "ecu",
    "sea": true,
-   "rowCuts": [
-    1.39,
-    2.19,
-    3.226,
-    4.106
-   ],
-   "arrivals": [
-    1.29,
-    2.09,
-    3.126,
-    4.006
-   ],
-   "camEvents": [
-    1.39,
-    2.19,
-    3.226,
-    4.106
-   ],
    "mood": "emotion",
    "see": [
-    "two twitches, TWICE",
-    "her face, HERE",
-    "his tug, TWICE",
-    "his smile, TIED"
+    "Every night, she tugs our rope twice."
    ],
-   "vo": "Every night, she tugs our rope twice. \"Still here?\" I tug back twice. \"Still tied.\"",
+   "vo": "Every night, she tugs our rope twice.",
    "cue": [
     26.93,
+    28.66
+   ],
+   "rows": [
+    15
+   ],
+   "why": "S11 R8: Every night, she tugs our rope twice.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S12",
+   "at": 28.934,
+   "move": "static-drift",
+   "duration": 2.668,
+   "size": "close",
+   "sea": true,
+   "mood": "emotion",
+   "see": [
+    "\"Still here?\" I tug back twice. \"Still tied.\""
+   ],
+   "vo": "\"Still here?\" I tug back twice. \"Still tied.\"",
+   "cue": [
+    28.93,
     31.26
    ],
    "rows": [
-    15,
     16,
     17,
     18
    ],
-   "why": "F4: two twitches, TWICE → her face, HERE → his tug, TWICE → his smile, TIED",
+   "why": "S12 DS-B: \"Still here?\" I tug back twice. \"Still tied.\"",
    "from": {
     "position": [
      0,
@@ -683,41 +802,59 @@
    }
   },
   {
-   "id": "F5",
+   "id": "S13",
    "at": 31.602,
-   "move": "push",
-   "duration": 2.929,
+   "move": "static-drift",
+   "duration": 1.328,
    "size": "close",
-   "lockSize": "close",
    "sea": true,
-   "rowCuts": [
-    0.754,
-    2.274
-   ],
-   "arrivals": [
-    0.654,
-    2.174
-   ],
-   "camEvents": [
-    0.754,
-    1.514,
-    2.274
-   ],
    "mood": "emotion",
    "see": [
-    "her at the bow, WISH",
-    "the FOG wall"
+    "Minnow has one wish."
    ],
-   "vo": "Minnow has one wish. To see what's past the fog.",
+   "vo": "Minnow has one wish.",
    "cue": [
     31.6,
+    32.63
+   ],
+   "rows": [
+    19
+   ],
+   "why": "S13 DS-A2d: Minnow has one wish.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S14",
+   "at": 32.93,
+   "move": "static-drift",
+   "duration": 1.601,
+   "size": "wide",
+   "sea": true,
+   "mood": "emotion",
+   "see": [
+    "To see what's past the fog."
+   ],
+   "vo": "To see what's past the fog.",
+   "cue": [
+    32.93,
     34.2
    ],
    "rows": [
-    19,
     20
    ],
-   "why": "F5: her at the bow, WISH → the FOG wall",
+   "why": "S14 F3: To see what's past the fog.",
    "from": {
     "position": [
      0,
@@ -733,47 +870,26 @@
    }
   },
   {
-   "id": "F6",
+   "id": "S15",
    "at": 34.531,
-   "move": "push",
-   "duration": 5.879,
+   "move": "static-drift",
+   "duration": 4.305,
    "size": "wide",
-   "lockSize": "wide",
    "sea": true,
-   "rowCuts": [
-    1.825,
-    2.685,
-    4.905
-   ],
-   "arrivals": [
-    1.725,
-    2.585,
-    4.805
-   ],
-   "camEvents": [
-    0.912,
-    1.825,
-    2.685,
-    3.795,
-    4.905
-   ],
    "mood": "tension",
    "see": [
-    "Knotmaster yanks a KNOT",
-    "his face, SAFE",
-    "backs to the rails, SIDE"
+    "Every dusk, the Knotmaster checks every knot. \"Tight knots, safe ships,\" he says."
    ],
-   "vo": "Every dusk, the Knotmaster checks every knot. \"Tight knots, safe ships,\" he says. Nobody looks over the side at night.",
+   "vo": "Every dusk, the Knotmaster checks every knot. \"Tight knots, safe ships,\" he says.",
    "cue": [
     34.53,
-    40.08
+    38.54
    ],
    "rows": [
     21,
-    22,
-    23
+    22
    ],
-   "why": "F6: Knotmaster yanks a KNOT → his face, SAFE → backs to the rails, SIDE",
+   "why": "S15 DS-Ad: Every dusk, the Knotmaster checks every knot. \"Tight knots, safe ships,\" he says.",
    "from": {
     "position": [
      0,
@@ -789,45 +905,94 @@
    }
   },
   {
-   "id": "F7",
-   "at": 40.41,
-   "move": "push",
-   "duration": 4.199,
-   "size": "close",
-   "lockSize": "close",
+   "id": "S16",
+   "at": 38.836,
+   "move": "static-drift",
+   "duration": 1.574,
+   "size": "wide",
    "sea": true,
-   "rowCuts": [
-    1.346,
-    2.386,
-    3.306
+   "mood": "tension",
+   "see": [
+    "Nobody looks over the side at night."
    ],
-   "arrivals": [
-    1.246,
-    2.286,
-    3.206
+   "vo": "Nobody looks over the side at night.",
+   "cue": [
+    38.84,
+    40.08
    ],
-   "camEvents": [
-    1.346,
-    2.386,
-    3.306
+   "rows": [
+    23
    ],
+   "why": "S16 D5: Nobody looks over the side at night.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S17",
+   "at": 40.41,
+   "move": "static-drift",
+   "duration": 1.546,
+   "size": "close",
+   "sea": true,
    "mood": "emotion",
    "see": [
-    "rope hangs LOOSE",
-    "the gap, GONE",
-    "waving, SAILED"
+    "Some mornings, one rope hangs loose."
    ],
-   "vo": "Some mornings, one rope hangs loose. A ship is gone. We say it sailed on.",
+   "vo": "Some mornings, one rope hangs loose.",
    "cue": [
     40.41,
+    41.96
+   ],
+   "rows": [
+    24
+   ],
+   "why": "S17 R8: Some mornings, one rope hangs loose.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S18",
+   "at": 41.956,
+   "move": "static-drift",
+   "duration": 2.653,
+   "size": "wide",
+   "sea": true,
+   "mood": "emotion",
+   "see": [
+    "A ship is gone. We say it sailed on."
+   ],
+   "vo": "A ship is gone. We say it sailed on.",
+   "cue": [
+    41.96,
     44.22
    ],
    "rows": [
-    24,
     25,
     26
    ],
-   "why": "F7: rope hangs LOOSE → the gap, GONE → waving, SAILED",
+   "why": "S18 H4: A ship is gone. We say it sailed on.",
    "from": {
     "position": [
      0,
@@ -843,51 +1008,26 @@
    }
   },
   {
-   "id": "F8",
+   "id": "S19",
    "at": 44.609,
-   "move": "push",
-   "duration": 5.707,
+   "move": "static-drift",
+   "duration": 3.51,
    "size": "wide",
-   "lockSize": "wide",
    "sea": true,
-   "rowCuts": [
-    1.307,
-    2.787,
-    3.627,
-    4.827
-   ],
-   "arrivals": [
-    1.207,
-    2.687,
-    3.527,
-    4.727
-   ],
-   "camEvents": [
-    1.307,
-    2.047,
-    2.787,
-    3.627,
-    4.827
-   ],
    "mood": "emotion",
    "see": [
-    "a light BLINKS",
-    "sleeping fleet, COUNTS",
-    "hero counting, DO",
-    "the lights, SHIP"
+    "On clear nights, a new star blinks on the horizon. Nobody counts them."
    ],
-   "vo": "On clear nights, a new star blinks on the horizon. Nobody counts them. I do. One star for every ship.",
+   "vo": "On clear nights, a new star blinks on the horizon. Nobody counts them.",
    "cue": [
     44.61,
-    49.97
+    47.78
    ],
    "rows": [
     27,
-    28,
-    29,
-    30
+    28
    ],
-   "why": "F8: a light BLINKS → sleeping fleet, COUNTS → hero counting, DO → the lights, SHIP",
+   "why": "S19 F3: On clear nights, a new star blinks on the horizon. Nobody counts them.",
    "from": {
     "position": [
      0,
@@ -903,30 +1043,83 @@
    }
   },
   {
-   "id": "F9a",
+   "id": "S20",
+   "at": 48.119,
+   "move": "static-drift",
+   "duration": 0.606,
+   "size": "close",
+   "sea": true,
+   "mood": "emotion",
+   "see": [
+    "I do."
+   ],
+   "vo": "I do.",
+   "cue": [
+    48.12,
+    48.38
+   ],
+   "rows": [
+    29
+   ],
+   "why": "S20 DS-C: I do.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S21",
+   "at": 48.725,
+   "move": "static-drift",
+   "duration": 1.591,
+   "size": "wide",
+   "sea": true,
+   "mood": "emotion",
+   "see": [
+    "One star for every ship."
+   ],
+   "vo": "One star for every ship.",
+   "cue": [
+    48.73,
+    49.97
+   ],
+   "rows": [
+    30
+   ],
+   "why": "S21 F3: One star for every ship.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S22",
    "at": 50.316,
-   "move": "push",
+   "move": "static-drift",
    "duration": 3.462,
    "size": "close",
-   "lockSize": "ecu",
    "sea": true,
-   "rowCuts": [
-    1.6,
-    2.92
-   ],
-   "arrivals": [
-    1.5,
-    2.82
-   ],
-   "camEvents": [
-    0.8,
-    1.6,
-    2.92
-   ],
    "mood": "tension",
    "see": [
-    "picked knot, OPEN",
-    "yanked TIGHTER"
+    "This morning, Minnow's knot was picked half open. The Knotmaster tied it tighter."
    ],
    "vo": "This morning, Minnow's knot was picked half open. The Knotmaster tied it tighter.",
    "cue": [
@@ -937,7 +1130,7 @@
     31,
     32
    ],
-   "why": "F9a: picked knot, OPEN → yanked TIGHTER",
+   "why": "S22 DS-C: This morning, Minnow's knot was picked half open. The Knotmaster tied it tighter.",
    "from": {
     "position": [
      0,
@@ -953,29 +1146,15 @@
    }
   },
   {
-   "id": "F9b",
+   "id": "S23",
    "at": 53.778,
-   "move": "push",
+   "move": "static-drift",
    "duration": 3.071,
    "size": "close",
-   "lockSize": "close",
    "sea": true,
-   "rowCuts": [
-    1.298,
-    2.698
-   ],
-   "arrivals": [
-    1.198,
-    2.598
-   ],
-   "camEvents": [
-    1.298,
-    2.698
-   ],
    "mood": "tension",
    "see": [
-    "creeping, NOBODY",
-    "over the SIDE"
+    "So tonight, I do the one thing nobody does. I look over the side."
    ],
    "vo": "So tonight, I do the one thing nobody does. I look over the side.",
    "cue": [
@@ -986,7 +1165,7 @@
     33,
     34
    ],
-   "why": "F9b: creeping, NOBODY → over the SIDE",
+   "why": "S23 DS-A2d: So tonight, I do the one thing nobody does. I look over the side.",
    "from": {
     "position": [
      0,
@@ -1002,57 +1181,95 @@
    }
   },
   {
-   "id": "F10",
+   "id": "S24",
    "at": 56.849,
-   "move": "push",
-   "duration": 6.917,
+   "move": "static-drift",
+   "duration": 1.541,
    "size": "close",
-   "lockSize": "ecu",
    "sea": true,
-   "rowCuts": [
-    0.382,
-    2.466,
-    4.506,
-    5.226,
-    5.986
-   ],
-   "arrivals": [
-    0.282,
-    2.366,
-    4.406,
-    5.126,
-    5.886
-   ],
-   "camEvents": [
-    0.382,
-    1.424,
-    2.466,
-    3.486,
-    4.506,
-    5.226,
-    5.986
-   ],
    "mood": "awe",
    "see": [
-    "the EYE",
-    "kraken under the TOWN",
-    "tentacle on her ROPE",
-    "slack, PULLING",
-    "picking the knot, UNTYING"
+    "An eye looks back."
    ],
-   "vo": "An eye looks back. It's bigger than our whole town. A tentacle curls around Minnow's rope. It isn't pulling. It's untying.",
+   "vo": "An eye looks back.",
    "cue": [
     56.85,
+    58.08
+   ],
+   "rows": [
+    35
+   ],
+   "why": "S24 E1: An eye looks back.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S25",
+   "at": 58.39,
+   "move": "static-drift",
+   "duration": 1.562,
+   "size": "wide",
+   "sea": true,
+   "mood": "awe",
+   "see": [
+    "It's bigger than our whole town."
+   ],
+   "vo": "It's bigger than our whole town.",
+   "cue": [
+    58.39,
+    59.62
+   ],
+   "rows": [
+    36
+   ],
+   "why": "S25 B2: It's bigger than our whole town.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S26",
+   "at": 59.952,
+   "move": "static-drift",
+   "duration": 3.814,
+   "size": "close",
+   "sea": true,
+   "mood": "awe",
+   "see": [
+    "A tentacle curls around Minnow's rope. It isn't pulling. It's untying."
+   ],
+   "vo": "A tentacle curls around Minnow's rope. It isn't pulling. It's untying.",
+   "cue": [
+    59.95,
     63.39
    ],
    "rows": [
-    35,
-    36,
     37,
     38,
     39
    ],
-   "why": "F10: the EYE → kraken under the TOWN → tentacle on her ROPE → slack, PULLING → picking the knot, UNTYING",
+   "why": "S26 M1: A tentacle curls around Minnow's rope. It isn't pulling. It's untying.",
    "from": {
     "position": [
      0,
@@ -1068,52 +1285,26 @@
    }
   },
   {
-   "id": "F11",
+   "id": "S27",
    "at": 63.766,
-   "move": "push",
-   "duration": 7.987,
+   "move": "static-drift",
+   "duration": 4.078,
    "size": "wide",
-   "lockSize": "wide",
    "sea": true,
-   "rowCuts": [
-    1.069,
-    3.549,
-    4.669,
-    6.949
-   ],
-   "arrivals": [
-    0.969,
-    3.449,
-    4.569,
-    6.849
-   ],
-   "camEvents": [
-    1.069,
-    2.309,
-    3.549,
-    4.669,
-    5.809,
-    6.949
-   ],
    "mood": "awe",
    "see": [
-    "water TURNING",
-    "centre SINK",
-    "funnel OPENS",
-    "circling, ROPE"
+    "Under us, the water is turning. At midnight, the middle of our spiral starts to sink."
    ],
-   "vo": "Under us, the water is turning. At midnight, the middle of our spiral starts to sink. A whirlpool opens under the oldest ships. We circle down, rope by rope.",
+   "vo": "Under us, the water is turning. At midnight, the middle of our spiral starts to sink.",
    "cue": [
     63.77,
-    71.47
+    67.53
    ],
    "rows": [
     40,
-    41,
-    42,
-    43
+    41
    ],
-   "why": "F11: water TURNING → centre SINK → funnel OPENS → circling, ROPE",
+   "why": "S27 F11: Under us, the water is turning. At midnight, the middle of our spiral starts to sink.",
    "from": {
     "position": [
      0,
@@ -1129,25 +1320,50 @@
    }
   },
   {
-   "id": "F12a",
+   "id": "S28",
+   "at": 67.844,
+   "move": "static-drift",
+   "duration": 3.909,
+   "size": "wide",
+   "sea": true,
+   "mood": "awe",
+   "see": [
+    "A whirlpool opens under the oldest ships. We circle down, rope by rope."
+   ],
+   "vo": "A whirlpool opens under the oldest ships. We circle down, rope by rope.",
+   "cue": [
+    67.84,
+    71.47
+   ],
+   "rows": [
+    42,
+    43
+   ],
+   "why": "S28 F11b: A whirlpool opens under the oldest ships. We circle down, rope by rope.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S29",
    "at": 71.753,
-   "move": "push",
+   "move": "static-drift",
    "duration": 1.614,
    "size": "close",
-   "lockSize": "close",
    "sea": true,
-   "rowCuts": [
-    0
-   ],
-   "arrivals": [
-    0
-   ],
-   "camEvents": [
-    0.807
-   ],
    "mood": "tension",
    "see": [
-    "TIGHTER"
+    "\"Tighter!\" the Knotmaster shouts."
    ],
    "vo": "\"Tighter!\" the Knotmaster shouts.",
    "cue": [
@@ -1157,7 +1373,7 @@
    "rows": [
     44
    ],
-   "why": "F12a: TIGHTER",
+   "why": "S29 DS-Ad: \"Tighter!\" the Knotmaster shouts.",
    "from": {
     "position": [
      0,
@@ -1173,30 +1389,15 @@
    }
   },
   {
-   "id": "F12b",
+   "id": "S30",
    "at": 73.367,
-   "move": "push",
+   "move": "static-drift",
    "duration": 2.402,
    "size": "close",
-   "lockSize": "ecu",
    "sea": true,
-   "rowCuts": [
-    0.348,
-    1.868
-   ],
-   "arrivals": [
-    0.248,
-    1.768
-   ],
-   "camEvents": [
-    0.348,
-    1.108,
-    1.868
-   ],
    "mood": "tension",
    "see": [
-    "TUGS",
-    "holds, OPEN"
+    "The tentacle tugs at Minnow's knot. It won't open."
    ],
    "vo": "The tentacle tugs at Minnow's knot. It won't open.",
    "cue": [
@@ -1207,7 +1408,7 @@
     45,
     46
    ],
-   "why": "F12b: TUGS → holds, OPEN",
+   "why": "S30 D1: The tentacle tugs at Minnow's knot. It won't open.",
    "from": {
     "position": [
      0,
@@ -1223,25 +1424,15 @@
    }
   },
   {
-   "id": "F12c",
+   "id": "S31",
    "at": 75.769,
-   "move": "push",
+   "move": "static-drift",
    "duration": 1.426,
    "size": "close",
-   "lockSize": "close",
    "sea": true,
-   "rowCuts": [
-    0.506
-   ],
-   "arrivals": [
-    0.406
-   ],
-   "camEvents": [
-    0.506
-   ],
    "mood": "tension",
    "see": [
-    "sister clinging, BEST"
+    "She ties the best knot on the sea."
    ],
    "vo": "She ties the best knot on the sea.",
    "cue": [
@@ -1251,7 +1442,7 @@
    "rows": [
     47
    ],
-   "why": "F12c: sister clinging, BEST",
+   "why": "S31 DS-A2d: She ties the best knot on the sea.",
    "from": {
     "position": [
      0,
@@ -1267,25 +1458,15 @@
    }
   },
   {
-   "id": "F12d",
+   "id": "S32",
    "at": 77.195,
-   "move": "push",
+   "move": "static-drift",
    "duration": 1.729,
    "size": "wide",
-   "lockSize": "wide",
    "sea": true,
-   "rowCuts": [
-    1.2
-   ],
-   "arrivals": [
-    1.1
-   ],
-   "camEvents": [
-    1.2
-   ],
    "mood": "tension",
    "see": [
-    "tips, MIDDLE"
+    "Her ship tips toward the middle."
    ],
    "vo": "Her ship tips toward the middle.",
    "cue": [
@@ -1295,7 +1476,7 @@
    "rows": [
     48
    ],
-   "why": "F12d: tips, MIDDLE",
+   "why": "S32 F11: Her ship tips toward the middle.",
    "from": {
     "position": [
      0,
@@ -1311,56 +1492,95 @@
    }
   },
   {
-   "id": "F13",
+   "id": "S33",
    "at": 78.924,
-   "move": "push",
-   "duration": 6.924,
+   "move": "static-drift",
+   "duration": 1.629,
    "size": "close",
-   "lockSize": "close",
    "sea": true,
-   "rowCuts": [
-    0.311,
-    1.629,
-    3.631,
-    4.911,
-    6.351
-   ],
-   "arrivals": [
-    0.211,
-    1.529,
-    3.531,
-    4.811,
-    6.251
-   ],
-   "camEvents": [
-    0.311,
-    1.629,
-    2.63,
-    3.631,
-    4.911,
-    6.351
-   ],
    "mood": "awe",
    "see": [
-    "hero looks up, STARS",
-    "FORTY-ONE lights",
-    "lanterns, LIT",
-    "nudged SHIP",
-    "sinking ROPE"
+    "I count the stars one more time."
    ],
-   "vo": "I count the stars one more time. Forty-one. Forty-one ships. All lit. The sea never took a ship. It only ever took the rope.",
+   "vo": "I count the stars one more time.",
    "cue": [
     78.92,
+    80.19
+   ],
+   "rows": [
+    49
+   ],
+   "why": "S33 DS-C: I count the stars one more time.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S34",
+   "at": 80.553,
+   "move": "static-drift",
+   "duration": 2.584,
+   "size": "wide",
+   "sea": true,
+   "mood": "awe",
+   "see": [
+    "Forty-one. Forty-one ships. All lit."
+   ],
+   "vo": "Forty-one. Forty-one ships. All lit.",
+   "cue": [
+    80.55,
+    82.83
+   ],
+   "rows": [
+    50,
+    51
+   ],
+   "why": "S34 F3: Forty-one. Forty-one ships. All lit.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S35",
+   "at": 83.137,
+   "move": "static-drift",
+   "duration": 2.711,
+   "size": "wide",
+   "sea": true,
+   "mood": "awe",
+   "see": [
+    "The sea never took a ship. It only ever took the rope."
+   ],
+   "vo": "The sea never took a ship. It only ever took the rope.",
+   "cue": [
+    83.14,
     85.51
    ],
    "rows": [
-    49,
-    50,
-    51,
     52,
     53
    ],
-   "why": "F13: hero looks up, STARS → FORTY-ONE lights → lanterns, LIT → nudged SHIP → sinking ROPE",
+   "why": "S35 E1: The sea never took a ship. It only ever took the rope.",
    "from": {
     "position": [
      0,
@@ -1376,34 +1596,15 @@
    }
   },
   {
-   "id": "F14a",
+   "id": "S36",
    "at": 85.848,
-   "move": "push",
+   "move": "static-drift",
    "duration": 4.069,
    "size": "close",
-   "lockSize": "ecu",
    "sea": true,
-   "rowCuts": [
-    0.02,
-    1.347,
-    2.326
-   ],
-   "arrivals": [
-    0,
-    1.247,
-    2.226
-   ],
-   "camEvents": [
-    0.02,
-    1.347,
-    2.326,
-    3.198
-   ],
    "mood": "tension",
    "see": [
-    "CUT",
-    "MINE",
-    "WORST knot held up"
+    "I cut Minnow's knot. I tie mine instead. The worst knot on the whole sea."
    ],
    "vo": "I cut Minnow's knot. I tie mine instead. The worst knot on the whole sea.",
    "cue": [
@@ -1415,7 +1616,7 @@
     55,
     56
    ],
-   "why": "F14a: CUT → MINE → WORST knot held up",
+   "why": "S36 DS-C: I cut Minnow's knot. I tie mine instead. The worst knot on the whole sea.",
    "from": {
     "position": [
      0,
@@ -1431,33 +1632,27 @@
    }
   },
   {
-   "id": "F14b",
+   "id": "S37",
    "at": 89.917,
-   "move": "push",
-   "duration": 0.679,
+   "move": "static-drift",
+   "duration": 1.729,
    "size": "close",
-   "lockSize": "close",
    "sea": true,
-   "rowCuts": [
-    0
-   ],
-   "arrivals": [
-    0
-   ],
-   "camEvents": [],
    "mood": "tension",
    "see": [
-    "PULL"
+    "\"Pull!\" She pulls. It slips."
    ],
-   "vo": "\"Pull!\"",
+   "vo": "\"Pull!\" She pulls. It slips.",
    "cue": [
     89.92,
-    90.28
+    91.65
    ],
    "rows": [
-    57
+    57,
+    58,
+    59
    ],
-   "why": "F14b: PULL",
+   "why": "S37 DS-B: \"Pull!\" She pulls. It slips.",
    "from": {
     "position": [
      0,
@@ -1473,35 +1668,25 @@
    }
   },
   {
-   "id": "F14c",
-   "at": 90.596,
-   "move": "push",
-   "duration": 0.746,
-   "size": "close",
-   "lockSize": "close",
+   "id": "S38",
+   "at": 91.646,
+   "move": "static-drift",
+   "duration": 3.391,
+   "size": "wide",
    "sea": true,
-   "rowCuts": [
-    0.09
-   ],
-   "arrivals": [
-    0
-   ],
-   "camEvents": [
-    0.09
-   ],
    "mood": "tension",
    "see": [
-    "PULLS"
+    "Her ship spins free, past the whirlpool, into the fog."
    ],
-   "vo": "She pulls.",
+   "vo": "Her ship spins free, past the whirlpool, into the fog.",
    "cue": [
-    90.6,
-    91.11
+    91.65,
+    94.75
    ],
    "rows": [
-    58
+    60
    ],
-   "why": "F14c: PULLS",
+   "why": "S38 F11b: Her ship spins free, past the whirlpool, into the fog.",
    "from": {
     "position": [
      0,
@@ -1517,52 +1702,26 @@
    }
   },
   {
-   "id": "F14d",
-   "at": 91.342,
-   "move": "push",
-   "duration": 5.669,
+   "id": "S39",
+   "at": 95.037,
+   "move": "static-drift",
+   "duration": 1.974,
    "size": "close",
-   "lockSize": "ecu",
    "sea": true,
-   "rowCuts": [
-    0.024,
-    3.104,
-    3.784,
-    5.104
-   ],
-   "arrivals": [
-    0,
-    3.004,
-    3.684,
-    5.004
-   ],
-   "camEvents": [
-    0.024,
-    1.424,
-    2.824,
-    3.104,
-    3.784,
-    5.104
-   ],
    "mood": "tension",
    "see": [
-    "SLIPS",
-    "ship into the FOG",
-    "TUGS",
-    "SLACK"
+    "Two tugs. Then the rope goes slack."
    ],
-   "vo": "It slips. Her ship spins free, past the whirlpool, into the fog. Two tugs. Then the rope goes slack.",
+   "vo": "Two tugs. Then the rope goes slack.",
    "cue": [
-    91.34,
+    95.04,
     96.73
    ],
    "rows": [
-    59,
-    60,
     61,
     62
    ],
-   "why": "F14d: SLIPS → ship into the FOG → TUGS → SLACK",
+   "why": "S39 DS-C: Two tugs. Then the rope goes slack.",
    "from": {
     "position": [
      0,
@@ -1578,63 +1737,96 @@
    }
   },
   {
-   "id": "F15",
+   "id": "S40",
    "at": 97.011,
-   "move": "push",
-   "duration": 8.791,
+   "move": "static-drift",
+   "duration": 2.501,
    "size": "wide",
-   "lockSize": "wide",
    "sea": true,
-   "rowCuts": [
-    2.035,
-    2.501,
-    4.115,
-    4.619,
-    6.835,
-    7.995
-   ],
-   "arrivals": [
-    1.935,
-    2.401,
-    4.015,
-    4.519,
-    6.735,
-    7.895
-   ],
-   "camEvents": [
-    1.018,
-    2.035,
-    2.501,
-    3.308,
-    4.115,
-    4.619,
-    5.727,
-    6.835,
-    7.995
-   ],
    "mood": "comedy",
    "see": [
-    "tying every ROPE",
-    "PULL",
-    "GO",
-    "EXCEPT",
-    "yank, GOOD",
-    "BAD knot, free"
+    "I run ship to ship, tying my knot on every rope."
    ],
-   "vo": "I run ship to ship, tying my knot on every rope. \"Pull!\" The whole town lets go. Except the Knotmaster. His knot is too good. I tie him a bad one.",
+   "vo": "I run ship to ship, tying my knot on every rope.",
    "cue": [
     97.01,
+    99.25
+   ],
+   "rows": [
+    63
+   ],
+   "why": "S40 H4: I run ship to ship, tying my knot on every rope.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S41",
+   "at": 99.512,
+   "move": "static-drift",
+   "duration": 2.118,
+   "size": "wide",
+   "sea": true,
+   "mood": "comedy",
+   "see": [
+    "\"Pull!\" The whole town lets go."
+   ],
+   "vo": "\"Pull!\" The whole town lets go.",
+   "cue": [
+    99.51,
+    101.29
+   ],
+   "rows": [
+    64,
+    65
+   ],
+   "why": "S41 F3: \"Pull!\" The whole town lets go.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S42",
+   "at": 101.63,
+   "move": "static-drift",
+   "duration": 4.172,
+   "size": "close",
+   "sea": true,
+   "mood": "comedy",
+   "see": [
+    "Except the Knotmaster. His knot is too good. I tie him a bad one."
+   ],
+   "vo": "Except the Knotmaster. His knot is too good. I tie him a bad one.",
+   "cue": [
+    101.63,
     105.4
    ],
    "rows": [
-    63,
-    64,
-    65,
     66,
     67,
     68
    ],
-   "why": "F15: tying every ROPE → PULL → GO → EXCEPT → yank, GOOD → BAD knot, free",
+   "why": "S42 DS-B: Except the Knotmaster. His knot is too good. I tie him a bad one.",
    "from": {
     "position": [
      0,
@@ -1650,52 +1842,94 @@
    }
   },
   {
-   "id": "F16",
+   "id": "S43",
    "at": 105.802,
-   "move": "push",
-   "duration": 8.036,
-   "size": "close",
-   "lockSize": "wide",
+   "move": "static-drift",
+   "duration": 1.93,
+   "size": "wide",
    "sea": true,
-   "rowCuts": [
-    1.164,
-    2.444,
-    5.084,
-    6.964
-   ],
-   "arrivals": [
-    1.064,
-    2.344,
-    4.984,
-    6.864
-   ],
-   "camEvents": [
-    1.164,
-    2.444,
-    3.764,
-    5.084,
-    6.024,
-    6.964
-   ],
    "mood": "payoff",
    "see": [
-    "FLOWER",
-    "CLOSES",
-    "empty ROPE",
-    "lantern blinks twice, THEM"
+    "Our spiral opens like a flower."
    ],
-   "vo": "Our spiral opens like a flower. The whirlpool closes behind us. Every night, the sea took one rope. Tonight, we gave it all of them.",
+   "vo": "Our spiral opens like a flower.",
    "cue": [
     105.8,
+    107.31
+   ],
+   "rows": [
+    69
+   ],
+   "why": "S43 F3: Our spiral opens like a flower.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S44",
+   "at": 107.732,
+   "move": "static-drift",
+   "duration": 1.781,
+   "size": "wide",
+   "sea": true,
+   "mood": "payoff",
+   "see": [
+    "The whirlpool closes behind us."
+   ],
+   "vo": "The whirlpool closes behind us.",
+   "cue": [
+    107.73,
+    109.13
+   ],
+   "rows": [
+    70
+   ],
+   "why": "S44 F11b: The whirlpool closes behind us.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S45",
+   "at": 109.513,
+   "move": "static-drift",
+   "duration": 4.325,
+   "size": "close",
+   "sea": true,
+   "mood": "payoff",
+   "see": [
+    "Every night, the sea took one rope. Tonight, we gave it all of them."
+   ],
+   "vo": "Every night, the sea took one rope. Tonight, we gave it all of them.",
+   "cue": [
+    109.51,
     112.99
    ],
    "rows": [
-    69,
-    70,
     71,
     72
    ],
-   "why": "F16: FLOWER → CLOSES → empty ROPE → lantern blinks twice, THEM",
+   "why": "S45 DS-C: Every night, the sea took one rope. Tonight, we gave it all of them.",
    "from": {
     "position": [
      0,
@@ -1709,1061 +1943,6 @@
     ],
     "fov": 60
    }
-  }
- ],
- "seaFlights": [
-  {
-   "id": "F1",
-   "t0": 0,
-   "t1": 9.563,
-   "join": "cut",
-   "light": "dusk",
-   "stops": [
-    {
-     "t": 1.76,
-     "row": 1,
-     "word": "rope",
-     "k": "town",
-     "size": "XW",
-     "az": 0,
-     "el": 66,
-     "d": 1.15
-    },
-    {
-     "t": 3.76,
-     "row": 2,
-     "word": "gone",
-     "k": "ship",
-     "size": "XW",
-     "who": "nb",
-     "az": 120,
-     "el": 26,
-     "d": 1.3
-    },
-    {
-     "t": 6,
-     "row": 3,
-     "word": "rope",
-     "k": "crew",
-     "size": "CU",
-     "who": "hero",
-     "az": 30,
-     "el": 8,
-     "d": 6
-    },
-    {
-     "t": 8.84,
-     "row": 4,
-     "word": "spiral",
-     "k": "town",
-     "size": "XW",
-     "az": 90,
-     "el": 20,
-     "d": 0.8
-    }
-   ]
-  },
-  {
-   "id": "F2",
-   "t0": 9.563,
-   "t1": 21.035,
-   "join": "chain",
-   "light": "dusk",
-   "stops": [
-    {
-     "t": 10.32,
-     "row": 5,
-     "word": "nets",
-     "k": "deck",
-     "size": "CU",
-     "u": -0.62,
-     "v": 0,
-     "h": 3.4,
-     "az": 90,
-     "el": 10,
-     "d": 11
-    },
-    {
-     "t": 11.88,
-     "row": 6,
-     "word": "tight",
-     "k": "crew",
-     "size": "CU",
-     "who": "crew:2",
-     "az": 20,
-     "el": 8,
-     "d": 5.5
-    },
-    {
-     "t": 14.32,
-     "row": 7,
-     "word": "together",
-     "k": "ship",
-     "size": "XW",
-     "who": "nb",
-     "az": 70,
-     "el": 20,
-     "d": 1
-    },
-    {
-     "t": 16.56,
-     "row": 8,
-     "word": "line",
-     "k": "deck",
-     "size": "CU",
-     "u": -0.35,
-     "v": 0,
-     "h": 4,
-     "az": 90,
-     "el": 12,
-     "d": 14
-    },
-    {
-     "t": 17.96,
-     "row": 9,
-     "word": "class",
-     "k": "deck",
-     "size": "CU",
-     "u": 0,
-     "v": 0,
-     "h": 3,
-     "az": 0,
-     "el": 12,
-     "d": 13
-    },
-    {
-     "t": 20.08,
-     "row": 10,
-     "word": "blindfolded",
-     "k": "crew",
-     "size": "ECU",
-     "who": "crew:2",
-     "az": 15,
-     "el": 6,
-     "d": 3.2
-    }
-   ]
-  },
-  {
-   "id": "F3a",
-   "t0": 21.035,
-   "t1": 24.357,
-   "join": "whip",
-   "light": "dusk",
-   "stops": [
-    {
-     "t": 21.44,
-     "row": 11,
-     "word": "worst",
-     "k": "fix",
-     "size": "ECU",
-     "p": [
-      1500,
-      5.5,
-      0
-     ],
-     "az": 20,
-     "el": 10,
-     "d": 5
-    },
-    {
-     "t": 23.68,
-     "row": 12,
-     "word": "slips",
-     "k": "fix",
-     "size": "ECU",
-     "p": [
-      1500,
-      5.5,
-      0
-     ],
-     "az": 35,
-     "el": 14,
-     "d": 5.2
-    }
-   ]
-  },
-  {
-   "id": "F3b",
-   "t0": 24.357,
-   "t1": 26.93,
-   "join": "whip",
-   "light": "dusk",
-   "stops": [
-    {
-     "t": 25.24,
-     "row": 13,
-     "word": "best",
-     "k": "fix",
-     "size": "ECU",
-     "p": [
-      1500,
-      5.5,
-      40
-     ],
-     "az": 20,
-     "el": 10,
-     "d": 5
-    },
-    {
-     "t": 26.32,
-     "row": 14,
-     "word": "Minnow",
-     "k": "crew",
-     "size": "CU",
-     "who": "minnow",
-     "az": 20,
-     "el": 8,
-     "d": 5
-    }
-   ]
-  },
-  {
-   "id": "F4",
-   "t0": 26.93,
-   "t1": 31.602,
-   "join": "cut",
-   "light": "night",
-   "stops": [
-    {
-     "t": 28.32,
-     "row": 15,
-     "word": "twice",
-     "k": "fix",
-     "size": "ECU",
-     "p": [
-      1500,
-      5.5,
-      80
-     ],
-     "az": 10,
-     "el": 8,
-     "d": 7
-    },
-    {
-     "t": 29.12,
-     "row": 16,
-     "word": "here",
-     "k": "crew",
-     "size": "CU",
-     "who": "minnow",
-     "az": 15,
-     "el": 6,
-     "d": 4.6
-    },
-    {
-     "t": 30.156,
-     "row": 17,
-     "word": "twice",
-     "k": "fix",
-     "size": "ECU",
-     "p": [
-      1500,
-      5.5,
-      80
-     ],
-     "az": -30,
-     "el": 8,
-     "d": 6
-    },
-    {
-     "t": 31.036,
-     "row": 18,
-     "word": "tied",
-     "k": "crew",
-     "size": "CU",
-     "who": "hero",
-     "az": 20,
-     "el": 6,
-     "d": 4.6
-    }
-   ]
-  },
-  {
-   "id": "F5",
-   "t0": 31.602,
-   "t1": 34.531,
-   "join": "chain",
-   "light": "night",
-   "stops": [
-    {
-     "t": 32.356,
-     "row": 19,
-     "word": "wish",
-     "k": "crew",
-     "size": "CU",
-     "who": "minnow",
-     "az": 150,
-     "el": 8,
-     "d": 5
-    },
-    {
-     "t": 33.876,
-     "row": 20,
-     "word": "fog",
-     "k": "horizon",
-     "size": "XW",
-     "az": 0,
-     "el": 3
-    }
-   ]
-  },
-  {
-   "id": "F6",
-   "t0": 34.531,
-   "t1": 40.41,
-   "join": "cut",
-   "light": "dusk",
-   "stops": [
-    {
-     "t": 36.356,
-     "row": 21,
-     "word": "knot",
-     "k": "town",
-     "size": "XW",
-     "az": 0,
-     "el": 80,
-     "d": 0.85
-    },
-    {
-     "t": 37.216,
-     "row": 22,
-     "word": "safe",
-     "k": "crew",
-     "size": "CU",
-     "who": "km",
-     "az": 20,
-     "el": 8,
-     "d": 5.5
-    },
-    {
-     "t": 39.436,
-     "row": 23,
-     "word": "side",
-     "k": "town",
-     "size": "XW",
-     "az": 60,
-     "el": 38,
-     "d": 0.9
-    }
-   ]
-  },
-  {
-   "id": "F7",
-   "t0": 40.41,
-   "t1": 44.609,
-   "join": "cut",
-   "light": "morning",
-   "stops": [
-    {
-     "t": 41.756,
-     "row": 24,
-     "word": "loose",
-     "k": "water",
-     "size": "CU",
-     "who": "hero",
-     "x": 1,
-     "z": 0,
-     "az": 15,
-     "d": 8,
-     "el": 12
-    },
-    {
-     "t": 42.796,
-     "row": 25,
-     "word": "gone",
-     "k": "town",
-     "size": "XW",
-     "az": 0,
-     "el": 78,
-     "d": 0.9
-    },
-    {
-     "t": 43.716,
-     "row": 26,
-     "word": "sailed",
-     "k": "ship",
-     "size": "XW",
-     "who": "hero",
-     "az": 150,
-     "el": 15,
-     "d": 0.6
-    }
-   ]
-  },
-  {
-   "id": "F8",
-   "t0": 44.609,
-   "t1": 50.316,
-   "join": "cut",
-   "light": "night",
-   "stops": [
-    {
-     "t": 45.916,
-     "row": 27,
-     "word": "blinks",
-     "k": "horizon",
-     "size": "XW",
-     "az": 0,
-     "el": 3
-    },
-    {
-     "t": 47.396,
-     "row": 28,
-     "word": "counts",
-     "k": "town",
-     "size": "XW",
-     "az": 90,
-     "el": 14,
-     "d": 0.7
-    },
-    {
-     "t": 48.236,
-     "row": 29,
-     "word": "do",
-     "k": "crew",
-     "size": "CU",
-     "who": "hero",
-     "az": 20,
-     "el": 6,
-     "d": 5
-    },
-    {
-     "t": 49.436,
-     "row": 30,
-     "word": "ship",
-     "k": "horizon",
-     "size": "XW",
-     "az": 0,
-     "el": 3
-    }
-   ]
-  },
-  {
-   "id": "F9a",
-   "t0": 50.316,
-   "t1": 53.778,
-   "join": "cut",
-   "light": "morning",
-   "stops": [
-    {
-     "t": 51.916,
-     "row": 31,
-     "word": "open",
-     "k": "fix",
-     "size": "ECU",
-     "p": [
-      1500,
-      5.5,
-      -40
-     ],
-     "az": 25,
-     "el": 12,
-     "d": 5
-    },
-    {
-     "t": 53.236,
-     "row": 32,
-     "word": "tighter",
-     "k": "fix",
-     "size": "ECU",
-     "p": [
-      1500,
-      5.5,
-      -40
-     ],
-     "az": -20,
-     "el": 10,
-     "d": 4.6
-    }
-   ]
-  },
-  {
-   "id": "F9b",
-   "t0": 53.778,
-   "t1": 56.849,
-   "join": "cut",
-   "light": "night",
-   "stops": [
-    {
-     "t": 55.076,
-     "row": 33,
-     "word": "nobody",
-     "k": "crew",
-     "size": "CU",
-     "who": "hero",
-     "az": 160,
-     "el": 6,
-     "d": 6
-    },
-    {
-     "t": 56.476,
-     "row": 34,
-     "word": "side",
-     "k": "water",
-     "size": "CU",
-     "who": "hero",
-     "x": 1,
-     "z": 0,
-     "az": 0,
-     "d": 7,
-     "el": 40
-    }
-   ]
-  },
-  {
-   "id": "F10",
-   "t0": 56.849,
-   "t1": 63.766,
-   "join": "chain",
-   "light": "night",
-   "stops": [
-    {
-     "t": 57.231,
-     "row": 35,
-     "word": "eye",
-     "k": "eye",
-     "size": "ECU",
-     "who": "hero",
-     "az": 0,
-     "el": 10,
-     "d": 16,
-     "up": 6
-    },
-    {
-     "t": 59.315,
-     "row": 36,
-     "word": "town",
-     "k": "clip",
-     "size": "XW",
-     "clip": "dive",
-     "n0": 0,
-     "t0": 58.39,
-     "dur": 1.562
-    },
-    {
-     "t": 61.355,
-     "row": 37,
-     "word": "rope",
-     "k": "arm",
-     "size": "CU",
-     "az": 30,
-     "el": 10,
-     "d": 26
-    },
-    {
-     "t": 62.075,
-     "row": 38,
-     "word": "pulling",
-     "k": "water",
-     "size": "CU",
-     "who": "nb",
-     "x": 1,
-     "z": 0,
-     "az": 20,
-     "d": 9,
-     "el": 14
-    },
-    {
-     "t": 62.835,
-     "row": 39,
-     "word": "untying",
-     "k": "arm",
-     "size": "ECU",
-     "az": -20,
-     "el": 14,
-     "d": 15,
-     "up": 10
-    }
-   ]
-  },
-  {
-   "id": "F11",
-   "t0": 63.766,
-   "t1": 71.753,
-   "join": "chain",
-   "light": "night",
-   "stops": [
-    {
-     "t": 64.835,
-     "row": 40,
-     "word": "turning",
-     "k": "clip",
-     "size": "XW",
-     "clip": "whirl",
-     "n0": 0,
-     "t0": 63.766,
-     "dur": 1.672
-    },
-    {
-     "t": 67.315,
-     "row": 41,
-     "word": "sink",
-     "k": "clip",
-     "size": "XW",
-     "clip": "whirl",
-     "n0": 80,
-     "t0": 65.438,
-     "dur": 2.406
-    },
-    {
-     "t": 68.435,
-     "row": 42,
-     "word": "opens",
-     "k": "clip",
-     "size": "XW",
-     "clip": "whirl",
-     "n0": 206,
-     "t0": 67.844,
-     "dur": 2.064
-    },
-    {
-     "t": 70.715,
-     "row": 43,
-     "word": "rope",
-     "k": "clip",
-     "size": "XW",
-     "clip": "whirl",
-     "n0": 316,
-     "t0": 69.908,
-     "dur": 1.845
-    }
-   ]
-  },
-  {
-   "id": "F12a",
-   "t0": 71.753,
-   "t1": 73.367,
-   "join": "whip",
-   "light": "night",
-   "stops": [
-    {
-     "t": 71.753,
-     "row": 44,
-     "word": "Tighter",
-     "k": "crew",
-     "size": "CU",
-     "who": "km",
-     "az": 10,
-     "el": 10,
-     "d": 5
-    }
-   ]
-  },
-  {
-   "id": "F12b",
-   "t0": 73.367,
-   "t1": 75.769,
-   "join": "whip",
-   "light": "night",
-   "stops": [
-    {
-     "t": 73.715,
-     "row": 45,
-     "word": "tugs",
-     "k": "arm",
-     "size": "ECU",
-     "az": 10,
-     "el": 10,
-     "d": 14,
-     "up": 10
-    },
-    {
-     "t": 75.235,
-     "row": 46,
-     "word": "open",
-     "k": "arm",
-     "size": "ECU",
-     "az": 25,
-     "el": 12,
-     "d": 13,
-     "up": 10
-    }
-   ]
-  },
-  {
-   "id": "F12c",
-   "t0": 75.769,
-   "t1": 77.195,
-   "join": "whip",
-   "light": "night",
-   "stops": [
-    {
-     "t": 76.275,
-     "row": 47,
-     "word": "best",
-     "k": "crew",
-     "size": "CU",
-     "who": "minnow",
-     "az": 20,
-     "el": 8,
-     "d": 5
-    }
-   ]
-  },
-  {
-   "id": "F12d",
-   "t0": 77.195,
-   "t1": 78.924,
-   "join": "chain",
-   "light": "night",
-   "stops": [
-    {
-     "t": 78.395,
-     "row": 48,
-     "word": "middle",
-     "k": "ship",
-     "size": "XW",
-     "who": "nb",
-     "az": 40,
-     "el": 18,
-     "d": 0.9
-    }
-   ]
-  },
-  {
-   "id": "F13",
-   "t0": 78.924,
-   "t1": 85.848,
-   "join": "chain",
-   "light": "night",
-   "stops": [
-    {
-     "t": 79.235,
-     "row": 49,
-     "word": "stars",
-     "k": "crew",
-     "size": "CU",
-     "who": "hero",
-     "az": 175,
-     "el": 6,
-     "d": 5.5
-    },
-    {
-     "t": 80.553,
-     "row": 50,
-     "word": "Forty-one",
-     "k": "horizon",
-     "size": "XW",
-     "az": 0,
-     "el": 3
-    },
-    {
-     "t": 82.555,
-     "row": 51,
-     "word": "lit",
-     "k": "horizon",
-     "size": "XW",
-     "az": 8,
-     "el": 3
-    },
-    {
-     "t": 83.835,
-     "row": 52,
-     "word": "ship",
-     "k": "arm",
-     "size": "XW",
-     "az": 40,
-     "el": 12,
-     "d": 45,
-     "up": 10
-    },
-    {
-     "t": 85.275,
-     "row": 53,
-     "word": "rope",
-     "k": "water",
-     "size": "CU",
-     "who": "nb",
-     "x": -1,
-     "z": 0.2,
-     "az": 160,
-     "d": 9,
-     "el": 14
-    }
-   ]
-  },
-  {
-   "id": "F14a",
-   "t0": 85.848,
-   "t1": 89.917,
-   "join": "whip",
-   "light": "night",
-   "stops": [
-    {
-     "t": 85.868,
-     "row": 54,
-     "word": "cut",
-     "k": "fix",
-     "size": "ECU",
-     "p": [
-      1500,
-      5.5,
-      -40
-     ],
-     "az": 25,
-     "el": 12,
-     "d": 4.6
-    },
-    {
-     "t": 87.195,
-     "row": 55,
-     "word": "mine",
-     "k": "fix",
-     "size": "ECU",
-     "p": [
-      1500,
-      5.5,
-      0
-     ],
-     "az": 15,
-     "el": 10,
-     "d": 5
-    },
-    {
-     "t": 88.174,
-     "row": 56,
-     "word": "worst",
-     "k": "fix",
-     "size": "ECU",
-     "p": [
-      1500,
-      5.5,
-      0
-     ],
-     "az": -25,
-     "el": 8,
-     "d": 5.6
-    }
-   ]
-  },
-  {
-   "id": "F14b",
-   "t0": 89.917,
-   "t1": 90.596,
-   "join": "whip",
-   "light": "night",
-   "stops": [
-    {
-     "t": 89.917,
-     "row": 57,
-     "word": "Pull",
-     "k": "crew",
-     "size": "CU",
-     "who": "hero",
-     "az": 20,
-     "el": 8,
-     "d": 5
-    }
-   ]
-  },
-  {
-   "id": "F14c",
-   "t0": 90.596,
-   "t1": 91.342,
-   "join": "whip",
-   "light": "night",
-   "stops": [
-    {
-     "t": 90.686,
-     "row": 58,
-     "word": "pulls",
-     "k": "crew",
-     "size": "CU",
-     "who": "minnow",
-     "az": 20,
-     "el": 8,
-     "d": 5
-    }
-   ]
-  },
-  {
-   "id": "F14d",
-   "t0": 91.342,
-   "t1": 97.011,
-   "join": "chain",
-   "light": "night",
-   "stops": [
-    {
-     "t": 91.366,
-     "row": 59,
-     "word": "slips",
-     "k": "fix",
-     "size": "ECU",
-     "p": [
-      1500,
-      5.5,
-      0
-     ],
-     "az": 15,
-     "el": 10,
-     "d": 5
-    },
-    {
-     "t": 94.446,
-     "row": 60,
-     "word": "fog",
-     "k": "town",
-     "size": "XW",
-     "az": 50,
-     "el": 58,
-     "d": 0.95
-    },
-    {
-     "t": 95.126,
-     "row": 61,
-     "word": "tugs",
-     "k": "fix",
-     "size": "ECU",
-     "p": [
-      1500,
-      5.5,
-      80
-     ],
-     "az": 10,
-     "el": 8,
-     "d": 7
-    },
-    {
-     "t": 96.446,
-     "row": 62,
-     "word": "slack",
-     "k": "fix",
-     "size": "ECU",
-     "p": [
-      1500,
-      5.2,
-      80
-     ],
-     "az": -20,
-     "el": 8,
-     "d": 7
-    }
-   ]
-  },
-  {
-   "id": "F15",
-   "t0": 97.011,
-   "t1": 105.802,
-   "join": "chain",
-   "light": "night",
-   "stops": [
-    {
-     "t": 99.046,
-     "row": 63,
-     "word": "rope",
-     "k": "ship",
-     "size": "XW",
-     "who": "hero",
-     "az": 70,
-     "el": 18,
-     "d": 0.55
-    },
-    {
-     "t": 99.512,
-     "row": 64,
-     "word": "Pull",
-     "k": "town",
-     "size": "XW",
-     "az": 0,
-     "el": 78,
-     "d": 0.9
-    },
-    {
-     "t": 101.126,
-     "row": 65,
-     "word": "go",
-     "k": "town",
-     "size": "XW",
-     "az": 20,
-     "el": 80,
-     "d": 0.9
-    },
-    {
-     "t": 101.63,
-     "row": 66,
-     "word": "Except",
-     "k": "crew",
-     "size": "CU",
-     "who": "km",
-     "az": 20,
-     "el": 8,
-     "d": 5.5
-    },
-    {
-     "t": 103.846,
-     "row": 67,
-     "word": "good",
-     "k": "crew",
-     "size": "CU",
-     "who": "km",
-     "az": -25,
-     "el": 8,
-     "d": 5
-    },
-    {
-     "t": 105.006,
-     "row": 68,
-     "word": "bad",
-     "k": "crew",
-     "size": "CU",
-     "who": "hero",
-     "az": 25,
-     "el": 8,
-     "d": 5
-    }
-   ]
-  },
-  {
-   "id": "F16",
-   "t0": 105.802,
-   "t1": 113.838,
-   "join": "cut",
-   "light": "night",
-   "stops": [
-    {
-     "t": 106.966,
-     "row": 69,
-     "word": "flower",
-     "k": "town",
-     "size": "XW",
-     "az": 0,
-     "el": 82,
-     "d": 1
-    },
-    {
-     "t": 108.246,
-     "row": 70,
-     "word": "closes",
-     "k": "town",
-     "size": "XW",
-     "az": 0,
-     "el": 82,
-     "d": 0.9
-    },
-    {
-     "t": 110.886,
-     "row": 71,
-     "word": "rope",
-     "k": "crew",
-     "size": "CU",
-     "who": "hero",
-     "az": 20,
-     "el": 6,
-     "d": 5
-    },
-    {
-     "t": 112.766,
-     "row": 72,
-     "word": "them",
-     "k": "crew",
-     "size": "ECU",
-     "who": "hero",
-     "az": 8,
-     "el": 4,
-     "d": 3.2
-    }
-   ]
   }
  ],
  "ocean": {
@@ -3198,5 +2377,3158 @@
  "under": {},
  "whirl": {},
  "tod": "dusk",
- "sea": true
+ "sea": true,
+ "seaCast": {
+  "kit": "store6",
+  "strict": true,
+  "open": true,
+  "yaw": 180,
+  "hideStandIns": true,
+  "extras": [
+   "TODDLER",
+   "KID01",
+   "KID02",
+   "KID03"
+  ]
+ },
+ "seaStages": {
+  "file": "stories/sea-rope/stages.json",
+  "sets": "stories/sea-rope/sets.json"
+ },
+ "seaReel": {
+  "fps": 60,
+  "set": "DECKSET",
+  "shots": [
+   {
+    "id": "S01",
+    "n": 1,
+    "rows": [
+     1
+    ],
+    "t0": 0,
+    "c0": 0,
+    "c1": 1.95,
+    "vo": "Every night, the sea takes one rope.",
+    "word": "rope",
+    "wordT": 1.76,
+    "words": [
+     {
+      "word": "rope",
+      "t": 1.76
+     }
+    ],
+    "mood": "awe",
+    "size": "wide",
+    "light": "dusk",
+    "camera": "D1",
+    "flags": [
+     "no still of the arm lifting ONE taut rope: D1 shows the arm among the fleet"
+    ],
+    "kind": "view",
+    "world": "kraken",
+    "what": "kraken arm among the fleet (pinned D)",
+    "view": "D1",
+    "t1": 2.501,
+    "dur": 2.501
+   },
+   {
+    "id": "S02",
+    "n": 2,
+    "rows": [
+     2
+    ],
+    "t0": 2.501,
+    "c0": 2.5,
+    "c1": 4.06,
+    "vo": "Whoever's on the other end is gone.",
+    "word": "gone",
+    "wordT": 3.76,
+    "words": [
+     {
+      "word": "gone",
+      "t": 3.76
+     }
+    ],
+    "mood": "awe",
+    "size": "wide",
+    "light": "dusk",
+    "camera": "R8",
+    "flags": [
+     "no drift / slack-rope preset: the ship does not drift off"
+    ],
+    "kind": "view",
+    "world": "fleet",
+    "what": "the rope between two ships (ROPE)",
+    "view": "R8",
+    "t1": 4.55,
+    "dur": 2.049
+   },
+   {
+    "id": "S03",
+    "n": 3,
+    "rows": [
+     3
+    ],
+    "t0": 4.55,
+    "c0": 4.55,
+    "c1": 6.18,
+    "vo": "Tonight, it's my little sister's rope.",
+    "word": "rope",
+    "wordT": 6,
+    "words": [
+     {
+      "word": "rope",
+      "t": 6
+     }
+    ],
+    "mood": "awe",
+    "size": "close",
+    "light": "dusk",
+    "camera": "DS-B",
+    "flags": [
+     "sister stands on the same deck set (her ship is not built)"
+    ],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-B",
+     "setup": "TWO",
+     "yaw": 8,
+     "params": {
+      "eyeTop": 0.4,
+      "xs": [
+       0.3,
+       0.7
+      ],
+      "el": -6
+     },
+     "turn": 30,
+     "dress": true,
+     "flatH": null,
+     "clip": null,
+     "golden": {
+      "position": [
+       -249.943,
+       19.823,
+       -37.277
+      ],
+      "target": [
+       -249.627,
+       20.292,
+       -51.512
+      ],
+      "fov": 50
+     }
+    },
+    "subjects": [
+     "HERO",
+     "SISTER"
+    ],
+    "marks": {
+     "HERO": {
+      "a": -1.65,
+      "b": 0,
+      "turn": 30
+     },
+     "SISTER": {
+      "a": 1.65,
+      "b": 0.3,
+      "turn": -30
+     },
+     "KNOTMASTER": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     }
+    },
+    "acts": {
+     "HERO": [
+      {
+       "t": 1.45,
+       "verb": "pull_rope",
+       "clip": "pull_rope"
+      }
+     ]
+    },
+    "tracks": {
+     "HERO": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       1.35,
+       "pull_rope",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       3.05,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ]
+    },
+    "t1": 6.627,
+    "dur": 2.077
+   },
+   {
+    "id": "S04",
+    "n": 4,
+    "rows": [
+     4
+    ],
+    "t0": 6.627,
+    "c0": 6.63,
+    "c1": 9.15,
+    "vo": "Our whole town is ships, roped together in a spiral.",
+    "word": "spiral",
+    "wordT": 8.84,
+    "words": [
+     {
+      "word": "spiral",
+      "t": 8.84
+     }
+    ],
+    "mood": "awe",
+    "size": "wide",
+    "light": "dusk",
+    "camera": "F3",
+    "flags": [],
+    "kind": "view",
+    "world": "fleet",
+    "what": "the whole spiral fleet at dusk, fog line on top (fixture F1_dusk)",
+    "view": "F3",
+    "t1": 9.563,
+    "dur": 2.936
+   },
+   {
+    "id": "S05",
+    "n": 5,
+    "rows": [
+     5,
+     6
+    ],
+    "t0": 9.563,
+    "c0": 9.56,
+    "c1": 12.22,
+    "vo": "Babies sleep in nets. Their first word is \"tight.\"",
+    "word": "nets",
+    "wordT": 10.32,
+    "words": [
+     {
+      "word": "nets",
+      "t": 10.32
+     },
+     {
+      "word": "tight",
+      "t": 11.88
+     }
+    ],
+    "mood": "fun",
+    "size": "close",
+    "light": "dusk",
+    "camera": "D5",
+    "flags": [
+     "no baby-net / toddler preset: D5 shows the crewed deck"
+    ],
+    "kind": "view",
+    "world": "fleet",
+    "what": "the crewed hero deck, families + lanterns (DECK)",
+    "view": "D5",
+    "t1": 12.601,
+    "dur": 3.038
+   },
+   {
+    "id": "S06",
+    "n": 6,
+    "rows": [
+     7
+    ],
+    "t0": 12.601,
+    "c0": 12.6,
+    "c1": 14.63,
+    "vo": "A wedding is two families tying their ships together.",
+    "word": "together",
+    "wordT": 14.32,
+    "words": [
+     {
+      "word": "together",
+      "t": 14.32
+     }
+    ],
+    "mood": "fun",
+    "size": "wide",
+    "light": "dusk",
+    "camera": "H4",
+    "flags": [
+     "no two-families-tying preset: H4 shows the two ships"
+    ],
+    "kind": "view",
+    "world": "fleet",
+    "what": "hero ship, 3/4 high, neighbour tied (HERO34)",
+    "view": "H4",
+    "t1": 14.968,
+    "dur": 2.367
+   },
+   {
+    "id": "S07",
+    "n": 7,
+    "rows": [
+     8
+    ],
+    "t0": 14.968,
+    "c0": 14.97,
+    "c1": 16.71,
+    "vo": "Dinner comes ship to ship on the washing line.",
+    "word": "line",
+    "wordT": 16.56,
+    "words": [
+     {
+      "word": "line",
+      "t": 16.56
+     }
+    ],
+    "mood": "fun",
+    "size": "close",
+    "light": "dusk",
+    "camera": "DS-E2",
+    "flags": [
+     "no soup-pot-on-the-line preset"
+    ],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-E2",
+     "setup": "SCALE",
+     "yaw": 20,
+     "params": {
+      "head": 0.18,
+      "eyeTop": 0.78,
+      "x": 0.3,
+      "fov": 55,
+      "el": -8
+     },
+     "turn": -15,
+     "dress": true,
+     "flatH": 16,
+     "clip": {
+      "clipH": 6,
+      "zoneR": 12
+     },
+     "golden": {
+      "position": [
+       -248.569,
+       20.706,
+       -44.922
+      ],
+      "target": [
+       -249.01,
+       23.385,
+       -50.836
+      ],
+      "fov": 55
+     }
+    },
+    "subjects": [
+     "HERO"
+    ],
+    "marks": {
+     "HERO": {
+      "a": 0,
+      "b": 0,
+      "turn": -15
+     },
+     "SISTER": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     }
+    },
+    "acts": {
+     "HERO": [
+      {
+       "t": 1.592,
+       "verb": "look_around",
+       "clip": "look_around"
+      }
+     ]
+    },
+    "tracks": {
+     "HERO": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       1.492,
+       "look_around",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       3.192,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ]
+    },
+    "t1": 17.082,
+    "dur": 2.114
+   },
+   {
+    "id": "S08",
+    "n": 8,
+    "rows": [
+     9,
+     10
+    ],
+    "t0": 17.082,
+    "c0": 17.08,
+    "c1": 20.69,
+    "vo": "School is knot class. Every kid ties perfect knots blindfolded.",
+    "word": "class",
+    "wordT": 17.96,
+    "words": [
+     {
+      "word": "class",
+      "t": 17.96
+     },
+     {
+      "word": "blindfolded",
+      "t": 20.08
+     }
+    ],
+    "mood": "fun",
+    "size": "close",
+    "light": "dusk",
+    "camera": "D5",
+    "flags": [
+     "no knot-class / blindfolded-kids preset"
+    ],
+    "kind": "view",
+    "world": "fleet",
+    "what": "the crewed hero deck, families + lanterns (DECK)",
+    "view": "D5",
+    "t1": 21.035,
+    "dur": 3.953
+   },
+   {
+    "id": "S09",
+    "n": 9,
+    "rows": [
+     11,
+     12
+    ],
+    "t0": 21.035,
+    "c0": 21.04,
+    "c1": 24.06,
+    "vo": "I tie the worst knot on the whole sea. Mine always slips.",
+    "word": "worst",
+    "wordT": 21.44,
+    "words": [
+     {
+      "word": "worst",
+      "t": 21.44
+     },
+     {
+      "word": "slips",
+      "t": 23.68
+     }
+    ],
+    "mood": "comedy",
+    "size": "ecu",
+    "light": "dusk",
+    "camera": "DS-C",
+    "flags": [
+     "no lumpy-knot / slipping-knot close-up preset (knots kit exists, not a preset)"
+    ],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-C",
+     "setup": "ONE",
+     "yaw": -12,
+     "params": {
+      "head": 0.17,
+      "eyeTop": 0.5,
+      "x": 0.5,
+      "el": -5
+     },
+     "turn": 10,
+     "dress": true,
+     "flatH": null,
+     "clip": null,
+     "golden": {
+      "position": [
+       -252.267,
+       20.972,
+       -44.409
+      ],
+      "target": [
+       -249.618,
+       21.611,
+       -51.221
+      ],
+      "fov": 50
+     }
+    },
+    "subjects": [
+     "HERO"
+    ],
+    "marks": {
+     "HERO": {
+      "a": 0,
+      "b": 0,
+      "turn": 10
+     },
+     "SISTER": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     }
+    },
+    "acts": {
+     "HERO": [
+      {
+       "t": 0.405,
+       "verb": "shrug",
+       "clip": "shrug"
+      }
+     ]
+    },
+    "tracks": {
+     "HERO": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       0.305,
+       "shrug",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       2.005,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ]
+    },
+    "t1": 24.357,
+    "dur": 3.322
+   },
+   {
+    "id": "S10",
+    "n": 10,
+    "rows": [
+     13,
+     14
+    ],
+    "t0": 24.357,
+    "c0": 24.36,
+    "c1": 26.56,
+    "vo": "My little sister ties the best one. We call her Minnow.",
+    "word": "best",
+    "wordT": 25.24,
+    "words": [
+     {
+      "word": "best",
+      "t": 25.24
+     },
+     {
+      "word": "Minnow",
+      "t": 26.32
+     }
+    ],
+    "mood": "comedy",
+    "size": "ecu",
+    "light": "dusk",
+    "camera": "DS-Ad",
+    "flags": [
+     "no perfect-knot close-up preset"
+    ],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": true,
+     "flatH": null,
+     "clip": null,
+     "golden": {
+      "position": [
+       -253.09,
+       20.525,
+       -41.464
+      ],
+      "target": [
+       -249.675,
+       21.419,
+       -51.243
+      ],
+      "fov": 50
+     }
+    },
+    "subjects": [
+     "SISTER"
+    ],
+    "marks": {
+     "SISTER": {
+      "a": 0,
+      "b": 0,
+      "turn": 0
+     },
+     "HERO": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     }
+    },
+    "acts": {
+     "SISTER": [
+      {
+       "t": 0.883,
+       "verb": "cheer",
+       "clip": "rbx_cheer"
+      }
+     ]
+    },
+    "tracks": {
+     "SISTER": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       0.783,
+       "rbx_cheer",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       2.483,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ]
+    },
+    "t1": 26.93,
+    "dur": 2.573
+   },
+   {
+    "id": "S11",
+    "n": 11,
+    "rows": [
+     15
+    ],
+    "t0": 26.93,
+    "c0": 26.93,
+    "c1": 28.66,
+    "vo": "Every night, she tugs our rope twice.",
+    "word": "twice",
+    "wordT": 28.32,
+    "words": [
+     {
+      "word": "twice",
+      "t": 28.32
+     }
+    ],
+    "mood": "emotion",
+    "size": "ecu",
+    "light": "dusk",
+    "camera": "R8",
+    "flags": [
+     "rope twitch not animated"
+    ],
+    "kind": "view",
+    "world": "fleet",
+    "what": "the rope between two ships (ROPE)",
+    "view": "R8",
+    "t1": 28.934,
+    "dur": 2.004
+   },
+   {
+    "id": "S12",
+    "n": 12,
+    "rows": [
+     16,
+     17,
+     18
+    ],
+    "t0": 28.934,
+    "c0": 28.93,
+    "c1": 31.26,
+    "vo": "\"Still here?\" I tug back twice. \"Still tied.\"",
+    "word": "here",
+    "wordT": 29.12,
+    "words": [
+     {
+      "word": "here",
+      "t": 29.12
+     },
+     {
+      "word": "twice",
+      "t": 30.156
+     },
+     {
+      "word": "tied",
+      "t": 31.036
+     }
+    ],
+    "mood": "emotion",
+    "size": "close",
+    "light": "night",
+    "camera": "DS-B",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-B",
+     "setup": "TWO",
+     "yaw": 8,
+     "params": {
+      "eyeTop": 0.4,
+      "xs": [
+       0.3,
+       0.7
+      ],
+      "el": -6
+     },
+     "turn": 30,
+     "dress": true,
+     "flatH": null,
+     "clip": null,
+     "golden": {
+      "position": [
+       -249.943,
+       19.823,
+       -37.277
+      ],
+      "target": [
+       -249.627,
+       20.292,
+       -51.512
+      ],
+      "fov": 50
+     }
+    },
+    "subjects": [
+     "HERO",
+     "SISTER"
+    ],
+    "marks": {
+     "HERO": {
+      "a": -1.65,
+      "b": 0,
+      "turn": 30
+     },
+     "SISTER": {
+      "a": 1.65,
+      "b": 0.3,
+      "turn": -30
+     },
+     "KNOTMASTER": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     }
+    },
+    "acts": {
+     "SISTER": [
+      {
+       "t": 0.186,
+       "verb": "wave",
+       "clip": "rbx_wave"
+      }
+     ],
+     "HERO": [
+      {
+       "t": 1.222,
+       "verb": "pull_rope",
+       "clip": "pull_rope"
+      }
+     ]
+    },
+    "tracks": {
+     "SISTER": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       0.086,
+       "rbx_wave",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       1.786,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ],
+     "HERO": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       1.122,
+       "pull_rope",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       2.822,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ]
+    },
+    "t1": 31.602,
+    "dur": 2.668
+   },
+   {
+    "id": "S13",
+    "n": 13,
+    "rows": [
+     19
+    ],
+    "t0": 31.602,
+    "c0": 31.6,
+    "c1": 32.63,
+    "vo": "Minnow has one wish.",
+    "word": "wish",
+    "wordT": 32.356,
+    "words": [
+     {
+      "word": "wish",
+      "t": 32.356
+     }
+    ],
+    "mood": "emotion",
+    "size": "close",
+    "light": "night",
+    "camera": "DS-A2d",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-A2d",
+     "setup": "ONE",
+     "yaw": 12,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.46,
+      "x": 0.46,
+      "el": -9
+     },
+     "turn": 0,
+     "dress": true,
+     "flatH": null,
+     "clip": null,
+     "golden": {
+      "position": [
+       -249.188,
+       19.984,
+       -40.961
+      ],
+      "target": [
+       -249.464,
+       21.228,
+       -51.288
+      ],
+      "fov": 50
+     }
+    },
+    "subjects": [
+     "SISTER"
+    ],
+    "marks": {
+     "SISTER": {
+      "a": 0,
+      "b": 0,
+      "turn": 0
+     },
+     "HERO": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     }
+    },
+    "acts": {
+     "SISTER": [
+      {
+       "t": 0.754,
+       "verb": "look_around",
+       "clip": "look_around"
+      }
+     ]
+    },
+    "tracks": {
+     "SISTER": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       0.654,
+       "look_around",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       2.354,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ]
+    },
+    "t1": 32.93,
+    "dur": 1.328
+   },
+   {
+    "id": "S14",
+    "n": 14,
+    "rows": [
+     20
+    ],
+    "t0": 32.93,
+    "c0": 32.93,
+    "c1": 34.2,
+    "vo": "To see what's past the fog.",
+    "word": "fog",
+    "wordT": 33.876,
+    "words": [
+     {
+      "word": "fog",
+      "t": 33.876
+     }
+    ],
+    "mood": "emotion",
+    "size": "wide",
+    "light": "dusk",
+    "camera": "F3",
+    "flags": [
+     "no horizon / fog-wall preset: F3 has the fog line on top"
+    ],
+    "kind": "view",
+    "world": "fleet",
+    "what": "the whole spiral fleet at dusk, fog line on top (fixture F1_dusk)",
+    "view": "F3",
+    "t1": 34.531,
+    "dur": 1.601
+   },
+   {
+    "id": "S15",
+    "n": 15,
+    "rows": [
+     21,
+     22
+    ],
+    "t0": 34.531,
+    "c0": 34.53,
+    "c1": 38.54,
+    "vo": "Every dusk, the Knotmaster checks every knot. \"Tight knots, safe ships,\" he says.",
+    "word": "knot",
+    "wordT": 36.356,
+    "words": [
+     {
+      "word": "knot",
+      "t": 36.356
+     },
+     {
+      "word": "safe",
+      "t": 37.216
+     }
+    ],
+    "mood": "tension",
+    "size": "wide",
+    "light": "dusk",
+    "camera": "DS-Ad",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": true,
+     "flatH": null,
+     "clip": null,
+     "golden": {
+      "position": [
+       -253.09,
+       20.525,
+       -41.464
+      ],
+      "target": [
+       -249.675,
+       21.419,
+       -51.243
+      ],
+      "fov": 50
+     }
+    },
+    "subjects": [
+     "KNOTMASTER"
+    ],
+    "marks": {
+     "KNOTMASTER": {
+      "a": 0,
+      "b": 0,
+      "turn": 0
+     },
+     "HERO": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "SISTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     }
+    },
+    "acts": {
+     "KNOTMASTER": [
+      {
+       "t": 1.825,
+       "verb": "point",
+       "clip": "rbx_point"
+      },
+      {
+       "t": 2.685,
+       "verb": "arms_cross",
+       "clip": "arms_crossed"
+      }
+     ]
+    },
+    "tracks": {
+     "KNOTMASTER": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       1.725,
+       "rbx_point",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       3.425,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ],
+      [
+       2.585,
+       "arms_crossed",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       4.285,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ]
+    },
+    "t1": 38.836,
+    "dur": 4.305
+   },
+   {
+    "id": "S16",
+    "n": 16,
+    "rows": [
+     23
+    ],
+    "t0": 38.836,
+    "c0": 38.84,
+    "c1": 40.08,
+    "vo": "Nobody looks over the side at night.",
+    "word": "side",
+    "wordT": 39.436,
+    "words": [
+     {
+      "word": "side",
+      "t": 39.436
+     }
+    ],
+    "mood": "tension",
+    "size": "wide",
+    "light": "dusk",
+    "camera": "D5",
+    "flags": [
+     "backs-to-the-rail not staged"
+    ],
+    "kind": "view",
+    "world": "fleet",
+    "what": "the crewed hero deck, families + lanterns (DECK)",
+    "view": "D5",
+    "t1": 40.41,
+    "dur": 1.574
+   },
+   {
+    "id": "S17",
+    "n": 17,
+    "rows": [
+     24
+    ],
+    "t0": 40.41,
+    "c0": 40.41,
+    "c1": 41.96,
+    "vo": "Some mornings, one rope hangs loose.",
+    "word": "loose",
+    "wordT": 41.756,
+    "words": [
+     {
+      "word": "loose",
+      "t": 41.756
+     }
+    ],
+    "mood": "emotion",
+    "size": "close",
+    "light": "dusk",
+    "camera": "R8",
+    "flags": [
+     "no waterline / morning preset: dusk R8 rope"
+    ],
+    "kind": "view",
+    "world": "fleet",
+    "what": "the rope between two ships (ROPE)",
+    "view": "R8",
+    "t1": 41.956,
+    "dur": 1.546
+   },
+   {
+    "id": "S18",
+    "n": 18,
+    "rows": [
+     25,
+     26
+    ],
+    "t0": 41.956,
+    "c0": 41.96,
+    "c1": 44.22,
+    "vo": "A ship is gone. We say it sailed on.",
+    "word": "gone",
+    "wordT": 42.796,
+    "words": [
+     {
+      "word": "gone",
+      "t": 42.796
+     },
+     {
+      "word": "sailed",
+      "t": 43.716
+     }
+    ],
+    "mood": "emotion",
+    "size": "wide",
+    "light": "dusk",
+    "camera": "H4",
+    "flags": [
+     "no gap-in-the-spiral / waving-families preset"
+    ],
+    "kind": "view",
+    "world": "fleet",
+    "what": "hero ship, 3/4 high, neighbour tied (HERO34)",
+    "view": "H4",
+    "t1": 44.609,
+    "dur": 2.653
+   },
+   {
+    "id": "S19",
+    "n": 19,
+    "rows": [
+     27,
+     28
+    ],
+    "t0": 44.609,
+    "c0": 44.61,
+    "c1": 47.78,
+    "vo": "On clear nights, a new star blinks on the horizon. Nobody counts them.",
+    "word": "blinks",
+    "wordT": 45.916,
+    "words": [
+     {
+      "word": "blinks",
+      "t": 45.916
+     },
+     {
+      "word": "counts",
+      "t": 47.396
+     }
+    ],
+    "mood": "emotion",
+    "size": "wide",
+    "light": "night",
+    "camera": "F3",
+    "flags": [
+     "no horizon-light preset"
+    ],
+    "kind": "view",
+    "world": "fleet",
+    "what": "the whole spiral fleet at dusk, fog line on top (fixture F1_dusk)",
+    "view": "F3",
+    "t1": 48.119,
+    "dur": 3.51
+   },
+   {
+    "id": "S20",
+    "n": 20,
+    "rows": [
+     29
+    ],
+    "t0": 48.119,
+    "c0": 48.12,
+    "c1": 48.38,
+    "vo": "I do.",
+    "word": "do",
+    "wordT": 48.236,
+    "words": [
+     {
+      "word": "do",
+      "t": 48.236
+     }
+    ],
+    "mood": "emotion",
+    "size": "close",
+    "light": "night",
+    "camera": "DS-C",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-C",
+     "setup": "ONE",
+     "yaw": -12,
+     "params": {
+      "head": 0.17,
+      "eyeTop": 0.5,
+      "x": 0.5,
+      "el": -5
+     },
+     "turn": 10,
+     "dress": true,
+     "flatH": null,
+     "clip": null,
+     "golden": {
+      "position": [
+       -252.267,
+       20.972,
+       -44.409
+      ],
+      "target": [
+       -249.618,
+       21.611,
+       -51.221
+      ],
+      "fov": 50
+     }
+    },
+    "subjects": [
+     "HERO"
+    ],
+    "marks": {
+     "HERO": {
+      "a": 0,
+      "b": 0,
+      "turn": 10
+     },
+     "SISTER": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     }
+    },
+    "acts": {
+     "HERO": [
+      {
+       "t": 0.117,
+       "verb": "point",
+       "clip": "rbx_point"
+      }
+     ]
+    },
+    "tracks": {
+     "HERO": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       0.05,
+       "rbx_point",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       1.75,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ]
+    },
+    "t1": 48.725,
+    "dur": 0.606
+   },
+   {
+    "id": "S21",
+    "n": 21,
+    "rows": [
+     30
+    ],
+    "t0": 48.725,
+    "c0": 48.73,
+    "c1": 49.97,
+    "vo": "One star for every ship.",
+    "word": "ship",
+    "wordT": 49.436,
+    "words": [
+     {
+      "word": "ship",
+      "t": 49.436
+     }
+    ],
+    "mood": "emotion",
+    "size": "wide",
+    "light": "dusk",
+    "camera": "F3",
+    "flags": [
+     "no night F3 registered"
+    ],
+    "kind": "view",
+    "world": "fleet",
+    "what": "the whole spiral fleet at dusk, fog line on top (fixture F1_dusk)",
+    "view": "F3",
+    "t1": 50.316,
+    "dur": 1.591
+   },
+   {
+    "id": "S22",
+    "n": 22,
+    "rows": [
+     31,
+     32
+    ],
+    "t0": 50.316,
+    "c0": 50.32,
+    "c1": 53.48,
+    "vo": "This morning, Minnow's knot was picked half open. The Knotmaster tied it tighter.",
+    "word": "open",
+    "wordT": 51.916,
+    "words": [
+     {
+      "word": "open",
+      "t": 51.916
+     },
+     {
+      "word": "tighter",
+      "t": 53.236
+     }
+    ],
+    "mood": "tension",
+    "size": "ecu",
+    "light": "dusk",
+    "camera": "DS-C",
+    "flags": [
+     "no picked-knot close-up preset"
+    ],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-C",
+     "setup": "ONE",
+     "yaw": -12,
+     "params": {
+      "head": 0.17,
+      "eyeTop": 0.5,
+      "x": 0.5,
+      "el": -5
+     },
+     "turn": 10,
+     "dress": true,
+     "flatH": null,
+     "clip": null,
+     "golden": {
+      "position": [
+       -252.267,
+       20.972,
+       -44.409
+      ],
+      "target": [
+       -249.618,
+       21.611,
+       -51.221
+      ],
+      "fov": 50
+     }
+    },
+    "subjects": [
+     "KNOTMASTER"
+    ],
+    "marks": {
+     "KNOTMASTER": {
+      "a": 0,
+      "b": 0,
+      "turn": 10
+     },
+     "HERO": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "SISTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     }
+    },
+    "acts": {
+     "KNOTMASTER": [
+      {
+       "t": 2.92,
+       "verb": "pull_rope",
+       "clip": "pull_rope"
+      }
+     ]
+    },
+    "tracks": {
+     "KNOTMASTER": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       2.82,
+       "pull_rope",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       4.52,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ]
+    },
+    "t1": 53.778,
+    "dur": 3.462
+   },
+   {
+    "id": "S23",
+    "n": 23,
+    "rows": [
+     33,
+     34
+    ],
+    "t0": 53.778,
+    "c0": 53.78,
+    "c1": 56.85,
+    "vo": "So tonight, I do the one thing nobody does. I look over the side.",
+    "word": "nobody",
+    "wordT": 55.076,
+    "words": [
+     {
+      "word": "nobody",
+      "t": 55.076
+     },
+     {
+      "word": "side",
+      "t": 56.476
+     }
+    ],
+    "mood": "tension",
+    "size": "close",
+    "light": "night",
+    "camera": "DS-A2d",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-A2d",
+     "setup": "ONE",
+     "yaw": 12,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.46,
+      "x": 0.46,
+      "el": -9
+     },
+     "turn": 0,
+     "dress": true,
+     "flatH": null,
+     "clip": null,
+     "golden": {
+      "position": [
+       -249.188,
+       19.984,
+       -40.961
+      ],
+      "target": [
+       -249.464,
+       21.228,
+       -51.288
+      ],
+      "fov": 50
+     }
+    },
+    "subjects": [
+     "HERO"
+    ],
+    "marks": {
+     "HERO": {
+      "a": 0,
+      "b": 0,
+      "turn": 0
+     },
+     "SISTER": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     }
+    },
+    "acts": {
+     "HERO": [
+      {
+       "t": 2.698,
+       "verb": "look_around",
+       "clip": "look_around"
+      }
+     ]
+    },
+    "tracks": {
+     "HERO": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       2.598,
+       "look_around",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       4.298,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ]
+    },
+    "t1": 56.849,
+    "dur": 3.071
+   },
+   {
+    "id": "S24",
+    "n": 24,
+    "rows": [
+     35
+    ],
+    "t0": 56.849,
+    "c0": 56.85,
+    "c1": 58.08,
+    "vo": "An eye looks back.",
+    "word": "eye",
+    "wordT": 57.231,
+    "words": [
+     {
+      "word": "eye",
+      "t": 57.231
+     }
+    ],
+    "mood": "awe",
+    "size": "ecu",
+    "light": "dusk",
+    "camera": "E1",
+    "flags": [
+     "no kraken-eye preset registered: E1 is the arm wrapping a mast"
+    ],
+    "kind": "view",
+    "world": "kraken",
+    "what": "kraken arm / eye wide (pinned E)",
+    "view": "E1",
+    "t1": 58.39,
+    "dur": 1.541
+   },
+   {
+    "id": "S25",
+    "n": 25,
+    "rows": [
+     36
+    ],
+    "t0": 58.39,
+    "c0": 58.39,
+    "c1": 59.62,
+    "vo": "It's bigger than our whole town.",
+    "word": "town",
+    "wordT": 59.315,
+    "words": [
+     {
+      "word": "town",
+      "t": 59.315
+     }
+    ],
+    "mood": "awe",
+    "size": "wide",
+    "light": "dusk",
+    "camera": "B2",
+    "flags": [],
+    "kind": "view",
+    "world": "under",
+    "what": "XW looking up: hulls overhead, tentacles under them (dive last frame)",
+    "view": "B2",
+    "t1": 59.952,
+    "dur": 1.562
+   },
+   {
+    "id": "S26",
+    "n": 26,
+    "rows": [
+     37,
+     38,
+     39
+    ],
+    "t0": 59.952,
+    "c0": 59.95,
+    "c1": 63.39,
+    "vo": "A tentacle curls around Minnow's rope. It isn't pulling. It's untying.",
+    "word": "rope",
+    "wordT": 61.355,
+    "words": [
+     {
+      "word": "rope",
+      "t": 61.355
+     },
+     {
+      "word": "pulling",
+      "t": 62.075
+     },
+     {
+      "word": "untying",
+      "t": 62.835
+     }
+    ],
+    "mood": "awe",
+    "size": "close",
+    "light": "dusk",
+    "camera": "M1",
+    "flags": [
+     "tentacle on HER rope not shown: M1 wraps a neighbour mast"
+    ],
+    "kind": "view",
+    "world": "kraken",
+    "what": "kraken arm motion clip, camera pinned M (animated: the arm rises and wraps)",
+    "clip": "motion",
+    "n0": 0,
+    "t1": 63.766,
+    "dur": 3.814
+   },
+   {
+    "id": "S27",
+    "n": 27,
+    "rows": [
+     40,
+     41
+    ],
+    "t0": 63.766,
+    "c0": 63.77,
+    "c1": 67.53,
+    "vo": "Under us, the water is turning. At midnight, the middle of our spiral starts to sink.",
+    "word": "turning",
+    "wordT": 64.835,
+    "words": [
+     {
+      "word": "turning",
+      "t": 64.835
+     },
+     {
+      "word": "sink",
+      "t": 67.315
+     }
+    ],
+    "mood": "awe",
+    "size": "wide",
+    "light": "dusk",
+    "camera": "F11",
+    "flags": [],
+    "kind": "view",
+    "world": "whirl",
+    "what": "the whirlpool from above (whirl t = 4)",
+    "view": "F11",
+    "t1": 67.844,
+    "dur": 4.078
+   },
+   {
+    "id": "S28",
+    "n": 28,
+    "rows": [
+     42,
+     43
+    ],
+    "t0": 67.844,
+    "c0": 67.84,
+    "c1": 71.47,
+    "vo": "A whirlpool opens under the oldest ships. We circle down, rope by rope.",
+    "word": "opens",
+    "wordT": 68.435,
+    "words": [
+     {
+      "word": "opens",
+      "t": 68.435
+     },
+     {
+      "word": "rope",
+      "t": 70.715
+     },
+     {
+      "word": "rope",
+      "t": 70.715
+     }
+    ],
+    "mood": "awe",
+    "size": "wide",
+    "light": "dusk",
+    "camera": "F11b",
+    "flags": [
+     "ropes snapping taut not shown"
+    ],
+    "kind": "view",
+    "world": "whirl",
+    "what": "the whirlpool, second frame (whirl t = 2)",
+    "view": "F11b",
+    "t1": 71.753,
+    "dur": 3.909
+   },
+   {
+    "id": "S29",
+    "n": 29,
+    "rows": [
+     44
+    ],
+    "t0": 71.753,
+    "c0": 71.75,
+    "c1": 73.11,
+    "vo": "\"Tighter!\" the Knotmaster shouts.",
+    "word": "Tighter",
+    "wordT": 71.753,
+    "words": [
+     {
+      "word": "Tighter",
+      "t": 71.753
+     }
+    ],
+    "mood": "tension",
+    "size": "close",
+    "light": "night",
+    "camera": "DS-Ad",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": true,
+     "flatH": null,
+     "clip": null,
+     "golden": {
+      "position": [
+       -253.09,
+       20.525,
+       -41.464
+      ],
+      "target": [
+       -249.675,
+       21.419,
+       -51.243
+      ],
+      "fov": 50
+     }
+    },
+    "subjects": [
+     "KNOTMASTER"
+    ],
+    "marks": {
+     "KNOTMASTER": {
+      "a": 0,
+      "b": 0,
+      "turn": 0
+     },
+     "HERO": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "SISTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     }
+    },
+    "acts": {
+     "KNOTMASTER": [
+      {
+       "t": 0,
+       "verb": "point",
+       "clip": "rbx_point"
+      }
+     ]
+    },
+    "tracks": {
+     "KNOTMASTER": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       0.05,
+       "rbx_point",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       1.75,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ]
+    },
+    "t1": 73.367,
+    "dur": 1.614
+   },
+   {
+    "id": "S30",
+    "n": 30,
+    "rows": [
+     45,
+     46
+    ],
+    "t0": 73.367,
+    "c0": 73.37,
+    "c1": 75.49,
+    "vo": "The tentacle tugs at Minnow's knot. It won't open.",
+    "word": "tugs",
+    "wordT": 73.715,
+    "words": [
+     {
+      "word": "tugs",
+      "t": 73.715
+     },
+     {
+      "word": "open",
+      "t": 75.235
+     }
+    ],
+    "mood": "tension",
+    "size": "ecu",
+    "light": "dusk",
+    "camera": "D1",
+    "flags": [
+     "tentacle tugging HER knot not shown"
+    ],
+    "kind": "view",
+    "world": "kraken",
+    "what": "kraken arm among the fleet (pinned D)",
+    "view": "D1",
+    "t1": 75.769,
+    "dur": 2.402
+   },
+   {
+    "id": "S31",
+    "n": 31,
+    "rows": [
+     47
+    ],
+    "t0": 75.769,
+    "c0": 75.77,
+    "c1": 77.19,
+    "vo": "She ties the best knot on the sea.",
+    "word": "best",
+    "wordT": 76.275,
+    "words": [
+     {
+      "word": "best",
+      "t": 76.275
+     }
+    ],
+    "mood": "tension",
+    "size": "close",
+    "light": "night",
+    "camera": "DS-A2d",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-A2d",
+     "setup": "ONE",
+     "yaw": 12,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.46,
+      "x": 0.46,
+      "el": -9
+     },
+     "turn": 0,
+     "dress": true,
+     "flatH": null,
+     "clip": null,
+     "golden": {
+      "position": [
+       -249.188,
+       19.984,
+       -40.961
+      ],
+      "target": [
+       -249.464,
+       21.228,
+       -51.288
+      ],
+      "fov": 50
+     }
+    },
+    "subjects": [
+     "SISTER"
+    ],
+    "marks": {
+     "SISTER": {
+      "a": 0,
+      "b": 0,
+      "turn": 0
+     },
+     "HERO": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     }
+    },
+    "acts": {
+     "SISTER": [
+      {
+       "t": 0.506,
+       "verb": "pull_rope",
+       "clip": "pull_rope"
+      }
+     ]
+    },
+    "tracks": {
+     "SISTER": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       0.406,
+       "pull_rope",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       2.106,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ]
+    },
+    "t1": 77.195,
+    "dur": 1.426
+   },
+   {
+    "id": "S32",
+    "n": 32,
+    "rows": [
+     48
+    ],
+    "t0": 77.195,
+    "c0": 77.19,
+    "c1": 78.59,
+    "vo": "Her ship tips toward the middle.",
+    "word": "middle",
+    "wordT": 78.395,
+    "words": [
+     {
+      "word": "middle",
+      "t": 78.395
+     }
+    ],
+    "mood": "tension",
+    "size": "wide",
+    "light": "dusk",
+    "camera": "F11",
+    "flags": [
+     "no tipping-ship preset"
+    ],
+    "kind": "view",
+    "world": "whirl",
+    "what": "the whirlpool from above (whirl t = 4)",
+    "view": "F11",
+    "t1": 78.924,
+    "dur": 1.729
+   },
+   {
+    "id": "S33",
+    "n": 33,
+    "rows": [
+     49
+    ],
+    "t0": 78.924,
+    "c0": 78.92,
+    "c1": 80.19,
+    "vo": "I count the stars one more time.",
+    "word": "stars",
+    "wordT": 79.235,
+    "words": [
+     {
+      "word": "stars",
+      "t": 79.235
+     }
+    ],
+    "mood": "awe",
+    "size": "close",
+    "light": "night",
+    "camera": "DS-C",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-C",
+     "setup": "ONE",
+     "yaw": -12,
+     "params": {
+      "head": 0.17,
+      "eyeTop": 0.5,
+      "x": 0.5,
+      "el": -5
+     },
+     "turn": 10,
+     "dress": true,
+     "flatH": null,
+     "clip": null,
+     "golden": {
+      "position": [
+       -252.267,
+       20.972,
+       -44.409
+      ],
+      "target": [
+       -249.618,
+       21.611,
+       -51.221
+      ],
+      "fov": 50
+     }
+    },
+    "subjects": [
+     "HERO"
+    ],
+    "marks": {
+     "HERO": {
+      "a": 0,
+      "b": 0,
+      "turn": 10
+     },
+     "SISTER": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     }
+    },
+    "acts": {
+     "HERO": [
+      {
+       "t": 0.311,
+       "verb": "look_around",
+       "clip": "look_around"
+      }
+     ]
+    },
+    "tracks": {
+     "HERO": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       0.211,
+       "look_around",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       1.911,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ]
+    },
+    "t1": 80.553,
+    "dur": 1.629
+   },
+   {
+    "id": "S34",
+    "n": 34,
+    "rows": [
+     50,
+     51
+    ],
+    "t0": 80.553,
+    "c0": 80.55,
+    "c1": 82.83,
+    "vo": "Forty-one. Forty-one ships. All lit.",
+    "word": "Forty-one",
+    "wordT": 80.553,
+    "words": [
+     {
+      "word": "Forty-one",
+      "t": 80.553
+     },
+     {
+      "word": "lit",
+      "t": 82.555
+     }
+    ],
+    "mood": "awe",
+    "size": "wide",
+    "light": "dusk",
+    "camera": "F3",
+    "flags": [
+     "forty-one lanterns not counted (no night F3 / clue preset)"
+    ],
+    "kind": "view",
+    "world": "fleet",
+    "what": "the whole spiral fleet at dusk, fog line on top (fixture F1_dusk)",
+    "view": "F3",
+    "t1": 83.137,
+    "dur": 2.584
+   },
+   {
+    "id": "S35",
+    "n": 35,
+    "rows": [
+     52,
+     53
+    ],
+    "t0": 83.137,
+    "c0": 83.14,
+    "c1": 85.51,
+    "vo": "The sea never took a ship. It only ever took the rope.",
+    "word": "ship",
+    "wordT": 83.835,
+    "words": [
+     {
+      "word": "ship",
+      "t": 83.835
+     },
+     {
+      "word": "rope",
+      "t": 85.275
+     }
+    ],
+    "mood": "awe",
+    "size": "wide",
+    "light": "dusk",
+    "camera": "E1",
+    "flags": [
+     "no tentacle-nudges-ship / sinking-rope preset"
+    ],
+    "kind": "view",
+    "world": "kraken",
+    "what": "kraken arm / eye wide (pinned E)",
+    "view": "E1",
+    "t1": 85.848,
+    "dur": 2.711
+   },
+   {
+    "id": "S36",
+    "n": 36,
+    "rows": [
+     54,
+     55,
+     56
+    ],
+    "t0": 85.848,
+    "c0": 85.85,
+    "c1": 89.59,
+    "vo": "I cut Minnow's knot. I tie mine instead. The worst knot on the whole sea.",
+    "word": "cut",
+    "wordT": 85.868,
+    "words": [
+     {
+      "word": "cut",
+      "t": 85.868
+     },
+     {
+      "word": "mine",
+      "t": 87.195
+     },
+     {
+      "word": "worst",
+      "t": 88.174
+     }
+    ],
+    "mood": "tension",
+    "size": "ecu",
+    "light": "dusk",
+    "camera": "DS-C",
+    "flags": [
+     "no cut-knot / held-up-knot close-up preset"
+    ],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-C",
+     "setup": "ONE",
+     "yaw": -12,
+     "params": {
+      "head": 0.17,
+      "eyeTop": 0.5,
+      "x": 0.5,
+      "el": -5
+     },
+     "turn": 10,
+     "dress": true,
+     "flatH": null,
+     "clip": null,
+     "golden": {
+      "position": [
+       -252.267,
+       20.972,
+       -44.409
+      ],
+      "target": [
+       -249.618,
+       21.611,
+       -51.221
+      ],
+      "fov": 50
+     }
+    },
+    "subjects": [
+     "HERO"
+    ],
+    "marks": {
+     "HERO": {
+      "a": 0,
+      "b": 0,
+      "turn": 10
+     },
+     "SISTER": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     }
+    },
+    "acts": {
+     "HERO": [
+      {
+       "t": 1.347,
+       "verb": "pull_rope",
+       "clip": "pull_rope"
+      }
+     ]
+    },
+    "tracks": {
+     "HERO": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       1.247,
+       "pull_rope",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       2.947,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ]
+    },
+    "t1": 89.917,
+    "dur": 4.069
+   },
+   {
+    "id": "S37",
+    "n": 37,
+    "rows": [
+     57,
+     58,
+     59
+    ],
+    "t0": 89.917,
+    "c0": 89.92,
+    "c1": 91.65,
+    "vo": "\"Pull!\" She pulls. It slips.",
+    "word": "Pull",
+    "wordT": 89.917,
+    "words": [
+     {
+      "word": "Pull",
+      "t": 89.917
+     },
+     {
+      "word": "pulls",
+      "t": 90.686
+     },
+     {
+      "word": "slips",
+      "t": 91.366
+     }
+    ],
+    "mood": "tension",
+    "size": "close",
+    "light": "dusk",
+    "camera": "DS-B",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-B",
+     "setup": "TWO",
+     "yaw": 8,
+     "params": {
+      "eyeTop": 0.4,
+      "xs": [
+       0.3,
+       0.7
+      ],
+      "el": -6
+     },
+     "turn": 30,
+     "dress": true,
+     "flatH": null,
+     "clip": null,
+     "golden": {
+      "position": [
+       -249.943,
+       19.823,
+       -37.277
+      ],
+      "target": [
+       -249.627,
+       20.292,
+       -51.512
+      ],
+      "fov": 50
+     }
+    },
+    "subjects": [
+     "HERO",
+     "SISTER"
+    ],
+    "marks": {
+     "HERO": {
+      "a": -1.65,
+      "b": 0,
+      "turn": 30
+     },
+     "SISTER": {
+      "a": 1.65,
+      "b": 0.3,
+      "turn": -30
+     },
+     "KNOTMASTER": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     }
+    },
+    "acts": {
+     "HERO": [
+      {
+       "t": 0,
+       "verb": "point",
+       "clip": "rbx_point"
+      }
+     ],
+     "SISTER": [
+      {
+       "t": 0.769,
+       "verb": "pull_rope",
+       "clip": "pull_rope"
+      }
+     ]
+    },
+    "tracks": {
+     "HERO": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       0.05,
+       "rbx_point",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       1.75,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ],
+     "SISTER": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       0.669,
+       "pull_rope",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       2.369,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ]
+    },
+    "t1": 91.646,
+    "dur": 1.729
+   },
+   {
+    "id": "S38",
+    "n": 38,
+    "rows": [
+     60
+    ],
+    "t0": 91.646,
+    "c0": 91.65,
+    "c1": 94.75,
+    "vo": "Her ship spins free, past the whirlpool, into the fog.",
+    "word": "fog",
+    "wordT": 94.446,
+    "words": [
+     {
+      "word": "fog",
+      "t": 94.446
+     }
+    ],
+    "mood": "tension",
+    "size": "wide",
+    "light": "dusk",
+    "camera": "F11b",
+    "flags": [
+     "no ship-spins-into-fog preset"
+    ],
+    "kind": "view",
+    "world": "whirl",
+    "what": "the whirlpool, second frame (whirl t = 2)",
+    "view": "F11b",
+    "t1": 95.037,
+    "dur": 3.391
+   },
+   {
+    "id": "S39",
+    "n": 39,
+    "rows": [
+     61,
+     62
+    ],
+    "t0": 95.037,
+    "c0": 95.04,
+    "c1": 96.73,
+    "vo": "Two tugs. Then the rope goes slack.",
+    "word": "tugs",
+    "wordT": 95.126,
+    "words": [
+     {
+      "word": "tugs",
+      "t": 95.126
+     },
+     {
+      "word": "slack",
+      "t": 96.446
+     }
+    ],
+    "mood": "tension",
+    "size": "ecu",
+    "light": "dusk",
+    "camera": "DS-C",
+    "flags": [
+     "no slack-rope-in-hands close-up"
+    ],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-C",
+     "setup": "ONE",
+     "yaw": -12,
+     "params": {
+      "head": 0.17,
+      "eyeTop": 0.5,
+      "x": 0.5,
+      "el": -5
+     },
+     "turn": 10,
+     "dress": true,
+     "flatH": null,
+     "clip": null,
+     "golden": {
+      "position": [
+       -252.267,
+       20.972,
+       -44.409
+      ],
+      "target": [
+       -249.618,
+       21.611,
+       -51.221
+      ],
+      "fov": 50
+     }
+    },
+    "subjects": [
+     "HERO"
+    ],
+    "marks": {
+     "HERO": {
+      "a": 0,
+      "b": 0,
+      "turn": 10
+     },
+     "SISTER": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     }
+    },
+    "acts": {
+     "HERO": [
+      {
+       "t": 0.089,
+       "verb": "pull_rope",
+       "clip": "pull_rope"
+      }
+     ]
+    },
+    "tracks": {
+     "HERO": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       0.05,
+       "pull_rope",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       1.75,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ]
+    },
+    "t1": 97.011,
+    "dur": 1.974
+   },
+   {
+    "id": "S40",
+    "n": 40,
+    "rows": [
+     63
+    ],
+    "t0": 97.011,
+    "c0": 97.01,
+    "c1": 99.25,
+    "vo": "I run ship to ship, tying my knot on every rope.",
+    "word": "rope",
+    "wordT": 99.046,
+    "words": [
+     {
+      "word": "rope",
+      "t": 99.046
+     }
+    ],
+    "mood": "comedy",
+    "size": "wide",
+    "light": "dusk",
+    "camera": "H4",
+    "flags": [
+     "no running-gangplanks preset"
+    ],
+    "kind": "view",
+    "world": "fleet",
+    "what": "hero ship, 3/4 high, neighbour tied (HERO34)",
+    "view": "H4",
+    "t1": 99.512,
+    "dur": 2.501
+   },
+   {
+    "id": "S41",
+    "n": 41,
+    "rows": [
+     64,
+     65
+    ],
+    "t0": 99.512,
+    "c0": 99.51,
+    "c1": 101.29,
+    "vo": "\"Pull!\" The whole town lets go.",
+    "word": "Pull",
+    "wordT": 99.512,
+    "words": [
+     {
+      "word": "Pull",
+      "t": 99.512
+     },
+     {
+      "word": "go",
+      "t": 101.126
+     }
+    ],
+    "mood": "comedy",
+    "size": "wide",
+    "light": "dusk",
+    "camera": "F3",
+    "flags": [
+     "no whole-fleet-pulls / ropes-slip preset"
+    ],
+    "kind": "view",
+    "world": "fleet",
+    "what": "the whole spiral fleet at dusk, fog line on top (fixture F1_dusk)",
+    "view": "F3",
+    "t1": 101.63,
+    "dur": 2.118
+   },
+   {
+    "id": "S42",
+    "n": 42,
+    "rows": [
+     66,
+     67,
+     68
+    ],
+    "t0": 101.63,
+    "c0": 101.63,
+    "c1": 105.4,
+    "vo": "Except the Knotmaster. His knot is too good. I tie him a bad one.",
+    "word": "Except",
+    "wordT": 101.63,
+    "words": [
+     {
+      "word": "Except",
+      "t": 101.63
+     },
+     {
+      "word": "good",
+      "t": 103.846
+     },
+     {
+      "word": "bad",
+      "t": 105.006
+     }
+    ],
+    "mood": "comedy",
+    "size": "close",
+    "light": "dusk",
+    "camera": "DS-B",
+    "flags": [
+     "comedy two-shot"
+    ],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-B",
+     "setup": "TWO",
+     "yaw": 8,
+     "params": {
+      "eyeTop": 0.4,
+      "xs": [
+       0.3,
+       0.7
+      ],
+      "el": -6
+     },
+     "turn": 30,
+     "dress": true,
+     "flatH": null,
+     "clip": null,
+     "golden": {
+      "position": [
+       -249.943,
+       19.823,
+       -37.277
+      ],
+      "target": [
+       -249.627,
+       20.292,
+       -51.512
+      ],
+      "fov": 50
+     }
+    },
+    "subjects": [
+     "HERO",
+     "KNOTMASTER"
+    ],
+    "marks": {
+     "HERO": {
+      "a": -1.65,
+      "b": 0,
+      "turn": 30
+     },
+     "KNOTMASTER": {
+      "a": 1.65,
+      "b": 0.3,
+      "turn": -30
+     },
+     "SISTER": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     }
+    },
+    "acts": {
+     "KNOTMASTER": [
+      {
+       "t": 2.216,
+       "verb": "pull_rope",
+       "clip": "pull_rope"
+      }
+     ],
+     "HERO": [
+      {
+       "t": 3.376,
+       "verb": "laugh",
+       "clip": "rbx_laugh"
+      }
+     ]
+    },
+    "tracks": {
+     "KNOTMASTER": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       2.116,
+       "pull_rope",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       3.816,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ],
+     "HERO": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       3.276,
+       "rbx_laugh",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       4.976,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ]
+    },
+    "t1": 105.802,
+    "dur": 4.172
+   },
+   {
+    "id": "S43",
+    "n": 43,
+    "rows": [
+     69
+    ],
+    "t0": 105.802,
+    "c0": 105.8,
+    "c1": 107.31,
+    "vo": "Our spiral opens like a flower.",
+    "word": "flower",
+    "wordT": 106.966,
+    "words": [
+     {
+      "word": "flower",
+      "t": 106.966
+     }
+    ],
+    "mood": "payoff",
+    "size": "wide",
+    "light": "dusk",
+    "camera": "F3",
+    "flags": [
+     "no top-down mirror / bloom-outward preset"
+    ],
+    "kind": "view",
+    "world": "fleet",
+    "what": "the whole spiral fleet at dusk, fog line on top (fixture F1_dusk)",
+    "view": "F3",
+    "t1": 107.732,
+    "dur": 1.93
+   },
+   {
+    "id": "S44",
+    "n": 44,
+    "rows": [
+     70
+    ],
+    "t0": 107.732,
+    "c0": 107.73,
+    "c1": 109.13,
+    "vo": "The whirlpool closes behind us.",
+    "word": "closes",
+    "wordT": 108.246,
+    "words": [
+     {
+      "word": "closes",
+      "t": 108.246
+     }
+    ],
+    "mood": "payoff",
+    "size": "wide",
+    "light": "dusk",
+    "camera": "F11b",
+    "flags": [
+     "no funnel-closes / kraken-sinks preset"
+    ],
+    "kind": "view",
+    "world": "whirl",
+    "what": "the whirlpool, second frame (whirl t = 2)",
+    "view": "F11b",
+    "t1": 109.513,
+    "dur": 1.781
+   },
+   {
+    "id": "S45",
+    "n": 45,
+    "rows": [
+     71,
+     72
+    ],
+    "t0": 109.513,
+    "c0": 109.51,
+    "c1": 112.99,
+    "vo": "Every night, the sea took one rope. Tonight, we gave it all of them.",
+    "word": "rope",
+    "wordT": 110.886,
+    "words": [
+     {
+      "word": "rope",
+      "t": 110.886
+     },
+     {
+      "word": "them",
+      "t": 112.766
+     }
+    ],
+    "mood": "payoff",
+    "size": "close",
+    "light": "dusk",
+    "camera": "DS-C",
+    "flags": [
+     "no empty-rope / blinking-lantern close-up"
+    ],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-C",
+     "setup": "ONE",
+     "yaw": -12,
+     "params": {
+      "head": 0.17,
+      "eyeTop": 0.5,
+      "x": 0.5,
+      "el": -5
+     },
+     "turn": 10,
+     "dress": true,
+     "flatH": null,
+     "clip": null,
+     "golden": {
+      "position": [
+       -252.267,
+       20.972,
+       -44.409
+      ],
+      "target": [
+       -249.618,
+       21.611,
+       -51.221
+      ],
+      "fov": 50
+     }
+    },
+    "subjects": [
+     "HERO"
+    ],
+    "marks": {
+     "HERO": {
+      "a": 0,
+      "b": 0,
+      "turn": 10
+     },
+     "SISTER": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     }
+    },
+    "acts": {
+     "HERO": [
+      {
+       "t": 3.253,
+       "verb": "look_around",
+       "clip": "look_around"
+      }
+     ]
+    },
+    "tracks": {
+     "HERO": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       3.153,
+       "look_around",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       4.853,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ]
+    },
+    "t1": 113.838,
+    "dur": 4.325
+   }
+  ]
+ }
 }
