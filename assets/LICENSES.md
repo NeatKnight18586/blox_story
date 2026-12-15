@@ -28,6 +28,7 @@ They are downloaded by the farm job `.github/workflows/assets.yml` into a cache 
 | lastfloor_meadow | Aerial Grass Rock (`aerial_grass_rock`) | texture | 2440353 | https://polyhaven.com/a/aerial_grass_rock |
 | giant_leather | Leather Red 02 (`leather_red_02`) | texture | 2742339 | https://polyhaven.com/a/leather_red_02 |
 | stalk_bark | Bark Willow 02 (`bark_willow_02`) | texture | 3835179 | https://polyhaven.com/a/bark_willow_02 |
+| giant_granite | Rock Face 03 (`rock_face_03`) | texture | 3402031 | https://polyhaven.com/a/rock_face_03 |
 | ship_iron | Rusty Metal 02 (`rusty_metal_02`) | texture | 1561441 | https://polyhaven.com/a/rusty_metal_02 |
 | ocean_golden | Belfast Sunset (Pure Sky) (`belfast_sunset_puresky`) | hdri | 1190247 | https://polyhaven.com/a/belfast_sunset_puresky |
 | sky_belfast | Belfast Sunset (Pure Sky) (`belfast_sunset_puresky`) | hdri | 1190247 | https://polyhaven.com/a/belfast_sunset_puresky |
@@ -292,3 +293,11 @@ kitbash; decals, text and GUIs are never drawn, scripts never run). Licence = th
 | WHITE | 3 | 138194213064990 | yolitas house | On Tap Event Assets | free + PD flag; 6 texty dropped, 0 scripts never run |
 | GOLD | 1 | 11882184982 | Castle | Kosarpw | free + PD flag; 0 texty dropped, 0 scripts never run |
 <!-- W-SETS 2 candidates: end -->
+
+## Ice Giant base mesh (Sunset Game GIANT LOOK-DEV, `assets/creatures/ice_giant/`, committed)
+Licence chain checked 2026-12-09 (pages read directly):
+1. Mesh origin: "GOLEM" by hendori-sama, Blend Swap blend 9415 (old URL http://www.blendswap.com/blends/view/68618 → https://blendswap.com/blend/9415), licence shown on the page: CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Commercial use + modification allowed with credit.
+2. Rig, UVs, animations, fire/ice/stone materials: "Fire/Ice/Stone Golem" by umask007, https://opengameart.org/content/fireicestone-golem, licensed CC-BY 3.0 OR CC-BY-SA 3.0; we use it under **CC-BY 3.0** (https://creativecommons.org/licenses/by/3.0/). Commercial use + modification allowed with credit.
+3. Baked diffuse/normal source textures: by Yughues (OpenGameArt). umask007 states on the page (comment 10/07/2013) "Yughues textures are CC0"; we credit Yughues anyway.
+Only the ICE material is kept; fire/stone dropped. Heavily modified (single eye, brow + lid bones, frost beard, snow caps, icicles, scarf) in `parts/icegiant.js`.
+Video-description credit: Ice Giant based on "Fire/Ice/Stone Golem" (https://opengameart.org/content/fireicestone-golem) by umask007, licensed CC-BY 3.0, derived from "GOLEM" (https://blendswap.com/blend/9415) by hendori-sama, licensed CC-BY 4.0, textures by Yughues. Modified.

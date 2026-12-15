@@ -1,0 +1,1618 @@
+{
+ "S0": {
+  "guards": {
+   "headTop": [
+    0.1596,
+    true,
+    "whole head + horns in frame, top >= 6 %"
+   ],
+   "eyesIn": [
+    [
+     [
+      618.4,
+      502.4
+     ],
+     [
+      461.6,
+      502.4
+     ]
+    ],
+    true,
+    "both eyes in frame"
+   ],
+   "eyesFromTop": [
+    0.2617,
+    true,
+    "eyes 24\u201330 % from the top"
+   ],
+   "aboveRidge": [
+    0.3001,
+    true,
+    "above-ridge share >= .30"
+   ],
+   "gaps": [
+    {
+     "L": [],
+     "R": [],
+     "armOff": [
+      0.732,
+      0.718
+     ]
+    },
+    true,
+    "side sky gaps (arms on screen)"
+   ],
+   "M2": [
+    [
+     0.9416,
+     0.8984
+    ],
+    true,
+    "eyes brightest"
+   ],
+   "catEars": [
+    false,
+    true,
+    "no cat ears (M5)"
+   ]
+  },
+  "IOU": [
+   1.0,
+   true,
+   "body mask IoU vs grey-ref >= .95"
+  ],
+  "STONE": [
+   null,
+   true,
+   "exposed stone <= 20 % of the visible Giant"
+  ],
+  "RIDGE": [
+   0.5628,
+   true,
+   "ridge line 55\u201360 % down"
+  ],
+  "READ": {
+   "passed": 3,
+   "M2": [
+    0.9416,
+    0.8984,
+    0.0432
+   ],
+   "M3": 0.2138,
+   "M1": 0.728,
+   "M5peaks": 3,
+   "M7": {
+    "birds": 0,
+    "pass": true,
+    "note": "no birds"
+   },
+   "atLeastRef": true
+  },
+  "surface": null,
+  "pass": true
+ },
+ "S1": {
+  "guards": {
+   "headTop": [
+    0.1596,
+    true,
+    "whole head + horns in frame, top >= 6 %"
+   ],
+   "eyesIn": [
+    [
+     [
+      618.4,
+      502.4
+     ],
+     [
+      461.6,
+      502.4
+     ]
+    ],
+    true,
+    "both eyes in frame"
+   ],
+   "eyesFromTop": [
+    0.2617,
+    true,
+    "eyes 24\u201330 % from the top"
+   ],
+   "aboveRidge": [
+    0.3001,
+    true,
+    "above-ridge share >= .30"
+   ],
+   "gaps": [
+    {
+     "L": [],
+     "R": [],
+     "armOff": [
+      0.732,
+      0.718
+     ]
+    },
+    true,
+    "side sky gaps (arms on screen)"
+   ],
+   "M2": [
+    [
+     0.8813,
+     0.8908
+    ],
+    false,
+    "eyes brightest"
+   ],
+   "catEars": [
+    false,
+    true,
+    "no cat ears (M5)"
+   ]
+  },
+  "IOU": [
+   1.0,
+   true,
+   "body mask IoU vs grey-ref >= .95"
+  ],
+  "STONE": [
+   0,
+   true,
+   "exposed stone <= 20 % of the visible Giant"
+  ],
+  "RIDGE": [
+   0.5628,
+   true,
+   "ridge line 55\u201360 % down"
+  ],
+  "READ": {
+   "passed": 1,
+   "M2": [
+    0.8813,
+    0.8908,
+    -0.0095
+   ],
+   "M3": 0.1438,
+   "M1": 0.679,
+   "M5peaks": 3,
+   "M7": {
+    "birds": 0,
+    "pass": true,
+    "note": "no birds"
+   },
+   "atLeastRef": false
+  },
+  "surface": {
+   "steps": [
+    "skin"
+   ],
+   "zones": 6
+  },
+  "pass": false
+ },
+ "S2": {
+  "guards": {
+   "headTop": [
+    0.1596,
+    true,
+    "whole head + horns in frame, top >= 6 %"
+   ],
+   "eyesIn": [
+    [
+     [
+      618.4,
+      502.4
+     ],
+     [
+      461.6,
+      502.4
+     ]
+    ],
+    true,
+    "both eyes in frame"
+   ],
+   "eyesFromTop": [
+    0.2617,
+    true,
+    "eyes 24\u201330 % from the top"
+   ],
+   "aboveRidge": [
+    0.3001,
+    true,
+    "above-ridge share >= .30"
+   ],
+   "gaps": [
+    {
+     "L": [],
+     "R": [],
+     "armOff": [
+      0.732,
+      0.718
+     ]
+    },
+    true,
+    "side sky gaps (arms on screen)"
+   ],
+   "M2": [
+    [
+     0.9416,
+     0.8994
+    ],
+    true,
+    "eyes brightest"
+   ],
+   "catEars": [
+    false,
+    true,
+    "no cat ears (M5)"
+   ]
+  },
+  "IOU": [
+   1.0,
+   true,
+   "body mask IoU vs grey-ref >= .95"
+  ],
+  "STONE": [
+   0,
+   true,
+   "exposed stone <= 20 % of the visible Giant"
+  ],
+  "RIDGE": [
+   0.5628,
+   true,
+   "ridge line 55\u201360 % down"
+  ],
+  "READ": {
+   "passed": 4,
+   "M2": [
+    0.9416,
+    0.8994,
+    0.0422
+   ],
+   "M3": 0.1541,
+   "M1": 0.93,
+   "M5peaks": 3,
+   "M7": {
+    "birds": 0,
+    "pass": true,
+    "note": "no birds"
+   },
+   "atLeastRef": true
+  },
+  "surface": {
+   "steps": [
+    "beard"
+   ],
+   "zones": 6,
+   "base": "grey",
+   "icicles": 249
+  },
+  "pass": true
+ },
+ "S3": {
+  "guards": {
+   "headTop": [
+    0.1596,
+    true,
+    "whole head + horns in frame, top >= 6 %"
+   ],
+   "eyesIn": [
+    [
+     [
+      618.4,
+      502.4
+     ],
+     [
+      461.6,
+      502.4
+     ]
+    ],
+    true,
+    "both eyes in frame"
+   ],
+   "eyesFromTop": [
+    0.2617,
+    true,
+    "eyes 24\u201330 % from the top"
+   ],
+   "aboveRidge": [
+    0.3001,
+    true,
+    "above-ridge share >= .30"
+   ],
+   "gaps": [
+    {
+     "L": [],
+     "R": [],
+     "armOff": [
+      0.732,
+      0.718
+     ]
+    },
+    true,
+    "side sky gaps (arms on screen)"
+   ],
+   "M2": [
+    [
+     0.9416,
+     0.8994
+    ],
+    true,
+    "eyes brightest"
+   ],
+   "catEars": [
+    false,
+    true,
+    "no cat ears (M5)"
+   ]
+  },
+  "IOU": [
+   1.0,
+   true,
+   "body mask IoU vs grey-ref >= .95"
+  ],
+  "STONE": [
+   0,
+   true,
+   "exposed stone <= 20 % of the visible Giant"
+  ],
+  "RIDGE": [
+   0.5628,
+   true,
+   "ridge line 55\u201360 % down"
+  ],
+  "READ": {
+   "passed": 3,
+   "M2": [
+    0.9416,
+    0.8994,
+    0.0422
+   ],
+   "M3": 0.1491,
+   "M1": 0.933,
+   "M5peaks": 3,
+   "M7": {
+    "birds": 0,
+    "pass": true,
+    "note": "no birds"
+   },
+   "atLeastRef": true
+  },
+  "surface": {
+   "steps": [
+    "beard",
+    "horns"
+   ],
+   "zones": 6,
+   "base": "grey",
+   "icicles": 249,
+   "hornMat": "keratin"
+  },
+  "pass": true
+ },
+ "S4": {
+  "guards": {
+   "headTop": [
+    0.1596,
+    true,
+    "whole head + horns in frame, top >= 6 %"
+   ],
+   "eyesIn": [
+    [
+     [
+      618.4,
+      502.4
+     ],
+     [
+      461.6,
+      502.4
+     ]
+    ],
+    true,
+    "both eyes in frame"
+   ],
+   "eyesFromTop": [
+    0.2617,
+    true,
+    "eyes 24\u201330 % from the top"
+   ],
+   "aboveRidge": [
+    0.3062,
+    true,
+    "above-ridge share >= .30"
+   ],
+   "gaps": [
+    {
+     "L": [],
+     "R": [],
+     "armOff": [
+      0.732,
+      0.718
+     ]
+    },
+    true,
+    "side sky gaps (arms on screen)"
+   ],
+   "M2": [
+    [
+     0.9416,
+     0.8994
+    ],
+    true,
+    "eyes brightest"
+   ],
+   "catEars": [
+    false,
+    true,
+    "no cat ears (M5)"
+   ]
+  },
+  "IOU": [
+   1.0,
+   true,
+   "body mask IoU vs grey-ref >= .95"
+  ],
+  "STONE": [
+   0,
+   true,
+   "exposed stone <= 20 % of the visible Giant"
+  ],
+  "RIDGE": [
+   0.5628,
+   true,
+   "ridge line 55\u201360 % down"
+  ],
+  "READ": {
+   "passed": 3,
+   "M2": [
+    0.9416,
+    0.8994,
+    0.0422
+   ],
+   "M3": 0.1272,
+   "M1": 0.942,
+   "M5peaks": 11,
+   "M7": {
+    "birds": 0,
+    "pass": true,
+    "note": "no birds"
+   },
+   "atLeastRef": true
+  },
+  "surface": {
+   "steps": [
+    "beard",
+    "horns",
+    "pines"
+   ],
+   "zones": 6,
+   "base": "grey",
+   "icicles": 249,
+   "hornMat": "keratin",
+   "pineBox": [
+    [
+     -429.6,
+     200.7,
+     36.7
+    ],
+    [
+     -216.5,
+     284,
+     322.9
+    ]
+   ],
+   "pineParts": [
+    [
+     315,
+     [
+      "MeshPhysicalMaterial:false:0:true"
+     ]
+    ],
+    [
+     124481,
+     [
+      "MeshPhysicalMaterial:false:0.2:true"
+     ]
+    ],
+    [
+     351,
+     [
+      "MeshPhysicalMaterial:false:0:true"
+     ]
+    ],
+    [
+     145144,
+     [
+      "MeshPhysicalMaterial:false:0.2:true"
+     ]
+    ],
+    [
+     344,
+     [
+      "MeshPhysicalMaterial:false:0:true"
+     ]
+    ],
+    [
+     135721,
+     [
+      "MeshPhysicalMaterial:false:0.2:true"
+     ]
+    ]
+   ],
+   "pines": 12,
+   "pineH": [
+    0.07,
+    0.11
+   ],
+   "pineAt": [
+    [
+     0.235,
+     0.915,
+     0.097
+    ],
+    [
+     0.28,
+     0.964,
+     0.052
+    ],
+    [
+     0.213,
+     0.981,
+     0.05
+    ],
+    [
+     0.322,
+     1.03,
+     -0.019
+    ],
+    [
+     0.304,
+     0.918,
+     0.091
+    ],
+    [
+     0.318,
+     0.99,
+     0.052
+    ],
+    [
+     -0.225,
+     0.963,
+     0.057
+    ],
+    [
+     -0.31,
+     1.001,
+     0.033
+    ],
+    [
+     -0.319,
+     0.959,
+     0.078
+    ],
+    [
+     -0.262,
+     0.952,
+     0.057
+    ],
+    [
+     -0.222,
+     0.922,
+     0.094
+    ],
+    [
+     -0.328,
+     1.04,
+     -0.078
+    ]
+   ],
+   "sheets": 3
+  },
+  "pass": true
+ },
+ "S5": {
+  "guards": {
+   "headTop": [
+    0.1596,
+    true,
+    "whole head + horns in frame, top >= 6 %"
+   ],
+   "eyesIn": [
+    [
+     [
+      618.4,
+      502.4
+     ],
+     [
+      461.6,
+      502.4
+     ]
+    ],
+    true,
+    "both eyes in frame"
+   ],
+   "eyesFromTop": [
+    0.2617,
+    true,
+    "eyes 24\u201330 % from the top"
+   ],
+   "aboveRidge": [
+    0.3062,
+    true,
+    "above-ridge share >= .30"
+   ],
+   "gaps": [
+    {
+     "L": [],
+     "R": [],
+     "armOff": [
+      0.732,
+      0.718
+     ]
+    },
+    true,
+    "side sky gaps (arms on screen)"
+   ],
+   "M2": [
+    [
+     0.9416,
+     0.8994
+    ],
+    true,
+    "eyes brightest"
+   ],
+   "catEars": [
+    false,
+    true,
+    "no cat ears (M5)"
+   ]
+  },
+  "IOU": [
+   1.0,
+   true,
+   "body mask IoU vs grey-ref >= .95"
+  ],
+  "STONE": [
+   0,
+   true,
+   "exposed stone <= 20 % of the visible Giant"
+  ],
+  "RIDGE": [
+   0.5628,
+   true,
+   "ridge line 55\u201360 % down"
+  ],
+  "READ": {
+   "passed": 4,
+   "M2": [
+    0.9416,
+    0.8994,
+    0.0422
+   ],
+   "M3": 0.132,
+   "M1": 0.934,
+   "M5peaks": 11,
+   "M7": {
+    "birds": 0,
+    "pass": true,
+    "note": "no birds"
+   },
+   "atLeastRef": true
+  },
+  "surface": {
+   "steps": [
+    "beard",
+    "horns",
+    "pines",
+    "value"
+   ],
+   "zones": 6,
+   "base": "grey",
+   "icicles": 249,
+   "hornMat": "keratin",
+   "pineBox": [
+    [
+     -429.6,
+     200.7,
+     36.7
+    ],
+    [
+     -216.5,
+     284,
+     322.9
+    ]
+   ],
+   "pineParts": [
+    [
+     315,
+     [
+      "MeshPhysicalMaterial:false:0:true"
+     ]
+    ],
+    [
+     124481,
+     [
+      "MeshPhysicalMaterial:false:0.2:true"
+     ]
+    ],
+    [
+     351,
+     [
+      "MeshPhysicalMaterial:false:0:true"
+     ]
+    ],
+    [
+     145144,
+     [
+      "MeshPhysicalMaterial:false:0.2:true"
+     ]
+    ],
+    [
+     344,
+     [
+      "MeshPhysicalMaterial:false:0:true"
+     ]
+    ],
+    [
+     135721,
+     [
+      "MeshPhysicalMaterial:false:0.2:true"
+     ]
+    ]
+   ],
+   "pines": 12,
+   "pineH": [
+    0.07,
+    0.11
+   ],
+   "pineAt": [
+    [
+     0.235,
+     0.915,
+     0.097
+    ],
+    [
+     0.28,
+     0.964,
+     0.052
+    ],
+    [
+     0.213,
+     0.981,
+     0.05
+    ],
+    [
+     0.322,
+     1.03,
+     -0.019
+    ],
+    [
+     0.304,
+     0.918,
+     0.091
+    ],
+    [
+     0.318,
+     0.99,
+     0.052
+    ],
+    [
+     -0.225,
+     0.963,
+     0.057
+    ],
+    [
+     -0.31,
+     1.001,
+     0.033
+    ],
+    [
+     -0.319,
+     0.959,
+     0.078
+    ],
+    [
+     -0.262,
+     0.952,
+     0.057
+    ],
+    [
+     -0.222,
+     0.922,
+     0.094
+    ],
+    [
+     -0.328,
+     1.04,
+     -0.078
+    ]
+   ],
+   "sheets": 3,
+   "fogK": 0.5
+  },
+  "pass": true
+ },
+ "S6": {
+  "guards": {
+   "headTop": [
+    0.1596,
+    true,
+    "whole head + horns in frame, top >= 6 %"
+   ],
+   "eyesIn": [
+    [
+     [
+      618.4,
+      502.4
+     ],
+     [
+      461.6,
+      502.4
+     ]
+    ],
+    true,
+    "both eyes in frame"
+   ],
+   "eyesFromTop": [
+    0.2617,
+    true,
+    "eyes 24\u201330 % from the top"
+   ],
+   "aboveRidge": [
+    0.3029,
+    true,
+    "above-ridge share >= .30"
+   ],
+   "gaps": [
+    {
+     "L": [],
+     "R": [],
+     "armOff": [
+      0.732,
+      0.718
+     ]
+    },
+    true,
+    "side sky gaps (arms on screen)"
+   ],
+   "M2": [
+    [
+     0.9416,
+     0.8994
+    ],
+    true,
+    "eyes brightest"
+   ],
+   "catEars": [
+    false,
+    true,
+    "no cat ears (M5)"
+   ]
+  },
+  "IOU": [
+   1.0,
+   true,
+   "body mask IoU vs grey-ref >= .95"
+  ],
+  "STONE": [
+   0,
+   true,
+   "exposed stone <= 20 % of the visible Giant"
+  ],
+  "RIDGE": [
+   0.5628,
+   true,
+   "ridge line 55\u201360 % down"
+  ],
+  "READ": {
+   "passed": 4,
+   "M2": [
+    0.9416,
+    0.8994,
+    0.0422
+   ],
+   "M3": 0.1337,
+   "M1": 0.938,
+   "M5peaks": 11,
+   "M7": {
+    "birds": 5,
+    "min": 13.4,
+    "pass": true
+   },
+   "atLeastRef": true
+  },
+  "surface": {
+   "steps": [
+    "beard",
+    "horns",
+    "pines",
+    "value",
+    "birds"
+   ],
+   "zones": 6,
+   "base": "grey",
+   "icicles": 249,
+   "hornMat": "keratin",
+   "pineBox": [
+    [
+     -429.6,
+     200.7,
+     36.7
+    ],
+    [
+     -216.5,
+     284,
+     322.9
+    ]
+   ],
+   "pineParts": [
+    [
+     315,
+     [
+      "MeshPhysicalMaterial:false:0:true"
+     ]
+    ],
+    [
+     124481,
+     [
+      "MeshPhysicalMaterial:false:0.2:true"
+     ]
+    ],
+    [
+     351,
+     [
+      "MeshPhysicalMaterial:false:0:true"
+     ]
+    ],
+    [
+     145144,
+     [
+      "MeshPhysicalMaterial:false:0.2:true"
+     ]
+    ],
+    [
+     344,
+     [
+      "MeshPhysicalMaterial:false:0:true"
+     ]
+    ],
+    [
+     135721,
+     [
+      "MeshPhysicalMaterial:false:0.2:true"
+     ]
+    ]
+   ],
+   "pines": 12,
+   "pineH": [
+    0.07,
+    0.11
+   ],
+   "pineAt": [
+    [
+     0.235,
+     0.915,
+     0.097
+    ],
+    [
+     0.28,
+     0.964,
+     0.052
+    ],
+    [
+     0.213,
+     0.981,
+     0.05
+    ],
+    [
+     0.322,
+     1.03,
+     -0.019
+    ],
+    [
+     0.304,
+     0.918,
+     0.091
+    ],
+    [
+     0.318,
+     0.99,
+     0.052
+    ],
+    [
+     -0.225,
+     0.963,
+     0.057
+    ],
+    [
+     -0.31,
+     1.001,
+     0.033
+    ],
+    [
+     -0.319,
+     0.959,
+     0.078
+    ],
+    [
+     -0.262,
+     0.952,
+     0.057
+    ],
+    [
+     -0.222,
+     0.922,
+     0.094
+    ],
+    [
+     -0.328,
+     1.04,
+     -0.078
+    ]
+   ],
+   "sheets": 3,
+   "fogK": 0.5,
+   "birds": 1
+  },
+  "pass": true
+ },
+ "SA1": {
+  "guards": {
+   "headTop": [
+    0.1596,
+    true,
+    "whole head + horns in frame, top >= 6 %"
+   ],
+   "eyesIn": [
+    [
+     [
+      618.4,
+      502.4
+     ],
+     [
+      461.6,
+      502.4
+     ]
+    ],
+    true,
+    "both eyes in frame"
+   ],
+   "eyesFromTop": [
+    0.2617,
+    true,
+    "eyes 24\u201330 % from the top"
+   ],
+   "aboveRidge": [
+    0.3029,
+    true,
+    "above-ridge share >= .30"
+   ],
+   "gaps": [
+    {
+     "L": [],
+     "R": [],
+     "armOff": [
+      0.732,
+      0.718
+     ]
+    },
+    true,
+    "side sky gaps (arms on screen)"
+   ],
+   "M2": [
+    [
+     0.9416,
+     0.8994
+    ],
+    true,
+    "eyes brightest"
+   ],
+   "catEars": [
+    false,
+    true,
+    "no cat ears (M5)"
+   ]
+  },
+  "IOU": [
+   1.0,
+   true,
+   "body mask IoU vs grey-ref >= .95"
+  ],
+  "STONE": [
+   0,
+   true,
+   "exposed stone <= 20 % of the visible Giant"
+  ],
+  "RIDGE": [
+   0.5628,
+   true,
+   "ridge line 55\u201360 % down"
+  ],
+  "READ": {
+   "passed": 4,
+   "M2": [
+    0.9416,
+    0.8994,
+    0.0422
+   ],
+   "M3": 0.1337,
+   "M1": 0.938,
+   "M5peaks": 11,
+   "M7": {
+    "birds": 5,
+    "min": 13.4,
+    "pass": true
+   },
+   "atLeastRef": true
+  },
+  "surface": {
+   "steps": [
+    "beard",
+    "horns",
+    "pines",
+    "value",
+    "birds"
+   ],
+   "zones": 6,
+   "base": "grey",
+   "icicles": 249,
+   "hornMat": "keratin",
+   "pineBox": [
+    [
+     -429.6,
+     200.7,
+     36.7
+    ],
+    [
+     -216.5,
+     284,
+     322.9
+    ]
+   ],
+   "pineParts": [
+    [
+     315,
+     [
+      "MeshPhysicalMaterial:false:0:true"
+     ]
+    ],
+    [
+     124481,
+     [
+      "MeshPhysicalMaterial:false:0.2:true"
+     ]
+    ],
+    [
+     351,
+     [
+      "MeshPhysicalMaterial:false:0:true"
+     ]
+    ],
+    [
+     145144,
+     [
+      "MeshPhysicalMaterial:false:0.2:true"
+     ]
+    ],
+    [
+     344,
+     [
+      "MeshPhysicalMaterial:false:0:true"
+     ]
+    ],
+    [
+     135721,
+     [
+      "MeshPhysicalMaterial:false:0.2:true"
+     ]
+    ]
+   ],
+   "pines": 12,
+   "pineH": [
+    0.07,
+    0.11
+   ],
+   "pineAt": [
+    [
+     0.235,
+     0.915,
+     0.097
+    ],
+    [
+     0.28,
+     0.964,
+     0.052
+    ],
+    [
+     0.213,
+     0.981,
+     0.05
+    ],
+    [
+     0.322,
+     1.03,
+     -0.019
+    ],
+    [
+     0.304,
+     0.918,
+     0.091
+    ],
+    [
+     0.318,
+     0.99,
+     0.052
+    ],
+    [
+     -0.225,
+     0.963,
+     0.057
+    ],
+    [
+     -0.31,
+     1.001,
+     0.033
+    ],
+    [
+     -0.319,
+     0.959,
+     0.078
+    ],
+    [
+     -0.262,
+     0.952,
+     0.057
+    ],
+    [
+     -0.222,
+     0.922,
+     0.094
+    ],
+    [
+     -0.328,
+     1.04,
+     -0.078
+    ]
+   ],
+   "sheets": 3,
+   "fogK": 0.5,
+   "birds": 1
+  },
+  "pass": true
+ },
+ "SA2": {
+  "guards": {
+   "headTop": [
+    0.2582,
+    true,
+    "whole head + horns in frame, top >= 6 %"
+   ],
+   "eyesIn": [
+    [
+     [
+      628.1,
+      718.8
+     ],
+     [
+      451.9,
+      718.8
+     ]
+    ],
+    true,
+    "both eyes in frame"
+   ],
+   "eyesFromTop": [
+    0.3744,
+    false,
+    "eyes 24\u201330 % from the top"
+   ],
+   "aboveRidge": [
+    0.3286,
+    true,
+    "above-ridge share >= .30"
+   ],
+   "gaps": [
+    {
+     "L": [],
+     "R": [],
+     "armOff": [
+      0.826,
+      0.826
+     ]
+    },
+    true,
+    "side sky gaps (arms on screen)"
+   ],
+   "M2": [
+    [
+     0.9212,
+     0.9115
+    ],
+    true,
+    "eyes brightest"
+   ],
+   "catEars": [
+    false,
+    true,
+    "no cat ears (M5)"
+   ]
+  },
+  "IOU": [
+   0.9052,
+   false,
+   "body mask IoU vs grey-ref >= .95"
+  ],
+  "STONE": [
+   0,
+   true,
+   "exposed stone <= 20 % of the visible Giant"
+  ],
+  "RIDGE": [
+   0.5628,
+   true,
+   "ridge line 55\u201360 % down"
+  ],
+  "READ": {
+   "passed": 3,
+   "M2": [
+    0.9212,
+    0.9115,
+    0.0097
+   ],
+   "M3": 0.207,
+   "M1": 0.991,
+   "M5peaks": 1,
+   "M7": {
+    "birds": 5,
+    "min": 8.2,
+    "pass": false
+   },
+   "atLeastRef": true
+  },
+  "surface": {
+   "steps": [
+    "beard",
+    "horns",
+    "pines",
+    "value",
+    "birds"
+   ],
+   "zones": 6,
+   "base": "grey",
+   "icicles": 253,
+   "hornMat": "keratin",
+   "pines": 0,
+   "pineH": [
+    0.07,
+    0.11
+   ],
+   "pineAt": [],
+   "sheets": 3,
+   "fogK": 0.5,
+   "birds": 1
+  },
+  "pass": false
+ },
+ "SA3": {
+  "guards": {
+   "headTop": [
+    0.2086,
+    true,
+    "whole head + horns in frame, top >= 6 %"
+   ],
+   "eyesIn": [
+    [
+     [
+      616.4,
+      620.2
+     ],
+     [
+      458.8,
+      599.6
+     ]
+    ],
+    true,
+    "both eyes in frame"
+   ],
+   "eyesFromTop": [
+    0.3177,
+    false,
+    "eyes 24\u201330 % from the top"
+   ],
+   "aboveRidge": [
+    0.2517,
+    false,
+    "above-ridge share >= .30"
+   ],
+   "gaps": [
+    {
+     "L": [],
+     "R": [],
+     "armOff": [
+      0.589,
+      0.589
+     ]
+    },
+    true,
+    "side sky gaps (arms on screen)"
+   ],
+   "M2": [
+    [
+     0.938,
+     0.9089
+    ],
+    true,
+    "eyes brightest"
+   ],
+   "catEars": [
+    false,
+    true,
+    "no cat ears (M5)"
+   ]
+  },
+  "IOU": [
+   0.838,
+   false,
+   "body mask IoU vs grey-ref >= .95"
+  ],
+  "STONE": [
+   0,
+   true,
+   "exposed stone <= 20 % of the visible Giant"
+  ],
+  "RIDGE": [
+   0.5628,
+   true,
+   "ridge line 55\u201360 % down"
+  ],
+  "READ": {
+   "passed": 4,
+   "M2": [
+    0.938,
+    0.9089,
+    0.0291
+   ],
+   "M3": 0.1491,
+   "M1": 1.025,
+   "M5peaks": 7,
+   "M7": {
+    "birds": 5,
+    "min": 10.7,
+    "pass": false
+   },
+   "atLeastRef": true
+  },
+  "surface": {
+   "steps": [
+    "beard",
+    "horns",
+    "pines",
+    "value",
+    "birds"
+   ],
+   "zones": 6,
+   "base": "grey",
+   "icicles": 263,
+   "hornMat": "keratin",
+   "pineBox": [
+    [
+     -440.8,
+     63.9,
+     36
+    ],
+    [
+     -234.5,
+     256.2,
+     314.3
+    ]
+   ],
+   "pineParts": [
+    [
+     315,
+     [
+      "MeshPhysicalMaterial:false:0:true"
+     ]
+    ],
+    [
+     124481,
+     [
+      "MeshPhysicalMaterial:false:0.2:true"
+     ]
+    ],
+    [
+     351,
+     [
+      "MeshPhysicalMaterial:false:0:true"
+     ]
+    ],
+    [
+     145144,
+     [
+      "MeshPhysicalMaterial:false:0.2:true"
+     ]
+    ],
+    [
+     344,
+     [
+      "MeshPhysicalMaterial:false:0:true"
+     ]
+    ],
+    [
+     135721,
+     [
+      "MeshPhysicalMaterial:false:0.2:true"
+     ]
+    ]
+   ],
+   "pines": 12,
+   "pineH": [
+    0.07,
+    0.11
+   ],
+   "pineAt": [
+    [
+     0.223,
+     0.921,
+     0.094
+    ],
+    [
+     0.322,
+     1.03,
+     -0.019
+    ],
+    [
+     0.266,
+     0.921,
+     0.08
+    ],
+    [
+     0.304,
+     0.918,
+     0.091
+    ],
+    [
+     0.318,
+     0.99,
+     0.052
+    ],
+    [
+     0.188,
+     0.937,
+     0.094
+    ],
+    [
+     -0.318,
+     0.998,
+     0.041
+    ],
+    [
+     -0.187,
+     0.939,
+     0.093
+    ],
+    [
+     -0.24,
+     1.051,
+     -0.105
+    ],
+    [
+     -0.273,
+     1.004,
+     0.015
+    ],
+    [
+     -0.257,
+     0.946,
+     0.061
+    ],
+    [
+     -0.168,
+     0.623,
+     -0.008
+    ]
+   ],
+   "sheets": 3,
+   "fogK": 0.5,
+   "birds": 1
+  },
+  "pass": false
+ }
+}

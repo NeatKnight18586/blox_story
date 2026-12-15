@@ -50,7 +50,7 @@ test('R1 manifest (D6): ids + names only, ~20 curated hairs, ~15 props with name
   for (const h of hairs) { assert.ok(Number.isInteger(h.id) && h.name, JSON.stringify(h)); assert.ok(!/logo|brand|text|roblox\b/i.test(h.name), h.name); }
   for (const p of props) { assert.ok(Number.isInteger(p.id) && p.name && p.creator, JSON.stringify(p)); assert.ok(p.height > .5 && p.height < 20, p.name + ' height'); }
   // only small JSON: no embedded geometry / base64
-  assert.ok(readFileSync('data/roblox.json').length < 40000);
+  assert.ok(readFileSync('data/roblox.json').length < 48000);   // merge of main (sea-rope sections) + last-floor (cast / sets sections): still ids + names only
   assert.equal(execFileSync('git', ['ls-files', '--', 'assets/roblox'], {encoding: 'utf8'}).trim(), '', 'nothing under assets/roblox is tracked');
 });
 

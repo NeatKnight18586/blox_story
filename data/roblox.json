@@ -1447,7 +1447,7 @@
    },
    {
     "id": 121814793694589,
-    "name": "Accessory (🍀Cute Two-side French Braids (Brown))",
+    "name": "Accessory (\ud83c\udf40Cute Two-side French Braids (Brown))",
     "kind": "hair",
     "cat": "hair-accessory",
     "creator": "LILY & LIFFY",
@@ -1696,5 +1696,264 @@
   "max": 18,
   "minutes": 14,
   "maxBytes": 30000000
+ },
+ "candidates": [
+  {
+   "id": 14921100234,
+   "name": "Horn.002Accessory",
+   "kind": "hair",
+   "tone": "#3a2c24",
+   "test": "C1 cand_beanie (hair)"
+  },
+  {
+   "id": 6413944746,
+   "name": "Red Bear Beanie",
+   "kind": "accessory",
+   "test": "C1 cand_beanie (hat, over the hair)"
+  }
+ ],
+ "pirates": {
+  "_doc": "SEA-ROPE pirate catalog (owner D17): classic-looking items only (classic shirts / pants + simple accessories); NO layered clothing, no hyper-realistic UGC (the Roblox-vs-realistic-world contrast). scripts/v2/roblox-fetch.js --pirates discovers by these keywords, the farm cache holds the files (D6), review/cast/pirate-candidates.{png,md} lists them by number.",
+  "keywords": [
+   "pirate hat",
+   "tricorn",
+   "bandana",
+   "eyepatch",
+   "pirate shirt",
+   "pirate pants",
+   "sailor shirt",
+   "striped shirt",
+   "captain coat",
+   "deckhand"
+  ],
+  "perKeyword": 16,
+  "maxTris": 6000,
+  "types": {
+   "8": "hat",
+   "41": "hair-accessory",
+   "42": "face-accessory",
+   "43": "neck-accessory",
+   "11": "shirt",
+   "12": "pants"
+  },
+  "reject": [
+   "layered",
+   "r15",
+   "realistic",
+   "hyper",
+   "4k",
+   "hd ",
+   "3d ",
+   "photo"
+  ]
+ },
+ "sister": {
+  "_doc": "CAST-3 5 (owner 2026-12-09): the SISTER is NOT a pirate: a normal little girl in everyday clothes like the hero (casual top, pants or skirt, cute hair), classic items only (classic shirts / pants + a hair accessory), family-safe, warm but calm colours. scripts/v2/roblox-fetch.js --sister discovers by these keywords (the same paced catalog search as the pirates), scripts/v2/cast-remix.py picks 6 outfits -> review/cast/sister-candidates.png (number + catalog link); #1 is used until the owner picks.",
+  "keywords": [
+   "girl tshirt",
+   "pastel shirt",
+   "cute shirt",
+   "pink shirt",
+   "purple shirt",
+   "teal shirt",
+   "hoodie girl",
+   "jeans",
+   "girl pants",
+   "skirt",
+   "pigtails",
+   "braids",
+   "ponytail",
+   "cute hair",
+   "brown hair",
+   "blonde hair"
+  ],
+  "perKeyword": 10,
+  "maxTris": 6000,
+  "types": {
+   "41": "hair-accessory",
+   "8": "hat",
+   "11": "shirt",
+   "12": "pants"
+  },
+  "reject": [
+   "layered",
+   "r15",
+   "realistic",
+   "hyper",
+   "4k",
+   "hd ",
+   "3d ",
+   "photo",
+   "pirate",
+   "sexy",
+   "bikini",
+   "swim",
+   "lingerie",
+   "crop",
+   "goth",
+   "emo",
+   "bloody",
+   "blood",
+   "zombie",
+   "scar",
+   "costume",
+   "cosplay",
+   "anime",
+   "naruto",
+   "pokemon",
+   "sonic",
+   "mario",
+   "disney",
+   "frozen",
+   "elsa",
+   "marvel",
+   "batman",
+   "spider",
+   "roblox",
+   "bacon",
+   "adopt",
+   "girlfriend",
+   "boyfriend",
+   "gun",
+   "knife"
+  ],
+  "locked": {
+   "n": 1,
+   "shirt": 112556484120874,
+   "pants": 15785072199,
+   "hair": 74376697048250,
+   "scale": 0.85,
+   "_doc": "CAST-4 (owner 2026-12-09): candidate #1 is THE sister, locked. roblox-fetch.js --sister fetches only these pinned ids (no keyword search); cast-remix.py builds SISTER from them (a missing id = asset_loaded FAIL, never another outfit)."
+  },
+  "pin": [
+   {
+    "id": 112556484120874,
+    "cat": "shirt"
+   },
+   {
+    "id": 15785072199,
+    "cat": "pants"
+   },
+   {
+    "id": 74376697048250,
+    "cat": "hair-accessory"
+   }
+  ]
+ },
+ "crewwear": {
+  "_doc": "CAST-4 (owner 2026-12-09: \"a crew, not 12 captains\"): classic catalog head pieces + work tops for the 12 deckhands. NO skull tricorns / captain hats on the crew (the captain is the only one). Heads: bandanas, headscarves, knit caps, a sailor cap, bare heads with messy hair, at most 2 small plain hats, no two alike. Tops: vests, striped / plain work shirts, rolled sleeves; calm colours, no red / coral. roblox-fetch.js --crewwear (paced catalog search, the same code path as the sister) -> <cache>/crewwear.json; cast-remix.py classifies + picks.",
+  "keywords": [
+   "bandana",
+   "head bandana",
+   "headscarf",
+   "head wrap",
+   "knit cap",
+   "beanie",
+   "wool hat",
+   "sailor cap",
+   "sailor hat",
+   "messy hair",
+   "short brown hair",
+   "black messy hair",
+   "curly hair",
+   "vest",
+   "striped shirt",
+   "sailor shirt",
+   "work shirt",
+   "rolled sleeves shirt",
+   "plain shirt",
+   "flannel shirt",
+   "waistcoat",
+   "brown vest",
+   "leather vest",
+   "denim shirt",
+   "canvas shirt",
+   "grey shirt"
+  ],
+  "perKeyword": 8,
+  "maxTris": 6000,
+  "types": {
+   "8": "hat",
+   "41": "hair-accessory",
+   "11": "shirt"
+  },
+  "reject": [
+   "layered",
+   "r15",
+   "realistic",
+   "hyper",
+   "4k",
+   "hd ",
+   "3d ",
+   "photo",
+   "skull",
+   "tricorn",
+   "tricorne",
+   "captain",
+   "admiral",
+   "crown",
+   "horn",
+   "cat ear",
+   "bunny",
+   "anime",
+   "naruto",
+   "pokemon",
+   "sonic",
+   "mario",
+   "disney",
+   "marvel",
+   "batman",
+   "spider",
+   "roblox",
+   "bacon",
+   "adopt",
+   "girlfriend",
+   "boyfriend",
+   "gun",
+   "knife",
+   "blood",
+   "bloody",
+   "zombie",
+   "sexy",
+   "crop",
+   "costume",
+   "cosplay",
+   "red ",
+   "crimson",
+   "valk",
+   "dominus",
+   "sparkle",
+   "rainbow",
+   "neon",
+   "glow"
+  ],
+  "exclude": [
+   {
+    "id": 18573672534,
+    "why": "CAST-4 run 48230037893 lineup-c: a hood that covers the brows / eyes (face_visible FAIL)"
+   },
+   {
+    "id": 98761489652035,
+    "why": "CAST-4 run 48230037893 lineup-c: a face mask over the nose and mouth (face_visible FAIL)"
+   },
+   {
+    "id": 127934006730183,
+    "why": "CAST-4 run 48230037893 lineup-c: loud pink logo cap (calm palette)"
+   },
+   {
+    "id": 130598094970429,
+    "why": "CAST-4 run 48230037893 lineup-c: red neckerchief bow (no red on the crew)"
+   },
+   {
+    "id": 404438091,
+    "why": "CAST-4 run 48230037893 lineup-c: red neckerchief bow (no red on the crew)"
+   },
+   {
+    "id": 95545998207810,
+    "why": "CAST-4 run 48230037893 lineup-c: red brand logo print"
+   }
+  ],
+  "maxStriped": 4,
+  "accentRedShare": 0.04
  }
 }

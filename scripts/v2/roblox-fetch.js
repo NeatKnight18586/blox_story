@@ -12,6 +12,9 @@
 //   --catalog K: SEA-ROPE D17 catalog route (piratesFetch, ported for THE LAST FLOOR cast): keyword search of the public catalog with data/roblox.json section K → <cache>/K.json (numbered)
 //   --cast     : CAST-2 A, the hero parts (manifest `castHero`), each checked (asset_loaded)
 //   --store    : CAST-2 B, Creator Store character models (manifest `store`, scripts/v2/store-import.js; paced key route, 429 back-off)
+//   --sister   : CAST-3, the same catalog search with data/roblox.json `sister` (everyday kid clothes + hair) → <cache>/sister.json (CAST-4: `locked` = only the pinned owner pick)
+//   --crewwear : CAST-4, the same catalog search with data/roblox.json `crewwear` (crew heads + work tops) → <cache>/crewwear.json
+//   --pirates  : SEA-ROPE D17, keyword search of the public catalog (data/roblox.json `pirates`) → classic items fetched + digested → <cache>/pirates.json (numbered) + the report
 //   --ships    : SHIP-1b, only the manifest `ships` (the 3 fleet models) → <cache>/items/<id>.json
 //   --towns-discover : HOOK-WORLD (THE LAST FLOOR, W-TOWN): toolbox search for free town / village MODELS (manifest `townDiscover.keywords`), details
 //                (name, creator, free / public-domain flags), digest each UNTOUCHED (same digestModel as the ships) + numbers (size, parts, ground,
@@ -367,7 +370,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (flag('--discover')) { report.discover = await discover(M); writeFileSync(join(CACHE, 'candidates.json'), JSON.stringify(report.discover, null, 1)); console.log('discover', report.discover.hair.length, 'hairs', report.discover.prop.length, 'props', JSON.stringify(report.discover.tries)); }
   if (flag('--towns-discover')) { const SEC = arg('--section', 'townDiscover'); report.towns = await discoverTowns(M, SEC); writeFileSync(join(CACHE, SEC === 'townDiscover' ? 'towns.json' : SEC + '.json'), JSON.stringify(report.towns, null, 1)); console.log('towns', report.towns.candidates.filter(c => c.ok).length, 'digested of', report.towns.candidates.length, JSON.stringify(report.towns.tries)); }
   // SHIP-1b `--ships`: only the fleet ships (manifest `ships`, Creator Store models by key; the farm job `fleet`), nothing else is fetched or re-digested
-  const want = flag('--towns-discover') ? [] : flag('--towns') ? (M.towns ?? []).map(x => ({...x, kind: 'prop'})) : flag('--ships') ? (M.ships ?? []).map(x => ({...x, kind: 'prop'})) : [...M.hair.map(h => ({...h, kind: 'hair'})), ...M.props.map(p => ({...p, kind: 'prop'})), ...M.animations.ids.map(a => ({...a, kind: 'animation'}))];
+  const want = flag('--towns-discover') ? [] : flag('--towns') ? (M.towns ?? []).map(x => ({...x, kind: 'prop'})) : flag('--ships') ? (M.ships ?? []).map(x => ({...x, kind: 'prop'})) : [...(M.candidates ?? []).map(c => ({...c})), ...M.hair.map(h => ({...h, kind: 'hair'})), ...M.props.map(p => ({...p, kind: 'prop'})), ...M.animations.ids.map(a => ({...a, kind: 'animation'}))];
   if (flag('--candidates') && existsSync(join(CACHE, 'candidates.json'))) { const C = JSON.parse(readFileSync(join(CACHE, 'candidates.json'), 'utf8')); const have = new Set(want.map(w => w.id));
     for (const h of C.hair) if (!have.has(h.id)) want.push({...h, kind: 'hair', candidate: true}); for (const p of C.prop) if (!have.has(p.id)) want.push({...p, kind: 'prop', candidate: true}); }
   if (flag('--discover')) for (const w of want) if (w.kind === 'prop' && !w.creator && !w.candidate) { await sleep(350); const d = await details(w.id); if (d.creator) Object.assign(w, {creator: d.creator, storeName: d.name}); }
@@ -378,6 +381,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     report.items.push({id: w.id, kind: w.kind, name: d.name ?? w.name, creator: w.creator ?? d.creator ?? null, unionBoxes: d.unionBoxes ?? 0, ok: d.ok, why: d.why ?? null, tris: d.tris ?? null, source: d.source ?? null, candidate: !!w.candidate});
   }
   if (flag('--catalog')) await piratesFetch(M, report, arg('--catalog'));   // THE LAST FLOOR cast: the ported catalog route with a manifest section by name
+  if (flag('--pirates')) await piratesFetch(M, report);   // SEA-ROPE D17
+  if (flag('--sister')) await piratesFetch(M, report, 'sister');
+  if (flag('--crewwear')) await piratesFetch(M, report, 'crewwear');   // CAST-4: crew heads (bandanas, headscarves, knit caps, sailor cap, messy hair) + work tops, numbered, <cache>/crewwear.json   // CAST-3 5: sister candidates (casual shirts / pants / hair), numbered, <cache>/sister.json
   // CAST-2 A: the hero's parts, each one checked (asset_loaded): a missing id is listed by id, never replaced
   if (flag('--cast')) { const H = M.castHero, rows = [];
     for (const it of H.items) { let d = existsSync(join(CACHE, 'items', `${it.id}.json`)) ? JSON.parse(readFileSync(join(CACHE, 'items', `${it.id}.json`), 'utf8')) : null;

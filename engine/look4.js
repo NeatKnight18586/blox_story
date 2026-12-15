@@ -14,7 +14,8 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 export async function loadLooks4(base) { return (await fetch(new URL('looks4.json', base))).json(); }
 
-export function createLookV4(scene, renderer, presets, {initial = 'comedy', fogStart = 0} = {}) {   // tuft 1B fix (opt-in fogStart): no height fog within fogStart of the camera
+export function createLookV4(scene, renderer, presets, {initial = 'comedy', fogStart = 0, noClouds = false} = {}) {   // look-dev 3 opt-in noClouds: a plain sky (no puffy cloud layer)
+   // tuft 1B fix (opt-in fogStart): no height fog within fogStart of the camera
   const first = presets[initial];
   patchHeightFog({...(first.v4.heightFog ?? {amount: 0}), ...(fogStart ? {start: fogStart} : {})});   // ShaderChunk patch before anything compiles (one fog model per episode)
   if (first.v4.grade) patchGrade(first.v4.grade);   // Look Signature (opt-in v4.grade): one global grade chunk per episode, before anything compiles
@@ -98,7 +99,7 @@ export function createLookV4(scene, renderer, presets, {initial = 'comedy', fogS
     apply(name) {
       const P = presets[name] ?? presets[initial]; cur = presets[name] ? name : initial;
       L.apply(P.base); renderer.toneMappingExposure = P.base.exposure; renderer.toneMapping = P.v4.toneMapping === 'Neutral' ? T.NeutralToneMapping : T.AgXToneMapping;   // 2b: comedy Khronos PBR Neutral
-      clouds.visible = P.v4.clouds === 'puffy'; catcher.material.opacity = P.v4.shadowCatcher;
+      clouds.visible = P.v4.clouds === 'puffy' && !noClouds; catcher.material.opacity = P.v4.shadowCatcher;
       if (P.v4.cloudTint || cloudMesh.material.userData.tinted) { cloudMesh.material.color.set(P.v4.cloudTint ?? '#ffffff'); cloudMesh.material.userData.tinted = true; }   // Phase 1E (opt-in v4.cloudTint): warm clouds at golden hour / dusk
       if (P.v4.skyMid && L.sky.material.uniforms.mid) L.sky.material.uniforms.mid.value.set(P.v4.skyMid);
       if (P.v4.haze) { hazeCol ??= calibrateHaze(P); scene.fog.color.copy(hazeCol); }   // Look Signature: distant haze in the scene's average colour (fixed calibration view: same colour in any render order)
