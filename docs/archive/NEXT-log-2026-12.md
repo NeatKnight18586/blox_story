@@ -88,3 +88,8 @@ Colour lab run 48681710979 + hook sheet run 48686609380. Diagnosis: haze applied
 - data/roblox.json `lastfloorCast3` + roblox-fetch.js `--pinned` (exact ids + 4 store models); farm `lfcast3` route in assets.yml (prep pinned, cast shard + swatches, collect → cast-sheet-3, cast3-tiles, cast3.txt / cast3-sheet.json).
 - Visibility gate: engine/fixtures/lastfloor/cast.js `visibility(i, listed)` (mask render, item px in its head / bust region ≥ 1 %). Scarf: tube .135/.15 → .095/.105, ring path in to the neck, RAIN #7C8EA0 → #6A8AB4.
 - Run 49449602098: 14/15 looks PASS; FAIL Dad b hair 376548738 (0.49 % under the Stetson). Hook 0/0/0. By eye: bald first pair tiles (texture race, fixed in the fixture after the run: show() waits for maps; gate before shots + mapsLoaded). Defects: Dad a straw hat red band, Stetson rainbow, Gold kid b lilac pigtails, New13 b two-tone bob, New13 apricot near skin, Mom hair vs the silver-haired hero.
+
+## 2026-12-15 CAST 4 session
+- Parts 1-3: NEW13 a moss tunic (mosstop #879360; palette moss #7F8A5C measured .43 < .45 as a top), DAD a hat 84675967666946, MOM a hair 16358815092 (both pinned in lastfloorCast3 + LICENSES), looks b/c retired.
+- Part 4: run 49515679162 (lfcast4). The farm commit step hit a bash typo (`fi if`), fixed. Sheet built in-session from the run's own artifacts.
+- Result: 4 of 5 roles clean, hook match 0. Dad a FAIL: the hat id was picked by keyword + thumbnail colour without seeing it, and it is a cat/watermelon hat covering the face. Lesson: pick a new item from a rendered candidate, never from keyword + mean colour.
