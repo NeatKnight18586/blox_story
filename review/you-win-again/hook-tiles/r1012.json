@@ -137,43 +137,53 @@
    "statues": [
     {
      "i": 1,
-     "beanie": false
+     "beanie": false,
+     "pose": "idle"
     },
     {
      "i": 2,
-     "beanie": false
+     "beanie": false,
+     "pose": "shrug"
     },
     {
      "i": 3,
-     "beanie": false
+     "beanie": false,
+     "pose": "thinker"
     },
     {
      "i": 4,
-     "beanie": false
+     "beanie": false,
+     "pose": "idle"
     },
     {
      "i": 5,
-     "beanie": false
+     "beanie": false,
+     "pose": "point"
     },
     {
      "i": 6,
-     "beanie": true
+     "beanie": true,
+     "pose": "idle"
     },
     {
      "i": 7,
-     "beanie": false
+     "beanie": false,
+     "pose": "wave"
     },
     {
      "i": 8,
-     "beanie": false
+     "beanie": false,
+     "pose": "idle"
     },
     {
      "i": 9,
-     "beanie": false
+     "beanie": false,
+     "pose": "sit"
     },
     {
      "i": 10,
-     "beanie": false
+     "beanie": false,
+     "pose": "idle"
     }
    ],
    "axe": {
@@ -215,7 +225,7 @@
    "error": null
   }
  },
- "_buildSec": 49,
+ "_buildSec": 57,
  "10a": {
   "file": "R10a.png",
   "pass": true,
@@ -295,85 +305,67 @@
    "rule": {
     "min": 0.08,
     "union": [
-     "hero",
-     "crowd"
+     "hero"
     ],
     "unocc": [
-     "hero",
-     "crowd"
+     "hero"
     ],
     "hide": [],
-    "need": []
+    "need": [
+     "crowd"
+    ]
    },
-   "covered": 0.3052,
+   "covered": 0.6771,
    "unoccluded": {
-    "hero": 0.953,
-    "crowd": 0.918
+    "hero": 0.99
    },
-   "clearance": 37.81,
+   "clearance": 5.5,
    "pixels": {
-    "hero": 10799,
-    "crowd": 14537,
-    "prop": 186,
-    "agora": 72268,
-    "house": 455,
-    "sign": 3138,
-    "other": 534
+    "hero": 64634,
+    "crowd": 10776,
+    "agora": 24337,
+    "house": 229,
+    "sign": 4443,
+    "other": 386
    }
   },
   "sol": {
    "ok": true,
    "slide": 0,
-   "tried": 1,
+   "tried": 0,
    "why": null
   },
   "cam": {
    "pos": [
-    4,
-    4.43,
-    28.84
+    6,
+    5.2,
+    11.6
    ],
    "target": [
-    6.51,
-    2.75,
-    4.99
+    6,
+    5,
+    3.6
    ],
    "fov": 36,
-   "sunAngle": 121
+   "sunAngle": 115
   },
   "lt": 0,
-  "size": "M",
-  "shot": "GROUP",
+  "size": "CU",
+  "shot": "CLOSE",
   "beat": "story",
-  "heights": {
-   "hero": 0.402,
-   "folk0": 0.402,
-   "folk1": 0.386
-  },
+  "heights": {},
   "faces": [
    {
     "id": "hero",
     "face": 1,
-    "facing": 0.91
-   },
-   {
-    "id": "folk0",
-    "face": 1,
-    "facing": 0.24
-   },
-   {
-    "id": "folk1",
-    "face": 1,
-    "facing": 0.06
+    "facing": 1
    }
   ],
-  "sunAngle": 121,
+  "sunAngle": 115,
   "subjects": [
-   "HERO",
-   "FOLK:folk0",
-   "FOLK:folk1"
+   "HERO"
   ],
-  "sec": 2
+  "sec": 3
  },
  "12a": {
   "file": "R12a.png",
@@ -396,53 +388,52 @@
      "sign"
     ]
    },
-   "covered": 0.1593,
+   "covered": 0.6094,
    "unoccluded": {
-    "mino": 0.997
+    "mino": 0.977
    },
-   "clearance": null,
+   "clearance": 9.3,
    "pixels": {
-    "banner": 1085,
-    "prop": 1481,
-    "agora": 58418,
-    "house": 226,
-    "bed": 99,
-    "sign": 683,
-    "other": 172,
-    "mino": 1830
+    "banner": 2223,
+    "agora": 66469,
+    "house": 130,
+    "bed": 267,
+    "sign": 5001,
+    "other": 150,
+    "mino": 43257
    }
   },
   "sol": {
    "ok": true,
    "slide": 0,
-   "tried": 1,
+   "tried": 0,
    "why": null
   },
   "cam": {
    "pos": [
-    6.51,
-    28.55,
-    58.04
+    13,
+    9,
+    12.4
    ],
    "target": [
-    -6.4,
-    4.78,
-    6.24
+    2.9,
+    3.8,
+    6.9
    ],
-   "fov": 44,
-   "sunAngle": 101
+   "fov": 54,
+   "sunAngle": 53.6
   },
-  "lt": 1.5,
+  "lt": 0,
   "size": "W",
   "shot": "DRONE_WIDE",
   "beat": "story",
   "heights": {},
   "faces": [],
-  "sunAngle": 101,
+  "sunAngle": 53.6,
   "subjects": [
    "MINO",
    "SIGN"
   ],
-  "sec": 1
+  "sec": 2
  }
 }
