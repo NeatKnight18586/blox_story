@@ -1,0 +1,82 @@
+reel: review/you-win-again/reel-v1.mp4 4.7 MB, 120.94 s, 1814 frames @ 15 fps, 1814 rendered, voice yes
+HARD gates: PASS (black 0, missing frames 0, assets 0, camera-in/behind-geometry 0, limbs 0, shard errors 0)
+SOFT: shots 45, luma in V1 band 38/45, mean luma 0.47, durations 0.9-5.3 s (mean 2.7), cuts/10 s [5, 3, 5, 4, 3, 4, 4, 3, 4, 2, 5, 3, 0]
+MISSING / ASSUMPTION:
+  shot 3 MISSING: the kid's beanie edge in the lower corner
+  shot 4 MISSING: lidless snake eyes staring at the lens (no snake-eye decals)
+  shot 6 MISSING: banner being raised
+  shot 7 MISSING: jar shaking motion (held at a tilt)
+  shot 9 MISSING: Minotaur scratching his head (a prop has no rig)
+  shot 10 MISSING: HERO's raised hand ignored (seated pose only)
+  shot 10 MISSING: the scroll (the teacher holds nothing)
+  shot 12 MISSING: dust cloud timed to the pass (kit dust follows the chariot only)
+  shot 13 MISSING: the pet peeking out from UNDER the bench
+  shot 14 MISSING: the sheet pulled up; lying in bed
+  shot 15 MISSING: cross-legged sitting (R6 sit only)
+  shot 17 MISSING: actual contact with the beanie
+  shot 18 MISSING: the carrying / placing animation
+  shot 19 MISSING: eating
+  shot 21 MISSING: turning his back on the open door
+  shot 23 MISSING: the crowd turning toward Mae
+  shot 25 MISSING: reverse shot on Medusa's huge eyes
+  shot 26 MISSING: the wide of the crowd all facing forward (second lock row)
+  shot 27 MISSING: hand on cloth contact
+  shot 28 MISSING: over-Mae shot with HERO readable in the crowd
+  shot 29 MISSING: desaturated flashback grade
+  shot 29 MISSING: 0.7 s silence is a picture hold, not audio
+  shot 30 MISSING: crowd eyes sliding off the kid
+  shot 31 MISSING: hands exactly over her eyes
+  shot 31 MISSING: the hug
+  shot 34 MISSING: the eye-turn from Mae to the tiers; the hero eyeline-match cut
+  shot 36 MISSING: the slither path up the stairs; the hero picking it up
+  shot 37 MISSING: stepping over feet; stepping between Mae and Medusa
+  shot 38 MISSING: true over-the-shoulder composition
+  shot 40 MISSING: the sundial shadow stopping before the last line (only 2 s on the dial in this shot is not shown)
+  shot 41 MISSING: plinths emptying one by one; kids re-appearing in the tiers
+  shot 42 MISSING: hand to mouth
+  shot 43 MISSING: the pet back in Medusa's hair
+  shot 44 MISSING: a warm doorway light
+  shot 1 ASSUMPTION: MEDUSA unblinking stare = the neutral face (no dedicated wide-stare face art)
+  shot 1 ASSUMPTION: ZEUS + jar small at the stage-left mark, not at the stage edge
+  shot 2 ASSUMPTION: blink = 2 frames of the vector closed-eye face (carry-in fix: setFace6 blinkVector)
+  shot 3 ASSUMPTION: low angle from beside the kid; the kid's beanie edge in the lower corner is not staged
+  shot 4 ASSUMPTION: 2-3 snake heads = the wig's snakes as modelled (no separate lidless-eye art)
+  shot 5 ASSUMPTION: 10 marble kids in the pose-library poses (idle/shrug/thinker/point/sit)
+  shot 6 ASSUMPTION: the banner is the built Blink Day banner (hung, not shown going up)
+  shot 7 ASSUMPTION: "shakes the jar" = fistPump while holding it
+  shot 8 ASSUMPTION: stare pose = heroPose (no dedicated stare pose); townsfolk walk past with their R6 walk cycle
+  shot 9 ASSUMPTION: Minotaur is a static store prop, axe removed
+  shot 10 ASSUMPTION: HERO's empty seat in view 2 = hero not on the bench
+  shot 12 ASSUMPTION: the chariot-bus rolls at its kit speed along the street
+  shot 13 ASSUMPTION: no bench-peek animation: the pet sits beside his feet
+  shot 14 ASSUMPTION: hero sits up in bed (no lying pose); the pet's blink = eye decal swap
+  shot 15 ASSUMPTION: cross-legged = the R6 sit pose
+  shot 17 ASSUMPTION: the beanie poke = Mae's point pose toward him
+  shot 18 ASSUMPTION: "sets plates" = plates appear (3, then the 4th)
+  shot 19 ASSUMPTION: no eating animation; a puzzled face on the seated hero
+  shot 20 ASSUMPTION: the candle burns down over the shot (kit candleAt(t))
+  shot 21 ASSUMPTION: "turns his back" = he stays in the doorway (no turn animation)
+  shot 22 ASSUMPTION: the empty bed spot = no hero on the bed
+  shot 23 ASSUMPTION: Zeus reading the scroll = idle (no scroll prop)
+  shot 24 ASSUMPTION: Mae walks the aisle then the dial is shown top-down
+  shot 25 ASSUMPTION: Mae stands in the orchestra facing the stage; the reverse on Medusa's eyes is not cut
+  shot 26 ASSUMPTION: shouting = fistPump + yell face; the crowd-wide second image (nobody turns) is merged into shot 27/28 staging
+  shot 27 ASSUMPTION: grabbing the sleeve = reaching toward her; Mom looks at the stage
+  shot 28 ASSUMPTION: Mae looks up toward the tiers (face + head level); over-the-shoulder on Hero not cut
+  shot 29 ASSUMPTION: flashback = the frame-0 staging wider; the desaturated grade is NOT applied (no per-shot grades)
+  shot 30 ASSUMPTION: the crowd looking away is not staged
+  shot 31 ASSUMPTION: hands over her eyes = facepalm pose; the hug = the two kids side by side
+  shot 32 ASSUMPTION: the stare-off montage = shot 16's staging reused (call 1)
+  shot 33 ASSUMPTION: eyes closed on purpose = the sleepy face, then a smile
+  shot 34 ASSUMPTION: Medusa faces the tiers (yaw 0); camera on her HEAD box, not her body
+  shot 35 ASSUMPTION: the beanie statue is the marble hero body (clue C3), slot 6
+  shot 36 ASSUMPTION: the pet is placed on the aisle (no slither animation); blink at the end
+  shot 37 ASSUMPTION: he walks the aisle toward the stage; stepping over feet is not staged
+  shot 38 ASSUMPTION: tiny hero vs Medusa = group frame from the side (over-the-shoulder not cut)
+  shot 39 ASSUMPTION: face swap calm (neutral) -> moved (sad_soft) at mid-shot
+  shot 40 ASSUMPTION: looking away = she turns her body 90 deg; the sundial stop is not a second image
+  shot 42 ASSUMPTION: Mom turns around in her seat to face the aisle where the hero stands
+  shot 43 ASSUMPTION: the pet in her hair = not staged (it stays a ground prop elsewhere)
+  shot 44 ASSUMPTION: Mom's warm light in the doorway = Mom standing there (no extra light)
+  shot 45 ASSUMPTION: final close two-shot; Mae's laugh = the laugh face
+FIVE WEAKEST: #28 TH close: luma 0.21 outside .38-.62; 1 MISSING | #25 TH close: luma 0.29 outside .38-.62; 1 MISSING | #26 TH close: luma 0.35 outside .38-.62; 1 MISSING | #42 TH medium: luma 0.35 outside .38-.62; 1 MISSING | #27 TH detail: luma 0.37 outside .38-.62; 1 MISSING

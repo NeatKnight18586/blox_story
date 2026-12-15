@@ -1,0 +1,12 @@
+reel: review/you-win-again/reel-v1.mp4 4.7 MB, 120.94 s, 1814 frames @ 15 fps, 1814 rendered, voice yes
+HARD gates: PASS (black 0, missing frames 0, assets 0, camera-in/behind-geometry 0, limbs 0, shard errors 0)
+SOFT: shots 45, luma in V1 band 38/45, mean luma 0.47, durations 0.9-5.3 s (mean 2.7), cuts/10 s [5, 3, 5, 4, 3, 4, 4, 3, 4, 2, 5, 3, 0]
+MISSING / ASSUMPTION:
+  shot 3 MISSING: the kid's beanie edge in the lower corner
+  shot 4 MISSING: lidless snake eyes staring at the lens (no snake-eye decals)
+  shot 6 MISSING: banner being raised
+  shot 7 MISSING: jar shaking motion (held at a tilt)
+  shot 9 MISSING: Minotaur scratching his head (a prop has no rig)
+  shot 10 MISSING: HERO's raised hand ignored (seated pose only)
+  shot 10 MISSING: the scroll (the teacher holds nothing)
+  shot 12 MISSING: dust cloud timed to the pass (kit dust follows the chariot only)
