@@ -284,6 +284,55 @@
    "rootMaxDeg": 1.08,
    "hipMaxDeg": 90
   },
+  "rbx_fall": {
+   "pass": true,
+   "worst": 0.529,
+   "joints": {
+    "head": {
+     "worst": 0.382,
+     "at": 33,
+     "fails": 0
+    },
+    "leftShoulder": {
+     "worst": 0.529,
+     "at": 72,
+     "fails": 0
+    },
+    "rightShoulder": {
+     "worst": 0.502,
+     "at": 72,
+     "fails": 0
+    },
+    "leftHip": {
+     "worst": 0.42,
+     "at": 34,
+     "fails": 0
+    },
+    "rightHip": {
+     "worst": 0.283,
+     "at": 27,
+     "fails": 0
+    },
+    "rootRot": {
+     "worst": 0.115,
+     "at": 33,
+     "fails": 0
+    }
+   },
+   "rootVel": {
+    "worst": 0.255,
+    "at": 33,
+    "fails": 0
+   },
+   "gap": 0,
+   "pen": 0,
+   "belowCm": 0,
+   "cornerCm": 0,
+   "slideCm": 0.91,
+   "slideAt": 30,
+   "rootMaxDeg": 1.08,
+   "hipMaxDeg": 13
+  },
   "rbx_climb": {
    "pass": true,
    "worst": 0.811,
@@ -602,6 +651,11 @@
   },
   "rbx_sit": {
    "played": "tse sit",
+   "styles": "none",
+   "byId": "no easing field (digest predates R2b2 or no Pose easing)"
+  },
+  "rbx_fall": {
+   "played": "tse fall",
    "styles": "none",
    "byId": "no easing field (digest predates R2b2 or no Pose easing)"
   },
