@@ -21,7 +21,13 @@ Current episode: stories/sea-rope ("The Sea Takes One Rope"): script.txt + voice
 ## Process
 Previs before animatic, sequence by sequence, owner approves each: HOOK (F1–F4) → MIDDLE → CLIMAX + PAYOFF → FINAL render. One phase per session; save as you go; the farm (20 shards, keywords on LINE 1 of assets/farm.request) always commits review images; the session opens its own sheets before reporting (LESSONS 1).
 
+## Later (queued, not now)
+- D/D2 group shot: solve inside the hook previs (not by more set tweaking).
+- Lanterns visible in frame (they read as none on the deck set).
+- Kraken arm in E.
+
 ## Where we are (2026-12-15)
-- Golden shots SAVED (owner-approved, dressed): DS-Ad, DS-A2d, DS-B, DS-C, DS-E2 (tests/v2/golden-shots*, farm check dHash distance 0).
-- Run 49435341194 (worldFix for D/D2/E): D FAIL luma 0.38, D2 FAIL luma 0.29. The fix put floor props and edge stacks in frame, but the big crate/barrel stacks now stand IN FRONT of the hero and sister (face 0 %, body 10-18 %); only the captain shows (body 88-89 %). No lantern visible in any frame; E has no kraken in view.
-- Next: move edge stacks outward or shrink them so they do not cover the pair, lift D/D2 exposure (trim limit), find where lanterns land on screen (log says in view, but they read as none), kraken position for E.
+- Golden shots SAVED (owner-approved, dressed): DS-Ad, DS-A2d, DS-B, DS-C, DS-E2. Run 49435341194 (worldFix): D FAIL luma 0.38, D2 FAIL luma 0.29; edge stacks cover the pair, no lantern/kraken in view (see Later).
+- ANIM-1 (this session): animation kit built. engine/animlib.js + data/animlib.json (Roblox R6 Animate/emote clips via farm cache + 6 authored acting poses), player = 0.2 s crossfade, pure in t; scripts/v2/anim-fetch.js; farm keyword `anim` -> review/sea-rope/anim-sheet.png + anim.mp4.
+- Round 1 farm: 360/360 video + 19/19 sheet frames rendered, joint gap 0; FAILED seams (exposure differed per shard, video luma 0.33). Round 2 pins exposure to a 1/6-stop grid.
+- Next: owner looks at anim-sheet.png / anim.mp4; then SHOT KIT + HOOK previs F1-F4 with these clips.
