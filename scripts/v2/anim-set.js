@@ -49,7 +49,7 @@ const nSet = Math.round(BASE.t * FPS);
 const render = () => p.evaluate(([n, w, h]) => window.__episode.renderFrameSea(n, w, h), [nSet, W, H]);
 const warm = async light => { await p.evaluate(([light]) => { window.__episode.sea.viewOverride = {t0: 0, cam: {p: [0, 60, 120], t: [0, 0, 0], fov: 50, light}}; }, [light]); await render(); };
 const lumaOf = b => { const im = decodePng(b); let sum = 0; for (let k = 0; k < im.w * im.h; k++) sum += .299 * im.rgb[k * 3] + .587 * im.rgb[k * 3 + 1] + .114 * im.rgb[k * 3 + 2]; return sum / (im.w * im.h) / 255; };
-const enter = async fr => { await warm('dusk'); const rep = await p.evaluate(([id, t, f]) => window.__episode.sea.stage.enter(id, t, f).then(r => JSON.parse(JSON.stringify(r))), [SET.id, BASE.t, fr]); await warm('dusk'); if (rep.fails?.length) throw Error('set not built: ' + rep.fails.join(' | ').slice(0, 400)); return rep; };
+const enter = async fr => { await warm('dusk'); const rep = await p.evaluate(([id, t, f]) => window.__episode.sea.stage.enter(id, t, f).then(r => JSON.parse(JSON.stringify(r))), [SET.id, BASE.t, fr]); await p.evaluate(() => window.__A.reset()); await warm('dusk'); if (rep.fails?.length) throw Error('set not built: ' + rep.fails.join(' | ').slice(0, 400)); return rep; };
 // ONE episode exposure: the deck-set calibration on the reference frame, then the same per-frame trim rule on the DS-Ad rest frame; every frame of this review uses that one number
 async function exposureFor() {
   const E = BASE.exposure, ref = SET.frames.find(f => f.id === E.ref); let e = E.start;
@@ -68,6 +68,9 @@ const PAGE = async () => {
   const reg = L.buildLibrary({tse, byId}, M.animations.play, D, {r2c: true}), rep = L.libraryReport(reg, D);
   rep.ids = Object.fromEntries(Object.entries(M.animations.play).filter(([n, e]) => e?.id && !n.startsWith('_')).map(([n, e]) => [n, e.id])); rep.tse = !!tse; rep.byId = Object.keys(byId);
   const rest = {}, A = {reg, rep, rest, gaps: {}};
+  // the rest pose every golden camera was solved from (parts/seacast.js: applyPoseSample(samplePose('idle', 0))): enter() resets a mark's position / yaw but NOT the pose left by the previous frame, so the camera (solved from the eye points) differed per shard
+  const PO = await import('/engine/poses.js');
+  A.reset = () => { for (const id of ['HERO', 'SISTER', 'KNOTMASTER', 'CREW01']) { const a = S.cast.actors[id]; PO.applyPoseSample(a, PO.samplePose('idle', 0), {position: a.root.position.toArray(), yaw: a.root.rotation.y}); a.root.updateMatrixWorld(true); } };
   A.capture = id => { const a = S.cast.actors[id]; a.root.updateMatrixWorld(true); rest[id] = {pos: a.root.position.toArray(), yaw: a.root.rotation.y, k: a.root.scale.y, build: a.build ?? 'adult_m'}; return rest[id]; };
   A.pose = (id, track, t, o = {}) => { const a = S.cast.actors[id], r = rest[id], cl = L.playSample(reg, track, t, {seed: a.blinkSeed ?? 1, build: r.build});
     AC.driveActor(a, t, {keys: [[0, 'idle']], acting: () => cl.sample, origin: {position: o.pos ?? r.pos, yaw: o.yaw ?? r.yaw}, fps: 60}); a.root.updateMatrixWorld(true);

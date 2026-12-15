@@ -1,2 +1,2 @@
 anim force
-# ANIM-1 round 3: seam forensics (state fingerprints + diff montage): round 2 pinned exposure identically in all shards but the same 11 seams still differ.
+# ANIM-1 round 4: root cause of the seams = the camera was solved from eye points of the pose left by the previous frame; every actor is reset to the seacast rest pose after enter().
