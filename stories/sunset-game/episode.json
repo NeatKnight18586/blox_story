@@ -3812,7 +3812,8 @@
    },
    "giant": {
     "preset": "HOOK_POWER"
-   }
+   },
+   "frame": false
   },
   {
    "id": "S02",
@@ -3867,7 +3868,8 @@
     "preset": "HOOK_POWER",
     "cam": "shoulder",
     "who": "milo"
-   }
+   },
+   "frame": false
   },
   {
    "id": "S03",
@@ -3956,7 +3958,8 @@
     "preset": "HOOK_POWER",
     "cam": "shoulder",
     "who": "hero"
-   }
+   },
+   "frame": false
   },
   {
    "id": "S05",
@@ -4187,7 +4190,8 @@
    ],
    "giant": {
     "preset": "HOOK_POWER"
-   }
+   },
+   "frame": false
   },
   {
    "id": "S07",
@@ -4720,7 +4724,7 @@
    "id": "S15",
    "at": 41.067,
    "tpl": {
-    "kind": "mcu",
+    "kind": "ms",
     "who": "hero"
    },
    "loc": "homeDining",
@@ -4993,7 +4997,8 @@
    },
    "giant": {
     "preset": "HOOK_POWER"
-   }
+   },
+   "frame": false
   },
   {
    "id": "S19",
@@ -5039,7 +5044,8 @@
    "giant": {
     "preset": "HOOK_POWER",
     "cam": "ecu"
-   }
+   },
+   "frame": false
   },
   {
    "id": "S20",
@@ -5092,7 +5098,8 @@
    },
    "giant": {
     "preset": "HOOK_POWER"
-   }
+   },
+   "frame": false
   },
   {
    "id": "S21",
@@ -5137,7 +5144,8 @@
     "preset": "HOOK_POWER",
     "cam": "shoulder",
     "who": "hero"
-   }
+   },
+   "frame": false
   },
   {
    "id": "S22",
@@ -5189,7 +5197,8 @@
    "giant": {
     "preset": "HOOK_POWER",
     "cam": "mouth"
-   }
+   },
+   "frame": false
   },
   {
    "id": "S23",
@@ -5248,7 +5257,8 @@
     "preset": "HOOK_POWER",
     "cam": "shoulder",
     "who": "hero"
-   }
+   },
+   "frame": false
   },
   {
    "id": "S24",
@@ -5391,7 +5401,8 @@
    },
    "giant": {
     "preset": "HOOK_POWER"
-   }
+   },
+   "frame": false
   },
   {
    "id": "S26",
@@ -5443,7 +5454,8 @@
    "giant": {
     "preset": "HOOK_POWER",
     "cam": "mouth"
-   }
+   },
+   "frame": false
   },
   {
    "id": "S27",
@@ -5508,7 +5520,8 @@
    },
    "giant": {
     "preset": "HOOK_POWER"
-   }
+   },
+   "frame": false
   },
   {
    "id": "S28",
@@ -5642,7 +5655,8 @@
    "giant": {
     "preset": "HOOK_POWER",
     "cam": "ecu"
-   }
+   },
+   "frame": false
   },
   {
    "id": "S30",
@@ -5693,7 +5707,8 @@
     "preset": "LEAN_DOWN",
     "cam": "shoulder",
     "who": "hero"
-   }
+   },
+   "frame": false
   },
   {
    "id": "S31",
@@ -5781,7 +5796,8 @@
    "giant": {
     "preset": "TIRED_HUNCH",
     "cam": "plaza"
-   }
+   },
+   "frame": false
   },
   {
    "id": "S33",
@@ -5838,7 +5854,8 @@
    "giant": {
     "preset": "IT_MARK",
     "cam": "plaza"
-   }
+   },
+   "frame": false
   },
   {
    "id": "S34",
@@ -6084,7 +6101,8 @@
    },
    "giant": {
     "preset": "HOOK_POWER"
-   }
+   },
+   "frame": false
   },
   {
    "id": "S38",
@@ -6155,7 +6173,8 @@
     "preset": "HOOK_POWER",
     "cam": "shoulder",
     "who": "hero"
-   }
+   },
+   "frame": false
   },
   {
    "id": "S39",
@@ -6307,7 +6326,8 @@
    },
    "giant": {
     "preset": "KNEEL_SMILE"
-   }
+   },
+   "frame": false
   },
   {
    "id": "S41",
@@ -6565,7 +6585,8 @@
      8.2
     ],
     "fov": 60
-   }
+   },
+   "frame": false
   },
   {
    "id": "S45",
@@ -12662,7 +12683,7 @@
   "row 12: tpl wide — place: kept as actor blocking only (the camera never reads it)",
   "row 13: tpl wide — place: kept as actor blocking only (the camera never reads it)",
   "row 14: tpl two — place: kept as actor blocking only (the camera never reads it)",
-  "row 15: tpl mcu — place: kept as actor blocking only (the camera never reads it)",
+  "row 15: tpl ms — place: kept as actor blocking only (the camera never reads it)",
   "row 16: tpl two — place: kept as actor blocking only (the camera never reads it)",
   "row 17: tpl wide — place: kept as actor blocking only (the camera never reads it)",
   "row 20: tpl wide — ignored cam: fov:",

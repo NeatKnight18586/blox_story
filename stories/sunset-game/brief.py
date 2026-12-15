@@ -35,7 +35,7 @@ SHOTS = [
  S([19], mood='comedy', size='wide', move='static-drift', subj='kd', tpl='wide kd', note='teammates groan'),
  S([20, 21], 20, mood='emotion', size='wide', move='static-drift', subj='milo', tpl='wide milo', note='no lie-on-back pose (FIXLIST)'),
  S([22, 23], 22, mood='emotion', size='medium', move='push', subj='grandma', tpl='two grandma hero', note='Grandma pulls him in'),
- S([24, 25], 25, mood='emotion', size='close', move='push', subj='hero', tpl='mcu hero', note='low window missing (FIXLIST)'),
+ S([24, 25], 25, mood='emotion', size='close', move='push', subj='hero', tpl='ms hero', note='low window missing (FIXLIST)'),
  S([26], mood='tension', size='medium', move='static-drift', subj='hero', tpl='two hero grandma', note='slips out of her grip'),
  S([27], mood='awe', size='wide', move='push', subj='hero', tpl='wide hero', note='first time at sunset'),
  S([28, 29], 29, mood='awe', size='wide', move='push', subj='hero', giant='HOOK_POWER', gcam='frameC', cam='push: .94', note='the ground shakes; the Giant rises', fx=[('shake', 'shakes')]),

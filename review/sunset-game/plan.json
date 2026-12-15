@@ -10,8 +10,8 @@
    "size": "wide",
    "move": "push",
    "loc": "sunsetPlaza",
-   "speed": 11,
-   "subject": "hero@88,54",
+   "speed": 0,
+   "subject": "hero@88,63",
    "why": "awe: In this world, if the Giant says your name, you freeze."
   },
   {
@@ -22,7 +22,7 @@
    "size": "wide",
    "move": "static-drift",
    "loc": "sunsetPlaza",
-   "speed": 307,
+   "speed": 2,
    "subject": "milo@50,45",
    "why": "tension: Until spring. Tonight, it calls my best friend."
   },
@@ -46,8 +46,8 @@
    "size": "medium",
    "move": "static-drift",
    "loc": "sunsetPlaza",
-   "speed": 110,
-   "subject": "hero@33,41",
+   "speed": 3,
+   "subject": "hero@50,28",
    "why": "tension: I'm the only kid the Giant can't freeze."
   },
   {
@@ -58,9 +58,9 @@
    "size": "wide",
    "move": "static-drift",
    "loc": "sunsetPlaza",
-   "speed": 0,
+   "speed": 1856,
    "subject": "kc@34,33",
-   "why": "comedy: I've also never been picked."
+   "why": "comedy: ka:cheer; kf:point; kk:point"
   },
   {
    "id": "S06",
@@ -82,7 +82,7 @@
    "size": "medium",
    "move": "static-drift",
    "loc": "sunsetPlaza",
-   "speed": 0,
+   "speed": 2020,
    "subject": "kb@34,33",
    "why": "tension: mom:reach_for"
   },
@@ -106,7 +106,7 @@
    "size": "medium",
    "move": "push",
    "loc": "beastClass",
-   "speed": 1997,
+   "speed": 2000,
    "subject": "teacher@16,33",
    "why": "comedy: look_around"
   },
@@ -142,9 +142,9 @@
    "size": "wide",
    "move": "static-drift",
    "loc": "sunsetPlaza",
-   "speed": 0,
-   "subject": "kd@34,33",
-   "why": "comedy: His team groans. \"So we have… nobody?\""
+   "speed": 2021,
+   "subject": "kd@44,33",
+   "why": "comedy: kc:shrug; facepalm; ke:facepalm"
   },
   {
    "id": "S13",
@@ -214,9 +214,9 @@
    "size": "wide",
    "move": "push",
    "loc": "sunsetPlaza",
-   "speed": 7,
-   "subject": "hero@87,54",
-   "why": "awe: milo:gasp_step_back"
+   "speed": 0,
+   "subject": "hero@87,62",
+   "why": "awe: milo:gasp_step_back; ka:gasp_step_back; kc:flinch"
   },
   {
    "id": "S19",
@@ -226,8 +226,8 @@
    "size": "close",
    "move": "static-drift",
    "loc": "sunsetPlaza",
-   "speed": 26,
-   "subject": "hero@35,40",
+   "speed": 14,
+   "subject": "hero@27,44",
    "why": "awe: Glowing eyes. A beard made of ice."
   },
   {
@@ -238,8 +238,8 @@
    "size": "wide",
    "move": "static-drift",
    "loc": "sunsetPlaza",
-   "speed": 0,
-   "subject": "kg@66,33",
+   "speed": 2021,
+   "subject": "kg@50,33",
    "why": "tension: It says a name. Crack. That kid is ice."
   },
   {
@@ -250,8 +250,8 @@
    "size": "medium",
    "move": "static-drift",
    "loc": "sunsetPlaza",
-   "speed": 7,
-   "subject": "hero@55,38",
+   "speed": 4,
+   "subject": "hero@44,26",
    "why": "tension: It turns to me and roars."
   },
   {
@@ -262,8 +262,8 @@
    "size": "medium",
    "move": "crashZoom",
    "loc": "sunsetPlaza",
-   "speed": 16,
-   "subject": "hero@51,38",
+   "speed": 0,
+   "subject": "hero@38,24",
    "why": "tension: \"NOBODY!\""
   },
   {
@@ -274,9 +274,9 @@
    "size": "medium",
    "move": "static-drift",
    "loc": "sunsetPlaza",
-   "speed": 151,
-   "subject": "hero@45,39",
-   "why": "tension: The letters fly at me and fall apart."
+   "speed": 4,
+   "subject": "hero@58,27",
+   "why": "tension: kd:flinch"
   },
   {
    "id": "S24",
@@ -286,9 +286,9 @@
    "size": "wide",
    "move": "static-drift",
    "loc": "sunsetPlaza",
-   "speed": 2020,
+   "speed": 2300,
    "subject": "hero@66,33",
-   "why": "tension: Everyone says it means nobody escapes. The sun touches the mountain."
+   "why": "tension: kc:shrug; ke:shrug"
   },
   {
    "id": "S25",
@@ -310,8 +310,8 @@
    "size": "medium",
    "move": "crashZoom",
    "loc": "sunsetPlaza",
-   "speed": 16,
-   "subject": "hero@60,38",
+   "speed": 0,
+   "subject": "hero@45,25",
    "why": "tension: \"MILO!\""
   },
   {
@@ -346,8 +346,8 @@
    "size": "close",
    "move": "push",
    "loc": "sunsetPlaza",
-   "speed": 12,
-   "subject": "hero@32,41",
+   "speed": 0,
+   "subject": "hero@26,43",
    "why": "tension: The Giant's eyes find me again."
   },
   {
@@ -358,8 +358,8 @@
    "size": "medium",
    "move": "push",
    "loc": "sunsetPlaza",
-   "speed": 12,
-   "subject": "hero@51,38",
+   "speed": 0,
+   "subject": "hero@41,26",
    "why": "emotion: \"NOBODY!\" It isn't a threat. It's calling me."
   },
   {
@@ -454,8 +454,8 @@
    "size": "medium",
    "move": "push",
    "loc": "sunsetPlaza",
-   "speed": 59,
-   "subject": "hero@73,38",
+   "speed": 0,
+   "subject": "hero@55,26",
    "why": "tension: arms_cross; milo:reach_for"
   },
   {
@@ -478,9 +478,9 @@
    "size": "wide",
    "move": "static-drift",
    "loc": "sunsetPlaza",
-   "speed": 1,
-   "subject": "hero@86,54",
-   "why": "payoff: The Giant kneels. It smiles. Then it blows home as snow."
+   "speed": 0,
+   "subject": "hero@86,62",
+   "why": "payoff: ka:cheer"
   },
   {
    "id": "S41",
@@ -526,8 +526,8 @@
    "size": "wide",
    "move": "push",
    "loc": "sunsetPlazaSpring",
-   "speed": 6,
-   "subject": "hero@88,58",
+   "speed": 0,
+   "subject": "hero@88,66",
    "why": "awe: In this world, if the Giant says your name, you freeze."
   },
   {
@@ -553,414 +553,147 @@
   "averageShotS": 2.48,
   "insertH": {}
  },
- "season": true,
- "framing": [
-  {
-   "shot": "S03",
-   "part": "head",
-   "frac": 0.455,
-   "need": 0.45
-  },
-  {
-   "shot": "S04",
-   "part": "full",
-   "frac": 1.129,
-   "need": 0.3
-  },
-  {
-   "shot": "S07",
-   "part": "full",
-   "frac": 0.415,
-   "need": 0.3
-  },
-  {
-   "shot": "S08",
-   "part": "full",
-   "frac": 0.866,
-   "need": 0.3
-  },
-  {
-   "shot": "S09",
-   "part": "full",
-   "frac": 0.367,
-   "need": 0.3
-  },
-  {
-   "shot": "S11",
-   "part": "full",
-   "frac": 0.332,
-   "need": 0.3
-  },
-  {
-   "shot": "S14",
-   "part": "full",
-   "frac": 0.525,
-   "need": 0.3
-  },
-  {
-   "shot": "S15",
-   "part": "head",
-   "frac": 0.419,
-   "need": 0.45
-  },
-  {
-   "shot": "S16",
-   "part": "full",
-   "frac": 0.478,
-   "need": 0.3
-  },
-  {
-   "shot": "S19",
-   "part": "head",
-   "frac": 0.629,
-   "need": 0.45
-  },
-  {
-   "shot": "S21",
-   "part": "full",
-   "frac": 1.118,
-   "need": 0.3
-  },
-  {
-   "shot": "S22",
-   "part": "full",
-   "frac": 0.752,
-   "need": 0.3
-  },
-  {
-   "shot": "S23",
-   "part": "full",
-   "frac": 1.174,
-   "need": 0.3
-  },
-  {
-   "shot": "S26",
-   "part": "full",
-   "frac": -0.231,
-   "need": 0.3
-  },
-  {
-   "shot": "S28",
-   "part": "full",
-   "frac": 0.574,
-   "need": 0.3
-  },
-  {
-   "shot": "S29",
-   "part": "head",
-   "frac": 0.626,
-   "need": 0.45
-  },
-  {
-   "shot": "S30",
-   "part": "full",
-   "frac": 0.602,
-   "need": 0.3
-  },
-  {
-   "shot": "S31",
-   "part": "full",
-   "frac": 0.801,
-   "need": 0.3
-  },
-  {
-   "shot": "S35",
-   "part": "head",
-   "frac": 0.419,
-   "need": 0.45
-  },
-  {
-   "shot": "S36",
-   "part": "head",
-   "frac": 0.47,
-   "need": 0.45
-  },
-  {
-   "shot": "S38",
-   "part": "full",
-   "frac": 1.125,
-   "need": 0.3
-  },
-  {
-   "shot": "S42",
-   "part": "full",
-   "frac": 0.562,
-   "need": 0.3
-  },
-  {
-   "shot": "S45",
-   "part": "full",
-   "frac": 0.592,
-   "need": 0.3
-  }
- ],
+ "season": false,
+ "framing": [],
  "uiItems": 0,
  "eggs": [],
  "overlaps": 0,
- "crowdCover": [
-  {
-   "shot": "S01",
-   "cover": 0
-  },
-  {
-   "shot": "S02",
-   "cover": 0
-  },
-  {
-   "shot": "S03",
-   "cover": 0
-  },
-  {
-   "shot": "S04",
-   "cover": 0
-  },
-  {
-   "shot": "S05",
-   "cover": 0
-  },
-  {
-   "shot": "S06",
-   "cover": 0
-  },
-  {
-   "shot": "S07",
-   "cover": 0
-  },
-  {
-   "shot": "S08",
-   "cover": 0
-  },
-  {
-   "shot": "S09",
-   "cover": 0
-  },
-  {
-   "shot": "S10",
-   "cover": 0
-  },
-  {
-   "shot": "S11",
-   "cover": 0
-  },
-  {
-   "shot": "S12",
-   "cover": 0
-  },
-  {
-   "shot": "S13",
-   "cover": 0
-  },
-  {
-   "shot": "S14",
-   "cover": 0
-  },
-  {
-   "shot": "S15",
-   "cover": 0
-  },
-  {
-   "shot": "S16",
-   "cover": 0
-  },
-  {
-   "shot": "S17",
-   "cover": 0
-  },
-  {
-   "shot": "S18",
-   "cover": 0
-  },
-  {
-   "shot": "S19",
-   "cover": 0
-  },
-  {
-   "shot": "S20",
-   "cover": 0
-  },
-  {
-   "shot": "S21",
-   "cover": 0
-  },
-  {
-   "shot": "S22",
-   "cover": 0
-  },
-  {
-   "shot": "S23",
-   "cover": 0
-  },
-  {
-   "shot": "S24",
-   "cover": 0
-  },
-  {
-   "shot": "S25",
-   "cover": 0
-  },
-  {
-   "shot": "S26",
-   "cover": 0
-  },
-  {
-   "shot": "S27",
-   "cover": 0
-  },
-  {
-   "shot": "S28",
-   "cover": 0
-  },
-  {
-   "shot": "S29",
-   "cover": 0
-  },
-  {
-   "shot": "S30",
-   "cover": 0
-  },
-  {
-   "shot": "S31",
-   "cover": 0
-  },
-  {
-   "shot": "S32",
-   "cover": 0
-  },
-  {
-   "shot": "S33",
-   "cover": 0
-  },
-  {
-   "shot": "S34",
-   "cover": 0
-  },
-  {
-   "shot": "S35",
-   "cover": 0
-  },
-  {
-   "shot": "S36",
-   "cover": 0
-  },
-  {
-   "shot": "S37",
-   "cover": 0
-  },
-  {
-   "shot": "S38",
-   "cover": 0
-  },
-  {
-   "shot": "S39",
-   "cover": 0
-  },
-  {
-   "shot": "S40",
-   "cover": 0
-  },
-  {
-   "shot": "S41",
-   "cover": 0
-  },
-  {
-   "shot": "S42",
-   "cover": 0
-  },
-  {
-   "shot": "S43",
-   "cover": 0
-  },
-  {
-   "shot": "S44",
-   "cover": 0
-  },
-  {
-   "shot": "S45",
-   "cover": 0
-  }
- ],
- "clockBoard": [],
  "pan": {},
- "errors": [
-  "S01: subject hero head at x 88 % y 54 % (want x 15–85, y 18–58)",
-  "S02: pan speed 307 %/s > 35 %",
-  "S04: pan speed 110 %/s > 35 %",
+ "moods": {
+  "a": "FAIL",
+  "b": "FAIL",
+  "c": "FAIL",
+  "d": "FAIL",
+  "e": "PASS",
+  "f": "PASS",
+  "g": "WARN",
+  "h": "WARN",
+  "m": "WARN",
+  "t": "FAIL"
+ },
+ "errors": [],
+ "soft": [
+  "S01: subject hero head at x 88 % y 63 % (want x 15–85, y 18–58)",
+  "S05: pan speed 1856 %/s > 35 %",
   "S06: pan speed 36 %/s > 35 %",
-  "S09: pan speed 1997 %/s > 35 %",
+  "S07: pan speed 2020 %/s > 35 %",
+  "S09: pan speed 2000 %/s > 35 %",
   "S10: pan speed 324 %/s > 35 %",
   "S11: pan speed 69 %/s > 35 %",
+  "S12: pan speed 2021 %/s > 35 %",
   "S14: pan speed 13873 %/s > 35 %",
   "S15: pan speed 8075 %/s > 35 %",
   "S16: pan speed 119 %/s > 35 %",
   "S17: pan speed 324 %/s > 35 %",
-  "S18: subject hero head at x 87 % y 54 % (want x 15–85, y 18–58)",
-  "S23: pan speed 151 %/s > 35 %",
-  "S24: pan speed 2020 %/s > 35 %",
+  "S18: subject hero head at x 87 % y 62 % (want x 15–85, y 18–58)",
+  "S20: pan speed 2021 %/s > 35 %",
+  "S24: pan speed 2300 %/s > 35 %",
   "S31: pan speed 5707 %/s > 35 %",
   "S34: subject hero head at x 108 % y 36 % (want x 15–85, y 18–58)",
   "S37: pan speed 9048 %/s > 35 %",
-  "S38: pan speed 59 %/s > 35 %",
   "S39: pan speed 7687 %/s > 35 %",
-  "S40: subject hero head at x 86 % y 54 % (want x 15–85, y 18–58)",
+  "S40: subject hero head at x 86 % y 62 % (want x 15–85, y 18–58)",
   "S42: pan speed 814 %/s > 35 %",
   "S42: subject hero head at x 34 % y 15 % (want x 15–85, y 18–58)",
   "S43: pan speed 1196 %/s > 35 %",
-  "S44: subject hero head at x 88 % y 58 % (want x 15–85, y 18–58)",
+  "S44: subject hero head at x 88 % y 66 % (want x 15–85, y 18–58)",
   "S45: pan speed 2193 %/s > 35 %",
-  "season: beats.B1 missing or not a valid [fromShot, toShot] range",
-  "season: beats.B2 missing or not a valid [fromShot, toShot] range",
-  "season: beats.B3 missing or not a valid [fromShot, toShot] range",
-  "season: beats.B4 missing or not a valid [fromShot, toShot] range",
-  "season: beats.B5 missing or not a valid [fromShot, toShot] range",
-  "season: beats.B6 missing or not a valid [fromShot, toShot] range",
-  "season: beats.B7 missing or not a valid [fromShot, toShot] range",
-  "season: beats.B8 missing or not a valid [fromShot, toShot] range",
-  "season: beats.B9 missing or not a valid [fromShot, toShot] range",
-  "season: clues must list exactly three shot ids",
-  "season: afk must list exactly two shot ids",
-  "season: twist \"undefined\" is not a shot id",
-  "season: moneyShot \"undefined\" is not a shot id",
-  "B1: first narration line has 11 words (≤ 9)",
-  "B1: shot 1 (S01) is tagged neither spectacle nor ruleImage",
-  "B1: no shot starting ≤ 5 s shows hero's face at ≥ 20 % (best 0.0 %)",
-  "S01: wide subject hero at x 88 % (first frame), outside the middle 60 %",
-  "S02: wide subject milo at x 13 % (first frame), outside the middle 60 %",
-  "S18: wide subject hero at x 87 % (mid frame), outside the middle 60 %",
-  "S34: wide subject hero at x 104 % (first frame), outside the middle 60 %",
-  "S40: wide subject hero at x 85 % (first frame), outside the middle 60 %",
-  "S44: wide subject hero at x 86 % (first frame), outside the middle 60 %",
-  "S34: hero's face (-236–405 %) in the caption band",
-  "S36: hero's face (12–66 %) in the caption band",
-  "S44: hero's face (56–61 %) in the caption band",
-  "S07: framing empty ground 34.5 % > 28.000000000000004 %",
-  "S09: framing empty ground 35.6 % > 28.000000000000004 %",
-  "S11: framing empty ground 35.4 % > 28.000000000000004 %",
-  "S15: framing subject 41.9 % < 45 %",
-  "S26: framing subject -23.1 % < 30 %",
-  "S35: framing subject 41.9 % < 45 %",
-  "S42: framing empty ground 37.5 % > 28.000000000000004 %",
-  "S45: framing empty ground 41.4 % > 28.000000000000004 %",
   "average shot 2.48 s outside 1.2–2.2 s",
-  "S02: static framing 3.10 s > 2.5",
-  "S07: static framing 4.20 s > 2.5",
-  "S10: moving shot 3.90 s > 3.5",
-  "S11: moving shot 4.57 s > 3.5",
-  "S13: static framing 3.93 s > 2.5",
-  "S14: moving shot 3.60 s > 3.5",
-  "S15: moving shot 3.60 s > 3.5",
-  "S20: static framing 2.73 s > 2.5",
-  "S24: static framing 3.20 s > 2.5",
-  "S36: static framing 3.50 s > 2.5",
-  "S40: static framing 3.47 s > 2.5",
-  "S41: static framing 3.33 s > 2.5"
+  "S07: static shot 4.20 s > 3.75 (tension limit, mood6.json)",
+  "S07: static framing 4.20 s > 2.5 with no ≥ 2 % slow push (-0.0 %) and no breath cycle",
+  "S13: static framing 3.93 s > 2.5 with no ≥ 2 % slow push (0.0 %) and no breath cycle",
+  "S20: static framing 2.73 s > 2.5 with no ≥ 2 % slow push (0.0 %) and no breath cycle",
+  "S24: static framing 3.20 s > 2.5 with no ≥ 2 % slow push (0.0 %) and no breath cycle",
+  "S36: static framing 3.50 s > 2.5 with no ≥ 2 % slow push (0.0 %) and no breath cycle",
+  "S40: static framing 3.47 s > 2.5 with no ≥ 2 % slow push (0.1 %) and no breath cycle",
+  "S41: static shot 3.33 s > 3.00 (comedy limit, mood6.json)",
+  "S41: static framing 3.33 s > 2.5 with no ≥ 2 % slow push (0.0 %) and no breath cycle",
+  "a. mood + length: S07: length 4.20 s vs 1.5–2.5 s (tension, 68 % out)",
+  "a. mood + length: S41: length 3.33 s vs 0.8–2 s (comedy, 67 % out)",
+  "b. no dead stretch: S01: dead stretch 0.00–3.13 s (3.13 s > 3 s, nothing happens)",
+  "b. no dead stretch: S02: dead stretch 3.13–6.23 s (3.09 s > 1.5 s, nothing happens)",
+  "b. no dead stretch: S04: dead stretch 7.43–9.37 s (1.93 s > 1.5 s, nothing happens)",
+  "b. no dead stretch: S06: dead stretch 10.70–13.83 s (3.13 s > 1.5 s, nothing happens)",
+  "b. no dead stretch: S07: dead stretch 14.76–18.03 s (3.27 s > 1.5 s, nothing happens)",
+  "b. no dead stretch: S08: dead stretch 18.03–19.73 s (1.70 s > 1.5 s, nothing happens)",
+  "b. no dead stretch: S09: dead stretch 20.80–22.63 s (1.83 s > 1.5 s, nothing happens)",
+  "b. no dead stretch: S11: dead stretch 26.53–31.10 s (4.57 s > 3 s, nothing happens)",
+  "b. no dead stretch: S12: dead stretch 31.10–33.04 s (1.94 s > 1.5 s, nothing happens)",
+  "b. no dead stretch: S13: dead stretch 33.53–36.80 s (3.27 s > 3 s, nothing happens)",
+  "b. no dead stretch: S14: dead stretch 37.47–41.07 s (3.60 s > 3 s, nothing happens)",
+  "b. no dead stretch: S15: dead stretch 41.07–44.67 s (3.60 s > 3 s, nothing happens)",
+  "b. no dead stretch: S20: dead stretch 53.97–55.73 s (1.76 s > 1.5 s, nothing happens)",
+  "b. no dead stretch: S23: dead stretch 58.11–59.76 s (1.65 s > 1.5 s, nothing happens)",
+  "b. no dead stretch: S24: dead stretch 59.77–62.96 s (3.20 s > 1.5 s, nothing happens)",
+  "b. no dead stretch: S29: dead stretch 69.60–71.23 s (1.63 s > 1.5 s, nothing happens)",
+  "b. no dead stretch: S36: dead stretch 83.50–87.00 s (3.50 s > 3 s, nothing happens)",
+  "b. no dead stretch: S40: dead stretch 94.10–96.96 s (2.86 s > 1.5 s, nothing happens)",
+  "b. no dead stretch: S41: dead stretch 97.57–100.90 s (3.33 s > 1.5 s, nothing happens)",
+  "b. no dead stretch: S42: dead stretch 100.90–103.04 s (2.14 s > 1.5 s, nothing happens)",
+  "b. no dead stretch: S45: dead stretch 109.27–111.63 s (2.36 s > 1.5 s, nothing happens)",
+  "c. emphasis: S01: emphasis \"freeze\" at 2.32 s has no punch-in / crashZoom / expression / verb within ±3 frames",
+  "c. emphasis: S02: emphasis \"spring\" at 3.40 s has no punch-in / crashZoom / expression / verb within ±3 frames",
+  "c. emphasis: S03: emphasis \"Nobody\" at 6.60 s has no punch-in / crashZoom / expression / verb within ±3 frames",
+  "c. emphasis: S07: emphasis \"left\" at 17.44 s has no punch-in / crashZoom / expression / verb within ±3 frames",
+  "c. emphasis: S17: emphasis \"sunset\" at 47.32 s has no punch-in / crashZoom / expression / verb within ±3 frames",
+  "c. emphasis: S19: emphasis \"ice\" at 52.36 s has no punch-in / crashZoom / expression / verb within ±3 frames",
+  "c. emphasis: S20: emphasis \"Crack.\" at 53.97 s has no punch-in / crashZoom / expression / verb within ±3 frames",
+  "c. emphasis: S30: emphasis \"NOBODY!\" at 71.22 s has no punch-in / crashZoom / expression / verb within ±3 frames",
+  "c. emphasis: S30: emphasis \"me\" at 73.68 s has no punch-in / crashZoom / expression / verb within ±3 frames",
+  "c. emphasis: S33: emphasis \"It\" at 78.08 s has no punch-in / crashZoom / expression / verb within ±3 frames",
+  "c. emphasis: S35: emphasis \"me\" at 82.88 s has no punch-in / crashZoom / expression / verb within ±3 frames",
+  "c. emphasis: S45: emphasis \"whole world\" at 110.08 s has no punch-in / crashZoom / expression / verb within ±3 frames",
+  "d. breath + payoff: no shot is marked twist: true",
+  "d. breath + payoff: S40: payoff key 0.45 EV is not the brightest of the episode (another shot has 0.45 EV)",
+  "d. breath + payoff: S42: payoff key 0.45 EV is not the brightest of the episode (another shot has 0.45 EV)",
+  "d. breath + payoff: S45: payoff key 0.45 EV is not the brightest of the episode (another shot has 0.45 EV)",
+  "t. trip freeze + ground hold: S36: knees_collapse freeze 0 f (≥ 8), ground hold 0.00 s (≥ 0.6)",
+  "t. trip freeze + ground hold: S41: trip_fall freeze 0 f (≥ 8), ground hold 0.00 s (≥ 0.6)",
+  "t. trip freeze + ground hold: S42: trip_fall freeze 0 f (≥ 8), ground hold 0.00 s (≥ 0.6)"
  ],
  "warnings": [
-  "S02: \"milo\" (see) not in frame by frame 6",
   "S02: wide shot with no tagged character in the foreground",
+  "S19: camera 1.5 units from hero (A1: keep ≥ 2)",
   "S34: \"hero\" (see) not in frame by frame 6",
   "S34: wide shot with no tagged character in the foreground",
-  "S22: shows no person doing its line (a static medium); static objects only as an insert ≤ 1.5 s",
-  "S26: shows no person doing its line (a static medium); static objects only as an insert ≤ 1.5 s",
-  "S29: shows no person doing its line (a static close); static objects only as an insert ≤ 1.5 s"
+  "a. mood + length: S01: move push is not a awe move (drone, scaleReveal, crane, pull)",
+  "a. mood + length: S01: fov 60 outside 68–83 (awe)",
+  "a. mood + length: S02: length 3.10 s vs 1.5–2.5 s (tension, 24 % out)",
+  "a. mood + length: S03: length 1.20 s vs 2–3.5 s (emotion, 40 % out)",
+  "a. mood + length: S06: length 3.13 s vs 1.2–2.2 s (fun, 42 % out)",
+  "a. mood + length: S06: move drone is not a fun move (track, orbit, snap, gamecam)",
+  "a. mood + length: S09: length 2.90 s vs 0.8–2 s (comedy, 45 % out)",
+  "a. mood + length: S09: move push is not a comedy move (crashZoom, snap, whip, static-drift)",
+  "a. mood + length: S11: length 4.57 s vs 2–3.5 s (emotion, 31 % out)",
+  "a. mood + length: S12: length 2.43 s vs 0.8–2 s (comedy, 22 % out)",
+  "a. mood + length: S17: move push is not a awe move (drone, scaleReveal, crane, pull)",
+  "a. mood + length: S18: move push is not a awe move (drone, scaleReveal, crane, pull)",
+  "a. mood + length: S18: fov 60 outside 68–83 (awe)",
+  "a. mood + length: S19: move static-drift is not a awe move (drone, scaleReveal, crane, pull)",
+  "a. mood + length: S22: length 0.97 s vs 1.5–2.5 s (tension, 36 % out)",
+  "a. mood + length: S22: move crashZoom is not a tension move (lowAuthority, push, tiltUp, static-drift)",
+  "a. mood + length: S24: length 3.20 s vs 1.5–2.5 s (tension, 28 % out)",
+  "a. mood + length: S25: move track is not a tension move (lowAuthority, push, tiltUp, static-drift)",
+  "a. mood + length: S26: length 0.77 s vs 1.5–2.5 s (tension, 49 % out)",
+  "a. mood + length: S26: move crashZoom is not a tension move (lowAuthority, push, tiltUp, static-drift)",
+  "a. mood + length: S32: length 1.27 s vs 2–3.5 s (emotion, 37 % out)",
+  "a. mood + length: S33: length 1.33 s vs 2–3.5 s (emotion, 33 % out)",
+  "a. mood + length: S34: move topDown is not a awe move (drone, scaleReveal, crane, pull)",
+  "a. mood + length: S37: move static-drift is not a awe move (drone, scaleReveal, crane, pull)",
+  "a. mood + length: S40: length 3.47 s vs 1.5–2.5 s (payoff, 39 % out)",
+  "a. mood + length: S40: move static-drift is not a payoff move (heroLow, push)",
+  "a. mood + length: S40: fov 60 outside 40–50 (payoff)",
+  "a. mood + length: S40: size wide is not close / ecu / twoShot (payoff)",
+  "a. mood + length: S42: size medium is not close / ecu / twoShot (payoff)",
+  "a. mood + length: S44: move push is not a awe move (drone, scaleReveal, crane, pull)",
+  "a. mood + length: S44: fov 60 outside 68–83 (awe)",
+  "a. mood + length: S45: fov 60 outside 40–50 (payoff)",
+  "a. mood + length: S45: size medium is not close / ecu / twoShot (payoff)",
+  "g. open loops: no loop open from 0.0 to 111.6 s (111.6 s > 20 s)",
+  "h. pacing curve: 0–10 s: 4 cuts/10 s (opening wants 5–7)",
+  "h. pacing curve: 10–20 s: 4 cuts/10 s (opening wants 5–7)",
+  "h. pacing curve: 70–80 s: 5 cuts/10 s (emotion wants 2–4)",
+  "h. pacing curve: 100–110 s: 4 cuts/10 s (payoff wants 2–3)",
+  "m. moodSeparation: no moodmeans.json: render, run stories/<slug>/measure.py, then plan again"
  ]
 }
