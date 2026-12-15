@@ -35,7 +35,7 @@ export const TIERDECK_ISLAND = {...TIERDECK,
   rim: {noise: .16, hf: [.07, 7.5], roll: .95, drop: 7, fade: 1},
   billows: {lumps: .24, rows: [{inK: 1, r: [5, 11], spacing: .9, push: .3, lip: .2}, {inK: .965, r: [3, 6.5], spacing: 1.8, push: 0, lip: .05}, {belly: .62, r: [6, 13], spacing: 1}, {belly: .82, r: [5, 11], spacing: 1.1}]},   // the puff balls: the rim ring, a sparser crown just inside (higher), two belly rows
   belly: {depth: .15, noise: .5, scale: 34},       // the underside: up to depth × r below the rim, bulging (fbm), meeting the top at the rim
-  wisps: {n: 16, r: [1.2, 3.4], h: [-.3, .2], spread: 9, flat: .5},   // TUFTS at the feet: small squashed puffs round the people + scattered over the top   // per cluster centre: n puffs within `spread` studs (+ the same number scattered over the walkable top)
+  wisps: {n: 16, r: [.5, 1.3], h: [-.25, .05], spread: 7, flat: .4},   // TUFTS at the feet: small squashed puffs round the people + scattered over the top   // per cluster centre: n puffs within `spread` studs (+ the same number scattered over the walkable top)
   walkK: .99,                                      // the walkable top reaches the start of the rim's roll-off (people stand at the edge)
   rings: 56, segs: 240,
 };
