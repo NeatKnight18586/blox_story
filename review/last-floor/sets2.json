@@ -1,0 +1,3351 @@
+{
+ "run": "49602971355",
+ "pages": [
+  {
+   "raw": "art-c/raw-mist.json",
+   "shard": "mist",
+   "loadSeconds": 16.343,
+   "fixtureErrors": [],
+   "errors": [],
+   "sets": {
+    "w2": true,
+    "tiers": {
+     "mist": {
+      "candidates": [
+       84549432,
+       17811728329
+      ],
+      "side": "shade (under the island above)"
+     },
+     "rain": {
+      "candidates": [
+       100180827708289,
+       80369507839214
+      ],
+      "side": "shade (under the island above)"
+     },
+     "white": {
+      "candidates": [
+       8774076070,
+       8967470848,
+       138194213064990
+      ],
+      "side": "sun"
+     },
+     "gold": {
+      "candidates": [
+       11882184982
+      ],
+      "side": "sun"
+     }
+    },
+    "cast": {
+     "mist": {
+      "role": "NEW13",
+      "scarf": "MIST",
+      "missing": null
+     },
+     "rain": {
+      "role": "NEW13",
+      "scarf": "RAIN",
+      "missing": null
+     },
+     "white": {
+      "role": "NEW13",
+      "scarf": "WHITE",
+      "missing": null
+     },
+     "gold": {
+      "role": "GOLDKID",
+      "scarf": "GOLD",
+      "missing": null
+     }
+    },
+    "islands": {
+     "mist": {
+      "r": 225,
+      "floor": 3.6,
+      "seed": 7
+     },
+     "rain": {
+      "r": 212,
+      "floor": 3.2,
+      "seed": 20
+     },
+     "white": {
+      "r": 200,
+      "floor": 3,
+      "seed": 33
+     },
+     "gold": {
+      "r": 190,
+      "floor": 2.8,
+      "seed": 46
+     },
+     "last": {
+      "r": 115,
+      "floor": 2.6,
+      "seed": 59
+     }
+    },
+    "rule": {
+     "islands": {
+      "mist": 225,
+      "rain": 212,
+      "white": 200,
+      "gold": 190,
+      "last": 115
+     },
+     "sides": {
+      "mist": 215,
+      "rain": 215,
+      "white": -30,
+      "gold": -30
+     },
+     "sunAz": 54,
+     "ladder": {
+      "dist": 330,
+      "up": 58,
+      "aimUp": 18
+     }
+    }
+   }
+  },
+  {
+   "raw": "art-c/raw-rain.json",
+   "shard": "rain",
+   "loadSeconds": 13.32,
+   "fixtureErrors": [],
+   "errors": [],
+   "sets": {
+    "w2": true,
+    "tiers": {
+     "mist": {
+      "candidates": [
+       84549432,
+       17811728329
+      ],
+      "side": "shade (under the island above)"
+     },
+     "rain": {
+      "candidates": [
+       100180827708289,
+       80369507839214
+      ],
+      "side": "shade (under the island above)"
+     },
+     "white": {
+      "candidates": [
+       8774076070,
+       8967470848,
+       138194213064990
+      ],
+      "side": "sun"
+     },
+     "gold": {
+      "candidates": [
+       11882184982
+      ],
+      "side": "sun"
+     }
+    },
+    "cast": {
+     "mist": {
+      "role": "NEW13",
+      "scarf": "MIST",
+      "missing": null
+     },
+     "rain": {
+      "role": "NEW13",
+      "scarf": "RAIN",
+      "missing": null
+     },
+     "white": {
+      "role": "NEW13",
+      "scarf": "WHITE",
+      "missing": null
+     },
+     "gold": {
+      "role": "GOLDKID",
+      "scarf": "GOLD",
+      "missing": null
+     }
+    },
+    "islands": {
+     "mist": {
+      "r": 225,
+      "floor": 3.6,
+      "seed": 7
+     },
+     "rain": {
+      "r": 212,
+      "floor": 3.2,
+      "seed": 20
+     },
+     "white": {
+      "r": 200,
+      "floor": 3,
+      "seed": 33
+     },
+     "gold": {
+      "r": 190,
+      "floor": 2.8,
+      "seed": 46
+     },
+     "last": {
+      "r": 115,
+      "floor": 2.6,
+      "seed": 59
+     }
+    },
+    "rule": {
+     "islands": {
+      "mist": 225,
+      "rain": 212,
+      "white": 200,
+      "gold": 190,
+      "last": 115
+     },
+     "sides": {
+      "mist": 215,
+      "rain": 215,
+      "white": -30,
+      "gold": -30
+     },
+     "sunAz": 54,
+     "ladder": {
+      "dist": 330,
+      "up": 58,
+      "aimUp": 18
+     }
+    }
+   }
+  },
+  {
+   "raw": "art-c/raw-white.json",
+   "shard": "white",
+   "loadSeconds": 11.573,
+   "fixtureErrors": [],
+   "errors": [],
+   "sets": {
+    "w2": true,
+    "tiers": {
+     "mist": {
+      "candidates": [
+       84549432,
+       17811728329
+      ],
+      "side": "shade (under the island above)"
+     },
+     "rain": {
+      "candidates": [
+       100180827708289,
+       80369507839214
+      ],
+      "side": "shade (under the island above)"
+     },
+     "white": {
+      "candidates": [
+       8774076070,
+       8967470848,
+       138194213064990
+      ],
+      "side": "sun"
+     },
+     "gold": {
+      "candidates": [
+       11882184982
+      ],
+      "side": "sun"
+     }
+    },
+    "cast": {
+     "mist": {
+      "role": "NEW13",
+      "scarf": "MIST",
+      "missing": null
+     },
+     "rain": {
+      "role": "NEW13",
+      "scarf": "RAIN",
+      "missing": null
+     },
+     "white": {
+      "role": "NEW13",
+      "scarf": "WHITE",
+      "missing": null
+     },
+     "gold": {
+      "role": "GOLDKID",
+      "scarf": "GOLD",
+      "missing": null
+     }
+    },
+    "islands": {
+     "mist": {
+      "r": 225,
+      "floor": 3.6,
+      "seed": 7
+     },
+     "rain": {
+      "r": 212,
+      "floor": 3.2,
+      "seed": 20
+     },
+     "white": {
+      "r": 200,
+      "floor": 3,
+      "seed": 33
+     },
+     "gold": {
+      "r": 190,
+      "floor": 2.8,
+      "seed": 46
+     },
+     "last": {
+      "r": 115,
+      "floor": 2.6,
+      "seed": 59
+     }
+    },
+    "rule": {
+     "islands": {
+      "mist": 225,
+      "rain": 212,
+      "white": 200,
+      "gold": 190,
+      "last": 115
+     },
+     "sides": {
+      "mist": 215,
+      "rain": 215,
+      "white": -30,
+      "gold": -30
+     },
+     "sunAz": 54,
+     "ladder": {
+      "dist": 330,
+      "up": 58,
+      "aimUp": 18
+     }
+    }
+   }
+  },
+  {
+   "raw": "art-c/raw-gold.json",
+   "shard": "gold",
+   "loadSeconds": 11.185,
+   "fixtureErrors": [],
+   "errors": [],
+   "sets": {
+    "w2": true,
+    "tiers": {
+     "mist": {
+      "candidates": [
+       84549432,
+       17811728329
+      ],
+      "side": "shade (under the island above)"
+     },
+     "rain": {
+      "candidates": [
+       100180827708289,
+       80369507839214
+      ],
+      "side": "shade (under the island above)"
+     },
+     "white": {
+      "candidates": [
+       8774076070,
+       8967470848,
+       138194213064990
+      ],
+      "side": "sun"
+     },
+     "gold": {
+      "candidates": [
+       11882184982
+      ],
+      "side": "sun"
+     }
+    },
+    "cast": {
+     "mist": {
+      "role": "NEW13",
+      "scarf": "MIST",
+      "missing": null
+     },
+     "rain": {
+      "role": "NEW13",
+      "scarf": "RAIN",
+      "missing": null
+     },
+     "white": {
+      "role": "NEW13",
+      "scarf": "WHITE",
+      "missing": null
+     },
+     "gold": {
+      "role": "GOLDKID",
+      "scarf": "GOLD",
+      "missing": null
+     }
+    },
+    "islands": {
+     "mist": {
+      "r": 225,
+      "floor": 3.6,
+      "seed": 7
+     },
+     "rain": {
+      "r": 212,
+      "floor": 3.2,
+      "seed": 20
+     },
+     "white": {
+      "r": 200,
+      "floor": 3,
+      "seed": 33
+     },
+     "gold": {
+      "r": 190,
+      "floor": 2.8,
+      "seed": 46
+     },
+     "last": {
+      "r": 115,
+      "floor": 2.6,
+      "seed": 59
+     }
+    },
+    "rule": {
+     "islands": {
+      "mist": 225,
+      "rain": 212,
+      "white": 200,
+      "gold": 190,
+      "last": 115
+     },
+     "sides": {
+      "mist": 215,
+      "rain": 215,
+      "white": -30,
+      "gold": -30
+     },
+     "sunAz": 54,
+     "ladder": {
+      "dist": 330,
+      "up": 58,
+      "aimUp": 18
+     }
+    }
+   }
+  },
+  {
+   "raw": "art-c/raw-ladder.json",
+   "shard": "ladder",
+   "loadSeconds": 11.601,
+   "fixtureErrors": [],
+   "errors": [],
+   "sets": {
+    "w2": true,
+    "tiers": {
+     "mist": {
+      "candidates": [
+       84549432,
+       17811728329
+      ],
+      "side": "shade (under the island above)"
+     },
+     "rain": {
+      "candidates": [
+       100180827708289,
+       80369507839214
+      ],
+      "side": "shade (under the island above)"
+     },
+     "white": {
+      "candidates": [
+       8774076070,
+       8967470848,
+       138194213064990
+      ],
+      "side": "sun"
+     },
+     "gold": {
+      "candidates": [
+       11882184982
+      ],
+      "side": "sun"
+     }
+    },
+    "cast": {
+     "mist": {
+      "role": "NEW13",
+      "scarf": "MIST",
+      "missing": null
+     },
+     "rain": {
+      "role": "NEW13",
+      "scarf": "RAIN",
+      "missing": null
+     },
+     "white": {
+      "role": "NEW13",
+      "scarf": "WHITE",
+      "missing": null
+     },
+     "gold": {
+      "role": "GOLDKID",
+      "scarf": "GOLD",
+      "missing": null
+     }
+    },
+    "islands": {
+     "mist": {
+      "r": 225,
+      "floor": 3.6,
+      "seed": 7
+     },
+     "rain": {
+      "r": 212,
+      "floor": 3.2,
+      "seed": 20
+     },
+     "white": {
+      "r": 200,
+      "floor": 3,
+      "seed": 33
+     },
+     "gold": {
+      "r": 190,
+      "floor": 2.8,
+      "seed": 46
+     },
+     "last": {
+      "r": 115,
+      "floor": 2.6,
+      "seed": 59
+     }
+    },
+    "rule": {
+     "islands": {
+      "mist": 225,
+      "rain": 212,
+      "white": 200,
+      "gold": 190,
+      "last": 115
+     },
+     "sides": {
+      "mist": 215,
+      "rain": 215,
+      "white": -30,
+      "gold": -30
+     },
+     "sunAz": 54,
+     "ladder": {
+      "dist": 330,
+      "up": 58,
+      "aimUp": 18
+     }
+    }
+   }
+  },
+  {
+   "raw": "art-c/raw-tilt.json",
+   "shard": "tilt",
+   "loadSeconds": 13.352,
+   "fixtureErrors": [],
+   "errors": [],
+   "sets": {
+    "w2": true,
+    "tiers": {
+     "mist": {
+      "candidates": [
+       84549432,
+       17811728329
+      ],
+      "side": "shade (under the island above)"
+     },
+     "rain": {
+      "candidates": [
+       100180827708289,
+       80369507839214
+      ],
+      "side": "shade (under the island above)"
+     },
+     "white": {
+      "candidates": [
+       8774076070,
+       8967470848,
+       138194213064990
+      ],
+      "side": "sun"
+     },
+     "gold": {
+      "candidates": [
+       11882184982
+      ],
+      "side": "sun"
+     }
+    },
+    "cast": {
+     "mist": {
+      "role": "NEW13",
+      "scarf": "MIST",
+      "missing": null
+     },
+     "rain": {
+      "role": "NEW13",
+      "scarf": "RAIN",
+      "missing": null
+     },
+     "white": {
+      "role": "NEW13",
+      "scarf": "WHITE",
+      "missing": null
+     },
+     "gold": {
+      "role": "GOLDKID",
+      "scarf": "GOLD",
+      "missing": null
+     }
+    },
+    "islands": {
+     "mist": {
+      "r": 225,
+      "floor": 3.6,
+      "seed": 7
+     },
+     "rain": {
+      "r": 212,
+      "floor": 3.2,
+      "seed": 20
+     },
+     "white": {
+      "r": 200,
+      "floor": 3,
+      "seed": 33
+     },
+     "gold": {
+      "r": 190,
+      "floor": 2.8,
+      "seed": 46
+     },
+     "last": {
+      "r": 115,
+      "floor": 2.6,
+      "seed": 59
+     }
+    },
+    "rule": {
+     "islands": {
+      "mist": 225,
+      "rain": 212,
+      "white": 200,
+      "gold": 190,
+      "last": 115
+     },
+     "sides": {
+      "mist": 215,
+      "rain": 215,
+      "white": -30,
+      "gold": -30
+     },
+     "sunAz": 54,
+     "ladder": {
+      "dist": 330,
+      "up": 58,
+      "aimUp": 18
+     }
+    }
+   }
+  }
+ ],
+ "candidates": {
+  "mist": [
+   {
+    "id": 84549432,
+    "name": "Wooden Shack",
+    "creator": "Hypermatter",
+    "creatorType": "User",
+    "keyword": "owner family (by id)",
+    "publicDomain": true,
+    "size": [
+     38,
+     26.3,
+     31.5
+    ],
+    "tris": 0,
+    "parts": 63,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 5.2,
+    "baseplate": false
+   },
+   {
+    "id": 17811728329,
+    "name": "Small Shack",
+    "creator": "TheMagicalGreg",
+    "creatorType": "User",
+    "keyword": "owner family (by id)",
+    "publicDomain": true,
+    "size": [
+     16,
+     16.8,
+     13.8
+    ],
+    "tris": 0,
+    "parts": 265,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 0.25,
+    "baseplate": false
+   }
+  ],
+  "rain": [
+   {
+    "id": 100180827708289,
+    "name": "Brick American Ranch House",
+    "creator": "NiqhtRiders",
+    "creatorType": "User",
+    "keyword": "brick house",
+    "publicDomain": true,
+    "size": [
+     70.8,
+     19.2,
+     66.4
+    ],
+    "tris": 140161,
+    "parts": 940,
+    "texty": 38,
+    "scripts": 19,
+    "ground": 1.4,
+    "baseplate": false
+   },
+   {
+    "id": 80369507839214,
+    "name": "TownHouse Modular Minka Pack",
+    "creator": "epilogueStar",
+    "creatorType": "User",
+    "keyword": "townhouse",
+    "publicDomain": true,
+    "size": [
+     50.5,
+     13.2,
+     16.5
+    ],
+    "tris": 700,
+    "parts": 109,
+    "texty": 81,
+    "scripts": 0,
+    "ground": 0.81,
+    "baseplate": false
+   }
+  ],
+  "white": [
+   {
+    "id": 8774076070,
+    "name": "Outdoor Garden Setting",
+    "creator": "dank_206",
+    "creatorType": "User",
+    "keyword": "white cottage",
+    "publicDomain": true,
+    "size": [
+     28.8,
+     22,
+     29.5
+    ],
+    "tris": 187520,
+    "parts": 1034,
+    "texty": 1,
+    "scripts": 0,
+    "ground": 74.63,
+    "baseplate": false
+   },
+   {
+    "id": 8967470848,
+    "name": "Rest Area REAL",
+    "creator": "Nucklir",
+    "creatorType": "User",
+    "keyword": "white cottage",
+    "publicDomain": true,
+    "size": [
+     38.2,
+     27.3,
+     38.4
+    ],
+    "tris": 207698,
+    "parts": 1058,
+    "texty": 11,
+    "scripts": 6,
+    "ground": 3.2,
+    "baseplate": false
+   },
+   {
+    "id": 138194213064990,
+    "name": "yolitas house",
+    "creator": "On Tap Event Assets",
+    "creatorType": "Group",
+    "keyword": "cottage porch",
+    "publicDomain": true,
+    "size": [
+     28.9,
+     24.2,
+     31
+    ],
+    "tris": 81415,
+    "parts": 495,
+    "texty": 6,
+    "scripts": 0,
+    "ground": 2.97,
+    "baseplate": false
+   }
+  ],
+  "gold": [
+   {
+    "id": 11882184982,
+    "name": "Castle",
+    "creator": "Kosarpw",
+    "creatorType": "User",
+    "keyword": "castle",
+    "publicDomain": true,
+    "size": [
+     93.1,
+     50.8,
+     98.7
+    ],
+    "tris": 0,
+    "parts": 571,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 13.71,
+    "baseplate": false
+   }
+  ]
+ },
+ "dropped": {
+  "mist": 0,
+  "rain": 16,
+  "white": 15,
+  "gold": 17
+ },
+ "tiers": {
+  "mist": {
+   "wides": [
+    {
+     "id": "MIST_W1",
+     "file": "art-c/MIST_W1.png",
+     "gate": {
+      "vis": {
+       "coverage": 0.028,
+       "unoccluded": 0.993,
+       "min": 0.08,
+       "pass": false
+      },
+      "clear": {
+       "min": ">4",
+       "pass": true
+      },
+      "kcloud": {
+       "clear": 6,
+       "pass": true
+      },
+      "whole": {
+       "inFrame": true,
+       "coverage": 0.009,
+       "unoccluded": 1,
+       "min": 0,
+       "pass": true
+      },
+      "kit": {
+       "pass": true
+      },
+      "placement": {
+       "feet": {
+        "soleBelowTop": 0.2,
+        "sink": 0.2,
+        "gap": 0,
+        "inside": true,
+        "pass": true,
+        "rule": "sole .2 \u00b1 .25 below the cloud top (never floating, never deeper than .6 = the ankle)"
+       },
+       "builds": {
+        "n": 2,
+        "onStalk": [
+         "stem8-med",
+         "stem7-med"
+        ],
+        "pass": true,
+        "fails": []
+       },
+       "dress": {
+        "errors": [
+         "mist leaf 1: no stem at az 269"
+        ],
+        "pass": false
+       },
+       "pass": false
+      },
+      "stems": {
+       "share": 0.213,
+       "min": 0,
+       "pass": true
+      },
+      "edge": {
+       "px": 86,
+       "share": 0.478,
+       "dropShare": 0.027,
+       "min": 0.25,
+       "dropMin": 0.02,
+       "pass": true,
+       "rule": "island pixels bordering sky / the drop >= .25 x the frame width; background (sky / drop / other tiers) in the lower 2/3 >= 2 %"
+      },
+      "white": {
+       "share": 0,
+       "max": 0.3,
+       "pass": true
+      },
+      "pass": false
+     },
+     "extra": {
+      "tier": "mist",
+      "k": 1,
+      "candidate": "84549432+17811728329",
+      "kit": {
+       "ok": true,
+       "why": null,
+       "swing": 15,
+       "el": 34,
+       "tried": [
+        [
+         0,
+         38,
+         "edge 0.422"
+        ],
+        [
+         15,
+         34,
+         "ok"
+        ]
+       ],
+       "fov": 80,
+       "dbg": {
+        "kid": [
+         -211.3,
+         246.7,
+         29.6
+        ],
+        "kidNdc": [
+         -0.31,
+         -0.44,
+         0.98
+        ],
+        "pose": {
+         "position": [
+          -227.2438231047485,
+          264.46080647624615,
+          50.47689194213494
+         ],
+         "target": [
+          -175.0594672274098,
+          246.39568415676752,
+          1.7260520691845098
+         ],
+         "fov": 80
+        },
+        "camR": 232.8,
+        "camUp": 20.9,
+        "rimAtCam": 223.4,
+        "kidR": 213.6,
+        "rimAtKid": 227.2
+       }
+      },
+      "az": 269,
+      "errors": [
+       "mist leaf 1: no stem at az 269"
+      ],
+      "leaves": 2,
+      "bridges": 1
+     },
+     "cam": [
+      -227.2,
+      264.5,
+      50.5
+     ],
+     "fov": 80,
+     "seconds": 57.214,
+     "look": {
+      "luma": 0.506,
+      "rms_contrast": 0.113,
+      "tonal_range": 0.325,
+      "colourfulness": 19.578,
+      "saturation": 0.196,
+      "detail": 92.795,
+      "v1": {
+       "luma": true,
+       "rms_contrast": false,
+       "colourfulness": false
+      },
+      "v1pass": false,
+      "v1mode": "guide"
+     },
+     "pass": false,
+     "fails": [
+      "vis",
+      "placement (dress)"
+     ],
+     "label": "set",
+     "candidate": [
+      {
+       "id": 84549432,
+       "name": "Wooden Shack",
+       "creator": "Hypermatter",
+       "creatorType": "User",
+       "keyword": "owner family (by id)",
+       "publicDomain": true,
+       "size": [
+        38,
+        26.3,
+        31.5
+       ],
+       "tris": 0,
+       "parts": 63,
+       "texty": 0,
+       "scripts": 0,
+       "ground": 5.2,
+       "baseplate": false
+      },
+      {
+       "id": 17811728329,
+       "name": "Small Shack",
+       "creator": "TheMagicalGreg",
+       "creatorType": "User",
+       "keyword": "owner family (by id)",
+       "publicDomain": true,
+       "size": [
+        16,
+        16.8,
+        13.8
+       ],
+       "tris": 0,
+       "parts": 265,
+       "texty": 0,
+       "scripts": 0,
+       "ground": 0.25,
+       "baseplate": false
+      }
+     ]
+    }
+   ],
+   "group": {
+    "id": "MIST_G",
+    "file": "art-c/MIST_G.png",
+    "gate": {
+     "vis": {
+      "coverage": 0.079,
+      "unoccluded": 1,
+      "min": 0.02,
+      "pass": true
+     },
+     "clear": {
+      "min": ">4",
+      "pass": true
+     },
+     "kcloud": {
+      "clear": 6,
+      "pass": true
+     },
+     "whole": {
+      "inFrame": true,
+      "coverage": 0.079,
+      "unoccluded": 1,
+      "min": 0,
+      "pass": true
+     },
+     "kit": {
+      "pass": true
+     },
+     "placement": {
+      "feet": {
+       "soleBelowTop": 0.2,
+       "sink": 0.2,
+       "gap": 0,
+       "inside": true,
+       "pass": true,
+       "rule": "sole .2 \u00b1 .25 below the cloud top (never floating, never deeper than .6 = the ankle)"
+      },
+      "pass": true
+     },
+     "white": {
+      "share": 0,
+      "max": 0.3,
+      "pass": true
+     },
+     "pass": true
+    },
+    "extra": {
+     "tier": "mist",
+     "candidate": "84549432+17811728329",
+     "kit": {
+      "ok": true,
+      "why": null,
+      "tried": [
+       0
+      ],
+      "fov": 34
+     },
+     "kidAt": [
+      -128.8,
+      47.3
+     ]
+    },
+    "cam": [
+     -154.8,
+     249.2,
+     56.7
+    ],
+    "fov": 34,
+    "seconds": 37.336,
+    "look": {
+     "luma": 0.301,
+     "rms_contrast": 0.126,
+     "tonal_range": 0.38,
+     "colourfulness": 14.529,
+     "saturation": 0.183,
+     "detail": 124.449,
+     "v1": {
+      "luma": false,
+      "rms_contrast": false,
+      "colourfulness": false
+     },
+     "v1pass": false,
+     "v1mode": "guide"
+    },
+    "pass": true,
+    "fails": [],
+    "label": "group"
+   },
+   "meanLumaWides": 0.506
+  },
+  "rain": {
+   "wides": [
+    {
+     "id": "RAIN_W1",
+     "file": "art-c/RAIN_W1.png",
+     "gate": {
+      "vis": {
+       "coverage": 0.047,
+       "unoccluded": 0.977,
+       "min": 0.08,
+       "pass": false
+      },
+      "clear": {
+       "min": ">4",
+       "pass": true
+      },
+      "kcloud": {
+       "clear": 6,
+       "pass": true
+      },
+      "whole": {
+       "inFrame": true,
+       "coverage": 0.008,
+       "unoccluded": 1,
+       "min": 0,
+       "pass": true
+      },
+      "kit": {
+       "pass": true
+      },
+      "placement": {
+       "feet": {
+        "soleBelowTop": 0.2,
+        "sink": 0.2,
+        "gap": 0,
+        "inside": true,
+        "pass": true,
+        "rule": "sole .2 \u00b1 .25 below the cloud top (never floating, never deeper than .6 = the ankle)"
+       },
+       "builds": {
+        "n": 2,
+        "onStalk": [
+         "stem11-thin",
+         "stem8-med"
+        ],
+        "pass": true,
+        "fails": []
+       },
+       "dress": {
+        "errors": [
+         "rain building 1: no stem at az 269"
+        ],
+        "pass": false
+       },
+       "pass": false
+      },
+      "stems": {
+       "share": 0.37,
+       "min": 0,
+       "pass": true
+      },
+      "edge": {
+       "px": 36,
+       "share": 0.2,
+       "dropShare": 0.003,
+       "min": 0.25,
+       "dropMin": 0.02,
+       "pass": false,
+       "rule": "island pixels bordering sky / the drop >= .25 x the frame width; background (sky / drop / other tiers) in the lower 2/3 >= 2 %"
+      },
+      "white": {
+       "share": 0,
+       "max": 0.3,
+       "pass": true
+      },
+      "pass": false
+     },
+     "extra": {
+      "tier": "rain",
+      "k": 1,
+      "candidate": "100180827708289",
+      "kit": {
+       "ok": true,
+       "why": null,
+       "swing": 0,
+       "el": 30,
+       "tried": [
+        [
+         0,
+         38,
+         "edge 0.189"
+        ],
+        [
+         15,
+         34,
+         "edge 0.194"
+        ],
+        [
+         -15,
+         34,
+         "edge 0.194"
+        ],
+        [
+         0,
+         30,
+         "edge 0.2"
+        ],
+        [
+         25,
+         26,
+         "edge 0.194"
+        ],
+        [
+         -25,
+         26,
+         "edge 0.189"
+        ],
+        [
+         0,
+         46,
+         "edge 0.194"
+        ]
+       ],
+       "fov": 80,
+       "dbg": {
+        "kid": [
+         -203.2,
+         463.1,
+         28.5
+        ],
+        "kidNdc": [
+         0,
+         -0.27,
+         0.98
+        ],
+        "pose": {
+         "position": [
+          -229.63635903940036,
+          478.9718368692519,
+          35.959618602079544
+         ],
+         "target": [
+          -161.69489468934466,
+          457.00680126716236,
+          16.6897984280371
+         ],
+         "fov": 80
+        },
+        "camR": 232.4,
+        "camUp": 19.8,
+        "rimAtCam": 220.9,
+        "kidR": 205.4,
+        "rimAtKid": 218.5
+       }
+      },
+      "az": 269,
+      "errors": [
+       "rain building 1: no stem at az 269"
+      ],
+      "bridge": {
+       "none": "the two end stems are the same stem at bridge height"
+      },
+      "puddles": 9
+     },
+     "cam": [
+      -229.6,
+      479,
+      36
+     ],
+     "fov": 80,
+     "seconds": 86.637,
+     "look": {
+      "luma": 0.461,
+      "rms_contrast": 0.143,
+      "tonal_range": 0.384,
+      "colourfulness": 16.086,
+      "saturation": 0.165,
+      "detail": 54.786,
+      "v1": {
+       "luma": true,
+       "rms_contrast": false,
+       "colourfulness": false
+      },
+      "v1pass": false,
+      "v1mode": "guide"
+     },
+     "pass": false,
+     "fails": [
+      "vis",
+      "placement (dress)",
+      "edge"
+     ],
+     "label": "#1",
+     "candidate": {
+      "id": 100180827708289,
+      "name": "Brick American Ranch House",
+      "creator": "NiqhtRiders",
+      "creatorType": "User",
+      "keyword": "brick house",
+      "publicDomain": true,
+      "size": [
+       70.8,
+       19.2,
+       66.4
+      ],
+      "tris": 140161,
+      "parts": 940,
+      "texty": 38,
+      "scripts": 19,
+      "ground": 1.4,
+      "baseplate": false
+     }
+    },
+    {
+     "id": "RAIN_W2",
+     "file": "art-c/RAIN_W2.png",
+     "gate": {
+      "vis": {
+       "coverage": 0.01,
+       "unoccluded": 0.835,
+       "min": 0.08,
+       "pass": false
+      },
+      "clear": {
+       "min": ">4",
+       "pass": true
+      },
+      "kcloud": {
+       "clear": 6,
+       "pass": true
+      },
+      "whole": {
+       "inFrame": true,
+       "coverage": 0.007,
+       "unoccluded": 1,
+       "min": 0,
+       "pass": true
+      },
+      "kit": {
+       "pass": true
+      },
+      "placement": {
+       "feet": {
+        "soleBelowTop": 0.2,
+        "sink": 0.2,
+        "gap": 0,
+        "inside": true,
+        "pass": true,
+        "rule": "sole .2 \u00b1 .25 below the cloud top (never floating, never deeper than .6 = the ankle)"
+       },
+       "builds": {
+        "n": 1,
+        "onStalk": [
+         "stem8-med"
+        ],
+        "pass": true,
+        "fails": []
+       },
+       "dress": {
+        "errors": [
+         "rain building 0: no stem at az 234",
+         "rain building 1: no stem at az 269"
+        ],
+        "pass": false
+       },
+       "pass": false
+      },
+      "stems": {
+       "share": 0.272,
+       "min": 0,
+       "pass": true
+      },
+      "edge": {
+       "px": 108,
+       "share": 0.6,
+       "dropShare": 0.003,
+       "min": 0.25,
+       "dropMin": 0.02,
+       "pass": false,
+       "rule": "island pixels bordering sky / the drop >= .25 x the frame width; background (sky / drop / other tiers) in the lower 2/3 >= 2 %"
+      },
+      "white": {
+       "share": 0.001,
+       "max": 0.3,
+       "pass": true
+      },
+      "pass": false
+     },
+     "extra": {
+      "tier": "rain",
+      "k": 2,
+      "candidate": "80369507839214",
+      "kit": {
+       "ok": true,
+       "why": null,
+       "swing": 0,
+       "el": 38,
+       "tried": [
+        [
+         0,
+         38,
+         "edge 0.6"
+        ],
+        [
+         15,
+         34,
+         "edge 0.511"
+        ],
+        [
+         -15,
+         34,
+         "edge 0.694"
+        ],
+        [
+         0,
+         30,
+         "edge 0.594"
+        ],
+        [
+         25,
+         26,
+         "edge 0.472"
+        ],
+        [
+         -25,
+         26,
+         "edge 0.783"
+        ],
+        [
+         0,
+         46,
+         "edge 0.606"
+        ]
+       ],
+       "fov": 80,
+       "dbg": {
+        "kid": [
+         -203.2,
+         463.1,
+         28.5
+        ],
+        "kidNdc": [
+         0,
+         -0.33,
+         0.98
+        ],
+        "pose": {
+         "position": [
+          -227.45335271910886,
+          482.64051181853085,
+          22.383938784137463
+         ],
+         "target": [
+          -164.02649083507907,
+          455.35920048357667,
+          38.29107919609034
+         ],
+         "fov": 80
+        },
+        "camR": 228.6,
+        "camUp": 23.4,
+        "rimAtCam": 217.1,
+        "kidR": 205.4,
+        "rimAtKid": 218.5
+       }
+      },
+      "az": 269,
+      "errors": [
+       "rain building 0: no stem at az 234",
+       "rain building 1: no stem at az 269"
+      ],
+      "puddles": 9
+     },
+     "cam": [
+      -227.5,
+      482.6,
+      22.4
+     ],
+     "fov": 80,
+     "seconds": 77.774,
+     "look": {
+      "luma": 0.541,
+      "rms_contrast": 0.189,
+      "tonal_range": 0.592,
+      "colourfulness": 15.689,
+      "saturation": 0.141,
+      "detail": 172.608,
+      "v1": {
+       "luma": true,
+       "rms_contrast": true,
+       "colourfulness": false
+      },
+      "v1pass": false,
+      "v1mode": "guide"
+     },
+     "pass": false,
+     "fails": [
+      "vis",
+      "placement (dress)",
+      "edge"
+     ],
+     "label": "#2",
+     "candidate": {
+      "id": 80369507839214,
+      "name": "TownHouse Modular Minka Pack",
+      "creator": "epilogueStar",
+      "creatorType": "User",
+      "keyword": "townhouse",
+      "publicDomain": true,
+      "size": [
+       50.5,
+       13.2,
+       16.5
+      ],
+      "tris": 700,
+      "parts": 109,
+      "texty": 81,
+      "scripts": 0,
+      "ground": 0.81,
+      "baseplate": false
+     }
+    }
+   ],
+   "group": {
+    "id": "RAIN_G",
+    "file": "art-c/RAIN_G.png",
+    "gate": {
+     "vis": {
+      "coverage": 0.071,
+      "unoccluded": 1,
+      "min": 0.02,
+      "pass": true
+     },
+     "clear": {
+      "min": ">4",
+      "pass": true
+     },
+     "kcloud": {
+      "clear": 4,
+      "pass": true
+     },
+     "whole": {
+      "inFrame": true,
+      "coverage": 0.071,
+      "unoccluded": 1,
+      "min": 0,
+      "pass": true
+     },
+     "kit": {
+      "pass": true
+     },
+     "placement": {
+      "feet": {
+       "soleBelowTop": 0.2,
+       "sink": 0.2,
+       "gap": 0,
+       "inside": true,
+       "pass": true,
+       "rule": "sole .2 \u00b1 .25 below the cloud top (never floating, never deeper than .6 = the ankle)"
+      },
+      "pass": true
+     },
+     "white": {
+      "share": 0,
+      "max": 0.3,
+      "pass": true
+     },
+     "pass": true
+    },
+    "extra": {
+     "tier": "rain",
+     "candidate": "100180827708289",
+     "kit": {
+      "ok": true,
+      "why": null,
+      "tried": [
+       0
+      ],
+      "fov": 34
+     },
+     "kidAt": [
+      -128.1,
+      105.3
+     ]
+    },
+    "cam": [
+     -150.8,
+     465.1,
+     123.7
+    ],
+    "fov": 34,
+    "seconds": 38.42,
+    "look": {
+     "luma": 0.34,
+     "rms_contrast": 0.046,
+     "tonal_range": 0.098,
+     "colourfulness": 13.253,
+     "saturation": 0.105,
+     "detail": 68.281,
+     "v1": {
+      "luma": false,
+      "rms_contrast": false,
+      "colourfulness": false
+     },
+     "v1pass": false,
+     "v1mode": "guide"
+    },
+    "pass": true,
+    "fails": [],
+    "label": "group"
+   },
+   "meanLumaWides": 0.501
+  },
+  "white": {
+   "wides": [
+    {
+     "id": "WHITE_W1",
+     "file": "art-c/WHITE_W1.png",
+     "gate": {
+      "vis": {
+       "coverage": 0.022,
+       "unoccluded": 0.71,
+       "min": 0.08,
+       "pass": false
+      },
+      "clear": {
+       "min": ">4",
+       "pass": true
+      },
+      "kcloud": {
+       "clear": 6,
+       "pass": true
+      },
+      "whole": {
+       "inFrame": true,
+       "coverage": 0.009,
+       "unoccluded": 1,
+       "min": 0,
+       "pass": true
+      },
+      "kit": {
+       "pass": true
+      },
+      "placement": {
+       "feet": {
+        "soleBelowTop": 0.2,
+        "sink": 0.2,
+        "gap": 0,
+        "inside": true,
+        "pass": true,
+        "rule": "sole .2 \u00b1 .25 below the cloud top (never floating, never deeper than .6 = the ankle)"
+       },
+       "builds": {
+        "n": 4,
+        "onStalk": [
+         "stem8-med",
+         "stem11-thin",
+         "stem11-thin",
+         "stem1-big"
+        ],
+        "pass": true,
+        "fails": []
+       },
+       "dress": {
+        "errors": [],
+        "pass": true
+       },
+       "pass": true
+      },
+      "stems": {
+       "share": 0.311,
+       "min": 0,
+       "pass": true
+      },
+      "edge": {
+       "px": 82,
+       "share": 0.456,
+       "dropShare": 0.026,
+       "min": 0.25,
+       "dropMin": 0.02,
+       "pass": true,
+       "rule": "island pixels bordering sky / the drop >= .25 x the frame width; background (sky / drop / other tiers) in the lower 2/3 >= 2 %"
+      },
+      "white": {
+       "share": 0,
+       "max": 0.3,
+       "pass": true
+      },
+      "pass": false
+     },
+     "extra": {
+      "tier": "white",
+      "k": 1,
+      "candidate": "8774076070",
+      "kit": {
+       "ok": true,
+       "why": null,
+       "swing": 15,
+       "el": 34,
+       "tried": [
+        [
+         0,
+         38,
+         "edge 0.406"
+        ],
+        [
+         15,
+         34,
+         "ok"
+        ]
+       ],
+       "fov": 80,
+       "dbg": {
+        "kid": [
+         104.9,
+         678.4,
+         162
+        ],
+        "kidNdc": [
+         -0.36,
+         -0.45,
+         0.98
+        ],
+        "pose": {
+         "position": [
+          127.77121952573523,
+          696.0986060876315,
+          175.01811567794178
+         ],
+         "target": [
+          55.594078925900874,
+          673.0497730930111,
+          113.29822779826054
+         ],
+         "fov": 80
+        },
+        "camR": 216.7,
+        "camUp": 21.1,
+        "rimAtCam": 207,
+        "kidR": 193.1,
+        "rimAtKid": 205.5
+       }
+      },
+      "az": 24,
+      "errors": [],
+      "bridge": {
+       "from": "stem6-med",
+       "to": "stem2-big",
+       "span": 120.3
+      }
+     },
+     "cam": [
+      127.8,
+      696.1,
+      175
+     ],
+     "fov": 80,
+     "seconds": 55.855,
+     "look": {
+      "luma": 0.517,
+      "rms_contrast": 0.216,
+      "tonal_range": 0.58,
+      "colourfulness": 23.748,
+      "saturation": 0.132,
+      "detail": 193.518,
+      "v1": {
+       "luma": true,
+       "rms_contrast": true,
+       "colourfulness": false
+      },
+      "v1pass": false,
+      "v1mode": "guide"
+     },
+     "pass": false,
+     "fails": [
+      "vis"
+     ],
+     "label": "#1",
+     "candidate": {
+      "id": 8774076070,
+      "name": "Outdoor Garden Setting",
+      "creator": "dank_206",
+      "creatorType": "User",
+      "keyword": "white cottage",
+      "publicDomain": true,
+      "size": [
+       28.8,
+       22,
+       29.5
+      ],
+      "tris": 187520,
+      "parts": 1034,
+      "texty": 1,
+      "scripts": 0,
+      "ground": 74.63,
+      "baseplate": false
+     }
+    },
+    {
+     "id": "WHITE_W2",
+     "file": "art-c/WHITE_W2.png",
+     "gate": {
+      "vis": {
+       "coverage": 0.038,
+       "unoccluded": 0.738,
+       "min": 0.08,
+       "pass": false
+      },
+      "clear": {
+       "min": ">4",
+       "pass": true
+      },
+      "kcloud": {
+       "clear": 6,
+       "pass": true
+      },
+      "whole": {
+       "inFrame": true,
+       "coverage": 0.009,
+       "unoccluded": 1,
+       "min": 0,
+       "pass": true
+      },
+      "kit": {
+       "pass": true
+      },
+      "placement": {
+       "feet": {
+        "soleBelowTop": 0.2,
+        "sink": 0.2,
+        "gap": 0,
+        "inside": true,
+        "pass": true,
+        "rule": "sole .2 \u00b1 .25 below the cloud top (never floating, never deeper than .6 = the ankle)"
+       },
+       "builds": {
+        "n": 4,
+        "onStalk": [
+         "stem6-med",
+         "stem11-thin",
+         "stem1-big",
+         "stem2-big"
+        ],
+        "pass": true,
+        "fails": []
+       },
+       "dress": {
+        "errors": [],
+        "pass": true
+       },
+       "pass": true
+      },
+      "stems": {
+       "share": 0.331,
+       "min": 0,
+       "pass": true
+      },
+      "edge": {
+       "px": 82,
+       "share": 0.456,
+       "dropShare": 0.022,
+       "min": 0.25,
+       "dropMin": 0.02,
+       "pass": true,
+       "rule": "island pixels bordering sky / the drop >= .25 x the frame width; background (sky / drop / other tiers) in the lower 2/3 >= 2 %"
+      },
+      "white": {
+       "share": 0,
+       "max": 0.3,
+       "pass": true
+      },
+      "pass": false
+     },
+     "extra": {
+      "tier": "white",
+      "k": 2,
+      "candidate": "8967470848",
+      "kit": {
+       "ok": true,
+       "why": null,
+       "swing": 0,
+       "el": 38,
+       "tried": [
+        [
+         0,
+         38,
+         "ok"
+        ]
+       ],
+       "fov": 80,
+       "dbg": {
+        "kid": [
+         104.9,
+         678.4,
+         162
+        ],
+        "kidNdc": [
+         0,
+         -0.54,
+         0.98
+        ],
+        "pose": {
+         "position": [
+          122.54040094515186,
+          697.8897369235679,
+          179.73609557588784
+         ],
+         "target": [
+          55.22308971673573,
+          674.4888413032393,
+          112.0342161955693
+         ],
+         "fov": 80
+        },
+        "camR": 217.5,
+        "camUp": 22.9,
+        "rimAtCam": 205.8,
+        "kidR": 193.1,
+        "rimAtKid": 205.5
+       }
+      },
+      "az": 24,
+      "errors": [],
+      "bridge": {
+       "from": "stem6-med",
+       "to": "stem2-big",
+       "span": 143.7
+      }
+     },
+     "cam": [
+      122.5,
+      697.9,
+      179.7
+     ],
+     "fov": 80,
+     "seconds": 45.53,
+     "look": {
+      "luma": 0.512,
+      "rms_contrast": 0.219,
+      "tonal_range": 0.58,
+      "colourfulness": 22.23,
+      "saturation": 0.123,
+      "detail": 295.626,
+      "v1": {
+       "luma": true,
+       "rms_contrast": true,
+       "colourfulness": false
+      },
+      "v1pass": false,
+      "v1mode": "guide"
+     },
+     "pass": false,
+     "fails": [
+      "vis"
+     ],
+     "label": "#2",
+     "candidate": {
+      "id": 8967470848,
+      "name": "Rest Area REAL",
+      "creator": "Nucklir",
+      "creatorType": "User",
+      "keyword": "white cottage",
+      "publicDomain": true,
+      "size": [
+       38.2,
+       27.3,
+       38.4
+      ],
+      "tris": 207698,
+      "parts": 1058,
+      "texty": 11,
+      "scripts": 6,
+      "ground": 3.2,
+      "baseplate": false
+     }
+    },
+    {
+     "id": "WHITE_W3",
+     "file": "art-c/WHITE_W3.png",
+     "gate": {
+      "vis": {
+       "coverage": 0.004,
+       "unoccluded": 0.505,
+       "min": 0.08,
+       "pass": false
+      },
+      "clear": {
+       "min": ">4",
+       "pass": true
+      },
+      "kcloud": {
+       "clear": 6,
+       "pass": true
+      },
+      "whole": {
+       "inFrame": true,
+       "coverage": 0.009,
+       "unoccluded": 1,
+       "min": 0,
+       "pass": true
+      },
+      "kit": {
+       "pass": true
+      },
+      "placement": {
+       "feet": {
+        "soleBelowTop": 0.2,
+        "sink": 0.2,
+        "gap": 0,
+        "inside": true,
+        "pass": true,
+        "rule": "sole .2 \u00b1 .25 below the cloud top (never floating, never deeper than .6 = the ankle)"
+       },
+       "builds": {
+        "n": 4,
+        "onStalk": [
+         "stem8-med",
+         "stem11-thin",
+         "stem11-thin",
+         "stem1-big"
+        ],
+        "pass": true,
+        "fails": []
+       },
+       "dress": {
+        "errors": [],
+        "pass": true
+       },
+       "pass": true
+      },
+      "stems": {
+       "share": 0.349,
+       "min": 0,
+       "pass": true
+      },
+      "edge": {
+       "px": 92,
+       "share": 0.511,
+       "dropShare": 0.023,
+       "min": 0.25,
+       "dropMin": 0.02,
+       "pass": true,
+       "rule": "island pixels bordering sky / the drop >= .25 x the frame width; background (sky / drop / other tiers) in the lower 2/3 >= 2 %"
+      },
+      "white": {
+       "share": 0,
+       "max": 0.3,
+       "pass": true
+      },
+      "pass": false
+     },
+     "extra": {
+      "tier": "white",
+      "k": 3,
+      "candidate": "138194213064990",
+      "kit": {
+       "ok": true,
+       "why": null,
+       "swing": 0,
+       "el": 38,
+       "tried": [
+        [
+         0,
+         38,
+         "ok"
+        ]
+       ],
+       "fov": 80,
+       "dbg": {
+        "kid": [
+         104.9,
+         678.4,
+         162
+        ],
+        "kidNdc": [
+         0,
+         -0.52,
+         0.98
+        ],
+        "pose": {
+         "position": [
+          122.67914435520086,
+          697.8897369235679,
+          179.59705185963566
+         ],
+         "target": [
+          54.964033551442355,
+          673.1350245765874,
+          112.5571195257645
+         ],
+         "fov": 80
+        },
+        "camR": 217.5,
+        "camUp": 22.9,
+        "rimAtCam": 205.9,
+        "kidR": 193.1,
+        "rimAtKid": 205.5
+       }
+      },
+      "az": 24,
+      "errors": [],
+      "bridge": {
+       "from": "stem15-thin",
+       "to": "stem2-big",
+       "span": 123.1
+      }
+     },
+     "cam": [
+      122.7,
+      697.9,
+      179.6
+     ],
+     "fov": 80,
+     "seconds": 43.322,
+     "look": {
+      "luma": 0.505,
+      "rms_contrast": 0.218,
+      "tonal_range": 0.576,
+      "colourfulness": 22.31,
+      "saturation": 0.125,
+      "detail": 168.864,
+      "v1": {
+       "luma": true,
+       "rms_contrast": true,
+       "colourfulness": false
+      },
+      "v1pass": false,
+      "v1mode": "guide"
+     },
+     "pass": false,
+     "fails": [
+      "vis"
+     ],
+     "label": "#3",
+     "candidate": {
+      "id": 138194213064990,
+      "name": "yolitas house",
+      "creator": "On Tap Event Assets",
+      "creatorType": "Group",
+      "keyword": "cottage porch",
+      "publicDomain": true,
+      "size": [
+       28.9,
+       24.2,
+       31
+      ],
+      "tris": 81415,
+      "parts": 495,
+      "texty": 6,
+      "scripts": 0,
+      "ground": 2.97,
+      "baseplate": false
+     }
+    }
+   ],
+   "group": {
+    "id": "WHITE_G",
+    "file": "art-c/WHITE_G.png",
+    "gate": {
+     "vis": {
+      "coverage": 0.071,
+      "unoccluded": 1,
+      "min": 0.02,
+      "pass": true
+     },
+     "clear": {
+      "min": ">4",
+      "pass": true
+     },
+     "kcloud": {
+      "clear": 0,
+      "pass": false
+     },
+     "whole": {
+      "inFrame": true,
+      "coverage": 0.071,
+      "unoccluded": 1,
+      "min": 0,
+      "pass": true
+     },
+     "kit": {
+      "pass": true
+     },
+     "placement": {
+      "feet": {
+       "soleBelowTop": 0.2,
+       "sink": 0.2,
+       "gap": 0,
+       "inside": true,
+       "pass": true,
+       "rule": "sole .2 \u00b1 .25 below the cloud top (never floating, never deeper than .6 = the ankle)"
+      },
+      "pass": true
+     },
+     "white": {
+      "share": 0,
+      "max": 0.3,
+      "pass": true
+     },
+     "pass": false
+    },
+    "extra": {
+     "tier": "white",
+     "candidate": "8774076070",
+     "kit": {
+      "ok": true,
+      "why": null,
+      "tried": [
+       0
+      ],
+      "fov": 34
+     },
+     "kidAt": [
+      54.8,
+      50.7
+     ]
+    },
+    "cam": [
+     76.2,
+     681.7,
+     70.8
+    ],
+    "fov": 34,
+    "seconds": 33.813,
+    "look": {
+     "luma": 0.539,
+     "rms_contrast": 0.231,
+     "tonal_range": 0.698,
+     "colourfulness": 15.405,
+     "saturation": 0.123,
+     "detail": 233.697,
+     "v1": {
+      "luma": true,
+      "rms_contrast": true,
+      "colourfulness": false
+     },
+     "v1pass": false,
+     "v1mode": "guide"
+    },
+    "pass": false,
+    "fails": [
+     "kcloud"
+    ],
+    "label": "group"
+   },
+   "meanLumaWides": 0.511
+  },
+  "gold": {
+   "wides": [
+    {
+     "id": "GOLD_W1",
+     "file": "art-c/GOLD_W1.png",
+     "gate": {
+      "vis": {
+       "coverage": 0.266,
+       "unoccluded": 0.981,
+       "min": 0.08,
+       "pass": true
+      },
+      "clear": {
+       "min": ">4",
+       "pass": true
+      },
+      "kcloud": {
+       "clear": 6,
+       "pass": true
+      },
+      "whole": {
+       "inFrame": true,
+       "coverage": 0.011,
+       "unoccluded": 1,
+       "min": 0,
+       "pass": true
+      },
+      "kit": {
+       "pass": true
+      },
+      "placement": {
+       "feet": {
+        "soleBelowTop": 0.2,
+        "sink": 0.2,
+        "gap": 0,
+        "inside": true,
+        "pass": true,
+        "rule": "sole .2 \u00b1 .25 below the cloud top (never floating, never deeper than .6 = the ankle)"
+       },
+       "builds": {
+        "n": 1,
+        "onStalk": [
+         "stem1-big"
+        ],
+        "pass": true,
+        "fails": []
+       },
+       "dress": {
+        "errors": [],
+        "pass": true
+       },
+       "pool": {
+        "pass": true,
+        "roofY": 39.1,
+        "patch": 7,
+        "local": [
+         -17.6,
+         39.1,
+         123.4
+        ]
+       },
+       "pass": true
+      },
+      "stems": {
+       "share": 0.18,
+       "min": 0,
+       "pass": true
+      },
+      "edge": {
+       "px": 28,
+       "share": 0.156,
+       "dropShare": 0.009,
+       "min": 0.25,
+       "dropMin": 0.02,
+       "pass": false,
+       "rule": "island pixels bordering sky / the drop >= .25 x the frame width; background (sky / drop / other tiers) in the lower 2/3 >= 2 %"
+      },
+      "white": {
+       "share": 0,
+       "max": 0.3,
+       "pass": true
+      },
+      "pass": false
+     },
+     "extra": {
+      "tier": "gold",
+      "k": 1,
+      "candidate": "11882184982",
+      "kit": {
+       "ok": true,
+       "why": null,
+       "swing": 25,
+       "el": 26,
+       "tried": [
+        [
+         0,
+         38,
+         "edge 0.122"
+        ],
+        [
+         15,
+         34,
+         "edge 0.122"
+        ],
+        [
+         -15,
+         34,
+         "edge 0.133"
+        ],
+        [
+         0,
+         30,
+         "edge 0.117"
+        ],
+        [
+         25,
+         26,
+         "edge 0.156"
+        ],
+        [
+         -25,
+         26,
+         "edge 0.128"
+        ],
+        [
+         0,
+         46,
+         "edge 0.128"
+        ]
+       ],
+       "fov": 80,
+       "dbg": {
+        "kid": [
+         103.6,
+         892.7,
+         159.8
+        ],
+        "kidNdc": [
+         -0.58,
+         -0.39,
+         0.98
+        ],
+        "pose": {
+         "position": [
+          128.0745423665728,
+          905.4356999551186,
+          169.10780657986007
+         ],
+         "target": [
+          70.4658642716729,
+          894.0354390468526,
+          125.67104356685668
+         ],
+         "fov": 80
+        },
+        "camR": 212.1,
+        "camUp": 14.6,
+        "rimAtCam": 205.7,
+        "kidR": 190.5,
+        "rimAtKid": 202.6
+       }
+      },
+      "az": 24,
+      "errors": [],
+      "pool": {
+       "pass": true,
+       "roofY": 39.1,
+       "patch": 7,
+       "local": [
+        -17.6,
+        39.1,
+        123.4
+       ]
+      },
+      "ropeLine": 16,
+      "a0": 0.42
+     },
+     "cam": [
+      128.1,
+      905.4,
+      169.1
+     ],
+     "fov": 80,
+     "seconds": 68.826,
+     "look": {
+      "luma": 0.501,
+      "rms_contrast": 0.196,
+      "tonal_range": 0.667,
+      "colourfulness": 26.834,
+      "saturation": 0.169,
+      "detail": 211.073,
+      "v1": {
+       "luma": true,
+       "rms_contrast": true,
+       "colourfulness": false
+      },
+      "v1pass": false,
+      "v1mode": "guide"
+     },
+     "pass": false,
+     "fails": [
+      "edge"
+     ],
+     "label": "#1",
+     "candidate": {
+      "id": 11882184982,
+      "name": "Castle",
+      "creator": "Kosarpw",
+      "creatorType": "User",
+      "keyword": "castle",
+      "publicDomain": true,
+      "size": [
+       93.1,
+       50.8,
+       98.7
+      ],
+      "tris": 0,
+      "parts": 571,
+      "texty": 0,
+      "scripts": 0,
+      "ground": 13.71,
+      "baseplate": false
+     }
+    }
+   ],
+   "group": {
+    "id": "GOLD_G",
+    "file": "art-c/GOLD_G.png",
+    "gate": {
+     "vis": {
+      "coverage": 0.086,
+      "unoccluded": 1,
+      "min": 0.02,
+      "pass": true
+     },
+     "clear": {
+      "min": ">4",
+      "pass": true
+     },
+     "kcloud": {
+      "clear": 6,
+      "pass": true
+     },
+     "whole": {
+      "inFrame": true,
+      "coverage": 0.086,
+      "unoccluded": 1,
+      "min": 0,
+      "pass": true
+     },
+     "kit": {
+      "pass": true
+     },
+     "placement": {
+      "feet": {
+       "soleBelowTop": 0.2,
+       "sink": 0.2,
+       "gap": 0,
+       "inside": true,
+       "pass": true,
+       "rule": "sole .2 \u00b1 .25 below the cloud top (never floating, never deeper than .6 = the ankle)"
+      },
+      "pass": true
+     },
+     "white": {
+      "share": 0,
+      "max": 0.3,
+      "pass": true
+     },
+     "pass": true
+    },
+    "extra": {
+     "tier": "gold",
+     "candidate": "11882184982",
+     "kit": {
+      "ok": true,
+      "why": null,
+      "tried": [
+       0
+      ],
+      "fov": 34
+     },
+     "kidAt": [
+      37.2,
+      140.7
+     ]
+    },
+    "cam": [
+     43.7,
+     895.3,
+     165.3
+    ],
+    "fov": 34,
+    "seconds": 25.745,
+    "look": {
+     "luma": 0.548,
+     "rms_contrast": 0.088,
+     "tonal_range": 0.212,
+     "colourfulness": 17.983,
+     "saturation": 0.103,
+     "detail": 171.005,
+     "v1": {
+      "luma": true,
+      "rms_contrast": false,
+      "colourfulness": false
+     },
+     "v1pass": false,
+     "v1mode": "guide"
+    },
+    "pass": true,
+    "fails": [],
+    "label": "group"
+   },
+   "meanLumaWides": 0.501
+  }
+ },
+ "ladder": {
+  "mist": {
+   "id": "LADDER_MIST",
+   "file": "art-c/LADDER_MIST.png",
+   "gate": {
+    "vis": {
+     "coverage": 0.235,
+     "unoccluded": 0.518,
+     "min": 0.05,
+     "pass": false
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "stems": {
+     "share": 0.69,
+     "min": 0,
+     "pass": true
+    },
+    "edge": {
+     "px": 30,
+     "share": 0.167,
+     "dropShare": 0.004,
+     "min": 0.25,
+     "dropMin": 0.02,
+     "pass": false,
+     "rule": "island pixels bordering sky / the drop >= .25 x the frame width; background (sky / drop / other tiers) in the lower 2/3 >= 2 %"
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "pass": false
+   },
+   "extra": {
+    "tier": "mist",
+    "ladder": {
+     "dist": 330,
+     "up": 58,
+     "aimUp": 18
+    },
+    "az": 269,
+    "side": "shade (under the island above)"
+   },
+   "cam": [
+    -329.9,
+    301.6,
+    -6
+   ],
+   "fov": 60,
+   "seconds": 29.49,
+   "look": {
+    "luma": 0.394,
+    "rms_contrast": 0.077,
+    "tonal_range": 0.224,
+    "colourfulness": 8.22,
+    "saturation": 0.169,
+    "detail": 74.138,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   },
+   "pass": false,
+   "fails": [
+    "vis",
+    "edge"
+   ]
+  },
+  "rain": {
+   "id": "LADDER_RAIN",
+   "file": "art-c/LADDER_RAIN.png",
+   "gate": {
+    "vis": {
+     "coverage": 0.246,
+     "unoccluded": 0.581,
+     "min": 0.05,
+     "pass": false
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "stems": {
+     "share": 0.64,
+     "min": 0,
+     "pass": true
+    },
+    "edge": {
+     "px": 41,
+     "share": 0.228,
+     "dropShare": 0.02,
+     "min": 0.25,
+     "dropMin": 0.02,
+     "pass": false,
+     "rule": "island pixels bordering sky / the drop >= .25 x the frame width; background (sky / drop / other tiers) in the lower 2/3 >= 2 %"
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "pass": false
+   },
+   "extra": {
+    "tier": "rain",
+    "ladder": {
+     "dist": 330,
+     "up": 58,
+     "aimUp": 18
+    },
+    "az": 269,
+    "side": "shade (under the island above)"
+   },
+   "cam": [
+    -329.9,
+    517.2,
+    -6
+   ],
+   "fov": 60,
+   "seconds": 32.561,
+   "look": {
+    "luma": 0.389,
+    "rms_contrast": 0.125,
+    "tonal_range": 0.443,
+    "colourfulness": 8.006,
+    "saturation": 0.14,
+    "detail": 137.008,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   },
+   "pass": false,
+   "fails": [
+    "vis",
+    "edge"
+   ]
+  },
+  "white": {
+   "id": "LADDER_WHITE",
+   "file": "art-c/LADDER_WHITE.png",
+   "gate": {
+    "vis": {
+     "coverage": 0.271,
+     "unoccluded": 0.67,
+     "min": 0.05,
+     "pass": false
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "stems": {
+     "share": 0.541,
+     "min": 0,
+     "pass": true
+    },
+    "edge": {
+     "px": 103,
+     "share": 0.572,
+     "dropShare": 0.058,
+     "min": 0.25,
+     "dropMin": 0.02,
+     "pass": true,
+     "rule": "island pixels bordering sky / the drop >= .25 x the frame width; background (sky / drop / other tiers) in the lower 2/3 >= 2 %"
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "pass": false
+   },
+   "extra": {
+    "tier": "white",
+    "ladder": {
+     "dist": 330,
+     "up": 58,
+     "aimUp": 18
+    },
+    "az": 24,
+    "side": "sun"
+   },
+   "cam": [
+    134,
+    733,
+    301.6
+   ],
+   "fov": 60,
+   "seconds": 34.502,
+   "look": {
+    "luma": 0.411,
+    "rms_contrast": 0.167,
+    "tonal_range": 0.545,
+    "colourfulness": 16.77,
+    "saturation": 0.111,
+    "detail": 242.444,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   },
+   "pass": false,
+   "fails": [
+    "vis"
+   ]
+  },
+  "gold": {
+   "id": "LADDER_GOLD",
+   "file": "art-c/LADDER_GOLD.png",
+   "gate": {
+    "vis": {
+     "coverage": 0.204,
+     "unoccluded": 0.569,
+     "min": 0.05,
+     "pass": false
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "stems": {
+     "share": 0.339,
+     "min": 0,
+     "pass": true
+    },
+    "edge": {
+     "px": 107,
+     "share": 0.594,
+     "dropShare": 0.122,
+     "min": 0.25,
+     "dropMin": 0.02,
+     "pass": true,
+     "rule": "island pixels bordering sky / the drop >= .25 x the frame width; background (sky / drop / other tiers) in the lower 2/3 >= 2 %"
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "pass": false
+   },
+   "extra": {
+    "tier": "gold",
+    "ladder": {
+     "dist": 330,
+     "up": 58,
+     "aimUp": 18
+    },
+    "az": 24,
+    "side": "sun"
+   },
+   "cam": [
+    134,
+    948.8,
+    301.6
+   ],
+   "fov": 60,
+   "seconds": 28.172,
+   "look": {
+    "luma": 0.42,
+    "rms_contrast": 0.196,
+    "tonal_range": 0.569,
+    "colourfulness": 25.431,
+    "saturation": 0.21,
+    "detail": 328.264,
+    "v1": {
+     "luma": true,
+     "rms_contrast": true,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   },
+   "pass": false,
+   "fails": [
+    "vis"
+   ]
+  }
+ },
+ "tilt": [
+  {
+   "id": "TILT_0",
+   "file": "art-c/TILT_0.png",
+   "gate": {
+    "vis": {
+     "coverage": 0.37,
+     "unoccluded": 0.861,
+     "min": 0.04,
+     "pass": false
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "whole": {
+     "inFrame": false,
+     "coverage": 0,
+     "unoccluded": 0,
+     "min": 0,
+     "pass": false
+    },
+    "placement": {
+     "feet": {
+      "soleBelowTop": 0.2,
+      "sink": 0.2,
+      "gap": 0,
+      "inside": true,
+      "pass": true,
+      "rule": "sole .2 \u00b1 .25 below the cloud top (never floating, never deeper than .6 = the ankle)"
+     },
+     "rides": {
+      "items": 9,
+      "maxLocalDelta": 0,
+      "pass": true
+     },
+     "pool": {
+      "pass": true,
+      "roofY": 39.1,
+      "patch": 7,
+      "local": [
+       -17.6,
+       39.1,
+       123.4
+      ]
+     },
+     "pass": true
+    },
+    "tub": {
+     "coverage": 0.004,
+     "unoccluded": 0.928,
+     "min": 0,
+     "pass": true
+    },
+    "kid": {
+     "coverage": 0,
+     "unoccluded": 0,
+     "min": 0,
+     "pass": false
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "pass": false
+   },
+   "extra": {
+    "pose": "lean 0\u00b0",
+    "deckTiltDeg": 0,
+    "cam": [
+     110.1,
+     969.5,
+     205.1
+    ],
+    "pool": {
+     "pass": true,
+     "roofY": 39.1,
+     "patch": 7,
+     "local": [
+      -17.6,
+      39.1,
+      123.4
+     ]
+    }
+   },
+   "cam": [
+    110.1,
+    969.5,
+    205.1
+   ],
+   "fov": 55,
+   "seconds": 62.814,
+   "look": {
+    "luma": 0.526,
+    "rms_contrast": 0.191,
+    "tonal_range": 0.631,
+    "colourfulness": 14.108,
+    "saturation": 0.108,
+    "detail": 287.509,
+    "v1": {
+     "luma": true,
+     "rms_contrast": true,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   },
+   "pass": false,
+   "fails": [
+    "vis",
+    "whole",
+    "kid"
+   ]
+  },
+  {
+   "id": "TILT_8",
+   "file": "art-c/TILT_8.png",
+   "gate": {
+    "vis": {
+     "coverage": 0.377,
+     "unoccluded": 0.868,
+     "min": 0.04,
+     "pass": false
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "whole": {
+     "inFrame": false,
+     "coverage": 0.002,
+     "unoccluded": 0.99,
+     "min": 0,
+     "pass": false
+    },
+    "placement": {
+     "feet": {
+      "soleBelowTop": 0.2,
+      "sink": 0.2,
+      "gap": 0,
+      "inside": true,
+      "pass": true,
+      "rule": "sole .2 \u00b1 .25 below the cloud top (never floating, never deeper than .6 = the ankle)"
+     },
+     "rides": {
+      "items": 9,
+      "maxLocalDelta": 1.14e-13,
+      "pass": true
+     },
+     "pool": {
+      "pass": true,
+      "roofY": 39.1,
+      "patch": 7,
+      "local": [
+       -17.6,
+       39.1,
+       123.4
+      ]
+     },
+     "pass": true
+    },
+    "tub": {
+     "coverage": 0.006,
+     "unoccluded": 0.919,
+     "min": 0,
+     "pass": true
+    },
+    "kid": {
+     "coverage": 0.002,
+     "unoccluded": 0.99,
+     "min": 0,
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "pass": false
+   },
+   "extra": {
+    "pose": "lean 8\u00b0",
+    "deckTiltDeg": 8,
+    "cam": [
+     244,
+     944.8,
+     205.1
+    ],
+    "pool": {
+     "pass": true,
+     "roofY": 39.1,
+     "patch": 7,
+     "local": [
+      -17.6,
+      39.1,
+      123.4
+     ]
+    }
+   },
+   "cam": [
+    244,
+    944.8,
+    205.1
+   ],
+   "fov": 55,
+   "seconds": 59.223,
+   "look": {
+    "luma": 0.537,
+    "rms_contrast": 0.197,
+    "tonal_range": 0.647,
+    "colourfulness": 15.437,
+    "saturation": 0.11,
+    "detail": 295.586,
+    "v1": {
+     "luma": true,
+     "rms_contrast": true,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   },
+   "pass": false,
+   "fails": [
+    "vis",
+    "whole"
+   ]
+  },
+  {
+   "id": "TILT_B",
+   "file": "art-c/TILT_B.png",
+   "gate": {
+    "vis": {
+     "coverage": 0.376,
+     "unoccluded": 0.866,
+     "min": 0.04,
+     "pass": false
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "whole": {
+     "inFrame": false,
+     "coverage": 0.002,
+     "unoccluded": 1,
+     "min": 0,
+     "pass": false
+    },
+    "placement": {
+     "feet": {
+      "soleBelowTop": 0.2,
+      "sink": 0.2,
+      "gap": 0,
+      "inside": true,
+      "pass": true,
+      "rule": "sole .2 \u00b1 .25 below the cloud top (never floating, never deeper than .6 = the ankle)"
+     },
+     "rides": {
+      "items": 9,
+      "maxLocalDelta": 1.14e-13,
+      "pass": true
+     },
+     "pool": {
+      "pass": true,
+      "roofY": 39.1,
+      "patch": 7,
+      "local": [
+       -17.6,
+       39.1,
+       123.4
+      ]
+     },
+     "pass": true
+    },
+    "tub": {
+     "coverage": 0.006,
+     "unoccluded": 0.918,
+     "min": 0,
+     "pass": true
+    },
+    "kid": {
+     "coverage": 0.002,
+     "unoccluded": 1,
+     "min": 0,
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "pass": false
+   },
+   "extra": {
+    "pose": "bend",
+    "deckTiltDeg": 7.01,
+    "cam": [
+     136.1,
+     954.6,
+     204.8
+    ],
+    "pool": {
+     "pass": true,
+     "roofY": 39.1,
+     "patch": 7,
+     "local": [
+      -17.6,
+      39.1,
+      123.4
+     ]
+    }
+   },
+   "cam": [
+    136.1,
+    954.6,
+    204.8
+   ],
+   "fov": 55,
+   "seconds": 55.104,
+   "look": {
+    "luma": 0.535,
+    "rms_contrast": 0.197,
+    "tonal_range": 0.643,
+    "colourfulness": 15.799,
+    "saturation": 0.111,
+    "detail": 290.43,
+    "v1": {
+     "luma": true,
+     "rms_contrast": true,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   },
+   "pass": false,
+   "fails": [
+    "vis",
+    "whole"
+   ]
+  }
+ ],
+ "hook": {
+  "R1a": {
+   "file": "art-c/R1a.png",
+   "match": {
+    "against": "review/last-floor/hookprevis4-tiles/R1a.png",
+    "maxDiff": 0,
+    "meanDiff": 0.0,
+    "over2": 0,
+    "max": 0,
+    "pass": true
+   },
+   "pass": true,
+   "look": {
+    "luma": 0.485,
+    "rms_contrast": 0.154,
+    "tonal_range": 0.478,
+    "colourfulness": 20.894,
+    "saturation": 0.144,
+    "detail": 117.021,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  },
+  "R2b": {
+   "file": "art-c/R2b.png",
+   "match": {
+    "against": "review/last-floor/hookprevis4-tiles/R2b.png",
+    "maxDiff": 0,
+    "meanDiff": 0.0,
+    "over2": 0,
+    "max": 0,
+    "pass": true
+   },
+   "pass": true,
+   "look": {
+    "luma": 0.39,
+    "rms_contrast": 0.153,
+    "tonal_range": 0.455,
+    "colourfulness": 25.771,
+    "saturation": 0.144,
+    "detail": 392.737,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  },
+  "R3b": {
+   "file": "art-c/R3b.png",
+   "match": {
+    "against": "review/last-floor/hookprevis4-tiles/R3b.png",
+    "maxDiff": 0,
+    "meanDiff": 0.0,
+    "over2": 0,
+    "max": 0,
+    "pass": true
+   },
+   "pass": true,
+   "look": {
+    "luma": 0.524,
+    "rms_contrast": 0.147,
+    "tonal_range": 0.569,
+    "colourfulness": 18.602,
+    "saturation": 0.133,
+    "detail": 474.332,
+    "v1": {
+     "luma": true,
+     "rms_contrast": false,
+     "colourfulness": false
+    },
+    "v1pass": false,
+    "v1mode": "guide"
+   }
+  }
+ },
+ "ladderGate": {
+  "luma": {
+   "mist": 0.394,
+   "rain": 0.389,
+   "white": 0.411,
+   "gold": 0.42
+  },
+  "rule": "mean luma rises Mist < Rain < White < Gold (same camera offset, one sun / HDRI / exposure)",
+  "pass": false
+ },
+ "gatesPass": false,
+ "tiles": 18
+}

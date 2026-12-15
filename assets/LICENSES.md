@@ -275,3 +275,20 @@ kitbash; decals, text and GUIs are never drawn, scripts never run). Licence = th
 | WHITE | 3 | 16455440638 | house (porch) | bonez16marner | free + PD flag; 0 texty dropped, 0 scripts never run |
 | GOLD | 1 | 120206385379824 | Grand Mansion GEOHOMES  | captaincrunch14 | free + PD flag; 271 texty dropped, 142 scripts never run |
 <!-- W-SETS candidates: end -->
+
+<!-- W-SETS 2 candidates: begin -->
+### W-SETS 2 tier set CANDIDATES (THE LAST FLOOR; NOT pinned: shown on review/last-floor/sets-sheet-2.png for the owner's pick, LESSONS 19)
+Free Creator Store models found by `roblox-fetch.js --towns-discover --section setsMist2|setsRain2|setsWhite2|setsGold2` (run 49602971355), digested UNTOUCHED (native studs, no recolour /
+kitbash; decals, text and GUIs are never drawn, scripts never run). Licence = the Roblox Terms of Use for free Creator Store models; the store page is the record.
+
+| tier | # | id | name | creator | notes |
+|---|---|---|---|---|---|
+| MIST | 1 | 84549432 | Wooden Shack | Hypermatter | free + PD flag; 0 texty dropped, 0 scripts never run |
+| MIST | 2 | 17811728329 | Small Shack | TheMagicalGreg | free + PD flag; 0 texty dropped, 0 scripts never run |
+| RAIN | 1 | 100180827708289 | Brick American Ranch House | NiqhtRiders | free + PD flag; 38 texty dropped, 19 scripts never run |
+| RAIN | 2 | 80369507839214 | TownHouse Modular Minka Pack | epilogueStar | free + PD flag; 81 texty dropped, 0 scripts never run |
+| WHITE | 1 | 8774076070 | Outdoor Garden Setting | dank_206 | free + PD flag; 1 texty dropped, 0 scripts never run |
+| WHITE | 2 | 8967470848 | Rest Area REAL | Nucklir | free + PD flag; 11 texty dropped, 6 scripts never run |
+| WHITE | 3 | 138194213064990 | yolitas house | On Tap Event Assets | free + PD flag; 6 texty dropped, 0 scripts never run |
+| GOLD | 1 | 11882184982 | Castle | Kosarpw | free + PD flag; 0 texty dropped, 0 scripts never run |
+<!-- W-SETS 2 candidates: end -->

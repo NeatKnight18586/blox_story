@@ -1,0 +1,25 @@
+W-SETS 2 sheet (run 49602971355): islands / light by rank / buildings on the stalk; nothing pinned (LESSONS 19); the owner picks by number
+MIST set 84549432+17811728329 Wooden Shack (Hypermatter) + Small Shack (TheMagicalGreg): FAIL vis; placement (dress) | stems 0.213, edge 0.478 / drop 0.027 | luma 0.506 | V1 out (guide)
+MIST group view (kid on the deck, a building close behind): PASS
+RAIN #1 100180827708289 Brick American Ranch House (NiqhtRiders) size [70.8, 19.2, 66.4]: FAIL vis; placement (dress); edge | stems 0.37, edge 0.2 / drop 0.003 | luma 0.461 | V1 out (guide)
+RAIN #2 80369507839214 TownHouse Modular Minka Pack (epilogueStar) size [50.5, 13.2, 16.5]: FAIL vis; placement (dress); edge | stems 0.272, edge 0.6 / drop 0.003 | luma 0.541 | V1 out (guide)
+RAIN group view (kid on the deck, a building close behind): PASS
+WHITE #1 8774076070 Outdoor Garden Setting (dank_206) size [28.8, 22, 29.5]: FAIL vis | stems 0.311, edge 0.456 / drop 0.026 | luma 0.517 | V1 out (guide)
+WHITE #2 8967470848 Rest Area REAL (Nucklir) size [38.2, 27.3, 38.4]: FAIL vis | stems 0.331, edge 0.456 / drop 0.022 | luma 0.512 | V1 out (guide)
+WHITE #3 138194213064990 yolitas house (On Tap Event Assets) size [28.9, 24.2, 31]: FAIL vis | stems 0.349, edge 0.511 / drop 0.023 | luma 0.505 | V1 out (guide)
+WHITE group view (kid on the deck, a building close behind): FAIL kcloud
+GOLD #1 11882184982 Castle (Kosarpw) size [93.1, 50.8, 98.7]: FAIL edge | stems 0.18, edge 0.156 / drop 0.009 | luma 0.501 | V1 out (guide)
+GOLD group view (kid on the deck, a building close behind): PASS
+LIGHT LADDER mean luma: MIST 0.394 < RAIN 0.389 < WHITE 0.411 < GOLD 0.42 -> FAIL (not rising)
+wides mean luma per tier: MIST 0.506, RAIN 0.501, WHITE 0.511, GOLD 0.501
+LADDER MIST: FAIL vis; edge
+LADDER RAIN: FAIL vis; edge
+LADDER WHITE: FAIL vis
+LADDER GOLD: FAIL vis
+TILT_0 (lean 0°, deck tilt 0 deg): FAIL vis; whole; kid | tub cover 0.004, kid cover 0
+TILT_8 (lean 8°, deck tilt 8 deg): FAIL vis; whole | tub cover 0.006, kid cover 0.002
+TILT_B (bend, deck tilt 7.01 deg): FAIL vis; whole | tub cover 0.006, kid cover 0.002
+hook R1a regression: match maxDiff 0 (max 0) -> PASS
+hook R2b regression: match maxDiff 0 (max 0) -> PASS
+hook R3b regression: match maxDiff 0 (max 0) -> PASS
+ALL GATES FAIL (18 set tiles + ladder rise + 3 hook)

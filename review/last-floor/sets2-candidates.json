@@ -1,0 +1,1192 @@
+{
+ "tiers": {
+  "mist": [
+   {
+    "id": 84549432,
+    "name": "Wooden Shack",
+    "creator": "Hypermatter",
+    "creatorType": "User",
+    "keyword": "owner family (by id)",
+    "publicDomain": true,
+    "size": [
+     38,
+     26.3,
+     31.5
+    ],
+    "tris": 0,
+    "parts": 63,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 5.2,
+    "baseplate": false
+   },
+   {
+    "id": 17811728329,
+    "name": "Small Shack",
+    "creator": "TheMagicalGreg",
+    "creatorType": "User",
+    "keyword": "owner family (by id)",
+    "publicDomain": true,
+    "size": [
+     16,
+     16.8,
+     13.8
+    ],
+    "tris": 0,
+    "parts": 265,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 0.25,
+    "baseplate": false
+   }
+  ],
+  "rain": [
+   {
+    "id": 100180827708289,
+    "name": "Brick American Ranch House",
+    "creator": "NiqhtRiders",
+    "creatorType": "User",
+    "keyword": "brick house",
+    "publicDomain": true,
+    "size": [
+     70.8,
+     19.2,
+     66.4
+    ],
+    "tris": 140161,
+    "parts": 940,
+    "texty": 38,
+    "scripts": 19,
+    "ground": 1.4,
+    "baseplate": false
+   },
+   {
+    "id": 80369507839214,
+    "name": "TownHouse Modular Minka Pack",
+    "creator": "epilogueStar",
+    "creatorType": "User",
+    "keyword": "townhouse",
+    "publicDomain": true,
+    "size": [
+     50.5,
+     13.2,
+     16.5
+    ],
+    "tris": 700,
+    "parts": 109,
+    "texty": 81,
+    "scripts": 0,
+    "ground": 0.81,
+    "baseplate": false
+   }
+  ],
+  "white": [
+   {
+    "id": 8774076070,
+    "name": "Outdoor Garden Setting",
+    "creator": "dank_206",
+    "creatorType": "User",
+    "keyword": "white cottage",
+    "publicDomain": true,
+    "size": [
+     28.8,
+     22,
+     29.5
+    ],
+    "tris": 187520,
+    "parts": 1034,
+    "texty": 1,
+    "scripts": 0,
+    "ground": 74.63,
+    "baseplate": false
+   },
+   {
+    "id": 8967470848,
+    "name": "Rest Area REAL",
+    "creator": "Nucklir",
+    "creatorType": "User",
+    "keyword": "white cottage",
+    "publicDomain": true,
+    "size": [
+     38.2,
+     27.3,
+     38.4
+    ],
+    "tris": 207698,
+    "parts": 1058,
+    "texty": 11,
+    "scripts": 6,
+    "ground": 3.2,
+    "baseplate": false
+   },
+   {
+    "id": 138194213064990,
+    "name": "yolitas house",
+    "creator": "On Tap Event Assets",
+    "creatorType": "Group",
+    "keyword": "cottage porch",
+    "publicDomain": true,
+    "size": [
+     28.9,
+     24.2,
+     31
+    ],
+    "tris": 81415,
+    "parts": 495,
+    "texty": 6,
+    "scripts": 0,
+    "ground": 2.97,
+    "baseplate": false
+   }
+  ],
+  "gold": [
+   {
+    "id": 11882184982,
+    "name": "Castle",
+    "creator": "Kosarpw",
+    "creatorType": "User",
+    "keyword": "castle",
+    "publicDomain": true,
+    "size": [
+     93.1,
+     50.8,
+     98.7
+    ],
+    "tris": 0,
+    "parts": 571,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 13.71,
+    "baseplate": false
+   }
+  ]
+ },
+ "dropped": {
+  "mist": [],
+  "rain": [
+   {
+    "id": 88118994660100,
+    "name": "Abandoned Building Brick House City Tower Ruin Kit",
+    "creator": "Content Deleted - 158552482",
+    "creatorType": "Group",
+    "keyword": "brick house",
+    "publicDomain": true,
+    "size": [
+     41.6,
+     26,
+     28.5
+    ],
+    "tris": 18883,
+    "parts": 141,
+    "texty": 116,
+    "scripts": 2,
+    "ground": 0.5,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 71050473121764,
+    "name": "Basic Small Brick House",
+    "creator": "guitargod43",
+    "creatorType": "User",
+    "keyword": "brick house",
+    "publicDomain": true,
+    "size": [
+     35.3,
+     26.2,
+     36
+    ],
+    "tris": 354,
+    "parts": 35,
+    "texty": 0,
+    "scripts": 1,
+    "ground": 1.01,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 98309402466391,
+    "name": "Abandoned House Msh 1 Brick Ruined Old Building",
+    "creator": "Content Deleted - 158552482",
+    "creatorType": "Group",
+    "keyword": "brick house",
+    "publicDomain": true,
+    "size": [
+     33.2,
+     33.8,
+     26.2
+    ],
+    "tris": 3381,
+    "parts": 1,
+    "texty": 95,
+    "scripts": 2,
+    "ground": 15.02,
+    "baseplate": false,
+    "why": "name / description word (brand / IP / not kid-friendly)"
+   },
+   {
+    "id": 92846203641366,
+    "name": "\u26e9\ufe0f Medieval House! Structure Brick Wall",
+    "creator": "Ezelubino49",
+    "creatorType": "User",
+    "keyword": "brick house",
+    "publicDomain": true,
+    "size": [
+     25.3,
+     44.8,
+     49
+    ],
+    "tris": 0,
+    "parts": 428,
+    "texty": 90,
+    "scripts": 6,
+    "ground": 47.65,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 8244781625,
+    "name": "Hello Neighbor Green Brick BG House",
+    "creator": "KaiDatGuyyy",
+    "creatorType": "User",
+    "keyword": "brick house",
+    "publicDomain": true,
+    "size": [
+     49.6,
+     50,
+     45.8
+    ],
+    "tris": 340,
+    "parts": 1,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 1.01,
+    "baseplate": false,
+    "why": "name / description word (brand / IP / not kid-friendly)"
+   },
+   {
+    "id": 10992841339,
+    "name": "balcony",
+    "creator": "ttteeemmmooo",
+    "creatorType": "User",
+    "keyword": "balcony",
+    "publicDomain": true,
+    "size": [
+     5.2,
+     3.5,
+     11.6
+    ],
+    "tris": 0,
+    "parts": 44,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 46.35,
+    "baseplate": true,
+    "why": "footprint 12 studs outside [12, 72]"
+   },
+   {
+    "id": 81250027,
+    "name": "Balcony Rail",
+    "creator": "MoiraPrime",
+    "creatorType": "User",
+    "keyword": "balcony",
+    "publicDomain": true,
+    "size": null,
+    "tris": 0,
+    "parts": null,
+    "texty": 6,
+    "scripts": 0,
+    "ground": null,
+    "baseplate": null,
+    "why": "not digested"
+   },
+   {
+    "id": 18883301365,
+    "name": "Classic Looking Big House With Balcony",
+    "creator": "Ca5h134",
+    "creatorType": "User",
+    "keyword": "balcony",
+    "publicDomain": true,
+    "size": [
+     63.9,
+     42.1,
+     40
+    ],
+    "tris": 0,
+    "parts": 204,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 15,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 92770157553581,
+    "name": "\u2b50 Classic Roblox House With Balcony Old Roblox RP",
+    "creator": "Manestronomer",
+    "creatorType": "User",
+    "keyword": "balcony",
+    "publicDomain": true,
+    "size": [
+     81,
+     61.6,
+     68
+    ],
+    "tris": 0,
+    "parts": 909,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 1.55,
+    "baseplate": true,
+    "why": "footprint 81 studs outside [12, 72]"
+   },
+   {
+    "id": 93093489187908,
+    "name": "Modern Sliding Balcony Door",
+    "creator": "Ysurenu",
+    "creatorType": "User",
+    "keyword": "balcony",
+    "publicDomain": true,
+    "size": [
+     8.4,
+     7.1,
+     0.4
+    ],
+    "tris": 0,
+    "parts": 22,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 2.15,
+    "baseplate": true,
+    "why": "footprint 8 studs outside [12, 72]"
+   },
+   {
+    "id": 2683061485,
+    "name": "1 Bedroom Apartment w/ Balcony",
+    "creator": "Nicholas3285",
+    "creatorType": "User",
+    "keyword": "balcony",
+    "publicDomain": true,
+    "size": [
+     45,
+     14.1,
+     85.5
+    ],
+    "tris": 224863,
+    "parts": 1766,
+    "texty": 65,
+    "scripts": 64,
+    "ground": 0.1,
+    "baseplate": false,
+    "why": "footprint 86 studs outside [12, 72]"
+   },
+   {
+    "id": 75921698545516,
+    "name": "City House Brick Townhouse Model Map Building Pack",
+    "creator": "Storflin6564",
+    "creatorType": "User",
+    "keyword": "townhouse",
+    "publicDomain": true,
+    "size": [
+     371.6,
+     178.8,
+     116
+    ],
+    "tris": 0,
+    "parts": 9059,
+    "texty": 380,
+    "scripts": 8,
+    "ground": 72.57,
+    "baseplate": true,
+    "why": "footprint 372 studs outside [12, 72]"
+   },
+   {
+    "id": 76439304731862,
+    "name": "The Town Hall Building Townhall House Townhouse",
+    "creator": "Content Deleted - 158552482",
+    "creatorType": "Group",
+    "keyword": "townhouse",
+    "publicDomain": true,
+    "size": [
+     0.2,
+     4,
+     8
+    ],
+    "tris": 0,
+    "parts": 2,
+    "texty": 96,
+    "scripts": 2,
+    "ground": 3.89,
+    "baseplate": true,
+    "why": "footprint 8 studs outside [12, 72]"
+   },
+   {
+    "id": 1186087035,
+    "name": "Townhouse",
+    "creator": "CentralTexasRailfan",
+    "creatorType": "User",
+    "keyword": "townhouse",
+    "publicDomain": true,
+    "size": [
+     107.3,
+     40.8,
+     44
+    ],
+    "tris": 61600,
+    "parts": 416,
+    "texty": 468,
+    "scripts": 17,
+    "ground": 1.1,
+    "baseplate": false,
+    "why": "footprint 107 studs outside [12, 72]"
+   },
+   {
+    "id": 16058192322,
+    "name": "TownHouse1",
+    "creator": "Dub_masterX",
+    "creatorType": "User",
+    "keyword": "townhouse",
+    "publicDomain": true,
+    "size": [
+     25.8,
+     30.2,
+     16.4
+    ],
+    "tris": 0,
+    "parts": 76,
+    "texty": 13,
+    "scripts": 0,
+    "ground": 132.97,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 12420014340,
+    "name": "Dom's Townhouses (IN PROGRESS)",
+    "creator": "x67k_Nick",
+    "creatorType": "User",
+    "keyword": "townhouse",
+    "publicDomain": true,
+    "size": [
+     34.1,
+     29.5,
+     69.6
+    ],
+    "tris": 852,
+    "parts": 508,
+    "texty": 1,
+    "scripts": 8,
+    "ground": 14.79,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   }
+  ],
+  "white": [
+   {
+    "id": 81386104947667,
+    "name": "Native Engines Cottage Park (White)",
+    "creator": "Native American Engines",
+    "creatorType": "Group",
+    "keyword": "white cottage",
+    "publicDomain": true,
+    "size": [
+     7.4,
+     2.1,
+     7.1
+    ],
+    "tris": 1537997,
+    "parts": 339,
+    "texty": 16,
+    "scripts": 9,
+    "ground": 13.46,
+    "baseplate": false,
+    "why": "footprint 7 studs outside [12, 72]"
+   },
+   {
+    "id": 125667524902718,
+    "name": "Abandoned Suburban House",
+    "creator": "HYP3RX3013",
+    "creatorType": "User",
+    "keyword": "white cottage",
+    "publicDomain": true,
+    "size": [
+     85.2,
+     67.1,
+     88.8
+    ],
+    "tris": 51367,
+    "parts": 146,
+    "texty": 151,
+    "scripts": 0,
+    "ground": 0.96,
+    "baseplate": false,
+    "why": "footprint 89 studs outside [12, 72]"
+   },
+   {
+    "id": 93136015922356,
+    "name": "\u2728 Best Realistic House | High Quality",
+    "creator": "7bsqy",
+    "creatorType": "User",
+    "keyword": "white cottage",
+    "publicDomain": true,
+    "size": [
+     1543.2,
+     90.4,
+     874.1
+    ],
+    "tris": 2450445,
+    "parts": 2465,
+    "texty": 1801,
+    "scripts": 2,
+    "ground": 25.82,
+    "baseplate": false,
+    "why": "footprint 1543 studs outside [12, 72]"
+   },
+   {
+    "id": 5560446,
+    "name": "white house plane for xmas",
+    "creator": "robloxbot",
+    "creatorType": "User",
+    "keyword": "white cottage",
+    "publicDomain": true,
+    "size": [
+     108,
+     44.4,
+     67
+    ],
+    "tris": 0,
+    "parts": 530,
+    "texty": 3,
+    "scripts": 6,
+    "ground": 4,
+    "baseplate": false,
+    "why": "footprint 108 studs outside [12, 72]"
+   },
+   {
+    "id": 5634135503,
+    "name": "aesthetic closet!",
+    "creator": "lilicaiice",
+    "creatorType": "User",
+    "keyword": "cottage porch",
+    "publicDomain": true,
+    "size": null,
+    "tris": 2344,
+    "parts": null,
+    "texty": 16,
+    "scripts": 1,
+    "ground": null,
+    "baseplate": null,
+    "why": "measure: no triangles"
+   },
+   {
+    "id": 125400856643005,
+    "name": "[UPDATED] Top Rated Horror Game House  | Best 2025",
+    "creator": "7bsqy",
+    "creatorType": "User",
+    "keyword": "cottage porch",
+    "publicDomain": true,
+    "size": [
+     45.9,
+     23.7,
+     34.5
+    ],
+    "tris": 5364,
+    "parts": 55,
+    "texty": 123,
+    "scripts": 2,
+    "ground": 1,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 130808330246963,
+    "name": "Porch",
+    "creator": "cube3D",
+    "creatorType": "Group",
+    "keyword": "cottage porch",
+    "publicDomain": true,
+    "size": [
+     11.3,
+     8.6,
+     8.4
+    ],
+    "tris": 0,
+    "parts": 53,
+    "texty": 0,
+    "scripts": 3,
+    "ground": -3.62,
+    "baseplate": true,
+    "why": "footprint 11 studs outside [12, 72]"
+   },
+   {
+    "id": 14329861210,
+    "name": "Temple of Jupiter Optimus Maximus",
+    "creator": "LOLOLOL1234567897658",
+    "creatorType": "User",
+    "keyword": "cottage porch",
+    "publicDomain": true,
+    "size": [
+     230,
+     112.1,
+     171.6
+    ],
+    "tris": 0,
+    "parts": 158,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 320,
+    "baseplate": false,
+    "why": "footprint 230 studs outside [12, 72]"
+   },
+   {
+    "id": 16703566154,
+    "name": "Horror Game House Building",
+    "creator": "Nikox333",
+    "creatorType": "User",
+    "keyword": "cottage porch",
+    "publicDomain": true,
+    "size": [
+     45.9,
+     23.7,
+     34.5
+    ],
+    "tris": 5364,
+    "parts": 55,
+    "texty": 121,
+    "scripts": 0,
+    "ground": 1,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 2601100979,
+    "name": "Building",
+    "creator": "TheMaskedMender",
+    "creatorType": "User",
+    "keyword": "white house porch",
+    "publicDomain": true,
+    "size": [
+     296.3,
+     125.1,
+     134.7
+    ],
+    "tris": 0,
+    "parts": 177,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 13.54,
+    "baseplate": false,
+    "why": "footprint 296 studs outside [12, 72]"
+   },
+   {
+    "id": 59901289,
+    "name": "Temple for Pichuzapper",
+    "creator": "Razor123456",
+    "creatorType": "User",
+    "keyword": "white house porch",
+    "publicDomain": true,
+    "size": [
+     517,
+     156.1,
+     1532
+    ],
+    "tris": 0,
+    "parts": 1418,
+    "texty": 12,
+    "scripts": 4,
+    "ground": 0.4,
+    "baseplate": true,
+    "why": "footprint 1532 studs outside [12, 72]"
+   },
+   {
+    "id": 128010325516148,
+    "name": "puncakrony",
+    "creator": "LuthfiTauhak",
+    "creatorType": "User",
+    "keyword": "white house porch",
+    "publicDomain": true,
+    "size": [
+     18.7,
+     16.9,
+     27.7
+    ],
+    "tris": 358133,
+    "parts": 856,
+    "texty": 32,
+    "scripts": 3,
+    "ground": 486.37,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 14753175053,
+    "name": "Model",
+    "creator": "Boeing757_28A",
+    "creatorType": "User",
+    "keyword": "white house porch",
+    "publicDomain": true,
+    "size": [
+     19.6,
+     55.6,
+     42.5
+    ],
+    "tris": 7808,
+    "parts": 78,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 1.61,
+    "baseplate": false,
+    "why": "shortlist full"
+   },
+   {
+    "id": 4811028508,
+    "name": "Gazebo",
+    "creator": "hllywd24117",
+    "creatorType": "User",
+    "keyword": "white house porch",
+    "publicDomain": true,
+    "size": [
+     48.3,
+     22.6,
+     48.3
+    ],
+    "tris": 13940,
+    "parts": 122,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 17.84,
+    "baseplate": false,
+    "why": "shortlist full"
+   },
+   {
+    "id": 4474000243,
+    "name": "Roman Temple",
+    "creator": "InternalJumpy",
+    "creatorType": "User",
+    "keyword": "white house porch",
+    "publicDomain": true,
+    "size": [
+     33.5,
+     24.9,
+     56.9
+    ],
+    "tris": 89198,
+    "parts": 245,
+    "texty": 14,
+    "scripts": 0,
+    "ground": 6.77,
+    "baseplate": false,
+    "why": "shortlist full"
+   }
+  ],
+  "gold": [
+   {
+    "id": 77573727658372,
+    "name": "Realistic Victorian Palaces [PBR] - 19th Century ",
+    "creator": "Revbuilds",
+    "creatorType": "User",
+    "keyword": "palace",
+    "publicDomain": false,
+    "size": null,
+    "tris": null,
+    "parts": null,
+    "texty": null,
+    "scripts": null,
+    "ground": null,
+    "baseplate": null,
+    "why": "not downloadable"
+   },
+   {
+    "id": 133853769873585,
+    "name": "Palace / Government Building / Trading Center",
+    "creator": "Connergolf8",
+    "creatorType": "User",
+    "keyword": "palace",
+    "publicDomain": false,
+    "size": null,
+    "tris": null,
+    "parts": null,
+    "texty": null,
+    "scripts": null,
+    "ground": null,
+    "baseplate": null,
+    "why": "not downloadable"
+   },
+   {
+    "id": 4677068534,
+    "name": "Castle (palace)",
+    "creator": "Aqriss",
+    "creatorType": "User",
+    "keyword": "palace",
+    "publicDomain": true,
+    "size": null,
+    "tris": null,
+    "parts": null,
+    "texty": 14163,
+    "scripts": 111,
+    "ground": null,
+    "baseplate": null,
+    "why": "measure: no triangles"
+   },
+   {
+    "id": 115115535296250,
+    "name": "Enchanted Winter Palace Sky",
+    "creator": "DeathBy_SnSNu",
+    "creatorType": "User",
+    "keyword": "palace",
+    "publicDomain": false,
+    "size": null,
+    "tris": null,
+    "parts": null,
+    "texty": null,
+    "scripts": null,
+    "ground": null,
+    "baseplate": null,
+    "why": "not downloadable"
+   },
+   {
+    "id": 6905192773,
+    "name": "palace",
+    "creator": "MisterMaresciallo",
+    "creatorType": "User",
+    "keyword": "palace",
+    "publicDomain": true,
+    "size": [
+     186.1,
+     91.1,
+     256.5
+    ],
+    "tris": 283120,
+    "parts": 1703,
+    "texty": 257,
+    "scripts": 0,
+    "ground": 40.88,
+    "baseplate": false,
+    "why": "footprint 256 studs outside [24, 150]"
+   },
+   {
+    "id": 12263650576,
+    "name": "Ottoman Palace (100+ Sales)",
+    "creator": "Zero196761gg",
+    "creatorType": "User",
+    "keyword": "palace",
+    "publicDomain": true,
+    "size": [
+     88.2,
+     31.3,
+     125.2
+    ],
+    "tris": 1269250,
+    "parts": 1675,
+    "texty": 4,
+    "scripts": 0,
+    "ground": 8.7,
+    "baseplate": false,
+    "why": "too heavy (1269250 tris)"
+   },
+   {
+    "id": 52458789,
+    "name": "golden palace",
+    "creator": "giantgun",
+    "creatorType": "User",
+    "keyword": "golden palace",
+    "publicDomain": true,
+    "size": [
+     190.1,
+     32.4,
+     190
+    ],
+    "tris": 1176,
+    "parts": 104,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 1.59,
+    "baseplate": false,
+    "why": "footprint 190 studs outside [24, 150]"
+   },
+   {
+    "id": 51064844,
+    "name": "Golden palace!!!",
+    "creator": "fireworks125",
+    "creatorType": "User",
+    "keyword": "golden palace",
+    "publicDomain": true,
+    "size": [
+     53,
+     37.6,
+     56
+    ],
+    "tris": 0,
+    "parts": 8,
+    "texty": 1,
+    "scripts": 0,
+    "ground": 0.8,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 92191824,
+    "name": "Fighting peak- Golden palace",
+    "creator": "L0_0P",
+    "creatorType": "User",
+    "keyword": "golden palace",
+    "publicDomain": true,
+    "size": [
+     75,
+     52,
+     75
+    ],
+    "tris": 0,
+    "parts": 122,
+    "texty": 0,
+    "scripts": 1,
+    "ground": 39.4,
+    "baseplate": false,
+    "why": "brand-named parts: RobloxModel, RobloxStamper, RobloxModel"
+   },
+   {
+    "id": 209230174,
+    "name": "Protector of the Golden Palace(Hat giver)",
+    "creator": "JeffTheKiller189",
+    "creatorType": "User",
+    "keyword": "golden palace",
+    "publicDomain": true,
+    "size": [
+     1.6,
+     2.3,
+     1.6
+    ],
+    "tris": 878,
+    "parts": 1,
+    "texty": 0,
+    "scripts": 1,
+    "ground": 1.68,
+    "baseplate": false,
+    "why": "footprint 2 studs outside [24, 150]"
+   },
+   {
+    "id": 772454052,
+    "name": "The Golden Palace Tea House | Gift Building Compet",
+    "creator": "FrancisHirohito",
+    "creatorType": "User",
+    "keyword": "golden palace",
+    "publicDomain": true,
+    "size": [
+     4.5,
+     4.8,
+     4.7
+    ],
+    "tris": 17820,
+    "parts": 34,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 0.72,
+    "baseplate": true,
+    "why": "footprint 5 studs outside [24, 150]"
+   },
+   {
+    "id": 52395083,
+    "name": "Golden Kodachi of the sky palace",
+    "creator": "devin6679",
+    "creatorType": "User",
+    "keyword": "golden palace",
+    "publicDomain": true,
+    "size": [
+     13.8,
+     0.8,
+     2.7
+    ],
+    "tris": 694,
+    "parts": 1,
+    "texty": 0,
+    "scripts": 3,
+    "ground": 0.64,
+    "baseplate": false,
+    "why": "footprint 14 studs outside [24, 150]"
+   },
+   {
+    "id": 487667385,
+    "name": "Castle Wall",
+    "creator": "Ravogan",
+    "creatorType": "User",
+    "keyword": "castle",
+    "publicDomain": true,
+    "size": [
+     56,
+     28,
+     10
+    ],
+    "tris": 0,
+    "parts": 32,
+    "texty": 0,
+    "scripts": 0,
+    "ground": 12,
+    "baseplate": true,
+    "why": "baseplate (a ground slab would sit on the cloud)"
+   },
+   {
+    "id": 93433992304250,
+    "name": "Infinity Castle Map",
+    "creator": "Vexyron_PluginDev",
+    "creatorType": "User",
+    "keyword": "castle",
+    "publicDomain": false,
+    "size": null,
+    "tris": null,
+    "parts": null,
+    "texty": null,
+    "scripts": null,
+    "ground": null,
+    "baseplate": null,
+    "why": "not downloadable"
+   },
+   {
+    "id": 123672459577373,
+    "name": "Medieval Village & Castle Bundle - 300 Models",
+    "creator": "Naviworx",
+    "creatorType": "User",
+    "keyword": "castle",
+    "publicDomain": false,
+    "size": null,
+    "tris": null,
+    "parts": null,
+    "texty": null,
+    "scripts": null,
+    "ground": null,
+    "baseplate": null,
+    "why": "not downloadable"
+   },
+   {
+    "id": 80764988121306,
+    "name": "castle ",
+    "creator": "YomiJooa",
+    "creatorType": "User",
+    "keyword": "castle",
+    "publicDomain": false,
+    "size": null,
+    "tris": null,
+    "parts": null,
+    "texty": null,
+    "scripts": null,
+    "ground": null,
+    "baseplate": null,
+    "why": "not downloadable"
+   },
+   {
+    "id": 126248069246322,
+    "name": "Medieval Castle",
+    "creator": "Solifyre",
+    "creatorType": "User",
+    "keyword": "castle",
+    "publicDomain": false,
+    "size": null,
+    "tris": null,
+    "parts": null,
+    "texty": null,
+    "scripts": null,
+    "ground": null,
+    "baseplate": null,
+    "why": "not downloadable"
+   }
+  ]
+ },
+ "tries": {
+  "mist": [],
+  "rain": [
+   {
+    "kw": "brick house",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "balcony",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "townhouse",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "brick townhouse",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "house with balcony",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "slate roof house",
+    "http": 200,
+    "n": 6
+   }
+  ],
+  "white": [
+   {
+    "kw": "white cottage",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "cottage porch",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "white house porch",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "porch house",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "cottage",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "farmhouse porch",
+    "http": 200,
+    "n": 6
+   }
+  ],
+  "gold": [
+   {
+    "kw": "palace",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "golden palace",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "castle",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "golden",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "mansion",
+    "http": 200,
+    "n": 6
+   },
+   {
+    "kw": "royal palace",
+    "http": 200,
+    "n": 6
+   }
+  ]
+ }
+}
