@@ -1,0 +1,2372 @@
+{
+ "story": "sunset-game",
+ "audio": "voice.wav",
+ "duration": 110.783937,
+ "method": "sherpa-onnx zipformer-small-en + script DP + silence snap (scripts/v2/align.py)",
+ "lines": [
+  {
+   "line": 1,
+   "text": "In this world, if the Giant says your name, you *freeze*.",
+   "start": 0.0,
+   "end": 2.797,
+   "words": [
+    {
+     "w": "In",
+     "start": 0.0,
+     "end": 0.12
+    },
+    {
+     "w": "this",
+     "start": 0.12,
+     "end": 0.32
+    },
+    {
+     "w": "world",
+     "start": 0.32,
+     "end": 0.667
+    },
+    {
+     "w": "if",
+     "start": 0.923,
+     "end": 0.943
+    },
+    {
+     "w": "the",
+     "start": 0.943,
+     "end": 1.04
+    },
+    {
+     "w": "Giant",
+     "start": 1.04,
+     "end": 1.36
+    },
+    {
+     "w": "says",
+     "start": 1.36,
+     "end": 1.56
+    },
+    {
+     "w": "your",
+     "start": 1.56,
+     "end": 1.76
+    },
+    {
+     "w": "name",
+     "start": 1.76,
+     "end": 1.987
+    },
+    {
+     "w": "you",
+     "start": 2.217,
+     "end": 2.32
+    },
+    {
+     "w": "freeze",
+     "start": 2.32,
+     "end": 2.797
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "text": "Until *spring*.",
+   "start": 3.134,
+   "end": 3.767,
+   "words": [
+    {
+     "w": "Until",
+     "start": 3.134,
+     "end": 3.4
+    },
+    {
+     "w": "spring",
+     "start": 3.4,
+     "end": 3.767
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "text": "Tonight, it calls my best friend.",
+   "start": 4.232,
+   "end": 5.761,
+   "words": [
+    {
+     "w": "Tonight",
+     "start": 4.232,
+     "end": 4.537
+    },
+    {
+     "w": "it",
+     "start": 4.769,
+     "end": 4.8
+    },
+    {
+     "w": "calls",
+     "start": 4.8,
+     "end": 5.04
+    },
+    {
+     "w": "my",
+     "start": 5.04,
+     "end": 5.24
+    },
+    {
+     "w": "best",
+     "start": 5.24,
+     "end": 5.52
+    },
+    {
+     "w": "friend",
+     "start": 5.52,
+     "end": 5.761
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "text": "My name is *Nobody*.",
+   "start": 6.226,
+   "end": 7.072,
+   "words": [
+    {
+     "w": "My",
+     "start": 6.226,
+     "end": 6.246
+    },
+    {
+     "w": "name",
+     "start": 6.246,
+     "end": 6.44
+    },
+    {
+     "w": "is",
+     "start": 6.44,
+     "end": 6.6
+    },
+    {
+     "w": "Nobody",
+     "start": 6.6,
+     "end": 7.072
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "text": "I'm the only kid the Giant can't freeze.",
+   "start": 7.437,
+   "end": 8.966,
+   "words": [
+    {
+     "w": "I'm",
+     "start": 7.437,
+     "end": 7.457
+    },
+    {
+     "w": "the",
+     "start": 7.457,
+     "end": 7.56
+    },
+    {
+     "w": "only",
+     "start": 7.56,
+     "end": 7.8
+    },
+    {
+     "w": "kid",
+     "start": 7.8,
+     "end": 7.96
+    },
+    {
+     "w": "the",
+     "start": 7.96,
+     "end": 8.12
+    },
+    {
+     "w": "Giant",
+     "start": 8.12,
+     "end": 8.4
+    },
+    {
+     "w": "can't",
+     "start": 8.4,
+     "end": 8.64
+    },
+    {
+     "w": "freeze",
+     "start": 8.64,
+     "end": 8.966
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "text": "I've also never been *picked*.",
+   "start": 9.371,
+   "end": 10.335,
+   "words": [
+    {
+     "w": "I've",
+     "start": 9.371,
+     "end": 9.44
+    },
+    {
+     "w": "also",
+     "start": 9.44,
+     "end": 9.68
+    },
+    {
+     "w": "never",
+     "start": 9.68,
+     "end": 9.88
+    },
+    {
+     "w": "been",
+     "start": 9.88,
+     "end": 10.08
+    },
+    {
+     "w": "picked",
+     "start": 10.08,
+     "end": 10.335
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "text": "Every winter sunset, our town plays freeze tag with the Giant.",
+   "start": 10.7,
+   "end": 13.471,
+   "words": [
+    {
+     "w": "Every",
+     "start": 10.7,
+     "end": 10.88
+    },
+    {
+     "w": "winter",
+     "start": 10.88,
+     "end": 11.2
+    },
+    {
+     "w": "sunset",
+     "start": 11.2,
+     "end": 11.563
+    },
+    {
+     "w": "our",
+     "start": 11.759,
+     "end": 11.88
+    },
+    {
+     "w": "town",
+     "start": 11.88,
+     "end": 12.12
+    },
+    {
+     "w": "plays",
+     "start": 12.12,
+     "end": 12.4
+    },
+    {
+     "w": "freeze",
+     "start": 12.4,
+     "end": 12.68
+    },
+    {
+     "w": "tag",
+     "start": 12.68,
+     "end": 12.96
+    },
+    {
+     "w": "with",
+     "start": 12.96,
+     "end": 13.04
+    },
+    {
+     "w": "the",
+     "start": 13.04,
+     "end": 13.2
+    },
+    {
+     "w": "Giant",
+     "start": 13.2,
+     "end": 13.471
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "text": "Frozen at the whistle? You *sleep in* till spring.",
+   "start": 13.839,
+   "end": 15.654,
+   "words": [
+    {
+     "w": "Frozen",
+     "start": 13.839,
+     "end": 14.04
+    },
+    {
+     "w": "at",
+     "start": 14.04,
+     "end": 14.12
+    },
+    {
+     "w": "the",
+     "start": 14.12,
+     "end": 14.2
+    },
+    {
+     "w": "whistle",
+     "start": 14.2,
+     "end": 14.475
+    },
+    {
+     "w": "You",
+     "start": 14.721,
+     "end": 14.76
+    },
+    {
+     "w": "sleep",
+     "start": 14.76,
+     "end": 15.04
+    },
+    {
+     "w": "in",
+     "start": 15.04,
+     "end": 15.16
+    },
+    {
+     "w": "till",
+     "start": 15.16,
+     "end": 15.36
+    },
+    {
+     "w": "spring",
+     "start": 15.36,
+     "end": 15.654
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "text": "The game only ends when nobody's *left*.",
+   "start": 16.002,
+   "end": 17.646,
+   "words": [
+    {
+     "w": "The",
+     "start": 16.002,
+     "end": 16.022
+    },
+    {
+     "w": "game",
+     "start": 16.022,
+     "end": 16.24
+    },
+    {
+     "w": "only",
+     "start": 16.24,
+     "end": 16.48
+    },
+    {
+     "w": "ends",
+     "start": 16.48,
+     "end": 16.76
+    },
+    {
+     "w": "when",
+     "start": 16.76,
+     "end": 16.92
+    },
+    {
+     "w": "nobody's",
+     "start": 16.92,
+     "end": 17.44
+    },
+    {
+     "w": "left",
+     "start": 17.44,
+     "end": 17.646
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "text": "At school, the teacher calls roll.",
+   "start": 18.019,
+   "end": 19.383,
+   "words": [
+    {
+     "w": "At",
+     "start": 18.019,
+     "end": 18.08
+    },
+    {
+     "w": "school",
+     "start": 18.08,
+     "end": 18.44
+    },
+    {
+     "w": "the",
+     "start": 18.44,
+     "end": 18.56
+    },
+    {
+     "w": "teacher",
+     "start": 18.56,
+     "end": 18.88
+    },
+    {
+     "w": "calls",
+     "start": 18.88,
+     "end": 19.16
+    },
+    {
+     "w": "roll",
+     "start": 19.16,
+     "end": 19.383
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "text": "\"Nobody?\"",
+   "start": 19.744,
+   "end": 20.11,
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 19.744,
+     "end": 20.11
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "text": "\"Nobody's *here*.\"",
+   "start": 20.443,
+   "end": 21.015,
+   "words": [
+    {
+     "w": "Nobody's",
+     "start": 20.443,
+     "end": 20.8
+    },
+    {
+     "w": "here",
+     "start": 20.8,
+     "end": 21.015
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "text": "Even the teacher laughs.",
+   "start": 21.341,
+   "end": 22.298,
+   "words": [
+    {
+     "w": "Even",
+     "start": 21.341,
+     "end": 21.44
+    },
+    {
+     "w": "the",
+     "start": 21.44,
+     "end": 21.6
+    },
+    {
+     "w": "teacher",
+     "start": 21.6,
+     "end": 21.96
+    },
+    {
+     "w": "laughs",
+     "start": 21.96,
+     "end": 22.298
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "text": "My birthday cake says *twelve winters*.",
+   "start": 22.632,
+   "end": 24.32,
+   "words": [
+    {
+     "w": "My",
+     "start": 22.632,
+     "end": 22.652
+    },
+    {
+     "w": "birthday",
+     "start": 22.652,
+     "end": 23.04
+    },
+    {
+     "w": "cake",
+     "start": 23.04,
+     "end": 23.28
+    },
+    {
+     "w": "says",
+     "start": 23.28,
+     "end": 23.52
+    },
+    {
+     "w": "twelve",
+     "start": 23.52,
+     "end": 23.88
+    },
+    {
+     "w": "winters",
+     "start": 23.88,
+     "end": 24.32
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "text": "It's been winter since the day I was born.",
+   "start": 24.657,
+   "end": 26.147,
+   "words": [
+    {
+     "w": "It's",
+     "start": 24.657,
+     "end": 24.68
+    },
+    {
+     "w": "been",
+     "start": 24.68,
+     "end": 24.84
+    },
+    {
+     "w": "winter",
+     "start": 24.84,
+     "end": 25.12
+    },
+    {
+     "w": "since",
+     "start": 25.12,
+     "end": 25.32
+    },
+    {
+     "w": "the",
+     "start": 25.32,
+     "end": 25.4
+    },
+    {
+     "w": "day",
+     "start": 25.4,
+     "end": 25.56
+    },
+    {
+     "w": "I",
+     "start": 25.56,
+     "end": 25.68
+    },
+    {
+     "w": "was",
+     "start": 25.68,
+     "end": 25.84
+    },
+    {
+     "w": "born",
+     "start": 25.84,
+     "end": 26.147
+    }
+   ]
+  },
+  {
+   "line": 16,
+   "text": "Only one kid ever picks me. Milo.",
+   "start": 26.518,
+   "end": 28.523,
+   "words": [
+    {
+     "w": "Only",
+     "start": 26.518,
+     "end": 26.72
+    },
+    {
+     "w": "one",
+     "start": 26.72,
+     "end": 26.96
+    },
+    {
+     "w": "kid",
+     "start": 26.96,
+     "end": 27.24
+    },
+    {
+     "w": "ever",
+     "start": 27.24,
+     "end": 27.52
+    },
+    {
+     "w": "picks",
+     "start": 27.52,
+     "end": 27.8
+    },
+    {
+     "w": "me",
+     "start": 27.8,
+     "end": 27.849
+    },
+    {
+     "w": "Milo",
+     "start": 28.177,
+     "end": 28.523
+    }
+   ]
+  },
+  {
+   "line": 17,
+   "text": "\"I pick Nobody.\"",
+   "start": 28.884,
+   "end": 29.611,
+   "words": [
+    {
+     "w": "I",
+     "start": 28.884,
+     "end": 28.96
+    },
+    {
+     "w": "pick",
+     "start": 28.96,
+     "end": 29.16
+    },
+    {
+     "w": "Nobody",
+     "start": 29.16,
+     "end": 29.611
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "text": "\"Nobody picks Milo.\"",
+   "start": 29.922,
+   "end": 30.819,
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 29.922,
+     "end": 30.24
+    },
+    {
+     "w": "picks",
+     "start": 30.24,
+     "end": 30.6
+    },
+    {
+     "w": "Milo",
+     "start": 30.6,
+     "end": 30.819
+    }
+   ]
+  },
+  {
+   "line": 19,
+   "text": "His team groans. \"So we have\u2026 *nobody*?\"",
+   "start": 31.105,
+   "end": 33.512,
+   "words": [
+    {
+     "w": "His",
+     "start": 31.105,
+     "end": 31.16
+    },
+    {
+     "w": "team",
+     "start": 31.16,
+     "end": 31.48
+    },
+    {
+     "w": "groans",
+     "start": 31.48,
+     "end": 31.916
+    },
+    {
+     "w": "So",
+     "start": 32.172,
+     "end": 32.32
+    },
+    {
+     "w": "we",
+     "start": 32.32,
+     "end": 32.48
+    },
+    {
+     "w": "have",
+     "start": 32.48,
+     "end": 32.787
+    },
+    {
+     "w": "nobody",
+     "start": 33.041,
+     "end": 33.512
+    }
+   ]
+  },
+  {
+   "line": 20,
+   "text": "Milo has never seen grass.",
+   "start": 33.52,
+   "end": 35.25,
+   "words": [
+    {
+     "w": "Milo",
+     "start": 33.52,
+     "end": 34.16
+    },
+    {
+     "w": "has",
+     "start": 34.16,
+     "end": 34.32
+    },
+    {
+     "w": "never",
+     "start": 34.32,
+     "end": 34.6
+    },
+    {
+     "w": "seen",
+     "start": 34.6,
+     "end": 34.88
+    },
+    {
+     "w": "grass",
+     "start": 34.88,
+     "end": 35.25
+    }
+   ]
+  },
+  {
+   "line": 21,
+   "text": "He wants to roll in it. Just *once*.",
+   "start": 35.56,
+   "end": 37.136,
+   "words": [
+    {
+     "w": "He",
+     "start": 35.56,
+     "end": 35.58
+    },
+    {
+     "w": "wants",
+     "start": 35.58,
+     "end": 35.76
+    },
+    {
+     "w": "to",
+     "start": 35.76,
+     "end": 35.88
+    },
+    {
+     "w": "roll",
+     "start": 35.88,
+     "end": 36.16
+    },
+    {
+     "w": "in",
+     "start": 36.16,
+     "end": 36.28
+    },
+    {
+     "w": "it",
+     "start": 36.28,
+     "end": 36.349
+    },
+    {
+     "w": "Just",
+     "start": 36.571,
+     "end": 36.8
+    },
+    {
+     "w": "once",
+     "start": 36.8,
+     "end": 37.136
+    }
+   ]
+  },
+  {
+   "line": 22,
+   "text": "At sunset, Grandma pulls me inside.",
+   "start": 37.468,
+   "end": 39.189,
+   "words": [
+    {
+     "w": "At",
+     "start": 37.468,
+     "end": 37.488
+    },
+    {
+     "w": "sunset",
+     "start": 37.488,
+     "end": 37.942
+    },
+    {
+     "w": "Grandma",
+     "start": 38.138,
+     "end": 38.4
+    },
+    {
+     "w": "pulls",
+     "start": 38.4,
+     "end": 38.64
+    },
+    {
+     "w": "me",
+     "start": 38.64,
+     "end": 38.8
+    },
+    {
+     "w": "inside",
+     "start": 38.8,
+     "end": 39.189
+    }
+   ]
+  },
+  {
+   "line": 23,
+   "text": "\"The Giant can't see you in here.\"",
+   "start": 39.513,
+   "end": 40.74,
+   "words": [
+    {
+     "w": "The",
+     "start": 39.513,
+     "end": 39.533
+    },
+    {
+     "w": "Giant",
+     "start": 39.533,
+     "end": 39.88
+    },
+    {
+     "w": "can't",
+     "start": 39.88,
+     "end": 40.08
+    },
+    {
+     "w": "see",
+     "start": 40.08,
+     "end": 40.24
+    },
+    {
+     "w": "you",
+     "start": 40.24,
+     "end": 40.4
+    },
+    {
+     "w": "in",
+     "start": 40.4,
+     "end": 40.56
+    },
+    {
+     "w": "here",
+     "start": 40.56,
+     "end": 40.74
+    }
+   ]
+  },
+  {
+   "line": 24,
+   "text": "Milo waves from the square. \"I pick Nobody.\"",
+   "start": 41.067,
+   "end": 43.108,
+   "words": [
+    {
+     "w": "Milo",
+     "start": 41.067,
+     "end": 41.12
+    },
+    {
+     "w": "waves",
+     "start": 41.12,
+     "end": 41.6
+    },
+    {
+     "w": "from",
+     "start": 41.6,
+     "end": 41.72
+    },
+    {
+     "w": "the",
+     "start": 41.72,
+     "end": 41.84
+    },
+    {
+     "w": "square",
+     "start": 41.84,
+     "end": 42.161
+    },
+    {
+     "w": "I",
+     "start": 42.403,
+     "end": 42.48
+    },
+    {
+     "w": "pick",
+     "start": 42.48,
+     "end": 42.68
+    },
+    {
+     "w": "Nobody",
+     "start": 42.68,
+     "end": 43.108
+    }
+   ]
+  },
+  {
+   "line": 25,
+   "text": "\"Nobody picks Milo.\"",
+   "start": 43.452,
+   "end": 44.326,
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 43.452,
+     "end": 43.72
+    },
+    {
+     "w": "picks",
+     "start": 43.72,
+     "end": 44.1
+    },
+    {
+     "w": "Milo",
+     "start": 44.1,
+     "end": 44.326
+    }
+   ]
+  },
+  {
+   "line": 26,
+   "text": "I pull free from Grandma.",
+   "start": 44.666,
+   "end": 45.688,
+   "words": [
+    {
+     "w": "I",
+     "start": 44.666,
+     "end": 44.686
+    },
+    {
+     "w": "pull",
+     "start": 44.686,
+     "end": 44.92
+    },
+    {
+     "w": "free",
+     "start": 44.92,
+     "end": 45.16
+    },
+    {
+     "w": "from",
+     "start": 45.16,
+     "end": 45.36
+    },
+    {
+     "w": "Grandma",
+     "start": 45.36,
+     "end": 45.688
+    }
+   ]
+  },
+  {
+   "line": 27,
+   "text": "For the first time, I play at *sunset*.",
+   "start": 45.971,
+   "end": 47.75,
+   "words": [
+    {
+     "w": "For",
+     "start": 45.971,
+     "end": 45.991
+    },
+    {
+     "w": "the",
+     "start": 45.991,
+     "end": 46.08
+    },
+    {
+     "w": "first",
+     "start": 46.08,
+     "end": 46.4
+    },
+    {
+     "w": "time",
+     "start": 46.4,
+     "end": 46.64
+    },
+    {
+     "w": "I",
+     "start": 46.64,
+     "end": 46.88
+    },
+    {
+     "w": "play",
+     "start": 46.88,
+     "end": 47.16
+    },
+    {
+     "w": "at",
+     "start": 47.16,
+     "end": 47.32
+    },
+    {
+     "w": "sunset",
+     "start": 47.32,
+     "end": 47.75
+    }
+   ]
+  },
+  {
+   "line": 28,
+   "text": "Then the ground shakes.",
+   "start": 48.042,
+   "end": 48.942,
+   "words": [
+    {
+     "w": "Then",
+     "start": 48.042,
+     "end": 48.12
+    },
+    {
+     "w": "the",
+     "start": 48.12,
+     "end": 48.24
+    },
+    {
+     "w": "ground",
+     "start": 48.24,
+     "end": 48.6
+    },
+    {
+     "w": "shakes",
+     "start": 48.6,
+     "end": 48.942
+    }
+   ]
+  },
+  {
+   "line": 29,
+   "text": "The Giant walks out of the mountain.",
+   "start": 49.197,
+   "end": 50.395,
+   "words": [
+    {
+     "w": "The",
+     "start": 49.197,
+     "end": 49.24
+    },
+    {
+     "w": "Giant",
+     "start": 49.24,
+     "end": 49.6
+    },
+    {
+     "w": "walks",
+     "start": 49.6,
+     "end": 49.84
+    },
+    {
+     "w": "out",
+     "start": 49.84,
+     "end": 49.96
+    },
+    {
+     "w": "of",
+     "start": 49.96,
+     "end": 50.04
+    },
+    {
+     "w": "the",
+     "start": 50.04,
+     "end": 50.12
+    },
+    {
+     "w": "mountain",
+     "start": 50.12,
+     "end": 50.395
+    }
+   ]
+  },
+  {
+   "line": 30,
+   "text": "Glowing eyes. A beard made of *ice*.",
+   "start": 50.7,
+   "end": 52.682,
+   "words": [
+    {
+     "w": "Glowing",
+     "start": 50.7,
+     "end": 51.08
+    },
+    {
+     "w": "eyes",
+     "start": 51.08,
+     "end": 51.464
+    },
+    {
+     "w": "A",
+     "start": 51.646,
+     "end": 51.68
+    },
+    {
+     "w": "beard",
+     "start": 51.68,
+     "end": 52.08
+    },
+    {
+     "w": "made",
+     "start": 52.08,
+     "end": 52.24
+    },
+    {
+     "w": "of",
+     "start": 52.24,
+     "end": 52.36
+    },
+    {
+     "w": "ice",
+     "start": 52.36,
+     "end": 52.682
+    }
+   ]
+  },
+  {
+   "line": 31,
+   "text": "It says a name. *Crack.* That kid is ice.",
+   "start": 52.996,
+   "end": 55.434,
+   "words": [
+    {
+     "w": "It",
+     "start": 52.996,
+     "end": 53.016
+    },
+    {
+     "w": "says",
+     "start": 53.016,
+     "end": 53.28
+    },
+    {
+     "w": "a",
+     "start": 53.28,
+     "end": 53.44
+    },
+    {
+     "w": "name",
+     "start": 53.44,
+     "end": 53.673
+    },
+    {
+     "w": "Crack",
+     "start": 53.965,
+     "end": 54.277
+    },
+    {
+     "w": "That",
+     "start": 54.571,
+     "end": 54.72
+    },
+    {
+     "w": "kid",
+     "start": 54.72,
+     "end": 54.92
+    },
+    {
+     "w": "is",
+     "start": 54.92,
+     "end": 55.12
+    },
+    {
+     "w": "ice",
+     "start": 55.12,
+     "end": 55.434
+    }
+   ]
+  },
+  {
+   "line": 32,
+   "text": "It turns to me and roars.",
+   "start": 55.725,
+   "end": 56.949,
+   "words": [
+    {
+     "w": "It",
+     "start": 55.725,
+     "end": 55.76
+    },
+    {
+     "w": "turns",
+     "start": 55.76,
+     "end": 56.04
+    },
+    {
+     "w": "to",
+     "start": 56.04,
+     "end": 56.16
+    },
+    {
+     "w": "me",
+     "start": 56.16,
+     "end": 56.36
+    },
+    {
+     "w": "and",
+     "start": 56.36,
+     "end": 56.56
+    },
+    {
+     "w": "roars",
+     "start": 56.56,
+     "end": 56.949
+    }
+   ]
+  },
+  {
+   "line": 33,
+   "text": "\"*NOBODY!*\"",
+   "start": 57.146,
+   "end": 57.818,
+   "words": [
+    {
+     "w": "NOBODY",
+     "start": 57.146,
+     "end": 57.818
+    }
+   ]
+  },
+  {
+   "line": 34,
+   "text": "The letters fly at me and fall apart.",
+   "start": 58.113,
+   "end": 59.463,
+   "words": [
+    {
+     "w": "The",
+     "start": 58.113,
+     "end": 58.133
+    },
+    {
+     "w": "letters",
+     "start": 58.133,
+     "end": 58.4
+    },
+    {
+     "w": "fly",
+     "start": 58.4,
+     "end": 58.64
+    },
+    {
+     "w": "at",
+     "start": 58.64,
+     "end": 58.72
+    },
+    {
+     "w": "me",
+     "start": 58.72,
+     "end": 58.84
+    },
+    {
+     "w": "and",
+     "start": 58.84,
+     "end": 58.96
+    },
+    {
+     "w": "fall",
+     "start": 58.96,
+     "end": 59.16
+    },
+    {
+     "w": "apart",
+     "start": 59.16,
+     "end": 59.463
+    }
+   ]
+  },
+  {
+   "line": 35,
+   "text": "Everyone says it means nobody escapes.",
+   "start": 59.761,
+   "end": 61.355,
+   "words": [
+    {
+     "w": "Everyone",
+     "start": 59.761,
+     "end": 60.04
+    },
+    {
+     "w": "says",
+     "start": 60.04,
+     "end": 60.2
+    },
+    {
+     "w": "it",
+     "start": 60.2,
+     "end": 60.28
+    },
+    {
+     "w": "means",
+     "start": 60.28,
+     "end": 60.52
+    },
+    {
+     "w": "nobody",
+     "start": 60.52,
+     "end": 60.92
+    },
+    {
+     "w": "escapes",
+     "start": 60.92,
+     "end": 61.355
+    }
+   ]
+  },
+  {
+   "line": 36,
+   "text": "The sun touches the mountain.",
+   "start": 61.657,
+   "end": 62.695,
+   "words": [
+    {
+     "w": "The",
+     "start": 61.657,
+     "end": 61.68
+    },
+    {
+     "w": "sun",
+     "start": 61.68,
+     "end": 61.96
+    },
+    {
+     "w": "touches",
+     "start": 61.96,
+     "end": 62.32
+    },
+    {
+     "w": "the",
+     "start": 62.32,
+     "end": 62.44
+    },
+    {
+     "w": "mountain",
+     "start": 62.44,
+     "end": 62.695
+    }
+   ]
+  },
+  {
+   "line": 37,
+   "text": "Milo is the last kid running.",
+   "start": 62.963,
+   "end": 64.199,
+   "words": [
+    {
+     "w": "Milo",
+     "start": 62.963,
+     "end": 63.24
+    },
+    {
+     "w": "is",
+     "start": 63.24,
+     "end": 63.36
+    },
+    {
+     "w": "the",
+     "start": 63.36,
+     "end": 63.48
+    },
+    {
+     "w": "last",
+     "start": 63.48,
+     "end": 63.68
+    },
+    {
+     "w": "kid",
+     "start": 63.68,
+     "end": 63.92
+    },
+    {
+     "w": "running",
+     "start": 63.92,
+     "end": 64.199
+    }
+   ]
+  },
+  {
+   "line": 38,
+   "text": "\"*MILO!*\"",
+   "start": 64.419,
+   "end": 64.966,
+   "words": [
+    {
+     "w": "MILO",
+     "start": 64.419,
+     "end": 64.966
+    }
+   ]
+  },
+  {
+   "line": 39,
+   "text": "The letters hit his back. *Crack.*",
+   "start": 65.21,
+   "end": 66.53,
+   "words": [
+    {
+     "w": "The",
+     "start": 65.21,
+     "end": 65.23
+    },
+    {
+     "w": "letters",
+     "start": 65.23,
+     "end": 65.48
+    },
+    {
+     "w": "hit",
+     "start": 65.48,
+     "end": 65.64
+    },
+    {
+     "w": "his",
+     "start": 65.64,
+     "end": 65.8
+    },
+    {
+     "w": "back",
+     "start": 65.8,
+     "end": 65.994
+    },
+    {
+     "w": "Crack",
+     "start": 66.22,
+     "end": 66.53
+    }
+   ]
+  },
+  {
+   "line": 40,
+   "text": "The whistle is seconds away.",
+   "start": 66.788,
+   "end": 67.873,
+   "words": [
+    {
+     "w": "The",
+     "start": 66.788,
+     "end": 66.808
+    },
+    {
+     "w": "whistle",
+     "start": 66.808,
+     "end": 67.12
+    },
+    {
+     "w": "is",
+     "start": 67.12,
+     "end": 67.24
+    },
+    {
+     "w": "seconds",
+     "start": 67.24,
+     "end": 67.64
+    },
+    {
+     "w": "away",
+     "start": 67.64,
+     "end": 67.873
+    }
+   ]
+  },
+  {
+   "line": 41,
+   "text": "And spring never comes.",
+   "start": 68.186,
+   "end": 69.3,
+   "words": [
+    {
+     "w": "And",
+     "start": 68.186,
+     "end": 68.24
+    },
+    {
+     "w": "spring",
+     "start": 68.24,
+     "end": 68.64
+    },
+    {
+     "w": "never",
+     "start": 68.64,
+     "end": 68.96
+    },
+    {
+     "w": "comes",
+     "start": 68.96,
+     "end": 69.3
+    }
+   ]
+  },
+  {
+   "line": 42,
+   "text": "The Giant's eyes find me again.",
+   "start": 69.6,
+   "end": 70.934,
+   "words": [
+    {
+     "w": "The",
+     "start": 69.6,
+     "end": 69.62
+    },
+    {
+     "w": "Giant's",
+     "start": 69.62,
+     "end": 70.0
+    },
+    {
+     "w": "eyes",
+     "start": 70.0,
+     "end": 70.24
+    },
+    {
+     "w": "find",
+     "start": 70.24,
+     "end": 70.48
+    },
+    {
+     "w": "me",
+     "start": 70.48,
+     "end": 70.68
+    },
+    {
+     "w": "again",
+     "start": 70.68,
+     "end": 70.934
+    }
+   ]
+  },
+  {
+   "line": 43,
+   "text": "\"*NOBODY!*\"",
+   "start": 71.219,
+   "end": 71.901,
+   "words": [
+    {
+     "w": "NOBODY",
+     "start": 71.219,
+     "end": 71.901
+    }
+   ]
+  },
+  {
+   "line": 44,
+   "text": "It isn't a threat.",
+   "start": 72.217,
+   "end": 72.83,
+   "words": [
+    {
+     "w": "It",
+     "start": 72.217,
+     "end": 72.237
+    },
+    {
+     "w": "isn't",
+     "start": 72.237,
+     "end": 72.44
+    },
+    {
+     "w": "a",
+     "start": 72.44,
+     "end": 72.56
+    },
+    {
+     "w": "threat",
+     "start": 72.56,
+     "end": 72.83
+    }
+   ]
+  },
+  {
+   "line": 45,
+   "text": "It's calling *me*.",
+   "start": 73.127,
+   "end": 73.754,
+   "words": [
+    {
+     "w": "It's",
+     "start": 73.127,
+     "end": 73.28
+    },
+    {
+     "w": "calling",
+     "start": 73.28,
+     "end": 73.68
+    },
+    {
+     "w": "me",
+     "start": 73.68,
+     "end": 73.754
+    }
+   ]
+  },
+  {
+   "line": 46,
+   "text": "Every night. For twelve years.",
+   "start": 74.094,
+   "end": 75.715,
+   "words": [
+    {
+     "w": "Every",
+     "start": 74.094,
+     "end": 74.4
+    },
+    {
+     "w": "night",
+     "start": 74.4,
+     "end": 74.626
+    },
+    {
+     "w": "For",
+     "start": 74.9,
+     "end": 74.96
+    },
+    {
+     "w": "twelve",
+     "start": 74.96,
+     "end": 75.36
+    },
+    {
+     "w": "years",
+     "start": 75.36,
+     "end": 75.715
+    }
+   ]
+  },
+  {
+   "line": 47,
+   "text": "The Giant isn't hunting us.",
+   "start": 76.024,
+   "end": 77.058,
+   "words": [
+    {
+     "w": "The",
+     "start": 76.024,
+     "end": 76.044
+    },
+    {
+     "w": "Giant",
+     "start": 76.044,
+     "end": 76.36
+    },
+    {
+     "w": "isn't",
+     "start": 76.36,
+     "end": 76.6
+    },
+    {
+     "w": "hunting",
+     "start": 76.6,
+     "end": 76.92
+    },
+    {
+     "w": "us",
+     "start": 76.92,
+     "end": 77.058
+    }
+   ]
+  },
+  {
+   "line": 48,
+   "text": "It's stuck being *It*.",
+   "start": 77.309,
+   "end": 78.314,
+   "words": [
+    {
+     "w": "It's",
+     "start": 77.309,
+     "end": 77.44
+    },
+    {
+     "w": "stuck",
+     "start": 77.44,
+     "end": 77.76
+    },
+    {
+     "w": "being",
+     "start": 77.76,
+     "end": 78.08
+    },
+    {
+     "w": "It",
+     "start": 78.08,
+     "end": 78.314
+    }
+   ]
+  },
+  {
+   "line": 49,
+   "text": "The game can't end while one kid can't freeze.",
+   "start": 78.633,
+   "end": 80.632,
+   "words": [
+    {
+     "w": "The",
+     "start": 78.633,
+     "end": 78.653
+    },
+    {
+     "w": "game",
+     "start": 78.653,
+     "end": 78.88
+    },
+    {
+     "w": "can't",
+     "start": 78.88,
+     "end": 79.12
+    },
+    {
+     "w": "end",
+     "start": 79.12,
+     "end": 79.36
+    },
+    {
+     "w": "while",
+     "start": 79.36,
+     "end": 79.56
+    },
+    {
+     "w": "one",
+     "start": 79.56,
+     "end": 79.76
+    },
+    {
+     "w": "kid",
+     "start": 79.76,
+     "end": 80.0
+    },
+    {
+     "w": "can't",
+     "start": 80.0,
+     "end": 80.24
+    },
+    {
+     "w": "freeze",
+     "start": 80.24,
+     "end": 80.632
+    }
+   ]
+  },
+  {
+   "line": 50,
+   "text": "The winter\u2026",
+   "start": 80.959,
+   "end": 81.418,
+   "words": [
+    {
+     "w": "The",
+     "start": 80.959,
+     "end": 81.0
+    },
+    {
+     "w": "winter",
+     "start": 81.0,
+     "end": 81.418
+    }
+   ]
+  },
+  {
+   "line": 51,
+   "text": "is *me*.",
+   "start": 82.731,
+   "end": 83.101,
+   "words": [
+    {
+     "w": "is",
+     "start": 82.731,
+     "end": 82.88
+    },
+    {
+     "w": "me",
+     "start": 82.88,
+     "end": 83.101
+    }
+   ]
+  },
+  {
+   "line": 52,
+   "text": "Not my fault. Just my name.",
+   "start": 83.495,
+   "end": 84.897,
+   "words": [
+    {
+     "w": "Not",
+     "start": 83.495,
+     "end": 83.56
+    },
+    {
+     "w": "my",
+     "start": 83.56,
+     "end": 83.76
+    },
+    {
+     "w": "fault",
+     "start": 83.76,
+     "end": 84.027
+    },
+    {
+     "w": "Just",
+     "start": 84.33,
+     "end": 84.48
+    },
+    {
+     "w": "my",
+     "start": 84.48,
+     "end": 84.68
+    },
+    {
+     "w": "name",
+     "start": 84.68,
+     "end": 84.897
+    }
+   ]
+  },
+  {
+   "line": 53,
+   "text": "The game ends when nobody's left.",
+   "start": 85.252,
+   "end": 86.696,
+   "words": [
+    {
+     "w": "The",
+     "start": 85.252,
+     "end": 85.272
+    },
+    {
+     "w": "game",
+     "start": 85.272,
+     "end": 85.52
+    },
+    {
+     "w": "ends",
+     "start": 85.52,
+     "end": 85.8
+    },
+    {
+     "w": "when",
+     "start": 85.8,
+     "end": 85.96
+    },
+    {
+     "w": "nobody's",
+     "start": 85.96,
+     "end": 86.48
+    },
+    {
+     "w": "left",
+     "start": 86.48,
+     "end": 86.696
+    }
+   ]
+  },
+  {
+   "line": 54,
+   "text": "Every kid is frozen. Only I'm standing.",
+   "start": 86.998,
+   "end": 89.078,
+   "words": [
+    {
+     "w": "Every",
+     "start": 86.998,
+     "end": 87.24
+    },
+    {
+     "w": "kid",
+     "start": 87.24,
+     "end": 87.4
+    },
+    {
+     "w": "is",
+     "start": 87.4,
+     "end": 87.56
+    },
+    {
+     "w": "frozen",
+     "start": 87.56,
+     "end": 87.92
+    },
+    {
+     "w": "Only",
+     "start": 88.134,
+     "end": 88.32
+    },
+    {
+     "w": "I'm",
+     "start": 88.32,
+     "end": 88.68
+    },
+    {
+     "w": "standing",
+     "start": 88.68,
+     "end": 89.078
+    }
+   ]
+  },
+  {
+   "line": 55,
+   "text": "So I stay.",
+   "start": 89.389,
+   "end": 89.992,
+   "words": [
+    {
+     "w": "So",
+     "start": 89.389,
+     "end": 89.48
+    },
+    {
+     "w": "I",
+     "start": 89.48,
+     "end": 89.68
+    },
+    {
+     "w": "stay",
+     "start": 89.68,
+     "end": 89.992
+    }
+   ]
+  },
+  {
+   "line": 56,
+   "text": "\"*Nobody's* left.\"",
+   "start": 90.264,
+   "end": 90.982,
+   "words": [
+    {
+     "w": "Nobody's",
+     "start": 90.264,
+     "end": 90.72
+    },
+    {
+     "w": "left",
+     "start": 90.72,
+     "end": 90.982
+    }
+   ]
+  },
+  {
+   "line": 57,
+   "text": "The whistle blows.",
+   "start": 91.287,
+   "end": 91.991,
+   "words": [
+    {
+     "w": "The",
+     "start": 91.287,
+     "end": 91.307
+    },
+    {
+     "w": "whistle",
+     "start": 91.307,
+     "end": 91.6
+    },
+    {
+     "w": "blows",
+     "start": 91.6,
+     "end": 91.991
+    }
+   ]
+  },
+  {
+   "line": 58,
+   "text": "Every ice block *bursts* into petals.",
+   "start": 92.208,
+   "end": 93.828,
+   "words": [
+    {
+     "w": "Every",
+     "start": 92.208,
+     "end": 92.44
+    },
+    {
+     "w": "ice",
+     "start": 92.44,
+     "end": 92.64
+    },
+    {
+     "w": "block",
+     "start": 92.64,
+     "end": 92.92
+    },
+    {
+     "w": "bursts",
+     "start": 92.92,
+     "end": 93.28
+    },
+    {
+     "w": "into",
+     "start": 93.28,
+     "end": 93.48
+    },
+    {
+     "w": "petals",
+     "start": 93.48,
+     "end": 93.828
+    }
+   ]
+  },
+  {
+   "line": 59,
+   "text": "The Giant kneels. It smiles.",
+   "start": 94.089,
+   "end": 95.745,
+   "words": [
+    {
+     "w": "The",
+     "start": 94.089,
+     "end": 94.12
+    },
+    {
+     "w": "Giant",
+     "start": 94.12,
+     "end": 94.52
+    },
+    {
+     "w": "kneels",
+     "start": 94.52,
+     "end": 94.896
+    },
+    {
+     "w": "It",
+     "start": 95.14,
+     "end": 95.2
+    },
+    {
+     "w": "smiles",
+     "start": 95.2,
+     "end": 95.745
+    }
+   ]
+  },
+  {
+   "line": 60,
+   "text": "Then it blows home as snow.",
+   "start": 96.049,
+   "end": 97.206,
+   "words": [
+    {
+     "w": "Then",
+     "start": 96.049,
+     "end": 96.069
+    },
+    {
+     "w": "it",
+     "start": 96.069,
+     "end": 96.16
+    },
+    {
+     "w": "blows",
+     "start": 96.16,
+     "end": 96.56
+    },
+    {
+     "w": "home",
+     "start": 96.56,
+     "end": 96.76
+    },
+    {
+     "w": "as",
+     "start": 96.76,
+     "end": 96.96
+    },
+    {
+     "w": "snow",
+     "start": 96.96,
+     "end": 97.206
+    }
+   ]
+  },
+  {
+   "line": 61,
+   "text": "Milo falls face-first into the grass.",
+   "start": 97.559,
+   "end": 99.33,
+   "words": [
+    {
+     "w": "Milo",
+     "start": 97.559,
+     "end": 97.96
+    },
+    {
+     "w": "falls",
+     "start": 97.96,
+     "end": 98.48
+    },
+    {
+     "w": "face-first",
+     "start": 98.48,
+     "end": 98.72
+    },
+    {
+     "w": "into",
+     "start": 98.72,
+     "end": 98.88
+    },
+    {
+     "w": "the",
+     "start": 98.88,
+     "end": 99.04
+    },
+    {
+     "w": "grass",
+     "start": 99.04,
+     "end": 99.33
+    }
+   ]
+  },
+  {
+   "line": 62,
+   "text": "He just lies there, laughing.",
+   "start": 99.641,
+   "end": 100.9,
+   "words": [
+    {
+     "w": "He",
+     "start": 99.641,
+     "end": 99.68
+    },
+    {
+     "w": "just",
+     "start": 99.68,
+     "end": 99.92
+    },
+    {
+     "w": "lies",
+     "start": 99.92,
+     "end": 100.24
+    },
+    {
+     "w": "there",
+     "start": 100.24,
+     "end": 100.48
+    },
+    {
+     "w": "laughing",
+     "start": 100.48,
+     "end": 100.9
+    }
+   ]
+  },
+  {
+   "line": 63,
+   "text": "\"I pick Nobody.\"",
+   "start": 100.9,
+   "end": 102.066,
+   "words": [
+    {
+     "w": "I",
+     "start": 100.9,
+     "end": 100.912
+    },
+    {
+     "w": "pick",
+     "start": 101.192,
+     "end": 101.52
+    },
+    {
+     "w": "Nobody",
+     "start": 101.52,
+     "end": 102.066
+    }
+   ]
+  },
+  {
+   "line": 64,
+   "text": "\"Nobody picks you *back*.\"",
+   "start": 102.326,
+   "end": 103.24,
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 102.326,
+     "end": 102.64
+    },
+    {
+     "w": "picks",
+     "start": 102.64,
+     "end": 102.88
+    },
+    {
+     "w": "you",
+     "start": 102.88,
+     "end": 103.04
+    },
+    {
+     "w": "back",
+     "start": 103.04,
+     "end": 103.24
+    }
+   ]
+  },
+  {
+   "line": 65,
+   "text": "Grandma watches from the door.",
+   "start": 103.463,
+   "end": 104.608,
+   "words": [
+    {
+     "w": "Grandma",
+     "start": 103.463,
+     "end": 103.76
+    },
+    {
+     "w": "watches",
+     "start": 103.76,
+     "end": 104.12
+    },
+    {
+     "w": "from",
+     "start": 104.12,
+     "end": 104.24
+    },
+    {
+     "w": "the",
+     "start": 104.24,
+     "end": 104.36
+    },
+    {
+     "w": "door",
+     "start": 104.36,
+     "end": 104.608
+    }
+   ]
+  },
+  {
+   "line": 66,
+   "text": "She doesn't look surprised.",
+   "start": 105.033,
+   "end": 105.963,
+   "words": [
+    {
+     "w": "She",
+     "start": 105.033,
+     "end": 105.053
+    },
+    {
+     "w": "doesn't",
+     "start": 105.053,
+     "end": 105.28
+    },
+    {
+     "w": "look",
+     "start": 105.28,
+     "end": 105.44
+    },
+    {
+     "w": "surprised",
+     "start": 105.44,
+     "end": 105.963
+    }
+   ]
+  },
+  {
+   "line": 67,
+   "text": "In this world, if the Giant says your name, you freeze.",
+   "start": 106.288,
+   "end": 108.916,
+   "words": [
+    {
+     "w": "In",
+     "start": 106.288,
+     "end": 106.308
+    },
+    {
+     "w": "this",
+     "start": 106.308,
+     "end": 106.48
+    },
+    {
+     "w": "world",
+     "start": 106.48,
+     "end": 106.88
+    },
+    {
+     "w": "if",
+     "start": 106.88,
+     "end": 107.0
+    },
+    {
+     "w": "the",
+     "start": 107.0,
+     "end": 107.16
+    },
+    {
+     "w": "Giant",
+     "start": 107.16,
+     "end": 107.44
+    },
+    {
+     "w": "says",
+     "start": 107.44,
+     "end": 107.68
+    },
+    {
+     "w": "your",
+     "start": 107.68,
+     "end": 107.84
+    },
+    {
+     "w": "name",
+     "start": 107.84,
+     "end": 108.2
+    },
+    {
+     "w": "you",
+     "start": 108.2,
+     "end": 108.44
+    },
+    {
+     "w": "freeze",
+     "start": 108.44,
+     "end": 108.916
+    }
+   ]
+  },
+  {
+   "line": 68,
+   "text": "Mine melted the *whole world*.",
+   "start": 109.271,
+   "end": 110.784,
+   "words": [
+    {
+     "w": "Mine",
+     "start": 109.271,
+     "end": 109.52
+    },
+    {
+     "w": "melted",
+     "start": 109.52,
+     "end": 109.88
+    },
+    {
+     "w": "the",
+     "start": 109.88,
+     "end": 110.08
+    },
+    {
+     "w": "whole",
+     "start": 110.08,
+     "end": 110.36
+    },
+    {
+     "w": "world",
+     "start": 110.36,
+     "end": 110.784
+    }
+   ]
+  }
+ ]
+}
