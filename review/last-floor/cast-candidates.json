@@ -1,0 +1,2188 @@
+{
+ "pools": {
+  "shirt": [
+   {
+    "id": 144076357,
+    "name": "Shirt",
+    "creator": "MontrousAdi",
+    "source": "store model 7732869964",
+    "price": 0,
+    "m": {
+     "opaque": 0.972,
+     "hex": "#152c3a",
+     "h": 203,
+     "s": 0.468,
+     "l": 0.155,
+     "colours": 5,
+     "edge": 0.0113,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 2053975896,
+    "name": "Shirt",
+    "creator": "repoosted",
+    "source": "store model 2128423326",
+    "price": 0,
+    "m": {
+     "opaque": 0.977,
+     "hex": "#c5c1b6",
+     "h": 44,
+     "s": 0.115,
+     "l": 0.743,
+     "colours": 6,
+     "edge": 0.1736,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 4276433361,
+    "name": "Clothing",
+    "creator": "Fallenstarr666",
+    "source": "store model 9436861676",
+    "price": 0,
+    "m": {
+     "opaque": 0.979,
+     "hex": "#4f3737",
+     "h": 0,
+     "s": 0.179,
+     "l": 0.263,
+     "colours": 7,
+     "edge": 0.0644,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 358454784,
+    "name": "Shirt",
+    "creator": "Gearco9722",
+    "source": "store model 136788598632839",
+    "price": 0,
+    "m": {
+     "opaque": 0.972,
+     "hex": "#3e3731",
+     "h": 28,
+     "s": 0.117,
+     "l": 0.218,
+     "colours": 6,
+     "edge": 0.1042,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 7704542284,
+    "name": "Clothing",
+    "creator": "FREE_feds1",
+    "source": "store model 125503080234918",
+    "price": 0,
+    "m": {
+     "opaque": 0.987,
+     "hex": "#4b5974",
+     "h": 220,
+     "s": 0.215,
+     "l": 0.375,
+     "colours": 7,
+     "edge": 0.0285,
+     "redShare": 0.094
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 7078882773,
+    "name": "Shirt",
+    "creator": "Lynx4923",
+    "source": "store model 15244528687",
+    "price": 0,
+    "m": {
+     "opaque": 0.988,
+     "hex": "#171717",
+     "h": 0,
+     "s": 0.0,
+     "l": 0.09,
+     "colours": 2,
+     "edge": 0.0316,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 5762965707,
+    "name": "Shirt",
+    "creator": "REX03",
+    "source": "store model 6423577901",
+    "price": 0,
+    "m": {
+     "opaque": 0.606,
+     "hex": "#252220",
+     "h": 24,
+     "s": 0.072,
+     "l": 0.135,
+     "colours": 3,
+     "edge": 0.0154,
+     "redShare": 0.002
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 2923108031,
+    "name": "Shirt",
+    "creator": "MikeyBlueBlox",
+    "source": "store model 8188608019",
+    "price": 0,
+    "m": {
+     "opaque": 0.983,
+     "hex": "#243151",
+     "h": 223,
+     "s": 0.385,
+     "l": 0.229,
+     "colours": 4,
+     "edge": 0.0499,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 1812914040,
+    "name": "Shirt",
+    "creator": "poolkool12370",
+    "source": "store model 4904844800",
+    "price": 0,
+    "m": {
+     "opaque": 0.987,
+     "hex": "#7d7d7d",
+     "h": 0,
+     "s": 0.0,
+     "l": 0.49,
+     "colours": 8,
+     "edge": 0.0072,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 81590130576627,
+    "name": "Shirt",
+    "creator": "lallllubhaii_123",
+    "source": "store model 140471849933649",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#454546",
+     "h": 240,
+     "s": 0.007,
+     "l": 0.273,
+     "colours": 4,
+     "edge": 0.044,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 610586249,
+    "name": "Shirt",
+    "creator": "Fuddelys",
+    "source": "store model 2596210241",
+    "price": 0,
+    "m": {
+     "opaque": 0.985,
+     "hex": "#fbfaf8",
+     "h": 40,
+     "s": 0.273,
+     "l": 0.978,
+     "colours": 1,
+     "edge": 0.0112,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 198988028,
+    "name": "Shirt",
+    "creator": "led25bridge",
+    "source": "store model 134118408153465",
+    "price": 0,
+    "m": {
+     "opaque": 0.901,
+     "hex": "#cacaca",
+     "h": 0,
+     "s": 0.0,
+     "l": 0.792,
+     "colours": 5,
+     "edge": 0.0179,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 8963772594,
+    "name": "Clothing",
+    "creator": "Lizzy_Lessah11escola",
+    "source": "store model 11316516669",
+    "price": 0,
+    "m": {
+     "opaque": 0.754,
+     "hex": "#f8e7c7",
+     "h": 39,
+     "s": 0.778,
+     "l": 0.876,
+     "colours": 6,
+     "edge": 0.0078,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 4644327745,
+    "name": "Shirt",
+    "creator": "RAMAS_RMZ",
+    "source": "store model 8243272714",
+    "price": 0,
+    "m": {
+     "opaque": 0.567,
+     "hex": "#f9f9ed",
+     "h": 60,
+     "s": 0.5,
+     "l": 0.953,
+     "colours": 2,
+     "edge": 0.0106,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 97601060,
+    "name": "Shirt",
+    "creator": "KakashiHatake34123",
+    "source": "store model 303274595",
+    "price": 0,
+    "m": {
+     "opaque": 0.913,
+     "hex": "#64726f",
+     "h": 167,
+     "s": 0.065,
+     "l": 0.42,
+     "colours": 9,
+     "edge": 0.0268,
+     "redShare": 0.18
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 1804746,
+    "name": "Clothing",
+    "creator": "RAMAS_RMZ",
+    "source": "store model 8243277366",
+    "price": 0,
+    "m": {
+     "opaque": 0.953,
+     "hex": "#f6f6f6",
+     "h": 0,
+     "s": 0.0,
+     "l": 0.965,
+     "colours": 3,
+     "edge": 0.0199,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 6444255188,
+    "name": "Clothing",
+    "creator": "Content Deleted - 158552482",
+    "source": "store model 123802377044235",
+    "price": 0,
+    "m": {
+     "opaque": 0.978,
+     "hex": "#4f334c",
+     "h": 306,
+     "s": 0.215,
+     "l": 0.255,
+     "colours": 7,
+     "edge": 0.0065,
+     "redShare": 0.209
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 132611195,
+    "name": "Shirt",
+    "creator": "Content Deleted - 158552482",
+    "source": "store model 127197512129715",
+    "price": 0,
+    "m": {
+     "opaque": 0.978,
+     "hex": "#4f334c",
+     "h": 306,
+     "s": 0.215,
+     "l": 0.255,
+     "colours": 7,
+     "edge": 0.0065,
+     "redShare": 0.209
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 87753978,
+    "name": "Shirt",
+    "creator": "Zephwhis6105",
+    "source": "store model 79287746635594",
+    "price": 0,
+    "m": {
+     "opaque": 0.962,
+     "hex": "#2d2218",
+     "h": 29,
+     "s": 0.304,
+     "l": 0.135,
+     "colours": 5,
+     "edge": 0.0008,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 9451261870,
+    "name": "Clothing",
+    "creator": "Frosw5825",
+    "source": "store model 123152051193151",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#26a8b7",
+     "h": 186,
+     "s": 0.656,
+     "l": 0.433,
+     "colours": 3,
+     "edge": 0.065,
+     "redShare": 0.005
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 1436704340,
+    "name": "Shirt",
+    "creator": "hakobmher",
+    "source": "store model 2667556497",
+    "price": 0,
+    "m": {
+     "opaque": 0.953,
+     "hex": "#ead988",
+     "h": 50,
+     "s": 0.7,
+     "l": 0.725,
+     "colours": 9,
+     "edge": 0.0626,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 150284648,
+    "name": "Shirt",
+    "creator": "sstreamer",
+    "source": "store model 8559959424",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#aca061",
+     "h": 50,
+     "s": 0.311,
+     "l": 0.527,
+     "colours": 5,
+     "edge": 0.0885,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 3600591051,
+    "name": "Shirt",
+    "creator": "pugaku",
+    "source": "store model 4517298407",
+    "price": 0,
+    "m": {
+     "opaque": 0.887,
+     "hex": "#614a41",
+     "h": 17,
+     "s": 0.198,
+     "l": 0.318,
+     "colours": 7,
+     "edge": 0.0667,
+     "redShare": 0.04
+    },
+    "colour": null,
+    "kw": null
+   }
+  ],
+  "pants": [
+   {
+    "id": 398633812,
+    "name": "Black Jeans with White Shoes",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#696969",
+     "h": 0,
+     "s": 0.0,
+     "l": 0.412,
+     "colours": 3,
+     "edge": 0.0108,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": "jeans"
+   },
+   {
+    "id": 144076760,
+    "name": "Dark Green Jeans",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#2e3833",
+     "h": 150,
+     "s": 0.098,
+     "l": 0.2,
+     "colours": 7,
+     "edge": 0.0456,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": "jeans"
+   },
+   {
+    "id": 398634487,
+    "name": "Beautiful You Jeans",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#7b858f",
+     "h": 210,
+     "s": 0.082,
+     "l": 0.522,
+     "colours": 7,
+     "edge": 0.0245,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": "jeans"
+   },
+   {
+    "id": 382538503,
+    "name": "Black Jeans with Sneakers",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#383c3b",
+     "h": 165,
+     "s": 0.034,
+     "l": 0.227,
+     "colours": 5,
+     "edge": 0.0442,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": "jeans"
+   },
+   {
+    "id": 382537569,
+    "name": "Black Jeans",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#534d46",
+     "h": 32,
+     "s": 0.085,
+     "l": 0.3,
+     "colours": 4,
+     "edge": 0.0486,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": "jeans"
+   },
+   {
+    "id": 382537806,
+    "name": "Jean Shorts",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": {
+     "opaque": 0.538,
+     "hex": "#3d4d61",
+     "h": 213,
+     "s": 0.228,
+     "l": 0.31,
+     "colours": 7,
+     "edge": 0.0265,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": "jeans"
+   },
+   {
+    "id": 382537950,
+    "name": "Jean Shorts with White Shoes",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": {
+     "opaque": 0.754,
+     "hex": "#62626f",
+     "h": 240,
+     "s": 0.062,
+     "l": 0.41,
+     "colours": 8,
+     "edge": 0.0403,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": "jeans"
+   },
+   {
+    "id": 398635338,
+    "name": "Ripped Skater Pants",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": {
+     "opaque": 0.949,
+     "hex": "#095757",
+     "h": 180,
+     "s": 0.813,
+     "l": 0.188,
+     "colours": 4,
+     "edge": 0.0334,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": "khaki pants"
+   },
+   {
+    "id": 144076759,
+    "name": "Pants",
+    "creator": "MontrousAdi",
+    "source": "store model 7732869964",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#2e3833",
+     "h": 150,
+     "s": 0.098,
+     "l": 0.2,
+     "colours": 7,
+     "edge": 0.0456,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 608305444,
+    "name": "Pants",
+    "creator": "repoosted",
+    "source": "store model 2128423326",
+    "price": 0,
+    "m": {
+     "opaque": 0.758,
+     "hex": "#a78a5d",
+     "h": 36,
+     "s": 0.296,
+     "l": 0.51,
+     "colours": 5,
+     "edge": 0.0039,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 5608689565,
+    "name": "Clothing",
+    "creator": "Fallenstarr666",
+    "source": "store model 9436861676",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#40302b",
+     "h": 14,
+     "s": 0.196,
+     "l": 0.21,
+     "colours": 3,
+     "edge": 0.0,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 116555712897095,
+    "name": "Pants",
+    "creator": "MeneerMaan",
+    "source": "store model 108353437405585",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#5b443d",
+     "h": 14,
+     "s": 0.197,
+     "l": 0.298,
+     "colours": 2,
+     "edge": 0.0004,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 4839479332,
+    "name": "Pants",
+    "creator": "Gearco9722",
+    "source": "store model 136788598632839",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#1e1a17",
+     "h": 26,
+     "s": 0.132,
+     "l": 0.104,
+     "colours": 4,
+     "edge": 0.016,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 7704543171,
+    "name": "Clothing",
+    "creator": "FREE_feds1",
+    "source": "store model 125503080234918",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#3b6281",
+     "h": 207,
+     "s": 0.372,
+     "l": 0.369,
+     "colours": 7,
+     "edge": 0.0123,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 6125075268,
+    "name": "Pants",
+    "creator": "Lynx4923",
+    "source": "store model 15244528687",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#232323",
+     "h": 0,
+     "s": 0.0,
+     "l": 0.137,
+     "colours": 3,
+     "edge": 0.0209,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 5060312558,
+    "name": "Pants",
+    "creator": "REX03",
+    "source": "store model 6423577901",
+    "price": 0,
+    "m": {
+     "opaque": 0.932,
+     "hex": "#476684",
+     "h": 210,
+     "s": 0.3,
+     "l": 0.398,
+     "colours": 3,
+     "edge": 0.0049,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 11574472074,
+    "name": "Clothing",
+    "creator": "ChoclatrLover15",
+    "source": "store model 14675675318",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#5b524f",
+     "h": 15,
+     "s": 0.071,
+     "l": 0.333,
+     "colours": 9,
+     "edge": 0.0209,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 5173806533,
+    "name": "Pants",
+    "creator": "MikeyBlueBlox",
+    "source": "store model 8188608019",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#59616d",
+     "h": 216,
+     "s": 0.101,
+     "l": 0.388,
+     "colours": 3,
+     "edge": 0.0274,
+     "redShare": 0.024
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 2991185472,
+    "name": "Pants",
+    "creator": "poolkool12370",
+    "source": "store model 4904844800",
+    "price": 0,
+    "m": {
+     "opaque": 0.953,
+     "hex": "#63615f",
+     "h": 30,
+     "s": 0.021,
+     "l": 0.38,
+     "colours": 6,
+     "edge": 0.0404,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 18449311950,
+    "name": "Pants",
+    "creator": "lallllubhaii_123",
+    "source": "store model 140471849933649",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#414141",
+     "h": 0,
+     "s": 0.0,
+     "l": 0.255,
+     "colours": 3,
+     "edge": 0.1411,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 184380621,
+    "name": "Pants",
+    "creator": "Fuddelys",
+    "source": "store model 2596210241",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#ad604e",
+     "h": 11,
+     "s": 0.378,
+     "l": 0.492,
+     "colours": 7,
+     "edge": 0.0155,
+     "redShare": 0.422
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 1174596083,
+    "name": "Clothing",
+    "creator": "LazyLeroy8",
+    "source": "store model 9897396789",
+    "price": 0,
+    "m": {
+     "opaque": 0.98,
+     "hex": "#696969",
+     "h": 0,
+     "s": 0.0,
+     "l": 0.412,
+     "colours": 4,
+     "edge": 0.0255,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 218739358,
+    "name": "Pants",
+    "creator": "led25bridge",
+    "source": "store model 134118408153465",
+    "price": 0,
+    "m": {
+     "opaque": 0.205,
+     "hex": "#8f8f8f",
+     "h": 0,
+     "s": 0.0,
+     "l": 0.561,
+     "colours": 3,
+     "edge": 0.0236,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 6945222179,
+    "name": "Clothing",
+    "creator": "Lizzy_Lessah11escola",
+    "source": "store model 11316516669",
+    "price": 0,
+    "m": {
+     "opaque": 0.703,
+     "hex": "#f7eac8",
+     "h": 43,
+     "s": 0.746,
+     "l": 0.876,
+     "colours": 7,
+     "edge": 0.0153,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 5230807754,
+    "name": "Pants",
+    "creator": "RAMAS_RMZ",
+    "source": "store model 8243272714",
+    "price": 0,
+    "m": {
+     "opaque": 0.971,
+     "hex": "#c1d1e7",
+     "h": 215,
+     "s": 0.442,
+     "l": 0.831,
+     "colours": 4,
+     "edge": 0.0094,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 68092203,
+    "name": "Pants",
+    "creator": "KakashiHatake34123",
+    "source": "store model 303274595",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#5e5e5e",
+     "h": 0,
+     "s": 0.0,
+     "l": 0.369,
+     "colours": 4,
+     "edge": 0.0078,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 6043619144,
+    "name": "Clothing",
+    "creator": "RAMAS_RMZ",
+    "source": "store model 8243277366",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#525a64",
+     "h": 213,
+     "s": 0.099,
+     "l": 0.357,
+     "colours": 2,
+     "edge": 0.0001,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 6444261314,
+    "name": "Pants",
+    "creator": "Content Deleted - 158552482",
+    "source": "store model 123802377044235",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#706655",
+     "h": 38,
+     "s": 0.137,
+     "l": 0.386,
+     "colours": 7,
+     "edge": 0.0232,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 220200984,
+    "name": "Pants",
+    "creator": "Content Deleted - 158552482",
+    "source": "store model 127197512129715",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#706655",
+     "h": 38,
+     "s": 0.137,
+     "l": 0.386,
+     "colours": 7,
+     "edge": 0.0232,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 107578277,
+    "name": "Pants",
+    "creator": "Zephwhis6105",
+    "source": "store model 79287746635594",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#161111",
+     "h": 0,
+     "s": 0.128,
+     "l": 0.076,
+     "colours": 3,
+     "edge": 0.0239,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 129459076,
+    "name": "Clothing",
+    "creator": "Frosw5825",
+    "source": "store model 123152051193151",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#282828",
+     "h": 0,
+     "s": 0.0,
+     "l": 0.157,
+     "colours": 3,
+     "edge": 0.0022,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 1907093324,
+    "name": "Pants",
+    "creator": "hakobmher",
+    "source": "store model 2667556497",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#decf64",
+     "h": 53,
+     "s": 0.649,
+     "l": 0.631,
+     "colours": 7,
+     "edge": 0.0654,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 150284759,
+    "name": "Pants",
+    "creator": "sstreamer",
+    "source": "store model 8559959424",
+    "price": 0,
+    "m": {
+     "opaque": 1.0,
+     "hex": "#ab9c58",
+     "h": 49,
+     "s": 0.331,
+     "l": 0.508,
+     "colours": 5,
+     "edge": 0.028,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   },
+   {
+    "id": 3759251226,
+    "name": "Pants",
+    "creator": "pugaku",
+    "source": "store model 4517298407",
+    "price": 0,
+    "m": {
+     "opaque": 0.688,
+     "hex": "#dbd8d8",
+     "h": 0,
+     "s": 0.04,
+     "l": 0.853,
+     "colours": 4,
+     "edge": 0.0379,
+     "redShare": 0.0
+    },
+    "colour": null,
+    "kw": null
+   }
+  ],
+  "hair": [
+   {
+    "id": 123908300078893,
+    "name": "Accessory (Meshes/longsideparthair)",
+    "creator": "kitique",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#665256",
+    "kw": "slicked back hair"
+   },
+   {
+    "id": 72307030863760,
+    "name": "Accessory (defaultAccessory)",
+    "creator": "faintlyadrift",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#8d5963",
+    "kw": "swept hair"
+   },
+   {
+    "id": 17791808881,
+    "name": "Accessory (DarkHair)",
+    "creator": "Note's UGC",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#161616",
+    "kw": "swept hair"
+   },
+   {
+    "id": 9244021842,
+    "name": "Hair-Male-004-Black",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#222222",
+    "kw": "side part hair"
+   },
+   {
+    "id": 7193419595,
+    "name": "Hair-Male-004-Brunette",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#503324",
+    "kw": "side part hair"
+   },
+   {
+    "id": 3814474927,
+    "name": "Hair",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#433939",
+    "kw": "side part hair"
+   },
+   {
+    "id": 7193386173,
+    "name": "Hair-Male-004-Blonde",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#a5875b",
+    "kw": "side part hair"
+   },
+   {
+    "id": 9244024443,
+    "name": "Hair-Male-004-Red",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#612a11",
+    "kw": "side part hair"
+   },
+   {
+    "id": 9244089488,
+    "name": "Hair-Female-001-Black",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#252525",
+    "kw": "side part hair"
+   },
+   {
+    "id": 9244114211,
+    "name": "Hair-Female-003-Red",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#5b270f",
+    "kw": "side part hair"
+   },
+   {
+    "id": 376524487,
+    "name": "MessyHair",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#b7891b",
+    "kw": "blonde hair"
+   },
+   {
+    "id": 376526888,
+    "name": "LongStraightHair",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#c2a042",
+    "kw": "blonde hair"
+   },
+   {
+    "id": 9244148336,
+    "name": "Hair-Female-007-Blonde",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#9b7a51",
+    "kw": "blonde hair"
+   },
+   {
+    "id": 62234425,
+    "name": "Hat1",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#2c2112",
+    "kw": "brown hair"
+   },
+   {
+    "id": 376548738,
+    "name": "BrownCharmerHair",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#442010",
+    "kw": "brown hair"
+   },
+   {
+    "id": 9244150641,
+    "name": "Hair-Female-007-Brunette",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#4b2e21",
+    "kw": "brown hair"
+   },
+   {
+    "id": 91532235636860,
+    "name": "Accessory (Brown Straight Hair W Bangs)",
+    "creator": "Bomb Battle",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#694330",
+    "kw": "brown hair"
+   },
+   {
+    "id": 120318231228497,
+    "name": "Accessory (Black Straight Long Hair)",
+    "creator": "Aiden Bogo UGC",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#4a3630",
+    "kw": "brown hair"
+   },
+   {
+    "id": 7193454569,
+    "name": "Hair-Female-007-Black",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#1f1f1f",
+    "kw": "black hair"
+   },
+   {
+    "id": 75431530846477,
+    "name": "Accessory (Black Messy Bun Hair)",
+    "creator": "Aiden Bogo UGC",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#111111",
+    "kw": "black hair"
+   },
+   {
+    "id": 74138609566571,
+    "name": "Accessory (Meshes/aidAccessory)",
+    "creator": "Aiden Bogo UGC",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#ba141f",
+    "kw": "short hair"
+   },
+   {
+    "id": 80861734792594,
+    "name": "Accessory (Meshes/aidAccessory)",
+    "creator": "Aiden Bogo UGC",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#d7eef0",
+    "kw": "short hair"
+   },
+   {
+    "id": 140309284336075,
+    "name": "Accessory (Meshes/aidAccessory)",
+    "creator": "Aiden Bogo UGC",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#5b0000",
+    "kw": "short hair"
+   },
+   {
+    "id": 376527350,
+    "name": "SidePonytail",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#0f0e18",
+    "kw": "ponytail"
+   },
+   {
+    "id": 105469176843850,
+    "name": "Accessory (Brown Valentines Ponytail Hair)",
+    "creator": "Bomb Battle",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#eff1f2",
+    "kw": "ponytail"
+   },
+   {
+    "id": 16358815092,
+    "name": "Accessory (Meshes/PF12NOBANGAccessory)",
+    "creator": "Judd Posting",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#cecece",
+    "kw": "ponytail"
+   },
+   {
+    "id": 129707656741879,
+    "name": "Accessory (Meshes/ana)",
+    "creator": "Kestrel",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#544136",
+    "kw": "ponytail"
+   },
+   {
+    "id": 140079565904054,
+    "name": "Accessory (Black Wavy Pigtails)",
+    "creator": "Aiden Bogo UGC",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#403749",
+    "kw": "pigtails"
+   },
+   {
+    "id": 136209981467298,
+    "name": "Accessory (Black Wavy Pigtails)",
+    "creator": "Aiden Bogo UGC",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#64363c",
+    "kw": "pigtails"
+   },
+   {
+    "id": 111517295096883,
+    "name": "Accessory (1)",
+    "creator": "chikumyo",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#f9e6e1",
+    "kw": "pigtails"
+   },
+   {
+    "id": 3814476174,
+    "name": "ColorfulBraids",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#3c3228",
+    "kw": "braids"
+   },
+   {
+    "id": 121814793694589,
+    "name": "Accessory (\ud83c\udf40Cute Two-side French Braids (Brown))",
+    "creator": "LILY & LIFFY",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#4f3f37",
+    "kw": "braids"
+   },
+   {
+    "id": 117708601560217,
+    "name": "Accessory (\ud83c\udf40Cute Two-side French Braids (Blonde))",
+    "creator": "LILY & LIFFY",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#d2bcaf",
+    "kw": "braids"
+   },
+   {
+    "id": 134487408455870,
+    "name": "Accessory (bowcutehair)",
+    "creator": "nightcore angel",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#fffac4",
+    "kw": "bun hair"
+   },
+   {
+    "id": 127709774038112,
+    "name": "Accessory (qwq)",
+    "creator": "BearsPinks\u2019",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#2f2f6f",
+    "kw": "bun hair"
+   },
+   {
+    "id": 14624449837,
+    "name": "Kawaii_hair_pigtails",
+    "creator": "Playables.",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#f3af8f",
+    "kw": "bun hair"
+   },
+   {
+    "id": 14625983094,
+    "name": "Spiky bun blonde hair",
+    "creator": "King UGC",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#ffa7aa",
+    "kw": "bun hair"
+   },
+   {
+    "id": 86357059005065,
+    "name": "Accessory (1)",
+    "creator": "The Nuclear Reactor",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#6f452d",
+    "kw": "long brown hair"
+   },
+   {
+    "id": 79080950315874,
+    "name": "Accessory (Long Wavy Hair w/ clip (Dirty Blonde))",
+    "creator": "hdhfgndng",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#ac8d6e",
+    "kw": "long brown hair"
+   },
+   {
+    "id": 140287083370091,
+    "name": "Accessory (FREEHAIR)",
+    "creator": "'TinyPoem STORE\"",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#feecf2",
+    "kw": "curly hair"
+   },
+   {
+    "id": 129884462527217,
+    "name": "Accessory (defaultAccessory)",
+    "creator": "eepymilk",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#6b6b6a",
+    "kw": "curly hair"
+   },
+   {
+    "id": 140532173811651,
+    "name": "Accessory (1)",
+    "creator": "\u0b68\u00a1NaranjitaDulce_0!\u0b67",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#422e4f",
+    "kw": "bob hair"
+   },
+   {
+    "id": 101540524155223,
+    "name": "Accessory (Blonde Bob Hair)",
+    "creator": "Aiden Bogo UGC",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#927d70",
+    "kw": "bob hair"
+   },
+   {
+    "id": 116445811685933,
+    "name": "Accessory (Meshes/aidAccessory)",
+    "creator": "Aiden Bogo UGC",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#ff7a1b",
+    "kw": "bob hair"
+   },
+   {
+    "id": 124952074212942,
+    "name": "Accessory (bobb)",
+    "creator": "sleepier",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#96847c",
+    "kw": "bob hair"
+   },
+   {
+    "id": "s7732869964_1",
+    "name": "Pal Hair",
+    "creator": "MontrousAdi",
+    "source": "store model 7732869964",
+    "price": 0,
+    "m": null,
+    "colour": "#673503",
+    "kw": null
+   },
+   {
+    "id": "s9436861676_1",
+    "name": "CharmingBrown-HairedFellow",
+    "creator": "Fallenstarr666",
+    "source": "store model 9436861676",
+    "price": 0,
+    "m": null,
+    "colour": "#2a1705",
+    "kw": null
+   },
+   {
+    "id": "s136788598632839_1",
+    "name": "Messy Black Hair",
+    "creator": "Gearco9722",
+    "source": "store model 136788598632839",
+    "price": 0,
+    "m": null,
+    "colour": "#131215",
+    "kw": null
+   },
+   {
+    "id": "s15244528687_2",
+    "name": "LooseSideBuns",
+    "creator": "Lynx4923",
+    "source": "store model 15244528687",
+    "price": 0,
+    "m": null,
+    "colour": "#e9e8e8",
+    "kw": null
+   },
+   {
+    "id": "s15244528687_4",
+    "name": "White Heart Hairclips",
+    "creator": "Lynx4923",
+    "source": "store model 15244528687",
+    "price": 0,
+    "m": null,
+    "colour": "#fdfdfd",
+    "kw": null
+   },
+   {
+    "id": "s6423577901_1",
+    "name": "SidePonytail",
+    "creator": "REX03",
+    "source": "store model 6423577901",
+    "price": 0,
+    "m": null,
+    "colour": "#0f0e18",
+    "kw": null
+   },
+   {
+    "id": "s129593427015407_1",
+    "name": "Hair",
+    "creator": "Manestronomer",
+    "source": "store model 129593427015407",
+    "price": 0,
+    "m": null,
+    "colour": "#171719",
+    "kw": null
+   },
+   {
+    "id": "s129593427015407_2",
+    "name": "Long Hair w/ thin bangs",
+    "creator": "Manestronomer",
+    "source": "store model 129593427015407",
+    "price": 0,
+    "m": null,
+    "colour": "#191919",
+    "kw": null
+   },
+   {
+    "id": "s129593427015407_3",
+    "name": "Curtain",
+    "creator": "Manestronomer",
+    "source": "store model 129593427015407",
+    "price": 0,
+    "m": null,
+    "colour": "#161618",
+    "kw": null
+   },
+   {
+    "id": "s129593427015407_4",
+    "name": "MeshPartAccessory",
+    "creator": "Manestronomer",
+    "source": "store model 129593427015407",
+    "price": 0,
+    "m": null,
+    "colour": "#101010",
+    "kw": null
+   },
+   {
+    "id": "s129593427015407_6",
+    "name": "Meshes/\u732b\u8033\u53d1\u578b\u9ed1Accessory",
+    "creator": "Manestronomer",
+    "source": "store model 129593427015407",
+    "price": 0,
+    "m": null,
+    "colour": "#30302f",
+    "kw": null
+   },
+   {
+    "id": "s129593427015407_7",
+    "name": "Cute Curly BangsAccessory",
+    "creator": "Manestronomer",
+    "source": "store model 129593427015407",
+    "price": 0,
+    "m": null,
+    "colour": "#131313",
+    "kw": null
+   },
+   {
+    "id": "s8188608019_1",
+    "name": "BrownLongPartedHair",
+    "creator": "MikeyBlueBlox",
+    "source": "store model 8188608019",
+    "price": 0,
+    "m": null,
+    "colour": "#25160e",
+    "kw": null
+   },
+   {
+    "id": "s140471849933649_1",
+    "name": "Brown Floof Hair",
+    "creator": "lallllubhaii_123",
+    "source": "store model 140471849933649",
+    "price": 0,
+    "m": null,
+    "colour": "#190e09",
+    "kw": null
+   },
+   {
+    "id": "s2596210241_2",
+    "name": "BrownCharmerHair",
+    "creator": "Fuddelys",
+    "source": "store model 2596210241",
+    "price": 0,
+    "m": null,
+    "colour": "#2a1705",
+    "kw": null
+   },
+   {
+    "id": "s9897396789_1",
+    "name": "Messy Black Hair",
+    "creator": "LazyLeroy8",
+    "source": "store model 9897396789",
+    "price": 0,
+    "m": null,
+    "colour": "#131215",
+    "kw": null
+   },
+   {
+    "id": "s11316516669_1",
+    "name": "Hair",
+    "creator": "Lizzy_Lessah11escola",
+    "source": "store model 11316516669",
+    "price": 0,
+    "m": null,
+    "colour": "#6a3909",
+    "kw": null
+   },
+   {
+    "id": "s8243272714_2",
+    "name": "HighPigtails",
+    "creator": "RAMAS_RMZ",
+    "source": "store model 8243272714",
+    "price": 0,
+    "m": null,
+    "colour": "#4c352d",
+    "kw": null
+   },
+   {
+    "id": "s303274595_1",
+    "name": "LongHairHeadBand",
+    "creator": "KakashiHatake34123",
+    "source": "store model 303274595",
+    "price": 0,
+    "m": null,
+    "colour": "#ae9b2d",
+    "kw": null
+   },
+   {
+    "id": "s115886553093503_1",
+    "name": "Pink Hair",
+    "creator": "alecdixi",
+    "source": "store model 115886553093503",
+    "price": 0,
+    "m": null,
+    "colour": "#9e1f6c",
+    "kw": null
+   },
+   {
+    "id": "s8243277366_1",
+    "name": "RoblohunkHair",
+    "creator": "RAMAS_RMZ",
+    "source": "store model 8243277366",
+    "price": 0,
+    "m": null,
+    "colour": "#030303",
+    "kw": null
+   },
+   {
+    "id": "s4517298407_1",
+    "name": "BrownPlatOmbreAccessory",
+    "creator": "pugaku",
+    "source": "store model 4517298407",
+    "price": 0,
+    "m": null,
+    "colour": "#8e775a",
+    "kw": null
+   }
+  ],
+  "hat": [
+   {
+    "id": 111986841220971,
+    "name": "Accessory (default)",
+    "creator": "Exle UGC",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#a30000",
+    "kw": "newsboy cap"
+   },
+   {
+    "id": 89989552717330,
+    "name": "Accessory (Galaxy AI Cap Accessory)",
+    "creator": "VoldexUGC",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#38414c",
+    "kw": "newsboy cap"
+   },
+   {
+    "id": 84675967666946,
+    "name": "Accessory (MeshPartAccessory)",
+    "creator": "Smili UGC",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#c5cfbb",
+    "kw": "straw hat"
+   },
+   {
+    "id": 16154545741,
+    "name": "Accessory (Catalog Avatar Creator: Stetson)",
+    "creator": "Catalog Avatar Creator",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#686351",
+    "kw": "straw hat"
+   },
+   {
+    "id": 130921473729204,
+    "name": "Accessory (PolarPelt)",
+    "creator": "Heroz Inc.",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#acacac",
+    "kw": "farmer hat"
+   },
+   {
+    "id": 140316133496156,
+    "name": "Accessory (FlameHatAccessory)",
+    "creator": "e.l.f. UP!",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#1e5338",
+    "kw": "farmer hat"
+   },
+   {
+    "id": 115768607553257,
+    "name": "Accessory (Totally Spies Buttons)",
+    "creator": "Cartoon Network Games",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#988d54",
+    "kw": "farmer hat"
+   },
+   {
+    "id": 116620739929024,
+    "name": "Accessory (GiantMetalTrussTopHat)",
+    "creator": "\u0e4f\u0e52\u0e23\u0e4f\u026d\u0454\u026c\u0454'\u0e23 \u0e14\u0e49\u03c2\u03c2\u0454\u0e23\u0e23\u0e4f\u0433\u0e40\u0454\u0e23",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#868686",
+    "kw": "farmer hat"
+   },
+   {
+    "id": 16577033869,
+    "name": "Accessory (egg)",
+    "creator": "i woke up and i'm feeling funny",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#d9c1bf",
+    "kw": "baseball cap"
+   },
+   {
+    "id": 111235557005772,
+    "name": "Accessory (Meshes/Bake Pie5)",
+    "creator": "Classic's INC.",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#435ca2",
+    "kw": "baseball cap"
+   },
+   {
+    "id": 17895835574,
+    "name": "Accessory (EUREKA_GOLD)",
+    "creator": "GENKNITE",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#9c9179",
+    "kw": "baseball cap"
+   },
+   {
+    "id": 15463896993,
+    "name": "Accessory (MeshPartAccessory)",
+    "creator": "Builder_Boy",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#aea47a",
+    "kw": "baseball cap"
+   },
+   {
+    "id": 124033735632116,
+    "name": "Accessory (Handle)",
+    "creator": "\u0e4f\u0e52\u0e23\u0e4f\u026d\u0454\u026c\u0454'\u0e23 \u0e14\u0e49\u03c2\u03c2\u0454\u0e23\u0e23\u0e4f\u0433\u0e40\u0454\u0e23",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#9d9d9d",
+    "kw": "top hat"
+   },
+   {
+    "id": 15382718701,
+    "name": "Accessory (hat)",
+    "creator": "Epic People Gang",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#0dda00",
+    "kw": "top hat"
+   },
+   {
+    "id": 18279046508,
+    "name": "Accessory (MeshPartAccessory)",
+    "creator": "feeldasun",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#96643c",
+    "kw": "top hat"
+   },
+   {
+    "id": 18248526068,
+    "name": "Accessory (Accessory)",
+    "creator": "Waffle's UGC",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#19287b",
+    "kw": "top hat"
+   },
+   {
+    "id": 116538314513981,
+    "name": "Accessory (Snowman Top Hat)",
+    "creator": "Aiden X Tango UGC",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#292613",
+    "kw": "top hat"
+   },
+   {
+    "id": 135877620971198,
+    "name": "Accessory (HandleAccessory)",
+    "creator": "Never Ending Fun!",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#d78b8a",
+    "kw": "top hat"
+   },
+   {
+    "id": 3499972183,
+    "name": "InternationalFedora",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#5b4531",
+    "kw": "fedora"
+   },
+   {
+    "id": 3033910400,
+    "name": "InternationalFedora",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#3f2615",
+    "kw": "fedora"
+   },
+   {
+    "id": 4391384843,
+    "name": "MeshPartAccessory",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#7d5054",
+    "kw": "fedora"
+   },
+   {
+    "id": 3409612660,
+    "name": "InternationalFedora",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#462f2b",
+    "kw": "fedora"
+   },
+   {
+    "id": 4584042059,
+    "name": "MeshPartAccessory",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#593945",
+    "kw": "fedora"
+   },
+   {
+    "id": 3656493304,
+    "name": "InternationalFedora",
+    "creator": "Roblox",
+    "source": "catalog",
+    "price": 0,
+    "m": null,
+    "colour": "#8b7e80",
+    "kw": "fedora"
+   },
+   {
+    "id": "s2128423326_1",
+    "name": "Hat1",
+    "creator": "repoosted",
+    "source": "store model 2128423326",
+    "price": 0,
+    "m": null,
+    "colour": "#2c2112",
+    "kw": null
+   },
+   {
+    "id": "s108353437405585_1",
+    "name": "Accessory (Cube)",
+    "creator": "MeneerMaan",
+    "source": "store model 108353437405585",
+    "price": 0,
+    "m": null,
+    "colour": "#a57359",
+    "kw": null
+   },
+   {
+    "id": "s110512601705839_2",
+    "name": "Straw Hat",
+    "creator": "1vdgm",
+    "source": "store model 110512601705839",
+    "price": 0,
+    "m": null,
+    "colour": "#9a6740",
+    "kw": null
+   },
+   {
+    "id": "s125503080234918_1",
+    "name": "Straw Hat",
+    "creator": "FREE_feds1",
+    "source": "store model 125503080234918",
+    "price": 0,
+    "m": null,
+    "colour": "#9a6740",
+    "kw": null
+   },
+   {
+    "id": "s15244528687_5",
+    "name": "heartearmmuffs",
+    "creator": "Lynx4923",
+    "source": "store model 15244528687",
+    "price": 0,
+    "m": null,
+    "colour": "#c9c9c9",
+    "kw": null
+   },
+   {
+    "id": "s8188608019_2",
+    "name": "Hat",
+    "creator": "MikeyBlueBlox",
+    "source": "store model 8188608019",
+    "price": 0,
+    "m": null,
+    "colour": "#796461",
+    "kw": null
+   },
+   {
+    "id": "s2596210241_3",
+    "name": "BluetoothEarPiece",
+    "creator": "Fuddelys",
+    "source": "store model 2596210241",
+    "price": 0,
+    "m": null,
+    "colour": "#616363",
+    "kw": null
+   },
+   {
+    "id": "s14398349863_1",
+    "name": "Ihasabucket",
+    "creator": "jedimaster1235",
+    "source": "store model 14398349863",
+    "price": 0,
+    "m": null,
+    "colour": "#26527c",
+    "kw": null
+   },
+   {
+    "id": "s134118408153465_1",
+    "name": "Backwards K9 Cap",
+    "creator": "led25bridge",
+    "source": "store model 134118408153465",
+    "price": 0,
+    "m": null,
+    "colour": "#c05752",
+    "kw": null
+   },
+   {
+    "id": "s8243272714_3",
+    "name": "Bucket hatAccessory",
+    "creator": "RAMAS_RMZ",
+    "source": "store model 8243272714",
+    "price": 0,
+    "m": null,
+    "colour": "#cbd0d0",
+    "kw": null
+   },
+   {
+    "id": "s123802377044235_1",
+    "name": "Hat1",
+    "creator": "Content Deleted - 158552482",
+    "source": "store model 123802377044235",
+    "price": 0,
+    "m": null,
+    "colour": "#2c2112",
+    "kw": null
+   },
+   {
+    "id": "s127197512129715_2",
+    "name": "Hat1",
+    "creator": "Content Deleted - 158552482",
+    "source": "store model 127197512129715",
+    "price": 0,
+    "m": null,
+    "colour": "#2c2112",
+    "kw": null
+   },
+   {
+    "id": "s79287746635594_1",
+    "name": "Tilted Hat",
+    "creator": "Zephwhis6105",
+    "source": "store model 79287746635594",
+    "price": 0,
+    "m": null,
+    "colour": "#e8c58e",
+    "kw": null
+   },
+   {
+    "id": "s2667556497_2",
+    "name": "TopHatOfBlingBling",
+    "creator": "hakobmher",
+    "source": "store model 2667556497",
+    "price": 0,
+    "m": null,
+    "colour": "#a08e5e",
+    "kw": null
+   },
+   {
+    "id": "s8559959424_10",
+    "name": "DominoCrown",
+    "creator": "sstreamer",
+    "source": "store model 8559959424",
+    "price": 0,
+    "m": null,
+    "colour": "#4f260d",
+    "kw": null
+   }
+  ],
+  "neck": []
+ },
+ "counts": {
+  "shirt": 23,
+  "pants": 34,
+  "hair": 67,
+  "hat": 39,
+  "neck": 0
+ },
+ "rejected": [
+  {
+   "id": "s14675675318_1",
+   "name": "Flowy Natural Wavy Anime Messy Hair",
+   "source": "store model 14675675318",
+   "why": "film / TV / game IP word"
+  },
+  {
+   "id": 398633584,
+   "name": "Denim Jacket with White Hoodie",
+   "source": "catalog",
+   "why": "CAST 2: shirts only from the imported NPC models"
+  }
+ ],
+ "distinct": {
+  "minTopDE": {
+   "a": "CRESTc",
+   "b": "GOLDKIDa",
+   "topDE": 15.3,
+   "sameHair": false
+  },
+  "need": "top \u0394E2000 >= 10 between any two looks of different roles, no shared hair item",
+  "sameHair": [],
+  "pass": true
+ }
+}

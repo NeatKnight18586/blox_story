@@ -1,0 +1,30 @@
+THE LAST FLOOR - CAST 2 look-dev (run 49419175218)
+CREST      a  PASS  {"top": "#7d7d7d", "pants": "#dbd8d8", "hair": "#665256", "scarf": "GOLD", "topVsHeroDE": 30.5}
+CREST      b  PASS  {"top": "#26a8b7", "pants": "#8f8f8f", "hair": "#a5875b", "scarf": "GOLD", "topVsHeroDE": 33.0}
+CREST      c  PASS  {"top": "#aca061", "pants": "#f7eac8", "hair": "#c2a042", "scarf": "GOLD", "topVsHeroDE": 22.7}
+MOM        a  FAIL asset_loaded ({"why": "no free item passes the rules for: shirt"}), hero ({"topDE": null})  {"top": null, "pants": "#5e5e5e", "hair": "#3c3228", "scarf": null, "topVsHeroDE": null}  notes: no free classic shirt passes the palette rules
+MOM        b  FAIL asset_loaded ({"why": "no free item passes the rules for: shirt"}), hero ({"topDE": null})  {"top": null, "pants": "#59616d", "hair": "#4a3630", "scarf": null, "topVsHeroDE": null}  notes: no free classic shirt passes the palette rules
+MOM        c  FAIL asset_loaded ({"why": "no free item passes the rules for: shirt"}), hero ({"topDE": null})  {"top": null, "pants": "#706655", "hair": "#25160e", "scarf": null, "topVsHeroDE": null}  notes: no free classic shirt passes the palette rules
+DAD        a  FAIL asset_loaded ({"why": "no free item passes the rules for: shirt"}), hero ({"topDE": null})  {"top": null, "pants": "#534d46", "hair": "#030303", "scarf": null, "topVsHeroDE": null}  notes: no free classic shirt passes the palette rules
+DAD        b  FAIL asset_loaded ({"why": "no free item passes the rules for: shirt"}), hero ({"topDE": null})  {"top": null, "pants": "#525a64", "hair": "#433939", "scarf": null, "topVsHeroDE": null}  notes: no free classic shirt passes the palette rules
+DAD        c  FAIL asset_loaded ({"why": "no free item passes the rules for: shirt"}), hero ({"topDE": null})  {"top": null, "pants": "#706655", "hair": null, "scarf": null, "topVsHeroDE": null}  notes: no free classic shirt passes the palette rules
+GOLDKID    a  PASS  {"top": "#ead988", "pants": "#c1d1e7", "hair": "#ae9b2d", "scarf": "GOLD", "topVsHeroDE": 16.2}
+GOLDKID    b  FAIL asset_loaded ({"why": "no free item passes the rules for: shirt"}), hero ({"topDE": null})  {"top": null, "pants": "#a78a5d", "hair": "#0f0e18", "scarf": "GOLD", "topVsHeroDE": null}  notes: no free classic shirt passes the palette rules
+GOLDKID    c  FAIL asset_loaded ({"why": "no free item passes the rules for: shirt"}), hero ({"topDE": null})  {"top": null, "pants": "#7b858f", "hair": "#0f0e18", "scarf": "GOLD", "topVsHeroDE": null}  notes: no free classic shirt passes the palette rules
+NEW13      a  FAIL asset_loaded ({"why": "no free item passes the rules for: shirt"}), hero ({"topDE": null})  {"top": null, "pants": "#476684", "hair": "#4c352d", "scarf": null, "topVsHeroDE": null}  notes: no free classic shirt passes the palette rules
+NEW13      b  FAIL asset_loaded ({"why": "no free item passes the rules for: shirt"}), hero ({"topDE": null})  {"top": null, "pants": "#5b443d", "hair": "#191919", "scarf": null, "topVsHeroDE": null}  notes: no free classic shirt passes the palette rules
+NEW13      c  FAIL asset_loaded ({"why": "no free item passes the rules for: shirt"}), hero ({"topDE": null})  {"top": null, "pants": "#696969", "hair": "#ac8d6e", "scarf": null, "topVsHeroDE": null}  notes: no free classic shirt passes the palette rules
+MOM        a + ROOTS scarf  FAIL the look without the scarf did not render (no free item passes the rules for: shirt)
+DAD        a + ROOTS scarf  FAIL the look without the scarf did not render (no free item passes the rules for: shirt)
+NEW13      a + ROOTS scarf  FAIL the look without the scarf did not render (no free item passes the rules for: shirt)
+scarf strip (kid GOLDKID_a): PASS
+GAP MOM: 0 of 3 looks rendered (missing a, b, c)
+GAP DAD: 0 of 3 looks rendered (missing a, b, c)
+GAP GOLDKID: 1 of 3 looks rendered (missing b, c)
+GAP NEW13: 0 of 3 looks rendered (missing a, b, c)
+distinct (cast-wide): PASS  {"minTopDE": {"a": "CRESTc", "b": "GOLDKIDa", "topDE": 15.3, "sameHair": false}, "sameHair": []}
+hook R1a match 0 PASS
+hook R2b match 0 PASS
+hook R3b match 0 PASS
+no_scripts_imported: PASS {"files": 112, "hits": []}
+hero reference: built (hair + Red Bear Beanie, missing []), red share 0.0716

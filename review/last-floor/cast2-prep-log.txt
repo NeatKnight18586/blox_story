@@ -1,0 +1,121 @@
+  not usable hat 126259306052213 Accessory (1yearHat_Green) - mesh 108463745171045 missing
+  not usable hat 99199076234573 Accessory (1yearHat_Pink) - mesh 108463745171045 missing
+  not usable hat 106061393436032 Accessory (Meshes/dadadaAccessory) - mesh 126604242060398 missing
+  not usable hat 139178682146727 Accessory (1yearHat) - mesh 108463745171045 missing
+  not usable hat 105158118614920 Accessory (TricksHatAccessory) - mesh 85046762127432 missing
+  not usable hat 132020647064877 Accessory (shadowcristmashatAccessory) - mesh 75825942177470 missing
+  not usable hat 107761454575175 Accessory (WITBar_Hat) - mesh 122895965219717 missing
+  not usable hat 108081436410471 Accessory (The Inevitable Purge Top Hat) - mesh 107707695122595 missing
+  not usable hat 82960006228674 Accessory (hat) - mesh 121723074187682 missing
+  not usable hat 104782560919563 Accessory (Red Sparkly Backwards Cap) - mesh 115291862790885 missing
+  not usable hat 78292720503413 Accessory (8-Bit Black Buckle Cap) - mesh 132191710315593 missing
+  not usable hat 124984212464863 Accessory (Black & White Y2K Cap) - mesh 110047378503880 missing
+  not usable hat 104636437488902 Accessory (Cap_1_Promotional) - mesh 130647826320208 missing
+  not usable hat 115673621491425 Accessory (PAccessory) - mesh 118636037632302 missing
+  not usable hat 138685908327632 Accessory (PAccessory) - mesh 118636037632302 missing
+  not usable hat 133277553666331 Accessory (faceAccessory) - mesh 116519966958202 missing
+  not usable hat 79310010000699 Accessory (Brown Buckle Beret Y2k) - mesh 135978970884688 missing
+  not usable hat 78592298917596 Accessory (Mania5K_Commission_Hat) - mesh 94040091358210 missing
+  not usable hat 139535983190184 Accessory (MeshPart) - mesh 104349978279128 missing
+  not usable hat 135214475090963 Accessory (MeshPartAccessory) - mesh 124083171203184 missing
+  not usable hat 97095553722756 Accessory (SpookHat) - mesh 73548749069420 missing
+  not usable hat 118875869831810 Accessory (default) - mesh 77154055141397 missing
+  not usable hat 134614180973423 Accessory (Shiny Green Golden Clover's Top Hat) - mesh 114027196622508 missing
+  not usable hat 76029478598097 Accessory (The Button Fedora Purple) - mesh 105828509841711 missing
+  not usable hat 74203819329229 Accessory (Blue Sakura Fedora) - mesh 70873059957095 missing
+  not usable neck-accessory 86414820275391 Accessory (0Accessory) - mesh 82015663039922 missing
+  not usable neck-accessory 79818439115769 Accessory (defaultAccessory1) - mesh 124527282844849 missing
+  not usable neck-accessory 74223842016116 Accessory (PAccessory) - mesh 96586962521413 missing
+  not usable neck-accessory 116638336549155 Accessory (PistacioWaffleScarf) - mesh 76297389926647 missing
+  not usable neck-accessory 96353472571432 Accessory (Handle) - mesh 120876003644525 missing
+  not usable neck-accessory 128151651060359 Accessory (Strawberry Latte Plaid Scarf) - mesh 94377998886763 missing
+  not usable neck-accessory 121001064797622 Accessory (ChocoWaffleScarf) - mesh 76297389926647 missing
+  not usable neck-accessory 73597227357708 Accessory (StawbWaffleScarf) - mesh 76297389926647 missing
+  not usable neck-accessory 110394035216748 Accessory (CookieWaffleScarf) - mesh 76297389926647 missing
+  not usable neck-accessory 77972655715895 Accessory (BlueWaffleScarf) - mesh 76297389926647 missing
+  not usable neck-accessory 118694163050927 Accessory (kituneNHA) - mesh 118515019809648 missing
+  not usable neck-accessory 95672236706661 Accessory (8-Bit White Plaid Scarf) - mesh 126647580002239 missing
+  not usable neck-accessory 99479237518424 Accessory (0Accessory) - mesh 77225953686161 missing
+  not usable neck-accessory 128369768274140 Accessory (8-Bit Christmas Plaid Scarf) - mesh 100616217502862 missing
+items 83 / 83 ok; routes {"key":424,"undefined":114}
+mesh-diag 82015663039922 cache assets/roblox/cache/82015663039922.bin  mesh version 7.00 [{"type":"COREMESH","ver":2,"size":192905,"dracoLen":192901,"dracoMagic":"DRACO"},{"type":"LODS","ver":1,"size":15}] {"ok":false,"error":"blockrig: mesh v7 is Draco-compressed; pass options.decodeDraco","stack":["at readChunked (file:///home/runner/work/blox_story/blox_story/third_party/blockrig/mesh.js:179:41)","at parseMesh (file:///home/runner/work/blox_story/blox_story/third_party/blockrig/mesh.js:36:42)"]}
+  head latin1: version 7.00.COREMESH............DRACO.........1................ 
+  head hex: 76 65 72 73 69 6f 6e 20 37 2e 30 30 0a 43 4f 52 45 4d 45 53 48 02 00 00 00 89 f1 02 00 85 f1 02 00 44 52 41 43 4f 02 02 01 00 00 00 90 1f e3 31 01 00 00 01 00 02 00 01 00 00 00 03 00 04 00 05
+PASS no_scripts_imported 112 digests 
+pools {'shirt': 23, 'pants': 34, 'hair': 67, 'hat': 39, 'neck': 0} rejected 2
+CREST a ok {"top": "#7d7d7d", "pants": "#dbd8d8", "hair": "#665256", "scarf": "GOLD", "topVsHeroDE": 30.5} 
+CREST b ok {"top": "#26a8b7", "pants": "#8f8f8f", "hair": "#a5875b", "scarf": "GOLD", "topVsHeroDE": 33.0} 
+CREST c ok {"top": "#aca061", "pants": "#f7eac8", "hair": "#c2a042", "scarf": "GOLD", "topVsHeroDE": 22.7} 
+MOM a MISSING no free item passes the rules for: shirt {"top": null, "pants": "#5e5e5e", "hair": "#3c3228", "scarf": null, "topVsHeroDE": null} no free classic shirt passes the palette rules
+MOM b MISSING no free item passes the rules for: shirt {"top": null, "pants": "#59616d", "hair": "#4a3630", "scarf": null, "topVsHeroDE": null} no free classic shirt passes the palette rules
+MOM c MISSING no free item passes the rules for: shirt {"top": null, "pants": "#706655", "hair": "#25160e", "scarf": null, "topVsHeroDE": null} no free classic shirt passes the palette rules
+DAD a MISSING no free item passes the rules for: shirt {"top": null, "pants": "#534d46", "hair": "#030303", "scarf": null, "topVsHeroDE": null} no free classic shirt passes the palette rules
+DAD b MISSING no free item passes the rules for: shirt {"top": null, "pants": "#525a64", "hair": "#433939", "scarf": null, "topVsHeroDE": null} no free classic shirt passes the palette rules
+DAD c MISSING no free item passes the rules for: shirt {"top": null, "pants": "#706655", "hair": null, "scarf": null, "topVsHeroDE": null} no free classic shirt passes the palette rules
+GOLDKID a ok {"top": "#ead988", "pants": "#c1d1e7", "hair": "#ae9b2d", "scarf": "GOLD", "topVsHeroDE": 16.2} 
+GOLDKID b MISSING no free item passes the rules for: shirt {"top": null, "pants": "#a78a5d", "hair": "#0f0e18", "scarf": "GOLD", "topVsHeroDE": null} no free classic shirt passes the palette rules
+GOLDKID c MISSING no free item passes the rules for: shirt {"top": null, "pants": "#7b858f", "hair": "#0f0e18", "scarf": "GOLD", "topVsHeroDE": null} no free classic shirt passes the palette rules
+NEW13 a MISSING no free item passes the rules for: shirt {"top": null, "pants": "#476684", "hair": "#4c352d", "scarf": null, "topVsHeroDE": null} no free classic shirt passes the palette rules
+NEW13 b MISSING no free item passes the rules for: shirt {"top": null, "pants": "#5b443d", "hair": "#191919", "scarf": null, "topVsHeroDE": null} no free classic shirt passes the palette rules
+NEW13 c MISSING no free item passes the rules for: shirt {"top": null, "pants": "#696969", "hair": "#ac8d6e", "scarf": null, "topVsHeroDE": null} no free classic shirt passes the palette rules
+distinct {"minTopDE": {"a": "CRESTc", "b": "GOLDKIDa", "topDE": 15.3, "sameHair": false}, "need": "top \u0394E2000 >= 10 between any two looks of different roles, no shared hair item", "sameHair": [], "pass": true}
+    weapons: [] | acc: ["s108353437405585_1 Accessory (Cube) @head","s108353437405585_2 Coat @torso"] | loose: ["RightUpperLeg(MeshPart,1,near leftLeg,len 0.7)"]
+store #7 136788598632839 OK NPC Quest Giver 1 Villager Talking NPCs Animation body r6 acc 1 weapons 0 dropped 23 classes
+    weapons: [] | acc: ["s136788598632839_1 Messy Black Hair @head"] | loose: []
+store #8 131340947332707 NO Animated Medieval Farmer NPC - 9 Animations body undefined acc 0 weapons 0 dropped 0 classes - not downloadable: {"id":131340947332707,"why":"store model","route":"none","keyHttp":200,"error":"[{\"code\":403,\"message\":\"User is not authorized to access Asset.\",\"customErrorCode\":1}]"}
+store #9 110512601705839 OK [✨⭐] farm kid roleplay farmer child npc body r15 acc 2 weapons 0 dropped 2 classes
+    weapons: [] | acc: ["s110512601705839_1 WesternWheat @head","s110512601705839_2 Straw Hat @head"] | loose: ["RightUpperLeg(MeshPart,1,near leftLeg,len 1.217)"]
+store #10 94395909110051 OK 🎮 Farmer! Gear NPC Furniture body r6 acc 3 weapons 0 dropped 10 classes
+    weapons: [] | acc: ["s94395909110051_1 Mellow Cowboy @head MISSING","s94395909110051_2 Swashbucklin Beard @head MISSING","s94395909110051_3 Wheat @head MISSING"] | loose: []
+store #11 125503080234918 OK Farm kid roleplay farmer child npc body r15 acc 3 weapons 0 dropped 11 classes
+    weapons: [] | acc: ["s125503080234918_1 Straw Hat @head","s125503080234918_2 WesternWheat @head","s125503080234918_5 Part.2c385cc4 @torso"] | loose: ["Part.93329c10(Part,1,near torso,len , no visible part)","RightUpperLeg(MeshPart,1,near leftLeg,len 1.217)"]
+store #12 15244528687 OK dancing NPC girl body r15 acc 5 weapons 0 dropped 3 classes
+    weapons: [] | acc: ["s15244528687_1 BlackShirtCollar3.0 @torso","s15244528687_2 LooseSideBuns @head","s15244528687_3 Manga6 @head","s15244528687_4 White Heart Hairclips @head","s15244528687_5 heartearmmuffs @head"] | loose: ["RightUpperLeg(MeshPart,1,near leftLeg,len 1.531)"]
+store #13 6423577901 OK Girl NPC 2 body r15 acc 1 weapons 1 dropped 0 classes
+    weapons: ["s6423577901_2 dagger RightUpperLeg (worn part)"] | acc: ["s6423577901_1 SidePonytail @head"] | loose: []
+store #14 14675675318 OK Become A Girl Simulator NPC body r6 acc 1 weapons 0 dropped 7 classes
+    weapons: [] | acc: ["s14675675318_1 Flowy Natural Wavy Anime Messy Hair @head"] | loose: []
+store #15 129593427015407 OK 😻 Neko Cat Furry Girl NPC AI Character Roleplay body r6 acc 10 weapons 0 dropped 0 classes
+    weapons: [] | acc: ["s129593427015407_1 Hair @head","s129593427015407_2 Long Hair w/ thin bangs @head","s129593427015407_3 Curtain @head","s129593427015407_4 MeshPartAccessory @head","s129593427015407_5 GreyCatTail @torso","s129593427015407_6 Meshes/猫耳发型黑Accessory @head","s129593427015407_7 Cute Curly BangsAccessory @head","s129593427015407_8 face @head","s129593427015407_9 006_m5Accessory @head","s129593427015407_10 TurtleNeck @torso"] | loose: []
+store #16 8188608019 OK Normal Boy NPC body r6 acc 3 weapons 0 dropped 0 classes
+    weapons: [] | acc: ["s8188608019_1 BrownLongPartedHair @head","s8188608019_2 Hat @head","s8188608019_3 WhiteHoodie @torso"] | loose: []
+store #17 4904844800 OK NPC boy body r6 acc 1 weapons 0 dropped 0 classes
+    weapons: [] | acc: ["s4904844800_1 Asset_4681589005 @head"] | loose: []
+store #18 140471849933649 OK NPC boy body r6 acc 1 weapons 0 dropped 0 classes
+    weapons: [] | acc: ["s140471849933649_1 Brown Floof Hair @head"] | loose: []
+store #19 2596210241 OK Boy NPC body r6 acc 3 weapons 0 dropped 1 classes
+    weapons: [] | acc: ["s2596210241_1 GlassesBlackFrame @head","s2596210241_2 BrownCharmerHair @head","s2596210241_3 BluetoothEarPiece @head"] | loose: []
+store #20 9897396789 OK NPC kid body r15 acc 1 weapons 0 dropped 3 classes
+    weapons: [] | acc: ["s9897396789_1 Messy Black Hair @head"] | loose: ["RightUpperLeg(MeshPart,1,near leftLeg,len 0.971)"]
+store #21 14398349863 OK funny kid npc body r6 acc 1 weapons 0 dropped 0 classes
+    weapons: [] | acc: ["s14398349863_1 Ihasabucket @head"] | loose: []
+store #22 134118408153465 OK kid roleplay npc character kid npc roleplay charac body r6 acc 1 weapons 0 dropped 5 classes
+    weapons: [] | acc: ["s134118408153465_1 Backwards K9 Cap @head"] | loose: []
+store #23 11316516669 OK Kid npc (Walking) body r6 acc 1 weapons 0 dropped 2 classes
+    weapons: [] | acc: ["s11316516669_1 Hair @head"] | loose: []
+store #24 8243272714 OK Mom's NPC body r6 acc 3 weapons 0 dropped 1 classes
+    weapons: [] | acc: ["s8243272714_1 FashionableWhiteShoulderPurse @torso","s8243272714_2 HighPigtails @head","s8243272714_3 Bucket hatAccessory @head"] | loose: []
+store #25 303274595 OK NPC Mom body r6 acc 1 weapons 0 dropped 0 classes
+    weapons: [] | acc: ["s303274595_1 LongHairHeadBand @head"] | loose: []
+store #26 115886553093503 OK GUI NPC Kit body r6 acc 1 weapons 0 dropped 8 classes
+    weapons: [] | acc: ["s115886553093503_1 Pink Hair @head"] | loose: []
+store #27 8243277366 OK Dad's NPC body r6 acc 1 weapons 0 dropped 1 classes
+    weapons: [] | acc: ["s8243277366_1 RoblohunkHair @head"] | loose: []
+store #28 123802377044235 OK Angry Dad Model Ladder NPC Family Man Character R6 body r6 acc 2 weapons 0 dropped 23 classes
+    weapons: [] | acc: ["s123802377044235_1 Hat1 @head","s123802377044235_2 VarietyShades02 @head"] | loose: []
+store #29 127197512129715 OK Angry Dad From India Kreekcraft Model NPC Munci R6 body r6 acc 2 weapons 0 dropped 23 classes
+    weapons: [] | acc: ["s127197512129715_1 Stylish Aviators @head","s127197512129715_2 Hat1 @head"] | loose: []
+store #30 116832094406423 OK Weird Strict Dad Ladder Long Legs NPC Angry Rig body r6 acc 0 weapons 0 dropped 25 classes
+    weapons: [] | acc: [] | loose: []
+store #31 79287746635594 OK Shop Keeper 2 Shopkeeper NPC Merchant Vendor Shops body r6 acc 1 weapons 0 dropped 22 classes
+    weapons: [] | acc: ["s79287746635594_1 Tilted Hat @head"] | loose: []
+store #32 123152051193151 OK Shop Guy with Animation Shopkeeper Dummy R6 NPC body r6 acc 1 weapons 0 dropped 27 classes
+    weapons: [] | acc: ["s123152051193151_1 Handle @head"] | loose: []
+store #33 90864049473483 NO ✨ shopkeeper npc merchant vendor roleplay rp body null acc 0 weapons 0 dropped 10 classes - no torso part
+store #34 2667556497 OK RICH NPC body r6 acc 2 weapons 0 dropped 7 classes
+    weapons: [] | acc: ["s2667556497_1 GoldenSparkleWings @head","s2667556497_2 TopHatOfBlingBling @head"] | loose: []
+store #35 8559959424 OK Rich NPC. body r6 acc 10 weapons 1 dropped 6 classes
+    weapons: ["s8559959424_11 sword SwordofStarlight (stored tool)"] | acc: ["s8559959424_1 GoldenDominus @head","s8559959424_2 SpaceArmor @head","s8559959424_3 HeroicWings @head","s8559959424_4 GoldthornAntlers @head","s8559959424_5 Golden Bowtie @head","s8559959424_6 LightningTie @torso","s8559959424_7 GoldBlingR @torso","s8559959424_8 GoldenDominus @head","s8559959424_9 OrangeCWHeadphones @head","s8559959424_10 DominoCrown @head"] | loose: []
+store #36 4517298407 OK RICH NPC PACK body r15 acc 4 weapons 0 dropped 0 classes
+    weapons: [] | acc: ["s4517298407_1 BrownPlatOmbreAccessory @head","s4517298407_2 BlackAestheticalGlasses @head","s4517298407_3 White Luxury Backpack @torso","s4517298407_4 PearlNecklace @torso"] | loose: ["RightUpperLeg(MeshPart,1,near leftLeg,len 1.217)"]
+items 83 / 83 ok; routes {"key":221,"none":5}

@@ -1,0 +1,35 @@
+{
+ "mesh": "82015663039922",
+ "item": "86414820275391",
+ "name": "Accessory_(0Accessory)",
+ "source": "cache assets/roblox/cache/82015663039922.bin",
+ "http": null,
+ "bytes": 192965,
+ "kind": "mesh",
+ "hex": "76 65 72 73 69 6f 6e 20 37 2e 30 30 0a 43 4f 52 45 4d 45 53 48 02 00 00 00 89 f1 02 00 85 f1 02 00 44 52 41 43 4f 02 02 01 00 00 00 90 1f e3 31 01 00 00 01 00 02 00 01 00 00 00 03 00 04 00 05",
+ "latin1": "version 7.00.COREMESH............DRACO.........1................",
+ "versionLine": "version 7.00",
+ "major": 7,
+ "chunks": [
+  {
+   "type": "COREMESH",
+   "ver": 2,
+   "size": 192905,
+   "dracoLen": 192901,
+   "dracoMagic": "DRACO"
+  },
+  {
+   "type": "LODS",
+   "ver": 1,
+   "size": 15
+  }
+ ],
+ "parse": {
+  "ok": false,
+  "error": "blockrig: mesh v7 is Draco-compressed; pass options.decodeDraco",
+  "stack": [
+   "at readChunked (file:///home/runner/work/blox_story/blox_story/third_party/blockrig/mesh.js:179:41)",
+   "at parseMesh (file:///home/runner/work/blox_story/blox_story/third_party/blockrig/mesh.js:36:42)"
+  ]
+ }
+}

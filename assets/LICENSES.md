@@ -174,3 +174,46 @@ MPFB 2.0.18 (code GPL-3.0, not shipped; its data = CC0 1.0, LICENSE.ASSETS.md); 
 | target faceC | `l-cheek-volume-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
 | target faceC | `chin-width-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
 | target faceC | `mouth-scale-horiz-incr.target.gz` | CC0 1.0 (MPFB 2.0.18 LICENSE.ASSETS.md) | yes |
+
+## THE LAST FLOOR cast look-dev (free Roblox avatar items, CAST session)
+Free catalog avatar items and free Creator Store character models (their classic clothing templates and head accessories), fetched by the farm key route into the
+cache only (D6, never committed), used under the Roblox Terms of Use, unmodified. Ids, names and creators as the store lists them; only the looks on review/last-floor/cast-sheet-2.png.
+
+| id | name | kind | creator | source | price |
+|---|---|---|---|---|---|
+| 116538314513981 | Accessory (Snowman Top Hat) | hat | Aiden X Tango UGC | catalog | free |
+| 116555712897095 | Pants | pants | MeneerMaan | store model 108353437405585 | free |
+| 120318231228497 | Accessory (Black Straight Long Hair) | hair | Aiden Bogo UGC | catalog | free |
+| 123908300078893 | Accessory (Meshes/longsideparthair) | hair | kitique | catalog | free |
+| 1436704340 | Shirt | shirt | hakobmher | store model 2667556497 | free |
+| 150284648 | Shirt | shirt | sstreamer | store model 8559959424 | free |
+| 1812914040 | Shirt | shirt | poolkool12370 | store model 4904844800 | free |
+| 218739358 | Pants | pants | led25bridge | store model 134118408153465 | free |
+| 220200984 | Pants | pants | Content Deleted - 158552482 | store model 127197512129715 | free |
+| 3759251226 | Pants | pants | pugaku | store model 4517298407 | free |
+| 376526888 | LongStraightHair | hair | Roblox | catalog | free |
+| 376527350 | SidePonytail | hair | Roblox | catalog | free |
+| 3814474927 | Hair | hair | Roblox | catalog | free |
+| 3814476174 | ColorfulBraids | hair | Roblox | catalog | free |
+| 382537569 | Black Jeans | pants | Roblox | catalog | free |
+| 398633812 | Black Jeans with White Shoes | pants | Roblox | catalog | free |
+| 398634487 | Beautiful You Jeans | pants | Roblox | catalog | free |
+| 5060312558 | Pants | pants | REX03 | store model 6423577901 | free |
+| 5173806533 | Pants | pants | MikeyBlueBlox | store model 8188608019 | free |
+| 5230807754 | Pants | pants | RAMAS_RMZ | store model 8243272714 | free |
+| 6043619144 | Clothing | pants | RAMAS_RMZ | store model 8243277366 | free |
+| 608305444 | Pants | pants | repoosted | store model 2128423326 | free |
+| 6444261314 | Pants | pants | Content Deleted - 158552482 | store model 123802377044235 | free |
+| 68092203 | Pants | pants | KakashiHatake34123 | store model 303274595 | free |
+| 6945222179 | Clothing | pants | Lizzy_Lessah11escola | store model 11316516669 | free |
+| 7193386173 | Hair-Male-004-Blonde | hair | Roblox | catalog | free |
+| 79080950315874 | Accessory (Long Wavy Hair w/ clip (Dirty Blonde)) | hair | hdhfgndng | catalog | free |
+| 89989552717330 | Accessory (Galaxy AI Cap Accessory) | hat | VoldexUGC | catalog | free |
+| 9451261870 | Clothing | shirt | Frosw5825 | store model 123152051193151 | free |
+| s110512601705839_2 | Straw Hat | hat | 1vdgm | store model 110512601705839 | free |
+| s129593427015407_2 | Long Hair w/ thin bangs | hair | Manestronomer | store model 129593427015407 | free |
+| s303274595_1 | LongHairHeadBand | hair | KakashiHatake34123 | store model 303274595 | free |
+| s6423577901_1 | SidePonytail | hair | REX03 | store model 6423577901 | free |
+| s8188608019_1 | BrownLongPartedHair | hair | MikeyBlueBlox | store model 8188608019 | free |
+| s8243272714_2 | HighPigtails | hair | RAMAS_RMZ | store model 8243272714 | free |
+| s8243277366_1 | RoblohunkHair | hair | RAMAS_RMZ | store model 8243277366 | free |
