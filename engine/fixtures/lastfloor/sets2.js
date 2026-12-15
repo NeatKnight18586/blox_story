@@ -36,6 +36,7 @@ export const SETS2 = {
   group: {fov: 34, fill: .5, el: 6, swings: [0, 25, -25, 50, -50]},
   ladder: {dist: 330, up: 58, aimUp: 18},     // every tier: the camera 330 studs from the axis on the set's side, 58 studs above the island floor, aimed at the axis 18 up
   edge: {minShare: .25, dropMin: .02}, stems: {min: 0},
+  tiltCam: {swing: 22, min: 16, k: .42, up: .8, aimUp: 2, lerp: .4, fov: 55},
   tilt: [{id: 'TILT_0', label: 'lean 0°', seq: stalkStill({lean: 0})}, {id: 'TILT_8', label: 'lean 8°', seq: stalkStill({lean: 8})}, {id: 'TILT_B', label: 'bend', seq: [{preset: 'bend', t0: -1e6}]}],
 };
 const D = Math.PI / 180, allPass = g => ({...g, pass: Object.values(g).every(x => x?.pass !== false)}), NAMES = {mist: 'MIST', rain: 'RAIN', white: 'WHITE', gold: 'GOLD'};
@@ -215,12 +216,16 @@ export async function installSets(c) {
   let tiltCam = null; const rest = new Map();
   for (const P of SETS2.tilt) TILES[P.id] = {title: `deck tilt: the Gold edge + Crest's palace at ${P.label} (one camera; the palace, the tub and the kid ride the deck)`, need: [...need, 'set2_gold0'],
     f: () => { common(); only('gold'); c.setPose(stalkStill({lean: 0})); const o = dress('gold', 0); const tg0 = tierOf('gold');
-      if (!tiltCam) { const ra = spots.gold.wide, ri = Math.hypot(...ra); placeKid(o, ra.map(v => v * (ri - 6) / ri)); scene.updateMatrixWorld(true);
-        const subj = [{name: 'kid', kind: 'actor', box: kidBox('gold')}, {name: 'set', kind: 'thing', box: c.arr(o.tub ? c.boxOf(o.tub).union(c.boxOf(o.crest)) : c.boxOf(o.crest ?? o.group))}];
-        const S = c.solveShot({type: 'DRONE_WIDE', subjects: ['set'], anchor: 'kid', angle: {yaw: 30, el: 24}, framing: {anchorH: .2}}, subj, {aspect: camera.aspect}); tiltCam = {...S.sample(0), c0: c.boxOf(kids.gold.root).getCenter(new T.Vector3())}; }
-      c.setPose(P.seq); fitSet(o); scene.updateMatrixWorld(true); const dc = c.boxOf(kids.gold.root).getCenter(new T.Vector3()).sub(tiltCam.c0); // the camera follows the kid (the deck slopes through a still frame) c.look({position: new T.Vector3(...tiltCam.position).add(dc).toArray(), target: new T.Vector3(...tiltCam.target).add(dc).toArray(), fov: tiltCam.fov});
+      const ra = spots.gold.wide, ri = Math.hypot(...ra); placeKid(o, ra.map(v => v * (ri - 6) / ri)); scene.updateMatrixWorld(true);
+      if (!tiltCam) {
+        // a plain camera in the deck's frame: outside the rim beyond the kid, swung toward the tub, high enough to see the roof pool (TILT in SETS2)
+        tg0.updateMatrixWorld(true); const K = tg0.worldToLocal(c.boxOf(kids.gold.root).getCenter(new T.Vector3())), P0 = tg0.worldToLocal(c.boxOf(o.tub ?? o.crest ?? o.group).getCenter(new T.Vector3())), TL = SETS2.tiltCam, M = K.clone().lerp(P0, TL.lerp);
+        const out = Math.atan2(K.z, K.x) + TL.swing * D, dist = Math.max(TL.min, TL.k * Math.hypot(K.x - P0.x, K.z - P0.z));
+        tiltCam = {fov: TL.fov, pL: new T.Vector3(K.x + Math.cos(out) * dist, Math.max(K.y, P0.y) + dist * TL.up, K.z + Math.sin(out) * dist), aL: M.clone().add(new T.Vector3(0, TL.aimUp, 0))}; }
+      c.setPose(P.seq); fitSet(o); scene.updateMatrixWorld(true); // the camera RIDES the deck (its position + aim point in the tier's frame), world-up kept: the deck slopes through the frame, the camera never ends inside the tilted rim
+      c.look({position: tg0.localToWorld(tiltCam.pL.clone()).toArray(), target: tg0.localToWorld(tiltCam.aL.clone()).toArray(), fov: tiltCam.fov});
       tg0.updateMatrixWorld(true); const tilt = +(Math.acos(Math.min(1, new T.Vector3(0, 1, 0).applyQuaternion(tg0.getWorldQuaternion(new T.Quaternion())).y)) / D).toFixed(2);
-      return {subjects: [o.group], min: .04, whole: kids.gold.root, placement: allPass({feet: feetGate(o), rides: ridesGate(o, tg0), ...(o.extra.pool ? {pool: o.extra.pool} : {})}), gates: () => ({tub: c.visibility([o.tub ?? o.group], 0), kid: c.visibility([kids.gold.root], 0)}), extra: {pose: P.label, deckTiltDeg: tilt, pool: o.extra.pool ?? null}}; }};
+      return {subjects: [o.group], min: .04, whole: kids.gold.root, placement: allPass({feet: feetGate(o), rides: ridesGate(o, tg0), ...(o.extra.pool ? {pool: o.extra.pool} : {})}), gates: () => ({tub: c.visibility([o.tub ?? o.group], 0), kid: c.visibility([kids.gold.root], 0)}), extra: {pose: P.label, deckTiltDeg: tilt, cam: camera.position.toArray().map(v => +v.toFixed(1)), pool: o.extra.pool ?? null}}; }};
   // everything rides the deck: every set piece's and the kid's transform RELATIVE to the tier group is the same as at lean 0 (a child keeps its local matrix)
   function ridesGate(o, tg) { const items = [...o.builds.map(b => b.prop), ...o.props, kids.gold.root, ...(o.poolParts ?? []), islands.gold.mesh]; let worst = 0; tg.updateMatrixWorld(true); const inv = tg.matrixWorld.clone().invert();
     for (const it of items) { it.updateMatrixWorld(true); const L = inv.clone().multiply(it.matrixWorld).elements; if (!rest.has(it)) rest.set(it, L.slice()); const R0 = rest.get(it); for (let i = 0; i < 16; i++) worst = Math.max(worst, Math.abs(L[i] - R0[i])); }
