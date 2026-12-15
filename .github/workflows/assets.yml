@@ -919,6 +919,22 @@ jobs:
           git init -q "$TSE" && git -C "$TSE" fetch -q --depth 1 https://github.com/CocajolaOffical/town-story-engine "$SHA" && git -C "$TSE" checkout -q FETCH_HEAD
           node scripts/v2/roblox-fetch.js --tse "$TSE" --verify --facepack --report renders/lfcastprep/roblox.json | tail -3
           node scripts/v2/roblox-fetch.js --tse "$TSE" --cast --report renders/lfcastprep/hero.json | tail -3
+          if [[ "${{ needs.lfcastreq.outputs.line }}" == *lfcast3* ]]; then
+            # CAST 3 (owner 2026-12-15): clothes = our wardrobe kit (in-repo); hair + hats PINNED by id (data/roblox.json lastfloorCast3): no search, no picker; cast/lastfloor.json is hand-written
+            node scripts/v2/roblox-fetch.js --tse "$TSE" --pinned lastfloorCast3 --store --report renders/lfcastprep/pinned.json 2>&1 | tail -40 | tee renders/lfcastprep/pinned.txt
+            node scripts/v2/noscripts.js --out renders/lfcastprep/noscripts.json | tee renders/lfcastprep/noscripts.txt
+            python3 - <<'PYEOF' | tee renders/lfcastprep/pinned-check.txt
+          import json, os
+          c = json.load(open('cast/lastfloor.json')); miss = []
+          for role, R in c['roles'].items():
+              for v, e in R['variants'].items():
+                  for k in ('hair', 'hat'):
+                      x = e.get(k); f = 'assets/roblox/items/%s.json' % x['id'] if x else None
+                      if x and not (os.path.exists(f) and json.load(open(f)).get('ok')): miss.append('%s %s %s %s' % (role, v, k, x['id']))
+          print('pinned cache check:', 'PASS (every listed hair / hat digested)' if not miss else 'MISSING ' + ', '.join(miss))
+          PYEOF
+            ls assets/roblox | head; du -sh assets/roblox; exit 0
+          fi
           node scripts/v2/roblox-fetch.js --tse "$TSE" --catalog lastfloorCast --report renders/lfcastprep/catalog.json 2>&1 | tail -40 | tee renders/lfcastprep/catalog.txt
           # CAST 2 mesh diagnosis (owner 2026-12-11, builds nothing): ONE accessory the catalog reported "mesh <id> missing" (a neck scarf first) -> header bytes + where parseMesh rejects it
           python3 - > renders/lfcastprep/mesh-diag.args <<'PYEOF' || true
@@ -977,6 +993,7 @@ jobs:
           npm ci; cp art-cp/cast/lastfloor.json cast/lastfloor.json
           npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
           mkdir -p renders/lfcast; node scripts/v2/lf-cast.js --out renders/lfcast --json renders/lfcast/raw-cast.json 2>&1 | tee renders/lfcast/log-cast.txt
+          node scripts/v2/wardrobe-swatch.js --out renders/lfcast --cast cast/lastfloor.json || true   # CAST 3: the wardrobe swatch strip (each garment flat on the template)
       - uses: actions/cache/restore@v4
         if: matrix.name == 'hook'
         with: {path: renders/cache/assets, key: 'cc0-${{ hashFiles(''assets/realism.json'') }}'}
@@ -1020,13 +1037,21 @@ jobs:
           cat art-c/log-*.txt > review/last-floor/cast2-render-log.txt 2>/dev/null || true
           python3 scripts/v2/lf-hook-previs-join.py --dir art-c --raw art-c/raw-hook.json --log art-c/log-hook.txt --out renders/lfhookreg --name cast2 --run ${{ github.run_id }} --only R1a,R2b,R3b --matches R1a=review/last-floor/hookprevis4-tiles/R1a.png,R2b=review/last-floor/hookprevis4-tiles/R2b.png,R3b=review/last-floor/hookprevis4-tiles/R3b.png --matchMax 0 | tail -20 | tee review/last-floor/cast2-hook-regression.txt || true
           cp renders/lfhookreg/hook-previs-cast2.json review/last-floor/cast2-hook-regression.json 2>/dev/null || true
-          python3 scripts/v2/lf-cast-join.py --dir art-c --raw art-c/raw-cast.json --cast cast/lastfloor.json --hook renders/lfhookreg/hook-previs-cast2.json --noscripts art-cp/renders/lfcastprep/noscripts.json --out review/last-floor --sheet cast-sheet-2.png --stem cast2 --run ${{ github.run_id }}
+          if [[ "${{ needs.lfcastreq.outputs.line }}" == *lfcast3* ]]; then
+            cp renders/lfhookreg/hook-previs-cast2.json review/last-floor/cast3-hook-regression.json 2>/dev/null || true; cp review/last-floor/cast2-hook-regression.txt review/last-floor/cast3-hook-regression.txt 2>/dev/null || true
+            cp review/last-floor/cast2-prep-log.txt review/last-floor/cast3-prep-log.txt 2>/dev/null || true; cp review/last-floor/cast2-render-log.txt review/last-floor/cast3-render-log.txt 2>/dev/null || true
+            git checkout -- review/last-floor/cast2-hook-regression.txt review/last-floor/cast2-hook-regression.json review/last-floor/cast2-prep-log.txt review/last-floor/cast2-render-log.txt review/last-floor/cast2-catalog-items.json review/last-floor/cast2-store-models.json review/last-floor/mesh-diag.json review/last-floor/mesh-diag.txt review/last-floor/cast-candidates.json assets/LICENSES.md 2>/dev/null || true
+            python3 scripts/v2/lf-cast-join.py --dir art-c --raw art-c/raw-cast.json --cast cast/lastfloor.json --hook renders/lfhookreg/hook-previs-cast2.json --noscripts art-cp/renders/lfcastprep/noscripts.json --out review/last-floor --sheet cast-sheet-3.png --stem cast3 --run ${{ github.run_id }}
+          else
+            python3 scripts/v2/lf-cast-join.py --dir art-c --raw art-c/raw-cast.json --cast cast/lastfloor.json --hook renders/lfhookreg/hook-previs-cast2.json --noscripts art-cp/renders/lfcastprep/noscripts.json --out review/last-floor --sheet cast-sheet-2.png --stem cast2 --run ${{ github.run_id }}
+          fi
       - name: CAST 2 commit (always) - sheet, json, txt, picks, LICENSES, tiles, logs, mesh diagnosis, even on failure
         if: always()
         run: |
           git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
-          cp art-c/*_pair.png art-c/*_face.png art-c/HERO_*.png art-c/SCARF_*.png review/last-floor/cast2-tiles/ 2>/dev/null || true
-          for k in R1a R2b R3b; do cp art-c/$k.png review/last-floor/cast2-tiles/hook-$k.png 2>/dev/null || true; done
+          TD=cast2-tiles; MSG="CAST 2"; if [[ "${{ needs.lfcastreq.outputs.line }}" == *lfcast3* ]]; then TD=cast3-tiles; MSG="CAST 3"; fi; mkdir -p review/last-floor/$TD
+          cp art-c/*_pair.png art-c/*_face.png art-c/HERO_*.png art-c/SCARF_*.png art-c/WARDROBE_*.png review/last-floor/$TD/ 2>/dev/null || true
+          for k in R1a R2b R3b; do cp art-c/$k.png review/last-floor/$TD/hook-$k.png 2>/dev/null || true; done
           git add review/last-floor cast/lastfloor.json assets/LICENSES.md 2>/dev/null || git add review/last-floor
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
-          git diff --cached --quiet || { git commit -m "CAST 2 look-dev: farm sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 10)); done; }
+          git diff --cached --quiet || { git commit -m "$MSG look-dev: farm sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 10)); done; }

@@ -217,3 +217,24 @@ cache only (D6, never committed), used under the Roblox Terms of Use, unmodified
 | s8188608019_1 | BrownLongPartedHair | hair | MikeyBlueBlox | store model 8188608019 | free |
 | s8243272714_2 | HighPigtails | hair | RAMAS_RMZ | store model 8243272714 | free |
 | s8243277366_1 | RoblohunkHair | hair | RAMAS_RMZ | store model 8243277366 | free |
+
+## THE LAST FLOOR CAST 3 (pinned hair + hats; clothes = our wardrobe kit)
+Hair and hats the CAST 3 looks name (cast/lastfloor.json), pinned by id in data/roblox.json `lastfloorCast3` and fetched by the farm key route into the cache only (D6, never committed); free items, used under the Roblox Terms of Use, unmodified. Store accessories (s<model>_<k>) come from the free Creator Store models listed (scripts stripped). The clothes are drawn in-repo (parts/wardrobe.js): no Roblox clothing.
+
+| id | name | kind | creator | used by |
+|---|---|---|---|---|
+| 376526888 | LongStraightHair | hair | Roblox | CREST |
+| 116538314513981 | Accessory (Snowman Top Hat) | hat | Aiden X Tango UGC | CREST |
+| 120318231228497 | Accessory (Black Straight Long Hair) | hair | Aiden Bogo UGC | MOM |
+| 75431530846477 | Accessory (Black Messy Bun Hair) | hair | Aiden Bogo UGC | MOM |
+| 376548738 | BrownCharmerHair | hair | Roblox | DAD |
+| 16154545741 | Accessory (Catalog Avatar Creator: Stetson) | hat | Catalog Avatar Creator | DAD |
+| 121814793694589 | Accessory (🍀Cute Two-side French Braids (Brown)) | hair | LILY & LIFFY | GOLDKID |
+| 140079565904054 | Accessory (Black Wavy Pigtails) | hair | Aiden Bogo UGC | GOLDKID |
+| 376527350 | SidePonytail | hair | Roblox | GOLDKID |
+| 124952074212942 | Accessory (bobb) | hair | sleepier | NEW13 |
+| 79080950315874 | Accessory (Long Wavy Hair w/ clip (Dirty Blonde)) | hair | hdhfgndng | NEW13 |
+| store model 8188608019 | store model 8188608019 | hair (head accessory) | MikeyBlueBlox | MOM |
+| store model 7732869964 | store model 7732869964 | hair (head accessory) | MontrousAdi | DAD |
+| store model 110512601705839 | store model 110512601705839 | hat (head accessory) | 1vdgm | DAD |
+| store model 8243272714 | store model 8243272714 | hair (head accessory) | RAMAS_RMZ | NEW13 |

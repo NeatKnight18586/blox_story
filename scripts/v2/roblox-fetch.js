@@ -384,6 +384,15 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     for (const lid of [].concat(M.faces.map[H.face] ?? [])) { const have = ['png', 'jpg'].some(e => existsSync(join(CACHE, 'tex', `${lid}.${e}`))); const t = have ? true : !!(await texture(lid, 'hero face layer')); rows.push({id: lid, role: 'face layer (' + H.face + ')', ok: t, why: t ? null : 'face layer not downloadable'}); }
     const miss = rows.filter(r => !r.ok); report.assetLoaded = {pass: !miss.length, rows, missing: miss.map(r => `${r.role} ${r.id}`)};
     console.log((miss.length ? 'FAIL' : 'PASS') + ' asset_loaded hero', miss.length ? 'missing: ' + report.assetLoaded.missing.join(', ') : rows.length + ' parts'); }
+  // THE LAST FLOOR CAST 3 (opt-in, `--pinned <section>`): exactly the catalog hair / hats the cast names (section.items, digested like the catalog route) + the Creator Store
+  // models whose head accessories it names (section.storeModels → they REPLACE store.models for this run only; import them with `--store` in the same call). No search.
+  if (flag('--pinned')) { const key = arg('--pinned'), P = M[key] ?? {}, rows = [];
+    for (const it of P.items ?? []) { let d = existsSync(join(CACHE, 'items', `${it.id}.json`)) ? JSON.parse(readFileSync(join(CACHE, 'items', `${it.id}.json`), 'utf8')) : null;
+      if (!d?.ok) { await sleep(350); d = await digest(it.id, {...it, kind: it.cat}); if (d.ok) writeFileSync(join(CACHE, 'items', `${it.id}.json`), JSON.stringify(d)); }
+      rows.push({id: it.id, name: it.name, role: it.role + ' ' + it.kind, ok: !!(d.ok && (d.mesh || d.tex)), why: d.ok ? (d.mesh || d.tex ? null : 'no mesh / texture') : d.why ?? 'not downloaded', tris: d.tris ?? null}); }
+    if (P.storeModels?.length) M.store = {...M.store, models: P.storeModels.map((m, i) => ({n: i + 1, ...m}))};
+    const miss = rows.filter(r => !r.ok); report.pinned = {key, pass: !miss.length, rows, missing: miss.map(r => `${r.role} ${r.id} (${r.why})`), storeModels: (P.storeModels ?? []).map(m => m.id)};
+    console.log((miss.length ? 'FAIL' : 'PASS') + ' pinned ' + key, rows.length + ' items', miss.length ? 'missing: ' + report.pinned.missing.join(', ') : '', '; store models', report.pinned.storeModels.join(' ')); }
   // THE LAST FLOOR cast (opt-in, `--storeDiscover <section>` with `--store`): FREE Creator Store character models found by toolbox keyword search (section.keywords, perKeyword, max),
   // each checked on its store page (price 0 / not for sale = free; IsPublicDomain reported), owner excludes skipped → they REPLACE store.models for this run only (the manifest's sea list is not touched)
   if (flag('--storeDiscover')) { const key = arg('--storeDiscover'), D = M[key] ?? {}, seen = new Set((D.exclude ?? []).map(e => +(e.id ?? e))), models = [], tries = [], rejected = [];

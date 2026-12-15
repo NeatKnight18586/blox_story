@@ -1393,5 +1393,124 @@
    "builderman"
   ],
   "exclude": []
+ },
+ "lastfloorCast3": {
+  "_doc": "THE LAST FLOOR CAST 3 (owner 2026-12-15): the hair + hats the cast file names, PINNED by id (no keyword search): catalog items digested by roblox-fetch.js --pinned lastfloorCast3 (the catalog route's digest, cache only, D6) + the free Creator Store models whose head accessories the cast names (s<model>_<k> keys), imported by --store (scripts stripped, gate no_scripts_imported). A missing / unreadable id is listed by id (asset_loaded), never replaced. Clothes are our wardrobe kit (parts/wardrobe.js): no Roblox clothing ids.",
+  "items": [
+   {
+    "id": 376526888,
+    "name": "LongStraightHair",
+    "kind": "hair",
+    "cat": "hair-accessory",
+    "creator": "Roblox",
+    "role": "CREST"
+   },
+   {
+    "id": 116538314513981,
+    "name": "Accessory (Snowman Top Hat)",
+    "kind": "hat",
+    "cat": "hat",
+    "creator": "Aiden X Tango UGC",
+    "role": "CREST"
+   },
+   {
+    "id": 120318231228497,
+    "name": "Accessory (Black Straight Long Hair)",
+    "kind": "hair",
+    "cat": "hair-accessory",
+    "creator": "Aiden Bogo UGC",
+    "role": "MOM"
+   },
+   {
+    "id": 75431530846477,
+    "name": "Accessory (Black Messy Bun Hair)",
+    "kind": "hair",
+    "cat": "hair-accessory",
+    "creator": "Aiden Bogo UGC",
+    "role": "MOM"
+   },
+   {
+    "id": 376548738,
+    "name": "BrownCharmerHair",
+    "kind": "hair",
+    "cat": "hair-accessory",
+    "creator": "Roblox",
+    "role": "DAD"
+   },
+   {
+    "id": 16154545741,
+    "name": "Accessory (Catalog Avatar Creator: Stetson)",
+    "kind": "hat",
+    "cat": "hat",
+    "creator": "Catalog Avatar Creator",
+    "role": "DAD"
+   },
+   {
+    "id": 121814793694589,
+    "name": "Accessory (🍀Cute Two-side French Braids (Brown))",
+    "kind": "hair",
+    "cat": "hair-accessory",
+    "creator": "LILY & LIFFY",
+    "role": "GOLDKID"
+   },
+   {
+    "id": 140079565904054,
+    "name": "Accessory (Black Wavy Pigtails)",
+    "kind": "hair",
+    "cat": "hair-accessory",
+    "creator": "Aiden Bogo UGC",
+    "role": "GOLDKID"
+   },
+   {
+    "id": 376527350,
+    "name": "SidePonytail",
+    "kind": "hair",
+    "cat": "hair-accessory",
+    "creator": "Roblox",
+    "role": "GOLDKID"
+   },
+   {
+    "id": 124952074212942,
+    "name": "Accessory (bobb)",
+    "kind": "hair",
+    "cat": "hair-accessory",
+    "creator": "sleepier",
+    "role": "NEW13"
+   },
+   {
+    "id": 79080950315874,
+    "name": "Accessory (Long Wavy Hair w/ clip (Dirty Blonde))",
+    "kind": "hair",
+    "cat": "hair-accessory",
+    "creator": "hdhfgndng",
+    "role": "NEW13"
+   }
+  ],
+  "storeModels": [
+   {
+    "id": 8188608019,
+    "name": "store model 8188608019",
+    "role": "mom hair",
+    "creator": "MikeyBlueBlox"
+   },
+   {
+    "id": 7732869964,
+    "name": "store model 7732869964",
+    "role": "dad hair",
+    "creator": "MontrousAdi"
+   },
+   {
+    "id": 110512601705839,
+    "name": "store model 110512601705839",
+    "role": "dad hat",
+    "creator": "1vdgm"
+   },
+   {
+    "id": 8243272714,
+    "name": "store model 8243272714",
+    "role": "new13 hair",
+    "creator": "RAMAS_RMZ"
+   }
+  ]
  }
 }
