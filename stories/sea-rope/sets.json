@@ -183,7 +183,8 @@
      "light": "dusk",
      "ref": "D",
      "dress": "dense",
-     "lanternsV2": true
+     "lanternsV2": true,
+     "worldFix": true
     },
     {
      "id": "DS-E",
@@ -227,7 +228,8 @@
      "kraken": {
       "tau": 1.2
      },
-     "lanternsV2": true
+     "lanternsV2": true,
+     "worldFix": true
     },
     {
      "id": "DS-A2",
@@ -305,7 +307,8 @@
      "ref": "D",
      "alt": true,
      "dress": "dense",
-     "lanternsV2": true
+     "lanternsV2": true,
+     "worldFix": true
     },
     {
      "id": "DS-E2",

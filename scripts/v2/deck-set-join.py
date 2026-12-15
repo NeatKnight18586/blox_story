@@ -58,7 +58,7 @@ for fr in SET['frames']:
             n = e.get('num') or {}
             lines.append('%s%s h %s w2w %s face %s fl %s' % (aid[:5], '' if e.get('inFrame') else '(out)', pc(e.get('height')), pc(n.get('headToWaist')), pc(e.get('face')), '-' if e.get('faceLuma') is None else '%.2f' % e['faceLuma']))
         lines.append('clear %s studs  eye line %s' % (m.get('clear'), pc(next((e['num']['eyeY'] for e in each.values() if e.get('num')), None))))
-    V[k] = {'n': fr['n'], 'setup': fr.get('setup') or 'KIT', 'yaw': fr.get('yaw'), 'light': fr['light'], 'luma': None if luma is None else round(luma, 3), 'pass': not fails, 'fails': fails, 'dressed': r.get('dressed'), 'built': r.get('built'), 'numbers': nums, 'measured': m, 'kit': r.get('shot') if fr.get('stage') else None}
+    V[k] = {'n': fr['n'], 'setup': fr.get('setup') or 'KIT', 'yaw': fr.get('yaw'), 'light': fr['light'], 'luma': None if luma is None else round(luma, 3), 'pass': not fails, 'fails': fails, 'inputs': r.get('inputs'), 'dressed': r.get('dressed'), 'built': r.get('built'), 'numbers': nums, 'measured': m, 'kit': r.get('shot') if fr.get('stage') else None}
 unmet = (setrep or {}).get('unmet') or []; hard = (setrep or {}).get('fails') or []
 OK = all(((R.get(f['id']) or {}).get('rendered')) for f in SET['frames'])
 json.dump({'set': setrep, 'spiral': spi, 'frames': V, 'unmet': unmet, 'cast': cast, 'rig': rig, 'errors': errs[:10], 'ok': OK}, open(os.path.join(A.out, 'deckset.json'), 'w'), indent=1)
