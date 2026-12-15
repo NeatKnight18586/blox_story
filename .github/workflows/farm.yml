@@ -1094,7 +1094,7 @@ jobs:
           rm -f renders/anj/ships-real*.png
           echo "frames joined: $(ls renders/anj/V-*.png 2>/dev/null | wc -l) video + $(ls renders/anj/S-*.png 2>/dev/null | wc -l) sheet + $(ls renders/anj/SEAM-*.png 2>/dev/null | wc -l) seam" | tee review/sea-rope/anim.txt
           python3 scripts/v2/anim-join.py --dir renders/anj --out review/sea-rope | tee -a review/sea-rope/anim.txt || rc=1
-          cp art-cp/renders/castprep/animfetch.json review/anim/fetch.json 2>/dev/null || true
+          cp art-cp/renders/castprep/animfetch.json review/sea-rope/anim-fetch.json 2>/dev/null || true
           node --test tests/v2/animlib.test.js 2>&1 | tail -8 | tee -a review/sea-rope/anim.txt || rc=1
           { npm test > renders/npmtest.txt 2>&1 && echo "PASS npm test"; } | tee -a review/sea-rope/anim.txt || { echo "FAIL npm test"; tail -20 renders/npmtest.txt; rc=1; } | tee -a review/sea-rope/anim.txt
           node tests/roblox-tracked.js | tee -a review/sea-rope/anim.txt || rc=1
@@ -1102,7 +1102,7 @@ jobs:
           exit $rc
       - name: Stage the results (artifact root = the repo root)
         if: always()
-        run: mkdir -p out && cp --parents review/sea-rope/anim-sheet.png review/sea-rope/anim-seams.png review/sea-rope/anim.mp4 review/sea-rope/anim.json review/sea-rope/anim.txt review/sea-rope/.inputs-anim review/anim/fetch.json out/ 2>/dev/null || true; ls -R out | head -14
+        run: mkdir -p out && cp --parents review/sea-rope/anim-sheet.png review/sea-rope/anim-seams.png review/sea-rope/anim.mp4 review/sea-rope/anim.json review/sea-rope/anim.txt review/sea-rope/.inputs-anim review/sea-rope/anim-fetch.json out/ 2>/dev/null || true; ls -R out | head -14
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: anim-out, path: out, retention-days: 3}

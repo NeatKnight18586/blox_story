@@ -47,7 +47,13 @@ for (const [id, name] of want) {
   writeFileSync(f, JSON.stringify(a)); rows.push({...row, ok: true, cached: false, ...summ(a)}); console.log(`anim ${id} ${name}: OK`, JSON.stringify(summ(a)));
 }
 function summ(a) { const styles = new Set(Object.values(a.ease ?? {}).flatMap(r => r.filter(Boolean).map(x => x.join('/')))); return {length: a.length, loop: a.loop, keyframes: a.times.length, joints: Object.keys(a.tracks), easing: [...styles].slice(0, 8)}; }
+// the clips we actually play come from the Town Story Engine set (assets/roblox/anims/r6.json) first; compare each with the official KeyframeSequence by id (length, keys, loop, joints)
+const tseF = join(CACHE, 'anims', 'r6.json'), tse = existsSync(tseF) ? JSON.parse(readFileSync(tseF, 'utf8')) : null;
+if (tse) for (const [n, e] of Object.entries(A6.play ?? {})) { if (n.startsWith('_') || !e?.id || !e?.tse) continue; const r = rows.find(x => x.id === e.id), c = tse[e.tse], f = join(CACHE, 'anims', `${e.id}.json`);
+  if (!r || !r.ok || !c || !existsSync(f)) { if (r) r.vsTse = c ? 'no official digest' : 'no TSE clip ' + e.tse; continue; } const o = JSON.parse(readFileSync(f, 'utf8'));
+  r.vsTse = {tse: e.tse, lengthTse: +(c.length ?? c.times?.at(-1) ?? 0).toFixed(3), lengthId: +o.length.toFixed(3), keysTse: c.times?.length, keysId: o.times.length, loopTse: !!c.loop, loopId: !!o.loop, sameLength: Math.abs((c.length ?? c.times?.at(-1) ?? 0) - o.length) < 1e-3}; }
 const fails = rows.filter(r => !r.ok);
+for (const r of rows) if (r.vsTse) console.log('  vs TSE', r.id, r.name, JSON.stringify(r.vsTse));
 console.log(`anim fetch: ${rows.length - fails.length}/${rows.length} ok${fails.length ? '; MISSING ' + fails.map(r => r.id + ' ' + r.name).join(', ') : ''}`);
 if (REPORT) { mkdirSync(dirname(REPORT), {recursive: true}); writeFileSync(REPORT, JSON.stringify({key: KEY ? 'present' : 'absent', paceMs: PACE, rows}, null, 1)); }
 process.exit(0);   // the report is the gate: engine/animlib.js gates every library clip by name (a TSE clip may carry it; neither source = FAIL)

@@ -1,2 +1,2 @@
 anim force
-# ANIM-1 round 4: root cause of the seams = the camera was solved from eye points of the pose left by the previous frame; every actor is reset to the seacast rest pose after enter().
+# ANIM-1 round 5: same frames (round 4 passed); commits the animation fetch report (http per id, keyframes, joints, easing, official vs TSE clip comparison) as review/sea-rope/anim-fetch.json.
