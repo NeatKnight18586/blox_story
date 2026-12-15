@@ -88,13 +88,15 @@ try {
   castRep = await p.evaluate(() => { const c = window.__episode.sea?.cast; return c ? {errors: c.errors, assetFails: c.assetFails ?? null, gaps: Object.fromEntries(Object.entries(c.report ?? {}).map(([k, r]) => [k, r.r6?.gaps ?? null]))} : null; });
   lib = await p.evaluate(PAGE);
   const expo = await exposureFor(); let ex = expo;
-  // DS-Ad trim rule (one per run): trim the base exposure by exposure only (<= +-0.5 stop) until the DS-Ad rest frame is in the luma band
+  // DETERMINISTIC exposure (the first run showed per-shard steps: the calibration loop exits on a +-0.01 luma jitter, so shards landed on different numbers): the calibrated base is snapped to a 1/6-stop grid anchored at 1.0,
+  // then the exposure of a rest frame is the grid point (within +-4 steps = +-0.67 stop of the base) whose luma is closest to 0.485 (EXPOSURE ONLY, no grade); shards that calibrate one step apart still pick the same grid point
+  const grid = k => Math.pow(2, k / 6), k0 = Math.round(Math.log2(expo) * 6), expoRep = {base: +expo.toFixed(4), k0};
   async function camFor(fr, light = 'dusk') { const c = await p.evaluate(([sid, f]) => window.__episode.sea.stage.setCams(sid, f, 540, 960), [SET.id, fr]);
     await p.evaluate(r => window.__episode.sea.stage.setRig(r), rigOf(light)); await p.evaluate(([cid, light, cam]) => { window.__episode.sea.viewOverride = {t0: 0, cam: {id: cid, light, azOff: 55, p: cam.position, t: cam.target, fov: cam.fov}}; }, [fr.id, light, c.cam]); return c; }
-  const lo = expo * Math.pow(2, -.5), hi = expo * Math.pow(2, .5); const trim = [];
-  { const fr = SET.frames.find(f => f.id === AD.id); await enter(fr); await camFor(fr);
-    for (let it = 0; it < 5; it++) { await p.evaluate(v => window.__episode.sea.stage.setExposure(v), ex); await render(); const L = lumaOf(await png()); trim.push({exposure: +ex.toFixed(3), luma: +L.toFixed(3)}); if ((L >= .42 && L <= .55) || it === 4) break; const nx = Math.min(hi, Math.max(lo, ex * Math.pow(.485 / L, .9))); if (Math.abs(nx - ex) < 1e-3) break; ex = nx; } }
-  const expoRep = {base: +expo.toFixed(4), used: +ex.toFixed(4), trim};
+  async function pickExposure(fr) { await enter(fr); await camFor(fr); let best = null; const table = [];
+    for (let k = k0 - 4; k <= k0 + 4; k++) { await p.evaluate(v => window.__episode.sea.stage.setExposure(v), grid(k)); await render(); const L = lumaOf(await png()); table.push([k, +L.toFixed(3)]); if (!best || Math.abs(L - .485) < Math.abs(best.L - .485)) best = {k, L}; }
+    return {k: best.k, e: grid(best.k), luma: +best.L.toFixed(3), table}; }
+  const padPick = await pickExposure(SET.frames.find(f => f.id === AD.id)); ex = padPick.e; expoRep.sheet = padPick;
   // needed clips: a missing Roblox clip is a hard FAIL naming its id (no stand-in)
   const need = new Set(['rbx_idle', 'rbx_walk', 'rbx_wave', 'rbx_point', 'rbx_cheer', 'pull_rope']), miss = lib.missing.filter(n => need.has(n));
   if (miss.length) throw Error('MISSING clips: ' + miss.map(n => `${n} (id ${lib.ids[n] ?? 'authored'})`).join(', '));
@@ -109,7 +111,7 @@ try {
     res[q.id] = r; console.log(q.id, r.rendered ? 'rendered' : 'NOT rendered', JSON.stringify({err: r.error, gap: r.gap, luma: r.luma, m: r.measured}).slice(0, 300)); }
   // ---- video frames: ONE fixed camera, the hero walks in / idles / waves ---------------------------------------------------------------------------------------------
   try {
-    const fr = SET.frames.find(f => f.id === VIDEO_FRAME.id); setRep = await enter(fr); const c = await camFor(fr); await p.evaluate(v => window.__episode.sea.stage.setExposure(v), ex);
+    const fr = SET.frames.find(f => f.id === VIDEO_FRAME.id); const vp = await pickExposure(fr); expoRep.video = vp; setRep = await enter(fr); const c = await camFor(fr); await p.evaluate(v => window.__episode.sea.stage.setExposure(v), vp.e);
     for (const id of ACTORS) await p.evaluate(id => window.__A.capture(id), id);
     const ws = await p.evaluate(([cp, ct]) => window.__A.walkSetup(cp, ct, {t0: .2, t1: 2.9, speed: 3.6, tWave: 4.0, tEnd: 6}), [c.cam.position, c.cam.target]);
     res.video = {frame: VIDEO_FRAME.id, numbers: c.numbers ?? null, cam: c.cam, walk: ws, frames: [], clips: {}, seam: seam};

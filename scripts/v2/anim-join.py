@@ -16,12 +16,13 @@ ap = argparse.ArgumentParser(); ap.add_argument('--dir', required=True); ap.add_
 A = ap.parse_args(); os.makedirs(A.out, exist_ok=True)
 try: F = ImageFont.load_default(size=14); FS = ImageFont.load_default(size=11)
 except TypeError: F = FS = ImageFont.load_default()
-R, errs, lib, gaprep, vids, cast = {}, [], None, None, [], None
+R, errs, lib, gaprep, vids, cast, expo = {}, [], None, None, [], None, {}
 for f in sorted(glob.glob(os.path.join(A.dir, 'anim-*.json'))):
     d = json.load(open(f)); res = d.get('res') or {}; errs += ['%s: %s' % (d.get('shard'), e) for e in d.get('errors') or []]; lib = lib or d.get('lib'); cast = cast or d.get('cast')
     for k, v in res.items():
         if k == 'video': vids.append(v)
         elif k == 'gapReport': gaprep = v
+        elif k == 'exposure': expo[d.get('shard')] = {'k0': v.get('k0'), 'sheet': (v.get('sheet') or {}).get('k'), 'video': (v.get('video') or {}).get('k'), 'videoLuma': (v.get('video') or {}).get('luma')}
         elif k.startswith('S-'): R[k] = v
 img = lambda n: Image.open(os.path.join(A.dir, n + '.png')).convert('RGB') if os.path.exists(os.path.join(A.dir, n + '.png')) else None
 fails, notes = [], []
@@ -56,6 +57,17 @@ for n in range(0, 360):
 for s in seams:
     if s['mean'] > 1 / 255 or s['over2'] > .001: fails.append('seam %d not stateless: mean %.2f/255, %.2f%% pixels > 2/255' % (s['frame'], s['mean'] * 255, s['over2'] * 100))
 if len(seams) < A.shards - 1: fails.append('seam frames: %d of %d compared' % (len(seams), A.shards - 1))
+# --- video luma: constant exposure -> no step at a shard boundary (hard) and inside the V1 band (reported) ---
+vl = []
+for n in range(360):
+    im = img('V-%04d' % n)
+    if im is None: vl.append(None); continue
+    a = np.asarray(im, dtype=np.float32) / 255; vl.append(float((.299 * a[..., 0] + .587 * a[..., 1] + .114 * a[..., 2]).mean()))
+steps = [(n, abs(vl[n] - vl[n - 1])) for n in range(1, 360) if vl[n] is not None and vl[n - 1] is not None and n % 18 == 0]
+for n, d_ in steps:
+    if d_ > .004: fails.append('video luma step %.3f at the shard boundary of frame %d (exposure not constant)' % (d_, n))
+vv = [x for x in vl if x is not None]
+if vv and not (.38 <= min(vv) and max(vv) <= .62): notes.append('video luma %.3f-%.3f (V1 band 0.38-0.62)' % (min(vv), max(vv)))
 # --- per-frame measurements (reported) ---
 warn = []
 luma = {}
@@ -93,7 +105,7 @@ for v in vids:
     walk = walk or v.get('walk'); vmeas.update(v.get('measure') or {})
 for n, m in sorted(vmeas.items(), key=lambda x: int(x[0])):
     if m and isinstance(m.get('height'), (int, float)) and m['height'] < .25 and int(n) >= 200: warn.append('video frame %s hero height %.0f%%' % (n, 100 * m['height']))
-rep = {'pass': not fails, 'fails': fails, 'warnings': warn, 'notes': notes, 'library': lib, 'jointGapMax': gmax, 'gapSweep': gaprep, 'seams': {'compared': len(seams), 'worstMean255': max([s['mean'] for s in seams] or [0]) * 255}, 'mp4': info, 'videoClips': vclips, 'walk': walk, 'luma': luma, 'sheet': {k: {kk: vv for kk, vv in v.items() if kk != 'cam'} for k, v in R.items()}, 'videoMeasure': vmeas, 'errors': errs[:20], 'frames': {'sheet': 19 - len(miss_s), 'video': 360 - len(miss_v)}}
+rep = {'pass': not fails, 'fails': fails, 'warnings': warn, 'notes': notes, 'library': lib, 'jointGapMax': gmax, 'gapSweep': gaprep, 'seams': {'compared': len(seams), 'worstMean255': max([s['mean'] for s in seams] or [0]) * 255}, 'mp4': info, 'videoClips': vclips, 'walk': walk, 'luma': luma, 'sheet': {k: {kk: vv for kk, vv in v.items() if kk != 'cam'} for k, v in R.items()}, 'videoMeasure': vmeas, 'exposure': expo, 'errors': errs[:20], 'frames': {'sheet': 19 - len(miss_s), 'video': 360 - len(miss_v)}}
 json.dump(rep, open(os.path.join(A.out, 'anim.json'), 'w'), indent=1)
 print('frames rendered: sheet %d/19, video %d/360 | joint gap max %.2e | seams %d compared | mp4 %s' % (19 - len(miss_s), 360 - len(miss_v), gmax, len(seams), info))
 for w in warn: print('WARN', w)

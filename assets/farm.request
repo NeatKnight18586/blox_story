@@ -1,2 +1,2 @@
 anim force
-# ANIM-1 review: animation library on the dressed deck set, golden DS-Ad composition: anim-sheet.png + anim.mp4 (360 frames = 18 per shard x 20 shards). castprep also fetches the Roblox Animate / emote KeyframeSequences (scripts/v2/anim-fetch.js). No cast lineup, no golden saved.
+# ANIM-1 round 2: exposure picked on a 1/6-stop grid (deterministic across shards), video exposure picked on its own rest frame; seams + luma steps gated. Frames/poses unchanged.
