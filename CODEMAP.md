@@ -12,6 +12,7 @@ engine/buildgate.js — page for scripts/v2/build-gates.js (owner 2026-11-14, ad
 engine/camera.js — pure camera sampler for v2 episodes (docs/V2_BRIEF.md §5.2, §5.3 openHit).
 engine/camtpl.js — tuft 4C camera TEMPLATES (opt-in shot `tpl` under spec camera 'cine'; Brief notes `tpl: <kind> [args]`).
 engine/cand5.js — CHARACTER HEAD KIT (C1 candidate, D16 hero, SEA-ROPE cast): a Roblox hair + a Roblox hat worn over it (+ optional extra head accessories) on
+engine/cast5.js — SEA-ROPE CAST (owner D16 / D17): R6 characters in REAL Roblox outfits. A cast entry (cast/searope.json) = an R6 preset + a Roblox hair + hat
 engine/cine.js — tuft 1B cinematic camera (opt-in spec `camera: 'cine'`). Pure: no three, no DOM, no clock, no Math.random.
 engine/cinelook.js — tuft 1B Look Pack (opt-in spec `post: 'cine'`; spec.look / look4 stay the look preset). "Made in Blender" on our
 engine/classes.js — the class reveal (Amendment A3) as pure data and pure maths. No THREE, no DOM.
@@ -108,6 +109,7 @@ engine/fixtures/hero/body.js — HERO v2 BODY turntable + face set (docs/hero/HE
 engine/fixtures/hero/head.js — HERO v2 HEAD turntable (docs/hero/HERO_V2.md; driven by scripts/v2/herohead.js).
 engine/fixtures/kit1/demo.json — Kit 1 demo: HDRI backdrop (venice_sunset), lowWide -> scaleReveal -> povScope, 60 fps, realism street via parts/location.js. No captions, no
 engine/fixtures/kit1/world.js — Kit 1 demo world: the Phase R realism street (street-procedural.json) built by parts/location.js.
+engine/fixtures/lastfloor/cast.js — THE LAST FLOOR CAST look-dev (driven by scripts/v2/lf-cast.js). Built on the sea-rope cast fixture (engine/fixtures/cast/cast.js on
 engine/fixtures/lastfloor/hookworld.js — HOOK-WORLD look-dev glue (THE LAST FLOOR): the Roots town candidates + the new cloud tiers + the new grass/mud, all seen
 engine/fixtures/lastfloor/rig1.js — RIG-1 look-dev glue (THE LAST FLOOR). The kits are parts/beanstalk.js and parts/giant.js; the hero is the genuine R6 of
 engine/fixtures/lastfloor/rig2.js — RIG-2 look-dev glue (THE LAST FLOOR). Kits: parts/beanstalk.js (BRAIDED, `braid: true`), parts/giant.js + parts/giant2.js
@@ -240,6 +242,7 @@ engine/shotkit.js — SHOT KIT (opt-in; NEXT.md camera section, owner 2026-12-09
 engine/spring6.js — R2b STORY POSES: our own spring pose-to-pose system (the Town Story Engine IDEA of pose-to-pose story acting; no code
 engine/stage1g.js — plain studio stage for the Phase 1G review cells (scripts/v2/fearbell1g-gate.js): creatures (parts/creatures.js),
 engine/steadycam.js — R2c STEADY FOLLOW (owner 2026-12-04, D15). Pure: no three, no DOM, no clock, no Math.random.
+engine/store6.js — CAST-2 CREATOR STORE CHARACTERS on GENUINE R6 (new kit, opt-in: a cast entry with `kit: 'store6'`, parts/seacast.js `seaCast.kit: 'store6'`)
 engine/story6.js — E2 story mechanics for "lastcolor" (pure; node-testable). The renderer side is engine/story6rt.js, opt-in by
 engine/story6rt.js — E2 story mechanics, the renderer side (opt-in: spec.story6; engine/episode.js creates it). The maths is
 engine/student.js — E4 (unranked) STUDENT: the seeded academy-uniform crowd on the DUMMY slot (pure). `{troupe: 'DUMMY', costume:
@@ -343,6 +346,7 @@ parts/props.js — shared hero props (Amendment A1 B2; brief §14.3 props librar
 parts/props1g.js — FEAR BELL props (Phase 1G; reusable). Spec props entry {id, set: 'props1g', prop: <name>, p: {…options}, pos, rot, visible,
 parts/rbxlook.js — SHIP-2 `rbxlook`: Roblox Studio's post stack (data/rbxlook.json) mapped onto our knobs. Pure maths, no three. Opt-in (spec `rbxlook`).
 parts/roots.js — HOOK-WORLD ROOTS GROUND (THE LAST FLOOR, W-TOWN mud/market feel; opt-in, used by engine/fixtures/lastfloor/hookworld.js): a muddy patch roun
+parts/scarf.js — THE LAST FLOOR tier scarf (owner decision 2026-12-11, option d; opt-in prop, nothing else changes). One soft knitted-looking scarf,
 parts/sets4/anchors.json — (no header)
 parts/sets4/boxart.js — format v5 Phase 3b-R: one 1024 px box-art atlas, 16 invented toy packaging designs (4 × 4 cells of
 parts/sets4/common.js — format v5 set helpers (Phase 3b). A reusable set library (V4 D4): each location is a module that
@@ -358,12 +362,14 @@ parts/sets4/toyhouse_street.js — the street outside the Toy House at dawn (for
 parts/sets6/testpark.js — E1 world `testPark` (registered in parts/library6.json): our own open "ragdoll test park".
 parts/shipkit.js — SHIP-1b FLEET KIT (owner-approved 2026-12-04). Pure maths, no three (Node-testable; the fixture engine/fixtures/fleet + scripts/v2/fleet-pre
 parts/terrain.js — seeded heightfield terrain (Amendment A4 A1). Opt-in: "Nobody" never imports it.
+parts/tierdeck.js — W-SETS WALKABLE TIER DECKS (THE LAST FLOOR; owner-approved NEW KIT 2026-12-10, PREFLIGHT W-SETS). Opt-in: nothing loads it unless asked.
 parts/townkit.js — HOOK-WORLD ROOTS TOWN KIT (THE LAST FLOOR, W-TOWN). Pure maths, no three (Node-testable; the fixture engine/fixtures/lastfloor/hookworld.js
 parts/underwater.js — SEA-2 UNDERWATER (opt-in camera mode on the ocean, picture lock F10). Kit pieces, no new look (look5 post, one exposure per preset):
 parts/vegetation.js — instanced trees, bushes, near-camera grass cards, rocks, flowers (Amendment A4 A4).
 parts/village/build.js — tuft P3 BEAST VILLAGE kit, the three side. Turns parts/village/kit.js primitives into meshes:
 parts/village/kit.js — tuft P3 BEAST VILLAGE kit, the pure side (no three, no DOM, no clock, no Math.random; every choice seeded).
 parts/village/world.js — tuft P3: ONE world module for every BEAST VILLAGE location. The spec names the location
+parts/wardrobe.js — THE LAST FLOOR WARDROBE KIT (CAST 3, owner decision 2026-12-15; opt-in, nothing else changes). Our own classic R6 clothing:
 parts/water.js — one water plane (Amendment A4 A5): two scrolled normal layers (pure in t), fresnel tint toward
 parts/whirlpool.js — SEA-2 WHIRLPOOL = a PRESET on the ocean's funnel + swirl hooks (no new kit; NEXT.md WHIRLPOOL PLAN, picture lock F11). Pure (no three).
 scripts/codemap.js — generates CODEMAP.md: one line per .js/.json file under engine/, avatar-style/, parts/, scripts/, beasts/, cast/ (first comment line).
@@ -516,6 +522,8 @@ scripts/v2/kit2-sheet.js — tuft 2B: ONE sheet + phone read + demo → review/b
 scripts/v2/kraken-prep.js — KRAKEN-1b: the base of the kraken tentacle = ONE arm of the CC-BY-4.0 "Octopus rig" by Dirk.z
 scripts/v2/kraken.js — KRAKEN-1b renders (engine/fixtures/fleet/?kraken; farm job `kraken`, 20 shards). The fleet must be prepared first (ship-real-prep.js + ocean
 scripts/v2/layout.js — node scripts/v2/layout.js <episode.json> → the laid-out shots (engine/timeline.js) as JSON on stdout, for the Python tools.
+scripts/v2/lf-cast.js — THE LAST FLOOR CAST look-dev frames (farm). Reads cast/lastfloor.json (scripts/v2/lf-cast-pick.py) + cast/hero-beanie.json, drives
+scripts/v2/lf-cast5.js — THE LAST FLOOR CAST 5 candidate renders (farm word lfcast5; owner 2026-12-15, LESSONS 19: see before you pin).
 scripts/v2/lf-hook-previs.js — HOOK PREVIS (THE LAST FLOOR, PICTURE_LOCK rows 1–3; the plan stories/last-floor/hook-shots.json), modelled on the sea-rope
 scripts/v2/lib6.js — the set library as brief2spec sees it (P4): which locations, anchors and props already exist.
 scripts/v2/look-ab4.js — format v4 Phase 2 sheet: review/v4/look-ab-390.png. The v4look fixture, today vs v4, comedy and
@@ -524,10 +532,12 @@ scripts/v2/look-gates.js — measured look gates (Amendment A5 §E night brightn
 scripts/v2/look3-gate.js — LOOK V3 review frames + measures (owner 2026-12-02). Renders the look3 test scenes (engine/fixtures/look3/) at
 scripts/v2/look6-gates.js — Look 6 gates → review/toyhouse/look6-gates.json (fixture engine/fixtures/toyhouse/set6.json).
 scripts/v2/matcap4.js — format v4 2b: writes each look preset's 256 px actor matcap to the disk cache
+scripts/v2/mesh-diag.js — CAST 2 MESH DIAGNOSIS (owner 2026-12-11, no new dependency, builds nothing): for ONE accessory mesh that the catalog fetch
 scripts/v2/midshots.js — node scripts/v2/midshots.js --spec <episode.json> --out <dir> [--shots S01,S19] [--at .5] [--read] [--w 390 --h 693]
 scripts/v2/motion5b-demo.js — Look 5b motion demo (8 s, 24 fps): Mo in the candy zone (beanie pompom + hoodie strings on
 scripts/v2/movegate.js — R2b MOVEMENT GATE (pure node; the Roblox clips come from the gitignored cache, D6): for every played Roblox clip
 scripts/v2/movesheet.js — R2b MOVEMENT review (engine/fixtures/move): review/move/move-sheet.png (every played Roblox clip + every spring story pose,
+scripts/v2/noscripts.js — CAST-2 gate no_scripts_imported: scan every Creator Store digest in the farm cache (store/*.json, items/s*.json) for a script class or a Sou
 scripts/v2/ocean.js — SEA-1 OCEAN KIT renders (engine/fixtures/ocean): the 6 review stills at 1080×1920 (s/frame timed after a warm-up render) and/or
 scripts/v2/oceangate.js — SEA-1 OCEAN KIT gates (parts/ocean.js). Exit 1 on any FAIL.
 scripts/v2/pile-solve.js — node scripts/v2/pile-solve.js → engine/pile6.json (frozen; engine/story6.js reads it). E2b: the pile is ONE soft mound — a dome (radius ≈ 5,
@@ -560,6 +570,7 @@ scripts/v2/ship-real-prep.js — SHIP-3 (farm job `fleet`): the 3 Poly Haven CC0
 scripts/v2/skytest.js — KRAKEN-1d SKY TEST: H4 (the fleet's HERO34) and D1 (the kraken's pinned D) under each time-of-day preset of
 scripts/v2/smoothgate.js — R2b2 SMOOTHNESS GATE (owner 2026-12-04; sibling of v2:joints, pure node; Roblox clips from the gitignored
 scripts/v2/stability.js — npm run v2:stability -- --story <slug> | --spec <episode.json>     (docs/V2_BRIEF.md Amendment A1, Part A)
+scripts/v2/store-import.js — CAST-2 B: CREATOR STORE CHARACTER IMPORTER (new kit, opt-in; farm only, D6: every Roblox file stays in the farm cache).
 scripts/v2/testpark-gates.js — E1b measured gates on testPark specs (in-page, on the frame the renderer just drew).
 scripts/v2/tex4.js — writes the format v4 surfaces to the disk cache (renders/cache/tex4/<name>-512.bin) so renders load
 scripts/v2/titan-preset.js — tuft 2B (P3B rebuild, owner spec): writes beasts/TITAN.json (data on the QUAD rig, engine/beast.js). A bull-gorilla
@@ -586,6 +597,7 @@ scripts/v2/village-gates-more.js — tuft P3 gate sections for scripts/v2/villag
 scripts/v2/village-gates.js — tuft P3 gates (browser + numbers) → review/village/gates.json (sections merged by --only).
 scripts/v2/village-sheet.js — tuft P3: ONE sheet + phone read + demo → review/village/village.png (≤ 1600 px), village-390.png, demo.mp4.
 scripts/v2/walkcurves.js — R2b2 review data: the walk's joint curves BEFORE (R2b registry) vs AFTER (R2b2 registry), as rendered
+scripts/v2/wardrobe-swatch.js — THE LAST FLOOR wardrobe kit (parts/wardrobe.js) flat on the classic template: one PNG per garment (the same pixels the
 scripts/v2/warpsweep.js — R2c constant-travel WARP SWEEP (pure maths, farm gates job: the Roblox clips exist only in the farm cache, D6).
 scripts/v2/where.js — node scripts/v2/where.js --spec <episode.json> [--shots S01,S05] [--at .5] [--who hero,bitsy]
 beasts/BLINK.json — tuft 2A BEAST KIT (2B fix): BLINK, the firefly: a LIME glow sprite BEHIND two visible wing cards (fast flutter, hinged on the body axis) + a
@@ -616,6 +628,7 @@ cast/hero-v1.json — Format v4 (owner, 2026-11-15): the hero, slot HERO, in eve
 cast/hero-v2.json — Alias of cast/hero.json (the shipped hero since H1b); kept so H1a fixtures keep working.
 cast/hero.json — HERO v2 (owner-approved 2026-12-03, docs/hero/HERO_V2.md): the shipped hero. Actor v5 (classic R6). Head kit 'hero2' (bucket hat, propeller,
 cast/hero6.json — P1b (owner, 2026-11-20): the hero on Actor v6 (iconic blocky R15, body6.js). HERO = variant B, the default: charcoal sleeve over UpperArm + 
+cast/lastfloor.json — (no header)
 cast/touchgrass.json — Touch Grass cast (E0): body v5, faces v5, hair v4; generated by scripts/v2/touchgrass-cast.py. Real-world LEO/TOWN colours have saturation <
 cast/toyhouse.json — Format v5 Phase 3b: the Toy House cast (body5, faces v5, hair v4), generated by scripts/v2/toycast.js. Outfits are snapped ≥ 90 RGB from the
 cast/troupe-r6.json — R6 rig (owner 2026-11-24): the Season 1 troupe on classic rigid R6 (Actor v5, avatar-style/body5.js) with faces v6; same slots, skin, hair, 
