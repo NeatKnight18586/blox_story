@@ -1,0 +1,1107 @@
+{
+ "1": {
+  "cam": {
+   "giant": "frameC (shot C)"
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-01/build/envelope.json"
+  ],
+  "sec": 59
+ },
+ "2": {
+  "cam": {
+   "tpl": {
+    "kind": "wide",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-02/build/envelope.json"
+  ],
+  "sec": 3.9
+ },
+ "3": {
+  "cam": {
+   "giant": "frameC (shot C)"
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-03/build/envelope.json"
+  ],
+  "sec": 65.7
+ },
+ "4": {
+  "cam": {
+   "tpl": {
+    "kind": "mcu",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-04/build/envelope.json"
+  ],
+  "sec": 4.1
+ },
+ "5": {
+  "cam": {
+   "giant": "shoulder (kit, C70r+2) on hero"
+  },
+  "frost": {
+   "word": "NOBODY",
+   "mode": "crumble",
+   "at": "split",
+   "t": 1.052
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-05/build/envelope.json"
+  ],
+  "sec": 66.5
+ },
+ "6": {
+  "cam": {
+   "tpl": {
+    "kind": "establish",
+    "swing": -15,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-06/build/envelope.json"
+  ],
+  "sec": 3.9
+ },
+ "7": {
+  "cam": {
+   "tpl": {
+    "kind": "establish",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-07/build/envelope.json"
+  ],
+  "sec": 55.9
+ },
+ "8": {
+  "cam": {
+   "tpl": {
+    "kind": "wide",
+    "swing": 60,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-08/build/envelope.json"
+  ],
+  "sec": 4.3
+ },
+ "9": {
+  "placeholder": [
+   "MAYPOLE BANNER"
+  ],
+  "cam": {
+   "tpl": "insert",
+   "prop": "MAYPOLE BANNER"
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-09/build/envelope.json"
+  ],
+  "sec": 3.5
+ },
+ "10": {
+  "cam": {
+   "tpl": {
+    "kind": "ms",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-10/build/envelope.json"
+  ],
+  "sec": 3.1
+ },
+ "11": {
+  "cam": {
+   "tpl": {
+    "kind": "cu",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-11/build/envelope.json"
+  ],
+  "sec": 3
+ },
+ "12": {
+  "cam": {
+   "tpl": {
+    "kind": "ots",
+    "swing": 30,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-12/build/envelope.json"
+  ],
+  "sec": 3.2
+ },
+ "13": {
+  "cam": {
+   "tpl": {
+    "kind": "ots",
+    "swing": -15,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-13/build/envelope.json"
+  ],
+  "sec": 3.4
+ },
+ "14": {
+  "placeholder": [
+   "CAKE 12 SNOWFLAKES"
+  ],
+  "cam": {
+   "tpl": "insert",
+   "prop": "CAKE 12 SNOWFLAKES"
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-14/build/envelope.json"
+  ],
+  "sec": 2.7
+ },
+ "15": {
+  "placeholder": [
+   "CAKE 12 SNOWFLAKES"
+  ],
+  "cam": {
+   "tpl": {
+    "kind": "wide",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-15/build/envelope.json"
+  ],
+  "sec": 3.4
+ },
+ "16": {
+  "cam": {
+   "tpl": {
+    "kind": "two",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-16/build/envelope.json"
+  ],
+  "sec": 4.2
+ },
+ "17": {
+  "cam": {
+   "tpl": {
+    "kind": "cu",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-17/build/envelope.json"
+  ],
+  "sec": 3.9
+ },
+ "18": {
+  "cam": {
+   "tpl": {
+    "kind": "ms",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-18/build/envelope.json"
+  ],
+  "sec": 3.8
+ },
+ "19": {
+  "cam": {
+   "tpl": {
+    "kind": "wide",
+    "swing": 0,
+    "pull": 1,
+    "safety": 5,
+    "ok": true,
+    "share": null,
+    "clear": false
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-19/build/envelope.json"
+  ],
+  "sec": 5.8
+ },
+ "20": {
+  "cam": {
+   "tpl": {
+    "kind": "wide",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-20/build/envelope.json"
+  ],
+  "sec": 4
+ },
+ "21": {
+  "cam": {
+   "palette": "topDown",
+   "r": 3.2
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-21/build/envelope.json"
+  ],
+  "sec": 3.6
+ },
+ "22": {
+  "cam": {
+   "tpl": {
+    "kind": "two",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-22/build/envelope.json"
+  ],
+  "sec": 3.2
+ },
+ "23": {
+  "cam": {
+   "tpl": {
+    "kind": "cu",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-23/build/envelope.json"
+  ],
+  "sec": 3
+ },
+ "24": {
+  "cam": {
+   "tpl": {
+    "kind": "ots",
+    "swing": 30,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-24/build/envelope.json"
+  ],
+  "sec": 3.2
+ },
+ "25": {
+  "cam": {
+   "tpl": {
+    "kind": "mcu",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-25/build/envelope.json"
+  ],
+  "sec": 3
+ },
+ "26": {
+  "cam": {
+   "tpl": {
+    "kind": "two",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-26/build/envelope.json"
+  ],
+  "sec": 3.2
+ },
+ "27": {
+  "cam": {
+   "tpl": {
+    "kind": "wide",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-27/build/envelope.json"
+  ],
+  "sec": 4
+ },
+ "28": {
+  "cam": {
+   "tpl": {
+    "kind": "establish",
+    "swing": -15,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-28/build/envelope.json"
+  ],
+  "sec": 4
+ },
+ "29": {
+  "cam": {
+   "giant": "frameC (shot C)"
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-29/build/envelope.json"
+  ],
+  "sec": 58.2
+ },
+ "30": {
+  "kit": {
+   "kind": "ecu",
+   "preset": "EYE_ECU",
+   "face": null
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-30/build/envelope.json"
+  ],
+  "sec": 64.4
+ },
+ "31": {
+  "frost": {
+   "word": "JUNI",
+   "mode": "hit",
+   "at": "closed",
+   "t": 1.313
+  },
+  "cam": {
+   "tpl": {
+    "kind": "wide",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-31/build/envelope.json"
+  ],
+  "sec": 56.1
+ },
+ "32": {
+  "kit": {
+   "kind": "shoulder",
+   "preset": "LEAN_DOWN",
+   "face": {
+    "occ": null
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-32/build/envelope.json"
+  ],
+  "sec": 66.1
+ },
+ "33": {
+  "cam": {
+   "giant": "mouth (ecu grammar, frame C zoomed)"
+  },
+  "frost": {
+   "word": "NOBODY",
+   "mode": "crumble",
+   "at": "leave",
+   "t": 0.4
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-33/build/envelope.json"
+  ],
+  "sec": 67.5
+ },
+ "34": {
+  "cam": {
+   "giant": "shoulder (kit, C70r+2) on hero"
+  },
+  "frost": {
+   "word": "NOBODY",
+   "mode": "crumble",
+   "at": "fall",
+   "t": 1.232
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-34/build/envelope.json"
+  ],
+  "sec": 67.8
+ },
+ "35": {
+  "cam": {
+   "tpl": {
+    "kind": "wide",
+    "swing": 15,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-35/build/envelope.json"
+  ],
+  "sec": 4
+ },
+ "36": {
+  "cam": {
+   "giant": "frameC (shot C)"
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-36/build/envelope.json"
+  ],
+  "sec": 3.4
+ },
+ "37": {
+  "cam": {
+   "tpl": {
+    "kind": "wide",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-37/build/envelope.json"
+  ],
+  "sec": 56.1
+ },
+ "38": {
+  "cam": {
+   "giant": "mouth (ecu grammar, frame C zoomed)"
+  },
+  "frost": {
+   "word": "MILO",
+   "mode": "hit",
+   "at": "leave",
+   "t": 0.28
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-38/build/envelope.json"
+  ],
+  "sec": 66.6
+ },
+ "39": {
+  "frost": {
+   "word": "MILO",
+   "mode": "hit",
+   "at": "closed",
+   "t": 1.313
+  },
+  "cam": {
+   "tpl": {
+    "kind": "wide",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-39/build/envelope.json"
+  ],
+  "sec": 64.4
+ },
+ "40": {
+  "placeholder": [
+   "WHISTLE"
+  ],
+  "cam": {
+   "tpl": {
+    "kind": "cu",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-40/build/envelope.json"
+  ],
+  "sec": 3.9
+ },
+ "41": {
+  "cam": {
+   "tpl": {
+    "kind": "ots",
+    "swing": -45,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-41/build/envelope.json"
+  ],
+  "sec": 4
+ },
+ "42": {
+  "kit": {
+   "kind": "ecu",
+   "preset": "EYE_ECU",
+   "face": null
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-42/build/envelope.json"
+  ],
+  "sec": 64.5
+ },
+ "43": {
+  "cam": {
+   "giant": "shoulder (kit, C70r+2)"
+  },
+  "frost": {
+   "word": "NOBODY",
+   "mode": "crumble",
+   "at": "fall",
+   "t": 1.232
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-43/build/envelope.json"
+  ],
+  "sec": 81.3
+ },
+ "44": {
+  "cam": {
+   "tpl": {
+    "kind": "mcu",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-44/build/envelope.json"
+  ],
+  "sec": 79.4
+ },
+ "45": {
+  "kit": {
+   "kind": "shoulder",
+   "preset": "LEAN_DOWN",
+   "face": {
+    "occ": null
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-45/build/envelope.json"
+  ],
+  "sec": 80.6
+ },
+ "46": {
+  "cam": {
+   "tpl": {
+    "kind": "ms",
+    "swing": 15,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-46/build/envelope.json"
+  ],
+  "sec": 3.1
+ },
+ "47": {
+  "kit": {
+   "kind": "plaza",
+   "preset": "TIRED_HUNCH",
+   "face": null
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-47/build/envelope.json"
+  ],
+  "sec": 15.8
+ },
+ "48": {
+  "kit": {
+   "kind": "plaza",
+   "preset": "IT_MARK",
+   "face": null
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-48/build/envelope.json"
+  ],
+  "sec": 16.5
+ },
+ "49": {
+  "cam": {
+   "palette": "topDown",
+   "r": 13.2
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-49/build/envelope.json"
+  ],
+  "sec": 3.9
+ },
+ "50": {
+  "cam": {
+   "tpl": {
+    "kind": "mcu",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-50/build/envelope.json"
+  ],
+  "sec": 3.9
+ },
+ "51": {
+  "cam": {
+   "tpl": {
+    "kind": "mcu",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-51/build/envelope.json"
+  ],
+  "sec": 3.8
+ },
+ "52": {
+  "cam": {
+   "tpl": {
+    "kind": "mcu",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-52/build/envelope.json"
+  ],
+  "sec": 3.9
+ },
+ "53": {
+  "placeholder": [
+   "MAYPOLE BANNER"
+  ],
+  "cam": {
+   "tpl": "insert",
+   "prop": "MAYPOLE BANNER"
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-53/build/envelope.json"
+  ],
+  "sec": 3.3
+ },
+ "54": {
+  "cam": {
+   "tpl": {
+    "kind": "wide",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-54/build/envelope.json"
+  ],
+  "sec": 57.5
+ },
+ "55": {
+  "kit": {
+   "kind": "shoulder",
+   "preset": "LEAN_DOWN",
+   "face": {
+    "occ": null
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-55/build/envelope.json"
+  ],
+  "sec": 65.1
+ },
+ "56": {
+  "cam": {
+   "tpl": {
+    "kind": "mcu",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-56/build/envelope.json"
+  ],
+  "sec": 64.6
+ },
+ "57": {
+  "placeholder": [
+   "WHISTLE"
+  ],
+  "cam": {
+   "tpl": {
+    "kind": "wide",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-57/build/envelope.json"
+  ],
+  "sec": 3.8
+ },
+ "58": {
+  "cam": {
+   "tpl": {
+    "kind": "establish",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-58/build/envelope.json"
+  ],
+  "sec": 4.3
+ },
+ "59": {
+  "cam": {
+   "giant": "frameC (shot C)"
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-59/build/envelope.json"
+  ],
+  "sec": 59.8
+ },
+ "60": {
+  "placeholder": [
+   "SNOW PARTICLES (Giant dissolving)"
+  ],
+  "cam": {
+   "giant": "frameC (shot C)"
+  },
+  "errors": [
+   "HTTP 404 /renders/cache/tex4/matcap-blueHour.bin",
+   "HTTP 404 /stories/sunset-game-previs-60/build/envelope.json"
+  ],
+  "sec": 3.8
+ },
+ "61": {
+  "cam": {
+   "tpl": {
+    "kind": "wide",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /stories/sunset-game-previs-61/build/envelope.json"
+  ],
+  "sec": 3.1
+ },
+ "62": {
+  "cam": {
+   "palette": "topDown",
+   "r": 5.5
+  },
+  "errors": [
+   "HTTP 404 /stories/sunset-game-previs-62/build/envelope.json"
+  ],
+  "sec": 3
+ },
+ "63": {
+  "cam": {
+   "tpl": {
+    "kind": "ms",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /stories/sunset-game-previs-63/build/envelope.json"
+  ],
+  "sec": 3.1
+ },
+ "64": {
+  "cam": {
+   "tpl": {
+    "kind": "two",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /stories/sunset-game-previs-64/build/envelope.json"
+  ],
+  "sec": 3.1
+ },
+ "65": {
+  "cam": {
+   "tpl": {
+    "kind": "wide",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /stories/sunset-game-previs-65/build/envelope.json"
+  ],
+  "sec": 2.9
+ },
+ "66": {
+  "cam": {
+   "tpl": {
+    "kind": "cu",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /stories/sunset-game-previs-66/build/envelope.json"
+  ],
+  "sec": 2.6
+ },
+ "67": {
+  "cam": {
+   "giant": "frameC (shot C)"
+  },
+  "errors": [
+   "HTTP 404 /stories/sunset-game-previs-67/build/envelope.json"
+  ],
+  "sec": 3.3
+ },
+ "68": {
+  "cam": {
+   "tpl": {
+    "kind": "two",
+    "swing": 0,
+    "pull": 1,
+    "safety": 0,
+    "ok": true,
+    "share": null,
+    "clear": true
+   }
+  },
+  "errors": [
+   "HTTP 404 /stories/sunset-game-previs-68/build/envelope.json"
+  ],
+  "sec": 3.3
+ }
+}

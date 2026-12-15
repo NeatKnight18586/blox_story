@@ -1,0 +1,1906 @@
+{
+ "note": "sunset-game PREVIS (stills, no voice): one still per PICTURE_LOCK row = stories/sunset-game/previs/row-NN.png (540x960, frame-C look/post: post cine, grade clear, look4 blueHour; spring rows look4 dawn). Verdicts: looked at by the session on the VO-sheets (review/sunset-game/vo-sheet-1..6.png). attempts = staging renders (1 = first, then up to 2 fixes).",
+ "hero": "HERO v2 (cast/hero.json, propeller hat); the v3 beanie swap is pending (not fixed here)",
+ "cast": {
+  "HERO": "troupe HERO",
+  "MILO": "LEAD + costume ROCCO (orange tee, goggles)",
+  "GRANDMA": "ADULT_F + costume BUSLADY (elder_f)",
+  "TEACHER": "ADULT_F + costume TEACHER",
+  "kids": "LEAD, LITTLE, STUDENT_A/B/C, KIRA, JUNI, KID, LULU, DAX, LILA",
+  "grown-ups": "DAD_FB, MOM, MAILMAN"
+ },
+ "cacheNotes": "404s logged per row are disk caches only (renders/cache/tex4/matcap-blueHour.bin is not produced by scripts/v2/matcap4.js; build/envelope.json = lip-flap envelope, no voice): no asset missing.",
+ "rows": {
+  "1": {
+   "vo": "In this world, if the Giant says your name, you *freeze*.",
+   "must": "FRAME 0 = HOOK_POWER (frame C, locked look frame0-final2): Giant over the plaza at blue hour, glowing eyes; 3 kids in ice blocks mid-run; HERO foreground right; MILO running",
+   "shot": "DRONE WIDE, push-in",
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "giant": "frameC"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-01.png",
+   "note": "frame C = frame0-final2 + MILO running (orange, centre)",
+   "render": {
+    "cam": {
+     "giant": "frameC (shot C)"
+    },
+    "sec": 59
+   }
+  },
+  "2": {
+   "vo": "Until *spring*.",
+   "must": "Low sun touching the mountain rim; long shadows; a frozen kid's block glints",
+   "shot": "DETAIL\u2192tilt",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "wide kB"
+   },
+   "look": "blueHour",
+   "attempts": 2,
+   "verdict": "MISS",
+   "png": "stories/sunset-game/previs/row-02.png",
+   "reason": "blue-hour look: no sun",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "wide",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 3.9
+   }
+  },
+  "3": {
+   "vo": "Tonight, it calls my best friend.",
+   "must": "Giant's glowing eyes behind the roofs (HOOK_POWER); MILO in foreground stops and looks back",
+   "shot": "GROUP OTS",
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "giant": "frameC"
+   },
+   "look": "blueHour",
+   "attempts": 3,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-03.png",
+   "note": "frame C, MILO foreground back-to-camera facing the Giant",
+   "render": {
+    "cam": {
+     "giant": "frameC (shot C)"
+    },
+    "sec": 65.7
+   }
+  },
+  "4": {
+   "vo": "My name is *Nobody*.",
+   "must": "HERO close-up (hero hat), breath fog, deadpan to camera",
+   "shot": "CLOSE-UP, low tilt",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "mcu hero"
+   },
+   "look": "blueHour",
+   "attempts": 2,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-04.png",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "mcu",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 4.1
+   }
+  },
+  "5": {
+   "vo": "I'm the only kid the Giant can't freeze.",
+   "must": "frostCall crumble small in background: letters fly past HERO and fall apart; he doesn't blink",
+   "shot": "GROUP",
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "giant": "shoulder",
+    "who": "hero"
+   },
+   "look": "blueHour",
+   "attempts": 2,
+   "verdict": "MISS",
+   "png": "stories/sunset-game/previs/row-05.png",
+   "reason": "letters break far above hero",
+   "frost": {
+    "word": "NOBODY",
+    "to": "hero",
+    "mode": "crumble",
+    "at": "split"
+   },
+   "render": {
+    "cam": {
+     "giant": "shoulder (kit, C70r+2) on hero"
+    },
+    "frost": {
+     "word": "NOBODY",
+     "mode": "crumble",
+     "at": "split",
+     "t": 1.052
+    },
+    "sec": 66.5
+   }
+  },
+  "6": {
+   "vo": "I've also never been *picked*.",
+   "must": "Team-pick line-up in the snow: captains point at others, HERO last, alone",
+   "shot": "GROUP wide",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "establish kC"
+   },
+   "look": "blueHour",
+   "attempts": 2,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-06.png",
+   "note": "weak: hero last at frame edge",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "establish",
+      "swing": -15,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 3.9
+   }
+  },
+  "7": {
+   "vo": "Every winter sunset, our town plays freeze tag with the Giant.",
+   "must": "Whole town in the square at sunset, kids scattering, grown-ups watching from porches",
+   "shot": "DRONE WIDE",
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "tpl": "establish kC"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-07.png",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "establish",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 55.9
+   }
+  },
+  "8": {
+   "vo": "Frozen at the whistle? You *sleep in* till spring.",
+   "must": "A kid's ice block; inside, the kid's eyes blink (safe); a parent pats the block",
+   "shot": "CLOSE-UP",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "wide kB"
+   },
+   "look": "blueHour",
+   "attempts": 3,
+   "verdict": "MISS",
+   "png": "stories/sunset-game/previs/row-08.png",
+   "reason": "parent pat not readable",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "wide",
+      "swing": 60,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 4.3
+   }
+  },
+  "9": {
+   "vo": "The game only ends when nobody's *left*.",
+   "must": "Maypole banner pictogram (snowflake + one standing figure, no text) [PLACEHOLDER prop ok]",
+   "shot": "DETAIL",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "insert": "MAYPOLE BANNER"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-09.png",
+   "note": "[PLACEHOLDER] MAYPOLE BANNER",
+   "placeholder": [
+    "MAYPOLE BANNER"
+   ],
+   "render": {
+    "cam": {
+     "tpl": "insert",
+     "prop": "MAYPOLE BANNER"
+    },
+    "sec": 3.5
+   }
+  },
+  "10": {
+   "vo": "At school, the teacher calls roll.",
+   "must": "Classroom, snow outside the tall windows; teacher with clipboard",
+   "shot": "GROUP",
+   "loc": "class",
+   "giant": null,
+   "cam": {
+    "tpl": "ms teacher"
+   },
+   "look": "blueHour",
+   "attempts": 2,
+   "verdict": "MISS",
+   "png": "stories/sunset-game/previs/row-10.png",
+   "reason": "no clipboard; windows off-frame",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "ms",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 3.1
+   }
+  },
+  "11": {
+   "vo": "\"Nobody?\"",
+   "must": "Teacher looks up over glasses",
+   "shot": "CLOSE-UP",
+   "loc": "class",
+   "giant": null,
+   "cam": {
+    "tpl": "cu teacher"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MISS",
+   "png": "stories/sunset-game/previs/row-11.png",
+   "reason": "TEACHER actor has no glasses",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "cu",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 3
+   }
+  },
+  "12": {
+   "vo": "\"Nobody's *here*.\"",
+   "must": "Teacher scans the room straight past HERO's raised hand",
+   "shot": "OTS",
+   "loc": "class",
+   "giant": null,
+   "cam": {
+    "tpl": "ots hero",
+    "subject": "teacher"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-12.png",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "ots",
+      "swing": 30,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 3.2
+   }
+  },
+  "13": {
+   "vo": "Even the teacher laughs.",
+   "must": "Class + teacher laugh; HERO hand still up (laugh 1)",
+   "shot": "GROUP wide",
+   "loc": "class",
+   "giant": null,
+   "cam": {
+    "tpl": "ots teacher",
+    "subject": "hero"
+   },
+   "look": "blueHour",
+   "attempts": 3,
+   "verdict": "MISS",
+   "png": "stories/sunset-game/previs/row-13.png",
+   "reason": "class laugh not readable",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "ots",
+      "swing": -15,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 3.4
+   }
+  },
+  "14": {
+   "vo": "My birthday cake says *twelve winters*.",
+   "must": "Birthday cake '12 winters' as 12 snowflakes, no text [PLACEHOLDER prop ok]",
+   "shot": "DETAIL push",
+   "loc": "home",
+   "giant": null,
+   "cam": {
+    "insert": "CAKE 12 SNOWFLAKES"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-14.png",
+   "note": "[PLACEHOLDER] CAKE 12 SNOWFLAKES",
+   "placeholder": [
+    "CAKE 12 SNOWFLAKES"
+   ],
+   "render": {
+    "cam": {
+     "tpl": "insert",
+     "prop": "CAKE 12 SNOWFLAKES"
+    },
+    "sec": 2.7
+   }
+  },
+  "15": {
+   "vo": "It's been winter since the day I was born.",
+   "must": "Window behind the table: endless snow; Grandma lights the candles; HERO's flat face (clue 1)",
+   "shot": "GROUP",
+   "loc": "home",
+   "giant": null,
+   "cam": {
+    "tpl": "wide hero"
+   },
+   "look": "blueHour",
+   "attempts": 3,
+   "verdict": "MISS",
+   "png": "stories/sunset-game/previs/row-15.png",
+   "reason": "window, candles not in frame",
+   "placeholder": [
+    "CAKE 12 SNOWFLAKES"
+   ],
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "wide",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 3.4
+   }
+  },
+  "16": {
+   "vo": "Only one kid ever picks me. Milo.",
+   "must": "Team pick in the plaza; MILO steps forward and points at HERO",
+   "shot": "GROUP, low angle on Milo",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "two milo hero"
+   },
+   "look": "blueHour",
+   "attempts": 3,
+   "verdict": "MISS",
+   "png": "stories/sunset-game/previs/row-16.png",
+   "reason": "Milo seen from behind",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "two",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 4.2
+   }
+  },
+  "17": {
+   "vo": "\"I pick Nobody.\"",
+   "must": "MILO close: grin, finger pointed",
+   "shot": "CLOSE-UP",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "cu milo"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-17.png",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "cu",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 3.9
+   }
+  },
+  "18": {
+   "vo": "\"Nobody picks Milo.\"",
+   "must": "HERO close: tiny smile, points back",
+   "shot": "CLOSE-UP",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "ms hero"
+   },
+   "look": "blueHour",
+   "attempts": 3,
+   "verdict": "MISS",
+   "png": "stories/sunset-game/previs/row-18.png",
+   "reason": "point verb not readable",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "ms",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 3.8
+   }
+  },
+  "19": {
+   "vo": "His team groans. \"So we have\u2026 *nobody*?\"",
+   "must": "Milo's teammates slump, facepalm (laugh 2)",
+   "shot": "GROUP",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "wide kD"
+   },
+   "look": "blueHour",
+   "attempts": 3,
+   "verdict": "MISS",
+   "png": "stories/sunset-game/previs/row-19.png",
+   "reason": "teammates crop into jumble",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "wide",
+      "swing": 0,
+      "pull": 1,
+      "safety": 5,
+      "ok": true,
+      "share": null,
+      "clear": false
+     }
+    },
+    "sec": 5.8
+   }
+  },
+  "20": {
+   "vo": "Milo has never seen grass.",
+   "must": "MILO kneels, brushes snow away; only ice underneath",
+   "shot": "DETAIL",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "wide milo"
+   },
+   "look": "blueHour",
+   "attempts": 2,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-20.png",
+   "note": "weak: kneel + ice patch read small",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "wide",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 4
+   }
+  },
+  "21": {
+   "vo": "He wants to roll in it. Just *once*.",
+   "must": "MILO lies back making a snow angel, eyes closed, imagining (tiny wish)",
+   "shot": "TOP-DOWN",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "palette": "topDown",
+    "subject": "milo"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MISS",
+   "png": "stories/sunset-game/previs/row-21.png",
+   "reason": "no lie-on-back pose",
+   "render": {
+    "cam": {
+     "palette": "topDown",
+     "r": 3.2
+    },
+    "sec": 3.6
+   }
+  },
+  "22": {
+   "vo": "At sunset, Grandma pulls me inside.",
+   "must": "Sun low; GRANDMA pulls HERO through the door by the hood",
+   "shot": "GROUP",
+   "loc": "home",
+   "giant": null,
+   "cam": {
+    "tpl": "two grandma hero"
+   },
+   "look": "blueHour",
+   "attempts": 2,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-22.png",
+   "note": "weak: pull reads, hood not",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "two",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 3.2
+   }
+  },
+  "23": {
+   "vo": "\"The Giant can't see you in here.\"",
+   "must": "GRANDMA close, warm lamp light, soft smile (comforting lie)",
+   "shot": "CLOSE-UP",
+   "loc": "home",
+   "giant": null,
+   "cam": {
+    "tpl": "cu grandma"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-23.png",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "cu",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 3
+   }
+  },
+  "24": {
+   "vo": "Milo waves from the square. \"I pick Nobody.\"",
+   "must": "Through the frosted window: MILO in the square waving, points at the window",
+   "shot": "OTS through window",
+   "loc": "home",
+   "giant": null,
+   "cam": {
+    "tpl": "ots hero",
+    "subject": "milo"
+   },
+   "look": "blueHour",
+   "attempts": 2,
+   "verdict": "MISS",
+   "png": "stories/sunset-game/previs/row-24.png",
+   "reason": "no low window in homeDining",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "ots",
+      "swing": 30,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 3.2
+   }
+  },
+  "25": {
+   "vo": "\"Nobody picks Milo.\"",
+   "must": "HERO's hand on the glass; breath fog",
+   "shot": "CLOSE-UP",
+   "loc": "home",
+   "giant": null,
+   "cam": {
+    "tpl": "mcu hero"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MISS",
+   "png": "stories/sunset-game/previs/row-25.png",
+   "reason": "no low window in homeDining",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "mcu",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 3
+   }
+  },
+  "26": {
+   "vo": "I pull free from Grandma.",
+   "must": "HERO slips out of Grandma's grip, runs out the door (taboo starts)",
+   "shot": "GROUP",
+   "loc": "home",
+   "giant": null,
+   "cam": {
+    "tpl": "two hero grandma"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-26.png",
+   "note": "weak: reads as a scuffle",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "two",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 3.2
+   }
+  },
+  "27": {
+   "vo": "For the first time, I play at *sunset*.",
+   "must": "HERO runs into the sunset square, first time; low hero tilt, sun behind",
+   "shot": "LOW TILT, crash-in",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "wide hero"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MISS",
+   "png": "stories/sunset-game/previs/row-27.png",
+   "reason": "blue-hour look: no sun",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "wide",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 4
+   }
+  },
+  "28": {
+   "vo": "Then the ground shakes.",
+   "must": "Snow jumps on roofs, lanterns swing, kids stop (shake)",
+   "shot": "DRONE WIDE + shake",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "establish kA"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MISS",
+   "png": "stories/sunset-game/previs/row-28.png",
+   "reason": "shake invisible in a still",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "establish",
+      "swing": -15,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 4
+   }
+  },
+  "29": {
+   "vo": "The Giant walks out of the mountain.",
+   "must": "Giant rises from behind the mountain ridge (HOOK_POWER, drone wide)",
+   "shot": "DRONE WIDE, rise",
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "giant": "frameC"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-29.png",
+   "render": {
+    "cam": {
+     "giant": "frameC (shot C)"
+    },
+    "sec": 58.2
+   }
+  },
+  "30": {
+   "vo": "Glowing eyes. A beard made of *ice*.",
+   "must": "EYE_ECU: both glowing eyes + brow, tilt down to the icicle beard",
+   "shot": "DETAIL\u2192tilt (reveal grammar E6)",
+   "loc": "plaza",
+   "giant": "EYE_ECU",
+   "cam": {
+    "giant": "ecu"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-30.png",
+   "render": {
+    "kit": {
+     "kind": "ecu",
+     "preset": "EYE_ECU",
+     "face": null
+    },
+    "sec": 64.4
+   }
+  },
+  "31": {
+   "vo": "It says a name. *Crack.* That kid is ice.",
+   "must": "frostCall hit on a running kid: letters \u2192 ice block snaps shut",
+   "shot": "GROUP + impact frame",
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "tpl": "wide kG"
+   },
+   "look": "blueHour",
+   "attempts": 2,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-31.png",
+   "frost": {
+    "word": "JUNI",
+    "to": "kG",
+    "mode": "hit",
+    "at": "closed"
+   },
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "wide",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "frost": {
+     "word": "JUNI",
+     "mode": "hit",
+     "at": "closed",
+     "t": 1.313
+    },
+    "sec": 56.1
+   }
+  },
+  "32": {
+   "vo": "It turns to me and roars.",
+   "must": "Giant's head turns toward HERO (HOOK_POWER, low angle from hero)",
+   "shot": "LOW from hero",
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "giant": "shoulder"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-32.png",
+   "render": {
+    "kit": {
+     "kind": "shoulder",
+     "preset": "LEAN_DOWN",
+     "face": {
+      "occ": null
+     }
+    },
+    "sec": 66.1
+   }
+  },
+  "33": {
+   "vo": "\"*NOBODY!*\"",
+   "must": "Crash-zoom on the Giant roaring; NOBODY letters leave the mouth",
+   "shot": "CRASH-ZOOM",
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "giant": "mouth"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-33.png",
+   "frost": {
+    "word": "NOBODY",
+    "to": "hero",
+    "mode": "crumble",
+    "at": "leave"
+   },
+   "render": {
+    "cam": {
+     "giant": "mouth (ecu grammar, frame C zoomed)"
+    },
+    "frost": {
+     "word": "NOBODY",
+     "mode": "crumble",
+     "at": "leave",
+     "t": 0.4
+    },
+    "sec": 67.5
+   }
+  },
+  "34": {
+   "vo": "The letters fly at me and fall apart.",
+   "must": "frostCall crumble: NOBODY letters break apart into snow around HERO, untouched",
+   "shot": "GROUP",
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "giant": "shoulder",
+    "who": "hero"
+   },
+   "look": "blueHour",
+   "attempts": 2,
+   "verdict": "MISS",
+   "png": "stories/sunset-game/previs/row-34.png",
+   "reason": "letters break far above hero",
+   "frost": {
+    "word": "NOBODY",
+    "to": "hero",
+    "mode": "crumble",
+    "at": "fall"
+   },
+   "render": {
+    "cam": {
+     "giant": "shoulder (kit, C70r+2) on hero"
+    },
+    "frost": {
+     "word": "NOBODY",
+     "mode": "crumble",
+     "at": "fall",
+     "t": 1.232
+    },
+    "sec": 67.8
+   }
+  },
+  "35": {
+   "vo": "Everyone says it means nobody escapes.",
+   "must": "Kids around him whisper, shrugging (red herring)",
+   "shot": "GROUP",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "wide hero"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-35.png",
+   "note": "weak: whisper reads as shrug only",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "wide",
+      "swing": 15,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 4
+   }
+  },
+  "36": {
+   "vo": "The sun touches the mountain.",
+   "must": "Sun's last sliver on the mountain rim (clock)",
+   "shot": "DETAIL",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "giant": "frameC"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MISS",
+   "png": "stories/sunset-game/previs/row-36.png",
+   "reason": "blue-hour look: no sun",
+   "render": {
+    "cam": {
+     "giant": "frameC (shot C)"
+    },
+    "sec": 3.4
+   }
+  },
+  "37": {
+   "vo": "Milo is the last kid running.",
+   "must": "MILO sprinting, the last runner, ice blocks all around (tracking)",
+   "shot": "TRACK",
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "tpl": "wide milo"
+   },
+   "look": "blueHour",
+   "attempts": 2,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-37.png",
+   "note": "weak: few blocks in frame",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "wide",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 56.1
+   }
+  },
+  "38": {
+   "vo": "\"*MILO!*\"",
+   "must": "Crash-zoom on the Giant calling MILO; letters leave the mouth and chase him",
+   "shot": "CRASH-ZOOM on Giant",
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "giant": "mouth"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-38.png",
+   "frost": {
+    "word": "MILO",
+    "to": "milo",
+    "mode": "hit",
+    "at": "leave"
+   },
+   "render": {
+    "cam": {
+     "giant": "mouth (ecu grammar, frame C zoomed)"
+    },
+    "frost": {
+     "word": "MILO",
+     "mode": "hit",
+     "at": "leave",
+     "t": 0.28
+    },
+    "sec": 66.6
+   }
+  },
+  "39": {
+   "vo": "The letters hit his back. *Crack.*",
+   "must": "frostCall hit: letters hit MILO's back mid-stride, ice snaps shut, frozen reaching toward HERO",
+   "shot": "IMPACT freeze-frame",
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "tpl": "wide milo"
+   },
+   "look": "blueHour",
+   "attempts": 2,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-39.png",
+   "note": "weak: ice block frosty, letters gone",
+   "frost": {
+    "word": "MILO",
+    "to": "milo",
+    "mode": "hit",
+    "at": "closed"
+   },
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "wide",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "frost": {
+     "word": "MILO",
+     "mode": "hit",
+     "at": "closed",
+     "t": 1.313
+    },
+    "sec": 64.4
+   }
+  },
+  "40": {
+   "vo": "The whistle is seconds away.",
+   "must": "A grown-up raises a whistle to his lips [PLACEHOLDER whistle prop ok]",
+   "shot": "DETAIL",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "cu dad"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-40.png",
+   "note": "[PLACEHOLDER] WHISTLE",
+   "placeholder": [
+    "WHISTLE"
+   ],
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "cu",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 3.9
+   }
+  },
+  "41": {
+   "vo": "And spring never comes.",
+   "must": "HERO's hand on Milo's ice block; nothing happens; his face reflected in the ice",
+   "shot": "CLOSE-UP",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "ots milo",
+    "subject": "hero"
+   },
+   "look": "blueHour",
+   "attempts": 2,
+   "verdict": "MISS",
+   "png": "stories/sunset-game/previs/row-41.png",
+   "reason": "no reflection; ice reads murky",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "ots",
+      "swing": -45,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 4
+   }
+  },
+  "42": {
+   "vo": "The Giant's eyes find me again.",
+   "must": "EYE_ECU: the Giant's glowing eyes find HERO again",
+   "shot": "CLOSE on eyes",
+   "loc": "plaza",
+   "giant": "EYE_ECU",
+   "cam": {
+    "giant": "ecu"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-42.png",
+   "render": {
+    "kit": {
+     "kind": "ecu",
+     "preset": "EYE_ECU",
+     "face": null
+    },
+    "sec": 64.5
+   }
+  },
+  "43": {
+   "vo": "\"*NOBODY!*\"",
+   "must": "LEAN_DOWN: a softer NOBODY, letters drift down like snow on HERO",
+   "shot": "GROUP",
+   "loc": "plaza",
+   "giant": "LEAN_DOWN",
+   "cam": {
+    "giant": "shoulder"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-43.png",
+   "frost": {
+    "word": "NOBODY",
+    "to": "hero",
+    "mode": "crumble",
+    "at": "fall"
+   },
+   "render": {
+    "cam": {
+     "giant": "shoulder (kit, C70r+2)"
+    },
+    "frost": {
+     "word": "NOBODY",
+     "mode": "crumble",
+     "at": "fall",
+     "t": 1.232
+    },
+    "sec": 81.3
+   }
+  },
+  "44": {
+   "vo": "It isn't a threat.",
+   "must": "HERO looks up; realisation face (close-up, push)",
+   "shot": "CLOSE-UP, push",
+   "loc": "plaza",
+   "giant": "LEAN_DOWN",
+   "cam": {
+    "tpl": "mcu hero"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-44.png",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "mcu",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 79.4
+   }
+  },
+  "45": {
+   "vo": "It's calling *me*.",
+   "must": "LEAN_DOWN two-shot: low over HERO's shoulder, the Giant peering at him",
+   "shot": "TWO-SHOT (scale)",
+   "loc": "plaza",
+   "giant": "LEAN_DOWN",
+   "cam": {
+    "giant": "shoulder"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-45.png",
+   "render": {
+    "kit": {
+     "kind": "shoulder",
+     "preset": "LEAN_DOWN",
+     "face": {
+      "occ": null
+     }
+    },
+    "sec": 80.6
+   }
+  },
+  "46": {
+   "vo": "Every night. For twelve years.",
+   "must": "Flashback triptych: same roar through Grandma's window, HERO smaller each time",
+   "shot": "DETAIL triptych",
+   "loc": "home",
+   "giant": null,
+   "cam": {
+    "tpl": "ms hero"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MISS",
+   "png": "stories/sunset-game/previs/row-46.png",
+   "reason": "triptych needs three hero sizes",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "ms",
+      "swing": 15,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 3.1
+   }
+  },
+  "47": {
+   "vo": "The Giant isn't hunting us.",
+   "must": "TIRED_HUNCH: Giant slumped over the town, dim eyes, not attacking",
+   "shot": "GROUP",
+   "loc": "plaza",
+   "giant": "TIRED_HUNCH",
+   "cam": {
+    "giant": "plaza"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-47.png",
+   "render": {
+    "kit": {
+     "kind": "plaza",
+     "preset": "TIRED_HUNCH",
+     "face": null
+    },
+    "sec": 15.8
+   }
+  },
+  "48": {
+   "vo": "It's stuck being *It*.",
+   "must": "IT_MARK: frost letters 'IT' form on the Giant's chest",
+   "shot": "DETAIL",
+   "loc": "plaza",
+   "giant": "IT_MARK",
+   "cam": {
+    "giant": "plaza"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-48.png",
+   "render": {
+    "kit": {
+     "kind": "plaza",
+     "preset": "IT_MARK",
+     "face": null
+    },
+    "sec": 16.5
+   }
+  },
+  "49": {
+   "vo": "The game can't end while one kid can't freeze.",
+   "must": "Top-down: whole square of ice blocks, one standing figure in the middle",
+   "shot": "TOP-DOWN",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "palette": "topDown",
+    "subject": "hero"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-49.png",
+   "note": "weak: hero tiny from above",
+   "render": {
+    "cam": {
+     "palette": "topDown",
+     "r": 13.2
+    },
+    "sec": 3.9
+   }
+  },
+  "50": {
+   "vo": "The winter\u2026",
+   "must": "Silence 0.8 s; HERO alone, snow falling",
+   "shot": "CLOSE, held",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "mcu hero"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-50.png",
+   "note": "weak: snow fall faint",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "mcu",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 3.9
+   }
+  },
+  "51": {
+   "vo": "is *me*.",
+   "must": "HERO's face drops",
+   "shot": "CLOSE-UP",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "mcu hero"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-51.png",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "mcu",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 3.8
+   }
+  },
+  "52": {
+   "vo": "Not my fault. Just my name.",
+   "must": "HERO looks at his own name tag/scarf",
+   "shot": "DETAIL",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "mcu hero"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MISS",
+   "png": "stories/sunset-game/previs/row-52.png",
+   "reason": "hero has no tag/scarf",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "mcu",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 3.9
+   }
+  },
+  "53": {
+   "vo": "The game ends when nobody's left.",
+   "must": "The maypole banner again (rhyme of row 9) [PLACEHOLDER ok]",
+   "shot": "DETAIL (rhyme)",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "insert": "MAYPOLE BANNER"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-53.png",
+   "note": "[PLACEHOLDER] MAYPOLE BANNER",
+   "placeholder": [
+    "MAYPOLE BANNER"
+   ],
+   "render": {
+    "cam": {
+     "tpl": "insert",
+     "prop": "MAYPOLE BANNER"
+    },
+    "sec": 3.3
+   }
+  },
+  "54": {
+   "vo": "Every kid is frozen. Only I'm standing.",
+   "must": "Drone wide: everyone frozen, only HERO standing",
+   "shot": "DRONE WIDE",
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "tpl": "wide hero"
+   },
+   "look": "blueHour",
+   "attempts": 2,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-54.png",
+   "note": "weak: wide, not drone height",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "wide",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 57.5
+   }
+  },
+  "55": {
+   "vo": "So I stay.",
+   "must": "HERO plants his feet, doesn't run, faces the Giant",
+   "shot": "LOW HERO TILT",
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "giant": "shoulder"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-55.png",
+   "render": {
+    "kit": {
+     "kind": "shoulder",
+     "preset": "LEAN_DOWN",
+     "face": {
+      "occ": null
+     }
+    },
+    "sec": 65.1
+   }
+  },
+  "56": {
+   "vo": "\"*Nobody's* left.\"",
+   "must": "HERO shouts up at the Giant",
+   "shot": "CLOSE-UP",
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "tpl": "mcu hero"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-56.png",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "mcu",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 64.6
+   }
+  },
+  "57": {
+   "vo": "The whistle blows.",
+   "must": "Whistle blows; sound ring ripples [PLACEHOLDER ok]",
+   "shot": "DETAIL",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "wide dad"
+   },
+   "look": "blueHour",
+   "attempts": 3,
+   "verdict": "MISS",
+   "png": "stories/sunset-game/previs/row-57.png",
+   "reason": "sound ring not visible",
+   "note": "[PLACEHOLDER] WHISTLE",
+   "placeholder": [
+    "WHISTLE"
+   ],
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "wide",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 3.8
+   }
+  },
+  "58": {
+   "vo": "Every ice block *bursts* into petals.",
+   "must": "THAW WAVE: every ice block bursts into petals, snow \u2192 grass [PLACEHOLDER: B5 not built; stage it with existing melt + petals + shockwave]",
+   "shot": "DRONE WIDE (twist shot = biggest change)",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "establish hero"
+   },
+   "look": "blueHour",
+   "attempts": 2,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-58.png",
+   "note": "[PLACEHOLDER] thaw wave staged: blocks melted 50 % + petals + shockwave (B5 not built)",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "establish",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 4.3
+   }
+  },
+  "59": {
+   "vo": "The Giant kneels. It smiles.",
+   "must": "KNEEL_SMILE: Giant kneels, gold eyes, closed-mouth smile",
+   "shot": "GROUP",
+   "loc": "plaza",
+   "giant": "KNEEL_SMILE",
+   "cam": {
+    "giant": "frameC"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-59.png",
+   "render": {
+    "cam": {
+     "giant": "frameC (shot C)"
+    },
+    "sec": 59.8
+   }
+  },
+  "60": {
+   "vo": "Then it blows home as snow.",
+   "must": "Giant dissolves into snow blowing back to the mountain [PLACEHOLDER ok: snow particles]",
+   "shot": "DRONE WIDE",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "giant": "frameC"
+   },
+   "look": "blueHour",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-60.png",
+   "note": "[PLACEHOLDER] SNOW PARTICLES (Giant dissolving)",
+   "placeholder": [
+    "SNOW PARTICLES (Giant dissolving)"
+   ],
+   "render": {
+    "cam": {
+     "giant": "frameC (shot C)"
+    },
+    "sec": 3.8
+   }
+  },
+  "61": {
+   "vo": "Milo falls face-first into the grass.",
+   "must": "MILO thawed, falls face-first into grass (laugh 3)",
+   "shot": "GROUP",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "wide milo"
+   },
+   "look": "spring",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-61.png",
+   "note": "spring look = dawn (village unsnowed)",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "wide",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 3.1
+   }
+  },
+  "62": {
+   "vo": "He just lies there, laughing.",
+   "must": "MILO rolling, laughing",
+   "shot": "TOP-DOWN",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "palette": "topDown",
+    "subject": "milo",
+    "r": 5.5
+   },
+   "look": "spring",
+   "attempts": 2,
+   "verdict": "MISS",
+   "png": "stories/sunset-game/previs/row-62.png",
+   "reason": "no lie-on-back pose",
+   "render": {
+    "cam": {
+     "palette": "topDown",
+     "r": 5.5
+    },
+    "sec": 3
+   }
+  },
+  "63": {
+   "vo": "\"I pick Nobody.\"",
+   "must": "MILO points up at HERO",
+   "shot": "CLOSE-UP",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "ms milo"
+   },
+   "look": "spring",
+   "attempts": 3,
+   "verdict": "MISS",
+   "png": "stories/sunset-game/previs/row-63.png",
+   "reason": "point verb not readable",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "ms",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 3.1
+   }
+  },
+  "64": {
+   "vo": "\"Nobody picks you *back*.\"",
+   "must": "HERO grins, flops down next to him",
+   "shot": "TWO-SHOT",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "two hero milo"
+   },
+   "look": "spring",
+   "attempts": 2,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-64.png",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "two",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 3.1
+   }
+  },
+  "65": {
+   "vo": "Grandma watches from the door.",
+   "must": "Grandma in the doorway, petals blowing past",
+   "shot": "GROUP",
+   "loc": "home",
+   "giant": null,
+   "cam": {
+    "tpl": "wide grandma"
+   },
+   "look": "spring",
+   "attempts": 2,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-65.png",
+   "note": "weak: petals faint",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "wide",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 2.9
+   }
+  },
+  "66": {
+   "vo": "She doesn't look surprised.",
+   "must": "Grandma close: knowing look, tiny nod (open question)",
+   "shot": "CLOSE-UP",
+   "loc": "home",
+   "giant": null,
+   "cam": {
+    "tpl": "cu grandma"
+   },
+   "look": "spring",
+   "attempts": 1,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-66.png",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "cu",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 2.6
+   }
+  },
+  "67": {
+   "vo": "In this world, if the Giant says your name, you freeze.",
+   "must": "Visual rhyme of frame 0: same angle, now spring: grass, petals, kids running, no Giant",
+   "shot": "DRONE WIDE\u2192 push to two-shot",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "giant": "frameC"
+   },
+   "look": "spring",
+   "attempts": 2,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-67.png",
+   "note": "spring look = dawn; frame C angle, no Giant",
+   "render": {
+    "cam": {
+     "giant": "frameC (shot C)"
+    },
+    "sec": 3.3
+   }
+  },
+  "68": {
+   "vo": "Mine melted the *whole world*.",
+   "must": "FINAL: two-shot HERO + MILO in grass, brightest held frame; ends 0.85 s after last word",
+   "shot": "TWO-SHOT held",
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "two hero milo"
+   },
+   "look": "spring",
+   "attempts": 2,
+   "verdict": "MATCH",
+   "png": "stories/sunset-game/previs/row-68.png",
+   "render": {
+    "cam": {
+     "tpl": {
+      "kind": "two",
+      "swing": 0,
+      "pull": 1,
+      "safety": 0,
+      "ok": true,
+      "share": null,
+      "clear": true
+     }
+    },
+    "sec": 3.3
+   }
+  }
+ },
+ "match": "45/68"
+}

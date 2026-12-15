@@ -1,0 +1,2349 @@
+{
+ "note": "sunset-game PREVIS staging (data). Per row: loc (plaza | class | home), look (blueHour = frame C | spring), giant preset (stories/sunset-game/blockout/presets.json) or null, cast p {actor: [x, z, yaw, pose, face]} = offsets from the location's street anchor (yaw 120 = facing camera C / away from the Giant, -60 = facing the Giant), ice [actors frozen in the world's own ice block kit], patch [[x, z]] flat ice patches (same kit), cam = ONE of {tpl: camtpl template 'kind [names]', subject} | {giant: frameC | shoulder | plaza | ecu | mouth} (the Giant kit's own solved cameras) | {palette: topDown | highDrone, subject} | {insert: placeholder}; frost {word, to, mode hit|crumble, at: 'mid' | 'split' | 'fall' | 'closed' | 'impact' | 'leave'}; it (IT_MARK time); ph [[name, x, y, z, w, h, d]] = [PLACEHOLDER] grey labelled stand-ins (only where the row allows one); fx [engine effects]; k = seconds into the verbs at the still.",
+ "cast": {
+  "hero": {
+   "troupe": "HERO"
+  },
+  "milo": {
+   "troupe": "LEAD",
+   "costume": "ROCCO"
+  },
+  "grandma": {
+   "troupe": "ADULT_F",
+   "costume": "BUSLADY"
+  },
+  "teacher": {
+   "troupe": "ADULT_F",
+   "costume": "TEACHER"
+  },
+  "kA": {
+   "troupe": "LEAD"
+  },
+  "kB": {
+   "troupe": "LITTLE"
+  },
+  "kC": {
+   "troupe": "DUMMY",
+   "costume": "STUDENT_A"
+  },
+  "kD": {
+   "troupe": "DUMMY",
+   "costume": "STUDENT_B"
+  },
+  "kE": {
+   "troupe": "DUMMY",
+   "costume": "STUDENT_C"
+  },
+  "kF": {
+   "troupe": "SECOND",
+   "costume": "KIRA"
+  },
+  "kG": {
+   "troupe": "LITTLE",
+   "costume": "JUNI"
+  },
+  "kH": {
+   "troupe": "SECOND",
+   "costume": "KID"
+  },
+  "kI": {
+   "troupe": "LITTLE",
+   "costume": "LULU"
+  },
+  "kK": {
+   "troupe": "RIVAL",
+   "costume": "DAX"
+  },
+  "kL": {
+   "troupe": "SECOND",
+   "costume": "LILA"
+  },
+  "dad": {
+   "troupe": "ELDER",
+   "costume": "DAD_FB"
+  },
+  "mom": {
+   "troupe": "ADULT_F",
+   "costume": "MOM"
+  },
+  "mail": {
+   "troupe": "ELDER",
+   "costume": "MAILMAN"
+  }
+ },
+ "rows": {
+  "1": {
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "giant": "frameC"
+   },
+   "ice": [
+    "kA",
+    "kB",
+    "kC"
+   ],
+   "p": {
+    "kA": [
+     11.8,
+     -26.19,
+     116.2,
+     "run",
+     "shock"
+    ],
+    "kB": [
+     8.87,
+     -30.59,
+     119.8,
+     "run",
+     "shock"
+    ],
+    "kC": [
+     7.73,
+     -20.97,
+     154,
+     "run",
+     "shock"
+    ],
+    "hero": [
+     0.83,
+     -32.23,
+     -90,
+     "idle",
+     "neutral"
+    ],
+    "milo": [
+     4.2,
+     -25.5,
+     125,
+     "run",
+     "panic"
+    ]
+   }
+  },
+  "2": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "wide kB"
+   },
+   "ice": [
+    "kB"
+   ],
+   "p": {
+    "kB": [
+     8.87,
+     -30.59,
+     120,
+     "run",
+     "shock"
+    ]
+   }
+  },
+  "3": {
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "giant": "frameC"
+   },
+   "p": {
+    "milo": [
+     19.5,
+     -36.5,
+     -60,
+     "look_react",
+     "shock"
+    ],
+    "kD": [
+     8,
+     -26,
+     130,
+     "run",
+     "panic"
+    ],
+    "kA": [
+     11,
+     -30,
+     120,
+     "run",
+     "panic"
+    ]
+   },
+   "k": 0.9
+  },
+  "4": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "mcu hero"
+   },
+   "p": {
+    "hero": [
+     2,
+     -31,
+     120,
+     "idle",
+     "neutral"
+    ]
+   },
+   "fx": [
+    {
+     "type": "particles",
+     "preset": "steam",
+     "origin": {
+      "actor": "hero",
+      "offset": [
+       0.55,
+       3.0,
+       -0.32
+      ]
+     },
+     "dir": [
+      0.87,
+      0.25,
+      -0.5
+     ],
+     "cone": 0.5,
+     "speed": [
+      0.6,
+      1.1
+     ],
+     "scale": 0.18,
+     "count": 14,
+     "dur": 1.2,
+     "u": 0.7
+    }
+   ]
+  },
+  "5": {
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "giant": "shoulder",
+    "who": "hero"
+   },
+   "p": {
+    "hero": [
+     0.83,
+     -32.23,
+     120,
+     "idle",
+     "neutral"
+    ]
+   },
+   "frost": {
+    "word": "NOBODY",
+    "to": "hero",
+    "mode": "crumble",
+    "at": "split"
+   }
+  },
+  "6": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "establish kC"
+   },
+   "p": {
+    "kF": [
+     3,
+     -26,
+     -60,
+     "point",
+     "smirk"
+    ],
+    "kK": [
+     5,
+     -27.5,
+     -60,
+     "point",
+     "smirk"
+    ],
+    "kA": [
+     1.5,
+     -31,
+     120,
+     "cheer",
+     "grin"
+    ],
+    "kC": [
+     3.3,
+     -32,
+     120,
+     "idle",
+     "smile"
+    ],
+    "kD": [
+     5.1,
+     -33,
+     120,
+     "idle",
+     "smile"
+    ],
+    "kE": [
+     6.9,
+     -34,
+     120,
+     "idle",
+     "smile"
+    ],
+    "hero": [
+     11,
+     -36.5,
+     120,
+     "idle",
+     "neutral"
+    ]
+   }
+  },
+  "7": {
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "tpl": "establish kC"
+   },
+   "p": {
+    "kC": [
+     8,
+     -27,
+     120,
+     "run",
+     "grin"
+    ],
+    "kA": [
+     11,
+     -24,
+     100,
+     "run",
+     "grin"
+    ],
+    "kB": [
+     5,
+     -23,
+     150,
+     "run",
+     "laugh"
+    ],
+    "kD": [
+     12,
+     -31,
+     130,
+     "run",
+     "panic"
+    ],
+    "kE": [
+     3,
+     -29,
+     110,
+     "run",
+     "grin"
+    ],
+    "milo": [
+     6,
+     -33,
+     140,
+     "run",
+     "grin"
+    ],
+    "dad": [
+     -4,
+     -22,
+     120,
+     "arms_cross",
+     "neutral"
+    ],
+    "mom": [
+     -6,
+     -24,
+     120,
+     "idle",
+     "smile"
+    ],
+    "mail": [
+     16,
+     -20,
+     150,
+     "idle",
+     "smile"
+    ]
+   }
+  },
+  "8": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "wide kB"
+   },
+   "ice": [
+    "kB"
+   ],
+   "p": {
+    "kB": [
+     8.87,
+     -30.59,
+     120,
+     "idle",
+     "sleepy"
+    ],
+    "mom": [
+     10.8,
+     -30.0,
+     -110,
+     "reach_for",
+     "warm"
+    ]
+   },
+   "k": 1.2
+  },
+  "9": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "insert": "MAYPOLE BANNER"
+   },
+   "ph": [
+    [
+     "MAYPOLE BANNER",
+     5,
+     7,
+     -26,
+     3.2,
+     4.2,
+     0.2
+    ]
+   ]
+  },
+  "10": {
+   "loc": "class",
+   "giant": null,
+   "cam": {
+    "tpl": "ms teacher"
+   },
+   "p": {
+    "teacher": [
+     -2,
+     -8.2,
+     -45,
+     "idle",
+     "neutral"
+    ],
+    "kE": [
+     -5,
+     -3.8,
+     180,
+     "idle",
+     "neutral"
+    ],
+    "kF": [
+     1,
+     -3.8,
+     180,
+     "idle",
+     "neutral"
+    ],
+    "hero": [
+     7,
+     -3.8,
+     180,
+     "idle",
+     "neutral"
+    ]
+   }
+  },
+  "11": {
+   "loc": "class",
+   "giant": null,
+   "cam": {
+    "tpl": "cu teacher"
+   },
+   "p": {
+    "teacher": [
+     -2,
+     -8.2,
+     10,
+     "lookAtLens",
+     "thinking"
+    ],
+    "kC": [
+     -5,
+     1,
+     180,
+     "idle",
+     "neutral"
+    ],
+    "kD": [
+     1,
+     1,
+     180,
+     "idle",
+     "neutral"
+    ]
+   }
+  },
+  "12": {
+   "loc": "class",
+   "giant": null,
+   "cam": {
+    "tpl": "ots hero",
+    "subject": "teacher"
+   },
+   "p": {
+    "teacher": [
+     -2,
+     -8.2,
+     -15,
+     "look_around",
+     "neutral"
+    ],
+    "hero": [
+     1,
+     -3.8,
+     180,
+     "announce",
+     "determined"
+    ],
+    "kC": [
+     -5,
+     -3.8,
+     180,
+     "idle",
+     "neutral"
+    ],
+    "kD": [
+     7,
+     -3.8,
+     180,
+     "idle",
+     "neutral"
+    ]
+   },
+   "k": 0.9
+  },
+  "13": {
+   "loc": "class",
+   "giant": null,
+   "cam": {
+    "tpl": "ots teacher",
+    "subject": "hero"
+   },
+   "p": {
+    "teacher": [
+     -2,
+     -8.2,
+     20,
+     "idle",
+     "laugh"
+    ],
+    "hero": [
+     1,
+     -3.8,
+     150,
+     "announce",
+     "embarrassed"
+    ],
+    "kC": [
+     -5,
+     -3.8,
+     160,
+     "idle",
+     "laugh"
+    ],
+    "kD": [
+     7,
+     -3.8,
+     -160,
+     "idle",
+     "laugh"
+    ],
+    "kE": [
+     -5,
+     1,
+     170,
+     "idle",
+     "laugh"
+    ],
+    "kF": [
+     4,
+     1,
+     180,
+     "idle",
+     "laugh"
+    ]
+   },
+   "k": 0.9
+  },
+  "14": {
+   "loc": "home",
+   "giant": null,
+   "cam": {
+    "insert": "CAKE 12 SNOWFLAKES"
+   },
+   "ph": [
+    [
+     "CAKE 12 SNOWFLAKES",
+     -2,
+     3.2,
+     0.2,
+     1.6,
+     1.0,
+     1.6
+    ]
+   ]
+  },
+  "15": {
+   "loc": "home",
+   "giant": null,
+   "cam": {
+    "tpl": "wide hero"
+   },
+   "p": {
+    "hero": [
+     -5,
+     -5.2,
+     0,
+     "idle",
+     "neutral"
+    ],
+    "grandma": [
+     -2.4,
+     -5.0,
+     0,
+     "reach_for",
+     "warm"
+    ]
+   },
+   "ph": [
+    [
+     "CAKE 12 SNOWFLAKES",
+     -3.6,
+     2.9,
+     -3.6,
+     1.6,
+     1.0,
+     1.6
+    ]
+   ]
+  },
+  "16": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "two milo hero"
+   },
+   "p": {
+    "milo": [
+     3,
+     -27,
+     -150,
+     "point",
+     "grin"
+    ],
+    "hero": [
+     1.6,
+     -29.8,
+     30,
+     "idle",
+     "neutral"
+    ],
+    "kD": [
+     6,
+     -25.5,
+     -160,
+     "idle",
+     "neutral"
+    ],
+    "kE": [
+     0,
+     -25,
+     -160,
+     "idle",
+     "neutral"
+    ]
+   }
+  },
+  "17": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "cu milo"
+   },
+   "p": {
+    "milo": [
+     3,
+     -27,
+     120,
+     "point",
+     "grin"
+    ]
+   }
+  },
+  "18": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "ms hero"
+   },
+   "p": {
+    "hero": [
+     2,
+     -31,
+     120,
+     "point",
+     "smile"
+    ]
+   },
+   "k": 1.0
+  },
+  "19": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "wide kD"
+   },
+   "p": {
+    "kD": [
+     4,
+     -28,
+     120,
+     "facepalm",
+     "disgust"
+    ],
+    "kE": [
+     5,
+     -26.26,
+     120,
+     "facepalm",
+     "nervous_laugh"
+    ],
+    "kC": [
+     3,
+     -29.74,
+     120,
+     "shrug",
+     "sad_soft"
+    ]
+   },
+   "k": 1.0
+  },
+  "20": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "wide milo"
+   },
+   "patch": [
+    [
+     4.6,
+     -29.6
+    ]
+   ],
+   "p": {
+    "milo": [
+     4,
+     -28,
+     160,
+     "comfort_kneel",
+     "thinking"
+    ]
+   },
+   "k": 0.9
+  },
+  "21": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "palette": "topDown",
+    "subject": "milo"
+   },
+   "p": {
+    "milo": [
+     4,
+     -28,
+     120,
+     "trip_fall",
+     "sleepy"
+    ]
+   },
+   "k": 1.2
+  },
+  "22": {
+   "loc": "home",
+   "giant": null,
+   "cam": {
+    "tpl": "two grandma hero"
+   },
+   "p": {
+    "grandma": [
+     6.0,
+     0.5,
+     -90,
+     "tug_pull",
+     "determined"
+    ],
+    "hero": [
+     8.2,
+     0.5,
+     -90,
+     "walk",
+     "shock"
+    ]
+   },
+   "k": 0.6
+  },
+  "23": {
+   "loc": "home",
+   "giant": null,
+   "cam": {
+    "tpl": "cu grandma"
+   },
+   "p": {
+    "grandma": [
+     -3,
+     -1,
+     30,
+     "idle",
+     "warm"
+    ]
+   }
+  },
+  "24": {
+   "loc": "home",
+   "giant": null,
+   "cam": {
+    "tpl": "ots hero",
+    "subject": "milo"
+   },
+   "p": {
+    "hero": [
+     7,
+     -0.5,
+     90,
+     "idle",
+     "neutral"
+    ],
+    "milo": [
+     13.5,
+     0.5,
+     -90,
+     "point",
+     "grin"
+    ]
+   }
+  },
+  "25": {
+   "loc": "home",
+   "giant": null,
+   "cam": {
+    "tpl": "mcu hero"
+   },
+   "p": {
+    "hero": [
+     7,
+     -0.5,
+     60,
+     "reach_for",
+     "sad_soft"
+    ]
+   },
+   "fx": [
+    {
+     "type": "particles",
+     "preset": "steam",
+     "origin": {
+      "actor": "hero",
+      "offset": [
+       0.55,
+       3.0,
+       0.32
+      ]
+     },
+     "dir": [
+      0.87,
+      0.25,
+      0.5
+     ],
+     "cone": 0.45,
+     "speed": [
+      0.3,
+      0.7
+     ],
+     "scale": 0.4,
+     "count": 8,
+     "dur": 1.2,
+     "u": 0.5
+    }
+   ]
+  },
+  "26": {
+   "loc": "home",
+   "giant": null,
+   "cam": {
+    "tpl": "two hero grandma"
+   },
+   "p": {
+    "hero": [
+     7.5,
+     0.5,
+     90,
+     "run",
+     "determined"
+    ],
+    "grandma": [
+     4.5,
+     0.5,
+     90,
+     "reach_for",
+     "shock"
+    ]
+   }
+  },
+  "27": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "wide hero"
+   },
+   "p": {
+    "hero": [
+     2,
+     -29,
+     120,
+     "run",
+     "determined"
+    ]
+   }
+  },
+  "28": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "establish kA"
+   },
+   "p": {
+    "kA": [
+     8,
+     -27,
+     -60,
+     "gasp_step_back",
+     "shock"
+    ],
+    "kC": [
+     5,
+     -25,
+     -60,
+     "flinch",
+     "shock"
+    ],
+    "kD": [
+     11,
+     -29,
+     -40,
+     "gasp_step_back",
+     "gasp"
+    ],
+    "milo": [
+     4,
+     -30,
+     -70,
+     "flinch",
+     "shock"
+    ],
+    "hero": [
+     1,
+     -28,
+     -60,
+     "idle",
+     "neutral"
+    ]
+   },
+   "fx": [
+    {
+     "type": "shake",
+     "dur": 1.2,
+     "amp": 0.5
+    }
+   ]
+  },
+  "29": {
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "giant": "frameC"
+   },
+   "p": {
+    "kA": [
+     11.8,
+     -26.19,
+     -60,
+     "gasp_step_back",
+     "terrified"
+    ],
+    "kB": [
+     8.87,
+     -30.59,
+     -60,
+     "idle",
+     "shock"
+    ],
+    "kC": [
+     7.73,
+     -20.97,
+     -60,
+     "flinch",
+     "shock"
+    ],
+    "hero": [
+     0.83,
+     -32.23,
+     -60,
+     "idle",
+     "neutral"
+    ],
+    "milo": [
+     4.2,
+     -25.5,
+     -60,
+     "gasp_step_back",
+     "shock"
+    ]
+   }
+  },
+  "30": {
+   "loc": "plaza",
+   "giant": "EYE_ECU",
+   "cam": {
+    "giant": "ecu"
+   },
+   "p": {
+    "hero": [
+     0.83,
+     -32.23,
+     -60,
+     "idle",
+     "awe"
+    ]
+   }
+  },
+  "31": {
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "tpl": "wide kG"
+   },
+   "p": {
+    "kG": [
+     8,
+     -27,
+     120,
+     "run",
+     "panic"
+    ],
+    "kD": [
+     5,
+     -24,
+     140,
+     "run",
+     "panic"
+    ]
+   },
+   "frost": {
+    "word": "JUNI",
+    "to": "kG",
+    "mode": "hit",
+    "at": "closed"
+   }
+  },
+  "32": {
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "giant": "shoulder"
+   },
+   "p": {
+    "hero": [
+     0.83,
+     -32.23,
+     -60,
+     "idle",
+     "determined"
+    ]
+   }
+  },
+  "33": {
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "giant": "mouth"
+   },
+   "p": {
+    "hero": [
+     0.83,
+     -32.23,
+     -60,
+     "idle",
+     "determined"
+    ]
+   },
+   "frost": {
+    "word": "NOBODY",
+    "to": "hero",
+    "mode": "crumble",
+    "at": "leave"
+   }
+  },
+  "34": {
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "giant": "shoulder",
+    "who": "hero"
+   },
+   "p": {
+    "hero": [
+     0.83,
+     -32.23,
+     120,
+     "idle",
+     "neutral"
+    ],
+    "kD": [
+     5,
+     -29,
+     -60,
+     "flinch",
+     "shock"
+    ]
+   },
+   "frost": {
+    "word": "NOBODY",
+    "to": "hero",
+    "mode": "crumble",
+    "at": "fall"
+   }
+  },
+  "35": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "wide hero"
+   },
+   "p": {
+    "hero": [
+     2,
+     -31,
+     120,
+     "idle",
+     "neutral"
+    ],
+    "kC": [
+     4.3,
+     -30,
+     100,
+     "shrug",
+     "nervous_laugh"
+    ],
+    "kE": [
+     -0.3,
+     -30,
+     140,
+     "shrug",
+     "thinking"
+    ],
+    "kF": [
+     3.4,
+     -28.5,
+     120,
+     "open_palms",
+     "thinking"
+    ]
+   },
+   "k": 0.9
+  },
+  "36": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "giant": "frameC"
+   }
+  },
+  "37": {
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "tpl": "wide milo"
+   },
+   "ice": [
+    "kA",
+    "kB",
+    "kC",
+    "kD"
+   ],
+   "p": {
+    "milo": [
+     5,
+     -29,
+     120,
+     "run",
+     "panic"
+    ],
+    "kA": [
+     9,
+     -26,
+     116,
+     "run",
+     "shock"
+    ],
+    "kB": [
+     2,
+     -33,
+     120,
+     "run",
+     "shock"
+    ],
+    "kC": [
+     8,
+     -32,
+     150,
+     "run",
+     "shock"
+    ],
+    "kD": [
+     2.5,
+     -25,
+     100,
+     "run",
+     "shock"
+    ]
+   }
+  },
+  "38": {
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "giant": "mouth"
+   },
+   "p": {
+    "milo": [
+     5,
+     -29,
+     120,
+     "run",
+     "panic"
+    ]
+   },
+   "frost": {
+    "word": "MILO",
+    "to": "milo",
+    "mode": "hit",
+    "at": "leave"
+   }
+  },
+  "39": {
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "tpl": "wide milo"
+   },
+   "p": {
+    "milo": [
+     5,
+     -29,
+     120,
+     "reach_for",
+     "shock"
+    ],
+    "hero": [
+     1,
+     -32,
+     -60,
+     "idle",
+     "shock"
+    ]
+   },
+   "frost": {
+    "word": "MILO",
+    "to": "milo",
+    "mode": "hit",
+    "at": "closed"
+   }
+  },
+  "40": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "cu dad"
+   },
+   "p": {
+    "dad": [
+     -2,
+     -24,
+     120,
+     "sip",
+     "determined"
+    ]
+   },
+   "ph": [
+    [
+     "WHISTLE",
+     0,
+     0,
+     0,
+     0.35,
+     0.25,
+     0.6,
+     "dad"
+    ]
+   ],
+   "k": 0.8
+  },
+  "41": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "ots milo",
+    "subject": "hero"
+   },
+   "ice": [
+    "milo"
+   ],
+   "p": {
+    "milo": [
+     5,
+     -29,
+     120,
+     "reach_for",
+     "shock"
+    ],
+    "hero": [
+     7.6,
+     -31,
+     -60,
+     "reach_for",
+     "sad_soft"
+    ]
+   }
+  },
+  "42": {
+   "loc": "plaza",
+   "giant": "EYE_ECU",
+   "cam": {
+    "giant": "ecu"
+   },
+   "p": {
+    "hero": [
+     0.83,
+     -32.23,
+     -60,
+     "idle",
+     "awe"
+    ]
+   }
+  },
+  "43": {
+   "loc": "plaza",
+   "giant": "LEAN_DOWN",
+   "cam": {
+    "giant": "shoulder"
+   },
+   "p": {
+    "hero": [
+     0.83,
+     -32.23,
+     -60,
+     "idle",
+     "awe"
+    ]
+   },
+   "frost": {
+    "word": "NOBODY",
+    "to": "hero",
+    "mode": "crumble",
+    "at": "fall"
+   }
+  },
+  "44": {
+   "loc": "plaza",
+   "giant": "LEAN_DOWN",
+   "cam": {
+    "tpl": "mcu hero"
+   },
+   "p": {
+    "hero": [
+     2,
+     -31,
+     150,
+     "idle",
+     "awe"
+    ]
+   }
+  },
+  "45": {
+   "loc": "plaza",
+   "giant": "LEAN_DOWN",
+   "cam": {
+    "giant": "shoulder"
+   },
+   "p": {
+    "hero": [
+     0.83,
+     -32.23,
+     -60,
+     "idle",
+     "awe"
+    ]
+   }
+  },
+  "46": {
+   "loc": "home",
+   "giant": null,
+   "cam": {
+    "tpl": "ms hero"
+   },
+   "p": {
+    "hero": [
+     7,
+     -0.5,
+     90,
+     "idle",
+     "shock"
+    ]
+   }
+  },
+  "47": {
+   "loc": "plaza",
+   "giant": "TIRED_HUNCH",
+   "cam": {
+    "giant": "plaza"
+   },
+   "ice": [
+    "kA",
+    "kB",
+    "kC"
+   ],
+   "p": {
+    "kA": [
+     11.8,
+     -26.19,
+     116.2,
+     "run",
+     "shock"
+    ],
+    "kB": [
+     8.87,
+     -30.59,
+     119.8,
+     "run",
+     "shock"
+    ],
+    "kC": [
+     7.73,
+     -20.97,
+     154,
+     "run",
+     "shock"
+    ],
+    "hero": [
+     0.83,
+     -32.23,
+     -60,
+     "idle",
+     "sad_soft"
+    ]
+   }
+  },
+  "48": {
+   "loc": "plaza",
+   "giant": "IT_MARK",
+   "cam": {
+    "giant": "plaza"
+   },
+   "it": 1.0,
+   "p": {
+    "hero": [
+     0.83,
+     -32.23,
+     -60,
+     "idle",
+     "awe"
+    ]
+   }
+  },
+  "49": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "palette": "topDown",
+    "subject": "hero"
+   },
+   "ice": [
+    "kA",
+    "kB",
+    "kC",
+    "kD",
+    "kE",
+    "kF",
+    "kG",
+    "kH",
+    "kI",
+    "kK",
+    "milo"
+   ],
+   "p": {
+    "hero": [
+     4,
+     -28,
+     120,
+     "idle",
+     "neutral"
+    ],
+    "kA": [
+     9,
+     -26,
+     116,
+     "run",
+     "shock"
+    ],
+    "kB": [
+     0,
+     -33,
+     120,
+     "run",
+     "shock"
+    ],
+    "kC": [
+     8,
+     -32,
+     150,
+     "run",
+     "shock"
+    ],
+    "kD": [
+     -1,
+     -24,
+     100,
+     "run",
+     "shock"
+    ],
+    "kE": [
+     12,
+     -30,
+     120,
+     "run",
+     "shock"
+    ],
+    "kF": [
+     4,
+     -21,
+     140,
+     "run",
+     "shock"
+    ],
+    "kG": [
+     -3,
+     -29,
+     110,
+     "run",
+     "shock"
+    ],
+    "kH": [
+     5,
+     -35,
+     130,
+     "run",
+     "shock"
+    ],
+    "kI": [
+     13,
+     -23,
+     120,
+     "run",
+     "shock"
+    ],
+    "kK": [
+     -4,
+     -35,
+     100,
+     "run",
+     "shock"
+    ],
+    "milo": [
+     2,
+     -29.5,
+     120,
+     "reach_for",
+     "shock"
+    ]
+   }
+  },
+  "50": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "mcu hero"
+   },
+   "p": {
+    "hero": [
+     2,
+     -31,
+     120,
+     "idle",
+     "sad_soft"
+    ]
+   },
+   "fx": [
+    {
+     "type": "particles",
+     "preset": "snow",
+     "origin": {
+      "actor": "hero",
+      "offset": [
+       0,
+       4,
+       0
+      ]
+     },
+     "area": [
+      14,
+      10,
+      14
+     ],
+     "dur": 4
+    }
+   ]
+  },
+  "51": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "mcu hero"
+   },
+   "p": {
+    "hero": [
+     2,
+     -31,
+     120,
+     "idle",
+     "sad_soft"
+    ]
+   }
+  },
+  "52": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "mcu hero"
+   },
+   "p": {
+    "hero": [
+     2,
+     -31,
+     120,
+     "knees_collapse",
+     "sad_soft"
+    ]
+   },
+   "k": 0.3
+  },
+  "53": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "insert": "MAYPOLE BANNER"
+   },
+   "ph": [
+    [
+     "MAYPOLE BANNER",
+     5,
+     7,
+     -26,
+     3.2,
+     4.2,
+     0.2
+    ]
+   ]
+  },
+  "54": {
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "tpl": "wide hero"
+   },
+   "ice": [
+    "kA",
+    "kB",
+    "kC",
+    "kD",
+    "kE",
+    "milo"
+   ],
+   "p": {
+    "hero": [
+     4,
+     -28,
+     120,
+     "idle",
+     "determined"
+    ],
+    "kA": [
+     9,
+     -26,
+     116,
+     "run",
+     "shock"
+    ],
+    "kB": [
+     0,
+     -33,
+     120,
+     "run",
+     "shock"
+    ],
+    "kC": [
+     8,
+     -32,
+     150,
+     "run",
+     "shock"
+    ],
+    "kD": [
+     -1,
+     -24,
+     100,
+     "run",
+     "shock"
+    ],
+    "kE": [
+     12,
+     -30,
+     120,
+     "run",
+     "shock"
+    ],
+    "milo": [
+     2,
+     -29.5,
+     120,
+     "reach_for",
+     "shock"
+    ]
+   }
+  },
+  "55": {
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "giant": "shoulder"
+   },
+   "ice": [
+    "milo"
+   ],
+   "p": {
+    "hero": [
+     0.83,
+     -32.23,
+     -60,
+     "arms_cross",
+     "determined"
+    ],
+    "milo": [
+     5,
+     -29,
+     120,
+     "reach_for",
+     "shock"
+    ]
+   }
+  },
+  "56": {
+   "loc": "plaza",
+   "giant": "HOOK_POWER",
+   "cam": {
+    "tpl": "mcu hero"
+   },
+   "p": {
+    "hero": [
+     2,
+     -31,
+     150,
+     "announce",
+     "yell"
+    ]
+   }
+  },
+  "57": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "wide dad"
+   },
+   "p": {
+    "dad": [
+     -2,
+     -24,
+     120,
+     "sip",
+     "determined"
+    ]
+   },
+   "ph": [
+    [
+     "WHISTLE",
+     0,
+     0,
+     0,
+     0.35,
+     0.25,
+     0.6,
+     "dad"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "ring",
+     "origin": {
+      "actor": "dad",
+      "offset": [
+       0,
+       0.2,
+       0
+      ]
+     },
+     "radius": 7,
+     "color": "#dbe8ff",
+     "dur": 1.0,
+     "u": 0.5
+    }
+   ],
+   "k": 0.8
+  },
+  "58": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "tpl": "establish hero"
+   },
+   "melt": 0.5,
+   "ice": [
+    "kA",
+    "kB",
+    "kC",
+    "kD",
+    "kE",
+    "milo"
+   ],
+   "p": {
+    "hero": [
+     4,
+     -28,
+     120,
+     "idle",
+     "awe"
+    ],
+    "kA": [
+     9,
+     -26,
+     116,
+     "run",
+     "shock"
+    ],
+    "kB": [
+     0,
+     -33,
+     120,
+     "run",
+     "shock"
+    ],
+    "kC": [
+     8,
+     -32,
+     150,
+     "run",
+     "shock"
+    ],
+    "kD": [
+     -1,
+     -24,
+     100,
+     "run",
+     "shock"
+    ],
+    "kE": [
+     12,
+     -30,
+     120,
+     "run",
+     "shock"
+    ],
+    "milo": [
+     2,
+     -29.5,
+     120,
+     "reach_for",
+     "shock"
+    ]
+   },
+   "fx": [
+    {
+     "type": "shockwave",
+     "origin": {
+      "actor": "hero",
+      "offset": [
+       0,
+       0.3,
+       0
+      ]
+     },
+     "radius": 30,
+     "dur": 1.5
+    },
+    {
+     "type": "particles",
+     "preset": "petals",
+     "origin": {
+      "actor": "kA",
+      "offset": [
+       0,
+       3,
+       0
+      ]
+     },
+     "count": 120,
+     "scale": 2.2,
+     "spread": 1.6,
+     "dur": 1.6
+    },
+    {
+     "type": "particles",
+     "preset": "petals",
+     "origin": {
+      "actor": "kB",
+      "offset": [
+       0,
+       3,
+       0
+      ]
+     },
+     "count": 120,
+     "scale": 2.2,
+     "spread": 1.6,
+     "dur": 1.6
+    },
+    {
+     "type": "particles",
+     "preset": "petals",
+     "origin": {
+      "actor": "kC",
+      "offset": [
+       0,
+       3,
+       0
+      ]
+     },
+     "count": 120,
+     "scale": 2.2,
+     "spread": 1.6,
+     "dur": 1.6
+    },
+    {
+     "type": "particles",
+     "preset": "petals",
+     "origin": {
+      "actor": "kD",
+      "offset": [
+       0,
+       3,
+       0
+      ]
+     },
+     "count": 120,
+     "scale": 2.2,
+     "spread": 1.6,
+     "dur": 1.6
+    },
+    {
+     "type": "particles",
+     "preset": "petals",
+     "origin": {
+      "actor": "kE",
+      "offset": [
+       0,
+       3,
+       0
+      ]
+     },
+     "count": 120,
+     "scale": 2.2,
+     "spread": 1.6,
+     "dur": 1.6
+    },
+    {
+     "type": "particles",
+     "preset": "petals",
+     "origin": {
+      "actor": "milo",
+      "offset": [
+       0,
+       3,
+       0
+      ]
+     },
+     "count": 120,
+     "scale": 2.2,
+     "spread": 1.6,
+     "dur": 1.6
+    }
+   ]
+  },
+  "59": {
+   "loc": "plaza",
+   "giant": "KNEEL_SMILE",
+   "cam": {
+    "giant": "frameC"
+   },
+   "p": {
+    "kA": [
+     11.8,
+     -26.19,
+     -60,
+     "cheer",
+     "awe"
+    ],
+    "kB": [
+     8.87,
+     -30.59,
+     -60,
+     "idle",
+     "awe"
+    ],
+    "kC": [
+     7.73,
+     -20.97,
+     -60,
+     "idle",
+     "smile"
+    ],
+    "hero": [
+     0.83,
+     -32.23,
+     -60,
+     "idle",
+     "smile"
+    ],
+    "milo": [
+     4.2,
+     -25.5,
+     -60,
+     "idle",
+     "awe"
+    ]
+   }
+  },
+  "60": {
+   "loc": "plaza",
+   "giant": null,
+   "cam": {
+    "giant": "frameC"
+   },
+   "ph": [
+    [
+     "SNOW PARTICLES (Giant dissolving)",
+     -220,
+     120,
+     170,
+     90,
+     120,
+     4
+    ]
+   ],
+   "p": {
+    "kA": [
+     11.8,
+     -26.19,
+     -60,
+     "idle",
+     "awe"
+    ],
+    "kB": [
+     8.87,
+     -30.59,
+     -60,
+     "idle",
+     "awe"
+    ],
+    "hero": [
+     0.83,
+     -32.23,
+     -60,
+     "idle",
+     "smile"
+    ],
+    "milo": [
+     4.2,
+     -25.5,
+     -60,
+     "cheer",
+     "awe"
+    ]
+   }
+  },
+  "61": {
+   "loc": "plaza",
+   "look": "spring",
+   "giant": null,
+   "cam": {
+    "tpl": "wide milo"
+   },
+   "p": {
+    "milo": [
+     4,
+     -28,
+     120,
+     "trip_fall",
+     "laugh"
+    ],
+    "hero": [
+     1,
+     -31,
+     60,
+     "idle",
+     "grin"
+    ]
+   },
+   "k": 1.0
+  },
+  "62": {
+   "loc": "plaza",
+   "look": "spring",
+   "giant": null,
+   "cam": {
+    "palette": "topDown",
+    "subject": "milo",
+    "r": 5.5
+   },
+   "p": {
+    "milo": [
+     4,
+     -28,
+     30,
+     "trip_fall",
+     "laugh"
+    ]
+   },
+   "k": 1.2
+  },
+  "63": {
+   "loc": "plaza",
+   "look": "spring",
+   "giant": null,
+   "cam": {
+    "tpl": "ms milo"
+   },
+   "p": {
+    "milo": [
+     4,
+     -28,
+     120,
+     "point",
+     "grin"
+    ]
+   },
+   "k": 1.0
+  },
+  "64": {
+   "loc": "plaza",
+   "look": "spring",
+   "giant": null,
+   "cam": {
+    "tpl": "two hero milo"
+   },
+   "p": {
+    "milo": [
+     8.87,
+     -30.59,
+     120,
+     "trip_fall",
+     "laugh"
+    ],
+    "hero": [
+     10.6,
+     -29.6,
+     120,
+     "comfort_kneel",
+     "grin"
+    ]
+   },
+   "k": 1.0
+  },
+  "65": {
+   "loc": "home",
+   "look": "spring",
+   "giant": null,
+   "cam": {
+    "tpl": "wide grandma"
+   },
+   "p": {
+    "grandma": [
+     9,
+     0.5,
+     -90,
+     "arms_cross",
+     "warm"
+    ]
+   },
+   "fx": [
+    {
+     "type": "particles",
+     "preset": "petals",
+     "origin": {
+      "actor": "grandma",
+      "offset": [
+       2.5,
+       3,
+       0
+      ]
+     },
+     "count": 120,
+     "scale": 2.2,
+     "spread": 1.6,
+     "dur": 1.6
+    }
+   ]
+  },
+  "66": {
+   "loc": "home",
+   "look": "spring",
+   "giant": null,
+   "cam": {
+    "tpl": "cu grandma"
+   },
+   "p": {
+    "grandma": [
+     9,
+     0.5,
+     -90,
+     "idle",
+     "smirk"
+    ]
+   }
+  },
+  "67": {
+   "loc": "plaza",
+   "look": "spring",
+   "giant": null,
+   "cam": {
+    "giant": "frameC"
+   },
+   "p": {
+    "kA": [
+     11.8,
+     -26.19,
+     116.2,
+     "run",
+     "laugh"
+    ],
+    "kB": [
+     8.87,
+     -30.59,
+     119.8,
+     "run",
+     "grin"
+    ],
+    "kC": [
+     7.73,
+     -20.97,
+     154,
+     "run",
+     "laugh"
+    ],
+    "hero": [
+     0.83,
+     -32.23,
+     -90,
+     "idle",
+     "grin"
+    ],
+    "milo": [
+     4.2,
+     -25.5,
+     125,
+     "run",
+     "laugh"
+    ]
+   },
+   "fx": [
+    {
+     "type": "particles",
+     "preset": "petals",
+     "origin": {
+      "actor": "kA",
+      "offset": [
+       0,
+       4,
+       0
+      ]
+     },
+     "count": 120,
+     "scale": 2.2,
+     "spread": 1.6,
+     "dur": 1.6
+    },
+    {
+     "type": "particles",
+     "preset": "petals",
+     "origin": {
+      "actor": "kB",
+      "offset": [
+       0,
+       4,
+       0
+      ]
+     },
+     "count": 120,
+     "scale": 2.2,
+     "spread": 1.6,
+     "dur": 1.6
+    },
+    {
+     "type": "particles",
+     "preset": "petals",
+     "origin": {
+      "actor": "kC",
+      "offset": [
+       0,
+       4,
+       0
+      ]
+     },
+     "count": 120,
+     "scale": 2.2,
+     "spread": 1.6,
+     "dur": 1.6
+    }
+   ]
+  },
+  "68": {
+   "loc": "plaza",
+   "look": "spring",
+   "giant": null,
+   "cam": {
+    "tpl": "two hero milo"
+   },
+   "p": {
+    "milo": [
+     8.87,
+     -30.59,
+     120,
+     "idle",
+     "laugh"
+    ],
+    "hero": [
+     9.87,
+     -28.85,
+     120,
+     "idle",
+     "grin"
+    ]
+   }
+  }
+ }
+}
