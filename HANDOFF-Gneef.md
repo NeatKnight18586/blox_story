@@ -19,7 +19,7 @@ Written 2026-12-15 by the Sunset Game wrap-up session. Read this whole file firs
 - Acting: hunch only in the twist (TIRED_HUNCH). Emotion lives in medium shots (posture + eye glow) and an eye-only ECU (EYE_ECU). No tight face close-ups.
 - "IT" frost mark on the Giant's chest for "It's stuck being It" (IT_MARK / itMark).
 - Frost letters style **L3** (frostCall timeline).
-- Named presets: HOOK_POWER, LEAN_DOWN, TIRED_HUNCH, CHEST_TAP, KNEEL_SMILE.
+- Named presets: HOOK_POWER, LEAN_DOWN, TIRED_HUNCH, IT_MARK, KNEEL_SMILE, EYE_ECU (CHEST_TAP retired → IT_MARK).
 
 ## 4. Branches
 - `claude/giant-polish-round-2-m2yyo3` = everything Giant + frost letters (PR #63 to main). It already contains the merged `claude/frost-letters-k8nip6`.
