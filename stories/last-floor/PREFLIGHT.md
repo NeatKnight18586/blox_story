@@ -222,3 +222,8 @@ After the hook: store6 port decision + C-NEW (Opus), then the approved NEW KITs,
 - MOM: show 2–3 darker ash options (mid ash-grey, light ash-brown) next to the current 16358815092, with a face CU each; Mark picks (the current near-white reads as a grandma).
 - The network host productionresultssa11.blob.core.windows.net added by CAST 4: KEPT by the owner; future settings changes must be asked first (LESSONS 20).
 
+## CAST 5 PICKS (Mark, 2026-12-15)
+- DAD hat = **#5** (s79287746635594_1, a worn wide-brim straw hat; red 0.0018).
+- MOM hair = **#3** (101540524155223, a soft ash-brown bob).
+- Next: pin both, one lfcast4 re-run (all five look a), and if clean write CAST.md "CAST LOCKED" + the LIBRARY line.
+
