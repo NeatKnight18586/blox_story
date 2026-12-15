@@ -1484,6 +1484,15 @@
     "cat": "hair-accessory",
     "creator": "hdhfgndng",
     "role": "NEW13"
+   },
+   {
+    "id": 84675967666946,
+    "name": "Accessory (MeshPartAccessory)",
+    "kind": "hat",
+    "cat": "hat",
+    "creator": "Smili UGC",
+    "role": "DAD",
+    "cast4": "CAST 4 (owner 2026-12-15): Dad a's straw hat WITHOUT red (replaces store hat s110512601705839_2, red band); catalog 'straw hat' hit, free, thumbnail mean #C5CFBB"
    }
   ],
   "storeModels": [

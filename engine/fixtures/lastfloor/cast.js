@@ -4,9 +4,10 @@
 // Light: a soft sky + one sun key, AgX (lookv3 GRADE_GLSL), as the sea-rope cast turntable (look-dev only; the episode lights them with its one HDRI + sun).
 // window.__lfcast:
 //   await show(list)            list = [{entry, name, x}] → builds every actor (strict), places it at x (front = +z, faces the camera); returns the build reports
-//   png(mode, i, w, h)          mode 'group' (everyone full body, front) | 'body' (actor i full body) | 'bust' (actor i head + chest, front; CAST 2 scarf strip) | 'face' (actor i head close-up, 12° off front) → PNG data URL
+//   png(mode, i, w, h)          mode 'group' (everyone full body, front) | 'body' (actor i full body) | 'body34' (CAST 4: actor i full body, 3/4 view 35°) | 'bust' (actor i head + chest, front; CAST 2 scarf strip) | 'face' (actor i head close-up, 12° off front) → PNG data URL
 //   audit(i)                    character-surface audit + face visibility of actor i (engine/cast5.js auditCast) + its height
 //   visibility(i, listed)       CAST 3 gate: every listed hair / hat / extra / scarf draws pixels in its region (mask render) → {items, pass, fails}
+//   itemColour(i, role)         CAST 4: the listed hair / hat of actor i, its own visible pixels in the lit face CU: red share + mean colour (Dad's hat: no red; Mom's hair: ash-grey)
 //   colourStats(i)              actor i alone on flat grey, front: figure pixels, strong-red share (hue ≤ 20° or ≥ 340°, S > .3, .2 < L < .85: calibrated so the hero's red beanie counts after AgX), mean hue / sat / light
 import * as T from 'three';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
@@ -66,12 +67,14 @@ function place(mode, i, w, h) {
     camera.position.set(c.x + Math.sin(a) * d, hy + .25 * c.scale, Math.cos(a) * d); camera.lookAt(tgt); }
   else if (mode === 'bust') { const B = new T.Box3().expandByObject(cast[i].a.root), y0 = B.min.y + (B.max.y - B.min.y) * .42; B.min.y = y0; tgt = frameBox(B, w, h, 1.12); }   // CAST 2: head + chest (the scarf strip)
   else { const B = new T.Box3(); (mode === 'body' ? [cast[i]] : cast).forEach(c => B.expandByObject(c.a.root)); tgt = frameBox(B, w, h); }
+  if (mode === 'body34') { const B = new T.Box3().expandByObject(cast[i].a.root), c = B.getCenter(new T.Vector3()), r = B.getSize(new T.Vector3()); r.x = r.z = Math.max(r.x, r.z); B.setFromCenterAndSize(c, r);   // CAST 4: 3/4 full body (35° to the actor's left, its right side lit)
+    tgt = frameBox(B, w, h, 1.08); const a = 35 * Math.PI / 180, dx = camera.position.x - tgt.x, dz = camera.position.z - tgt.z; camera.position.set(tgt.x + dx * Math.cos(a) + dz * Math.sin(a), camera.position.y, tgt.z - dx * Math.sin(a) + dz * Math.cos(a)); camera.lookAt(tgt); }
   camera.updateMatrixWorld();
   const k = new T.Vector3(-3.2, 6, 4.6); sun.position.copy(tgt).add(k.multiplyScalar(2.6)); sun.target.position.copy(tgt); sun.target.updateMatrixWorld();
   Object.assign(sun.shadow.camera, {left: -12, right: 12, top: 12, bottom: -12, near: .5, far: 80}); sun.shadow.camera.updateProjectionMatrix();
 }
 function png(mode = 'group', i = 0, w = 480, h = 640) {
-  const vis = cast.map(c => c.a.root.visible); if (mode === 'body' || mode === 'face' || mode === 'bust') cast.forEach((c, k) => { c.a.root.visible = k === i || mode === 'face'; });
+  const vis = cast.map(c => c.a.root.visible); if (mode === 'body' || mode === 'body34' || mode === 'face' || mode === 'bust') cast.forEach((c, k) => { c.a.root.visible = k === i || mode === 'face'; });
   place(mode, i, w, h); composer.render(); const u = renderer.domElement.toDataURL('image/png'); cast.forEach((c, k) => { c.a.root.visible = vis[k]; }); return u;
 }
 function audit(i) { const c = cast[i]; return {...auditCast(T, c.a, c.rep), assets: c.rep?.assets ?? null, pack: FP ? {loaded: FP.loaded ?? 0, missing: FP.missing ?? [], error: FP.error ?? null} : null}; }
@@ -120,6 +123,24 @@ function visibility(i, listed = {}) {
     add('scarf', listed.scarf, sc, 'bust', new T.Box3(new T.Vector3(TB.min.x - ts.x * .1, TB.min.y + ts.y * .3, TB.min.z - ts.z), new T.Vector3(TB.max.x + ts.x * .1, TB.max.y + ts.y * .25, TB.max.z + ts.z))); }
   return {items: out, pass: out.every(x => x.pass), fails: out.filter(x => !x.pass).map(x => `${x.role} ${x.id}`)};
 }
+// CAST 4 ITEM COLOUR (owner 2026-12-15: Dad's hat must carry NO red): the listed item's own visible pixels (the mask of maskShare, depth-tested) read from the
+// normal lit render from the face close-up camera; red share with the colourStats rule (hue <= 20 or >= 340, S > .3, .2 < L < .85) + the mean colour / lightness.
+function itemColour(i, role) {
+  const c = cast[i], ck = c.a.candKit ?? {}, obj = role === 'hair' ? ck.hair : role === 'hat' ? ck.hat : null; if (!obj) return {role, built: false};
+  const w = 300, h = 300, items = new Set(meshesOf(obj)), keep = new Map(), white = new T.MeshBasicMaterial({color: '#ffffff'}), black = new T.MeshBasicMaterial({color: '#000000'});
+  const read = () => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d', {willReadFrequently: true}); g.drawImage(renderer.domElement, 0, 0); return g.getImageData(0, 0, w, h).data; };
+  const old = [scene.background, floor.visible, cast.map(x => x.a.root.visible)]; floor.visible = false; cast.forEach((x, k) => { x.a.root.visible = k === i; });
+  scene.traverse(o => { if (o.isMesh) { keep.set(o, o.material); o.material = items.has(o) ? white : black; } }); scene.background = new T.Color('#000000'); place('face', i, w, h); renderer.render(scene, camera); const M = read();
+  for (const [o, m] of keep) o.material = m; scene.background = new T.Color('#7a7a7a'); place('face', i, w, h); composer.render(); const d = read();
+  scene.background = old[0]; floor.visible = old[1]; cast.forEach((x, k) => { x.a.root.visible = old[2][k]; });
+  let n = 0, red = 0, sr = 0, sg = 0, sb = 0, sl = 0, ss = 0;
+  for (let p = 0; p < d.length; p += 4) { if (M[p] < 128) continue; n++; const r = d[p], gg = d[p + 1], bb = d[p + 2]; sr += r; sg += gg; sb += bb;
+    const mx = Math.max(r, gg, bb) / 255, mn = Math.min(r, gg, bb) / 255, l = (mx + mn) / 2, s = mx === mn ? 0 : (mx - mn) / (1 - Math.abs(2 * l - 1)); let hh = 0;
+    if (mx !== mn) { const R = r / 255, G = gg / 255, B = bb / 255, dd = mx - mn; hh = mx === R ? 60 * (((G - B) / dd) % 6) : mx === G ? 60 * ((B - R) / dd + 2) : 60 * ((R - G) / dd + 4); if (hh < 0) hh += 360; }
+    if ((hh <= 20 || hh >= 340) && s > .3 && l > .2 && l < .85) red++; sl += l; ss += s; }
+  const hex = v => Math.round(v / (n || 1)).toString(16).padStart(2, '0');
+  return {role, built: true, px: n, redShare: +(red / (n || 1)).toFixed(4), mean: '#' + hex(sr) + hex(sg) + hex(sb), meanLight: +(sl / (n || 1)).toFixed(3), meanSat: +(ss / (n || 1)).toFixed(3)};
+}
 // CAST 3 wardrobe swatch: a garment flat on the template (parts/wardrobe.js layerImage, the pixels the cast wears) → PNG data URL
 async function swatch(L) { const W = await import('../../../parts/wardrobe.js'); return W.imageCanvas(W.layerImage(L)).toDataURL('image/png'); }
-window.__lfcast = {show, png, audit, colourStats, visibility, swatch, pack: FP ? {loaded: FP.loaded ?? 0, names: FP.names ?? [], missing: FP.missing ?? []} : null};
+window.__lfcast = {show, png, audit, colourStats, visibility, itemColour, swatch, pack: FP ? {loaded: FP.loaded ?? 0, names: FP.names ?? [], missing: FP.missing ?? []} : null};

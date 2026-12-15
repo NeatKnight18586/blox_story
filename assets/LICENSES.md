@@ -238,3 +238,10 @@ Hair and hats the CAST 3 looks name (cast/lastfloor.json), pinned by id in data/
 | store model 7732869964 | store model 7732869964 | hair (head accessory) | MontrousAdi | DAD |
 | store model 110512601705839 | store model 110512601705839 | hat (head accessory) | 1vdgm | DAD |
 | store model 8243272714 | store model 8243272714 | hair (head accessory) | RAMAS_RMZ | NEW13 |
+
+## THE LAST FLOOR CAST 4 (owner picks 2026-12-15: look a of every role; two replacements, pinned in data/roblox.json `lastfloorCast3`)
+Same terms as CAST 3: free catalog items, fetched by the farm into the cache only (D6, never committed), used under the Roblox Terms of Use, unmodified.
+
+| id | name | kind | creator | used by |
+|---|---|---|---|---|
+| 84675967666946 | Accessory (MeshPartAccessory) (catalog "straw hat") | hat | Smili UGC | DAD a (replaces the red-banded store Straw Hat s110512601705839_2) |

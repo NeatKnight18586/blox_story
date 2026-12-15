@@ -117,3 +117,7 @@ test('cast 4: look a is the pick of every role, b / c retired; NEW13 a moss gree
   assert.ok(deltaE2000(top, crest) >= 10, `NEW13 a vs CREST a sage dE ${deltaE2000(top, crest).toFixed(1)} < 10`);
   assert.ok(deltaE2000(top, n.preset.skin) >= 20, `NEW13 a top vs her skin dE ${deltaE2000(top, n.preset.skin).toFixed(1)} < 20`);
 });
+test('cast 4: DAD a wears the pinned red-free straw hat 84675967666946 (pinned in data/roblox.json lastfloorCast3)', () => {
+  assert.equal(String(CAST.roles.DAD.variants.a.hat?.id), '84675967666946');
+  const R = JSON.parse(readFileSync(new URL('../../data/roblox.json', import.meta.url), 'utf8')); assert.ok(R.lastfloorCast3.items.some(x => String(x.id) === '84675967666946' && x.kind === 'hat'));
+});

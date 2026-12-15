@@ -353,8 +353,9 @@
       "name": "Pal Hair"
      },
      "hat": {
-      "id": "s110512601705839_2",
-      "name": "Straw Hat"
+      "id": "84675967666946",
+      "name": "Accessory (MeshPartAccessory)",
+      "was": "s110512601705839_2 Straw Hat (red band, CAST 3)"
      },
      "extras": [],
      "scarfOption": "ROOTS",
