@@ -1,0 +1,15 @@
+# TASTE — owner verdicts on looks (1 line each; read before any creature / character design)
+- Googly eye with white = goofy.
+- Emoji mouth line = sticker.
+- Slab / box face = too rocky.
+- Two symmetric top peaks = cat ears.
+- Tiny head between pillar arms = archway.
+- Polishing a weak base for 4 rounds = sunk cost.
+- V2's sky gaps between arms and body = GOOD.
+- V1's hunched mass = GOOD.
+- Grey silhouette first = the process that worked.
+- Hunch = weak/tired, never in the hook.
+- Too big for the frame = huge; shrinking to fit = wrong trade.
+- Thin horns at giant scale = wire springs / headphones.
+- Gaze-down hides the eye glow.
+- The Giant's face doesn't hold a tight close-up; play emotion in medium shots (posture + eye glow) and an eye-only ECU.

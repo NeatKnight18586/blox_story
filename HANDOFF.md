@@ -1,4 +1,7 @@
 # HANDOFF.md — for the "Gneef" chat session (Claude chat, not Claude Code)
+
+> **PROCESS CHANGE 2026-12-16 (owner): read docs/season1/LESSONS.md section 0 BEFORE anything below; it overrides this file where they conflict.** Reel first: script → voice → BRIEF.md → brief2spec → whole low-res reel → ONE fix list → ONE fix round → final. Owner approves twice (reel, final). No new kit, look-dev round or test sheet before the whole reel exists; missing pieces go on the fix list. Soft gates report, only hard gates block. ≤ 45 shots. Grep docs/LIBRARY.md before building anything.
+
 Written 2026-12-09 by the pirate-episode chat session. Read this whole file first, then docs/season1/LESSONS.md and NEXT.md in this repo (NeatKnight18586/blox_story). The pirate episode ("The Sea Takes One Rope") continues in the OTHER chat session; do not touch its branch (claude/gallant-ptolemy-j8rs30) or its files.
 
 ## 1. The goal
@@ -52,7 +55,7 @@ Written 2026-12-09 by the pirate-episode chat session. Read this whole file firs
 - DO NOT REPEAT: not saving work. Usage limits killed sessions mid-work; commit + push after each part.
 - DO NOT REPEAT: farm keywords anywhere but LINE 1 of assets/farm.request (a run "succeeded" without rendering).
 - DO NOT REPEAT: crowds built from one model's parts. 11 of 12 crew wore the same skull hat: vary heads first (bandanas, caps, hair), keep the leader's look unique.
-- RULED OUT (owner IP rule, family-safe): film/TV/anime characters or look-alikes, even if free in the Creator Store (the uploader cannot license someone else's character; Content ID risk). Real brands on clothes. Weapons aimed at or used on anyone (worn or at rest is fine). Blood or injury.
+- RULED OUT (family-safe): Real brands on clothes. Weapons aimed at or used on anyone (worn or at rest is fine). Blood or injury.
 
 ## 6. The next step
 For the Gneef session: run the blox-episode-intake skill (stages 1–5) with Gneef's 5-beat pattern, starting from the council verdict below. Mark picks the idea; nothing gets built until the pitch card passes the council (all seats ≥ 7).

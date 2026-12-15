@@ -1,0 +1,468 @@
+{
+ "D1": {
+  "hook": {
+   "CORE": [
+    0.256,
+    true,
+    "core linear B-R >= .25 (both eyes, min)"
+   ],
+   "WHITE": [
+    0.0,
+    true,
+    "white (all sRGB > .95) share of eye pixels <= 15 %"
+   ],
+   "M2": [
+    [
+     0.9113,
+     0.8957
+    ],
+    true,
+    "eyes brightest (mean eye luma >= p99)"
+   ]
+  },
+  "hookBefore": {
+   "CORE": [
+    0.109,
+    false,
+    "core linear B-R >= .25 (both eyes, min)"
+   ],
+   "WHITE": [
+    0.085,
+    true,
+    "white (all sRGB > .95) share of eye pixels <= 15 %"
+   ],
+   "M2": [
+    [
+     0.9416,
+     0.8994
+    ],
+    true,
+    "eyes brightest (mean eye luma >= p99)"
+   ]
+  },
+  "OUT": [
+   0,
+   true,
+   "hook pixels changed outside eye mask + bloom ring = 0"
+  ],
+  "ring": {
+   "share": 0.2344,
+   "changedPx": 318932,
+   "visibleExtentEyeR": 6.7
+  },
+  "close": {
+   "CORE": [
+    0.341,
+    true,
+    "core linear B-R >= .25 (both eyes, min)"
+   ],
+   "WHITE": [
+    0.0,
+    true,
+    "white (all sRGB > .95) share of eye pixels <= 15 %"
+   ],
+   "BROW": [
+    0.084,
+    false,
+    "top edge >= 15 % darker than the core (main eye)"
+   ]
+  },
+  "closeBefore": {
+   "CORE": [
+    0.138,
+    false,
+    "core linear B-R >= .25 (both eyes, min)"
+   ],
+   "WHITE": [
+    0.051,
+    true,
+    "white (all sRGB > .95) share of eye pixels <= 15 %"
+   ],
+   "BROW": [
+    0.062,
+    false,
+    "top edge >= 15 % darker than the core (main eye)"
+   ]
+  },
+  "pass": false
+ },
+ "D2": {
+  "DIFF_KIND": [
+   0.0917,
+   true,
+   "face-crop mean abs diff NEUTRAL\u2192KIND >= 8 %"
+  ],
+  "MOUTH_KIND": [
+   46.7,
+   true,
+   "mouth-corner shift NEUTRAL\u2192KIND >= 6 px @390"
+  ],
+  "MOUTH_WARM": [
+   -0.011,
+   false,
+   "open-mouth darkest third: mean R > B (warm dark, not ice)"
+  ],
+  "iciclesInMouthRemoved": 1,
+  "icicles": [
+   249,
+   260
+  ],
+  "mouthBox390": [
+   130,
+   333,
+   142,
+   344
+  ],
+  "TIRED": {
+   "MOUTH_TIRED": [
+    7.6,
+    true,
+    ">= 4 px"
+   ],
+   "LIDS": [
+    0.367,
+    true,
+    "TIRED eye area <= 60 % of NEUTRAL"
+   ],
+   "DIFF_TIRED": [
+    0.0631,
+    false,
+    ">= 8 %"
+   ]
+  },
+  "kindEyeArea": 0.42,
+  "crop390": [
+   90,
+   124,
+   309,
+   390
+  ],
+  "pass": false
+ },
+ "D3": {
+  "XN": {
+   "HEIGHT": [
+    0,
+    true,
+    "camera - eye height within \u00b1.05 S"
+   ],
+   "PITCH": [
+    -0.2,
+    true,
+    "|pitch| <= 5\u00b0"
+   ],
+   "yaw": 20,
+   "fov": 19.89
+  },
+  "XT": {
+   "HEIGHT": [
+    0,
+    true,
+    "camera - eye height within \u00b1.05 S"
+   ],
+   "PITCH": [
+    -0.43,
+    true,
+    "|pitch| <= 5\u00b0"
+   ],
+   "yaw": 20,
+   "fov": 21.64
+  },
+  "XK": {
+   "HEIGHT": [
+    0,
+    true,
+    "camera - eye height within \u00b1.05 S"
+   ],
+   "PITCH": [
+    -0.2,
+    true,
+    "|pitch| <= 5\u00b0"
+   ],
+   "yaw": 20,
+   "fov": 19.89
+  },
+  "pass": true
+ },
+ "D4": {
+  "IT_MARK": {
+   "CAP": [
+    63.7,
+    true,
+    "cap height >= 28 px @390"
+   ],
+   "OCR": [
+    "IT",
+    true,
+    "tesseract on the flat letter mask == IT"
+   ],
+   "CONTRAST": [
+    0.167,
+    false,
+    "letters vs 6 px ring, |luma diff| >= .25"
+   ],
+   "FACING": [
+    0,
+    true,
+    "letters face the camera within 15\u00b0"
+   ],
+   "VISIBLE": [
+    0.981,
+    true,
+    "visible / flat letter pixels >= .98"
+   ],
+   "EYES": [
+    [
+     0.783,
+     0.74
+    ],
+    true,
+    "mean eye luma >= p99 of the shot"
+   ],
+   "it": {
+    "on": true,
+    "u": 1,
+    "scale": 1,
+    "glow": 1,
+    "phase": "hold"
+   },
+   "letterLuma": 0.724
+  },
+  "IT_t0": {
+   "CAP": [
+    38.2,
+    true,
+    "cap height >= 28 px @390"
+   ],
+   "OCR": [
+    "IT",
+    true,
+    "tesseract on the flat letter mask == IT"
+   ],
+   "CONTRAST": [
+    0.037,
+    false,
+    "letters vs 6 px ring, |luma diff| >= .25"
+   ],
+   "FACING": [
+    0,
+    true,
+    "letters face the camera within 15\u00b0"
+   ],
+   "VISIBLE": [
+    1.0,
+    true,
+    "visible / flat letter pixels >= .98"
+   ],
+   "EYES": [
+    [
+     0.783,
+     0.652
+    ],
+    true,
+    "mean eye luma >= p99 of the shot"
+   ],
+   "it": {
+    "on": true,
+    "u": 0,
+    "scale": 0.6,
+    "glow": 0,
+    "phase": "grow"
+   },
+   "letterLuma": 0.581
+  },
+  "IT_t02": {
+   "CAP": [
+    66.1,
+    true,
+    "cap height >= 28 px @390"
+   ],
+   "OCR": [
+    "IT",
+    true,
+    "tesseract on the flat letter mask == IT"
+   ],
+   "CONTRAST": [
+    0.112,
+    false,
+    "letters vs 6 px ring, |luma diff| >= .25"
+   ],
+   "FACING": [
+    0,
+    true,
+    "letters face the camera within 15\u00b0"
+   ],
+   "VISIBLE": [
+    0.981,
+    true,
+    "visible / flat letter pixels >= .98"
+   ],
+   "EYES": [
+    [
+     0.783,
+     0.7
+    ],
+    true,
+    "mean eye luma >= p99 of the shot"
+   ],
+   "it": {
+    "on": true,
+    "u": 0.5,
+    "scale": 1.0382,
+    "glow": 0.5,
+    "phase": "grow"
+   },
+   "letterLuma": 0.669
+  },
+  "IT_t04": {
+   "CAP": [
+    63.7,
+    true,
+    "cap height >= 28 px @390"
+   ],
+   "OCR": [
+    "IT",
+    true,
+    "tesseract on the flat letter mask == IT"
+   ],
+   "CONTRAST": [
+    0.167,
+    false,
+    "letters vs 6 px ring, |luma diff| >= .25"
+   ],
+   "FACING": [
+    0,
+    true,
+    "letters face the camera within 15\u00b0"
+   ],
+   "VISIBLE": [
+    0.981,
+    true,
+    "visible / flat letter pixels >= .98"
+   ],
+   "EYES": [
+    [
+     0.783,
+     0.74
+    ],
+    true,
+    "mean eye luma >= p99 of the shot"
+   ],
+   "it": {
+    "on": true,
+    "u": 1,
+    "scale": 1,
+    "glow": 1,
+    "phase": "hold"
+   },
+   "letterLuma": 0.724
+  },
+  "pass": false
+ },
+ "D5": {
+  "HERO": [
+   0.07,
+   true,
+   "hero share <= 25 %"
+  ],
+  "CORNER": [
+   [
+    0.81,
+    0.9
+   ],
+   true,
+   "hero centroid in a bottom corner"
+  ],
+  "FACE_CLEAR": [
+   0.0079,
+   true,
+   "face box (brow \u2192 mouth) covered by anything else <= 1 %"
+  ],
+  "EYES_UPPER": [
+   0.27,
+   true,
+   "eyes in the upper third"
+  ],
+  "GAZE": [
+   1.4,
+   true,
+   "head forward vs eyes \u2192 hero <= 10\u00b0"
+  ],
+  "CLEAR": [
+   7.15,
+   true,
+   "camera >= 2 studs from geometry"
+  ],
+  "cam": {
+   "pos": [
+    23.86,
+    7.15,
+    -42.79
+   ],
+   "tgt": [
+    -231.16,
+    57.65,
+    117.74
+   ],
+   "fov": 50
+  },
+  "camPitch": 21.6,
+  "name": "C70r+2",
+  "pass": true
+ },
+ "poses": {
+  "HOOK_POWER": {
+   "M2": [
+    [
+     0.9113,
+     0.8957
+    ],
+    true,
+    "eyes brightest"
+   ],
+   "above": 0.3029,
+   "LIMBS": [
+    0.0362,
+    true,
+    "arm clearance >= -.02 S"
+   ]
+  },
+  "KNEEL_SMILE": {
+   "M2": [
+    [
+     0.8065,
+     0.8794
+    ],
+    false,
+    "eyes brightest"
+   ],
+   "above": 0.2577,
+   "LIMBS": [
+    0.0588,
+    true,
+    "arm clearance >= -.02 S"
+   ]
+  },
+  "LEAN_DOWN": {
+   "LIMBS": [
+    0.0305,
+    true,
+    "arm clearance >= -.02 S"
+   ]
+  },
+  "TIRED_HUNCH": {
+   "LIMBS": [
+    -0.01,
+    true,
+    "arm clearance >= -.02 S"
+   ]
+  },
+  "IT_MARK": {
+   "LIMBS": [
+    -0.01,
+    true,
+    "arm clearance >= -.02 S"
+   ]
+  }
+ }
+}

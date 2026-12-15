@@ -1,4 +1,7 @@
 # HANDOFF-RoStoriez.md — for the "RoStoriez" chat session (Claude chat, not Claude Code)
+
+> **PROCESS CHANGE 2026-12-16 (owner): read docs/season1/LESSONS.md section 0 BEFORE anything below; it overrides this file where they conflict.** Reel first: script → voice → BRIEF.md → brief2spec → whole low-res reel → ONE fix list → ONE fix round → final. Owner approves twice (reel, final). No new kit, look-dev round or test sheet before the whole reel exists; missing pieces go on the fix list. Soft gates report, only hard gates block. ≤ 45 shots. Grep docs/LIBRARY.md before building anything.
+
 Written 2026-12-09 by the pirate-episode chat session. Read this whole file first, then docs/season1/LESSONS.md and NEXT.md in this repo (NeatKnight18586/blox_story). Two other chat sessions exist: the pirate episode ("The Sea Takes One Rope", branch claude/gallant-ptolemy-j8rs30) and the Gneef session (HANDOFF.md). Do not touch their branches or files. Keep this episode on its own branch.
 
 ## 1. The goal

@@ -1,0 +1,1055 @@
+{
+ "bodies": {
+  "V15a": {
+   "arms": [
+    {
+     "short": 0,
+     "shoulder": [
+      0.44,
+      0.87,
+      0.08
+     ],
+     "elbow": [
+      0.682,
+      0.268,
+      0.199
+     ],
+     "wrist": [
+      0.386,
+      -0.319,
+      0.601
+     ],
+     "target": [
+      0.373,
+      -0.319,
+      0.72
+     ]
+    },
+    {
+     "short": 0,
+     "shoulder": [
+      -0.44,
+      0.87,
+      0.08
+     ],
+     "elbow": [
+      -0.699,
+      0.273,
+      0.193
+     ],
+     "wrist": [
+      -0.383,
+      -0.299,
+      0.6
+     ],
+     "target": [
+      -0.37,
+      -0.299,
+      0.719
+     ]
+    }
+   ],
+   "root": [
+    -598.5,
+    268.8,
+    343
+   ],
+   "hump": {
+    "highest": "hump",
+    "y": 142,
+    "humpY": 142,
+    "headY": 170.8,
+    "marginPx": 28.8,
+    "pass": true,
+    "top5": [
+     [
+      "hump",
+      142
+     ],
+     [
+      "browM",
+      170.8
+     ],
+     [
+      "brow",
+      170.8
+     ],
+     [
+      "nose",
+      208.8
+     ],
+     [
+      "deltoidR",
+      226.4
+     ]
+    ]
+   },
+   "screen": {
+    "edgePx": 0,
+    "armEdgePx": 0
+   },
+   "data": {
+    "massTop": 1.164,
+    "torsoH": 0.704,
+    "guards": {
+     "headWidth": [
+      0.25,
+      true,
+      "0.22–0.28 S"
+     ],
+     "headSunk": [
+      0.114,
+      true,
+      "skull top 0.10–0.20 S below mass top"
+     ],
+     "browOver": [
+      0.068,
+      true,
+      "≥ 0.06 S"
+     ],
+     "eyeSize": [
+      0.036,
+      true,
+      "each ≤ 0.04 S"
+     ],
+     "eyeSep": [
+      0.1,
+      true,
+      "centres ≥ 0.10 S apart"
+     ],
+     "handWidth": [
+      0.32,
+      true,
+      "≥ 0.30 S"
+     ],
+     "armThick": [
+      1.32,
+      true,
+      "upper arm ≥ 1.3 × thigh"
+     ],
+     "foreVsUpper": [
+      1.17,
+      true,
+      "forearm ≥ upper arm"
+     ],
+     "armVsTorso": [
+      2.37,
+      true,
+      "shoulder→knuckles ≥ 1.3 × torso height"
+     ],
+     "reach": [
+      [
+       0,
+       0
+      ],
+      true,
+      "hands reach their peaks (gap ≤ 0.02 S)"
+     ]
+    },
+    "pass": true
+   }
+  },
+  "V15b": {
+   "arms": [
+    {
+     "short": 0,
+     "shoulder": [
+      0.44,
+      0.87,
+      0.08
+     ],
+     "elbow": [
+      0.711,
+      0.278,
+      0.19
+     ],
+     "wrist": [
+      0.386,
+      -0.286,
+      0.601
+     ],
+     "target": [
+      0.373,
+      -0.286,
+      0.72
+     ]
+    },
+    {
+     "short": 0,
+     "shoulder": [
+      -0.44,
+      0.87,
+      0.08
+     ],
+     "elbow": [
+      -0.726,
+      0.284,
+      0.185
+     ],
+     "wrist": [
+      -0.383,
+      -0.266,
+      0.6
+     ],
+     "target": [
+      -0.37,
+      -0.266,
+      0.719
+     ]
+    }
+   ],
+   "root": [
+    -598.5,
+    260.5,
+    343
+   ],
+   "hump": {
+    "highest": "hump",
+    "y": 146.2,
+    "humpY": 146.2,
+    "headY": 211.7,
+    "marginPx": 65.5,
+    "pass": true,
+    "top5": [
+     [
+      "hump",
+      146.2
+     ],
+     [
+      "browM",
+      211.7
+     ],
+     [
+      "brow",
+      211.8
+     ],
+     [
+      "deltoidR",
+      241.6
+     ],
+     [
+      "deltoidL",
+      241.6
+     ]
+    ]
+   },
+   "screen": {
+    "edgePx": 0,
+    "armEdgePx": 0
+   },
+   "data": {
+    "massTop": 1.197,
+    "torsoH": 0.737,
+    "guards": {
+     "headWidth": [
+      0.25,
+      true,
+      "0.22–0.28 S"
+     ],
+     "headSunk": [
+      0.197,
+      true,
+      "skull top 0.10–0.20 S below mass top"
+     ],
+     "browOver": [
+      0.068,
+      true,
+      "≥ 0.06 S"
+     ],
+     "eyeSize": [
+      0.036,
+      true,
+      "each ≤ 0.04 S"
+     ],
+     "eyeSep": [
+      0.1,
+      true,
+      "centres ≥ 0.10 S apart"
+     ],
+     "handWidth": [
+      0.32,
+      true,
+      "≥ 0.30 S"
+     ],
+     "armThick": [
+      1.32,
+      true,
+      "upper arm ≥ 1.3 × thigh"
+     ],
+     "foreVsUpper": [
+      1.17,
+      true,
+      "forearm ≥ upper arm"
+     ],
+     "armVsTorso": [
+      2.26,
+      true,
+      "shoulder→knuckles ≥ 1.3 × torso height"
+     ],
+     "reach": [
+      [
+       0,
+       0
+      ],
+      true,
+      "hands reach their peaks (gap ≤ 0.02 S)"
+     ]
+    },
+    "pass": true
+   }
+  },
+  "V15c": {
+   "arms": [
+    {
+     "short": 0,
+     "shoulder": [
+      0.44,
+      0.87,
+      0.08
+     ],
+     "elbow": [
+      0.711,
+      0.278,
+      0.19
+     ],
+     "wrist": [
+      0.386,
+      -0.286,
+      0.601
+     ],
+     "target": [
+      0.373,
+      -0.286,
+      0.72
+     ]
+    },
+    {
+     "short": 0,
+     "shoulder": [
+      -0.44,
+      0.87,
+      0.08
+     ],
+     "elbow": [
+      -0.726,
+      0.284,
+      0.185
+     ],
+     "wrist": [
+      -0.383,
+      -0.266,
+      0.6
+     ],
+     "target": [
+      -0.37,
+      -0.266,
+      0.719
+     ]
+    }
+   ],
+   "root": [
+    -598.5,
+    260.5,
+    343
+   ],
+   "hump": {
+    "highest": "hump",
+    "y": 146.2,
+    "humpY": 146.2,
+    "headY": 211.7,
+    "marginPx": 65.5,
+    "pass": true,
+    "top5": [
+     [
+      "hump",
+      146.2
+     ],
+     [
+      "browM",
+      211.7
+     ],
+     [
+      "brow",
+      211.8
+     ],
+     [
+      "deltoidR",
+      241.6
+     ],
+     [
+      "deltoidL",
+      241.6
+     ]
+    ]
+   },
+   "screen": {
+    "edgePx": 0,
+    "armEdgePx": 0
+   },
+   "data": {
+    "massTop": 1.197,
+    "torsoH": 0.737,
+    "guards": {
+     "headWidth": [
+      0.25,
+      true,
+      "0.22–0.28 S"
+     ],
+     "headSunk": [
+      0.197,
+      true,
+      "skull top 0.10–0.20 S below mass top"
+     ],
+     "browOver": [
+      0.068,
+      true,
+      "≥ 0.06 S"
+     ],
+     "eyeSize": [
+      0.036,
+      true,
+      "each ≤ 0.04 S"
+     ],
+     "eyeSep": [
+      0.1,
+      true,
+      "centres ≥ 0.10 S apart"
+     ],
+     "handWidth": [
+      0.32,
+      true,
+      "≥ 0.30 S"
+     ],
+     "armThick": [
+      1.32,
+      true,
+      "upper arm ≥ 1.3 × thigh"
+     ],
+     "foreVsUpper": [
+      1.17,
+      true,
+      "forearm ≥ upper arm"
+     ],
+     "armVsTorso": [
+      2.26,
+      true,
+      "shoulder→knuckles ≥ 1.3 × torso height"
+     ],
+     "reach": [
+      [
+       0,
+       0
+      ],
+      true,
+      "hands reach their peaks (gap ≤ 0.02 S)"
+     ]
+    },
+    "pass": true
+   }
+  }
+ },
+ "faces": {
+  "F1": {
+   "arms": [
+    {
+     "short": 0,
+     "shoulder": [
+      0.44,
+      0.87,
+      0.08
+     ],
+     "elbow": [
+      0.711,
+      0.278,
+      0.19
+     ],
+     "wrist": [
+      0.386,
+      -0.286,
+      0.601
+     ],
+     "target": [
+      0.373,
+      -0.286,
+      0.72
+     ]
+    },
+    {
+     "short": 0,
+     "shoulder": [
+      -0.44,
+      0.87,
+      0.08
+     ],
+     "elbow": [
+      -0.726,
+      0.284,
+      0.185
+     ],
+     "wrist": [
+      -0.383,
+      -0.266,
+      0.6
+     ],
+     "target": [
+      -0.37,
+      -0.266,
+      0.719
+     ]
+    }
+   ],
+   "root": [
+    -598.5,
+    260.5,
+    343
+   ],
+   "hump": {
+    "highest": "hump",
+    "y": 146.2,
+    "humpY": 146.2,
+    "headY": 211.7,
+    "marginPx": 65.5,
+    "pass": true,
+    "top5": [
+     [
+      "hump",
+      146.2
+     ],
+     [
+      "browM",
+      211.7
+     ],
+     [
+      "brow",
+      211.8
+     ],
+     [
+      "deltoidR",
+      241.6
+     ],
+     [
+      "deltoidL",
+      241.6
+     ]
+    ]
+   },
+   "screen": {
+    "edgePx": 0,
+    "armEdgePx": 0
+   }
+  },
+  "F2": {
+   "arms": [
+    {
+     "short": 0,
+     "shoulder": [
+      0.44,
+      0.87,
+      0.08
+     ],
+     "elbow": [
+      0.711,
+      0.278,
+      0.19
+     ],
+     "wrist": [
+      0.386,
+      -0.286,
+      0.601
+     ],
+     "target": [
+      0.373,
+      -0.286,
+      0.72
+     ]
+    },
+    {
+     "short": 0,
+     "shoulder": [
+      -0.44,
+      0.87,
+      0.08
+     ],
+     "elbow": [
+      -0.726,
+      0.284,
+      0.185
+     ],
+     "wrist": [
+      -0.383,
+      -0.266,
+      0.6
+     ],
+     "target": [
+      -0.37,
+      -0.266,
+      0.719
+     ]
+    }
+   ],
+   "root": [
+    -598.5,
+    260.5,
+    343
+   ],
+   "hump": {
+    "highest": "hump",
+    "y": 146.2,
+    "humpY": 146.2,
+    "headY": 215.8,
+    "marginPx": 69.6,
+    "pass": true,
+    "top5": [
+     [
+      "hump",
+      146.2
+     ],
+     [
+      "brow",
+      215.8
+     ],
+     [
+      "browM",
+      215.8
+     ],
+     [
+      "deltoidR",
+      241.6
+     ],
+     [
+      "deltoidL",
+      241.6
+     ]
+    ]
+   },
+   "screen": {
+    "edgePx": 0,
+    "armEdgePx": 0
+   }
+  },
+  "F3": {
+   "arms": [
+    {
+     "short": 0,
+     "shoulder": [
+      0.44,
+      0.87,
+      0.08
+     ],
+     "elbow": [
+      0.711,
+      0.278,
+      0.19
+     ],
+     "wrist": [
+      0.386,
+      -0.286,
+      0.601
+     ],
+     "target": [
+      0.373,
+      -0.286,
+      0.72
+     ]
+    },
+    {
+     "short": 0,
+     "shoulder": [
+      -0.44,
+      0.87,
+      0.08
+     ],
+     "elbow": [
+      -0.726,
+      0.284,
+      0.185
+     ],
+     "wrist": [
+      -0.383,
+      -0.266,
+      0.6
+     ],
+     "target": [
+      -0.37,
+      -0.266,
+      0.719
+     ]
+    }
+   ],
+   "root": [
+    -598.5,
+    260.5,
+    343
+   ],
+   "hump": {
+    "highest": "hump",
+    "y": 146.2,
+    "humpY": 146.2,
+    "headY": 215.3,
+    "marginPx": 69.1,
+    "pass": true,
+    "top5": [
+     [
+      "hump",
+      146.2
+     ],
+     [
+      "browM",
+      215.3
+     ],
+     [
+      "brow",
+      215.4
+     ],
+     [
+      "deltoidR",
+      241.6
+     ],
+     [
+      "deltoidL",
+      241.6
+     ]
+    ]
+   },
+   "screen": {
+    "edgePx": 0,
+    "armEdgePx": 0
+   }
+  }
+ },
+ "close": {
+  "F1-neutral": {
+   "expr": "neutral",
+   "marks": {
+    "browShadow": [
+     [
+      197.2,
+      131
+     ],
+     [
+      151.4,
+      134.2
+     ]
+    ],
+    "eye": [
+     [
+      222.7,
+      140.8
+     ],
+     [
+      148.9,
+      145.5
+     ]
+    ],
+    "muzzle": [
+     [
+      163.9,
+      148.4
+     ]
+    ],
+    "mouth": [
+     [
+      159.4,
+      224.9
+     ]
+    ]
+   }
+  },
+  "F1-tired": {
+   "expr": "tired",
+   "marks": {
+    "browShadow": [
+     [
+      197.2,
+      131
+     ],
+     [
+      151.4,
+      134.2
+     ]
+    ],
+    "eye": [
+     [
+      222.7,
+      140.8
+     ],
+     [
+      148.9,
+      145.5
+     ]
+    ],
+    "muzzle": [
+     [
+      163.9,
+      148.4
+     ]
+    ],
+    "mouth": [
+     [
+      159.4,
+      224.9
+     ]
+    ]
+   }
+  },
+  "F1-kind": {
+   "expr": "kind",
+   "marks": {
+    "browShadow": [
+     [
+      197.2,
+      131
+     ],
+     [
+      151.4,
+      134.2
+     ]
+    ],
+    "eye": [
+     [
+      222.7,
+      140.8
+     ],
+     [
+      148.9,
+      145.5
+     ]
+    ],
+    "muzzle": [
+     [
+      163.9,
+      148.4
+     ]
+    ],
+    "mouth": [
+     [
+      159.4,
+      224.9
+     ]
+    ]
+   }
+  },
+  "F2-neutral": {
+   "expr": "neutral",
+   "marks": {
+    "browShadow": [
+     [
+      197.7,
+      131
+     ],
+     [
+      152,
+      134.2
+     ]
+    ],
+    "eye": [
+     [
+      222.7,
+      140.8
+     ],
+     [
+      148.9,
+      145.5
+     ]
+    ],
+    "muzzle": [
+     [
+      164.3,
+      155.3
+     ]
+    ],
+    "mouth": [
+     [
+      156.9,
+      243.2
+     ]
+    ]
+   }
+  },
+  "F2-tired": {
+   "expr": "tired",
+   "marks": {
+    "browShadow": [
+     [
+      197.7,
+      131
+     ],
+     [
+      152,
+      134.2
+     ]
+    ],
+    "eye": [
+     [
+      222.7,
+      140.8
+     ],
+     [
+      148.9,
+      145.5
+     ]
+    ],
+    "muzzle": [
+     [
+      164.3,
+      155.3
+     ]
+    ],
+    "mouth": [
+     [
+      156.9,
+      243.2
+     ]
+    ]
+   }
+  },
+  "F2-kind": {
+   "expr": "kind",
+   "marks": {
+    "browShadow": [
+     [
+      197.7,
+      131
+     ],
+     [
+      152,
+      134.2
+     ]
+    ],
+    "eye": [
+     [
+      222.7,
+      140.8
+     ],
+     [
+      148.9,
+      145.5
+     ]
+    ],
+    "muzzle": [
+     [
+      164.3,
+      155.3
+     ]
+    ],
+    "mouth": [
+     [
+      156.9,
+      243.2
+     ]
+    ]
+   }
+  },
+  "F3-neutral": {
+   "expr": "neutral",
+   "marks": {
+    "browShadow": [
+     [
+      197.7,
+      131
+     ],
+     [
+      152,
+      134.2
+     ]
+    ],
+    "eye": [
+     [
+      222.7,
+      140.8
+     ],
+     [
+      148.9,
+      145.5
+     ]
+    ],
+    "muzzle": [
+     [
+      165.9,
+      155.3
+     ]
+    ],
+    "mouth": [
+     [
+      164.4,
+      223.8
+     ]
+    ]
+   }
+  },
+  "F3-tired": {
+   "expr": "tired",
+   "marks": {
+    "browShadow": [
+     [
+      197.7,
+      131
+     ],
+     [
+      152,
+      134.2
+     ]
+    ],
+    "eye": [
+     [
+      222.7,
+      140.8
+     ],
+     [
+      148.9,
+      145.5
+     ]
+    ],
+    "muzzle": [
+     [
+      165.9,
+      155.3
+     ]
+    ],
+    "mouth": [
+     [
+      164.4,
+      223.8
+     ]
+    ]
+   }
+  },
+  "F3-kind": {
+   "expr": "kind",
+   "marks": {
+    "browShadow": [
+     [
+      197.7,
+      131
+     ],
+     [
+      152,
+      134.2
+     ]
+    ],
+    "eye": [
+     [
+      222.7,
+      140.8
+     ],
+     [
+      148.9,
+      145.5
+     ]
+    ],
+    "muzzle": [
+     [
+      165.9,
+      155.3
+     ]
+    ],
+    "mouth": [
+     [
+      164.4,
+      223.8
+     ]
+    ]
+   }
+  }
+ }
+}
