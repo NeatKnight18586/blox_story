@@ -1,0 +1,5527 @@
+{
+ "slug": "you-win-again",
+ "fps": 15,
+ "format": 8,
+ "lengthVariant": "sea",
+ "labels": false,
+ "cues": "stories/you-win-again/cues.json",
+ "end": 120.944,
+ "note": "Written by scripts/v2/brief2spec.js (REEL mode, Greek locations) from stories/you-win-again/BRIEF.md (45 shots). Edit the Brief, not this file.",
+ "brief": {
+  "title": "I Had a Staring Contest With MEDUSA 🐍 #shorts #roblox",
+  "ruleLine": "\"In this world, lose to Medusa, and the whole town forgets you.\""
+ },
+ "cast": {},
+ "emphasis6": [
+  {
+   "word": "medusa",
+   "t": 1.24,
+   "shot": "S01"
+  },
+  {
+   "word": "blinked",
+   "t": 4.08,
+   "shot": "S02"
+  },
+  {
+   "word": "blinks",
+   "t": 5.76,
+   "shot": "S03"
+  },
+  {
+   "word": "eyelids",
+   "t": 7.2,
+   "shot": "S04"
+  },
+  {
+   "word": "back",
+   "t": 9.28,
+   "shot": "S05"
+  },
+  {
+   "word": "blink",
+   "t": 11.72,
+   "shot": "S06"
+  },
+  {
+   "word": "jar",
+   "t": 13.84,
+   "shot": "S07"
+  },
+  {
+   "word": "starer",
+   "t": 17.32,
+   "shot": "S08"
+  },
+  {
+   "word": "stage",
+   "t": 21.2,
+   "shot": "S09"
+  },
+  {
+   "word": "name",
+   "t": 23.6,
+   "shot": "S10"
+  },
+  {
+   "word": "champions",
+   "t": 26.44,
+   "shot": "S11"
+  },
+  {
+   "word": "stop",
+   "t": 28.04,
+   "shot": "S12"
+  },
+  {
+   "word": "everywhere",
+   "t": 30.48,
+   "shot": "S13"
+  },
+  {
+   "word": "pillow",
+   "t": 31.52,
+   "shot": "S14"
+  },
+  {
+   "word": "mae",
+   "t": 34.22,
+   "shot": "S15"
+  },
+  {
+   "word": "first",
+   "t": 37.64,
+   "shot": "S16"
+  },
+  {
+   "word": "jokes",
+   "t": 41.4,
+   "shot": "S17"
+  },
+  {
+   "word": "three",
+   "t": 43.28,
+   "shot": "S18"
+  },
+  {
+   "word": "lose",
+   "t": 47.56,
+   "shot": "S19"
+  },
+  {
+   "word": "mirror",
+   "t": 49.64,
+   "shot": "S20"
+  },
+  {
+   "word": "purpose",
+   "t": 52.12,
+   "shot": "S21"
+  },
+  {
+   "word": "says",
+   "t": 54.96,
+   "shot": "S22"
+  },
+  {
+   "word": "fills",
+   "t": 57.72,
+   "shot": "S23"
+  },
+  {
+   "word": "medusa",
+   "t": 60.4,
+   "shot": "S24"
+  },
+  {
+   "word": "water",
+   "t": 63.88,
+   "shot": "S25"
+  },
+  {
+   "word": "yell",
+   "t": 64.44,
+   "shot": "S26"
+  },
+  {
+   "word": "mom's",
+   "t": 66.68,
+   "shot": "S27"
+  },
+  {
+   "word": "up",
+   "t": 69.28,
+   "shot": "S28"
+  },
+  {
+   "word": "this",
+   "t": 72.28,
+   "shot": "S29"
+  },
+  {
+   "word": "blinked",
+   "t": 74.32,
+   "shot": "S30"
+  },
+  {
+   "word": "hands",
+   "t": 77.88,
+   "shot": "S31"
+  },
+  {
+   "word": "look",
+   "t": 82.04,
+   "shot": "S32"
+  },
+  {
+   "word": "purpose",
+   "t": 84.12,
+   "shot": "S33"
+  },
+  {
+   "word": "looking",
+   "t": 87.32,
+   "shot": "S34"
+  },
+  {
+   "word": "stone",
+   "t": 89.84,
+   "shot": "S35"
+  },
+  {
+   "word": "spying",
+   "t": 95.4,
+   "shot": "S36"
+  },
+  {
+   "word": "stage",
+   "t": 98.2,
+   "shot": "S37"
+  },
+  {
+   "word": "look",
+   "t": 100.618,
+   "shot": "S38"
+  },
+  {
+   "word": "centuries",
+   "t": 103.76,
+   "shot": "S39"
+  },
+  {
+   "word": "away",
+   "t": 105.32,
+   "shot": "S40"
+  },
+  {
+   "word": "remembers",
+   "t": 107.88,
+   "shot": "S41"
+  },
+  {
+   "word": "turns",
+   "t": 109.04,
+   "shot": "S42"
+  },
+  {
+   "word": "nobody",
+   "t": 111.36,
+   "shot": "S43"
+  },
+  {
+   "word": "me",
+   "t": 116,
+   "shot": "S44"
+  },
+  {
+   "word": "again",
+   "t": 119.04,
+   "shot": "S45"
+  }
+ ],
+ "effects": [],
+ "shots": [
+  {
+   "id": "S01",
+   "at": 0,
+   "move": "static-drift",
+   "duration": 3.697,
+   "size": "wide",
+   "ywa": true,
+   "mood": "awe",
+   "see": [
+    "In this world, lose to Medusa, and the whole town forgets you."
+   ],
+   "vo": "In this world, lose to Medusa, and the whole town forgets you.",
+   "cue": [
+    0,
+    3.22
+   ],
+   "loc": "TH",
+   "why": "S01 TH wide push: In this world, lose to Medusa, and the whole town forgets you.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S02",
+   "at": 3.697,
+   "move": "static-drift",
+   "duration": 1.376,
+   "size": "close",
+   "ywa": true,
+   "mood": "tension",
+   "see": [
+    "We say they blinked out."
+   ],
+   "vo": "We say they blinked out.",
+   "cue": [
+    3.7,
+    4.67
+   ],
+   "loc": "TH",
+   "why": "S02 TH close push: We say they blinked out.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S03",
+   "at": 5.073,
+   "move": "static-drift",
+   "duration": 1.411,
+   "size": "medium",
+   "ywa": true,
+   "mood": "awe",
+   "see": [
+    "Medusa never blinks."
+   ],
+   "vo": "Medusa never blinks.",
+   "cue": [
+    5.07,
+    6.15
+   ],
+   "loc": "TH",
+   "why": "S03 TH medium drift: Medusa never blinks.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S04",
+   "at": 6.484,
+   "move": "static-drift",
+   "duration": 1.471,
+   "size": "close",
+   "ywa": true,
+   "mood": "awe",
+   "see": [
+    "Snakes don't have eyelids."
+   ],
+   "vo": "Snakes don't have eyelids.",
+   "cue": [
+    6.48,
+    7.65
+   ],
+   "loc": "TH",
+   "why": "S04 TH detail drift: Snakes don't have eyelids.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S05",
+   "at": 7.955,
+   "move": "static-drift",
+   "duration": 3.234,
+   "size": "wide",
+   "ywa": true,
+   "mood": "tension",
+   "see": [
+    "Beat her, and she gives them all back. Nobody ever has."
+   ],
+   "vo": "Beat her, and she gives them all back. Nobody ever has.",
+   "cue": [
+    7.96,
+    10.75
+   ],
+   "loc": "TH",
+   "why": "S05 TH wide push: Beat her, and she gives them all back. Nobody ever has.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S06",
+   "at": 11.189,
+   "move": "static-drift",
+   "duration": 0.891,
+   "size": "wide",
+   "ywa": true,
+   "mood": "tension",
+   "see": [
+    "Friday is Blink Day."
+   ],
+   "vo": "Friday is Blink Day.",
+   "cue": [
+    11.19,
+    12.08
+   ],
+   "loc": "AG",
+   "why": "S06 AG wide push: Friday is Blink Day.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S07",
+   "at": 12.08,
+   "move": "static-drift",
+   "duration": 4.68,
+   "size": "medium",
+   "ywa": true,
+   "mood": "tension",
+   "see": [
+    "Zeus picks one kid from the jar. \"Nobody loses on Blink Day!\" he says."
+   ],
+   "vo": "Zeus picks one kid from the jar. \"Nobody loses on Blink Day!\" he says.",
+   "cue": [
+    12.08,
+    16.4
+   ],
+   "loc": "AG",
+   "why": "S07 AG medium drift: Zeus picks one kid from the jar. \"Nobody loses on Blink Day!\" he says.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S08",
+   "at": 16.76,
+   "move": "static-drift",
+   "duration": 3.281,
+   "size": "medium",
+   "ywa": true,
+   "mood": "fun",
+   "see": [
+    "I'm the best starer in town. Nobody even dares look at me."
+   ],
+   "vo": "I'm the best starer in town. Nobody even dares look at me.",
+   "cue": [
+    16.76,
+    19.64
+   ],
+   "loc": "AG",
+   "why": "S08 AG medium drift: I'm the best starer in town. Nobody even dares look at me.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S09",
+   "at": 20.041,
+   "move": "static-drift",
+   "duration": 1.882,
+   "size": "wide",
+   "ywa": true,
+   "mood": "comedy",
+   "see": [
+    "The Minotaur never finds the stage."
+   ],
+   "vo": "The Minotaur never finds the stage.",
+   "cue": [
+    20.04,
+    21.58
+   ],
+   "loc": "AG",
+   "why": "S09 AG wide push: The Minotaur never finds the stage.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S10",
+   "at": 21.923,
+   "move": "static-drift",
+   "duration": 3.906,
+   "size": "medium",
+   "ywa": true,
+   "mood": "comedy",
+   "see": [
+    "At roll call, the teacher skips my name. \"Everyone's here,\" she says."
+   ],
+   "vo": "At roll call, the teacher skips my name. \"Everyone's here,\" she says.",
+   "cue": [
+    21.92,
+    25.46
+   ],
+   "loc": "AG",
+   "why": "S10 AG medium drift: At roll call, the teacher skips my name. \"Everyone's here,\" she says.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S11",
+   "at": 25.829,
+   "move": "static-drift",
+   "duration": 1.49,
+   "size": "close",
+   "ywa": true,
+   "mood": "comedy",
+   "see": [
+    "Teachers hate champions."
+   ],
+   "vo": "Teachers hate champions.",
+   "cue": [
+    25.83,
+    26.97
+   ],
+   "loc": "AG",
+   "why": "S11 AG close push: Teachers hate champions.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S12",
+   "at": 27.319,
+   "move": "static-drift",
+   "duration": 1.628,
+   "size": "medium",
+   "ywa": true,
+   "mood": "comedy",
+   "see": [
+    "Even the bus won't stop for me."
+   ],
+   "vo": "Even the bus won't stop for me.",
+   "cue": [
+    27.32,
+    28.54
+   ],
+   "loc": "AG",
+   "why": "S12 AG medium drift: Even the bus won't stop for me.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S13",
+   "at": 28.947,
+   "move": "static-drift",
+   "duration": 2.324,
+   "size": "close",
+   "ywa": true,
+   "mood": "fun",
+   "see": [
+    "And Medusa's little snake follows me everywhere."
+   ],
+   "vo": "And Medusa's little snake follows me everywhere.",
+   "cue": [
+    28.95,
+    30.94
+   ],
+   "loc": "AG",
+   "why": "S13 AG detail drift: And Medusa's little snake follows me everywhere.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S14",
+   "at": 31.271,
+   "move": "static-drift",
+   "duration": 2.142,
+   "size": "close",
+   "ywa": true,
+   "mood": "fun",
+   "see": [
+    "On my pillow. She's watching me."
+   ],
+   "vo": "On my pillow. She's watching me.",
+   "cue": [
+    31.27,
+    32.95
+   ],
+   "loc": "HO",
+   "why": "S14 HO close push: On my pillow. She's watching me.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S15",
+   "at": 33.413,
+   "move": "static-drift",
+   "duration": 2.002,
+   "size": "medium",
+   "ywa": true,
+   "mood": "emotion",
+   "see": [
+    "Only my big sister, Mae, trains me."
+   ],
+   "vo": "Only my big sister, Mae, trains me.",
+   "cue": [
+    33.41,
+    35.01
+   ],
+   "loc": "HO",
+   "why": "S15 HO medium drift: Only my big sister, Mae, trains me.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S16",
+   "at": 35.415,
+   "move": "static-drift",
+   "duration": 4.544,
+   "size": "close",
+   "ywa": true,
+   "mood": "emotion",
+   "see": [
+    "Every night, we stare, and Mae blinks first. \"You win again,\" she says."
+   ],
+   "vo": "Every night, we stare, and Mae blinks first. \"You win again,\" she says.",
+   "cue": [
+    35.41,
+    39.59
+   ],
+   "loc": "HO",
+   "why": "S16 HO close push: Every night, we stare, and Mae blinks first. \"You win again,\" she says.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S17",
+   "at": 39.959,
+   "move": "static-drift",
+   "duration": 2.209,
+   "size": "medium",
+   "ywa": true,
+   "mood": "emotion",
+   "see": [
+    "\"One day, I'll win,\" she jokes."
+   ],
+   "vo": "\"One day, I'll win,\" she jokes.",
+   "cue": [
+    39.96,
+    41.76
+   ],
+   "loc": "HO",
+   "why": "S17 HO medium drift: \"One day, I'll win,\" she jokes.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S18",
+   "at": 42.168,
+   "move": "static-drift",
+   "duration": 3.764,
+   "size": "medium",
+   "ywa": true,
+   "mood": "fun",
+   "see": [
+    "At dinner, Mom sets three plates. Mae quietly sets a fourth."
+   ],
+   "vo": "At dinner, Mom sets three plates. Mae quietly sets a fourth.",
+   "cue": [
+    42.17,
+    45.49
+   ],
+   "loc": "HO",
+   "why": "S18 HO medium drift: At dinner, Mom sets three plates. Mae quietly sets a fourth.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S19",
+   "at": 45.932,
+   "move": "static-drift",
+   "duration": 2.394,
+   "size": "close",
+   "ywa": true,
+   "mood": "fun",
+   "see": [
+    "So why does a champion's sister always lose?"
+   ],
+   "vo": "So why does a champion's sister always lose?",
+   "cue": [
+    45.93,
+    47.9
+   ],
+   "loc": "HO",
+   "why": "S19 HO close push: So why does a champion's sister always lose?",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S20",
+   "at": 48.326,
+   "move": "static-drift",
+   "duration": 3.086,
+   "size": "medium",
+   "ywa": true,
+   "mood": "tension",
+   "see": [
+    "Tuesday, I catch Mae at the mirror. Not one blink."
+   ],
+   "vo": "Tuesday, I catch Mae at the mirror. Not one blink.",
+   "cue": [
+    48.33,
+    51.08
+   ],
+   "loc": "HO",
+   "why": "S20 HO medium drift: Tuesday, I catch Mae at the mirror. Not one blink.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S21",
+   "at": 51.412,
+   "move": "static-drift",
+   "duration": 2.529,
+   "size": "close",
+   "ywa": true,
+   "mood": "tension",
+   "see": [
+    "She's been losing on purpose. So I quit training."
+   ],
+   "vo": "She's been losing on purpose. So I quit training.",
+   "cue": [
+    51.41,
+    53.55
+   ],
+   "loc": "HO",
+   "why": "S21 HO close push: She's been losing on purpose. So I quit training.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S22",
+   "at": 53.941,
+   "move": "static-drift",
+   "duration": 2.563,
+   "size": "medium",
+   "ywa": true,
+   "mood": "tension",
+   "see": [
+    "That night, nobody says \"You win again.\""
+   ],
+   "vo": "That night, nobody says \"You win again.\"",
+   "cue": [
+    53.94,
+    56.09
+   ],
+   "loc": "HO",
+   "why": "S22 HO medium drift: That night, nobody says \"You win again.\"",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S23",
+   "at": 56.504,
+   "move": "static-drift",
+   "duration": 2.776,
+   "size": "wide",
+   "ywa": true,
+   "mood": "tension",
+   "see": [
+    "Friday, the whole town fills the theater. \"Mae!\""
+   ],
+   "vo": "Friday, the whole town fills the theater. \"Mae!\"",
+   "cue": [
+    56.5,
+    59.18
+   ],
+   "loc": "TH",
+   "why": "S23 TH wide push: Friday, the whole town fills the theater. \"Mae!\"",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S24",
+   "at": 59.28,
+   "move": "static-drift",
+   "duration": 3.65,
+   "size": "wide",
+   "ywa": true,
+   "mood": "tension",
+   "see": [
+    "My sister walks down to Medusa. The sun creeps toward the last step."
+   ],
+   "vo": "My sister walks down to Medusa. The sun creeps toward the last step.",
+   "cue": [
+    59.28,
+    62.63
+   ],
+   "loc": "TH",
+   "why": "S24 TH wide push: My sister walks down to Medusa. The sun creeps toward the last step.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S25",
+   "at": 62.93,
+   "move": "static-drift",
+   "duration": 1.437,
+   "size": "close",
+   "ywa": true,
+   "mood": "tension",
+   "see": [
+    "Mae's eyes start to water."
+   ],
+   "vo": "Mae's eyes start to water.",
+   "cue": [
+    62.93,
+    64.14
+   ],
+   "loc": "TH",
+   "why": "S25 TH close push: Mae's eyes start to water.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S26",
+   "at": 64.367,
+   "move": "static-drift",
+   "duration": 1.986,
+   "size": "close",
+   "ywa": true,
+   "mood": "tension",
+   "see": [
+    "I yell for help. Nobody turns."
+   ],
+   "vo": "I yell for help. Nobody turns.",
+   "cue": [
+    64.37,
+    66.1
+   ],
+   "loc": "TH",
+   "why": "S26 TH close push: I yell for help. Nobody turns.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S27",
+   "at": 66.353,
+   "move": "static-drift",
+   "duration": 2.432,
+   "size": "close",
+   "ywa": true,
+   "mood": "tension",
+   "see": [
+    "I grab Mom's sleeve. She looks right through me."
+   ],
+   "vo": "I grab Mom's sleeve. She looks right through me.",
+   "cue": [
+    66.35,
+    68.44
+   ],
+   "loc": "TH",
+   "why": "S27 TH detail drift: I grab Mom's sleeve. She looks right through me.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S28",
+   "at": 68.785,
+   "move": "static-drift",
+   "duration": 1.983,
+   "size": "close",
+   "ywa": true,
+   "mood": "tension",
+   "see": [
+    "Mae looks up. Only at me."
+   ],
+   "vo": "Mae looks up. Only at me.",
+   "cue": [
+    68.78,
+    70.31
+   ],
+   "loc": "TH",
+   "why": "S28 TH close push: Mae looks up. Only at me.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S29",
+   "at": 70.768,
+   "move": "static-drift",
+   "duration": 3.521,
+   "size": "wide",
+   "ywa": true,
+   "mood": "emotion",
+   "see": [
+    "Years ago, a little kid stood on this stage. He wore a red beanie."
+   ],
+   "vo": "Years ago, a little kid stood on this stage. He wore a red beanie.",
+   "cue": [
+    70.77,
+    73.93
+   ],
+   "loc": "TH",
+   "why": "S29 TH wide push: Years ago, a little kid stood on this stage. He wore a red beanie.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S30",
+   "at": 74.289,
+   "move": "static-drift",
+   "duration": 2.36,
+   "size": "close",
+   "ywa": true,
+   "mood": "emotion",
+   "see": [
+    "He blinked. The whole town forgot him."
+   ],
+   "vo": "He blinked. The whole town forgot him.",
+   "cue": [
+    74.29,
+    76.3
+   ],
+   "loc": "TH",
+   "why": "S30 TH close push: He blinked. The whole town forgot him.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S31",
+   "at": 76.649,
+   "move": "static-drift",
+   "duration": 4.1,
+   "size": "medium",
+   "ywa": true,
+   "mood": "emotion",
+   "see": [
+    "Except one girl, with her hands over her eyes. \"You won,\" she told him."
+   ],
+   "vo": "Except one girl, with her hands over her eyes. \"You won,\" she told him.",
+   "cue": [
+    76.65,
+    80.37
+   ],
+   "loc": "TH",
+   "why": "S31 TH medium drift: Except one girl, with her hands over her eyes. \"You won,\" she told him.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S32",
+   "at": 80.749,
+   "move": "static-drift",
+   "duration": 2.041,
+   "size": "close",
+   "ywa": true,
+   "mood": "emotion",
+   "see": [
+    "Training was the only time she could look at me."
+   ],
+   "vo": "Training was the only time she could look at me.",
+   "cue": [
+    80.75,
+    82.41
+   ],
+   "loc": "HO",
+   "why": "S32 HO close push: Training was the only time she could look at me.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S33",
+   "at": 82.79,
+   "move": "static-drift",
+   "duration": 3.881,
+   "size": "close",
+   "ywa": true,
+   "mood": "emotion",
+   "see": [
+    "Now Mae closes her eyes on purpose. \"Then you won't be alone,\" she says."
+   ],
+   "vo": "Now Mae closes her eyes on purpose. \"Then you won't be alone,\" she says.",
+   "cue": [
+    82.79,
+    86.29
+   ],
+   "loc": "TH",
+   "why": "S33 TH close push: Now Mae closes her eyes on purpose. \"Then you won't be alone,\" she says.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S34",
+   "at": 86.671,
+   "move": "static-drift",
+   "duration": 2.47,
+   "size": "close",
+   "ywa": true,
+   "mood": "emotion",
+   "see": [
+    "But Medusa is looking at me. She can see me."
+   ],
+   "vo": "But Medusa is looking at me. She can see me.",
+   "cue": [
+    86.67,
+    88.77
+   ],
+   "loc": "TH",
+   "why": "S34 TH close push: But Medusa is looking at me. She can see me.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S35",
+   "at": 89.141,
+   "move": "static-drift",
+   "duration": 5.275,
+   "size": "close",
+   "ywa": true,
+   "mood": "emotion",
+   "see": [
+    "Her statues aren't stone kids. She carved every kid she beat. She's the only one who remembers us."
+   ],
+   "vo": "Her statues aren't stone kids. She carved every kid she beat. She's the only one who remembers us.",
+   "cue": [
+    89.14,
+    94.08
+   ],
+   "loc": "TH",
+   "why": "S35 TH detail drift: Her statues aren't stone kids. She carved every kid she beat. She's the only one who remembers us.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S36",
+   "at": 94.416,
+   "move": "static-drift",
+   "duration": 3.013,
+   "size": "close",
+   "ywa": true,
+   "mood": "emotion",
+   "see": [
+    "Her little snake was never spying. It was keeping me company."
+   ],
+   "vo": "Her little snake was never spying. It was keeping me company.",
+   "cue": [
+    94.42,
+    97.02
+   ],
+   "loc": "TH",
+   "why": "S36 TH detail drift: Her little snake was never spying. It was keeping me company.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S37",
+   "at": 97.429,
+   "move": "static-drift",
+   "duration": 3.169,
+   "size": "wide",
+   "ywa": true,
+   "mood": "tension",
+   "see": [
+    "So I walk onto the stage. You can't forget nobody twice."
+   ],
+   "vo": "So I walk onto the stage. You can't forget nobody twice.",
+   "cue": [
+    97.43,
+    100.27
+   ],
+   "loc": "TH",
+   "why": "S37 TH wide push: So I walk onto the stage. You can't forget nobody twice.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S38",
+   "at": 100.598,
+   "move": "static-drift",
+   "duration": 1.902,
+   "size": "medium",
+   "ywa": true,
+   "mood": "tension",
+   "see": [
+    "I look at Medusa. Not scared."
+   ],
+   "vo": "I look at Medusa. Not scared.",
+   "cue": [
+    100.6,
+    102.19
+   ],
+   "loc": "TH",
+   "why": "S38 TH medium drift: I look at Medusa. Not scared.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S39",
+   "at": 102.5,
+   "move": "static-drift",
+   "duration": 2.089,
+   "size": "close",
+   "ywa": true,
+   "mood": "awe",
+   "see": [
+    "Nobody has looked at her like that in centuries."
+   ],
+   "vo": "Nobody has looked at her like that in centuries.",
+   "cue": [
+    102.5,
+    104.26
+   ],
+   "loc": "TH",
+   "why": "S39 TH close push: Nobody has looked at her like that in centuries.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S40",
+   "at": 104.589,
+   "move": "static-drift",
+   "duration": 2.011,
+   "size": "close",
+   "ywa": true,
+   "mood": "awe",
+   "see": [
+    "And Medusa looks away. That counts."
+   ],
+   "vo": "And Medusa looks away. That counts.",
+   "cue": [
+    104.59,
+    106.6
+   ],
+   "loc": "TH",
+   "why": "S40 TH close push: And Medusa looks away. That counts.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S41",
+   "at": 106.6,
+   "move": "static-drift",
+   "duration": 2.217,
+   "size": "wide",
+   "ywa": true,
+   "mood": "payoff",
+   "see": [
+    "One by one, the town remembers."
+   ],
+   "vo": "One by one, the town remembers.",
+   "cue": [
+    106.6,
+    108.43
+   ],
+   "loc": "TH",
+   "why": "S41 TH wide push: One by one, the town remembers.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S42",
+   "at": 108.817,
+   "move": "static-drift",
+   "duration": 1.623,
+   "size": "medium",
+   "ywa": true,
+   "mood": "payoff",
+   "see": [
+    "Mom turns around. She sees me."
+   ],
+   "vo": "Mom turns around. She sees me.",
+   "cue": [
+    108.82,
+    110.44
+   ],
+   "loc": "TH",
+   "why": "S42 TH medium drift: Mom turns around. She sees me.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S43",
+   "at": 110.44,
+   "move": "static-drift",
+   "duration": 4.149,
+   "size": "medium",
+   "ywa": true,
+   "mood": "payoff",
+   "see": [
+    "Zeus says nobody loses on Blink Day. For once, he's right."
+   ],
+   "vo": "Zeus says nobody loses on Blink Day. For once, he's right.",
+   "cue": [
+    110.44,
+    114.14
+   ],
+   "loc": "TH",
+   "why": "S43 TH medium drift: Zeus says nobody loses on Blink Day. For once, he's right.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S44",
+   "at": 114.589,
+   "move": "static-drift",
+   "duration": 4.113,
+   "size": "medium",
+   "ywa": true,
+   "mood": "payoff",
+   "see": [
+    "That night, Mae stares at me. For the first time, I blink first."
+   ],
+   "vo": "That night, Mae stares at me. For the first time, I blink first.",
+   "cue": [
+    114.59,
+    118.27
+   ],
+   "loc": "HO",
+   "why": "S44 HO medium drift: That night, Mae stares at me. For the first time, I blink first.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S45",
+   "at": 118.702,
+   "move": "static-drift",
+   "duration": 2.242,
+   "size": "medium",
+   "ywa": true,
+   "mood": "payoff",
+   "see": [
+    "\"You win again,\" I tell her."
+   ],
+   "vo": "\"You win again,\" I tell her.",
+   "cue": [
+    118.7,
+    120.09
+   ],
+   "loc": "HO",
+   "why": "S45 HO medium drift: \"You win again,\" I tell her.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  }
+ ],
+ "ywaReel": {
+  "fps": 15,
+  "w": 270,
+  "h": 480,
+  "end": 120.944,
+  "shots": [
+   {
+    "id": "S01",
+    "n": 1,
+    "t0": 0,
+    "c0": 0,
+    "c1": 3.22,
+    "vo": "In this world, lose to Medusa, and the whole town forgets you.",
+    "mood": "awe",
+    "size": "wide",
+    "move": "push",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "medusa",
+     "t": 1.24,
+     "local": 1.24
+    },
+    "notes": "lock rows 1 · loc: TH · sync: lose to MEDUSA… forgets you · markers: loopOpen · clue C1 (frame 0) · MUST SEE: r1: FRAME 0 = FLASHBACK BLINK DAY, already happening. PROFILE stare-off: camera perpendicular to the stare line at stage height; MEDUSA fills the left side top to bottom (unblinking wide stare face), HERO-KID bottom-right facing her (beanie readable, ≥ 1/6 frame height), the packed tiers c",
+    "views": [
+     {
+      "from": 0,
+      "type": "GROUP",
+      "subjects": [
+       "MEDUSA",
+       "HERO-KID"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 4
+      },
+      "framing": {
+       "fill": 0.8
+      },
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "medusa",
+         "at": [
+          -3.5,
+          3,
+          -15.2
+         ],
+         "yawDeg": 90
+        },
+        {
+         "id": "heroKid",
+         "at": [
+          4,
+          3,
+          -15.2
+         ],
+         "yawDeg": -90
+        },
+        {
+         "id": "zeus",
+         "at": "TH:zeus",
+         "pose": "idle",
+         "mult": 0.9
+        }
+       ],
+       "props": [
+        {
+         "id": "jar",
+         "at": [
+          -16,
+          3,
+          -13
+         ],
+         "stand": true
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "MEDUSA unblinking stare = the neutral face (no dedicated wide-stare face art)",
+     "ZEUS + jar small at the stage-left mark, not at the stage edge"
+    ],
+    "miss": [],
+    "t1": 3.697,
+    "dur": 3.697
+   },
+   {
+    "id": "S02",
+    "n": 2,
+    "t0": 3.697,
+    "c0": 3.7,
+    "c1": 4.67,
+    "vo": "We say they blinked out.",
+    "mood": "tension",
+    "size": "close",
+    "move": "push",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "blinked",
+     "t": 4.08,
+     "local": 0.383
+    },
+    "notes": "lock rows 2 · loc: TH · sync: BLINKED out · MUST SEE: r2: HERO-KID blinks (eye-closed face, 1 frame hold) → hard cut",
+    "views": [
+     {
+      "from": 0,
+      "type": "CLOSE",
+      "subjects": [
+       "HERO-KID"
+      ],
+      "angle": {
+       "yaw": -40,
+       "el": 3
+      },
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "medusa",
+         "at": [
+          -3.5,
+          3,
+          -15.2
+         ],
+         "yawDeg": 90
+        },
+        {
+         "id": "heroKid",
+         "at": [
+          4,
+          3,
+          -15.2
+         ],
+         "yawDeg": -90,
+         "blinkAt": 0.383
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "blink = 2 frames of the vector closed-eye face (carry-in fix: setFace6 blinkVector)"
+    ],
+    "miss": [],
+    "t1": 5.073,
+    "dur": 1.376
+   },
+   {
+    "id": "S03",
+    "n": 3,
+    "t0": 5.073,
+    "c0": 5.07,
+    "c1": 6.15,
+    "vo": "Medusa never blinks.",
+    "mood": "awe",
+    "size": "medium",
+    "move": "drift",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "blinks",
+     "t": 5.76,
+     "local": 0.687
+    },
+    "notes": "lock rows 3 · loc: TH · sync: never BLINKS · MUST SEE: r3: LOW ANGLE from the kid's eye height up at MEDUSA (waist up), her open unblinking eyes, snakes curling; the kid's beanie edge in the lower corner for scale",
+    "views": [
+     {
+      "from": 0,
+      "type": "GROUP",
+      "subjects": [
+       "MEDUSA-UP"
+      ],
+      "angle": {
+       "yaw": 55,
+       "el": -6
+      },
+      "framing": {
+       "fill": 0.86,
+       "part": "all"
+      },
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "medusa",
+         "at": [
+          -3.5,
+          3,
+          -15.2
+         ],
+         "yawDeg": 90
+        },
+        {
+         "id": "heroKid",
+         "at": [
+          4,
+          3,
+          -15.2
+         ],
+         "yawDeg": -90
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "low angle from beside the kid; the kid's beanie edge in the lower corner is not staged"
+    ],
+    "miss": [
+     "the kid's beanie edge in the lower corner"
+    ],
+    "t1": 6.484,
+    "dur": 1.411
+   },
+   {
+    "id": "S04",
+    "n": 4,
+    "t0": 6.484,
+    "c0": 6.48,
+    "c1": 7.65,
+    "vo": "Snakes don't have eyelids.",
+    "mood": "awe",
+    "size": "detail",
+    "move": "drift",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "eyelids",
+     "t": 7.2,
+     "local": 0.716
+    },
+    "notes": "lock rows 4 · loc: TH · sync: EYELIDS · MUST SEE: r4: MACRO: 2–3 snake heads from her hair fill the frame, lidless eyes staring at the lens",
+    "views": [
+     {
+      "from": 0,
+      "type": "DETAIL",
+      "subjects": [
+       "MEDUSA-HAIR"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 8
+      },
+      "framing": {
+       "fill": 0.8
+      },
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "medusa",
+         "at": [
+          0,
+          3,
+          -15.2
+         ],
+         "yawDeg": 0
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "2-3 snake heads = the wig's snakes as modelled (no separate lidless-eye art)"
+    ],
+    "miss": [
+     "lidless snake eyes staring at the lens (no snake-eye decals)"
+    ],
+    "t1": 7.955,
+    "dur": 1.471
+   },
+   {
+    "id": "S05",
+    "n": 5,
+    "t0": 7.955,
+    "c0": 7.96,
+    "c1": 10.75,
+    "vo": "Beat her, and she gives them all back. Nobody ever has.",
+    "mood": "tension",
+    "size": "wide",
+    "move": "push",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "back",
+     "t": 9.28,
+     "local": 1.325
+    },
+    "notes": "lock rows 5,6 · loc: TH · sync: gives them all BACK; NOBODY ever has · markers: clue C3 (beanie statue) · MUST SEE: r5: WIDE on the statue row behind the stage: 10 marble kids on plinths in natural kid poses (never T-pose), slow drift; the beanie statue in frame (clue 1) / r6: Empty stage, the jar on its stand, long late-afternoon shadows",
+    "views": [
+     {
+      "from": 0,
+      "type": "DRONE_WIDE",
+      "subjects": [
+       "STATUES"
+      ],
+      "angle": {
+       "yaw": 15,
+       "el": 14
+      },
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": []
+      }
+     },
+     {
+      "from": 0.62,
+      "type": "GROUP",
+      "subjects": [
+       "JAR"
+      ],
+      "angle": {
+       "yaw": 25,
+       "el": 10
+      },
+      "framing": {
+       "fill": 0.6,
+       "part": "all"
+      },
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "hideCrowd": true,
+       "actors": [],
+       "props": [
+        {
+         "id": "jar",
+         "at": [
+          0,
+          3,
+          -17
+         ],
+         "stand": true
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "10 marble kids in the pose-library poses (idle/shrug/thinker/point/sit)"
+    ],
+    "miss": [],
+    "t1": 11.189,
+    "dur": 3.234
+   },
+   {
+    "id": "S06",
+    "n": 6,
+    "t0": 11.189,
+    "c0": 11.19,
+    "c1": 12.08,
+    "vo": "Friday is Blink Day.",
+    "mood": "tension",
+    "size": "wide",
+    "move": "push",
+    "loc": "AG",
+    "night": false,
+    "sync": {
+     "word": "blink",
+     "t": 11.72,
+     "local": 0.531
+    },
+    "notes": "lock rows 7 · loc: AG · sync: BLINK DAY · MUST SEE: r7: Agora: Blink Day banner going up between columns, townsfolk busy",
+    "views": [
+     {
+      "from": 0,
+      "type": "DRONE_WIDE",
+      "subjects": [
+       "BANNER",
+       "FOLK"
+      ],
+      "angle": {
+       "yaw": -20,
+       "el": 18
+      },
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "AG",
+       "actors": [
+        {
+         "id": "folk0",
+         "at": [
+          -6,
+          0,
+          3
+         ],
+         "to": [
+          -2,
+          0,
+          3.5
+         ],
+         "t0": 0,
+         "t1": 3,
+         "poses": [
+          [
+           0,
+           "walk"
+          ]
+         ]
+        },
+        {
+         "id": "folk1",
+         "at": [
+          6,
+          0,
+          4.4
+         ],
+         "to": [
+          9,
+          0,
+          4.4
+         ],
+         "poses": [
+          [
+           0,
+           "walk"
+          ]
+         ]
+        },
+        {
+         "id": "folk2",
+         "at": [
+          -10,
+          0,
+          1.2
+         ],
+         "yawDeg": 20
+        },
+        {
+         "id": "folk3",
+         "at": [
+          14,
+          0,
+          2.2
+         ],
+         "yawDeg": 180,
+         "pose": "idle"
+        }
+       ],
+       "chariot": null
+      }
+     }
+    ],
+    "assume": [
+     "the banner is the built Blink Day banner (hung, not shown going up)"
+    ],
+    "miss": [
+     "banner being raised"
+    ],
+    "t1": 12.08,
+    "dur": 0.891
+   },
+   {
+    "id": "S07",
+    "n": 7,
+    "t0": 12.08,
+    "c0": 12.08,
+    "c1": 16.4,
+    "vo": "Zeus picks one kid from the jar. \"Nobody loses on Blink Day!\" he says.",
+    "mood": "tension",
+    "size": "medium",
+    "move": "drift",
+    "loc": "AG",
+    "night": false,
+    "sync": {
+     "word": "jar",
+     "t": 13.84,
+     "local": 1.76
+    },
+    "notes": "lock rows 8,9 · loc: AG · sync: the JAR; NOBODY loses · MUST SEE: r8: ZEUS shakes the name jar on the temple steps / r9: ZEUS beams, arms wide, crowd cheers",
+    "views": [
+     {
+      "from": 0,
+      "type": "GROUP",
+      "subjects": [
+       "ZEUS"
+      ],
+      "angle": {
+       "yaw": 10,
+       "el": 6
+      },
+      "framing": null,
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "AG",
+       "actors": [
+        {
+         "id": "zeus",
+         "at": "AG:zeus",
+         "poses": [
+          [
+           0,
+           "fistPump"
+          ]
+         ],
+         "yawDeg": 0
+        },
+        {
+         "id": "folk0",
+         "at": [
+          -5,
+          0,
+          3.5
+         ],
+         "yawDeg": 180
+        }
+       ],
+       "props": [
+        {
+         "id": "jar",
+         "hold": "zeus",
+         "tilt": 12
+        }
+       ]
+      }
+     },
+     {
+      "from": 0.55,
+      "type": "GROUP",
+      "subjects": [
+       "ZEUS",
+       "FOLK"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 6
+      },
+      "framing": null,
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "AG",
+       "actors": [
+        {
+         "id": "zeus",
+         "at": "AG:zeus",
+         "poses": [
+          [
+           0,
+           "heroPose"
+          ]
+         ],
+         "yawDeg": 0,
+         "faces": [
+          [
+           0,
+           "grin"
+          ]
+         ]
+        },
+        {
+         "id": "folk0",
+         "at": [
+          -5,
+          0,
+          3.5
+         ],
+         "yawDeg": 160,
+         "poses": [
+          [
+           0,
+           "fistPump"
+          ]
+         ]
+        },
+        {
+         "id": "folk1",
+         "at": [
+          4,
+          0,
+          3.8
+         ],
+         "yawDeg": 200,
+         "poses": [
+          [
+           0,
+           "fistPump"
+          ]
+         ]
+        },
+        {
+         "id": "folk2",
+         "at": [
+          -2,
+          0,
+          5.5
+         ],
+         "yawDeg": 180,
+         "poses": [
+          [
+           0,
+           "idle"
+          ]
+         ]
+        }
+       ],
+       "props": [
+        {
+         "id": "jar",
+         "at": [
+          -1,
+          0,
+          -0.6
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "\"shakes the jar\" = fistPump while holding it"
+    ],
+    "miss": [
+     "jar shaking motion (held at a tilt)"
+    ],
+    "t1": 16.76,
+    "dur": 4.68
+   },
+   {
+    "id": "S08",
+    "n": 8,
+    "t0": 16.76,
+    "c0": 16.76,
+    "c1": 19.64,
+    "vo": "I'm the best starer in town. Nobody even dares look at me.",
+    "mood": "fun",
+    "size": "medium",
+    "move": "drift",
+    "loc": "AG",
+    "night": false,
+    "sync": {
+     "word": "starer",
+     "t": 17.32,
+     "local": 0.56
+    },
+    "notes": "lock rows 10,11 · loc: AG · sync: best STARER; DARES look · MUST SEE: r10: HERO (present day, adult-sized) strikes a stare pose in the street — hero on screen (by ~0:13; frame 0 already holds HERO-KID) / r11: CLOSE on HERO's smug smirk; townsfolk walk past behind him mid-stride, eyes elsewhere (clue 2)",
+    "views": [
+     {
+      "from": 0,
+      "type": "GROUP",
+      "subjects": [
+       "HERO"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 6
+      },
+      "framing": null,
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "AG",
+       "actors": [
+        {
+         "id": "hero",
+         "at": "AG:hero",
+         "poses": [
+          [
+           0,
+           "heroPose"
+          ]
+         ],
+         "yawDeg": 0
+        },
+        {
+         "id": "folk0",
+         "at": [
+          16,
+          0,
+          6.2
+         ],
+         "to": [
+          3,
+          0,
+          6.2
+         ],
+         "poses": [
+          [
+           0,
+           "walk"
+          ]
+         ]
+        },
+        {
+         "id": "folk1",
+         "at": [
+          -6,
+          0,
+          7
+         ],
+         "to": [
+          8,
+          0,
+          7
+         ],
+         "poses": [
+          [
+           0,
+           "walk"
+          ]
+         ]
+        },
+        {
+         "id": "folk2",
+         "at": [
+          14,
+          0,
+          8.4
+         ],
+         "to": [
+          4,
+          0,
+          8.4
+         ],
+         "poses": [
+          [
+           0,
+           "walk"
+          ]
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "from": 0.5,
+      "type": "CLOSE",
+      "subjects": [
+       "HERO"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 4
+      },
+      "framing": null,
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "AG",
+       "actors": [
+        {
+         "id": "hero",
+         "at": "AG:hero",
+         "poses": [
+          [
+           0,
+           "heroPose"
+          ]
+         ],
+         "yawDeg": 0,
+         "faces": [
+          [
+           0,
+           "smirk"
+          ]
+         ]
+        },
+        {
+         "id": "folk0",
+         "at": [
+          8,
+          0,
+          9
+         ],
+         "to": [
+          14,
+          0,
+          9
+         ],
+         "poses": [
+          [
+           0,
+           "walk"
+          ]
+         ]
+        },
+        {
+         "id": "folk1",
+         "at": [
+          14,
+          0,
+          10
+         ],
+         "to": [
+          8,
+          0,
+          10
+         ],
+         "poses": [
+          [
+           0,
+           "walk"
+          ]
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "stare pose = heroPose (no dedicated stare pose); townsfolk walk past with their R6 walk cycle"
+    ],
+    "miss": [],
+    "t1": 20.041,
+    "dur": 3.281
+   },
+   {
+    "id": "S09",
+    "n": 9,
+    "t0": 20.041,
+    "c0": 20.04,
+    "c1": 21.58,
+    "vo": "The Minotaur never finds the stage.",
+    "mood": "comedy",
+    "size": "wide",
+    "move": "push",
+    "loc": "AG",
+    "night": false,
+    "sync": {
+     "word": "stage",
+     "t": 21.2,
+     "local": 1.159
+    },
+    "notes": "lock rows 12 · loc: AG · sync: never finds the STAGE · MUST SEE: r12: MINO stands lost at a wrong street corner, scratching his head, theatre sign pointing the other way",
+    "views": [
+     {
+      "from": 0,
+      "type": "DRONE_WIDE",
+      "subjects": [
+       "MINO",
+       "SIGN"
+      ],
+      "angle": {
+       "yaw": 25,
+       "el": 14
+      },
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "AG",
+       "actors": [],
+       "props": [
+        {
+         "id": "mino",
+         "at": [
+          -24,
+          0,
+          3.4
+         ],
+         "yawDeg": 160
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "Minotaur is a static store prop, axe removed"
+    ],
+    "miss": [
+     "Minotaur scratching his head (a prop has no rig)"
+    ],
+    "t1": 21.923,
+    "dur": 1.882
+   },
+   {
+    "id": "S10",
+    "n": 10,
+    "t0": 21.923,
+    "c0": 21.92,
+    "c1": 25.46,
+    "vo": "At roll call, the teacher skips my name. \"Everyone's here,\" she says.",
+    "mood": "comedy",
+    "size": "medium",
+    "move": "drift",
+    "loc": "AG",
+    "night": false,
+    "sync": {
+     "word": "name",
+     "t": 23.6,
+     "local": 1.677
+    },
+    "notes": "lock rows 13,14 · loc: AG · sync: skips my NAME; EVERYONE'S here · MUST SEE: r13: Stoa school: TEACHER reading a scroll; HERO's hand up, ignored (clue 3) / r14: TEACHER rolls up the scroll, smiling; HERO's seat looks empty to the class",
+    "views": [
+     {
+      "from": 0,
+      "type": "GROUP",
+      "subjects": [
+       "TEACHER",
+       "HERO",
+       "KIDS"
+      ],
+      "angle": {
+       "yaw": 20,
+       "el": 8
+      },
+      "framing": null,
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "AG",
+       "actors": [
+        {
+         "id": "teacher",
+         "at": "AG:teacher",
+         "pose": "idle",
+         "yawDeg": 0
+        },
+        {
+         "id": "hero",
+         "at": "AG:heroStoa",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 180,
+         "bench": 10
+        },
+        {
+         "id": "kid0",
+         "at": "AG:heroStoa",
+         "bench": 0,
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ]
+        },
+        {
+         "id": "kid1",
+         "at": "AG:heroStoa",
+         "bench": 1,
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ]
+        },
+        {
+         "id": "kid2",
+         "at": "AG:heroStoa",
+         "bench": 4,
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ]
+        },
+        {
+         "id": "kid3",
+         "at": "AG:heroStoa",
+         "bench": 5,
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "from": 0.5,
+      "type": "GROUP",
+      "subjects": [
+       "TEACHER",
+       "KIDS"
+      ],
+      "angle": {
+       "yaw": -15,
+       "el": 8
+      },
+      "framing": null,
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "AG",
+       "actors": [
+        {
+         "id": "teacher",
+         "at": "AG:teacher",
+         "pose": "idle",
+         "yawDeg": 0,
+         "faces": [
+          [
+           0,
+           "smile"
+          ]
+         ]
+        },
+        {
+         "id": "kid0",
+         "at": "AG:heroStoa",
+         "bench": 0,
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ]
+        },
+        {
+         "id": "kid1",
+         "at": "AG:heroStoa",
+         "bench": 1,
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ]
+        },
+        {
+         "id": "kid2",
+         "at": "AG:heroStoa",
+         "bench": 4,
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ]
+        },
+        {
+         "id": "kid3",
+         "at": "AG:heroStoa",
+         "bench": 5,
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "HERO's empty seat in view 2 = hero not on the bench"
+    ],
+    "miss": [
+     "HERO's raised hand ignored (seated pose only)",
+     "the scroll (the teacher holds nothing)"
+    ],
+    "t1": 25.829,
+    "dur": 3.906
+   },
+   {
+    "id": "S11",
+    "n": 11,
+    "t0": 25.829,
+    "c0": 25.83,
+    "c1": 26.97,
+    "vo": "Teachers hate champions.",
+    "mood": "comedy",
+    "size": "close",
+    "move": "push",
+    "loc": "AG",
+    "night": false,
+    "sync": {
+     "word": "champions",
+     "t": 26.44,
+     "local": 0.611
+    },
+    "notes": "lock rows 15 · loc: AG · sync: hate CHAMPIONS · markers: lookIntoLens · MUST SEE: r15: HERO shrugs to camera (the ONE look-into-lens of the episode)",
+    "views": [
+     {
+      "from": 0,
+      "type": "CLOSE",
+      "subjects": [
+       "HERO"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 3
+      },
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "AG",
+       "actors": [
+        {
+         "id": "hero",
+         "at": "AG:hero",
+         "poses": [
+          [
+           0,
+           "shrug"
+          ]
+         ],
+         "yawDeg": 0,
+         "faces": [
+          [
+           0,
+           "smirk"
+          ]
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [],
+    "miss": [],
+    "t1": 27.319,
+    "dur": 1.49
+   },
+   {
+    "id": "S12",
+    "n": 12,
+    "t0": 27.319,
+    "c0": 27.32,
+    "c1": 28.54,
+    "vo": "Even the bus won't stop for me.",
+    "mood": "comedy",
+    "size": "medium",
+    "move": "drift",
+    "loc": "AG",
+    "night": false,
+    "sync": {
+     "word": "stop",
+     "t": 28.04,
+     "local": 0.721
+    },
+    "notes": "lock rows 16 · loc: AG · sync: won't STOP · MUST SEE: r16: Chariot-bus rolls straight past HERO at the stop; dust",
+    "views": [
+     {
+      "from": 0,
+      "type": "GROUP",
+      "subjects": [
+       "HERO",
+       "CHARIOT"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 6
+      },
+      "framing": null,
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "AG",
+       "actors": [
+        {
+         "id": "hero",
+         "at": [
+          13,
+          0,
+          4.6
+         ],
+         "pose": "idle",
+         "yawDeg": 0,
+         "faces": [
+          [
+           0,
+           "sad_soft"
+          ]
+         ]
+        }
+       ],
+       "chariot": {
+        "from": 1.4,
+        "to": 3
+       }
+      }
+     }
+    ],
+    "assume": [
+     "the chariot-bus rolls at its kit speed along the street"
+    ],
+    "miss": [
+     "dust cloud timed to the pass (kit dust follows the chariot only)"
+    ],
+    "t1": 28.947,
+    "dur": 1.628
+   },
+   {
+    "id": "S13",
+    "n": 13,
+    "t0": 28.947,
+    "c0": 28.95,
+    "c1": 30.94,
+    "vo": "And Medusa's little snake follows me everywhere.",
+    "mood": "fun",
+    "size": "detail",
+    "move": "drift",
+    "loc": "AG",
+    "night": false,
+    "sync": {
+     "word": "everywhere",
+     "t": 30.48,
+     "local": 1.533
+    },
+    "notes": "lock rows 17 · loc: AG · sync: EVERYWHERE · MUST SEE: r17: PET peeks from under the stoa bench by HERO's feet (bomb-under-the-table)",
+    "views": [
+     {
+      "from": 0,
+      "type": "DETAIL",
+      "subjects": [
+       "PET",
+       "HERO-FEET"
+      ],
+      "angle": {
+       "yaw": 25,
+       "el": 14
+      },
+      "framing": {
+       "fill": 0.8
+      },
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "AG",
+       "actors": [
+        {
+         "id": "hero",
+         "at": "AG:heroStoa",
+         "pose": "idle",
+         "yawDeg": 90
+        }
+       ],
+       "pet": {
+        "at": "AG:petBench",
+        "yawDeg": 90,
+        "eyes": [
+         [
+          0,
+          "open"
+         ]
+        ]
+       }
+      }
+     }
+    ],
+    "assume": [
+     "no bench-peek animation: the pet sits beside his feet"
+    ],
+    "miss": [
+     "the pet peeking out from UNDER the bench"
+    ],
+    "t1": 31.271,
+    "dur": 2.324
+   },
+   {
+    "id": "S14",
+    "n": 14,
+    "t0": 31.271,
+    "c0": 31.27,
+    "c1": 32.95,
+    "vo": "On my pillow. She's watching me.",
+    "mood": "fun",
+    "size": "close",
+    "move": "push",
+    "loc": "HO",
+    "night": true,
+    "sync": {
+     "word": "pillow",
+     "t": 31.52,
+     "local": 0.249
+    },
+    "notes": "lock rows 18,19 · loc: HO · sync: PILLOW; WATCHING me · MUST SEE: r18: HO bedroom, night: PET coiled on HERO's pillow, blinks (decal swap) / r19: HERO in bed, sheet pulled up, eyes on the snake",
+    "views": [
+     {
+      "from": 0,
+      "type": "CLOSE",
+      "subjects": [
+       "PET"
+      ],
+      "angle": {
+       "yaw": 20,
+       "el": 24
+      },
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "HO",
+       "night": true,
+       "actors": [],
+       "pet": {
+        "at": [
+         6,
+         2.55,
+         -3.1
+        ],
+        "yawDeg": 0,
+        "eyes": [
+         [
+          0,
+          "open"
+         ],
+         [
+          0.7,
+          "closed"
+         ],
+         [
+          0.85,
+          "open"
+         ]
+        ]
+       },
+       "wallHide": true
+      }
+     },
+     {
+      "from": 0.5,
+      "type": "GROUP",
+      "subjects": [
+       "HERO",
+       "PET"
+      ],
+      "angle": {
+       "yaw": 30,
+       "el": 12
+      },
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "HO",
+       "night": true,
+       "actors": [
+        {
+         "id": "hero",
+         "at": "HO:heroBed",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 270
+        }
+       ],
+       "pet": {
+        "at": [
+         6,
+         2.55,
+         -3.1
+        ],
+        "yawDeg": 0,
+        "eyes": [
+         [
+          0,
+          "open"
+         ]
+        ]
+       }
+      }
+     }
+    ],
+    "assume": [
+     "hero sits up in bed (no lying pose); the pet's blink = eye decal swap"
+    ],
+    "miss": [
+     "the sheet pulled up; lying in bed"
+    ],
+    "t1": 33.413,
+    "dur": 2.142
+   },
+   {
+    "id": "S15",
+    "n": 15,
+    "t0": 33.413,
+    "c0": 33.41,
+    "c1": 35.01,
+    "vo": "Only my big sister, Mae, trains me.",
+    "mood": "emotion",
+    "size": "medium",
+    "move": "drift",
+    "loc": "HO",
+    "night": true,
+    "sync": {
+     "word": "mae",
+     "t": 34.22,
+     "local": 0.807
+    },
+    "notes": "lock rows 20 · loc: HO · sync: MAE · MUST SEE: r20: MAE enters, sits cross-legged on the floor facing him (introduce her warmly, sky blue)",
+    "views": [
+     {
+      "from": 0,
+      "type": "GROUP",
+      "subjects": [
+       "MAE",
+       "HERO"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 8
+      },
+      "framing": null,
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "HO",
+       "night": true,
+       "actors": [
+        {
+         "id": "mae",
+         "at": "HO:maeDoor",
+         "to": "HO:maeFloor",
+         "t0": 0,
+         "t1": 0.6,
+         "poses": [
+          [
+           0,
+           "walk"
+          ],
+          [
+           0.62,
+           "sit",
+           true
+          ]
+         ],
+         "look": "hero"
+        },
+        {
+         "id": "hero",
+         "at": "HO:heroBed",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 270
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "cross-legged = the R6 sit pose"
+    ],
+    "miss": [
+     "cross-legged sitting (R6 sit only)"
+    ],
+    "t1": 35.415,
+    "dur": 2.002
+   },
+   {
+    "id": "S16",
+    "n": 16,
+    "t0": 35.415,
+    "c0": 35.41,
+    "c1": 39.59,
+    "vo": "Every night, we stare, and Mae blinks first. \"You win again,\" she says.",
+    "mood": "emotion",
+    "size": "close",
+    "move": "push",
+    "loc": "HO",
+    "night": true,
+    "sync": {
+     "word": "first",
+     "t": 37.64,
+     "local": 2.225
+    },
+    "notes": "lock rows 21,22 · loc: HO · sync: Mae blinks FIRST; you win AGAIN · MUST SEE: r21: Two-shot profile stare-off; MAE blinks / r22: MAE smiling (call 1)",
+    "views": [
+     {
+      "from": 0,
+      "type": "CLOSE",
+      "subjects": [
+       "MAE",
+       "HERO"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 3
+      },
+      "framing": {
+       "part": "head",
+       "fill": 0.8
+      },
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "HO",
+       "night": true,
+       "actors": [
+        {
+         "id": "mae",
+         "at": "HO:maeFloor",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 90,
+         "blinkAt": 2.225,
+         "faces": [
+          [
+           0,
+           "neutral"
+          ],
+          [
+           0.9,
+           "smile"
+          ]
+         ]
+        },
+        {
+         "id": "hero",
+         "at": "HO:heroBed",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 270,
+         "faces": [
+          [
+           0,
+           "determined"
+          ]
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [],
+    "miss": [],
+    "t1": 39.959,
+    "dur": 4.544
+   },
+   {
+    "id": "S17",
+    "n": 17,
+    "t0": 39.959,
+    "c0": 39.96,
+    "c1": 41.76,
+    "vo": "\"One day, I'll win,\" she jokes.",
+    "mood": "emotion",
+    "size": "medium",
+    "move": "drift",
+    "loc": "HO",
+    "night": true,
+    "sync": {
+     "word": "jokes",
+     "t": 41.4,
+     "local": 1.441
+    },
+    "notes": "lock rows 23 · loc: HO · sync: she JOKES · MUST SEE: r23: MAE playfully pokes his beanie; he grins",
+    "views": [
+     {
+      "from": 0,
+      "type": "GROUP",
+      "subjects": [
+       "MAE",
+       "HERO"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 8
+      },
+      "framing": null,
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "HO",
+       "night": true,
+       "actors": [
+        {
+         "id": "mae",
+         "at": "HO:maeFloor",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ],
+          [
+           0.5,
+           "point",
+           true
+          ]
+         ],
+         "yawDeg": 90,
+         "faces": [
+          [
+           0,
+           "wink"
+          ]
+         ]
+        },
+        {
+         "id": "hero",
+         "at": "HO:heroBed",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 270,
+         "faces": [
+          [
+           0,
+           "grin"
+          ]
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "the beanie poke = Mae's point pose toward him"
+    ],
+    "miss": [
+     "actual contact with the beanie"
+    ],
+    "t1": 42.168,
+    "dur": 2.209
+   },
+   {
+    "id": "S18",
+    "n": 18,
+    "t0": 42.168,
+    "c0": 42.17,
+    "c1": 45.49,
+    "vo": "At dinner, Mom sets three plates. Mae quietly sets a fourth.",
+    "mood": "fun",
+    "size": "medium",
+    "move": "drift",
+    "loc": "HO",
+    "night": false,
+    "sync": {
+     "word": "three",
+     "t": 43.28,
+     "local": 1.112
+    },
+    "notes": "lock rows 24,25 · loc: HO · sync: THREE plates; FOURTH · markers: clue C2 (4th plate) · MUST SEE: r24: Dining table: MOM sets three plates / r25: MAE quietly sets a 4th plate at HERO's place; MOM doesn't look (clue 4, wide later)",
+    "views": [
+     {
+      "from": 0,
+      "type": "GROUP",
+      "subjects": [
+       "MOM",
+       "TABLE"
+      ],
+      "angle": {
+       "yaw": 10,
+       "el": 18
+      },
+      "framing": null,
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "HO",
+       "actors": [
+        {
+         "id": "mom",
+         "at": "HO:mom",
+         "pose": "idle",
+         "yawDeg": 90
+        }
+       ],
+       "plates": [
+        0,
+        1,
+        2
+       ],
+       "wallHide": true
+      }
+     },
+     {
+      "from": 0.55,
+      "type": "DRONE_WIDE",
+      "subjects": [
+       "MOM",
+       "MAE",
+       "TABLE"
+      ],
+      "angle": {
+       "yaw": 10,
+       "el": 26
+      },
+      "framing": null,
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "HO",
+       "actors": [
+        {
+         "id": "mom",
+         "at": "HO:mom",
+         "pose": "idle",
+         "yawDeg": 90
+        },
+        {
+         "id": "mae",
+         "at": "HO:maeDining",
+         "pose": "idle"
+        }
+       ],
+       "plates": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "wallHide": true
+      }
+     }
+    ],
+    "assume": [
+     "\"sets plates\" = plates appear (3, then the 4th)"
+    ],
+    "miss": [
+     "the carrying / placing animation"
+    ],
+    "t1": 45.932,
+    "dur": 3.764
+   },
+   {
+    "id": "S19",
+    "n": 19,
+    "t0": 45.932,
+    "c0": 45.93,
+    "c1": 47.9,
+    "vo": "So why does a champion's sister always lose?",
+    "mood": "fun",
+    "size": "close",
+    "move": "push",
+    "loc": "HO",
+    "night": false,
+    "sync": {
+     "word": "lose",
+     "t": 47.56,
+     "local": 1.628
+    },
+    "notes": "lock rows 26 · loc: HO · sync: always LOSE · MUST SEE: r26: HERO eating, puzzled look at MAE",
+    "views": [
+     {
+      "from": 0,
+      "type": "CLOSE",
+      "subjects": [
+       "HERO"
+      ],
+      "angle": {
+       "yaw": 150,
+       "el": 6
+      },
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "HO",
+       "actors": [
+        {
+         "id": "hero",
+         "at": "HO:heroStool",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "faces": [
+          [
+           0,
+           "thinking"
+          ]
+         ]
+        },
+        {
+         "id": "mae",
+         "at": "HO:maeDining",
+         "pose": "idle"
+        },
+        {
+         "id": "mom",
+         "at": "HO:mom",
+         "pose": "idle",
+         "yawDeg": 90
+        }
+       ],
+       "plates": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "wallHide": true
+      }
+     }
+    ],
+    "assume": [
+     "no eating animation; a puzzled face on the seated hero"
+    ],
+    "miss": [
+     "eating"
+    ],
+    "t1": 48.326,
+    "dur": 2.394
+   },
+   {
+    "id": "S20",
+    "n": 20,
+    "t0": 48.326,
+    "c0": 48.33,
+    "c1": 51.08,
+    "vo": "Tuesday, I catch Mae at the mirror. Not one blink.",
+    "mood": "tension",
+    "size": "medium",
+    "move": "drift",
+    "loc": "HO",
+    "night": false,
+    "sync": {
+     "word": "mirror",
+     "t": 49.64,
+     "local": 1.314
+    },
+    "notes": "lock rows 27,28 · loc: HO · sync: MIRROR; ONE blink · MUST SEE: r27: HERO in the doorway; MAE in front of the bronze mirror / r28: MAE's reflection, eyes wide open; a candle beside her has burned low (time passed)",
+    "views": [
+     {
+      "from": 0,
+      "type": "GROUP",
+      "subjects": [
+       "HERO",
+       "MAE"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 6
+      },
+      "framing": null,
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "HO",
+       "actors": [
+        {
+         "id": "hero",
+         "at": "HO:heroDoor",
+         "pose": "idle",
+         "yawDeg": 90
+        },
+        {
+         "id": "mae",
+         "at": "HO:maeMirror",
+         "pose": "idle",
+         "look": [
+          1.9,
+          0,
+          -4.35
+         ]
+        }
+       ],
+       "candle": {
+        "from": 5,
+        "to": 5
+       }
+      }
+     },
+     {
+      "from": 0.5,
+      "type": "GROUP",
+      "subjects": [
+       "MAE",
+       "MIRROR"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 6
+      },
+      "framing": null,
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "HO",
+       "actors": [
+        {
+         "id": "hero",
+         "at": "HO:heroDoor",
+         "pose": "idle",
+         "yawDeg": 90
+        },
+        {
+         "id": "mae",
+         "at": "HO:maeMirror",
+         "pose": "idle",
+         "look": [
+          1.9,
+          0,
+          -4.35
+         ]
+        }
+       ],
+       "candle": {
+        "from": 5,
+        "to": 55
+       }
+      }
+     }
+    ],
+    "assume": [
+     "the candle burns down over the shot (kit candleAt(t))"
+    ],
+    "miss": [],
+    "t1": 51.412,
+    "dur": 3.086
+   },
+   {
+    "id": "S21",
+    "n": 21,
+    "t0": 51.412,
+    "c0": 51.41,
+    "c1": 53.55,
+    "vo": "She's been losing on purpose. So I quit training.",
+    "mood": "tension",
+    "size": "close",
+    "move": "push",
+    "loc": "HO",
+    "night": false,
+    "sync": {
+     "word": "purpose",
+     "t": 52.12,
+     "local": 0.708
+    },
+    "notes": "lock rows 29,30 · loc: HO · sync: on PURPOSE; QUIT training · markers: taboo · MUST SEE: r29: HERO's face falls / r30: HERO turns his back on MAE's open door (taboo)",
+    "views": [
+     {
+      "from": 0,
+      "type": "CLOSE",
+      "subjects": [
+       "HERO"
+      ],
+      "angle": {
+       "yaw": 10,
+       "el": 3
+      },
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "HO",
+       "actors": [
+        {
+         "id": "hero",
+         "at": "HO:heroDoor",
+         "poses": [
+          [
+           0,
+           "idle"
+          ],
+          [
+           0.6,
+           "slump"
+          ]
+         ],
+         "yawDeg": 90,
+         "faces": [
+          [
+           0,
+           "neutral"
+          ],
+          [
+           0.5,
+           "sad_soft"
+          ]
+         ]
+        },
+        {
+         "id": "mae",
+         "at": "HO:maeDoor",
+         "pose": "idle",
+         "yawDeg": 270
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "\"turns his back\" = he stays in the doorway (no turn animation)"
+    ],
+    "miss": [
+     "turning his back on the open door"
+    ],
+    "t1": 53.941,
+    "dur": 2.529
+   },
+   {
+    "id": "S22",
+    "n": 22,
+    "t0": 53.941,
+    "c0": 53.94,
+    "c1": 56.09,
+    "vo": "That night, nobody says \"You win again.\"",
+    "mood": "tension",
+    "size": "medium",
+    "move": "drift",
+    "loc": "HO",
+    "night": true,
+    "sync": {
+     "word": "says",
+     "t": 54.96,
+     "local": 1.019
+    },
+    "notes": "lock rows 31 · loc: HO · sync: nobody SAYS · MUST SEE: r31: Night: MAE alone sitting on the floor facing an empty bed spot",
+    "views": [
+     {
+      "from": 0,
+      "type": "GROUP",
+      "subjects": [
+       "MAE"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 8
+      },
+      "framing": {
+       "fill": 0.7,
+       "part": "all"
+      },
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "HO",
+       "night": true,
+       "actors": [
+        {
+         "id": "mae",
+         "at": "HO:maeFloor",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 90,
+         "faces": [
+          [
+           0,
+           "sad_soft"
+          ]
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "the empty bed spot = no hero on the bed"
+    ],
+    "miss": [],
+    "t1": 56.504,
+    "dur": 2.563
+   },
+   {
+    "id": "S23",
+    "n": 23,
+    "t0": 56.504,
+    "c0": 56.5,
+    "c1": 59.18,
+    "vo": "Friday, the whole town fills the theater. \"Mae!\"",
+    "mood": "tension",
+    "size": "wide",
+    "move": "push",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "fills",
+     "t": 57.72,
+     "local": 1.216
+    },
+    "notes": "lock rows 32,33 · loc: TH · sync: FILLS the theater; MAE · MUST SEE: r32: Present-day Blink Day: packed theatre, warm sun / r33: ZEUS pulls the scroll, reads; crowd turns to MAE in the tiers",
+    "views": [
+     {
+      "from": 0,
+      "type": "DRONE_WIDE",
+      "subjects": [
+       "CROWD",
+       "MEDUSA"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 22
+      },
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "medusa",
+         "at": "TH:medusa",
+         "yawDeg": 0
+        },
+        {
+         "id": "zeus",
+         "at": "TH:zeus",
+         "pose": "idle"
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "Zeus reading the scroll = idle (no scroll prop)"
+    ],
+    "miss": [
+     "the crowd turning toward Mae"
+    ],
+    "t1": 59.28,
+    "dur": 2.776
+   },
+   {
+    "id": "S24",
+    "n": 24,
+    "t0": 59.28,
+    "c0": 59.28,
+    "c1": 62.63,
+    "vo": "My sister walks down to Medusa. The sun creeps toward the last step.",
+    "mood": "tension",
+    "size": "wide",
+    "move": "push",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "medusa",
+     "t": 60.4,
+     "local": 1.12
+    },
+    "notes": "lock rows 34,35 · loc: TH · sync: down to MEDUSA; the LAST step · MUST SEE: r34: MAE walks down the aisle stairs toward the stage / r35: TOP-DOWN on the round marble sundial: shadow on line 2 → creeping (clock)",
+    "views": [
+     {
+      "from": 0,
+      "type": "DRONE_WIDE",
+      "subjects": [
+       "MAE",
+       "MEDUSA"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 16
+      },
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "dial": {
+        "from": 20,
+        "to": 36
+       },
+       "actors": [
+        {
+         "id": "medusa",
+         "at": "TH:medusa",
+         "yawDeg": 0
+        },
+        {
+         "id": "mae",
+         "at": "AISLE:3:9",
+         "to": "TH:orchestra",
+         "t0": 0,
+         "t1": 1,
+         "poses": [
+          [
+           0,
+           "walk"
+          ]
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "from": 0.5,
+      "type": "TOPDOWN",
+      "subjects": [
+       "SUNDIAL"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 86
+      },
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "hideCrowd": true,
+       "dial": {
+        "from": 36,
+        "to": 52
+       },
+       "actors": []
+      }
+     }
+    ],
+    "assume": [
+     "Mae walks the aisle then the dial is shown top-down"
+    ],
+    "miss": [],
+    "t1": 62.93,
+    "dur": 3.65
+   },
+   {
+    "id": "S25",
+    "n": 25,
+    "t0": 62.93,
+    "c0": 62.93,
+    "c1": 64.14,
+    "vo": "Mae's eyes start to water.",
+    "mood": "tension",
+    "size": "close",
+    "move": "push",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "water",
+     "t": 63.88,
+     "local": 0.95
+    },
+    "notes": "lock rows 36 · loc: TH · sync: WATER · MUST SEE: r36: MAE's eyes watering vs MEDUSA's huge eyes (shot/reverse)",
+    "views": [
+     {
+      "from": 0,
+      "type": "CLOSE",
+      "subjects": [
+       "MAE"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 3
+      },
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "medusa",
+         "at": "TH:medusa",
+         "yawDeg": 0
+        },
+        {
+         "id": "mae",
+         "at": [
+          0,
+          0,
+          -10
+         ],
+         "yawDeg": 180,
+         "pose": "idle",
+         "faces": [
+          [
+           0,
+           "cry"
+          ]
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "Mae stands in the orchestra facing the stage; the reverse on Medusa's eyes is not cut"
+    ],
+    "miss": [
+     "reverse shot on Medusa's huge eyes"
+    ],
+    "t1": 64.367,
+    "dur": 1.437
+   },
+   {
+    "id": "S26",
+    "n": 26,
+    "t0": 64.367,
+    "c0": 64.37,
+    "c1": 66.1,
+    "vo": "I yell for help. Nobody turns.",
+    "mood": "tension",
+    "size": "close",
+    "move": "push",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "yell",
+     "t": 64.44,
+     "local": 0.073
+    },
+    "notes": "lock rows 37,38 · loc: TH · sync: YELL; Nobody TURNS · MUST SEE: r37: HERO on his feet in the tiers, shouting / r38: Wide: the crowd all faces forward, nobody turns to him",
+    "views": [
+     {
+      "from": 0,
+      "type": "CLOSE",
+      "subjects": [
+       "HERO"
+      ],
+      "angle": {
+       "yaw": 150,
+       "el": 3
+      },
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "hero",
+         "at": "AISLE:3:9",
+         "yawDeg": 180,
+         "pose": "fistPump",
+         "faces": [
+          [
+           0,
+           "yell"
+          ]
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "shouting = fistPump + yell face; the crowd-wide second image (nobody turns) is merged into shot 27/28 staging"
+    ],
+    "miss": [
+     "the wide of the crowd all facing forward (second lock row)"
+    ],
+    "t1": 66.353,
+    "dur": 1.986
+   },
+   {
+    "id": "S27",
+    "n": 27,
+    "t0": 66.353,
+    "c0": 66.35,
+    "c1": 68.44,
+    "vo": "I grab Mom's sleeve. She looks right through me.",
+    "mood": "tension",
+    "size": "detail",
+    "move": "drift",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "mom's",
+     "t": 66.68,
+     "local": 0.327
+    },
+    "notes": "lock rows 39,40 · loc: TH · sync: MOM'S sleeve; THROUGH me · MUST SEE: r39: HERO grabs MOM's sleeve (hand on cloth, she doesn't move) / r40: MOM's eyes on the stage, looking straight past him",
+    "views": [
+     {
+      "from": 0,
+      "type": "DETAIL",
+      "subjects": [
+       "HERO-HAND",
+       "MOM"
+      ],
+      "angle": {
+       "yaw": 150,
+       "el": 4
+      },
+      "framing": {
+       "fill": 0.8
+      },
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "hero",
+         "at": "AISLE:3:9",
+         "yawDeg": 180,
+         "pose": "point"
+        },
+        {
+         "id": "mom",
+         "at": "SEAT:5:22",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 180
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "grabbing the sleeve = reaching toward her; Mom looks at the stage"
+    ],
+    "miss": [
+     "hand on cloth contact"
+    ],
+    "t1": 68.785,
+    "dur": 2.432
+   },
+   {
+    "id": "S28",
+    "n": 28,
+    "t0": 68.785,
+    "c0": 68.78,
+    "c1": 70.31,
+    "vo": "Mae looks up. Only at me.",
+    "mood": "tension",
+    "size": "close",
+    "move": "push",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "up",
+     "t": 69.28,
+     "local": 0.495
+    },
+    "notes": "lock rows 41,42 · loc: TH · sync: looks UP; ONLY at me · MUST SEE: r41: MAE on stage looks up at the tiers / r42: Over-MAE shot: HERO alone readable among the crowd",
+    "views": [
+     {
+      "from": 0,
+      "type": "CLOSE",
+      "subjects": [
+       "MAE"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 3
+      },
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "mae",
+         "at": [
+          0,
+          0,
+          -10
+         ],
+         "yawDeg": 180,
+         "pose": "idle",
+         "faces": [
+          [
+           0,
+           "sad_soft"
+          ]
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "Mae looks up toward the tiers (face + head level); over-the-shoulder on Hero not cut"
+    ],
+    "miss": [
+     "over-Mae shot with HERO readable in the crowd"
+    ],
+    "t1": 70.768,
+    "dur": 1.983
+   },
+   {
+    "id": "S29",
+    "n": 29,
+    "t0": 70.768,
+    "c0": 70.77,
+    "c1": 73.93,
+    "vo": "Years ago, a little kid stood on this stage. He wore a red beanie.",
+    "mood": "emotion",
+    "size": "wide",
+    "move": "push",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "this",
+     "t": 72.28,
+     "local": 1.512
+    },
+    "notes": "lock rows 43,44 · loc: TH · sync: THIS stage; red BEANIE · markers: twist · silence 0.7 s before · MUST SEE: r43: SILENCE 0.7 s before. Flashback (frame 0 replayed WIDER, desaturated): same staging, years ago / r44: HERO-KID's beanie, close",
+    "views": [
+     {
+      "from": 0,
+      "type": "DRONE_WIDE",
+      "subjects": [
+       "MEDUSA",
+       "HERO-KID"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 16
+      },
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "medusa",
+         "at": [
+          -3.5,
+          3,
+          -15.2
+         ],
+         "yawDeg": 90
+        },
+        {
+         "id": "heroKid",
+         "at": [
+          4,
+          3,
+          -15.2
+         ],
+         "yawDeg": -90
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "flashback = the frame-0 staging wider; the desaturated grade is NOT applied (no per-shot grades)"
+    ],
+    "miss": [
+     "desaturated flashback grade",
+     "0.7 s silence is a picture hold, not audio"
+    ],
+    "t1": 74.289,
+    "dur": 3.521
+   },
+   {
+    "id": "S30",
+    "n": 30,
+    "t0": 74.289,
+    "c0": 74.29,
+    "c1": 76.3,
+    "vo": "He blinked. The whole town forgot him.",
+    "mood": "emotion",
+    "size": "close",
+    "move": "push",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "blinked",
+     "t": 74.32,
+     "local": 0.031
+    },
+    "notes": "lock rows 45,46 · loc: TH · sync: BLINKED; FORGOT him · MUST SEE: r45: HERO-KID blinks (frame 2 shown again, now explained) / r46: The crowd's eyes slide off the kid; he stands alone on the stage",
+    "views": [
+     {
+      "from": 0,
+      "type": "CLOSE",
+      "subjects": [
+       "HERO-KID"
+      ],
+      "angle": {
+       "yaw": -40,
+       "el": 3
+      },
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "medusa",
+         "at": [
+          -3.5,
+          3,
+          -15.2
+         ],
+         "yawDeg": 90
+        },
+        {
+         "id": "heroKid",
+         "at": [
+          4,
+          3,
+          -15.2
+         ],
+         "yawDeg": -90,
+         "blinkAt": 0.031
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "the crowd looking away is not staged"
+    ],
+    "miss": [
+     "crowd eyes sliding off the kid"
+    ],
+    "t1": 76.649,
+    "dur": 2.36
+   },
+   {
+    "id": "S31",
+    "n": 31,
+    "t0": 76.649,
+    "c0": 76.65,
+    "c1": 80.37,
+    "vo": "Except one girl, with her hands over her eyes. \"You won,\" she told him.",
+    "mood": "emotion",
+    "size": "medium",
+    "move": "drift",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "hands",
+     "t": 77.88,
+     "local": 1.231
+    },
+    "notes": "lock rows 47,48 · loc: TH · sync: HANDS over her eyes; you WON · markers: clue C1 paid wide · MUST SEE: r47: MAE-KID in the crowd with her hands over her eyes (clue 1 paid wide) / r48: MAE-KID hugs HERO-KID at the stage edge, smiling through tears",
+    "views": [
+     {
+      "from": 0,
+      "type": "GROUP",
+      "subjects": [
+       "MAE-KID",
+       "CROWD"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 8
+      },
+      "framing": null,
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "maeKid",
+         "at": [
+          4,
+          0,
+          6
+         ],
+         "yawDeg": 180,
+         "pose": "facepalm"
+        }
+       ]
+      }
+     },
+     {
+      "from": 0.5,
+      "type": "GROUP",
+      "subjects": [
+       "MAE-KID",
+       "HERO-KID"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 6
+      },
+      "framing": null,
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "maeKid",
+         "at": [
+          -0.6,
+          3,
+          -14
+         ],
+         "yawDeg": 0,
+         "pose": "idle",
+         "faces": [
+          [
+           0,
+           "smile"
+          ]
+         ]
+        },
+        {
+         "id": "heroKid",
+         "at": [
+          0.6,
+          3,
+          -14
+         ],
+         "yawDeg": 180
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "hands over her eyes = facepalm pose; the hug = the two kids side by side"
+    ],
+    "miss": [
+     "hands exactly over her eyes",
+     "the hug"
+    ],
+    "t1": 80.749,
+    "dur": 4.1
+   },
+   {
+    "id": "S32",
+    "n": 32,
+    "t0": 80.749,
+    "c0": 80.75,
+    "c1": 82.41,
+    "vo": "Training was the only time she could look at me.",
+    "mood": "emotion",
+    "size": "close",
+    "move": "push",
+    "loc": "HO",
+    "night": true,
+    "sync": {
+     "word": "look",
+     "t": 82.04,
+     "local": 1.291
+    },
+    "notes": "lock rows 49 · loc: HO · sync: LOOK at me · MUST SEE: r49: Back to the bedroom stare-off montage (call 1 shot reused) — now we see MAE is the only one who looks at him",
+    "views": [
+     {
+      "from": 0,
+      "type": "CLOSE",
+      "subjects": [
+       "MAE"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 3
+      },
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "HO",
+       "night": true,
+       "actors": [
+        {
+         "id": "mae",
+         "at": "HO:maeFloor",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 90,
+         "faces": [
+          [
+           0,
+           "smile"
+          ]
+         ]
+        },
+        {
+         "id": "hero",
+         "at": "HO:heroBed",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 270
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "the stare-off montage = shot 16's staging reused (call 1)"
+    ],
+    "miss": [],
+    "t1": 82.79,
+    "dur": 2.041
+   },
+   {
+    "id": "S33",
+    "n": 33,
+    "t0": 82.79,
+    "c0": 82.79,
+    "c1": 86.29,
+    "vo": "Now Mae closes her eyes on purpose. \"Then you won't be alone,\" she says.",
+    "mood": "emotion",
+    "size": "close",
+    "move": "push",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "purpose",
+     "t": 84.12,
+     "local": 1.33
+    },
+    "notes": "lock rows 50,51 · loc: TH · sync: on PURPOSE; won't be ALONE · MUST SEE: r50: Present: MAE on stage closes her eyes deliberately / r51: MAE smiling sadly up at HERO",
+    "views": [
+     {
+      "from": 0,
+      "type": "CLOSE",
+      "subjects": [
+       "MAE"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 3
+      },
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "medusa",
+         "at": "TH:medusa",
+         "yawDeg": 0
+        },
+        {
+         "id": "mae",
+         "at": [
+          0,
+          0,
+          -10
+         ],
+         "yawDeg": 180,
+         "pose": "idle",
+         "faces": [
+          [
+           0,
+           "sleepy"
+          ],
+          [
+           0.55,
+           "warm"
+          ]
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "eyes closed on purpose = the sleepy face, then a smile"
+    ],
+    "miss": [],
+    "t1": 86.671,
+    "dur": 3.881
+   },
+   {
+    "id": "S34",
+    "n": 34,
+    "t0": 86.671,
+    "c0": 86.67,
+    "c1": 88.77,
+    "vo": "But Medusa is looking at me. She can see me.",
+    "mood": "emotion",
+    "size": "close",
+    "move": "push",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "looking",
+     "t": 87.32,
+     "local": 0.649
+    },
+    "notes": "lock rows 52,53 · loc: TH · sync: LOOKING at me; SEE me · MUST SEE: r52: MEDUSA's eyes have turned from MAE to the tiers — to HERO / r53: Eyeline match: HERO realizing",
+    "views": [
+     {
+      "from": 0,
+      "type": "CLOSE",
+      "subjects": [
+       "MEDUSA-FACE"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": -2
+      },
+      "framing": {
+       "fill": 0.8,
+       "part": "all"
+      },
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "medusa",
+         "at": "TH:medusa",
+         "yawDeg": 0
+        },
+        {
+         "id": "hero",
+         "at": "AISLE:3:9",
+         "yawDeg": 180,
+         "pose": "idle"
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "Medusa faces the tiers (yaw 0); camera on her HEAD box, not her body"
+    ],
+    "miss": [
+     "the eye-turn from Mae to the tiers; the hero eyeline-match cut"
+    ],
+    "t1": 89.141,
+    "dur": 2.47
+   },
+   {
+    "id": "S35",
+    "n": 35,
+    "t0": 89.141,
+    "c0": 89.14,
+    "c1": 94.08,
+    "vo": "Her statues aren't stone kids. She carved every kid she beat. She's the only one who remembers us.",
+    "mood": "emotion",
+    "size": "detail",
+    "move": "drift",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "stone",
+     "t": 89.84,
+     "local": 0.699
+    },
+    "notes": "lock rows 54,55,56 · loc: TH · sync: STONE kids; CARVED; REMEMBERS us · markers: clue C3 paid · MUST SEE: r54: Statue row again / r55: Beanie statue (slot 6) close: it's HIM (clue paid) / r56: MEDUSA in front of her statues, quiet",
+    "views": [
+     {
+      "from": 0,
+      "type": "DETAIL",
+      "subjects": [
+       "STATUES"
+      ],
+      "angle": {
+       "yaw": 15,
+       "el": 14
+      },
+      "framing": {
+       "fill": 0.8
+      },
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": []
+      }
+     },
+     {
+      "from": 0.45,
+      "type": "DETAIL",
+      "subjects": [
+       "BEANIE"
+      ],
+      "angle": {
+       "yaw": 10,
+       "el": 10
+      },
+      "framing": {
+       "fill": 0.8
+      },
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": []
+      }
+     },
+     {
+      "from": 0.75,
+      "type": "GROUP",
+      "subjects": [
+       "MEDUSA",
+       "STATUES"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 12
+      },
+      "framing": null,
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "medusa",
+         "at": [
+          8,
+          3,
+          -19
+         ],
+         "yawDeg": 20
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "the beanie statue is the marble hero body (clue C3), slot 6"
+    ],
+    "miss": [],
+    "t1": 94.416,
+    "dur": 5.275
+   },
+   {
+    "id": "S36",
+    "n": 36,
+    "t0": 94.416,
+    "c0": 94.42,
+    "c1": 97.02,
+    "vo": "Her little snake was never spying. It was keeping me company.",
+    "mood": "emotion",
+    "size": "detail",
+    "move": "drift",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "spying",
+     "t": 95.4,
+     "local": 0.984
+    },
+    "notes": "lock rows 57,58 · loc: TH · sync: never SPYING; COMPANY · MUST SEE: r57: PET slithers up to HERO's feet in the tiers / r58: HERO picks up PET; PET blinks at him",
+    "views": [
+     {
+      "from": 0,
+      "type": "DETAIL",
+      "subjects": [
+       "PET",
+       "HERO-FEET"
+      ],
+      "angle": {
+       "yaw": 150,
+       "el": 12
+      },
+      "framing": {
+       "fill": 0.8
+      },
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "hero",
+         "at": "AISLE:3:9",
+         "yawDeg": 180,
+         "pose": "idle"
+        }
+       ],
+       "pet": {
+        "at": [
+         0.4,
+         1.6,
+         20.2
+        ],
+        "to": [
+         0,
+         1.6,
+         17.4
+        ],
+        "t0": 0,
+        "t1": 1,
+        "yawDeg": 180,
+        "eyes": [
+         [
+          0,
+          "open"
+         ],
+         [
+          0.85,
+          "closed"
+         ],
+         [
+          0.95,
+          "open"
+         ]
+        ]
+       }
+      }
+     }
+    ],
+    "assume": [
+     "the pet is placed on the aisle (no slither animation); blink at the end"
+    ],
+    "miss": [
+     "the slither path up the stairs; the hero picking it up"
+    ],
+    "t1": 97.429,
+    "dur": 3.013
+   },
+   {
+    "id": "S37",
+    "n": 37,
+    "t0": 97.429,
+    "c0": 97.43,
+    "c1": 100.27,
+    "vo": "So I walk onto the stage. You can't forget nobody twice.",
+    "mood": "tension",
+    "size": "wide",
+    "move": "push",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "stage",
+     "t": 98.2,
+     "local": 0.771
+    },
+    "notes": "lock rows 59,60 · loc: TH · sync: onto the STAGE; TWICE · MUST SEE: r59: HERO walks down the aisle (nobody makes room; he steps over feet) / r60: HERO steps between MAE and MEDUSA",
+    "views": [
+     {
+      "from": 0,
+      "type": "DRONE_WIDE",
+      "subjects": [
+       "HERO"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 22
+      },
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "hero",
+         "at": "AISLE:3:21",
+         "to": "TH:orchestra",
+         "t0": 0,
+         "t1": 1,
+         "poses": [
+          [
+           0,
+           "walk"
+          ]
+         ]
+        },
+        {
+         "id": "medusa",
+         "at": "TH:medusa",
+         "yawDeg": 0
+        },
+        {
+         "id": "mae",
+         "at": "TH:challenger",
+         "pose": "idle",
+         "yawDeg": -90
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "he walks the aisle toward the stage; stepping over feet is not staged"
+    ],
+    "miss": [
+     "stepping over feet; stepping between Mae and Medusa"
+    ],
+    "t1": 100.598,
+    "dur": 3.169
+   },
+   {
+    "id": "S38",
+    "n": 38,
+    "t0": 100.598,
+    "c0": 100.6,
+    "c1": 102.19,
+    "vo": "I look at Medusa. Not scared.",
+    "mood": "tension",
+    "size": "medium",
+    "move": "drift",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "look",
+     "t": 100.618,
+     "local": 0.02
+    },
+    "notes": "lock rows 61,62 · loc: TH · sync: LOOK at Medusa; not SCARED · MUST SEE: r61: Over-shoulder: tiny HERO vs giant MEDUSA (scale) / r62: HERO's calm, soft face",
+    "views": [
+     {
+      "from": 0,
+      "type": "GROUP",
+      "subjects": [
+       "HERO",
+       "MEDUSA"
+      ],
+      "angle": {
+       "yaw": 75,
+       "el": 4
+      },
+      "framing": {
+       "part": "all",
+       "fill": 0.8
+      },
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "medusa",
+         "at": "TH:medusa",
+         "yawDeg": 0
+        },
+        {
+         "id": "hero",
+         "at": [
+          0,
+          3,
+          -9
+         ],
+         "yawDeg": 180,
+         "pose": "idle",
+         "faces": [
+          [
+           0,
+           "neutral"
+          ]
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "tiny hero vs Medusa = group frame from the side (over-the-shoulder not cut)"
+    ],
+    "miss": [
+     "true over-the-shoulder composition"
+    ],
+    "t1": 102.5,
+    "dur": 1.902
+   },
+   {
+    "id": "S39",
+    "n": 39,
+    "t0": 102.5,
+    "c0": 102.5,
+    "c1": 104.26,
+    "vo": "Nobody has looked at her like that in centuries.",
+    "mood": "awe",
+    "size": "close",
+    "move": "push",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "centuries",
+     "t": 103.76,
+     "local": 1.26
+    },
+    "notes": "lock rows 63 · loc: TH · sync: CENTURIES · MUST SEE: r63: MEDUSA's eyes soften (face swap: calm → moved)",
+    "views": [
+     {
+      "from": 0,
+      "type": "CLOSE",
+      "subjects": [
+       "MEDUSA-FACE"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": -2
+      },
+      "framing": {
+       "fill": 0.8,
+       "part": "all"
+      },
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "medusa",
+         "at": "TH:medusa",
+         "yawDeg": 0,
+         "faces": [
+          [
+           0,
+           "neutral"
+          ],
+          [
+           0.5,
+           "sad_soft"
+          ]
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "face swap calm (neutral) -> moved (sad_soft) at mid-shot"
+    ],
+    "miss": [],
+    "t1": 104.589,
+    "dur": 2.089
+   },
+   {
+    "id": "S40",
+    "n": 40,
+    "t0": 104.589,
+    "c0": 104.59,
+    "c1": 106.6,
+    "vo": "And Medusa looks away. That counts.",
+    "mood": "awe",
+    "size": "close",
+    "move": "push",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "away",
+     "t": 105.32,
+     "local": 0.731
+    },
+    "notes": "lock rows 64,65 · loc: TH · sync: looks AWAY; That COUNTS · markers: twist image (biggest change) · MUST SEE: r64: MEDUSA turns her head away (the twist image; brightest change) / r65: The sundial shadow stops before the last line",
+    "views": [
+     {
+      "from": 0,
+      "type": "CLOSE",
+      "subjects": [
+       "MEDUSA-FACE"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": -2
+      },
+      "framing": {
+       "fill": 0.8,
+       "part": "all"
+      },
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "dial": {
+        "from": 52,
+        "to": 54
+       },
+       "actors": [
+        {
+         "id": "medusa",
+         "at": "TH:medusa",
+         "yawDeg": 0,
+         "faces": [
+          [
+           0,
+           "sad_soft"
+          ]
+         ],
+         "turn": [
+          0.4,
+          90
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "looking away = she turns her body 90 deg; the sundial stop is not a second image"
+    ],
+    "miss": [
+     "the sundial shadow stopping before the last line (only 2 s on the dial in this shot is not shown)"
+    ],
+    "t1": 106.6,
+    "dur": 2.011
+   },
+   {
+    "id": "S41",
+    "n": 41,
+    "t0": 106.6,
+    "c0": 106.6,
+    "c1": 108.43,
+    "vo": "One by one, the town remembers.",
+    "mood": "payoff",
+    "size": "wide",
+    "move": "push",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "remembers",
+     "t": 107.88,
+     "local": 1.28
+    },
+    "notes": "lock rows 66 · loc: TH · sync: REMEMBERS · MUST SEE: r66: The statues' plinths are empty one by one; blinked-out kids appear in the tiers among families, hugs",
+    "views": [
+     {
+      "from": 0,
+      "type": "DRONE_WIDE",
+      "subjects": [
+       "CROWD",
+       "STATUES"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 24
+      },
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "medusa",
+         "at": "TH:medusa",
+         "yawDeg": 0
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [],
+    "miss": [
+     "plinths emptying one by one; kids re-appearing in the tiers"
+    ],
+    "t1": 108.817,
+    "dur": 2.217
+   },
+   {
+    "id": "S42",
+    "n": 42,
+    "t0": 108.817,
+    "c0": 108.82,
+    "c1": 110.44,
+    "vo": "Mom turns around. She sees me.",
+    "mood": "payoff",
+    "size": "medium",
+    "move": "drift",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "turns",
+     "t": 109.04,
+     "local": 0.223
+    },
+    "notes": "lock rows 67,68 · loc: TH · sync: TURNS around; SEES me · markers: PAYOFF SHOT (brightest, held) · MUST SEE: r67: MOM turns in her seat / r68: MOM looks right at HERO, hand to mouth (PAYOFF: brightest, held)",
+    "views": [
+     {
+      "from": 0,
+      "type": "GROUP",
+      "subjects": [
+       "MOM"
+      ],
+      "angle": {
+       "yaw": 150,
+       "el": 4
+      },
+      "framing": null,
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "mom",
+         "at": "SEAT:5:22",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 180,
+         "turn": [
+          0.35,
+          0
+         ],
+         "faces": [
+          [
+           0,
+           "neutral"
+          ],
+          [
+           0.5,
+           "awe"
+          ]
+         ]
+        },
+        {
+         "id": "hero",
+         "at": "AISLE:3:9",
+         "yawDeg": 180,
+         "pose": "idle"
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "Mom turns around in her seat to face the aisle where the hero stands"
+    ],
+    "miss": [
+     "hand to mouth"
+    ],
+    "t1": 110.44,
+    "dur": 1.623
+   },
+   {
+    "id": "S43",
+    "n": 43,
+    "t0": 110.44,
+    "c0": 110.44,
+    "c1": 114.14,
+    "vo": "Zeus says nobody loses on Blink Day. For once, he's right.",
+    "mood": "payoff",
+    "size": "medium",
+    "move": "drift",
+    "loc": "TH",
+    "night": false,
+    "sync": {
+     "word": "nobody",
+     "t": 111.36,
+     "local": 0.92
+    },
+    "notes": "lock rows 69,70 · loc: TH · sync: NOBODY loses; he's RIGHT · MUST SEE: r69: ZEUS, arms wide, triumphant / r70: MEDUSA, tiny smile, PET back in her hair (last laugh)",
+    "views": [
+     {
+      "from": 0,
+      "type": "GROUP",
+      "subjects": [
+       "ZEUS"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 6
+      },
+      "framing": null,
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "zeus",
+         "at": "TH:zeus",
+         "poses": [
+          [
+           0,
+           "heroPose"
+          ]
+         ],
+         "faces": [
+          [
+           0,
+           "grin"
+          ]
+         ]
+        },
+        {
+         "id": "medusa",
+         "at": [
+          4,
+          3,
+          -17
+         ],
+         "yawDeg": 0
+        }
+       ]
+      }
+     },
+     {
+      "from": 0.5,
+      "type": "GROUP",
+      "subjects": [
+       "MEDUSA",
+       "PET"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 4
+      },
+      "framing": null,
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "actors": [
+        {
+         "id": "medusa",
+         "at": "TH:medusa",
+         "yawDeg": 0,
+         "faces": [
+          [
+           0,
+           "smile"
+          ]
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "the pet in her hair = not staged (it stays a ground prop elsewhere)"
+    ],
+    "miss": [
+     "the pet back in Medusa's hair"
+    ],
+    "t1": 114.589,
+    "dur": 4.149
+   },
+   {
+    "id": "S44",
+    "n": 44,
+    "t0": 114.589,
+    "c0": 114.59,
+    "c1": 118.27,
+    "vo": "That night, Mae stares at me. For the first time, I blink first.",
+    "mood": "payoff",
+    "size": "medium",
+    "move": "drift",
+    "loc": "HO",
+    "night": true,
+    "sync": {
+     "word": "me",
+     "t": 116,
+     "local": 1.411
+    },
+    "notes": "lock rows 71,72 · loc: HO · sync: stares at ME; blink FIRST · MUST SEE: r71: HO bedroom night: stare-off two-shot, MOM's warm light in the doorway / r72: HERO blinks on purpose",
+    "views": [
+     {
+      "from": 0,
+      "type": "GROUP",
+      "subjects": [
+       "MAE",
+       "HERO"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 6
+      },
+      "framing": null,
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "HO",
+       "night": true,
+       "actors": [
+        {
+         "id": "mae",
+         "at": "HO:maeFloor",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 90,
+         "faces": [
+          [
+           0,
+           "warm"
+          ]
+         ]
+        },
+        {
+         "id": "hero",
+         "at": "HO:heroBed",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 270,
+         "blinkAt": 2.311
+        },
+        {
+         "id": "mom",
+         "at": "HO:heroDoor",
+         "pose": "idle",
+         "yawDeg": 270,
+         "off": [
+          -0.5,
+          0,
+          0
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "Mom's warm light in the doorway = Mom standing there (no extra light)"
+    ],
+    "miss": [
+     "a warm doorway light"
+    ],
+    "t1": 118.702,
+    "dur": 4.113
+   },
+   {
+    "id": "S45",
+    "n": 45,
+    "t0": 118.702,
+    "c0": 118.7,
+    "c1": 120.09,
+    "vo": "\"You win again,\" I tell her.",
+    "mood": "payoff",
+    "size": "medium",
+    "move": "drift",
+    "loc": "HO",
+    "night": true,
+    "sync": {
+     "word": "again",
+     "t": 119.04,
+     "local": 0.338
+    },
+    "notes": "lock rows 73 · loc: HO · sync: you win AGAIN · markers: loopClose · final two-shot · MUST SEE: r73: FINAL: two-shot MAE + HERO, MAE's surprised laugh (close two-shot, never a pull-back); video ends 0.85 s after \"again\"",
+    "views": [
+     {
+      "from": 0,
+      "type": "CLOSE",
+      "subjects": [
+       "MAE",
+       "HERO"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 3
+      },
+      "framing": {
+       "part": "head",
+       "fill": 0.85
+      },
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "HO",
+       "night": true,
+       "actors": [
+        {
+         "id": "mae",
+         "at": "HO:maeFloor",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 90,
+         "faces": [
+          [
+           0,
+           "neutral"
+          ],
+          [
+           0.65,
+           "laugh"
+          ]
+         ]
+        },
+        {
+         "id": "hero",
+         "at": "HO:heroBed",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 270,
+         "faces": [
+          [
+           0,
+           "smile"
+          ]
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "assume": [
+     "final close two-shot; Mae's laugh = the laugh face"
+    ],
+    "miss": [],
+    "t1": 120.944,
+    "dur": 2.242
+   }
+  ]
+ }
+}

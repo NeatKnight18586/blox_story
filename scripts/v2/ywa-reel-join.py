@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+# scripts/v2/ywa-reel-join.py — YWA reel join: the shards' frames (F00000.png ... + rl-<i>.json) -> reel-v1.mp4 (voice under it, ends 0.85 s after the last word), the contact sheet
+# (one frame per shot, the shot # under it, <= 1600 px), pacing.png, reel.txt (the report: hard gates, soft numbers, ASSUMPTION / MISSING, the five weakest shots) and gates-reel.json.
+#   python3 scripts/v2/ywa-reel-join.py --frames renders/ywa-join --out review/you-win-again [--spec stories/you-win-again/episode.json] [--name reel-v1]
+# HARD gates (block, exit 1): black / empty frame · missing asset (named by id) · camera inside / behind geometry · detached limbs · a missing frame. SOFT (reported only): luma band, contrast, pacing, visibility.
+import json, glob, os, sys, subprocess, shutil, math
+from PIL import Image, ImageDraw, ImageFont
+A = sys.argv[1:]
+arg = lambda k, d=None: A[A.index('--' + k) + 1] if '--' + k in A else d
+FR, OUT, SPEC, NAME = arg('frames', 'renders/ywa-join'), arg('out', 'review/you-win-again'), arg('spec', 'stories/you-win-again/episode.json'), arg('name', 'reel-v1')
+VOICE = arg('voice', 'stories/you-win-again/voice.flac')
+os.makedirs(OUT, exist_ok=True)
+ep = json.load(open(SPEC)); R = ep['ywaReel']; FPS, END = R['fps'], R['end']; TOTAL = round(END * FPS)
+rl = {}
+for f in sorted(glob.glob(os.path.join(FR, 'rl-*.json'))):
+    try: j = json.load(open(f))
+    except Exception: continue
+    rl[f] = j
+frames = {}; hard = []; assets = []; limbs = []; black = []; errors = []; shots = {}
+for j in rl.values():
+    for k, v in j.get('frames', {}).items(): frames[int(k)] = v
+    hard += j['gates'].get('hard', []); assets += j['gates'].get('assets', []); limbs += j['gates'].get('limbs', []); black += j['gates'].get('black', []); errors += [e for e in j.get('errors', []) if not e.startswith('404 /favicon')]
+    for sid, vs in j.get('shots', {}).items(): shots[sid] = vs
+have = {int(os.path.basename(p)[1:6]): p for p in glob.glob(os.path.join(FR, 'F*.png'))}
+missing = [n for n in range(TOTAL) if n not in have]
+# the frames dir for ffmpeg: contiguous F%05d.png, a missing frame repeats the previous one (and is a HARD fail below)
+seq = os.path.join(FR, '_seq'); shutil.rmtree(seq, ignore_errors=True); os.makedirs(seq)
+last = None
+for n in range(TOTAL):
+    p = have.get(n) or last
+    if p is None: continue
+    os.symlink(os.path.abspath(p), os.path.join(seq, f'{n:05d}.png')); last = p
+mp4 = os.path.join(OUT, NAME + '.mp4')
+cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', os.path.join(seq, '%05d.png')]
+if os.path.exists(VOICE): cmd += ['-i', VOICE, '-c:a', 'aac', '-b:a', '80k', '-af', 'apad']
+cmd += ['-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '27', '-preset', 'medium', '-movflags', '+faststart', '-t', f'{END:.3f}', mp4]
+subprocess.run(cmd, check=True)
+size_mb = os.path.getsize(mp4) / 1e6
+# ---- the contact sheet: one frame per shot (the middle of its first view), the shot # under it
+def font(n):
+    for p in ('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf'):
+        if os.path.exists(p): return ImageFont.truetype(p, n)
+    return ImageFont.load_default()
+F = font(13)
+S = R['shots']; COLS = 9; ROWS = math.ceil(len(S) / COLS); TW = 168; im0 = Image.open(next(iter(have.values()))); TH = round(TW * im0.height / im0.width); CAP = 18
+sheet = Image.new('RGB', (COLS * TW, ROWS * (TH + CAP)), (24, 24, 28)); d = ImageDraw.Draw(sheet)
+for k, s in enumerate(S):
+    v0 = s['views'][0]; v1 = s['views'][1]['from'] if len(s['views']) > 1 else 1; t = s['t0'] + (v0['from'] + (v1 - v0['from']) * .5) * s['dur']; n = min(TOTAL - 1, int(t * FPS)); p = have.get(n)
+    x, y = (k % COLS) * TW, (k // COLS) * (TH + CAP)
+    if p: sheet.paste(Image.open(p).convert('RGB').resize((TW, TH), Image.LANCZOS), (x, y))
+    else: d.rectangle([x, y, x + TW, y + TH], fill=(90, 0, 0))
+    d.text((x + 4, y + TH + 1), f"{s['n']} {s['loc']} {s['size'][:3]}", fill=(235, 235, 235), font=F)
+sheet.save(os.path.join(OUT, NAME + '-sheet.png'))
+# ---- soft numbers: luma band (V1 .38-.62), contrast (rms .17-.26), pacing (cuts per 10 s), per-shot luma
+lum = {}
+for n, v in frames.items():
+    if 'luma' in v: lum.setdefault(v['shot'], []).append(v['luma'])
+soft = {}; weak = []
+for s in S:
+    L = lum.get(s['id'], []); m = sum(x['mean'] for x in L) / len(L) if L else None; sd = sum(x['std'] for x in L) / len(L) if L else None
+    soft[s['id']] = {'luma': None if m is None else round(m, 3), 'rms': None if sd is None else round(sd, 3), 'dur': s['dur']}
+    why = []
+    if m is not None and not (.38 <= m <= .62): why.append(f'luma {m:.2f} outside .38-.62')
+    if sd is not None and sd < .12: why.append(f'flat (rms {sd:.2f})')
+    if s['miss']: why.append(f"{len(s['miss'])} MISSING")
+    if s['dur'] > 6: why.append(f"{s['dur']} s hold")
+    clear = [g.get('clear') for g in shots.get(s['id'], []) if g.get('clear') is not None]
+    if clear and min(clear) < 2: why.append(f'clearance {min(clear)} studs (< 2, soft)')
+    if shots.get(s['id']) and any(g.get('fails') for g in shots[s['id']]): why.append('subject not in scene')
+    weak.append((len(why) + (0 if m is None else abs(m - .5)), s['n'], s['loc'], s['size'], '; '.join(why) or 'ok'))
+weak.sort(reverse=True)
+lumas = [v['luma'] for v in soft.values() if v['luma'] is not None]; in_band = sum(1 for x in lumas if .38 <= x <= .62)
+durs = [s['dur'] for s in S]; cuts = [0] * math.ceil(END / 10)
+for s in S: cuts[min(len(cuts) - 1, int(s['t0'] // 10))] += 1
+PH = lambda t: 'opening' if t < 30 else 'middle' if t < 60 else 'emotion' if t < 90 else 'climax' if t < 105 else 'payoff'   # the reel's own phases; the band 3-6 cuts / 10 s is a soft reference only
+pj = {'title': 'you-win-again reel: cuts per 10 s (soft band 3-6)', 'bins': [{'from': i * 10, 'cuts': c, 'phase': PH(i * 10), 'target': [3, 6], 'ok': 3 <= c <= 6} for i, c in enumerate(cuts)]}
+pjp = os.path.join(OUT, 'pacing.json'); json.dump(pj, open(pjp, 'w'), indent=1)
+subprocess.run(['python3', 'scripts/v2/pacing.py', pjp, os.path.join(OUT, 'pacing.png')], check=False)
+# ---- the report
+gates = {'hard': {'black_frames': len(black), 'missing_frames': len(missing), 'assets': assets[:20], 'camera_geometry': hard[:40], 'detached_limbs': limbs[:10], 'shard_errors': errors[:20]}, 'soft': soft}
+hard_n = len(black) + len(missing) + len(assets) + len(hard) + len(limbs)
+json.dump(gates, open(os.path.join(OUT, 'gates-reel.json'), 'w'), indent=1)
+L = [f'reel: {mp4} {size_mb:.1f} MB, {END:.2f} s, {TOTAL} frames @ {FPS} fps, {len(have)} rendered, voice {"yes" if os.path.exists(VOICE) else "NO"}',
+     f'HARD gates: {"PASS" if hard_n == 0 else "FAIL"} (black {len(black)}, missing frames {len(missing)}, assets {len(assets)}, camera-in/behind-geometry {len(hard)}, limbs {len(limbs)}, shard errors {len(errors)})']
+for x in assets[:10]: L.append('  asset: ' + str(x)[:200])
+for x in hard[:20]: L.append('  camera: ' + json.dumps(x)[:200])
+for x in errors[:10]: L.append('  error: ' + x[:200])
+L.append(f'SOFT: shots {len(S)}, luma in V1 band {in_band}/{len(lumas)}, mean luma {sum(lumas) / max(1, len(lumas)):.2f}, durations {min(durs):.1f}-{max(durs):.1f} s (mean {sum(durs) / len(durs):.1f}), cuts/10 s {cuts}')
+L.append('MISSING / ASSUMPTION:')
+for s in S:
+    for x in s['miss']: L.append(f"  shot {s['n']} MISSING: {x}")
+for s in S:
+    for x in s['assume']: L.append(f"  shot {s['n']} ASSUMPTION: {x}")
+L.append('FIVE WEAKEST: ' + ' | '.join(f'#{n} {loc} {sz}: {w}' for _, n, loc, sz, w in weak[:5]))
+open(os.path.join(OUT, 'reel.txt'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L[:12]))
+sys.exit(1 if hard_n else 0)

@@ -52,6 +52,7 @@ jobs:
       run_greek3: ${{ steps.p.outputs.run_greek3 }}
       run_greek5: ${{ steps.p.outputs.run_greek5 }}
       run_ywaprevis: ${{ steps.p.outputs.run_ywaprevis }}
+      run_ywareel: ${{ steps.p.outputs.run_ywareel }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -1228,6 +1229,138 @@ jobs:
       - name: Red when the join, an asset or a gate failed
         if: steps.join.outcome == 'failure' || needs.ywaprevisprep.result != 'success'
         run: echo "ywaprevis failed - see review/you-win-again/hook-join.txt, hook-gates.json" && exit 1
+
+  # YWA-REEL-1 (keyword `ywareel`, You Win Again, owner 2026-12-16 reel-first line): the WHOLE 45-shot low-res reel of stories/you-win-again/episode.json (BRIEF.md -> brief2spec REEL mode) in ONE run.
+  # ywareelprep = ywaprevisprep (Roblox greek2 + greek3 lists, hero + face pack, CC0 caches; paced, cache only, D6) + the plan report; 20 shards x 1/20 of the 1814 frames (270x480, 15 fps) through
+  # engine/fixtures/greek5 (TH / AG / HO kits + the store6 cast, look5) with the SHOT KIT camera; the join builds reel-v1.mp4 (voice, ends 0.85 s after the last word) + reel-v1-sheet.png (<= 1600 px) + pacing.png + reel.txt
+  # + gates-reel.json and COMMITS them ITSELF, ALWAYS. HARD gates only block (black / empty frame, missing asset by id, camera inside / behind geometry, detached limbs); soft numbers are reported.
+  ywareelprep:
+    needs: plan
+    if: needs.plan.outputs.run_ywareel == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {render: 'false', roblox: 'false'}
+      - name: Fetch the hero parts + face pack + the greek2 / greek3 lists (paced key route, 429 back-off); a missing item is a hard FAIL naming its id
+        env: {ROBLOX_API_KEY: '${{ secrets.ROBLOX_API_KEY }}'}
+        run: |
+          mkdir -p renders/ywareelprep review/you-win-again
+          { node scripts/v2/roblox-fetch.js --facepack --cast --report renders/ywareelprep/hero.json; node scripts/v2/roblox-fetch.js --greek2 --report renders/ywareelprep/fetch.json; node scripts/v2/roblox-fetch.js --greek3 --report renders/ywareelprep/fetch3.json; } 2>&1 | tee review/you-win-again/reel-prep.txt || true
+          node scripts/v2/greek2-entries.js 2>&1 | tee -a review/you-win-again/reel-prep.txt
+          node scripts/v2/greek3-entries.js 2>&1 | tee -a review/you-win-again/reel-prep.txt
+          node -e "const G=require('./cast/greek3.json');const bad=['MA','OA','MED2','PET','ZEUS','MINO','T1','T2','T3','T4','T5','T6'].filter(k=>!G.TILES.find(t=>t.key===k&&t.ok&&(t.entry||t.kind==='prop')));if(bad.length||!require('./cast/greek2.json').HERO){console.log('YWAREEL ASSET FAIL: tiles',bad);process.exit(1)}console.log('YWAREEL cast ok')" 2>&1 | tee -a review/you-win-again/reel-prep.txt
+      - name: Poly Haven CC0 - HDRI H1, ground grass, dark wood (the theatre caches)
+        run: |
+          python3 scripts/v2/theatre-cc0.py --out renders/cache/theatre --report renders/ywareelprep/theatre-cc0.json 2>&1 | tee -a review/you-win-again/reel-prep.txt
+      - name: brief2spec (REEL mode) then the reel plan; every check is reported, none blocks
+        run: |
+          mkdir -p renders/rp; node scripts/v2/brief2spec.js --story you-win-again --out renders/rp/episode-check.json 2>&1 | tee renders/rp/brief2spec.txt
+          cmp renders/rp/episode-check.json stories/you-win-again/episode.json && echo "episode.json is current" | tee -a renders/rp/brief2spec.txt || echo "WARNING: episode.json differs from brief2spec output" | tee -a renders/rp/brief2spec.txt
+          node scripts/v2/ywa-reel-plan.js --story you-win-again 2>&1 | tee renders/rp/plan.txt || echo "(plan exit non-zero: reported, not blocking)" | tee -a renders/rp/plan.txt
+      - name: Save the Roblox cache under this run's own key
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: assets/roblox
+          key: roblox-ywareel-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Stage
+        if: always()
+        run: mkdir -p out && cp --parents cast/greek2.json cast/greek3.json review/you-win-again/reel-prep.txt renders/rp/plan.txt renders/rp/brief2spec.txt review/you-win-again/plan.json out/ 2>/dev/null || true; cp -a --parents renders/cache/theatre out/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: ywareelprep-out, path: out, retention-days: 3}
+
+  ywareelshard:
+    needs: [plan, ywareelprep]
+    if: needs.plan.outputs.run_ywareel == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: s0, cmd: 'node scripts/v2/ywa-reel.js --out renders/ywa-reel --w 270 --h 480 --shard 0/20'}
+          - {name: s1, cmd: 'node scripts/v2/ywa-reel.js --out renders/ywa-reel --w 270 --h 480 --shard 1/20'}
+          - {name: s2, cmd: 'node scripts/v2/ywa-reel.js --out renders/ywa-reel --w 270 --h 480 --shard 2/20'}
+          - {name: s3, cmd: 'node scripts/v2/ywa-reel.js --out renders/ywa-reel --w 270 --h 480 --shard 3/20'}
+          - {name: s4, cmd: 'node scripts/v2/ywa-reel.js --out renders/ywa-reel --w 270 --h 480 --shard 4/20'}
+          - {name: s5, cmd: 'node scripts/v2/ywa-reel.js --out renders/ywa-reel --w 270 --h 480 --shard 5/20'}
+          - {name: s6, cmd: 'node scripts/v2/ywa-reel.js --out renders/ywa-reel --w 270 --h 480 --shard 6/20'}
+          - {name: s7, cmd: 'node scripts/v2/ywa-reel.js --out renders/ywa-reel --w 270 --h 480 --shard 7/20'}
+          - {name: s8, cmd: 'node scripts/v2/ywa-reel.js --out renders/ywa-reel --w 270 --h 480 --shard 8/20'}
+          - {name: s9, cmd: 'node scripts/v2/ywa-reel.js --out renders/ywa-reel --w 270 --h 480 --shard 9/20'}
+          - {name: s10, cmd: 'node scripts/v2/ywa-reel.js --out renders/ywa-reel --w 270 --h 480 --shard 10/20'}
+          - {name: s11, cmd: 'node scripts/v2/ywa-reel.js --out renders/ywa-reel --w 270 --h 480 --shard 11/20'}
+          - {name: s12, cmd: 'node scripts/v2/ywa-reel.js --out renders/ywa-reel --w 270 --h 480 --shard 12/20'}
+          - {name: s13, cmd: 'node scripts/v2/ywa-reel.js --out renders/ywa-reel --w 270 --h 480 --shard 13/20'}
+          - {name: s14, cmd: 'node scripts/v2/ywa-reel.js --out renders/ywa-reel --w 270 --h 480 --shard 14/20'}
+          - {name: s15, cmd: 'node scripts/v2/ywa-reel.js --out renders/ywa-reel --w 270 --h 480 --shard 15/20'}
+          - {name: s16, cmd: 'node scripts/v2/ywa-reel.js --out renders/ywa-reel --w 270 --h 480 --shard 16/20'}
+          - {name: s17, cmd: 'node scripts/v2/ywa-reel.js --out renders/ywa-reel --w 270 --h 480 --shard 17/20'}
+          - {name: s18, cmd: 'node scripts/v2/ywa-reel.js --out renders/ywa-reel --w 270 --h 480 --shard 18/20'}
+          - {name: s19, cmd: 'node scripts/v2/ywa-reel.js --out renders/ywa-reel --w 270 --h 480 --shard 19/20'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/farm-setup
+        with: {roblox: 'false'}
+      - name: Restore EXACTLY the ywareelprep Roblox cache
+        uses: actions/cache/restore@v4
+        with:
+          path: assets/roblox
+          key: roblox-ywareel-${{ github.run_id }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with: {name: ywareelprep-out, path: art-rp}
+      - name: Render this shard's frames
+        run: |
+          cp -a art-rp/cast/. cast/; mkdir -p renders/ywa-reel renders/cache; cp -a art-rp/renders/cache/theatre renders/cache/
+          ${{ matrix.cmd }} | tee renders/ywa-reel/${{ matrix.name }}.txt || true
+          N=$(ls renders/ywa-reel/*.png 2>/dev/null | wc -l); echo "frames rendered in this shard: $N"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'ywareelshard-${{ matrix.name }}', path: renders/ywa-reel, retention-days: 2}
+
+  ywareel:
+    needs: [plan, ywareelprep, ywareelshard]
+    if: always() && !cancelled() && needs.plan.outputs.run_ywareel == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: ./.github/actions/farm-setup
+        with: {render: 'false', roblox: 'false'}
+      - uses: actions/download-artifact@v4
+        with: {path: art-rl, pattern: 'ywareelshard-*'}
+      - uses: actions/download-artifact@v4
+        with: {name: ywareelprep-out, path: art-rp}
+        continue-on-error: true
+      - name: Join the shards -> review/you-win-again/reel-v1.mp4 + reel-v1-sheet.png + pacing.png + reel.txt + gates-reel.json
+        id: join
+        continue-on-error: true
+        run: |
+          pip install --break-system-packages pillow >/dev/null 2>&1 || pip install pillow
+          mkdir -p renders/ywa-join review/you-win-again; rc=0
+          for d in art-rl/ywareelshard-*/; do cp -n "$d"F*.png renders/ywa-join/ 2>/dev/null || true; cp "$d"rl-*.json renders/ywa-join/ 2>/dev/null || true; done
+          echo "frames joined: $(ls renders/ywa-join/F*.png 2>/dev/null | wc -l)"
+          cp art-rp/review/you-win-again/reel-prep.txt art-rp/renders/rp/plan.txt review/you-win-again/ 2>/dev/null || true
+          python3 scripts/v2/ywa-reel-join.py --frames renders/ywa-join --out review/you-win-again --spec stories/you-win-again/episode.json 2>&1 | tee review/you-win-again/reel-join.txt || rc=1
+          exit $rc
+      - name: Commit the results (always; never the Roblox files, D6)
+        if: always()
+        run: |
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
+          git add review/you-win-again/reel-v1.mp4 review/you-win-again/reel-v1-sheet.png review/you-win-again/pacing.png review/you-win-again/pacing.json review/you-win-again/reel.txt review/you-win-again/gates-reel.json review/you-win-again/reel-join.txt review/you-win-again/reel-prep.txt review/you-win-again/plan.txt 2>/dev/null || true
+          if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
+          git diff --cached --quiet || { git commit -m "farm: YWA reel v1 (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4 5 6; do git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep 5; done; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: ywareel-frames-sample, path: renders/ywa-join/rl-*.json, retention-days: 3}
+      - name: Red when the join, an asset or a hard gate failed
+        if: steps.join.outcome == 'failure' || needs.ywareelprep.result != 'success'
+        run: echo "ywareel failed - see review/you-win-again/reel.txt, gates-reel.json" && exit 1
 
   collect:
     needs: [plan, gates, golden, flight, move, lock, ocean, ocean-flight, ocean-gate, fleet, kraken, sea2]

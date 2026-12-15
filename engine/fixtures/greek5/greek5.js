@@ -15,7 +15,7 @@ import {setFaceSet6, setDashBrows6, setFace6} from '../../../avatar-style/faces6
 import {loadItem, robloxProp} from '../../roblox.js';
 import {buildStoreCastActor} from '../../store6.js';
 import {paintActor, CREW} from '../../paint5.js';
-import {THEATRE, buildTheatre, crowdSeats, stageMark, treeSpots, caveaOuter, sundialDisc, statueSlot} from '../../../parts/locations/theatre.js';
+import {THEATRE, buildTheatre, crowdSeats, stageMark, treeSpots, caveaOuter, sundialDisc, statueSlot, aislePath, seats} from '../../../parts/locations/theatre.js';
 import {solveShot, heightFrac, groupRule, isGroupShot, SHOT_TYPES, unionBox} from '../../shotkit.js';   // YWA hook previs (opt-in spec.previs)
 import {AGORA, buildAgora, buildChariot, mark as agoraMark, benchSeats, chariotAt, dustAt, colX, extent} from '../../../parts/locations/agora.js';
 import {HOUSE, buildHouse, mark as houseMark, plateSpots, candleAt} from '../../../parts/locations/house.js';
@@ -173,7 +173,7 @@ async function build(spec) {
     const bakes = [], scales = []; for (const [i, v] of spec.mix.variants.entries()) { const f = await actor('crowd' + i, v.entry, {pose: 'sit'}); bakes.push(bakeSeated(f.a)); scales.push(v.scale); applyPoseSample(f.a, samplePose('idle', 0), {position: [0, 0, 0], yaw: 0}); }
     const members = crowdSeats({variants: bakes.length}), cr = crowdMeshes(bakes, scales, members); W.TH.add(cr.group); rep.crowd = {n: members.length, variants: bakes.length, kids: scales.filter(s => s < 1).length, youngShare: youngShareOf(members, spec.mix.variants), bushy: spec.mix.bushy, tris: Math.round(cr.tris)};
     // the cast: HERO, MAE, MOM, TEACHER, the stoa kids + street folk (standing), HERO-KID, MAE-KID, the pet
-    const mk = async (name, entry, o = {}) => { const r = await actor(name, entry, o); r.a.root.userData.cls = o.cls ?? name; r.a.root.visible = false; (o.world ?? W.AG).add(r.a.root); A[name] = {a: r.a, root: r.a.root, cls: o.cls ?? name, scale: r.a.root.scale.x}; return r; };
+    const mk = async (name, entry, o = {}) => { const r = await actor(name, entry, o); r.a.root.userData.cls = o.cls ?? name; r.a.root.visible = false; (o.world ?? W.AG).add(r.a.root); A[name] = {a: r.a, rep: r.rep, root: r.a.root, cls: o.cls ?? name, scale: r.a.root.scale.x}; return r; };
     await mk('hero', spec.hero, {cls: 'hero'}); await mk('mae', spec.mae, {cls: 'mae'}); await mk('mom', spec.mom, {cls: 'mom'}); await mk('teacher', spec.teacher, {cls: 'teacher'});
     for (const [i, k] of spec.kids.entries()) await mk('kid' + i, k, {cls: 'kid', pose: 'sit', ground: true});
     for (const [i, k] of spec.folk.entries()) await mk('folk' + i, k, {cls: 'crowd'});
@@ -222,7 +222,7 @@ function aim(cam, w, h) { world.rotation.y = PSI; world.updateMatrixWorld(true);
   if (renderer.domElement.width !== w || renderer.domElement.height !== h) { renderer.setSize(w, h, false); composer.setSize(w, h); }
   camera.aspect = w / h; camera.fov = cam.fov; camera.near = .1; camera.far = 6000; camera.position.fromArray(rotY(cam.pos, PSI)); camera.up.set(0, 1, 0); camera.lookAt(...rotY(cam.target, PSI)); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   const tg = new T.Vector3(...rotY(cam.target, PSI)), R = cam.shadowR ?? 30; sun.position.copy(tg).addScaledVector(sunDir, R * 4); sun.target.position.copy(tg); sun.target.updateMatrixWorld();
-  Object.assign(sun.shadow.camera, {left: -R, right: R, top: R, bottom: -R, near: 1, far: R * 10}); sun.shadow.camera.updateProjectionMatrix(); sun.shadow.mapSize.set(4096, 4096); sun.shadow.map?.dispose(); sun.shadow.map = null; }
+  Object.assign(sun.shadow.camera, {left: -R, right: R, top: R, bottom: -R, near: 1, far: R * 10}); sun.shadow.camera.updateProjectionMatrix(); if (cam.shadowMap) { if (sun.shadow.mapSize.x !== cam.shadowMap) { sun.shadow.mapSize.set(cam.shadowMap, cam.shadowMap); sun.shadow.map?.dispose(); sun.shadow.map = null; } } else { sun.shadow.mapSize.set(4096, 4096); sun.shadow.map?.dispose(); sun.shadow.map = null; } }   // cam.shadowMap (opt-in, YWA reel): a fixed map re-used frame to frame
 function fitDistance(pts, centre, dir, fov, aspect, margin) { const c = new T.PerspectiveCamera(fov, aspect, .1, 6000), ok = d => { c.position.copy(centre).addScaledVector(dir, -d); c.lookAt(centre); c.updateMatrixWorld(); c.updateProjectionMatrix(); return pts.every(p => { const v = p.clone().project(c); return v.z < 1 && Math.abs(v.x) * margin <= 1 && Math.abs(v.y) * margin <= 1; }); };
   let lo = 1, hi = 3000; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (ok(m)) hi = m; else lo = m; } return hi; }
 const sunAngle = (pos, target) => { const v = [target[0] - pos[0], target[2] - pos[2]], a = Math.abs(((phi(v[0], v[1]) - LP.sunPhiDeg * D) / D % 360 + 540) % 360 - 180); return +a.toFixed(1); };
@@ -394,4 +394,90 @@ function previs(rowNo, vk, {w = 540, h = 960} = {}) {
   return {png, pass: !fails.length, fails, gate: m, sol: {ok: sol.ok, slide: sol.slide, tried: sol.tried.length, why: sol.why}, cam: camOut(cam), lt, size: SHOT_TYPES[row.shot].size, shot: row.shot, beat: row.beat, heights, faces, sunAngle: cam.sunAngle, subjects: names};
 }
 
-window.__g5 = {build, tile, info, T, fitStore, S, previs};
+// ---- YWA REEL (YWA-REEL-1, opt-in: build(spec with spec.previs) + window.__g5.reelSolve(shot, w, h) / reelFrame(shot, lt, w, h)) ---------------------------------------------------------
+// One reel SHOT = {id, dur, views: [{from, type, subjects, angle, framing, move, cam, stage}]} as written by scripts/v2/ywa-reel-spec.js (engine/ywapresets.js). A frame = the view's stage at u (actors / faces / pet eyes / chariot /
+// dial / candle are pure functions of u = the position inside the view) + the SHOT KIT camera solved ONCE per view (engine/shotkit.js solveShot: group framing + deoccluder, then angle fallbacks) + the same render path as the previs.
+// HARD gates here: camera clearance < 0.3 studs (inside geometry) or the first subject hidden behind a non-own mesh at u = 0 / .5 / 1 (a camera behind a building). Everything else is reported.
+Object.assign(SUBJ, {MAE: {actors: ['mae']}, MOM: {actors: ['mom']}, TEACHER: {actors: ['teacher']}, 'MAE-KID': {actors: ['maeKid']}, KIDS: {actors: ['kid0', 'kid1', 'kid2', 'kid3']}, PET: {cls: ['pet']}, SUNDIAL: {cls: ['sundial']}, BEANIE: {cls: ['beanie']},
+  TABLE: {cls: ['table']}, MIRROR: {cls: ['mirrorface']}, CHARIOT: {cls: ['prop']}, 'MEDUSA-UP': {actors: ['medusa'], slice: [.3, 1]}, 'MEDUSA-FACE': {actors: ['medusa'], slice: [.52, .8], xf: .5}, 'HERO-FEET': {actors: ['hero'], slice: [0, .3]}, 'HERO-HAND': {actors: ['hero'], slice: [.3, .6], xf: .3}});
+const clamp01 = x => Math.min(1, Math.max(0, x)), ease = x => { const t = clamp01(x); return t * t * (3 - 2 * t); }, lerp = (a, b, k) => a + (b - a) * k;
+const REFP = {TH: stageMark, AG: agoraMark, HO: houseMark};
+function refPos(r, o = {}) {   // 'TH:medusa' | 'AG:hero' | 'HO:heroBed' | 'AISLE:k:i' | 'SEAT:row:s' | [x, y, z] -> {pos, yaw}
+  if (Array.isArray(r)) return {pos: r, yaw: 0};
+  const [k, a, b] = String(r).split(':');
+  if (k === 'AISLE') return {pos: aislePath(+a).points[+b].slice(), yaw: 0};
+  if (k === 'SEAT') { const s = seats({rows: [+a]}).find(x => x.s === +b) ?? seats({rows: [+a]})[0]; return {pos: s.pos.slice(), yaw: s.yaw}; }
+  if (k === 'AG' && o.bench != null) { const s = benchSeats()[o.bench]; return {pos: s.pos.slice(), yaw: s.yaw}; }
+  const m = REFP[k]?.(a); if (!m) throw Error('reel: unknown mark ' + r); return {pos: m.pos.slice(), yaw: m.yaw};
+}
+const at4 = (list, u) => { let cur = list?.[0]; for (const e of list ?? []) if (e[0] <= u + 1e-9) cur = e; return cur; };   // the last [t, ...] with t <= u
+const REEL = {solved: new Map(), blink: .14};
+function reelApply(st, u, lt, dur) {   // u = 0..1 in the view; lt = seconds since the SHOT start (blink marks)
+  world.rotation.y = 0; world.updateMatrixWorld(true);
+  const kit = (o, k) => (o ? lerp(o.from, o.to, u) : k), candleT = st.candle ? lerp(st.candle.from, st.candle.to, u) : 0;
+  show(st.set, {night: !!st.night, t: candleT});
+  const crowd = W.TH.children.find(c => c.name === 'crowd'); if (crowd) crowd.visible = !st.hideCrowd;
+  if (S.chariot) { if (st.chariot) chariotSet(kit(st.chariot, 0)); else { S.chariot.visible = false; for (const m of S.dust ?? []) m.visible = false; } }
+  if (st.dial && S.dial) setDial(kit(st.dial, 0));
+  if (st.plates && S.ho?.plates) S.ho.plates.forEach((p, i) => { p.visible = st.plates.includes(i); });
+  for (const o of Object.values(A)) { o.base ??= o.root.scale.x; o.root.scale.setScalar(o.base); }
+  const where = {};
+  for (const a of st.actors ?? []) { const o = A[a.id]; if (!o) throw Error('reel: no actor ' + a.id);
+    const P0 = refPos(a.at, a), P1 = a.to ? refPos(a.to) : null, w0 = a.t0 ?? 0, w1 = a.t1 ?? 1, k = P1 ? ease((u - w0) / Math.max(1e-6, w1 - w0)) : 0, off = a.off ?? [0, 0, 0];
+    const pos = P0.pos.map((v, i) => v + (P1 ? (P1.pos[i] - v) * k : 0) + off[i]); where[a.id] = {a, o, pos, P0, P1, k}; }
+  for (const id of Object.keys(where)) { const {a, o, pos, P0, P1, k} = where[id];
+    let yaw = a.yawDeg != null ? a.yawDeg * D : P0.yaw; if (a.bench != null && a.yawDeg == null) yaw = P0.yaw;
+    if (a.look) { const tg = Array.isArray(a.look) ? a.look : where[a.look]?.pos ?? A[a.look]?.root.position.toArray(); if (tg) yaw = Math.atan2(tg[0] - pos[0], tg[2] - pos[2]); }
+    else if (P1 && a.yawDeg == null && k > 0 && k < 1) yaw = Math.atan2(P1.pos[0] - P0.pos[0], P1.pos[2] - P0.pos[2]);
+    if (a.turn) yaw = lerp(yaw, a.turn[1] * D, ease((u - a.turn[0]) / .25));
+    const pe = a.poses ? at4(a.poses, u) : [0, a.pose ?? 'idle', false], moving = pe[1] === 'walk';
+    if (o.root.parent !== W[curSet]) W[curSet].add(o.root); if (a.mult) o.root.scale.setScalar(o.base * a.mult);
+    applyPoseSample(o.a, samplePose(pe[1], lt, pe[2] ? {ground: true} : {}), {position: pos, yaw}); o.root.visible = true; o.root.updateMatrixWorld(true);
+    if (!LOCAL) { const f = a.faces ? at4(a.faces, u) : null, blink = a.blinkAt != null && lt >= a.blinkAt && lt < a.blinkAt + REEL.blink, key = (f?.[1] ?? '') + (blink ? '|b' : '');
+      if (f || blink) { if (o.faceKey !== key) { setFace6(o.a, f?.[1] ?? o.a.a?.face ?? 'neutral', {blink, blinkVector: true}); o.faceKey = key; } } else if (o.faceKey) { o.faceKey = null; } }
+    void moving; }
+  if (st.pet && S.pet) { const p = st.pet, P0 = refPos(p.at), P1 = p.to ? refPos(p.to) : null, k = P1 ? ease((u - (p.t0 ?? 0)) / Math.max(1e-6, (p.t1 ?? 1) - (p.t0 ?? 0))) : 0, h = S.pet.hold;
+    if (h.parent !== W[curSet]) W[curSet].add(h); h.position.set(...P0.pos.map((v, i) => v + (P1 ? (P1.pos[i] - v) * k : 0))); h.rotation.set(0, (p.yawDeg ?? 0) * D - S.pet.info.fwdYaw, 0); h.visible = true; S.pet.swap(at4(p.eyes ?? [[0, 'open']], u)[1]); h.updateMatrixWorld(true); }
+  for (const p of st.props ?? []) { if (p.id === 'jar' && S.jar) { const j = S.jar; j.grp.visible = true; if (j.grp.parent !== W[curSet]) W[curSet].add(j.grp); j.ped.visible = !!p.stand; j.vessel.position.y = p.stand ? 2 : 0; j.vessel.scale.setScalar(1);
+      if (p.hold) { const h = A[p.hold], tips = ['leftShoulder', 'rightShoulder'].map(k2 => h.a.pivots[k2].localToWorld(new T.Vector3(0, -2, 0))), mid = tips[0].clone().add(tips[1]).multiplyScalar(.5), hs = h.root.scale.x; j.vessel.position.y = -1.25; j.grp.position.copy(mid); j.grp.position.y += .15 * hs; j.grp.rotation.set((p.tilt ?? 0) * D, 0, 0); }
+      else { j.grp.position.set(...p.at); j.grp.rotation.set(0, 0, (p.tilt ?? 0) * D); } j.grp.updateMatrixWorld(true); }
+    else if (p.id === 'mino' && S.mino) { const m = S.mino; m.visible = true; if (m.parent !== W[curSet]) W[curSet].add(m); m.position.set(...p.at); m.rotation.set(0, (p.yawDeg ?? 0) * D, 0); m.updateMatrixWorld(true); } }
+  world.rotation.y = 0; world.updateMatrixWorld(true);
+}
+// HO is a three-wall set, the camera side open: every tall wall piece the camera stands beyond (outside the room) is hidden for the frame
+function hoWalls(camPos) { const hid = []; if (!S.ho || curSet !== 'HO') return hid; const b = new T.Box3(), c = new T.Vector3(), sz = new T.Vector3();
+  S.ho.group.traverse(o => { if (!o.isMesh || !o.visible) return; b.setFromObject(o); b.getSize(sz); if (sz.y < 6.9) return; b.getCenter(c); const ax = Math.abs(c.x) > Math.abs(c.z) ? 'x' : 'z';
+    if (Math.abs(c[ax]) < 3 || sz[ax] > 2) return; if (Math.sign(camPos[ax === 'x' ? 0 : 2] - c[ax]) === Math.sign(c[ax])) { o.visible = false; hid.push(o); } }); return hid; }
+const AZ_ALT = [0, 25, -25, 55, -55, 90, -90, 135, -135, 180];
+function reelView(shot, vi, w, h) {
+  const key = `${shot.id}:${vi}:${w}x${h}`; if (REEL.solved.has(key)) return REEL.solved.get(key);
+  const V0 = shot.views, view = V0[vi], from = view.from ?? 0, to = V0[vi + 1]?.from ?? 1, vdur = Math.max(.2, (to - from) * shot.dur), aspect = w / h, rec = {id: shot.id, view: vi, fails: [], hard: [], tried: []};
+  const mid = from + (to - from) * .5; reelApply(view.stage, .5, mid * shot.dur, shot.dur); world.updateMatrixWorld(true);
+  let names = view.subjects.slice(); const subsAll = (() => { try { return subjectsFor(names); } catch (e) { rec.fails.push(String(e.message)); return []; } })();
+  const missing = names.filter(n => !subsAll.some(s => s.group === n)); if (missing.length) rec.fails.push('subjects not in the scene: ' + missing.join(', '));
+  let subs = subsAll; if (!subs.length) { subs = subjectsFor(Object.values(A).filter(o => o.root.visible).map(o => o.cls === 'medusa' ? 'MEDUSA' : null).filter(Boolean)); if (!subs.length) { rec.hard.push('no subject visible'); const r0 = {rec, sol: null, cam: null, view, vdur, from, to, subs: []}; REEL.solved.set(key, r0); return r0; } }
+  const sNames = subs.map(s => s.name), test = makeTest(subs), ty = SHOT_TYPES[view.type] ?? SHOT_TYPES.GROUP, y0 = view.angle?.yaw ?? ty.yaw, el = view.angle?.el ?? ty.el, kind = view.move ?? 'static';
+  if (view.cam) { const c0 = view.cam; REEL.solved.set(key, {rec, sol: {ok: true, slide: 0, sample: lt => ({position: c0.pos, target: c0.target, fov: c0.fov})}, view, vdur, from, to, subs, test}); return REEL.solved.get(key); }
+  let best = null;
+  for (const dy of AZ_ALT) { const yaw = y0 + dy, shot2 = {type: view.type, subjects: sNames, framing: view.framing ?? undefined, angle: {yaw, el}, move: {kind}, dur: vdur, anchor: undefined}, sol = solveShot(shot2, subs, {aspect, test, deocc: {clear: 2.0}});
+    let clear = Infinity, blocked = 0; for (const uu of [0, .5, 1]) { const p = sol.sample(uu * vdur), tt = test({position: p.position, target: p.target}); clear = Math.min(clear, tt.clear); if (tt.blocked.includes(sNames[0])) blocked++; }
+    const hard = clear < .3 || blocked >= 2 || !(sol.base?.position ?? sol.sample(0).position); rec.tried.push({yaw, ok: sol.ok, clear: +clear.toFixed(2), blocked}); const sc = (hard ? 0 : 1000) + Math.min(clear, 6) * 10 - blocked * 50 + (sol.ok ? 100 : 0) - Math.abs(dy) * .05;
+    if (!best || sc > best.sc) best = {sc, sol, yaw, clear, blocked, hard}; if (!hard && sol.ok) break; }
+  rec.yaw = best.yaw; rec.clear = +best.clear.toFixed(2); rec.blocked = best.blocked; if (best.hard) rec.hard.push(best.clear < .3 ? `camera inside geometry (clearance ${rec.clear} < 0.3)` : `camera behind geometry (subject ${sNames[0]} hidden at ${best.blocked}/3 samples)`);
+  const r = {rec, sol: best.sol, view, vdur, from, to, subs, test}; REEL.solved.set(key, r); return r;
+}
+function reelSolve(shot, w, h) { const out = []; for (let vi = 0; vi < shot.views.length; vi++) { const r = reelView(shot, vi, w, h); out.push(r.rec); } world.rotation.y = 0; return out; }
+function reelFrame(shot, lt, w, h, {gate = false} = {}) {
+  let vi = 0; for (let k = 0; k < shot.views.length; k++) if (lt >= (shot.views[k].from ?? 0) * shot.dur - 1e-6) vi = k;
+  const r = reelView(shot, vi, w, h), u = clamp01((lt - r.from * shot.dur) / Math.max(1e-6, (r.to - r.from) * shot.dur)); reelApply(r.view.stage, u, lt, shot.dur);
+  if (!r.sol) throw Error('reel: no camera for ' + shot.id + ' view ' + vi + ': ' + r.rec.hard.join('; '));
+  const p = r.sol.sample(u * r.vdur), dist = Math.hypot(...p.position.map((v, i) => v - p.target[i])), cam = {pos: p.position, target: p.target, fov: p.fov, shadowR: Math.min(90, Math.max(16, dist * .9 + 10)), shadowMap: 2048, sunAngle: sunAngle(p.position, p.target)};
+  const hid = hoWalls(p.position); let clear = null, blocked = null; if (gate) { const tt = r.test({position: p.position, target: p.target}); clear = +tt.clear.toFixed(2); blocked = tt.blocked; }
+  const png = render(cam, w, h); for (const o of hid) o.visible = true; world.rotation.y = 0;
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g2 = cv.getContext('2d', {willReadFrequently: true}); g2.drawImage(renderer.domElement, 0, 0); const px = g2.getImageData(0, 0, w, h).data; let sm = 0, s2 = 0; const np = w * h;
+  for (let i = 0; i < np; i++) { const y = (.299 * px[i * 4] + .587 * px[i * 4 + 1] + .114 * px[i * 4 + 2]) / 255; sm += y; s2 += y * y; } const lm = sm / np, luma = {mean: +lm.toFixed(4), std: +Math.sqrt(Math.max(0, s2 / np - lm * lm)).toFixed(4)};
+  return {png, luma, view: vi, u: +u.toFixed(3), cam: {pos: cam.pos.map(v => +v.toFixed(2)), target: cam.target.map(v => +v.toFixed(2)), fov: +cam.fov.toFixed(1)}, clear, blocked};
+}
+function reelInfo() { const limbs = {}, missing = []; for (const [k, o] of Object.entries(A)) { const g = o.rep?.r6; if (g) limbs[k] = {pass: g.gaps?.pass ?? g.pass ?? null, gaps: g.gaps?.gaps ?? g.gaps ?? null}; if (o.rep?.assets?.missing?.length) missing.push(k + ': ' + o.rep.assets.missing.join(', ')); } return {limbs, missing, actors: Object.keys(A)}; }
+
+window.__g5 = {build, tile, info, T, fitStore, S, previs, reelSolve, reelFrame, reelInfo};

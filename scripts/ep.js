@@ -24,6 +24,12 @@ const S = {
   ],
   final: [{name: 'render --final', cmd: 'node', args: ['scripts/v2/render.js', '--story', slug, '--out', fin, '--final'], note: () => { const p = J(`${fin}/progress.json`); return p ? `${p.rendered ?? p.done ?? '?'} frames, ${p.msPerFrame ?? '?'} ms/frame` : ''; }}],
 };
+// REEL specs (brief2spec REEL mode, spec.ywaReel; YWA-REEL-1): plan = scripts/v2/ywa-reel-plan.js (pure checks, no browser); animatic = the farm job `ywareel` (the Roblox + CC0 assets live only there):
+// frames land in renders/ywa-join (the farm job's artifact) and are joined here into review/<slug>/reel-v1.mp4 + sheet + pacing.png.
+if (J(spec)?.ywaReel) {
+  S.plan = [{name: 'ywa-reel-plan', cmd: 'node', args: ['scripts/v2/ywa-reel-plan.js', '--story', slug], note: () => { const p = J(`${rev}/plan.json`); return p ? `${p.shots} shots, ${p.errors.length} errors, ${p.warnings.length} warnings` : ''; }}];
+  S.animatic = [{name: 'ywa-reel-join', cmd: 'python3', args: ['scripts/v2/ywa-reel-join.py', '--frames', 'renders/ywa-join', '--out', rev, '--spec', spec], skip: () => !existsSync('renders/ywa-join'), note: () => `${rev}/reel-v1.mp4 (frames come from the farm: echo ywareel > assets/farm.request, push, download the reelshard artifacts into renders/ywa-join)`}];
+}
 const lines = [`ep ${slug} · stage ${stage}`]; let fail = false;
 for (const st of S[stage]) {
   if (st.skip?.()) { lines.push(`SKIP  ${st.name} (no input)`); continue; }

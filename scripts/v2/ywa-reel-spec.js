@@ -12,7 +12,7 @@ export const FPS_REEL = 15;
 const MOVE_OF = {push: 'push', drift: 'drift', rise: 'rise', orbit: 'orbit', static: 'static', pull: 'drift', pan: 'drift', hold: 'static'};
 
 // `sync: lose to MEDUSA… forgets you` -> the first ALL-CAPS word (>= 2 letters) is the SYNC word
-export const syncWord = notes => { const s = /sync\s*:\s*([^·]*)/i.exec(notes ?? '')?.[1] ?? ''; return (s.match(/[A-Z][A-Z']{1,}/g) ?? [])[0]?.toLowerCase().replace(/'s$/, '') ?? null; };
+export const syncWord = notes => { const s = /sync\s*:\s*([^·]*)/i.exec(notes ?? '')?.[1] ?? ''; return (s.match(/[A-Z][A-Z']{1,}/g) ?? [])[0]?.toLowerCase() ?? null; };
 export const locOf = notes => /(?:^|·)\s*loc\s*:\s*(\w+)/i.exec(notes ?? '')?.[1]?.toUpperCase() ?? null;
 
 function resolveMarks(stage, sync, dur) {   // '@' / '@+.9' (the SYNC word's time inside the shot) -> seconds
@@ -32,7 +32,7 @@ export function ywaReelSpec(brief, cues, {slug, words, end = null}) {
     const near = i === 0 ? {start: 0} : words.reduce((b, w) => Math.abs(w.start - c0) < Math.abs(b.start - c0) ? w : b, {start: Infinity});
     if (Math.abs(near.start - c0) > .5) { E(`${R} (cue)`, `start ${c0} s is ${Math.abs(near.start - c0).toFixed(2)} s from the nearest word onset in cues.json`); return; }
     const at = +near.start.toFixed(3); if (at <= lastAt) E(`${R} (cue)`, `starts at ${at} s, not after the previous shot (${lastAt} s)`); lastAt = at;
-    const win = words.filter(w => w.start >= c0 - .5 && w.start < c1 + .5), sw = syncWord(r.notes), hit = sw ? win.find(x => x.n === norm(sw)) : null;
+    const win = words.filter(w => w.start >= c0 - .5 && w.start < c1 + .5), sw = syncWord(r.notes), hit = sw ? win.find(x => x.n === norm(sw) || x.n === norm(sw.replace(/'s$/, ''))) : null;
     if (!hit) { E(`${R} (notes)`, `sync word ${sw ? `"${sw}"` : '(none: write sync: … WORD …)'} is not spoken in cues.json within ${c0}–${c1} s`); return; }
     const loc = locOf(r.notes); if (!LOCS.includes(loc)) E(`${R} (notes)`, `loc: ${loc ?? '(none)'} (${LOCS.join(' | ')})`);
     const P = SHOTS[n]; if (!P) { E(`${R}`, `no staging preset in engine/ywapresets.js (SHOTS[${n}])`); return; }
