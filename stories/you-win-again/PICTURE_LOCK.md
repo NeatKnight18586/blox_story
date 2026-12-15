@@ -10,7 +10,7 @@ FAIR-PLAY RULE (every row): no grown-up or townsperson ever looks at, answers or
 |---|---|---|---|---|---|
 | 1 | lose to MEDUSA… forgets you | FRAME 0 = FLASHBACK BLINK DAY, already happening. PROFILE stare-off: camera perpendicular to the stare line at stage height; MEDUSA fills the left side top to bottom (unblinking wide stare face), HERO-KID bottom-right facing her (beanie readable, ≥ 1/6 frame height), the packed tiers curving up behind them; ZEUS + jar small but whole at the stage edge (never cropped). Slow push-in from "Medusa" | DW | TH | MEDUSA, HERO-KID, ZEUS, CROWD |
 | 2 | BLINKED out | HERO-KID blinks (eye-closed face, 1 frame hold) → hard cut | CU | TH | HERO-KID |
-| 3 | never BLINKS | LOW ANGLE from the kid's eye height up at MEDUSA (waist up), her open unblinking eyes, snakes curling; the kid's beanie edge in the lower corner for scale | GROUP | TH | MEDUSA |
+| 3 | never BLINKS | LOW ANGLE from the kid's eye height up at MEDUSA (waist up), her open unblinking eyes, snakes curling; the kid's beanie edge in the lower corner for scale | GR | TH | MEDUSA |
 | 4 | EYELIDS | MACRO: 2–3 snake heads from her hair fill the frame, lidless eyes staring at the lens | DT | TH | MEDUSA hair |
 | 5 | gives them all BACK | WIDE on the statue row behind the stage: 10 marble kids on plinths in natural kid poses (never T-pose), slow drift; the beanie statue in frame (clue 1) | DW | TH | statues |
 | 6 | NOBODY ever has | Empty stage, the jar on its stand, long late-afternoon shadows | GR | TH | jar |
