@@ -1,0 +1,2386 @@
+{
+ "story": "last-floor",
+ "audio": null,
+ "synthetic": true,
+ "duration": 120.443,
+ "method": "SYNTHETIC placeholder (no voice): 3.3 words/s overall (word step 0.230 s), pauses comma 0.1 s, sentence 0.25 s, line 0.1 s, paragraph 0.45 s (stories/last-floor/make_cues.js); replaced by align.py when Mark records",
+ "lines": [
+  {
+   "line": 1,
+   "text": "In this town, how high you climb is who you are.",
+   "start": 0,
+   "end": 2.625,
+   "words": [
+    {
+     "w": "In",
+     "start": 0,
+     "end": 0.22
+    },
+    {
+     "w": "this",
+     "start": 0.23,
+     "end": 0.45
+    },
+    {
+     "w": "town",
+     "start": 0.461,
+     "end": 0.681
+    },
+    {
+     "w": "how",
+     "start": 0.791,
+     "end": 1.011
+    },
+    {
+     "w": "high",
+     "start": 1.022,
+     "end": 1.242
+    },
+    {
+     "w": "you",
+     "start": 1.252,
+     "end": 1.472
+    },
+    {
+     "w": "climb",
+     "start": 1.483,
+     "end": 1.703
+    },
+    {
+     "w": "is",
+     "start": 1.713,
+     "end": 1.933
+    },
+    {
+     "w": "who",
+     "start": 1.944,
+     "end": 2.164
+    },
+    {
+     "w": "you",
+     "start": 2.174,
+     "end": 2.394
+    },
+    {
+     "w": "are",
+     "start": 2.405,
+     "end": 2.625
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "text": "I've never made it past the first leaf.",
+   "start": 2.985,
+   "end": 4.819,
+   "words": [
+    {
+     "w": "I've",
+     "start": 2.985,
+     "end": 3.205
+    },
+    {
+     "w": "never",
+     "start": 3.216,
+     "end": 3.436
+    },
+    {
+     "w": "made",
+     "start": 3.446,
+     "end": 3.666
+    },
+    {
+     "w": "it",
+     "start": 3.677,
+     "end": 3.897
+    },
+    {
+     "w": "past",
+     "start": 3.907,
+     "end": 4.127
+    },
+    {
+     "w": "the",
+     "start": 4.138,
+     "end": 4.358
+    },
+    {
+     "w": "first",
+     "start": 4.368,
+     "end": 4.588
+    },
+    {
+     "w": "leaf",
+     "start": 4.599,
+     "end": 4.819
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "text": "Our beanstalk goes up through five clouds.",
+   "start": 5.529,
+   "end": 7.132,
+   "words": [
+    {
+     "w": "Our",
+     "start": 5.529,
+     "end": 5.749
+    },
+    {
+     "w": "beanstalk",
+     "start": 5.76,
+     "end": 5.98
+    },
+    {
+     "w": "goes",
+     "start": 5.99,
+     "end": 6.21
+    },
+    {
+     "w": "up",
+     "start": 6.221,
+     "end": 6.441
+    },
+    {
+     "w": "through",
+     "start": 6.451,
+     "end": 6.671
+    },
+    {
+     "w": "five",
+     "start": 6.682,
+     "end": 6.902
+    },
+    {
+     "w": "clouds",
+     "start": 6.912,
+     "end": 7.132
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "text": "On your thirteenth birthday, you climb it. Once. In front of everyone.",
+   "start": 7.493,
+   "end": 10.848,
+   "words": [
+    {
+     "w": "On",
+     "start": 7.493,
+     "end": 7.713
+    },
+    {
+     "w": "your",
+     "start": 7.723,
+     "end": 7.943
+    },
+    {
+     "w": "thirteenth",
+     "start": 7.954,
+     "end": 8.174
+    },
+    {
+     "w": "birthday",
+     "start": 8.184,
+     "end": 8.404
+    },
+    {
+     "w": "you",
+     "start": 8.515,
+     "end": 8.735
+    },
+    {
+     "w": "climb",
+     "start": 8.745,
+     "end": 8.965
+    },
+    {
+     "w": "it",
+     "start": 8.976,
+     "end": 9.196
+    },
+    {
+     "w": "Once",
+     "start": 9.456,
+     "end": 9.676
+    },
+    {
+     "w": "In",
+     "start": 9.937,
+     "end": 10.157
+    },
+    {
+     "w": "front",
+     "start": 10.167,
+     "end": 10.387
+    },
+    {
+     "w": "of",
+     "start": 10.398,
+     "end": 10.618
+    },
+    {
+     "w": "everyone",
+     "start": 10.628,
+     "end": 10.848
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "text": "Wherever you stop, that's you. For life.",
+   "start": 11.208,
+   "end": 13.161,
+   "words": [
+    {
+     "w": "Wherever",
+     "start": 11.208,
+     "end": 11.428
+    },
+    {
+     "w": "you",
+     "start": 11.439,
+     "end": 11.659
+    },
+    {
+     "w": "stop",
+     "start": 11.669,
+     "end": 11.889
+    },
+    {
+     "w": "that's",
+     "start": 12,
+     "end": 12.22
+    },
+    {
+     "w": "you",
+     "start": 12.23,
+     "end": 12.45
+    },
+    {
+     "w": "For",
+     "start": 12.711,
+     "end": 12.931
+    },
+    {
+     "w": "life",
+     "start": 12.941,
+     "end": 13.161
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "text": "Mist kids live in shacks on the leaves.",
+   "start": 13.522,
+   "end": 15.355,
+   "words": [
+    {
+     "w": "Mist",
+     "start": 13.522,
+     "end": 13.742
+    },
+    {
+     "w": "kids",
+     "start": 13.752,
+     "end": 13.972
+    },
+    {
+     "w": "live",
+     "start": 13.983,
+     "end": 14.203
+    },
+    {
+     "w": "in",
+     "start": 14.213,
+     "end": 14.433
+    },
+    {
+     "w": "shacks",
+     "start": 14.444,
+     "end": 14.664
+    },
+    {
+     "w": "on",
+     "start": 14.674,
+     "end": 14.894
+    },
+    {
+     "w": "the",
+     "start": 14.905,
+     "end": 15.125
+    },
+    {
+     "w": "leaves",
+     "start": 15.135,
+     "end": 15.355
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "text": "Rain kids have wet socks forever.",
+   "start": 15.716,
+   "end": 17.088,
+   "words": [
+    {
+     "w": "Rain",
+     "start": 15.716,
+     "end": 15.936
+    },
+    {
+     "w": "kids",
+     "start": 15.946,
+     "end": 16.166
+    },
+    {
+     "w": "have",
+     "start": 16.177,
+     "end": 16.397
+    },
+    {
+     "w": "wet",
+     "start": 16.407,
+     "end": 16.627
+    },
+    {
+     "w": "socks",
+     "start": 16.638,
+     "end": 16.858
+    },
+    {
+     "w": "forever",
+     "start": 16.868,
+     "end": 17.088
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "text": "White cloud gets real houses. Gold cloud gets the sun.",
+   "start": 17.449,
+   "end": 19.993,
+   "words": [
+    {
+     "w": "White",
+     "start": 17.449,
+     "end": 17.669
+    },
+    {
+     "w": "cloud",
+     "start": 17.679,
+     "end": 17.899
+    },
+    {
+     "w": "gets",
+     "start": 17.91,
+     "end": 18.13
+    },
+    {
+     "w": "real",
+     "start": 18.14,
+     "end": 18.36
+    },
+    {
+     "w": "houses",
+     "start": 18.371,
+     "end": 18.591
+    },
+    {
+     "w": "Gold",
+     "start": 18.851,
+     "end": 19.071
+    },
+    {
+     "w": "cloud",
+     "start": 19.082,
+     "end": 19.302
+    },
+    {
+     "w": "gets",
+     "start": 19.312,
+     "end": 19.532
+    },
+    {
+     "w": "the",
+     "start": 19.543,
+     "end": 19.763
+    },
+    {
+     "w": "sun",
+     "start": 19.773,
+     "end": 19.993
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "text": "Root kids get the mud.",
+   "start": 20.354,
+   "end": 21.495,
+   "words": [
+    {
+     "w": "Root",
+     "start": 20.354,
+     "end": 20.574
+    },
+    {
+     "w": "kids",
+     "start": 20.584,
+     "end": 20.804
+    },
+    {
+     "w": "get",
+     "start": 20.815,
+     "end": 21.035
+    },
+    {
+     "w": "the",
+     "start": 21.045,
+     "end": 21.265
+    },
+    {
+     "w": "mud",
+     "start": 21.275,
+     "end": 21.495
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "text": "That's me.",
+   "start": 21.856,
+   "end": 22.306,
+   "words": [
+    {
+     "w": "That's",
+     "start": 21.856,
+     "end": 22.076
+    },
+    {
+     "w": "me",
+     "start": 22.086,
+     "end": 22.306
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "text": "On my birthday, I climbed one leaf. Then I looked down.",
+   "start": 23.017,
+   "end": 25.892,
+   "words": [
+    {
+     "w": "On",
+     "start": 23.017,
+     "end": 23.237
+    },
+    {
+     "w": "my",
+     "start": 23.247,
+     "end": 23.467
+    },
+    {
+     "w": "birthday",
+     "start": 23.478,
+     "end": 23.698
+    },
+    {
+     "w": "I",
+     "start": 23.808,
+     "end": 24.028
+    },
+    {
+     "w": "climbed",
+     "start": 24.039,
+     "end": 24.259
+    },
+    {
+     "w": "one",
+     "start": 24.269,
+     "end": 24.489
+    },
+    {
+     "w": "leaf",
+     "start": 24.5,
+     "end": 24.72
+    },
+    {
+     "w": "Then",
+     "start": 24.98,
+     "end": 25.2
+    },
+    {
+     "w": "I",
+     "start": 25.211,
+     "end": 25.431
+    },
+    {
+     "w": "looked",
+     "start": 25.441,
+     "end": 25.661
+    },
+    {
+     "w": "down",
+     "start": 25.672,
+     "end": 25.892
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "text": "My mom had to come get me. With a ladder.",
+   "start": 26.252,
+   "end": 28.797,
+   "words": [
+    {
+     "w": "My",
+     "start": 26.252,
+     "end": 26.472
+    },
+    {
+     "w": "mom",
+     "start": 26.483,
+     "end": 26.703
+    },
+    {
+     "w": "had",
+     "start": 26.713,
+     "end": 26.933
+    },
+    {
+     "w": "to",
+     "start": 26.944,
+     "end": 27.164
+    },
+    {
+     "w": "come",
+     "start": 27.174,
+     "end": 27.394
+    },
+    {
+     "w": "get",
+     "start": 27.405,
+     "end": 27.625
+    },
+    {
+     "w": "me",
+     "start": 27.635,
+     "end": 27.855
+    },
+    {
+     "w": "With",
+     "start": 28.116,
+     "end": 28.336
+    },
+    {
+     "w": "a",
+     "start": 28.346,
+     "end": 28.566
+    },
+    {
+     "w": "ladder",
+     "start": 28.577,
+     "end": 28.797
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "text": "But down here, you notice things.",
+   "start": 29.507,
+   "end": 30.98,
+   "words": [
+    {
+     "w": "But",
+     "start": 29.507,
+     "end": 29.727
+    },
+    {
+     "w": "down",
+     "start": 29.738,
+     "end": 29.958
+    },
+    {
+     "w": "here",
+     "start": 29.968,
+     "end": 30.188
+    },
+    {
+     "w": "you",
+     "start": 30.299,
+     "end": 30.519
+    },
+    {
+     "w": "notice",
+     "start": 30.529,
+     "end": 30.749
+    },
+    {
+     "w": "things",
+     "start": 30.76,
+     "end": 30.98
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "text": "The stalk hums when you touch it.",
+   "start": 31.34,
+   "end": 32.943,
+   "words": [
+    {
+     "w": "The",
+     "start": 31.34,
+     "end": 31.56
+    },
+    {
+     "w": "stalk",
+     "start": 31.571,
+     "end": 31.791
+    },
+    {
+     "w": "hums",
+     "start": 31.801,
+     "end": 32.021
+    },
+    {
+     "w": "when",
+     "start": 32.032,
+     "end": 32.252
+    },
+    {
+     "w": "you",
+     "start": 32.262,
+     "end": 32.482
+    },
+    {
+     "w": "touch",
+     "start": 32.493,
+     "end": 32.713
+    },
+    {
+     "w": "it",
+     "start": 32.723,
+     "end": 32.943
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "text": "The puddles shake every time someone climbs.",
+   "start": 33.303,
+   "end": 34.906,
+   "words": [
+    {
+     "w": "The",
+     "start": 33.303,
+     "end": 33.523
+    },
+    {
+     "w": "puddles",
+     "start": 33.534,
+     "end": 33.754
+    },
+    {
+     "w": "shake",
+     "start": 33.764,
+     "end": 33.984
+    },
+    {
+     "w": "every",
+     "start": 33.995,
+     "end": 34.215
+    },
+    {
+     "w": "time",
+     "start": 34.225,
+     "end": 34.445
+    },
+    {
+     "w": "someone",
+     "start": 34.456,
+     "end": 34.676
+    },
+    {
+     "w": "climbs",
+     "start": 34.686,
+     "end": 34.906
+    }
+   ]
+  },
+  {
+   "line": 16,
+   "text": "And in every birthday photo on the town wall, the stalk leans a little more.",
+   "start": 35.267,
+   "end": 38.814,
+   "words": [
+    {
+     "w": "And",
+     "start": 35.267,
+     "end": 35.487
+    },
+    {
+     "w": "in",
+     "start": 35.497,
+     "end": 35.717
+    },
+    {
+     "w": "every",
+     "start": 35.728,
+     "end": 35.948
+    },
+    {
+     "w": "birthday",
+     "start": 35.958,
+     "end": 36.178
+    },
+    {
+     "w": "photo",
+     "start": 36.189,
+     "end": 36.409
+    },
+    {
+     "w": "on",
+     "start": 36.419,
+     "end": 36.639
+    },
+    {
+     "w": "the",
+     "start": 36.65,
+     "end": 36.87
+    },
+    {
+     "w": "town",
+     "start": 36.88,
+     "end": 37.1
+    },
+    {
+     "w": "wall",
+     "start": 37.111,
+     "end": 37.331
+    },
+    {
+     "w": "the",
+     "start": 37.441,
+     "end": 37.661
+    },
+    {
+     "w": "stalk",
+     "start": 37.672,
+     "end": 37.892
+    },
+    {
+     "w": "leans",
+     "start": 37.902,
+     "end": 38.122
+    },
+    {
+     "w": "a",
+     "start": 38.133,
+     "end": 38.353
+    },
+    {
+     "w": "little",
+     "start": 38.363,
+     "end": 38.583
+    },
+    {
+     "w": "more",
+     "start": 38.594,
+     "end": 38.814
+    }
+   ]
+  },
+  {
+   "line": 17,
+   "text": "Nobody climbs past Gold.",
+   "start": 39.524,
+   "end": 40.436,
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 39.524,
+     "end": 39.744
+    },
+    {
+     "w": "climbs",
+     "start": 39.755,
+     "end": 39.975
+    },
+    {
+     "w": "past",
+     "start": 39.985,
+     "end": 40.205
+    },
+    {
+     "w": "Gold",
+     "start": 40.216,
+     "end": 40.436
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "text": "Above Gold is the Last Floor. And above that, the giant.",
+   "start": 40.796,
+   "end": 43.671,
+   "words": [
+    {
+     "w": "Above",
+     "start": 40.796,
+     "end": 41.016
+    },
+    {
+     "w": "Gold",
+     "start": 41.027,
+     "end": 41.247
+    },
+    {
+     "w": "is",
+     "start": 41.257,
+     "end": 41.477
+    },
+    {
+     "w": "the",
+     "start": 41.488,
+     "end": 41.708
+    },
+    {
+     "w": "Last",
+     "start": 41.718,
+     "end": 41.938
+    },
+    {
+     "w": "Floor",
+     "start": 41.949,
+     "end": 42.169
+    },
+    {
+     "w": "And",
+     "start": 42.429,
+     "end": 42.649
+    },
+    {
+     "w": "above",
+     "start": 42.66,
+     "end": 42.88
+    },
+    {
+     "w": "that",
+     "start": 42.89,
+     "end": 43.11
+    },
+    {
+     "w": "the",
+     "start": 43.221,
+     "end": 43.441
+    },
+    {
+     "w": "giant",
+     "start": 43.451,
+     "end": 43.671
+    }
+   ]
+  },
+  {
+   "line": 19,
+   "text": "Climb too high, and a hand the size of a barn reaches out of the clouds.",
+   "start": 44.031,
+   "end": 47.809,
+   "words": [
+    {
+     "w": "Climb",
+     "start": 44.031,
+     "end": 44.251
+    },
+    {
+     "w": "too",
+     "start": 44.262,
+     "end": 44.482
+    },
+    {
+     "w": "high",
+     "start": 44.492,
+     "end": 44.712
+    },
+    {
+     "w": "and",
+     "start": 44.823,
+     "end": 45.043
+    },
+    {
+     "w": "a",
+     "start": 45.053,
+     "end": 45.273
+    },
+    {
+     "w": "hand",
+     "start": 45.284,
+     "end": 45.504
+    },
+    {
+     "w": "the",
+     "start": 45.514,
+     "end": 45.734
+    },
+    {
+     "w": "size",
+     "start": 45.745,
+     "end": 45.965
+    },
+    {
+     "w": "of",
+     "start": 45.975,
+     "end": 46.195
+    },
+    {
+     "w": "a",
+     "start": 46.206,
+     "end": 46.426
+    },
+    {
+     "w": "barn",
+     "start": 46.436,
+     "end": 46.656
+    },
+    {
+     "w": "reaches",
+     "start": 46.667,
+     "end": 46.887
+    },
+    {
+     "w": "out",
+     "start": 46.897,
+     "end": 47.117
+    },
+    {
+     "w": "of",
+     "start": 47.128,
+     "end": 47.348
+    },
+    {
+     "w": "the",
+     "start": 47.358,
+     "end": 47.578
+    },
+    {
+     "w": "clouds",
+     "start": 47.589,
+     "end": 47.809
+    }
+   ]
+  },
+  {
+   "line": 20,
+   "text": "It plucks you off and sets you down in the hay. With me.",
+   "start": 48.169,
+   "end": 51.405,
+   "words": [
+    {
+     "w": "It",
+     "start": 48.169,
+     "end": 48.389
+    },
+    {
+     "w": "plucks",
+     "start": 48.4,
+     "end": 48.62
+    },
+    {
+     "w": "you",
+     "start": 48.63,
+     "end": 48.85
+    },
+    {
+     "w": "off",
+     "start": 48.861,
+     "end": 49.081
+    },
+    {
+     "w": "and",
+     "start": 49.091,
+     "end": 49.311
+    },
+    {
+     "w": "sets",
+     "start": 49.322,
+     "end": 49.542
+    },
+    {
+     "w": "you",
+     "start": 49.552,
+     "end": 49.772
+    },
+    {
+     "w": "down",
+     "start": 49.783,
+     "end": 50.003
+    },
+    {
+     "w": "in",
+     "start": 50.013,
+     "end": 50.233
+    },
+    {
+     "w": "the",
+     "start": 50.244,
+     "end": 50.464
+    },
+    {
+     "w": "hay",
+     "start": 50.474,
+     "end": 50.694
+    },
+    {
+     "w": "With",
+     "start": 50.955,
+     "end": 51.175
+    },
+    {
+     "w": "me",
+     "start": 51.185,
+     "end": 51.405
+    }
+   ]
+  },
+  {
+   "line": 21,
+   "text": "They call it getting thrown down. Nothing is worse.",
+   "start": 51.766,
+   "end": 54.079,
+   "words": [
+    {
+     "w": "They",
+     "start": 51.766,
+     "end": 51.986
+    },
+    {
+     "w": "call",
+     "start": 51.996,
+     "end": 52.216
+    },
+    {
+     "w": "it",
+     "start": 52.227,
+     "end": 52.447
+    },
+    {
+     "w": "getting",
+     "start": 52.457,
+     "end": 52.677
+    },
+    {
+     "w": "thrown",
+     "start": 52.688,
+     "end": 52.908
+    },
+    {
+     "w": "down",
+     "start": 52.918,
+     "end": 53.138
+    },
+    {
+     "w": "Nothing",
+     "start": 53.398,
+     "end": 53.618
+    },
+    {
+     "w": "is",
+     "start": 53.629,
+     "end": 53.849
+    },
+    {
+     "w": "worse",
+     "start": 53.859,
+     "end": 54.079
+    }
+   ]
+  },
+  {
+   "line": 22,
+   "text": "Then there's Crest.",
+   "start": 54.79,
+   "end": 55.471,
+   "words": [
+    {
+     "w": "Then",
+     "start": 54.79,
+     "end": 55.01
+    },
+    {
+     "w": "there's",
+     "start": 55.02,
+     "end": 55.24
+    },
+    {
+     "w": "Crest",
+     "start": 55.251,
+     "end": 55.471
+    }
+   ]
+  },
+  {
+   "line": 23,
+   "text": "Crest reached Gold. Highest climb in a hundred years.",
+   "start": 55.831,
+   "end": 58.145,
+   "words": [
+    {
+     "w": "Crest",
+     "start": 55.831,
+     "end": 56.051
+    },
+    {
+     "w": "reached",
+     "start": 56.062,
+     "end": 56.282
+    },
+    {
+     "w": "Gold",
+     "start": 56.292,
+     "end": 56.512
+    },
+    {
+     "w": "Highest",
+     "start": 56.773,
+     "end": 56.993
+    },
+    {
+     "w": "climb",
+     "start": 57.003,
+     "end": 57.223
+    },
+    {
+     "w": "in",
+     "start": 57.234,
+     "end": 57.454
+    },
+    {
+     "w": "a",
+     "start": 57.464,
+     "end": 57.684
+    },
+    {
+     "w": "hundred",
+     "start": 57.695,
+     "end": 57.915
+    },
+    {
+     "w": "years",
+     "start": 57.925,
+     "end": 58.145
+    }
+   ]
+  },
+  {
+   "line": 24,
+   "text": "He built a palace up there. Then a pool.",
+   "start": 58.506,
+   "end": 60.82,
+   "words": [
+    {
+     "w": "He",
+     "start": 58.506,
+     "end": 58.726
+    },
+    {
+     "w": "built",
+     "start": 58.736,
+     "end": 58.956
+    },
+    {
+     "w": "a",
+     "start": 58.967,
+     "end": 59.187
+    },
+    {
+     "w": "palace",
+     "start": 59.197,
+     "end": 59.417
+    },
+    {
+     "w": "up",
+     "start": 59.428,
+     "end": 59.648
+    },
+    {
+     "w": "there",
+     "start": 59.658,
+     "end": 59.878
+    },
+    {
+     "w": "Then",
+     "start": 60.139,
+     "end": 60.359
+    },
+    {
+     "w": "a",
+     "start": 60.369,
+     "end": 60.589
+    },
+    {
+     "w": "pool",
+     "start": 60.6,
+     "end": 60.82
+    }
+   ]
+  },
+  {
+   "line": 25,
+   "text": "Next, he says, the Last Floor. Then the sky.",
+   "start": 61.18,
+   "end": 63.694,
+   "words": [
+    {
+     "w": "Next",
+     "start": 61.18,
+     "end": 61.4
+    },
+    {
+     "w": "he",
+     "start": 61.511,
+     "end": 61.731
+    },
+    {
+     "w": "says",
+     "start": 61.741,
+     "end": 61.961
+    },
+    {
+     "w": "the",
+     "start": 62.072,
+     "end": 62.292
+    },
+    {
+     "w": "Last",
+     "start": 62.302,
+     "end": 62.522
+    },
+    {
+     "w": "Floor",
+     "start": 62.533,
+     "end": 62.753
+    },
+    {
+     "w": "Then",
+     "start": 63.013,
+     "end": 63.233
+    },
+    {
+     "w": "the",
+     "start": 63.244,
+     "end": 63.464
+    },
+    {
+     "w": "sky",
+     "start": 63.474,
+     "end": 63.694
+    }
+   ]
+  },
+  {
+   "line": 26,
+   "text": "Kids say the giant always looks at me. Maybe I'm its son.",
+   "start": 64.055,
+   "end": 67.06,
+   "words": [
+    {
+     "w": "Kids",
+     "start": 64.055,
+     "end": 64.275
+    },
+    {
+     "w": "say",
+     "start": 64.285,
+     "end": 64.505
+    },
+    {
+     "w": "the",
+     "start": 64.516,
+     "end": 64.736
+    },
+    {
+     "w": "giant",
+     "start": 64.746,
+     "end": 64.966
+    },
+    {
+     "w": "always",
+     "start": 64.976,
+     "end": 65.196
+    },
+    {
+     "w": "looks",
+     "start": 65.207,
+     "end": 65.427
+    },
+    {
+     "w": "at",
+     "start": 65.437,
+     "end": 65.657
+    },
+    {
+     "w": "me",
+     "start": 65.668,
+     "end": 65.888
+    },
+    {
+     "w": "Maybe",
+     "start": 66.148,
+     "end": 66.368
+    },
+    {
+     "w": "I'm",
+     "start": 66.379,
+     "end": 66.599
+    },
+    {
+     "w": "its",
+     "start": 66.609,
+     "end": 66.829
+    },
+    {
+     "w": "son",
+     "start": 66.84,
+     "end": 67.06
+    }
+   ]
+  },
+  {
+   "line": 27,
+   "text": "I'm not. My dad sells turnips.",
+   "start": 67.42,
+   "end": 69.043,
+   "words": [
+    {
+     "w": "I'm",
+     "start": 67.42,
+     "end": 67.64
+    },
+    {
+     "w": "not",
+     "start": 67.651,
+     "end": 67.871
+    },
+    {
+     "w": "My",
+     "start": 68.131,
+     "end": 68.351
+    },
+    {
+     "w": "dad",
+     "start": 68.362,
+     "end": 68.582
+    },
+    {
+     "w": "sells",
+     "start": 68.592,
+     "end": 68.812
+    },
+    {
+     "w": "turnips",
+     "start": 68.823,
+     "end": 69.043
+    }
+   ]
+  },
+  {
+   "line": 28,
+   "text": "On Crest's big day, everyone climbed up to watch.",
+   "start": 69.753,
+   "end": 71.917,
+   "words": [
+    {
+     "w": "On",
+     "start": 69.753,
+     "end": 69.973
+    },
+    {
+     "w": "Crest's",
+     "start": 69.984,
+     "end": 70.204
+    },
+    {
+     "w": "big",
+     "start": 70.214,
+     "end": 70.434
+    },
+    {
+     "w": "day",
+     "start": 70.445,
+     "end": 70.665
+    },
+    {
+     "w": "everyone",
+     "start": 70.775,
+     "end": 70.995
+    },
+    {
+     "w": "climbed",
+     "start": 71.006,
+     "end": 71.226
+    },
+    {
+     "w": "up",
+     "start": 71.236,
+     "end": 71.456
+    },
+    {
+     "w": "to",
+     "start": 71.467,
+     "end": 71.687
+    },
+    {
+     "w": "watch",
+     "start": 71.697,
+     "end": 71.917
+    }
+   ]
+  },
+  {
+   "line": 29,
+   "text": "I stayed at the roots. And the roots were groaning.",
+   "start": 72.278,
+   "end": 74.822,
+   "words": [
+    {
+     "w": "I",
+     "start": 72.278,
+     "end": 72.498
+    },
+    {
+     "w": "stayed",
+     "start": 72.508,
+     "end": 72.728
+    },
+    {
+     "w": "at",
+     "start": 72.739,
+     "end": 72.959
+    },
+    {
+     "w": "the",
+     "start": 72.969,
+     "end": 73.189
+    },
+    {
+     "w": "roots",
+     "start": 73.2,
+     "end": 73.42
+    },
+    {
+     "w": "And",
+     "start": 73.68,
+     "end": 73.9
+    },
+    {
+     "w": "the",
+     "start": 73.911,
+     "end": 74.131
+    },
+    {
+     "w": "roots",
+     "start": 74.141,
+     "end": 74.361
+    },
+    {
+     "w": "were",
+     "start": 74.372,
+     "end": 74.592
+    },
+    {
+     "w": "groaning",
+     "start": 74.602,
+     "end": 74.822
+    }
+   ]
+  },
+  {
+   "line": 30,
+   "text": "The stalk bent. The clouds tilted. Crest's pool slid off.",
+   "start": 75.183,
+   "end": 77.977,
+   "words": [
+    {
+     "w": "The",
+     "start": 75.183,
+     "end": 75.403
+    },
+    {
+     "w": "stalk",
+     "start": 75.413,
+     "end": 75.633
+    },
+    {
+     "w": "bent",
+     "start": 75.644,
+     "end": 75.864
+    },
+    {
+     "w": "The",
+     "start": 76.124,
+     "end": 76.344
+    },
+    {
+     "w": "clouds",
+     "start": 76.354,
+     "end": 76.574
+    },
+    {
+     "w": "tilted",
+     "start": 76.585,
+     "end": 76.805
+    },
+    {
+     "w": "Crest's",
+     "start": 77.065,
+     "end": 77.285
+    },
+    {
+     "w": "pool",
+     "start": 77.296,
+     "end": 77.516
+    },
+    {
+     "w": "slid",
+     "start": 77.526,
+     "end": 77.746
+    },
+    {
+     "w": "off",
+     "start": 77.757,
+     "end": 77.977
+    }
+   ]
+  },
+  {
+   "line": 31,
+   "text": "Everybody panicked and climbed higher.",
+   "start": 78.337,
+   "end": 79.479,
+   "words": [
+    {
+     "w": "Everybody",
+     "start": 78.337,
+     "end": 78.557
+    },
+    {
+     "w": "panicked",
+     "start": 78.568,
+     "end": 78.788
+    },
+    {
+     "w": "and",
+     "start": 78.798,
+     "end": 79.018
+    },
+    {
+     "w": "climbed",
+     "start": 79.029,
+     "end": 79.249
+    },
+    {
+     "w": "higher",
+     "start": 79.259,
+     "end": 79.479
+    }
+   ]
+  },
+  {
+   "line": 32,
+   "text": "So for the first time in my life, I climbed.",
+   "start": 80.19,
+   "end": 82.584,
+   "words": [
+    {
+     "w": "So",
+     "start": 80.19,
+     "end": 80.41
+    },
+    {
+     "w": "for",
+     "start": 80.42,
+     "end": 80.64
+    },
+    {
+     "w": "the",
+     "start": 80.651,
+     "end": 80.871
+    },
+    {
+     "w": "first",
+     "start": 80.881,
+     "end": 81.101
+    },
+    {
+     "w": "time",
+     "start": 81.112,
+     "end": 81.332
+    },
+    {
+     "w": "in",
+     "start": 81.342,
+     "end": 81.562
+    },
+    {
+     "w": "my",
+     "start": 81.573,
+     "end": 81.793
+    },
+    {
+     "w": "life",
+     "start": 81.803,
+     "end": 82.023
+    },
+    {
+     "w": "I",
+     "start": 82.134,
+     "end": 82.354
+    },
+    {
+     "w": "climbed",
+     "start": 82.364,
+     "end": 82.584
+    }
+   ]
+  },
+  {
+   "line": 33,
+   "text": "Past Mist. Past Rain. I didn't look down once.",
+   "start": 82.945,
+   "end": 85.509,
+   "words": [
+    {
+     "w": "Past",
+     "start": 82.945,
+     "end": 83.165
+    },
+    {
+     "w": "Mist",
+     "start": 83.175,
+     "end": 83.395
+    },
+    {
+     "w": "Past",
+     "start": 83.656,
+     "end": 83.876
+    },
+    {
+     "w": "Rain",
+     "start": 83.886,
+     "end": 84.106
+    },
+    {
+     "w": "I",
+     "start": 84.367,
+     "end": 84.587
+    },
+    {
+     "w": "didn't",
+     "start": 84.597,
+     "end": 84.817
+    },
+    {
+     "w": "look",
+     "start": 84.828,
+     "end": 85.048
+    },
+    {
+     "w": "down",
+     "start": 85.058,
+     "end": 85.278
+    },
+    {
+     "w": "once",
+     "start": 85.289,
+     "end": 85.509
+    }
+   ]
+  },
+  {
+   "line": 34,
+   "text": "Okay, twice.",
+   "start": 85.869,
+   "end": 86.42,
+   "words": [
+    {
+     "w": "Okay",
+     "start": 85.869,
+     "end": 86.089
+    },
+    {
+     "w": "twice",
+     "start": 86.2,
+     "end": 86.42
+    }
+   ]
+  },
+  {
+   "line": 35,
+   "text": "At the Last Floor, I finally saw him.",
+   "start": 86.78,
+   "end": 88.713,
+   "words": [
+    {
+     "w": "At",
+     "start": 86.78,
+     "end": 87
+    },
+    {
+     "w": "the",
+     "start": 87.011,
+     "end": 87.231
+    },
+    {
+     "w": "Last",
+     "start": 87.241,
+     "end": 87.461
+    },
+    {
+     "w": "Floor",
+     "start": 87.471,
+     "end": 87.691
+    },
+    {
+     "w": "I",
+     "start": 87.802,
+     "end": 88.022
+    },
+    {
+     "w": "finally",
+     "start": 88.032,
+     "end": 88.252
+    },
+    {
+     "w": "saw",
+     "start": 88.263,
+     "end": 88.483
+    },
+    {
+     "w": "him",
+     "start": 88.493,
+     "end": 88.713
+    }
+   ]
+  },
+  {
+   "line": 36,
+   "text": "An old giant. Both arms around the stalk. Shaking.",
+   "start": 89.074,
+   "end": 91.638,
+   "words": [
+    {
+     "w": "An",
+     "start": 89.074,
+     "end": 89.294
+    },
+    {
+     "w": "old",
+     "start": 89.304,
+     "end": 89.524
+    },
+    {
+     "w": "giant",
+     "start": 89.535,
+     "end": 89.755
+    },
+    {
+     "w": "Both",
+     "start": 90.015,
+     "end": 90.235
+    },
+    {
+     "w": "arms",
+     "start": 90.246,
+     "end": 90.466
+    },
+    {
+     "w": "around",
+     "start": 90.476,
+     "end": 90.696
+    },
+    {
+     "w": "the",
+     "start": 90.707,
+     "end": 90.927
+    },
+    {
+     "w": "stalk",
+     "start": 90.937,
+     "end": 91.157
+    },
+    {
+     "w": "Shaking",
+     "start": 91.418,
+     "end": 91.638
+    }
+   ]
+  },
+  {
+   "line": 37,
+   "text": "He wasn't throwing kids down.",
+   "start": 91.998,
+   "end": 93.14,
+   "words": [
+    {
+     "w": "He",
+     "start": 91.998,
+     "end": 92.218
+    },
+    {
+     "w": "wasn't",
+     "start": 92.229,
+     "end": 92.449
+    },
+    {
+     "w": "throwing",
+     "start": 92.459,
+     "end": 92.679
+    },
+    {
+     "w": "kids",
+     "start": 92.69,
+     "end": 92.91
+    },
+    {
+     "w": "down",
+     "start": 92.92,
+     "end": 93.14
+    }
+   ]
+  },
+  {
+   "line": 38,
+   "text": "He was holding us up.",
+   "start": 93.501,
+   "end": 94.643,
+   "words": [
+    {
+     "w": "He",
+     "start": 93.501,
+     "end": 93.721
+    },
+    {
+     "w": "was",
+     "start": 93.731,
+     "end": 93.951
+    },
+    {
+     "w": "holding",
+     "start": 93.962,
+     "end": 94.182
+    },
+    {
+     "w": "us",
+     "start": 94.192,
+     "end": 94.412
+    },
+    {
+     "w": "up",
+     "start": 94.423,
+     "end": 94.643
+    }
+   ]
+  },
+  {
+   "line": 39,
+   "text": "And every climber made it heavier.",
+   "start": 95.003,
+   "end": 96.376,
+   "words": [
+    {
+     "w": "And",
+     "start": 95.003,
+     "end": 95.223
+    },
+    {
+     "w": "every",
+     "start": 95.234,
+     "end": 95.454
+    },
+    {
+     "w": "climber",
+     "start": 95.464,
+     "end": 95.684
+    },
+    {
+     "w": "made",
+     "start": 95.695,
+     "end": 95.915
+    },
+    {
+     "w": "it",
+     "start": 95.925,
+     "end": 96.145
+    },
+    {
+     "w": "heavier",
+     "start": 96.156,
+     "end": 96.376
+    }
+   ]
+  },
+  {
+   "line": 40,
+   "text": "So I did what root kids do best. I listened. Then I yelled.",
+   "start": 97.086,
+   "end": 100.572,
+   "words": [
+    {
+     "w": "So",
+     "start": 97.086,
+     "end": 97.306
+    },
+    {
+     "w": "I",
+     "start": 97.317,
+     "end": 97.537
+    },
+    {
+     "w": "did",
+     "start": 97.547,
+     "end": 97.767
+    },
+    {
+     "w": "what",
+     "start": 97.778,
+     "end": 97.998
+    },
+    {
+     "w": "root",
+     "start": 98.008,
+     "end": 98.228
+    },
+    {
+     "w": "kids",
+     "start": 98.239,
+     "end": 98.459
+    },
+    {
+     "w": "do",
+     "start": 98.469,
+     "end": 98.689
+    },
+    {
+     "w": "best",
+     "start": 98.699,
+     "end": 98.919
+    },
+    {
+     "w": "I",
+     "start": 99.18,
+     "end": 99.4
+    },
+    {
+     "w": "listened",
+     "start": 99.41,
+     "end": 99.63
+    },
+    {
+     "w": "Then",
+     "start": 99.891,
+     "end": 100.111
+    },
+    {
+     "w": "I",
+     "start": 100.121,
+     "end": 100.341
+    },
+    {
+     "w": "yelled",
+     "start": 100.352,
+     "end": 100.572
+    }
+   ]
+  },
+  {
+   "line": 41,
+   "text": "Everybody, down!",
+   "start": 100.932,
+   "end": 101.483,
+   "words": [
+    {
+     "w": "Everybody",
+     "start": 100.932,
+     "end": 101.152
+    },
+    {
+     "w": "down",
+     "start": 101.263,
+     "end": 101.483
+    }
+   ]
+  },
+  {
+   "line": 42,
+   "text": "A root kid at the top? They believed me.",
+   "start": 101.843,
+   "end": 104.157,
+   "words": [
+    {
+     "w": "A",
+     "start": 101.843,
+     "end": 102.063
+    },
+    {
+     "w": "root",
+     "start": 102.074,
+     "end": 102.294
+    },
+    {
+     "w": "kid",
+     "start": 102.304,
+     "end": 102.524
+    },
+    {
+     "w": "at",
+     "start": 102.535,
+     "end": 102.755
+    },
+    {
+     "w": "the",
+     "start": 102.765,
+     "end": 102.985
+    },
+    {
+     "w": "top",
+     "start": 102.996,
+     "end": 103.216
+    },
+    {
+     "w": "They",
+     "start": 103.476,
+     "end": 103.696
+    },
+    {
+     "w": "believed",
+     "start": 103.707,
+     "end": 103.927
+    },
+    {
+     "w": "me",
+     "start": 103.937,
+     "end": 104.157
+    }
+   ]
+  },
+  {
+   "line": 43,
+   "text": "The whole town climbed down. Everyone but Crest.",
+   "start": 104.518,
+   "end": 106.601,
+   "words": [
+    {
+     "w": "The",
+     "start": 104.518,
+     "end": 104.738
+    },
+    {
+     "w": "whole",
+     "start": 104.748,
+     "end": 104.968
+    },
+    {
+     "w": "town",
+     "start": 104.979,
+     "end": 105.199
+    },
+    {
+     "w": "climbed",
+     "start": 105.209,
+     "end": 105.429
+    },
+    {
+     "w": "down",
+     "start": 105.44,
+     "end": 105.66
+    },
+    {
+     "w": "Everyone",
+     "start": 105.92,
+     "end": 106.14
+    },
+    {
+     "w": "but",
+     "start": 106.151,
+     "end": 106.371
+    },
+    {
+     "w": "Crest",
+     "start": 106.381,
+     "end": 106.601
+    }
+   ]
+  },
+  {
+   "line": 44,
+   "text": "I held out my hand. You can be first on the way down.",
+   "start": 106.962,
+   "end": 110.197,
+   "words": [
+    {
+     "w": "I",
+     "start": 106.962,
+     "end": 107.182
+    },
+    {
+     "w": "held",
+     "start": 107.192,
+     "end": 107.412
+    },
+    {
+     "w": "out",
+     "start": 107.423,
+     "end": 107.643
+    },
+    {
+     "w": "my",
+     "start": 107.653,
+     "end": 107.873
+    },
+    {
+     "w": "hand",
+     "start": 107.884,
+     "end": 108.104
+    },
+    {
+     "w": "You",
+     "start": 108.364,
+     "end": 108.584
+    },
+    {
+     "w": "can",
+     "start": 108.595,
+     "end": 108.815
+    },
+    {
+     "w": "be",
+     "start": 108.825,
+     "end": 109.045
+    },
+    {
+     "w": "first",
+     "start": 109.056,
+     "end": 109.276
+    },
+    {
+     "w": "on",
+     "start": 109.286,
+     "end": 109.506
+    },
+    {
+     "w": "the",
+     "start": 109.516,
+     "end": 109.736
+    },
+    {
+     "w": "way",
+     "start": 109.747,
+     "end": 109.967
+    },
+    {
+     "w": "down",
+     "start": 109.977,
+     "end": 110.197
+    }
+   ]
+  },
+  {
+   "line": 45,
+   "text": "He took it.",
+   "start": 110.558,
+   "end": 111.239,
+   "words": [
+    {
+     "w": "He",
+     "start": 110.558,
+     "end": 110.778
+    },
+    {
+     "w": "took",
+     "start": 110.788,
+     "end": 111.008
+    },
+    {
+     "w": "it",
+     "start": 111.019,
+     "end": 111.239
+    }
+   ]
+  },
+  {
+   "line": 46,
+   "text": "The stalk straightened.",
+   "start": 111.949,
+   "end": 112.63,
+   "words": [
+    {
+     "w": "The",
+     "start": 111.949,
+     "end": 112.169
+    },
+    {
+     "w": "stalk",
+     "start": 112.18,
+     "end": 112.4
+    },
+    {
+     "w": "straightened",
+     "start": 112.41,
+     "end": 112.63
+    }
+   ]
+  },
+  {
+   "line": 47,
+   "text": "The giant let go with one hand. And waved.",
+   "start": 112.991,
+   "end": 115.305,
+   "words": [
+    {
+     "w": "The",
+     "start": 112.991,
+     "end": 113.211
+    },
+    {
+     "w": "giant",
+     "start": 113.221,
+     "end": 113.441
+    },
+    {
+     "w": "let",
+     "start": 113.452,
+     "end": 113.672
+    },
+    {
+     "w": "go",
+     "start": 113.682,
+     "end": 113.902
+    },
+    {
+     "w": "with",
+     "start": 113.913,
+     "end": 114.133
+    },
+    {
+     "w": "one",
+     "start": 114.143,
+     "end": 114.363
+    },
+    {
+     "w": "hand",
+     "start": 114.374,
+     "end": 114.594
+    },
+    {
+     "w": "And",
+     "start": 114.854,
+     "end": 115.074
+    },
+    {
+     "w": "waved",
+     "start": 115.085,
+     "end": 115.305
+    }
+   ]
+  },
+  {
+   "line": 48,
+   "text": "Now every kid starts at the roots.",
+   "start": 116.015,
+   "end": 117.618,
+   "words": [
+    {
+     "w": "Now",
+     "start": 116.015,
+     "end": 116.235
+    },
+    {
+     "w": "every",
+     "start": 116.246,
+     "end": 116.466
+    },
+    {
+     "w": "kid",
+     "start": 116.476,
+     "end": 116.696
+    },
+    {
+     "w": "starts",
+     "start": 116.707,
+     "end": 116.927
+    },
+    {
+     "w": "at",
+     "start": 116.937,
+     "end": 117.157
+    },
+    {
+     "w": "the",
+     "start": 117.168,
+     "end": 117.388
+    },
+    {
+     "w": "roots",
+     "start": 117.398,
+     "end": 117.618
+    }
+   ]
+  },
+  {
+   "line": 49,
+   "text": "Someone has to listen to what's holding us up.",
+   "start": 117.979,
+   "end": 120.043,
+   "words": [
+    {
+     "w": "Someone",
+     "start": 117.979,
+     "end": 118.199
+    },
+    {
+     "w": "has",
+     "start": 118.209,
+     "end": 118.429
+    },
+    {
+     "w": "to",
+     "start": 118.44,
+     "end": 118.66
+    },
+    {
+     "w": "listen",
+     "start": 118.67,
+     "end": 118.89
+    },
+    {
+     "w": "to",
+     "start": 118.901,
+     "end": 119.121
+    },
+    {
+     "w": "what's",
+     "start": 119.131,
+     "end": 119.351
+    },
+    {
+     "w": "holding",
+     "start": 119.362,
+     "end": 119.582
+    },
+    {
+     "w": "us",
+     "start": 119.592,
+     "end": 119.812
+    },
+    {
+     "w": "up",
+     "start": 119.823,
+     "end": 120.043
+    }
+   ]
+  }
+ ]
+}
