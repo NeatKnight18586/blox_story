@@ -919,10 +919,12 @@ jobs:
           git init -q "$TSE" && git -C "$TSE" fetch -q --depth 1 https://github.com/CocajolaOffical/town-story-engine "$SHA" && git -C "$TSE" checkout -q FETCH_HEAD
           node scripts/v2/roblox-fetch.js --tse "$TSE" --verify --facepack --report renders/lfcastprep/roblox.json | tail -3
           node scripts/v2/roblox-fetch.js --tse "$TSE" --cast --report renders/lfcastprep/hero.json | tail -3
-          if [[ "${{ needs.lfcastreq.outputs.line }}" == *lfcast3* || "${{ needs.lfcastreq.outputs.line }}" == *lfcast4* ]]; then
+          if [[ "${{ needs.lfcastreq.outputs.line }}" == *lfcast3* || "${{ needs.lfcastreq.outputs.line }}" == *lfcast4* || "${{ needs.lfcastreq.outputs.line }}" == *lfcast5* ]]; then
             # CAST 3 + CAST 4 (lfcast4: the same pinned route)
             # CAST 3 (owner 2026-12-15): clothes = our wardrobe kit (in-repo); hair + hats PINNED by id (data/roblox.json lastfloorCast3): no search, no picker; cast/lastfloor.json is hand-written
             node scripts/v2/roblox-fetch.js --tse "$TSE" --pinned lastfloorCast3 --store --report renders/lfcastprep/pinned.json 2>&1 | tail -40 | tee renders/lfcastprep/pinned.txt
+            # CAST 5 (owner 2026-12-15, LESSONS 19): the Dad hat + Mom hair CANDIDATES (data/roblox.json lastfloorCast5), fetched into the cache only; nothing is pinned in the cast file
+            if [[ "${{ needs.lfcastreq.outputs.line }}" == *lfcast5* ]]; then node scripts/v2/roblox-fetch.js --tse "$TSE" --pinned lastfloorCast5 --store --report renders/lfcastprep/pinned5.json 2>&1 | tail -40 | tee renders/lfcastprep/pinned5.txt; fi
             node scripts/v2/noscripts.js --out renders/lfcastprep/noscripts.json | tee renders/lfcastprep/noscripts.txt
             python3 - <<'PYEOF' | tee renders/lfcastprep/pinned-check.txt
           import json, os
@@ -993,8 +995,12 @@ jobs:
         run: |
           npm ci; cp art-cp/cast/lastfloor.json cast/lastfloor.json
           npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
-          mkdir -p renders/lfcast; node scripts/v2/lf-cast.js --out renders/lfcast --json renders/lfcast/raw-cast.json 2>&1 | tee renders/lfcast/log-cast.txt
+          mkdir -p renders/lfcast
+          if [[ "${{ needs.lfcastreq.outputs.line }}" == *lfcast5* ]]; then node scripts/v2/lf-cast5.js --out renders/lfcast --json renders/lfcast/raw-cast5.json 2>&1 | tee renders/lfcast/log-cast.txt   # CAST 5: Dad hat + Mom hair candidates on Dad a / Mom a (nothing pinned)
+          else
+          node scripts/v2/lf-cast.js --out renders/lfcast --json renders/lfcast/raw-cast.json 2>&1 | tee renders/lfcast/log-cast.txt
           node scripts/v2/wardrobe-swatch.js --out renders/lfcast --cast cast/lastfloor.json || true   # CAST 3: the wardrobe swatch strip (each garment flat on the template)
+          fi
       - uses: actions/cache/restore@v4
         if: matrix.name == 'hook'
         with: {path: renders/cache/assets, key: 'cc0-${{ hashFiles(''assets/realism.json'') }}'}
@@ -1038,7 +1044,13 @@ jobs:
           cat art-c/log-*.txt > review/last-floor/cast2-render-log.txt 2>/dev/null || true
           python3 scripts/v2/lf-hook-previs-join.py --dir art-c --raw art-c/raw-hook.json --log art-c/log-hook.txt --out renders/lfhookreg --name cast2 --run ${{ github.run_id }} --only R1a,R2b,R3b --matches R1a=review/last-floor/hookprevis4-tiles/R1a.png,R2b=review/last-floor/hookprevis4-tiles/R2b.png,R3b=review/last-floor/hookprevis4-tiles/R3b.png --matchMax 0 | tail -20 | tee review/last-floor/cast2-hook-regression.txt || true
           cp renders/lfhookreg/hook-previs-cast2.json review/last-floor/cast2-hook-regression.json 2>/dev/null || true
-          if [[ "${{ needs.lfcastreq.outputs.line }}" == *lfcast4* ]]; then
+          if [[ "${{ needs.lfcastreq.outputs.line }}" == *lfcast5* ]]; then
+            # CAST 5 (owner 2026-12-15): Dad hat + Mom hair candidates, nothing pinned -> cast-sheet-5.png
+            cp renders/lfhookreg/hook-previs-cast2.json review/last-floor/cast5-hook-regression.json 2>/dev/null || true; cp review/last-floor/cast2-hook-regression.txt review/last-floor/cast5-hook-regression.txt 2>/dev/null || true
+            cp review/last-floor/cast2-prep-log.txt review/last-floor/cast5-prep-log.txt 2>/dev/null || true; cp review/last-floor/cast2-render-log.txt review/last-floor/cast5-render-log.txt 2>/dev/null || true
+            git checkout -- review/last-floor/cast2-hook-regression.txt review/last-floor/cast2-hook-regression.json review/last-floor/cast2-prep-log.txt review/last-floor/cast2-render-log.txt review/last-floor/cast2-catalog-items.json review/last-floor/cast2-store-models.json review/last-floor/mesh-diag.json review/last-floor/mesh-diag.txt review/last-floor/cast-candidates.json assets/LICENSES.md 2>/dev/null || true
+            python3 scripts/v2/lf-cast5-join.py --dir art-c --raw art-c/raw-cast5.json --hook renders/lfhookreg/hook-previs-cast2.json --noscripts art-cp/renders/lfcastprep/noscripts.json --out review/last-floor --sheet cast-sheet-5.png --stem cast5 --run ${{ github.run_id }}
+          elif [[ "${{ needs.lfcastreq.outputs.line }}" == *lfcast4* ]]; then
             # CAST 4 (owner picks 2026-12-15): look a only (b / c retired), + the 3/4 full body, the CAST 4 gates (Dad hat no red, Mom hair ash, 13-yo moss) -> cast-sheet-4.png
             cp renders/lfhookreg/hook-previs-cast2.json review/last-floor/cast4-hook-regression.json 2>/dev/null || true; cp review/last-floor/cast2-hook-regression.txt review/last-floor/cast4-hook-regression.txt 2>/dev/null || true
             cp review/last-floor/cast2-prep-log.txt review/last-floor/cast4-prep-log.txt 2>/dev/null || true; cp review/last-floor/cast2-render-log.txt review/last-floor/cast4-render-log.txt 2>/dev/null || true
@@ -1056,7 +1068,7 @@ jobs:
         if: always()
         run: |
           git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
-          TD=cast2-tiles; MSG="CAST 2"; if [[ "${{ needs.lfcastreq.outputs.line }}" == *lfcast3* ]]; then TD=cast3-tiles; MSG="CAST 3"; fi; if [[ "${{ needs.lfcastreq.outputs.line }}" == *lfcast4* ]]; then TD=cast4-tiles; MSG="CAST 4"; fi; mkdir -p review/last-floor/$TD
+          TD=cast2-tiles; MSG="CAST 2"; if [[ "${{ needs.lfcastreq.outputs.line }}" == *lfcast3* ]]; then TD=cast3-tiles; MSG="CAST 3"; fi; if [[ "${{ needs.lfcastreq.outputs.line }}" == *lfcast4* ]]; then TD=cast4-tiles; MSG="CAST 4"; fi; if [[ "${{ needs.lfcastreq.outputs.line }}" == *lfcast5* ]]; then TD=cast5-tiles; MSG="CAST 5"; fi; mkdir -p review/last-floor/$TD
           cp art-c/*_pair.png art-c/*_face.png art-c/HERO_*.png art-c/SCARF_*.png art-c/WARDROBE_*.png review/last-floor/$TD/ 2>/dev/null || true
           cp art-c/*_body34.png review/last-floor/$TD/ 2>/dev/null || true   # CAST 4: the 3/4 full body
           for k in R1a R2b R3b; do cp art-c/$k.png review/last-floor/$TD/hook-$k.png 2>/dev/null || true; done

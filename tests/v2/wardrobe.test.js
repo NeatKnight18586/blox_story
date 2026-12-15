@@ -125,3 +125,11 @@ test('cast 4: MOM a wears the pinned ash-grey hair 16358815092 (pinned in data/r
   assert.equal(String(CAST.roles.MOM.variants.a.hair?.id), '16358815092');
   const R = JSON.parse(readFileSync(new URL('../../data/roblox.json', import.meta.url), 'utf8')); assert.ok(R.lastfloorCast3.items.some(x => String(x.id) === '16358815092' && x.kind === 'hair'));
 });
+test('cast 5: candidates are fetched (lastfloorCast5) but NOT pinned: no candidate id enters the cast file or lastfloorCast3 (LESSONS 19)', () => {
+  const C5 = JSON.parse(readFileSync(new URL('../../stories/last-floor/cast5-candidates.json', import.meta.url), 'utf8')), R = JSON.parse(readFileSync(new URL('../../data/roblox.json', import.meta.url), 'utf8'));
+  const fetched = new Set([...R.lastfloorCast5.items.map(x => String(x.id)), ...R.lastfloorCast5.storeModels.map(x => 's' + x.id)]), pinned = new Set(R.lastfloorCast3.items.map(x => String(x.id))), cast = JSON.stringify(Object.values(CAST.roles).flatMap(r => Object.values(r.variants).filter(e => !e.retired)));   // look a only (b / c are retired data)
+  for (const role of ['DAD', 'MOM']) for (const it of C5[role].items) {
+    assert.ok([...fetched].some(f => f === it.id || it.id.startsWith(f + '_')) || pinned.has(it.id), `${role} #${it.n} ${it.id} is fetched`);
+    if (it.id !== '16358815092') assert.ok(!cast.includes('"' + it.id + '"'), `${it.id} must not be in the cast file yet`); }
+  assert.deepEqual(C5.DAD.items.map(x => x.n), [1, 2, 3, 4, 5]);
+});
