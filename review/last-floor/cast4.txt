@@ -1,0 +1,38 @@
+THE LAST FLOOR - CAST 4 look-dev, look a only (run 49515679162)
+CREST      a  PASS  {"top": "#97AF8E", "pants": "#5D5E64", "topVsHeroDE": 21.6, "scarf": "GOLD"}
+  visible hair   376526888          OK regionShare 0.1126 mapsLoaded True
+  visible hat    116538314513981    OK regionShare 0.1982 mapsLoaded True
+  visible scarf  GOLD               OK regionShare 0.0979 mapsLoaded True
+CREST      b  retired (data only, not rendered)
+CREST      c  retired (data only, not rendered)
+MOM        a  PASS  {"top": "#84A59F", "pants": "#79604E", "topVsHeroDE": 24.6, "scarf": null}
+  cast4 hair ash-grey: PASS {"id": "16358815092", "redShare": 0, "mean": "#c0c0bf", "meanLight": 0.753, "meanSat": 0.013, "px": 8577, "vsHeroDE": 13, "need": "hair mean lightness >= .45 and saturation <= .25"}
+  visible hair   16358815092        OK regionShare 0.1595 mapsLoaded True
+  + ROOTS scarf  PASS
+MOM        b  retired (data only, not rendered)
+MOM        c  retired (data only, not rendered)
+DAD        a  FAIL face ({"brow": [1, 1], "eye": [79, 79]}), visible ({"fails": ["hair s7732869964_1"], "items": [{"role": "hair", "id": "s7732869964_1", "px": 157, "regionShare": 0.0029, "mapsLoaded": true, "pass": false}, {"role": "hat", "id": "84675967666946", "px": )  {"top": "#ADA07B", "pants": "#8B8055", "topVsHeroDE": 19.4, "scarf": null}
+  cast4 hat no red: PASS {"id": "84675967666946", "redShare": 0, "mean": "#96a087", "meanLight": 0.579, "meanSat": 0.219, "px": 18045, "need": "hat red share <= .002"}
+  visible hair   s7732869964_1      INVISIBLE (FAIL) regionShare 0.0029 mapsLoaded True
+  visible hat    84675967666946     OK regionShare 0.3358 mapsLoaded True
+  + ROOTS scarf  FAIL INVISIBLE: hair s7732869964_1
+DAD        b  retired (data only, not rendered)
+DAD        c  retired (data only, not rendered)
+GOLDKID    a  PASS  {"top": "#CC94AD", "pants": "#D097B0", "topVsHeroDE": 29.8, "scarf": "GOLD"}
+  visible hair   121814793694589    OK regionShare 0.2384 mapsLoaded True
+  visible scarf  GOLD               OK regionShare 0.0947 mapsLoaded True
+GOLDKID    b  retired (data only, not rendered)
+GOLDKID    c  retired (data only, not rendered)
+NEW13      a  PASS  {"top": "#818C5C", "pants": "#6C7884", "topVsHeroDE": 29.6, "scarf": null}
+  cast4 moss vs sage: PASS {"dE": 12.5, "skinDE": 27.2, "need": "dE2000 vs Crest sage >= 10"}
+  visible hair   s8243272714_2      OK regionShare 0.3444 mapsLoaded True
+  + ROOTS scarf  PASS
+NEW13      b  retired (data only, not rendered)
+NEW13      c  retired (data only, not rendered)
+distinct (look a only): PASS  {"minTopDE": {"a": "CRESTa", "b": "MOMa", "topDE": 10.7, "sameHair": false}, "sameHair": []}
+hook R1a match 0 PASS
+hook R2b match 0 PASS
+hook R3b match 0 PASS
+no_scripts_imported: PASS {"files": 112, "hits": []}
+hero: built, red share 0.0716; visibility PASS [["hair", "14921100234", 0.0379], ["hat", "6413944746", 0.1693]]; hair colour {"role": "hair", "built": true, "px": 2035, "redShare": 0.0049, "mean": "#949392", "meanLight": 0.577, "meanSat": 0.015}
+cast4 gates: PASS
