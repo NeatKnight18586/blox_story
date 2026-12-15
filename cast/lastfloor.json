@@ -168,7 +168,7 @@
    }
   },
   "MOM": {
-   "about": "warm, practical root-town clothes (muted sea-glass / teal family), dark-brown hair like the hero's family",
+   "about": "warm, practical root-town clothes (muted sea-glass / teal family), soft ash-grey hair: the silver-haired hero's family (CAST 4)",
    "rows": [
     13
    ],
@@ -201,8 +201,9 @@
       }
      },
      "hair": {
-      "id": "120318231228497",
-      "name": "Accessory (Black Straight Long Hair)"
+      "id": "16358815092",
+      "name": "Accessory (Meshes/PF12NOBANGAccessory)",
+      "was": "120318231228497 Black Straight Long Hair (dark brown, CAST 3)"
      },
      "hat": null,
      "extras": [],

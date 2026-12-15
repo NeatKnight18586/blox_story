@@ -121,3 +121,7 @@ test('cast 4: DAD a wears the pinned red-free straw hat 84675967666946 (pinned i
   assert.equal(String(CAST.roles.DAD.variants.a.hat?.id), '84675967666946');
   const R = JSON.parse(readFileSync(new URL('../../data/roblox.json', import.meta.url), 'utf8')); assert.ok(R.lastfloorCast3.items.some(x => String(x.id) === '84675967666946' && x.kind === 'hat'));
 });
+test('cast 4: MOM a wears the pinned ash-grey hair 16358815092 (pinned in data/roblox.json lastfloorCast3), shared with no other role', () => {
+  assert.equal(String(CAST.roles.MOM.variants.a.hair?.id), '16358815092');
+  const R = JSON.parse(readFileSync(new URL('../../data/roblox.json', import.meta.url), 'utf8')); assert.ok(R.lastfloorCast3.items.some(x => String(x.id) === '16358815092' && x.kind === 'hair'));
+});

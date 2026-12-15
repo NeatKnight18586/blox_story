@@ -245,3 +245,4 @@ Same terms as CAST 3: free catalog items, fetched by the farm into the cache onl
 | id | name | kind | creator | used by |
 |---|---|---|---|---|
 | 84675967666946 | Accessory (MeshPartAccessory) (catalog "straw hat") | hat | Smili UGC | DAD a (replaces the red-banded store Straw Hat s110512601705839_2) |
+| 16358815092 | Accessory (Meshes/PF12NOBANGAccessory) (catalog "ponytail") | hair | Judd Posting | MOM a (replaces the dark-brown 120318231228497) |
