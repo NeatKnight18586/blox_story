@@ -25,6 +25,10 @@ They are downloaded by the farm job `.github/workflows/assets.yml` into a cache 
 | ship_wood | Weathered Planks (`weathered_planks`) | texture | 2094112 | https://polyhaven.com/a/weathered_planks |
 | ship_canvas | Fabric Pattern 07 (`fabric_pattern_07`) | texture | 1733122 | https://polyhaven.com/a/fabric_pattern_07 |
 | ship_iron | Rusty Metal 02 (`rusty_metal_02`) | texture | 1561441 | https://polyhaven.com/a/rusty_metal_02 |
+| theatre_limestone | Rock Wall 08 (`rock_wall_08`) | texture | 3093968 | https://polyhaven.com/a/rock_wall_08 |
+| theatre_weathered | Castle Wall Slates (`castle_wall_slates`) | texture | 2650515 | https://polyhaven.com/a/castle_wall_slates |
+| theatre_marble | Marble 01 (`marble_01`) | texture | 703651 | https://polyhaven.com/a/marble_01 |
+| theatre_earth | Dry Ground 01 (`dry_ground_01`) | texture | 1679288 | https://polyhaven.com/a/dry_ground_01 |
 | ocean_golden | Belfast Sunset (Pure Sky) (`belfast_sunset_puresky`) | hdri | 1190247 | https://polyhaven.com/a/belfast_sunset_puresky |
 | sky_belfast | Belfast Sunset (Pure Sky) (`belfast_sunset_puresky`) | hdri | 1190247 | https://polyhaven.com/a/belfast_sunset_puresky |
 | sky_qwantani_late | Qwantani Late Afternoon (Pure Sky) (`qwantani_late_afternoon_puresky`) | hdri | 1115880 | https://polyhaven.com/a/qwantani_late_afternoon_puresky |
