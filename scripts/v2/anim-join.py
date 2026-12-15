@@ -57,6 +57,28 @@ for n in range(0, 360):
 for s in seams:
     if s['mean'] > 1 / 255 or s['over2'] > .001: fails.append('seam %d not stateless: mean %.2f/255, %.2f%% pixels > 2/255' % (s['frame'], s['mean'] * 255, s['over2'] * 100))
 if len(seams) < A.shards - 1: fails.append('seam frames: %d of %d compared' % (len(seams), A.shards - 1))
+# --- seam forensics: state fingerprints (camera, exposure, lights, ship matrix, actors) of V n vs SEAM n, and a diff montage of the 3 worst seams ---
+fps_ = {}
+for v in vids: fps_.update(v.get('fp') or {})
+forensic = {}
+for s in seams:
+    a, b = fps_.get('SEAM%d' % s['frame']), fps_.get('V%d' % s['frame'])
+    if not (a and b): continue
+    dif = {}
+    for k in a:
+        if a[k] != b[k]:
+            if isinstance(a[k], list) and a[k] and isinstance(a[k][0], list): dif[k] = [(x, y) for x, y in zip(a[k], b[k]) if x != y][:3]
+            elif isinstance(a[k], dict): dif[k] = {kk: (a[k][kk], b[k][kk]) for kk in a[k] if a[k][kk] != b[k][kk]}
+            else: dif[k] = (a[k], b[k])
+    if dif: forensic[s['frame']] = dif
+worst = sorted([s for s in seams if s['mean'] > 1 / 255], key=lambda s: -s['mean'])[:3]
+if worst:
+    from PIL import ImageChops
+    W_ = Image.new('RGB', (270 * 3, 480 * len(worst)))
+    for r_, s in enumerate(worst):
+        a, b = img('SEAM-%04d' % s['frame']), img('V-%04d' % s['frame']); d_ = ImageChops.difference(a, b).point(lambda x: min(255, x * 6))
+        for c_, im_ in enumerate((a, b, d_)): W_.paste(im_.resize((270, 480)), (c_ * 270, r_ * 480))
+    W_.save(os.path.join(A.out, 'anim-seams.png'))
 # --- video luma: constant exposure -> no step at a shard boundary (hard) and inside the V1 band (reported) ---
 vl = []
 for n in range(360):
@@ -105,7 +127,7 @@ for v in vids:
     walk = walk or v.get('walk'); vmeas.update(v.get('measure') or {})
 for n, m in sorted(vmeas.items(), key=lambda x: int(x[0])):
     if m and isinstance(m.get('height'), (int, float)) and m['height'] < .25 and int(n) >= 200: warn.append('video frame %s hero height %.0f%%' % (n, 100 * m['height']))
-rep = {'pass': not fails, 'fails': fails, 'warnings': warn, 'notes': notes, 'library': lib, 'jointGapMax': gmax, 'gapSweep': gaprep, 'seams': {'compared': len(seams), 'worstMean255': max([s['mean'] for s in seams] or [0]) * 255}, 'mp4': info, 'videoClips': vclips, 'walk': walk, 'luma': luma, 'sheet': {k: {kk: vv for kk, vv in v.items() if kk != 'cam'} for k, v in R.items()}, 'videoMeasure': vmeas, 'exposure': expo, 'errors': errs[:20], 'frames': {'sheet': 19 - len(miss_s), 'video': 360 - len(miss_v)}}
+rep = {'pass': not fails, 'fails': fails, 'warnings': warn, 'notes': notes, 'library': lib, 'jointGapMax': gmax, 'gapSweep': gaprep, 'seams': {'compared': len(seams), 'worstMean255': max([s['mean'] for s in seams] or [0]) * 255}, 'mp4': info, 'videoClips': vclips, 'walk': walk, 'luma': luma, 'sheet': {k: {kk: vv for kk, vv in v.items() if kk != 'cam'} for k, v in R.items()}, 'videoMeasure': vmeas, 'exposure': expo, 'seamForensics': forensic, 'errors': errs[:20], 'frames': {'sheet': 19 - len(miss_s), 'video': 360 - len(miss_v)}}
 json.dump(rep, open(os.path.join(A.out, 'anim.json'), 'w'), indent=1)
 print('frames rendered: sheet %d/19, video %d/360 | joint gap max %.2e | seams %d compared | mp4 %s' % (19 - len(miss_s), 360 - len(miss_v), gmax, len(seams), info))
 for w in warn: print('WARN', w)

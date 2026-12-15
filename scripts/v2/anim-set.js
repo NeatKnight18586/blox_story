@@ -81,6 +81,10 @@ const PAGE = async () => {
   A.video = (t, sign = 1) => { const r = rest.HERO, g = A.g, k = r.k, d = (g.travel(Math.min(t, g.tStop)) - g.D) * k * sign, pos = [r.pos[0] + A.dir[0] * d, r.pos[1], r.pos[2] + A.dir[1] * d];
     const u = Math.min(1, Math.max(0, (t - g.tStop) / .5)), s = u * u * (3 - 2 * u); let dy = r.yaw - A.walkYaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); const yaw = A.walkYaw + dy * s;
     return A.pose('HERO', A.vtrack, t, {pos, yaw}); };
+  A.fp = () => { const D = window.__episode.debug, sc = D.scene, cam = D.camera, r = x => Math.round(x * 1e3) / 1e3, e = o => { o.updateWorldMatrix(true, false); const m = o.matrixWorld.elements; return [r(m[12]), r(m[13]), r(m[14])]; }, lights = [];
+    sc.traverse(o => { if (o.isLight) lights.push([o.type, r(o.intensity ?? 0), ...e(o), o.castShadow ? 1 : 0, o.visible ? 1 : 0]); });
+    const hero = S.cast.actors.HERO.root, par = hero.parent; par.updateWorldMatrix(true, false);
+    return {cam: [...cam.position.toArray().map(r), r(cam.fov)], exposure: r(D.renderer.toneMappingExposure), stageExposure: r(S.stage.rig?.exposure ?? -1), ship: par.matrixWorld.elements.map(r), lights, actors: Object.fromEntries(['HERO', 'SISTER', 'KNOTMASTER', 'CREW01'].map(id => [id, e(S.cast.actors[id].root).concat(S.cast.actors[id].root.visible ? 1 : 0)])), view: JSON.stringify(S.viewOverride?.cam ?? null).length}; };
   window.__A = A; return rep;
 };
 try {
@@ -120,6 +124,7 @@ try {
       // the actors other than the hero rest on their marks at idle (pure in t); the hero is posed at t = n / 60
       for (const id of ['SISTER', 'KNOTMASTER', 'CREW01']) await p.evaluate(([id, t]) => window.__A.pose(id, [[0, 'rbx_idle']], t), [id, n / FPS]);
       const ps = await p.evaluate(t => window.__A.video(t), n / FPS); await render(); const img = await png(); writeFileSync(`${out}/${kind}-${String(n).padStart(4, '0')}.png`, img);
+      if (kind === 'SEAM' || n === v1 - 1) (res.video.fp ??= {})[kind + n] = await p.evaluate(() => window.__A.fp());
       if (kind === 'V') { res.video.frames.push([n, ps.gap, ps.clip]); res.video.clips[ps.clip] = (res.video.clips[ps.clip] ?? 0) + 1; if (n % 60 === 30 || n === v0) { const m = await p.evaluate(([sid, f, w, h]) => window.__episode.sea.stage.measureSet(sid, f, w, h), [SET.id, fr, W, H]); (res.video.measure ??= {})[n] = m?.each?.HERO ? {height: m.each.HERO.height, face: m.each.HERO.face, body: m.each.HERO.body, clear: m.clear} : null; } } }
     res.video.rendered = todo.length; res.video.range = [v0, v1];
   } catch (e) { errors.push('video: ' + String(e.message).slice(0, 400)); }

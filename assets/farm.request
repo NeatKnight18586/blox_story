@@ -1,2 +1,2 @@
 anim force
-# ANIM-1 round 2: exposure picked on a 1/6-stop grid (deterministic across shards), video exposure picked on its own rest frame; seams + luma steps gated. Frames/poses unchanged.
+# ANIM-1 round 3: seam forensics (state fingerprints + diff montage): round 2 pinned exposure identically in all shards but the same 11 seams still differ.

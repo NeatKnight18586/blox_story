@@ -1102,7 +1102,7 @@ jobs:
           exit $rc
       - name: Stage the results (artifact root = the repo root)
         if: always()
-        run: mkdir -p out && cp --parents review/sea-rope/anim-sheet.png review/sea-rope/anim.mp4 review/sea-rope/anim.json review/sea-rope/anim.txt review/sea-rope/.inputs-anim review/anim/fetch.json out/ 2>/dev/null || true; ls -R out | head -14
+        run: mkdir -p out && cp --parents review/sea-rope/anim-sheet.png review/sea-rope/anim-seams.png review/sea-rope/anim.mp4 review/sea-rope/anim.json review/sea-rope/anim.txt review/sea-rope/.inputs-anim review/anim/fetch.json out/ 2>/dev/null || true; ls -R out | head -14
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: anim-out, path: out, retention-days: 3}
