@@ -21,10 +21,9 @@ Current episode: stories/sea-rope ("The Sea Takes One Rope"): script.txt + voice
 ## Process
 Previs before animatic, sequence by sequence, owner approves each: HOOK (F1–F4) → MIDDLE → CLIMAX + PAYOFF → FINAL render. One phase per session; save as you go; the farm (20 shards, keywords on LINE 1 of assets/farm.request) always commits review images; the session opens its own sheets before reporting (LESSONS 1).
 
-## Where we are (2026-12-15, CAST 4 session)
-- Episode: stories/last-floor, branch claude/noobified-last-floor. HOOK APPROVED (R1a, R2b, R3b); hook match 0 again (run 49515679162).
-- Owner picks = look a of every role; b / c are retired in cast/lastfloor.json (data only, not rendered).
-- Fixed + verified by eye: the texture race (no bald tiles); NEW 13 moss tunic (wardrobe `mosstop` #879360, dE 12.5 vs Crest's sage); MOM ash-grey hair 16358815092 (light silver, reads as the hero's family).
-- New: fixture `itemColour` (an item's own pixels) + `body34` (3/4 full body); farm word `lfcast4`; scripts/v2/lf-cast4-join.py -> review/last-floor/cast-sheet-4.png; notes in cast4-review.md.
-- NOT LOCKED: Dad a's pinned "straw hat" 84675967666946 is really a cat-in-watermelon hat that hides his face (face + visible FAIL).
-- NEXT STEP: render a strip of 2–4 red-free straw / farmer hat candidates for Dad (by id, face CU each), Mark picks one, then one `lfcast4` re-run and LOCK.
+## Where we are (2026-12-15, CAST 5 session)
+- Episode: stories/last-floor, branch claude/noobified-last-floor. HOOK APPROVED; hook match 0 again (run 49522488801).
+- LOCKED by Mark: Crest a, Gold kid a, New 13 a (moss), hook, wardrobe, scarf. NOT locked: Dad a hat, Mom a hair.
+- CAST 5 sheet review/last-floor/cast-sheet-5.png (notes cast5-review.md): Dad hats #1-#5, Mom hair #1-#4 (#1 = current). Nothing pinned (LESSONS 19).
+- Recommend Dad hat #5 (cream wide-brim straw hat, 15463896993 etc. in cast5-candidates.json) and Mom hair #3 (ash-brown to cream bob).
+- NEXT STEP: Mark picks by number; then pin the two ids (cast/lastfloor.json, lastfloorCast3, LICENSES), one lfcast4 re-run, write CAST.md + LIBRARY line.
