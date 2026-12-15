@@ -1,0 +1,493 @@
+{
+ "_meta": {
+  "rows": [
+   1
+  ],
+  "only": [],
+  "local": false,
+  "w": 540,
+  "h": 960
+ },
+ "_build": {
+  "errors": [],
+  "items": {},
+  "materials": {
+   "stone": "white_sandstone_blocks_02",
+   "marble": "marble_01",
+   "earth": "dry_ground_01",
+   "ground": "G2 grass_ground",
+   "wood": "wood_table_worn"
+  },
+  "agora": {
+   "tris": 4424
+  },
+  "temple": {
+   "id": 2858677739,
+   "size": [
+    40.7,
+    14,
+    30.9
+   ]
+  },
+  "store": {
+   "used": [
+    {
+     "id": 11889362267,
+     "role": "chariot G122",
+     "size": [
+      4.55,
+      4.1,
+      9.52
+     ]
+    },
+    {
+     "id": 633342608,
+     "role": "house G19",
+     "size": [
+      16.41,
+      7.5,
+      16.7
+     ]
+    },
+    {
+     "id": 73534949077766,
+     "role": "amphora G61",
+     "size": [
+      1.74,
+      2.3,
+      1.22
+     ]
+    },
+    {
+     "id": 73534949077766,
+     "role": "amphora G61",
+     "size": [
+      1.74,
+      2.3,
+      1.22
+     ]
+    },
+    {
+     "id": 73534949077766,
+     "role": "amphora G61",
+     "size": [
+      1.74,
+      2.3,
+      1.22
+     ]
+    },
+    {
+     "id": 99168734403554,
+     "role": "hand mirror G174",
+     "size": [
+      0.65,
+      0.15,
+      1.5
+     ]
+    }
+   ],
+   "missing": []
+  },
+  "cypress": {
+   "id": "procedural column card (slim, pointed)",
+   "n": 14
+  },
+  "house": {
+   "tris": 3075
+  },
+  "cypressTheatre": 103,
+  "medusa": {
+   "size": [
+    8.38,
+    12.5,
+    4.39
+   ]
+  },
+  "crowd": {
+   "n": 300,
+   "variants": 10,
+   "kids": 4,
+   "youngShare": 0.62,
+   "bushy": 0,
+   "tris": 1682508
+  },
+  "pet": {
+   "size": [
+    1.95,
+    1.96,
+    2.3
+   ],
+   "head": [
+    -0.01,
+    1.62,
+    0.33
+   ],
+   "headSize": [
+    0.68,
+    0.69,
+    0.88
+   ],
+   "fwdYaw": -0.022,
+   "r": 0.136,
+   "parts": 52
+  },
+  "previs": {
+   "statues": [
+    {
+     "i": 1,
+     "beanie": false
+    },
+    {
+     "i": 2,
+     "beanie": false
+    },
+    {
+     "i": 3,
+     "beanie": false
+    },
+    {
+     "i": 4,
+     "beanie": false
+    },
+    {
+     "i": 5,
+     "beanie": false
+    },
+    {
+     "i": 6,
+     "beanie": true
+    },
+    {
+     "i": 7,
+     "beanie": false
+    },
+    {
+     "i": 8,
+     "beanie": false
+    },
+    {
+     "i": 9,
+     "beanie": false
+    },
+    {
+     "i": 10,
+     "beanie": false
+    }
+   ],
+   "axe": {
+    "hidden": 38,
+    "of": 232
+   }
+  },
+  "axe": {
+   "hidden": 38,
+   "of": 232
+  },
+  "tris": 3451781
+ },
+ "_info": {
+  "env": {
+   "key": "H1",
+   "id": "lonely_road_afternoon_puresky",
+   "name": "Lonely Road Afternoon (Pure Sky)",
+   "file": "lonely_road_afternoon_puresky_1k.hdr",
+   "w": 1024,
+   "h": 512,
+   "sunU": 0.6,
+   "sunEl": 32,
+   "exposure": 1.12,
+   "hdriSunEl": 9,
+   "sunColor": "#ffd9b4"
+  },
+  "sun": {
+   "phiDeg": 54,
+   "el": 32,
+   "color": "#ffd9b4",
+   "psiDeg": 119
+  },
+  "exposure": 1.12,
+  "errors": [],
+  "pack": {
+   "loaded": 18,
+   "missing": 0,
+   "error": null
+  }
+ },
+ "_buildSec": 57,
+ "1a": {
+  "file": "R01a.png",
+  "pass": false,
+  "fails": [
+   "visibility: covered 0.6314, unoccluded {\"medusa\":1.001,\"kidpair\":1}, clearance null, need [\"crowd\"]"
+  ],
+  "gate": {
+   "pass": false,
+   "rule": {
+    "min": 0.08,
+    "union": [
+     "medusa",
+     "kidpair"
+    ],
+    "unocc": [
+     "medusa",
+     "kidpair"
+    ],
+    "hide": [],
+    "need": [
+     "crowd"
+    ]
+   },
+   "covered": 0.6314,
+   "unoccluded": {
+    "medusa": 1.001,
+    "kidpair": 1
+   },
+   "clearance": null,
+   "pixels": {
+    "kidpair": 3448,
+    "medusa": 44421,
+    "bed": 29,
+    "stageset": 72930,
+    "zeus": 7643
+   }
+  },
+  "sol": {
+   "ok": true,
+   "slide": 0,
+   "tried": 1,
+   "why": null
+  },
+  "cam": {
+   "pos": [
+    3.29,
+    22.99,
+    21.08
+   ],
+   "target": [
+    -0.75,
+    8.93,
+    -17.33
+   ],
+   "fov": 23.306901123824588,
+   "sunAngle": 109
+  },
+  "lt": 1.5,
+  "size": "W",
+  "shot": "DRONE_WIDE",
+  "beat": "story",
+  "heights": {
+   "medusa": 0.874,
+   "heroKid": 0.312
+  },
+  "faces": [
+   {
+    "id": "medusa",
+    "face": 1,
+    "facing": 0.55
+   },
+   {
+    "id": "heroKid",
+    "face": 1,
+    "facing": 0.17
+   }
+  ],
+  "sunAngle": 109,
+  "subjects": [
+   "MEDUSA",
+   "HERO-KID"
+  ],
+  "sec": 6
+ },
+ "1b": {
+  "file": "R01b.png",
+  "pass": false,
+  "fails": [
+   "visibility: covered 0.4677, unoccluded {\"medusa\":1,\"kidpair\":0.729}, clearance null, need [\"crowd\"]"
+  ],
+  "gate": {
+   "pass": false,
+   "rule": {
+    "min": 0.08,
+    "union": [
+     "medusa",
+     "kidpair"
+    ],
+    "unocc": [
+     "medusa",
+     "kidpair"
+    ],
+    "hide": [],
+    "need": [
+     "crowd"
+    ]
+   },
+   "covered": 0.4677,
+   "unoccluded": {
+    "medusa": 1,
+    "kidpair": 0.729
+   },
+   "clearance": null,
+   "pixels": {
+    "kidpair": 2589,
+    "medusa": 37521,
+    "house": 173,
+    "bed": 23,
+    "stageset": 41132,
+    "other": 33363,
+    "zeus": 5160,
+    "jar": 8018
+   }
+  },
+  "sol": {
+   "ok": true,
+   "slide": 0,
+   "tried": 1,
+   "why": null
+  },
+  "cam": {
+   "pos": [
+    -29.39,
+    13.49,
+    -8.56
+   ],
+   "target": [
+    -0.48,
+    8.67,
+    -17.95
+   ],
+   "fov": 35.89123237762769,
+   "sunAngle": 173
+  },
+  "lt": 1.5,
+  "size": "W",
+  "shot": "DRONE_WIDE",
+  "beat": "story",
+  "heights": {
+   "medusa": 0.741,
+   "heroKid": 0.212
+  },
+  "faces": [
+   {
+    "id": "medusa",
+    "face": 1,
+    "facing": -0.7
+   },
+   {
+    "id": "heroKid",
+    "face": 0,
+    "facing": 1
+   }
+  ],
+  "sunAngle": 173,
+  "subjects": [
+   "MEDUSA",
+   "HERO-KID"
+  ],
+  "sec": 3
+ },
+ "1c": {
+  "file": "R01c.png",
+  "pass": false,
+  "fails": [
+   "visibility: covered 0.7583, unoccluded {\"medusa\":0.998,\"kidpair\":1,\"zeus\":0.827}, clearance null, need [\"crowd\"]"
+  ],
+  "gate": {
+   "pass": false,
+   "rule": {
+    "min": 0.08,
+    "union": [
+     "medusa",
+     "kidpair",
+     "zeus",
+     "crowd"
+    ],
+    "unocc": [
+     "medusa",
+     "kidpair",
+     "zeus"
+    ],
+    "hide": [],
+    "need": [
+     "crowd"
+    ]
+   },
+   "covered": 0.7583,
+   "unoccluded": {
+    "medusa": 0.998,
+    "kidpair": 1,
+    "zeus": 0.827
+   },
+   "clearance": null,
+   "pixels": {
+    "kidpair": 161,
+    "crowd": 35485,
+    "medusa": 2065,
+    "sundial": 515,
+    "agora": 22,
+    "house": 576,
+    "bed": 24,
+    "stageset": 23581,
+    "other": 63629,
+    "zeus": 611,
+    "jar": 269,
+    "statuesR": 134,
+    "statuesL": 270,
+    "beanie": 142
+   }
+  },
+  "sol": {
+   "ok": true,
+   "slide": 0,
+   "tried": 1,
+   "why": null
+  },
+  "cam": {
+   "pos": [
+    0,
+    36.6,
+    55.67
+   ],
+   "target": [
+    0,
+    4.82,
+    0.62
+   ],
+   "fov": 51.853842769755296,
+   "sunAngle": 115
+  },
+  "lt": 1.5,
+  "size": "W",
+  "shot": "DRONE_WIDE",
+  "beat": "story",
+  "heights": {
+   "medusa": 0.198,
+   "heroKid": 0.067,
+   "zeus": 0.092
+  },
+  "faces": [
+   {
+    "id": "medusa",
+    "face": 1,
+    "facing": 0.48
+   },
+   {
+    "id": "heroKid",
+    "face": 1,
+    "facing": 0.22
+   },
+   {
+    "id": "zeus",
+    "face": 1,
+    "facing": 0.93
+   }
+  ],
+  "sunAngle": 115,
+  "subjects": [
+   "MEDUSA",
+   "HERO-KID",
+   "ZEUS",
+   "CROWD-FRONT"
+  ],
+  "sec": 3
+ }
+}
