@@ -567,7 +567,7 @@ jobs:
           git add review/last-floor assets/LICENSES.md
           git diff --cached --quiet || { git commit -m "HOOK PREVIS: farm sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}; }
       - name: Realism spike (farm numbers + sheet)
-        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox') && !contains(steps.req.outputs.line, 'rig1') && !contains(steps.req.outputs.line, 'rig2') && !contains(steps.req.outputs.line, 'rig3') && !contains(steps.req.outputs.line, 'hookworld') && !contains(steps.req.outputs.line, 'lfhookprevis') && !contains(steps.req.outputs.line, 'lfcast')) || inputs.measure
+        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox') && !contains(steps.req.outputs.line, 'rig1') && !contains(steps.req.outputs.line, 'rig2') && !contains(steps.req.outputs.line, 'rig3') && !contains(steps.req.outputs.line, 'hookworld') && !contains(steps.req.outputs.line, 'lfhookprevis') && !contains(steps.req.outputs.line, 'lfcast') && !contains(steps.req.outputs.line, 'lfsets')) || inputs.measure
         run: |
           npm ci
           npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
@@ -578,7 +578,7 @@ jobs:
           python3 scripts/v2/realism-ab.py
           cat review/realism/realism.json | head -c 4000
       - name: Blender headless bake probe
-        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox') && !contains(steps.req.outputs.line, 'rig1') && !contains(steps.req.outputs.line, 'rig2') && !contains(steps.req.outputs.line, 'rig3') && !contains(steps.req.outputs.line, 'hookworld') && !contains(steps.req.outputs.line, 'lfhookprevis') && !contains(steps.req.outputs.line, 'lfcast')) || inputs.blender
+        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox') && !contains(steps.req.outputs.line, 'rig1') && !contains(steps.req.outputs.line, 'rig2') && !contains(steps.req.outputs.line, 'rig3') && !contains(steps.req.outputs.line, 'hookworld') && !contains(steps.req.outputs.line, 'lfhookprevis') && !contains(steps.req.outputs.line, 'lfcast') && !contains(steps.req.outputs.line, 'lfsets')) || inputs.blender
         run: |
           t0=$(date +%s); sudo apt-get update -qq && sudo apt-get install -y -qq blender >/dev/null; t1=$(date +%s)
           blender --version | head -1
@@ -595,7 +595,7 @@ jobs:
         if: always()
         with: {name: realism, path: 'review/realism/', retention-days: 14}
       - name: Commit review material (never the assets)
-        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox') && !contains(steps.req.outputs.line, 'rig1') && !contains(steps.req.outputs.line, 'rig2') && !contains(steps.req.outputs.line, 'rig3') && !contains(steps.req.outputs.line, 'hookworld') && !contains(steps.req.outputs.line, 'lfhookprevis') && !contains(steps.req.outputs.line, 'lfcast')) || inputs.measure || inputs.blender
+        if: (github.event_name == 'push' && !contains(steps.req.outputs.line, 'city1b') && !contains(steps.req.outputs.line, 'city1c') && !contains(steps.req.outputs.line, 'looksig') && !contains(steps.req.outputs.line, 'city1d') && !contains(steps.req.outputs.line, 'city1e') && !contains(steps.req.outputs.line, 'city1f') && !contains(steps.req.outputs.line, 'fearbell1g') && !contains(steps.req.outputs.line, 'look3') && !contains(steps.req.outputs.line, 'golden') && !contains(steps.req.outputs.line, 'herohair') && !contains(steps.req.outputs.line, 'herobody') && !contains(steps.req.outputs.line, 'roblox') && !contains(steps.req.outputs.line, 'rig1') && !contains(steps.req.outputs.line, 'rig2') && !contains(steps.req.outputs.line, 'rig3') && !contains(steps.req.outputs.line, 'hookworld') && !contains(steps.req.outputs.line, 'lfhookprevis') && !contains(steps.req.outputs.line, 'lfcast') && !contains(steps.req.outputs.line, 'lfsets')) || inputs.measure || inputs.blender
         run: |
           git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
           git add review/realism assets/LICENSES.md
@@ -1075,3 +1075,114 @@ jobs:
           git add review/last-floor cast/lastfloor.json assets/LICENSES.md 2>/dev/null || git add review/last-floor
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
           git diff --cached --quiet || { git commit -m "$MSG look-dev: farm sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 10)); done; }
+  # W-SETS (THE LAST FLOOR, owner-approved new kit; stories/last-floor/PROMPT-SETS.md; request keyword `lfsets`): walkable tier decks + four tier sets.
+  #   lfsetsprep   Face Pack + hero parts + the pinned cast items (lastfloorCast3) + the Roots town, then the Creator Store DISCOVERY per tier (roblox-fetch
+  #                --towns-discover --section setsMist|setsRain|setsWhite|setsGold, digested UNTOUCHED) + the numbers-only shortlist (lf-sets-pick.py, <= 3 per
+  #                tier; NOTHING is pinned, LESSONS 19); saves the Roblox cache under THIS run's own key
+  #   lfsets       6 shards: mist / rain / white / gold (drone wide per candidate + the group view) / tilt (Gold deck at lean 0 / 8 / bend) / hook (R1a + R2b + R3b)
+  #   lfsetscollect  hook regression (match 0 vs HOOK PREVIS 4) + review/last-floor/sets-sheet.png (<= 1600 px) + sets.json / sets.txt + tiles + LICENSES rows; ALWAYS commits
+  lfsetsreq:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs: {line: '${{ steps.r.outputs.line }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        run: echo "line=$(head -n1 assets/realism.request 2>/dev/null | tr -d '\r')" >> "$GITHUB_OUTPUT"
+  lfsetsprep:
+    needs: lfsetsreq
+    if: contains(needs.lfsetsreq.outputs.line, 'lfsets')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - uses: actions/cache/restore@v4
+        with: {path: assets/roblox, key: 'roblox-${{ hashFiles(''data/roblox.json'', ''scripts/v2/roblox-fetch.js'', ''scripts/v2/roblox-tse-models.py'') }}', restore-keys: roblox-}
+      - name: Fetch (Face Pack, hero, cast pins, Roots town) + tier set discovery + the shortlist (numbers only)
+        env: {ROBLOX_API_KEY: '${{ secrets.ROBLOX_API_KEY }}'}
+        run: |
+          mkdir -p renders/lfsetsprep; npm ci
+          TSE="$RUNNER_TEMP/tse"; SHA=$(python3 -c "import json; print(json.load(open('data/roblox.json'))['tse']['commit'])")
+          git init -q "$TSE" && git -C "$TSE" fetch -q --depth 1 https://github.com/CocajolaOffical/town-story-engine "$SHA" && git -C "$TSE" checkout -q FETCH_HEAD
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --verify --facepack --report renders/lfsetsprep/roblox.json | tail -3
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --cast --report renders/lfsetsprep/hero.json | tail -3
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --pinned lastfloorCast3 --store --report renders/lfsetsprep/pinned.json 2>&1 | tail -20 | tee renders/lfsetsprep/pinned.txt
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --towns --report renders/lfsetsprep/towns.json | tail -8
+          for S in setsMist setsRain setsWhite setsGold; do node scripts/v2/roblox-fetch.js --tse "$TSE" --towns-discover --section $S --report renders/lfsetsprep/discover-$S.json 2>&1 | tail -40 | tee renders/lfsetsprep/discover-$S.txt; cp assets/roblox/$S.json renders/lfsetsprep/$S.json 2>/dev/null || true; done
+          node scripts/v2/noscripts.js --out renders/lfsetsprep/noscripts.json | tee renders/lfsetsprep/noscripts.txt || true
+          python3 scripts/v2/lf-sets-pick.py --cache assets/roblox --out renders/lfsetsprep/sets-candidates.json | tee renders/lfsetsprep/pick.txt
+          du -sh assets/roblox
+      - name: Save the cache under this run's own key (every shard restores exactly this one)
+        uses: actions/cache/save@v4
+        with: {path: assets/roblox, key: 'roblox-lfsets-${{ github.run_id }}-${{ github.run_attempt }}'}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: lfsetsprep-out, path: renders/lfsetsprep, retention-days: 3}
+  lfsets:
+    needs: [lfsetsreq, lfsetsprep]
+    if: always() && !cancelled() && contains(needs.lfsetsreq.outputs.line, 'lfsets')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: mist, args: '--tiers mist'}
+          - {name: rain, args: '--tiers rain'}
+          - {name: white, args: '--tiers white'}
+          - {name: gold, args: '--tiers gold'}
+          - {name: tilt, args: '--tilt'}
+          - {name: hook, args: ''}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - uses: actions/cache/restore@v4
+        with: {path: renders/cache/assets, key: 'cc0-${{ hashFiles(''assets/realism.json'') }}'}
+      - name: Restore EXACTLY the prep cache (hard fail on a miss)
+        uses: actions/cache/restore@v4
+        with: {path: assets/roblox, key: 'roblox-lfsets-${{ github.run_id }}-${{ github.run_attempt }}', fail-on-cache-miss: true}
+      - uses: actions/download-artifact@v4
+        with: {name: lfsetsprep-out, path: art-p}
+      - name: Render the shard
+        run: |
+          python3 scripts/v2/fetch-assets.py
+          npm ci; npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
+          mkdir -p renders/lfsets
+          if [ "${{ matrix.name }}" = hook ]; then node scripts/v2/lf-hook-previs.js --out renders/lfsets --json renders/lfsets/raw-hook.json --only R1a,R2b,R3b 2>&1 | tee renders/lfsets/log-hook.txt
+          else node scripts/v2/lf-sets.js --cands art-p/sets-candidates.json ${{ matrix.args }} --out renders/lfsets --json renders/lfsets/raw-${{ matrix.name }}.json 2>&1 | tee renders/lfsets/log-${{ matrix.name }}.txt; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'lfsets-${{ matrix.name }}', path: 'renders/lfsets/', retention-days: 3}
+  lfsetscollect:
+    needs: [lfsetsreq, lfsetsprep, lfsets]
+    if: always() && !cancelled() && contains(needs.lfsetsreq.outputs.line, 'lfsets')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: art-c, pattern: 'lfsets-*', merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        with: {name: lfsetsprep-out, path: art-p}
+      - name: Join (hook regression match 0; the sets sheet <= 1600 px; gates; LICENSES candidate rows)
+        run: |
+          pip install --break-system-packages pillow numpy opencv-python-headless >/dev/null 2>&1 || pip install pillow numpy opencv-python-headless
+          mkdir -p review/last-floor/sets-tiles renders/lfhookreg; ls art-c | head -60
+          cat art-p/*.txt > review/last-floor/sets-prep-log.txt 2>/dev/null || true; cat art-c/log-*.txt > review/last-floor/sets-render-log.txt 2>/dev/null || true
+          cp art-p/sets-candidates.json review/last-floor/sets-candidates.json 2>/dev/null || true
+          python3 scripts/v2/lf-hook-previs-join.py --dir art-c --raw art-c/raw-hook.json --log art-c/log-hook.txt --out renders/lfhookreg --name sets --run ${{ github.run_id }} --only R1a,R2b,R3b --matches R1a=review/last-floor/hookprevis4-tiles/R1a.png,R2b=review/last-floor/hookprevis4-tiles/R2b.png,R3b=review/last-floor/hookprevis4-tiles/R3b.png --matchMax 0 | tail -20 | tee review/last-floor/sets-hook-regression.txt || true
+          cp renders/lfhookreg/hook-previs-sets.json review/last-floor/sets-hook-regression.json 2>/dev/null || true
+          SETS_LICENSES=assets/LICENSES.md python3 scripts/v2/lf-sets-join.py --dir art-c --raws art-c/raw-mist.json,art-c/raw-rain.json,art-c/raw-white.json,art-c/raw-gold.json,art-c/raw-tilt.json --cands art-p/sets-candidates.json --hook renders/lfhookreg/hook-previs-sets.json --out review/last-floor --run ${{ github.run_id }} || true
+      - name: W-SETS commit (always) - sheet, json, txt, tiles, logs, LICENSES rows, even on failure
+        if: always()
+        run: |
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
+          mkdir -p review/last-floor/sets-tiles; cp art-c/*_W*.png art-c/*_G.png art-c/TILT_*.png review/last-floor/sets-tiles/ 2>/dev/null || true
+          for k in R1a R2b R3b; do cp art-c/$k.png review/last-floor/sets-tiles/hook-$k.png 2>/dev/null || true; done
+          git add review/last-floor assets/LICENSES.md
+          if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
+          git diff --cached --quiet || { git commit -m "W-SETS look-dev: farm sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 10)); done; }
