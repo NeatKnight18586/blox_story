@@ -1,10 +1,10 @@
 {
- "_doc": "THE LAST FLOOR cast look-dev (CAST session, owner picks one look per role): 5 roles x 3 looks from FREE avatar items (catalog + Creator Store models), built by engine/cast5.js buildCastActor STRICT (a missing asset = AssetMissing naming its id). Written by scripts/v2/lf-cast-pick.py on the farm; ids + names only (D6). Hero = cast/hero-beanie.json (unchanged).",
- "run": "49419175218",
+ "_doc": "THE LAST FLOOR cast look-dev, CAST 3 (owner decisions 2026-12-15): 5 roles x 3 looks. Clothes = OUR wardrobe kit (parts/wardrobe.js: classic R6 shirt / pants templates drawn in-repo, entry.wardrobe = {top: {g, c}, bottom: {g, c}}, palette colours, no text / prints); hair + hats = Creator Store / catalog items PINNED by id (data/roblox.json lastfloorCast3, fetched by roblox-fetch.js --pinned on the farm; cache only, D6); Face Pack faces; tier scarves (parts/scarf.js). Built by engine/cast5.js buildCastActor STRICT (a missing asset = AssetMissing naming its id) + the visibility gate (every hair / hat / scarf must draw pixels). Hand-written (CAST 3), not by the picker; `measured` = parts/wardrobe.js measureOutfit. Hero = cast/hero-beanie.json (unchanged).",
+ "run": "",
  "hero": "cast/hero-beanie.json",
  "roles": {
   "CREST": {
-   "about": "the top-floor kid, 13, proud and rich: gold scarf, sharp neat look, unique hair / hat silhouette, no strong red",
+   "about": "the top-floor kid, 13, proud and rich: GOLD scarf, smart waistcoat + collar, top hat + long blond hair (owner: kept from CAST 2 look c), no strong red",
    "rows": [
     23,
     25,
@@ -20,88 +20,32 @@
       "hair": null,
       "faceStyle": "v6",
       "build": "adult_m",
-      "scale": 1.0,
+      "scale": 1,
       "skin": "#F0CDB4",
       "face": "smug"
      },
-     "shirt": 1812914040,
-     "pants": 3759251226,
+     "wardrobe": {
+      "top": {
+       "g": "waistcoat",
+       "c": {
+        "main": "#93AE8C",
+        "shirt": "#E6DECB"
+       }
+      },
+      "bottom": {
+       "g": "trousers",
+       "c": {
+        "main": "#5E5F66",
+        "shoe": "#3E3128"
+       }
+      }
+     },
      "hair": {
-      "id": 123908300078893,
-      "name": "Accessory (Meshes/longsideparthair)"
-     },
-     "hat": null,
-     "extras": [],
-     "scarf": "GOLD",
-     "hatFit": {
-      "solve": true,
-      "faces": [
-       "smug"
-      ]
-     },
-     "measured": {
-      "top": "#7d7d7d",
-      "pants": "#dbd8d8",
-      "hair": "#665256",
-      "scarf": "GOLD",
-      "topVsHeroDE": 30.5
-     },
-     "notes": []
-    },
-    "b": {
-     "preset": {
-      "tier": "hero",
-      "body": "v5",
-      "hair": null,
-      "faceStyle": "v6",
-      "build": "adult_m",
-      "scale": 1.0,
-      "skin": "#EBC4A8",
-      "face": "smug"
-     },
-     "shirt": 9451261870,
-     "pants": 218739358,
-     "hair": {
-      "id": 7193386173,
-      "name": "Hair-Male-004-Blonde"
-     },
-     "hat": null,
-     "extras": [],
-     "scarf": "GOLD",
-     "hatFit": {
-      "solve": true,
-      "faces": [
-       "smug"
-      ]
-     },
-     "measured": {
-      "top": "#26a8b7",
-      "pants": "#8f8f8f",
-      "hair": "#a5875b",
-      "scarf": "GOLD",
-      "topVsHeroDE": 33.0
-     },
-     "notes": []
-    },
-    "c": {
-     "preset": {
-      "tier": "hero",
-      "body": "v5",
-      "hair": null,
-      "faceStyle": "v6",
-      "build": "adult_m",
-      "scale": 1.0,
-      "skin": "#D9A98B",
-      "face": "smug"
-     },
-     "shirt": 150284648,
-     "pants": 6945222179,
-     "hair": {
-      "id": 376526888,
+      "id": "376526888",
       "name": "LongStraightHair"
      },
      "hat": {
-      "id": 116538314513981,
+      "id": "116538314513981",
       "name": "Accessory (Snowman Top Hat)"
      },
      "extras": [],
@@ -113,18 +57,116 @@
       ]
      },
      "measured": {
-      "top": "#aca061",
-      "pants": "#f7eac8",
-      "hair": "#c2a042",
-      "scarf": "GOLD",
-      "topVsHeroDE": 22.7
+      "top": "#97AF8E",
+      "pants": "#5D5E64",
+      "topVsHeroDE": 21.6,
+      "scarf": "GOLD"
+     }
+    },
+    "b": {
+     "preset": {
+      "tier": "hero",
+      "body": "v5",
+      "hair": null,
+      "faceStyle": "v6",
+      "build": "adult_m",
+      "scale": 1,
+      "skin": "#F0CDB4",
+      "face": "smug"
      },
-     "notes": []
+     "wardrobe": {
+      "top": {
+       "g": "waistcoat",
+       "c": {
+        "main": "#7F93B0",
+        "shirt": "#E6DECB"
+       }
+      },
+      "bottom": {
+       "g": "trousers",
+       "c": {
+        "main": "#8C8172",
+        "shoe": "#3E3128"
+       }
+      }
+     },
+     "hair": {
+      "id": "376526888",
+      "name": "LongStraightHair"
+     },
+     "hat": {
+      "id": "116538314513981",
+      "name": "Accessory (Snowman Top Hat)"
+     },
+     "extras": [],
+     "scarf": "GOLD",
+     "hatFit": {
+      "solve": true,
+      "faces": [
+       "smug"
+      ]
+     },
+     "measured": {
+      "top": "#8596AF",
+      "pants": "#8A7F70",
+      "topVsHeroDE": 28.8,
+      "scarf": "GOLD"
+     }
+    },
+    "c": {
+     "preset": {
+      "tier": "hero",
+      "body": "v5",
+      "hair": null,
+      "faceStyle": "v6",
+      "build": "adult_m",
+      "scale": 1,
+      "skin": "#F0CDB4",
+      "face": "smug"
+     },
+     "wardrobe": {
+      "top": {
+       "g": "waistcoat",
+       "c": {
+        "main": "#A9AAAD",
+        "shirt": "#E6DECB"
+       }
+      },
+      "bottom": {
+       "g": "trousers",
+       "c": {
+        "main": "#5E5F66",
+        "shoe": "#3E3128"
+       }
+      }
+     },
+     "hair": {
+      "id": "376526888",
+      "name": "LongStraightHair"
+     },
+     "hat": {
+      "id": "116538314513981",
+      "name": "Accessory (Snowman Top Hat)"
+     },
+     "extras": [],
+     "scarf": "GOLD",
+     "hatFit": {
+      "solve": true,
+      "faces": [
+       "smug"
+      ]
+     },
+     "measured": {
+      "top": "#ABABAC",
+      "pants": "#5D5E64",
+      "topVsHeroDE": 16.8,
+      "scarf": "GOLD"
+     }
     }
    }
   },
   "MOM": {
-   "about": "warm, practical, root-town clothes (muted), recognisably the hero's mom (matching hair tone)",
+   "about": "warm, practical root-town clothes (muted sea-glass / teal family), dark-brown hair like the hero's family",
    "rows": [
     13
    ],
@@ -140,11 +182,25 @@
       "skin": "#E3B9A2",
       "face": "happy"
      },
-     "shirt": null,
-     "pants": 68092203,
+     "wardrobe": {
+      "top": {
+       "g": "cardigan",
+       "c": {
+        "main": "#86ABA6",
+        "under": "#D3C3A3"
+       }
+      },
+      "bottom": {
+       "g": "skirt",
+       "c": {
+        "main": "#7B6250",
+        "legs": "#8C8172"
+       }
+      }
+     },
      "hair": {
-      "id": 3814476174,
-      "name": "ColorfulBraids"
+      "id": "120318231228497",
+      "name": "Accessory (Black Straight Long Hair)"
      },
      "hat": null,
      "extras": [],
@@ -155,17 +211,12 @@
        "happy"
       ]
      },
-     "missing": "no free item passes the rules for: shirt",
      "measured": {
-      "top": null,
-      "pants": "#5e5e5e",
-      "hair": "#3c3228",
-      "scarf": null,
-      "topVsHeroDE": null
-     },
-     "notes": [
-      "no free classic shirt passes the palette rules"
-     ]
+      "top": "#84A59F",
+      "pants": "#79604E",
+      "topVsHeroDE": 24.6,
+      "scarf": null
+     }
     },
     "b": {
      "preset": {
@@ -178,45 +229,21 @@
       "skin": "#E3B9A2",
       "face": "happy"
      },
-     "shirt": null,
-     "pants": 5173806533,
-     "hair": {
-      "id": 120318231228497,
-      "name": "Accessory (Black Straight Long Hair)"
+     "wardrobe": {
+      "top": {
+       "g": "dress",
+       "c": {
+        "main": "#6E9692"
+       }
+      },
+      "bottom": {
+       "g": "skirt",
+       "c": {
+        "main": "#6E9692",
+        "legs": "#8C8172"
+       }
+      }
      },
-     "hat": null,
-     "extras": [],
-     "hatFit": {
-      "solve": true,
-      "faces": [
-       "happy"
-      ]
-     },
-     "missing": "no free item passes the rules for: shirt",
-     "measured": {
-      "top": null,
-      "pants": "#59616d",
-      "hair": "#4a3630",
-      "scarf": null,
-      "topVsHeroDE": null
-     },
-     "notes": [
-      "no free classic shirt passes the palette rules"
-     ]
-    },
-    "c": {
-     "preset": {
-      "tier": "hero",
-      "body": "v5",
-      "hair": null,
-      "faceStyle": "v6",
-      "build": "adult_m",
-      "scale": 1.12,
-      "skin": "#E3B9A2",
-      "face": "happy"
-     },
-     "shirt": null,
-     "pants": 220200984,
      "hair": {
       "id": "s8188608019_1",
       "name": "BrownLongPartedHair"
@@ -229,22 +256,64 @@
        "happy"
       ]
      },
-     "missing": "no free item passes the rules for: shirt",
      "measured": {
-      "top": null,
-      "pants": "#706655",
-      "hair": "#25160e",
-      "scarf": null,
-      "topVsHeroDE": null
+      "top": "#6A918D",
+      "pants": "#6C938F",
+      "topVsHeroDE": 30.7,
+      "scarf": null
+     }
+    },
+    "c": {
+     "preset": {
+      "tier": "hero",
+      "body": "v5",
+      "hair": null,
+      "faceStyle": "v6",
+      "build": "adult_m",
+      "scale": 1.12,
+      "skin": "#E3B9A2",
+      "face": "happy"
      },
-     "notes": [
-      "no free classic shirt passes the palette rules"
-     ]
+     "wardrobe": {
+      "top": {
+       "g": "apron",
+       "c": {
+        "main": "#86ABA6",
+        "apron": "#6E9692"
+       }
+      },
+      "bottom": {
+       "g": "skirt",
+       "c": {
+        "main": "#7B6250",
+        "legs": "#8C8172",
+        "apron": "#6E9692"
+       }
+      }
+     },
+     "hair": {
+      "id": "75431530846477",
+      "name": "Accessory (Black Messy Bun Hair)"
+     },
+     "hat": null,
+     "extras": [],
+     "hatFit": {
+      "solve": true,
+      "faces": [
+       "happy"
+      ]
+     },
+     "measured": {
+      "top": "#799E9A",
+      "pants": "#6D9491",
+      "topVsHeroDE": 27,
+      "scarf": null
+     }
     }
    }
   },
   "DAD": {
-   "about": "the turnip seller: apron or work clothes, a cap or bald, friendly",
+   "about": "the turnip seller: overalls or an apron over work clothes, a straw hat / farmer hat or bald, friendly (muted olive / khaki / brown family)",
    "rows": [
     28
    ],
@@ -260,15 +329,28 @@
       "skin": "#D9A98B",
       "face": "happy"
      },
-     "shirt": null,
-     "pants": 382537569,
+     "wardrobe": {
+      "top": {
+       "g": "overalls",
+       "c": {
+        "main": "#D3C3A3",
+        "bib": "#8F8458"
+       }
+      },
+      "bottom": {
+       "g": "work",
+       "c": {
+        "main": "#8F8458"
+       }
+      }
+     },
      "hair": {
-      "id": "s8243277366_1",
-      "name": "RoblohunkHair"
+      "id": "s7732869964_1",
+      "name": "Pal Hair"
      },
      "hat": {
-      "id": 89989552717330,
-      "name": "Accessory (Galaxy AI Cap Accessory)"
+      "id": "s110512601705839_2",
+      "name": "Straw Hat"
      },
      "extras": [],
      "scarfOption": "ROOTS",
@@ -278,17 +360,12 @@
        "happy"
       ]
      },
-     "missing": "no free item passes the rules for: shirt",
      "measured": {
-      "top": null,
-      "pants": "#534d46",
-      "hair": "#030303",
-      "scarf": null,
-      "topVsHeroDE": null
-     },
-     "notes": [
-      "no free classic shirt passes the palette rules"
-     ]
+      "top": "#ADA07B",
+      "pants": "#8B8055",
+      "topVsHeroDE": 19.4,
+      "scarf": null
+     }
     },
     "b": {
      "preset": {
@@ -301,15 +378,29 @@
       "skin": "#C99A7C",
       "face": "happy"
      },
-     "shirt": null,
-     "pants": 6043619144,
+     "wardrobe": {
+      "top": {
+       "g": "apron",
+       "c": {
+        "main": "#A8986E",
+        "apron": "#7B6250"
+       }
+      },
+      "bottom": {
+       "g": "work",
+       "c": {
+        "main": "#6A5444",
+        "apron": "#7B6250"
+       }
+      }
+     },
      "hair": {
-      "id": 3814474927,
-      "name": "Hair"
+      "id": "376548738",
+      "name": "BrownCharmerHair"
      },
      "hat": {
-      "id": "s110512601705839_2",
-      "name": "Straw Hat"
+      "id": "16154545741",
+      "name": "Accessory (Catalog Avatar Creator: Stetson)"
      },
      "extras": [],
      "hatFit": {
@@ -318,17 +409,12 @@
        "happy"
       ]
      },
-     "missing": "no free item passes the rules for: shirt",
      "measured": {
-      "top": null,
-      "pants": "#525a64",
-      "hair": "#433939",
-      "scarf": null,
-      "topVsHeroDE": null
-     },
-     "notes": [
-      "no free classic shirt passes the palette rules"
-     ]
+      "top": "#907D5E",
+      "pants": "#7A614F",
+      "topVsHeroDE": 29.5,
+      "scarf": null
+     }
     },
     "c": {
      "preset": {
@@ -341,34 +427,41 @@
       "skin": "#E3B9A2",
       "face": "happy"
      },
-     "shirt": null,
-     "pants": 6444261314,
+     "wardrobe": {
+      "top": {
+       "g": "collared",
+       "c": {
+        "main": "#8E9868"
+       }
+      },
+      "bottom": {
+       "g": "work",
+       "c": {
+        "main": "#6A5444"
+       }
+      }
+     },
      "hair": null,
      "hat": null,
      "extras": [],
+     "bald": true,
      "hatFit": {
       "solve": true,
       "faces": [
        "happy"
       ]
      },
-     "missing": "no free item passes the rules for: shirt",
-     "bald": true,
      "measured": {
-      "top": null,
-      "pants": "#706655",
-      "hair": null,
-      "scarf": null,
-      "topVsHeroDE": null
-     },
-     "notes": [
-      "no free classic shirt passes the palette rules"
-     ]
+      "top": "#8B9465",
+      "pants": "#675142",
+      "topVsHeroDE": 26.8,
+      "scarf": null
+     }
     }
    }
   },
   "GOLDKID": {
-   "about": "a Gold-tier girl: a gold-tier scarf, distinct from Crest",
+   "about": "a Gold-tier girl: GOLD scarf; pink / violet family + dark hair (clearly not Crest: no hat, no blond, no waistcoat); no prints",
    "rows": [
     19,
     43
@@ -383,13 +476,26 @@
       "build": "adult_m",
       "scale": 0.96,
       "skin": "#C99A7C",
-      "face": "neutral"
+      "face": "happy"
      },
-     "shirt": 1436704340,
-     "pants": 5230807754,
+     "wardrobe": {
+      "top": {
+       "g": "dress",
+       "c": {
+        "main": "#D49AB4"
+       }
+      },
+      "bottom": {
+       "g": "skirt",
+       "c": {
+        "main": "#D49AB4",
+        "legs": "#E6DECB"
+       }
+      }
+     },
      "hair": {
-      "id": "s303274595_1",
-      "name": "LongHairHeadBand"
+      "id": "121814793694589",
+      "name": "Accessory (Cute Two-side French Braids (Brown))"
      },
      "hat": null,
      "extras": [],
@@ -397,17 +503,15 @@
      "hatFit": {
       "solve": true,
       "faces": [
-       "neutral"
+       "happy"
       ]
      },
      "measured": {
-      "top": "#ead988",
-      "pants": "#c1d1e7",
-      "hair": "#ae9b2d",
-      "scarf": "GOLD",
-      "topVsHeroDE": 16.2
-     },
-     "notes": []
+      "top": "#CC94AD",
+      "pants": "#D097B0",
+      "topVsHeroDE": 29.8,
+      "scarf": "GOLD"
+     }
     },
     "b": {
      "preset": {
@@ -418,13 +522,25 @@
       "build": "adult_m",
       "scale": 0.96,
       "skin": "#8D5F45",
-      "face": "neutral"
+      "face": "happy"
      },
-     "shirt": null,
-     "pants": 608305444,
+     "wardrobe": {
+      "top": {
+       "g": "tunic",
+       "c": {
+        "main": "#B3A0CF"
+       }
+      },
+      "bottom": {
+       "g": "trousers",
+       "c": {
+        "main": "#7D6676"
+       }
+      }
+     },
      "hair": {
-      "id": 376527350,
-      "name": "SidePonytail"
+      "id": "140079565904054",
+      "name": "Accessory (Black Wavy Pigtails)"
      },
      "hat": null,
      "extras": [],
@@ -432,20 +548,15 @@
      "hatFit": {
       "solve": true,
       "faces": [
-       "neutral"
+       "happy"
       ]
      },
-     "missing": "no free item passes the rules for: shirt",
      "measured": {
-      "top": null,
-      "pants": "#a78a5d",
-      "hair": "#0f0e18",
-      "scarf": "GOLD",
-      "topVsHeroDE": null
-     },
-     "notes": [
-      "no free classic shirt passes the palette rules"
-     ]
+      "top": "#AB99C6",
+      "pants": "#7B6474",
+      "topVsHeroDE": 31.3,
+      "scarf": "GOLD"
+     }
     },
     "c": {
      "preset": {
@@ -456,12 +567,26 @@
       "build": "adult_m",
       "scale": 0.96,
       "skin": "#B07D5B",
-      "face": "neutral"
+      "face": "happy"
      },
-     "shirt": null,
-     "pants": 398634487,
+     "wardrobe": {
+      "top": {
+       "g": "cardigan",
+       "c": {
+        "main": "#B48BA6",
+        "under": "#E6DECB"
+       }
+      },
+      "bottom": {
+       "g": "skirt",
+       "c": {
+        "main": "#8C8172",
+        "legs": "#5E5F66"
+       }
+      }
+     },
      "hair": {
-      "id": "s6423577901_1",
+      "id": "376527350",
       "name": "SidePonytail"
      },
      "hat": null,
@@ -470,25 +595,20 @@
      "hatFit": {
       "solve": true,
       "faces": [
-       "neutral"
+       "happy"
       ]
      },
-     "missing": "no free item passes the rules for: shirt",
      "measured": {
-      "top": null,
-      "pants": "#7b858f",
-      "hair": "#0f0e18",
-      "scarf": "GOLD",
-      "topVsHeroDE": null
-     },
-     "notes": [
-      "no free classic shirt passes the palette rules"
-     ]
+      "top": "#AF89A1",
+      "pants": "#897E70",
+      "topVsHeroDE": 31.3,
+      "scarf": "GOLD"
+     }
     }
    }
   },
   "NEW13": {
-   "about": "a root-town girl, 13: simple clothes, a hopeful look",
+   "about": "a root-town girl, 13: a simple tunic / tee in warm apricot, a hopeful look",
    "rows": [
     49
    ],
@@ -504,8 +624,20 @@
       "skin": "#8D5F45",
       "face": "happy"
      },
-     "shirt": null,
-     "pants": 5060312558,
+     "wardrobe": {
+      "top": {
+       "g": "tunic",
+       "c": {
+        "main": "#E3A878"
+       }
+      },
+      "bottom": {
+       "g": "trousers",
+       "c": {
+        "main": "#6E7A86"
+       }
+      }
+     },
      "hair": {
       "id": "s8243272714_2",
       "name": "HighPigtails"
@@ -519,17 +651,12 @@
        "happy"
       ]
      },
-     "missing": "no free item passes the rules for: shirt",
      "measured": {
-      "top": null,
-      "pants": "#476684",
-      "hair": "#4c352d",
-      "scarf": null,
-      "topVsHeroDE": null
-     },
-     "notes": [
-      "no free classic shirt passes the palette rules"
-     ]
+      "top": "#D9A173",
+      "pants": "#6C7884",
+      "topVsHeroDE": 21.2,
+      "scarf": null
+     }
     },
     "b": {
      "preset": {
@@ -542,11 +669,24 @@
       "skin": "#6F4A36",
       "face": "happy"
      },
-     "shirt": null,
-     "pants": 116555712897095,
+     "wardrobe": {
+      "top": {
+       "g": "tee",
+       "c": {
+        "main": "#DE9F6C"
+       }
+      },
+      "bottom": {
+       "g": "skirt",
+       "c": {
+        "main": "#7B6250",
+        "legs": "#8C8172"
+       }
+      }
+     },
      "hair": {
-      "id": "s129593427015407_2",
-      "name": "Long Hair w/ thin bangs"
+      "id": "124952074212942",
+      "name": "Accessory (bobb)"
      },
      "hat": null,
      "extras": [],
@@ -556,17 +696,12 @@
        "happy"
       ]
      },
-     "missing": "no free item passes the rules for: shirt",
      "measured": {
-      "top": null,
-      "pants": "#5b443d",
-      "hair": "#191919",
-      "scarf": null,
-      "topVsHeroDE": null
-     },
-     "notes": [
-      "no free classic shirt passes the palette rules"
-     ]
+      "top": "#DA9C6A",
+      "pants": "#79604E",
+      "topVsHeroDE": 22.7,
+      "scarf": null
+     }
     },
     "c": {
      "preset": {
@@ -579,10 +714,23 @@
       "skin": "#A56F4E",
       "face": "happy"
      },
-     "shirt": null,
-     "pants": 398633812,
+     "wardrobe": {
+      "top": {
+       "g": "tunic",
+       "c": {
+        "main": "#D9A36A",
+        "trim": "#7B6250"
+       }
+      },
+      "bottom": {
+       "g": "work",
+       "c": {
+        "main": "#6A5444"
+       }
+      }
+     },
      "hair": {
-      "id": 79080950315874,
+      "id": "79080950315874",
       "name": "Accessory (Long Wavy Hair w/ clip (Dirty Blonde))"
      },
      "hat": null,
@@ -593,464 +741,14 @@
        "happy"
       ]
      },
-     "missing": "no free item passes the rules for: shirt",
      "measured": {
-      "top": null,
-      "pants": "#696969",
-      "hair": "#ac8d6e",
-      "scarf": null,
-      "topVsHeroDE": null
-     },
-     "notes": [
-      "no free classic shirt passes the palette rules"
-     ]
+      "top": "#C69564",
+      "pants": "#675142",
+      "topVsHeroDE": 23.7,
+      "scarf": null
+     }
     }
    }
   }
- },
- "items": {
-  "1812914040": {
-   "name": "Shirt",
-   "creator": "poolkool12370",
-   "creatorType": "User",
-   "source": "store model 4904844800",
-   "price": 0,
-   "url": "https://create.roblox.com/store/asset/4904844800",
-   "kw": null,
-   "modelName": "NPC boy",
-   "kind": "shirt",
-   "colour": "#7d7d7d"
-  },
-  "3759251226": {
-   "name": "Pants",
-   "creator": "pugaku",
-   "creatorType": "User",
-   "source": "store model 4517298407",
-   "price": 0,
-   "url": "https://create.roblox.com/store/asset/4517298407",
-   "kw": null,
-   "modelName": "RICH NPC PACK",
-   "kind": "pants",
-   "colour": "#dbd8d8"
-  },
-  "123908300078893": {
-   "name": "Accessory (Meshes/longsideparthair)",
-   "creator": "kitique",
-   "creatorType": "Group",
-   "source": "catalog",
-   "price": 0,
-   "url": "https://www.roblox.com/catalog/123908300078893",
-   "kw": "slicked back hair",
-   "modelName": null,
-   "kind": "hair",
-   "colour": "#665256"
-  },
-  "9451261870": {
-   "name": "Clothing",
-   "creator": "Frosw5825",
-   "creatorType": "User",
-   "source": "store model 123152051193151",
-   "price": 0,
-   "url": "https://create.roblox.com/store/asset/123152051193151",
-   "kw": null,
-   "modelName": "Shop Guy with Animation Shopkeeper Dummy R6 NPC",
-   "kind": "shirt",
-   "colour": "#26a8b7"
-  },
-  "218739358": {
-   "name": "Pants",
-   "creator": "led25bridge",
-   "creatorType": "User",
-   "source": "store model 134118408153465",
-   "price": 0,
-   "url": "https://create.roblox.com/store/asset/134118408153465",
-   "kw": null,
-   "modelName": "kid roleplay npc character kid npc roleplay charac",
-   "kind": "pants",
-   "colour": "#8f8f8f"
-  },
-  "7193386173": {
-   "name": "Hair-Male-004-Blonde",
-   "creator": "Roblox",
-   "creatorType": "User",
-   "source": "catalog",
-   "price": 0,
-   "url": "https://www.roblox.com/catalog/7193386173",
-   "kw": "side part hair",
-   "modelName": null,
-   "kind": "hair",
-   "colour": "#a5875b"
-  },
-  "150284648": {
-   "name": "Shirt",
-   "creator": "sstreamer",
-   "creatorType": "User",
-   "source": "store model 8559959424",
-   "price": 0,
-   "url": "https://create.roblox.com/store/asset/8559959424",
-   "kw": null,
-   "modelName": "Rich NPC.",
-   "kind": "shirt",
-   "colour": "#aca061"
-  },
-  "6945222179": {
-   "name": "Clothing",
-   "creator": "Lizzy_Lessah11escola",
-   "creatorType": "User",
-   "source": "store model 11316516669",
-   "price": 0,
-   "url": "https://create.roblox.com/store/asset/11316516669",
-   "kw": null,
-   "modelName": "Kid npc (Walking)",
-   "kind": "pants",
-   "colour": "#f7eac8"
-  },
-  "376526888": {
-   "name": "LongStraightHair",
-   "creator": "Roblox",
-   "creatorType": "User",
-   "source": "catalog",
-   "price": 0,
-   "url": "https://www.roblox.com/catalog/376526888",
-   "kw": "blonde hair",
-   "modelName": null,
-   "kind": "hair",
-   "colour": "#c2a042"
-  },
-  "116538314513981": {
-   "name": "Accessory (Snowman Top Hat)",
-   "creator": "Aiden X Tango UGC",
-   "creatorType": "Group",
-   "source": "catalog",
-   "price": 0,
-   "url": "https://www.roblox.com/catalog/116538314513981",
-   "kw": "top hat",
-   "modelName": null,
-   "kind": "hat",
-   "colour": "#292613"
-  },
-  "68092203": {
-   "name": "Pants",
-   "creator": "KakashiHatake34123",
-   "creatorType": "User",
-   "source": "store model 303274595",
-   "price": 0,
-   "url": "https://create.roblox.com/store/asset/303274595",
-   "kw": null,
-   "modelName": "NPC Mom",
-   "kind": "pants",
-   "colour": "#5e5e5e"
-  },
-  "3814476174": {
-   "name": "ColorfulBraids",
-   "creator": "Roblox",
-   "creatorType": "User",
-   "source": "catalog",
-   "price": 0,
-   "url": "https://www.roblox.com/catalog/3814476174",
-   "kw": "braids",
-   "modelName": null,
-   "kind": "hair",
-   "colour": "#3c3228"
-  },
-  "5173806533": {
-   "name": "Pants",
-   "creator": "MikeyBlueBlox",
-   "creatorType": "User",
-   "source": "store model 8188608019",
-   "price": 0,
-   "url": "https://create.roblox.com/store/asset/8188608019",
-   "kw": null,
-   "modelName": "Normal Boy NPC",
-   "kind": "pants",
-   "colour": "#59616d"
-  },
-  "120318231228497": {
-   "name": "Accessory (Black Straight Long Hair)",
-   "creator": "Aiden Bogo UGC",
-   "creatorType": "Group",
-   "source": "catalog",
-   "price": 0,
-   "url": "https://www.roblox.com/catalog/120318231228497",
-   "kw": "brown hair",
-   "modelName": null,
-   "kind": "hair",
-   "colour": "#4a3630"
-  },
-  "220200984": {
-   "name": "Pants",
-   "creator": "Content Deleted - 158552482",
-   "creatorType": "Group",
-   "source": "store model 127197512129715",
-   "price": 0,
-   "url": "https://create.roblox.com/store/asset/127197512129715",
-   "kw": null,
-   "modelName": "Angry Dad From India Kreekcraft Model NPC Munci R6",
-   "kind": "pants",
-   "colour": "#706655"
-  },
-  "s8188608019_1": {
-   "name": "BrownLongPartedHair",
-   "creator": "MikeyBlueBlox",
-   "creatorType": "User",
-   "source": "store model 8188608019",
-   "price": 0,
-   "url": "https://create.roblox.com/store/asset/8188608019",
-   "kw": null,
-   "modelName": "Normal Boy NPC",
-   "kind": "hair",
-   "colour": "#25160e"
-  },
-  "382537569": {
-   "name": "Black Jeans",
-   "creator": "Roblox",
-   "creatorType": "User",
-   "source": "catalog",
-   "price": 0,
-   "url": "https://www.roblox.com/catalog/382537569",
-   "kw": "jeans",
-   "modelName": null,
-   "kind": "pants",
-   "colour": "#534d46"
-  },
-  "s8243277366_1": {
-   "name": "RoblohunkHair",
-   "creator": "RAMAS_RMZ",
-   "creatorType": "User",
-   "source": "store model 8243277366",
-   "price": 0,
-   "url": "https://create.roblox.com/store/asset/8243277366",
-   "kw": null,
-   "modelName": "Dad's NPC",
-   "kind": "hair",
-   "colour": "#030303"
-  },
-  "89989552717330": {
-   "name": "Accessory (Galaxy AI Cap Accessory)",
-   "creator": "VoldexUGC",
-   "creatorType": "User",
-   "source": "catalog",
-   "price": 0,
-   "url": "https://www.roblox.com/catalog/89989552717330",
-   "kw": "newsboy cap",
-   "modelName": null,
-   "kind": "hat",
-   "colour": "#38414c"
-  },
-  "6043619144": {
-   "name": "Clothing",
-   "creator": "RAMAS_RMZ",
-   "creatorType": "User",
-   "source": "store model 8243277366",
-   "price": 0,
-   "url": "https://create.roblox.com/store/asset/8243277366",
-   "kw": null,
-   "modelName": "Dad's NPC",
-   "kind": "pants",
-   "colour": "#525a64"
-  },
-  "3814474927": {
-   "name": "Hair",
-   "creator": "Roblox",
-   "creatorType": "User",
-   "source": "catalog",
-   "price": 0,
-   "url": "https://www.roblox.com/catalog/3814474927",
-   "kw": "side part hair",
-   "modelName": null,
-   "kind": "hair",
-   "colour": "#433939"
-  },
-  "s110512601705839_2": {
-   "name": "Straw Hat",
-   "creator": "1vdgm",
-   "creatorType": "User",
-   "source": "store model 110512601705839",
-   "price": 0,
-   "url": "https://create.roblox.com/store/asset/110512601705839",
-   "kw": null,
-   "modelName": "[\u2728\u2b50] farm kid roleplay farmer child npc",
-   "kind": "hat",
-   "colour": "#9a6740"
-  },
-  "6444261314": {
-   "name": "Pants",
-   "creator": "Content Deleted - 158552482",
-   "creatorType": "Group",
-   "source": "store model 123802377044235",
-   "price": 0,
-   "url": "https://create.roblox.com/store/asset/123802377044235",
-   "kw": null,
-   "modelName": "Angry Dad Model Ladder NPC Family Man Character R6",
-   "kind": "pants",
-   "colour": "#706655"
-  },
-  "1436704340": {
-   "name": "Shirt",
-   "creator": "hakobmher",
-   "creatorType": "User",
-   "source": "store model 2667556497",
-   "price": 0,
-   "url": "https://create.roblox.com/store/asset/2667556497",
-   "kw": null,
-   "modelName": "RICH NPC",
-   "kind": "shirt",
-   "colour": "#ead988"
-  },
-  "5230807754": {
-   "name": "Pants",
-   "creator": "RAMAS_RMZ",
-   "creatorType": "User",
-   "source": "store model 8243272714",
-   "price": 0,
-   "url": "https://create.roblox.com/store/asset/8243272714",
-   "kw": null,
-   "modelName": "Mom's NPC",
-   "kind": "pants",
-   "colour": "#c1d1e7"
-  },
-  "s303274595_1": {
-   "name": "LongHairHeadBand",
-   "creator": "KakashiHatake34123",
-   "creatorType": "User",
-   "source": "store model 303274595",
-   "price": 0,
-   "url": "https://create.roblox.com/store/asset/303274595",
-   "kw": null,
-   "modelName": "NPC Mom",
-   "kind": "hair",
-   "colour": "#ae9b2d"
-  },
-  "608305444": {
-   "name": "Pants",
-   "creator": "repoosted",
-   "creatorType": "User",
-   "source": "store model 2128423326",
-   "price": 0,
-   "url": "https://create.roblox.com/store/asset/2128423326",
-   "kw": null,
-   "modelName": "Human NPC",
-   "kind": "pants",
-   "colour": "#a78a5d"
-  },
-  "376527350": {
-   "name": "SidePonytail",
-   "creator": "Roblox",
-   "creatorType": "User",
-   "source": "catalog",
-   "price": 0,
-   "url": "https://www.roblox.com/catalog/376527350",
-   "kw": "ponytail",
-   "modelName": null,
-   "kind": "hair",
-   "colour": "#0f0e18"
-  },
-  "398634487": {
-   "name": "Beautiful You Jeans",
-   "creator": "Roblox",
-   "creatorType": "User",
-   "source": "catalog",
-   "price": 0,
-   "url": "https://www.roblox.com/catalog/398634487",
-   "kw": "jeans",
-   "modelName": null,
-   "kind": "pants",
-   "colour": "#7b858f"
-  },
-  "s6423577901_1": {
-   "name": "SidePonytail",
-   "creator": "REX03",
-   "creatorType": "User",
-   "source": "store model 6423577901",
-   "price": 0,
-   "url": "https://create.roblox.com/store/asset/6423577901",
-   "kw": null,
-   "modelName": "Girl NPC 2",
-   "kind": "hair",
-   "colour": "#0f0e18"
-  },
-  "5060312558": {
-   "name": "Pants",
-   "creator": "REX03",
-   "creatorType": "User",
-   "source": "store model 6423577901",
-   "price": 0,
-   "url": "https://create.roblox.com/store/asset/6423577901",
-   "kw": null,
-   "modelName": "Girl NPC 2",
-   "kind": "pants",
-   "colour": "#476684"
-  },
-  "s8243272714_2": {
-   "name": "HighPigtails",
-   "creator": "RAMAS_RMZ",
-   "creatorType": "User",
-   "source": "store model 8243272714",
-   "price": 0,
-   "url": "https://create.roblox.com/store/asset/8243272714",
-   "kw": null,
-   "modelName": "Mom's NPC",
-   "kind": "hair",
-   "colour": "#4c352d"
-  },
-  "116555712897095": {
-   "name": "Pants",
-   "creator": "MeneerMaan",
-   "creatorType": "User",
-   "source": "store model 108353437405585",
-   "price": 0,
-   "url": "https://create.roblox.com/store/asset/108353437405585",
-   "kw": null,
-   "modelName": "\u26cf\ufe0f Minecraft Villager! NPC Farm Iron Golem RP",
-   "kind": "pants",
-   "colour": "#5b443d"
-  },
-  "s129593427015407_2": {
-   "name": "Long Hair w/ thin bangs",
-   "creator": "Manestronomer",
-   "creatorType": "User",
-   "source": "store model 129593427015407",
-   "price": 0,
-   "url": "https://create.roblox.com/store/asset/129593427015407",
-   "kw": null,
-   "modelName": "\ud83d\ude3b Neko Cat Furry Girl NPC AI Character Roleplay",
-   "kind": "hair",
-   "colour": "#191919"
-  },
-  "398633812": {
-   "name": "Black Jeans with White Shoes",
-   "creator": "Roblox",
-   "creatorType": "User",
-   "source": "catalog",
-   "price": 0,
-   "url": "https://www.roblox.com/catalog/398633812",
-   "kw": "jeans",
-   "modelName": null,
-   "kind": "pants",
-   "colour": "#696969"
-  },
-  "79080950315874": {
-   "name": "Accessory (Long Wavy Hair w/ clip (Dirty Blonde))",
-   "creator": "hdhfgndng",
-   "creatorType": "Group",
-   "source": "catalog",
-   "price": 0,
-   "url": "https://www.roblox.com/catalog/79080950315874",
-   "kw": "long brown hair",
-   "modelName": null,
-   "kind": "hair",
-   "colour": "#ac8d6e"
-  }
- },
- "distinct": {
-  "minTopDE": {
-   "a": "CRESTc",
-   "b": "GOLDKIDa",
-   "topDE": 15.3,
-   "sameHair": false
-  },
-  "need": "top \u0394E2000 >= 10 between any two looks of different roles, no shared hair item",
-  "sameHair": [],
-  "pass": true
  }
 }

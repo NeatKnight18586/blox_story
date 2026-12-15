@@ -14,6 +14,7 @@ import {paintMapFails} from './paint5.js';
 import {robloxMapAllowed} from './roblox.js';
 import {hiddenSamples} from './hatfit5.js';
 import {attachScarf, scarfTier} from '../parts/scarf.js';
+import {wardrobeSpec, wardrobeCanvases} from '../parts/wardrobe.js';
 
 // ---- the classic template (shirt and pants share it): [x, y, w, h] in px of the 585 x 559 image ---------------------------------------------------
 export const TEMPLATE = {w: 585, h: 559,
@@ -50,18 +51,25 @@ export function clothingCanvas(part, side, {shirt, pants, skin, torsoBase, legBa
     for (const [f, R] of Object.entries(A.faces)) { const s = rects[f]; if (s) g.drawImage(layer, s[0], s[1], s[2], s[3], R.x, R.y, R.w, R.h); } }
   return c;
 }
-export async function clothe(T, base, actor, {shirt = null, pants = null, skin, ids = {}, torsoBase: tb = null, legBase: lb = null}) {
-  const si = shirt ? await templateImage(base, shirt) : null, pi = pants ? await templateImage(base, pants) : null;
+export async function clothe(T, base, actor, {shirt = null, pants = null, skin, ids = {}, torsoBase: tb = null, legBase: lb = null, images = null}) {
+  // CAST 3 (opt-in) `images: {shirt, pants, wardrobe}` = our wardrobe kit's template canvases (parts/wardrobe.js), composited by the SAME code as a Roblox template
+  const si = images?.shirt ?? (shirt ? await templateImage(base, shirt) : null), pi = images?.pants ?? (pants ? await templateImage(base, pants) : null);
   const rep = {shirt: !!si, pants: !!pi, parts: 0, torsoBase: null, legBase: null};
   const torsoBase = tb ?? meanHex(si, TEMPLATE.torso.front) ?? meanHex(pi, TEMPLATE.torso.front) ?? skin, legBase = lb ?? meanHex(pi, TEMPLATE.right.front) ?? '#6b625a'; rep.torsoBase = torsoBase; rep.legBase = legBase;
   actor.root.updateMatrixWorld(true); const R0 = actor.root.getWorldPosition(new T.Vector3());
   actor.root.traverse(o => { const part = HERO_PARTS[o.name]; if (!part || !o.isMesh) return; const wp = o.getWorldPosition(new T.Vector3()), side = sideOfX(wp.x - R0.x);   // limbs only use `side`
     const dims = DIMS[part], cv = clothingCanvas(part, side, {shirt: si, pants: pi, skin, torsoBase, legBase}), g = atlasUV(o.geometry.clone(), dims), tex = new T.CanvasTexture(cv);
-    tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 8; tex.generateMipmaps = true; tex.minFilter = T.LinearMipmapLinearFilter; tex.userData = {roblox: true, src: 'assets/roblox/' + (part === 'leg' ? pants?.file : shirt?.file ?? pants?.file ?? ''), id: part === 'leg' ? ids.pants : ids.shirt};
-    o.geometry = g; o.material = paintMaterial(T, tex, {name: 'clothing'}); o.material.userData.roblox = {role: 'clothing', id: part === 'leg' ? ids.pants : ids.shirt}; o.castShadow = true; rep.parts++; });
+    tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 8; tex.generateMipmaps = true; tex.minFilter = T.LinearMipmapLinearFilter;
+    if (images?.wardrobe) tex.userData = {wardrobe: true, src: 'parts/wardrobe.js', id: part === 'leg' ? images.wardrobe.bottom.g : images.wardrobe.top.g};
+    else tex.userData = {roblox: true, src: 'assets/roblox/' + (part === 'leg' ? pants?.file : shirt?.file ?? pants?.file ?? ''), id: part === 'leg' ? ids.pants : ids.shirt};
+    o.geometry = g; o.material = paintMaterial(T, tex, {name: 'clothing'});
+    if (images?.wardrobe) o.material.userData.wardrobe = {top: images.wardrobe.top.g, bottom: images.wardrobe.bottom.g}; else o.material.userData.roblox = {role: 'clothing', id: part === 'leg' ? ids.pants : ids.shirt};
+    o.castShadow = true; rep.parts++; });
+  if (images?.wardrobe) rep.wardrobe = {top: images.wardrobe.top.g, bottom: images.wardrobe.bottom.g};
   return rep;
 }
-// a cast entry → an actor. entry: {preset: {tier, scale, skin, build, face}, hair: {id}, hat: {id, scale, lift}, extras: [{id}], shirt: id, pants: id, hatFit, scarf?: 'ROOTS'|'MIST'|'RAIN'|'WHITE'|'GOLD'}; `items` = id → digest (loadItem) for the clothing templates
+// a cast entry → an actor. entry: {preset: {tier, scale, skin, build, face}, hair: {id}, hat: {id, scale, lift}, extras: [{id}], shirt: id, pants: id, hatFit, scarf?: 'ROOTS'|'MIST'|'RAIN'|'WHITE'|'GOLD',
+//   wardrobe?: {top: {g, c}, bottom: {g, c}} (CAST 3, parts/wardrobe.js: replaces shirt / pants ids)}; `items` = id → digest (loadItem) for the clothing templates
 // CAST-2 A: the hero entry of cast/hero.json (the file's HERO block → a cast entry). The ONE place this conversion lives (seacast + the audits use it; the
 // CAST-1 audit passed the whole file as the entry = a default body with no hair / hat, the bare-head hero-closeup.png).
 export function heroCastEntry(heroFile, {face = 'neutral'} = {}) {
@@ -73,13 +81,14 @@ export function heroCastEntry(heroFile, {face = 'neutral'} = {}) {
 export function assetNeeds(entry) {
   const need = []; const add = (id, role) => { if (id != null) need.push({id: String(id), role}); };
   add(entry.hair?.id, 'hair'); add(entry.hat?.id, 'hat'); for (const e of entry.extras ?? []) add(e.id, 'extra');
-  if (!entry.preset?.paint) { add(entry.shirt, 'shirt'); add(entry.pants, 'pants'); }
+  if (!entry.preset?.paint && !entry.wardrobe) { add(entry.shirt, 'shirt'); add(entry.pants, 'pants'); }   // CAST 3: a wardrobe outfit is drawn in-repo (no Roblox id)
   return need;
 }
 export class AssetMissing extends Error { constructor(name, missing) { super(`asset_loaded FAIL ${name}: missing ${missing.map(m => m.role + ' ' + m.id).join(', ')}`); this.missing = missing; } }
 export async function buildCastActor(T, base, entry, {name = 'cast', loadItem, strict = false, pack = null}) {
   const p = {tier: 'hero', body: 'v5', hair: null, faceStyle: 'v6', build: 'adult_m', scale: 1, ...entry.preset}, rep = {name};
   if (entry.scarf) scarfTier(entry.scarf);   // CAST 2: a scarf tier typo fails before anything is built
+  if (entry.wardrobe) wardrobeSpec(entry.wardrobe);   // CAST 3: an unknown garment / missing colour fails before anything is built
   if (strict) {   // CAST-2 A (opt-in): every part must load BEFORE the actor exists: a missing id is a hard FAIL naming it, never a default body
     const need = assetNeeds(entry), got = await Promise.all(need.map(n => loadItem(base, n.id))), missing = need.filter((n, i) => !(got[i]?.ok && (got[i].mesh || got[i].tex)));
     if (pack && p.face && !(pack.names ?? []).includes(p.face) && !(pack.names ?? []).includes(String(p.face).split('|')[0])) missing.push({id: 'facepack:' + p.face, role: 'face'});
@@ -87,8 +96,10 @@ export async function buildCastActor(T, base, entry, {name = 'cast', loadItem, s
     if (missing.length) throw new AssetMissing(name, missing); }
   const a = buildActor(p, name);
   await plastic5(T, a.root, {hero: true});
-  const [sh, pa] = await Promise.all([entry.shirt ? loadItem(base, entry.shirt) : null, entry.pants ? loadItem(base, entry.pants) : null]);
-  if (p.paint) rep.cloth = {paint: p.paint};   // the hero keeps his flat paint outfit (buildActor painted it, D14): no template
+  const [sh, pa] = entry.wardrobe ? [null, null] : await Promise.all([entry.shirt ? loadItem(base, entry.shirt) : null, entry.pants ? loadItem(base, entry.pants) : null]);
+  if (p.paint) rep.cloth = {paint: p.paint};
+  else if (entry.wardrobe) { const W = wardrobeCanvases(entry.wardrobe);   // CAST 3 (opt-in): our wardrobe kit on the classic template
+    rep.cloth = await clothe(T, base, a, {skin: p.skin, images: {shirt: W.shirt, pants: W.pants, wardrobe: W.spec}, torsoBase: entry.torsoBase ?? null, legBase: entry.legBase ?? null}); rep.cloth.measured = W.measured; }   // the hero keeps his flat paint outfit (buildActor painted it, D14): no template
   else rep.cloth = await clothe(T, base, a, {shirt: sh?.ok ? sh.tex : null, pants: pa?.ok ? pa.tex : null, skin: p.skin, ids: {shirt: entry.shirt, pants: entry.pants}, torsoBase: entry.torsoBase ?? null, legBase: entry.legBase ?? null});
   if (entry.hair || entry.hat || entry.extras?.length) rep.head = await attachCandidateHead(T, base, a, {robloxHair: entry.hair ?? null, robloxHat: entry.hat ?? null, extras: entry.extras ?? [], fit: entry.fit, hatFit: entry.hatFit ?? {solve: true, faces: [p.face ?? 'neutral']}});
   if (strict && rep.head?.missing?.length) throw new AssetMissing(name, rep.head.missing.map(id => ({id, role: 'head'})));
@@ -99,7 +110,7 @@ export async function buildCastActor(T, base, entry, {name = 'cast', loadItem, s
 export function auditCast(T, a, rep = null) {
   const bad = [], seen = new Set(); let n = 0, meshes = 0, maps = 0;
   a.root.traverse(o => { if (!o.isMesh || o.name === 'face_decal') return; meshes++;
-    for (const m of [].concat(o.material)) { if (!m || seen.has(m)) continue; seen.add(m); n++; const f = [], mp = MAP_SLOTS.filter(k => m[k] && !(k === 'map' && m.map.userData?.paint) && !robloxMapAllowed(m, k, {hero: false})); if (m.map) maps++;
+    for (const m of [].concat(o.material)) { if (!m || seen.has(m)) continue; seen.add(m); n++; const f = [], mp = MAP_SLOTS.filter(k => m[k] && !(k === 'map' && m.map.userData?.paint) && !(k === 'map' && m.map.userData?.wardrobe && m.userData?.wardrobe) && !robloxMapAllowed(m, k, {hero: false})); if (m.map) maps++;   // CAST 3: our wardrobe map is allowed (drawn in-repo)
       if (mp.length) f.push('maps: ' + mp.join(', ')); if (m.vertexColors) f.push('vertexColors'); if (o.geometry?.attributes?.color) f.push('colour attribute'); if ((m.clearcoat ?? 0) > 0) f.push('clearcoat'); if (m.metalness) f.push('metalness ' + m.metalness);
       if (m.map?.userData?.paint) { const r = paintMapFails(m.map); for (const x of r.fails) f.push('paint: ' + x); }
       if (f.length) bad.push({mesh: o.name || o.parent?.name || '?', material: m.name || m.type, fails: f}); } });
