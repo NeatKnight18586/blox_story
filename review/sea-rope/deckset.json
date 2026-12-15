@@ -934,12 +934,14 @@
     "planks": 28,
     "rails": 3,
     "posts": 37,
-    "barrels": 3,
-    "crates": 1,
+    "barrels": 6,
+    "crates": 5,
     "mast": 1,
     "hammock": 1,
-    "washingLine": 1,
+    "washingLine": 2,
     "flatStrakes": 11,
+    "coils": 4,
+    "nets": 2,
     "lanterns": 7
    },
    "hidden": {
@@ -947,6 +949,137 @@
     "dressing": 2,
     "meshes": 6
    }
+  },
+  "dressed": {
+   "lanterns": [
+    {
+     "static": true,
+     "set": {
+      "a": -6,
+      "b": 13.85,
+      "y": 3.4
+     },
+     "world": [
+      -15.05,
+      20.41,
+      23.6
+     ],
+     "screen": {
+      "x": 28.13,
+      "y": 0.6
+     },
+     "inFrame": false
+    },
+    {
+     "static": true,
+     "set": {
+      "a": -2,
+      "b": 13.85,
+      "y": 3.4
+     },
+     "world": [
+      -15.05,
+      20.41,
+      19.6
+     ],
+     "screen": {
+      "x": 22.998,
+      "y": 0.599
+     },
+     "inFrame": false
+    },
+    {
+     "static": true,
+     "set": {
+      "a": 2,
+      "b": 13.85,
+      "y": 3.4
+     },
+     "world": [
+      -15.05,
+      20.41,
+      15.6
+     ],
+     "screen": {
+      "x": 19.442,
+      "y": 0.598
+     },
+     "inFrame": false
+    },
+    {
+     "static": true,
+     "set": {
+      "a": 6,
+      "b": 13.85,
+      "y": 3.4
+     },
+     "world": [
+      -15.05,
+      20.41,
+      11.6
+     ],
+     "screen": {
+      "x": 16.832,
+      "y": 0.597
+     },
+     "inFrame": false
+    },
+    {
+     "static": true,
+     "set": {
+      "a": -4,
+      "b": 19.9,
+      "y": 4.3
+     },
+     "world": [
+      -21.1,
+      21.31,
+      21.6
+     ],
+     "screen": {
+      "x": 27.461,
+      "y": 0.543
+     },
+     "inFrame": false
+    },
+    {
+     "static": true,
+     "set": {
+      "a": 4,
+      "b": 19.9,
+      "y": 4.3
+     },
+     "world": [
+      -21.1,
+      21.31,
+      13.6
+     ],
+     "screen": {
+      "x": 18.968,
+      "y": 0.558
+     },
+     "inFrame": false
+    },
+    {
+     "static": true,
+     "set": {
+      "a": 0,
+      "b": 19.9,
+      "y": 4.3
+     },
+     "world": [
+      -21.1,
+      21.31,
+      17.6
+     ],
+     "screen": {
+      "x": 22.443,
+      "y": 0.552
+     },
+     "inFrame": false
+    }
+   ],
+   "props": []
   },
   "clip": {
    "clipH": 6,
@@ -970,6 +1103,19 @@
    "luma": 0.477,
    "pass": true,
    "fails": [],
+   "dressed": null,
+   "built": {
+    "planks": 28,
+    "rails": 3,
+    "posts": 37,
+    "barrels": 3,
+    "crates": 1,
+    "mast": 1,
+    "hammock": 1,
+    "washingLine": 1,
+    "flatStrakes": 11,
+    "lanterns": 7
+   },
    "numbers": {
     "kind": "ONE",
     "yawVariant": -10,
@@ -1067,6 +1213,151 @@
    "luma": 0.428,
    "pass": true,
    "fails": [],
+   "dressed": {
+    "lanterns": [
+     {
+      "static": true,
+      "set": {
+       "a": -6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       23.6
+      ],
+      "screen": {
+       "x": -7.597,
+       "y": 0.547
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       19.6
+      ],
+      "screen": {
+       "x": -8.221,
+       "y": 0.547
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       15.6
+      ],
+      "screen": {
+       "x": -8.95,
+       "y": 0.549
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       11.6
+      ],
+      "screen": {
+       "x": -9.812,
+       "y": 0.55
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       21.6
+      ],
+      "screen": {
+       "x": -7.666,
+       "y": 0.565
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       13.6
+      ],
+      "screen": {
+       "x": -9.087,
+       "y": 0.57
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 0,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       17.6
+      ],
+      "screen": {
+       "x": -8.32,
+       "y": 0.567
+      },
+      "inFrame": false
+     }
+    ],
+    "props": []
+   },
+   "built": {
+    "planks": 28,
+    "rails": 3,
+    "posts": 37,
+    "barrels": 6,
+    "crates": 5,
+    "mast": 1,
+    "hammock": 1,
+    "washingLine": 2,
+    "flatStrakes": 11,
+    "coils": 4,
+    "nets": 2,
+    "lanterns": 7
+   },
    "numbers": {
     "kind": "TWO",
     "yawVariant": 8,
@@ -1196,6 +1487,151 @@
    "luma": 0.55,
    "pass": true,
    "fails": [],
+   "dressed": {
+    "lanterns": [
+     {
+      "static": true,
+      "set": {
+       "a": -6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       23.6
+      ],
+      "screen": {
+       "x": 21.355,
+       "y": 0.621
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       19.6
+      ],
+      "screen": {
+       "x": 18.29,
+       "y": 0.617
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       15.6
+      ],
+      "screen": {
+       "x": 15.987,
+       "y": 0.614
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       11.6
+      ],
+      "screen": {
+       "x": 14.193,
+       "y": 0.612
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       21.6
+      ],
+      "screen": {
+       "x": 21.043,
+       "y": 0.577
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       13.6
+      ],
+      "screen": {
+       "x": 15.708,
+       "y": 0.582
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 0,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       17.6
+      ],
+      "screen": {
+       "x": 17.993,
+       "y": 0.58
+      },
+      "inFrame": false
+     }
+    ],
+    "props": []
+   },
+   "built": {
+    "planks": 28,
+    "rails": 3,
+    "posts": 37,
+    "barrels": 6,
+    "crates": 5,
+    "mast": 1,
+    "hammock": 1,
+    "washingLine": 2,
+    "flatStrakes": 11,
+    "coils": 4,
+    "nets": 2,
+    "lanterns": 7
+   },
    "numbers": {
     "kind": "ONE",
     "yawVariant": -12,
@@ -1290,12 +1726,156 @@
    "setup": "GROUP",
    "yaw": 0,
    "light": "dusk",
-   "luma": 0.386,
+   "luma": 0.406,
    "pass": false,
    "fails": [
-    "luma 0.39 outside 0.42-0.55",
-    "KNOTMASTER body 55% unoccluded < 85%"
+    "luma 0.41 outside 0.42-0.55"
    ],
+   "dressed": {
+    "lanterns": [
+     {
+      "static": true,
+      "set": {
+       "a": -6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       23.6
+      ],
+      "screen": {
+       "x": -10.337,
+       "y": 0.437
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       19.6
+      ],
+      "screen": {
+       "x": -12.446,
+       "y": 0.436
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       15.6
+      ],
+      "screen": {
+       "x": -15.592,
+       "y": 0.435
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       11.6
+      ],
+      "screen": {
+       "x": -20.796,
+       "y": 0.434
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       21.6
+      ],
+      "screen": {
+       "x": -10.48,
+       "y": 0.46
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       13.6
+      ],
+      "screen": {
+       "x": -16.129,
+       "y": 0.471
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 0,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       17.6
+      ],
+      "screen": {
+       "x": -12.719,
+       "y": 0.464
+      },
+      "inFrame": false
+     }
+    ],
+    "props": []
+   },
+   "built": {
+    "planks": 28,
+    "rails": 3,
+    "posts": 37,
+    "barrels": 6,
+    "crates": 5,
+    "mast": 1,
+    "hammock": 1,
+    "washingLine": 3,
+    "flatStrakes": 11,
+    "coils": 4,
+    "nets": 2,
+    "lanterns": 7
+   },
    "numbers": {
     "kind": "GROUP",
     "yawVariant": 0,
@@ -1303,52 +1883,52 @@
     "n": 3,
     "cam": {
      "position": [
-      -252.586,
-      19.407,
-      -33.361
+      -251.693,
+      20.543,
+      -38.841
      ],
      "target": [
-      -249.662,
-      18.481,
-      -51.338
+      -249.931,
+      19.434,
+      -49.756
      ],
-     "fov": 72
+     "fov": 80
     },
-    "dist": 18.77,
+    "dist": 12.11,
     "roll": 0,
     "err": 1e-06,
     "actors": {
      "HERO": {
-      "x": 0.36,
+      "x": 0.17,
       "eyeY": 0.38,
-      "head": 0.045,
-      "headToWaist": 0.119,
-      "depth": 17.98
+      "head": 0.064,
+      "headToWaist": 0.17,
+      "depth": 10.9
      },
      "SISTER": {
-      "x": 0.64,
-      "eyeY": 0.404,
-      "head": 0.038,
-      "headToWaist": 0.103,
-      "depth": 18.06
+      "x": 0.83,
+      "eyeY": 0.416,
+      "head": 0.055,
+      "headToWaist": 0.146,
+      "depth": 11
      },
      "KNOTMASTER": {
-      "x": 0.519,
-      "eyeY": 0.371,
-      "head": 0.045,
-      "headToWaist": 0.121,
-      "depth": 19.51
+      "x": 0.501,
+      "eyeY": 0.374,
+      "head": 0.055,
+      "headToWaist": 0.148,
+      "depth": 13.8
      }
     },
-    "horizon": 0.465,
-    "camY": 19.41
+    "horizon": 0.44,
+    "camY": 20.54
    },
    "measured": {
     "id": "DS-D",
     "setup": "GROUP",
     "yaw": 0,
     "light": "dusk",
-    "clear": 2.24,
+    "clear": 3.4,
     "each": {
      "HERO": {
       "inFrame": true,
@@ -1360,20 +1940,20 @@
       },
       "faceGrid": 1,
       "body": 1,
-      "cut": false,
-      "height": 0.241,
+      "cut": true,
+      "height": 0.35,
       "eyes": {
-       "x": 0.36,
+       "x": 0.17,
        "y": 0.38
       },
       "num": {
-       "x": 0.36,
+       "x": 0.17,
        "eyeY": 0.38,
-       "head": 0.045,
-       "headToWaist": 0.119,
-       "depth": 17.98
+       "head": 0.064,
+       "headToWaist": 0.17,
+       "depth": 10.9
       },
-      "faceLuma": 0.7737690210342407
+      "faceLuma": 0.6793190836906433
      },
      "SISTER": {
       "inFrame": true,
@@ -1383,22 +1963,22 @@
        "eyeR": 1,
        "mouth": 1
       },
-      "faceGrid": 0.9143,
-      "body": 0.9882,
-      "cut": false,
-      "height": 0.192,
+      "faceGrid": 0.8857,
+      "body": 0.9943,
+      "cut": true,
+      "height": 0.279,
       "eyes": {
-       "x": 0.64,
-       "y": 0.404
+       "x": 0.83,
+       "y": 0.416
       },
       "num": {
-       "x": 0.64,
-       "eyeY": 0.404,
-       "head": 0.038,
-       "headToWaist": 0.103,
-       "depth": 18.06
+       "x": 0.83,
+       "eyeY": 0.416,
+       "head": 0.055,
+       "headToWaist": 0.146,
+       "depth": 11
       },
-      "faceLuma": 0.7783885598182678
+      "faceLuma": 0.7704982161521912
      },
      "KNOTMASTER": {
       "inFrame": true,
@@ -1409,41 +1989,41 @@
        "mouth": 1
       },
       "faceGrid": 1,
-      "body": 0.5519,
+      "body": 0.9379,
       "cut": false,
-      "height": 0.292,
+      "height": 0.364,
       "eyes": {
-       "x": 0.519,
-       "y": 0.371
+       "x": 0.501,
+       "y": 0.374
       },
       "num": {
-       "x": 0.519,
-       "eyeY": 0.371,
-       "head": 0.045,
-       "headToWaist": 0.121,
-       "depth": 19.51
+       "x": 0.501,
+       "eyeY": 0.374,
+       "head": 0.055,
+       "headToWaist": 0.148,
+       "depth": 13.8
       },
-      "faceLuma": 0.8160635232925415
+      "faceLuma": 0.8143904209136963
      }
     },
     "numbers": {
-     "dist": 18.77,
+     "dist": 12.11,
      "roll": 0,
      "err": 1e-06,
-     "horizon": 0.465,
-     "camY": 19.4,
+     "horizon": 0.44,
+     "camY": 20.54,
      "cam": {
       "position": [
-       -252.587,
-       19.405,
-       -33.36
+       -251.694,
+       20.541,
+       -38.841
       ],
       "target": [
-       -249.663,
-       18.48,
-       -51.338
+       -249.932,
+       19.432,
+       -49.756
       ],
-      "fov": 72
+      "fov": 80
      }
     }
    },
@@ -1457,6 +2037,151 @@
    "luma": 0.55,
    "pass": true,
    "fails": [],
+   "dressed": {
+    "lanterns": [
+     {
+      "static": true,
+      "set": {
+       "a": -6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       23.6
+      ],
+      "screen": {
+       "x": -44.465,
+       "y": 0.841
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       19.6
+      ],
+      "screen": {
+       "x": -76.18,
+       "y": 0.794
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       15.6
+      ],
+      "screen": {
+       "x": -264.824,
+       "y": 0.516
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       11.6
+      ],
+      "screen": {
+       "x": 179.776,
+       "y": 1.171
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       21.6
+      ],
+      "screen": {
+       "x": -47.847,
+       "y": 0.947
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       13.6
+      ],
+      "screen": {
+       "x": -585.15,
+       "y": 1.398
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 0,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       17.6
+      ],
+      "screen": {
+       "x": -88.511,
+       "y": 0.981
+      },
+      "inFrame": false
+     }
+    ],
+    "props": []
+   },
+   "built": {
+    "planks": 28,
+    "rails": 3,
+    "posts": 37,
+    "barrels": 6,
+    "crates": 5,
+    "mast": 1,
+    "hammock": 1,
+    "washingLine": 2,
+    "flatStrakes": 11,
+    "coils": 4,
+    "nets": 2,
+    "lanterns": 7
+   },
    "numbers": {
     "kind": "SCALE",
     "yawVariant": -12,
@@ -1554,6 +2279,19 @@
    "luma": 0.428,
    "pass": true,
    "fails": [],
+   "dressed": null,
+   "built": {
+    "planks": 28,
+    "rails": 3,
+    "posts": 37,
+    "barrels": 3,
+    "crates": 1,
+    "mast": 1,
+    "hammock": 1,
+    "washingLine": 1,
+    "flatStrakes": 11,
+    "lanterns": 7
+   },
    "numbers": {
     "kind": "ONE",
     "yawVariant": 12,
@@ -1646,69 +2384,212 @@
   "DS-D2": {
    "n": 7,
    "setup": "GROUP",
-   "yaw": -18,
+   "yaw": -14,
    "light": "dusk",
-   "luma": 0.316,
+   "luma": 0.361,
    "pass": false,
    "fails": [
-    "luma 0.32 outside 0.42-0.55",
-    "camera 1.95 studs from geometry < 2",
-    "SISTER eyes+mouth 78% visible < 100%",
-    "KNOTMASTER body 54% unoccluded < 85%"
+    "luma 0.36 outside 0.42-0.55",
+    "SISTER eyes+mouth 89% visible < 100%"
    ],
+   "dressed": {
+    "lanterns": [
+     {
+      "static": true,
+      "set": {
+       "a": -6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       23.6
+      ],
+      "screen": {
+       "x": 9.446,
+       "y": 0.424
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       19.6
+      ],
+      "screen": {
+       "x": 8.455,
+       "y": 0.423
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       15.6
+      ],
+      "screen": {
+       "x": 7.653,
+       "y": 0.422
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       11.6
+      ],
+      "screen": {
+       "x": 6.99,
+       "y": 0.422
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       21.6
+      ],
+      "screen": {
+       "x": 9.368,
+       "y": 0.405
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       13.6
+      ],
+      "screen": {
+       "x": 7.564,
+       "y": 0.407
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 0,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       17.6
+      ],
+      "screen": {
+       "x": 8.37,
+       "y": 0.406
+      },
+      "inFrame": false
+     }
+    ],
+    "props": []
+   },
+   "built": {
+    "planks": 28,
+    "rails": 3,
+    "posts": 37,
+    "barrels": 6,
+    "crates": 5,
+    "mast": 1,
+    "hammock": 1,
+    "washingLine": 3,
+    "flatStrakes": 11,
+    "coils": 4,
+    "nets": 2,
+    "lanterns": 7
+   },
    "numbers": {
     "kind": "GROUP",
-    "yawVariant": -18,
-    "yaw": -27.25,
+    "yawVariant": -14,
+    "yaw": -23.25,
     "n": 3,
     "cam": {
      "position": [
-      -256.005,
-      19.12,
-      -38.964
+      -254.275,
+      20.731,
+      -39.809
      ],
      "target": [
-      -249.687,
-      18.523,
-      -51.461
+      -250.088,
+      19.291,
+      -50.098
      ],
-     "fov": 80
+     "fov": 76
     },
-    "dist": 14.63,
+    "dist": 12.1,
     "roll": 0,
     "err": 1e-06,
     "actors": {
      "HERO": {
-      "x": 0.34,
+      "x": 0.18,
       "eyeY": 0.36,
-      "head": 0.053,
-      "headToWaist": 0.142,
-      "depth": 13.04
+      "head": 0.073,
+      "headToWaist": 0.194,
+      "depth": 10.25
      },
      "SISTER": {
-      "x": 0.66,
-      "eyeY": 0.397,
-      "head": 0.042,
-      "headToWaist": 0.111,
-      "depth": 14.43
+      "x": 0.82,
+      "eyeY": 0.402,
+      "head": 0.055,
+      "headToWaist": 0.146,
+      "depth": 11.78
      },
      "KNOTMASTER": {
-      "x": 0.469,
-      "eyeY": 0.361,
-      "head": 0.049,
-      "headToWaist": 0.132,
-      "depth": 15.44
+      "x": 0.536,
+      "eyeY": 0.354,
+      "head": 0.061,
+      "headToWaist": 0.162,
+      "depth": 13.54
      }
     },
-    "horizon": 0.475,
-    "camY": 19.12
+    "horizon": 0.417,
+    "camY": 20.73
    },
    "measured": {
     "id": "DS-D2",
     "setup": "GROUP",
-    "yaw": -18,
+    "yaw": -14,
     "light": "dusk",
-    "clear": 1.95,
+    "clear": 3.57,
     "each": {
      "HERO": {
       "inFrame": true,
@@ -1720,45 +2601,45 @@
       },
       "faceGrid": 0.9714,
       "body": 1,
-      "cut": false,
-      "height": 0.309,
+      "cut": true,
+      "height": 0.421,
       "eyes": {
-       "x": 0.34,
+       "x": 0.18,
        "y": 0.36
       },
       "num": {
-       "x": 0.34,
+       "x": 0.18,
        "eyeY": 0.36,
-       "head": 0.053,
-       "headToWaist": 0.142,
-       "depth": 13.04
+       "head": 0.073,
+       "headToWaist": 0.194,
+       "depth": 10.25
       },
-      "faceLuma": 0.6591101288795471
+      "faceLuma": 0.7146613001823425
      },
      "SISTER": {
       "inFrame": true,
-      "face": 0.7778,
+      "face": 0.8889,
       "features": {
-       "eyeL": 0.7778,
-       "eyeR": 1,
+       "eyeL": 1,
+       "eyeR": 0.8889,
        "mouth": 1
       },
-      "faceGrid": 0.9429,
-      "body": 0.988,
-      "cut": false,
-      "height": 0.219,
+      "faceGrid": 0.9143,
+      "body": 1,
+      "cut": true,
+      "height": 0.287,
       "eyes": {
-       "x": 0.66,
-       "y": 0.397
+       "x": 0.82,
+       "y": 0.402
       },
       "num": {
-       "x": 0.66,
-       "eyeY": 0.397,
-       "head": 0.042,
-       "headToWaist": 0.111,
-       "depth": 14.43
+       "x": 0.82,
+       "eyeY": 0.402,
+       "head": 0.055,
+       "headToWaist": 0.146,
+       "depth": 11.78
       },
-      "faceLuma": 0.7279884219169617
+      "faceLuma": 0.7803186178207397
      },
      "KNOTMASTER": {
       "inFrame": true,
@@ -1769,41 +2650,41 @@
        "mouth": 1
       },
       "faceGrid": 1,
-      "body": 0.5429,
+      "body": 0.9074,
       "cut": false,
-      "height": 0.337,
+      "height": 0.413,
       "eyes": {
-       "x": 0.469,
-       "y": 0.361
+       "x": 0.536,
+       "y": 0.354
       },
       "num": {
-       "x": 0.469,
-       "eyeY": 0.361,
-       "head": 0.049,
-       "headToWaist": 0.132,
-       "depth": 15.44
+       "x": 0.536,
+       "eyeY": 0.354,
+       "head": 0.061,
+       "headToWaist": 0.162,
+       "depth": 13.54
       },
-      "faceLuma": 0.7998592853546143
+      "faceLuma": 0.818122386932373
      }
     },
     "numbers": {
-     "dist": 14.63,
+     "dist": 12.1,
      "roll": 0,
      "err": 1e-06,
-     "horizon": 0.475,
-     "camY": 19.12,
+     "horizon": 0.417,
+     "camY": 20.73,
      "cam": {
       "position": [
-       -256.006,
-       19.119,
-       -38.963
+       -254.276,
+       20.729,
+       -39.808
       ],
       "target": [
-       -249.689,
-       18.521,
-       -51.46
+       -250.089,
+       19.289,
+       -50.097
       ],
-      "fov": 80
+      "fov": 76
      }
     }
    },
@@ -1817,6 +2698,151 @@
    "luma": 0.431,
    "pass": true,
    "fails": [],
+   "dressed": {
+    "lanterns": [
+     {
+      "static": true,
+      "set": {
+       "a": -6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       23.6
+      ],
+      "screen": {
+       "x": -4.471,
+       "y": 0.93
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       19.6
+      ],
+      "screen": {
+       "x": -4.72,
+       "y": 0.93
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       15.6
+      ],
+      "screen": {
+       "x": -4.994,
+       "y": 0.929
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       11.6
+      ],
+      "screen": {
+       "x": -5.298,
+       "y": 0.929
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       21.6
+      ],
+      "screen": {
+       "x": -4.509,
+       "y": 0.942
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       13.6
+      ],
+      "screen": {
+       "x": -5.056,
+       "y": 0.943
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 0,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       17.6
+      ],
+      "screen": {
+       "x": -4.768,
+       "y": 0.943
+      },
+      "inFrame": false
+     }
+    ],
+    "props": []
+   },
+   "built": {
+    "planks": 28,
+    "rails": 3,
+    "posts": 37,
+    "barrels": 6,
+    "crates": 5,
+    "mast": 1,
+    "hammock": 1,
+    "washingLine": 2,
+    "flatStrakes": 19,
+    "coils": 4,
+    "nets": 2,
+    "lanterns": 7
+   },
    "numbers": {
     "kind": "SCALE",
     "yawVariant": 20,
@@ -1914,6 +2940,151 @@
    "luma": 0.467,
    "pass": true,
    "fails": [],
+   "dressed": {
+    "lanterns": [
+     {
+      "static": true,
+      "set": {
+       "a": -6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       23.6
+      ],
+      "screen": {
+       "x": 28.13,
+       "y": 0.6
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       19.6
+      ],
+      "screen": {
+       "x": 22.998,
+       "y": 0.599
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       15.6
+      ],
+      "screen": {
+       "x": 19.442,
+       "y": 0.598
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       11.6
+      ],
+      "screen": {
+       "x": 16.832,
+       "y": 0.597
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       21.6
+      ],
+      "screen": {
+       "x": 27.461,
+       "y": 0.543
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       13.6
+      ],
+      "screen": {
+       "x": 18.968,
+       "y": 0.558
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 0,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       17.6
+      ],
+      "screen": {
+       "x": 22.443,
+       "y": 0.552
+      },
+      "inFrame": false
+     }
+    ],
+    "props": []
+   },
+   "built": {
+    "planks": 28,
+    "rails": 3,
+    "posts": 37,
+    "barrels": 6,
+    "crates": 5,
+    "mast": 1,
+    "hammock": 1,
+    "washingLine": 2,
+    "flatStrakes": 11,
+    "coils": 4,
+    "nets": 2,
+    "lanterns": 7
+   },
    "numbers": {
     "kind": "ONE",
     "yawVariant": -10,
@@ -2011,6 +3182,151 @@
    "luma": 0.432,
    "pass": true,
    "fails": [],
+   "dressed": {
+    "lanterns": [
+     {
+      "static": true,
+      "set": {
+       "a": -6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       23.6
+      ],
+      "screen": {
+       "x": -5.805,
+       "y": 0.636
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       19.6
+      ],
+      "screen": {
+       "x": -6.186,
+       "y": 0.636
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       15.6
+      ],
+      "screen": {
+       "x": -6.615,
+       "y": 0.636
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       11.6
+      ],
+      "screen": {
+       "x": -7.103,
+       "y": 0.637
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       21.6
+      ],
+      "screen": {
+       "x": -5.846,
+       "y": 0.65
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       13.6
+      ],
+      "screen": {
+       "x": -6.692,
+       "y": 0.653
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 0,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       17.6
+      ],
+      "screen": {
+       "x": -6.242,
+       "y": 0.651
+      },
+      "inFrame": false
+     }
+    ],
+    "props": []
+   },
+   "built": {
+    "planks": 28,
+    "rails": 3,
+    "posts": 37,
+    "barrels": 6,
+    "crates": 5,
+    "mast": 1,
+    "hammock": 1,
+    "washingLine": 2,
+    "flatStrakes": 11,
+    "coils": 4,
+    "nets": 2,
+    "lanterns": 7
+   },
    "numbers": {
     "kind": "ONE",
     "yawVariant": 12,
