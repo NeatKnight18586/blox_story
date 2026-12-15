@@ -513,6 +513,11 @@
   "r6json": "anims/r6.json",
   "ids": [
    {
+    "id": 180436148,
+    "name": "fall (Animate)",
+    "source": "catalog"
+   },
+   {
     "id": 180435571,
     "name": "idle (Animate)",
     "source": "catalog"
@@ -608,6 +613,11 @@
     "tse": "sit",
     "id": 178130996,
     "role": "sit (floor)"
+   },
+   "rbx_fall": {
+    "tse": "fall",
+    "id": 180436148,
+    "role": "fall (Animate)"
    },
    "rbx_climb": {
     "tse": "climb",
