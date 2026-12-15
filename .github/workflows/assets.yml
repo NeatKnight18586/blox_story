@@ -1056,7 +1056,7 @@ jobs:
         if: always()
         run: |
           git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
-          TD=cast2-tiles; MSG="CAST 2"; if [[ "${{ needs.lfcastreq.outputs.line }}" == *lfcast3* ]]; then TD=cast3-tiles; MSG="CAST 3"; fi if [[ "${{ needs.lfcastreq.outputs.line }}" == *lfcast4* ]]; then TD=cast4-tiles; MSG="CAST 4"; fi; mkdir -p review/last-floor/$TD
+          TD=cast2-tiles; MSG="CAST 2"; if [[ "${{ needs.lfcastreq.outputs.line }}" == *lfcast3* ]]; then TD=cast3-tiles; MSG="CAST 3"; fi; if [[ "${{ needs.lfcastreq.outputs.line }}" == *lfcast4* ]]; then TD=cast4-tiles; MSG="CAST 4"; fi; mkdir -p review/last-floor/$TD
           cp art-c/*_pair.png art-c/*_face.png art-c/HERO_*.png art-c/SCARF_*.png art-c/WARDROBE_*.png review/last-floor/$TD/ 2>/dev/null || true
           cp art-c/*_body34.png review/last-floor/$TD/ 2>/dev/null || true   # CAST 4: the 3/4 full body
           for k in R1a R2b R3b; do cp art-c/$k.png review/last-floor/$TD/hook-$k.png 2>/dev/null || true; done
