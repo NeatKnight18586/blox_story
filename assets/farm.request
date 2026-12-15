@@ -1,2 +1,2 @@
-cast deckset force
-# DECKSET ROUND 2: the frame dress projected group-frame points with the world camera (no lantern / prop ever landed in frame); fixed for D, D2, E (frame.worldFix); the 5 golden candidates (Ad A2d B C E2) stay frozen. The report now carries each frame's actor inputs so the goldens can be saved. 10 frames, one per shard. No golden saved in the farm.
+anim force
+# ANIM-1 review: animation library on the dressed deck set, golden DS-Ad composition: anim-sheet.png + anim.mp4 (360 frames = 18 per shard x 20 shards). castprep also fetches the Roblox Animate / emote KeyframeSequences (scripts/v2/anim-fetch.js). No cast lineup, no golden saved.
