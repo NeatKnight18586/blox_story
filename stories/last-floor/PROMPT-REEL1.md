@@ -24,4 +24,8 @@ RULES (LESSONS 0):
 6. FIX LIST: review/last-floor/reel-1-fixlist.md: one line per shot that uses a stand-in for a missing piece (e.g. "row 32: climbing → static pose on the stem (no climb cycle)"; "row 31: pool tub doesn't slide yet"; "crowds on the stem"; "giant hand carrying a kid"), and every soft-gate warning. Don't fix them.
 Before reporting: pull, open the contact sheet yourself with Read (and spot-check the reel's frames), and report what you SAW per sequence (S1–S8). Report: shots rendered, hard-gate failures (if any, named), the fix-list length, assumptions you made. Mark watches the reel and writes ONE fix list.
 Commit + push after each part. Keep the Co-Authored-By trailer; end with `git log -1 --format='%an <%ae>'`. STOP after the report.
+ADDENDUM (W-SETS 2 finished, run 49602971355, sets-sheet-2.png):
+- Your tier picks (assumptions, no more rounds): MIST #1 (84549432 + 17811728329), RAIN #1 (100180827708289 brick ranch house), WHITE #3 (138194213064990 small white house), GOLD #1 (11882184982 castle) with Crest's roof tub.
+- Fix in this session only if it blocks a shot: the stem lookup miss at az 234°/269° ("no stem at az …") that drops leaves/buildings. It's a bug, not a kit.
+- Put these straight onto reel-1-fixlist.md (known, owner judges in the reel): decks read as SNOW (flat tops, snowball puffs); the light doesn't rise with rank (Mist .394, Rain .389, White .411, Gold .420); Rain has no balconies; White is a single small house; Gold is a grey castle, not a golden palace; the tilt-strip tub is too small to read.
 ```
