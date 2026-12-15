@@ -1,0 +1,33 @@
+{
+ "pass": true,
+ "hard": [],
+ "frames": 6830,
+ "expected": 6830,
+ "black": 0,
+ "clearMin": 1.97,
+ "clearFails": [],
+ "gap": 0.0,
+ "assets": [],
+ "seams": {
+  "n": 19,
+  "maxMeanAbs": 20.958,
+  "over2": [
+   {
+    "frame": 3755,
+    "meanAbs": 20.958
+   },
+   {
+    "frame": 4438,
+    "meanAbs": 6.883
+   }
+  ]
+ },
+ "spfMean": 4.66,
+ "exposure": {
+  "base": 1.1064,
+  "k": 2,
+  "value": 1.2599,
+  "luma": 0.488
+ },
+ "errors": []
+}

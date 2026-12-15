@@ -1,0 +1,236 @@
+REEL sea-rope: 45 shots, 6830 frames at 60 fps, end 113.838 s; lock rows covered 72
+HARD GATES: PASS
+frames 6830/6830; black 0; clearance min 1.97; joint gap max 0.00000; seams 19 (max mean abs 20.958); s/frame 4.66; exposure {'base': 1.1064, 'k': 2, 'value': 1.2599, 'luma': 0.488}
+
+# 1    0.00 + 2.5s rows 1-1 D1      view light dusk  verbs - | Every night, the sea takes one rope. | luma 0.5104
+      soft: no still of the arm lifting ONE taut rope: D1 shows the arm among the fleet
+# 2    2.50 + 2.0s rows 2-2 R8      view light dusk  verbs - | Whoever's on the other end is gone. | luma 0.2857
+      soft: no drift / slack-rope preset: the ship does not drift off
+      soft: luma 0.29 (V1 .38-.62)
+# 3    4.55 + 2.1s rows 3-3 DS-B    deck light dusk  verbs hero:pull_rope@1.4 | Tonight, it's my little sister's rope. | luma 0.384
+      soft: sister stands on the same deck set (her ship is not built)
+      soft: HERO face 0.00
+      soft: HERO body 0.00
+      soft: SISTER face 0.00
+      soft: SISTER body 0.00
+# 4    6.63 + 2.9s rows 4-4 F3      view light dusk  verbs - | Our whole town is ships, roped together in a spiral. | luma 0.3071
+      soft: luma 0.31 (V1 .38-.62)
+# 5    9.56 + 3.0s rows 5-6 D5      view light dusk  verbs - | Babies sleep in nets. Their first word is "tight." | luma 0.3602
+      soft: no baby-net / toddler preset: D5 shows the crewed deck
+      soft: luma 0.36 (V1 .38-.62)
+# 6   12.60 + 2.4s rows 7-7 H4      view light dusk  verbs - | A wedding is two families tying their ships together. | luma 0.3928
+      soft: no two-families-tying preset: H4 shows the two ships
+# 7   14.97 + 2.1s rows 8-8 DS-E2   deck light dusk  verbs hero:look_around@1.6 | Dinner comes ship to ship on the washing line. | luma 0.4295
+      soft: no soup-pot-on-the-line preset
+      soft: HERO face 0.00
+      soft: HERO body 0.00
+# 8   17.08 + 4.0s rows 9-10 D5      view light dusk  verbs - | School is knot class. Every kid ties perfect knots blindfolded. | luma 0.3602
+      soft: no knot-class / blindfolded-kids preset
+      soft: luma 0.36 (V1 .38-.62)
+# 9   21.04 + 3.3s rows 11-12 DS-C    deck light dusk  verbs hero:shrug@0.4 | I tie the worst knot on the whole sea. Mine always slips. | luma 0.5778
+      soft: no lumpy-knot / slipping-knot close-up preset (knots kit exists, not a preset)
+      soft: HERO face 0.00
+      soft: HERO body 0.00
+#10   24.36 + 2.6s rows 13-14 DS-Ad   deck light dusk  verbs sister:cheer@0.9 | My little sister ties the best one. We call her Minnow. | luma 0.4501
+      soft: no perfect-knot close-up preset
+      soft: SISTER face 0.00
+      soft: SISTER body 0.00
+#11   26.93 + 2.0s rows 15-15 R8      view light dusk  verbs - | Every night, she tugs our rope twice. | luma 0.2857
+      soft: rope twitch not animated
+      soft: luma 0.29 (V1 .38-.62)
+#12   28.93 + 2.7s rows 16-18 DS-B    deck light night verbs sister:wave@0.2; hero:pull_rope@1.2 | "Still here?" I tug back twice. "Still tied." | luma 0.306
+      soft: luma 0.31 (V1 .38-.62)
+      soft: HERO face 0.00
+      soft: HERO body 0.00
+      soft: SISTER face 0.00
+      soft: SISTER body 0.00
+#13   31.60 + 1.3s rows 19-19 DS-A2d  deck light night verbs sister:look_around@0.8 | Minnow has one wish. | luma 0.2752
+      soft: luma 0.28 (V1 .38-.62)
+      soft: SISTER face 0.00
+      soft: SISTER body 0.00
+#14   32.93 + 1.6s rows 20-20 F3      view light dusk  verbs - | To see what's past the fog. | luma 0.3071
+      soft: no horizon / fog-wall preset: F3 has the fog line on top
+      soft: luma 0.31 (V1 .38-.62)
+#15   34.53 + 4.3s rows 21-22 DS-Ad   deck light dusk  verbs knotmaster:point@1.8; knotmaster:arms_cross@2.7 | Every dusk, the Knotmaster checks every knot. "Tight knots, safe ships," he says. | luma 0.4106
+      soft: KNOTMASTER face 0.00
+      soft: KNOTMASTER body 0.00
+      soft: hold 4.3 s
+#16   38.84 + 1.6s rows 23-23 D5      view light dusk  verbs - | Nobody looks over the side at night. | luma 0.3602
+      soft: backs-to-the-rail not staged
+      soft: luma 0.36 (V1 .38-.62)
+#17   40.41 + 1.5s rows 24-24 R8      view light dusk  verbs - | Some mornings, one rope hangs loose. | luma 0.2857
+      soft: no waterline / morning preset: dusk R8 rope
+      soft: luma 0.29 (V1 .38-.62)
+#18   41.96 + 2.7s rows 25-26 H4      view light dusk  verbs - | A ship is gone. We say it sailed on. | luma 0.3928
+      soft: no gap-in-the-spiral / waving-families preset
+#19   44.61 + 3.5s rows 27-28 F3      view light night verbs - | On clear nights, a new star blinks on the horizon. Nobody counts them. | luma 0.3071
+      soft: no horizon-light preset
+      soft: luma 0.31 (V1 .38-.62)
+#20   48.12 + 0.6s rows 29-29 DS-C    deck light night verbs hero:point@0.1 | I do. | luma 0.4645
+      soft: HERO face 0.00
+      soft: HERO body 0.00
+#21   48.73 + 1.6s rows 30-30 F3      view light dusk  verbs - | One star for every ship. | luma 0.3071
+      soft: no night F3 registered
+      soft: luma 0.31 (V1 .38-.62)
+#22   50.32 + 3.5s rows 31-32 DS-C    deck light dusk  verbs knotmaster:pull_rope@2.9 | This morning, Minnow's knot was picked half open. The Knotmaster tied it tighter. | luma 0.4356
+      soft: no picked-knot close-up preset
+      soft: KNOTMASTER face 0.00
+      soft: KNOTMASTER body 0.00
+#23   53.78 + 3.1s rows 33-34 DS-A2d  deck light night verbs hero:look_around@2.7 | So tonight, I do the one thing nobody does. I look over the side. | luma 0.3186
+      soft: luma 0.32 (V1 .38-.62)
+      soft: HERO face 0.00
+      soft: HERO body 0.00
+#24   56.85 + 1.5s rows 35-35 E1      view light dusk  verbs - | An eye looks back. | luma 0.5999
+      soft: no kraken-eye preset registered: E1 is the arm wrapping a mast
+#25   58.39 + 1.6s rows 36-36 B2      view light dusk  verbs - | It's bigger than our whole town. | luma 0.4972
+#26   59.95 + 3.8s rows 37-39 M1      view light dusk  verbs - | A tentacle curls around Minnow's rope. It isn't pulling. It's untying. | luma 0.5404
+      soft: tentacle on HER rope not shown: M1 wraps a neighbour mast
+#27   63.77 + 4.1s rows 40-41 F11     view light dusk  verbs - | Under us, the water is turning. At midnight, the middle of our spiral starts to sink. | luma 0.3244
+      soft: luma 0.32 (V1 .38-.62)
+#28   67.84 + 3.9s rows 42-43 F11b    view light dusk  verbs - | A whirlpool opens under the oldest ships. We circle down, rope by rope. | luma 0.3131
+      soft: ropes snapping taut not shown
+      soft: luma 0.31 (V1 .38-.62)
+#29   71.75 + 1.6s rows 44-44 DS-Ad   deck light night verbs knotmaster:point@0.0 | "Tighter!" the Knotmaster shouts. | luma 0.2952
+      soft: luma 0.30 (V1 .38-.62)
+      soft: KNOTMASTER face 0.00
+      soft: KNOTMASTER body 0.00
+#30   73.37 + 2.4s rows 45-46 D1      view light dusk  verbs - | The tentacle tugs at Minnow's knot. It won't open. | luma 0.5098
+      soft: tentacle tugging HER knot not shown
+#31   75.77 + 1.4s rows 47-47 DS-A2d  deck light night verbs sister:pull_rope@0.5 | She ties the best knot on the sea. | luma 0.2915
+      soft: luma 0.29 (V1 .38-.62)
+      soft: SISTER face 0.00
+      soft: SISTER body 0.00
+#32   77.19 + 1.7s rows 48-48 F11     view light dusk  verbs - | Her ship tips toward the middle. | luma 0.3245
+      soft: no tipping-ship preset
+      soft: luma 0.32 (V1 .38-.62)
+#33   78.92 + 1.6s rows 49-49 DS-C    deck light night verbs hero:look_around@0.3 | I count the stars one more time. | luma 0.4678
+      soft: HERO face 0.00
+      soft: HERO body 0.00
+#34   80.55 + 2.6s rows 50-51 F3      view light dusk  verbs - | Forty-one. Forty-one ships. All lit. | luma 0.3071
+      soft: forty-one lanterns not counted (no night F3 / clue preset)
+      soft: luma 0.31 (V1 .38-.62)
+#35   83.14 + 2.7s rows 52-53 E1      view light dusk  verbs - | The sea never took a ship. It only ever took the rope. | luma 0.5997
+      soft: no tentacle-nudges-ship / sinking-rope preset
+#36   85.85 + 4.1s rows 54-56 DS-C    deck light dusk  verbs hero:pull_rope@1.3 | I cut Minnow's knot. I tie mine instead. The worst knot on the whole sea. | luma 0.6001
+      soft: no cut-knot / held-up-knot close-up preset
+      soft: HERO face 0.00
+      soft: HERO body 0.00
+#37   89.92 + 1.7s rows 57-59 DS-B    deck light dusk  verbs hero:point@0.0; sister:pull_rope@0.8 | "Pull!" She pulls. It slips. | luma 0.3919
+      soft: HERO face 0.00
+      soft: HERO body 0.00
+      soft: SISTER face 0.00
+      soft: SISTER body 0.00
+#38   91.65 + 3.4s rows 60-60 F11b    view light dusk  verbs - | Her ship spins free, past the whirlpool, into the fog. | luma 0.3131
+      soft: no ship-spins-into-fog preset
+      soft: luma 0.31 (V1 .38-.62)
+#39   95.04 + 2.0s rows 61-62 DS-C    deck light dusk  verbs hero:pull_rope@0.1 | Two tugs. Then the rope goes slack. | luma 0.5802
+      soft: no slack-rope-in-hands close-up
+      soft: HERO face 0.00
+      soft: HERO body 0.00
+#40   97.01 + 2.5s rows 63-63 H4      view light dusk  verbs - | I run ship to ship, tying my knot on every rope. | luma 0.3928
+      soft: no running-gangplanks preset
+#41   99.51 + 2.1s rows 64-65 F3      view light dusk  verbs - | "Pull!" The whole town lets go. | luma 0.3071
+      soft: no whole-fleet-pulls / ropes-slip preset
+      soft: luma 0.31 (V1 .38-.62)
+#42  101.63 + 4.2s rows 66-68 DS-B    deck light dusk  verbs knotmaster:pull_rope@2.2; hero:laugh@3.4 | Except the Knotmaster. His knot is too good. I tie him a bad one. | luma 0.367
+      soft: comedy two-shot
+      soft: luma 0.37 (V1 .38-.62)
+      soft: HERO face 0.00
+      soft: HERO body 0.00
+      soft: KNOTMASTER face 0.44
+      soft: KNOTMASTER body 0.00
+#43  105.80 + 1.9s rows 69-69 F3      view light dusk  verbs - | Our spiral opens like a flower. | luma 0.3071
+      soft: no top-down mirror / bloom-outward preset
+      soft: luma 0.31 (V1 .38-.62)
+#44  107.73 + 1.8s rows 70-70 F11b    view light dusk  verbs - | The whirlpool closes behind us. | luma 0.3131
+      soft: no funnel-closes / kraken-sinks preset
+      soft: luma 0.31 (V1 .38-.62)
+#45  109.51 + 4.3s rows 71-72 DS-C    deck light dusk  verbs hero:look_around@3.3 | Every night, the sea took one rope. Tonight, we gave it all of them. | luma 0.6014
+      soft: no empty-rope / blinking-lantern close-up
+      soft: HERO face 0.00
+      soft: HERO body 0.00
+      soft: hold 4.3 s
+
+SEAMS over 2/255 (soft): [{"frame": 3755, "meanAbs": 20.958}, {"frame": 4438, "meanAbs": 6.883}]
+
+v2:plan (every check, reported):
+  
+  > v2:plan
+  > node scripts/v2/plan.js --story sea-rope
+  
+  ┌─────────┬───────┬───────┬────────┬──────┬─────────┬────────────────┬───────────┬───────┬─────────┐
+  │ (index) │ id    │ beat  │ t      │ dur  │ size    │ move           │ loc       │ speed │ subject │
+  ├─────────┼───────┼───────┼────────┼──────┼─────────┼────────────────┼───────────┼───────┼─────────┤
+  │ 0       │ 'S01' │ false │ 0      │ 2.5  │ 'wide'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 1       │ 'S02' │ false │ 2.5    │ 2.05 │ 'wide'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 2       │ 'S03' │ false │ 4.55   │ 2.08 │ 'close' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 3       │ 'S04' │ false │ 6.63   │ 2.93 │ 'wide'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 4       │ 'S05' │ false │ 9.57   │ 3.03 │ 'close' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 5       │ 'S06' │ false │ 12.6   │ 2.37 │ 'wide'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 6       │ 'S07' │ false │ 14.97  │ 2.12 │ 'close' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 7       │ 'S08' │ false │ 17.08  │ 3.95 │ 'close' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 8       │ 'S09' │ false │ 21.03  │ 3.32 │ 'close' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 9       │ 'S10' │ false │ 24.35  │ 2.58 │ 'close' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 10      │ 'S11' │ false │ 26.93  │ 2    │ 'close' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 11      │ 'S12' │ false │ 28.93  │ 2.67 │ 'close' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 12      │ 'S13' │ false │ 31.6   │ 1.33 │ 'close' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 13      │ 'S14' │ false │ 32.93  │ 1.6  │ 'wide'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 14      │ 'S15' │ false │ 34.53  │ 4.3  │ 'wide'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 15      │ 'S16' │ false │ 38.83  │ 1.58 │ 'wide'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 16      │ 'S17' │ false │ 40.42  │ 1.53 │ 'close' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 17      │ 'S18' │ false │ 41.95  │ 2.67 │ 'wide'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 18      │ 'S19' │ false │ 44.62  │ 3.5  │ 'wide'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 19      │ 'S20' │ false │ 48.12  │ 0.62 │ 'close' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 20      │ 'S21' │ false │ 48.73  │ 1.58 │ 'wide'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 21      │ 'S22' │ false │ 50.32  │ 3.47 │ 'close' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 22      │ 'S23' │ false │ 53.78  │ 3.07 │ 'close' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 23      │ 'S24' │ false │ 56.85  │ 1.53 │ 'close' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 24      │ 'S25' │ false │ 58.38  │ 1.57 │ 'wide'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 25      │ 'S26' │ false │ 59.95  │ 3.82 │ 'close' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 26      │ 'S27' │ false │ 63.77  │ 4.08 │ 'wide'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 27      │ 'S28' │ false │ 67.85  │ 3.9  │ 'wide'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 28      │ 'S29' │ false │ 71.75  │ 1.62 │ 'close' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 29      │ 'S30' │ false │ 73.37  │ 2.4  │ 'close' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 30      │ 'S31' │ false │ 75.77  │ 1.43 │ 'close' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 31      │ 'S32' │ false │ 77.2   │ 1.72 │ 'wide'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 32      │ 'S33' │ false │ 78.92  │ 1.63 │ 'close' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 33      │ 'S34' │ false │ 80.55  │ 2.58 │ 'wide'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 34      │ 'S35' │ false │ 83.13  │ 2.72 │ 'wide'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 35      │ 'S36' │ false │ 85.85  │ 4.07 │ 'close' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 36      │ 'S37' │ false │ 89.92  │ 1.73 │ 'close' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 37      │ 'S38' │ false │ 91.65  │ 3.38 │ 'wide'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 38      │ 'S39' │ false │ 95.03  │ 1.98 │ 'close' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 39      │ 'S40' │ false │ 97.02  │ 2.5  │ 'wide'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 40      │ 'S41' │ false │ 99.52  │ 2.12 │ 'wide'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 41      │ 'S42' │ false │ 101.63 │ 4.17 │ 'close' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 42      │ 'S43' │ false │ 105.8  │ 1.93 │ 'wide'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 43      │ 'S44' │ false │ 107.73 │ 1.78 │ 'wide'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 44      │ 'S45' │ false │ 109.52 │ 4.32 │ 'close' │ 'static-drift' │ undefined │ 0     │ ''      │
+  └─────────┴───────┴───────┴────────┴──────┴─────────┴────────────────┴───────────┴───────┴─────────┘
+  WARN  S01: wide shot with no tagged character in the foreground
+  WARN  S02: wide shot with no tagged character in the foreground
+  WARN  S04: wide shot with no tagged character in the foreground
+  WARN  S06: wide shot with no tagged character in the foreground
+  WARN  S14: wide shot with no tagged character in the foreground
+  WARN  S15: wide shot with no tagged character in the foreground
+  WARN  S16: wide shot with no tagged character in the foreground
+  WARN  S18: wide shot with no tagged character in the foreground
+  WARN  S19: wide shot with no tagged character in the foreground
+  WARN  S21: wide shot with no tagged character in the foreground
+  WARN  S25: wide shot with no tagged character in the foreground
+  WARN  S27: wide shot with no tagged character in the foreground
+  WARN  S28: wide shot with no tagged character in the foreground
+  WARN  S32: wide shot with no tagged character in the foreground
+  WARN  S34: wide shot with no tagged character in the foreground
+  WARN  S35: wide shot with no tagged character in the foreground
+  WARN  S38: wide shot with no tagged character in the foreground
+  WARN  S40: wide shot with no tagged character in the foreground
+  WARN  S41: wide shot with no tagged character in the foreground
+  WARN  S43: wide shot with no tagged character in the foreground
+  WARN  S44: wide shot with no tagged character in the foreground
+  WARN  pace v. silence of 0.55 s at 1.95 s (> 0.4 s between words)
+  WARN  pace v. silence of 0.49 s at 4.06 s (> 0.4 s between words)
+  WARN  pace v. silence of 0.45 s at 6.18 s (> 0.4 s between words)
+  WARN  pace v. silence of 0.41 s at 9.15 s (> 0.4 s between words)
+  WARN  pace v. silence of 0.47 s at 102.64 s (> 0.4 s between words)
+  WARN  pace v. silence of 0.41 s at 105.40 s (> 0.4 s between words)
