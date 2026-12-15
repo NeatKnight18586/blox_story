@@ -333,9 +333,9 @@ export const facePack6 = () => PACK6;
 export const packImage6 = f => { if (typeof f !== 'string' || !PACK6) return null; const im = PACK6[f] ?? PACK6[CLASSIC_OF[f]] ?? PACK6[ALIAS6[f]]; if (im) return im;
   if (PACK_COMPOSE && f.includes('|')) { const c = PACK_COMPOSE(f); if (c) { PACK6[f] = c; return c; } } return null; };
 const cache6 = new Map();
-export function faceMaterial6(f, tier = 'hero', skin = '#f6c9a0', {blink = false, talk = null, browStyle = null} = {}) {
-  const key = (packImage6(f) ? 'pack|' : '') + JSON.stringify(browStyle ? [f, tier, darkSkin(skin), blink, talk, browStyle, DASH6] : [f, tier, darkSkin(skin), blink, talk, DASH6]); if (cache6.has(key)) return cache6.get(key);
-  let mat; const pk = packImage6(f);
+export function faceMaterial6(f, tier = 'hero', skin = '#f6c9a0', {blink = false, talk = null, browStyle = null, blinkVector = false} = {}) {   // blinkVector (opt-in, YWA reel): a pack face has no closed-eye art, so a blink frame is drawn as the vector face with closed arcs (default: the pack image, as before)
+  const pkOf = g => (blink && blinkVector ? null : packImage6(g)), key = (pkOf(f) ? 'pack|' : (blink && blinkVector ? 'bv|' : '')) + JSON.stringify(browStyle ? [f, tier, darkSkin(skin), blink, talk, browStyle, DASH6] : [f, tier, darkSkin(skin), blink, talk, DASH6]); if (cache6.has(key)) return cache6.get(key);
+  let mat; const pk = pkOf(f);
   if (pk && typeof document !== 'undefined') { const px = TIER_PX[tier] ?? 512, c = document.createElement('canvas'); c.width = c.height = px; c.getContext('2d').drawImage(pk, 0, 0, px, px);
     const tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 8; mat = new T.MeshBasicMaterial({map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2}); mat.userData.facePack = true; }
   else if (typeof document === 'undefined') mat = new T.MeshBasicMaterial({transparent: true, opacity: 0});
@@ -346,8 +346,8 @@ export function faceMaterial6(f, tier = 'hero', skin = '#f6c9a0', {blink = false
 }
 // HERO v2: actor.browStyle 'hero' = the thin grey brows; actor.faceDrop = studs the whole face decal sits lower on the head, so the eyes + brows land in the
 // clear skin band under the fringe (the approved hair covers everything above ~.14 studs from the head centre)
-export function setFace6(actor, f, {blink = false, talk = null} = {}) {
+export function setFace6(actor, f, {blink = false, talk = null, blinkVector = false} = {}) {
   const tier = actor.tier === 'hero' ? 'hero' : 'mid', skin = actor.skin ?? '#f6c9a0', o = {browStyle: actor.browStyle ?? null};
   if (!actor.faceLayer) { const m = new T.Mesh(decalGeometry5(), faceMaterial6(f, tier, skin, o)); m.name = 'face_decal'; m.renderOrder = 2; m.position.y = HEAD.centre - (actor.faceDrop ?? 0); actor.pivots.head.add(m); actor.faceLayer = m; }
-  actor.faceLayer.material = faceMaterial6(f, tier, skin, {blink, talk, ...o}); actor.faceLayer.position.y = HEAD.centre - (PACK_DROP != null && actor.faceDrop && packImage6(f) ? PACK_DROP : actor.faceDrop ?? 0);   // R2a: the pack's eyes / brows sit in the clear band under the fringe with a smaller drop actor.face = f; actor.faceBlink = blink; actor.faceTalk = talk; return actor;
+  actor.faceLayer.material = faceMaterial6(f, tier, skin, {blink, talk, blinkVector, ...o}); actor.faceLayer.position.y = HEAD.centre - (PACK_DROP != null && actor.faceDrop && packImage6(f) ? PACK_DROP : actor.faceDrop ?? 0);   // R2a: the pack's eyes / brows sit in the clear band under the fringe with a smaller drop actor.face = f; actor.faceBlink = blink; actor.faceTalk = talk; return actor;
 }

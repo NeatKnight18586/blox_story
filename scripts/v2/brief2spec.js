@@ -387,6 +387,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : d; }, slug = arg('story');
   if (!slug) { console.error('usage: brief2spec.js --story <slug> [--brief f] [--cues f] [--out f]'); process.exit(2); }
   const brief = parseBrief(readFileSync(arg('brief', `stories/${slug}/BRIEF.md`), 'utf8')), cues = JSON.parse(readFileSync(arg('cues', `stories/${slug}/cues.json`), 'utf8'));
+  if (brief.rows.some(r => /(?:^|·)\s*loc\s*:\s*(TH|AG|HO)\b/.test(r.notes ?? ''))) {   // REEL mode (YWA-REEL-1): the Greek locations TH / AG / HO = presets (engine/ywapresets.js), shots staged per row; plan / render through scripts/v2/ywa-reel*.js
+    const {ywaReelSpec} = await import('./ywa-reel-spec.js'), r = ywaReelSpec(brief, cues, {slug, words: cueWords(cues)});
+    for (const e of r.errors) console.error('ERROR ' + e); for (const s of r.soft) console.log('NOTE ' + s);
+    if (r.errors.length) process.exit(1);
+    const out = arg('out', `stories/${slug}/episode.json`); writeFileSync(out, JSON.stringify(r.spec, null, 1) + '\n');
+    console.log(`wrote ${out}: ${r.spec.shots.length} shots (REEL mode), ${r.soft.filter(x => / MISSING/.test(x)).length} MISSING, ${r.soft.filter(x => / ASSUMPTION/.test(x)).length} ASSUMPTION, end ${r.spec.end} s`); process.exit(0);
+  }
   const {spec, errors, missing, tplLog} = briefToSpec(brief, cues, loadLibrary('.'), {slug});
   if (missing.locations.length || missing.props.length) { console.error('MISSING from the set library (not invented):'); if (missing.locations.length) console.error('  locations: ' + missing.locations.join(', ')); if (missing.props.length) console.error('  props: ' + missing.props.join(', ')); }
   for (const e of errors) console.error('ERROR ' + e);
