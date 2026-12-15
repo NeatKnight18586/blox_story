@@ -1,0 +1,411 @@
+{
+ "_meta": {
+  "rows": [
+   2,
+   3,
+   4
+  ],
+  "only": [],
+  "local": false,
+  "w": 540,
+  "h": 960
+ },
+ "_build": {
+  "errors": [],
+  "items": {},
+  "materials": {
+   "stone": "white_sandstone_blocks_02",
+   "marble": "marble_01",
+   "earth": "dry_ground_01",
+   "ground": "G2 grass_ground",
+   "wood": "wood_table_worn"
+  },
+  "agora": {
+   "tris": 4424
+  },
+  "temple": {
+   "id": 2858677739,
+   "size": [
+    40.7,
+    14,
+    30.9
+   ]
+  },
+  "store": {
+   "used": [
+    {
+     "id": 11889362267,
+     "role": "chariot G122",
+     "size": [
+      4.55,
+      4.1,
+      9.52
+     ]
+    },
+    {
+     "id": 633342608,
+     "role": "house G19",
+     "size": [
+      16.41,
+      7.5,
+      16.7
+     ]
+    },
+    {
+     "id": 73534949077766,
+     "role": "amphora G61",
+     "size": [
+      1.74,
+      2.3,
+      1.22
+     ]
+    },
+    {
+     "id": 73534949077766,
+     "role": "amphora G61",
+     "size": [
+      1.74,
+      2.3,
+      1.22
+     ]
+    },
+    {
+     "id": 73534949077766,
+     "role": "amphora G61",
+     "size": [
+      1.74,
+      2.3,
+      1.22
+     ]
+    },
+    {
+     "id": 99168734403554,
+     "role": "hand mirror G174",
+     "size": [
+      0.65,
+      0.15,
+      1.5
+     ]
+    }
+   ],
+   "missing": []
+  },
+  "cypress": {
+   "id": "procedural column card (slim, pointed)",
+   "n": 14
+  },
+  "house": {
+   "tris": 3075
+  },
+  "cypressTheatre": 103,
+  "medusa": {
+   "size": [
+    8.38,
+    12.5,
+    4.39
+   ]
+  },
+  "crowd": {
+   "n": 300,
+   "variants": 10,
+   "kids": 4,
+   "youngShare": 0.62,
+   "bushy": 0,
+   "tris": 1682508
+  },
+  "pet": {
+   "size": [
+    1.95,
+    1.96,
+    2.3
+   ],
+   "head": [
+    -0.01,
+    1.62,
+    0.33
+   ],
+   "headSize": [
+    0.68,
+    0.69,
+    0.88
+   ],
+   "fwdYaw": -0.022,
+   "r": 0.136,
+   "parts": 52
+  },
+  "previs": {
+   "statues": [
+    {
+     "i": 1,
+     "beanie": false
+    },
+    {
+     "i": 2,
+     "beanie": false
+    },
+    {
+     "i": 3,
+     "beanie": false
+    },
+    {
+     "i": 4,
+     "beanie": false
+    },
+    {
+     "i": 5,
+     "beanie": false
+    },
+    {
+     "i": 6,
+     "beanie": true
+    },
+    {
+     "i": 7,
+     "beanie": false
+    },
+    {
+     "i": 8,
+     "beanie": false
+    },
+    {
+     "i": 9,
+     "beanie": false
+    },
+    {
+     "i": 10,
+     "beanie": false
+    }
+   ],
+   "axe": {
+    "hidden": 38,
+    "of": 232
+   }
+  },
+  "axe": {
+   "hidden": 38,
+   "of": 232
+  },
+  "tris": 3451781
+ },
+ "_info": {
+  "env": {
+   "key": "H1",
+   "id": "lonely_road_afternoon_puresky",
+   "name": "Lonely Road Afternoon (Pure Sky)",
+   "file": "lonely_road_afternoon_puresky_1k.hdr",
+   "w": 1024,
+   "h": 512,
+   "sunU": 0.6,
+   "sunEl": 32,
+   "exposure": 1.12,
+   "hdriSunEl": 9,
+   "sunColor": "#ffd9b4"
+  },
+  "sun": {
+   "phiDeg": 54,
+   "el": 32,
+   "color": "#ffd9b4",
+   "psiDeg": 119
+  },
+  "exposure": 1.12,
+  "errors": [],
+  "pack": {
+   "loaded": 18,
+   "missing": 0,
+   "error": null
+  }
+ },
+ "_buildSec": 76,
+ "2a": {
+  "file": "R02a.png",
+  "pass": true,
+  "fails": [],
+  "gate": {
+   "pass": true,
+   "rule": {
+    "min": 0.08,
+    "union": [
+     "kidpair"
+    ],
+    "unocc": [
+     "kidpair"
+    ],
+    "hide": [],
+    "need": []
+   },
+   "covered": 0.6937,
+   "unoccluded": {
+    "kidpair": 1
+   },
+   "clearance": 5.22,
+   "pixels": {
+    "kidpair": 68068,
+    "stageset": 60758
+   }
+  },
+  "sol": {
+   "ok": true,
+   "slide": 0,
+   "tried": 1,
+   "why": null
+  },
+  "cam": {
+   "pos": [
+    4.29,
+    6.99,
+    -9.75
+   ],
+   "target": [
+    2.96,
+    6.71,
+    -15.07
+   ],
+   "fov": 26.00000000000001,
+   "sunAngle": 101
+  },
+  "lt": 0,
+  "size": "CU",
+  "shot": "CLOSE",
+  "beat": "story",
+  "heights": {},
+  "faces": [
+   {
+    "id": "heroKid",
+    "face": 1,
+    "facing": 0.97
+   }
+  ],
+  "sunAngle": 101,
+  "subjects": [
+   "HERO-KID"
+  ],
+  "sec": 7
+ },
+ "3a": {
+  "file": "R03a.png",
+  "pass": true,
+  "fails": [],
+  "gate": {
+   "pass": true,
+   "rule": {
+    "min": 0.08,
+    "union": [
+     "medusa"
+    ],
+    "unocc": [
+     "medusa"
+    ],
+    "hide": [],
+    "need": []
+   },
+   "covered": 0.7146,
+   "unoccluded": {
+    "medusa": 1
+   },
+   "clearance": 14.6,
+   "pixels": {
+    "medusa": 73009,
+    "stageset": 40660,
+    "other": 75
+   }
+  },
+  "sol": {
+   "ok": true,
+   "slide": 0,
+   "tried": 1,
+   "why": null
+  },
+  "cam": {
+   "pos": [
+    2.08,
+    14.62,
+    -2.5
+   ],
+   "target": [
+    -0.63,
+    14.07,
+    -17.87
+   ],
+   "fov": 26.00000000000001,
+   "sunAngle": 105
+  },
+  "lt": 0,
+  "size": "CU",
+  "shot": "CLOSE",
+  "beat": "story",
+  "heights": {},
+  "faces": [
+   {
+    "id": "medusa",
+    "face": 1,
+    "facing": 0.99
+   }
+  ],
+  "sunAngle": 105,
+  "subjects": [
+   "MEDUSA"
+  ],
+  "sec": 3
+ },
+ "4a": {
+  "file": "R04a.png",
+  "pass": true,
+  "fails": [],
+  "gate": {
+   "pass": true,
+   "rule": {
+    "min": 0.08,
+    "union": [
+     "medusa"
+    ],
+    "unocc": [
+     "medusa"
+    ],
+    "hide": [],
+    "need": []
+   },
+   "covered": 0.4151,
+   "unoccluded": {
+    "medusa": 1
+   },
+   "clearance": 19.14,
+   "pixels": {
+    "medusa": 35825,
+    "house": 157,
+    "stageset": 58462,
+    "other": 34158
+   }
+  },
+  "sol": {
+   "ok": true,
+   "slide": 0,
+   "tried": 1,
+   "why": null
+  },
+  "cam": {
+   "pos": [
+    7.05,
+    23.21,
+    18.35
+   ],
+   "target": [
+    -0.64,
+    13.99,
+    -17.83
+   ],
+   "fov": 30.000000000000004,
+   "sunAngle": 103
+  },
+  "lt": 0,
+  "size": "ECU",
+  "shot": "DETAIL",
+  "beat": "story",
+  "heights": {},
+  "faces": [],
+  "sunAngle": 103,
+  "subjects": [
+   "MEDUSA-HAIR"
+  ],
+  "sec": 4
+ }
+}
