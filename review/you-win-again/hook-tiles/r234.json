@@ -137,43 +137,53 @@
    "statues": [
     {
      "i": 1,
-     "beanie": false
+     "beanie": false,
+     "pose": "idle"
     },
     {
      "i": 2,
-     "beanie": false
+     "beanie": false,
+     "pose": "shrug"
     },
     {
      "i": 3,
-     "beanie": false
+     "beanie": false,
+     "pose": "thinker"
     },
     {
      "i": 4,
-     "beanie": false
+     "beanie": false,
+     "pose": "idle"
     },
     {
      "i": 5,
-     "beanie": false
+     "beanie": false,
+     "pose": "point"
     },
     {
      "i": 6,
-     "beanie": true
+     "beanie": true,
+     "pose": "idle"
     },
     {
      "i": 7,
-     "beanie": false
+     "beanie": false,
+     "pose": "wave"
     },
     {
      "i": 8,
-     "beanie": false
+     "beanie": false,
+     "pose": "idle"
     },
     {
      "i": 9,
-     "beanie": false
+     "beanie": false,
+     "pose": "sit"
     },
     {
      "i": 10,
-     "beanie": false
+     "beanie": false,
+     "pose": "idle"
     }
    ],
    "axe": {
@@ -215,7 +225,7 @@
    "error": null
   }
  },
- "_buildSec": 76,
+ "_buildSec": 56,
  "2a": {
   "file": "R02a.png",
   "pass": true,
@@ -279,14 +289,16 @@
   "subjects": [
    "HERO-KID"
   ],
-  "sec": 7
+  "sec": 5
  },
  "3a": {
   "file": "R03a.png",
-  "pass": true,
-  "fails": [],
+  "pass": false,
+  "fails": [
+   "visibility: covered 0.5755, unoccluded {\"medusa\":0.974}, clearance 1.86, need [\"kidpair\"]"
+  ],
   "gate": {
-   "pass": true,
+   "pass": false,
    "rule": {
     "min": 0.08,
     "union": [
@@ -296,44 +308,49 @@
      "medusa"
     ],
     "hide": [],
-    "need": []
+    "need": [
+     "kidpair"
+    ]
    },
-   "covered": 0.7146,
+   "covered": 0.5755,
    "unoccluded": {
-    "medusa": 1
+    "medusa": 0.974
    },
-   "clearance": 14.6,
+   "clearance": 1.86,
    "pixels": {
-    "medusa": 73009,
-    "stageset": 40660,
-    "other": 75
+    "kidpair": 1621,
+    "medusa": 46174,
+    "stageset": 31959,
+    "other": 51
    }
   },
   "sol": {
    "ok": true,
-   "slide": 0,
-   "tried": 1,
+   "slide": 0.5,
+   "tried": 2,
    "why": null
   },
   "cam": {
    "pos": [
-    2.08,
-    14.62,
-    -2.5
+    3.9,
+    2.66,
+    11.43
    ],
    "target": [
-    -0.63,
-    14.07,
-    -17.87
+    -0.21,
+    12.26,
+    -17.8
    ],
-   "fov": 26.00000000000001,
-   "sunAngle": 105
+   "fov": 34.561882704239906,
+   "sunAngle": 107
   },
   "lt": 0,
-  "size": "CU",
-  "shot": "CLOSE",
+  "size": "M",
+  "shot": "GROUP",
   "beat": "story",
-  "heights": {},
+  "heights": {
+   "medusa": 0.714
+  },
   "faces": [
    {
     "id": "medusa",
@@ -341,7 +358,7 @@
     "facing": 0.99
    }
   ],
-  "sunAngle": 105,
+  "sunAngle": 107,
   "subjects": [
    "MEDUSA"
   ],
@@ -364,16 +381,14 @@
     "hide": [],
     "need": []
    },
-   "covered": 0.4151,
+   "covered": 0.6625,
    "unoccluded": {
     "medusa": 1
    },
-   "clearance": 19.14,
+   "clearance": 16.34,
    "pixels": {
-    "medusa": 35825,
-    "house": 157,
-    "stageset": 58462,
-    "other": 34158
+    "medusa": 69337,
+    "stageset": 59575
    }
   },
   "sol": {
@@ -384,17 +399,17 @@
   },
   "cam": {
    "pos": [
-    7.05,
-    23.21,
-    18.35
+    1.79,
+    16.36,
+    -3.61
    ],
    "target": [
-    -0.64,
-    13.99,
-    -17.83
+    -0.21,
+    14.34,
+    -17.84
    ],
-   "fov": 30.000000000000004,
-   "sunAngle": 103
+   "fov": 24,
+   "sunAngle": 107
   },
   "lt": 0,
   "size": "ECU",
@@ -402,10 +417,10 @@
   "beat": "story",
   "heights": {},
   "faces": [],
-  "sunAngle": 103,
+  "sunAngle": 107,
   "subjects": [
    "MEDUSA-HAIR"
   ],
-  "sec": 4
+  "sec": 2
  }
 }
