@@ -37,9 +37,10 @@ for (const [role, R] of Object.entries(CAST.roles)) for (const [v, entry] of Obj
   if (entry.missing) { rep.looks[id] = {rendered: false, fail: 'asset_loaded FAIL ' + id + ': ' + entry.missing}; console.log(id, rep.looks[id].fail); continue; }
   try {
     const r = await page.evaluate(l => window.__lfcast.show(l), [{entry: HERO, name: 'hero', x: -2.25}, {entry, name: id, x: 2.25}]);
+    const vis = await page.evaluate(l => window.__lfcast.visibility(1, l), listed(entry));   // CAST 3 fix: measured in the state the tiles are shot in (before them)
     await shot(`${id}_pair`, 'group', 0, 400, 400); await shot(`${id}_body`, 'body', 1, 300, 480); await shot(`${id}_face`, 'face', 1, 300, 300);
     rep.looks[id] = {rendered: true, scarf: r[1].scarf ?? null, build: {assets: r[1].assets ?? null, cloth: r[1].cloth ?? null, head: r[1].head ? {missing: r[1].head.missing, hair: r[1].head.hair?.id ?? null, hat: r[1].head.hat?.id ?? null, extras: (r[1].head.extras ?? []).map(x => x.id), hatFit: r[1].head.hatFit ?? null} : null},
-      audit: await page.evaluate(() => window.__lfcast.audit(1)), colour: await page.evaluate(() => window.__lfcast.colourStats(1)), visibility: await page.evaluate(l => window.__lfcast.visibility(1, l), listed(entry)), ms: Date.now() - t0, errors: perr.slice(errs0, errs0 + 4)};
+      audit: await page.evaluate(() => window.__lfcast.audit(1)), colour: await page.evaluate(() => window.__lfcast.colourStats(1)), visibility: vis, ms: Date.now() - t0, errors: perr.slice(errs0, errs0 + 4)};
   } catch (e) { rep.looks[id] = {rendered: false, fail: String(e.message ?? e).slice(0, 400), errors: perr.slice(errs0, errs0 + 4)}; }
   console.log(id, rep.looks[id].rendered ? 'rendered' : 'FAIL', JSON.stringify({fail: rep.looks[id].fail, colour: rep.looks[id].colour, face: rep.looks[id].audit?.face, bad: rep.looks[id].audit?.bad?.length, visible: rep.looks[id].visibility?.items?.map(x => `${x.role} ${x.id} ${x.pass ? 'OK' : 'INVISIBLE'} ${x.regionShare ?? ''}`)}).slice(0, 600));
 }

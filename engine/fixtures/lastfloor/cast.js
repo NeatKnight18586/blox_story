@@ -41,7 +41,18 @@ async function show(list) {
     applyPoseSample(r.a, samplePose('idle', 0), {position: [x, 0, 0], yaw: 0}); scene.add(r.a.root); r.a.root.updateMatrixWorld(true);
     cast.push({a: r.a, rep: r.rep, x, scale: entry.preset?.scale ?? 1}); reps.push(r.rep);
   }
+  await mapsReady();   // CAST 3 fix (run 49449602098): never shoot before every texture has arrived
   return reps;
+}
+// CAST 3 (run 49449602098: Mom / Dad / the 13-year-old came out BALD in the first pair tile, hats missing, while the face CU and the gate, taken later, showed them):
+// Roblox hair / hat maps load asynchronously (engine/roblox.js robloxTexture → TextureLoader) and their materials use alphaTest .5, so until a first-time map arrives
+// the empty texture's alpha 0 discards the whole item. Wait for every map of every built actor; one that never loads is a hard FAIL naming its source (LESSONS 4).
+async function mapsReady(timeoutMs = 30000) {
+  const pending = () => { const l = []; for (const c of cast) c.a.root.traverse(o => { if (!o.isMesh) return; for (const m of [].concat(o.material)) { const t = m?.map; if (t && !(t.image && (t.image.width ?? 0) > 0)) l.push(t.userData?.src ?? t.uuid); } }); return [...new Set(l)]; };
+  const t0 = performance.now(); let p = pending();
+  while (p.length && performance.now() - t0 < timeoutMs) { await new Promise(r => setTimeout(r, 50)); p = pending(); }
+  if (p.length) throw Error('asset_loaded FAIL: texture never loaded: ' + p.join(', '));
+  for (const c of cast) c.a.root.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (m?.map) m.map.needsUpdate = true; });
 }
 function frameBox(B, w, h, pad = 1.05) {   // fit a box from the front (yaw 0), a little above eye level
   const c = B.getCenter(new T.Vector3()), s = B.getSize(new T.Vector3()), f = camera.fov * Math.PI / 180, asp = w / h;
@@ -100,7 +111,8 @@ function visibility(i, listed = {}) {
   const HB = new T.Box3().setFromObject(head, true), hs = HB.getSize(new T.Vector3()), hc = HB.getCenter(new T.Vector3());
   const headR = new T.Box3(new T.Vector3(hc.x - hs.x * .8, HB.min.y - hs.y * .6, hc.z - hs.z * .8), new T.Vector3(hc.x + hs.x * .8, HB.max.y + hs.y * 1.2, hc.z + hs.z * .8));
   const add = (role, id, obj, mode, region) => { if (!obj) { out.push({role, id: String(id), loaded: false, px: 0, pass: false, why: 'not built (no mesh)'}); return; }
-    const r = maskShare(i, mode, meshesOf(obj), region); out.push({role, id: String(id), loaded: true, tris: Math.round(trisOf(obj)), ...r, pass: r.inRegion > 0 && r.regionShare >= .01}); };
+    const r = maskShare(i, mode, meshesOf(obj), region), maps = meshesOf(obj).flatMap(m => [].concat(m.material)).filter(m => m?.map), mapsLoaded = maps.every(m => (m.map.image?.width ?? 0) > 0);
+    out.push({role, id: String(id), loaded: true, tris: Math.round(trisOf(obj)), mapsLoaded, ...r, pass: mapsLoaded && r.inRegion > 0 && r.regionShare >= .01}); };   // a map not loaded = not drawn in a shot (alphaTest)
   if (listed.hair) add('hair', listed.hair, ck.hair, 'face', headR);
   if (listed.hat) add('hat', listed.hat, ck.hat, 'face', headR);
   (listed.extras ?? []).forEach((id, k) => add('extra', id, ck.extras?.[k], 'face', headR));

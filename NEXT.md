@@ -21,9 +21,11 @@ Current episode: stories/sea-rope ("The Sea Takes One Rope"): script.txt + voice
 ## Process
 Previs before animatic, sequence by sequence, owner approves each: HOOK (F1–F4) → MIDDLE → CLIMAX + PAYOFF → FINAL render. One phase per session; save as you go; the farm (20 shards, keywords on LINE 1 of assets/farm.request) always commits review images; the session opens its own sheets before reporting (LESSONS 1).
 
-## Where we are (2026-12-15, CAST 2 session)
-- Episode: stories/last-floor, branch claude/noobified-last-floor. HOOK APPROVED (R1a, R2b, R3b); hook match 0 again (run 49419175218).
-- TIER SCARF built: parts/scarf.js (opt-in, child of the R6 torso, ROOTS / MIST / RAIN / WHITE / GOLD), cast entry `scarf: "<tier>"`; tests/v2/scarf.test.js.
-- MESH DIAGNOSIS: free catalog accessory meshes are `version 7.00` COREMESH chunk v2 = Draco-compressed; third_party/blockrig/mesh.js:179 throws (no decoder), roblox-fetch.js:108 meshOf turns it into "mesh … missing" (review/last-floor/mesh-diag.json).
-- CAST 2 look-dev FAILED its gate (run 49419175218): only 4 NPC-model shirts pass the palette rules -> Mom, Dad, 13-yo 0 looks, Gold kid 1, Crest 3. Sheet review/last-floor/cast-sheet-2.png, notes cast2-review.md.
-- NEXT STEP: Mark decides the shirt source (relax the top lightness rule for adults / allow paid shirts / more NPC models / a Draco decoder for v7 items), then re-run lfcast.
+## Where we are (2026-12-15, CAST 3 session)
+- Episode: stories/last-floor, branch claude/noobified-last-floor. HOOK APPROVED (R1a, R2b, R3b); hook match 0 again (run 49449602098).
+- WARDROBE KIT built: parts/wardrobe.js (opt-in; 8 tops + 3 bottoms as data on the R6 classic template, no text ops, palette rules); cast entry `wardrobe`; tests/v2/wardrobe.test.js.
+- Hair + hats PINNED by id (data/roblox.json lastfloorCast3, roblox-fetch.js --pinned); farm keyword `lfcast3` (no search, no picker). Scarf: slimmer roll, bluer RAIN.
+- VISIBILITY GATE on every listed hair / hat / scarf. Run 49449602098: 14/15 PASS, FAIL Dad b hair 376548738 (hidden under the Stetson). Sheet review/last-floor/cast-sheet-3.png, notes cast3-review.md.
+- Found + fixed after the run (not re-rendered): first-time hair / hat textures were shot before they loaded (alphaTest → bald pair tiles); the fixture now waits for every map.
+- Picks proposed: CREST a, MOM a, DAD a (red hat band to swap), GOLD KID a, NEW13 a (apricot reads near skin: recolour).
+- NEXT STEP: Mark picks / decides (Mom's hair tone vs the silver-haired hero, Dad's hat, New13's colour), then re-run `lfcast3` for clean tiles.

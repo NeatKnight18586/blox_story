@@ -81,3 +81,10 @@ Colour lab run 48681710979 + hook sheet run 48686609380. Diagnosis: haze applied
 - Farm run 49419175218: all jobs success; gates: 11/15 looks asset_loaded FAIL (shirt pool), ROOTS options not rendered, scarf strip PASS (on GOLDKID a), hook match 0 x3, no scripts PASS, distinct PASS.
 - Mesh diag: accessory 86414820275391 (scarf search, neck), mesh 82015663039922, 192965 B, header "version 7.00", COREMESH v2 (192901 B Draco, magic DRACO), LODS v1; parseMesh throws at third_party/blockrig/mesh.js:179.
 - By eye: review/last-floor/cast2-review.md.
+
+## 2026-12-15 CAST 3 session (wardrobe kit + full cast look-dev)
+- parts/wardrobe.js (opt-in): garments as data (tee, collared, cardigan, dress, apron, overalls, tunic, waistcoat; trousers, work, skirt) → rect / poly / circle ops on the R6 classic 585x559 template → pure rasterizer (fabric noise, panel edges). engine/cast5.js `entry.wardrobe` (clothe `images`, the same composite path as Roblox templates; auditCast allows wardrobe maps). Swatches scripts/v2/wardrobe-swatch.js → review/last-floor/wardrobe/. Tests tests/v2/wardrobe.test.js.
+- cast/lastfloor.json hand-written: 5 roles x 3 wardrobe looks; colour families Crest green/blue/grey, Mom sea-glass/teal, Dad olive/khaki/brown, Gold kid pink/violet, New13 apricot.
+- data/roblox.json `lastfloorCast3` + roblox-fetch.js `--pinned` (exact ids + 4 store models); farm `lfcast3` route in assets.yml (prep pinned, cast shard + swatches, collect → cast-sheet-3, cast3-tiles, cast3.txt / cast3-sheet.json).
+- Visibility gate: engine/fixtures/lastfloor/cast.js `visibility(i, listed)` (mask render, item px in its head / bust region ≥ 1 %). Scarf: tube .135/.15 → .095/.105, ring path in to the neck, RAIN #7C8EA0 → #6A8AB4.
+- Run 49449602098: 14/15 looks PASS; FAIL Dad b hair 376548738 (0.49 % under the Stetson). Hook 0/0/0. By eye: bald first pair tiles (texture race, fixed in the fixture after the run: show() waits for maps; gate before shots + mapsLoaded). Defects: Dad a straw hat red band, Stetson rainbow, Gold kid b lilac pigtails, New13 b two-tone bob, New13 apricot near skin, Mom hair vs the silver-haired hero.
