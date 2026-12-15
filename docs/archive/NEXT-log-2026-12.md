@@ -75,3 +75,9 @@ Colour lab run 48681710979 + hook sheet run 48686609380. Diagnosis: haze applied
 ## CAST session (2026-12-11)
 - Part 1: store6 port, files only (engine/store6.js, engine/cast5.js, scripts/v2/store-import.js, scripts/v2/noscripts.js, tests/v2/store6.test.js, tests/v2/cast5.test.js; roblox-fetch.js store route + --catalog <section>, data/roblox.json castHero + store, engine/roblox.js 'clothing' + its roblox.test.js hunk). golden:check PASS run 48709898710.
 - Part 2 code: roblox-fetch opt-ins (free, neck, kwTypes, exclude, --storeDiscover), lf-cast-pick.py, fixture lastfloor/cast.html, lf-cast.js, lf-cast-join.py, assets.yml lfcast jobs. Farm run 48712931739: prep OK (188 free catalog items, 69 readable; 36 free store models digested, no scripts), picker crashed (python3 -I, no numpy) -> no looks; hook regression match 0 x3. Fixes committed, not re-run (one farm run rule).
+
+## 2026-12-15 CAST 2 (tier scarf, mesh diagnosis, cast look-dev re-run)
+- parts/scarf.js + engine/cast5.js entry.scarf (opt-in) + tests/v2/scarf.test.js; scripts/v2/mesh-diag.js + lfcastprep step; picker / driver / join / collect for cast-sheet-2 (cast2-* files).
+- Farm run 49419175218: all jobs success; gates: 11/15 looks asset_loaded FAIL (shirt pool), ROOTS options not rendered, scarf strip PASS (on GOLDKID a), hook match 0 x3, no scripts PASS, distinct PASS.
+- Mesh diag: accessory 86414820275391 (scarf search, neck), mesh 82015663039922, 192965 B, header "version 7.00", COREMESH v2 (192901 B Draco, magic DRACO), LODS v1; parseMesh throws at third_party/blockrig/mesh.js:179.
+- By eye: review/last-floor/cast2-review.md.

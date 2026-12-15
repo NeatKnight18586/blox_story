@@ -21,10 +21,9 @@ Current episode: stories/sea-rope ("The Sea Takes One Rope"): script.txt + voice
 ## Process
 Previs before animatic, sequence by sequence, owner approves each: HOOK (F1–F4) → MIDDLE → CLIMAX + PAYOFF → FINAL render. One phase per session; save as you go; the farm (20 shards, keywords on LINE 1 of assets/farm.request) always commits review images; the session opens its own sheets before reporting (LESSONS 1).
 
-## Where we are (2026-12-11, CAST session)
-- Episode: stories/last-floor, branch claude/noobified-last-floor. HOOK APPROVED (R1a, R2b, R3b).
-- CAST PART 1 DONE: store6 port (files only from sea-rope, PREFLIGHT §3.2); npm test PASS; golden:check PASS on the farm (run 48709898710, all 6 frames dE 0).
-- CAST PART 2 FAILED (run 48712931739), chain stopped: the picker ran as `python3 -I` (numpy hidden) so cast/lastfloor.json was never written and the cast shard failed. Fixed in assets.yml (not re-run).
-- Found on that run: 0 free classic SHIRTS in the catalog (shirts only from the 36 free Creator Store NPC models); 119 of 188 free accessories (all 11 scarves) unreadable ("mesh missing", likely Draco v7 meshes); prep took 59m46s of 60 (limit now 120).
-- Hook regression after the port: R1a / R2b / R3b match 0. No scripts imported (100 digests).
-- NEXT STEP: Mark decides: re-run `lfcast` as is (Crest / Gold kid scarf slots will FAIL: no readable free scarf), or approve a Draco mesh decoder for v7 accessories / allow paid scarves. Sheet: review/last-floor/cast-sheet.png.
+## Where we are (2026-12-15, CAST 2 session)
+- Episode: stories/last-floor, branch claude/noobified-last-floor. HOOK APPROVED (R1a, R2b, R3b); hook match 0 again (run 49419175218).
+- TIER SCARF built: parts/scarf.js (opt-in, child of the R6 torso, ROOTS / MIST / RAIN / WHITE / GOLD), cast entry `scarf: "<tier>"`; tests/v2/scarf.test.js.
+- MESH DIAGNOSIS: free catalog accessory meshes are `version 7.00` COREMESH chunk v2 = Draco-compressed; third_party/blockrig/mesh.js:179 throws (no decoder), roblox-fetch.js:108 meshOf turns it into "mesh … missing" (review/last-floor/mesh-diag.json).
+- CAST 2 look-dev FAILED its gate (run 49419175218): only 4 NPC-model shirts pass the palette rules -> Mom, Dad, 13-yo 0 looks, Gold kid 1, Crest 3. Sheet review/last-floor/cast-sheet-2.png, notes cast2-review.md.
+- NEXT STEP: Mark decides the shirt source (relax the top lightness rule for adults / allow paid shirts / more NPC models / a Draco decoder for v7 items), then re-run lfcast.
