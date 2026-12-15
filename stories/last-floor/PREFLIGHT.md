@@ -204,3 +204,10 @@ After the hook: store6 port decision + C-NEW (Opus), then the approved NEW KITs,
 - SCARVES = OUR OWN RECOLOURABLE TIER SCARF (option d): one scarf mesh (a small opt-in prop attached to the R6 torso/neck, shading under the shared look), recoloured per tier: Roots brown, Mist grey, Rain blue-grey, White, Gold. No text or logos. Crest, the Gold kid and every crowd kid use it (PICTURE_LOCK rows 5, 19, 23, 43…). It replaces catalog scarves for the whole episode.
 - DIAGNOSE (no new dependency): check ONE failing catalog accessory's mesh header/version and report whether the "compressed (Draco, v7) mesh" guess is right. Decide on a decoder later.
 
+## CAST 2 DECISIONS (Mark, 2026-12-15)
+- CLOTHES = OUR OWN WARDROBE KIT: simple R6 classic shirt/pants designs (textures on the standard R6 shirt/pants templates, drawn in-repo) in the episode palette, with seams/buttons/pockets/collars/aprons but NO text, logos or symbols. Hair + hats still from the Creator Store (store6). The Draco decoder is NOT approved now (it can't fix shirts anyway; decide after this episode).
+- CREST: keep look c's TOP HAT (116538314513981) + LONG BLOND HAIR (376526888); replace the gold floral suit with a wardrobe outfit so the GOLD scarf stands out (e.g. a smart cream/ivory or soft-green waistcoat + collar; no red).
+- GOLD KID: redo from the wardrobe, clearly distinct from Crest (different colour family + hair); no "$" or other prints.
+- NEW GATE: every listed hair/hat/accessory must be VISIBLE in the render (Crest b's hair loaded with no error but did not draw).
+- Scarf polish (small): a slimmer roll (less "neck pillow"); push RAIN a bit bluer so it separates from MIST.
+
