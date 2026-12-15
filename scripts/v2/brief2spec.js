@@ -16,6 +16,7 @@ import {parseTpl, KINDS as TPL_KINDS} from '../../engine/camtpl.js';
 import {KINDS as CREATURE_KINDS} from '../../parts/creatures.js';
 import {keyArt, anchor as cityAnchor} from '../../parts/city/plan.js';
 import {GOV_VERBS, FB_VERBS} from '../../engine/acting6.js';
+import {reelSpec, loadReelInputs} from './reel2spec.js';   // SEA-ROPE REEL mode (SPEC FLAGS `sea: reel`): shots = presets (engine/seapresets.js)
 // fearbell pass 2 (owner A4, format ≥ 7 + a WORLD setting naming parts/city): Brief locations resolve to the city sets (parts/locations/city.json anchors,
 // heroHouse, cityClassroom, cityDining, the diner counter and bus stop kits); first matching keyword wins ([location file, city anchor]).
 export const CITY_LOC = [[/classroom|school room/i, ['cityClassroom']], [/dining|dinner|kitchen/i, ['cityDining']], [/suburb/i, ['city', 'suburbStreet']], [/hero (house|home)|\byard\b|porch/i, ['city', 'heroHouse']],
@@ -140,6 +141,7 @@ export function cityCam(loc, anc, root = '.') {
 export function briefToSpec(brief, cues, lib, {slug, root = '.'} = {}) {
   const errors = [], tplLog = [], missing = {locations: [], props: []}, E = (where, msg) => errors.push(`${where}: ${msg}`);
   const words = cueWords(cues), {meta, world, rows} = brief;
+  if (brief.flags?.sea === 'reel') { const R = reelSpec(brief, cues, loadReelInputs(root, slug ?? meta.slug, words)); if (meta.slug && slug && meta.slug !== slug) R.errors.unshift(`META: slug "${meta.slug}" ≠ story folder "${slug}"`); return {spec: R.spec, errors: [...(brief.flagErrors ?? []), ...R.errors], missing, tplLog, soft: R.soft, covered: R.covered}; }   // REEL: presets, not actor shots
   if (meta.slug && slug && meta.slug !== slug) E('META', `slug "${meta.slug}" ≠ story folder "${slug}"`);
   if (!rows.length) E('BEATS', 'no table rows');
   // WORLD: locations + props against the set library
@@ -411,10 +413,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : d; }, slug = arg('story');
   if (!slug) { console.error('usage: brief2spec.js --story <slug> [--brief f] [--cues f] [--out f]'); process.exit(2); }
   const brief = parseBrief(readFileSync(arg('brief', `stories/${slug}/BRIEF.md`), 'utf8')), cues = JSON.parse(readFileSync(arg('cues', `stories/${slug}/cues.json`), 'utf8'));
-  const {spec, errors, missing, tplLog} = briefToSpec(brief, cues, loadLibrary('.'), {slug});
+  const {spec, errors, missing, tplLog, soft, covered} = briefToSpec(brief, cues, loadLibrary('.'), {slug});
   if (missing.locations.length || missing.props.length) { console.error('MISSING from the set library (not invented):'); if (missing.locations.length) console.error('  locations: ' + missing.locations.join(', ')); if (missing.props.length) console.error('  props: ' + missing.props.join(', ')); }
   for (const e of errors) console.error('ERROR ' + e);
   for (const l of tplLog ?? []) console.log('TPL ' + l);
+  for (const l of soft ?? []) console.log('SOFT ' + l);   // reel mode: reported, never blocking
+  if (covered) console.log(`REEL lock rows covered: ${covered.length}`);
   if (errors.length || missing.locations.length || missing.props.length) process.exit(1);
   const out = arg('out', `stories/${slug}/episode.json`); writeFileSync(out, JSON.stringify(spec, null, 1) + '\n');
   console.log(`wrote ${out}: ${spec.shots.length} shots, ${spec.emphasis6.length} emphasis words, end ${spec.end} s`);

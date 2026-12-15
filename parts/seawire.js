@@ -13,7 +13,7 @@
 import {createKnot, ropeLine, ropeAt as lineAt, knotCentre} from './knots.js';
 
 const D = Math.PI / 180, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-export const VIEW_ALIAS = {H4: 'HERO34', D5: 'DECK', F1: 'F1_dusk', D1: 'D', F11: 'W4', F11b: 'W2'};   // the owner's frame names → fixture ids (HERO34 cand 3 = H4, DECK3 cand 4 = D5, kraken view D, SEA-2 whirl t = 4)
+export const VIEW_ALIAS = {H4: 'HERO34', D5: 'DECK', F1: 'F1_dusk', D1: 'D', F11: 'W4', F11b: 'W2', F3: 'F1_dusk', R8: 'ROPE', E1: 'E'};   // REEL (opt-in names): F3 / R8 / E1 = the owner's frame names (M1 = the kraken motion clip) (engine/seapresets.js)   // the owner's frame names → fixture ids (HERO34 cand 3 = H4, DECK3 cand 4 = D5, kraken view D, SEA-2 whirl t = 4)
 export const needsFleet = spec => !!(spec.fleet || spec.kraken || spec.under || spec.whirl || spec.tod);
 
 // the fixture page, in the episode's own renderer / scene / camera
