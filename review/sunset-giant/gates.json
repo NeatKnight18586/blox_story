@@ -1,0 +1,238 @@
+{
+ "A1-front": {
+  "cam": [
+   -0.15,
+   27.02,
+   111.91
+  ],
+  "dir": [
+   0,
+   -0.02,
+   -1
+  ],
+  "fov": 34,
+  "aboveRidge": null,
+  "share": 0.4993518518518518,
+  "unoccluded": 0.9598362600854295,
+  "clearance": 27.27422025097584,
+  "heroFound": false,
+  "eye": [
+   -3.08,
+   39.07,
+   13.35
+  ],
+  "pass": {
+   "share": true,
+   "unoccluded": true,
+   "clearance": true
+  },
+  "minShare": 0.25
+ },
+ "A2-34": {
+  "cam": [
+   -0.15,
+   27.02,
+   111.91
+  ],
+  "dir": [
+   0,
+   -0.02,
+   -1
+  ],
+  "fov": 34,
+  "aboveRidge": null,
+  "share": 0.5101234567901235,
+  "unoccluded": 0.9458082975679543,
+  "clearance": 27.27422025097584,
+  "heroFound": false,
+  "eye": [
+   6.22,
+   39.07,
+   12.21
+  ],
+  "pass": {
+   "share": true,
+   "unoccluded": true,
+   "clearance": true
+  },
+  "minShare": 0.25
+ },
+ "A3-side": {
+  "cam": [
+   -0.15,
+   27.02,
+   111.91
+  ],
+  "dir": [
+   0,
+   -0.02,
+   -1
+  ],
+  "fov": 34,
+  "aboveRidge": null,
+  "share": 0.3810493827160494,
+  "unoccluded": 0.932477341389728,
+  "clearance": 27.27422025097584,
+  "heroFound": false,
+  "eye": [
+   13.35,
+   39.07,
+   3.08
+  ],
+  "pass": {
+   "share": true,
+   "unoccluded": true,
+   "clearance": true
+  },
+  "minShare": 0.25
+ },
+ "A4-back": {
+  "cam": [
+   -0.15,
+   27.02,
+   111.91
+  ],
+  "dir": [
+   0,
+   -0.02,
+   -1
+  ],
+  "fov": 34,
+  "aboveRidge": null,
+  "share": 0.4654012345679012,
+  "unoccluded": 0.9572752666328085,
+  "clearance": 27.27422025097584,
+  "heroFound": false,
+  "eye": [
+   3.08,
+   39.07,
+   -13.35
+  ],
+  "pass": {
+   "share": true,
+   "unoccluded": true,
+   "clearance": true
+  },
+  "minShare": 0.25
+ },
+ "B1-neutral": {
+  "cam": [
+   -1.35,
+   38.62,
+   44.91
+  ],
+  "dir": [
+   -0.07,
+   -0.05,
+   -1
+  ],
+  "fov": 30,
+  "aboveRidge": null,
+  "share": 0.9753703703703703,
+  "unoccluded": 1,
+  "clearance": 29.958074008727255,
+  "heroFound": false,
+  "eye": [
+   -3.08,
+   39.07,
+   13.35
+  ],
+  "pass": {
+   "share": true,
+   "unoccluded": true,
+   "clearance": true
+  },
+  "minShare": 0.25
+ },
+ "B2-tired": {
+  "cam": [
+   -1.35,
+   38.62,
+   44.91
+  ],
+  "dir": [
+   -0.07,
+   -0.05,
+   -1
+  ],
+  "fov": 30,
+  "aboveRidge": null,
+  "share": 0.9767592592592592,
+  "unoccluded": 1,
+  "clearance": 29.964893208684863,
+  "heroFound": false,
+  "eye": [
+   -3.08,
+   39.07,
+   13.35
+  ],
+  "pass": {
+   "share": true,
+   "unoccluded": true,
+   "clearance": true
+  },
+  "minShare": 0.25
+ },
+ "B3-smile": {
+  "cam": [
+   -1.35,
+   38.62,
+   44.91
+  ],
+  "dir": [
+   -0.07,
+   -0.05,
+   -1
+  ],
+  "fov": 30,
+  "aboveRidge": null,
+  "share": 0.9753703703703703,
+  "unoccluded": 1,
+  "clearance": 29.96050447247015,
+  "heroFound": false,
+  "eye": [
+   -3.08,
+   39.07,
+   13.35
+  ],
+  "pass": {
+   "share": true,
+   "unoccluded": true,
+   "clearance": true
+  },
+  "minShare": 0.25
+ },
+ "C-frame0": {
+  "cam": [
+   38.15,
+   3.22,
+   -33.75
+  ],
+  "dir": [
+   -0.83,
+   0.21,
+   0.51
+  ],
+  "fov": 62,
+  "aboveRidge": {
+   "share": 0.054344135802469135,
+   "unoccluded": 0.919691825541917
+  },
+  "share": 0.21753086419753087,
+  "unoccluded": 0.40084742147843766,
+  "clearance": 3.2242202494857173,
+  "heroFound": true,
+  "eye": [
+   -341.33,
+   325.52,
+   165.54
+  ],
+  "pass": {
+   "share": true,
+   "unoccluded": true,
+   "clearance": true
+  },
+  "note": "C: the giant rises behind the ridge by design; unoccluded is judged on its part above the ridge line (y > 196) + the hero; full-body figure kept as `unoccluded`",
+  "minShare": 0.08
+ }
+}

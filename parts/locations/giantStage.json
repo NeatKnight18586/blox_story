@@ -1,0 +1,58 @@
+{
+ "note": "Sunset Game GIANT LOOK-DEV stage: open snowy ground under the dusk sky for the Ice Giant turntable + face tiles; a far snowy titan mountain on the horizon.",
+ "colour": "dusk amber",
+ "looks": [
+  "dusk"
+ ],
+ "ground": {
+  "size": [
+   220,
+   220
+  ],
+  "at": [
+   0,
+   0
+  ],
+  "mat": "#e4ebf3"
+ },
+ "mountain": {
+  "at": [
+   -420,
+   0,
+   240
+  ],
+  "r": 120,
+  "h": 160,
+  "seed": 11
+ },
+ "props": [],
+ "lights": [],
+ "anchors": {
+  "street": {
+   "position": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "views": {
+  "establish": {
+   "position": [
+    0,
+    30,
+    120
+   ],
+   "target": [
+    0,
+    25,
+    0
+   ],
+   "fov": 40
+  }
+ },
+ "skyDist": 760,
+ "lookMap": {
+  "dusk": "dusk"
+ }
+}
