@@ -1,2 +1,2 @@
-anim force
-# ANIM-1 round 5: same frames (round 4 passed); commits the animation fetch report (http per id, keyframes, joints, easing, official vs TSE clip comparison) as review/sea-rope/anim-fetch.json.
+reel force
+# REEL (2026-12-16): sea-rope 45-shot low-res animatic from BRIEF.md via brief2spec reel mode + v2:plan (reported) + 20 shards; outputs review/sea-rope/animatic.mp4, reel-sheet.png, reel.txt, gates-reel.json.
