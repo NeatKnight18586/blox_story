@@ -179,7 +179,7 @@
    "gap": 4.440892098500626e-16,
    "rendered": true,
    "bytes": 745415,
-   "ms": 21048,
+   "ms": 20962,
    "luma": 0.494,
    "measured": {
     "height": 0.703,
@@ -196,7 +196,7 @@
    "gap": 4.440892098500626e-16,
    "rendered": true,
    "bytes": 746225,
-   "ms": 33524,
+   "ms": 25737,
    "luma": 0.494,
    "measured": {
     "height": 0.704,
@@ -213,7 +213,7 @@
    "gap": 4.965068306494546e-16,
    "rendered": true,
    "bytes": 744059,
-   "ms": 33738,
+   "ms": 21224,
    "luma": 0.404,
    "measured": {
     "height": 0.839,
@@ -230,7 +230,7 @@
    "gap": 1.5700924586837752e-16,
    "rendered": true,
    "bytes": 741763,
-   "ms": 21156,
+   "ms": 33200,
    "luma": 0.41,
    "measured": {
     "height": 0.897,
@@ -247,7 +247,7 @@
    "gap": 2.7755575615628914e-17,
    "rendered": true,
    "bytes": 742843,
-   "ms": 20709,
+   "ms": 32795,
    "luma": 0.407,
    "measured": {
     "height": 0.885,
@@ -264,7 +264,7 @@
    "gap": 1.3517848686956845e-15,
    "rendered": true,
    "bytes": 795255,
-   "ms": 20584,
+   "ms": 31988,
    "luma": 0.436,
    "measured": {
     "height": 0.712,
@@ -281,7 +281,7 @@
    "gap": 4.996003610813204e-16,
    "rendered": true,
    "bytes": 789183,
-   "ms": 19312,
+   "ms": 32660,
    "luma": 0.449,
    "measured": {
     "height": 0.7,
@@ -298,7 +298,7 @@
    "gap": 2.220446049250313e-16,
    "rendered": true,
    "bytes": 796015,
-   "ms": 18433,
+   "ms": 25172,
    "luma": 0.434,
    "measured": {
     "height": 0.661,
@@ -315,7 +315,7 @@
    "gap": 4.577566798522237e-16,
    "rendered": true,
    "bytes": 756627,
-   "ms": 21084,
+   "ms": 21056,
    "luma": 0.482,
    "measured": {
     "height": 0.756,
@@ -332,7 +332,7 @@
    "gap": 4.449557262054371e-16,
    "rendered": true,
    "bytes": 752032,
-   "ms": 20352,
+   "ms": 20803,
    "luma": 0.486,
    "measured": {
     "height": 0.739,
@@ -349,7 +349,7 @@
    "gap": 4.742874840267547e-16,
    "rendered": true,
    "bytes": 758832,
-   "ms": 30332,
+   "ms": 28518,
    "luma": 0.482,
    "measured": {
     "height": 0.755,
@@ -366,7 +366,7 @@
    "gap": 8.881784197001252e-16,
    "rendered": true,
    "bytes": 745028,
-   "ms": 18965,
+   "ms": 21085,
    "luma": 0.493,
    "measured": {
     "height": 0.705,
@@ -383,7 +383,7 @@
    "gap": 4.447513086340866e-16,
    "rendered": true,
    "bytes": 755184,
-   "ms": 21328,
+   "ms": 32554,
    "luma": 0.488,
    "measured": {
     "height": 0.727,
@@ -400,7 +400,7 @@
    "gap": 4.44092597968927e-16,
    "rendered": true,
    "bytes": 750162,
-   "ms": 28484,
+   "ms": 18244,
    "luma": 0.492,
    "measured": {
     "height": 0.715,
@@ -417,7 +417,7 @@
    "gap": 4.972820174300706e-16,
    "rendered": true,
    "bytes": 747474,
-   "ms": 25181,
+   "ms": 19743,
    "luma": 0.487,
    "measured": {
     "height": 0.724,
@@ -434,7 +434,7 @@
    "gap": 2.220513810852149e-16,
    "rendered": true,
    "bytes": 745749,
-   "ms": 20841,
+   "ms": 20905,
    "luma": 0.495,
    "measured": {
     "height": 0.708,
@@ -451,7 +451,7 @@
    "gap": 4.965068306494546e-16,
    "rendered": true,
    "bytes": 824534,
-   "ms": 25674,
+   "ms": 21611,
    "luma": 0.445,
    "measured": {
     "height": 0.646,
@@ -468,7 +468,7 @@
    "gap": 4.965068306494546e-16,
    "rendered": true,
    "bytes": 827725,
-   "ms": 25580,
+   "ms": 32688,
    "luma": 0.448,
    "measured": {
     "height": 0.65,
@@ -485,7 +485,7 @@
    "gap": 4.440892098500626e-16,
    "rendered": true,
    "bytes": 825160,
-   "ms": 21838,
+   "ms": 21427,
    "luma": 0.444,
    "measured": {
     "height": 0.646,
