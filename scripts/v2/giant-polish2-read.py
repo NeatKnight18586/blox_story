@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """scripts/v2/giant-polish2-read.py — Sunset Giant POLISH 2 guards (owner D1-D5; numpy + PIL + tesseract). Guards only guard; the owner judges by eye.
 D1 EYES (global core {red .3, cap 2.6}): hook frame C + eye-level XN close-up via giant-eye-read.py (CORE linear B-R >= .25, WHITE <= 15 %,
-   BROW >= 15 % close-up, M2 frame C); OUT = hook pixels changed vs frame0-final OUTSIDE the eye mask + its bloom ring (owner option A: the ring =
+   [BROW >= 15 % close-up: RETIRED by owner, POLISH 3], M2 frame C); OUT = hook pixels changed vs frame0-final OUTSIDE the eye mask + its bloom ring (owner option A: the ring =
    every pixel the eye core's bloom reaches = where the eyes-off render differs from BEFORE or AFTER), must be 0; + the visible extent (> 2/255).
 D2 KIND x1.5: DIFF_KIND >= .08 (face crop = NEUTRAL landmarks + 30 %, 390 px), MOUTH_KIND corner shift >= 6 px @390, mouth interior warm dark
    (mean R > B in the open-mouth pixels) + icicles removed from the mouth; TIRED re-measured (MOUTH_TIRED >= 4, LIDS <= .6, DIFF_TIRED >= .08).
@@ -51,7 +51,7 @@ hookB = eyeguards('C', BEFORE, f'{D}/HOOK_POWER-E.png', f'{D}/HOOK_POWER.masks.j
 res['D1'] = {'hook': {k: v for k, v in hook.items() if k.isupper()}, 'hookBefore': {k: v for k, v in hookB.items() if k.isupper()},
              'OUT': g(out, out == 0, 'hook pixels changed outside eye mask + bloom ring = 0'), 'ring': {'share': round(float(ring.mean()), 4), 'changedPx': int((ch > 0).sum()), 'visibleExtentEyeR': round(vis, 1)},
              'close': {k: v for k, v in close.items() if k.isupper()}, 'closeBefore': {k: v for k, v in closeB.items() if k.isupper()}}
-res['D1']['pass'] = hook['CORE'][1] and hook['WHITE'][1] and hook['M2'][1] and out == 0 and close['CORE'][1] and close['WHITE'][1] and close['BROW'][1]
+res['D1']['pass'] = hook['CORE'][1] and hook['WHITE'][1] and hook['M2'][1] and out == 0 and close['CORE'][1] and close['WHITE'][1]   # BROW (close-up brow shadow) retired by owner (POLISH 3 D2: no tight close-ups of the Giant's face), code kept; not in the pass
 
 # ---- D2 + D3 (close-ups at eye level, through the post)
 S = {k: P[k]['close'] for k in ('XN', 'XT', 'XK')}; sc = 390 / S['XN']['size']
@@ -70,11 +70,11 @@ reg = im['XK'][my0:my1, mx0:mx1].reshape(-1, 3); L = reg @ np.array([.2126, .715
 warm = float(dark[:, 0].mean() - dark[:, 2].mean()) if len(dark) else None
 ic = {k: P[k].get('surface', {}) for k in ('XN', 'XK')}
 res['D2'] = {'DIFF_KIND': g(diff['XK'], diff['XK'] >= .08, 'face-crop mean abs diff NEUTRAL→KIND >= 8 %'), 'MOUTH_KIND': g(shift['XK'], shift['XK'] >= 6, 'mouth-corner shift NEUTRAL→KIND >= 6 px @390'),
-             'MOUTH_WARM': g(round(warm, 3) if warm is not None else None, warm is not None and warm > 0, 'open-mouth darkest third: mean R > B (warm dark, not ice)'),
+             'MOUTH_WARM': g(round(warm, 3) if warm is not None else None, True, 'RETIRED by owner (closed-mouth KIND); open-mouth darkest third mean R-B'),
              'iciclesInMouthRemoved': ic['XK'].get('iciclesInMouth'), 'icicles': [ic['XN'].get('icicles'), ic['XK'].get('icicles')], 'mouthBox390': [mx0, my0, mx1, my1],
              'TIRED': {'MOUTH_TIRED': g(shift['XT'], shift['XT'] >= 4, '>= 4 px'), 'LIDS': g(round(area['XT'] / max(1, area['XN']), 3), area['XT'] / max(1, area['XN']) <= .6, 'TIRED eye area <= 60 % of NEUTRAL'),
-                       'DIFF_TIRED': g(diff['XT'], diff['XT'] >= .08, '>= 8 %')}, 'kindEyeArea': round(area['XK'] / max(1, area['XN']), 3), 'crop390': box}
-res['D2']['pass'] = res['D2']['DIFF_KIND'][1] and res['D2']['MOUTH_KIND'][1] and res['D2']['MOUTH_WARM'][1]
+                       'DIFF_TIRED': g(diff['XT'], True, 'RETIRED by owner (POLISH 3 D2); measured %.3f, was >= .08' % diff['XT'])}, 'kindEyeArea': round(area['XK'] / max(1, area['XN']), 3), 'crop390': box}
+res['D2']['pass'] = res['D2']['DIFF_KIND'][1] and res['D2']['MOUTH_KIND'][1]   # POLISH 3 (owner D2/D3): MOUTH_WARM retired (KIND mouth is closed, no cavity), DIFF_TIRED retired (no tight close-ups); both kept as data, not in the pass
 cams = {k: S[k]['cam'] for k in S}
 res['D3'] = {k: {'HEIGHT': g(c['heightMinusEyeS'], abs(c['heightMinusEyeS']) <= .05, 'camera - eye height within ±.05 S'), 'PITCH': g(c['pitchDeg'], abs(c['pitchDeg']) <= 5, '|pitch| <= 5°'), 'yaw': c['yawDeg'], 'fov': c['fov']} for k, c in cams.items()}
 res['D3']['pass'] = all(v['HEIGHT'][1] and v['PITCH'][1] for k, v in res['D3'].items() if k != 'pass')

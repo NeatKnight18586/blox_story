@@ -278,9 +278,10 @@ export async function build({v, face, want}) {
   // (what covers the Giant's face box: the Giant alone vs everything in front, sprites + lines included) and the gaze (angle between the
   // head's forward and the line from the eyes to the hero's head, + the headRot that would aim at it); v.itMark (owner D4) = frost letters
   // (parts/frostletters.js makeFrostWord, itMarkAt) formed on the beard front, facing the shot camera, + letter masks (visible, flat).
-  if (want.shot) { const SW = 1080, SH = 1920, shots = Array.isArray(want.shot) ? want.shot : [want.shot]; out.shots = [];
+  if (want.shot) { const SW0 = 1080, SH0 = 1920, shots = Array.isArray(want.shot) ? want.shot : [want.shot]; out.shots = [];
     const FL = v.itMark ? await import('/parts/frostletters.js') : null, FR = FL ? await FL.preloadFrost(new URL('/', location.href)) : null;
-    for (const sh of shots) { eyeM.uniforms.uC.value.setRGB(...ev.tint.map(x => x * ev.gain * (ev.gainC ?? 1)), T.LinearSRGBColorSpace);
+    for (const sh of shots) { const SW = sh.size?.[0] ?? SW0, SH = sh.size?.[1] ?? SH0;   // POLISH 3 opt-in: sh.size [w, h] (the eye ECU is a landscape strip)
+      eyeM.uniforms.uC.value.setRGB(...ev.tint.map(x => x * ev.gain * (ev.gainC ?? 1)), T.LinearSRGBColorSpace);
     const eyeW = eyes.map(e => e.getWorldPosition(new T.Vector3())), eyeMid = eyeW[0].clone().add(eyeW[1]).multiplyScalar(.5);
     const heroR = E.castRoots().hero, heroBox = new T.Box3().setFromObject(heroR), heroH = heroBox.max.y - heroBox.min.y; let pos, tgt, fov = sh.fov ?? 40;
     if (sh.kind === 'shoulder') { const hp = heroR.position.clone(), headW = new T.Vector3(hp.x, heroBox.min.y + heroH * (sh.headAt ?? .78), hp.z), u = (sh.alongC ? headW.clone().sub(cam) : eyeMid.clone().sub(headW)).setY(0).normalize(), sd = new T.Vector3(-u.z, 0, u.x);   // alongC: behind the hero on camera C's clear sight line
@@ -289,6 +290,11 @@ export async function build({v, face, want}) {
       const d = eyeMid.clone().sub(pos), ang = Math.atan((.5 - (sh.eyesY ?? .3)) * 2 * Math.tan(fov * Math.PI / 360)), ax = new T.Vector3().crossVectors(d, new T.Vector3(0, 1, 0)).normalize();
       tgt = pos.clone().add(d.applyAxisAngle(ax, -ang));
       if (sh.screenX) { const rr = new T.Vector3().crossVectors(d, new T.Vector3(0, 1, 0)).normalize(); tgt.addScaledVector(rr, -Math.tan(sh.screenX * fov * Math.PI / 180 * SW / SH) * d.length()); } }   // POLISH 2: the eyes moved off-centre by screenX (frac of the hfov)
+    else if (sh.kind === 'ecu') {   // POLISH 3 (owner D5) opt-in: EXTREME CLOSE-UP of both glowing eyes + the brow only = frame C's own camera zoomed in (a near camera on the
+      // eyes -> C line sits inside the nose; the zoom keeps the hook's angle, light, fog and post, so the eyes read exactly as in the hook): pos = frame C (sh.dist x the
+      // eyes -> C distance), aimed at the eyes' mid point lifted by lift x the eye radius, fov fitted to the eye span x pad (aspect from sh.size)
+      const sep = eyeW[0].distanceTo(eyeW[1]), erW = er * S, dC = cam.distanceTo(eyeMid) * (sh.dist ?? 1); pos = eyeMid.clone().addScaledVector(cam.clone().sub(eyeMid).normalize(), dC);
+      tgt = eyeMid.clone().add(new T.Vector3(0, (sh.lift ?? .5) * erW, 0)); const hf = 2 * Math.atan((sep + 2 * erW) * (sh.pad ?? 1.25) / 2 / dC); fov = 2 * Math.atan(Math.tan(hf / 2) * SH / SW) * 180 / Math.PI; }
     else { const c0 = cam.clone(), fwd = eyeMid.clone().sub(c0).setY(0).normalize(), sd = new T.Vector3(-fwd.z, 0, fwd.x); pos = c0.addScaledVector(sd, sh.lat ?? 0).add(new T.Vector3(0, sh.up ?? 0, 0));
       const lo = G.localToWorld(new T.Vector3(0, sh.fit[0], v.head.c[2])), hi = G.localToWorld(new T.Vector3(0, sh.fit[1], v.head.c[2])), mid = lo.clone().add(hi).multiplyScalar(.5);
       const a0 = Math.atan2(lo.y - pos.y, Math.hypot(lo.x - pos.x, lo.z - pos.z)), a1 = Math.atan2(hi.y - pos.y, Math.hypot(hi.x - pos.x, hi.z - pos.z));
@@ -297,7 +303,8 @@ export async function build({v, face, want}) {
     let word = null, itS = null; if (v.itMark) { const M = v.itMark, ev2 = FL.itMark({at: 0, word: M.word ?? 'IT', style: M.style ?? 'L3'}); itS = FL.itMarkAt(ev2, M.t ?? 1);
       const lp = PL.poseMouth(v, {...face, mouthAt: M.at ?? [0, -.175, .2]}, 0), wp = G.localToWorld(new T.Vector3(...lp));
       word = FL.makeFrostWord(ev2.word, ev2.style, {D: FR.D, font: FR.font, cap: (M.cap ?? .07) * S}); word.group.position.copy(wp); word.group.lookAt(pos); word.group.scale.setScalar(itS.on ? itS.scale : 1e-4);
-      word.group.traverse(o => { for (const m of [].concat(o.material ?? [])) { const u = m.userData?.frost; if (u?.uRimC) { u.uRimC.value.multiplyScalar(itS.glow * (M.rim ?? 1)); } if (m.emissiveIntensity !== undefined) m.emissiveIntensity *= (.35 + .65 * itS.glow) * (M.emissive ?? 1); } });   // M.rim / M.emissive: the mark's glow level (data)
+      word.group.traverse(o => { for (const m of [].concat(o.material ?? [])) { const u = m.userData?.frost; if (u?.uRimC) { u.uRimC.value.multiplyScalar(itS.glow * (M.rim ?? 1)); } if (m.emissiveIntensity !== undefined) m.emissiveIntensity *= (.35 + .65 * itS.glow) * (M.emissive ?? 1);
+        if (M.white && m.emissive && !m.transparent) { const W1 = new T.Color(1, 1, 1); m.color.lerp(W1, M.white); m.emissive.lerp(W1, M.white); if (M.albedo) m.color.multiplyScalar(M.albedo); if (u?.uRimC) u.uRimC.value.lerp(W1, M.white); } } });   // POLISH 3 (owner D4) opt-in M.white (0..1) / M.albedo: the snow face of the letters whiter (colour, emissive core, rim)   // M.rim / M.emissive: the mark's glow level (data)
       scene.add(word.group); word.group.updateMatrixWorld(true); }
     const png = shootPost(pos, tgt, fov, SW, SH); eyeM.uniforms.uC.value.setRGB(...ev.tint.map(x => x * ev.gain), T.LinearSRGBColorSpace);
     const pr = w => { const q = w.clone().project(camera); return [+((q.x + 1) / 2 * SW).toFixed(1), +((1 - q.y) / 2 * SH).toFixed(1)]; };
@@ -317,6 +324,7 @@ export async function build({v, face, want}) {
       for (const dv of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) { rc.set(pos, new T.Vector3(...dv)); rc.far = 50; const h = rc.intersectObjects(ms, false)[0]; if (h) clear = Math.min(clear, h.distance); } }
     const res = {png, masks: toPng(masksPx), kind: sh.kind, cam: {pos: pos.toArray().map(n => +n.toFixed(2)), tgt: tgt.toArray().map(n => +n.toFixed(2)), fov: +fov.toFixed(2)}, W: SW, H: SH,
       heroToC: +Math.hypot(heroR.position.x - cam.x, heroR.position.z - cam.z).toFixed(1), camCY: +cam.y.toFixed(1), heroY: +heroBox.min.y.toFixed(1), eyes: eyeW.map(pr), eyeWorldY: +eyeMid.y.toFixed(1), plazaY: 0, heroH: +heroH.toFixed(2), eyesHeroHeights: +(eyeMid.y / heroH).toFixed(2), heroBox: [pr(heroBox.min), pr(heroBox.max)], clearance: clear === Infinity ? null : +clear.toFixed(2), name: sh.name ?? null};
+    if (sh.kind === 'ecu') { const rg = new T.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), erW = er * S; res.ecu = {eyeWidthFrac: eyeW.map(e => { const a = pr(e.clone().addScaledVector(rg, -erW)), b = pr(e.clone().addScaledVector(rg, erW)); return +(Math.hypot(b[0] - a[0], b[1] - a[1]) / SW).toFixed(3); }), size: [SW, SH]}; }
     { const d = new T.Vector3(...pos.toArray()).sub(eyeMid).normalize(); res.camPitch = +(Math.asin(-d.y) * 180 / Math.PI).toFixed(1); }
     if (sh.faceGuard) {   // the Giant's face box (eyes + mouth marks, padded) in the 390 mask: Giant-alone silhouette vs visible Giant; anything else in front = occluder
       const mk = PL.poseMarks(v, face, v.expr ?? 'neutral'), fp = [...eyeW.map(pr), ...['mouth', 'browShadow', 'mouthCorner'].flatMap(k => (mk[k] ?? []).map(q => pr(G.localToWorld(new T.Vector3(...q)))))].map(([x, y]) => [x * mw / SW, y * mh / SH]);

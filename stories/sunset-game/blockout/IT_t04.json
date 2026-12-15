@@ -486,6 +486,8 @@
    0.205
   ],
   "rim": 0.5,
-  "emissive": 0.5
+  "emissive": 0.5,
+  "white": 1,
+  "albedo": 1.6
  }
 }

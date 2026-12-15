@@ -70,7 +70,7 @@ const hook = C(S6); Object.assign(hook, {id: 'HOOK_POWER', name: 'HOOK_POWER (= 
 // ---- IT_MARK (owner D4, script "It's stuck being *It*."): the TIRED_HUNCH body with the head raised to level, TIRED face; the frost word
 // "IT" (L3) forms on the beard front over 0.4 s (itMark / itMarkAt in parts/frostletters.js), medium shot from the plaza. v.itMark.t = seconds
 // after the word starts forming (the Brief anchors itMark({at}) to *It*); IT_MARK = the hold, IT_t0 / IT_t02 / IT_t04 = the growth frames
-{ const IT_GLOW = process.env.IT_GLOW ? JSON.parse(process.env.IT_GLOW) : {rim: .5, emissive: .5}; const th = out.find(x => x.id === 'TIRED_HUNCH'), base = C(th); base.headRot = {pitch: 0, roll: 0, yaw: th.headRot.yaw};
+{ const IT_GLOW = process.env.IT_GLOW ? JSON.parse(process.env.IT_GLOW) : {rim: .5, emissive: .5, white: 1, albedo: 1.6}; /* POLISH 3 (owner D4): white / albedo = the L3 snow face whiter (colour + emissive core + rim), grow-in timing and size unchanged */ const th = out.find(x => x.id === 'TIRED_HUNCH'), base = C(th); base.headRot = {pitch: 0, roll: 0, yaw: th.headRot.yaw};
   const mk = (id, t, preset) => ({...C(base), id, name: `IT_MARK (row 47) t=${t}s`, preset, itMark: {word: 'IT', style: 'L3', t, cap: .065, at: [0, -.15, .205], ...IT_GLOW},
     read: 'TIRED_HUNCH body, head raised to level, TIRED face; frost letters IT form on the beard front and hold, glowing'});
   out.push(mk('IT_MARK', 1.0, true), mk('IT_t0', 0, false), mk('IT_t02', .2, false), mk('IT_t04', .4, false)); }
@@ -80,6 +80,11 @@ const hook = C(S6); Object.assign(hook, {id: 'HOOK_POWER', name: 'HOOK_POWER (= 
   v.eyes = {...S6.eyes, tint: F2.expr.kind._glow.tint, gain: F2.expr.kind._glow.gain};
   Object.assign(v, {id: 'KNEEL_SMILE', name: 'KNEEL_SMILE (payoff)', hold: HOLD, preset: true, want: {upright: true},
     read: 'one knee down behind the ridge, chest upright, head tilted 8°, KIND face, gold eyes'}); out.push(v); }
+
+// ---- EYE_ECU (POLISH 3, owner D5; for "The Giant's eyes find me again"): extreme close-up of both glowing eyes + the brow only, NEUTRAL, frame-C light + post
+{ const v = face(C(hook), 'neutral'); Object.assign(v, {id: 'EYE_ECU', name: 'EYE_ECU (eyes + brow only, NEUTRAL, frame C light)', preset: true, hold: HOLD, surface: noBirds(S6.surface),
+    shot: {kind: 'ecu', size: [1800, 900], dist: process.env.ECU_DIST ? +process.env.ECU_DIST : 1, pad: process.env.ECU_PAD ? +process.env.ECU_PAD : 1.2, lift: process.env.ECU_LIFT ? +process.env.ECU_LIFT : .35, name: 'ECU'},
+    read: 'extreme close-up: both glowing eyes + the brow only (no nose, beard or horns), NEUTRAL, frame C light'}); out.push(v); }
 
 // ---- step 4: frost detail on HOOK_POWER (roughness + normal only)
 { const v = C(hook); v.id = 'DET'; v.name = 'HOOK_POWER + frost detail (step 4)'; v.preset = false; v.surface = {...v.surface, detail: {normal: .9, rough: .25, freq: 12}}; out.push(v); }

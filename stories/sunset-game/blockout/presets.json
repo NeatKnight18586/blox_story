@@ -36,12 +36,19 @@
    "read": "one knee down behind the ridge, chest upright, head tilted 8°, KIND face, gold eyes",
    "camera": "frameC",
    "birds": false
+  },
+  "EYE_ECU": {
+   "file": "EYE_ECU.json",
+   "expr": "neutral",
+   "read": "extreme close-up: both glowing eyes + the brow only (no nose, beard or horns), NEUTRAL, frame C light",
+   "camera": "ecu",
+   "birds": false
   }
  },
  "expressions": {
   "neutral": "F2 as locked, glow 1.0 pale blue",
   "tired": "POLISH brief: brow inner +.03 / outer -.02; upper lids cover 45 % of each eye; mouth corners -.015; head pitch down 8; glow .7 colder blue",
-  "kind": "POLISH 2 (owner D2, KIND x1.5): cheeks +.03 up; mouth corners +.0375; mouth opens .02; lower lids rise 22 %; brow inner +.015; glow gold #FFC86B, 1.0; mouth interior warm dark",
+  "kind": "POLISH 3 (owner D3): KIND = CLOSED-MOUTH SMILE: mouth open 0 (no cavity), corners +.0375 S, cheeks +.03 S, lower lids +22 %, brow inner +.015; gold eyes #FFC86B, glow x1.3",
   "kindSoft": "KIND-to-NEUTRAL: every kind delta x .5; glow stays neutral blue (gold is kept for the payoff)"
  }
 }

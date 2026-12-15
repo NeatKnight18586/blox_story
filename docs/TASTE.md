@@ -12,3 +12,4 @@
 - Too big for the frame = huge; shrinking to fit = wrong trade.
 - Thin horns at giant scale = wire springs / headphones.
 - Gaze-down hides the eye glow.
+- The Giant's face doesn't hold a tight close-up; play emotion in medium shots (posture + eye glow) and an eye-only ECU.
