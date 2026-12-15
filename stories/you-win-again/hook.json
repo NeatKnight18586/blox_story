@@ -1,6 +1,6 @@
 {
  "story": "you-win-again",
- "doc": "HOOK previs rows 1-12 (PICTURE_LOCK v1, 0:00-0:20). Built by scripts/v2/ywa-hook-build.py from cues.json; HERO-KID 0.7, MEDUSA = MED2 2.5x; FAIR-PLAY RULE on every row.",
+ "doc": "HOOK previs rows 1-12 (PICTURE_LOCK v1.1, 0:00-0:20). Built by scripts/v2/ywa-hook-build.py from cues.json; HERO-KID 0.7, MEDUSA = MED2 2.5x (row 1b: 4x); FAIR-PLAY RULE on every row.",
  "aspect": [
   9,
   16
@@ -14,8 +14,9 @@
     "word": "Medusa",
     "t": 1.24
    },
-   "must": "FRAME 0 = FLASHBACK BLINK DAY already happening: packed theatre, MEDUSA 2.5x on stage staring down HERO-KID (beanie readable), ZEUS with jar at side, statue row behind, crowd in the tiers; readable as bizarre in < 1 s on a phone",
-   "mustShort": "giant Medusa stares down the tiny beanie kid; Zeus + jar; statues behind; packed tiers",
+   "frame_t": 1.24,
+   "must": "FRAME 0 = FLASHBACK BLINK DAY already happening. PROFILE stare-off, camera perpendicular to the stare line at stage height: MEDUSA fills the left side top to bottom (unblinking wide stare face), HERO-KID bottom-right facing her (beanie readable, >= 1/6 frame height), packed tiers curving up behind them, ZEUS + jar small but whole at the stage edge. Slow push-in from \"Medusa\"",
+   "mustShort": "profile stare-off: Medusa left, tiny beanie kid bottom-right, tiers behind, Zeus + jar whole",
    "shot": "DRONE_WIDE",
    "loc": "TH",
    "subjects": [
@@ -30,23 +31,24 @@
      {
       "id": "medusa",
       "at": [
-       -0.5,
+       3.1,
        3,
-       -17.5
+       -15.2
       ],
-      "yaw": 62,
-      "face": "neutral",
+      "yaw": -90,
+      "mult": 1,
+      "face": "determined",
       "looks": "heroKid",
       "role": "MEDUSA"
      },
      {
       "id": "heroKid",
       "at": [
-       3.0,
+       -0.9,
        3,
-       -15.0
+       -15.2
       ],
-      "yaw": -80,
+      "yaw": 90,
       "face": "neutral",
       "looks": "medusa",
       "role": "HERO-KID"
@@ -54,12 +56,12 @@
      {
       "id": "zeus",
       "at": [
-       -5.6,
+       -2.6,
        3,
-       -21.0
+       -14.799999999999999
       ],
-      "yaw": 25,
-      "face": "smile",
+      "yaw": 180,
+      "face": "happy",
       "looks": "crowd",
       "role": "ZEUS"
      }
@@ -68,9 +70,9 @@
      {
       "id": "jar",
       "at": [
-       -7.4,
+       -3.9000000000000004,
        3,
-       -18.6
+       -14.799999999999999
       ],
       "stand": true
      }
@@ -78,94 +80,187 @@
    },
    "variants": [
     {
-     "gate": {
-      "unocc": [
-       "medusa",
-       "kidpair"
-      ]
-     },
-     "subjects": [
-      "MEDUSA",
-      "HERO-KID"
-     ],
      "k": "a",
      "angle": {
-      "yaw": 6,
-      "el": 20
+      "yaw": 180,
+      "el": 14
      },
      "framing": {
-      "fov": 22,
-      "fill": 0.95
+      "fov": 70,
+      "fill": 0.9
      },
      "move": {
-      "kind": "push",
-      "k": 0.1
+      "kind": "static"
      },
-     "dur": 3
-    },
-    {
-     "gate": {
-      "unocc": [
-       "medusa",
-       "kidpair"
+     "dur": 3,
+     "stage": {
+      "set": "TH",
+      "actors": [
+       {
+        "id": "medusa",
+        "at": [
+         3.1,
+         3,
+         -15.2
+        ],
+        "yaw": -90,
+        "mult": 1,
+        "face": "determined",
+        "looks": "heroKid",
+        "role": "MEDUSA"
+       },
+       {
+        "id": "heroKid",
+        "at": [
+         -0.9,
+         3,
+         -15.2
+        ],
+        "yaw": 90,
+        "face": "neutral",
+        "looks": "medusa",
+        "role": "HERO-KID"
+       },
+       {
+        "id": "zeus",
+        "at": [
+         -2.6,
+         3,
+         -14.799999999999999
+        ],
+        "yaw": 180,
+        "face": "happy",
+        "looks": "crowd",
+        "role": "ZEUS"
+       }
+      ],
+      "props": [
+       {
+        "id": "jar",
+        "at": [
+         -3.9000000000000004,
+         3,
+         -14.799999999999999
+        ],
+        "stand": true
+       }
       ]
      },
-     "subjects": [
-      "MEDUSA",
-      "HERO-KID"
-     ],
-     "k": "b",
-     "angle": {
-      "yaw": -72,
-      "el": 9
-     },
-     "framing": {
-      "fov": 34,
-      "fill": 0.95
-     },
-     "move": {
-      "kind": "push",
-      "k": 0.1
-     },
-     "dur": 3
+     "cam": {
+      "pos": [
+       0,
+       5.6,
+       -22.8
+      ],
+      "target": [
+       0,
+       7.6,
+       -15.2
+      ],
+      "fov": 114
+     }
     },
     {
-     "subjects": [
-      "MEDUSA",
-      "HERO-KID",
-      "ZEUS",
-      "CROWD-FRONT"
-     ],
-     "k": "c",
+     "k": "b",
      "angle": {
-      "yaw": 0,
-      "el": 30
+      "yaw": 180,
+      "el": 16
      },
      "framing": {
-      "fov": 50,
-      "fill": 0.95
+      "fov": 84,
+      "fill": 0.9
      },
      "move": {
-      "kind": "push",
-      "k": 0.06
+      "kind": "static"
      },
-     "dur": 3
+     "dur": 3,
+     "stage": {
+      "set": "TH",
+      "actors": [
+       {
+        "id": "medusa",
+        "at": [
+         3.4,
+         3,
+         -15.2
+        ],
+        "yaw": -90,
+        "mult": 1.6,
+        "face": "determined",
+        "looks": "heroKid",
+        "role": "MEDUSA"
+       },
+       {
+        "id": "heroKid",
+        "at": [
+         -1.0,
+         3,
+         -15.2
+        ],
+        "yaw": 90,
+        "face": "neutral",
+        "looks": "medusa",
+        "role": "HERO-KID"
+       },
+       {
+        "id": "zeus",
+        "at": [
+         -2.7,
+         3,
+         -14.799999999999999
+        ],
+        "yaw": 180,
+        "face": "happy",
+        "looks": "crowd",
+        "role": "ZEUS"
+       }
+      ],
+      "props": [
+       {
+        "id": "jar",
+        "at": [
+         -4.0,
+         3,
+         -14.799999999999999
+        ],
+        "stand": true
+       }
+      ]
+     },
+     "cam": {
+      "pos": [
+       0,
+       5.2,
+       -23.2
+      ],
+      "target": [
+       0,
+       9.6,
+       -15.2
+      ],
+      "fov": 120
+     }
     }
    ],
    "gate": {
     "min": 0.08,
     "unocc": [
      "medusa",
-     "kidpair",
-     "zeus"
+     "kidpair"
     ],
     "need": [
      "crowd"
     ],
-    "needPx": 1500,
-    "beat": "story"
+    "needPx": 1200,
+    "minH": {
+     "heroKid": 0.16666666666666666
+    },
+    "whole": [
+     "zeus",
+     "heroKid"
+    ]
    },
-   "fair": "the crowd faces the stage (Medusa), Zeus faces the crowd; only MEDUSA looks at the kid"
+   "fair": "the crowd faces the stage; Zeus faces the audience; only MEDUSA looks at the kid"
   },
   {
    "row": 2,
@@ -175,8 +270,9 @@
     "word": "blinked",
     "t": 4.08
    },
-   "must": "HERO-KID blinks (eye-closed face, 1 frame hold) -> hard cut; beanie readable",
-   "mustShort": "kid, eyes closed, beanie",
+   "frame_t": 4.13,
+   "must": "HERO-KID blinks: the eyes-closed face lands ON \"blinked\" (frame time = the word start + 0.05 s), beanie readable",
+   "mustShort": "kid, eyes closed (on \"blinked\"), beanie",
    "shot": "CLOSE",
    "loc": "TH",
    "subjects": [
@@ -194,13 +290,12 @@
        -15.0
       ],
       "yaw": 0,
-      "face": "neutral",
+      "face": "warm",
+      "blink": true,
       "looks": "camera",
-      "role": "HERO-KID",
-      "blink": true
+      "role": "HERO-KID"
      }
-    ],
-    "hideCrowd": false
+    ]
    },
    "variants": [
     {
@@ -238,9 +333,10 @@
     "word": "blinks",
     "t": 5.76
    },
-   "must": "Medusa's open eyes, unblinking, snakes curl",
-   "mustShort": "Medusa face, open eyes, snakes",
-   "shot": "CLOSE",
+   "frame_t": 5.76,
+   "must": "LOW ANGLE from the kid's eye height up at MEDUSA (waist up), her open unblinking eyes, snakes curling; the kid's beanie edge in the lower corner for scale",
+   "mustShort": "low angle up at Medusa (waist up), stare, beanie edge in the corner",
+   "shot": "GROUP",
    "loc": "TH",
    "subjects": [
     "MEDUSA"
@@ -252,27 +348,48 @@
      {
       "id": "medusa",
       "at": [
-       -0.5,
+       0,
        3,
        -17.5
       ],
       "yaw": 0,
-      "face": "neutral",
+      "face": "determined",
       "looks": "camera",
       "role": "MEDUSA"
+     },
+     {
+      "id": "heroKid",
+      "at": [
+       0,
+       3,
+       -10
+      ],
+      "yaw": 0,
+      "face": "neutral",
+      "looks": "medusa",
+      "role": "HERO-KID"
      }
-    ]
+    ],
+    "kidCorner": {
+     "ndc": [
+      -0.74,
+      -0.93
+     ],
+     "dist": 2.4,
+     "yaw": 200
+    }
    },
    "variants": [
     {
      "k": "a",
      "angle": {
-      "yaw": 10,
-      "el": 2
+      "yaw": 8,
+      "el": -18
      },
      "framing": {
-      "fov": 26,
-      "fill": 0.86
+      "fov": 34,
+      "fill": 0.85,
+      "part": "waist"
      },
      "move": {
       "kind": "static"
@@ -287,7 +404,11 @@
     ],
     "faces": [
      "medusa"
-    ]
+    ],
+    "need": [
+     "kidpair"
+    ],
+    "needPx": 60
    },
    "fair": "Medusa looks into the lens: allowed (only MAE, MEDUSA, PET look at him)"
   },
@@ -299,8 +420,9 @@
     "word": "eyelids",
     "t": 7.2
    },
-   "must": "Snake heads in her hair, lidless eyes (macro)",
-   "mustShort": "snake heads in her hair, macro",
+   "frame_t": 7.2,
+   "must": "MACRO: 2-3 snake heads from her hair fill the frame, lidless eyes staring at the lens",
+   "mustShort": "macro: 2-3 snake heads, lidless eyes",
    "shot": "DETAIL",
    "loc": "TH",
    "subjects": [
@@ -313,12 +435,12 @@
      {
       "id": "medusa",
       "at": [
-       -0.5,
+       0,
        3,
        -17.5
       ],
       "yaw": 0,
-      "face": "neutral",
+      "face": "determined",
       "looks": "camera",
       "role": "MEDUSA"
      }
@@ -328,12 +450,12 @@
     {
      "k": "a",
      "angle": {
-      "yaw": 12,
-      "el": 14
+      "yaw": 8,
+      "el": 8
      },
      "framing": {
-      "fov": 30,
-      "fill": 0.8
+      "fov": 24,
+      "fill": 0.9
      },
      "move": {
       "kind": "static"
@@ -357,9 +479,10 @@
     "word": "back",
     "t": 9.28
    },
-   "must": "The statue row (10 marble kids on plinths); slow drift along it; slot 6 beanie statue in frame (clue 1)",
-   "mustShort": "10 marble kids, beanie statue (slot 6) in frame",
-   "shot": "DETAIL",
+   "frame_t": 9.28,
+   "must": "WIDE on the statue row behind the stage: 10 marble kids on plinths in natural kid poses (never T-pose), slow drift; the beanie statue in frame (clue 1)",
+   "mustShort": "10 marble kids in natural poses, beanie statue in frame",
+   "shot": "DRONE_WIDE",
    "loc": "TH",
    "subjects": [
     "STATUES-R"
@@ -374,12 +497,12 @@
     {
      "k": "a",
      "angle": {
-      "yaw": -50,
-      "el": 11
+      "yaw": -48,
+      "el": 12
      },
      "framing": {
-      "fov": 30,
-      "fill": 0.86
+      "fov": 34,
+      "fill": 0.9
      },
      "move": {
       "kind": "drift",
@@ -389,7 +512,7 @@
     }
    ],
    "gate": {
-    "min": 0.08,
+    "min": 0.04,
     "unocc": [
      "statuesR",
      "beanie"
@@ -397,7 +520,7 @@
     "need": [
      "beanie"
     ],
-    "needPx": 300
+    "needPx": 250
    },
    "fair": "statues only"
   },
@@ -409,7 +532,8 @@
     "word": "Nobody",
     "t": 9.824
    },
-   "must": "Empty stage, jar on its stand (dusk: see report)",
+   "frame_t": 9.824,
+   "must": "Empty stage, the jar on its stand, long late-afternoon shadows",
    "mustShort": "empty stage, jar on its stand",
    "shot": "GROUP",
    "loc": "TH",
@@ -466,6 +590,7 @@
     "word": "Blink",
     "t": 11.72
    },
+   "frame_t": 11.72,
    "must": "Agora: Blink Day banner going up between columns, townsfolk busy",
    "mustShort": "banner between columns, busy townsfolk",
    "shot": "DRONE_WIDE",
@@ -487,6 +612,7 @@
       ],
       "yaw": 90,
       "pose": "walk",
+      "t": 0.3,
       "looks": "away",
       "role": "TOWNSFOLK"
      },
@@ -499,6 +625,7 @@
       ],
       "yaw": -90,
       "pose": "walk",
+      "t": 0.3,
       "looks": "away",
       "role": "TOWNSFOLK"
      },
@@ -531,16 +658,16 @@
     {
      "k": "a",
      "angle": {
-      "yaw": 8,
-      "el": 20
+      "yaw": 10,
+      "el": 30
      },
      "framing": {
-      "fov": 46,
+      "fov": 50,
       "fill": 0.9
      },
      "move": {
       "kind": "rise",
-      "k": 0.12
+      "k": 0.08
      },
      "dur": 3
     }
@@ -563,8 +690,9 @@
     "word": "jar",
     "t": 13.84
    },
-   "must": "ZEUS shakes the name jar on the temple steps",
-   "mustShort": "Zeus shaking the jar",
+   "frame_t": 13.84,
+   "must": "ZEUS on the temple steps holding the jar in both hands (jar attached to his hands), shaking it; chariot out of frame",
+   "mustShort": "Zeus on the temple steps, jar in both hands",
    "shot": "GROUP",
    "loc": "AG",
    "subjects": [
@@ -578,13 +706,13 @@
      {
       "id": "zeus",
       "at": [
-       -1,
-       0.5,
-       0.5
+       -14,
+       1.05,
+       -21.2
       ],
-      "yaw": 10,
-      "pose": "pointUp",
-      "face": "smile",
+      "yaw": 62,
+      "pose": "eggHold",
+      "face": "happy",
       "looks": "crowd",
       "role": "ZEUS"
      }
@@ -592,21 +720,18 @@
     "props": [
      {
       "id": "jar",
-      "at": [
-       -3.2,
-       7.3,
-       0.9
-      ],
-      "tilt": 14
+      "hold": "zeus",
+      "tilt": 10
      }
-    ]
+    ],
+    "hideChariot": true
    },
    "variants": [
     {
      "k": "a",
      "angle": {
-      "yaw": 16,
-      "el": 5
+      "yaw": 12,
+      "el": 6
      },
      "framing": {
       "fov": 34,
@@ -615,14 +740,27 @@
      "move": {
       "kind": "static"
      },
-     "dur": 3
+     "dur": 3,
+     "cam": {
+      "pos": [
+       3,
+       5.8,
+       -15.6
+      ],
+      "target": [
+       -14,
+       4.4,
+       -21.2
+      ],
+      "fov": 40
+     }
     }
    ],
    "gate": {
     "min": 0.08,
-    "unocc": [
-     "zeus",
-     "jar"
+    "unocc": [],
+    "faces": [
+     "zeus"
     ]
    },
    "fair": "Zeus looks at the street, no hero"
@@ -635,8 +773,9 @@
     "word": "Nobody",
     "t": 14.443
    },
-   "must": "ZEUS beams, arms wide, crowd cheers",
-   "mustShort": "Zeus beaming, arms wide, cheering crowd",
+   "frame_t": 14.443,
+   "must": "ZEUS beams, arms wide; a crowd soft in the background; the camera >= 2 studs clear",
+   "mustShort": "Zeus beaming, arms wide, soft crowd behind",
    "shot": "CLOSE",
    "loc": "AG",
    "subjects": [
@@ -655,18 +794,18 @@
       ],
       "yaw": 8,
       "pose": "heroPose",
-      "face": "smile",
+      "face": "happy",
       "looks": "crowd",
       "role": "ZEUS"
      },
      {
       "id": "folk0",
       "at": [
-       -5.5,
+       -2.3,
        0,
-       6
+       -3.8
       ],
-      "yaw": 160,
+      "yaw": 0,
       "pose": "fistPump",
       "looks": "zeus",
       "role": "TOWNSFOLK"
@@ -674,22 +813,47 @@
      {
       "id": "folk1",
       "at": [
-       3.5,
+       2.3,
        0,
-       7
+       -4.6
       ],
-      "yaw": 200,
+      "yaw": 10,
       "pose": "fistPump",
       "looks": "zeus",
       "role": "TOWNSFOLK"
+     },
+     {
+      "id": "folk2",
+      "at": [
+       -1.6,
+       0,
+       -6.6
+      ],
+      "yaw": 0,
+      "pose": "cheer",
+      "looks": "zeus",
+      "role": "TOWNSFOLK"
+     },
+     {
+      "id": "folk3",
+      "at": [
+       1.6,
+       0,
+       -8.2
+      ],
+      "yaw": -10,
+      "pose": "cheer",
+      "looks": "zeus",
+      "role": "TOWNSFOLK"
      }
-    ]
+    ],
+    "hideChariot": true
    },
    "variants": [
     {
      "k": "a",
      "angle": {
-      "yaw": 12,
+      "yaw": 8,
       "el": 2
      },
      "framing": {
@@ -697,10 +861,22 @@
       "fill": 0.82
      },
      "move": {
-      "kind": "push",
-      "k": 0.08
+      "kind": "static"
      },
-     "dur": 3
+     "dur": 3,
+     "cam": {
+      "pos": [
+       -1.3,
+       4.8,
+       8.6
+      ],
+      "target": [
+       -1,
+       4.8,
+       0.5
+      ],
+      "fov": 44
+     }
     }
    ],
    "gate": {
@@ -710,7 +886,11 @@
     ],
     "faces": [
      "zeus"
-    ]
+    ],
+    "need": [
+     "crowd"
+    ],
+    "needPx": 400
    },
    "fair": "the crowd looks at Zeus, no hero"
   },
@@ -722,6 +902,7 @@
     "word": "starer",
     "t": 17.32
    },
+   "frame_t": 17.32,
    "must": "HERO (adult-sized) strikes a stare pose in the street, hero on screen by ~0:13",
    "mustShort": "hero in a stare pose, street",
    "shot": "GROUP",
@@ -746,7 +927,8 @@
       "looks": "camera",
       "role": "HERO"
      }
-    ]
+    ],
+    "hideChariot": true
    },
    "variants": [
     {
@@ -784,13 +966,13 @@
     "word": "dares",
     "t": 18.92
    },
-   "must": "Townsfolk walk past him, eyes elsewhere; he smirks (clue 2)",
-   "mustShort": "townsfolk walk past, eyes elsewhere; he smirks",
-   "shot": "GROUP",
+   "frame_t": 18.92,
+   "must": "CLOSE on HERO's smug smirk; townsfolk walk past behind him mid-stride (walk pose at 0.25 of the cycle), eyes elsewhere (clue 2)",
+   "mustShort": "close on the hero smirk; townsfolk mid-stride behind him",
+   "shot": "CLOSE",
    "loc": "AG",
    "subjects": [
-    "HERO",
-    "FOLK"
+    "HERO"
    ],
    "beat": "story",
    "stage": {
@@ -803,66 +985,101 @@
        0,
        3.6
       ],
-      "yaw": 20,
+      "yaw": 0,
       "pose": "armsCrossed",
-      "face": "smile",
+      "face": "smirk",
       "looks": "camera",
       "role": "HERO"
      },
      {
       "id": "folk0",
       "at": [
-       3.6,
+       4.7,
        0,
-       5.6
+       0.6
       ],
-      "yaw": -75,
+      "yaw": -90,
       "pose": "walk",
+      "t": 0.3,
       "looks": "away",
       "role": "TOWNSFOLK"
      },
      {
       "id": "folk1",
       "at": [
-       8.6,
+       7.6,
        0,
-       5.8
+       -0.6
       ],
-      "yaw": 75,
+      "yaw": 90,
       "pose": "walk",
+      "t": 0.3,
+      "looks": "away",
+      "role": "TOWNSFOLK"
+     },
+     {
+      "id": "folk2",
+      "at": [
+       9.4,
+       0,
+       -2.2
+      ],
+      "yaw": -90,
+      "pose": "walk",
+      "t": 0.3,
       "looks": "away",
       "role": "TOWNSFOLK"
      }
-    ]
+    ],
+    "hideChariot": true
    },
    "variants": [
     {
      "k": "a",
      "angle": {
-      "yaw": -6,
+      "yaw": -8,
       "el": 4
      },
      "framing": {
-      "fov": 36,
-      "fill": 0.95
+      "fov": 28,
+      "fill": 0.86
      },
      "move": {
       "kind": "static"
      },
-     "dur": 3
+     "dur": 3,
+     "subjects": [
+      "HERO"
+     ],
+     "cam": {
+      "pos": [
+       6,
+       5.2,
+       11.6
+      ],
+      "target": [
+       6,
+       5.0,
+       3.6
+      ],
+      "fov": 36
+     }
     }
    ],
    "gate": {
     "min": 0.08,
     "unocc": [
-     "hero",
-     "crowd"
+     "hero"
     ],
     "faces": [
      "hero"
-    ]
+    ],
+    "need": [
+     "crowd"
+    ],
+    "needPx": 300
    },
-   "fair": "both townsfolk walk along the street (profile) looking ahead, never at him"
+   "fair": "townsfolk walk along the street behind him, eyes ahead, never at him"
   },
   {
    "row": 12,
@@ -872,8 +1089,9 @@
     "word": "stage",
     "t": 21.2
    },
-   "must": "MINO stands lost at a wrong street corner (scratching head), theatre sign pointing the other way",
-   "mustShort": "Minotaur lost at a corner; sign points away",
+   "frame_t": 21.2,
+   "must": "MINO stands lost at a wrong street corner (scratching his head), the wrong-way signpost readable next to him; no set edge or water in frame",
+   "mustShort": "Minotaur lost beside the wrong-way signpost",
    "shot": "DRONE_WIDE",
    "loc": "AG",
    "subjects": [
@@ -888,30 +1106,43 @@
      {
       "id": "mino",
       "at": [
-       -14,
+       1.2,
        0,
-       6.5
+       8.4
       ],
       "yaw": 20
      }
-    ]
+    ],
+    "hideChariot": true
    },
    "variants": [
     {
      "k": "a",
      "angle": {
-      "yaw": 14,
-      "el": 24
+      "yaw": 26,
+      "el": 12
      },
      "framing": {
       "fov": 44,
       "fill": 0.9
      },
      "move": {
-      "kind": "drift",
-      "k": 0.06
+      "kind": "static"
      },
-     "dur": 3
+     "dur": 3,
+     "cam": {
+      "pos": [
+       13,
+       9,
+       12.4
+      ],
+      "target": [
+       2.9,
+       3.8,
+       6.9
+      ],
+      "fov": 54
+     }
     }
    ],
    "gate": {
@@ -923,7 +1154,8 @@
      "mino",
      "sign"
     ],
-    "needPx": 300
+    "needPx": 300,
+    "noEdge": true
    },
    "fair": "MINO only; no townsperson"
   }

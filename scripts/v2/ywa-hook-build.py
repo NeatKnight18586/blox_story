@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# scripts/v2/ywa-hook-build.py — writes stories/you-win-again/hook.json: PICTURE_LOCK rows 1-12 as DATA (shot type, subjects, location, staging, frame time = the SYNC word's time in cues.json).
+# scripts/v2/ywa-hook-build.py (v1.1 rows) — writes stories/you-win-again/hook.json: PICTURE_LOCK rows 1-12 as DATA (shot type, subjects, location, staging, frame time = the SYNC word's time in cues.json).
 # Never edits script.txt / cues.json / voice.flac / PICTURE_LOCK.md. Staging coordinates are in the SET frame (parts/locations/theatre.js: stage y 3, z -25..-14, audience +z; agora.js: street along x, camera side +z).
 # Actor ids: medusa (MED2 2.5x) · zeus · heroKid (0.7) · hero · folk0-3 (townsfolk) · props: jar (amphora on a stand) · mino (Minotaur prop, axe removed). looks = where the actor's eyes go (FAIR-PLAY check, tests/v2/ywa-hook.test.js).
 import json
@@ -10,47 +10,57 @@ def sync(line, word):
     return {'line': line, 'word': w['w'], 't': w['start']}
 TH_Y = 3
 R = []
-def row(n, vo, word, must, short, shot, loc, subjects, stage, variants, gate, fair, line=None, beat='story'):
+def row(n, vo, word, must, short, shot, loc, subjects, stage, variants, gate, fair, line=None, beat='story', dt=0.0):
     line = line or n
-    R.append({'row': n, 'vo': vo, 'sync': sync(line, word), 'must': must, 'mustShort': short, 'shot': shot, 'loc': loc, 'subjects': subjects, 'beat': beat, 'stage': stage, 'variants': variants, 'gate': gate, 'fair': fair})
-V = lambda k, yaw, el, fov=None, fill=None, move=None, part=None, dur=3, anchor=None, beat=None, subjects=None, gate=None: {**({'gate': gate} if gate else {}), **({'anchor': anchor} if anchor else {}), **({'beat': beat} if beat else {}), **({'subjects': subjects} if subjects else {}), 'k': k, 'angle': {'yaw': yaw, 'el': el}, 'framing': {**({'fov': fov} if fov else {}), **({'fill': fill} if fill else {}), **({'part': part} if part else {})}, 'move': move or {'kind': 'static'}, 'dur': dur}
-# ---- TH stage: Medusa 2.5x (8.7 x 12.5), the kid 0.7 (3.5 tall), Zeus 1.2 (6 tall), jar on a stand
-M1 = {'id': 'medusa', 'at': [-0.5, TH_Y, -17.5], 'yaw': 62, 'face': 'neutral', 'looks': 'heroKid', 'role': 'MEDUSA'}
-K1 = {'id': 'heroKid', 'at': [3.0, TH_Y, -15.0], 'yaw': -80, 'face': 'neutral', 'looks': 'medusa', 'role': 'HERO-KID'}
-Z1 = {'id': 'zeus', 'at': [-5.6, TH_Y, -21.0], 'yaw': 25, 'face': 'smile', 'looks': 'crowd', 'role': 'ZEUS'}
-JAR1 = {'id': 'jar', 'at': [-7.4, TH_Y, -18.6], 'stand': True}
+    sy = sync(line, word)
+    R.append({'row': n, 'vo': vo, 'sync': sy, 'frame_t': round(sy['t'] + dt, 3), 'must': must, 'mustShort': short, 'shot': shot, 'loc': loc, 'subjects': subjects, 'beat': beat, 'stage': stage, 'variants': variants, 'gate': gate, 'fair': fair})
+def V(k, yaw, el, fov=None, fill=None, move=None, part=None, dur=3, anchor=None, beat=None, subjects=None, gate=None, stage=None, cam=None):
+    v = {'k': k, 'angle': {'yaw': yaw, 'el': el}, 'framing': {**({'fov': fov} if fov else {}), **({'fill': fill} if fill else {}), **({'part': part} if part else {})}, 'move': move or {'kind': 'static'}, 'dur': dur}
+    for key, val in (('anchor', anchor), ('beat', beat), ('subjects', subjects), ('gate', gate), ('stage', stage), ('cam', cam)):
+        if val: v[key] = val
+    return v
+STARE = 'determined'   # MEDUSA's pack face on rows 1 and 3: the intense unblinking stare (not the calm 'neutral'); one word to swap
+# ---- TH: PROFILE stare-off. The camera stands on the stage behind them (yaw 180, stage height, wide lens) looking toward the audience: the stare line runs left-right across the frame (camera right = -x), so MEDUSA (x +) fills the left,
+#      the kid (x -) is bottom-right facing her, the packed tiers curve up behind them; Zeus + jar small at the stage edge. MED 2.5x (a) and 4x (b: mult 1.6, feet on the stage).
+def th1(mult, mx, kx, kz, zx, sz=-15.2):
+    return {'set': 'TH', 'actors': [
+        {'id': 'medusa', 'at': [mx, TH_Y, sz], 'yaw': -90, 'mult': mult, 'face': STARE, 'looks': 'heroKid', 'role': 'MEDUSA'},
+        {'id': 'heroKid', 'at': [kx, TH_Y, kz], 'yaw': 90, 'face': 'neutral', 'looks': 'medusa', 'role': 'HERO-KID'},
+        {'id': 'zeus', 'at': [zx, TH_Y, sz + .4], 'yaw': 180, 'face': 'happy', 'looks': 'crowd', 'role': 'ZEUS'}],
+        'props': [{'id': 'jar', 'at': [zx - 1.3, TH_Y, sz + .4], 'stand': True}]}
+G1 = {'min': .08, 'unocc': ['medusa', 'kidpair'], 'need': ['crowd'], 'needPx': 1200, 'minH': {'heroKid': 1 / 6}, 'whole': ['zeus', 'heroKid']}
 row(1, 'In this world, lose to *Medusa*, and the whole town forgets you.', 'Medusa',
-    'FRAME 0 = FLASHBACK BLINK DAY already happening: packed theatre, MEDUSA 2.5x on stage staring down HERO-KID (beanie readable), ZEUS with jar at side, statue row behind, crowd in the tiers; readable as bizarre in < 1 s on a phone',
-    'giant Medusa stares down the tiny beanie kid; Zeus + jar; statues behind; packed tiers', 'DRONE_WIDE', 'TH', ['MEDUSA', 'HERO-KID', 'ZEUS'],
-    {'set': 'TH', 'actors': [M1, K1, Z1], 'props': [JAR1]},
-    [V('a', 6, 20, 22, .95, {'kind': 'push', 'k': .10}, subjects=['MEDUSA', 'HERO-KID'], gate={'unocc': ['medusa', 'kidpair']}), V('b', -72, 9, 34, .95, {'kind': 'push', 'k': .10}, subjects=['MEDUSA', 'HERO-KID'], gate={'unocc': ['medusa', 'kidpair']}), V('c', 0, 30, 50, .95, {'kind': 'push', 'k': .06}, subjects=['MEDUSA', 'HERO-KID', 'ZEUS', 'CROWD-FRONT'])],
-    {'min': .08, 'unocc': ['medusa', 'kidpair', 'zeus'], 'need': ['crowd'], 'needPx': 1500, 'beat': 'story'},
-    'the crowd faces the stage (Medusa), Zeus faces the crowd; only MEDUSA looks at the kid', line=1)
-row(2, 'We say they *blinked out*.', 'blinked', 'HERO-KID blinks (eye-closed face, 1 frame hold) -> hard cut; beanie readable', 'kid, eyes closed, beanie', 'CLOSE', 'TH', ['HERO-KID'],
-    {'set': 'TH', 'actors': [{**K1, 'yaw': 0, 'blink': True, 'looks': 'camera'}], 'hideCrowd': False}, [V('a', 14, 3, 26, .86, {'kind': 'static'})], {'min': .08, 'unocc': ['kidpair'], 'faces': ['heroKid']}, 'alone in frame; nobody looks at him')
-row(3, 'Medusa never blinks.', 'blinks', "Medusa's open eyes, unblinking, snakes curl", 'Medusa face, open eyes, snakes', 'CLOSE', 'TH', ['MEDUSA'],
-    {'set': 'TH', 'actors': [{**M1, 'yaw': 0, 'looks': 'camera'}]}, [V('a', 10, 2, 26, .86)], {'min': .08, 'unocc': ['medusa'], 'faces': ['medusa']}, 'Medusa looks into the lens: allowed (only MAE, MEDUSA, PET look at him)')
-row(4, "Snakes don't have *eyelids*.", 'eyelids', 'Snake heads in her hair, lidless eyes (macro)', 'snake heads in her hair, macro', 'DETAIL', 'TH', ['MEDUSA-HAIR'],
-    {'set': 'TH', 'actors': [{**M1, 'yaw': 0, 'looks': 'camera'}]}, [V('a', 12, 14, 30, .8)], {'min': .08, 'unocc': ['medusa']}, 'Medusa only')
-row(5, 'Beat her, and she gives them all back.', 'back', 'The statue row (10 marble kids on plinths); slow drift along it; slot 6 beanie statue in frame (clue 1)', '10 marble kids, beanie statue (slot 6) in frame', 'DETAIL', 'TH', ['STATUES-R'],
-    {'set': 'TH', 'actors': [], 'hideCrowd': True}, [V('a', -50, 11, 30, .86, {'kind': 'drift', 'k': .06})], {'min': .08, 'unocc': ['statuesR', 'beanie'], 'need': ['beanie'], 'needPx': 300}, 'statues only')
-row(6, 'Nobody ever has.', 'Nobody', 'Empty stage, jar on its stand (dusk: see report)', 'empty stage, jar on its stand', 'GROUP', 'TH', ['JAR'],
+    'FRAME 0 = FLASHBACK BLINK DAY already happening. PROFILE stare-off, camera perpendicular to the stare line at stage height: MEDUSA fills the left side top to bottom (unblinking wide stare face), HERO-KID bottom-right facing her (beanie readable, >= 1/6 frame height), packed tiers curving up behind them, ZEUS + jar small but whole at the stage edge. Slow push-in from "Medusa"',
+    'profile stare-off: Medusa left, tiny beanie kid bottom-right, tiers behind, Zeus + jar whole', 'DRONE_WIDE', 'TH', ['MEDUSA', 'HERO-KID', 'ZEUS'], th1(1, 3.1, -0.9, -15.2, -2.6),
+    [V('a', 180, 14, 70, .9, stage=th1(1, 3.1, -0.9, -15.2, -2.6), cam={'pos': [0, 5.6, -22.8], 'target': [0, 7.6, -15.2], 'fov': 114}), V('b', 180, 16, 84, .9, stage=th1(1.6, 3.4, -1.0, -15.2, -2.7), cam={'pos': [0, 5.2, -23.2], 'target': [0, 9.6, -15.2], 'fov': 120})],
+    G1, 'the crowd faces the stage; Zeus faces the audience; only MEDUSA looks at the kid', line=1)
+row(2, 'We say they *blinked out*.', 'blinked', 'HERO-KID blinks: the eyes-closed face lands ON "blinked" (frame time = the word start + 0.05 s), beanie readable', 'kid, eyes closed (on "blinked"), beanie', 'CLOSE', 'TH', ['HERO-KID'],
+    {'set': 'TH', 'actors': [{'id': 'heroKid', 'at': [3.0, TH_Y, -15.0], 'yaw': 0, 'face': 'warm', 'blink': True, 'looks': 'camera', 'role': 'HERO-KID'}]}, [V('a', 14, 3, 26, .86)], {'min': .08, 'unocc': ['kidpair'], 'faces': ['heroKid']}, 'alone in frame; nobody looks at him', dt=0.05)
+M3 = {'id': 'medusa', 'at': [0, TH_Y, -17.5], 'yaw': 0, 'face': STARE, 'looks': 'camera', 'role': 'MEDUSA'}
+row(3, 'Medusa never blinks.', 'blinks', "LOW ANGLE from the kid's eye height up at MEDUSA (waist up), her open unblinking eyes, snakes curling; the kid's beanie edge in the lower corner for scale", 'low angle up at Medusa (waist up), stare, beanie edge in the corner', 'GROUP', 'TH', ['MEDUSA'],
+    {'set': 'TH', 'actors': [M3, {'id': 'heroKid', 'at': [0, TH_Y, -10], 'yaw': 0, 'face': 'neutral', 'looks': 'medusa', 'role': 'HERO-KID'}], 'kidCorner': {'ndc': [-.74, -.93], 'dist': 2.4, 'yaw': 200}},
+    [V('a', 8, -18, 34, .85, part='waist')], {'min': .08, 'unocc': ['medusa'], 'faces': ['medusa'], 'need': ['kidpair'], 'needPx': 60}, 'Medusa looks into the lens: allowed (only MAE, MEDUSA, PET look at him)')
+row(4, "Snakes don't have *eyelids*.", 'eyelids', 'MACRO: 2-3 snake heads from her hair fill the frame, lidless eyes staring at the lens', 'macro: 2-3 snake heads, lidless eyes', 'DETAIL', 'TH', ['MEDUSA-HAIR'],
+    {'set': 'TH', 'actors': [{**M3, 'yaw': 0}]}, [V('a', 8, 8, 24, .9)], {'min': .08, 'unocc': ['medusa']}, 'Medusa only')
+row(5, 'Beat her, and she gives them all back.', 'back', 'WIDE on the statue row behind the stage: 10 marble kids on plinths in natural kid poses (never T-pose), slow drift; the beanie statue in frame (clue 1)', '10 marble kids in natural poses, beanie statue in frame', 'DRONE_WIDE', 'TH', ['STATUES-R'],
+    {'set': 'TH', 'actors': [], 'hideCrowd': True}, [V('a', -48, 12, 34, .9, {'kind': 'drift', 'k': .06})], {'min': .04, 'unocc': ['statuesR', 'beanie'], 'need': ['beanie'], 'needPx': 250}, 'statues only')
+row(6, 'Nobody ever has.', 'Nobody', 'Empty stage, the jar on its stand, long late-afternoon shadows', 'empty stage, jar on its stand', 'GROUP', 'TH', ['JAR'],
     {'set': 'TH', 'actors': [], 'props': [{'id': 'jar', 'at': [0, TH_Y, -16.4], 'stand': True}], 'hideCrowd': True}, [V('a', 16, 12, 34, .6)], {'min': .04, 'unocc': ['jar']}, 'nobody on stage')
 row(7, 'Friday is Blink Day.', 'Blink', 'Agora: Blink Day banner going up between columns, townsfolk busy', 'banner between columns, busy townsfolk', 'DRONE_WIDE', 'AG', ['BANNER', 'FOLK'],
-    {'set': 'AG', 'actors': [{'id': 'folk0', 'at': [-11, 0, 5.2], 'yaw': 90, 'pose': 'walk', 'looks': 'away', 'role': 'TOWNSFOLK'}, {'id': 'folk1', 'at': [-5, 0, 3.4], 'yaw': -90, 'pose': 'walk', 'looks': 'away', 'role': 'TOWNSFOLK'}, {'id': 'folk2', 'at': [-8.4, 0, 1.6], 'yaw': 175, 'looks': 'banner', 'role': 'TOWNSFOLK'}, {'id': 'folk3', 'at': [-6.2, 0, -3.0], 'yaw': 200, 'pose': 'pointUp', 'looks': 'banner', 'role': 'TOWNSFOLK'}]},
-    [V('a', 8, 20, 46, .9, {'kind': 'rise', 'k': .12})], {'min': .08, 'unocc': [], 'need': ['banner'], 'needPx': 600}, 'townsfolk look at the banner or walk on; no hero in frame', beat='story')
-row(8, 'Zeus picks one kid from the jar.', 'jar', 'ZEUS shakes the name jar on the temple steps', 'Zeus shaking the jar', 'GROUP', 'AG', ['ZEUS', 'JAR'],
-    {'set': 'AG', 'actors': [{'id': 'zeus', 'at': [-1, 0.5, 0.5], 'yaw': 10, 'pose': 'pointUp', 'face': 'smile', 'looks': 'crowd', 'role': 'ZEUS'}], 'props': [{'id': 'jar', 'at': [-3.2, 7.3, 0.9], 'tilt': 14}]},
-    [V('a', 16, 5, 34, .8)], {'min': .08, 'unocc': ['zeus', 'jar']}, 'Zeus looks at the street, no hero')
-row(9, '"Nobody loses on Blink Day!" he says.', 'Nobody', 'ZEUS beams, arms wide, crowd cheers', 'Zeus beaming, arms wide, cheering crowd', 'CLOSE', 'AG', ['ZEUS'],
-    {'set': 'AG', 'actors': [{'id': 'zeus', 'at': [-1, 0.5, 0.5], 'yaw': 8, 'pose': 'heroPose', 'face': 'smile', 'looks': 'crowd', 'role': 'ZEUS'}, {'id': 'folk0', 'at': [-5.5, 0, 6], 'yaw': 160, 'pose': 'fistPump', 'looks': 'zeus', 'role': 'TOWNSFOLK'}, {'id': 'folk1', 'at': [3.5, 0, 7], 'yaw': 200, 'pose': 'fistPump', 'looks': 'zeus', 'role': 'TOWNSFOLK'}]},
-    [V('a', 12, 2, 40, .82, {'kind': 'push', 'k': .08})], {'min': .08, 'unocc': ['zeus'], 'faces': ['zeus']}, 'the crowd looks at Zeus, no hero')
+    {'set': 'AG', 'actors': [{'id': 'folk0', 'at': [-11, 0, 5.2], 'yaw': 90, 'pose': 'walk', 't': .3, 'looks': 'away', 'role': 'TOWNSFOLK'}, {'id': 'folk1', 'at': [-5, 0, 3.4], 'yaw': -90, 'pose': 'walk', 't': .3, 'looks': 'away', 'role': 'TOWNSFOLK'}, {'id': 'folk2', 'at': [-8.4, 0, 1.6], 'yaw': 175, 'looks': 'banner', 'role': 'TOWNSFOLK'}, {'id': 'folk3', 'at': [-6.2, 0, -3.0], 'yaw': 200, 'pose': 'pointUp', 'looks': 'banner', 'role': 'TOWNSFOLK'}]},
+    [V('a', 10, 30, 50, .9, {'kind': 'rise', 'k': .08})], {'min': .08, 'unocc': [], 'need': ['banner'], 'needPx': 600}, 'townsfolk look at the banner or walk on; no hero in frame')
+row(8, 'Zeus picks one kid from the jar.', 'jar', 'ZEUS on the temple steps holding the jar in both hands (jar attached to his hands), shaking it; chariot out of frame', 'Zeus on the temple steps, jar in both hands', 'GROUP', 'AG', ['ZEUS', 'JAR'],
+    {'set': 'AG', 'actors': [{'id': 'zeus', 'at': [-14, 1.05, -21.2], 'yaw': 62, 'pose': 'eggHold', 'face': 'happy', 'looks': 'crowd', 'role': 'ZEUS'}], 'props': [{'id': 'jar', 'hold': 'zeus', 'tilt': 10}], 'hideChariot': True},
+    [V('a', 12, 6, 34, .8, cam={'pos': [3, 5.8, -15.6], 'target': [-14, 4.4, -21.2], 'fov': 40})], {'min': .08, 'unocc': [], 'faces': ['zeus']}, 'Zeus looks at the street, no hero')
+row(9, '"Nobody loses on Blink Day!" he says.', 'Nobody', 'ZEUS beams, arms wide; a crowd soft in the background; the camera >= 2 studs clear', 'Zeus beaming, arms wide, soft crowd behind', 'CLOSE', 'AG', ['ZEUS'],
+    {'set': 'AG', 'actors': [{'id': 'zeus', 'at': [-1, 0.5, 0.5], 'yaw': 8, 'pose': 'heroPose', 'face': 'happy', 'looks': 'crowd', 'role': 'ZEUS'}, {'id': 'folk0', 'at': [-2.3, 0, -3.8], 'yaw': 0, 'pose': 'fistPump', 'looks': 'zeus', 'role': 'TOWNSFOLK'}, {'id': 'folk1', 'at': [2.3, 0, -4.6], 'yaw': 10, 'pose': 'fistPump', 'looks': 'zeus', 'role': 'TOWNSFOLK'}, {'id': 'folk2', 'at': [-1.6, 0, -6.6], 'yaw': 0, 'pose': 'cheer', 'looks': 'zeus', 'role': 'TOWNSFOLK'}, {'id': 'folk3', 'at': [1.6, 0, -8.2], 'yaw': -10, 'pose': 'cheer', 'looks': 'zeus', 'role': 'TOWNSFOLK'}], 'hideChariot': True},
+    [V('a', 8, 2, 40, .82, cam={'pos': [-1.3, 4.8, 8.6], 'target': [-1, 4.8, 0.5], 'fov': 44})], {'min': .08, 'unocc': ['zeus'], 'faces': ['zeus'], 'need': ['crowd'], 'needPx': 400}, 'the crowd looks at Zeus, no hero')
 row(10, "I'm the best starer in town.", 'starer', 'HERO (adult-sized) strikes a stare pose in the street, hero on screen by ~0:13', 'hero in a stare pose, street', 'GROUP', 'AG', ['HERO'],
-    {'set': 'AG', 'actors': [{'id': 'hero', 'at': [6, 0, 3.6], 'yaw': 0, 'pose': 'armsCrossed', 'face': 'neutral', 'looks': 'camera', 'role': 'HERO'}]}, [V('a', -12, 3, 34, .8)], {'min': .08, 'unocc': ['hero'], 'faces': ['hero']}, 'the hero looks into the street; nobody else in frame')
-row(11, 'Nobody even *dares* look at me.', 'dares', 'Townsfolk walk past him, eyes elsewhere; he smirks (clue 2)', 'townsfolk walk past, eyes elsewhere; he smirks', 'GROUP', 'AG', ['HERO', 'FOLK'],
-    {'set': 'AG', 'actors': [{'id': 'hero', 'at': [6, 0, 3.6], 'yaw': 20, 'pose': 'armsCrossed', 'face': 'smile', 'looks': 'camera', 'role': 'HERO'}, {'id': 'folk0', 'at': [3.6, 0, 5.6], 'yaw': -75, 'pose': 'walk', 'looks': 'away', 'role': 'TOWNSFOLK'}, {'id': 'folk1', 'at': [8.6, 0, 5.8], 'yaw': 75, 'pose': 'walk', 'looks': 'away', 'role': 'TOWNSFOLK'}]},
-    [V('a', -6, 4, 36, .95)], {'min': .08, 'unocc': ['hero', 'crowd'], 'faces': ['hero']}, 'both townsfolk walk along the street (profile) looking ahead, never at him')
-row(12, 'The Minotaur never finds the stage.', 'stage', 'MINO stands lost at a wrong street corner (scratching head), theatre sign pointing the other way', 'Minotaur lost at a corner; sign points away', 'DRONE_WIDE', 'AG', ['MINO', 'SIGN'],
-    {'set': 'AG', 'actors': [], 'props': [{'id': 'mino', 'at': [-14, 0, 6.5], 'yaw': 20}]}, [V('a', 14, 24, 44, .9, {'kind': 'drift', 'k': .06})], {'min': .08, 'unocc': ['mino'], 'need': ['mino', 'sign'], 'needPx': 300}, 'MINO only; no townsperson')
-json.dump({'story': 'you-win-again', 'doc': 'HOOK previs rows 1-12 (PICTURE_LOCK v1, 0:00-0:20). Built by scripts/v2/ywa-hook-build.py from cues.json; HERO-KID 0.7, MEDUSA = MED2 2.5x; FAIR-PLAY RULE on every row.', 'aspect': [9, 16], 'rows': R}, open('stories/you-win-again/hook.json', 'w'), indent=1)
-print(len(R), 'rows;', [(r['row'], r['sync']['word'], r['sync']['t']) for r in R])
+    {'set': 'AG', 'actors': [{'id': 'hero', 'at': [6, 0, 3.6], 'yaw': 0, 'pose': 'armsCrossed', 'face': 'neutral', 'looks': 'camera', 'role': 'HERO'}], 'hideChariot': True}, [V('a', -12, 3, 34, .8)], {'min': .08, 'unocc': ['hero'], 'faces': ['hero']}, 'the hero looks into the street; nobody else in frame')
+row(11, 'Nobody even *dares* look at me.', 'dares', "CLOSE on HERO's smug smirk; townsfolk walk past behind him mid-stride (walk pose at 0.25 of the cycle), eyes elsewhere (clue 2)", 'close on the hero smirk; townsfolk mid-stride behind him', 'CLOSE', 'AG', ['HERO'],
+    {'set': 'AG', 'actors': [{'id': 'hero', 'at': [6, 0, 3.6], 'yaw': 0, 'pose': 'armsCrossed', 'face': 'smirk', 'looks': 'camera', 'role': 'HERO'}, {'id': 'folk0', 'at': [4.7, 0, 0.6], 'yaw': -90, 'pose': 'walk', 't': .3, 'looks': 'away', 'role': 'TOWNSFOLK'}, {'id': 'folk1', 'at': [7.6, 0, -0.6], 'yaw': 90, 'pose': 'walk', 't': .3, 'looks': 'away', 'role': 'TOWNSFOLK'}, {'id': 'folk2', 'at': [9.4, 0, -2.2], 'yaw': -90, 'pose': 'walk', 't': .3, 'looks': 'away', 'role': 'TOWNSFOLK'}], 'hideChariot': True},
+    [V('a', -8, 4, 28, .86, subjects=['HERO'], cam={'pos': [6, 5.2, 11.6], 'target': [6, 5.0, 3.6], 'fov': 36})], {'min': .08, 'unocc': ['hero'], 'faces': ['hero'], 'need': ['crowd'], 'needPx': 300}, 'townsfolk walk along the street behind him, eyes ahead, never at him')
+row(12, 'The Minotaur never finds the stage.', 'stage', 'MINO stands lost at a wrong street corner (scratching his head), the wrong-way signpost readable next to him; no set edge or water in frame', 'Minotaur lost beside the wrong-way signpost', 'DRONE_WIDE', 'AG', ['MINO', 'SIGN'],
+    {'set': 'AG', 'actors': [], 'props': [{'id': 'mino', 'at': [1.2, 0, 8.4], 'yaw': 20}], 'hideChariot': True}, [V('a', 26, 12, 44, .9, cam={'pos': [13, 9, 12.4], 'target': [2.9, 3.8, 6.9], 'fov': 54})], {'min': .08, 'unocc': ['mino'], 'need': ['mino', 'sign'], 'needPx': 300, 'noEdge': True}, 'MINO only; no townsperson')
+json.dump({'story': 'you-win-again', 'doc': 'HOOK previs rows 1-12 (PICTURE_LOCK v1.1, 0:00-0:20). Built by scripts/v2/ywa-hook-build.py from cues.json; HERO-KID 0.7, MEDUSA = MED2 2.5x (row 1b: 4x); FAIR-PLAY RULE on every row.', 'aspect': [9, 16], 'rows': R}, open('stories/you-win-again/hook.json', 'w'), indent=1)
+print(len(R), 'rows;', [(r['row'], r['sync']['word'], r['frame_t']) for r in R])

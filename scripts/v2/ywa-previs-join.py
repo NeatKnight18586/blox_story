@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # scripts/v2/ywa-previs-join.py — YWA-PREVIS-1: assembles the HOOK previs sheet from the COMMITTED shard tiles (review/you-win-again/hook-tiles/R<row><v>.png + *.json): the join only reads the repo (LESSONS NN).
 #   python3 scripts/v2/ywa-previs-join.py --dir review/you-win-again/hook-tiles --out review/you-win-again [--pick1 b]
-# hook-previs.png (<= 1600 px): one tile per row = frame + row # + sync time + VO line + MUST SEE + gate verdict; row 1 shows its 3 candidates 1a/1b/1c.
+# hook-previs.png (<= 1600 px): one tile per row = frame + row # + sync time + VO line + MUST SEE + gate verdict; row 1 shows its 2 scales 1a (MED 2.5x) / 1b (MED 4x).
 # hook-previs-phone.png: rows 1-3 at 390 px wide (the phone read test; row 1 = the picked candidate). hook-gates.json = every tile's gate (+ the picked set for the sequence rules).
 import json, glob, os, sys, textwrap
 from PIL import Image, ImageDraw, ImageFont
@@ -35,7 +35,7 @@ for i, (r, vk) in enumerate(tiles):
     if os.path.exists(png): S.paste(Image.open(png).convert('RGB').resize((TW - 2, TH)), (x + 1, y))
     else: d.rectangle([x + 1, y, x + TW - 2, y + TH], fill=(70, 20, 20)); d.text((x + 8, y + 8), 'NO FRAME ' + (g.get('error') or ''), font=FB, fill=(255, 200, 200))
     ok = g.get('pass'); col = (90, 200, 120) if ok else (235, 90, 90)
-    head = f"{id_}  {r['shot'][:5]} {r['loc']}  t={r['sync']['t']:.2f}s  {'PASS' if ok else 'FAIL'}"
+    head = f"{id_}  {r['shot'][:5]} {r['loc']}  t={r.get('frame_t', r['sync']['t']):.2f}s  {'PASS' if ok else 'FAIL'}"
     d.rectangle([x + 1, y + TH, x + TW - 2, y + TH + 14], fill=(40, 40, 46)); d.text((x + 4, y + TH + 2), head, font=FB, fill=col)
     ty = y + TH + 17
     for line in textwrap.wrap('VO: ' + r['vo'].replace('*', ''), 40)[:2] + textwrap.wrap('SEE: ' + r['mustShort'], 40)[:2]:

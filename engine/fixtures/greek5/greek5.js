@@ -308,8 +308,11 @@ async function buildPrevis(spec, rep) {
   const P = spec.previs, R = rep.previs = {statues: [], axe: null}; PV.hook = P.hook; PV.spec = spec;
   const marble = await cc0('theatre_marble');
   { const r = await actor('zeus', P.zeus); r.a.root.scale.setScalar(P.zeusScale ?? 1.2); r.a.root.userData.cls = 'zeus'; r.a.root.visible = false; W.AG.add(r.a.root); A.zeus = {a: r.a, root: r.a.root, cls: 'zeus', scale: r.a.root.scale.x}; }
+  const SPOSE = P.statuePoses ?? ['idle', 'shrug', 'thinker', 'idle', 'point', 'idle', 'wave', 'idle', 'sit', 'idle'];   // natural kid poses from the pose library (hands at sides, one waving, one sitting on the plinth edge, ...)
   for (let i = 1; i <= THEATRE.statues.n; i++) { const s = statueSlot(i), fi = (i - 1) % spec.folk.length, r = await actor('statue' + i, s.beanie ? spec.hero : spec.folk[fi]), c = r.a.root;   // each statue its own build (never a clone); the beanie statue = the hero body in marble (no red)
-    c.traverse(o => { if (o.isMesh) { o.material = marble.mat; o.castShadow = o.receiveShadow = true; } }); place(c, s.pos, s.yaw, s.scale); c.userData.cls = s.beanie ? 'beanie' : s.wing === 'R' ? 'statuesR' : 'statuesL'; W.TH.add(c); R.statues.push({i, beanie: !!s.beanie}); }
+    c.traverse(o => { if (o.isMesh) { o.material = marble.mat; o.castShadow = o.receiveShadow = true; } }); place(c, s.pos, s.yaw, s.scale); const pn = SPOSE[i - 1] ?? 'idle', sit = pn === 'sit', yw = s.yaw + (((i * 37) % 7) - 3) * .09;
+    applyPoseSample(r.a, samplePose(pn, 0, sit ? {ground: true} : {}), {position: [s.pos[0], s.pos[1], s.pos[2] + (sit ? s.plinth.d / 2 - .25 : 0)], yaw: yw}); c.updateMatrixWorld(true);
+    c.userData.cls = s.beanie ? 'beanie' : s.wing === 'R' ? 'statuesR' : 'statuesL'; W.TH.add(c); R.statues.push({i, beanie: !!s.beanie, pose: pn}); }
   { const grp = new T.Group(); grp.name = 'jar'; grp.userData.cls = 'jar'; let vessel;
     if (LOCAL) { vessel = new T.Mesh(new T.LatheGeometry([[.001, 0], [.5, .05], [.9, .5], [.8, 1.1], [.35, 1.4], [.4, 1.6]].map(([x, y]) => new T.Vector2(x, y)), 16), new T.MeshStandardMaterial({color: '#b8683a'})); vessel.scale.setScalar(1.6); }
     else { const d = await loadItem(base, P.jar.id); if (!d?.ok || !d.meshes?.length) throw Error(`prop ${P.jar.id} (name jar) not in the cache (hard FAIL, LESSONS 4)`); vessel = fitStore(robloxProp(T, base, d, {}), {hgt: P.jar.hgt ?? 2.6}); }
@@ -323,22 +326,27 @@ const visChain = o => { for (let p = o; p; p = p.parent) if (p.visible === false
 function rootsOfCls(cls) { const out = []; const walk = o => { if (o.userData?.cls === cls && visChain(o)) { out.push(o); return; } for (const c of o.children) walk(c); }; walk(world); return out; }
 const SUBJ = {MEDUSA: {actors: ['medusa']}, 'HERO-KID': {actors: ['heroKid']}, ZEUS: {actors: ['zeus']}, HERO: {actors: ['hero']}, FOLK: {actors: ['folk0', 'folk1', 'folk2', 'folk3']}, CROWD: {cls: ['crowd']}, 'CROWD-FRONT': {cls: ['crowd'], fixed: {min: [-12, 1, 14], max: [12, 6, 20]}},   // the first tier rows above the orchestra (a framing volume: the packed tiers in the frame)
    STATUES: {cls: ['statuesL', 'statuesR', 'beanie']}, 'STATUES-R': {cls: ['statuesR', 'beanie']},
-  JAR: {cls: ['jar']}, BANNER: {cls: ['banner']}, SIGN: {cls: ['sign']}, MINO: {cls: ['mino']}, 'MEDUSA-HAIR': {actors: ['medusa'], slice: [.78, 1]}};
+  JAR: {cls: ['jar']}, BANNER: {cls: ['banner']}, SIGN: {cls: ['sign']}, MINO: {cls: ['mino']}, 'MEDUSA-HAIR': {actors: ['medusa'], slice: [.86, .98], xf: .3}};
 function subjectsFor(names) {
   world.rotation.y = 0; world.updateMatrixWorld(true); const out = [];
   for (const n of names) { const d = SUBJ[n]; if (!d) throw Error('previs: unknown subject ' + n);
-    if (d.actors) { for (const id of d.actors) { const a = A[id]; if (!a || !visChain(a.root)) continue; const b = new T.Box3().setFromObject(a.root); if (b.isEmpty()) continue; if (d.slice) { const h = b.max.y - b.min.y; b.min.y += h * d.slice[0]; b.max.y = b.min.y - h * d.slice[0] + h * d.slice[1]; }
+    if (d.actors) { for (const id of d.actors) { const a = A[id]; if (!a || !visChain(a.root)) continue; const b = new T.Box3().setFromObject(a.root); if (b.isEmpty()) continue; if (d.slice) { const h = b.max.y - b.min.y, y0 = b.min.y; b.min.y = y0 + h * d.slice[0]; b.max.y = y0 + h * d.slice[1]; if (d.xf) { const cx = (b.min.x + b.max.x) / 2, hw = (b.max.x - b.min.x) * d.xf / 2; b.min.x = cx - hw; b.max.x = cx + hw; } }
         out.push({name: d.actors.length > 1 ? n + ':' + id : n, group: n, box: {min: b.min.toArray(), max: b.max.toArray()}, kind: d.slice ? 'thing' : 'actor', roots: [a.root], actor: id, classes: [a.cls]}); } }
     else { const roots = d.cls.flatMap(rootsOfCls); if (!roots.length) continue; const b = new T.Box3(); if (d.fixed) b.set(new T.Vector3(...d.fixed.min), new T.Vector3(...d.fixed.max)); else roots.forEach(o => b.expandByObject(o)); out.push({name: n, group: n, box: {min: b.min.toArray(), max: b.max.toArray()}, kind: 'thing', roots, classes: d.cls}); } }
   return out;
 }
 function applyStage(st) {
-  show(st.set); const crowd = W.TH.children.find(c => c.name === 'crowd'); if (crowd) crowd.visible = !st.hideCrowd;
-  if (S.jar) S.jar.grp.visible = false; if (S.mino) S.mino.visible = false;
+  world.rotation.y = 0; world.updateMatrixWorld(true); show(st.set); const crowd = W.TH.children.find(c => c.name === 'crowd'); if (crowd) crowd.visible = !st.hideCrowd;
+  if (S.jar) { S.jar.grp.visible = false; if (S.jar.grp.parent !== W.TH && S.jar.grp.parent !== W.AG) W[curSet].add(S.jar.grp); } if (S.mino) S.mino.visible = false;
+  if (S.chariot) S.chariot.visible = !st.hideChariot && S.chariot.visible; if (st.hideChariot) for (const m of S.dust ?? []) m.visible = false;
+  for (const o of Object.values(A)) { o.base ??= o.root.scale.x; o.root.scale.setScalar(o.base); }
   for (const a of st.actors ?? []) { const o = A[a.id]; if (!o) throw Error('previs: no actor ' + a.id); if (o.root.parent !== W[curSet]) W[curSet].add(o.root);
+    if (a.mult) o.root.scale.setScalar(o.base * a.mult);
     applyPoseSample(o.a, samplePose(a.pose ?? 'idle', a.t ?? 0, {}), {position: a.at, yaw: (a.yaw ?? 0) * D}); o.root.visible = true; o.root.updateMatrixWorld(true);
     if (!LOCAL && a.face) setFace6(o.a, a.face, {blink: !!a.blink}); }
-  for (const p of st.props ?? []) { if (p.id === 'jar') { const j = S.jar; j.grp.visible = true; if (j.grp.parent !== W[curSet]) W[curSet].add(j.grp); j.ped.visible = !!p.stand; j.vessel.position.y = p.stand ? 2 : 0; j.grp.position.set(...p.at); j.grp.rotation.set(0, 0, (p.tilt ?? 0) * D); j.grp.updateMatrixWorld(true); }
+  for (const p of st.props ?? []) { if (p.id === 'jar') { const j = S.jar; j.grp.visible = true; if (j.grp.parent !== W[curSet]) W[curSet].add(j.grp); j.ped.visible = !!p.stand; j.vessel.position.y = p.stand ? 2 : 0;
+      if (p.hold) { const h = A[p.hold], tips = ['leftShoulder', 'rightShoulder'].map(k => h.a.pivots[k].localToWorld(new T.Vector3(0, -2, 0))), mid = tips[0].clone().add(tips[1]).multiplyScalar(.5), hs = h.root.scale.x; j.vessel.position.y = -1.25; j.vessel.scale.setScalar(1); j.grp.position.copy(mid); j.grp.position.y += .15 * hs; j.grp.rotation.set((p.tilt ?? 0) * D, 0, 0); }   // HELD: the jar sits at the midpoint of his two hand tips (a pure function of the pose)
+      else { j.grp.position.set(...p.at); j.grp.rotation.set(0, 0, (p.tilt ?? 0) * D); } j.grp.updateMatrixWorld(true); }
     else if (p.id === 'mino') { const m = S.mino; m.visible = true; m.position.set(...p.at); m.rotation.set(0, (p.yaw ?? 0) * D, 0); m.updateMatrixWorld(true); } }
   world.rotation.y = 0; world.updateMatrixWorld(true);
 }
@@ -362,15 +370,22 @@ function faceCheck(s, camPos, solid) {
 const solidList = () => { const o = []; world.traverse(m => { if (m.isMesh && visChain(m) && clsOf(m) !== 'ignore' && clsOf(m) !== 'mirrorface') o.push(m); }); return o; };
 function previs(rowNo, vk, {w = 540, h = 960} = {}) {
   const row = PV.hook.rows.find(r => r.row === rowNo), v = row.variants.find(x => x.k === vk); if (!row || !v) throw Error(`previs: no row ${rowNo} variant ${vk}`);
-  applyStage(row.stage); const subs = subjectsFor(v.subjects ?? row.subjects), names = subs.map(s => s.name), aspect = w / h;
+  const stage = v.stage ?? row.stage; applyStage(stage); const subs = subjectsFor(v.subjects ?? row.subjects), names = subs.map(s => s.name), aspect = w / h;
   const missing = (v.subjects ?? row.subjects).filter(n => !subs.some(s => s.group === n)); if (missing.length) return {error: 'subjects not in the scene: ' + missing.join(', '), fails: ['subjects missing: ' + missing.join(', ')], pass: false};
-  const shot = {type: row.shot, subjects: names, framing: v.framing, angle: v.angle, move: v.move, dur: v.dur, beat: v.beat ?? row.beat, anchor: v.anchor ? subs.find(s => s.group === v.anchor)?.name : undefined}, test = makeTest(subs), sol = solveShot(shot, subs, {aspect, test});
+  const shot = {type: row.shot, subjects: names, framing: v.framing, angle: v.angle, move: v.move, dur: v.dur, beat: v.beat ?? row.beat, anchor: v.anchor ? subs.find(s => s.group === v.anchor)?.name : undefined}, test = makeTest(subs), sol = v.cam ? {ok: true, slide: 0, tried: [], why: null, sample: () => ({position: v.cam.pos, target: v.cam.target, fov: v.cam.fov})} : solveShot(shot, subs, {aspect, test, deocc: {clear: 2.6}});
   const lt = v.lt ?? (v.move?.kind === 'static' ? 0 : v.dur / 2), pose = sol.sample(lt), dist = Math.hypot(...pose.position.map((p, i) => p - pose.target[i])), cam = {pos: pose.position, target: pose.target, fov: pose.fov, shadowR: Math.min(90, Math.max(16, dist * .9 + 10)), sunAngle: sunAngle(pose.position, pose.target)};
-  const cls = [...new Set(subs.flatMap(s => s.classes))], g = {...row.gate, ...(v.gate ?? {})}, rule = {union: cls, min: g.min, unocc: (g.unocc ?? []).filter(k => cls.includes(k) || true), need: g.need ?? [], needPx: g.needPx ?? 40};
+  if (stage.kidCorner) { const kc = stage.kidCorner, o = A.heroKid, c3 = new T.PerspectiveCamera(pose.fov, aspect, .1, 6000); c3.position.fromArray(pose.position); c3.lookAt(...pose.target); c3.updateMatrixWorld(); c3.updateProjectionMatrix();
+    const hh = new T.Box3().setFromObject(o.root).getSize(new T.Vector3()).y, dir = new T.Vector3(kc.ndc[0], kc.ndc[1], .5).unproject(c3).sub(c3.position).normalize(), Pk = c3.position.clone().addScaledVector(dir, kc.dist);
+    applyPoseSample(o.a, samplePose('idle', 0, {}), {position: [Pk.x, Pk.y - hh, Pk.z], yaw: kc.yaw * D}); o.root.visible = true; o.root.updateMatrixWorld(true); }   // the kid's beanie edge in the lower corner: his head top lands at the asked screen point
+  const cls = [...new Set(subs.flatMap(s => s.classes))], g = {...row.gate, ...(v.gate ?? {})}, rule = {union: cls, min: g.min, unocc: (g.unocc ?? []).filter(k => cls.includes(k) || true), need: g.need ?? [], needPx: g.needPx ?? 40, hide: g.hide ?? []};
   const fails = []; if (!sol.ok) fails.push(sol.why);
   const solid = solidList(), group = isGroupShot(shot, subs), actorSubs = subs.filter(s => s.kind === 'actor' && s.actor), faces = actorSubs.map(s => faceCheck(s, pose.position, solid)).filter(Boolean);
   const mw = 270, mh = Math.round(270 / aspect), m = measure(cam, mw, mh, rule); if (!m.pass) fails.push(`visibility: covered ${m.covered}, unoccluded ${JSON.stringify(m.unoccluded)}, clearance ${m.clearance}, need ${JSON.stringify(rule.need)}`);
   const need = new Set([...(g.faces ?? []), ...(group ? actorSubs.map(s => s.actor) : [])]); for (const f of faces) if (need.has(f.id) && (f.face < .995 || f.facing < -.15)) fails.push(`face ${f.id}: ${(f.face * 100).toFixed(0)} % visible, facing ${f.facing}`);
+  for (const [id, mn] of Object.entries(g.minH ?? {})) { const s2 = subs.find(x => x.actor === id), hv = s2 ? heightFrac({position: pose.position, target: pose.target, fov: pose.fov}, s2.box, aspect) : 0; if (!(hv >= mn)) fails.push(`${id}: ${(hv * 100).toFixed(1)} % of the frame height < ${(mn * 100).toFixed(1)} %`); }
+  { const c4 = new T.PerspectiveCamera(pose.fov, aspect, .1, 6000); c4.position.fromArray(pose.position); c4.lookAt(...pose.target); c4.updateMatrixWorld(); c4.updateProjectionMatrix();
+    for (const id of g.whole ?? []) { const s2 = subs.find(x => x.actor === id); if (!s2) continue; const b = s2.box; let cut = false; for (const x of [b.min[0], b.max[0]]) for (const y of [b.min[1], b.max[1]]) for (const z of [b.min[2], b.max[2]]) { const q = new T.Vector3(x, y, z).project(c4); if (q.z > 1 || Math.abs(q.x) > 1 || Math.abs(q.y) > 1) cut = true; } if (cut) fails.push(`${id} is cropped by the frame edge`); }
+    if (g.noEdge) { const ex = extent(), cp = pose.position; for (const [px, pz] of [[0, 0]]) void px, pz; const out = [[-1, -1], [1, -1], [0, -1], [-1, -.6], [1, -.6]].filter(([nx, ny]) => { const dd = new T.Vector3(nx, ny, .5).unproject(c4).sub(c4.position).normalize(); if (dd.y >= -1e-3) return false; const t = (0 - cp[1]) / dd.y, gx = cp[0] + dd.x * t, gz = cp[2] + dd.z * t; return gz > ex.maxZ || gx < ex.minX || gx > ex.maxX || gz < ex.minZ; }); if (out.length) fails.push('set edge in frame (the ground ends inside the view)'); } }
   const heights = {}; if (['GROUP', 'DRONE_WIDE'].includes(row.shot)) for (const s of actorSubs) heights[s.actor] = +heightFrac({position: pose.position, target: pose.target, fov: pose.fov}, s.box, aspect).toFixed(3);
   if (group) { const each = actorSubs.map(s => { const f = faces.find(x => x.id === s.actor), iso = idPass(mw, mh, {only: s.classes}), tot = iso.n[s.classes[0]] ?? 0; return {id: s.actor, face: f?.face ?? 0, unocc: m.unoccluded[s.classes[0]] ?? (tot ? 1 : 0), cut: false}; });
     const depths = actorSubs.map(s => { const c = [(s.box.min[0] + s.box.max[0]) / 2, (s.box.min[1] + s.box.max[1]) / 2, (s.box.min[2] + s.box.max[2]) / 2], f = [pose.target[0] - pose.position[0], pose.target[1] - pose.position[1], pose.target[2] - pose.position[2]], L = Math.hypot(...f); return ((c[0] - pose.position[0]) * f[0] + (c[1] - pose.position[1]) * f[1] + (c[2] - pose.position[2]) * f[2]) / L; });
