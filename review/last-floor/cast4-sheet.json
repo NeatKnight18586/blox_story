@@ -1,0 +1,1451 @@
+{
+ "run": "49515679162",
+ "looks": {
+  "CREST_a": {
+   "gates": {
+    "asset_loaded": {
+     "pass": true,
+     "missing": []
+    },
+    "surface": {
+     "pass": true,
+     "bad": []
+    },
+    "face": {
+     "pass": true,
+     "brow": [
+      0,
+      7
+     ],
+     "eye": [
+      0,
+      24
+     ]
+    },
+    "red": {
+     "pass": true,
+     "share": 0,
+     "max": 0.02,
+     "heroShare": 0.0716
+    },
+    "visible": {
+     "pass": true,
+     "fails": [],
+     "items": [
+      {
+       "role": "hair",
+       "id": "376526888",
+       "px": 6087,
+       "regionShare": 0.1126,
+       "mapsLoaded": true,
+       "pass": true
+      },
+      {
+       "role": "hat",
+       "id": "116538314513981",
+       "px": 10650,
+       "regionShare": 0.1982,
+       "mapsLoaded": true,
+       "pass": true
+      },
+      {
+       "role": "scarf",
+       "id": "GOLD",
+       "px": 3044,
+       "regionShare": 0.0979,
+       "mapsLoaded": true,
+       "pass": true
+      }
+     ]
+    },
+    "scarf": {
+     "pass": true,
+     "want": "GOLD",
+     "got": "GOLD"
+    },
+    "hero": {
+     "pass": true,
+     "topDE": 21.6
+    }
+   },
+   "pass": true,
+   "fails": [],
+   "measured": {
+    "top": "#97AF8E",
+    "pants": "#5D5E64",
+    "topVsHeroDE": 21.6,
+    "scarf": "GOLD"
+   },
+   "colour": {
+    "pixels": 92762,
+    "redShare": 0,
+    "meanSat": 0.146,
+    "meanLight": 0.611,
+    "hue": 45
+   },
+   "items": {
+    "hair": {
+     "role": "hair",
+     "built": true,
+     "px": 6087,
+     "redShare": 0,
+     "mean": "#c1ae7b",
+     "meanLight": 0.621,
+     "meanSat": 0.388
+    },
+    "hat": {
+     "role": "hat",
+     "built": true,
+     "px": 10650,
+     "redShare": 0,
+     "mean": "#2d2a25",
+     "meanLight": 0.16,
+     "meanSat": 0.081
+    }
+   },
+   "build": {
+    "assets": {
+     "need": [
+      "hair:376526888",
+      "hat:116538314513981"
+     ],
+     "missing": []
+    },
+    "cloth": {
+     "shirt": true,
+     "pants": true,
+     "parts": 5,
+     "torsoBase": "#97af8e",
+     "legBase": "#59585d",
+     "wardrobe": {
+      "top": "waistcoat",
+      "bottom": "trousers"
+     },
+     "measured": {
+      "top": "#97AF8E",
+      "pants": "#5D5E64",
+      "colours": [
+       "#93AE8C",
+       "#E6DECB",
+       "#556551",
+       "#5E5F66",
+       "#3E3128"
+      ]
+     }
+    },
+    "head": {
+     "missing": [],
+     "hair": 376526888,
+     "hat": 116538314513981,
+     "extras": [],
+     "hatFit": {
+      "pass": true,
+      "faces": [
+       "smug"
+      ],
+      "facesInfo": [],
+      "samples": {
+       "brow": 7,
+       "eye": 24
+      },
+      "bands": [
+       [
+        305,
+        342
+       ],
+       [
+        414,
+        458
+       ],
+       [
+        721,
+        797
+       ]
+      ],
+      "lift": 0,
+      "tilt": 0,
+      "hatHidden": 0,
+      "tried": 17,
+      "poked": 121,
+      "hairFront": 19,
+      "hidden": {
+       "brow": [
+        0,
+        7
+       ],
+       "eye": [
+        0,
+        24
+       ]
+      },
+      "withPieces": {
+       "brow": [
+        0,
+        7
+       ],
+       "eye": [
+        0,
+        24
+       ]
+      },
+      "seat": {
+       "rimY": 0.445,
+       "crownY": 1.766,
+       "rimInnerR": 0.413,
+       "rimVerts": 503,
+       "gap": 0
+      }
+     }
+    }
+   }
+  },
+  "MOM_a": {
+   "gates": {
+    "asset_loaded": {
+     "pass": true,
+     "missing": []
+    },
+    "surface": {
+     "pass": true,
+     "bad": []
+    },
+    "face": {
+     "pass": true,
+     "brow": [
+      0,
+      1
+     ],
+     "eye": [
+      0,
+      79
+     ]
+    },
+    "red": {
+     "pass": true,
+     "share": 0,
+     "max": 0.02,
+     "heroShare": 0.0716
+    },
+    "visible": {
+     "pass": true,
+     "fails": [],
+     "items": [
+      {
+       "role": "hair",
+       "id": "16358815092",
+       "px": 8577,
+       "regionShare": 0.1595,
+       "mapsLoaded": true,
+       "pass": true
+      }
+     ]
+    },
+    "hero": {
+     "pass": true,
+     "topDE": 24.6
+    },
+    "cast4": {
+     "pass": true,
+     "what": "hair ash-grey",
+     "id": "16358815092",
+     "redShare": 0,
+     "mean": "#c0c0bf",
+     "meanLight": 0.753,
+     "meanSat": 0.013,
+     "px": 8577,
+     "vsHeroDE": 13,
+     "need": "hair mean lightness >= .45 and saturation <= .25"
+    }
+   },
+   "pass": true,
+   "fails": [],
+   "measured": {
+    "top": "#84A59F",
+    "pants": "#79604E",
+    "topVsHeroDE": 24.6,
+    "scarf": null
+   },
+   "colour": {
+    "pixels": 99526,
+    "redShare": 0,
+    "meanSat": 0.122,
+    "meanLight": 0.645,
+    "hue": 76
+   },
+   "items": {
+    "hair": {
+     "role": "hair",
+     "built": true,
+     "px": 8577,
+     "redShare": 0,
+     "mean": "#c0c0bf",
+     "meanLight": 0.753,
+     "meanSat": 0.013
+    },
+    "hat": null
+   },
+   "build": {
+    "assets": {
+     "need": [
+      "hair:16358815092"
+     ],
+     "missing": []
+    },
+    "cloth": {
+     "shirt": true,
+     "pants": true,
+     "parts": 5,
+     "torsoBase": "#84a59f",
+     "legBase": "#7a6656",
+     "wardrobe": {
+      "top": "cardigan",
+      "bottom": "skirt"
+     },
+     "measured": {
+      "top": "#84A59F",
+      "pants": "#79604E",
+      "colours": [
+       "#86ABA6",
+       "#D3C3A3",
+       "#536A67",
+       "#7B6250",
+       "#8C8172",
+       "#5A4636"
+      ]
+     }
+    },
+    "head": {
+     "missing": [],
+     "hair": 16358815092,
+     "hat": null,
+     "extras": [],
+     "hatFit": {
+      "pass": true,
+      "faces": [
+       "happy"
+      ],
+      "facesInfo": [],
+      "samples": {
+       "brow": 1,
+       "eye": 79
+      },
+      "bands": [
+       [
+        303,
+        322
+       ],
+       [
+        356,
+        501
+       ],
+       [
+        732,
+        810
+       ]
+      ],
+      "hairFront": 66,
+      "hidden": {
+       "brow": [
+        0,
+        1
+       ],
+       "eye": [
+        0,
+        79
+       ]
+      },
+      "withPieces": {
+       "brow": [
+        0,
+        1
+       ],
+       "eye": [
+        0,
+        79
+       ]
+      },
+      "seat": null
+     }
+    }
+   }
+  },
+  "DAD_a": {
+   "gates": {
+    "asset_loaded": {
+     "pass": true,
+     "missing": []
+    },
+    "surface": {
+     "pass": true,
+     "bad": []
+    },
+    "face": {
+     "pass": false,
+     "brow": [
+      1,
+      1
+     ],
+     "eye": [
+      79,
+      79
+     ]
+    },
+    "red": {
+     "pass": true,
+     "share": 0,
+     "max": 0.02,
+     "heroShare": 0.0716
+    },
+    "visible": {
+     "pass": false,
+     "fails": [
+      "hair s7732869964_1"
+     ],
+     "items": [
+      {
+       "role": "hair",
+       "id": "s7732869964_1",
+       "px": 157,
+       "regionShare": 0.0029,
+       "mapsLoaded": true,
+       "pass": false
+      },
+      {
+       "role": "hat",
+       "id": "84675967666946",
+       "px": 18045,
+       "regionShare": 0.3358,
+       "mapsLoaded": true,
+       "pass": true
+      }
+     ]
+    },
+    "hero": {
+     "pass": true,
+     "topDE": 19.4
+    },
+    "cast4": {
+     "pass": true,
+     "what": "hat no red",
+     "id": "84675967666946",
+     "redShare": 0,
+     "mean": "#96a087",
+     "meanLight": 0.579,
+     "meanSat": 0.219,
+     "px": 18045,
+     "need": "hat red share <= .002"
+    }
+   },
+   "pass": false,
+   "fails": [
+    "face",
+    "visible"
+   ],
+   "measured": {
+    "top": "#ADA07B",
+    "pants": "#8B8055",
+    "topVsHeroDE": 19.4,
+    "scarf": null
+   },
+   "colour": {
+    "pixels": 99094,
+    "redShare": 0,
+    "meanSat": 0.219,
+    "meanLight": 0.627,
+    "hue": 45
+   },
+   "items": {
+    "hair": {
+     "role": "hair",
+     "built": true,
+     "px": 157,
+     "redShare": 0,
+     "mean": "#a97746",
+     "meanLight": 0.468,
+     "meanSat": 0.466
+    },
+    "hat": {
+     "role": "hat",
+     "built": true,
+     "px": 18045,
+     "redShare": 0,
+     "mean": "#96a087",
+     "meanLight": 0.579,
+     "meanSat": 0.219
+    }
+   },
+   "build": {
+    "assets": {
+     "need": [
+      "hair:s7732869964_1",
+      "hat:84675967666946"
+     ],
+     "missing": []
+    },
+    "cloth": {
+     "shirt": true,
+     "pants": true,
+     "parts": 5,
+     "torsoBase": "#ada07b",
+     "legBase": "#847851",
+     "wardrobe": {
+      "top": "overalls",
+      "bottom": "work"
+     },
+     "measured": {
+      "top": "#ADA07B",
+      "pants": "#8B8055",
+      "colours": [
+       "#D3C3A3",
+       "#8F8458",
+       "#C1B277",
+       "#5A4636",
+       "#7B724C"
+      ]
+     }
+    },
+    "head": {
+     "missing": [],
+     "hair": "s7732869964_1",
+     "hat": 84675967666946,
+     "extras": [],
+     "hatFit": {
+      "pass": false,
+      "faces": [
+       "happy"
+      ],
+      "facesInfo": [],
+      "samples": {
+       "brow": 1,
+       "eye": 79
+      },
+      "bands": [
+       [
+        303,
+        322
+       ],
+       [
+        356,
+        501
+       ],
+       [
+        732,
+        810
+       ]
+      ],
+      "lift": 0,
+      "tilt": 0,
+      "hatHidden": 80,
+      "tried": 153,
+      "poked": 171,
+      "hairFront": 37,
+      "hidden": {
+       "brow": [
+        1,
+        1
+       ],
+       "eye": [
+        79,
+        79
+       ]
+      },
+      "withPieces": {
+       "brow": [
+        1,
+        1
+       ],
+       "eye": [
+        79,
+        79
+       ]
+      },
+      "seat": {
+       "rimY": -0.798,
+       "crownY": 1.354,
+       "rimInnerR": 0,
+       "rimVerts": 28,
+       "gap": 0
+      }
+     }
+    }
+   }
+  },
+  "GOLDKID_a": {
+   "gates": {
+    "asset_loaded": {
+     "pass": true,
+     "missing": []
+    },
+    "surface": {
+     "pass": true,
+     "bad": []
+    },
+    "face": {
+     "pass": true,
+     "brow": [
+      0,
+      1
+     ],
+     "eye": [
+      0,
+      79
+     ]
+    },
+    "red": {
+     "pass": true,
+     "share": 0,
+     "max": 0.02,
+     "heroShare": 0.0716
+    },
+    "visible": {
+     "pass": true,
+     "fails": [],
+     "items": [
+      {
+       "role": "hair",
+       "id": "121814793694589",
+       "px": 13295,
+       "regionShare": 0.2384,
+       "mapsLoaded": true,
+       "pass": true
+      },
+      {
+       "role": "scarf",
+       "id": "GOLD",
+       "px": 2861,
+       "regionShare": 0.0947,
+       "mapsLoaded": true,
+       "pass": true
+      }
+     ]
+    },
+    "scarf": {
+     "pass": true,
+     "want": "GOLD",
+     "got": "GOLD"
+    },
+    "hero": {
+     "pass": true,
+     "topDE": 29.8
+    }
+   },
+   "pass": true,
+   "fails": [],
+   "measured": {
+    "top": "#CC94AD",
+    "pants": "#D097B0",
+    "topVsHeroDE": 29.8,
+    "scarf": "GOLD"
+   },
+   "colour": {
+    "pixels": 97903,
+    "redShare": 0,
+    "meanSat": 0.22,
+    "meanLight": 0.647,
+    "hue": 8
+   },
+   "items": {
+    "hair": {
+     "role": "hair",
+     "built": true,
+     "px": 13295,
+     "redShare": 0,
+     "mean": "#68544a",
+     "meanLight": 0.349,
+     "meanSat": 0.177
+    },
+    "hat": null
+   },
+   "build": {
+    "assets": {
+     "need": [
+      "hair:121814793694589"
+     ],
+     "missing": []
+    },
+    "cloth": {
+     "shirt": true,
+     "pants": true,
+     "parts": 5,
+     "torsoBase": "#cc94ad",
+     "legBase": "#c7a2a9",
+     "wardrobe": {
+      "top": "dress",
+      "bottom": "skirt"
+     },
+     "measured": {
+      "top": "#CC94AD",
+      "pants": "#D097B0",
+      "colours": [
+       "#D49AB4",
+       "#AE7E94",
+       "#E6DECB",
+       "#5A4636"
+      ]
+     }
+    },
+    "head": {
+     "missing": [],
+     "hair": 121814793694589,
+     "hat": null,
+     "extras": [],
+     "hatFit": {
+      "pass": true,
+      "faces": [
+       "happy"
+      ],
+      "facesInfo": [],
+      "samples": {
+       "brow": 1,
+       "eye": 79
+      },
+      "bands": [
+       [
+        303,
+        322
+       ],
+       [
+        356,
+        501
+       ],
+       [
+        732,
+        810
+       ]
+      ],
+      "hairFront": 179,
+      "hidden": {
+       "brow": [
+        0,
+        1
+       ],
+       "eye": [
+        0,
+        79
+       ]
+      },
+      "withPieces": {
+       "brow": [
+        0,
+        1
+       ],
+       "eye": [
+        0,
+        79
+       ]
+      },
+      "seat": null
+     }
+    }
+   }
+  },
+  "NEW13_a": {
+   "gates": {
+    "asset_loaded": {
+     "pass": true,
+     "missing": []
+    },
+    "surface": {
+     "pass": true,
+     "bad": []
+    },
+    "face": {
+     "pass": true,
+     "brow": [
+      0,
+      1
+     ],
+     "eye": [
+      0,
+      79
+     ]
+    },
+    "red": {
+     "pass": true,
+     "share": 0.0031,
+     "max": 0.02,
+     "heroShare": 0.0716
+    },
+    "visible": {
+     "pass": true,
+     "fails": [],
+     "items": [
+      {
+       "role": "hair",
+       "id": "s8243272714_2",
+       "px": 20962,
+       "regionShare": 0.3444,
+       "mapsLoaded": true,
+       "pass": true
+      }
+     ]
+    },
+    "hero": {
+     "pass": true,
+     "topDE": 29.6
+    },
+    "cast4": {
+     "pass": true,
+     "what": "moss vs sage",
+     "dE": 12.5,
+     "skinDE": 27.2,
+     "need": "dE2000 vs Crest sage >= 10"
+    }
+   },
+   "pass": true,
+   "fails": [],
+   "measured": {
+    "top": "#818C5C",
+    "pants": "#6C7884",
+    "topVsHeroDE": 29.6,
+    "scarf": null
+   },
+   "colour": {
+    "pixels": 107871,
+    "redShare": 0.0031,
+    "meanSat": 0.169,
+    "meanLight": 0.518,
+    "hue": 38
+   },
+   "items": {
+    "hair": {
+     "role": "hair",
+     "built": true,
+     "px": 20962,
+     "redShare": 0.0213,
+     "mean": "#71554a",
+     "meanLight": 0.367,
+     "meanSat": 0.22
+    },
+    "hat": null
+   },
+   "build": {
+    "assets": {
+     "need": [
+      "hair:s8243272714_2"
+     ],
+     "missing": []
+    },
+    "cloth": {
+     "shirt": true,
+     "pants": true,
+     "parts": 5,
+     "torsoBase": "#818c5c",
+     "legBase": "#6a727b",
+     "wardrobe": {
+      "top": "tunic",
+      "bottom": "trousers"
+     },
+     "measured": {
+      "top": "#818C5C",
+      "pants": "#6C7884",
+      "colours": [
+       "#879360",
+       "#6F794F",
+       "#6E7A86",
+       "#5A4636"
+      ]
+     }
+    },
+    "head": {
+     "missing": [],
+     "hair": "s8243272714_2",
+     "hat": null,
+     "extras": [],
+     "hatFit": {
+      "pass": true,
+      "faces": [
+       "happy"
+      ],
+      "facesInfo": [],
+      "samples": {
+       "brow": 1,
+       "eye": 79
+      },
+      "bands": [
+       [
+        303,
+        322
+       ],
+       [
+        356,
+        501
+       ],
+       [
+        732,
+        810
+       ]
+      ],
+      "hairFront": 17,
+      "hidden": {
+       "brow": [
+        0,
+        1
+       ],
+       "eye": [
+        0,
+        79
+       ]
+      },
+      "withPieces": {
+       "brow": [
+        0,
+        1
+       ],
+       "eye": [
+        0,
+        79
+       ]
+      },
+      "seat": null
+     }
+    }
+   }
+  }
+ },
+ "scarfOptions": {
+  "MOM_a": {
+   "tier": "ROOTS",
+   "pass": true,
+   "fail": null,
+   "visibility": {
+    "items": [
+     {
+      "role": "hair",
+      "id": "16358815092",
+      "loaded": true,
+      "tris": 3922,
+      "mapsLoaded": true,
+      "px": 8334,
+      "share": 0.0926,
+      "inRegion": 8330,
+      "regionShare": 0.155,
+      "pass": true
+     },
+     {
+      "role": "scarf",
+      "id": "ROOTS",
+      "loaded": true,
+      "tris": 12600,
+      "mapsLoaded": true,
+      "px": 3182,
+      "share": 0.0354,
+      "inRegion": 3182,
+      "regionShare": 0.1004,
+      "pass": true
+     }
+    ],
+    "pass": true,
+    "fails": []
+   }
+  },
+  "DAD_a": {
+   "tier": "ROOTS",
+   "pass": false,
+   "fail": "INVISIBLE: hair s7732869964_1",
+   "visibility": {
+    "items": [
+     {
+      "role": "hair",
+      "id": "s7732869964_1",
+      "loaded": true,
+      "tris": 1354,
+      "mapsLoaded": true,
+      "px": 157,
+      "share": 0.0017,
+      "inRegion": 157,
+      "regionShare": 0.0029,
+      "pass": false
+     },
+     {
+      "role": "hat",
+      "id": "84675967666946",
+      "loaded": true,
+      "tris": 2200,
+      "mapsLoaded": true,
+      "px": 18029,
+      "share": 0.2003,
+      "inRegion": 18029,
+      "regionShare": 0.3355,
+      "pass": true
+     },
+     {
+      "role": "scarf",
+      "id": "ROOTS",
+      "loaded": true,
+      "tris": 12600,
+      "mapsLoaded": true,
+      "px": 3013,
+      "share": 0.0335,
+      "inRegion": 3013,
+      "regionShare": 0.0996,
+      "pass": true
+     }
+    ],
+    "pass": false,
+    "fails": [
+     "hair s7732869964_1"
+    ]
+   }
+  },
+  "NEW13_a": {
+   "tier": "ROOTS",
+   "pass": true,
+   "fail": null,
+   "visibility": {
+    "items": [
+     {
+      "role": "hair",
+      "id": "s8243272714_2",
+      "loaded": true,
+      "tris": 2351,
+      "mapsLoaded": true,
+      "px": 19946,
+      "share": 0.2216,
+      "inRegion": 17493,
+      "regionShare": 0.3255,
+      "pass": true
+     },
+     {
+      "role": "scarf",
+      "id": "ROOTS",
+      "loaded": true,
+      "tris": 12600,
+      "mapsLoaded": true,
+      "px": 3012,
+      "share": 0.0335,
+      "inRegion": 3012,
+      "regionShare": 0.0962,
+      "pass": true
+     }
+    ],
+    "pass": true,
+    "fails": []
+   }
+  }
+ },
+ "distinct": {
+  "minTopDE": {
+   "a": "CRESTa",
+   "b": "MOMa",
+   "topDE": 10.7,
+   "sameHair": false
+  },
+  "need": "top dE2000 >= 10 between any two looks of different roles, no shared hair item",
+  "sameHair": [],
+  "pass": true
+ },
+ "hook": {
+  "R1a": {
+   "maxDiff": 0,
+   "pass": true,
+   "approved": "review/last-floor/hookprevis4-tiles/R1a.png"
+  },
+  "R2b": {
+   "maxDiff": 0,
+   "pass": true,
+   "approved": "review/last-floor/hookprevis4-tiles/R2b.png"
+  },
+  "R3b": {
+   "maxDiff": 0,
+   "pass": true,
+   "approved": "review/last-floor/hookprevis4-tiles/R3b.png"
+  }
+ },
+ "hero": {
+  "error": null,
+  "build": {
+   "assets": {
+    "need": [
+     "hair:14921100234",
+     "hat:6413944746"
+    ],
+    "missing": []
+   },
+   "head": {
+    "missing": [],
+    "hatFit": true
+   }
+  },
+  "colour": {
+   "pixels": 101345,
+   "redShare": 0.0716,
+   "meanSat": 0.151,
+   "meanLight": 0.647,
+   "hue": 33
+  },
+  "hairColour": {
+   "role": "hair",
+   "built": true,
+   "px": 2035,
+   "redShare": 0.0049,
+   "mean": "#949392",
+   "meanLight": 0.577,
+   "meanSat": 0.015
+  }
+ },
+ "noscripts": {
+  "pass": true,
+  "files": 112,
+  "hits": [],
+  "dropped": {
+   "303274595": {},
+   "2128423326": {},
+   "2596210241": {
+    "Animator": 1
+   },
+   "2667556497": {
+    "Script": 2,
+    "LocalScript": 2,
+    "StringValue": 8,
+    "Animation": 9,
+    "NumberValue": 2,
+    "Animator": 1,
+    "Sparkles": 1
+   },
+   "108353437405585": {
+    "Script": 11,
+    "ModuleScript": 6,
+    "StringValue": 11,
+    "Animation": 11,
+    "NumberValue": 2,
+    "Folder": 1,
+    "NumberPose": 2,
+    "Sound": 1
+   },
+   "110512601705839": {
+    "Script": 1,
+    "NumberPose": 1
+   },
+   "11316516669": {
+    "Script": 6,
+    "Animator": 1
+   },
+   "115886553093503": {
+    "LocalScript": 3,
+    "StringValue": 16,
+    "Animation": 18,
+    "NumberValue": 6,
+    "BindableFunction": 2,
+    "Animator": 2,
+    "RemoteEvent": 1,
+    "Script": 1
+   },
+   "116832094406423": {
+    "Script": 4,
+    "NumberValue": 3,
+    "StringValue": 8,
+    "Animation": 9,
+    "Folder": 1,
+    "InputContext": 1,
+    "InputAction": 9,
+    "InputBinding": 20,
+    "ScreenGui": 1,
+    "Sound": 1,
+    "CanvasGroup": 2,
+    "Frame": 56,
+    "TextLabel": 43,
+    "UICorner": 46,
+    "UISizeConstraint": 1,
+    "TextButton": 6,
+    "UIStroke": 50,
+    "ImageLabel": 44,
+    "UIScale": 37,
+    "ScrollingFrame": 2,
+    "UIListLayout": 38,
+    "UIPadding": 46,
+    "TextBox": 1,
+    "RemoteFunction": 1,
+    "LocalScript": 1
+   },
+   "123152051193151": {
+    "Script": 3,
+    "Folder": 2,
+    "NumberValue": 1,
+    "InputContext": 1,
+    "InputAction": 9,
+    "InputBinding": 20,
+    "ScreenGui": 1,
+    "Sound": 1,
+    "CanvasGroup": 2,
+    "Frame": 56,
+    "TextLabel": 43,
+    "UICorner": 46,
+    "UISizeConstraint": 1,
+    "TextButton": 6,
+    "UIStroke": 50,
+    "ImageLabel": 44,
+    "UIScale": 37,
+    "ScrollingFrame": 2,
+    "UIListLayout": 38,
+    "UIPadding": 46,
+    "TextBox": 1,
+    "RemoteFunction": 1,
+    "LocalScript": 1,
+    "BoolValue": 1,
+    "Animation": 1,
+    "ProximityPrompt": 1,
+    "Animator": 1
+   },
+   "123802377044235": {
+    "Animator": 1,
+    "Script": 1,
+    "Folder": 1,
+    "InputContext": 1,
+    "InputAction": 9,
+    "InputBinding": 20,
+    "ScreenGui": 1,
+    "Sound": 1,
+    "CanvasGroup": 2,
+    "Frame": 56,
+    "TextLabel": 43,
+    "UICorner": 46,
+    "UISizeConstraint": 1,
+    "TextButton": 6,
+    "UIStroke": 50,
+    "ImageLabel": 44,
+    "UIScale": 37,
+    "ScrollingFrame": 2,
+    "UIListLayout": 38,
+    "UIPadding": 46,
+    "TextBox": 1,
+    "RemoteFunction": 1,
+    "LocalScript": 1
+   },
+   "125503080234918": {
+    "Script": 23,
+    "SunRaysEffect": 1,
+    "Folder": 1,
+    "ScreenGui": 22,
+    "TextBox": 22,
+    "LocalScript": 110,
+    "UICorner": 66,
+    "Frame": 44,
+    "TextLabel": 44,
+    "TextButton": 44,
+    "ImageLabel": 22
+   },
+   "127197512129715": {
+    "Sound": 4,
+    "Fire": 6,
+    "Script": 1,
+    "Folder": 1,
+    "InputContext": 1,
+    "InputAction": 9,
+    "InputBinding": 20,
+    "ScreenGui": 1,
+    "CanvasGroup": 2,
+    "Frame": 56,
+    "TextLabel": 43,
+    "UICorner": 46,
+    "UISizeConstraint": 1,
+    "TextButton": 6,
+    "UIStroke": 50,
+    "ImageLabel": 44,
+    "UIScale": 37,
+    "ScrollingFrame": 2,
+    "UIListLayout": 38,
+    "UIPadding": 46,
+    "TextBox": 1,
+    "RemoteFunction": 1,
+    "LocalScript": 1
+   },
+   "129593427015407": {},
+   "134118408153465": {
+    "Script": 7,
+    "ModuleScript": 2,
+    "NumberPose": 1,
+    "Animator": 1,
+    "BindableEvent": 1
+   },
+   "136788598632839": {
+    "Script": 1,
+    "Folder": 1,
+    "InputContext": 1,
+    "InputAction": 9,
+    "InputBinding": 20,
+    "ScreenGui": 1,
+    "Sound": 1,
+    "CanvasGroup": 2,
+    "Frame": 56,
+    "TextLabel": 43,
+    "UICorner": 46,
+    "UISizeConstraint": 1,
+    "TextButton": 6,
+    "UIStroke": 50,
+    "ImageLabel": 44,
+    "UIScale": 37,
+    "ScrollingFrame": 2,
+    "UIListLayout": 38,
+    "UIPadding": 46,
+    "TextBox": 1,
+    "RemoteFunction": 1,
+    "LocalScript": 1,
+    "Animator": 1
+   },
+   "140471849933649": {},
+   "14398349863": {},
+   "14675675318": {
+    "LocalScript": 1,
+    "StringValue": 15,
+    "Animation": 17,
+    "NumberValue": 5,
+    "BindableFunction": 1,
+    "Script": 4,
+    "Animator": 1
+   },
+   "15244528687": {
+    "Script": 1,
+    "Animation": 1,
+    "Animator": 1
+   },
+   "4517298407": {},
+   "4904844800": {},
+   "6423577901": {},
+   "7732869964": {
+    "Script": 1
+   },
+   "79287746635594": {
+    "Script": 5,
+    "LocalScript": 2,
+    "Folder": 1,
+    "InputContext": 1,
+    "InputAction": 9,
+    "InputBinding": 20,
+    "ScreenGui": 1,
+    "Sound": 1,
+    "CanvasGroup": 2,
+    "Frame": 56,
+    "TextLabel": 43,
+    "UICorner": 46,
+    "UISizeConstraint": 1,
+    "TextButton": 6,
+    "UIStroke": 50,
+    "ImageLabel": 44,
+    "UIScale": 37,
+    "ScrollingFrame": 2,
+    "UIListLayout": 38,
+    "UIPadding": 46,
+    "TextBox": 1,
+    "RemoteFunction": 1
+   },
+   "80608769509945": {
+    "LocalScript": 2,
+    "ModuleScript": 1,
+    "Folder": 1,
+    "Sound": 2,
+    "ScreenGui": 1,
+    "Frame": 1,
+    "UIListLayout": 1,
+    "ImageButton": 1,
+    "TextLabel": 4,
+    "UIStroke": 4,
+    "Script": 1,
+    "ProximityPrompt": 1,
+    "BillboardGui": 1,
+    "Animator": 1,
+    "SurfaceLight": 1
+   },
+   "8188608019": {},
+   "8243272714": {
+    "Script": 2
+   },
+   "8243277366": {
+    "Script": 2
+   },
+   "8559959424": {
+    "Script": 5,
+    "ParticleEmitter": 5,
+    "LocalScript": 1,
+    "Sound": 5,
+    "Beam": 1,
+    "PointLight": 1
+   },
+   "90864049473483": {
+    "Script": 12,
+    "ScreenGui": 12,
+    "TextBox": 12,
+    "LocalScript": 60,
+    "UICorner": 36,
+    "Frame": 24,
+    "TextLabel": 24,
+    "TextButton": 24,
+    "ImageLabel": 12,
+    "Animator": 1
+   },
+   "9436861676": {
+    "ScreenGui": 2,
+    "Frame": 1,
+    "TextLabel": 2,
+    "LocalScript": 1,
+    "ImageLabel": 1,
+    "Script": 5,
+    "ClickDetector": 1
+   },
+   "94395909110051": {
+    "Script": 1,
+    "ScreenGui": 1,
+    "TextBox": 1,
+    "LocalScript": 5,
+    "PlaneConstraint": 1,
+    "UICorner": 3,
+    "Frame": 2,
+    "TextLabel": 2,
+    "TextButton": 2,
+    "ImageLabel": 1
+   },
+   "9897396789": {
+    "Script": 1,
+    "Animation": 3,
+    "NumberValue": 2
+   }
+  }
+ },
+ "heroVisible": true,
+ "cast4": {
+  "dadHatNoRed": {
+   "id": "84675967666946",
+   "role": "hat",
+   "built": true,
+   "px": 18045,
+   "redShare": 0,
+   "mean": "#96a087",
+   "meanLight": 0.579,
+   "meanSat": 0.219,
+   "need": "hat red share <= .002",
+   "pass": true
+  },
+  "momHairAsh": {
+   "id": "16358815092",
+   "role": "hair",
+   "built": true,
+   "px": 8577,
+   "redShare": 0,
+   "mean": "#c0c0bf",
+   "meanLight": 0.753,
+   "meanSat": 0.013,
+   "hero": {
+    "role": "hair",
+    "built": true,
+    "px": 2035,
+    "redShare": 0.0049,
+    "mean": "#949392",
+    "meanLight": 0.577,
+    "meanSat": 0.015
+   },
+   "vsHeroDE": 13,
+   "need": "hair mean lightness >= .45 and saturation <= .25",
+   "pass": true
+  },
+  "new13Moss": {
+   "top": "#818C5C",
+   "crest": "#97AF8E",
+   "dE": 12.5,
+   "skinDE": 27.2,
+   "need": "dE2000 vs Crest sage >= 10",
+   "pass": true
+  },
+  "pass": true
+ },
+ "pass": false
+}

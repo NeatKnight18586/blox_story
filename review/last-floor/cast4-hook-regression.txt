@@ -1,0 +1,3 @@
+PASS ROW 3 DRONE_WIDE (W) passing: R3b 
+rows passing 3 / 3; ok True
+sheet (1600, 1462)
