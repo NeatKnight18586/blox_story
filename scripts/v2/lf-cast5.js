@@ -1,5 +1,5 @@
 // scripts/v2/lf-cast5.js — THE LAST FLOOR CAST 5 candidate renders (farm word lfcast5; owner 2026-12-15, LESSONS 19: see before you pin).
-// stories/last-floor/cast5-candidates.json lists numbered hat candidates for DAD a and hair candidates for MOM a. Each is rendered ON that look (the cast file is NOT changed,
+// docs/archive/last-floor-cast5-candidates.json lists numbered hat candidates for DAD a and hair candidates for MOM a. Each is rendered ON that look (the cast file is NOT changed,
 // nothing is pinned): <ROLE>_<n>_pair.png (hero beside the look, front, full body), <ROLE>_<n>_face.png (face CU) + the gates: build (strict, a missing asset = hard FAIL naming its id),
 // maps loaded, visible (every listed hair / hat draws pixels in its region), face (brow + eye samples not hidden, engine/cast5.js auditCast), the item's own colour (red share, mean).
 //   node scripts/v2/lf-cast5.js [--out renders/lfcast] [--json renders/lfcast/raw-cast5.json]
@@ -11,7 +11,7 @@ import {heroCastEntry} from '../../engine/cast5.js';
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const OUT = arg('--out', 'renders/lfcast'), JSON_OUT = arg('--json', OUT + '/raw-cast5.json');
 mkdirSync(OUT, {recursive: true});
-const CAST = JSON.parse(readFileSync('cast/lastfloor.json', 'utf8')), CAND = JSON.parse(readFileSync('stories/last-floor/cast5-candidates.json', 'utf8'));
+const CAST = JSON.parse(readFileSync('cast/lastfloor.json', 'utf8')), CAND = JSON.parse(readFileSync('docs/archive/last-floor-cast5-candidates.json', 'utf8'));
 const HERO = {...heroCastEntry(JSON.parse(readFileSync('cast/hero-beanie.json', 'utf8'))), name: 'hero'};
 const server = await startServer(process.cwd()), browser = await launch(), rep = {hero: null, cands: {}, errors: []};
 const page = await browser.newPage({viewport: {width: 480, height: 640}}), perr = [];

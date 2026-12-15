@@ -1,0 +1,125 @@
+{
+ "_doc": "CAST 5 candidates (owner 2026-12-15, LESSONS 19): numbered, rendered on Dad a / Mom a by scripts/v2/lf-cast5.js (farm word lfcast5) -> review/last-floor/cast-sheet-5.png. NOTHING here is pinned: Mark picks by number, only then does an id go into cast/lastfloor.json. Ids are fetched through data/roblox.json lastfloorCast5. ARCHIVED (CAST 6): Mark picked DAD #5 (s79287746635594_1) and MOM #3 (101540524155223); both are now pinned in cast/lastfloor.json + data/roblox.json lastfloorCast3. `dataSection` = the data/roblox.json lastfloorCast5 section as it was (removed from the live data); re-add it to re-run scripts/v2/lf-cast5.js.",
+ "DAD": {
+  "slot": "hat",
+  "base": "a",
+  "items": [
+   {
+    "n": 1,
+    "id": "131428011494396"
+   },
+   {
+    "n": 2,
+    "id": "15463896993"
+   },
+   {
+    "n": 3,
+    "id": "17895835574"
+   },
+   {
+    "n": 4,
+    "id": "3499972183"
+   },
+   {
+    "n": 5,
+    "id": "s79287746635594_1"
+   }
+  ]
+ },
+ "MOM": {
+  "slot": "hair",
+  "base": "a",
+  "items": [
+   {
+    "n": 1,
+    "id": "16358815092",
+    "note": "current (near-white, for comparison)"
+   },
+   {
+    "n": 2,
+    "id": "129884462527217"
+   },
+   {
+    "n": 3,
+    "id": "101540524155223"
+   },
+   {
+    "n": 4,
+    "id": "124952074212942"
+   }
+  ]
+ },
+ "picked": {
+  "DAD": 5,
+  "MOM": 3
+ },
+ "dataSection": {
+  "_doc": "THE LAST FLOOR CAST 5 CANDIDATES (owner 2026-12-15, LESSONS 19): Dad's hat + Mom's hair candidates to be SEEN on cast-sheet-5 before anything is pinned. Same --pinned route as lastfloorCast3 (digest into the cache only, D6). NOT in cast/lastfloor.json: Mark picks by number, only then does an id enter the cast file. Chosen from the cached catalog / store pools by plain look (no animals, food, novelty, red); thumbnail colour is a hint only.",
+  "items": [
+   {
+    "id": 131428011494396,
+    "name": "Accessory (defaultAccessory)",
+    "kind": "hat",
+    "cat": "hat",
+    "creator": "fishwhar",
+    "role": "DAD"
+   },
+   {
+    "id": 15463896993,
+    "name": "Accessory (MeshPartAccessory)",
+    "kind": "hat",
+    "cat": "hat",
+    "creator": "Builder_Boy",
+    "role": "DAD"
+   },
+   {
+    "id": 17895835574,
+    "name": "Accessory (EUREKA_GOLD)",
+    "kind": "hat",
+    "cat": "hat",
+    "creator": "GENKNITE",
+    "role": "DAD"
+   },
+   {
+    "id": 3499972183,
+    "name": "InternationalFedora",
+    "kind": "hat",
+    "cat": "hat",
+    "creator": "Roblox",
+    "role": "DAD"
+   },
+   {
+    "id": 129884462527217,
+    "name": "Accessory (defaultAccessory)",
+    "kind": "hair",
+    "cat": "hair-accessory",
+    "creator": "eepymilk",
+    "role": "MOM"
+   },
+   {
+    "id": 101540524155223,
+    "name": "Accessory (Blonde Bob Hair)",
+    "kind": "hair",
+    "cat": "hair-accessory",
+    "creator": "Aiden Bogo UGC",
+    "role": "MOM"
+   },
+   {
+    "id": 124952074212942,
+    "name": "Accessory (bobb)",
+    "kind": "hair",
+    "cat": "hair-accessory",
+    "creator": "sleepier",
+    "role": "MOM"
+   }
+  ],
+  "storeModels": [
+   {
+    "id": 79287746635594,
+    "name": "store model 79287746635594",
+    "role": "dad hat",
+    "creator": "Zephwhis6105"
+   }
+  ]
+ }
+}

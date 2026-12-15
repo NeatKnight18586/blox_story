@@ -246,3 +246,13 @@ Same terms as CAST 3: free catalog items, fetched by the farm into the cache onl
 |---|---|---|---|---|
 | 84675967666946 | Accessory (MeshPartAccessory) (catalog "straw hat") | hat | Smili UGC | DAD a (replaces the red-banded store Straw Hat s110512601705839_2) |
 | 16358815092 | Accessory (Meshes/PF12NOBANGAccessory) (catalog "ponytail") | hair | Judd Posting | MOM a (replaces the dark-brown 120318231228497) |
+
+## THE LAST FLOOR CAST 6 (owner picks 2026-12-15 after cast-sheet-5: Dad's hat + Mom's hair; pinned in data/roblox.json `lastfloorCast3`)
+Same terms as CAST 3 / 4: free items, fetched by the farm into the cache only (D6, never committed), used under the Roblox Terms of Use, unmodified.
+
+| id | name | kind | creator | used by |
+|---|---|---|---|---|
+| s79287746635594_1 | Tilted Hat (a worn wide-brim straw hat), store model 79287746635594 (scripts stripped) | hat (head accessory) | Zephwhis6105 | DAD a |
+| 101540524155223 | Accessory (Blonde Bob Hair) (an ash-brown bob) | hair | Aiden Bogo UGC | MOM a |
+
+RETIRED (kept as data, no longer worn): 84675967666946 (CAST 4 Dad hat, a cat head in a watermelon) and 16358815092 (CAST 4 Mom hair, near-white).

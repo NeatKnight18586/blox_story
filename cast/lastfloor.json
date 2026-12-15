@@ -1,5 +1,5 @@
 {
- "_doc": "THE LAST FLOOR cast look-dev, CAST 3 (owner decisions 2026-12-15): 5 roles x 3 looks. Clothes = OUR wardrobe kit (parts/wardrobe.js: classic R6 shirt / pants templates drawn in-repo, entry.wardrobe = {top: {g, c}, bottom: {g, c}}, palette colours, no text / prints); hair + hats = Creator Store / catalog items PINNED by id (data/roblox.json lastfloorCast3, fetched by roblox-fetch.js --pinned on the farm; cache only, D6); Face Pack faces; tier scarves (parts/scarf.js). Built by engine/cast5.js buildCastActor STRICT (a missing asset = AssetMissing naming its id) + the visibility gate (every hair / hat / scarf must draw pixels). Hand-written (CAST 3), not by the picker; `measured` = parts/wardrobe.js measureOutfit. Hero = cast/hero-beanie.json (unchanged). CAST 4 (owner picks 2026-12-15): look a of every role is the pick; looks b / c stay as data, marked `retired` (not rendered, not in the distinct gate). Fixes: NEW13 a tunic MOSS GREEN (wardrobe mosstop), DAD a straw hat without red (pinned 84675967666946), MOM a ash-grey hair (pinned 16358815092).",
+ "_doc": "THE LAST FLOOR cast look-dev, CAST 3 (owner decisions 2026-12-15): 5 roles x 3 looks. Clothes = OUR wardrobe kit (parts/wardrobe.js: classic R6 shirt / pants templates drawn in-repo, entry.wardrobe = {top: {g, c}, bottom: {g, c}}, palette colours, no text / prints); hair + hats = Creator Store / catalog items PINNED by id (data/roblox.json lastfloorCast3, fetched by roblox-fetch.js --pinned on the farm; cache only, D6); Face Pack faces; tier scarves (parts/scarf.js). Built by engine/cast5.js buildCastActor STRICT (a missing asset = AssetMissing naming its id) + the visibility gate (every hair / hat / scarf must draw pixels). Hand-written (CAST 3), not by the picker; `measured` = parts/wardrobe.js measureOutfit. Hero = cast/hero-beanie.json (unchanged). CAST 4 (owner picks 2026-12-15): look a of every role is the pick; looks b / c stay as data, marked `retired` (not rendered, not in the distinct gate). Fixes: NEW13 a tunic MOSS GREEN (wardrobe mosstop), DAD a straw hat without red (pinned 84675967666946), MOM a ash-grey hair (pinned 16358815092). CAST 6 (owner picks 2026-12-15): DAD a hat s79287746635594_1 (a worn wide-brim straw hat) and MOM a hair 101540524155223 (ash-brown bob), both seen on cast-sheet-5 first (LESSONS 19); the replaced items are listed in each role's `retiredItems`.",
  "run": "",
  "hero": "cast/hero-beanie.json",
  "roles": {
@@ -168,7 +168,7 @@
    }
   },
   "MOM": {
-   "about": "warm, practical root-town clothes (muted sea-glass / teal family), soft ash-grey hair: the silver-haired hero's family (CAST 4)",
+   "about": "warm, practical root-town clothes (muted sea-glass / teal family), soft ash-brown bob: a young mum with a hint of the silver-haired hero's family (CAST 5 pick #3)",
    "rows": [
     13
    ],
@@ -201,9 +201,8 @@
       }
      },
      "hair": {
-      "id": "16358815092",
-      "name": "Accessory (Meshes/PF12NOBANGAccessory)",
-      "was": "120318231228497 Black Straight Long Hair (dark brown, CAST 3)"
+      "id": "101540524155223",
+      "name": "Accessory (Blonde Bob Hair) (ash-brown bob)"
      },
      "hat": null,
      "extras": [],
@@ -315,10 +314,22 @@
      },
      "retired": "CAST 4: owner picked look a (2026-12-15); kept as data, not rendered"
     }
-   }
+   },
+   "retiredItems": [
+    {
+     "slot": "hair",
+     "id": "16358815092",
+     "why": "CAST 5: near-white, read as a grandma"
+    },
+    {
+     "slot": "hair",
+     "id": "120318231228497",
+     "why": "CAST 3: dark brown, no family tie to the silver-haired hero"
+    }
+   ]
   },
   "DAD": {
-   "about": "the turnip seller: overalls or an apron over work clothes, a straw hat / farmer hat or bald, friendly (muted olive / khaki / brown family)",
+   "about": "the turnip seller: overalls over work clothes, a worn wide-brim straw hat (CAST 5 pick #5), friendly (muted olive / khaki / brown family)",
    "rows": [
     28
    ],
@@ -354,9 +365,8 @@
       "name": "Pal Hair"
      },
      "hat": {
-      "id": "84675967666946",
-      "name": "Accessory (MeshPartAccessory)",
-      "was": "s110512601705839_2 Straw Hat (red band, CAST 3)"
+      "id": "s79287746635594_1",
+      "name": "Tilted Hat (worn wide-brim straw hat)"
      },
      "extras": [],
      "scarfOption": "ROOTS",
@@ -466,7 +476,19 @@
      },
      "retired": "CAST 4: owner picked look a (2026-12-15); kept as data, not rendered"
     }
-   }
+   },
+   "retiredItems": [
+    {
+     "slot": "hat",
+     "id": "84675967666946",
+     "why": "CAST 4: a cat head in a watermelon, covered the face"
+    },
+    {
+     "slot": "hat",
+     "id": "s110512601705839_2",
+     "why": "CAST 3: red hat band"
+    }
+   ]
   },
   "GOLDKID": {
    "about": "a Gold-tier girl: GOLD scarf; pink / violet family + dark hair (clearly not Crest: no hat, no blond, no waistcoat); no prints",

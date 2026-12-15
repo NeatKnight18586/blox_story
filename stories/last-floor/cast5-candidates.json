@@ -1,7 +1,0 @@
-{
- "_doc": "CAST 5 candidates (owner 2026-12-15, LESSONS 19): numbered, rendered on Dad a / Mom a by scripts/v2/lf-cast5.js (farm word lfcast5) -> review/last-floor/cast-sheet-5.png. NOTHING here is pinned: Mark picks by number, only then does an id go into cast/lastfloor.json. Ids are fetched through data/roblox.json lastfloorCast5.",
- "DAD": {"slot": "hat", "base": "a", "items": [
-  {"n": 1, "id": "131428011494396"}, {"n": 2, "id": "15463896993"}, {"n": 3, "id": "17895835574"}, {"n": 4, "id": "3499972183"}, {"n": 5, "id": "s79287746635594_1"}]},
- "MOM": {"slot": "hair", "base": "a", "items": [
-  {"n": 1, "id": "16358815092", "note": "current (near-white, for comparison)"}, {"n": 2, "id": "129884462527217"}, {"n": 3, "id": "101540524155223"}, {"n": 4, "id": "124952074212942"}]}
-}

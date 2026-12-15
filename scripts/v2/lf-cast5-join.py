@@ -16,7 +16,7 @@ def load(p):
     try: return json.load(open(p))
     except Exception: return None
 RAW = (load(A.raw) if A.raw else None) or {'cands': {}}; HOOK = load(A.hook) if A.hook else None; NS = load(A.noscripts) if A.noscripts else None
-CAND = load('stories/last-floor/cast5-candidates.json') or {}
+CAND = load('docs/archive/last-floor-cast5-candidates.json') or {}
 STRIPS = [('DAD', "DAD a - HAT candidates (hero beside Dad a | face close-up). Pick by number."), ('MOM', "MOM a - HAIR candidates (hero beside Mom a | face close-up). Pick by number.")]
 lines = ['THE LAST FLOOR - CAST 5 candidates (run %s). NOTHING pinned: Mark picks by number.' % A.run]; res = {}
 for role, _ in STRIPS:

@@ -117,19 +117,12 @@ test('cast 4: look a is the pick of every role, b / c retired; NEW13 a moss gree
   assert.ok(deltaE2000(top, crest) >= 10, `NEW13 a vs CREST a sage dE ${deltaE2000(top, crest).toFixed(1)} < 10`);
   assert.ok(deltaE2000(top, n.preset.skin) >= 20, `NEW13 a top vs her skin dE ${deltaE2000(top, n.preset.skin).toFixed(1)} < 20`);
 });
-test('cast 4: DAD a wears the pinned red-free straw hat 84675967666946 (pinned in data/roblox.json lastfloorCast3)', () => {
-  assert.equal(String(CAST.roles.DAD.variants.a.hat?.id), '84675967666946');
-  const R = JSON.parse(readFileSync(new URL('../../data/roblox.json', import.meta.url), 'utf8')); assert.ok(R.lastfloorCast3.items.some(x => String(x.id) === '84675967666946' && x.kind === 'hat'));
-});
-test('cast 4: MOM a wears the pinned ash-grey hair 16358815092 (pinned in data/roblox.json lastfloorCast3), shared with no other role', () => {
-  assert.equal(String(CAST.roles.MOM.variants.a.hair?.id), '16358815092');
-  const R = JSON.parse(readFileSync(new URL('../../data/roblox.json', import.meta.url), 'utf8')); assert.ok(R.lastfloorCast3.items.some(x => String(x.id) === '16358815092' && x.kind === 'hair'));
-});
-test('cast 5: candidates are fetched (lastfloorCast5) but NOT pinned: no candidate id enters the cast file or lastfloorCast3 (LESSONS 19)', () => {
-  const C5 = JSON.parse(readFileSync(new URL('../../stories/last-floor/cast5-candidates.json', import.meta.url), 'utf8')), R = JSON.parse(readFileSync(new URL('../../data/roblox.json', import.meta.url), 'utf8'));
-  const fetched = new Set([...R.lastfloorCast5.items.map(x => String(x.id)), ...R.lastfloorCast5.storeModels.map(x => 's' + x.id)]), pinned = new Set(R.lastfloorCast3.items.map(x => String(x.id))), cast = JSON.stringify(Object.values(CAST.roles).flatMap(r => Object.values(r.variants).filter(e => !e.retired)));   // look a only (b / c are retired data)
-  for (const role of ['DAD', 'MOM']) for (const it of C5[role].items) {
-    assert.ok([...fetched].some(f => f === it.id || it.id.startsWith(f + '_')) || pinned.has(it.id), `${role} #${it.n} ${it.id} is fetched`);
-    if (it.id !== '16358815092') assert.ok(!cast.includes('"' + it.id + '"'), `${it.id} must not be in the cast file yet`); }
-  assert.deepEqual(C5.DAD.items.map(x => x.n), [1, 2, 3, 4, 5]);
+test('cast 6: DAD a wears the worn wide-brim straw hat s79287746635594_1, MOM a the ash-brown bob 101540524155223 (owner picks after cast-sheet-5); the replaced items are retired data, not live', () => {
+  const R = JSON.parse(readFileSync(new URL('../../data/roblox.json', import.meta.url), 'utf8')), T = R.lastfloorCast3, D = CAST.roles.DAD, M = CAST.roles.MOM;
+  assert.equal(String(D.variants.a.hat.id), 's79287746635594_1'); assert.equal(String(M.variants.a.hair.id), '101540524155223');
+  assert.ok(T.storeModels.some(m => m.id === 79287746635594)); assert.ok(T.items.some(x => x.id === 101540524155223 && x.kind === 'hair'));
+  assert.deepEqual(D.retiredItems.map(x => x.id), ['84675967666946', 's110512601705839_2']); assert.deepEqual(M.retiredItems.map(x => x.id), ['16358815092', '120318231228497']);
+  for (const id of ['84675967666946', '16358815092']) assert.ok(T.items.find(x => String(x.id) === id).retired, id + ' kept but marked retired');
+  assert.equal(R.lastfloorCast5, undefined, 'the CAST 5 candidates are out of the live data');
+  for (const [r, v, e] of looks()) if (!e.retired) for (const k of ['hair', 'hat']) assert.ok(!(e[k] && [...D.retiredItems, ...M.retiredItems].some(x => x.id === String(e[k].id))), `${r}${v} ${k} is a retired item`);
 });

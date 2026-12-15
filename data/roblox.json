@@ -1492,7 +1492,8 @@
     "cat": "hat",
     "creator": "Smili UGC",
     "role": "DAD",
-    "cast4": "CAST 4 (owner 2026-12-15): Dad a's straw hat WITHOUT red (replaces store hat s110512601705839_2, red band); catalog 'straw hat' hit, free, thumbnail mean #C5CFBB"
+    "cast4": "CAST 4 (owner 2026-12-15): Dad a's straw hat WITHOUT red (replaces store hat s110512601705839_2, red band); catalog 'straw hat' hit, free, thumbnail mean #C5CFBB",
+    "retired": "CAST 6: replaced (kept as data; see cast/lastfloor.json retiredItems)"
    },
    {
     "id": 16358815092,
@@ -1501,7 +1502,17 @@
     "cat": "hair-accessory",
     "creator": "Judd Posting",
     "role": "MOM",
-    "cast4": "CAST 4 (owner 2026-12-15): Mom a's soft ash-grey hair (the silver-haired hero's family; replaces 120318231228497 dark brown); catalog 'ponytail' hit, free, thumbnail mean #CECECE"
+    "cast4": "CAST 4 (owner 2026-12-15): Mom a's soft ash-grey hair (the silver-haired hero's family; replaces 120318231228497 dark brown); catalog 'ponytail' hit, free, thumbnail mean #CECECE",
+    "retired": "CAST 6: replaced (kept as data; see cast/lastfloor.json retiredItems)"
+   },
+   {
+    "id": 101540524155223,
+    "name": "Accessory (Blonde Bob Hair)",
+    "kind": "hair",
+    "cat": "hair-accessory",
+    "creator": "Aiden Bogo UGC",
+    "role": "MOM",
+    "cast6": "owner pick 2026-12-15 (CAST 5 #3): the ash-brown bob"
    }
   ],
   "storeModels": [
@@ -1528,70 +1539,7 @@
     "name": "store model 8243272714",
     "role": "new13 hair",
     "creator": "RAMAS_RMZ"
-   }
-  ]
- },
- "lastfloorCast5": {
-  "_doc": "THE LAST FLOOR CAST 5 CANDIDATES (owner 2026-12-15, LESSONS 19): Dad's hat + Mom's hair candidates to be SEEN on cast-sheet-5 before anything is pinned. Same --pinned route as lastfloorCast3 (digest into the cache only, D6). NOT in cast/lastfloor.json: Mark picks by number, only then does an id enter the cast file. Chosen from the cached catalog / store pools by plain look (no animals, food, novelty, red); thumbnail colour is a hint only.",
-  "items": [
-   {
-    "id": 131428011494396,
-    "name": "Accessory (defaultAccessory)",
-    "kind": "hat",
-    "cat": "hat",
-    "creator": "fishwhar",
-    "role": "DAD"
    },
-   {
-    "id": 15463896993,
-    "name": "Accessory (MeshPartAccessory)",
-    "kind": "hat",
-    "cat": "hat",
-    "creator": "Builder_Boy",
-    "role": "DAD"
-   },
-   {
-    "id": 17895835574,
-    "name": "Accessory (EUREKA_GOLD)",
-    "kind": "hat",
-    "cat": "hat",
-    "creator": "GENKNITE",
-    "role": "DAD"
-   },
-   {
-    "id": 3499972183,
-    "name": "InternationalFedora",
-    "kind": "hat",
-    "cat": "hat",
-    "creator": "Roblox",
-    "role": "DAD"
-   },
-   {
-    "id": 129884462527217,
-    "name": "Accessory (defaultAccessory)",
-    "kind": "hair",
-    "cat": "hair-accessory",
-    "creator": "eepymilk",
-    "role": "MOM"
-   },
-   {
-    "id": 101540524155223,
-    "name": "Accessory (Blonde Bob Hair)",
-    "kind": "hair",
-    "cat": "hair-accessory",
-    "creator": "Aiden Bogo UGC",
-    "role": "MOM"
-   },
-   {
-    "id": 124952074212942,
-    "name": "Accessory (bobb)",
-    "kind": "hair",
-    "cat": "hair-accessory",
-    "creator": "sleepier",
-    "role": "MOM"
-   }
-  ],
-  "storeModels": [
    {
     "id": 79287746635594,
     "name": "store model 79287746635594",
