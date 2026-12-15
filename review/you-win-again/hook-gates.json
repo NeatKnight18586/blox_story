@@ -16,17 +16,16 @@
  "tiles": {
   "1a": {
    "file": "R01a.png",
-   "pass": false,
-   "fails": [
-    "visibility: covered 0.6314, unoccluded {\"medusa\":1.001,\"kidpair\":1}, clearance null, need [\"crowd\"]"
-   ],
+   "pass": true,
+   "fails": [],
    "gate": {
-    "pass": false,
+    "pass": true,
     "rule": {
      "min": 0.08,
      "union": [
       "medusa",
-      "kidpair"
+      "kidpair",
+      "zeus"
      ],
      "unocc": [
       "medusa",
@@ -37,256 +36,172 @@
       "crowd"
      ]
     },
-    "covered": 0.6314,
+    "covered": 0.5441,
     "unoccluded": {
-     "medusa": 1.001,
-     "kidpair": 1
+     "medusa": 1.002,
+     "kidpair": 0.96
     },
-    "clearance": null,
+    "clearance": 2.6,
     "pixels": {
-     "kidpair": 3448,
-     "medusa": 44421,
-     "bed": 29,
-     "stageset": 72930,
-     "zeus": 7643
+     "kidpair": 1966,
+     "crowd": 3887,
+     "medusa": 26620,
+     "table": 6,
+     "house": 69,
+     "bed": 35,
+     "stageset": 35244,
+     "other": 2922,
+     "zeus": 6605,
+     "jar": 3533
     }
    },
    "sol": {
     "ok": true,
     "slide": 0,
-    "tried": 1,
+    "tried": 0,
     "why": null
    },
    "cam": {
     "pos": [
-     3.29,
-     22.99,
-     21.08
+     0,
+     5.6,
+     -22.8
     ],
     "target": [
-     -0.75,
-     8.93,
-     -17.33
+     0,
+     7.6,
+     -15.2
     ],
-    "fov": 23.306901123824588,
-    "sunAngle": 109
+    "fov": 114,
+    "sunAngle": 65
    },
-   "lt": 1.5,
+   "lt": 0,
    "size": "W",
    "shot": "DRONE_WIDE",
    "beat": "story",
    "heights": {
-    "medusa": 0.874,
-    "heroKid": 0.312
+    "medusa": 0.903,
+    "heroKid": 0.247,
+    "zeus": 0.312
    },
    "faces": [
     {
      "id": "medusa",
      "face": 1,
-     "facing": 0.55
+     "facing": 0.38
     },
     {
      "id": "heroKid",
      "face": 1,
-     "facing": 0.17
+     "facing": 0.12
+    },
+    {
+     "id": "zeus",
+     "face": 1,
+     "facing": 0.95
     }
    ],
-   "sunAngle": 109,
+   "sunAngle": 65,
    "subjects": [
     "MEDUSA",
-    "HERO-KID"
+    "HERO-KID",
+    "ZEUS"
    ],
    "sec": 6
   },
   "1b": {
    "file": "R01b.png",
-   "pass": false,
-   "fails": [
-    "visibility: covered 0.4677, unoccluded {\"medusa\":1,\"kidpair\":0.729}, clearance null, need [\"crowd\"]"
-   ],
+   "pass": true,
+   "fails": [],
    "gate": {
-    "pass": false,
+    "pass": true,
     "rule": {
      "min": 0.08,
      "union": [
-      "medusa",
-      "kidpair"
-     ],
-     "unocc": [
-      "medusa",
-      "kidpair"
-     ],
-     "hide": [],
-     "need": [
-      "crowd"
-     ]
-    },
-    "covered": 0.4677,
-    "unoccluded": {
-     "medusa": 1,
-     "kidpair": 0.729
-    },
-    "clearance": null,
-    "pixels": {
-     "kidpair": 2589,
-     "medusa": 37521,
-     "house": 173,
-     "bed": 23,
-     "stageset": 41132,
-     "other": 33363,
-     "zeus": 5160,
-     "jar": 8018
-    }
-   },
-   "sol": {
-    "ok": true,
-    "slide": 0,
-    "tried": 1,
-    "why": null
-   },
-   "cam": {
-    "pos": [
-     -29.39,
-     13.49,
-     -8.56
-    ],
-    "target": [
-     -0.48,
-     8.67,
-     -17.95
-    ],
-    "fov": 35.89123237762769,
-    "sunAngle": 173
-   },
-   "lt": 1.5,
-   "size": "W",
-   "shot": "DRONE_WIDE",
-   "beat": "story",
-   "heights": {
-    "medusa": 0.741,
-    "heroKid": 0.212
-   },
-   "faces": [
-    {
-     "id": "medusa",
-     "face": 1,
-     "facing": -0.7
-    },
-    {
-     "id": "heroKid",
-     "face": 0,
-     "facing": 1
-    }
-   ],
-   "sunAngle": 173,
-   "subjects": [
-    "MEDUSA",
-    "HERO-KID"
-   ],
-   "sec": 3
-  },
-  "1c": {
-   "file": "R01c.png",
-   "pass": false,
-   "fails": [
-    "visibility: covered 0.7583, unoccluded {\"medusa\":0.998,\"kidpair\":1,\"zeus\":0.827}, clearance null, need [\"crowd\"]"
-   ],
-   "gate": {
-    "pass": false,
-    "rule": {
-     "min": 0.08,
-     "union": [
-      "medusa",
-      "kidpair",
-      "zeus",
-      "crowd"
-     ],
-     "unocc": [
       "medusa",
       "kidpair",
       "zeus"
      ],
+     "unocc": [
+      "medusa",
+      "kidpair"
+     ],
      "hide": [],
      "need": [
       "crowd"
      ]
     },
-    "covered": 0.7583,
+    "covered": 0.6956,
     "unoccluded": {
-     "medusa": 0.998,
-     "kidpair": 1,
-     "zeus": 0.827
+     "medusa": 1.001,
+     "kidpair": 0.968
     },
-    "clearance": null,
+    "clearance": 2.2,
     "pixels": {
-     "kidpair": 161,
-     "crowd": 35485,
-     "medusa": 2065,
-     "sundial": 515,
-     "agora": 22,
-     "house": 576,
-     "bed": 24,
-     "stageset": 23581,
-     "other": 63629,
-     "zeus": 611,
-     "jar": 269,
-     "statuesR": 134,
-     "statuesL": 270,
-     "beanie": 142
+     "kidpair": 1909,
+     "crowd": 2933,
+     "medusa": 40295,
+     "table": 4,
+     "house": 61,
+     "bed": 1,
+     "stageset": 24689,
+     "sign": 1,
+     "other": 2384,
+     "zeus": 5653,
+     "jar": 3502
     }
    },
    "sol": {
     "ok": true,
     "slide": 0,
-    "tried": 1,
+    "tried": 0,
     "why": null
    },
    "cam": {
     "pos": [
      0,
-     36.6,
-     55.67
+     5.2,
+     -23.2
     ],
     "target": [
      0,
-     4.82,
-     0.62
+     9.6,
+     -15.2
     ],
-    "fov": 51.853842769755296,
-    "sunAngle": 115
+    "fov": 120,
+    "sunAngle": 65
    },
-   "lt": 1.5,
+   "lt": 0,
    "size": "W",
    "shot": "DRONE_WIDE",
    "beat": "story",
    "heights": {
-    "medusa": 0.198,
-    "heroKid": 0.067,
-    "zeus": 0.092
+    "medusa": 0.945,
+    "heroKid": 0.251,
+    "zeus": 0.299
    },
    "faces": [
     {
      "id": "medusa",
      "face": 1,
-     "facing": 0.48
+     "facing": 0.39
     },
     {
      "id": "heroKid",
      "face": 1,
-     "facing": 0.22
+     "facing": 0.12
     },
     {
      "id": "zeus",
      "face": 1,
-     "facing": 0.93
+     "facing": 0.95
     }
    ],
-   "sunAngle": 115,
+   "sunAngle": 65,
    "subjects": [
     "MEDUSA",
     "HERO-KID",
-    "ZEUS",
-    "CROWD-FRONT"
+    "ZEUS"
    ],
    "sec": 3
   },
@@ -369,85 +284,67 @@
     "rule": {
      "min": 0.08,
      "union": [
-      "hero",
-      "crowd"
+      "hero"
      ],
      "unocc": [
-      "hero",
-      "crowd"
+      "hero"
      ],
      "hide": [],
-     "need": []
+     "need": [
+      "crowd"
+     ]
     },
-    "covered": 0.3052,
+    "covered": 0.6771,
     "unoccluded": {
-     "hero": 0.953,
-     "crowd": 0.918
+     "hero": 0.99
     },
-    "clearance": 37.81,
+    "clearance": 5.5,
     "pixels": {
-     "hero": 10799,
-     "crowd": 14537,
-     "prop": 186,
-     "agora": 72268,
-     "house": 455,
-     "sign": 3138,
-     "other": 534
+     "hero": 64634,
+     "crowd": 10776,
+     "agora": 24337,
+     "house": 229,
+     "sign": 4443,
+     "other": 386
     }
    },
    "sol": {
     "ok": true,
     "slide": 0,
-    "tried": 1,
+    "tried": 0,
     "why": null
    },
    "cam": {
     "pos": [
-     4,
-     4.43,
-     28.84
+     6,
+     5.2,
+     11.6
     ],
     "target": [
-     6.51,
-     2.75,
-     4.99
+     6,
+     5,
+     3.6
     ],
     "fov": 36,
-    "sunAngle": 121
+    "sunAngle": 115
    },
    "lt": 0,
-   "size": "M",
-   "shot": "GROUP",
+   "size": "CU",
+   "shot": "CLOSE",
    "beat": "story",
-   "heights": {
-    "hero": 0.402,
-    "folk0": 0.402,
-    "folk1": 0.386
-   },
+   "heights": {},
    "faces": [
     {
      "id": "hero",
      "face": 1,
-     "facing": 0.91
-    },
-    {
-     "id": "folk0",
-     "face": 1,
-     "facing": 0.24
-    },
-    {
-     "id": "folk1",
-     "face": 1,
-     "facing": 0.06
+     "facing": 1
     }
    ],
-   "sunAngle": 121,
+   "sunAngle": 115,
    "subjects": [
-    "HERO",
-    "FOLK:folk0",
-    "FOLK:folk1"
+    "HERO"
    ],
-   "sec": 2
+   "sec": 3
   },
   "12a": {
    "file": "R12a.png",
@@ -470,54 +367,53 @@
       "sign"
      ]
     },
-    "covered": 0.1593,
+    "covered": 0.6094,
     "unoccluded": {
-     "mino": 0.997
+     "mino": 0.977
     },
-    "clearance": null,
+    "clearance": 9.3,
     "pixels": {
-     "banner": 1085,
-     "prop": 1481,
-     "agora": 58418,
-     "house": 226,
-     "bed": 99,
-     "sign": 683,
-     "other": 172,
-     "mino": 1830
+     "banner": 2223,
+     "agora": 66469,
+     "house": 130,
+     "bed": 267,
+     "sign": 5001,
+     "other": 150,
+     "mino": 43257
     }
    },
    "sol": {
     "ok": true,
     "slide": 0,
-    "tried": 1,
+    "tried": 0,
     "why": null
    },
    "cam": {
     "pos": [
-     6.51,
-     28.55,
-     58.04
+     13,
+     9,
+     12.4
     ],
     "target": [
-     -6.4,
-     4.78,
-     6.24
+     2.9,
+     3.8,
+     6.9
     ],
-    "fov": 44,
-    "sunAngle": 101
+    "fov": 54,
+    "sunAngle": 53.6
    },
-   "lt": 1.5,
+   "lt": 0,
    "size": "W",
    "shot": "DRONE_WIDE",
    "beat": "story",
    "heights": {},
    "faces": [],
-   "sunAngle": 101,
+   "sunAngle": 53.6,
    "subjects": [
     "MINO",
     "SIGN"
    ],
-   "sec": 1
+   "sec": 2
   },
   "2a": {
    "file": "R02a.png",
@@ -582,14 +478,16 @@
    "subjects": [
     "HERO-KID"
    ],
-   "sec": 7
+   "sec": 5
   },
   "3a": {
    "file": "R03a.png",
-   "pass": true,
-   "fails": [],
+   "pass": false,
+   "fails": [
+    "visibility: covered 0.5755, unoccluded {\"medusa\":0.974}, clearance 1.86, need [\"kidpair\"]"
+   ],
    "gate": {
-    "pass": true,
+    "pass": false,
     "rule": {
      "min": 0.08,
      "union": [
@@ -599,44 +497,49 @@
       "medusa"
      ],
      "hide": [],
-     "need": []
+     "need": [
+      "kidpair"
+     ]
     },
-    "covered": 0.7146,
+    "covered": 0.5755,
     "unoccluded": {
-     "medusa": 1
+     "medusa": 0.974
     },
-    "clearance": 14.6,
+    "clearance": 1.86,
     "pixels": {
-     "medusa": 73009,
-     "stageset": 40660,
-     "other": 75
+     "kidpair": 1621,
+     "medusa": 46174,
+     "stageset": 31959,
+     "other": 51
     }
    },
    "sol": {
     "ok": true,
-    "slide": 0,
-    "tried": 1,
+    "slide": 0.5,
+    "tried": 2,
     "why": null
    },
    "cam": {
     "pos": [
-     2.08,
-     14.62,
-     -2.5
+     3.9,
+     2.66,
+     11.43
     ],
     "target": [
-     -0.63,
-     14.07,
-     -17.87
+     -0.21,
+     12.26,
+     -17.8
     ],
-    "fov": 26.00000000000001,
-    "sunAngle": 105
+    "fov": 34.561882704239906,
+    "sunAngle": 107
    },
    "lt": 0,
-   "size": "CU",
-   "shot": "CLOSE",
+   "size": "M",
+   "shot": "GROUP",
    "beat": "story",
-   "heights": {},
+   "heights": {
+    "medusa": 0.714
+   },
    "faces": [
     {
      "id": "medusa",
@@ -644,7 +547,7 @@
      "facing": 0.99
     }
    ],
-   "sunAngle": 105,
+   "sunAngle": 107,
    "subjects": [
     "MEDUSA"
    ],
@@ -667,16 +570,14 @@
      "hide": [],
      "need": []
     },
-    "covered": 0.4151,
+    "covered": 0.6625,
     "unoccluded": {
      "medusa": 1
     },
-    "clearance": 19.14,
+    "clearance": 16.34,
     "pixels": {
-     "medusa": 35825,
-     "house": 157,
-     "stageset": 58462,
-     "other": 34158
+     "medusa": 69337,
+     "stageset": 59575
     }
    },
    "sol": {
@@ -687,17 +588,17 @@
    },
    "cam": {
     "pos": [
-     7.05,
-     23.21,
-     18.35
+     1.79,
+     16.36,
+     -3.61
     ],
     "target": [
-     -0.64,
-     13.99,
-     -17.83
+     -0.21,
+     14.34,
+     -17.84
     ],
-    "fov": 30.000000000000004,
-    "sunAngle": 103
+    "fov": 24,
+    "sunAngle": 107
    },
    "lt": 0,
    "size": "ECU",
@@ -705,11 +606,11 @@
    "beat": "story",
    "heights": {},
    "faces": [],
-   "sunAngle": 103,
+   "sunAngle": 107,
    "subjects": [
     "MEDUSA-HAIR"
    ],
-   "sec": 4
+   "sec": 2
   },
   "5a": {
    "file": "R05a.png",
@@ -718,7 +619,7 @@
    "gate": {
     "pass": true,
     "rule": {
-     "min": 0.08,
+     "min": 0.04,
      "union": [
       "statuesR",
       "beanie"
@@ -732,20 +633,20 @@
       "beanie"
      ]
     },
-    "covered": 0.1728,
+    "covered": 0.1484,
     "unoccluded": {
      "statuesR": 1,
      "beanie": 1
     },
-    "clearance": 14.25,
+    "clearance": 14.5,
     "pixels": {
      "agora": 23,
-     "house": 638,
-     "bed": 11,
-     "stageset": 40334,
-     "other": 81194,
-     "statuesR": 4849,
-     "beanie": 1945
+     "house": 644,
+     "bed": 10,
+     "stageset": 33533,
+     "other": 89227,
+     "statuesR": 4065,
+     "beanie": 1536
     }
    },
    "sol": {
@@ -756,29 +657,29 @@
    },
    "cam": {
     "pos": [
-     -10.99,
-     14.27,
-     6.72
+     -8.17,
+     14.52,
+     7
     ],
     "target": [
-     24.61,
-     5.24,
-     -23.15
+     24.54,
+     5.17,
+     -22.45
     ],
-    "fov": 30.00000000000003,
-    "sunAngle": 165
+    "fov": 34,
+    "sunAngle": 163
    },
    "lt": 1.5,
-   "size": "ECU",
-   "shot": "DETAIL",
+   "size": "W",
+   "shot": "DRONE_WIDE",
    "beat": "story",
    "heights": {},
    "faces": [],
-   "sunAngle": 165,
+   "sunAngle": 163,
    "subjects": [
     "STATUES-R"
    ],
-   "sec": 2
+   "sec": 3
   },
   "6a": {
    "file": "R06a.png",
@@ -837,14 +738,12 @@
    "subjects": [
     "JAR"
    ],
-   "sec": 2
+   "sec": 3
   },
   "7a": {
    "file": "R07a.png",
-   "pass": false,
-   "fails": [
-    "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 56)"
-   ],
+   "pass": true,
+   "fails": [],
    "gate": {
     "pass": true,
     "rule": {
@@ -859,53 +758,53 @@
       "banner"
      ]
     },
-    "covered": 0.37,
+    "covered": 0.4038,
     "unoccluded": {},
-    "clearance": 16.72,
+    "clearance": 21.04,
     "pixels": {
-     "crowd": 22766,
-     "banner": 3930,
-     "agora": 97351,
-     "house": 77,
-     "bed": 51,
-     "other": 73
+     "crowd": 21093,
+     "banner": 4295,
+     "agora": 100648,
+     "house": 46,
+     "bed": 72,
+     "other": 54
     }
    },
    "sol": {
-    "ok": false,
+    "ok": true,
     "slide": 0,
-    "tried": 56,
-    "why": "deoccluder: no slide along the view ray clears every subject with 2 studs (tried 56)"
+    "tried": 1,
+    "why": null
    },
    "cam": {
     "pos": [
-     -5.66,
-     11.53,
-     24.12
+     -5.51,
+     14.58,
+     20.91
     ],
     "target": [
-     -9,
-     2.03,
-     0.37
+     -9.1,
+     2.17,
+     0.56
     ],
-    "fov": 46,
-    "sunAngle": 107
+    "fov": 50,
+    "sunAngle": 105
    },
    "lt": 1.5,
    "size": "W",
    "shot": "DRONE_WIDE",
    "beat": "story",
    "heights": {
-    "folk0": 0.372,
-    "folk1": 0.35,
-    "folk2": 0.289,
+    "folk0": 0.367,
+    "folk1": 0.348,
+    "folk2": 0.28,
     "folk3": 0.28
    },
    "faces": [
     {
      "id": "folk0",
      "face": 1,
-     "facing": 0.27
+     "facing": 0.33
     },
     {
      "id": "folk1",
@@ -915,7 +814,7 @@
     {
      "id": "folk2",
      "face": 1,
-     "facing": -0.98
+     "facing": -0.97
     },
     {
      "id": "folk3",
@@ -923,7 +822,7 @@
      "facing": -0.95
     }
    ],
-   "sunAngle": 107,
+   "sunAngle": 105,
    "subjects": [
     "BANNER",
     "FOLK:folk0",
@@ -931,13 +830,14 @@
     "FOLK:folk2",
     "FOLK:folk3"
    ],
-   "sec": 3
+   "sec": 4
   },
   "8a": {
    "file": "R08a.png",
    "pass": false,
    "fails": [
-    "visibility: covered 0.3269, unoccluded {\"zeus\":0.671,\"jar\":1}, clearance null, need []"
+    "visibility: covered 0, unoccluded {}, clearance null, need []",
+    "face zeus: 0 % visible, facing 0.99"
    ],
    "gate": {
     "pass": false,
@@ -947,67 +847,54 @@
       "zeus",
       "jar"
      ],
-     "unocc": [
-      "zeus",
-      "jar"
-     ],
+     "unocc": [],
      "hide": [],
      "need": []
     },
-    "covered": 0.3269,
-    "unoccluded": {
-     "zeus": 0.671,
-     "jar": 1
-    },
+    "covered": 0,
+    "unoccluded": {},
     "clearance": null,
     "pixels": {
-     "banner": 6025,
-     "prop": 15319,
-     "agora": 46048,
-     "house": 133,
-     "bed": 98,
-     "sign": 7122,
-     "other": 66,
-     "zeus": 13352,
-     "jar": 3293,
-     "beanie": 32
+     "agora": 126888,
+     "house": 51,
+     "other": 61
     }
    },
    "sol": {
     "ok": true,
     "slide": 0,
-    "tried": 1,
+    "tried": 0,
     "why": null
    },
    "cam": {
     "pos": [
-     5.47,
-     8.94,
-     25.07
+     3,
+     5.8,
+     -15.6
     ],
     "target": [
-     -1.64,
-     6.68,
-     0.29
+     -14,
+     4.4,
+     -21.2
     ],
-    "fov": 34.000000000000014,
-    "sunAngle": 99
+    "fov": 40,
+    "sunAngle": 43.2
    },
    "lt": 0,
    "size": "M",
    "shot": "GROUP",
    "beat": "story",
    "heights": {
-    "zeus": 0.515
+    "zeus": 0.587
    },
    "faces": [
     {
      "id": "zeus",
-     "face": 1,
-     "facing": 1
+     "face": 0,
+     "facing": 0.99
     }
    ],
-   "sunAngle": 99,
+   "sunAngle": 43.2,
    "subjects": [
     "ZEUS",
     "JAR"
@@ -1016,12 +903,10 @@
   },
   "9a": {
    "file": "R09a.png",
-   "pass": false,
-   "fails": [
-    "visibility: covered 0.65, unoccluded {\"zeus\":1}, clearance 1.76, need []"
-   ],
+   "pass": true,
+   "fails": [],
    "gate": {
-    "pass": false,
+    "pass": true,
     "rule": {
      "min": 0.08,
      "union": [
@@ -1031,43 +916,45 @@
       "zeus"
      ],
      "hide": [],
-     "need": []
+     "need": [
+      "crowd"
+     ]
     },
-    "covered": 0.65,
+    "covered": 0.8167,
     "unoccluded": {
      "zeus": 1
     },
-    "clearance": 1.76,
+    "clearance": 5.1,
     "pixels": {
-     "banner": 993,
-     "agora": 19787,
-     "house": 183,
-     "bed": 27,
-     "other": 43,
-     "zeus": 73922
+     "crowd": 14784,
+     "medusa": 254,
+     "agora": 15807,
+     "house": 117,
+     "other": 99,
+     "zeus": 71731
     }
    },
    "sol": {
     "ok": true,
     "slide": 0,
-    "tried": 1,
+    "tried": 0,
     "why": null
    },
    "cam": {
     "pos": [
-     -0.02,
-     6.52,
-     5.28
+     -1.3,
+     4.8,
+     8.6
     ],
     "target": [
-     -1.16,
-     6.32,
-     -0.07
+     -1,
+     4.8,
+     0.5
     ],
-    "fov": 41.73098603601478,
-    "sunAngle": 103
+    "fov": 44,
+    "sunAngle": 117.1
    },
-   "lt": 1.5,
+   "lt": 0,
    "size": "CU",
    "shot": "CLOSE",
    "beat": "story",
@@ -1076,10 +963,10 @@
     {
      "id": "zeus",
      "face": 1,
-     "facing": 1
+     "facing": 0.99
     }
    ],
-   "sunAngle": 103,
+   "sunAngle": 117.1,
    "subjects": [
     "ZEUS"
    ],

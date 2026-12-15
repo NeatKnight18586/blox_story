@@ -12,8 +12,8 @@
   },
   {
    "row": 3,
-   "shot": "CLOSE",
-   "size": "CLOSE"
+   "shot": "GROUP",
+   "size": "GROUP"
   },
   {
    "row": 4,
@@ -22,8 +22,8 @@
   },
   {
    "row": 5,
-   "shot": "DETAIL",
-   "size": "DETAIL"
+   "shot": "DRONE_WIDE",
+   "size": "DRONE_WIDE"
   },
   {
    "row": 6,
@@ -52,8 +52,8 @@
   },
   {
    "row": 11,
-   "shot": "GROUP",
-   "size": "GROUP"
+   "shot": "CLOSE",
+   "size": "CLOSE"
   },
   {
    "row": 12,
@@ -61,10 +61,6 @@
    "size": "DRONE_WIDE"
   }
  ],
- "pass": false,
- "fails": [
-  "rows 2-3: two consecutive CU shots",
-  "rows 4-5: two consecutive ECU shots",
-  "rows 10-11: two consecutive M shots"
- ]
+ "pass": true,
+ "fails": []
 }
