@@ -211,3 +211,8 @@ After the hook: store6 port decision + C-NEW (Opus), then the approved NEW KITs,
 - NEW GATE: every listed hair/hat/accessory must be VISIBLE in the render (Crest b's hair loaded with no error but did not draw).
 - Scarf polish (small): a slimmer roll (less "neck pillow"); push RAIN a bit bluer so it separates from MIST.
 
+## CAST 3 DECISIONS (Mark, 2026-12-15)
+- PICKS: look **a** for all five roles: CREST a (sage waistcoat, charcoal trousers, top hat 116538314513981, long blond hair 376526888, GOLD scarf), MOM a (sea-glass cardigan, brown skirt), DAD a (khaki overalls), GOLD KID a (rose dress, brown braids, GOLD scarf), NEW 13 a (tunic, high pigtails).
+- FIXES before locking: NEW 13's tunic → MOSS GREEN (apricot read as bare skin); DAD's hat → a similar farmer/straw hat with NO red (pinned id, visible-gate checked); MOM's hair → soft ash-grey / light, to read as the silver-haired hero's family.
+- Then one lfcast3 re-run WITH the texture-race fix (the page waits for every map); if clean, the CAST is LOCKED.
+
