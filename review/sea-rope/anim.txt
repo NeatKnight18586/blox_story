@@ -24,6 +24,6 @@ FAIL (15)
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 10386.746892
+# duration_ms 12091.082132
 PASS npm test
 PASS no Roblox files tracked (D6)
