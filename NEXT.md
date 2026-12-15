@@ -19,7 +19,7 @@ Current episode: stories/sea-rope ("The Sea Takes One Rope"): script.txt + voice
 - Gates on every shot: visibility (subject ≥ 25 % of frame, ≥ 8 % for epic wides; ≥ 90 % unoccluded), clearance ≥ 2 studs, no black/empty frames, V1 bands.
 
 ## Process
-Previs before animatic, sequence by sequence, owner approves each: HOOK (F1–F4) → MIDDLE → CLIMAX + PAYOFF → FINAL render. One phase per session; save as you go; the farm (20 shards, keywords on LINE 1 of assets/farm.request) always commits review images; the session opens its own sheets before reporting (LESSONS 1).
+BRIEF → brief2spec → plan → reel → one fix list → one fix round → final. Max ~45 shots per episode. HARD gates only block (LESSONS 2); the owner approves the reel and the final. REEL FIRST (LESSONS 12). One phase per session; save as you go; farm = 20 shards, keywords on LINE 1 of assets/farm.request; the session opens its own sheets before reporting (LESSONS 1).
 
 ## Later (queued, not now)
 - D/D2 group shot: solve inside the hook previs (not by more set tweaking).
