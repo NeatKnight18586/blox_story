@@ -25,7 +25,7 @@ import {mapsReady} from './sets.js';
 
 export const SETS2 = {
   islands: {mist: 225, rain: 212, white: 200, gold: 190, last: 115},   // the rim radius (studs from the axis; the rim wanders ± ~20 % with the lobes / billows)
-  floorK: .1, buildSink: .5, swingsW: [[0, 44], [0, 38], [12, 40], [-12, 40], [0, 50], [0, 32], [20, 34], [-20, 34], [0, 26], [25, 24], [-25, 24]],
+  floorK: .1, buildSink: .5, swingsW: [[0, 38], [15, 34], [-15, 34], [0, 30], [25, 26], [-25, 26], [0, 46]],
   // the set's centre azimuth = the sun's azimuth + az (deg): shade side (under the island above) for Mist / Rain, the sunlit side for White / Gold
   tiers: {
     mist:  {kid: 'NEW13', scarf: 'MIST', az: 215, kind: 'leaves', leafLen: 64, leafH: 11, spread: 26, kidR: .94, anchorH: .11},
