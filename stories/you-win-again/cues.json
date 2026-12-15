@@ -1,0 +1,2572 @@
+{
+ "story": "you-win-again",
+ "audio": "voice.flac",
+ "duration": 120.093625,
+ "method": "sherpa-onnx zipformer-small-en + script DP + silence snap (scripts/v2/align.py)",
+ "lines": [
+  {
+   "line": 1,
+   "text": "In this world, lose to *Medusa*, and the whole town forgets you.",
+   "start": 0.0,
+   "end": 3.222,
+   "words": [
+    {
+     "w": "In",
+     "start": 0.0,
+     "end": 0.12
+    },
+    {
+     "w": "this",
+     "start": 0.12,
+     "end": 0.32
+    },
+    {
+     "w": "world",
+     "start": 0.32,
+     "end": 0.67
+    },
+    {
+     "w": "lose",
+     "start": 0.871,
+     "end": 1.08
+    },
+    {
+     "w": "to",
+     "start": 1.08,
+     "end": 1.24
+    },
+    {
+     "w": "Medusa",
+     "start": 1.24,
+     "end": 1.685
+    },
+    {
+     "w": "and",
+     "start": 1.938,
+     "end": 1.958
+    },
+    {
+     "w": "the",
+     "start": 1.958,
+     "end": 2.08
+    },
+    {
+     "w": "whole",
+     "start": 2.08,
+     "end": 2.36
+    },
+    {
+     "w": "town",
+     "start": 2.36,
+     "end": 2.68
+    },
+    {
+     "w": "forgets",
+     "start": 2.68,
+     "end": 3.12
+    },
+    {
+     "w": "you",
+     "start": 3.12,
+     "end": 3.222
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "text": "We say they *blinked out*.",
+   "start": 3.697,
+   "end": 4.669,
+   "words": [
+    {
+     "w": "We",
+     "start": 3.697,
+     "end": 3.717
+    },
+    {
+     "w": "say",
+     "start": 3.717,
+     "end": 3.92
+    },
+    {
+     "w": "they",
+     "start": 3.92,
+     "end": 4.08
+    },
+    {
+     "w": "blinked",
+     "start": 4.08,
+     "end": 4.48
+    },
+    {
+     "w": "out",
+     "start": 4.48,
+     "end": 4.669
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "text": "Medusa never blinks.",
+   "start": 5.073,
+   "end": 6.152,
+   "words": [
+    {
+     "w": "Medusa",
+     "start": 5.073,
+     "end": 5.48
+    },
+    {
+     "w": "never",
+     "start": 5.48,
+     "end": 5.76
+    },
+    {
+     "w": "blinks",
+     "start": 5.76,
+     "end": 6.152
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "text": "Snakes don't have *eyelids*.",
+   "start": 6.484,
+   "end": 7.653,
+   "words": [
+    {
+     "w": "Snakes",
+     "start": 6.484,
+     "end": 6.8
+    },
+    {
+     "w": "don't",
+     "start": 6.8,
+     "end": 7.0
+    },
+    {
+     "w": "have",
+     "start": 7.0,
+     "end": 7.2
+    },
+    {
+     "w": "eyelids",
+     "start": 7.2,
+     "end": 7.653
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "text": "Beat her, and she gives them all back.",
+   "start": 7.955,
+   "end": 9.494,
+   "words": [
+    {
+     "w": "Beat",
+     "start": 7.955,
+     "end": 8.16
+    },
+    {
+     "w": "her",
+     "start": 8.16,
+     "end": 8.346
+    },
+    {
+     "w": "and",
+     "start": 8.574,
+     "end": 8.594
+    },
+    {
+     "w": "she",
+     "start": 8.594,
+     "end": 8.68
+    },
+    {
+     "w": "gives",
+     "start": 8.68,
+     "end": 8.92
+    },
+    {
+     "w": "them",
+     "start": 8.92,
+     "end": 9.04
+    },
+    {
+     "w": "all",
+     "start": 9.04,
+     "end": 9.28
+    },
+    {
+     "w": "back",
+     "start": 9.28,
+     "end": 9.494
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "text": "Nobody ever has.",
+   "start": 9.824,
+   "end": 10.752,
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 9.824,
+     "end": 10.16
+    },
+    {
+     "w": "ever",
+     "start": 10.16,
+     "end": 10.44
+    },
+    {
+     "w": "has",
+     "start": 10.44,
+     "end": 10.752
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "text": "Friday is Blink Day.",
+   "start": 11.189,
+   "end": 12.08,
+   "words": [
+    {
+     "w": "Friday",
+     "start": 11.189,
+     "end": 11.52
+    },
+    {
+     "w": "is",
+     "start": 11.52,
+     "end": 11.72
+    },
+    {
+     "w": "Blink",
+     "start": 11.72,
+     "end": 11.9
+    },
+    {
+     "w": "Day",
+     "start": 11.9,
+     "end": 12.08
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "text": "Zeus picks one kid from the jar.",
+   "start": 12.08,
+   "end": 14.103,
+   "words": [
+    {
+     "w": "Zeus",
+     "start": 12.08,
+     "end": 12.245
+    },
+    {
+     "w": "picks",
+     "start": 12.63,
+     "end": 13.12
+    },
+    {
+     "w": "one",
+     "start": 13.12,
+     "end": 13.32
+    },
+    {
+     "w": "kid",
+     "start": 13.32,
+     "end": 13.56
+    },
+    {
+     "w": "from",
+     "start": 13.56,
+     "end": 13.68
+    },
+    {
+     "w": "the",
+     "start": 13.68,
+     "end": 13.84
+    },
+    {
+     "w": "jar",
+     "start": 13.84,
+     "end": 14.103
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "text": "\"Nobody loses on Blink Day!\" he says.",
+   "start": 14.443,
+   "end": 16.397,
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 14.443,
+     "end": 14.8
+    },
+    {
+     "w": "loses",
+     "start": 14.8,
+     "end": 15.16
+    },
+    {
+     "w": "on",
+     "start": 15.16,
+     "end": 15.28
+    },
+    {
+     "w": "Blink",
+     "start": 15.28,
+     "end": 15.6
+    },
+    {
+     "w": "Day",
+     "start": 15.6,
+     "end": 15.785
+    },
+    {
+     "w": "he",
+     "start": 15.999,
+     "end": 16.12
+    },
+    {
+     "w": "says",
+     "start": 16.12,
+     "end": 16.397
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "text": "I'm the best starer in town.",
+   "start": 16.76,
+   "end": 18.138,
+   "words": [
+    {
+     "w": "I'm",
+     "start": 16.76,
+     "end": 16.8
+    },
+    {
+     "w": "the",
+     "start": 16.8,
+     "end": 16.96
+    },
+    {
+     "w": "best",
+     "start": 16.96,
+     "end": 17.32
+    },
+    {
+     "w": "starer",
+     "start": 17.32,
+     "end": 17.68
+    },
+    {
+     "w": "in",
+     "start": 17.68,
+     "end": 17.84
+    },
+    {
+     "w": "town",
+     "start": 17.84,
+     "end": 18.138
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "text": "Nobody even *dares* look at me.",
+   "start": 18.448,
+   "end": 19.642,
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 18.448,
+     "end": 18.68
+    },
+    {
+     "w": "even",
+     "start": 18.68,
+     "end": 18.92
+    },
+    {
+     "w": "dares",
+     "start": 18.92,
+     "end": 19.28
+    },
+    {
+     "w": "look",
+     "start": 19.28,
+     "end": 19.44
+    },
+    {
+     "w": "at",
+     "start": 19.44,
+     "end": 19.56
+    },
+    {
+     "w": "me",
+     "start": 19.56,
+     "end": 19.642
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "text": "The Minotaur never finds the stage.",
+   "start": 20.041,
+   "end": 21.584,
+   "words": [
+    {
+     "w": "The",
+     "start": 20.041,
+     "end": 20.061
+    },
+    {
+     "w": "Minotaur",
+     "start": 20.061,
+     "end": 20.52
+    },
+    {
+     "w": "never",
+     "start": 20.52,
+     "end": 20.8
+    },
+    {
+     "w": "finds",
+     "start": 20.8,
+     "end": 21.08
+    },
+    {
+     "w": "the",
+     "start": 21.08,
+     "end": 21.2
+    },
+    {
+     "w": "stage",
+     "start": 21.2,
+     "end": 21.584
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "text": "At roll call, the teacher skips my name.",
+   "start": 21.923,
+   "end": 23.841,
+   "words": [
+    {
+     "w": "At",
+     "start": 21.923,
+     "end": 22.0
+    },
+    {
+     "w": "roll",
+     "start": 22.0,
+     "end": 22.24
+    },
+    {
+     "w": "call",
+     "start": 22.24,
+     "end": 22.546
+    },
+    {
+     "w": "the",
+     "start": 22.732,
+     "end": 22.752
+    },
+    {
+     "w": "teacher",
+     "start": 22.752,
+     "end": 23.04
+    },
+    {
+     "w": "skips",
+     "start": 23.04,
+     "end": 23.4
+    },
+    {
+     "w": "my",
+     "start": 23.4,
+     "end": 23.6
+    },
+    {
+     "w": "name",
+     "start": 23.6,
+     "end": 23.841
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "text": "\"Everyone's here,\" she says.",
+   "start": 24.236,
+   "end": 25.465,
+   "words": [
+    {
+     "w": "Everyone's",
+     "start": 24.236,
+     "end": 24.68
+    },
+    {
+     "w": "here",
+     "start": 24.68,
+     "end": 24.96
+    },
+    {
+     "w": "she",
+     "start": 24.96,
+     "end": 25.2
+    },
+    {
+     "w": "says",
+     "start": 25.2,
+     "end": 25.465
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "text": "Teachers hate champions.",
+   "start": 25.829,
+   "end": 26.969,
+   "words": [
+    {
+     "w": "Teachers",
+     "start": 25.829,
+     "end": 26.16
+    },
+    {
+     "w": "hate",
+     "start": 26.16,
+     "end": 26.44
+    },
+    {
+     "w": "champions",
+     "start": 26.44,
+     "end": 26.969
+    }
+   ]
+  },
+  {
+   "line": 16,
+   "text": "Even the bus won't stop for me.",
+   "start": 27.319,
+   "end": 28.538,
+   "words": [
+    {
+     "w": "Even",
+     "start": 27.319,
+     "end": 27.4
+    },
+    {
+     "w": "the",
+     "start": 27.4,
+     "end": 27.56
+    },
+    {
+     "w": "bus",
+     "start": 27.56,
+     "end": 27.8
+    },
+    {
+     "w": "won't",
+     "start": 27.8,
+     "end": 28.04
+    },
+    {
+     "w": "stop",
+     "start": 28.04,
+     "end": 28.28
+    },
+    {
+     "w": "for",
+     "start": 28.28,
+     "end": 28.44
+    },
+    {
+     "w": "me",
+     "start": 28.44,
+     "end": 28.538
+    }
+   ]
+  },
+  {
+   "line": 17,
+   "text": "And Medusa's little snake follows me *everywhere*.",
+   "start": 28.947,
+   "end": 30.937,
+   "words": [
+    {
+     "w": "And",
+     "start": 28.947,
+     "end": 28.967
+    },
+    {
+     "w": "Medusa's",
+     "start": 28.967,
+     "end": 29.44
+    },
+    {
+     "w": "little",
+     "start": 29.44,
+     "end": 29.6
+    },
+    {
+     "w": "snake",
+     "start": 29.6,
+     "end": 29.96
+    },
+    {
+     "w": "follows",
+     "start": 29.96,
+     "end": 30.28
+    },
+    {
+     "w": "me",
+     "start": 30.28,
+     "end": 30.48
+    },
+    {
+     "w": "everywhere",
+     "start": 30.48,
+     "end": 30.937
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "text": "On my *pillow*.",
+   "start": 31.271,
+   "end": 31.859,
+   "words": [
+    {
+     "w": "On",
+     "start": 31.271,
+     "end": 31.32
+    },
+    {
+     "w": "my",
+     "start": 31.32,
+     "end": 31.52
+    },
+    {
+     "w": "pillow",
+     "start": 31.52,
+     "end": 31.859
+    }
+   ]
+  },
+  {
+   "line": 19,
+   "text": "She's watching me.",
+   "start": 32.202,
+   "end": 32.953,
+   "words": [
+    {
+     "w": "She's",
+     "start": 32.202,
+     "end": 32.4
+    },
+    {
+     "w": "watching",
+     "start": 32.4,
+     "end": 32.84
+    },
+    {
+     "w": "me",
+     "start": 32.84,
+     "end": 32.953
+    }
+   ]
+  },
+  {
+   "line": 20,
+   "text": "Only my big sister, *Mae*, trains me.",
+   "start": 33.413,
+   "end": 35.011,
+   "words": [
+    {
+     "w": "Only",
+     "start": 33.413,
+     "end": 33.52
+    },
+    {
+     "w": "my",
+     "start": 33.52,
+     "end": 33.72
+    },
+    {
+     "w": "big",
+     "start": 33.72,
+     "end": 33.92
+    },
+    {
+     "w": "sister",
+     "start": 33.92,
+     "end": 34.22
+    },
+    {
+     "w": "Mae",
+     "start": 34.22,
+     "end": 34.52
+    },
+    {
+     "w": "trains",
+     "start": 34.52,
+     "end": 34.92
+    },
+    {
+     "w": "me",
+     "start": 34.92,
+     "end": 35.011
+    }
+   ]
+  },
+  {
+   "line": 21,
+   "text": "Every night, we stare, and Mae blinks first.",
+   "start": 35.415,
+   "end": 37.95,
+   "words": [
+    {
+     "w": "Every",
+     "start": 35.415,
+     "end": 35.64
+    },
+    {
+     "w": "night",
+     "start": 35.64,
+     "end": 35.874
+    },
+    {
+     "w": "we",
+     "start": 36.09,
+     "end": 36.24
+    },
+    {
+     "w": "stare",
+     "start": 36.24,
+     "end": 36.633
+    },
+    {
+     "w": "and",
+     "start": 36.895,
+     "end": 36.98
+    },
+    {
+     "w": "Mae",
+     "start": 36.98,
+     "end": 37.24
+    },
+    {
+     "w": "blinks",
+     "start": 37.24,
+     "end": 37.64
+    },
+    {
+     "w": "first",
+     "start": 37.64,
+     "end": 37.95
+    }
+   ]
+  },
+  {
+   "line": 22,
+   "text": "\"You win again,\" she says.",
+   "start": 38.348,
+   "end": 39.593,
+   "words": [
+    {
+     "w": "You",
+     "start": 38.348,
+     "end": 38.4
+    },
+    {
+     "w": "win",
+     "start": 38.4,
+     "end": 38.64
+    },
+    {
+     "w": "again",
+     "start": 38.64,
+     "end": 39.08
+    },
+    {
+     "w": "she",
+     "start": 39.08,
+     "end": 39.32
+    },
+    {
+     "w": "says",
+     "start": 39.32,
+     "end": 39.593
+    }
+   ]
+  },
+  {
+   "line": 23,
+   "text": "\"One day, I'll win,\" she jokes.",
+   "start": 39.959,
+   "end": 41.764,
+   "words": [
+    {
+     "w": "One",
+     "start": 39.959,
+     "end": 40.12
+    },
+    {
+     "w": "day",
+     "start": 40.12,
+     "end": 40.418
+    },
+    {
+     "w": "I'll",
+     "start": 40.604,
+     "end": 40.8
+    },
+    {
+     "w": "win",
+     "start": 40.8,
+     "end": 41.16
+    },
+    {
+     "w": "she",
+     "start": 41.16,
+     "end": 41.4
+    },
+    {
+     "w": "jokes",
+     "start": 41.4,
+     "end": 41.764
+    }
+   ]
+  },
+  {
+   "line": 24,
+   "text": "At dinner, Mom sets three plates.",
+   "start": 42.168,
+   "end": 43.84,
+   "words": [
+    {
+     "w": "At",
+     "start": 42.168,
+     "end": 42.24
+    },
+    {
+     "w": "dinner",
+     "start": 42.24,
+     "end": 42.558
+    },
+    {
+     "w": "Mom",
+     "start": 42.776,
+     "end": 42.96
+    },
+    {
+     "w": "sets",
+     "start": 42.96,
+     "end": 43.28
+    },
+    {
+     "w": "three",
+     "start": 43.28,
+     "end": 43.52
+    },
+    {
+     "w": "plates",
+     "start": 43.52,
+     "end": 43.84
+    }
+   ]
+  },
+  {
+   "line": 25,
+   "text": "Mae quietly sets a *fourth*.",
+   "start": 43.84,
+   "end": 45.487,
+   "words": [
+    {
+     "w": "Mae",
+     "start": 43.84,
+     "end": 43.894
+    },
+    {
+     "w": "quietly",
+     "start": 44.24,
+     "end": 44.92
+    },
+    {
+     "w": "sets",
+     "start": 44.92,
+     "end": 45.16
+    },
+    {
+     "w": "a",
+     "start": 45.16,
+     "end": 45.28
+    },
+    {
+     "w": "fourth",
+     "start": 45.28,
+     "end": 45.487
+    }
+   ]
+  },
+  {
+   "line": 26,
+   "text": "So why does a champion's sister always lose?",
+   "start": 45.932,
+   "end": 47.895,
+   "words": [
+    {
+     "w": "So",
+     "start": 45.932,
+     "end": 45.96
+    },
+    {
+     "w": "why",
+     "start": 45.96,
+     "end": 46.16
+    },
+    {
+     "w": "does",
+     "start": 46.16,
+     "end": 46.28
+    },
+    {
+     "w": "a",
+     "start": 46.28,
+     "end": 46.4
+    },
+    {
+     "w": "champion's",
+     "start": 46.4,
+     "end": 46.84
+    },
+    {
+     "w": "sister",
+     "start": 46.84,
+     "end": 47.16
+    },
+    {
+     "w": "always",
+     "start": 47.16,
+     "end": 47.56
+    },
+    {
+     "w": "lose",
+     "start": 47.56,
+     "end": 47.895
+    }
+   ]
+  },
+  {
+   "line": 27,
+   "text": "Tuesday, I catch Mae at the mirror.",
+   "start": 48.326,
+   "end": 49.894,
+   "words": [
+    {
+     "w": "Tuesday",
+     "start": 48.326,
+     "end": 48.722
+    },
+    {
+     "w": "I",
+     "start": 48.937,
+     "end": 48.957
+    },
+    {
+     "w": "catch",
+     "start": 48.957,
+     "end": 49.16
+    },
+    {
+     "w": "Mae",
+     "start": 49.16,
+     "end": 49.4
+    },
+    {
+     "w": "at",
+     "start": 49.4,
+     "end": 49.52
+    },
+    {
+     "w": "the",
+     "start": 49.52,
+     "end": 49.64
+    },
+    {
+     "w": "mirror",
+     "start": 49.64,
+     "end": 49.894
+    }
+   ]
+  },
+  {
+   "line": 28,
+   "text": "Not *one* blink.",
+   "start": 50.223,
+   "end": 51.079,
+   "words": [
+    {
+     "w": "Not",
+     "start": 50.223,
+     "end": 50.4
+    },
+    {
+     "w": "one",
+     "start": 50.4,
+     "end": 50.72
+    },
+    {
+     "w": "blink",
+     "start": 50.72,
+     "end": 51.079
+    }
+   ]
+  },
+  {
+   "line": 29,
+   "text": "She's been losing on purpose.",
+   "start": 51.412,
+   "end": 52.506,
+   "words": [
+    {
+     "w": "She's",
+     "start": 51.412,
+     "end": 51.48
+    },
+    {
+     "w": "been",
+     "start": 51.48,
+     "end": 51.64
+    },
+    {
+     "w": "losing",
+     "start": 51.64,
+     "end": 51.96
+    },
+    {
+     "w": "on",
+     "start": 51.96,
+     "end": 52.12
+    },
+    {
+     "w": "purpose",
+     "start": 52.12,
+     "end": 52.506
+    }
+   ]
+  },
+  {
+   "line": 30,
+   "text": "So I quit training.",
+   "start": 52.786,
+   "end": 53.547,
+   "words": [
+    {
+     "w": "So",
+     "start": 52.786,
+     "end": 52.806
+    },
+    {
+     "w": "I",
+     "start": 52.806,
+     "end": 52.826
+    },
+    {
+     "w": "quit",
+     "start": 52.826,
+     "end": 53.2
+    },
+    {
+     "w": "training",
+     "start": 53.2,
+     "end": 53.547
+    }
+   ]
+  },
+  {
+   "line": 31,
+   "text": "That night, nobody says \"You win again.\"",
+   "start": 53.941,
+   "end": 56.094,
+   "words": [
+    {
+     "w": "That",
+     "start": 53.941,
+     "end": 54.08
+    },
+    {
+     "w": "night",
+     "start": 54.08,
+     "end": 54.312
+    },
+    {
+     "w": "nobody",
+     "start": 54.565,
+     "end": 54.96
+    },
+    {
+     "w": "says",
+     "start": 54.96,
+     "end": 55.209
+    },
+    {
+     "w": "You",
+     "start": 55.399,
+     "end": 55.52
+    },
+    {
+     "w": "win",
+     "start": 55.52,
+     "end": 55.76
+    },
+    {
+     "w": "again",
+     "start": 55.76,
+     "end": 56.094
+    }
+   ]
+  },
+  {
+   "line": 32,
+   "text": "Friday, the whole town fills the theater.",
+   "start": 56.504,
+   "end": 58.421,
+   "words": [
+    {
+     "w": "Friday",
+     "start": 56.504,
+     "end": 56.876
+    },
+    {
+     "w": "the",
+     "start": 57.085,
+     "end": 57.12
+    },
+    {
+     "w": "whole",
+     "start": 57.12,
+     "end": 57.36
+    },
+    {
+     "w": "town",
+     "start": 57.36,
+     "end": 57.72
+    },
+    {
+     "w": "fills",
+     "start": 57.72,
+     "end": 57.96
+    },
+    {
+     "w": "the",
+     "start": 57.96,
+     "end": 58.08
+    },
+    {
+     "w": "theater",
+     "start": 58.08,
+     "end": 58.421
+    }
+   ]
+  },
+  {
+   "line": 33,
+   "text": "\"*Mae!*\"",
+   "start": 58.748,
+   "end": 59.181,
+   "words": [
+    {
+     "w": "Mae",
+     "start": 58.748,
+     "end": 59.181
+    }
+   ]
+  },
+  {
+   "line": 34,
+   "text": "My sister walks down to Medusa.",
+   "start": 59.28,
+   "end": 60.815,
+   "words": [
+    {
+     "w": "My",
+     "start": 59.28,
+     "end": 59.52
+    },
+    {
+     "w": "sister",
+     "start": 59.52,
+     "end": 59.88
+    },
+    {
+     "w": "walks",
+     "start": 59.88,
+     "end": 60.12
+    },
+    {
+     "w": "down",
+     "start": 60.12,
+     "end": 60.28
+    },
+    {
+     "w": "to",
+     "start": 60.28,
+     "end": 60.4
+    },
+    {
+     "w": "Medusa",
+     "start": 60.4,
+     "end": 60.815
+    }
+   ]
+  },
+  {
+   "line": 35,
+   "text": "The sun creeps toward the last step.",
+   "start": 61.124,
+   "end": 62.63,
+   "words": [
+    {
+     "w": "The",
+     "start": 61.124,
+     "end": 61.16
+    },
+    {
+     "w": "sun",
+     "start": 61.16,
+     "end": 61.44
+    },
+    {
+     "w": "creeps",
+     "start": 61.44,
+     "end": 61.76
+    },
+    {
+     "w": "toward",
+     "start": 61.76,
+     "end": 62.0
+    },
+    {
+     "w": "the",
+     "start": 62.0,
+     "end": 62.12
+    },
+    {
+     "w": "last",
+     "start": 62.12,
+     "end": 62.36
+    },
+    {
+     "w": "step",
+     "start": 62.36,
+     "end": 62.63
+    }
+   ]
+  },
+  {
+   "line": 36,
+   "text": "Mae's eyes start to water.",
+   "start": 62.93,
+   "end": 64.136,
+   "words": [
+    {
+     "w": "Mae's",
+     "start": 62.93,
+     "end": 63.2
+    },
+    {
+     "w": "eyes",
+     "start": 63.2,
+     "end": 63.48
+    },
+    {
+     "w": "start",
+     "start": 63.48,
+     "end": 63.68
+    },
+    {
+     "w": "to",
+     "start": 63.68,
+     "end": 63.88
+    },
+    {
+     "w": "water",
+     "start": 63.88,
+     "end": 64.136
+    }
+   ]
+  },
+  {
+   "line": 37,
+   "text": "I yell for help.",
+   "start": 64.367,
+   "end": 65.117,
+   "words": [
+    {
+     "w": "I",
+     "start": 64.367,
+     "end": 64.44
+    },
+    {
+     "w": "yell",
+     "start": 64.44,
+     "end": 64.68
+    },
+    {
+     "w": "for",
+     "start": 64.68,
+     "end": 64.88
+    },
+    {
+     "w": "help",
+     "start": 64.88,
+     "end": 65.117
+    }
+   ]
+  },
+  {
+   "line": 38,
+   "text": "Nobody turns.",
+   "start": 65.355,
+   "end": 66.096,
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 65.355,
+     "end": 65.72
+    },
+    {
+     "w": "turns",
+     "start": 65.72,
+     "end": 66.096
+    }
+   ]
+  },
+  {
+   "line": 39,
+   "text": "I grab Mom's sleeve.",
+   "start": 66.353,
+   "end": 67.271,
+   "words": [
+    {
+     "w": "I",
+     "start": 66.353,
+     "end": 66.373
+    },
+    {
+     "w": "grab",
+     "start": 66.373,
+     "end": 66.68
+    },
+    {
+     "w": "Mom's",
+     "start": 66.68,
+     "end": 67.0
+    },
+    {
+     "w": "sleeve",
+     "start": 67.0,
+     "end": 67.271
+    }
+   ]
+  },
+  {
+   "line": 40,
+   "text": "She looks right *through* me.",
+   "start": 67.514,
+   "end": 68.44,
+   "words": [
+    {
+     "w": "She",
+     "start": 67.514,
+     "end": 67.56
+    },
+    {
+     "w": "looks",
+     "start": 67.56,
+     "end": 67.84
+    },
+    {
+     "w": "right",
+     "start": 67.84,
+     "end": 68.08
+    },
+    {
+     "w": "through",
+     "start": 68.08,
+     "end": 68.32
+    },
+    {
+     "w": "me",
+     "start": 68.32,
+     "end": 68.44
+    }
+   ]
+  },
+  {
+   "line": 41,
+   "text": "Mae looks up.",
+   "start": 68.785,
+   "end": 69.409,
+   "words": [
+    {
+     "w": "Mae",
+     "start": 68.785,
+     "end": 68.96
+    },
+    {
+     "w": "looks",
+     "start": 68.96,
+     "end": 69.28
+    },
+    {
+     "w": "up",
+     "start": 69.28,
+     "end": 69.409
+    }
+   ]
+  },
+  {
+   "line": 42,
+   "text": "Only at me.",
+   "start": 69.716,
+   "end": 70.312,
+   "words": [
+    {
+     "w": "Only",
+     "start": 69.716,
+     "end": 69.96
+    },
+    {
+     "w": "at",
+     "start": 69.96,
+     "end": 70.16
+    },
+    {
+     "w": "me",
+     "start": 70.16,
+     "end": 70.312
+    }
+   ]
+  },
+  {
+   "line": 43,
+   "text": "Years ago, a little kid stood on this stage.",
+   "start": 70.768,
+   "end": 72.8,
+   "words": [
+    {
+     "w": "Years",
+     "start": 70.768,
+     "end": 70.96
+    },
+    {
+     "w": "ago",
+     "start": 70.96,
+     "end": 71.273
+    },
+    {
+     "w": "a",
+     "start": 71.474,
+     "end": 71.494
+    },
+    {
+     "w": "little",
+     "start": 71.494,
+     "end": 71.68
+    },
+    {
+     "w": "kid",
+     "start": 71.68,
+     "end": 71.96
+    },
+    {
+     "w": "stood",
+     "start": 71.96,
+     "end": 72.16
+    },
+    {
+     "w": "on",
+     "start": 72.16,
+     "end": 72.28
+    },
+    {
+     "w": "this",
+     "start": 72.28,
+     "end": 72.48
+    },
+    {
+     "w": "stage",
+     "start": 72.48,
+     "end": 72.8
+    }
+   ]
+  },
+  {
+   "line": 44,
+   "text": "He wore a red beanie.",
+   "start": 73.087,
+   "end": 73.929,
+   "words": [
+    {
+     "w": "He",
+     "start": 73.087,
+     "end": 73.107
+    },
+    {
+     "w": "wore",
+     "start": 73.107,
+     "end": 73.28
+    },
+    {
+     "w": "a",
+     "start": 73.28,
+     "end": 73.36
+    },
+    {
+     "w": "red",
+     "start": 73.36,
+     "end": 73.64
+    },
+    {
+     "w": "beanie",
+     "start": 73.64,
+     "end": 73.929
+    }
+   ]
+  },
+  {
+   "line": 45,
+   "text": "He *blinked*.",
+   "start": 74.289,
+   "end": 74.792,
+   "words": [
+    {
+     "w": "He",
+     "start": 74.289,
+     "end": 74.32
+    },
+    {
+     "w": "blinked",
+     "start": 74.32,
+     "end": 74.792
+    }
+   ]
+  },
+  {
+   "line": 46,
+   "text": "The whole town forgot him.",
+   "start": 75.126,
+   "end": 76.297,
+   "words": [
+    {
+     "w": "The",
+     "start": 75.126,
+     "end": 75.2
+    },
+    {
+     "w": "whole",
+     "start": 75.2,
+     "end": 75.48
+    },
+    {
+     "w": "town",
+     "start": 75.48,
+     "end": 75.84
+    },
+    {
+     "w": "forgot",
+     "start": 75.84,
+     "end": 76.24
+    },
+    {
+     "w": "him",
+     "start": 76.24,
+     "end": 76.297
+    }
+   ]
+  },
+  {
+   "line": 47,
+   "text": "Except one girl, with her hands over her eyes.",
+   "start": 76.649,
+   "end": 78.886,
+   "words": [
+    {
+     "w": "Except",
+     "start": 76.649,
+     "end": 76.92
+    },
+    {
+     "w": "one",
+     "start": 76.92,
+     "end": 77.24
+    },
+    {
+     "w": "girl",
+     "start": 77.24,
+     "end": 77.491
+    },
+    {
+     "w": "with",
+     "start": 77.721,
+     "end": 77.741
+    },
+    {
+     "w": "her",
+     "start": 77.741,
+     "end": 77.88
+    },
+    {
+     "w": "hands",
+     "start": 77.88,
+     "end": 78.2
+    },
+    {
+     "w": "over",
+     "start": 78.2,
+     "end": 78.4
+    },
+    {
+     "w": "her",
+     "start": 78.4,
+     "end": 78.6
+    },
+    {
+     "w": "eyes",
+     "start": 78.6,
+     "end": 78.886
+    }
+   ]
+  },
+  {
+   "line": 48,
+   "text": "\"You won,\" she told him.",
+   "start": 79.253,
+   "end": 80.372,
+   "words": [
+    {
+     "w": "You",
+     "start": 79.253,
+     "end": 79.4
+    },
+    {
+     "w": "won",
+     "start": 79.4,
+     "end": 79.8
+    },
+    {
+     "w": "she",
+     "start": 79.8,
+     "end": 80.04
+    },
+    {
+     "w": "told",
+     "start": 80.04,
+     "end": 80.28
+    },
+    {
+     "w": "him",
+     "start": 80.28,
+     "end": 80.372
+    }
+   ]
+  },
+  {
+   "line": 49,
+   "text": "Training was the only time she could look at me.",
+   "start": 80.749,
+   "end": 82.414,
+   "words": [
+    {
+     "w": "Training",
+     "start": 80.749,
+     "end": 81.04
+    },
+    {
+     "w": "was",
+     "start": 81.04,
+     "end": 81.16
+    },
+    {
+     "w": "the",
+     "start": 81.16,
+     "end": 81.28
+    },
+    {
+     "w": "only",
+     "start": 81.28,
+     "end": 81.56
+    },
+    {
+     "w": "time",
+     "start": 81.56,
+     "end": 81.76
+    },
+    {
+     "w": "she",
+     "start": 81.76,
+     "end": 81.92
+    },
+    {
+     "w": "could",
+     "start": 81.92,
+     "end": 82.04
+    },
+    {
+     "w": "look",
+     "start": 82.04,
+     "end": 82.2
+    },
+    {
+     "w": "at",
+     "start": 82.2,
+     "end": 82.32
+    },
+    {
+     "w": "me",
+     "start": 82.32,
+     "end": 82.414
+    }
+   ]
+  },
+  {
+   "line": 50,
+   "text": "Now Mae closes her eyes on purpose.",
+   "start": 82.79,
+   "end": 84.484,
+   "words": [
+    {
+     "w": "Now",
+     "start": 82.79,
+     "end": 82.96
+    },
+    {
+     "w": "Mae",
+     "start": 82.96,
+     "end": 83.24
+    },
+    {
+     "w": "closes",
+     "start": 83.24,
+     "end": 83.6
+    },
+    {
+     "w": "her",
+     "start": 83.6,
+     "end": 83.76
+    },
+    {
+     "w": "eyes",
+     "start": 83.76,
+     "end": 83.96
+    },
+    {
+     "w": "on",
+     "start": 83.96,
+     "end": 84.12
+    },
+    {
+     "w": "purpose",
+     "start": 84.12,
+     "end": 84.484
+    }
+   ]
+  },
+  {
+   "line": 51,
+   "text": "\"Then you won't be alone,\" she says.",
+   "start": 84.846,
+   "end": 86.293,
+   "words": [
+    {
+     "w": "Then",
+     "start": 84.846,
+     "end": 84.866
+    },
+    {
+     "w": "you",
+     "start": 84.866,
+     "end": 84.96
+    },
+    {
+     "w": "won't",
+     "start": 84.96,
+     "end": 85.16
+    },
+    {
+     "w": "be",
+     "start": 85.16,
+     "end": 85.32
+    },
+    {
+     "w": "alone",
+     "start": 85.32,
+     "end": 85.8
+    },
+    {
+     "w": "she",
+     "start": 85.8,
+     "end": 86.0
+    },
+    {
+     "w": "says",
+     "start": 86.0,
+     "end": 86.293
+    }
+   ]
+  },
+  {
+   "line": 52,
+   "text": "But Medusa is looking at me.",
+   "start": 86.671,
+   "end": 87.822,
+   "words": [
+    {
+     "w": "But",
+     "start": 86.671,
+     "end": 86.691
+    },
+    {
+     "w": "Medusa",
+     "start": 86.691,
+     "end": 87.16
+    },
+    {
+     "w": "is",
+     "start": 87.16,
+     "end": 87.32
+    },
+    {
+     "w": "looking",
+     "start": 87.32,
+     "end": 87.6
+    },
+    {
+     "w": "at",
+     "start": 87.6,
+     "end": 87.76
+    },
+    {
+     "w": "me",
+     "start": 87.76,
+     "end": 87.822
+    }
+   ]
+  },
+  {
+   "line": 53,
+   "text": "She can *see* me.",
+   "start": 88.135,
+   "end": 88.769,
+   "words": [
+    {
+     "w": "She",
+     "start": 88.135,
+     "end": 88.2
+    },
+    {
+     "w": "can",
+     "start": 88.2,
+     "end": 88.4
+    },
+    {
+     "w": "see",
+     "start": 88.4,
+     "end": 88.68
+    },
+    {
+     "w": "me",
+     "start": 88.68,
+     "end": 88.769
+    }
+   ]
+  },
+  {
+   "line": 54,
+   "text": "Her statues aren't stone kids.",
+   "start": 89.141,
+   "end": 90.55,
+   "words": [
+    {
+     "w": "Her",
+     "start": 89.141,
+     "end": 89.161
+    },
+    {
+     "w": "statues",
+     "start": 89.161,
+     "end": 89.64
+    },
+    {
+     "w": "aren't",
+     "start": 89.64,
+     "end": 89.84
+    },
+    {
+     "w": "stone",
+     "start": 89.84,
+     "end": 90.2
+    },
+    {
+     "w": "kids",
+     "start": 90.2,
+     "end": 90.55
+    }
+   ]
+  },
+  {
+   "line": 55,
+   "text": "She *carved* every kid she beat.",
+   "start": 90.787,
+   "end": 92.251,
+   "words": [
+    {
+     "w": "She",
+     "start": 90.787,
+     "end": 90.88
+    },
+    {
+     "w": "carved",
+     "start": 90.88,
+     "end": 91.24
+    },
+    {
+     "w": "every",
+     "start": 91.24,
+     "end": 91.6
+    },
+    {
+     "w": "kid",
+     "start": 91.6,
+     "end": 91.8
+    },
+    {
+     "w": "she",
+     "start": 91.8,
+     "end": 92.0
+    },
+    {
+     "w": "beat",
+     "start": 92.0,
+     "end": 92.251
+    }
+   ]
+  },
+  {
+   "line": 56,
+   "text": "She's the only one who remembers us.",
+   "start": 92.586,
+   "end": 94.08,
+   "words": [
+    {
+     "w": "She's",
+     "start": 92.586,
+     "end": 92.68
+    },
+    {
+     "w": "the",
+     "start": 92.68,
+     "end": 92.84
+    },
+    {
+     "w": "only",
+     "start": 92.84,
+     "end": 93.12
+    },
+    {
+     "w": "one",
+     "start": 93.12,
+     "end": 93.28
+    },
+    {
+     "w": "who",
+     "start": 93.28,
+     "end": 93.4
+    },
+    {
+     "w": "remembers",
+     "start": 93.4,
+     "end": 93.96
+    },
+    {
+     "w": "us",
+     "start": 93.96,
+     "end": 94.08
+    }
+   ]
+  },
+  {
+   "line": 57,
+   "text": "Her little snake was never spying.",
+   "start": 94.416,
+   "end": 95.818,
+   "words": [
+    {
+     "w": "Her",
+     "start": 94.416,
+     "end": 94.44
+    },
+    {
+     "w": "little",
+     "start": 94.44,
+     "end": 94.64
+    },
+    {
+     "w": "snake",
+     "start": 94.64,
+     "end": 94.96
+    },
+    {
+     "w": "was",
+     "start": 94.96,
+     "end": 95.12
+    },
+    {
+     "w": "never",
+     "start": 95.12,
+     "end": 95.4
+    },
+    {
+     "w": "spying",
+     "start": 95.4,
+     "end": 95.818
+    }
+   ]
+  },
+  {
+   "line": 58,
+   "text": "It was keeping me *company*.",
+   "start": 96.082,
+   "end": 97.022,
+   "words": [
+    {
+     "w": "It",
+     "start": 96.082,
+     "end": 96.102
+    },
+    {
+     "w": "was",
+     "start": 96.102,
+     "end": 96.24
+    },
+    {
+     "w": "keeping",
+     "start": 96.24,
+     "end": 96.52
+    },
+    {
+     "w": "me",
+     "start": 96.52,
+     "end": 96.68
+    },
+    {
+     "w": "company",
+     "start": 96.68,
+     "end": 97.022
+    }
+   ]
+  },
+  {
+   "line": 59,
+   "text": "So I walk onto the stage.",
+   "start": 97.429,
+   "end": 98.588,
+   "words": [
+    {
+     "w": "So",
+     "start": 97.429,
+     "end": 97.449
+    },
+    {
+     "w": "I",
+     "start": 97.449,
+     "end": 97.6
+    },
+    {
+     "w": "walk",
+     "start": 97.6,
+     "end": 97.84
+    },
+    {
+     "w": "onto",
+     "start": 97.84,
+     "end": 98.08
+    },
+    {
+     "w": "the",
+     "start": 98.08,
+     "end": 98.2
+    },
+    {
+     "w": "stage",
+     "start": 98.2,
+     "end": 98.588
+    }
+   ]
+  },
+  {
+   "line": 60,
+   "text": "You can't forget nobody *twice*.",
+   "start": 98.907,
+   "end": 100.27,
+   "words": [
+    {
+     "w": "You",
+     "start": 98.907,
+     "end": 98.927
+    },
+    {
+     "w": "can't",
+     "start": 98.927,
+     "end": 99.12
+    },
+    {
+     "w": "forget",
+     "start": 99.12,
+     "end": 99.44
+    },
+    {
+     "w": "nobody",
+     "start": 99.44,
+     "end": 99.92
+    },
+    {
+     "w": "twice",
+     "start": 99.92,
+     "end": 100.27
+    }
+   ]
+  },
+  {
+   "line": 61,
+   "text": "I look at Medusa.",
+   "start": 100.598,
+   "end": 101.318,
+   "words": [
+    {
+     "w": "I",
+     "start": 100.598,
+     "end": 100.618
+    },
+    {
+     "w": "look",
+     "start": 100.618,
+     "end": 100.76
+    },
+    {
+     "w": "at",
+     "start": 100.76,
+     "end": 100.88
+    },
+    {
+     "w": "Medusa",
+     "start": 100.88,
+     "end": 101.318
+    }
+   ]
+  },
+  {
+   "line": 62,
+   "text": "Not scared.",
+   "start": 101.595,
+   "end": 102.195,
+   "words": [
+    {
+     "w": "Not",
+     "start": 101.595,
+     "end": 101.76
+    },
+    {
+     "w": "scared",
+     "start": 101.76,
+     "end": 102.195
+    }
+   ]
+  },
+  {
+   "line": 63,
+   "text": "Nobody has looked at her like that in centuries.",
+   "start": 102.5,
+   "end": 104.26,
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 102.5,
+     "end": 102.76
+    },
+    {
+     "w": "has",
+     "start": 102.76,
+     "end": 102.92
+    },
+    {
+     "w": "looked",
+     "start": 102.92,
+     "end": 103.04
+    },
+    {
+     "w": "at",
+     "start": 103.04,
+     "end": 103.16
+    },
+    {
+     "w": "her",
+     "start": 103.16,
+     "end": 103.28
+    },
+    {
+     "w": "like",
+     "start": 103.28,
+     "end": 103.44
+    },
+    {
+     "w": "that",
+     "start": 103.44,
+     "end": 103.6
+    },
+    {
+     "w": "in",
+     "start": 103.6,
+     "end": 103.76
+    },
+    {
+     "w": "centuries",
+     "start": 103.76,
+     "end": 104.26
+    }
+   ]
+  },
+  {
+   "line": 64,
+   "text": "And Medusa looks *away*.",
+   "start": 104.589,
+   "end": 105.569,
+   "words": [
+    {
+     "w": "And",
+     "start": 104.589,
+     "end": 104.609
+    },
+    {
+     "w": "Medusa",
+     "start": 104.609,
+     "end": 105.08
+    },
+    {
+     "w": "looks",
+     "start": 105.08,
+     "end": 105.32
+    },
+    {
+     "w": "away",
+     "start": 105.32,
+     "end": 105.569
+    }
+   ]
+  },
+  {
+   "line": 65,
+   "text": "That counts.",
+   "start": 105.961,
+   "end": 106.6,
+   "words": [
+    {
+     "w": "That",
+     "start": 105.961,
+     "end": 106.08
+    },
+    {
+     "w": "counts",
+     "start": 106.08,
+     "end": 106.6
+    }
+   ]
+  },
+  {
+   "line": 66,
+   "text": "One by one, the town remembers.",
+   "start": 106.6,
+   "end": 108.431,
+   "words": [
+    {
+     "w": "One",
+     "start": 106.6,
+     "end": 106.84
+    },
+    {
+     "w": "by",
+     "start": 106.84,
+     "end": 107.08
+    },
+    {
+     "w": "one",
+     "start": 107.08,
+     "end": 107.4
+    },
+    {
+     "w": "the",
+     "start": 107.4,
+     "end": 107.6
+    },
+    {
+     "w": "town",
+     "start": 107.6,
+     "end": 107.88
+    },
+    {
+     "w": "remembers",
+     "start": 107.88,
+     "end": 108.431
+    }
+   ]
+  },
+  {
+   "line": 67,
+   "text": "Mom turns around.",
+   "start": 108.817,
+   "end": 109.714,
+   "words": [
+    {
+     "w": "Mom",
+     "start": 108.817,
+     "end": 109.04
+    },
+    {
+     "w": "turns",
+     "start": 109.04,
+     "end": 109.36
+    },
+    {
+     "w": "around",
+     "start": 109.36,
+     "end": 109.714
+    }
+   ]
+  },
+  {
+   "line": 68,
+   "text": "She *sees* me.",
+   "start": 110.003,
+   "end": 110.44,
+   "words": [
+    {
+     "w": "She",
+     "start": 110.003,
+     "end": 110.12
+    },
+    {
+     "w": "sees",
+     "start": 110.12,
+     "end": 110.28
+    },
+    {
+     "w": "me",
+     "start": 110.28,
+     "end": 110.44
+    }
+   ]
+  },
+  {
+   "line": 69,
+   "text": "Zeus says nobody loses on Blink Day.",
+   "start": 110.44,
+   "end": 112.676,
+   "words": [
+    {
+     "w": "Zeus",
+     "start": 110.44,
+     "end": 110.546
+    },
+    {
+     "w": "says",
+     "start": 110.934,
+     "end": 111.36
+    },
+    {
+     "w": "nobody",
+     "start": 111.36,
+     "end": 111.76
+    },
+    {
+     "w": "loses",
+     "start": 111.76,
+     "end": 112.08
+    },
+    {
+     "w": "on",
+     "start": 112.08,
+     "end": 112.2
+    },
+    {
+     "w": "Blink",
+     "start": 112.2,
+     "end": 112.52
+    },
+    {
+     "w": "Day",
+     "start": 112.52,
+     "end": 112.676
+    }
+   ]
+  },
+  {
+   "line": 70,
+   "text": "For once, he's right.",
+   "start": 113.02,
+   "end": 114.142,
+   "words": [
+    {
+     "w": "For",
+     "start": 113.02,
+     "end": 113.12
+    },
+    {
+     "w": "once",
+     "start": 113.12,
+     "end": 113.49
+    },
+    {
+     "w": "he's",
+     "start": 113.734,
+     "end": 113.92
+    },
+    {
+     "w": "right",
+     "start": 113.92,
+     "end": 114.142
+    }
+   ]
+  },
+  {
+   "line": 71,
+   "text": "That night, Mae stares at me.",
+   "start": 114.589,
+   "end": 116.096,
+   "words": [
+    {
+     "w": "That",
+     "start": 114.589,
+     "end": 114.76
+    },
+    {
+     "w": "night",
+     "start": 114.76,
+     "end": 114.992
+    },
+    {
+     "w": "Mae",
+     "start": 115.27,
+     "end": 115.48
+    },
+    {
+     "w": "stares",
+     "start": 115.48,
+     "end": 115.88
+    },
+    {
+     "w": "at",
+     "start": 115.88,
+     "end": 116.0
+    },
+    {
+     "w": "me",
+     "start": 116.0,
+     "end": 116.096
+    }
+   ]
+  },
+  {
+   "line": 72,
+   "text": "For the first time, I blink first.",
+   "start": 116.48,
+   "end": 118.27,
+   "words": [
+    {
+     "w": "For",
+     "start": 116.48,
+     "end": 116.5
+    },
+    {
+     "w": "the",
+     "start": 116.5,
+     "end": 116.6
+    },
+    {
+     "w": "first",
+     "start": 116.6,
+     "end": 116.92
+    },
+    {
+     "w": "time",
+     "start": 116.92,
+     "end": 117.18
+    },
+    {
+     "w": "I",
+     "start": 117.476,
+     "end": 117.56
+    },
+    {
+     "w": "blink",
+     "start": 117.56,
+     "end": 118.0
+    },
+    {
+     "w": "first",
+     "start": 118.0,
+     "end": 118.27
+    }
+   ]
+  },
+  {
+   "line": 73,
+   "text": "\"You win again,\" I tell her.",
+   "start": 118.702,
+   "end": 120.094,
+   "words": [
+    {
+     "w": "You",
+     "start": 118.702,
+     "end": 118.8
+    },
+    {
+     "w": "win",
+     "start": 118.8,
+     "end": 119.04
+    },
+    {
+     "w": "again",
+     "start": 119.04,
+     "end": 119.393
+    },
+    {
+     "w": "I",
+     "start": 119.586,
+     "end": 119.68
+    },
+    {
+     "w": "tell",
+     "start": 119.68,
+     "end": 119.88
+    },
+    {
+     "w": "her",
+     "start": 119.88,
+     "end": 120.094
+    }
+   ]
+  }
+ ]
+}
