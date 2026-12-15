@@ -164,7 +164,7 @@ export async function installSets(c) {
   return {kids, cands, dress, undress};
 }
 // every map of every built kid must arrive before the first frame (CAST 3 texture race, engine/fixtures/lastfloor/cast.js); a map that never loads = hard FAIL
-async function mapsReady(actors, errors, timeoutMs = 30000) { const pending = () => { const l = []; for (const a of actors) a.root.traverse(o => { if (!o.isMesh) return; for (const m of [].concat(o.material)) { const t = m?.map; if (t && !(t.image && (t.image.width ?? 0) > 0)) l.push(t.userData?.src ?? t.uuid); } }); return [...new Set(l)]; };
+export async function mapsReady(actors, errors, timeoutMs = 30000) { const pending = () => { const l = []; for (const a of actors) a.root.traverse(o => { if (!o.isMesh) return; for (const m of [].concat(o.material)) { const t = m?.map; if (t && !(t.image && (t.image.width ?? 0) > 0)) l.push(t.userData?.src ?? t.uuid); } }); return [...new Set(l)]; };
   const t0 = performance.now(); let p = pending(); while (p.length && performance.now() - t0 < timeoutMs) { await new Promise(r => setTimeout(r, 50)); p = pending(); }
   if (p.length) errors.push('asset_loaded FAIL: texture never loaded: ' + p.join(', '));
   for (const a of actors) a.root.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (m?.map) m.map.needsUpdate = true; }); }

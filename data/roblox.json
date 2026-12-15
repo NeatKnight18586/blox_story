@@ -1623,5 +1623,78 @@
   "max": 16,
   "minutes": 11,
   "maxBytes": 20000000
+ },
+ "setsMist2": {
+  "_doc": "W-SETS 2 (THE LAST FLOOR, PROMPT-SETS2; owner rules 2026-12-16): toolbox search words for free Creator Store building MODELS per tier, ONE style family per tier (roblox-fetch --towns-discover --section <key>; `ids` = models discovered by id first); digested UNTOUCHED, shortlisted by numbers (scripts/v2/lf-sets2-pick.py) and shown on review/last-floor/sets-sheet-2.png; NOTHING is pinned (LESSONS 19). MIST: the owner's Mist #1 family (84549432 Wooden Shack, Hypermatter) + the matching shack 17811728329 (Small Shack, TheMagicalGreg: a small brown plank cabin, W-SETS sheet #3)",
+  "ids": [
+   84549432,
+   17811728329
+  ],
+  "keywords": [],
+  "size": [
+   8,
+   90
+  ],
+  "perKeyword": 6,
+  "max": 4,
+  "minutes": 6,
+  "maxBytes": 20000000
+ },
+ "setsRain2": {
+  "_doc": "W-SETS 2 (THE LAST FLOOR, PROMPT-SETS2; owner rules 2026-12-16): toolbox search words for free Creator Store building MODELS per tier, ONE style family per tier (roblox-fetch --towns-discover --section <key>; `ids` = models discovered by id first); digested UNTOUCHED, shortlisted by numbers (scripts/v2/lf-sets2-pick.py) and shown on review/last-floor/sets-sheet-2.png; NOTHING is pinned (LESSONS 19). RAIN: brick / slate houses with balconies (wet look in-repo: puddles + drips)",
+  "keywords": [
+   "brick house",
+   "balcony",
+   "townhouse",
+   "brick townhouse",
+   "house with balcony",
+   "slate roof house"
+  ],
+  "size": [
+   12,
+   72
+  ],
+  "perKeyword": 6,
+  "max": 18,
+  "minutes": 12,
+  "maxBytes": 20000000
+ },
+ "setsWhite2": {
+  "_doc": "W-SETS 2 (THE LAST FLOOR, PROMPT-SETS2; owner rules 2026-12-16): toolbox search words for free Creator Store building MODELS per tier, ONE style family per tier (roblox-fetch --towns-discover --section <key>; `ids` = models discovered by id first); digested UNTOUCHED, shortlisted by numbers (scripts/v2/lf-sets2-pick.py) and shown on review/last-floor/sets-sheet-2.png; NOTHING is pinned (LESSONS 19). WHITE: clean white cottages with porches",
+  "keywords": [
+   "white cottage",
+   "cottage porch",
+   "white house porch",
+   "porch house",
+   "cottage",
+   "farmhouse porch"
+  ],
+  "size": [
+   12,
+   72
+  ],
+  "perKeyword": 6,
+  "max": 18,
+  "minutes": 12,
+  "maxBytes": 20000000
+ },
+ "setsGold2": {
+  "_doc": "W-SETS 2 (THE LAST FLOOR, PROMPT-SETS2; owner rules 2026-12-16): toolbox search words for free Creator Store building MODELS per tier, ONE style family per tier (roblox-fetch --towns-discover --section <key>; `ids` = models discovered by id first); digested UNTOUCHED, shortlisted by numbers (scripts/v2/lf-sets2-pick.py) and shown on review/last-floor/sets-sheet-2.png; NOTHING is pinned (LESSONS 19). GOLD: a golden palace (Crest's palace; roof tub pool + floaties + towel + the edge rope line in-repo)",
+  "keywords": [
+   "palace",
+   "golden palace",
+   "castle",
+   "golden",
+   "mansion",
+   "royal palace"
+  ],
+  "size": [
+   24,
+   150
+  ],
+  "perKeyword": 6,
+  "max": 18,
+  "minutes": 14,
+  "maxBytes": 30000000
  }
 }

@@ -96,8 +96,33 @@ vec3 aerialMix3gS(vec3 col, vec3 p, vec3 c, vec4 A, vec4 B, vec4 C, vec2 G, vec3
   float tr = exp(-aerialOD3(p, c, Aq, B) * aerialBub(p, c, C) - aerialLowOD(p, c, A, C, G)); vec3 hz = mix(lo, hi, smoothstep(H.x, H.y, p.y)), e = vec3(1.0 / 2.2);
   return pow(mix(pow(max(hz, 0.0), e), pow(max(col, 0.0), e), tr), vec3(2.2)); }`;
 
+// W-SETS 2 LIGHT TELLS THE RANK (owner-approved rule 2, 2026-12-16; opt-in: installAerial(…, {local: tierHaze(lo)})): the AIR round each tier, a shared preset
+// per tier (never per shot): a horizontal SLAB of local haze y ∈ [y0, y1] (world, the tier's height at lean 0), extinction rho per stud, in-scattered radiance
+// = the HDRI's own horizon band `lo` × k (k < 1: the light that reaches the shaded air under a deck) × a tint. MIST dim, cool, foggy; RAIN grey, damp; WHITE a
+// clean thin veil; GOLD none (above everything, full sun). Every ray adds the slab length it crosses (exact: the segment c → p clipped to the slab), so a
+// lens on Gold looking down sees the lower tiers through their own air. One model per page: the slabs are baked into the fog chunk (the hook pages never pass
+// `local`: their shader text and pixels are unchanged).
+export const TIERHAZE = {
+  mist:  {y: [175, 340], rho: 2.6e-3, k: .42, tint: [.9, .97, 1.08]},
+  rain:  {y: [400, 555], rho: 1.3e-3, k: .55, tint: [.95, .98, 1.03]},
+  white: {y: [625, 770], rho: 3.0e-4, k: 1.0, tint: [1, 1, 1]},
+  gold:  {y: [845, 990], rho: 0, k: 1.0, tint: [1, 1, 1]},
+};
+export const tierHaze = (lo, H = TIERHAZE) => Object.entries(H).filter(([, h]) => h.rho > 0).map(([name, h]) => ({name, y: [...h.y], rho: h.rho, col: [lo.r * h.k * h.tint[0], lo.g * h.k * h.tint[1], lo.b * h.k * h.tint[2]]}));
+// pure twin: the slab length of the segment c → p inside [y0, y1]
+export function slabLen(c, p, y) { const L = Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]), dy = p[1] - c[1];
+  if (Math.abs(dy) < 1e-6) return c[1] >= y[0] && c[1] <= y[1] ? L : 0; const t0 = Math.min(1, Math.max(0, (y[0] - c[1]) / dy)), t1 = Math.min(1, Math.max(0, (y[1] - c[1]) / dy)); return Math.abs(t1 - t0) * L; }
+// pure twin of the shader: col (linear) seen through the slabs → the composited colour (transmittance e^(−Σ od), in-scatter = the od-weighted slab colours)
+export function localHazeMix(col, c, p, slabs) { let od = 0, s = [0, 0, 0]; for (const h of slabs) { const o = h.rho * slabLen(c, p, h.y); od += o; for (let i = 0; i < 3; i++) s[i] += o * h.col[i]; }
+  if (od <= 0) return [...col]; const T = Math.exp(-od); return col.map((v, i) => v * T + s[i] / od * (1 - T)); }
+const localGLSL = slabs => `
+float slabLen(vec3 c, vec3 p, vec2 y) { float L = length(p - c), dy = p.y - c.y; if (abs(dy) < 1e-6) return (c.y >= y.x && c.y <= y.y) ? L : 0.0;
+  float t0 = clamp((y.x - c.y) / dy, 0.0, 1.0), t1 = clamp((y.y - c.y) / dy, 0.0, 1.0); return abs(t1 - t0) * L; }
+vec3 localHaze(vec3 col, vec3 p, vec3 c) { float od = 0.0, o; vec3 s = vec3(0.0);
+${slabs.map(h => `  o = ${Number(h.rho).toExponential(6)} * slabLen(c, p, vec2(${Number(h.y[0]).toExponential(6)}, ${Number(h.y[1]).toExponential(6)})); od += o; s += o * vec3(${h.col.map(v => Number(v).toExponential(6)).join(', ')});`).join('\n')}
+  if (od <= 0.0) return col; float tr = exp(-od); return col * tr + s / od * (1.0 - tr); }`;
 const f = v => Number(v).toExponential(6), v3 = c => `vec3(${f(c.r)}, ${f(c.g)}, ${f(c.b)})`;
-export function installAerial(T, scene, {preset = 'lastfloor', lo, hi} = {}) {
+export function installAerial(T, scene, {preset = 'lastfloor', lo, hi, local = null} = {}) {
   const P = AERIAL[preset]; if (!P) throw Error('aerial: unknown preset ' + preset);
   const LO = new T.Color().copy(lo), HI = new T.Color().copy(hi), C = T.ShaderChunk;
   // three's fog chunks, re-written: the world position of the fragment (from the view-space position: works for every vertex path) and the aerial mix.
@@ -111,8 +136,11 @@ export function installAerial(T, scene, {preset = 'lastfloor', lo, hi} = {}) {
     : CB ? `#ifdef USE_FOG\n #ifdef FOG_EXP2\n gl_FragColor.rgb = aerialMix3c(gl_FragColor.rgb, vAerialW, cameraPosition, vec4(${f(P.rho0)}, ${f(P.rho1)}, ${f(P.ymax)}, fogDensity), vec4(${B.map(f).join(', ')}), vec4(${CB.map(f).join(', ')}), fogColor, ${v3(HI)}, vec2(${f(P.h[0])}, ${f(P.h[1])}));\n #endif\n#endif`
     : hw3 ? `#ifdef USE_FOG\n #ifdef FOG_EXP2\n gl_FragColor.rgb = aerialMix3(gl_FragColor.rgb, vAerialW, cameraPosition, vec4(${f(P.rho0)}, ${f(P.rho1)}, ${f(P.ymax)}, fogDensity), vec4(${B.map(f).join(', ')}), fogColor, ${v3(HI)}, vec2(${f(P.h[0])}, ${f(P.h[1])}));\n #endif\n#endif`
     : `#ifdef USE_FOG\n #ifdef FOG_EXP2\n gl_FragColor.rgb = aerialMix(gl_FragColor.rgb, vAerialW, cameraPosition, vec4(${f(P.rho0)}, ${f(P.rho1)}, ${f(P.ymax)}, fogDensity), fogColor, ${v3(HI)}, vec2(${f(P.h[0])}, ${f(P.h[1])}));\n #endif\n#endif`;
+  if (local?.length) { const end = '\n #endif\n#endif'; if (!C.fog_fragment.endsWith(end)) throw Error('aerial: local haze: unexpected fog chunk');   // W-SETS 2 (opt-in): the tier slabs after the aerial mix
+    C.fog_fragment = C.fog_fragment.slice(0, -end.length) + '\n gl_FragColor.rgb = localHaze(gl_FragColor.rgb, vAerialW, cameraPosition);' + end;
+    C.fog_pars_fragment = C.fog_pars_fragment.replace(/\n#endif$/, localGLSL(local) + '\n#endif'); }
   scene.fog = new T.FogExp2(LO.clone(), 1);
-  const api = {P, lo: LO, hi: HI, k: 1, set(k) { api.k = k; scene.fog.density = k; return api; },
+  const api = {P, lo: LO, hi: HI, k: 1, local: local ?? null, set(k) { api.k = k; scene.fog.density = k; return api; },
     uniforms: () => ({A: new T.Vector4(P.rho0, P.rho1, P.ymax, api.k), B: new T.Vector4(...B), ...(CB ? {C: new T.Vector4(...CB)} : {}), ...(G ? {G: new T.Vector2(...G)} : {}), lo: new T.Vector3(LO.r, LO.g, LO.b), hi: new T.Vector3(HI.r, HI.g, HI.b), H: new T.Vector2(P.h[0], P.h[1])})};
   return api;
 }

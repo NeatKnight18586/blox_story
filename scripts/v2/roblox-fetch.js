@@ -249,6 +249,7 @@ async function townDetails(id) { const r = await getJson(`https://economy.roblox
 async function discoverTowns(M, key = 'townDiscover') {
   const D = M[key] ?? {}, kws = D.keywords ?? ['village', 'medieval village', 'town', 'small town', 'farm village', 'village houses', 'market town', 'cottages'], per = D.perKeyword ?? 8, cap = D.max ?? 32;
   const ids = [], tries = [], t0 = Date.now();
+  for (const id of D.ids ?? []) ids.push({id: +id, keyword: 'owner family (by id)'});   // W-SETS 2 (opt-in section field `ids`): the owner's picked family first, by id, digested like every candidate (nothing pinned)
   for (const kw of kws) { const r = await getJson(`https://apis.roblox.com/toolbox-service/v1/marketplace/10?keyword=${encodeURIComponent(kw)}&limit=${per}`); tries.push({kw, http: r.http, n: r.j?.data?.length ?? 0});
     for (const d of (r.j?.data ?? []).slice(0, per)) if (!ids.find(x => x.id === d.id)) ids.push({id: d.id, keyword: kw}); await sleep(400); }
   const out = [];

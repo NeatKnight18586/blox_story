@@ -23,7 +23,7 @@ import {project} from '../../cine.js';
 import {loadItem, robloxProp} from '../../roblox.js';
 import {createStalk, stalkJoints, stalkStill, STALK} from '../../../parts/beanstalk.js';
 import {CLOUDVOL, CLOUDDECK, cloudClearance, cloudEnvelope, setDeckAxis, setDeckAerial, deckSlab, deckShadowProxy, deckOpacityMap, setDeckGap, setDeckFill} from '../../../parts/cloudvol.js';
-import {installAerial, AERIAL, aerialT, aerialKept} from '../../aerial.js';
+import {installAerial, AERIAL, aerialT, aerialKept, tierHaze} from '../../aerial.js';
 import {createHorizon, HORIZON} from '../../../parts/horizon.js';
 import {GROUND_LOOKS, meadowReal, horizonGreen, applyGroundLook} from '../../../parts/groundgreen.js';
 import {lookUpFrame} from '../../shotkit.js';
@@ -40,6 +40,7 @@ const scene = new T.Scene(), camera = new T.PerspectiveCamera(50, 9 / 16, .3, 20
 const HW2 = Q.get('set') === 'hw2';   // HOOK-WORLD-2 (owner 2026-12-10, the five scale rules): tiles H1–H6, aerial haze, cloud decks, far horizon, wet mud, look-up ladder wide
 const HP = Q.get('set') === 'hp';
 const SETS = Q.get('set') === 'sets';   // W-SETS (stories/last-floor/PROMPT-SETS.md): the HW3 world + the tier decks / sets tiles (engine/fixtures/lastfloor/sets.js, block near the end)   // HOOK PREVIS (rows 1–3, stories/last-floor/hook-shots.json): the HW3 world + tiles from the shot plan (block near the end)
+const SETS2 = SETS && Q.has('w2');   // W-SETS 2 (stories/last-floor/PROMPT-SETS2.md, opt-in &w2=1): islands, light by rank (the tier haze slabs), buildings on the stalk (sets2.js)
 const HW3 = Q.get('set') === 'hw3' || HP || SETS, HWX = HW2 || HW3;   // HOOK-WORLD-3 (owner 2026-12-10 after HW2): the HW2 world + the clearer sky + the near-clear haze preset; tiles R1a–R1c, R1n, R3a, R3b
 const EXPO = 1.0, CLOUDS = Q.get('clouds') ?? (HWX ? 'decks' : 'volume');
 // DEV stand-ins (local smoke test only): a canvas noise texture
@@ -83,7 +84,7 @@ if (!skyTex && DEV) { const W2 = 256, H2 = 128, a = new Float32Array(W2 * H2 * 4
   skyTex = dt; envTex = new T.PMREMGenerator(renderer).fromEquirectangular(dt).texture; SUN.az0 = .6; SUN.el = 48; SKYAMB.top.set(.55, .68, .9); HZ.lo = band(a, W2, H2, 4, v => v, .5, 4); HZ.hi = band(a, W2, H2, 4, v => v, 14, 28); }
 scene.environment = envTex; scene.background = skyTex;
 const AERPRESET = (HP || SETS) && Q.get('haze') ? Q.get('haze') : HW3 ? 'lastfloor3' : 'lastfloor';   // HP: &haze=lastfloor3c on the row-3 page (rows 1–2 keep lastfloor3 = R1a)
-const aerial = HWX && HZ.lo ? installAerial(T, scene, {preset: AERPRESET, lo: AERIAL[AERPRESET]?.band === 'hi' ? HZ.hi : HZ.lo, hi: HZ.hi}) : null;   // band 'hi' = the colour lab's test (c) preset only   // ONE haze model for every H / R tile (engine/aerial.js)
+const aerial = HWX && HZ.lo ? installAerial(T, scene, {preset: AERPRESET, lo: AERIAL[AERPRESET]?.band === 'hi' ? HZ.hi : HZ.lo, hi: HZ.hi, ...(SETS2 ? {local: tierHaze(HZ.lo)} : {})}) : null;   // band 'hi' = the colour lab's test (c) preset only   // ONE haze model for every H / R tile (engine/aerial.js)
 if (HWX && !aerial) errors.push('aerial haze: no HDRI to measure the haze colours from');
 if (aerial) info.aerial = {preset: AERPRESET, ...aerial.P, lo: aerial.lo.toArray().map(v => +v.toFixed(3)), hi: aerial.hi.toArray().map(v => +v.toFixed(3))};
 function hdriDir(phi, elDeg) { const e = elDeg * D; return new T.Vector3(Math.cos(e) * Math.cos(phi), Math.sin(e), Math.cos(e) * Math.sin(phi)).normalize(); }
@@ -768,6 +769,7 @@ function render(id, w, h, u = HPV[id]?.syncU) {
   if (r.town) gate.town = townGate(r.town);
   if (r.kitOk != null) gate.kit = {pass: !!r.kitOk};
   if (r.placement) gate.placement = r.placement;
+  if (r.gates) Object.assign(gate, r.gates());   // W-SETS 2: the tile's own mask gates (stems share, deck edge), measured from this camera
   if (r.under) gate.under = r.under;
   if (r.heroGate) gate.hero = heroGate(r.heroGate);
   if (r.worm) gate.lens = {camY: +camera.position.y.toFixed(2), min: 2, pass: camera.position.y >= 2};   // the ground is flat y = 0 here (the mud is not a clearance occluder)
@@ -837,8 +839,8 @@ function renderStrip(id, w, h, u) { const t = TILES[id], miss = t.need.filter(k 
   gate.white = whiteout(); const png = renderer.domElement.toDataURL('image/png'); r.after?.(); gate.pass = Object.values(gate).every(g => g.pass !== false);
   return {id, u, png, gate, cam: camera.position.toArray().map(v => +v.toFixed(1)), fov: +camera.fov.toFixed(1), move: r.extra?.move ?? null}; }
 // W-SETS (?set=sets&sets=mist:id,id,id;rain:…;white:…;gold:…): the tier decks + sets tiles (engine/fixtures/lastfloor/sets.js), the same world / light / gates
-if (SETS) { for (const k of Object.keys(TILES)) delete TILES[k]; const {installSets} = await import('./sets.js');
-  try { await installSets({T, scene, camera, stalk, hero, TILES, have, info, errors, Q, base, FPK, DEV, STALK, aerial, arr, boxOf, rayObjs, kitTest, solveShot, look, fitShadow, setSun, sunAz, showTownSide,
+if (SETS) { for (const k of Object.keys(TILES)) delete TILES[k]; const {installSets} = await import(SETS2 ? './sets2.js' : './sets.js');
+  try { await installSets({T, scene, camera, stalk, hero, TILES, have, info, errors, Q, base, FPK, DEV, STALK, aerial, arr, boxOf, rayObjs, kitTest, solveShot, look, fitShadow, setSun, sunAz, showTownSide, sun, SUN, visibility, maskOf: (subj, occ) => { maskCount(subj, occ); return {px: lastMask, w: MW, h: MH}; },
     setPose: seq => { pose = stalk.set(stalkJoints(stalk.spec, seq, 0, {anchor: [0, 0], yaw: 90})); scene.updateMatrixWorld(true); return pose; }}); }
   catch (e) { errors.push('sets: ' + e.message + ' ' + (e.stack ?? '').split('\n')[1]); } }
 info.have = have; info.sun = {el: SUN.el, I: SUN.I, exposure: EXPO}; info.skyAmb = {top: SKYAMB.top.toArray().map(v => +v.toFixed(3))};

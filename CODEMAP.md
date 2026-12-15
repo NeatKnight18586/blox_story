@@ -117,6 +117,7 @@ engine/fixtures/lastfloor/rig3.js — RIG-3 look-dev glue (THE LAST FLOOR). Kits
 engine/fixtures/lastfloor/rig3b.js — RIG-3b fix-pass look-dev glue (THE LAST FLOOR): the rig3 scene, the giant on GIANT_V3B (vest without the pocket fins,
 engine/fixtures/lastfloor/rig3c.js — RIG-3c hair-pass look-dev glue (THE LAST FLOOR, the pass before the giant LOCK): the rig3b scene + the giant on
 engine/fixtures/lastfloor/sets.js — W-SETS look-dev tiles (THE LAST FLOOR; stories/last-floor/PROMPT-SETS.md), installed by hookworld.js `?set=sets` into the
+engine/fixtures/lastfloor/sets2.js — W-SETS 2 look-dev tiles (THE LAST FLOOR; stories/last-floor/PROMPT-SETS2.md), installed by hookworld.js `?set=sets&w2=1`
 engine/fixtures/lastfloor/towns.js — HOOK-WORLD Roots town candidates, preview only (the discovery run): each digested Creator Store model is drawn UNTOUCHED by
 engine/fixtures/look3/acting3-cues.json — nominal words (no voice)
 engine/fixtures/look3/acting3.json — L3 acting proof (scripts/v2/acting3-sheet.js): look v3 night campfire, 4 campers on movement-library clips + an arms-up close-up
@@ -528,6 +529,7 @@ scripts/v2/lf-cast.js — THE LAST FLOOR CAST look-dev frames (farm). Reads cast
 scripts/v2/lf-cast5.js — THE LAST FLOOR CAST 5 candidate renders (farm word lfcast5; owner 2026-12-15, LESSONS 19: see before you pin).
 scripts/v2/lf-hook-previs.js — HOOK PREVIS (THE LAST FLOOR, PICTURE_LOCK rows 1–3; the plan stories/last-floor/hook-shots.json), modelled on the sea-rope
 scripts/v2/lf-sets.js — W-SETS look-dev frames (THE LAST FLOOR; stories/last-floor/PROMPT-SETS.md), rendered THROUGH the hook-world page
+scripts/v2/lf-sets2.js — W-SETS 2 look-dev frames (THE LAST FLOOR; stories/last-floor/PROMPT-SETS2.md), rendered THROUGH the hook-world page
 scripts/v2/lib6.js — the set library as brief2spec sees it (P4): which locations, anchors and props already exist.
 scripts/v2/look-ab4.js — format v4 Phase 2 sheet: review/v4/look-ab-390.png. The v4look fixture, today vs v4, comedy and
 scripts/v2/look-gate.js — Look Signature gate (city): cityDay2 × outline off / classic / classicPlus on the four key-art cameras,
