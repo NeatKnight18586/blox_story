@@ -29,5 +29,5 @@ Previs before animatic, sequence by sequence, owner approves each: HOOK (F1–F4
 ## Where we are (2026-12-15)
 - Golden shots SAVED (owner-approved, dressed): DS-Ad, DS-A2d, DS-B, DS-C, DS-E2. Run 49435341194 (worldFix): D FAIL luma 0.38, D2 FAIL luma 0.29; edge stacks cover the pair, no lantern/kraken in view (see Later).
 - ANIM-1 (this session): animation kit built. engine/animlib.js + data/animlib.json (Roblox R6 Animate/emote clips via farm cache + 6 authored acting poses), player = 0.2 s crossfade, pure in t; scripts/v2/anim-fetch.js; farm keyword `anim` -> review/sea-rope/anim-sheet.png + anim.mp4.
-- Round 1 farm: 360/360 video + 19/19 sheet frames rendered, joint gap 0; FAILED seams (exposure differed per shard, video luma 0.33). Round 2 pins exposure to a 1/6-stop grid.
+- Farm round 5 PASS: 360/360 video + 19/19 sheet frames, joint gap 0, shard seams exact (cause of earlier fails: camera solved from the previous frame's pose), video luma 0.40-0.43. Official Roblox ids (11 Animate/emote KeyframeSequences) fetched + parsed; same length/keys/loop as the TSE clips we play (review/sea-rope/anim-fetch.json).
 - Next: owner looks at anim-sheet.png / anim.mp4; then SHOT KIT + HOOK previs F1-F4 with these clips.
