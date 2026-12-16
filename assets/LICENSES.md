@@ -21,6 +21,7 @@ They are downloaded by the farm job `.github/workflows/assets.yml` into a cache 
 | city_grass | Leafy Grass (`leafy_grass`) | texture | 4229130 | https://polyhaven.com/a/leafy_grass |
 | city_forest | Forest Ground 01 (`forrest_ground_01`) | texture | 3180131 | https://polyhaven.com/a/forrest_ground_01 |
 | city_cliff | Rock Face (`rock_face`) | texture | 2598477 | https://polyhaven.com/a/rock_face |
+| giant_granite | Rock Face 03 (`rock_face_03`) | texture | 3402031 | https://polyhaven.com/a/rock_face_03 |
 | ship_wood | Weathered Planks (`weathered_planks`) | texture | 2094112 | https://polyhaven.com/a/weathered_planks |
 | ship_canvas | Fabric Pattern 07 (`fabric_pattern_07`) | texture | 1733122 | https://polyhaven.com/a/fabric_pattern_07 |
 | lastfloor_meadow_real | Leafy Grass (`leafy_grass`) | texture | 4229130 | https://polyhaven.com/a/leafy_grass |
@@ -28,7 +29,6 @@ They are downloaded by the farm job `.github/workflows/assets.yml` into a cache 
 | lastfloor_meadow | Aerial Grass Rock (`aerial_grass_rock`) | texture | 2440353 | https://polyhaven.com/a/aerial_grass_rock |
 | giant_leather | Leather Red 02 (`leather_red_02`) | texture | 2742339 | https://polyhaven.com/a/leather_red_02 |
 | stalk_bark | Bark Willow 02 (`bark_willow_02`) | texture | 3835179 | https://polyhaven.com/a/bark_willow_02 |
-| giant_granite | Rock Face 03 (`rock_face_03`) | texture | 3402031 | https://polyhaven.com/a/rock_face_03 |
 | ship_iron | Rusty Metal 02 (`rusty_metal_02`) | texture | 1561441 | https://polyhaven.com/a/rusty_metal_02 |
 | ocean_golden | Belfast Sunset (Pure Sky) (`belfast_sunset_puresky`) | hdri | 1190247 | https://polyhaven.com/a/belfast_sunset_puresky |
 | sky_belfast | Belfast Sunset (Pure Sky) (`belfast_sunset_puresky`) | hdri | 1190247 | https://polyhaven.com/a/belfast_sunset_puresky |
