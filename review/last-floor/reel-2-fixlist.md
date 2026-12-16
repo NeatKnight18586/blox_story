@@ -1,4 +1,4 @@
-# REEL 2 — FIX LIST (THE LAST FLOOR) — farm run 49699442609
+# REEL 2 — FIX LIST (THE LAST FLOOR)
 
 The fix round (LESSONS 0): Mark's REEL 1 notes applied + the camera standard (docs/CAMERA.md). What is still missing is listed here, not built.
 Cues are SYNTHETIC (stories/last-floor/cues.json).
@@ -7,9 +7,9 @@ Cues are SYNTHETIC (stories/last-floor/cues.json).
 
 - **1** done: no repeated setups outside rows 1-3 and the bookends: 45 setups, every recipe (setup + height + size + angle) used by one beat only; punch-ins within a beat are the same setup by design
 - **2** done: real cast on screen: Crest, Mom, Dad, the Gold kid and the new 13-year-old are built from cast/lastfloor.json (engine/cast5.js, strict: a missing asset fails the page) and swapped in at the setup's spot; no stand-in actors
-- **3** partial: the Roots town is behind the subject (`town` reframes) on rows 4, 11, 12, 13, 14, 16, 17 (first cut), 21, 22, 27, 28, 30, 49; photo wall = five photo frames on a board (no text) on row 17. NOT built: the market, the hay pile, the turnip cart, the stepladder (no such props in the repo; three crates stand in on row 28). Row 15 is a bark insert (no town by design); rows 17b-d stay on the Gold tilt set
-- **4** done (stand-in poses): the giant is in his world above the top cloud, hugging the stalk (rig3c &world=1, the locked V3D giant): rows 20, 37, 38, 39, 47, 48; never on the flat floor, never from behind (head cameras 35-85 deg off his front). Row 20 uses the approved open-hand pose (the hug released on that side); rows 47-48 are the hug / head turn, no wave
-- **5** partial: the lens is pulled in front of any wall between it and the subject (ray to the aim point, 0.8 stud margin) and the swapped-out actor is hidden; the hard gates (camera inside geometry, black/empty frame) run per cut. Checked on the reel-2 sheets, not proven for every frame
+- **3** partial: the Roots town is behind the subject (`town` reframes) on rows 4, 11, 12, 13, 14, 16, 17 (first cut), 21, 22, 27, 28, 30, 49; photo wall = five photo frames on a board (no text) on row 17. NOT built: the market, the hay pile, the turnip cart, the stepladder (no such props in the repo; three crates stand in on row 28). Row 15 is a bark insert (no town by design); rows 17b-d stay on the Gold tilt set; row 24 is now Crest at Gold (no bark notches)
+- **4** done (stand-in poses): the giant is in his world, waist-deep in the top cloud with the stalk top in his arms (rig3c &world=1, the locked V3D giant; chest just below the stalk top): rows 20, 37, 38, 39, 47, 48; never on the flat floor, never from behind (head cameras 35-85 deg off his front). Row 20 uses the approved open-hand pose (the hug released on that side); rows 47-48 are the hug / head turn, no wave
+- **5** partial: the lens is pulled in front of any wall between it and the subject (never nearer than 2.4 studs to the aim point) and must keep .6 stud of air round it, else the next angle is tried (± 35 / 70 / 180°); a subject facing away is turned to the lens; the swapped-out actor stays hidden for the whole cut; the fg element is self-lit (no black leaf silhouettes); a cut under luma .41 gets one exposure lift. The hard gates (camera inside geometry, black/empty frame) run per cut; checked on the sheets, not proven for every frame
 - **6** done: tiers retoned as CLOUD (parts/tierdeck.js CLOUDTONE: darker cool belly, off-white top, never pure white; Gold warm cream with a soft glow) + light rises with rank (TIERLIGHT through the shared post: Mist dim and desaturated, Rain cool, White neutral, Gold warm sun); gold banners (parts/props.js banner) behind the Gold kids. The castle model is untouched
 - **7** done: acting: every cut with a person plays an engine/poses.js verb sampled over the cut (cheer, point, wave, kneel, sit, shrug, armsCrossed, pointUp, thinker, lift, climb, flail, raise, holdHands); partners idle or hold hands
 - **8** stand-in: row 31 pool tub tipping: the Gold tilt set (the tub rides the deck, no tumble); row 44 crowds climbing down: the hero + two kids on the Roots (no crowdAt climbers on the stalk); row 21 the giant's hand setting a kid in the hay: the Gold kid sitting at the Roots with the hero (no hand, no hay)
@@ -33,7 +33,7 @@ Cues are SYNTHETIC (stories/last-floor/cues.json).
 - **S18** (row 20, G20; cuts S18a S18b S18c S18d): the giant in his world above the clouds, the open-hand pose (the hug released on that side): no hand reaching out of the cloud beside a kid, no kid above Gold
 - **S19** (row 21+22, R1a/knee/ms/town/az20; cuts S19a S19b S19c S19d S19e S19f): the kid set down at the base: no hay pile, no fingers lifting away, no town gathered round (merged 21+22)
 - **S20** (row 23, GOLD_G/chest/mcu/az-30; cuts S20): Crest on the Gold deck (no balcony)
-- **S21** (row 24, R2c/eye/cu/az90; cuts S21a S21b): no climbing notches in the bark (bark close shot of the first-leaf set)
+- **S21** (row 24, GOLD_G/eye/cu/az-60; cuts S21a S21b): Crest close on the Gold deck (no climbing notches in the bark, no notch far above every other)
 - **S22** (row 25, TILT_0; cuts S22a S22b): grey castle (not a golden palace), the roof tub too small to read, no servant kid in the foreground
 - **S24** (row 27, FREF/knee/ms/town/az-60; cuts S24a S24b S24c): no two whispering kids beside him, no soft shadow from above
 - **S25** (row 28, R1a/knee/mcu/town/az-30; cuts S25a S25b): Dad CU on the meadow: no turnip cart, no turnip in his hand

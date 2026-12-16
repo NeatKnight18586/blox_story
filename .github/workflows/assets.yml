@@ -1420,10 +1420,10 @@ jobs:
       - uses: actions/cache/restore@v4
         with: {path: renders/cache/assets, key: 'cc0-${{ hashFiles(''assets/realism.json'') }}'}
       - uses: actions/cache/restore@v4
-        with: {path: assets/roblox, key: 'roblox-lfreel2-${{ github.run_id }}-${{ github.run_attempt }}', fail-on-cache-miss: true}
+        with: {path: assets/roblox, key: 'roblox-lfreel2-${{ github.run_id }}-${{ github.run_attempt }}', restore-keys: 'roblox-lfreel2-${{ github.run_id }}-', fail-on-cache-miss: true}   # a re-run (attempt 2+) restores the prep's cache
       - name: v2:plan (episode rule profile)
         run: |
-          python3 scripts/v2/fetch-assets.py
+          for i in 1 2 3 4; do python3 scripts/v2/fetch-assets.py && break; echo "fetch-assets retry $i"; sleep $((i * 20)); done
           npm ci; npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
           mkdir -p renders/lfreel2plan; npm run v2:plan -- --story last-floor 2>&1 | tee renders/lfreel2plan/plan-log.txt || true
           cp review/last-floor/plan.json renders/lfreel2plan/plan.json || true
@@ -1445,10 +1445,10 @@ jobs:
       - uses: actions/cache/restore@v4
         with: {path: renders/cache/assets, key: 'cc0-${{ hashFiles(''assets/realism.json'') }}'}
       - uses: actions/cache/restore@v4
-        with: {path: assets/roblox, key: 'roblox-lfreel2-${{ github.run_id }}-${{ github.run_attempt }}', fail-on-cache-miss: true}
+        with: {path: assets/roblox, key: 'roblox-lfreel2-${{ github.run_id }}-${{ github.run_attempt }}', restore-keys: 'roblox-lfreel2-${{ github.run_id }}-', fail-on-cache-miss: true}   # a re-run (attempt 2+) restores the prep's cache
       - name: Render the shard (one page, low res)
         run: |
-          python3 scripts/v2/fetch-assets.py
+          for i in 1 2 3 4; do python3 scripts/v2/fetch-assets.py && break; echo "fetch-assets retry $i"; sleep $((i * 20)); done
           npm ci; npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
           mkdir -p renders/lfreel2
           node scripts/v2/render.js --story last-floor --out renders/lfreel2 --width 270 --height 480 --every 2 --loc ${{ matrix.loc }} --from ${{ matrix.from }} --to ${{ matrix.to }} 2>&1 | tail -20 | tee renders/lfreel2/log-${{ matrix.name }}.txt

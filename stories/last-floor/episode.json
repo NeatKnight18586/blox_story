@@ -2435,29 +2435,34 @@
    "id": "S21a",
    "beat": "S21",
    "at": 55.831,
-   "loc": "lfBase",
-   "place": "STALK",
-   "setup": "R2c",
-   "setupKey": "R2c/eye/cu/az90",
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "GOLD_G",
+   "setupKey": "GOLD_G/eye/cu/az-60",
    "move": "push",
    "mood": "fun",
    "size": "insert",
    "code": "DE",
    "subject": "hero",
-   "light": "roots",
+   "swap": "crest",
+   "pose": "armsCrossed",
+   "props": [
+    "banners"
+   ],
+   "light": "gold",
    "rows": [
     24
    ],
    "syncs": [],
    "vo": "Crest reached Gold. Highest climb in a hundred years.",
-   "standin": "no climbing notches in the bark (bark close shot of the first-leaf set)",
+   "standin": "Crest close on the Gold deck (no climbing notches in the bark, no notch far above every other)",
    "see": [
     "row 24: the climbing notches cut in the bark (no numbers), Crest's notch far above every other"
    ],
    "frame": {
     "height": "eye",
     "size": "cu",
-    "az": 90,
+    "az": -60,
     "town": false
    },
    "cam": {
@@ -2474,16 +2479,21 @@
    "id": "S21b",
    "beat": "S21",
    "at": 57.6,
-   "loc": "lfBase",
-   "place": "STALK",
-   "setup": "R2c",
-   "setupKey": "R2c/eye/cu/az90",
+   "loc": "lfTiers",
+   "place": "TIERS",
+   "setup": "GOLD_G",
+   "setupKey": "GOLD_G/eye/cu/az-60",
    "move": "push",
    "mood": "fun",
    "size": "insert",
    "code": "DE",
    "subject": "hero",
-   "light": "roots",
+   "swap": "crest",
+   "pose": "armsCrossed",
+   "props": [
+    "banners"
+   ],
+   "light": "gold",
    "rows": [
     24
    ],
@@ -2494,14 +2504,14 @@
     }
    ],
    "vo": "Crest reached Gold. Highest climb in a hundred years.",
-   "standin": "no climbing notches in the bark (bark close shot of the first-leaf set)",
+   "standin": "Crest close on the Gold deck (no climbing notches in the bark, no notch far above every other)",
    "see": [
     "row 24: the climbing notches cut in the bark (no numbers), Crest's notch far above every other"
    ],
    "frame": {
     "height": "eye",
     "size": "cu",
-    "az": 90,
+    "az": -60,
     "town": false
    },
    "cam": {
