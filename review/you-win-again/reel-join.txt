@@ -1,13 +1,13 @@
 review/you-win-again/reel-v4-motion.png (1560, 1304)
-reel: review/you-win-again/reel-v4.mp4 3.5 MB, 120.94 s, 1814 frames @ 15 fps, 1814 rendered, voice yes
-HARD gates: FAIL (black 0, missing frames 0, assets 0, camera-in/behind-geometry 64, limbs 0, shard errors 0)
-  camera: {"shot": "S32", "frame": 1215, "why": "listed face mae in frame, facing the camera, blocked (vis 0)"}
-  camera: {"shot": "S32", "frame": 1220, "why": "listed face mae in frame, facing the camera, blocked (vis 0)"}
-  camera: {"shot": "S32", "frame": 1225, "why": "listed face mae in frame, facing the camera, blocked (vis 0)"}
-  camera: {"shot": "S32", "frame": 1230, "why": "listed face mae in frame, facing the camera, blocked (vis 0)"}
-  camera: {"shot": "S32", "frame": 1235, "why": "listed face mae in frame, facing the camera, blocked (vis 0)"}
-  camera: {"shot": "S32", "frame": 1240, "why": "listed face mae in frame, facing the camera, blocked (vis 0)"}
+reel: review/you-win-again/reel-v4.mp4 3.6 MB, 120.94 s, 1814 frames @ 15 fps, 1814 rendered, voice yes
+HARD gates: FAIL (black 0, missing frames 0, assets 0, camera-in/behind-geometry 17, limbs 0, shard errors 0)
   camera: {"shot": "S42", "frame": 1635, "why": "listed face mom in frame, facing the camera, blocked (vis 0)"}
   camera: {"shot": "S42", "frame": 1640, "why": "listed face mom in frame, facing the camera, blocked (vis 0)"}
   camera: {"shot": "S42", "frame": 1645, "why": "listed face mom in frame, facing the camera, blocked (vis 0)"}
   camera: {"shot": "S42", "frame": 1650, "why": "listed face mom in frame, facing the camera, blocked (vis 0)"}
+  camera: {"shot": "S42", "frame": 1655, "why": "listed face mom in frame, facing the camera, blocked (vis 0)"}
+  camera: {"shot": "S10", "frame": 360, "why": "listed face teacher in frame, facing the camera, blocked (vis 0)"}
+  camera: {"shot": "S10", "frame": 365, "why": "listed face teacher in frame, facing the camera, blocked (vis 0)"}
+  camera: {"shot": "S10", "frame": 370, "why": "listed face teacher in frame, facing the camera, blocked (vis 0)"}
+  camera: {"shot": "S10", "frame": 375, "why": "listed face teacher in frame, facing the camera, blocked (vis 0)"}
+  camera: {"shot": "S10", "frame": 380, "why": "listed face teacher in frame, facing the camera, blocked (vis 0)"}

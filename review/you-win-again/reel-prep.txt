@@ -36,7 +36,7 @@ greek3 #a7 118243975317446 OK  Silver Laurel Wreath (G191) | - parts - | catalog
 greek3 #a8 71044758701924 OK  Laurel Wreath Leaves in White with Pearls (G194) | - parts - | catalog accessory digest | scripts stripped {}
 greek3 #a9 85499110609748 OK  Laurel Wreath Leaves with Pearls (G195) | - parts - | catalog accessory digest | scripts stripped {}
 PASS asset_loaded greek2 17 items
-items 85 / 85 ok; routes {"key":70}
+items 85 / 85 ok; routes {"key":69,"none":1}
 greek2 entries: 7 actors, 4 props, 3 sets, hermes ok; not ok: 81006639697888
 greek3 MED1 OK  Medusa 1x
 greek3 MED2 OK  Medusa 2.5x
