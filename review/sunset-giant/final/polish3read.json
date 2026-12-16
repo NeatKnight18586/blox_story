@@ -1,0 +1,166 @@
+{
+ "D3": {
+  "M2": [
+   [
+    0.835,
+    0.881
+   ],
+   false,
+   "mean eye luma >= frame p99"
+  ],
+  "GOLD": [
+   {
+    "mean": [
+     0.931,
+     0.834,
+     0.56
+    ],
+    "core": [
+     0.995,
+     0.93,
+     0.646
+    ],
+    "eyePx": 177
+   },
+   true,
+   "eye pixels: R > G > B and R - B >= .25 (mean of all eye pixels AND of the brighter half)"
+  ],
+  "pass": false
+ },
+ "D4": {
+  "IT_MARK": {
+   "CAP": [
+    63.7,
+    true,
+    "cap height >= 28 px @390"
+   ],
+   "OCR": [
+    "IT",
+    true,
+    "tesseract on the flat letter mask == IT"
+   ],
+   "CONTRAST": [
+    0.239,
+    false,
+    "letters brighter than the 6 px ring (beard), luma diff >= .25"
+   ],
+   "FACING": [
+    0,
+    true,
+    "letters face the camera within 15\u00b0"
+   ],
+   "VISIBLE": [
+    0.981,
+    true,
+    "visible / flat letter pixels >= .98"
+   ],
+   "EYES": [
+    [
+     0.783,
+     0.803
+    ],
+    false,
+    "mean eye luma >= p99 of the shot"
+   ],
+   "it": {
+    "on": true,
+    "u": 1,
+    "scale": 1,
+    "glow": 1,
+    "phase": "hold"
+   },
+   "letterLuma": 0.804,
+   "ringLuma": 0.564
+  },
+  "pass": false
+ },
+ "D5": {
+  "EYE_FILL": [
+   [
+    0.221,
+    0.221
+   ],
+   true,
+   "each eye >= 20 % of the frame width"
+  ],
+  "EXPR": [
+   "neutral",
+   true,
+   "NEUTRAL"
+  ],
+  "CLEAR": [
+   2.22,
+   true,
+   "camera >= 2 studs from geometry"
+  ],
+  "IN_FRAME": [
+   [
+    [
+     0.81,
+     0.57
+    ],
+    [
+     0.19,
+     0.57
+    ]
+   ],
+   true,
+   "both eye centres in frame"
+  ],
+  "size": [
+   1800,
+   900
+  ],
+  "cam": {
+   "pos": [
+    32.15,
+    2.22,
+    -44.14
+   ],
+   "tgt": [
+    -281.29,
+    203.38,
+    148.29
+   ],
+   "fov": 4.25
+  },
+  "pass": true
+ },
+ "poses": {
+  "HOOK_POWER": {
+   "LIMBS": [
+    0.0362,
+    true,
+    "arm clearance >= -.02 S"
+   ]
+  },
+  "LEAN_DOWN": {
+   "LIMBS": [
+    0.0305,
+    true,
+    "arm clearance >= -.02 S"
+   ]
+  },
+  "TIRED_HUNCH": {
+   "LIMBS": [
+    -0.01,
+    true,
+    "arm clearance >= -.02 S"
+   ]
+  },
+  "IT_MARK": {
+   "LIMBS": [
+    -0.01,
+    true,
+    "arm clearance >= -.02 S"
+   ]
+  },
+  "KNEEL_SMILE": {
+   "LIMBS": [
+    0.0588,
+    true,
+    "arm clearance >= -.02 S"
+   ]
+  }
+ }
+}

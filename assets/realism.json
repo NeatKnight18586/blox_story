@@ -144,6 +144,7 @@
       ],
       "search": "cliff"
     },
+    "giant_granite": {"candidates": ["rock_face_03", "rock_wall_08", "cliff_side", "rock_face", "rocks_ground_06"], "search": "rock", "_doc": "Sunset Giant look-dev 2: dark granite for the Giant + its mountains (parts/granitesnow.js, triplanar)"},
     "ship_wood": {
       "candidates": [
         "weathered_planks",

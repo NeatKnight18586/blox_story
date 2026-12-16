@@ -112,7 +112,7 @@ if (spec.world) {
     const presets = await loadLooks4(new URL('./', import.meta.url)), P4 = presets[spec.look4]; if (!P4) throw Error('unknown look4 ' + spec.look4);
     await M4.loadTex4(new URL('../', import.meta.url));
     if (spec.outline ?? P4.v4?.outline) (await import('./outline.js')).patchChunks();   // Phase 1D: the outline MRT chunks go in before the first shader compiles (programs are cached by parameters)
-    look = createLookV4(scene, renderer, presets, {initial: spec.look4, ...(CINE_LOOK ? {fogStart: (m => m.isRoblox(spec) ? m.ROBLOX.fogStart : m.isClear(spec) ? m.CLEAR.fogStart : m.FOG.start)(await import('./cinelook.js'))} : {})});   // tuft 1B fix: post 'cine' = no height fog near the camera look.apply(spec.look4);
+    look = createLookV4(scene, renderer, presets, {initial: spec.look4, ...(spec.clouds === false ? {noClouds: true} : {}), ...(CINE_LOOK ? {fogStart: (m => m.isRoblox(spec) ? m.ROBLOX.fogStart : m.isClear(spec) ? m.CLEAR.fogStart : m.FOG.start)(await import('./cinelook.js'))} : {})});   // tuft 1B fix: post 'cine' = no height fog near the camera look.apply(spec.look4);
     if (mod.preload) await mod.preload(new URL('../', import.meta.url), {scene, renderer, spec});   // format v5 3b-R (opt-in): async world assets (box-art atlas)
     world = mod.build(scene, {P, B, A, M, M4, PR, TR, BI, V, W, look, spec, look4: {preset: P4, halo, water4}});
     if (spec.groundFix) GROUNDFIX = groundFix(scene, look, spec.groundFix);   // Toy House final fix (owner P4, opt-in): before the bake

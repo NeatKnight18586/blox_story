@@ -1,0 +1,54 @@
+{
+ "note": "Sunset Giant named poses (POLISH): the Brief calls a preset by name; each is a pose job file in this folder (giant-pose.js), hold = idle sway (giant-pose-lib holdAt, pure in t)",
+ "poses": {
+  "HOOK_POWER": {
+   "file": "HOOK_POWER.json",
+   "expr": "neutral",
+   "read": "P1 + ram horns (2x thick, curl 0.22 S): rise above the brow, sweep back, curl down round the ear, tips forward beside the cheeks",
+   "camera": "frameC",
+   "birds": true
+  },
+  "LEAN_DOWN": {
+   "file": "LEAN_DOWN.json",
+   "expr": "neutral",
+   "read": "upper body bent 32° forward over the ridge about the hips, head aimed at the hero, screen-left hand on the ridge",
+   "camera": "shoulder",
+   "birds": false
+  },
+  "TIRED_HUNCH": {
+   "file": "TIRED_HUNCH.json",
+   "expr": "tired",
+   "read": "V15b hunch, screen-left hand on its own knee, TIRED face, head yawed 15° toward the camera",
+   "camera": "plaza",
+   "birds": false
+  },
+  "IT_MARK": {
+   "file": "IT_MARK.json",
+   "expr": "tired",
+   "read": "TIRED_HUNCH body, head raised to level, TIRED face; frost letters IT form on the beard front and hold, glowing",
+   "camera": "plaza",
+   "timeline": "itMark({at}) + itMarkAt(ev, t), parts/frostletters.js: grow 0.4 s from 0.6 + overshoot, then hold",
+   "birds": false
+  },
+  "KNEEL_SMILE": {
+   "file": "KNEEL_SMILE.json",
+   "expr": "kind",
+   "read": "one knee down behind the ridge, chest upright, head tilted 8°, KIND face, gold eyes",
+   "camera": "frameC",
+   "birds": false
+  },
+  "EYE_ECU": {
+   "file": "EYE_ECU.json",
+   "expr": "neutral",
+   "read": "extreme close-up: both glowing eyes + the brow only (no nose, beard or horns), NEUTRAL, frame C light",
+   "camera": "ecu",
+   "birds": false
+  }
+ },
+ "expressions": {
+  "neutral": "F2 as locked, glow 1.0 pale blue",
+  "tired": "POLISH brief: brow inner +.03 / outer -.02; upper lids cover 45 % of each eye; mouth corners -.015; head pitch down 8; glow .7 colder blue",
+  "kind": "POLISH 3 (owner D3): KIND = CLOSED-MOUTH SMILE: mouth open 0 (no cavity), corners +.0375 S, cheeks +.03 S, lower lids +22 %, brow inner +.015; gold eyes #FFC86B, glow x1.3",
+  "kindSoft": "KIND-to-NEUTRAL: every kind delta x .5; glow stays neutral blue (gold is kept for the payoff)"
+ }
+}
