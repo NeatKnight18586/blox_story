@@ -5,144 +5,204 @@
   "assets": [],
   "camera_geometry": [
    {
-    "shot": "S28",
-    "frame": 1055,
-    "why": "camera inside geometry (clearance 0.07 < 0.3)"
+    "shot": "S32",
+    "frame": 1215,
+    "why": "listed face mae in frame, facing the camera, blocked (vis 0)"
    },
    {
-    "shot": "S28",
-    "frame": 1060,
-    "why": "camera inside geometry (clearance 0.29 < 0.3)"
+    "shot": "S32",
+    "frame": 1220,
+    "why": "listed face mae in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S32",
+    "frame": 1225,
+    "why": "listed face mae in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S32",
+    "frame": 1230,
+    "why": "listed face mae in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S32",
+    "frame": 1235,
+    "why": "listed face mae in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S32",
+    "frame": 1240,
+    "why": "listed face mae in frame, facing the camera, blocked (vis 0)"
    },
    {
     "shot": "S42",
     "frame": 1635,
-    "why": "camera inside geometry (clearance 0.18 < 0.3)"
+    "why": "listed face mom in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S42",
+    "frame": 1640,
+    "why": "listed face mom in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S42",
+    "frame": 1645,
+    "why": "listed face mom in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S42",
+    "frame": 1650,
+    "why": "listed face mom in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S42",
+    "frame": 1655,
+    "why": "listed face mom in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S44",
+    "frame": 1720,
+    "why": "listed face mae in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S45",
+    "frame": 1785,
+    "why": "listed face hero in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S07",
+    "frame": 185,
+    "why": "listed face zeus in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S07",
+    "frame": 190,
+    "why": "listed face zeus in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S07",
+    "frame": 195,
+    "why": "listed face zeus in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S07",
+    "frame": 200,
+    "why": "listed face zeus in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S07",
+    "frame": 205,
+    "why": "listed face zeus in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S07",
+    "frame": 210,
+    "why": "listed face zeus in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S07",
+    "frame": 215,
+    "why": "listed face zeus in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S07",
+    "frame": 220,
+    "why": "listed face zeus in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S07",
+    "frame": 225,
+    "why": "listed face zeus in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S07",
+    "frame": 230,
+    "why": "listed face zeus in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S07",
+    "frame": 235,
+    "why": "listed face zeus in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S07",
+    "frame": 240,
+    "why": "listed face zeus in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S07",
+    "frame": 245,
+    "why": "listed face zeus in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S07",
+    "frame": 250,
+    "why": "listed face zeus in frame, facing the camera, blocked (vis 0)"
    },
    {
     "shot": "S10",
-    "view": 0,
-    "why": "camera behind geometry (a face is hidden: visibility 0)"
+    "frame": 360,
+    "why": "listed face teacher in frame, facing the camera, blocked (vis 0)"
    },
    {
     "shot": "S10",
-    "view": 0,
-    "why": "camera behind geometry (a face is hidden: visibility 0)"
+    "frame": 365,
+    "why": "listed face teacher in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S10",
+    "frame": 370,
+    "why": "listed face teacher in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S10",
+    "frame": 375,
+    "why": "listed face teacher in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S10",
+    "frame": 380,
+    "why": "listed face teacher in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S10",
+    "frame": 385,
+    "why": "listed face teacher in frame, facing the camera, blocked (vis 0)"
    },
    {
     "shot": "S15",
     "frame": 505,
-    "why": "camera inside geometry (clearance 0.27 < 0.3)"
+    "why": "listed face mae in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S15",
+    "frame": 510,
+    "why": "listed face mae in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S15",
+    "frame": 515,
+    "why": "listed face mae in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S15",
+    "frame": 520,
+    "why": "listed face mae in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S15",
+    "frame": 525,
+    "why": "listed face mae in frame, facing the camera, blocked (vis 0)"
+   },
+   {
+    "shot": "S15",
+    "frame": 530,
+    "why": "listed face mae in frame, facing the camera, blocked (vis 0)"
    },
    {
     "shot": "S17",
-    "view": 0,
-    "why": "camera behind geometry (a face is hidden: visibility 0)"
-   },
-   {
-    "shot": "S17",
-    "frame": 605,
-    "why": "camera inside geometry (clearance 0.27 < 0.3)"
-   },
-   {
-    "shot": "S17",
-    "frame": 630,
-    "why": "camera inside geometry (clearance 0.23 < 0.3)"
-   },
-   {
-    "shot": "S20",
-    "frame": 725,
-    "why": "camera inside geometry (clearance 0.11 < 0.3)"
-   },
-   {
-    "shot": "S20",
-    "frame": 730,
-    "why": "camera inside geometry (clearance 0.25 < 0.3)"
-   },
-   {
-    "shot": "S20",
-    "frame": 745,
-    "why": "camera inside geometry (clearance 0.2 < 0.3)"
-   },
-   {
-    "shot": "S20",
-    "frame": 750,
-    "why": "camera inside geometry (clearance 0.26 < 0.3)"
-   },
-   {
-    "shot": "S23",
-    "frame": 850,
-    "why": "camera inside geometry (clearance 0.2 < 0.3)"
-   },
-   {
-    "shot": "S10",
-    "cut": 1,
-    "why": "faceless frame: no panel face in frame + visible + facing"
-   },
-   {
-    "shot": "S12",
-    "cut": 2,
-    "why": "faceless frame: no panel face in frame + visible + facing"
-   },
-   {
-    "shot": "S17",
-    "cut": 1,
-    "why": "faceless frame: no panel face in frame + visible + facing"
-   },
-   {
-    "shot": "S17",
-    "cut": 2,
-    "why": "faceless frame: no panel face in frame + visible + facing"
-   },
-   {
-    "shot": "S21",
-    "cut": 3,
-    "why": "faceless frame: no panel face in frame + visible + facing"
-   },
-   {
-    "shot": "S23",
-    "cut": 1,
-    "why": "faceless frame: no panel face in frame + visible + facing"
-   },
-   {
-    "shot": "S23",
-    "cut": 2,
-    "why": "faceless frame: no panel face in frame + visible + facing"
-   },
-   {
-    "shot": "S23",
-    "cut": 3,
-    "why": "faceless frame: no panel face in frame + visible + facing"
-   },
-   {
-    "shot": "S24",
-    "cut": 2,
-    "why": "faceless frame: no panel face in frame + visible + facing"
-   },
-   {
-    "shot": "S29",
-    "cut": 1,
-    "why": "faceless frame: no panel face in frame + visible + facing"
-   },
-   {
-    "shot": "S29",
-    "cut": 2,
-    "why": "faceless frame: no panel face in frame + visible + facing"
-   },
-   {
-    "shot": "S37",
-    "cut": 1,
-    "why": "faceless frame: no panel face in frame + visible + facing"
-   },
-   {
-    "shot": "S43",
-    "cut": 2,
-    "why": "faceless frame: no panel face in frame + visible + facing"
-   },
-   {
-    "shot": "S43",
-    "cut": 3,
-    "why": "faceless frame: no panel face in frame + visible + facing"
+    "frame": 600,
+    "why": "listed face mae in frame, facing the camera, blocked (vis 0)"
    }
   ],
   "detached_limbs": [],
@@ -150,228 +210,228 @@
  },
  "soft": {
   "S01": {
-   "luma": 0.504,
-   "rms": 0.17,
+   "luma": 0.534,
+   "rms": 0.155,
    "dur": 3.697
   },
   "S02": {
-   "luma": 0.268,
-   "rms": 0.094,
+   "luma": 0.418,
+   "rms": 0.154,
    "dur": 1.376
   },
   "S03": {
-   "luma": 0.181,
-   "rms": 0.062,
+   "luma": 0.518,
+   "rms": 0.163,
    "dur": 1.411
   },
   "S04": {
-   "luma": 0.246,
-   "rms": 0.092,
+   "luma": 0.474,
+   "rms": 0.222,
    "dur": 1.471
   },
   "S05": {
-   "luma": 0.514,
-   "rms": 0.127,
+   "luma": 0.283,
+   "rms": 0.095,
    "dur": 3.234
   },
   "S06": {
-   "luma": 0.45,
-   "rms": 0.138,
+   "luma": 0.492,
+   "rms": 0.149,
    "dur": 0.891
   },
   "S07": {
-   "luma": 0.484,
-   "rms": 0.165,
+   "luma": 0.424,
+   "rms": 0.09,
    "dur": 4.68
   },
   "S08": {
-   "luma": 0.481,
-   "rms": 0.16,
+   "luma": 0.427,
+   "rms": 0.21,
    "dur": 3.281
   },
   "S09": {
-   "luma": 0.508,
-   "rms": 0.201,
+   "luma": 0.408,
+   "rms": 0.192,
    "dur": 1.882
   },
   "S10": {
-   "luma": 0.533,
-   "rms": 0.21,
+   "luma": 0.447,
+   "rms": 0.132,
    "dur": 3.906
   },
   "S11": {
-   "luma": 0.546,
-   "rms": 0.231,
+   "luma": 0.405,
+   "rms": 0.212,
    "dur": 1.49
   },
   "S12": {
-   "luma": 0.778,
-   "rms": 0.145,
+   "luma": 0.488,
+   "rms": 0.184,
    "dur": 1.628
   },
   "S13": {
-   "luma": 0.445,
-   "rms": 0.154,
+   "luma": 0.512,
+   "rms": 0.138,
    "dur": 2.324
   },
   "S14": {
-   "luma": 0.581,
-   "rms": 0.126,
+   "luma": 0.434,
+   "rms": 0.189,
    "dur": 2.142
   },
   "S15": {
-   "luma": 0.681,
-   "rms": 0.131,
+   "luma": 0.261,
+   "rms": 0.169,
    "dur": 2.002
   },
   "S16": {
-   "luma": 0.349,
-   "rms": 0.178,
+   "luma": 0.533,
+   "rms": 0.219,
    "dur": 4.544
   },
   "S17": {
-   "luma": 0.583,
-   "rms": 0.076,
+   "luma": 0.604,
+   "rms": 0.202,
    "dur": 2.209
   },
   "S18": {
-   "luma": 0.521,
-   "rms": 0.155,
+   "luma": 0.574,
+   "rms": 0.163,
    "dur": 3.764
   },
   "S19": {
-   "luma": 0.627,
-   "rms": 0.154,
+   "luma": 0.637,
+   "rms": 0.164,
    "dur": 2.394
   },
   "S20": {
-   "luma": 0.61,
-   "rms": 0.145,
+   "luma": 0.711,
+   "rms": 0.176,
    "dur": 3.086
   },
   "S21": {
-   "luma": 0.191,
-   "rms": 0.054,
+   "luma": 0.572,
+   "rms": 0.173,
    "dur": 2.529
   },
   "S22": {
-   "luma": 0.462,
-   "rms": 0.195,
+   "luma": 0.481,
+   "rms": 0.138,
    "dur": 2.563
   },
   "S23": {
-   "luma": 0.446,
-   "rms": 0.133,
+   "luma": 0.473,
+   "rms": 0.165,
    "dur": 2.776
   },
   "S24": {
-   "luma": 0.51,
-   "rms": 0.16,
+   "luma": 0.53,
+   "rms": 0.132,
    "dur": 3.65
   },
   "S25": {
-   "luma": 0.173,
-   "rms": 0.047,
+   "luma": 0.368,
+   "rms": 0.16,
    "dur": 1.437
   },
   "S26": {
-   "luma": 0.425,
-   "rms": 0.177,
+   "luma": 0.4,
+   "rms": 0.165,
    "dur": 1.986
   },
   "S27": {
-   "luma": 0.461,
-   "rms": 0.119,
+   "luma": 0.394,
+   "rms": 0.126,
    "dur": 2.432
   },
   "S28": {
-   "luma": 0.344,
-   "rms": 0.156,
+   "luma": 0.436,
+   "rms": 0.14,
    "dur": 1.983
   },
   "S29": {
-   "luma": 0.397,
-   "rms": 0.16,
+   "luma": 0.5,
+   "rms": 0.153,
    "dur": 3.521
   },
   "S30": {
-   "luma": 0.599,
-   "rms": 0.177,
+   "luma": 0.458,
+   "rms": 0.189,
    "dur": 2.36
   },
   "S31": {
-   "luma": 0.41,
-   "rms": 0.156,
+   "luma": 0.345,
+   "rms": 0.136,
    "dur": 4.1
   },
   "S32": {
-   "luma": 0.397,
-   "rms": 0.183,
+   "luma": 0.556,
+   "rms": 0.19,
    "dur": 2.041
   },
   "S33": {
-   "luma": 0.34,
-   "rms": 0.187,
+   "luma": 0.419,
+   "rms": 0.14,
    "dur": 3.881
   },
   "S34": {
-   "luma": 0.375,
-   "rms": 0.122,
+   "luma": 0.466,
+   "rms": 0.158,
    "dur": 2.47
   },
   "S35": {
-   "luma": 0.463,
-   "rms": 0.161,
+   "luma": 0.435,
+   "rms": 0.132,
    "dur": 5.275
   },
   "S36": {
-   "luma": 0.339,
-   "rms": 0.116,
+   "luma": 0.382,
+   "rms": 0.137,
    "dur": 3.013
   },
   "S37": {
-   "luma": 0.534,
-   "rms": 0.233,
+   "luma": 0.493,
+   "rms": 0.176,
    "dur": 3.169
   },
   "S38": {
-   "luma": 0.455,
-   "rms": 0.117,
+   "luma": 0.412,
+   "rms": 0.151,
    "dur": 1.902
   },
   "S39": {
-   "luma": 0.522,
-   "rms": 0.173,
+   "luma": 0.549,
+   "rms": 0.192,
    "dur": 2.089
   },
   "S40": {
-   "luma": 0.529,
-   "rms": 0.177,
+   "luma": 0.533,
+   "rms": 0.16,
    "dur": 2.011
   },
   "S41": {
-   "luma": 0.592,
-   "rms": 0.184,
+   "luma": 0.319,
+   "rms": 0.206,
    "dur": 2.217
   },
   "S42": {
-   "luma": 0.544,
-   "rms": 0.124,
+   "luma": 0.391,
+   "rms": 0.194,
    "dur": 1.623
   },
   "S43": {
-   "luma": 0.366,
-   "rms": 0.15,
+   "luma": 0.521,
+   "rms": 0.19,
    "dur": 4.149
   },
   "S44": {
-   "luma": 0.517,
-   "rms": 0.176,
+   "luma": 0.574,
+   "rms": 0.178,
    "dur": 4.113
   },
   "S45": {
-   "luma": 0.653,
-   "rms": 0.132,
+   "luma": 0.532,
+   "rms": 0.143,
    "dur": 2.242
   }
  }
