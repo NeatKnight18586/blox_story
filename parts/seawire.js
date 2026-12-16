@@ -115,6 +115,10 @@ export async function createSea(T, scene, renderer, OC, spec, {base, world = nul
     C.placeShips(t, {shadows: c.shadows !== false}); for (let pass = 0; pass < 2; pass++) { const [P, G] = atOf(c); C.aim(P, G, c.fov ?? 40); C.placeShips(t, {shadows: c.shadows !== false}); deckFrame(t); } { const [P, G] = atOf(c); C.aim(P, G, c.fov ?? 40); } C.placeShips(t, {shadows: c.shadows !== false}); deckFrame(t); { const [P, G] = atOf(c); C.aim(P, G, c.fov ?? 40); if (c.roll) { cam.rotateZ(c.roll * D); cam.updateMatrixWorld(true); } } C.OC.update(t, cam); renderer.info.reset();   // REEL (opt-in cam.roll, degrees): a ship tipping toward the whirlpool
     const [PF, GF] = atOf(c), focus = c.focus ?? Math.hypot(PF[0] - GF[0], PF[1] - GF[1], PF[2] - GF[2]); C.draw(w, h, c.size ?? null, focus); return {ms: 0}; };
   SEA.setExposure = v => { const o = FX.core.EXPO.v; if (v != null) FX.core.EXPO.v = v; return o; };   // REEL: the one episode exposure + the allowed per-shot trim (+-0.5 stop), read / set by the reel renderer
+  // CAMERA.md (opt-in): a lens push / dutch roll on top of ANY view (fixture views have their own cameras: the reel's camera recipe reaches them here) + the light pass bloom; null = off
+  SEA.camMod = o => { const M = FX?.core?.CAMMOD; if (!M) return false; M.bloomK = o?.bloomK ?? 1; if (!o || (!(o.k > 0 && o.k !== 1) && !o.roll)) { M.fn = null; return true; }
+    M.fn = cam => { const f0 = cam.fov, q0 = cam.quaternion.clone(); if (o.k > 0) cam.fov = 2 * Math.atan(Math.tan(f0 * D / 2) / o.k) / D; if (o.roll) cam.rotateZ(o.roll * D); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+      return () => { cam.fov = f0; cam.quaternion.copy(q0); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); }; }; return true; };
   SEA.drawFree = async (e, t, w, h) => { await SEA.stageCam(e, t); return SEA.drawCamSync(e, t, w, h); };
   // ---- props / knots / blindfold on the REAL hero deck (hull frame, studs; floor from the fixture's own deck raycast): spec.deck [{prop, p, at: [x, z], dy, ry, bridge: z, crew: k}] ------------------------------
   const deckProps = []; let deckFrame = () => {};

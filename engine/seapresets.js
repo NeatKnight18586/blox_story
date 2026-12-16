@@ -18,6 +18,16 @@ export const SETCAMS = {
   SOUP: {p: [-3, 3.2, 3.4], t: [0, 10.5, 3.4], fov: 58, what: 'the soup pot on the washing line over the hero', flatH: 2.2},
   KC: {p: [0, -2.5, 2.8], t: [0, 9.5, 2.6], fov: 58, what: 'knot class: a row of blindfolded kids', flatH: 2.2},
   HANDS: {hands: {dist: 4.5, up: .5, fov: 40}, what: 'near the hands that hold the rope / knot (page: the hand at the SYNC word, camera on the interior side)', flatH: 2.2},
+  // CAMERA.md round (owner 2026-12-16, opt-in names): LOW cameras with FACES to camera (chest height, looking slightly up), placed so the people the shot is about face the lens (turn 0 = facing the ship's interior, 180 = out to sea)
+  HOOK: {p: [0.2, 7.8, 3.8], t: [0.9, 19, 6.6], fov: 64, what: 'HOOK: the hero big in the foreground at the rail (face to camera), the rope + tentacle + the fleet rising behind him, looking up', flatH: 2.2, nbDeck: {depth: 8}},
+  SIS: {p: [0.6, 13.2, 4.7], t: [1.5, 23.0, 4.5], fov: 34, what: 'the SISTER on HER ship, face to camera, across the gap (place: sister 1.5 13.5)', flatH: 2.2, nbDeck: {depth: 8}},
+  HR: {p: [2.2, 6.4, 3.8], t: [-0.5, 20, 4.6], fov: 44, what: 'the hero at the rail with the rope (face), the sister on her ship behind him (face)', flatH: 2.2, nbDeck: {depth: 8}},
+  HC: {p: [-1.7, 7.0, 4.0], t: [-2.3, 14.5, 4.6], fov: 40, what: 'the hero close at the rail, face to camera, lanterns + the sea behind (place: hero -2.3 3.0)', flatH: 2.2},
+  RAILX: {p: [0, 16.6, 3.4], t: [0, 10, 4.5], fov: 64, what: 'from OUTBOARD (over the gap): crew at the rail facing the camera, lanterns on the rail, the deck behind', flatH: 2.2},
+  FOG3: {p: [7.2, 12.0, 3.7], t: [-3, 14.2, 4.8], fov: 46, what: 'along the rail, 3/4: crew looking out at the fog wall, faces 3/4 (turn 135)', flatH: 2.2},
+  RT: {p: [-8.5, 12.6, 3.0], t: [0.5, 16.4, 4.6], fov: 58, what: 'ROPE low side-on, looking up: the rope across the gap + the tentacle against the sky', flatH: 4.2},
+  DECKW: {p: [0, 3.0, 3.4], t: [0, 12, 4.6], fov: 56, what: 'LOW deck group: up to four people facing the camera, the rail + lanterns + the sister\'s ship behind', flatH: 2.2, nbDeck: {depth: 8}},
+  HANDF: {hands: {dist: 3.6, up: -.35, fov: 46, face: true}, what: 'the knot / rope end in the hands AND the face above it in one frame (camera below the hands, looking up)', flatH: 2.2},
 };
 export const SETCAM_NAMES = Object.keys(SETCAMS);
 export const KIDS = ['TODDLER', 'KID01', 'KID02', 'KID03'];

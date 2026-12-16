@@ -8,6 +8,7 @@
 import {GOLDEN_IDS, SPECTACLE, SETCAMS, KIDS, DECK, clipOf, actingOf, ACTOR_SEED, NO_CLIP, presetOf, marksFor, trackFor, goldenTemplates, SETUP_SUBJECTS} from '../../engine/seapresets.js';
 import {MOOD_NAMES} from '../../engine/mood6.js';
 import {readFileSync} from 'node:fs';
+import {splitCuts, recipeFor, capRotMoves, stressedWords, beatOf} from '../../engine/camrecipe.js';
 
 const SIZES = ['wide', 'medium', 'close', 'insert', 'ecu'], LIGHTS = ['dusk', 'night'], norm = w => String(w).toLowerCase().replace(/[^a-z0-9']/g, ''), num = x => Number(String(x).replace(',', '.'));
 const PLAN_FROM = {position: [0, 70, 20], target: [0, 0, -300], fov: 60};   // plan stub only (the reel renderer draws the presets, never this camera)
@@ -97,6 +98,21 @@ export function reelSpec(brief, cues, {slug, root = '.', words, golden, setFrame
   if (!rows.length) E('BEATS', 'no table rows');
   const end0 = +(cues.duration + .85).toFixed(3);
   shots.forEach((s, k) => { s.t1 = shots[k + 1]?.t0 ?? end0; s.dur = +(s.t1 - s.t0).toFixed(3); });
+  // ---- CAMERA.md recipe (opt-in SPEC FLAGS `camera: gneef`, engine/camrecipe.js): every SETUP (row) → CUTS on the stressed words (cues.json *marks* + the row's *words*), punch-ins inside the setup,
+  // a start + end pose recipe per cut (push-in default, push-out / tilt / pan from the move column or `moves:`, dutch on the hook + tension), a foreground layer (`fg:`), the light pass (`light pass` in the renderer)
+  if (brief.flags?.camera === 'gneef') {
+    const cueStress = stressedWords(cues), allRec = [];
+    shots.forEach((s, k) => { const r = rows.find(q => +q['#'] === s.n) ?? {}, toks = (r.notes ?? '').split(/[;·]/).map(x => x.trim()).filter(Boolean), val = key => { const t = toks.find(x => new RegExp(`^${key}\\s*:`, 'i').test(x)); return t ? t.replace(/^[^:]+:\s*/, '').trim() : null; };
+      const stressed = [...cueStress.filter(w => w.t >= s.t0 && w.t < s.t1), ...s.words.map(w => ({n: norm(w.word), t: w.t}))], ons = words.filter(w => w.start >= s.t0 && w.start < s.t1).map(w => ({t: +w.start.toFixed(3)}));
+      const cv = val('cuts'), o = {}; if (cv) { if (/^\d+$/.test(cv)) o.n = +cv; else o.at = cv.split(/\s+/).map(wd => { if (/^-?[\d.]+$/.test(wd)) return s.t0 + +wd; const f = s.words.find(x => norm(x.word) === norm(wd)) ?? words.find(x => x.start >= s.t0 - .05 && x.start < s.t1 && x.n === norm(wd)); if (!f) { E(`shot ${s.n} (cuts)`, `the word "${wd}" is not spoken in this setup`); return null; } return f.t ?? f.start; }).filter(x => x != null); }
+      const cuts = splitCuts({t0: s.t0, t1: s.t1, mood: s.mood}, stressed, ons, o), mv = (val('moves') ?? '').split(/\s+/).filter(Boolean), m0 = r.move && r.move !== '-' ? r.move : null, hook = toks.some(x => /^hook$/i.test(x)), du = val('dutch');
+      const fgv = (val('fg') ?? '').split(/\s+/).filter(Boolean), fg = fgv[0] && fgv[0] !== 'none' ? {kind: fgv[0], side: fgv[1] === 'left' ? -1 : 1} : null;
+      s.cuts = cuts.map((c, i) => { const rc = recipeFor(c, {mood: s.mood, move: mv[i] ?? mv[mv.length - 1] ?? m0 ?? 'push', hook, side: (k % 2 ? -1 : 1), lens: s.kind === 'view'}); if (du != null) { rc.roll = +du * (k % 2 ? -1 : 1); rc.rollTo = rc.roll + Math.sign(rc.roll) * 1.5; } allRec.push(rc); return {...c, id: `${s.id}c${i + 1}`, beat: beatOf(s.mood), ...rc}; });
+      s.fg = fg; s.camera2 = 'gneef'; });
+    const down = capRotMoves(allRec); if (down.length) soft.push(`camera: ${down.length} tilt / pan moves inside 4 cuts of the previous one became push-ins (CAMERA.md cap)`);
+    let q = 0; for (const s of shots) for (const c of s.cuts) Object.assign(c, {move: allRec[q].move, amount: allRec[q++].amount});
+    for (const s of shots) for (const c of s.cuts) { const B = {calm: [.7, 3.0], story: [.5, 1.8], action: [.3, .9]}[c.beat]; if (c.dur > B[1] + .6) soft.push(`${c.id}: ${c.dur} s is long for a ${c.beat} cut (CAMERA.md ${B[0]}–${B[1]} s)`); }
+  }
   for (const s of shots) { if (s.t0 < 12 && s.dur > 6) soft.push(`${s.id}: ${s.dur} s hold is long (a new picture should land every ~3 s)`); }
   const spec = {slug, fps: 60, format: 8, lengthVariant: 'sea', captionStyle: 'pop-shorts-v7', labels: false, world: `stories/${slug}/world.js`, look: 'day', cues: `stories/${slug}/cues.json`, end: end0,
     note: `Written by scripts/v2/brief2spec.js (REEL mode) from stories/${slug}/BRIEF.md (${shots.length} shots). Edit the Brief, not this file.`,

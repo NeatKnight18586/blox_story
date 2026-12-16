@@ -14,12 +14,13 @@ try: F = ImageFont.truetype('DejaVuSans.ttf', 9); FB = ImageFont.truetype('DejaV
 except Exception: F = FB = FH = ImageFont.load_default()
 # ---- shard reports
 rl = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(a.frames, 'rl-*.json')))]
-fr = {}; errs = []; black = []; assets = []; clearFails = []; gaps = 0.0; clearMin = None; shotInfo = {}; spf = []; exposure = None
+fr = {}; cutInfo = {}; errs = []; black = []; assets = []; clearFails = []; gaps = 0.0; clearMin = None; shotInfo = {}; spf = []; exposure = None
 for r in rl:
     for k, v in r.get('frames', {}).items(): fr[int(k)] = v
     errs += r.get('errors', []); black += r['gates']['black']; assets += r['gates']['assets']; clearFails += r['gates']['clearFails']; gaps = max(gaps, r['gates'].get('gaps', 0) or 0)
     cm = r['gates'].get('clearMin'); clearMin = cm if clearMin is None or (cm is not None and cm < clearMin) else clearMin
     for k, v in r.get('shots', {}).items(): shotInfo.setdefault(k, v)
+    for k, v in r.get('cuts', {}).items(): cutInfo.setdefault(k, v)
     if r.get('spf'): spf.append(r['spf'])
     exposure = exposure or r.get('exposure')
 have = {n for n in range(total) if os.path.exists(os.path.join(a.frames, 'F%05d.png' % n))}; miss = sorted(set(range(total)) - have)
@@ -61,7 +62,7 @@ def soft_of(s):
             if v.get('face') is not None and v['face'] < 1: fl.append(f'{k} face {v["face"]:.2f}')
             if v.get('body') is not None and v['body'] < .85: fl.append(f'{k} body {v["body"]:.2f}')
             if v.get('inFrame') is False: fl.append(f'{k} out of frame')
-    if s['dur'] > 4.2: fl.append(f'hold {s["dur"]:.1f} s')
+    if s['dur'] > 4.2 and not s.get('cuts'): fl.append(f'hold {s["dur"]:.1f} s')
     return fl
 def verbs(s):
     out = []
@@ -69,14 +70,14 @@ def verbs(s):
         for x in ac: out.append(f'{k.lower()}:{x["verb"]}@{x["t"]:.1f}')
     return '; '.join(out) or '-'
 # ---- reel-sheet.png (<= 1600 px): 9 x 5 tiles
-COLS = 9; TW, TH = 140, 249; CW, CH = 158, 315; ROWS = (len(shots) + COLS - 1) // COLS; HEAD = 26
+COLS = 9; TW, TH = 140, 249; CW, CH = 158, 312; ROWS = (len(shots) + COLS - 1) // COLS; HEAD = 26
 sheet = Image.new('RGB', (COLS * CW, HEAD + ROWS * CH), (22, 24, 30)); d = ImageDraw.Draw(sheet)
 d.text((8, 6), f'REEL sea-rope: {len(shots)} shots · 1 frame per shot at its SYNC word · hard gates {"PASS" if not hard else "FAIL: " + "; ".join(hard)[:150]}', fill=(235, 235, 240), font=FH)
 for i, s in enumerate(shots):
     x = (i % COLS) * CW + 9; y = HEAD + (i // COLS) * CH; p = os.path.join(seq, 'F%05d.png' % frame_of(s))
     if os.path.exists(p): sheet.paste(Image.open(p).convert('RGB').resize((TW, TH)), (x, y))
     else: d.rectangle([x, y, x + TW, y + TH], outline=(200, 60, 60))
-    d.text((x, y + TH + 2), f'#{s["n"]}  {s["camera"]}  {s["t0"]:.1f}s +{s["dur"]:.1f}', fill=(255, 210, 120), font=FB)
+    d.text((x, y + TH + 2), f'#{s["n"]}  {s["camera"]}  {s["t0"]:.1f}s +{s["dur"]:.1f}' + (f' {len(s["cuts"])}c' if s.get('cuts') else ''), fill=(255, 210, 120), font=FB)
     lines = textwrap.wrap(s['vo'], 28)[:2]; ty = y + TH + 15
     for l in lines: d.text((x, ty), l, fill=(225, 225, 230), font=F); ty += 11
     d.text((x, ty), 'verb: ' + textwrap.shorten(verbs(s), 24, placeholder='…'), fill=(150, 200, 255), font=F); ty += 11
@@ -92,8 +93,22 @@ for s in shots:
     xs = ','.join(sorted((s.get('extras') or {}).keys())); tr = (shotInfo.get(s['id'], {}) or {}).get('trim')
     lines.append(f'#{s["n"]:>2} {s["t0"]:7.2f} +{s["dur"]:4.1f}s rows {s["rows"][0]}-{s["rows"][-1]} {s["camera"]:<7} {s["kind"]:<4} light {s["light"]:<5} verbs {verbs(s)} | {s["vo"]} | luma {f.get("luma")}' + (f' | extras {xs}' if xs else '') + (f' | trim x{tr}' if tr and abs(tr - 1) > .005 else ''))
     for x in sf: lines.append(f'      soft: {x}')
+    for c in s.get('cuts') or []:   # CAMERA.md: one line per cut (length, move + amount, height, roll, subject size %, face y/n, foreground y/n, soft flags)
+        ci = cutInfo.get(c['id'], {}); amt = f'{c["amount"]:.0f}deg' if c['move'] in ('tilt', 'pan') else f'{c["amount"] * 100:+.0f}%' if c['move'] == 'push-in' else f'{-c["amount"] * 100:+.0f}%'
+        face = '-' if ci.get('face') is None else 'y' if ci['face'] else 'n'; L = ci.get('luma'); cf = []
+        if L is not None and L < .38: cf.append(f'luma {L:.2f}')
+        if face == 'n': cf.append('no face: ' + ','.join(f'{m["id"]}:{m.get("face")}' for m in (ci.get('measured') or [])[:3] if isinstance(m, dict)))
+        lim = {'calm': 3.0, 'story': 1.8, 'action': .9}[c['beat']]
+        if c['dur'] > lim + .6: cf.append(f'{c["dur"]:.1f} s long for {c["beat"]}')
+        lines.append(f'    {c["id"]:<8} {c["t0"]:7.2f} {c["dur"]:4.2f}s {c["beat"]:<6} {c["move"]:<9} {amt:>6} punch {c["punch"] * 100:2.0f}% height {ci.get("height", "-")} pitch {ci.get("pitch", "-")} roll {c["roll"]:+.0f} size {ci.get("size", "-")}% face {face} fg {"y" if ci.get("fg") else "n"} luma {L}' + (' | soft: ' + '; '.join(cf) if cf else ''))
+        if cf: lines.append(f'      soft: {c["id"]} ' + '; '.join(cf))
 nflags = sum(1 for l in lines if l.startswith('      soft:'))
 lines.insert(2, f'SOFT FLAGS: {nflags} (shots with a flag: {sum(1 for s in shots if soft_of(s))}/{len(shots)})')
+allc = [c for s in shots for c in (s.get('cuts') or [])]
+if allc:
+    withp = [c for c in allc if cutInfo.get(c['id'], {}).get('face') is not None]; yes = [c for c in withp if cutInfo[c['id']]['face']]
+    fgc = [c for c in allc if cutInfo.get(c['id'], {}).get('fg')]; low = [c for c in allc if (cutInfo.get(c['id'], {}).get('luma') or 1) < .38]
+    lines.insert(3, f'CAMERA.md: {len(shots)} setups, {len(allc)} cuts, average cut {sum(c["dur"] for c in allc) / len(allc):.2f} s; faces in {len(yes)}/{len(withp)} cuts with people ({100 * len(yes) / max(1, len(withp)):.0f} %); foreground {len(fgc)}/{len(allc)}; cuts below luma .38: {len(low)}; moves ' + ', '.join(f'{m} {sum(1 for c in allc if c["move"] == m)}' for m in ('push-in', 'push-out', 'tilt', 'pan')) + f'; dutch {sum(1 for c in allc if c["roll"])}')
 if g['seams']['over2']: lines += ['', 'SEAMS over 2/255 (soft): ' + json.dumps(g['seams']['over2'][:10])]
 if errs: lines += ['', 'PAGE ERRORS:'] + ['  ' + e for e in errs[:12]]
 if a.plan and os.path.exists(a.plan): lines += ['', 'v2:plan (every check, reported):'] + ['  ' + l.rstrip() for l in open(a.plan).read().splitlines()[:80]]
