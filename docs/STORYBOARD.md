@@ -6,7 +6,7 @@ Script → voice → **STORYBOARD (chat)** → owner approves the board → Clau
 - The storyboard is made in the episode's Claude CHAT session (decisions live in chat), never guessed by Claude Code.
 - It replaces the BRIEF beats table as the picture spec. BRIEF.md keeps META, cast, world and VO timings.
 
-## What a board is (one entry per setup, ≤ 45 setups, ~80–110 cuts)
+## What a board is (one entry per setup, ≤ 45 setups, cuts ≈ 0.6–0.8 × voice seconds, a cut every ~1.0–1.6 s)
 A projected layout: every scene is blocked in simple R6 boxes at real positions (studs), and every panel is rendered from an exact camera, so the drawing and the numbers are the same thing. Each setup in `stories/<slug>/board/layout.json` has:
 scene · cast (who, pos, yaw, scale, pose, face) · props · camera (pos, look, vfov, roll) · size · move (push in/out, pan) · cuts (punch-ins 15 % on the CAPS words, inserts, reverses) · grade · note. Units: studs, scene-local (x east, y up, z north; yaw 0 = facing north), with anchors per scene (e.g. theatre origin = challenger stageMark).
 Pages `layout-p*.png`: frame + overhead map (camera, frustum, actors with facing, 180° line) + VO + cuts.
