@@ -8,7 +8,8 @@ Since late November we built tools instead of episodes: kits polished alone, tes
 - ONE PIPELINE. New kits plug into brief2spec as opt-in presets (camera templates, locations, verbs); never a parallel shot system.
 - PREFLIGHT = grep docs/LIBRARY.md before building anything (the R6 acting library was rebuilt by mistake).
 - SCOPE: ≤ 45 setups (~80–110 cuts, see CAMERA.md), ≤ 4 locations; reuse sets and worlds first.
-- CAMERA: docs/CAMERA.md (the Gneef camera standard) is the camera for every episode; read it before any shot work.
+- CAMERA: docs/CAMERA.md (house standard v2: Gneef pace + scale ladder + vertical 9:16 + angles carry meaning) is the camera for every episode; read it before any shot work.
+- STORYBOARD FIRST (owner 2026-12-16): docs/STORYBOARD.md. The chat session boards every setup as a projected layout (exact blocking + camera numbers in stories/<slug>/board/layout.json); the owner approves the board; Claude Code renders the reel by COPYING it, never by guessing cameras. The board is drawn ON the real world (world.json export), shown to the owner beside real-engine clay frames, and the render is held to it by a hard MATCH GATE. No manga effects.
 
 ## Verify
 1. LOOK BEFORE YOU REPORT. After a farm run, `git pull` the results commit, open the review sheet yourself (Read, ≤ 1600 px), and report what you SAW. Never report a sheet you did not open.
@@ -35,3 +36,5 @@ Since late November we built tools instead of episodes: kits polished alone, tes
 16. Family-safe: weapons only worn/at rest, never aimed or used on anyone; no blood/injury. No film/TV characters or look-alikes, whatever the store says (IP belongs to the rights holder, not the uploader); no Roblox logo.
 17. SEE BEFORE YOU PIN: never pin a catalog/store asset by its name, keyword or thumbnail colour alone; render it on a candidate sheet (with a face CU for anything on the head) and let the owner pick (CAST 4: a "straw hat" was a cat head in a watermelon).
 18. NO SETTINGS CHANGES WITHOUT THE OWNER: never change environment, network allowlist, permission or account settings on your own; stop and ask (CAST 4 added a host without asking; owner kept it, 2026-12-15).
+19. TOO CLOSE TELLS NO STORY (The Last Floor board reel, 2026-12-16, owner: "too close, faulty, lacking"): medium/medium-close by default hid every place and the story's height. Board with the scale ladder (establish → wide → medium → close; close only on key beats) and use the tall 9:16 frame for height (CAMERA.md v2).
+20. BOARD ON THE REAL WORLD (same reel, matched 26/44): the board was drawn on a toy copy of the sets, so the render could not match it. Export world.json from the engine first, draw over it, clay-check every camera before the owner approves, and enforce the MATCH GATE; a miss is fixed in the board, never by silently moving actors or cameras.

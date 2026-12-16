@@ -3,7 +3,7 @@
 ```
 You are the BOARD v2 PREP session for "THE LAST FLOOR" in NeatKnight18586/blox_story.
 Work ONLY on branch claude/noobified-last-floor (git pull first).
-READ FIRST, nothing else unless named: docs/season1/LESSONS.md (section 0), stories/last-floor/PREFLIGHT.md ("BOARD REEL VERDICT"), stories/last-floor/board/{README.md, DIRECTING.md}, engine/lflayout.js + scripts/v2/planlf.js, review/last-floor/reel-board-review.md.
+READ FIRST, nothing else unless named: docs/season1/LESSONS.md (section 0 + 19-20), docs/CAMERA.md (v2), docs/STORYBOARD.md, stories/last-floor/PREFLIGHT.md ("BOARD REEL VERDICT"), stories/last-floor/board/{README.md, DIRECTING.md}, engine/lflayout.js + scripts/v2/planlf.js, review/last-floor/reel-board-review.md.
 WHY: the reel copied board v1, and board v1 was drawn on a toy world (wrong stalk, wrong set positions, too close). The chat re-boards v2 ON the real world; you give it the real world and the tools that make the render obey the board.
 
 1. WORLD EXPORT → stories/last-floor/board/world.json, in BOARD scene-local studs (README anchors, inverse of lflayout.js), per scene RT, SK, TI-mist, TI-rain, TI-white, TI-gold, LF:

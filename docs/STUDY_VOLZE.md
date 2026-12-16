@@ -1,4 +1,5 @@
 # STUDY_VOLZE — why Volze looks premium and we look cheap, and what we do about it (owner + chat, 2026-12-03)
+> **SUPERSEDED for camera (owner 2026-12-16):** the camera findings below (fly-through, bimodal CU/super-wide sizes, V4, lens at the face) are history. The house camera is docs/CAMERA.md v2 + docs/STORYBOARD.md. The look findings still apply.
 Source: 9 Volze Shorts the owner screen-recorded (2 on 2026-11-21, 7 on 2026-12-03), studied frame by frame in chat, measured
 with scripts/v2/lookmetrics.py, and compared with our own review sheets (99nights, city 1E, realism spike). Reference footage is
 NOT in this repo (public repo, not ours); only numbers and findings are. Read this before any look, camera or hook work.

@@ -12,7 +12,8 @@ Current episode: stories/sea-rope ("The Sea Takes One Rope"): script.txt + voice
 - Hero = red bear beanie (his own cream/green outfit); the beanie is the only strong red. Sister = a normal little girl in everyday clothes (not a pirate). Knotmaster = THE CAPTAIN (original rogue captain, teal coat, cast/captain.json). Crew = remixed Creator Store pirates, calm palette, faces visible, weapons at rest only.
 
 ## The camera (owner decision 2026-12-16)
-docs/CAMERA.md: the Gneef camera standard (pace mixed by beat, every cut moves, low camera, big people, foreground layer, dutch on hook/tension, face + object, warm light + bloom + depth of field). It replaces the older shot menu / drone wides.
+docs/STORYBOARD.md (owner 2026-12-16): storyboard first — the chat session boards every setup as a projected layout (stories/<slug>/board/layout.json), the owner approves it, Claude Code renders by copying it.
+docs/CAMERA.md v2 (2026-12-16): Gneef pace + every cut moves, the SCALE LADDER (establish → wide → medium → close; close only on key beats; never too close), the vertical 9:16 frame (top = above, bottom = below, Shorts safe zone), angles carry meaning. docs/STORYBOARD.md: board on the real world (world.json), clay check, MATCH GATE. These replace the older shot menu / drone wides / "big people".
 
 ## Process (owner decision 2026-12-16, LESSONS 0)
 ONE production line for every episode: script → voice → BRIEF.md → brief2spec (new kits are opt-in presets inside it) → v2:plan → WHOLE low-res reel → owner writes ONE fix list → ONE fix round → final. Owner approves twice (reel, final). No new kit or test sheet before the reel exists. ≤ 45 shots. Farm 20 shards; the session opens its own sheet before reporting.
