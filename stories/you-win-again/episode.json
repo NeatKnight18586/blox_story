@@ -1815,30 +1815,32 @@
       "move": "push",
       "cam": {
        "pos": [
-        -23,
-        11.5,
-        -19.5
+        -19,
+        15,
+        -2
        ],
        "target": [
-        3.2,
-        8.2,
+        3,
+        6.5,
         -15.2
        ],
-       "fov": 62,
+       "fov": 58,
        "end": {
         "pos": [
-         -17,
-         9.5,
-         -17.8
+         -13.5,
+         12,
+         -5
         ],
         "target": [
-         3.6,
-         6.6,
+         3.4,
+         6,
          -15.2
         ],
-        "fov": 50
+        "fov": 48
        }
       },
+      "face": "heroKid",
+      "roll": -8,
       "stage": {
        "set": "TH",
        "actors": [
@@ -1964,6 +1966,8 @@
       },
       "move": "push",
       "cam": null,
+      "face": "heroKid",
+      "roll": 9,
       "stage": {
        "set": "TH",
        "actors": [
@@ -2056,6 +2060,8 @@
       },
       "move": "drift",
       "cam": null,
+      "face": "medusa",
+      "roll": -12,
       "stage": {
        "set": "TH",
        "actors": [
@@ -2149,6 +2155,8 @@
       },
       "move": "drift",
       "cam": null,
+      "face": "medusa",
+      "roll": 8,
       "stage": {
        "set": "TH",
        "actors": [
@@ -2227,16 +2235,35 @@
       "subjects": [
        "STATUES-R"
       ],
-      "angle": {
-       "yaw": 15,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.95,
-       "part": "all"
-      },
+      "angle": null,
+      "framing": null,
       "move": "push",
-      "cam": null,
+      "cam": {
+       "pos": [
+        24,
+        6.5,
+        -9
+       ],
+       "target": [
+        25,
+        5,
+        -22.5
+       ],
+       "fov": 50,
+       "end": {
+        "pos": [
+         24.5,
+         6,
+         -12
+        ],
+        "target": [
+         25,
+         5,
+         -22.5
+        ],
+        "fov": 44
+       }
+      },
       "stage": {
        "set": "TH",
        "actors": [],
@@ -2457,6 +2484,7 @@
       "framing": null,
       "move": "drift",
       "cam": null,
+      "face": "zeus",
       "stage": {
        "set": "AG",
        "actors": [
@@ -2511,6 +2539,7 @@
       "framing": null,
       "move": "drift",
       "cam": null,
+      "face": "zeus",
       "stage": {
        "set": "AG",
        "actors": [
@@ -2648,6 +2677,7 @@
       "framing": null,
       "move": "drift",
       "cam": null,
+      "face": "hero",
       "stage": {
        "set": "AG",
        "actors": [
@@ -2754,6 +2784,7 @@
       },
       "move": "drift",
       "cam": null,
+      "face": "hero",
       "stage": {
        "set": "AG",
        "actors": [
@@ -2949,6 +2980,7 @@
       "framing": null,
       "move": "drift",
       "cam": null,
+      "face": "teacher",
       "stage": {
        "set": "AG",
        "actors": [
@@ -3059,6 +3091,7 @@
       "framing": null,
       "move": "drift",
       "cam": null,
+      "face": "teacher",
       "stage": {
        "set": "AG",
        "actors": [
@@ -3185,6 +3218,7 @@
       },
       "move": "push",
       "cam": null,
+      "face": "hero",
       "stage": {
        "set": "AG",
        "actors": [
@@ -3266,6 +3300,7 @@
       "framing": null,
       "move": "drift",
       "cam": null,
+      "face": "hero",
       "stage": {
        "set": "AG",
        "actors": [
@@ -3492,6 +3527,7 @@
       "framing": null,
       "move": "push",
       "cam": null,
+      "face": "hero",
       "stage": {
        "set": "HO",
        "night": true,
@@ -3711,6 +3747,15 @@
       },
       "move": "push",
       "cam": null,
+      "fg": true,
+      "ots": {
+       "from": "hero",
+       "to": "mae",
+       "back": 2.2,
+       "side": 1.1,
+       "up": 0.7,
+       "fov": 36
+      },
       "stage": {
        "set": "HO",
        "night": true,
@@ -3810,6 +3855,7 @@
       },
       "move": "drift",
       "cam": null,
+      "face": "hero",
       "stage": {
        "set": "HO",
        "night": true,
@@ -3925,6 +3971,7 @@
       "framing": null,
       "move": "drift",
       "cam": null,
+      "face": "mom",
       "stage": {
        "set": "HO",
        "actors": [
@@ -3989,6 +4036,7 @@
       },
       "move": "drift",
       "cam": null,
+      "face": "mae",
       "stage": {
        "set": "HO",
        "actors": [
@@ -4086,6 +4134,7 @@
       },
       "move": "push",
       "cam": null,
+      "face": "hero",
       "stage": {
        "set": "HO",
        "actors": [
@@ -4197,6 +4246,7 @@
       "framing": null,
       "move": "drift",
       "cam": null,
+      "face": "mae",
       "stage": {
        "set": "HO",
        "actors": [
@@ -4257,6 +4307,7 @@
       "framing": null,
       "move": "drift",
       "cam": null,
+      "face": "mae",
       "stage": {
        "set": "HO",
        "actors": [
@@ -4331,6 +4382,7 @@
       },
       "move": "push",
       "cam": null,
+      "face": "hero",
       "stage": {
        "set": "HO",
        "actors": [
@@ -4425,6 +4477,7 @@
       },
       "move": "drift",
       "cam": null,
+      "face": "mae",
       "stage": {
        "set": "HO",
        "night": true,
@@ -4545,6 +4598,7 @@
         "fov": 58
        }
       },
+      "roll": 8,
       "stage": {
        "set": "TH",
        "actors": [
@@ -4663,6 +4717,8 @@
       },
       "move": "push",
       "cam": null,
+      "face": "mae",
+      "roll": -9,
       "stage": {
        "set": "TH",
        "dial": {
@@ -4721,6 +4777,7 @@
       "framing": null,
       "move": "push",
       "cam": null,
+      "roll": -9,
       "stage": {
        "set": "TH",
        "hideCrowd": true,
@@ -4781,6 +4838,8 @@
       },
       "move": "push",
       "cam": null,
+      "face": "mae",
+      "roll": 8,
       "stage": {
        "set": "TH",
        "actors": [
@@ -4841,6 +4900,8 @@
       },
       "move": "push",
       "cam": null,
+      "face": "medusa",
+      "roll": 8,
       "stage": {
        "set": "TH",
        "actors": [
@@ -4919,6 +4980,8 @@
       },
       "move": "push",
       "cam": null,
+      "face": "hero",
+      "roll": -10,
       "stage": {
        "set": "TH",
        "actors": [
@@ -4965,6 +5028,7 @@
       },
       "move": "push",
       "cam": null,
+      "roll": -10,
       "stage": {
        "set": "TH",
        "actors": [
@@ -5036,6 +5100,8 @@
       },
       "move": "drift",
       "cam": null,
+      "face": "mom",
+      "roll": 9,
       "stage": {
        "set": "TH",
        "actors": [
@@ -5132,6 +5198,8 @@
       },
       "move": "push",
       "cam": null,
+      "face": "mae",
+      "roll": -8,
       "stage": {
        "set": "TH",
        "actors": [
@@ -5180,6 +5248,8 @@
       "framing": null,
       "move": "push",
       "cam": null,
+      "face": "hero",
+      "roll": -8,
       "stage": {
        "set": "TH",
        "actors": [
@@ -5259,30 +5329,31 @@
       "move": "push",
       "cam": {
        "pos": [
-        -17,
-        24,
-        17
+        17,
+        10,
+        -1.5
        ],
        "target": [
-        0,
-        8.5,
-        -15.4
+        -0.5,
+        9,
+        -15.5
        ],
-       "fov": 56,
+       "fov": 62,
        "end": {
         "pos": [
-         -12,
-         20,
-         8
+         13,
+         9,
+         -4.5
         ],
         "target": [
-         0,
-         8,
-         -15.4
+         -0.5,
+         8.5,
+         -15.5
         ],
-        "fov": 50
+        "fov": 56
        }
       },
+      "face": "heroKid",
       "stage": {
        "set": "TH",
        "actors": [
@@ -5370,6 +5441,7 @@
       },
       "move": "push",
       "cam": null,
+      "face": "heroKid",
       "stage": {
        "set": "TH",
        "actors": [
@@ -5502,12 +5574,13 @@
       "framing": null,
       "move": "drift",
       "cam": null,
+      "face": "maeKid",
       "stage": {
        "set": "TH",
        "actors": [
         {
          "id": "maeKid",
-         "at": "SEAT:2:19",
+         "at": "SEAT:5:26",
          "yawDeg": 180,
          "poses": [
           [
@@ -5666,6 +5739,7 @@
       },
       "move": "push",
       "cam": null,
+      "face": "mae",
       "stage": {
        "set": "HO",
        "night": true,
@@ -5764,6 +5838,7 @@
       },
       "move": "push",
       "cam": null,
+      "face": "mae",
       "stage": {
        "set": "TH",
        "actors": [
@@ -5866,6 +5941,7 @@
       },
       "move": "push",
       "cam": null,
+      "face": "medusa",
       "stage": {
        "set": "TH",
        "actors": [
@@ -5915,6 +5991,7 @@
       },
       "move": "push",
       "cam": null,
+      "face": "hero",
       "stage": {
        "set": "TH",
        "actors": [
@@ -5989,15 +6066,35 @@
       "subjects": [
        "STATUES"
       ],
-      "angle": {
-       "yaw": 15,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.8
-      },
+      "angle": null,
+      "framing": null,
       "move": "drift",
-      "cam": null,
+      "cam": {
+       "pos": [
+        -24,
+        6.5,
+        -9
+       ],
+       "target": [
+        -25,
+        5,
+        -22.5
+       ],
+       "fov": 50,
+       "end": {
+        "pos": [
+         -24.5,
+         6,
+         -12
+        ],
+        "target": [
+         -25,
+         5,
+         -22.5
+        ],
+        "fov": 44
+       }
+      },
       "stage": {
        "set": "TH",
        "actors": []
@@ -6009,15 +6106,35 @@
       "subjects": [
        "BEANIE"
       ],
-      "angle": {
-       "yaw": 10,
-       "el": 1
-      },
-      "framing": {
-       "fill": 0.8
-      },
+      "angle": null,
+      "framing": null,
       "move": "drift",
-      "cam": null,
+      "cam": {
+       "pos": [
+        17.4,
+        6.2,
+        -12
+       ],
+       "target": [
+        17.4,
+        5.4,
+        -22.5
+       ],
+       "fov": 34,
+       "end": {
+        "pos": [
+         17.4,
+         6,
+         -14
+        ],
+        "target": [
+         17.4,
+         5.4,
+         -22.5
+        ],
+        "fov": 28
+       }
+      },
       "stage": {
        "set": "TH",
        "actors": []
@@ -6037,6 +6154,7 @@
       "framing": null,
       "move": "drift",
       "cam": null,
+      "face": "medusa",
       "stage": {
        "set": "TH",
        "actors": [
@@ -6234,6 +6352,7 @@
       "framing": null,
       "move": "push",
       "cam": null,
+      "roll": 10,
       "stage": {
        "set": "TH",
        "actors": [
@@ -6284,6 +6403,7 @@
       },
       "move": "push",
       "cam": null,
+      "roll": 10,
       "stage": {
        "set": "TH",
        "actors": [
@@ -6418,6 +6538,8 @@
         "fov": 52
        }
       },
+      "face": "hero",
+      "roll": -8,
       "stage": {
        "set": "TH",
        "actors": [
@@ -6472,6 +6594,8 @@
       },
       "move": "drift",
       "cam": null,
+      "face": "hero",
+      "roll": -10,
       "stage": {
        "set": "TH",
        "actors": [
@@ -6558,6 +6682,16 @@
       },
       "move": "push",
       "cam": null,
+      "fg": true,
+      "ots": {
+       "from": "hero",
+       "to": "medusa",
+       "back": 3.4,
+       "side": 0.9,
+       "up": 1.2,
+       "fov": 56,
+       "dy": 1
+      },
       "stage": {
        "set": "TH",
        "actors": [
@@ -6662,6 +6796,16 @@
       },
       "move": "push",
       "cam": null,
+      "fg": true,
+      "ots": {
+       "from": "hero",
+       "to": "medusa",
+       "back": 3.4,
+       "side": 0.9,
+       "up": 1.2,
+       "fov": 56,
+       "dy": 1
+      },
       "stage": {
        "set": "TH",
        "actors": [
@@ -6881,6 +7025,7 @@
       },
       "move": "drift",
       "cam": null,
+      "face": "mom",
       "stage": {
        "set": "TH",
        "actors": [
@@ -6985,6 +7130,7 @@
       "framing": null,
       "move": "drift",
       "cam": null,
+      "face": "zeus",
       "stage": {
        "set": "TH",
        "actors": [
@@ -7048,6 +7194,7 @@
       "framing": null,
       "move": "drift",
       "cam": null,
+      "face": "medusa",
       "stage": {
        "set": "TH",
        "actors": [
@@ -7227,6 +7374,15 @@
       "framing": null,
       "move": "drift",
       "cam": null,
+      "fg": true,
+      "ots": {
+       "from": "hero",
+       "to": "mae",
+       "back": 2.2,
+       "side": 1.1,
+       "up": 0.7,
+       "fov": 36
+      },
       "stage": {
        "set": "HO",
        "night": true,
@@ -7341,6 +7497,7 @@
       },
       "move": "drift",
       "cam": null,
+      "face": "mae",
       "stage": {
        "set": "HO",
        "night": true,
@@ -7404,6 +7561,7 @@
       },
       "move": "drift",
       "cam": null,
+      "face": "hero",
       "stage": {
        "set": "HO",
        "night": true,

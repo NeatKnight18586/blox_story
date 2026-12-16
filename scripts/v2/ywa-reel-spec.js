@@ -57,7 +57,7 @@ export function ywaReelSpec(brief, cues, {slug, words, end = null, script = ''})
     for (const s of subs) { const k = s.toUpperCase().replace(/[^A-Z -]/g, '').trim(); if (!(k in SUBJECT) && !(k in ROLE) && !/STATUES?|CROWD|TOWNSFOLK|TABLE|BANNER|KIDS?|BUS|JAR|SNAKE|HAIR|FEET|HAND|CLASS|STUDENTS|PLATES?|MIRROR|PLINTH|SUNDIAL/.test(k)) soft.push(`${R}: subject "${s}" has no stage mapping (the staging preset decides what is shown)`); }
     const dur = +(Math.min(c1 + .4, end0) - at).toFixed(3), syncT = +(hit.start - at).toFixed(3), stress = stressAll.filter(x => x.t >= c0 - .3 && x.t < c1 + .3).map(x => +(x.t - at).toFixed(3));
     shots.push({id: 'S' + String(n).padStart(2, '0'), n, t0: at, c0, c1, vo: r.vo, mood: r.mood, size: r.size, move: mv, loc, night: !!P.night, out: !!P.out, sync: {word: sw, t: +hit.start.toFixed(3), local: syncT}, stress, punch: [...new Set([syncT, ...stress])].sort((a, b) => a - b), notes: (r.notes ?? '').slice(0, 400),
-      views: P.views.map((v, k, all) => ({from: v.from ?? 0, type: v.type ?? TYPE_OF_SIZE[r.size], subjects: v.subjects, angle: v.angle ?? null, framing: v.framing ?? null, move: v.move ?? mv, cam: v.cam ?? null, stage: v.stage, ...(k === 0 ? {} : {})})),
+      views: P.views.map((v, k, all) => ({from: v.from ?? 0, type: v.type ?? TYPE_OF_SIZE[r.size], subjects: v.subjects, angle: v.angle ?? null, framing: v.framing ?? null, move: v.move ?? mv, cam: v.cam ?? null, ...(v.face ? {face: v.face} : {}), ...(v.gain != null ? {gain: v.gain} : {}), ...(v.roll ? {roll: v.roll} : {}), ...(v.fg ? {fg: true} : {}), ...(v.ots ? {ots: v.ots} : {}), stage: v.stage, ...(k === 0 ? {} : {})})),
       assume: P.assume ?? [], miss: P.miss ?? []});
   });
   if (!rows.length) E('BEATS', 'no table rows');
