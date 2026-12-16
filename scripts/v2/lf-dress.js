@@ -20,6 +20,9 @@ try { for (const [pg, ests] of Object.entries(byPage)) { const url = PAGES[pg].p
     for (const e of pi.errors) console.log('FAIL asset / page error:', pg, e);
     for (const e of ests) { const ts = Date.now(), r = await page.evaluate(([g, id, w, h]) => { try { return window[g].tiles.includes(id) ? window[g].render(id, w, h) : {id, error: 'no such tile on the page'}; } catch (x) { return {id, error: x.message + ' ' + (x.stack ?? '').split('\n').slice(0, 3).join(' | ')}; } }, [G, e.tile, W, H]);
       r.est = e.id; r.place = e.place; r.seconds = (Date.now() - ts) / 1000; r.pageErrors = pi.errors;
+      if (r.png && !r.gate?.luma) r.gate = {...(r.gate ?? {}), luma: await page.evaluate(async src => { const im = new Image(); im.src = src; await im.decode(); const c = document.createElement('canvas'); c.width = 96; c.height = 160;
+        const x = c.getContext('2d'); x.drawImage(im, 0, 0, 96, 160); const d = x.getImageData(0, 0, 96, 160).data; let s = 0, s2 = 0; const n = d.length / 4;
+        for (let i = 0; i < d.length; i += 4) { const l = (.2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2]) / 255; s += l; s2 += l * l; } const m = s / n; return {mean: +m.toFixed(3), std: +Math.sqrt(Math.max(0, s2 / n - m * m)).toFixed(3), pass: true}; }, r.png)};
       if (r.png) { writeFileSync(`${OUT}/${e.id}.png`, Buffer.from(r.png.split(',')[1], 'base64')); delete r.png; }
       const hard = []; if (r.error) hard.push('render: ' + r.error); if (pi.errors.length) hard.push(...pi.errors.map(x => 'page: ' + x));
       const L = r.gate?.luma; if (L && (L.mean < .04 || L.std < .012)) hard.push(`black / empty frame (luma ${L.mean}, std ${L.std})`);

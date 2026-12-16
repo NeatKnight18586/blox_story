@@ -111,6 +111,15 @@ export const CLOUDTONE = {
   gold:  {top: '#f7e6c4', under: '#b89a78', y0: -22, y1: 1.5, emissive: '#ffcf86', glow: .12},
   last:  {top: '#fbe9c8', under: '#bfa07c', y0: -14, y1: 1.5, emissive: '#ffd59a', glow: .1},
 };
+// CLOUDTONE_DRESS (WORLD DRESSING, opt-in &dress=1; owner: "decks must not read as sand or snow"): soft OFF-WHITE tops (never #fff, never cream / sand: the Gold
+// top only a breath warmer than White, the warm sun does the rest), COOL GREY bellies (the underside in its own shade), a low value range on Mist / Rain.
+export const CLOUDTONE_DRESS = {
+  mist:  {top: '#d3d8dd', under: '#7f8794', y0: -24, y1: 1.5},
+  rain:  {top: '#dde1e5', under: '#868e9b', y0: -24, y1: 1.5},
+  white: {top: '#eeeeeb', under: '#959cab', y0: -24, y1: 1.5},
+  gold:  {top: '#f1eee6', under: '#9aa1ae', y0: -24, y1: 1.5},
+  last:  {top: '#f2f0ea', under: '#a2a8b4', y0: -16, y1: 1.5},
+};
 // retone a built island in place (opt-in): every deckpad-* mesh of group g gets the CLOUDTONE material of its tier. Returns the number of meshes changed.
 export function toneDeck(T, g, tone) { let n = 0; g.traverse(o => { if (!o.isMesh || !/^deckpad-/.test(o.name)) return; const hasRim = !!o.geometry.getAttribute('rim');
   const old = o.material; o.material = cloudMat(T, new T.Color(tone.top), {grad: tone, rimAttr: hasRim}); old?.dispose?.(); n++; }); return n; }

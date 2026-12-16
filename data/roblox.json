@@ -1697,6 +1697,25 @@
   "minutes": 14,
   "maxBytes": 30000000
  },
+ "dressMarket": {
+  "_doc": "WORLD DRESSING (THE LAST FLOOR, Roots square): toolbox search words for free Creator Store market-stall MODELS (roblox-fetch --towns-discover --section dressMarket, digested UNTOUCHED); engine/fixtures/lastfloor/dress.js pickStalls takes the first 3 digested ones whose size fits a stall (no text / brand parts), in search order. Nothing pinned.",
+  "keywords": [
+   "market stall",
+   "fruit stall",
+   "vegetable stand",
+   "market stand",
+   "food stall",
+   "medieval market stall"
+  ],
+  "size": [
+   4,
+   40
+  ],
+  "perKeyword": 5,
+  "max": 18,
+  "minutes": 12,
+  "maxBytes": 12000000
+ },
  "candidates": [
   {
    "id": 14921100234,

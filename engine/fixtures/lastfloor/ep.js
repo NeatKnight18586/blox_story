@@ -27,7 +27,7 @@ export async function installEpisode(host) {
   if (GN) { const need = new Set(); for (const s of shots.filter(mine)) { if (s.swap) need.add(s.swap); for (const w of s.with ?? []) need.add(w.role); if (SETUPS[s.setup]?.actor === 'hero' || s.subject === 'hero') need.add('hero'); }
     for (const role of need) { try { roleActors[role] = role === 'hero' ? host.actors().hero : await host.castActor(role); } catch (e) { host.errors.push(`cast ${role}: ${e.message}`); } } }
   // CLOUDTONE (opt-in, REEL 2 fix 6): the tier islands on this page retoned once (darker belly, off-white lit top, warm Gold) so they read as cloud, not snow
-  if (GN) { const isl = []; host.scene.traverse(o => { const m = /^deckisland-(\w+)$/.exec(o.name ?? ''); if (m && CLOUDTONE[m[1]]) isl.push([o, m[1]]); }); for (const [o, k] of isl) toneDeck(T, o, CLOUDTONE[k]); }
+  if (GN) { const isl = [], CT = host.cloudTone ?? CLOUDTONE; host.scene.traverse(o => { const m = /^deckisland-(\w+)$/.exec(o.name ?? ''); if (m && CT[m[1]]) isl.push([o, m[1]]); }); for (const [o, k] of isl) toneDeck(T, o, CT[k]); }
   const PROPS = {};   // existing in-repo props, built once per page (parts/tierprops.js puddles, parts/sets4/props6.js photoFrame2, parts/sets4/props7.js crate)
   async function propOf(kind) { if (PROPS[kind]) return PROPS[kind]; let g = null;
     if (kind === 'puddles') g = (await import('../../../parts/tierprops.js')).puddles(T, [[1.6, 0, .8, 1.1], [-1.4, 0, 1.6, .8], [.3, 0, 2.6, .6]]);

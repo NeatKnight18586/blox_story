@@ -14,13 +14,25 @@ export const PRESET = 'lastfloor';
 export const TOWN = 89668928964280;
 export const PICKS = {mist: [84549432, 17811728329], rain: [100180827708289], white: [138194213064990], gold: [11882184982]};   // W-SETS 2 best per tier (run 49602971355)
 const HW = 'engine/fixtures/lastfloor/hookworld.html';
+// WORLD DRESSING (owner-approved pass after REEL 2): every reel page carries `&dress=1` (engine/fixtures/lastfloor/dress.js on hookworld: the Roots square, the town
+// ring, crowds, leaves, every tier island dressed; rig3c: the hug fix). lfTiers also gets the row-3 ground (green4 + the far land) so the world below every tier is real.
+export const DRESSED = true;
+const DR = DRESSED ? '&dress=1' : '';
 export const PAGES = {
-  lfBase: {place: 'ROOTS', page: `${HW}?set=hp&rows=1,2&towns=${TOWN}`},
-  lfHigh: {place: 'STALK', page: `${HW}?set=hp&rows=3&towns=${TOWN}&haze=lastfloor3k2&land=1&cshadow=1&ground=green4`},
-  lfTiers: {place: 'TIERS', page: `${HW}?set=sets&w2=1&towns=${TOWN}&sets=` + Object.entries(PICKS).map(([k, v]) => `${k}:${v.join(',')}`).join(';')},
+  lfBase: {place: 'ROOTS', page: `${HW}?set=hp&rows=1,2&towns=${TOWN}${DR}`},
+  lfHigh: {place: 'STALK', page: `${HW}?set=hp&rows=3&towns=${TOWN}&haze=lastfloor3k2&land=1&cshadow=1&ground=green4${DR}`},
+  lfTiers: {place: 'TIERS', page: `${HW}?set=sets&w2=1&towns=${TOWN}&sets=` + Object.entries(PICKS).map(([k, v]) => `${k}:${v.join(',')}`).join(';') + (DRESSED ? '&land=1&ground=green4' + DR : '')},
   lfGiant: {place: 'LAST FLOOR', page: 'engine/fixtures/lastfloor/rig3c.html?giant=v3d'},
-  lfSky: {place: 'LAST FLOOR', page: 'engine/fixtures/lastfloor/rig3c.html?giant=v3d&world=1'},   // REEL 2 (opt-in &world=1): the SAME locked giant, hugging the stalk above the top cloud (rig3 T11 staging)
+  lfSky: {place: 'LAST FLOOR', page: `engine/fixtures/lastfloor/rig3c.html?giant=v3d&world=1${DR}`},   // REEL 2 (opt-in &world=1): the SAME locked giant, hugging the stalk above the top cloud (rig3 T11 staging)
 };
+// the ESTABLISH frame Reel 3 opens each place with (a fixed setup per place: the whole dressed place, a character visible): scripts/v2/lf-dress.js renders these
+export const ESTABLISH = [
+  {id: 'EST_ROOTS', place: 'ROOTS', page: 'lfBase', tile: 'EST_ROOTS'},
+  {id: 'EST_STALK', place: 'STALK', page: 'lfHigh', tile: 'EST_STALK'},
+  {id: 'EST_TIERS', place: 'TIERS', page: 'lfTiers', tile: 'EST_TIERS'},
+  {id: 'EST_GOLD', place: 'TIERS', page: 'lfTiers', tile: 'EST_GOLD'},
+  {id: 'EST_GIANT', place: 'LAST FLOOR', page: 'lfSky', tile: 'EST_GIANT'},
+];
 const S = (page, actor = null, o = {}) => ({page, actor, ...o});
 export const SETUPS = {
   R1a: S('lfBase', 'hero', {approved: 'HOOK row 1'}), FREF: S('lfBase', 'hero'), R2a: S('lfBase', 'hero', {u: true}), R2b: S('lfBase', 'hero', {u: true, approved: 'HOOK row 2'}), R2c: S('lfBase', 'hero', {u: true}),
@@ -28,6 +40,7 @@ export const SETUPS = {
   ...Object.fromEntries(['MIST', 'RAIN', 'WHITE', 'GOLD'].flatMap(T => [[`${T}_W1`, S('lfTiers', 'kid', {tier: T.toLowerCase()})], [`${T}_G`, S('lfTiers', 'kid', {tier: T.toLowerCase()})], [`LADDER_${T}`, S('lfTiers', 'kid', {tier: T.toLowerCase()})]])),
   TILT_0: S('lfTiers', 'kid', {tier: 'gold', lean: 0}), TILT_8: S('lfTiers', 'kid', {tier: 'gold', lean: 8}), TILT_B: S('lfTiers', 'kid', {tier: 'gold', lean: 'bend'}),
   ...Object.fromEntries(['G1', 'G2', 'G4', 'G7', 'G20', 'G37', 'G39'].map(k => [k, S('lfSky', k === 'G37' ? 'hero' : null)])), G6: S('lfSky', null, {strip: ['G6a', 'G6b', 'G6c', 'G6d', 'G6e', 'G6f']}),   // REEL 2 giant-in-his-world tiles
+  ...(DRESSED ? {EST_ROOTS: S('lfBase', 'hero'), EST_STALK: S('lfHigh'), EST_TIERS: S('lfTiers'), EST_GOLD: S('lfTiers'), EST_GIANT: S('lfSky', 'hero')} : {}),   // WORLD DRESSING establish setups
   H1: S('lfGiant'), H2: S('lfGiant'), H3: S('lfGiant'), H4: S('lfGiant'), H5: S('lfGiant'), H7: S('lfGiant'), H6: S('lfGiant', null, {strip: ['H6a', 'H6b', 'H6c', 'H6d', 'H6e', 'H6f']}),
 };
 export const MOVES = ['static', 'push', 'pull', 'drift', 'rise', 'tile', 'tilt', 'pan'];

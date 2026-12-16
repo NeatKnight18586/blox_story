@@ -1,5 +1,5 @@
 {
  "place": "TIERS",
- "page": "engine/fixtures/lastfloor/hookworld.html?set=sets&w2=1&towns=89668928964280&sets=mist:84549432,17811728329;rain:100180827708289;white:138194213064990;gold:11882184982",
+ "page": "engine/fixtures/lastfloor/hookworld.html?set=sets&w2=1&towns=89668928964280&sets=mist:84549432,17811728329;rain:100180827708289;white:138194213064990;gold:11882184982&land=1&ground=green4&dress=1",
  "note": "THE LAST FLOOR reel page (engine/presets/lastfloor.js PAGES): rendered by its own fixture page + engine/fixtures/lastfloor/ep.js (&ep=<segment spec>)"
 }

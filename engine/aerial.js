@@ -108,6 +108,14 @@ export const TIERHAZE = {
   white: {y: [625, 770], rho: 3.0e-4, k: 1.0, tint: [1, 1, 1]},
   gold:  {y: [845, 990], rho: 0, k: 1.0, tint: [1, 1, 1]},
 };
+// TIERHAZE_DRESS (WORLD DRESSING, opt-in &dress=1): the same slabs, lighter and thinner, so a camera on Mist / Rain still sees the world through the air (REEL 2's
+// "grey studio walls" were the slab colour at lo × .42 filling every horizontal view); Mist stays the dimmest and coolest, Rain grey-blue, White a veil, Gold clear.
+export const TIERHAZE_DRESS = {
+  mist:  {y: [175, 340], rho: 1.1e-3, k: .78, tint: [.93, .98, 1.06]},
+  rain:  {y: [400, 555], rho: 6.0e-4, k: .86, tint: [.96, .99, 1.03]},
+  white: {y: [625, 770], rho: 1.5e-4, k: 1.0, tint: [1, 1, 1]},
+  gold:  {y: [845, 990], rho: 0, k: 1.0, tint: [1, 1, 1]},
+};
 export const tierHaze = (lo, H = TIERHAZE) => Object.entries(H).filter(([, h]) => h.rho > 0).map(([name, h]) => ({name, y: [...h.y], rho: h.rho, col: [lo.r * h.k * h.tint[0], lo.g * h.k * h.tint[1], lo.b * h.k * h.tint[2]]}));
 // pure twin: the slab length of the segment c → p inside [y0, y1]
 export function slabLen(c, p, y) { const L = Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]), dy = p[1] - c[1];

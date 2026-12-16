@@ -1496,6 +1496,69 @@ jobs:
           git add review/last-floor
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
           git diff --cached --quiet || { git commit -m "REEL 2 (THE LAST FLOOR): farm reel + sheet + plan (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 10)); done; }
+  # WORLD DRESSING (THE LAST FLOOR; request keyword `lfdress`): ONE job. Restores the REEL 2 cache, fetches what the reel pages need (Face Pack, hero, cast pins,
+  #   Roots town, the W-SETS 2 sections) + the Roots market stalls (--towns-discover --section dressMarket), then scripts/v2/lf-dress.js renders the 5 ESTABLISH
+  #   frames through the reel pages (engine/presets/lastfloor.js PAGES, &dress=1) → review/last-floor/dress-establish.png (<= 1600 px) + dress/dress.json + logs;
+  #   ALWAYS commits (never assets/roblox).
+  lfdress:
+    needs: lfsetsreq
+    if: contains(needs.lfsetsreq.outputs.line, 'lfdress')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - uses: actions/cache/restore@v4
+        with: {path: renders/cache/assets, key: 'cc0-${{ hashFiles(''assets/realism.json'') }}'}
+      - uses: actions/cache/restore@v4
+        with: {path: assets/roblox, key: 'roblox-lfdress-none', restore-keys: "roblox-lfdress-\nroblox-lfreel2-\nroblox-lfsets2-\nroblox-"}
+      - name: Fetch (Face Pack, hero, cast pins, Roots town, tier sections, market stalls)
+        env: {ROBLOX_API_KEY: '${{ secrets.ROBLOX_API_KEY }}'}
+        run: |
+          mkdir -p renders/lfdress; npm ci
+          TSE="$RUNNER_TEMP/tse"; SHA=$(python3 -c "import json; print(json.load(open('data/roblox.json'))['tse']['commit'])")
+          git init -q "$TSE" && git -C "$TSE" fetch -q --depth 1 https://github.com/CocajolaOffical/town-story-engine "$SHA" && git -C "$TSE" checkout -q FETCH_HEAD
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --verify --facepack --report renders/lfdress/roblox.json | tail -3 | tee renders/lfdress/prep.txt
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --cast --report renders/lfdress/hero.json | tail -3 | tee -a renders/lfdress/prep.txt
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --pinned lastfloorCast3 --store --report renders/lfdress/pinned.json 2>&1 | tail -20 | tee -a renders/lfdress/prep.txt
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --towns --report renders/lfdress/towns.json | tail -8 | tee -a renders/lfdress/prep.txt
+          for id in 84549432 17811728329 100180827708289 138194213064990 11882184982; do ls assets/roblox | grep -q "$id" && echo "pick $id: cached" || echo "pick $id: NOT IN CACHE"; done | tee renders/lfdress/picks.txt
+          grep -q "NOT IN CACHE" renders/lfdress/picks.txt && for S in setsMist2 setsRain2 setsWhite2 setsGold2; do node scripts/v2/roblox-fetch.js --tse "$TSE" --towns-discover --section $S --report renders/lfdress/discover-$S.json 2>&1 | tail -4; done | tee -a renders/lfdress/prep.txt || echo "W-SETS 2 picks all cached"
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --towns-discover --section dressMarket --report renders/lfdress/discover-dressMarket.json 2>&1 | tail -30 | tee renders/lfdress/market.txt
+          cp assets/roblox/dressMarket.json renders/lfdress/dressMarket.json 2>/dev/null || echo "dressMarket.json NOT WRITTEN" | tee -a renders/lfdress/market.txt
+          du -sh assets/roblox
+      - name: Save the cache under this run's own key
+        if: always()
+        uses: actions/cache/save@v4
+        with: {path: assets/roblox, key: 'roblox-lfdress-${{ github.run_id }}-${{ github.run_attempt }}'}
+      - name: Render the 5 ESTABLISH frames through the reel pages
+        run: |
+          for i in 1 2 3 4; do python3 scripts/v2/fetch-assets.py && break; echo "fetch-assets retry $i"; sleep $((i * 20)); done
+          npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
+          node scripts/v2/lf-dress.js --out renders/lfdress/frames --w 540 --h 960 2>&1 | grep -v "Failed to load resource" | tail -60 | tee renders/lfdress/render-log.txt
+      - name: WORLD DRESSING commit (always) - sheet, dress.json, logs, even on failure
+        if: always()
+        run: |
+          pip install --break-system-packages pillow >/dev/null 2>&1 || pip install pillow
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
+          mkdir -p review/last-floor/dress
+          python3 - <<'PY'
+          import os
+          from PIL import Image, ImageDraw
+          ids = ['EST_ROOTS', 'EST_STALK', 'EST_TIERS', 'EST_GOLD', 'EST_GIANT']; W, H = 320, 569
+          sheet = Image.new('RGB', (W * len(ids), H), (60, 60, 60)); d = ImageDraw.Draw(sheet)
+          for k, i in enumerate(ids):
+              p = f'renders/lfdress/frames/{i}.png'
+              if os.path.exists(p): sheet.paste(Image.open(p).convert('RGB').resize((W, H)), (k * W, 0))
+              else: d.rectangle([k * W + 4, 4, k * W + W - 5, H - 5], outline=(120, 120, 120), width=3)
+          sheet.save('review/last-floor/dress-establish.png'); print('sheet', sheet.size)
+          PY
+          cp renders/lfdress/frames/dress.json review/last-floor/dress/dress.json 2>/dev/null || true
+          cp renders/lfdress/*.txt review/last-floor/dress/ 2>/dev/null || true; cp renders/lfdress/dressMarket.json review/last-floor/dress/ 2>/dev/null || true
+          git add review/last-floor/dress-establish.png review/last-floor/dress
+          if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
+          git diff --cached --quiet || { git commit -m "WORLD DRESSING (THE LAST FLOOR): farm establish frames + sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 10)); done; }
   lfsets2:
     needs: [lfsetsreq, lfsets2prep]
     if: always() && !cancelled() && contains(needs.lfsetsreq.outputs.line, 'lfsets2')
