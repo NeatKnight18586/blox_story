@@ -9,6 +9,7 @@ Since late November we built tools instead of episodes: kits polished alone, tes
 - PREFLIGHT = grep docs/LIBRARY.md before building anything (the R6 acting library was rebuilt by mistake).
 - SCOPE: ≤ 45 setups (~80–110 cuts, see CAMERA.md), ≤ 4 locations; reuse sets and worlds first.
 - CAMERA: docs/CAMERA.md (the Gneef camera standard) is the camera for every episode; read it before any shot work.
+- STORYBOARD FIRST (owner 2026-12-16): docs/STORYBOARD.md. The chat session boards every setup as a projected layout (exact blocking + camera numbers in stories/<slug>/board/layout.json); the owner approves the board; Claude Code renders the reel by COPYING it, never by guessing cameras. No manga effects.
 
 ## Verify
 1. LOOK BEFORE YOU REPORT. After a farm run, `git pull` the results commit, open the review sheet yourself (Read, ≤ 1600 px), and report what you SAW. Never report a sheet you did not open.
