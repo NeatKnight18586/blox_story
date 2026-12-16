@@ -17,9 +17,9 @@ const HW = 'engine/fixtures/lastfloor/hookworld.html';
 // WORLD DRESSING (owner-approved pass after REEL 2): every reel page carries `&dress=1` (engine/fixtures/lastfloor/dress.js on hookworld: the Roots square, the town
 // ring, crowds, leaves, every tier island dressed; rig3c: the hug fix). lfTiers also gets the row-3 ground (green4 + the far land) so the world below every tier is real.
 export const DRESSED = true;
-const DR = DRESSED ? '&dress=1' : '';
+const DR = DRESSED ? '&dress=1' : '', DRB = DRESSED ? '&land=1&ground=green4' : '';   // WORLD DRESSING: Roots gets the far land + the green4 meadow (grass beyond the mud)
 export const PAGES = {
-  lfBase: {place: 'ROOTS', page: `${HW}?set=hp&rows=1,2&towns=${TOWN}${DR}`},
+  lfBase: {place: 'ROOTS', page: `${HW}?set=hp&rows=1,2&towns=${TOWN}${DRB}${DR}`},
   lfHigh: {place: 'STALK', page: `${HW}?set=hp&rows=3&towns=${TOWN}&haze=lastfloor3k2&land=1&cshadow=1&ground=green4${DR}`},
   lfTiers: {place: 'TIERS', page: `${HW}?set=sets&w2=1&towns=${TOWN}&sets=` + Object.entries(PICKS).map(([k, v]) => `${k}:${v.join(',')}`).join(';') + (DRESSED ? '&land=1&ground=green4' + DR : '')},
   lfGiant: {place: 'LAST FLOOR', page: 'engine/fixtures/lastfloor/rig3c.html?giant=v3d'},

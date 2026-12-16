@@ -30,7 +30,8 @@ export const DRESS = {
   leaves: {rings: [{y: 38, n: 6, len: 46, az0: 10, people: 2}, {y: 96, n: 5, len: 52, az0: 40, people: 2}], tierBelow: 34, tierAbove: 26, perTier: [5, 3], len: [64, 50], people: 'scarf'},
   tiers: {extra: {mist: 2, rain: 2, white: 1}, crowd: 20, seed: 17, gap: 70},   // extra buildings per tier (round the ring, away from the W-SETS 2 set), people per tier
   gold: {banners: 8, bannerScale: 2.2},
-  est: {roots: {back: 118, side: -38, camH: 13, aimIn: 60, aimH: 50, fov: 60}, stalk: {az: 70, dist: 640, y: 250, aimY: 430, fov: 52}, tiers: {az: 120, dist: 760, y: 560, aimY: 590, fov: 56}, gold: {fov: 52}},
+  mud: {r: 1.5, lobe: .22, color: '#4a3a2b'},   // × the root flare
+  est: {roots: {back: 100, camH: 15, aimIn: 120, aimH: 34, fov: 62, townIn: 15, hero: 52}, stalk: {az: 70, dist: 1050, y: 360, aimY: 600, fov: 58}, tiers: {az: 120, dist: 760, y: 560, aimY: 590, fov: 56}, gold: {fov: 52}},
 };
 const D = Math.PI / 180, POSES = ['idle', 'idle', 'idle', 'point', 'wave', 'hips', 'idle', 'phone'].filter(p => p !== 'phone');
 
@@ -91,6 +92,11 @@ export async function installDress(c) {
   const at = (x, z) => O.clone().addScaledVector(tan, x).addScaledVector(out, z);   // square-local: x along the ring, z outward (+ away from the stalk)
   const face = (p, q) => Math.atan2(q.x - p.x, q.z - p.z);
   const place = (obj, p, yaw, y = 0) => { obj.position.set(p.x, y, p.z); obj.rotation.set(0, yaw, 0); roots.add(obj); obj.updateMatrixWorld(true); return obj; };
+  // the mud round the roots (a lobed disc under the root flare; the page's green4 meadow beyond): plain material, seeded lobes
+  { const M = DRESS.mud, N = 160, sh = new T.Shape(); for (let k = 0; k <= N; k++) { const a = k / N * Math.PI * 2, r = STALK_R * (M.r + M.lobe * (Math.sin(a * 3 + 1.3) * .6 + Math.sin(a * 7 + .4) * .3 + Math.sin(a * 13) * .1));
+      k ? sh.lineTo(Math.cos(a) * r, Math.sin(a) * r) : sh.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
+    const mud = new T.Mesh(new T.ShapeGeometry(sh, 2).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({color: M.color, roughness: .82, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2}));
+    mud.name = 'ground-mud'; mud.position.y = .04; mud.receiveShadow = true; roots.add(mud); R.placed.push({prop: 'mud (in-repo disc)'}); }
   // the market stalls (Creator Store via the farm's toolbox search; picked by size, untouched)
   const mrep = await (await fetch(new URL('assets/roblox/dressMarket.json', base)).catch(() => null))?.json?.().catch(() => null) ?? null, picks = pickStalls(mrep);
   if (picks.length < 2 && !DEV) errors.push(`dress: market stalls missing: ${picks.length} of ${DRESS.stalls.n} digested stall-sized models in assets/roblox/dressMarket.json (roblox-fetch --towns-discover --section dressMarket)`);
@@ -171,8 +177,13 @@ export async function installDress(c) {
   const sideCommon = () => { c.setSun(); c.aerial?.set(1); c.showTownSide?.(0, 115); };
   if (!SETS) {
     TILES.EST_ROOTS = {title: 'ESTABLISH ROOTS: the village square at the stalk base (stalls, hay, cart, ladder, photo wall, townsfolk), houses beside, the stalk climbing out of frame', need,
-      f: () => { sideCommon(); const e = E.roots, cam = at(e.side, e.back).setY(e.camH), aim = at(0, -e.aimIn).setY(e.aimH), hp = at(e.side * .55 + 3, e.back * .62);
-        heroAt(hp, face(hp, at(0, -20)) - .5); look({position: cam.toArray(), target: aim.toArray(), fov: e.fov}); fitShadow(at(0, -10), 160);
+      f: () => { sideCommon(); const e = E.roots, S = at(0, 4), toStalk = S.clone().setY(0).negate().normalize();
+        // the nearest town copy (the hook's own at side 115 too) beside the stalk: turn from the stalk toward it until the town sits <= townIn deg off centre (portrait frame)
+        const d0 = dirAz(hookAz), tw = [...R.towns.map(t => new T.Vector3(t.at[0], 0, t.at[1])), ...(t0 ? [placeTown(t0.m, {stalkR: STALK_R, dir: [d0.x, d0.z], side: 115}).at] : []).map(a => new T.Vector3(a[0], 0, a[1]))];
+        const best = tw.map(t => ({t, a: toStalk.angleTo(t.clone().sub(S).setY(0).normalize())})).sort((x, y) => x.a - y.a)[0], view = toStalk.clone();
+        if (best) { const tdir = best.t.clone().sub(S).setY(0).normalize(), turn = Math.max(best.a / 2, best.a - e.townIn * D), Y = new T.Vector3(0, 1, 0), v1 = toStalk.clone().applyAxisAngle(Y, turn), v2 = toStalk.clone().applyAxisAngle(Y, -turn); view.copy(v1.angleTo(tdir) < v2.angleTo(tdir) ? v1 : v2); (R.square ??= {}).townOffDeg = +((best.a - turn) / D).toFixed(1); }
+        const cam = S.clone().addScaledVector(view, -e.back).setY(e.camH), aim = S.clone().addScaledVector(view, e.aimIn).setY(e.aimH), hp = cam.clone().addScaledVector(view, e.hero).setY(0).addScaledVector(new T.Vector3(view.z, 0, -view.x), 5);
+        heroAt(hp, face(hp, S) - .5); look({position: cam.toArray(), target: aim.toArray(), fov: e.fov}); fitShadow(at(0, -10), 160);
         return {subjects: [squareGroup], min: .05, whole: hero.root, focus: cam.distanceTo(hp), extra: {est: 'ROOTS', towns: R.towns, stalls: R.stalls, square: R.square, cam: cam.toArray().map(v => +v.toFixed(1))}}; }};
     TILES.EST_STALK = {title: 'ESTABLISH STALK: the stalk from outside at Mist height, big leaves at every tier, kids on the lower leaves, the decks layered above', need,
       f: () => { sideCommon(); const e = E.stalk, d = dirAz(hookAz + e.az), cam = new T.Vector3(d.x * e.dist, e.y, d.z * e.dist), aim = new T.Vector3(0, e.aimY, 0); look({position: cam.toArray(), target: aim.toArray(), fov: e.fov});
