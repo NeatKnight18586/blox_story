@@ -30,9 +30,14 @@
    "shot": "S02"
   },
   {
-   "word": "rope",
-   "t": 6,
+   "word": "sister's",
+   "t": 5.6,
    "shot": "S03"
+  },
+  {
+   "word": "ships",
+   "t": 7.36,
+   "shot": "S04"
   },
   {
    "word": "spiral",
@@ -167,147 +172,147 @@
   {
    "word": "ship",
    "t": 49.436,
-   "shot": "S21"
+   "shot": "S20"
   },
   {
    "word": "open",
    "t": 51.916,
-   "shot": "S22"
+   "shot": "S21"
   },
   {
    "word": "tighter",
    "t": 53.236,
-   "shot": "S22"
+   "shot": "S21"
   },
   {
    "word": "nobody",
    "t": 55.076,
-   "shot": "S23"
+   "shot": "S22"
   },
   {
    "word": "side",
    "t": 56.476,
-   "shot": "S23"
+   "shot": "S22"
   },
   {
    "word": "eye",
    "t": 57.231,
-   "shot": "S24"
+   "shot": "S23"
   },
   {
    "word": "town",
    "t": 59.315,
-   "shot": "S25"
+   "shot": "S24"
   },
   {
    "word": "rope",
    "t": 61.355,
-   "shot": "S26"
+   "shot": "S25"
   },
   {
    "word": "pulling",
    "t": 62.075,
-   "shot": "S26"
+   "shot": "S25"
   },
   {
    "word": "untying",
    "t": 62.835,
-   "shot": "S26"
+   "shot": "S25"
   },
   {
    "word": "turning",
    "t": 64.835,
-   "shot": "S27"
+   "shot": "S26"
   },
   {
    "word": "sink",
    "t": 67.315,
-   "shot": "S27"
+   "shot": "S26"
   },
   {
    "word": "opens",
    "t": 68.435,
-   "shot": "S28"
+   "shot": "S27"
   },
   {
    "word": "rope",
    "t": 70.715,
-   "shot": "S28"
+   "shot": "S27"
   },
   {
    "word": "rope",
    "t": 70.715,
-   "shot": "S28"
+   "shot": "S27"
   },
   {
    "word": "Tighter",
    "t": 71.753,
-   "shot": "S29"
+   "shot": "S28"
   },
   {
    "word": "tugs",
    "t": 73.715,
-   "shot": "S30"
+   "shot": "S29"
   },
   {
    "word": "open",
    "t": 75.235,
-   "shot": "S30"
+   "shot": "S29"
   },
   {
    "word": "best",
    "t": 76.275,
-   "shot": "S31"
+   "shot": "S30"
   },
   {
    "word": "middle",
    "t": 78.395,
-   "shot": "S32"
+   "shot": "S31"
   },
   {
    "word": "stars",
    "t": 79.235,
-   "shot": "S33"
+   "shot": "S32"
   },
   {
    "word": "Forty-one",
    "t": 80.553,
-   "shot": "S34"
+   "shot": "S33"
   },
   {
    "word": "lit",
    "t": 82.555,
-   "shot": "S34"
+   "shot": "S33"
   },
   {
    "word": "ship",
    "t": 83.835,
-   "shot": "S35"
+   "shot": "S34"
   },
   {
    "word": "rope",
    "t": 85.275,
-   "shot": "S35"
+   "shot": "S34"
   },
   {
    "word": "cut",
    "t": 85.868,
-   "shot": "S36"
+   "shot": "S35"
   },
   {
    "word": "mine",
    "t": 87.195,
-   "shot": "S36"
+   "shot": "S35"
   },
   {
    "word": "worst",
    "t": 88.174,
-   "shot": "S36"
+   "shot": "S35"
   },
   {
    "word": "Pull",
    "t": 89.917,
-   "shot": "S37"
+   "shot": "S36"
   },
   {
    "word": "pulls",
@@ -406,7 +411,7 @@
    "rows": [
     1
    ],
-   "why": "S01 RS: Every night, the sea takes one rope.",
+   "why": "S01 HOOK: Every night, the sea takes one rope.",
    "from": {
     "position": [
      0,
@@ -440,7 +445,7 @@
    "rows": [
     2
    ],
-   "why": "S02 LO: Whoever's on the other end is gone.",
+   "why": "S02 RT: Whoever's on the other end is gone.",
    "from": {
     "position": [
      0,
@@ -462,7 +467,7 @@
    "duration": 2.077,
    "size": "close",
    "sea": true,
-   "mood": "awe",
+   "mood": "emotion",
    "see": [
     "Tonight, it's my little sister's rope."
    ],
@@ -474,7 +479,7 @@
    "rows": [
     3
    ],
-   "why": "S03 RD: Tonight, it's my little sister's rope.",
+   "why": "S03 SIS: Tonight, it's my little sister's rope.",
    "from": {
     "position": [
      0,
@@ -563,7 +568,7 @@
    "at": 12.601,
    "move": "static-drift",
    "duration": 2.367,
-   "size": "wide",
+   "size": "medium",
    "sea": true,
    "mood": "fun",
    "see": [
@@ -577,7 +582,7 @@
    "rows": [
     7
    ],
-   "why": "S06 RD: A wedding is two families tying their ships together.",
+   "why": "S06 HR: A wedding is two families tying their ships together.",
    "from": {
     "position": [
      0,
@@ -716,7 +721,7 @@
     13,
     14
    ],
-   "why": "S10 DS-Ad: My little sister ties the best one. We call her Minnow.",
+   "why": "S10 HANDF: My little sister ties the best one. We call her Minnow.",
    "from": {
     "position": [
      0,
@@ -750,7 +755,7 @@
    "rows": [
     15
    ],
-   "why": "S11 RS: Every night, she tugs our rope twice.",
+   "why": "S11 SIS: Every night, she tugs our rope twice.",
    "from": {
     "position": [
      0,
@@ -770,7 +775,7 @@
    "at": 28.934,
    "move": "static-drift",
    "duration": 2.668,
-   "size": "close",
+   "size": "medium",
    "sea": true,
    "mood": "emotion",
    "see": [
@@ -786,7 +791,7 @@
     17,
     18
    ],
-   "why": "S12 RD: \"Still here?\" I tug back twice. \"Still tied.\"",
+   "why": "S12 HR: \"Still here?\" I tug back twice. \"Still tied.\"",
    "from": {
     "position": [
      0,
@@ -820,7 +825,7 @@
    "rows": [
     19
    ],
-   "why": "S13 DS-A2d: Minnow has one wish.",
+   "why": "S13 SIS: Minnow has one wish.",
    "from": {
     "position": [
      0,
@@ -840,7 +845,7 @@
    "at": 32.93,
    "move": "static-drift",
    "duration": 1.601,
-   "size": "wide",
+   "size": "medium",
    "sea": true,
    "mood": "emotion",
    "see": [
@@ -854,7 +859,7 @@
    "rows": [
     20
    ],
-   "why": "S14 LO: To see what's past the fog.",
+   "why": "S14 FOG3: To see what's past the fog.",
    "from": {
     "position": [
      0,
@@ -874,7 +879,7 @@
    "at": 34.531,
    "move": "static-drift",
    "duration": 4.305,
-   "size": "wide",
+   "size": "medium",
    "sea": true,
    "mood": "tension",
    "see": [
@@ -909,7 +914,7 @@
    "at": 38.836,
    "move": "static-drift",
    "duration": 1.574,
-   "size": "wide",
+   "size": "medium",
    "sea": true,
    "mood": "tension",
    "see": [
@@ -923,7 +928,7 @@
    "rows": [
     23
    ],
-   "why": "S16 LA: Nobody looks over the side at night.",
+   "why": "S16 DECKW: Nobody looks over the side at night.",
    "from": {
     "position": [
      0,
@@ -943,7 +948,7 @@
    "at": 40.41,
    "move": "static-drift",
    "duration": 1.546,
-   "size": "close",
+   "size": "wide",
    "sea": true,
    "mood": "emotion",
    "see": [
@@ -957,7 +962,7 @@
    "rows": [
     24
    ],
-   "why": "S17 RS: Some mornings, one rope hangs loose.",
+   "why": "S17 RT: Some mornings, one rope hangs loose.",
    "from": {
     "position": [
      0,
@@ -977,7 +982,7 @@
    "at": 41.956,
    "move": "static-drift",
    "duration": 2.653,
-   "size": "wide",
+   "size": "medium",
    "sea": true,
    "mood": "emotion",
    "see": [
@@ -992,7 +997,7 @@
     25,
     26
    ],
-   "why": "S18 LO: A ship is gone. We say it sailed on.",
+   "why": "S18 FOG3: A ship is gone. We say it sailed on.",
    "from": {
     "position": [
      0,
@@ -1012,7 +1017,7 @@
    "at": 44.609,
    "move": "static-drift",
    "duration": 3.51,
-   "size": "wide",
+   "size": "medium",
    "sea": true,
    "mood": "emotion",
    "see": [
@@ -1027,7 +1032,7 @@
     27,
     28
    ],
-   "why": "S19 LA: On clear nights, a new star blinks on the horizon. Nobody counts them.",
+   "why": "S19 RAILX: On clear nights, a new star blinks on the horizon. Nobody counts them.",
    "from": {
     "position": [
      0,
@@ -1046,22 +1051,23 @@
    "id": "S20",
    "at": 48.119,
    "move": "static-drift",
-   "duration": 0.606,
+   "duration": 2.197,
    "size": "close",
    "sea": true,
    "mood": "emotion",
    "see": [
-    "I do."
+    "I do. One star for every ship."
    ],
-   "vo": "I do.",
+   "vo": "I do. One star for every ship.",
    "cue": [
     48.12,
-    48.38
+    49.97
    ],
    "rows": [
-    29
+    29,
+    30
    ],
-   "why": "S20 DS-C: I do.",
+   "why": "S20 HC: I do. One star for every ship.",
    "from": {
     "position": [
      0,
@@ -1078,40 +1084,6 @@
   },
   {
    "id": "S21",
-   "at": 48.725,
-   "move": "static-drift",
-   "duration": 1.591,
-   "size": "wide",
-   "sea": true,
-   "mood": "emotion",
-   "see": [
-    "One star for every ship."
-   ],
-   "vo": "One star for every ship.",
-   "cue": [
-    48.73,
-    49.97
-   ],
-   "rows": [
-    30
-   ],
-   "why": "S21 LO: One star for every ship.",
-   "from": {
-    "position": [
-     0,
-     70,
-     20
-    ],
-    "target": [
-     0,
-     0,
-     -300
-    ],
-    "fov": 60
-   }
-  },
-  {
-   "id": "S22",
    "at": 50.316,
    "move": "static-drift",
    "duration": 3.462,
@@ -1130,7 +1102,7 @@
     31,
     32
    ],
-   "why": "S22 HANDS: This morning, Minnow's knot was picked half open. The Knotmaster tied it tighter.",
+   "why": "S21 HANDF: This morning, Minnow's knot was picked half open. The Knotmaster tied it tighter.",
    "from": {
     "position": [
      0,
@@ -1146,7 +1118,7 @@
    }
   },
   {
-   "id": "S23",
+   "id": "S22",
    "at": 53.778,
    "move": "static-drift",
    "duration": 3.071,
@@ -1165,7 +1137,41 @@
     33,
     34
    ],
-   "why": "S23 DS-A2d: So tonight, I do the one thing nobody does. I look over the side.",
+   "why": "S22 HC: So tonight, I do the one thing nobody does. I look over the side.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S23",
+   "at": 56.849,
+   "move": "static-drift",
+   "duration": 1.541,
+   "size": "wide",
+   "sea": true,
+   "mood": "awe",
+   "see": [
+    "An eye looks back."
+   ],
+   "vo": "An eye looks back.",
+   "cue": [
+    56.85,
+    58.08
+   ],
+   "rows": [
+    35
+   ],
+   "why": "S23 E1: An eye looks back.",
    "from": {
     "position": [
      0,
@@ -1182,40 +1188,6 @@
   },
   {
    "id": "S24",
-   "at": 56.849,
-   "move": "static-drift",
-   "duration": 1.541,
-   "size": "close",
-   "sea": true,
-   "mood": "awe",
-   "see": [
-    "An eye looks back."
-   ],
-   "vo": "An eye looks back.",
-   "cue": [
-    56.85,
-    58.08
-   ],
-   "rows": [
-    35
-   ],
-   "why": "S24 E1: An eye looks back.",
-   "from": {
-    "position": [
-     0,
-     70,
-     20
-    ],
-    "target": [
-     0,
-     0,
-     -300
-    ],
-    "fov": 60
-   }
-  },
-  {
-   "id": "S25",
    "at": 58.39,
    "move": "static-drift",
    "duration": 1.562,
@@ -1233,7 +1205,43 @@
    "rows": [
     36
    ],
-   "why": "S25 B2: It's bigger than our whole town.",
+   "why": "S24 B2: It's bigger than our whole town.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S25",
+   "at": 59.952,
+   "move": "static-drift",
+   "duration": 3.814,
+   "size": "medium",
+   "sea": true,
+   "mood": "awe",
+   "see": [
+    "A tentacle curls around Minnow's rope. It isn't pulling. It's untying."
+   ],
+   "vo": "A tentacle curls around Minnow's rope. It isn't pulling. It's untying.",
+   "cue": [
+    59.95,
+    63.39
+   ],
+   "rows": [
+    37,
+    38,
+    39
+   ],
+   "why": "S25 HR: A tentacle curls around Minnow's rope. It isn't pulling. It's untying.",
    "from": {
     "position": [
      0,
@@ -1250,42 +1258,6 @@
   },
   {
    "id": "S26",
-   "at": 59.952,
-   "move": "static-drift",
-   "duration": 3.814,
-   "size": "close",
-   "sea": true,
-   "mood": "awe",
-   "see": [
-    "A tentacle curls around Minnow's rope. It isn't pulling. It's untying."
-   ],
-   "vo": "A tentacle curls around Minnow's rope. It isn't pulling. It's untying.",
-   "cue": [
-    59.95,
-    63.39
-   ],
-   "rows": [
-    37,
-    38,
-    39
-   ],
-   "why": "S26 RS: A tentacle curls around Minnow's rope. It isn't pulling. It's untying.",
-   "from": {
-    "position": [
-     0,
-     70,
-     20
-    ],
-    "target": [
-     0,
-     0,
-     -300
-    ],
-    "fov": 60
-   }
-  },
-  {
-   "id": "S27",
    "at": 63.766,
    "move": "static-drift",
    "duration": 4.078,
@@ -1304,7 +1276,7 @@
     40,
     41
    ],
-   "why": "S27 F11: Under us, the water is turning. At midnight, the middle of our spiral starts to sink.",
+   "why": "S26 F11: Under us, the water is turning. At midnight, the middle of our spiral starts to sink.",
    "from": {
     "position": [
      0,
@@ -1320,7 +1292,7 @@
    }
   },
   {
-   "id": "S28",
+   "id": "S27",
    "at": 67.844,
    "move": "static-drift",
    "duration": 3.909,
@@ -1339,7 +1311,7 @@
     42,
     43
    ],
-   "why": "S28 LA: A whirlpool opens under the oldest ships. We circle down, rope by rope.",
+   "why": "S27 F11b: A whirlpool opens under the oldest ships. We circle down, rope by rope.",
    "from": {
     "position": [
      0,
@@ -1355,7 +1327,7 @@
    }
   },
   {
-   "id": "S29",
+   "id": "S28",
    "at": 71.753,
    "move": "static-drift",
    "duration": 1.614,
@@ -1373,7 +1345,7 @@
    "rows": [
     44
    ],
-   "why": "S29 DS-Ad: \"Tighter!\" the Knotmaster shouts.",
+   "why": "S28 DS-Ad: \"Tighter!\" the Knotmaster shouts.",
    "from": {
     "position": [
      0,
@@ -1389,7 +1361,7 @@
    }
   },
   {
-   "id": "S30",
+   "id": "S29",
    "at": 73.367,
    "move": "static-drift",
    "duration": 2.402,
@@ -1408,7 +1380,7 @@
     45,
     46
    ],
-   "why": "S30 RS: The tentacle tugs at Minnow's knot. It won't open.",
+   "why": "S29 RT: The tentacle tugs at Minnow's knot. It won't open.",
    "from": {
     "position": [
      0,
@@ -1424,7 +1396,7 @@
    }
   },
   {
-   "id": "S31",
+   "id": "S30",
    "at": 75.769,
    "move": "static-drift",
    "duration": 1.426,
@@ -1442,7 +1414,41 @@
    "rows": [
     47
    ],
-   "why": "S31 HANDS: She ties the best knot on the sea.",
+   "why": "S30 HANDF: She ties the best knot on the sea.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S31",
+   "at": 77.195,
+   "move": "static-drift",
+   "duration": 1.729,
+   "size": "close",
+   "sea": true,
+   "mood": "tension",
+   "see": [
+    "Her ship tips toward the middle."
+   ],
+   "vo": "Her ship tips toward the middle.",
+   "cue": [
+    77.19,
+    78.59
+   ],
+   "rows": [
+    48
+   ],
+   "why": "S31 SIS: Her ship tips toward the middle.",
    "from": {
     "position": [
      0,
@@ -1459,40 +1465,6 @@
   },
   {
    "id": "S32",
-   "at": 77.195,
-   "move": "static-drift",
-   "duration": 1.729,
-   "size": "wide",
-   "sea": true,
-   "mood": "tension",
-   "see": [
-    "Her ship tips toward the middle."
-   ],
-   "vo": "Her ship tips toward the middle.",
-   "cue": [
-    77.19,
-    78.59
-   ],
-   "rows": [
-    48
-   ],
-   "why": "S32 LO: Her ship tips toward the middle.",
-   "from": {
-    "position": [
-     0,
-     70,
-     20
-    ],
-    "target": [
-     0,
-     0,
-     -300
-    ],
-    "fov": 60
-   }
-  },
-  {
-   "id": "S33",
    "at": 78.924,
    "move": "static-drift",
    "duration": 1.629,
@@ -1510,7 +1482,42 @@
    "rows": [
     49
    ],
-   "why": "S33 DS-C: I count the stars one more time.",
+   "why": "S32 DS-C: I count the stars one more time.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S33",
+   "at": 80.553,
+   "move": "static-drift",
+   "duration": 2.584,
+   "size": "medium",
+   "sea": true,
+   "mood": "awe",
+   "see": [
+    "Forty-one. Forty-one ships. All lit."
+   ],
+   "vo": "Forty-one. Forty-one ships. All lit.",
+   "cue": [
+    80.55,
+    82.83
+   ],
+   "rows": [
+    50,
+    51
+   ],
+   "why": "S33 FOG3: Forty-one. Forty-one ships. All lit.",
    "from": {
     "position": [
      0,
@@ -1527,25 +1534,25 @@
   },
   {
    "id": "S34",
-   "at": 80.553,
+   "at": 83.137,
    "move": "static-drift",
-   "duration": 2.584,
-   "size": "wide",
+   "duration": 2.711,
+   "size": "medium",
    "sea": true,
    "mood": "awe",
    "see": [
-    "Forty-one. Forty-one ships. All lit."
+    "The sea never took a ship. It only ever took the rope."
    ],
-   "vo": "Forty-one. Forty-one ships. All lit.",
+   "vo": "The sea never took a ship. It only ever took the rope.",
    "cue": [
-    80.55,
-    82.83
+    83.14,
+    85.51
    ],
    "rows": [
-    50,
-    51
+    52,
+    53
    ],
-   "why": "S34 LA: Forty-one. Forty-one ships. All lit.",
+   "why": "S34 HR: The sea never took a ship. It only ever took the rope.",
    "from": {
     "position": [
      0,
@@ -1562,41 +1569,6 @@
   },
   {
    "id": "S35",
-   "at": 83.137,
-   "move": "static-drift",
-   "duration": 2.711,
-   "size": "wide",
-   "sea": true,
-   "mood": "awe",
-   "see": [
-    "The sea never took a ship. It only ever took the rope."
-   ],
-   "vo": "The sea never took a ship. It only ever took the rope.",
-   "cue": [
-    83.14,
-    85.51
-   ],
-   "rows": [
-    52,
-    53
-   ],
-   "why": "S35 RS: The sea never took a ship. It only ever took the rope.",
-   "from": {
-    "position": [
-     0,
-     70,
-     20
-    ],
-    "target": [
-     0,
-     0,
-     -300
-    ],
-    "fov": 60
-   }
-  },
-  {
-   "id": "S36",
    "at": 85.848,
    "move": "static-drift",
    "duration": 4.069,
@@ -1616,7 +1588,41 @@
     55,
     56
    ],
-   "why": "S36 HANDS: I cut Minnow's knot. I tie mine instead. The worst knot on the whole sea.",
+   "why": "S35 HANDF: I cut Minnow's knot. I tie mine instead. The worst knot on the whole sea.",
+   "from": {
+    "position": [
+     0,
+     70,
+     20
+    ],
+    "target": [
+     0,
+     0,
+     -300
+    ],
+    "fov": 60
+   }
+  },
+  {
+   "id": "S36",
+   "at": 89.917,
+   "move": "static-drift",
+   "duration": 0.679,
+   "size": "medium",
+   "sea": true,
+   "mood": "tension",
+   "see": [
+    "\"Pull!\""
+   ],
+   "vo": "\"Pull!\"",
+   "cue": [
+    89.92,
+    90.28
+   ],
+   "rows": [
+    57
+   ],
+   "why": "S36 HR: \"Pull!\"",
    "from": {
     "position": [
      0,
@@ -1633,26 +1639,25 @@
   },
   {
    "id": "S37",
-   "at": 89.917,
+   "at": 90.596,
    "move": "static-drift",
-   "duration": 1.729,
+   "duration": 1.05,
    "size": "close",
    "sea": true,
    "mood": "tension",
    "see": [
-    "\"Pull!\" She pulls. It slips."
+    "She pulls. It slips."
    ],
-   "vo": "\"Pull!\" She pulls. It slips.",
+   "vo": "She pulls. It slips.",
    "cue": [
-    89.92,
+    90.6,
     91.65
    ],
    "rows": [
-    57,
     58,
     59
    ],
-   "why": "S37 RD: \"Pull!\" She pulls. It slips.",
+   "why": "S37 SIS: She pulls. It slips.",
    "from": {
     "position": [
      0,
@@ -1672,7 +1677,7 @@
    "at": 91.646,
    "move": "static-drift",
    "duration": 3.391,
-   "size": "wide",
+   "size": "medium",
    "sea": true,
    "mood": "tension",
    "see": [
@@ -1686,7 +1691,7 @@
    "rows": [
     60
    ],
-   "why": "S38 LO: Her ship spins free, past the whirlpool, into the fog.",
+   "why": "S38 FOG3: Her ship spins free, past the whirlpool, into the fog.",
    "from": {
     "position": [
      0,
@@ -1741,7 +1746,7 @@
    "at": 97.011,
    "move": "static-drift",
    "duration": 2.501,
-   "size": "wide",
+   "size": "medium",
    "sea": true,
    "mood": "comedy",
    "see": [
@@ -1755,7 +1760,7 @@
    "rows": [
     63
    ],
-   "why": "S40 H4: I run ship to ship, tying my knot on every rope.",
+   "why": "S40 HR: I run ship to ship, tying my knot on every rope.",
    "from": {
     "position": [
      0,
@@ -1775,7 +1780,7 @@
    "at": 99.512,
    "move": "static-drift",
    "duration": 2.118,
-   "size": "wide",
+   "size": "medium",
    "sea": true,
    "mood": "comedy",
    "see": [
@@ -1790,7 +1795,7 @@
     64,
     65
    ],
-   "why": "S41 LA: \"Pull!\" The whole town lets go.",
+   "why": "S41 RAILX: \"Pull!\" The whole town lets go.",
    "from": {
     "position": [
      0,
@@ -1880,7 +1885,7 @@
    "at": 107.732,
    "move": "static-drift",
    "duration": 1.781,
-   "size": "wide",
+   "size": "medium",
    "sea": true,
    "mood": "payoff",
    "see": [
@@ -1894,7 +1899,7 @@
    "rows": [
     70
    ],
-   "why": "S44 LO: The whirlpool closes behind us.",
+   "why": "S44 DECKW: The whirlpool closes behind us.",
    "from": {
     "position": [
      0,
@@ -1929,7 +1934,7 @@
     71,
     72
    ],
-   "why": "S45 HANDS: Every night, the sea took one rope. Tonight, we gave it all of them.",
+   "why": "S45 HANDF: Every night, the sea took one rope. Tonight, we gave it all of them.",
    "from": {
     "position": [
      0,
@@ -2420,7 +2425,217 @@
     "mood": "awe",
     "size": "wide",
     "light": "dusk",
-    "camera": "RS",
+    "camera": "HOOK",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": {
+      "depth": 8
+     },
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "HOOK"
+    },
+    "cam": {
+     "name": "HOOK",
+     "p": [
+      0.2,
+      7.8,
+      3.8
+     ],
+     "t": [
+      0.9,
+      19,
+      6.6
+     ],
+     "fov": 64
+    },
+    "subjects": [
+     "HERO"
+    ],
+    "marks": {
+     "HERO": {
+      "a": -0.55,
+      "b": 4.2,
+      "turn": 10
+     },
+     "SISTER": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     }
+    },
+    "here": [
+     "HERO"
+    ],
+    "hide": [
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {
+     "ropes": [
+      {
+       "id": "r1",
+       "from": [
+        0.6,
+        13.85,
+        3.1
+       ],
+       "to": [
+        0.6,
+        19.95,
+        2.4000000000000004
+       ],
+       "r": 0.3,
+       "states": [
+        [
+         0,
+         "taut",
+         {}
+        ],
+        [
+         0.5,
+         "lift",
+         {
+          "to": 3.2
+         }
+        ]
+       ]
+      }
+     ],
+     "tentacle": {
+      "on": "r1",
+      "f": 0.7,
+      "t0": 0.1,
+      "wraps": 1.5,
+      "dur": 1.2
+     }
+    },
+    "engine": {
+     "HERO": "acting6"
+    },
+    "tracks": {},
+    "acts": {
+     "HERO": [
+      {
+       "t": 0.4,
+       "verb": "look_around",
+       "src": "acting6"
+      }
+     ]
+    },
+    "t1": 2.501,
+    "dur": 2.501,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 0,
+      "t1": 1.76,
+      "dur": 1.76,
+      "punch": 0,
+      "stressed": false,
+      "id": "S01c1",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 12,
+      "rollTo": 13.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 1.76,
+      "t1": 2.501,
+      "dur": 0.741,
+      "punch": 0.15,
+      "stressed": true,
+      "id": "S01c2",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 12,
+      "rollTo": 13.5,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "rope",
+     "side": 1
+    },
+    "camera2": "gneef"
+   },
+   {
+    "id": "S02",
+    "n": 2,
+    "rows": [
+     2
+    ],
+    "t0": 2.501,
+    "c0": 2.5,
+    "c1": 4.06,
+    "vo": "Whoever's on the other end is gone.",
+    "word": "gone",
+    "wordT": 3.76,
+    "words": [
+     {
+      "word": "gone",
+      "t": 3.76
+     }
+    ],
+    "mood": "awe",
+    "size": "wide",
+    "light": "dusk",
+    "camera": "RT",
     "flags": [],
     "kind": "deck",
     "tpl": {
@@ -2440,21 +2655,21 @@
      "noLine": true,
      "clip": null,
      "golden": null,
-     "custom": "RS"
+     "custom": "RT"
     },
     "cam": {
-     "name": "RS",
+     "name": "RT",
      "p": [
-      -11.5,
-      12,
-      3.9
+      -8.5,
+      12.6,
+      3
      ],
      "t": [
       0.5,
-      17.2,
-      3
+      16.4,
+      4.6
      ],
-     "fov": 60
+     "fov": 58
     },
     "subjects": [],
     "marks": {
@@ -2528,55 +2743,70 @@
        "states": [
         [
          0,
-         "taut",
+         "slack",
          {}
-        ],
-        [
-         0.5,
-         "lift",
-         {
-          "to": 3.2
-         }
         ]
        ]
       }
      ],
-     "tentacle": {
-      "on": "r1",
-      "f": 0.7,
-      "t0": 0.1,
-      "wraps": 1.5,
-      "dur": 1.2
+     "drift": {
+      "d": 9,
+      "t0": 0,
+      "t1": 2.2,
+      "riders": []
      }
     },
     "engine": {},
     "tracks": {},
     "acts": {},
-    "t1": 2.501,
-    "dur": 2.501
-   },
-   {
-    "id": "S02",
-    "n": 2,
-    "rows": [
-     2
-    ],
-    "t0": 2.501,
-    "c0": 2.5,
-    "c1": 4.06,
-    "vo": "Whoever's on the other end is gone.",
-    "word": "gone",
-    "wordT": 3.76,
-    "words": [
+    "t1": 4.55,
+    "dur": 2.049,
+    "cuts": [
      {
-      "word": "gone",
-      "t": 3.76
+      "k": 0,
+      "t0": 2.501,
+      "t1": 4.55,
+      "dur": 2.049,
+      "punch": 0,
+      "stressed": false,
+      "id": "S02c1",
+      "beat": "calm",
+      "move": "push-out",
+      "amount": 0.07,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
      }
     ],
-    "mood": "awe",
-    "size": "wide",
+    "fg": {
+     "kind": "rail",
+     "side": 1
+    },
+    "camera2": "gneef"
+   },
+   {
+    "id": "S03",
+    "n": 3,
+    "rows": [
+     3
+    ],
+    "t0": 4.55,
+    "c0": 4.55,
+    "c1": 6.18,
+    "vo": "Tonight, it's my little sister's rope.",
+    "word": "sister's",
+    "wordT": 5.6,
+    "words": [
+     {
+      "word": "sister's",
+      "t": 5.6
+     }
+    ],
+    "mood": "emotion",
+    "size": "close",
     "light": "dusk",
-    "camera": "LO",
+    "camera": "SIS",
     "flags": [],
     "kind": "deck",
     "tpl": {
@@ -2592,45 +2822,49 @@
      "turn": 0,
      "dress": null,
      "flatH": 2.2,
-     "nbDeck": null,
+     "nbDeck": {
+      "depth": 8
+     },
      "noLine": true,
      "clip": null,
      "golden": null,
-     "custom": "LO"
+     "custom": "SIS"
     },
     "cam": {
-     "name": "LO",
+     "name": "SIS",
      "p": [
-      -1,
-      3.5,
-      3.8
+      0.6,
+      13.2,
+      4.7
      ],
      "t": [
-      3,
-      40,
-      4.4
+      1.5,
+      23,
+      4.5
      ],
-     "fov": 55
+     "fov": 34
     },
-    "subjects": [],
+    "subjects": [
+     "SISTER"
+    ],
     "marks": {
+     "SISTER": {
+      "a": 1.5,
+      "b": 13.5,
+      "turn": 0
+     },
      "HERO": {
       "a": 5.5,
       "b": 1.5,
       "turn": 0
      },
-     "SISTER": {
+     "KNOTMASTER": {
       "a": -5.5,
       "b": 1.5,
       "turn": 0
      },
-     "KNOTMASTER": {
-      "a": 9.5,
-      "b": 1,
-      "turn": 0
-     },
      "CREW01": {
-      "a": -9.5,
+      "a": 9.5,
       "b": 1,
       "turn": 0
      },
@@ -2655,10 +2889,11 @@
       "turn": 0
      }
     },
-    "here": [],
+    "here": [
+     "SISTER"
+    ],
     "hide": [
      "HERO",
-     "SISTER",
      "KNOTMASTER",
      "CREW01",
      "TODDLER",
@@ -2684,160 +2919,6 @@
        "states": [
         [
          0,
-         "slack",
-         {}
-        ]
-       ]
-      }
-     ],
-     "drift": {
-      "d": 9,
-      "t0": 0,
-      "t1": 2.2,
-      "riders": []
-     }
-    },
-    "engine": {},
-    "tracks": {},
-    "acts": {},
-    "t1": 4.55,
-    "dur": 2.049
-   },
-   {
-    "id": "S03",
-    "n": 3,
-    "rows": [
-     3
-    ],
-    "t0": 4.55,
-    "c0": 4.55,
-    "c1": 6.18,
-    "vo": "Tonight, it's my little sister's rope.",
-    "word": "rope",
-    "wordT": 6,
-    "words": [
-     {
-      "word": "rope",
-      "t": 6
-     }
-    ],
-    "mood": "awe",
-    "size": "close",
-    "light": "dusk",
-    "camera": "RD",
-    "flags": [],
-    "kind": "deck",
-    "tpl": {
-     "id": "DS-Ad",
-     "setup": "ONE",
-     "yaw": -10,
-     "params": {
-      "head": 0.12,
-      "eyeTop": 0.48,
-      "x": 0.5,
-      "el": -6
-     },
-     "turn": 0,
-     "dress": null,
-     "flatH": 2.4,
-     "nbDeck": {
-      "depth": 8
-     },
-     "noLine": true,
-     "clip": null,
-     "golden": null,
-     "custom": "RD"
-    },
-    "cam": {
-     "name": "RD",
-     "p": [
-      -8.2,
-      5,
-      4.2
-     ],
-     "t": [
-      1.2,
-      17,
-      3.2
-     ],
-     "fov": 56
-    },
-    "subjects": [
-     "HERO",
-     "SISTER"
-    ],
-    "marks": {
-     "HERO": {
-      "a": -3.4,
-      "b": 1.9,
-      "turn": -25
-     },
-     "SISTER": {
-      "a": 1.6,
-      "b": 13.1,
-      "turn": 0
-     },
-     "KNOTMASTER": {
-      "a": 5.5,
-      "b": 1.5,
-      "turn": 0
-     },
-     "CREW01": {
-      "a": -5.5,
-      "b": 1.5,
-      "turn": 0
-     },
-     "TODDLER": {
-      "a": -30,
-      "b": 0,
-      "turn": 0
-     },
-     "KID01": {
-      "a": -30,
-      "b": 0,
-      "turn": 0
-     },
-     "KID02": {
-      "a": -30,
-      "b": 0,
-      "turn": 0
-     },
-     "KID03": {
-      "a": -30,
-      "b": 0,
-      "turn": 0
-     }
-    },
-    "here": [
-     "HERO",
-     "SISTER"
-    ],
-    "hide": [
-     "KNOTMASTER",
-     "CREW01",
-     "TODDLER",
-     "KID01",
-     "KID02",
-     "KID03"
-    ],
-    "extras": {
-     "ropes": [
-      {
-       "id": "r1",
-       "from": [
-        -1.4,
-        13.85,
-        3.1
-       ],
-       "to": [
-        -1.4,
-        19.95,
-        2.6
-       ],
-       "r": 0.3,
-       "states": [
-        [
-         0,
          "taut",
          {}
         ],
@@ -2845,37 +2926,55 @@
          1.45,
          "tug",
          {
-          "n": 2
+          "n": 1
          }
         ]
-       ]
+       ],
+       "holdB": {
+        "actor": "SISTER",
+        "side": "right"
+       }
       }
      ]
     },
     "engine": {
-     "HERO": "acting6",
      "SISTER": "acting6"
     },
     "tracks": {},
     "acts": {
-     "HERO": [
+     "SISTER": [
       {
        "t": 1.45,
        "verb": "tug_pull",
        "src": "acting6"
       }
-     ],
-     "SISTER": [
-      {
-       "t": 1.69,
-       "verb": "head_nod",
-       "src": "acting6",
-       "auto": true
-      }
      ]
     },
     "t1": 6.627,
-    "dur": 2.077
+    "dur": 2.077,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 4.55,
+      "t1": 6.627,
+      "dur": 2.077,
+      "punch": 0,
+      "stressed": false,
+      "id": "S03c1",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "rail",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
     "id": "S04",
@@ -2887,9 +2986,13 @@
     "c0": 6.63,
     "c1": 9.15,
     "vo": "Our whole town is ships, roped together in a spiral.",
-    "word": "spiral",
-    "wordT": 8.84,
+    "word": "ships",
+    "wordT": 7.36,
     "words": [
+     {
+      "word": "ships",
+      "t": 7.36
+     },
      {
       "word": "spiral",
       "t": 8.84
@@ -2905,7 +3008,43 @@
     "what": "the whole spiral fleet at dusk, fog line on top (fixture F1_dusk)",
     "view": "F3",
     "t1": 9.563,
-    "dur": 2.936
+    "dur": 2.936,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 6.627,
+      "t1": 8,
+      "dur": 1.373,
+      "punch": 0,
+      "stressed": false,
+      "id": "S04c1",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": true
+     },
+     {
+      "k": 1,
+      "t0": 8,
+      "t1": 9.563,
+      "dur": 1.563,
+      "punch": 0.15,
+      "stressed": false,
+      "id": "S04c2",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": true
+     }
+    ],
+    "fg": null,
+    "camera2": "gneef"
    },
    {
     "id": "S05",
@@ -3070,7 +3209,62 @@
      ]
     },
     "t1": 12.601,
-    "dur": 3.038
+    "dur": 3.038,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 9.563,
+      "t1": 10.32,
+      "dur": 0.757,
+      "punch": 0,
+      "stressed": false,
+      "id": "S05c1",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 10.32,
+      "t1": 11.88,
+      "dur": 1.56,
+      "punch": 0.15,
+      "stressed": true,
+      "id": "S05c2",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 2,
+      "t0": 11.88,
+      "t1": 12.601,
+      "dur": 0.721,
+      "punch": 0.32,
+      "stressed": true,
+      "id": "S05c3",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "rope",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
     "id": "S06",
@@ -3091,9 +3285,9 @@
      }
     ],
     "mood": "fun",
-    "size": "wide",
+    "size": "medium",
     "light": "dusk",
-    "camera": "RD",
+    "camera": "HR",
     "flags": [],
     "kind": "deck",
     "tpl": {
@@ -3108,57 +3302,60 @@
      },
      "turn": 0,
      "dress": null,
-     "flatH": 2.4,
+     "flatH": 2.2,
      "nbDeck": {
       "depth": 8
      },
      "noLine": true,
      "clip": null,
      "golden": null,
-     "custom": "RD"
+     "custom": "HR"
     },
     "cam": {
-     "name": "RD",
+     "name": "HR",
      "p": [
-      -8.2,
-      5,
-      4.2
+      2.2,
+      6.4,
+      3.8
      ],
      "t": [
-      1.2,
-      17,
-      3.2
+      -0.5,
+      20,
+      4.6
      ],
-     "fov": 56
+     "fov": 44
     },
-    "subjects": [],
+    "subjects": [
+     "HERO",
+     "SISTER"
+    ],
     "marks": {
      "HERO": {
-      "a": -3.4,
-      "b": 1.9,
-      "turn": -25
+      "a": -0.2,
+      "b": 3.6,
+      "turn": 25
      },
      "SISTER": {
-      "a": 1.6,
-      "b": 13.1,
+      "a": -0.9,
+      "b": 13.3,
       "turn": 0
      },
      "KNOTMASTER": {
-      "a": -0.8,
-      "b": 13.1,
+      "a": 5.5,
+      "b": 1.5,
       "turn": 0
      },
      "CREW01": {
-      "a": -9.5,
-      "b": 1,
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
       "turn": 0
      },
      "KID01": {
-      "a": -5.6,
-      "b": 1.7,
-      "turn": -10
-     },
-     "TODDLER": {
       "a": -30,
       "b": 0,
       "turn": 0
@@ -3176,13 +3373,13 @@
     },
     "here": [
      "HERO",
-     "KID01",
-     "SISTER",
-     "KNOTMASTER"
+     "SISTER"
     ],
     "hide": [
+     "KNOTMASTER",
      "CREW01",
      "TODDLER",
+     "KID01",
      "KID02",
      "KID03"
     ],
@@ -3191,14 +3388,14 @@
       {
        "id": "r1",
        "from": [
-        -1.4,
+        -0.6,
         13.85,
         3.1
        ],
        "to": [
-        -1.4,
+        -0.6,
         19.95,
-        2.6
+        2.4000000000000004
        ],
        "r": 0.3,
        "states": [
@@ -3221,9 +3418,7 @@
     },
     "engine": {
      "HERO": "acting6",
-     "SISTER": "acting6",
-     "KID01": "acting6",
-     "KNOTMASTER": "acting6"
+     "SISTER": "acting6"
     },
     "tracks": {},
     "acts": {
@@ -3240,25 +3435,49 @@
        "verb": "tug_pull",
        "src": "acting6"
       }
-     ],
-     "KID01": [
-      {
-       "t": 1.319,
-       "verb": "tug_pull",
-       "src": "acting6"
-      }
-     ],
-     "KNOTMASTER": [
-      {
-       "t": 2.079,
-       "verb": "head_nod",
-       "src": "acting6",
-       "auto": true
-      }
      ]
     },
     "t1": 14.968,
-    "dur": 2.367
+    "dur": 2.367,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 12.601,
+      "t1": 14.32,
+      "dur": 1.719,
+      "punch": 0,
+      "stressed": false,
+      "id": "S06c1",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 14.32,
+      "t1": 14.968,
+      "dur": 0.648,
+      "punch": 0.15,
+      "stressed": true,
+      "id": "S06c2",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "rope",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
     "id": "S07",
@@ -3407,7 +3626,43 @@
      ]
     },
     "t1": 17.082,
-    "dur": 2.114
+    "dur": 2.114,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 14.968,
+      "t1": 16.56,
+      "dur": 1.592,
+      "punch": 0,
+      "stressed": false,
+      "id": "S07c1",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 16.56,
+      "t1": 17.082,
+      "dur": 0.522,
+      "punch": 0.15,
+      "stressed": true,
+      "id": "S07c2",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": null,
+    "camera2": "gneef"
    },
    {
     "id": "S08",
@@ -3461,15 +3716,15 @@
      "name": "KC",
      "p": [
       0,
-      0.5,
-      2.7
+      -2.5,
+      2.8
      ],
      "t": [
       0,
       9.5,
-      2.5
+      2.6
      ],
-     "fov": 56
+     "fov": 58
     },
     "subjects": [],
     "marks": {
@@ -3568,7 +3823,78 @@
      ]
     },
     "t1": 21.035,
-    "dur": 3.953
+    "dur": 3.953,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 17.082,
+      "t1": 17.96,
+      "dur": 0.878,
+      "punch": 0,
+      "stressed": false,
+      "id": "S08c1",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 17.96,
+      "t1": 19.16,
+      "dur": 1.2,
+      "punch": 0.15,
+      "stressed": true,
+      "id": "S08c2",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 2,
+      "t0": 19.16,
+      "t1": 20.08,
+      "dur": 0.92,
+      "punch": 0.32,
+      "stressed": false,
+      "id": "S08c3",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 3,
+      "t0": 20.08,
+      "t1": 21.035,
+      "dur": 0.955,
+      "punch": 0,
+      "stressed": true,
+      "id": "S08c4",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "rope",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
     "id": "S09",
@@ -3729,7 +4055,59 @@
      ]
     },
     "t1": 24.357,
-    "dur": 3.322
+    "dur": 3.322,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 21.035,
+      "t1": 22.2,
+      "dur": 1.165,
+      "punch": 0,
+      "stressed": false,
+      "id": "S09c1",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 22.2,
+      "t1": 23.68,
+      "dur": 1.48,
+      "punch": 0.15,
+      "stressed": false,
+      "id": "S09c2",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 2,
+      "t0": 23.68,
+      "t1": 24.357,
+      "dur": 0.677,
+      "punch": 0.32,
+      "stressed": true,
+      "id": "S09c3",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": null,
+    "camera2": "gneef"
    },
    {
     "id": "S10",
@@ -3755,9 +4133,9 @@
      }
     ],
     "mood": "comedy",
-    "size": "ecu",
+    "size": "close",
     "light": "dusk",
-    "camera": "DS-Ad",
+    "camera": "HANDF",
     "flags": [],
     "kind": "deck",
     "tpl": {
@@ -3771,21 +4149,21 @@
       "el": -6
      },
      "turn": 0,
-     "dress": true,
-     "flatH": null,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": null,
+     "noLine": true,
      "clip": null,
-     "golden": {
-      "position": [
-       -253.09,
-       20.525,
-       -41.464
-      ],
-      "target": [
-       -249.675,
-       21.419,
-       -51.243
-      ],
-      "fov": 50
+     "golden": null,
+     "custom": "HANDF"
+    },
+    "cam": {
+     "name": "HANDF",
+     "hands": {
+      "dist": 3.6,
+      "up": -0.35,
+      "fov": 46,
+      "face": true
      }
     },
     "subjects": [
@@ -3834,12 +4212,12 @@
      }
     },
     "here": [
-     "HERO",
-     "SISTER",
-     "KNOTMASTER",
-     "CREW01"
+     "SISTER"
     ],
     "hide": [
+     "HERO",
+     "KNOTMASTER",
+     "CREW01",
      "TODDLER",
      "KID01",
      "KID02",
@@ -3853,7 +4231,7 @@
        "kind": "reef",
        "actor": "SISTER",
        "side": "both",
-       "scale": 0.4,
+       "scale": 0.3,
        "show": [
         -1,
         1000000000
@@ -3864,10 +4242,7 @@
      ]
     },
     "engine": {
-     "SISTER": "acting6",
-     "HERO": "acting6",
-     "KNOTMASTER": "acting6",
-     "CREW01": "acting6"
+     "SISTER": "acting6"
     },
     "tracks": {},
     "acts": {
@@ -3877,34 +4252,62 @@
        "verb": "tug_pull",
        "src": "acting6"
       }
-     ],
-     "HERO": [
-      {
-       "t": 1.003,
-       "verb": "head_nod",
-       "src": "acting6",
-       "auto": true
-      }
-     ],
-     "KNOTMASTER": [
-      {
-       "t": 1.243,
-       "verb": "head_nod",
-       "src": "acting6",
-       "auto": true
-      }
-     ],
-     "CREW01": [
-      {
-       "t": 1.363,
-       "verb": "head_nod",
-       "src": "acting6",
-       "auto": true
-      }
      ]
     },
     "t1": 26.93,
-    "dur": 2.573
+    "dur": 2.573,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 24.357,
+      "t1": 25.24,
+      "dur": 0.883,
+      "punch": 0,
+      "stressed": false,
+      "id": "S10c1",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 25.24,
+      "t1": 26.32,
+      "dur": 1.08,
+      "punch": 0.15,
+      "stressed": true,
+      "id": "S10c2",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 2,
+      "t0": 26.32,
+      "t1": 26.93,
+      "dur": 0.61,
+      "punch": 0.32,
+      "stressed": true,
+      "id": "S10c3",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": null,
+    "camera2": "gneef"
    },
    {
     "id": "S11",
@@ -3925,9 +4328,9 @@
      }
     ],
     "mood": "emotion",
-    "size": "ecu",
-    "light": "dusk",
-    "camera": "RS",
+    "size": "close",
+    "light": "night",
+    "camera": "SIS",
     "flags": [],
     "kind": "deck",
     "tpl": {
@@ -3942,46 +4345,50 @@
      },
      "turn": 0,
      "dress": null,
-     "flatH": 4.2,
-     "nbDeck": null,
+     "flatH": 2.2,
+     "nbDeck": {
+      "depth": 8
+     },
      "noLine": true,
      "clip": null,
      "golden": null,
-     "custom": "RS"
+     "custom": "SIS"
     },
     "cam": {
-     "name": "RS",
+     "name": "SIS",
      "p": [
-      -11.5,
-      12,
-      3.9
+      0.6,
+      13.2,
+      4.7
      ],
      "t": [
-      0.5,
-      17.2,
-      3
+      1.5,
+      23,
+      4.5
      ],
-     "fov": 60
+     "fov": 34
     },
-    "subjects": [],
+    "subjects": [
+     "SISTER"
+    ],
     "marks": {
+     "SISTER": {
+      "a": 1.5,
+      "b": 13.5,
+      "turn": 0
+     },
      "HERO": {
       "a": 5.5,
       "b": 1.5,
       "turn": 0
      },
-     "SISTER": {
+     "KNOTMASTER": {
       "a": -5.5,
       "b": 1.5,
       "turn": 0
      },
-     "KNOTMASTER": {
-      "a": 9.5,
-      "b": 1,
-      "turn": 0
-     },
      "CREW01": {
-      "a": -9.5,
+      "a": 9.5,
       "b": 1,
       "turn": 0
      },
@@ -4006,10 +4413,11 @@
       "turn": 0
      }
     },
-    "here": [],
+    "here": [
+     "SISTER"
+    ],
     "hide": [
      "HERO",
-     "SISTER",
      "KNOTMASTER",
      "CREW01",
      "TODDLER",
@@ -4022,14 +4430,14 @@
       {
        "id": "r1",
        "from": [
-        0,
+        1.5,
         13.85,
         3.1
        ],
        "to": [
-        0,
+        1.5,
         19.95,
-        4.4
+        2.4000000000000004
        ],
        "r": 0.3,
        "states": [
@@ -4039,21 +4447,58 @@
          {}
         ],
         [
-         0.9,
+         1.39,
          "tug",
          {
           "n": 2
          }
         ]
-       ]
+       ],
+       "holdB": {
+        "actor": "SISTER",
+        "side": "right"
+       }
       }
      ]
     },
-    "engine": {},
+    "engine": {
+     "SISTER": "acting6"
+    },
     "tracks": {},
-    "acts": {},
+    "acts": {
+     "SISTER": [
+      {
+       "t": 1.39,
+       "verb": "tug_pull",
+       "src": "acting6"
+      }
+     ]
+    },
     "t1": 28.934,
-    "dur": 2.004
+    "dur": 2.004,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 26.93,
+      "t1": 28.934,
+      "dur": 2.004,
+      "punch": 0,
+      "stressed": false,
+      "id": "S11c1",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "rail",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
     "id": "S12",
@@ -4084,9 +4529,9 @@
      }
     ],
     "mood": "emotion",
-    "size": "close",
+    "size": "medium",
     "light": "night",
-    "camera": "RD",
+    "camera": "HR",
     "flags": [],
     "kind": "deck",
     "tpl": {
@@ -4101,28 +4546,28 @@
      },
      "turn": 0,
      "dress": null,
-     "flatH": 2.4,
+     "flatH": 2.2,
      "nbDeck": {
       "depth": 8
      },
      "noLine": true,
      "clip": null,
      "golden": null,
-     "custom": "RD"
+     "custom": "HR"
     },
     "cam": {
-     "name": "RD",
+     "name": "HR",
      "p": [
-      -8.2,
-      5,
-      4.2
+      2.2,
+      6.4,
+      3.8
      ],
      "t": [
-      1.2,
-      17,
-      3.2
+      -0.5,
+      20,
+      4.6
      ],
-     "fov": 56
+     "fov": 44
     },
     "subjects": [
      "HERO",
@@ -4130,13 +4575,13 @@
     ],
     "marks": {
      "HERO": {
-      "a": -3.4,
-      "b": 1.9,
-      "turn": -25
+      "a": -0.2,
+      "b": 3.6,
+      "turn": 25
      },
      "SISTER": {
-      "a": 1.6,
-      "b": 13.1,
+      "a": -0.9,
+      "b": 13.3,
       "turn": 0
      },
      "KNOTMASTER": {
@@ -4187,14 +4632,14 @@
       {
        "id": "r1",
        "from": [
-        -1.4,
+        -0.6,
         13.85,
         3.1
        ],
        "to": [
-        -1.4,
+        -0.6,
         19.95,
-        2.6
+        2.4000000000000004
        ],
        "r": 0.3,
        "states": [
@@ -4262,7 +4707,46 @@
      ]
     },
     "t1": 31.602,
-    "dur": 2.668
+    "dur": 2.668,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 28.934,
+      "t1": 30.156,
+      "dur": 1.222,
+      "punch": 0,
+      "stressed": false,
+      "id": "S12c1",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 30.156,
+      "t1": 31.602,
+      "dur": 1.446,
+      "punch": 0.15,
+      "stressed": true,
+      "id": "S12c2",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "rope",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
     "id": "S13",
@@ -4285,44 +4769,51 @@
     "mood": "emotion",
     "size": "close",
     "light": "night",
-    "camera": "DS-A2d",
+    "camera": "SIS",
     "flags": [],
     "kind": "deck",
     "tpl": {
-     "id": "DS-A2d",
+     "id": "DS-Ad",
      "setup": "ONE",
-     "yaw": 12,
+     "yaw": -10,
      "params": {
       "head": 0.12,
-      "eyeTop": 0.46,
-      "x": 0.46,
-      "el": -9
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
      },
      "turn": 0,
-     "dress": true,
-     "flatH": null,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": {
+      "depth": 8
+     },
+     "noLine": true,
      "clip": null,
-     "golden": {
-      "position": [
-       -249.188,
-       19.984,
-       -40.961
-      ],
-      "target": [
-       -249.464,
-       21.228,
-       -51.288
-      ],
-      "fov": 50
-     }
+     "golden": null,
+     "custom": "SIS"
+    },
+    "cam": {
+     "name": "SIS",
+     "p": [
+      0.6,
+      13.2,
+      4.7
+     ],
+     "t": [
+      1.5,
+      23,
+      4.5
+     ],
+     "fov": 34
     },
     "subjects": [
      "SISTER"
     ],
     "marks": {
      "SISTER": {
-      "a": 0,
-      "b": 0,
+      "a": 1.5,
+      "b": 13.5,
       "turn": 0
      },
      "HERO": {
@@ -4362,12 +4853,12 @@
      }
     },
     "here": [
-     "HERO",
-     "SISTER",
-     "KNOTMASTER",
-     "CREW01"
+     "SISTER"
     ],
     "hide": [
+     "HERO",
+     "KNOTMASTER",
+     "CREW01",
      "TODDLER",
      "KID01",
      "KID02",
@@ -4375,10 +4866,7 @@
     ],
     "extras": {},
     "engine": {
-     "SISTER": "acting6",
-     "HERO": "acting6",
-     "KNOTMASTER": "acting6",
-     "CREW01": "acting6"
+     "SISTER": "acting6"
     },
     "tracks": {},
     "acts": {
@@ -4388,34 +4876,33 @@
        "verb": "look_around",
        "src": "acting6"
       }
-     ],
-     "HERO": [
-      {
-       "t": 0.874,
-       "verb": "head_nod",
-       "src": "acting6",
-       "auto": true
-      }
-     ],
-     "KNOTMASTER": [
-      {
-       "t": 1.114,
-       "verb": "head_nod",
-       "src": "acting6",
-       "auto": true
-      }
-     ],
-     "CREW01": [
-      {
-       "t": 1.234,
-       "verb": "head_nod",
-       "src": "acting6",
-       "auto": true
-      }
      ]
     },
     "t1": 32.93,
-    "dur": 1.328
+    "dur": 1.328,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 31.602,
+      "t1": 32.93,
+      "dur": 1.328,
+      "punch": 0,
+      "stressed": false,
+      "id": "S13c1",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "rail",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
     "id": "S14",
@@ -4436,9 +4923,9 @@
      }
     ],
     "mood": "emotion",
-    "size": "wide",
+    "size": "medium",
     "light": "dusk",
-    "camera": "LO",
+    "camera": "FOG3",
     "flags": [],
     "kind": "deck",
     "tpl": {
@@ -4458,43 +4945,46 @@
      "noLine": true,
      "clip": null,
      "golden": null,
-     "custom": "LO"
+     "custom": "FOG3"
     },
     "cam": {
-     "name": "LO",
+     "name": "FOG3",
      "p": [
-      -1,
-      3.5,
-      3.8
+      7.2,
+      12,
+      3.7
      ],
      "t": [
-      3,
-      40,
-      4.4
+      -3,
+      14.2,
+      4.8
      ],
-     "fov": 55
+     "fov": 46
     },
-    "subjects": [],
+    "subjects": [
+     "HERO",
+     "SISTER"
+    ],
     "marks": {
      "HERO": {
-      "a": -1.4,
-      "b": 1.5,
-      "turn": 180
+      "a": 0.4,
+      "b": 3.6,
+      "turn": 135
      },
      "SISTER": {
-      "a": -5.5,
-      "b": 1.5,
-      "turn": 0
+      "a": 2.8,
+      "b": 3.3,
+      "turn": 135
      },
      "KNOTMASTER": {
-      "a": 9.5,
-      "b": 1,
+      "a": 5.5,
+      "b": 1.5,
       "turn": 0
      },
      "CREW01": {
-      "a": 1.8,
+      "a": -5.5,
       "b": 1.5,
-      "turn": 180
+      "turn": 0
      },
      "TODDLER": {
       "a": -30,
@@ -4519,11 +5009,11 @@
     },
     "here": [
      "HERO",
-     "CREW01"
+     "SISTER"
     ],
     "hide": [
-     "SISTER",
      "KNOTMASTER",
+     "CREW01",
      "TODDLER",
      "KID01",
      "KID02",
@@ -4531,29 +5021,51 @@
     ],
     "extras": {},
     "engine": {
-     "HERO": "acting6",
-     "CREW01": "acting6"
+     "SISTER": "acting6",
+     "HERO": "acting6"
     },
     "tracks": {},
     "acts": {
-     "HERO": [
+     "SISTER": [
       {
        "t": 0.946,
        "verb": "look_around",
        "src": "acting6"
       }
      ],
-     "CREW01": [
+     "HERO": [
       {
-       "t": 1.426,
-       "verb": "head_nod",
-       "src": "acting6",
-       "auto": true
+       "t": 0.946,
+       "verb": "look_around",
+       "src": "acting6"
       }
      ]
     },
     "t1": 34.531,
-    "dur": 1.601
+    "dur": 1.601,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 32.93,
+      "t1": 34.531,
+      "dur": 1.601,
+      "punch": 0,
+      "stressed": false,
+      "id": "S14c1",
+      "beat": "calm",
+      "move": "push-out",
+      "amount": 0.07,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "lantern",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
     "id": "S15",
@@ -4579,7 +5091,7 @@
      }
     ],
     "mood": "tension",
-    "size": "wide",
+    "size": "medium",
     "light": "dusk",
     "camera": "DS-Ad",
     "flags": [],
@@ -4716,7 +5228,78 @@
      ]
     },
     "t1": 38.836,
-    "dur": 4.305
+    "dur": 4.305,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 34.531,
+      "t1": 35.716,
+      "dur": 1.185,
+      "punch": 0,
+      "stressed": false,
+      "id": "S15c1",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 35.716,
+      "t1": 36.356,
+      "dur": 0.64,
+      "punch": 0.15,
+      "stressed": false,
+      "id": "S15c2",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 2,
+      "t0": 36.356,
+      "t1": 37.216,
+      "dur": 0.86,
+      "punch": 0.32,
+      "stressed": true,
+      "id": "S15c3",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 3,
+      "t0": 37.216,
+      "t1": 38.836,
+      "dur": 1.62,
+      "punch": 0,
+      "stressed": true,
+      "id": "S15c4",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "rope",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
     "id": "S16",
@@ -4737,9 +5320,9 @@
      }
     ],
     "mood": "tension",
-    "size": "wide",
+    "size": "medium",
     "light": "dusk",
-    "camera": "LA",
+    "camera": "DECKW",
     "flags": [],
     "kind": "deck",
     "tpl": {
@@ -4755,32 +5338,34 @@
      "turn": 0,
      "dress": null,
      "flatH": 2.2,
-     "nbDeck": null,
+     "nbDeck": {
+      "depth": 8
+     },
      "noLine": true,
      "clip": null,
      "golden": null,
-     "custom": "LA"
+     "custom": "DECKW"
     },
     "cam": {
-     "name": "LA",
+     "name": "DECKW",
      "p": [
-      -11.5,
-      9.5,
-      1.9
+      0,
+      3,
+      3.4
      ],
      "t": [
-      11.5,
-      12.8,
-      3.2
+      0,
+      12,
+      4.6
      ],
-     "fov": 62
+     "fov": 56
     },
     "subjects": [],
     "marks": {
      "HERO": {
-      "a": -6.4,
-      "b": 3.4,
-      "turn": 0
+      "a": -0.7,
+      "b": 1.8,
+      "turn": 5
      },
      "SISTER": {
       "a": -5.5,
@@ -4788,14 +5373,14 @@
       "turn": 0
      },
      "KNOTMASTER": {
-      "a": 2.2,
-      "b": 3.4,
-      "turn": 0
+      "a": -1.6,
+      "b": 3.2,
+      "turn": 10
      },
      "CREW01": {
-      "a": -2.2,
-      "b": 3.4,
-      "turn": 0
+      "a": 0.8,
+      "b": 2.2,
+      "turn": -5
      },
      "TODDLER": {
       "a": -30,
@@ -4854,15 +5439,53 @@
      ],
      "KNOTMASTER": [
       {
-       "t": 0.96,
-       "verb": "head_nod",
-       "src": "acting6",
-       "auto": true
+       "t": 0.6,
+       "verb": "arms_cross",
+       "src": "acting6"
       }
      ]
     },
     "t1": 40.41,
-    "dur": 1.574
+    "dur": 1.574,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 38.836,
+      "t1": 39.436,
+      "dur": 0.6,
+      "punch": 0,
+      "stressed": false,
+      "id": "S16c1",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": -10,
+      "rollTo": -11.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 39.436,
+      "t1": 40.41,
+      "dur": 0.974,
+      "punch": 0.15,
+      "stressed": true,
+      "id": "S16c2",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": -10,
+      "rollTo": -11.5,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "rope",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
     "id": "S17",
@@ -4883,9 +5506,9 @@
      }
     ],
     "mood": "emotion",
-    "size": "close",
+    "size": "wide",
     "light": "dusk",
-    "camera": "RS",
+    "camera": "RT",
     "flags": [],
     "kind": "deck",
     "tpl": {
@@ -4905,21 +5528,21 @@
      "noLine": true,
      "clip": null,
      "golden": null,
-     "custom": "RS"
+     "custom": "RT"
     },
     "cam": {
-     "name": "RS",
+     "name": "RT",
      "p": [
-      -11.5,
-      12,
-      3.9
+      -8.5,
+      12.6,
+      3
      ],
      "t": [
       0.5,
-      17.2,
-      3
+      16.4,
+      4.6
      ],
-     "fov": 60
+     "fov": 58
     },
     "subjects": [],
     "marks": {
@@ -5010,7 +5633,30 @@
     "tracks": {},
     "acts": {},
     "t1": 41.956,
-    "dur": 1.546
+    "dur": 1.546,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 40.41,
+      "t1": 41.956,
+      "dur": 1.546,
+      "punch": 0,
+      "stressed": false,
+      "id": "S17c1",
+      "beat": "calm",
+      "move": "push-out",
+      "amount": 0.07,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "rail",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
     "id": "S18",
@@ -5036,9 +5682,9 @@
      }
     ],
     "mood": "emotion",
-    "size": "wide",
+    "size": "medium",
     "light": "dusk",
-    "camera": "LO",
+    "camera": "FOG3",
     "flags": [],
     "kind": "deck",
     "tpl": {
@@ -5058,43 +5704,46 @@
      "noLine": true,
      "clip": null,
      "golden": null,
-     "custom": "LO"
+     "custom": "FOG3"
     },
     "cam": {
-     "name": "LO",
+     "name": "FOG3",
      "p": [
-      -1,
-      3.5,
-      3.8
+      7.2,
+      12,
+      3.7
      ],
      "t": [
-      3,
-      40,
-      4.4
+      -3,
+      14.2,
+      4.8
      ],
-     "fov": 55
+     "fov": 46
     },
-    "subjects": [],
+    "subjects": [
+     "HERO",
+     "CREW01"
+    ],
     "marks": {
      "HERO": {
-      "a": 1.2,
-      "b": 1.9,
-      "turn": 180
+      "a": 0.4,
+      "b": 3.6,
+      "turn": 135
+     },
+     "CREW01": {
+      "a": 2.8,
+      "b": 3.3,
+      "turn": 135
      },
      "SISTER": {
-      "a": -5.5,
+      "a": 5.5,
       "b": 1.5,
       "turn": 0
      },
      "KNOTMASTER": {
-      "a": 9.5,
-      "b": 1,
+      "a": -5.5,
+      "b": 1.5,
       "turn": 0
-     },
-     "CREW01": {
-      "a": -1.8,
-      "b": 1.9,
-      "turn": 180
      },
      "TODDLER": {
       "a": -30,
@@ -5118,8 +5767,8 @@
      }
     },
     "here": [
-     "CREW01",
-     "HERO"
+     "HERO",
+     "CREW01"
     ],
     "hide": [
      "SISTER",
@@ -5195,7 +5844,46 @@
      ]
     },
     "t1": 44.609,
-    "dur": 2.653
+    "dur": 2.653,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 41.956,
+      "t1": 43.716,
+      "dur": 1.76,
+      "punch": 0,
+      "stressed": false,
+      "id": "S18c1",
+      "beat": "calm",
+      "move": "push-out",
+      "amount": 0.07,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 43.716,
+      "t1": 44.609,
+      "dur": 0.893,
+      "punch": 0.15,
+      "stressed": true,
+      "id": "S18c2",
+      "beat": "calm",
+      "move": "push-out",
+      "amount": 0.07,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "lantern",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
     "id": "S19",
@@ -5221,9 +5909,9 @@
      }
     ],
     "mood": "emotion",
-    "size": "wide",
+    "size": "medium",
     "light": "night",
-    "camera": "LA",
+    "camera": "RAILX",
     "flags": [],
     "kind": "deck",
     "tpl": {
@@ -5243,42 +5931,45 @@
      "noLine": true,
      "clip": null,
      "golden": null,
-     "custom": "LA"
+     "custom": "RAILX"
     },
     "cam": {
-     "name": "LA",
+     "name": "RAILX",
      "p": [
-      -11.5,
-      9.5,
-      1.9
+      0,
+      16.6,
+      3.4
      ],
      "t": [
-      11.5,
-      12.8,
-      3.2
+      0,
+      10,
+      4.5
      ],
-     "fov": 62
+     "fov": 64
     },
-    "subjects": [],
+    "subjects": [
+     "HERO",
+     "KNOTMASTER"
+    ],
     "marks": {
      "HERO": {
-      "a": -5.5,
-      "b": 2.2,
+      "a": -0.9,
+      "b": 3.3,
+      "turn": 180
+     },
+     "KNOTMASTER": {
+      "a": 0.9,
+      "b": 3.3,
       "turn": 180
      },
      "SISTER": {
-      "a": -5.5,
+      "a": 5.5,
       "b": 1.5,
       "turn": 0
      },
-     "KNOTMASTER": {
-      "a": -1.5,
-      "b": 2.2,
-      "turn": 180
-     },
      "CREW01": {
-      "a": -9.5,
-      "b": 1,
+      "a": -5.5,
+      "b": 1.5,
       "turn": 0
      },
      "TODDLER": {
@@ -5337,68 +6028,117 @@
      ]
     },
     "t1": 48.119,
-    "dur": 3.51
+    "dur": 3.51,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 44.609,
+      "t1": 45.916,
+      "dur": 1.307,
+      "punch": 0,
+      "stressed": false,
+      "id": "S19c1",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 45.916,
+      "t1": 48.119,
+      "dur": 2.203,
+      "punch": 0.15,
+      "stressed": true,
+      "id": "S19c2",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "rope",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
     "id": "S20",
     "n": 20,
     "rows": [
-     29
+     29,
+     30
     ],
     "t0": 48.119,
     "c0": 48.12,
-    "c1": 48.38,
-    "vo": "I do.",
+    "c1": 49.97,
+    "vo": "I do. One star for every ship.",
     "word": "do",
     "wordT": 48.236,
     "words": [
      {
       "word": "do",
       "t": 48.236
+     },
+     {
+      "word": "ship",
+      "t": 49.436
      }
     ],
     "mood": "emotion",
     "size": "close",
     "light": "night",
-    "camera": "DS-C",
+    "camera": "HC",
     "flags": [],
     "kind": "deck",
     "tpl": {
-     "id": "DS-C",
+     "id": "DS-Ad",
      "setup": "ONE",
-     "yaw": -12,
+     "yaw": -10,
      "params": {
-      "head": 0.17,
-      "eyeTop": 0.5,
+      "head": 0.12,
+      "eyeTop": 0.48,
       "x": 0.5,
-      "el": -5
+      "el": -6
      },
-     "turn": 10,
-     "dress": true,
-     "flatH": null,
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": null,
+     "noLine": true,
      "clip": null,
-     "golden": {
-      "position": [
-       -252.267,
-       20.972,
-       -44.409
-      ],
-      "target": [
-       -249.618,
-       21.611,
-       -51.221
-      ],
-      "fov": 50
-     }
+     "golden": null,
+     "custom": "HC"
+    },
+    "cam": {
+     "name": "HC",
+     "p": [
+      -1.7,
+      7,
+      4
+     ],
+     "t": [
+      -2.3,
+      14.5,
+      4.6
+     ],
+     "fov": 40
     },
     "subjects": [
      "HERO"
     ],
     "marks": {
      "HERO": {
-      "a": 0,
-      "b": 0,
-      "turn": 10
+      "a": -2.3,
+      "b": 3,
+      "turn": 0
      },
      "SISTER": {
       "a": 5.5,
@@ -5437,12 +6177,12 @@
      }
     },
     "here": [
-     "HERO",
-     "SISTER",
-     "KNOTMASTER",
-     "CREW01"
+     "HERO"
     ],
     "hide": [
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01",
      "TODDLER",
      "KID01",
      "KID02",
@@ -5450,10 +6190,7 @@
     ],
     "extras": {},
     "engine": {
-     "HERO": "acting6",
-     "SISTER": "acting6",
-     "KNOTMASTER": "acting6",
-     "CREW01": "acting6"
+     "HERO": "acting6"
     },
     "tracks": {},
     "acts": {
@@ -5463,175 +6200,37 @@
        "verb": "point",
        "src": "acting6"
       }
-     ],
-     "SISTER": [
-      {
-       "t": 0.357,
-       "verb": "head_nod",
-       "src": "acting6",
-       "auto": true
-      }
-     ],
-     "KNOTMASTER": [
-      {
-       "t": 0.477,
-       "verb": "head_nod",
-       "src": "acting6",
-       "auto": true
-      }
-     ],
-     "CREW01": [
-      {
-       "t": 0.597,
-       "verb": "head_nod",
-       "src": "acting6",
-       "auto": true
-      }
      ]
     },
-    "t1": 48.725,
-    "dur": 0.606
+    "t1": 50.316,
+    "dur": 2.197,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 48.119,
+      "t1": 50.316,
+      "dur": 2.197,
+      "punch": 0,
+      "stressed": false,
+      "id": "S20c1",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "lantern",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
     "id": "S21",
     "n": 21,
-    "rows": [
-     30
-    ],
-    "t0": 48.725,
-    "c0": 48.73,
-    "c1": 49.97,
-    "vo": "One star for every ship.",
-    "word": "ship",
-    "wordT": 49.436,
-    "words": [
-     {
-      "word": "ship",
-      "t": 49.436
-     }
-    ],
-    "mood": "emotion",
-    "size": "wide",
-    "light": "night",
-    "camera": "LO",
-    "flags": [],
-    "kind": "deck",
-    "tpl": {
-     "id": "DS-Ad",
-     "setup": "ONE",
-     "yaw": -10,
-     "params": {
-      "head": 0.12,
-      "eyeTop": 0.48,
-      "x": 0.5,
-      "el": -6
-     },
-     "turn": 0,
-     "dress": null,
-     "flatH": 2.2,
-     "nbDeck": null,
-     "noLine": true,
-     "clip": null,
-     "golden": null,
-     "custom": "LO"
-    },
-    "cam": {
-     "name": "LO",
-     "p": [
-      -1,
-      3.5,
-      3.8
-     ],
-     "t": [
-      3,
-      40,
-      4.4
-     ],
-     "fov": 55
-    },
-    "subjects": [],
-    "marks": {
-     "HERO": {
-      "a": -1.4,
-      "b": 1.9,
-      "turn": 180
-     },
-     "SISTER": {
-      "a": -5.5,
-      "b": 1.5,
-      "turn": 0
-     },
-     "KNOTMASTER": {
-      "a": 9.5,
-      "b": 1,
-      "turn": 0
-     },
-     "CREW01": {
-      "a": 1.8,
-      "b": 1.9,
-      "turn": 180
-     },
-     "TODDLER": {
-      "a": -30,
-      "b": 0,
-      "turn": 0
-     },
-     "KID01": {
-      "a": -30,
-      "b": 0,
-      "turn": 0
-     },
-     "KID02": {
-      "a": -30,
-      "b": 0,
-      "turn": 0
-     },
-     "KID03": {
-      "a": -30,
-      "b": 0,
-      "turn": 0
-     }
-    },
-    "here": [
-     "HERO",
-     "CREW01"
-    ],
-    "hide": [
-     "SISTER",
-     "KNOTMASTER",
-     "TODDLER",
-     "KID01",
-     "KID02",
-     "KID03"
-    ],
-    "extras": {},
-    "engine": {
-     "HERO": "acting6",
-     "CREW01": "acting6"
-    },
-    "tracks": {},
-    "acts": {
-     "HERO": [
-      {
-       "t": 0.711,
-       "verb": "point",
-       "src": "acting6"
-      }
-     ],
-     "CREW01": [
-      {
-       "t": 0.151,
-       "verb": "look_around",
-       "src": "acting6"
-      }
-     ]
-    },
-    "t1": 50.316,
-    "dur": 1.591
-   },
-   {
-    "id": "S22",
-    "n": 22,
     "rows": [
      31,
      32
@@ -5653,9 +6252,9 @@
      }
     ],
     "mood": "tension",
-    "size": "ecu",
+    "size": "close",
     "light": "dusk",
-    "camera": "HANDS",
+    "camera": "HANDF",
     "flags": [],
     "kind": "deck",
     "tpl": {
@@ -5675,14 +6274,15 @@
      "noLine": true,
      "clip": null,
      "golden": null,
-     "custom": "HANDS"
+     "custom": "HANDF"
     },
     "cam": {
-     "name": "HANDS",
+     "name": "HANDF",
      "hands": {
-      "dist": 4.5,
-      "up": 0.5,
-      "fov": 40
+      "dist": 3.6,
+      "up": -0.35,
+      "fov": 46,
+      "face": true
      }
     },
     "subjects": [
@@ -5788,11 +6388,63 @@
      ]
     },
     "t1": 53.778,
-    "dur": 3.462
+    "dur": 3.462,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 50.316,
+      "t1": 51.916,
+      "dur": 1.6,
+      "punch": 0,
+      "stressed": false,
+      "id": "S21c1",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 51.916,
+      "t1": 52.438,
+      "dur": 0.522,
+      "punch": 0.15,
+      "stressed": true,
+      "id": "S21c2",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 2,
+      "t0": 52.438,
+      "t1": 53.778,
+      "dur": 1.34,
+      "punch": 0.32,
+      "stressed": false,
+      "id": "S21c3",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": null,
+    "camera2": "gneef"
    },
    {
-    "id": "S23",
-    "n": 23,
+    "id": "S22",
+    "n": 22,
     "rows": [
      33,
      34
@@ -5816,44 +6468,49 @@
     "mood": "tension",
     "size": "close",
     "light": "night",
-    "camera": "DS-A2d",
+    "camera": "HC",
     "flags": [],
     "kind": "deck",
     "tpl": {
-     "id": "DS-A2d",
+     "id": "DS-Ad",
      "setup": "ONE",
-     "yaw": 12,
+     "yaw": -10,
      "params": {
       "head": 0.12,
-      "eyeTop": 0.46,
-      "x": 0.46,
-      "el": -9
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
      },
      "turn": 0,
-     "dress": true,
-     "flatH": null,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": null,
+     "noLine": true,
      "clip": null,
-     "golden": {
-      "position": [
-       -249.188,
-       19.984,
-       -40.961
-      ],
-      "target": [
-       -249.464,
-       21.228,
-       -51.288
-      ],
-      "fov": 50
-     }
+     "golden": null,
+     "custom": "HC"
+    },
+    "cam": {
+     "name": "HC",
+     "p": [
+      -1.7,
+      7,
+      4
+     ],
+     "t": [
+      -2.3,
+      14.5,
+      4.6
+     ],
+     "fov": 40
     },
     "subjects": [
      "HERO"
     ],
     "marks": {
      "HERO": {
-      "a": 0,
-      "b": 0,
+      "a": -2.3,
+      "b": 3,
       "turn": 0
      },
      "SISTER": {
@@ -5893,12 +6550,12 @@
      }
     },
     "here": [
-     "HERO",
-     "SISTER",
-     "KNOTMASTER",
-     "CREW01"
+     "HERO"
     ],
     "hide": [
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01",
      "TODDLER",
      "KID01",
      "KID02",
@@ -5906,10 +6563,7 @@
     ],
     "extras": {},
     "engine": {
-     "HERO": "acting6",
-     "SISTER": "acting6",
-     "KNOTMASTER": "acting6",
-     "CREW01": "acting6"
+     "HERO": "acting6"
     },
     "tracks": {},
     "acts": {
@@ -5919,38 +6573,69 @@
        "verb": "look_around",
        "src": "acting6"
       }
-     ],
-     "SISTER": [
-      {
-       "t": 1.538,
-       "verb": "head_nod",
-       "src": "acting6",
-       "auto": true
-      }
-     ],
-     "KNOTMASTER": [
-      {
-       "t": 1.658,
-       "verb": "head_nod",
-       "src": "acting6",
-       "auto": true
-      }
-     ],
-     "CREW01": [
-      {
-       "t": 1.778,
-       "verb": "head_nod",
-       "src": "acting6",
-       "auto": true
-      }
      ]
     },
     "t1": 56.849,
-    "dur": 3.071
+    "dur": 3.071,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 53.778,
+      "t1": 55.076,
+      "dur": 1.298,
+      "punch": 0,
+      "stressed": false,
+      "id": "S22c1",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": -10,
+      "rollTo": -11.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 55.076,
+      "t1": 56.059,
+      "dur": 0.983,
+      "punch": 0.15,
+      "stressed": true,
+      "id": "S22c2",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": -10,
+      "rollTo": -11.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 2,
+      "t0": 56.059,
+      "t1": 56.849,
+      "dur": 0.79,
+      "punch": 0.32,
+      "stressed": false,
+      "id": "S22c3",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": -10,
+      "rollTo": -11.5,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "lantern",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
-    "id": "S24",
-    "n": 24,
+    "id": "S23",
+    "n": 23,
     "rows": [
      35
     ],
@@ -5967,22 +6652,42 @@
      }
     ],
     "mood": "awe",
-    "size": "ecu",
+    "size": "wide",
     "light": "dusk",
     "camera": "E1",
     "flags": [
-     "no kraken-eye preset registered: E1 is the arm / eye wide"
+     "no kraken-eye close-up preset: E1 is the arm / eye wide"
     ],
     "kind": "view",
     "world": "kraken",
     "what": "kraken arm / eye wide (pinned E)",
     "view": "E1",
     "t1": 58.39,
-    "dur": 1.541
+    "dur": 1.541,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 56.849,
+      "t1": 58.39,
+      "dur": 1.541,
+      "punch": 0,
+      "stressed": false,
+      "id": "S23c1",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": true
+     }
+    ],
+    "fg": null,
+    "camera2": "gneef"
    },
    {
-    "id": "S25",
-    "n": 25,
+    "id": "S24",
+    "n": 24,
     "rows": [
      36
     ],
@@ -6008,11 +6713,31 @@
     "what": "XW looking up: hulls overhead, tentacles under them (dive last frame)",
     "view": "B2",
     "t1": 59.952,
-    "dur": 1.562
+    "dur": 1.562,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 58.39,
+      "t1": 59.952,
+      "dur": 1.562,
+      "punch": 0,
+      "stressed": false,
+      "id": "S24c1",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": true
+     }
+    ],
+    "fg": null,
+    "camera2": "gneef"
    },
    {
-    "id": "S26",
-    "n": 26,
+    "id": "S25",
+    "n": 25,
     "rows": [
      37,
      38,
@@ -6039,9 +6764,9 @@
      }
     ],
     "mood": "awe",
-    "size": "close",
+    "size": "medium",
     "light": "dusk",
-    "camera": "RS",
+    "camera": "HR",
     "flags": [],
     "kind": "deck",
     "tpl": {
@@ -6056,47 +6781,52 @@
      },
      "turn": 0,
      "dress": null,
-     "flatH": 4.2,
-     "nbDeck": null,
+     "flatH": 2.2,
+     "nbDeck": {
+      "depth": 8
+     },
      "noLine": true,
      "clip": null,
      "golden": null,
-     "custom": "RS"
+     "custom": "HR"
     },
     "cam": {
-     "name": "RS",
+     "name": "HR",
      "p": [
-      -11.5,
-      12,
-      3.9
+      2.2,
+      6.4,
+      3.8
      ],
      "t": [
-      0.5,
-      17.2,
-      3
+      -0.5,
+      20,
+      4.6
      ],
-     "fov": 60
+     "fov": 44
     },
-    "subjects": [],
+    "subjects": [
+     "HERO",
+     "SISTER"
+    ],
     "marks": {
      "HERO": {
+      "a": -0.2,
+      "b": 3.6,
+      "turn": 25
+     },
+     "SISTER": {
+      "a": -0.9,
+      "b": 13.3,
+      "turn": 0
+     },
+     "KNOTMASTER": {
       "a": 5.5,
       "b": 1.5,
       "turn": 0
      },
-     "SISTER": {
+     "CREW01": {
       "a": -5.5,
       "b": 1.5,
-      "turn": 0
-     },
-     "KNOTMASTER": {
-      "a": 9.5,
-      "b": 1,
-      "turn": 0
-     },
-     "CREW01": {
-      "a": -9.5,
-      "b": 1,
       "turn": 0
      },
      "TODDLER": {
@@ -6120,10 +6850,11 @@
       "turn": 0
      }
     },
-    "here": [],
-    "hide": [
+    "here": [
      "HERO",
-     "SISTER",
+     "SISTER"
+    ],
+    "hide": [
      "KNOTMASTER",
      "CREW01",
      "TODDLER",
@@ -6136,14 +6867,14 @@
       {
        "id": "r1",
        "from": [
-        0,
+        -0.6,
         13.85,
         3.1
        ],
        "to": [
-        0,
+        -0.6,
         19.95,
-        4.4
+        2.4000000000000004
        ],
        "r": 0.3,
        "states": [
@@ -6153,13 +6884,17 @@
          {}
         ],
         [
-         1.884,
+         2.123,
          "tug",
          {
           "n": 1
          }
         ]
-       ]
+       ],
+       "holdB": {
+        "actor": "SISTER",
+        "side": "left"
+       }
       }
      ],
      "tentacle": {
@@ -6170,15 +6905,72 @@
       "dur": 1.8
      }
     },
-    "engine": {},
+    "engine": {
+     "HERO": "acting6",
+     "SISTER": "acting6"
+    },
     "tracks": {},
-    "acts": {},
+    "acts": {
+     "HERO": [
+      {
+       "t": 1.403,
+       "verb": "look_around",
+       "src": "acting6"
+      }
+     ],
+     "SISTER": [
+      {
+       "t": 2.123,
+       "verb": "tug_pull",
+       "src": "acting6"
+      }
+     ]
+    },
     "t1": 63.766,
-    "dur": 3.814
+    "dur": 3.814,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 59.952,
+      "t1": 62.075,
+      "dur": 2.123,
+      "punch": 0,
+      "stressed": false,
+      "id": "S25c1",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 62.075,
+      "t1": 63.766,
+      "dur": 1.691,
+      "punch": 0.15,
+      "stressed": true,
+      "id": "S25c2",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "rope",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
-    "id": "S27",
-    "n": 27,
+    "id": "S26",
+    "n": 26,
     "rows": [
      40,
      41
@@ -6209,11 +7001,47 @@
     "what": "the whirlpool from above (whirl t = 4)",
     "view": "F11",
     "t1": 67.844,
-    "dur": 4.078
+    "dur": 4.078,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 63.766,
+      "t1": 64.835,
+      "dur": 1.069,
+      "punch": 0,
+      "stressed": false,
+      "id": "S26c1",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": true
+     },
+     {
+      "k": 1,
+      "t0": 64.835,
+      "t1": 67.844,
+      "dur": 3.009,
+      "punch": 0.15,
+      "stressed": true,
+      "id": "S26c2",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": true
+     }
+    ],
+    "fg": null,
+    "camera2": "gneef"
    },
    {
-    "id": "S28",
-    "n": 28,
+    "id": "S27",
+    "n": 27,
     "rows": [
      42,
      43
@@ -6241,161 +7069,120 @@
     "mood": "awe",
     "size": "wide",
     "light": "dusk",
-    "camera": "LA",
-    "flags": [],
-    "kind": "deck",
-    "tpl": {
-     "id": "DS-Ad",
-     "setup": "ONE",
-     "yaw": -10,
-     "params": {
-      "head": 0.12,
-      "eyeTop": 0.48,
-      "x": 0.5,
-      "el": -6
-     },
-     "turn": 0,
-     "dress": null,
-     "flatH": 2.2,
-     "nbDeck": null,
-     "noLine": true,
-     "clip": null,
-     "golden": null,
-     "custom": "LA"
-    },
-    "cam": {
-     "name": "LA",
-     "p": [
-      -11.5,
-      9.5,
-      1.9
-     ],
-     "t": [
-      11.5,
-      12.8,
-      3.2
-     ],
-     "fov": 62
-    },
-    "subjects": [],
-    "marks": {
-     "HERO": {
-      "a": -4.6,
-      "b": 2.6,
-      "turn": 180
-     },
-     "SISTER": {
-      "a": -5.5,
-      "b": 1.5,
-      "turn": 0
-     },
-     "KNOTMASTER": {
-      "a": 9.5,
-      "b": 1,
-      "turn": 0
-     },
-     "CREW01": {
-      "a": -0.6,
-      "b": 2.6,
-      "turn": 180
-     },
-     "TODDLER": {
-      "a": -30,
-      "b": 0,
-      "turn": 0
-     },
-     "KID01": {
-      "a": -30,
-      "b": 0,
-      "turn": 0
-     },
-     "KID02": {
-      "a": -30,
-      "b": 0,
-      "turn": 0
-     },
-     "KID03": {
-      "a": -30,
-      "b": 0,
-      "turn": 0
-     }
-    },
-    "here": [
-     "HERO",
-     "CREW01"
+    "camera": "F11b",
+    "flags": [
+     "ropes snapping taut not shown (whirlpool view)"
     ],
-    "hide": [
-     "SISTER",
-     "KNOTMASTER",
-     "TODDLER",
-     "KID01",
-     "KID02",
-     "KID03"
-    ],
-    "extras": {
-     "ropes": [
-      {
-       "id": "r1",
-       "from": [
-        3,
-        13.85,
-        3.1
-       ],
-       "to": [
-        3,
-        19.95,
-        2.4000000000000004
-       ],
-       "r": 0.3,
-       "states": [
-        [
-         0,
-         "slack",
-         {}
-        ],
-        [
-         0.591,
-         "taut",
-         {}
-        ],
-        [
-         2.871,
-         "tug",
-         {
-          "n": 2
-         }
-        ]
-       ]
-      }
-     ]
-    },
-    "engine": {
-     "CREW01": "acting6",
-     "HERO": "acting6"
-    },
-    "tracks": {},
-    "acts": {
-     "CREW01": [
-      {
-       "t": 2.871,
-       "verb": "tug_pull",
-       "src": "acting6"
-      }
-     ],
-     "HERO": [
-      {
-       "t": 2.871,
-       "verb": "tug_pull",
-       "src": "acting6"
-      }
-     ]
-    },
+    "kind": "view",
+    "world": "whirl",
+    "what": "the whirlpool, second frame (whirl t = 2)",
+    "view": "F11b",
     "t1": 71.753,
-    "dur": 3.909
+    "dur": 3.909,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 67.844,
+      "t1": 68.435,
+      "dur": 0.591,
+      "punch": 0,
+      "stressed": false,
+      "id": "S27c1",
+      "beat": "action",
+      "move": "push-in",
+      "amount": 0.09,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": true
+     },
+     {
+      "k": 1,
+      "t0": 68.435,
+      "t1": 68.935,
+      "dur": 0.5,
+      "punch": 0.15,
+      "stressed": true,
+      "id": "S27c2",
+      "beat": "action",
+      "move": "push-in",
+      "amount": 0.09,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": true
+     },
+     {
+      "k": 2,
+      "t0": 68.935,
+      "t1": 69.955,
+      "dur": 1.02,
+      "punch": 0.32,
+      "stressed": false,
+      "id": "S27c3",
+      "beat": "action",
+      "move": "push-in",
+      "amount": 0.09,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": true
+     },
+     {
+      "k": 3,
+      "t0": 69.955,
+      "t1": 70.715,
+      "dur": 0.76,
+      "punch": 0,
+      "stressed": false,
+      "id": "S27c4",
+      "beat": "action",
+      "move": "push-in",
+      "amount": 0.09,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": true
+     },
+     {
+      "k": 4,
+      "t0": 70.715,
+      "t1": 71.235,
+      "dur": 0.52,
+      "punch": 0.15,
+      "stressed": true,
+      "id": "S27c5",
+      "beat": "action",
+      "move": "push-in",
+      "amount": 0.09,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": true
+     },
+     {
+      "k": 5,
+      "t0": 71.235,
+      "t1": 71.753,
+      "dur": 0.518,
+      "punch": 0.32,
+      "stressed": false,
+      "id": "S27c6",
+      "beat": "action",
+      "move": "push-in",
+      "amount": 0.09,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": true
+     }
+    ],
+    "fg": null,
+    "camera2": "gneef"
    },
    {
-    "id": "S29",
-    "n": 29,
+    "id": "S28",
+    "n": 28,
     "rows": [
      44
     ],
@@ -6544,11 +7331,66 @@
      ]
     },
     "t1": 73.367,
-    "dur": 1.614
+    "dur": 1.614,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 71.753,
+      "t1": 72.302,
+      "dur": 0.549,
+      "punch": 0,
+      "stressed": false,
+      "id": "S28c1",
+      "beat": "action",
+      "move": "push-in",
+      "amount": 0.09,
+      "roll": -10,
+      "rollTo": -11.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 72.302,
+      "t1": 72.755,
+      "dur": 0.453,
+      "punch": 0.15,
+      "stressed": false,
+      "id": "S28c2",
+      "beat": "action",
+      "move": "push-in",
+      "amount": 0.09,
+      "roll": -10,
+      "rollTo": -11.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 2,
+      "t0": 72.755,
+      "t1": 73.367,
+      "dur": 0.612,
+      "punch": 0.32,
+      "stressed": false,
+      "id": "S28c3",
+      "beat": "action",
+      "move": "push-in",
+      "amount": 0.09,
+      "roll": -10,
+      "rollTo": -11.5,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "rope",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
-    "id": "S30",
-    "n": 30,
+    "id": "S29",
+    "n": 29,
     "rows": [
      45,
      46
@@ -6570,9 +7412,9 @@
      }
     ],
     "mood": "tension",
-    "size": "ecu",
+    "size": "close",
     "light": "dusk",
-    "camera": "RS",
+    "camera": "RT",
     "flags": [],
     "kind": "deck",
     "tpl": {
@@ -6592,21 +7434,21 @@
      "noLine": true,
      "clip": null,
      "golden": null,
-     "custom": "RS"
+     "custom": "RT"
     },
     "cam": {
-     "name": "RS",
+     "name": "RT",
      "p": [
-      -11.5,
-      12,
-      3.9
+      -8.5,
+      12.6,
+      3
      ],
      "t": [
       0.5,
-      17.2,
-      3
+      16.4,
+      4.6
      ],
-     "fov": 60
+     "fov": 58
     },
     "subjects": [],
     "marks": {
@@ -6705,11 +7547,82 @@
     "tracks": {},
     "acts": {},
     "t1": 75.769,
-    "dur": 2.402
+    "dur": 2.402,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 73.367,
+      "t1": 73.715,
+      "dur": 0.348,
+      "punch": 0,
+      "stressed": false,
+      "id": "S29c1",
+      "beat": "action",
+      "move": "push-in",
+      "amount": 0.09,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 73.715,
+      "t1": 74.515,
+      "dur": 0.8,
+      "punch": 0.15,
+      "stressed": true,
+      "id": "S29c2",
+      "beat": "action",
+      "move": "push-in",
+      "amount": 0.09,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 2,
+      "t0": 74.515,
+      "t1": 75.235,
+      "dur": 0.72,
+      "punch": 0.32,
+      "stressed": false,
+      "id": "S29c3",
+      "beat": "action",
+      "move": "push-in",
+      "amount": 0.09,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 3,
+      "t0": 75.235,
+      "t1": 75.769,
+      "dur": 0.534,
+      "punch": 0,
+      "stressed": true,
+      "id": "S29c4",
+      "beat": "action",
+      "move": "push-in",
+      "amount": 0.09,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "rail",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
-    "id": "S31",
-    "n": 31,
+    "id": "S30",
+    "n": 30,
     "rows": [
      47
     ],
@@ -6728,7 +7641,7 @@
     "mood": "tension",
     "size": "close",
     "light": "night",
-    "camera": "HANDS",
+    "camera": "HANDF",
     "flags": [],
     "kind": "deck",
     "tpl": {
@@ -6748,14 +7661,15 @@
      "noLine": true,
      "clip": null,
      "golden": null,
-     "custom": "HANDS"
+     "custom": "HANDF"
     },
     "cam": {
-     "name": "HANDS",
+     "name": "HANDF",
      "hands": {
-      "dist": 4.5,
-      "up": 0.5,
-      "fov": 40
+      "dist": 3.6,
+      "up": -0.35,
+      "fov": 46,
+      "face": true
      }
     },
     "subjects": [
@@ -6823,7 +7737,7 @@
        "kind": "reef",
        "actor": "SISTER",
        "side": "both",
-       "scale": 0.2,
+       "scale": 0.3,
        "show": [
         -1,
         1000000000
@@ -6847,11 +7761,31 @@
      ]
     },
     "t1": 77.195,
-    "dur": 1.426
+    "dur": 1.426,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 75.769,
+      "t1": 77.195,
+      "dur": 1.426,
+      "punch": 0,
+      "stressed": false,
+      "id": "S30c1",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": -10,
+      "rollTo": -11.5,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": null,
+    "camera2": "gneef"
    },
    {
-    "id": "S32",
-    "n": 32,
+    "id": "S31",
+    "n": 31,
     "rows": [
      48
     ],
@@ -6868,9 +7802,9 @@
      }
     ],
     "mood": "tension",
-    "size": "wide",
+    "size": "close",
     "light": "dusk",
-    "camera": "LO",
+    "camera": "SIS",
     "flags": [],
     "kind": "deck",
     "tpl": {
@@ -6892,41 +7826,43 @@
      "noLine": true,
      "clip": null,
      "golden": null,
-     "custom": "LO"
+     "custom": "SIS"
     },
     "cam": {
-     "name": "LO",
+     "name": "SIS",
      "p": [
-      -1,
-      3.5,
-      3.8
+      0.6,
+      13.2,
+      4.7
      ],
      "t": [
-      3,
-      40,
-      4.4
+      1.5,
+      23,
+      4.5
      ],
-     "fov": 55
+     "fov": 34
     },
-    "subjects": [],
+    "subjects": [
+     "SISTER"
+    ],
     "marks": {
-     "HERO": {
-      "a": -1.6,
-      "b": 1.9,
-      "turn": 180
-     },
      "SISTER": {
-      "a": 2.4,
-      "b": 13.1,
+      "a": 1.5,
+      "b": 13.5,
+      "turn": 0
+     },
+     "HERO": {
+      "a": 5.5,
+      "b": 1.5,
       "turn": 0
      },
      "KNOTMASTER": {
-      "a": 9.5,
-      "b": 1,
+      "a": -5.5,
+      "b": 1.5,
       "turn": 0
      },
      "CREW01": {
-      "a": -9.5,
+      "a": 9.5,
       "b": 1,
       "turn": 0
      },
@@ -6952,10 +7888,10 @@
      }
     },
     "here": [
-     "HERO",
      "SISTER"
     ],
     "hide": [
+     "HERO",
      "KNOTMASTER",
      "CREW01",
      "TODDLER",
@@ -6972,33 +7908,63 @@
      }
     },
     "engine": {
-     "HERO": "acting6",
      "SISTER": "acting6"
     },
     "tracks": {},
     "acts": {
-     "HERO": [
+     "SISTER": [
       {
        "t": 1.2,
        "verb": "look_around",
        "src": "acting6"
       }
-     ],
-     "SISTER": [
-      {
-       "t": 1.44,
-       "verb": "head_nod",
-       "src": "acting6",
-       "auto": true
-      }
      ]
     },
     "t1": 78.924,
-    "dur": 1.729
+    "dur": 1.729,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 77.195,
+      "t1": 78.395,
+      "dur": 1.2,
+      "punch": 0,
+      "stressed": false,
+      "id": "S31c1",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 78.395,
+      "t1": 78.924,
+      "dur": 0.529,
+      "punch": 0.15,
+      "stressed": true,
+      "id": "S31c2",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "rail",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
-    "id": "S33",
-    "n": 33,
+    "id": "S32",
+    "n": 32,
     "rows": [
      49
     ],
@@ -7147,11 +8113,31 @@
      ]
     },
     "t1": 80.553,
-    "dur": 1.629
+    "dur": 1.629,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 78.924,
+      "t1": 80.553,
+      "dur": 1.629,
+      "punch": 0,
+      "stressed": false,
+      "id": "S32c1",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": null,
+    "camera2": "gneef"
    },
    {
-    "id": "S34",
-    "n": 34,
+    "id": "S33",
+    "n": 33,
     "rows": [
      50,
      51
@@ -7173,9 +8159,9 @@
      }
     ],
     "mood": "awe",
-    "size": "wide",
+    "size": "medium",
     "light": "night",
-    "camera": "LA",
+    "camera": "FOG3",
     "flags": [],
     "kind": "deck",
     "tpl": {
@@ -7195,43 +8181,46 @@
      "noLine": true,
      "clip": null,
      "golden": null,
-     "custom": "LA"
+     "custom": "FOG3"
     },
     "cam": {
-     "name": "LA",
+     "name": "FOG3",
      "p": [
-      -11.5,
-      9.5,
-      1.9
+      7.2,
+      12,
+      3.7
      ],
      "t": [
-      11.5,
-      12.8,
-      3.2
+      -3,
+      14.2,
+      4.8
      ],
-     "fov": 62
+     "fov": 46
     },
-    "subjects": [],
+    "subjects": [
+     "HERO",
+     "KNOTMASTER"
+    ],
     "marks": {
      "HERO": {
-      "a": -5.2,
-      "b": 2.4,
-      "turn": 180
+      "a": 0.4,
+      "b": 3.6,
+      "turn": 135
+     },
+     "KNOTMASTER": {
+      "a": 2.8,
+      "b": 3.3,
+      "turn": 135
      },
      "SISTER": {
-      "a": -5.5,
+      "a": 5.5,
       "b": 1.5,
       "turn": 0
      },
-     "KNOTMASTER": {
-      "a": 9.5,
-      "b": 1,
-      "turn": 0
-     },
      "CREW01": {
-      "a": -1,
-      "b": 2.4,
-      "turn": 180
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
      },
      "TODDLER": {
       "a": -30,
@@ -7256,11 +8245,11 @@
     },
     "here": [
      "HERO",
-     "CREW01"
+     "KNOTMASTER"
     ],
     "hide": [
      "SISTER",
-     "KNOTMASTER",
+     "CREW01",
      "TODDLER",
      "KID01",
      "KID02",
@@ -7269,7 +8258,7 @@
     "extras": {},
     "engine": {
      "HERO": "acting6",
-     "CREW01": "acting6"
+     "KNOTMASTER": "acting6"
     },
     "tracks": {},
     "acts": {
@@ -7280,20 +8269,59 @@
        "src": "acting6"
       }
      ],
-     "CREW01": [
+     "KNOTMASTER": [
       {
        "t": 2.002,
-       "verb": "cheer",
+       "verb": "look_around",
        "src": "acting6"
       }
      ]
     },
     "t1": 83.137,
-    "dur": 2.584
+    "dur": 2.584,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 80.553,
+      "t1": 81.555,
+      "dur": 1.002,
+      "punch": 0,
+      "stressed": false,
+      "id": "S33c1",
+      "beat": "calm",
+      "move": "tilt",
+      "amount": 7,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 81.555,
+      "t1": 83.137,
+      "dur": 1.582,
+      "punch": 0.15,
+      "stressed": false,
+      "id": "S33c2",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "lantern",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
-    "id": "S35",
-    "n": 35,
+    "id": "S34",
+    "n": 34,
     "rows": [
      52,
      53
@@ -7315,9 +8343,9 @@
      }
     ],
     "mood": "awe",
-    "size": "wide",
+    "size": "medium",
     "light": "dusk",
-    "camera": "RS",
+    "camera": "HR",
     "flags": [],
     "kind": "deck",
     "tpl": {
@@ -7332,47 +8360,52 @@
      },
      "turn": 0,
      "dress": null,
-     "flatH": 4.2,
-     "nbDeck": null,
+     "flatH": 2.2,
+     "nbDeck": {
+      "depth": 8
+     },
      "noLine": true,
      "clip": null,
      "golden": null,
-     "custom": "RS"
+     "custom": "HR"
     },
     "cam": {
-     "name": "RS",
+     "name": "HR",
      "p": [
-      -11.5,
-      12,
-      3.9
+      2.2,
+      6.4,
+      3.8
      ],
      "t": [
-      0.5,
-      17.2,
-      3
+      -0.5,
+      20,
+      4.6
      ],
-     "fov": 60
+     "fov": 44
     },
-    "subjects": [],
+    "subjects": [
+     "HERO",
+     "SISTER"
+    ],
     "marks": {
      "HERO": {
+      "a": -0.2,
+      "b": 3.6,
+      "turn": 25
+     },
+     "SISTER": {
+      "a": -0.9,
+      "b": 13.3,
+      "turn": 0
+     },
+     "KNOTMASTER": {
       "a": 5.5,
       "b": 1.5,
       "turn": 0
      },
-     "SISTER": {
+     "CREW01": {
       "a": -5.5,
       "b": 1.5,
-      "turn": 0
-     },
-     "KNOTMASTER": {
-      "a": 9.5,
-      "b": 1,
-      "turn": 0
-     },
-     "CREW01": {
-      "a": -9.5,
-      "b": 1,
       "turn": 0
      },
      "TODDLER": {
@@ -7396,10 +8429,11 @@
       "turn": 0
      }
     },
-    "here": [],
-    "hide": [
+    "here": [
      "HERO",
-     "SISTER",
+     "SISTER"
+    ],
+    "hide": [
      "KNOTMASTER",
      "CREW01",
      "TODDLER",
@@ -7412,14 +8446,14 @@
       {
        "id": "r1",
        "from": [
-        0,
+        -0.6,
         13.85,
         3.1
        ],
        "to": [
-        0,
+        -0.6,
         19.95,
-        4.4
+        2.4000000000000004
        ],
        "r": 0.3,
        "states": [
@@ -7440,7 +8474,9 @@
       "d": 2.2,
       "t0": 0.2,
       "t1": 1.4,
-      "riders": []
+      "riders": [
+       "SISTER"
+      ]
      },
      "tentacle": {
       "on": "r1",
@@ -7450,15 +8486,73 @@
       "dur": 1.2
      }
     },
-    "engine": {},
+    "engine": {
+     "HERO": "acting6",
+     "SISTER": "acting6"
+    },
     "tracks": {},
-    "acts": {},
+    "acts": {
+     "HERO": [
+      {
+       "t": 0.698,
+       "verb": "look_around",
+       "src": "acting6"
+      }
+     ],
+     "SISTER": [
+      {
+       "t": 0.938,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
+     ]
+    },
     "t1": 85.848,
-    "dur": 2.711
+    "dur": 2.711,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 83.137,
+      "t1": 84.475,
+      "dur": 1.338,
+      "punch": 0,
+      "stressed": false,
+      "id": "S34c1",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 84.475,
+      "t1": 85.848,
+      "dur": 1.373,
+      "punch": 0.15,
+      "stressed": false,
+      "id": "S34c2",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "rope",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
-    "id": "S36",
-    "n": 36,
+    "id": "S35",
+    "n": 35,
     "rows": [
      54,
      55,
@@ -7485,9 +8579,9 @@
      }
     ],
     "mood": "tension",
-    "size": "ecu",
+    "size": "close",
     "light": "dusk",
-    "camera": "HANDS",
+    "camera": "HANDF",
     "flags": [],
     "kind": "deck",
     "tpl": {
@@ -7507,14 +8601,15 @@
      "noLine": true,
      "clip": null,
      "golden": null,
-     "custom": "HANDS"
+     "custom": "HANDF"
     },
     "cam": {
-     "name": "HANDS",
+     "name": "HANDF",
      "hands": {
-      "dist": 4.5,
-      "up": 0.5,
-      "fov": 40
+      "dist": 3.6,
+      "up": -0.35,
+      "fov": 46,
+      "face": true
      }
     },
     "subjects": [
@@ -7620,40 +8715,98 @@
      ]
     },
     "t1": 89.917,
-    "dur": 4.069
+    "dur": 4.069,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 85.848,
+      "t1": 87.195,
+      "dur": 1.347,
+      "punch": 0,
+      "stressed": false,
+      "id": "S35c1",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 87.195,
+      "t1": 88.174,
+      "dur": 0.979,
+      "punch": 0.15,
+      "stressed": true,
+      "id": "S35c2",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 2,
+      "t0": 88.174,
+      "t1": 88.886,
+      "dur": 0.712,
+      "punch": 0.32,
+      "stressed": true,
+      "id": "S35c3",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 3,
+      "t0": 88.886,
+      "t1": 89.917,
+      "dur": 1.031,
+      "punch": 0,
+      "stressed": false,
+      "id": "S35c4",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": null,
+    "camera2": "gneef"
    },
    {
-    "id": "S37",
-    "n": 37,
+    "id": "S36",
+    "n": 36,
     "rows": [
-     57,
-     58,
-     59
+     57
     ],
     "t0": 89.917,
     "c0": 89.92,
-    "c1": 91.65,
-    "vo": "\"Pull!\" She pulls. It slips.",
+    "c1": 90.28,
+    "vo": "\"Pull!\"",
     "word": "Pull",
     "wordT": 89.917,
     "words": [
      {
       "word": "Pull",
       "t": 89.917
-     },
-     {
-      "word": "pulls",
-      "t": 90.686
-     },
-     {
-      "word": "slips",
-      "t": 91.366
      }
     ],
     "mood": "tension",
-    "size": "close",
+    "size": "medium",
     "light": "dusk",
-    "camera": "RD",
+    "camera": "HR",
     "flags": [],
     "kind": "deck",
     "tpl": {
@@ -7668,28 +8821,28 @@
      },
      "turn": 0,
      "dress": null,
-     "flatH": 2.4,
+     "flatH": 2.2,
      "nbDeck": {
       "depth": 8
      },
      "noLine": true,
      "clip": null,
      "golden": null,
-     "custom": "RD"
+     "custom": "HR"
     },
     "cam": {
-     "name": "RD",
+     "name": "HR",
      "p": [
-      -8.2,
-      5,
-      4.2
+      2.2,
+      6.4,
+      3.8
      ],
      "t": [
-      1.2,
-      17,
-      3.2
+      -0.5,
+      20,
+      4.6
      ],
-     "fov": 56
+     "fov": 44
     },
     "subjects": [
      "HERO",
@@ -7697,13 +8850,13 @@
     ],
     "marks": {
      "HERO": {
-      "a": -3.4,
-      "b": 1.9,
-      "turn": -25
+      "a": -0.2,
+      "b": 3.6,
+      "turn": 25
      },
      "SISTER": {
-      "a": 1.6,
-      "b": 13.1,
+      "a": -0.9,
+      "b": 13.3,
       "turn": 0
      },
      "KNOTMASTER": {
@@ -7754,14 +8907,14 @@
       {
        "id": "r1",
        "from": [
-        -1.4,
+        -0.6,
         13.85,
         3.1
        ],
        "to": [
-        -1.4,
+        -0.6,
         19.95,
-        2.6
+        2.4000000000000004
        ],
        "r": 0.3,
        "states": [
@@ -7769,20 +8922,12 @@
          0,
          "taut",
          {}
-        ],
-        [
-         0.769,
-         "tug",
-         {
-          "n": 1
-         }
-        ],
-        [
-         1.449,
-         "free",
-         {}
         ]
-       ]
+       ],
+       "holdA": {
+        "actor": "HERO",
+        "side": "right"
+       }
       }
      ]
     },
@@ -7801,37 +8946,66 @@
      ],
      "SISTER": [
       {
-       "t": 0.769,
-       "verb": "tug_pull",
-       "src": "acting6"
+       "t": 0.24,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
       }
      ]
     },
-    "t1": 91.646,
-    "dur": 1.729
+    "t1": 90.596,
+    "dur": 0.679,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 89.917,
+      "t1": 90.596,
+      "dur": 0.679,
+      "punch": 0,
+      "stressed": false,
+      "id": "S36c1",
+      "beat": "action",
+      "move": "push-in",
+      "amount": 0.09,
+      "roll": -10,
+      "rollTo": -11.5,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "rope",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
-    "id": "S38",
-    "n": 38,
+    "id": "S37",
+    "n": 37,
     "rows": [
-     60
+     58,
+     59
     ],
-    "t0": 91.646,
-    "c0": 91.65,
-    "c1": 94.75,
-    "vo": "Her ship spins free, past the whirlpool, into the fog.",
-    "word": "fog",
-    "wordT": 94.446,
+    "t0": 90.596,
+    "c0": 90.6,
+    "c1": 91.65,
+    "vo": "She pulls. It slips.",
+    "word": "pulls",
+    "wordT": 90.686,
     "words": [
      {
-      "word": "fog",
-      "t": 94.446
+      "word": "pulls",
+      "t": 90.686
+     },
+     {
+      "word": "slips",
+      "t": 91.366
      }
     ],
     "mood": "tension",
-    "size": "wide",
+    "size": "close",
     "light": "dusk",
-    "camera": "LO",
+    "camera": "SIS",
     "flags": [],
     "kind": "deck",
     "tpl": {
@@ -7853,41 +9027,257 @@
      "noLine": true,
      "clip": null,
      "golden": null,
-     "custom": "LO"
+     "custom": "SIS"
     },
     "cam": {
-     "name": "LO",
+     "name": "SIS",
      "p": [
-      -1,
-      3.5,
-      3.8
+      0.6,
+      13.2,
+      4.7
      ],
      "t": [
-      3,
-      40,
-      4.4
+      1.5,
+      23,
+      4.5
      ],
-     "fov": 55
+     "fov": 34
     },
-    "subjects": [],
+    "subjects": [
+     "SISTER"
+    ],
     "marks": {
-     "HERO": {
-      "a": -1.8,
-      "b": 1.9,
-      "turn": 180
-     },
      "SISTER": {
-      "a": 0.8,
-      "b": 13.1,
+      "a": 1.5,
+      "b": 13.5,
+      "turn": 0
+     },
+     "HERO": {
+      "a": 5.5,
+      "b": 1.5,
       "turn": 0
      },
      "KNOTMASTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "CREW01": {
       "a": 9.5,
       "b": 1,
       "turn": 0
      },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     }
+    },
+    "here": [
+     "SISTER"
+    ],
+    "hide": [
+     "HERO",
+     "KNOTMASTER",
+     "CREW01",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {
+     "ropes": [
+      {
+       "id": "r1",
+       "from": [
+        1.5,
+        13.85,
+        3.1
+       ],
+       "to": [
+        1.5,
+        19.95,
+        2.4000000000000004
+       ],
+       "r": 0.3,
+       "states": [
+        [
+         0,
+         "taut",
+         {}
+        ],
+        [
+         0.09,
+         "tug",
+         {
+          "n": 1
+         }
+        ],
+        [
+         0.77,
+         "free",
+         {}
+        ]
+       ],
+       "holdB": {
+        "actor": "SISTER",
+        "side": "right"
+       }
+      }
+     ]
+    },
+    "engine": {
+     "SISTER": "acting6"
+    },
+    "tracks": {},
+    "acts": {
+     "SISTER": [
+      {
+       "t": 0.09,
+       "verb": "tug_pull",
+       "src": "acting6"
+      }
+     ]
+    },
+    "t1": 91.646,
+    "dur": 1.05,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 90.596,
+      "t1": 91.342,
+      "dur": 0.746,
+      "punch": 0,
+      "stressed": false,
+      "id": "S37c1",
+      "beat": "action",
+      "move": "push-in",
+      "amount": 0.09,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 91.342,
+      "t1": 91.646,
+      "dur": 0.304,
+      "punch": 0.15,
+      "stressed": false,
+      "id": "S37c2",
+      "beat": "action",
+      "move": "push-in",
+      "amount": 0.09,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "rail",
+     "side": 1
+    },
+    "camera2": "gneef"
+   },
+   {
+    "id": "S38",
+    "n": 38,
+    "rows": [
+     60
+    ],
+    "t0": 91.646,
+    "c0": 91.65,
+    "c1": 94.75,
+    "vo": "Her ship spins free, past the whirlpool, into the fog.",
+    "word": "fog",
+    "wordT": 94.446,
+    "words": [
+     {
+      "word": "fog",
+      "t": 94.446
+     }
+    ],
+    "mood": "tension",
+    "size": "medium",
+    "light": "dusk",
+    "camera": "FOG3",
+    "flags": [
+     "her ship is the stand-in flat drifting off (no spin past the whirlpool)"
+    ],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": {
+      "depth": 8
+     },
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "FOG3"
+    },
+    "cam": {
+     "name": "FOG3",
+     "p": [
+      7.2,
+      12,
+      3.7
+     ],
+     "t": [
+      -3,
+      14.2,
+      4.8
+     ],
+     "fov": 46
+    },
+    "subjects": [
+     "HERO"
+    ],
+    "marks": {
+     "HERO": {
+      "a": 0.4,
+      "b": 3.6,
+      "turn": 135
+     },
+     "SISTER": {
+      "a": 1.5,
+      "b": 13.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
      "CREW01": {
-      "a": -9.5,
+      "a": 9.5,
       "b": 1,
       "turn": 0
      },
@@ -7985,7 +9375,62 @@
      ]
     },
     "t1": 95.037,
-    "dur": 3.391
+    "dur": 3.391,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 91.646,
+      "t1": 92.806,
+      "dur": 1.16,
+      "punch": 0,
+      "stressed": false,
+      "id": "S38c1",
+      "beat": "story",
+      "move": "push-out",
+      "amount": 0.07,
+      "roll": -10,
+      "rollTo": -11.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 92.806,
+      "t1": 94.446,
+      "dur": 1.64,
+      "punch": 0.15,
+      "stressed": false,
+      "id": "S38c2",
+      "beat": "story",
+      "move": "push-out",
+      "amount": 0.07,
+      "roll": -10,
+      "rollTo": -11.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 2,
+      "t0": 94.446,
+      "t1": 95.037,
+      "dur": 0.591,
+      "punch": 0.32,
+      "stressed": true,
+      "id": "S38c3",
+      "beat": "story",
+      "move": "push-out",
+      "amount": 0.07,
+      "roll": -10,
+      "rollTo": -11.5,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "lantern",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
     "id": "S39",
@@ -8155,7 +9600,43 @@
      ]
     },
     "t1": 97.011,
-    "dur": 1.974
+    "dur": 1.974,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 95.037,
+      "t1": 96.446,
+      "dur": 1.409,
+      "punch": 0,
+      "stressed": false,
+      "id": "S39c1",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 96.446,
+      "t1": 97.011,
+      "dur": 0.565,
+      "punch": 0.15,
+      "stressed": true,
+      "id": "S39c2",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": null,
+    "camera2": "gneef"
    },
    {
     "id": "S40",
@@ -8176,18 +9657,204 @@
      }
     ],
     "mood": "comedy",
-    "size": "wide",
+    "size": "medium",
     "light": "dusk",
-    "camera": "H4",
+    "camera": "HR",
     "flags": [
-     "no running-gangplanks preset"
+     "no running-across-gangplanks preset: the hero ties at the rail"
     ],
-    "kind": "view",
-    "world": "fleet",
-    "what": "hero ship, 3/4 high, neighbour tied (HERO34)",
-    "view": "H4",
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": {
+      "depth": 8
+     },
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "HR"
+    },
+    "cam": {
+     "name": "HR",
+     "p": [
+      2.2,
+      6.4,
+      3.8
+     ],
+     "t": [
+      -0.5,
+      20,
+      4.6
+     ],
+     "fov": 44
+    },
+    "subjects": [
+     "HERO"
+    ],
+    "marks": {
+     "HERO": {
+      "a": -0.2,
+      "b": 3.6,
+      "turn": 25
+     },
+     "SISTER": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     }
+    },
+    "here": [
+     "HERO"
+    ],
+    "hide": [
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {
+     "ropes": [
+      {
+       "id": "r1",
+       "from": [
+        -0.6,
+        13.85,
+        3.1
+       ],
+       "to": [
+        -0.6,
+        19.95,
+        2.4000000000000004
+       ],
+       "r": 0.3,
+       "states": [
+        [
+         0,
+         "taut",
+         {}
+        ]
+       ],
+       "holdA": {
+        "actor": "HERO",
+        "side": "right"
+       }
+      }
+     ]
+    },
+    "engine": {
+     "HERO": "acting6"
+    },
+    "tracks": {},
+    "acts": {
+     "HERO": [
+      {
+       "t": 2.035,
+       "verb": "tug_pull",
+       "src": "acting6"
+      }
+     ]
+    },
     "t1": 99.512,
-    "dur": 2.501
+    "dur": 2.501,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 97.011,
+      "t1": 97.926,
+      "dur": 0.915,
+      "punch": 0,
+      "stressed": false,
+      "id": "S40c1",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 97.926,
+      "t1": 98.606,
+      "dur": 0.68,
+      "punch": 0.15,
+      "stressed": false,
+      "id": "S40c2",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 2,
+      "t0": 98.606,
+      "t1": 99.512,
+      "dur": 0.906,
+      "punch": 0.32,
+      "stressed": false,
+      "id": "S40c3",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "rope",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
     "id": "S41",
@@ -8213,9 +9880,9 @@
      }
     ],
     "mood": "comedy",
-    "size": "wide",
+    "size": "medium",
     "light": "dusk",
-    "camera": "LA",
+    "camera": "RAILX",
     "flags": [],
     "kind": "deck",
     "tpl": {
@@ -8235,42 +9902,45 @@
      "noLine": true,
      "clip": null,
      "golden": null,
-     "custom": "LA"
+     "custom": "RAILX"
     },
     "cam": {
-     "name": "LA",
+     "name": "RAILX",
      "p": [
-      -11.5,
-      9.5,
-      1.9
+      0,
+      16.6,
+      3.4
      ],
      "t": [
-      11.5,
-      12.8,
-      3.2
+      0,
+      10,
+      4.5
      ],
-     "fov": 62
+     "fov": 64
     },
-    "subjects": [],
+    "subjects": [
+     "HERO",
+     "CREW01"
+    ],
     "marks": {
      "HERO": {
-      "a": -5.4,
-      "b": 3,
+      "a": 0.9,
+      "b": 3.3,
+      "turn": 180
+     },
+     "CREW01": {
+      "a": -0.9,
+      "b": 3.3,
       "turn": 180
      },
      "SISTER": {
-      "a": -5.5,
+      "a": 5.5,
       "b": 1.5,
       "turn": 0
      },
      "KNOTMASTER": {
-      "a": 9.5,
-      "b": 1,
-      "turn": 0
-     },
-     "CREW01": {
-      "a": -1.6,
-      "b": 3,
+      "a": 2.4,
+      "b": 1.6,
       "turn": 180
      },
      "TODDLER": {
@@ -8296,11 +9966,11 @@
     },
     "here": [
      "HERO",
-     "CREW01"
+     "CREW01",
+     "KNOTMASTER"
     ],
     "hide": [
      "SISTER",
-     "KNOTMASTER",
      "TODDLER",
      "KID01",
      "KID02",
@@ -8311,12 +9981,12 @@
       {
        "id": "r1",
        "from": [
-        3.5,
+        0,
         13.85,
         3.1
        ],
        "to": [
-        3.5,
+        0,
         19.95,
         2.4000000000000004
        ],
@@ -8338,7 +10008,8 @@
     },
     "engine": {
      "CREW01": "acting6",
-     "HERO": "acting6"
+     "HERO": "acting6",
+     "KNOTMASTER": "acting6"
     },
     "tracks": {},
     "acts": {
@@ -8355,10 +10026,88 @@
        "verb": "cheer",
        "src": "acting6"
       }
+     ],
+     "KNOTMASTER": [
+      {
+       "t": 0,
+       "verb": "tug_pull",
+       "src": "acting6"
+      }
      ]
     },
     "t1": 101.63,
-    "dur": 2.118
+    "dur": 2.118,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 99.512,
+      "t1": 100.182,
+      "dur": 0.67,
+      "punch": 0,
+      "stressed": false,
+      "id": "S41c1",
+      "beat": "action",
+      "move": "push-in",
+      "amount": 0.09,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 100.182,
+      "t1": 100.486,
+      "dur": 0.304,
+      "punch": 0.15,
+      "stressed": false,
+      "id": "S41c2",
+      "beat": "action",
+      "move": "push-in",
+      "amount": 0.09,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 2,
+      "t0": 100.486,
+      "t1": 101.126,
+      "dur": 0.64,
+      "punch": 0.32,
+      "stressed": false,
+      "id": "S41c3",
+      "beat": "action",
+      "move": "push-in",
+      "amount": 0.09,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 3,
+      "t0": 101.126,
+      "t1": 101.63,
+      "dur": 0.504,
+      "punch": 0,
+      "stressed": true,
+      "id": "S41c4",
+      "beat": "action",
+      "move": "push-in",
+      "amount": 0.09,
+      "roll": 10,
+      "rollTo": 11.5,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "rope",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
     "id": "S42",
@@ -8545,7 +10294,78 @@
      ]
     },
     "t1": 105.802,
-    "dur": 4.172
+    "dur": 4.172,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 101.63,
+      "t1": 102.246,
+      "dur": 0.616,
+      "punch": 0,
+      "stressed": false,
+      "id": "S42c1",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 102.246,
+      "t1": 103.846,
+      "dur": 1.6,
+      "punch": 0.15,
+      "stressed": false,
+      "id": "S42c2",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 2,
+      "t0": 103.846,
+      "t1": 105.006,
+      "dur": 1.16,
+      "punch": 0.32,
+      "stressed": true,
+      "id": "S42c3",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 3,
+      "t0": 105.006,
+      "t1": 105.802,
+      "dur": 0.796,
+      "punch": 0,
+      "stressed": true,
+      "id": "S42c4",
+      "beat": "story",
+      "move": "push-in",
+      "amount": 0.05,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "rope",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
     "id": "S43",
@@ -8575,7 +10395,27 @@
     "what": "the whole spiral fleet at dusk, fog line on top (fixture F1_dusk)",
     "view": "F3",
     "t1": 107.732,
-    "dur": 1.93
+    "dur": 1.93,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 105.802,
+      "t1": 107.732,
+      "dur": 1.93,
+      "punch": 0,
+      "stressed": false,
+      "id": "S43c1",
+      "beat": "calm",
+      "move": "push-out",
+      "amount": 0.07,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": true
+     }
+    ],
+    "fg": null,
+    "camera2": "gneef"
    },
    {
     "id": "S44",
@@ -8596,9 +10436,9 @@
      }
     ],
     "mood": "payoff",
-    "size": "wide",
+    "size": "medium",
     "light": "dusk",
-    "camera": "LO",
+    "camera": "DECKW",
     "flags": [],
     "kind": "deck",
     "tpl": {
@@ -8614,47 +10454,49 @@
      "turn": 0,
      "dress": null,
      "flatH": 2.2,
-     "nbDeck": null,
+     "nbDeck": {
+      "depth": 8
+     },
      "noLine": true,
      "clip": null,
      "golden": null,
-     "custom": "LO"
+     "custom": "DECKW"
     },
     "cam": {
-     "name": "LO",
+     "name": "DECKW",
      "p": [
-      -1,
-      3.5,
-      3.8
+      0,
+      3,
+      3.4
      ],
      "t": [
-      3,
-      40,
-      4.4
+      0,
+      12,
+      4.6
      ],
-     "fov": 55
+     "fov": 56
     },
     "subjects": [],
     "marks": {
      "HERO": {
-      "a": -1.6,
-      "b": 1.9,
-      "turn": 180
+      "a": -0.7,
+      "b": -0.5,
+      "turn": 10
      },
      "SISTER": {
-      "a": -5.5,
-      "b": 1.5,
-      "turn": 0
+      "a": 0.8,
+      "b": -0.2,
+      "turn": -10
      },
      "KNOTMASTER": {
-      "a": 9.5,
-      "b": 1,
-      "turn": 0
+      "a": -1.7,
+      "b": 1.4,
+      "turn": 15
      },
      "CREW01": {
-      "a": 1.6,
-      "b": 1.9,
-      "turn": 180
+      "a": 1.7,
+      "b": 1.6,
+      "turn": -15
      },
      "TODDLER": {
       "a": -30,
@@ -8679,30 +10521,45 @@
     },
     "here": [
      "HERO",
+     "SISTER",
+     "KNOTMASTER",
      "CREW01"
     ],
     "hide": [
-     "SISTER",
-     "KNOTMASTER",
      "TODDLER",
      "KID01",
      "KID02",
      "KID03"
     ],
-    "extras": {
-     "roll": {
-      "from": 6,
-      "to": 0,
-      "t0": 0,
-      "t1": 1.8
-     }
-    },
+    "extras": {},
     "engine": {
      "HERO": "acting6",
-     "CREW01": "animlib"
+     "CREW01": "animlib",
+     "SISTER": "acting6",
+     "KNOTMASTER": "animlib"
     },
     "tracks": {
      "CREW01": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       0.414,
+       "rbx_wave",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       2.114,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ],
+     "KNOTMASTER": [
       [
        0,
        "rbx_idle"
@@ -8738,10 +10595,48 @@
        "src": "animlib",
        "clip": "rbx_wave"
       }
+     ],
+     "SISTER": [
+      {
+       "t": 0.514,
+       "verb": "cheer",
+       "src": "acting6"
+      }
+     ],
+     "KNOTMASTER": [
+      {
+       "t": 0.514,
+       "verb": "wave",
+       "src": "animlib",
+       "clip": "rbx_wave"
+      }
      ]
     },
     "t1": 109.513,
-    "dur": 1.781
+    "dur": 1.781,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 107.732,
+      "t1": 109.513,
+      "dur": 1.781,
+      "punch": 0,
+      "stressed": false,
+      "id": "S44c1",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": {
+     "kind": "rope",
+     "side": 1
+    },
+    "camera2": "gneef"
    },
    {
     "id": "S45",
@@ -8769,7 +10664,7 @@
     "mood": "payoff",
     "size": "close",
     "light": "dusk",
-    "camera": "HANDS",
+    "camera": "HANDF",
     "flags": [],
     "kind": "deck",
     "tpl": {
@@ -8789,14 +10684,15 @@
      "noLine": true,
      "clip": null,
      "golden": null,
-     "custom": "HANDS"
+     "custom": "HANDF"
     },
     "cam": {
-     "name": "HANDS",
+     "name": "HANDF",
      "hands": {
-      "dist": 4.5,
-      "up": 0.5,
-      "fov": 40
+      "dist": 3.6,
+      "up": -0.35,
+      "fov": 46,
+      "face": true
      }
     },
     "subjects": [
@@ -8904,7 +10800,60 @@
      ]
     },
     "t1": 113.838,
-    "dur": 4.325
+    "dur": 4.325,
+    "rigK0": 1.6,
+    "cuts": [
+     {
+      "k": 0,
+      "t0": 109.513,
+      "t1": 110.886,
+      "dur": 1.373,
+      "punch": 0,
+      "stressed": false,
+      "id": "S45c1",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 1,
+      "t0": 110.886,
+      "t1": 112.766,
+      "dur": 1.88,
+      "punch": 0.15,
+      "stressed": true,
+      "id": "S45c2",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     },
+     {
+      "k": 2,
+      "t0": 112.766,
+      "t1": 113.838,
+      "dur": 1.072,
+      "punch": 0.32,
+      "stressed": true,
+      "id": "S45c3",
+      "beat": "calm",
+      "move": "push-in",
+      "amount": 0.06,
+      "roll": 0,
+      "rollTo": 0,
+      "ease": "in-out",
+      "lens": false
+     }
+    ],
+    "fg": null,
+    "camera2": "gneef"
    }
   ]
  }

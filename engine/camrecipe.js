@@ -1,6 +1,6 @@
 // engine/camrecipe.js — the CAMERA RECIPE of docs/CAMERA.md (the Gneef camera standard, owner 2026-12-16). Pure (no three.js), opt-in: brief2spec REEL mode uses it only when the Brief's
 // SPEC FLAGS carry `camera: gneef` (scripts/v2/reel2spec.js); without the flag nothing here runs and every reel spec is unchanged.
-//   beatOf(mood)                  calm (awe / emotion / payoff, avg 1.7 s) · story (fun / comedy, 1.0 s) · action (tension, 0.3–0.9 s)
+//   beatOf(mood)                  calm (awe / emotion / payoff, avg 1.7 s) · story (fun / comedy / tension, 1.0 s) · action (a setup's `beat: action`, 0.3–0.9 s)
 //   splitCuts(setup, stressed, o) one SETUP (camera position) → CUTS on the stressed words (cues.json *word* marks first, then any word onset); cut k of a setup is a PUNCH-IN
 //                                 (same angle, 10–20 % tighter per step: PUNCH levels 0 → .15 → .32 → back to 0)
 //   recipeFor(cut, ctx)           start + end pose recipe: move push-in (+2..10 % subject size, default) | push-out (sad / lonely / reveal) | tilt | pan (≤ 1 per 4 cuts, capRotMoves),
@@ -10,7 +10,7 @@
 //   fgPlace(pose, kind, side, A)  the FOREGROUND layer (rope / rail / lantern) at the cut's FIRST pose: a point d studs in front of the lens on the non-subject lower third (+ its axis), world-fixed (parallax)
 //   sizeOfHead(...) etc.          report helpers (camera height, pitch, subject size %)
 export const BEATS = {calm: {avg: 1.7, min: .7, max: 3.0}, story: {avg: 1.0, min: .5, max: 1.8}, action: {avg: .6, min: .3, max: .9}};
-const MOOD_BEAT = {awe: 'calm', emotion: 'calm', payoff: 'calm', fun: 'story', comedy: 'story', tension: 'action', neutral: 'story'};
+const MOOD_BEAT = {awe: 'calm', emotion: 'calm', payoff: 'calm', fun: 'story', comedy: 'story', tension: 'story', neutral: 'story'};   // an ACTION burst is named per setup (Brief `beat: action`)
 export const beatOf = mood => MOOD_BEAT[mood] ?? 'story';
 export const PUNCH = [0, .15, .32];
 export const MOVE = {push: {calm: .06, story: .05, action: .09}, out: .07, tilt: 7, pan: 9, dutch: {hook: 12, tension: 10}};

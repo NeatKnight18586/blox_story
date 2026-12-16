@@ -5,7 +5,7 @@ import {beatOf, splitCuts, recipeFor, poseAt, sizeFactor, capRotMoves, fgPlace, 
 import {readFileSync} from 'node:fs';
 
 test('beats: calm / story / action from the mood', () => {
-  assert.equal(beatOf('awe'), 'calm'); assert.equal(beatOf('payoff'), 'calm'); assert.equal(beatOf('comedy'), 'story'); assert.equal(beatOf('tension'), 'action');
+  assert.equal(beatOf('awe'), 'calm'); assert.equal(beatOf('payoff'), 'calm'); assert.equal(beatOf('comedy'), 'story'); assert.equal(beatOf('tension'), 'story');
 });
 test('cuts land on stressed words, respect the minimum length, punch in 0 → .15 → .32', () => {
   const st = [{t: 1.2}, {t: 2.0}, {t: 3.1}], w = [.3, .8, 1.2, 1.6, 2.0, 2.6, 3.1, 3.5].map(t => ({t}));
