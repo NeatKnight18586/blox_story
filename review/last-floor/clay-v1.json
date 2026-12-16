@@ -1,0 +1,279 @@
+{
+ "layout": "stories/last-floor/board/layout.json",
+ "board": "board v1 (2026-12-16)",
+ "ver": "v1",
+ "dev": false,
+ "size": [
+  270,
+  480
+ ],
+ "shots": [
+  {
+   "id": "S01",
+   "shot": 1,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.368,
+    "std": 0.171,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    312.93,
+    1.1,
+    -6.37
+   ],
+   "fov": 60,
+   "hard": []
+  },
+  {
+   "id": "S02",
+   "shot": 2,
+   "scene": "SK",
+   "error": null,
+   "luma": {
+    "mean": 0.419,
+    "std": 0.22,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "hero off the bark (climbing): moved -126.38 studs radially to the bark surface (OVER the 1.5 limit)",
+    "camera moved 126.38 studs with hero (rigid: the framing kept) (OVER the 1.5 limit)"
+   ],
+   "cam": [
+    160.25,
+    12.13,
+    11.74
+   ],
+   "fov": 38,
+   "hard": []
+  },
+  {
+   "id": "S03",
+   "shot": 3,
+   "scene": "SK",
+   "error": null,
+   "luma": {
+    "mean": 0.696,
+    "std": 0.08,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    138.84,
+    980,
+    143.95
+   ],
+   "fov": 62,
+   "hard": []
+  },
+  {
+   "id": "S04",
+   "shot": 4,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.274,
+    "std": 0.161,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "1 townsfolk = the dressed crowd figures (look5 poses cheer; Face Pack mix, faces not set per person; ROOTS scarves)",
+    "STAND-IN prop: birthday balloons (no balloon prop in the kit)"
+   ],
+   "cam": [
+    158.84,
+    7,
+    -245.54
+   ],
+   "fov": 58,
+   "hard": []
+  },
+  {
+   "id": "S05",
+   "shot": 5,
+   "scene": "TI-mist",
+   "error": null,
+   "luma": {
+    "mean": 0.446,
+    "std": 0.195,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "town stands off the walkable deck (board mark kept)",
+    "1 townsfolk = the dressed crowd figures (look5 poses idle; Face Pack mix, faces not set per person; MIST scarves)"
+   ],
+   "cam": [
+    -252.68,
+    250.6,
+    35.44
+   ],
+   "fov": 60,
+   "hard": []
+  },
+  {
+   "id": "S06",
+   "shot": 6,
+   "scene": "TI-rain",
+   "error": null,
+   "luma": {
+    "mean": 0.414,
+    "std": 0.246,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "town feet on the cloud top (0.65 stud)",
+    "1 townsfolk = the dressed crowd figures (look5 poses hips; Face Pack mix, faces not set per person; RAIN scarves)"
+   ],
+   "cam": [
+    -129.36,
+    464.46,
+    8.87
+   ],
+   "fov": 40,
+   "hard": []
+  },
+  {
+   "id": "S07",
+   "shot": 7,
+   "scene": "SK",
+   "error": null,
+   "luma": {
+    "mean": 0.595,
+    "std": 0.105,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    147.2,
+    717.07,
+    331.15
+   ],
+   "fov": 55,
+   "hard": []
+  },
+  {
+   "id": "S08",
+   "shot": 8,
+   "scene": "SK",
+   "error": null,
+   "luma": {
+    "mean": 0.681,
+    "std": 0.08,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    250.24,
+    940,
+    -258.81
+   ],
+   "fov": 52,
+   "hard": []
+  },
+  {
+   "id": "S09",
+   "shot": 9,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.402,
+    "std": 0.158,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    118.85,
+    3.3,
+    -167.84
+   ],
+   "fov": 40,
+   "hard": []
+  },
+  {
+   "id": "S10",
+   "shot": 10,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.296,
+    "std": 0.206,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "3 townsfolk = the dressed crowd figures (look5 poses idle; Face Pack mix, faces not set per person; ROOTS scarves)"
+   ],
+   "cam": [
+    113.38,
+    4.65,
+    -125.48
+   ],
+   "fov": 48,
+   "hard": []
+  },
+  {
+   "id": "S11",
+   "shot": 11,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.302,
+    "std": 0.149,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "2 townsfolk = the dressed crowd figures (look5 poses idle; Face Pack mix, faces not set per person; ROOTS scarves)"
+   ],
+   "cam": [
+    119.36,
+    29.85,
+    -173.6
+   ],
+   "fov": 52,
+   "hard": []
+  },
+  {
+   "id": "S12",
+   "shot": 12,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.349,
+    "std": 0.235,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    106.96,
+    2.85,
+    -144.31
+   ],
+   "fov": 40,
+   "hard": []
+  }
+ ],
+ "pages": {
+  "lfbBase": {
+   "loadS": 13.7,
+   "errors": []
+  },
+  "lfbTiers": {
+   "loadS": 15.8,
+   "errors": []
+  }
+ },
+ "hardPass": true
+}

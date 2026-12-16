@@ -1,0 +1,14 @@
+clay S01 (board 1, RT): ok | luma 0.368/0.171
+clay S04 (board 4, RT): ok | luma 0.274/0.161
+clay S09 (board 9, RT): ok | luma 0.402/0.158
+clay S10 (board 10, RT): ok | luma 0.296/0.206
+clay S11 (board 11, RT): ok | luma 0.302/0.149
+clay S12 (board 12, RT): ok | luma 0.349/0.235
+clay S02 (board 2, SK): ok | luma 0.419/0.22
+clay S03 (board 3, SK): ok | luma 0.696/0.08
+clay S05 (board 5, TI-mist): ok | luma 0.446/0.195
+clay S06 (board 6, TI-rain): ok | luma 0.414/0.246
+clay S07 (board 7, SK): ok | luma 0.595/0.105
+clay S08 (board 8, SK): ok | luma 0.681/0.08
+sheet review/last-floor/clay-v1-p1.png (1200, 1522)
+clay v1: 12 shots, hard gates PASS

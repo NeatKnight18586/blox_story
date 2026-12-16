@@ -1,0 +1,1496 @@
+{
+ "dev": false,
+ "faces": {
+  "open": "neutral",
+  "smile": "happy|e",
+  "happy": "happy|e",
+  "sad": "sad",
+  "calm": "calm_smile",
+  "closed": "lidded",
+  "smug": "smug",
+  "scared": "scared",
+  "determined": "determined",
+  "wide": "shocked",
+  "yell": "angry",
+  "worried": "worried"
+ },
+ "tiles": [
+  {
+   "shot": 100,
+   "row": 0,
+   "col": 0,
+   "label": "hero open → neutral"
+  },
+  {
+   "shot": 101,
+   "row": 0,
+   "col": 1,
+   "label": "hero smile → happy|e"
+  },
+  {
+   "shot": 102,
+   "row": 0,
+   "col": 2,
+   "label": "hero sad → sad"
+  },
+  {
+   "shot": 103,
+   "row": 0,
+   "col": 3,
+   "label": "hero calm → calm_smile"
+  },
+  {
+   "shot": 104,
+   "row": 0,
+   "col": 4,
+   "label": "hero closed → lidded"
+  },
+  {
+   "shot": 105,
+   "row": 0,
+   "col": 5,
+   "label": "hero smug → smug"
+  },
+  {
+   "shot": 106,
+   "row": 0,
+   "col": 6,
+   "label": "hero scared → scared"
+  },
+  {
+   "shot": 107,
+   "row": 0,
+   "col": 7,
+   "label": "hero determined → determined"
+  },
+  {
+   "shot": 108,
+   "row": 1,
+   "col": 0,
+   "label": "mom open → neutral"
+  },
+  {
+   "shot": 109,
+   "row": 1,
+   "col": 1,
+   "label": "mom smile → happy|e"
+  },
+  {
+   "shot": 110,
+   "row": 1,
+   "col": 2,
+   "label": "mom sad → sad"
+  },
+  {
+   "shot": 111,
+   "row": 1,
+   "col": 3,
+   "label": "mom calm → calm_smile"
+  },
+  {
+   "shot": 112,
+   "row": 1,
+   "col": 4,
+   "label": "mom closed → lidded"
+  },
+  {
+   "shot": 113,
+   "row": 1,
+   "col": 5,
+   "label": "mom smug → smug"
+  },
+  {
+   "shot": 114,
+   "row": 1,
+   "col": 6,
+   "label": "mom scared → scared"
+  },
+  {
+   "shot": 115,
+   "row": 1,
+   "col": 7,
+   "label": "mom determined → determined"
+  },
+  {
+   "shot": 116,
+   "row": 2,
+   "col": 0,
+   "label": "dad open → neutral"
+  },
+  {
+   "shot": 117,
+   "row": 2,
+   "col": 1,
+   "label": "dad smile → happy|e"
+  },
+  {
+   "shot": 118,
+   "row": 2,
+   "col": 2,
+   "label": "dad sad → sad"
+  },
+  {
+   "shot": 119,
+   "row": 2,
+   "col": 3,
+   "label": "dad calm → calm_smile"
+  },
+  {
+   "shot": 120,
+   "row": 2,
+   "col": 4,
+   "label": "dad closed → lidded"
+  },
+  {
+   "shot": 121,
+   "row": 2,
+   "col": 5,
+   "label": "dad smug → smug"
+  },
+  {
+   "shot": 122,
+   "row": 2,
+   "col": 6,
+   "label": "dad scared → scared"
+  },
+  {
+   "shot": 123,
+   "row": 2,
+   "col": 7,
+   "label": "dad determined → determined"
+  },
+  {
+   "shot": 124,
+   "row": 3,
+   "col": 0,
+   "label": "new13 open → neutral"
+  },
+  {
+   "shot": 125,
+   "row": 3,
+   "col": 1,
+   "label": "new13 smile → happy|e"
+  },
+  {
+   "shot": 126,
+   "row": 3,
+   "col": 2,
+   "label": "new13 sad → sad"
+  },
+  {
+   "shot": 127,
+   "row": 3,
+   "col": 3,
+   "label": "new13 calm → calm_smile"
+  },
+  {
+   "shot": 128,
+   "row": 3,
+   "col": 4,
+   "label": "new13 closed → lidded"
+  },
+  {
+   "shot": 129,
+   "row": 3,
+   "col": 5,
+   "label": "new13 smug → smug"
+  },
+  {
+   "shot": 130,
+   "row": 3,
+   "col": 6,
+   "label": "new13 scared → scared"
+  },
+  {
+   "shot": 131,
+   "row": 3,
+   "col": 7,
+   "label": "new13 determined → determined"
+  },
+  {
+   "shot": 132,
+   "row": 4,
+   "col": 0,
+   "label": "crest open → neutral"
+  },
+  {
+   "shot": 133,
+   "row": 4,
+   "col": 1,
+   "label": "crest smile → happy|e"
+  },
+  {
+   "shot": 134,
+   "row": 4,
+   "col": 2,
+   "label": "crest sad → sad"
+  },
+  {
+   "shot": 135,
+   "row": 4,
+   "col": 3,
+   "label": "crest calm → calm_smile"
+  },
+  {
+   "shot": 136,
+   "row": 4,
+   "col": 4,
+   "label": "crest closed → lidded"
+  },
+  {
+   "shot": 137,
+   "row": 4,
+   "col": 5,
+   "label": "crest smug → smug"
+  },
+  {
+   "shot": 138,
+   "row": 4,
+   "col": 6,
+   "label": "crest scared → scared"
+  },
+  {
+   "shot": 139,
+   "row": 4,
+   "col": 7,
+   "label": "crest determined → determined"
+  },
+  {
+   "shot": 140,
+   "row": 5,
+   "col": 0,
+   "label": "goldkid open → neutral"
+  },
+  {
+   "shot": 141,
+   "row": 5,
+   "col": 1,
+   "label": "goldkid smile → happy|e"
+  },
+  {
+   "shot": 142,
+   "row": 5,
+   "col": 2,
+   "label": "goldkid sad → sad"
+  },
+  {
+   "shot": 143,
+   "row": 5,
+   "col": 3,
+   "label": "goldkid calm → calm_smile"
+  },
+  {
+   "shot": 144,
+   "row": 5,
+   "col": 4,
+   "label": "goldkid closed → lidded"
+  },
+  {
+   "shot": 145,
+   "row": 5,
+   "col": 5,
+   "label": "goldkid smug → smug"
+  },
+  {
+   "shot": 146,
+   "row": 5,
+   "col": 6,
+   "label": "goldkid scared → scared"
+  },
+  {
+   "shot": 147,
+   "row": 5,
+   "col": 7,
+   "label": "goldkid determined → determined"
+  },
+  {
+   "shot": 148,
+   "row": 0,
+   "col": 8,
+   "label": "ladder (row 11)"
+  },
+  {
+   "shot": 149,
+   "row": 1,
+   "col": 8,
+   "label": "plank (14)"
+  },
+  {
+   "shot": 150,
+   "row": 2,
+   "col": 8,
+   "label": "balloons (4)"
+  },
+  {
+   "shot": 151,
+   "row": 3,
+   "col": 8,
+   "label": "notches (21)"
+  },
+  {
+   "shot": 152,
+   "row": 0,
+   "col": 9,
+   "label": "tub slide 0 (28)"
+  },
+  {
+   "shot": 153,
+   "row": 1,
+   "col": 9,
+   "label": "tub slide 0.5 (28)"
+  },
+  {
+   "shot": 154,
+   "row": 2,
+   "col": 9,
+   "label": "tub slide 1 (28)"
+  },
+  {
+   "shot": 155,
+   "row": 3,
+   "col": 9,
+   "label": "giant: own face"
+  },
+  {
+   "shot": 156,
+   "row": 4,
+   "col": 9,
+   "label": "giant: v2 smile (42)"
+  }
+ ],
+ "shots": [
+  {
+   "id": "S100",
+   "shot": 100,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.338,
+    "std": 0.205,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S101",
+   "shot": 101,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.338,
+    "std": 0.205,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S102",
+   "shot": 102,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.338,
+    "std": 0.205,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S103",
+   "shot": 103,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.338,
+    "std": 0.204,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S104",
+   "shot": 104,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.338,
+    "std": 0.204,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S105",
+   "shot": 105,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.338,
+    "std": 0.204,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S106",
+   "shot": 106,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.338,
+    "std": 0.205,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S107",
+   "shot": 107,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.338,
+    "std": 0.205,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S108",
+   "shot": 108,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.336,
+    "std": 0.139,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S109",
+   "shot": 109,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.336,
+    "std": 0.139,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S110",
+   "shot": 110,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.336,
+    "std": 0.139,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S111",
+   "shot": 111,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.335,
+    "std": 0.138,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S112",
+   "shot": 112,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.335,
+    "std": 0.137,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S113",
+   "shot": 113,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.335,
+    "std": 0.137,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S114",
+   "shot": 114,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.336,
+    "std": 0.14,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S115",
+   "shot": 115,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.336,
+    "std": 0.139,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S116",
+   "shot": 116,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.354,
+    "std": 0.146,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S117",
+   "shot": 117,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.354,
+    "std": 0.147,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S118",
+   "shot": 118,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.354,
+    "std": 0.146,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S119",
+   "shot": 119,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.353,
+    "std": 0.145,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S120",
+   "shot": 120,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.353,
+    "std": 0.145,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S121",
+   "shot": 121,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.353,
+    "std": 0.145,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S122",
+   "shot": 122,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.354,
+    "std": 0.147,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S123",
+   "shot": 123,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.354,
+    "std": 0.146,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S124",
+   "shot": 124,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.277,
+    "std": 0.11,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S125",
+   "shot": 125,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.277,
+    "std": 0.111,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S126",
+   "shot": 126,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.277,
+    "std": 0.11,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S127",
+   "shot": 127,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.276,
+    "std": 0.108,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S128",
+   "shot": 128,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.276,
+    "std": 0.108,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S129",
+   "shot": 129,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.276,
+    "std": 0.108,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S130",
+   "shot": 130,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.278,
+    "std": 0.112,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S131",
+   "shot": 131,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.277,
+    "std": 0.11,
+    "white": 0
+   },
+   "match": null,
+   "log": [],
+   "cam": [
+    126.69,
+    3.4,
+    -184.35
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S148",
+   "shot": 148,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.358,
+    "std": 0.163,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "prop ladder (v2 primitive) at engine 71.5,0.0,-98.4 (default: the hero's mark, on the bark)"
+   ],
+   "cam": [
+    84.99,
+    6,
+    -106.63
+   ],
+   "fov": 55
+  },
+  {
+   "id": "S149",
+   "shot": 149,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.345,
+    "std": 0.187,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "prop plank (v2 primitive) at engine 69.5,0.1,-95.6 (default: the hero's mark)"
+   ],
+   "cam": [
+    81.46,
+    5,
+    -101.78
+   ],
+   "fov": 55
+  },
+  {
+   "id": "S150",
+   "shot": 150,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.319,
+    "std": 0.156,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "prop balloons (v2 primitive) at engine 120.9,3.1,-177.9 (board mark)"
+   ],
+   "cam": [
+    132.29,
+    5,
+    -186.95
+   ],
+   "fov": 55
+  },
+  {
+   "id": "S151",
+   "shot": 151,
+   "scene": "RT",
+   "error": null,
+   "luma": {
+    "mean": 0.357,
+    "std": 0.174,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "prop notches (v2 primitive) at engine 69.6,-1.0,-95.7 (default: the hero's mark, on the bark)"
+   ],
+   "cam": [
+    80.28,
+    5,
+    -100.16
+   ],
+   "fov": 60
+  },
+  {
+   "id": "S132",
+   "shot": 132,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.579,
+    "std": 0.207,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "crest stands off the walkable deck (board mark kept)"
+   ],
+   "cam": [
+    97.52,
+    894.2,
+    184.93
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S133",
+   "shot": 133,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.579,
+    "std": 0.207,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "crest stands off the walkable deck (board mark kept)"
+   ],
+   "cam": [
+    97.52,
+    894.2,
+    184.93
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S134",
+   "shot": 134,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.579,
+    "std": 0.207,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "crest stands off the walkable deck (board mark kept)"
+   ],
+   "cam": [
+    97.52,
+    894.2,
+    184.93
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S135",
+   "shot": 135,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.579,
+    "std": 0.207,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "crest stands off the walkable deck (board mark kept)"
+   ],
+   "cam": [
+    97.52,
+    894.2,
+    184.93
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S136",
+   "shot": 136,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.579,
+    "std": 0.207,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "crest stands off the walkable deck (board mark kept)"
+   ],
+   "cam": [
+    97.52,
+    894.2,
+    184.93
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S137",
+   "shot": 137,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.579,
+    "std": 0.207,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "crest stands off the walkable deck (board mark kept)"
+   ],
+   "cam": [
+    97.52,
+    894.2,
+    184.93
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S138",
+   "shot": 138,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.579,
+    "std": 0.207,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "crest stands off the walkable deck (board mark kept)"
+   ],
+   "cam": [
+    97.52,
+    894.2,
+    184.93
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S139",
+   "shot": 139,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.579,
+    "std": 0.207,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "crest stands off the walkable deck (board mark kept)"
+   ],
+   "cam": [
+    97.52,
+    894.2,
+    184.93
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S140",
+   "shot": 140,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.592,
+    "std": 0.17,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "goldkid stands off the walkable deck (board mark kept)"
+   ],
+   "cam": [
+    97.52,
+    894.2,
+    184.93
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S141",
+   "shot": 141,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.592,
+    "std": 0.17,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "goldkid stands off the walkable deck (board mark kept)"
+   ],
+   "cam": [
+    97.52,
+    894.2,
+    184.93
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S142",
+   "shot": 142,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.592,
+    "std": 0.169,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "goldkid stands off the walkable deck (board mark kept)"
+   ],
+   "cam": [
+    97.52,
+    894.2,
+    184.93
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S143",
+   "shot": 143,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.592,
+    "std": 0.169,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "goldkid stands off the walkable deck (board mark kept)"
+   ],
+   "cam": [
+    97.52,
+    894.2,
+    184.93
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S144",
+   "shot": 144,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.592,
+    "std": 0.169,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "goldkid stands off the walkable deck (board mark kept)"
+   ],
+   "cam": [
+    97.52,
+    894.2,
+    184.93
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S145",
+   "shot": 145,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.592,
+    "std": 0.169,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "goldkid stands off the walkable deck (board mark kept)"
+   ],
+   "cam": [
+    97.52,
+    894.2,
+    184.93
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S146",
+   "shot": 146,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.592,
+    "std": 0.17,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "goldkid stands off the walkable deck (board mark kept)"
+   ],
+   "cam": [
+    97.52,
+    894.2,
+    184.93
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S147",
+   "shot": 147,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.592,
+    "std": 0.169,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "goldkid stands off the walkable deck (board mark kept)"
+   ],
+   "cam": [
+    97.52,
+    894.2,
+    184.93
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S152",
+   "shot": 152,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.663,
+    "std": 0.079,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "prop tub: the Gold roof tub slides (tubSlide [0,0], run 13.2 studs to the roof edge)"
+   ],
+   "cam": [
+    16.31,
+    943.7,
+    145.52
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S153",
+   "shot": 153,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.658,
+    "std": 0.081,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "prop tub: the Gold roof tub slides (tubSlide [0.5,0.5], run 13.2 studs to the roof edge)"
+   ],
+   "cam": [
+    16.31,
+    943.7,
+    145.52
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S154",
+   "shot": 154,
+   "scene": "TI-gold",
+   "error": null,
+   "luma": {
+    "mean": 0.658,
+    "std": 0.089,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "prop tub: the Gold roof tub slides (tubSlide [1,1], run 13.2 studs to the roof edge)"
+   ],
+   "cam": [
+    16.31,
+    943.7,
+    145.52
+   ],
+   "fov": 50
+  },
+  {
+   "id": "S155",
+   "shot": 155,
+   "scene": "LF",
+   "error": null,
+   "luma": {
+    "mean": 0.387,
+    "std": 0.209,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "giant: the locked hug stays where the page stands him (board mark 0 studs away horizontally, 0 vertically); pose hugLow; face: the giant's own"
+   ],
+   "cam": [
+    -5.9,
+    1213.5,
+    53.6
+   ],
+   "fov": 40
+  },
+  {
+   "id": "S156",
+   "shot": 156,
+   "scene": "LF",
+   "error": null,
+   "luma": {
+    "mean": 0.388,
+    "std": 0.207,
+    "white": 0
+   },
+   "match": null,
+   "log": [
+    "giant: the locked hug stays where the page stands him (board mark 0 studs away horizontally, 0 vertically); pose hugLow; face: the v2 giant smile (mouth-corner bones, lfprops.js giantSmile)"
+   ],
+   "cam": [
+    -5.9,
+    1213.5,
+    53.6
+   ],
+   "fov": 40
+  }
+ ]
+}

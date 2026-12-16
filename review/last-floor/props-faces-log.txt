@@ -1,0 +1,58 @@
+propsfaces 100 hero open → neutral: ok | 
+propsfaces 101 hero smile → happy|e: ok | 
+propsfaces 102 hero sad → sad: ok | 
+propsfaces 103 hero calm → calm_smile: ok | 
+propsfaces 104 hero closed → lidded: ok | 
+propsfaces 105 hero smug → smug: ok | 
+propsfaces 106 hero scared → scared: ok | 
+propsfaces 107 hero determined → determined: ok | 
+propsfaces 108 mom open → neutral: ok | 
+propsfaces 109 mom smile → happy|e: ok | 
+propsfaces 110 mom sad → sad: ok | 
+propsfaces 111 mom calm → calm_smile: ok | 
+propsfaces 112 mom closed → lidded: ok | 
+propsfaces 113 mom smug → smug: ok | 
+propsfaces 114 mom scared → scared: ok | 
+propsfaces 115 mom determined → determined: ok | 
+propsfaces 116 dad open → neutral: ok | 
+propsfaces 117 dad smile → happy|e: ok | 
+propsfaces 118 dad sad → sad: ok | 
+propsfaces 119 dad calm → calm_smile: ok | 
+propsfaces 120 dad closed → lidded: ok | 
+propsfaces 121 dad smug → smug: ok | 
+propsfaces 122 dad scared → scared: ok | 
+propsfaces 123 dad determined → determined: ok | 
+propsfaces 124 new13 open → neutral: ok | 
+propsfaces 125 new13 smile → happy|e: ok | 
+propsfaces 126 new13 sad → sad: ok | 
+propsfaces 127 new13 calm → calm_smile: ok | 
+propsfaces 128 new13 closed → lidded: ok | 
+propsfaces 129 new13 smug → smug: ok | 
+propsfaces 130 new13 scared → scared: ok | 
+propsfaces 131 new13 determined → determined: ok | 
+propsfaces 148 ladder (row 11): ok | prop ladder (v2 primitive) at engine 71.5,0.0,-98.4 (default: the hero's mark, on the bark)
+propsfaces 149 plank (14): ok | prop plank (v2 primitive) at engine 69.5,0.1,-95.6 (default: the hero's mark)
+propsfaces 150 balloons (4): ok | prop balloons (v2 primitive) at engine 120.9,3.1,-177.9 (board mark)
+propsfaces 151 notches (21): ok | prop notches (v2 primitive) at engine 69.6,-1.0,-95.7 (default: the hero's mark, on the bark)
+propsfaces 132 crest open → neutral: ok | 
+propsfaces 133 crest smile → happy|e: ok | 
+propsfaces 134 crest sad → sad: ok | 
+propsfaces 135 crest calm → calm_smile: ok | 
+propsfaces 136 crest closed → lidded: ok | 
+propsfaces 137 crest smug → smug: ok | 
+propsfaces 138 crest scared → scared: ok | 
+propsfaces 139 crest determined → determined: ok | 
+propsfaces 140 goldkid open → neutral: ok | 
+propsfaces 141 goldkid smile → happy|e: ok | 
+propsfaces 142 goldkid sad → sad: ok | 
+propsfaces 143 goldkid calm → calm_smile: ok | 
+propsfaces 144 goldkid closed → lidded: ok | 
+propsfaces 145 goldkid smug → smug: ok | 
+propsfaces 146 goldkid scared → scared: ok | 
+propsfaces 147 goldkid determined → determined: ok | 
+propsfaces 152 tub slide 0 (28): ok | prop tub: the Gold roof tub slides (tubSlide [0,0], run 13.2 studs to the roof edge)
+propsfaces 153 tub slide 0.5 (28): ok | prop tub: the Gold roof tub slides (tubSlide [0.5,0.5], run 13.2 studs to the roof edge)
+propsfaces 154 tub slide 1 (28): ok | prop tub: the Gold roof tub slides (tubSlide [1,1], run 13.2 studs to the roof edge)
+propsfaces 155 giant: own face: ok | giant: the locked hug stays where the page stands him (board mark 0 studs away horizontally, 0 vertically); pose hugLow; face: the giant's own
+propsfaces 156 giant: v2 smile (42): ok | giant: the locked hug stays where the page stands him (board mark 0 studs away horizontally, 0 vertically); pose hugLow; face: the v2 giant smile (mouth-corner bones, lfprops.js giantSmile)
+sheet review/last-floor/props-faces.png (1375, 1600)

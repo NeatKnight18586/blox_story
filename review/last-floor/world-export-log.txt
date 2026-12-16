@@ -1,0 +1,20 @@
+RT boxes 400 (in range 14783), leaves 16, decks 0, stalk rows 53, clouds 1
+self-check shot 1 RT: worst 0.23 % of frame PASS
+self-check shot 4 RT: worst 0.00 % of frame PASS
+SK boxes 400 (in range 17518), leaves 77, decks 4, stalk rows 303, clouds 5
+TI-mist boxes 54 (in range 54), leaves 20, decks 2, stalk rows 81, clouds 2
+TI-rain boxes 55 (in range 55), leaves 14, decks 2, stalk rows 81, clouds 3
+TI-white boxes 400 (in range 2526), leaves 16, decks 2, stalk rows 81, clouds 2
+TI-gold boxes 105 (in range 105), leaves 17, decks 1, stalk rows 81, clouds 2
+self-check shot 16 TI-gold: worst 1.51 % of frame PASS
+self-check shot 22 TI-gold: worst 2.33 % of frame PASS
+self-check shot 41 SK: worst 0.28 % of frame PASS
+LF boxes 7 (in range 7), leaves 7, decks 0, stalk rows 72, clouds 2, giant hug/wave
+self-check shot 34 LF: worst 2.02 % of frame PASS
+wrote stories/last-floor/board/world.json (540 KB), review/last-floor/world-check.json: self-check PASS
+cam vs reel shot 1: 107.48 studs (the reel used the approved hook tile here, not the board camera)
+cam vs reel shot 4: 0.06 studs
+cam vs reel shot 16: 0.05 studs
+cam vs reel shot 22: 0.04 studs
+cam vs reel shot 41: 0.04 studs
+cam vs reel shot 34: 0.02 studs
