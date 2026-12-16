@@ -1,4 +1,4 @@
-# REEL 2 — FIX LIST (THE LAST FLOOR)
+# REEL 2 — FIX LIST (THE LAST FLOOR) — farm run 49699442609
 
 The fix round (LESSONS 0): Mark's REEL 1 notes applied + the camera standard (docs/CAMERA.md). What is still missing is listed here, not built.
 Cues are SYNTHETIC (stories/last-floor/cues.json).
@@ -63,3 +63,394 @@ Cues are SYNTHETIC (stories/last-floor/cues.json).
 - fg layer on 84 cuts · dutch on 34 · push-out 7 · tilt/pan 2 · low reframes 70
 - per cut: review/last-floor/reel.txt
 - not met: rows 10 / 35 / 40 top-downs are the approved high views (not straight down); row 3 wide has no character in the foreground; the giant tiles (rows 20, 37-39, 47-48) keep their approved framing (no low reframe); the tilt/pan is a slow camera move inside the cut (no whip)
+- luma below .38: S02a 0.32, S02b 0.35, S06a 0.30, S06b 0.29, S13a 0.35, S13b 0.37, S18a 0.36, S18b 0.36, S18c 0.36, S18d 0.36, S19a 0.37, S19c 0.36, S19e 0.36, S21a 0.17, S21b 0.15, S29a 0.36, S29b 0.36, S29c 0.36, S30a 0.38, S30d 0.38, S36 0.32, S43a 0.38, S43b 0.35, S44 0.35
+
+## 4. Plan soft gates (review/last-floor/plan.json)
+
+- S02a: luma 0.324 < .38 (CAMERA.md: never murky) at 90 (R2b)
+- S02a: luma 0.327 < .38 (CAMERA.md: never murky) at 109 (R2b)
+- S02a: luma 0.332 < .38 (CAMERA.md: never murky) at 127 (R2b)
+- S02b: luma 0.35 < .38 (CAMERA.md: never murky) at 128 (R2b)
+- S02b: luma 0.356 < .38 (CAMERA.md: never murky) at 147 (R2b)
+- S02b: luma 0.361 < .38 (CAMERA.md: never murky) at 165 (R2b)
+- S04a: camera clearance 1.44 < 2 studs at 225 (R1a)
+- S04a: visibility at 225 (R1a): coverage 0.027 (min 0.08), unoccluded 0.38
+- S04a: camera clearance 1.52 < 2 studs at 245 (R1a)
+- S04a: visibility at 245 (R1a): coverage 0.027 (min 0.08), unoccluded 0.382
+- S04a: camera clearance 1.6 < 2 studs at 265 (R1a)
+- S04a: visibility at 265 (R1a): coverage 0.027 (min 0.08), unoccluded 0.379
+- S04b: camera clearance 1.47 < 2 studs at 266 (R1a)
+- S04b: visibility at 266 (R1a): coverage 0.018 (min 0.08), unoccluded 0.476
+- S04b: camera clearance 1.56 < 2 studs at 291 (R1a)
+- S04b: visibility at 291 (R1a): coverage 0.018 (min 0.08), unoccluded 0.476
+- S04b: camera clearance 1.63 < 2 studs at 315 (R1a)
+- S04b: visibility at 315 (R1a): coverage 0.018 (min 0.08), unoccluded 0.47
+- S04c: camera clearance 1.45 < 2 studs at 316 (R1a)
+- S04c: visibility at 316 (R1a): coverage 0.013 (min 0.08), unoccluded 0.468
+- S04c: camera clearance 1.53 < 2 studs at 331 (R1a)
+- S04c: visibility at 331 (R1a): coverage 0.013 (min 0.08), unoccluded 0.467
+- S04c: camera clearance 1.61 < 2 studs at 346 (R1a)
+- S04c: visibility at 346 (R1a): coverage 0.013 (min 0.08), unoccluded 0.464
+- S04d: camera clearance 1.44 < 2 studs at 347 (R1a)
+- S04d: visibility at 347 (R1a): coverage 0.035 (min 0.08), unoccluded 0.49
+- S04d: camera clearance 1.52 < 2 studs at 362 (R1a)
+- S04d: visibility at 362 (R1a): coverage 0.033 (min 0.08), unoccluded 0.465
+- S04d: camera clearance 1.6 < 2 studs at 377 (R1a)
+- S04d: visibility at 377 (R1a): coverage 0.032 (min 0.08), unoccluded 0.454
+- S04e: camera clearance 1.47 < 2 studs at 378 (R1a)
+- S04e: visibility at 378 (R1a): coverage 0.018 (min 0.08), unoccluded 0.476
+- S04e: camera clearance 1.56 < 2 studs at 392 (R1a)
+- S04e: visibility at 392 (R1a): coverage 0.018 (min 0.08), unoccluded 0.475
+- S04e: camera clearance 1.63 < 2 studs at 405 (R1a)
+- S04e: visibility at 405 (R1a): coverage 0.018 (min 0.08), unoccluded 0.47
+- S09: camera clearance 1.52 < 2 studs at 656 (FREF)
+- S09: camera clearance 1.63 < 2 studs at 673 (FREF)
+- S09: camera clearance 1.74 < 2 studs at 690 (FREF)
+- S11a: camera clearance 1.51 < 2 studs at 788 (R1a)
+- S11a: visibility at 788 (R1a): coverage 0 (min 0.08), unoccluded 0
+- S11a: camera clearance 1.59 < 2 studs at 803 (R1a)
+- S11a: visibility at 803 (R1a): coverage 0 (min 0.08), unoccluded 0
+- S11a: camera clearance 1.68 < 2 studs at 818 (R1a)
+- S11a: visibility at 818 (R1a): coverage 0 (min 0.08), unoccluded 0
+- S11b: camera clearance 1.63 < 2 studs at 819 (R1a)
+- S11b: visibility at 819 (R1a): coverage 0 (min 0.08), unoccluded 0
+- S11b: camera clearance 1.73 < 2 studs at 836 (R1a)
+- S11b: visibility at 836 (R1a): coverage 0 (min 0.08), unoccluded 0
+- S11b: camera clearance 1.82 < 2 studs at 853 (R1a)
+- S11b: visibility at 853 (R1a): coverage 0 (min 0.08), unoccluded 0
+- S11c: camera clearance 1.51 < 2 studs at 854 (R1a)
+- S11c: visibility at 854 (R1a): coverage 0 (min 0.08), unoccluded 0
+- S11c: camera clearance 1.59 < 2 studs at 869 (R1a)
+- S11c: visibility at 869 (R1a): coverage 0 (min 0.08), unoccluded 0
+- S11c: camera clearance 1.67 < 2 studs at 884 (R1a)
+- S11c: visibility at 884 (R1a): coverage 0 (min 0.08), unoccluded 0
+- S12: camera clearance 1.52 < 2 studs at 885 (FREF)
+- S12: camera clearance 1.45 < 2 studs at 912 (FREF)
+- S12: camera clearance 1.38 < 2 studs at 939 (FREF)
+- S13a: luma 0.352 < .38 (CAMERA.md: never murky) at 940 (R2c)
+- S13a: luma 0.356 < .38 (CAMERA.md: never murky) at 956 (R2c)
+- S13a: luma 0.36 < .38 (CAMERA.md: never murky) at 971 (R2c)
+- S13b: luma 0.367 < .38 (CAMERA.md: never murky) at 972 (R2c)
+- S13b: luma 0.371 < .38 (CAMERA.md: never murky) at 985 (R2c)
+- S13b: luma 0.374 < .38 (CAMERA.md: never murky) at 998 (R2c)
+- S14a: camera clearance 1.51 < 2 studs at 999 (R1a)
+- S14a: visibility at 999 (R1a): coverage 0.005 (min 0.08), unoccluded 0.212
+- S14a: camera clearance 1.62 < 2 studs at 1015 (R1a)
+- S14a: visibility at 1015 (R1a): coverage 0.004 (min 0.08), unoccluded 0.194
+- S14a: camera clearance 1.73 < 2 studs at 1030 (R1a)
+- S14a: visibility at 1030 (R1a): coverage 0.004 (min 0.08), unoccluded 0.173
+- S14b: camera clearance 1.51 < 2 studs at 1031 (R1a)
+- S14b: visibility at 1031 (R1a): coverage 0.005 (min 0.08), unoccluded 0.363
+- S14b: camera clearance 1.62 < 2 studs at 1044 (R1a)
+- S14b: visibility at 1044 (R1a): coverage 0.004 (min 0.08), unoccluded 0.317
+- S14b: camera clearance 1.73 < 2 studs at 1057 (R1a)
+- S14b: visibility at 1057 (R1a): coverage 0.003 (min 0.08), unoccluded 0.274
+- S19a: camera clearance 1.32 < 2 studs at 1445 (R1a)
+- S19a: visibility at 1445 (R1a): coverage 0.268 (min 0.08), unoccluded 0.34
+- S19a: luma 0.372 < .38 (CAMERA.md: never murky) at 1445 (R1a)
+- S19a: camera clearance 1.4 < 2 studs at 1461 (R1a)
+- S19a: visibility at 1461 (R1a): coverage 0.258 (min 0.08), unoccluded 0.327
+- S19a: luma 0.374 < .38 (CAMERA.md: never murky) at 1461 (R1a)
+- S19a: camera clearance 1.46 < 2 studs at 1476 (R1a)
+- S19a: visibility at 1476 (R1a): coverage 0.246 (min 0.08), unoccluded 0.312
+- S19a: luma 0.377 < .38 (CAMERA.md: never murky) at 1476 (R1a)
+- S19b: visibility at 1477 (R1a): coverage 0.257 (min 0.08), unoccluded 0.312
+- S19b: visibility at 1494 (R1a): coverage 0.252 (min 0.08), unoccluded 0.307
+- S19b: visibility at 1510 (R1a): coverage 0.246 (min 0.08), unoccluded 0.299
+- S19c: camera clearance 1.35 < 2 studs at 1511 (R1a)
+- S19c: visibility at 1511 (R1a): coverage 0.27 (min 0.08), unoccluded 0.325
+- S19c: luma 0.363 < .38 (CAMERA.md: never murky) at 1511 (R1a)
+- S19c: camera clearance 1.43 < 2 studs at 1530 (R1a)
+- S19c: visibility at 1530 (R1a): coverage 0.249 (min 0.08), unoccluded 0.3
+- S19c: luma 0.366 < .38 (CAMERA.md: never murky) at 1530 (R1a)
+- S19c: camera clearance 1.5 < 2 studs at 1549 (R1a)
+- S19c: visibility at 1549 (R1a): coverage 0.238 (min 0.08), unoccluded 0.286
+- S19c: luma 0.367 < .38 (CAMERA.md: never murky) at 1549 (R1a)
+- S19d: visibility at 1550 (R1a): coverage 0.257 (min 0.08), unoccluded 0.325
+- S19d: visibility at 1564 (R1a): coverage 0.252 (min 0.08), unoccluded 0.319
+- S19d: visibility at 1577 (R1a): coverage 0.249 (min 0.08), unoccluded 0.315
+- S19e: camera clearance 1.35 < 2 studs at 1578 (R1a)
+- S19e: visibility at 1578 (R1a): coverage 0.288 (min 0.08), unoccluded 0.35
+- S19e: luma 0.363 < .38 (CAMERA.md: never murky) at 1578 (R1a)
+- S19e: camera clearance 1.43 < 2 studs at 1595 (R1a)
+- S19e: visibility at 1595 (R1a): coverage 0.27 (min 0.08), unoccluded 0.328
+- S19e: luma 0.368 < .38 (CAMERA.md: never murky) at 1595 (R1a)
+- S19e: camera clearance 1.5 < 2 studs at 1612 (R1a)
+- S19e: visibility at 1612 (R1a): coverage 0.247 (min 0.08), unoccluded 0.3
+- S19e: luma 0.368 < .38 (CAMERA.md: never murky) at 1612 (R1a)
+- S19f: visibility at 1613 (R1a): coverage 0.254 (min 0.08), unoccluded 0.305
+- S19f: visibility at 1628 (R1a): coverage 0.25 (min 0.08), unoccluded 0.3
+- S19f: visibility at 1643 (R1a): coverage 0.241 (min 0.08), unoccluded 0.29
+- S21a: camera clearance 0.93 < 2 studs at 1675 (R2c)
+- S21a: luma 0.187 < .38 (CAMERA.md: never murky) at 1675 (R2c)
+- S21a: camera clearance 0.89 < 2 studs at 1701 (R2c)
+- S21a: luma 0.181 < .38 (CAMERA.md: never murky) at 1701 (R2c)
+- S21a: luma 0.175 < .38 (CAMERA.md: never murky) at 1727 (R2c)
+- S21b: camera clearance 0.93 < 2 studs at 1728 (R2c)
+- S21b: luma 0.158 < .38 (CAMERA.md: never murky) at 1728 (R2c)
+- S21b: camera clearance 0.89 < 2 studs at 1741 (R2c)
+- S21b: luma 0.154 < .38 (CAMERA.md: never murky) at 1741 (R2c)
+- S21b: luma 0.151 < .38 (CAMERA.md: never murky) at 1754 (R2c)
+- S24a: camera clearance 1.52 < 2 studs at 1922 (FREF)
+- S24a: camera clearance 1.61 < 2 studs at 1941 (FREF)
+- S24a: camera clearance 1.69 < 2 studs at 1959 (FREF)
+- S24b: camera clearance 1.52 < 2 studs at 1960 (FREF)
+- S24b: camera clearance 1.61 < 2 studs at 1981 (FREF)
+- S24b: camera clearance 1.69 < 2 studs at 2001 (FREF)
+- S24c: camera clearance 1.52 < 2 studs at 2002 (FREF)
+- S24c: camera clearance 1.61 < 2 studs at 2012 (FREF)
+- S24c: camera clearance 1.69 < 2 studs at 2022 (FREF)
+- S25a: camera clearance 1.61 < 2 studs at 2023 (R1a)
+- S25a: visibility at 2023 (R1a): coverage 0 (min 0.08), unoccluded 0
+- S25a: camera clearance 1.73 < 2 studs at 2042 (R1a)
+- S25a: visibility at 2042 (R1a): coverage 0 (min 0.08), unoccluded 0
+- S25a: camera clearance 1.85 < 2 studs at 2061 (R1a)
+- S25a: visibility at 2061 (R1a): coverage 0 (min 0.08), unoccluded 0
+- S25b: camera clearance 1.67 < 2 studs at 2062 (R1a)
+- S25b: visibility at 2062 (R1a): coverage 0 (min 0.08), unoccluded 0
+- S25b: camera clearance 1.79 < 2 studs at 2077 (R1a)
+- S25b: visibility at 2077 (R1a): coverage 0 (min 0.08), unoccluded 0
+- S25b: camera clearance 1.91 < 2 studs at 2092 (R1a)
+- S25b: visibility at 2092 (R1a): coverage 0 (min 0.08), unoccluded 0
+- S27a: visibility at 2168 (R2a): coverage 0.225 (min 0.25), unoccluded 1
+- S27a: visibility at 2177 (R2a): coverage 0.238 (min 0.25), unoccluded 1
+- S27a: visibility at 2185 (R2a): coverage 0.248 (min 0.25), unoccluded 1
+- S27d: visibility at 2235 (R2a): coverage 0.232 (min 0.25), unoccluded 1
+- S27d: visibility at 2245 (R2a): coverage 0.244 (min 0.25), unoccluded 1
+- S30a: luma 0.376 < .38 (CAMERA.md: never murky) at 2406 (R2b)
+- S30d: luma 0.379 < .38 (CAMERA.md: never murky) at 2468 (R2b)
+- S44: camera clearance 1.49 < 2 studs at 3480 (FREF)
+- S44: visibility at 3480 (FREF): coverage 0.028 (min 0.25), unoccluded 0.213
+- S44: luma 0.36 < .38 (CAMERA.md: never murky) at 3480 (FREF)
+- S44: camera clearance 1.53 < 2 studs at 3509 (FREF)
+- S44: visibility at 3509 (FREF): coverage 0.026 (min 0.25), unoccluded 0.196
+- S44: luma 0.357 < .38 (CAMERA.md: never murky) at 3509 (FREF)
+- S44: camera clearance 1.4 < 2 studs at 3538 (FREF)
+- S44: visibility at 3538 (FREF): coverage 0.022 (min 0.25), unoccluded 0.172
+- S44: luma 0.354 < .38 (CAMERA.md: never murky) at 3538 (FREF)
+- S03: visibility at 166 (R3b): coverage 0.17 (min 0.08), unoccluded 0.897
+- S05a: visibility at 406 (MIST_W1): coverage 0 (min 0.08), unoccluded 1
+- S05a: visibility at 418 (MIST_W1): coverage 0 (min 0.08), unoccluded 1
+- S05a: visibility at 429 (MIST_W1): coverage 0 (min 0.08), unoccluded 1
+- S05b: visibility at 430 (MIST_W1): coverage 0 (min 0.08), unoccluded 0
+- S05b: visibility at 450 (MIST_W1): coverage 0 (min 0.08), unoccluded 0
+- S05b: visibility at 470 (MIST_W1): coverage 0 (min 0.08), unoccluded 0
+- S06a: K-CLOUD clearance 0 < 2 at 471 (RAIN_G)
+- S06a: luma 0.308 < .38 (CAMERA.md: never murky) at 471 (RAIN_G)
+- S06a: K-CLOUD clearance 0 < 2 at 483 (RAIN_G)
+- S06a: luma 0.305 < .38 (CAMERA.md: never murky) at 483 (RAIN_G)
+- S06a: K-CLOUD clearance 0 < 2 at 495 (RAIN_G)
+- S06a: luma 0.301 < .38 (CAMERA.md: never murky) at 495 (RAIN_G)
+- S06b: K-CLOUD clearance 0 < 2 at 496 (RAIN_G)
+- S06b: luma 0.294 < .38 (CAMERA.md: never murky) at 496 (RAIN_G)
+- S06b: K-CLOUD clearance 0 < 2 at 509 (RAIN_G)
+- S06b: luma 0.293 < .38 (CAMERA.md: never murky) at 509 (RAIN_G)
+- S06b: K-CLOUD clearance 0 < 2 at 522 (RAIN_G)
+- S06b: luma 0.291 < .38 (CAMERA.md: never murky) at 522 (RAIN_G)
+- S07a: visibility at 523 (WHITE_W1): coverage 0 (min 0.08), unoccluded 0.021
+- S07a: visibility at 546 (WHITE_W1): coverage 0 (min 0.08), unoccluded 0.027
+- S07a: visibility at 568 (WHITE_W1): coverage 0 (min 0.08), unoccluded 0.026
+- S07b: visibility at 569 (GOLD_W1): coverage 0.242 (min 0.08), unoccluded 0.317
+- S07b: visibility at 590 (GOLD_W1): coverage 0.249 (min 0.08), unoccluded 0.326
+- S07b: visibility at 610 (GOLD_W1): coverage 0.244 (min 0.08), unoccluded 0.318
+- S15b: visibility at 1097 (TILT_8): coverage 0.377 (min 0.04), unoccluded 0.868
+- S15b: visibility at 1115 (TILT_8): coverage 0.386 (min 0.04), unoccluded 0.87
+- S15b: visibility at 1133 (TILT_8): coverage 0.395 (min 0.04), unoccluded 0.873
+- S15c: visibility at 1134 (TILT_8): coverage 0.453 (min 0.04), unoccluded 0.876
+- S15c: visibility at 1144 (TILT_8): coverage 0.463 (min 0.04), unoccluded 0.878
+- S15c: visibility at 1154 (TILT_8): coverage 0.472 (min 0.04), unoccluded 0.881
+- S15d: visibility at 1155 (TILT_8): coverage 0.479 (min 0.04), unoccluded 0.88
+- S15d: visibility at 1170 (TILT_8): coverage 0.488 (min 0.04), unoccluded 0.884
+- S15d: visibility at 1185 (TILT_8): coverage 0.499 (min 0.04), unoccluded 0.889
+- S16: visibility at 1186 (GOLD_W1): coverage 0.002 (min 0.08), unoccluded 0.125
+- S16: visibility at 1205 (GOLD_W1): coverage 0.002 (min 0.08), unoccluded 0.132
+- S16: visibility at 1223 (GOLD_W1): coverage 0.002 (min 0.08), unoccluded 0.12
+- S17a: camera clearance 0.59 < 2 studs at 1224 (GOLD_G)
+- S17a: camera clearance 0.7 < 2 studs at 1239 (GOLD_G)
+- S17a: camera clearance 0.81 < 2 studs at 1254 (GOLD_G)
+- S17b: camera clearance 0.59 < 2 studs at 1255 (GOLD_G)
+- S17b: camera clearance 0.7 < 2 studs at 1278 (GOLD_G)
+- S17b: camera clearance 0.81 < 2 studs at 1300 (GOLD_G)
+- S17c: camera clearance 0.59 < 2 studs at 1301 (GOLD_G)
+- S17c: camera clearance 0.71 < 2 studs at 1311 (GOLD_G)
+- S17c: camera clearance 0.81 < 2 studs at 1320 (GOLD_G)
+- S20: visibility at 1644 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S20: visibility at 1659 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S20: visibility at 1674 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S22a: visibility at 1755 (TILT_0): coverage 0.369 (min 0.04), unoccluded 0.861
+- S22a: visibility at 1778 (TILT_0): coverage 0.374 (min 0.04), unoccluded 0.862
+- S22a: visibility at 1800 (TILT_0): coverage 0.379 (min 0.04), unoccluded 0.862
+- S22b: visibility at 1801 (TILT_0): coverage 0.435 (min 0.04), unoccluded 0.856
+- S22b: visibility at 1818 (TILT_0): coverage 0.441 (min 0.04), unoccluded 0.858
+- S22b: visibility at 1834 (TILT_0): coverage 0.447 (min 0.04), unoccluded 0.861
+- S23a: camera clearance 0.31 < 2 studs at 1835 (GOLD_G)
+- S23a: visibility at 1835 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S23a: camera clearance 0.46 < 2 studs at 1850 (GOLD_G)
+- S23a: visibility at 1850 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S23a: camera clearance 0.61 < 2 studs at 1865 (GOLD_G)
+- S23a: visibility at 1865 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S23b: visibility at 1866 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S23b: visibility at 1883 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S23b: visibility at 1900 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S23c: camera clearance 0.56 < 2 studs at 1901 (GOLD_G)
+- S23c: visibility at 1901 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S23c: camera clearance 0.68 < 2 studs at 1911 (GOLD_G)
+- S23c: visibility at 1911 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S23c: camera clearance 0.8 < 2 studs at 1921 (GOLD_G)
+- S23c: visibility at 1921 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S26a: visibility at 2093 (LADDER_MIST): coverage 0.217 (min 0.05), unoccluded 0.475
+- S26a: visibility at 2098 (LADDER_MIST): coverage 0.237 (min 0.05), unoccluded 0.506
+- S26a: visibility at 2102 (LADDER_MIST): coverage 0.242 (min 0.05), unoccluded 0.506
+- S26b: visibility at 2103 (LADDER_MIST): coverage 0.218 (min 0.05), unoccluded 0.435
+- S26b: visibility at 2111 (LADDER_MIST): coverage 0.241 (min 0.05), unoccluded 0.473
+- S26b: visibility at 2119 (LADDER_MIST): coverage 0.238 (min 0.05), unoccluded 0.465
+- S26c: visibility at 2120 (LADDER_MIST): coverage 0.207 (min 0.05), unoccluded 0.408
+- S26c: visibility at 2130 (LADDER_MIST): coverage 0.222 (min 0.05), unoccluded 0.434
+- S26c: visibility at 2140 (LADDER_MIST): coverage 0.219 (min 0.05), unoccluded 0.425
+- S26d: visibility at 2141 (LADDER_MIST): coverage 0.213 (min 0.05), unoccluded 0.467
+- S26d: visibility at 2154 (LADDER_MIST): coverage 0.244 (min 0.05), unoccluded 0.521
+- S26d: visibility at 2167 (LADDER_MIST): coverage 0.25 (min 0.05), unoccluded 0.521
+- S28a: visibility at 2255 (TILT_8): coverage 0.014 (min 0.04), unoccluded 0.505
+- S28a: visibility at 2260 (TILT_8): coverage 0.015 (min 0.04), unoccluded 0.506
+- S28a: visibility at 2265 (TILT_8): coverage 0.013 (min 0.04), unoccluded 0.414
+- S28b: visibility at 2266 (TILT_8): coverage 0.013 (min 0.04), unoccluded 0.412
+- S28b: visibility at 2277 (TILT_8): coverage 0.011 (min 0.04), unoccluded 0.332
+- S28b: visibility at 2287 (TILT_8): coverage 0.011 (min 0.04), unoccluded 0.334
+- S28c: visibility at 2288 (TILT_8): coverage 0.014 (min 0.04), unoccluded 0.411
+- S28c: visibility at 2298 (TILT_8): coverage 0.012 (min 0.04), unoccluded 0.33
+- S28c: visibility at 2308 (TILT_8): coverage 0.012 (min 0.04), unoccluded 0.331
+- S28d: visibility at 2309 (TILT_8): coverage 0.013 (min 0.04), unoccluded 0.49
+- S28d: visibility at 2316 (TILT_8): coverage 0.014 (min 0.04), unoccluded 0.486
+- S28d: visibility at 2322 (TILT_8): coverage 0.013 (min 0.04), unoccluded 0.446
+- S28e: visibility at 2323 (TILT_8): coverage 0.014 (min 0.04), unoccluded 0.43
+- S28e: visibility at 2336 (TILT_8): coverage 0.013 (min 0.04), unoccluded 0.403
+- S28e: visibility at 2349 (TILT_8): coverage 0.013 (min 0.04), unoccluded 0.369
+- S29a: camera clearance 1.32 < 2 studs at 2350 (RAIN_G)
+- S29a: K-CLOUD clearance 0 < 2 at 2350 (RAIN_G)
+- S29a: luma 0.359 < .38 (CAMERA.md: never murky) at 2350 (RAIN_G)
+- S29a: camera clearance 1.42 < 2 studs at 2355 (RAIN_G)
+- S29a: K-CLOUD clearance 0 < 2 at 2355 (RAIN_G)
+- S29a: luma 0.365 < .38 (CAMERA.md: never murky) at 2355 (RAIN_G)
+- S29a: camera clearance 1.51 < 2 studs at 2360 (RAIN_G)
+- S29a: K-CLOUD clearance 0 < 2 at 2360 (RAIN_G)
+- S29a: luma 0.364 < .38 (CAMERA.md: never murky) at 2360 (RAIN_G)
+- S29b: camera clearance 1.32 < 2 studs at 2361 (RAIN_G)
+- S29b: K-CLOUD clearance 0 < 2 at 2361 (RAIN_G)
+- S29b: luma 0.362 < .38 (CAMERA.md: never murky) at 2361 (RAIN_G)
+- S29b: camera clearance 1.43 < 2 studs at 2368 (RAIN_G)
+- S29b: K-CLOUD clearance 0 < 2 at 2368 (RAIN_G)
+- S29b: luma 0.362 < .38 (CAMERA.md: never murky) at 2368 (RAIN_G)
+- S29b: camera clearance 1.51 < 2 studs at 2374 (RAIN_G)
+- S29b: K-CLOUD clearance 0 < 2 at 2374 (RAIN_G)
+- S29b: luma 0.371 < .38 (CAMERA.md: never murky) at 2374 (RAIN_G)
+- S29c: camera clearance 1.32 < 2 studs at 2375 (RAIN_G)
+- S29c: K-CLOUD clearance 0 < 2 at 2375 (RAIN_G)
+- S29c: luma 0.365 < .38 (CAMERA.md: never murky) at 2375 (RAIN_G)
+- S29c: camera clearance 1.42 < 2 studs at 2390 (RAIN_G)
+- S29c: K-CLOUD clearance 0 < 2 at 2390 (RAIN_G)
+- S29c: luma 0.368 < .38 (CAMERA.md: never murky) at 2390 (RAIN_G)
+- S29c: camera clearance 1.51 < 2 studs at 2405 (RAIN_G)
+- S29c: K-CLOUD clearance 0 < 2 at 2405 (RAIN_G)
+- S31a: visibility at 2488 (LADDER_RAIN): coverage 0.223 (min 0.05), unoccluded 0.539
+- S31a: visibility at 2511 (LADDER_RAIN): coverage 0.23 (min 0.05), unoccluded 0.543
+- S31a: visibility at 2534 (LADDER_RAIN): coverage 0.237 (min 0.05), unoccluded 0.546
+- S31b: visibility at 2535 (LADDER_RAIN): coverage 0.255 (min 0.05), unoccluded 0.525
+- S31b: visibility at 2555 (LADDER_RAIN): coverage 0.279 (min 0.05), unoccluded 0.566
+- S31b: visibility at 2575 (LADDER_RAIN): coverage 0.282 (min 0.05), unoccluded 0.566
+- S33: K-CLOUD clearance 0 < 2 at 2603 (WHITE_G)
+- S33: visibility at 2603 (WHITE_G): coverage 0 (min 0.02), unoccluded 0
+- S33: K-CLOUD clearance 0 < 2 at 2637 (WHITE_G)
+- S33: visibility at 2637 (WHITE_G): coverage 0 (min 0.02), unoccluded 0
+- S33: K-CLOUD clearance 0 < 2 at 2671 (WHITE_G)
+- S33: visibility at 2671 (WHITE_G): coverage 0 (min 0.02), unoccluded 0
+- S37a: visibility at 2850 (TILT_B): coverage 0.043 (min 0.04), unoccluded 0.538
+- S37a: visibility at 2866 (TILT_B): coverage 0.043 (min 0.04), unoccluded 0.525
+- S37a: visibility at 2881 (TILT_B): coverage 0.044 (min 0.04), unoccluded 0.516
+- S37b: visibility at 2882 (TILT_B): coverage 0.033 (min 0.04), unoccluded 0.407
+- S37b: visibility at 2897 (TILT_B): coverage 0.034 (min 0.04), unoccluded 0.4
+- S37b: visibility at 2912 (TILT_B): coverage 0.035 (min 0.04), unoccluded 0.394
+- S38a: visibility at 2913 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S38a: visibility at 2925 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S38a: visibility at 2936 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S38b: camera clearance 0.55 < 2 studs at 2937 (GOLD_G)
+- S38b: visibility at 2937 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S38b: camera clearance 0.78 < 2 studs at 2947 (GOLD_G)
+- S38b: visibility at 2947 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S38b: camera clearance 1.02 < 2 studs at 2957 (GOLD_G)
+- S38b: visibility at 2957 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S38c: visibility at 2958 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S38c: visibility at 2968 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S38c: visibility at 2978 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S38d: camera clearance 0.46 < 2 studs at 2979 (GOLD_G)
+- S38d: visibility at 2979 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S38d: camera clearance 0.62 < 2 studs at 2993 (GOLD_G)
+- S38d: visibility at 2993 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S38d: camera clearance 0.78 < 2 studs at 3007 (GOLD_G)
+- S38d: visibility at 3007 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S38e: visibility at 3008 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S38e: visibility at 3018 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S38e: visibility at 3027 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S39a: visibility at 3028 (LADDER_GOLD): coverage 0.222 (min 0.05), unoccluded 0.522
+- S39a: visibility at 3040 (LADDER_GOLD): coverage 0.253 (min 0.05), unoccluded 0.569
+- S39a: visibility at 3051 (LADDER_GOLD): coverage 0.264 (min 0.05), unoccluded 0.572
+- S39b: visibility at 3052 (LADDER_GOLD): coverage 0.263 (min 0.05), unoccluded 0.528
+- S39b: visibility at 3059 (LADDER_GOLD): coverage 0.282 (min 0.05), unoccluded 0.554
+- S39b: visibility at 3065 (LADDER_GOLD): coverage 0.283 (min 0.05), unoccluded 0.548
+- S39c: visibility at 3066 (LADDER_GOLD): coverage 0.239 (min 0.05), unoccluded 0.47
+- S39c: visibility at 3076 (LADDER_GOLD): coverage 0.264 (min 0.05), unoccluded 0.509
+- S39c: visibility at 3086 (LADDER_GOLD): coverage 0.257 (min 0.05), unoccluded 0.494
+- S39d: visibility at 3087 (LADDER_GOLD): coverage 0.252 (min 0.05), unoccluded 0.566
+- S39d: visibility at 3097 (LADDER_GOLD): coverage 0.276 (min 0.05), unoccluded 0.598
+- S39d: visibility at 3107 (LADDER_GOLD): coverage 0.284 (min 0.05), unoccluded 0.597
+- S39e: visibility at 3108 (LADDER_GOLD): coverage 0.241 (min 0.05), unoccluded 0.491
+- S39e: visibility at 3122 (LADDER_GOLD): coverage 0.271 (min 0.05), unoccluded 0.534
+- S39e: visibility at 3135 (LADDER_GOLD): coverage 0.273 (min 0.05), unoccluded 0.527
+- S41a: visibility at 3209 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S41a: visibility at 3235 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S41a: visibility at 3261 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S41b: visibility at 3262 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S41b: visibility at 3291 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S41b: visibility at 3320 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S41c: visibility at 3321 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S41c: visibility at 3339 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S41c: visibility at 3357 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+- S18a: visibility at 1321 (G20): coverage 0.134 (min 0.06), unoccluded 0.823
+- S18a: luma 0.358 < .38 (CAMERA.md: never murky) at 1321 (G20)
+- S18a: visibility at 1338 (G20): coverage 0.131 (min 0.06), unoccluded 0.828
+- S18a: luma 0.358 < .38 (CAMERA.md: never murky) at 1338 (G20)
+- S18a: visibility at 1354 (G20): coverage 0.128 (min 0.06), unoccluded 0.831
+- S18a: luma 0.357 < .38 (CAMERA.md: never murky) at 1354 (G20)
+- S18b: visibility at 1355 (G20): coverage 0.111 (min 0.06), unoccluded 0.87
+- S18b: luma 0.363 < .38 (CAMERA.md: never murky) at 1355 (G20)
+- S18b: visibility at 1376 (G20): coverage 0.106 (min 0.06), unoccluded 0.889
+- S18b: luma 0.363 < .38 (CAMERA.md: never murky) at 1376 (G20)
+- S18b: luma 0.364 < .38 (CAMERA.md: never murky) at 1396 (G20)
+- S18c: visibility at 1397 (G20): coverage 0.103 (min 0.06), unoccluded 0.9
+- S18c: luma 0.365 < .38 (CAMERA.md: never murky) at 1397 (G20)
+- S18c: luma 0.366 < .38 (CAMERA.md: never murky) at 1407 (G20)
+- S18c: luma 0.366 < .38 (CAMERA.md: never murky) at 1417 (G20)
+- S18d: visibility at 1418 (G20): coverage 0.134 (min 0.06), unoccluded 0.823
+- S18d: luma 0.358 < .38 (CAMERA.md: never murky) at 1418 (G20)
+- S18d: visibility at 1431 (G20): coverage 0.13 (min 0.06), unoccluded 0.828
+- S18d: luma 0.358 < .38 (CAMERA.md: never murky) at 1431 (G20)
+- S18d: visibility at 1444 (G20): coverage 0.126 (min 0.06), unoccluded 0.833
+- S18d: luma 0.357 < .38 (CAMERA.md: never murky) at 1444 (G20)
+- S36: luma 0.322 < .38 (CAMERA.md: never murky) at 2805 (G39)
+- S36: luma 0.322 < .38 (CAMERA.md: never murky) at 2827 (G39)
+- S36: luma 0.322 < .38 (CAMERA.md: never murky) at 2849 (G39)
+- S43a: luma 0.378 < .38 (CAMERA.md: never murky) at 3448 (G6f)
+- S43b: luma 0.355 < .38 (CAMERA.md: never murky) at 3449 (G6a)
+- S43b: luma 0.356 < .38 (CAMERA.md: never murky) at 3464 (G6d)
+- S43b: luma 0.351 < .38 (CAMERA.md: never murky) at 3479 (G6f)
+
+Hard: S21a: camera inside geometry at 1727 (R2c: nearest surface 0 stud); S21b: camera inside geometry at 1754 (R2c: nearest surface 0 stud); S23b: camera inside geometry at 1866 (GOLD_G: nearest surface 0.01 stud); S23b: camera inside geometry at 1883 (GOLD_G: nearest surface 0.13 stud); S23b: camera inside geometry at 1900 (GOLD_G: nearest surface 0.24 stud)
+
+## 5. Frames the farm did not deliver (grey cards in the reel)
+
+- S24a: 6 frames (1948-1958)
+- S24b: 21 frames (1960-2000)
+- S24c: 11 frames (2002-2022)
+- S25a: 19 frames (2024-2060)
+- S25b: 16 frames (2062-2092)
+- S27a: 9 frames (2168-2184)
+- S27b: 9 frames (2186-2202)
