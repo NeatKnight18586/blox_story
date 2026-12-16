@@ -1,7 +1,7 @@
 REEL sea-rope: 45 shots, 6830 frames at 60 fps, end 113.838 s; lock rows covered 72
 HARD GATES: FAIL
-SOFT FLAGS: 122 (shots with a flag: 34/45)
-CAMERA.md: 45 setups, 101 cuts, average cut 1.13 s; faces in 46/82 cuts with people (56 %); foreground 66/101; cuts below luma .38: 14; moves push-in 91, push-out 9, tilt 1, pan 0; dutch 46
-  HARD camera inside geometry: S29c3 0.22, S29c3 0.22, S29c3 0.22
-frames 6830/6830; black 0; clearance min 0.22; joint gap max 0.00000; seams 19 (max mean abs 2.299); s/frame 4.22; exposure {'base': 1.1187, 'k': 2, 'value': 1.2599, 'luma': 0.486, 'trims': {'S01': 1, 'S02': 1, 'S03': 1}}
-{"pass": false, "frames": 6830, "expected": 6830, "black": 0, "clearMin": 0.22, "gap": 0.0}
+SOFT FLAGS: 120 (shots with a flag: 40/45)
+STORYBOARD (docs/STORYBOARD.md): setups matched 36/45 (camera + cast exactly the board's); nudged on a HARD gate (<= 1.5 studs, logged): [2, 14, 19, 37]; rough panels on the closest real view: [23, 24, 26, 27, 43]; insert cameras missing: []
+CAMERA.md: 45 setups, 88 cuts, average cut 1.29 s; faces in 45/80 cuts with people (56 %); foreground 0/88; cuts below luma .38: 32; moves push-in 87, push-out 1, tilt 0, pan 0; dutch 5
+  HARD 13 black / empty frames (first 2788 shot S19)
+{"pass": false, "frames": 6830, "expected": 6830, "black": 13, "clearMin": 0.01, "gap": 0.0}
