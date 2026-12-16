@@ -23,3 +23,12 @@ D7. CLIMAX ENERGY. 90–100 s has 2 cuts: shots 37–38 get a cut + punch each (
 
 ## Keep (closest shot accepted, no build)
 Minotaur scratch, cross-legged sit, slither, stepping over feet, plinths emptying, flashback grade, snake-eye decals.
+
+## C. Camera standard (owner 2026-12-16, docs/CAMERA.md on main; same fix round)
+C1. ~80–110 CUTS from ≤ 45 setups: a cut on every *stressed* word via 10–20 % punch-ins on the same setup; story beats ~1.0 s, emotion/payoff ~1.7 s, action bursts 0.3–0.9 s.
+C2. EVERY CUT MOVES: push-in +2–10 % default; PUSH-OUT on 22 (empty bedroom), 29 ("Years ago"), 30 ("forgot him"), 33 ("won't be alone"); tilt/pan ≤ 1 per 4 cuts.
+C3. LOW CAMERA + BIG PEOPLE: knee height looking up outdoors, chest height indoors; faces 25–40 % of frame width on close-ups; high drones 6, 9, 23, 41 → low wides with a character in the foreground; top-downs only the sundial (24, 40).
+C4. FOREGROUND LAYER on most cuts: OTS shoulder/head on the stare-offs (15–17, 44–45) and HERO vs MEDUSA (37–40), blurred columns/crowd heads in the theatre, a blurred prop indoors.
+C5. DUTCH 8–15° on the hook (1–4) and tension (23–28, 37–38) only. FACE + OBJECT: Mae + 4th plate (18), hero + pet (13–14, 36), Zeus + jar (7), Mae + mirror (20).
+C6. LIGHT: warm golden low key + bloom + shallow DOF on TH/AG; HO night = warm lamp key, no cut below luma 0.38.
+C7. reel.txt per cut: length, move + amount, camera height, roll, subject size %, foreground yes/no (report only).
