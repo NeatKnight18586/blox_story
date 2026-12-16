@@ -1,111 +1,111 @@
-# reel.txt: one line per CUT (docs/CAMERA.md; report only). len s · move + subject growth · camera height · roll · subject size (planned) · fg
-S01a   ·   0.00s · len 1.38 · push  +4% · punch 0% · cam tile · roll 11° · size wide · fg y (leaves) · setup R1a · beat S01
-S01b   ·   1.38s · len 1.60 · push  +4% · punch 15% · cam tile · roll -9° · size wide · fg y (leaves) · setup R1a · beat S01
-S02a   ·   2.98s · len 1.28 · push  +6% · punch 0% · cam tile · roll 13° · size close · fg y (leaves) · setup R2b · beat S02
-S02b   ·   4.27s · len 1.26 · push  +6% · punch 15% · cam tile · roll -10° · size close · fg y (leaves) · setup R2b · beat S02
-S03    ·   5.53s · len 1.96 · tilt  6° · punch 0% · cam tile · roll 0° · size wide · fg y (leaves) · setup R3b · beat S03
-S04a   ·   7.49s · len 1.38 · push  +6% · punch 0% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S04
-S04b   ·   8.88s · len 1.65 · push  +6% · punch 15% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S04
-S04c   ·  10.53s · len 1.04 · push  +6% · punch 20% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S04
-S04d   ·  11.57s · len 1.04 · push  +6% · punch 0% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S04
-S04e   ·  12.61s · len 0.91 · push  +6% · punch 15% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S04
-S05a   ·  13.52s · len 0.82 · push  +6% · punch 0% · cam chest · roll 0° · size ms · fg y (rope) · setup MIST_W1 · beat S05
-S05b   ·  14.34s · len 1.38 · push  +6% · punch 15% · cam chest · roll 0° · size ms · fg y (rope) · setup MIST_W1 · beat S05
-S06a   ·  15.72s · len 0.82 · push  +6% · punch 0% · cam chest · roll 0° · size mcu · fg n · setup RAIN_G · beat S06
-S06b   ·  16.54s · len 0.91 · push  +6% · punch 15% · cam chest · roll 0° · size mcu · fg n · setup RAIN_G · beat S06
-S07a   ·  17.45s · len 1.53 · push  +4% · punch 0% · cam chest · roll 0° · size ms · fg y (rope) · setup WHITE_W1 · beat S07
-S07b   ·  18.98s · len 1.37 · push  +4% · punch 0% · cam chest · roll 0° · size ms · fg y (rope) · setup GOLD_W1 · beat S07
-S08    ·  20.35s · len 1.50 · push  +6% · punch 0% · cam tile · roll 0° · size wide · fg n · setup R3a · beat S08
-S09    ·  21.86s · len 1.16 · push  +6% · punch 0% · cam knee · roll 0° · size mcu · fg y (leaves) · setup FREF · beat S09
-S10a   ·  23.02s · len 2.32 · push  +4% · punch 0% · cam eye · roll 0° · size ms · fg y (leaves) · setup R2a · beat S10
-S10b   ·  25.34s · len 0.91 · push  +4% · punch 15% · cam eye · roll 0° · size ms · fg y (leaves) · setup R2a · beat S10
-S11a   ·  26.25s · len 1.05 · push  +6% · punch 0% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S11
-S11b   ·  27.30s · len 1.18 · push  +6% · punch 15% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S11
-S11c   ·  28.48s · len 1.03 · push  +6% · punch 20% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S11
-S12    ·  29.51s · len 1.83 · pull  -5% · punch 0% · cam knee · roll 0° · size ms · fg y (leaves) · setup FREF · beat S12
-S13a   ·  31.34s · len 1.05 · push  +6% · punch 0% · cam tile · roll 0° · size insert · fg n · setup R2c · beat S13
-S13b   ·  32.39s · len 0.91 · push  +6% · punch 15% · cam tile · roll 0° · size insert · fg n · setup R2c · beat S13
-S14a   ·  33.30s · len 1.05 · push  +6% · punch 0% · cam knee · roll 0° · size mcu · fg y (leaves) · setup R1a · beat S14
-S14b   ·  34.36s · len 0.91 · push  +6% · punch 15% · cam knee · roll 0° · size mcu · fg y (leaves) · setup R1a · beat S14
-S15a   ·  35.27s · len 1.28 · push  +6% · punch 0% · cam chest · roll 0° · size ms · fg n · setup FREF · beat S15
-S15b   ·  36.55s · len 1.25 · push  +6% · punch 0% · cam tile · roll 0° · size insert · fg n · setup TILT_8 · beat S15
-S15c   ·  37.80s · len 0.69 · push  +6% · punch 15% · cam tile · roll 0° · size insert · fg n · setup TILT_8 · beat S15
-S15d   ·  38.49s · len 1.03 · push  +6% · punch 20% · cam tile · roll 0° · size insert · fg n · setup TILT_8 · beat S15
-S16    ·  39.52s · len 1.27 · push  +4% · punch 0% · cam chest · roll 0° · size ms · fg y (rope) · setup GOLD_W1 · beat S16
-S17a   ·  40.80s · len 1.05 · push  +6% · punch 0% · cam knee · roll 0° · size mcu · fg y (rope) · setup GOLD_G · beat S17
-S17b   ·  41.85s · len 1.50 · push  +6% · punch 15% · cam knee · roll 0° · size mcu · fg y (rope) · setup GOLD_G · beat S17
-S17c   ·  43.35s · len 0.68 · push  +6% · punch 20% · cam knee · roll 0° · size mcu · fg y (rope) · setup GOLD_G · beat S17
-S18a   ·  44.03s · len 1.15 · push  +6% · punch 0% · cam tile · roll 0° · size wide · fg n · setup G20 · beat S18
-S18b   ·  45.18s · len 1.39 · push  +6% · punch 15% · cam tile · roll 0° · size wide · fg n · setup G20 · beat S18
-S18c   ·  46.57s · len 0.69 · push  +6% · punch 20% · cam tile · roll 0° · size wide · fg n · setup G20 · beat S18
-S18d   ·  47.26s · len 0.91 · push  +6% · punch 0% · cam tile · roll 0° · size wide · fg n · setup G20 · beat S18
-S19a   ·  48.17s · len 1.05 · push  +6% · punch 0% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S19
-S19b   ·  49.22s · len 1.15 · push  +6% · punch 15% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S19
-S19c   ·  50.37s · len 1.30 · push  +6% · punch 20% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S19
-S19d   ·  51.67s · len 0.92 · push  +6% · punch 0% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S19
-S19e   ·  52.59s · len 1.17 · push  +6% · punch 15% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S19
-S19f   ·  53.76s · len 1.03 · push  +6% · punch 20% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S19
-S20    ·  54.79s · len 1.04 · push  +6% · punch 0% · cam chest · roll 0° · size mcu · fg y (rope) · setup GOLD_G · beat S20
-S21a   ·  55.83s · len 1.77 · push  +6% · punch 0% · cam eye · roll 0° · size cu · fg n · setup GOLD_G · beat S21
-S21b   ·  57.60s · len 0.91 · push  +6% · punch 15% · cam eye · roll 0° · size cu · fg n · setup GOLD_G · beat S21
-S22a   ·  58.51s · len 1.53 · push  +4% · punch 0% · cam tile · roll 0° · size wide · fg y (rope) · setup TILT_0 · beat S22
-S22b   ·  60.04s · len 1.14 · push  +4% · punch 15% · cam tile · roll 0° · size wide · fg y (rope) · setup TILT_0 · beat S22
-S23a   ·  61.18s · len 1.02 · push  +6% · punch 0% · cam knee · roll 0° · size mcu · fg y (rope) · setup GOLD_G · beat S23
-S23b   ·  62.20s · len 1.17 · push  +6% · punch 15% · cam knee · roll 0° · size mcu · fg y (rope) · setup GOLD_G · beat S23
-S23c   ·  63.37s · len 0.69 · push  +6% · punch 20% · cam knee · roll 0° · size mcu · fg y (rope) · setup GOLD_G · beat S23
-S24a   ·  64.06s · len 1.28 · push  +6% · punch 0% · cam knee · roll 0° · size ms · fg y (leaves) · setup FREF · beat S24
-S24b   ·  65.34s · len 1.40 · push  +6% · punch 15% · cam knee · roll 0° · size ms · fg y (leaves) · setup FREF · beat S24
-S24c   ·  66.74s · len 0.68 · push  +6% · punch 20% · cam knee · roll 0° · size ms · fg y (leaves) · setup FREF · beat S24
-S25a   ·  67.42s · len 1.30 · push  +6% · punch 0% · cam knee · roll 0° · size mcu · fg y (leaves) · setup R1a · beat S25
-S25b   ·  68.72s · len 1.03 · push  +6% · punch 15% · cam knee · roll 0° · size mcu · fg y (leaves) · setup R1a · beat S25
-S26a   ·  69.75s · len 0.36 · push  +8% · punch 0% · cam tile · roll 12° · size wide · fg y (rope) · setup LADDER_MIST · beat S26
-S26b   ·  70.11s · len 0.57 · push  +8% · punch 15% · cam tile · roll -8° · size wide · fg y (rope) · setup LADDER_MIST · beat S26
-S26c   ·  70.68s · len 0.69 · push  +8% · punch 20% · cam tile · roll 14° · size wide · fg y (rope) · setup LADDER_MIST · beat S26
-S26d   ·  71.37s · len 0.91 · push  +8% · punch 0% · cam tile · roll -12° · size wide · fg y (rope) · setup LADDER_MIST · beat S26
-S27a   ·  72.28s · len 0.59 · push  +8% · punch 0% · cam knee · roll 11° · size mcu · fg y (leaves) · setup R2a · beat S27
-S27b   ·  72.87s · len 0.71 · push  +8% · punch 15% · cam knee · roll -9° · size mcu · fg y (leaves) · setup R2a · beat S27
-S27c   ·  73.58s · len 0.92 · push  +8% · punch 20% · cam knee · roll 13° · size mcu · fg y (leaves) · setup R2a · beat S27
-S27d   ·  74.50s · len 0.68 · push  +8% · punch 0% · cam knee · roll -10° · size mcu · fg y (leaves) · setup R2a · beat S27
-S28a   ·  75.18s · len 0.36 · push  +8% · punch 0% · cam chest · roll 12° · size ms · fg y (rope) · setup TILT_8 · beat S28
-S28b   ·  75.54s · len 0.71 · push  +8% · punch 15% · cam chest · roll -8° · size ms · fg y (rope) · setup TILT_8 · beat S28
-S28c   ·  76.25s · len 0.71 · push  +8% · punch 20% · cam chest · roll 14° · size ms · fg y (rope) · setup TILT_8 · beat S28
-S28d   ·  76.97s · len 0.47 · push  +8% · punch 0% · cam chest · roll -12° · size ms · fg y (rope) · setup TILT_8 · beat S28
-S28e   ·  77.43s · len 0.91 · push  +8% · punch 15% · cam chest · roll 11° · size ms · fg y (rope) · setup TILT_8 · beat S28
-S29a   ·  78.34s · len 0.36 · push  +8% · punch 0% · cam knee · roll -9° · size ms · fg y (rail) · setup RAIN_G · beat S29
-S29b   ·  78.70s · len 0.46 · push  +8% · punch 15% · cam knee · roll 13° · size ms · fg y (rail) · setup RAIN_G · beat S29
-S29c   ·  79.16s · len 1.03 · push  +8% · punch 20% · cam knee · roll -10° · size ms · fg y (rail) · setup RAIN_G · beat S29
-S30a   ·  80.19s · len 0.59 · push  +8% · punch 0% · cam eye · roll 12° · size mcu · fg y (leaves) · setup R2b · beat S30
-S30b   ·  80.78s · len 0.46 · push  +8% · punch 15% · cam eye · roll -8° · size mcu · fg y (leaves) · setup R2b · beat S30
-S30c   ·  81.24s · len 1.02 · push  +8% · punch 20% · cam eye · roll 14° · size mcu · fg y (leaves) · setup R2b · beat S30
-S30d   ·  82.26s · len 0.68 · push  +8% · punch 0% · cam eye · roll -12° · size mcu · fg y (leaves) · setup R2b · beat S30
-S31a   ·  82.94s · len 1.55 · tilt  6° · punch 0% · cam tile · roll 0° · size wide · fg y (rope) · setup LADDER_RAIN · beat S31
-S31b   ·  84.50s · len 1.37 · push  +4% · punch 15% · cam tile · roll 0° · size wide · fg y (rope) · setup LADDER_RAIN · beat S31
-S32    ·  85.87s · len 0.91 · push  +6% · punch 0% · cam tile · roll 0° · size wide · fg n · setup R3c · beat S32
-S33    ·  86.78s · len 2.29 · pull  -5% · punch 0% · cam chest · roll 0° · size mcu · fg y (rope) · setup WHITE_G · beat S33
-S34a   ·  89.07s · len 1.08 · pull  -5% · punch 0% · cam tile · roll 0° · size wide · fg n · setup G37 · beat S34
-S34b   ·  90.15s · len 1.85 · pull  -5% · punch 15% · cam tile · roll 0° · size wide · fg n · setup G37 · beat S34
-S35    ·  92.00s · len 1.50 · pull  -5% · punch 0% · cam tile · roll 0° · size close · fg n · setup G1 · beat S35
-S36    ·  93.50s · len 1.50 · push  +4% · punch 0% · cam tile · roll 0° · size insert · fg n · setup G39 · beat S36
-S37a   ·  95.00s · len 1.06 · push  +6% · punch 0% · cam eye · roll 0° · size ms · fg n · setup TILT_B · beat S37
-S37b   ·  96.06s · len 1.03 · push  +6% · punch 15% · cam eye · roll 0° · size ms · fg n · setup TILT_B · beat S37
-S38a   ·  97.09s · len 0.82 · push  +8% · punch 0% · cam chest · roll 11° · size mcu · fg y (rope) · setup GOLD_G · beat S38
-S38b   ·  97.91s · len 0.69 · push  +8% · punch 15% · cam chest · roll -9° · size mcu · fg y (rope) · setup GOLD_G · beat S38
-S38c   ·  98.60s · len 0.71 · push  +8% · punch 20% · cam chest · roll 13° · size mcu · fg y (rope) · setup GOLD_G · beat S38
-S38d   ·  99.31s · len 0.94 · push  +8% · punch 0% · cam chest · roll -10° · size mcu · fg y (rope) · setup GOLD_G · beat S38
-S38e   · 100.25s · len 0.68 · push  +8% · punch 15% · cam chest · roll 12° · size mcu · fg y (rope) · setup GOLD_G · beat S38
-S39a   · 100.93s · len 0.81 · push  +8% · punch 0% · cam tile · roll -8° · size medium · fg y (rope) · setup LADDER_GOLD · beat S39
-S39b   · 101.74s · len 0.46 · push  +8% · punch 15% · cam tile · roll 14° · size medium · fg y (rope) · setup LADDER_GOLD · beat S39
-S39c   · 102.20s · len 0.69 · push  +8% · punch 20% · cam tile · roll -12° · size medium · fg y (rope) · setup LADDER_GOLD · beat S39
-S39d   · 102.90s · len 0.71 · push  +8% · punch 0% · cam tile · roll 11° · size medium · fg y (rope) · setup LADDER_GOLD · beat S39
-S39e   · 103.61s · len 0.91 · push  +8% · punch 15% · cam tile · roll -9° · size medium · fg y (rope) · setup LADDER_GOLD · beat S39
-S40    · 104.52s · len 2.44 · push  +4% · punch 0% · cam tile · roll 0° · size wide · fg y (leaves) · setup R1a · beat S40
-S41a   · 106.96s · len 1.76 · push  +4% · punch 0% · cam chest · roll 0° · size ms · fg y (rope) · setup GOLD_G · beat S41
-S41b   · 108.72s · len 1.97 · push  +4% · punch 15% · cam chest · roll 0° · size ms · fg y (rope) · setup GOLD_G · beat S41
-S41c   · 110.69s · len 1.26 · push  +4% · punch 20% · cam chest · roll 0° · size ms · fg y (rope) · setup GOLD_G · beat S41
-S42    · 111.95s · len 1.04 · push  +4% · punch 0% · cam tile · roll 0° · size wide · fg n · setup G4 · beat S42
-S43a   · 112.99s · len 1.99 · push  +4% · punch 0% · cam tile · roll 0° · size close · fg n · setup G6 · beat S43
-S43b   · 114.98s · len 1.03 · push  +4% · punch 15% · cam tile · roll 0° · size close · fg n · setup G6 · beat S43
-S44    · 116.02s · len 1.96 · push  +4% · punch 0% · cam knee · roll 0° · size ms · fg y (leaves) · setup FREF · beat S44
-S45a   · 117.98s · len 1.28 · pull  -5% · punch 0% · cam tile · roll 0° · size wide · fg y (leaves) · setup R1a · beat S45
-S45b   · 119.26s · len 1.68 · pull  -5% · punch 15% · cam tile · roll 0° · size wide · fg y (leaves) · setup R1a · beat S45
+# reel.txt: one line per CUT (docs/CAMERA.md; report only). len s · move + subject growth · camera height · roll · subject size (planned) · fg · measured: share % · cam above feet · luma
+S01a   ·   0.00s · len 1.38 · push  +4% · punch 0% · cam tile · roll 11° · size wide · fg y (leaves) · setup R1a · beat S01 · measured share 36% · cam 2.5 · luma 0.42
+S01b   ·   1.38s · len 1.60 · push  +4% · punch 15% · cam tile · roll -9° · size wide · fg y (leaves) · setup R1a · beat S01 · measured share 41% · cam 2.5 · luma 0.43
+S02a   ·   2.98s · len 1.28 · push  +6% · punch 0% · cam tile · roll 13° · size close · fg y (leaves) · setup R2b · beat S02 · measured share 78% · cam 6.1 · luma 0.40
+S02b   ·   4.27s · len 1.26 · push  +6% · punch 15% · cam tile · roll -10° · size close · fg y (leaves) · setup R2b · beat S02 · measured share 89% · cam 6.1 · luma 0.41
+S03    ·   5.53s · len 1.96 · tilt  6° · punch 0% · cam tile · roll 0° · size wide · fg y (leaves) · setup R3b · beat S03 · measured share - · cam - · luma 0.53
+S04a   ·   7.49s · len 1.38 · push  +6% · punch 0% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S04 · measured share 87% · cam 1.5 · luma 0.48
+S04b   ·   8.88s · len 1.65 · push  +6% · punch 15% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S04 · measured share 100% · cam 1.5 · luma 0.48
+S04c   ·  10.53s · len 1.04 · push  +6% · punch 20% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S04 · measured share 104% · cam 1.5 · luma 0.47
+S04d   ·  11.57s · len 1.04 · push  +6% · punch 0% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S04 · measured share 87% · cam 1.5 · luma 0.48
+S04e   ·  12.61s · len 0.91 · push  +6% · punch 15% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S04 · measured share 100% · cam 1.5 · luma 0.48
+S05a   ·  13.52s · len 0.82 · push  +6% · punch 0% · cam chest · roll 0° · size ms · fg y (rope) · setup MIST_W1 · beat S05 · measured share 87% · cam 3.5 · luma 0.42
+S05b   ·  14.34s · len 1.38 · push  +6% · punch 15% · cam chest · roll 0° · size ms · fg y (rope) · setup MIST_W1 · beat S05 · measured share 100% · cam 3.5 · luma 0.41
+S06a   ·  15.72s · len 0.82 · push  +6% · punch 0% · cam chest · roll 0° · size mcu · fg n · setup RAIN_G · beat S06 · measured share 63% · cam 3.6 · luma 0.39
+S06b   ·  16.54s · len 0.91 · push  +6% · punch 15% · cam chest · roll 0° · size mcu · fg n · setup RAIN_G · beat S06 · measured share 73% · cam 3.6 · luma 0.39
+S07a   ·  17.45s · len 1.53 · push  +4% · punch 0% · cam chest · roll 0° · size ms · fg y (rope) · setup WHITE_W1 · beat S07 · measured share 87% · cam 3.5 · luma 0.50
+S07b   ·  18.98s · len 1.37 · push  +4% · punch 0% · cam chest · roll 0° · size ms · fg y (rope) · setup GOLD_W1 · beat S07 · measured share 87% · cam 3.2 · luma 0.59
+S08    ·  20.35s · len 1.50 · push  +6% · punch 0% · cam tile · roll 0° · size wide · fg n · setup R3a · beat S08 · measured share - · cam - · luma 0.55
+S09    ·  21.86s · len 1.16 · push  +6% · punch 0% · cam knee · roll 0° · size mcu · fg y (leaves) · setup FREF · beat S09 · measured share 63% · cam 1.6 · luma 0.51
+S10a   ·  23.02s · len 2.32 · push  +4% · punch 0% · cam eye · roll 0° · size ms · fg y (leaves) · setup R2a · beat S10 · measured share 87% · cam 5.6 · luma 0.46
+S10b   ·  25.34s · len 0.91 · push  +4% · punch 15% · cam eye · roll 0° · size ms · fg y (leaves) · setup R2a · beat S10 · measured share 100% · cam 5.6 · luma 0.49
+S11a   ·  26.25s · len 1.05 · push  +6% · punch 0% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S11 · measured share 87% · cam 1.6 · luma 0.49
+S11b   ·  27.30s · len 1.18 · push  +6% · punch 15% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S11 · measured share 100% · cam 1.7 · luma 0.49
+S11c   ·  28.48s · len 1.03 · push  +6% · punch 20% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S11 · measured share 104% · cam 1.6 · luma 0.53
+S12    ·  29.51s · len 1.83 · pull  -5% · punch 0% · cam knee · roll 0° · size ms · fg y (leaves) · setup FREF · beat S12 · measured share 87% · cam 1.4 · luma 0.41
+S13a   ·  31.34s · len 1.05 · push  +6% · punch 0% · cam tile · roll 0° · size insert · fg n · setup R2c · beat S13 · measured share 77% · cam 5.6 · luma 0.41
+S13b   ·  32.39s · len 0.91 · push  +6% · punch 15% · cam tile · roll 0° · size insert · fg n · setup R2c · beat S13 · measured share 88% · cam 5.6 · luma 0.41
+S14a   ·  33.30s · len 1.05 · push  +6% · punch 0% · cam knee · roll 0° · size mcu · fg y (leaves) · setup R1a · beat S14 · measured share 63% · cam 1.6 · luma 0.53
+S14b   ·  34.36s · len 0.91 · push  +6% · punch 15% · cam knee · roll 0° · size mcu · fg y (leaves) · setup R1a · beat S14 · measured share 73% · cam 1.6 · luma 0.55
+S15a   ·  35.27s · len 1.28 · push  +6% · punch 0% · cam chest · roll 0° · size ms · fg n · setup FREF · beat S15 · measured share 87% · cam 3.6 · luma 0.52
+S15b   ·  36.55s · len 1.25 · push  +6% · punch 0% · cam tile · roll 0° · size insert · fg n · setup TILT_8 · beat S15 · measured share 7% · cam 76.6 · luma 0.67
+S15c   ·  37.80s · len 0.69 · push  +6% · punch 15% · cam tile · roll 0° · size insert · fg n · setup TILT_8 · beat S15 · measured share 8% · cam 76.6 · luma 0.67
+S15d   ·  38.49s · len 1.03 · push  +6% · punch 20% · cam tile · roll 0° · size insert · fg n · setup TILT_8 · beat S15 · measured share 8% · cam 76.6 · luma 0.67
+S16    ·  39.52s · len 1.27 · push  +4% · punch 0% · cam chest · roll 0° · size ms · fg y (rope) · setup GOLD_W1 · beat S16 · measured share 87% · cam 3.4 · luma 0.51
+S17a   ·  40.80s · len 1.05 · push  +6% · punch 0% · cam knee · roll 0° · size mcu · fg y (rope) · setup GOLD_G · beat S17 · measured share 63% · cam 1.4 · luma 0.58
+S17b   ·  41.85s · len 1.50 · push  +6% · punch 15% · cam knee · roll 0° · size mcu · fg y (rope) · setup GOLD_G · beat S17 · measured share 73% · cam 1.4 · luma 0.55
+S17c   ·  43.35s · len 0.68 · push  +6% · punch 20% · cam knee · roll 0° · size mcu · fg y (rope) · setup GOLD_G · beat S17 · measured share 76% · cam 1.5 · luma 0.57
+S18a   ·  44.03s · len 1.15 · push  +6% · punch 0% · cam tile · roll 0° · size wide · fg n · setup G20 · beat S18 · measured share - · cam - · luma 0.41
+S18b   ·  45.18s · len 1.39 · push  +6% · punch 15% · cam tile · roll 0° · size wide · fg n · setup G20 · beat S18 · measured share - · cam - · luma 0.41
+S18c   ·  46.57s · len 0.69 · push  +6% · punch 20% · cam tile · roll 0° · size wide · fg n · setup G20 · beat S18 · measured share - · cam - · luma 0.41
+S18d   ·  47.26s · len 0.91 · push  +6% · punch 0% · cam tile · roll 0° · size wide · fg n · setup G20 · beat S18 · measured share - · cam - · luma 0.41
+S19a   ·  48.17s · len 1.05 · push  +6% · punch 0% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S19 · measured share 87% · cam 1.4 · luma 0.41
+S19b   ·  49.22s · len 1.15 · push  +6% · punch 15% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S19 · measured share 100% · cam 1.0 · luma 0.47
+S19c   ·  50.37s · len 1.30 · push  +6% · punch 20% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S19 · measured share 104% · cam 1.4 · luma 0.41
+S19d   ·  51.67s · len 0.92 · push  +6% · punch 0% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S19 · measured share 87% · cam 1.0 · luma 0.47
+S19e   ·  52.59s · len 1.17 · push  +6% · punch 15% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S19 · measured share 100% · cam 1.4 · luma 0.41
+S19f   ·  53.76s · len 1.03 · push  +6% · punch 20% · cam knee · roll 0° · size ms · fg y (leaves) · setup R1a · beat S19 · measured share 104% · cam 1.0 · luma 0.47
+S20    ·  54.79s · len 1.04 · push  +6% · punch 0% · cam chest · roll 0° · size mcu · fg y (rope) · setup GOLD_G · beat S20 · measured share 63% · cam 4.0 · luma 0.51
+S21a   ·  55.83s · len 1.77 · push  +6% · punch 0% · cam eye · roll 0° · size cu · fg n · setup GOLD_G · beat S21 · measured share 84% · cam 6.0 · luma 0.42
+S21b   ·  57.60s · len 0.91 · push  +6% · punch 15% · cam eye · roll 0° · size cu · fg n · setup GOLD_G · beat S21 · measured share 97% · cam 6.0 · luma 0.53
+S22a   ·  58.51s · len 1.53 · push  +4% · punch 0% · cam tile · roll 0° · size wide · fg y (rope) · setup TILT_0 · beat S22 · measured share 6% · cam 78.8 · luma 0.66
+S22b   ·  60.04s · len 1.14 · push  +4% · punch 15% · cam tile · roll 0° · size wide · fg y (rope) · setup TILT_0 · beat S22 · measured share 7% · cam 78.8 · luma 0.66
+S23a   ·  61.18s · len 1.02 · push  +6% · punch 0% · cam knee · roll 0° · size mcu · fg y (rope) · setup GOLD_G · beat S23 · measured share 63% · cam 1.7 · luma 0.54
+S23b   ·  62.20s · len 1.17 · push  +6% · punch 15% · cam knee · roll 0° · size mcu · fg y (rope) · setup GOLD_G · beat S23 · measured share 73% · cam 1.7 · luma 0.42
+S23c   ·  63.37s · len 0.69 · push  +6% · punch 20% · cam knee · roll 0° · size mcu · fg y (rope) · setup GOLD_G · beat S23 · measured share 76% · cam 1.7 · luma 0.52
+S24a   ·  64.06s · len 1.28 · push  +6% · punch 0% · cam knee · roll 0° · size ms · fg y (leaves) · setup FREF · beat S24 · measured share 87% · cam 1.5 · luma 0.42
+S24b   ·  65.34s · len 1.40 · push  +6% · punch 15% · cam knee · roll 0° · size ms · fg y (leaves) · setup FREF · beat S24 · measured share 100% · cam 1.5 · luma 0.44
+S24c   ·  66.74s · len 0.68 · push  +6% · punch 20% · cam knee · roll 0° · size ms · fg y (leaves) · setup FREF · beat S24 · measured share 104% · cam 1.5 · luma 0.45
+S25a   ·  67.42s · len 1.30 · push  +6% · punch 0% · cam knee · roll 0° · size mcu · fg y (leaves) · setup R1a · beat S25 · measured share 63% · cam 1.7 · luma 0.49
+S25b   ·  68.72s · len 1.03 · push  +6% · punch 15% · cam knee · roll 0° · size mcu · fg y (leaves) · setup R1a · beat S25 · measured share 73% · cam 1.8 · luma 0.50
+S26a   ·  69.75s · len 0.36 · push  +8% · punch 0% · cam tile · roll 12° · size wide · fg y (rope) · setup LADDER_MIST · beat S26 · measured share 4% · cam 57.1 · luma 0.45
+S26b   ·  70.11s · len 0.57 · push  +8% · punch 15% · cam tile · roll -8° · size wide · fg y (rope) · setup LADDER_MIST · beat S26 · measured share 5% · cam 57.3 · luma 0.44
+S26c   ·  70.68s · len 0.69 · push  +8% · punch 20% · cam tile · roll 14° · size wide · fg y (rope) · setup LADDER_MIST · beat S26 · measured share 5% · cam 57.3 · luma 0.44
+S26d   ·  71.37s · len 0.91 · push  +8% · punch 0% · cam tile · roll -12° · size wide · fg y (rope) · setup LADDER_MIST · beat S26 · measured share 4% · cam 57.3 · luma 0.45
+S27a   ·  72.28s · len 0.59 · push  +8% · punch 0% · cam knee · roll 11° · size mcu · fg y (leaves) · setup R2a · beat S27 · measured share 63% · cam 1.6 · luma 0.43
+S27b   ·  72.87s · len 0.71 · push  +8% · punch 15% · cam knee · roll -9° · size mcu · fg y (leaves) · setup R2a · beat S27 · measured share 73% · cam 1.6 · luma 0.44
+S27c   ·  73.58s · len 0.92 · push  +8% · punch 20% · cam knee · roll 13° · size mcu · fg y (leaves) · setup R2a · beat S27 · measured share 76% · cam 1.6 · luma 0.46
+S27d   ·  74.50s · len 0.68 · push  +8% · punch 0% · cam knee · roll -10° · size mcu · fg y (leaves) · setup R2a · beat S27 · measured share 63% · cam 1.6 · luma 0.42
+S28a   ·  75.18s · len 0.36 · push  +8% · punch 0% · cam chest · roll 12° · size ms · fg y (rope) · setup TILT_8 · beat S28 · measured share 87% · cam 3.4 · luma 0.53
+S28b   ·  75.54s · len 0.71 · push  +8% · punch 15% · cam chest · roll -8° · size ms · fg y (rope) · setup TILT_8 · beat S28 · measured share 100% · cam 3.4 · luma 0.52
+S28c   ·  76.25s · len 0.71 · push  +8% · punch 20% · cam chest · roll 14° · size ms · fg y (rope) · setup TILT_8 · beat S28 · measured share 104% · cam 3.4 · luma 0.51
+S28d   ·  76.97s · len 0.47 · push  +8% · punch 0% · cam chest · roll -12° · size ms · fg y (rope) · setup TILT_8 · beat S28 · measured share 87% · cam 3.4 · luma 0.53
+S28e   ·  77.43s · len 0.91 · push  +8% · punch 15% · cam chest · roll 11° · size ms · fg y (rope) · setup TILT_8 · beat S28 · measured share 100% · cam 3.4 · luma 0.51
+S29a   ·  78.34s · len 0.36 · push  +8% · punch 0% · cam knee · roll -9° · size ms · fg y (rail) · setup RAIN_G · beat S29 · measured share 87% · cam 1.5 · luma 0.41
+S29b   ·  78.70s · len 0.46 · push  +8% · punch 15% · cam knee · roll 13° · size ms · fg y (rail) · setup RAIN_G · beat S29 · measured share 100% · cam 1.5 · luma 0.41
+S29c   ·  79.16s · len 1.03 · push  +8% · punch 20% · cam knee · roll -10° · size ms · fg y (rail) · setup RAIN_G · beat S29 · measured share 104% · cam 1.5 · luma 0.41
+S30a   ·  80.19s · len 0.59 · push  +8% · punch 0% · cam eye · roll 12° · size mcu · fg y (leaves) · setup R2b · beat S30 · measured share 63% · cam 5.6 · luma 0.41
+S30b   ·  80.78s · len 0.46 · push  +8% · punch 15% · cam eye · roll -8° · size mcu · fg y (leaves) · setup R2b · beat S30 · measured share 73% · cam 5.6 · luma 0.42
+S30c   ·  81.24s · len 1.02 · push  +8% · punch 20% · cam eye · roll 14° · size mcu · fg y (leaves) · setup R2b · beat S30 · measured share 76% · cam 5.6 · luma 0.41
+S30d   ·  82.26s · len 0.68 · push  +8% · punch 0% · cam eye · roll -12° · size mcu · fg y (leaves) · setup R2b · beat S30 · measured share 63% · cam 5.6 · luma 0.41
+S31a   ·  82.94s · len 1.55 · tilt  6° · punch 0% · cam tile · roll 0° · size wide · fg y (rope) · setup LADDER_RAIN · beat S31 · measured share 4% · cam 57.0 · luma 0.51
+S31b   ·  84.50s · len 1.37 · push  +4% · punch 15% · cam tile · roll 0° · size wide · fg y (rope) · setup LADDER_RAIN · beat S31 · measured share 4% · cam 56.7 · luma 0.50
+S32    ·  85.87s · len 0.91 · push  +6% · punch 0% · cam tile · roll 0° · size wide · fg n · setup R3c · beat S32 · measured share - · cam - · luma 0.52
+S33    ·  86.78s · len 2.29 · pull  -5% · punch 0% · cam chest · roll 0° · size mcu · fg y (rope) · setup WHITE_G · beat S33 · measured share 63% · cam 3.6 · luma 0.49
+S34a   ·  89.07s · len 1.08 · pull  -5% · punch 0% · cam tile · roll 0° · size wide · fg n · setup G37 · beat S34 · measured share 3% · cam 99.0 · luma 0.50
+S34b   ·  90.15s · len 1.85 · pull  -5% · punch 15% · cam tile · roll 0° · size wide · fg n · setup G37 · beat S34 · measured share 3% · cam 99.0 · luma 0.48
+S35    ·  92.00s · len 1.50 · pull  -5% · punch 0% · cam tile · roll 0° · size close · fg n · setup G1 · beat S35 · measured share - · cam - · luma 0.42
+S36    ·  93.50s · len 1.50 · push  +4% · punch 0% · cam tile · roll 0° · size insert · fg n · setup G39 · beat S36 · measured share - · cam - · luma 0.51
+S37a   ·  95.00s · len 1.06 · push  +6% · punch 0% · cam eye · roll 0° · size ms · fg n · setup TILT_B · beat S37 · measured share 87% · cam 5.0 · luma 0.58
+S37b   ·  96.06s · len 1.03 · push  +6% · punch 15% · cam eye · roll 0° · size ms · fg n · setup TILT_B · beat S37 · measured share 100% · cam 5.0 · luma 0.57
+S38a   ·  97.09s · len 0.82 · push  +8% · punch 0% · cam chest · roll 11° · size mcu · fg y (rope) · setup GOLD_G · beat S38 · measured share 63% · cam 3.9 · luma 0.60
+S38b   ·  97.91s · len 0.69 · push  +8% · punch 15% · cam chest · roll -9° · size mcu · fg y (rope) · setup GOLD_G · beat S38 · measured share 73% · cam 3.9 · luma 0.57
+S38c   ·  98.60s · len 0.71 · push  +8% · punch 20% · cam chest · roll 13° · size mcu · fg y (rope) · setup GOLD_G · beat S38 · measured share 76% · cam 3.8 · luma 0.54
+S38d   ·  99.31s · len 0.94 · push  +8% · punch 0% · cam chest · roll -10° · size mcu · fg y (rope) · setup GOLD_G · beat S38 · measured share 63% · cam 3.9 · luma 0.61
+S38e   · 100.25s · len 0.68 · push  +8% · punch 15% · cam chest · roll 12° · size mcu · fg y (rope) · setup GOLD_G · beat S38 · measured share 73% · cam 3.9 · luma 0.57
+S39a   · 100.93s · len 0.81 · push  +8% · punch 0% · cam tile · roll -8° · size medium · fg y (rope) · setup LADDER_GOLD · beat S39 · measured share 3% · cam 71.1 · luma 0.63
+S39b   · 101.74s · len 0.46 · push  +8% · punch 15% · cam tile · roll 14° · size medium · fg y (rope) · setup LADDER_GOLD · beat S39 · measured share 4% · cam 71.1 · luma 0.64
+S39c   · 102.20s · len 0.69 · push  +8% · punch 20% · cam tile · roll -12° · size medium · fg y (rope) · setup LADDER_GOLD · beat S39 · measured share 4% · cam 71.2 · luma 0.64
+S39d   · 102.90s · len 0.71 · push  +8% · punch 0% · cam tile · roll 11° · size medium · fg y (rope) · setup LADDER_GOLD · beat S39 · measured share 3% · cam 71.2 · luma 0.63
+S39e   · 103.61s · len 0.91 · push  +8% · punch 15% · cam tile · roll -9° · size medium · fg y (rope) · setup LADDER_GOLD · beat S39 · measured share 4% · cam 71.1 · luma 0.63
+S40    · 104.52s · len 2.44 · push  +4% · punch 0% · cam tile · roll 0° · size wide · fg y (leaves) · setup R1a · beat S40 · measured share 36% · cam 2.5 · luma 0.41
+S41a   · 106.96s · len 1.76 · push  +4% · punch 0% · cam chest · roll 0° · size ms · fg y (rope) · setup GOLD_G · beat S41 · measured share 87% · cam 4.1 · luma 0.42
+S41b   · 108.72s · len 1.97 · push  +4% · punch 15% · cam chest · roll 0° · size ms · fg y (rope) · setup GOLD_G · beat S41 · measured share 100% · cam 4.0 · luma 0.48
+S41c   · 110.69s · len 1.26 · push  +4% · punch 20% · cam chest · roll 0° · size ms · fg y (rope) · setup GOLD_G · beat S41 · measured share 104% · cam 4.0 · luma 0.48
+S42    · 111.95s · len 1.04 · push  +4% · punch 0% · cam tile · roll 0° · size wide · fg n · setup G4 · beat S42 · measured share - · cam - · luma 0.42
+S43a   · 112.99s · len 1.99 · push  +4% · punch 0% · cam tile · roll 0° · size close · fg n · setup G6 · beat S43 · measured share - · cam - · luma 0.41
+S43b   · 114.98s · len 1.03 · push  +4% · punch 15% · cam tile · roll 0° · size close · fg n · setup G6 · beat S43 · measured share - · cam - · luma 0.41
+S44    · 116.02s · len 1.96 · push  +4% · punch 0% · cam knee · roll 0° · size ms · fg y (leaves) · setup FREF · beat S44 · measured share 87% · cam 1.5 · luma 0.41
+S45a   · 117.98s · len 1.28 · pull  -5% · punch 0% · cam tile · roll 0° · size wide · fg y (leaves) · setup R1a · beat S45 · measured share 36% · cam 2.2 · luma 0.41
+S45b   · 119.26s · len 1.68 · pull  -5% · punch 15% · cam tile · roll 0° · size wide · fg y (leaves) · setup R1a · beat S45 · measured share 41% · cam 2.2 · luma 0.42
 # cuts 109 · setups 45 · average 1.11 s · min 0.36 · max 2.44 · fg 84 · dutch 34 · tilt/pan 2 · push-out 7

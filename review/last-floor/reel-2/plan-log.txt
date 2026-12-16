@@ -7,8 +7,8 @@
 ├─────────┼────────┼────────┼──────┼───────────┼───────────────┼────────┼──────┼──────┤
 │ 0       │ 'S01a' │ 0      │ 1.37 │ 'lfBase'  │ 'R1a'         │ 'push' │ 0    │ 0    │
 │ 1       │ 'S01b' │ 1.37   │ 1.63 │ 'lfBase'  │ 'R1a'         │ 'push' │ 0    │ 0    │
-│ 2       │ 'S02a' │ 3      │ 1.27 │ 'lfBase'  │ 'R2b'         │ 'push' │ 0    │ 3    │
-│ 3       │ 'S02b' │ 4.27   │ 1.27 │ 'lfBase'  │ 'R2b'         │ 'push' │ 0    │ 3    │
+│ 2       │ 'S02a' │ 3      │ 1.27 │ 'lfBase'  │ 'R2b'         │ 'push' │ 0    │ 0    │
+│ 3       │ 'S02b' │ 4.27   │ 1.27 │ 'lfBase'  │ 'R2b'         │ 'push' │ 0    │ 0    │
 │ 4       │ 'S03'  │ 5.53   │ 1.97 │ 'lfHigh'  │ 'R3b'         │ 'push' │ 0    │ 1    │
 │ 5       │ 'S04a' │ 7.5    │ 1.37 │ 'lfBase'  │ 'R1a'         │ 'push' │ 0    │ 6    │
 │ 6       │ 'S04b' │ 8.87   │ 1.67 │ 'lfBase'  │ 'R1a'         │ 'push' │ 0    │ 6    │
@@ -17,8 +17,8 @@
 │ 9       │ 'S04e' │ 12.6   │ 0.93 │ 'lfBase'  │ 'R1a'         │ 'push' │ 0    │ 6    │
 │ 10      │ 'S05a' │ 13.53  │ 0.8  │ 'lfTiers' │ 'MIST_W1'     │ 'push' │ 0    │ 3    │
 │ 11      │ 'S05b' │ 14.33  │ 1.37 │ 'lfTiers' │ 'MIST_W1'     │ 'push' │ 0    │ 3    │
-│ 12      │ 'S06a' │ 15.7   │ 0.83 │ 'lfTiers' │ 'RAIN_G'      │ 'push' │ 0    │ 6    │
-│ 13      │ 'S06b' │ 16.53  │ 0.9  │ 'lfTiers' │ 'RAIN_G'      │ 'push' │ 0    │ 6    │
+│ 12      │ 'S06a' │ 15.7   │ 0.83 │ 'lfTiers' │ 'RAIN_G'      │ 'push' │ 0    │ 3    │
+│ 13      │ 'S06b' │ 16.53  │ 0.9  │ 'lfTiers' │ 'RAIN_G'      │ 'push' │ 0    │ 3    │
 │ 14      │ 'S07a' │ 17.43  │ 1.53 │ 'lfTiers' │ 'WHITE_W1'    │ 'push' │ 0    │ 3    │
 │ 15      │ 'S07b' │ 18.97  │ 1.4  │ 'lfTiers' │ 'GOLD_W1'     │ 'push' │ 0    │ 3    │
 │ 16      │ 'S08'  │ 20.37  │ 1.5  │ 'lfHigh'  │ 'R3a'         │ 'push' │ 0    │ 0    │
@@ -29,8 +29,8 @@
 │ 21      │ 'S11b' │ 27.3   │ 1.17 │ 'lfBase'  │ 'R1a'         │ 'push' │ 0    │ 6    │
 │ 22      │ 'S11c' │ 28.47  │ 1.03 │ 'lfBase'  │ 'R1a'         │ 'push' │ 0    │ 6    │
 │ 23      │ 'S12'  │ 29.5   │ 1.83 │ 'lfBase'  │ 'FREF'        │ 'pull' │ 0    │ 3    │
-│ 24      │ 'S13a' │ 31.33  │ 1.07 │ 'lfBase'  │ 'R2c'         │ 'push' │ 0    │ 3    │
-│ 25      │ 'S13b' │ 32.4   │ 0.9  │ 'lfBase'  │ 'R2c'         │ 'push' │ 0    │ 3    │
+│ 24      │ 'S13a' │ 31.33  │ 1.07 │ 'lfBase'  │ 'R2c'         │ 'push' │ 0    │ 0    │
+│ 25      │ 'S13b' │ 32.4   │ 0.9  │ 'lfBase'  │ 'R2c'         │ 'push' │ 0    │ 0    │
 │ 26      │ 'S14a' │ 33.3   │ 1.07 │ 'lfBase'  │ 'R1a'         │ 'push' │ 0    │ 6    │
 │ 27      │ 'S14b' │ 34.37  │ 0.9  │ 'lfBase'  │ 'R1a'         │ 'push' │ 0    │ 6    │
 │ 28      │ 'S15a' │ 35.27  │ 1.3  │ 'lfBase'  │ 'FREF'        │ 'push' │ 0    │ 0    │
@@ -41,23 +41,23 @@
 │ 33      │ 'S17a' │ 40.8   │ 1.03 │ 'lfTiers' │ 'GOLD_G'      │ 'push' │ 0    │ 3    │
 │ 34      │ 'S17b' │ 41.83  │ 1.53 │ 'lfTiers' │ 'GOLD_G'      │ 'push' │ 0    │ 3    │
 │ 35      │ 'S17c' │ 43.37  │ 0.67 │ 'lfTiers' │ 'GOLD_G'      │ 'push' │ 0    │ 3    │
-│ 36      │ 'S18a' │ 44.03  │ 1.13 │ 'lfSky'   │ 'G20'         │ 'push' │ 0    │ 6    │
-│ 37      │ 'S18b' │ 45.17  │ 1.4  │ 'lfSky'   │ 'G20'         │ 'push' │ 0    │ 5    │
-│ 38      │ 'S18c' │ 46.57  │ 0.7  │ 'lfSky'   │ 'G20'         │ 'push' │ 0    │ 4    │
-│ 39      │ 'S18d' │ 47.27  │ 0.9  │ 'lfSky'   │ 'G20'         │ 'push' │ 0    │ 6    │
-│ 40      │ 'S19a' │ 48.17  │ 1.07 │ 'lfBase'  │ 'R1a'         │ 'push' │ 0    │ 9    │
-│ 41      │ 'S19b' │ 49.23  │ 1.13 │ 'lfBase'  │ 'R1a'         │ 'push' │ 0    │ 3    │
-│ 42      │ 'S19c' │ 50.37  │ 1.3  │ 'lfBase'  │ 'R1a'         │ 'push' │ 0    │ 9    │
-│ 43      │ 'S19d' │ 51.67  │ 0.93 │ 'lfBase'  │ 'R1a'         │ 'push' │ 0    │ 3    │
-│ 44      │ 'S19e' │ 52.6   │ 1.17 │ 'lfBase'  │ 'R1a'         │ 'push' │ 0    │ 9    │
-│ 45      │ 'S19f' │ 53.77  │ 1.03 │ 'lfBase'  │ 'R1a'         │ 'push' │ 0    │ 3    │
+│ 36      │ 'S18a' │ 44.03  │ 1.13 │ 'lfSky'   │ 'G20'         │ 'push' │ 0    │ 3    │
+│ 37      │ 'S18b' │ 45.17  │ 1.4  │ 'lfSky'   │ 'G20'         │ 'push' │ 0    │ 2    │
+│ 38      │ 'S18c' │ 46.57  │ 0.7  │ 'lfSky'   │ 'G20'         │ 'push' │ 0    │ 1    │
+│ 39      │ 'S18d' │ 47.27  │ 0.9  │ 'lfSky'   │ 'G20'         │ 'push' │ 0    │ 3    │
+│ 40      │ 'S19a' │ 48.17  │ 1.07 │ 'lfBase'  │ 'R1a'         │ 'push' │ 0    │ 6    │
+│ 41      │ 'S19b' │ 49.23  │ 1.13 │ 'lfBase'  │ 'R1a'         │ 'push' │ 0    │ 5    │
+│ 42      │ 'S19c' │ 50.37  │ 1.3  │ 'lfBase'  │ 'R1a'         │ 'push' │ 0    │ 6    │
+│ 43      │ 'S19d' │ 51.67  │ 0.93 │ 'lfBase'  │ 'R1a'         │ 'push' │ 0    │ 5    │
+│ 44      │ 'S19e' │ 52.6   │ 1.17 │ 'lfBase'  │ 'R1a'         │ 'push' │ 0    │ 6    │
+│ 45      │ 'S19f' │ 53.77  │ 1.03 │ 'lfBase'  │ 'R1a'         │ 'push' │ 0    │ 5    │
 │ 46      │ 'S20'  │ 54.8   │ 1.03 │ 'lfTiers' │ 'GOLD_G'      │ 'push' │ 0    │ 3    │
-│ 47      │ 'S21a' │ 55.83  │ 1.77 │ 'lfBase'  │ 'R2c'         │ 'push' │ 1    │ 5    │
-│ 48      │ 'S21b' │ 57.6   │ 0.9  │ 'lfBase'  │ 'R2c'         │ 'push' │ 1    │ 5    │
+│ 47      │ 'S21a' │ 55.83  │ 1.77 │ 'lfTiers' │ 'GOLD_G'      │ 'push' │ 0    │ 3    │
+│ 48      │ 'S21b' │ 57.6   │ 0.9  │ 'lfTiers' │ 'GOLD_G'      │ 'push' │ 0    │ 3    │
 │ 49      │ 'S22a' │ 58.5   │ 1.53 │ 'lfTiers' │ 'TILT_0'      │ 'push' │ 0    │ 3    │
 │ 50      │ 'S22b' │ 60.03  │ 1.13 │ 'lfTiers' │ 'TILT_0'      │ 'push' │ 0    │ 3    │
 │ 51      │ 'S23a' │ 61.17  │ 1.03 │ 'lfTiers' │ 'GOLD_G'      │ 'push' │ 0    │ 6    │
-│ 52      │ 'S23b' │ 62.2   │ 1.17 │ 'lfTiers' │ 'GOLD_G'      │ 'push' │ 3    │ 3    │
+│ 52      │ 'S23b' │ 62.2   │ 1.17 │ 'lfTiers' │ 'GOLD_G'      │ 'push' │ 0    │ 6    │
 │ 53      │ 'S23c' │ 63.37  │ 0.7  │ 'lfTiers' │ 'GOLD_G'      │ 'push' │ 0    │ 6    │
 │ 54      │ 'S24a' │ 64.07  │ 1.27 │ 'lfBase'  │ 'FREF'        │ 'push' │ 0    │ 3    │
 │ 55      │ 'S24b' │ 65.33  │ 1.4  │ 'lfBase'  │ 'FREF'        │ 'push' │ 0    │ 3    │
@@ -68,36 +68,36 @@
 │ 60      │ 'S26b' │ 70.1   │ 0.57 │ 'lfTiers' │ 'LADDER_MIST' │ 'push' │ 0    │ 3    │
 │ 61      │ 'S26c' │ 70.67  │ 0.7  │ 'lfTiers' │ 'LADDER_MIST' │ 'push' │ 0    │ 3    │
 │ 62      │ 'S26d' │ 71.37  │ 0.9  │ 'lfTiers' │ 'LADDER_MIST' │ 'push' │ 0    │ 3    │
-│ 63      │ 'S27a' │ 72.27  │ 0.6  │ 'lfBase'  │ 'R2a'         │ 'push' │ 0    │ 3    │
+│ 63      │ 'S27a' │ 72.27  │ 0.6  │ 'lfBase'  │ 'R2a'         │ 'push' │ 0    │ 0    │
 │ 64      │ 'S27b' │ 72.87  │ 0.7  │ 'lfBase'  │ 'R2a'         │ 'push' │ 0    │ 0    │
 │ 65      │ 'S27c' │ 73.57  │ 0.93 │ 'lfBase'  │ 'R2a'         │ 'push' │ 0    │ 0    │
-│ 66      │ 'S27d' │ 74.5   │ 0.67 │ 'lfBase'  │ 'R2a'         │ 'push' │ 0    │ 2    │
+│ 66      │ 'S27d' │ 74.5   │ 0.67 │ 'lfBase'  │ 'R2a'         │ 'push' │ 0    │ 0    │
 │ 67      │ 'S28a' │ 75.17  │ 0.37 │ 'lfTiers' │ 'TILT_8'      │ 'push' │ 0    │ 3    │
 │ 68      │ 'S28b' │ 75.53  │ 0.73 │ 'lfTiers' │ 'TILT_8'      │ 'push' │ 0    │ 3    │
 │ 69      │ 'S28c' │ 76.27  │ 0.7  │ 'lfTiers' │ 'TILT_8'      │ 'push' │ 0    │ 3    │
 │ 70      │ 'S28d' │ 76.97  │ 0.47 │ 'lfTiers' │ 'TILT_8'      │ 'push' │ 0    │ 3    │
 │ 71      │ 'S28e' │ 77.43  │ 0.9  │ 'lfTiers' │ 'TILT_8'      │ 'push' │ 0    │ 3    │
-│ 72      │ 'S29a' │ 78.33  │ 0.37 │ 'lfTiers' │ 'RAIN_G'      │ 'push' │ 0    │ 9    │
-│ 73      │ 'S29b' │ 78.7   │ 0.47 │ 'lfTiers' │ 'RAIN_G'      │ 'push' │ 0    │ 9    │
-│ 74      │ 'S29c' │ 79.17  │ 1.03 │ 'lfTiers' │ 'RAIN_G'      │ 'push' │ 0    │ 8    │
-│ 75      │ 'S30a' │ 80.2   │ 0.57 │ 'lfBase'  │ 'R2b'         │ 'push' │ 0    │ 1    │
-│ 76      │ 'S30b' │ 80.77  │ 0.47 │ 'lfBase'  │ 'R2b'         │ 'push' │ 0    │ 0    │
-│ 77      │ 'S30c' │ 81.23  │ 1.03 │ 'lfBase'  │ 'R2b'         │ 'push' │ 0    │ 0    │
-│ 78      │ 'S30d' │ 82.27  │ 0.67 │ 'lfBase'  │ 'R2b'         │ 'push' │ 0    │ 1    │
+│ 72      │ 'S29a' │ 78.33  │ 0.37 │ 'lfTiers' │ 'RAIN_G'      │ 'push' │ 0    │ 6    │
+│ 73      │ 'S29b' │ 78.7   │ 0.47 │ 'lfTiers' │ 'RAIN_G'      │ 'push' │ 0    │ 6    │
+│ 74      │ 'S29c' │ 79.17  │ 1.03 │ 'lfTiers' │ 'RAIN_G'      │ 'push' │ 0    │ 6    │
+│ 75      │ 'S30a' │ 80.2   │ 0.57 │ 'lfBase'  │ 'R2b'         │ 'push' │ 0    │ 3    │
+│ 76      │ 'S30b' │ 80.77  │ 0.47 │ 'lfBase'  │ 'R2b'         │ 'push' │ 0    │ 3    │
+│ 77      │ 'S30c' │ 81.23  │ 1.03 │ 'lfBase'  │ 'R2b'         │ 'push' │ 0    │ 3    │
+│ 78      │ 'S30d' │ 82.27  │ 0.67 │ 'lfBase'  │ 'R2b'         │ 'push' │ 0    │ 3    │
 │ 79      │ 'S31a' │ 82.93  │ 1.57 │ 'lfTiers' │ 'LADDER_RAIN' │ 'push' │ 0    │ 3    │
 │ 80      │ 'S31b' │ 84.5   │ 1.37 │ 'lfTiers' │ 'LADDER_RAIN' │ 'push' │ 0    │ 3    │
 │ 81      │ 'S32'  │ 85.87  │ 0.9  │ 'lfHigh'  │ 'R3c'         │ 'push' │ 0    │ 0    │
 │ 82      │ 'S33'  │ 86.77  │ 2.3  │ 'lfTiers' │ 'WHITE_G'     │ 'pull' │ 0    │ 6    │
-│ 83      │ 'S34a' │ 89.07  │ 1.1  │ 'lfSky'   │ 'G37'         │ 'pull' │ 0    │ 0    │
-│ 84      │ 'S34b' │ 90.17  │ 1.83 │ 'lfSky'   │ 'G37'         │ 'pull' │ 0    │ 0    │
+│ 83      │ 'S34a' │ 89.07  │ 1.1  │ 'lfSky'   │ 'G37'         │ 'pull' │ 0    │ 3    │
+│ 84      │ 'S34b' │ 90.17  │ 1.83 │ 'lfSky'   │ 'G37'         │ 'pull' │ 0    │ 3    │
 │ 85      │ 'S35'  │ 92     │ 1.5  │ 'lfSky'   │ 'G1'          │ 'pull' │ 0    │ 0    │
 │ 86      │ 'S36'  │ 93.5   │ 1.5  │ 'lfSky'   │ 'G39'         │ 'push' │ 0    │ 3    │
 │ 87      │ 'S37a' │ 95     │ 1.07 │ 'lfTiers' │ 'TILT_B'      │ 'push' │ 0    │ 3    │
 │ 88      │ 'S37b' │ 96.07  │ 1.03 │ 'lfTiers' │ 'TILT_B'      │ 'push' │ 0    │ 3    │
 │ 89      │ 'S38a' │ 97.1   │ 0.8  │ 'lfTiers' │ 'GOLD_G'      │ 'push' │ 0    │ 3    │
-│ 90      │ 'S38b' │ 97.9   │ 0.7  │ 'lfTiers' │ 'GOLD_G'      │ 'push' │ 0    │ 6    │
-│ 91      │ 'S38c' │ 98.6   │ 0.7  │ 'lfTiers' │ 'GOLD_G'      │ 'push' │ 0    │ 3    │
-│ 92      │ 'S38d' │ 99.3   │ 0.97 │ 'lfTiers' │ 'GOLD_G'      │ 'push' │ 0    │ 6    │
+│ 90      │ 'S38b' │ 97.9   │ 0.7  │ 'lfTiers' │ 'GOLD_G'      │ 'push' │ 0    │ 3    │
+│ 91      │ 'S38c' │ 98.6   │ 0.7  │ 'lfTiers' │ 'GOLD_G'      │ 'push' │ 0    │ 4    │
+│ 92      │ 'S38d' │ 99.3   │ 0.97 │ 'lfTiers' │ 'GOLD_G'      │ 'push' │ 0    │ 3    │
 │ 93      │ 'S38e' │ 100.27 │ 0.67 │ 'lfTiers' │ 'GOLD_G'      │ 'push' │ 0    │ 3    │
 │ 94      │ 'S39a' │ 100.93 │ 0.8  │ 'lfTiers' │ 'LADDER_GOLD' │ 'push' │ 0    │ 3    │
 │ 95      │ 'S39b' │ 101.73 │ 0.47 │ 'lfTiers' │ 'LADDER_GOLD' │ 'push' │ 0    │ 3    │
@@ -109,18 +109,12 @@
 │ 101     │ 'S41b' │ 108.73 │ 1.97 │ 'lfTiers' │ 'GOLD_G'      │ 'push' │ 0    │ 3    │
 │ 102     │ 'S41c' │ 110.7  │ 1.23 │ 'lfTiers' │ 'GOLD_G'      │ 'push' │ 0    │ 3    │
 │ 103     │ 'S42'  │ 111.93 │ 1.07 │ 'lfSky'   │ 'G4'          │ 'push' │ 0    │ 0    │
-│ 104     │ 'S43a' │ 113    │ 1.97 │ 'lfSky'   │ 'G6'          │ 'push' │ 0    │ 1    │
-│ 105     │ 'S43b' │ 114.97 │ 1.03 │ 'lfSky'   │ 'G6'          │ 'push' │ 0    │ 3    │
-│ 106     │ 'S44'  │ 116    │ 1.97 │ 'lfBase'  │ 'FREF'        │ 'push' │ 0    │ 9    │
+│ 104     │ 'S43a' │ 113    │ 1.97 │ 'lfSky'   │ 'G6'          │ 'push' │ 0    │ 0    │
+│ 105     │ 'S43b' │ 114.97 │ 1.03 │ 'lfSky'   │ 'G6'          │ 'push' │ 0    │ 0    │
+│ 106     │ 'S44'  │ 116    │ 1.97 │ 'lfBase'  │ 'FREF'        │ 'push' │ 0    │ 6    │
 │ 107     │ 'S45a' │ 117.97 │ 1.3  │ 'lfBase'  │ 'R1a'         │ 'pull' │ 0    │ 0    │
 │ 108     │ 'S45b' │ 119.27 │ 1.67 │ 'lfBase'  │ 'R1a'         │ 'pull' │ 0    │ 0    │
 └─────────┴────────┴────────┴──────┴───────────┴───────────────┴────────┴──────┴──────┘
-SOFT  S02a: luma 0.324 < .38 (CAMERA.md: never murky) at 90 (R2b)
-SOFT  S02a: luma 0.327 < .38 (CAMERA.md: never murky) at 109 (R2b)
-SOFT  S02a: luma 0.332 < .38 (CAMERA.md: never murky) at 127 (R2b)
-SOFT  S02b: luma 0.35 < .38 (CAMERA.md: never murky) at 128 (R2b)
-SOFT  S02b: luma 0.356 < .38 (CAMERA.md: never murky) at 147 (R2b)
-SOFT  S02b: luma 0.361 < .38 (CAMERA.md: never murky) at 165 (R2b)
 SOFT  S04a: camera clearance 1.44 < 2 studs at 225 (R1a)
 SOFT  S04a: visibility at 225 (R1a): coverage 0.027 (min 0.08), unoccluded 0.38
 SOFT  S04a: camera clearance 1.52 < 2 studs at 245 (R1a)
@@ -130,27 +124,27 @@ SOFT  S04a: visibility at 265 (R1a): coverage 0.027 (min 0.08), unoccluded 0.379
 SOFT  S04b: camera clearance 1.47 < 2 studs at 266 (R1a)
 SOFT  S04b: visibility at 266 (R1a): coverage 0.018 (min 0.08), unoccluded 0.476
 SOFT  S04b: camera clearance 1.56 < 2 studs at 291 (R1a)
-SOFT  S04b: visibility at 291 (R1a): coverage 0.018 (min 0.08), unoccluded 0.476
+SOFT  S04b: visibility at 291 (R1a): coverage 0.018 (min 0.08), unoccluded 0.477
 SOFT  S04b: camera clearance 1.63 < 2 studs at 315 (R1a)
-SOFT  S04b: visibility at 315 (R1a): coverage 0.018 (min 0.08), unoccluded 0.47
+SOFT  S04b: visibility at 315 (R1a): coverage 0.018 (min 0.08), unoccluded 0.477
 SOFT  S04c: camera clearance 1.45 < 2 studs at 316 (R1a)
 SOFT  S04c: visibility at 316 (R1a): coverage 0.013 (min 0.08), unoccluded 0.468
 SOFT  S04c: camera clearance 1.53 < 2 studs at 331 (R1a)
 SOFT  S04c: visibility at 331 (R1a): coverage 0.013 (min 0.08), unoccluded 0.467
 SOFT  S04c: camera clearance 1.61 < 2 studs at 346 (R1a)
-SOFT  S04c: visibility at 346 (R1a): coverage 0.013 (min 0.08), unoccluded 0.464
+SOFT  S04c: visibility at 346 (R1a): coverage 0.013 (min 0.08), unoccluded 0.466
 SOFT  S04d: camera clearance 1.44 < 2 studs at 347 (R1a)
 SOFT  S04d: visibility at 347 (R1a): coverage 0.035 (min 0.08), unoccluded 0.49
 SOFT  S04d: camera clearance 1.52 < 2 studs at 362 (R1a)
-SOFT  S04d: visibility at 362 (R1a): coverage 0.033 (min 0.08), unoccluded 0.465
+SOFT  S04d: visibility at 362 (R1a): coverage 0.036 (min 0.08), unoccluded 0.505
 SOFT  S04d: camera clearance 1.6 < 2 studs at 377 (R1a)
-SOFT  S04d: visibility at 377 (R1a): coverage 0.032 (min 0.08), unoccluded 0.454
+SOFT  S04d: visibility at 377 (R1a): coverage 0.035 (min 0.08), unoccluded 0.503
 SOFT  S04e: camera clearance 1.47 < 2 studs at 378 (R1a)
 SOFT  S04e: visibility at 378 (R1a): coverage 0.018 (min 0.08), unoccluded 0.476
 SOFT  S04e: camera clearance 1.56 < 2 studs at 392 (R1a)
-SOFT  S04e: visibility at 392 (R1a): coverage 0.018 (min 0.08), unoccluded 0.475
+SOFT  S04e: visibility at 392 (R1a): coverage 0.018 (min 0.08), unoccluded 0.476
 SOFT  S04e: camera clearance 1.63 < 2 studs at 405 (R1a)
-SOFT  S04e: visibility at 405 (R1a): coverage 0.018 (min 0.08), unoccluded 0.47
+SOFT  S04e: visibility at 405 (R1a): coverage 0.018 (min 0.08), unoccluded 0.477
 SOFT  S09: camera clearance 1.52 < 2 studs at 656 (FREF)
 SOFT  S09: camera clearance 1.63 < 2 studs at 673 (FREF)
 SOFT  S09: camera clearance 1.74 < 2 studs at 690 (FREF)
@@ -175,12 +169,6 @@ SOFT  S11c: visibility at 884 (R1a): coverage 0 (min 0.08), unoccluded 0
 SOFT  S12: camera clearance 1.52 < 2 studs at 885 (FREF)
 SOFT  S12: camera clearance 1.45 < 2 studs at 912 (FREF)
 SOFT  S12: camera clearance 1.38 < 2 studs at 939 (FREF)
-SOFT  S13a: luma 0.352 < .38 (CAMERA.md: never murky) at 940 (R2c)
-SOFT  S13a: luma 0.356 < .38 (CAMERA.md: never murky) at 956 (R2c)
-SOFT  S13a: luma 0.36 < .38 (CAMERA.md: never murky) at 971 (R2c)
-SOFT  S13b: luma 0.367 < .38 (CAMERA.md: never murky) at 972 (R2c)
-SOFT  S13b: luma 0.371 < .38 (CAMERA.md: never murky) at 985 (R2c)
-SOFT  S13b: luma 0.374 < .38 (CAMERA.md: never murky) at 998 (R2c)
 SOFT  S14a: camera clearance 1.51 < 2 studs at 999 (R1a)
 SOFT  S14a: visibility at 999 (R1a): coverage 0.005 (min 0.08), unoccluded 0.212
 SOFT  S14a: camera clearance 1.62 < 2 studs at 1015 (R1a)
@@ -195,50 +183,37 @@ SOFT  S14b: camera clearance 1.73 < 2 studs at 1057 (R1a)
 SOFT  S14b: visibility at 1057 (R1a): coverage 0.003 (min 0.08), unoccluded 0.274
 SOFT  S19a: camera clearance 1.32 < 2 studs at 1445 (R1a)
 SOFT  S19a: visibility at 1445 (R1a): coverage 0.268 (min 0.08), unoccluded 0.34
-SOFT  S19a: luma 0.372 < .38 (CAMERA.md: never murky) at 1445 (R1a)
 SOFT  S19a: camera clearance 1.4 < 2 studs at 1461 (R1a)
-SOFT  S19a: visibility at 1461 (R1a): coverage 0.258 (min 0.08), unoccluded 0.327
-SOFT  S19a: luma 0.374 < .38 (CAMERA.md: never murky) at 1461 (R1a)
+SOFT  S19a: visibility at 1461 (R1a): coverage 0.275 (min 0.08), unoccluded 0.348
 SOFT  S19a: camera clearance 1.46 < 2 studs at 1476 (R1a)
-SOFT  S19a: visibility at 1476 (R1a): coverage 0.246 (min 0.08), unoccluded 0.312
-SOFT  S19a: luma 0.377 < .38 (CAMERA.md: never murky) at 1476 (R1a)
-SOFT  S19b: visibility at 1477 (R1a): coverage 0.257 (min 0.08), unoccluded 0.312
-SOFT  S19b: visibility at 1494 (R1a): coverage 0.252 (min 0.08), unoccluded 0.307
-SOFT  S19b: visibility at 1510 (R1a): coverage 0.246 (min 0.08), unoccluded 0.299
+SOFT  S19a: visibility at 1476 (R1a): coverage 0.26 (min 0.08), unoccluded 0.329
+SOFT  S19b: visibility at 1477 (R1a): coverage 0 (min 0.08), unoccluded 0
+SOFT  S19b: camera clearance 1.6 < 2 studs at 1494 (R1a)
+SOFT  S19b: visibility at 1494 (R1a): coverage 0 (min 0.08), unoccluded 0
+SOFT  S19b: camera clearance 1.37 < 2 studs at 1510 (R1a)
+SOFT  S19b: visibility at 1510 (R1a): coverage 0 (min 0.08), unoccluded 0
 SOFT  S19c: camera clearance 1.35 < 2 studs at 1511 (R1a)
 SOFT  S19c: visibility at 1511 (R1a): coverage 0.27 (min 0.08), unoccluded 0.325
-SOFT  S19c: luma 0.363 < .38 (CAMERA.md: never murky) at 1511 (R1a)
 SOFT  S19c: camera clearance 1.43 < 2 studs at 1530 (R1a)
 SOFT  S19c: visibility at 1530 (R1a): coverage 0.249 (min 0.08), unoccluded 0.3
-SOFT  S19c: luma 0.366 < .38 (CAMERA.md: never murky) at 1530 (R1a)
 SOFT  S19c: camera clearance 1.5 < 2 studs at 1549 (R1a)
 SOFT  S19c: visibility at 1549 (R1a): coverage 0.238 (min 0.08), unoccluded 0.286
-SOFT  S19c: luma 0.367 < .38 (CAMERA.md: never murky) at 1549 (R1a)
-SOFT  S19d: visibility at 1550 (R1a): coverage 0.257 (min 0.08), unoccluded 0.325
-SOFT  S19d: visibility at 1564 (R1a): coverage 0.252 (min 0.08), unoccluded 0.319
-SOFT  S19d: visibility at 1577 (R1a): coverage 0.249 (min 0.08), unoccluded 0.315
+SOFT  S19d: visibility at 1550 (R1a): coverage 0 (min 0.08), unoccluded 0
+SOFT  S19d: camera clearance 1.6 < 2 studs at 1564 (R1a)
+SOFT  S19d: visibility at 1564 (R1a): coverage 0 (min 0.08), unoccluded 0
+SOFT  S19d: camera clearance 1.37 < 2 studs at 1577 (R1a)
+SOFT  S19d: visibility at 1577 (R1a): coverage 0 (min 0.08), unoccluded 0
 SOFT  S19e: camera clearance 1.35 < 2 studs at 1578 (R1a)
 SOFT  S19e: visibility at 1578 (R1a): coverage 0.288 (min 0.08), unoccluded 0.35
-SOFT  S19e: luma 0.363 < .38 (CAMERA.md: never murky) at 1578 (R1a)
 SOFT  S19e: camera clearance 1.43 < 2 studs at 1595 (R1a)
 SOFT  S19e: visibility at 1595 (R1a): coverage 0.27 (min 0.08), unoccluded 0.328
-SOFT  S19e: luma 0.368 < .38 (CAMERA.md: never murky) at 1595 (R1a)
 SOFT  S19e: camera clearance 1.5 < 2 studs at 1612 (R1a)
 SOFT  S19e: visibility at 1612 (R1a): coverage 0.247 (min 0.08), unoccluded 0.3
-SOFT  S19e: luma 0.368 < .38 (CAMERA.md: never murky) at 1612 (R1a)
-SOFT  S19f: visibility at 1613 (R1a): coverage 0.254 (min 0.08), unoccluded 0.305
-SOFT  S19f: visibility at 1628 (R1a): coverage 0.25 (min 0.08), unoccluded 0.3
-SOFT  S19f: visibility at 1643 (R1a): coverage 0.241 (min 0.08), unoccluded 0.29
-SOFT  S21a: camera clearance 0.93 < 2 studs at 1675 (R2c)
-SOFT  S21a: luma 0.187 < .38 (CAMERA.md: never murky) at 1675 (R2c)
-SOFT  S21a: camera clearance 0.89 < 2 studs at 1701 (R2c)
-SOFT  S21a: luma 0.181 < .38 (CAMERA.md: never murky) at 1701 (R2c)
-SOFT  S21a: luma 0.175 < .38 (CAMERA.md: never murky) at 1727 (R2c)
-SOFT  S21b: camera clearance 0.93 < 2 studs at 1728 (R2c)
-SOFT  S21b: luma 0.158 < .38 (CAMERA.md: never murky) at 1728 (R2c)
-SOFT  S21b: camera clearance 0.89 < 2 studs at 1741 (R2c)
-SOFT  S21b: luma 0.154 < .38 (CAMERA.md: never murky) at 1741 (R2c)
-SOFT  S21b: luma 0.151 < .38 (CAMERA.md: never murky) at 1754 (R2c)
+SOFT  S19f: visibility at 1613 (R1a): coverage 0 (min 0.08), unoccluded 0
+SOFT  S19f: camera clearance 1.61 < 2 studs at 1628 (R1a)
+SOFT  S19f: visibility at 1628 (R1a): coverage 0 (min 0.08), unoccluded 0
+SOFT  S19f: camera clearance 1.37 < 2 studs at 1643 (R1a)
+SOFT  S19f: visibility at 1643 (R1a): coverage 0 (min 0.08), unoccluded 0
 SOFT  S24a: camera clearance 1.52 < 2 studs at 1922 (FREF)
 SOFT  S24a: camera clearance 1.61 < 2 studs at 1941 (FREF)
 SOFT  S24a: camera clearance 1.69 < 2 studs at 1959 (FREF)
@@ -260,22 +235,24 @@ SOFT  S25b: camera clearance 1.79 < 2 studs at 2077 (R1a)
 SOFT  S25b: visibility at 2077 (R1a): coverage 0 (min 0.08), unoccluded 0
 SOFT  S25b: camera clearance 1.91 < 2 studs at 2092 (R1a)
 SOFT  S25b: visibility at 2092 (R1a): coverage 0 (min 0.08), unoccluded 0
-SOFT  S27a: visibility at 2168 (R2a): coverage 0.225 (min 0.25), unoccluded 1
-SOFT  S27a: visibility at 2177 (R2a): coverage 0.238 (min 0.25), unoccluded 1
-SOFT  S27a: visibility at 2185 (R2a): coverage 0.248 (min 0.25), unoccluded 1
-SOFT  S27d: visibility at 2235 (R2a): coverage 0.232 (min 0.25), unoccluded 1
-SOFT  S27d: visibility at 2245 (R2a): coverage 0.244 (min 0.25), unoccluded 1
-SOFT  S30a: luma 0.376 < .38 (CAMERA.md: never murky) at 2406 (R2b)
-SOFT  S30d: luma 0.379 < .38 (CAMERA.md: never murky) at 2468 (R2b)
+SOFT  S30a: visibility at 2406 (R2b): coverage 0.255 (min 0.25), unoccluded 0.892
+SOFT  S30a: visibility at 2414 (R2b): coverage 0.262 (min 0.25), unoccluded 0.888
+SOFT  S30a: visibility at 2422 (R2b): coverage 0.269 (min 0.25), unoccluded 0.883
+SOFT  S30b: visibility at 2423 (R2b): coverage 0.306 (min 0.25), unoccluded 0.882
+SOFT  S30b: visibility at 2430 (R2b): coverage 0.323 (min 0.25), unoccluded 0.88
+SOFT  S30b: visibility at 2436 (R2b): coverage 0.335 (min 0.25), unoccluded 0.877
+SOFT  S30c: visibility at 2437 (R2b): coverage 0.279 (min 0.25), unoccluded 0.863
+SOFT  S30c: visibility at 2452 (R2b): coverage 0.284 (min 0.25), unoccluded 0.857
+SOFT  S30c: visibility at 2467 (R2b): coverage 0.288 (min 0.25), unoccluded 0.853
+SOFT  S30d: visibility at 2468 (R2b): coverage 0.261 (min 0.25), unoccluded 0.895
+SOFT  S30d: visibility at 2478 (R2b): coverage 0.274 (min 0.25), unoccluded 0.892
+SOFT  S30d: visibility at 2487 (R2b): coverage 0.287 (min 0.25), unoccluded 0.89
 SOFT  S44: camera clearance 1.49 < 2 studs at 3480 (FREF)
 SOFT  S44: visibility at 3480 (FREF): coverage 0.028 (min 0.25), unoccluded 0.213
-SOFT  S44: luma 0.36 < .38 (CAMERA.md: never murky) at 3480 (FREF)
 SOFT  S44: camera clearance 1.53 < 2 studs at 3509 (FREF)
-SOFT  S44: visibility at 3509 (FREF): coverage 0.026 (min 0.25), unoccluded 0.196
-SOFT  S44: luma 0.357 < .38 (CAMERA.md: never murky) at 3509 (FREF)
+SOFT  S44: visibility at 3509 (FREF): coverage 0 (min 0.25), unoccluded 0
 SOFT  S44: camera clearance 1.4 < 2 studs at 3538 (FREF)
-SOFT  S44: visibility at 3538 (FREF): coverage 0.022 (min 0.25), unoccluded 0.172
-SOFT  S44: luma 0.354 < .38 (CAMERA.md: never murky) at 3538 (FREF)
+SOFT  S44: visibility at 3538 (FREF): coverage 0 (min 0.25), unoccluded 0
 SOFT  S03: visibility at 166 (R3b): coverage 0.17 (min 0.08), unoccluded 0.897
 SOFT  S05a: visibility at 406 (MIST_W1): coverage 0 (min 0.08), unoccluded 1
 SOFT  S05a: visibility at 418 (MIST_W1): coverage 0 (min 0.08), unoccluded 1
@@ -284,17 +261,11 @@ SOFT  S05b: visibility at 430 (MIST_W1): coverage 0 (min 0.08), unoccluded 0
 SOFT  S05b: visibility at 450 (MIST_W1): coverage 0 (min 0.08), unoccluded 0
 SOFT  S05b: visibility at 470 (MIST_W1): coverage 0 (min 0.08), unoccluded 0
 SOFT  S06a: K-CLOUD clearance 0 < 2 at 471 (RAIN_G)
-SOFT  S06a: luma 0.308 < .38 (CAMERA.md: never murky) at 471 (RAIN_G)
 SOFT  S06a: K-CLOUD clearance 0 < 2 at 483 (RAIN_G)
-SOFT  S06a: luma 0.305 < .38 (CAMERA.md: never murky) at 483 (RAIN_G)
 SOFT  S06a: K-CLOUD clearance 0 < 2 at 495 (RAIN_G)
-SOFT  S06a: luma 0.301 < .38 (CAMERA.md: never murky) at 495 (RAIN_G)
 SOFT  S06b: K-CLOUD clearance 0 < 2 at 496 (RAIN_G)
-SOFT  S06b: luma 0.294 < .38 (CAMERA.md: never murky) at 496 (RAIN_G)
 SOFT  S06b: K-CLOUD clearance 0 < 2 at 509 (RAIN_G)
-SOFT  S06b: luma 0.293 < .38 (CAMERA.md: never murky) at 509 (RAIN_G)
 SOFT  S06b: K-CLOUD clearance 0 < 2 at 522 (RAIN_G)
-SOFT  S06b: luma 0.291 < .38 (CAMERA.md: never murky) at 522 (RAIN_G)
 SOFT  S07a: visibility at 523 (WHITE_W1): coverage 0 (min 0.08), unoccluded 0.021
 SOFT  S07a: visibility at 546 (WHITE_W1): coverage 0 (min 0.08), unoccluded 0.027
 SOFT  S07a: visibility at 568 (WHITE_W1): coverage 0 (min 0.08), unoccluded 0.026
@@ -313,38 +284,47 @@ SOFT  S15d: visibility at 1185 (TILT_8): coverage 0.499 (min 0.04), unoccluded 0
 SOFT  S16: visibility at 1186 (GOLD_W1): coverage 0.002 (min 0.08), unoccluded 0.125
 SOFT  S16: visibility at 1205 (GOLD_W1): coverage 0.002 (min 0.08), unoccluded 0.132
 SOFT  S16: visibility at 1223 (GOLD_W1): coverage 0.002 (min 0.08), unoccluded 0.12
-SOFT  S17a: camera clearance 0.59 < 2 studs at 1224 (GOLD_G)
-SOFT  S17a: camera clearance 0.7 < 2 studs at 1239 (GOLD_G)
-SOFT  S17a: camera clearance 0.81 < 2 studs at 1254 (GOLD_G)
-SOFT  S17b: camera clearance 0.59 < 2 studs at 1255 (GOLD_G)
-SOFT  S17b: camera clearance 0.7 < 2 studs at 1278 (GOLD_G)
-SOFT  S17b: camera clearance 0.81 < 2 studs at 1300 (GOLD_G)
-SOFT  S17c: camera clearance 0.59 < 2 studs at 1301 (GOLD_G)
-SOFT  S17c: camera clearance 0.71 < 2 studs at 1311 (GOLD_G)
-SOFT  S17c: camera clearance 0.81 < 2 studs at 1320 (GOLD_G)
+SOFT  S17a: camera clearance 1.18 < 2 studs at 1224 (GOLD_G)
+SOFT  S17a: camera clearance 1.3 < 2 studs at 1239 (GOLD_G)
+SOFT  S17a: camera clearance 1.41 < 2 studs at 1254 (GOLD_G)
+SOFT  S17b: camera clearance 1.18 < 2 studs at 1255 (GOLD_G)
+SOFT  S17b: camera clearance 1.3 < 2 studs at 1278 (GOLD_G)
+SOFT  S17b: camera clearance 1.41 < 2 studs at 1300 (GOLD_G)
+SOFT  S17c: camera clearance 1.18 < 2 studs at 1301 (GOLD_G)
+SOFT  S17c: camera clearance 1.31 < 2 studs at 1311 (GOLD_G)
+SOFT  S17c: camera clearance 1.41 < 2 studs at 1320 (GOLD_G)
 SOFT  S20: visibility at 1644 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
 SOFT  S20: visibility at 1659 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
 SOFT  S20: visibility at 1674 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+SOFT  S21a: visibility at 1675 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+SOFT  S21a: visibility at 1701 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+SOFT  S21a: visibility at 1727 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+SOFT  S21b: visibility at 1728 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+SOFT  S21b: visibility at 1741 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+SOFT  S21b: visibility at 1754 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
 SOFT  S22a: visibility at 1755 (TILT_0): coverage 0.369 (min 0.04), unoccluded 0.861
 SOFT  S22a: visibility at 1778 (TILT_0): coverage 0.374 (min 0.04), unoccluded 0.862
 SOFT  S22a: visibility at 1800 (TILT_0): coverage 0.379 (min 0.04), unoccluded 0.862
 SOFT  S22b: visibility at 1801 (TILT_0): coverage 0.435 (min 0.04), unoccluded 0.856
 SOFT  S22b: visibility at 1818 (TILT_0): coverage 0.441 (min 0.04), unoccluded 0.858
 SOFT  S22b: visibility at 1834 (TILT_0): coverage 0.447 (min 0.04), unoccluded 0.861
-SOFT  S23a: camera clearance 0.31 < 2 studs at 1835 (GOLD_G)
+SOFT  S23a: camera clearance 0.59 < 2 studs at 1835 (GOLD_G)
 SOFT  S23a: visibility at 1835 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
-SOFT  S23a: camera clearance 0.46 < 2 studs at 1850 (GOLD_G)
+SOFT  S23a: camera clearance 0.71 < 2 studs at 1850 (GOLD_G)
 SOFT  S23a: visibility at 1850 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
-SOFT  S23a: camera clearance 0.61 < 2 studs at 1865 (GOLD_G)
+SOFT  S23a: camera clearance 0.82 < 2 studs at 1865 (GOLD_G)
 SOFT  S23a: visibility at 1865 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+SOFT  S23b: camera clearance 0.57 < 2 studs at 1866 (GOLD_G)
 SOFT  S23b: visibility at 1866 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+SOFT  S23b: camera clearance 0.69 < 2 studs at 1883 (GOLD_G)
 SOFT  S23b: visibility at 1883 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+SOFT  S23b: camera clearance 0.81 < 2 studs at 1900 (GOLD_G)
 SOFT  S23b: visibility at 1900 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
-SOFT  S23c: camera clearance 0.56 < 2 studs at 1901 (GOLD_G)
+SOFT  S23c: camera clearance 0.9 < 2 studs at 1901 (GOLD_G)
 SOFT  S23c: visibility at 1901 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
-SOFT  S23c: camera clearance 0.68 < 2 studs at 1911 (GOLD_G)
+SOFT  S23c: camera clearance 1.02 < 2 studs at 1911 (GOLD_G)
 SOFT  S23c: visibility at 1911 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
-SOFT  S23c: camera clearance 0.8 < 2 studs at 1921 (GOLD_G)
+SOFT  S23c: camera clearance 1.14 < 2 studs at 1921 (GOLD_G)
 SOFT  S23c: visibility at 1921 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
 SOFT  S26a: visibility at 2093 (LADDER_MIST): coverage 0.217 (min 0.05), unoccluded 0.475
 SOFT  S26a: visibility at 2098 (LADDER_MIST): coverage 0.237 (min 0.05), unoccluded 0.506
@@ -375,28 +355,20 @@ SOFT  S28e: visibility at 2336 (TILT_8): coverage 0.013 (min 0.04), unoccluded 0
 SOFT  S28e: visibility at 2349 (TILT_8): coverage 0.013 (min 0.04), unoccluded 0.369
 SOFT  S29a: camera clearance 1.32 < 2 studs at 2350 (RAIN_G)
 SOFT  S29a: K-CLOUD clearance 0 < 2 at 2350 (RAIN_G)
-SOFT  S29a: luma 0.359 < .38 (CAMERA.md: never murky) at 2350 (RAIN_G)
 SOFT  S29a: camera clearance 1.42 < 2 studs at 2355 (RAIN_G)
 SOFT  S29a: K-CLOUD clearance 0 < 2 at 2355 (RAIN_G)
-SOFT  S29a: luma 0.365 < .38 (CAMERA.md: never murky) at 2355 (RAIN_G)
 SOFT  S29a: camera clearance 1.51 < 2 studs at 2360 (RAIN_G)
 SOFT  S29a: K-CLOUD clearance 0 < 2 at 2360 (RAIN_G)
-SOFT  S29a: luma 0.364 < .38 (CAMERA.md: never murky) at 2360 (RAIN_G)
 SOFT  S29b: camera clearance 1.32 < 2 studs at 2361 (RAIN_G)
 SOFT  S29b: K-CLOUD clearance 0 < 2 at 2361 (RAIN_G)
-SOFT  S29b: luma 0.362 < .38 (CAMERA.md: never murky) at 2361 (RAIN_G)
 SOFT  S29b: camera clearance 1.43 < 2 studs at 2368 (RAIN_G)
 SOFT  S29b: K-CLOUD clearance 0 < 2 at 2368 (RAIN_G)
-SOFT  S29b: luma 0.362 < .38 (CAMERA.md: never murky) at 2368 (RAIN_G)
 SOFT  S29b: camera clearance 1.51 < 2 studs at 2374 (RAIN_G)
 SOFT  S29b: K-CLOUD clearance 0 < 2 at 2374 (RAIN_G)
-SOFT  S29b: luma 0.371 < .38 (CAMERA.md: never murky) at 2374 (RAIN_G)
 SOFT  S29c: camera clearance 1.32 < 2 studs at 2375 (RAIN_G)
 SOFT  S29c: K-CLOUD clearance 0 < 2 at 2375 (RAIN_G)
-SOFT  S29c: luma 0.365 < .38 (CAMERA.md: never murky) at 2375 (RAIN_G)
 SOFT  S29c: camera clearance 1.42 < 2 studs at 2390 (RAIN_G)
 SOFT  S29c: K-CLOUD clearance 0 < 2 at 2390 (RAIN_G)
-SOFT  S29c: luma 0.368 < .38 (CAMERA.md: never murky) at 2390 (RAIN_G)
 SOFT  S29c: camera clearance 1.51 < 2 studs at 2405 (RAIN_G)
 SOFT  S29c: K-CLOUD clearance 0 < 2 at 2405 (RAIN_G)
 SOFT  S31a: visibility at 2488 (LADDER_RAIN): coverage 0.223 (min 0.05), unoccluded 0.539
@@ -420,20 +392,15 @@ SOFT  S37b: visibility at 2912 (TILT_B): coverage 0.035 (min 0.04), unoccluded 0
 SOFT  S38a: visibility at 2913 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
 SOFT  S38a: visibility at 2925 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
 SOFT  S38a: visibility at 2936 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
-SOFT  S38b: camera clearance 0.55 < 2 studs at 2937 (GOLD_G)
 SOFT  S38b: visibility at 2937 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
-SOFT  S38b: camera clearance 0.78 < 2 studs at 2947 (GOLD_G)
 SOFT  S38b: visibility at 2947 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
-SOFT  S38b: camera clearance 1.02 < 2 studs at 2957 (GOLD_G)
 SOFT  S38b: visibility at 2957 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
+SOFT  S38c: camera clearance 1.96 < 2 studs at 2958 (GOLD_G)
 SOFT  S38c: visibility at 2958 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
 SOFT  S38c: visibility at 2968 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
 SOFT  S38c: visibility at 2978 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
-SOFT  S38d: camera clearance 0.46 < 2 studs at 2979 (GOLD_G)
 SOFT  S38d: visibility at 2979 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
-SOFT  S38d: camera clearance 0.62 < 2 studs at 2993 (GOLD_G)
 SOFT  S38d: visibility at 2993 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
-SOFT  S38d: camera clearance 0.78 < 2 studs at 3007 (GOLD_G)
 SOFT  S38d: visibility at 3007 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
 SOFT  S38e: visibility at 3008 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
 SOFT  S38e: visibility at 3018 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
@@ -463,33 +430,23 @@ SOFT  S41c: visibility at 3321 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
 SOFT  S41c: visibility at 3339 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
 SOFT  S41c: visibility at 3357 (GOLD_G): coverage 0 (min 0.02), unoccluded 0
 SOFT  S18a: visibility at 1321 (G20): coverage 0.134 (min 0.06), unoccluded 0.823
-SOFT  S18a: luma 0.358 < .38 (CAMERA.md: never murky) at 1321 (G20)
 SOFT  S18a: visibility at 1338 (G20): coverage 0.131 (min 0.06), unoccluded 0.828
-SOFT  S18a: luma 0.358 < .38 (CAMERA.md: never murky) at 1338 (G20)
 SOFT  S18a: visibility at 1354 (G20): coverage 0.128 (min 0.06), unoccluded 0.831
-SOFT  S18a: luma 0.357 < .38 (CAMERA.md: never murky) at 1354 (G20)
 SOFT  S18b: visibility at 1355 (G20): coverage 0.111 (min 0.06), unoccluded 0.87
-SOFT  S18b: luma 0.363 < .38 (CAMERA.md: never murky) at 1355 (G20)
 SOFT  S18b: visibility at 1376 (G20): coverage 0.106 (min 0.06), unoccluded 0.889
-SOFT  S18b: luma 0.363 < .38 (CAMERA.md: never murky) at 1376 (G20)
-SOFT  S18b: luma 0.364 < .38 (CAMERA.md: never murky) at 1396 (G20)
 SOFT  S18c: visibility at 1397 (G20): coverage 0.103 (min 0.06), unoccluded 0.9
-SOFT  S18c: luma 0.365 < .38 (CAMERA.md: never murky) at 1397 (G20)
-SOFT  S18c: luma 0.366 < .38 (CAMERA.md: never murky) at 1407 (G20)
-SOFT  S18c: luma 0.366 < .38 (CAMERA.md: never murky) at 1417 (G20)
 SOFT  S18d: visibility at 1418 (G20): coverage 0.134 (min 0.06), unoccluded 0.823
-SOFT  S18d: luma 0.358 < .38 (CAMERA.md: never murky) at 1418 (G20)
 SOFT  S18d: visibility at 1431 (G20): coverage 0.13 (min 0.06), unoccluded 0.828
-SOFT  S18d: luma 0.358 < .38 (CAMERA.md: never murky) at 1431 (G20)
 SOFT  S18d: visibility at 1444 (G20): coverage 0.126 (min 0.06), unoccluded 0.833
-SOFT  S18d: luma 0.357 < .38 (CAMERA.md: never murky) at 1444 (G20)
-SOFT  S36: luma 0.322 < .38 (CAMERA.md: never murky) at 2805 (G39)
-SOFT  S36: luma 0.322 < .38 (CAMERA.md: never murky) at 2827 (G39)
-SOFT  S36: luma 0.322 < .38 (CAMERA.md: never murky) at 2849 (G39)
-SOFT  S43a: luma 0.378 < .38 (CAMERA.md: never murky) at 3448 (G6f)
-SOFT  S43b: luma 0.355 < .38 (CAMERA.md: never murky) at 3449 (G6a)
-SOFT  S43b: luma 0.356 < .38 (CAMERA.md: never murky) at 3464 (G6d)
-SOFT  S43b: luma 0.351 < .38 (CAMERA.md: never murky) at 3479 (G6f)
+SOFT  S34a: visibility at 2672 (G37): coverage 0.189 (min 0.08), unoccluded 0.887
+SOFT  S34a: visibility at 2688 (G37): coverage 0.184 (min 0.08), unoccluded 0.887
+SOFT  S34a: visibility at 2704 (G37): coverage 0.179 (min 0.08), unoccluded 0.884
+SOFT  S34b: visibility at 2705 (G37): coverage 0.232 (min 0.08), unoccluded 0.887
+SOFT  S34b: visibility at 2732 (G37): coverage 0.226 (min 0.08), unoccluded 0.885
+SOFT  S34b: visibility at 2759 (G37): coverage 0.22 (min 0.08), unoccluded 0.881
+SOFT  S36: visibility at 2805 (G39): coverage 0.237 (min 0.06), unoccluded 0.402
+SOFT  S36: visibility at 2827 (G39): coverage 0.238 (min 0.06), unoccluded 0.397
+SOFT  S36: visibility at 2849 (G39): coverage 0.239 (min 0.06), unoccluded 0.393
 KIDS  last frame ends at 120.93 s, want voice + 0.85 = 121.29 s (format 6)
 KIDS  format 6: no hero named (spec.hero or a cast entry with troupe HERO)
 KIDS  format 6: final shot S45b is a wide (close-up or two-shot on the payoff)
@@ -557,9 +514,4 @@ KIDS  S41b: cut at 108.73 s is > 2 frames from a word onset
 KIDS  S41c: cut at 110.70 s is > 2 frames from a word onset
 KIDS  S43b: cut at 114.97 s is > 2 frames from a word onset
 KIDS  S45b: cut at 119.27 s is > 2 frames from a word onset
-HARD  S21a: camera inside geometry at 1727 (R2c: nearest surface 0 stud)
-HARD  S21b: camera inside geometry at 1754 (R2c: nearest surface 0 stud)
-HARD  S23b: camera inside geometry at 1866 (GOLD_G: nearest surface 0.01 stud)
-HARD  S23b: camera inside geometry at 1883 (GOLD_G: nearest surface 0.13 stud)
-HARD  S23b: camera inside geometry at 1900 (GOLD_G: nearest surface 0.24 stud)
-{"preset":"lastfloor","shots":109,"hard":5,"soft":375,"kidsRules":67,"result":"FAIL"}
+{"preset":"lastfloor","shots":109,"hard":0,"soft":332,"kidsRules":67,"result":"PASS"}

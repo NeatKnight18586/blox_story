@@ -5,15 +5,15 @@
  "frames": 3628,
  "range": [
   406,
-  587
+  597
  ],
  "every": 2,
- "todo": 91,
- "done": 91,
+ "todo": 96,
+ "done": 96,
  "cached": 0,
  "status": "done",
- "started": "2026-12-16T02:18:28.515Z",
- "msPerFrame": 1002,
+ "started": "2026-12-16T04:12:31.019Z",
+ "msPerFrame": 1049,
  "perShot": {
   "S05a": {
    "frames": 12,
@@ -41,12 +41,12 @@
    "maxCalls": 1
   },
   "S07b": {
-   "frames": 9,
+   "frames": 14,
    "maxTriangles": 2,
    "maxCalls": 1
   }
  },
- "linked": 91,
- "wallSeconds": 892.9,
- "secondsPerFrameWall": 9.812
+ "linked": 96,
+ "wallSeconds": 567.6,
+ "secondsPerFrameWall": 5.913
 }

@@ -12,8 +12,8 @@
  "done": 106,
  "cached": 613,
  "status": "done",
- "started": "2026-12-16T02:18:33.979Z",
- "msPerFrame": 28,
+ "started": "2026-12-16T04:12:52.753Z",
+ "msPerFrame": 320,
  "perShot": {
   "S18a": {
    "frames": 17,
@@ -47,6 +47,6 @@
   }
  },
  "linked": 106,
- "wallSeconds": 175.9,
- "secondsPerFrameWall": 1.659
+ "wallSeconds": 186.7,
+ "secondsPerFrameWall": 1.762
 }

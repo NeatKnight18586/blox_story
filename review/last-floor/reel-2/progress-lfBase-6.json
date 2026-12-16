@@ -4,19 +4,24 @@
  "height": 480,
  "frames": 3628,
  "range": [
-  1568,
-  1947
+  1528,
+  1979
  ],
  "every": 2,
- "todo": 91,
- "done": 91,
- "cached": 99,
+ "todo": 87,
+ "done": 87,
+ "cached": 139,
  "status": "done",
- "started": "2026-12-16T02:18:16.285Z",
- "msPerFrame": 344,
+ "started": "2026-12-16T04:12:38.543Z",
+ "msPerFrame": 954,
  "perShot": {
+  "S19c": {
+   "frames": 11,
+   "maxTriangles": 2,
+   "maxCalls": 1
+  },
   "S19d": {
-   "frames": 5,
+   "frames": 14,
    "maxTriangles": 2,
    "maxCalls": 1
   },
@@ -30,23 +35,18 @@
    "maxTriangles": 2,
    "maxCalls": 1
   },
-  "S21a": {
-   "frames": 26,
-   "maxTriangles": 2,
-   "maxCalls": 1
-  },
-  "S21b": {
-   "frames": 14,
-   "maxTriangles": 2,
-   "maxCalls": 1
-  },
   "S24a": {
-   "frames": 13,
+   "frames": 19,
+   "maxTriangles": 2,
+   "maxCalls": 1
+  },
+  "S24b": {
+   "frames": 10,
    "maxTriangles": 2,
    "maxCalls": 1
   }
  },
- "linked": 91,
- "wallSeconds": 751.2,
- "secondsPerFrameWall": 8.255
+ "linked": 87,
+ "wallSeconds": 976.5,
+ "secondsPerFrameWall": 11.224
 }

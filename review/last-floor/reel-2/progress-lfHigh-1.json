@@ -12,8 +12,8 @@
  "done": 66,
  "cached": 1153,
  "status": "done",
- "started": "2026-12-16T02:18:47.078Z",
- "msPerFrame": 186,
+ "started": "2026-12-16T04:13:07.866Z",
+ "msPerFrame": 1181,
  "perShot": {
   "S03": {
    "frames": 30,
@@ -32,6 +32,6 @@
   }
  },
  "linked": 66,
- "wallSeconds": 798.8,
- "secondsPerFrameWall": 12.103
+ "wallSeconds": 1192.8,
+ "secondsPerFrameWall": 18.073
 }

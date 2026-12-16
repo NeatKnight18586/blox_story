@@ -1,44 +1,8 @@
 {
  "frames": 1814,
- "delivered": 1723,
- "filledGrey": 91,
- "missingByShot": {
-  "S24a": {
-   "frames": 6,
-   "first": 1948,
-   "last": 1958
-  },
-  "S24b": {
-   "frames": 21,
-   "first": 1960,
-   "last": 2000
-  },
-  "S24c": {
-   "frames": 11,
-   "first": 2002,
-   "last": 2022
-  },
-  "S25a": {
-   "frames": 19,
-   "first": 2024,
-   "last": 2060
-  },
-  "S25b": {
-   "frames": 16,
-   "first": 2062,
-   "last": 2092
-  },
-  "S27a": {
-   "frames": 9,
-   "first": 2168,
-   "last": 2184
-  },
-  "S27b": {
-   "frames": 9,
-   "first": 2186,
-   "last": 2202
-  }
- },
+ "delivered": 1814,
+ "filledGrey": 0,
+ "missingByShot": {},
  "sheet": {
   "file": "review/last-floor/reel-2-sheet.png",
   "size": [
@@ -373,31 +337,31 @@
    {
     "shot": "S24a",
     "frame": 1940,
-    "grey": true,
+    "grey": false,
     "sheet": 1
    },
    {
     "shot": "S24b",
     "frame": 1980,
-    "grey": true,
+    "grey": false,
     "sheet": 2
    },
    {
     "shot": "S24c",
     "frame": 2012,
-    "grey": true,
+    "grey": false,
     "sheet": 2
    },
    {
     "shot": "S25a",
     "frame": 2042,
-    "grey": true,
+    "grey": false,
     "sheet": 2
    },
    {
     "shot": "S25b",
     "frame": 2076,
-    "grey": true,
+    "grey": false,
     "sheet": 2
    },
    {
@@ -427,13 +391,13 @@
    {
     "shot": "S27a",
     "frame": 2176,
-    "grey": true,
+    "grey": false,
     "sheet": 2
    },
    {
     "shot": "S27b",
     "frame": 2196,
-    "grey": true,
+    "grey": false,
     "sheet": 2
    },
    {
