@@ -655,6 +655,8 @@
   "creator": "AltiWyre",
   "_doc": "D11 (owner 2026-12-03): AltiWyre's Face Pack (Creator Store asset 6557969904, public, key-fetchable) is the face set of EVERYONE, hero included. The pack is a PARTS kit: every face = LAYERS drawn in order on one 1000 px decal UV [eye R, eye L, brow R, brow L, mouth] (single-eye decals E1 = big white eye + pupil (_1 pupil in, _3 pupil down-in), E3 = half-lidded slit; brow pairs: flat (thin, inner ends level), worried (inner up), arch (raised), angry (inner down), wavy; mouths MS# stills, MP# speech visemes). IDS ONLY (D6): the images are fetched into the cache by scripts/v2/roblox-fetch.js --facepack. Our drawn brow faces (avatar-style/faces6.js) stay in the library as opt-in (setFacePack6(null)).",
   "map": {
+   "lidded": [17875129418, 17875130651, 105228583816918, 107122592412335, 89140185128766],
+   "calm_smile": [17875129418, 17875130651, 105228583816918, 107122592412335, 116925972104855],
    "neutral": [
     17874662431,
     17874663621,

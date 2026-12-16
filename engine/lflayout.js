@@ -74,21 +74,21 @@ export const INS = {
 export const TILT = {7: {word: 'sun', to: 905}};   // 7: tilt up from White, landing on the Gold deck at SUN (the look rises to y 905, board-local)
 export const punchesOf = cuts => { const out = []; for (const m of (cuts ?? '').matchAll(/punch (?:(\d+)% )?on ((?:"[^"]+"(?:\s*and\s*)?)+)/g)) { const ws = [...m[2].matchAll(/"([^"]+)"/g)].map(x => x[1]); ws.forEach((w, k) => out.push({word: w, pct: (m[1] ? +m[1] : 15) / 100 * (k + 1)})); } return out; };
 // ---- the spec (pure): board + cues -> episode.json (one spec shot per CUT; `lay` carries the board data the page copies) ----
-export function layoutSpecLF(layout, cues, {slug = 'last-floor', fps = 30, end = null} = {}) {
+export function layoutSpecLF(layout, cues, {slug = 'last-floor', fps = 30, end = null, clay = false} = {}) {   // clay (opt-in, BOARD v2 PREP): one base cut per board shot, the board camera even on 1-3 (scripts/v2/lf-clay.js)
   const errors = [], soft = [], words = flatWords(cues), M = matchShots(layout.shots, words), end0 = end ?? +(cues.duration + .6).toFixed(3), cuts = [];
   for (const m of M) if (m.error) errors.push(`shot ${m.shot}: ${m.error}`);
   const ok = M.filter(m => !m.error), startOf = n => n === 1 ? 0 : +(ok.find(m => m.shot === n)?.start ?? NaN).toFixed(3);
   layout.shots.forEach((L, i) => {
     const m = ok.find(x => x.shot === L.shot); if (!m) return;
     const t0 = startOf(L.shot), nx = layout.shots[i + 1], t1 = nx ? startOf(nx.shot) : end0, dur = +(t1 - t0).toFixed(3), wordT = w => { const x = m.words.find(q => q.n === norm(w)); return x ? +x.t.toFixed(3) : null; };
-    const base = {n: L.shot, scene: L.scene, size: L.size, move: L.move, vo: L.vo, rows: L.rows, shotT0: t0, shotDur: dur, cam: L.camera, cast: L.cast, props: L.props, note: L.note, caps: m.caps.map(c => ({...c, t: c.t == null ? null : +c.t.toFixed(3)}))};
+    const base = {n: L.shot, scene: L.scene, size: L.size, move: L.move, vo: L.vo, rows: L.rows, shotT0: t0, shotDur: dur, cam: L.camera, cast: L.cast, props: L.props, note: L.note, ...(L.expect ? {expect: L.expect} : {}), ...(L.state ? {state: L.state} : {}), ...((L.clear ?? layout.clear) != null ? {clear: L.clear ?? layout.clear} : {}), caps: m.caps.map(c => ({...c, t: c.t == null ? null : +c.t.toFixed(3)}))};
     const list = [{t: t0, kind: 'base', name: 'base', fovK: 1}];
-    for (const p of punchesOf(L.cuts)) { const t = wordT(p.word); if (t == null) { errors.push(`shot ${L.shot}: punch word "${p.word}" not spoken in its VO`); continue; } list.push({t, kind: 'punch', name: `punch ${Math.round(p.pct * 100)}%`, word: p.word, fovK: fovOfPunch(p.pct)}); }
-    const I = INS[L.shot]; if (I) { const t = wordT(I.word); if (t == null) errors.push(`shot ${L.shot}: insert word "${I.word}" not spoken`); else list.push({t, kind: I.punch ? 'punch' : 'ins', name: I.name, word: I.word.toUpperCase(), fovK: I.punch ? fovOfPunch(I.punch) : 1, ins: I.punch ? null : I, standin: I.standin ?? null}); }
+    if (!clay) for (const p of punchesOf(L.cuts)) { const t = wordT(p.word); if (t == null) { errors.push(`shot ${L.shot}: punch word "${p.word}" not spoken in its VO`); continue; } list.push({t, kind: 'punch', name: `punch ${Math.round(p.pct * 100)}%`, word: p.word, fovK: fovOfPunch(p.pct)}); }
+    const I = clay ? null : INS[L.shot]; if (I) { const t = wordT(I.word); if (t == null) errors.push(`shot ${L.shot}: insert word "${I.word}" not spoken`); else list.push({t, kind: I.punch ? 'punch' : 'ins', name: I.name, word: I.word.toUpperCase(), fovK: I.punch ? fovOfPunch(I.punch) : 1, ins: I.punch ? null : I, standin: I.standin ?? null}); }
     list.sort((a, b) => a.t - b.t);
     const tilt = TILT[L.shot] ? {to: TILT[L.shot].to, uLand: Math.min(1, Math.max(.2, ((wordT(TILT[L.shot].word) ?? t1) - t0) / dur))} : null;
-    list.forEach((c, k) => { const id = `S${String(L.shot).padStart(2, '0')}${list.length > 1 ? 'abcdefgh'[k] : ''}`, hook = HOOK[L.shot]?.tile ?? null, scene = c.ins?.scene ?? L.scene;
-      const loc = c.ins?.scene ? PAGE[sceneKind(c.ins.scene)] : pageOf(L.shot, L.scene), cam = c.ins?.cam ?? L.camera;
+    list.forEach((c, k) => { const id = `S${String(L.shot).padStart(2, '0')}${list.length > 1 ? 'abcdefgh'[k] : ''}`, hook = clay ? null : HOOK[L.shot]?.tile ?? null, scene = c.ins?.scene ?? L.scene;
+      const loc = c.ins?.scene ? PAGE[sceneKind(c.ins.scene)] : clay ? PAGE[sceneKind(L.scene)] : pageOf(L.shot, L.scene), cam = c.ins?.cam ?? L.camera;
       cuts.push({id, at: +c.t.toFixed(3), loc, size: L.size, move: c.ins?.move ?? L.move, vo: L.vo, why: `${id} board shot ${L.shot} ${scene} ${L.size} ${c.ins?.move ?? L.move} · ${c.name}${c.word ? ' on ' + c.word : ''}`.slice(0, 200), see: [L.note],
         lay: {...base, scene, kind: c.kind, name: c.name, word: c.word ?? null, fovK: +c.fovK.toFixed(4), hook, cam, insCast: c.ins?.cast ?? null, insPose: c.ins?.pose ?? null, standin: c.standin ?? null, tilt: c.ins ? null : tilt,
           light: lightOf(scene, (c.ins?.cam ?? L.camera).pos[1] + (scene === 'SK' ? 0 : 0))}}); });
@@ -96,9 +96,54 @@ export function layoutSpecLF(layout, cues, {slug = 'last-floor', fps = 30, end =
   for (let k = 0; k < cuts.length; k++) { const nx = cuts[k + 1]?.at ?? end0; if (!(nx > cuts[k].at)) errors.push(`${cuts[k].id}: starts at ${cuts[k].at}, not before the next cut (${nx})`); if (nx - cuts[k].at < .3) soft.push(`${cuts[k].id}: cut ${(nx - cuts[k].at).toFixed(2)} s (< .3 s)`); }
   for (const s of layout.shots) { const m = ok.find(x => x.shot === s.shot); if (m && !m.caps.length) soft.push(`shot ${s.shot}: no CAPS word in its VO`); }
   const locations = [...new Set(cuts.map(c => c.loc))];
-  const spec = {slug, preset: 'lastfloor', camera: 'layout', post: 'cine', fps, end: end0, format: 6, labels: false, hero: 'hero', synthetic: !!cues.synthetic,
+  const spec = {slug, preset: 'lastfloor', camera: 'layout', post: 'cine', ...(clay ? {clay: true} : {}), ...(clay || layout.v2 ? {v2: true} : {}), fps, end: end0, format: 6, labels: false, hero: 'hero', synthetic: !!cues.synthetic,
     note: `Written by scripts/v2/brief2spec.js (preset lastfloor, camera: layout = engine/lflayout.js) from stories/${slug}/board/layout.json (${layout.shots.length} board shots, ${cuts.length} cuts). Edit the board, not this file.`,
     brief: {title: layout.title, board: layout.version}, locations, cast: {hero: {file: 'cast/hero-beanie.json'}}, emphasis: ok.flatMap(m => m.caps.filter(c => c.t != null).map(c => ({word: c.word.toLowerCase(), t: +c.t.toFixed(3), shot: m.shot}))),
     shots: cuts};
   return {spec, errors, soft};
 }
+// ==== BOARD v2 PREP (opt-in, 2026-12-16): world.json maths, the face map, the cloud clear, the MATCH GATE (pure; the page + scripts call these) ====
+// ---- engine yaw -> board yaw (the inverse of yawEngine) ----
+export const yawBoard = (A, yawE) => +(((yawE - A.az + 180) % 360 + 540) % 360 - 180).toFixed(3);
+// ---- an oriented box {c: [x, y, z] centre, s: [sx, sy, sz] full size, yaw (deg, three's Ry: local +x -> (cos, 0, -sin), local +z -> (sin, 0, cos))} ----
+export function boxCorners(b) { const a = (b.yaw ?? 0) * D, c = Math.cos(a), s = Math.sin(a), h = b.s.map(v => v / 2), out = [];
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) { const lx = sx * h[0], ly = sy * h[1], lz = sz * h[2]; out.push([b.c[0] + lx * c + lz * s, b.c[1] + ly, b.c[2] - lx * s + lz * c]); }
+  return out; }
+// ---- the camera basis exactly as three builds it (lookAt with up +y, then rotateZ(roll)); project a point to the 9:16 frame (0..1, 0,0 = top-left) ----
+export function camBasis(cam) { const sub3 = (a, b) => a.map((v, i) => v - b[i]), nrm = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); }, cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const z = nrm(sub3(cam.pos, cam.look)); let x = cr([0, 1, 0], z); if (Math.hypot(...x) < 1e-9) x = cr([0, 0, 1], z); x = nrm(x); const y = cr(z, x), r = (cam.roll ?? 0) * D, c = Math.cos(r), s = Math.sin(r);
+  return {x: x.map((v, i) => v * c + y[i] * s), y: y.map((v, i) => -x[i] * s + v * c), z}; }
+export function projectPoint(cam, p, aspect = 9 / 16) { const B = cam.basis ?? camBasis(cam), d = p.map((v, i) => v - cam.pos[i]), vx = d[0] * B.x[0] + d[1] * B.x[1] + d[2] * B.x[2], vy = d[0] * B.y[0] + d[1] * B.y[1] + d[2] * B.y[2], vz = d[0] * B.z[0] + d[1] * B.z[1] + d[2] * B.z[2];
+  const t = Math.tan((cam.vfov ?? cam.fov) * D / 2); if (vz >= -1e-6) return {x: null, y: null, depth: -vz, behind: true};
+  const nx = vx / -vz / (t * aspect), ny = vy / -vz / t; return {x: (nx + 1) / 2, y: (1 - ny) / 2, depth: -vz, behind: false}; }
+// the screen box [x, y, w, h] of a set of points (null when every point is behind the lens); `partial` when some are behind
+export function projectBox(cam, pts, aspect = 9 / 16) { const B = {...cam, basis: camBasis(cam)}, P = pts.map(p => projectPoint(B, p, aspect)), f = P.filter(q => !q.behind); if (!f.length) return null;
+  const xs = f.map(q => q.x), ys = f.map(q => q.y), x0 = Math.min(...xs), y0 = Math.min(...ys); return {box: [x0, y0, Math.max(...xs) - x0, Math.max(...ys) - y0], partial: f.length < P.length, depth: Math.min(...f.map(q => q.depth))}; }
+// ---- the MATCH GATE (README "v2 contract"): one expect vs its measured box + visible fraction; the frame's fog ----
+export const MATCH = {centre: .05, height: .2, minVisible: .6, fogStd: .06};
+export function matchExpect(e, m, M = MATCH) { const fails = [], min = e.minVisible ?? M.minVisible;
+  if (!m || !m.box || !(m.box[3] > 0)) return {id: e.id, pass: false, fails: [`${e.id}: not in frame (no measured pixels)`], dc: null, dh: null, visible: m?.visible ?? 0};
+  const ce = [e.box[0] + e.box[2] / 2, e.box[1] + e.box[3] / 2], cm = [m.box[0] + m.box[2] / 2, m.box[1] + m.box[3] / 2], dc = Math.hypot(cm[0] - ce[0], cm[1] - ce[1]), dh = m.box[3] / Math.max(1e-6, e.box[3]) - 1;
+  if (dc > M.centre) fails.push(`${e.id}: centre off by ${dc.toFixed(3)} of frame (> ${M.centre}; board ${ce.map(v => v.toFixed(2))}, render ${cm.map(v => v.toFixed(2))})`);
+  if (Math.abs(dh) > M.height) fails.push(`${e.id}: height ${(dh * 100).toFixed(0)} % vs the board (> ±${M.height * 100} %)`);
+  if (!(m.visible >= min)) fails.push(`${e.id}: visible ${(m.visible ?? 0).toFixed(2)} < ${min}`);
+  return {id: e.id, pass: !fails.length, fails, dc: +dc.toFixed(4), dh: +dh.toFixed(4), visible: +(m.visible ?? 0).toFixed(3), box: m.box.map(v => +v.toFixed(4)), expect: e.box}; }
+export function matchShot(expect, measured, fog, M = MATCH) { const rows = (expect ?? []).map(e => matchExpect(e, measured?.[e.id], M)), fails = rows.flatMap(r => r.fails);
+  const fogFail = fog && fog.std != null && fog.std < M.fogStd; if (fogFail) fails.push(`fog: luma std ${fog.std} < ${M.fogStd} (the frame is fog)`);
+  return {pass: !fails.length, fails, rows, fog: fog ?? null}; }
+// ---- FACE MAP (board face -> the Face Pack expression; data/roblox.json faces.map + aliases; `a|v` = the expression's eyes + brows with viseme mouth v) ----
+// One table for everyone (every cast member wears the same AltiWyre pack; CAST.md); per-role overrides where a role's default face fights the board.
+// lidded / calm_smile = opt-in pack compositions (data/roblox.json faces.map: the smug half-lid eyes + flat brows + the neutral / happy mouth): the pack has no closed eyes.
+export const FACE2 = {open: 'neutral', smile: 'happy|e', happy: 'happy|e', sad: 'sad', calm: 'calm_smile', closed: 'lidded', smug: 'smug', scared: 'scared', determined: 'determined', wide: 'shocked', yell: 'angry', worried: 'worried'};
+export const FACE2_ROLE = {hero: {}, crest: {}, mom: {}, dad: {}, goldkid: {}, new13: {}};
+export const faceOf2 = (who, face) => FACE2_ROLE[who]?.[face] ?? FACE2[face] ?? 'neutral';
+// ---- CLOUD CLEAR (opt-in per shot `clear: R` or layout `clear`): the capsule round the lens -> look segment; cloud pieces inside it are hidden for the cut ----
+export const CLEAR = {r: 40, haze: .5};
+export function segDist(p, a, b) { const ab = b.map((v, i) => v - a[i]), ap = p.map((v, i) => v - a[i]), L2 = ab.reduce((s, v) => s + v * v, 0), t = L2 ? Math.min(1, Math.max(0, ap.reduce((s, v, i) => s + v * ab[i], 0) / L2)) : 0;
+  return Math.hypot(...p.map((v, i) => v - (a[i] + ab[i] * t))); }
+export const inClear = (p, cam, r = CLEAR.r) => segDist(p, cam.pos, cam.look) < r;
+// ---- world.json helpers: the stalk surface radius at (board y, board az) from a scene's stalk table, + the climb offset ----
+export function barkAt(stalk, y, az) { const rows = stalk?.rows; if (!rows?.length) return null; const k = Math.max(0, Math.min(rows.length - 1, (y - rows[0].y) / stalk.dy)), i = Math.floor(k), j = Math.min(rows.length - 1, i + 1), f = k - i;
+  const n = stalk.az.length, a = (((az % 360) + 360) % 360) / (360 / n), a0 = Math.floor(a) % n, a1 = (a0 + 1) % n, g = a - Math.floor(a), R = r => r == null ? null : r, rr = row => { const u = R(row.out[a0]), v = R(row.out[a1]); return u == null ? v : v == null ? u : u * (1 - g) + v * g; };
+  const r0 = rr(rows[i]), r1 = rr(rows[j]); return r0 == null ? r1 : r1 == null ? r0 : r0 * (1 - f) + r1 * f; }
+export const CLIMB_OFF = 1.2;

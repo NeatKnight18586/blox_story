@@ -12,6 +12,7 @@ engine/buildgate.js — page for scripts/v2/build-gates.js (owner 2026-11-14, ad
 engine/camera.js — pure camera sampler for v2 episodes (docs/V2_BRIEF.md §5.2, §5.3 openHit).
 engine/camtpl.js — tuft 4C camera TEMPLATES (opt-in shot `tpl` under spec camera 'cine'; Brief notes `tpl: <kind> [args]`).
 engine/cand5.js — CHARACTER HEAD KIT (C1 candidate, D16 hero, SEA-ROPE cast): a Roblox hair + a Roblox hat worn over it (+ optional extra head accessories) on
+engine/captain6.js — CAST-2 F: THE CAPTAIN (owner): an ORIGINAL charismatic rogue captain dressed on top of a store6 actor (engine/store6.js, entry.captain; desi
 engine/cast5.js — SEA-ROPE CAST (owner D16 / D17): R6 characters in REAL Roblox outfits. A cast entry (cast/searope.json) = an R6 preset + a Roblox hair + hat
 engine/cine.js — tuft 1B cinematic camera (opt-in spec `camera: 'cine'`). Pure: no three, no DOM, no clock, no Math.random.
 engine/cinelook.js — tuft 1B Look Pack (opt-in spec `post: 'cine'`; spec.look / look4 stay the look preset). "Made in Blender" on our
@@ -109,8 +110,14 @@ engine/fixtures/hero/body.js — HERO v2 BODY turntable + face set (docs/hero/HE
 engine/fixtures/hero/head.js — HERO v2 HEAD turntable (docs/hero/HERO_V2.md; driven by scripts/v2/herohead.js).
 engine/fixtures/kit1/demo.json — Kit 1 demo: HDRI backdrop (venice_sunset), lowWide -> scaleReveal -> povScope, 60 fps, realism street via parts/location.js. No captions, no
 engine/fixtures/kit1/world.js — Kit 1 demo world: the Phase R realism street (street-procedural.json) built by parts/location.js.
+engine/fixtures/lastfloor/boardfix.js — the BOARD REEL's QUICK DRESSING FIXES (stories/last-floor/PREFLIGHT.md "WORLD DRESSING VERDICT"; opt-in `&board=1` on the
 engine/fixtures/lastfloor/cast.js — THE LAST FLOOR CAST look-dev (driven by scripts/v2/lf-cast.js). Built on the sea-rope cast fixture (engine/fixtures/cast/cast.js on
+engine/fixtures/lastfloor/dress.js — WORLD DRESSING (THE LAST FLOOR; stories/last-floor/PROMPT-DRESS.md, owner-approved pass after REEL 2). Opt-in `&dress=1`
+engine/fixtures/lastfloor/ep.js — engine/fixtures/lastfloor/ep.js: the REEL driver for THE LAST FLOOR (opt-in, `&ep=<segment spec>` on hookworld.html / rig3c.html).
+engine/fixtures/lastfloor/eplayout.js — the BOARD REEL driver (opt-in: spec.camera === 'layout', handed over by ep.js). COPY, DON'T SOLVE:
 engine/fixtures/lastfloor/hookworld.js — HOOK-WORLD look-dev glue (THE LAST FLOOR): the Roots town candidates + the new cloud tiers + the new grass/mud, all seen
+engine/fixtures/lastfloor/lfprops.js — BOARD v2 PREP: the five props the board needs that the kit lacked (opt-in: board v2 / clay specs, engine/fixtures/lastfloor/eplayout.js).
+engine/fixtures/lastfloor/lfworld.js — BOARD v2 PREP (opt-in; eplayout.js calls it only for board v2 / clay specs and scripts/v2/lf-world-export.js / lf-clay.js).
 engine/fixtures/lastfloor/rig1.js — RIG-1 look-dev glue (THE LAST FLOOR). The kits are parts/beanstalk.js and parts/giant.js; the hero is the genuine R6 of
 engine/fixtures/lastfloor/rig2.js — RIG-2 look-dev glue (THE LAST FLOOR). Kits: parts/beanstalk.js (BRAIDED, `braid: true`), parts/giant.js + parts/giant2.js
 engine/fixtures/lastfloor/rig3.js — RIG-3 look-dev glue (THE LAST FLOOR). Kits: parts/beanstalk.js (v3 NATURAL TANGLE, `tangle: true`, soft cloud tiers),
@@ -204,6 +211,7 @@ engine/hatfit5.js — D16 HERO ACCESSORY FIT (owner 2026-12-04): hair never thro
 engine/hero3.js — LOOK V3 spectacle rule (owner 2026-12-02, opt-in spec `heroAssets: [{name, hero: true, wet .6, moss 1}]`): the ONE hero asset
 engine/hero6.js — P1 lookdev stage for Actor v6 (R15): a neutral studio (warm-grey floor, soft grey backdrop, key + fill +
 engine/heroread.js — hero readability without tags (owner rule for Season 1, after §2c "no labels"). Pure.
+engine/lflayout.js — LAYOUT camera mode for THE LAST FLOOR board reel (opt-in: BRIEF SPEC FLAGS `camera: layout` -> scripts/v2/brief2spec.js -> layoutSpecLF).
 engine/lipflap.js — lip flaps from the owner's voice (format v4 Phase 1). Pure. The voice file is only read (decoded by
 engine/lod.js — E1b crowd level of detail (pure). lodPick(dists, near, max): the indices that get the full-detail actor:
 engine/look.js — lighting/sky presets (docs/V2_BRIEF.md §7.2, §7.3.8): day, goldenHour, night, storm,
@@ -230,6 +238,8 @@ engine/poses.js — (no header)
 engine/poses6.js — poses for Actor v6 (R15, avatar-style/body6.js). Pure functions of time, like engine/poses.js.
 engine/powers.js — tuft 2B POWERS + PROPS maths (pure: no three, no DOM, no clock, no Math.random; every particle seeded, pure in t).
 engine/powersrt.js — tuft 2B POWERS + PROPS, the renderer side (three). Maths: engine/powers.js (pure, seeded, on ones).
+engine/presets/gneefcam.js — the Gneef camera standard (docs/CAMERA.md) as PURE cut planning + camera math (no three, no DOM; node + browser).
+engine/presets/lastfloor.js — THE LAST FLOOR as OPT-IN brief2spec presets (REEL 1, LESSONS 0 "ONE PIPELINE"). Pure (node + browser), no imports.
 engine/puff.js — tuft 2B PUFF (pure: no three, no DOM, no clock). Sizes, the grow / deflate curves and the `puff:` / `glow:` vocab.
 engine/r6-stage.js — plain set for the R6 key-pose sheet (scripts/v2/r6-sheet.js): HERO + LITTLE + ADULT_F (hourglass) posed by engine/r6.js from acting6 verbs.
 engine/r6.js — rigid classic R6 rig (opt-in spec `rig: 'r6'`, owner 2026-11-24): AUTHORED R6 key poses (engine/r6keys.js) on acting6 timing,
@@ -306,12 +316,18 @@ parts/creatures.js — FEAR BELL CREATURE KIT (Phase 1G; reusable). Eight cartoo
 parts/eggs.js — Season 1 episode 1 eggs: nine original designs (stories/egg/beats.md), one shared shape, a painted shell
 parts/farland.js — HOOK PREVIS FAR LAND (THE LAST FLOOR, PICTURE_LOCK row 3 "the landscape tiny and hazy far below"; owner 2026-12-10: "a REAL distant
 parts/fleet.js — SEA-1d FLEET LAYOUTS as data (the sea-rope F1 spiral; the SHIP kit reuses these presets). Pure maths, no three.
+parts/fonts/montserrat-extrabold.typeface.json — (no header)
+parts/frostletters.js — B3 FROST LETTERS: a spoken name flies from the Giant's mouth as glowing 3D frost letters (data parts/frostletters.json).
+parts/frostletters.json — B3 FROST LETTERS (look-dev): a spoken name flies from the Giant's mouth as glowing 3D frost letters. Read by parts/frostletters.js. Sizes in
 parts/giant.js — RIG-1 CLOUD GIANT KIT (opt-in; THE LAST FLOOR). The giant = ONE GLB generated on the farm by scripts/v2/giant.py (MPFB / MakeHuman, CC0 only
 parts/giant2.js — GIANT DESIGN v2 (stories/last-floor/RIG_SCOUT.md, owner 2026-12-09), opt-in: createGiant(T, gltf, {G: GIANT_V2, bark}) (parts/giant.js calls
 parts/giant2solid.js — RIG-3c (owner 2026-12-10, the hair-only pass before the giant lock), opt-in through GIANT_V3C (parts/giant2.js):
+parts/granitesnow.js — GRANITE + SNOW surface (Sunset Giant look-dev 2): ONE material code path for the Giant (skinned body + rigid stone
 parts/groundgreen.js — HOOK PREVIS 4 GREEN GROUND (THE LAST FLOOR row 3, owner 2026-12-11: "the plain reads olive-khaki (F 18–20 even with no haze)").
 parts/hairsolid.js — SOLID HAIR BASE + EDGE CARDS (RIG-3c, owner 2026-12-10): the standard real-time hair method. A sculpted SOLID volume carries the
 parts/horizon.js — HOOK-WORLD-2 FAR HORIZON (THE LAST FLOOR, owner 2026-12-10 scale rule 3: "a REAL horizon"): a ring of distant rolling hills, fields and fore
+parts/icegiant.js — Sunset Giant kit v2 (look-dev round 2): ONE code path for the look-dev tiles and the episode (LESSONS 7). Data = parts/icegiant.json.
+parts/icegiant.json — Sunset Giant preset v2 (look-dev round 2, owner brief: ancient, cold, heavy \u2014 a mountain that stood up; big blocks + sharp ridges, noth
 parts/kraken-arm.json — (no header)
 parts/kraken.js — KRAKEN-1b TENTACLE KIT (reusable; opt-in, nothing loads it unless asked). Tentacles only on screen (the body is never shown) + our own giant
 parts/landform.js — landform rigs (Amendment A4 B2): part of the terrain that turns out to be a character (the
@@ -326,9 +342,19 @@ parts/locations/cityDining.json — Phase 1G: HERO HOME DINING in the city look 
 parts/locations/dragonPeaks.json — Touch Grass VR 2: sunset, jagged rock peaks (props7 rockPeak) at 3 distances in sunset fog, one flat rock plateau (rockMesa r 26, top y 0) f
 parts/locations/dustTown.json — Touch Grass real world: gray, dry, overcast dust haze. Everything sat <= 0.15 except NOVA, the headset glow, the grass blade.
 parts/locations/festivalPlaza.json — tuft P3 BEAST VILLAGE location: festivalPlaza \u2014 dusk \u2192 night festival: a round cobbled plaza ringed by houses, lantern strings fro
+parts/locations/giantStage.json — Sunset Game GIANT LOOK-DEV stage: open snowy ground under the dusk sky for the Ice Giant turntable + face tiles; a far snowy titan mountain 
 parts/locations/heroHouse.json — Phase 1C: the hero's house, a named reusable location (recurs in many episodes). It lives in the city world (parts/city/world.js, built by p
 parts/locations/homeBedroom.json — tuft P3 BEAST VILLAGE location: homeBedroom \u2014 the small attic room (~10 \u00d7 10) with the ROUND window (our house), bed, the hood hoo
 parts/locations/homeDining.json — tuft P3 BEAST VILLAGE location: homeDining \u2014 warm timber dining room: a long table, 3 chairs, a small hatch window, the right wall is a
+parts/locations/lfBase.json — THE LAST FLOOR reel page (engine/presets/lastfloor.js PAGES): rendered by its own fixture page + engine/fixtures/lastfloor/ep.js (&ep=<segme
+parts/locations/lfGiant.json — THE LAST FLOOR reel page (engine/presets/lastfloor.js PAGES): rendered by its own fixture page + engine/fixtures/lastfloor/ep.js (&ep=<segme
+parts/locations/lfHigh.json — THE LAST FLOOR reel page (engine/presets/lastfloor.js PAGES): rendered by its own fixture page + engine/fixtures/lastfloor/ep.js (&ep=<segme
+parts/locations/lfSky.json — THE LAST FLOOR REEL 2 page (engine/presets/lastfloor.js PAGES.lfSky): the locked V3D giant in his world, hugging the stalk above the top clo
+parts/locations/lfTiers.json — THE LAST FLOOR reel page (engine/presets/lastfloor.js PAGES): rendered by its own fixture page + engine/fixtures/lastfloor/ep.js (&ep=<segme
+parts/locations/lfbBase.json — THE LAST FLOOR BOARD REEL page (engine/lflayout.js, camera: layout): the dressed reel page + &board=1 (the quick dressing fixes, engine/fixt
+parts/locations/lfbHigh.json — THE LAST FLOOR BOARD REEL page (engine/lflayout.js, camera: layout): the dressed reel page + &board=1 (the quick dressing fixes, engine/fixt
+parts/locations/lfbSky.json — THE LAST FLOOR BOARD REEL page (engine/lflayout.js, camera: layout): the dressed reel page + &board=1 (the quick dressing fixes, engine/fixt
+parts/locations/lfbTiers.json — THE LAST FLOOR BOARD REEL page (engine/lflayout.js, camera: layout): the dressed reel page + &board=1 (the quick dressing fixes, engine/fixt
 parts/locations/n99camp.json — 99 Nights (E2) location stub: deep-forest campsite (0,0). Geometry lives in stories/99nights/world.js; this file only registers the name for
 parts/locations/n99cave.json — 99 Nights (E2) location stub: cave chamber with the giant bonfire (-260,0). Geometry lives in stories/99nights/world.js; this file only regi
 parts/locations/n99cliff.json — 99 Nights (E2) location stub: cliff lookout plateau y26 over the valley (340,0). Geometry lives in stories/99nights/world.js; this file only
@@ -336,6 +362,7 @@ parts/locations/n99forest.json — 99 Nights (E2) location stub: forest trail be
 parts/locations/n99tree.json — 99 Nights (E2) location stub: the MISSING-flyer tree on the trail (170,0). Geometry lives in stories/99nights/world.js; this file only regis
 parts/locations/n99wave.json — 99 Nights (E2) location stub: valley of 36 fires seen from above (x250-430, z40-250). Geometry lives in stories/99nights/world.js; this file
 parts/locations/space.json — Touch Grass VR 3: near-black navy dome, 2400 point stars in 3 sizes, glowing sunSphere (core + additive glow), far ringed planet, ships x2.5
+parts/locations/sunsetPlaza.json — Sunset Game (GIANT LOOK-DEV, scripts/v2/sunset-location.js): festivalPlaza rotated -120° about the plaza centre so its establish axis looks 
 parts/locations/titanCave.json — tuft P3 BEAST VILLAGE location: titanCave \u2014 insert only: the cave mouth on TITAN's mountain, darkness inside, a TITAN head just inside 
 parts/locations/villageStreet.json — tuft P3 BEAST VILLAGE location (parts/village/world.js + kit): villageStreet \u2014 night cobbles, OUR house (round attic window, left, near
 parts/locations/zombieCity.json — Touch Grass VR 1: moonlit night (blue-gray key #8FA8D8), broken street (realism street modules); green only as height fog <= 2 units + 3 gre
@@ -501,6 +528,18 @@ scripts/v2/flicker.js — pure pixel comparison for the stability gate (Amendmen
 scripts/v2/framecheck.js — S2 CAMERA (owner D2, 2026-12-03): the lowWide targets below are RETIRED → reported as WARN; FAIL stays for establish / crash, dwell, hold, b
 scripts/v2/framecheck5.js — S2 CAMERA framecheck for the golden fixture (engine/fixtures/golden): `npm run v2:framecheck -- --golden [--out review/golden/framecheck.jso
 scripts/v2/frames-at.js — render a list of (spec, frame) pairs at one size to PNGs (any checkout: run it with that checkout as cwd).
+scripts/v2/frost-lookdev.js — B3 FROST LETTERS look-dev renders (no episode render). Frame C = stories/sunset-game/lookdev/frame0.json
+scripts/v2/giant-blockout.js — Sunset Giant SILHOUETTE BLOCKOUT (shape first, no surface). Each variant is DATA only:
+scripts/v2/giant-eye-sweep.js — POLISH 2 (D1) eye-core candidates: ONE page load, the hook (HOOK_POWER frame C, full-res eye mask) + the
+scripts/v2/giant-horn.js — PURE ram-horn curve for the Sunset Giant (Caprinae: argali / bighorn). No three import: node tests + the page.
+scripts/v2/giant-polish-data.js — Sunset Giant POLISH (acting-ready): writes the NAMED POSE presets + the expression close-up jobs as data
+scripts/v2/giant-pose-lib.js — PURE pose kit for the Sunset Giant (no three import: node tests + the page). Builds on giant-sdf.js
+scripts/v2/giant-pose.js — Sunset Giant POSE + SCALE + HORNS (grey; the only colour = the two glowing eyes). Data only:
+scripts/v2/giant-sdf.js — PURE smooth-sculpt kit for the Sunset Giant V1.5 blockout (no three import: runs in node tests and in the page).
+scripts/v2/giant-surface-lib.js — Sunset Giant SURFACE (owner brief 2026-12-10): materials + FX on the SAME grey pose form built by
+scripts/v2/giant-v15.js — Sunset Giant V1.5 BODY + FACE BLOCKOUT (grey shape, no surface). Data only:
+scripts/v2/giantprop-lib.js — Sunset Giant PROPORTION checker (look-dev round 4), pure maths. Input = labelled model-space point sets
+scripts/v2/giantprop.js — Sunset Giant PROPORTION checker (look-dev round 4): builds the Giant from parts/icegiant.json through
 scripts/v2/golden.js — S1 LOOK golden set (docs/STUDY_VOLZE.md §9): renders the four 1080×1920 stills of engine/fixtures/golden
 scripts/v2/goldencheck.js — R2c GOLDEN CHECK (`npm run golden:check`; docs/STYLE_LOCK.md, owner 2026-12-04). The style lock is enforced by re-rendering the golden set
 scripts/v2/governor-sheet.js — Phase 1F: THE GOVERNOR's review cells (engine/governor.html): turntable (front, ¾, side, back),
@@ -518,6 +557,7 @@ scripts/v2/herocolour.js — HERO v2 RENDERED-colour calibration (owner H1b roun
 scripts/v2/herohead.js — HERO v2 HEAD gate + turntable (docs/hero/HERO_V2.md HEAD; engine/fixtures/hero):
 scripts/v2/hookworld-towns.js — HOOK-WORLD town discovery previews (farm request word `hookworld discover`): reads <cache>/towns.json (roblox-fetch --towns-discover),
 scripts/v2/hookworld.js — HOOK-WORLD look-dev renders (THE LAST FLOOR; engine/fixtures/lastfloor/hookworld.html, farm request word `hookworld`): tiles W1–W9 at 540 × 
+scripts/v2/icegiant-lookdev.js — Sunset Giant GIANT LOOK-DEV: writes the look-dev specs (stories/sunset-game/lookdev/*.json; world =
 scripts/v2/joints.js — L3 R6 JOINT GATE (owner rule PRODUCTION §B1): every authored R6 key (engine/r6keys.js, key / settle / antic),
 scripts/v2/kit2-fixtures.js — tuft 2B kit fixtures → engine/fixtures/beasts2/*.json (+ picks.json): every shot on camera 'cine'
 scripts/v2/kit2-gates.js — tuft 2B gates (browser + numbers) → review/beasts/kit2-gates.json (sections merged by --only).
@@ -527,9 +567,14 @@ scripts/v2/kraken.js — KRAKEN-1b renders (engine/fixtures/fleet/?kraken; farm 
 scripts/v2/layout.js — node scripts/v2/layout.js <episode.json> → the laid-out shots (engine/timeline.js) as JSON on stdout, for the Python tools.
 scripts/v2/lf-cast.js — THE LAST FLOOR CAST look-dev frames (farm). Reads cast/lastfloor.json (scripts/v2/lf-cast-pick.py) + cast/hero-beanie.json, drives
 scripts/v2/lf-cast5.js — THE LAST FLOOR CAST 5 candidate renders (farm word lfcast5; owner 2026-12-15, LESSONS 19: see before you pin).
+scripts/v2/lf-clay.js — BOARD v2 PREP (THE LAST FLOOR): the CLAY CHECK. Given a board layout.json, every shot's FIRST frame is rendered in the real engine at 270x48
+scripts/v2/lf-dress.js — WORLD DRESSING proof (THE LAST FLOOR): the 5 ESTABLISH frames Reel 3 opens each place with, rendered THROUGH the reel pages
 scripts/v2/lf-hook-previs.js — HOOK PREVIS (THE LAST FLOOR, PICTURE_LOCK rows 1–3; the plan stories/last-floor/hook-shots.json), modelled on the sea-rope
+scripts/v2/lf-props-faces.js — BOARD v2 PREP (THE LAST FLOOR): the proof of the five new props + the face map v2, rendered in the REAL engine through the same clay path
 scripts/v2/lf-sets.js — W-SETS look-dev frames (THE LAST FLOOR; stories/last-floor/PROMPT-SETS.md), rendered THROUGH the hook-world page
 scripts/v2/lf-sets2.js — W-SETS 2 look-dev frames (THE LAST FLOOR; stories/last-floor/PROMPT-SETS2.md), rendered THROUGH the hook-world page
+scripts/v2/lf-world-export.js — BOARD v2 PREP (THE LAST FLOOR): WORLD EXPORT (opt-in, a pure READ of the real pages) -> stories/last-floor/board/world.json in BOARD
+scripts/v2/lfpage.js — BOARD v2 PREP shared loader (THE LAST FLOOR): a board layout.json -> a CLAY spec (engine/lflayout.js layoutSpecLF {clay: true}: one base cut
 scripts/v2/lib6.js — the set library as brief2spec sees it (P4): which locations, anchors and props already exist.
 scripts/v2/look-ab4.js — format v4 Phase 2 sheet: review/v4/look-ab-390.png. The v4look fixture, today vs v4, comedy and
 scripts/v2/look-gate.js — Look Signature gate (city): cityDay2 × outline off / classic / classicPlus on the four key-art cameras,
@@ -547,6 +592,7 @@ scripts/v2/ocean.js — SEA-1 OCEAN KIT renders (engine/fixtures/ocean): the 6 r
 scripts/v2/oceangate.js — SEA-1 OCEAN KIT gates (parts/ocean.js). Exit 1 on any FAIL.
 scripts/v2/pile-solve.js — node scripts/v2/pile-solve.js → engine/pile6.json (frozen; engine/story6.js reads it). E2b: the pile is ONE soft mound — a dome (radius ≈ 5,
 scripts/v2/plan.js — npm run v2:plan -- --story <slug> [--spec <episode.json>] [--cues <cues.json>]   (docs/V2_BRIEF.md §5.2)
+scripts/v2/planlf.js — v2:plan for specs with `preset: 'lastfloor'` (REEL 1; plan.js hands over to it, opt-in by the spec).
 scripts/v2/pose-gates.js — format v5 snappy poses: measured distinctness (geometry, no browser) + the 390 px sheet.
 scripts/v2/preflight.js — npm run v2:preflight — re-checks the environment facts in docs/V2_BRIEF.md §3 (~10 s) and prints one JSON object.
 scripts/v2/probe-cams.js — node scripts/v2/probe-cams.js --spec <episode.json> --in probes.json : for each {n, cam?: {position, target, fov}} renders frame n
@@ -554,6 +600,8 @@ scripts/v2/r6-sheet.js — R6 rig key-pose sheet → review/r6/verbs.png (≤ 16
 scripts/v2/railreport.js — CAMERA V2 flight rail report for a format 8 spec (engine/flight.js through engine/episode.js, the real scene's
 scripts/v2/read.js — npm run v2:read -- --story <slug> [--spec <episode.json>] [--out <json>]   (owner readability checks, egg preview pass 2)
 scripts/v2/realism.js — Phase R spike measure: for each location (street-procedural, street-cc0) renders the 3 test shots,
+scripts/v2/reel-shards.js — split a multi-location episode into ≤ N farm render shards (REEL 1). Each shard = ONE location page
+scripts/v2/reeltxt.js — reel.txt: one line per CUT (docs/CAMERA.md "report only"), opt-in for `camera: 'gneef'` specs (REEL 2, THE LAST FLOOR).
 scripts/v2/render.js — render an episode's frames (docs/V2_BRIEF.md §5.4).
 scripts/v2/rig1.js — RIG-1 look-dev renders (THE LAST FLOOR; engine/fixtures/lastfloor/, farm request word `rig1`): the 14 tiles T1–T14 at 540 × 960
 scripts/v2/rig2.js — RIG-2 look-dev renders (THE LAST FLOOR; engine/fixtures/lastfloor/rig2.html, farm request word `rig2`): the 15 tiles T1–T15 at 540 × 960
@@ -576,6 +624,7 @@ scripts/v2/skytest.js — KRAKEN-1d SKY TEST: H4 (the fleet's HERO34) and D1 (th
 scripts/v2/smoothgate.js — R2b2 SMOOTHNESS GATE (owner 2026-12-04; sibling of v2:joints, pure node; Roblox clips from the gitignored
 scripts/v2/stability.js — npm run v2:stability -- --story <slug> | --spec <episode.json>     (docs/V2_BRIEF.md Amendment A1, Part A)
 scripts/v2/store-import.js — CAST-2 B: CREATOR STORE CHARACTER IMPORTER (new kit, opt-in; farm only, D6: every Roblox file stays in the farm cache).
+scripts/v2/sunset-location.js — writes parts/locations/sunsetPlaza.json (Sunset Game GIANT LOOK-DEV) from parts/locations/festivalPlaza.json:
 scripts/v2/testpark-gates.js — E1b measured gates on testPark specs (in-page, on the frame the renderer just drew).
 scripts/v2/tex4.js — writes the format v4 surfaces to the disk cache (renders/cache/tex4/<name>-512.bin) so renders load
 scripts/v2/titan-preset.js — tuft 2B (P3B rebuild, owner spec): writes beasts/TITAN.json (data on the QUAD rig, engine/beast.js). A bull-gorilla

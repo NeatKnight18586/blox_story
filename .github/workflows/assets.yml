@@ -1625,6 +1625,55 @@ jobs:
           git add review/last-floor
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
           git diff --cached --quiet || { git commit -m "BOARD REEL (THE LAST FLOOR): farm reel + vs-board sheets + reel.txt + fixlist (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4; do git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 10)); done; }
+  # BOARD v2 PREP (THE LAST FLOOR; request keyword `lfgeo`): ONE job on the board reel's pages (lfbBase / lfbTiers / lfbSky, &dress=1&board=1): restores the BOARD REEL
+  #   cache + fetches what the pages need, then scripts/v2/lf-world-export.js (stories/last-floor/board/world.json + review/last-floor/world-check.json, the self-check),
+  #   scripts/v2/lf-props-faces.js (review/last-floor/props-faces.png) and scripts/v2/lf-clay.js on board v1 shots 1-12 (review/last-floor/clay-v1-p1.png); NO reel.
+  #   ALWAYS commits (never assets/roblox).
+  lfgeo:
+    needs: lfsetsreq
+    if: contains(needs.lfsetsreq.outputs.line, 'lfgeo')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - uses: actions/cache/restore@v4
+        with: {path: renders/cache/assets, key: 'cc0-${{ hashFiles(''assets/realism.json'') }}'}
+      - uses: actions/cache/restore@v4
+        with: {path: assets/roblox, key: 'roblox-lfgeo-none', restore-keys: "roblox-lfboard-\nroblox-lfdress-\nroblox-lfreel2-\nroblox-"}
+      - name: Fetch (Face Pack, hero, cast pins, Roots town, tier sections, market) + the CC0 cache
+        env: {ROBLOX_API_KEY: '${{ secrets.ROBLOX_API_KEY }}'}
+        run: |
+          mkdir -p renders/lfgeo review/last-floor; npm ci
+          TSE="$RUNNER_TEMP/tse"; SHA=$(python3 -c "import json; print(json.load(open('data/roblox.json'))['tse']['commit'])")
+          git init -q "$TSE" && git -C "$TSE" fetch -q --depth 1 https://github.com/CocajolaOffical/town-story-engine "$SHA" && git -C "$TSE" checkout -q FETCH_HEAD
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --verify --facepack --report renders/lfgeo/roblox.json | tail -3
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --cast --report renders/lfgeo/hero.json | tail -3
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --pinned lastfloorCast3 --store --report renders/lfgeo/pinned.json 2>&1 | tail -20 | tee renders/lfgeo/pinned.txt
+          node scripts/v2/roblox-fetch.js --tse "$TSE" --towns --report renders/lfgeo/towns.json | tail -8
+          for S in setsMist2 setsRain2 setsWhite2 setsGold2 dressMarket; do node scripts/v2/roblox-fetch.js --tse "$TSE" --towns-discover --section $S --report renders/lfgeo/discover-$S.json 2>&1 | tail -6 | tee -a renders/lfgeo/prep.txt; done
+          for i in 1 2 3 4; do python3 scripts/v2/fetch-assets.py && break; echo "fetch-assets retry $i"; sleep $((i * 20)); done
+          npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
+      - name: Save the cache under this run's own key
+        if: always()
+        uses: actions/cache/save@v4
+        with: {path: assets/roblox, key: 'roblox-lfgeo-${{ github.run_id }}-${{ github.run_attempt }}'}
+      - name: World export + self-check, props + faces, clay check (board v1 1-12)
+        run: |
+          pip install --break-system-packages pillow >/dev/null 2>&1 || pip install pillow
+          node scripts/v2/lf-world-export.js 2>&1 | tail -40 | tee review/last-floor/world-export-log.txt || true
+          node scripts/v2/lf-props-faces.js 2>&1 | tail -70 | tee review/last-floor/props-faces-log.txt || true
+          node scripts/v2/lf-clay.js --shots 1-12 --ver v1 2>&1 | tail -30 | tee review/last-floor/clay-v1-log.txt || true
+      - name: BOARD v2 PREP commit (always) - world.json, sheets, logs, even on failure
+        if: always()
+        run: |
+          git config user.name "NeatKnight18586"; git config user.email "276792142+NeatKnight18586@users.noreply.github.com"
+          cat renders/lfgeo/*.txt > review/last-floor/world-prep-log.txt 2>/dev/null || true
+          find review/last-floor -type f -size +20M -print -delete
+          git add review/last-floor stories/last-floor/board/world.json 2>/dev/null || git add review/last-floor
+          if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
+          git diff --cached --quiet || { git commit -m "BOARD v2 PREP (THE LAST FLOOR): world.json + self-check, props-faces, clay v1 (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4; do git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 10)); done; }
   # WORLD DRESSING (THE LAST FLOOR; request keyword `lfdress`): ONE job. Restores the REEL 2 cache, fetches what the reel pages need (Face Pack, hero, cast pins,
   #   Roots town, the W-SETS 2 sections) + the Roots market stalls (--towns-discover --section dressMarket), then scripts/v2/lf-dress.js renders the 5 ESTABLISH
   #   frames through the reel pages (engine/presets/lastfloor.js PAGES, &dress=1) → review/last-floor/dress-establish.png (<= 1600 px) + dress/dress.json + logs;

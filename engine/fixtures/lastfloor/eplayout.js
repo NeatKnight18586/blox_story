@@ -3,7 +3,7 @@
 // (pos / yaw / pose / face). Shots 1–3 = the approved hook tiles R1a / R2b / R3b as they are (+ the board's punch-in). Deviation ONLY to clear a hard gate
 // (an actor inside the bark: pushed out to the bark surface; the camera inside geometry: moved ≤ 1.5 studs) and logged per cut. Everything missing is a
 // logged STAND-IN (never silent). window.__episode = {ready, renderFrame, planShot, shots, layoutLog}
-import {toEngine, yawEngine, fromEngine, camAt, POSE, CROWD_POSE, FACE, GIANT_POSE, SCARF, D} from '../../lflayout.js';
+import {toEngine, yawEngine, fromEngine, camAt, POSE, CROWD_POSE, FACE, GIANT_POSE, SCARF, D, faceOf2, CLEAR, matchShot} from '../../lflayout.js';
 import {samplePose, applyPoseSample, PIVOTS} from '../../poses.js';
 import {setFace6} from '../../../avatar-style/faces6.js';
 import {TIERLIGHT} from '../../presets/lastfloor.js';
@@ -16,9 +16,11 @@ export async function installLayout(host, spec) {
   const {T, renderer, camera, scene, TILES, errors} = host, L = host.layout; if (!L) throw new Error('layout: this page has no layout host (hookworld / rig3c &board=1)');
   const fps = spec.fps ?? 30, all = layoutShots(spec), mine = s => s.loc === spec.location, shots = all, here = all.filter(mine), HW = L.page === 'hookworld';
   const LOG = {}, log = (id, m) => (LOG[id] ??= []).push(m);
+  // BOARD v2 PREP (opt-in: spec.v2 = a board v2 layout or a clay spec): the face map v2, the new props, the cloud clear, the MATCH GATE, world.json export (lfworld.js)
+  const V2 = !!(spec.v2 || spec.clay), W2 = V2 ? await import('./lfworld.js') : null, P2 = V2 ? await import('./lfprops.js') : null, wctx = {T, scene, renderer, camera, L, errors, TD: null};
   L.setSun?.();
   // ---- anchors (board origin + the engine azimuth of the board's -z), one per scene ----
-  const {DRESS} = HW ? await import('./dress.js') : {DRESS: null}, SETS2 = HW && L.SETSR ? (await import('./sets2.js')).SETS2 : null, TD = HW ? await import('../../../parts/tierdeck.js') : null;
+  const {DRESS} = HW ? await import('./dress.js') : {DRESS: null}, SETS2 = HW && L.SETSR ? (await import('./sets2.js')).SETS2 : null, TD = HW ? await import('../../../parts/tierdeck.js') : null; wctx.TD = TD;
   const tierG = t => L.stalk.tiers.find(g => g.name === 'tier-' + t);
   const ANCH = {};
   function anchorOf(sc) { if (ANCH[sc]) return ANCH[sc]; let A = null;
@@ -63,6 +65,36 @@ export async function installLayout(host, spec) {
     if (g) g.visible = false; return (PROPS[key] = g); }
   const STANDIN_PROP = {birthday: 'birthday balloons (no balloon prop in the kit)', notches: 'climb notches on the bark (not in the kit)', bighand: "the giant's open hand stands in (openHand pose)", tub: 'the roof tub does not slide off (static on the palace roof, scaled up)', empty: null};
   for (const z of cutsHere) for (const k of z.props ?? []) await propOf(k, z.scene);
+  // ---- BOARD v2 props (opt-in): 'ladder' | 'plank' | 'balloons' | 'notches' | 'tub' (the Gold roof tub, state tubSlide) or {kind, pos (board), yaw (board), ...builder options} ----
+  const PROP2 = new Set(['ladder', 'plank', 'balloons', 'notches', 'tub', 'tubslide']), P2B = {};
+  function props2(id, z, A, cast, undo) { for (const k of z.props ?? []) { const o = typeof k === 'object' ? k : {kind: k}; if (!PROP2.has(o.kind)) continue;
+      if (o.kind === 'tub' || o.kind === 'tubslide') { const gold = L.SETSR?.dress?.('gold', 0), tub = gold?.tub, cs = gold?.crest; if (!tub) { log(id, 'MISSING prop tub: the Gold roof tub is not on this page'); continue; }
+        const st = tub.userData.slide; if (!st) { tub.updateMatrixWorld(true); } const tw = tub.getWorldPosition(new T.Vector3()), cc = cs ? new T.Box3().setFromObject(cs).getCenter(new T.Vector3()) : tw.clone().add(new T.Vector3(1, 0, 0)), dir = [tw.x - cc.x, 0, tw.z - cc.z];
+        const bb = cs ? new T.Box3().setFromObject(cs) : null, run = bb ? Math.max(4, Math.min(30, Math.abs(dir[0]) > Math.abs(dir[2]) ? (dir[0] > 0 ? bb.max.x - tw.x : tw.x - bb.min.x) : (dir[2] > 0 ? bb.max.z - tw.z : tw.z - bb.min.z)) + 1.5) : 8;
+        cur_tub = {tub, ctx: {dir, run}}; undo.push(() => P2.tubSlide(T, tub, 0, {dir, run})); log(id, `prop tub: the Gold roof tub slides (tubSlide ${JSON.stringify(z.state?.tubSlide ?? 0)}, run ${run.toFixed(1)} studs to the roof edge)`); continue; }
+      const who = cast.find(c => c.who === 'hero') ?? cast[0], bp = o.pos ?? who?.pos ?? z.cam.look, ax = A.o, g = P2[o.kind](T, o); g.name = 'lfw-' + o.kind; let pos, yaw;
+      const e0 = toEngine(A, bp), az = Math.atan2(e0[0] - ax[0], e0[2] - ax[2]), rb = barkR(ax, az, e0[1] + 2.5) ?? Math.hypot(e0[0] - ax[0], e0[2] - ax[2]), out = [Math.sin(az), 0, Math.cos(az)];
+      if (o.pos && o.yaw != null) { pos = e0; yaw = yawEngine(A, o.yaw) * D; }
+      else if (o.kind === 'ladder') { pos = [ax[0] + out[0] * (rb + 3.4), e0[1], ax[2] + out[2] * (rb + 3.4)]; yaw = az; }              // the foot 3.4 studs out from the bark, leaning in (local -z = into the bark)
+      else if (o.kind === 'notches') { pos = [ax[0] + out[0] * (rb + .1), e0[1] - 1, ax[2] + out[2] * (rb + .1)]; yaw = az; }           // on the bark surface, out of it = +z
+      else if (o.kind === 'plank') { pos = [e0[0], e0[1] - .35, e0[2]]; yaw = az + Math.PI / 2; }                                       // under the feet, along the bark (the bridge to the next leaf)
+      else { pos = [e0[0] + out[2] * .9, e0[1] + 3.1, e0[2] - out[0] * .9]; yaw = az; }                                                 // balloons: the strings meet at the hand
+      g.position.set(...pos); g.rotation.y = yaw; scene.add(g); g.updateMatrixWorld(true); undo.push(() => { scene.remove(g); }); (P2B[id] ??= []).push({kind: o.kind, obj: g});
+      log(id, `prop ${o.kind} (v2 primitive) at engine ${pos.map(v => v.toFixed(1))}${o.pos ? ' (board mark)' : ' (default: the ' + (who?.who ?? 'look') + '\'s mark' + (['ladder', 'notches'].includes(o.kind) ? ', on the bark' : '') + ')'}`); } }
+  let cur_tub = null;
+  // ---- the MATCH GATE (opt-in: the board shot's `expect`): measured boxes (ID buffer) of the current frame ----
+  function targetsOf(z) { const tg = {}, reg = () => W2.registry(wctx), gp = () => W2.giantParts(wctx);
+    for (const e of z.expect ?? []) { const id = e.id;
+      if (id === 'hero') tg[id] = {objects: [L.hero.root]};
+      else if (roles[id]) tg[id] = {objects: [roles[id].root]};
+      else if (id.startsWith('giant.')) { const P = gp(), k = id.slice(6), b = k === 'hand' ? (P?.handR ?? P?.handL) : k === 'arm' ? (P?.armR ?? P?.armL) : P?.[k]; if (b) tg[id] = {proxies: [b], exclude: [L.giant.group]}; }
+      else if (id === 'giant' && L.giant) tg[id] = {objects: [L.giant.group]};
+      else if (id.startsWith('set:')) { const n = id.slice(4), R = reg(), u = R.units.find(q => q.name === n) ?? R.leaves.find(q => q.name === n); if (u) tg[id] = {proxies: [{c: u.c, s: u.s, yaw: u.yaw}], exclude: u.objs};
+        else if (R.units.some(q => q.split === n)) { const us = R.units.filter(q => q.split === n); tg[id] = {proxies: us.map(q => ({c: q.c, s: q.s, yaw: q.yaw})), exclude: us[0].objs}; } }
+      else if (id === 'town' || id === 'crowd') { const g = Object.entries(crowds).find(([k]) => k.startsWith(z.n + '|'))?.[1]; if (g) tg[id] = {objects: [g]}; }
+      if (!tg[id]) log(z.idd ?? '', `MATCH: expect ${id} has no object on this page`); }
+    return tg; }
+  function matchNow(z, L0) { const m = W2.idMeasure(wctx, targetsOf(z)); return matchShot(z.expect, m, {std: L0.std, mean: L0.mean}); }
   // ---- cut state ----
   let cur = null;
   const shotAt = f => shots.findLast(s => f >= s.start) ?? shots[0];
@@ -70,7 +102,7 @@ export async function installLayout(host, spec) {
   function hideAll() { for (const a of managed()) a.root.visible = false; for (const g of Object.values(crowds)) g.visible = false; for (const g of Object.values(PROPS)) if (g) g.visible = false;
     for (const k of Object.values(host.actors?.().kids ?? {})) if (k?.root) k.root.visible = false;
     const rc0 = scene.getObjectByName('dress-crowd-roots'); if (rc0) rc0.visible = true; }
-  function close() { if (cur) { try { cur.r?.after?.(); } catch (e) { errors.push('after: ' + e.message); } } cur = null; }
+  function close() { if (cur) { try { cur.r?.after?.(); } catch (e) { errors.push('after: ' + e.message); } for (const f of (cur.undo2 ?? []).reverse()) { try { f(); } catch (e) { errors.push('undo: ' + e.message); } } } cur = null; }
   function setupCut(s, f, w, h) { const z = s.lay, id = s.id, t = (f - s.start) / fps, uShot = Math.min(1, Math.max(0, (f / fps - z.shotT0) / Math.max(.05, z.shotDur)));
     host.prep(w, h);
     if (z.hook) {   // the approved hook tile (R1a static; R2b / R3b move in u), then the board's punch (fov) + roll
@@ -85,19 +117,20 @@ export async function installLayout(host, spec) {
       if (!HW && (z.props ?? []).includes('bighand')) { L.giantStage?.('openHand'); log(id, STANDIN_PROP.bighand); }
       if ((z.props ?? []).includes('empty')) { const rc0 = scene.getObjectByName('dress-crowd-roots'); if (rc0) rc0.visible = false; log(id, 'the square emptied (the dressed Roots crowd hidden), as the board'); }
       let townAlt = 0;
-      for (const c of cast) { if (c.who === 'giant') { const g = L.giant?.group; if (g) { const gp = g.getWorldPosition(new T.Vector3()).toArray(), bp = toEngine(A, c.pos); log(id, `giant: the locked hug stays where the page stands him (board mark ${Math.hypot(gp[0] - bp[0], gp[2] - bp[2]).toFixed(0)} studs away horizontally, ${(gp[1] - bp[1]).toFixed(0)} vertically); pose ${GIANT_POSE[c.pose] ?? c.pose}; face: the giant's own (no face set)`); } continue; }
+      for (const c of cast) { if (c.who === 'giant') { const g = L.giant?.group; if (g) { const gp = g.getWorldPosition(new T.Vector3()).toArray(), bp = toEngine(A, c.pos); log(id, `giant: the locked hug stays where the page stands him (board mark ${Math.hypot(gp[0] - bp[0], gp[2] - bp[2]).toFixed(0)} studs away horizontally, ${(gp[1] - bp[1]).toFixed(0)} vertically); pose ${GIANT_POSE[c.pose] ?? c.pose}; face: ${V2 ? (c.face === 'smile' || c.face === 'happy' ? 'the v2 giant smile (mouth-corner bones, lfprops.js giantSmile)' : 'the giant\'s own') : 'the giant\'s own (no face set)'}`); if (V2 && L.giant) P2.giantSmile(T, L.giant, c.face === 'smile' || c.face === 'happy' ? 1 : 0); } continue; }
         if (c.who === 'town' && HW) { const g = crowds[`${z.n}|${z.scene}`]; if (g) { g.visible = true; } continue; }
         const who = c.who === 'town' ? 'new13' : c.who, a = actorOf(who); if (!a) { errors.push(`${id}: cast ${c.who} missing`); log(id, `MISSING cast ${c.who}`); continue; }
         if (c.who === 'town') log(id, 'town kid = the NEW13 cast actor (stand-in: no crowd builder on the giant page)');
         const p = place(id, z.scene, c, (z.props ?? []).includes('firstleaf') && c.who === 'hero'); if (p.dev) devs.push({who: c.who, at: c.pos, dev: p.dev}); const verb = (z.insPose?.[c.who]) ?? POSE[c.pose] ?? 'idle';
-        a.root.visible = true; staged.push({a, pos: p.pos, yaw: p.yaw * D, verb, k: staged.length}); try { setFace6(a, FACE[c.face] ?? 'neutral'); } catch (e) { log(id, `face ${c.face}: ${e.message}`); }
+        a.root.visible = true; staged.push({a, pos: p.pos, yaw: p.yaw * D, verb, k: staged.length}); try { setFace6(a, V2 ? faceOf2(c.who === 'town' ? 'new13' : c.who, c.face) : FACE[c.face] ?? 'neutral'); } catch (e) { log(id, `face ${c.face}: ${e.message}`); }
         if (!POSE[c.pose]) log(id, `pose ${c.pose}: no clip (idle)`); }
       if (cast.some(c => c.who === 'town') && HW) log(id, `${cast.filter(c => c.who === 'town').length} townsfolk = the dressed crowd figures (look5 poses ${[...new Set(cast.filter(c => c.who === 'town').map(c => CROWD_POSE[c.pose] ?? 'idle'))].join('/')}; Face Pack mix, faces not set per person; ${SCARF(z.scene)} scarves)`);
-      for (const k of z.props ?? []) { const g = PROPS[k + '|' + z.scene]; if (g) g.visible = true; else if (STANDIN_PROP[k]) log(id, 'STAND-IN prop: ' + STANDIN_PROP[k]); }
+      const undo2 = []; if (V2) props2(id, z, A, cast, undo2);
+      for (const k of z.props ?? []) { if (V2 && (typeof k === 'object' || PROP2.has(k))) continue; const g = PROPS[k + '|' + z.scene]; if (g) g.visible = true; else if (STANDIN_PROP[k]) log(id, 'STAND-IN prop: ' + STANDIN_PROP[k]); }
       // the camera follows a pushed-out actor it is looking at (rigid: the board picture kept), else stays exactly at the board's
       const lk = z.cam.look, near = x => Math.hypot(lk[0] - x.at[0], lk[1] - x.at[1] - 3, lk[2] - x.at[2]), hit = devs.filter(x => near(x) < 12).sort((a, b) => near(a) - near(b))[0]; const shift = hit?.dev ?? [0, 0, 0];   // the subject = the moved actor nearest the board's look point
       if (hit) log(id, `camera moved ${Math.hypot(...shift).toFixed(2)} studs with ${hit.who} (rigid: the framing kept)${Math.hypot(...shift) > 1.5 ? ' (OVER the 1.5 limit)' : ''}`);
-      cur = {id, A, staged, shift, camFix: null, tiltTo: z.tilt?.to ?? null, uLand: z.tilt?.uLand ?? 1, heroOn: staged.some(b => b.a === L.hero)}; }
+      cur = {id, A, staged, shift, camFix: null, tiltTo: z.tilt?.to ?? null, uLand: z.tilt?.uLand ?? 1, heroOn: staged.some(b => b.a === L.hero), undo2, clear: V2 && z.clear != null ? +z.clear || CLEAR.r : null, tub: cur_tub}; cur_tub = null; }
     L.hero.root.visible = cur.heroOn;   // the page's prep shows the hero every frame: only where the board has him
     // acting: the clip sampled in time (never one held pose)
     for (const b of cur.staged) { applyPoseSample(b.a, samplePose(b.verb, t + b.k * .37), {position: b.pos, yaw: b.yaw}); b.a.root.updateMatrixWorld(true); }
@@ -113,7 +146,10 @@ export async function installLayout(host, spec) {
         if (!done) log(id, `camera inside geometry (${cl} stud): no fix within 1.5 studs (left at the board mark)`);
         camera.position.set(...pos.map((v, i) => v + cur.camFix[i])); camera.lookAt(...look.map((v, i) => v + cur.camFix[i])); if (P.roll) camera.rotateZ(P.roll * D); camera.updateMatrixWorld(true); } }
     const focus = Math.hypot(...look.map((v, i) => v - pos[i]));
-    return {r: {focus, fogGate: !HW, dressed: true}, post: {dofK: dofOfSize(SIZE[z.size] ?? 'ms'), focus, bloom: 1, ...(TIERLIGHT[z.light] ?? {})}}; }
+    if (V2 && cur.tub && z.state?.tubSlide) { const [k0, k1] = [].concat(z.state.tubSlide).length > 1 ? z.state.tubSlide : [0, +z.state.tubSlide]; P2.tubSlide(T, cur.tub.tub, k0 + (k1 - k0) * uShot, cur.tub.ctx); }
+    if (cur.clear != null && !cur.cleared) { cur.cleared = true; const C = W2.cloudClear(wctx, {pos: camera.position.toArray(), look}, cur.clear); cur.undo2.push(C.undo); log(id, C.log);
+      if (HW && L.aerial?.set) { L.aerial.set(CLEAR.haze); cur.undo2.push(() => L.aerial.set(1)); log(id, `haze x${CLEAR.haze} for the cut (cloud clear)`); } }
+    return {r: {focus, fogGate: !HW && cur.clear == null, dressed: true}, post: {dofK: dofOfSize(SIZE[z.size] ?? 'ms'), focus, bloom: 1, ...(TIERLIGHT[z.light] ?? {})}}; }
   // the exposure floor (as REEL 2): a cut whose first frame's luma mean is under .41 is lifted once (≤ 1.7×)
   function luma(w, h) { const c = renderer.domElement, g = document.createElement('canvas'); g.width = w; g.height = h; const x = g.getContext('2d'); x.drawImage(c, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data;
     let s = 0, s2 = 0, n = w * h, white = 0; for (let i = 0; i < n; i++) { const v = (.2126 * d[i * 4] + .7152 * d[i * 4 + 1] + .0722 * d[i * 4 + 2]) / 255; s += v; s2 += v * v; if (v > .93) white++; } const m = s / n; return {mean: +m.toFixed(3), std: +Math.sqrt(Math.max(0, s2 / n - m * m)).toFixed(3), white: +(white / n).toFixed(3)}; }
@@ -131,13 +167,29 @@ export async function installLayout(host, spec) {
         if (Lm.mean < .04 || Lm.std < .012) hard.push(`black / empty frame at ${f} (luma mean ${Lm.mean}, std ${Lm.std})`);
         if (typeof cl.min === 'number' && cl.min < .3) hard.push(`camera inside geometry at ${f} (nearest surface ${cl.min} stud)`); else if (typeof cl.min === 'number' && cl.min < 2) soft.push(`camera clearance ${cl.min} < 2 studs at ${f}`);
         if (lg && lg.gap > .3) hard.push(`detached limb at ${f} (${lg.at} ${lg.gap} stud off its socket)`);
-        if (Lm.white > .3) soft.push(`white-out ${(Lm.white * 100).toFixed(0)} % at ${f}`); if (Lm.mean < .38) soft.push(`luma ${Lm.mean} < .38 at ${f}`); }
+        if (Lm.white > .3) soft.push(`white-out ${(Lm.white * 100).toFixed(0)} % at ${f}`); if (Lm.mean < .38) soft.push(`luma ${Lm.mean} < .38 at ${f}`);
+        if (V2 && s.lay.expect?.length && f !== s.start + Math.floor(s.frames / 2)) { const M = matchNow({...s.lay, idd: s.id}, Lm); g.match = M; for (const x of M.fails) hard.push(`MATCH at ${f}: ${x}`); } }
       catch (e) { hard.push(String(e.message)); g = {f, error: e.message}; }
       frames.push(g); }
     for (const m of LOG[s.id] ?? []) if (/RENDER ERROR|MISSING/.test(m)) hard.push(m);
-    close(); return {id: s.id, loc: spec.location, setup: `board ${s.lay.n} ${s.lay.name}`, move: s.move, size: s.size, hard: [...new Set(hard)], soft: [...new Set(soft)], frames, log: [...new Set(LOG[s.id] ?? [])], standin: s.lay.standin}; }
+    close(); return {id: s.id, loc: spec.location, setup: `board ${s.lay.n} ${s.lay.name}`, move: s.move, size: s.size, hard: [...new Set(hard)], soft: [...new Set(soft)], frames, log: [...new Set(LOG[s.id] ?? [])], standin: s.lay.standin,
+      ...(V2 && s.lay.expect?.length ? {match: {shot: s.lay.n, pass: !frames.some(q => q.match && !q.match.pass), first: frames[0]?.match ?? null, last: frames[2]?.match ?? null}} : {})}; }
+  // ---- BOARD v2 PREP (opt-in): the clay frame of a cut (its FIRST frame) + its match; world.json of this page's scenes; the engine pixel boxes for the export self-check ----
+  function clayShot(i, w = 270, h = 480) { const s = shots[i]; let png = null, err = null, match = null, Lm = null;
+    try { const {r, post} = setupCut(s, s.start, w, h); drawCut(w, h, r, post); png = renderer.domElement.toDataURL('image/png'); Lm = luma(90, 160); if (s.lay.expect?.length) match = matchNow({...s.lay, idd: s.id}, Lm);
+      const cl = host.clearance?.()?.min; if (typeof cl === 'number' && cl < .3) err = `camera inside geometry (${cl} stud)`; }
+    catch (e) { err = e.message; } const out = {id: s.id, shot: s.lay.n, scene: s.lay.scene, png, error: err, luma: Lm, match, log: [...new Set(LOG[s.id] ?? [])], cam: camera.position.toArray().map(v => +v.toFixed(2)), fov: +camera.fov.toFixed(2)}; close(); return out; }
+  function exportWorld(scenes) { const out = {}; L.setSun?.(); if (HW) { L.aerial?.set?.(1); L.showTownSide?.(0, 115); }
+    for (const sc of scenes) { try { out[sc] = W2.exportScene(wctx, sc, anchorOf(sc)); } catch (e) { out[sc] = {error: e.message + ' ' + (e.stack ?? '').split('\n')[1]}; } } out.__notes = W2.registry(wctx).notes; return out; }
+  // the engine's own pixel boxes of named units (rendered alone, no occlusion) at a board camera: [{scene, cam (board), names}] -> {name: box}
+  function worldCheck(items, w = 270, h = 480) { const out = []; host.prep(w, h);
+    for (const it of items) { const A = anchorOf(it.scene), pos = toEngine(A, it.cam.pos), look = toEngine(A, it.cam.look); camera.position.set(...pos); camera.up.set(0, 1, 0); camera.lookAt(...look); camera.fov = it.cam.vfov; if (it.cam.roll) camera.rotateZ(it.cam.roll * D);
+      camera.aspect = w / h; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); scene.updateMatrixWorld(true); const R = W2.registry(wctx), tg = {};
+      for (const n of it.names) { if (n === '@stalk') { tg[n] = {objects: [L.stalk.stalk], clipY: it.stalkY ? it.stalkY.map(y => y + A.o[1]) : null}; continue; } const u = R.units.find(q => q.name === n); if (!u) continue; if (u.split) continue; tg[n] = {objects: u.objs}; }
+      out.push({shot: it.shot, scene: it.scene, boxes: W2.idMeasure(wctx, tg, w, h)}); } return out; }
+  function setState(st = {}) { if (st.tubSlide != null && cur?.tub) P2.tubSlide(T, cur.tub.tub, st.tubSlide, cur.tub.ctx); return true; }
   // the anchors in the log (board origin in engine studs + azimuth), once per scene on this page
   for (const z of cutsHere) { try { const A = anchorOf(z.scene); LOG['anchors'] ??= []; const m = `${z.scene}: o ${A.o.map(v => v.toFixed(1))} az ${A.az.toFixed(1)}`; if (!LOG.anchors.includes(m)) LOG.anchors.push(m); } catch (e) { errors.push(e.message); } }
-  const ep = {ready: true, location: spec.location, layout: true, shots: here.map(s => ({id: s.id, start: s.start, frames: s.frames, setup: 'board ' + s.lay.n})), renderFrame, planShot, index: id => shots.findIndex(s => s.id === id), errors, layoutLog: LOG, fromEngine};
+  const ep = {ready: true, location: spec.location, layout: true, ...(V2 ? {v2: true, clayShot, exportWorld, worldCheck, setState, anchors: () => Object.fromEntries(Object.entries(ANCH).map(([k, a]) => [k, {o: a.o, az: a.az}]))} : {}), shots: here.map(s => ({id: s.id, start: s.start, frames: s.frames, setup: 'board ' + s.lay.n})), renderFrame, planShot, index: id => shots.findIndex(s => s.id === id), errors, layoutLog: LOG, fromEngine};
   window.__episode = ep; return ep;
 }
