@@ -238,17 +238,17 @@ function mergeNonIndexed(list, color = false) { const gs = list.map(g => g.index
 
 // AVALANCHE: big soft SHEETS of snow peeling off the shoulder peaks (curved ribbons, soft noisy alpha, wispy lower ends) + a few large slow
 // powder billows where they break (never popcorn). Stateless in t: sheet k's shape is a closed form of (k, t). Model space (under g.root).
-export function createAvalanche(g, {sheets = [], seed = 7, period = 7, billows = 10} = {}) {
+export function createAvalanche(g, {sheets = [], seed = 7, period = 7, billows = 10, stateless = false} = {}) {   // stateless (SUNSET fix round, opt-in): read the rest grid, not last frame's deformed vertices (no feedback / NaN)
   const grp = new T.Group(); grp.name = 'giantAvalanche'; const R = rng(seed), tex = sheetTexture(seed), puff = puffTexture();
   const mat = new T.MeshStandardMaterial({color: '#eef3fb', map: tex, alphaMap: tex, transparent: true, depthWrite: false, side: T.DoubleSide, roughness: .9, metalness: 0, emissive: '#22344f', emissiveIntensity: .35});
   const NU = 8, NV = 22, list = sheets.map((s, k) => { const geo = new T.PlaneGeometry(1, 1, NU, NV), m = new T.Mesh(geo, mat); m.name = 'avalancheSheet'; m.frustumCulled = false; m.renderOrder = 3; grp.add(m);
     const pf = Array.from({length: billows}, () => { const sp = new T.Sprite(new T.SpriteMaterial({map: puff, color: '#e8eef8', transparent: true, depthWrite: false, opacity: .5})); sp.name = 'avalanchePuff'; grp.add(sp); return {sp, a: R(), b: R(), c: R()}; });
-    return {s, geo, m, pf, ph: s.phase ?? R()}; });
+    return {s, geo, m, pf, ph: s.phase ?? R(), rest: stateless ? Float32Array.from(geo.attributes.position.array) : null}; });
   const v = new T.Vector3();
   const anchorOf = s => { if (s.peak === undefined) return new T.Vector3(...s.at); const sp = g.parts.peaks[s.peak]?.parent; if (!sp) throw Error('avalanche: no peak ' + s.peak);   // a point on a shoulder peak (bind model coords) → giant root space, following the bone
     g.root.updateMatrixWorld(true); return g.root.worldToLocal(sp.localToWorld(new T.Vector3(...s.at))).divideScalar(1); };
-  function update(t) { for (const {s, geo, pf, ph} of list) { const u = ((t / (s.period ?? period) + ph) % 1 + 1) % 1, p = geo.attributes.position, L = s.len * (.55 + .45 * u), o = anchorOf(s), d = new T.Vector3(...s.dir).normalize(), side = new T.Vector3(...(s.side ?? [1, 0, 0])).normalize();
-      for (let i = 0; i < p.count; i++) { const uu = p.getX(i) + .5, vv = .5 - p.getY(i), a = vv * L, fall = Math.max(0, a - s.slide) ;   // slide along the slope, then curl over and drop
+  function update(t) { for (const {s, geo, pf, ph, rest} of list) { const u = ((t / (s.period ?? period) + ph) % 1 + 1) % 1, p = geo.attributes.position, L = s.len * (.55 + .45 * u), o = anchorOf(s), d = new T.Vector3(...s.dir).normalize(), side = new T.Vector3(...(s.side ?? [1, 0, 0])).normalize();
+      for (let i = 0; i < p.count; i++) { const uu = (rest ? rest[i * 3] : p.getX(i)) + .5, vv = .5 - (rest ? rest[i * 3 + 1] : p.getY(i)), a = vv * L, fall = Math.max(0, a - s.slide) ;   // slide along the slope, then curl over and drop
         const w = s.w * (1 + .9 * vv) * (1 + .15 * Math.sin(uu * 6 + k3(s) + t * .7)), lat = (uu - .5) * w;
         v.copy(o).addScaledVector(d, Math.min(a, s.slide)).addScaledVector(side, lat); v.y -= fall * 1.0 + .35 * fall * fall / Math.max(.3, L) ; v.addScaledVector(d, fall * .35);
         v.y += .06 * Math.sin(uu * 9 + vv * 7 + t) * vv; p.setXYZ(i, v.x, v.y, v.z); }

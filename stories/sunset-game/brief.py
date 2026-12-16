@@ -229,7 +229,7 @@ CUTS = [
  R(66, 'GRANCU', 'emotion', 'close', 'push', 'grandma', 'surprised', verb='arms_cross @ surprised', expr='smirk @ surprised', see=['grandma']),
  R(67, 'SPRWIDE', 'awe', 'wide', 'push', 'hero', 'freeze', see=['hero', 'milo', 'ka', 'kb', 'kc'],
    cast={'hero': (S0[0] - 1.0, S0[1] + 1.0, 100), 'milo': ('run', S0[0] + 1.5, S0[1] + 3.5, 60), 'ka': ('run', S0[0] - 3.0, S0[1] + 5.0, 150), 'kb': ('run', S0[0] + 3.5, S0[1] - 0.5, -30), 'kc': ('run', S0[0] - 2.0, S0[1] - 2.5, 200), 'grandma': None},
-   faces={'ka': 'laugh', 'kb': 'grin', 'kc': 'laugh', 'milo': 'laugh', 'hero': 'smile'}, others={'hero': 'cheer @ freeze'}, n=['fx: petals @ freeze', 'push: .9']),
+   faces={'ka': 'laugh', 'kb': 'grin', 'kc': 'laugh', 'milo': 'laugh', 'hero': 'smile'}, others={'hero': 'cheer @ freeze'}, n=['fx: petals @ freeze', 'push: .97']),
  R(68, 'SPRTOP', 'payoff', 'medium', 'push', 'hero', 'world', expr='smile @ melted', see=['hero', 'milo'], cast={'hero': (S0[0] + 2.0, S0[1], 180), 'milo': (S0[0], S0[1], 180), 'ka': None, 'kb': None, 'kc': None},
    topat=(S0[0] + 1.0, S0[1]), toph=10.5, faces={'milo': 'laugh'}, n=['lie: hero back @ Mine', 'lie: milo laugh @ Mine', 'push: .95']),
 ]

@@ -24,8 +24,8 @@ try {
   for (const seg of segments) {
     const list = []; for (let f = from; f < to; f++) if (!seg.shotIds || seg.shotIds.has(shotOf(f).id)) list.push(f); if (!list.length) continue;
     const page = await browser.newPage({viewport: {width: 360, height: 640}}), errs = [];
-    page.on('pageerror', e => errs.push('pageerror ' + e.message.slice(0, 200))); page.on('console', m => { if (m.type() === 'error') errs.push('console ' + m.text().slice(0, 200)); });
-    page.on('response', r => { if (r.status() >= 400) errs.push(`HTTP ${r.status()} ${r.url().slice(-140)}`); });
+    page.on('pageerror', e => errs.push('pageerror ' + e.message.slice(0, 200))); page.on('console', m => { if (m.type() === 'error' && !m.location().url?.endsWith('/favicon.ico')) errs.push('console ' + m.text().slice(0, 200)); });
+    page.on('response', r => { if (r.status() >= 400 && !r.url().endsWith('/favicon.ico')) errs.push(`HTTP ${r.status()} ${r.url().slice(-140)}`); });
     await page.goto(`${server.url}/engine/episode.html?spec=${encodeURIComponent(seg.specPath)}&aa=0`);
     await page.waitForFunction(() => window.__episode, null, {timeout: Number(process.env.EP_BOOT_MS) || 1800000});
     await page.evaluate(async () => {

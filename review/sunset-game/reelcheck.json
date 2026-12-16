@@ -1,0 +1,80 @@
+{
+ "frames": 6698,
+ "black": [],
+ "flat": [],
+ "holds_over_1_2s": [],
+ "pacing": [
+  {
+   "phase": "opening",
+   "from": 0,
+   "to": 18.0,
+   "cuts": 6.7,
+   "n": 12,
+   "target": [
+    5,
+    7
+   ],
+   "ok": true
+  },
+  {
+   "phase": "montage",
+   "from": 18.0,
+   "to": 48.0,
+   "cuts": 6.0,
+   "n": 18,
+   "target": [
+    5,
+    7
+   ],
+   "ok": true
+  },
+  {
+   "phase": "chase",
+   "from": 48.0,
+   "to": 72.2,
+   "cuts": 6.6,
+   "n": 16,
+   "target": [
+    6,
+    8
+   ],
+   "ok": true
+  },
+  {
+   "phase": "twist",
+   "from": 72.2,
+   "to": 89.4,
+   "cuts": 6.4,
+   "n": 11,
+   "target": [
+    2,
+    4
+   ],
+   "ok": false
+  },
+  {
+   "phase": "climax",
+   "from": 89.4,
+   "to": 97.6,
+   "cuts": 7.3,
+   "n": 6,
+   "target": [
+    6,
+    8
+   ],
+   "ok": true
+  },
+  {
+   "phase": "payoff",
+   "from": 97.6,
+   "to": 111.6,
+   "cuts": 5.0,
+   "n": 7,
+   "target": [
+    2,
+    3
+   ],
+   "ok": false
+  }
+ ]
+}

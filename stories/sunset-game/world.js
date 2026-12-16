@@ -146,7 +146,7 @@ export function build(scene, ctx) {
     const key = new T.DirectionalLight(FL.color ?? '#d6e6ff', FL.i ?? 2); key.position.copy(hp).add(new T.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(200)); key.target = tgt; key.name = 'giantFaceKey';
     const fill = new T.DirectionalLight(FL.color ?? '#d6e6ff', (FL.i ?? 2) * (FL.fill ?? .3)); fill.position.copy(hp).add(new T.Vector3(-Math.sin(az + .9), .25, Math.cos(az + .9)).multiplyScalar(200)); fill.target = tgt; fill.name = 'giantFaceFill'; scene.add(key, fill); }
   if (G.skyGlow) { const hp = g.bones.head.getWorldPosition(new T.Vector3()); scene.userData.skyGlowAt = hp.add(new T.Vector3(0, (G.skyGlow.up ?? 0) * scale, 0)); }   // engine/cinelook spec.skyGlow centres its sky band here
-  const av = G.avalanche ? IG.createAvalanche(g, G.avalanche) : null; if (av) g.root.add(av.group);
+  const av = G.avalanche ? IG.createAvalanche(g, {stateless: true, ...G.avalanche}) : null; if (av) g.root.add(av.group);
   const chestAt = G.birds?.chestRay ? (() => { const cr = G.birds.chestRay, ch = g.bones.chest.getWorldPosition(new T.Vector3()).add(new T.Vector3(0, (cr.up ?? 0) * scale, 0)), f = new T.Vector3(...cr.from); return f.clone().add(ch.sub(f).normalize().multiplyScalar(cr.d)).toArray(); })() : null;   // birds placed on the camera -> chest ray
   const birds = G.birds ? (G.birds.rig ? createRigBirds(G.birds, chestAt) : createBirds(G.birds)) : null; if (birds) scene.add(birds.mesh);
   const blocks = (G.iceBlocks ?? []).map((b, i) => { const m = iceBlock(M, {seed: i + 1, ...b}, GI.RoundedBox); scene.add(m); return m; });
