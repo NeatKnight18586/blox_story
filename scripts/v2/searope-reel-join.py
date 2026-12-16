@@ -89,8 +89,11 @@ lines = [f'REEL sea-rope: {len(shots)} shots, {total} frames at {fps} fps, end {
 lines += [f'frames {len(have)}/{total}; black {len(black)}; clearance min {clearMin}; joint gap max {gaps:.5f}; seams {len(seams)} (max mean abs {g["seams"]["maxMeanAbs"]}); s/frame {g["spfMean"]}; exposure {exposure}', '']
 for s in shots:
     f = fr.get(frame_of(s), {}); sf = soft_of(s)
-    lines.append(f'#{s["n"]:>2} {s["t0"]:7.2f} +{s["dur"]:4.1f}s rows {s["rows"][0]}-{s["rows"][-1]} {s["camera"]:<7} {s["kind"]:<4} light {s["light"]:<5} verbs {verbs(s)} | {s["vo"]} | luma {f.get("luma")}')
+    xs = ','.join(sorted((s.get('extras') or {}).keys())); tr = (shotInfo.get(s['id'], {}) or {}).get('trim')
+    lines.append(f'#{s["n"]:>2} {s["t0"]:7.2f} +{s["dur"]:4.1f}s rows {s["rows"][0]}-{s["rows"][-1]} {s["camera"]:<7} {s["kind"]:<4} light {s["light"]:<5} verbs {verbs(s)} | {s["vo"]} | luma {f.get("luma")}' + (f' | extras {xs}' if xs else '') + (f' | trim x{tr}' if tr and abs(tr - 1) > .005 else ''))
     for x in sf: lines.append(f'      soft: {x}')
+nflags = sum(1 for l in lines if l.startswith('      soft:'))
+lines.insert(2, f'SOFT FLAGS: {nflags} (shots with a flag: {sum(1 for s in shots if soft_of(s))}/{len(shots)})')
 if g['seams']['over2']: lines += ['', 'SEAMS over 2/255 (soft): ' + json.dumps(g['seams']['over2'][:10])]
 if errs: lines += ['', 'PAGE ERRORS:'] + ['  ' + e for e in errs[:12]]
 if a.plan and os.path.exists(a.plan): lines += ['', 'v2:plan (every check, reported):'] + ['  ' + l.rstrip() for l in open(a.plan).read().splitlines()[:80]]

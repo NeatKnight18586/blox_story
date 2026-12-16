@@ -101,7 +101,7 @@ async function deckPart() {
     Q.begin = (sj, worldCam) => { const G = Q.G = S.stage.last(), g = G.S.group; g.updateMatrixWorld(true); Q.sj = sj; Q.t0 = sj.t0;
       for (const id of sj.hide ?? []) { const a = S.cast.actors[id]; if (a) a.root.visible = false; }
       for (const id of ids()) Q.capture(id);   // every shot re-places the actors: capture the rest pose again
-      Q.act(sj, 0); Q.camW = new T3.Vector3();
+      Q.act(sj, sj.t0); Q.camW = new T3.Vector3();
       Q.X?.dispose(); Q.X = null; const ex = sj.extras ?? {};
       if (Object.keys(ex).length) Q.X = SL.buildExtras({G, patch: m => window.__episode.ocean.patch(m), sp: SP, hand: Q.hand, actor: id => S.cast.actors[id]?.root ?? null, blindfold: o => EXS.ACCESSORIES_SEA.blindfold(o), cam: Q.camW}, ex);
       const loc = v => g.worldToLocal(new T3.Vector3(...v)).toArray();
