@@ -34,6 +34,7 @@ They are downloaded by the farm job `.github/workflows/assets.yml` into a cache 
 | sky_moonrise | Qwantani Moonrise (Pure Sky) (`qwantani_moonrise_puresky`) | hdri | 1272812 | https://polyhaven.com/a/qwantani_moonrise_puresky |
 | street_late | Venice Sunset (`venice_sunset`) | hdri | 1440400 | https://polyhaven.com/a/venice_sunset |
 | city_late_morning | Kloofendal 48d Partly Cloudy (Pure Sky) (`kloofendal_48d_partly_cloudy_puresky`) | hdri | 1435119 | https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky |
+| sea_pot | Brass Pan 01 (`brass_pan_01`) | model (glTF) | 1615932 | https://polyhaven.com/a/brass_pan_01 |
 | ship_pinnace | Ship Pinnace (`ship_pinnace`) | model (glTF) | 61172506 | https://polyhaven.com/a/ship_pinnace |
 | ship_dutch_01 | Dutch Ship Large 01 (`dutch_ship_large_01`) | model (glTF) | 29745610 | https://polyhaven.com/a/dutch_ship_large_01 |
 | ship_dutch_02 | Dutch Ship Large 02 (`dutch_ship_large_02`) | model (glTF) | 28763690 | https://polyhaven.com/a/dutch_ship_large_02 |
