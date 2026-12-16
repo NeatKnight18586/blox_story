@@ -1,3 +1,3 @@
 reel force
-# CAMERA.md ROUND (2026-12-16): the sea-rope reel re-shot in the Gneef camera standard (BRIEF camera: gneef): 45 setups, 101 cuts on the stressed words, push-in / punch-in / push-out / dutch,
-# foreground layer, light pass (golden / lantern key, rig to the luma floor, bloom, DOF); one run, 20 shards; outputs review/sea-rope/animatic.mp4, reel-sheet.png, reel.txt (per cut), gates-reel.json.
+# STORYBOARD ROUND (2026-12-16): the sea-rope reel rendered by COPYING stories/sea-rope/board/layout.json (BRIEF camera: layout): board cast marks + cameras (pos/look/vfov/roll) on the real hero ship + fleet,
+# listed punch-ins on the CAPS words, listed inserts; 5 rough panels (23 24 26 27 43) on the closest real view. One run, 20 shards; outputs review/sea-rope/animatic.mp4, vs-board-*.png, reel.txt, reel-sheet.png, gates-reel.json.
