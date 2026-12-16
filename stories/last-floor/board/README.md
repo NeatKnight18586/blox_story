@@ -11,3 +11,9 @@ Claude Code renders the reel by COPYING it (layout camera mode). Pages: `layout-
   - LF: origin = stalk axis at the Last Floor deck top; −z = the way the giant faces.
 - Shots 1–3 are illustrative: the reel COPIES the approved R1a / R2b / R3b from hook-shots.json.
 - Key close-ups (6): 2, 9, 30, 35, 37, 42. 180° lines drawn on the maps (RT, LF, Gold standoff: hero screen-left).
+
+## v2 contract (board v2 onward)
+- Frame 9:16 (render 1080×1920 final, 270×480 previews).
+- Each shot adds `expect: [{id, box: [x, y, w, h], minVisible}]` in normalized frame coords (0,0 = top-left). ids: hero, crest, mom, dad, goldkid, new13, giant.head, giant.hand, set:<name> (from world.json).
+- MATCH GATE (hard, per shot, first + last frame): projected box centre within 0.05 of frame, box height within ±20 %, visible fraction (ID-buffer pixels / projected pixels) ≥ minVisible (default 0.6), frame not fog (luma std ≥ 0.06). A failing shot is NOT silently moved: it is reported, and the chat fixes the BOARD.
+- CLAY CHECK: before the board goes to Mark, every board camera is rendered in the real engine (270×480, first frame) and put beside its panel. Mark approves real-engine pictures, not drawings.
