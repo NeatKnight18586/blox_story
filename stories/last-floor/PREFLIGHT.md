@@ -267,3 +267,6 @@ Mark: "very poor, faulty, lacking, too close." Chat verdict: the reel copied the
 4. Small props missing (ladder, plank, balloons, notches, sliding tub) and board faces not mapped (6, 37, 42).
 Assets are NOT the problem (Roots market, Gold castle, giant, cast read well: 4a, 16, 19, 22, 34, 41).
 DECISION: no fix round on this reel. GEOMETRY EXPORT (real proxies + missing props + face map + thinner cloud near cameras) → chat re-boards v2 ON the real proxies with cameras backed up (default WS/MWS, CU only on the 6 key beats) → reel copy again.
+
+## GIANT SMILE (owner, 2026-12-16 23:52)
+Mark agreed: keep the v2 giant smile subtle (a stronger pose tears the beard). Sell shot 43 with the wave + the hero waving back in the same frame.
