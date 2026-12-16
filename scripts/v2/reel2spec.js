@@ -5,7 +5,7 @@
 // Row grammar (the standard BEATS columns):  # | cue start–end | VO with one or more *words* (the first = the SYNC word) | mood | size | move (-) | subject | verb | expression (-) | effect (-) | notes
 //   subject  hero · sister · captain · crew, `a+b` for a pair, `-` for a spectacle shot        verb  `[actor:]verb [@ word]` separated by `;` (default actor = the subject, default word = the SYNC word)
 //   notes    `preset: DS-B` · `light: dusk|night` · `rows: 11-12` (the lock rows this shot covers) · `place: SISTER R` | `place: CREW01 -10.5 0 turn 15` · `flag: text` (soft) · free text
-import {GOLDEN_IDS, SPECTACLE, DECK, clipOf, NO_CLIP, presetOf, marksFor, trackFor, goldenTemplates, SETUP_SUBJECTS} from '../../engine/seapresets.js';
+import {GOLDEN_IDS, SPECTACLE, SETCAMS, KIDS, DECK, clipOf, actingOf, ACTOR_SEED, NO_CLIP, presetOf, marksFor, trackFor, goldenTemplates, SETUP_SUBJECTS} from '../../engine/seapresets.js';
 import {MOOD_NAMES} from '../../engine/mood6.js';
 import {readFileSync} from 'node:fs';
 
@@ -29,7 +29,7 @@ export function reelSpec(brief, cues, {slug, root = '.', words, golden, setFrame
     const presetName = val('preset'), light = val('light') ?? 'dusk', flags = toks.filter(x => /^flag\s*:/i.test(x)).map(x => x.replace(/^flag\s*:\s*/i, ''));
     if (!LIGHTS.includes(light)) E(`${R} (notes)`, `light: ${light} (dusk | night)`);
     const P = presetName ? presetOf(presetName, tpl) : null;
-    if (!P) { E(`${R} (notes)`, `preset: "${presetName ?? '(none)'}" is not registered (${[...GOLDEN_IDS, ...Object.keys(SPECTACLE)].join(' | ')}); a row with no fitting preset gets \`flag:\` and the nearest preset, never a new kit`); return; }
+    if (!P) { E(`${R} (notes)`, `preset: "${presetName ?? '(none)'}" is not registered (${[...GOLDEN_IDS, ...Object.keys(SPECTACLE), ...Object.keys(SETCAMS)].join(' | ')}); a row with no fitting preset gets \`flag:\` and the nearest preset, never a new kit`); return; }
     const old = (val('rows') ?? '').split(/[,]/).flatMap(x => { const g = /^(\d+)\s*[-–]\s*(\d+)$/.exec(x.trim()); return g ? Array.from({length: +g[2] - +g[1] + 1}, (_, k) => +g[1] + k) : /^\d+$/.test(x.trim()) ? [+x.trim()] : []; });
     for (const o of old) { if (seen.has(o)) E(`${R} (rows)`, `lock row ${o} is already covered by an earlier shot`); seen.add(o); }
     const shot = {id: 'S' + String(r['#']).padStart(2, '0'), n: +r['#'], rows: old, t0: at, c0, c1, vo: r.vo.replace(/\*/g, ''), word: hits[0].word ?? em[0], wordT: +hits[0].start.toFixed(3), words: em.map((e, k) => ({word: e, t: +hits[k].start.toFixed(3)})),
@@ -39,25 +39,57 @@ export function reelSpec(brief, cues, {slug, root = '.', words, golden, setFrame
       if (r.subject && r.subject !== '-') soft.push(`${R}: subject "${r.subject}" ignored (a spectacle camera shows its own world)`);
       if (r.verb && r.verb !== '-') soft.push(`${R}: verb "${r.verb}" ignored on a spectacle camera (no deck actors)`);
     } else {
-      shot.kind = 'deck'; shot.tpl = {id: P.id, setup: P.setup, yaw: P.yaw, params: P.params, turn: P.turn, dress: P.dress ?? null, flatH: P.flatH ?? null, clip: P.clip ?? null, golden: P.camera};
+      shot.kind = 'deck';
+      const setcam = P.kind === 'setcam', base = tpl['DS-Ad'];   // a SET CAMERA (engine/seapresets.js SETCAMS) builds on the DS-Ad frame's set machinery (marks / dressing flags) and overrides its camera
+      shot.tpl = setcam ? {id: base.id, setup: base.setup, yaw: base.yaw, params: base.params, turn: 0, dress: null, flatH: P.flatH ?? null, nbDeck: P.nbDeck ?? null, noLine: true, clip: null, golden: null, custom: P.name}
+        : {id: P.id, setup: P.setup, yaw: P.yaw, params: P.params, turn: P.turn, dress: P.dress ?? null, flatH: P.flatH ?? null, clip: P.clip ?? null, golden: P.camera};
+      if (setcam) shot.cam = {name: P.name, ...(P.p ? {p: P.p, t: P.t, fov: P.fov} : {}), ...(P.hands ? {hands: {...P.hands}} : {})};
       const subj = (r.subject ?? '').split('+').map(x => x.trim().toLowerCase()).filter(x => x && x !== '-');
       const ids = subj.map(s => DECK.roles[s]); subj.forEach((s, k) => { if (!ids[k]) E(`${R} (subject)`, `unknown role "${s}" (${Object.keys(DECK.roles).join(' | ')})`); });
-      if (ids.length !== P.n) E(`${R} (subject)`, `${presetName} (${P.setup}) frames ${P.n} subject${P.n > 1 ? 's' : ''}, the row names ${ids.length}`);
+      if (!setcam && ids.length !== P.n) E(`${R} (subject)`, `${presetName} (${P.setup}) frames ${P.n} subject${P.n > 1 ? 's' : ''}, the row names ${ids.length}`);
       shot.subjects = ids;
-      const override = {}; for (const t of toks.filter(x => /^place\s*:/i.test(x))) { const g = /^place\s*:\s*(\w+)\s+(?:([A-Z_]+)|(-?[\d.]+)\s+(-?[\d.]+))(?:\s+turn\s+(-?[\d.]+))?$/i.exec(t);
-        if (!g || !(DECK.roles[g[1].toLowerCase()] || DECK.actors.includes(g[1].toUpperCase()))) { E(`${R} (notes)`, `${t}: place: <role> <MARK | a b> [turn deg]`); continue; }
-        const id = DECK.roles[g[1].toLowerCase()] ?? g[1].toUpperCase(), mk = g[2] ? DECK.marks[g[2].toUpperCase()] : {a: +g[3], b: +g[4]}; if (!mk) { E(`${R} (notes)`, `${t}: unknown mark ${g[2]} (${Object.keys(DECK.marks).join(' | ')})`); continue; }
-        override[id] = {a: mk.a, b: mk.b, ...(g[5] != null ? {turn: +g[5]} : mk.turn != null ? {turn: mk.turn} : {})}; }
-      shot.marks = marksFor(ids, P, override);
+      const roleOf = x => DECK.roles[String(x).toLowerCase()] ?? String(x).toUpperCase(), ALL = [...DECK.actors, ...KIDS];
+      const override = {}, placed = new Set(); for (const t of toks.filter(x => /^place\s*:/i.test(x))) { const g = /^place\s*:\s*(\w+)\s+(?:([A-Z_]+)|(-?[\d.]+)\s+(-?[\d.]+))(?:\s+turn\s+(-?[\d.]+))?$/i.exec(t);
+        if (!g || !ALL.includes(roleOf(g[1]))) { E(`${R} (notes)`, `${t}: place: <role> <MARK | a b> [turn deg]`); continue; }
+        const id = roleOf(g[1]), mk = g[2] ? DECK.marks[g[2].toUpperCase()] : {a: +g[3], b: +g[4]}; if (!mk) { E(`${R} (notes)`, `${t}: unknown mark ${g[2]} (${Object.keys(DECK.marks).join(' | ')})`); continue; }
+        override[id] = {a: mk.a, b: mk.b, ...(g[5] != null ? {turn: +g[5]} : mk.turn != null ? {turn: mk.turn} : {})}; placed.add(id); }
+      shot.marks = marksFor(ids, setcam ? {setup: 'ONE', turn: 0, marks: {}} : P, override);
+      for (const id of ALL) if (!shot.marks[id]) shot.marks[id] = {a: -30, b: 0, turn: 0};   // kids: off the patch, hidden below
+      const here = new Set(setcam ? [...ids, ...placed] : [...DECK.actors, ...ids, ...placed]); shot.here = [...here];   // a golden shot: the four deck actors are on the patch (and act); a set camera: only who the row places
+      shot.hide = setcam ? ALL.filter(id => !here.has(id)) : KIDS.filter(id => !here.has(id));
+      // ---- the extras: rope line / hand knots / soup line / nets / tentacle / blindfolds (parts/sealine.js) ----
+      const T0 = at, rel = w => /^-?[\d.]+$/.test(w) ? +w : (() => { const f = shot.words.find(x => norm(x.word) === norm(w)) ?? words.find(x => x.start >= c0 - .5 && x.start < c1 + .5 && x.n === norm(w)); if (!f) { E(`${R} (extras)`, `the word "${w}" is not spoken in this shot`); return 0; } return +((f.t ?? f.start) - T0).toFixed(3); })();
+      const ex = {}, kv = str => Object.fromEntries(str.split(/\s+/).filter(x => x.includes('=')).map(x => x.split('=')));
+      const fT = shot.tpl.flatH ?? 4, ropeTok = val('rope');
+      if (ropeTok) { const st = ropeTok.split(',').map(x => x.trim()).filter(Boolean).map(x => { const g = /^(taut|slack|tug|free|lift)(?:@([\w.']+))?(?:=([\d.]+))?(?:\*(\d+))?$/.exec(x); if (!g) { E(`${R} (rope)`, `"${x}" is not state[@time|word][=value][*n] (taut slack tug free lift)`); return null; }
+          const o = {}; if (g[1] === 'lift') o.to = +(g[3] ?? 3); if (g[1] === 'tug') { o.n = +(g[4] ?? 2); if (g[3]) o.amp = +g[3]; } return [g[2] != null ? rel(g[2]) : 0, g[1], o]; }).filter(Boolean);
+        const from = (val('ropefrom') ?? '').split(/\s+/).filter(Boolean).map(Number), to = (val('ropeto') ?? '').split(/\s+/).filter(Boolean).map(Number), ra = +(val('ropeat') ?? 0), hold = val('hold'), holdb = val('holdb'), hs = h => { const [r0, sd] = h.split(/\s+/); return {actor: roleOf(r0), side: sd ?? 'right'}; };
+        ex.ropes = [{id: 'r1', from: from.length === 3 ? from : [ra, 13.85, 3.1], to: to.length === 3 ? to : [ra, 19.95, fT + .2], r: +(val('roper') ?? .3), states: st, ...(hold ? {holdA: hs(hold)} : {}), ...(holdb ? {holdB: hs(holdb)} : {})}]; }
+      const dr = val('drift'); if (dr) { const q = dr.split(/\s+/); ex.drift = {d: +q[0], t0: q[1] != null ? rel(q[1]) : 0, t1: q[2] != null ? rel(q[2]) : +(c1 - at + .4).toFixed(3)}; }
+      const kn = toks.filter(x => /^knot\s*:/i.test(x)).map(x => x.replace(/^knot\s*:\s*/i, '')); if (kn.length) ex.knots = kn.map((x, k) => { const m2 = /^(\w+)\s+(?:(overhand|figure8|bowline|reef)\s+)?(\w+)(?:\s+(both|left|right))?(?:\s+scale=([\d.]+))?(?:\s+@([\w.']*)-([\w.']*))?$/.exec(x);
+        if (!m2) { E(`${R} (knot)`, `"${x}" is not: <perfect|lumpy|cut|open|slip> [kind] <role> [both|left|right] [scale=n] [@from-to]`); return null; }
+        return {id: 'k' + k, state: m2[1], kind: m2[2] ?? 'reef', actor: roleOf(m2[3]), side: m2[4] ?? 'both', scale: +(m2[5] ?? .33), show: [m2[6] ? rel(m2[6]) : -1, m2[7] ? rel(m2[7]) : 1e9], seed: 2 + k, t0: m2[6] ? rel(m2[6]) : 0}; }).filter(Boolean);
+      if (val('soup') != null || toks.some(x => /^soup$/i.test(x))) ex.soup = {A: {a: -7, b: 10.5}, B: {a: 7, b: 10.5}, h: 5.6, run: {t0: 0, t1: +(c1 - at).toFixed(2), from: .12, to: .88}};
+      const nets = val('nets'); if (nets) ex.nets = nets.split(',').map(x => x.trim().split(/\s+/).map(Number)).filter(q => q.length === 2).map(([a0, a1]) => ({A: {a: a0, b: 12.2}, B: {a: a1, b: 12.2}, h: 3.4}));
+      const tc = val('tentacle'); if (tc != null) { const q = kv(tc); ex.tentacle = {on: 'r1', f: +(q.f ?? .6), t0: q.t0 != null ? rel(q.t0) : 0, wraps: +(q.wraps ?? 2.5), dur: +(q.dur ?? 1.6)}; if (!ex.ropes) E(`${R} (tentacle)`, 'a tentacle needs a rope: line'); }
+      const bl = val('blind'); if (bl) ex.blind = bl.split(/\s+/).map(roleOf);
+      const rl = val('roll'); if (rl) { const q = rl.split(/\s+/).map(Number); ex.roll = {from: q[0], to: q[1] ?? q[0], t0: 0, t1: +(c1 - at + .4).toFixed(2)}; }
+      const nd = val('nbdeck'); if (nd != null || toks.some(x => /^nbdeck$/i.test(x))) shot.tpl.nbDeck = {depth: 8}; const fl = val('flat'); if (fl) shot.tpl.flatH = +fl;
+      shot.extras = ex;
+      // ---- acting: every visible character gets a verb at its SYNC word (acting6 R6 keys with idle life between; animlib for wave / laugh / dance); none named → a small head nod ----
       const acts = {};
       for (const v of (r.verb ?? '').split(';').map(x => x.trim()).filter(x => x && x !== '-')) {
         const g = /^(?:(\w+)\s*:\s*)?([a-z0-9_]+)(?:\s*@\s*(\S+))?$/i.exec(v); if (!g) { E(`${R} (verb)`, `"${v}" is not [actor:]verb [@ word]`); continue; }
-        const who = g[1] ? (DECK.roles[g[1].toLowerCase()] ?? g[1].toUpperCase()) : ids[0], verb = g[2].toLowerCase(), wt = g[3] ? (shot.words.find(w => norm(w.word) === norm(g[3])) ?? words.find(w => w.start >= c0 - .5 && w.start < c1 + .5 && w.n === norm(g[3]))) : shot.words[0];
-        if (!DECK.actors.includes(who)) { E(`${R} (verb)`, `unknown actor "${g[1]}"`); continue; } if (!wt) { E(`${R} (verb)`, `the word "${g[3]}" is not spoken in this shot`); continue; }
-        const clip = clipOf(verb);
-        if (!clip) { if (NO_CLIP.includes(verb)) { soft.push(`${R}: verb ${verb} has no animlib clip (stays idle) → fix list`); shot.flags.push(`no clip: ${verb}`); } else E(`${R} (verb)`, `unknown verb "${verb}"`); continue; }
-        (acts[who] ??= []).push({t: +Math.max(0, (wt.t ?? wt.start) - at).toFixed(3), verb, clip}); }
-      shot.acts = Object.fromEntries(Object.entries(acts).map(([k, a]) => [k, a])); shot.tracks = Object.fromEntries(Object.entries(acts).map(([k, a]) => [k, trackFor(a)]));
+        const who = g[1] ? roleOf(g[1]) : ids[0], verb = g[2].toLowerCase(), wt = g[3] ? (shot.words.find(w => norm(w.word) === norm(g[3])) ?? words.find(w => w.start >= c0 - .5 && w.start < c1 + .5 && w.n === norm(g[3]))) : shot.words[0];
+        if (!ALL.includes(who)) { E(`${R} (verb)`, `unknown actor "${g[1]}"`); continue; } if (!wt) { E(`${R} (verb)`, `the word "${g[3]}" is not spoken in this shot`); continue; }
+        const src = actingOf(verb);
+        if (!src) { if (NO_CLIP.includes(verb)) { soft.push(`${R}: verb ${verb} has no acting6 / animlib source (stays idle) → fix list`); shot.flags.push(`no clip: ${verb}`); } else E(`${R} (verb)`, `unknown verb "${verb}"`); continue; }
+        (acts[who] ??= []).push({t: +Math.max(0, (wt.t ?? wt.start) - at).toFixed(3), verb, ...src}); }
+      for (const id of here) if (!acts[id]) acts[id] = [{t: +((shot.words[0].t) - at + .12 * (ACTOR_SEED[id] ?? 1) % .5).toFixed(3), verb: 'head_nod', src: 'acting6', auto: true}];
+      // an actor with an animlib verb (wave / laugh / dance) plays the animlib track for the whole shot (every verb of his that has a clip + idle life on the idle); every other actor plays acting6 R6 keys
+      shot.engine = {}; shot.tracks = {};
+      for (const [k, list] of Object.entries(acts)) { if (list.some(x => x.src === 'animlib')) { shot.engine[k] = 'animlib'; shot.tracks[k] = trackFor(list.map(x => ({...x, clip: x.clip ?? clipOf(x.verb)})).filter(x => x.clip)); } else shot.engine[k] = 'acting6'; }
+      shot.acts = acts;
     }
     shots.push(shot);
   });

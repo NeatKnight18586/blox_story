@@ -37,46 +37,91 @@ async function viewPart() {
   const draw = (n, w, h) => p.evaluate(([n, w, h]) => window.__episode.renderFrameSea(n, w, h), [n, w, h]);
   const setView = s => p.evaluate(s => { window.__episode.sea.viewOverride = s.clip ? {t0: s.t0, clip: s.clip, n0: s.n0 ?? 0} : {t0: 0, view: s.view}; }, s);
   const first = SHOTS.find(s => s.kind === 'view' && viewN.some(n => shotOf(n)?.id === s.id)); await setView(first); await draw(viewN[0], 64, 112);   // warm-up (HDRI / env finish loading)
-  const held = {};   // still shot → the first rendered frame of this shard (every other frame of the shot is a copy)
+  const held = {}, base = await p.evaluate(() => window.__episode.sea.setExposure()), trims = {}; let curV = null, firstFull = true;   // still shot → the first rendered frame of this shard (every other frame of the shot is a copy)
+  const lumaNow = async (n) => { await draw(n, W, H); return statsOf(await png(p)()).luma; };
   for (const n of viewN) { const s = shotOf(n); try {
     if (!s.clip && held[s.id] != null) { copyFileSync(`${out}/${nameOf(held[s.id])}.png`, `${out}/${nameOf(n)}.png`); res.frames[n] = {...res.frames[held[s.id]], copyOf: held[s.id]}; continue; }
-    await setView(s); const ms = Date.now(); await draw(n, W, H); const img = await png(p)(); keep(n, img, {ms: Date.now() - ms}); nRendered++; if (!s.clip) held[s.id] = n; res.shots[s.id] ??= {kind: 'view', camera: s.camera, world: s.world};
+    await setView(s);
+    if (curV !== s.id) { curV = s.id;   // the allowed exposure trim (+-0.5 stop) on the SYNC frame: the same factor in every shard
+      let f = 1; const nP = Math.min(shotOf(n).f1 - 1, Math.max(shotOf(n).f0, Math.round((s.wordT + .15) * FPS))), nn = s.clip ? nP : n;
+      for (let it = 0; it < 3; it++) { await p.evaluate(v => window.__episode.sea.setExposure(v), base * f); const L = await lumaNow(nn); if (L >= .38 || f >= Math.SQRT2 - 1e-6) break; f = Math.min(Math.SQRT2, f * Math.pow(.41 / Math.max(.02, L), .8)); }
+      trims[s.id] = +f.toFixed(3); await p.evaluate(v => window.__episode.sea.setExposure(v), base * f); }
+    if (firstFull) { await draw(n, W, H); firstFull = false; }   // SEAM FIX (frame 3755): the first frame of a shard is drawn twice at full size, so a clip / history buffer is warm (the previous shard's frame is the reference)
+    const ms = Date.now(); await draw(n, W, H); const img = await png(p)(); keep(n, img, {ms: Date.now() - ms}); nRendered++; if (!s.clip) held[s.id] = n; res.shots[s.id] ??= {kind: 'view', camera: s.camera, world: s.world, trim: trims[s.id]};
   } catch (e) { res.frames[n] = {shot: s.id, error: String(e.message).slice(0, 300)}; errors.push(`${s.id} ${s.camera} frame ${n}: ${String(e.message).slice(0, 200)}`); res.gates.assets.push(`${s.camera}: ${String(e.message).slice(0, 120)}`); } }
+  res.viewTrims = trims;
   await p.close(); rmSync(rel, {force: true});
 }
 
-// ================================================================ DECK shots: golden cameras on the dressed deck set, the real cast, animlib clips ================================================================
-const ACTORS = ['HERO', 'SISTER', 'KNOTMASTER', 'CREW01'];
+// ================================================================ DECK shots: golden cameras + SET cameras on the dressed deck set, the real cast, acting6 (R6 keys + idle life) / animlib clips, rope lines + hand props ================================================================
+// FIX ROUND (owner 2026-12-16): REAL t for the ocean + ships (the camera rides the hull: cam.on = 'hero'), per-shot exposure TRIM (+-0.5 stop, floor luma .38), face / body measured AFTER the render (the old numbers read 0.00),
+// the rope line / hand knots / soup line / nets / tentacle / blindfolds (parts/sealine.js), troupe kids on the deck, acting6 R6 verbs at the SYNC word with idle life between.
+const ACTORS = ['HERO', 'SISTER', 'KNOTMASTER', 'CREW01', 'TODDLER', 'KID01', 'KID02', 'KID03'], KIDS = ACTORS.slice(4), SEEDS = {HERO: 1, SISTER: 2, KNOTMASTER: 3, CREW01: 4, TODDLER: 5, KID01: 6, KID02: 7, KID03: 8};
+const LUMA_FLOOR = .38, LUMA_AIM = .41, TRIM_MAX = Math.SQRT2;   // the allowed trim is +-0.5 stop (a factor of 2^0.5)
 async function deckPart() {
   if (!deckN.length) return;
-  const deckShots = SHOTS.filter(s => s.kind === 'deck' && deckN.some(n => shotOf(n)?.id === s.id));
-  const frameOf = s => { const g = BASE.frames.find(f => f.id === s.tpl.id); if (!g) throw Error('golden frame ' + s.tpl.id + ' is not in sets.json'); return {...g, id: s.id, n: 0, subjects: s.subjects, marks: s.marks, light: s.light, golden: 'reel ' + s.tpl.id}; };
-  const SET = {...BASE, actors: [...BASE.actors, {actor: 'CREW01', a: -10.5, b: 0}], frames: [...BASE.frames, ...deckShots.map(frameOf)]};
+  const deckShots = SHOTS.filter(s => s.kind === 'deck' && deckN.some(n => shotOf(n)?.id === s.id)), needKids = deckShots.some(s => (s.here ?? []).some(id => KIDS.includes(id)));
+  const frameOf = s => { const g = BASE.frames.find(f => f.id === s.tpl.id); if (!g) throw Error('golden frame ' + s.tpl.id + ' is not in sets.json');
+    const cu = !!s.tpl.custom, fr = {...g, id: s.id, n: 0, subjects: cu ? g.subjects : s.subjects, marks: s.marks, light: s.light, golden: 'reel ' + (s.tpl.custom ?? s.tpl.id)};
+    if (cu) { fr.dress = null; delete fr.dress; delete fr.flatH; delete fr.clip; } if (s.tpl.flatH) fr.flatH = s.tpl.flatH; if (s.tpl.nbDeck) fr.nbDeck = s.tpl.nbDeck; if (s.tpl.noLine) fr.noLine = true; return fr; };
+  const SET = {...BASE, actors: [...BASE.actors, {actor: 'CREW01', a: -10.5, b: 0}, ...(needKids ? KIDS.map(id => ({actor: id, a: -30, b: 0})) : [])], frames: [...BASE.frames, ...deckShots.map(frameOf)]};
   const setsRel = `stories/sea-rope/smoke/reel-sets-${si}.json`; writeFileSync(setsRel, JSON.stringify({...SETS, sets: [SET, ...SETS.sets.slice(1)]}));
   const spec = {...world, labels: false, shots: STUB, seaCast: {kit: 'store6', strict: true, open: true, yaw: 180, hideStandIns: true, extras: ['TODDLER', 'KID01', 'KID02', 'KID03']}, seaStages: {file: 'stories/sea-rope/stages.json', sets: setsRel}};
   spec.deck = (EP.deck ?? []).filter(d => d.prop !== 'blindfold');
   const {p, rel} = await open(spec, 'd'), rigOf = tod => ({mode: LIGHT.mode, keyOff: LIGHT.keyOff, keyEl: LIGHT.keyEl, fillOff: LIGHT.fillOff, fillEl: LIGHT.fillEl, rimOff: LIGHT.rimOff, rimEl: LIGHT.rimEl, rimPow: LIGHT.rimPow, ...LIGHT[tod]});
-  const nSet = Math.round(BASE.t * FPS), render = () => p.evaluate(([n, w, h]) => window.__episode.renderFrameSea(n, w, h), [nSet, W, H]), shoot = png(p);
+  const nSet = Math.round(BASE.t * FPS), render = (n = nSet) => p.evaluate(([n, w, h]) => window.__episode.renderFrameSea(n, w, h), [n, W, H]), shoot = png(p);
   const warm = async light => { await p.evaluate(([light]) => { window.__episode.sea.viewOverride = {t0: 0, cam: {p: [0, 60, 120], t: [0, 0, 0], fov: 50, light}}; }, [light]); await render(); };
   const lumaOf = b => statsOf(b).luma;
-  const PAGE = async () => {   // library + the pure-in-t posing of one actor (the anim review's, scripts/v2/anim-set.js)
-    const L = await import('/engine/animlib.js'), AC = await import('/engine/actors.js'), R6 = await import('/engine/r6.js'), S = window.__episode.sea, PO = await import('/engine/poses.js');
-    const M = await (await fetch('/data/roblox.json')).json(), D = await (await fetch('/data/animlib.json')).json(), tse = await fetch('/assets/roblox/anims/r6.json').then(r => (r.ok ? r.json() : null)).catch(() => null), byId = {};
+  const PAGE = async () => {   // library + the pure-in-t posing of one actor (the anim review's, scripts/v2/anim-set.js) + the reel's acting6 / extras / camera
+    const L = await import('/engine/animlib.js'), AC = await import('/engine/actors.js'), R6 = await import('/engine/r6.js'), S = window.__episode.sea, PO = await import('/engine/poses.js'), T3 = await import('three'), A6 = await import('/engine/acting6.js');
+    const SL = await import('/parts/sealine.js'), SP = await import('/parts/seaprops.js'), EXS = await import('/avatar-style/extras-sea.js'), D = Math.PI / 180;
+    const M = await (await fetch('/data/roblox.json')).json(), DD = await (await fetch('/data/animlib.json')).json(), tse = await fetch('/assets/roblox/anims/r6.json').then(r => (r.ok ? r.json() : null)).catch(() => null), byId = {};
     for (const e of Object.values(M.animations.play)) if (e?.id) { const r = await fetch(`/assets/roblox/anims/${e.id}.json`); if (r.ok) byId[e.id] = await r.json(); }
-    const reg = L.buildLibrary({tse, byId}, M.animations.play, D, {r2c: true}), rep = L.libraryReport(reg, D), rest = {}, Q = {reg, rep, rest, gaps: {}};
+    const reg = L.buildLibrary({tse, byId}, M.animations.play, DD, {r2c: true}), rep = L.libraryReport(reg, DD), rest = {}, Q = {reg, rep, rest, gaps: {}, last: {}, tr6: {}, eng: {}, anim: {}};
     rep.ids = Object.fromEntries(Object.entries(M.animations.play).filter(([n, e]) => e?.id && !n.startsWith('_')).map(([n, e]) => [n, e.id]));
-    Q.reset = () => { for (const id of ['HERO', 'SISTER', 'KNOTMASTER', 'CREW01']) { const a = S.cast.actors[id]; PO.applyPoseSample(a, PO.samplePose('idle', 0), {position: a.root.position.toArray(), yaw: a.root.rotation.y}); a.root.updateMatrixWorld(true); } };   // the rest pose every golden camera was solved from
-    Q.capture = id => { const a = S.cast.actors[id]; a.root.updateMatrixWorld(true); rest[id] = {pos: a.root.position.toArray(), yaw: a.root.rotation.y, k: a.root.scale.y, build: a.build ?? 'adult_m'}; return rest[id]; };
-    Q.pose = (id, track, t) => { const a = S.cast.actors[id], r = rest[id], cl = L.playSample(reg, track, t, {seed: a.blinkSeed ?? 1, build: r.build});
-      AC.driveActor(a, t, {keys: [[0, 'idle']], acting: () => cl.sample, origin: {position: r.pos, yaw: r.yaw}, fps: 60}); a.root.updateMatrixWorld(true);
-      const g = Math.max(...Object.values(R6.jointGaps(cl.sample, r.build))); Q.gaps[id] = Math.max(Q.gaps[id] ?? 0, g); return {clip: cl.clip, gap: g}; };
+    const ids = () => Object.keys(S.cast.actors);
+    Q.reset = () => { for (const id of ids()) { const a = S.cast.actors[id]; PO.applyPoseSample(a, PO.samplePose('idle', 0), {position: a.root.position.toArray(), yaw: a.root.rotation.y}); a.root.updateMatrixWorld(true); } };   // the rest pose every golden camera was solved from
+    Q.capture = id => { const a = S.cast.actors[id]; if (!a) return null; a.root.updateMatrixWorld(true); rest[id] = {pos: a.root.position.toArray(), yaw: a.root.rotation.y, k: a.root.scale.y, build: a.build ?? 'adult_m'}; return rest[id]; };
+    const lifeAdd = (s, t, seed) => { const l = A6.idleLife(t, seed), o = {...s, pivots: {...s.pivots, head: [...s.pivots.head]}, root: {...s.root}}; o.pivots.head[1] += (l['head.y'] ?? 0) * D; o.root.dx = (o.root.dx ?? 0) + (l['root.dx'] ?? 0); o.root.roll = (o.root.roll ?? 0) + (l['root.roll'] ?? 0) * D; o.squash = (o.squash ?? 0) + (l['torso.sq'] ?? 0); return o; };
+    // acting for one shot: acting6 (R6 keys: anticipation, overshoot, settle, moving hold + idle life between) unless the actor has an animlib verb (wave / laugh / dance): then the animlib track + idle life on the idle
+    Q.act = (sj, t0abs) => { Q.tr6 = {}; Q.eng = sj.engine ?? {}; Q.anim = sj.tracks ?? {};
+      for (const [id, acts] of Object.entries(sj.acts ?? {})) { if (Q.eng[id] === 'animlib') continue; const actions = acts.filter(a => a.src === 'acting6').map(a => ({actor: id, verb: a.verb, at: t0abs + a.t, intensity: a.intensity ?? 1}));
+        Q.tr6[id] = A6.compileActing(actions, {})[id] ?? {items: [], gestures: [], faces: [], props: [], cycles: [], memo: new Map()}; } };
+    Q.pose = (id, tRel, tAbs) => { const a = S.cast.actors[id], r = rest[id]; if (!a || !r || !a.root.visible) return {gap: 0};
+      const seed = SEEDS_[id] ?? 1; let sample, clip;
+      if (Q.eng[id] === 'animlib') { const cl = L.playSample(reg, Q.anim[id] ?? [[0, 'rbx_idle']], tRel, {seed, build: r.build}); sample = cl.clip === 'rbx_idle' ? lifeAdd(cl.sample, tAbs, seed) : cl.sample; clip = cl.clip; }
+      else { const tr = Q.tr6[id] ?? {items: [], gestures: [], faces: [], props: [], cycles: [], memo: new Map()}; sample = R6.sampleActingR6(tr, tAbs, {seed, build: r.build}).sample; clip = 'acting6'; }
+      Q.last[id] = sample; AC.driveActor(a, tAbs, {keys: [[0, 'idle']], acting: () => sample, origin: {position: r.pos, yaw: r.yaw}, fps: 60}); a.root.updateMatrixWorld(true);
+      const g = Math.max(...Object.values(R6.jointGaps(sample, r.build))); Q.gaps[id] = Math.max(Q.gaps[id] ?? 0, g); return {clip, gap: g}; };
+    const SEEDS_ = {HERO: 1, SISTER: 2, KNOTMASTER: 3, CREW01: 4, TODDLER: 5, KID01: 6, KID02: 7, KID03: 8};
+    // the hand of an actor in the set group's frame (r6Hand on the posed sample, root frame → world → group)
+    Q.hand = (id, side) => { const a = S.cast.actors[id], r = rest[id], s = Q.last[id]; if (!a || !s || !a.root.visible) return null; a.root.updateMatrixWorld(true);
+      const q = R6.r6Hand(s, side, r.build).p, w = a.root.localToWorld(new T3.Vector3(q[0], q[1], q[2])); return Q.G.S.group.worldToLocal(w).toArray(); };
+    // one shot: the cameras in the hull frame, the extras, the hidden actors, the pose of every visible actor at the SYNC word (hands camera)
+    Q.begin = (sj, worldCam) => { const G = Q.G = S.stage.last(), g = G.S.group; g.updateMatrixWorld(true); Q.sj = sj; Q.t0 = sj.t0;
+      for (const id of sj.hide ?? []) { const a = S.cast.actors[id]; if (a) a.root.visible = false; }
+      for (const id of ids()) if (!rest[id]) Q.capture(id);
+      Q.act(sj, 0); Q.camW = new T3.Vector3();
+      Q.X?.dispose(); Q.X = null; const ex = sj.extras ?? {};
+      if (Object.keys(ex).length) Q.X = SL.buildExtras({G, patch: m => window.__episode.ocean.patch(m), sp: SP, hand: Q.hand, actor: id => S.cast.actors[id]?.root ?? null, blindfold: o => EXS.ACCESSORIES_SEA.blindfold(o), cam: Q.camW}, ex);
+      const loc = v => g.worldToLocal(new T3.Vector3(...v)).toArray();
+      if (sj.cam?.p) Q.cam = {p: [G.X(sj.cam.p[1]), G.F + sj.cam.p[2], G.Z(sj.cam.p[0])], t: [G.X(sj.cam.t[1]), G.F + sj.cam.t[2], G.Z(sj.cam.t[0])], fov: sj.cam.fov};
+      else if (sj.cam?.hands) { const h = sj.cam.hands, who = h.actor ?? sj.subjects?.[0] ?? sj.here?.[0], tS = sj.wordT, tr = tS - sj.t0; Q.eng; for (const id of sj.here ?? []) Q.pose(id, tr, tS);
+        const hp = Q.hand(who, h.side ?? 'both') ?? Q.hand(who, 'right'), sd = G.side; Q.cam = {p: [hp[0] - sd * h.dist, hp[1] + h.up + .2, hp[2] + .9], t: [hp[0], hp[1] + .1, hp[2]], fov: h.fov}; }
+      else Q.cam = {p: loc(worldCam.position), t: loc(worldCam.target), fov: worldCam.fov};
+      const pw = g.localToWorld(new T3.Vector3(...Q.cam.p)); return {cam: Q.cam, camWorld: pw.toArray(), hands: !!sj.cam?.hands}; };
+    Q.step = (n, light) => { const sj = Q.sj, t = n / 60, tr = t - sj.t0; for (const id of sj.here ?? []) Q.pose(id, tr, t);
+      const rl = sj.extras?.roll, roll = rl ? rl.from + (rl.to - rl.from) * Math.min(1, Math.max(0, (tr - rl.t0) / (rl.t1 - rl.t0))) : 0;
+      S.viewOverride = {t0: 0, cam: {id: sj.id, light, azOff: 55, on: 'hero', p: Q.cam.p, t: Q.cam.t, fov: Q.cam.fov, roll}};
+      Q.G.S.group.updateMatrixWorld(true); Q.camW.copy(Q.G.S.group.localToWorld(new T3.Vector3(...Q.cam.p))); Q.X?.anim(tr); };
+    Q.end = () => { Q.X?.dispose(); Q.X = null; };
     window.__A = Q; return rep;
   };
   const enter = async fr => { await warm('dusk'); const rep = await p.evaluate(([id, t, f]) => window.__episode.sea.stage.enter(id, t, f).then(r => JSON.parse(JSON.stringify(r))), [SET.id, BASE.t, fr]); await p.evaluate(() => window.__A.reset()); await warm('dusk');
     if (rep.fails?.length) throw Error('set not built: ' + rep.fails.join(' | ').slice(0, 400)); return rep; };
   const camFor = async (fr, light) => { const c = await p.evaluate(([sid, f]) => window.__episode.sea.stage.setCams(sid, f, 540, 960), [SET.id, fr]);
     await p.evaluate(r => window.__episode.sea.stage.setRig(r), rigOf(light)); await p.evaluate(([cid, light, cam]) => { window.__episode.sea.viewOverride = {t0: 0, cam: {id: cid, light, azOff: 55, p: cam.position, t: cam.target, fov: cam.fov}}; }, [fr.id, light, c.cam]); return c; };
-  // ONE episode exposure (the deck-set calibration on its reference frame, snapped to a 1/6-stop grid, then the grid point whose DS-Ad rest frame is closest to luma 0.485): the same number in every shard and every shot (no per-shot gain)
+  // ONE episode exposure (the deck-set calibration on its reference frame, snapped to a 1/6-stop grid, then the grid point whose DS-Ad rest frame is closest to luma 0.485): the same number in every shard and every shot; per shot only the allowed +-0.5 stop trim below
   async function exposureFor() { const E = BASE.exposure, ref = SET.frames.find(f => f.id === E.ref); let e = E.start; await enter(ref); const c = await camFor(ref, ref.light);
     for (let i = 0; i <= E.steps; i++) { await p.evaluate(v => window.__episode.sea.stage.setExposure(v), e); await render(); const L = lumaOf(await shoot()); if (Math.abs(L - E.target) < .01 || i === E.steps) break; e = Math.min(E.max, Math.max(E.min, e * Math.pow(E.target / L, .9))); } void c; return e; }
   try {
@@ -87,15 +132,23 @@ async function deckPart() {
     if (miss.length) { res.gates.assets.push(...miss.map(n => `MISSING clip ${n} (id ${lib.ids?.[n] ?? 'authored'})`)); throw Error('MISSING clips: ' + miss.map(n => `${n} (id ${lib.ids?.[n] ?? 'authored'})`).join(', ')); }
     const expo = await exposureFor(), grid = k => Math.pow(2, k / 6), k0 = Math.round(Math.log2(expo) * 6), ad = SET.frames.find(f => f.id === 'DS-Ad'); await enter(ad); await camFor(ad, 'dusk'); let best = null;
     for (let k = k0 - 4; k <= k0 + 4; k++) { await p.evaluate(v => window.__episode.sea.stage.setExposure(v), grid(k)); await render(); const L = lumaOf(await shoot()); if (!best || Math.abs(L - .485) < Math.abs(best.L - .485)) best = {k, L}; }
-    const ex = grid(best.k); res.exposure = {base: +expo.toFixed(4), k: best.k, value: +ex.toFixed(4), luma: +best.L.toFixed(3)};
-    let cur = null;
+    const ex = grid(best.k); res.exposure = {base: +expo.toFixed(4), k: best.k, value: +ex.toFixed(4), luma: +best.L.toFixed(3), trims: {}};
+    let cur = null, trimOf = {};
     for (const n of deckN) { const s = shotOf(n), fr = SET.frames.find(f => f.id === s.id); try {
-      if (cur !== s.id) { await enter(fr); const c = await camFor(fr, s.light); for (const id of ACTORS) await p.evaluate(id => window.__A.capture(id), id); await p.evaluate(v => window.__episode.sea.stage.setExposure(v), ex); cur = s.id;
-        const m = await p.evaluate(([sid, f, w, h]) => window.__episode.sea.stage.measureSet(sid, f, w, h), [SET.id, fr, W, H]).catch(e => ({error: String(e.message).slice(0, 200)}));
-        res.shots[s.id] = {kind: 'deck', camera: s.camera, subjects: s.subjects, light: s.light, clear: m?.clear ?? null, measured: m?.each ? Object.fromEntries(Object.entries(m.each).map(([k, v]) => [k, {height: v.height, face: v.face, body: v.body, inFrame: v.inFrame}])) : null, cam: c.cam, numbers: c.numbers ?? null, setup: fr.setup};
-        if (m?.clear != null) { res.gates.clearMin = res.gates.clearMin == null ? m.clear : Math.min(res.gates.clearMin, m.clear); if (m.clear < .3) res.gates.clearFails.push({shot: s.id, clear: m.clear}); } }
-      const t = n / FPS - s.t0; for (const id of ACTORS) { const ps = await p.evaluate(([id, tr, t]) => window.__A.pose(id, tr, t), [id, s.tracks?.[id] ?? [[0, 'rbx_idle']], t]); if (ps.gap > .01) res.gates.gaps = Math.max(res.gates.gaps, ps.gap); }
-      const ms = Date.now(); await render(); const img = await shoot(); keep(n, img, {ms: Date.now() - ms}); nRendered++;
+      if (cur !== s.id) { await p.evaluate(() => window.__A?.end?.()); await enter(fr); const c = await camFor(fr, s.light); await p.evaluate(v => window.__episode.sea.stage.setExposure(v), ex);
+        const sj = {id: s.id, t0: s.t0, wordT: s.wordT, hide: s.hide ?? [], here: s.here ?? s.subjects ?? [], subjects: s.subjects ?? [], acts: s.acts ?? {}, tracks: s.tracks ?? {}, engine: s.engine ?? {}, extras: s.extras ?? {}, cam: s.cam ?? null};
+        const bg = await p.evaluate(([sj, wc]) => window.__A.begin(sj, wc), [sj, c.cam]); cur = s.id;
+        // the allowed exposure trim: probe the SYNC frame; a shot below the luma floor gets up to +0.5 stop (a factor 2^0.5), the same number in every shard
+        const nProbe = Math.round((s.wordT + .15) * FPS); let f = trimOf[s.id] ?? null;
+        if (f == null) { f = 1; for (let it = 0; it < 3; it++) { await p.evaluate(([n, l, v]) => { window.__A.step(n, l); window.__episode.sea.stage.setExposure(v); }, [nProbe, s.light, ex * f]); await render(nProbe); const L = lumaOf(await shoot()); if (L >= LUMA_FLOOR || f >= TRIM_MAX - 1e-6) break; f = Math.min(TRIM_MAX, f * Math.pow(LUMA_AIM / Math.max(.02, L), .8)); } trimOf[s.id] = f; res.exposure.trims[s.id] = +f.toFixed(3); }
+        await p.evaluate(v => window.__episode.sea.stage.setExposure(v), ex * f);
+        const wc = bg.camWorld, clear = await p.evaluate(p0 => window.__episode.sea.stage.clearAt(p0), wc).catch(() => null);
+        await p.evaluate(([n, l]) => window.__A.step(n, l), [nProbe, s.light]); await render(nProbe);
+        const mids = (s.here ?? s.subjects ?? []).filter(id => ACTORS.includes(id)), m = mids.length ? await p.evaluate(([ids, w, h]) => window.__episode.sea.stage.measureView(ids, w, h), [mids, W, H]).catch(e => ({error: String(e.message).slice(0, 200)})) : [];
+        res.shots[s.id] = {kind: 'deck', camera: s.camera, subjects: s.subjects, light: s.light, clear, trim: +f.toFixed(3), measured: Array.isArray(m) ? Object.fromEntries(m.map(e => [e.id, {face: e.face, body: e.body, features: e.features ?? null}])) : null, cam: bg.cam, setup: fr.setup, extras: Object.keys(s.extras ?? {})};
+        if (clear != null) { res.gates.clearMin = res.gates.clearMin == null ? clear : Math.min(res.gates.clearMin, clear); if (clear < .3) res.gates.clearFails.push({shot: s.id, clear}); } }
+      const ps = await p.evaluate(([n, l]) => { window.__A.step(n, l); return Object.values(window.__A.gaps).reduce((a, b) => Math.max(a, b), 0); }, [n, s.light]); if (ps > .01) res.gates.gaps = Math.max(res.gates.gaps, ps);
+      const ms = Date.now(); await render(n); const img = await shoot(); keep(n, img, {ms: Date.now() - ms}); nRendered++;
     } catch (e) { res.frames[n] = {shot: s.id, error: String(e.message).slice(0, 300)}; errors.push(`${s.id} frame ${n}: ${String(e.message).slice(0, 250)}`); cur = null; } }
     res.gaps = await p.evaluate(() => window.__A.gaps);
   } catch (e) { errors.push('deck: ' + String(e.message).slice(0, 400)); }

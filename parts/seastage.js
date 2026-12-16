@@ -234,7 +234,7 @@ export async function mountStages(T, FX, SEA, spec, base) {
       for (const sg of [-1, 1]) { const post = new T.Mesh(new T.CylinderGeometry(.16, .2, H + .3, 10), sp.PM.wood()); post.position.set(sg * L / 2, (H + .3) / 2, 0); post.castShadow = true; g.add(post); }
       g.traverse(o => { if (o.isMesh) { o.frustumCulled = false; o.castShadow = o.receiveShadow = true; } }); grp.add(g); cnt[kind]++; };
     if (set.hammock) slung('hammock', set.hammock.A, set.hammock.B, set.hammock.h ?? 3.2, {w: 2.2});
-    if (set.washingLine) slung('washingLine', set.washingLine.A, set.washingLine.B, set.washingLine.h ?? 6.6, v2 ? {items: 9, seed: 5, cols: CLOTH, stripes: [1, 5]} : {});
+    if (set.washingLine && !frame?.noLine) slung('washingLine', set.washingLine.A, set.washingLine.B, set.washingLine.h ?? 6.6, v2 ? {items: 9, seed: 5, cols: CLOTH, stripes: [1, 5]} : {});
     if (v2) { slung('washingLine', {a: -9, b: 12.0}, {a: 9, b: 12.0}, 5.9, {items: 10, seed: 11, cols: CLOTH.slice().reverse(), stripes: [2, 6]});
       if (frame.dress === 'dense') slung('washingLine', {a: -9, b: 12.9}, {a: 9, b: 12.9}, 4.7, {items: 11, seed: 17, cols: CLOTH.slice(3).concat(CLOTH.slice(0, 3)), stripes: [0, 4, 8]});
       const coil = (a, b, n = 2) => { const m = new T.MeshStandardMaterial({color: '#b89a6a', roughness: .95}); C.OC.patch(m); for (let k = 0; k < n; k++) { const t = new T.Mesh(new T.TorusGeometry(.62 - k * .04, .16, 8, 22), m); t.rotation.x = Math.PI / 2; t.position.set(X(b), F + .17 + k * .3, Z(a)); put(t, false); } cnt.coils = (cnt.coils ?? 0) + 1; };
@@ -339,6 +339,11 @@ export async function mountStages(T, FX, SEA, spec, base) {
     finally { huge.forEach(o => { o.visible = true; }); }
     return {id: frame.id, setup: frame.setup, yaw: frame.yaw ?? 0, light: frame.light, clear, each, numbers: {dist: r.numbers.dist, roll: r.numbers.roll, err: r.numbers.err, horizon: r.numbers.horizon, camY: r.numbers.camY, cam: r.numbers.cam}};
   }
+  // REEL: face / body numbers of any actors in the frame the renderer LAST drew (call it after renderFrameSea: the camera is then on its pose; the old reel measured before the first render and read 0.00)
+  async function measureView(ids, w, h) { const G = await import('./seagate.js'); G.ctx.camera = C.camera; C.scene.updateMatrixWorld(true);
+    const R = resolveSubjects(T, SEA, FX, C.scene, ids), ctx = {renderer: C.renderer, scene: C.scene, camera: C.camera, group: C.scene}, huge = [];
+    C.scene.traverse(o => { if (o.isMesh && o.visible && (o.geometry.boundingSphere?.radius ?? 0) * Math.max(o.scale.x, o.scale.y, o.scale.z) > 1500) huge.push(o); }); huge.forEach(o => { o.visible = false; });
+    try { const M = G.measureGroup(T, ctx, Object.fromEntries(ids.map(id => [id, R.roots[id]])), w, h); return M.each.map(e => ({id: e.id, face: e.face, features: e.faceFeatures ?? null, body: e.unocc, cut: e.cut})); } finally { huge.forEach(o => { o.visible = true; }); } }
   const screenOfEyes = (cam, eyes, A) => projectPt(cam, eyes, A);
   const projectPt = (cam, p, A) => { const f = new T.Vector3(...cam.target).sub(new T.Vector3(...cam.position)).normalize(), rr = new T.Vector3().crossVectors(f, new T.Vector3(0, 1, 0)).normalize(), u = new T.Vector3().crossVectors(rr, f), e = new T.Vector3(...p).sub(new T.Vector3(...cam.position)), z = e.dot(f), ty = Math.tan(cam.fov * D / 2);
     return {x: (e.dot(rr) / z / (ty * A) + 1) / 2, y: (1 - e.dot(u) / z / ty) / 2, z}; };
@@ -349,6 +354,10 @@ export async function mountStages(T, FX, SEA, spec, base) {
     if (!o) { RU.rigM.value.set(0, 0, 0, 0); RU.rigK.value.set(rig.key, rig.keyEl * D, 0, 0); RU.rigF.value.set(rig.fill, rig.fillEl * D, rig.fillOff * D, 0); RU.rigR.value.set(rig.rim, rig.rimEl * D, rig.rimOff * D, rig.rimPow); RU.rigKC.value.set(1, 1, 1); RU.rigRC.value.set(1, 1, 1); return; }
     RU.rigM.value.set(o.mode === 'camera' ? 1 : 0, (o.keyOff ?? 45) * D, 0, 0); RU.rigK.value.set(o.key, (o.keyEl ?? 45) * D, 0, 0); RU.rigF.value.set(o.fill, (o.fillEl ?? 15) * D, (o.fillOff ?? 95) * D, 0); RU.rigR.value.set(o.rim, (o.rimEl ?? 30) * D, (o.rimOff ?? 225) * D, o.rimPow ?? 2.5);
     RU.rigKC.value.set(...(o.keyCol ?? [1, 1, 1])); RU.rigRC.value.set(...(o.rimCol ?? [1, 1, 1])); }
-  SEA.stage = {data: file, sets, enter, last: () => lastG, setCams, measureSet, setRig, setExposure, camShot: (sid, cid) => { const s = stageById(sid); return camShot(s, s.cams.find(c => c.id === cid)); }, rig: {...rig, materials: rigged.size, skipped: skipped.slice(0, 8), fails: () => rigFails}, raiseTo, reports, errors};
+  // REEL (custom set cameras): the camera clearance of a world position in the built set (the same test as measureSet: the nearest visible geometry, the actors excluded)
+  const clearAt = (position, ids = []) => { C.scene.updateMatrixWorld(true); const R = resolveSubjects(T, SEA, FX, C.scene, ids), huge = [];
+    C.scene.traverse(o => { if (o.isMesh && o.visible && (o.geometry.boundingSphere?.radius ?? 0) * Math.max(o.scale.x, o.scale.y, o.scale.z) > 1500) huge.push(o); }); huge.forEach(o => { o.visible = false; });
+    try { return +makeTest(T, C.scene, C.camera, R.roots)({position}).clear.toFixed(2); } finally { huge.forEach(o => { o.visible = true; }); } };
+  SEA.stage = {data: file, sets, enter, last: () => lastG, measureView, clearAt, setCams, measureSet, setRig, setExposure, camShot: (sid, cid) => { const s = stageById(sid); return camShot(s, s.cams.find(c => c.id === cid)); }, rig: {...rig, materials: rigged.size, skipped: skipped.slice(0, 8), fails: () => rigFails}, raiseTo, reports, errors};
   return SEA.stage;
 }
