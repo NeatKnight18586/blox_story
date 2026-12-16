@@ -3,88 +3,7 @@
   "black_frames": 0,
   "missing_frames": 0,
   "assets": [],
-  "camera_geometry": [
-   {
-    "shot": "S44",
-    "frame": 1750,
-    "why": "camera inside geometry (clearance 0.29 < 0.3)"
-   },
-   {
-    "shot": "S44",
-    "frame": 1755,
-    "why": "camera inside geometry (clearance 0.24 < 0.3)"
-   },
-   {
-    "shot": "S44",
-    "frame": 1760,
-    "why": "camera inside geometry (clearance 0.12 < 0.3)"
-   },
-   {
-    "shot": "S44",
-    "frame": 1765,
-    "why": "camera inside geometry (clearance 0.04 < 0.3)"
-   },
-   {
-    "shot": "S44",
-    "frame": 1770,
-    "why": "camera inside geometry (clearance 0.19 < 0.3)"
-   },
-   {
-    "shot": "S16",
-    "frame": 535,
-    "why": "camera inside geometry (clearance 0.29 < 0.3)"
-   },
-   {
-    "shot": "S16",
-    "frame": 540,
-    "why": "camera inside geometry (clearance 0.28 < 0.3)"
-   },
-   {
-    "shot": "S16",
-    "frame": 545,
-    "why": "camera inside geometry (clearance 0.24 < 0.3)"
-   },
-   {
-    "shot": "S16",
-    "frame": 550,
-    "why": "camera inside geometry (clearance 0.19 < 0.3)"
-   },
-   {
-    "shot": "S16",
-    "frame": 555,
-    "why": "camera inside geometry (clearance 0.13 < 0.3)"
-   },
-   {
-    "shot": "S16",
-    "frame": 560,
-    "why": "camera inside geometry (clearance 0.06 < 0.3)"
-   },
-   {
-    "shot": "S16",
-    "frame": 565,
-    "why": "camera inside geometry (clearance 0.01 < 0.3)"
-   },
-   {
-    "shot": "S16",
-    "frame": 570,
-    "why": "camera inside geometry (clearance 0.09 < 0.3)"
-   },
-   {
-    "shot": "S16",
-    "frame": 575,
-    "why": "camera inside geometry (clearance 0.16 < 0.3)"
-   },
-   {
-    "shot": "S16",
-    "frame": 580,
-    "why": "camera inside geometry (clearance 0.22 < 0.3)"
-   },
-   {
-    "shot": "S16",
-    "frame": 585,
-    "why": "camera inside geometry (clearance 0.28 < 0.3)"
-   }
-  ],
+  "camera_geometry": [],
   "detached_limbs": [],
   "shard_errors": []
  },
@@ -165,8 +84,8 @@
    "dur": 2.002
   },
   "S16": {
-   "luma": 0.297,
-   "rms": 0.109,
+   "luma": 0.36,
+   "rms": 0.118,
    "dur": 4.544
   },
   "S17": {
@@ -305,8 +224,8 @@
    "dur": 4.149
   },
   "S44": {
-   "luma": 0.389,
-   "rms": 0.154,
+   "luma": 0.43,
+   "rms": 0.161,
    "dur": 4.113
   },
   "S45": {
