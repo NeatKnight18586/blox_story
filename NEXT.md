@@ -21,8 +21,7 @@ Current episode: stories/sea-rope ("The Sea Takes One Rope"): script.txt + voice
 ## Process (owner decision 2026-12-16, LESSONS 0)
 ONE production line for every episode: script → voice → BRIEF.md → brief2spec (new kits are opt-in presets inside it) → v2:plan → WHOLE low-res reel → owner writes ONE fix list → ONE fix round → final. Owner approves twice (reel, final). No new kit or test sheet before the reel exists. ≤ 45 shots. Farm 20 shards; the session opens its own sheet before reporting.
 
-## Where we are (2026-12-15)
-- You Win Again, YWA-REEL-1 DONE: whole 45-shot low-res reel review/you-win-again/reel-v1.mp4 (120.9 s, 270x480, voice), sheet reel-v1-sheet.png, pacing.png, reel.txt (MISSING/ASSUMPTION list). Farm job `ywareel` (run 49658891389). HARD gates PASS.
-- Render path: engine/fixtures/greek5 stage page + engine/ywapresets.js + scripts/v2/ywa-reel*.{js,py}; brief2spec REEL mode when a row has `loc: TH|AG|HO`. episode.js untouched.
-- NEXT STEP: owner reviews the reel -> one fix list (weak: back-of-hair Mae shots 25/28/33, dark 28/25/26/42, 34 MISSING items). No further previs sheets.
-- Other branches/state: see docs/archive/NEXT-log-2026-12.md.
+## Where we are (2026-12-16)
+- YWA-FIX-1 done: reel v2 (review/you-win-again/reel-v2.mp4 + sheet + motion sheet) built via the `ywareel` farm job; 110 cuts, hard gates PASS, npm test green.
+- Owner checks v2 now; no further fix round without the owner's go (LESSONS §0).
+- Known gaps: cross-legged sit, Minotaur head-only turn, hug/eat/pick-up, flashback desaturation, blurred theatre foreground, OTS on 15/17/45; weak shots 1, 30, 36, 37, 41.

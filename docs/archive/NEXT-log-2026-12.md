@@ -76,3 +76,6 @@ Kit parts/locations/theatre.js (pure maths + buildTheatre, tests/v2/theatre.test
 
 ## 2026-12-15 YWA-REEL-1
 Reel rendered via farm job ywareel (run 49658891389; round 1 lost 2 shards to a flaky farm-setup read timeout and the join had no ffmpeg; both fixed in farm.yml). Deviation: Greek sets + store6 cast rendered through the greek5 stage page (opt-in reel functions), not episode.js spec.world, because episode.js has no store6 cast path. Carry-ins: blink via faces6 blinkVector; MEDUSA-FACE head aim; behind-geometry hard gate in reelView. Details: review/you-win-again/reel.txt.
+
+## 2026-12-16 YWA-FIX-1
+Reel v2 via 4 farm rounds: spec dropped face/roll/ots/fg (fixed), S31 reseated, bloom softened (.1), OTS clearance widened for 16/44. Hard gates PASS on run 49721181139.
