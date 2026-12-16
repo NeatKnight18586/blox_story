@@ -26,8 +26,7 @@ BRIEF → brief2spec → plan → reel → one fix list → one fix round → fi
 - Lanterns visible in frame (they read as none on the deck set).
 - Kraken arm in E.
 
-## Where we are (2026-12-15)
-- REEL DONE (run 49595208676): stories/sea-rope animatic through the old line: BRIEF.md (45 shots, 72 lock rows each covered once) -> brief2spec (sea: reel) -> plan -> 20-shard farm render. HARD GATES PASS (6830/6830 frames, 0 black, clearance min 1.97, joint gap 0).
-- Owner: watch review/sea-rope/animatic.mp4 (540x960, 60 fps, voice, 113.8 s), sheet review/sea-rope/reel-sheet.png, notes review/sea-rope/reel.txt. Write ONE fix list.
-- Fix-list seeds: 33 shots carry `flag:` (no fitting preset; see BRIEF.md MERGES); deck shots have a frozen ocean (t=20); luma soft flags on view shots; deck face/body visibility reads 0.00 (metric not wired for reel); seam jump at frame 3755.
-- Presets: engine/seapresets.js (golden + spectacle + deck marks + verbs); reel2spec.js; searope-reel.js. Next: owner fix list -> one fix round -> final.
+## Where we are (2026-12-16)
+- FIX ROUND DONE (run 49686376817, branch claude/gallant-ptolemy-j8rs30, not merged): rope line, hand props, acting verbs, troupe rows, low deck cameras, real-t ocean, exposure trim, seam fix. HARD GATES PASS (6830/6830, black 0, clearance min 0.48, joint gap 0, seams max 1.86). Soft flags 103 -> 35 (28/45 shots).
+- Seen on sheet+mp4, still weak: HANDS #22 #36 #45 frame cloth/torso, no knot or rope end visible; LA #16 #19 #28 #34 #41 show a mast figurehead, no crew, luma 0.24-0.30; luma still <0.38 on 14 shots (trim capped); arms-out hero poses #3 #11 #20 #37; faces unseen on #3 #12 #37 (SISTER 0.00); #24 #25 #40 no preset.
+- Owner: watch review/sea-rope/animatic.mp4, sheet reel-sheet.png, notes reel.txt. No more fix rounds without a new owner list.

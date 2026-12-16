@@ -98,3 +98,6 @@ Retries 1-8 history: crew palette fixed (tie/logo/goggle/yellow rejects), shot-k
 - Next: owner looks at anim-sheet.png / anim.mp4; then SHOT KIT + HOOK previs F1-F4 with these clips.
 
 Reel run 49595208676: PASS, 45 shots, s/frame 4.66, exposure 1.26 (luma .488), seams 19 (max 20.96 at 3755).
+
+## 2026-12-16 fix round notes
+See NEXT.md Where we are; presets in parts/sealine.js, engine/seapresets.js, scripts/v2/reel2spec.js.
