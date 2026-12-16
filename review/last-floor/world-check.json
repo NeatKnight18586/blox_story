@@ -4,127 +4,36 @@
   {
    "shot": 1,
    "scene": "RT",
-   "worst": 0.0023,
+   "worst": 0,
    "worstPx": [
-    1,
-    1
+    0,
+    0
    ],
    "pass": true,
    "rows": [
     {
-     "name": "town-89668928964280.0.0/Part~3549",
-     "kind": "centre",
-     "dx": 0.0003,
-     "dy": 0.0003,
-     "off": 0.0003,
-     "px": [
-      0,
-      0
-     ],
-     "world": [
-      0.864,
-      0.812,
-      0.095,
-      0.024
-     ],
-     "engine": [
-      0.87,
-      0.813,
-      0.081,
-      0.023
-     ]
+     "name": "dress-town-180.0.0@block109",
+     "error": "no engine pixels"
     },
     {
-     "name": "town-89668928964280.0.0/Part~3685",
-     "kind": "centre",
-     "dx": 0.0015,
-     "dy": 0.0001,
-     "off": 0.0015,
-     "px": [
-      0,
-      0
-     ],
-     "world": [
-      0.898,
-      0.81,
-      0.094,
-      0.024
-     ],
-     "engine": [
-      0.9,
-      0.813,
-      0.093,
-      0.019
-     ]
+     "name": "dress-town-180.0.0@block115",
+     "error": "no engine pixels"
     },
     {
-     "name": "town-89668928964280.0.0/Part~3609",
-     "kind": "centre",
-     "dx": 0.0023,
-     "dy": 0.0005,
-     "off": 0.0023,
-     "px": [
-      1,
-      0
-     ],
-     "world": [
-      0.828,
-      0.814,
-      0.079,
-      0.026
-     ],
-     "engine": [
-      0.833,
-      0.815,
-      0.063,
-      0.025
-     ]
+     "name": "dress-town-180.0.0@block100",
+     "error": "no engine pixels"
     },
     {
-     "name": "dress-town-180.0.0/Part~3564",
-     "kind": "centre",
-     "dx": 0.0006,
-     "dy": 0.0008,
-     "off": 0.0008,
-     "px": [
-      0,
-      0
-     ],
-     "world": [
-      0.048,
-      0.879,
-      0.09,
-      0.023
-     ],
-     "engine": [
-      0.048,
-      0.879,
-      0.089,
-      0.023
-     ]
+     "name": "dress-town-180.0.0@block144",
+     "error": "no engine pixels"
     },
     {
-     "name": "town-89668928964280.0.0/Part~3550",
-     "kind": "centre",
-     "dx": 0.0005,
-     "dy": 0.0002,
-     "off": 0.0005,
-     "px": [
-      0,
-      0
-     ],
-     "world": [
-      0.866,
-      0.813,
-      0.089,
-      0.023
-     ],
-     "engine": [
-      0.874,
-      0.815,
-      0.074,
-      0.021
-     ]
+     "name": "dress-town-180.0.0@block121",
+     "error": "no engine pixels"
+    },
+    {
+     "name": "dress-town-180.0.0@block113",
+     "error": "no engine pixels"
     },
     {
      "name": "@stalk",
@@ -146,6 +55,30 @@
    ],
    "pass": true,
    "rows": [
+    {
+     "name": "dress-town--115.0.0@block69",
+     "error": "no engine pixels"
+    },
+    {
+     "name": "dress-town--115.0.0@block71",
+     "error": "no engine pixels"
+    },
+    {
+     "name": "dress-town--115.0.0@block83",
+     "error": "no engine pixels"
+    },
+    {
+     "name": "dress-town--115.0.0@block92",
+     "error": "no engine pixels"
+    },
+    {
+     "name": "dress-town--115.0.0@block68",
+     "error": "no engine pixels"
+    },
+    {
+     "name": "dress-town--115.0.0@block65",
+     "error": "no engine pixels"
+    },
     {
      "name": "@stalk",
      "kind": "edges",
