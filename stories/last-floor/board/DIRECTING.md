@@ -7,7 +7,9 @@ The story is about HEIGHT and RANK, and the 9:16 frame is tall. Use it: up the f
 - WIDE (LS/WS): the whole body with the place around it; subject 20–40 % of frame height; people/props behind.
 - MEDIUM (MS, knees/waist up): subject 45–65 %; the place still readable behind.
 - CLOSE (CU, head + shoulders, head ≈ 25–35 % of frame width): ONLY the 6 key beats (2, 9, 30, 35, 37, 42). Never a face filling the frame.
-- Mix target: ≈ 45 % ELS/WS, 35 % MS, 20 % CU. Never two CUs in a row.
+- Mix target: ≈ 25 % ELS/WS, 50 % full-figure MWS with the Gneef lens (vFOV 65–80°, camera 4–8 studs away, 1.5–3 studs high, slight tilt up), 25 % CU + inserts. Never two CUs in a row.
+- DENSE BACKGROUNDS: behind every person a specific place (stalls, houses, shacks, castle, crowd, leaves); never bare bark, sky or fog. Ground/deck planks fill the bottom band (under the Shorts UI).
+- One setup → several cuts (pose/face/punch-in per phrase); literal inserts on the noun (hands on bark, the tub, the photos).
 
 ## 2. Angles tell rank (and turn when the story turns)
 - Root kid: HIGH angles early (looked down on, bottom of the world) → eye level when he decides → LOW angles once he climbs past Gold.

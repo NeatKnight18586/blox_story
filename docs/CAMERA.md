@@ -10,9 +10,14 @@ Companion: docs/STORYBOARD.md (how the board is made and how the render is force
 - Default PUSH-IN (dolly along the view ray, subject +2 to +10 %), ease-in-out. PUSH-OUT on sad, lonely or reveal beats.
 - In 9:16 movement is VERTICAL or DEPTH: crane/tilt UP for climbing, rising and reveals; push in/out on the Z axis; sideways pans are rare (≤ 1 per 4 cuts).
 
+## The Gneef lens (study of 2 Gneef Shorts, owner screen recordings 2026-12-16; grammar only, frames never in the repo)
+Gneef is CLOSE and still shows the world. How: (1) a WIDE lens close to the subject: vertical FOV ≈ 65–80° in 9:16, camera 4–8 studs from a person, so the person is big AND the place fills the rest of the frame with strong perspective; never a long lens from far (flat, empty). (2) The camera LOW (knee to waist height, ~1.5–3 studs), tilted slightly up; the bottom band is ground/grass/floor (it also sits under the Shorts UI). (3) Full figures large: head to feet ≈ 60–80 % of frame height on most story shots; chest-up only on emotion. (4) The background is DENSE and specific in every shot: shelves, pots, kiln, houses, fence, garage; an empty wall, sky or fog behind a person is a failed shot. (5) Depth: groups recede along a diagonal (path, fence, shelf), OTS from behind, near/far stacking. (6) Literal inserts on the noun (hands, tools, hair, the object), often a high angle down at the hands. (7) One setup carries several cuts (pose / face / punch-in change per phrase) = cheap pace. (8) Dutch 5–15° on the hook and on tension. (9) Warm practical light (fire, sun shafts through haze, rim light). (10) Backs to camera are fine for walking/journeys/groups; faces to camera on the line beats.
+Measured pace: 14–17 cuts in 20–25 s (≈ 1.0 s story, ≈ 1.6 s calm).
+
 ## Framing: the SCALE LADDER (orient first, then get close)
 - Every scene opens on an ESTABLISH (whole place, people 5–12 % of frame height) and steps in: WIDE (whole body + place, 20–40 %) → MEDIUM (knees/waist up, 45–65 %, place readable behind) → CLOSE only on key beats. Re-establish after every change of place.
-- Mix target per episode: ≈ 45 % establish/wide · 35 % medium · 20 % close. Never two close-ups in a row.
+- "Too close" means an EMPTY or WRONG background or a long lens, not a big person. Default story shot = the Gneef lens above (full figure large, wide lens, dense place behind). Establish/wide shots stay low with a foreground and the place rising behind (not drone-far) except where height must be measured (a drop, a tower).
+- Mix target per episode: ≈ 25 % establish/wide · 50 % full-figure medium-wide (Gneef lens) · 25 % close + inserts. Never two close-ups in a row.
 - CLOSE-UP = head + shoulders, face 25–35 % of frame WIDTH; only on ≤ 8 key beats (the ones the story hinges on). Never a face filling the frame; ECU only for one shock beat.
 - LITERAL PICTURE: the noun of the stressed word is on screen at that word; the face expression changes on its word.
 - Never the same setup + size twice in a row unless it is a deliberate punch-in.
