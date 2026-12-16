@@ -32,7 +32,9 @@ Since late November we built tools instead of episodes: kits polished alone, tes
 14. Show the owner links/images before asking him to approve anything.
 
 ## Look + content (owner decisions)
-15. Volze contrast: realistic world (Poly Haven CC0, look5) + genuine Roblox R6 characters from real Creator Store/catalog assets.
-16. Family-safe: weapons only worn/at rest, never aimed or used on anyone; no blood/injury. No film/TV characters or look-alikes; no Roblox logo.
-17. TOO CLOSE TELLS NO STORY (The Last Floor board reel, 2026-12-16, owner: "too close, faulty, lacking"): medium/medium-close by default hid every place and the story's height. Board with the scale ladder (establish → wide → medium → close; close only on key beats) and use the tall 9:16 frame for height (CAMERA.md v2).
-18. BOARD ON THE REAL WORLD (same reel, matched 26/44): the board was drawn on a toy copy of the sets, so the render could not match it. Export world.json from the engine first, draw over it, clay-check every camera before the owner approves, and enforce the MATCH GATE; a miss is fixed in the board, never by silently moving actors or cameras.
+15. Volze contrast: realistic world (Poly Haven CC0, look5) + genuine Roblox R6 characters from real Creator Store/catalog assets. The hero's red beanie is the only strong red.
+16. Family-safe: weapons only worn/at rest, never aimed or used on anyone; no blood/injury. No film/TV characters or look-alikes, whatever the store says (IP belongs to the rights holder, not the uploader); no Roblox logo.
+17. SEE BEFORE YOU PIN: never pin a catalog/store asset by its name, keyword or thumbnail colour alone; render it on a candidate sheet (with a face CU for anything on the head) and let the owner pick (CAST 4: a "straw hat" was a cat head in a watermelon).
+18. NO SETTINGS CHANGES WITHOUT THE OWNER: never change environment, network allowlist, permission or account settings on your own; stop and ask (CAST 4 added a host without asking; owner kept it, 2026-12-15).
+19. TOO CLOSE TELLS NO STORY (The Last Floor board reel, 2026-12-16, owner: "too close, faulty, lacking"): medium/medium-close by default hid every place and the story's height. Board with the scale ladder (establish → wide → medium → close; close only on key beats) and use the tall 9:16 frame for height (CAMERA.md v2).
+20. BOARD ON THE REAL WORLD (same reel, matched 26/44): the board was drawn on a toy copy of the sets, so the render could not match it. Export world.json from the engine first, draw over it, clay-check every camera before the owner approves, and enforce the MATCH GATE; a miss is fixed in the board, never by silently moving actors or cameras.
