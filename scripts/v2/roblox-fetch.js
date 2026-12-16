@@ -267,7 +267,7 @@ async function discoverTowns(M, key = 'townDiscover') {
     const texty = Object.entries(cls).filter(([n]) => TEXTY.test(n)).reduce((a, [, v]) => a + v, 0), scripts = Object.entries(cls).filter(([n]) => SCRIPTY.test(n)).reduce((a, [, v]) => a + v, 0);
     const brandy = names.filter(n => /roblox|logo|brand|™|®/i.test(n)).slice(0, 6);
     let d = existsSync(join(CACHE, 'items', `${c.id}.json`)) ? JSON.parse(readFileSync(join(CACHE, 'items', `${c.id}.json`), 'utf8')) : null;
-    if (!d) { d = await digest(c.id, {kind: 'prop', name: det.name}); if (d.ok) writeFileSync(join(CACHE, 'items', `${c.id}.json`), JSON.stringify(d)); }
+    if (!d) { d = await digest(c.id, {kind: 'prop', name: det.name}).catch(e => ({id: c.id, ok: false, why: 'digest: ' + e.message})); if (d.ok) writeFileSync(join(CACHE, 'items', `${c.id}.json`), JSON.stringify(d)); }
     const m0 = d.ok ? measureTown(d) : null, m = m0?.ok ? m0 : null;   // W-SETS run 49536455453: a digest with no measurable triangles crashed the whole section (m.ground undefined)
     out.push({...row, ok: !!d.ok && !!m, why: d.ok ? (m ? null : 'measure: ' + (m0?.why ?? 'no triangles')) : d.why, bytes: b.length, tris: d.tris ?? null, unionBoxes: d.unionBoxes ?? 0, parts: m?.parts ?? null, size: m?.size?.map(v => +v.toFixed(1)) ?? null,
       ground: m ? +m.ground.toFixed(2) : null, baseplate: m?.baseplate ?? null, texty, scripts, brandy, classes: Object.fromEntries(Object.entries(cls).sort((a, b) => b[1] - a[1]).slice(0, 10))});

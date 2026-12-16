@@ -1536,7 +1536,7 @@ jobs:
         run: |
           for i in 1 2 3 4; do python3 scripts/v2/fetch-assets.py && break; echo "fetch-assets retry $i"; sleep $((i * 20)); done
           npx playwright install --with-deps chromium || echo "browser.js falls back to the runner's google-chrome"
-          node scripts/v2/lf-dress.js --out renders/lfdress/frames --w 540 --h 960 2>&1 | grep -v "Failed to load resource" | tail -60 | tee renders/lfdress/render-log.txt
+          node scripts/v2/lf-dress.js --out renders/lfdress/frames --w 540 --h 960 2>&1 | grep -v "Failed to load resource" | tail -80 | tee renders/lfdress/render-log.txt; git status --short | head -20
       - name: WORLD DRESSING commit (always) - sheet, dress.json, logs, even on failure
         if: always()
         run: |
@@ -1558,7 +1558,7 @@ jobs:
           cp renders/lfdress/*.txt review/last-floor/dress/ 2>/dev/null || true; cp renders/lfdress/dressMarket.json review/last-floor/dress/ 2>/dev/null || true
           git add review/last-floor/dress-establish.png review/last-floor/dress
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
-          git diff --cached --quiet || { git commit -m "WORLD DRESSING (THE LAST FLOOR): farm establish frames + sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 10)); done; }
+          git diff --cached --quiet || { git commit -m "WORLD DRESSING (THE LAST FLOOR): farm establish frames + sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4; do git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 10)); done; }
   lfsets2:
     needs: [lfsetsreq, lfsets2prep]
     if: always() && !cancelled() && contains(needs.lfsetsreq.outputs.line, 'lfsets2')

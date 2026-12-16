@@ -11,11 +11,12 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? proces
 const OUT = arg('--out', 'renders/lfdress'), W = +arg('--w', 540), H = +arg('--h', 960), DEV = process.argv.includes('--dev') || !!process.env.HW_DEV, ONLY = arg('--only', null)?.split(',');
 mkdirSync(OUT, {recursive: true});
 const list = ESTABLISH.filter(e => !ONLY || ONLY.includes(e.id)), byPage = {}; for (const e of list) (byPage[e.page] ??= []).push(e);
-const server = await startServer(process.cwd()), browser = await launch(), rep = {tiles: [], pages: {}, errors: []};
-try { for (const [pg, ests] of Object.entries(byPage)) { const url = PAGES[pg].page + (DEV ? '&dev=1' : ''), isRig = /rig3c/.test(url), G = isRig ? '__rig3c' : '__hookworld';
-    const page = await browser.newPage({viewport: {width: 360, height: 640}}), perr = []; page.on('pageerror', e => perr.push(e.message)); page.on('console', m => { if (m.type() === 'error') perr.push(m.text()); });
-    page.on('response', r => r.status() >= 400 && perr.push(`${r.status()} ${r.url().replace(server.url, '')}`)); const t0 = Date.now();
-    await page.goto(`${server.url}/${url}`); await page.waitForFunction(g => window[g]?.ready || null, G, {timeout: 1800000}).catch(e => { console.error(perr.join('\n')); throw e; });
+const server = await startServer(process.cwd()), rep = {tiles: [], pages: {}, errors: []};
+// one page = one fresh browser (a crashed renderer never takes the other places down); a crash / lost context is retried once, then reported per tile
+async function runPage(pg, ests) { const url = PAGES[pg].page + (DEV ? '&dev=1' : ''), isRig = /rig3c/.test(url), G = isRig ? '__rig3c' : '__hookworld', browser = await launch(), out = [], perr = [];
+  try { const page = await browser.newPage({viewport: {width: 360, height: 640}}); page.on('pageerror', e => perr.push(e.message)); page.on('console', m => { if (m.type() === 'error') perr.push(m.text()); });
+    page.on('crash', () => perr.push('renderer crashed')); page.on('response', r => r.status() >= 400 && perr.push(`${r.status()} ${r.url().replace(server.url, '')}`)); const t0 = Date.now();
+    await page.goto(`${server.url}/${url}`); await page.waitForFunction(g => window[g]?.ready || null, G, {timeout: 1800000});
     const pi = await page.evaluate(g => ({errors: window[g].errors, tiles: window[g].tiles, dress: window[g].info?.dress ?? null}), G); rep.pages[pg] = {url, load: (Date.now() - t0) / 1000, ...pi};
     for (const e of pi.errors) console.log('FAIL asset / page error:', pg, e);
     for (const e of ests) { const ts = Date.now(), r = await page.evaluate(([g, id, w, h]) => { try { return window[g].tiles.includes(id) ? window[g].render(id, w, h) : {id, error: 'no such tile on the page'}; } catch (x) { return {id, error: x.message + ' ' + (x.stack ?? '').split('\n').slice(0, 3).join(' | ')}; } }, [G, e.tile, W, H]);
@@ -28,9 +29,13 @@ try { for (const [pg, ests] of Object.entries(byPage)) { const url = PAGES[pg].p
       const L = r.gate?.luma; if (L && (L.mean < .04 || L.std < .012)) hard.push(`black / empty frame (luma ${L.mean}, std ${L.std})`);
       const cl = r.gate?.clear?.min; if (typeof cl === 'number' && cl < .3) hard.push(`camera inside geometry (${cl} stud)`);
       r.hard = hard; r.soft = Object.entries(r.gate ?? {}).filter(([k, g]) => k !== 'pass' && g?.pass === false).map(([k, g]) => `${k}: ${JSON.stringify(g).slice(0, 220)}`);
-      rep.tiles.push(r); console.log(e.id, hard.length ? 'HARD FAIL ' + hard.join('; ') : 'hard PASS', '| soft:', r.soft.join(' · ') || 'none', '|', JSON.stringify(r.extra ?? {}).slice(0, 1500)); }
-    rep.errors.push(...perr.slice(0, 30).map(x => pg + ': ' + x)); await page.close(); } }
-finally { await browser.close(); await server.close(); }
+      out.push(r); console.log(e.id, hard.length ? 'HARD FAIL ' + hard.join('; ') : 'hard PASS', '| soft:', r.soft.join(' · ') || 'none', '|', JSON.stringify(r.extra ?? {}).slice(0, 1500)); }
+    rep.errors.push(...perr.slice(0, 30).map(x => pg + ': ' + x)); return out; }
+  catch (x) { console.log('PAGE FAIL', pg, x.message.split('\n')[0], '|', perr.slice(-6).join(' | ')); rep.errors.push(pg + ': ' + x.message.split('\n')[0], ...perr.slice(-10).map(y => pg + ': ' + y)); return null; }
+  finally { await browser.close().catch(() => {}); } }
+try { for (const [pg, ests] of Object.entries(byPage)) { let got = await runPage(pg, ests); if (!got) { console.log('retry', pg); got = await runPage(pg, ests); }
+    rep.tiles.push(...(got ?? ests.map(e => ({id: e.tile, est: e.id, place: e.place, error: 'page failed twice: ' + pg, hard: ['render: page ' + pg + ' failed twice (see errors)'], soft: []})))); } }
+finally { await server.close(); }
 rep.hardPass = rep.tiles.every(t => !t.hard.length) && rep.tiles.length === list.length; writeFileSync(`${OUT}/dress.json`, JSON.stringify(rep, null, 1));
 console.log('rendered', rep.tiles.filter(t => !t.error).length, 'of', list.length, 'hard gates', rep.hardPass ? 'PASS' : 'FAIL');
 process.exit(rep.tiles.some(t => !t.error) ? 0 : 1);
