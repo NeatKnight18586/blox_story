@@ -7,9 +7,9 @@ Since late November we built tools instead of episodes: kits polished alone, tes
 - NO NEW KIT, LOOK-DEV OR TEST SHEET before the episode's whole reel exists. Anything missing goes on the fix list, shown with the closest existing shot.
 - ONE PIPELINE. New kits plug into brief2spec as opt-in presets (camera templates, locations, verbs); never a parallel shot system.
 - PREFLIGHT = grep docs/LIBRARY.md before building anything (the R6 acting library was rebuilt by mistake).
-- SCOPE: ≤ 45 setups (~80–110 cuts, see CAMERA.md), ≤ 4 locations; reuse sets and worlds first.
-- CAMERA: docs/CAMERA.md (the Gneef camera standard) is the camera for every episode; read it before any shot work.
-- STORYBOARD FIRST (owner 2026-12-16): docs/STORYBOARD.md. The chat session boards every setup as a projected layout (exact blocking + camera numbers in stories/<slug>/board/layout.json); the owner approves the board; Claude Code renders the reel by COPYING it, never by guessing cameras. No manga effects.
+- SCOPE: ≤ 45 setups (cuts ≈ 0.6–0.8 × voice seconds, a cut every ~1.0–1.6 s, see CAMERA.md), ≤ 4 locations; reuse sets and worlds first.
+- CAMERA: docs/CAMERA.md (house standard v2: Gneef pace + scale ladder + vertical 9:16 + angles carry meaning) is the camera for every episode; read it before any shot work.
+- STORYBOARD FIRST (owner 2026-12-16): docs/STORYBOARD.md. The chat session boards every setup as a projected layout (exact blocking + camera numbers in stories/<slug>/board/layout.json); the owner approves the board; Claude Code renders the reel by COPYING it, never by guessing cameras. The board is drawn ON the real world (world.json export), shown to the owner beside real-engine clay frames, and the render is held to it by a hard MATCH GATE. No manga effects.
 
 ## Verify
 1. LOOK BEFORE YOU REPORT. After a farm run, `git pull` the results commit, open the review sheet yourself (Read, ≤ 1600 px), and report what you SAW. Never report a sheet you did not open.
@@ -32,6 +32,10 @@ Since late November we built tools instead of episodes: kits polished alone, tes
 14. Show the owner links/images before asking him to approve anything.
 
 ## Look + content (owner decisions)
-17. Volze contrast: realistic world (Poly Haven CC0 ships/props/skies, look5), genuine Roblox R6 characters from real Creator Store/catalog assets. The hero's red beanie is the only strong red; crew calm.
-18. Family-safe: weapons only worn/at rest, never aimed or used on anyone; no blood/injury. No film/TV characters or look-alikes, whatever the store says (IP belongs to the rights holder, not the uploader).
+15. Volze contrast: realistic world (Poly Haven CC0, look5) + genuine Roblox R6 characters from real Creator Store/catalog assets. The hero's red beanie is the only strong red.
+16. Family-safe: weapons only worn/at rest, never aimed or used on anyone; no blood/injury. No film/TV characters or look-alikes, whatever the store says (IP belongs to the rights holder, not the uploader); no Roblox logo.
+17. SEE BEFORE YOU PIN: never pin a catalog/store asset by its name, keyword or thumbnail colour alone; render it on a candidate sheet (with a face CU for anything on the head) and let the owner pick (CAST 4: a "straw hat" was a cat head in a watermelon).
+18. NO SETTINGS CHANGES WITHOUT THE OWNER: never change environment, network allowlist, permission or account settings on your own; stop and ask (CAST 4 added a host without asking; owner kept it, 2026-12-15).
+19. TOO CLOSE TELLS NO STORY (The Last Floor board reel, 2026-12-16, owner: "too close, faulty, lacking"): long lenses on empty backgrounds (bark, sky, fog) hid every place and the story's height. Gneef is close too, but with a WIDE lens, a LOW camera and a DENSE place behind every person. Board with the scale ladder + the Gneef lens (CAMERA.md) and use the tall 9:16 frame for height.
+20. BOARD ON THE REAL WORLD (same reel, matched 26/44): the board was drawn on a toy copy of the sets, so the render could not match it. Export world.json from the engine first, draw over it, clay-check every camera before the owner approves, and enforce the MATCH GATE; a miss is fixed in the board, never by silently moving actors or cameras.
 NN. SAVE AS YOU GO: every farm shard commits its own tile PNGs + gate JSON to the repo (review/<slug>/<set>-tiles/) BEFORE the join; the join only assembles from the repo; a failed join must never lose a picture (GREEK-5 lost a whole sheet that way).
