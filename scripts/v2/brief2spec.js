@@ -388,7 +388,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (!slug) { console.error('usage: brief2spec.js --story <slug> [--brief f] [--cues f] [--out f]'); process.exit(2); }
   const brief = parseBrief(readFileSync(arg('brief', `stories/${slug}/BRIEF.md`), 'utf8')), cues = JSON.parse(readFileSync(arg('cues', `stories/${slug}/cues.json`), 'utf8'));
   if (brief.rows.some(r => /(?:^|·)\s*loc\s*:\s*(TH|AG|HO)\b/.test(r.notes ?? ''))) {   // REEL mode (YWA-REEL-1): the Greek locations TH / AG / HO = presets (engine/ywapresets.js), shots staged per row; plan / render through scripts/v2/ywa-reel*.js
-    const {ywaReelSpec} = await import('./ywa-reel-spec.js'), r = ywaReelSpec(brief, cues, {slug, words: cueWords(cues), script: readFileSync(`stories/${slug}/script.txt`, 'utf8'), board: existsSync(`stories/${slug}/board/board.json`) ? JSON.parse(readFileSync(`stories/${slug}/board/board.json`, 'utf8')) : null});
+    const {ywaReelSpec} = await import('./ywa-reel-spec.js'), r = ywaReelSpec(brief, cues, {slug, words: cueWords(cues), script: readFileSync(`stories/${slug}/script.txt`, 'utf8'), layout: existsSync(`stories/${slug}/board/layout.json`) ? JSON.parse(readFileSync(`stories/${slug}/board/layout.json`, 'utf8')) : null, board: existsSync(`stories/${slug}/board/board.json`) ? JSON.parse(readFileSync(`stories/${slug}/board/board.json`, 'utf8')) : null});
     for (const e of r.errors) console.error('ERROR ' + e); for (const s of r.soft) console.log('NOTE ' + s);
     if (r.errors.length) process.exit(1);
     const out = arg('out', `stories/${slug}/episode.json`); writeFileSync(out, JSON.stringify(r.spec, null, 1) + '\n');

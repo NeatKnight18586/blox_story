@@ -80,8 +80,21 @@ if any(v.get('panel') for vs in shots.values() for v in vs):
             ok = any(any(f['inFrame'] and (f['vis'] is None or f['vis'] >= .4) and (f['facing'] is None or f['facing'] >= -.2) for f in fr) for fr in fl)
             if not ok: faceless.append({'shot': s_['id'], 'cut': ci + 1, 'why': 'faceless frame: no panel face in frame + visible + facing'})
     hard += faceless
+# ---- YWA-REEL-4 (camera: layout): HARD gate = a face that is in frame + turned to the camera but fully blocked (vis < .15); nudges + per-view cameras are reported
+LAYV = any(v.get('lay') for vs in shots.values() for v in vs); nudges = []; lay_rows = []
+if LAYV:
+    for s_ in S:
+        for vi, vw in enumerate(shots.get(s_['id'], [])):
+            if vw.get('lay'): lay_rows.append((s_['n'], vi, vw['lay']))
+            if vw.get('nudge'): nudges.append((s_['n'], vi, vw['nudge']))
+    for n, v in frames.items():
+        for f in v.get('faces') or []:
+            if f['inFrame'] and (f.get('facing') or 0) >= .3 and f.get('vis') is not None and f['vis'] < .15: hard.append({'shot': v['shot'], 'frame': n, 'why': f"listed face {f['id']} in frame, facing the camera, blocked (vis {f['vis']})"})
 def board_img(n):
     from PIL import Image as I
+    if os.path.exists(os.path.join(BOARD, 'layout-p1.png')):
+        page, i = (n - 1) // 12, (n - 1) % 12; im = I.open(os.path.join(BOARD, f'layout-p{page + 1}.png')).convert('RGB'); ox, oy = 12 + (i % 3) * 420, 40 + (i // 3) * 411
+        return im.crop((ox, oy, ox + 220, oy + 391))
     page, i = (n - 1) // 15, (n - 1) % 15; im = I.open(os.path.join(BOARD, f'board-p{page + 1}.png')).convert('RGB'); ox, oy = 16 + (i % 5) * 232, 50 + (i // 5) * 518
     return im.crop((ox - 2, oy - 2, ox + 218, oy + 386))
 vsn = 0
@@ -145,6 +158,10 @@ for s_ in S:
         L2 = f"  {s_['n']}.{i + 1} {c1 - c0:.2f} | {'push-out 7%' if s_.get('out') else 'push-in 6%'}{' + cam move' if vw.get('cam') or True else ''} | h {sum(hs) / len(hs):.1f} | roll {vw.get('roll', 0)} | " + (f"{100 * sz[0]['h']:.0f}/{100 * sz[0]['w']:.0f} {sz[0]['name']}" if sz else 'n/a') + f" | fg {'yes' if vw.get('fg') else 'no'}"
         cl.append(L2)
 L.append(f'CUTS TOTAL {ncut} (owner band 80-110)'); L += cl
+if LAYV:
+    L.append(f'LAYOUT CAMERA: {len(lay_rows)} views, {vsn} vs-board page(s), {len(nudges)} nudges (hard-gate only, <= 1.5 studs, look + vfov kept)')
+    for n, vi, x in nudges: L.append(f'  NUDGE shot {n} view {vi}: {json.dumps(x)}')
+    for n, vi, x in lay_rows: L.append(f"  {n}.{vi} {x['name']} pos {x['pos']} look {x['look']} fov {x['fov']} roll {x['roll']} dolly {x['dolly']}")
 if panel_rows:
     L.append(f'PANEL CAMERA (soft): {len(panel_rows)} views, {vsn} vs-board page(s); faceless-frame gate: ' + ('PASS' if not faceless else f'FAIL {len(faceless)}'))
     for x in faceless: L.append('  faceless: ' + json.dumps(x))
