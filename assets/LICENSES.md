@@ -294,6 +294,22 @@ kitbash; decals, text and GUIs are never drawn, scripts never run). Licence = th
 | GOLD | 1 | 11882184982 | Castle | Kosarpw | free + PD flag; 0 texty dropped, 0 scripts never run |
 <!-- W-SETS 2 candidates: end -->
 
+### WORLD DRESSING (THE LAST FLOOR): Creator Store models PLACED on the dressed reel pages (`&dress=1`)
+Digested UNTOUCHED (native studs, no recolour / kitbash; decals, text and GUIs are never drawn, scripts never run). Licence = the Roblox Terms of Use for free
+Creator Store models; the store page is the record. Market stalls found by `roblox-fetch.js --towns-discover --section dressMarket` (farm run 49732869567,
+review/last-floor/dress/dressMarket.json) and picked by `dress.js pickStalls` (first 3 stall-sized, search order). The town and tier models are the rows above.
+
+| place | id | name | creator | notes |
+|---|---|---|---|---|
+| ROOTS | 89668928964280 | Farm Town Models Map Farmhouse Village Farmer Hall | (creator account deleted) | the hook's copy + 2 more copies round the stalk |
+| ROOTS stall 1 | 15147571772 | market stall | Quantaily | free + PD flag; 0 texty, 0 scripts |
+| ROOTS stall 2 | 121199146595376 | Market Stand Wooden Stall Shop Booth Vendor Fruit | (creator account deleted: "Content Deleted - 158552482") | free + PD flag; 95 texty dropped, 2 scripts never run |
+| ROOTS stall 3 | 184596492 | Roman Fruit Stall | ShadowLegend7 | free + PD flag; 0 texty, 0 scripts |
+| MIST | 84549432, 17811728329 | Wooden Shack, Small Shack | Hypermatter, TheMagicalGreg | the W-SETS 2 pick + 2 more copies on leaves |
+| RAIN | 100180827708289 | Brick American Ranch House | NiqhtRiders | the W-SETS 2 pick + 1–2 more copies |
+| WHITE | 138194213064990 | yolitas house | On Tap Event Assets | the W-SETS 2 pick + 1 more copy |
+| GOLD | 11882184982 | Castle | Kosarpw | the W-SETS 2 pick (Crest's palace; tub, floaties, towel, rope line, banners in-repo) |
+
 ## Ice Giant base mesh (Sunset Game GIANT LOOK-DEV, `assets/creatures/ice_giant/`, committed)
 Licence chain checked 2026-12-09 (pages read directly):
 1. Mesh origin: "GOLEM" by hendori-sama, Blend Swap blend 9415 (old URL http://www.blendswap.com/blends/view/68618 → https://blendswap.com/blend/9415), licence shown on the page: CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Commercial use + modification allowed with credit.

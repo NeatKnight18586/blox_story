@@ -1540,6 +1540,9 @@ jobs:
           # DIAGNOSTIC (reported, never a silent fallback): when the Tiers page failed, the same tiles once more WITHOUT the far land (yellow border on the sheet)
           if [ ! -f renders/lfdress/frames/EST_TIERS.png ]; then node scripts/v2/lf-dress.js --out renders/lfdress/noland --w 540 --h 960 --only EST_TIERS,EST_GOLD --strip '&land=1' 2>&1 | grep -v "Failed to load resource" | tail -30 | tee renders/lfdress/render-log-noland.txt; fi
           free -m | tee -a renders/lfdress/render-log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: lfdress-frames, path: 'renders/lfdress/frames/*.png', retention-days: 3}
       - name: WORLD DRESSING commit (always) - sheet, dress.json, logs, even on failure
         if: always()
         run: |
@@ -1561,6 +1564,7 @@ jobs:
           PY
           cp renders/lfdress/frames/dress.json review/last-floor/dress/dress.json 2>/dev/null || true; cp renders/lfdress/noland/dress.json review/last-floor/dress/dress-noland.json 2>/dev/null || true
           cp renders/lfdress/*.txt review/last-floor/dress/ 2>/dev/null || true; cp renders/lfdress/dressMarket.json review/last-floor/dress/ 2>/dev/null || true
+          find review/last-floor/dress -type f -size +20M -print -delete   # never a file GitHub refuses (run 49737163241: a 160 MB report)
           git add review/last-floor/dress-establish.png review/last-floor/dress
           if git diff --cached --name-only | grep -q '^assets/roblox/'; then echo "Roblox files staged: refusing (D6)"; exit 1; fi
           git diff --cached --quiet || { git commit -m "WORLD DRESSING (THE LAST FLOOR): farm establish frames + sheet (run ${{ github.run_id }})" -m "Co-Authored-By: github-actions <actions@users.noreply.github.com>"; for i in 1 2 3 4; do git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 10)); done; }

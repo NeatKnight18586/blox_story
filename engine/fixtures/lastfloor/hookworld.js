@@ -842,7 +842,7 @@ function renderStrip(id, w, h, u) { const t = TILES[id], miss = t.need.filter(k 
 // W-SETS (?set=sets&sets=mist:id,id,id;rain:…;white:…;gold:…): the tier decks + sets tiles (engine/fixtures/lastfloor/sets.js), the same world / light / gates
 let SETSR = null;   // REEL 1: the sets' own handles (kids per tier) for the episode driver
 if (SETS) { for (const k of Object.keys(TILES)) delete TILES[k]; const {installSets} = await import(SETS2 ? './sets2.js' : './sets.js');
-  try { SETSR = await installSets({T, scene, camera, stalk, hero, TILES, have, info, errors, Q, base, FPK, DEV, STALK, aerial, arr, boxOf, rayObjs, kitTest, solveShot, look, fitShadow, setSun, sunAz, showTownSide, sun, SUN, visibility, maskOf: (subj, occ) => { maskCount(subj, occ); return {px: lastMask, w: MW, h: MH}; },
+  try { SETSR = await installSets({T, scene, camera, stalk, hero, TILES, have, info, errors, Q, base, FPK, DEV, STALK, stemNudge: DRESSQ ? [4, -4, 8, -8, 12, -12] : null, aerial, arr, boxOf, rayObjs, kitTest, solveShot, look, fitShadow, setSun, sunAz, showTownSide, sun, SUN, visibility, maskOf: (subj, occ) => { maskCount(subj, occ); return {px: lastMask, w: MW, h: MH}; },
     setPose: seq => { pose = stalk.set(stalkJoints(stalk.spec, seq, 0, {anchor: [0, 0], yaw: 90})); scene.updateMatrixWorld(true); return pose; }}); }
   catch (e) { errors.push('sets: ' + e.message + ' ' + (e.stack ?? '').split('\n')[1]); } }
 // WORLD DRESSING (opt-in &dress=1): the Roots square + town ring + crowds, the leaves, every tier island dressed; tiles EST_* (engine/fixtures/lastfloor/dress.js)

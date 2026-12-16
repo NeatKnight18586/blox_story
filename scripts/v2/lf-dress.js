@@ -20,7 +20,7 @@ async function runPage(pg, ests) { const url = STRIP.reduce((u, x) => u.replace(
   try { const page = await browser.newPage({viewport: {width: 360, height: 640}}); page.on('pageerror', e => perr.push(e.message)); page.on('console', m => { if (m.type() === 'error') perr.push(m.text()); });
     page.on('crash', () => perr.push('renderer crashed')); page.on('response', r => r.status() >= 400 && perr.push(`${r.status()} ${r.url().replace(server.url, '')}`)); const t0 = Date.now();
     await page.goto(`${server.url}/${url}`); await page.waitForFunction(g => window[g]?.ready || null, G, {timeout: 1800000});
-    const pi = await page.evaluate(g => ({errors: window[g].errors, tiles: window[g].tiles, dress: JSON.parse(JSON.stringify(window[g].info?.dress ?? null, (k, v) => v?.isObject3D || v?.isMaterial || v?.isBufferGeometry ? undefined : v))}), G); rep.pages[pg] = {url, load: (Date.now() - t0) / 1000, ...pi};
+    const pi = await page.evaluate(g => ({errors: window[g].errors, tiles: window[g].tiles, dress: JSON.parse(JSON.stringify(window[g].info?.dress ?? null, (k, v) => v?.isObject3D || v?.isMaterial || v?.isBufferGeometry || ArrayBuffer.isView(v) ? undefined : Array.isArray(v) && v.length > 64 ? `[${v.length} items]` : v))}), G); rep.pages[pg] = {url, load: (Date.now() - t0) / 1000, ...pi};
     for (const e of pi.errors) console.log('FAIL asset / page error:', pg, e);
     for (const e of ests) { const ts = Date.now(), r = await page.evaluate(([g, id, w, h]) => { try { return window[g].tiles.includes(id) ? window[g].render(id, w, h) : {id, error: 'no such tile on the page'}; } catch (x) { return {id, error: x.message + ' ' + (x.stack ?? '').split('\n').slice(0, 3).join(' | ')}; } }, [G, e.tile, W, H]);
       r.est = e.id; r.place = e.place; r.seconds = (Date.now() - ts) / 1000; r.pageErrors = pi.errors;
@@ -39,6 +39,9 @@ async function runPage(pg, ests) { const url = STRIP.reduce((u, x) => u.replace(
 try { for (const [pg, ests] of Object.entries(byPage)) { let got = await runPage(pg, ests); if (!got) { console.log('retry', pg); got = await runPage(pg, ests); }
     rep.tiles.push(...(got ?? ests.map(e => ({id: e.tile, est: e.id, place: e.place, error: 'page failed twice: ' + pg, hard: ['render: page ' + pg + ' failed twice (see errors)'], soft: []})))); } }
 finally { await server.close(); }
-rep.strip = STRIP; rep.hardPass = !STRIP.length && rep.tiles.every(t => !t.hard.length) && rep.tiles.length === list.length; writeFileSync(`${OUT}/dress.json`, JSON.stringify(rep, null, 1));
+rep.strip = STRIP; rep.hardPass = !STRIP.length && rep.tiles.every(t => !t.hard.length) && rep.tiles.length === list.length; // the report stays small (run 49737163241: 160 MB, refused by GitHub): long arrays are counted, never dumped
+const cap = (k, v) => Array.isArray(v) && v.length > 64 ? `[${v.length} items]` : typeof v === 'string' && v.length > 2000 ? v.slice(0, 2000) + '…' : v;
+let js = JSON.stringify(rep, cap, 1); if (js.length > 4e6) js = JSON.stringify({...rep, pages: Object.fromEntries(Object.entries(rep.pages).map(([k, v]) => [k, {url: v.url, load: v.load, errors: v.errors}])), note: 'pages trimmed (report > 4 MB)'}, cap, 1);
+writeFileSync(`${OUT}/dress.json`, js);
 console.log('rendered', rep.tiles.filter(t => !t.error).length, 'of', list.length, 'hard gates', rep.hardPass ? 'PASS' : 'FAIL');
 process.exit(rep.tiles.some(t => !t.error) ? 0 : 1);

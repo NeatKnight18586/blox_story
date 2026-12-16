@@ -51,7 +51,9 @@ export async function installSets(c) {
   const S0 = c.sunAz(), dirOf = az => [Math.sin(az * D), Math.cos(az * D)];
   // ---- the stems: a ray from outside toward the axis at (azimuth, local height) → the first stem / core surface (lean 0: tier local = world − centre)
   const bark = []; stalk.stalk.traverse(m => { if (m.isMesh) bark.push(m); }); const rc = new T.Raycaster();
-  function stemHit(tier, az, h) { const tg = tierOf(tier), o = tg.getWorldPosition(new T.Vector3()), d = dirOf(az), from = new T.Vector3(o.x + d[0] * 420, o.y + h, o.z + d[1] * 420);
+  // WORLD DRESSING (opt-in c.stemNudge, the dressed page): a stem miss (the known gap at az ~269) retries a few degrees either side, the nudge reported in `nudge`
+  function stemHit(tier, az, h) { const x = stemHit0(tier, az, h); if (x || !c.stemNudge) return x; for (const dz of c.stemNudge) { const y = stemHit0(tier, az + dz, h); if (y) return {...y, nudge: dz}; } return null; }
+  function stemHit0(tier, az, h) { const tg = tierOf(tier), o = tg.getWorldPosition(new T.Vector3()), d = dirOf(az), from = new T.Vector3(o.x + d[0] * 420, o.y + h, o.z + d[1] * 420);
     rc.set(from, new T.Vector3(-d[0], 0, -d[1])); rc.far = 420; const x = rc.intersectObjects(bark, false)[0]; if (!x) return null;
     const n = x.face ? x.face.normal.clone().transformDirection(x.object.matrixWorld).setY(0) : new T.Vector3(d[0], 0, d[1]); if (n.lengthSq() < 1e-6 || n.dot(new T.Vector3(d[0], 0, d[1])) < .2) n.set(d[0], 0, d[1]); n.normalize();
     const p = x.point.clone().sub(o); return {p: p.toArray(), n: [n.x, n.z], stem: x.object.name, r: Math.hypot(p.x, p.z), az}; }
