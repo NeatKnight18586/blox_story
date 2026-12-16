@@ -137,16 +137,27 @@ const TAKE = (new URLSearchParams(location.search).has('dev') && new URLSearchPa
 // REEL 2 (opt-in &world=1): the giant IN HIS WORLD, the rig3 T11 staging on the top cloud (the Last Floor): hugging the stalk (hugWide), his lower body inside the
 // cloud, the camera never behind him; every head / strip tile below then frames him there (same bones, same cameras). Default (no &world): unchanged.
 const WORLD = new URLSearchParams(location.search).has('world'), WPOSE = {name: 'hugWide'};
-function worldSpot() { const tier = pose.tiers[pose.tiers.length - 1], gc = new T.Vector3(...tier.c), top = gc.y + STALK.softCloud.thick, Rt = radiusAt(stalk.spec, tier.s) * 1.12, H = GIANT.height;
-  return {gc, top, Rt, H, root: new T.Vector3(gc.x, top - (WPOSE.name === 'hugWide' ? .58 : .4) * H, gc.z - (Rt + .085 * H))}; }   // REEL 2 (hug): chest (~.72 H) just below the stalk top, shoulders + head above the top cloud
+// WORLD DRESSING (opt-in &dress=1 with &world=1; stories/last-floor/PROMPT-DRESS.md "FIX THE HUG"): REEL 2's hug closed round the stalk's TIP (above y ~1150 only the
+// dark core is left: the "dark pole"). Dressed: the hug HUGLOW (hands lower and wider, on the full stem column just above the top cloud, the tip ending against his
+// chest) with the cloud at his waist, and the core above the stems in the bark colour (no black spine). The giant's look / body / rig are untouched (a pose = hand targets).
+const DRESSG = WORLD && new URLSearchParams(location.search).has('dress'), HUGLOW = {left: {hand: [.135, .53, .31], curl: 62}, right: {hand: [-.135, .535, .31], curl: 62}};
+{ const hq = new URLSearchParams(location.search); if (hq.has('dev') && hq.get('hug')) { const [x, y, z, c] = hq.get('hug').split(',').map(Number); HUGLOW.left = {hand: [x, y, z], curl: c ?? 62}; HUGLOW.right = {hand: [-x, y + .005, z], curl: c ?? 62}; } }   // ?dev only: staging search
+if (DRESSG) { GIANT.poses = {...GIANT.poses, hugLow: HUGLOW}; WPOSE.name = 'hugLow';
+  if (stalk?.materials?.coreMat) { const cm = stalk.materials.coreMat, bm = stalk.materials.barkMat; cm.color.set(STALK.tangle.tint); cm.envMapIntensity = bm.envMapIntensity ?? 1; cm.needsUpdate = true; } }
+const HUG = DRESSG ? 'hugLow' : 'hugWide', DRESSZ = +(new URLSearchParams(location.search).has('dev') && new URLSearchParams(location.search).get('hz') || .3), DRESSY = +(new URLSearchParams(location.search).has('dev') && new URLSearchParams(location.search).get('hy') || .5), DRESSK = +(new URLSearchParams(location.search).has('dev') && new URLSearchParams(location.search).get('gk') || .65);
+// the hug needs a stalk to hold: on the dressed page the giant stands at .65 of his rig size (look, body, rig untouched; every G tile frames in GH() units), so
+// his arms close round the stem column where it leaves the top cloud (r ~30) instead of round the tip (r ~9); still a colossus (215 studs, ~40 x a kid)
+const GK = DRESSG ? DRESSK : 1, GH = () => GIANT.height * GK; if (DRESSG && giant) giant.group.scale.setScalar(GK);   // hugLow: his belly against the stems (Rt × .3 + .085 H from the axis), so the hands close IN FRONT of the stalk
+function worldSpot() { const tier = pose.tiers[pose.tiers.length - 1], gc = new T.Vector3(...tier.c), top = gc.y + STALK.softCloud.thick, Rt = radiusAt(stalk.spec, tier.s) * 1.12, H = GH();
+  return {gc, top, Rt, H, root: new T.Vector3(gc.x, top - (WPOSE.name === 'hugLow' ? DRESSY : WPOSE.name === 'hugWide' ? .58 : .4) * H, gc.z - ((WPOSE.name === 'hugLow' ? DRESSZ : 1) * Rt + .085 * H))}; }   // REEL 2 (hug): chest (~.72 H) just below the stalk top, shoulders + head above the top cloud
 const giantOpen = (turnT = null, motion = still) => { const yaw = WORLD ? 0 : sunAz() + 35; if (WORLD) { const w = worldSpot(); info.worldIk = placeGiant(w.root, 0, WPOSE.name, 'faceA', TAKE); if (!info.worldGeo) { stalk.group.updateMatrixWorld(true); giant.group.updateMatrixWorld(true); const sb = new T.Box3().setFromObject(stalk.group), gb = new T.Box3().setFromObject(giant.group); info.worldGeo = {top: +w.top.toFixed(1), stalkMaxY: +sb.max.y.toFixed(1), giantMinY: +gb.min.y.toFixed(1), giantMaxY: +gb.max.y.toFixed(1), H: w.H, Rt: +w.Rt.toFixed(1), root: w.root.toArray().map(v => +v.toFixed(1)), gc: w.gc.toArray().map(v => +v.toFixed(1))}; } } else placeGiant(giantRoot().add(dirAz(sunAz() - 60).multiplyScalar(900)), yaw, 'rest', 'faceA', TAKE);
   const t = turnT ?? 2, m = motion(t); giant.turnHead(m.yaw); const sp = giant.springs ? giant.springs.at(t, motion) : null; giant.group.updateMatrixWorld(true); return {yaw, sp: sp ? {t, headYaw: +m.yaw.toFixed(2), tipSideDeg: sp.tipSideDeg, tipForeDeg: sp.tipForeDeg} : null}; };
 const eyeOf = () => W(giant.bone('eye.L')).add(W(giant.bone('eye.R'))).multiplyScalar(.5);
 const solidInfo = () => ({solid: giant.report?.v2?.solid ?? null, scar: giant.report?.v2?.scar ?? null});
 // a head camera on a circle round the eyes: ang = degrees from his front toward HIS LEFT (+) / right (−); dist / lift / aim in head heights (the H1 framing)
-function headCam(ang, {dist = 3.3, lift = -.35, aim = -.85, fov = 50, offL = 0} = {}) { const {yaw, sp} = giantOpen(), eye = eyeOf(), headH = .13 * GIANT.height, fwd = dirAz(yaw), side = new T.Vector3(fwd.z, 0, -fwd.x);
+function headCam(ang, {dist = 3.3, lift = -.35, aim = -.85, fov = 50, offL = 0} = {}) { const {yaw, sp} = giantOpen(), eye = eyeOf(), headH = .13 * GH(), fwd = dirAz(yaw), side = new T.Vector3(fwd.z, 0, -fwd.x);
   const d = fwd.clone().multiplyScalar(Math.cos(ang * D)).addScaledVector(side, Math.sin(ang * D)), cam = eye.clone().addScaledVector(d, headH * dist).addScaledVector(side, headH * offL).add(new T.Vector3(0, lift * headH, 0)), at = eye.clone().add(new T.Vector3(0, aim * headH, 0));
-  look(cam, at, fov); fitShadow(eye, GIANT.height * .35); return {sp, cam, eye}; }
+  look(cam, at, fov); fitShadow(eye, GH() * .35); return {sp, cam, eye}; }
 const headTile = (title, ang, o = {}) => ({title, need: ['giant', 'stalk'], f: () => { setStalk(stalkStill({lean: 0})); setSun(); hero.root.visible = false; kid.root.visible = false; const {sp, cam, eye} = headCam(ang, o);
   return {subjects: [giant.group], min: .25, dressed: !!o.dressed, extra: {variant: 'faceA', take: TAKE, view: title, springs: sp, ...solidInfo()}, focus: cam.distanceTo(eye)}; }});
 // H1: face A CU (the row-38 framing = rig3b F1: 3.3 head heights out, .55 to his left, aim .85 below the eyes)
@@ -158,17 +169,17 @@ TILES.H8 = headTile('back of the head', 180, {lift: .1, aim: -.45});
 // H5: beard + moustache close-up (3/4 from the sun side, the nose to the spade tip)
 TILES.H5 = {title: 'beard + moustache close-up', need: ['giant', 'stalk'], f: () => { setStalk(stalkStill({lean: 0})); setSun(); hero.root.visible = false; kid.root.visible = false; const {yaw, sp} = giantOpen(), F = giant.F;
   const eye = eyeOf(), fwd = dirAz(yaw), side = new T.Vector3(fwd.z, 0, -fwd.x), at = eye.clone().add(new T.Vector3(0, -1.9 * F, 0)).addScaledVector(fwd, .6 * F);
-  const cam = at.clone().addScaledVector(fwd, 4.8 * F).addScaledVector(side, 1.5 * F).add(new T.Vector3(0, .6 * F, 0)); look(cam, at, 45); fitShadow(at, GIANT.height * .3);
+  const cam = at.clone().addScaledVector(fwd, 4.8 * F).addScaledVector(side, 1.5 * F).add(new T.Vector3(0, .6 * F, 0)); look(cam, at, 45); fitShadow(at, GH() * .3);
   return {subjects: [giant.group], min: .25, extra: {springs: sp, ...solidInfo()}, focus: cam.distanceTo(at)}; }};
 // H6: the 6-frame head-turn strip (0 → 30° between 0.2 s and 1.2 s, then held) = rig3b F4: the beard base + its cards lag, swing past and settle
 const TURN = headTurn(30, .2, 1.2), H6T = [0, .7, 1.2, 1.5, 1.9, 3.2];
 H6T.forEach((t, k) => { const id = 'H6' + 'abcdef'[k]; TILES[id] = {title: `head turn t=${t}s`, need: ['giant', 'stalk'], t, f: () => { setStalk(stalkStill({lean: 0})); setSun(); hero.root.visible = false; kid.root.visible = false;
-  const {yaw, sp} = giantOpen(t, TURN), F = giant.F, H = GIANT.height, fwd = dirAz(yaw), side = new T.Vector3(fwd.z, 0, -fwd.x);
+  const {yaw, sp} = giantOpen(t, TURN), F = giant.F, H = GH(), fwd = dirAz(yaw), side = new T.Vector3(fwd.z, 0, -fwd.x);
   const eye0 = W(giant.bone('neck01')).add(new T.Vector3(0, 2.2 * F, 0)), at = eye0.clone().add(new T.Vector3(0, -1.6 * F, 0)).addScaledVector(fwd, .8 * F);
   const cam = at.clone().addScaledVector(fwd, 9.5 * F).addScaledVector(side, -1.2 * F).add(new T.Vector3(0, .4 * F, 0)); look(cam, at, 45); fitShadow(at, H * .3);
   return {subjects: [giant.group], min: .25, extra: {springs: sp}, focus: cam.distanceTo(at)}; }}; });
 // H7: chest-up (rig3b F2 framing): the vest texture
-TILES.H7 = {title: 'chest-up: the vest texture', need: ['giant', 'stalk'], f: () => { setStalk(stalkStill({lean: 0})); setSun(); hero.root.visible = false; kid.root.visible = false; const {yaw, sp} = giantOpen(), H = GIANT.height;
+TILES.H7 = {title: 'chest-up: the vest texture', need: ['giant', 'stalk'], f: () => { setStalk(stalkStill({lean: 0})); setSun(); hero.root.visible = false; kid.root.visible = false; const {yaw, sp} = giantOpen(), H = GH();
   const eye = eyeOf(), belt = W(giant.bone('spine05')), mid = eye.clone().lerp(belt, .5), fwd = dirAz(yaw), side = new T.Vector3(fwd.z, 0, -fwd.x);
   const cam = mid.clone().addScaledVector(fwd, .62 * H).addScaledVector(side, .22 * H).add(new T.Vector3(0, .02 * H, 0)); look(cam, mid.clone().add(new T.Vector3(0, .03 * H, 0)), 50); fitShadow(mid, H * .5);
   return {subjects: [giant.group], min: .25, dressed: true, extra: {take: TAKE, vest: giant.report?.v2?.vest3c ?? null, springs: sp}, focus: cam.distanceTo(mid)}; }};
@@ -183,11 +194,11 @@ const kidHead = () => { const L = []; kid.pivots.head.traverse(o => o.isMesh && 
 const SWEEP = {before: -.75, mid: 0, after: .75}, KIDUP = -.55;   // her head tilted back: looking up at the ceiling
 const DEVQ = new URLSearchParams(location.search);
 if (DEVQ.has('dev')) TILES.X1 = {title: 'dev: giant front, lit', need: ['giant', 'stalk'], f: () => { setStalk(stalkStill({lean: 0})); setSun(); hero.root.visible = false; stalk.group.visible = false; const at = new T.Vector3(3000, 0, 0); placeGiant(at, +(DEVQ.get('yaw') ?? 0), DEVQ.get('pose') ?? 'rest', 'faceA', DEVQ.get('take') ?? 'A');
-  const H = GIANT.height; look(at.clone().add(new T.Vector3(0, .5 * H, 1.8 * H)), at.clone().add(new T.Vector3(0, .5 * H, 0)), 42); return {subjects: [giant.group], min: .01, extra: {}, focus: 1.8 * H, after: () => { hero.root.visible = true; stalk.group.visible = true; }}; }};
+  const H = GH(); look(at.clone().add(new T.Vector3(0, .5 * H, 1.8 * H)), at.clone().add(new T.Vector3(0, .5 * H, 0)), 42); return {subjects: [giant.group], min: .01, extra: {}, focus: 1.8 * H, after: () => { hero.root.visible = true; stalk.group.visible = true; }}; }};
 // REEL 2 world tiles (opt-in &world=1; ids G*): the face / 3/4 / profile / chest-up / head-turn on the hug, the reveal wide with the hero tiny on the deck,
 // the hand out of the cloud (openHand), the hands round the stalk. The sun beside / behind the lens as ever; never from behind (|angle| ≤ 90° from his front).
 if (WORLD) { const sideOf = () => (dirAz(sunAz()).x >= 0 ? 1 : -1), hide = () => { hero.root.visible = false; kid.root.visible = false; };
-  const wt = (title, fn, o = {}) => ({title, need: ['giant', 'stalk'].concat(o.hero ? ['hero'] : []), f: (u = 0) => { setStalk(stalkStill({lean: 0})); setSun(); hide(); WPOSE.name = o.pose ?? 'hugWide'; const g = giantOpen(o.t ?? null, o.motion ?? still); const r = fn(g, u); WPOSE.name = 'hugWide'; return r; }});
+  const wt = (title, fn, o = {}) => ({title, need: ['giant', 'stalk'].concat(o.hero ? ['hero'] : []), f: (u = 0) => { setStalk(stalkStill({lean: 0})); setSun(); hide(); WPOSE.name = o.pose ?? HUG; const g = giantOpen(o.t ?? null, o.motion ?? still); const r = fn(g, u); WPOSE.name = HUG; return r; }});
   const headW = (ang, o = {}) => wt(`world: head ${ang}°`, () => { const {sp, cam, eye} = headCam(ang * sideOf(), o); return {subjects: [giant.group], min: .1, dressed: !!o.dressed, extra: {springs: sp, world: true}, focus: cam.distanceTo(eye)}; });
   TILES.G1 = headW(55, {dist: 3.4, lift: -.2, aim: -.55, fov: 46, dressed: true}); TILES.G2 = headW(35, {dist: 3.8, lift: -.3, aim: -.7, fov: 46}); TILES.G4 = headW(85, {dist: 3.6, lift: -.2, aim: -.6, fov: 46});
   TILES.G7 = wt('world: chest-up on the hug', () => { const w = worldSpot(), H = w.H, chest = W(giant.bone('spine03')), sd = sideOf(), cam = new T.Vector3(chest.x + sd * .62 * H, chest.y - .06 * H, chest.z + .18 * H), at = chest.clone().add(new T.Vector3(sd * .04 * H, .1 * H, .06 * H));
@@ -198,9 +209,17 @@ if (WORLD) { const sideOf = () => (dirAz(sunAz()).x >= 0 ? 1 : -1), hide = () =>
     return {subjects: [giant.group], min: .08, clipBelow: w.top, whole: hero.root, fogGate: ['wrist.R', 'wrist.L'], dressed: true, extra: {world: true}, focus: cam.distanceTo(chest)}; }, {hero: true});
   TILES.G20 = wt('world: a hand the size of a barn out of the cloud (openHand)', () => { const w = worldSpot(), H = w.H, hand = W(giant.bone('wrist.R')), sd = sideOf(), cam = new T.Vector3(hand.x + sd * .42 * H, w.top + .02 * H, hand.z + .3 * H), at = hand.clone().add(new T.Vector3(0, .04 * H, 0));
     look(cam, at, 52); fitShadow(hand, H * .5); return {subjects: [giant.group], min: .06, fogGate: ['wrist.R'], extra: {world: true, pose: 'openHand'}, focus: cam.distanceTo(at)}; }, {pose: 'openHand'});
-  TILES.G39 = wt('world: the fingers round the stalk (the hug, close)', () => { const H = GIANT.height, wr = W(giant.bone('wrist.L')), sd = sideOf(), cam = wr.clone().add(new T.Vector3(sd * .2 * H, .05 * H, .12 * H)), at = wr.clone();
+  TILES.G39 = wt('world: the fingers round the stalk (the hug, close)', () => { const H = GH(), wr = W(giant.bone('wrist.L')), sd = sideOf(), cam = wr.clone().add(new T.Vector3(sd * .2 * H, .05 * H, .12 * H)), at = wr.clone();
     look(cam, at, 45); fitShadow(wr, H * .3); return {subjects: [giant.group], min: .06, fogGate: ['wrist.L'], extra: {world: true}, focus: cam.distanceTo(at)}; });
-  H6T.forEach((t, k) => { const id = 'G6' + 'abcdef'[k]; TILES[id] = wt(`world: head turn t=${t}s`, () => { const yaw = 0, F = giant.F, H = GIANT.height, fwd = dirAz(yaw), side = new T.Vector3(fwd.z, 0, -fwd.x), sd = sideOf();
+  // WORLD DRESSING ESTABLISH (opt-in &dress=1): the hug FRONT-SIDE (the camera ~20° off his front, never behind), the stalk passing through his arms toward the lens,
+  // waist-deep in the top cloud, the hero tiny on the cloud in front (back to us, looking up at him); the sun beside / behind the lens as ever
+  if (DRESSG) TILES.EST_GIANT = wt('ESTABLISH LAST FLOOR: the hug from the front side, the hero tiny in front', () => { const w = worldSpot(), H = w.H, chest = W(giant.bone('spine03')), sd = sideOf(), ax = new T.Vector3(w.gc.x, 0, w.gc.z);
+    const cam = new T.Vector3(ax.x + sd * .42 * H, w.top + .1 * H, ax.z + 1.15 * H), at = new T.Vector3(ax.x + sd * .03 * H, chest.y - .02 * H, ax.z - .05 * H), hp = new T.Vector3(cam.x + (ax.x - cam.x) * .4, 0, cam.z + (ax.z - cam.z) * .4);
+    hero.root.visible = true; heroAt(new T.Vector3(hp.x, w.top + .3, hp.z), Math.atan2(ax.x - hp.x, ax.z - hp.z) / D + 25); look(cam, at, 50); fitShadow(chest, H * .9);
+    const wl = W(giant.bone('wrist.L')), wr = W(giant.bone('wrist.R')), ang = Math.atan2(cam.x - ax.x, cam.z - ax.z) / D;
+    return {subjects: [giant.group], min: .08, clipBelow: w.top, whole: hero.root, fogGate: ['wrist.R', 'wrist.L'], dressed: true, focus: cam.distanceTo(chest),
+      extra: {world: true, dress: true, pose: HUG, camOffFrontDeg: +ang.toFixed(1), wrists: [wl, wr].map(v => v.toArray().map(q => +q.toFixed(0))), wristGapAcross: +Math.abs(wl.x - wr.x).toFixed(1), stalkTopY: +new T.Box3().setFromObject(stalk.stalk).max.y.toFixed(0), chestY: +chest.y.toFixed(0), cloudTop: +w.top.toFixed(0), ik: info.worldIk ?? null}}; }, {hero: true});
+  H6T.forEach((t, k) => { const id = 'G6' + 'abcdef'[k]; TILES[id] = wt(`world: head turn t=${t}s`, () => { const yaw = 0, F = giant.F * GK, H = GH(), fwd = dirAz(yaw), side = new T.Vector3(fwd.z, 0, -fwd.x), sd = sideOf();
     const eye0 = W(giant.bone('neck01')).add(new T.Vector3(0, 2.2 * F, 0)), at = eye0.clone().add(new T.Vector3(0, -1.6 * F, 0)), d = fwd.clone().multiplyScalar(Math.cos(50 * D)).addScaledVector(side, sd * Math.sin(50 * D));
     const cam = at.clone().addScaledVector(d, 9.5 * F).add(new T.Vector3(0, .4 * F, 0)); look(cam, at, 45); fitShadow(at, H * .3); return {subjects: [giant.group], min: .1, extra: {world: true}, focus: cam.distanceTo(at)}; }, {t, motion: TURN}); }); }
 // measures for the hook wide: the stalk's share of the frame width (widest row of its mask), the hero's height share
