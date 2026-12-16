@@ -1,0 +1,2050 @@
+{
+ "units": "studs, scene-local (x east = hero keel, bow +x, radially outward; y up, deck top 0; z north = across the gap to the sister); yaw 0 = facing north (+z)",
+ "vfov": "vertical field of view, degrees, 9:16 frame",
+ "anchors": {
+  "DK*": "origin = hero ship rail point abeam the HERO mark (hero ship centre (0,0,-10), 80x20, rail z=0); sister ship centre (0,0,16), rail z=6 (gap 6); water y=-7; spiral centre (-170,-7,-10)",
+  "times": "DK dusk, DKN night (lanterns lit), DKM morning, DKD dawn (golden payoff), UW underwater"
+ },
+ "cuts_rule": "punch-ins 15 % on the CAPS words of each VO line (cue times from cues.json); inserts/reverses as listed in cuts",
+ "shots": [
+  {
+   "shot": 1,
+   "vo": "Every night, the sea takes one ROPE.",
+   "size": "WS",
+   "scene": "DK",
+   "opts": {},
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -1,
+      0,
+      -1.5
+     ],
+     "yaw": 60,
+     "scale": 1.0,
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "props": [
+    "hookArm"
+   ],
+   "camera": {
+    "pos": [
+     11.43,
+     8.7,
+     0.41
+    ],
+    "look": [
+     -34.37,
+     2.17,
+     -18.56
+    ],
+    "vfov": 74,
+    "roll": -6
+   },
+   "move": "push in",
+   "cuts": "punch 15% on \"ROPE\" (toward the arm)",
+   "note": "FRAME 0 / SHOWCASE: low wide across the whole fleet at golden dusk. The hero big in the lower left, face to camera, NOT seeing it; behind him a kraken arm rises out of the open water between the arms and lifts ONE taut rope high. Ships fill the frame to the horizon."
+  },
+  {
+   "shot": 2,
+   "vo": "Whoever's on the other end is GONE.",
+   "size": "MS",
+   "scene": "DK",
+   "opts": {},
+   "cast": [
+    {
+     "who": "mom",
+     "pos": [
+      -34,
+      0,
+      -28
+     ],
+     "yaw": 30,
+     "scale": 1.0,
+     "pose": "hold",
+     "face": "sad"
+    }
+   ],
+   "props": [
+    "loose",
+    "drifter"
+   ],
+   "camera": {
+    "pos": [
+     -26.14,
+     4.0,
+     -23.0
+    ],
+    "look": [
+     -66.77,
+     0.95,
+     -51.98
+    ],
+    "vfov": 50,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "punch 15% on \"GONE\"",
+   "note": "On the next ship: a mother holds a loose rope end, facing camera; far behind her a lit ship drifts away into the haze."
+  },
+  {
+   "shot": 3,
+   "vo": "Tonight, it's my little SISTER'S rope.",
+   "size": "MCU",
+   "scene": "DK",
+   "opts": {},
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      0,
+      0,
+      -1.5
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "pose": "stand",
+     "face": "open"
+    },
+    {
+     "who": "minnow",
+     "pos": [
+      0,
+      0,
+      7.5
+     ],
+     "yaw": 180,
+     "scale": 0.85,
+     "pose": "hold",
+     "face": "smile"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -2.78,
+     6.8,
+     -9.86
+    ],
+    "look": [
+     6.54,
+     -4.02,
+     38.06
+    ],
+    "vfov": 26,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "punch 15% on \"SISTER'S\"",
+   "note": "OTS from behind the hero's left shoulder (soft, screen-left) across the gap: Minnow on HER ship, rope in both hands, smiling at him. The rope runs from his cleat to hers."
+  },
+  {
+   "shot": 4,
+   "vo": "Our whole town is SHIPS, roped together in a SPIRAL.",
+   "size": "WS",
+   "scene": "DK",
+   "opts": {
+    "lit": true
+   },
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      0,
+      0,
+      -1.5
+     ],
+     "yaw": 300,
+     "scale": 1.0,
+     "pose": "stand",
+     "face": "open"
+    },
+    {
+     "who": "minnow",
+     "pos": [
+      0,
+      0,
+      7.5
+     ],
+     "yaw": 240,
+     "scale": 0.85,
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -260.56,
+     101.42,
+     71.15
+    ],
+    "look": [
+     -120,
+     0.0,
+     -10
+    ],
+    "vfov": 62,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "punch 15% on \"SPIRAL\"",
+   "note": "High 3/4 drone over the hero ship (foreground lower edge) toward the spiral centre: the petal town, ships beam to beam, ropes across every gap. Not top-down."
+  },
+  {
+   "shot": 5,
+   "vo": "Babies sleep in NETS. Their first word is \"TIGHT.\"",
+   "size": "MCU",
+   "scene": "DK",
+   "opts": {},
+   "cast": [
+    {
+     "who": "kid",
+     "pos": [
+      -7.2,
+      0,
+      -7.6
+     ],
+     "yaw": 200,
+     "scale": 0.6,
+     "pose": "stand",
+     "face": "smile"
+    }
+   ],
+   "props": [
+    "net",
+    "baby"
+   ],
+   "camera": {
+    "pos": [
+     -5.24,
+     1.5,
+     -14.24
+    ],
+    "look": [
+     -23.34,
+     9.32,
+     31.71
+    ],
+    "vfov": 34,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "punch 15% on \"NETS\"; cut on \"TIGHT\": CU the toddler grinning, both fists on the net rope",
+   "note": "A baby asleep in a rope net between two posts; the toddler beside it, faces to camera, low camera."
+  },
+  {
+   "shot": 6,
+   "vo": "A wedding is two families tying their ships TOGETHER.",
+   "size": "MS",
+   "scene": "DK",
+   "opts": {},
+   "cast": [
+    {
+     "who": "crew",
+     "pos": [
+      -14,
+      0,
+      -18.5
+     ],
+     "yaw": 180,
+     "scale": 1,
+     "pose": "tie",
+     "face": "smile"
+    },
+    {
+     "who": "mom",
+     "pos": [
+      -14,
+      0,
+      -27.5
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "pose": "tie",
+     "face": "smile"
+    },
+    {
+     "who": "kid",
+     "pos": [
+      -12,
+      0,
+      -16.5
+     ],
+     "yaw": 200,
+     "scale": 0.7,
+     "pose": "cheer",
+     "face": "smile"
+    }
+   ],
+   "props": [
+    "wedding"
+   ],
+   "camera": {
+    "pos": [
+     -20.84,
+     13.2,
+     -40.99
+    ],
+    "look": [
+     -6.83,
+     -10.27,
+     0.87
+    ],
+    "vfov": 34,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "punch 15% on \"TOGETHER\" (the knot between their hands)",
+   "note": "South gap between the hero ship and the next: two families at their rails, two of them tying one white rope across the gap; kids cheering. Stacked 3/4, not flat profile."
+  },
+  {
+   "shot": 7,
+   "vo": "Dinner comes ship to ship on the washing LINE.",
+   "size": "MS",
+   "scene": "DK",
+   "opts": {},
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      5,
+      0,
+      -2.5
+     ],
+     "yaw": 290,
+     "scale": 1.0,
+     "pose": "reach",
+     "face": "smile"
+    }
+   ],
+   "props": [
+    "washline"
+   ],
+   "camera": {
+    "pos": [
+     -10.0,
+     5.9,
+     -15.52
+    ],
+    "look": [
+     24.86,
+     0.67,
+     19.95
+    ],
+    "vfov": 46,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "punch 15% on \"LINE\"",
+   "note": "Low under the washing line across the gap: a soup pot rides the line from Minnow's ship; the hero reaches up for it, face up to camera."
+  },
+  {
+   "shot": 8,
+   "vo": "School is knot CLASS. Every kid ties perfect knots BLINDFOLDED.",
+   "size": "MS",
+   "scene": "DK",
+   "opts": {},
+   "cast": [
+    {
+     "who": "kid",
+     "pos": [
+      17,
+      0,
+      -7
+     ],
+     "yaw": 250,
+     "scale": 0.7,
+     "pose": "kneel",
+     "face": "blind"
+    },
+    {
+     "who": "kid2",
+     "pos": [
+      17.5,
+      0,
+      -9.5
+     ],
+     "yaw": 250,
+     "scale": 0.7,
+     "pose": "kneel",
+     "face": "blind"
+    },
+    {
+     "who": "kid",
+     "pos": [
+      18,
+      0,
+      -12
+     ],
+     "yaw": 250,
+     "scale": 0.7,
+     "pose": "kneel",
+     "face": "blind"
+    },
+    {
+     "who": "knot",
+     "pos": [
+      21,
+      0,
+      -9.5
+     ],
+     "yaw": 250,
+     "scale": 1.05,
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     0.48,
+     5.1,
+     -5.85
+    ],
+    "look": [
+     49.06,
+     -1.43,
+     -15.74
+    ],
+    "vfov": 44,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "cut on \"perfect\": insert small hands tying a perfect knot; punch 15% on \"BLINDFOLDED\"",
+   "note": "Knot class on the deck: three kids kneeling in a row with cloth bands over their eyes, tying knots in their laps; the Knotmaster behind them. Camera low at their height, faces to camera."
+  },
+  {
+   "shot": 9,
+   "vo": "I tie the WORST knot on the whole sea. Mine always SLIPS.",
+   "size": "CU",
+   "scene": "DK",
+   "opts": {},
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      0,
+      0,
+      -1.5
+     ],
+     "yaw": 330,
+     "scale": 1.0,
+     "pose": "hold",
+     "face": "open"
+    }
+   ],
+   "props": [
+    "knotHand"
+   ],
+   "camera": {
+    "pos": [
+     -3.36,
+     4.3,
+     2.51
+    ],
+    "look": [
+     0,
+     4.3,
+     -1.5
+    ],
+    "vfov": 34,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "cut on \"SLIPS\": insert the lumpy knot sliding apart in his hands",
+   "note": "KEY BEAT CU (1/8): his face + a lumpy, ugly knot held up at chin height; proud, oblivious."
+  },
+  {
+   "shot": 10,
+   "vo": "My little sister ties the BEST one. We call her MINNOW.",
+   "size": "MCU",
+   "scene": "DK",
+   "opts": {},
+   "cast": [
+    {
+     "who": "minnow",
+     "pos": [
+      0,
+      0,
+      7.5
+     ],
+     "yaw": 210,
+     "scale": 0.85,
+     "pose": "hold",
+     "face": "smile"
+    }
+   ],
+   "props": [
+    "bestKnot"
+   ],
+   "camera": {
+    "pos": [
+     -4.43,
+     2.69,
+     3.79
+    ],
+    "look": [
+     0,
+     3.3,
+     7.5
+    ],
+    "vfov": 38,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "punch 15% on \"MINNOW\"",
+   "note": "Minnow on her deck with a perfect knot, smug little smile, face + knot, low camera."
+  },
+  {
+   "shot": 11,
+   "vo": "Every night, she tugs our rope TWICE.",
+   "size": "MS",
+   "scene": "DKN",
+   "opts": {
+    "sag": 0.1
+   },
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      0,
+      0,
+      -1.5
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "pose": "stand",
+     "face": "smile"
+    },
+    {
+     "who": "minnow",
+     "pos": [
+      0,
+      0,
+      7.5
+     ],
+     "yaw": 180,
+     "scale": 0.85,
+     "pose": "pull",
+     "face": "smile"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -4.14,
+     7.4,
+     -9.55
+    ],
+    "look": [
+     11.18,
+     -5.54,
+     36.25
+    ],
+    "vfov": 46,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "punch 15% on \"TWICE\" (the rope jumps twice)",
+   "note": "Night, lanterns: the two of them across the gap, the rope between them taut; she tugs it twice. 3/4 from the west, both faces, the rope the middle of the frame."
+  },
+  {
+   "shot": 12,
+   "vo": "\"Still HERE?\" I tug back twice. \"Still TIED.\"",
+   "size": "MCU",
+   "scene": "DKN",
+   "opts": {},
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      0,
+      0,
+      -1.5
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "pose": "pull",
+     "face": "smile"
+    },
+    {
+     "who": "minnow",
+     "pos": [
+      0,
+      0,
+      7.5
+     ],
+     "yaw": 180,
+     "scale": 0.85,
+     "pose": "stand",
+     "face": "smile"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -1.22,
+     4.3,
+     12.45
+    ],
+    "look": [
+     4.44,
+     2.56,
+     -37.2
+    ],
+    "vfov": 36,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "punch 15% on \"HERE\"; on \"TIED\": reverse CU Minnow smiling (from setup 3's angle)",
+   "note": "Reverse: over Minnow's shoulder (soft, screen-right) onto the hero tugging back twice, face lit by the rail lantern."
+  },
+  {
+   "shot": 13,
+   "vo": "Minnow has one WISH.",
+   "size": "CU",
+   "scene": "DK",
+   "opts": {},
+   "cast": [
+    {
+     "who": "minnow",
+     "pos": [
+      0,
+      0,
+      24
+     ],
+     "yaw": 200,
+     "scale": 0.85,
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -4.75,
+     3.27,
+     20.02
+    ],
+    "look": [
+     0,
+     3.7,
+     24
+    ],
+    "vfov": 34,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "",
+   "note": "KEY BEAT CU (2/8): Minnow at the far rail of her ship, looking out past camera-right at the horizon, dusk light on her face."
+  },
+  {
+   "shot": 14,
+   "vo": "To see what's past the FOG.",
+   "size": "WS",
+   "scene": "DK",
+   "opts": {},
+   "cast": [
+    {
+     "who": "minnow",
+     "pos": [
+      0,
+      0,
+      24
+     ],
+     "yaw": 0,
+     "scale": 0.85,
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "props": [
+    "fogwall"
+   ],
+   "camera": {
+    "pos": [
+     -0.78,
+     5,
+     19.57
+    ],
+    "look": [
+     2.26,
+     0.64,
+     69.29
+    ],
+    "vfov": 54,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "punch 15% on \"FOG\"",
+   "note": "Over her shoulder (back allowed as OTS): beyond the outer ships a wall of fog on the horizon, golden light in it."
+  },
+  {
+   "shot": 15,
+   "vo": "Every dusk, the Knotmaster checks every KNOT. \"Tight knots, SAFE ships,\" he says.",
+   "size": "MS",
+   "scene": "DK",
+   "opts": {},
+   "cast": [
+    {
+     "who": "knot",
+     "pos": [
+      1.5,
+      0,
+      -1.6
+     ],
+     "yaw": 290,
+     "scale": 1.05,
+     "pose": "tie",
+     "face": "open"
+    },
+    {
+     "who": "hero",
+     "pos": [
+      -3.5,
+      0,
+      -4.8
+     ],
+     "yaw": 300,
+     "scale": 1.0,
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -20.72,
+     4.4,
+     -7.68
+    ],
+    "look": [
+     27.35,
+     0.91,
+     5.65
+    ],
+    "vfov": 42,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "cut on \"SAFE\": CU the Knotmaster, finger raised",
+   "note": "The Knotmaster at our rail tugging the hero-Minnow knot, the hero watching beside him; low 3/4, both faces."
+  },
+  {
+   "shot": 16,
+   "vo": "Nobody looks over the SIDE at night.",
+   "size": "MS",
+   "scene": "DKN",
+   "opts": {},
+   "cast": [
+    {
+     "who": "crew",
+     "pos": [
+      -5,
+      0,
+      -1.6
+     ],
+     "yaw": 190,
+     "scale": 1,
+     "pose": "cross",
+     "face": "open"
+    },
+    {
+     "who": "kid",
+     "pos": [
+      -3,
+      0,
+      -2.8
+     ],
+     "yaw": 185,
+     "scale": 0.7,
+     "pose": "stand",
+     "face": "scared"
+    },
+    {
+     "who": "hero",
+     "pos": [
+      -1,
+      0,
+      -1.8
+     ],
+     "yaw": 175,
+     "scale": 1.0,
+     "pose": "stand",
+     "face": "open"
+    },
+    {
+     "who": "crew2",
+     "pos": [
+      1.5,
+      0,
+      -3.2
+     ],
+     "yaw": 175,
+     "scale": 1,
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -3.36,
+     3.4,
+     -13.83
+    ],
+    "look": [
+     -1.75,
+     3.0,
+     -2.4
+    ],
+    "vfov": 66,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "punch 15% on \"SIDE\"",
+   "note": "Night: everyone stands with their BACKS to the rail, faces to camera, lanterns along the rail; the black sea behind them."
+  },
+  {
+   "shot": 17,
+   "vo": "Some mornings, one rope hangs LOOSE.",
+   "size": "INSERT",
+   "scene": "DKM",
+   "opts": {},
+   "cast": [],
+   "props": [
+    "loose"
+   ],
+   "camera": {
+    "pos": [
+     -39.64,
+     0.56,
+     -15.09
+    ],
+    "look": [
+     -34.5,
+     -2.0,
+     -24
+    ],
+    "vfov": 46,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "",
+   "note": "Morning insert: a rope end hanging loose from a cleat down into the water. No people (insert)."
+  },
+  {
+   "shot": 18,
+   "vo": "A ship is GONE. We say it sailed ON.",
+   "size": "MS",
+   "scene": "DKM",
+   "opts": {
+    "sisterGone": false
+   },
+   "cast": [
+    {
+     "who": "mom",
+     "pos": [
+      -30,
+      0,
+      -2
+     ],
+     "yaw": 250,
+     "scale": 1,
+     "pose": "stand",
+     "face": "sad"
+    },
+    {
+     "who": "knot",
+     "pos": [
+      -27,
+      0,
+      -4.5
+     ],
+     "yaw": 230,
+     "scale": 1.05,
+     "pose": "handUp",
+     "face": "smile"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -38.44,
+     2.86,
+     -6.82
+    ],
+    "look": [
+     -28.5,
+     3.6,
+     -3.2
+    ],
+    "vfov": 46,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "punch 15% on \"ON\" (the Knotmaster's wave)",
+   "note": "Morning: a mother at the rail looks at an empty gap in the spiral; the Knotmaster beside her waves cheerfully at the horizon. Both faces."
+  },
+  {
+   "shot": 19,
+   "vo": "On clear nights, a new star BLINKS on the horizon. Nobody COUNTS them.",
+   "size": "MS",
+   "scene": "DKN",
+   "opts": {
+    "starsLit": 40
+   },
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -4,
+      0,
+      -4
+     ],
+     "yaw": 300,
+     "scale": 1.0,
+     "pose": "sit",
+     "face": "open"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -9.8,
+     1.28,
+     -0.65
+    ],
+    "look": [
+     -4,
+     3.2,
+     -4
+    ],
+    "vfov": 50,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "cut on \"BLINKS\": insert a new star switching on low on the horizon",
+   "note": "Night: the hero sits on the deck, face up and lit by a lantern, stars low above the outer ships behind camera-right."
+  },
+  {
+   "shot": 20,
+   "vo": "I DO. One star for every SHIP.",
+   "size": "CU",
+   "scene": "DKN",
+   "opts": {},
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -4,
+      0,
+      -4
+     ],
+     "yaw": 300,
+     "scale": 1.0,
+     "pose": "point",
+     "face": "smile"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -8.4,
+     2.43,
+     -1.46
+    ],
+    "look": [
+     -4,
+     3.7,
+     -4
+    ],
+    "vfov": 36,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "",
+   "note": "KEY BEAT CU (3/8): his finger counting the stars, a small proud smile."
+  },
+  {
+   "shot": 21,
+   "vo": "This morning, Minnow's knot was picked half OPEN. The Knotmaster tied it TIGHTER.",
+   "size": "MS",
+   "scene": "DKM",
+   "opts": {},
+   "cast": [
+    {
+     "who": "knot",
+     "pos": [
+      1.5,
+      0,
+      -1.6
+     ],
+     "yaw": 250,
+     "scale": 1.05,
+     "pose": "tie",
+     "face": "open"
+    },
+    {
+     "who": "minnow",
+     "pos": [
+      0,
+      0,
+      7.5
+     ],
+     "yaw": 210,
+     "scale": 0.85,
+     "pose": "stand",
+     "face": "scared"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -10.19,
+     10.4,
+     -25.85
+    ],
+    "look": [
+     7.42,
+     -3.38,
+     18.87
+    ],
+    "vfov": 42,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "open on an insert: the knot half picked open (fibres frayed); punch 15% on \"TIGHTER\"",
+   "note": "Morning: the Knotmaster re-tying the knot at our cleat, hard; Minnow watching from her rail, worried. Both faces."
+  },
+  {
+   "shot": 22,
+   "vo": "So tonight, I do the one thing NOBODY does. I look over the SIDE.",
+   "size": "MS",
+   "scene": "DKN",
+   "opts": {},
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      0,
+      0,
+      -0.8
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "pose": "lean",
+     "face": "scared"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -2.6,
+     -4.0,
+     2.4
+    ],
+    "look": [
+     0,
+     3.4,
+     -0.6
+    ],
+    "vfov": 52,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "punch 15% on \"SIDE\"",
+   "note": "From the water below the rail looking UP: the hero leans over the rail, face lit by the lantern, looking straight down at us (camera). The hull wall frames him."
+  },
+  {
+   "shot": 23,
+   "vo": "An EYE looks back.",
+   "size": "ECU",
+   "scene": "UW",
+   "opts": {},
+   "cast": [],
+   "props": [],
+   "camera": {
+    "pos": [
+     10,
+     -28,
+     12
+    ],
+    "look": [
+     10,
+     -70,
+     10
+    ],
+    "vfov": 40,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "",
+   "note": "KEY BEAT ECU (4/8): straight down into the dark water: a giant golden eye opens and looks up at us. No effects."
+  },
+  {
+   "shot": 24,
+   "vo": "It's bigger than our whole TOWN.",
+   "size": "WS",
+   "scene": "UW",
+   "opts": {},
+   "cast": [],
+   "props": [],
+   "camera": {
+    "pos": [
+     70,
+     -140,
+     70
+    ],
+    "look": [
+     0,
+     -20,
+     0
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "move": "push out",
+   "cuts": "",
+   "note": "Deep below looking up: the town's hulls are small dark slivers on the bright surface; the creature's eye and arms below them dwarf them. Push out."
+  },
+  {
+   "shot": 25,
+   "vo": "A tentacle curls around Minnow's ROPE. It isn't PULLING. It's UNTYING.",
+   "size": "MS",
+   "scene": "DKN",
+   "opts": {
+    "sag": 0.5
+   },
+   "cast": [
+    {
+     "who": "minnow",
+     "pos": [
+      0,
+      0,
+      7.5
+     ],
+     "yaw": 200,
+     "scale": 0.85,
+     "pose": "stand",
+     "face": "scared"
+    },
+    {
+     "who": "hero",
+     "pos": [
+      0,
+      0,
+      -1.5
+     ],
+     "yaw": 20,
+     "scale": 1.0,
+     "pose": "stand",
+     "face": "scared"
+    }
+   ],
+   "props": [
+    "tentRope"
+   ],
+   "camera": {
+    "pos": [
+     -8.3,
+     8.4,
+     -10.59
+    ],
+    "look": [
+     15.83,
+     -7.05,
+     30.38
+    ],
+    "vfov": 40,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "punch 15% on \"ROPE\"; on \"UNTYING\": insert the tentacle tip picking the knot at her cleat",
+   "note": "Over the gap: a slim tentacle rises out of the black water and curls around the rope; Minnow at her rail and the hero at ours both see it."
+  },
+  {
+   "shot": 26,
+   "vo": "Under us, the water is TURNING. At midnight, the middle of our spiral starts to SINK.",
+   "size": "WS",
+   "scene": "DKN",
+   "opts": {
+    "whirl": 40,
+    "innerTilt": 6
+   },
+   "cast": [],
+   "props": [],
+   "camera": {
+    "pos": [
+     -319.38,
+     137.73,
+     76.24
+    ],
+    "look": [
+     -170,
+     -7.0,
+     -10
+    ],
+    "vfov": 60,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "punch 15% on \"SINK\"",
+   "note": "High 3/4 over the lit spiral at night: the water in the middle starts to turn, the innermost ships tilt in."
+  },
+  {
+   "shot": 27,
+   "vo": "A whirlpool OPENS under the oldest ships. We circle down, ROPE by ROPE.",
+   "size": "WS (top-down 1/3)",
+   "scene": "DKN",
+   "opts": {
+    "whirl": 60,
+    "innerTilt": 14
+   },
+   "cast": [],
+   "props": [],
+   "camera": {
+    "pos": [
+     -150,
+     230,
+     20
+    ],
+    "look": [
+     -170,
+     -7,
+     -10
+    ],
+    "vfov": 64,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "punch 15% on \"OPENS\"",
+   "note": "Top-down: the whirlpool opens in the centre, the inner ships tip toward it, ropes stretching across the arms."
+  },
+  {
+   "shot": 28,
+   "vo": "\"TIGHTER!\" the Knotmaster shouts.",
+   "size": "CU",
+   "scene": "DKN",
+   "opts": {},
+   "cast": [
+    {
+     "who": "knot",
+     "pos": [
+      -1,
+      0,
+      -2.5
+     ],
+     "yaw": 300,
+     "scale": 1.05,
+     "pose": "pull",
+     "face": "yell"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -5.84,
+     3.44,
+     -1.15
+    ],
+    "look": [
+     -0.2,
+     4.5,
+     -3.2
+    ],
+    "vfov": 38,
+    "roll": 10
+   },
+   "move": "push in",
+   "cuts": "",
+   "note": "KEY BEAT CU (5/8): the Knotmaster yelling, hauling a rope, crew straining behind; dutch 10\u00b0."
+  },
+  {
+   "shot": 29,
+   "vo": "The tentacle TUGS at Minnow's knot. It won't OPEN.",
+   "size": "MS",
+   "scene": "DKN",
+   "opts": {
+    "sag": 0.0
+   },
+   "cast": [
+    {
+     "who": "minnow",
+     "pos": [
+      0,
+      0,
+      7.5
+     ],
+     "yaw": 200,
+     "scale": 0.85,
+     "pose": "hold",
+     "face": "scared"
+    }
+   ],
+   "props": [
+    "tentPull"
+   ],
+   "camera": {
+    "pos": [
+     -3.76,
+     5.2,
+     -5.24
+    ],
+    "look": [
+     13.76,
+     -5.2,
+     40.42
+    ],
+    "vfov": 42,
+    "roll": -10
+   },
+   "move": "push in",
+   "cuts": "punch 15% on \"OPEN\" (the knot holding)",
+   "note": "The tentacle yanks the rope at HER cleat; her best knot holds; Minnow clings to her rail behind it. Dutch 10\u00b0."
+  },
+  {
+   "shot": 30,
+   "vo": "She ties the BEST knot on the sea.",
+   "size": "MCU",
+   "scene": "DKN",
+   "opts": {
+    "sag": 0.0
+   },
+   "cast": [
+    {
+     "who": "minnow",
+     "pos": [
+      0,
+      0,
+      7.5
+     ],
+     "yaw": 200,
+     "scale": 0.85,
+     "pose": "hold",
+     "face": "scared"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -3.46,
+     3.26,
+     4.04
+    ],
+    "look": [
+     0,
+     3.6,
+     7.5
+    ],
+    "vfov": 34,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "",
+   "note": "Minnow's face, scared, the taut rope across the lower frame: her own skill is what traps her."
+  },
+  {
+   "shot": 31,
+   "vo": "Her ship tips toward the MIDDLE.",
+   "size": "WS",
+   "scene": "DKN",
+   "opts": {
+    "sisterTilt": -12,
+    "sag": 0.0
+   },
+   "cast": [
+    {
+     "who": "minnow",
+     "pos": [
+      0,
+      0,
+      7.5
+     ],
+     "yaw": 200,
+     "scale": 0.85,
+     "pose": "hold",
+     "face": "scared"
+    },
+    {
+     "who": "hero",
+     "pos": [
+      0,
+      0,
+      -1.5
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "pose": "reach",
+     "face": "yell"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -5.36,
+     10.0,
+     -8.61
+    ],
+    "look": [
+     13.08,
+     -11.13,
+     32.78
+    ],
+    "vfov": 56,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "",
+   "note": "Wide from our deck (hero screen-left, reaching): her whole ship heels over toward the whirlpool, the rope bar-taut between the ships."
+  },
+  {
+   "shot": 32,
+   "vo": "I count the STARS one more time.",
+   "size": "MCU",
+   "scene": "DKN",
+   "opts": {},
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      0,
+      0,
+      -1.5
+     ],
+     "yaw": 300,
+     "scale": 1.0,
+     "pose": "point",
+     "face": "open"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -5.64,
+     2.9,
+     0.55
+    ],
+    "look": [
+     0,
+     4.4,
+     -1.5
+    ],
+    "vfov": 40,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "punch 15% on \"STARS\"",
+   "note": "The hero looks up, counting fast, finger moving; stars behind camera."
+  },
+  {
+   "shot": 33,
+   "vo": "FORTY-ONE. Forty-one ships. All LIT.",
+   "size": "WS",
+   "scene": "DKN",
+   "opts": {
+    "whirl": 60,
+    "innerTilt": 14
+   },
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      0,
+      0,
+      -1.5
+     ],
+     "yaw": 280,
+     "scale": 1.0,
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     3.62,
+     6.2,
+     -2.53
+    ],
+    "look": [
+     -46.17,
+     1.84,
+     -1.22
+    ],
+    "vfov": 60,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "punch 15% on \"LIT\"",
+   "note": "Over the hero's shoulder (screen-left foreground): the whole spiral, every ship's lanterns lit, the stars above match them."
+  },
+  {
+   "shot": 34,
+   "vo": "The sea never took a SHIP. It only ever took the ROPE.",
+   "size": "CU",
+   "scene": "DKN",
+   "opts": {},
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      0,
+      0,
+      -1.5
+     ],
+     "yaw": 300,
+     "scale": 1.0,
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -3.6,
+     4.16,
+     0.58
+    ],
+    "look": [
+     0,
+     4.6,
+     -1.5
+    ],
+    "vfov": 32,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "cut on \"ROPE\": insert the tentacle wrapped around the rope",
+   "note": "KEY BEAT CU (6/8): realisation on his face. Push in slowly."
+  },
+  {
+   "shot": 35,
+   "vo": "I CUT Minnow's knot. I tie MINE instead. The WORST knot on the whole sea.",
+   "size": "MCU",
+   "scene": "DKN",
+   "opts": {},
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      0,
+      0,
+      -1.5
+     ],
+     "yaw": 320,
+     "scale": 1.0,
+     "pose": "tie",
+     "face": "determined"
+    }
+   ],
+   "props": [
+    "knife"
+   ],
+   "camera": {
+    "pos": [
+     -3.84,
+     4.26,
+     3.81
+    ],
+    "look": [
+     0.2,
+     3.6,
+     -1.0
+    ],
+    "vfov": 40,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "open on insert: hands cut her knot at our cleat; on \"MINE\": MCU face + his lumpy knot",
+   "note": "Hands + face: he cuts the good knot and ties his bad one, fast, tongue out."
+  },
+  {
+   "shot": 36,
+   "vo": "\"PULL!\"",
+   "size": "MCU",
+   "scene": "DKN",
+   "opts": {},
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      0,
+      0,
+      -1.5
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "pose": "reach",
+     "face": "yell"
+    },
+    {
+     "who": "minnow",
+     "pos": [
+      0,
+      0,
+      7.5
+     ],
+     "yaw": 180,
+     "scale": 0.85,
+     "pose": "hold",
+     "face": "scared"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -1.22,
+     4.7,
+     13.25
+    ],
+    "look": [
+     3.56,
+     1.21,
+     -36.4
+    ],
+    "vfov": 30,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "",
+   "note": "Over Minnow's shoulder: the hero yelling to her across the gap (same angle family as 12, tighter)."
+  },
+  {
+   "shot": 37,
+   "vo": "She PULLS. It SLIPS.",
+   "size": "MCU",
+   "scene": "DKN",
+   "opts": {},
+   "cast": [
+    {
+     "who": "minnow",
+     "pos": [
+      0,
+      0,
+      7.5
+     ],
+     "yaw": 180,
+     "scale": 0.85,
+     "pose": "pull",
+     "face": "determined"
+    },
+    {
+     "who": "hero",
+     "pos": [
+      0,
+      0,
+      -1.5
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -3.13,
+     7.6,
+     -11.03
+    ],
+    "look": [
+     5.72,
+     -4.5,
+     36.68
+    ],
+    "vfov": 24,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "cut on \"SLIPS\": insert his lumpy knot sliding open at the cleat",
+   "note": "OTS onto Minnow hauling the rope with all her weight."
+  },
+  {
+   "shot": 38,
+   "vo": "Her ship spins FREE, past the whirlpool, into the FOG.",
+   "size": "WS",
+   "scene": "DKN",
+   "opts": {
+    "sisterGone": true
+   },
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      0,
+      0,
+      -1.5
+     ],
+     "yaw": 10,
+     "scale": 1.0,
+     "pose": "reach",
+     "face": "open"
+    }
+   ],
+   "props": [
+    "fogwall",
+    "sisterAway"
+   ],
+   "camera": {
+    "pos": [
+     -3.3,
+     6.8,
+     -6.63
+    ],
+    "look": [
+     13.74,
+     2.44,
+     40.18
+    ],
+    "vfov": 56,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "punch 15% on \"FOG\"",
+   "note": "Over the hero's shoulder: her ship turns away beyond the outer ships, lanterns lit, into the fog wall."
+  },
+  {
+   "shot": 39,
+   "vo": "Two TUGS. Then the rope goes SLACK.",
+   "size": "CU",
+   "scene": "DKN",
+   "opts": {
+    "sisterGone": true
+   },
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      0,
+      0,
+      -1.5
+     ],
+     "yaw": 330,
+     "scale": 1.0,
+     "pose": "hold",
+     "face": "sad"
+    }
+   ],
+   "props": [
+    "knotHand"
+   ],
+   "camera": {
+    "pos": [
+     -3.36,
+     3.97,
+     2.7
+    ],
+    "look": [
+     0,
+     3.6,
+     -1.3
+    ],
+    "vfov": 34,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "on \"SLACK\": the rope end drops from taut to limp in his hands",
+   "note": "KEY BEAT CU (7/8): face + the rope in his hands: two tugs... then slack. Hold."
+  },
+  {
+   "shot": 40,
+   "vo": "I run ship to ship, tying my knot on every ROPE.",
+   "size": "MS",
+   "scene": "DKN",
+   "opts": {},
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -30,
+      0.3,
+      -22
+     ],
+     "yaw": 250,
+     "scale": 1.0,
+     "pose": "tie",
+     "face": "determined"
+    }
+   ],
+   "props": [
+    "plank"
+   ],
+   "camera": {
+    "pos": [
+     -37.66,
+     2.14,
+     -24.79
+    ],
+    "look": [
+     -30,
+     3.0,
+     -22
+    ],
+    "vfov": 52,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "3 fast cuts (0.5 s): plank run \u2192 knot \u2192 next rail",
+   "note": "The hero running across a plank between ships, tying lumpy knots as he goes. Action pace."
+  },
+  {
+   "shot": 41,
+   "vo": "\"PULL!\" The whole town lets GO.",
+   "size": "MS",
+   "scene": "DKN",
+   "opts": {},
+   "cast": [
+    {
+     "who": "crew",
+     "pos": [
+      -19,
+      0,
+      -1.6
+     ],
+     "yaw": 300,
+     "scale": 1,
+     "pose": "pull",
+     "face": "yell"
+    },
+    {
+     "who": "crew2",
+     "pos": [
+      -22.5,
+      0,
+      -2.6
+     ],
+     "yaw": 300,
+     "scale": 1,
+     "pose": "pull",
+     "face": "yell"
+    },
+    {
+     "who": "kid",
+     "pos": [
+      -21,
+      0,
+      -4.5
+     ],
+     "yaw": 300,
+     "scale": 0.7,
+     "pose": "pull",
+     "face": "smile"
+    },
+    {
+     "who": "mom",
+     "pos": [
+      -26,
+      0,
+      -3.6
+     ],
+     "yaw": 300,
+     "scale": 1,
+     "pose": "pull",
+     "face": "yell"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -35.66,
+     3.0,
+     2.19
+    ],
+    "look": [
+     10.7,
+     2.56,
+     -16.54
+    ],
+    "vfov": 50,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "on \"GO\": wide, ropes splash free all along the arm",
+   "note": "A whole rail of crew and kids hauling and letting go together, faces to camera."
+  },
+  {
+   "shot": 42,
+   "vo": "EXCEPT the Knotmaster. His knot is too GOOD. I tie him a BAD one.",
+   "size": "MS",
+   "scene": "DKN",
+   "opts": {},
+   "cast": [
+    {
+     "who": "knot",
+     "pos": [
+      -3,
+      0,
+      -2.5
+     ],
+     "yaw": 300,
+     "scale": 1.05,
+     "pose": "cross",
+     "face": "open"
+    },
+    {
+     "who": "hero",
+     "pos": [
+      0.5,
+      0,
+      -1.2
+     ],
+     "yaw": 330,
+     "scale": 1.0,
+     "pose": "tie",
+     "face": "smile"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -9.7,
+     3.1,
+     -1.8
+    ],
+    "look": [
+     39.97,
+     8.76,
+     -2.67
+    ],
+    "vfov": 42,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "on \"BAD\": CU the Knotmaster's offended face",
+   "note": "Comedy two-shot stacked in depth: the Knotmaster arms crossed by his perfect knot; the hero in front cheerfully tying him a terrible one."
+  },
+  {
+   "shot": 43,
+   "vo": "Our spiral opens like a FLOWER.",
+   "size": "WS (top-down 2/3)",
+   "scene": "DKD",
+   "opts": {
+    "whirl": 20,
+    "nofleet": false,
+    "sisterGone": true
+   },
+   "cast": [],
+   "props": [],
+   "camera": {
+    "pos": [
+     -150,
+     300,
+     30
+    ],
+    "look": [
+     -170,
+     -7,
+     -10
+    ],
+    "vfov": 70,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "",
+   "note": "Top-down at first light: the ships drift apart from the centre like petals, the whirlpool shrinking."
+  },
+  {
+   "shot": 44,
+   "vo": "The whirlpool CLOSES behind us.",
+   "size": "MS",
+   "scene": "DKD",
+   "opts": {
+    "sisterGone": true,
+    "whirl": 12
+   },
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      -41,
+      4.5,
+      -6
+     ],
+     "yaw": 100,
+     "scale": 1.0,
+     "pose": "stand",
+     "face": "smile"
+    },
+    {
+     "who": "knot",
+     "pos": [
+      -41,
+      4.5,
+      -9.5
+     ],
+     "yaw": 80,
+     "scale": 1.05,
+     "pose": "stand",
+     "face": "open"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "pos": [
+     -30.92,
+     6.89,
+     -7.75
+    ],
+    "look": [
+     -41,
+     7.6,
+     -7.75
+    ],
+    "vfov": 48,
+    "roll": 0
+   },
+   "move": "push in",
+   "cuts": "",
+   "note": "At the stern rail: the hero and the Knotmaster face camera; behind them the last swirl closes over calm water."
+  },
+  {
+   "shot": 45,
+   "vo": "Every night, the sea took one ROPE. Tonight, we gave it all of THEM.",
+   "size": "CU",
+   "scene": "DKD",
+   "opts": {
+    "sisterGone": true
+   },
+   "cast": [
+    {
+     "who": "hero",
+     "pos": [
+      0,
+      0,
+      -1.5
+     ],
+     "yaw": 330,
+     "scale": 1.0,
+     "pose": "hold",
+     "face": "smile"
+    }
+   ],
+   "props": [
+    "knotHand"
+   ],
+   "camera": {
+    "pos": [
+     -3.15,
+     4.37,
+     2.26
+    ],
+    "look": [
+     0,
+     4.2,
+     -1.5
+    ],
+    "vfov": 34,
+    "roll": 0
+   },
+   "move": "slow push in",
+   "cuts": "",
+   "note": "KEY BEAT CU (8/8), PAYOFF: the rope end in his hand + his face, golden dawn, brightest frame. Ends 0.85 s after \"them\"."
+  }
+ ]
+}
