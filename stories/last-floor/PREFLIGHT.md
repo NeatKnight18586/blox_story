@@ -249,3 +249,9 @@ After the hook: store6 port decision + C-NEW (Opus), then the approved NEW KITs,
 - KEEP (Claude decided, Mark delegated): the giant in the clouds; warm golden light where it means rank (Gold warm, lower tiers cooler); the real cast; gentle push-ins. Dutch ONLY on rows 1–2 + 29–33. DROP the blurred fg leaves (dark blobs); a real near leaf/rope allowed on ≤ 3 shots.
 - WORLD-DRESSING PASS approved (one session, existing kits only): 15–30 people per place, calm palette, tier scarves.
 - GIANT HUG: his arms clearly around the stalk, seen front-side, the stalk passing through his arms, the hero tiny in front.
+
+## WORLD DRESSING VERDICT (Mark + Claude, 2026-12-16; run 49740349478)
+- ROOTS good (market + crowd under the roots; houses missing, grass too dark). STALK ok (tier decks read as wisps). TIERS fail (milky white soup). GOLD fail (grey castle on snow = ice fortress). LAST FLOOR hug: big win, approved.
+- Quick fixes fold INTO the Reel 3 session (no extra dressing round): tier haze ≈ 1/3 on wides; Roots camera with a town copy filling the background, the cart + photo wall toward the camera, warmer grass; Gold deck top warm (not snow), gold trims.
+- OWNER EXCEPTION: the Gold castle model 11882184982 may be TINTED warm sandstone/gold (material colour only; geometry untouched). Everything else from the Creator Store stays untouched.
+- The 3 market stalls (15147571772, 121199146595376, 184596492) were auto-picked; seen and accepted on the establish sheet.

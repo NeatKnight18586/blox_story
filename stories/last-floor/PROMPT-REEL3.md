@@ -5,7 +5,12 @@ You are the REEL 3 session for "THE LAST FLOOR" in NeatKnight18586/blox_story.
 Work ONLY on branch claude/noobified-last-floor (git pull first).
 
 READ FIRST, nothing else unless named: docs/season1/LESSONS.md (section 0 + Verify), RULEBOOK.md (Format 8 framing: establish + lowWide), docs/CAMERA.md (for what NOT to apply here; see the exception), docs/LIBRARY.md (grep before building), stories/last-floor/PREFLIGHT.md ("REEL 2 VERDICT + DECISIONS"), stories/last-floor/{BRIEF.md, PICTURE_LOCK.md, CAST.md, script.txt}, review/last-floor/{reel-2-fixlist.md, dress-establish.png}.
-LOCKED: the script, the stalk, giant V3D, the cast, the dressed places from the WORLD DRESSING session.
+LOCKED: the script, the stalk, giant V3D, the cast, the voice, the dressed places (&dress=1) from the WORLD DRESSING session, the giant hug.
+
+QUICK DRESSING FIXES FIRST (PREFLIGHT "WORLD DRESSING VERDICT"; no extra proof sheet, they show in the reel):
+- TIERS: dressed haze to about a third on wide views, so houses + the light rising by rank read.
+- ROOTS: frame with a town copy filling the background (houses visible), the cart + photo wall toward the camera, warmer/greener grass.
+- GOLD: tint the castle model 11882184982 warm sandstone/gold (OWNER EXCEPTION: material colour only, geometry untouched), warm the Gold deck top (never snow-white), make the roof tub visible.
 
 STEP 0: stories/last-floor/voice.flac must exist (Mark's ElevenLabs read). If it doesn't, STOP and say so. Align it (v2:align / align.py) → cues.json; replace the SYNTHETIC cues; re-time everything.
 
