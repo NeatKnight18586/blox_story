@@ -258,3 +258,12 @@ After the hook: store6 port decision + C-NEW (Opus), then the approved NEW KITs,
 
 ## STORYBOARD v1 APPROVED (owner, 2026-12-16 18:06)
 Mark approved board v1 (stories/last-floor/board/, commit f676dcb): 44 setups, layout.json = the contract. Next = ONE whole-reel render by COPYING the board (PROMPT-REEL-BOARD.md), then ONE fix list, ONE fix round, final. PROMPT-REEL3.md is superseded (its dressing fixes + voice alignment are folded into REEL-BOARD).
+
+## BOARD REEL VERDICT (owner + chat, 2026-12-16 19:46)
+Mark: "very poor, faulty, lacking, too close." Chat verdict: the reel copied the board faithfully; the BOARD is the fault.
+1. Board drawn on a toy world, not the real one: real stalk is much fatter (climbers land inside bark: 14, 26, 29, 31, 32), tier sets/castle/houses sit elsewhere (5, 6, 15, 18, 28, 40), the giant's page puts him ~26 studs off (34–36).
+2. Too close: most setups MCU/MS at ~4–10 studs; places never shown whole.
+3. Cloud layers swallow cameras (7, 26, 36b, 38, 41).
+4. Small props missing (ladder, plank, balloons, notches, sliding tub) and board faces not mapped (6, 37, 42).
+Assets are NOT the problem (Roots market, Gold castle, giant, cast read well: 4a, 16, 19, 22, 34, 41).
+DECISION: no fix round on this reel. GEOMETRY EXPORT (real proxies + missing props + face map + thinner cloud near cameras) → chat re-boards v2 ON the real proxies with cameras backed up (default WS/MWS, CU only on the 6 key beats) → reel copy again.
