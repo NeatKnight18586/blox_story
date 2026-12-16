@@ -1,7 +1,7 @@
 REEL sea-rope: 45 shots, 6830 frames at 60 fps, end 113.838 s; lock rows covered 72
 HARD GATES: PASS
-frames 6830/6830; black 0; clearance min 1.97; joint gap max 0.00000; seams 19 (max mean abs 20.958); s/frame 4.66; exposure {'base': 1.1064, 'k': 2, 'value': 1.2599, 'luma': 0.488}
+SOFT FLAGS: 35 (shots with a flag: 28/45)
+frames 6830/6830; black 0; clearance min 0.48; joint gap max 0.00000; seams 19 (max mean abs 1.862); s/frame 5.05; exposure {'base': 1.1064, 'k': 2, 'value': 1.2599, 'luma': 0.488, 'trims': {'S01': 1.414, 'S02': 1.174, 'S03': 1.346}}
 
-# 1    0.00 + 2.5s rows 1-1 D1      view light dusk  verbs - | Every night, the sea takes one rope. | luma 0.5104
-      soft: no still of the arm lifting ONE taut rope: D1 shows the arm among the fleet
-{"pass": true, "frames": 6830, "expected": 6830, "black": 0, "clearMin": 1.97, "gap": 0.0}
+# 1    0.00 + 2.5s rows 1-1 RS      deck light dusk  verbs - | Every night, the sea takes one rope. | luma 0.3483 | extras ropes,tentacle | trim x1.414
+{"pass": true, "frames": 6830, "expected": 6830, "black": 0, "clearMin": 0.48, "gap": 0.0}

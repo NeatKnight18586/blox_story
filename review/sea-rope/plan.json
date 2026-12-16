@@ -11,7 +11,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S01 D1: Every night, the sea takes one rope."
+   "why": "S01 RS: Every night, the sea takes one rope."
   },
   {
    "id": "S02",
@@ -22,7 +22,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S02 R8: Whoever's on the other end is gone."
+   "why": "S02 LO: Whoever's on the other end is gone."
   },
   {
    "id": "S03",
@@ -33,7 +33,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S03 DS-B: Tonight, it's my little sister's rope."
+   "why": "S03 RD: Tonight, it's my little sister's rope."
   },
   {
    "id": "S04",
@@ -55,7 +55,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S05 D5: Babies sleep in nets. Their first word is \"tight.\""
+   "why": "S05 NETS: Babies sleep in nets. Their first word is \"tight.\""
   },
   {
    "id": "S06",
@@ -66,7 +66,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S06 H4: A wedding is two families tying their ships together."
+   "why": "S06 RD: A wedding is two families tying their ships together."
   },
   {
    "id": "S07",
@@ -77,7 +77,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S07 DS-E2: Dinner comes ship to ship on the washing line."
+   "why": "S07 SOUP: Dinner comes ship to ship on the washing line."
   },
   {
    "id": "S08",
@@ -88,7 +88,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S08 D5: School is knot class. Every kid ties perfect knots blindfolded."
+   "why": "S08 KC: School is knot class. Every kid ties perfect knots blindfolded."
   },
   {
    "id": "S09",
@@ -99,7 +99,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S09 DS-C: I tie the worst knot on the whole sea. Mine always slips."
+   "why": "S09 HANDS: I tie the worst knot on the whole sea. Mine always slips."
   },
   {
    "id": "S10",
@@ -121,7 +121,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S11 R8: Every night, she tugs our rope twice."
+   "why": "S11 RS: Every night, she tugs our rope twice."
   },
   {
    "id": "S12",
@@ -132,7 +132,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S12 DS-B: \"Still here?\" I tug back twice. \"Still tied.\""
+   "why": "S12 RD: \"Still here?\" I tug back twice. \"Still tied.\""
   },
   {
    "id": "S13",
@@ -154,7 +154,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S14 F3: To see what's past the fog."
+   "why": "S14 LO: To see what's past the fog."
   },
   {
    "id": "S15",
@@ -176,7 +176,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S16 D5: Nobody looks over the side at night."
+   "why": "S16 LA: Nobody looks over the side at night."
   },
   {
    "id": "S17",
@@ -187,7 +187,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S17 R8: Some mornings, one rope hangs loose."
+   "why": "S17 RS: Some mornings, one rope hangs loose."
   },
   {
    "id": "S18",
@@ -198,7 +198,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S18 H4: A ship is gone. We say it sailed on."
+   "why": "S18 LO: A ship is gone. We say it sailed on."
   },
   {
    "id": "S19",
@@ -209,7 +209,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S19 F3: On clear nights, a new star blinks on the horizon. Nobody counts them."
+   "why": "S19 LA: On clear nights, a new star blinks on the horizon. Nobody counts them."
   },
   {
    "id": "S20",
@@ -231,7 +231,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S21 F3: One star for every ship."
+   "why": "S21 LO: One star for every ship."
   },
   {
    "id": "S22",
@@ -242,7 +242,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S22 DS-C: This morning, Minnow's knot was picked half open. The Knotmaster tied it tighter."
+   "why": "S22 HANDS: This morning, Minnow's knot was picked half open. The Knotmaster tied it tighter."
   },
   {
    "id": "S23",
@@ -286,7 +286,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S26 M1: A tentacle curls around Minnow's rope. It isn't pulling. It's untying."
+   "why": "S26 RS: A tentacle curls around Minnow's rope. It isn't pulling. It's untying."
   },
   {
    "id": "S27",
@@ -308,7 +308,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S28 F11b: A whirlpool opens under the oldest ships. We circle down, rope by rope."
+   "why": "S28 LA: A whirlpool opens under the oldest ships. We circle down, rope by rope."
   },
   {
    "id": "S29",
@@ -330,7 +330,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S30 D1: The tentacle tugs at Minnow's knot. It won't open."
+   "why": "S30 RS: The tentacle tugs at Minnow's knot. It won't open."
   },
   {
    "id": "S31",
@@ -341,7 +341,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S31 DS-A2d: She ties the best knot on the sea."
+   "why": "S31 HANDS: She ties the best knot on the sea."
   },
   {
    "id": "S32",
@@ -352,7 +352,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S32 F11: Her ship tips toward the middle."
+   "why": "S32 LO: Her ship tips toward the middle."
   },
   {
    "id": "S33",
@@ -374,7 +374,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S34 F3: Forty-one. Forty-one ships. All lit."
+   "why": "S34 LA: Forty-one. Forty-one ships. All lit."
   },
   {
    "id": "S35",
@@ -385,7 +385,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S35 E1: The sea never took a ship. It only ever took the rope."
+   "why": "S35 RS: The sea never took a ship. It only ever took the rope."
   },
   {
    "id": "S36",
@@ -396,7 +396,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S36 DS-C: I cut Minnow's knot. I tie mine instead. The worst knot on the whole sea."
+   "why": "S36 HANDS: I cut Minnow's knot. I tie mine instead. The worst knot on the whole sea."
   },
   {
    "id": "S37",
@@ -407,7 +407,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S37 DS-B: \"Pull!\" She pulls. It slips."
+   "why": "S37 RD: \"Pull!\" She pulls. It slips."
   },
   {
    "id": "S38",
@@ -418,7 +418,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S38 F11b: Her ship spins free, past the whirlpool, into the fog."
+   "why": "S38 LO: Her ship spins free, past the whirlpool, into the fog."
   },
   {
    "id": "S39",
@@ -429,7 +429,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S39 DS-C: Two tugs. Then the rope goes slack."
+   "why": "S39 HANDS: Two tugs. Then the rope goes slack."
   },
   {
    "id": "S40",
@@ -451,7 +451,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S41 F3: \"Pull!\" The whole town lets go."
+   "why": "S41 LA: \"Pull!\" The whole town lets go."
   },
   {
    "id": "S42",
@@ -484,7 +484,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S44 F11b: The whirlpool closes behind us."
+   "why": "S44 LO: The whirlpool closes behind us."
   },
   {
    "id": "S45",
@@ -495,7 +495,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S45 DS-C: Every night, the sea took one rope. Tonight, we gave it all of them."
+   "why": "S45 HANDS: Every night, the sea took one rope. Tonight, we gave it all of them."
   }
  ],
  "meanShot": 2.51,
