@@ -27,3 +27,5 @@ ONE production line for every episode: script → voice → BRIEF.md → brief2s
 - Weak: 4-8, 10, 12-20, 22-24, 27, 28, 31-33, 36-38, 41, 42, 45 (wall/box/prop fills, face cropped or off panel position).
 - Missing touches: tear, "?", confetti, sweat drop, fg snake blur, lidless eyes; poses: hug, hand-on-sleeve, plate-setting.
 - Owner reviews v3; no fix round without the owner's go.
+- YWA-REEL-4 done: reel-v4 rendered FROM THE LAYOUT (review/you-win-again/reel-v4.mp4, reel-v4-vs-board*.png): `camera: layout` (engine/ywalayout.js, greek5 `layoutView`), exact board camera + cast, punches on CAPS words, inserts from live heads, no manga fx. 28/45 match the board; hard gates FAIL on 4 shots (listed face blocked: 10, 16, 20, 42). Main gap: the board's toy sets (bedroom, street, tiers) differ from the real kits (see reel.txt, docs/LIBRARY.md YWA-REEL-4).
+
