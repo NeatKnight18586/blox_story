@@ -112,8 +112,9 @@ export async function createSea(T, scene, renderer, OC, spec, {base, world = nul
     K.place(k.eye ? {eye: k.eye, tw: t, open: k.open, look: k.look} : {tau: Math.min(5.9, (k.tau0 ?? 0) + (t - k.t0) * (k.rate ?? 1)), tw: t}); };
   SEA.drawCamSync = (e, t, w, h) => { const C = FX.core, c = e.cam, cam = C.camera; renderer.setSize(w, h, false); cam.aspect = w / h;
     C.OC.setSwirl(null); C.OC.state.t = t; freshShadows(); krakenFrame(t);
-    C.placeShips(t, {shadows: c.shadows !== false}); for (let pass = 0; pass < 2; pass++) { const [P, G] = atOf(c); C.aim(P, G, c.fov ?? 40); C.placeShips(t, {shadows: c.shadows !== false}); deckFrame(t); } { const [P, G] = atOf(c); C.aim(P, G, c.fov ?? 40); } C.placeShips(t, {shadows: c.shadows !== false}); deckFrame(t); { const [P, G] = atOf(c); C.aim(P, G, c.fov ?? 40); } C.OC.update(t, cam); renderer.info.reset();
+    C.placeShips(t, {shadows: c.shadows !== false}); for (let pass = 0; pass < 2; pass++) { const [P, G] = atOf(c); C.aim(P, G, c.fov ?? 40); C.placeShips(t, {shadows: c.shadows !== false}); deckFrame(t); } { const [P, G] = atOf(c); C.aim(P, G, c.fov ?? 40); } C.placeShips(t, {shadows: c.shadows !== false}); deckFrame(t); { const [P, G] = atOf(c); C.aim(P, G, c.fov ?? 40); if (c.roll) { cam.rotateZ(c.roll * D); cam.updateMatrixWorld(true); } } C.OC.update(t, cam); renderer.info.reset();   // REEL (opt-in cam.roll, degrees): a ship tipping toward the whirlpool
     const [PF, GF] = atOf(c), focus = c.focus ?? Math.hypot(PF[0] - GF[0], PF[1] - GF[1], PF[2] - GF[2]); C.draw(w, h, c.size ?? null, focus); return {ms: 0}; };
+  SEA.setExposure = v => { const o = FX.core.EXPO.v; if (v != null) FX.core.EXPO.v = v; return o; };   // REEL: the one episode exposure + the allowed per-shot trim (+-0.5 stop), read / set by the reel renderer
   SEA.drawFree = async (e, t, w, h) => { await SEA.stageCam(e, t); return SEA.drawCamSync(e, t, w, h); };
   // ---- props / knots / blindfold on the REAL hero deck (hull frame, studs; floor from the fixture's own deck raycast): spec.deck [{prop, p, at: [x, z], dy, ry, bridge: z, crew: k}] ------------------------------
   const deckProps = []; let deckFrame = () => {};

@@ -215,10 +215,12 @@ export async function mountStages(T, FX, SEA, spec, base) {
     box(ra - .35, ra + .05, -rb, rb, 2.8, 3.1, railMat); box(ra - .3, ra, -rb, rb, 1.4, 1.6, railMat); cnt.rails++;
     // the NEIGHBOUR FLAT: a cut section of a hull side + rail, `gap` studs across the gap from our rail, wood of the neighbour ship; it reaches down toward the sea so a high camera sees a hull, not a floating panel
     const bf = rb + (set.gap ?? 6), flatMat = mk(woodNb, [4, 1], .78);
-    const fT = v2 && frame.flatH ? frame.flatH : 4;   // the top of the neighbour flat (4 = the old rail height)
-    for (let y = -13.5, i = 0; y < fT - 1; y += 1.5, i++) { box(-ra, ra, bf - .25, bf + .25, y, y + 1.5, mk(woodNb, [4, 1], .72 + .12 * rnd(i, 5))); cnt.flatStrakes++; }
-    for (let a = -ra; a <= ra + 1e-6; a += 2) { box(a - .15, a + .15, bf - .25, bf + .1, fT - 1, fT, flatMat); cnt.posts++; }
-    box(-ra, ra, bf - .3, bf + .15, fT - .1, fT + .2, flatMat); cnt.rails++;
+    const fT = frame?.flatH ? frame.flatH : 4, nbm = [];   // the top of the neighbour flat (4 = the old rail height); frame.flatH is read by every frame (the golden frames carry none); nbm = the flat's meshes (REEL: the sister's ship drifts off, parts/sealine.js)
+    for (let y = -13.5, i = 0; y < fT - 1; y += 1.5, i++) { nbm.push(box(-ra, ra, bf - .25, bf + .25, y, y + 1.5, mk(woodNb, [4, 1], .72 + .12 * rnd(i, 5)))); cnt.flatStrakes++; }
+    for (let a = -ra; a <= ra + 1e-6; a += 2) { nbm.push(box(a - .15, a + .15, bf - .25, bf + .1, fT - 1, fT, flatMat)); cnt.posts++; }
+    nbm.push(box(-ra, ra, bf - .3, bf + .15, fT - .1, fT + .2, flatMat)); cnt.rails++;
+    // REEL (opt-in frame.nbDeck {depth}): the SISTER'S SHIP = a planked deck patch behind the neighbour flat, at our deck level, so a character can stand on it (the flat's rail is then lowered with frame.flatH)
+    if (frame?.nbDeck) { const dp = frame.nbDeck.depth ?? 8; for (let i = 0; i < dp; i++) nbm.push(box(-ra, ra, bf + .3 + i, bf + 1.28 + i, -.6, 0, mk(woodNb, [3, 1], .8 + .1 * rnd(i, 3)))); cnt.nbDeck = dp; }
     if (fT > 6) { const dk = mk(woodNb, [1, 1], .35); for (let y = 2; y < fT - 2; y += 3.2) for (let a = -ra + 1.5; a < ra; a += 3) box(a - .45, a + .45, bf - .4, bf - .22, y, y + .9, dk);   // gun ports / dark wales: the hull reads as a hull
       box(-ra, ra, bf - .38, bf - .2, fT * .5, fT * .5 + .35, dk); }
     // the mast base at the back (stage-left, beside the rail): a stump with a collar
@@ -259,7 +261,7 @@ export async function mountStages(T, FX, SEA, spec, base) {
     for (const ch of S.group.children) { if (ch === S.full || ch === S.lod || ch === grp || ch.name?.startsWith('deck_')) continue; const l = new T.Vector3(); ch.getWorldPosition(l); S.group.worldToLocal(l);
       if (Math.abs((l.z - z0) * side) <= mA + 1 && (l.x - xc) * side >= -mB - 1 && (l.x - xc) * side <= mB + 1 && l.y > F - 1) { const v = ch.visible; ch.visible = false; undo.push(() => { ch.visible = v; }); hid.dressing++; } }
     rep.set = {...rep.set, id: set.id, ship: set.ship, side, railX: +railX.toFixed(2), xc: +xc.toFixed(2), z0, floorY: +F.toFixed(2), floorFrom: fl ? 'deck hit at the set centre' : 'ship md.deckY (no deck hit at the set centre)', size: set.size, gap: set.gap ?? 6, built: cnt, hidden: hid};
-    return {xc, z0, F, X, Z, lantern, put, grp, rb, bf, LA, LB, rnd};
+    return {xc, z0, F, X, Z, lantern, put, grp, rb, bf, LA, LB, rnd, nbm, side, S};
   }
   // FRAME DRESS (opt-in frame.dress; deck-set match 2026-12-10): from THIS frame's solved camera, (1) 2-3 WARM lanterns on the rail / neighbour-hull posts that land inside the frame, clear of the actors, scaled with distance so they read; (2) low props (crates, barrels,
   // rope coils) on the floor in the lower frame so little bare planking shows: a prop is only placed where its base lands below every actor's feet line on screen or clear of the actors in x. Pure in the frame data (no clock, no Math.random).
@@ -299,6 +301,7 @@ export async function mountStages(T, FX, SEA, spec, base) {
       out.props.push({a: +a.toFixed(1), b: +b.toFixed(1), kind}); }
     return out;
   }
+  let lastG = null;   // REEL: the built set's frame (X / Z / F, the neighbour flat meshes) for parts/sealine.js
   async function enterSet(stage, rep, t = 0, frame = null) {   // frame (opt-in): this frame's own actor marks (frame.marks {ACTOR: {a, b, turn}}) and clip (frame.clip {clipH, zoneR}); poses of this frame only
     const set = stage.set, S = shipOf(set.ship), side = sideOf(S);
     if (!S) { rep.fails.push('set ' + set.id + ': no ship ' + set.ship); reports[set.id] = rep; return rep; }
@@ -308,6 +311,7 @@ export async function mountStages(T, FX, SEA, spec, base) {
       if (!inSet.has(aid)) { a.root.visible = false; rep.hidden.push(aid); } }
     rep.set = {wood: {}}; let G;
     try { G = await buildSet(set, S, side, rep, frame); } catch (e) { rep.fails.push('set ' + set.id + ' build: ' + String(e.message).slice(0, 300)); reports[set.id] = rep; return rep; }
+    lastG = G;
     // actor marks in SET coordinates (open deck by construction), facing the camera side (the interior)
     const gb = (set.size[1] / 2 - (set.groupIn ?? 4.5));   // the group centre, b from the patch centre
     for (const m of set.actors) { const a = actors[m.actor]; if (!a) { rep.fails.push(`set mark ${m.actor}: actor not built`); continue; }
@@ -345,6 +349,6 @@ export async function mountStages(T, FX, SEA, spec, base) {
     if (!o) { RU.rigM.value.set(0, 0, 0, 0); RU.rigK.value.set(rig.key, rig.keyEl * D, 0, 0); RU.rigF.value.set(rig.fill, rig.fillEl * D, rig.fillOff * D, 0); RU.rigR.value.set(rig.rim, rig.rimEl * D, rig.rimOff * D, rig.rimPow); RU.rigKC.value.set(1, 1, 1); RU.rigRC.value.set(1, 1, 1); return; }
     RU.rigM.value.set(o.mode === 'camera' ? 1 : 0, (o.keyOff ?? 45) * D, 0, 0); RU.rigK.value.set(o.key, (o.keyEl ?? 45) * D, 0, 0); RU.rigF.value.set(o.fill, (o.fillEl ?? 15) * D, (o.fillOff ?? 95) * D, 0); RU.rigR.value.set(o.rim, (o.rimEl ?? 30) * D, (o.rimOff ?? 225) * D, o.rimPow ?? 2.5);
     RU.rigKC.value.set(...(o.keyCol ?? [1, 1, 1])); RU.rigRC.value.set(...(o.rimCol ?? [1, 1, 1])); }
-  SEA.stage = {data: file, sets, enter, setCams, measureSet, setRig, setExposure, camShot: (sid, cid) => { const s = stageById(sid); return camShot(s, s.cams.find(c => c.id === cid)); }, rig: {...rig, materials: rigged.size, skipped: skipped.slice(0, 8), fails: () => rigFails}, raiseTo, reports, errors};
+  SEA.stage = {data: file, sets, enter, last: () => lastG, setCams, measureSet, setRig, setExposure, camShot: (sid, cid) => { const s = stageById(sid); return camShot(s, s.cams.find(c => c.id === cid)); }, rig: {...rig, materials: rigged.size, skipped: skipped.slice(0, 8), fails: () => rigFails}, raiseTo, reports, errors};
   return SEA.stage;
 }
