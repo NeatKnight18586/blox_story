@@ -1,0 +1,7 @@
+EST_ROOTS hard PASS | soft: vis: {"coverage":0.037,"unoccluded":0.504,"min":0.05,"pass":false} | {"est":"ROOTS","towns":[{"id":89668928964280,"side":-115,"at":[-145,297]},{"id":89668928964280,"side":180,"at":[-331,-6]}],"stalls":[{"id":15147571772,"name":"market stall","size":[15,13,8.8]},{"id":121199146595376,"name":"Market Stand Wooden Stall Shop Booth Vendor Fruit","size":[8.3,9.4,13]},{"id":184596492,"name":"Roman Fruit Stall","size":[15,8.6,16.5]}],"square":{"az":144,"r":243,"people":26},"cam":[242.9,13,-269.3]}
+EST_STALK hard PASS | soft: none | {"est":"STALK","leaves":32,"leafPeople":6}
+PAGE FAIL lfTiers page.evaluate: Execution context was destroyed, most likely because of a navigation. | 
+retry lfTiers
+PAGE FAIL lfTiers page.evaluate: Execution context was destroyed, most likely because of a navigation. | 
+EST_GIANT hard PASS | soft: vis: {"coverage":0.076,"unoccluded":0.668,"min":0.08,"pass":false} · dressed: {"inFrame":true,"cloth":1210,"skin":684,"clothShare":0.639,"min":0.7,"pass":false} | {"world":true,"dress":true,"pose":"hugLow","camOffFrontDeg":20.1,"wrists":[[15,1160,16],[-15,1161,16]],"wristGapAcross":30.6,"stalkTopY":1200,"chestY":1163,"cloudTop":1138,"ik":{"left":{"reach":0.0586},"right":{"reach":0.0566}}}
+rendered 3 of 5 hard gates FAIL

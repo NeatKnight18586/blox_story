@@ -1,0 +1,524 @@
+{
+ "tiles": [
+  {
+   "id": "EST_ROOTS",
+   "title": "ESTABLISH ROOTS: the village square at the stalk base (stalls, hay, cart, ladder, photo wall, townsfolk), houses beside, the stalk climbing out of frame",
+   "gate": {
+    "vis": {
+     "coverage": 0.037,
+     "unoccluded": 0.504,
+     "min": 0.05,
+     "pass": false
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.011,
+     "unoccluded": 0.992,
+     "min": 0,
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "pass": false,
+    "luma": {
+     "mean": 0.242,
+     "std": 0.167,
+     "pass": true
+    }
+   },
+   "extra": {
+    "est": "ROOTS",
+    "towns": [
+     {
+      "id": 89668928964280,
+      "side": -115,
+      "at": [
+       -145,
+       297
+      ]
+     },
+     {
+      "id": 89668928964280,
+      "side": 180,
+      "at": [
+       -331,
+       -6
+      ]
+     }
+    ],
+    "stalls": [
+     {
+      "id": 15147571772,
+      "name": "market stall",
+      "size": [
+       15,
+       13,
+       8.8
+      ]
+     },
+     {
+      "id": 121199146595376,
+      "name": "Market Stand Wooden Stall Shop Booth Vendor Fruit",
+      "size": [
+       8.3,
+       9.4,
+       13
+      ]
+     },
+     {
+      "id": 184596492,
+      "name": "Roman Fruit Stall",
+      "size": [
+       15,
+       8.6,
+       16.5
+      ]
+     }
+    ],
+    "square": {
+     "az": 144,
+     "r": 243,
+     "people": 26
+    },
+    "cam": [
+     242.9,
+     13,
+     -269.3
+    ]
+   },
+   "cam": [
+    242.9,
+    13,
+    -269.3
+   ],
+   "fov": 60,
+   "u": null,
+   "est": "EST_ROOTS",
+   "place": "ROOTS",
+   "seconds": 31.358,
+   "pageErrors": [],
+   "hard": [],
+   "soft": [
+    "vis: {\"coverage\":0.037,\"unoccluded\":0.504,\"min\":0.05,\"pass\":false}"
+   ]
+  },
+  {
+   "id": "EST_STALK",
+   "title": "ESTABLISH STALK: the stalk from outside at Mist height, big leaves at every tier, kids on the lower leaves, the decks layered above",
+   "gate": {
+    "vis": {
+     "coverage": 0.534,
+     "unoccluded": 0.991,
+     "min": 0.08,
+     "pass": true
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "kcloud": {
+     "clear": 6,
+     "pass": true
+    },
+    "white": {
+     "share": 0,
+     "max": 0.3,
+     "pass": true
+    },
+    "pass": true,
+    "luma": {
+     "mean": 0.431,
+     "std": 0.213,
+     "pass": true
+    }
+   },
+   "extra": {
+    "est": "STALK",
+    "leaves": 32,
+    "leafPeople": 6
+   },
+   "cam": [
+    229.7,
+    250,
+    -597.4
+   ],
+   "fov": 52,
+   "u": null,
+   "est": "EST_STALK",
+   "place": "STALK",
+   "seconds": 58.294,
+   "pageErrors": [],
+   "hard": [],
+   "soft": []
+  },
+  {
+   "id": "EST_TIERS",
+   "est": "EST_TIERS",
+   "place": "TIERS",
+   "error": "page failed twice: lfTiers",
+   "hard": [
+    "render: page lfTiers failed twice (see errors)"
+   ],
+   "soft": []
+  },
+  {
+   "id": "EST_GOLD",
+   "est": "EST_GOLD",
+   "place": "TIERS",
+   "error": "page failed twice: lfTiers",
+   "hard": [
+    "render: page lfTiers failed twice (see errors)"
+   ],
+   "soft": []
+  },
+  {
+   "id": "EST_GIANT",
+   "title": "ESTABLISH LAST FLOOR: the hug from the front side, the hero tiny in front",
+   "gate": {
+    "vis": {
+     "coverage": 0.076,
+     "unoccluded": 0.668,
+     "min": 0.08,
+     "pass": false
+    },
+    "clear": {
+     "min": ">4",
+     "pass": true
+    },
+    "whole": {
+     "inFrame": true,
+     "coverage": 0.003,
+     "unoccluded": 1,
+     "min": 0,
+     "pass": true
+    },
+    "dressed": {
+     "inFrame": true,
+     "cloth": 1210,
+     "skin": 684,
+     "clothShare": 0.639,
+     "min": 0.7,
+     "pass": false
+    },
+    "fog": {
+     "skyRef": 174.6417999267578,
+     "skyLocal": true,
+     "worstCluster": 130.58680725097656,
+     "at": [
+      185,
+      267
+     ],
+     "pass": true,
+     "skyEl": 15,
+     "raisedPx": 8756,
+     "region": [
+      24,
+      186,
+      186,
+      284
+     ],
+     "geoPx": 143
+    },
+    "pass": false,
+    "luma": {
+     "mean": 0.438,
+     "std": 0.122,
+     "pass": true
+    }
+   },
+   "extra": {
+    "world": true,
+    "dress": true,
+    "pose": "hugLow",
+    "camOffFrontDeg": 20.1,
+    "wrists": [
+     [
+      15,
+      1160,
+      16
+     ],
+     [
+      -15,
+      1161,
+      16
+     ]
+    ],
+    "wristGapAcross": 30.6,
+    "stalkTopY": 1200,
+    "chestY": 1163,
+    "cloudTop": 1138,
+    "ik": {
+     "left": {
+      "reach": 0.0586
+     },
+     "right": {
+      "reach": 0.0566
+     }
+    }
+   },
+   "cam": [
+    83.2,
+    1157.8,
+    227.7
+   ],
+   "est": "EST_GIANT",
+   "place": "LAST FLOOR",
+   "seconds": 34.549,
+   "pageErrors": [],
+   "hard": [],
+   "soft": [
+    "vis: {\"coverage\":0.076,\"unoccluded\":0.668,\"min\":0.08,\"pass\":false}",
+    "dressed: {\"inFrame\":true,\"cloth\":1210,\"skin\":684,\"clothShare\":0.639,\"min\":0.7,\"pass\":false}"
+   ]
+  }
+ ],
+ "pages": {
+  "lfBase": {
+   "url": "engine/fixtures/lastfloor/hookworld.html?set=hp&rows=1,2&towns=89668928964280&dress=1",
+   "load": 7.423,
+   "errors": [],
+   "tiles": [
+    "FREF",
+    "R1a",
+    "R2a",
+    "R2b",
+    "R2c",
+    "EST_ROOTS",
+    "EST_STALK"
+   ],
+   "dress": {
+    "towns": [
+     {
+      "id": 89668928964280,
+      "side": -115,
+      "at": [
+       -145,
+       297
+      ]
+     },
+     {
+      "id": 89668928964280,
+      "side": 180,
+      "at": [
+       -331,
+       -6
+      ]
+     }
+    ],
+    "stalls": [
+     {
+      "id": 15147571772,
+      "name": "market stall",
+      "size": [
+       15,
+       13,
+       8.8
+      ]
+     },
+     {
+      "id": 121199146595376,
+      "name": "Market Stand Wooden Stall Shop Booth Vendor Fruit",
+      "size": [
+       8.3,
+       9.4,
+       13
+      ]
+     },
+     {
+      "id": 184596492,
+      "name": "Roman Fruit Stall",
+      "size": [
+       15,
+       8.6,
+       16.5
+      ]
+     }
+    ],
+    "placed": [
+     {
+      "prop": "hay pile (in-repo spheres + parts/props.js sack)"
+     },
+     {
+      "prop": "Dad's turnip cart (parts/props.js cart + turnips)"
+     },
+     {
+      "prop": "stepladder (in-repo boxes)"
+     },
+     {
+      "prop": "photo wall (parts/sets4/props6.js photoFrame2 × 5, painted lean 1.5/3.7/5.9/8.1/10.3°)"
+     },
+     {
+      "crowd": "roots",
+      "people": 26,
+      "scarf": "ROOTS"
+     },
+     {
+      "crowd": "leaves",
+      "people": 6,
+      "scarf": "ROOTS"
+     }
+    ],
+    "crowdHairs": 15,
+    "square": {
+     "az": 144,
+     "r": 243,
+     "people": 26
+    },
+    "leaves": 32,
+    "leafPeople": 6,
+    "tiles": [
+     "EST_ROOTS",
+     "EST_STALK"
+    ]
+   }
+  },
+  "lfHigh": {
+   "url": "engine/fixtures/lastfloor/hookworld.html?set=hp&rows=3&towns=89668928964280&haze=lastfloor3k2&land=1&cshadow=1&ground=green4&dress=1",
+   "load": 10.838,
+   "errors": [],
+   "tiles": [
+    "R3a",
+    "R3b",
+    "R3c",
+    "EST_ROOTS",
+    "EST_STALK"
+   ],
+   "dress": {
+    "towns": [
+     {
+      "id": 89668928964280,
+      "side": -115,
+      "at": [
+       -145,
+       297
+      ]
+     },
+     {
+      "id": 89668928964280,
+      "side": 180,
+      "at": [
+       -331,
+       -6
+      ]
+     }
+    ],
+    "stalls": [
+     {
+      "id": 15147571772,
+      "name": "market stall",
+      "size": [
+       15,
+       13,
+       8.8
+      ]
+     },
+     {
+      "id": 121199146595376,
+      "name": "Market Stand Wooden Stall Shop Booth Vendor Fruit",
+      "size": [
+       8.3,
+       9.4,
+       13
+      ]
+     },
+     {
+      "id": 184596492,
+      "name": "Roman Fruit Stall",
+      "size": [
+       15,
+       8.6,
+       16.5
+      ]
+     }
+    ],
+    "placed": [
+     {
+      "prop": "hay pile (in-repo spheres + parts/props.js sack)"
+     },
+     {
+      "prop": "Dad's turnip cart (parts/props.js cart + turnips)"
+     },
+     {
+      "prop": "stepladder (in-repo boxes)"
+     },
+     {
+      "prop": "photo wall (parts/sets4/props6.js photoFrame2 × 5, painted lean 1.5/3.7/5.9/8.1/10.3°)"
+     },
+     {
+      "crowd": "roots",
+      "people": 26,
+      "scarf": "ROOTS"
+     },
+     {
+      "crowd": "leaves",
+      "people": 6,
+      "scarf": "ROOTS"
+     }
+    ],
+    "crowdHairs": 15,
+    "square": {
+     "az": 144,
+     "r": 243,
+     "people": 26
+    },
+    "leaves": 32,
+    "leafPeople": 6,
+    "tiles": [
+     "EST_ROOTS",
+     "EST_STALK"
+    ]
+   }
+  },
+  "lfSky": {
+   "url": "engine/fixtures/lastfloor/rig3c.html?giant=v3d&world=1&dress=1",
+   "load": 17.047,
+   "errors": [],
+   "tiles": [
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "H8",
+    "H5",
+    "H6a",
+    "H6b",
+    "H6c",
+    "H6d",
+    "H6e",
+    "H6f",
+    "H7",
+    "G1",
+    "G2",
+    "G4",
+    "G7",
+    "G37",
+    "G20",
+    "G39",
+    "EST_GIANT",
+    "G6a",
+    "G6b",
+    "G6c",
+    "G6d",
+    "G6e",
+    "G6f"
+   ],
+   "dress": null
+  }
+ },
+ "errors": [
+  "lfTiers: page.evaluate: Execution context was destroyed, most likely because of a navigation.",
+  "lfTiers: page.evaluate: Execution context was destroyed, most likely because of a navigation."
+ ],
+ "hardPass": false
+}

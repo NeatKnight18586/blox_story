@@ -1,0 +1,34 @@
+verify animation 180435571: OK rbxm 4369 B 
+facepack 6557969904 rbxm 64341 B, 670 image refs, 669 fetched, sizes 420x420 1000x1000 810x810 1024x1024 800x800 512x512 115x115, classes {"Model":3,"Folder":35,"Part":881,"Decal":798,"SurfaceGui":55,"TextBox":55,"SpecialMesh":1,"Attachment":19,"Weld":6,"Motor6D":6,"Snap":2,"Humanoid":1,"HumanoidDescription":1,"BodyPartDescription":6,"MeshPart":1,"Shirt":1,"Pants":1,"Camera":1}
+items 85 / 85 ok; routes {"none":1}
+PASS asset_loaded hero 7 parts
+items 85 / 85 ok; routes {}
+PASS pinned lastfloorCast3 14 items  ; store models 8188608019 7732869964 110512601705839 8243272714 79287746635594
+store #1 8188608019 OK Normal Boy NPC body r6 acc 3 weapons 0 dropped 0 classes
+    weapons: [] | acc: ["s8188608019_1 BrownLongPartedHair @head","s8188608019_2 Hat @head","s8188608019_3 WhiteHoodie @torso"] | loose: []
+store #2 7732869964 OK Bacon NPC body r15 acc 1 weapons 1 dropped 1 classes
+    weapons: ["s7732869964_2 dagger RightUpperLeg (worn part)"] | acc: ["s7732869964_1 Pal Hair @head"] | loose: []
+store #3 110512601705839 OK [✨⭐] farm kid roleplay farmer child npc body r15 acc 2 weapons 0 dropped 2 classes
+    weapons: [] | acc: ["s110512601705839_1 WesternWheat @head","s110512601705839_2 Straw Hat @head"] | loose: ["RightUpperLeg(MeshPart,1,near leftLeg,len 1.217)"]
+store #4 8243272714 OK Mom's NPC body r6 acc 3 weapons 0 dropped 1 classes
+    weapons: [] | acc: ["s8243272714_1 FashionableWhiteShoulderPurse @torso","s8243272714_2 HighPigtails @head","s8243272714_3 Bucket hatAccessory @head"] | loose: []
+store #5 79287746635594 OK Shop Keeper 2 Shopkeeper NPC Merchant Vendor Shops body r6 acc 1 weapons 0 dropped 22 classes
+    weapons: [] | acc: ["s79287746635594_1 Tilted Hat @head"] | loose: []
+items 85 / 85 ok; routes {}
+items 6 / 6 ok; routes {}
+town 84549432 {"id":84549432,"keyword":"owner family (by id)","name":"Wooden Shack","creator":"Hypermatter","creatorType":"User","creatorId":10525307,"verified":false,"type":10,"publicDomain":true,"forSale":false,"price":null,"desc":"The best shack in modern day real estate.","created":"2012-06-24T07:06:54.767Z",
+town 17811728329 {"id":17811728329,"keyword":"owner family (by id)","name":"Small Shack","creator":"TheMagicalGreg","creatorType":"User","creatorId":3514191984,"verified":false,"type":10,"publicDomain":true,"forSale":false,"price":null,"desc":"","created":"2024-06-10T22:24:08.18Z","updated":"2024-06-10T22:24:08.183Z
+towns 2 digested of 2 []
+items 0 / 0 ok; routes {}
+town 12420014340 {"id":12420014340,"keyword":"townhouse","name":"Dom's Townhouses (IN PROGRESS)","creator":"x67k_Nick","creatorType":"User","creatorId":575263170,"verified":false,"type":10,"publicDomain":true,"forSale":false,"price":null,"desc":"","created":"2023-02-08T15:36:37.503Z","updated":"2023-02-08T15:36:37.5
+town 25320138 {"id":25320138,"keyword":"townhouse","name":"Working townhouse model","creator":"Handsprime","creatorType":"User","creatorId":169836,"verified":false,"type":10,"publicDomain":true,"forSale":false,"price":null,"desc":"How to build a townhouse","created":"2010-04-09T23:12:48.94Z","updated":"2010-04-09
+towns 17 digested of 18 [{"kw":"brick house","http":200,"n":6},{"kw":"balcony","http":200,"n":6},{"kw":"townhouse","http":200,"n":6},{"kw":"brick townhouse","http":200,"n":6},{"kw":"house with balcony","http":200,"n":6},{"kw":"slate roof house","http":200,"n":6}]
+items 0 / 0 ok; routes {}
+town 4811028508 {"id":4811028508,"keyword":"white house porch","name":"Gazebo","creator":"hllywd24117","creatorType":"User","creatorId":334495343,"verified":false,"type":10,"publicDomain":true,"forSale":false,"price":null,"desc":"","created":"2020-03-23T15:44:04.943Z","updated":"2020-03-23T15:44:04.98Z","ok":true,"
+town 4474000243 {"id":4474000243,"keyword":"white house porch","name":"Roman Temple","creator":"InternalJumpy","creatorType":"User","creatorId":210941164,"verified":false,"type":10,"publicDomain":true,"forSale":false,"price":null,"desc":"","created":"2019-11-30T13:25:31.467Z","updated":"2019-11-30T13:25:31.477Z","o
+towns 17 digested of 18 [{"kw":"white cottage","http":200,"n":6},{"kw":"cottage porch","http":200,"n":6},{"kw":"white house porch","http":200,"n":6},{"kw":"porch house","http":200,"n":6},{"kw":"cottage","http":200,"n":6},{"kw":"farmhouse porch","http":200,"n":6}]
+items 0 / 0 ok; routes {}
+town 487667385 {"id":487667385,"keyword":"castle","name":"Castle Wall","creator":"Ravogan","creatorType":"User","creatorId":17510776,"verified":false,"type":10,"publicDomain":true,"forSale":false,"price":null,"desc":"Castle wall by Ravogan","created":"2016-08-24T20:44:08.443Z","updated":"2017-09-04T23:54:40.86Z","
+town 11882184982 {"id":11882184982,"keyword":"castle","name":"Castle","creator":"Kosarpw","creatorType":"User","creatorId":880135599,"verified":false,"type":10,"publicDomain":true,"forSale":false,"price":null,"desc":"","created":"2022-12-21T19:41:59.033Z","updated":"2022-12-21T19:41:59.033Z","ok":true,"why":null,"by
+towns 10 digested of 18 [{"kw":"palace","http":200,"n":6},{"kw":"golden palace","http":200,"n":6},{"kw":"castle","http":200,"n":6},{"kw":"golden","http":200,"n":6},{"kw":"mansion","http":200,"n":6},{"kw":"royal palace","http":200,"n":6}]
+items 0 / 0 ok; routes {"none":7}
