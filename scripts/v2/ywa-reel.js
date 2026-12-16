@@ -32,7 +32,7 @@ try {
   const server = await startServer(process.cwd()), browser = await launch(), page = await browser.newPage({viewport: {width: W, height: H}});
   page.on('pageerror', e => res.errors.push('pageerror ' + String(e.message).slice(0, 300))); page.on('response', r => r.status() === 404 && !/favicon/.test(r.url()) && res.errors.push('404 ' + r.url().replace(server.url, '')));
   page.setDefaultTimeout(1800000);
-  await page.goto(`${server.url}/engine/fixtures/greek5/index.html${LOCAL ? '?local=1' : ''}`); await page.waitForFunction(() => window.__g5, null, {timeout: 900000});
+  await page.goto(`${server.url}/engine/fixtures/greek5/index.html${LOCAL ? '?local=1' + (A.includes('--fx') ? '&fx=1' : '') : ''}`); await page.waitForFunction(() => window.__g5, null, {timeout: 900000});
   const t0 = Date.now(), rep = await page.evaluate(s => window.__g5.build(s), spec); res.build = {errors: rep.errors, materials: rep.materials, tris: rep.tris, sec: Math.round((Date.now() - t0) / 1000), store: rep.store, medusa: rep.medusa}; res.info = await page.evaluate(() => window.__g5.info());
   const ri = await page.evaluate(() => window.__g5.reelInfo()); res.reelInfo = ri;
   console.log('build', JSON.stringify({errors: rep.errors, env: res.info.env, tris: rep.tris, sec: res.build.sec}).slice(0, 400));

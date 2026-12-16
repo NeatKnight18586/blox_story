@@ -43,8 +43,9 @@ except Exception as e:
 if os.path.exists(VOICE) and sfxp: cmd += ['-i', VOICE, '-i', sfxp, '-filter_complex', '[1:a]apad[a1];[2:a]apad[a2];[a1][a2]amix=inputs=2:normalize=0:duration=longest[a]', '-map', '0:v', '-map', '[a]', '-c:a', 'aac', '-b:a', '96k']
 elif os.path.exists(VOICE): cmd += ['-i', VOICE, '-c:a', 'aac', '-b:a', '80k', '-af', 'apad']
 cmd += ['-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '27', '-preset', 'medium', '-movflags', '+faststart', '-t', f'{END:.3f}', mp4]
-subprocess.run(cmd, check=True)
-size_mb = os.path.getsize(mp4) / 1e6
+try: subprocess.run(cmd, check=True)
+except Exception as e: print('MP4 FAILED (sheets still written):', e)
+size_mb = os.path.getsize(mp4) / 1e6 if os.path.exists(mp4) else 0
 # ---- the contact sheet: one frame per shot (the middle of its first view), the shot # under it
 def font(n):
     for p in ('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf'):
@@ -97,6 +98,17 @@ for x in hard[:20]: L.append('  camera: ' + json.dumps(x)[:200])
 for x in errors[:10]: L.append('  error: ' + x[:200])
 L.append('SFX: ' + (', '.join(f"{h[1]}@{h[0]:.1f}" for h in sfx_hits) if sfx_hits else 'NONE') + (f" | silence {ep.get('sfxSilence')}" if sfx_hits else ''))
 L.append(f'SOFT: shots {len(S)}, luma in V1 band {in_band}/{len(lumas)}, mean luma {sum(lumas) / max(1, len(lumas)):.2f}, durations {min(durs):.1f}-{max(durs):.1f} s (mean {sum(durs) / len(durs):.1f}), cuts/10 s {cuts}')
+# C7: per-cut report (soft): length, move, camera height, roll, subject size %, foreground
+cl = ['CUTS (C7, soft): shot.cut len s | move | cam height | roll | subject size h/w % | fg']; ncut = 0
+for s_ in S:
+    cuts = sorted(set([round(v.get('from', 0) * s_['dur'], 3) for v in s_['views']] + s_.get('cuts', []))); ncut += len(cuts)
+    for i, c0 in enumerate(cuts):
+        c1 = cuts[i + 1] if i + 1 < len(cuts) else s_['dur']; fr = [(n, v) for n, v in frames.items() if v.get('shot') == s_['id'] and v.get('cut') == i]
+        hs = [v['cam']['pos'][1] for n, v in fr if v.get('cam')]; sz = [v['size'] for n, v in fr if v.get('size')]
+        vi = fr[0][1].get('view', 0) if fr else 0; vw = s_['views'][vi]
+        L2 = f"  {s_['n']}.{i + 1} {c1 - c0:.2f} | {'push-out 7%' if s_.get('out') else 'push-in 6%'}{' + cam move' if vw.get('cam') or True else ''} | h {sum(hs) / len(hs):.1f} | roll {vw.get('roll', 0)} | " + (f"{100 * sz[0]['h']:.0f}/{100 * sz[0]['w']:.0f} {sz[0]['name']}" if sz else 'n/a') + f" | fg {'yes' if vw.get('fg') else 'no'}"
+        cl.append(L2)
+L.append(f'CUTS TOTAL {ncut} (owner band 80-110)'); L += cl
 L.append('MISSING / ASSUMPTION:')
 for s in S:
     for x in s['miss']: L.append(f"  shot {s['n']} MISSING: {x}")

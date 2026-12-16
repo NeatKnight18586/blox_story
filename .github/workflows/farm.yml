@@ -1346,8 +1346,8 @@ jobs:
         id: join
         continue-on-error: true
         run: |
-          pip install --break-system-packages pillow >/dev/null 2>&1 || pip install pillow
-          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          pip install --break-system-packages pillow numpy >/dev/null 2>&1 || pip install pillow numpy
+          command -v ffmpeg >/dev/null || { sudo apt-get install -y -qq ffmpeg || { sudo apt-get update -qq || true; sudo apt-get install -y -qq ffmpeg; }; }
           mkdir -p renders/ywa-join review/you-win-again; rc=0
           for d in art-rl/ywareelshard-*/; do cp -n "$d"F*.png renders/ywa-join/ 2>/dev/null || true; cp "$d"rl-*.json renders/ywa-join/ 2>/dev/null || true; done
           echo "frames joined: $(ls renders/ywa-join/F*.png 2>/dev/null | wc -l)"

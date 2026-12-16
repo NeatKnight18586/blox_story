@@ -9,6 +9,8 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {Reflector} from 'three/addons/objects/Reflector.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
 import {GRADE_GLSL} from '../../lookv3.js';
 import {samplePose, applyPoseSample, blendPoses} from '../../poses.js';
 import {setFaceSet6, setDashBrows6, setFace6} from '../../../avatar-style/faces6.js';
@@ -46,9 +48,10 @@ if (LP.sunElDeg != null) { ENV.hdriSunEl = ENV.sunEl; ENV.sunEl = LP.sunElDeg; i
 const ENV_I = LP.envIntensity ?? 1; scene.environmentIntensity = ENV_I;
 const sunAz = (ENV.sunU - .5) * 2 * Math.PI, sunDir = new T.Vector3(Math.cos(sunAz) * Math.cos(ENV.sunEl * D), Math.sin(ENV.sunEl * D), Math.sin(sunAz) * Math.cos(ENV.sunEl * D));
 const SUN_I = LP.sunIntensity ?? 2.4, sun = new T.DirectionalLight(ENV.sunColor, SUN_I); sun.castShadow = true; sun.shadow.bias = -.0004; sun.shadow.normalBias = .03; sun.shadow.radius = 3; scene.add(sun, sun.target);
-const uExp = {value: EXPO0}, composer = new EffectComposer(renderer), rp = new RenderPass(scene, camera), grade = new ShaderPass({uniforms: {tDiffuse: {value: null}, uExp},
+const uExp = {value: EXPO0}, uWarm = {value: 0}, composer = new EffectComposer(renderer), rp = new RenderPass(scene, camera), grade = new ShaderPass({uniforms: {tDiffuse: {value: null}, uExp, uWarm},
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float uExp; varying vec2 vUv;\n${GRADE_GLSL}\nvoid main(){ vec3 c = texture2D(tDiffuse, vUv).rgb * uExp; gl_FragColor = vec4(toSRGB(agxTM(c)), 1.); }`}); composer.addPass(rp); composer.addPass(grade);
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uExp; uniform float uWarm; varying vec2 vUv;\n${GRADE_GLSL}\nvoid main(){ vec3 c = texture2D(tDiffuse, vUv).rgb * uExp * mix(vec3(1.), vec3(1.05, 1.0, .9), uWarm); gl_FragColor = vec4(toSRGB(agxTM(c)), 1.); }`}); const bloomPass = new UnrealBloomPass(new T.Vector2(270, 480), .22, .7, .95), bokehPass = new BokehPass(scene, camera, {focus: 20, aperture: .0009, maxblur: .012}); bloomPass.enabled = bokehPass.enabled = false;   // reel v2 (owner C6): bloom + shallow DOF, on for the reel's frames only (the tiles / previs never turn them on)
+  composer.addPass(rp); composer.addPass(bokehPass); composer.addPass(bloomPass); composer.addPass(grade);
 setFaceSet6('classic'); setDashBrows6(true);
 let FP = null; if (!LOCAL) try { FP = await (await import('../../facepack.js')).loadFacePack(base); } catch (e) { FP = {error: String(e)}; errors.push('face pack: ' + e); }
 
@@ -223,7 +226,7 @@ const V = (...a) => new T.Vector3(...a);
 // ---- camera + gates (the theatre stage's: group framing, ID pass, visibility + clearance) -------------------------------------------------------------------------------------
 function aim(cam, w, h) { world.rotation.y = PSI; world.updateMatrixWorld(true);
   if (renderer.domElement.width !== w || renderer.domElement.height !== h) { renderer.setSize(w, h, false); composer.setSize(w, h); }
-  camera.aspect = w / h; camera.fov = cam.fov; camera.near = .1; camera.far = 6000; camera.position.fromArray(rotY(cam.pos, PSI)); camera.up.set(0, 1, 0); camera.lookAt(...rotY(cam.target, PSI)); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  camera.aspect = w / h; camera.fov = cam.fov; camera.near = .1; camera.far = 6000; camera.position.fromArray(rotY(cam.pos, PSI)); camera.up.set(0, 1, 0); camera.lookAt(...rotY(cam.target, PSI)); if (cam.roll) camera.rotateZ(cam.roll * D); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   const tg = new T.Vector3(...rotY(cam.target, PSI)), R = cam.shadowR ?? 30; sun.position.copy(tg).addScaledVector(sunDir, R * 4); sun.target.position.copy(tg); sun.target.updateMatrixWorld();
   Object.assign(sun.shadow.camera, {left: -R, right: R, top: R, bottom: -R, near: 1, far: R * 10}); sun.shadow.camera.updateProjectionMatrix(); if (cam.shadowMap) { if (sun.shadow.mapSize.x !== cam.shadowMap) { sun.shadow.mapSize.set(cam.shadowMap, cam.shadowMap); sun.shadow.map?.dispose(); sun.shadow.map = null; } } else { sun.shadow.mapSize.set(4096, 4096); sun.shadow.map?.dispose(); sun.shadow.map = null; } }   // cam.shadowMap (opt-in, YWA reel): a fixed map re-used frame to frame
 function fitDistance(pts, centre, dir, fov, aspect, margin) { const c = new T.PerspectiveCamera(fov, aspect, .1, 6000), ok = d => { c.position.copy(centre).addScaledVector(dir, -d); c.lookAt(centre); c.updateMatrixWorld(); c.updateProjectionMatrix(); return pts.every(p => { const v = p.clone().project(c); return v.z < 1 && Math.abs(v.x) * margin <= 1 && Math.abs(v.y) * margin <= 1; }); };
@@ -414,7 +417,7 @@ function refPos(r, o = {}) {   // 'TH:medusa' | 'AG:hero' | 'HO:heroBed' | 'AISL
   const m = REFP[k]?.(a); if (!m) throw Error('reel: unknown mark ' + r); return {pos: m.pos.slice(), yaw: m.yaw};
 }
 const at4 = (list, u) => { let cur = list?.[0]; for (const e of list ?? []) if (e[0] <= u + 1e-9) cur = e; return cur; };   // the last [t, ...] with t <= u
-const REEL = {solved: new Map(), blink: .14};
+const REEL = {solved: new Map(), blink: .14}, FXLOCAL = q.get('fx') === '1', boxCentre = b => [0, 1, 2].map(i => (b.min[i] + b.max[i]) / 2);
 // ---- reel v2 LIFE (YWA-FIX-1): every layer below is a pure function of t (shard seams stay equal) ----------------------------------------------------------------------------------------
 const wrapPi = a => Math.atan2(Math.sin(a), Math.cos(a));
 const SM = x => { const t = clamp01(x); return t * t * (3 - 2 * t); }, hash01 = s => { let h = 2166136261; for (const ch of String(s)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return ((h >>> 0) % 10007) / 10007; };
@@ -494,6 +497,8 @@ function reelView(shot, vi, w, h) {
   const missing = names.filter(n => !subsAll.some(s => s.group === n)); if (missing.length) rec.fails.push('subjects not in the scene: ' + missing.join(', '));
   let subs = subsAll; if (!subs.length) { subs = subjectsFor(Object.values(A).filter(o => o.root.visible).map(o => o.cls === 'medusa' ? 'MEDUSA' : null).filter(Boolean)); if (!subs.length) { rec.hard.push('no subject visible'); const r0 = {rec, sol: null, cam: null, view, vdur, from, to, subs: []}; REEL.solved.set(key, r0); return r0; } }
   const sNames = subs.map(s => s.name), test = makeTest(subs), ty = SHOT_TYPES[view.type] ?? SHOT_TYPES.GROUP, y0 = view.angle?.yaw ?? ty.yaw, el = view.angle?.el ?? ty.el, kind = view.move ?? 'static';
+  if (view.ots) { const o = view.ots, hp = id => A[id].a.pivots.head.getWorldPosition(new T.Vector3()), f = hp(o.from), t = hp(o.to), d = f.clone().sub(t); d.y = 0; d.normalize(); const sd = new T.Vector3(-d.z, 0, d.x), pos = f.clone().addScaledVector(d, o.back ?? 2).addScaledVector(sd, o.side ?? .9); pos.y += o.up ?? .6; const tg = t.clone(); tg.y += o.dy ?? 0;   // over-the-shoulder: behind the FROM head, looking at the TO head (computed from the posed heads)
+    view.cam = {pos: pos.toArray(), target: tg.toArray(), fov: o.fov ?? 36, end: {pos: pos.clone().addScaledVector(d, -(o.push ?? .7)).toArray(), target: tg.toArray(), fov: (o.fov ?? 36) - 3}}; }
   if (view.cam) { const c0 = view.cam, e0 = c0.end, kk = lt => ease(lt / vdur), mx = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k); REEL.solved.set(key, {rec, gain: 1, sol: {ok: true, slide: 0, sample: lt => e0 ? ({position: mx(c0.pos, e0.pos, kk(lt)), target: mx(c0.target, e0.target, kk(lt)), fov: lerp(c0.fov, e0.fov ?? c0.fov, kk(lt))}) : ({position: c0.pos, target: c0.target, fov: c0.fov})}, view, vdur, from, to, subs, test}); return REEL.solved.get(key); }
   let best = null;
   for (const dy of AZ_ALT) { const yaw = y0 + dy, shot2 = {type: view.type, subjects: sNames, framing: view.framing ?? undefined, angle: {yaw, el}, move: {kind}, dur: vdur, anchor: undefined}, sol = solveShot(shot2, subs, {aspect, test, deocc: {clear: 2.0}});
@@ -503,7 +508,7 @@ function reelView(shot, vi, w, h) {
     if (!best || sc > best.sc) best = {sc, sol, yaw, clear, blocked, hard}; if (!hard && sol.ok && faceOk) break; }
   rec.yaw = best.yaw; rec.clear = +best.clear.toFixed(2); rec.blocked = best.blocked; if (best.hard) rec.hard.push(best.clear < .3 ? `camera inside geometry (clearance ${rec.clear} < 0.3)` : `camera behind geometry (subject ${sNames[0]} hidden at ${best.blocked}/3 samples)`);
   // reel v2 camera: the kit's move is real but slow; the gain stretches it (a visible push / drift / orbit in every view) to the largest factor that keeps clearance >= .8 studs and the first subject unblocked
-  let gain = 1; for (const g of view.gain != null ? [view.gain] : [3.4, 2.6, 2, 1.5]) { let ok = true; for (const uu of [0, .25, .5, .75, 1]) { const q = gainCam(best.sol, uu * vdur, vdur, g), tt = test({position: q.position, target: q.target}); if (tt.clear < .8 || tt.blocked.includes(sNames[0])) { ok = false; break; } } if (ok) { gain = g; break; } }
+  let gain = 1; for (const g of view.gain != null ? (view.gain < 0 ? [view.gain, view.gain * .65, view.gain * .4, 1] : [view.gain]) : [3.4, 2.6, 2, 1.5]) { let ok = true; for (const uu of [0, .25, .5, .75, 1]) { const q = gainCam(best.sol, uu * vdur, vdur, g), tt = test({position: q.position, target: q.target}); if (tt.clear < .8 || tt.blocked.includes(sNames[0])) { ok = false; break; } } if (ok) { gain = g; break; } }
   rec.gain = gain; const r = {rec, sol: best.sol, gain, view, vdur, from, to, subs, test}; REEL.solved.set(key, r); return r;
 }
 function reelSolve(shot, w, h) { const out = []; for (let vi = 0; vi < shot.views.length; vi++) { const r = reelView(shot, vi, w, h); out.push(r.rec); } world.rotation.y = 0; return out; }
@@ -511,13 +516,18 @@ function reelFrame(shot, lt, w, h, {gate = false} = {}) {
   let vi = 0; for (let k = 0; k < shot.views.length; k++) if (lt >= (shot.views[k].from ?? 0) * shot.dur - 1e-6) vi = k;
   const r = reelView(shot, vi, w, h), u = clamp01((lt - r.from * shot.dur) / Math.max(1e-6, (r.to - r.from) * shot.dur)); reelApply(r.view.stage, u, lt, shot.dur, r.vdur);
   if (!r.sol) throw Error('reel: no camera for ' + shot.id + ' view ' + vi + ': ' + r.rec.hard.join('; '));
-  const pk = shot.punch?.length ? Math.max(...shot.punch.map(tp => { const x = lt - tp + .05; return x < 0 ? 0 : x < .1 ? x / .1 : Math.max(0, 1 - (x - .1) / .5) ** 1.5; })) : 0;
-  const p0 = r.view.cam ? r.sol.sample(u * r.vdur) : gainCam(r.sol, u * r.vdur, r.vdur, r.gain ?? 1); const p = {...p0, fov: p0.fov * (1 - .15 * pk)}, dist = Math.hypot(...p.position.map((v, i) => v - p.target[i])), cam = {pos: p.position, target: p.target, fov: p.fov, shadowR: Math.min(90, Math.max(16, dist * .9 + 10)), shadowMap: 2048, sunAngle: sunAngle(p.position, p.target)};
+  // reel v2 camera standard (owner C1/C2): a CUT on every stressed word = the same setup, a tighter punch-in (10-20 %), then a slow push-in (+6 %) inside the cut; push-out shots pull back instead
+  const cutsAll = [...new Set([...shot.views.map(v => +((v.from ?? 0) * shot.dur).toFixed(3)), ...(shot.cuts ?? [])])].sort((a, b) => a - b); let ci = 0; for (let i = 0; i < cutsAll.length; i++) if (lt >= cutsAll[i] - 1e-6) ci = i;
+  const cs = cutsAll[ci], ce = cutsAll[ci + 1] ?? shot.dur, q = clamp01((lt - cs) / Math.max(.25, ce - cs)), vs = r.from * shot.dur, jn = cutsAll.filter(c => c >= vs - .002 && c <= cs + 1e-6).length - 1, TS = [1, .87, .76, .88, .78, .7];
+  const fovK = TS[Math.max(0, jn) % TS.length] * (1 - (shot.out ? -.07 : .06) * ease(q));
+  const p0 = r.view.cam ? r.sol.sample(u * r.vdur) : gainCam(r.sol, u * r.vdur, r.vdur, r.gain ?? 1); const p = {...p0, fov: p0.fov * fovK}, dist = Math.hypot(...p.position.map((v, i) => v - p.target[i])), cam = {pos: p.position, target: p.target, fov: p.fov, shadowR: Math.min(90, Math.max(16, dist * .9 + 10)), shadowMap: 2048, sunAngle: sunAngle(p.position, p.target), roll: r.view.roll ?? 0};
   const hid = hoWalls(p.position); let clear = null, blocked = null; if (gate) { const tt = r.test({position: p.position, target: p.target}); clear = +tt.clear.toFixed(2); blocked = tt.blocked; }
-  const png = render(cam, w, h); for (const o of hid) o.visible = true; world.rotation.y = 0;
+  const fx = !LOCAL || FXLOCAL; if (fx) { const fd = r.subs?.[0] ? new T.Vector3(...boxCentre(r.subs[0].box)).distanceTo(new T.Vector3(...p.position)) : dist; bokehPass.uniforms.focus.value = fd; bokehPass.uniforms.aperture.value = .0011; bokehPass.uniforms.maxblur.value = .014; bloomPass.enabled = bokehPass.enabled = true; uWarm.value = 1; }
+  const png = render(cam, w, h); bloomPass.enabled = bokehPass.enabled = false; uWarm.value = 0; for (const o of hid) o.visible = true; world.rotation.y = 0;
+  let size = null; if (gate && r.subs?.[0]) { const pc = new T.PerspectiveCamera(cam.fov, w / h, .1, 6000); pc.position.set(...cam.pos); pc.up.set(0, 1, 0); pc.lookAt(...cam.target); if (cam.roll) pc.rotateZ(cam.roll * D); pc.updateMatrixWorld(true); pc.updateProjectionMatrix(); const b = r.subs[0].box, xs = [], ys = []; for (const x of [b.min[0], b.max[0]]) for (const y of [b.min[1], b.max[1]]) for (const z of [b.min[2], b.max[2]]) { const v = new T.Vector3(x, y, z).project(pc); xs.push(v.x); ys.push(v.y); } size = {w: +((Math.min(1, Math.max(...xs)) - Math.max(-1, Math.min(...xs))) / 2).toFixed(3), h: +((Math.min(1, Math.max(...ys)) - Math.max(-1, Math.min(...ys))) / 2).toFixed(3), name: r.subs[0].name}; }
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g2 = cv.getContext('2d', {willReadFrequently: true}); g2.drawImage(renderer.domElement, 0, 0); const px = g2.getImageData(0, 0, w, h).data; let sm = 0, s2 = 0; const np = w * h;
   for (let i = 0; i < np; i++) { const y = (.299 * px[i * 4] + .587 * px[i * 4 + 1] + .114 * px[i * 4 + 2]) / 255; sm += y; s2 += y * y; } const lm = sm / np, luma = {mean: +lm.toFixed(4), std: +Math.sqrt(Math.max(0, s2 / np - lm * lm)).toFixed(4)};
-  return {png, luma, view: vi, u: +u.toFixed(3), cam: {pos: cam.pos.map(v => +v.toFixed(2)), target: cam.target.map(v => +v.toFixed(2)), fov: +cam.fov.toFixed(1)}, clear, blocked};
+  return {png, luma, size, cut: ci, view: vi, u: +u.toFixed(3), cam: {pos: cam.pos.map(v => +v.toFixed(2)), target: cam.target.map(v => +v.toFixed(2)), fov: +cam.fov.toFixed(1)}, clear, blocked};
 }
 function reelInfo() { const limbs = {}, missing = []; for (const [k, o] of Object.entries(A)) { const g = o.rep?.r6; if (g) limbs[k] = {pass: g.gaps?.pass ?? g.pass ?? null, gaps: g.gaps?.gaps ?? g.gaps ?? null}; if (o.rep?.assets?.missing?.length) missing.push(k + ': ' + o.rep.assets.missing.join(', ')); } return {limbs, missing, actors: Object.keys(A)}; }
 

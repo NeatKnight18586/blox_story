@@ -76,15 +76,15 @@ export const SHOTS = {
     {from: .55, type: 'CLOSE', subjects: ['MEDUSA-FACE'], face: 'medusa', angle: {yaw: 0, el: -2}, framing: {fill: .8, part: 'all'}, stage: {set: 'TH', actors: [MEDA([0, 3, -15.2], {yawDeg: 0, faces: [[0, 'neutral']], acts: [act('@s0', 'lean', {dur: 1})]})], crowd: {}}}],
     assume: ['shot / reverse: Mae\'s watering eyes, then Medusa\'s huge eyes'], miss: []},
   26: {views: [{from: 0, type: 'CLOSE', subjects: ['HERO-FACE'], face: 'hero', angle: {yaw: 150, el: 3}, stage: {set: 'TH', actors: [A('hero', 'AISLE:3:9', {yawDeg: 180, pose: 'idle', faces: [[0, 'shock'], ['@', 'yell']], acts: [act('@-.1', 'fistPump', {dur: 1.2})]})], crowd: {}}},
-    {from: .55, type: 'DRONE_WIDE', subjects: ['CROWD'], angle: {yaw: 180, el: 16}, framing: {fill: .95}, stage: {set: 'TH', actors: [A('hero', 'AISLE:3:9', {yawDeg: 180, pose: 'fistPump', faces: [[0, 'yell']]})], crowd: {}}}],
+    {from: .55, type: 'GROUP', subjects: ['CROWD-FRONT'], angle: {yaw: 180, el: 3}, framing: {fill: .95, part: 'all'}, stage: {set: 'TH', actors: [A('hero', 'AISLE:3:9', {yawDeg: 180, pose: 'fistPump', faces: [[0, 'yell']]})], crowd: {}}}],
     assume: ['he yells on his feet; then the whole crowd faces forward, nobody turns'], miss: []},
   27: {views: [{type: 'GROUP', subjects: ['HERO', 'MOM-FACE'], face: 'mom', angle: {yaw: 165, el: 4}, framing: {fill: .8}, stage: {set: 'TH', actors: [A('hero', 'AISLE:3:12', {look: 'mom', poses: [[0, 'idle'], [.2, 'point']], faces: [[0, 'neutral'], ['@', 'shock']]}), A('mom', seatRef(5, -4), {poses: [[0, 'sit', true]], yawDeg: 180})], crowd: {}}}], assume: ['his arm reaches for her sleeve; her eyes stay on the stage past him'], miss: ['hand on cloth contact']},
   28: {views: [{from: 0, type: 'CLOSE', subjects: ['MAE-FACE'], face: 'mae', angle: {yaw: 10, el: 6}, framing: {fill: .8}, stage: {set: 'TH', actors: [A('mae', [0, 0, -10], {yawDeg: 0, pose: 'idle', faces: [[0, 'sad_soft'], ['@', 'warm']], acts: [act('@-.5', 'headUp', {deg: 22, dur: 1.8})]})], crowd: {}}},
-    {from: .5, type: 'GROUP', subjects: ['MAE', 'HERO'], face: 'hero', angle: {yaw: 0, el: 10}, framing: {fill: .8, part: 'all'}, stage: {set: 'TH', actors: [A('mae', [0, 0, -10], {yawDeg: 0, pose: 'idle', faces: [[0, 'warm']]}), A('hero', 'AISLE:3:2', {yawDeg: 180, pose: 'idle', faces: [[0, 'sad_soft']]})], crowd: {}}}],
+    {from: .5, type: 'GROUP', subjects: ['HERO'], face: 'hero', angle: {yaw: 160, el: 3}, stage: {set: 'TH', actors: [A('mae', [0, 0, -10], {yawDeg: 0, pose: 'idle', faces: [[0, 'warm']]}), A('hero', 'AISLE:3:2', {yawDeg: 180, pose: 'idle', faces: [[0, 'sad_soft']]})], crowd: {}}}],
     assume: ['Mae looks up (head up + warm face) at the tiers, then the hero readable on the aisle past her'], miss: []},
   29: {views: [{type: 'DRONE_WIDE', subjects: ['HERO-KID'], face: 'heroKid', cam: {pos: [-17, 24, 17], target: [0, 8.5, -15.4], fov: 56, end: {pos: [-12, 20, 8], target: [0, 8, -15.4], fov: 50}}, stage: {set: 'TH', actors: [MEDA([-4, 3, -17.5], {yawDeg: 90, sway: .5}), KID([4, 3, -15.2], {faces: [[0, 'determined']]})], crowd: {}}}], assume: ['flashback = frame 0 replayed wider; no per-shot desaturation (LESSONS 6); the 0.7 s silence is in the audio'], miss: ['desaturated flashback grade']},
   30: {views: [{from: 0, type: 'CLOSE', subjects: ['HERO-KID'], face: 'heroKid', angle: {yaw: -62, el: 3}, stage: {set: 'TH', actors: [MEDA(KIDMED, {yawDeg: 90, sway: .5}), KID(KIDK, {blinkAt: '@', faces: [[0, 'determined'], ['@+.2', 'sad_soft']]})], crowd: {}}},
-    {from: .5, type: 'DRONE_WIDE', subjects: ['CROWD'], angle: {yaw: 180, el: 14}, framing: {fill: .95}, stage: {set: 'TH', actors: [KID([0, 3, -14.8], {yawDeg: 90, faces: [[0, 'sad_soft']]})], crowd: {turn: {t: '@s0', to: [60, 0, 20]}}}}],
+    {from: .5, type: 'GROUP', subjects: ['CROWD-FRONT'], angle: {yaw: 180, el: 3}, framing: {fill: .95, part: 'all'}, stage: {set: 'TH', actors: [KID([0, 3, -14.8], {yawDeg: 90, faces: [[0, 'sad_soft']]})], crowd: {turn: {t: '@s0', to: [60, 0, 20]}}}}],
     assume: ['he blinks; the crowd\'s heads turn away from him'], miss: []},
   31: {views: [{from: 0, type: 'GROUP', subjects: ['MAE-KID', 'HERO-KID'], face: 'maeKid', angle: {yaw: 160, el: 10}, stage: {set: 'TH', actors: [A('maeKid', seatRef(2, 6), {yawDeg: 180, poses: [[0, 'idle'], ['@-.3', 'facepalm']], faces: [[0, 'neutral'], ['@-.3', 'sleepy']]}), KID([0, 3, -14.8], {yawDeg: 90})], crowd: {}}},
     {from: .55, type: 'GROUP', subjects: ['MAE-KID', 'HERO-KID'], angle: {yaw: 0, el: 6}, stage: {set: 'TH', actors: [A('maeKid', [-.9, 3, -14], {yawDeg: 90, poses: [[0, 'idle']], faces: [[0, 'smile']], acts: [act('@s0', 'lift', {dur: 1.5})]}), KID([.9, 3, -14], {yawDeg: 270, faces: [[0, 'smile']], acts: [act('@s0', 'lift', {dur: 1.5})]})], crowd: {}}}],
@@ -118,3 +118,21 @@ export const SHOTS = {
     {from: .5, type: 'CLOSE', subjects: ['HERO-FACE'], face: 'hero', angle: {yaw: 250, el: 3}, framing: {fill: .8}, stage: {...HOUSE_NIGHT, actors: [A('mae', 'HO:maeFloor', {poses: [[0, 'sit', true]], yawDeg: 90}), A('hero', 'HO:heroBed', {poses: [[0, 'sit', true]], yawDeg: 270, faces: [[0, 'smile'], ['@', 'grin']], acts: [act('@', 'nod', {dur: .6})]})]}}],
     assume: ['close on Mae\'s laugh, then close on the hero saying it (never a pull-back)'], miss: []},
 };
+
+// ---- CAMERA STANDARD (owner fix list C, docs/CAMERA.md): low camera, big people, dutch on hook + tension, push-out on the lonely beats, a foreground layer (over-the-shoulder cams), the sundial the only top-down ----
+const OTS_MAE = {from: 'hero', to: 'mae', back: 2.2, side: 1.1, up: .7, fov: 36}, OTS_HERO = {from: 'mae', to: 'hero', back: 1.1, side: -1.5, up: .9, fov: 40}, OTS_MED = {from: 'hero', to: 'medusa', back: 3.4, side: .9, up: 1.2, fov: 56, dy: 1};   // over-the-shoulder recipes (greek5 view.ots)
+const ROLL = {1: -10, 2: 9, 3: -12, 4: 8, 23: 10, 24: -9, 25: 8, 26: -10, 27: 9, 28: -8, 37: 10, 38: -10}, OUT = [22, 29, 30, 33];
+const setStage = (n, i, f) => { const v = SHOTS[n].views[i]; f(v); };
+setStage(16, 0, v => { v.ots = OTS_MAE; v.fg = true; delete v.face; });
+SHOTS[44].views.push({...SHOTS[44].views[0], from: .5, ots: OTS_MAE, fg: true, subjects: ['MAE-FACE']}); SHOTS[44].views[0].from = 0;
+setStage(39, 0, v => { v.ots = OTS_MED; v.fg = true; v.stage.actors.push(A('hero', [0, 3, -11.5], {yawDeg: 0, pose: 'idle', faces: [[0, 'neutral']]})); delete v.face; });
+setStage(40, 0, v => { v.ots = OTS_MED; v.fg = true; v.stage.actors.push(A('hero', [0, 3, -11.5], {yawDeg: 0, pose: 'idle'})); delete v.face; });
+SHOTS[40].views[0].stage.dial = undefined; SHOTS[40].views.push({from: .72, type: 'TOPDOWN', subjects: ['SUNDIAL'], angle: {yaw: 0, el: 86}, stage: {set: 'TH', hideCrowd: true, dial: {from: 52, to: 54}, actors: []}});
+for (const [n, s] of Object.entries(SHOTS)) {
+  s.out = OUT.includes(+n);
+  for (const v of s.views) { if (ROLL[n]) v.roll = ROLL[n] * (v.cam || v.ots ? .8 : 1);
+    if (v.type === 'TOPDOWN') continue;
+    const loc = v.stage.set; if (!v.cam && !v.ots && v.angle) v.angle = {...v.angle, el: loc === 'HO' ? Math.min(v.angle.el, 4) : Math.min(v.angle.el, v.type === 'DRONE_WIDE' ? 3 : 1)};
+    if (v.type === 'CLOSE' && !v.cam && !v.ots) v.framing = {...(v.framing ?? {}), fill: .55}; }
+}
+SHOTS[23].views[0].cam = {pos: [3, 4.8, -11.5], target: [0, 16, 28], fov: 64, end: {pos: [0, 5.6, -12.5], target: [0, 15, 28], fov: 58}};

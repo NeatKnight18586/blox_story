@@ -1772,6 +1772,7 @@
   }
  ],
  "ywaReel": {
+  "cutTotal": 110,
   "fps": 15,
   "w": 270,
   "h": 480,
@@ -1789,6 +1790,7 @@
     "move": "push",
     "loc": "TH",
     "night": false,
+    "out": false,
     "sync": {
      "word": "medusa",
      "t": 1.24,
@@ -1914,7 +1916,10 @@
     ],
     "miss": [],
     "t1": 3.697,
-    "dur": 3.697
+    "dur": 3.697,
+    "cuts": [
+     1.2
+    ]
    },
    {
     "id": "S02",
@@ -1928,6 +1933,7 @@
     "move": "push",
     "loc": "TH",
     "night": false,
+    "out": false,
     "sync": {
      "word": "blinked",
      "t": 4.08,
@@ -1951,9 +1957,11 @@
       ],
       "angle": {
        "yaw": -62,
-       "el": 3
+       "el": 1
       },
-      "framing": null,
+      "framing": {
+       "fill": 0.55
+      },
       "move": "push",
       "cam": null,
       "stage": {
@@ -2003,7 +2011,10 @@
     ],
     "miss": [],
     "t1": 5.073,
-    "dur": 1.376
+    "dur": 1.376,
+    "cuts": [
+     0.743
+    ]
    },
    {
     "id": "S03",
@@ -2017,6 +2028,7 @@
     "move": "drift",
     "loc": "TH",
     "night": false,
+    "out": false,
     "sync": {
      "word": "blinks",
      "t": 5.76,
@@ -2091,7 +2103,10 @@
      "the kid's beanie edge in the lower corner"
     ],
     "t1": 6.484,
-    "dur": 1.411
+    "dur": 1.411,
+    "cuts": [
+     0.647
+    ]
    },
    {
     "id": "S04",
@@ -2105,6 +2120,7 @@
     "move": "drift",
     "loc": "TH",
     "night": false,
+    "out": false,
     "sync": {
      "word": "eyelids",
      "t": 7.2,
@@ -2126,7 +2142,7 @@
       ],
       "angle": {
        "yaw": 0,
-       "el": 8
+       "el": 1
       },
       "framing": {
        "fill": 0.8
@@ -2176,7 +2192,10 @@
      "lidless snake eyes staring at the lens (no snake-eye decals)"
     ],
     "t1": 7.955,
-    "dur": 1.471
+    "dur": 1.471,
+    "cuts": [
+     0.676
+    ]
    },
    {
     "id": "S05",
@@ -2190,6 +2209,7 @@
     "move": "push",
     "loc": "TH",
     "night": false,
+    "out": false,
     "sync": {
      "word": "back",
      "t": 9.28,
@@ -2209,7 +2229,7 @@
       ],
       "angle": {
        "yaw": 15,
-       "el": 8
+       "el": 1
       },
       "framing": {
        "fill": 0.95,
@@ -2231,7 +2251,7 @@
       ],
       "angle": {
        "yaw": 25,
-       "el": 10
+       "el": 1
       },
       "framing": {
        "fill": 0.6,
@@ -2262,7 +2282,10 @@
     ],
     "miss": [],
     "t1": 11.189,
-    "dur": 3.234
+    "dur": 3.234,
+    "cuts": [
+     1.285
+    ]
    },
    {
     "id": "S06",
@@ -2276,6 +2299,7 @@
     "move": "push",
     "loc": "AG",
     "night": false,
+    "out": false,
     "sync": {
      "word": "blink",
      "t": 11.72,
@@ -2296,7 +2320,7 @@
       ],
       "angle": {
        "yaw": -20,
-       "el": 8
+       "el": 1
       },
       "framing": {
        "fill": 0.9,
@@ -2393,7 +2417,8 @@
      "banner being raised"
     ],
     "t1": 12.08,
-    "dur": 0.891
+    "dur": 0.891,
+    "cuts": []
    },
    {
     "id": "S07",
@@ -2407,6 +2432,7 @@
     "move": "drift",
     "loc": "AG",
     "night": false,
+    "out": false,
     "sync": {
      "word": "jar",
      "t": 13.84,
@@ -2426,7 +2452,7 @@
       ],
       "angle": {
        "yaw": 10,
-       "el": 6
+       "el": 1
       },
       "framing": null,
       "move": "drift",
@@ -2480,7 +2506,7 @@
       ],
       "angle": {
        "yaw": 0,
-       "el": 6
+       "el": 1
       },
       "framing": null,
       "move": "drift",
@@ -2576,7 +2602,11 @@
     ],
     "miss": [],
     "t1": 16.76,
-    "dur": 4.68
+    "dur": 4.68,
+    "cuts": [
+     1.72,
+     3.627
+    ]
    },
    {
     "id": "S08",
@@ -2590,6 +2620,7 @@
     "move": "drift",
     "loc": "AG",
     "night": false,
+    "out": false,
     "sync": {
      "word": "starer",
      "t": 17.32,
@@ -2612,7 +2643,7 @@
       ],
       "angle": {
        "yaw": 0,
-       "el": 6
+       "el": 1
       },
       "framing": null,
       "move": "drift",
@@ -2716,9 +2747,11 @@
       ],
       "angle": {
        "yaw": 0,
-       "el": 4
+       "el": 1
       },
-      "framing": null,
+      "framing": {
+       "fill": 0.55
+      },
       "move": "drift",
       "cam": null,
       "stage": {
@@ -2799,7 +2832,10 @@
     ],
     "miss": [],
     "t1": 20.041,
-    "dur": 3.281
+    "dur": 3.281,
+    "cuts": [
+     0.52
+    ]
    },
    {
     "id": "S09",
@@ -2813,6 +2849,7 @@
     "move": "push",
     "loc": "AG",
     "night": false,
+    "out": false,
     "sync": {
      "word": "stage",
      "t": 21.2,
@@ -2833,7 +2870,7 @@
       ],
       "angle": {
        "yaw": 25,
-       "el": 6
+       "el": 1
       },
       "framing": {
        "fill": 0.85,
@@ -2869,7 +2906,10 @@
      "head-only turn / scratching (a prop has no rig)"
     ],
     "t1": 21.923,
-    "dur": 1.882
+    "dur": 1.882,
+    "cuts": [
+     1.119
+    ]
    },
    {
     "id": "S10",
@@ -2883,6 +2923,7 @@
     "move": "drift",
     "loc": "AG",
     "night": false,
+    "out": false,
     "sync": {
      "word": "name",
      "t": 23.6,
@@ -2903,7 +2944,7 @@
       ],
       "angle": {
        "yaw": 85,
-       "el": 6
+       "el": 1
       },
       "framing": null,
       "move": "drift",
@@ -3013,7 +3054,7 @@
       ],
       "angle": {
        "yaw": 15,
-       "el": 8
+       "el": 1
       },
       "framing": null,
       "move": "drift",
@@ -3099,7 +3140,11 @@
      "the scroll (the teacher holds nothing)"
     ],
     "t1": 25.829,
-    "dur": 3.906
+    "dur": 3.906,
+    "cuts": [
+     0.977,
+     2.929
+    ]
    },
    {
     "id": "S11",
@@ -3113,6 +3158,7 @@
     "move": "push",
     "loc": "AG",
     "night": false,
+    "out": false,
     "sync": {
      "word": "champions",
      "t": 26.44,
@@ -3132,9 +3178,11 @@
       ],
       "angle": {
        "yaw": 0,
-       "el": 3
+       "el": 1
       },
-      "framing": null,
+      "framing": {
+       "fill": 0.55
+      },
       "move": "push",
       "cam": null,
       "stage": {
@@ -3175,7 +3223,10 @@
     "assume": [],
     "miss": [],
     "t1": 27.319,
-    "dur": 1.49
+    "dur": 1.49,
+    "cuts": [
+     0.571
+    ]
    },
    {
     "id": "S12",
@@ -3189,6 +3240,7 @@
     "move": "drift",
     "loc": "AG",
     "night": false,
+    "out": false,
     "sync": {
      "word": "stop",
      "t": 28.04,
@@ -3209,7 +3261,7 @@
       ],
       "angle": {
        "yaw": 0,
-       "el": 6
+       "el": 1
       },
       "framing": null,
       "move": "drift",
@@ -3253,7 +3305,10 @@
      "a separate dust puff timed to the pass"
     ],
     "t1": 28.947,
-    "dur": 1.628
+    "dur": 1.628,
+    "cuts": [
+     0.681
+    ]
    },
    {
     "id": "S13",
@@ -3267,6 +3322,7 @@
     "move": "drift",
     "loc": "AG",
     "night": false,
+    "out": false,
     "sync": {
      "word": "everywhere",
      "t": 30.48,
@@ -3289,7 +3345,7 @@
       ],
       "angle": {
        "yaw": 25,
-       "el": 14
+       "el": 1
       },
       "framing": {
        "fill": 0.8
@@ -3347,7 +3403,10 @@
      "peeking out from UNDER the bench (no hiding geometry)"
     ],
     "t1": 31.271,
-    "dur": 2.324
+    "dur": 2.324,
+    "cuts": [
+     1.493
+    ]
    },
    {
     "id": "S14",
@@ -3361,6 +3420,7 @@
     "move": "push",
     "loc": "HO",
     "night": true,
+    "out": false,
     "sync": {
      "word": "pillow",
      "t": 31.52,
@@ -3382,9 +3442,11 @@
       ],
       "angle": {
        "yaw": 20,
-       "el": 24
+       "el": 4
       },
-      "framing": null,
+      "framing": {
+       "fill": 0.55
+      },
       "move": "push",
       "cam": null,
       "stage": {
@@ -3425,7 +3487,7 @@
       ],
       "angle": {
        "yaw": 300,
-       "el": 12
+       "el": 4
       },
       "framing": null,
       "move": "push",
@@ -3493,7 +3555,8 @@
      "the sheet pulled up; lying in bed"
     ],
     "t1": 33.413,
-    "dur": 2.142
+    "dur": 2.142,
+    "cuts": []
    },
    {
     "id": "S15",
@@ -3507,6 +3570,7 @@
     "move": "drift",
     "loc": "HO",
     "night": true,
+    "out": false,
     "sync": {
      "word": "mae",
      "t": 34.22,
@@ -3529,7 +3593,7 @@
       ],
       "angle": {
        "yaw": 0,
-       "el": 8
+       "el": 4
       },
       "framing": null,
       "move": "drift",
@@ -3603,7 +3667,10 @@
      "true cross-legged sitting"
     ],
     "t1": 35.415,
-    "dur": 2.002
+    "dur": 2.002,
+    "cuts": [
+     0.767
+    ]
    },
    {
     "id": "S16",
@@ -3617,6 +3684,7 @@
     "move": "push",
     "loc": "HO",
     "night": true,
+    "out": false,
     "sync": {
      "word": "first",
      "t": 37.64,
@@ -3698,7 +3766,10 @@
     ],
     "miss": [],
     "t1": 39.959,
-    "dur": 4.544
+    "dur": 4.544,
+    "cuts": [
+     2.185
+    ]
    },
    {
     "id": "S17",
@@ -3712,6 +3783,7 @@
     "move": "drift",
     "loc": "HO",
     "night": true,
+    "out": false,
     "sync": {
      "word": "jokes",
      "t": 41.4,
@@ -3734,7 +3806,7 @@
        "el": 3
       },
       "framing": {
-       "fill": 0.8
+       "fill": 0.55
       },
       "move": "drift",
       "cam": null,
@@ -3807,7 +3879,10 @@
      "actual contact with the beanie"
     ],
     "t1": 42.168,
-    "dur": 2.209
+    "dur": 2.209,
+    "cuts": [
+     1.401
+    ]
    },
    {
     "id": "S18",
@@ -3821,6 +3896,7 @@
     "move": "drift",
     "loc": "HO",
     "night": false,
+    "out": false,
     "sync": {
      "word": "three",
      "t": 43.28,
@@ -3844,7 +3920,7 @@
       ],
       "angle": {
        "yaw": 100,
-       "el": 14
+       "el": 4
       },
       "framing": null,
       "move": "drift",
@@ -3905,7 +3981,7 @@
       ],
       "angle": {
        "yaw": -135,
-       "el": 22
+       "el": 4
       },
       "framing": {
        "fill": 0.8,
@@ -3965,7 +4041,11 @@
      "a carrying animation (arms lift, plates pop in)"
     ],
     "t1": 45.932,
-    "dur": 3.764
+    "dur": 3.764,
+    "cuts": [
+     1.072,
+     3.072
+    ]
    },
    {
     "id": "S19",
@@ -3979,6 +4059,7 @@
     "move": "push",
     "loc": "HO",
     "night": false,
+    "out": false,
     "sync": {
      "word": "lose",
      "t": 47.56,
@@ -3998,9 +4079,11 @@
       ],
       "angle": {
        "yaw": 150,
-       "el": 6
+       "el": 4
       },
-      "framing": null,
+      "framing": {
+       "fill": 0.55
+      },
       "move": "push",
       "cam": null,
       "stage": {
@@ -4068,7 +4151,10 @@
      "eating"
     ],
     "t1": 48.326,
-    "dur": 2.394
+    "dur": 2.394,
+    "cuts": [
+     1.588
+    ]
    },
    {
     "id": "S20",
@@ -4082,6 +4168,7 @@
     "move": "drift",
     "loc": "HO",
     "night": false,
+    "out": false,
     "sync": {
      "word": "mirror",
      "t": 49.64,
@@ -4105,7 +4192,7 @@
       ],
       "angle": {
        "yaw": 0,
-       "el": 6
+       "el": 4
       },
       "framing": null,
       "move": "drift",
@@ -4165,7 +4252,7 @@
       ],
       "angle": {
        "yaw": 0,
-       "el": 6
+       "el": 4
       },
       "framing": null,
       "move": "drift",
@@ -4202,7 +4289,8 @@
     ],
     "miss": [],
     "t1": 51.412,
-    "dur": 3.086
+    "dur": 3.086,
+    "cuts": []
    },
    {
     "id": "S21",
@@ -4216,6 +4304,7 @@
     "move": "push",
     "loc": "HO",
     "night": false,
+    "out": false,
     "sync": {
      "word": "purpose",
      "t": 52.12,
@@ -4237,7 +4326,9 @@
        "yaw": 70,
        "el": 3
       },
-      "framing": null,
+      "framing": {
+       "fill": 0.55
+      },
       "move": "push",
       "cam": null,
       "stage": {
@@ -4288,7 +4379,11 @@
     ],
     "miss": [],
     "t1": 53.941,
-    "dur": 2.529
+    "dur": 2.529,
+    "cuts": [
+     0.668,
+     1.599
+    ]
    },
    {
     "id": "S22",
@@ -4302,6 +4397,7 @@
     "move": "drift",
     "loc": "HO",
     "night": true,
+    "out": true,
     "sync": {
      "word": "says",
      "t": 54.96,
@@ -4321,7 +4417,7 @@
       ],
       "angle": {
        "yaw": 55,
-       "el": 8
+       "el": 4
       },
       "framing": {
        "fill": 0.7,
@@ -4376,7 +4472,10 @@
     ],
     "miss": [],
     "t1": 56.504,
-    "dur": 2.563
+    "dur": 2.563,
+    "cuts": [
+     0.979
+    ]
    },
    {
     "id": "S23",
@@ -4390,6 +4489,7 @@
     "move": "push",
     "loc": "TH",
     "night": false,
+    "out": false,
     "sync": {
      "word": "fills",
      "t": 57.72,
@@ -4422,27 +4522,27 @@
       "cam": {
        "pos": [
         3,
-        6.5,
+        4.8,
         -11.5
        ],
        "target": [
         0,
-        17,
+        16,
         28
        ],
-       "fov": 62,
+       "fov": 64,
        "end": {
         "pos": [
          0,
-         8,
+         5.6,
          -12.5
         ],
         "target": [
          0,
-         16,
+         15,
          28
         ],
-        "fov": 56
+        "fov": 58
        }
       },
       "stage": {
@@ -4517,7 +4617,11 @@
      "Zeus pulling the scroll (no scroll prop)"
     ],
     "t1": 59.28,
-    "dur": 2.776
+    "dur": 2.776,
+    "cuts": [
+     1.176,
+     2.204
+    ]
    },
    {
     "id": "S24",
@@ -4531,6 +4635,7 @@
     "move": "push",
     "loc": "TH",
     "night": false,
+    "out": false,
     "sync": {
      "word": "medusa",
      "t": 60.4,
@@ -4550,7 +4655,7 @@
       ],
       "angle": {
        "yaw": 180,
-       "el": 12
+       "el": 1
       },
       "framing": {
        "fill": 0.55,
@@ -4632,7 +4737,10 @@
     ],
     "miss": [],
     "t1": 62.93,
-    "dur": 3.65
+    "dur": 3.65,
+    "cuts": [
+     1.08
+    ]
    },
    {
     "id": "S25",
@@ -4646,6 +4754,7 @@
     "move": "push",
     "loc": "TH",
     "night": false,
+    "out": false,
     "sync": {
      "word": "water",
      "t": 63.88,
@@ -4665,10 +4774,10 @@
       ],
       "angle": {
        "yaw": 190,
-       "el": 3
+       "el": 1
       },
       "framing": {
-       "fill": 0.8
+       "fill": 0.55
       },
       "move": "push",
       "cam": null,
@@ -4727,7 +4836,7 @@
        "el": -2
       },
       "framing": {
-       "fill": 0.8,
+       "fill": 0.55,
        "part": "all"
       },
       "move": "push",
@@ -4768,7 +4877,8 @@
     ],
     "miss": [],
     "t1": 64.367,
-    "dur": 1.437
+    "dur": 1.437,
+    "cuts": []
    },
    {
     "id": "S26",
@@ -4782,6 +4892,7 @@
     "move": "push",
     "loc": "TH",
     "night": false,
+    "out": false,
     "sync": {
      "word": "yell",
      "t": 64.44,
@@ -4801,9 +4912,11 @@
       ],
       "angle": {
        "yaw": 150,
-       "el": 3
+       "el": 1
       },
-      "framing": null,
+      "framing": {
+       "fill": 0.55
+      },
       "move": "push",
       "cam": null,
       "stage": {
@@ -4838,16 +4951,17 @@
      },
      {
       "from": 0.55,
-      "type": "DRONE_WIDE",
+      "type": "GROUP",
       "subjects": [
-       "CROWD"
+       "CROWD-FRONT"
       ],
       "angle": {
        "yaw": 180,
-       "el": 16
+       "el": 1
       },
       "framing": {
-       "fill": 0.95
+       "fill": 0.95,
+       "part": "all"
       },
       "move": "push",
       "cam": null,
@@ -4876,7 +4990,8 @@
     ],
     "miss": [],
     "t1": 66.353,
-    "dur": 1.986
+    "dur": 1.986,
+    "cuts": []
    },
    {
     "id": "S27",
@@ -4890,6 +5005,7 @@
     "move": "drift",
     "loc": "TH",
     "night": false,
+    "out": false,
     "sync": {
      "word": "mom's",
      "t": 66.68,
@@ -4913,7 +5029,7 @@
       ],
       "angle": {
        "yaw": 165,
-       "el": 4
+       "el": 1
       },
       "framing": {
        "fill": 0.8
@@ -4972,7 +5088,10 @@
      "hand on cloth contact"
     ],
     "t1": 68.785,
-    "dur": 2.432
+    "dur": 2.432,
+    "cuts": [
+     1.687
+    ]
    },
    {
     "id": "S28",
@@ -4986,6 +5105,7 @@
     "move": "push",
     "loc": "TH",
     "night": false,
+    "out": false,
     "sync": {
      "word": "up",
      "t": 69.28,
@@ -5005,10 +5125,10 @@
       ],
       "angle": {
        "yaw": 10,
-       "el": 6
+       "el": 1
       },
       "framing": {
-       "fill": 0.8
+       "fill": 0.55
       },
       "move": "push",
       "cam": null,
@@ -5051,17 +5171,13 @@
       "from": 0.5,
       "type": "GROUP",
       "subjects": [
-       "MAE",
        "HERO"
       ],
       "angle": {
-       "yaw": 0,
-       "el": 10
+       "yaw": 160,
+       "el": 1
       },
-      "framing": {
-       "fill": 0.8,
-       "part": "all"
-      },
+      "framing": null,
       "move": "push",
       "cam": null,
       "stage": {
@@ -5105,7 +5221,8 @@
     ],
     "miss": [],
     "t1": 70.768,
-    "dur": 1.983
+    "dur": 1.983,
+    "cuts": []
    },
    {
     "id": "S29",
@@ -5119,6 +5236,7 @@
     "move": "push",
     "loc": "TH",
     "night": false,
+    "out": true,
     "sync": {
      "word": "this",
      "t": 72.28,
@@ -5206,7 +5324,10 @@
      "desaturated flashback grade"
     ],
     "t1": 74.289,
-    "dur": 3.521
+    "dur": 3.521,
+    "cuts": [
+     1.472
+    ]
    },
    {
     "id": "S30",
@@ -5220,6 +5341,7 @@
     "move": "push",
     "loc": "TH",
     "night": false,
+    "out": true,
     "sync": {
      "word": "blinked",
      "t": 74.32,
@@ -5241,9 +5363,11 @@
       ],
       "angle": {
        "yaw": -62,
-       "el": 3
+       "el": 1
       },
-      "framing": null,
+      "framing": {
+       "fill": 0.55
+      },
       "move": "push",
       "cam": null,
       "stage": {
@@ -5286,16 +5410,17 @@
      },
      {
       "from": 0.5,
-      "type": "DRONE_WIDE",
+      "type": "GROUP",
       "subjects": [
-       "CROWD"
+       "CROWD-FRONT"
       ],
       "angle": {
        "yaw": 180,
-       "el": 14
+       "el": 1
       },
       "framing": {
-       "fill": 0.95
+       "fill": 0.95,
+       "part": "all"
       },
       "move": "push",
       "cam": null,
@@ -5336,7 +5461,8 @@
     ],
     "miss": [],
     "t1": 76.649,
-    "dur": 2.36
+    "dur": 2.36,
+    "cuts": []
    },
    {
     "id": "S31",
@@ -5350,6 +5476,7 @@
     "move": "drift",
     "loc": "TH",
     "night": false,
+    "out": false,
     "sync": {
      "word": "hands",
      "t": 77.88,
@@ -5370,7 +5497,7 @@
       ],
       "angle": {
        "yaw": 160,
-       "el": 10
+       "el": 1
       },
       "framing": null,
       "move": "drift",
@@ -5425,7 +5552,7 @@
       ],
       "angle": {
        "yaw": 0,
-       "el": 6
+       "el": 1
       },
       "framing": null,
       "move": "drift",
@@ -5495,7 +5622,10 @@
      "a true two-body hug"
     ],
     "t1": 80.749,
-    "dur": 4.1
+    "dur": 4.1,
+    "cuts": [
+     1.191
+    ]
    },
    {
     "id": "S32",
@@ -5509,6 +5639,7 @@
     "move": "push",
     "loc": "HO",
     "night": true,
+    "out": false,
     "sync": {
      "word": "look",
      "t": 82.04,
@@ -5531,7 +5662,7 @@
        "el": 3
       },
       "framing": {
-       "fill": 0.8
+       "fill": 0.55
       },
       "move": "push",
       "cam": null,
@@ -5589,7 +5720,10 @@
     ],
     "miss": [],
     "t1": 82.79,
-    "dur": 2.041
+    "dur": 2.041,
+    "cuts": [
+     1.251
+    ]
    },
    {
     "id": "S33",
@@ -5603,6 +5737,7 @@
     "move": "push",
     "loc": "TH",
     "night": false,
+    "out": true,
     "sync": {
      "word": "purpose",
      "t": 84.12,
@@ -5622,10 +5757,10 @@
       ],
       "angle": {
        "yaw": 200,
-       "el": 3
+       "el": 1
       },
       "framing": {
-       "fill": 0.8
+       "fill": 0.55
       },
       "move": "push",
       "cam": null,
@@ -5683,7 +5818,10 @@
     ],
     "miss": [],
     "t1": 86.671,
-    "dur": 3.881
+    "dur": 3.881,
+    "cuts": [
+     1.29
+    ]
    },
    {
     "id": "S34",
@@ -5697,6 +5835,7 @@
     "move": "push",
     "loc": "TH",
     "night": false,
+    "out": false,
     "sync": {
      "word": "looking",
      "t": 87.32,
@@ -5722,7 +5861,7 @@
        "el": -2
       },
       "framing": {
-       "fill": 0.8,
+       "fill": 0.55,
        "part": "all"
       },
       "move": "push",
@@ -5769,9 +5908,11 @@
       ],
       "angle": {
        "yaw": 160,
-       "el": 3
+       "el": 1
       },
-      "framing": null,
+      "framing": {
+       "fill": 0.55
+      },
       "move": "push",
       "cam": null,
       "stage": {
@@ -5810,7 +5951,10 @@
     ],
     "miss": [],
     "t1": 89.141,
-    "dur": 2.47
+    "dur": 2.47,
+    "cuts": [
+     0.609
+    ]
    },
    {
     "id": "S35",
@@ -5824,6 +5968,7 @@
     "move": "drift",
     "loc": "TH",
     "night": false,
+    "out": false,
     "sync": {
      "word": "stone",
      "t": 89.84,
@@ -5846,7 +5991,7 @@
       ],
       "angle": {
        "yaw": 15,
-       "el": 14
+       "el": 1
       },
       "framing": {
        "fill": 0.8
@@ -5866,7 +6011,7 @@
       ],
       "angle": {
        "yaw": 10,
-       "el": 10
+       "el": 1
       },
       "framing": {
        "fill": 0.8
@@ -5887,7 +6032,7 @@
       ],
       "angle": {
        "yaw": 0,
-       "el": 12
+       "el": 1
       },
       "framing": null,
       "move": "drift",
@@ -5920,7 +6065,11 @@
     ],
     "miss": [],
     "t1": 94.416,
-    "dur": 5.275
+    "dur": 5.275,
+    "cuts": [
+     0.659,
+     1.699
+    ]
    },
    {
     "id": "S36",
@@ -5934,6 +6083,7 @@
     "move": "drift",
     "loc": "TH",
     "night": false,
+    "out": false,
     "sync": {
      "word": "spying",
      "t": 95.4,
@@ -5957,7 +6107,7 @@
       ],
       "angle": {
        "yaw": 150,
-       "el": 12
+       "el": 1
       },
       "framing": {
        "fill": 0.8
@@ -6038,7 +6188,11 @@
      "a real pick-up with the hand on the snake"
     ],
     "t1": 97.429,
-    "dur": 3.013
+    "dur": 3.013,
+    "cuts": [
+     0.944,
+     2.224
+    ]
    },
    {
     "id": "S37",
@@ -6052,6 +6206,7 @@
     "move": "push",
     "loc": "TH",
     "night": false,
+    "out": false,
     "sync": {
      "word": "stage",
      "t": 98.2,
@@ -6074,7 +6229,7 @@
       ],
       "angle": {
        "yaw": 0,
-       "el": 20
+       "el": 3
       },
       "framing": null,
       "move": "push",
@@ -6121,7 +6276,7 @@
       ],
       "angle": {
        "yaw": 80,
-       "el": 6
+       "el": 1
       },
       "framing": {
        "fill": 0.85,
@@ -6197,7 +6352,11 @@
      "stepping over feet"
     ],
     "t1": 100.598,
-    "dur": 3.169
+    "dur": 3.169,
+    "cuts": [
+     0.731,
+     2.451
+    ]
    },
    {
     "id": "S38",
@@ -6211,6 +6370,7 @@
     "move": "drift",
     "loc": "TH",
     "night": false,
+    "out": false,
     "sync": {
      "word": "look",
      "t": 100.618,
@@ -6305,10 +6465,10 @@
       ],
       "angle": {
        "yaw": 15,
-       "el": 3
+       "el": 1
       },
       "framing": {
-       "fill": 0.8
+       "fill": 0.55
       },
       "move": "drift",
       "cam": null,
@@ -6355,7 +6515,8 @@
     ],
     "miss": [],
     "t1": 102.5,
-    "dur": 1.902
+    "dur": 1.902,
+    "cuts": []
    },
    {
     "id": "S39",
@@ -6369,6 +6530,7 @@
     "move": "push",
     "loc": "TH",
     "night": false,
+    "out": false,
     "sync": {
      "word": "centuries",
      "t": 103.76,
@@ -6426,6 +6588,22 @@
            "dur": 0.5
           }
          ]
+        },
+        {
+         "id": "hero",
+         "at": [
+          0,
+          3,
+          -11.5
+         ],
+         "yawDeg": 0,
+         "pose": "idle",
+         "faces": [
+          [
+           0,
+           "neutral"
+          ]
+         ]
         }
        ],
        "crowd": {}
@@ -6437,7 +6615,10 @@
     ],
     "miss": [],
     "t1": 104.589,
-    "dur": 2.089
+    "dur": 2.089,
+    "cuts": [
+     1.22
+    ]
    },
    {
     "id": "S40",
@@ -6451,6 +6632,7 @@
     "move": "push",
     "loc": "TH",
     "night": false,
+    "out": false,
     "sync": {
      "word": "away",
      "t": 105.32,
@@ -6482,10 +6664,6 @@
       "cam": null,
       "stage": {
        "set": "TH",
-       "dial": {
-        "from": 52,
-        "to": 54
-       },
        "actors": [
         {
          "id": "medusa",
@@ -6507,9 +6685,42 @@
            "dur": 3
           }
          ]
+        },
+        {
+         "id": "hero",
+         "at": [
+          0,
+          3,
+          -11.5
+         ],
+         "yawDeg": 0,
+         "pose": "idle"
         }
        ],
        "crowd": {}
+      }
+     },
+     {
+      "from": 0.72,
+      "type": "TOPDOWN",
+      "subjects": [
+       "SUNDIAL"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 86
+      },
+      "framing": null,
+      "move": "push",
+      "cam": null,
+      "stage": {
+       "set": "TH",
+       "hideCrowd": true,
+       "dial": {
+        "from": 52,
+        "to": 54
+       },
+       "actors": []
       }
      }
     ],
@@ -6520,7 +6731,10 @@
      "the sundial shadow stopping (a second image)"
     ],
     "t1": 106.6,
-    "dur": 2.011
+    "dur": 2.011,
+    "cuts": [
+     0.691
+    ]
    },
    {
     "id": "S41",
@@ -6534,6 +6748,7 @@
     "move": "push",
     "loc": "TH",
     "night": false,
+    "out": false,
     "sync": {
      "word": "remembers",
      "t": 107.88,
@@ -6553,7 +6768,7 @@
       ],
       "angle": {
        "yaw": 15,
-       "el": 8
+       "el": 1
       },
       "framing": {
        "fill": 0.95,
@@ -6587,7 +6802,7 @@
       ],
       "angle": {
        "yaw": 180,
-       "el": 8
+       "el": 1
       },
       "framing": {
        "fill": 0.95,
@@ -6621,7 +6836,8 @@
      "families standing up (seated bake: they bounce instead)"
     ],
     "t1": 108.817,
-    "dur": 2.217
+    "dur": 2.217,
+    "cuts": []
    },
    {
     "id": "S42",
@@ -6635,6 +6851,7 @@
     "move": "drift",
     "loc": "TH",
     "night": false,
+    "out": false,
     "sync": {
      "word": "turns",
      "t": 109.04,
@@ -6657,10 +6874,10 @@
       ],
       "angle": {
        "yaw": 20,
-       "el": 3
+       "el": 1
       },
       "framing": {
-       "fill": 0.8
+       "fill": 0.55
       },
       "move": "drift",
       "cam": null,
@@ -6728,7 +6945,8 @@
     ],
     "miss": [],
     "t1": 110.44,
-    "dur": 1.623
+    "dur": 1.623,
+    "cuts": []
    },
    {
     "id": "S43",
@@ -6742,6 +6960,7 @@
     "move": "drift",
     "loc": "TH",
     "night": false,
+    "out": false,
     "sync": {
      "word": "nobody",
      "t": 111.36,
@@ -6761,7 +6980,7 @@
       ],
       "angle": {
        "yaw": 20,
-       "el": 6
+       "el": 1
       },
       "framing": null,
       "move": "drift",
@@ -6824,7 +7043,7 @@
       ],
       "angle": {
        "yaw": 0,
-       "el": 4
+       "el": 1
       },
       "framing": null,
       "move": "drift",
@@ -6890,7 +7109,10 @@
     ],
     "miss": [],
     "t1": 114.589,
-    "dur": 4.149
+    "dur": 4.149,
+    "cuts": [
+     0.88
+    ]
    },
    {
     "id": "S44",
@@ -6904,6 +7126,7 @@
     "move": "drift",
     "loc": "HO",
     "night": true,
+    "out": false,
     "sync": {
      "word": "me",
      "t": 116,
@@ -6921,6 +7144,81 @@
       "subjects": [
        "MAE",
        "HERO"
+      ],
+      "angle": {
+       "yaw": 0,
+       "el": 4
+      },
+      "framing": null,
+      "move": "drift",
+      "cam": null,
+      "stage": {
+       "set": "HO",
+       "night": true,
+       "actors": [
+        {
+         "id": "mae",
+         "at": "HO:maeFloor",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 90,
+         "faces": [
+          [
+           0,
+           "warm"
+          ]
+         ]
+        },
+        {
+         "id": "hero",
+         "at": "HO:heroBed",
+         "poses": [
+          [
+           0,
+           "sit",
+           true
+          ]
+         ],
+         "yawDeg": 270,
+         "blinkAt": 2.311,
+         "faces": [
+          [
+           0,
+           "determined"
+          ]
+         ],
+         "acts": [
+          {
+           "t": 2.311,
+           "pose": "nod",
+           "dur": 0.6
+          }
+         ]
+        },
+        {
+         "id": "mom",
+         "at": "HO:heroDoor",
+         "pose": "idle",
+         "yawDeg": 270,
+         "off": [
+          -0.5,
+          0,
+          0
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "from": 0.5,
+      "type": "GROUP",
+      "subjects": [
+       "MAE-FACE"
       ],
       "angle": {
        "yaw": 0,
@@ -6999,7 +7297,10 @@
      "a warm doorway light"
     ],
     "t1": 118.702,
-    "dur": 4.113
+    "dur": 4.113,
+    "cuts": [
+     1.371
+    ]
    },
    {
     "id": "S45",
@@ -7013,6 +7314,7 @@
     "move": "drift",
     "loc": "HO",
     "night": true,
+    "out": false,
     "sync": {
      "word": "again",
      "t": 119.04,
@@ -7035,7 +7337,7 @@
        "el": 3
       },
       "framing": {
-       "fill": 0.8
+       "fill": 0.55
       },
       "move": "drift",
       "cam": null,
@@ -7098,7 +7400,7 @@
        "el": 3
       },
       "framing": {
-       "fill": 0.8
+       "fill": 0.55
       },
       "move": "drift",
       "cam": null,
@@ -7156,7 +7458,8 @@
     ],
     "miss": [],
     "t1": 120.944,
-    "dur": 2.242
+    "dur": 2.242,
+    "cuts": []
    }
   ]
  }
