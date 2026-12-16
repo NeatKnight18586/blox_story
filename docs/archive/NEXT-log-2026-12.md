@@ -79,3 +79,6 @@ Reel rendered via farm job ywareel (run 49658891389; round 1 lost 2 shards to a 
 
 ## 2026-12-16 YWA-FIX-1
 Reel v2 via 4 farm rounds: spec dropped face/roll/ots/fg (fixed), S31 reseated, bloom softened (.1), OTS clearance widened for 16/44. Hard gates PASS on run 49721181139.
+
+## YWA-REEL-3 (2026-12-16)
+Panel-board reel: Nelder-Mead camera solver (face NDC + head size + height + dutch + facing, floor arrangement of movable actors, 2-stage polish). Local dummy-actor run flagged 9 views; farm run (real assets) hard gates failed on camera clearance/faceless cuts (see gates-reel.json). 15/45 shots match the board on my read. Next fix round needs the owner's go.

@@ -22,6 +22,8 @@ Current episode: stories/sea-rope ("The Sea Takes One Rope"): script.txt + voice
 ONE production line for every episode: script → voice → BRIEF.md → brief2spec (new kits are opt-in presets inside it) → v2:plan → WHOLE low-res reel → owner writes ONE fix list → ONE fix round → final. Owner approves twice (reel, final). No new kit or test sheet before the reel exists. ≤ 45 shots. Farm 20 shards; the session opens its own sheet before reporting.
 
 ## Where we are (2026-12-16)
-- YWA-FIX-1 done: reel v2 (review/you-win-again/reel-v2.mp4 + sheet + motion sheet) built via the `ywareel` farm job; 110 cuts, hard gates PASS, npm test green.
-- Owner checks v2 now; no further fix round without the owner's go (LESSONS §0).
-- Known gaps: cross-legged sit, Minotaur head-only turn, hug/eat/pick-up, flashback desaturation, blurred theatre foreground, OTS on 15/17/45; weak shots 1, 30, 36, 37, 41.
+- YWA-REEL-3 done: reel-v3 rendered FROM THE PANEL BOARD (review/you-win-again/reel-v3.mp4, reel-v3-vs-board*.png) via the `ywareel` farm job; panel camera solver = engine/panelcam.js + engine/ywapanel.js, manga fx = engine/mangafx.js.
+- Self-judged vs board: 15/45 match. Hard gates FAIL: camera-in/behind-geometry (S10, S15, S17, S20, S23, S28, S42) + faceless cuts (S10, S12, S17, S21, S23, S24, S29, S37, S43).
+- Weak: 4-8, 10, 12-20, 22-24, 27, 28, 31-33, 36-38, 41, 42, 45 (wall/box/prop fills, face cropped or off panel position).
+- Missing touches: tear, "?", confetti, sweat drop, fg snake blur, lidless eyes; poses: hug, hand-on-sleeve, plate-setting.
+- Owner reviews v3; no fix round without the owner's go.
