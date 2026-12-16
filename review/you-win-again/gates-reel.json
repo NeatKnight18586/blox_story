@@ -3,29 +3,170 @@
   "black_frames": 0,
   "missing_frames": 0,
   "assets": [],
-  "camera_geometry": [],
+  "camera_geometry": [
+   {
+    "shot": "S28",
+    "frame": 1055,
+    "why": "camera inside geometry (clearance 0.07 < 0.3)"
+   },
+   {
+    "shot": "S28",
+    "frame": 1060,
+    "why": "camera inside geometry (clearance 0.29 < 0.3)"
+   },
+   {
+    "shot": "S42",
+    "frame": 1635,
+    "why": "camera inside geometry (clearance 0.18 < 0.3)"
+   },
+   {
+    "shot": "S10",
+    "view": 0,
+    "why": "camera behind geometry (a face is hidden: visibility 0)"
+   },
+   {
+    "shot": "S10",
+    "view": 0,
+    "why": "camera behind geometry (a face is hidden: visibility 0)"
+   },
+   {
+    "shot": "S15",
+    "frame": 505,
+    "why": "camera inside geometry (clearance 0.27 < 0.3)"
+   },
+   {
+    "shot": "S17",
+    "view": 0,
+    "why": "camera behind geometry (a face is hidden: visibility 0)"
+   },
+   {
+    "shot": "S17",
+    "frame": 605,
+    "why": "camera inside geometry (clearance 0.27 < 0.3)"
+   },
+   {
+    "shot": "S17",
+    "frame": 630,
+    "why": "camera inside geometry (clearance 0.23 < 0.3)"
+   },
+   {
+    "shot": "S20",
+    "frame": 725,
+    "why": "camera inside geometry (clearance 0.11 < 0.3)"
+   },
+   {
+    "shot": "S20",
+    "frame": 730,
+    "why": "camera inside geometry (clearance 0.25 < 0.3)"
+   },
+   {
+    "shot": "S20",
+    "frame": 745,
+    "why": "camera inside geometry (clearance 0.2 < 0.3)"
+   },
+   {
+    "shot": "S20",
+    "frame": 750,
+    "why": "camera inside geometry (clearance 0.26 < 0.3)"
+   },
+   {
+    "shot": "S23",
+    "frame": 850,
+    "why": "camera inside geometry (clearance 0.2 < 0.3)"
+   },
+   {
+    "shot": "S10",
+    "cut": 1,
+    "why": "faceless frame: no panel face in frame + visible + facing"
+   },
+   {
+    "shot": "S12",
+    "cut": 2,
+    "why": "faceless frame: no panel face in frame + visible + facing"
+   },
+   {
+    "shot": "S17",
+    "cut": 1,
+    "why": "faceless frame: no panel face in frame + visible + facing"
+   },
+   {
+    "shot": "S17",
+    "cut": 2,
+    "why": "faceless frame: no panel face in frame + visible + facing"
+   },
+   {
+    "shot": "S21",
+    "cut": 3,
+    "why": "faceless frame: no panel face in frame + visible + facing"
+   },
+   {
+    "shot": "S23",
+    "cut": 1,
+    "why": "faceless frame: no panel face in frame + visible + facing"
+   },
+   {
+    "shot": "S23",
+    "cut": 2,
+    "why": "faceless frame: no panel face in frame + visible + facing"
+   },
+   {
+    "shot": "S23",
+    "cut": 3,
+    "why": "faceless frame: no panel face in frame + visible + facing"
+   },
+   {
+    "shot": "S24",
+    "cut": 2,
+    "why": "faceless frame: no panel face in frame + visible + facing"
+   },
+   {
+    "shot": "S29",
+    "cut": 1,
+    "why": "faceless frame: no panel face in frame + visible + facing"
+   },
+   {
+    "shot": "S29",
+    "cut": 2,
+    "why": "faceless frame: no panel face in frame + visible + facing"
+   },
+   {
+    "shot": "S37",
+    "cut": 1,
+    "why": "faceless frame: no panel face in frame + visible + facing"
+   },
+   {
+    "shot": "S43",
+    "cut": 2,
+    "why": "faceless frame: no panel face in frame + visible + facing"
+   },
+   {
+    "shot": "S43",
+    "cut": 3,
+    "why": "faceless frame: no panel face in frame + visible + facing"
+   }
+  ],
   "detached_limbs": [],
   "shard_errors": []
  },
  "soft": {
   "S01": {
-   "luma": 0.634,
-   "rms": 0.139,
+   "luma": 0.504,
+   "rms": 0.17,
    "dur": 3.697
   },
   "S02": {
-   "luma": 0.456,
-   "rms": 0.15,
+   "luma": 0.268,
+   "rms": 0.094,
    "dur": 1.376
   },
   "S03": {
-   "luma": 0.528,
-   "rms": 0.184,
+   "luma": 0.181,
+   "rms": 0.062,
    "dur": 1.411
   },
   "S04": {
-   "luma": 0.537,
-   "rms": 0.192,
+   "luma": 0.246,
+   "rms": 0.092,
    "dur": 1.471
   },
   "S05": {
@@ -34,203 +175,203 @@
    "dur": 3.234
   },
   "S06": {
-   "luma": 0.567,
-   "rms": 0.145,
+   "luma": 0.45,
+   "rms": 0.138,
    "dur": 0.891
   },
   "S07": {
-   "luma": 0.5,
-   "rms": 0.176,
+   "luma": 0.484,
+   "rms": 0.165,
    "dur": 4.68
   },
   "S08": {
-   "luma": 0.501,
-   "rms": 0.199,
+   "luma": 0.481,
+   "rms": 0.16,
    "dur": 3.281
   },
   "S09": {
-   "luma": 0.545,
-   "rms": 0.151,
+   "luma": 0.508,
+   "rms": 0.201,
    "dur": 1.882
   },
   "S10": {
-   "luma": 0.456,
-   "rms": 0.154,
+   "luma": 0.533,
+   "rms": 0.21,
    "dur": 3.906
   },
   "S11": {
-   "luma": 0.528,
-   "rms": 0.193,
+   "luma": 0.546,
+   "rms": 0.231,
    "dur": 1.49
   },
   "S12": {
-   "luma": 0.527,
-   "rms": 0.169,
+   "luma": 0.778,
+   "rms": 0.145,
    "dur": 1.628
   },
   "S13": {
-   "luma": 0.462,
-   "rms": 0.129,
+   "luma": 0.445,
+   "rms": 0.154,
    "dur": 2.324
   },
   "S14": {
-   "luma": 0.524,
-   "rms": 0.17,
+   "luma": 0.581,
+   "rms": 0.126,
    "dur": 2.142
   },
   "S15": {
-   "luma": 0.455,
-   "rms": 0.208,
+   "luma": 0.681,
+   "rms": 0.131,
    "dur": 2.002
   },
   "S16": {
-   "luma": 0.36,
-   "rms": 0.118,
+   "luma": 0.349,
+   "rms": 0.178,
    "dur": 4.544
   },
   "S17": {
-   "luma": 0.55,
-   "rms": 0.197,
+   "luma": 0.583,
+   "rms": 0.076,
    "dur": 2.209
   },
   "S18": {
-   "luma": 0.562,
-   "rms": 0.14,
+   "luma": 0.521,
+   "rms": 0.155,
    "dur": 3.764
   },
   "S19": {
-   "luma": 0.658,
-   "rms": 0.158,
+   "luma": 0.627,
+   "rms": 0.154,
    "dur": 2.394
   },
   "S20": {
-   "luma": 0.586,
-   "rms": 0.138,
+   "luma": 0.61,
+   "rms": 0.145,
    "dur": 3.086
   },
   "S21": {
-   "luma": 0.481,
-   "rms": 0.184,
+   "luma": 0.191,
+   "rms": 0.054,
    "dur": 2.529
   },
   "S22": {
-   "luma": 0.477,
-   "rms": 0.21,
+   "luma": 0.462,
+   "rms": 0.195,
    "dur": 2.563
   },
   "S23": {
-   "luma": 0.492,
-   "rms": 0.163,
+   "luma": 0.446,
+   "rms": 0.133,
    "dur": 2.776
   },
   "S24": {
-   "luma": 0.444,
-   "rms": 0.108,
+   "luma": 0.51,
+   "rms": 0.16,
    "dur": 3.65
   },
   "S25": {
-   "luma": 0.558,
-   "rms": 0.164,
+   "luma": 0.173,
+   "rms": 0.047,
    "dur": 1.437
   },
   "S26": {
-   "luma": 0.372,
-   "rms": 0.136,
+   "luma": 0.425,
+   "rms": 0.177,
    "dur": 1.986
   },
   "S27": {
-   "luma": 0.387,
-   "rms": 0.16,
+   "luma": 0.461,
+   "rms": 0.119,
    "dur": 2.432
   },
   "S28": {
-   "luma": 0.41,
-   "rms": 0.142,
+   "luma": 0.344,
+   "rms": 0.156,
    "dur": 1.983
   },
   "S29": {
-   "luma": 0.435,
-   "rms": 0.158,
+   "luma": 0.397,
+   "rms": 0.16,
    "dur": 3.521
   },
   "S30": {
-   "luma": 0.503,
-   "rms": 0.129,
+   "luma": 0.599,
+   "rms": 0.177,
    "dur": 2.36
   },
   "S31": {
-   "luma": 0.486,
-   "rms": 0.145,
+   "luma": 0.41,
+   "rms": 0.156,
    "dur": 4.1
   },
   "S32": {
-   "luma": 0.581,
-   "rms": 0.188,
+   "luma": 0.397,
+   "rms": 0.183,
    "dur": 2.041
   },
   "S33": {
-   "luma": 0.403,
-   "rms": 0.15,
+   "luma": 0.34,
+   "rms": 0.187,
    "dur": 3.881
   },
   "S34": {
-   "luma": 0.464,
-   "rms": 0.15,
+   "luma": 0.375,
+   "rms": 0.122,
    "dur": 2.47
   },
   "S35": {
-   "luma": 0.537,
-   "rms": 0.123,
+   "luma": 0.463,
+   "rms": 0.161,
    "dur": 5.275
   },
   "S36": {
-   "luma": 0.329,
-   "rms": 0.112,
+   "luma": 0.339,
+   "rms": 0.116,
    "dur": 3.013
   },
   "S37": {
-   "luma": 0.592,
-   "rms": 0.152,
+   "luma": 0.534,
+   "rms": 0.233,
    "dur": 3.169
   },
   "S38": {
-   "luma": 0.457,
-   "rms": 0.166,
+   "luma": 0.455,
+   "rms": 0.117,
    "dur": 1.902
   },
   "S39": {
-   "luma": 0.439,
-   "rms": 0.164,
+   "luma": 0.522,
+   "rms": 0.173,
    "dur": 2.089
   },
   "S40": {
-   "luma": 0.471,
-   "rms": 0.153,
+   "luma": 0.529,
+   "rms": 0.177,
    "dur": 2.011
   },
   "S41": {
-   "luma": 0.485,
-   "rms": 0.145,
+   "luma": 0.592,
+   "rms": 0.184,
    "dur": 2.217
   },
   "S42": {
-   "luma": 0.375,
-   "rms": 0.149,
+   "luma": 0.544,
+   "rms": 0.124,
    "dur": 1.623
   },
   "S43": {
-   "luma": 0.533,
+   "luma": 0.366,
    "rms": 0.15,
    "dur": 4.149
   },
   "S44": {
-   "luma": 0.43,
-   "rms": 0.161,
+   "luma": 0.517,
+   "rms": 0.176,
    "dur": 4.113
   },
   "S45": {
-   "luma": 0.518,
-   "rms": 0.206,
+   "luma": 0.653,
+   "rms": 0.132,
    "dur": 2.242
   }
  }
