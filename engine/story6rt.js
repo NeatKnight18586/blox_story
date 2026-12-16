@@ -75,7 +75,7 @@ export async function createStory6(ctx) {
       puffs.push({kind: 'puff', t: A.tLand, p: A.landAt, n: 14, size: 1.8}); keep(h, A.tLand, A.landAt); }
   }
   for (const e of D.rises ?? []) win(e.actor, {type: 'rise', t0: e.t, t1: nextMark(e.actor, e.t), feet: null});   // E3b rise: stand up from a held fall
-  for (const e of D.lies ?? []) win(e.actor, {type: 'lie', t0: e.t, t1: e.until, yaw: yawBase(e.actor, e.t), side: e.side, feet: null});   // E3b lie: face-down, head turned
+  for (const e of D.lies ?? []) win(e.actor, {type: 'lie', t0: e.t, t1: e.until, yaw: yawBase(e.actor, e.t), side: e.side, back: !!e.back, angel: !!e.angel, laugh: !!e.laugh, feet: null});   // E3b lie: face-down, head turned
   for (const e of D.sits ?? []) { const yl = yawBase(e.lead, e.t);   // E3b sitOn: the lead lies face-down along his yaw, the partner rides his back
     win(e.lead, {type: 'lie', t0: e.t, t1: e.until, yaw: yl, side: e.side, feet: null}); win(e.partner, {type: 'sitOn', t0: e.t, t1: e.until, lead: e.lead, side: e.side, feet: null}); }
   for (const n of Object.keys(W)) W[n].sort((a, b) => a.t0 - b.t0);
@@ -178,7 +178,12 @@ export async function createStory6(ctx) {
         else if (w?.type === 'held' || w?.type === 'drop' || w?.type === 'fall') { const f = w.feet(t); a.root.position.set(...f); a.root.rotation.set(0, w.yaw, w.type === 'held' ? .12 * Math.sin(t * 5) : 0); kick(a, t); if (w.type === 'fall') a.root.rotateX(-.25); markPos[n] = f; }
         else if (w?.type === 'rise') { const b = posBase(n, t); driveActor(a, t, {keys: [[0, 'idle']], faces: x.c.faces, origin: {position: b, yaw: yawBase(n, t)}, fps: FPS}); markPos[n] = b; }
         else if (w?.type === 'lie') { const pp = (persist[n] ?? []).filter(x2 => t >= x2.t && t < x2.until).at(-1), b = pp ? pp.pos : posBase(n, t), gy = groundY(b[0], b[2]), f = [Math.sin(w.yaw), Math.cos(w.yaw)], c = [b[0] + f[0] * S.SIT.back * 0, gy + S.SIT.centre * k, b[2]];
-          placeByCentre(a, c, w.yaw, Math.PI / 2, k); limbsLoose(a, 0, 0, .15); const h = piv(a, 'head'); if (h) h.rotation.set(0, w.side * S.SIT.headTurn, 0); w.c = c; markPos[n] = [c[0], gy, c[2]]; }
+          if (w.back) { const lt = t - w.t0, e = Math.min(1, lt / .35), ee = e * e * (3 - 2 * e), sw = w.angel ? .5 + .5 * Math.sin(lt * 2 * Math.PI / 1.15 - Math.PI / 2) : 0, lg = w.laugh ? Math.sin(lt * 2 * Math.PI * 3.1) : 0;   // SUNSET fix round: on the back
+            placeByCentre(a, [c[0], c[1] + ((CENTRE - S.SIT.centre) * (1 - ee) + .04 * Math.abs(lg)) * k, c[2]], w.yaw, -Math.PI / 2 * ee, k); limbsLoose(a, 0, 0, 0);
+            for (const [pn, sg] of [['leftShoulder', -1], ['rightShoulder', 1]]) { const p = piv(a, pn); if (p) p.rotation.set(w.laugh ? -.5 - .15 * lg : -.15, 0, sg * (w.angel ? .35 + 1.9 * sw : w.laugh ? .9 : .5) * ee); }
+            for (const [pn, sg] of [['leftHip', -1], ['rightHip', 1]]) { const p = piv(a, pn); if (p) p.rotation.set(w.laugh ? -.35 + .25 * lg * sg : 0, 0, sg * (w.angel ? .1 + .45 * sw : .12) * ee); }
+            const h = piv(a, 'head'); if (h) h.rotation.set(w.laugh ? .15 : 0, w.laugh ? .45 * Math.sin(lt * 2 * Math.PI * 1.3) : 0, 0); w.c = c; markPos[n] = [c[0], gy, c[2]]; }
+          else { placeByCentre(a, c, w.yaw, Math.PI / 2, k); limbsLoose(a, 0, 0, .15); const h = piv(a, 'head'); if (h) h.rotation.set(0, w.side * S.SIT.headTurn, 0); w.c = c; markPos[n] = [c[0], gy, c[2]]; } }
         else if (w?.type === 'sitOn') { const L = winAt(w.lead, t), lc = L?.c ?? markPos[w.lead], yl = L?.yaw ?? 0, kl = kOf(w.lead), gy = groundY(lc[0], lc[2]), yaw = yl + w.side * Math.PI / 2;
           for (const [pn, sg] of [['leftHip', -1], ['rightHip', 1]]) { const p = piv(a, pn); if (p) p.rotation.set(S.SIT.hip[0], 0, sg * S.SIT.hip[2]); }
           for (const pn of ['leftKnee', 'rightKnee']) { const p = piv(a, pn); if (p) p.rotation.set(S.SIT.knee, 0, 0); }

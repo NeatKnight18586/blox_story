@@ -79,7 +79,10 @@ export const SIT = {back: 1.05, centre: .55, hip: [-1.45, 0, .25], knee: 1.5, he
 // E3b `rise: <actor>` (@ word in brief2spec): a held fall ends — the actor stands at its mark (idle pose) until its next mark.
 export function parseRise(s) { const p = s.trim().split(/\s+/); if (p.length !== 1 || !ID.test(p[0])) fail('rise', s, 'expected "<actor>"'); return {actor: p[0]}; }
 // E3b `lie: <actor> [left|right]` (@ word in brief2spec): the actor lies face-down, head turned to that side, until the row ends.
-export function parseLie(s) { const p = s.trim().split(/\s+/); if (!ID.test(p[0] ?? '') || p.length > 2 || (p[1] && !['left', 'right'].includes(p[1]))) fail('lie', s, 'expected "<actor> [left|right]"'); return {actor: p[0], side: p[1] === 'left' ? -1 : 1}; }
+// SUNSET fix round (opt-in): `lie: <actor> back|angel|laugh` = on the BACK, face up (angel: arms + legs sweep a snow angel; laugh: the body shakes, head rolls side to side).
+export function parseLie(s) { const p = s.trim().split(/\s+/); if (['back', 'angel', 'laugh'].includes(p[1]) && ID.test(p[0] ?? '') && p.length === 2) return {actor: p[0], side: 0, back: true, ...(p[1] === 'back' ? {} : {[p[1]]: true})};
+  return parseLie0(s); }
+function parseLie0(s) { const p = s.trim().split(/\s+/); if (!ID.test(p[0] ?? '') || p.length > 2 || (p[1] && !['left', 'right'].includes(p[1]))) fail('lie', s, 'expected "<actor> [left|right]"'); return {actor: p[0], side: p[1] === 'left' ? -1 : 1}; }
 // tuft 2A BEAST KIT: `beast: <actor> <state> [to <anchor>] @ <word>` (engine/beast.js parseBeast; brief2spec → shot.beasts)
 export { parseBeast } from './beast.js';
 import { parseBeast as parseBeast2A } from './beast.js';

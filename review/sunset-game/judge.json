@@ -1,0 +1,2720 @@
+{
+ "judge": "separate subagent; evidence only (3 frames per cut at 540x960, VO line, PICTURE_LOCK MUST SEE, docs/TASTE.md)",
+ "criteria": [
+  "picture",
+  "framing",
+  "acting",
+  "clean",
+  "engaging"
+ ],
+ "revision_passes": 1,
+ "summary": {
+  "pass_first_time": 0,
+  "pass_after_revision": 0,
+  "escalated": 70,
+  "avg_pass1": 2.44,
+  "avg_pass2": 2.49,
+  "improved": 25,
+  "worse": 19
+ },
+ "revision_1": "lens clearing (non-subject actors off the sight line, 11 cuts), Giant close-ups in focus (dof 0, 13 cuts), top-down shots head-up, spring grass tint, evidence skips the 1-frame frost flash",
+ "cuts": {
+  "S01": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "Hook needs HERO foreground right and MILO running: the hero is cropped at the right edge with half his body cut off, and Milo (goggles, orange) is hidden behind an ice block. Put the hero full-height in the right third, 1/3 of frame height, and have Milo cross the mid-ground in a clear run pose.",
+      "framing": "The bottom 20 % is empty snow and the Giant's eyes sit in the top 25 %. Raise the camera slightly, push in about 15 % and drop the horizon so the kids fill the lower third and the Giant fills the top half.",
+      "acting": "No one is mid-run: the frozen kids stand in idle T-poses inside the blocks. Pose each frozen kid in a mid-stride run (one leg forward, arms pumping) with a scared face.",
+      "clean": "A black zig-zag fragment floats in the sky at the right edge (stray geometry), and crows overlap the Giant's beard. Delete the stray piece and move the crows above the Giant's head line."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "Kids in ice blocks stand still; pose them mid-stride (one leg up, arms flung) so they read as frozen mid-run, and put HERO large in the right foreground.",
+      "framing": "Bottom third is empty snow; raise the camera target so the ice blocks sit on the lower third and the Giant's eyes on the upper third.",
+      "acting": "Frozen kids stand idle with neutral arms; give each a running/fleeing pose inside the block.",
+      "clean": "Remove the floating black bracket shape over the right rooftops (also in S04, S07, S30, S31, S34)."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Frozen kids stand idle with neutral arms; give each a running/fleeing pose inside the block."
+  },
+  "S02": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "Must-see is the full HOOK_POWER plaza, but this is a soft, blurry close-up of the Giant's face with no kids, no ice and no hero. Either keep the plaza wide from S01, or make this a sharp EYE_ECU that clearly reads as a new beat on 'Giant'.",
+      "framing": "The top 18 % is flat empty sky above the head bump. Tilt up and push in so the brow line sits at 1/3 and the eyes are at frame centre.",
+      "acting": "The Giant is static across all three frames. On 'Giant', brighten the eye glow and add a slight head lower or brow narrowing.",
+      "clean": "The whole face is out of focus (DOF on a 2-D-looking surface), and a black silhouette arm pokes in at the bottom left of frame 1. Fix the focus distance to the eyes and remove the stray hand."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "Tight face shot breaks the taste rule (face doesn't hold a close-up); use an eye-only ECU or a medium shot with posture + eye glow.",
+      "framing": "Nose and beard fill the frame and the eyes sit at mid-height; frame eyes only, in the upper third.",
+      "acting": "The Giant does nothing; add a slow head lift or eye-glow pulse on 'Giant'.",
+      "clean": "Stray silhouette hands poke up at the bottom-left of the first frame; cut or reframe them out. The white rim around the glowing eyes reads as googly.",
+      "engaging": "Static face held for the whole cut; add a push-in or glow flare."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "The Giant does nothing; add a slow head lift or eye-glow pulse on 'Giant'."
+  },
+  "S03": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "'You freeze' needs a freeze: no ice block forms and no frostCall is visible. Show an ice block snapping shut on a kid on 'freeze'.",
+      "framing": "The yellow girl's arm fills about 35 % of the frame in frames 2\u20133 and the red-haired kid is cut in half at the left edge. Pull back about 25 % so both kids are fully in frame.",
+      "acting": "The faces are scared, but the girl swings her arms like a dance rather than a run. Use a lean-forward sprint pose that freezes rigid on the sync word.",
+      "clean": "The red-haired kid's head clips the left frame edge, and the girl's hair mesh pokes through the shoulder. Re-block the kid inside the frame and fix the hair/torso intersection."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 3,
+      "clean": 3,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "On 'freeze' nobody freezes; show one kid snapping into an ice block on the sync word.",
+      "framing": "The girl's swinging arm fills a third of the frame; pull back or move the camera so the cubes don't cover the action.",
+      "acting": "Kids only flinch; on 'freeze' one should stop dead mid-run.",
+      "clean": "The big blurry foreground arm cube looks like a crop error; keep limbs out of the lens.",
+      "engaging": "Same plaza/Giant backdrop as S01; the freeze event is the new beat, so show it."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "On 'freeze' nobody freezes; show one kid snapping into an ice block on the sync word."
+  },
+  "S04": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 1,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "Must-see is low sun on the mountain rim, long shadows and a frozen block glinting. The frame shows a night plaza with the Giant and a kid waving. Re-shoot as a golden-hour wide: sun on the ridge, long shadows across the snow, and one ice block catching a specular glint.",
+      "framing": "The kid's body fills the centre 60 % and blocks the scene. If a kid stays in shot, move him to a third, and reduce him to 1/4 of frame height.",
+      "acting": "A nervous wave does not fit 'Until spring.' (a quiet, ominous beat). Drop the actor or have a frozen kid sit still in the ice.",
+      "clean": "Lanterns overlap the Giant's eyes (orange lights sit on the eyes) and the black zig-zag fragment floats at the right. Move the lantern string below the Giant's eye line and delete the stray geometry."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 1,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "Must_see is low sun on the mountain rim, long shadows and a glinting block; this is a scared kid waving at night. Replace it with the sunset/ice-block glint shot.",
+      "framing": "Medium shot of a random kid has no story focus; frame the ice block against the sun rim.",
+      "acting": "A worried wave doesn't fit 'Until spring'; use a calm, still image.",
+      "clean": "Lanterns sit right over the Giant's eyes and the floating black bracket is back; move the lantern string and remove the bracket.",
+      "engaging": "Repeats the plaza at night; a sunset glint would be new."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Must_see is low sun on the mountain rim, long shadows and a glinting block; this is a scared kid waving at night. Replace it with the sunset/ice-block glint shot."
+  },
+  "S05": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 1,
+      "framing": 2,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "Must-see is the Giant's eyes behind the roofs with MILO in the foreground stopping and looking back. The frame is a close-up of the propeller-hat hero smiling, with no Giant and no Milo. Re-shoot an over-the-shoulder of Milo turning, with the Giant's glowing eyes above the rooftops.",
+      "framing": "The head is cropped by a grey block (a shoulder) covering the right 25 %, and the face sits in the bottom half. Pull back and raise the camera so the face sits at the upper third, clear of the shoulder.",
+      "acting": "A happy closed-eye smile on 'it calls my best friend' fights the dread of the line. Use a worried look back over the shoulder.",
+      "clean": "The face is unlit dark grey and reads as a different character from the warm-skinned hero in the wides. Add a key light on the face so skin tone matches the wide shots."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 1,
+      "framing": 2,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No Giant eyes behind roofs and no Milo stopping to look back; this is a close-up of the propeller-hat kid. Shoot Milo (goggles) in the foreground turning back with the eyes behind the roofs.",
+      "framing": "Face-only crop with the hat cut off and a blurry slab on the right; use a medium over-the-shoulder with the roofline visible.",
+      "acting": "Blushing ^^ smile is wrong for 'it calls my best friend'; use fear or alarm.",
+      "clean": "The emoji ^^ blush face reads as a sticker (taste rule), the face is lit dark grey, and a blurry grey slab intrudes on the right.",
+      "engaging": "No event; the call/reaction needs to happen in frame."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "No Giant eyes behind roofs and no Milo stopping to look back; this is a close-up of the propeller-hat kid. Shoot Milo (goggles) in the foreground turning back with the eyes behind the roofs."
+  },
+  "S06": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "No breath fog is visible. Add a small breath puff on 'Nobody'.",
+      "framing": "The hat brim fills the top 40 % and the face sits low; in frame 1 a grey block cuts in at the top right. Tilt down slightly and pull back about 15 % so eyes sit on the upper third and the shoulder is clear.",
+      "acting": "Frame 1 starts on a blushing happy face, which then pops to deadpan. Hold the deadpan face for the whole cut, looking straight to camera.",
+      "clean": "The face is unlit grey (no key light) and the hero's skin tone does not match the wides. Add a face key light."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No breath fog; add a fog puff on 'Nobody'.",
+      "framing": "Propeller is cut off at the top and a slab intrudes frame 1; centre the head with a little headroom.",
+      "acting": "Starts with a sticker ^^ smile then switches; hold one deadpan face to camera the whole cut.",
+      "clean": "Face renders dark grey and soft-focus; light the face warm and sharpen focus on the hero.",
+      "engaging": "Static head; add breath fog or a small blink beat."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Starts with a sticker ^^ smile then switches; hold one deadpan face to camera the whole cut."
+  },
+  "S07": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 2,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "The NOBODY letters appear, but they never fly past the hero or fall apart near him. Animate the letters on a path past the hero's head and crumble them beside him.",
+      "framing": "The back of the hero's hat and a blurred shoulder block fill 45 % of the frame in the lower left. Shift to a 3/4 front angle with the hero at the right third so his face shows.",
+      "acting": "The face is never visible, so 'he doesn't blink' cannot read. Turn the hero to show an unblinking deadpan face as the letters pass.",
+      "clean": "Large white bokeh blobs cover the hat and arm in frame 3, the stray black zig-zag fragment floats at the right, and a lantern sits on the Giant's eye. Remove the bokeh, delete the stray geometry and move the lanterns off the eyes."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "The letters fly above the hero but never pass him or crumble near him; route them past his head and break them apart.",
+      "framing": "HERO seen from behind, cropped to the hat; use a 3/4 front so his unblinking face is visible.",
+      "acting": "We can't see that he doesn't blink; show his face calm while the letters shatter.",
+      "clean": "Floating black bracket again, plus white bloom blobs over the hat and body in the last frame; remove both.",
+      "engaging": "Letters are small and readable only in one frame; make the crumble bigger and timed to 'can't'."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "We can't see that he doesn't blink; show his face calm while the letters shatter."
+  },
+  "S08": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "Must-see is a team-pick line-up with captains pointing and the HERO last and alone. Here the hero is in the middle of a crowd with no captains and no line-up. Show a row of kids, captains pointing at others, and the hero isolated at the end with a gap around him.",
+      "framing": "The hero is cut off at the top (hat cropped) and his raised arm blocks 30 % of the frame. Pull back to a medium-wide showing the whole line.",
+      "acting": "The sad face fits, but the arm swing reads as a wave. Have him stand still with his arms down, watching others get picked.",
+      "clean": "Snow particles float in front of the lens in frame 1, and a kid behind the hero intersects his body. Space the actors so no one overlaps the hero."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No visible captains pointing or line-up; show a row of kids with captains pointing and HERO alone at the end.",
+      "framing": "Too tight: HERO's hat is cut off at the top and his arm covers the background kids; go wide on the line-up.",
+      "acting": "The sad face fits, but the big arm swing is unmotivated; keep him still with his arms down.",
+      "clean": "Snow-burst particles clutter frame 1, and the hero's skin is tan here but grey in S05/S06 (continuity); fix the face lighting to match.",
+      "engaging": "Nothing happens on 'picked'; show the last captain pointing past him."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "No visible captains pointing or line-up; show a row of kids with captains pointing and HERO alone at the end."
+  },
+  "S09": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 3,
+      "clean": 3,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "No sunset (night/blue hour), kids do not scatter and no grown-ups on porches. Light it as a warm sunset, run the kids in different directions and put 2\u20133 adults on porches.",
+      "framing": "Foreground backs of heads fill the bottom 40 % and hide the action. Raise the camera to a high angle over the square so the scattering kids read.",
+      "acting": "The crowd stands still and faces camera smiling. Give the kids running poses away from the centre.",
+      "clean": "The Giant's face is cropped at the top in frames 2\u20133 (only the beard remains). Keep the eyes in frame or cut away cleanly."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 2,
+      "clean": 3,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "Night, not sunset, and the crowd stands still; add a warm sunset sky, kids scattering and grown-ups on porches.",
+      "framing": "The camera tilts down so the Giant's eyes leave the frame by frame 2; keep the eyes in the upper third.",
+      "acting": "The crowd just stands and smiles; make the kids run in different directions on 'tag'.",
+      "clean": "Foreground heads and shoulders block the lower half; lift the camera above the crowd.",
+      "engaging": "No game action; the scatter is the beat."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Night, not sunset, and the crowd stands still; add a warm sunset sky, kids scattering and grown-ups on porches."
+  },
+  "S10": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No visible ice block, no blink and no parent's hand patting it. Show a clear translucent ice block with the kid inside, the eyes blinking on 'sleep', and a parent's hand patting the side.",
+      "framing": "The frame is a low shot from behind of a dark silhouette, with the kid's body filling 60 %. Go front-on at eye level on the kid's face through the ice.",
+      "acting": "The sleeping 'zzz' face is static and the eyes never blink. Animate the closed eyes opening once and closing again.",
+      "clean": "Almost everything is under-exposed silhouette and out of focus. Light the ice block from the front with a cool rim and pull focus onto the face."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 1,
+      "framing": 2,
+      "acting": 2,
+      "clean": 1,
+      "engaging": 1
+     },
+     "notes": {
+      "picture": "No visible ice block, no eye blink, no parent pat; show the kid inside a clear block, blinking, with a parent hand patting it.",
+      "framing": "Back-lit dark blob at centre with a blurry torso in front; frame the block front-on with the face lit.",
+      "acting": "A sleeping zzz face isn't 'eyes blink (safe)'; show an open-close blink.",
+      "clean": "The silhouette is almost black, the feet sink into dark shapes and a blurry green slab fills the frame; relight and remove the occluder.",
+      "engaging": "Three identical frames; add the blink and the pat."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "No visible ice block, no eye blink, no parent pat; show the kid inside a clear block, blinking, with a parent hand patting it."
+  },
+  "S11": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 4,
+      "framing": 3,
+      "acting": 3,
+      "clean": 3,
+      "engaging": 2
+     },
+     "notes": {
+      "framing": "The banner fills 85 % and the maypole is not visible, so it reads as a sign card. Pull back to show the pole and the banner against the sky with the town below.",
+      "acting": "No action at all for 2 s. Let the banner flap in the wind, or have the camera tilt up the pole to reveal it.",
+      "clean": "The banner edge is jagged and clips at the top left, and there is a sky sliver gap at the top. Fix the banner mesh edge and frame it fully.",
+      "engaging": "A static graphic for 2 s. Add movement: wind flap plus a slow push-in landing on the standing figure on 'left'."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 4,
+      "framing": 4,
+      "acting": 3,
+      "clean": 3,
+      "engaging": 2
+     },
+     "notes": {
+      "acting": "No actor; add a slow banner sway in the wind so it feels alive.",
+      "clean": "The banner's top edge is kinked/bent and the pole knob is cut at the corner; straighten the cloth and show the pole.",
+      "engaging": "Static flat card for 2 s; add a slow push-in or a wind ripple on 'left'."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Static flat card for 2 s; add a slow push-in or a wind ripple on 'left'."
+  },
+  "S12": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "No tall windows with snow, and the clipboard is not readable. Put the windows behind the teacher with snow falling, and give her a visible clipboard held up.",
+      "framing": "The back of a student's head and a blurred grey block fill the lower 45 %. Lower the student's head out of the bottom third or raise the camera so the teacher sits clearly in the upper half.",
+      "acting": "The teacher raises a fist on 'roll', which reads as a cheer. Have her lift the clipboard and look down at it.",
+      "clean": "A grey block (a student's arm) floats in the foreground with no clear owner, and a yellow disc cuts in at the right edge. Remove or re-pose the blocking props."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "No tall windows with snow and no clipboard; put a window with snow behind the teacher and a clipboard in her hand.",
+      "framing": "A huge blurry foreground cube covers the lower third; move the camera so student limbs stay out of the lens.",
+      "acting": "The teacher raises her own arm to her head; keep her reading the clipboard instead.",
+      "clean": "The desk plank passes through the teacher's body; move the desk or the teacher so they don't clip."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "No tall windows with snow and no clipboard; put a window with snow behind the teacher and a clipboard in her hand."
+  },
+  "S13": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 4,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "She never looks up over her glasses. Tilt the head up and move the pupils above the rims on 'Nobody'.",
+      "acting": "The pose is identical in all three frames. Animate a head tilt down-to-up and raise the brows.",
+      "clean": "The face is muddy grey and the shot is very dark. Add a warm key light on the face.",
+      "engaging": "Nothing changes for the whole cut. Add the look-up gesture or a slow push-in."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 3,
+      "framing": 4,
+      "acting": 2,
+      "clean": 3,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "She looks straight ahead, not up over her glasses; tilt the head down and lift the eyes above the frames.",
+      "acting": "Same face in all three frames; animate a glance up on 'Nobody'.",
+      "clean": "The face is lit flat grey and the hair covers half of it; add key light and push the hair back.",
+      "engaging": "Static; the look-up is the event."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Same face in all three frames; animate a glance up on 'Nobody'."
+  },
+  "S14": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "The hero's raised hand is a blurred grey block and does not read as the hero's hand; the teacher's eyes do not pass over it. Show the hero's hand clearly up in the mid-ground, with the teacher's gaze sweeping past it.",
+      "framing": "A blurred foreground arm covers the right 35 % of frames 2\u20133. Move the camera so the hero's hand sits sharp at the side and the teacher at the centre.",
+      "clean": "The teacher's own raised arm clips into her hair, and the out-of-focus block is distracting. Lower her arm and fix the focus on the hand."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "HERO's raised hand is only a blurry foreground slab; show his hand clearly up in the mid-ground with the teacher's gaze passing over it.",
+      "framing": "The blurry foreground arm covers half the frame; shoot over the teacher's shoulder toward the class instead.",
+      "acting": "The teacher has her own arm raised, which reads as her raising a hand; keep her arms down and turn her head across the room.",
+      "clean": "The desk clips through the teacher's waist; fix the placement."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "HERO's raised hand is only a blurry foreground slab; show his hand clearly up in the mid-ground with the teacher's gaze passing over it."
+  },
+  "S15": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "Only the teacher laughs; the class does not, and the hero's raised hand is not identifiable. Show 3\u20134 classmates laughing and keep the hero's hand clearly up.",
+      "framing": "A student's head and back fill the bottom 40 %. Raise the camera so the classmates' faces show.",
+      "clean": "A large blurred grey block floats in front at the right. Remove it or make it read as the hero's arm with a visible hand."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "Only the teacher laughs; show the class laughing and HERO's hand still up.",
+      "framing": "Too close on one figure with a blurry arm slab on the right; go medium-wide on the room.",
+      "acting": "The arms-up cheer reads as celebrating, not laughing; use shoulders shaking or a hand over the mouth.",
+      "clean": "The desk clips through the teacher and a blurry grey slab intrudes on the right."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Only the teacher laughs; show the class laughing and HERO's hand still up."
+  },
+  "S16": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "'12 winters as 12 snowflakes' is not readable: only 3 snowflakes on the side and 5 plain candles. Put 12 snowflakes on top of the cake in a ring, readable at a glance.",
+      "framing": "The cake is cut off at both sides. Pull back so the whole cake fits with a margin, and frame it from slightly above.",
+      "acting": "Nobody is in shot; it reads as a product shot. Include the hero's flat face or Grandma's hands behind the cake.",
+      "clean": "Out-of-focus body parts fill the top 25 % and a stray brown shape hangs at top right. Clear the background or blur it uniformly.",
+      "engaging": "Static for 2 s. Light the candles or push in on 'twelve'."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "Only ~3 snowflakes visible, not 12, and the candles are unlit; show all 12 snowflakes in one ring.",
+      "framing": "The cake is cropped at both sides and pushes in further; frame the whole top tier inside the 9:16 width.",
+      "acting": "No people; add a hand placing the last candle or lighting it.",
+      "clean": "Clipped limbs, a knife and hair hang in from the top edge; clear them or blur them out of frame.",
+      "engaging": "Slow push on a static prop; light the candles on 'twelve'."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Only ~3 snowflakes visible, not 12, and the candles are unlit; show all 12 snowflakes in one ring."
+  },
+  "S17": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "No window with snow behind the table, and Grandma does not light the candles. Put a window with snow behind the hero and show Grandma's hand lighting the last candle.",
+      "framing": "Five characters overlap in a tight cluster and the hero's hat fills the top left. Pull back and separate the actors: hero centre, Grandma beside the cake.",
+      "acting": "The hero's face is sad, not flat. Use a neutral deadpan face.",
+      "clean": "Arms clip through the hero's body and a purple block (Grandma's arm) intersects the hero; the cake floats over the table edge. Re-pose the arms and set the cake on the table."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "No window showing endless snow; place a window with falling snow behind the table.",
+      "framing": "The cluster of heads and arms is crowded; frame HERO's face and the cake, with Grandma at the edge.",
+      "acting": "HERO looks sad/worried; must_see asks for a flat, expressionless face.",
+      "clean": "Arms clip through bodies, a black hair mass hangs over HERO's shoulder and a dark block floats under the table; separate the actors."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "No window showing endless snow; place a window with falling snow behind the table."
+  },
+  "S18": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "No team pick and no hero; Milo does not point at anyone. Show a medium-wide of the line-up with Milo stepping out and pointing at the hero.",
+      "framing": "Milo's raised arm covers 40 % of his face in frame 1, and another kid's pink block covers the right edge. Pull back to a medium shot with Milo's face clear.",
+      "acting": "Milo waves rather than points. Give him a straight-arm point towards the hero.",
+      "clean": "A pink body block intrudes at the right edge in frames 2\u20133. Move the neighbour out of frame or behind Milo."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 3,
+      "clean": 3,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "HERO and the team-pick line aren't visible; show Milo stepping forward and pointing at HERO in the same frame.",
+      "framing": "The raised arm covers Milo's face in frame 1; angle the shot so the point goes past the camera, not over the face.",
+      "acting": "Milo waves rather than points; aim the arm straight at HERO.",
+      "clean": "A blurry pink limb blocks the right side in frames 2-3.",
+      "engaging": "Generic smile; the step forward should be the beat."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "HERO and the team-pick line aren't visible; show Milo stepping forward and pointing at HERO in the same frame."
+  },
+  "S19": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "The grin reads, but the pointed finger is missing. Add an arm pointing at camera.",
+      "framing": "The body fills the bottom half in dark brown and the head sits low. Raise the camera so the eyes sit at the upper third.",
+      "acting": "Static grin; no point. Add a point that lands on 'pick'.",
+      "clean": "The face is unlit grey and the torso is near black (backlit); Milo's skin does not match the earlier shots. Add a key light on the front.",
+      "engaging": "No change for the whole cut. Add the point gesture or a quick push-in."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No pointed finger; add Milo's arm pointing at the camera.",
+      "framing": "Head sits low with a big dark torso block filling the lower half; frame head and shoulders with the pointing hand.",
+      "acting": "The grin is fine but static; add the point on 'pick'.",
+      "clean": "Milo's face renders grey (tan in S18); fix the face lighting for continuity.",
+      "engaging": "Three identical frames; animate the point."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "No pointed finger; add Milo's arm pointing at the camera."
+  },
+  "S20": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "No point back. Add the hero's arm pointing at Milo off-screen.",
+      "framing": "The head turns to profile and the face slides out of view behind the hair by frame 2. Keep the head 3/4 to camera.",
+      "acting": "The face goes from worried to a smile seen only from the side. Keep a tiny smile visible to camera with the point.",
+      "clean": "The face is unlit grey. Add a face key light to match the wides."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No point back; HERO's arm should point at Milo.",
+      "framing": "HERO turns away so the hair and hat hide most of the face; keep a 3/4 front.",
+      "acting": "The tiny smile is only at the face edge; give a visible small smile toward camera.",
+      "clean": "The face is grey and soft-focus; match the lighting to the other close-ups.",
+      "engaging": "Head turns away from us; the point back is the beat."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "No point back; HERO's arm should point at Milo."
+  },
+  "S21": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "Only one teammate is shown and he is seen from behind. Show 3 teammates face-on slumping, one facepalming.",
+      "framing": "The camera is at waist height on backs: legs fill 40 % and arms block the face. Move to the front at chest height.",
+      "acting": "The facepalm happens with the back to camera; the face is unreadable. Turn the actors to face camera and use a groan face.",
+      "clean": "The arm clips through the torso and head in frames 2\u20133. Fix the hand-to-face pose so the hand sits on the face, not inside the head."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "Only one teammate, seen from behind for two frames; show 2-3 teammates front-on slumping and facepalming.",
+      "framing": "Legs and torsos fill the frame and the heads sit at the top edge; frame waist-up.",
+      "acting": "The facepalm reads from behind as an arm over the head; turn them toward camera.",
+      "clean": "Foreground arm cubes block faces in frame 1."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Only one teammate, seen from behind for two frames; show 2-3 teammates front-on slumping and facepalming."
+  },
+  "S22": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 1,
+      "framing": 1,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No kneeling and no brushing of snow; no ice under it. Show Milo kneeling with his hands sweeping snow off a patch of blue ice.",
+      "framing": "Frame 1 is just legs and torso with no head; frames 2\u20133 crop the head at the top. Frame from a low 3/4 angle showing Milo's head, hands and the ground together.",
+      "acting": "Milo just bends at the neck. Use a full kneel, with the arms reaching to the ground.",
+      "clean": "The head is detached and tilted over the torso (neck break). Fix the rig so the head stays on the neck."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 1,
+      "framing": 1,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No kneeling, brushing or ice underneath; show Milo on his knees sweeping snow away to reveal ice.",
+      "framing": "Frame 1 is a headless torso/legs crop and later frames cut the head at the top; frame low and wide on Milo and the ground.",
+      "acting": "Milo just bends with a blank face; add brushing hand motion and a wistful look.",
+      "clean": "The torso tilts unnaturally toward camera like a broken rig.",
+      "engaging": "No reveal; the ice under the snow is the payoff."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "No kneeling, brushing or ice underneath; show Milo on his knees sweeping snow away to reveal ice."
+  },
+  "S23": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 1,
+      "framing": 1,
+      "acting": 2,
+      "clean": 1,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No snow, no angel: Milo floats upside down in an empty grey void. Shoot top-down onto Milo lying on snow, with arm and leg sweeps leaving angel marks.",
+      "framing": "The camera rotates and the body is upside down and cropped. Use a fixed top-down shot with Milo centred head-up.",
+      "acting": "The eyes are open, not closed. Close the eyes and add a small dreamy smile.",
+      "clean": "The limbs look detached from the torso, and there is no ground (empty void). Add the snow ground plane and keep the limbs attached."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 2,
+      "clean": 1,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No snow angel, background is a grey void instead of snow, and the eyes are open; show Milo on snow with angel marks and closed eyes.",
+      "framing": "Body parts spill off the edges; frame the whole figure from above.",
+      "acting": "Eyes are open and smiling; the brief asks for eyes closed and imagining.",
+      "clean": "Limbs are detached from the torso (broken rig) and float apart; fix the joints for the lying pose.",
+      "engaging": "Add the arm/leg sweep of the angel."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Limbs are detached from the torso (broken rig) and float apart; fix the joints for the lying pose."
+  },
+  "S24": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 2,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "No low sun is visible and the pull is by the arm, not the hood. Show warm low sunlight through the door and Grandma's hand on the hero's hood.",
+      "framing": "The hero's arm block fills 35 % of the centre in frames 2\u20133. Pull back and shoot from the side so both figures read.",
+      "acting": "Grandma and the hero just bump into each other. Animate a clear pull through the door.",
+      "clean": "The hero's arm clips through Grandma's body. Separate the bodies so they touch only at the hand and hood."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "No low sun; show sunset light through the open door, and Grandma gripping the hood rather than the body.",
+      "framing": "The tangle of arms fills the centre; pull back to show the door and both full figures.",
+      "acting": "The pull is unclear; HERO should be dragged backward through the door.",
+      "clean": "Arms clip through HERO's chest and Grandma's body; fix the hand placement on the hood."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Arms clip through HERO's chest and Grandma's body; fix the hand placement on the hood."
+  },
+  "S25": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "No warm lamp light: her face is grey and her hair renders blue. Add a warm lamp key from the side so the skin reads warm.",
+      "framing": "In frames 2\u20133 her hair fills 50 % of the frame and the face is cropped at the right edge. Turn her to 3/4 and centre the face.",
+      "acting": "Frame 1 is a grimace, then a soft smile. Start on the soft smile.",
+      "clean": "The foreground grey arm block covers the bottom 40 % of frame 1. Remove it."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "Light is cold blue, not warm lamp light; add an orange lamp key light.",
+      "framing": "Frames 2-3 push so tight the face is cut off on the right; keep the full face in frame.",
+      "acting": "Grimace then a sticker ^^ face; use one soft, closed-mouth smile.",
+      "clean": "The emoji blush face reads as a sticker, the face renders grey, and a blurry arm covers frame 1."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Light is cold blue, not warm lamp light; add an orange lamp key light."
+  },
+  "S26": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "There is no window frame and no frost; we are outside, beside Milo. Shoot from inside through a frosted window pane with Milo small in the square.",
+      "framing": "Milo is centred but small and cut off at the bottom by blown-out glow. Frame him inside a window shape at the centre.",
+      "acting": "No wave and no point at the window. Add a big wave, then a point toward camera.",
+      "clean": "Heavy white bloom washes out the bottom 40 %, and blocky shapes float in the foreground. Reduce the bloom and remove the floating blocks."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "Not seen through a frosted window and Milo doesn't wave or point; add a window frame with frost and Milo pointing at it.",
+      "framing": "Milo is small at centre, surrounded by blown-out shapes; frame him through the window panes.",
+      "acting": "He just stands smiling; add the wave and then the point on 'pick'.",
+      "clean": "Heavy white bloom and blurry blocks wash the lower half; reduce the glow and clear the foreground."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Not seen through a frosted window and Milo doesn't wave or point; add a window frame with frost and Milo pointing at it."
+  },
+  "S27": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No hand on the glass and no breath fog. Show the hero's palm flat on the window pane with a fog patch growing.",
+      "framing": "The hat fills the top 45 %. Tilt down so the eyes sit at the upper third and the hand is in frame.",
+      "clean": "The face is unlit grey, and a brown stick (window bar?) cuts through the face in frame 1. Light the face and move the bar off the face.",
+      "engaging": "The pose is static. Add the hand press and fog."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No hand on the glass and no breath fog; show his palm on the pane with fog forming.",
+      "framing": "Head-only crop with the hat cut off; include the hand and the window edge.",
+      "acting": "The sad face fits, but it's static; add an exhale with fog.",
+      "clean": "A wooden pole passes through his face in frame 1 and the face is grey; move the pole and relight.",
+      "engaging": "Static close-up; the fog on the glass is the new beat."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "No hand on the glass and no breath fog; show his palm on the pane with fog forming."
+  },
+  "S28": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 1,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "The slip-free and the run out the door don't read. Show a side wide: Grandma's grip, the hero twists free and runs out the door.",
+      "framing": "The camera is jammed into the tangle of both bodies; no faces are visible. Pull back to a full-body side view.",
+      "acting": "The faces are hidden. Show the hero's determined face and Grandma reaching after him.",
+      "clean": "The bodies interpenetrate (arms and torsos overlapping). Separate the meshes."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 2,
+      "clean": 1,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "He never breaks free or runs out the door; show the twist out of her grip and the run through the doorway.",
+      "framing": "Too tight on a knot of limbs; go medium with the doorway visible.",
+      "acting": "His head tilts sideways under the hat and the bodies merge; make a clear pull-away pose.",
+      "clean": "Heavy limb and body interpenetration between Grandma and HERO; separate the rigs."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Heavy limb and body interpenetration between Grandma and HERO; separate the rigs."
+  },
+  "S29": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "No sunset and no sun behind; the camera is not a low hero tilt. Light it with the sun low behind the hero and use a low angle looking up.",
+      "framing": "In frames 2\u20133 the hero's raised arm covers his face. Lower the arm or angle the camera so the face is clear.",
+      "acting": "He scratches his head nervously instead of running. Use a determined run toward the square.",
+      "clean": "The hero floats with his feet off the snow in frames 2\u20133 (no contact shadow), and the Giant is visible though it hasn't appeared yet in the story. Ground the feet and hide the Giant until S31."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "Night, not sunset, and no sun behind; light the sky warm with the sun behind HERO.",
+      "framing": "Not a low hero tilt; drop the camera to knee height looking up.",
+      "acting": "A scared hand-on-head pose is the opposite of a first joyful run; use an open-arm sprint.",
+      "clean": "HERO floats above the snow in frames 2-3 and lanterns cover the Giant's eyes; ground his feet and move the lanterns."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Night, not sunset, and no sun behind; light the sky warm with the sun behind HERO."
+  },
+  "S30": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No snow jumps off roofs, the lanterns barely move and there is no camera shake. Add snow puffs off the roofs, swinging lanterns and a camera shake on 'shakes'.",
+      "framing": "The kids are small at the bottom and the Giant dominates, which spoils S31's reveal. Frame the roofs and kids, and keep the Giant out of shot.",
+      "acting": "The kids keep walking; they don't stop. Freeze the kids mid-step and turn their heads.",
+      "clean": "The stray black zig-zag fragment floats at the right, and the Giant is already in place before it 'walks out'. Delete the fragment and hide the Giant."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 4,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No snow jumping on roofs, no swinging lanterns, no camera shake; add all three on 'shakes'.",
+      "acting": "Kids keep walking; they should freeze in place and look around.",
+      "clean": "The floating black bracket is still there.",
+      "engaging": "Near-identical to S01's framing; the shake must visibly happen."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "No snow jumping on roofs, no swinging lanterns, no camera shake; add all three on 'shakes'."
+  },
+  "S31": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "It is not a drone wide of the Giant rising behind the ridge; it is the same back view of the hero as other cuts. Use a high wide showing the ridge with the Giant rising above it.",
+      "framing": "The hero's back fills 40 % at the centre. Remove the hero or move him to a corner, small.",
+      "acting": "The Giant doesn't rise; it is already there. Animate it rising from behind the ridge on 'mountain'.",
+      "clean": "A lantern sits directly on the Giant's nose/eye, and the black zig-zag fragment is at the right. Re-route the lantern string and delete the fragment."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 1,
+      "framing": 2,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "The Giant doesn't rise from behind the ridge; it's already there. Animate it rising, shot as a drone wide.",
+      "framing": "Not a drone wide; it's an over-the-shoulder from street level. Go high and wide over the town.",
+      "acting": "The Giant is static; the rise is the action.",
+      "clean": "A lantern sits on the Giant's nose/eye and the black bracket floats on the right.",
+      "engaging": "Same view as S29/S34; needs the rise."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "The Giant doesn't rise from behind the ridge; it's already there. Animate it rising, shot as a drone wide."
+  },
+  "S32": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "Both eyes show, but there is no tilt to the icicle beard. Add a tilt down to the beard on 'ice'.",
+      "framing": "The top 20 % is flat sky. Push in so the eyes and brow fill the frame per EYE_ECU.",
+      "acting": "Static. Add an eye glow pulse on 'Glowing eyes'.",
+      "clean": "The whole image is soft and out of focus, and a white speck appears on the nose in frame 3. Fix the focus and remove the speck.",
+      "engaging": "Nearly identical to S02. Make it different: a tighter eye ECU, then a tilt."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No tilt down to the icicle beard; tilt from the eyes to the beard across the cut.",
+      "framing": "The brow is a flat dark mass with lots of empty sky; frame tighter on eyes + brow first.",
+      "acting": "No eye or face motion; add an eye-glow pulse on 'Glowing'.",
+      "clean": "A stray 'NG' letter glyph floats on the nose in frame 3, and the white eye rim reads googly (taste rule).",
+      "engaging": "Almost identical to S02; it needs the tilt to be new."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "No eye or face motion; add an eye-glow pulse on 'Glowing'."
+  },
+  "S33": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 3,
+      "clean": 1,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "No letters hit a running kid, and no ice block snaps shut. Show the letters flying in and a block closing around the kid on 'Crack'.",
+      "framing": "A huge foreground arm/shoulder fills 40 % of the right side. Remove the foreground actor.",
+      "clean": "Frame 2 is a full white-out (the flash covers 100 % of the frame for the sync word). Shorten the flash and keep the kid visible under it.",
+      "acting": "Frame 3 shows the kid with eyes closed, not frozen in ice. Encase the kid in a visible block."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 1,
+      "framing": 2,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No frostCall letters and no ice block snapping shut; show the letters hit a running kid and the block close on 'Crack'.",
+      "framing": "A huge foreground arm cube covers the right half; clear the lens and frame the target kid.",
+      "acting": "The kid just stands; she should be mid-run when hit.",
+      "clean": "The giant foreground limb is an ugly crop."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "No frostCall letters and no ice block snapping shut; show the letters hit a running kid and the block close on 'Crack'."
+  },
+  "S34": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 1,
+      "clean": 2,
+      "engaging": 1
+     },
+     "notes": {
+      "picture": "The Giant's head never turns and the camera is not a low angle from the hero. Use a low angle past the hero's shoulder with the Giant's head turning toward camera.",
+      "framing": "The hero's back fills 45 % of the centre and blocks the Giant's face. Move the hero to the bottom corner.",
+      "acting": "No head turn and no roar; the Giant is static. Animate the head turn and an open mouth on 'roars'.",
+      "clean": "A lantern sits on the Giant's eye, and the black zig-zag fragment is at the right. Re-route the lanterns and delete the fragment.",
+      "engaging": "Near-duplicate of S31. Change the angle and add the turn."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 1,
+      "framing": 2,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "The Giant's head doesn't turn and there's no roar; animate the head turning toward HERO.",
+      "framing": "Not low-angle from the hero; it's a back shot at hero height. Go low under HERO looking up at the Giant.",
+      "acting": "No roar; open the mouth with a lean forward.",
+      "clean": "A lantern sits over the Giant's eye and the black bracket floats on the right.",
+      "engaging": "Repeats S31's frame almost exactly."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "The Giant's head doesn't turn and there's no roar; animate the head turning toward HERO."
+  },
+  "S35": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 1,
+      "framing": 3,
+      "acting": 1,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No crash-zoom, no open roaring mouth and no NOBODY letters leaving the mouth. Add a fast zoom in, an open mouth and the letters bursting out.",
+      "framing": "The top 25 % is flat sky. Fill the frame with the face and mouth.",
+      "acting": "The mouth stays closed. Open the mouth wide on 'NOBODY'.",
+      "clean": "A tiny 'N' letter sits on the face like a sticker, and an orange speck shows at the bottom edge. Remove the stray letter and speck.",
+      "engaging": "Same as S02/S32. Make the roar a distinct, dynamic beat."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 2,
+      "clean": 3,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No visible roar or NOBODY letters leaving the mouth (only a tiny 'N'); emit big letters from an open mouth.",
+      "framing": "The crash-zoom is weak and the face fills the frame (taste: no tight face shot); start medium and slam in.",
+      "acting": "The mouth stays closed; open it wide on 'NOBODY'.",
+      "clean": "An orange shape pokes in at the bottom edge and a tiny stray 'N' glyph floats by the nose.",
+      "engaging": "Climax line with a static face; the roar must land."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "No visible roar or NOBODY letters leaving the mouth (only a tiny 'N'); emit big letters from an open mouth."
+  },
+  "S36": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No NOBODY letters are visible; at the sync frame there are only blurry white puffs over the Giant. Show readable frost letters flying in and shattering into snow 1 m from the hero's face.",
+      "framing": "The back of the hero's hat and a grey block fill the lower 60 % of the frame and the hero's face never shows. Go to a 3/4 front medium on the hero so the letters can burst in front of him.",
+      "acting": "The hero is a static back of a head. Show his face: a flinch with eyes shut, then eyes opening as the letters fall apart harmlessly.",
+      "clean": "The out-of-focus grey cube in the right foreground and the black bracket floating in the sky (right) are clutter. Remove both.",
+      "engaging": "The start and end frames are nearly identical. Make the shatter the event: a bright burst on 'apart' and snow settling on his shoulders."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No NOBODY letters read; only blurry white puffs. Show readable letters flying in and shattering into snow around HERO.",
+      "framing": "HERO is a back-of-hat blob filling the left half; pull back to a medium over-shoulder so his figure and the letters both read.",
+      "acting": "HERO is static from behind; give him a flinch/brace then a look-up as letters crumble.",
+      "clean": "Stray black bracket shape floats top-right and blur blobs smear the frame; remove the prop and use crisp snow particles.",
+      "engaging": "Nothing visibly breaks; make the crumble the event: letters hit an invisible wall and burst."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "No NOBODY letters read; only blurry white puffs. Show readable letters flying in and shattering into snow around HERO."
+  },
+  "S37": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "The kids around him don't whisper or shrug. Give two kids a lean-in-to-ear whisper and one a shoulder shrug.",
+      "framing": "The hero's torso and legs fill 70 % of the frame and the whispering kids are cut off at the edges. Pull back to a medium three-shot with the kids' faces inside the frame.",
+      "acting": "The kids hold a frozen grin and a sweat-drop face. Use a lean-in pose plus a hand-to-mouth arm for a whisper, and a shrug key for 'nobody escapes'.",
+      "clean": "In the start frame the black hair and hand of the kid behind clip through the hero's raised arm, and the arm cubes look detached. Separate the actors or fix the arm pose.",
+      "engaging": "The hero just stands for the whole cut. Add a turn of his head toward the whisperers."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 2,
+      "clean": 3,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No whispering or shrugging reads; turn 2-3 kids toward each other, hands to mouths, then shrug.",
+      "framing": "Kids at edges are cut to half-faces; tighten to a 3-kid group with full heads.",
+      "acting": "HERO stands stiff, kids frozen in place; add a whisper lean and shoulder shrug cycle.",
+      "clean": "Start frame: a kid's arm cubes clip through HERO's head; fix the arm path.",
+      "engaging": "Static group; give the shrug a beat that lands on 'escapes'."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "HERO stands stiff, kids frozen in place; add a whisper lean and shoulder shrug cycle."
+  },
+  "S38": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "The start frame shows the sun high above a different orange peak. Start with the sun already low so 'touches' is a sliver sinking behind the rim.",
+      "framing": "The sun disc is about 60 % of the frame width and the 'mountain' reads as flat blocky cliffs. Widen the shot so a recognisable mountain silhouette carries the rim.",
+      "acting": "There's no actor. Cut in a hero reaction, or at least drop the sun visibly on 'mountain' as the beat.",
+      "clean": "The sun has a hard flat bottom edge and its glow bleeds in front of the rock, so it reads as a sun pasted in front of the mountain, not behind it. Fix the depth and occlusion.",
+      "engaging": "Between sync and end almost nothing moves. Animate the sun sinking with the light shifting cooler across the cliffs."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "Sun is a huge flat disc and the 'mountain' reads as blocky slabs; show a recognisable mountain peak with only a sliver of sun left.",
+      "framing": "Sun sits mid-frame, not a last sliver; frame so the rim cuts the sun to a thin arc.",
+      "acting": "Sun sinks only slightly; make the sinking motion visible as a clock.",
+      "clean": "Sun is cut by a hard square notch behind the slab; occlude it with the real mountain silhouette.",
+      "engaging": "The sun's descent is slow; speed it so the sliver vanishes on the cut."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Sun is cut by a hard square notch behind the slab; occlude it with the real mountain silhouette."
+  },
+  "S39": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "Milo isn't sprinting. He stands and flails between ice blocks. Use a full run cycle with legs apart.",
+      "framing": "The camera is locked off while Milo drifts toward it, which isn't tracking. Track sideways alongside him at waist height so the ice blocks slide past.",
+      "acting": "The face goes singing (eyes closed, 'O' mouth) then sweat-drop. Use a panicked run face with eyes wide toward camera-left.",
+      "clean": "Lanterns hang right across the Giant's glowing eyes, and in the end frame Milo's raised arm cubes look broken/disconnected. Lower the lantern string and fix the arm.",
+      "engaging": "It's a static stand-and-flail. Give it run energy: a stumble, a look back over the shoulder."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 2,
+      "clean": 3,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "Milo stands in place flailing; he must sprint across frame between ice blocks.",
+      "framing": "Static centred framing; use a tracking shot alongside him.",
+      "acting": "Arms waving, legs planted; give a full run cycle with panicked face.",
+      "clean": "Arm cubes swing far off the torso and look detached; tighten the arm pose.",
+      "engaging": "No motion through space; run him past blocks so the frame changes."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Milo stands in place flailing; he must sprint across frame between ice blocks."
+  },
+  "S40": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 2,
+      "clean": 3,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "The letters don't leave the mouth. A tiny 'M' appears near the nose only in the end frame. Fire big 'MILO' letters out of the mouth on the sync word.",
+      "framing": "There's no crash-zoom: the start and sync frames are identical. Start wider and crash in hard to the face across the first 4 frames.",
+      "acting": "The Giant's mouth stays a closed slit. Open the mouth wide on 'MILO' to sell the shout.",
+      "clean": "Orange slivers (kids' heads) poke in at the bottom edge. Either frame them in properly or crop them out.",
+      "engaging": "Nothing changes until the very end. Put the zoom and the letter burst on the word."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 2,
+      "clean": 3,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "Only a tiny 'M' appears; letters must visibly leave the mouth and chase Milo.",
+      "framing": "No crash-zoom felt (minimal scale change); do a hard fast push into the mouth.",
+      "acting": "Giant's mouth barely moves; open the mouth wide on 'MILO'.",
+      "clean": "Orange cut-off shapes at the bottom edge; reframe or remove.",
+      "engaging": "Repeats the previous Giant face shot; the letter burst must be the new event."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Only a tiny 'M' appears; letters must visibly leave the mouth and chase Milo."
+  },
+  "S41": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "The end frame shows Milo walking free with no ice, the opposite of 'ice snaps shut, frozen reaching toward HERO'. End on Milo encased mid-stride with his arm out.",
+      "framing": "In the start frame Milo is half cut off at the left edge. Center him in a 3/4 back view so the letters hitting his back read.",
+      "acting": "Milo isn't reaching toward the hero. Pose him with one arm stretched toward camera/hero as the ice closes.",
+      "clean": "The sync frame is a near-total white-out that hides the hit. Cut the flash to 2 frames and keep Milo's silhouette readable through it.",
+      "engaging": "The hit itself is never visible. Show the letters striking with an ice crack spreading up his body."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "No letters hitting his back and no ice snapping shut; show the hit and the block forming around him mid-stride reaching toward HERO.",
+      "framing": "Start frame has Milo cut off at the left edge; keep him whole in frame.",
+      "acting": "Milo just walks; freeze him mid-reach with a shocked face.",
+      "clean": "Floating sky-blue shard and a ghostly transparent block slice through the frame; fix the effect geometry.",
+      "engaging": "The freeze never happens on screen; land the ice snap on 'Crack'."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "No letters hitting his back and no ice snapping shut; show the hit and the block forming around him mid-stride reaching toward HERO."
+  },
+  "S42": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 2,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "The whistle is a mug-like cylinder hanging in front of his eye, not at his lips. Place it at the mouth and raise it on 'seconds'.",
+      "framing": "The extreme close-up crops the head, and in the sync and end frames black out-of-focus hair fills the top 40 %. Pull back to a medium close-up with the hand and whistle visible.",
+      "acting": "There's no hand raising the whistle; the prop just floats. Animate the arm bringing it up to the lips.",
+      "clean": "The whistle and its lanyard clip through the face, and the whole face is grey-lit and soft. Fix the prop attach point and light the face warm.",
+      "engaging": "It's a static face with a prop. Add tension: a slow push-in as the whistle rises."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 3,
+      "framing": 2,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "Grown-up's face is a faceless grey blur; show a readable adult face raising a whistle.",
+      "framing": "Tight on a dark, out-of-focus head; use a sharp medium close-up with hand and whistle visible.",
+      "acting": "Whistle dangles on a cord in front of the face; animate the hand lifting it to the lips.",
+      "clean": "Whistle clips into the face and a giant black hair mass fills half the frame; fix prop placement and focus.",
+      "engaging": "Mostly the same head; make the raise the clear beat."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Tight on a dark, out-of-focus head; use a sharp medium close-up with hand and whistle visible."
+  },
+  "S43": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 1,
+      "framing": 2,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "There's no ice block, no hand on ice and no reflection. It's just a sad mid-shot. Stage the hero's palm on Milo's ice block, with his face reflected in the ice.",
+      "framing": "The camera cuts the hero's head at the top while his torso fills the frame. Frame over the ice block surface with the hand and reflection in the center third.",
+      "acting": "The sad face is fine, but there's no hand action. Add a push on the ice and a beat of nothing happening.",
+      "clean": "A blurry tan box (lower left) and another figure's arm (right edge) intrude, and the face is grey-lit. Clear the foreground and light the face.",
+      "engaging": "Nothing new happens. The moment needs the hand press and a hopeful-then-failed beat."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 3,
+      "clean": 3,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No hand on Milo's ice block and no reflection; frame HERO's hand pressed on the ice with his face mirrored in it.",
+      "framing": "Face cropped by a blurry shoulder block at right; clear the foreground.",
+      "acting": "Face goes neutral to frown only; add the hand press and a beat of waiting.",
+      "clean": "Sudden dusk-blue grade makes HERO's skin grey; keep lighting consistent with the previous cuts.",
+      "engaging": "Static mid-shot; the failed touch should be the event."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "No hand on Milo's ice block and no reflection; frame HERO's hand pressed on the ice with his face mirrored in it."
+  },
+  "S44": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 3,
+      "clean": 3,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "The eyes don't 'find' anyone: the gaze is static, straight ahead. Animate the pupils/glow sliding toward the hero and locking on 'again'.",
+      "framing": "This is a full face incl. mouth and beard, not an eye-only ECU; per TASTE the Giant's face doesn't hold a tight close-up. Crop tighter to just the eyes and brow.",
+      "acting": "There's no eye shift and no brighter glow on 'again'. Add a glow flare when the gaze lands.",
+      "clean": "The whole frame is soft/blurry. Sharpen the focus on the eyes.",
+      "engaging": "The three frames are nearly identical. The gaze lock and glow pulse have to be the event."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 2,
+      "clean": 4,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "This is a full-face shot, not an eye ECU; go eye-only extreme close-up.",
+      "framing": "Medium face shot repeats S40; per TASTE the Giant's face doesn't hold tight face shots, use an eye-only ECU.",
+      "acting": "Eyes slide slightly; make the pupils snap onto HERO on 'again'.",
+      "engaging": "Third near-identical Giant face shot; change angle or scale."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Eyes slide slightly; make the pupils snap onto HERO on 'again'."
+  },
+  "S45": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "The letters are huge cracked-ice 'O' rings slamming into the hero, not a soft NOBODY drifting down like snow, and the Giant isn't visibly leaning down. Make the letters small, slow and falling from above.",
+      "framing": "The Giant is only a dark blur behind the hero. Frame it low from behind the hero with the Giant's lowered head filling the upper half.",
+      "acting": "The hero stands static from the back. Have him tilt his head up as the soft letters fall.",
+      "clean": "The giant 'O' letters clip through the hero's body and cover 60 % of the end frame. Scale them down and keep them clear of the hero.",
+      "engaging": "The softer tone isn't conveyed. Make the contrast with the earlier attack visible: slow drift, gentle glow."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "Letters are huge solid rings that slam in, not soft snow drifting down; no Giant leaning down visible.",
+      "framing": "HERO is back-on and centred with no Giant; show the Giant leaning down above him.",
+      "acting": "HERO doesn't react; add a slow look-up as letters drift onto him.",
+      "clean": "Giant 'O' letters clip straight through HERO's body; keep letters falling around him.",
+      "engaging": "Repeats the back-view of HERO; cut to the Giant leaning in."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Letters are huge solid rings that slam in, not soft snow drifting down; no Giant leaning down visible."
+  },
+  "S46": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "He isn't clearly looking up. Tilt the head back and point the eyes upward.",
+      "framing": "An out-of-focus blue shoulder block covers about 25 % on the right, and the head sits low. Clear the shoulder and center the face in the upper third with a visible push.",
+      "acting": "Shock face, then a blank stare. Play the realisation as eyes widening and the brows lifting into a soft open mouth, held.",
+      "clean": "The face renders flat grey (dusk backlight), not his skin tone, and a dark blob crops in at the top-left. Add a face fill light and remove the blob.",
+      "engaging": "The push is barely noticeable. Make it a clear 10-15 % push-in."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 4,
+      "framing": 3,
+      "acting": 3,
+      "clean": 3,
+      "engaging": 3
+     },
+     "notes": {
+      "framing": "Face is pushed into a corner and cut by a blocky shoulder at right; centre the face and clear the foreground.",
+      "acting": "Start frame uses googly ringed eyes (TASTE: goofy); use a widening-eye realisation instead.",
+      "clean": "Propeller blade crops off the top and dark cloud shape intrudes top-left; reframe.",
+      "engaging": "The push-in is barely felt; make the push stronger to land 'threat'."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Face is pushed into a corner and cut by a blocky shoulder at right; centre the face and clear the foreground."
+  },
+  "S47": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 2,
+      "clean": 3,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "The Giant isn't peering down at him; only a faint glowing eye shows behind his head. Lean the Giant's head down into the top half of the frame.",
+      "framing": "This isn't low over the shoulder. It's an eye-level back view with the hero filling the center. Drop the camera to shoulder height and move the hero to the lower-left third.",
+      "acting": "The Giant shows no peer or lean, and the hero is static. Add the lean-down pose with a curious head tilt.",
+      "engaging": "The three frames are near identical after the snow clears. Add the Giant lowering into frame."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No Giant peering at him; only a blue glow blob; frame the Giant's face clearly over HERO's shoulder.",
+      "framing": "Not low; camera is at shoulder height behind him; drop the camera low and tilt up to fit both.",
+      "acting": "HERO stands with T-pose arms; give a slow head tilt up toward the Giant.",
+      "clean": "Snow chunks litter the start frame and stray black shape at right; clean the leftover effect.",
+      "engaging": "Same back-view as S45; change the angle."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "No Giant peering at him; only a blue glow blob; frame the Giant's face clearly over HERO's shoulder."
+  },
+  "S48": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "This isn't a triptych, and there's no roar and no smaller hero each time. Build three panels or quick cuts at different hero heights through Grandma's window.",
+      "framing": "A wooden window bar runs straight through the hero's face in every frame. Shift the camera so his face sits between the bars.",
+      "clean": "The foreground window bars are blurry and split the face, and the face is grey-lit. Reposition the bars and add face light.",
+      "engaging": "It's one static mid shot. The time passing ('twelve years') needs the age progression to be visible."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No triptych and HERO isn't smaller each time; build three panels of the same window with HERO at three sizes.",
+      "framing": "Window bar cuts straight through HERO's face; move the camera so the bar frames him.",
+      "clean": "Lighting is a muddy dusk with the face crushed dark; light the interior.",
+      "engaging": "Same face for 2 s; change panels on the beats 'Every night' / 'twelve years'.",
+      "acting": "Face only changes from shock to frown; age the poses across the panels (small child to now)."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "No triptych and HERO isn't smaller each time; build three panels of the same window with HERO at three sizes."
+  },
+  "S49": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 4,
+      "framing": 4,
+      "acting": 3,
+      "clean": 4,
+      "engaging": 2
+     },
+     "notes": {
+      "acting": "Only half-closed eyes carry 'tired'. Per TASTE, play it in a medium with a slumped posture: show his shoulders hunched over the town.",
+      "engaging": "It's nearly identical to the earlier Giant-over-town shots and the frames barely change. Add a slow exhale/sag or the eye glow dimming."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 4,
+      "framing": 4,
+      "acting": 4,
+      "clean": 4,
+      "engaging": 3
+     },
+     "notes": {
+      "engaging": "Very similar to earlier Giant-over-town shots; add a visible slump/sigh (shoulders sink, eyes dim further)."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Very similar to earlier Giant-over-town shots; add a visible slump/sigh (shoulders sink, eyes dim further)."
+  },
+  "S50": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 4,
+      "acting": 3,
+      "clean": 3,
+      "engaging": 4
+     },
+     "notes": {
+      "picture": "The 'IT' forms on the beard/chin, not the chest. Move it down onto the chest, or frame wider to include the chest.",
+      "acting": "The Giant doesn't react to the mark. Add a slight downward glance or a dimming of the eyes as it forms.",
+      "clean": "The 'IT' letters look like flat white cards pasted in front of the beard. Give them a frost texture and seat them into the surface."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 4,
+      "framing": 4,
+      "acting": 3,
+      "clean": 3,
+      "engaging": 4
+     },
+     "notes": {
+      "acting": "Giant face is frozen while 'IT' forms; add a small eyes-down glance at the mark.",
+      "clean": "'IT' sits on the beard like a flat sticker; form it on the chest in frost with a glow edge."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Giant face is frozen while 'IT' forms; add a small eyes-down glance at the mark."
+  },
+  "S51": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "The hero's hat is seen through translucent ice, so he reads as frozen too. Keep the one standing figure clearly outside any block in the center.",
+      "framing": "The top-down is far too close: the blocks are huge and overlapping, and the square isn't readable. Raise the camera 3-4x so the whole square of blocks and one clear figure read at 390 px.",
+      "acting": "The hero isn't readable as a standing person. Make him upright and centred, looking up.",
+      "clean": "Overlapping translucent ice shapes create a confusing mess, and kids clip through block edges. Space the blocks on a grid.",
+      "engaging": "Almost nothing moves. Add a slow rise/drone-up to reveal the scale."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "The one standing figure doesn't read; HERO's hat is buried among blocks. Clear the space around him and spread blocks evenly.",
+      "framing": "Too tight and tilted; go higher so the whole square fits with HERO dead centre.",
+      "acting": "Nobody visibly stands; HERO should look up at camera or turn slowly.",
+      "clean": "Overlapping translucent blocks create visual mush; reduce overlap and opacity.",
+      "engaging": "Camera barely moves over 2.3 s; slow rise to reveal the whole square."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "The one standing figure doesn't read; HERO's hat is buried among blocks. Clear the space around him and spread blocks evenly."
+  },
+  "S52": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "The hero isn't alone: an out-of-focus kid's head fills the bottom 30 % and a shoulder block sits at the right. Remove the foreground figures and add visible falling snow.",
+      "framing": "The hero's face is small, side-on and low in the frame. Frame a lonely medium-wide with empty space around him.",
+      "acting": "A blank side stare. Have him hold still with his head slightly bowed so the silence reads.",
+      "clean": "The blurry dark head in the foreground, the blue block at the right edge and the dark blob at the top-left are all clutter. Remove them.",
+      "engaging": "Static. Add a slow pull-back to isolate him in the falling snow."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "HERO isn't alone (a kid's head blocks the foreground) and no snow falls; clear the crowd and add falling snow.",
+      "framing": "HERO in profile at the frame edge; frame him small in empty space to sell loneliness.",
+      "clean": "Dark blurry foreground head and a blue blob top-left; remove both.",
+      "engaging": "Nothing changes over 1.8 s; slow push-in while snow falls.",
+      "acting": "HERO is in profile looking off; have him lower his head slowly in the silence."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "HERO isn't alone (a kid's head blocks the foreground) and no snow falls; clear the crowd and add falling snow."
+  },
+  "S53": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "The face goes sad then shocked, not a 'drop'. Play it as neutral, then sinking into a slack, dismayed look with the eyes lowered.",
+      "framing": "A blurry kid's head fills the bottom 25 %. Remove it, or re-frame higher so the hero's face sits in the center.",
+      "acting": "The shocked 'O' mouth reads as surprise, not sinking realisation. Use a downturned mouth, the head dropping a few degrees.",
+      "clean": "Foreground blurry head and grey-lit face; light the face and clear the foreground."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "Face goes from sad to shocked; 'face drops' needs a fall from surprise into crushed sadness.",
+      "framing": "Foreground head blocks the bottom third; remove it.",
+      "acting": "Uses googly ringed eyes (TASTE: goofy); swap for a downcast collapse with eyes lowered.",
+      "clean": "Dark blurry kid head in the foreground; clear it.",
+      "engaging": "The beat is muddy; let the face drop be the one clear change."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Uses googly ringed eyes (TASTE: goofy); swap for a downcast collapse with eyes lowered."
+  },
+  "S54": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "No name tag or scarf is visible. Add a visible name tag/scarf on his chest and show him looking down at it.",
+      "framing": "The hat brim is cut at the top and a kid's head and shoulder fill the bottom 35 %. Reframe to a chest-up close-up with the tag in frame.",
+      "acting": "The shocked face is wrong for 'not my fault'. Use a soft, resigned look-down with eyes half-closed (as in the end frame), all the way through the cut.",
+      "clean": "Out-of-focus kid in the foreground and grey-lit face; remove the foreground actor and add a face fill."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "No name tag or scarf visible; show his hand lifting the tag/scarf into view.",
+      "framing": "Hat brim crops off the top; lower the camera and include the tag.",
+      "acting": "Googly start face; begin from a soft look and lower the eyes to the tag.",
+      "clean": "Big dark foreground head blocks the shot; remove it.",
+      "engaging": "Add the tag reveal as the beat."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "No name tag or scarf visible; show his hand lifting the tag/scarf into view."
+  },
+  "S55": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 4,
+      "framing": 4,
+      "acting": 3,
+      "clean": 4,
+      "engaging": 2
+     },
+     "notes": {
+      "acting": "There's no actor or motion. Add wind flutter to the banner so it feels alive.",
+      "engaging": "The three frames are identical. Add a slow push-in on the banner or a petal/snow gust across it."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 4,
+      "framing": 4,
+      "acting": 3,
+      "clean": 4,
+      "engaging": 2
+     },
+     "notes": {
+      "acting": "Banner is dead still; make it flap in the wind.",
+      "engaging": "Static hold for 1.75 s; add a slow push-in or the banner turning."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Static hold for 1.75 s; add a slow push-in or the banner turning."
+  },
+  "S56": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 2,
+      "clean": 3,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "This isn't a drone wide: it's an eye-level medium on the hero. Go high and wide over the square, with every kid in ice and one upright hero.",
+      "acting": "On 'standing' the hero hides his face behind crossed arms, which reads as cowering. Keep him upright, arms down, looking up.",
+      "clean": "The crossed arm blocks clip into the hat brim. Fix the pose.",
+      "framing": "The Giant's face is cut at the forehead and the hero is centre-low. In the drone wide, frame the square so the hero reads as a single dot in the middle."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "Ground level, not a drone wide; kids in front aren't frozen. Go high overhead with every kid in ice and HERO alone standing.",
+      "framing": "Mid shot on HERO; this needs a true high wide.",
+      "acting": "HERO covers his face with crossed arms; he should simply stand still, looking around.",
+      "clean": "Stray black bracket floats top-right; remove it.",
+      "engaging": "Repeats S36 composition; change angle."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Ground level, not a drone wide; kids in front aren't frozen. Go high overhead with every kid in ice and HERO alone standing."
+  },
+  "S57": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "The hero is drawn inside a translucent ice block, so he reads as frozen, which contradicts 'only I'm standing'. Remove the block around him.",
+      "framing": "A back view with the Giant mostly hidden behind his head. Go low behind the hero, offset left, with the Giant's face in the upper right.",
+      "clean": "The ice-block edge cuts vertically through the frame and the hero, and a black bracket floats at the right edge. Remove both.",
+      "engaging": "Near-identical frames. Show a visible planting of the feet: a wider stance and fists clenched on 'stay'."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 2,
+      "clean": 1,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "HERO is inside or behind an ice block, back to camera; show him planting his feet in the open, facing the Giant.",
+      "framing": "Rear view hides his face; frame from front-low with the Giant behind.",
+      "acting": "No planting beat; add a wide-stance stomp and set shoulders.",
+      "clean": "A girl clips through HERO's legs and an ice slab slices through him; fix positions.",
+      "engaging": "Similar to S47; make the stance change the event."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "A girl clips through HERO's legs and an ice slab slices through him; fix positions."
+  },
+  "S58": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 2,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "The Giant is out of frame, so 'shouts up at the Giant' only half reads. Include the Giant's face or eyes at the top.",
+      "framing": "The top 45 % is empty sky and the hero sits bottom-left behind an ice slab. Use a low angle on the hero looking up, with the Giant above.",
+      "acting": "The shout face (squint, open mouth) is OK but small. Add his head thrown back and the arms down and tense.",
+      "clean": "A translucent ice slab with a vertical white stripe covers the hero's face and body, and a big blurry block sits at the right. Move the camera so nothing is in front of him."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 3,
+      "framing": 2,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "Giant not in frame; include the Giant above so the shout has a target.",
+      "framing": "HERO crammed bottom-left with 60% empty sky; tilt up from low behind with the Giant in the top half.",
+      "acting": "Squint-shout is fine but head isn't tilted up; angle the head up toward the Giant.",
+      "clean": "A transparent ice slab stripe cuts through his face; remove it.",
+      "engaging": "Push in on 'Nobody's'."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "HERO crammed bottom-left with 60% empty sky; tilt up from low behind with the Giant in the top half."
+  },
+  "S59": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "No sound-ring ripple, and the whistle leaves the lips on 'blows'. Hold the whistle at the mouth and emit expanding rings on the sync word.",
+      "acting": "The man doesn't blow: there are no puffed cheeks and the whistle drops to nose level. Keep it at the mouth with a cheek/body pump.",
+      "clean": "The whistle and lanyard clip through his face, a blurry hand sits at the bottom right, and the face is grey-lit. Fix the prop attach and light the face.",
+      "engaging": "It's a static face. Add the ring VFX and a small camera shake on 'blows'."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 2,
+      "clean": 2,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "Whistle hangs off the face, not blown, and no sound ring; put it to the lips and add a visible ripple ring.",
+      "framing": "Out-of-focus close-up of a dark face; use a sharp medium shot.",
+      "acting": "No cheek puff or blowing pose; add a lean-in and blow.",
+      "clean": "Whistle cord clips through the face; fix the attachment.",
+      "engaging": "Near-repeat of S42; make the ring burst the beat."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Whistle hangs off the face, not blown, and no sound ring; put it to the lips and add a visible ripple ring."
+  },
+  "S60": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 3,
+      "clean": 3,
+      "engaging": 4
+     },
+     "notes": {
+      "picture": "The snow never turns to grass: the ground stays white. Add a green wave spreading across the ground from the bursts.",
+      "framing": "The kids are small and the hero is seen from behind at the edge. Push in so the hero and two thawing kids fill the lower 60 %.",
+      "acting": "The thawed kids keep blank faces. Give them a gasp, then joy as the ice bursts.",
+      "clean": "The petals read as small speckle noise in the end frame. Make bigger, fewer petals with a clear outward burst."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 3,
+      "clean": 3,
+      "engaging": 4
+     },
+     "notes": {
+      "picture": "Snow ground stays white; add the snow-to-grass wave spreading across the square.",
+      "framing": "Kids are small for 390 px; push closer to 2-3 bursting blocks.",
+      "acting": "Freed kids stand stiff; add a stagger or arms-up joy.",
+      "clean": "Several arm cubes float detached from bodies; fix arm placement."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Snow ground stays white; add the snow-to-grass wave spreading across the square."
+  },
+  "S61": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 2,
+      "clean": 3,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "The Giant doesn't visibly kneel and no smile shows; only the eyes turn gold. Lower the Giant into frame and curve the mouth line up.",
+      "framing": "Lantern strings cross the Giant's face and the crowd fills the lower third. Raise the camera or drop the strings so the face is clean.",
+      "acting": "No kneel motion and no closed-mouth smile; the face is unchanged across frames. Animate the drop and add a smile curve under the moustache.",
+      "clean": "A black bracket floats at the top-right by the roofs, and the strings cut through the beard. Remove the bracket.",
+      "engaging": "The crowd shuffles but the Giant is static. Make the kneel the move."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 2,
+      "clean": 3,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "No visible kneel and no smile reads; show the Giant lowering and a clear closed-mouth smile.",
+      "framing": "Giant's face is half-hidden behind lantern strings; frame higher so the face is clean.",
+      "acting": "Giant is static across the cut; animate the kneel drop.",
+      "clean": "Stray black bracket shape top-right again; remove.",
+      "engaging": "Same frame as previous Giant shots; the kneel must move the camera/scale."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Giant is static across the cut; animate the kneel drop."
+  },
+  "S62": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 1,
+      "framing": 3,
+      "acting": 2,
+      "clean": 3,
+      "engaging": 1
+     },
+     "notes": {
+      "picture": "The Giant doesn't dissolve. The frames are identical to S61, with no snow blowing to the mountain. Add particles peeling off the Giant and streaming toward the mountain.",
+      "acting": "The Giant stays fully solid and still. Fade and scatter him from the edges inward on 'snow'.",
+      "engaging": "It's a repeat of the previous shot with nothing new. Use a different angle (wide, from behind the crowd) and show the dissolve."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 1,
+      "framing": 3,
+      "acting": 2,
+      "clean": 3,
+      "engaging": 1
+     },
+     "notes": {
+      "picture": "The Giant doesn't dissolve at all; frames are near-identical to S61. Add snow particles streaming off it toward the mountain.",
+      "framing": "Same composition as S61; go wider to show the mountain destination.",
+      "acting": "No motion; break the body into drifting snow.",
+      "clean": "Stray black bracket top-right; remove.",
+      "engaging": "Duplicate of the previous cut; it needs the dissolve event."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "The Giant doesn't dissolve at all; frames are near-identical to S61. Add snow particles streaming off it toward the mountain."
+  },
+  "S63": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 2,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 4
+     },
+     "notes": {
+      "picture": "The 'grass' is a brown, dead-leaf texture, so spring doesn't read. Use a green grass material.",
+      "framing": "The start frame cuts Milo's head at the top, and in the sync and end frames a giant blurry arm block covers the bottom-right 30 %. Re-frame low and side-on with Milo fully in frame.",
+      "clean": "A huge out-of-focus foreground arm and leftover snow particles in a thawed scene. Remove both."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 4,
+      "framing": 3,
+      "acting": 3,
+      "clean": 3,
+      "engaging": 4
+     },
+     "notes": {
+      "framing": "Start frame crops Milo's head off the top; frame his full body for the fall.",
+      "acting": "Fall reads as a hard cut to lying; show a mid-fall tilt pose.",
+      "clean": "Giant blurry hand cube fills the lower right after the fall; move the camera off the arm."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Start frame crops Milo's head off the top; frame his full body for the fall."
+  },
+  "S64": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 2,
+      "acting": 3,
+      "clean": 3,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "There's no rolling: it's a jump from face-down to face-up. Animate a roll across the cut.",
+      "framing": "Top-down with Milo's head at the bottom of the frame makes his face upside down on a phone. Rotate the camera 180\u00b0 so his head is at the top.",
+      "acting": "The laugh face reads, but the body is rigid. Add a side-to-side wiggle and knees up.",
+      "engaging": "The sync and end frames are identical. Keep the rolling motion going through the cut."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 4,
+      "framing": 3,
+      "acting": 4,
+      "clean": 3,
+      "engaging": 3
+     },
+     "notes": {
+      "framing": "Arms are cut off at both edges; widen slightly.",
+      "clean": "Start frame is an upside-down back view, then he flips to face-up; keep a consistent orientation.",
+      "engaging": "No rolling; add a side-to-side roll while laughing."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Arms are cut off at both edges; widen slightly."
+  },
+  "S65": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 2,
+      "clean": 3,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "Milo isn't pointing and the hero isn't in frame. Raise one arm to point up at the hero, with the hero standing at the top of the frame.",
+      "framing": "Milo's face is upside down (head at the bottom). Flip the camera orientation, or shoot from the hero's POV looking down.",
+      "acting": "The arms stay at his sides. Add the point and a cheeky grin.",
+      "engaging": "Near-identical frames. The point gesture should be the event."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 3,
+      "acting": 2,
+      "clean": 3,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "Milo doesn't point; raise his arm pointing up at HERO with HERO visible.",
+      "framing": "Top-down on Milo only; include HERO above/at frame edge.",
+      "acting": "Arms lie flat; animate a pointing arm on 'pick'.",
+      "clean": "Arm cubes appear detached from the torso; fix arm attach.",
+      "engaging": "Same shot as S64; change the angle."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Milo doesn't point; raise his arm pointing up at HERO with HERO visible."
+  },
+  "S66": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 2,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 4
+     },
+     "notes": {
+      "picture": "The grin reads as a frown because the hero's face is upside down. Orient the faces head-up in the frame.",
+      "framing": "In the sync frame the hero's hat fills 40 % of the right side, and in the end frame his arm covers Milo's face. Raise the camera and place the two side by side with the faces clear.",
+      "clean": "The hero's arm clips over Milo's face, the hat is cut at the bottom-right in the start frame, and the arm cube floats loose. Fix the arm pose so it lies beside the body."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 4,
+      "framing": 3,
+      "acting": 4,
+      "clean": 2,
+      "engaging": 4
+     },
+     "notes": {
+      "framing": "Middle frame is blocked by a huge hat filling half the frame; keep the hat out of the lens during the flop.",
+      "clean": "HERO's arm clips through Milo's face in the end frame; adjust arm pose."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "HERO's arm clips through Milo's face in the end frame; adjust arm pose."
+  },
+  "S67": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "No doorway reads; we see overhead beams but no door frame around her. Frame Grandma inside a door frame with petals passing in front.",
+      "framing": "A purple out-of-focus block cuts into the right edge. Center her in the door frame at mid-shot.",
+      "acting": "The start face is shocked, which contradicts the calm she shows next. Start on the soft smile.",
+      "clean": "In the end frame a petal cloud blurs out her whole face. Keep the petals thin and passing below face height."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 3,
+      "framing": 3,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "No doorway reads; frame Grandma inside a clear door frame.",
+      "framing": "Tight on chest/head; go medium with the door frame visible.",
+      "acting": "Start uses googly ringed eyes (TASTE: goofy); start from a calm look.",
+      "clean": "Petals blur over her face in the end frame; route petals past, not across the face.",
+      "engaging": "Petals should blow past as the beat."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "Petals blur over her face in the end frame; route petals past, not across the face."
+  },
+  "S68": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 3,
+      "clean": 1,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "The sync frame shows a grey block covering her face and no nod. Make the close-up a clean shot of her face with a small nod on 'surprised'.",
+      "framing": "The start is a pink blur and the sync frame is a blocked foreground. Use a clean close-up from the front at eye level.",
+      "clean": "A wooden post runs straight through her face in the end frame, a grey cube and a donut prop occlude the sync frame, and the face is grey-lit. Move the camera off the post and clear the foreground.",
+      "engaging": "The knowing look is only visible in the last frame. Hold it, with a slow push and a tiny nod."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 3,
+      "clean": 1,
+      "engaging": 2
+     },
+     "notes": {
+      "picture": "Knowing look only reads in the last frame; hold a clear close-up with the nod throughout.",
+      "framing": "Start is a pink blur and middle is blocked by a grey foreground block; clear the lens.",
+      "acting": "No nod visible; add a small head dip.",
+      "clean": "A wooden post runs straight through her face and lighting turns her skin grey; move the camera and relight.",
+      "engaging": "Hold the nod as the single beat."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "A wooden post runs straight through her face and lighting turns her skin grey; move the camera and relight."
+  },
+  "S69": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 3,
+      "framing": 2,
+      "acting": 4,
+      "clean": 2,
+      "engaging": 4
+     },
+     "notes": {
+      "picture": "The ground is brown dirt/cobbles, not grass, and few petals show. Add green grass and drifting petals to make the spring rhyme with frame 0.",
+      "framing": "The camera dollies into the actors so that by the end an arm block covers 50 % of the frame. Hold the same angle as frame 0, locked off.",
+      "clean": "In the end frame a blurry arm block and a petal blob fill the center. Keep the actors at their marks away from the lens."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 4,
+      "framing": 3,
+      "acting": 4,
+      "clean": 2,
+      "engaging": 4
+     },
+     "notes": {
+      "framing": "Camera drifts into a tight close-up; hold the wide rhyme angle.",
+      "clean": "A huge blurred arm cube blocks the end frame; keep actors off the lens."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "A huge blurred arm cube blocks the end frame; keep actors off the lens."
+  },
+  "S70": {
+   "passes": [
+    {
+     "pass": 1,
+     "scores": {
+      "picture": 2,
+      "framing": 2,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "picture": "It isn't the brightest frame: brown dirt ground, and the start frame shows mostly empty ground with cropped heads. Use green grass and warm bright light, and open on both of them in place.",
+      "framing": "Top-down with the heads at the bottom makes both faces upside down, and the start frame crops the hero's head at the bottom-right. Rotate the camera 180\u00b0 and frame the two faces in the upper half.",
+      "acting": "The hero's arm covers Milo's face. Put the arms down by their sides or behind their heads, with both grinning.",
+      "clean": "The hero's arm clips across Milo's face and the hat is cut at the bottom edge. Fix the pose and the crop."
+     }
+    },
+    {
+     "pass": 2,
+     "scores": {
+      "picture": 4,
+      "framing": 4,
+      "acting": 3,
+      "clean": 2,
+      "engaging": 3
+     },
+     "notes": {
+      "acting": "Milo's face is hidden behind HERO's arm; show both faces grinning.",
+      "clean": "HERO's arm clips through Milo's face, and the start frame is a leftover top-down crop; fix arm pose and start on the two-shot.",
+      "engaging": "Static hold; add a slow pull-up or petals drifting for the final hold."
+     }
+    }
+   ],
+   "status": "ESCALATED",
+   "escalated_note": "HERO's arm clips through Milo's face, and the start frame is a leftover top-down crop; fix arm pose and start on the two-shot."
+  }
+ }
+}

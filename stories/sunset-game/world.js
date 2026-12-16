@@ -20,7 +20,17 @@ export const LOOK = spec => blue(spec) ? {fog: {color: '#3f5f88', near: 260, far
 export const groundY = (x, z) => V.groundY(x, z);
 let GI = null, BIRD = null;
 const standInOf = spec => !!spec.giant?.standIn || (typeof location !== 'undefined' && new URLSearchParams(location.search).get('standin') === '1');
-export async function preload(base, ctx) { await V.preload(base, ctx); await IG.loadHull(); GI = await IG.preloadIceGiant(base, undefined, {standIn: standInOf(ctx.spec ?? {})}); GI.RoundedBox = (await import('three/addons/geometries/RoundedBoxGeometry.js')).RoundedBoxGeometry;
+// SUNSET fix round (opt-in spec.cc0Ground, non-blue-hour pages only = the spring plaza): the village's cobble + grass materials become the CC0 sets
+// (assets/realism.json `cobblestone`, `city_grass`; Poly Haven 1k maps from renders/cache/assets). A missing map is a hard error naming the asset id.
+let CC0 = null;
+async function loadCC0(base, sets) { const man = await (await fetch(new URL('renders/cache/assets/manifest.json', base))).json(), L = new T.TextureLoader(), out = {};
+  for (const [key, slot] of Object.entries(sets)) { const e = man.materials?.[slot.set]; if (!e) throw Error(`sunset world: CC0 set ${slot.set} missing from the asset manifest (run scripts/v2/fetch-assets.py)`);
+    const tex = async (f, srgb) => { const u = new URL(`renders/cache/assets/${e.id}/${f}`, base).href; let t; try { t = await L.loadAsync(u); } catch { throw Error(`sunset world: missing asset ${e.id} (${f})`); }
+      t.wrapS = t.wrapT = T.RepeatWrapping; t.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace; t.anisotropy = 8; return t; };
+    const [map, normalMap, roughnessMap] = await Promise.all([tex(e.maps.albedo, true), tex(e.maps.normal, false), tex(e.maps.rough, false)]);
+    out[key] = {e, map, normalMap, roughnessMap, tile: slot.tile ?? 4, tint: slot.tint ?? '#ffffff'}; }
+  return out; }
+export async function preload(base, ctx) { if (ctx.spec?.cc0Ground && !blue(ctx.spec)) CC0 = await loadCC0(base, ctx.spec.cc0Ground); await V.preload(base, ctx); await IG.loadHull(); GI = await IG.preloadIceGiant(base, undefined, {standIn: standInOf(ctx.spec ?? {})}); GI.RoundedBox = (await import('three/addons/geometries/RoundedBoxGeometry.js')).RoundedBoxGeometry;
   const rb = ctx.spec?.giant?.birds?.rig; if (rb) { BIRD = {BK: await import('../../engine/beast.js'), P: await (await fetch(new URL(`beasts/${rb.preset}.json`, base))).json()}; } }   // look-dev 3 opt-in: birds on the beast kit BIRD rig
 
 // pure: the ridge line (world y) a camera at height cy sees at distance d for a ridge of height h at distance dr (straight-line occlusion)
@@ -104,6 +114,13 @@ export function build(scene, ctx) {
   const {spec, M} = ctx, G = spec.giant ?? {}, B = blue(spec), standIn = standInOf(spec);
   const w = V.build(scene, B ? {...ctx, spec: {...spec, look: 'sunset-night-practicals'}} : ctx), L = w.village.data, mtn = L.mountain;   // blue hour: the village's night practicals (lit windows, lanterns)
   const village = scene.children.find(o => /^village:/.test(o.name)); if (B && village) snowVillage(village, M);
+  if (CC0 && !B && village) {   // SUNSET fix round (opt-in): CC0 cobblestone + grass on the spring plaza (world-planar uv: x, z / tile)
+    const made = {}; const matOf = k => made[k] ??= (() => { const c = CC0[k]; for (const tx of [c.map, c.normalMap, c.roughnessMap]) tx.repeat.set(1 / c.tile, 1 / c.tile);
+      const m = new T.MeshStandardMaterial({color: c.tint, map: c.map, normalMap: c.normalMap, roughnessMap: c.roughnessMap, roughness: 1, metalness: 0}); m.userData = {vkey: k, source: 'cc0:' + c.e.id, cc0: true}; return m; })();
+    village.traverse(o => { if (!o.isMesh || !o.geometry?.attributes?.position) return; const ms = [].concat(o.material), key = o.name === 'outerGround' ? 'grass' : ms.map(m => m?.userData?.vkey).find(k => CC0[k]); if (!key || !CC0[key] || ms.length > 1) return;
+      const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(), p = g.attributes.position, uv = new Float32Array(p.count * 2), v = new T.Vector3(); o.updateMatrixWorld(true);
+      for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); uv[2 * i] = v.x; uv[2 * i + 1] = v.z; }
+      g.setAttribute('uv', new T.BufferAttribute(uv, 2)); o.geometry = g; o.material = matOf(key); o.userData.live = true; }); }
   if (G.locationMountain && mtn && village) { const lm = village.children.find(o => o.name === 'titanMountain'); if (!lm) throw Error('sunset world: no location titanMountain to move');   // opt-in: the location's mountain moved INTO the ridge line
     const k = G.locationMountain.h / mtn.h; lm.position.set(G.locationMountain.at[0], 0, G.locationMountain.at[1]); lm.scale.setScalar(k); }
   // the stone giant: placed, posed (grip), then the mountains take the SAME granite+snow at the same world texel size

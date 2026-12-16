@@ -34,7 +34,7 @@ export const SIZES6 = ['wide', 'medium', 'close', 'insert', 'ecu'], EFFECTS6 = [
 const FACE_ALIAS = {awe_small: 'o_small'};
 const SLOT_SCALE = {LITTLE: .62, LEAD: .82, SECOND: .82, RIVAL: .95};   // E2: partner scale picks the carry (cast/troupe6.json)   // Brief vocabulary → faces6 name (the small round-mouth wonder face)
 const PROP_H = {streetLamp: 5.2, crate: 1.2, porch: 3.5, shack: 5, deadTree: 6, birdhouse: 1.5, powerLine: 9};   // library prop heights (insert camera fit)
-export const FLAG_KEYS = ['format', 'season', 'acting', 'rig', 'twos', 'post', 'camera', 'grade', 'faceLife', 'beastPlace', 'lengthVariant', 'fps', 'moods', 'moodLight', 'ruleProfile'];   // camera v2: `fps: 60` (format 8 defaults to it)   // 4C-2: beastPlace (beasts honour later place: marks)   // SPEC FLAGS keys (+ `night look <name>`)
+export const FLAG_KEYS = ['format', 'season', 'acting', 'rig', 'twos', 'post', 'camera', 'grade', 'faceLife', 'beastPlace', 'lengthVariant', 'fps', 'moods', 'moodLight', 'ruleProfile', 'cutLead'];   // camera v2: `fps: 60` (format 8 defaults to it)   // 4C-2: beastPlace (beasts honour later place: marks)   // SPEC FLAGS keys (+ `night look <name>`)
 export const P2B = ['spider', 'toaster', 'spaghettiPlates', 'giantCage', 'chains', 'lanternSea'];   // engine/powersrt.js props2b kinds
 const P2B_H = {spider: .25, toaster: 1, spaghettiPlates: .5, chains: 6, dinnerTable: 3.4};   // insert camera fit heights (giantCage / lanternSea / locations use the location view)
 const NIGHTS = ['night', 'nightBright', 'storm', 'fireNight', 'moonlit'], LOOKS_IN = [...LOOKS, 'moonlit', 'dusk', 'dawn'];
@@ -160,9 +160,18 @@ export function giantReelOf({gnotes, fxNotes, shots, root = '.', slug}) {
     else if (g.key === 'ice') for (const w of g.who) { if (!open.has(w)) { const q = {who: w, from: g.rowAt, to: null}; reel.ice.push(q); open.set(w, q); if (!reel.iceWho.includes(w)) reel.iceWho.push(w); } }
     else if (g.key === 'unice') for (const w of g.who) { const q = open.get(w); if (q) { q.to = g.rowAt; open.delete(w); } }
     else if (g.key === 'thaw') { g.sh.thawAt = g.t; for (const q of open.values()) q.melt = g.t; }
+    else if (g.key === 'gpulse') ((reel.life ??= {}).pulses ??= []).push(g.t);   // SUNSET fix round (opt-in): eye-glow pulse words
+    else if (g.key === 'gturn') ((reel.life ??= {}).turns ??= []).push({t: g.t, deg: g.deg});   // SUNSET fix round (opt-in): Giant turns
   }
   // a hit's own block: from the hit on (frostCall grows it); the kid's ice window starts at the strike
   for (const f of reel.frosts) if (f.mode === 'hit' && !reel.ice.some(q => q.who === f.to)) reel.ice.push({who: f.to, from: f.at, to: null});
+  for (const g of gnotes) if (g.key === 'thaw' && g.pos && base.giant?.place?.at) {   // SUNSET fix round (opt-in): the thaw WAVE — a ring from the Giant; every block bursts when it passes (1.5 s, nearest first) + petals
+    const c = base.giant.place.at, frozen = reel.ice.filter(q => q.from <= g.t + 1e-6 && (q.to == null || q.to > g.t)).map(q => q.who).filter((w, i, a) => a.indexOf(w) === i && g.pos[w]);
+    const d = frozen.map(w => Math.hypot(g.pos[w][0] - c[0], g.pos[w][2] - c[1])), r0 = Math.min(...d) - 30, r1 = Math.max(...d) + 30, dur = 1.5;
+    reel.thaw = {t: g.t, dur, center: c, r0: +r0.toFixed(2), r1: +r1.toFixed(2)}; for (const q of reel.ice) if (q.to == null || q.to > g.t) delete q.melt;
+    reel.thawWho = frozen.map((w, i) => ({who: w, at: +(g.t + dur * (d[i] - r0) / (r1 - r0)).toFixed(3)}));
+    for (const q of reel.thawWho) effects.push({type: 'particles', preset: 'petals', origin: {actor: q.who, offset: [0, 2.5, 0]}, count: 90, scale: 2, spread: 1.4, dur: 1.8, at: q.at});
+    g.noPetals = true; }
   const oneOf = (sh) => shots.find(x => x === sh);
   for (const f of fxNotes) {
     const at = f.t, o = a => ({actor: a, offset: [0, 4, 0]});
@@ -170,6 +179,7 @@ export function giantReelOf({gnotes, fxNotes, shots, root = '.', slug}) {
     else if (f.kind === 'snow') effects.push({type: 'particles', preset: 'snow', origin: {actor: 'hero', offset: [0, 4, 0]}, area: [14, 10, 14], dur: 4, at});
     else if (f.kind === 'ring') effects.push({type: 'ring', origin: {actor: 'dad', offset: [0, .2, 0]}, radius: 7, color: '#dbe8ff', dur: 1, at});
     else if (f.kind === 'shockwave') effects.push({type: 'shockwave', origin: {actor: 'hero', offset: [0, .3, 0]}, radius: 30, dur: 1.5, at});
+    else if (f.kind === 'petals' && reel.thaw && gnotes.some(g => g.key === 'thaw' && g.sh === f.sh && g.noPetals)) continue;   // the wave already bursts every block into petals
     else if (f.kind === 'petals') { const who = f.sh.thawAt != null || gnotes.some(g => g.key === 'thaw' && g.sh === f.sh) ? reel.ice.filter(q => q.to == null).map(q => q.who) : f.sh.subject === 'grandma' ? ['grandma'] : ['ka', 'kb', 'kc'];
       for (const a of who) effects.push({type: 'particles', preset: 'petals', origin: {actor: a, offset: a === 'grandma' ? [2.5, 3, 0] : [0, 4, 0]}, count: 120, scale: 2.2, spread: 1.6, dur: 1.6, at}); }
     else errors.push(`fx: "${f.kind}" (shake | snow | ring | shockwave | petals)`);
@@ -248,7 +258,8 @@ export function briefToSpec(brief, cues, lib, {slug, root = '.'} = {}) {
     // word-anchored cut time: the nearest word onset (±0.5 s); row 1 starts at 0
     const near = i === 0 ? {start: 0} : words.reduce((b, w) => Math.abs(w.start - c0) < Math.abs(b.start - c0) ? w : b, {start: Infinity});
     if (Math.abs(near.start - c0) > .5) { E(`${R} (cue)`, `start ${c0} s is ${Math.abs(near.start - c0).toFixed(2)} s from the nearest word onset in cues.json`); return; }
-    const at = +near.start.toFixed(3); if (at <= lastAt) E(`${R} (cue)`, `starts at ${at} s, not after the previous row (${lastAt} s)`); lastAt = at;
+    const lead = i > 0 && flags.cutLead ? flags.cutLead / (flags.fps ?? 30) : 0, at = +Math.max(0, near.start - lead).toFixed(3);   // opt-in SPEC FLAG `cutLead: n`: the cut lands n frames before the row's first word (SUNSET fix round)
+    if (at <= lastAt) E(`${R} (cue)`, `starts at ${at} s, not after the previous row (${lastAt} s)`); lastAt = at;
     const win = words.filter(w => w.start >= c0 - .5 && w.start < c1 + .5), localN = (nm, w) => words.filter(x => x.line === w.line && x.n === nm && x.start <= w.start + 1e-6).length;   // acting6 refs: nth is 1-based inside the line
     const find = (wd, col) => { const ws = String(wd).trim().split(/\s+/).map(norm).filter(Boolean), w = ws.length > 1 ? win.find(x => { const k = words.indexOf(x); return ws.every((q, j) => words[k + j]?.n === q); }) : win.find(x => x.n === norm(wd));   /* fearbell pass 2 (A4): multi-word *emphasis* = the first word, the rest must follow in the cues */ if (!w) { E(`${R} (${col})`, `word "${wd}" is not spoken in cues ${c0}–${c1} s`); return null; } return {word: w.w.replace(/[^\w']/g, '').toLowerCase(), nth: localN(w.n, w), line: w.line, t: w.start}; };
     // VO words: *emphasis*
@@ -285,7 +296,7 @@ export function briefToSpec(brief, cues, lib, {slug, root = '.'} = {}) {
       if (gk) {   // SUNSET reel presets (engine/giantreel.js): word anchors resolve against the row's cues; everything else is resolved after the rows
         if (gk.key === 'giant' && !GR.PRESETS.includes(gk.preset)) { E(`${R} (notes)`, `giant: "${gk.preset}" is not a Giant preset (${GR.PRESETS.join(' | ')})`); continue; }
         if (gk.key === 'gcam' && !GR.GCAMS.includes(gk.cam)) { E(`${R} (notes)`, `gcam: "${gk.cam}" (${GR.GCAMS.join(' | ')})`); continue; }
-        if (['frost', 'itmark', 'thaw'].includes(gk.key)) { const f = find(gk.at, 'notes'); if (!f) continue; gk.t = +f.t.toFixed(3); }
+        if (['frost', 'itmark', 'thaw', 'gpulse', 'gturn'].includes(gk.key)) { const f = find(gk.at, 'notes'); if (!f) continue; gk.t = +f.t.toFixed(3); }
         for (const w of [].concat(gk.to ?? [], gk.who ?? [])) if (w && !castKeys[w]) E(`${R} (notes)`, `${gk.key}: "${w}" is not a CAST role`);
         if (gk.key === 'gcam' && gk.cam === 'frameC') { const C = frameCOf(root, slug); camNote = {position: C.position, target: C.target}; fovNote = C.fov; }   // frame C's own camera = the locked hook camera (a `cam:` row: push: k moves along it)
         gnotes.push({...gk, sh, rowAt: at}); continue; }
@@ -301,7 +312,12 @@ export function briefToSpec(brief, cues, lib, {slug, root = '.'} = {}) {
       else if ((g = /^loopOpen\s*:\s*(\S.*)$/.exec(tok))) sh.loopOpen = g[1]; else if ((g = /^loopClose\s*:\s*(\S.*)$/.exec(tok))) sh.loopClose = g[1];
       else if (/^loop(Open|Close)\b/.test(tok)) E(`${R} (notes)`, `"${tok}" must be "loopOpen: name" or "loopClose: name"`);
       else if ((g = /^place\s*:\s*(\S+)\s+(-?[\d.]+)\s+(-?[\d.]+)(?:\s+(-?[\d.]+))?(?:\s+yaw\s+(-?[\d.]+))?$/.exec(tok))) places.push({who: g[1], x: +g[2], z: +g[3], y: g[4] === undefined ? 0 : +g[4], yaw: g[5] === undefined ? null : +g[5]});   // place: role x z [y] [yaw d] (hard mark at the cut; tuft 4C: y = height above the ground, e.g. in an attic window) · place: <prop> x z [y]
-      else if ((g = /^cycle\s*:\s*(\w+)\s+(-?[\d.]+)\s+(-?[\d.]+)$/.exec(tok))) { if (!CYCLES[g[1]]) bad('notes', tok, 'cycle: ' + Object.keys(CYCLES).join(' | ') + ' dirX dirZ'); else cyc = {name: g[1], dir: [+g[2], +g[3]]}; }   // the subject travels at the cycle's speed until its first verb
+      else if ((g = /^cycle\s*:\s*(\w+)\s+(-?[\d.]+)\s+(-?[\d.]+)$/.exec(tok))) { if (!CYCLES[g[1]]) bad('notes', tok, 'cycle: ' + Object.keys(CYCLES).join(' | ') + ' dirX dirZ'); else cyc = {name: g[1], dir: [+g[2], +g[3]]}; }
+      else if ((g = /^cycle\s*:\s*(\w+)\s+(\w+)\s+(-?[\d.]+)\s+(-?[\d.]+)(?:\s*@\s*(\S+))?$/.exec(tok))) { const w = g[1].toLowerCase(), f = g[5] ? find(g[5], 'notes') : null; if (!CYCLES[g[2]]) bad('notes', tok, 'cycle: <who> ' + Object.keys(CYCLES).join(' | ') + ' dirX dirZ'); else if (!castKeys[w]) E(`${R} (notes)`, `cycle: "${w}" is not a CAST role`); else (sh.__cyc ??= []).push({who: w, name: g[2], dir: [+g[3], +g[4]], ...(f ? {stop: f.t} : {})}); }   // SUNSET fix round (opt-in): any actor travels at the cycle's speed to the row end (feet planted: the cycle's own stride)
+      else if ((g = /^sync\s*@\s*(\S+)$/.exec(tok))) { const w = find(g[1], 'notes'); if (w) sh.sync = +(w.t - at).toFixed(3); }   // SUNSET fix round (opt-in): the row's SYNC word (shot-local s), read by the probe / gates
+      else if ((g = /^see\s*:\s*([\w: ]+)$/.exec(tok))) sh.mustSee = g[1].trim().split(/\s+/);   // SUNSET fix round (opt-in): the row's MUST-SEE subjects (actor roles, Giant presets, sunset props)
+      else if ((g = /^dof\s*:\s*([\d.]+)$/.exec(tok))) sh.dof = +g[1];   // SUNSET fix round (opt-in): the shot's DOF strength (engine shot.dof; 0 = all sharp)
+      else if (tok === 'noframe') sh.frame = false;   // SUNSET fix round (opt-in): the authored camera, no cine re-framing   // the subject travels at the cycle's speed until its first verb
       else if ((g = /^scale\s*:\s*([\d.]+)$/.exec(tok))) propScale = +g[1];
       else if ((g = /^stand\s*:\s*(-?[\d.]+)$/.exec(tok))) standDeg = +g[1];   // camera yaw off the subject's front, degrees (default ±18, alternating)
       else if ((g = /^look\s*:\s*(\w+)$/.exec(tok))) { if (!LOOKS_IN.includes(g[1])) bad('notes', tok, 'look: ' + LOOKS_IN.join(' | ')); else curLook = sh.look = g[1]; }   // per-shot light preset (engine/look.js); default the episode look 'day'
@@ -339,12 +355,20 @@ export function briefToSpec(brief, cues, lib, {slug, root = '.'} = {}) {
       if (cast[pl.who.toLowerCase()]) { pl.who = pl.who.toLowerCase(); cur[pl.who] = [pl.x, pl.y, pl.z]; if (pl.yaw !== null) yawNow[pl.who] = pl.yaw; putMark(pl.who, at, {offset: [pl.x, pl.y, pl.z], yaw: yawNow[pl.who]}); }
       else if (lib.props.has(pl.who)) propAt = [pl.x, pl.y, pl.z]; else E(`${R} (notes)`, `place: "${pl.who}" is neither a CAST role nor a library prop`);
     }
+    for (const g of gnotes) if (g.sh === sh && g.key === 'thaw') g.pos = Object.fromEntries(Object.entries(cur).map(([k, v]) => [k, [v[0] + org[0], v[1] + org[1], v[2] + org[2]]]));   // SUNSET fix round: where everyone stands at the thaw
     if (cyc && actor && cast[actor]) {
       const cy = CYCLES[cyc.name], u1 = verbT !== null ? Math.max(at + .2, verbT - .25) : c1, n = Math.hypot(...cyc.dir) || 1, d = cyc.dir.map(v => v / n), yaw = Math.atan2(d[0], d[1]) * 180 / Math.PI;
       putMark(actor, at, {offset: [...cur[actor]], yaw, travel: {dir: d, speed: cy.v}});
       cur[actor] = [cur[actor][0] + d[0] * cy.v * (u1 - at), 0, cur[actor][2] + d[1] * cy.v * (u1 - at)]; yawNow[actor] = yaw; putMark(actor, u1, {offset: [...cur[actor]], yaw});
       actions.push({actor, cycle: cyc.name, at: 0, until: +u1.toFixed(3)});
     }
+    for (const q of sh.__cyc ?? []) {   // SUNSET fix round (opt-in): per-actor travel cycles (to the row end)
+      const cy = CYCLES[q.name], u1 = q.stop != null ? Math.max(at + .2, q.stop - .05) : c1, n = Math.hypot(...q.dir) || 1, d = q.dir.map(v => v / n), yaw = Math.atan2(d[0], d[1]) * 180 / Math.PI;
+      putMark(q.who, at, {offset: [...cur[q.who]], yaw, travel: {dir: d, speed: cy.v}});
+      cur[q.who] = [cur[q.who][0] + d[0] * cy.v * (u1 - at), 0, cur[q.who][2] + d[1] * cy.v * (u1 - at)]; yawNow[q.who] = yaw; putMark(q.who, u1, {offset: [...cur[q.who]], yaw});
+      actions.push({actor: q.who, cycle: q.name, at: 0, until: +u1.toFixed(3)});
+    }
+    delete sh.__cyc;
     // E2 story markers → spec.story6 (absolute seconds). `@ word` = that word's onset in the row; no word = the row start + 0.15 s + 0.55 s per earlier unworded marker.
     let unworded = 0;
     for (const {key, value} of s6m) {
@@ -375,7 +399,7 @@ export function briefToSpec(brief, cues, lib, {slug, root = '.'} = {}) {
       else if (key === 'tag') { const ok = (slug === 'lastcolor' && ['14', '29'].includes(String(r['#']))) || String(slug ?? '').startsWith('_');   // owner decision E2b: diegetic in-world game tags in lastcolor shots 14 and 29 only (+ engine test fixtures); no labels anywhere else
         if (!ok) E(`${R} (notes)`, 'tag: name tags are labels (Season 1 no-labels rule); the only exception is episode lastcolor, shots 14 and 29'); else if (who(P.actor)) st6.tags.push({actor: P.actor, text: P.text, t, until: +c1.toFixed(3)}); }
       else if (key === 'spawn' && who(P.actor)) st6.spawns.push({actor: P.actor, t});
-      else if (key === 'lie' && who(P.actor)) st6.lies.push({actor: P.actor, side: P.side, t, until: +c1.toFixed(3)});   // E3b
+      else if (key === 'lie' && who(P.actor)) st6.lies.push({actor: P.actor, side: P.side, ...(P.back ? {back: true} : {}), ...(P.angel ? {angel: true} : {}), ...(P.laugh ? {laugh: true} : {}), t, until: +c1.toFixed(3)});   // E3b
       else if (key === 'rise' && who(P.actor)) st6.rises.push({actor: P.actor, t});   // E3b
       else if (key === 'sitOn' && who(P.partner) && who(P.lead)) st6.sits.push({partner: P.partner, lead: P.lead, side: P.side, t, until: +c1.toFixed(3)});   // E3b
     }
@@ -443,7 +467,14 @@ export function briefToSpec(brief, cues, lib, {slug, root = '.'} = {}) {
   if (crowdArea && st6.crowd) { st6.crowd.area = crowdArea; st6.crowd.spread = true; st6.crowd.partial = true; if (crowdAvoid.length) st6.crowd.avoid = crowdAvoid; }   // E3b: spread start, kept-clear boxes, a marker's n moves only that many
   else if (st6.crowd) for (const q of st6.crowd.steps) delete q.n;   // legacy specs: steps unchanged   // E3b: the crowd starts spread over its wander box
   if (cues2b.length) spec.sfxCues = [...(spec.sfxCues ?? []), ...cues2b];
+  if (flags.cutLead && st6.lies.length) { const L = st6.lies.sort((a, b) => a.t - b.t);   // SUNSET fix round (opt-in with cutLead): a body stays down across the cuts (same actor within 1 s) and to the episode end
+    for (const a of L) { const nx = L.find(b => b !== a && b.actor === a.actor && b.t >= a.t && b.t - a.until < 1); if (nx) a.until = nx.t; else if (a.until >= cues.duration - .2) a.until = +(cues.duration + 2).toFixed(3); }
+    const M = []; for (const a of L) { const p = M.findLast(b => b.actor === a.actor); if (p && a.t - p.until < .05) { p.until = Math.max(p.until, a.until); p.chained = true; } else M.push({...a}); }   // a chained lie is ONE window (no re-fall at each cut)
+    for (const a of M) { if (a.until < cues.duration) a.until = +(a.until + .6).toFixed(3); delete a.chained; } st6.lies = M; }   // and the body stays down a beat past its cut
   if (Object.values(st6).some(v => Array.isArray(v) ? v.length : v)) { spec.story6 = Object.fromEntries(Object.entries(st6).filter(([, v]) => Array.isArray(v) ? v.length : v)); if (st6.crowd) spec.lod = {near: 18, max: 24}; }   // E2 (opt-in): only specs that use a marker get story6
+  for (const [k, f] of [['cc0 ground', 'cc0Ground'], ['sunset props', 'sunsetProps'], ['giant life', 'giantLife'], ['frost style', 'frostStyle']]) if (world[k]) { try { spec[f] = JSON.parse(world[k]); } catch (e) { errors.push(`WORLD ${k}: not JSON (${e.message})`); } }   // SUNSET fix round (opt-in WORLD lines, JSON)
+  if (spec.giantLife && spec.giantReel) { spec.giantReel.life = {...spec.giantLife, ...(spec.giantReel.life ?? {})}; delete spec.giantLife; }
+  if (spec.frostStyle && spec.giantReel) { spec.giantReel.frostStyle = spec.frostStyle; delete spec.frostStyle; }
   if (tplLog.length) spec.tplLog = tplLog;
   return {spec, errors, missing, tplLog};
 }

@@ -1,0 +1,816 @@
+{
+ "cuts": [
+  {
+   "n": 1,
+   "line": 1,
+   "setup": "HOOK",
+   "sync": "world",
+   "see": [
+    "HOOK_POWER",
+    "hero"
+   ],
+   "prim": "HOOK_POWER"
+  },
+  {
+   "n": 2,
+   "line": 1,
+   "setup": "EYES",
+   "sync": "Giant",
+   "see": [
+    "HOOK_POWER"
+   ],
+   "prim": "HOOK_POWER"
+  },
+  {
+   "n": 3,
+   "line": 1,
+   "setup": "RUNKID",
+   "sync": "freeze",
+   "see": [
+    "ki",
+    "HOOK_POWER"
+   ],
+   "prim": "ki"
+  },
+  {
+   "n": 4,
+   "line": 2,
+   "setup": "MILORUN",
+   "sync": "spring",
+   "see": [
+    "milo",
+    "HOOK_POWER"
+   ],
+   "prim": "milo"
+  },
+  {
+   "n": 5,
+   "line": 3,
+   "setup": "HEROCU",
+   "sync": "best",
+   "see": [
+    "hero"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 6,
+   "line": 4,
+   "setup": "HEROCU",
+   "sync": "Nobody",
+   "see": [
+    "hero"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 7,
+   "line": 5,
+   "setup": "OTS",
+   "sync": "can't",
+   "see": [
+    "hero",
+    "HOOK_POWER"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 8,
+   "line": 6,
+   "setup": "LINEUP",
+   "sync": "picked",
+   "see": [
+    "hero",
+    "kk",
+    "ka",
+    "kc",
+    "kd",
+    "ke"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 9,
+   "line": 7,
+   "setup": "TOWN",
+   "sync": "tag",
+   "see": [
+    "kc",
+    "ka",
+    "kb",
+    "milo",
+    "HOOK_POWER"
+   ],
+   "prim": "all"
+  },
+  {
+   "n": 10,
+   "line": 8,
+   "setup": "BLOCK",
+   "sync": "sleep",
+   "see": [
+    "kb",
+    "mom"
+   ],
+   "prim": "kb"
+  },
+  {
+   "n": 11,
+   "line": 9,
+   "setup": "BANNER",
+   "sync": "left",
+   "see": [
+    "banner"
+   ],
+   "prim": "banner"
+  },
+  {
+   "n": 12,
+   "line": 10,
+   "setup": "CLASS",
+   "sync": "roll",
+   "see": [
+    "teacher",
+    "hero"
+   ],
+   "prim": "teacher"
+  },
+  {
+   "n": 13,
+   "line": 11,
+   "setup": "TEACHCU",
+   "sync": "Nobody",
+   "see": [
+    "teacher",
+    "glasses"
+   ],
+   "prim": "teacher"
+  },
+  {
+   "n": 14,
+   "line": 12,
+   "setup": "TEACHOTS",
+   "sync": "here",
+   "see": [
+    "teacher",
+    "hero"
+   ],
+   "prim": "teacher"
+  },
+  {
+   "n": 15,
+   "line": 13,
+   "setup": "CLASS",
+   "sync": "laughs",
+   "see": [
+    "teacher",
+    "hero"
+   ],
+   "prim": "teacher"
+  },
+  {
+   "n": 16,
+   "line": 14,
+   "setup": "CAKE",
+   "sync": "twelve",
+   "see": [
+    "cake"
+   ],
+   "prim": "cake"
+  },
+  {
+   "n": 17,
+   "line": 15,
+   "setup": "TABLE",
+   "sync": "born",
+   "see": [
+    "hero",
+    "grandma",
+    "cake"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 18,
+   "line": 16,
+   "setup": "PICK",
+   "sync": "Milo",
+   "see": [
+    "milo",
+    "hero"
+   ],
+   "prim": "milo"
+  },
+  {
+   "n": 19,
+   "line": 17,
+   "setup": "MILOCU",
+   "sync": "pick",
+   "see": [
+    "milo"
+   ],
+   "prim": "milo"
+  },
+  {
+   "n": 20,
+   "line": 18,
+   "setup": "HEROCU2",
+   "sync": "Milo",
+   "see": [
+    "hero"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 21,
+   "line": 19,
+   "setup": "GROAN",
+   "sync": "nobody",
+   "see": [
+    "kc",
+    "kd",
+    "ke"
+   ],
+   "prim": "kc"
+  },
+  {
+   "n": 22,
+   "line": 20,
+   "setup": "KNEEL",
+   "sync": "grass",
+   "see": [
+    "milo"
+   ],
+   "prim": "milo"
+  },
+  {
+   "n": 23,
+   "line": 21,
+   "setup": "ANGEL",
+   "sync": "once",
+   "see": [
+    "milo"
+   ],
+   "prim": "milo"
+  },
+  {
+   "n": 24,
+   "line": 22,
+   "setup": "DOOR",
+   "sync": "inside",
+   "see": [
+    "grandma",
+    "hero"
+   ],
+   "prim": "grandma"
+  },
+  {
+   "n": 25,
+   "line": 23,
+   "setup": "GRANCU",
+   "sync": "here",
+   "see": [
+    "grandma"
+   ],
+   "prim": "grandma"
+  },
+  {
+   "n": 26,
+   "line": 24,
+   "setup": "DOOROUT",
+   "sync": "pick",
+   "see": [
+    "milo",
+    "hero"
+   ],
+   "prim": "milo"
+  },
+  {
+   "n": 27,
+   "line": 25,
+   "setup": "HEROIN",
+   "sync": "Milo",
+   "see": [
+    "hero"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 28,
+   "line": 26,
+   "setup": "DOOR",
+   "sync": "free",
+   "see": [
+    "hero",
+    "grandma"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 29,
+   "line": 27,
+   "setup": "HERORUN",
+   "sync": "sunset",
+   "see": [
+    "hero",
+    "HOOK_POWER"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 30,
+   "line": 28,
+   "setup": "HOOK",
+   "sync": "shakes",
+   "see": [
+    "HOOK_POWER",
+    "hero"
+   ],
+   "prim": "HOOK_POWER"
+  },
+  {
+   "n": 31,
+   "line": 29,
+   "setup": "HEROLOW",
+   "sync": "mountain",
+   "see": [
+    "HOOK_POWER",
+    "hero"
+   ],
+   "prim": "HOOK_POWER"
+  },
+  {
+   "n": 32,
+   "line": 30,
+   "setup": "EYES",
+   "sync": "ice",
+   "see": [
+    "HOOK_POWER"
+   ],
+   "prim": "HOOK_POWER"
+  },
+  {
+   "n": 33,
+   "line": 31,
+   "setup": "RUNKID",
+   "sync": "Crack",
+   "see": [
+    "kg",
+    "HOOK_POWER"
+   ],
+   "prim": "kg"
+  },
+  {
+   "n": 34,
+   "line": 32,
+   "setup": "HEROLOW",
+   "sync": "roars",
+   "see": [
+    "HOOK_POWER",
+    "hero"
+   ],
+   "prim": "HOOK_POWER"
+  },
+  {
+   "n": 35,
+   "line": 33,
+   "setup": "MOUTH",
+   "sync": "NOBODY",
+   "see": [
+    "HOOK_POWER"
+   ],
+   "prim": "HOOK_POWER"
+  },
+  {
+   "n": 36,
+   "line": 34,
+   "setup": "OTS",
+   "sync": "apart",
+   "see": [
+    "hero",
+    "HOOK_POWER"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 37,
+   "line": 35,
+   "setup": "WHISPER",
+   "sync": "escapes",
+   "see": [
+    "hero",
+    "kc",
+    "ke"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 38,
+   "line": 36,
+   "setup": "SUN",
+   "sync": "mountain",
+   "see": [
+    "sun"
+   ],
+   "prim": "sun"
+  },
+  {
+   "n": 39,
+   "line": 37,
+   "setup": "MILORUN",
+   "sync": "last",
+   "see": [
+    "milo",
+    "HOOK_POWER"
+   ],
+   "prim": "milo"
+  },
+  {
+   "n": 40,
+   "line": 38,
+   "setup": "MOUTH",
+   "sync": "MILO",
+   "see": [
+    "HOOK_POWER"
+   ],
+   "prim": "HOOK_POWER"
+  },
+  {
+   "n": 41,
+   "line": 39,
+   "setup": "HIT",
+   "sync": "Crack",
+   "see": [
+    "milo"
+   ],
+   "prim": "milo"
+  },
+  {
+   "n": 42,
+   "line": 40,
+   "setup": "WHISTLE",
+   "sync": "seconds",
+   "see": [
+    "dad",
+    "whistle"
+   ],
+   "prim": "dad"
+  },
+  {
+   "n": 43,
+   "line": 41,
+   "setup": "HAND",
+   "sync": "never",
+   "see": [
+    "hero",
+    "milo"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 44,
+   "line": 42,
+   "setup": "EYES",
+   "sync": "again",
+   "see": [
+    "HOOK_POWER"
+   ],
+   "prim": "HOOK_POWER"
+  },
+  {
+   "n": 45,
+   "line": 43,
+   "setup": "LEANLOW",
+   "sync": "NOBODY",
+   "see": [
+    "hero",
+    "LEAN_DOWN"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 46,
+   "line": 44,
+   "setup": "HEROCU",
+   "sync": "threat",
+   "see": [
+    "hero"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 47,
+   "line": 45,
+   "setup": "LEANLOW",
+   "sync": "me",
+   "see": [
+    "hero",
+    "LEAN_DOWN"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 48,
+   "line": 46,
+   "setup": "HEROIN",
+   "sync": "twelve",
+   "see": [
+    "hero"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 49,
+   "line": 47,
+   "setup": "HUNCH",
+   "sync": "hunting",
+   "see": [
+    "TIRED_HUNCH"
+   ],
+   "prim": "TIRED_HUNCH"
+  },
+  {
+   "n": 50,
+   "line": 48,
+   "setup": "ITMARK",
+   "sync": "It",
+   "see": [
+    "IT_MARK"
+   ],
+   "prim": "IT_MARK"
+  },
+  {
+   "n": 51,
+   "line": 49,
+   "setup": "TOP",
+   "sync": "freeze",
+   "see": [
+    "hero",
+    "ka",
+    "kb",
+    "kc",
+    "kd",
+    "ke",
+    "kf",
+    "kg",
+    "kh",
+    "ki",
+    "milo"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 52,
+   "line": 50,
+   "setup": "HEROCU",
+   "sync": "winter",
+   "see": [
+    "hero"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 53,
+   "line": 51,
+   "setup": "HEROCU",
+   "sync": "me",
+   "see": [
+    "hero"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 54,
+   "line": 52,
+   "setup": "NAME",
+   "sync": "name",
+   "see": [
+    "hero"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 55,
+   "line": 53,
+   "setup": "BANNER",
+   "sync": "left",
+   "see": [
+    "banner"
+   ],
+   "prim": "banner"
+  },
+  {
+   "n": 56,
+   "line": 54,
+   "setup": "TOWN",
+   "sync": "standing",
+   "see": [
+    "hero",
+    "HOOK_POWER"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 57,
+   "line": 55,
+   "setup": "HEROLOW",
+   "sync": "stay",
+   "see": [
+    "hero",
+    "HOOK_POWER"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 58,
+   "line": 56,
+   "setup": "HEROUP",
+   "sync": "Nobody's",
+   "see": [
+    "hero"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 59,
+   "line": 57,
+   "setup": "WHISTLE",
+   "sync": "blows",
+   "see": [
+    "dad",
+    "whistle"
+   ],
+   "prim": "dad"
+  },
+  {
+   "n": 60,
+   "line": 58,
+   "setup": "THAW",
+   "sync": "bursts",
+   "see": [
+    "hero",
+    "milo",
+    "ka",
+    "kb",
+    "kc",
+    "kd",
+    "ke"
+   ],
+   "prim": "all"
+  },
+  {
+   "n": 61,
+   "line": 59,
+   "setup": "KNEELG",
+   "sync": "smiles",
+   "see": [
+    "KNEEL_SMILE",
+    "hero"
+   ],
+   "prim": "KNEEL_SMILE"
+  },
+  {
+   "n": 62,
+   "line": 60,
+   "setup": "KNEELG",
+   "sync": "snow",
+   "see": [
+    "KNEEL_SMILE"
+   ],
+   "prim": "KNEEL_SMILE"
+  },
+  {
+   "n": 63,
+   "line": 61,
+   "setup": "SPRFALL",
+   "sync": "grass",
+   "see": [
+    "milo"
+   ],
+   "prim": "milo"
+  },
+  {
+   "n": 64,
+   "line": 62,
+   "setup": "SPRTOP",
+   "sync": "laughing",
+   "see": [
+    "milo"
+   ],
+   "prim": "milo"
+  },
+  {
+   "n": 65,
+   "line": 63,
+   "setup": "SPRTOP",
+   "sync": "pick",
+   "see": [
+    "milo"
+   ],
+   "prim": "milo"
+  },
+  {
+   "n": 66,
+   "line": 64,
+   "setup": "SPRTOP",
+   "sync": "back",
+   "see": [
+    "hero",
+    "milo"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 67,
+   "line": 65,
+   "setup": "GRANDOOR",
+   "sync": "door",
+   "see": [
+    "grandma"
+   ],
+   "prim": "grandma"
+  },
+  {
+   "n": 68,
+   "line": 66,
+   "setup": "GRANCU",
+   "sync": "surprised",
+   "see": [
+    "grandma"
+   ],
+   "prim": "grandma"
+  },
+  {
+   "n": 69,
+   "line": 67,
+   "setup": "SPRWIDE",
+   "sync": "freeze",
+   "see": [
+    "hero",
+    "milo",
+    "ka",
+    "kb",
+    "kc"
+   ],
+   "prim": "hero"
+  },
+  {
+   "n": 70,
+   "line": 68,
+   "setup": "SPRTOP",
+   "sync": "world",
+   "see": [
+    "hero",
+    "milo"
+   ],
+   "prim": "hero"
+  }
+ ],
+ "setups": [
+  "HOOK",
+  "EYES",
+  "RUNKID",
+  "MILORUN",
+  "HEROCU",
+  "OTS",
+  "LINEUP",
+  "TOWN",
+  "BLOCK",
+  "BANNER",
+  "CLASS",
+  "TEACHCU",
+  "TEACHOTS",
+  "CAKE",
+  "TABLE",
+  "PICK",
+  "MILOCU",
+  "HEROCU2",
+  "GROAN",
+  "KNEEL",
+  "ANGEL",
+  "DOOR",
+  "GRANCU",
+  "DOOROUT",
+  "HEROIN",
+  "HERORUN",
+  "HEROLOW",
+  "MOUTH",
+  "WHISPER",
+  "SUN",
+  "HIT",
+  "WHISTLE",
+  "HAND",
+  "LEANLOW",
+  "HUNCH",
+  "ITMARK",
+  "TOP",
+  "NAME",
+  "HEROUP",
+  "THAW",
+  "KNEELG",
+  "SPRFALL",
+  "SPRTOP",
+  "GRANDOOR",
+  "SPRWIDE"
+ ]
+}
