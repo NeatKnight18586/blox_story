@@ -255,3 +255,6 @@ After the hook: store6 port decision + C-NEW (Opus), then the approved NEW KITs,
 - Quick fixes fold INTO the Reel 3 session (no extra dressing round): tier haze ≈ 1/3 on wides; Roots camera with a town copy filling the background, the cart + photo wall toward the camera, warmer grass; Gold deck top warm (not snow), gold trims.
 - OWNER EXCEPTION: the Gold castle model 11882184982 may be TINTED warm sandstone/gold (material colour only; geometry untouched). Everything else from the Creator Store stays untouched.
 - The 3 market stalls (15147571772, 121199146595376, 184596492) were auto-picked; seen and accepted on the establish sheet.
+
+## STORYBOARD v1 APPROVED (owner, 2026-12-16 18:06)
+Mark approved board v1 (stories/last-floor/board/, commit f676dcb): 44 setups, layout.json = the contract. Next = ONE whole-reel render by COPYING the board (PROMPT-REEL-BOARD.md), then ONE fix list, ONE fix round, final. PROMPT-REEL3.md is superseded (its dressing fixes + voice alignment are folded into REEL-BOARD).
