@@ -120,7 +120,7 @@ export const SHOTS = {
 };
 
 // ---- CAMERA STANDARD (owner fix list C, docs/CAMERA.md): low camera, big people, dutch on hook + tension, push-out on the lonely beats, a foreground layer (over-the-shoulder cams), the sundial the only top-down ----
-const OTS_MAE = {from: 'hero', to: 'mae', back: 2.2, side: 1.1, up: .7, fov: 36}, OTS_HERO = {from: 'mae', to: 'hero', back: 1.1, side: -1.5, up: .9, fov: 40}, OTS_MED = {from: 'hero', to: 'medusa', back: 3.4, side: .9, up: 1.2, fov: 56, dy: 1};   // over-the-shoulder recipes (greek5 view.ots)
+const OTS_MAE = {from: 'hero', to: 'mae', back: 3.4, side: 1.9, up: .9, fov: 34}, OTS_HERO = {from: 'mae', to: 'hero', back: 1.1, side: -1.5, up: .9, fov: 40}, OTS_MED = {from: 'hero', to: 'medusa', back: 3.4, side: .9, up: 1.2, fov: 56, dy: 1};   // over-the-shoulder recipes (greek5 view.ots)
 const ROLL = {1: -10, 2: 9, 3: -12, 4: 8, 23: 10, 24: -9, 25: 8, 26: -10, 27: 9, 28: -8, 37: 10, 38: -10}, OUT = [22, 29, 30, 33];
 const setStage = (n, i, f) => { const v = SHOTS[n].views[i]; f(v); };
 setStage(16, 0, v => { v.ots = OTS_MAE; v.fg = true; delete v.face; });

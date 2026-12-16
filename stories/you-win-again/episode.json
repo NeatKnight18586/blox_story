@@ -3751,10 +3751,10 @@
       "ots": {
        "from": "hero",
        "to": "mae",
-       "back": 2.2,
-       "side": 1.1,
-       "up": 0.7,
-       "fov": 36
+       "back": 3.4,
+       "side": 1.9,
+       "up": 0.9,
+       "fov": 34
       },
       "stage": {
        "set": "HO",
@@ -7378,10 +7378,10 @@
       "ots": {
        "from": "hero",
        "to": "mae",
-       "back": 2.2,
-       "side": 1.1,
-       "up": 0.7,
-       "fov": 36
+       "back": 3.4,
+       "side": 1.9,
+       "up": 0.9,
+       "fov": 34
       },
       "stage": {
        "set": "HO",
