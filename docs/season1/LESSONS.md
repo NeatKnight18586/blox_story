@@ -7,7 +7,7 @@ Since late November we built tools instead of episodes: kits polished alone, tes
 - NO NEW KIT, LOOK-DEV OR TEST SHEET before the episode's whole reel exists. Anything missing goes on the fix list, shown with the closest existing shot.
 - ONE PIPELINE. New kits plug into brief2spec as opt-in presets (camera templates, locations, verbs); never a parallel shot system.
 - PREFLIGHT = grep docs/LIBRARY.md before building anything (the R6 acting library was rebuilt by mistake).
-- SCOPE: ≤ 45 setups (~80–110 cuts, see CAMERA.md), ≤ 4 locations; reuse sets and worlds first.
+- SCOPE: ≤ 45 setups (cuts ≈ 0.6–0.8 × voice seconds, a cut every ~1.0–1.6 s, see CAMERA.md), ≤ 4 locations; reuse sets and worlds first.
 - CAMERA: docs/CAMERA.md (house standard v2: Gneef pace + scale ladder + vertical 9:16 + angles carry meaning) is the camera for every episode; read it before any shot work.
 - STORYBOARD FIRST (owner 2026-12-16): docs/STORYBOARD.md. The chat session boards every setup as a projected layout (exact blocking + camera numbers in stories/<slug>/board/layout.json); the owner approves the board; Claude Code renders the reel by COPYING it, never by guessing cameras. The board is drawn ON the real world (world.json export), shown to the owner beside real-engine clay frames, and the render is held to it by a hard MATCH GATE. No manga effects.
 
