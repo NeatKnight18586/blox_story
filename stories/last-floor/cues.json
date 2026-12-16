@@ -1,2384 +1,2383 @@
 {
  "story": "last-floor",
- "audio": null,
- "synthetic": true,
- "duration": 120.443,
- "method": "SYNTHETIC placeholder (no voice): 3.3 words/s overall (word step 0.230 s), pauses comma 0.1 s, sentence 0.25 s, line 0.1 s, paragraph 0.45 s (stories/last-floor/make_cues.js); replaced by align.py when Mark records",
+ "audio": "voice.flac",
+ "duration": 114.729812,
+ "method": "sherpa-onnx zipformer-small-en + script DP + silence snap (scripts/v2/align.py)",
  "lines": [
   {
    "line": 1,
    "text": "In this town, how high you climb is who you are.",
-   "start": 0,
-   "end": 2.625,
+   "start": 0.0,
+   "end": 2.489,
    "words": [
     {
      "w": "In",
-     "start": 0,
-     "end": 0.22
+     "start": 0.0,
+     "end": 0.12
     },
     {
      "w": "this",
-     "start": 0.23,
-     "end": 0.45
+     "start": 0.12,
+     "end": 0.32
     },
     {
      "w": "town",
-     "start": 0.461,
-     "end": 0.681
+     "start": 0.32,
+     "end": 0.66
     },
     {
      "w": "how",
-     "start": 0.791,
-     "end": 1.011
+     "start": 0.854,
+     "end": 0.96
     },
     {
      "w": "high",
-     "start": 1.022,
-     "end": 1.242
+     "start": 0.96,
+     "end": 1.16
     },
     {
      "w": "you",
-     "start": 1.252,
-     "end": 1.472
+     "start": 1.16,
+     "end": 1.36
     },
     {
      "w": "climb",
-     "start": 1.483,
-     "end": 1.703
+     "start": 1.36,
+     "end": 1.72
     },
     {
      "w": "is",
-     "start": 1.713,
-     "end": 1.933
+     "start": 1.72,
+     "end": 1.92
     },
     {
      "w": "who",
-     "start": 1.944,
-     "end": 2.164
+     "start": 1.92,
+     "end": 2.12
     },
     {
      "w": "you",
-     "start": 2.174,
-     "end": 2.394
+     "start": 2.12,
+     "end": 2.32
     },
     {
      "w": "are",
-     "start": 2.405,
-     "end": 2.625
+     "start": 2.32,
+     "end": 2.489
     }
    ]
   },
   {
    "line": 2,
    "text": "I've never made it past the first leaf.",
-   "start": 2.985,
-   "end": 4.819,
+   "start": 2.919,
+   "end": 4.347,
    "words": [
     {
      "w": "I've",
-     "start": 2.985,
-     "end": 3.205
+     "start": 2.919,
+     "end": 2.96
     },
     {
      "w": "never",
-     "start": 3.216,
-     "end": 3.436
+     "start": 2.96,
+     "end": 3.2
     },
     {
      "w": "made",
-     "start": 3.446,
-     "end": 3.666
+     "start": 3.2,
+     "end": 3.32
     },
     {
      "w": "it",
-     "start": 3.677,
-     "end": 3.897
+     "start": 3.32,
+     "end": 3.48
     },
     {
      "w": "past",
-     "start": 3.907,
-     "end": 4.127
+     "start": 3.48,
+     "end": 3.64
     },
     {
      "w": "the",
-     "start": 4.138,
-     "end": 4.358
+     "start": 3.64,
+     "end": 3.8
     },
     {
      "w": "first",
-     "start": 4.368,
-     "end": 4.588
+     "start": 3.8,
+     "end": 4.08
     },
     {
      "w": "leaf",
-     "start": 4.599,
-     "end": 4.819
+     "start": 4.08,
+     "end": 4.347
     }
    ]
   },
   {
    "line": 3,
    "text": "Our beanstalk goes up through five clouds.",
-   "start": 5.529,
-   "end": 7.132,
+   "start": 4.917,
+   "end": 6.959,
    "words": [
     {
      "w": "Our",
-     "start": 5.529,
-     "end": 5.749
+     "start": 4.917,
+     "end": 5.24
     },
     {
      "w": "beanstalk",
-     "start": 5.76,
-     "end": 5.98
+     "start": 5.24,
+     "end": 5.52
     },
     {
      "w": "goes",
-     "start": 5.99,
-     "end": 6.21
+     "start": 5.52,
+     "end": 5.76
     },
     {
      "w": "up",
-     "start": 6.221,
-     "end": 6.441
+     "start": 5.76,
+     "end": 5.92
     },
     {
      "w": "through",
-     "start": 6.451,
-     "end": 6.671
+     "start": 5.92,
+     "end": 6.16
     },
     {
      "w": "five",
-     "start": 6.682,
-     "end": 6.902
+     "start": 6.16,
+     "end": 6.48
     },
     {
      "w": "clouds",
-     "start": 6.912,
-     "end": 7.132
+     "start": 6.48,
+     "end": 6.959
     }
    ]
   },
   {
    "line": 4,
    "text": "On your thirteenth birthday, you climb it. Once. In front of everyone.",
-   "start": 7.493,
-   "end": 10.848,
+   "start": 7.233,
+   "end": 10.589,
    "words": [
     {
      "w": "On",
-     "start": 7.493,
-     "end": 7.713
+     "start": 7.233,
+     "end": 7.253
     },
     {
      "w": "your",
-     "start": 7.723,
-     "end": 7.943
+     "start": 7.253,
+     "end": 7.36
     },
     {
      "w": "thirteenth",
-     "start": 7.954,
-     "end": 8.174
+     "start": 7.36,
+     "end": 7.8
     },
     {
      "w": "birthday",
-     "start": 8.184,
-     "end": 8.404
+     "start": 7.8,
+     "end": 8.216
     },
     {
      "w": "you",
-     "start": 8.515,
-     "end": 8.735
+     "start": 8.415,
+     "end": 8.48
     },
     {
      "w": "climb",
-     "start": 8.745,
-     "end": 8.965
+     "start": 8.48,
+     "end": 8.8
     },
     {
      "w": "it",
-     "start": 8.976,
-     "end": 9.196
+     "start": 8.8,
+     "end": 8.877
     },
     {
      "w": "Once",
-     "start": 9.456,
-     "end": 9.676
+     "start": 9.145,
+     "end": 9.518
     },
     {
      "w": "In",
-     "start": 9.937,
-     "end": 10.157
+     "start": 9.756,
+     "end": 9.776
     },
     {
      "w": "front",
-     "start": 10.167,
-     "end": 10.387
+     "start": 9.776,
+     "end": 10.0
     },
     {
      "w": "of",
-     "start": 10.398,
-     "end": 10.618
+     "start": 10.0,
+     "end": 10.12
     },
     {
      "w": "everyone",
-     "start": 10.628,
-     "end": 10.848
+     "start": 10.12,
+     "end": 10.589
     }
    ]
   },
   {
    "line": 5,
    "text": "Wherever you stop, that's you. For life.",
-   "start": 11.208,
-   "end": 13.161,
+   "start": 10.94,
+   "end": 13.123,
    "words": [
     {
      "w": "Wherever",
-     "start": 11.208,
-     "end": 11.428
+     "start": 10.94,
+     "end": 11.16
     },
     {
      "w": "you",
-     "start": 11.439,
-     "end": 11.659
+     "start": 11.16,
+     "end": 11.36
     },
     {
      "w": "stop",
-     "start": 11.669,
-     "end": 11.889
+     "start": 11.36,
+     "end": 11.63
     },
     {
      "w": "that's",
-     "start": 12,
-     "end": 12.22
+     "start": 11.886,
+     "end": 12.16
     },
     {
      "w": "you",
-     "start": 12.23,
-     "end": 12.45
+     "start": 12.16,
+     "end": 12.358
     },
     {
      "w": "For",
-     "start": 12.711,
-     "end": 12.931
+     "start": 12.663,
+     "end": 12.84
     },
     {
      "w": "life",
-     "start": 12.941,
-     "end": 13.161
+     "start": 12.84,
+     "end": 13.123
     }
    ]
   },
   {
    "line": 6,
    "text": "Mist kids live in shacks on the leaves.",
-   "start": 13.522,
-   "end": 15.355,
+   "start": 13.771,
+   "end": 15.431,
    "words": [
     {
      "w": "Mist",
-     "start": 13.522,
-     "end": 13.742
+     "start": 13.771,
+     "end": 13.92
     },
     {
      "w": "kids",
-     "start": 13.752,
-     "end": 13.972
+     "start": 13.92,
+     "end": 14.24
     },
     {
      "w": "live",
-     "start": 13.983,
-     "end": 14.203
+     "start": 14.24,
+     "end": 14.4
     },
     {
      "w": "in",
-     "start": 14.213,
-     "end": 14.433
+     "start": 14.4,
+     "end": 14.56
     },
     {
      "w": "shacks",
-     "start": 14.444,
-     "end": 14.664
+     "start": 14.56,
+     "end": 14.88
     },
     {
      "w": "on",
-     "start": 14.674,
-     "end": 14.894
+     "start": 14.88,
+     "end": 14.96
     },
     {
      "w": "the",
-     "start": 14.905,
-     "end": 15.125
+     "start": 14.96,
+     "end": 15.08
     },
     {
      "w": "leaves",
-     "start": 15.135,
-     "end": 15.355
+     "start": 15.08,
+     "end": 15.431
     }
    ]
   },
   {
    "line": 7,
    "text": "Rain kids have wet socks forever.",
-   "start": 15.716,
-   "end": 17.088,
+   "start": 15.71,
+   "end": 17.219,
    "words": [
     {
      "w": "Rain",
-     "start": 15.716,
-     "end": 15.936
+     "start": 15.71,
+     "end": 15.88
     },
     {
      "w": "kids",
-     "start": 15.946,
-     "end": 16.166
+     "start": 15.88,
+     "end": 16.16
     },
     {
      "w": "have",
-     "start": 16.177,
-     "end": 16.397
+     "start": 16.16,
+     "end": 16.32
     },
     {
      "w": "wet",
-     "start": 16.407,
-     "end": 16.627
+     "start": 16.32,
+     "end": 16.56
     },
     {
      "w": "socks",
-     "start": 16.638,
-     "end": 16.858
+     "start": 16.56,
+     "end": 17.04
     },
     {
      "w": "forever",
-     "start": 16.868,
-     "end": 17.088
+     "start": 17.04,
+     "end": 17.219
     }
    ]
   },
   {
    "line": 8,
    "text": "White cloud gets real houses. Gold cloud gets the sun.",
-   "start": 17.449,
-   "end": 19.993,
+   "start": 17.61,
+   "end": 20.386,
    "words": [
     {
      "w": "White",
-     "start": 17.449,
-     "end": 17.669
+     "start": 17.61,
+     "end": 17.76
     },
     {
      "w": "cloud",
-     "start": 17.679,
-     "end": 17.899
+     "start": 17.76,
+     "end": 18.08
     },
     {
      "w": "gets",
-     "start": 17.91,
-     "end": 18.13
+     "start": 18.08,
+     "end": 18.34
     },
     {
      "w": "real",
-     "start": 18.14,
-     "end": 18.36
+     "start": 18.34,
+     "end": 18.6
     },
     {
      "w": "houses",
-     "start": 18.371,
-     "end": 18.591
+     "start": 18.6,
+     "end": 18.952
     },
     {
      "w": "Gold",
-     "start": 18.851,
-     "end": 19.071
+     "start": 19.19,
+     "end": 19.44
     },
     {
      "w": "cloud",
-     "start": 19.082,
-     "end": 19.302
+     "start": 19.44,
+     "end": 19.76
     },
     {
      "w": "gets",
-     "start": 19.312,
-     "end": 19.532
+     "start": 19.76,
+     "end": 20.0
     },
     {
      "w": "the",
-     "start": 19.543,
-     "end": 19.763
+     "start": 20.0,
+     "end": 20.16
     },
     {
      "w": "sun",
-     "start": 19.773,
-     "end": 19.993
+     "start": 20.16,
+     "end": 20.386
     }
    ]
   },
   {
    "line": 9,
    "text": "Root kids get the mud.",
-   "start": 20.354,
-   "end": 21.495,
+   "start": 20.741,
+   "end": 21.942,
    "words": [
     {
      "w": "Root",
-     "start": 20.354,
-     "end": 20.574
+     "start": 20.741,
+     "end": 20.92
     },
     {
      "w": "kids",
-     "start": 20.584,
-     "end": 20.804
+     "start": 20.92,
+     "end": 21.32
     },
     {
      "w": "get",
-     "start": 20.815,
-     "end": 21.035
+     "start": 21.32,
+     "end": 21.52
     },
     {
      "w": "the",
-     "start": 21.045,
-     "end": 21.265
+     "start": 21.52,
+     "end": 21.68
     },
     {
      "w": "mud",
-     "start": 21.275,
-     "end": 21.495
+     "start": 21.68,
+     "end": 21.942
     }
    ]
   },
   {
    "line": 10,
    "text": "That's me.",
-   "start": 21.856,
-   "end": 22.306,
+   "start": 22.455,
+   "end": 22.838,
    "words": [
     {
      "w": "That's",
-     "start": 21.856,
-     "end": 22.076
+     "start": 22.455,
+     "end": 22.64
     },
     {
      "w": "me",
-     "start": 22.086,
-     "end": 22.306
+     "start": 22.64,
+     "end": 22.838
     }
    ]
   },
   {
    "line": 11,
    "text": "On my birthday, I climbed one leaf. Then I looked down.",
-   "start": 23.017,
-   "end": 25.892,
+   "start": 23.282,
+   "end": 25.958,
    "words": [
     {
      "w": "On",
-     "start": 23.017,
-     "end": 23.237
+     "start": 23.282,
+     "end": 23.302
     },
     {
      "w": "my",
-     "start": 23.247,
-     "end": 23.467
+     "start": 23.302,
+     "end": 23.44
     },
     {
      "w": "birthday",
-     "start": 23.478,
-     "end": 23.698
+     "start": 23.44,
+     "end": 23.92
     },
     {
      "w": "I",
-     "start": 23.808,
-     "end": 24.028
+     "start": 23.92,
+     "end": 24.12
     },
     {
      "w": "climbed",
-     "start": 24.039,
-     "end": 24.259
+     "start": 24.12,
+     "end": 24.52
     },
     {
      "w": "one",
-     "start": 24.269,
-     "end": 24.489
-    },
-    {
-     "w": "leaf",
-     "start": 24.5,
+     "start": 24.52,
      "end": 24.72
     },
     {
+     "w": "leaf",
+     "start": 24.72,
+     "end": 25.025
+    },
+    {
      "w": "Then",
-     "start": 24.98,
-     "end": 25.2
+     "start": 25.343,
+     "end": 25.363
     },
     {
      "w": "I",
-     "start": 25.211,
-     "end": 25.431
+     "start": 25.363,
+     "end": 25.52
     },
     {
      "w": "looked",
-     "start": 25.441,
-     "end": 25.661
+     "start": 25.52,
+     "end": 25.76
     },
     {
      "w": "down",
-     "start": 25.672,
-     "end": 25.892
+     "start": 25.76,
+     "end": 25.958
     }
    ]
   },
   {
    "line": 12,
    "text": "My mom had to come get me. With a ladder.",
-   "start": 26.252,
-   "end": 28.797,
+   "start": 26.344,
+   "end": 28.087,
    "words": [
     {
      "w": "My",
-     "start": 26.252,
-     "end": 26.472
+     "start": 26.344,
+     "end": 26.4
     },
     {
      "w": "mom",
-     "start": 26.483,
-     "end": 26.703
+     "start": 26.4,
+     "end": 26.6
     },
     {
      "w": "had",
-     "start": 26.713,
-     "end": 26.933
+     "start": 26.6,
+     "end": 26.76
     },
     {
      "w": "to",
-     "start": 26.944,
-     "end": 27.164
+     "start": 26.76,
+     "end": 26.84
     },
     {
      "w": "come",
-     "start": 27.174,
-     "end": 27.394
+     "start": 26.84,
+     "end": 27.04
     },
     {
      "w": "get",
-     "start": 27.405,
-     "end": 27.625
+     "start": 27.04,
+     "end": 27.24
     },
     {
      "w": "me",
-     "start": 27.635,
-     "end": 27.855
+     "start": 27.24,
+     "end": 27.291
     },
     {
      "w": "With",
-     "start": 28.116,
-     "end": 28.336
+     "start": 27.546,
+     "end": 27.6
     },
     {
      "w": "a",
-     "start": 28.346,
-     "end": 28.566
+     "start": 27.6,
+     "end": 27.76
     },
     {
      "w": "ladder",
-     "start": 28.577,
-     "end": 28.797
+     "start": 27.76,
+     "end": 28.087
     }
    ]
   },
   {
    "line": 13,
    "text": "But down here, you notice things.",
-   "start": 29.507,
-   "end": 30.98,
+   "start": 28.591,
+   "end": 30.188,
    "words": [
     {
      "w": "But",
-     "start": 29.507,
-     "end": 29.727
+     "start": 28.591,
+     "end": 28.611
     },
     {
      "w": "down",
-     "start": 29.738,
-     "end": 29.958
+     "start": 28.611,
+     "end": 28.88
     },
     {
      "w": "here",
-     "start": 29.968,
-     "end": 30.188
+     "start": 28.88,
+     "end": 29.172
     },
     {
      "w": "you",
-     "start": 30.299,
-     "end": 30.519
+     "start": 29.382,
+     "end": 29.48
     },
     {
      "w": "notice",
-     "start": 30.529,
-     "end": 30.749
+     "start": 29.48,
+     "end": 29.92
     },
     {
      "w": "things",
-     "start": 30.76,
-     "end": 30.98
+     "start": 29.92,
+     "end": 30.188
     }
    ]
   },
   {
    "line": 14,
    "text": "The stalk hums when you touch it.",
-   "start": 31.34,
-   "end": 32.943,
+   "start": 30.528,
+   "end": 31.817,
    "words": [
     {
      "w": "The",
-     "start": 31.34,
-     "end": 31.56
+     "start": 30.528,
+     "end": 30.56
     },
     {
      "w": "stalk",
-     "start": 31.571,
-     "end": 31.791
+     "start": 30.56,
+     "end": 30.92
     },
     {
      "w": "hums",
-     "start": 31.801,
-     "end": 32.021
+     "start": 30.92,
+     "end": 31.24
     },
     {
      "w": "when",
-     "start": 32.032,
-     "end": 32.252
+     "start": 31.24,
+     "end": 31.36
     },
     {
      "w": "you",
-     "start": 32.262,
-     "end": 32.482
+     "start": 31.36,
+     "end": 31.52
     },
     {
      "w": "touch",
-     "start": 32.493,
-     "end": 32.713
+     "start": 31.52,
+     "end": 31.76
     },
     {
      "w": "it",
-     "start": 32.723,
-     "end": 32.943
+     "start": 31.76,
+     "end": 31.817
     }
    ]
   },
   {
    "line": 15,
    "text": "The puddles shake every time someone climbs.",
-   "start": 33.303,
-   "end": 34.906,
+   "start": 32.133,
+   "end": 34.095,
    "words": [
     {
      "w": "The",
-     "start": 33.303,
-     "end": 33.523
+     "start": 32.133,
+     "end": 32.153
     },
     {
      "w": "puddles",
-     "start": 33.534,
-     "end": 33.754
+     "start": 32.153,
+     "end": 32.56
     },
     {
      "w": "shake",
-     "start": 33.764,
-     "end": 33.984
+     "start": 32.56,
+     "end": 32.84
     },
     {
      "w": "every",
-     "start": 33.995,
-     "end": 34.215
+     "start": 32.84,
+     "end": 33.08
     },
     {
      "w": "time",
-     "start": 34.225,
-     "end": 34.445
+     "start": 33.08,
+     "end": 33.32
     },
     {
      "w": "someone",
-     "start": 34.456,
-     "end": 34.676
+     "start": 33.32,
+     "end": 33.68
     },
     {
      "w": "climbs",
-     "start": 34.686,
-     "end": 34.906
+     "start": 33.68,
+     "end": 34.095
     }
    ]
   },
   {
    "line": 16,
    "text": "And in every birthday photo on the town wall, the stalk leans a little more.",
-   "start": 35.267,
-   "end": 38.814,
+   "start": 34.438,
+   "end": 38.181,
    "words": [
     {
      "w": "And",
-     "start": 35.267,
-     "end": 35.487
+     "start": 34.438,
+     "end": 34.458
     },
     {
      "w": "in",
-     "start": 35.497,
-     "end": 35.717
+     "start": 34.458,
+     "end": 34.6
     },
     {
      "w": "every",
-     "start": 35.728,
-     "end": 35.948
+     "start": 34.6,
+     "end": 34.88
     },
     {
      "w": "birthday",
-     "start": 35.958,
-     "end": 36.178
+     "start": 34.88,
+     "end": 35.28
     },
     {
      "w": "photo",
-     "start": 36.189,
-     "end": 36.409
+     "start": 35.28,
+     "end": 35.6
     },
     {
      "w": "on",
-     "start": 36.419,
-     "end": 36.639
+     "start": 35.6,
+     "end": 35.68
     },
     {
      "w": "the",
-     "start": 36.65,
-     "end": 36.87
+     "start": 35.68,
+     "end": 35.8
     },
     {
      "w": "town",
-     "start": 36.88,
-     "end": 37.1
+     "start": 35.8,
+     "end": 36.12
     },
     {
      "w": "wall",
-     "start": 37.111,
-     "end": 37.331
+     "start": 36.12,
+     "end": 36.37
     },
     {
      "w": "the",
-     "start": 37.441,
-     "end": 37.661
+     "start": 36.626,
+     "end": 36.68
     },
     {
      "w": "stalk",
-     "start": 37.672,
-     "end": 37.892
+     "start": 36.68,
+     "end": 37.04
     },
     {
      "w": "leans",
-     "start": 37.902,
-     "end": 38.122
+     "start": 37.04,
+     "end": 37.48
     },
     {
      "w": "a",
-     "start": 38.133,
-     "end": 38.353
+     "start": 37.48,
+     "end": 37.64
     },
     {
      "w": "little",
-     "start": 38.363,
-     "end": 38.583
+     "start": 37.64,
+     "end": 37.92
     },
     {
      "w": "more",
-     "start": 38.594,
-     "end": 38.814
+     "start": 37.92,
+     "end": 38.181
     }
    ]
   },
   {
    "line": 17,
    "text": "Nobody climbs past Gold.",
-   "start": 39.524,
-   "end": 40.436,
+   "start": 38.717,
+   "end": 39.976,
    "words": [
     {
      "w": "Nobody",
-     "start": 39.524,
-     "end": 39.744
+     "start": 38.717,
+     "end": 39.04
     },
     {
      "w": "climbs",
-     "start": 39.755,
-     "end": 39.975
+     "start": 39.04,
+     "end": 39.36
     },
     {
      "w": "past",
-     "start": 39.985,
-     "end": 40.205
+     "start": 39.36,
+     "end": 39.68
     },
     {
      "w": "Gold",
-     "start": 40.216,
-     "end": 40.436
+     "start": 39.68,
+     "end": 39.976
     }
    ]
   },
   {
    "line": 18,
    "text": "Above Gold is the Last Floor. And above that, the giant.",
-   "start": 40.796,
-   "end": 43.671,
+   "start": 40.245,
+   "end": 43.394,
    "words": [
     {
      "w": "Above",
-     "start": 40.796,
-     "end": 41.016
+     "start": 40.245,
+     "end": 40.52
     },
     {
      "w": "Gold",
-     "start": 41.027,
-     "end": 41.247
+     "start": 40.52,
+     "end": 40.84
     },
     {
      "w": "is",
-     "start": 41.257,
-     "end": 41.477
+     "start": 40.84,
+     "end": 41.0
     },
     {
      "w": "the",
-     "start": 41.488,
-     "end": 41.708
+     "start": 41.0,
+     "end": 41.16
     },
     {
      "w": "Last",
-     "start": 41.718,
-     "end": 41.938
+     "start": 41.16,
+     "end": 41.48
     },
     {
      "w": "Floor",
-     "start": 41.949,
-     "end": 42.169
+     "start": 41.48,
+     "end": 41.85
     },
     {
      "w": "And",
-     "start": 42.429,
-     "end": 42.649
+     "start": 42.1,
+     "end": 42.12
     },
     {
      "w": "above",
-     "start": 42.66,
-     "end": 42.88
+     "start": 42.12,
+     "end": 42.44
     },
     {
      "w": "that",
-     "start": 42.89,
-     "end": 43.11
+     "start": 42.44,
+     "end": 42.632
     },
     {
      "w": "the",
-     "start": 43.221,
-     "end": 43.441
+     "start": 42.847,
+     "end": 43.0
     },
     {
      "w": "giant",
-     "start": 43.451,
-     "end": 43.671
+     "start": 43.0,
+     "end": 43.394
     }
    ]
   },
   {
    "line": 19,
    "text": "Climb too high, and a hand the size of a barn reaches out of the clouds.",
-   "start": 44.031,
-   "end": 47.809,
+   "start": 43.764,
+   "end": 46.912,
    "words": [
     {
      "w": "Climb",
-     "start": 44.031,
-     "end": 44.251
+     "start": 43.764,
+     "end": 43.96
     },
     {
      "w": "too",
-     "start": 44.262,
-     "end": 44.482
+     "start": 43.96,
+     "end": 44.2
     },
     {
      "w": "high",
-     "start": 44.492,
-     "end": 44.712
+     "start": 44.2,
+     "end": 44.465
     },
     {
      "w": "and",
-     "start": 44.823,
-     "end": 45.043
+     "start": 44.648,
+     "end": 44.668
     },
     {
      "w": "a",
-     "start": 45.053,
-     "end": 45.273
+     "start": 44.668,
+     "end": 44.8
     },
     {
      "w": "hand",
-     "start": 45.284,
-     "end": 45.504
+     "start": 44.8,
+     "end": 45.0
     },
     {
      "w": "the",
-     "start": 45.514,
-     "end": 45.734
+     "start": 45.0,
+     "end": 45.12
     },
     {
      "w": "size",
-     "start": 45.745,
-     "end": 45.965
+     "start": 45.12,
+     "end": 45.36
     },
     {
      "w": "of",
-     "start": 45.975,
-     "end": 46.195
+     "start": 45.36,
+     "end": 45.48
     },
     {
      "w": "a",
-     "start": 46.206,
-     "end": 46.426
+     "start": 45.48,
+     "end": 45.6
     },
     {
      "w": "barn",
-     "start": 46.436,
-     "end": 46.656
+     "start": 45.6,
+     "end": 45.92
     },
     {
      "w": "reaches",
-     "start": 46.667,
-     "end": 46.887
+     "start": 45.92,
+     "end": 46.24
     },
     {
      "w": "out",
-     "start": 46.897,
-     "end": 47.117
+     "start": 46.24,
+     "end": 46.36
     },
     {
      "w": "of",
-     "start": 47.128,
-     "end": 47.348
+     "start": 46.36,
+     "end": 46.44
     },
     {
      "w": "the",
-     "start": 47.358,
-     "end": 47.578
+     "start": 46.44,
+     "end": 46.56
     },
     {
      "w": "clouds",
-     "start": 47.589,
-     "end": 47.809
+     "start": 46.56,
+     "end": 46.912
     }
    ]
   },
   {
    "line": 20,
    "text": "It plucks you off and sets you down in the hay. With me.",
-   "start": 48.169,
-   "end": 51.405,
+   "start": 47.184,
+   "end": 49.579,
    "words": [
     {
      "w": "It",
-     "start": 48.169,
-     "end": 48.389
+     "start": 47.184,
+     "end": 47.204
     },
     {
      "w": "plucks",
-     "start": 48.4,
-     "end": 48.62
+     "start": 47.204,
+     "end": 47.52
     },
     {
      "w": "you",
-     "start": 48.63,
-     "end": 48.85
+     "start": 47.52,
+     "end": 47.68
     },
     {
      "w": "off",
-     "start": 48.861,
-     "end": 49.081
+     "start": 47.68,
+     "end": 47.84
     },
     {
      "w": "and",
-     "start": 49.091,
-     "end": 49.311
+     "start": 47.84,
+     "end": 48.0
     },
     {
      "w": "sets",
-     "start": 49.322,
-     "end": 49.542
+     "start": 48.0,
+     "end": 48.2
     },
     {
      "w": "you",
-     "start": 49.552,
-     "end": 49.772
+     "start": 48.2,
+     "end": 48.36
     },
     {
      "w": "down",
-     "start": 49.783,
-     "end": 50.003
+     "start": 48.36,
+     "end": 48.52
     },
     {
      "w": "in",
-     "start": 50.013,
-     "end": 50.233
+     "start": 48.52,
+     "end": 48.64
     },
     {
      "w": "the",
-     "start": 50.244,
-     "end": 50.464
+     "start": 48.64,
+     "end": 48.76
     },
     {
      "w": "hay",
-     "start": 50.474,
-     "end": 50.694
+     "start": 48.76,
+     "end": 48.928
     },
     {
      "w": "With",
-     "start": 50.955,
-     "end": 51.175
+     "start": 49.191,
+     "end": 49.36
     },
     {
      "w": "me",
-     "start": 51.185,
-     "end": 51.405
+     "start": 49.36,
+     "end": 49.579
     }
    ]
   },
   {
    "line": 21,
    "text": "They call it getting thrown down. Nothing is worse.",
-   "start": 51.766,
-   "end": 54.079,
+   "start": 49.976,
+   "end": 52.321,
    "words": [
     {
      "w": "They",
-     "start": 51.766,
-     "end": 51.986
+     "start": 49.976,
+     "end": 49.996
     },
     {
      "w": "call",
-     "start": 51.996,
-     "end": 52.216
+     "start": 49.996,
+     "end": 50.16
     },
     {
      "w": "it",
-     "start": 52.227,
-     "end": 52.447
+     "start": 50.16,
+     "end": 50.32
     },
     {
      "w": "getting",
-     "start": 52.457,
-     "end": 52.677
+     "start": 50.32,
+     "end": 50.56
     },
     {
      "w": "thrown",
-     "start": 52.688,
-     "end": 52.908
+     "start": 50.56,
+     "end": 50.96
     },
     {
      "w": "down",
-     "start": 52.918,
-     "end": 53.138
+     "start": 50.96,
+     "end": 51.215
     },
     {
      "w": "Nothing",
-     "start": 53.398,
-     "end": 53.618
+     "start": 51.478,
+     "end": 51.8
     },
     {
      "w": "is",
-     "start": 53.629,
-     "end": 53.849
+     "start": 51.8,
+     "end": 52.04
     },
     {
      "w": "worse",
-     "start": 53.859,
-     "end": 54.079
+     "start": 52.04,
+     "end": 52.321
     }
    ]
   },
   {
    "line": 22,
    "text": "Then there's Crest.",
-   "start": 54.79,
-   "end": 55.471,
+   "start": 52.812,
+   "end": 53.865,
    "words": [
     {
      "w": "Then",
-     "start": 54.79,
-     "end": 55.01
+     "start": 52.812,
+     "end": 53.091
     },
     {
      "w": "there's",
-     "start": 55.02,
-     "end": 55.24
+     "start": 53.272,
+     "end": 53.48
     },
     {
      "w": "Crest",
-     "start": 55.251,
-     "end": 55.471
+     "start": 53.48,
+     "end": 53.865
     }
    ]
   },
   {
    "line": 23,
    "text": "Crest reached Gold. Highest climb in a hundred years.",
-   "start": 55.831,
-   "end": 58.145,
+   "start": 54.206,
+   "end": 57.004,
    "words": [
     {
      "w": "Crest",
-     "start": 55.831,
-     "end": 56.051
+     "start": 54.206,
+     "end": 54.56
     },
     {
      "w": "reached",
-     "start": 56.062,
-     "end": 56.282
+     "start": 54.56,
+     "end": 54.96
     },
     {
      "w": "Gold",
-     "start": 56.292,
-     "end": 56.512
+     "start": 54.96,
+     "end": 55.262
     },
     {
      "w": "Highest",
-     "start": 56.773,
-     "end": 56.993
+     "start": 55.529,
+     "end": 55.84
     },
     {
      "w": "climb",
-     "start": 57.003,
-     "end": 57.223
+     "start": 55.84,
+     "end": 56.12
     },
     {
      "w": "in",
-     "start": 57.234,
-     "end": 57.454
+     "start": 56.12,
+     "end": 56.24
     },
     {
      "w": "a",
-     "start": 57.464,
-     "end": 57.684
+     "start": 56.24,
+     "end": 56.4
     },
     {
      "w": "hundred",
-     "start": 57.695,
-     "end": 57.915
+     "start": 56.4,
+     "end": 56.68
     },
     {
      "w": "years",
-     "start": 57.925,
-     "end": 58.145
+     "start": 56.68,
+     "end": 57.004
     }
    ]
   },
   {
    "line": 24,
    "text": "He built a palace up there. Then a pool.",
-   "start": 58.506,
-   "end": 60.82,
+   "start": 57.305,
+   "end": 59.005,
    "words": [
     {
      "w": "He",
-     "start": 58.506,
-     "end": 58.726
+     "start": 57.305,
+     "end": 57.325
     },
     {
      "w": "built",
-     "start": 58.736,
-     "end": 58.956
+     "start": 57.325,
+     "end": 57.48
     },
     {
      "w": "a",
-     "start": 58.967,
-     "end": 59.187
+     "start": 57.48,
+     "end": 57.6
     },
     {
      "w": "palace",
-     "start": 59.197,
-     "end": 59.417
+     "start": 57.6,
+     "end": 57.96
     },
     {
      "w": "up",
-     "start": 59.428,
-     "end": 59.648
+     "start": 57.96,
+     "end": 58.12
     },
     {
      "w": "there",
-     "start": 59.658,
-     "end": 59.878
+     "start": 58.12,
+     "end": 58.278
     },
     {
      "w": "Then",
-     "start": 60.139,
-     "end": 60.359
+     "start": 58.502,
+     "end": 58.56
     },
     {
      "w": "a",
-     "start": 60.369,
-     "end": 60.589
+     "start": 58.56,
+     "end": 58.68
     },
     {
      "w": "pool",
-     "start": 60.6,
-     "end": 60.82
+     "start": 58.68,
+     "end": 59.005
     }
    ]
   },
   {
    "line": 25,
    "text": "Next, he says, the Last Floor. Then the sky.",
-   "start": 61.18,
-   "end": 63.694,
+   "start": 59.333,
+   "end": 62.272,
    "words": [
     {
      "w": "Next",
-     "start": 61.18,
-     "end": 61.4
+     "start": 59.333,
+     "end": 59.64
     },
     {
      "w": "he",
-     "start": 61.511,
-     "end": 61.731
+     "start": 59.64,
+     "end": 59.84
     },
     {
      "w": "says",
-     "start": 61.741,
-     "end": 61.961
+     "start": 59.84,
+     "end": 60.132
     },
     {
      "w": "the",
-     "start": 62.072,
-     "end": 62.292
+     "start": 60.334,
+     "end": 60.4
     },
     {
      "w": "Last",
-     "start": 62.302,
-     "end": 62.522
+     "start": 60.4,
+     "end": 60.72
     },
     {
      "w": "Floor",
-     "start": 62.533,
-     "end": 62.753
+     "start": 60.72,
+     "end": 61.085
     },
     {
      "w": "Then",
-     "start": 63.013,
-     "end": 63.233
+     "start": 61.327,
+     "end": 61.6
     },
     {
      "w": "the",
-     "start": 63.244,
-     "end": 63.464
+     "start": 61.6,
+     "end": 61.84
     },
     {
      "w": "sky",
-     "start": 63.474,
-     "end": 63.694
+     "start": 61.84,
+     "end": 62.272
     }
    ]
   },
   {
    "line": 26,
    "text": "Kids say the giant always looks at me. Maybe I'm its son.",
-   "start": 64.055,
-   "end": 67.06,
+   "start": 62.864,
+   "end": 65.478,
    "words": [
     {
      "w": "Kids",
-     "start": 64.055,
-     "end": 64.275
+     "start": 62.864,
+     "end": 62.96
     },
     {
      "w": "say",
-     "start": 64.285,
-     "end": 64.505
+     "start": 62.96,
+     "end": 63.16
     },
     {
      "w": "the",
-     "start": 64.516,
-     "end": 64.736
+     "start": 63.16,
+     "end": 63.32
     },
     {
      "w": "giant",
-     "start": 64.746,
-     "end": 64.966
+     "start": 63.32,
+     "end": 63.68
     },
     {
      "w": "always",
-     "start": 64.976,
-     "end": 65.196
+     "start": 63.68,
+     "end": 64.0
     },
     {
      "w": "looks",
-     "start": 65.207,
-     "end": 65.427
+     "start": 64.0,
+     "end": 64.24
     },
     {
      "w": "at",
-     "start": 65.437,
-     "end": 65.657
+     "start": 64.24,
+     "end": 64.36
     },
     {
      "w": "me",
-     "start": 65.668,
-     "end": 65.888
+     "start": 64.36,
+     "end": 64.445
     },
     {
      "w": "Maybe",
-     "start": 66.148,
-     "end": 66.368
+     "start": 64.768,
+     "end": 64.88
     },
     {
      "w": "I'm",
-     "start": 66.379,
-     "end": 66.599
+     "start": 64.88,
+     "end": 65.08
     },
     {
      "w": "its",
-     "start": 66.609,
-     "end": 66.829
+     "start": 65.08,
+     "end": 65.36
     },
     {
      "w": "son",
-     "start": 66.84,
-     "end": 67.06
+     "start": 65.36,
+     "end": 65.478
     }
    ]
   },
   {
    "line": 27,
    "text": "I'm not. My dad sells turnips.",
-   "start": 67.42,
-   "end": 69.043,
+   "start": 65.847,
+   "end": 67.512,
    "words": [
     {
      "w": "I'm",
-     "start": 67.42,
-     "end": 67.64
+     "start": 65.847,
+     "end": 65.96
     },
     {
      "w": "not",
-     "start": 67.651,
-     "end": 67.871
+     "start": 65.96,
+     "end": 66.184
     },
     {
      "w": "My",
-     "start": 68.131,
-     "end": 68.351
+     "start": 66.506,
+     "end": 66.526
     },
     {
      "w": "dad",
-     "start": 68.362,
-     "end": 68.582
+     "start": 66.526,
+     "end": 66.8
     },
     {
      "w": "sells",
-     "start": 68.592,
-     "end": 68.812
+     "start": 66.8,
+     "end": 67.08
     },
     {
      "w": "turnips",
-     "start": 68.823,
-     "end": 69.043
+     "start": 67.08,
+     "end": 67.512
     }
    ]
   },
   {
    "line": 28,
    "text": "On Crest's big day, everyone climbed up to watch.",
-   "start": 69.753,
-   "end": 71.917,
+   "start": 67.96,
+   "end": 70.317,
    "words": [
     {
      "w": "On",
-     "start": 69.753,
-     "end": 69.973
+     "start": 67.96,
+     "end": 68.0
     },
     {
      "w": "Crest's",
-     "start": 69.984,
-     "end": 70.204
+     "start": 68.0,
+     "end": 68.44
     },
     {
      "w": "big",
-     "start": 70.214,
-     "end": 70.434
+     "start": 68.44,
+     "end": 68.72
     },
     {
      "w": "day",
-     "start": 70.445,
-     "end": 70.665
+     "start": 68.72,
+     "end": 68.917
     },
     {
      "w": "everyone",
-     "start": 70.775,
-     "end": 70.995
+     "start": 69.11,
+     "end": 69.44
     },
     {
      "w": "climbed",
-     "start": 71.006,
-     "end": 71.226
+     "start": 69.44,
+     "end": 69.76
     },
     {
      "w": "up",
-     "start": 71.236,
-     "end": 71.456
+     "start": 69.76,
+     "end": 69.88
     },
     {
      "w": "to",
-     "start": 71.467,
-     "end": 71.687
+     "start": 69.88,
+     "end": 70.04
     },
     {
      "w": "watch",
-     "start": 71.697,
-     "end": 71.917
+     "start": 70.04,
+     "end": 70.317
     }
    ]
   },
   {
    "line": 29,
    "text": "I stayed at the roots. And the roots were groaning.",
-   "start": 72.278,
-   "end": 74.822,
+   "start": 70.61,
+   "end": 72.739,
    "words": [
     {
      "w": "I",
-     "start": 72.278,
-     "end": 72.498
+     "start": 70.61,
+     "end": 70.64
     },
     {
      "w": "stayed",
-     "start": 72.508,
-     "end": 72.728
+     "start": 70.64,
+     "end": 70.92
     },
     {
      "w": "at",
-     "start": 72.739,
-     "end": 72.959
+     "start": 70.92,
+     "end": 71.04
     },
     {
      "w": "the",
-     "start": 72.969,
-     "end": 73.189
+     "start": 71.04,
+     "end": 71.12
     },
     {
      "w": "roots",
-     "start": 73.2,
-     "end": 73.42
+     "start": 71.12,
+     "end": 71.443
     },
     {
      "w": "And",
-     "start": 73.68,
-     "end": 73.9
+     "start": 71.718,
+     "end": 71.738
     },
     {
      "w": "the",
-     "start": 73.911,
-     "end": 74.131
+     "start": 71.738,
+     "end": 71.84
     },
     {
      "w": "roots",
-     "start": 74.141,
-     "end": 74.361
+     "start": 71.84,
+     "end": 72.16
     },
     {
      "w": "were",
-     "start": 74.372,
-     "end": 74.592
+     "start": 72.16,
+     "end": 72.32
     },
     {
      "w": "groaning",
-     "start": 74.602,
-     "end": 74.822
+     "start": 72.32,
+     "end": 72.739
     }
    ]
   },
   {
    "line": 30,
    "text": "The stalk bent. The clouds tilted. Crest's pool slid off.",
-   "start": 75.183,
-   "end": 77.977,
+   "start": 73.011,
+   "end": 76.3,
    "words": [
     {
      "w": "The",
-     "start": 75.183,
-     "end": 75.403
+     "start": 73.011,
+     "end": 73.04
     },
     {
      "w": "stalk",
-     "start": 75.413,
-     "end": 75.633
+     "start": 73.04,
+     "end": 73.44
     },
     {
      "w": "bent",
-     "start": 75.644,
-     "end": 75.864
+     "start": 73.44,
+     "end": 73.739
     },
     {
      "w": "The",
-     "start": 76.124,
-     "end": 76.344
+     "start": 73.934,
+     "end": 73.96
     },
     {
      "w": "clouds",
-     "start": 76.354,
-     "end": 76.574
+     "start": 73.96,
+     "end": 74.4
     },
     {
      "w": "tilted",
-     "start": 76.585,
-     "end": 76.805
+     "start": 74.4,
+     "end": 74.79
     },
     {
      "w": "Crest's",
-     "start": 77.065,
-     "end": 77.285
+     "start": 75.043,
+     "end": 75.4
     },
     {
      "w": "pool",
-     "start": 77.296,
-     "end": 77.516
+     "start": 75.4,
+     "end": 75.76
     },
     {
      "w": "slid",
-     "start": 77.526,
-     "end": 77.746
+     "start": 75.76,
+     "end": 76.12
     },
     {
      "w": "off",
-     "start": 77.757,
-     "end": 77.977
+     "start": 76.12,
+     "end": 76.3
     }
    ]
   },
   {
    "line": 31,
    "text": "Everybody panicked and climbed higher.",
-   "start": 78.337,
-   "end": 79.479,
+   "start": 76.606,
+   "end": 78.03,
    "words": [
     {
      "w": "Everybody",
-     "start": 78.337,
-     "end": 78.557
+     "start": 76.606,
+     "end": 77.0
     },
     {
      "w": "panicked",
-     "start": 78.568,
-     "end": 78.788
+     "start": 77.0,
+     "end": 77.32
     },
     {
      "w": "and",
-     "start": 78.798,
-     "end": 79.018
+     "start": 77.32,
+     "end": 77.44
     },
     {
      "w": "climbed",
-     "start": 79.029,
-     "end": 79.249
+     "start": 77.44,
+     "end": 77.8
     },
     {
      "w": "higher",
-     "start": 79.259,
-     "end": 79.479
+     "start": 77.8,
+     "end": 78.03
     }
    ]
   },
   {
    "line": 32,
    "text": "So for the first time in my life, I climbed.",
-   "start": 80.19,
-   "end": 82.584,
+   "start": 78.347,
+   "end": 80.306,
    "words": [
     {
      "w": "So",
-     "start": 80.19,
-     "end": 80.41
+     "start": 78.347,
+     "end": 78.367
     },
     {
      "w": "for",
-     "start": 80.42,
-     "end": 80.64
+     "start": 78.367,
+     "end": 78.48
     },
     {
      "w": "the",
-     "start": 80.651,
-     "end": 80.871
+     "start": 78.48,
+     "end": 78.6
     },
     {
      "w": "first",
-     "start": 80.881,
-     "end": 81.101
+     "start": 78.6,
+     "end": 78.84
     },
     {
      "w": "time",
-     "start": 81.112,
-     "end": 81.332
+     "start": 78.84,
+     "end": 79.04
     },
     {
      "w": "in",
-     "start": 81.342,
-     "end": 81.562
+     "start": 79.04,
+     "end": 79.16
     },
     {
      "w": "my",
-     "start": 81.573,
-     "end": 81.793
+     "start": 79.16,
+     "end": 79.32
     },
     {
      "w": "life",
-     "start": 81.803,
-     "end": 82.023
+     "start": 79.32,
+     "end": 79.529
     },
     {
      "w": "I",
-     "start": 82.134,
-     "end": 82.354
+     "start": 79.759,
+     "end": 79.88
     },
     {
      "w": "climbed",
-     "start": 82.364,
-     "end": 82.584
+     "start": 79.88,
+     "end": 80.306
     }
    ]
   },
   {
    "line": 33,
    "text": "Past Mist. Past Rain. I didn't look down once.",
-   "start": 82.945,
-   "end": 85.509,
+   "start": 80.571,
+   "end": 83.298,
    "words": [
     {
      "w": "Past",
-     "start": 82.945,
-     "end": 83.165
+     "start": 80.571,
+     "end": 80.88
     },
     {
      "w": "Mist",
-     "start": 83.175,
-     "end": 83.395
+     "start": 80.88,
+     "end": 81.214
     },
     {
      "w": "Past",
-     "start": 83.656,
-     "end": 83.876
+     "start": 81.41,
+     "end": 81.68
     },
     {
      "w": "Rain",
-     "start": 83.886,
-     "end": 84.106
+     "start": 81.68,
+     "end": 82.065
     },
     {
      "w": "I",
-     "start": 84.367,
-     "end": 84.587
+     "start": 82.348,
+     "end": 82.368
     },
     {
      "w": "didn't",
-     "start": 84.597,
-     "end": 84.817
+     "start": 82.368,
+     "end": 82.56
     },
     {
      "w": "look",
-     "start": 84.828,
-     "end": 85.048
+     "start": 82.56,
+     "end": 82.72
     },
     {
      "w": "down",
-     "start": 85.058,
-     "end": 85.278
+     "start": 82.72,
+     "end": 83.0
     },
     {
      "w": "once",
-     "start": 85.289,
-     "end": 85.509
+     "start": 83.0,
+     "end": 83.298
     }
    ]
   },
   {
    "line": 34,
    "text": "Okay, twice.",
-   "start": 85.869,
-   "end": 86.42,
+   "start": 83.559,
+   "end": 84.371,
    "words": [
     {
      "w": "Okay",
-     "start": 85.869,
-     "end": 86.089
+     "start": 83.559,
+     "end": 83.789
     },
     {
      "w": "twice",
-     "start": 86.2,
-     "end": 86.42
+     "start": 84.031,
+     "end": 84.371
     }
    ]
   },
   {
    "line": 35,
    "text": "At the Last Floor, I finally saw him.",
-   "start": 86.78,
-   "end": 88.713,
+   "start": 84.835,
+   "end": 86.632,
    "words": [
     {
      "w": "At",
-     "start": 86.78,
-     "end": 87
+     "start": 84.835,
+     "end": 84.855
     },
     {
      "w": "the",
-     "start": 87.011,
-     "end": 87.231
+     "start": 84.855,
+     "end": 84.96
     },
     {
      "w": "Last",
-     "start": 87.241,
-     "end": 87.461
+     "start": 84.96,
+     "end": 85.24
     },
     {
      "w": "Floor",
-     "start": 87.471,
-     "end": 87.691
+     "start": 85.24,
+     "end": 85.576
     },
     {
      "w": "I",
-     "start": 87.802,
-     "end": 88.022
+     "start": 85.763,
+     "end": 85.8
     },
     {
      "w": "finally",
-     "start": 88.032,
-     "end": 88.252
+     "start": 85.8,
+     "end": 86.28
     },
     {
      "w": "saw",
-     "start": 88.263,
-     "end": 88.483
+     "start": 86.28,
+     "end": 86.56
     },
     {
      "w": "him",
-     "start": 88.493,
-     "end": 88.713
+     "start": 86.56,
+     "end": 86.632
     }
    ]
   },
   {
    "line": 36,
    "text": "An old giant. Both arms around the stalk. Shaking.",
-   "start": 89.074,
-   "end": 91.638,
+   "start": 86.914,
+   "end": 89.83,
    "words": [
     {
      "w": "An",
-     "start": 89.074,
-     "end": 89.294
+     "start": 86.914,
+     "end": 87.04
     },
     {
      "w": "old",
-     "start": 89.304,
-     "end": 89.524
+     "start": 87.04,
+     "end": 87.36
     },
     {
      "w": "giant",
-     "start": 89.535,
-     "end": 89.755
+     "start": 87.36,
+     "end": 87.773
     },
     {
      "w": "Both",
-     "start": 90.015,
-     "end": 90.235
+     "start": 87.965,
+     "end": 88.2
     },
     {
      "w": "arms",
-     "start": 90.246,
-     "end": 90.466
+     "start": 88.2,
+     "end": 88.48
     },
     {
      "w": "around",
-     "start": 90.476,
-     "end": 90.696
+     "start": 88.48,
+     "end": 88.76
     },
     {
      "w": "the",
-     "start": 90.707,
-     "end": 90.927
+     "start": 88.76,
+     "end": 88.92
     },
     {
      "w": "stalk",
-     "start": 90.937,
-     "end": 91.157
+     "start": 88.92,
+     "end": 89.4
     },
     {
      "w": "Shaking",
-     "start": 91.418,
-     "end": 91.638
+     "start": 89.4,
+     "end": 89.83
     }
    ]
   },
   {
    "line": 37,
    "text": "He wasn't throwing kids down.",
-   "start": 91.998,
-   "end": 93.14,
+   "start": 90.184,
+   "end": 91.336,
    "words": [
     {
      "w": "He",
-     "start": 91.998,
-     "end": 92.218
+     "start": 90.184,
+     "end": 90.204
     },
     {
      "w": "wasn't",
-     "start": 92.229,
-     "end": 92.449
+     "start": 90.204,
+     "end": 90.44
     },
     {
      "w": "throwing",
-     "start": 92.459,
-     "end": 92.679
+     "start": 90.44,
+     "end": 90.76
     },
     {
      "w": "kids",
-     "start": 92.69,
-     "end": 92.91
+     "start": 90.76,
+     "end": 91.08
     },
     {
      "w": "down",
-     "start": 92.92,
-     "end": 93.14
+     "start": 91.08,
+     "end": 91.336
     }
    ]
   },
   {
    "line": 38,
    "text": "He was holding us up.",
-   "start": 93.501,
-   "end": 94.643,
+   "start": 91.567,
+   "end": 92.341,
    "words": [
     {
      "w": "He",
-     "start": 93.501,
-     "end": 93.721
+     "start": 91.567,
+     "end": 91.587
     },
     {
      "w": "was",
-     "start": 93.731,
-     "end": 93.951
+     "start": 91.587,
+     "end": 91.72
     },
     {
      "w": "holding",
-     "start": 93.962,
-     "end": 94.182
+     "start": 91.72,
+     "end": 92.04
     },
     {
      "w": "us",
-     "start": 94.192,
-     "end": 94.412
+     "start": 92.04,
+     "end": 92.24
     },
     {
      "w": "up",
-     "start": 94.423,
-     "end": 94.643
+     "start": 92.24,
+     "end": 92.341
     }
    ]
   },
   {
    "line": 39,
    "text": "And every climber made it heavier.",
-   "start": 95.003,
-   "end": 96.376,
+   "start": 92.624,
+   "end": 94.013,
    "words": [
     {
      "w": "And",
-     "start": 95.003,
-     "end": 95.223
+     "start": 92.624,
+     "end": 92.68
     },
     {
      "w": "every",
-     "start": 95.234,
-     "end": 95.454
+     "start": 92.68,
+     "end": 93.04
     },
     {
      "w": "climber",
-     "start": 95.464,
-     "end": 95.684
+     "start": 93.04,
+     "end": 93.44
     },
     {
      "w": "made",
-     "start": 95.695,
-     "end": 95.915
+     "start": 93.44,
+     "end": 93.56
     },
     {
      "w": "it",
-     "start": 95.925,
-     "end": 96.145
+     "start": 93.56,
+     "end": 93.72
     },
     {
      "w": "heavier",
-     "start": 96.156,
-     "end": 96.376
+     "start": 93.72,
+     "end": 94.013
     }
    ]
   },
   {
    "line": 40,
    "text": "So I did what root kids do best. I listened. Then I yelled.",
-   "start": 97.086,
-   "end": 100.572,
+   "start": 94.366,
+   "end": 97.523,
    "words": [
     {
      "w": "So",
-     "start": 97.086,
-     "end": 97.306
+     "start": 94.366,
+     "end": 94.4
     },
     {
      "w": "I",
-     "start": 97.317,
-     "end": 97.537
+     "start": 94.4,
+     "end": 94.56
     },
     {
      "w": "did",
-     "start": 97.547,
-     "end": 97.767
+     "start": 94.56,
+     "end": 94.76
     },
     {
      "w": "what",
-     "start": 97.778,
-     "end": 97.998
+     "start": 94.76,
+     "end": 94.92
     },
     {
      "w": "root",
-     "start": 98.008,
-     "end": 98.228
+     "start": 94.92,
+     "end": 95.16
     },
     {
      "w": "kids",
-     "start": 98.239,
-     "end": 98.459
+     "start": 95.16,
+     "end": 95.48
     },
     {
      "w": "do",
-     "start": 98.469,
-     "end": 98.689
+     "start": 95.48,
+     "end": 95.68
     },
     {
      "w": "best",
-     "start": 98.699,
-     "end": 98.919
+     "start": 95.68,
+     "end": 95.946
     },
     {
      "w": "I",
-     "start": 99.18,
-     "end": 99.4
+     "start": 96.202,
+     "end": 96.28
     },
     {
      "w": "listened",
-     "start": 99.41,
-     "end": 99.63
+     "start": 96.28,
+     "end": 96.673
     },
     {
      "w": "Then",
-     "start": 99.891,
-     "end": 100.111
+     "start": 96.953,
+     "end": 97.04
     },
     {
      "w": "I",
-     "start": 100.121,
-     "end": 100.341
+     "start": 97.04,
+     "end": 97.24
     },
     {
      "w": "yelled",
-     "start": 100.352,
-     "end": 100.572
+     "start": 97.24,
+     "end": 97.523
     }
    ]
   },
   {
    "line": 41,
    "text": "Everybody, down!",
-   "start": 100.932,
-   "end": 101.483,
+   "start": 97.795,
+   "end": 98.913,
    "words": [
     {
      "w": "Everybody",
-     "start": 100.932,
-     "end": 101.152
+     "start": 97.795,
+     "end": 98.296
     },
     {
      "w": "down",
-     "start": 101.263,
-     "end": 101.483
+     "start": 98.501,
+     "end": 98.913
     }
    ]
   },
   {
    "line": 42,
    "text": "A root kid at the top? They believed me.",
-   "start": 101.843,
-   "end": 104.157,
+   "start": 99.32,
+   "end": 101.093,
    "words": [
     {
      "w": "A",
-     "start": 101.843,
-     "end": 102.063
+     "start": 99.32,
+     "end": 99.34
     },
     {
      "w": "root",
-     "start": 102.074,
-     "end": 102.294
+     "start": 99.34,
+     "end": 99.56
     },
     {
      "w": "kid",
-     "start": 102.304,
-     "end": 102.524
+     "start": 99.56,
+     "end": 99.72
     },
     {
      "w": "at",
-     "start": 102.535,
-     "end": 102.755
+     "start": 99.72,
+     "end": 99.88
     },
     {
      "w": "the",
-     "start": 102.765,
-     "end": 102.985
+     "start": 99.88,
+     "end": 99.96
     },
     {
      "w": "top",
-     "start": 102.996,
-     "end": 103.216
+     "start": 99.96,
+     "end": 100.202
     },
     {
      "w": "They",
-     "start": 103.476,
-     "end": 103.696
+     "start": 100.529,
+     "end": 100.56
     },
     {
      "w": "believed",
-     "start": 103.707,
-     "end": 103.927
+     "start": 100.56,
+     "end": 101.0
     },
     {
      "w": "me",
-     "start": 103.937,
-     "end": 104.157
+     "start": 101.0,
+     "end": 101.093
     }
    ]
   },
   {
    "line": 43,
    "text": "The whole town climbed down. Everyone but Crest.",
-   "start": 104.518,
-   "end": 106.601,
+   "start": 101.372,
+   "end": 103.787,
    "words": [
     {
      "w": "The",
-     "start": 104.518,
-     "end": 104.738
+     "start": 101.372,
+     "end": 101.44
     },
     {
      "w": "whole",
-     "start": 104.748,
-     "end": 104.968
+     "start": 101.44,
+     "end": 101.64
     },
     {
      "w": "town",
-     "start": 104.979,
-     "end": 105.199
+     "start": 101.64,
+     "end": 101.96
     },
     {
      "w": "climbed",
-     "start": 105.209,
-     "end": 105.429
+     "start": 101.96,
+     "end": 102.4
     },
     {
      "w": "down",
-     "start": 105.44,
-     "end": 105.66
+     "start": 102.4,
+     "end": 102.61
     },
     {
      "w": "Everyone",
-     "start": 105.92,
-     "end": 106.14
+     "start": 102.916,
+     "end": 103.24
     },
     {
      "w": "but",
-     "start": 106.151,
-     "end": 106.371
+     "start": 103.24,
+     "end": 103.44
     },
     {
      "w": "Crest",
-     "start": 106.381,
-     "end": 106.601
+     "start": 103.44,
+     "end": 103.787
     }
    ]
   },
   {
    "line": 44,
    "text": "I held out my hand. You can be first on the way down.",
-   "start": 106.962,
-   "end": 110.197,
+   "start": 104.051,
+   "end": 106.398,
    "words": [
     {
      "w": "I",
-     "start": 106.962,
-     "end": 107.182
+     "start": 104.051,
+     "end": 104.071
     },
     {
      "w": "held",
-     "start": 107.192,
-     "end": 107.412
+     "start": 104.071,
+     "end": 104.32
     },
     {
      "w": "out",
-     "start": 107.423,
-     "end": 107.643
+     "start": 104.32,
+     "end": 104.48
     },
     {
      "w": "my",
-     "start": 107.653,
-     "end": 107.873
+     "start": 104.48,
+     "end": 104.68
     },
     {
      "w": "hand",
-     "start": 107.884,
-     "end": 108.104
+     "start": 104.68,
+     "end": 104.902
     },
     {
      "w": "You",
-     "start": 108.364,
-     "end": 108.584
+     "start": 105.2,
+     "end": 105.22
     },
     {
      "w": "can",
-     "start": 108.595,
-     "end": 108.815
+     "start": 105.22,
+     "end": 105.36
     },
     {
      "w": "be",
-     "start": 108.825,
-     "end": 109.045
+     "start": 105.36,
+     "end": 105.48
     },
     {
      "w": "first",
-     "start": 109.056,
-     "end": 109.276
+     "start": 105.48,
+     "end": 105.76
     },
     {
      "w": "on",
-     "start": 109.286,
-     "end": 109.506
+     "start": 105.76,
+     "end": 105.84
     },
     {
      "w": "the",
-     "start": 109.516,
-     "end": 109.736
+     "start": 105.84,
+     "end": 105.92
     },
     {
      "w": "way",
-     "start": 109.747,
-     "end": 109.967
+     "start": 105.92,
+     "end": 106.16
     },
     {
      "w": "down",
-     "start": 109.977,
-     "end": 110.197
+     "start": 106.16,
+     "end": 106.398
     }
    ]
   },
   {
    "line": 45,
    "text": "He took it.",
-   "start": 110.558,
-   "end": 111.239,
+   "start": 106.854,
+   "end": 107.198,
    "words": [
     {
      "w": "He",
-     "start": 110.558,
-     "end": 110.778
+     "start": 106.854,
+     "end": 106.88
     },
     {
      "w": "took",
-     "start": 110.788,
-     "end": 111.008
+     "start": 106.88,
+     "end": 107.12
     },
     {
      "w": "it",
-     "start": 111.019,
-     "end": 111.239
+     "start": 107.12,
+     "end": 107.198
     }
    ]
   },
   {
    "line": 46,
    "text": "The stalk straightened.",
-   "start": 111.949,
-   "end": 112.63,
+   "start": 107.512,
+   "end": 108.3,
    "words": [
     {
      "w": "The",
-     "start": 111.949,
-     "end": 112.169
+     "start": 107.512,
+     "end": 107.532
     },
     {
      "w": "stalk",
-     "start": 112.18,
-     "end": 112.4
+     "start": 107.532,
+     "end": 107.84
     },
     {
      "w": "straightened",
-     "start": 112.41,
-     "end": 112.63
+     "start": 107.84,
+     "end": 108.3
     }
    ]
   },
   {
    "line": 47,
    "text": "The giant let go with one hand. And waved.",
-   "start": 112.991,
-   "end": 115.305,
+   "start": 108.562,
+   "end": 110.774,
    "words": [
     {
      "w": "The",
-     "start": 112.991,
-     "end": 113.211
+     "start": 108.562,
+     "end": 108.6
     },
     {
      "w": "giant",
-     "start": 113.221,
-     "end": 113.441
+     "start": 108.6,
+     "end": 108.96
     },
     {
      "w": "let",
-     "start": 113.452,
-     "end": 113.672
+     "start": 108.96,
+     "end": 109.12
     },
     {
      "w": "go",
-     "start": 113.682,
-     "end": 113.902
+     "start": 109.12,
+     "end": 109.36
     },
     {
      "w": "with",
-     "start": 113.913,
-     "end": 114.133
+     "start": 109.36,
+     "end": 109.52
     },
     {
      "w": "one",
-     "start": 114.143,
-     "end": 114.363
+     "start": 109.52,
+     "end": 109.76
     },
     {
      "w": "hand",
-     "start": 114.374,
-     "end": 114.594
+     "start": 109.76,
+     "end": 110.08
     },
     {
      "w": "And",
-     "start": 114.854,
-     "end": 115.074
+     "start": 110.08,
+     "end": 110.32
     },
     {
      "w": "waved",
-     "start": 115.085,
-     "end": 115.305
+     "start": 110.32,
+     "end": 110.774
     }
    ]
   },
   {
    "line": 48,
    "text": "Now every kid starts at the roots.",
-   "start": 116.015,
-   "end": 117.618,
+   "start": 111.149,
+   "end": 112.66,
    "words": [
     {
      "w": "Now",
-     "start": 116.015,
-     "end": 116.235
+     "start": 111.149,
+     "end": 111.28
     },
     {
      "w": "every",
-     "start": 116.246,
-     "end": 116.466
+     "start": 111.28,
+     "end": 111.6
     },
     {
      "w": "kid",
-     "start": 116.476,
-     "end": 116.696
+     "start": 111.6,
+     "end": 111.88
     },
     {
      "w": "starts",
-     "start": 116.707,
-     "end": 116.927
+     "start": 111.88,
+     "end": 112.16
     },
     {
      "w": "at",
-     "start": 116.937,
-     "end": 117.157
+     "start": 112.16,
+     "end": 112.28
     },
     {
      "w": "the",
-     "start": 117.168,
-     "end": 117.388
+     "start": 112.28,
+     "end": 112.36
     },
     {
      "w": "roots",
-     "start": 117.398,
-     "end": 117.618
+     "start": 112.36,
+     "end": 112.66
     }
    ]
   },
   {
    "line": 49,
    "text": "Someone has to listen to what's holding us up.",
-   "start": 117.979,
-   "end": 120.043,
+   "start": 112.929,
+   "end": 114.73,
    "words": [
     {
      "w": "Someone",
-     "start": 117.979,
-     "end": 118.199
+     "start": 112.929,
+     "end": 113.2
     },
     {
      "w": "has",
-     "start": 118.209,
-     "end": 118.429
+     "start": 113.2,
+     "end": 113.32
     },
     {
      "w": "to",
-     "start": 118.44,
-     "end": 118.66
+     "start": 113.32,
+     "end": 113.44
     },
     {
      "w": "listen",
-     "start": 118.67,
-     "end": 118.89
+     "start": 113.44,
+     "end": 113.68
     },
     {
      "w": "to",
-     "start": 118.901,
-     "end": 119.121
+     "start": 113.68,
+     "end": 113.8
     },
     {
      "w": "what's",
-     "start": 119.131,
-     "end": 119.351
+     "start": 113.8,
+     "end": 113.96
     },
     {
      "w": "holding",
-     "start": 119.362,
-     "end": 119.582
+     "start": 113.96,
+     "end": 114.24
     },
     {
      "w": "us",
-     "start": 119.592,
-     "end": 119.812
+     "start": 114.24,
+     "end": 114.44
     },
     {
      "w": "up",
-     "start": 119.823,
-     "end": 120.043
+     "start": 114.44,
+     "end": 114.73
     }
    ]
   }
