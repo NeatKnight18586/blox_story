@@ -67,7 +67,8 @@ export async function installLayout(host, spec) {
   for (const z of cutsHere) for (const k of z.props ?? []) await propOf(k, z.scene);
   // ---- BOARD v2 props (opt-in): 'ladder' | 'plank' | 'balloons' | 'notches' | 'tub' (the Gold roof tub, state tubSlide) or {kind, pos (board), yaw (board), ...builder options} ----
   const PROP2 = new Set(['ladder', 'plank', 'balloons', 'notches', 'tub', 'tubslide']), P2B = {};
-  function props2(id, z, A, cast, undo) { for (const k of z.props ?? []) { const o = typeof k === 'object' ? k : {kind: k}; if (!PROP2.has(o.kind)) continue;
+  function props2(id, z, A, cast, undo) { const list = [...(z.props ?? [])]; if (z.state?.tubSlide != null && !list.some(k => (k?.kind ?? k) === 'tub' || (k?.kind ?? k) === 'tubslide')) list.push('tub');   // v2: state.tubSlide alone brings the tub
+    for (const k of list) { const o = typeof k === 'object' ? k : {kind: k}; if (!PROP2.has(o.kind)) continue;
       if (o.kind === 'tub' || o.kind === 'tubslide') { const gold = L.SETSR?.dress?.('gold', 0), tub = gold?.tub, cs = gold?.crest; if (!tub) { log(id, 'MISSING prop tub: the Gold roof tub is not on this page'); continue; }
         const st = tub.userData.slide; if (!st) { tub.updateMatrixWorld(true); } const tw = tub.getWorldPosition(new T.Vector3()), cc = cs ? new T.Box3().setFromObject(cs).getCenter(new T.Vector3()) : tw.clone().add(new T.Vector3(1, 0, 0)), dir = [tw.x - cc.x, 0, tw.z - cc.z];
         const bb = cs ? new T.Box3().setFromObject(cs) : null, run = bb ? Math.max(4, Math.min(30, Math.abs(dir[0]) > Math.abs(dir[2]) ? (dir[0] > 0 ? bb.max.x - tw.x : tw.x - bb.min.x) : (dir[2] > 0 ? bb.max.z - tw.z : tw.z - bb.min.z)) + 1.5) : 8;
@@ -81,7 +82,7 @@ export async function installLayout(host, spec) {
       else { pos = [e0[0] + out[2] * .9, e0[1] + 3.1, e0[2] - out[0] * .9]; yaw = az; }                                                 // balloons: the strings meet at the hand
       g.position.set(...pos); g.rotation.y = yaw; scene.add(g); g.updateMatrixWorld(true); undo.push(() => { scene.remove(g); }); (P2B[id] ??= []).push({kind: o.kind, obj: g});
       log(id, `prop ${o.kind} (v2 primitive) at engine ${pos.map(v => v.toFixed(1))}${o.pos ? ' (board mark)' : ' (default: the ' + (who?.who ?? 'look') + '\'s mark' + (['ladder', 'notches'].includes(o.kind) ? ', on the bark' : '') + ')'}`); } }
-  let cur_tub = null;
+  let cur_tub = null; const emptyUndo = [];
   // ---- the MATCH GATE (opt-in: the board shot's `expect`): measured boxes (ID buffer) of the current frame ----
   function targetsOf(z) { const tg = {}, reg = () => W2.registry(wctx), gp = () => W2.giantParts(wctx);
     for (const e of z.expect ?? []) { const id = e.id;
@@ -113,9 +114,11 @@ export async function installLayout(host, spec) {
       camera.aspect = w / h; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); scene.updateMatrixWorld(true);
       return {r: {...r, focus: r.focus ?? 50}, post: {dofK: dofOfSize(SIZE[z.size] ?? 'ms'), focus: r.focus ?? 50, bloom: 1, ...(TIERLIGHT[z.light] ?? {})}}; }
     if (!cur || cur.id !== id) { close(); hideAll(); const A = anchorOf(z.scene), cast = z.insCast ?? z.cast, staged = [], devs = [];
-      if (HW) { L.aerial?.set?.(1); L.showTownSide?.(0, 115); } else L.giantStage?.(GIANT_POSE[(cast.find(c => c.who === 'giant')?.pose) ?? 'hug'] ?? 'hugLow');
+      if (HW) { L.aerial?.set?.(1); L.showTownSide?.(0, 115); } else L.giantStage?.(GIANT_POSE[(V2 && z.giant) || (cast.find(c => c.who === 'giant')?.pose) || 'hug'] ?? 'hugLow');
+      if (V2 && !HW && z.giant && L.giant) { const sm = z.giant === 'wave' ? 1 : 0; P2.giantSmile(T, L.giant, sm); log(id, `giant: board ${z.giant} (${GIANT_POSE[z.giant] ?? z.giant}), where the page stands him; face ${sm ? 'the v2 giant smile (the wave = the ending smile)' : 'his own'}`); }
       if (!HW && (z.props ?? []).includes('bighand')) { L.giantStage?.('openHand'); log(id, STANDIN_PROP.bighand); }
-      if ((z.props ?? []).includes('empty')) { const rc0 = scene.getObjectByName('dress-crowd-roots'); if (rc0) rc0.visible = false; log(id, 'the square emptied (the dressed Roots crowd hidden), as the board'); }
+      if ((z.props ?? []).includes('empty')) { const nm = V2 && z.scene.startsWith('TI-') ? 'dress-crowd-' + z.scene.slice(3) : 'dress-crowd-roots', rc0 = scene.getObjectByName(nm); if (rc0) { const was = rc0.visible; rc0.visible = false; if (nm !== 'dress-crowd-roots') emptyUndo.push(() => { rc0.visible = was; }); }
+        log(id, rc0 ? `the place emptied (the dressed crowd ${nm} hidden), as the board` : `empty: no dressed crowd ${nm} on this page (nothing to hide)`); }
       let townAlt = 0;
       for (const c of cast) { if (c.who === 'giant') { const g = L.giant?.group; if (g) { const gp = g.getWorldPosition(new T.Vector3()).toArray(), bp = toEngine(A, c.pos); log(id, `giant: the locked hug stays where the page stands him (board mark ${Math.hypot(gp[0] - bp[0], gp[2] - bp[2]).toFixed(0)} studs away horizontally, ${(gp[1] - bp[1]).toFixed(0)} vertically); pose ${GIANT_POSE[c.pose] ?? c.pose}; face: ${V2 ? (c.face === 'smile' || c.face === 'happy' ? 'the v2 giant smile (mouth-corner bones, lfprops.js giantSmile)' : 'the giant\'s own') : 'the giant\'s own (no face set)'}`); if (V2 && L.giant) P2.giantSmile(T, L.giant, c.face === 'smile' || c.face === 'happy' ? 1 : 0); } continue; }
         if (c.who === 'town' && HW) { const g = crowds[`${z.n}|${z.scene}`]; if (g) { g.visible = true; } continue; }
@@ -125,7 +128,7 @@ export async function installLayout(host, spec) {
         a.root.visible = true; staged.push({a, pos: p.pos, yaw: p.yaw * D, verb, k: staged.length}); try { setFace6(a, V2 ? faceOf2(c.who === 'town' ? 'new13' : c.who, c.face) : FACE[c.face] ?? 'neutral'); } catch (e) { log(id, `face ${c.face}: ${e.message}`); }
         if (!POSE[c.pose]) log(id, `pose ${c.pose}: no clip (idle)`); }
       if (cast.some(c => c.who === 'town') && HW) log(id, `${cast.filter(c => c.who === 'town').length} townsfolk = the dressed crowd figures (look5 poses ${[...new Set(cast.filter(c => c.who === 'town').map(c => CROWD_POSE[c.pose] ?? 'idle'))].join('/')}; Face Pack mix, faces not set per person; ${SCARF(z.scene)} scarves)`);
-      const undo2 = []; if (V2) props2(id, z, A, cast, undo2);
+      const undo2 = [...emptyUndo.splice(0)]; if (V2) props2(id, z, A, cast, undo2);
       for (const k of z.props ?? []) { if (V2 && (typeof k === 'object' || PROP2.has(k))) continue; const g = PROPS[k + '|' + z.scene]; if (g) g.visible = true; else if (STANDIN_PROP[k]) log(id, 'STAND-IN prop: ' + STANDIN_PROP[k]); }
       // the camera follows a pushed-out actor it is looking at (rigid: the board picture kept), else stays exactly at the board's
       const lk = z.cam.look, near = x => Math.hypot(lk[0] - x.at[0], lk[1] - x.at[1] - 3, lk[2] - x.at[2]), hit = devs.filter(x => near(x) < 12).sort((a, b) => near(a) - near(b))[0]; const shift = hit?.dev ?? [0, 0, 0];   // the subject = the moved actor nearest the board's look point

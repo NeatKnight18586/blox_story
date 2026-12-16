@@ -73,6 +73,18 @@ export const INS = {
 };
 export const TILT = {7: {word: 'sun', to: 905}};   // 7: tilt up from White, landing on the Gold deck at SUN (the look rises to y 905, board-local)
 export const punchesOf = cuts => { const out = []; for (const m of (cuts ?? '').matchAll(/punch (?:(\d+)% )?on ((?:"[^"]+"(?:\s*and\s*)?)+)/g)) { const ws = [...m[2].matchAll(/"([^"]+)"/g)].map(x => x[1]); ws.forEach((w, k) => out.push({word: w, pct: (m[1] ? +m[1] : 15) / 100 * (k + 1)})); } return out; };
+// ---- LAYOUT v2 beats (opt-in: layout.v2 + shot.beats; v1 boards unchanged): beats[k] = {word, do, punch?, camera?, cast?: {who: {pose?, face?, yaw?}}}.
+// Each beat is a cut on its word (matched in order inside the shot's own words): `punch` = the CURRENT camera, fov narrowed; `camera` = a NEW camera on the same marks
+// (fov key `fov` or `vfov`); `cast` = changes from that word, cumulative through the shot (a cast-only beat keeps the camera: `cut: false`, same picture, new acting).
+export const camOf = c => c ? {pos: c.pos, look: c.look, vfov: c.vfov ?? c.fov, roll: c.roll ?? 0} : c;
+export function applyCast(cast, ch) { if (!ch) return cast; return cast.map(c => ch[c.who] ? {...c, ...Object.fromEntries(Object.entries(ch[c.who]).filter(([k]) => ['pose', 'face', 'yaw', 'pos'].includes(k)))} : c); }
+export function beatsOf(L, m, errors = []) { const out = []; let cam = camOf(L.camera), cast = L.cast, from = 1;
+  for (const [k, b] of (L.beats ?? []).entries()) { const n = norm(b.word), i = m.words.findIndex((w, j) => j >= from && w.n === n);
+    if (i < 0) { errors.push(`shot ${L.shot}: beat word "${b.word}" not spoken in its VO (after word ${from})`); continue; } from = i + 1;
+    let fovK = 1, kind = 'pose'; if (b.camera) { cam = camOf(b.camera); kind = 'cam'; } if (b.punch != null) { fovK = fovOfPunch(+b.punch); kind = b.camera ? 'cam' : 'punch'; }
+    if (b.cast) { for (const w of Object.keys(b.cast)) if (!cast.some(c => c.who === w)) errors.push(`shot ${L.shot}: beat "${b.word}" changes ${w}, who is not in the shot's cast`); cast = applyCast(cast, b.cast); }
+    out.push({t: +m.words[i].t.toFixed(3), kind, name: `beat ${k + 1}${b.punch != null ? ' punch ' + Math.round(b.punch * 100) + '%' : ''}${b.camera ? ' camera' : ''}${b.cast ? ' cast' : ''}`, word: b.word.toUpperCase(), fovK, beat: k + 1, cam, cast, do: b.do, cut: !!(b.camera || b.punch != null)}); }
+  return out; }
 // ---- the spec (pure): board + cues -> episode.json (one spec shot per CUT; `lay` carries the board data the page copies) ----
 export function layoutSpecLF(layout, cues, {slug = 'last-floor', fps = 30, end = null, clay = false} = {}) {   // clay (opt-in, BOARD v2 PREP): one base cut per board shot, the board camera even on 1-3 (scripts/v2/lf-clay.js)
   const errors = [], soft = [], words = flatWords(cues), M = matchShots(layout.shots, words), end0 = end ?? +(cues.duration + .6).toFixed(3), cuts = [];
@@ -81,16 +93,17 @@ export function layoutSpecLF(layout, cues, {slug = 'last-floor', fps = 30, end =
   layout.shots.forEach((L, i) => {
     const m = ok.find(x => x.shot === L.shot); if (!m) return;
     const t0 = startOf(L.shot), nx = layout.shots[i + 1], t1 = nx ? startOf(nx.shot) : end0, dur = +(t1 - t0).toFixed(3), wordT = w => { const x = m.words.find(q => q.n === norm(w)); return x ? +x.t.toFixed(3) : null; };
-    const base = {n: L.shot, scene: L.scene, size: L.size, move: L.move, vo: L.vo, rows: L.rows, shotT0: t0, shotDur: dur, cam: L.camera, cast: L.cast, props: L.props, note: L.note, ...(L.expect ? {expect: L.expect} : {}), ...(L.state ? {state: L.state} : {}), ...((L.clear ?? layout.clear) != null ? {clear: L.clear ?? layout.clear} : {}), caps: m.caps.map(c => ({...c, t: c.t == null ? null : +c.t.toFixed(3)}))};
-    const list = [{t: t0, kind: 'base', name: 'base', fovK: 1}];
-    if (!clay) for (const p of punchesOf(L.cuts)) { const t = wordT(p.word); if (t == null) { errors.push(`shot ${L.shot}: punch word "${p.word}" not spoken in its VO`); continue; } list.push({t, kind: 'punch', name: `punch ${Math.round(p.pct * 100)}%`, word: p.word, fovK: fovOfPunch(p.pct)}); }
-    const I = clay ? null : INS[L.shot]; if (I) { const t = wordT(I.word); if (t == null) errors.push(`shot ${L.shot}: insert word "${I.word}" not spoken`); else list.push({t, kind: I.punch ? 'punch' : 'ins', name: I.name, word: I.word.toUpperCase(), fovK: I.punch ? fovOfPunch(I.punch) : 1, ins: I.punch ? null : I, standin: I.standin ?? null}); }
+    const base = {n: L.shot, scene: L.scene, ...(L.giant ? {giant: L.giant} : {}), size: L.size, move: L.move, vo: L.vo, rows: L.rows, shotT0: t0, shotDur: dur, cam: L.camera, cast: L.cast, props: L.props, note: L.note, ...(L.expect ? {expect: L.expect} : {}), ...(L.state ? {state: L.state} : {}), ...((L.clear ?? layout.clear) != null ? {clear: L.clear ?? layout.clear} : {}), caps: m.caps.map(c => ({...c, t: c.t == null ? null : +c.t.toFixed(3)}))};
+    const list = [{t: t0, kind: 'base', name: 'base', fovK: 1}], B2 = layout.v2 && Array.isArray(L.beats);
+    if (B2) { const bs = beatsOf(L, m, errors); list.push(...bs); }   // LAYOUT v2 (opt-in): the board's beats = the cuts (punch / new camera / cast change on a spoken word), in clay too
+    else if (!clay) for (const p of punchesOf(L.cuts)) { const t = wordT(p.word); if (t == null) { errors.push(`shot ${L.shot}: punch word "${p.word}" not spoken in its VO`); continue; } list.push({t, kind: 'punch', name: `punch ${Math.round(p.pct * 100)}%`, word: p.word, fovK: fovOfPunch(p.pct)}); }
+    const I = clay || B2 ? null : INS[L.shot]; if (I) { const t = wordT(I.word); if (t == null) errors.push(`shot ${L.shot}: insert word "${I.word}" not spoken`); else list.push({t, kind: I.punch ? 'punch' : 'ins', name: I.name, word: I.word.toUpperCase(), fovK: I.punch ? fovOfPunch(I.punch) : 1, ins: I.punch ? null : I, standin: I.standin ?? null}); }
     list.sort((a, b) => a.t - b.t);
-    const tilt = TILT[L.shot] ? {to: TILT[L.shot].to, uLand: Math.min(1, Math.max(.2, ((wordT(TILT[L.shot].word) ?? t1) - t0) / dur))} : null;
+    const tilt = !B2 && TILT[L.shot] ? {to: TILT[L.shot].to, uLand: Math.min(1, Math.max(.2, ((wordT(TILT[L.shot].word) ?? t1) - t0) / dur))} : null;
     list.forEach((c, k) => { const id = `S${String(L.shot).padStart(2, '0')}${list.length > 1 ? 'abcdefgh'[k] : ''}`, hook = clay ? null : HOOK[L.shot]?.tile ?? null, scene = c.ins?.scene ?? L.scene;
-      const loc = c.ins?.scene ? PAGE[sceneKind(c.ins.scene)] : clay ? PAGE[sceneKind(L.scene)] : pageOf(L.shot, L.scene), cam = c.ins?.cam ?? L.camera;
+      const loc = c.ins?.scene ? PAGE[sceneKind(c.ins.scene)] : clay ? PAGE[sceneKind(L.scene)] : pageOf(L.shot, L.scene), cam = c.beat ? c.cam : c.ins?.cam ?? L.camera;
       cuts.push({id, at: +c.t.toFixed(3), loc, size: L.size, move: c.ins?.move ?? L.move, vo: L.vo, why: `${id} board shot ${L.shot} ${scene} ${L.size} ${c.ins?.move ?? L.move} · ${c.name}${c.word ? ' on ' + c.word : ''}`.slice(0, 200), see: [L.note],
-        lay: {...base, scene, kind: c.kind, name: c.name, word: c.word ?? null, fovK: +c.fovK.toFixed(4), hook, cam, insCast: c.ins?.cast ?? null, insPose: c.ins?.pose ?? null, standin: c.standin ?? null, tilt: c.ins ? null : tilt,
+        lay: {...base, ...(c.beat ? {cast: c.cast, beat: c.beat, beatDo: c.do ?? null, cut: c.cut} : {}), scene, kind: c.kind, name: c.name, word: c.word ?? null, fovK: +c.fovK.toFixed(4), hook: c.beat && c.kind === 'cam' ? null : hook, cam, insCast: c.ins?.cast ?? null, insPose: c.ins?.pose ?? null, standin: c.standin ?? null, tilt: c.ins ? null : tilt,
           light: lightOf(scene, (c.ins?.cam ?? L.camera).pos[1] + (scene === 'SK' ? 0 : 0))}}); });
   });
   for (let k = 0; k < cuts.length; k++) { const nx = cuts[k + 1]?.at ?? end0; if (!(nx > cuts[k].at)) errors.push(`${cuts[k].id}: starts at ${cuts[k].at}, not before the next cut (${nx})`); if (nx - cuts[k].at < .3) soft.push(`${cuts[k].id}: cut ${(nx - cuts[k].at).toFixed(2)} s (< .3 s)`); }

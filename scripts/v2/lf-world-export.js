@@ -42,6 +42,8 @@ for (const seg of segments) { const scenes = PAGE_SCENES[seg.loc]; if (!scenes) 
   const plan = existsSync('review/last-floor/plan.json') ? JSON.parse(readFileSync('review/last-floor/plan.json', 'utf8')) : null;
   for (const n of SELF) { const s = shots[n], A = res.anchors[s?.scene]; if (!A || !plan) continue; const r = plan.shots.find(q => q.id === `S${String(n).padStart(2, '0')}` || q.id === `S${String(n).padStart(2, '0')}a`), f = r?.frames?.[0]?.cam; if (!f) continue;
     const e = toEngine(A, s.camera.pos); check.camVsReel.push({shot: n, scene: s.scene, board: e.map(v => +v.toFixed(1)), reel: f, studs: +Math.hypot(...e.map((v, i) => v - f[i])).toFixed(2), note: n <= 3 ? 'the reel used the approved hook tile here, not the board camera' : (r.log ?? []).filter(l => /camera moved|inside geometry/.test(l)).join('; ') || null}); } }
+// CLAY v2: the Last Floor walk entry carries the board-v1 hero marks it must hold (shots 33-43, scene LF, y 0)
+{ const W = world.scenes.LF?.walk?.find(w => w.name === 'lastfloor-top'); if (W) W.marks = layout.shots.filter(s => s.scene === 'LF' && s.shot >= 33 && s.shot <= 43).flatMap(s => s.cast.filter(c => c.who === 'hero' && Math.abs(c.pos[1]) < .5).map(c => ({shot: s.shot, pos: c.pos}))); }
 world.selfCheck = {pass: check.pass, limit: LIMIT, worst: check.shots.map(s => ({shot: s.shot, worst: s.worst, px: s.worstPx}))};
 let js = JSON.stringify(world); writeFileSync(OUT, js); writeFileSync(CHECK, JSON.stringify(check, null, 1));
 console.log(`wrote ${OUT} (${(js.length / 1024).toFixed(0)} KB), ${CHECK}: self-check ${check.pass ? 'PASS' : 'FAIL'}`); for (const c of check.camVsReel) console.log(`cam vs reel shot ${c.shot}: ${c.studs} studs${c.note ? ' (' + c.note + ')' : ''}`);

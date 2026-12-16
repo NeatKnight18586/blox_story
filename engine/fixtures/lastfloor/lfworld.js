@@ -11,7 +11,10 @@ import {fromEngine, yawBoard, segDist} from '../../lflayout.js';
 const D = Math.PI / 180, r1 = v => Math.round(v * 10) / 10, r2 = v => Math.round(v * 100) / 100;
 export const WORLD = {dy: 4, nAz: 24, outline: 48, maxBoxes: 400, unit: 30, unitH: 45, cell: 1.5, base: .8, minCells: 2,
   range: {RT: {y: [-10, 200], d: 750}, SK: {y: [-10, 1300], d: 900}, TI: {y: [-90, 170], d: 520}, LF: {y: [-220, 320], d: 600}},
-  stalkY: {RT: [-8, 200], SK: [-8, 1240], TI: [-120, 200], LF: [-220, 160]}};
+  stalkY: {RT: [-8, 200], SK: [-8, 1240], TI: [-120, 200], LF: [-220, 160]},
+  // CLAY v2 (2026-12-16): RT kept only town fragments (biggest-first under the 400 cap). Per scene `focus` = the board's own place, exported FIRST (every unit within r
+  // studs of c, board x / z); the towns (names /town/) then go in as merged blocks (their parts gathered on a board grid, the cell doubled until they fit the cap).
+  focus: {RT: {c: [0, -235], r: 120}}, mergeCell: 12, town: /town/i};
 const SKIP = /^(stalk|leaves|tendrils|meadow|mud|horizon|farland|hero|cast-|goldkid$|kid|dress-crowd-board-|board-|fx-|giant|cloudvol|prop-ladder|prop-plank|prop-balloons|prop-notches|lfw-|tier-last)/;
 const DECK = /^deckisland-|^deckpad|^deck-|^tierdeck/, CLOUDY = /cloud|fog|mist|haze|billow|fuzz|tuft|wisp|puff/i, LEAF = /^leaf/, PERSON = /^crowd5b$/, WALKSQ = /^ground-mud$/;
 const CONTAINER = /^(beanstalk|tier-\w+|set-\w+|dress-roots|dress-leaves|dress-crowd-\w+)$/;
@@ -121,14 +124,41 @@ function giantExport(ctx, A) { const {T, L} = ctx, G = L?.giant; if (!G?.group) 
   const root = {pos: fromEngine(A, G.group.getWorldPosition(new T.Vector3()).toArray()).map(r1), yaw: r1(yawBoard(A, Math.atan2(f.x, f.z) / D)), scale: r2(G.group.getWorldScale(new T.Vector3()).x), height: r1(G.height ?? 0)}, poses = {};
   for (const [k, name] of [['hug', 'hugLow'], ['wave', 'waveLow']]) { try { L.giantStage?.(name); } catch (e) { ctx.errors?.push(`world: giant pose ${name}: ${e.message}`); } const P = giantParts(ctx); if (P) poses[k] = Object.fromEntries(Object.entries(P).map(([n, b]) => [n, toB(b)])); }
   try { L.giantStage?.('hugLow'); } catch {} return {root, poses, note: 'axis-aligned (engine) boxes of the giant parts by dominant skin bone; head includes the eyes + scalp hair, beard = beard + moustache cards'}; }
+// ---- merged blocks (board studs, axis-aligned): units grouped per model (the name before the first '/', '#' or '.') on a board grid of `cell` studs; a flat plate
+// (under 2 studs tall, wider than two cells) stays as it is. Colour = the volume-weighted mean. ----
+function mergeBlocks(list, cell) { const groups = new Map(), out = [], hexIn = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  for (const b of list) { if (b.s[1] < 2 && Math.max(b.s[0], b.s[2]) > 2 * cell) { out.push(b); continue; } const model = b.name.split(/[/#]/)[0], k = `${model}|${Math.floor(b.c[0] / cell)}|${Math.floor(b.c[2] / cell)}`; let g = groups.get(k); if (!g) groups.set(k, g = {model, lo: [1e9, 1e9, 1e9], hi: [-1e9, -1e9, -1e9], col: [0, 0, 0], w: 0, n: 0, kind: b.kind});
+    const a = (b.yaw ?? 0) * D, c = Math.cos(a), sn = Math.sin(a), h = b.s.map(v => v / 2);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const lx = sx * h[0], lz = sz * h[2], x = b.c[0] + lx * c + lz * sn, z = b.c[2] - lx * sn + lz * c; g.lo[0] = Math.min(g.lo[0], x); g.hi[0] = Math.max(g.hi[0], x); g.lo[2] = Math.min(g.lo[2], z); g.hi[2] = Math.max(g.hi[2], z); }
+    g.lo[1] = Math.min(g.lo[1], b.c[1] - h[1]); g.hi[1] = Math.max(g.hi[1], b.c[1] + h[1]); const w = Math.max(1e-3, b.s[0] * b.s[1] * b.s[2]), cc = b.colour ? hexIn(b.colour) : [.5, .5, .5]; for (let i = 0; i < 3; i++) g.col[i] += cc[i] * w; g.w += w; g.n++; }
+  let k = 0; for (const g of groups.values()) out.push({name: `${g.model}@block${++k}`, kind: g.kind === 'set' ? 'building' : g.kind, c: [0, 1, 2].map(i => r1((g.lo[i] + g.hi[i]) / 2)), s: [0, 1, 2].map(i => r1(g.hi[i] - g.lo[i])), yaw: 0, colour: hex(g.col.map(v => v / g.w)), merged: g.n, cell});
+  return out; }
+// ---- the Last Floor walk surface: the soft top cloud the hero stands on (board y 0 = the page's hero mark: cloud top, feet + .3): the outline = the outer reach of the
+// last tier's cloud puffs per azimuth, `inner` = the bark + stems at y 0 (the stalk table), `cloudTop` = the measured puff tops (97th pct) for reference ----
+function lfTop(ctx, A, stalk) { const {T, L} = ctx, tg = (L?.stalk?.tiers ?? []).find(g => g.name === 'tier-last') ?? L?.stalk?.tiers?.at(-1); if (!tg) return null; const pts = [], M = new T.Matrix4(), IM = new T.Matrix4(), v = new T.Vector3(), sc = new T.Vector3(), q = new T.Quaternion();
+  tg.updateMatrixWorld(true); tg.traverse(m => { if (!m.isMesh) return; if (m.isInstancedMesh) { for (let k = 0; k < m.count; k++) { m.getMatrixAt(k, IM); M.multiplyMatrices(m.matrixWorld, IM); M.decompose(v, q, sc); if (!(sc.x > 1e-6)) continue; m.geometry.computeBoundingSphere(); const R = (m.geometry.boundingSphere?.radius ?? 1) * Math.max(sc.x, sc.z);
+      const b = fromEngine(A, v.toArray()); pts.push({x: b[0], y: b[1], z: b[2], R, top: b[1] + (m.geometry.boundingSphere?.radius ?? 1) * sc.y}); } }
+    else eachVertex(T, m, w => { const b = fromEngine(A, [w.x, w.y, w.z]); pts.push({x: b[0], y: b[1], z: b[2], R: 0, top: b[1]}); }, 7); });
+  const up = pts.filter(p => p.top > -60 && p.y < 40); if (!up.length) return null; const N = WORLD.outline, rad = new Array(N).fill(0);
+  for (const p of up) { const d = Math.hypot(p.x, p.z), a = ((Math.atan2(p.x, p.z) / D + 360) % 360), i = Math.round(a / (360 / N)) % N; rad[i] = Math.max(rad[i], d + p.R * .7); }
+  for (let i = 0; i < N; i++) if (!rad[i]) rad[i] = (rad[(i + 1) % N] + rad[(i + N - 1) % N]) / 2;
+  const row = stalk.rows.reduce((b, r) => Math.abs(r.y) < Math.abs(b.y) ? r : b, stalk.rows[0]), tops = up.map(p => p.top).sort((a, b) => a - b);
+  return {name: 'lastfloor-top', top: 0, bottom: r1(Math.min(...up.map(p => p.y))), cloudTop: r1(tops[Math.floor(tops.length * .97)]), outline: rad.map((r, i) => [r1(r * Math.sin(i * 360 / N * D)), r1(r * Math.cos(i * 360 / N * D))]),
+    inner: row?.out ?? null, innerAz: stalk.az, how: 'the walk surface of the Last Floor: board y 0 = the page\'s hero mark (the soft top cloud, feet + .3); outline = the outer reach of the tier-last cloud puffs per azimuth; inner = the bark + stems (stalk row nearest y 0); walk between inner and outline'}; }
 // ---- one scene ----
 export function exportScene(ctx, sc, A) { const kind = sc.startsWith('TI-') ? 'TI' : sc, R = WORLD.range[kind], reg = registry(ctx), toB = u => { const c = fromEngine(A, u.c); return {name: u.name, kind: u.kind, c: c.map(r1), s: u.s.map(r1), yaw: r1(yawBoard(A, u.yaw)), colour: u.colour}; };
   const inR = b => b.c[1] >= R.y[0] && b.c[1] <= R.y[1] && Math.hypot(b.c[0], b.c[2]) <= R.d;
-  let boxes = reg.units.map(toB).filter(inR); const all = boxes.length; boxes.sort((a, b) => b.s[0] * b.s[1] * b.s[2] - a.s[0] * a.s[1] * a.s[2]); const dropped = boxes.slice(WORLD.maxBoxes); boxes = boxes.slice(0, WORLD.maxBoxes);
+  const vol = b => b.s[0] * b.s[1] * b.s[2], F = WORLD.focus[kind]; let boxes = reg.units.map(toB).filter(inR), dropped, focusStats = null; const all = boxes.length;
+  if (F) { const isIn = b => Math.hypot(b.c[0] - F.c[0], b.c[2] - F.c[1]) <= F.r, town = b => WORLD.town.test(b.name), near = boxes.filter(b => isIn(b) && !town(b)).sort((a, b) => vol(b) - vol(a)), rest = boxes.filter(b => !(isIn(b) && !town(b)));
+    const keepN = near.slice(0, WORLD.maxBoxes), room = WORLD.maxBoxes - keepN.length; let cell = WORLD.mergeCell, merged = mergeBlocks(rest, cell); while (merged.length > room && cell < 400) { cell *= 2; merged = mergeBlocks(rest, cell); }
+    merged.sort((a, b) => vol(b) - vol(a)); dropped = [...near.slice(WORLD.maxBoxes), ...merged.slice(room)]; boxes = [...keepN, ...merged.slice(0, Math.max(0, room))];
+    focusStats = {centre: F.c, r: F.r, placeBoxes: keepN.length, placeKinds: Object.fromEntries([...new Set(keepN.map(b => b.kind))].map(k => [k, keepN.filter(b => b.kind === k).length])), townParts: rest.length, townBlocks: Math.min(merged.length, Math.max(0, room)), mergeCell: cell}; }
+  else { boxes.sort((a, b) => vol(b) - vol(a)); dropped = boxes.slice(WORLD.maxBoxes); boxes = boxes.slice(0, WORLD.maxBoxes); }
   const leaves = reg.leaves.map(toB).filter(inR), decks = reg.decks.map(o => deckOf(ctx, A, o)).filter(d => d && d.top >= R.y[0] - 40 && d.bottom <= R.y[1] + 40 && d.outline.some(p => Math.hypot(...p) <= R.d + 400));
   const stalk = stalkTable(ctx, A, WORLD.stalkY[kind]), walk = [...decks.map(d => ({kind: 'deck', name: d.name, y: d.top, outline: d.outline})), ...leaves.map(l => ({kind: 'leaf', name: l.name, y: r1(l.c[1] + l.s[1] / 2), box: {c: l.c, s: l.s, yaw: l.yaw}}))];
   for (const w of reg.walk) { const d = deckOf(ctx, A, w.obj); if (d) walk.push({kind: 'square', name: 'square', y: d.top, outline: d.outline}); }
-  const out = {anchor: {o: A.o.map(r2), az: r2(A.az)}, stalk, decks, clouds: cloudLayers(ctx, A).filter(c => c.top >= R.y[0] - 60 && c.bottom <= R.y[1] + 60), boxes, boxStats: {inRange: all, kept: boxes.length, dropped: dropped.length, droppedSmallest: dropped.slice(-5).map(b => b.name)},
+  if (kind === 'LF') { const top = lfTop(ctx, A, stalk); if (top) { decks.push(top); walk.unshift({kind: 'deck', name: top.name, y: top.top, outline: top.outline, inner: top.inner}); } }
+  const out = {anchor: {o: A.o.map(r2), az: r2(A.az)}, ...(focusStats ? {focus: focusStats} : {}), stalk, decks, clouds: cloudLayers(ctx, A).filter(c => c.top >= R.y[0] - 60 && c.bottom <= R.y[1] + 60), boxes, boxStats: {inRange: all, kept: boxes.length, dropped: dropped.length, droppedSmallest: dropped.slice(-5).map(b => b.name)},
     leaves, walk, climb: {offset: 1.2, rule: 'a climber stands at barkAt(stalk, y, az) + 1.2 (engine/lflayout.js barkAt)', rows: stalk.rows.map(r => ({y: r.y, out: r.out.map(v => v == null ? null : r1(v + 1.2))}))}};
   if (kind === 'LF') out.giant = giantExport(ctx, A); return out; }
 // ---- ID-buffer measure: per target, its own pixels (alone) and its visible pixels (everything else black, depth tested) at w x h ----
