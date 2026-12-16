@@ -11,29 +11,29 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S01 HOOK: Every night, the sea takes one rope."
+   "why": "S01 LAYOUT WS: Every night, the sea takes one rope."
   },
   {
    "id": "S02",
    "beat": false,
    "t": 2.5,
    "dur": 2.05,
-   "size": "wide",
+   "size": "medium",
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S02 RT: Whoever's on the other end is gone."
+   "why": "S02 LAYOUT MS: Whoever's on the other end is gone."
   },
   {
    "id": "S03",
    "beat": false,
    "t": 4.55,
    "dur": 2.08,
-   "size": "close",
+   "size": "medium",
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S03 SIS: Tonight, it's my little sister's rope."
+   "why": "S03 LAYOUT MCU: Tonight, it's my little sister's rope."
   },
   {
    "id": "S04",
@@ -44,18 +44,18 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S04 F3: Our whole town is ships, roped together in a spiral."
+   "why": "S04 LAYOUT WS: Our whole town is ships, roped together in a spiral."
   },
   {
    "id": "S05",
    "beat": false,
    "t": 9.57,
    "dur": 3.03,
-   "size": "close",
+   "size": "medium",
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S05 NETS: Babies sleep in nets. Their first word is \"tight.\""
+   "why": "S05 LAYOUT MCU: Babies sleep in nets. Their first word is \"tight.\""
   },
   {
    "id": "S06",
@@ -66,29 +66,29 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S06 HR: A wedding is two families tying their ships together."
+   "why": "S06 LAYOUT MS: A wedding is two families tying their ships together."
   },
   {
    "id": "S07",
    "beat": false,
    "t": 14.97,
    "dur": 2.12,
-   "size": "close",
+   "size": "medium",
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S07 SOUP: Dinner comes ship to ship on the washing line."
+   "why": "S07 LAYOUT MS: Dinner comes ship to ship on the washing line."
   },
   {
    "id": "S08",
    "beat": false,
    "t": 17.08,
    "dur": 3.95,
-   "size": "close",
+   "size": "medium",
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S08 KC: School is knot class. Every kid ties perfect knots blindfolded."
+   "why": "S08 LAYOUT MS: School is knot class. Every kid ties perfect knots blindfolded."
   },
   {
    "id": "S09",
@@ -99,29 +99,29 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S09 HANDS: I tie the worst knot on the whole sea. Mine always slips."
+   "why": "S09 LAYOUT CU: I tie the worst knot on the whole sea. Mine always slips."
   },
   {
    "id": "S10",
    "beat": false,
    "t": 24.35,
    "dur": 2.58,
-   "size": "close",
+   "size": "medium",
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S10 HANDF: My little sister ties the best one. We call her Minnow."
+   "why": "S10 LAYOUT MCU: My little sister ties the best one. We call her Minnow."
   },
   {
    "id": "S11",
    "beat": false,
    "t": 26.93,
    "dur": 2,
-   "size": "close",
+   "size": "medium",
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S11 SIS: Every night, she tugs our rope twice."
+   "why": "S11 LAYOUT MS: Every night, she tugs our rope twice."
   },
   {
    "id": "S12",
@@ -132,7 +132,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S12 HR: \"Still here?\" I tug back twice. \"Still tied.\""
+   "why": "S12 LAYOUT MCU: \"Still here?\" I tug back twice. \"Still tied.\""
   },
   {
    "id": "S13",
@@ -143,18 +143,18 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S13 SIS: Minnow has one wish."
+   "why": "S13 LAYOUT CU: Minnow has one wish."
   },
   {
    "id": "S14",
    "beat": false,
    "t": 32.93,
    "dur": 1.6,
-   "size": "medium",
+   "size": "wide",
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S14 FOG3: To see what's past the fog."
+   "why": "S14 LAYOUT WS: To see what's past the fog."
   },
   {
    "id": "S15",
@@ -165,7 +165,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S15 DS-Ad: Every dusk, the Knotmaster checks every knot. \"Tight knots, safe ships,\" he says."
+   "why": "S15 LAYOUT MS: Every dusk, the Knotmaster checks every knot. \"Tight knots, safe ships,\" he says."
   },
   {
    "id": "S16",
@@ -176,18 +176,18 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S16 DECKW: Nobody looks over the side at night."
+   "why": "S16 LAYOUT MS: Nobody looks over the side at night."
   },
   {
    "id": "S17",
    "beat": false,
    "t": 40.42,
    "dur": 1.53,
-   "size": "wide",
+   "size": "insert",
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S17 RT: Some mornings, one rope hangs loose."
+   "why": "S17 LAYOUT INSERT: Some mornings, one rope hangs loose."
   },
   {
    "id": "S18",
@@ -198,7 +198,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S18 FOG3: A ship is gone. We say it sailed on."
+   "why": "S18 LAYOUT MS: A ship is gone. We say it sailed on."
   },
   {
    "id": "S19",
@@ -209,7 +209,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S19 RAILX: On clear nights, a new star blinks on the horizon. Nobody counts them."
+   "why": "S19 LAYOUT MS: On clear nights, a new star blinks on the horizon. Nobody counts them."
   },
   {
    "id": "S20",
@@ -220,36 +220,36 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S20 HC: I do. One star for every ship."
+   "why": "S20 LAYOUT CU: I do. One star for every ship."
   },
   {
    "id": "S21",
    "beat": false,
    "t": 50.32,
    "dur": 3.47,
-   "size": "close",
+   "size": "medium",
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S21 HANDF: This morning, Minnow's knot was picked half open. The Knotmaster tied it tighter."
+   "why": "S21 LAYOUT MS: This morning, Minnow's knot was picked half open. The Knotmaster tied it tighter."
   },
   {
    "id": "S22",
    "beat": false,
    "t": 53.78,
    "dur": 3.07,
-   "size": "close",
+   "size": "medium",
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S22 HC: So tonight, I do the one thing nobody does. I look over the side."
+   "why": "S22 LAYOUT MS: So tonight, I do the one thing nobody does. I look over the side."
   },
   {
    "id": "S23",
    "beat": false,
    "t": 56.85,
    "dur": 1.53,
-   "size": "wide",
+   "size": "close",
    "move": "static-drift",
    "speed": 0,
    "subject": "",
@@ -275,7 +275,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S25 HR: A tentacle curls around Minnow's rope. It isn't pulling. It's untying."
+   "why": "S25 LAYOUT MS: A tentacle curls around Minnow's rope. It isn't pulling. It's untying."
   },
   {
    "id": "S26",
@@ -308,84 +308,84 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S28 DS-Ad: \"Tighter!\" the Knotmaster shouts."
+   "why": "S28 LAYOUT CU: \"Tighter!\" the Knotmaster shouts."
   },
   {
    "id": "S29",
    "beat": false,
    "t": 73.37,
    "dur": 2.4,
-   "size": "close",
+   "size": "medium",
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S29 RT: The tentacle tugs at Minnow's knot. It won't open."
+   "why": "S29 LAYOUT MS: The tentacle tugs at Minnow's knot. It won't open."
   },
   {
    "id": "S30",
    "beat": false,
    "t": 75.77,
    "dur": 1.43,
-   "size": "close",
+   "size": "medium",
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S30 HANDF: She ties the best knot on the sea."
+   "why": "S30 LAYOUT MCU: She ties the best knot on the sea."
   },
   {
    "id": "S31",
    "beat": false,
    "t": 77.2,
    "dur": 1.72,
-   "size": "close",
+   "size": "wide",
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S31 SIS: Her ship tips toward the middle."
+   "why": "S31 LAYOUT WS: Her ship tips toward the middle."
   },
   {
    "id": "S32",
    "beat": false,
    "t": 78.92,
    "dur": 1.63,
-   "size": "close",
+   "size": "medium",
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S32 DS-C: I count the stars one more time."
+   "why": "S32 LAYOUT MCU: I count the stars one more time."
   },
   {
    "id": "S33",
    "beat": false,
    "t": 80.55,
    "dur": 2.58,
-   "size": "medium",
+   "size": "wide",
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S33 FOG3: Forty-one. Forty-one ships. All lit."
+   "why": "S33 LAYOUT WS: Forty-one. Forty-one ships. All lit."
   },
   {
    "id": "S34",
    "beat": false,
    "t": 83.13,
    "dur": 2.72,
-   "size": "medium",
+   "size": "close",
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S34 HR: The sea never took a ship. It only ever took the rope."
+   "why": "S34 LAYOUT CU: The sea never took a ship. It only ever took the rope."
   },
   {
    "id": "S35",
    "beat": false,
    "t": 85.85,
    "dur": 4.07,
-   "size": "close",
+   "size": "medium",
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S35 HANDF: I cut Minnow's knot. I tie mine instead. The worst knot on the whole sea."
+   "why": "S35 LAYOUT MCU: I cut Minnow's knot. I tie mine instead. The worst knot on the whole sea."
   },
   {
    "id": "S36",
@@ -396,29 +396,29 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S36 HR: \"Pull!\""
+   "why": "S36 LAYOUT MCU: \"Pull!\""
   },
   {
    "id": "S37",
    "beat": false,
    "t": 90.6,
    "dur": 1.05,
-   "size": "close",
+   "size": "medium",
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S37 SIS: She pulls. It slips."
+   "why": "S37 LAYOUT MCU: She pulls. It slips."
   },
   {
    "id": "S38",
    "beat": false,
    "t": 91.65,
    "dur": 3.38,
-   "size": "medium",
+   "size": "wide",
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S38 FOG3: Her ship spins free, past the whirlpool, into the fog."
+   "why": "S38 LAYOUT WS: Her ship spins free, past the whirlpool, into the fog."
   },
   {
    "id": "S39",
@@ -429,7 +429,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S39 HANDS: Two tugs. Then the rope goes slack."
+   "why": "S39 LAYOUT CU: Two tugs. Then the rope goes slack."
   },
   {
    "id": "S40",
@@ -440,7 +440,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S40 HR: I run ship to ship, tying my knot on every rope."
+   "why": "S40 LAYOUT MS: I run ship to ship, tying my knot on every rope."
   },
   {
    "id": "S41",
@@ -451,18 +451,18 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S41 RAILX: \"Pull!\" The whole town lets go."
+   "why": "S41 LAYOUT MS: \"Pull!\" The whole town lets go."
   },
   {
    "id": "S42",
    "beat": false,
    "t": 101.63,
    "dur": 4.17,
-   "size": "close",
+   "size": "medium",
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S42 DS-B: Except the Knotmaster. His knot is too good. I tie him a bad one."
+   "why": "S42 LAYOUT MS: Except the Knotmaster. His knot is too good. I tie him a bad one."
   },
   {
    "id": "S43",
@@ -484,7 +484,7 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S44 DECKW: The whirlpool closes behind us."
+   "why": "S44 LAYOUT MS: The whirlpool closes behind us."
   },
   {
    "id": "S45",
@@ -495,13 +495,13 @@
    "move": "static-drift",
    "speed": 0,
    "subject": "",
-   "why": "S45 HANDF: Every night, the sea took one rope. Tonight, we gave it all of them."
+   "why": "S45 LAYOUT CU: Every night, the sea took one rope. Tonight, we gave it all of them."
   }
  ],
  "meanShot": 2.51,
  "end": 113.83,
  "gamecam": 0,
- "wides": 9,
+ "wides": 10,
  "partners": [],
  "format5": {
   "lengthS": 113.84,
@@ -572,13 +572,14 @@
  ],
  "warnings": [
   "S01: wide shot with no tagged character in the foreground",
-  "S02: wide shot with no tagged character in the foreground",
   "S04: wide shot with no tagged character in the foreground",
-  "S17: wide shot with no tagged character in the foreground",
-  "S23: wide shot with no tagged character in the foreground",
+  "S14: wide shot with no tagged character in the foreground",
   "S24: wide shot with no tagged character in the foreground",
   "S26: wide shot with no tagged character in the foreground",
   "S27: wide shot with no tagged character in the foreground",
+  "S31: wide shot with no tagged character in the foreground",
+  "S33: wide shot with no tagged character in the foreground",
+  "S38: wide shot with no tagged character in the foreground",
   "S43: wide shot with no tagged character in the foreground",
   "pace v. silence of 0.55 s at 1.95 s (> 0.4 s between words)",
   "pace v. silence of 0.49 s at 4.06 s (> 0.4 s between words)",
