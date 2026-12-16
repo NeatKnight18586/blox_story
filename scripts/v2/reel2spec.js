@@ -68,12 +68,13 @@ export function reelSpec(brief, cues, {slug, root = '.', words, golden, setFrame
       const dr = val('drift'); if (dr) { const q = dr.split(/\s+/); ex.drift = {d: +q[0], t0: q[1] != null ? rel(q[1]) : 0, t1: q[2] != null ? rel(q[2]) : +(c1 - at + .4).toFixed(3)}; }
       const kn = toks.filter(x => /^knot\s*:/i.test(x)).map(x => x.replace(/^knot\s*:\s*/i, '')); if (kn.length) ex.knots = kn.map((x, k) => { const m2 = /^(\w+)\s+(?:(overhand|figure8|bowline|reef)\s+)?(\w+)(?:\s+(both|left|right))?(?:\s+scale=([\d.]+))?(?:\s+@([\w.']*)-([\w.']*))?$/.exec(x);
         if (!m2) { E(`${R} (knot)`, `"${x}" is not: <perfect|lumpy|cut|open|slip> [kind] <role> [both|left|right] [scale=n] [@from-to]`); return null; }
-        return {id: 'k' + k, state: m2[1], kind: m2[2] ?? 'reef', actor: roleOf(m2[3]), side: m2[4] ?? 'both', scale: +(m2[5] ?? .33), show: [m2[6] ? rel(m2[6]) : -1, m2[7] ? rel(m2[7]) : 1e9], seed: 2 + k, t0: m2[6] ? rel(m2[6]) : 0}; }).filter(Boolean);
+        return {id: 'k' + k, state: m2[1], kind: m2[2] ?? 'reef', actor: roleOf(m2[3]), side: m2[4] ?? 'both', scale: +(m2[5] ?? .2), show: [m2[6] ? rel(m2[6]) : -1, m2[7] ? rel(m2[7]) : 1e9], seed: 2 + k, t0: m2[6] ? rel(m2[6]) : 0}; }).filter(Boolean);
       if (val('soup') != null || toks.some(x => /^soup$/i.test(x))) ex.soup = {A: {a: -7, b: 10.5}, B: {a: 7, b: 10.5}, h: 5.6, run: {t0: 0, t1: +(c1 - at).toFixed(2), from: .12, to: .88}};
       const nets = val('nets'); if (nets) ex.nets = nets.split(',').map(x => x.trim().split(/\s+/).map(Number)).filter(q => q.length === 2).map(([a0, a1]) => ({A: {a: a0, b: 12.2}, B: {a: a1, b: 12.2}, h: 3.4}));
       const tc = val('tentacle'); if (tc != null) { const q = kv(tc); ex.tentacle = {on: 'r1', f: +(q.f ?? .6), t0: q.t0 != null ? rel(q.t0) : 0, wraps: +(q.wraps ?? 2.5), dur: +(q.dur ?? 1.6)}; if (!ex.ropes) E(`${R} (tentacle)`, 'a tentacle needs a rope: line'); }
       const bl = val('blind'); if (bl) ex.blind = bl.split(/\s+/).map(roleOf);
       const rl = val('roll'); if (rl) { const q = rl.split(/\s+/).map(Number); ex.roll = {from: q[0], to: q[1] ?? q[0], t0: 0, t1: +(c1 - at + .4).toFixed(2)}; }
+      if (ex.drift) ex.drift.riders = [...here].filter(id => (shot.marks[id]?.b ?? 0) >= 11);   // whoever stands on the sister's ship drifts with it
       const nd = val('nbdeck'); if (nd != null || toks.some(x => /^nbdeck$/i.test(x))) shot.tpl.nbDeck = {depth: 8}; const fl = val('flat'); if (fl) shot.tpl.flatH = +fl;
       shot.extras = ex;
       // ---- acting: every visible character gets a verb at its SYNC word (acting6 R6 keys with idle life between; animlib for wave / laugh / dance); none named → a small head nod ----

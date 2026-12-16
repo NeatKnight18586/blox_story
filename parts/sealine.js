@@ -41,6 +41,7 @@ export function buildExtras(ctx, spec = {}) {
     const toBase = P(r.to).clone(), fromBase = P(r.from).clone();
     anims.push(t => { const sh = ropeShape(r.states ?? [[0, 'taut']], t, L0), off = nbOffset(drift, t) * side, B = toBase.clone(); B.x += off;
       let A = fromBase.clone(); if (r.holdA) { const h = ctx.hand?.(r.holdA.actor, r.holdA.side ?? 'right'); if (h) A = new T.Vector3(...h); }
+      if (r.holdB) { const h = ctx.hand?.(r.holdB.actor, r.holdB.side ?? 'right'); if (h) B.set(h[0], h[1], h[2]); }
       B.y += sh.lift; if (sh.drop) { B.y -= sh.drop; B.lerp(A, sh.pull); B.y = Math.max(B.y, S.F - 5); }
       const L = Math.max(1, A.distanceTo(B)); rs.a = A.toArray(); rs.b = B.toArray(); rs.slack = sh.slack; rs.sag = L * SAG * (sh.drop ? 1.4 : 1) + (sh.name === 'slack' ? L * .08 : 0); rs.twitch = sh.twitch ? {n: sh.twitch.n, t0: sh.twitch.t0, every: sh.twitch.every, dur: sh.twitch.dur, amp: sh.twitch.amp} : null; rope.userData.setT(t);
       cleats[1].position.set(B.x, toBase.y - .1, toBase.z); if (sh.drop) cleats[1].visible = false; else cleats[1].visible = true; });
@@ -50,7 +51,7 @@ export function buildExtras(ctx, spec = {}) {
   for (const k of spec.knots ?? []) {
     const g = new T.Group(), kn = createKnot(T, {kind: k.kind ?? 'reef', state: k.state, seed: k.seed ?? 2, open: k.open ?? .8, t0: k.t0 ?? 0, tOffset: 0}, {patch}); kn.scale.setScalar(k.scale ?? .3); g.add(kn); addTo(root, g); g.visible = false;
     anims.push(t => { const h = ctx.hand?.(k.actor, k.side ?? 'both'); g.visible = !!h && t >= (k.show?.[0] ?? -1) && t <= (k.show?.[1] ?? 1e9); if (!g.visible) return;
-      g.position.set(h[0], h[1] + (k.dy ?? .35), h[2]); if (ctx.cam) g.lookAt(ctx.cam.x, ctx.cam.y, ctx.cam.z); kn.userData.setT(Math.max(0, t - (k.t0 ?? 0))); });
+      g.position.set(h[0], h[1] + (k.dy ?? .15), h[2]); if (ctx.cam) g.lookAt(ctx.cam.x, ctx.cam.y, ctx.cam.z); kn.userData.setT(t); });
   }
   // ---- B. SOUP POT riding the washing line ---------------------------------------------------------------------------------------------------------------------------------------------
   if (spec.soup) {

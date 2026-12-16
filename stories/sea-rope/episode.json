@@ -406,7 +406,7 @@
    "rows": [
     1
    ],
-   "why": "S01 D1: Every night, the sea takes one rope.",
+   "why": "S01 RS: Every night, the sea takes one rope.",
    "from": {
     "position": [
      0,
@@ -440,7 +440,7 @@
    "rows": [
     2
    ],
-   "why": "S02 R8: Whoever's on the other end is gone.",
+   "why": "S02 LO: Whoever's on the other end is gone.",
    "from": {
     "position": [
      0,
@@ -474,7 +474,7 @@
    "rows": [
     3
    ],
-   "why": "S03 DS-B: Tonight, it's my little sister's rope.",
+   "why": "S03 RD: Tonight, it's my little sister's rope.",
    "from": {
     "position": [
      0,
@@ -543,7 +543,7 @@
     5,
     6
    ],
-   "why": "S05 D5: Babies sleep in nets. Their first word is \"tight.\"",
+   "why": "S05 NETS: Babies sleep in nets. Their first word is \"tight.\"",
    "from": {
     "position": [
      0,
@@ -577,7 +577,7 @@
    "rows": [
     7
    ],
-   "why": "S06 H4: A wedding is two families tying their ships together.",
+   "why": "S06 RD: A wedding is two families tying their ships together.",
    "from": {
     "position": [
      0,
@@ -611,7 +611,7 @@
    "rows": [
     8
    ],
-   "why": "S07 DS-E2: Dinner comes ship to ship on the washing line.",
+   "why": "S07 SOUP: Dinner comes ship to ship on the washing line.",
    "from": {
     "position": [
      0,
@@ -646,7 +646,7 @@
     9,
     10
    ],
-   "why": "S08 D5: School is knot class. Every kid ties perfect knots blindfolded.",
+   "why": "S08 KC: School is knot class. Every kid ties perfect knots blindfolded.",
    "from": {
     "position": [
      0,
@@ -681,7 +681,7 @@
     11,
     12
    ],
-   "why": "S09 DS-C: I tie the worst knot on the whole sea. Mine always slips.",
+   "why": "S09 HANDS: I tie the worst knot on the whole sea. Mine always slips.",
    "from": {
     "position": [
      0,
@@ -750,7 +750,7 @@
    "rows": [
     15
    ],
-   "why": "S11 R8: Every night, she tugs our rope twice.",
+   "why": "S11 RS: Every night, she tugs our rope twice.",
    "from": {
     "position": [
      0,
@@ -786,7 +786,7 @@
     17,
     18
    ],
-   "why": "S12 DS-B: \"Still here?\" I tug back twice. \"Still tied.\"",
+   "why": "S12 RD: \"Still here?\" I tug back twice. \"Still tied.\"",
    "from": {
     "position": [
      0,
@@ -854,7 +854,7 @@
    "rows": [
     20
    ],
-   "why": "S14 F3: To see what's past the fog.",
+   "why": "S14 LO: To see what's past the fog.",
    "from": {
     "position": [
      0,
@@ -923,7 +923,7 @@
    "rows": [
     23
    ],
-   "why": "S16 D5: Nobody looks over the side at night.",
+   "why": "S16 LA: Nobody looks over the side at night.",
    "from": {
     "position": [
      0,
@@ -957,7 +957,7 @@
    "rows": [
     24
    ],
-   "why": "S17 R8: Some mornings, one rope hangs loose.",
+   "why": "S17 RS: Some mornings, one rope hangs loose.",
    "from": {
     "position": [
      0,
@@ -992,7 +992,7 @@
     25,
     26
    ],
-   "why": "S18 H4: A ship is gone. We say it sailed on.",
+   "why": "S18 LO: A ship is gone. We say it sailed on.",
    "from": {
     "position": [
      0,
@@ -1027,7 +1027,7 @@
     27,
     28
    ],
-   "why": "S19 F3: On clear nights, a new star blinks on the horizon. Nobody counts them.",
+   "why": "S19 LA: On clear nights, a new star blinks on the horizon. Nobody counts them.",
    "from": {
     "position": [
      0,
@@ -1095,7 +1095,7 @@
    "rows": [
     30
    ],
-   "why": "S21 F3: One star for every ship.",
+   "why": "S21 LO: One star for every ship.",
    "from": {
     "position": [
      0,
@@ -1130,7 +1130,7 @@
     31,
     32
    ],
-   "why": "S22 DS-C: This morning, Minnow's knot was picked half open. The Knotmaster tied it tighter.",
+   "why": "S22 HANDS: This morning, Minnow's knot was picked half open. The Knotmaster tied it tighter.",
    "from": {
     "position": [
      0,
@@ -1269,7 +1269,7 @@
     38,
     39
    ],
-   "why": "S26 M1: A tentacle curls around Minnow's rope. It isn't pulling. It's untying.",
+   "why": "S26 RS: A tentacle curls around Minnow's rope. It isn't pulling. It's untying.",
    "from": {
     "position": [
      0,
@@ -1339,7 +1339,7 @@
     42,
     43
    ],
-   "why": "S28 F11b: A whirlpool opens under the oldest ships. We circle down, rope by rope.",
+   "why": "S28 LA: A whirlpool opens under the oldest ships. We circle down, rope by rope.",
    "from": {
     "position": [
      0,
@@ -1408,7 +1408,7 @@
     45,
     46
    ],
-   "why": "S30 D1: The tentacle tugs at Minnow's knot. It won't open.",
+   "why": "S30 RS: The tentacle tugs at Minnow's knot. It won't open.",
    "from": {
     "position": [
      0,
@@ -1442,7 +1442,7 @@
    "rows": [
     47
    ],
-   "why": "S31 DS-A2d: She ties the best knot on the sea.",
+   "why": "S31 HANDS: She ties the best knot on the sea.",
    "from": {
     "position": [
      0,
@@ -1476,7 +1476,7 @@
    "rows": [
     48
    ],
-   "why": "S32 F11: Her ship tips toward the middle.",
+   "why": "S32 LO: Her ship tips toward the middle.",
    "from": {
     "position": [
      0,
@@ -1545,7 +1545,7 @@
     50,
     51
    ],
-   "why": "S34 F3: Forty-one. Forty-one ships. All lit.",
+   "why": "S34 LA: Forty-one. Forty-one ships. All lit.",
    "from": {
     "position": [
      0,
@@ -1580,7 +1580,7 @@
     52,
     53
    ],
-   "why": "S35 E1: The sea never took a ship. It only ever took the rope.",
+   "why": "S35 RS: The sea never took a ship. It only ever took the rope.",
    "from": {
     "position": [
      0,
@@ -1616,7 +1616,7 @@
     55,
     56
    ],
-   "why": "S36 DS-C: I cut Minnow's knot. I tie mine instead. The worst knot on the whole sea.",
+   "why": "S36 HANDS: I cut Minnow's knot. I tie mine instead. The worst knot on the whole sea.",
    "from": {
     "position": [
      0,
@@ -1652,7 +1652,7 @@
     58,
     59
    ],
-   "why": "S37 DS-B: \"Pull!\" She pulls. It slips.",
+   "why": "S37 RD: \"Pull!\" She pulls. It slips.",
    "from": {
     "position": [
      0,
@@ -1686,7 +1686,7 @@
    "rows": [
     60
    ],
-   "why": "S38 F11b: Her ship spins free, past the whirlpool, into the fog.",
+   "why": "S38 LO: Her ship spins free, past the whirlpool, into the fog.",
    "from": {
     "position": [
      0,
@@ -1721,7 +1721,7 @@
     61,
     62
    ],
-   "why": "S39 DS-C: Two tugs. Then the rope goes slack.",
+   "why": "S39 HANDS: Two tugs. Then the rope goes slack.",
    "from": {
     "position": [
      0,
@@ -1790,7 +1790,7 @@
     64,
     65
    ],
-   "why": "S41 F3: \"Pull!\" The whole town lets go.",
+   "why": "S41 LA: \"Pull!\" The whole town lets go.",
    "from": {
     "position": [
      0,
@@ -1894,7 +1894,7 @@
    "rows": [
     70
    ],
-   "why": "S44 F11b: The whirlpool closes behind us.",
+   "why": "S44 LO: The whirlpool closes behind us.",
    "from": {
     "position": [
      0,
@@ -1929,7 +1929,7 @@
     71,
     72
    ],
-   "why": "S45 DS-C: Every night, the sea took one rope. Tonight, we gave it all of them.",
+   "why": "S45 HANDS: Every night, the sea took one rope. Tonight, we gave it all of them.",
    "from": {
     "position": [
      0,
@@ -2420,14 +2420,138 @@
     "mood": "awe",
     "size": "wide",
     "light": "dusk",
-    "camera": "D1",
-    "flags": [
-     "no still of the arm lifting ONE taut rope: D1 shows the arm among the fleet"
+    "camera": "RS",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": null,
+     "flatH": 4.2,
+     "nbDeck": null,
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "RS"
+    },
+    "cam": {
+     "name": "RS",
+     "p": [
+      -11.5,
+      12,
+      3.9
+     ],
+     "t": [
+      0.5,
+      17.2,
+      3
+     ],
+     "fov": 60
+    },
+    "subjects": [],
+    "marks": {
+     "HERO": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "SISTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": -9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     }
+    },
+    "here": [],
+    "hide": [
+     "HERO",
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
     ],
-    "kind": "view",
-    "world": "kraken",
-    "what": "kraken arm among the fleet (pinned D)",
-    "view": "D1",
+    "extras": {
+     "ropes": [
+      {
+       "id": "r1",
+       "from": [
+        0,
+        13.85,
+        3.1
+       ],
+       "to": [
+        0,
+        19.95,
+        4.4
+       ],
+       "r": 0.3,
+       "states": [
+        [
+         0,
+         "taut",
+         {}
+        ],
+        [
+         0.5,
+         "lift",
+         {
+          "to": 3.2
+         }
+        ]
+       ]
+      }
+     ],
+     "tentacle": {
+      "on": "r1",
+      "f": 0.7,
+      "t0": 0.1,
+      "wraps": 1.5,
+      "dur": 1.2
+     }
+    },
+    "engine": {},
+    "tracks": {},
+    "acts": {},
     "t1": 2.501,
     "dur": 2.501
    },
@@ -2452,14 +2576,130 @@
     "mood": "awe",
     "size": "wide",
     "light": "dusk",
-    "camera": "R8",
-    "flags": [
-     "no drift / slack-rope preset: the ship does not drift off"
+    "camera": "LO",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": null,
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "LO"
+    },
+    "cam": {
+     "name": "LO",
+     "p": [
+      -1,
+      3.5,
+      3.8
+     ],
+     "t": [
+      3,
+      40,
+      4.4
+     ],
+     "fov": 55
+    },
+    "subjects": [],
+    "marks": {
+     "HERO": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "SISTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": -9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     }
+    },
+    "here": [],
+    "hide": [
+     "HERO",
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
     ],
-    "kind": "view",
-    "world": "fleet",
-    "what": "the rope between two ships (ROPE)",
-    "view": "R8",
+    "extras": {
+     "ropes": [
+      {
+       "id": "r1",
+       "from": [
+        1.5,
+        13.85,
+        3.1
+       ],
+       "to": [
+        1.5,
+        19.95,
+        2.4000000000000004
+       ],
+       "r": 0.3,
+       "states": [
+        [
+         0,
+         "slack",
+         {}
+        ]
+       ]
+      }
+     ],
+     "drift": {
+      "d": 9,
+      "t0": 0,
+      "t1": 2.2,
+      "riders": []
+     }
+    },
+    "engine": {},
+    "tracks": {},
+    "acts": {},
     "t1": 4.55,
     "dur": 2.049
    },
@@ -2484,40 +2724,43 @@
     "mood": "awe",
     "size": "close",
     "light": "dusk",
-    "camera": "DS-B",
-    "flags": [
-     "sister stands on the same deck set (her ship is not built)"
-    ],
+    "camera": "RD",
+    "flags": [],
     "kind": "deck",
     "tpl": {
-     "id": "DS-B",
-     "setup": "TWO",
-     "yaw": 8,
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
      "params": {
-      "eyeTop": 0.4,
-      "xs": [
-       0.3,
-       0.7
-      ],
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
       "el": -6
      },
-     "turn": 30,
-     "dress": true,
-     "flatH": null,
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.4,
+     "nbDeck": {
+      "depth": 8
+     },
+     "noLine": true,
      "clip": null,
-     "golden": {
-      "position": [
-       -249.943,
-       19.823,
-       -37.277
-      ],
-      "target": [
-       -249.627,
-       20.292,
-       -51.512
-      ],
-      "fov": 50
-     }
+     "golden": null,
+     "custom": "RD"
+    },
+    "cam": {
+     "name": "RD",
+     "p": [
+      -8.2,
+      5,
+      4.2
+     ],
+     "t": [
+      1.2,
+      17,
+      3.2
+     ],
+     "fov": 56
     },
     "subjects": [
      "HERO",
@@ -2525,14 +2768,14 @@
     ],
     "marks": {
      "HERO": {
-      "a": -1.65,
-      "b": 0,
-      "turn": 30
+      "a": -3.4,
+      "b": 1.9,
+      "turn": -25
      },
      "SISTER": {
-      "a": 1.65,
-      "b": 0.3,
-      "turn": -30
+      "a": 1.6,
+      "b": 13.1,
+      "turn": 0
      },
      "KNOTMASTER": {
       "a": 5.5,
@@ -2543,37 +2786,92 @@
       "a": -5.5,
       "b": 1.5,
       "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
      }
     },
+    "here": [
+     "HERO",
+     "SISTER"
+    ],
+    "hide": [
+     "KNOTMASTER",
+     "CREW01",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {
+     "ropes": [
+      {
+       "id": "r1",
+       "from": [
+        -1.4,
+        13.85,
+        3.1
+       ],
+       "to": [
+        -1.4,
+        19.95,
+        2.6
+       ],
+       "r": 0.3,
+       "states": [
+        [
+         0,
+         "taut",
+         {}
+        ],
+        [
+         1.45,
+         "tug",
+         {
+          "n": 2
+         }
+        ]
+       ]
+      }
+     ]
+    },
+    "engine": {
+     "HERO": "acting6",
+     "SISTER": "acting6"
+    },
+    "tracks": {},
     "acts": {
      "HERO": [
       {
        "t": 1.45,
-       "verb": "pull_rope",
-       "clip": "pull_rope"
+       "verb": "tug_pull",
+       "src": "acting6"
       }
-     ]
-    },
-    "tracks": {
-     "HERO": [
-      [
-       0,
-       "rbx_idle"
-      ],
-      [
-       1.35,
-       "pull_rope",
-       {
-        "blend": 0.2
-       }
-      ],
-      [
-       3.05,
-       "rbx_idle",
-       {
-        "blend": 0.25
-       }
-      ]
+     ],
+     "SISTER": [
+      {
+       "t": 1.69,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
      ]
     },
     "t1": 6.627,
@@ -2635,14 +2933,142 @@
     "mood": "fun",
     "size": "close",
     "light": "dusk",
-    "camera": "D5",
-    "flags": [
-     "no baby-net / toddler preset: D5 shows the crewed deck"
+    "camera": "NETS",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": null,
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "NETS"
+    },
+    "cam": {
+     "name": "NETS",
+     "p": [
+      0,
+      4,
+      2.6
+     ],
+     "t": [
+      0,
+      12.5,
+      2.4
+     ],
+     "fov": 62
+    },
+    "subjects": [],
+    "marks": {
+     "HERO": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "SISTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": -9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "TODDLER": {
+      "a": -1.3,
+      "b": 1
+     },
+     "KID01": {
+      "a": 1.5,
+      "b": 1.1
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     }
+    },
+    "here": [
+     "TODDLER",
+     "KID01"
     ],
-    "kind": "view",
-    "world": "fleet",
-    "what": "the crewed hero deck, families + lanterns (DECK)",
-    "view": "D5",
+    "hide": [
+     "HERO",
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {
+     "nets": [
+      {
+       "A": {
+        "a": -4.2,
+        "b": 12.2
+       },
+       "B": {
+        "a": -0.6,
+        "b": 12.2
+       },
+       "h": 3.4
+      },
+      {
+       "A": {
+        "a": 0.6,
+        "b": 12.2
+       },
+       "B": {
+        "a": 4.2,
+        "b": 12.2
+       },
+       "h": 3.4
+      }
+     ]
+    },
+    "engine": {
+     "KID01": "acting6",
+     "TODDLER": "acting6"
+    },
+    "tracks": {},
+    "acts": {
+     "KID01": [
+      {
+       "t": 2.317,
+       "verb": "tug_pull",
+       "src": "acting6"
+      }
+     ],
+     "TODDLER": [
+      {
+       "t": 0.757,
+       "verb": "look_around",
+       "src": "acting6"
+      }
+     ]
+    },
     "t1": 12.601,
     "dur": 3.038
    },
@@ -2667,14 +3093,170 @@
     "mood": "fun",
     "size": "wide",
     "light": "dusk",
-    "camera": "H4",
-    "flags": [
-     "no two-families-tying preset: H4 shows the two ships"
+    "camera": "RD",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.4,
+     "nbDeck": {
+      "depth": 8
+     },
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "RD"
+    },
+    "cam": {
+     "name": "RD",
+     "p": [
+      -8.2,
+      5,
+      4.2
+     ],
+     "t": [
+      1.2,
+      17,
+      3.2
+     ],
+     "fov": 56
+    },
+    "subjects": [],
+    "marks": {
+     "HERO": {
+      "a": -3.4,
+      "b": 1.9,
+      "turn": -25
+     },
+     "SISTER": {
+      "a": 1.6,
+      "b": 13.1,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": -0.8,
+      "b": 13.1,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": -9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -5.6,
+      "b": 1.7,
+      "turn": -10
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     }
+    },
+    "here": [
+     "HERO",
+     "KID01",
+     "SISTER",
+     "KNOTMASTER"
     ],
-    "kind": "view",
-    "world": "fleet",
-    "what": "hero ship, 3/4 high, neighbour tied (HERO34)",
-    "view": "H4",
+    "hide": [
+     "CREW01",
+     "TODDLER",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {
+     "ropes": [
+      {
+       "id": "r1",
+       "from": [
+        -1.4,
+        13.85,
+        3.1
+       ],
+       "to": [
+        -1.4,
+        19.95,
+        2.6
+       ],
+       "r": 0.3,
+       "states": [
+        [
+         0,
+         "taut",
+         {}
+        ]
+       ],
+       "holdA": {
+        "actor": "HERO",
+        "side": "right"
+       },
+       "holdB": {
+        "actor": "SISTER",
+        "side": "left"
+       }
+      }
+     ]
+    },
+    "engine": {
+     "HERO": "acting6",
+     "SISTER": "acting6",
+     "KID01": "acting6",
+     "KNOTMASTER": "acting6"
+    },
+    "tracks": {},
+    "acts": {
+     "HERO": [
+      {
+       "t": 1.719,
+       "verb": "tug_pull",
+       "src": "acting6"
+      }
+     ],
+     "SISTER": [
+      {
+       "t": 1.719,
+       "verb": "tug_pull",
+       "src": "acting6"
+      }
+     ],
+     "KID01": [
+      {
+       "t": 1.319,
+       "verb": "tug_pull",
+       "src": "acting6"
+      }
+     ],
+     "KNOTMASTER": [
+      {
+       "t": 2.079,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
+     ]
+    },
     "t1": 14.968,
     "dur": 2.367
    },
@@ -2699,51 +3281,50 @@
     "mood": "fun",
     "size": "close",
     "light": "dusk",
-    "camera": "DS-E2",
-    "flags": [
-     "no soup-pot-on-the-line preset"
-    ],
+    "camera": "SOUP",
+    "flags": [],
     "kind": "deck",
     "tpl": {
-     "id": "DS-E2",
-     "setup": "SCALE",
-     "yaw": 20,
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
      "params": {
-      "head": 0.18,
-      "eyeTop": 0.78,
-      "x": 0.3,
-      "fov": 55,
-      "el": -8
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
      },
-     "turn": -15,
-     "dress": true,
-     "flatH": 16,
-     "clip": {
-      "clipH": 6,
-      "zoneR": 12
-     },
-     "golden": {
-      "position": [
-       -248.569,
-       20.706,
-       -44.922
-      ],
-      "target": [
-       -249.01,
-       23.385,
-       -50.836
-      ],
-      "fov": 55
-     }
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": null,
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "SOUP"
+    },
+    "cam": {
+     "name": "SOUP",
+     "p": [
+      -3,
+      3.2,
+      3.4
+     ],
+     "t": [
+      0,
+      10.5,
+      3.4
+     ],
+     "fov": 58
     },
     "subjects": [
      "HERO"
     ],
     "marks": {
      "HERO": {
-      "a": 0,
-      "b": 0,
-      "turn": -15
+      "a": 0.8,
+      "b": -0.5,
+      "turn": 0
      },
      "SISTER": {
       "a": 5.5,
@@ -2759,37 +3340,70 @@
       "a": 9.5,
       "b": 1,
       "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
      }
     },
+    "here": [
+     "HERO"
+    ],
+    "hide": [
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {
+     "soup": {
+      "A": {
+       "a": -7,
+       "b": 10.5
+      },
+      "B": {
+       "a": 7,
+       "b": 10.5
+      },
+      "h": 5.6,
+      "run": {
+       "t0": 0,
+       "t1": 1.74,
+       "from": 0.12,
+       "to": 0.88
+      }
+     }
+    },
+    "engine": {
+     "HERO": "acting6"
+    },
+    "tracks": {},
     "acts": {
      "HERO": [
       {
        "t": 1.592,
        "verb": "look_around",
-       "clip": "look_around"
+       "src": "acting6"
       }
-     ]
-    },
-    "tracks": {
-     "HERO": [
-      [
-       0,
-       "rbx_idle"
-      ],
-      [
-       1.492,
-       "look_around",
-       {
-        "blend": 0.2
-       }
-      ],
-      [
-       3.192,
-       "rbx_idle",
-       {
-        "blend": 0.25
-       }
-      ]
      ]
     },
     "t1": 17.082,
@@ -2821,14 +3435,138 @@
     "mood": "fun",
     "size": "close",
     "light": "dusk",
-    "camera": "D5",
-    "flags": [
-     "no knot-class / blindfolded-kids preset"
+    "camera": "KC",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": null,
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "KC"
+    },
+    "cam": {
+     "name": "KC",
+     "p": [
+      0,
+      0.5,
+      2.7
+     ],
+     "t": [
+      0,
+      9.5,
+      2.5
+     ],
+     "fov": 56
+    },
+    "subjects": [],
+    "marks": {
+     "HERO": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "SISTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": -9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "TODDLER": {
+      "a": -3.3,
+      "b": 0
+     },
+     "KID01": {
+      "a": -1.1,
+      "b": 0
+     },
+     "KID02": {
+      "a": 1.1,
+      "b": 0
+     },
+     "KID03": {
+      "a": 3.3,
+      "b": 0
+     }
+    },
+    "here": [
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
     ],
-    "kind": "view",
-    "world": "fleet",
-    "what": "the crewed hero deck, families + lanterns (DECK)",
-    "view": "D5",
+    "hide": [
+     "HERO",
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01"
+    ],
+    "extras": {
+     "blind": [
+      "TODDLER",
+      "KID01",
+      "KID02",
+      "KID03"
+     ]
+    },
+    "engine": {
+     "KID01": "acting6",
+     "KID02": "acting6",
+     "KID03": "acting6",
+     "TODDLER": "acting6"
+    },
+    "tracks": {},
+    "acts": {
+     "KID01": [
+      {
+       "t": 0.878,
+       "verb": "tug_pull",
+       "src": "acting6"
+      }
+     ],
+     "KID02": [
+      {
+       "t": 2.998,
+       "verb": "tug_pull",
+       "src": "acting6"
+      }
+     ],
+     "KID03": [
+      {
+       "t": 2.358,
+       "verb": "tug_pull",
+       "src": "acting6"
+      }
+     ],
+     "TODDLER": [
+      {
+       "t": 2.758,
+       "verb": "tug_pull",
+       "src": "acting6"
+      }
+     ]
+    },
     "t1": 21.035,
     "dur": 3.953
    },
@@ -2858,37 +3596,34 @@
     "mood": "comedy",
     "size": "ecu",
     "light": "dusk",
-    "camera": "DS-C",
-    "flags": [
-     "no lumpy-knot / slipping-knot close-up preset (knots kit exists, not a preset)"
-    ],
+    "camera": "HANDS",
+    "flags": [],
     "kind": "deck",
     "tpl": {
-     "id": "DS-C",
+     "id": "DS-Ad",
      "setup": "ONE",
-     "yaw": -12,
+     "yaw": -10,
      "params": {
-      "head": 0.17,
-      "eyeTop": 0.5,
+      "head": 0.12,
+      "eyeTop": 0.48,
       "x": 0.5,
-      "el": -5
+      "el": -6
      },
-     "turn": 10,
-     "dress": true,
-     "flatH": null,
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": null,
+     "noLine": true,
      "clip": null,
-     "golden": {
-      "position": [
-       -252.267,
-       20.972,
-       -44.409
-      ],
-      "target": [
-       -249.618,
-       21.611,
-       -51.221
-      ],
-      "fov": 50
+     "golden": null,
+     "custom": "HANDS"
+    },
+    "cam": {
+     "name": "HANDS",
+     "hands": {
+      "dist": 4.5,
+      "up": 0.5,
+      "fov": 40
      }
     },
     "subjects": [
@@ -2898,7 +3633,7 @@
      "HERO": {
       "a": 0,
       "b": 0,
-      "turn": 10
+      "turn": 0
      },
      "SISTER": {
       "a": 5.5,
@@ -2914,37 +3649,83 @@
       "a": 9.5,
       "b": 1,
       "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
      }
     },
+    "here": [
+     "HERO"
+    ],
+    "hide": [
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {
+     "knots": [
+      {
+       "id": "k0",
+       "state": "lumpy",
+       "kind": "reef",
+       "actor": "HERO",
+       "side": "both",
+       "scale": 0.2,
+       "show": [
+        0,
+        2.645
+       ],
+       "seed": 2,
+       "t0": 0
+      },
+      {
+       "id": "k1",
+       "state": "slip",
+       "kind": "overhand",
+       "actor": "HERO",
+       "side": "both",
+       "scale": 0.2,
+       "show": [
+        2.645,
+        99
+       ],
+       "seed": 3,
+       "t0": 2.645
+      }
+     ]
+    },
+    "engine": {
+     "HERO": "acting6"
+    },
+    "tracks": {},
     "acts": {
      "HERO": [
       {
        "t": 0.405,
-       "verb": "shrug",
-       "clip": "shrug"
+       "verb": "tug_pull",
+       "src": "acting6"
       }
-     ]
-    },
-    "tracks": {
-     "HERO": [
-      [
-       0,
-       "rbx_idle"
-      ],
-      [
-       0.305,
-       "shrug",
-       {
-        "blend": 0.2
-       }
-      ],
-      [
-       2.005,
-       "rbx_idle",
-       {
-        "blend": 0.25
-       }
-      ]
      ]
     },
     "t1": 24.357,
@@ -2977,9 +3758,7 @@
     "size": "ecu",
     "light": "dusk",
     "camera": "DS-Ad",
-    "flags": [
-     "no perfect-knot close-up preset"
-    ],
+    "flags": [],
     "kind": "deck",
     "tpl": {
      "id": "DS-Ad",
@@ -3032,37 +3811,96 @@
       "a": 9.5,
       "b": 1,
       "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
      }
     },
+    "here": [
+     "HERO",
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01"
+    ],
+    "hide": [
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {
+     "knots": [
+      {
+       "id": "k0",
+       "state": "perfect",
+       "kind": "reef",
+       "actor": "SISTER",
+       "side": "both",
+       "scale": 0.4,
+       "show": [
+        -1,
+        1000000000
+       ],
+       "seed": 2,
+       "t0": 0
+      }
+     ]
+    },
+    "engine": {
+     "SISTER": "acting6",
+     "HERO": "acting6",
+     "KNOTMASTER": "acting6",
+     "CREW01": "acting6"
+    },
+    "tracks": {},
     "acts": {
      "SISTER": [
       {
        "t": 0.883,
-       "verb": "cheer",
-       "clip": "rbx_cheer"
+       "verb": "tug_pull",
+       "src": "acting6"
       }
-     ]
-    },
-    "tracks": {
-     "SISTER": [
-      [
-       0,
-       "rbx_idle"
-      ],
-      [
-       0.783,
-       "rbx_cheer",
-       {
-        "blend": 0.2
-       }
-      ],
-      [
-       2.483,
-       "rbx_idle",
-       {
-        "blend": 0.25
-       }
-      ]
+     ],
+     "HERO": [
+      {
+       "t": 1.003,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
+     ],
+     "KNOTMASTER": [
+      {
+       "t": 1.243,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
+     ],
+     "CREW01": [
+      {
+       "t": 1.363,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
      ]
     },
     "t1": 26.93,
@@ -3089,14 +3927,131 @@
     "mood": "emotion",
     "size": "ecu",
     "light": "dusk",
-    "camera": "R8",
-    "flags": [
-     "rope twitch not animated"
+    "camera": "RS",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": null,
+     "flatH": 4.2,
+     "nbDeck": null,
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "RS"
+    },
+    "cam": {
+     "name": "RS",
+     "p": [
+      -11.5,
+      12,
+      3.9
+     ],
+     "t": [
+      0.5,
+      17.2,
+      3
+     ],
+     "fov": 60
+    },
+    "subjects": [],
+    "marks": {
+     "HERO": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "SISTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": -9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     }
+    },
+    "here": [],
+    "hide": [
+     "HERO",
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
     ],
-    "kind": "view",
-    "world": "fleet",
-    "what": "the rope between two ships (ROPE)",
-    "view": "R8",
+    "extras": {
+     "ropes": [
+      {
+       "id": "r1",
+       "from": [
+        0,
+        13.85,
+        3.1
+       ],
+       "to": [
+        0,
+        19.95,
+        4.4
+       ],
+       "r": 0.3,
+       "states": [
+        [
+         0,
+         "taut",
+         {}
+        ],
+        [
+         0.9,
+         "tug",
+         {
+          "n": 2
+         }
+        ]
+       ]
+      }
+     ]
+    },
+    "engine": {},
+    "tracks": {},
+    "acts": {},
     "t1": 28.934,
     "dur": 2.004
    },
@@ -3131,38 +4086,43 @@
     "mood": "emotion",
     "size": "close",
     "light": "night",
-    "camera": "DS-B",
+    "camera": "RD",
     "flags": [],
     "kind": "deck",
     "tpl": {
-     "id": "DS-B",
-     "setup": "TWO",
-     "yaw": 8,
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
      "params": {
-      "eyeTop": 0.4,
-      "xs": [
-       0.3,
-       0.7
-      ],
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
       "el": -6
      },
-     "turn": 30,
-     "dress": true,
-     "flatH": null,
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.4,
+     "nbDeck": {
+      "depth": 8
+     },
+     "noLine": true,
      "clip": null,
-     "golden": {
-      "position": [
-       -249.943,
-       19.823,
-       -37.277
-      ],
-      "target": [
-       -249.627,
-       20.292,
-       -51.512
-      ],
-      "fov": 50
-     }
+     "golden": null,
+     "custom": "RD"
+    },
+    "cam": {
+     "name": "RD",
+     "p": [
+      -8.2,
+      5,
+      4.2
+     ],
+     "t": [
+      1.2,
+      17,
+      3.2
+     ],
+     "fov": 56
     },
     "subjects": [
      "HERO",
@@ -3170,14 +4130,14 @@
     ],
     "marks": {
      "HERO": {
-      "a": -1.65,
-      "b": 0,
-      "turn": 30
+      "a": -3.4,
+      "b": 1.9,
+      "turn": -25
      },
      "SISTER": {
-      "a": 1.65,
-      "b": 0.3,
-      "turn": -30
+      "a": 1.6,
+      "b": 13.1,
+      "turn": 0
      },
      "KNOTMASTER": {
       "a": 5.5,
@@ -3188,23 +4148,79 @@
       "a": -5.5,
       "b": 1.5,
       "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
      }
     },
-    "acts": {
-     "SISTER": [
+    "here": [
+     "HERO",
+     "SISTER"
+    ],
+    "hide": [
+     "KNOTMASTER",
+     "CREW01",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {
+     "ropes": [
       {
-       "t": 0.186,
-       "verb": "wave",
-       "clip": "rbx_wave"
-      }
-     ],
-     "HERO": [
-      {
-       "t": 1.222,
-       "verb": "pull_rope",
-       "clip": "pull_rope"
+       "id": "r1",
+       "from": [
+        -1.4,
+        13.85,
+        3.1
+       ],
+       "to": [
+        -1.4,
+        19.95,
+        2.6
+       ],
+       "r": 0.3,
+       "states": [
+        [
+         0,
+         "taut",
+         {}
+        ],
+        [
+         1.222,
+         "tug",
+         {
+          "n": 2
+         }
+        ]
+       ],
+       "holdA": {
+        "actor": "HERO",
+        "side": "right"
+       }
       }
      ]
+    },
+    "engine": {
+     "SISTER": "animlib",
+     "HERO": "acting6"
     },
     "tracks": {
      "SISTER": [
@@ -3226,26 +4242,23 @@
         "blend": 0.25
        }
       ]
+     ]
+    },
+    "acts": {
+     "SISTER": [
+      {
+       "t": 0.186,
+       "verb": "wave",
+       "src": "animlib",
+       "clip": "rbx_wave"
+      }
      ],
      "HERO": [
-      [
-       0,
-       "rbx_idle"
-      ],
-      [
-       1.122,
-       "pull_rope",
-       {
-        "blend": 0.2
-       }
-      ],
-      [
-       2.822,
-       "rbx_idle",
-       {
-        "blend": 0.25
-       }
-      ]
+      {
+       "t": 1.222,
+       "verb": "tug_pull",
+       "src": "acting6"
+      }
      ]
     },
     "t1": 31.602,
@@ -3326,37 +4339,79 @@
       "a": 9.5,
       "b": 1,
       "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
      }
     },
+    "here": [
+     "HERO",
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01"
+    ],
+    "hide": [
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {},
+    "engine": {
+     "SISTER": "acting6",
+     "HERO": "acting6",
+     "KNOTMASTER": "acting6",
+     "CREW01": "acting6"
+    },
+    "tracks": {},
     "acts": {
      "SISTER": [
       {
        "t": 0.754,
        "verb": "look_around",
-       "clip": "look_around"
+       "src": "acting6"
       }
-     ]
-    },
-    "tracks": {
-     "SISTER": [
-      [
-       0,
-       "rbx_idle"
-      ],
-      [
-       0.654,
-       "look_around",
-       {
-        "blend": 0.2
-       }
-      ],
-      [
-       2.354,
-       "rbx_idle",
-       {
-        "blend": 0.25
-       }
-      ]
+     ],
+     "HERO": [
+      {
+       "t": 0.874,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
+     ],
+     "KNOTMASTER": [
+      {
+       "t": 1.114,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
+     ],
+     "CREW01": [
+      {
+       "t": 1.234,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
      ]
     },
     "t1": 32.93,
@@ -3383,14 +4438,120 @@
     "mood": "emotion",
     "size": "wide",
     "light": "dusk",
-    "camera": "F3",
-    "flags": [
-     "no horizon / fog-wall preset: F3 has the fog line on top"
+    "camera": "LO",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": null,
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "LO"
+    },
+    "cam": {
+     "name": "LO",
+     "p": [
+      -1,
+      3.5,
+      3.8
+     ],
+     "t": [
+      3,
+      40,
+      4.4
+     ],
+     "fov": 55
+    },
+    "subjects": [],
+    "marks": {
+     "HERO": {
+      "a": -1.4,
+      "b": 1.5,
+      "turn": 180
+     },
+     "SISTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": 1.8,
+      "b": 1.5,
+      "turn": 180
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     }
+    },
+    "here": [
+     "HERO",
+     "CREW01"
     ],
-    "kind": "view",
-    "world": "fleet",
-    "what": "the whole spiral fleet at dusk, fog line on top (fixture F1_dusk)",
-    "view": "F3",
+    "hide": [
+     "SISTER",
+     "KNOTMASTER",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {},
+    "engine": {
+     "HERO": "acting6",
+     "CREW01": "acting6"
+    },
+    "tracks": {},
+    "acts": {
+     "HERO": [
+      {
+       "t": 0.946,
+       "verb": "look_around",
+       "src": "acting6"
+      }
+     ],
+     "CREW01": [
+      {
+       "t": 1.426,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
+     ]
+    },
     "t1": 34.531,
     "dur": 1.601
    },
@@ -3474,56 +4635,84 @@
       "a": 9.5,
       "b": 1,
       "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
      }
     },
+    "here": [
+     "HERO",
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01"
+    ],
+    "hide": [
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {},
+    "engine": {
+     "KNOTMASTER": "acting6",
+     "HERO": "acting6",
+     "SISTER": "acting6",
+     "CREW01": "acting6"
+    },
+    "tracks": {},
     "acts": {
      "KNOTMASTER": [
       {
        "t": 1.825,
        "verb": "point",
-       "clip": "rbx_point"
+       "src": "acting6"
       },
       {
        "t": 2.685,
        "verb": "arms_cross",
-       "clip": "arms_crossed"
+       "src": "acting6"
       }
-     ]
-    },
-    "tracks": {
-     "KNOTMASTER": [
-      [
-       0,
-       "rbx_idle"
-      ],
-      [
-       1.725,
-       "rbx_point",
-       {
-        "blend": 0.2
-       }
-      ],
-      [
-       3.425,
-       "rbx_idle",
-       {
-        "blend": 0.25
-       }
-      ],
-      [
-       2.585,
-       "arms_crossed",
-       {
-        "blend": 0.2
-       }
-      ],
-      [
-       4.285,
-       "rbx_idle",
-       {
-        "blend": 0.25
-       }
-      ]
+     ],
+     "HERO": [
+      {
+       "t": 1.945,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
+     ],
+     "SISTER": [
+      {
+       "t": 2.065,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
+     ],
+     "CREW01": [
+      {
+       "t": 2.305,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
      ]
     },
     "t1": 38.836,
@@ -3550,14 +4739,128 @@
     "mood": "tension",
     "size": "wide",
     "light": "dusk",
-    "camera": "D5",
-    "flags": [
-     "backs-to-the-rail not staged"
+    "camera": "LA",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": null,
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "LA"
+    },
+    "cam": {
+     "name": "LA",
+     "p": [
+      -11.5,
+      9.5,
+      1.9
+     ],
+     "t": [
+      11.5,
+      12.8,
+      3.2
+     ],
+     "fov": 62
+    },
+    "subjects": [],
+    "marks": {
+     "HERO": {
+      "a": -6.4,
+      "b": 3.4,
+      "turn": 0
+     },
+     "SISTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": 2.2,
+      "b": 3.4,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": -2.2,
+      "b": 3.4,
+      "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     }
+    },
+    "here": [
+     "HERO",
+     "CREW01",
+     "KNOTMASTER"
     ],
-    "kind": "view",
-    "world": "fleet",
-    "what": "the crewed hero deck, families + lanterns (DECK)",
-    "view": "D5",
+    "hide": [
+     "SISTER",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {},
+    "engine": {
+     "CREW01": "acting6",
+     "HERO": "acting6",
+     "KNOTMASTER": "acting6"
+    },
+    "tracks": {},
+    "acts": {
+     "CREW01": [
+      {
+       "t": 0.6,
+       "verb": "head_nod",
+       "src": "acting6"
+      }
+     ],
+     "HERO": [
+      {
+       "t": 0,
+       "verb": "shrug",
+       "src": "acting6"
+      }
+     ],
+     "KNOTMASTER": [
+      {
+       "t": 0.96,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
+     ]
+    },
     "t1": 40.41,
     "dur": 1.574
    },
@@ -3582,14 +4885,130 @@
     "mood": "emotion",
     "size": "close",
     "light": "dusk",
-    "camera": "R8",
-    "flags": [
-     "no waterline / morning preset: dusk R8 rope"
+    "camera": "RS",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": null,
+     "flatH": 4.2,
+     "nbDeck": null,
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "RS"
+    },
+    "cam": {
+     "name": "RS",
+     "p": [
+      -11.5,
+      12,
+      3.9
+     ],
+     "t": [
+      0.5,
+      17.2,
+      3
+     ],
+     "fov": 60
+    },
+    "subjects": [],
+    "marks": {
+     "HERO": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "SISTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": -9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     }
+    },
+    "here": [],
+    "hide": [
+     "HERO",
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
     ],
-    "kind": "view",
-    "world": "fleet",
-    "what": "the rope between two ships (ROPE)",
-    "view": "R8",
+    "extras": {
+     "ropes": [
+      {
+       "id": "r1",
+       "from": [
+        0,
+        13.85,
+        3.1
+       ],
+       "to": [
+        0,
+        19.95,
+        4.4
+       ],
+       "r": 0.3,
+       "states": [
+        [
+         0,
+         "slack",
+         {}
+        ]
+       ]
+      }
+     ],
+     "drift": {
+      "d": 1.5,
+      "t0": 0,
+      "t1": 1.5,
+      "riders": []
+     }
+    },
+    "engine": {},
+    "tracks": {},
+    "acts": {},
     "t1": 41.956,
     "dur": 1.546
    },
@@ -3619,14 +5038,162 @@
     "mood": "emotion",
     "size": "wide",
     "light": "dusk",
-    "camera": "H4",
-    "flags": [
-     "no gap-in-the-spiral / waving-families preset"
+    "camera": "LO",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": null,
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "LO"
+    },
+    "cam": {
+     "name": "LO",
+     "p": [
+      -1,
+      3.5,
+      3.8
+     ],
+     "t": [
+      3,
+      40,
+      4.4
+     ],
+     "fov": 55
+    },
+    "subjects": [],
+    "marks": {
+     "HERO": {
+      "a": 1.2,
+      "b": 1.9,
+      "turn": 180
+     },
+     "SISTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": -1.8,
+      "b": 1.9,
+      "turn": 180
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     }
+    },
+    "here": [
+     "CREW01",
+     "HERO"
     ],
-    "kind": "view",
-    "world": "fleet",
-    "what": "hero ship, 3/4 high, neighbour tied (HERO34)",
-    "view": "H4",
+    "hide": [
+     "SISTER",
+     "KNOTMASTER",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {},
+    "engine": {
+     "CREW01": "animlib",
+     "HERO": "animlib"
+    },
+    "tracks": {
+     "CREW01": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       1.66,
+       "rbx_wave",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       3.36,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ],
+     "HERO": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       1.66,
+       "rbx_wave",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       3.36,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ]
+    },
+    "acts": {
+     "CREW01": [
+      {
+       "t": 1.76,
+       "verb": "wave",
+       "src": "animlib",
+       "clip": "rbx_wave"
+      }
+     ],
+     "HERO": [
+      {
+       "t": 1.76,
+       "verb": "wave",
+       "src": "animlib",
+       "clip": "rbx_wave"
+      }
+     ]
+    },
     "t1": 44.609,
     "dur": 2.653
    },
@@ -3656,14 +5223,119 @@
     "mood": "emotion",
     "size": "wide",
     "light": "night",
-    "camera": "F3",
-    "flags": [
-     "no horizon-light preset"
+    "camera": "LA",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": null,
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "LA"
+    },
+    "cam": {
+     "name": "LA",
+     "p": [
+      -11.5,
+      9.5,
+      1.9
+     ],
+     "t": [
+      11.5,
+      12.8,
+      3.2
+     ],
+     "fov": 62
+    },
+    "subjects": [],
+    "marks": {
+     "HERO": {
+      "a": -5.5,
+      "b": 2.2,
+      "turn": 180
+     },
+     "SISTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": -1.5,
+      "b": 2.2,
+      "turn": 180
+     },
+     "CREW01": {
+      "a": -9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     }
+    },
+    "here": [
+     "HERO",
+     "KNOTMASTER"
     ],
-    "kind": "view",
-    "world": "fleet",
-    "what": "the whole spiral fleet at dusk, fog line on top (fixture F1_dusk)",
-    "view": "F3",
+    "hide": [
+     "SISTER",
+     "CREW01",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {},
+    "engine": {
+     "HERO": "acting6",
+     "KNOTMASTER": "acting6"
+    },
+    "tracks": {},
+    "acts": {
+     "HERO": [
+      {
+       "t": 1.307,
+       "verb": "point",
+       "src": "acting6"
+      }
+     ],
+     "KNOTMASTER": [
+      {
+       "t": 2.787,
+       "verb": "look_around",
+       "src": "acting6"
+      }
+     ]
+    },
     "t1": 48.119,
     "dur": 3.51
    },
@@ -3742,37 +5414,79 @@
       "a": 9.5,
       "b": 1,
       "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
      }
     },
+    "here": [
+     "HERO",
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01"
+    ],
+    "hide": [
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {},
+    "engine": {
+     "HERO": "acting6",
+     "SISTER": "acting6",
+     "KNOTMASTER": "acting6",
+     "CREW01": "acting6"
+    },
+    "tracks": {},
     "acts": {
      "HERO": [
       {
        "t": 0.117,
        "verb": "point",
-       "clip": "rbx_point"
+       "src": "acting6"
       }
-     ]
-    },
-    "tracks": {
-     "HERO": [
-      [
-       0,
-       "rbx_idle"
-      ],
-      [
-       0.05,
-       "rbx_point",
-       {
-        "blend": 0.2
-       }
-      ],
-      [
-       1.75,
-       "rbx_idle",
-       {
-        "blend": 0.25
-       }
-      ]
+     ],
+     "SISTER": [
+      {
+       "t": 0.357,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
+     ],
+     "KNOTMASTER": [
+      {
+       "t": 0.477,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
+     ],
+     "CREW01": [
+      {
+       "t": 0.597,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
      ]
     },
     "t1": 48.725,
@@ -3798,15 +5512,120 @@
     ],
     "mood": "emotion",
     "size": "wide",
-    "light": "dusk",
-    "camera": "F3",
-    "flags": [
-     "no night F3 registered"
+    "light": "night",
+    "camera": "LO",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": null,
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "LO"
+    },
+    "cam": {
+     "name": "LO",
+     "p": [
+      -1,
+      3.5,
+      3.8
+     ],
+     "t": [
+      3,
+      40,
+      4.4
+     ],
+     "fov": 55
+    },
+    "subjects": [],
+    "marks": {
+     "HERO": {
+      "a": -1.4,
+      "b": 1.9,
+      "turn": 180
+     },
+     "SISTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": 1.8,
+      "b": 1.9,
+      "turn": 180
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     }
+    },
+    "here": [
+     "HERO",
+     "CREW01"
     ],
-    "kind": "view",
-    "world": "fleet",
-    "what": "the whole spiral fleet at dusk, fog line on top (fixture F1_dusk)",
-    "view": "F3",
+    "hide": [
+     "SISTER",
+     "KNOTMASTER",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {},
+    "engine": {
+     "HERO": "acting6",
+     "CREW01": "acting6"
+    },
+    "tracks": {},
+    "acts": {
+     "HERO": [
+      {
+       "t": 0.711,
+       "verb": "point",
+       "src": "acting6"
+      }
+     ],
+     "CREW01": [
+      {
+       "t": 0.151,
+       "verb": "look_around",
+       "src": "acting6"
+      }
+     ]
+    },
     "t1": 50.316,
     "dur": 1.591
    },
@@ -3836,37 +5655,34 @@
     "mood": "tension",
     "size": "ecu",
     "light": "dusk",
-    "camera": "DS-C",
-    "flags": [
-     "no picked-knot close-up preset"
-    ],
+    "camera": "HANDS",
+    "flags": [],
     "kind": "deck",
     "tpl": {
-     "id": "DS-C",
+     "id": "DS-Ad",
      "setup": "ONE",
-     "yaw": -12,
+     "yaw": -10,
      "params": {
-      "head": 0.17,
-      "eyeTop": 0.5,
+      "head": 0.12,
+      "eyeTop": 0.48,
       "x": 0.5,
-      "el": -5
+      "el": -6
      },
-     "turn": 10,
-     "dress": true,
-     "flatH": null,
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": null,
+     "noLine": true,
      "clip": null,
-     "golden": {
-      "position": [
-       -252.267,
-       20.972,
-       -44.409
-      ],
-      "target": [
-       -249.618,
-       21.611,
-       -51.221
-      ],
-      "fov": 50
+     "golden": null,
+     "custom": "HANDS"
+    },
+    "cam": {
+     "name": "HANDS",
+     "hands": {
+      "dist": 4.5,
+      "up": 0.5,
+      "fov": 40
      }
     },
     "subjects": [
@@ -3876,7 +5692,7 @@
      "KNOTMASTER": {
       "a": 0,
       "b": 0,
-      "turn": 10
+      "turn": 0
      },
      "HERO": {
       "a": 5.5,
@@ -3892,37 +5708,83 @@
       "a": 9.5,
       "b": 1,
       "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
      }
     },
+    "here": [
+     "KNOTMASTER"
+    ],
+    "hide": [
+     "HERO",
+     "SISTER",
+     "CREW01",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {
+     "knots": [
+      {
+       "id": "k0",
+       "state": "open",
+       "kind": "overhand",
+       "actor": "KNOTMASTER",
+       "side": "both",
+       "scale": 0.2,
+       "show": [
+        0,
+        2.92
+       ],
+       "seed": 2,
+       "t0": 0
+      },
+      {
+       "id": "k1",
+       "state": "perfect",
+       "kind": "reef",
+       "actor": "KNOTMASTER",
+       "side": "both",
+       "scale": 0.2,
+       "show": [
+        2.92,
+        99
+       ],
+       "seed": 3,
+       "t0": 2.92
+      }
+     ]
+    },
+    "engine": {
+     "KNOTMASTER": "acting6"
+    },
+    "tracks": {},
     "acts": {
      "KNOTMASTER": [
       {
        "t": 2.92,
-       "verb": "pull_rope",
-       "clip": "pull_rope"
+       "verb": "tug_pull",
+       "src": "acting6"
       }
-     ]
-    },
-    "tracks": {
-     "KNOTMASTER": [
-      [
-       0,
-       "rbx_idle"
-      ],
-      [
-       2.82,
-       "pull_rope",
-       {
-        "blend": 0.2
-       }
-      ],
-      [
-       4.52,
-       "rbx_idle",
-       {
-        "blend": 0.25
-       }
-      ]
      ]
     },
     "t1": 53.778,
@@ -4008,37 +5870,79 @@
       "a": 9.5,
       "b": 1,
       "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
      }
     },
+    "here": [
+     "HERO",
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01"
+    ],
+    "hide": [
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {},
+    "engine": {
+     "HERO": "acting6",
+     "SISTER": "acting6",
+     "KNOTMASTER": "acting6",
+     "CREW01": "acting6"
+    },
+    "tracks": {},
     "acts": {
      "HERO": [
       {
        "t": 2.698,
        "verb": "look_around",
-       "clip": "look_around"
+       "src": "acting6"
       }
-     ]
-    },
-    "tracks": {
-     "HERO": [
-      [
-       0,
-       "rbx_idle"
-      ],
-      [
-       2.598,
-       "look_around",
-       {
-        "blend": 0.2
-       }
-      ],
-      [
-       4.298,
-       "rbx_idle",
-       {
-        "blend": 0.25
-       }
-      ]
+     ],
+     "SISTER": [
+      {
+       "t": 1.538,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
+     ],
+     "KNOTMASTER": [
+      {
+       "t": 1.658,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
+     ],
+     "CREW01": [
+      {
+       "t": 1.778,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
      ]
     },
     "t1": 56.849,
@@ -4067,7 +5971,7 @@
     "light": "dusk",
     "camera": "E1",
     "flags": [
-     "no kraken-eye preset registered: E1 is the arm wrapping a mast"
+     "no kraken-eye preset registered: E1 is the arm / eye wide"
     ],
     "kind": "view",
     "world": "kraken",
@@ -4137,15 +6041,138 @@
     "mood": "awe",
     "size": "close",
     "light": "dusk",
-    "camera": "M1",
-    "flags": [
-     "tentacle on HER rope not shown: M1 wraps a neighbour mast"
+    "camera": "RS",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": null,
+     "flatH": 4.2,
+     "nbDeck": null,
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "RS"
+    },
+    "cam": {
+     "name": "RS",
+     "p": [
+      -11.5,
+      12,
+      3.9
+     ],
+     "t": [
+      0.5,
+      17.2,
+      3
+     ],
+     "fov": 60
+    },
+    "subjects": [],
+    "marks": {
+     "HERO": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "SISTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": -9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     }
+    },
+    "here": [],
+    "hide": [
+     "HERO",
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
     ],
-    "kind": "view",
-    "world": "kraken",
-    "what": "kraken arm motion clip, camera pinned M (animated: the arm rises and wraps)",
-    "clip": "motion",
-    "n0": 0,
+    "extras": {
+     "ropes": [
+      {
+       "id": "r1",
+       "from": [
+        0,
+        13.85,
+        3.1
+       ],
+       "to": [
+        0,
+        19.95,
+        4.4
+       ],
+       "r": 0.3,
+       "states": [
+        [
+         0,
+         "taut",
+         {}
+        ],
+        [
+         1.884,
+         "tug",
+         {
+          "n": 1
+         }
+        ]
+       ]
+      }
+     ],
+     "tentacle": {
+      "on": "r1",
+      "f": 0.55,
+      "t0": 0.2,
+      "wraps": 3,
+      "dur": 1.8
+     }
+    },
+    "engine": {},
+    "tracks": {},
+    "acts": {},
     "t1": 63.766,
     "dur": 3.814
    },
@@ -4214,14 +6241,155 @@
     "mood": "awe",
     "size": "wide",
     "light": "dusk",
-    "camera": "F11b",
-    "flags": [
-     "ropes snapping taut not shown"
+    "camera": "LA",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": null,
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "LA"
+    },
+    "cam": {
+     "name": "LA",
+     "p": [
+      -11.5,
+      9.5,
+      1.9
+     ],
+     "t": [
+      11.5,
+      12.8,
+      3.2
+     ],
+     "fov": 62
+    },
+    "subjects": [],
+    "marks": {
+     "HERO": {
+      "a": -4.6,
+      "b": 2.6,
+      "turn": 180
+     },
+     "SISTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": -0.6,
+      "b": 2.6,
+      "turn": 180
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     }
+    },
+    "here": [
+     "HERO",
+     "CREW01"
     ],
-    "kind": "view",
-    "world": "whirl",
-    "what": "the whirlpool, second frame (whirl t = 2)",
-    "view": "F11b",
+    "hide": [
+     "SISTER",
+     "KNOTMASTER",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {
+     "ropes": [
+      {
+       "id": "r1",
+       "from": [
+        3,
+        13.85,
+        3.1
+       ],
+       "to": [
+        3,
+        19.95,
+        2.4000000000000004
+       ],
+       "r": 0.3,
+       "states": [
+        [
+         0,
+         "slack",
+         {}
+        ],
+        [
+         0.591,
+         "taut",
+         {}
+        ],
+        [
+         2.871,
+         "tug",
+         {
+          "n": 2
+         }
+        ]
+       ]
+      }
+     ]
+    },
+    "engine": {
+     "CREW01": "acting6",
+     "HERO": "acting6"
+    },
+    "tracks": {},
+    "acts": {
+     "CREW01": [
+      {
+       "t": 2.871,
+       "verb": "tug_pull",
+       "src": "acting6"
+      }
+     ],
+     "HERO": [
+      {
+       "t": 2.871,
+       "verb": "tug_pull",
+       "src": "acting6"
+      }
+     ]
+    },
     "t1": 71.753,
     "dur": 3.909
    },
@@ -4300,37 +6468,79 @@
       "a": 9.5,
       "b": 1,
       "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
      }
     },
+    "here": [
+     "HERO",
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01"
+    ],
+    "hide": [
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {},
+    "engine": {
+     "KNOTMASTER": "acting6",
+     "HERO": "acting6",
+     "SISTER": "acting6",
+     "CREW01": "acting6"
+    },
+    "tracks": {},
     "acts": {
      "KNOTMASTER": [
       {
        "t": 0,
        "verb": "point",
-       "clip": "rbx_point"
+       "src": "acting6"
       }
-     ]
-    },
-    "tracks": {
-     "KNOTMASTER": [
-      [
-       0,
-       "rbx_idle"
-      ],
-      [
-       0.05,
-       "rbx_point",
-       {
-        "blend": 0.2
-       }
-      ],
-      [
-       1.75,
-       "rbx_idle",
-       {
-        "blend": 0.25
-       }
-      ]
+     ],
+     "HERO": [
+      {
+       "t": 0.12,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
+     ],
+     "SISTER": [
+      {
+       "t": 0.24,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
+     ],
+     "CREW01": [
+      {
+       "t": 0.48,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
      ]
     },
     "t1": 73.367,
@@ -4362,14 +6572,138 @@
     "mood": "tension",
     "size": "ecu",
     "light": "dusk",
-    "camera": "D1",
-    "flags": [
-     "tentacle tugging HER knot not shown"
+    "camera": "RS",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": null,
+     "flatH": 4.2,
+     "nbDeck": null,
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "RS"
+    },
+    "cam": {
+     "name": "RS",
+     "p": [
+      -11.5,
+      12,
+      3.9
+     ],
+     "t": [
+      0.5,
+      17.2,
+      3
+     ],
+     "fov": 60
+    },
+    "subjects": [],
+    "marks": {
+     "HERO": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "SISTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": -9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     }
+    },
+    "here": [],
+    "hide": [
+     "HERO",
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
     ],
-    "kind": "view",
-    "world": "kraken",
-    "what": "kraken arm among the fleet (pinned D)",
-    "view": "D1",
+    "extras": {
+     "ropes": [
+      {
+       "id": "r1",
+       "from": [
+        0,
+        13.85,
+        3.1
+       ],
+       "to": [
+        0,
+        19.95,
+        4.4
+       ],
+       "r": 0.3,
+       "states": [
+        [
+         0,
+         "taut",
+         {}
+        ],
+        [
+         0.348,
+         "tug",
+         {
+          "n": 3
+         }
+        ]
+       ]
+      }
+     ],
+     "tentacle": {
+      "on": "r1",
+      "f": 0.55,
+      "t0": 0,
+      "wraps": 1.2,
+      "dur": 1
+     }
+    },
+    "engine": {},
+    "tracks": {},
+    "acts": {},
     "t1": 75.769,
     "dur": 2.402
    },
@@ -4394,35 +6728,34 @@
     "mood": "tension",
     "size": "close",
     "light": "night",
-    "camera": "DS-A2d",
+    "camera": "HANDS",
     "flags": [],
     "kind": "deck",
     "tpl": {
-     "id": "DS-A2d",
+     "id": "DS-Ad",
      "setup": "ONE",
-     "yaw": 12,
+     "yaw": -10,
      "params": {
       "head": 0.12,
-      "eyeTop": 0.46,
-      "x": 0.46,
-      "el": -9
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
      },
      "turn": 0,
-     "dress": true,
-     "flatH": null,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": null,
+     "noLine": true,
      "clip": null,
-     "golden": {
-      "position": [
-       -249.188,
-       19.984,
-       -40.961
-      ],
-      "target": [
-       -249.464,
-       21.228,
-       -51.288
-      ],
-      "fov": 50
+     "golden": null,
+     "custom": "HANDS"
+    },
+    "cam": {
+     "name": "HANDS",
+     "hands": {
+      "dist": 4.5,
+      "up": 0.5,
+      "fov": 40
      }
     },
     "subjects": [
@@ -4448,37 +6781,69 @@
       "a": 9.5,
       "b": 1,
       "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
      }
     },
+    "here": [
+     "SISTER"
+    ],
+    "hide": [
+     "HERO",
+     "KNOTMASTER",
+     "CREW01",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {
+     "knots": [
+      {
+       "id": "k0",
+       "state": "perfect",
+       "kind": "reef",
+       "actor": "SISTER",
+       "side": "both",
+       "scale": 0.2,
+       "show": [
+        -1,
+        1000000000
+       ],
+       "seed": 2,
+       "t0": 0
+      }
+     ]
+    },
+    "engine": {
+     "SISTER": "acting6"
+    },
+    "tracks": {},
     "acts": {
      "SISTER": [
       {
        "t": 0.506,
-       "verb": "pull_rope",
-       "clip": "pull_rope"
+       "verb": "tug_pull",
+       "src": "acting6"
       }
-     ]
-    },
-    "tracks": {
-     "SISTER": [
-      [
-       0,
-       "rbx_idle"
-      ],
-      [
-       0.406,
-       "pull_rope",
-       {
-        "blend": 0.2
-       }
-      ],
-      [
-       2.106,
-       "rbx_idle",
-       {
-        "blend": 0.25
-       }
-      ]
      ]
     },
     "t1": 77.195,
@@ -4505,14 +6870,129 @@
     "mood": "tension",
     "size": "wide",
     "light": "dusk",
-    "camera": "F11",
-    "flags": [
-     "no tipping-ship preset"
+    "camera": "LO",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": {
+      "depth": 8
+     },
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "LO"
+    },
+    "cam": {
+     "name": "LO",
+     "p": [
+      -1,
+      3.5,
+      3.8
+     ],
+     "t": [
+      3,
+      40,
+      4.4
+     ],
+     "fov": 55
+    },
+    "subjects": [],
+    "marks": {
+     "HERO": {
+      "a": -1.6,
+      "b": 1.9,
+      "turn": 180
+     },
+     "SISTER": {
+      "a": 2.4,
+      "b": 13.1,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": -9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     }
+    },
+    "here": [
+     "HERO",
+     "SISTER"
     ],
-    "kind": "view",
-    "world": "whirl",
-    "what": "the whirlpool from above (whirl t = 4)",
-    "view": "F11",
+    "hide": [
+     "KNOTMASTER",
+     "CREW01",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {
+     "roll": {
+      "from": 0,
+      "to": 8,
+      "t0": 0,
+      "t1": 1.8
+     }
+    },
+    "engine": {
+     "HERO": "acting6",
+     "SISTER": "acting6"
+    },
+    "tracks": {},
+    "acts": {
+     "HERO": [
+      {
+       "t": 1.2,
+       "verb": "look_around",
+       "src": "acting6"
+      }
+     ],
+     "SISTER": [
+      {
+       "t": 1.44,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
+     ]
+    },
     "t1": 78.924,
     "dur": 1.729
    },
@@ -4591,37 +7071,79 @@
       "a": 9.5,
       "b": 1,
       "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
      }
     },
+    "here": [
+     "HERO",
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01"
+    ],
+    "hide": [
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {},
+    "engine": {
+     "HERO": "acting6",
+     "SISTER": "acting6",
+     "KNOTMASTER": "acting6",
+     "CREW01": "acting6"
+    },
+    "tracks": {},
     "acts": {
      "HERO": [
       {
        "t": 0.311,
        "verb": "look_around",
-       "clip": "look_around"
+       "src": "acting6"
       }
-     ]
-    },
-    "tracks": {
-     "HERO": [
-      [
-       0,
-       "rbx_idle"
-      ],
-      [
-       0.211,
-       "look_around",
-       {
-        "blend": 0.2
-       }
-      ],
-      [
-       1.911,
-       "rbx_idle",
-       {
-        "blend": 0.25
-       }
-      ]
+     ],
+     "SISTER": [
+      {
+       "t": 0.551,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
+     ],
+     "KNOTMASTER": [
+      {
+       "t": 0.671,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
+     ],
+     "CREW01": [
+      {
+       "t": 0.791,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
      ]
     },
     "t1": 80.553,
@@ -4652,15 +7174,120 @@
     ],
     "mood": "awe",
     "size": "wide",
-    "light": "dusk",
-    "camera": "F3",
-    "flags": [
-     "forty-one lanterns not counted (no night F3 / clue preset)"
+    "light": "night",
+    "camera": "LA",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": null,
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "LA"
+    },
+    "cam": {
+     "name": "LA",
+     "p": [
+      -11.5,
+      9.5,
+      1.9
+     ],
+     "t": [
+      11.5,
+      12.8,
+      3.2
+     ],
+     "fov": 62
+    },
+    "subjects": [],
+    "marks": {
+     "HERO": {
+      "a": -5.2,
+      "b": 2.4,
+      "turn": 180
+     },
+     "SISTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": -1,
+      "b": 2.4,
+      "turn": 180
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     }
+    },
+    "here": [
+     "HERO",
+     "CREW01"
     ],
-    "kind": "view",
-    "world": "fleet",
-    "what": "the whole spiral fleet at dusk, fog line on top (fixture F1_dusk)",
-    "view": "F3",
+    "hide": [
+     "SISTER",
+     "KNOTMASTER",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {},
+    "engine": {
+     "HERO": "acting6",
+     "CREW01": "acting6"
+    },
+    "tracks": {},
+    "acts": {
+     "HERO": [
+      {
+       "t": 2.002,
+       "verb": "point",
+       "src": "acting6"
+      }
+     ],
+     "CREW01": [
+      {
+       "t": 2.002,
+       "verb": "cheer",
+       "src": "acting6"
+      }
+     ]
+    },
     "t1": 83.137,
     "dur": 2.584
    },
@@ -4690,14 +7317,142 @@
     "mood": "awe",
     "size": "wide",
     "light": "dusk",
-    "camera": "E1",
-    "flags": [
-     "no tentacle-nudges-ship / sinking-rope preset"
+    "camera": "RS",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": null,
+     "flatH": 4.2,
+     "nbDeck": null,
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "RS"
+    },
+    "cam": {
+     "name": "RS",
+     "p": [
+      -11.5,
+      12,
+      3.9
+     ],
+     "t": [
+      0.5,
+      17.2,
+      3
+     ],
+     "fov": 60
+    },
+    "subjects": [],
+    "marks": {
+     "HERO": {
+      "a": 5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "SISTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": -9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     }
+    },
+    "here": [],
+    "hide": [
+     "HERO",
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
     ],
-    "kind": "view",
-    "world": "kraken",
-    "what": "kraken arm / eye wide (pinned E)",
-    "view": "E1",
+    "extras": {
+     "ropes": [
+      {
+       "id": "r1",
+       "from": [
+        0,
+        13.85,
+        3.1
+       ],
+       "to": [
+        0,
+        19.95,
+        4.4
+       ],
+       "r": 0.3,
+       "states": [
+        [
+         0,
+         "taut",
+         {}
+        ],
+        [
+         2.138,
+         "free",
+         {}
+        ]
+       ]
+      }
+     ],
+     "drift": {
+      "d": 2.2,
+      "t0": 0.2,
+      "t1": 1.4,
+      "riders": []
+     },
+     "tentacle": {
+      "on": "r1",
+      "f": 0.85,
+      "t0": 0,
+      "wraps": 1,
+      "dur": 1.2
+     }
+    },
+    "engine": {},
+    "tracks": {},
+    "acts": {},
     "t1": 85.848,
     "dur": 2.711
    },
@@ -4732,37 +7487,34 @@
     "mood": "tension",
     "size": "ecu",
     "light": "dusk",
-    "camera": "DS-C",
-    "flags": [
-     "no cut-knot / held-up-knot close-up preset"
-    ],
+    "camera": "HANDS",
+    "flags": [],
     "kind": "deck",
     "tpl": {
-     "id": "DS-C",
+     "id": "DS-Ad",
      "setup": "ONE",
-     "yaw": -12,
+     "yaw": -10,
      "params": {
-      "head": 0.17,
-      "eyeTop": 0.5,
+      "head": 0.12,
+      "eyeTop": 0.48,
       "x": 0.5,
-      "el": -5
+      "el": -6
      },
-     "turn": 10,
-     "dress": true,
-     "flatH": null,
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": null,
+     "noLine": true,
      "clip": null,
-     "golden": {
-      "position": [
-       -252.267,
-       20.972,
-       -44.409
-      ],
-      "target": [
-       -249.618,
-       21.611,
-       -51.221
-      ],
-      "fov": 50
+     "golden": null,
+     "custom": "HANDS"
+    },
+    "cam": {
+     "name": "HANDS",
+     "hands": {
+      "dist": 4.5,
+      "up": 0.5,
+      "fov": 40
      }
     },
     "subjects": [
@@ -4772,7 +7524,7 @@
      "HERO": {
       "a": 0,
       "b": 0,
-      "turn": 10
+      "turn": 0
      },
      "SISTER": {
       "a": 5.5,
@@ -4788,37 +7540,83 @@
       "a": 9.5,
       "b": 1,
       "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
      }
     },
+    "here": [
+     "HERO"
+    ],
+    "hide": [
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {
+     "knots": [
+      {
+       "id": "k0",
+       "state": "cut",
+       "kind": "reef",
+       "actor": "HERO",
+       "side": "both",
+       "scale": 0.2,
+       "show": [
+        0,
+        1.347
+       ],
+       "seed": 2,
+       "t0": 0
+      },
+      {
+       "id": "k1",
+       "state": "lumpy",
+       "kind": "reef",
+       "actor": "HERO",
+       "side": "both",
+       "scale": 0.2,
+       "show": [
+        1.347,
+        99
+       ],
+       "seed": 3,
+       "t0": 1.347
+      }
+     ]
+    },
+    "engine": {
+     "HERO": "acting6"
+    },
+    "tracks": {},
     "acts": {
      "HERO": [
       {
        "t": 1.347,
-       "verb": "pull_rope",
-       "clip": "pull_rope"
+       "verb": "tug_pull",
+       "src": "acting6"
       }
-     ]
-    },
-    "tracks": {
-     "HERO": [
-      [
-       0,
-       "rbx_idle"
-      ],
-      [
-       1.247,
-       "pull_rope",
-       {
-        "blend": 0.2
-       }
-      ],
-      [
-       2.947,
-       "rbx_idle",
-       {
-        "blend": 0.25
-       }
-      ]
      ]
     },
     "t1": 89.917,
@@ -4855,38 +7653,43 @@
     "mood": "tension",
     "size": "close",
     "light": "dusk",
-    "camera": "DS-B",
+    "camera": "RD",
     "flags": [],
     "kind": "deck",
     "tpl": {
-     "id": "DS-B",
-     "setup": "TWO",
-     "yaw": 8,
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
      "params": {
-      "eyeTop": 0.4,
-      "xs": [
-       0.3,
-       0.7
-      ],
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
       "el": -6
      },
-     "turn": 30,
-     "dress": true,
-     "flatH": null,
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.4,
+     "nbDeck": {
+      "depth": 8
+     },
+     "noLine": true,
      "clip": null,
-     "golden": {
-      "position": [
-       -249.943,
-       19.823,
-       -37.277
-      ],
-      "target": [
-       -249.627,
-       20.292,
-       -51.512
-      ],
-      "fov": 50
-     }
+     "golden": null,
+     "custom": "RD"
+    },
+    "cam": {
+     "name": "RD",
+     "p": [
+      -8.2,
+      5,
+      4.2
+     ],
+     "t": [
+      1.2,
+      17,
+      3.2
+     ],
+     "fov": 56
     },
     "subjects": [
      "HERO",
@@ -4894,14 +7697,14 @@
     ],
     "marks": {
      "HERO": {
-      "a": -1.65,
-      "b": 0,
-      "turn": 30
+      "a": -3.4,
+      "b": 1.9,
+      "turn": -25
      },
      "SISTER": {
-      "a": 1.65,
-      "b": 0.3,
-      "turn": -30
+      "a": 1.6,
+      "b": 13.1,
+      "turn": 0
      },
      "KNOTMASTER": {
       "a": 5.5,
@@ -4912,64 +7715,96 @@
       "a": -5.5,
       "b": 1.5,
       "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
      }
     },
+    "here": [
+     "HERO",
+     "SISTER"
+    ],
+    "hide": [
+     "KNOTMASTER",
+     "CREW01",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {
+     "ropes": [
+      {
+       "id": "r1",
+       "from": [
+        -1.4,
+        13.85,
+        3.1
+       ],
+       "to": [
+        -1.4,
+        19.95,
+        2.6
+       ],
+       "r": 0.3,
+       "states": [
+        [
+         0,
+         "taut",
+         {}
+        ],
+        [
+         0.769,
+         "tug",
+         {
+          "n": 1
+         }
+        ],
+        [
+         1.449,
+         "free",
+         {}
+        ]
+       ]
+      }
+     ]
+    },
+    "engine": {
+     "HERO": "acting6",
+     "SISTER": "acting6"
+    },
+    "tracks": {},
     "acts": {
      "HERO": [
       {
        "t": 0,
        "verb": "point",
-       "clip": "rbx_point"
+       "src": "acting6"
       }
      ],
      "SISTER": [
       {
        "t": 0.769,
-       "verb": "pull_rope",
-       "clip": "pull_rope"
+       "verb": "tug_pull",
+       "src": "acting6"
       }
-     ]
-    },
-    "tracks": {
-     "HERO": [
-      [
-       0,
-       "rbx_idle"
-      ],
-      [
-       0.05,
-       "rbx_point",
-       {
-        "blend": 0.2
-       }
-      ],
-      [
-       1.75,
-       "rbx_idle",
-       {
-        "blend": 0.25
-       }
-      ]
-     ],
-     "SISTER": [
-      [
-       0,
-       "rbx_idle"
-      ],
-      [
-       0.669,
-       "pull_rope",
-       {
-        "blend": 0.2
-       }
-      ],
-      [
-       2.369,
-       "rbx_idle",
-       {
-        "blend": 0.25
-       }
-      ]
      ]
     },
     "t1": 91.646,
@@ -4996,14 +7831,159 @@
     "mood": "tension",
     "size": "wide",
     "light": "dusk",
-    "camera": "F11b",
-    "flags": [
-     "no ship-spins-into-fog preset"
+    "camera": "LO",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": {
+      "depth": 8
+     },
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "LO"
+    },
+    "cam": {
+     "name": "LO",
+     "p": [
+      -1,
+      3.5,
+      3.8
+     ],
+     "t": [
+      3,
+      40,
+      4.4
+     ],
+     "fov": 55
+    },
+    "subjects": [],
+    "marks": {
+     "HERO": {
+      "a": -1.8,
+      "b": 1.9,
+      "turn": 180
+     },
+     "SISTER": {
+      "a": 0.8,
+      "b": 13.1,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": -9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     }
+    },
+    "here": [
+     "HERO",
+     "SISTER"
     ],
-    "kind": "view",
-    "world": "whirl",
-    "what": "the whirlpool, second frame (whirl t = 2)",
-    "view": "F11b",
+    "hide": [
+     "KNOTMASTER",
+     "CREW01",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {
+     "drift": {
+      "d": 14,
+      "t0": 0,
+      "t1": 3.2,
+      "riders": [
+       "SISTER"
+      ]
+     },
+     "roll": {
+      "from": 3,
+      "to": 6,
+      "t0": 0,
+      "t1": 3.5
+     }
+    },
+    "engine": {
+     "HERO": "animlib",
+     "SISTER": "acting6"
+    },
+    "tracks": {
+     "HERO": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       2.7,
+       "rbx_wave",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       4.4,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ]
+    },
+    "acts": {
+     "HERO": [
+      {
+       "t": 2.8,
+       "verb": "wave",
+       "src": "animlib",
+       "clip": "rbx_wave"
+      }
+     ],
+     "SISTER": [
+      {
+       "t": 3.04,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
+     ]
+    },
     "t1": 95.037,
     "dur": 3.391
    },
@@ -5033,37 +8013,34 @@
     "mood": "tension",
     "size": "ecu",
     "light": "dusk",
-    "camera": "DS-C",
-    "flags": [
-     "no slack-rope-in-hands close-up"
-    ],
+    "camera": "HANDS",
+    "flags": [],
     "kind": "deck",
     "tpl": {
-     "id": "DS-C",
+     "id": "DS-Ad",
      "setup": "ONE",
-     "yaw": -12,
+     "yaw": -10,
      "params": {
-      "head": 0.17,
-      "eyeTop": 0.5,
+      "head": 0.12,
+      "eyeTop": 0.48,
       "x": 0.5,
-      "el": -5
+      "el": -6
      },
-     "turn": 10,
-     "dress": true,
-     "flatH": null,
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": null,
+     "noLine": true,
      "clip": null,
-     "golden": {
-      "position": [
-       -252.267,
-       20.972,
-       -44.409
-      ],
-      "target": [
-       -249.618,
-       21.611,
-       -51.221
-      ],
-      "fov": 50
+     "golden": null,
+     "custom": "HANDS"
+    },
+    "cam": {
+     "name": "HANDS",
+     "hands": {
+      "dist": 4.5,
+      "up": 0.5,
+      "fov": 40
      }
     },
     "subjects": [
@@ -5073,7 +8050,7 @@
      "HERO": {
       "a": 0,
       "b": 0,
-      "turn": 10
+      "turn": 0
      },
      "SISTER": {
       "a": 5.5,
@@ -5089,37 +8066,92 @@
       "a": 9.5,
       "b": 1,
       "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
      }
     },
+    "here": [
+     "HERO"
+    ],
+    "hide": [
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {
+     "ropes": [
+      {
+       "id": "r1",
+       "from": [
+        0,
+        13.85,
+        3.1
+       ],
+       "to": [
+        0,
+        19.95,
+        2.4000000000000004
+       ],
+       "r": 0.3,
+       "states": [
+        [
+         0,
+         "taut",
+         {}
+        ],
+        [
+         0.089,
+         "tug",
+         {
+          "n": 2
+         }
+        ],
+        [
+         1.409,
+         "slack",
+         {}
+        ]
+       ],
+       "holdA": {
+        "actor": "HERO",
+        "side": "both"
+       }
+      }
+     ]
+    },
+    "engine": {
+     "HERO": "acting6"
+    },
+    "tracks": {},
     "acts": {
      "HERO": [
       {
        "t": 0.089,
-       "verb": "pull_rope",
-       "clip": "pull_rope"
+       "verb": "tug_pull",
+       "src": "acting6"
       }
-     ]
-    },
-    "tracks": {
-     "HERO": [
-      [
-       0,
-       "rbx_idle"
-      ],
-      [
-       0.05,
-       "pull_rope",
-       {
-        "blend": 0.2
-       }
-      ],
-      [
-       1.75,
-       "rbx_idle",
-       {
-        "blend": 0.25
-       }
-      ]
      ]
     },
     "t1": 97.011,
@@ -5183,14 +8215,148 @@
     "mood": "comedy",
     "size": "wide",
     "light": "dusk",
-    "camera": "F3",
-    "flags": [
-     "no whole-fleet-pulls / ropes-slip preset"
+    "camera": "LA",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": null,
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "LA"
+    },
+    "cam": {
+     "name": "LA",
+     "p": [
+      -11.5,
+      9.5,
+      1.9
+     ],
+     "t": [
+      11.5,
+      12.8,
+      3.2
+     ],
+     "fov": 62
+    },
+    "subjects": [],
+    "marks": {
+     "HERO": {
+      "a": -5.4,
+      "b": 3,
+      "turn": 180
+     },
+     "SISTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": -1.6,
+      "b": 3,
+      "turn": 180
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     }
+    },
+    "here": [
+     "HERO",
+     "CREW01"
     ],
-    "kind": "view",
-    "world": "fleet",
-    "what": "the whole spiral fleet at dusk, fog line on top (fixture F1_dusk)",
-    "view": "F3",
+    "hide": [
+     "SISTER",
+     "KNOTMASTER",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {
+     "ropes": [
+      {
+       "id": "r1",
+       "from": [
+        3.5,
+        13.85,
+        3.1
+       ],
+       "to": [
+        3.5,
+        19.95,
+        2.4000000000000004
+       ],
+       "r": 0.3,
+       "states": [
+        [
+         0,
+         "taut",
+         {}
+        ],
+        [
+         1.614,
+         "free",
+         {}
+        ]
+       ]
+      }
+     ]
+    },
+    "engine": {
+     "CREW01": "acting6",
+     "HERO": "acting6"
+    },
+    "tracks": {},
+    "acts": {
+     "CREW01": [
+      {
+       "t": 0,
+       "verb": "tug_pull",
+       "src": "acting6"
+      }
+     ],
+     "HERO": [
+      {
+       "t": 1.614,
+       "verb": "cheer",
+       "src": "acting6"
+      }
+     ]
+    },
     "t1": 101.63,
     "dur": 2.118
    },
@@ -5226,9 +8392,7 @@
     "size": "close",
     "light": "dusk",
     "camera": "DS-B",
-    "flags": [
-     "comedy two-shot"
-    ],
+    "flags": [],
     "kind": "deck",
     "tpl": {
      "id": "DS-B",
@@ -5284,45 +8448,48 @@
       "a": -5.5,
       "b": 1.5,
       "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
      }
     },
-    "acts": {
-     "KNOTMASTER": [
-      {
-       "t": 2.216,
-       "verb": "pull_rope",
-       "clip": "pull_rope"
-      }
-     ],
-     "HERO": [
-      {
-       "t": 3.376,
-       "verb": "laugh",
-       "clip": "rbx_laugh"
-      }
-     ]
+    "here": [
+     "HERO",
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01"
+    ],
+    "hide": [
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {},
+    "engine": {
+     "KNOTMASTER": "acting6",
+     "HERO": "animlib",
+     "SISTER": "acting6",
+     "CREW01": "acting6"
     },
     "tracks": {
-     "KNOTMASTER": [
-      [
-       0,
-       "rbx_idle"
-      ],
-      [
-       2.116,
-       "pull_rope",
-       {
-        "blend": 0.2
-       }
-      ],
-      [
-       3.816,
-       "rbx_idle",
-       {
-        "blend": 0.25
-       }
-      ]
-     ],
      "HERO": [
       [
        0,
@@ -5342,6 +8509,39 @@
         "blend": 0.25
        }
       ]
+     ]
+    },
+    "acts": {
+     "KNOTMASTER": [
+      {
+       "t": 2.216,
+       "verb": "tug_pull",
+       "src": "acting6"
+      }
+     ],
+     "HERO": [
+      {
+       "t": 3.376,
+       "verb": "laugh",
+       "src": "animlib",
+       "clip": "rbx_laugh"
+      }
+     ],
+     "SISTER": [
+      {
+       "t": 0.24,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
+     ],
+     "CREW01": [
+      {
+       "t": 0.48,
+       "verb": "head_nod",
+       "src": "acting6",
+       "auto": true
+      }
      ]
     },
     "t1": 105.802,
@@ -5369,9 +8569,7 @@
     "size": "wide",
     "light": "dusk",
     "camera": "F3",
-    "flags": [
-     "no top-down mirror / bloom-outward preset"
-    ],
+    "flags": [],
     "kind": "view",
     "world": "fleet",
     "what": "the whole spiral fleet at dusk, fog line on top (fixture F1_dusk)",
@@ -5400,14 +8598,148 @@
     "mood": "payoff",
     "size": "wide",
     "light": "dusk",
-    "camera": "F11b",
-    "flags": [
-     "no funnel-closes / kraken-sinks preset"
+    "camera": "LO",
+    "flags": [],
+    "kind": "deck",
+    "tpl": {
+     "id": "DS-Ad",
+     "setup": "ONE",
+     "yaw": -10,
+     "params": {
+      "head": 0.12,
+      "eyeTop": 0.48,
+      "x": 0.5,
+      "el": -6
+     },
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": null,
+     "noLine": true,
+     "clip": null,
+     "golden": null,
+     "custom": "LO"
+    },
+    "cam": {
+     "name": "LO",
+     "p": [
+      -1,
+      3.5,
+      3.8
+     ],
+     "t": [
+      3,
+      40,
+      4.4
+     ],
+     "fov": 55
+    },
+    "subjects": [],
+    "marks": {
+     "HERO": {
+      "a": -1.6,
+      "b": 1.9,
+      "turn": 180
+     },
+     "SISTER": {
+      "a": -5.5,
+      "b": 1.5,
+      "turn": 0
+     },
+     "KNOTMASTER": {
+      "a": 9.5,
+      "b": 1,
+      "turn": 0
+     },
+     "CREW01": {
+      "a": 1.6,
+      "b": 1.9,
+      "turn": 180
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     }
+    },
+    "here": [
+     "HERO",
+     "CREW01"
     ],
-    "kind": "view",
-    "world": "whirl",
-    "what": "the whirlpool, second frame (whirl t = 2)",
-    "view": "F11b",
+    "hide": [
+     "SISTER",
+     "KNOTMASTER",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {
+     "roll": {
+      "from": 6,
+      "to": 0,
+      "t0": 0,
+      "t1": 1.8
+     }
+    },
+    "engine": {
+     "HERO": "acting6",
+     "CREW01": "animlib"
+    },
+    "tracks": {
+     "CREW01": [
+      [
+       0,
+       "rbx_idle"
+      ],
+      [
+       0.414,
+       "rbx_wave",
+       {
+        "blend": 0.2
+       }
+      ],
+      [
+       2.114,
+       "rbx_idle",
+       {
+        "blend": 0.25
+       }
+      ]
+     ]
+    },
+    "acts": {
+     "HERO": [
+      {
+       "t": 0.514,
+       "verb": "cheer",
+       "src": "acting6"
+      }
+     ],
+     "CREW01": [
+      {
+       "t": 0.514,
+       "verb": "wave",
+       "src": "animlib",
+       "clip": "rbx_wave"
+      }
+     ]
+    },
     "t1": 109.513,
     "dur": 1.781
    },
@@ -5437,37 +8769,34 @@
     "mood": "payoff",
     "size": "close",
     "light": "dusk",
-    "camera": "DS-C",
-    "flags": [
-     "no empty-rope / blinking-lantern close-up"
-    ],
+    "camera": "HANDS",
+    "flags": [],
     "kind": "deck",
     "tpl": {
-     "id": "DS-C",
+     "id": "DS-Ad",
      "setup": "ONE",
-     "yaw": -12,
+     "yaw": -10,
      "params": {
-      "head": 0.17,
-      "eyeTop": 0.5,
+      "head": 0.12,
+      "eyeTop": 0.48,
       "x": 0.5,
-      "el": -5
+      "el": -6
      },
-     "turn": 10,
-     "dress": true,
-     "flatH": null,
+     "turn": 0,
+     "dress": null,
+     "flatH": 2.2,
+     "nbDeck": null,
+     "noLine": true,
      "clip": null,
-     "golden": {
-      "position": [
-       -252.267,
-       20.972,
-       -44.409
-      ],
-      "target": [
-       -249.618,
-       21.611,
-       -51.221
-      ],
-      "fov": 50
+     "golden": null,
+     "custom": "HANDS"
+    },
+    "cam": {
+     "name": "HANDS",
+     "hands": {
+      "dist": 4.5,
+      "up": 0.5,
+      "fov": 40
      }
     },
     "subjects": [
@@ -5477,7 +8806,7 @@
      "HERO": {
       "a": 0,
       "b": 0,
-      "turn": 10
+      "turn": 0
      },
      "SISTER": {
       "a": 5.5,
@@ -5493,37 +8822,85 @@
       "a": 9.5,
       "b": 1,
       "turn": 0
+     },
+     "TODDLER": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID01": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID02": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
+     },
+     "KID03": {
+      "a": -30,
+      "b": 0,
+      "turn": 0
      }
     },
+    "here": [
+     "HERO"
+    ],
+    "hide": [
+     "SISTER",
+     "KNOTMASTER",
+     "CREW01",
+     "TODDLER",
+     "KID01",
+     "KID02",
+     "KID03"
+    ],
+    "extras": {
+     "ropes": [
+      {
+       "id": "r1",
+       "from": [
+        0,
+        13.85,
+        3.1
+       ],
+       "to": [
+        0,
+        19.95,
+        2.4000000000000004
+       ],
+       "r": 0.3,
+       "states": [
+        [
+         0,
+         "taut",
+         {}
+        ],
+        [
+         0.8,
+         "free",
+         {}
+        ]
+       ],
+       "holdA": {
+        "actor": "HERO",
+        "side": "right"
+       }
+      }
+     ]
+    },
+    "engine": {
+     "HERO": "acting6"
+    },
+    "tracks": {},
     "acts": {
      "HERO": [
       {
        "t": 3.253,
        "verb": "look_around",
-       "clip": "look_around"
+       "src": "acting6"
       }
-     ]
-    },
-    "tracks": {
-     "HERO": [
-      [
-       0,
-       "rbx_idle"
-      ],
-      [
-       3.153,
-       "look_around",
-       {
-        "blend": 0.2
-       }
-      ],
-      [
-       4.853,
-       "rbx_idle",
-       {
-        "blend": 0.25
-       }
-      ]
      ]
     },
     "t1": 113.838,

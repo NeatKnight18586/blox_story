@@ -16,8 +16,8 @@ export const SETCAMS = {
   LO: {p: [-1, 3.5, 3.8], t: [3, 40, 4.4], fov: 55, what: 'LOW out over the rail: the fog wall / horizon behind the crew', flatH: 2.2},
   NETS: {p: [0, 4, 2.6], t: [0, 12.5, 2.4], fov: 62, what: 'the net row at the rail with the little kids', flatH: 2.2},
   SOUP: {p: [-3, 3.2, 3.4], t: [0, 10.5, 3.4], fov: 58, what: 'the soup pot on the washing line over the hero', flatH: 2.2},
-  KC: {p: [0, 0.5, 2.7], t: [0, 9.5, 2.5], fov: 56, what: 'knot class: a row of blindfolded kids', flatH: 2.2},
-  HANDS: {hands: {dist: 3.4, up: .5, fov: 38}, what: 'near the hands that hold the rope / knot (page: the hand at the SYNC word, camera on the interior side)', flatH: 2.2},
+  KC: {p: [0, -2.5, 2.8], t: [0, 9.5, 2.6], fov: 58, what: 'knot class: a row of blindfolded kids', flatH: 2.2},
+  HANDS: {hands: {dist: 4.5, up: .5, fov: 40}, what: 'near the hands that hold the rope / knot (page: the hand at the SYNC word, camera on the interior side)', flatH: 2.2},
 };
 export const SETCAM_NAMES = Object.keys(SETCAMS);
 export const KIDS = ['TODDLER', 'KID01', 'KID02', 'KID03'];

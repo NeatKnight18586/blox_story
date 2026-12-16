@@ -90,8 +90,8 @@ async function deckPart() {
     Q.pose = (id, tRel, tAbs) => { const a = S.cast.actors[id], r = rest[id]; if (!a || !r || !a.root.visible) return {gap: 0};
       const seed = SEEDS_[id] ?? 1; let sample, clip;
       if (Q.eng[id] === 'animlib') { const cl = L.playSample(reg, Q.anim[id] ?? [[0, 'rbx_idle']], tRel, {seed, build: r.build}); sample = cl.clip === 'rbx_idle' ? lifeAdd(cl.sample, tAbs, seed) : cl.sample; clip = cl.clip; }
-      else { const tr = Q.tr6[id] ?? {items: [], gestures: [], faces: [], props: [], cycles: [], memo: new Map()}; sample = R6.sampleActingR6(tr, tAbs, {seed, build: r.build}).sample; clip = 'acting6'; }
-      Q.last[id] = sample; AC.driveActor(a, tAbs, {keys: [[0, 'idle']], acting: () => sample, origin: {position: r.pos, yaw: r.yaw}, fps: 60}); a.root.updateMatrixWorld(true);
+      else { const tr = Q.tr6[id] ?? {items: [], gestures: [], faces: [], props: [], cycles: [], memo: new Map()}; sample = R6.sampleActingR6J(tr, tAbs, {seed, build: r.build}).sample; clip = 'acting6'; }
+      Q.last[id] = sample; const dr = Q.sj?.extras?.drift, pos = dr?.riders?.includes(id) ? [r.pos[0] + SL.nbOffset(dr, tRel) * (Q.G?.side ?? 1), r.pos[1], r.pos[2]] : r.pos; AC.driveActor(a, tAbs, {keys: [[0, 'idle']], acting: () => sample, origin: {position: pos, yaw: r.yaw}, fps: 60}); a.root.updateMatrixWorld(true);
       const g = Math.max(...Object.values(R6.jointGaps(sample, r.build))); Q.gaps[id] = Math.max(Q.gaps[id] ?? 0, g); return {clip, gap: g}; };
     const SEEDS_ = {HERO: 1, SISTER: 2, KNOTMASTER: 3, CREW01: 4, TODDLER: 5, KID01: 6, KID02: 7, KID03: 8};
     // the hand of an actor in the set group's frame (r6Hand on the posed sample, root frame → world → group)
@@ -100,14 +100,14 @@ async function deckPart() {
     // one shot: the cameras in the hull frame, the extras, the hidden actors, the pose of every visible actor at the SYNC word (hands camera)
     Q.begin = (sj, worldCam) => { const G = Q.G = S.stage.last(), g = G.S.group; g.updateMatrixWorld(true); Q.sj = sj; Q.t0 = sj.t0;
       for (const id of sj.hide ?? []) { const a = S.cast.actors[id]; if (a) a.root.visible = false; }
-      for (const id of ids()) if (!rest[id]) Q.capture(id);
+      for (const id of ids()) Q.capture(id);   // every shot re-places the actors: capture the rest pose again
       Q.act(sj, 0); Q.camW = new T3.Vector3();
       Q.X?.dispose(); Q.X = null; const ex = sj.extras ?? {};
       if (Object.keys(ex).length) Q.X = SL.buildExtras({G, patch: m => window.__episode.ocean.patch(m), sp: SP, hand: Q.hand, actor: id => S.cast.actors[id]?.root ?? null, blindfold: o => EXS.ACCESSORIES_SEA.blindfold(o), cam: Q.camW}, ex);
       const loc = v => g.worldToLocal(new T3.Vector3(...v)).toArray();
       if (sj.cam?.p) Q.cam = {p: [G.X(sj.cam.p[1]), G.F + sj.cam.p[2], G.Z(sj.cam.p[0])], t: [G.X(sj.cam.t[1]), G.F + sj.cam.t[2], G.Z(sj.cam.t[0])], fov: sj.cam.fov};
       else if (sj.cam?.hands) { const h = sj.cam.hands, who = h.actor ?? sj.subjects?.[0] ?? sj.here?.[0], tS = sj.wordT, tr = tS - sj.t0; Q.eng; for (const id of sj.here ?? []) Q.pose(id, tr, tS);
-        const hp = Q.hand(who, h.side ?? 'both') ?? Q.hand(who, 'right'), sd = G.side; Q.cam = {p: [hp[0] - sd * h.dist, hp[1] + h.up + .2, hp[2] + .9], t: [hp[0], hp[1] + .1, hp[2]], fov: h.fov}; }
+        const hp = Q.hand(who, h.side ?? 'both') ?? Q.hand(who, 'right'), sd = G.side; Q.cam = {p: [hp[0] - sd * h.dist, hp[1] + h.up + .2, hp[2] + .9], t: [hp[0], hp[1] + .15, hp[2]], fov: h.fov}; }
       else Q.cam = {p: loc(worldCam.position), t: loc(worldCam.target), fov: worldCam.fov};
       const pw = g.localToWorld(new T3.Vector3(...Q.cam.p)); return {cam: Q.cam, camWorld: pw.toArray(), hands: !!sj.cam?.hands}; };
     Q.step = (n, light) => { const sj = Q.sj, t = n / 60, tr = t - sj.t0; for (const id of sj.here ?? []) Q.pose(id, tr, t);
