@@ -241,3 +241,11 @@ After the hook: store6 port decision + C-NEW (Opus), then the approved NEW KITs,
 - Kept: script, picture lock (50 rows → 45 shots by merging 4+5, 8+9, 21+22, 42+43, 45+46), hook frames, stalk, giant, decks, cast, wardrobe, scarf.
 - Locations (4): ROOTS, STALK, TIERS (Mist/Rain/White/Gold presets), LAST FLOOR.
 - Next: REEL 1 (PROMPT-REEL1.md): merge main, BRIEF.md, synthetic cues until Mark records the voice, brief2spec presets, v2:plan, the whole low-res reel + fix list.
+
+## REEL 2 VERDICT + DECISIONS (Mark + Claude, 2026-12-16)
+- Verdict (Claude, harsh; Mark agreed): REEL 2 is worse as a film than REEL 1. Almost every cut is a waist-up blocky character against sky / grey wall / rope; the world (stalk, tiers, town) disappeared, so height (the story) can't be seen. 109 cuts from 45 setups = runs of 4–6 near-identical punch-ins. R6 boxes don't survive close-ups. Still broken: grey studio walls, sand-coloured decks, puffball rims, a grey castle, the giant holding a dark pole. Root cause: the 4 "locations" are look-dev pages (one stalk, one deck, one building, empty sky), not dressed places, so a wider camera shows emptiness.
+- No voice: Mark records script.txt in ElevenLabs BEFORE Reel 3 (his step; no session can).
+- CAMERA EXCEPTION for this episode (Mark): "the world is the star". Not CAMERA.md's "big people": per scene ESTABLISH (whole place, a character visible) → WIDE/low wide (RULEBOOK Format 8: subject 45–65 % with people/props behind) → CLOSE only for emotion. Mix ≈ 40 % wides / 35 % mediums / 25 % close-ups. ~60–70 cuts in ~2 min; wides 2–3 s; quick cuts only in the crisis (rows 29–33). Never two punch-ins in a row; consecutive cuts change size or angle. CAMERA.md stays for other episodes.
+- KEEP (Claude decided, Mark delegated): the giant in the clouds; warm golden light where it means rank (Gold warm, lower tiers cooler); the real cast; gentle push-ins. Dutch ONLY on rows 1–2 + 29–33. DROP the blurred fg leaves (dark blobs); a real near leaf/rope allowed on ≤ 3 shots.
+- WORLD-DRESSING PASS approved (one session, existing kits only): 15–30 people per place, calm palette, tier scarves.
+- GIANT HUG: his arms clearly around the stalk, seen front-side, the stalk passing through his arms, the hero tiny in front.
