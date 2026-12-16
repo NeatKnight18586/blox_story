@@ -1,0 +1,1294 @@
+[
+ {
+  "n": 1,
+  "vo": "lose to Medusa\u2026 forgets you",
+  "size": "WS",
+  "cam": "low",
+  "move": "in",
+  "mood": "horror",
+  "bg": "theatre",
+  "items": [
+   [
+    "crowd",
+    0.3,
+    0.62
+   ],
+   [
+    "giant",
+    0.7,
+    0.2,
+    0.36,
+    "stare"
+   ],
+   [
+    "body",
+    "hero",
+    0.22,
+    0.97,
+    0.21,
+    "scared",
+    0.7
+   ]
+  ],
+  "fx": "dutch 12\u00b0; tiers blurred behind",
+  "dutch": -12,
+  "cuts": "punch +15% on MEDUSA, +15% on FORGETS",
+  "note": "FRAME 0 (flashback, already happening). Medusa 4x: her FACE in the top 20% (stare), body cropped by the right edge. Tiny beanie kid bottom-left looking UP at her, face 3/4 to camera. Packed tiers behind. Never frame her dress."
+ },
+ {
+  "n": 2,
+  "vo": "We say they blinked out",
+  "size": "CU",
+  "cam": "eye",
+  "move": "in",
+  "mood": "horror",
+  "bg": "tone",
+  "items": [
+   [
+    "head",
+    "hero",
+    0.5,
+    0.52,
+    0.5,
+    "closed",
+    0.7
+   ]
+  ],
+  "fx": "radial focus lines",
+  "dutch": 0,
+  "cuts": "eyes close ON \"blinked\" (+tick)",
+  "note": "Kid face fills 50% width. Dark screentone + focus lines = the moment he loses."
+ },
+ {
+  "n": 3,
+  "vo": "Medusa never blinks",
+  "size": "ECU",
+  "cam": "eye",
+  "move": "in",
+  "mood": "horror",
+  "bg": "tone",
+  "items": [
+   [
+    "eyes",
+    "medusa",
+    0.45
+   ]
+  ],
+  "fx": "eye strip, snakes at the top edge",
+  "dutch": 8,
+  "cuts": "",
+  "note": "Manga eye strip: her two open eyes fill the frame width. Nothing else."
+ },
+ {
+  "n": 4,
+  "vo": "Snakes don't have eyelids",
+  "size": "ECU",
+  "cam": "low",
+  "move": "in",
+  "mood": "horror",
+  "bg": "tone",
+  "items": [
+   [
+    "snake",
+    0.35,
+    0.4,
+    0.3
+   ],
+   [
+    "snake",
+    0.68,
+    0.55,
+    0.34
+   ]
+  ],
+  "fx": "lidless eyes to lens",
+  "dutch": 0,
+  "cuts": "",
+  "note": "Macro: two snake heads from her hair stare into the lens."
+ },
+ {
+  "n": 5,
+  "vo": "Beat her\u2026 back. Nobody ever has.",
+  "size": "MS",
+  "cam": "low",
+  "move": "tilt",
+  "mood": "horror",
+  "bg": "theatre",
+  "items": [
+   [
+    "statue",
+    0.78,
+    0.66,
+    0.24,
+    false
+   ],
+   [
+    "statue",
+    0.52,
+    0.76,
+    0.34,
+    true
+   ],
+   [
+    "statue",
+    0.2,
+    0.98,
+    0.5,
+    false
+   ],
+   [
+    "jar",
+    0.86,
+    0.9,
+    0.12
+   ]
+  ],
+  "fx": "",
+  "dutch": 0,
+  "cuts": "tilt from the statues to the jar on \"Nobody\"",
+  "note": "Low on the stage floor: marble kid statues in natural poses (never T-pose); the beanie statue sharp in the middle (clue). End on the empty jar."
+ },
+ {
+  "n": 6,
+  "vo": "Friday is Blink Day",
+  "size": "WS",
+  "cam": "low",
+  "move": "in",
+  "mood": "comedy",
+  "bg": "agora",
+  "items": [
+   [
+    "banner",
+    0.5,
+    0.25,
+    0.8
+   ],
+   [
+    "crowd",
+    0.7,
+    0.95
+   ]
+  ],
+  "fx": "bright, confetti",
+  "dutch": 0,
+  "cuts": "",
+  "note": "Agora from knee height: the Blink Day banner (eye emblem) across the top, townsfolk bustling below (heads big, blurred in front)."
+ },
+ {
+  "n": 7,
+  "vo": "Zeus picks\u2026 \"Nobody loses!\"",
+  "size": "MCU",
+  "cam": "low",
+  "move": "in",
+  "mood": "comedy",
+  "bg": "agora",
+  "items": [
+   [
+    "body",
+    "zeus",
+    0.5,
+    1.15,
+    1.1,
+    "smile"
+   ],
+   [
+    "jar",
+    0.3,
+    0.55,
+    0.16
+   ]
+  ],
+  "fx": "sparkles on \"Nobody loses\"",
+  "dutch": 0,
+  "cuts": "punch to CU beaming face on \"NOBODY loses\"",
+  "note": "Face + object: Zeus shaking the name jar, temple steps behind."
+ },
+ {
+  "n": 8,
+  "vo": "I'm the best starer\u2026 dares look at me",
+  "size": "MS",
+  "cam": "low",
+  "move": "in",
+  "mood": "comedy",
+  "bg": "agora",
+  "items": [
+   [
+    "body",
+    "town",
+    0.12,
+    0.85,
+    0.45,
+    "side"
+   ],
+   [
+    "body",
+    "town",
+    0.9,
+    0.85,
+    0.45,
+    "side"
+   ],
+   [
+    "body",
+    "hero",
+    0.52,
+    1.05,
+    0.8,
+    "smug"
+   ]
+  ],
+  "fx": "",
+  "dutch": 0,
+  "cuts": "punch to CU smirk on \"DARES\"",
+  "note": "Hero arms crossed, smug, face to camera. Townsfolk walk past looking AWAY from him (fair play)."
+ },
+ {
+  "n": 9,
+  "vo": "The Minotaur never finds the stage",
+  "size": "MS",
+  "cam": "low",
+  "move": "in",
+  "mood": "comedy",
+  "bg": "agora",
+  "items": [
+   [
+    "body",
+    "mino",
+    0.4,
+    1.02,
+    0.85,
+    "lost"
+   ],
+   [
+    "sign",
+    0.8,
+    0.6,
+    0.2
+   ]
+  ],
+  "fx": "chibi sweat drop",
+  "dutch": 0,
+  "cuts": "",
+  "note": "Minotaur at a corner, head turning left-right, lost; the signpost (theatre) points the other way."
+ },
+ {
+  "n": 10,
+  "vo": "roll call skips my name\u2026 \"Everyone's here\"",
+  "size": "MS",
+  "cam": "eye",
+  "move": "in",
+  "mood": "comedy",
+  "bg": "agora",
+  "items": [
+   [
+    "body",
+    "teacher",
+    0.25,
+    1.05,
+    0.85,
+    "smile"
+   ],
+   [
+    "scroll",
+    0.4,
+    0.55,
+    0.14
+   ],
+   [
+    "body",
+    "hero",
+    0.75,
+    0.92,
+    0.45,
+    "hand"
+   ]
+  ],
+  "fx": "",
+  "dutch": 0,
+  "cuts": "punch on teacher smile \"EVERYONE'S here\"",
+  "note": "Face + object: teacher reading the scroll (left, near); hero behind (right) with his hand up, ignored."
+ },
+ {
+  "n": 11,
+  "vo": "Teachers hate champions",
+  "size": "CU",
+  "cam": "eye",
+  "move": "in",
+  "mood": "comedy",
+  "bg": "flat",
+  "items": [
+   [
+    "head",
+    "hero",
+    0.5,
+    0.5,
+    0.55,
+    "deadpan",
+    1.0
+   ]
+  ],
+  "fx": "flat comedy colour bg",
+  "dutch": 0,
+  "cuts": "",
+  "note": "The ONE look into the lens. Deadpan shrug."
+ },
+ {
+  "n": 12,
+  "vo": "Even the bus won't stop",
+  "size": "WS",
+  "cam": "low",
+  "move": "pan",
+  "mood": "comedy",
+  "bg": "agora",
+  "items": [
+   [
+    "chariot",
+    0.4,
+    0.8,
+    0.55
+   ],
+   [
+    "body",
+    "hero",
+    0.8,
+    0.98,
+    0.5,
+    "side"
+   ]
+  ],
+  "fx": "speed lines + dust",
+  "dutch": 0,
+  "cuts": "",
+  "note": "Road level: the chariot-bus whooshes through the foreground; hero at the stop, head following it."
+ },
+ {
+  "n": 13,
+  "vo": "Medusa's little snake follows me everywhere",
+  "size": "ECU",
+  "cam": "low",
+  "move": "in",
+  "mood": "horror",
+  "bg": "agora",
+  "items": [
+   [
+    "pet",
+    0.4,
+    0.78,
+    0.4
+   ],
+   [
+    "legs",
+    "hero",
+    0.78,
+    0.3
+   ]
+  ],
+  "fx": "",
+  "dutch": 0,
+  "cuts": "",
+  "note": "Floor level: the pet peeks out under the bench (eyes sharp), hero's legs behind. Viewer sees it; he doesn't."
+ },
+ {
+  "n": 14,
+  "vo": "On my pillow. She's watching me.",
+  "size": "CU",
+  "cam": "eye",
+  "move": "in",
+  "mood": "comedy",
+  "bg": "night",
+  "items": [
+   [
+    "pet",
+    0.35,
+    0.7,
+    0.4
+   ],
+   [
+    "head",
+    "hero",
+    0.7,
+    0.35,
+    0.36,
+    "scared",
+    1.0
+   ]
+  ],
+  "fx": "",
+  "dutch": 0,
+  "cuts": "focus pull to his eyes on \"WATCHING\"",
+  "note": "Face + object: pet coiled on the pillow (near), hero in bed, sheet to his nose (far). Warm lamp."
+ },
+ {
+  "n": 15,
+  "vo": "Only my big sister, Mae, trains me",
+  "size": "MS",
+  "cam": "eye",
+  "move": "in",
+  "mood": "soft",
+  "bg": "room",
+  "items": [
+   [
+    "fg",
+    "left"
+   ],
+   [
+    "body",
+    "mae",
+    0.55,
+    1.05,
+    0.75,
+    "smile"
+   ]
+  ],
+  "fx": "soft glow",
+  "dutch": 0,
+  "cuts": "",
+  "note": "Mae sitting on the floor, smiling up at him; his shoulder blurred in the foreground. First warm moment."
+ },
+ {
+  "n": 16,
+  "vo": "Every night we stare\u2026 \"You win again\"",
+  "size": "CU",
+  "cam": "eye",
+  "move": "in",
+  "mood": "soft",
+  "bg": "room",
+  "items": [
+   [
+    "head",
+    "hero",
+    0.24,
+    0.5,
+    0.38,
+    "stare",
+    1.0,
+    "R"
+   ],
+   [
+    "head",
+    "mae",
+    0.76,
+    0.5,
+    0.38,
+    "stare",
+    1.0,
+    "L"
+   ]
+  ],
+  "fx": "",
+  "dutch": 0,
+  "cuts": "ECU Mae eyes: she blinks (+tick) \u2192 CU Mae smile \"You win AGAIN\"",
+  "note": "Profile two-shot, faces almost touching the frame edges, eye-line across the middle."
+ },
+ {
+  "n": 17,
+  "vo": "\"One day, I'll win,\" she jokes",
+  "size": "MS",
+  "cam": "eye",
+  "move": "in",
+  "mood": "comedy",
+  "bg": "room",
+  "items": [
+   [
+    "body",
+    "hero",
+    0.3,
+    1.05,
+    0.75,
+    "grin"
+   ],
+   [
+    "body",
+    "mae",
+    0.72,
+    1.05,
+    0.75,
+    "smile"
+   ]
+  ],
+  "fx": "",
+  "dutch": 0,
+  "cuts": "",
+  "note": "Mae pokes his beanie; he grins."
+ },
+ {
+  "n": 18,
+  "vo": "Mom sets three plates. Mae sets a fourth.",
+  "size": "CU",
+  "cam": "high",
+  "move": "in",
+  "mood": "soft",
+  "bg": "room",
+  "items": [
+   [
+    "plate",
+    0.25,
+    0.62,
+    0.16
+   ],
+   [
+    "plate",
+    0.5,
+    0.7,
+    0.16
+   ],
+   [
+    "plate",
+    0.75,
+    0.62,
+    0.16
+   ],
+   [
+    "plate",
+    0.5,
+    0.4,
+    0.16
+   ],
+   [
+    "hand",
+    "mae",
+    0.55,
+    0.36,
+    0.12
+   ],
+   [
+    "head",
+    "mom",
+    0.15,
+    0.15,
+    0.22,
+    "side",
+    1.0
+   ]
+  ],
+  "fx": "",
+  "dutch": 0,
+  "cuts": "insert: Mae's hands set the 4th plate on \"FOURTH\"",
+  "note": "CLUE C2. Tabletop: 3 plates, Mae's hands add the 4th; Mom (blurred, top-left) not looking."
+ },
+ {
+  "n": 19,
+  "vo": "So why does a champion's sister always lose?",
+  "size": "CU",
+  "cam": "eye",
+  "move": "in",
+  "mood": "comedy",
+  "bg": "room",
+  "items": [
+   [
+    "head",
+    "hero",
+    0.5,
+    0.5,
+    0.5,
+    "puzzled",
+    1.0
+   ]
+  ],
+  "fx": "\"?\" symbol",
+  "dutch": 0,
+  "cuts": "",
+  "note": "Hero chewing, puzzled glance off-screen at Mae."
+ },
+ {
+  "n": 20,
+  "vo": "Tuesday, I catch Mae at the mirror. Not one blink.",
+  "size": "MS",
+  "cam": "eye",
+  "move": "in",
+  "mood": "tension",
+  "bg": "room",
+  "items": [
+   [
+    "fg",
+    "left"
+   ],
+   [
+    "mirror",
+    0.62,
+    0.45,
+    0.28
+   ],
+   [
+    "head",
+    "mae",
+    0.62,
+    0.45,
+    0.16,
+    "stare",
+    1.0
+   ]
+  ],
+  "fx": "",
+  "dutch": 0,
+  "cuts": "CU on the mirror: Mae's wide eyes, the candle burned low",
+  "note": "Over his shoulder in the doorway \u2192 Mae in front of the bronze mirror."
+ },
+ {
+  "n": 21,
+  "vo": "She's been losing on purpose. So I quit training.",
+  "size": "CU",
+  "cam": "eye",
+  "move": "out",
+  "mood": "tension",
+  "bg": "tone",
+  "items": [
+   [
+    "head",
+    "hero",
+    0.5,
+    0.48,
+    0.52,
+    "hurt",
+    1.0
+   ]
+  ],
+  "fx": "dark tone",
+  "dutch": 10,
+  "cuts": "he turns away on \"QUIT\"",
+  "note": "His face falls. Taboo broken here."
+ },
+ {
+  "n": 22,
+  "vo": "That night, nobody says \"You win again.\"",
+  "size": "MS",
+  "cam": "eye",
+  "move": "out",
+  "mood": "soft",
+  "bg": "night",
+  "items": [
+   [
+    "body",
+    "mae",
+    0.4,
+    1.02,
+    0.6,
+    "sad"
+   ]
+  ],
+  "fx": "push-out, lonely",
+  "dutch": 0,
+  "cuts": "",
+  "note": "Mae alone on the floor facing the empty spot by the bed."
+ },
+ {
+  "n": 23,
+  "vo": "Friday, the whole town fills the theater. \"Mae!\"",
+  "size": "WS",
+  "cam": "low",
+  "move": "in",
+  "mood": "shonen",
+  "bg": "theatre",
+  "items": [
+   [
+    "crowd",
+    0.2,
+    0.95
+   ],
+   [
+    "body",
+    "zeus",
+    0.5,
+    0.42,
+    0.18,
+    "smile"
+   ]
+  ],
+  "fx": "",
+  "dutch": 0,
+  "cuts": "cut on \"MAE!\": heads turn toward Mae in the tiers",
+  "note": "From the orchestra floor: the tiers packed, big heads blurred in front; Zeus small on stage with the jar."
+ },
+ {
+  "n": 24,
+  "vo": "My sister walks down\u2026 toward the last step",
+  "size": "MS",
+  "cam": "low",
+  "move": "in",
+  "mood": "tension",
+  "bg": "theatre",
+  "items": [
+   [
+    "snakefg",
+    "right"
+   ],
+   [
+    "body",
+    "mae",
+    0.4,
+    0.95,
+    0.55,
+    "scared"
+   ]
+  ],
+  "fx": "",
+  "dutch": 0,
+  "cuts": "insert TOP-DOWN sundial: shadow on line 2",
+  "note": "Medusa's giant snakes blurred in the right foreground; Mae walking down the aisle toward her."
+ },
+ {
+  "n": 25,
+  "vo": "Mae's eyes start to water",
+  "size": "ECU",
+  "cam": "eye",
+  "move": "in",
+  "mood": "horror",
+  "bg": "tone",
+  "items": [
+   [
+    "eyes",
+    "mae",
+    0.45
+   ]
+  ],
+  "fx": "eye strip; tear",
+  "dutch": 0,
+  "cuts": "reverse: Medusa's eye strip",
+  "note": "Eye strip vs eye strip: the contest."
+ },
+ {
+  "n": 26,
+  "vo": "I yell for help. Nobody turns.",
+  "size": "CU",
+  "cam": "low",
+  "move": "in",
+  "mood": "shonen",
+  "bg": "theatre",
+  "items": [
+   [
+    "head",
+    "hero",
+    0.5,
+    0.45,
+    0.5,
+    "yell",
+    1.0
+   ]
+  ],
+  "fx": "impact lines",
+  "dutch": 0,
+  "cuts": "MS: hero shouting among the crowd, every face looking past him",
+  "note": "Shonen shout, then the crowd frame: his face to camera, theirs past it."
+ },
+ {
+  "n": 27,
+  "vo": "I grab Mom's sleeve. She looks right through me.",
+  "size": "CU",
+  "cam": "low",
+  "move": "in",
+  "mood": "tension",
+  "bg": "theatre",
+  "items": [
+   [
+    "hand",
+    "hero",
+    0.4,
+    0.7,
+    0.16
+   ],
+   [
+    "head",
+    "mom",
+    0.55,
+    0.3,
+    0.4,
+    "blank",
+    1.0
+   ]
+  ],
+  "fx": "",
+  "dutch": 0,
+  "cuts": "CU Mom's eyes past him on \"THROUGH\"",
+  "note": "Face + object: his hand on her sleeve (bottom), her face above looking straight ahead."
+ },
+ {
+  "n": 28,
+  "vo": "Mae looks up. Only at me.",
+  "size": "CU",
+  "cam": "low",
+  "move": "in",
+  "mood": "soft",
+  "bg": "theatre",
+  "items": [
+   [
+    "head",
+    "mae",
+    0.5,
+    0.5,
+    0.5,
+    "sad",
+    1.0
+   ]
+  ],
+  "fx": "",
+  "dutch": 0,
+  "cuts": "OTS from Mae up the tiers: hero alone sharp in the blurred crowd",
+  "note": "Her face lit, looking up into the lens side."
+ },
+ {
+  "n": 29,
+  "vo": "Years ago, a little kid\u2026 a red beanie",
+  "size": "WS",
+  "cam": "low",
+  "move": "in",
+  "mood": "soft",
+  "bg": "desat",
+  "items": [
+   [
+    "crowd",
+    0.3,
+    0.62
+   ],
+   [
+    "giant",
+    0.7,
+    0.2,
+    0.36,
+    "stare"
+   ],
+   [
+    "body",
+    "hero",
+    0.22,
+    0.97,
+    0.21,
+    "scared",
+    0.7
+   ]
+  ],
+  "fx": "desaturated flashback; 0.7 s silence before",
+  "dutch": 0,
+  "cuts": "punch to the kid's beanie + face on \"BEANIE\"",
+  "note": "Frame 0 again, wider and grey: now we know who he is."
+ },
+ {
+  "n": 30,
+  "vo": "He blinked. The whole town forgot him.",
+  "size": "CU",
+  "cam": "eye",
+  "move": "out",
+  "mood": "soft",
+  "bg": "desat",
+  "items": [
+   [
+    "head",
+    "hero",
+    0.5,
+    0.5,
+    0.5,
+    "closed",
+    0.7
+   ]
+  ],
+  "fx": "",
+  "dutch": 0,
+  "cuts": "push-out wide: the crowd's eyes slide away, kid alone on stage",
+  "note": "Same as panel 2, now explained."
+ },
+ {
+  "n": 31,
+  "vo": "Except one girl, hands over her eyes. \"You won.\"",
+  "size": "MS",
+  "cam": "eye",
+  "move": "in",
+  "mood": "soft",
+  "bg": "desat",
+  "items": [
+   [
+    "crowd",
+    0.55,
+    0.98
+   ],
+   [
+    "body",
+    "mae",
+    0.5,
+    0.95,
+    0.45,
+    "cover",
+    0.7
+   ]
+  ],
+  "fx": "only Mae in colour",
+  "dutch": 0,
+  "cuts": "little Mae hugs the kid at the stage edge on \"You WON\"",
+  "note": "CLUE C1 paid: one small girl in colour, both hands over her eyes."
+ },
+ {
+  "n": 32,
+  "vo": "Training was the only time she could look at me",
+  "size": "CU",
+  "cam": "eye",
+  "move": "in",
+  "mood": "soft",
+  "bg": "room",
+  "items": [
+   [
+    "head",
+    "mae",
+    0.5,
+    0.5,
+    0.5,
+    "smile",
+    1.0
+   ]
+  ],
+  "fx": "warm glow",
+  "dutch": 0,
+  "cuts": "",
+  "note": "Call-back to the bedroom stare: Mae's face, warm."
+ },
+ {
+  "n": 33,
+  "vo": "Now Mae closes her eyes\u2026 \"You won't be alone.\"",
+  "size": "CU",
+  "cam": "eye",
+  "move": "out",
+  "mood": "soft",
+  "bg": "theatre",
+  "items": [
+   [
+    "head",
+    "mae",
+    0.5,
+    0.5,
+    0.5,
+    "closed",
+    1.0
+   ]
+  ],
+  "fx": "",
+  "dutch": 0,
+  "cuts": "sad smile up at him on \"ALONE\"",
+  "note": "On stage, she closes her eyes ON PURPOSE."
+ },
+ {
+  "n": 34,
+  "vo": "But Medusa is looking at me. She can see me.",
+  "size": "ECU",
+  "cam": "eye",
+  "move": "in",
+  "mood": "horror",
+  "bg": "tone",
+  "items": [
+   [
+    "eyes",
+    "medusa",
+    0.45
+   ]
+  ],
+  "fx": "",
+  "dutch": 0,
+  "cuts": "CU hero realizing on \"SEE\"",
+  "note": "Her eye strip, pupils slide toward the lens = toward him."
+ },
+ {
+  "n": 35,
+  "vo": "Her statues\u2026 she carved every kid\u2026 remembers us",
+  "size": "MS",
+  "cam": "low",
+  "move": "in",
+  "mood": "soft",
+  "bg": "theatre",
+  "items": [
+   [
+    "statue",
+    0.3,
+    0.95,
+    0.6,
+    true
+   ],
+   [
+    "giant",
+    0.74,
+    0.3,
+    0.3,
+    "calm"
+   ]
+  ],
+  "fx": "",
+  "dutch": 0,
+  "cuts": "CU the beanie statue (it's HIM) on \"CARVED\"",
+  "note": "CLUE C3 paid: the beanie statue sharp; Medusa beside her statues, quiet."
+ },
+ {
+  "n": 36,
+  "vo": "Her little snake\u2026 keeping me company",
+  "size": "CU",
+  "cam": "eye",
+  "move": "in",
+  "mood": "soft",
+  "bg": "theatre",
+  "items": [
+   [
+    "pet",
+    0.5,
+    0.7,
+    0.4
+   ],
+   [
+    "head",
+    "hero",
+    0.5,
+    0.3,
+    0.35,
+    "smile",
+    1.0
+   ]
+  ],
+  "fx": "",
+  "dutch": 0,
+  "cuts": "pet blinks (+tick) on \"COMPANY\"",
+  "note": "He holds the pet up; face + pet."
+ },
+ {
+  "n": 37,
+  "vo": "So I walk onto the stage\u2026 nobody twice",
+  "size": "MS",
+  "cam": "low",
+  "move": "in",
+  "mood": "shonen",
+  "bg": "theatre",
+  "items": [
+   [
+    "crowd",
+    0.8,
+    0.98
+   ],
+   [
+    "body",
+    "hero",
+    0.5,
+    0.95,
+    0.7,
+    "determined"
+   ]
+  ],
+  "fx": "speed lines",
+  "dutch": 0,
+  "cuts": "cut to him stepping between Mae and Medusa on \"TWICE\"",
+  "note": "Low, heads blurred in front, he walks down the aisle toward camera."
+ },
+ {
+  "n": 38,
+  "vo": "I look at Medusa. Not scared.",
+  "size": "MS",
+  "cam": "low",
+  "move": "in",
+  "mood": "shonen",
+  "bg": "theatre",
+  "items": [
+   [
+    "giant",
+    0.6,
+    0.22,
+    0.4,
+    "stare"
+   ],
+   [
+    "fg",
+    "left"
+   ]
+  ],
+  "fx": "",
+  "dutch": 0,
+  "cuts": "CU his calm face on \"SCARED\"",
+  "note": "Over his shoulder, way up at her face (scale). Then his calm face."
+ },
+ {
+  "n": 39,
+  "vo": "Nobody has looked at her like that in centuries",
+  "size": "CU",
+  "cam": "eye",
+  "move": "in",
+  "mood": "soft",
+  "bg": "soft",
+  "items": [
+   [
+    "head",
+    "medusa",
+    0.5,
+    0.5,
+    0.55,
+    "moved",
+    1.0
+   ]
+  ],
+  "fx": "soft tone",
+  "dutch": 0,
+  "cuts": "",
+  "note": "Her eyes soften."
+ },
+ {
+  "n": 40,
+  "vo": "And Medusa looks away. That counts.",
+  "size": "CU",
+  "cam": "eye",
+  "move": "in",
+  "mood": "shonen",
+  "bg": "flat",
+  "items": [
+   [
+    "head",
+    "medusa",
+    0.62,
+    0.5,
+    0.48,
+    "away",
+    1.0,
+    "R"
+   ]
+  ],
+  "fx": "IMPACT FRAME on \"AWAY\"",
+  "dutch": 0,
+  "cuts": "TOP-DOWN sundial: shadow stops short of the last line",
+  "note": "TWIST IMAGE: her head snaps away (70\u00b0). Biggest change in the film."
+ },
+ {
+  "n": 41,
+  "vo": "One by one, the town remembers",
+  "size": "MS",
+  "cam": "eye",
+  "move": "in",
+  "mood": "soft",
+  "bg": "soft",
+  "items": [
+   [
+    "body",
+    "town",
+    0.3,
+    1.05,
+    0.7,
+    "smile"
+   ],
+   [
+    "body",
+    "hero",
+    0.7,
+    1.0,
+    0.45,
+    "smile",
+    0.7
+   ]
+  ],
+  "fx": "glow",
+  "dutch": 0,
+  "cuts": "",
+  "note": "A parent turns and hugs a kid who just reappeared; more behind."
+ },
+ {
+  "n": 42,
+  "vo": "Mom turns around. She sees me.",
+  "size": "CU",
+  "cam": "eye",
+  "move": "in",
+  "mood": "soft",
+  "bg": "soft",
+  "items": [
+   [
+    "head",
+    "mom",
+    0.5,
+    0.48,
+    0.55,
+    "tears",
+    1.0
+   ]
+  ],
+  "fx": "sparkle; brightest frame",
+  "dutch": 0,
+  "cuts": "MS Mom turning \u2192 CU on \"SEES\" (held)",
+  "note": "PAYOFF: Mom looking straight at him, hand to mouth."
+ },
+ {
+  "n": 43,
+  "vo": "Zeus says nobody loses\u2026 For once, he's right",
+  "size": "MS",
+  "cam": "low",
+  "move": "in",
+  "mood": "comedy",
+  "bg": "theatre",
+  "items": [
+   [
+    "body",
+    "zeus",
+    0.5,
+    1.1,
+    1.0,
+    "smile"
+   ]
+  ],
+  "fx": "",
+  "dutch": 0,
+  "cuts": "CU Medusa tiny smile, pet back in her hair on \"RIGHT\"",
+  "note": "Zeus front, arms wide. Comedy button."
+ },
+ {
+  "n": 44,
+  "vo": "That night, Mae stares. I blink first.",
+  "size": "CU",
+  "cam": "eye",
+  "move": "in",
+  "mood": "soft",
+  "bg": "night",
+  "items": [
+   [
+    "head",
+    "hero",
+    0.24,
+    0.5,
+    0.38,
+    "stare",
+    1.0,
+    "R"
+   ],
+   [
+    "head",
+    "mae",
+    0.76,
+    0.5,
+    0.38,
+    "stare",
+    1.0,
+    "L"
+   ]
+  ],
+  "fx": "",
+  "dutch": 0,
+  "cuts": "ECU: he blinks on purpose (+tick)",
+  "note": "Profile two-shot again (rhymes with 16)."
+ },
+ {
+  "n": 45,
+  "vo": "\"You win again,\" I tell her.",
+  "size": "CU",
+  "cam": "eye",
+  "move": "in",
+  "mood": "soft",
+  "bg": "night",
+  "items": [
+   [
+    "head",
+    "hero",
+    0.3,
+    0.52,
+    0.36,
+    "smile",
+    1.0
+   ],
+   [
+    "head",
+    "mae",
+    0.7,
+    0.5,
+    0.38,
+    "laugh",
+    1.0
+   ]
+  ],
+  "fx": "warm lamp glow",
+  "dutch": 0,
+  "cuts": "",
+  "note": "Final close two-shot: Mae's surprised laugh. Ends 0.85 s after \"again\"."
+ }
+]
