@@ -6,6 +6,7 @@
   "rbx_run": "tse run",
   "rbx_jump": "tse jump",
   "rbx_sit": "tse sit",
+  "rbx_fall": "tse fall",
   "rbx_climb": "tse climb",
   "rbx_wave": "tse wave",
   "rbx_point": "tse point",
@@ -40,6 +41,11 @@
    "gap": 0,
    "pen": 0,
    "source": "tse sit"
+  },
+  "rbx_fall": {
+   "gap": 0,
+   "pen": 0,
+   "source": "tse fall"
   },
   "rbx_climb": {
    "gap": 0,

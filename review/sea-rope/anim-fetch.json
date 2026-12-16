@@ -1,0 +1,352 @@
+{
+ "key": "present",
+ "paceMs": 1500,
+ "rows": [
+  {
+   "id": 180436148,
+   "name": "fall (Animate) / rbx_fall",
+   "core": true,
+   "ok": true,
+   "cached": true,
+   "length": 0.65,
+   "loop": true,
+   "keyframes": 15,
+   "joints": [
+    "HumanoidRootPart",
+    "Torso",
+    "Left Leg",
+    "Right Leg",
+    "Left Arm",
+    "Right Arm",
+    "Head"
+   ],
+   "easing": [],
+   "vsTse": {
+    "tse": "fall",
+    "lengthTse": 0.65,
+    "lengthId": 0.65,
+    "keysTse": 15,
+    "keysId": 15,
+    "loopTse": true,
+    "loopId": true,
+    "sameLength": true
+   }
+  },
+  {
+   "id": 180435571,
+   "name": "idle (Animate) / rbx_idle",
+   "core": true,
+   "ok": true,
+   "cached": true,
+   "length": 1,
+   "loop": true,
+   "keyframes": 21,
+   "joints": [
+    "HumanoidRootPart",
+    "Torso",
+    "Left Leg",
+    "Right Leg",
+    "Left Arm",
+    "Right Arm",
+    "Head"
+   ],
+   "easing": [],
+   "vsTse": {
+    "tse": "idle",
+    "lengthTse": 1,
+    "lengthId": 1,
+    "keysTse": 21,
+    "keysId": 21,
+    "loopTse": true,
+    "loopId": true,
+    "sameLength": true
+   }
+  },
+  {
+   "id": 180426354,
+   "name": "walk (Animate) / rbx_walk",
+   "core": true,
+   "ok": true,
+   "cached": true,
+   "length": 0.6667,
+   "loop": true,
+   "keyframes": 22,
+   "joints": [
+    "HumanoidRootPart",
+    "Torso",
+    "Right Arm",
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Leg"
+   ],
+   "easing": [],
+   "vsTse": {
+    "tse": "walk",
+    "lengthTse": 0.667,
+    "lengthId": 0.667,
+    "keysTse": 22,
+    "keysId": 22,
+    "loopTse": true,
+    "loopId": true,
+    "sameLength": true
+   }
+  },
+  {
+   "id": 128777973,
+   "name": "wave (Animate) / rbx_wave",
+   "core": true,
+   "ok": true,
+   "cached": true,
+   "length": 1.5,
+   "loop": false,
+   "keyframes": 47,
+   "joints": [
+    "HumanoidRootPart",
+    "Torso",
+    "Right Arm",
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Leg"
+   ],
+   "easing": [],
+   "vsTse": {
+    "tse": "wave",
+    "lengthTse": 1.5,
+    "lengthId": 1.5,
+    "keysTse": 47,
+    "keysId": 47,
+    "loopTse": false,
+    "loopId": false,
+    "sameLength": true
+   }
+  },
+  {
+   "id": 125750702,
+   "name": "jump (Animate) / rbx_jump",
+   "core": true,
+   "ok": true,
+   "cached": true,
+   "length": 0.625,
+   "loop": false,
+   "keyframes": 19,
+   "joints": [
+    "HumanoidRootPart",
+    "Torso",
+    "Right Arm",
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Leg"
+   ],
+   "easing": [],
+   "vsTse": {
+    "tse": "jump",
+    "lengthTse": 0.625,
+    "lengthId": 0.625,
+    "keysTse": 19,
+    "keysId": 19,
+    "loopTse": false,
+    "loopId": false,
+    "sameLength": true
+   }
+  },
+  {
+   "id": 180436334,
+   "name": "climb (Animate) / rbx_climb",
+   "core": true,
+   "ok": true,
+   "cached": true,
+   "length": 0.4583,
+   "loop": true,
+   "keyframes": 11,
+   "joints": [
+    "HumanoidRootPart",
+    "Torso",
+    "Left Leg",
+    "Right Leg",
+    "Left Arm",
+    "Right Arm",
+    "Head"
+   ],
+   "easing": [],
+   "vsTse": {
+    "tse": "climb",
+    "lengthTse": 0.458,
+    "lengthId": 0.458,
+    "keysTse": 11,
+    "keysId": 11,
+    "loopTse": true,
+    "loopId": true,
+    "sameLength": true
+   }
+  },
+  {
+   "id": 178130996,
+   "name": "sit (Animate) / rbx_sit",
+   "core": true,
+   "ok": true,
+   "cached": true,
+   "length": 2,
+   "loop": true,
+   "keyframes": 2,
+   "joints": [
+    "HumanoidRootPart",
+    "Torso",
+    "Left Leg",
+    "Right Leg",
+    "Left Arm",
+    "Right Arm",
+    "Head"
+   ],
+   "easing": [],
+   "vsTse": {
+    "tse": "sit",
+    "lengthTse": 2,
+    "lengthId": 2,
+    "keysTse": 2,
+    "keysId": 2,
+    "loopTse": true,
+    "loopId": true,
+    "sameLength": true
+   }
+  },
+  {
+   "id": 182393478,
+   "name": "toolnone (Animate)",
+   "core": false,
+   "ok": true,
+   "cached": true,
+   "length": 0.5,
+   "loop": true,
+   "keyframes": 3,
+   "joints": [
+    "HumanoidRootPart",
+    "Torso",
+    "Right Arm"
+   ],
+   "easing": []
+  },
+  {
+   "id": 129423030,
+   "name": "cheer (Animate) / rbx_cheer",
+   "core": true,
+   "ok": true,
+   "cached": true,
+   "length": 1.0417,
+   "loop": false,
+   "keyframes": 32,
+   "joints": [
+    "HumanoidRootPart",
+    "Torso",
+    "Right Arm",
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Leg"
+   ],
+   "easing": [],
+   "vsTse": {
+    "tse": "cheer",
+    "lengthTse": 1.042,
+    "lengthId": 1.042,
+    "keysTse": 32,
+    "keysId": 32,
+    "loopTse": false,
+    "loopId": false,
+    "sameLength": true
+   }
+  },
+  {
+   "id": 182435998,
+   "name": "dance (Animate) / rbx_dance",
+   "core": true,
+   "ok": true,
+   "cached": true,
+   "length": 1.15,
+   "loop": true,
+   "keyframes": 25,
+   "joints": [
+    "HumanoidRootPart",
+    "Torso",
+    "Left Leg",
+    "Right Leg",
+    "Left Arm",
+    "Right Arm",
+    "Head"
+   ],
+   "easing": [],
+   "vsTse": {
+    "tse": "dance",
+    "lengthTse": 1.15,
+    "lengthId": 1.15,
+    "keysTse": 25,
+    "keysId": 25,
+    "loopTse": true,
+    "loopId": true,
+    "sameLength": true
+   }
+  },
+  {
+   "id": 129423131,
+   "name": "laugh (Animate) / rbx_laugh",
+   "core": true,
+   "ok": true,
+   "cached": true,
+   "length": 1.125,
+   "loop": false,
+   "keyframes": 34,
+   "joints": [
+    "HumanoidRootPart",
+    "Torso",
+    "Right Arm",
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Leg"
+   ],
+   "easing": [],
+   "vsTse": {
+    "tse": "laugh",
+    "lengthTse": 1.125,
+    "lengthId": 1.125,
+    "keysTse": 34,
+    "keysId": 34,
+    "loopTse": false,
+    "loopId": false,
+    "sameLength": true
+   }
+  },
+  {
+   "id": 128853357,
+   "name": "point (Animate) / rbx_point",
+   "core": true,
+   "ok": true,
+   "cached": true,
+   "length": 1.125,
+   "loop": false,
+   "keyframes": 34,
+   "joints": [
+    "HumanoidRootPart",
+    "Torso",
+    "Right Arm",
+    "Head",
+    "Left Arm",
+    "Left Leg",
+    "Right Leg"
+   ],
+   "easing": [],
+   "vsTse": {
+    "tse": "point",
+    "lengthTse": 1.125,
+    "lengthId": 1.125,
+    "keysTse": 34,
+    "keysId": 34,
+    "loopTse": false,
+    "loopId": false,
+    "sameLength": true
+   }
+  }
+ ]
+}

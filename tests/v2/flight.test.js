@@ -163,3 +163,13 @@ test('pass-by scan: a body nearer than the subject that covers > 35 % or touches
   clearMemo(); const ctx = {...aroundCtx, cacheKey: 'pb'}, R = buildFlight(FL, ctx), ev = R.passbys; assert.ok(Array.isArray(ev));
   for (const e of ev) assert.equal(e.bad, e.maxShare > .35 + 1e-6 || e.dur > .35 + 1e-6 || e.face);
 });
+
+test('SEA-ROPE stop type "rope": the lens travels along a rope (ctx.ropeAt), behind + above the point, looking along it; unknown rope throws', () => {
+  const ropeAt = (n, f) => n === 'line' ? {p: [f * 40, 5 - 2 * Math.sin(Math.PI * f), -20], dir: [1, 0, 0]} : null;
+  const F = {stops: [{type: 'rope', t: 1.2, rope: 'line', f: .1}, {type: 'rope', t: 2.6, rope: 'line', f: .5}, {type: 'rope', t: 4, rope: 'line', f: .9}]};
+  clearMemo(); const R = buildFlight(F, {...base(), ropeAt, cacheKey: 'rope1'});
+  assert.ok(R.poses[0].position[0] < R.poses[1].position[0] && R.poses[1].position[0] < R.poses[2].position[0], 'moves along the rope');
+  assert.ok(Math.abs(R.poses[1].position[0] - (20 - 2.2)) < 1e-6 && R.poses[1].position[1] > 3, 'behind and above the point');
+  assert.ok(R.poses[1].target[0] > R.poses[1].position[0], 'looks along it'); for (let f = 1; f < 4 * 60; f++) assert.ok(R.speedAt(f / 60) > 1e-3);
+  clearMemo(); assert.throws(() => buildFlight({stops: [{type: 'rope', t: 1, rope: 'nope'}]}, {...base(), ropeAt, cacheKey: 'rope2'}), /rope "nope" not found/);
+});

@@ -1,0 +1,1403 @@
+{
+ "_doc": "stories/sea-rope/staging.json: the per-row staging that lock2brief.py --brief merges with PICTURE_LOCK.md (flight / join / sizes) and cues.json (SYNC word times). Camera = parts/seaflight.js stop kinds. Hand-authored data; edit here, never in BRIEF.md.",
+ "rows": {
+  "1": {
+   "flight": "F1",
+   "join": "open",
+   "light": "dusk",
+   "stop": {
+    "k": "town",
+    "size": "XW",
+    "az": 0,
+    "el": 66,
+    "d": 1.15
+   }
+  },
+  "2": {
+   "flight": "F1",
+   "join": "open",
+   "light": "dusk",
+   "stop": {
+    "k": "ship",
+    "size": "XW",
+    "who": "nb",
+    "az": 120,
+    "el": 26,
+    "d": 1.3
+   }
+  },
+  "3": {
+   "flight": "F1",
+   "join": "open",
+   "light": "dusk",
+   "stop": {
+    "k": "crew",
+    "size": "CU",
+    "who": "hero",
+    "az": 30,
+    "el": 8,
+    "d": 6
+   }
+  },
+  "4": {
+   "flight": "F1",
+   "join": "open",
+   "light": "dusk",
+   "stop": {
+    "k": "town",
+    "size": "XW",
+    "az": 90,
+    "el": 20,
+    "d": 0.8
+   }
+  },
+  "5": {
+   "flight": "F2",
+   "join": "chain",
+   "light": "dusk",
+   "stop": {
+    "k": "deck",
+    "size": "CU",
+    "u": -0.62,
+    "v": 0,
+    "h": 3.4,
+    "az": 90,
+    "el": 10,
+    "d": 11
+   }
+  },
+  "6": {
+   "flight": "F2",
+   "join": "chain",
+   "light": "dusk",
+   "stop": {
+    "k": "crew",
+    "size": "CU",
+    "who": "crew:2",
+    "az": 20,
+    "el": 8,
+    "d": 5.5
+   }
+  },
+  "7": {
+   "flight": "F2",
+   "join": "chain",
+   "light": "dusk",
+   "stop": {
+    "k": "ship",
+    "size": "XW",
+    "who": "nb",
+    "az": 70,
+    "el": 20,
+    "d": 1.0
+   }
+  },
+  "8": {
+   "flight": "F2",
+   "join": "chain",
+   "light": "dusk",
+   "stop": {
+    "k": "deck",
+    "size": "CU",
+    "u": -0.35,
+    "v": 0,
+    "h": 4,
+    "az": 90,
+    "el": 12,
+    "d": 14
+   }
+  },
+  "9": {
+   "flight": "F2",
+   "join": "chain",
+   "light": "dusk",
+   "stop": {
+    "k": "deck",
+    "size": "CU",
+    "u": 0,
+    "v": 0,
+    "h": 3,
+    "az": 0,
+    "el": 12,
+    "d": 13
+   }
+  },
+  "10": {
+   "flight": "F2",
+   "join": "chain",
+   "light": "dusk",
+   "stop": {
+    "k": "crew",
+    "size": "ECU",
+    "who": "crew:2",
+    "az": 15,
+    "el": 6,
+    "d": 3.2
+   }
+  },
+  "11": {
+   "flight": "F3a",
+   "join": "whip",
+   "light": "dusk",
+   "stop": {
+    "k": "fix",
+    "size": "ECU",
+    "p": [
+     1500,
+     5.5,
+     0
+    ],
+    "az": 20,
+    "el": 10,
+    "d": 5
+   }
+  },
+  "12": {
+   "flight": "F3a",
+   "join": "whip",
+   "light": "dusk",
+   "stop": {
+    "k": "fix",
+    "size": "ECU",
+    "p": [
+     1500,
+     5.5,
+     0
+    ],
+    "az": 35,
+    "el": 14,
+    "d": 5.2
+   }
+  },
+  "13": {
+   "flight": "F3b",
+   "join": "whip",
+   "light": "dusk",
+   "stop": {
+    "k": "fix",
+    "size": "ECU",
+    "p": [
+     1500,
+     5.5,
+     40
+    ],
+    "az": 20,
+    "el": 10,
+    "d": 5
+   }
+  },
+  "14": {
+   "flight": "F3b",
+   "join": "whip",
+   "light": "dusk",
+   "stop": {
+    "k": "crew",
+    "size": "CU",
+    "who": "minnow",
+    "az": 20,
+    "el": 8,
+    "d": 5
+   }
+  },
+  "15": {
+   "flight": "F4",
+   "join": "cut",
+   "light": "night",
+   "stop": {
+    "k": "fix",
+    "size": "ECU",
+    "p": [
+     1500,
+     5.5,
+     80
+    ],
+    "az": 10,
+    "el": 8,
+    "d": 7
+   }
+  },
+  "16": {
+   "flight": "F4",
+   "join": "cut",
+   "light": "night",
+   "stop": {
+    "k": "crew",
+    "size": "CU",
+    "who": "minnow",
+    "az": 15,
+    "el": 6,
+    "d": 4.6
+   }
+  },
+  "17": {
+   "flight": "F4",
+   "join": "cut",
+   "light": "night",
+   "stop": {
+    "k": "fix",
+    "size": "ECU",
+    "p": [
+     1500,
+     5.5,
+     80
+    ],
+    "az": -30,
+    "el": 8,
+    "d": 6
+   }
+  },
+  "18": {
+   "flight": "F4",
+   "join": "cut",
+   "light": "night",
+   "stop": {
+    "k": "crew",
+    "size": "CU",
+    "who": "hero",
+    "az": 20,
+    "el": 6,
+    "d": 4.6
+   }
+  },
+  "19": {
+   "flight": "F5",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "crew",
+    "size": "CU",
+    "who": "minnow",
+    "az": 150,
+    "el": 8,
+    "d": 5
+   }
+  },
+  "20": {
+   "flight": "F5",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "horizon",
+    "size": "XW",
+    "az": 0,
+    "el": 3
+   }
+  },
+  "21": {
+   "flight": "F6",
+   "join": "cut",
+   "light": "dusk",
+   "stop": {
+    "k": "town",
+    "size": "XW",
+    "az": 0,
+    "el": 80,
+    "d": 0.85
+   }
+  },
+  "22": {
+   "flight": "F6",
+   "join": "cut",
+   "light": "dusk",
+   "stop": {
+    "k": "crew",
+    "size": "CU",
+    "who": "km",
+    "az": 20,
+    "el": 8,
+    "d": 5.5
+   }
+  },
+  "23": {
+   "flight": "F6",
+   "join": "cut",
+   "light": "dusk",
+   "stop": {
+    "k": "town",
+    "size": "XW",
+    "az": 60,
+    "el": 38,
+    "d": 0.9
+   }
+  },
+  "24": {
+   "flight": "F7",
+   "join": "cut",
+   "light": "morning",
+   "stop": {
+    "k": "water",
+    "size": "CU",
+    "who": "hero",
+    "x": 1,
+    "z": 0,
+    "az": 15,
+    "d": 8,
+    "el": 12
+   }
+  },
+  "25": {
+   "flight": "F7",
+   "join": "cut",
+   "light": "morning",
+   "stop": {
+    "k": "town",
+    "size": "XW",
+    "az": 0,
+    "el": 78,
+    "d": 0.9
+   }
+  },
+  "26": {
+   "flight": "F7",
+   "join": "cut",
+   "light": "morning",
+   "stop": {
+    "k": "ship",
+    "size": "XW",
+    "who": "hero",
+    "az": 150,
+    "el": 15,
+    "d": 0.6
+   }
+  },
+  "27": {
+   "flight": "F8",
+   "join": "cut",
+   "light": "night",
+   "stop": {
+    "k": "horizon",
+    "size": "XW",
+    "az": 0,
+    "el": 3
+   }
+  },
+  "28": {
+   "flight": "F8",
+   "join": "cut",
+   "light": "night",
+   "stop": {
+    "k": "town",
+    "size": "XW",
+    "az": 90,
+    "el": 14,
+    "d": 0.7
+   }
+  },
+  "29": {
+   "flight": "F8",
+   "join": "cut",
+   "light": "night",
+   "stop": {
+    "k": "crew",
+    "size": "CU",
+    "who": "hero",
+    "az": 20,
+    "el": 6,
+    "d": 5
+   }
+  },
+  "30": {
+   "flight": "F8",
+   "join": "cut",
+   "light": "night",
+   "stop": {
+    "k": "horizon",
+    "size": "XW",
+    "az": 0,
+    "el": 3
+   }
+  },
+  "31": {
+   "flight": "F9a",
+   "join": "cut",
+   "light": "morning",
+   "stop": {
+    "k": "fix",
+    "size": "ECU",
+    "p": [
+     1500,
+     5.5,
+     -40
+    ],
+    "az": 25,
+    "el": 12,
+    "d": 5
+   }
+  },
+  "32": {
+   "flight": "F9a",
+   "join": "cut",
+   "light": "morning",
+   "stop": {
+    "k": "fix",
+    "size": "ECU",
+    "p": [
+     1500,
+     5.5,
+     -40
+    ],
+    "az": -20,
+    "el": 10,
+    "d": 4.6
+   }
+  },
+  "33": {
+   "flight": "F9b",
+   "join": "cut",
+   "light": "night",
+   "stop": {
+    "k": "crew",
+    "size": "CU",
+    "who": "hero",
+    "az": 160,
+    "el": 6,
+    "d": 6
+   }
+  },
+  "34": {
+   "flight": "F9b",
+   "join": "cut",
+   "light": "night",
+   "stop": {
+    "k": "water",
+    "size": "CU",
+    "who": "hero",
+    "x": 1,
+    "z": 0,
+    "az": 0,
+    "d": 7,
+    "el": 40
+   }
+  },
+  "35": {
+   "flight": "F10",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "eye",
+    "size": "ECU",
+    "who": "hero",
+    "az": 0,
+    "el": 10,
+    "d": 16,
+    "up": 6
+   }
+  },
+  "36": {
+   "flight": "F10",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "clip",
+    "size": "XW",
+    "clip": "dive",
+    "n0": 0
+   }
+  },
+  "37": {
+   "flight": "F10",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "arm",
+    "size": "CU",
+    "az": 30,
+    "el": 10,
+    "d": 26
+   }
+  },
+  "38": {
+   "flight": "F10",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "water",
+    "size": "CU",
+    "who": "nb",
+    "x": 1,
+    "z": 0,
+    "az": 20,
+    "d": 9,
+    "el": 14
+   }
+  },
+  "39": {
+   "flight": "F10",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "arm",
+    "size": "ECU",
+    "az": -20,
+    "el": 14,
+    "d": 15,
+    "up": 10
+   }
+  },
+  "40": {
+   "flight": "F11",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "clip",
+    "size": "XW",
+    "clip": "whirl",
+    "n0": 0
+   }
+  },
+  "41": {
+   "flight": "F11",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "clip",
+    "size": "XW",
+    "clip": "whirl",
+    "n0": 80
+   }
+  },
+  "42": {
+   "flight": "F11",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "clip",
+    "size": "XW",
+    "clip": "whirl",
+    "n0": 206
+   }
+  },
+  "43": {
+   "flight": "F11",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "clip",
+    "size": "XW",
+    "clip": "whirl",
+    "n0": 316
+   }
+  },
+  "44": {
+   "flight": "F12a",
+   "join": "whip",
+   "light": "night",
+   "stop": {
+    "k": "crew",
+    "size": "CU",
+    "who": "km",
+    "az": 10,
+    "el": 10,
+    "d": 5
+   }
+  },
+  "45": {
+   "flight": "F12b",
+   "join": "whip",
+   "light": "night",
+   "stop": {
+    "k": "arm",
+    "size": "ECU",
+    "az": 10,
+    "el": 10,
+    "d": 14,
+    "up": 10
+   }
+  },
+  "46": {
+   "flight": "F12b",
+   "join": "whip",
+   "light": "night",
+   "stop": {
+    "k": "arm",
+    "size": "ECU",
+    "az": 25,
+    "el": 12,
+    "d": 13,
+    "up": 10
+   }
+  },
+  "47": {
+   "flight": "F12c",
+   "join": "whip",
+   "light": "night",
+   "stop": {
+    "k": "crew",
+    "size": "CU",
+    "who": "minnow",
+    "az": 20,
+    "el": 8,
+    "d": 5
+   }
+  },
+  "48": {
+   "flight": "F12d",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "ship",
+    "size": "XW",
+    "who": "nb",
+    "az": 40,
+    "el": 18,
+    "d": 0.9
+   }
+  },
+  "49": {
+   "flight": "F13",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "crew",
+    "size": "CU",
+    "who": "hero",
+    "az": 175,
+    "el": 6,
+    "d": 5.5
+   }
+  },
+  "50": {
+   "flight": "F13",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "horizon",
+    "size": "XW",
+    "az": 0,
+    "el": 3
+   }
+  },
+  "51": {
+   "flight": "F13",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "horizon",
+    "size": "XW",
+    "az": 8,
+    "el": 3
+   }
+  },
+  "52": {
+   "flight": "F13",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "arm",
+    "size": "XW",
+    "az": 40,
+    "el": 12,
+    "d": 45,
+    "up": 10
+   }
+  },
+  "53": {
+   "flight": "F13",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "water",
+    "size": "CU",
+    "who": "nb",
+    "x": -1,
+    "z": 0.2,
+    "az": 160,
+    "d": 9,
+    "el": 14
+   }
+  },
+  "54": {
+   "flight": "F14a",
+   "join": "whip",
+   "light": "night",
+   "stop": {
+    "k": "fix",
+    "size": "ECU",
+    "p": [
+     1500,
+     5.5,
+     -40
+    ],
+    "az": 25,
+    "el": 12,
+    "d": 4.6
+   }
+  },
+  "55": {
+   "flight": "F14a",
+   "join": "whip",
+   "light": "night",
+   "stop": {
+    "k": "fix",
+    "size": "ECU",
+    "p": [
+     1500,
+     5.5,
+     0
+    ],
+    "az": 15,
+    "el": 10,
+    "d": 5
+   }
+  },
+  "56": {
+   "flight": "F14a",
+   "join": "whip",
+   "light": "night",
+   "stop": {
+    "k": "fix",
+    "size": "ECU",
+    "p": [
+     1500,
+     5.5,
+     0
+    ],
+    "az": -25,
+    "el": 8,
+    "d": 5.6
+   }
+  },
+  "57": {
+   "flight": "F14b",
+   "join": "whip",
+   "light": "night",
+   "stop": {
+    "k": "crew",
+    "size": "CU",
+    "who": "hero",
+    "az": 20,
+    "el": 8,
+    "d": 5
+   }
+  },
+  "58": {
+   "flight": "F14c",
+   "join": "whip",
+   "light": "night",
+   "stop": {
+    "k": "crew",
+    "size": "CU",
+    "who": "minnow",
+    "az": 20,
+    "el": 8,
+    "d": 5
+   }
+  },
+  "59": {
+   "flight": "F14d",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "fix",
+    "size": "ECU",
+    "p": [
+     1500,
+     5.5,
+     0
+    ],
+    "az": 15,
+    "el": 10,
+    "d": 5
+   }
+  },
+  "60": {
+   "flight": "F14d",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "town",
+    "size": "XW",
+    "az": 50,
+    "el": 58,
+    "d": 0.95
+   }
+  },
+  "61": {
+   "flight": "F14d",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "fix",
+    "size": "ECU",
+    "p": [
+     1500,
+     5.5,
+     80
+    ],
+    "az": 10,
+    "el": 8,
+    "d": 7
+   }
+  },
+  "62": {
+   "flight": "F14d",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "fix",
+    "size": "ECU",
+    "p": [
+     1500,
+     5.2,
+     80
+    ],
+    "az": -20,
+    "el": 8,
+    "d": 7
+   }
+  },
+  "63": {
+   "flight": "F15",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "ship",
+    "size": "XW",
+    "who": "hero",
+    "az": 70,
+    "el": 18,
+    "d": 0.55
+   }
+  },
+  "64": {
+   "flight": "F15",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "town",
+    "size": "XW",
+    "az": 0,
+    "el": 78,
+    "d": 0.9
+   }
+  },
+  "65": {
+   "flight": "F15",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "town",
+    "size": "XW",
+    "az": 20,
+    "el": 80,
+    "d": 0.9
+   }
+  },
+  "66": {
+   "flight": "F15",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "crew",
+    "size": "CU",
+    "who": "km",
+    "az": 20,
+    "el": 8,
+    "d": 5.5
+   }
+  },
+  "67": {
+   "flight": "F15",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "crew",
+    "size": "CU",
+    "who": "km",
+    "az": -25,
+    "el": 8,
+    "d": 5
+   }
+  },
+  "68": {
+   "flight": "F15",
+   "join": "chain",
+   "light": "night",
+   "stop": {
+    "k": "crew",
+    "size": "CU",
+    "who": "hero",
+    "az": 25,
+    "el": 8,
+    "d": 5
+   }
+  },
+  "69": {
+   "flight": "F16",
+   "join": "cut",
+   "light": "night",
+   "stop": {
+    "k": "town",
+    "size": "XW",
+    "az": 0,
+    "el": 82,
+    "d": 1.0
+   }
+  },
+  "70": {
+   "flight": "F16",
+   "join": "cut",
+   "light": "night",
+   "stop": {
+    "k": "town",
+    "size": "XW",
+    "az": 0,
+    "el": 82,
+    "d": 0.9
+   }
+  },
+  "71": {
+   "flight": "F16",
+   "join": "cut",
+   "light": "night",
+   "stop": {
+    "k": "crew",
+    "size": "CU",
+    "who": "hero",
+    "az": 20,
+    "el": 6,
+    "d": 5
+   }
+  },
+  "72": {
+   "flight": "F16",
+   "join": "cut",
+   "light": "night",
+   "stop": {
+    "k": "crew",
+    "size": "ECU",
+    "who": "hero",
+    "az": 8,
+    "el": 4,
+    "d": 3.2
+   }
+  }
+ },
+ "ocean": {
+  "sea": "calm",
+  "fft": {
+   "bake": "renders/cache/ocean/fft-7"
+  },
+  "maxLanterns": 64,
+  "look": {
+   "sat": 0.62,
+   "palette": "volze",
+   "sea1e": true
+  }
+ },
+ "clue": {
+  "az": 20,
+  "spread": 10,
+  "n": 4,
+  "wide": {
+   "t0": 80.6,
+   "dur": 1.2,
+   "n": 41,
+   "spread": 60
+  }
+ },
+ "krakenAt": [
+  {
+   "t0": 0,
+   "t1": 2.5,
+   "tau0": 0.2,
+   "rate": 0.8
+  },
+  {
+   "t0": 56.85,
+   "t1": 58.39,
+   "eye": "hero"
+  },
+  {
+   "t0": 59.95,
+   "t1": 63.4,
+   "tau0": 1.6,
+   "rate": 0.9
+  },
+  {
+   "t0": 73.37,
+   "t1": 75.5,
+   "tau0": 3.0,
+   "rate": 0.5
+  },
+  {
+   "t0": 83.14,
+   "t1": 84.2,
+   "tau0": 4.0,
+   "rate": 0.6
+  }
+ ],
+ "deck": [
+  {
+   "prop": "babyNet",
+   "fit": {
+    "u": -0.62,
+    "v": 0.45,
+    "h": 6
+   },
+   "fit2": {
+    "u": -0.62,
+    "v": -0.45,
+    "h": 6
+   }
+  },
+  {
+   "prop": "soupPot",
+   "fit": {
+    "u": -0.35,
+    "v": 0.5,
+    "h": 6.5
+   },
+   "fit2": {
+    "u": -0.35,
+    "v": -0.5,
+    "h": 6.5
+   },
+   "p": {
+    "run": {
+     "t0": 14.9,
+     "t1": 18.2,
+     "from": 0.15,
+     "to": 0.85
+    }
+   }
+  },
+  {
+   "prop": "hammock",
+   "fit": {
+    "u": 0.55,
+    "v": 0.45,
+    "h": 4
+   },
+   "fit2": {
+    "u": 0.55,
+    "v": -0.45,
+    "h": 4
+   },
+   "p": {
+    "w": 2.2
+   }
+  },
+  {
+   "prop": "washingLine",
+   "fit": {
+    "u": 0.32,
+    "v": 0.5,
+    "h": 6.5
+   },
+   "fit2": {
+    "u": 0.32,
+    "v": -0.5,
+    "h": 6.5
+   }
+  },
+  {
+   "prop": "blindfold",
+   "crew": 2
+  },
+  {
+   "prop": "blindfold",
+   "crew": 3
+  },
+  {
+   "prop": "blindfold",
+   "crew": 5
+  }
+ ],
+ "knots": [
+  {
+   "id": "k_lumpy",
+   "kind": "reef",
+   "state": "lumpy",
+   "seed": 2,
+   "at": [
+    1500,
+    5.5,
+    0
+   ],
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     21.0,
+     true
+    ],
+    [
+     23.07,
+     false
+    ],
+    [
+     86.9,
+     true
+    ],
+    [
+     91.3,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "k_slip",
+   "kind": "overhand",
+   "state": "slip",
+   "t0": 23.07,
+   "tOffset": 0,
+   "at": [
+    1500,
+    5.5,
+    0
+   ],
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     23.07,
+     true
+    ],
+    [
+     25.2,
+     false
+    ],
+    [
+     91.3,
+     true
+    ],
+    [
+     92.5,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "k_perfect",
+   "kind": "reef",
+   "state": "perfect",
+   "at": [
+    1500,
+    5.5,
+    40
+   ],
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     24.2,
+     true
+    ],
+    [
+     26.2,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "k_open",
+   "kind": "overhand",
+   "state": "open",
+   "open": 0.8,
+   "seed": 4,
+   "at": [
+    1500,
+    5.5,
+    -40
+   ],
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     50.3,
+     true
+    ],
+    [
+     52.1,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "k_tight",
+   "kind": "reef",
+   "state": "perfect",
+   "at": [
+    1500,
+    5.5,
+    -40
+   ],
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     52.1,
+     true
+    ],
+    [
+     53.6,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "k_cut",
+   "state": "cut",
+   "seed": 5,
+   "at": [
+    1500,
+    5.5,
+    -40
+   ],
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     85.8,
+     true
+    ],
+    [
+     86.9,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "r_tw1",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "rope": {
+    "a": [
+     1497.2,
+     5,
+     80
+    ],
+    "b": [
+     1502.8,
+     5.4,
+     80
+    ],
+    "slack": 1,
+    "sag": 0.8,
+    "twitch": {
+     "n": 2,
+     "t0": 27.9,
+     "every": 0.5,
+     "dur": 0.3,
+     "amp": 0.7
+    }
+   },
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     26.9,
+     true
+    ],
+    [
+     29.5,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "r_tw2",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "rope": {
+    "a": [
+     1497.2,
+     5,
+     80
+    ],
+    "b": [
+     1502.8,
+     5.4,
+     80
+    ],
+    "slack": 1,
+    "sag": 0.8,
+    "twitch": {
+     "n": 2,
+     "t0": 29.9,
+     "every": 0.5,
+     "dur": 0.3,
+     "amp": 0.7
+    }
+   },
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     29.5,
+     true
+    ],
+    [
+     31.3,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "r_tw3",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "rope": {
+    "a": [
+     1497.2,
+     5,
+     80
+    ],
+    "b": [
+     1502.8,
+     5.4,
+     80
+    ],
+    "slack": 1,
+    "sag": 0.8,
+    "twitch": {
+     "n": 2,
+     "t0": 95.1,
+     "every": 0.5,
+     "dur": 0.3,
+     "amp": 0.7
+    }
+   },
+   "visible": [
+    [
+     0,
+     false
+    ],
+    [
+     94.9,
+     true
+    ],
+    [
+     97.0,
+     false
+    ]
+   ]
+  }
+ ]
+}

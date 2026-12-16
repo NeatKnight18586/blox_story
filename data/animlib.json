@@ -1,0 +1,37 @@
+{
+ "_doc": "ROBLOX ANIMATION LIBRARY (data). `roblox`: library name -> {play: the data/roblox.json animations.play entry that feeds it (Roblox KeyframeSequence digested into the farm cache assets/roblox/anims, never in git, D6)}. `authored`: acting poses Roblox does not publish, keyframed on the R6 JOINTS in the same pose format as engine/r6clips.js (degrees: lS/rS/lH/rH = shoulder / hip [x, y, z], head [x nod, y turn, z tilt], lean, roll, yaw, dy). Shoulder / hip x < 0 = forward / up; left z < 0 / right z > 0 = outward. Keys are [t, pose]; `loop` clips return to their first key at T; others hold the last key (breathing layered by the player). Limbs only ROTATE about the real shoulder / hip / neck joints (engine/r6.js r6FromChannelsJ), so they never detach.",
+ "roblox": {
+  "idle": "rbx_idle", "walk": "rbx_walk", "run": "rbx_run", "jump": "rbx_jump", "fall": "rbx_fall", "sit": "rbx_sit", "climb": "rbx_climb",
+  "wave": "rbx_wave", "point": "rbx_point", "cheer": "rbx_cheer", "laugh": "rbx_laugh", "dance": "rbx_dance"
+ },
+ "authored": {
+  "look_around": {"dur": 3.4, "keys": [
+   [0, {"lS": [2, 0, -4], "rS": [1, 0, 4]}],
+   [0.5, {"lS": [2, 0, -4], "rS": [1, 0, 4], "head": [-3, 44, 0], "yaw": 8}],
+   [1.3, {"lS": [2, 0, -4], "rS": [1, 0, 4], "head": [-3, 44, 0], "yaw": 8}],
+   [2.0, {"lS": [2, 0, -4], "rS": [1, 0, 4], "head": [-3, -44, 0], "yaw": -8}],
+   [2.8, {"lS": [2, 0, -4], "rS": [1, 0, 4], "head": [-3, -44, 0], "yaw": -8}],
+   [3.4, {"lS": [2, 0, -4], "rS": [1, 0, 4], "head": [0, 0, 0]}]]},
+  "shrug": {"dur": 1.3, "keys": [
+   [0, {"lS": [2, 0, -4], "rS": [1, 0, 4]}],
+   [0.25, {"lS": [-18, 0, -50], "rS": [-18, 0, 50], "head": [3, 0, 12], "roll": -2, "dy": 0}],
+   [0.9, {"lS": [-18, 0, -50], "rS": [-18, 0, 50], "head": [3, 0, 12], "roll": -2}],
+   [1.3, {"lS": [2, 0, -4], "rS": [1, 0, 4], "head": [0, 0, 0]}]]},
+  "hands_on_hips": {"dur": 0.5, "keys": [
+   [0, {"lS": [2, 0, -4], "rS": [1, 0, 4]}],
+   [0.5, {"lS": [14, 0, -30], "rS": [14, 0, 30], "lH": [0, 0, -3], "rH": [0, 0, 3], "head": [-2, 0, 0], "lean": -1}]]},
+  "arms_crossed": {"dur": 0.6, "keys": [
+   [0, {"lS": [2, 0, -4], "rS": [1, 0, 4]}],
+   [0.6, {"lS": [-74, 0, 30], "rS": [-80, 0, -30], "head": [2, 0, 0], "lean": -1}]]},
+  "reach_out": {"dur": 1.0, "keys": [
+   [0, {"lS": [2, 0, -4], "rS": [1, 0, 4]}],
+   [0.45, {"lS": [10, 0, -8], "rS": [-98, 0, 10], "head": [-8, 14, 0], "lean": 9, "yaw": 8, "lH": [10, 0, -3], "rH": [-14, 0, 3]}],
+   [1.0, {"lS": [10, 0, -8], "rS": [-104, 0, 8], "head": [-8, 14, 0], "lean": 11, "yaw": 8, "lH": [10, 0, -3], "rH": [-14, 0, 3]}]]},
+  "pull_rope": {"loop": true, "T": 1.4, "keys": [
+   [0, {"lS": [-88, 0, -6], "rS": [-46, 0, 6], "lH": [-14, 0, -8], "rH": [16, 0, 8], "lean": 4, "head": [-6, 0, 0], "dy": 0}],
+   [0.35, {"lS": [-44, 0, -6], "rS": [-52, 0, 6], "lH": [-18, 0, -8], "rH": [20, 0, 8], "lean": -12, "head": [-8, 0, 0]}],
+   [0.7, {"lS": [-46, 0, -6], "rS": [-88, 0, 6], "lH": [-14, 0, -8], "rH": [16, 0, 8], "lean": 4, "head": [-6, 0, 0]}],
+   [1.05, {"lS": [-52, 0, -6], "rS": [-44, 0, 6], "lH": [-20, 0, -8], "rH": [18, 0, 8], "lean": -12, "head": [-8, 0, 0]}],
+   [1.4, {"lS": [-88, 0, -6], "rS": [-46, 0, 6], "lH": [-14, 0, -8], "rH": [16, 0, 8], "lean": 4, "head": [-6, 0, 0], "dy": 0}]]}
+ }
+}

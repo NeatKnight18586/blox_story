@@ -1,2 +1,3 @@
-sea2
-# SEA-2b fix round: 20 shards = views-0 (A_SURF, A_SPLIT, B1, B2 + phone, B3), views-1 (W0/W2/W4/W5/WDECK), 9 dive shards + 9 whirl shards (6 s, 60 fps, 1080x1920, tod.json use); join -> review/sea/under-sheet-b.png, whirl-sheet-b.png, dive.mp4, whirl.mp4, sea2.json/txt
+reel force
+# STORYBOARD ROUND (2026-12-16): the sea-rope reel rendered by COPYING stories/sea-rope/board/layout.json (BRIEF camera: layout): board cast marks + cameras (pos/look/vfov/roll) on the real hero ship + fleet,
+# listed punch-ins on the CAPS words, listed inserts; 5 rough panels (23 24 26 27 43) on the closest real view. One run, 20 shards; outputs review/sea-rope/animatic.mp4, vs-board-*.png, reel.txt, reel-sheet.png, gates-reel.json.

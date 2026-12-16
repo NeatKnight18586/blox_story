@@ -18,10 +18,8 @@ docs/CAMERA.md v2 (2026-12-16): Gneef pace + every cut moves, the Gneef lens (wi
 ## Process (owner decision 2026-12-16, LESSONS 0)
 ONE production line for every episode: script → voice → BRIEF.md → brief2spec (new kits are opt-in presets inside it) → v2:plan → WHOLE low-res reel → owner writes ONE fix list → ONE fix round → final. Owner approves twice (reel, final). No new kit or test sheet before the reel exists. ≤ 45 shots. Farm 20 shards; the session opens its own sheet before reporting.
 
-## Where we are (2026-12-09)
-- main: ocean, realistic fleet (look5 re-base), kraken kit, underwater + whirlpool (SEA-2b), LESSONS.md, this brief.
-- Episode branch claude/gallant-ptolemy-j8rs30 (NOT merged): voice + cues, PREFLIGHT.md, wiring (parts/seawire.js, match gate 0/255), knots + props kit, Creator Store importer + r6genuine (engine/store6.js), cast data (cast/searope.json, cast/captain.json).
-- Last result: CAST-2 lineup failed (cameras inside walls/behind the wheel, black squares on crew chests, red coats compete with the hero, 6 crew faces covered).
-- NEXT STEP: CAST-3 fix (visibility gate, sister candidates, captain visible). THEN: SHOT KIT (shot menu + group framing + deoccluder) + HOOK previs F1–F4.
-- store6 transplanted to main (PR #60); farm --store wiring + HERO v3 swap pending (arrive with the pirate merge or own phase).
-- Episode plan rules: the kids-format plan rules (pan cap, moving-shot cap, hero-first) do not fit this episode; use an episode rule profile approved by the owner, never switch rules off silently.
+## Where we are (2026-12-16, STORYBOARD round)
+- Branch claude/gallant-ptolemy-j8rs30 (not merged), main merged in. The reel is now COPIED from the owner-approved board stories/sea-rope/board/layout.json (BRIEF `camera: layout`): engine/sealayout.js (board studs -> the real hero hull frame by ONE anchor: x = keel toward the bow, z = across the gap, y = deck), parts/seastage.js enterLayout / layoutDress (cast on the board marks, each on the real ship under its mark; occlusion-fade dressing keeps the camera exact), scripts/v2/searope-reel.js `layout` shots (camera pos/look/vfov/roll, push = dolly 8 %, punch-ins 15 % on the CAPS cue words, inserts / reverses as listed), vs-board pages in the join.
+- Rough panels 23 24 26 27 43 keep the closest real view (eye, dive, whirlpool, fleet from above); props with no kit (drifter, fogwall, knife, plank, sisterAway) are not drawn; the sister's ship cannot be removed on 38+.
+- Farm run 49780889913 (animatic.mp4, vs-board-1..8, reel.txt): setups matched 36/45; nudged on a hard gate 2, 14, 19, 37; rough 23 24 26 27 43; faces in 56 % of people cuts. HARD GATES FAIL: 13 black frames (S19 from frame 2788), camera inside geometry S33c1/c2, S35c3, S37c2; many actors "floating" (no deck found under the mark). Weakest seen: #2 #5 #18 #19 #20 #22.
+- Next: owner fix list on vs-board pages + animatic (likely: deck lookup under marks, clearance on 2/19/33/35/37). No second run without the owner.

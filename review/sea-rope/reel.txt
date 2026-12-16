@@ -1,0 +1,395 @@
+REEL sea-rope: 45 shots, 6830 frames at 60 fps, end 113.838 s; lock rows covered 72
+HARD GATES: FAIL
+SOFT FLAGS: 120 (shots with a flag: 40/45)
+STORYBOARD (docs/STORYBOARD.md): setups matched 36/45 (camera + cast exactly the board's); nudged on a HARD gate (<= 1.5 studs, logged): [2, 14, 19, 37]; rough panels on the closest real view: [23, 24, 26, 27, 43]; insert cameras missing: []
+CAMERA.md: 45 setups, 88 cuts, average cut 1.29 s; faces in 45/80 cuts with people (56 %); foreground 0/88; cuts below luma .38: 32; moves push-in 87, push-out 1, tilt 0, pan 0; dutch 5
+  HARD 13 black / empty frames (first 2788 shot S19)
+  HARD camera inside geometry: S33c1 0.2, S33c2 0.2, S35c3 0.07, S35c3 0.13, S37c2 0.28, S37c2 0.28
+frames 6830/6830; black 13; clearance min 0.01; joint gap max 0.00000; seams 19 (max mean abs 2.16); s/frame 4.31; exposure {'base': 1.1187, 'k': 2, 'value': 1.2599, 'luma': 0.486, 'trims': {'S01': 1.282, 'S02': 1.414, 'S03': 1}}
+
+# 1    0.00 + 2.5s rows 1-1 LAYOUT WS deck light dusk  verbs hero:look_around@0.4 | Every night, the sea takes one rope. | luma 0.3803 | extras ropes,tentacle | trim x1.282
+      soft: HERO face 0.78
+    S01c1       0.00 1.76s story  push-in      +8% punch  0% height 8.44 pitch -7.5 roll -6 size 53.4% face y fg n luma 0.3812
+    S01c2       1.76 0.74s story  push-in      +8% punch 15% height 8.45 pitch -7.5 roll -6 size 65.3% face n fg n luma 0.3894 | soft: no face: HERO:0.6667
+      soft: S01c2 no face: HERO:0.6667
+# 2    2.50 + 2.0s rows 2-2 LAYOUT MS deck light dusk  verbs crew01:grab@0.1 | Whoever's on the other end is gone. | luma 0.2677 | extras ropes | trim x1.414
+      soft: luma 0.27 (V1 .38-.62)
+      soft: CREW01 face 0.11
+      soft: CREW01 body 0.15
+    S02c1       2.50 1.26s story  push-in      +8% punch  0% height 3.88 pitch -3.5 roll +0 size 100% face n fg n luma 0.2545 | soft: luma 0.25; no face: CREW01:0
+      soft: S02c1 luma 0.25; no face: CREW01:0
+    S02c2       3.76 0.79s story  push-in      +8% punch 15% height 3.88 pitch -3.5 roll +0 size 100% face n fg n luma 0.2488 | soft: luma 0.25; no face: CREW01:0
+      soft: S02c2 luma 0.25; no face: CREW01:0
+# 3    4.55 + 2.1s rows 3-3 LAYOUT MCU deck light dusk  verbs sister:grab@0.1; sister:tug_pull@1.4; hero:head_nod@1.2 | Tonight, it's my little sister's rope. | luma 0.4625 | extras ropes
+      soft: HERO face 0.00
+    S03c1       4.55 1.05s story  push-in      +8% punch  0% height 6.37 pitch -12.5 roll +0 size 100% face n fg n luma 0.4616 | soft: no face: HERO:0,SISTER:0
+      soft: S03c1 no face: HERO:0,SISTER:0
+    S03c2       5.60 1.03s story  push-in      +8% punch 15% height 6.38 pitch -12.5 roll +0 size 100% face y fg n luma 0.4903
+# 4    6.63 + 2.9s rows 4-4 LAYOUT WS deck light dusk  verbs hero:head_nod@0.9; sister:head_nod@1.0 | Our whole town is ships, roped together in a spiral. | luma 0.4116 | extras ropes
+      soft: HERO face 0.89
+    S04c1       6.63 2.21s story  push-in      +8% punch  0% height 97.41 pitch -32 roll +0 size 2.3% face n fg n luma 0.4069 | soft: no face: HERO:0.6667,SISTER:0
+      soft: S04c1 no face: HERO:0.6667,SISTER:0
+    S04c2       8.84 0.72s story  push-in      +8% punch 15% height 97.5 pitch -32 roll +0 size 2.7% face y fg n luma 0.3923
+# 5    9.56 + 3.0s rows 5-6 LAYOUT MCU deck light dusk  verbs toddler:look_around@0.8 | Babies sleep in nets. Their first word is "tight." | luma 0.2599 | extras nets,ropes | trim x1.414
+      soft: luma 0.26 (V1 .38-.62)
+      soft: TODDLER face 0.44
+      soft: TODDLER body 0.00
+    S05c1       9.56 0.76s story  push-in      +8% punch  0% height 1.81 pitch 9 roll +0 size 100% face n fg n luma 0.2317 | soft: luma 0.23; no face: TODDLER:0
+      soft: S05c1 luma 0.23; no face: TODDLER:0
+    S05c2      10.32 1.56s story  push-in      +8% punch 15% height 1.81 pitch 9 roll +0 size 100% face n fg n luma 0.2413 | soft: luma 0.24; no face: TODDLER:0.1111
+      soft: S05c2 luma 0.24; no face: TODDLER:0.1111
+    S05c3      11.88 0.72s story  push-in      +6% punch  0% height -2.87 pitch 0 roll +0 size 100% face n fg n luma 0.8088 | soft: no face: TODDLER:0.6667
+      soft: S05c3 no face: TODDLER:0.6667
+# 6   12.60 + 2.4s rows 7-7 LAYOUT MS deck light dusk  verbs crew01:grab@0.1; knotmaster:grab@0.1; kid03:cheer@0.1 | A wedding is two families tying their ships together. | luma 0.327 | extras ropes | trim x1.414
+      soft: luma 0.33 (V1 .38-.62)
+    S06c1      12.60 1.72s story  push-in      +8% punch  0% height 12.26 pitch -28 roll +0 size 49.3% face y fg n luma 0.3164 | soft: luma 0.32
+      soft: S06c1 luma 0.32
+    S06c2      14.32 0.65s story  push-in      +8% punch 15% height 12.26 pitch -28 roll +0 size 58.7% face y fg n luma 0.3329 | soft: luma 0.33
+      soft: S06c2 luma 0.33
+# 7   14.97 + 2.1s rows 8-8 LAYOUT MS deck light dusk  verbs hero:reach_for@0.1; hero:look_around@1.6 | Dinner comes ship to ship on the washing line. | luma 0.4291 | extras ropes,soup
+    S07c1      14.97 1.59s story  push-in      +8% punch  0% height 5.69 pitch -6 roll +0 size 55.6% face n fg n luma 0.4074 | soft: no face: HERO:0
+      soft: S07c1 no face: HERO:0
+    S07c2      16.56 0.52s story  push-in      +8% punch 15% height 5.69 pitch -6 roll +0 size 61.2% face y fg n luma 0.4323
+# 8   17.08 + 4.0s rows 9-10 LAYOUT MS deck light dusk  verbs kid01:tug_pull@0.9; kid02:tug_pull@3.0; kid03:tug_pull@2.4; knotmaster:head_nod@1.2 | School is knot class. Every kid ties perfect knots blindfolded. | luma 0.384 | extras blind,ropes | trim x1.227
+      soft: KID03 face 0.00
+      soft: KID03 body 0.71
+    S08c1      17.08 2.36s story  push-in      +8% punch  0% height 4.84 pitch -7.5 roll +0 size 47.8% face y fg n luma 0.3832
+    S08c2      19.44 0.64s story  push-in      +6% punch  0% height -2.52 pitch -14.3 roll +0 size 100% face n fg n luma 0.5931 | soft: no face: KID03:0.4444,KID02:0,KID01:0
+      soft: S08c2 no face: KID03:0.4444,KID02:0,KID01:0
+    S08c3      20.08 0.56s story  push-in      +6% punch  0% height -2.52 pitch -14.3 roll +0 size 100% face n fg n luma 0.5982 | soft: no face: KID03:0.2222,KID02:0,KID01:0
+      soft: S08c3 no face: KID03:0.2222,KID02:0,KID01:0
+    S08c4      20.64 0.40s story  push-in      +8% punch 15% height 4.86 pitch -7.5 roll +0 size 61.1% face y fg n luma 0.3817
+# 9   21.04 + 3.3s rows 11-12 LAYOUT CU deck light dusk  verbs hero:grab@0.1; hero:tug_pull@0.4 | I tie the worst knot on the whole sea. Mine always slips. | luma 0.6882 | extras knots,ropes
+      soft: luma 0.69 (V1 .38-.62)
+      soft: HERO face 0.33
+    S09c1      21.04 2.65s story  push-in      +8% punch  0% height 4.3 pitch 0 roll +0 size 100% face y fg n luma 0.682 | soft: 2.6 s long for story
+      soft: S09c1 2.6 s long for story
+    S09c2      23.68 0.68s story  push-in      +6% punch  0% height 3.39 pitch -11.6 roll +0 size 100% face n fg n luma 0.7086 | soft: no face: HERO:0.1111
+      soft: S09c2 no face: HERO:0.1111
+#10   24.36 + 2.6s rows 13-14 LAYOUT MCU deck light dusk  verbs sister:grab@0.1; sister:tug_pull@0.9 | My little sister ties the best one. We call her Minnow. | luma 0.4907 | extras knots,ropes
+      soft: SISTER face 0.33
+    S10c1      24.36 1.96s story  push-in      +8% punch  0% height 2.71 pitch 6 roll +0 size 100% face n fg n luma 0.4874 | soft: no face: SISTER:0
+      soft: S10c1 no face: SISTER:0
+    S10c2      26.32 0.61s story  push-in      +8% punch 15% height 2.71 pitch 6 roll +0 size 100% face y fg n luma 0.492
+#11   26.93 + 2.0s rows 15-15 LAYOUT MS deck light night verbs sister:tug_pull@0.1; sister:tug_pull@1.4; hero:head_nod@1.5 | Every night, she tugs our rope twice. | luma 0.3881 | extras ropes | trim x1.196
+      soft: HERO face 0.00
+    S11c1      26.93 1.39s story  push-in      +8% punch  0% height 6.88 pitch -15 roll +0 size 100% face y fg n luma 0.3891
+    S11c2      28.32 0.61s story  push-in      +8% punch 15% height 6.88 pitch -15 roll +0 size 100% face y fg n luma 0.3957
+#12   28.93 + 2.7s rows 16-18 LAYOUT MCU deck light night verbs hero:tug_pull@0.1; hero:tug_pull@1.2; sister:wave@0.2 | "Still here?" I tug back twice. "Still tied." | luma 0.4328 | extras ropes
+      soft: HERO face 0.56
+      soft: HERO body 0.40
+    S12c1      28.93 0.19s story  push-in      +8% punch  0% height 4.23 pitch -2 roll +0 size 91.9% face y fg n luma 0.4345
+    S12c2      29.12 1.92s story  push-in      +8% punch 15% height 4.23 pitch -2 roll +0 size 100% face n fg n luma 0.5272 | soft: no face: HERO:0,SISTER:0
+      soft: S12c2 no face: HERO:0,SISTER:0
+    S12c3      31.04 0.57s story  push-in      +6% punch  0% height 6.49 pitch -12.5 roll +0 size 100% face y fg n luma 0.3117 | soft: luma 0.31
+      soft: S12c3 luma 0.31
+#13   31.60 + 1.3s rows 19-19 LAYOUT CU deck light night verbs sister:look_around@0.8 | Minnow has one wish. | luma 0.383 | extras ropes | trim x1.414
+      soft: SISTER face 0.00
+    S13c1      31.60 1.33s story  push-in      +8% punch  0% height 3.29 pitch 4 roll +0 size 100% face n fg n luma 0.4747 | soft: no face: SISTER:0
+      soft: S13c1 no face: SISTER:0
+#14   32.93 + 1.6s rows 20-20 LAYOUT WS deck light dusk  verbs sister:look_around@0.9 | To see what's past the fog. | luma 0.4502 | extras ropes
+      soft: SISTER face 0.00
+    S14c1      32.93 0.95s story  push-in      +8% punch  0% height 4.87 pitch -5 roll +0 size 100% face n fg n luma 0.479 | soft: no face: SISTER:0
+      soft: S14c1 no face: SISTER:0
+    S14c2      33.88 0.66s story  push-in      +8% punch 15% height 4.87 pitch -5 roll +0 size 100% face n fg n luma 0.4954 | soft: no face: SISTER:0
+      soft: S14c2 no face: SISTER:0
+#15   34.53 + 4.3s rows 21-22 LAYOUT MS deck light dusk  verbs knotmaster:grab@0.1; knotmaster:point@1.8; knotmaster:arms_cross@2.7; hero:head_nod@1.9 | Every dusk, the Knotmaster checks every knot. "Tight knots, safe ships," he says. | luma 0.3837 | extras ropes | trim x1.218
+      soft: KNOTMASTER body 0.40
+    S15c1      34.53 2.69s story  push-in      +8% punch  0% height 4.26 pitch -4 roll +0 size 55.9% face y fg n luma 0.3764 | soft: luma 0.38; 2.7 s long for story
+      soft: S15c1 luma 0.38; 2.7 s long for story
+    S15c2      37.22 1.30s story  push-in      +6% punch  0% height 4.8 pitch -1.6 roll +0 size 100% face y fg n luma 0.6154
+    S15c3      38.52 0.32s story  push-in      +8% punch  0% height 4.26 pitch -4 roll +0 size 56.1% face y fg n luma 0.3851
+#16   38.84 + 1.6s rows 23-23 LAYOUT MS deck light dusk  verbs crew01:arms_cross@0.1; crew01:head_nod@0.6; hero:shrug@0.0; knotmaster:arms_cross@0.6; kid03:head_nod@1.1 | Nobody looks over the side at night. | luma 0.3874 | extras ropes | trim x1.369
+      soft: CREW01 face 0.00
+      soft: CREW01 body 0.38
+    S16c1      38.84 0.60s story  push-in      +8% punch  0% height 3.38 pitch -2 roll +0 size 45.5% face y fg n luma 0.396
+    S16c2      39.44 0.97s story  push-in      +8% punch 15% height 3.38 pitch -2 roll +0 size 55.7% face n fg n luma 0.3788 | soft: luma 0.38; no face: CREW01:0,KID03:0,HERO:0.6667
+      soft: S16c2 luma 0.38; no face: CREW01:0,KID03:0,HERO:0.6667
+#17   40.41 + 1.5s rows 24-24 LAYOUT INSERT deck light dusk  verbs - | Some mornings, one rope hangs loose. | luma 0.3246 | extras ropes | trim x1.414
+      soft: luma 0.32 (V1 .38-.62)
+    S17c1      40.41 1.55s story  push-in      +8% punch  0% height 0.46 pitch -14 roll +0 size None% face - fg n luma 0.3243 | soft: luma 0.32
+      soft: S17c1 luma 0.32
+#18   41.96 + 2.7s rows 25-26 LAYOUT MS deck light dusk  verbs knotmaster:point@0.1; crew01:wave@1.8 | A ship is gone. We say it sailed on. | luma 0.2251 | extras ropes | trim x1.414
+      soft: luma 0.23 (V1 .38-.62)
+      soft: CREW01 face 0.00
+      soft: CREW01 body 0.00
+    S18c1      41.96 2.12s story  push-in      +8% punch  0% height 2.89 pitch 4 roll +0 size 94.5% face y fg n luma 0.2246 | soft: luma 0.22
+      soft: S18c1 luma 0.22
+    S18c2      44.08 0.53s story  push-in      +8% punch 15% height 2.89 pitch 4 roll +0 size 100% face y fg n luma 0.2045 | soft: luma 0.20
+      soft: S18c2 luma 0.20
+#19   44.61 + 3.5s rows 27-28 LAYOUT MS deck light night verbs hero:point@1.3 | On clear nights, a new star blinks on the horizon. Nobody counts them. | luma 0.1551 | extras ropes | trim x1.414
+      soft: luma 0.16 (V1 .38-.62)
+      soft: HERO body 0.32
+    S19c1      44.61 1.31s story  push-in      +8% punch  0% height 1.22 pitch 16 roll +0 size 100% face y fg n luma 0.2108 | soft: luma 0.21
+      soft: S19c1 luma 0.21
+    S19c2      45.92 1.20s story  push-in      +6% punch  0% height 1.5 pitch 5.1 roll +0 size 100% face n fg n luma 0.0139 | soft: luma 0.01; no face: HERO:0.5556
+      soft: S19c2 luma 0.01; no face: HERO:0.5556
+    S19c3      47.12 1.00s story  push-in      +8% punch  0% height 1.22 pitch 16 roll +0 size 100% face y fg n luma 0.2211 | soft: luma 0.22
+      soft: S19c3 luma 0.22
+#20   48.12 + 2.2s rows 29-30 LAYOUT CU deck light night verbs hero:point@0.1; hero:point@0.1 | I do. One star for every ship. | luma 0.4023 | extras ropes | trim x1.414
+      soft: HERO body 0.81
+    S20c1      48.12 2.20s story  push-in      +8% punch  0% height 2.48 pitch 14 roll +0 size 100% face n fg n luma 0.4001 | soft: no face: HERO:1
+      soft: S20c1 no face: HERO:1
+#21   50.32 + 3.5s rows 31-32 LAYOUT MS deck light dusk  verbs knotmaster:grab@0.1; knotmaster:tug_pull@2.9; sister:head_nod@1.8 | This morning, Minnow's knot was picked half open. The Knotmaster tied it tighter. | luma 0.2761 | extras knots,ropes | trim x1.414
+      soft: luma 0.28 (V1 .38-.62)
+    S21c1      50.32 0.90s story  push-in      +6% punch  0% height 3.64 pitch -10.7 roll +0 size 100% face n fg n luma 0.2337 | soft: luma 0.23; no face: KNOTMASTER:1,SISTER:1
+      soft: S21c1 luma 0.23; no face: KNOTMASTER:1,SISTER:1
+    S21c2      51.22 2.02s story  push-in      +8% punch  0% height 9.85 pitch -16 roll +0 size 45.6% face y fg n luma 0.2794 | soft: luma 0.28
+      soft: S21c2 luma 0.28
+    S21c3      53.24 0.54s story  push-in      +8% punch 15% height 9.85 pitch -16 roll +0 size 49.7% face y fg n luma 0.2988 | soft: luma 0.30
+      soft: S21c3 luma 0.30
+#22   53.78 + 3.1s rows 33-34 LAYOUT MS deck light night verbs hero:reach_for@0.1; hero:look_around@2.7 | So tonight, I do the one thing nobody does. I look over the side. | luma 0.2436 | extras ropes | trim x1.414
+      soft: luma 0.24 (V1 .38-.62)
+      soft: HERO face 0.00
+    S22c1      53.78 2.70s story  push-in      +8% punch  0% height -3.71 pitch 61.8 roll +0 size 100% face n fg n luma 0.243 | soft: luma 0.24; no face: HERO:0; 2.7 s long for story
+      soft: S22c1 luma 0.24; no face: HERO:0; 2.7 s long for story
+    S22c2      56.48 0.37s story  push-in      +8% punch 15% height -3.73 pitch 61.8 roll +0 size 100% face n fg n luma 0.2369 | soft: luma 0.24; no face: HERO:0
+      soft: S22c2 luma 0.24; no face: HERO:0
+#23   56.85 + 1.5s rows 35-35 E1      view light dusk  verbs - | An eye looks back. | luma 0.6119
+      soft: no kraken-eye close-up preset: E1 is the arm / eye wide
+      soft: panel 23: E1 (closest real asset view; the board's camera is not copied)
+    S23c1      56.85 1.54s calm   push-in      +5% punch  0% height None pitch None roll +0 size None% face - fg n luma 0.6123
+#24   58.39 + 1.6s rows 36-36 B2      view light dusk  verbs - | It's bigger than our whole town. | luma 0.4979
+      soft: panel 24: B2 (closest real asset view; the board's camera is not copied)
+    S24c1      58.39 1.56s calm   push-out     -7% punch  0% height None pitch None roll +0 size None% face - fg n luma 0.4986
+#25   59.95 + 3.8s rows 37-39 LAYOUT MS deck light dusk  verbs hero:look_around@1.4; sister:tug_pull@2.1 | A tentacle curls around Minnow's rope. It isn't pulling. It's untying. | luma 0.3843 | extras ropes,tentacle | trim x1.414
+      soft: SISTER face 0.89
+    S25c1      59.95 1.40s story  push-in      +8% punch  0% height 7.79 pitch -18 roll +0 size 39.8% face y fg n luma 0.3952
+    S25c2      61.35 1.48s story  push-in      +8% punch 15% height 7.78 pitch -18 roll +0 size 50.5% face y fg n luma 0.4111
+    S25c3      62.84 0.93s story  push-in      +6% punch  0% height 2.78 pitch -30.1 roll +0 size 100% face n fg n luma 0.4089 | soft: no face: SISTER:1,HERO:0.8889
+      soft: S25c3 no face: SISTER:1,HERO:0.8889
+#26   63.77 + 4.1s rows 40-41 F11     view light dusk  verbs - | Under us, the water is turning. At midnight, the middle of our spiral starts to sink. | luma 0.3864 | trim x1.414
+      soft: panel 26: F11 (closest real asset view; the board's camera is not copied)
+    S26c1      63.77 3.55s calm   push-in      +5% punch  0% height None pitch None roll +0 size None% face - fg n luma 0.3842
+    S26c2      67.31 0.53s calm   push-in      +5% punch 15% height None pitch None roll +0 size None% face - fg n luma 0.3617 | soft: luma 0.36
+      soft: S26c2 luma 0.36
+#27   67.84 + 3.9s rows 42-43 F11b    view light dusk  verbs - | A whirlpool opens under the oldest ships. We circle down, rope by rope. | luma 0.3514 | trim x1.414
+      soft: ropes snapping taut not shown (whirlpool view)
+      soft: panel 27: F11b (closest real asset view; the board's camera is not copied)
+      soft: luma 0.35 (V1 .38-.62)
+    S27c1      67.84 0.59s calm   push-in      +5% punch  0% height None pitch None roll +0 size None% face - fg n luma 0.3723 | soft: luma 0.37
+      soft: S27c1 luma 0.37
+    S27c2      68.44 3.32s calm   push-in      +5% punch 15% height None pitch None roll +0 size None% face - fg n luma 0.3474 | soft: luma 0.35
+      soft: S27c2 luma 0.35
+#28   71.75 + 1.6s rows 44-44 LAYOUT CU deck light night verbs knotmaster:tug_pull@0.1; knotmaster:point@0.0 | "Tighter!" the Knotmaster shouts. | luma 0.2488 | extras ropes | trim x1.414
+      soft: luma 0.25 (V1 .38-.62)
+    S28c1      71.75 1.61s story  push-in      +8% punch  0% height 3.48 pitch 10 roll +10 size 100% face y fg n luma 0.2599 | soft: luma 0.26
+      soft: S28c1 luma 0.26
+#29   73.37 + 2.4s rows 45-46 LAYOUT MS deck light dusk  verbs sister:grab@0.1 | The tentacle tugs at Minnow's knot. It won't open. | luma 0.3803 | extras ropes,tentacle | trim x1.271
+      soft: SISTER face 0.11
+    S29c1      73.37 1.87s story  push-in      +8% punch  0% height 4.79 pitch -12 roll -10 size 66.5% face y fg n luma 0.3862
+    S29c2      75.23 0.53s story  push-in      +8% punch 15% height 4.8 pitch -12 roll -10 size 78.5% face y fg n luma 0.381
+#30   75.77 + 1.4s rows 47-47 LAYOUT MCU deck light night verbs sister:grab@0.1; sister:tug_pull@0.5 | She ties the best knot on the sea. | luma 0.3868 | extras knots,ropes | trim x1.075
+    S30c1      75.77 1.43s story  push-in      +8% punch  0% height 3.27 pitch 4 roll +0 size 100% face y fg n luma 0.393
+#31   77.19 + 1.7s rows 48-48 LAYOUT WS deck light dusk  verbs sister:grab@0.1; sister:look_around@1.2; hero:reach_for@0.1 | Her ship tips toward the middle. | luma 0.386 | extras ropes | trim x1.074
+      soft: SISTER face 0.67
+    S31c1      77.19 1.73s story  push-in      +8% punch  0% height 9.15 pitch -25 roll +0 size 36.5% face n fg n luma 0.3693 | soft: luma 0.37; no face: SISTER:0,HERO:0
+      soft: S31c1 luma 0.37; no face: SISTER:0,HERO:0
+#32   78.92 + 1.6s rows 49-49 LAYOUT MCU deck light night verbs hero:point@0.1; hero:look_around@0.3 | I count the stars one more time. | luma 0.4068 | extras ropes
+    S32c1      78.92 0.31s story  push-in      +8% punch  0% height 2.96 pitch 14 roll +0 size 100% face y fg n luma 0.3936
+    S32c2      79.23 1.32s story  push-in      +8% punch 15% height 2.96 pitch 14 roll +0 size 100% face y fg n luma 0.4107
+#33   80.55 + 2.6s rows 50-51 LAYOUT WS deck light night verbs hero:point@2.0 | Forty-one. Forty-one ships. All lit. | luma 0.3864 | extras ropes | trim x1.079
+      soft: HERO face 0.00
+    S33c1      80.55 2.00s story  push-in      +8% punch  0% height 6.03 pitch -5 roll +0 size 100% face n fg n luma 0.348 | soft: luma 0.35; no face: HERO:0
+      soft: S33c1 luma 0.35; no face: HERO:0
+    S33c2      82.56 0.58s story  push-in      +8% punch 15% height 6.03 pitch -5 roll +0 size 100% face n fg n luma 0.3304 | soft: luma 0.33; no face: HERO:0
+      soft: S33c2 luma 0.33; no face: HERO:0
+#34   83.14 + 2.7s rows 52-53 LAYOUT CU deck light dusk  verbs hero:look_around@0.7 | The sea never took a ship. It only ever took the rope. | luma 0.5626 | extras ropes
+    S34c1      83.14 2.14s story  push-in      +8% punch  0% height 4.18 pitch 6 roll +0 size 100% face y fg n luma 0.5601
+    S34c2      85.28 0.57s story  push-in      +6% punch  0% height 3.26 pitch -31.3 roll +0 size 100% face n fg n luma 0.1852 | soft: luma 0.19; no face: HERO:0.2222
+      soft: S34c2 luma 0.19; no face: HERO:0.2222
+#35   85.85 + 4.1s rows 54-56 LAYOUT MCU deck light dusk  verbs hero:grab@0.1; hero:tug_pull@1.3 | I cut Minnow's knot. I tie mine instead. The worst knot on the whole sea. | luma 0.4743 | extras knots,ropes
+    S35c1      85.85 0.90s story  push-in      +6% punch  0% height 2.79 pitch -38.9 roll +0 size 100% face n fg n luma 0.4032 | soft: no face: HERO:1
+      soft: S35c1 no face: HERO:1
+    S35c2      86.75 0.45s story  push-in      +8% punch  0% height 4.23 pitch -6 roll +0 size 100% face y fg n luma 0.593
+    S35c3      87.19 1.40s story  push-in      +6% punch  0% height 4.44 pitch -8.4 roll +0 size 100% face y fg n luma 0.697
+    S35c4      88.59 1.32s story  push-in      +8% punch  0% height 4.23 pitch -6 roll +0 size 100% face y fg n luma 0.5723
+#36   89.92 + 0.7s rows 57-57 LAYOUT MCU deck light dusk  verbs hero:reach_for@0.1; hero:point@0.0; sister:grab@0.1 | "Pull!" | luma 0.5065 | extras ropes
+      soft: HERO face 0.89
+      soft: HERO body 0.59
+    S36c1      89.92 0.68s story  push-in      +8% punch  0% height 4.56 pitch -4 roll +0 size 100% face y fg n luma 0.5414
+#37   90.60 + 1.1s rows 58-59 LAYOUT MCU deck light dusk  verbs sister:tug_pull@0.1; sister:tug_pull@0.1; hero:head_nod@0.2 | She pulls. It slips. | luma 0.4425 | extras ropes
+      soft: SISTER face 0.89
+      soft: SISTER body 0.80
+    S37c1      90.60 0.77s story  push-in      +8% punch  0% height 7.13 pitch -14 roll +0 size 72.5% face y fg n luma 0.4447
+    S37c2      91.37 0.28s story  push-in      +6% punch  0% height 3.15 pitch -40.1 roll +0 size 100% face n fg n luma 0.7693 | soft: no face: SISTER:0,HERO:0
+      soft: S37c2 no face: SISTER:0,HERO:0
+#38   91.65 + 3.4s rows 60-60 LAYOUT WS deck light dusk  verbs hero:reach_for@0.1; hero:wave@2.8 | Her ship spins free, past the whirlpool, into the fog. | luma 0.4501
+      soft: her ship is the stand-in flat drifting off (no spin past the whirlpool)
+      soft: HERO face 0.00
+    S38c1      91.65 2.80s story  push-in      +8% punch  0% height 6.63 pitch -5 roll +0 size 100% face n fg n luma 0.4014 | soft: no face: HERO:0; 2.8 s long for story
+      soft: S38c1 no face: HERO:0; 2.8 s long for story
+    S38c2      94.45 0.59s story  push-in      +8% punch 15% height 6.63 pitch -5 roll +0 size 100% face n fg n luma 0.4479 | soft: no face: HERO:0
+      soft: S38c2 no face: HERO:0
+#39   95.04 + 2.0s rows 61-62 LAYOUT CU deck light dusk  verbs hero:grab@0.1; hero:tug_pull@0.1 | Two tugs. Then the rope goes slack. | luma 0.5561 | extras ropes
+      soft: HERO face 0.00
+    S39c1      95.04 1.97s story  push-in      +8% punch  0% height 3.96 pitch -4.1 roll +0 size 100% face y fg n luma 0.7183
+#40   97.01 + 2.5s rows 63-63 LAYOUT MS deck light dusk  verbs hero:grab@0.1; hero:tug_pull@2.0 | I run ship to ship, tying my knot on every rope. | luma 0.2434 | extras ropes | trim x1.414
+      soft: no running-across-gangplanks preset: the hero ties at the rail
+      soft: luma 0.24 (V1 .38-.62)
+      soft: HERO face 0.00
+      soft: HERO body 0.00
+    S40c1      97.01 0.50s story  push-in      +8% punch  0% height 2.17 pitch 6 roll +0 size 100% face n fg n luma 0.2423 | soft: luma 0.24; no face: HERO:0
+      soft: S40c1 luma 0.24; no face: HERO:0
+    S40c2      97.51 0.50s story  push-in      +6% punch  0% height 7.31 pitch -10.6 roll +0 size 100% face n fg n luma 0.8567 | soft: no face: HERO:1
+      soft: S40c2 no face: HERO:1
+    S40c3      98.01 1.50s story  push-in      +8% punch  0% height 2.17 pitch 6 roll +0 size 100% face n fg n luma 0.2424 | soft: luma 0.24; no face: HERO:0
+      soft: S40c3 luma 0.24; no face: HERO:0
+#41   99.51 + 2.1s rows 64-65 LAYOUT MS deck light dusk  verbs crew01:tug_pull@0.1; crew01:tug_pull@0.0; knotmaster:tug_pull@0.1; knotmaster:tug_pull@0.0; kid03:tug_pull@0.1; sister:tug_pull@0.1 | "Pull!" The whole town lets go. | luma 0.3897 | extras ropes | trim x1.348
+      soft: CREW01 face 0.00
+      soft: CREW01 body 0.58
+    S41c1      99.51 1.61s story  push-in      +8% punch  0% height 2.98 pitch -0.5 roll +0 size 47.3% face y fg n luma 0.421
+    S41c2     101.13 0.50s story  push-in      +6% punch  0% height 4.74 pitch -1.5 roll +0 size 10.8% face y fg n luma 0.3307 | soft: luma 0.33
+      soft: S41c2 luma 0.33
+#42  101.63 + 4.2s rows 66-68 LAYOUT MS deck light dusk  verbs knotmaster:arms_cross@0.1; knotmaster:tug_pull@2.2; hero:grab@0.1; hero:laugh@3.4 | Except the Knotmaster. His knot is too good. I tie him a bad one. | luma 0.4053 | extras ropes
+      soft: KNOTMASTER face 0.33
+      soft: KNOTMASTER body 0.84
+    S42c1     101.63 3.38s story  push-in      +8% punch  0% height 3.32 pitch 6.5 roll +0 size 100% face y fg n luma 0.558 | soft: 3.4 s long for story
+      soft: S42c1 3.4 s long for story
+    S42c2     105.01 0.80s story  push-in      +6% punch  0% height 4.8 pitch -1.7 roll +0 size 100% face y fg n luma 0.4173
+#43  105.80 + 1.9s rows 69-69 F3      view light dusk  verbs - | Our spiral opens like a flower. | luma 0.3007 | trim x1.414
+      soft: panel 43: F3 (closest real asset view; the board's camera is not copied)
+      soft: luma 0.30 (V1 .38-.62)
+    S43c1     105.80 1.93s calm   push-in      +5% punch  0% height None pitch None roll +0 size None% face - fg n luma 0.3029 | soft: luma 0.30
+      soft: S43c1 luma 0.30
+#44  107.73 + 1.8s rows 70-70 LAYOUT MS deck light dusk  verbs hero:cheer@0.5; knotmaster:wave@0.5 | The whirlpool closes behind us. | luma 0.3832 | trim x1.229
+      soft: HERO face 0.22
+      soft: HERO body 0.83
+    S44c1     107.73 1.78s story  push-in      +8% punch  0% height 6.92 pitch 4 roll +0 size 80.7% face y fg n luma 0.3912
+#45  109.51 + 4.3s rows 71-72 LAYOUT CU deck light dusk  verbs hero:grab@0.1; hero:look_around@3.3 | Every night, the sea took one rope. Tonight, we gave it all of them. | luma 0.6655 | extras ropes
+      soft: luma 0.67 (V1 .38-.62)
+    S45c1     109.51 4.33s story  push-in      +4% punch  0% height 4.37 pitch -2 roll +0 size 100% face y fg n luma 0.6655 | soft: 4.3 s long for story
+      soft: S45c1 4.3 s long for story
+NUDGE #2: [{"cut": "S02c1", "move": 0, "to": "none", "clear": 0.08, "fail": true}, {"cut": "S02c2", "move": 0, "to": "none", "clear": 0.08, "fail": true}]
+NUDGE #14: [{"cut": "S14c1", "move": 0.5, "to": "other", "clear": 0.64}, {"cut": "S14c2", "move": 0.5, "to": "other", "clear": 0.64}]
+NUDGE #19: [{"cut": "S19c1", "move": 0.5, "to": "other", "clear": 0.37}, {"cut": "S19c2", "move": 0.5, "to": "other", "clear": 0.39}, {"cut": "S19c3", "move": 0.5, "to": "other", "clear": 0.37}]
+NUDGE #37: [{"cut": "S37c2", "move": 0.5, "to": "other", "clear": 0.55}]
+LAYOUT #1: flip False fade {'parts': 1, 'dressing': 0} placed HERO=floating@hero dy None
+LAYOUT #2: flip False fade {'parts': 15, 'dressing': 0} placed CREW01=floating@hero dy None
+LAYOUT #3: flip False fade {'parts': 9, 'dressing': 0} placed HERO=floating@hero dy None; SISTER=floating@hero dy None
+LAYOUT #4: flip False fade {'parts': 1, 'dressing': 0} placed HERO=floating@hero dy None; SISTER=floating@hero dy None
+LAYOUT #5: flip False fade {'parts': 2, 'dressing': 0} placed TODDLER=hero deck@hero dy -5.27
+LAYOUT #6: flip False fade {'parts': 2, 'dressing': 0} placed CREW01=hero deck@hero dy 2.1; KNOTMASTER=hero deck@hero dy -5.06; KID03=hero deck@hero dy 1.89
+LAYOUT #7: flip False fade {'parts': 5, 'dressing': 0} placed HERO=hero deck@hero dy -5.27
+LAYOUT #8: flip False fade {'parts': 4, 'dressing': 0} placed KID03=hero deck@hero dy -5.27; KID02=hero deck@hero dy -5.27; KID01=floating@hero dy None; KNOTMASTER=hero deck@hero dy -5.27
+LAYOUT #9: flip False fade {'parts': 0, 'dressing': 0} placed HERO=floating@hero dy None
+LAYOUT #10: flip False fade {'parts': 0, 'dressing': 0} placed SISTER=floating@hero dy None
+LAYOUT #11: flip False fade {'parts': 9, 'dressing': 0} placed HERO=floating@hero dy None; SISTER=floating@hero dy None
+LAYOUT #12: flip False fade {'parts': 7, 'dressing': 0} placed HERO=floating@hero dy None; SISTER=floating@hero dy None
+LAYOUT #13: flip False fade {'parts': 0, 'dressing': 0} placed SISTER=floating@hero dy None
+LAYOUT #14: flip False fade {'parts': 0, 'dressing': 0} placed SISTER=floating@hero dy None
+LAYOUT #15: flip False fade {'parts': 18, 'dressing': 1} placed KNOTMASTER=floating@hero dy None; HERO=hero deck@hero dy 1.48
+LAYOUT #16: flip False fade {'parts': 17, 'dressing': 0} placed CREW01=hero deck@hero dy -0.54; KID03=hero deck@hero dy -5.27; HERO=floating@hero dy None; KNOTMASTER=floating@hero dy None
+LAYOUT #17: flip False fade {'parts': 0, 'dressing': 0} placed 
+LAYOUT #18: flip False fade {'parts': 11, 'dressing': 0} placed CREW01=floating@hero dy None; KNOTMASTER=hero deck@hero dy -3.96
+LAYOUT #19: flip False fade {'parts': 56, 'dressing': 0} placed HERO=hero deck@hero dy 1.48
+LAYOUT #20: flip False fade {'parts': 40, 'dressing': 0} placed HERO=hero deck@hero dy 1.48
+LAYOUT #21: flip False fade {'parts': 13, 'dressing': 0} placed KNOTMASTER=floating@hero dy None; SISTER=floating@hero dy None
+LAYOUT #22: flip False fade {'parts': 0, 'dressing': 0} placed HERO=floating@hero dy None
+LAYOUT #25: flip False fade {'parts': 7, 'dressing': 0} placed SISTER=floating@hero dy None; HERO=floating@hero dy None
+LAYOUT #28: flip False fade {'parts': 22, 'dressing': 0} placed KNOTMASTER=floating@hero dy None
+LAYOUT #29: flip False fade {'parts': 4, 'dressing': 0} placed SISTER=floating@hero dy None
+LAYOUT #30: flip False fade {'parts': 0, 'dressing': 0} placed SISTER=floating@hero dy None
+LAYOUT #31: flip False fade {'parts': 9, 'dressing': 0} placed SISTER=floating@hero dy None; HERO=floating@hero dy None
+LAYOUT #32: flip False fade {'parts': 2, 'dressing': 0} placed HERO=floating@hero dy None
+LAYOUT #33: flip False fade {'parts': 2, 'dressing': 0} placed HERO=floating@hero dy None
+LAYOUT #34: flip False fade {'parts': 1, 'dressing': 0} placed HERO=floating@hero dy None
+LAYOUT #35: flip False fade {'parts': 0, 'dressing': 0} placed HERO=floating@hero dy None
+LAYOUT #36: flip False fade {'parts': 0, 'dressing': 0} placed HERO=floating@hero dy None; SISTER=floating@hero dy None
+LAYOUT #37: flip False fade {'parts': 14, 'dressing': 0} placed SISTER=floating@hero dy None; HERO=floating@hero dy None
+LAYOUT #38: flip False fade {'parts': 7, 'dressing': 0} placed HERO=floating@hero dy None
+LAYOUT #39: flip False fade {'parts': 0, 'dressing': 0} placed HERO=floating@hero dy None
+LAYOUT #40: flip False fade {'parts': 6, 'dressing': 0} placed HERO=hero deck@hero dy 3.62
+LAYOUT #41: flip False fade {'parts': 14, 'dressing': 0} placed CREW01=hero deck@hero dy 0.33; KNOTMASTER=floating@hero dy None; KID03=hero deck@hero dy 2.87; SISTER=floating@hero dy None
+LAYOUT #42: flip False fade {'parts': 53, 'dressing': 0} placed KNOTMASTER=floating@hero dy None; HERO=floating@hero dy None
+LAYOUT #44: flip False fade {'parts': 4, 'dressing': 0} placed HERO=hero deck@hero dy 0; KNOTMASTER=hero deck@hero dy 0
+LAYOUT #45: flip False fade {'parts': 0, 'dressing': 0} placed HERO=floating@hero dy None
+ROUGH #23: panel 23: E1 (closest real asset view; the board's camera is not copied)
+ROUGH #24: panel 24: B2 (closest real asset view; the board's camera is not copied)
+ROUGH #26: panel 26: F11 (closest real asset view; the board's camera is not copied)
+ROUGH #27: panel 27: F11b (closest real asset view; the board's camera is not copied)
+ROUGH #43: panel 43: F3 (closest real asset view; the board's camera is not copied)
+
+SEAMS over 2/255 (soft): [{"frame": 1365, "meanAbs": 2.16}]
+
+v2:plan (every check, reported):
+  
+  > v2:plan
+  > node scripts/v2/plan.js --story sea-rope
+  
+  ┌─────────┬───────┬───────┬────────┬──────┬──────────┬────────────────┬───────────┬───────┬─────────┐
+  │ (index) │ id    │ beat  │ t      │ dur  │ size     │ move           │ loc       │ speed │ subject │
+  ├─────────┼───────┼───────┼────────┼──────┼──────────┼────────────────┼───────────┼───────┼─────────┤
+  │ 0       │ 'S01' │ false │ 0      │ 2.5  │ 'wide'   │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 1       │ 'S02' │ false │ 2.5    │ 2.05 │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 2       │ 'S03' │ false │ 4.55   │ 2.08 │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 3       │ 'S04' │ false │ 6.63   │ 2.93 │ 'wide'   │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 4       │ 'S05' │ false │ 9.57   │ 3.03 │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 5       │ 'S06' │ false │ 12.6   │ 2.37 │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 6       │ 'S07' │ false │ 14.97  │ 2.12 │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 7       │ 'S08' │ false │ 17.08  │ 3.95 │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 8       │ 'S09' │ false │ 21.03  │ 3.32 │ 'close'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 9       │ 'S10' │ false │ 24.35  │ 2.58 │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 10      │ 'S11' │ false │ 26.93  │ 2    │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 11      │ 'S12' │ false │ 28.93  │ 2.67 │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 12      │ 'S13' │ false │ 31.6   │ 1.33 │ 'close'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 13      │ 'S14' │ false │ 32.93  │ 1.6  │ 'wide'   │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 14      │ 'S15' │ false │ 34.53  │ 4.3  │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 15      │ 'S16' │ false │ 38.83  │ 1.58 │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 16      │ 'S17' │ false │ 40.42  │ 1.53 │ 'insert' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 17      │ 'S18' │ false │ 41.95  │ 2.67 │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 18      │ 'S19' │ false │ 44.62  │ 3.5  │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 19      │ 'S20' │ false │ 48.12  │ 2.2  │ 'close'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 20      │ 'S21' │ false │ 50.32  │ 3.47 │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 21      │ 'S22' │ false │ 53.78  │ 3.07 │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 22      │ 'S23' │ false │ 56.85  │ 1.53 │ 'close'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 23      │ 'S24' │ false │ 58.38  │ 1.57 │ 'wide'   │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 24      │ 'S25' │ false │ 59.95  │ 3.82 │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 25      │ 'S26' │ false │ 63.77  │ 4.08 │ 'wide'   │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 26      │ 'S27' │ false │ 67.85  │ 3.9  │ 'wide'   │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 27      │ 'S28' │ false │ 71.75  │ 1.62 │ 'close'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 28      │ 'S29' │ false │ 73.37  │ 2.4  │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 29      │ 'S30' │ false │ 75.77  │ 1.43 │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 30      │ 'S31' │ false │ 77.2   │ 1.72 │ 'wide'   │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 31      │ 'S32' │ false │ 78.92  │ 1.63 │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 32      │ 'S33' │ false │ 80.55  │ 2.58 │ 'wide'   │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 33      │ 'S34' │ false │ 83.13  │ 2.72 │ 'close'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 34      │ 'S35' │ false │ 85.85  │ 4.07 │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 35      │ 'S36' │ false │ 89.92  │ 0.68 │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 36      │ 'S37' │ false │ 90.6   │ 1.05 │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 37      │ 'S38' │ false │ 91.65  │ 3.38 │ 'wide'   │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 38      │ 'S39' │ false │ 95.03  │ 1.98 │ 'close'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 39      │ 'S40' │ false │ 97.02  │ 2.5  │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 40      │ 'S41' │ false │ 99.52  │ 2.12 │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 41      │ 'S42' │ false │ 101.63 │ 4.17 │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 42      │ 'S43' │ false │ 105.8  │ 1.93 │ 'wide'   │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 43      │ 'S44' │ false │ 107.73 │ 1.78 │ 'medium' │ 'static-drift' │ undefined │ 0     │ ''      │
+  │ 44      │ 'S45' │ false │ 109.52 │ 4.32 │ 'close'  │ 'static-drift' │ undefined │ 0     │ ''      │
+  └─────────┴───────┴───────┴────────┴──────┴──────────┴────────────────┴───────────┴───────┴─────────┘
+  WARN  S01: wide shot with no tagged character in the foreground
+  WARN  S04: wide shot with no tagged character in the foreground
+  WARN  S14: wide shot with no tagged character in the foreground
+  WARN  S24: wide shot with no tagged character in the foreground
+  WARN  S26: wide shot with no tagged character in the foreground
+  WARN  S27: wide shot with no tagged character in the foreground
+  WARN  S31: wide shot with no tagged character in the foreground
+  WARN  S33: wide shot with no tagged character in the foreground
+  WARN  S38: wide shot with no tagged character in the foreground
+  WARN  S43: wide shot with no tagged character in the foreground
+  WARN  pace v. silence of 0.55 s at 1.95 s (> 0.4 s between words)
+  WARN  pace v. silence of 0.49 s at 4.06 s (> 0.4 s between words)
+  WARN  pace v. silence of 0.45 s at 6.18 s (> 0.4 s between words)
+  WARN  pace v. silence of 0.41 s at 9.15 s (> 0.4 s between words)
+  WARN  pace v. silence of 0.47 s at 102.64 s (> 0.4 s between words)
+  WARN  pace v. silence of 0.41 s at 105.40 s (> 0.4 s between words)
+  WARN  pace v. silence of 0.42 s at 107.31 s (> 0.4 s between words)
+  WARN  pace v. silence of 0.41 s at 111.07 s (> 0.4 s between words)
+  ERROR format 8: no hero named (spec.hero or a cast entry with troupe HERO)
+  ERROR average shot 2.53 s outside 1.2–2.2 s
+  ERROR S04: static framing 2.93 s > 2.5
+  ERROR S05: static framing 3.03 s > 2.5
+  ERROR S08: static framing 3.95 s > 2.5
+  ERROR S09: static framing 3.32 s > 2.5
+  ERROR S10: static framing 2.58 s > 2.5
+  ERROR S12: static framing 2.67 s > 2.5
+  ERROR S15: static framing 4.30 s > 2.5

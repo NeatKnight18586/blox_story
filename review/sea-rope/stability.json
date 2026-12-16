@@ -1,0 +1,457 @@
+{
+ "spec": "stories/sea-rope/episode.json",
+ "size": "540x960",
+ "nudge": 0.004,
+ "threshold": 40,
+ "limit": 0.3,
+ "views": 72,
+ "worst": {
+  "view": "F3b:last",
+  "frame": 1615,
+  "pct": 2.804,
+  "raw": 4.984
+ },
+ "failing": [
+  "F3b:last",
+  "F8:mid",
+  "F9b:first",
+  "F14a:last",
+  "F14d:mid"
+ ],
+ "errors": [],
+ "result": "FAIL",
+ "rows": [
+  {
+   "view": "F1:first",
+   "frame": 0,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F1:mid",
+   "frame": 287,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F1:last",
+   "frame": 573,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F2:first",
+   "frame": 574,
+   "pct": 0.035,
+   "raw": 0.324
+  },
+  {
+   "view": "F2:mid",
+   "frame": 918,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F2:last",
+   "frame": 1261,
+   "pct": 0,
+   "raw": 0.003
+  },
+  {
+   "view": "F3a:first",
+   "frame": 1262,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F3a:mid",
+   "frame": 1361,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F3a:last",
+   "frame": 1460,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F3b:first",
+   "frame": 1461,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F3b:mid",
+   "frame": 1538,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F3b:last",
+   "frame": 1615,
+   "pct": 2.804,
+   "raw": 4.984
+  },
+  {
+   "view": "F4:first",
+   "frame": 1616,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F4:mid",
+   "frame": 1756,
+   "pct": 0.047,
+   "raw": 1.185
+  },
+  {
+   "view": "F4:last",
+   "frame": 1895,
+   "pct": 0.111,
+   "raw": 0.36
+  },
+  {
+   "view": "F5:first",
+   "frame": 1896,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F5:mid",
+   "frame": 1984,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F5:last",
+   "frame": 2071,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F6:first",
+   "frame": 2072,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F6:mid",
+   "frame": 2248,
+   "pct": 0.175,
+   "raw": 0.426
+  },
+  {
+   "view": "F6:last",
+   "frame": 2424,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F7:first",
+   "frame": 2425,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F7:mid",
+   "frame": 2551,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F7:last",
+   "frame": 2676,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F8:first",
+   "frame": 2677,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F8:mid",
+   "frame": 2848,
+   "pct": 1.404,
+   "raw": 8.913
+  },
+  {
+   "view": "F8:last",
+   "frame": 3018,
+   "pct": 0.006,
+   "raw": 0.026
+  },
+  {
+   "view": "F9a:first",
+   "frame": 3019,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F9a:mid",
+   "frame": 3123,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F9a:last",
+   "frame": 3226,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F9b:first",
+   "frame": 3227,
+   "pct": 0.661,
+   "raw": 1.676
+  },
+  {
+   "view": "F9b:mid",
+   "frame": 3319,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F9b:last",
+   "frame": 3410,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F10:first",
+   "frame": 3411,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F10:mid",
+   "frame": 3618,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F10:last",
+   "frame": 3825,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F11:first",
+   "frame": 3826,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F11:mid",
+   "frame": 4065,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F11:last",
+   "frame": 4304,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F12a:first",
+   "frame": 4305,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F12a:mid",
+   "frame": 4353,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F12a:last",
+   "frame": 4401,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F12b:first",
+   "frame": 4402,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F12b:mid",
+   "frame": 4474,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F12b:last",
+   "frame": 4545,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F12c:first",
+   "frame": 4546,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F12c:mid",
+   "frame": 4589,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F12c:last",
+   "frame": 4631,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F12d:first",
+   "frame": 4632,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F12d:mid",
+   "frame": 4683,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F12d:last",
+   "frame": 4734,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F13:first",
+   "frame": 4735,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F13:mid",
+   "frame": 4943,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F13:last",
+   "frame": 5150,
+   "pct": 0.002,
+   "raw": 0.002
+  },
+  {
+   "view": "F14a:first",
+   "frame": 5151,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F14a:mid",
+   "frame": 5273,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F14a:last",
+   "frame": 5394,
+   "pct": 1.489,
+   "raw": 2.794
+  },
+  {
+   "view": "F14b:first",
+   "frame": 5395,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F14b:mid",
+   "frame": 5415,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F14b:last",
+   "frame": 5435,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F14c:first",
+   "frame": 5436,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F14c:mid",
+   "frame": 5458,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F14c:last",
+   "frame": 5480,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F14d:first",
+   "frame": 5481,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F14d:mid",
+   "frame": 5651,
+   "pct": 0.415,
+   "raw": 4.309
+  },
+  {
+   "view": "F14d:last",
+   "frame": 5820,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F15:first",
+   "frame": 5821,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F15:mid",
+   "frame": 6084,
+   "pct": 0,
+   "raw": 0.026
+  },
+  {
+   "view": "F15:last",
+   "frame": 6347,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F16:first",
+   "frame": 6348,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F16:mid",
+   "frame": 6589,
+   "pct": 0,
+   "raw": 0
+  },
+  {
+   "view": "F16:last",
+   "frame": 6829,
+   "pct": 0,
+   "raw": 0
+  }
+ ]
+}

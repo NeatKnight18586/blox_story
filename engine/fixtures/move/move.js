@@ -41,8 +41,9 @@ const scene = new T.Scene(), camera = new T.PerspectiveCamera(30, 1, .1, 1600);
 
 // ---- actors -----------------------------------------------------------------------------------------------------------------------
 await preloadHeroHair(new URL(HAIR_GLB, base).href);
-const heroCast = (await json(new URL('cast/hero.json', base))).HERO, hero = buildActor({...heroCast, faceStyle: 'v6', face: 'neutral'}, 'hero');
-await plastic5(T, hero.root, {hero: true}); scene.add(hero.root);
+const heroCast = (await json(new URL('cast/hero.json', base))).HERO, SWEATER_T = heroCast.targets?.sweater ?? '#8F98BA', hero = buildActor({...heroCast, faceStyle: 'v6', face: 'neutral'}, 'hero');
+await plastic5(T, hero.root, {hero: true}); if (heroCast.robloxHat || heroCast.robloxHair) await (await import('../../cand5.js')).attachCandidateHead(T, base, hero, heroCast);   // D16: Roblox hair + beanie (the head kit rides the head pivot)
+scene.add(hero.root);
 const rbHair = []; for (const h of M.hair.filter(h => h.use)) { const it = await loadItem(base, h.id); if (it?.ok && it.mesh) rbHair.push({...robloxHair(T, base, it), tone: h.tone}); }
 const KIDS = crowdRows({rect: {x0: 0, x1: 400, z0: 0, z1: 2.4}, face: [200, 100], n: 400, colors: 'calm14', blueAround: [{at: [0, 1], r: 1e6}], paint: true, seed: 11});
 const calm = c => c;   // R2c D14: light / mid tones, and no blue top at all here (every actor is near the hero)
@@ -146,10 +147,10 @@ if (MODE === 'clip') {
   // R2c HERO FILL (same rule as the golden fixture): the plaza sun leaves his chest in shade; a flat sweater-coloured emissive on his torso + arms, bisected on the RENDER until the
   // torso patch at 5 s has the luma of #8F98BA. His spec, the sun and the character-surface rule are untouched (no map).
   const fillMeshes = []; hero.root.traverse(o => { if (o.isMesh && /^(torso|leftArm|rightArm)$/.test(o.name)) fillMeshes.push(o); });
-  for (const o of fillMeshes) for (const m of [].concat(o.material)) if (m?.emissive) { m.emissive.set('#8F98BA'); m.emissiveIntensity = 0; }
+  for (const o of fillMeshes) for (const m of [].concat(o.material)) if (m?.emissive) { m.emissive.set(SWEATER_T); m.emissiveIntensity = 0; }
   const setFill = k => { for (const o of fillMeshes) for (const m of [].concat(o.material)) if (m?.emissive) m.emissiveIntensity = k; };
   const lumaHex = hx => { const n = parseInt(hx.slice(1), 16); return (.2126 * (n >> 16 & 255) + .7152 * (n >> 8 & 255) + .0722 * (n & 255)) / 255; };
-  let fillK = 0; { const want = lumaHex('#8F98BA'), samp = k => { setFill(k); const r = sweater(300, 270, 480); return r?.hex ? lumaHex(r.hex) : null; }, l0 = samp(0);
+  let fillK = 0; { const want = lumaHex(SWEATER_T), samp = k => { setFill(k); const r = sweater(300, 270, 480); return r?.hex ? lumaHex(r.hex) : null; }, l0 = samp(0);
     if (l0 != null && l0 < want) { let lo = 0, hi = 2.5; for (let it = 0; it < 12; it++) { const mid = (lo + hi) / 2, l = samp(mid); if (l == null) break; if (l < want) lo = mid; else hi = mid; } fillK = +((lo + hi) / 2).toFixed(4); } setFill(fillK); }
   const camPoses = () => Array.from({length: DUR * FPS}, (_, n) => { const cx = camX(n / FPS); return {p: [+cx.toFixed(5), 4.2, MARK[2] + 19], t: [+(cx - .3).toFixed(5), 3.2, MARK[2] - 2]}; }), rootX = () => ({x: Array.from({length: DUR * FPS}, (_, n) => +(start[0] + travelAt(n / FPS)).toFixed(5)), cruise: G ? {from: Math.ceil((WALK0 + GAIT.lead + .25 + .05) * FPS), to: Math.floor((G.ts - .02) * FPS)} : {}});
   window.__move = {mode: MODE, have: HAVE, sources: REG._sources, pack: {loaded: FP.loaded, missing: FP.missing, visemes: FP.visemes ?? []}, fallbacks: [...fallbacks, ...L.stats.fallbacks], clip: {fps: FPS, frames: DUR * FPS, png, setFrame, cams: camPoses, root: rootX, sweater, fillK}, gates, log: () => heroLog, crowdMax: () => Math.max(...heroLog.map(x => x.moving)), cap: Math.floor(.1 * N), walk: {D, speed: walk?.speed ?? null, r2b2: !!REG._r2b2, gait: G ? {ts: G.ts, Td: G.Td, tStop: G.tStop, rate: G.rate} : null}};

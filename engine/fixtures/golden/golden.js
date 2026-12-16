@@ -48,7 +48,8 @@ if (heroCast.headKit === 'hero2') await preloadHeroHair(new URL(HAIR_GLB, base).
 const hero = buildActor({...heroCast, faceStyle: 'v6', face: S.hero.face ?? 'smile'}, 'hero');
 applyPoseSample(hero, samplePose('idle', 0), {position: S.hero.at, yaw: 0}); hero.root.rotation.y = (S.hero.yaw ?? 0) * Math.PI / 180;
 // S2b (STUDY_VOLZE V10): solid-colour plastic, every map stripped; fabric5 / vinyl5 only when shots.json asks (hero.fabric / hero.vinyl), never by default
-const heroInfo = await plastic5(T, hero.root, {hero: true}); if (S.hero.fabric) Object.assign(heroInfo, fabric5(T, hero.root, S.hero.fabric, S.hero.fabricOpts)); if (S.hero.vinyl) Object.assign(heroInfo, vinyl5(T, hero.root, S.hero.vinyl === true ? {} : S.hero.vinyl)); scene.add(hero.root); hero.root.updateMatrixWorld(true);
+const heroInfo = await plastic5(T, hero.root, {hero: true}); if (S.hero.fabric) Object.assign(heroInfo, fabric5(T, hero.root, S.hero.fabric, S.hero.fabricOpts)); if (S.hero.vinyl) Object.assign(heroInfo, vinyl5(T, hero.root, S.hero.vinyl === true ? {} : S.hero.vinyl)); if (heroCast.robloxHat || heroCast.robloxHair) heroInfo.candidate = await (await import('../../cand5.js')).attachCandidateHead(T, base, hero, heroCast);   // D16: the hero's Roblox hair + beanie (kit after plastic5: the Roblox maps are kept); the hat pose is solved on the real face pixels
+scene.add(hero.root); hero.root.updateMatrixWorld(true);
 // H1b: the head kit (hat + propeller + hair) is NOT part of the body height or of the head box: it would scale the crowd and pull the camera, and the close-up
 // must frame the FACE (eyes + mouth), never the hat. Hat / propeller may be cropped at the top, the face never.
 const inKit = o => { for (let p = o; p; p = p.parent) if (p.name === 'hero2_head') return true; return false; };
@@ -64,9 +65,10 @@ const modBox = name => { const b = new T.Box3(); for (const e of loc.layout) if 
     const at = new T.Vector3(...p.at).add(V(e.at)); if (p.box) b.union(new T.Box3().setFromCenterAndSize(at, V(p.box))); else if (p.cyl) b.union(new T.Box3().setFromCenterAndSize(at, V([2 * p.cyl[0], p.cyl[1], 2 * p.cyl[0]]))); }
   return {min: b.min.toArray(), max: b.max.toArray()}; };
 // the 8 corners of the kit box + its top centre (world), re-read each call (the hero is moved per shot)
+const kitWiden = heroCast.kitWiden ?? 1, widen = P => { if (kitWiden === 1) return P; const c = face ? face.getWorldPosition(new T.Vector3()) : new T.Vector3(); return P.map(p => [c.x + (p[0] - c.x) * kitWiden, p[1], c.z + (p[2] - c.z) * kitWiden]); };   // D16 opt-in framing margin (cast/hero.json kitWiden): the beanie kit is far narrower than the old wide-brim kit, so the width-solved close-up would crowd in (face 38 % > the 24-32 % band); the kit points are spread about the head axis (framing only, nothing renders differently)
 const kitPts = () => { hero.root.updateMatrixWorld(true); const v = new T.Vector3(), P = []; hero.root.traverse(o => { if (o.isMesh && o.name !== 'face_decal' && inKit(o)) { const a = o.geometry.attributes.position; for (let i = 0; i < a.count; i += 2) P.push(v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld).toArray()); } });
   const dirs = []; for (let i = 0; i < 48; i++) { const y = 1 - 2 * (i + .5) / 48, r = Math.sqrt(1 - y * y), th = i * 2.399963; dirs.push([r * Math.cos(th), y, r * Math.sin(th)]); }   // 48 extreme points of the kit's vertices (a convex-hull sample)
-  return [...new Set(dirs.map(d => { let b = P[0], bv = -1e9; for (const p of P) { const t = p[0] * d[0] + p[1] * d[1] + p[2] * d[2]; if (t > bv) { bv = t; b = p; } } return P.indexOf(b); }))].map(i => P[i]); };
+  return widen([...new Set(dirs.map(d => { let b = P[0], bv = -1e9; for (const p of P) { const t = p[0] * d[0] + p[1] * d[1] + p[2] * d[2]; if (t > bv) { bv = t; b = p; } } return P.indexOf(b); }))].map(i => P[i])); };
 // R2a kit framing: the kit cameras are solved BEFORE the crowd (hero as built, hall layers only), so the crowd leaves the lens position + the sight line to the hero clear
 // (an avoid disc every 1.4 studs along the camera -> hero line, r 1.2, and one at the lens, r 2.4); solved() below hands these poses back (same numbers, nothing re-solved).
 const PRE = new Map(), kitClear = [];
@@ -225,7 +227,7 @@ function surfaceAudit() {
   for (const o of actorMeshes()) { if (isDecal(o)) continue; meshes++;
     for (const m of [].concat(o.material)) { if (!m || seen.has(m)) continue; seen.add(m); n++; const f = [], hero = heroMeshes.has(o), maps = MAP_SLOTS.filter(k => m[k] && !(k === 'map' && m.map.userData?.paint) && !robloxMapAllowed(m, k, {hero}));
       // R1: a Roblox texture map is allowed on hair / accessory / prop meshes from the Roblox cache only (engine/roblox.js robloxMapAllowed); never on the hero (D7)
-      if (m.userData?.roblox && hero) f.push('roblox item on the hero (D7)');
+      if (m.userData?.roblox && hero && !m.userData.roblox.candidate) f.push('roblox item on the hero (D7)');   // D16: the hero's own hair + beanie are candidate-flagged Roblox items
       if (m.map?.userData?.paint) { const r = paintMapFails(m.map); paints.push({mesh: o.name || o.parent?.name || '?', colours: r.colours, noise: r.noise}); for (const x of r.fails) f.push('paint: ' + x); }   // H1d: a clothing PAINT map passes only on its own pixels (≤ 12 flat colours, no noise)
      
       if (maps.length) f.push('maps: ' + maps.join(', ')); if (m.vertexColors) f.push('vertexColors'); if (o.geometry?.attributes?.color) f.push('colour attribute');
@@ -268,7 +270,7 @@ function sweaterAt(rgba, w, h) {
 // The sweater must read periwinkle in EVERY shot. In the wides the sun leaves his chest in shade (G1 farm render: the front torso #2A3E6A, a navy that melts into the crowd).
 // A flat emissive of the sweater colour on his torso + arms (a fill that touches the hero only; his spec and the sun are untouched) is calibrated on the RENDER: per group, the
 // emissive intensity is bisected until the torso-centre patch of the post-processed frame has the luma of #8F98BA. Spec, materials and the character-surface rule are unchanged (no map).
-const SWEATER = '#8F98BA', fillMeshes = [], fillK = {};
+const SWEATER = heroCast.targets?.sweater ?? '#8F98BA', fillMeshes = [], fillK = {};
 hero.root.traverse(o => { if (o.isMesh && /^(torso|leftArm|rightArm)$/.test(o.name)) fillMeshes.push(o); });
 for (const o of fillMeshes) for (const m of [].concat(o.material)) if (m?.emissive) { m.emissive.set(SWEATER); m.emissiveIntensity = 0; }
 const setFill = k => { for (const o of fillMeshes) for (const m of [].concat(o.material)) if (m?.emissive) m.emissiveIntensity = k; };

@@ -1,0 +1,3865 @@
+{
+ "set": {
+  "id": "DECKSET",
+  "marks": {
+   "HERO": {
+    "actor": "HERO",
+    "ship": "hero",
+    "x": -10.7,
+    "y": 17.01,
+    "z": 17.6,
+    "a": 0,
+    "b": 9.5,
+    "turn": 0
+   },
+   "SISTER": {
+    "actor": "SISTER",
+    "ship": "hero",
+    "x": -11.7,
+    "y": 17.01,
+    "z": 12.1,
+    "a": 5.5,
+    "b": 10.5,
+    "turn": 0
+   },
+   "KNOTMASTER": {
+    "actor": "KNOTMASTER",
+    "ship": "hero",
+    "x": -12.2,
+    "y": 17.01,
+    "z": 23.1,
+    "a": -5.5,
+    "b": 11,
+    "turn": 0
+   }
+  },
+  "fails": [],
+  "fade": {
+   "parts": 5126,
+   "dressing": 0,
+   "list": [
+    {
+     "ship": 12,
+     "part": 4,
+     "centre": [
+      0,
+      54.1,
+      -2.9
+     ],
+     "size": [
+      0.8,
+      0,
+      0.8
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 5,
+     "centre": [
+      0,
+      92.4,
+      -4.4
+     ],
+     "size": [
+      0.6,
+      0,
+      0.6
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 7,
+     "centre": [
+      0,
+      44.9,
+      36.2
+     ],
+     "size": [
+      0.8,
+      0,
+      0.8
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 8,
+     "centre": [
+      0,
+      82.3,
+      36.2
+     ],
+     "size": [
+      0.6,
+      0,
+      0.6
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 11,
+     "centre": [
+      0,
+      61.9,
+      -4.7
+     ],
+     "size": [
+      1.1,
+      0,
+      1.1
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 50,
+     "centre": [
+      0,
+      53,
+      34.9
+     ],
+     "size": [
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 54,
+     "centre": [
+      -4,
+      55.6,
+      -3.7
+     ],
+     "size": [
+      0,
+      0.7,
+      0.4
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 55,
+     "centre": [
+      3.9,
+      55.6,
+      -3.7
+     ],
+     "size": [
+      0,
+      0.7,
+      0.4
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 56,
+     "centre": [
+      -0.1,
+      55.3,
+      -3.7
+     ],
+     "size": [
+      7.9,
+      0,
+      0.4
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 57,
+     "centre": [
+      -0.1,
+      55.6,
+      -3.9
+     ],
+     "size": [
+      7.9,
+      0.6,
+      0
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 58,
+     "centre": [
+      -0.1,
+      55.9,
+      -3.7
+     ],
+     "size": [
+      7.9,
+      0,
+      0.4
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 59,
+     "centre": [
+      -0.1,
+      55.6,
+      -3.5
+     ],
+     "size": [
+      7.9,
+      0.6,
+      0
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 60,
+     "centre": [
+      -4,
+      55.7,
+      -6.1
+     ],
+     "size": [
+      0,
+      0.7,
+      0.4
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 61,
+     "centre": [
+      3.9,
+      55.7,
+      -6.1
+     ],
+     "size": [
+      0,
+      0.7,
+      0.4
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 62,
+     "centre": [
+      -0.1,
+      55.4,
+      -6.2
+     ],
+     "size": [
+      7.9,
+      0,
+      0.4
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 63,
+     "centre": [
+      -0.1,
+      55.7,
+      -6.3
+     ],
+     "size": [
+      7.9,
+      0.6,
+      0
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 64,
+     "centre": [
+      -0.1,
+      56,
+      -6.1
+     ],
+     "size": [
+      7.9,
+      0,
+      0.4
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 65,
+     "centre": [
+      -0.1,
+      55.7,
+      -5.9
+     ],
+     "size": [
+      7.9,
+      0.6,
+      0
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 66,
+     "centre": [
+      -0.1,
+      55.4,
+      -4.9
+     ],
+     "size": [
+      0.9,
+      0.9,
+      0
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 67,
+     "centre": [
+      -0.5,
+      55.4,
+      -3.5
+     ],
+     "size": [
+      0,
+      1,
+      2.7
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 68,
+     "centre": [
+      0.4,
+      55.4,
+      -3.5
+     ],
+     "size": [
+      0,
+      1,
+      2.7
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 69,
+     "centre": [
+      -0.1,
+      55.8,
+      -3.5
+     ],
+     "size": [
+      0.9,
+      0.1,
+      2.7
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 70,
+     "centre": [
+      -0.1,
+      55.1,
+      -3.5
+     ],
+     "size": [
+      0.9,
+      0.4,
+      2.7
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 71,
+     "centre": [
+      -0.1,
+      55.5,
+      -2.2
+     ],
+     "size": [
+      0.9,
+      0.5,
+      0
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 72,
+     "centre": [
+      -1.1,
+      55.5,
+      -4.7
+     ],
+     "size": [
+      0,
+      0.8,
+      4.4
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 73,
+     "centre": [
+      -0.7,
+      55.5,
+      -4.7
+     ],
+     "size": [
+      0,
+      0.8,
+      4.4
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 74,
+     "centre": [
+      -0.9,
+      55.4,
+      -4.7
+     ],
+     "size": [
+      0.4,
+      0.5,
+      4.4
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 75,
+     "centre": [
+      -0.9,
+      55.8,
+      -6.9
+     ],
+     "size": [
+      0.4,
+      0.3,
+      0
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 76,
+     "centre": [
+      -0.9,
+      55.8,
+      -4.7
+     ],
+     "size": [
+      0.4,
+      0.2,
+      4.4
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 77,
+     "centre": [
+      -0.9,
+      55.6,
+      -2.6
+     ],
+     "size": [
+      0.4,
+      0.3,
+      0
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 78,
+     "centre": [
+      0.6,
+      55.5,
+      -4.7
+     ],
+     "size": [
+      0,
+      0.8,
+      4.4
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 79,
+     "centre": [
+      1,
+      55.5,
+      -4.7
+     ],
+     "size": [
+      0,
+      0.8,
+      4.4
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 80,
+     "centre": [
+      0.8,
+      55.4,
+      -4.7
+     ],
+     "size": [
+      0.4,
+      0.5,
+      4.4
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 81,
+     "centre": [
+      0.8,
+      55.8,
+      -6.9
+     ],
+     "size": [
+      0.4,
+      0.3,
+      0
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 82,
+     "centre": [
+      0.8,
+      55.8,
+      -4.7
+     ],
+     "size": [
+      0.4,
+      0.2,
+      4.4
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 83,
+     "centre": [
+      0.8,
+      55.6,
+      -2.6
+     ],
+     "size": [
+      0.4,
+      0.3,
+      0
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 84,
+     "centre": [
+      0,
+      53.2,
+      35.6
+     ],
+     "size": [
+      1.5,
+      1.1,
+      2.9
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 85,
+     "centre": [
+      0,
+      52.8,
+      37
+     ],
+     "size": [
+      1.2,
+      0.5,
+      0.1
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 86,
+     "centre": [
+      0,
+      53,
+      34.2
+     ],
+     "size": [
+      1.1,
+      0.7,
+      0
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 87,
+     "centre": [
+      0,
+      52.6,
+      35.6
+     ],
+     "size": [
+      1.3,
+      0,
+      2.7
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 95,
+     "centre": [
+      -3.4,
+      46.5,
+      35.5
+     ],
+     "size": [
+      0,
+      0.6,
+      0.4
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 96,
+     "centre": [
+      3.4,
+      46.5,
+      35.5
+     ],
+     "size": [
+      0,
+      0.6,
+      0.4
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 97,
+     "centre": [
+      0,
+      46.2,
+      35.5
+     ],
+     "size": [
+      6.8,
+      0,
+      0.4
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 98,
+     "centre": [
+      0,
+      46.5,
+      35.3
+     ],
+     "size": [
+      6.8,
+      0.6,
+      0
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 99,
+     "centre": [
+      0,
+      46.8,
+      35.5
+     ],
+     "size": [
+      6.8,
+      0,
+      0.4
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 100,
+     "centre": [
+      0,
+      46.5,
+      35.7
+     ],
+     "size": [
+      6.8,
+      0.6,
+      0
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 101,
+     "centre": [
+      -3.4,
+      46.5,
+      33.4
+     ],
+     "size": [
+      0,
+      0.6,
+      0.4
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 102,
+     "centre": [
+      3.4,
+      46.5,
+      33.4
+     ],
+     "size": [
+      0,
+      0.6,
+      0.4
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 103,
+     "centre": [
+      0,
+      46.2,
+      33.4
+     ],
+     "size": [
+      6.8,
+      0,
+      0.4
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 104,
+     "centre": [
+      0,
+      46.5,
+      33.2
+     ],
+     "size": [
+      6.8,
+      0.6,
+      0
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 105,
+     "centre": [
+      0,
+      46.8,
+      33.4
+     ],
+     "size": [
+      6.8,
+      0,
+      0.4
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 106,
+     "centre": [
+      0,
+      46.5,
+      33.6
+     ],
+     "size": [
+      6.8,
+      0.6,
+      0
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 107,
+     "centre": [
+      0,
+      46.3,
+      34.5
+     ],
+     "size": [
+      0.8,
+      0.8,
+      0
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 108,
+     "centre": [
+      -0.4,
+      46.3,
+      35.7
+     ],
+     "size": [
+      0,
+      0.8,
+      2.3
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 109,
+     "centre": [
+      0.4,
+      46.3,
+      35.7
+     ],
+     "size": [
+      0,
+      0.8,
+      2.3
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 110,
+     "centre": [
+      0,
+      46.7,
+      35.7
+     ],
+     "size": [
+      0.8,
+      0,
+      2.3
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 111,
+     "centre": [
+      0,
+      46.1,
+      35.7
+     ],
+     "size": [
+      0.8,
+      0.4,
+      2.3
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 112,
+     "centre": [
+      0,
+      46.5,
+      36.8
+     ],
+     "size": [
+      0.8,
+      0.4,
+      0
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 113,
+     "centre": [
+      -0.9,
+      46.4,
+      34.6
+     ],
+     "size": [
+      0,
+      0.6,
+      3.8
+     ]
+    },
+    {
+     "ship": 12,
+     "part": 114,
+     "centre": [
+      -0.6,
+      46.4,
+      34.6
+     ],
+     "size": [
+      0,
+      0.6,
+      3.8
+     ]
+    }
+   ]
+  },
+  "light": {
+   "raiseTo": 15,
+   "rig": {
+    "key": 0.55,
+    "keyEl": 35,
+    "fill": 0.22,
+    "fillOff": 110,
+    "fillEl": 15,
+    "rim": 0.9,
+    "rimOff": 180,
+    "rimEl": 30,
+    "rimPow": 2.5
+   }
+  },
+  "hidden": [
+   "CREW01",
+   "CREW02",
+   "CREW03",
+   "CREW04",
+   "CREW05",
+   "CREW06",
+   "CREW07",
+   "CREW08",
+   "CREW09",
+   "CREW10",
+   "CREW11",
+   "CREW12",
+   "TODDLER",
+   "KID01",
+   "KID02",
+   "KID03"
+  ],
+  "set": {
+   "wood": {
+    "deck": "ship material pbr:ship_pinnace:ship_pinnace_aft",
+    "flat": "ship material pbr:ship_dutch_01:dutch_ship_large_01_hull"
+   },
+   "id": "DECKSET",
+   "ship": "hero",
+   "side": -1,
+   "railX": -15.2,
+   "xc": -1.2,
+   "z0": 17.6,
+   "floorY": 17.01,
+   "floorFrom": "deck hit at the set centre",
+   "size": [
+    24,
+    28
+   ],
+   "gap": 6,
+   "built": {
+    "planks": 28,
+    "rails": 3,
+    "posts": 37,
+    "barrels": 6,
+    "crates": 5,
+    "mast": 1,
+    "hammock": 1,
+    "washingLine": 2,
+    "flatStrakes": 11,
+    "coils": 4,
+    "nets": 2,
+    "lanterns": 7
+   },
+   "hidden": {
+    "tris": 6693,
+    "dressing": 2,
+    "meshes": 6
+   }
+  },
+  "dressed": {
+   "lanterns": [
+    {
+     "static": true,
+     "set": {
+      "a": -6,
+      "b": 13.85,
+      "y": 3.4
+     },
+     "world": [
+      -15.05,
+      20.41,
+      23.6
+     ],
+     "screen": {
+      "x": 28.13,
+      "y": 0.6
+     },
+     "inFrame": false
+    },
+    {
+     "static": true,
+     "set": {
+      "a": -2,
+      "b": 13.85,
+      "y": 3.4
+     },
+     "world": [
+      -15.05,
+      20.41,
+      19.6
+     ],
+     "screen": {
+      "x": 22.998,
+      "y": 0.599
+     },
+     "inFrame": false
+    },
+    {
+     "static": true,
+     "set": {
+      "a": 2,
+      "b": 13.85,
+      "y": 3.4
+     },
+     "world": [
+      -15.05,
+      20.41,
+      15.6
+     ],
+     "screen": {
+      "x": 19.442,
+      "y": 0.598
+     },
+     "inFrame": false
+    },
+    {
+     "static": true,
+     "set": {
+      "a": 6,
+      "b": 13.85,
+      "y": 3.4
+     },
+     "world": [
+      -15.05,
+      20.41,
+      11.6
+     ],
+     "screen": {
+      "x": 16.832,
+      "y": 0.597
+     },
+     "inFrame": false
+    },
+    {
+     "static": true,
+     "set": {
+      "a": -4,
+      "b": 19.9,
+      "y": 4.3
+     },
+     "world": [
+      -21.1,
+      21.31,
+      21.6
+     ],
+     "screen": {
+      "x": 27.461,
+      "y": 0.543
+     },
+     "inFrame": false
+    },
+    {
+     "static": true,
+     "set": {
+      "a": 4,
+      "b": 19.9,
+      "y": 4.3
+     },
+     "world": [
+      -21.1,
+      21.31,
+      13.6
+     ],
+     "screen": {
+      "x": 18.968,
+      "y": 0.558
+     },
+     "inFrame": false
+    },
+    {
+     "static": true,
+     "set": {
+      "a": 0,
+      "b": 19.9,
+      "y": 4.3
+     },
+     "world": [
+      -21.1,
+      21.31,
+      17.6
+     ],
+     "screen": {
+      "x": 22.443,
+      "y": 0.552
+     },
+     "inFrame": false
+    }
+   ],
+   "props": []
+  },
+  "clip": {
+   "clipH": 6,
+   "zoneR": 30,
+   "centre": [
+    -1.2,
+    17.6
+   ],
+   "parts": 5126,
+   "dressing": 0
+  },
+  "poses": 1
+ },
+ "spiral": null,
+ "frames": {
+  "DS-A": {
+   "n": 1,
+   "setup": "ONE",
+   "yaw": -10,
+   "light": "dusk",
+   "luma": 0.477,
+   "pass": true,
+   "fails": [],
+   "inputs": [
+    {
+     "id": "HERO",
+     "eyes": [
+      -249.6817,
+      21.6099,
+      -51.2254
+     ],
+     "headH": 1.1633,
+     "feetY": 17.102,
+     "facing": [
+      -0.160765,
+      0.986988
+     ]
+    }
+   ],
+   "dressed": null,
+   "built": {
+    "planks": 28,
+    "rails": 3,
+    "posts": 37,
+    "barrels": 3,
+    "crates": 1,
+    "mast": 1,
+    "hammock": 1,
+    "washingLine": 1,
+    "flatStrakes": 11,
+    "lanterns": 7
+   },
+   "numbers": {
+    "kind": "ONE",
+    "yawVariant": -10,
+    "yaw": -19.25,
+    "n": 1,
+    "cam": {
+     "position": [
+      -253.091,
+      20.523,
+      -41.464
+     ],
+     "target": [
+      -249.676,
+      21.417,
+      -51.243
+     ],
+     "fov": 50
+    },
+    "dist": 10.4,
+    "roll": 0,
+    "err": 0,
+    "actors": {
+     "HERO": {
+      "x": 0.5,
+      "eyeY": 0.48,
+      "head": 0.12,
+      "headToWaist": 0.32,
+      "depth": 10.39
+     }
+    },
+    "horizon": 0.593,
+    "camY": 20.52
+   },
+   "measured": {
+    "id": "DS-A",
+    "setup": "ONE",
+    "yaw": -10,
+    "light": "dusk",
+    "clear": 3.38,
+    "each": {
+     "HERO": {
+      "inFrame": true,
+      "face": 1,
+      "features": {
+       "eyeL": 1,
+       "eyeR": 1,
+       "mouth": 1
+      },
+      "faceGrid": 1,
+      "body": 1,
+      "cut": true,
+      "height": 0.704,
+      "eyes": {
+       "x": 0.5,
+       "y": 0.48
+      },
+      "num": {
+       "x": 0.5,
+       "eyeY": 0.48,
+       "head": 0.12,
+       "headToWaist": 0.32,
+       "depth": 10.39
+      },
+      "faceLuma": 0.7006209492683411
+     }
+    },
+    "numbers": {
+     "dist": 10.4,
+     "roll": 0,
+     "err": 0,
+     "horizon": 0.593,
+     "camY": 20.52,
+     "cam": {
+      "position": [
+       -253.091,
+       20.523,
+       -41.464
+      ],
+      "target": [
+       -249.676,
+       21.417,
+       -51.243
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "kit": null
+  },
+  "DS-B": {
+   "n": 2,
+   "setup": "TWO",
+   "yaw": 8,
+   "light": "dusk",
+   "luma": 0.428,
+   "pass": true,
+   "fails": [],
+   "inputs": [
+    {
+     "id": "HERO",
+     "eyes": [
+      -251.1234,
+      21.6212,
+      -51.5099
+     ],
+     "headH": 1.163,
+     "feetY": 17.1146,
+     "facing": [
+      0.354258,
+      0.935148
+     ]
+    },
+    {
+     "id": "SISTER",
+     "eyes": [
+      -248.144,
+      21.0035,
+      -51.374
+     ],
+     "headH": 1.0095,
+     "feetY": 17.0918,
+     "facing": [
+      -0.63271,
+      0.774365
+     ]
+    }
+   ],
+   "dressed": {
+    "lanterns": [
+     {
+      "static": true,
+      "set": {
+       "a": -6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       23.6
+      ],
+      "screen": {
+       "x": -7.597,
+       "y": 0.547
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       19.6
+      ],
+      "screen": {
+       "x": -8.221,
+       "y": 0.547
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       15.6
+      ],
+      "screen": {
+       "x": -8.95,
+       "y": 0.549
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       11.6
+      ],
+      "screen": {
+       "x": -9.812,
+       "y": 0.55
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       21.6
+      ],
+      "screen": {
+       "x": -7.666,
+       "y": 0.565
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       13.6
+      ],
+      "screen": {
+       "x": -9.087,
+       "y": 0.57
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 0,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       17.6
+      ],
+      "screen": {
+       "x": -8.32,
+       "y": 0.567
+      },
+      "inFrame": false
+     }
+    ],
+    "props": []
+   },
+   "built": {
+    "planks": 28,
+    "rails": 3,
+    "posts": 37,
+    "barrels": 6,
+    "crates": 5,
+    "mast": 1,
+    "hammock": 1,
+    "washingLine": 2,
+    "flatStrakes": 11,
+    "coils": 4,
+    "nets": 2,
+    "lanterns": 7
+   },
+   "numbers": {
+    "kind": "TWO",
+    "yawVariant": 8,
+    "yaw": -1.25,
+    "n": 2,
+    "cam": {
+     "position": [
+      -249.943,
+      19.823,
+      -37.277
+     ],
+     "target": [
+      -249.627,
+      20.292,
+      -51.512
+     ],
+     "fov": 50
+    },
+    "dist": 14.25,
+    "roll": 0,
+    "err": 0,
+    "actors": {
+     "HERO": {
+      "x": 0.3,
+      "eyeY": 0.4,
+      "head": 0.087,
+      "headToWaist": 0.233,
+      "depth": 14.25
+     },
+     "SISTER": {
+      "x": 0.7,
+      "eyeY": 0.446,
+      "head": 0.076,
+      "headToWaist": 0.204,
+      "depth": 14.16
+     }
+    },
+    "horizon": 0.535,
+    "camY": 19.82
+   },
+   "measured": {
+    "id": "DS-B",
+    "setup": "TWO",
+    "yaw": 8,
+    "light": "dusk",
+    "clear": 2.69,
+    "each": {
+     "HERO": {
+      "inFrame": true,
+      "face": 1,
+      "features": {
+       "eyeL": 1,
+       "eyeR": 1,
+       "mouth": 1
+      },
+      "faceGrid": 0.9714,
+      "body": 1,
+      "cut": true,
+      "height": 0.484,
+      "eyes": {
+       "x": 0.3,
+       "y": 0.4
+      },
+      "num": {
+       "x": 0.3,
+       "eyeY": 0.4,
+       "head": 0.087,
+       "headToWaist": 0.233,
+       "depth": 14.25
+      },
+      "faceLuma": 0.7806795835494995
+     },
+     "SISTER": {
+      "inFrame": true,
+      "face": 1,
+      "features": {
+       "eyeL": 1,
+       "eyeR": 1,
+       "mouth": 1
+      },
+      "faceGrid": 0.8571,
+      "body": 0.9691,
+      "cut": false,
+      "height": 0.396,
+      "eyes": {
+       "x": 0.7,
+       "y": 0.446
+      },
+      "num": {
+       "x": 0.7,
+       "eyeY": 0.446,
+       "head": 0.076,
+       "headToWaist": 0.204,
+       "depth": 14.16
+      },
+      "faceLuma": 0.7329701781272888
+     }
+    },
+    "numbers": {
+     "dist": 14.25,
+     "roll": 0,
+     "err": 0,
+     "horizon": 0.535,
+     "camY": 19.82,
+     "cam": {
+      "position": [
+       -249.944,
+       19.821,
+       -37.276
+      ],
+      "target": [
+       -249.629,
+       20.29,
+       -51.512
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "kit": null
+  },
+  "DS-C": {
+   "n": 3,
+   "setup": "ONE",
+   "yaw": -12,
+   "light": "dusk",
+   "luma": 0.55,
+   "pass": true,
+   "fails": [],
+   "inputs": [
+    {
+     "id": "HERO",
+     "eyes": [
+      -249.6179,
+      21.6112,
+      -51.2213
+     ],
+     "headH": 1.1632,
+     "feetY": 17.1037,
+     "facing": [
+      0.013063,
+      0.999913
+     ]
+    }
+   ],
+   "dressed": {
+    "lanterns": [
+     {
+      "static": true,
+      "set": {
+       "a": -6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       23.6
+      ],
+      "screen": {
+       "x": 21.355,
+       "y": 0.621
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       19.6
+      ],
+      "screen": {
+       "x": 18.29,
+       "y": 0.617
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       15.6
+      ],
+      "screen": {
+       "x": 15.987,
+       "y": 0.614
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       11.6
+      ],
+      "screen": {
+       "x": 14.193,
+       "y": 0.612
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       21.6
+      ],
+      "screen": {
+       "x": 21.043,
+       "y": 0.577
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       13.6
+      ],
+      "screen": {
+       "x": 15.708,
+       "y": 0.582
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 0,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       17.6
+      ],
+      "screen": {
+       "x": 17.993,
+       "y": 0.58
+      },
+      "inFrame": false
+     }
+    ],
+    "props": []
+   },
+   "built": {
+    "planks": 28,
+    "rails": 3,
+    "posts": 37,
+    "barrels": 6,
+    "crates": 5,
+    "mast": 1,
+    "hammock": 1,
+    "washingLine": 2,
+    "flatStrakes": 11,
+    "coils": 4,
+    "nets": 2,
+    "lanterns": 7
+   },
+   "numbers": {
+    "kind": "ONE",
+    "yawVariant": -12,
+    "yaw": -21.25,
+    "n": 1,
+    "cam": {
+     "position": [
+      -252.267,
+      20.972,
+      -44.409
+     ],
+     "target": [
+      -249.618,
+      21.611,
+      -51.221
+     ],
+     "fov": 50
+    },
+    "dist": 7.34,
+    "roll": 0,
+    "err": 0,
+    "actors": {
+     "HERO": {
+      "x": 0.5,
+      "eyeY": 0.5,
+      "head": 0.17,
+      "headToWaist": 0.453,
+      "depth": 7.34
+     }
+    },
+    "horizon": 0.594,
+    "camY": 20.97
+   },
+   "measured": {
+    "id": "DS-C",
+    "setup": "ONE",
+    "yaw": -12,
+    "light": "dusk",
+    "clear": 3.83,
+    "each": {
+     "HERO": {
+      "inFrame": true,
+      "face": 1,
+      "features": {
+       "eyeL": 1,
+       "eyeR": 1,
+       "mouth": 1
+      },
+      "faceGrid": 0.9714,
+      "body": 1,
+      "cut": true,
+      "height": 0.767,
+      "eyes": {
+       "x": 0.5,
+       "y": 0.5
+      },
+      "num": {
+       "x": 0.5,
+       "eyeY": 0.5,
+       "head": 0.17,
+       "headToWaist": 0.453,
+       "depth": 7.34
+      },
+      "faceLuma": 0.6676597595214844
+     }
+    },
+    "numbers": {
+     "dist": 7.34,
+     "roll": 0,
+     "err": 0,
+     "horizon": 0.594,
+     "camY": 20.97,
+     "cam": {
+      "position": [
+       -252.268,
+       20.97,
+       -44.409
+      ],
+      "target": [
+       -249.619,
+       21.609,
+       -51.221
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "kit": null
+  },
+  "DS-D": {
+   "n": 4,
+   "setup": "GROUP",
+   "yaw": 0,
+   "light": "dusk",
+   "luma": 0.383,
+   "pass": false,
+   "fails": [
+    "luma 0.38 outside 0.42-0.55",
+    "HERO eyes+mouth 0% visible < 100%",
+    "HERO body 10% unoccluded < 85%",
+    "SISTER face luma 0.15 outside 0.30-0.85",
+    "SISTER eyes+mouth 0% visible < 100%",
+    "SISTER body 18% unoccluded < 85%"
+   ],
+   "inputs": [
+    {
+     "id": "HERO",
+     "eyes": [
+      -253.2821,
+      21.639,
+      -50.3053
+     ],
+     "headH": 1.1632,
+     "feetY": 17.1317,
+     "facing": [
+      0.10016,
+      0.99497
+     ]
+    },
+    {
+     "id": "SISTER",
+     "eyes": [
+      -246.5395,
+      20.9968,
+      -49.2579
+     ],
+     "headH": 1.0094,
+     "feetY": 17.0854,
+     "facing": [
+      -0.410732,
+      0.911743
+     ]
+    },
+    {
+     "id": "KNOTMASTER",
+     "eyes": [
+      -249.4408,
+      22.0679,
+      -52.679
+     ],
+     "headH": 1.2824,
+     "feetY": 17.0988,
+     "facing": [
+      -0.160764,
+      0.986987
+     ]
+    }
+   ],
+   "dressed": {
+    "lanterns": [
+     {
+      "static": true,
+      "set": {
+       "a": -6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -254.85,
+       20.53,
+       -56.84
+      ],
+      "screen": {
+       "x": 0.131,
+       "y": 0.441
+      },
+      "inFrame": true
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -250.91,
+       20.5,
+       -56.19
+      ],
+      "screen": {
+       "x": 0.377,
+       "y": 0.442
+      },
+      "inFrame": true
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -246.96,
+       20.48,
+       -55.55
+      ],
+      "screen": {
+       "x": 0.624,
+       "y": 0.443
+      },
+      "inFrame": true
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -243.01,
+       20.45,
+       -54.91
+      ],
+      "screen": {
+       "x": 0.871,
+       "y": 0.443
+      },
+      "inFrame": true
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -251.9,
+       21.4,
+       -62.49
+      ],
+      "screen": {
+       "x": 0.318,
+       "y": 0.418
+      },
+      "inFrame": true
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -244,
+       21.34,
+       -61.2
+      ],
+      "screen": {
+       "x": 0.685,
+       "y": 0.419
+      },
+      "inFrame": true
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 0,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -247.95,
+       21.37,
+       -61.85
+      ],
+      "screen": {
+       "x": 0.501,
+       "y": 0.419
+      },
+      "inFrame": true
+     }
+    ],
+    "props": [
+     {
+      "a": -2.7,
+      "b": 4.5,
+      "kind": 4
+     },
+     {
+      "a": -0.7,
+      "b": 4.5,
+      "kind": 0
+     },
+     {
+      "a": 0.8,
+      "b": 4.5,
+      "kind": 3
+     },
+     {
+      "a": 2,
+      "b": 4.5,
+      "kind": 0
+     },
+     {
+      "a": 4,
+      "b": 4.6,
+      "kind": 4
+     },
+     {
+      "a": -2.9,
+      "b": 3.1,
+      "kind": 4
+     },
+     {
+      "a": -1.2,
+      "b": 3.1,
+      "kind": 3
+     },
+     {
+      "a": 0,
+      "b": 3.1,
+      "kind": 2
+     },
+     {
+      "a": 1.8,
+      "b": 3.2,
+      "kind": 0
+     },
+     {
+      "a": -2.1,
+      "b": 2.1,
+      "kind": 4
+     },
+     {
+      "a": -0.5,
+      "b": 2.1,
+      "kind": 2
+     },
+     {
+      "a": 1.3,
+      "b": 2.2,
+      "kind": 3
+     },
+     {
+      "a": 2.8,
+      "b": 2.2,
+      "kind": 4
+     },
+     {
+      "a": -1.5,
+      "b": 0.8,
+      "kind": 4
+     },
+     {
+      "a": -0.4,
+      "b": 0.8,
+      "kind": 0
+     },
+     {
+      "a": 1,
+      "b": 0.8,
+      "kind": 1
+     },
+     {
+      "a": 2.1,
+      "b": 0.8,
+      "kind": 4
+     }
+    ]
+   },
+   "built": {
+    "planks": 28,
+    "rails": 3,
+    "posts": 37,
+    "barrels": 6,
+    "crates": 5,
+    "mast": 1,
+    "hammock": 1,
+    "washingLine": 3,
+    "flatStrakes": 11,
+    "coils": 4,
+    "nets": 2,
+    "lanterns": 7
+   },
+   "numbers": {
+    "kind": "GROUP",
+    "yawVariant": 0,
+    "yaw": -9.25,
+    "n": 3,
+    "cam": {
+     "position": [
+      -251.693,
+      20.543,
+      -38.841
+     ],
+     "target": [
+      -249.931,
+      19.434,
+      -49.756
+     ],
+     "fov": 80
+    },
+    "dist": 12.11,
+    "roll": 0,
+    "err": 1e-06,
+    "actors": {
+     "HERO": {
+      "x": 0.17,
+      "eyeY": 0.38,
+      "head": 0.064,
+      "headToWaist": 0.17,
+      "depth": 10.9
+     },
+     "SISTER": {
+      "x": 0.83,
+      "eyeY": 0.416,
+      "head": 0.055,
+      "headToWaist": 0.146,
+      "depth": 11
+     },
+     "KNOTMASTER": {
+      "x": 0.501,
+      "eyeY": 0.374,
+      "head": 0.055,
+      "headToWaist": 0.148,
+      "depth": 13.8
+     }
+    },
+    "horizon": 0.44,
+    "camY": 20.54
+   },
+   "measured": {
+    "id": "DS-D",
+    "setup": "GROUP",
+    "yaw": 0,
+    "light": "dusk",
+    "clear": 3.4,
+    "each": {
+     "HERO": {
+      "inFrame": true,
+      "face": 0,
+      "features": {
+       "eyeL": 0,
+       "eyeR": 0,
+       "mouth": 0
+      },
+      "faceGrid": 0,
+      "body": 0.0982,
+      "cut": true,
+      "height": 0.35,
+      "eyes": {
+       "x": 0.17,
+       "y": 0.38
+      },
+      "num": {
+       "x": 0.17,
+       "eyeY": 0.38,
+       "head": 0.064,
+       "headToWaist": 0.17,
+       "depth": 10.9
+      },
+      "faceLuma": 0.4742549657821655
+     },
+     "SISTER": {
+      "inFrame": true,
+      "face": 0,
+      "features": {
+       "eyeL": 0,
+       "eyeR": 0,
+       "mouth": 0
+      },
+      "faceGrid": 0,
+      "body": 0.1771,
+      "cut": true,
+      "height": 0.279,
+      "eyes": {
+       "x": 0.83,
+       "y": 0.416
+      },
+      "num": {
+       "x": 0.83,
+       "eyeY": 0.416,
+       "head": 0.055,
+       "headToWaist": 0.146,
+       "depth": 11
+      },
+      "faceLuma": 0.14630982279777527
+     },
+     "KNOTMASTER": {
+      "inFrame": true,
+      "face": 1,
+      "features": {
+       "eyeL": 1,
+       "eyeR": 1,
+       "mouth": 1
+      },
+      "faceGrid": 1,
+      "body": 0.882,
+      "cut": false,
+      "height": 0.364,
+      "eyes": {
+       "x": 0.501,
+       "y": 0.374
+      },
+      "num": {
+       "x": 0.501,
+       "eyeY": 0.374,
+       "head": 0.055,
+       "headToWaist": 0.148,
+       "depth": 13.8
+      },
+      "faceLuma": 0.8143904209136963
+     }
+    },
+    "numbers": {
+     "dist": 12.11,
+     "roll": 0,
+     "err": 1e-06,
+     "horizon": 0.44,
+     "camY": 20.54,
+     "cam": {
+      "position": [
+       -251.694,
+       20.541,
+       -38.841
+      ],
+      "target": [
+       -249.932,
+       19.432,
+       -49.756
+      ],
+      "fov": 80
+     }
+    }
+   },
+   "kit": null
+  },
+  "DS-E": {
+   "n": 5,
+   "setup": "SCALE",
+   "yaw": -12,
+   "light": "dusk",
+   "luma": 0.55,
+   "pass": true,
+   "fails": [],
+   "inputs": [
+    {
+     "id": "HERO",
+     "eyes": [
+      -249.5865,
+      21.6109,
+      -51.2231
+     ],
+     "headH": 1.1632,
+     "feetY": 17.1037,
+     "facing": [
+      0.10016,
+      0.99497
+     ]
+    }
+   ],
+   "dressed": {
+    "lanterns": [
+     {
+      "static": true,
+      "set": {
+       "a": -6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -254.85,
+       20.53,
+       -56.84
+      ],
+      "screen": {
+       "x": -0.497,
+       "y": 0.956
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -250.91,
+       20.5,
+       -56.19
+      ],
+      "screen": {
+       "x": 0.203,
+       "y": 0.957
+      },
+      "inFrame": true
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -246.96,
+       20.48,
+       -55.55
+      ],
+      "screen": {
+       "x": 0.859,
+       "y": 0.958
+      },
+      "inFrame": true
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -243.01,
+       20.45,
+       -54.91
+      ],
+      "screen": {
+       "x": 1.474,
+       "y": 0.959
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -251.9,
+       21.4,
+       -62.49
+      ],
+      "screen": {
+       "x": 0.057,
+       "y": 0.88
+      },
+      "inFrame": true
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -244,
+       21.34,
+       -61.2
+      ],
+      "screen": {
+       "x": 0.867,
+       "y": 0.885
+      },
+      "inFrame": true
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 0,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -247.95,
+       21.37,
+       -61.85
+      ],
+      "screen": {
+       "x": 0.47,
+       "y": 0.883
+      },
+      "inFrame": true
+     }
+    ],
+    "props": []
+   },
+   "built": {
+    "planks": 28,
+    "rails": 3,
+    "posts": 37,
+    "barrels": 6,
+    "crates": 5,
+    "mast": 1,
+    "hammock": 1,
+    "washingLine": 2,
+    "flatStrakes": 11,
+    "coils": 4,
+    "nets": 2,
+    "lanterns": 7
+   },
+   "numbers": {
+    "kind": "SCALE",
+    "yawVariant": -12,
+    "yaw": -21.25,
+    "n": 1,
+    "cam": {
+     "position": [
+      -251.738,
+      20.987,
+      -45.692
+     ],
+     "target": [
+      -250.411,
+      23.523,
+      -50.928
+     ],
+     "fov": 60
+    },
+    "dist": 5.97,
+    "roll": 0,
+    "err": 0,
+    "actors": {
+     "HERO": {
+      "x": 0.7,
+      "eyeY": 0.8,
+      "head": 0.18,
+      "headToWaist": 0.48,
+      "depth": 5.6
+     }
+    },
+    "horizon": 0.907,
+    "camY": 20.99
+   },
+   "measured": {
+    "id": "DS-E",
+    "setup": "SCALE",
+    "yaw": -12,
+    "light": "dusk",
+    "clear": 3.86,
+    "each": {
+     "HERO": {
+      "inFrame": true,
+      "face": 1,
+      "features": {
+       "eyeL": 1,
+       "eyeR": 1,
+       "mouth": 1
+      },
+      "faceGrid": 0.9714,
+      "body": 1,
+      "cut": true,
+      "height": 0.472,
+      "eyes": {
+       "x": 0.7,
+       "y": 0.8
+      },
+      "num": {
+       "x": 0.7,
+       "eyeY": 0.8,
+       "head": 0.18,
+       "headToWaist": 0.48,
+       "depth": 5.6
+      },
+      "faceLuma": 0.666800320148468
+     }
+    },
+    "numbers": {
+     "dist": 5.97,
+     "roll": 0,
+     "err": 0,
+     "horizon": 0.907,
+     "camY": 20.99,
+     "cam": {
+      "position": [
+       -251.739,
+       20.986,
+       -45.692
+      ],
+      "target": [
+       -250.412,
+       23.522,
+       -50.928
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "kit": null
+  },
+  "DS-A2": {
+   "n": 6,
+   "setup": "ONE",
+   "yaw": 12,
+   "light": "dusk",
+   "luma": 0.428,
+   "pass": true,
+   "fails": [],
+   "inputs": [
+    {
+     "id": "HERO",
+     "eyes": [
+      -249.6806,
+      21.6116,
+      -51.2259
+     ],
+     "headH": 1.1633,
+     "feetY": 17.1037,
+     "facing": [
+      -0.160764,
+      0.986987
+     ]
+    }
+   ],
+   "dressed": null,
+   "built": {
+    "planks": 28,
+    "rails": 3,
+    "posts": 37,
+    "barrels": 3,
+    "crates": 1,
+    "mast": 1,
+    "hammock": 1,
+    "washingLine": 1,
+    "flatStrakes": 11,
+    "lanterns": 7
+   },
+   "numbers": {
+    "kind": "ONE",
+    "yawVariant": 12,
+    "yaw": 2.75,
+    "n": 1,
+    "cam": {
+     "position": [
+      -249.188,
+      19.984,
+      -40.961
+     ],
+     "target": [
+      -249.464,
+      21.228,
+      -51.288
+     ],
+     "fov": 50
+    },
+    "dist": 10.4,
+    "roll": 0,
+    "err": 0,
+    "actors": {
+     "HERO": {
+      "x": 0.46,
+      "eyeY": 0.46,
+      "head": 0.12,
+      "headToWaist": 0.32,
+      "depth": 10.39
+     }
+    },
+    "horizon": 0.629,
+    "camY": 19.98
+   },
+   "measured": {
+    "id": "DS-A2",
+    "setup": "ONE",
+    "yaw": 12,
+    "light": "dusk",
+    "clear": 2.86,
+    "each": {
+     "HERO": {
+      "inFrame": true,
+      "face": 1,
+      "features": {
+       "eyeL": 1,
+       "eyeR": 1,
+       "mouth": 1
+      },
+      "faceGrid": 1,
+      "body": 1,
+      "cut": false,
+      "height": 0.673,
+      "eyes": {
+       "x": 0.46,
+       "y": 0.46
+      },
+      "num": {
+       "x": 0.46,
+       "eyeY": 0.46,
+       "head": 0.12,
+       "headToWaist": 0.32,
+       "depth": 10.39
+      },
+      "faceLuma": 0.6236683130264282
+     }
+    },
+    "numbers": {
+     "dist": 10.4,
+     "roll": 0,
+     "err": 0,
+     "horizon": 0.629,
+     "camY": 19.98,
+     "cam": {
+      "position": [
+       -249.189,
+       19.982,
+       -40.961
+      ],
+      "target": [
+       -249.465,
+       21.226,
+       -51.287
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "kit": null
+  },
+  "DS-D2": {
+   "n": 7,
+   "setup": "GROUP",
+   "yaw": -14,
+   "light": "dusk",
+   "luma": 0.295,
+   "pass": false,
+   "fails": [
+    "luma 0.29 outside 0.42-0.55",
+    "HERO eyes+mouth 0% visible < 100%",
+    "HERO body 18% unoccluded < 85%",
+    "SISTER face luma 0.19 outside 0.30-0.85",
+    "SISTER eyes+mouth 0% visible < 100%",
+    "SISTER body 37% unoccluded < 85%"
+   ],
+   "inputs": [
+    {
+     "id": "HERO",
+     "eyes": [
+      -253.0053,
+      21.6364,
+      -50.5738
+     ],
+     "headH": 1.1631,
+     "feetY": 17.1294,
+     "facing": [
+      0.186494,
+      0.982456
+     ]
+    },
+    {
+     "id": "SISTER",
+     "eyes": [
+      -246.7125,
+      20.9973,
+      -49.5982
+     ],
+     "headH": 1.0094,
+     "feetY": 17.0858,
+     "facing": [
+      -0.488632,
+      0.872474
+     ]
+    },
+    {
+     "id": "KNOTMASTER",
+     "eyes": [
+      -248.6673,
+      22.0629,
+      -52.4516
+     ],
+     "headH": 1.2824,
+     "feetY": 17.0938,
+     "facing": [
+      -0.160764,
+      0.986987
+     ]
+    }
+   ],
+   "dressed": {
+    "lanterns": [
+     {
+      "static": true,
+      "set": {
+       "a": -6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -254.85,
+       20.53,
+       -56.84
+      ],
+      "screen": {
+       "x": -0.012,
+       "y": 0.425
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -250.91,
+       20.5,
+       -56.19
+      ],
+      "screen": {
+       "x": 0.287,
+       "y": 0.426
+      },
+      "inFrame": true
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -246.96,
+       20.48,
+       -55.55
+      ],
+      "screen": {
+       "x": 0.556,
+       "y": 0.427
+      },
+      "inFrame": true
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -243.01,
+       20.45,
+       -54.91
+      ],
+      "screen": {
+       "x": 0.798,
+       "y": 0.427
+      },
+      "inFrame": true
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -251.9,
+       21.4,
+       -62.49
+      ],
+      "screen": {
+       "x": 0.166,
+       "y": 0.397
+      },
+      "inFrame": true
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -244,
+       21.34,
+       -61.2
+      ],
+      "screen": {
+       "x": 0.57,
+       "y": 0.4
+      },
+      "inFrame": true
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 0,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -247.95,
+       21.37,
+       -61.85
+      ],
+      "screen": {
+       "x": 0.376,
+       "y": 0.399
+      },
+      "inFrame": true
+     }
+    ],
+    "props": [
+     {
+      "a": -3.4,
+      "b": 5.6,
+      "kind": 4
+     },
+     {
+      "a": -1.6,
+      "b": 5.2,
+      "kind": 0
+     },
+     {
+      "a": -0.2,
+      "b": 4.9,
+      "kind": 3
+     },
+     {
+      "a": 1,
+      "b": 4.7,
+      "kind": 0
+     },
+     {
+      "a": 2.9,
+      "b": 4.3,
+      "kind": 4
+     },
+     {
+      "a": -3.9,
+      "b": 4.4,
+      "kind": 4
+     },
+     {
+      "a": -2.3,
+      "b": 4,
+      "kind": 3
+     },
+     {
+      "a": -1.2,
+      "b": 3.8,
+      "kind": 2
+     },
+     {
+      "a": 0.5,
+      "b": 3.4,
+      "kind": 0
+     },
+     {
+      "a": -3.4,
+      "b": 3.3,
+      "kind": 4
+     },
+     {
+      "a": -1.9,
+      "b": 2.9,
+      "kind": 2
+     },
+     {
+      "a": -0.1,
+      "b": 2.5,
+      "kind": 3
+     },
+     {
+      "a": 1.3,
+      "b": 2.2,
+      "kind": 4
+     },
+     {
+      "a": -3.1,
+      "b": 1.8,
+      "kind": 4
+     },
+     {
+      "a": -2.1,
+      "b": 1.6,
+      "kind": 0
+     },
+     {
+      "a": -0.7,
+      "b": 1.3,
+      "kind": 1
+     },
+     {
+      "a": 0.3,
+      "b": 1.1,
+      "kind": 4
+     }
+    ]
+   },
+   "built": {
+    "planks": 28,
+    "rails": 3,
+    "posts": 37,
+    "barrels": 6,
+    "crates": 5,
+    "mast": 1,
+    "hammock": 1,
+    "washingLine": 3,
+    "flatStrakes": 11,
+    "coils": 4,
+    "nets": 2,
+    "lanterns": 7
+   },
+   "numbers": {
+    "kind": "GROUP",
+    "yawVariant": -14,
+    "yaw": -23.25,
+    "n": 3,
+    "cam": {
+     "position": [
+      -254.275,
+      20.731,
+      -39.809
+     ],
+     "target": [
+      -250.088,
+      19.291,
+      -50.098
+     ],
+     "fov": 76
+    },
+    "dist": 12.1,
+    "roll": 0,
+    "err": 1e-06,
+    "actors": {
+     "HERO": {
+      "x": 0.18,
+      "eyeY": 0.36,
+      "head": 0.073,
+      "headToWaist": 0.194,
+      "depth": 10.25
+     },
+     "SISTER": {
+      "x": 0.82,
+      "eyeY": 0.402,
+      "head": 0.055,
+      "headToWaist": 0.146,
+      "depth": 11.78
+     },
+     "KNOTMASTER": {
+      "x": 0.536,
+      "eyeY": 0.354,
+      "head": 0.061,
+      "headToWaist": 0.162,
+      "depth": 13.54
+     }
+    },
+    "horizon": 0.417,
+    "camY": 20.73
+   },
+   "measured": {
+    "id": "DS-D2",
+    "setup": "GROUP",
+    "yaw": -14,
+    "light": "dusk",
+    "clear": 3.57,
+    "each": {
+     "HERO": {
+      "inFrame": true,
+      "face": 0,
+      "features": {
+       "eyeL": 1,
+       "eyeR": 0.6667,
+       "mouth": 0
+      },
+      "faceGrid": 0.4,
+      "body": 0.179,
+      "cut": true,
+      "height": 0.421,
+      "eyes": {
+       "x": 0.18,
+       "y": 0.36
+      },
+      "num": {
+       "x": 0.18,
+       "eyeY": 0.36,
+       "head": 0.073,
+       "headToWaist": 0.194,
+       "depth": 10.25
+      },
+      "faceLuma": 0.42530331015586853
+     },
+     "SISTER": {
+      "inFrame": true,
+      "face": 0,
+      "features": {
+       "eyeL": 0.3333,
+       "eyeR": 0,
+       "mouth": 0
+      },
+      "faceGrid": 0.1143,
+      "body": 0.3714,
+      "cut": true,
+      "height": 0.287,
+      "eyes": {
+       "x": 0.82,
+       "y": 0.402
+      },
+      "num": {
+       "x": 0.82,
+       "eyeY": 0.402,
+       "head": 0.055,
+       "headToWaist": 0.146,
+       "depth": 11.78
+      },
+      "faceLuma": 0.192617729306221
+     },
+     "KNOTMASTER": {
+      "inFrame": true,
+      "face": 1,
+      "features": {
+       "eyeL": 1,
+       "eyeR": 1,
+       "mouth": 1
+      },
+      "faceGrid": 1,
+      "body": 0.8889,
+      "cut": false,
+      "height": 0.413,
+      "eyes": {
+       "x": 0.536,
+       "y": 0.354
+      },
+      "num": {
+       "x": 0.536,
+       "eyeY": 0.354,
+       "head": 0.061,
+       "headToWaist": 0.162,
+       "depth": 13.54
+      },
+      "faceLuma": 0.818122386932373
+     }
+    },
+    "numbers": {
+     "dist": 12.1,
+     "roll": 0,
+     "err": 1e-06,
+     "horizon": 0.417,
+     "camY": 20.73,
+     "cam": {
+      "position": [
+       -254.276,
+       20.729,
+       -39.808
+      ],
+      "target": [
+       -250.089,
+       19.289,
+       -50.097
+      ],
+      "fov": 76
+     }
+    }
+   },
+   "kit": null
+  },
+  "DS-E2": {
+   "n": 8,
+   "setup": "SCALE",
+   "yaw": 20,
+   "light": "dusk",
+   "luma": 0.431,
+   "pass": true,
+   "fails": [],
+   "inputs": [
+    {
+     "id": "HERO",
+     "eyes": [
+      -249.7707,
+      21.6122,
+      -51.2531
+     ],
+     "headH": 1.1635,
+     "feetY": 17.1037,
+     "facing": [
+      -0.410732,
+      0.911743
+     ]
+    }
+   ],
+   "dressed": {
+    "lanterns": [
+     {
+      "static": true,
+      "set": {
+       "a": -6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       23.6
+      ],
+      "screen": {
+       "x": -4.471,
+       "y": 0.93
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       19.6
+      ],
+      "screen": {
+       "x": -4.72,
+       "y": 0.93
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       15.6
+      ],
+      "screen": {
+       "x": -4.994,
+       "y": 0.929
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       11.6
+      ],
+      "screen": {
+       "x": -5.298,
+       "y": 0.929
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       21.6
+      ],
+      "screen": {
+       "x": -4.509,
+       "y": 0.942
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       13.6
+      ],
+      "screen": {
+       "x": -5.056,
+       "y": 0.943
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 0,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       17.6
+      ],
+      "screen": {
+       "x": -4.768,
+       "y": 0.943
+      },
+      "inFrame": false
+     }
+    ],
+    "props": []
+   },
+   "built": {
+    "planks": 28,
+    "rails": 3,
+    "posts": 37,
+    "barrels": 6,
+    "crates": 5,
+    "mast": 1,
+    "hammock": 1,
+    "washingLine": 2,
+    "flatStrakes": 19,
+    "coils": 4,
+    "nets": 2,
+    "lanterns": 7
+   },
+   "numbers": {
+    "kind": "SCALE",
+    "yawVariant": 20,
+    "yaw": 10.75,
+    "n": 1,
+    "cam": {
+     "position": [
+      -248.569,
+      20.706,
+      -44.922
+     ],
+     "target": [
+      -249.01,
+      23.385,
+      -50.836
+     ],
+     "fov": 55
+    },
+    "dist": 6.51,
+    "roll": 0,
+    "err": 0,
+    "actors": {
+     "HERO": {
+      "x": 0.3,
+      "eyeY": 0.78,
+      "head": 0.18,
+      "headToWaist": 0.48,
+      "depth": 6.21
+     }
+    },
+    "horizon": 0.934,
+    "camY": 20.71
+   },
+   "measured": {
+    "id": "DS-E2",
+    "setup": "SCALE",
+    "yaw": 20,
+    "light": "dusk",
+    "clear": 3.6,
+    "each": {
+     "HERO": {
+      "inFrame": true,
+      "face": 1,
+      "features": {
+       "eyeL": 1,
+       "eyeR": 1,
+       "mouth": 1
+      },
+      "faceGrid": 0.9714,
+      "body": 1,
+      "cut": true,
+      "height": 0.502,
+      "eyes": {
+       "x": 0.3,
+       "y": 0.78
+      },
+      "num": {
+       "x": 0.3,
+       "eyeY": 0.78,
+       "head": 0.18,
+       "headToWaist": 0.48,
+       "depth": 6.21
+      },
+      "faceLuma": 0.6508074998855591
+     }
+    },
+    "numbers": {
+     "dist": 6.51,
+     "roll": 0,
+     "err": 0,
+     "horizon": 0.934,
+     "camY": 20.7,
+     "cam": {
+      "position": [
+       -248.57,
+       20.705,
+       -44.921
+      ],
+      "target": [
+       -249.012,
+       23.383,
+       -50.836
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "kit": null
+  },
+  "DS-Ad": {
+   "n": 9,
+   "setup": "ONE",
+   "yaw": -10,
+   "light": "dusk",
+   "luma": 0.467,
+   "pass": true,
+   "fails": [],
+   "inputs": [
+    {
+     "id": "HERO",
+     "eyes": [
+      -249.6806,
+      21.6116,
+      -51.2259
+     ],
+     "headH": 1.1633,
+     "feetY": 17.1037,
+     "facing": [
+      -0.160764,
+      0.986987
+     ]
+    }
+   ],
+   "dressed": {
+    "lanterns": [
+     {
+      "static": true,
+      "set": {
+       "a": -6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       23.6
+      ],
+      "screen": {
+       "x": 28.13,
+       "y": 0.6
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       19.6
+      ],
+      "screen": {
+       "x": 22.998,
+       "y": 0.599
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       15.6
+      ],
+      "screen": {
+       "x": 19.442,
+       "y": 0.598
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       11.6
+      ],
+      "screen": {
+       "x": 16.832,
+       "y": 0.597
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       21.6
+      ],
+      "screen": {
+       "x": 27.461,
+       "y": 0.543
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       13.6
+      ],
+      "screen": {
+       "x": 18.968,
+       "y": 0.558
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 0,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       17.6
+      ],
+      "screen": {
+       "x": 22.443,
+       "y": 0.552
+      },
+      "inFrame": false
+     }
+    ],
+    "props": []
+   },
+   "built": {
+    "planks": 28,
+    "rails": 3,
+    "posts": 37,
+    "barrels": 6,
+    "crates": 5,
+    "mast": 1,
+    "hammock": 1,
+    "washingLine": 2,
+    "flatStrakes": 11,
+    "coils": 4,
+    "nets": 2,
+    "lanterns": 7
+   },
+   "numbers": {
+    "kind": "ONE",
+    "yawVariant": -10,
+    "yaw": -19.25,
+    "n": 1,
+    "cam": {
+     "position": [
+      -253.09,
+      20.525,
+      -41.464
+     ],
+     "target": [
+      -249.675,
+      21.419,
+      -51.243
+     ],
+     "fov": 50
+    },
+    "dist": 10.4,
+    "roll": 0,
+    "err": 0,
+    "actors": {
+     "HERO": {
+      "x": 0.5,
+      "eyeY": 0.48,
+      "head": 0.12,
+      "headToWaist": 0.32,
+      "depth": 10.39
+     }
+    },
+    "horizon": 0.593,
+    "camY": 20.52
+   },
+   "measured": {
+    "id": "DS-Ad",
+    "setup": "ONE",
+    "yaw": -10,
+    "light": "dusk",
+    "clear": 3.38,
+    "each": {
+     "HERO": {
+      "inFrame": true,
+      "face": 1,
+      "features": {
+       "eyeL": 1,
+       "eyeR": 1,
+       "mouth": 1
+      },
+      "faceGrid": 1,
+      "body": 0.9938,
+      "cut": true,
+      "height": 0.704,
+      "eyes": {
+       "x": 0.5,
+       "y": 0.48
+      },
+      "num": {
+       "x": 0.5,
+       "eyeY": 0.48,
+       "head": 0.12,
+       "headToWaist": 0.32,
+       "depth": 10.39
+      },
+      "faceLuma": 0.7009562849998474
+     }
+    },
+    "numbers": {
+     "dist": 10.4,
+     "roll": 0,
+     "err": 0,
+     "horizon": 0.593,
+     "camY": 20.52,
+     "cam": {
+      "position": [
+       -253.091,
+       20.523,
+       -41.464
+      ],
+      "target": [
+       -249.676,
+       21.417,
+       -51.243
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "kit": null
+  },
+  "DS-A2d": {
+   "n": 10,
+   "setup": "ONE",
+   "yaw": 12,
+   "light": "dusk",
+   "luma": 0.432,
+   "pass": true,
+   "fails": [],
+   "inputs": [
+    {
+     "id": "HERO",
+     "eyes": [
+      -249.6806,
+      21.6116,
+      -51.2259
+     ],
+     "headH": 1.1633,
+     "feetY": 17.1037,
+     "facing": [
+      -0.160764,
+      0.986987
+     ]
+    }
+   ],
+   "dressed": {
+    "lanterns": [
+     {
+      "static": true,
+      "set": {
+       "a": -6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       23.6
+      ],
+      "screen": {
+       "x": -5.805,
+       "y": 0.636
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       19.6
+      ],
+      "screen": {
+       "x": -6.186,
+       "y": 0.636
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 2,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       15.6
+      ],
+      "screen": {
+       "x": -6.615,
+       "y": 0.636
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 6,
+       "b": 13.85,
+       "y": 3.4
+      },
+      "world": [
+       -15.05,
+       20.41,
+       11.6
+      ],
+      "screen": {
+       "x": -7.103,
+       "y": 0.637
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": -4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       21.6
+      ],
+      "screen": {
+       "x": -5.846,
+       "y": 0.65
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 4,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       13.6
+      ],
+      "screen": {
+       "x": -6.692,
+       "y": 0.653
+      },
+      "inFrame": false
+     },
+     {
+      "static": true,
+      "set": {
+       "a": 0,
+       "b": 19.9,
+       "y": 4.3
+      },
+      "world": [
+       -21.1,
+       21.31,
+       17.6
+      ],
+      "screen": {
+       "x": -6.242,
+       "y": 0.651
+      },
+      "inFrame": false
+     }
+    ],
+    "props": []
+   },
+   "built": {
+    "planks": 28,
+    "rails": 3,
+    "posts": 37,
+    "barrels": 6,
+    "crates": 5,
+    "mast": 1,
+    "hammock": 1,
+    "washingLine": 2,
+    "flatStrakes": 11,
+    "coils": 4,
+    "nets": 2,
+    "lanterns": 7
+   },
+   "numbers": {
+    "kind": "ONE",
+    "yawVariant": 12,
+    "yaw": 2.75,
+    "n": 1,
+    "cam": {
+     "position": [
+      -249.188,
+      19.984,
+      -40.961
+     ],
+     "target": [
+      -249.464,
+      21.228,
+      -51.288
+     ],
+     "fov": 50
+    },
+    "dist": 10.4,
+    "roll": 0,
+    "err": 0,
+    "actors": {
+     "HERO": {
+      "x": 0.46,
+      "eyeY": 0.46,
+      "head": 0.12,
+      "headToWaist": 0.32,
+      "depth": 10.39
+     }
+    },
+    "horizon": 0.629,
+    "camY": 19.98
+   },
+   "measured": {
+    "id": "DS-A2d",
+    "setup": "ONE",
+    "yaw": 12,
+    "light": "dusk",
+    "clear": 2.86,
+    "each": {
+     "HERO": {
+      "inFrame": true,
+      "face": 1,
+      "features": {
+       "eyeL": 1,
+       "eyeR": 1,
+       "mouth": 1
+      },
+      "faceGrid": 1,
+      "body": 1,
+      "cut": false,
+      "height": 0.673,
+      "eyes": {
+       "x": 0.46,
+       "y": 0.46
+      },
+      "num": {
+       "x": 0.46,
+       "eyeY": 0.46,
+       "head": 0.12,
+       "headToWaist": 0.32,
+       "depth": 10.39
+      },
+      "faceLuma": 0.6550723314285278
+     }
+    },
+    "numbers": {
+     "dist": 10.4,
+     "roll": 0,
+     "err": 0,
+     "horizon": 0.629,
+     "camY": 19.98,
+     "cam": {
+      "position": [
+       -249.189,
+       19.982,
+       -40.961
+      ],
+      "target": [
+       -249.465,
+       21.226,
+       -51.287
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "kit": null
+  }
+ },
+ "unmet": [],
+ "cast": {
+  "errors": [],
+  "assetFails": null
+ },
+ "rig": {
+  "rig": {
+   "key": 0.55,
+   "keyEl": 35,
+   "fill": 0.22,
+   "fillOff": 110,
+   "fillEl": 15,
+   "rim": 0.9,
+   "rimOff": 180,
+   "rimEl": 30,
+   "rimPow": 2.5,
+   "materials": 150,
+   "skipped": [
+    "MeshBasicMaterial:face6_neutral",
+    "MeshBasicMaterial:face6_happy",
+    "MeshBasicMaterial:face6_neutral",
+    "MeshBasicMaterial:face6_happy",
+    "MeshBasicMaterial:face6_smug",
+    "MeshBasicMaterial:face6_smug",
+    "MeshBasicMaterial:face6_determined",
+    "MeshBasicMaterial:face6_worried"
+   ]
+  },
+  "rigFails": 0,
+  "raiseTo": 15,
+  "errors": []
+ },
+ "errors": [],
+ "ok": true
+}

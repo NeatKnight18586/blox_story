@@ -1,6 +1,6 @@
 move test: 600 frames, camera position 0.28×, aim 0× (≤ 1), max camera speed 6.07 studs/s, aim 0°/s, root 5.719 studs/s ±0.01 %
-G5 superWide: 106 frames, position 0.041×, aim 0.025×, max 2.07 studs/s, 0°/s
-G5 volzeCU: 111 frames, position 0.034×, aim 0.041×, max 0.27 studs/s, 2.8°/s
-G5 lift: 52 frames, position 0.347×, aim 0.37×, max 48.75 studs/s, 242.6°/s
+G5 superWide: 106 frames, position 0.041×, aim 0.025×, max 2.07 studs/s, 0.1°/s
+G5 volzeCU: 111 frames, position 0.035×, aim 0.057×, max 0.18 studs/s, 2.8°/s
+G5 lift: 52 frames, position 0.346×, aim 0.372×, max 48.8 studs/s, 232.1°/s
 G5 highDrone: 75 frames, position 0.034×, aim 0.03×, max 4.11 studs/s, 0°/s
 PASS R2c camera smoothness
